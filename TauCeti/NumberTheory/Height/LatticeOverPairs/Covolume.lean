@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.Basic
 
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Covolume bounds for twisted lattices
 
@@ -19,9 +21,13 @@ lift, after applying a field automorphism to the rational-metric coordinates. Bo
 individual squared norms give a covolume bound and pay for adding vectors to a family. The same
 bound controls the conjugates of the original Gram determinant, as needed for the product formula.
 
-The normalization is that of `New.TwistedLattice.CovolumeLe` in
-`New/Reduction/Lattices/TwistedLattice.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead1`. The matrix inequalities are supplied by `Matrix.CovolumeLE`.
+The normalization is that of the source's twisted-lattice covolume bound
+(New.TwistedLattice.CovolumeLe) in [New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1]. The matrix
+inequalities are supplied by {name}`Matrix.CovolumeLE`.
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -94,7 +100,7 @@ theorem covolumeLE_sum_of_normSqAt_le {h : n → ℝ}
 
 /-- A uniform bound on the logarithmic squared norms gives a covolume bound with budget the
 cardinality of the family times the bound. This is the uniform-budget form of
-`covolumeLE_sum_of_normSqAt_le`, Hadamard's inequality with a constant budget. -/
+{name}`covolumeLE_sum_of_normSqAt_le`, Hadamard's inequality with a constant budget. -/
 theorem covolumeLE_of_normSqAt_le {h : ℝ}
     (hy : ∀ (σ : ℂ ≃+* ℂ) i, L.normSqAt σ (y i) ≤ Real.exp h) :
     L.CovolumeLE y (Fintype.card n * h) := by
@@ -115,8 +121,8 @@ theorem CovolumeLE.norm_map_det_gram_le (hy : L.CovolumeLE y c) (σ : ℂ ≃+* 
   rw [L.gram_lift_eq]
   exact (L.covolumeLE_iff.mp hy).norm_map_det_conjTranspose_mul_mul_le L.posDef_gram.posSemidef σ
 
-/-- A family whose distinguished coordinates are the rational columns `Y` has covolume at most
-`c` exactly when its rational Gram determinant is at most `exp c`. -/
+/-- A family whose distinguished coordinates are the rational columns {lean}`Y` has covolume at most
+{lean}`c` exactly when its rational Gram determinant is at most $`\exp c`. -/
 theorem covolumeLE_iff_det_le {Y : Matrix C n ℚ}
     (hY : ∀ i j, L.coord (L.lift 1 (y j)) i = Y i j) :
     L.CovolumeLE y c ↔ ((Yᵀ * L.gram * Y).det : ℝ) ≤ Real.exp c := by
@@ -126,8 +132,8 @@ theorem covolumeLE_iff_det_le {Y : Matrix C n ℚ}
   rw [covolumeLE_iff, hA, Matrix.covolumeLE_map_algebraMap_iff, abs_of_nonneg
     (by exact_mod_cast Matrix.det_transpose_mul_mul_nonneg L.posDef_gram.posSemidef Y)]
 
-/-- A family with rational coordinates `Y` and nonzero Gram determinant has covolume at most `c`
-exactly when the logarithm of its Gram determinant is at most `c`. -/
+/-- A family with rational coordinates {lean}`Y` and nonzero Gram determinant has covolume at most
+{lean}`c` exactly when the logarithm of its Gram determinant is at most {lean}`c`. -/
 theorem covolumeLE_iff_log_det_le {Y : Matrix C n ℚ}
     (hY : ∀ i j, L.coord (L.lift 1 (y j)) i = Y i j) (hdet : (Yᵀ * L.gram * Y).det ≠ 0) :
     L.CovolumeLE y c ↔ Real.log (Yᵀ * L.gram * Y).det ≤ c := by

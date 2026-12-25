@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Residue
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.TrivialZeros
 
+set_option doc.verso true
+
 /-!
 # The origin and trivial-zero terms of the Dedekind zeta Riesz formula
 
-The origin contributes an affine function of `log y` with slope the unit rank. At `1 - n`,
-`n ≥ 2`, the contribution comes from the `r₂` complex places and, when `n` is odd, the `r₁` real
-places. The two ladders of negative integers give the decaying terms in the explicit formula.
+The origin contributes an affine function of $`\log y` with slope the unit rank. At $`1 - n`,
+$`n \ge 2`, the contribution comes from the $`r_2` complex places and, when $`n` is odd, the $`r_1`
+real places. The two ladders of negative integers give the decaying terms in the explicit formula.
 -/
 
 public section
@@ -25,7 +27,8 @@ namespace TauCeti.LFunctions
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- At the origin, the first Riesz kernel for Dedekind zeta contributes an affine function of
-`log y` with slope the unit rank and intercept the finite part of `ζ′_K/ζ_K` plus the unit rank. -/
+{lean}`log y` with slope the unit rank and intercept the finite part of $`\zeta'_K/\zeta_K` plus the
+unit rank. -/
 theorem residue_rieszRemainderMellin_dedekindZetaC_zero {y : ℂ} (hy : y ≠ 0) :
     residue (fun s ↦ rieszRemainderMellin (dedekindZetaC K) s * y ^ s) 0 =
       logDerivFinitePart (dedekindZetaC K) 0 +
@@ -37,8 +40,8 @@ theorem residue_rieszRemainderMellin_dedekindZetaC_zero {y : ℂ} (hy : y ≠ 0)
   rw [(meromorphic_dedekindZetaC K).residue_rieszRemainderMellin_mul_cpow_zero
     (meromorphicOrderAt_dedekindZetaC_zero K) hy, Int.cast_natCast, hrank]
 
-/-- At `1 - n < 0`, the first Riesz kernel for Dedekind zeta contributes the archimedean zero
-multiplicity times `y ^ (1 - n) / ((1 - n) * n)`. The formula includes the zero contribution
+/-- At $`1 - n < 0`, the first Riesz kernel for Dedekind zeta contributes the archimedean zero
+multiplicity times $`y^{1 - n} / ((1 - n) \cdot n)`. The formula includes the zero contribution
 when no Gamma factor has a pole there. -/
 theorem residue_rieszRemainderMellin_dedekindZetaC_one_sub_nat {n : ℕ} (hn : 2 ≤ n) (y : ℂ) :
     residue (fun s ↦ rieszRemainderMellin (dedekindZetaC K) s * y ^ s) (1 - n) =

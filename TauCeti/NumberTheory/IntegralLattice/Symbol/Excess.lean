@@ -8,23 +8,26 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Symbol.OddPrime
 public import Mathlib.Data.ZMod.Basic
 import TauCeti.Data.ZMod.Eight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excess of an odd-prime symbol
 
-For an odd prime `p`, a Conway–Sloane constituent of scale `q = p ^ i`, rank `n`, and
-sign `ε` has excess `n * (q - 1) + 4k` modulo eight. Here `k = 1` exactly when `i` is
-odd and `ε` is negative. The excess of a symbol is the sum of its constituent excesses;
+For an odd prime $`p`, a Conway–Sloane constituent of scale $`q = p^i`, rank $`n`, and sign
+$`\varepsilon` has excess $`n \cdot (q - 1) + 4k` modulo eight. Here $`k = 1` exactly when $`i` is
+odd and $`\varepsilon` is negative. The excess of a symbol is the sum of its constituent excesses;
 it is the odd-prime contribution to the global oddity formula.
 
-`TauCeti.OddPadicSymbol.excess` computes this residue directly from the finite symbol.
-`TauCeti.OddPadicSymbol.excess_eq_sum_filter_odd` discards all even scale exponents:
+{forward}`TauCeti.OddPadicSymbol.excess` computes this residue directly from the finite symbol.
+{forward}`TauCeti.OddPadicSymbol.excess_eq_sum_filter_odd` discards all even scale exponents:
 an odd integer has square one modulo eight. In particular, the unimodular constituent
 does not contribute. None of the definitions requires a realizability assumption.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   Chapter 15, §7 (the excess and the oddity formula).
 -/
 
@@ -32,8 +35,8 @@ public section
 
 namespace TauCeti.OddPadicSymbol
 
-/-- The excess modulo eight of the constituent of scale `p ^ i`. The Boolean sign is
-`true` for a negative sign. At an odd prime the scale is a nonsquare exactly when `i` is odd. -/
+/-- The excess modulo eight of the constituent of scale $`p^i`. The Boolean sign is {name}`true` for
+a negative sign. At an odd prime the scale is a nonsquare exactly when {lean}`i` is odd. -/
 def excessAt (S : TauCeti.OddPadicSymbol) (p i : ℕ) : ZMod 8 :=
   (S.ranks i : ZMod 8) * ((p : ZMod 8) ^ i - 1) +
     if Odd i ∧ S.sign i = true then 4 else 0
@@ -65,7 +68,7 @@ theorem excessAt_eq_zero_of_ranks_eq_zero {S : TauCeti.OddPadicSymbol} {p i : �
 theorem excessAt_zero (S : TauCeti.OddPadicSymbol) (p : ℕ) : S.excessAt p 0 = 0 := by
   simp [excessAt]
 
-/-- At odd `p`, every constituent of square scale contributes zero modulo eight. -/
+/-- At odd {lean}`p`, every constituent of square scale contributes zero modulo eight. -/
 theorem excessAt_eq_zero_of_even (S : TauCeti.OddPadicSymbol) {p i : ℕ}
     (hp : Odd p) (hi : Even i) : S.excessAt p i = 0 := by
   have hs : (p : ZMod 8) ^ 2 = 1 := ZMod.natCast_sq_eq_one_of_odd_eight hp
@@ -76,7 +79,7 @@ theorem excessAt_eq_zero_of_even (S : TauCeti.OddPadicSymbol) {p i : ℕ}
   rw [excessAt, ite_eq_right (by simp [he]), ← two_mul, pow_mul, hs]
   simp
 
-/-- At odd `p`, only the constituents of odd scale exponent contribute to the excess. -/
+/-- At odd {lean}`p`, only the constituents of odd scale exponent contribute to the excess. -/
 theorem excess_eq_sum_filter_odd (S : TauCeti.OddPadicSymbol) {p : ℕ} (hp : Odd p) :
     S.excess p = ∑ i ∈ S.ranks.support with Odd i, S.excessAt p i := by
   rw [excess_def]

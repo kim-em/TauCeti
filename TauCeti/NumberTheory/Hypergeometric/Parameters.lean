@@ -12,52 +12,75 @@ public import Mathlib.RingTheory.Coprime.Basic
 public import Mathlib.Topology.Instances.AddCircle.Defs
 import TauCeti.Algebra.AddCircle
 import TauCeti.Algebra.Group.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypergeometric parameter pairs
 
-A hypergeometric family of degree `d` is indexed by two multisets `α`, `β` of `d` classes in
-`ℚ/ℤ`, realized as `AddCircle (1 : ℚ)`, with no class common to both. This is the generality in
-which Levelt's theorem on the monodromy of the hypergeometric equation, the Beukers–Heckman
-invariant form and the finite hypergeometric sums over a single finite field are stated; the
-LMFDB's cyclotomic data are the pairs stable under every scaling by a unit.
+A hypergeometric family of degree $`d` is indexed by two multisets
+{forward (full := TauCeti.Hypergeometric.Parameters.α)}`α`,
+{forward (full := TauCeti.Hypergeometric.Parameters.β)}`β` of $`d` classes in
+$`\mathbb{Q}/\mathbb{Z}`, realized as {lean}`AddCircle (1 : ℚ)`, with no class common to both. This
+is the generality in which Levelt's theorem on the monodromy of the hypergeometric equation, the
+Beukers–Heckman invariant form and the finite hypergeometric sums over a single finite field are
+stated; the LMFDB's cyclotomic data are the pairs stable under every scaling by a unit.
 
-This file sets up the carrier `TauCeti.Hypergeometric.Parameters` and the operations on it
+This file sets up the carrier {forward}`TauCeti.Hypergeometric.Parameters` and the operations on it
 that the later theory transports invariants along:
 
-* the representatives `rep x ∈ (0, 1]` and `rep0 x ∈ [0, 1)` of a class `x`, with the class of
-  `0` represented by `1` and by `0` respectively. The first is the LMFDB's display and the one
-  the zigzag of the Hodge vector reads; the second is Beukers–Heckman's normalisation;
-* the swap `(α, β) ↦ (β, α)` and the negation `(α, β) ↦ (-α, -β)`, both involutions;
-* the shift `(α, β) ↦ (μ + α, μ + β)`, an additive action of `ℚ/ℤ`;
-* the common denominator `N`, the least positive integer killing every class of `α + β`, equal
-  to the lcm of their additive orders, and `1` exactly for the empty pair;
-* the scaling `(α, β) ↦ (uα, uβ)` by an integer `u` prime to `N`, which preserves disjointness,
-  the degree and the common denominator, and composes multiplicatively;
+* the representatives
+  {forward_lean (ns := TauCeti.Hypergeometric.Parameters)}`rep x ∈ Set.Ioc (0 : ℚ) 1` and
+  {forward_lean (ns := TauCeti.Hypergeometric.Parameters)}`rep0 x ∈ Set.Ico (0 : ℚ) 1` of a class
+  $`x`, with the class of $`0` represented by $`1` and by $`0` respectively. The first is the
+  LMFDB's display and the one the zigzag of the Hodge vector reads; the second is Beukers–Heckman's
+  normalisation;
+* the swap $`(\alpha, \beta) \mapsto (\beta, \alpha)` and the negation
+  $`(\alpha, \beta) \mapsto (-\alpha, -\beta)`, both involutions;
+* the shift $`(\alpha, \beta) \mapsto (\mu + \alpha, \mu + \beta)`, an additive action of
+  $`\mathbb{Q}/\mathbb{Z}`;
+* the common denominator $`N`, the least positive integer killing every class of $`\alpha + \beta`,
+  equal to the lcm of their additive orders, and $`1` exactly for the empty pair;
+* the scaling $`(\alpha, \beta) \mapsto (u\alpha, u\beta)` by an integer $`u` prime to $`N`, which
+  preserves disjointness, the degree and the common denominator, and composes multiplicatively;
 * Galois stability: being fixed by every such scaling.
 
 ## Main declarations
 
-* `TauCeti.Hypergeometric.rep`, `TauCeti.Hypergeometric.rep0`: the representatives, with
-  `coe_rep`, `rep_injective`, `rep_zero`, `rep_eq_iff` and their `rep0` counterparts, and
-  `rep_neg`, `rep0_neg` relating them under negation, and `rep_add`.
-* `TauCeti.Hypergeometric.Parameters`: a hypergeometric parameter pair, with its `degree` and
-  `count_add_of_mem_α`, `count_add_of_mem_β`.
-* `TauCeti.Hypergeometric.Parameters.swap`, the `Neg` and `InvolutiveNeg` instances, and the
-  `AddAction (AddCircle (1 : ℚ))` instance of shifts.
-* `TauCeti.Hypergeometric.Parameters.denominator`, with `denominator_eq_lcm`,
-  `denominator_dvd_iff`, `isLeast_denominator` and `denominator_eq_one_iff`.
-* `TauCeti.Hypergeometric.Parameters.scale`, with `denominator_scale` and `scale_scale`.
-* `TauCeti.Hypergeometric.Parameters.IsGaloisStable`: stability under every such scaling, with
-  `isGaloisStable_iff`.
+* {forward}`TauCeti.Hypergeometric.rep`, {forward}`TauCeti.Hypergeometric.rep0`: the
+  representatives, with {forward (full := TauCeti.Hypergeometric.coe_rep)}`coe_rep`,
+  {forward (full := TauCeti.Hypergeometric.rep_injective)}`rep_injective`,
+  {forward (full := TauCeti.Hypergeometric.rep_zero)}`rep_zero`,
+  {forward (full := TauCeti.Hypergeometric.rep_eq_iff)}`rep_eq_iff` and their
+  {forward (full := TauCeti.Hypergeometric.rep0)}`rep0` counterparts, and
+  {forward (full := TauCeti.Hypergeometric.rep_neg)}`rep_neg`,
+  {forward (full := TauCeti.Hypergeometric.rep0_neg)}`rep0_neg` relating them under negation, and
+  {forward (full := TauCeti.Hypergeometric.rep_add)}`rep_add`.
+* {forward}`TauCeti.Hypergeometric.Parameters`: a hypergeometric parameter pair, with its
+  {forward (full := TauCeti.Hypergeometric.Parameters.degree)}`degree` and
+  {forward (full := TauCeti.Hypergeometric.Parameters.count_add_of_mem_α)}`count_add_of_mem_α`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.count_add_of_mem_β)}`count_add_of_mem_β`.
+* {forward}`TauCeti.Hypergeometric.Parameters.swap`, the {name}`Neg` and {name}`InvolutiveNeg`
+  instances, and the {lean}`AddAction (AddCircle (1 : ℚ))` instance of shifts.
+* {forward}`TauCeti.Hypergeometric.Parameters.denominator`, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.denominator_eq_lcm)}`denominator_eq_lcm`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.denominator_dvd_iff)}`denominator_dvd_iff`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.isLeast_denominator)}`isLeast_denominator` and
+  {forward (full := TauCeti.Hypergeometric.Parameters.denominator_eq_one_iff)}`denominator_eq_one_iff`.
+* {forward}`TauCeti.Hypergeometric.Parameters.scale`, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.denominator_scale)}`denominator_scale` and
+  {forward (full := TauCeti.Hypergeometric.Parameters.scale_scale)}`scale_scale`.
+* {forward}`TauCeti.Hypergeometric.Parameters.IsGaloisStable`: stability under every such scaling,
+  with {forward (full := TauCeti.Hypergeometric.Parameters.isGaloisStable_iff)}`isGaloisStable_iff`.
 
 ## References
 
-* F. Beukers and G. Heckman, *Monodromy for the hypergeometric function `ₙFₙ₋₁`*, Invent. Math.
-  95 (1989), §2–§3.
-* F. Beukers, H. Cohen and A. Mellit, *Finite hypergeometric functions*, Pure Appl. Math. Q. 11
+* F. Beukers and G. Heckman, _Monodromy for the hypergeometric function $`{}_nF_{n-1}`_, Invent.
+  Math. 95 (1989), §2–§3.
+* F. Beukers, H. Cohen and A. Mellit, _Finite hypergeometric functions_, Pure Appl. Math. Q. 11
   (2015), §1.
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc. 69
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc. 69
   (2022), §2.
 -/
 
@@ -67,13 +90,14 @@ open Set
 
 namespace TauCeti.Hypergeometric
 
-/-! ### Representatives of classes in `ℚ/ℤ` -/
+/-! ### Representatives of classes in $`\mathbb{Q}/\mathbb{Z}` -/
 
-/-- The representative in `(0, 1]` of a class in `ℚ/ℤ`. The class of `0` is represented by `1`,
-as in the LMFDB's display of hypergeometric parameters. -/
+/-- The representative in $`(0, 1]` of a class in $`\mathbb{Q}/\mathbb{Z}`. The class of $`0` is
+represented by $`1`, as in the LMFDB's display of hypergeometric parameters. -/
 noncomputable def rep (x : AddCircle (1 : ℚ)) : ℚ := AddCircle.equivIoc 1 0 x
 
-/-- The representative in `[0, 1)` of a class in `ℚ/ℤ`, Beukers–Heckman's normalisation. -/
+/-- The representative in $`[0, 1)` of a class in $`\mathbb{Q}/\mathbb{Z}`, Beukers–Heckman's
+normalisation. -/
 noncomputable def rep0 (x : AddCircle (1 : ℚ)) : ℚ := AddCircle.equivIco 1 0 x
 
 variable {x : AddCircle (1 : ℚ)} {q : ℚ}
@@ -97,7 +121,7 @@ theorem rep_injective : Function.Injective rep :=
 theorem rep_inj {y : AddCircle (1 : ℚ)} : rep x = rep y ↔ x = y :=
   rep_injective.eq_iff
 
-/-- A rational number is the representative of a class exactly when it lies in `(0, 1]` and
+/-- A rational number is the representative of a class exactly when it lies in $`(0, 1]` and
 lifts that class. -/
 theorem rep_eq_iff : rep x = q ↔ q ∈ Ioc (0 : ℚ) 1 ∧ (q : AddCircle (1 : ℚ)) = x := by
   constructor
@@ -109,7 +133,7 @@ theorem rep_eq_iff : rep x = q ↔ q ∈ Ioc (0 : ℚ) 1 ∧ (q : AddCircle (1 :
 theorem rep_coe_of_mem (hq : q ∈ Ioc (0 : ℚ) 1) : rep (q : AddCircle (1 : ℚ)) = q :=
   rep_eq_iff.2 ⟨hq, rfl⟩
 
-/-- The class of `0` is represented by `1`. -/
+/-- The class of $`0` is represented by $`1`. -/
 @[simp]
 theorem rep_zero : rep 0 = 1 :=
   rep_eq_iff.2 ⟨⟨one_pos, le_rfl⟩, AddCircle.coe_period _⟩
@@ -125,7 +149,7 @@ theorem rep0_nonneg (x : AddCircle (1 : ℚ)) : 0 ≤ rep0 x := (rep0_mem_Ico x)
 
 theorem rep0_lt_one (x : AddCircle (1 : ℚ)) : rep0 x < 1 := (rep0_mem_Ico x).2
 
-/-- The representative in `[0, 1)` lifts the class. -/
+/-- The representative in $`[0, 1)` lifts the class. -/
 @[simp]
 theorem coe_rep0 (x : AddCircle (1 : ℚ)) : ((rep0 x : ℚ) : AddCircle (1 : ℚ)) = x :=
   AddCircle.coe_equivIco
@@ -137,8 +161,8 @@ theorem rep0_injective : Function.Injective rep0 :=
 theorem rep0_inj {y : AddCircle (1 : ℚ)} : rep0 x = rep0 y ↔ x = y :=
   rep0_injective.eq_iff
 
-/-- A rational number is the representative in `[0, 1)` of a class exactly when it lies in
-`[0, 1)` and lifts that class. -/
+/-- A rational number is the representative in $`[0, 1)` of a class exactly when it lies in
+$`[0, 1)` and lifts that class. -/
 theorem rep0_eq_iff : rep0 x = q ↔ q ∈ Ico (0 : ℚ) 1 ∧ (q : AddCircle (1 : ℚ)) = x := by
   constructor
   · rintro rfl
@@ -149,7 +173,7 @@ theorem rep0_eq_iff : rep0 x = q ↔ q ∈ Ico (0 : ℚ) 1 ∧ (q : AddCircle (1
 theorem rep0_coe_of_mem (hq : q ∈ Ico (0 : ℚ) 1) : rep0 (q : AddCircle (1 : ℚ)) = q :=
   rep0_eq_iff.2 ⟨hq, rfl⟩
 
-/-- The class of `0` is represented by `0` in `[0, 1)`. -/
+/-- The class of $`0` is represented by $`0` in $`[0, 1)`. -/
 @[simp]
 theorem rep0_zero : rep0 0 = 0 :=
   rep0_eq_iff.2 ⟨⟨le_rfl, one_pos⟩, AddCircle.coe_zero _⟩
@@ -158,23 +182,23 @@ theorem rep0_zero : rep0 0 = 0 :=
 theorem rep0_eq_zero_iff : rep0 x = 0 ↔ x = 0 :=
   ⟨fun h ↦ rep0_injective (h.trans rep0_zero.symm), fun h ↦ h ▸ rep0_zero⟩
 
-/-- Away from the class of `0` the two representatives agree. -/
+/-- Away from the class of $`0` the two representatives agree. -/
 theorem rep_eq_rep0 (hx : x ≠ 0) : rep x = rep0 x := by
   refine rep_eq_iff.2 ⟨⟨?_, (rep0_lt_one x).le⟩, coe_rep0 x⟩
   exact (rep0_nonneg x).lt_of_ne' (by rwa [Ne, rep0_eq_zero_iff])
 
-/-- Negation reflects the representatives: `rep (-x) = 1 - rep0 x`. -/
+/-- Negation reflects the representatives: {lean}`rep (-x) = 1 - rep0 x`. -/
 theorem rep_neg (x : AddCircle (1 : ℚ)) : rep (-x) = 1 - rep0 x := by
   refine rep_eq_iff.2 ⟨⟨by linarith [rep0_lt_one x], by linarith [rep0_nonneg x]⟩, ?_⟩
   rw [AddCircle.coe_sub, AddCircle.coe_period, coe_rep0, zero_sub]
 
-/-- Negation reflects the representatives: `rep0 (-x) = 1 - rep x`. -/
+/-- Negation reflects the representatives: {lean}`rep0 (-x) = 1 - rep x`. -/
 theorem rep0_neg (x : AddCircle (1 : ℚ)) : rep0 (-x) = 1 - rep x := by
   refine rep0_eq_iff.2 ⟨⟨by linarith [rep_le_one x], by linarith [rep_pos x]⟩, ?_⟩
   rw [AddCircle.coe_sub, AddCircle.coe_period, coe_rep, zero_sub]
 
-/-- The representative of a sum is the sum of the representatives, reduced by `1` when it
-exceeds `1`. -/
+/-- The representative of a sum is the sum of the representatives, reduced by $`1` when it
+exceeds $`1`. -/
 theorem rep_add (x y : AddCircle (1 : ℚ)) :
     rep (x + y) = if rep x + rep y ≤ 1 then rep x + rep y else rep x + rep y - 1 := by
   have hx := rep_mem_Ioc x
@@ -187,14 +211,17 @@ theorem rep_add (x y : AddCircle (1 : ℚ)) :
 
 /-! ### Parameter pairs -/
 
-/-- A hypergeometric parameter pair: two multisets `α`, `β` of classes in `ℚ/ℤ` of the same
-cardinality, with no class in both. The local exponents of the hypergeometric equation at `0`
-and `∞` are read off `β` and `α`. -/
+/-- A hypergeometric parameter pair: two multisets
+{forward (full := TauCeti.Hypergeometric.Parameters.α)}`α`,
+{forward (full := TauCeti.Hypergeometric.Parameters.β)}`β` of classes in $`\mathbb{Q}/\mathbb{Z}` of
+the same cardinality, with no class in both. The local exponents of the hypergeometric equation at
+$`0` and $`\infty` are read off {forward (full := TauCeti.Hypergeometric.Parameters.β)}`β` and
+{forward (full := TauCeti.Hypergeometric.Parameters.α)}`α`. -/
 @[ext]
 structure Parameters where
-  /-- The top parameters, giving the local exponents at `∞`. -/
+  /-- The top parameters, giving the local exponents at $`\infty`. -/
   α : Multiset (AddCircle (1 : ℚ))
-  /-- The bottom parameters, giving the local exponents at `0`. -/
+  /-- The bottom parameters, giving the local exponents at $`0`. -/
   β : Multiset (AddCircle (1 : ℚ))
   card_eq : Multiset.card α = Multiset.card β
   disjoint : Disjoint α β
@@ -203,7 +230,7 @@ namespace Parameters
 
 variable (P : Parameters)
 
-/-- The degree `d` of a parameter pair, the common cardinality of `α` and `β`. -/
+/-- The degree $`d` of a parameter pair, the common cardinality of {name}`α` and {name}`β`. -/
 def degree : ℕ := Multiset.card P.α
 
 @[simp]
@@ -218,12 +245,12 @@ theorem degree_eq_zero_iff : P.degree = 0 ↔ P.α = 0 ∧ P.β = 0 := by
 theorem notMem_β_of_mem_α {a : AddCircle (1 : ℚ)} (ha : a ∈ P.α) : a ∉ P.β :=
   Multiset.disjoint_left.1 P.disjoint ha
 
-/-- A class of `α` has in `α + β` its multiplicity in `α`. -/
+/-- A class of {name}`α` has in $`\alpha + \beta` its multiplicity in {name}`α`. -/
 theorem count_add_of_mem_α {a : AddCircle (1 : ℚ)} (ha : a ∈ P.α) :
     (P.α + P.β).count a = P.α.count a := by
   rw [Multiset.count_add, Multiset.count_eq_zero.2 (P.notMem_β_of_mem_α ha), add_zero]
 
-/-- A class of `β` has in `α + β` its multiplicity in `β`. -/
+/-- A class of {name}`β` has in $`\alpha + \beta` its multiplicity in {name}`β`. -/
 theorem count_add_of_mem_β {a : AddCircle (1 : ℚ)} (ha : a ∈ P.β) :
     (P.α + P.β).count a = P.β.count a := by
   rw [Multiset.count_add, Multiset.count_eq_zero.2 (Multiset.disjoint_right.1 P.disjoint ha),
@@ -231,7 +258,7 @@ theorem count_add_of_mem_β {a : AddCircle (1 : ℚ)} (ha : a ∈ P.β) :
 
 /-! ### Swap -/
 
-/-- The swap `(α, β) ↦ (β, α)`. -/
+/-- The swap $`(\alpha, \beta) \mapsto (\beta, \alpha)`. -/
 def swap : Parameters where
   α := P.β
   β := P.α
@@ -254,7 +281,7 @@ theorem degree_swap : P.swap.degree = P.degree := P.card_β
 
 /-! ### Negation -/
 
-/-- The negation `(α, β) ↦ (-α, -β)`. -/
+/-- The negation $`(\alpha, \beta) \mapsto (-\alpha, -\beta)`. -/
 instance : Neg Parameters where
   neg P :=
     { α := P.α.map Neg.neg
@@ -282,7 +309,7 @@ theorem swap_neg : (-P).swap = -P.swap := (rfl)
 
 /-! ### Shifts -/
 
-/-- The shift `(α, β) ↦ (μ + α, μ + β)` by a class `μ`. -/
+/-- The shift $`(\alpha, \beta) \mapsto (\mu + \alpha, \mu + \beta)` by a class $`\mu`. -/
 instance : VAdd (AddCircle (1 : ℚ)) Parameters where
   vadd μ P :=
     { α := P.α.map (μ + ·)
@@ -297,7 +324,7 @@ theorem vadd_α (μ : AddCircle (1 : ℚ)) : (μ +ᵥ P).α = P.α.map (μ + ·)
 @[simp]
 theorem vadd_β (μ : AddCircle (1 : ℚ)) : (μ +ᵥ P).β = P.β.map (μ + ·) := (rfl)
 
-/-- Shifts form an additive action of `ℚ/ℤ` on parameter pairs. -/
+/-- Shifts form an additive action of $`\mathbb{Q}/\mathbb{Z}` on parameter pairs. -/
 instance : AddAction (AddCircle (1 : ℚ)) Parameters where
   zero_vadd P := by ext1 <;> simp
   add_vadd μ ν P := by ext1 <;> simp [Multiset.map_map, add_assoc]
@@ -316,12 +343,12 @@ theorem neg_vadd (μ : AddCircle (1 : ℚ)) : -(μ +ᵥ P) = -μ +ᵥ -P := by
 
 /-! ### The common denominator -/
 
-/-- The common denominator `N` of a parameter pair: the lcm of the additive orders of the
-classes in `α + β`, equivalently the least positive integer killing all of them
-(`isLeast_denominator`). -/
+/-- The common denominator $`N` of a parameter pair: the lcm of the additive orders of the
+classes in $`\alpha + \beta`, equivalently the least positive integer killing all of them
+({forward}`isLeast_denominator`). -/
 noncomputable def denominator : ℕ := ((P.α + P.β).map addOrderOf).lcm
 
-/-- The common denominator is the lcm of the additive orders of the classes in `α + β`. -/
+/-- The common denominator is the lcm of the additive orders of the classes in $`\alpha + \beta`. -/
 theorem denominator_eq_lcm : P.denominator = ((P.α + P.β).map addOrderOf).lcm := (rfl)
 
 /-- A natural number is a multiple of the common denominator exactly when it kills every class
@@ -350,8 +377,8 @@ theorem isLeast_denominator :
   ⟨⟨P.denominator_pos, P.denominator_dvd_iff.1 dvd_rfl⟩,
     fun _ hn ↦ Nat.le_of_dvd hn.1 (P.denominator_dvd_iff.2 hn.2)⟩
 
-/-- The common denominator is `1` exactly for the empty pair: a nonempty pair has a class in
-`α` and a different one in `β`, so not every class is `0`. -/
+/-- The common denominator is $`1` exactly for the empty pair: a nonempty pair has a class in
+{name}`α` and a different one in {name}`β`, so not every class is $`0`. -/
 theorem denominator_eq_one_iff : P.denominator = 1 ↔ P.degree = 0 := by
   constructor
   · intro h
@@ -377,8 +404,9 @@ theorem denominator_neg : (-P).denominator = P.denominator := by
 
 /-! ### Scaling by units -/
 
-/-- The scaling `(α, β) ↦ (uα, uβ)` by an integer `u` prime to the common denominator. Such a
-`u` is injective on the classes of the pair, which keeps the scaled multisets disjoint. -/
+/-- The scaling $`(\alpha, \beta) \mapsto (u\alpha, u\beta)` by an integer {lean}`u` prime to the
+common denominator. Such a {lean}`u` is injective on the classes of the pair, which keeps the scaled
+multisets disjoint. -/
 def scale {u : ℤ} (hu : IsCoprime u P.denominator) : Parameters where
   α := P.α.map (u • ·)
   β := P.β.map (u • ·)
@@ -429,7 +457,7 @@ theorem scale_one : P.scale (u := 1) isCoprime_one_left = P := by
 theorem scale_neg_one : P.scale (u := -1) isCoprime_one_left.neg_left = -P := by
   ext1 <;> simp
 
-/-- Scaling by `u` and then by `v` is scaling by `v * u`. -/
+/-- Scaling by {lean}`u` and then by {lean}`v` is scaling by $`v \cdot u`. -/
 theorem scale_scale {v : ℤ} (hv : IsCoprime v (P.scale hu).denominator) :
     (P.scale hu).scale hv =
       P.scale (u := v * u) (IsCoprime.mul_left (P.denominator_scale hu ▸ hv) hu) := by
@@ -444,7 +472,7 @@ theorem neg_scale : -(P.scale hu) = (-P).scale (P.denominator_neg ▸ hu) := by
 
 /-! ### Galois stability -/
 
-/-- A parameter pair is *Galois stable* when every scaling by an integer prime to the common
+/-- A parameter pair is _Galois stable_ when every scaling by an integer prime to the common
 denominator fixes it. The Galois-stable pairs are exactly the pairs of a cyclotomic datum. -/
 def IsGaloisStable : Prop :=
   ∀ (u : ℤ) (hu : IsCoprime u P.denominator), P.scale hu = P
@@ -466,7 +494,7 @@ theorem isGaloisStable_neg : (-P).IsGaloisStable ↔ P.IsGaloisStable := by
   intro Q hQ u hu
   rw [← Q.neg_scale (Q.denominator_neg ▸ hu), hQ.scale_eq]
 
-/-- A Galois-stable pair is fixed by negation, which is scaling by `-1`. -/
+/-- A Galois-stable pair is fixed by negation, which is scaling by $`-1`. -/
 theorem IsGaloisStable.neg_eq {P : Parameters} (hP : P.IsGaloisStable) : -P = P :=
   P.scale_neg_one.symm.trans (hP.scale_eq _)
 

@@ -12,37 +12,41 @@ public import TauCeti.NumberTheory.Height.Matrix
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights under linear coordinate changes
 
-Over a field `K` with admissible absolute values, a linear change of coordinates moves the
+Over a field $`K` with admissible absolute values, a linear change of coordinates moves the
 logarithmic height of a tuple, or of a point of projective space, by a bounded amount. For an
-invertible matrix `T`, the heights of `T *ᵥ x` and `x` differ by at most
-`totalWeight K * log #n` plus the larger of the entry heights of `T` and `T⁻¹`. More generally,
-an injective linear map `f : K^ι → K^ι'` induces a map of projective spaces along which the
-logarithmic height changes boundedly, since `f` has a linear left inverse. In the language of
-height classes, `f` pulls the class of the logarithmic height on `ℙ(K^ι')` back to the class of
-the logarithmic height on `ℙ(K^ι)`: the class of the height does not depend on the choice of
-linear coordinates.
+invertible matrix $`T`, the heights of $`T x` and $`x` differ by at most
+$`\operatorname{totalWeight}(K) \cdot \log \#n` plus the larger of the entry heights of $`T` and
+$`T^{-1}`. More generally, an injective linear map $`f \colon K^{\iota} \to K^{\iota'}` induces a
+map of projective spaces along which the logarithmic height changes boundedly, since $`f` has a
+linear left inverse. In the language of height classes, $`f` pulls the class of the logarithmic
+height on $`\mathbb{P}(K^{\iota'})` back to the class of the logarithmic height on
+$`\mathbb{P}(K^{\iota})`: the class of the height does not depend on the choice of linear
+coordinates.
 
-The bounds are stated for Mathlib's relative height `Height.logHeight`. The explicit constant
-depends on the matrices only through their entry heights and `totalWeight K`. On passing to a
-finite extension `L` of a number field `K`, both are multiplied by `[L : K]`
-(`Matrix.logHeight_map_algebraMap` and `NumberField.totalWeight_eq_finrank`), so after dividing
-by the degree the constant does not depend on `L`.
+The bounds are stated for Mathlib's relative height {name}`Height.logHeight`. The explicit constant
+depends on the matrices only through their entry heights and $`\operatorname{totalWeight}(K)`. On
+passing to a finite extension $`L` of a number field $`K`, both are multiplied by $`[L : K]`
+({name}`Matrix.logHeight_map_algebraMap` and {name}`NumberField.totalWeight_eq_finrank`), so after
+dividing by the degree the constant does not depend on $`L`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.abs_logHeight_mulVec_sub_le`: an invertible matrix changes the
+* {forward}`Matrix.GeneralLinearGroup.abs_logHeight_mulVec_sub_le`: an invertible matrix changes the
   logarithmic height of a tuple by at most an explicit constant.
-* `Projectivization.exists_abs_logHeight_map_sub_le`: an injective linear map changes the
+* {forward}`Projectivization.exists_abs_logHeight_map_sub_le`: an injective linear map changes the
   logarithmic height of projective points boundedly.
-* `TauCeti.HeightClass.pullback_map_mk_logHeight`: the same statement for height classes.
+* {forward}`TauCeti.HeightClass.pullback_map_mk_logHeight`: the same statement for height classes.
 
 ## References
 
-* B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, Enseign. Math. 52
+* B. Conrad, _Chow's K/k-image and K/k-trace, and the Lang–Néron theorem_, Enseign. Math. 52
   (2006), §9.
 -/
 
@@ -56,9 +60,9 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Invertible coordinate changes move heights boundedly.** An invertible matrix `T` changes
-the logarithmic height of a tuple by at most `totalWeight K * log #n` plus the larger of the
-entry heights of `T` and `T⁻¹`. -/
+/-- *Invertible coordinate changes move heights boundedly.* An invertible matrix {lean}`T` changes
+the logarithmic height of a tuple by at most {lean}`totalWeight K * Real.log (Nat.card n)` plus the
+larger of the entry heights of {lean}`T` and $`T^{-1}`. -/
 theorem abs_logHeight_mulVec_sub_le (T : GL n K) (x : n → K) :
     |Height.logHeight ((T : Matrix n n K) *ᵥ x) - Height.logHeight x| ≤
       totalWeight K * Real.log (Nat.card n) +
@@ -72,9 +76,9 @@ namespace Projectivization
 
 variable {ι ι' : Type*} [Finite ι] [Finite ι']
 
-/-- **Injective linear maps move projective heights boundedly.** An injective linear map
-`f : K^ι → K^ι'` changes the logarithmic height of points of projective space by a bounded
-amount along the induced map `ℙ(K^ι) → ℙ(K^ι')`. -/
+/-- *Injective linear maps move projective heights boundedly.* An injective linear map
+$`f \colon K^{\iota} \to K^{\iota'}` changes the logarithmic height of points of projective space by
+a bounded amount along the induced map $`\mathbb{P}(K^{\iota}) \to \mathbb{P}(K^{\iota'})`. -/
 theorem exists_abs_logHeight_map_sub_le {f : (ι → K) →ₗ[K] (ι' → K)}
     (hf : Function.Injective f) :
     ∃ C, ∀ x : Projectivization K (ι → K), |(map f hf x).logHeight - x.logHeight| ≤ C := by
@@ -95,7 +99,7 @@ namespace TauCeti.HeightClass
 
 variable {ι ι' : Type*} [Finite ι] [Finite ι']
 
-/-- **The class of the projective height is independent of linear coordinates.** Along the map
+/-- *The class of the projective height is independent of linear coordinates.* Along the map
 of projective spaces induced by an injective linear map, the class of the logarithmic height
 pulls back to the class of the logarithmic height. -/
 theorem pullback_map_mk_logHeight {f : (ι → K) →ₗ[K] (ι' → K)} (hf : Function.Injective f) :

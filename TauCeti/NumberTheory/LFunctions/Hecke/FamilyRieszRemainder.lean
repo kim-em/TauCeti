@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Hecke.RieszRemainder
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # First Riesz remainders of weighted families
 
@@ -16,8 +18,8 @@ finitely supported real linear combinations. Inversion leaves the family remaind
 for symmetric weights one can instead sum the complex remainders without taking real parts.
 The growth and integrability estimates allow Mellin transforms of these weighted remainders.
 
-The real-part normalization over `ℚ` is that of Levent Alpöge's `Deduction.Gm`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The real-part normalization over $`\mathbb{Q}` is that of Levent Alpöge's Deduction.Gm development
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -96,15 +98,15 @@ theorem exists_abs_familyRieszRemainder_le_rpow_of_forall (w : PrimitiveRayClass
   rw [abs_mul, mul_assoc]
   exact mul_le_mul_of_nonneg_left ((abs_re_le_norm _).trans (hC ψ y hy)) (abs_nonneg _)
 
-/-- On `y ≥ 1` the family remainder grows at most quadratically. -/
+/-- On $`y \ge 1` the family remainder grows at most quadratically. -/
 theorem exists_abs_familyRieszRemainder_le_sq (w : PrimitiveRayClassCharacter K →₀ ℝ) :
     ∃ C : ℝ, ∀ y ≥ 1, |familyRieszRemainder K w y| ≤ C * y ^ 2 := by
   obtain ⟨C, hC⟩ := exists_abs_familyRieszRemainder_le_rpow_of_forall K (a := 1) (σ := 2) w
     (fun ψ _ ↦ ψ.exists_norm_rieszRemainder_le_rpow (by norm_num))
   exact ⟨C, fun y hy ↦ by simpa only [Real.rpow_two] using hC y hy⟩
 
-/-- The family remainder has an absolutely integrable Mellin integrand above `1` on
-`Re s > 1`. -/
+/-- The family remainder has an absolutely integrable Mellin integrand above $`1` on
+$`\operatorname{Re} s > 1`. -/
 theorem integrableOn_familyRieszRemainder_mul_cpow (w : PrimitiveRayClassCharacter K →₀ ℝ)
     {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ (familyRieszRemainder K w y : ℂ) * (y : ℂ) ^ (-s - 1))

@@ -13,69 +13,76 @@ import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.FieldTheory.Separable.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The places of a finite extension of a generalized global field
 
-Let `K` be a generalized global field and `L / K` a finite extension. This file builds the family
-of absolute values of `L` that extends the one of `K`, and proves its product formula, giving
-`Height.GeneralizedGlobalField.extendAbsValues K L : Height.AdmissibleAbsValues L`
-(Conrad, §8). Every place `v` of `K` is replaced by
-the places `w ∣ v` of `L`, and each `w` carries the local degree `[L_w : K_v]`: an archimedean `w`
-restricts to `v` itself on `K` and is counted with multiplicity `[L_w : K_v]`, while a
-nonarchimedean `w` is normalized so that its restriction to `K` is `v ^ [L_w : K_v]`:
+Let $`K` be a generalized global field and $`L / K` a finite extension. This file builds the family
+of absolute values of $`L` that extends the one of $`K`, and proves its product formula, giving
+{forward}`Height.GeneralizedGlobalField.extendAbsValues` applied to $`K` and $`L`, a
+{name}`Height.AdmissibleAbsValues` structure on $`L` (Conrad, §8). Every place $`v` of $`K` is
+replaced by the places $`w \mid v` of $`L`, and each $`w` carries the local degree $`[L_w : K_v]`:
+an archimedean $`w` restricts to $`v` itself on $`K` and is counted with multiplicity
+$`[L_w : K_v]`, while a nonarchimedean $`w` is normalized so that its restriction to $`K` is
+$`v^{[L_w : K_v]}`:
 
-* An archimedean member `v` of `archAbsVal` is a power `v₀ ^ t` of an infinite place `v₀` of `K`
-  (`AbsoluteValue.apply_eq_infinitePlace_rpow`). Above it, `L` gets the absolute values
-  `w ^ t` for the infinite places `w ∣ v₀` (`AbsoluteValue.archExtension`), which restrict to `v`
-  itself. The local degree `[L_w : K_v] = m_w / m_{v₀}` is instead recorded as a multiplicity
-  (`Height.GeneralizedGlobalField.extendArch`, `Height.GeneralizedGlobalField.count_extendArch`),
-  as for the archimedean places of a number field: a complex place `w` above a real `v₀` is
-  counted twice.
-* A nonarchimedean member `v` of `nonarchAbsVal` has one place of `L` above it for each maximal
-  ideal `P` of `K_v ⊗[K] L`, normalized as the absolute value of the local norm,
-  `|y|_w = |N_{L_P / K_v} y|_v` (`AbsoluteValue.normalizedExtension`,
-  `Height.GeneralizedGlobalField.extendNonarch`). Different pairs `(v, P)` give different absolute
-  values, because the nonarchimedean members of `K` are pairwise inequivalent and nontrivial
-  (`Height.GeneralizedGlobalField.extendNonarch_injective`).
+* An archimedean member $`v` of {name (full := Height.AdmissibleAbsValues.archAbsVal)}`archAbsVal`
+  is a power $`v_0^t` of an infinite place $`v_0` of $`K`
+  ({name}`AbsoluteValue.apply_eq_infinitePlace_rpow`). Above it, $`L` gets the absolute values
+  $`w^t` for the infinite places $`w \mid v_0` ({name}`AbsoluteValue.archExtension`), which restrict
+  to $`v` itself. The local degree $`[L_w : K_v] = m_w / m_{v_0}` is instead recorded as a
+  multiplicity ({forward}`Height.GeneralizedGlobalField.extendArch`,
+  {forward}`Height.GeneralizedGlobalField.count_extendArch`), as for the archimedean places of a
+  number field: a complex place $`w` above a real $`v_0` is counted twice.
+* A nonarchimedean member $`v` of
+  {name (full := Height.AdmissibleAbsValues.nonarchAbsVal)}`nonarchAbsVal` has one place of $`L`
+  above it for each maximal ideal $`P` of $`K_v \otimes_{K} L`, normalized as the absolute value of
+  the local norm, $`|y|_w = |N_{L_P / K_v} y|_v` ({name}`AbsoluteValue.normalizedExtension`,
+  {forward}`Height.GeneralizedGlobalField.extendNonarch`). Different pairs $`(v, P)` give different
+  absolute values, because the nonarchimedean members of $`K` are pairwise inequivalent and
+  nontrivial ({forward}`Height.GeneralizedGlobalField.extendNonarch_injective`).
 
-The product formula over `L` follows from the one over `K` applied to the norm `N_{L/K} y`: the
-places above `v` multiply to `v (N_{L/K} y)`. At an archimedean `v` this is the norm formula
-`AbsoluteValue.prod_archExtension_pow_mult`. At a nonarchimedean `v` it is the local norm formula
-`AbsoluteValue.prod_normalizedExtension`, which needs `K_v ⊗[K] L` to be reduced; this is where the
-separability of the completions of a generalized global field, its excellence, is used. Only
-finitely many places of `L` differ from `1` at a nonzero `y`, because at all but finitely many `v`
-the minimal polynomials of `y` and `y⁻¹` have `v`-integral coefficients
-(`AbsoluteValue.extension_apply_le_one_of_coeff_minpoly`).
+The product formula over $`L` follows from the one over $`K` applied to the norm $`N_{L/K} y`: the
+places above $`v` multiply to $`v (N_{L/K} y)`. At an archimedean $`v` this is the norm formula
+{name}`AbsoluteValue.prod_archExtension_pow_mult`. At a nonarchimedean $`v` it is the local norm
+formula {name}`AbsoluteValue.prod_normalizedExtension`, which needs $`K_v \otimes_{K} L` to be
+reduced; this is where the separability of the completions of a generalized global field, its
+excellence, is used. Only finitely many places of $`L` differ from $`1` at a nonzero $`y`, because
+at all but finitely many $`v` the minimal polynomials of $`y` and $`y^{-1}` have $`v`-integral
+coefficients ({name}`AbsoluteValue.extension_apply_le_one_of_coeff_minpoly`).
 
-The archimedean multiplicities above `v` add up to `[L : K]`
-(`Height.GeneralizedGlobalField.card_extendArch`), so the total weight of `L` is `[L : K]` times
-that of `K` (`Height.GeneralizedGlobalField.totalWeight_extendAbsValues`).
+The archimedean multiplicities above $`v` add up to $`[L : K]`
+({forward}`Height.GeneralizedGlobalField.card_extendArch`), so the total weight of $`L` is
+$`[L : K]` times that of $`K`
+({forward}`Height.GeneralizedGlobalField.totalWeight_extendAbsValues`).
 
 ## Main definitions
 
-* `Height.GeneralizedGlobalField.extendArch L v`: the archimedean absolute values of `L` above
-  `v`, with their local degrees as multiplicities.
-* `Height.GeneralizedGlobalField.extendNonarch L i`: the normalized nonarchimedean absolute value
-  of `L` attached to a nonarchimedean member `v` of the family of `K` and a maximal ideal of
-  `K_v ⊗[K] L`.
-* `Height.GeneralizedGlobalField.extendAbsValues K L`: the admissible family of absolute values of
-  `L` formed by these.
+* {forward}`Height.GeneralizedGlobalField.extendArch` applied to $`L` and $`v`: the archimedean
+  absolute values of $`L` above $`v`, with their local degrees as multiplicities.
+* {forward}`Height.GeneralizedGlobalField.extendNonarch` at $`i` (over $`L`): the normalized
+  nonarchimedean absolute value of $`L` attached to a nonarchimedean member $`v` of the family of
+  $`K` and a maximal ideal of $`K_v \otimes_{K} L`.
+* {forward}`Height.GeneralizedGlobalField.extendAbsValues` applied to $`K` and $`L`: the admissible
+  family of absolute values of $`L` formed by these.
 
 ## Main results
 
-* `Height.GeneralizedGlobalField.prod_map_extendArch`,
-  `Height.GeneralizedGlobalField.finprod_extendNonarch`: the places of `L` above the archimedean,
-  respectively nonarchimedean, members of the family of `K` multiply to the corresponding product
-  over `K` at the norm.
-* `Height.GeneralizedGlobalField.liesOver_of_mem_extendArch`,
-  `Height.GeneralizedGlobalField.extendNonarch_algebraMap`: on `K`, an archimedean member of the
-  family of `L` is the member of `K` below it, and a nonarchimedean one is the member below it
-  raised to the local degree.
+* {forward}`Height.GeneralizedGlobalField.prod_map_extendArch`,
+  {forward}`Height.GeneralizedGlobalField.finprod_extendNonarch`: the places of $`L` above the
+  archimedean, respectively nonarchimedean, members of the family of $`K` multiply to the
+  corresponding product over $`K` at the norm.
+* {forward}`Height.GeneralizedGlobalField.liesOver_of_mem_extendArch`,
+  {forward}`Height.GeneralizedGlobalField.extendNonarch_algebraMap`: on $`K`, an archimedean member
+  of the family of $`L` is the member of $`K` below it, and a nonarchimedean one is the member below
+  it raised to the local degree.
 
 ## References
 
-* B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, Enseign. Math. 52
+* B. Conrad, _Chow's K/k-image and K/k-trace, and the Lang–Néron theorem_, Enseign. Math. 52
   (2006), §8, pp. 27–29.
 -/
 
@@ -94,11 +101,12 @@ variable {K : Type*} [Field K] (L : Type*) [Field L] [Algebra K L] [FiniteDimens
 /-! ### Archimedean places -/
 
 open Classical in
-/-- The archimedean absolute values of `L` above an absolute value `v` of `K`, each counted with its
-local degree. If `v` is archimedean, with infinite place `v₀` (`AbsoluteValue.infinitePlace`), these
-are the absolute values `AbsoluteValue.archExtension hv w` for the infinite places `w ∣ v₀` of `L`,
-each with multiplicity `m_w / m_{v₀}`: two for a complex place above a real one, and one otherwise.
-If `v` is nonarchimedean there are none. -/
+/-- The archimedean absolute values of {lean}`L` above an absolute value {lean}`v` of {lean}`K`,
+each counted with its local degree. If {lean}`v` is archimedean, with infinite place $`v_0`
+({name}`AbsoluteValue.infinitePlace`), these are the absolute values
+{name}`AbsoluteValue.archExtension` applied to $`hv` and $`w` for the infinite places $`w \mid v_0`
+of {lean}`L`, each with multiplicity $`m_w / m_{v_0}`: two for a complex place above a real one, and
+one otherwise. If {lean}`v` is nonarchimedean there are none. -/
 def extendArch (v : AbsoluteValue K ℝ) : Multiset (AbsoluteValue L ℝ) :=
   if hv : IsNonarchimedean v then 0 else
     (InfinitePlace.finite_placesOver (F := L) (v.infinitePlace hv)).toFinset.val.bind fun w ↦
@@ -114,8 +122,9 @@ theorem extendArch_of_not_isNonarchimedean {v : AbsoluteValue K ℝ} (hv : ¬ Is
         Multiset.replicate (w.mult / (v.infinitePlace hv).mult) (archExtension hv w) := by
   simp only [extendArch, hv, dite_false]
 
-/-- The absolute values of `L` above an archimedean `v` are the `AbsoluteValue.archExtension hv w`
-with `w` an infinite place of `L` above the infinite place of `v`. -/
+/-- The absolute values of {lean}`L` above an archimedean {lean}`v` are the
+{name}`AbsoluteValue.archExtension` applied to $`hv` and $`w` with $`w` an infinite place of
+{lean}`L` above the infinite place of {lean}`v`. -/
 theorem mem_extendArch_iff {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v)
     {u : AbsoluteValue L ℝ} :
     u ∈ extendArch L v ↔ ∃ w : InfinitePlace L, w.LiesOver (v.infinitePlace hv) ∧
@@ -127,8 +136,8 @@ theorem mem_extendArch_iff {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v
     ⟨w, hw, ⟨InfinitePlace.mult_ne_zero, ?_⟩, hu.symm⟩⟩
   exact Nat.le_of_dvd InfinitePlace.mult_pos (InfinitePlace.mult_dvd_mult_of_liesOver w _)
 
-/-- Every absolute value of `L` above `v` in `extendArch L v` lies over `v`; in particular it agrees
-with `v` on `K`. -/
+/-- Every absolute value of {lean}`L` above {lean}`v` in {lean}`extendArch L v` lies over {lean}`v`;
+in particular it agrees with {lean}`v` on {lean}`K`. -/
 theorem liesOver_of_mem_extendArch {v : AbsoluteValue K ℝ} {u : AbsoluteValue L ℝ}
     (hu : u ∈ extendArch L v) : u.LiesOver v := by
   by_cases hv : IsNonarchimedean v
@@ -136,9 +145,9 @@ theorem liesOver_of_mem_extendArch {v : AbsoluteValue K ℝ} {u : AbsoluteValue 
   obtain ⟨w, hw, rfl⟩ := (mem_extendArch_iff L hv).mp hu
   infer_instance
 
-/-- For an infinite place `w` of `L` above the infinite place `v₀` of an archimedean `v`, the
-absolute value `AbsoluteValue.archExtension hv w` occurs in `extendArch L v` with multiplicity the
-local degree `m_w / m_{v₀}`. -/
+/-- For an infinite place {lean}`w` of {lean}`L` above the infinite place $`v_0` of an archimedean
+{lean}`v`, the absolute value {lean}`AbsoluteValue.archExtension hv w` occurs in
+{lean}`extendArch L v` with multiplicity the local degree $`m_w / m_{v_0}`. -/
 theorem count_extendArch [DecidableEq (AbsoluteValue L ℝ)] {v : AbsoluteValue K ℝ}
     (hv : ¬ IsNonarchimedean v) (w : InfinitePlace L) [w.LiesOver (v.infinitePlace hv)] :
     (extendArch L v).count (archExtension hv w) = w.mult / (v.infinitePlace hv).mult := by
@@ -146,8 +155,8 @@ theorem count_extendArch [DecidableEq (AbsoluteValue L ℝ)] {v : AbsoluteValue 
   classical
   simp [Multiset.count_replicate, Finset.sum_ite_eq', ‹w.LiesOver (v.infinitePlace hv)›]
 
-/-- The local degrees `m_w / m_{v₀}` of the infinite places `w` above the infinite place `v₀` of an
-archimedean `v` add up to `[L : K]`. -/
+/-- The local degrees $`m_w / m_{v_0}` of the infinite places $`w` above the infinite place $`v_0`
+of an archimedean {lean}`v` add up to $`[L : K]`. -/
 theorem card_extendArch {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
     Multiset.card (extendArch L v) = finrank K L := by
   let v₀ := v.infinitePlace hv
@@ -161,8 +170,9 @@ theorem card_extendArch {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) :
     have : w.LiesOver v₀ := by simpa using hw
     exact InfinitePlace.mult_mul_div_mult_of_liesOver w v₀
 
-/-- **The norm formula at an archimedean place.** The absolute values of `L` above an archimedean
-`v`, counted with their local degrees, multiply at `y` to `v (N_{L/K} y)`. -/
+/-- *The norm formula at an archimedean place.* The absolute values of {lean}`L` above an
+archimedean {lean}`v`, counted with their local degrees, multiply at {lean}`y` to $`v (N_{L/K} y)`.
+-/
 theorem prod_map_extendArch {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) (y : L) :
     ((extendArch L v).map (· y)).prod = v (Algebra.norm K y) := by
   let v₀ := v.infinitePlace hv
@@ -183,9 +193,9 @@ theorem prod_map_extendArch {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean 
 /-! ### Nonarchimedean places -/
 
 variable {L} in
-/-- The normalized nonarchimedean absolute value of `L` attached to a nonarchimedean member `v` of
-an admissible family of `K` and a maximal ideal `P` of `v.Completion ⊗[K] L`: the absolute value
-`|N_{L_P / K_v} ·|_v` (`AbsoluteValue.normalizedExtension`). -/
+/-- The normalized nonarchimedean absolute value of {lean}`L` attached to a nonarchimedean member
+$`v` of an admissible family of {lean}`K` and a maximal ideal $`P` of $`K_v \otimes_{K} L`: the
+absolute value $`|N_{L_P / K_v} \cdot|_v` ({name}`AbsoluteValue.normalizedExtension`). -/
 def extendNonarch [AdmissibleAbsValues K]
     (i : Σ v : ↥(nonarchAbsVal : Set (AbsoluteValue K ℝ)),
       MaximalSpectrum (v.val.Completion ⊗[K] L)) :
@@ -196,8 +206,8 @@ section AdmissibleAbsValues
 
 variable [AdmissibleAbsValues K]
 
-/-- `Height.GeneralizedGlobalField.extendNonarch L ⟨v, P⟩` is the normalized extension of `v`
-attached to `P`. -/
+/-- {name}`Height.GeneralizedGlobalField.extendNonarch` at $`\langle v, P \rangle` (over $`L`) is
+the normalized extension of $`v` attached to $`P`. -/
 @[simp]
 theorem extendNonarch_apply
     (i : Σ v : ↥(nonarchAbsVal : Set (AbsoluteValue K ℝ)),
@@ -206,8 +216,8 @@ theorem extendNonarch_apply
     extendNonarch i y = normalizedExtension (isNonarchimedean _ i.fst.property) i.snd y :=
   (rfl)
 
-/-- `Height.GeneralizedGlobalField.extendNonarch L ⟨v, P⟩` restricts on `K` to `v` raised to the
-local degree `[L_P : K_v]`. -/
+/-- {name}`Height.GeneralizedGlobalField.extendNonarch` at $`\langle v, P \rangle` (over $`L`)
+restricts on {lean}`K` to $`v` raised to the local degree $`[L_P : K_v]`. -/
 theorem extendNonarch_algebraMap
     (i : Σ v : ↥(nonarchAbsVal : Set (AbsoluteValue K ℝ)),
       MaximalSpectrum (v.val.Completion ⊗[K] L))
@@ -216,8 +226,8 @@ theorem extendNonarch_algebraMap
       i.fst.val a ^ finrank i.fst.val.Completion (i.fst.val.Completion ⊗[K] L ⧸ i.snd.asIdeal) :=
   normalizedExtension_algebraMap _ _ a
 
-/-- At a nonzero `y ∈ L`, only finitely many of the absolute values
-`Height.GeneralizedGlobalField.extendNonarch L i` differ from `1`. -/
+/-- At a nonzero $`y \in L`, only finitely many of the absolute values
+{forward}`Height.GeneralizedGlobalField.extendNonarch` at $`i` (over $`L`) differ from $`1`. -/
 theorem finite_mulSupport_extendNonarch {y : L} (hy : y ≠ 0) :
     (mulSupport fun i ↦ extendNonarch (K := K) i y).Finite := by
   -- The members `v` of `K` at which some coefficient of a polynomial `r` exceeds `1`.
@@ -253,7 +263,7 @@ end AdmissibleAbsValues
 
 variable [GeneralizedGlobalField K]
 
-/-- Different pairs `(v, P)` give different nonarchimedean absolute values of `L`. -/
+/-- Different pairs $`(v, P)` give different nonarchimedean absolute values of {lean}`L`. -/
 theorem extendNonarch_injective : Injective (extendNonarch (K := K) (L := L)) := by
   rintro ⟨v, P⟩ ⟨v', P'⟩ h
   -- On `K` the two absolute values are powers of `v` and of `v'`, so `v` and `v'` are equivalent,
@@ -275,9 +285,9 @@ theorem extendNonarch_injective : Injective (extendNonarch (K := K) (L := L)) :=
   obtain rfl := normalizedExtension_injective (isNonarchimedean _ v.property) hP
   rfl
 
-/-- **The norm formula at the nonarchimedean places.** At a nonzero `y ∈ L`, the product of the
-nonarchimedean absolute values `Height.GeneralizedGlobalField.extendNonarch L i` is the product of
-the nonarchimedean members of the family of `K` at `N_{L/K} y`. -/
+/-- *The norm formula at the nonarchimedean places.* At a nonzero $`y \in L`, the product of the
+nonarchimedean absolute values {forward}`Height.GeneralizedGlobalField.extendNonarch` at $`i` (over
+$`L`) is the product of the nonarchimedean members of the family of {lean}`K` at $`N_{L/K} y`. -/
 theorem finprod_extendNonarch {y : L} (hy : y ≠ 0) :
     ∏ᶠ i, extendNonarch (K := K) i y =
       ∏ᶠ v : (nonarchAbsVal : Set (AbsoluteValue K ℝ)), v.val (Algebra.norm K y) := by
@@ -294,12 +304,12 @@ theorem finprod_extendNonarch {y : L} (hy : y ≠ 0) :
 /-! ### The admissible family -/
 
 variable (K) in
-/-- **The places of a finite extension.** For a generalized global field `K` and a finite extension
-`L / K`, the admissible family of absolute values of `L` whose archimedean members are those above
-the archimedean members of `K`, with their local degrees as multiplicities
-(`Height.GeneralizedGlobalField.extendArch`), and whose nonarchimedean members are the normalized
-absolute values above the nonarchimedean members of `K`
-(`Height.GeneralizedGlobalField.extendNonarch`). -/
+/-- *The places of a finite extension.* For a generalized global field {lean}`K` and a finite
+extension $`L / K`, the admissible family of absolute values of {lean}`L` whose archimedean members
+are those above the archimedean members of {lean}`K`, with their local degrees as multiplicities
+({name}`Height.GeneralizedGlobalField.extendArch`), and whose nonarchimedean members are the
+normalized absolute values above the nonarchimedean members of {lean}`K`
+({name}`Height.GeneralizedGlobalField.extendNonarch`). -/
 @[instance_reducible]
 def extendAbsValues : AdmissibleAbsValues L where
   archAbsVal := (archAbsVal : Multiset (AbsoluteValue K ℝ)).bind (extendArch L)
@@ -336,7 +346,7 @@ theorem nonarchAbsVal_extendAbsValues :
   (rfl)
 
 /-- Group a finitely supported product over the extended nonarchimedean places by
-the place of `K` below each one. -/
+the place of {lean}`K` below each one. -/
 theorem finprod_nonarchAbsVal_extendAbsValues {M : Type*} [CommMonoid M]
     (f : AbsoluteValue L ℝ → M)
     (hf : (fun w : (extendAbsValues K L).nonarchAbsVal ↦ f w.val).HasFiniteMulSupport) :
@@ -349,9 +359,9 @@ theorem finprod_nonarchAbsVal_extendAbsValues {M : Type*} [CommMonoid M]
   have hs := hf.comp_of_injective e.injective
   exact TauCeti.finprod_sigma _ hs
 
-/-- The total weight of the extended family is `[L : K]` times the total weight of `K`: the
-archimedean places of `L` above each archimedean member of `K` have local degrees adding up to
-`[L : K]`. -/
+/-- The total weight of the extended family is $`[L : K]` times the total weight of {lean}`K`: the
+archimedean places of {lean}`L` above each archimedean member of {lean}`K` have local degrees adding
+up to $`[L : K]`. -/
 theorem totalWeight_extendAbsValues :
     @totalWeight L _ (extendAbsValues K L) = finrank K L * totalWeight K := by
   have h : ∀ v ∈ (archAbsVal : Multiset (AbsoluteValue K ℝ)),

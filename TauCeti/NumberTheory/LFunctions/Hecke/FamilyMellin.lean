@@ -9,6 +9,8 @@ public import TauCeti.Data.Finsupp.SymmetrizeInv
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.FiniteSum
 public import TauCeti.NumberTheory.LFunctions.Hecke.RieszMellin
 
+set_option doc.verso true
+
 /-!
 # Pole data for the Riesz Mellin expression of a Hecke family
 
@@ -17,11 +19,11 @@ parts of the Riesz remainders. At a point where the individual L-functions have 
 nonnegative weights prevent cancellation: the residues are nonnegative multiples of the
 same complex factor. At real points strictly between zero and one this factor is positive.
 
-The inverse-paired normalization and its use in Landau's theorem follow L. Alpöge's
-`Deduction.Gm` (`DedekindLFunctions/CharFamily.lean`) and `Deduction.poleData`
-(`DedekindLFunctions/LandauTheorems/poleData.lean`) for Dirichlet characters, in
-`src/Development/AutomorphicArithmetic/` of his
-[Lean formalization](https://github.com/leanprover-community/riemann-hypothesis).
+The inverse-paired normalization and its use in Landau's theorem follow L. Alpöge's the definition
+Deduction.Gm (file DedekindLFunctions/CharFamily.lean) and the definition Deduction.poleData (file
+DedekindLFunctions/LandauTheorems/poleData.lean) for Dirichlet characters, in the directory
+src/Development/AutomorphicArithmetic of his [Lean
+formalization](https://github.com/leanprover-community/riemann-hypothesis).
 -/
 
 public section
@@ -99,7 +101,7 @@ theorem neg_one_le_meromorphicOrderAt_heckeFamilyRieszRemainderMellin
     (fun ψ _ ↦ meromorphic_heckeLFunctionC ψ.character) hz
 
 /-- The residue of the family expression is the weighted sum of the individual orders, using
-the symmetrized weights, divided by `z * (1 - z)`. An infinite order contributes zero. -/
+the symmetrized weights, divided by $`z \cdot (1 - z)`. An infinite order contributes zero. -/
 theorem residue_heckeFamilyRieszRemainderMellin
     (w : PrimitiveRayClassCharacter K →₀ ℝ) {z : ℂ} (hz : z ≠ 0) :
     Contour.residue (heckeFamilyRieszRemainderMellin w) z =

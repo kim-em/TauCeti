@@ -9,16 +9,20 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.RayClass
 public import TauCeti.NumberTheory.LFunctions.Dirichlet.Basic
 public import TauCeti.NumberTheory.LFunctions.Hecke.Data.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive Hecke cards over the rationals
 
-Under the primitive ray class dictionary over `ℚ`, the Hecke card is the corresponding
+Under the primitive ray class dictionary over $`\mathbb{Q}`, the Hecke card is the corresponding
 Dirichlet card with its completion put in meromorphic normal form. This matters only for
 the principal character, since the other completions are entire. In particular the root
 number extracted from two completed values agrees with Mathlib's Gauss-sum root number.
 
-The comparison uses `AnalyticLFunctionData.ofSeries_eq_normalized` and the functional
-equation of `dirichletData`, with the conductor power included on both sides.
+The comparison uses
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_eq_normalized)}`AnalyticLFunctionData.ofSeries_eq_normalized`
+and the functional equation of {name (full := TauCeti.LFunctions.dirichletData)}`dirichletData`,
+with the conductor power included on both sides.
 -/
 
 public section

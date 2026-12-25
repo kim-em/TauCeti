@@ -15,75 +15,98 @@ import TauCeti.Analysis.Asymptotics.VerticalStrip
 import TauCeti.Analysis.Normed.Ring.Multiset
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical-strip asymptotics of archimedean gamma factors and dual gamma quotients
 
-For an analytic L-function record `d : AnalyticLFunctionData` of degree `n = d.degree` with gamma
-factor
-$$\gamma(s) = \prod_{\mu \in \mathrm{gammaR}} \Gamma_{\mathbb{R}}(s + \mu)
-  \prod_{\nu \in \mathrm{gammaC}} \Gamma_{\mathbb{C}}(s + \nu),$$
+For an analytic L-function record $`d` : {name}`TauCeti.LFunctions.AnalyticLFunctionData` of degree
+$`n = \operatorname{degree}(d)` with gamma factor
+$$`\gamma(s) = \prod_{\mu \in \mathrm{gammaR}} \Gamma_{\mathbb{R}}(s + \mu) \prod_{\nu \in \mathrm{gammaC}} \Gamma_{\mathbb{C}}(s + \nu),`
 summing the complex-shifted vertical-strip Stirling estimates of
-`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Archimedean` over the multisets `d.gammaR` and
-`d.gammaC` yields, uniformly for `σ ∈ [a, b]` as `|t| → ∞`,
-$$\log \|\gamma(\sigma + i t)\| = -\frac{\pi n}{4} |t| + A(\sigma) \log |t| + O(1),$$
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Archimedean` over the multisets
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.gammaR` of $`d` and
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.gammaC` of $`d` yields, uniformly for
+$`\sigma \in [a, b]` as $`|t| \to \infty`,
+$$`\log \|\gamma(\sigma + i t)\| = -\frac{\pi n}{4} |t| + A(\sigma) \log |t| + O(1),`
 where the logarithmic height exponent is
-$$A(\sigma) = \sum_{\mu \in \mathrm{gammaR}} \frac{\sigma + \operatorname{Re}\mu - 1}{2}
-  + \sum_{\nu \in \mathrm{gammaC}} \left(\sigma + \operatorname{Re}\nu - \frac{1}{2}\right).$$
+$$`A(\sigma) = \sum_{\mu \in \mathrm{gammaR}} \frac{\sigma + \operatorname{Re}\mu - 1}{2} + \sum_{\nu \in \mathrm{gammaC}} \left(\sigma + \operatorname{Re}\nu - \frac{1}{2}\right).`
 The implied constant and height threshold can be chosen uniformly across all records of fixed
-degree `n` whose spectral shifts are bounded in norm by `M`, independently of the arithmetic
+degree $`n` whose spectral shifts are bounded in norm by $`M`, independently of the arithmetic
 conductor.
 
-For the reflected dual quotient `d.dual.gammaFactor (1 - s) / d.gammaFactor s` governing the
-functional equation of the uncompleted L-function, two cancellations occur simultaneously:
+For the reflected dual quotient
+$`\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s) / \operatorname{gammaFactor}(d, s)`
+governing the functional equation of the uncompleted L-function, two cancellations occur
+simultaneously:
 
-* the linear exponential terms `-(π n / 4) |t|` of `d.dual.gammaFactor (1 - s)` and
-  `d.gammaFactor s` agree and cancel;
-* conjugating the gamma shifts in `d.dual` leaves their real parts unchanged, and those real parts
-  enter `1 - s + conj μ` and `s + μ` with the same sign, so `d.dual.gammaLogExponent (1 - σ) -
-  d.gammaLogExponent σ = (n / 2) (1 - 2 σ)` depends only on the degree and `σ`.
+* the linear exponential terms $`-(\pi n / 4) |t|` of
+  $`\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s)` and
+  $`\operatorname{gammaFactor}(d, s)` agree and cancel;
+* conjugating the gamma shifts in {name}`TauCeti.LFunctions.AnalyticLFunctionData.dual` of $`d`
+  leaves their real parts unchanged, and those real parts enter $`1 - s + \operatorname{conj}(\mu)`
+  and $`s + \mu` with the same sign, so
+  $`\operatorname{gammaLogExponent}(\operatorname{dual}(d), 1 - \sigma) - \operatorname{gammaLogExponent}(d, \sigma) = (n / 2) (1 - 2 \sigma)`
+  depends only on the degree and $`\sigma`.
 
-Consequently, uniformly on every vertical strip `Re s ∈ [a, b]`,
-$$\log \left\|\frac{\gamma^{\vee}(1 - s)}{\gamma(s)}\right\| =
-  \frac{n}{2} (1 - 2 \operatorname{Re} s) \log |\operatorname{Im} s| + O(1),$$
-and along `Re s = -δ` this specializes to `(n / 2) (1 + 2 δ) log |t| + O(1)`. Combining the
-resulting polynomial height bound with the strip comparison
-`AnalyticLFunctionData.exists_analyticConductorAt_strip_bounds` bounds the conductor-weighted
-archimedean functional-equation factor `‖N ^ (1 / 2 - s) (γ^∨(1 - s) / γ(s))‖` by a constant
-multiple of `d.analyticConductorAt s ^ (1 / 2 - s.re)` uniformly in `d.conductor` — both at large
-height on arbitrary strips `Re s ∈ [a, b]` and for all heights on `Re s ∈ [a, b]` (in particular
-along any vertical line `Re s = -δ`) whenever all reflected shifted arguments satisfy the right
-half-plane margin `ε ≤ 1 - b + Re μ` and `ε ≤ 1 - b + Re ν` (`ε ≤ 1 + δ + Re μ` and
-`ε ≤ 1 + δ + Re ν` on `Re s = -δ`) for some `ε > 0`.
+Consequently, uniformly on every vertical strip $`\operatorname{Re} s \in [a, b]`,
+$$`\log \left\|\frac{\gamma^{\vee}(1 - s)}{\gamma(s)}\right\| = \frac{n}{2} (1 - 2 \operatorname{Re} s) \log |\operatorname{Im} s| + O(1),`
+and along $`\operatorname{Re} s = -\delta` this specializes to
+$`(n / 2) (1 + 2 \delta) \log |t| + O(1)`. Combining the resulting polynomial height bound with the
+strip comparison
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_analyticConductorAt_strip_bounds)}`AnalyticLFunctionData.exists_analyticConductorAt_strip_bounds`
+bounds the conductor-weighted archimedean functional-equation factor
+$`\|N^{1/2 - s} (\gamma^{\vee}(1 - s) / \gamma(s))\|` by a constant multiple of
+$`\operatorname{analyticConductorAt}(d, s)^{1/2 - \operatorname{Re} s}` uniformly in
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.conductor` of $`d` — both at large height on
+arbitrary strips $`\operatorname{Re} s \in [a, b]` and for all heights on
+$`\operatorname{Re} s \in [a, b]` (in particular along any vertical line
+$`\operatorname{Re} s = -\delta`) whenever all reflected shifted arguments satisfy the right
+half-plane margin $`\varepsilon \le 1 - b + \operatorname{Re} \mu` and
+$`\varepsilon \le 1 - b + \operatorname{Re} \nu`
+($`\varepsilon \le 1 + \delta + \operatorname{Re} \mu` and
+$`\varepsilon \le 1 + \delta + \operatorname{Re} \nu` on $`\operatorname{Re} s = -\delta`) for some
+$`\varepsilon > 0`.
 
 ## Main declarations
 
-* `AnalyticLFunctionData.gammaLogExponent`: the exponent `A(σ)` of `log |t|`, with
-  `gammaLogExponent_add`, `gammaLogExponent_sub`, `gammaLogExponent_sub_gammaLogExponent`,
-  `gammaLogExponent_mono`, `gammaLogExponent_dual`, and `gammaLogExponent_one_sub_sub`.
-* `exists_abs_log_norm_gammaFactor_vertical_sub_le_of_norm_le`,
-  `exists_norm_gammaFactor_vertical_bounds_of_norm_le`,
-  `isBigO_log_norm_gammaFactor_vertical_sub` (and strip / line / single-record variants):
-  vertical-strip asymptotics of `d.gammaFactor`.
-* `hasVerticalStripGrowth_gammaFactor`: the gamma factor has vertical-strip growth.
-* `exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le_of_norm_le`,
-  `isBigO_log_norm_dual_gammaFactor_div_vertical_sub`,
-  `isBigO_log_norm_dual_gammaFactor_div_neg_line_sub`: exponential cancellation in
-  `log ‖d.dual.gammaFactor (1 - s) / d.gammaFactor s‖`.
-* `hasVerticalStripGrowth_dual_gammaFactor_div`: the dual gamma quotient has vertical-strip
-  growth.
-* `exists_norm_conductor_cpow_mul_dual_gammaFactor_div_le_analyticConductorAt_rpow`,
-  `exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticConductorAt_rpow`,
-  `exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow`:
-  conductor-uniform upper bounds in terms of `d.analyticConductorAt`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent)}`AnalyticLFunctionData.gammaLogExponent`:
+  the exponent $`A(\sigma)` of $`\log |t|`, with
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent_add)}`gammaLogExponent_add`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent_sub)}`gammaLogExponent_sub`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent_sub_gammaLogExponent)}`gammaLogExponent_sub_gammaLogExponent`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent_mono)}`gammaLogExponent_mono`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent_dual)}`gammaLogExponent_dual`,
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent_one_sub_sub)}`gammaLogExponent_one_sub_sub`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_abs_log_norm_gammaFactor_vertical_sub_le_of_norm_le)}`exists_abs_log_norm_gammaFactor_vertical_sub_le_of_norm_le`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_gammaFactor_vertical_bounds_of_norm_le)}`exists_norm_gammaFactor_vertical_bounds_of_norm_le`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.isBigO_log_norm_gammaFactor_vertical_sub)}`isBigO_log_norm_gammaFactor_vertical_sub`
+  (and strip / line / single-record variants): vertical-strip asymptotics of
+  $`\operatorname{gammaFactor}(d)`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.hasVerticalStripGrowth_gammaFactor)}`hasVerticalStripGrowth_gammaFactor`:
+  the gamma factor has vertical-strip growth.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le_of_norm_le)}`exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le_of_norm_le`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.isBigO_log_norm_dual_gammaFactor_div_vertical_sub)}`isBigO_log_norm_dual_gammaFactor_div_vertical_sub`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.isBigO_log_norm_dual_gammaFactor_div_neg_line_sub)}`isBigO_log_norm_dual_gammaFactor_div_neg_line_sub`:
+  exponential cancellation in
+  $`\log \|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s) / \operatorname{gammaFactor}(d, s)\|`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.hasVerticalStripGrowth_dual_gammaFactor_div)}`hasVerticalStripGrowth_dual_gammaFactor_div`:
+  the dual gamma quotient has vertical-strip growth.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_conductor_cpow_mul_dual_gammaFactor_div_le_analyticConductorAt_rpow)}`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_le_analyticConductorAt_rpow`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticConductorAt_rpow)}`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticConductorAt_rpow`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow)}`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow`:
+  conductor-uniform upper bounds in terms of $`\operatorname{analyticConductorAt}(d)`.
 
 ## References
 
 * [NIST Digital Library of Mathematical Functions, 5.11.9](https://dlmf.nist.gov/5.11.E9).
-* P. Deligne, *Valeurs de fonctions L et périodes d'intégrales*, Proc. Symp. Pure Math. 33 (1979),
+* P. Deligne, _Valeurs de fonctions L et périodes d'intégrales_, Proc. Symp. Pure Math. 33 (1979),
   Part 2, §5.3.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §§5.1–5.2.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (1986), §§4.12 and 5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §§5.1–5.2.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (1986), §§4.12 and 5.1.
 -/
 
 public section
@@ -92,10 +115,12 @@ open Complex ComplexConjugate Real Filter Set Asymptotics
 
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
-/-! ### The logarithmic height exponent `A(σ)` -/
+/-! ### The logarithmic height exponent $`A(\sigma)` -/
 
-/-- The exponent `A(σ) = ∑_{μ ∈ gammaR} (σ + Re μ - 1)/2 + ∑_{ν ∈ gammaC} (σ + Re ν - 1/2)` of
-`log |Im s|` in the vertical-strip asymptotic of `log ‖d.gammaFactor s‖`. -/
+/-- The exponent
+$`A(\sigma) = \sum_{\mu \in \mathrm{gammaR}} (\sigma + \operatorname{Re} \mu - 1)/2 + \sum_{\nu \in \mathrm{gammaC}} (\sigma + \operatorname{Re} \nu - 1/2)`
+of $`\log |\operatorname{Im} s|` in the vertical-strip asymptotic of
+$`\log \|\operatorname{gammaFactor}(d, s)\|`. -/
 noncomputable def gammaLogExponent (d : AnalyticLFunctionData) (σ : ℝ) : ℝ :=
   (d.gammaR.map fun μ ↦ (σ + μ.re - 1) / 2).sum +
     (d.gammaC.map fun ν ↦ σ + ν.re - 1 / 2).sum
@@ -106,7 +131,7 @@ theorem gammaLogExponent_def (d : AnalyticLFunctionData) (σ : ℝ) :
         (d.gammaC.map fun ν ↦ σ + ν.re - 1 / 2).sum :=
   (rfl)
 
-/-- `d.gammaLogExponent` is affine in `σ` with slope `d.degree / 2`. -/
+/-- {lean}`d.gammaLogExponent` is affine in {lean}`σ` with slope {lean}`d.degree / 2`. -/
 theorem gammaLogExponent_eq (d : AnalyticLFunctionData) (σ : ℝ) :
     d.gammaLogExponent σ = (d.degree : ℝ) / 2 * σ +
       ((d.gammaR.map fun μ ↦ (μ.re - 1) / 2).sum +
@@ -121,26 +146,28 @@ theorem gammaLogExponent_eq (d : AnalyticLFunctionData) (σ : ℝ) :
   simp [degree_def]
   ring
 
-/-- Shifting the real part by `τ` shifts `gammaLogExponent` by `(d.degree / 2) * τ`. -/
+/-- Shifting the real part by {lean}`τ` shifts {name}`gammaLogExponent` by
+{lean}`(d.degree / 2) * τ`. -/
 theorem gammaLogExponent_add (d : AnalyticLFunctionData) (σ τ : ℝ) :
     d.gammaLogExponent (σ + τ) = d.gammaLogExponent σ + (d.degree : ℝ) / 2 * τ := by
   rw [d.gammaLogExponent_eq (σ + τ), d.gammaLogExponent_eq σ]
   ring
 
-/-- Subtracting `τ` from the real part shifts `gammaLogExponent` by `-(d.degree / 2) * τ`. -/
+/-- Subtracting {lean}`τ` from the real part shifts {name}`gammaLogExponent` by
+{lean}`-(d.degree / 2) * τ`. -/
 theorem gammaLogExponent_sub (d : AnalyticLFunctionData) (σ τ : ℝ) :
     d.gammaLogExponent (σ - τ) = d.gammaLogExponent σ - (d.degree : ℝ) / 2 * τ := by
   rw [d.gammaLogExponent_eq (σ - τ), d.gammaLogExponent_eq σ]
   ring
 
-/-- Difference of `gammaLogExponent` across two real parts: all shift real parts cancel, leaving
-`(d.degree / 2) * (σ - τ)`. -/
+/-- Difference of {name}`gammaLogExponent` across two real parts: all shift real parts cancel,
+leaving {lean}`(d.degree / 2) * (σ - τ)`. -/
 theorem gammaLogExponent_sub_gammaLogExponent (d : AnalyticLFunctionData) (σ τ : ℝ) :
     d.gammaLogExponent σ - d.gammaLogExponent τ = (d.degree : ℝ) / 2 * (σ - τ) := by
   rw [d.gammaLogExponent_eq σ, d.gammaLogExponent_eq τ]
   ring
 
-/-- `d.gammaLogExponent` is monotone: its slope `d.degree / 2` is nonnegative. -/
+/-- {lean}`d.gammaLogExponent` is monotone: its slope {lean}`d.degree / 2` is nonnegative. -/
 theorem gammaLogExponent_mono (d : AnalyticLFunctionData) : Monotone d.gammaLogExponent :=
   fun σ τ h ↦ by
     have := d.gammaLogExponent_sub_gammaLogExponent τ σ
@@ -154,23 +181,24 @@ theorem gammaLogExponent_eq_zero_of_degree_eq_zero (d : AnalyticLFunctionData)
   have hC : d.gammaC = 0 := Multiset.card_eq_zero.mp (by rw [degree_def] at hd; omega)
   simp [gammaLogExponent_def, hR, hC]
 
-/-- Conjugating the shifts in `d.dual` preserves their real parts, leaving `gammaLogExponent`
-unchanged. -/
+/-- Conjugating the shifts in {lean}`d.dual` preserves their real parts, leaving
+{name}`gammaLogExponent` unchanged. -/
 @[simp]
 theorem gammaLogExponent_dual (d : AnalyticLFunctionData) (σ : ℝ) :
     d.dual.gammaLogExponent σ = d.gammaLogExponent σ := by
   simp [gammaLogExponent_def, Multiset.map_map]
 
-/-- The reflected exponent difference `A(1 - σ) - A(σ)` cancels all shift real parts, leaving
-`(d.degree / 2) * (1 - 2 σ)`. -/
+/-- The reflected exponent difference $`A(1 - \sigma) - A(\sigma)` cancels all shift real parts,
+leaving {lean}`(d.degree / 2 : ℝ) * (1 - 2 * σ)`. -/
 @[simp]
 theorem gammaLogExponent_one_sub_sub (d : AnalyticLFunctionData) (σ : ℝ) :
     d.gammaLogExponent (1 - σ) - d.gammaLogExponent σ = (d.degree : ℝ) / 2 * (1 - 2 * σ) := by
   rw [d.gammaLogExponent_sub_gammaLogExponent]
   ring
 
-/-- A bound for `A(σ)` uniform over the records of a given degree: if every shift has norm at
-most `M` and `|σ| ≤ B`, then `|A(σ)| ≤ d.degree * (B + M + 1)`. -/
+/-- A bound for $`A(\sigma)` uniform over the records of a given degree: if every shift has norm at
+most {lean}`M` and $`|\sigma| \le B`, then $`|A(\sigma)| \le \operatorname{degree}(d) (B + M + 1)`.
+-/
 theorem abs_gammaLogExponent_le (d : AnalyticLFunctionData) {B M : ℝ} (hM : 0 ≤ M)
     (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) {σ : ℝ} (hσ : |σ| ≤ B) :
     |d.gammaLogExponent σ| ≤ d.degree * (B + M + 1) := by
@@ -194,7 +222,8 @@ theorem abs_gammaLogExponent_le (d : AnalyticLFunctionData) {B M : ℝ} (hM : 0 
   have : 0 ≤ (d.gammaC.card : ℝ) * (B + M + 1) := by positivity
   linarith
 
-/-! ### Vertical-strip Stirling asymptotics for `d.gammaFactor` -/
+/-! ### Vertical-strip Stirling asymptotics for
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor` of $`d` -/
 
 private theorem gammaFactor_stirling_main_sum (d : AnalyticLFunctionData) (s : ℂ) :
     (d.gammaR.map fun μ ↦ -Real.pi * |s.im| / 4 + (s.re + μ.re - 1) / 2 * Real.log |s.im|).sum +
@@ -203,9 +232,11 @@ private theorem gammaFactor_stirling_main_sum (d : AnalyticLFunctionData) (s : �
   simp [gammaLogExponent_def, degree_def, Multiset.sum_map_mul_right]
   ring
 
-/-- **Uniform vertical-strip asymptotic for `d.gammaFactor`** across all records of degree `n` with
-shifts bounded in norm by `M`: the constant `C` and height threshold `T` depend only on `a`, `b`,
-`n`, and `M`, not on `d` or `d.conductor`. -/
+/-- *Uniform vertical-strip asymptotic for
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor` of $`d`* across all records of degree
+{lean}`n` with shifts bounded in norm by {lean}`M`: the constant $`C` and height threshold $`T`
+depend only on {lean}`a`, {lean}`b`, {lean}`n`, and {lean}`M`, not on $`d` or
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.conductor` of $`d`. -/
 theorem exists_abs_log_norm_gammaFactor_vertical_sub_le_of_norm_le (a b : ℝ) (n : ℕ) (M : ℝ) :
     ∃ C ≥ 0, ∃ T > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
       (∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) → (∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) →
@@ -255,8 +286,8 @@ theorem exists_abs_log_norm_gammaFactor_vertical_sub_le_of_norm_le (a b : ℝ) (
     exact_mod_cast this
   nlinarith
 
-/-- Uniform vertical-strip bound for the Stirling remainder of `log ‖d.gammaFactor s‖` on
-`Re s ∈ [a, b]`. -/
+/-- Uniform vertical-strip bound for the Stirling remainder of
+$`\log \|\operatorname{gammaFactor}(d, s)\|` on $`\operatorname{Re} s \in [a, b]`. -/
 theorem exists_abs_log_norm_gammaFactor_vertical_sub_le (d : AnalyticLFunctionData) (a b : ℝ) :
     ∃ C ≥ 0, ∃ T > 0, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       d.gammaFactor s ≠ 0 ∧
@@ -268,9 +299,9 @@ theorem exists_abs_log_norm_gammaFactor_vertical_sub_le (d : AnalyticLFunctionDa
     exists_abs_log_norm_gammaFactor_vertical_sub_le_of_norm_le a b d.degree M
   exact ⟨C, hC0, T, hT0, h d rfl hR hC⟩
 
-/-- **Vertical-strip asymptotic of `d.gammaFactor`**:
-`log ‖d.gammaFactor(σ + i t)‖ = -(π d.degree / 4) |t| + d.gammaLogExponent σ * log |t| + O(1)`
-uniformly for `σ ∈ [a, b]` as `|t| → ∞`. -/
+/-- *Vertical-strip asymptotic of {lean}`d.gammaFactor`*:
+$`\log \|\operatorname{gammaFactor}(d, \sigma + i t)\| = -(\pi \operatorname{degree}(d) / 4) |t| + \operatorname{gammaLogExponent}(d, \sigma) \log |t| + O(1)`
+uniformly for $`\sigma \in [a, b]` as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_gammaFactor_vertical_sub (d : AnalyticLFunctionData) (a b : ℝ) :
     (fun p : ℝ × ℝ ↦ Real.log ‖d.gammaFactor (p.1 + p.2 * I)‖ -
         (-(Real.pi * d.degree / 4) * |p.2| + d.gammaLogExponent p.1 * Real.log |p.2|))
@@ -279,7 +310,8 @@ theorem isBigO_log_norm_gammaFactor_vertical_sub (d : AnalyticLFunctionData) (a 
   refine isBigO_one_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using (h (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)).2
 
-/-- **Vertical-strip asymptotic of `d.gammaFactor`** as a function of `s` on `Re s ∈ [a, b]`. -/
+/-- *Vertical-strip asymptotic of {lean}`d.gammaFactor`* as a function of $`s` on
+$`\operatorname{Re} s \in [a, b]`. -/
 theorem isBigO_log_norm_gammaFactor_vertical_strip_sub (d : AnalyticLFunctionData) (a b : ℝ) :
     (fun s : ℂ ↦ Real.log ‖d.gammaFactor s‖ -
         (-(Real.pi * d.degree / 4) * |s.im| + d.gammaLogExponent s.re * Real.log |s.im|))
@@ -288,17 +320,20 @@ theorem isBigO_log_norm_gammaFactor_vertical_strip_sub (d : AnalyticLFunctionDat
   exact isBigO_one_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using (h s hs ht).2⟩
 
-/-- Vertical-line asymptotic of `t ↦ log ‖d.gammaFactor (σ + i t)‖` along `cocompact ℝ`. -/
+/-- Vertical-line asymptotic of $`t \mapsto \log \|\operatorname{gammaFactor}(d, \sigma + i t)\|`
+along {lean}`cocompact ℝ`. -/
 theorem isBigO_log_norm_gammaFactor_vertical_line_sub (d : AnalyticLFunctionData) (σ : ℝ) :
     (fun t : ℝ ↦ Real.log ‖d.gammaFactor (σ + t * I)‖ -
         (-(Real.pi * d.degree / 4) * |t| + d.gammaLogExponent σ * Real.log |t|))
       =O[cocompact ℝ] fun _ ↦ (1 : ℝ) :=
   (d.isBigO_log_norm_gammaFactor_vertical_sub σ σ).fiberwise_right (left_mem_Icc.2 le_rfl)
 
-/-- Two-sided norm bounds for `‖d.gammaFactor s‖` on `Re s ∈ [a, b]` for sufficiently large height
-`T ≤ |s.im|` (with `C₁, C₂, T > 0` depending only on `a`, `b`, `n`, and `M`), uniform across all
-records of degree `n` with shifts bounded in norm by `M`:
-`C₁ exp(-(π n / 4) |t|) |t| ^ A(σ) ≤ ‖γ(s)‖ ≤ C₂ exp(-(π n / 4) |t|) |t| ^ A(σ)`. -/
+/-- Two-sided norm bounds for $`\|\operatorname{gammaFactor}(d, s)\|` on
+$`\operatorname{Re} s \in [a, b]` for sufficiently large height $`T \le |\operatorname{Im} s|` (with
+$`C_1, C_2, T > 0` depending only on {lean}`a`, {lean}`b`, {lean}`n`, and {lean}`M`), uniform across
+all records of degree {lean}`n` with shifts bounded in norm by {lean}`M`:
+$`C_1 \exp(-(\pi n / 4) |t|) |t|^A(\sigma) \le \|\gamma(s)\| \le C_2 \exp(-(\pi n / 4) |t|) |t|^A(\sigma)`.
+-/
 theorem exists_norm_gammaFactor_vertical_bounds_of_norm_le (a b : ℝ) (n : ℕ) (M : ℝ) :
     ∃ C₁ > 0, ∃ C₂ > 0, ∃ T > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
       (∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) → (∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) →
@@ -317,9 +352,11 @@ theorem exists_norm_gammaFactor_vertical_bounds_of_norm_le (a b : ℝ) (n : ℕ)
   rwa [Real.exp_add, mul_comm (d.gammaLogExponent s.re), ← Real.rpow_def_of_pos (hT0.trans_le ht),
     ← mul_assoc, ← mul_assoc] at hb
 
-/-- Single-record two-sided norm bounds for `‖d.gammaFactor s‖` on `Re s ∈ [a, b]` for sufficiently
-large height `T ≤ |s.im|` (`T > 0`):
-`C₁ exp(-(π n / 4) |t|) |t| ^ A(σ) ≤ ‖γ(s)‖ ≤ C₂ exp(-(π n / 4) |t|) |t| ^ A(σ)`. -/
+/-- Single-record two-sided norm bounds for $`\|\operatorname{gammaFactor}(d, s)\|` on
+$`\operatorname{Re} s \in [a, b]` for sufficiently large height $`T \le |\operatorname{Im} s|`
+($`T > 0`):
+$`C_1 \exp(-(\pi n / 4) |t|) |t|^A(\sigma) \le \|\gamma(s)\| \le C_2 \exp(-(\pi n / 4) |t|) |t|^A(\sigma)`.
+-/
 theorem exists_norm_gammaFactor_vertical_bounds (d : AnalyticLFunctionData) (a b : ℝ) :
     ∃ C₁ > 0, ∃ C₂ > 0, ∃ T > 0, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       C₁ * Real.exp (-(Real.pi * d.degree / 4) * |s.im|) * |s.im| ^ d.gammaLogExponent s.re ≤
@@ -331,10 +368,11 @@ theorem exists_norm_gammaFactor_vertical_bounds (d : AnalyticLFunctionData) (a b
     exists_norm_gammaFactor_vertical_bounds_of_norm_le a b d.degree M
   exact ⟨C₁, hC₁, C₂, hC₂, T, hT0, h d rfl hR hC⟩
 
-/-- **Vertical-strip growth of the gamma factor.** On every closed vertical strip `a ≤ Re s ≤ b`
-the gamma factor `γ` of a record is bounded at large height by a constant multiple of a power of
-`1 + |Im s|`. The sharper two-sided bound, with the decaying factor `exp (-π n |Im s| / 4)`, is
-`exists_norm_gammaFactor_vertical_bounds`. -/
+/-- *Vertical-strip growth of the gamma factor.* On every closed vertical strip
+$`a \le \operatorname{Re} s \le b` the gamma factor $`\gamma` of a record is bounded at large height
+by a constant multiple of a power of $`1 + |\operatorname{Im} s|`. The sharper two-sided bound, with
+the decaying factor $`\exp (-\pi n |\operatorname{Im} s| / 4)`, is
+{name}`exists_norm_gammaFactor_vertical_bounds`. -/
 theorem hasVerticalStripGrowth_gammaFactor (d : AnalyticLFunctionData) :
     HasVerticalStripGrowth d.gammaFactor := by
   refine hasVerticalStripGrowth_iff.2 fun a b _ ↦ ?_
@@ -358,11 +396,14 @@ theorem hasVerticalStripGrowth_gammaFactor (d : AnalyticLFunctionData) :
 
 /-! ### Exponential cancellation in the dual gamma quotient -/
 
-/-- **Exponential cancellation in the dual gamma quotient**, uniform across all records of degree
-`n` with shifts bounded in norm by `M`: the linear exponential terms `-(π n / 4) |Im s|` and all
-shift real parts cancel between `d.dual.gammaFactor (1 - s)` and `d.gammaFactor s`, leaving
-`(n / 2) * (1 - 2 * s.re) * log |s.im| + O(1)` with constants independent of `d` and
-`d.conductor`. -/
+/-- *Exponential cancellation in the dual gamma quotient*, uniform across all records of degree
+{lean}`n` with shifts bounded in norm by {lean}`M`: the linear exponential terms
+$`-(\pi n / 4) |\operatorname{Im} s|` and all shift real parts cancel between
+$`\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s)` and
+$`\operatorname{gammaFactor}(d, s)`, leaving
+$`(n / 2) (1 - 2 \operatorname{Re} s) \log |\operatorname{Im} s| + O(1)` with constants independent
+of $`d` and {name}`TauCeti.LFunctions.AnalyticLFunctionData.conductor` of $`d`.
+-/
 theorem exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le_of_norm_le (a b : ℝ) (n : ℕ)
     (M : ℝ) :
     ∃ C ≥ 0, ∃ T > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -409,7 +450,8 @@ theorem exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le_of_norm_le (a b
   exact (abs_sub _ _).trans (by linarith)
 
 /-- Uniform vertical-strip bound for the Stirling remainder of
-`log ‖d.dual.gammaFactor (1 - s) / d.gammaFactor s‖` on `Re s ∈ [a, b]`. -/
+$`\log \|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s) / \operatorname{gammaFactor}(d, s)\|`
+on $`\operatorname{Re} s \in [a, b]`. -/
 theorem exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le (d : AnalyticLFunctionData)
     (a b : ℝ) :
     ∃ C ≥ 0, ∃ T > 0, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
@@ -421,9 +463,9 @@ theorem exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le (d : AnalyticLF
     exists_abs_log_norm_dual_gammaFactor_div_vertical_sub_le_of_norm_le a b d.degree M
   exact ⟨C, hC0, T, hT0, h d rfl hR hC⟩
 
-/-- **Dual gamma-quotient asymptotic on vertical strips**:
-`log ‖d.dual.gammaFactor (1 - (σ + i t)) / d.gammaFactor (σ + i t)‖ =
-  (d.degree / 2) * (1 - 2 σ) * log |t| + O(1)` uniformly for `σ ∈ [a, b]` as `|t| → ∞`. -/
+/-- *Dual gamma-quotient asymptotic on vertical strips*:
+$`\log \|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - (\sigma + i t)) / \operatorname{gammaFactor}(d, \sigma + i t)\| = (\operatorname{degree}(d) / 2) (1 - 2 \sigma) \log |t| + O(1)`
+uniformly for $`\sigma \in [a, b]` as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_dual_gammaFactor_div_vertical_sub (d : AnalyticLFunctionData) (a b : ℝ) :
     (fun p : ℝ × ℝ ↦
         Real.log ‖d.dual.gammaFactor (1 - (p.1 + p.2 * I)) / d.gammaFactor (p.1 + p.2 * I)‖ -
@@ -433,7 +475,7 @@ theorem isBigO_log_norm_dual_gammaFactor_div_vertical_sub (d : AnalyticLFunction
   refine isBigO_one_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using (h (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)).2.2
 
-/-- **Dual gamma-quotient asymptotic** as a function of `s` on `Re s ∈ [a, b]`. -/
+/-- *Dual gamma-quotient asymptotic* as a function of $`s` on $`\operatorname{Re} s \in [a, b]`. -/
 theorem isBigO_log_norm_dual_gammaFactor_div_vertical_strip_sub (d : AnalyticLFunctionData)
     (a b : ℝ) :
     (fun s : ℂ ↦ Real.log ‖d.dual.gammaFactor (1 - s) / d.gammaFactor s‖ -
@@ -443,7 +485,7 @@ theorem isBigO_log_norm_dual_gammaFactor_div_vertical_strip_sub (d : AnalyticLFu
   exact isBigO_one_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using (h s hs ht).2.2⟩
 
-/-- Dual gamma-quotient asymptotic on a vertical line `Re s = σ`. -/
+/-- Dual gamma-quotient asymptotic on a vertical line $`\operatorname{Re} s = \sigma`. -/
 theorem isBigO_log_norm_dual_gammaFactor_div_vertical_line_sub (d : AnalyticLFunctionData)
     (σ : ℝ) :
     (fun t : ℝ ↦ Real.log ‖d.dual.gammaFactor (1 - (σ + t * I)) / d.gammaFactor (σ + t * I)‖ -
@@ -452,9 +494,9 @@ theorem isBigO_log_norm_dual_gammaFactor_div_vertical_line_sub (d : AnalyticLFun
   (d.isBigO_log_norm_dual_gammaFactor_div_vertical_sub σ σ).fiberwise_right
     (left_mem_Icc.2 le_rfl)
 
-/-- **Dual gamma-quotient asymptotic on `Re s = -δ`**:
-`log ‖d.dual.gammaFactor (1 - (-δ + i t)) / d.gammaFactor (-δ + i t)‖ =
-  (d.degree / 2) * (1 + 2 δ) * log |t| + O(1)` as `|t| → ∞`. -/
+/-- *Dual gamma-quotient asymptotic on $`\operatorname{Re} s = -\delta`*:
+$`\log \|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - (-\delta + i t)) / \operatorname{gammaFactor}(d, -\delta + i t)\| = (\operatorname{degree}(d) / 2) (1 + 2 \delta) \log |t| + O(1)`
+as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_dual_gammaFactor_div_neg_line_sub (d : AnalyticLFunctionData) (δ : ℝ) :
     (fun t : ℝ ↦
         Real.log ‖d.dual.gammaFactor (1 - ((-δ : ℝ) + t * I)) /
@@ -464,11 +506,13 @@ theorem isBigO_log_norm_dual_gammaFactor_div_neg_line_sub (d : AnalyticLFunction
   simpa only [sub_neg_eq_add, mul_neg] using
     d.isBigO_log_norm_dual_gammaFactor_div_vertical_line_sub (-δ)
 
-/-! ### Polynomial norm bounds and comparison with `analyticConductorAt` -/
+/-! ### Polynomial norm bounds and comparison with {name}`analyticConductorAt` -/
 
-/-- Two-sided polynomial norm bounds for `‖d.dual.gammaFactor (1 - s) / d.gammaFactor s‖` on
-`Re s ∈ [a, b]` for sufficiently large height `T ≤ |s.im|` (`T > 0`), uniform across all records of
-degree `n` with shifts bounded in norm by `M`. -/
+/-- Two-sided polynomial norm bounds for
+$`\|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s) / \operatorname{gammaFactor}(d, s)\|`
+on $`\operatorname{Re} s \in [a, b]` for sufficiently large height $`T \le |\operatorname{Im} s|`
+($`T > 0`), uniform across all records of degree {lean}`n` with shifts bounded in norm by {lean}`M`.
+-/
 theorem exists_norm_dual_gammaFactor_div_bounds_of_norm_le (a b : ℝ) (n : ℕ) (M : ℝ) :
     ∃ C₁ > 0, ∃ C₂ > 0, ∃ T > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
       (∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) → (∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) →
@@ -486,8 +530,9 @@ theorem exists_norm_dual_gammaFactor_div_bounds_of_norm_le (a b : ℝ) (n : ℕ)
   rwa [mul_comm ((d.degree : ℝ) / 2 * _), ← Real.rpow_def_of_pos (hT0.trans_le ht)] at hb
 
 /-- Single-record two-sided polynomial norm bounds for
-`‖d.dual.gammaFactor (1 - s) / d.gammaFactor s‖` on `Re s ∈ [a, b]` for sufficiently large height
-`T ≤ |s.im|` (`T > 0`). -/
+$`\|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s) / \operatorname{gammaFactor}(d, s)\|`
+on $`\operatorname{Re} s \in [a, b]` for sufficiently large height $`T \le |\operatorname{Im} s|`
+($`T > 0`). -/
 theorem exists_norm_dual_gammaFactor_div_bounds (d : AnalyticLFunctionData) (a b : ℝ) :
     ∃ C₁ > 0, ∃ C₂ > 0, ∃ T > 0, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       C₁ * |s.im| ^ ((d.degree : ℝ) / 2 * (1 - 2 * s.re)) ≤
@@ -499,9 +544,10 @@ theorem exists_norm_dual_gammaFactor_div_bounds (d : AnalyticLFunctionData) (a b
     exists_norm_dual_gammaFactor_div_bounds_of_norm_le a b d.degree M
   exact ⟨C₁, hC₁, C₂, hC₂, T, hT, h d rfl hR hC⟩
 
-/-- **Vertical-strip growth of the dual gamma quotient.** The quotient
-`w ↦ γ^∨(1 - w) / γ(w)` is bounded at large height on every closed vertical strip
-`a ≤ Re w ≤ b` by a constant multiple of a power of `1 + |Im w|`. -/
+/-- *Vertical-strip growth of the dual gamma quotient.* The quotient
+$`w \mapsto \gamma^{\vee}(1 - w) / \gamma(w)` is bounded at large height on every closed vertical
+strip $`a \le \operatorname{Re} w \le b` by a constant multiple of a power of
+$`1 + |\operatorname{Im} w|`. -/
 theorem hasVerticalStripGrowth_dual_gammaFactor_div (d : AnalyticLFunctionData) :
     HasVerticalStripGrowth fun w ↦ d.dual.gammaFactor (1 - w) / d.gammaFactor w := by
   refine hasVerticalStripGrowth_iff.2 fun a b _ ↦ ?_
@@ -519,14 +565,16 @@ theorem hasVerticalStripGrowth_dual_gammaFactor_div (d : AnalyticLFunctionData) 
         exact (Real.rpow_le_rpow_of_exponent_le h1t hexp).trans
           (Real.rpow_le_rpow (by positivity) (by linarith) (le_max_left _ _))
 
-/-- Norm of `d.conductor ^ (1 / 2 - s)` as a real power of `d.conductor`. -/
+/-- Norm of {lean}`((d.conductor : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)` as a real power of
+{lean}`d.conductor`. -/
 private theorem norm_conductor_cpow_half_sub (d : AnalyticLFunctionData) (s : ℂ) :
     ‖((d.conductor : ℕ) : ℂ) ^ ((1 : ℂ) / 2 - s)‖ = (d.conductor : ℝ) ^ (1 / 2 - s.re) := by
   rw [Complex.norm_natCast_cpow_of_pos d.conductor.pos]
   simp
 
-/-- Compare `x ^ (1 / 2 - s.re)` with `d.analyticConductorAt s ^ (1 / 2 - s.re)` across a strip
-`Re s ∈ [a, b]` from two-sided multiplicative bounds with ratio `K ≥ 1`. -/
+/-- Compare {lean}`x ^ (1 / 2 - s.re)` with {lean}`d.analyticConductorAt s ^ (1 / 2 - s.re)` across
+a strip $`\operatorname{Re} s \in [a, b]` from two-sided multiplicative bounds with ratio
+$`K \ge 1`. -/
 private theorem rpow_le_rpow_mul_analyticConductorAt_rpow (d : AnalyticLFunctionData)
     {a b x K : ℝ} (hx : 0 < x) (hK : 1 ≤ K) {s : ℂ} (hs : s.re ∈ Icc a b)
     (hxy : x ≤ K * d.analyticConductorAt s) (hyx : d.analyticConductorAt s ≤ K * x) :
@@ -543,10 +591,13 @@ private theorem rpow_le_rpow_mul_analyticConductorAt_rpow (d : AnalyticLFunction
       (Real.rpow_le_rpow_of_exponent_le hK he)
   rwa [Real.div_rpow hx.le hy.le, div_le_iff₀ (Real.rpow_pos_of_pos hy _)] at hratio
 
-/-- **Conductor-uniform functional-equation factor bound on vertical strips**: for `a b : ℝ`,
-degree `n`, and shift norm bound `M`, there exist `C > 0` and `T > 0` (independent of `d` and
-`d.conductor`) such that for every `s` with `s.re ∈ [a, b]` and `T ≤ |s.im|`,
-`‖N ^ (1 / 2 - s) (γ^∨(1 - s) / γ(s))‖ ≤ C * d.analyticConductorAt s ^ (1 / 2 - s.re)`. -/
+/-- *Conductor-uniform functional-equation factor bound on vertical strips*: for
+$`a b : \mathbb{R}`, degree {lean}`n`, and shift norm bound {lean}`M`, there exist $`C > 0` and
+$`T > 0` (independent of $`d` and {name}`TauCeti.LFunctions.AnalyticLFunctionData.conductor` of
+$`d`) such that for every $`s` with $`\operatorname{Re} s \in [a, b]` and
+$`T \le |\operatorname{Im} s|`,
+$`\|N^{1/2 - s} (\gamma^{\vee}(1 - s) / \gamma(s))\| \le C \operatorname{analyticConductorAt}(d, s)^{1/2 - \operatorname{Re} s}`.
+-/
 theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_le_analyticConductorAt_rpow (a b : ℝ)
     (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∃ T > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -601,8 +652,8 @@ theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_le_analyticConductor
         mul_le_mul_of_nonneg_left hrpow_cond hC_q.le
     _ = C_q * K ^ E * d.analyticConductorAt s ^ (1 / 2 - s.re) := by ring
 
-/-- Bound a shifted real-and-complex gamma-type product on a compact set `K` when `fR` and `fC`
-are continuous on `K`. -/
+/-- Bound a shifted real-and-complex gamma-type product on a compact set {lean}`K` when {lean}`fR`
+and {lean}`fC` are continuous on {lean}`K`. -/
 private theorem exists_norm_gammaShiftProd_le_of_continuousOn {K : Set ℂ} (hK : IsCompact K)
     {fR fC : ℂ → ℂ} (hfR : ContinuousOn fR K) (hfC : ContinuousOn fC K) (n : ℕ) :
     ∃ B > 0, ∀ d : AnalyticLFunctionData, d.degree = n → ∀ z : ℂ,
@@ -623,7 +674,8 @@ private theorem exists_norm_gammaShiftProd_le_of_continuousOn {K : Set ℂ} (hK 
   exact (mul_le_mul hpR hpC (norm_nonneg _) (by positivity)).trans
     ((pow_add U d.gammaR.card d.gammaC.card).symm.le.trans (pow_le_pow_right₀ hU1 hcard))
 
-/-- Uniform bound on `‖d.invGammaFactor s‖` when `‖s + μ‖ ≤ R` and `‖s + ν‖ ≤ R` for all shifts. -/
+/-- Uniform bound on $`\|\operatorname{invGammaFactor}(d, s)\|` when $`\|s + \mu\| \le R` and
+$`\|s + \nu\| \le R` for all shifts. -/
 private theorem exists_norm_invGammaFactor_le_of_norm_le (n : ℕ) (R : ℝ) :
     ∃ B > 0, ∀ d : AnalyticLFunctionData, d.degree = n → ∀ s : ℂ,
       (∀ μ ∈ d.gammaR, ‖s + μ‖ ≤ R) → (∀ ν ∈ d.gammaC, ‖s + ν‖ ≤ R) →
@@ -635,8 +687,8 @@ private theorem exists_norm_invGammaFactor_le_of_norm_le (n : ℕ) (R : ℝ) :
   rw [d.invGammaFactor_eq_prod]
   exact h d hd s (fun μ hμ ↦ by simpa using hR μ hμ) (fun ν hν ↦ by simpa using hC ν hν)
 
-/-- Uniform bound on `‖d.gammaFactor w‖` when all shifted arguments lie in
-`Metric.closedBall 0 R ∩ {z | ε ≤ z.re}` (`ε > 0`). -/
+/-- Uniform bound on $`\|\operatorname{gammaFactor}(d, w)\|` when all shifted arguments lie in
+{lean}`Metric.closedBall (0 : ℂ) R ∩ {z : ℂ | ε ≤ z.re}` ($`\varepsilon > 0`). -/
 private theorem exists_norm_gammaFactor_le_of_re_ge {ε : ℝ} (hε : 0 < ε) (n : ℕ) (R : ℝ) :
     ∃ B > 0, ∀ d : AnalyticLFunctionData, d.degree = n → ∀ w : ℂ,
       (∀ μ ∈ d.gammaR, ‖w + μ‖ ≤ R ∧ ε ≤ (w + μ).re) →
@@ -656,9 +708,12 @@ private theorem exists_norm_gammaFactor_le_of_re_ge {ε : ℝ} (hε : 0 < ε) (n
     (fun μ hμ ↦ ⟨by simpa using (hR μ hμ).1, (hR μ hμ).2⟩)
     (fun ν hν ↦ ⟨by simpa using (hC ν hν).1, (hC ν hν).2⟩)
 
-/-- Compact-height strip helper: on `s.re ∈ [a, b]` with `|s.im| ≤ T`, if every shifted parameter
-satisfies `ε ≤ 1 - b + Re μ` (`ε > 0`), then `‖d.dual.gammaFactor (1 - s) / d.gammaFactor s‖` is
-bounded by a constant depending only on `a`, `b`, `ε`, `n`, `M`, and `T`. -/
+/-- Compact-height strip helper: on $`\operatorname{Re} s \in [a, b]` with
+$`|\operatorname{Im} s| \le T`, if every shifted parameter satisfies
+$`\varepsilon \le 1 - b + \operatorname{Re} \mu` ($`\varepsilon > 0`), then
+$`\|\operatorname{gammaFactor}(\operatorname{dual}(d), 1 - s) / \operatorname{gammaFactor}(d, s)\|`
+is bounded by a constant depending only on {lean}`a`, {lean}`b`, {lean}`ε`, {lean}`n`, {lean}`M`,
+and {lean}`T`. -/
 private theorem exists_compact_dual_gammaFactor_div_strip_bound (a b : ℝ) {ε : ℝ} (hε : 0 < ε)
     (n : ℕ) (M T : ℝ) :
     ∃ B > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -692,11 +747,15 @@ private theorem exists_compact_dual_gammaFactor_div_strip_bound (a b : ℝ) {ε 
   rw [div_eq_mul_inv, ← d.invGammaFactor_def, norm_mul]
   exact mul_le_mul hgam_s hinv_s (norm_nonneg _) hB₂.le
 
-/-- **All-height conductor-uniform strip bound**: when the reflected shifts stay at least `ε > 0`
-inside the open right half-plane throughout `Re s ∈ [a, b]` (`ε ≤ 1 - b + Re μ` and
-`ε ≤ 1 - b + Re ν`), there is a single constant `C > 0` depending only on `a`, `b`, `ε`, `n`, and
-`M` (independent of `d` and `d.conductor`) such that for **every** `s` with `s.re ∈ [a, b]`,
-`‖N ^ (1 / 2 - s) (γ^∨(1 - s) / γ(s))‖ ≤ C * d.analyticConductorAt s ^ (1 / 2 - s.re)`. -/
+/-- *All-height conductor-uniform strip bound*: when the reflected shifts stay at least
+$`\varepsilon > 0` inside the open right half-plane throughout $`\operatorname{Re} s \in [a, b]`
+($`\varepsilon \le 1 - b + \operatorname{Re} \mu` and
+$`\varepsilon \le 1 - b + \operatorname{Re} \nu`), there is a single constant $`C > 0` depending
+only on {lean}`a`, {lean}`b`, {lean}`ε`, {lean}`n`, and {lean}`M` (independent of $`d` and
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.conductor` of $`d`) such that for *every* $`s` with
+$`\operatorname{Re} s \in [a, b]`,
+$`\|N^{1/2 - s} (\gamma^{\vee}(1 - s) / \gamma(s))\| \le C \operatorname{analyticConductorAt}(d, s)^{1/2 - \operatorname{Re} s}`.
+-/
 theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticConductorAt_rpow
     (a b : ℝ) {ε : ℝ} (hε : 0 < ε) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -747,9 +806,9 @@ theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticCon
           mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
 /-- Specialization of
-`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticConductorAt_rpow` to strips
-`Re s ∈ [a, b]` with `b < 1` and records whose gamma shifts have nonnegative real parts (`0 ≤ Re μ`,
-`0 ≤ Re ν`). -/
+{name}`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_analyticConductorAt_rpow` to
+strips $`\operatorname{Re} s \in [a, b]` with $`b < 1` and records whose gamma shifts have
+nonnegative real parts ($`0 \le \operatorname{Re} \mu`, $`0 \le \operatorname{Re} \nu`). -/
 theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_of_shift_re_nonneg
     (a : ℝ) {b : ℝ} (hb : b < 1) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -766,12 +825,15 @@ theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_strip_le_of_shift_re
     (fun μ hμ ↦ ⟨(hR μ hμ).1, by linarith [(hR μ hμ).2]⟩)
     (fun ν hν ↦ ⟨(hC' ν hν).1, by linarith [(hC' ν hν).2]⟩) s hs⟩
 
-/-- **All-height conductor-uniform edge bound on `Re s = -δ`** (for arbitrary `δ : ℝ`): when the
-reflected shifts stay a positive distance `ε` inside the right half-plane (`ε ≤ 1 + δ + Re μ` and
-`ε ≤ 1 + δ + Re ν`), there is a single constant `C > 0` depending only on `δ`, `ε`, `n`, and `M`
-(independent of `d` and `d.conductor`) such that for **every** `t : ℝ`,
-`‖N ^ (1 / 2 - (-δ + i t)) (γ^∨(1 - (-δ + i t)) / γ(-δ + i t))‖ ≤
-  C * d.analyticConductorAt (-δ + i t) ^ (1 / 2 + δ)`. -/
+/-- *All-height conductor-uniform edge bound on $`\operatorname{Re} s = -\delta`* (for arbitrary
+$`\delta : \mathbb{R}`): when the reflected shifts stay a positive distance {lean}`ε` inside the
+right half-plane ($`\varepsilon \le 1 + \delta + \operatorname{Re} \mu` and
+$`\varepsilon \le 1 + \delta + \operatorname{Re} \nu`), there is a single constant $`C > 0`
+depending only on {lean}`δ`, {lean}`ε`, {lean}`n`, and {lean}`M` (independent of $`d` and
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.conductor` of $`d`) such that for *every*
+$`t : \mathbb{R}`,
+$`\|N^{1/2 - (-\delta + i t)} (\gamma^{\vee}(1 - (-\delta + i t)) / \gamma(-\delta + i t))\| \le C \operatorname{analyticConductorAt}(d, -\delta + i t)^{1/2 + \delta}`.
+-/
 theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow
     (δ : ℝ) {ε : ℝ} (hε : 0 < ε) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -791,10 +853,11 @@ theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analytic
     (fun ν hν ↦ ⟨(hC' ν hν).1, by linarith [(hC' ν hν).2]⟩)
     ((-δ : ℝ) + t * I) (by simp)
 
-/-- All-height conductor-uniform vertical-line bound on `Re s = σ` (`σ < 1`, e.g. `σ = -δ` for any
-`δ > -1`) for records whose gamma shifts have nonnegative real parts (`0 ≤ Re μ`, `0 ≤ Re ν`),
-covering Riemann zeta, Dirichlet characters, Dedekind zeta, unitary Hecke characters, and
-holomorphic newforms. -/
+/-- All-height conductor-uniform vertical-line bound on $`\operatorname{Re} s = \sigma`
+($`\sigma < 1`, e.g. $`\sigma = -\delta` for any $`\delta > -1`) for records whose gamma shifts have
+nonnegative real parts ($`0 \le \operatorname{Re} \mu`, $`0 \le \operatorname{Re} \nu`), covering
+Riemann zeta, Dirichlet characters, Dedekind zeta, unitary Hecke characters, and holomorphic
+newforms. -/
 theorem exists_norm_conductor_cpow_mul_dual_gammaFactor_div_line_le_of_shift_re_nonneg
     {σ : ℝ} (hσ : σ < 1) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →

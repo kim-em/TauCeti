@@ -12,52 +12,72 @@ public import TauCeti.NumberTheory.Hypergeometric.Dictionary
 public import TauCeti.NumberTheory.Hypergeometric.Zigzag
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight and the Hodge vector of a hypergeometric parameter pair
 
-The zigzag walk of a parameter pair `(α, β)` records each class of `α` at the height from which
-its up-step leaves. In block form, the `c` copies of a class `a ∈ α` of multiplicity `c` are
-recorded at the heights `Z(rep a) - c, …, Z(rep a) - 1`, with `Z` the counting function. If the
-recorded heights range over `[m, m + w]`, then `w` is the *weight* of the pair and the number
-`h_p` of classes recorded at height `m + p` is its `p`-th *Hodge number*; the list
-`(h_0, …, h_w)` is the *Hodge vector*. These are the numbers the LMFDB displays as the weight and
-the Hodge vector of a hypergeometric family, and by a theorem of Fedorov they are the Hodge numbers
-of the variation of Hodge structure attached to the family.
+The zigzag walk of a parameter pair $`(\alpha, \beta)` records each class of $`\alpha` at the height
+from which its up-step leaves. In block form, the $`c` copies of a class $`a \in \alpha` of
+multiplicity $`c` are recorded at the heights
+$`Z(\operatorname{rep}(a)) - c, \ldots, Z(\operatorname{rep}(a)) - 1`, with $`Z` the counting
+function. If the recorded heights range over $`[m, m + w]`, then $`w` is the _weight_ of the pair
+and the number $`h_p` of classes recorded at height $`m + p` is its $`p`-th _Hodge number_; the list
+$`(h_0, \ldots, h_w)` is the _Hodge vector_. These are the numbers the LMFDB displays as the weight
+and the Hodge vector of a hypergeometric family, and by a theorem of Fedorov they are the Hodge
+numbers of the variation of Hodge structure attached to the family.
 
 This file defines these invariants and proves their basic properties:
 
 * a height is recorded exactly when the walk takes an up-step from it (as sets, not counting
   multiplicities);
-* for positive degree the recorded heights fill `[m, m + w]`, so every Hodge number `h_p` with
-  `p ≤ w` is positive, and those with `p > w` vanish;
+* for positive degree the recorded heights fill $`[m, m + w]`, so every Hodge number $`h_p` with
+  $`p \le w` is positive, and those with $`p > w` vanish;
 * the Hodge numbers add up to the degree;
-* the shift `(α, β) ↦ (μ + α, μ + β)` translates all recorded heights by the same integer, so it
-  preserves the weight, the Hodge numbers and the Hodge vector.
+* the shift $`(\alpha, \beta) \mapsto (\mu + \alpha, \mu + \beta)` translates all recorded heights
+  by the same integer, so it preserves the weight, the Hodge numbers and the Hodge vector.
 
-For the pair of degree `0` nothing is recorded; then `m = w = 0` and the Hodge vector is `(0)`.
+For the pair of degree $`0` nothing is recorded; then $`m = w = 0` and the Hodge vector is $`(0)`.
 
 ## Main declarations
 
-* `TauCeti.Hypergeometric.Parameters.recordedHeights`: the recorded heights, with
-  `mem_recordedHeights`, `card_recordedHeights` and the walk forms
-  `mem_recordedHeights_iff_exists_height` and `mem_recordedHeights_iff_exists_height_succ`.
-* `TauCeti.Hypergeometric.Parameters.minHeight`, `maxHeight`, with `isLeast_minHeight`,
-  `isGreatest_maxHeight` and `toFinset_recordedHeights` (the recorded heights fill the interval).
-* `TauCeti.Hypergeometric.Parameters.weight`, `hodgeNumber` and `hodgeVector`, with
-  `hodgeNumber_pos_iff`, `sum_range_hodgeNumber` and `sum_hodgeVector`.
-* `TauCeti.Hypergeometric.Parameters.recordedHeights_vadd`, `weight_vadd` and
-  `hodgeVector_vadd`: invariance under shifts.
-* `TauCeti.Hypergeometric.CyclotomicData.weight`, `hodgeVector`: the weight and the Hodge vector
-  of a cyclotomic datum, those of its parameter pair.
+* {forward}`TauCeti.Hypergeometric.Parameters.recordedHeights`: the recorded heights, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.mem_recordedHeights)}`mem_recordedHeights`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.card_recordedHeights)}`card_recordedHeights`
+  and the walk forms
+  {forward (full := TauCeti.Hypergeometric.Parameters.mem_recordedHeights_iff_exists_height)}`mem_recordedHeights_iff_exists_height`
+  and
+  {forward (full := TauCeti.Hypergeometric.Parameters.mem_recordedHeights_iff_exists_height_succ)}`mem_recordedHeights_iff_exists_height_succ`.
+* {forward}`TauCeti.Hypergeometric.Parameters.minHeight`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.maxHeight)}`maxHeight`, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.isLeast_minHeight)}`isLeast_minHeight`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.isGreatest_maxHeight)}`isGreatest_maxHeight`
+  and
+  {forward (full := TauCeti.Hypergeometric.Parameters.toFinset_recordedHeights)}`toFinset_recordedHeights`
+  (the recorded heights fill the interval).
+* {forward}`TauCeti.Hypergeometric.Parameters.weight`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.hodgeNumber)}`hodgeNumber` and
+  {forward_lean (ns := TauCeti.Hypergeometric.CyclotomicData)}`hodgeVector`, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.hodgeNumber_pos_iff)}`hodgeNumber_pos_iff`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.sum_range_hodgeNumber)}`sum_range_hodgeNumber`
+  and {forward (full := TauCeti.Hypergeometric.Parameters.sum_hodgeVector)}`sum_hodgeVector`.
+* {forward}`TauCeti.Hypergeometric.Parameters.recordedHeights_vadd`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.weight_vadd)}`weight_vadd` and
+  {forward (full := TauCeti.Hypergeometric.Parameters.hodgeVector_vadd)}`hodgeVector_vadd`:
+  invariance under shifts.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.weight`,
+  {forward_lean (ns := TauCeti.Hypergeometric.CyclotomicData)}`hodgeVector`: the weight and the
+  Hodge vector of a cyclotomic datum, those of its parameter pair.
 
 ## References
 
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc. 69
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc. 69
   (2022) (the zigzag procedure for the Hodge numbers).
 * R. Fedorov, *Variations of Hodge structures for hypergeometric differential operators and
   parabolic Higgs bundles*, Int. Math. Res. Not. IMRN (2018), Theorem 1.
-* The LMFDB knowl `hgm.zigzagplot`.
+* The LMFDB knowl [`hgm.zigzagplot`](https://www.lmfdb.org/knowledge/show/hgm.zigzagplot).
 -/
 
 public section
@@ -70,9 +90,10 @@ variable (P : Parameters) {a : AddCircle (1 : ℚ)} {h : ℤ} {i p : ℕ}
 
 /-! ### The recorded heights -/
 
-/-- The heights at which the zigzag walk records the classes of `α`, in block form: the `c`
-copies of a class `a ∈ α` of multiplicity `c` are recorded at `Z(rep a) - c, …, Z(rep a) - 1`,
-with `Z` the counting function. For `α = (1/2, 1/2)`, `β = (1, 1)` this is `{0, 1}`. -/
+/-- The heights at which the zigzag walk records the classes of {name}`α`, in block form: the $`c`
+copies of a class $`a \in \alpha` of multiplicity $`c` are recorded at
+$`Z(\operatorname{rep}(a)) - c, \ldots, Z(\operatorname{rep}(a)) - 1`, with $`Z` the counting
+function. For $`\alpha = (1/2, 1/2)`, $`\beta = (1, 1)` this is {lean}`({0, 1} : Multiset ℤ)`. -/
 noncomputable def recordedHeights : Multiset ℤ :=
   ∑ a ∈ P.α.toFinset,
     (Multiset.range (P.α.count a)).map fun j : ℕ ↦ P.countingFunction (rep a) - 1 - j
@@ -93,7 +114,7 @@ theorem recordedHeights_eq_zero_iff : P.recordedHeights = 0 ↔ P.degree = 0 := 
   rw [← Multiset.card_eq_zero, card_recordedHeights]
 
 /-- The recorded heights in walk form: they are the heights of the walk at the entries of the
-sorted list that come from `α`, the positions of its up-steps. -/
+sorted list that come from {name}`α`, the positions of its up-steps. -/
 theorem mem_recordedHeights_iff_exists_height : h ∈ P.recordedHeights ↔
     ∃ i, ∃ hi : i < P.sortedReps.length,
       (P.sortedReps[i] : AddCircle (1 : ℚ)) ∈ P.α ∧ P.height i = h := by
@@ -146,10 +167,10 @@ theorem mem_recordedHeights_iff_exists_height_succ : h ∈ P.recordedHeights ↔
 
 /-! ### The extreme heights -/
 
-/-- The least recorded height `m`; it is `0` when nothing is recorded. -/
+/-- The least recorded height $`m`; it is $`0` when nothing is recorded. -/
 noncomputable def minHeight : ℤ := sInf (P.recordedHeights.toFinset : Set ℤ)
 
-/-- The greatest recorded height `m + w`; it is `0` when nothing is recorded. -/
+/-- The greatest recorded height $`m + w`; it is $`0` when nothing is recorded. -/
 noncomputable def maxHeight : ℤ := sSup (P.recordedHeights.toFinset : Set ℤ)
 
 theorem minHeight_def : P.minHeight = sInf (P.recordedHeights.toFinset : Set ℤ) := (rfl)
@@ -223,7 +244,7 @@ theorem mem_recordedHeights_iff_mem_Icc (hd : 0 < P.degree) :
 
 /-! ### The weight and the Hodge numbers -/
 
-/-- The weight `w` of a parameter pair: the spread `maxHeight - minHeight` of its recorded
+/-- The weight $`w` of a parameter pair: the spread {lean}`maxHeight - minHeight` of its recorded
 heights. -/
 noncomputable def weight : ℕ := (P.maxHeight - P.minHeight).toNat
 
@@ -239,13 +260,14 @@ theorem minHeight_add_weight : P.minHeight + P.weight = P.maxHeight := by
 theorem weight_of_degree_eq_zero (hd : P.degree = 0) : P.weight = 0 := by
   simp [weight_def, P.minHeight_of_degree_eq_zero hd, P.maxHeight_of_degree_eq_zero hd]
 
-/-- The Hodge number `h_p`: the number of classes of `α` recorded at height `minHeight + p`. -/
+/-- The Hodge number $`h_p`: the number of classes of {name}`α` recorded at height
+{lean}`minHeight + p`. -/
 noncomputable def hodgeNumber (p : ℕ) : ℕ := P.recordedHeights.count (P.minHeight + p)
 
 theorem hodgeNumber_def (p : ℕ) :
     P.hodgeNumber p = P.recordedHeights.count (P.minHeight + p) := (rfl)
 
-/-- For positive degree, the Hodge number `h_p` is positive exactly up to the weight. -/
+/-- For positive degree, the Hodge number $`h_p` is positive exactly up to the weight. -/
 theorem hodgeNumber_pos_iff (hd : 0 < P.degree) : 0 < P.hodgeNumber p ↔ p ≤ P.weight := by
   rw [hodgeNumber_def, Multiset.count_pos, P.mem_recordedHeights_iff_mem_Icc hd, Set.mem_Icc,
     ← minHeight_add_weight]
@@ -276,7 +298,7 @@ theorem sum_range_hodgeNumber :
   simp only [Finset.mem_image, Finset.mem_range]
   exact ⟨(h - P.minHeight).toNat, by omega, by omega⟩
 
-/-- The Hodge vector `(h_0, …, h_w)`, the Hodge numbers up to the weight. -/
+/-- The Hodge vector $`(h_0, \ldots, h_w)`, the Hodge numbers up to the weight. -/
 noncomputable def hodgeVector : List ℕ := (List.range (P.weight + 1)).map P.hodgeNumber
 
 theorem hodgeVector_def : P.hodgeVector = (List.range (P.weight + 1)).map P.hodgeNumber := (rfl)
@@ -300,7 +322,7 @@ theorem hodgeVector_of_degree_eq_zero (hd : P.degree = 0) : P.hodgeVector = [0] 
 
 /-! ### Shifts -/
 
-/-- A shift by `μ` translates the recorded heights by `-Z(1 - rep μ)`. -/
+/-- A shift by {lean}`μ` translates the recorded heights by $`-Z(1 - \operatorname{rep}(\mu))`. -/
 theorem recordedHeights_vadd (μ : AddCircle (1 : ℚ)) :
     (μ +ᵥ P).recordedHeights =
       P.recordedHeights.map (· - P.countingFunction (1 - rep μ)) := by

@@ -7,16 +7,19 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 public import TauCeti.NumberTheory.LFunctions.PrimeIdealBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime ideal boundary series for the continued Dedekind zeta function
 
-`primeIdealVonMangoldtBoundary_series_eq` identifies the series in the boundary datum for
-the prime ideal theorem with the negative logarithmic derivative of the continued Dedekind
-zeta function. The Dirichlet-series formula
-`TauCeti.LFunctions.primeIdealVonMangoldtBoundary_series` transfers to the continuation by
-Mathlib's `logDeriv_congr_nhds` and
-`TauCeti.LFunctions.dedekindZetaC_eventuallyEq_dedekindZeta`.
+{forward (full := TauCeti.LFunctions.primeIdealVonMangoldtBoundary_series_eq)}`primeIdealVonMangoldtBoundary_series_eq`
+identifies the series in the boundary datum for the prime ideal theorem with the negative
+logarithmic derivative of the continued Dedekind zeta function. The Dirichlet-series formula
+{name}`TauCeti.LFunctions.primeIdealVonMangoldtBoundary_series` transfers to the continuation by
+Mathlib's {name}`logDeriv_congr_nhds` and
+{name}`TauCeti.LFunctions.dedekindZetaC_eventuallyEq_dedekindZeta`.
 -/
 
 public section
@@ -25,7 +28,7 @@ open Filter NumberField
 
 namespace TauCeti.LFunctions
 
-/-- On `Re s > 1`, the series in the prime ideal boundary datum equals the negative
+/-- On $`\operatorname{Re} s > 1`, the series in the prime ideal boundary datum equals the negative
 logarithmic derivative of the continued Dedekind zeta function. -/
 theorem primeIdealVonMangoldtBoundary_series_eq {K : Type*} [Field K] [NumberField K]
     (s : {s : ℂ // 1 < s.re}) :

@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.Height.ProjectiveTuple
 public import TauCeti.NumberTheory.Height.FiniteOrder
 import TauCeti.NumberTheory.NumberField.AdjoinPair
 
+set_option doc.verso true
+
 /-!
 # The sum of the scalar heights of a tuple
 
-The scalar-sum height `scalarSumHeight x = ∑ i, NumberField.absLogHeight₁ (x i)`
-is invariant under coordinatewise inversion and subadditive under multiplication of
-algebraic tuples. Unlike projective tuple height, it detects scaling of the coordinates.
-It is comparable to the absolute affine logarithmic height by
-`h_aff(x) ≤ scalarSumHeight x ≤ n * h_aff(x)`.
+The scalar-sum height
+$`\operatorname{scalarSumHeight}(x) = \sum_i \operatorname{absLogHeight}_1(x(i))` is invariant under
+coordinatewise inversion and subadditive under multiplication of algebraic tuples. Unlike projective
+tuple height, it detects scaling of the coordinates. It is comparable to the absolute affine
+logarithmic height by
+$`h_{\mathrm{aff}}(x) \le \operatorname{scalarSumHeight}(x) \le n \cdot h_{\mathrm{aff}}(x)`.
 
 These comparisons allow affine height bounds to be used in multiplicative-group
 packing arguments, where inversion invariance and a triangle inequality are needed.
@@ -76,8 +79,8 @@ theorem scalarSumHeight_comp_equiv (e : κ ≃ ι) (x : ι → F) :
     scalarSumHeight (x ∘ e) = scalarSumHeight x :=
   Equiv.sum_comp e (fun i ↦ absLogHeight₁ (x i))
 
-/-- The scalar-sum height of a tuple indexed by `Option ι` splits off the height of the
-coordinate at `none`. In particular, a coordinate fixed at one contributes zero. -/
+/-- The scalar-sum height of a tuple indexed by {lean}`Option ι` splits off the height of the
+coordinate at {name}`none`. In particular, a coordinate fixed at one contributes zero. -/
 theorem scalarSumHeight_option (x : Option ι → F) :
     scalarSumHeight x = absLogHeight₁ (x none) + scalarSumHeight (x ∘ some) := by
   simp only [scalarSumHeight_def, Fintype.sum_option, Function.comp_apply]
@@ -151,7 +154,7 @@ theorem absoluteLogHeightAff_le_scalarSumHeight {n : ℕ} (x : Fin n → F) :
     rw [absoluteLogHeightAff_def, absoluteProjectiveTupleHeight_of_not_isIntegral h, Real.log_one]
     exact scalarSumHeight_nonneg x
 
-/-- The scalar-sum height of an algebraic `n`-tuple is at most `n` times its absolute
+/-- The scalar-sum height of an algebraic {lean}`n`-tuple is at most {lean}`n` times its absolute
   affine logarithmic height. -/
 theorem scalarSumHeight_le_mul_absoluteLogHeightAff {n : ℕ} (x : Fin n → F)
     (hx : ∀ i, IsAlgebraic ℚ (x i)) :

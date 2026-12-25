@@ -8,29 +8,33 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Binary.NormForm
 public import TauCeti.NumberTheory.IntegralLattice.Genus
 import Mathlib.Data.Int.Associated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus invariants of binary lattices
 
-The content `c` and the primitive discriminant `Δ` of a rank-two lattice depend only on its genus.
-The content generates the norm ideal (`TauCeti.IntegralLattice.normIdeal_eq_span_binaryContent`),
-which is a genus invariant (`TauCeti.IntegralLattice.SameGenus.normIdeal_eq`), and the primitive
-discriminant is then fixed by `c² Δ = -4 det L`, the determinant being a genus invariant as well.
+The content $`c` and the primitive discriminant $`\Delta` of a rank-two lattice depend only on its
+genus. The content generates the norm ideal
+({name}`TauCeti.IntegralLattice.normIdeal_eq_span_binaryContent`), which is a genus invariant
+({name}`TauCeti.IntegralLattice.SameGenus.normIdeal_eq`), and the primitive discriminant is then
+fixed by $`c^2 \Delta = -4 \det L`, the determinant being a genus invariant as well.
 
-Consequently all lattices of one genus have the same quadratic order `𝒪(L) = ℤ[(Δ + √Δ)/2]`, so
-for a definite binary genus their special orthogonal groups have a common order, the number of
-units of `𝒪(L)`.
+Consequently all lattices of one genus have the same quadratic order
+$`\mathcal{O}(L) = \mathbb{Z}[(\Delta + \sqrt{\Delta})/2]`, so for a definite binary genus their
+special orthogonal groups have a common order, the number of units of $`\mathcal{O}(L)`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.SameGenus.binaryContent_eq`: lattices in one genus have the same
+* {forward}`TauCeti.IntegralLattice.SameGenus.binaryContent_eq`: lattices in one genus have the same
   content.
-* `TauCeti.IntegralLattice.SameGenus.binaryDiscriminant_eq`: lattices in one genus have the same
-  primitive discriminant.
+* {forward}`TauCeti.IntegralLattice.SameGenus.binaryDiscriminant_eq`: lattices in one genus have the
+  same primitive discriminant.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 13, for binary forms and their genera.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 13, for binary forms and their genera.
 -/
 
 public section
@@ -42,14 +46,14 @@ namespace TauCeti.IntegralLattice.SameGenus
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
   {L : IntegralLattice V} {M : IntegralLattice W}
 
-/-- **The content of a binary lattice is a genus invariant.** -/
+/-- *The content of a binary lattice is a genus invariant.* -/
 theorem binaryContent_eq (h : L.SameGenus M) (hV : finrank ℚ V = 2) (hW : finrank ℚ W = 2) :
     L.binaryContent hV = M.binaryContent hW := by
   have hspan := (L.normIdeal_eq_span_binaryContent hV).symm.trans
     (h.normIdeal_eq.trans (M.normIdeal_eq_span_binaryContent hW))
   simpa using Int.natAbs_eq_iff_associated.mpr (Ideal.span_singleton_eq_span_singleton.mp hspan)
 
-/-- **The primitive discriminant of a binary lattice is a genus invariant.** -/
+/-- *The primitive discriminant of a binary lattice is a genus invariant.* -/
 theorem binaryDiscriminant_eq (h : L.SameGenus M) (hV : finrank ℚ V = 2)
     (hW : finrank ℚ W = 2) : L.binaryDiscriminant hV = M.binaryDiscriminant hW := by
   have hc := h.binaryContent_eq hV hW

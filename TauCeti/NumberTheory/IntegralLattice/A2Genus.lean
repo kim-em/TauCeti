@@ -9,20 +9,22 @@ public import TauCeti.NumberTheory.IntegralLattice.Binary.Determinant3
 public import TauCeti.NumberTheory.IntegralLattice.Mass
 import TauCeti.NumberTheory.IntegralLattice.Binary.NormOne
 
-/-!
-# The genus and mass of `A₂`
+set_option doc.verso true
 
-The genus of `A₂` consists of a single isometry class, by the classification of positive
+/-!
+# The genus and mass of $`A_2`
+
+The genus of $`A_2` consists of a single isometry class, by the classification of positive
 definite even binary lattices of determinant three. Its proper class number is also one:
 the symmetry interchanging the two simple roots reverses orientation. The proper isometry
-group has order six, from the units of the quadratic order of discriminant `-3`; the full
-isometry group has order twelve. Thus the full and proper masses are `1/12` and `1/6`.
+group has order six, from the units of the quadratic order of discriminant $`-3`; the full
+isometry group has order twelve. Thus the full and proper masses are $`1/12` and $`1/6`.
 These are direct computations, independent of a mass formula.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §§2 and 7.
-* J. H. Conway and N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*,
+* D. A. Cox, _Primes of the Form x² + ny²_, §§2 and 7.
+* J. H. Conway and N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_,
   Proc. R. Soc. Lond. A 419 (1988), §2, equation (1).
 -/
 
@@ -30,7 +32,7 @@ public section
 
 namespace TauCeti.IntegralLattice
 
-/-- **The genus of `A₂` is a single class.** -/
+/-- *The genus of $`A_2` is a single class.* -/
 theorem genusClasses_typeARootLattice_two :
     (typeARootLattice 2).genusClasses = {(typeARootLattice 2).isometryClass} := by
   ext c
@@ -45,7 +47,7 @@ theorem genusClasses_typeARootLattice_two :
       (h.determinant_eq.symm.trans (by norm_num [determinant_typeARootLattice]))
   exact ⟨e.symm⟩
 
-/-- The class number of `A₂` is one. -/
+/-- The class number of $`A_2` is one. -/
 @[simp]
 theorem classNumber_typeARootLattice_two : (typeARootLattice 2).classNumber = 1 := by
   rw [classNumber_def, genusClasses_typeARootLattice_two, Nat.card_unique]
@@ -55,7 +57,7 @@ private theorem primPart_two_neg_two_two :
   ext <;> norm_num [BinaryQuadraticForm.primPart_a, BinaryQuadraticForm.primPart_b,
     BinaryQuadraticForm.primPart_c, BinaryQuadraticForm.content_def]
 
-/-- **`A₂` has an orientation-reversing automorphism**, so its proper isometry subgroup has
+/-- *$`A_2` has an orientation-reversing automorphism*, so its proper isometry subgroup has
 index two. -/
 theorem index_specialOrthogonalGroup_typeARootLattice_two :
     (specialOrthogonalGroup (typeARootLattice 2)).index = 2 := by
@@ -65,7 +67,7 @@ theorem index_specialOrthogonalGroup_typeARootLattice_two :
   rw [BinaryQuadraticForm.S_smul]
   ext <;> norm_num
 
-/-- The genus of `A₂` also consists of a single proper class. -/
+/-- The genus of $`A_2` also consists of a single proper class. -/
 theorem genusProperClasses_typeARootLattice_two :
     (typeARootLattice 2).genusProperClasses = {(typeARootLattice 2).properIsometryClass} := by
   ext c
@@ -73,12 +75,12 @@ theorem genusProperClasses_typeARootLattice_two :
   exact Set.ext_iff.mp (preimage_toIsometryQuotient_eq_singleton_of_index_eq_two
     index_specialOrthogonalGroup_typeARootLattice_two) c
 
-/-- The proper class number of `A₂` is one. -/
+/-- The proper class number of $`A_2` is one. -/
 @[simp]
 theorem properClassNumber_typeARootLattice_two : (typeARootLattice 2).properClassNumber = 1 := by
   rw [properClassNumber_def, genusProperClasses_typeARootLattice_two, Nat.card_unique]
 
-/-- The primitive binary discriminant of `A₂` is minus three. -/
+/-- The primitive binary discriminant of $`A_2` is minus three. -/
 @[simp]
 theorem binaryDiscriminant_typeARootLattice_two :
     (typeARootLattice 2).binaryDiscriminant (Module.finrank_fin_fun ℚ) = -3 := by
@@ -86,7 +88,7 @@ theorem binaryDiscriminant_typeARootLattice_two :
     binaryNormForm_typeASimpleRootBasis_two, primPart_two_neg_two_two]
   norm_num [BinaryQuadraticForm.discrim_def, discrim]
 
-/-- The proper isometry group of `A₂` has order six. -/
+/-- The proper isometry group of $`A_2` has order six. -/
 theorem card_specialOrthogonalGroup_typeARootLattice_two :
     Nat.card (specialOrthogonalGroup (typeARootLattice 2)) = 6 := by
   have hV : Module.finrank ℚ (Fin 2 → ℚ) = 2 := Module.finrank_fin_fun ℚ
@@ -97,7 +99,7 @@ theorem card_specialOrthogonalGroup_typeARootLattice_two :
     binaryDiscriminant_typeARootLattice_two]
   norm_num
 
-/-- The full isometry group of `A₂` has order twelve. -/
+/-- The full isometry group of $`A_2` has order twelve. -/
 @[simp]
 theorem card_isometry_typeARootLattice_two :
     Nat.card (Isometry (typeARootLattice 2) (typeARootLattice 2)) = 12 := by
@@ -105,7 +107,7 @@ theorem card_isometry_typeARootLattice_two :
     card_specialOrthogonalGroup_typeARootLattice_two,
     index_specialOrthogonalGroup_typeARootLattice_two]
 
-/-- **The mass of the genus of `A₂` is `1/12`.** -/
+/-- *The mass of the genus of $`A_2` is $`1/12`.* -/
 @[simp]
 theorem mass_typeARootLattice_two : (typeARootLattice 2).mass = 12⁻¹ := by
   obtain ⟨e⟩ := isometryClass_eq_isometryClass_iff.mp
@@ -113,7 +115,7 @@ theorem mass_typeARootLattice_two : (typeARootLattice 2).mass = 12⁻¹ := by
   rw [mass_def, genusClasses_typeARootLattice_two, finsum_mem_singleton,
     e.natCard_isometry_eq, card_isometry_typeARootLattice_two, Nat.cast_ofNat]
 
-/-- **The proper mass of the genus of `A₂` is `1/6`.** -/
+/-- *The proper mass of the genus of $`A_2` is $`1/6`.* -/
 @[simp]
 theorem properMass_typeARootLattice_two : (typeARootLattice 2).properMass = 6⁻¹ := by
   rw [properMass_eq_two_mul_mass (isPosDef_typeARootLattice 2).finite_genusClasses

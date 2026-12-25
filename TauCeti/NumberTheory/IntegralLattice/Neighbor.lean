@@ -8,14 +8,17 @@ module
 public import TauCeti.LinearAlgebra.IntegralLattice.Neighbor.Basic
 public import TauCeti.NumberTheory.IntegralLattice.Genus
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Sublattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kneser neighbors lie in one genus
 
-If `L` and `M` are `p`-neighbors and `p` is prime to `2 det L`, then `L` and `M` have the same
-genus. They share their rational form, hence their signature. At a prime `q` not dividing `p`
-both localizations agree with that of `L ∩ M`, which has index `p` in each. At a prime dividing
-`p` both localizations are unimodular at an odd prime, of the same rank and determinant, hence
+If $`L` and $`M` are $`p`-neighbors and $`p` is prime to $`2 \det L`, then $`L` and $`M` have the
+same genus. They share their rational form, hence their signature. At a prime $`q` not dividing $`p`
+both localizations agree with that of $`L \cap M`, which has index $`p` in each. At a prime dividing
+$`p` both localizations are unimodular at an odd prime, of the same rank and determinant, hence
 isometric by the odd-prime unimodular classification.
 
 This is the statement that makes neighbor steps stay inside a genus. Nothing is claimed about
@@ -23,13 +26,13 @@ reaching every class of the genus.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.IsNeighbor.sameGenus`: `p`-neighbors with `p` prime to `2 det L` lie
-  in one genus.
+* {forward}`TauCeti.IntegralLattice.IsNeighbor.sameGenus`: $`p`-neighbors with $`p` prime to
+  $`2 \det L` lie in one genus.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241--250.
-* J. Voight, *Kneser's method of neighbors*, arXiv:2308.11566, §3.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241--250.
+* J. Voight, _Kneser's method of neighbors_, arXiv:2308.11566, §3.
 -/
 
 public section
@@ -38,8 +41,8 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L M : IntegralLattice V} {p : ℕ}
 
-/-- **Kneser neighbors lie in one genus.** If `L` and `M` are `p`-neighbors and `p` is coprime
-to `2 det L`, then `L` and `M` have the same genus. -/
+/-- *Kneser neighbors lie in one genus.* If {lean}`L` and {lean}`M` are {lean}`p`-neighbors and
+{lean}`p` is coprime to $`2 \det L`, then {lean}`L` and {lean}`M` have the same genus. -/
 theorem IsNeighbor.sameGenus (h : L.IsNeighbor M p)
     (hp : p.Coprime (2 * L.determinant.natAbs)) : L.SameGenus M := by
   have hrad : L.radical = M.radical := by

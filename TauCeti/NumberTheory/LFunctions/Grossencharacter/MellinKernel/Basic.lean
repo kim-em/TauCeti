@@ -12,25 +12,27 @@ import TauCeti.Analysis.MellinTransform
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Unfolding
 
+set_option doc.verso true
+
 /-!
 # The Mellin kernel of a Grossencharacter
 
 The twisted theta series of an ideal is averaged over the norm-one surface with the
 archimedean weight. The radial coordinate is scaled by the square of the covolume times the
 norm of the finite conductor. The resulting kernel is continuous at positive radii and,
-after subtraction of its constant term, decays exponentially in the `[K : ℚ]`-th root of
+after subtraction of its constant term, decays exponentially in the $`[K : \mathbb{Q}]`-th root of
 the radius. These are the large-radius conditions for Mellin's principle.
 
 The centered kernel has a convergent Mellin transform on the Dirichlet half-plane, where
 it represents the weighted theta integral over the cone above the fundamental domain.
 
 The normalization uses the Euclidean mixed embedding. The factor
-`2 ^ (-∑_{w complex} P_w / 2)` compensates for the complex-place powers in the gamma integral.
-The power of the radial scale compensates for the shift in the Mellin exponent.
+$`2^{-\sum_{w \text{ complex}} P_w / 2}` compensates for the complex-place powers in the gamma
+integral. The power of the radial scale compensates for the shift in the Mellin exponent.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, (8.2)–(8.4).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, (8.2)–(8.4).
 -/
 
 public section
@@ -361,8 +363,8 @@ theorem isBigO_heckeMellinKernel_sub_rpow (χ : Grossencharacter K 𝔪)
   obtain ⟨c, hc, h⟩ := χ.exists_isBigO_heckeMellinKernel_sub_exp J hD
   exact isBigO_rpow_of_isBigO_exp_neg hc (inv_pos.mpr (Nat.cast_pos.mpr Module.finrank_pos)) h r
 
-/-- For `Re s > 1`, the centered twisted theta series times the archimedean and Mellin weights
-is absolutely integrable over the cone above a unit fundamental domain. -/
+/-- For $`\operatorname{Re} s > 1`, the centered twisted theta series times the archimedean and
+Mellin weights is absolutely integrable over the cone above a unit fundamental domain. -/
 theorem integrableOn_unitCone_archNorm_cpow_mul_archWeight_mul_heckeTheta_sub
     (χ : Grossencharacter K 𝔪)
     (J : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D)
@@ -428,9 +430,9 @@ private theorem hasMellin_centeredSurfaceAverage (χ : Grossencharacter K 𝔪)
   exact ⟨MellinConvergent.cpow_smul.mp hm.1, (mellin_cpow_smul _ _ _).symm.trans hm.2⟩
 
 open scoped Classical in
-/-- The Mellin transform of the centered kernel converges for `Re s > 1` at the shifted
-exponent `s / 2 + Tr(p) / (2 [K : ℚ])`. It is the weighted theta integral over the unit cone
-with the radial scale raised to `s / 2`. -/
+/-- The Mellin transform of the centered kernel converges for $`\operatorname{Re} s > 1` at the
+shifted exponent $`s / 2 + \operatorname{Tr}(p) / (2 [K : \mathbb{Q}])`. It is the weighted theta
+integral over the unit cone with the radial scale raised to $`s / 2`. -/
 theorem hasMellin_heckeMellinKernel_sub (χ : Grossencharacter K 𝔪)
     (J : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D)
     {s : ℂ} (hs : 1 < s.re) :

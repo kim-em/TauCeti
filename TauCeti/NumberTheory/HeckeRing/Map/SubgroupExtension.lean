@@ -13,6 +13,8 @@ public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Equiv
 import Mathlib.Tactic.Group
 import TauCeti.NumberTheory.HeckeRing.LinearExtension
 
+set_option doc.verso true
+
 /-!
 # Extending both subgroup and submonoid along a subgroup intersection
 
@@ -22,7 +24,7 @@ every left coset of `H' ∩ g H' g⁻¹` in `H'` meets `H`. Then `HeckeCoset.map
 `HeckeCoset Δ H H ≃ HeckeCoset Δ' H' H'`, Shimura's multiplicities agree on `Δ`
 (`DoubleCoset.multiplicity_eq_of_inf`), and pushing coefficients forward yields a ring isomorphism
 `𝕋 Δ H R ≃+* 𝕋 Δ' H' R` over any semiring `R` (the abstract core of Proposition 3.16 of
-[Shimura][shimura1971] and §2 of [Rhodes–Shemanske][rhodes1999]).
+{cite "shimura1971"}[Shimura] and §2 of {cite "rhodes1999"}[Rhodes–Shemanske]).
 
 ## Main definitions and results
 
@@ -35,10 +37,10 @@ every left coset of `H' ∩ g H' g⁻¹` in `H'` meets `H`. Then `HeckeCoset.map
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.16.
-* [J. A. Rhodes and T. R. Shemanske,
-  *Rationality theorems for Hecke operators on GL_n*][rhodes1999], §2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.16.
+* {cite "rhodes1999"}[J. A. Rhodes and T. R. Shemanske,
+  _Rationality theorems for Hecke operators on $`\mathrm{GL}_n`_], §2.
 -/
 
 public section
@@ -55,9 +57,9 @@ variable {G : Type*} [Group G] {Δ Δ' : Submonoid G} {H H' P : Subgroup G}
   (hstab : ∀ g : Δ, ∀ u ∈ H', ∃ x ∈ H, x⁻¹ * u ∈ ConjAct.toConjAct (g : G) • H')
 
 include hΔP hsurj hstab in
-/-- Under `H = H' ⊓ P`, `Δ ≤ Δ'`, `Δ ≤ P`, left-coset surjectivity of `Δ` in `Δ'` modulo `H'`, and
-the stabilizer condition `hstab`, `HeckeCoset.map : HeckeCoset Δ H H → HeckeCoset Δ' H' H'` is
-bijective. -/
+/-- Under $`H = H' \sqcap P`, $`\Delta \le \Delta'`, $`\Delta \le P`, left-coset surjectivity of
+{lean}`Δ` in {lean}`Δ'` modulo {lean}`H'`, and the stabilizer condition {lean}`hstab`,
+{name}`HeckeCoset.map` : {lean}`HeckeCoset Δ H H → HeckeCoset Δ' H' H'` is bijective. -/
 theorem map_bijective_of_inf :
     Function.Bijective
       (HeckeCoset.map hΔ (hHP ▸ inf_le_left : H ≤ H') (hHP ▸ inf_le_left : H ≤ H')) := by
@@ -85,19 +87,20 @@ theorem map_bijective_of_inf :
     rw [Submonoid.coe_inclusion]; exact mem_doubleCoset.mpr ⟨u, huH', 1, H'.one_mem, by simp⟩
 
 include hHP hΔ hΔP hsurj hstab in
-/-- The bijection `HeckeCoset Δ H H ≃ HeckeCoset Δ' H' H'` bundled as an `Equiv`. -/
+/-- The bijection {lean}`HeckeCoset Δ H H ≃ HeckeCoset Δ' H' H'` bundled as an {name}`Equiv`. -/
 noncomputable def mapEquivOfInf : HeckeCoset Δ H H ≃ HeckeCoset Δ' H' H' :=
   Equiv.ofBijective _ (map_bijective_of_inf hHP hΔ hΔP hsurj hstab)
 
-/-- `mapEquivOfInf` acts via `HeckeCoset.map`. -/
+/-- {name}`mapEquivOfInf` acts via {name}`HeckeCoset.map`. -/
 @[simp]
 theorem mapEquivOfInf_apply (D : HeckeCoset Δ H H) :
     mapEquivOfInf hHP hΔ hΔP hsurj hstab D = D.map hΔ (hHP ▸ inf_le_left) (hHP ▸ inf_le_left) :=
   (rfl)
 
 include hΔP hstab in
-/-- Under `H = H' ⊓ P`, `Δ ≤ P` and the stabilizer condition `hstab`, `HeckeCoset.map` preserves
-degrees: the decomposition quotients correspond by `decompQuotientEquivOfInf`. -/
+/-- Under $`H = H' \sqcap P`, $`\Delta \le P` and the stabilizer condition {lean}`hstab`,
+{name}`HeckeCoset.map` preserves degrees: the decomposition quotients correspond by
+{name}`decompQuotientEquivOfInf`. -/
 theorem degree_map_of_inf (D : HeckeCoset Δ H H) :
     (D.map hΔ (hHP ▸ inf_le_left) (hHP ▸ inf_le_left)).degree = D.degree := by
   induction D using HeckeCoset.induction with
@@ -121,11 +124,12 @@ variable (R : Type*) [Semiring R] (hHP : H = H' ⊓ P) (hΔ : Δ ≤ Δ') (hΔP 
   (hstab : ∀ g : Δ, ∀ u ∈ H', ∃ x ∈ H, x⁻¹ * u ∈ ConjAct.toConjAct (g : G) • H')
 
 include hHP hΔ hΔP hsurj hstab in
-/-- The `R`-linear equivalence `𝕋 Δ H R ≃ₗ[R] 𝕋 Δ' H' R` induced by `HeckeCoset.mapEquivOfInf`. -/
+/-- The {lean}`R`-linear equivalence {lean}`𝕋 Δ H R ≃ₗ[R] 𝕋 Δ' H' R` induced by
+{name}`HeckeCoset.mapEquivOfInf`. -/
 noncomputable def mapSubgroupLinearEquiv : 𝕋 Δ H R ≃ₗ[R] 𝕋 Δ' H' R :=
   Finsupp.mapDomain.linearEquiv R R (HeckeCoset.mapEquivOfInf hHP hΔ hΔP hsurj hstab)
 
-/-- Evaluating `mapSubgroupLinearEquiv` at a mapped coset recovers the source coefficient. -/
+/-- Evaluating {name}`mapSubgroupLinearEquiv` at a mapped coset recovers the source coefficient. -/
 @[simp]
 theorem mapSubgroupLinearEquiv_apply_map (f : 𝕋 Δ H R) (D : HeckeCoset Δ H H) :
     mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab f
@@ -133,7 +137,8 @@ theorem mapSubgroupLinearEquiv_apply_map (f : 𝕋 Δ H R) (D : HeckeCoset Δ H 
   Finsupp.mapDomain_apply_of_injective
     (HeckeCoset.map_bijective_of_inf hHP hΔ hΔP hsurj hstab).1 f D
 
-/-- `mapSubgroupLinearEquiv` sends each basis element `single R D b` to the mapped basis element. -/
+/-- {name}`mapSubgroupLinearEquiv` sends each basis element {lean}`single R D b` to the mapped basis
+element. -/
 @[simp]
 theorem mapSubgroupLinearEquiv_single (D : HeckeCoset Δ H H) (b : R) :
     mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab (single R D b) =
@@ -149,7 +154,8 @@ variable (R : Type*) [Semiring R] [IsHeckeTriple Δ H H] [IsHeckeTriple Δ' H' H
   (hsurj : ∀ δ' : Δ', ∃ u ∈ H', u * (δ' : G) ∈ Δ)
   (hstab : ∀ g : Δ, ∀ u ∈ H', ∃ x ∈ H, x⁻¹ * u ∈ ConjAct.toConjAct (g : G) • H')
 
-/-- `mapSubgroupLinearEquiv` sends structure constants on `H` to structure constants on `H'`. -/
+/-- {name}`mapSubgroupLinearEquiv` sends structure constants on {lean}`H` to structure constants on
+{lean}`H'`. -/
 theorem mapSubgroupLinearEquiv_structureConstants (D₁ D₂ : HeckeCoset Δ H H) :
     mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab (structureConstants R H H H D₁.rep D₂.rep) =
       structureConstants R H' H' H'
@@ -163,7 +169,7 @@ theorem mapSubgroupLinearEquiv_structureConstants (D₁ D₂ : HeckeCoset Δ H H
         (hstab D₁.rep)
       (hstab D₂.rep)]
 
-/-- `mapSubgroupLinearEquiv` preserves the Hecke product. -/
+/-- {name}`mapSubgroupLinearEquiv` preserves the Hecke product. -/
 theorem mapSubgroupLinearEquiv_mul (f g : 𝕋 Δ H R) :
     mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab (f * g) =
       mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab f *
@@ -175,28 +181,30 @@ theorem mapSubgroupLinearEquiv_mul (f g : 𝕋 Δ H R) :
     (mapSubgroupLinearEquiv_structureConstants R hHP hΔ hΔP hsurj hstab) f g
 
 include hHP hΔ hΔP hsurj hstab in
-/-- **Subgroup-extension isomorphism for Hecke rings** (Shimura Proposition 3.16 /
-Rhodes–Shemanske §2): under `H = H' ⊓ P`, `Δ ≤ P`, left-coset surjectivity, and `hstab`,
-`HeckeCoset.map` induces `𝕋 Δ H R ≃+* 𝕋 Δ' H' R` over any semiring `R`. -/
+/-- *Subgroup-extension isomorphism for Hecke rings* (Shimura Proposition 3.16 / Rhodes–Shemanske
+§2): under $`H = H' \sqcap P`, $`\Delta \le P`, left-coset surjectivity, and {lean}`hstab`,
+{name}`HeckeCoset.map` induces {lean}`𝕋 Δ H R ≃+* 𝕋 Δ' H' R` over any semiring {lean}`R`. -/
 noncomputable def mapSubgroupRingEquiv : 𝕋 Δ H R ≃+* 𝕋 Δ' H' R :=
   { mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab with
     map_mul' := mapSubgroupLinearEquiv_mul R hHP hΔ hΔP hsurj hstab }
 
-/-- `mapSubgroupRingEquiv` coerces to `mapSubgroupLinearEquiv`. -/
+/-- {name}`mapSubgroupRingEquiv` coerces to {name}`mapSubgroupLinearEquiv`. -/
 -- Deliberately not `@[simp]`: rewriting `⇑(mapSubgroupRingEquiv …)` to a `LinearEquiv` prevents
 -- generic ring-homomorphism simp lemmas (`map_mul`, `map_one`) from firing.
 theorem coe_mapSubgroupRingEquiv :
     ⇑(mapSubgroupRingEquiv R hHP hΔ hΔP hsurj hstab) =
       mapSubgroupLinearEquiv R hHP hΔ hΔP hsurj hstab := (rfl)
 
-/-- `mapSubgroupRingEquiv` sends a basis element `single R D b` to the mapped basis element. -/
+/-- {name}`mapSubgroupRingEquiv` sends a basis element {lean}`single R D b` to the mapped basis
+element. -/
 @[simp]
 theorem mapSubgroupRingEquiv_single (D : HeckeCoset Δ H H) (b : R) :
     mapSubgroupRingEquiv R hHP hΔ hΔP hsurj hstab (single R D b) =
       single R (D.map hΔ (hHP ▸ inf_le_left) (hHP ▸ inf_le_left)) b :=
   mapSubgroupLinearEquiv_single R hHP hΔ hΔP hsurj hstab D b
 
-/-- The inverse of `mapSubgroupRingEquiv` sends a mapped basis element back to `single R D b`. -/
+/-- The inverse of {name}`mapSubgroupRingEquiv` sends a mapped basis element back to
+{lean}`single R D b`. -/
 @[simp]
 theorem mapSubgroupRingEquiv_symm_single_map (D : HeckeCoset Δ H H) (b : R) :
     (mapSubgroupRingEquiv R hHP hΔ hΔP hsurj hstab).symm
@@ -204,7 +212,7 @@ theorem mapSubgroupRingEquiv_symm_single_map (D : HeckeCoset Δ H H) (b : R) :
       single R D b :=
   (mapSubgroupRingEquiv R hHP hΔ hΔP hsurj hstab).injective (by simp)
 
-/-- **`mapSubgroupRingEquiv` preserves the degree homomorphism.** -/
+/-- *{name}`mapSubgroupRingEquiv` preserves the degree homomorphism.* -/
 @[simp]
 theorem deg_mapSubgroupRingEquiv (f : 𝕋 Δ H R) :
     LeftCosetModule.deg Δ' H' R (mapSubgroupRingEquiv R hHP hΔ hΔP hsurj hstab f) =

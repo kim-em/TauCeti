@@ -9,46 +9,56 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import TauCeti.NumberTheory.HeckeRing.Algebra
 
 import TauCeti.NumberTheory.HeckeRing.Multiplicity.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion reverses the Hecke product
 
-Let `Δ` be a submonoid of a group `G` and `(H₁, Δ, H₂)` a Hecke triple. Inversion `g ↦ g⁻¹` is an
-anti-automorphism of `G`: it carries the double coset `H₁ g H₂` to `H₂ g⁻¹ H₁`, and `Δ` to the
-pointwise inverse submonoid `Δ⁻¹`, so `(H₂, Δ⁻¹, H₁)` is again a Hecke triple
-(`IsHeckeTriple.inv`). The induced bijection of double cosets `H₁\Δ/H₂ ≃ H₂\Δ⁻¹/H₁`
-(`HeckeCoset.invEquiv`) extends linearly to `HeckeCosetModule Δ H₁ H₂ R ≃ₗ[R]
-HeckeCosetModule Δ⁻¹ H₂ H₁ R` (`HeckeCosetModule.invLinearEquiv`); these need no convolution
-theory and live in `TauCeti.NumberTheory.HeckeRing.Basic`. This file proves that the linear
-extension reverses the convolution product at mixed levels: `ι(f * g) = ι(g) * ι(f)`
-(`HeckeCosetModule.invLinearEquiv_mul`). On the diagonal it is an anti-isomorphism of algebras
-`𝕋 Δ H R ≃ₐ[R] (𝕋 Δ⁻¹ H R)ᵐᵒᵖ` (`HeckeCosetModule.invAlgEquiv`).
+Let $`\Delta` be a submonoid of a group $`G` and $`(H_1, \Delta, H_2)` a Hecke triple. Inversion
+$`g \mapsto g^{-1}` is an anti-automorphism of $`G`: it carries the double coset $`H_1 g H_2` to
+$`H_2 g^{-1} H_1`, and $`\Delta` to the pointwise inverse submonoid $`\Delta^{-1}`, so
+$`(H_2, \Delta^{-1}, H_1)` is again a Hecke triple ({name}`IsHeckeTriple.inv`). The induced
+bijection of double cosets $`H_1 \backslash \Delta / H_2 \simeq H_2 \backslash \Delta^{-1} / H_1`
+({name}`HeckeCoset.invEquiv`) extends linearly to an $`R`-linear equivalence
+$`\operatorname{HeckeCosetModule}(\Delta, H_1, H_2, R) \simeq_{R}
+\operatorname{HeckeCosetModule}(\Delta^{-1}, H_2, H_1, R)`
+({name}`HeckeCosetModule.invLinearEquiv`); these need no convolution theory and live in
+{module}`TauCeti.NumberTheory.HeckeRing.Basic`. This file proves that the linear extension reverses
+the convolution product at mixed levels: $`\iota(f \cdot g) = \iota(g) \cdot \iota(f)`
+({forward}`HeckeCosetModule.invLinearEquiv_mul`). On the diagonal it is an anti-isomorphism of
+algebras an $`R`-algebra isomorphism
+$`\mathbb{T} \Delta H R \simeq (\mathbb{T} \Delta^{-1} H R)^{\mathrm{mop}}`
+({forward}`HeckeCosetModule.invAlgEquiv`).
 
 The combinatorial input is the transport of Shimura's multiplicity under inversion,
-`m_{H₁H₂H₃}(g, h; d) = m_{H₃H₂H₁}(h⁻¹, g⁻¹; d⁻¹)` (`DoubleCoset.multiplicity_inv`, in
-`TauCeti.NumberTheory.HeckeRing.Multiplicity.Equiv`), which needs no finiteness.
+$`m_{H_1H_2H_3}(g, h; d) = m_{H_3H_2H_1}(h^{-1}, g^{-1}; d^{-1})`
+({name}`DoubleCoset.multiplicity_inv`, in
+{module}`TauCeti.NumberTheory.HeckeRing.Multiplicity.Equiv`), which needs no finiteness.
 
-Unlike `HeckeAntiInvolution`, which is data on a single submonoid `Δ` mapped to itself, inversion
-changes the ambient submonoid; the inverse submonoid is what makes it available for every Hecke
-triple, for instance for `Δ` the integral matrices of nonzero determinant in `GL₂(ℚ)`, which is
-not closed under inversion. Through it a left action of `𝕋 Δ⁻¹ H R` is a right action of
-`𝕋 Δ H R`, which is how the Hecke operators defined by right-coset sums are organized.
+Unlike a Hecke anti-involution, which is data on a single submonoid $`\Delta` mapped to itself,
+inversion changes the ambient submonoid; the inverse submonoid is what makes it available for every
+Hecke triple, for instance for $`\Delta` the integral matrices of nonzero determinant in
+$`\operatorname{GL}_2(\mathbb{Q})`, which is not closed under inversion. Through it a left action of
+$`\mathbb{T} \Delta^{-1} H R` is a right action of $`\mathbb{T} \Delta H R`, which is how the Hecke
+operators defined by right-coset sums are organized.
 
 ## Main definitions
 
-* `HeckeCosetModule.invAlgEquiv`: the anti-isomorphism of Hecke algebras
-  `𝕋 Δ H R ≃ₐ[R] (𝕋 Δ⁻¹ H R)ᵐᵒᵖ`.
+* {forward}`HeckeCosetModule.invAlgEquiv`: the anti-isomorphism of Hecke algebras an $`R`-algebra
+  isomorphism $`\mathbb{T} \Delta H R \simeq (\mathbb{T} \Delta^{-1} H R)^{\mathrm{mop}}`.
 
 ## Main results
 
-* `HeckeCosetModule.invLinearEquiv_structureConstants`: inversion carries the structure
-  constants of `(D₁, D₂)` to those of `(D₂⁻¹, D₁⁻¹)`.
-* `HeckeCosetModule.invLinearEquiv_mul`: inversion reverses the convolution product.
+* {forward}`HeckeCosetModule.invLinearEquiv_structureConstants`: inversion carries the structure
+  constants of $`(D_1, D_2)` to those of $`(D_2^{-1}, D_1^{-1})`.
+* {forward}`HeckeCosetModule.invLinearEquiv_mul`: inversion reverses the convolution product.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.1 and §3.4.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.1 and §3.4.
 -/
 
 public section
@@ -68,8 +78,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- **Inversion of the structure constants**: inversion carries the structure constants of
-`(D₁, D₂)` to those of `(D₂⁻¹, D₁⁻¹)`, read at the chosen representatives. -/
+/-- *Inversion of the structure constants*: inversion carries the structure constants of
+$`(D_1, D_2)` to those of $`(D_2^{-1}, D_1^{-1})`, read at the chosen representatives. -/
 theorem invLinearEquiv_structureConstants [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (D₁ : HeckeCoset Δ H₁ H₂) (D₂ : HeckeCoset Δ H₂ H₃) :
     invLinearEquiv R (structureConstants R H₁ H₂ H₃ D₁.rep D₂.rep) =
@@ -93,8 +103,9 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- **Inversion reverses the convolution product** of Hecke coset modules:
-`ι(f * g) = ι(g) * ι(f)`, at mixed levels and over any commutative semiring of coefficients. -/
+/-- *Inversion reverses the convolution product* of Hecke coset modules:
+$`\iota(f \cdot g) = \iota(g) \cdot \iota(f)`, at mixed levels and over any commutative semiring of
+coefficients. -/
 theorem invLinearEquiv_mul [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (f : HeckeCosetModule Δ H₁ H₂ R) (g : HeckeCosetModule Δ H₂ H₃ R) :
     invLinearEquiv R (mul R f g) = mul R (invLinearEquiv R g) (invLinearEquiv R f) := by
@@ -109,8 +120,8 @@ theorem invLinearEquiv_mul [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H
       rw [mul_single_single, invLinearEquiv_single, invLinearEquiv_single, mul_single_single,
         map_smul, map_smul, invLinearEquiv_structureConstants, smul_comm]
 
-/-- **Inversion is an anti-isomorphism of Hecke algebras**: `[H g H] ↦ [H g⁻¹ H]` is an
-`R`-algebra isomorphism from `𝕋 Δ H R` to the opposite of `𝕋 Δ⁻¹ H R`. -/
+/-- *Inversion is an anti-isomorphism of Hecke algebras*: $`[H g H] \mapsto [H g^{-1} H]` is an
+{lean}`R`-algebra isomorphism from {lean}`𝕋 Δ H R` to the opposite of {lean}`𝕋 Δ⁻¹ H R`. -/
 noncomputable def invAlgEquiv {H : Subgroup G} [IsHeckeTriple Δ H H] :
     𝕋 Δ H R ≃ₐ[R] (𝕋 Δ⁻¹ H R)ᵐᵒᵖ where
   toFun f := MulOpposite.op (invLinearEquiv R f)
@@ -121,14 +132,14 @@ noncomputable def invAlgEquiv {H : Subgroup G} [IsHeckeTriple Δ H H] :
   map_add' f g := by simp
   map_smul' a f := by simp
 
-/-- `invAlgEquiv` is `invLinearEquiv` followed by `MulOpposite.op`. -/
+/-- {name}`invAlgEquiv` is {name}`invLinearEquiv` followed by {name}`MulOpposite.op`. -/
 @[simp]
 theorem invAlgEquiv_apply {H : Subgroup G} [IsHeckeTriple Δ H H] (f : 𝕋 Δ H R) :
     invAlgEquiv R f = MulOpposite.op (invLinearEquiv R f) :=
   (rfl)
 
-/-- The inverse of `invAlgEquiv` is `MulOpposite.unop` followed by the inverse of
-`invLinearEquiv`. -/
+/-- The inverse of {name}`invAlgEquiv` is {name}`MulOpposite.unop` followed by the inverse of
+{name}`invLinearEquiv`. -/
 @[simp]
 theorem invAlgEquiv_symm_apply {H : Subgroup G} [IsHeckeTriple Δ H H] (f : (𝕋 Δ⁻¹ H R)ᵐᵒᵖ) :
     (invAlgEquiv R).symm f = (invLinearEquiv R).symm f.unop :=

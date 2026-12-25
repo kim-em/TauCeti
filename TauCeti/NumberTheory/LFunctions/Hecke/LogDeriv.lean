@@ -8,19 +8,21 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ThreeFourOne
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Weight.Basic
 
-/-!
-# The `3-4-1` inequality for logarithmic derivatives of presented Hecke L-series
+set_option doc.verso true
 
-The negative logarithmic derivatives of the Hecke L-series of the principal character, of `χ`
-and of `χ ^ 2`, all presented at the same modulus, satisfy the `3-4-1` inequality on
-`Re s > 1`. Each character is extended by zero at ideals meeting the finite part of the modulus.
-This is the case of
-`TauCeti.UnitaryIdealWeight.threeFourOne_re_neg_logDeriv_LSeries_nonneg` in which `χ₀` is the
-weight of the principal character, the indicator of the ideals prime to the modulus.
+/-!
+# The $`3-4-1` inequality for logarithmic derivatives of presented Hecke L-series
+
+The negative logarithmic derivatives of the Hecke L-series of the principal character, of $`\chi`
+and of $`\chi^2`, all presented at the same modulus, satisfy the $`3-4-1` inequality on
+$`\operatorname{Re} s > 1`. Each character is extended by zero at ideals meeting the finite part of
+the modulus. This is the case of
+{name}`TauCeti.UnitaryIdealWeight.threeFourOne_re_neg_logDeriv_LSeries_nonneg` in which $`\chi_0` is
+the weight of the principal character, the indicator of the ideals prime to the modulus.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, §14, for the logarithmic derivative argument.
+* H. Davenport, _Multiplicative Number Theory_, §14, for the logarithmic derivative argument.
 -/
 
 public section
@@ -31,9 +33,10 @@ namespace TauCeti.GlobalNumberFields.RayClassCharacter
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
-/-- **The logarithmic derivative `3-4-1` inequality.** For `σ > 1`, the real parts of the
-negative logarithmic derivatives of `L(1, σ)`, `L(χ, σ + it)` and `L(χ², σ + 2it)` have
-nonnegative weighted sum with weights `3`, `4` and `1`. All three series use the same modulus. -/
+/-- *The logarithmic derivative $`3-4-1` inequality.* For $`\sigma > 1`, the real parts of the
+negative logarithmic derivatives of $`L(1, \sigma)`, $`L(\chi, \sigma + it)` and
+$`L(\chi^2, \sigma + 2it)` have nonnegative weighted sum with weights $`3`, $`4` and $`1`. All three
+series use the same modulus. -/
 theorem threeFourOne_re_neg_logDeriv_LSeries_nonneg (χ : RayClassCharacter 𝔪) {σ : ℝ}
     (hσ : 1 < σ) (t : ℝ) :
     0 ≤ 3 * (-logDeriv (LSeries (normCoeff K

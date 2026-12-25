@@ -10,17 +10,24 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 
+set_option doc.verso true
+
 /-!
 # Twisted lattices
 
-In a twisted lattice, integrality is tested after applying every twist allowed at the given
-prime. At the archimedean places only the distinguished twist is used: a rational Gram matrix
-allows one to measure its coordinates after a field automorphism of `ℂ`. The mixed pairing at
-conjugate prime-adic embeddings is what allows separate integral changes of basis in the two
-arguments of a Gram pairing.
+In a twisted lattice, integrality is tested after applying every twist allowed at the given prime.
+At the archimedean places only the distinguished twist is used: a rational Gram matrix allows one to
+measure its coordinates after a field automorphism of $`\mathbb{C}`. The mixed pairing at conjugate
+prime-adic embeddings is what allows separate integral changes of basis in the two arguments of a
+Gram pairing.
 
-The construction follows `New.TwistedLattice` in `New/Reduction/Lattices/TwistedLattice.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The construction follows the source's twisted-lattice structure New.TwistedLattice in
+[New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,8 +37,8 @@ open scoped ComplexOrder InnerProductSpace
 
 namespace TauCeti
 
-/-- A family of twists out of `V`, with local integral submodules for allowed twists and a
-rational coordinate pairing for the distinguished twist `1`. -/
+/-- A family of twists out of {lean}`V`, with local integral submodules for allowed twists and a
+rational coordinate pairing for the distinguished twist $`1`. -/
 structure TwistedLattice {T : Type*} [One T] (S : T → Type*) (C V : Type*) [Fintype C]
     [∀ t, NormedAddCommGroup (S t)] [∀ t, InnerProductSpace ℂ (S t)]
     [AddCommMonoid V] [Module ℂ V] where
@@ -79,7 +86,7 @@ with their Gram matrix determine the twisted lattice. -/
 
 variable (L : TwistedLattice S C V)
 
-/-- The reference submodule of vectors integral at `ι`: the intersection of the preimages of
+/-- The reference submodule of vectors integral at {lean}`ι`: the intersection of the preimages of
 all integral submodules for twists allowed at that prime. -/
 noncomputable def integralVectors (ι : PrimePadicIso) : Submodule ι.integers V :=
   ⨅ (t : T) (ht : L.allowed t ι.primeIndex),
@@ -106,7 +113,7 @@ theorem norm_iso_inner_lift_le_one (ι : PrimePadicIso) {t : T} (ht : L.allowed 
   L.norm_iso_inner_le_one t ι ht ((L.mem_integralVectors_iff ι.conj).mp hx t (by simpa using ht))
     ((L.mem_integralVectors_iff ι).mp hy t ht)
 
-/-- The squared norm obtained by applying `σ` to the coordinates of the distinguished lift. -/
+/-- The squared norm obtained by applying {lean}`σ` to the coordinates of the distinguished lift. -/
 noncomputable def normSqAt (σ : ℂ ≃+* ℂ) (x : V) : ℝ :=
   let v := fun i ↦ σ (L.coord (L.lift 1 x) i)
   (star v ⬝ᵥ ((L.gram.map (algebraMap ℚ ℂ)) *ᵥ v)).re

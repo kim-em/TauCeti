@@ -7,22 +7,25 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.NumberTheory.HilbertSymbol.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert symbol over algebraically closed fields
 
-This file computes the norm-equation Hilbert symbol `TauCeti.hilbertSymbol` over algebraically
-closed fields. Every element is a square, so the symbol is always `1`.
+This file computes the norm-equation Hilbert symbol {name}`TauCeti.hilbertSymbol` over algebraically
+closed fields. Every element is a square, so the symbol is always $`1`.
 
 ## Main results
 
-* `TauCeti.hilbertSymbol_eq_one_of_isAlgClosed`: the symbol is trivial over an algebraically closed
-  field.
+* {forward}`TauCeti.hilbertSymbol_eq_one_of_isAlgClosed`: the symbol is trivial over an
+  algebraically closed field.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 71:18.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 71:18.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- Over an algebraically closed field, such as `ℂ`, the Hilbert symbol is always `1`. -/
+/-- Over an algebraically closed field, such as $`\mathbb{C}`, the Hilbert symbol is always $`1`. -/
 @[simp]
 theorem hilbertSymbol_eq_one_of_isAlgClosed (a b : Kˣ) : hilbertSymbol a b = 1 := by
   obtain ⟨z, hz⟩ := IsAlgClosed.isSquare (b : K)

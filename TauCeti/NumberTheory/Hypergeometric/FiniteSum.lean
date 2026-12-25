@@ -12,53 +12,71 @@ import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.NumberTheory.GaussSum.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.MulChar.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite hypergeometric sums
 
-Let `F` be a finite field with `q` elements, `ω` a multiplicative and `ψ` an additive character
-of `F` with complex values, and write `g(m) = g(ω ^ m, ψ)` for the Gauss sum of the power `ω ^ m`,
-`m ∈ ℤ`. A finite hypergeometric sum is attached to two multisets `a`, `b` of `d` integers, the
-exponents of the characters `ω ^ aᵢ` and `ω ^ bⱼ`. When `ω` has order `q - 1`, these are the
-parameter pairs `α = a / (q - 1)` and `β = b / (q - 1)` in `ℚ/ℤ` of a hypergeometric family, read
-modulo `q - 1`. This file defines the three standard normalizations of the sum.
+Let $`F` be a finite field with $`q` elements, $`\omega` a multiplicative and $`\psi` an additive
+character of $`F` with complex values, and write $`g(m) = g(\omega^m, \psi)` for the Gauss sum of
+the power $`\omega^m`, $`m \in \mathbb{Z}`. A finite hypergeometric sum is attached to two multisets
+$`a`, $`b` of $`d` integers, the exponents of the characters $`\omega^a_i` and $`\omega^b_j`. When
+$`\omega` has order $`q - 1`, these are the parameter pairs $`\alpha = a / (q - 1)` and
+$`\beta = b / (q - 1)` in $`\mathbb{Q}/\mathbb{Z}` of a hypergeometric family, read modulo $`q - 1`.
+This file defines the three standard normalizations of the sum.
 
-* `katzExpSum ω ψ a b t`, Katz's exponential sum over the torus `t ∏ xᵢ = ∏ yⱼ`,
-  `∑ ψ(∑ xᵢ - ∑ yⱼ) ∏ ω^{aᵢ}(xᵢ) ∏ ω^{-bⱼ}(yⱼ)`, with the parameters indexed by finite types.
-* `katzSum ω ψ a b t`, the sum
-  `S_q(a, b | t) = (q - 1)⁻¹ ∑_{m < q - 1} ∏ᵢ g(m + aᵢ) g(-m - bᵢ) · ω((-1)^d t)^m`.
-* `hypergeometricSum ω ψ a b t`, the normalized sum
-  `H_q(a, b | t) = -(∏ᵢ g(aᵢ) g(-bᵢ))⁻¹ S_q(a, b | t)` of Beukers, Cohen and Mellit, their
-  Definition 1.1. For the parameters of a hypergeometric motive, Katz showed that a power of `q`
-  times `H_q(a, b | t)` is a Frobenius trace of the motive; that is the role of this sum.
+* {forward}`TauCeti.Hypergeometric.katzExpSum` applied to ω, ψ, a, b and t, Katz's exponential sum
+  over the torus $`t \prod x_i = \prod y_j`,
+  $`\sum \psi\left(\sum x_i - \sum y_j\right) \prod \omega^{a_i}(x_i) \prod \omega^{-b_j}(y_j)`,
+  with the parameters indexed by finite types.
+* {forward}`TauCeti.Hypergeometric.katzSum` applied to ω, ψ, a, b and t, the sum
+  $`S_q(a, b \mid t) = (q - 1)^{-1} \sum_{m < q - 1} \prod_i g(m + a_i) g(-m - b_i) \cdot \omega((-1)^d t)^m`.
+* {forward}`TauCeti.Hypergeometric.hypergeometricSum` applied to ω, ψ, a, b and t, the normalized
+  sum $`H_q(a, b \mid t) = -\left(\prod_i g(a_i) g(-b_i)\right)^{-1} S_q(a, b \mid t)` of Beukers,
+  Cohen and Mellit, their Definition 1.1. For the parameters of a hypergeometric motive, Katz showed
+  that a power of $`q` times $`H_q(a, b | t)` is a Frobenius trace of the motive; that is the role
+  of this sum.
 
-The comparison `katzExpSum_eq` is Beukers–Cohen–Mellit Proposition 3.1: for `ω` of order `q - 1`
-and `t ≠ 0`, Katz's sum is `ω(-1)^{∑ b} S_q(a, b | t)`. The indicator of `t ∏ xᵢ = ∏ yⱼ` is
-expanded over the powers of `ω` (`MulChar.sum_range_pow_apply_eq_ite`), after which the sum over
-the torus factors into Gauss sums. In particular `S_q` is then an algebraic integer
-(`isIntegral_katzSum`).
+The comparison {forward (full := TauCeti.Hypergeometric.katzExpSum_eq)}`katzExpSum_eq` is
+Beukers–Cohen–Mellit Proposition 3.1: for $`\omega` of order $`q - 1` and $`t \ne 0`, Katz's sum is
+$`\omega(-1)^{\sum b} S_q(a, b \mid t)`. The indicator of $`t \prod x_i = \prod y_j` is expanded
+over the powers of $`\omega` ({name}`MulChar.sum_range_pow_apply_eq_ite`), after which the sum over
+the torus factors into Gauss sums. In particular $`S_q` is then an algebraic integer
+({forward (full := TauCeti.Hypergeometric.isIntegral_katzSum)}`isIntegral_katzSum`).
 
-Mathlib's convention that every multiplicative character, the trivial one included, vanishes at
-`0` makes `g(0) = -1` for nontrivial `ψ`, so with `ψ` primitive the normalizing product of
-`H_q` never vanishes (`TauCeti.gaussSum_ne_zero`). The value of the sums at `t = 0` is the single
-term `m = 0`, which makes `H_q(a, b | 0) = 1/(1 - q)` (`hypergeometricSum_zero`); the comparison
-with the torus sum, which vanishes at `t = 0`, needs `t ≠ 0`.
+Mathlib's convention that every multiplicative character, the trivial one included, vanishes at $`0`
+makes $`g(0) = -1` for nontrivial $`\psi`, so with $`\psi` primitive the normalizing product of
+$`H_q` never vanishes ({name}`TauCeti.gaussSum_ne_zero`). The value of the sums at $`t = 0` is the
+single term $`m = 0`, which makes $`H_q(a, b | 0) = 1/(1 - q)`
+({forward (full := TauCeti.Hypergeometric.hypergeometricSum_zero)}`hypergeometricSum_zero`); the
+comparison with the torus sum, which vanishes at $`t = 0`, needs $`t \ne 0`.
 
 ## Main declarations
 
-* `TauCeti.Hypergeometric.katzExpSum`, with `katzExpSum_zero`, `katzExpSum_comp_equiv` (the
-  parameters may be permuted) and `isIntegral_katzExpSum`.
-* `TauCeti.Hypergeometric.katzSum`, with `katzSum_zero` and `isIntegral_katzSum`.
-* `TauCeti.Hypergeometric.hypergeometricSum`, with `hypergeometricSum_eq_sum` (Definition 1.1 of
-  Beukers–Cohen–Mellit), `prod_gaussSum_mul_prod_gaussSum_ne_zero` (the normalizing product is
-  nonzero), `katzSum_eq_neg_mul_hypergeometricSum` and `hypergeometricSum_zero`.
-* `TauCeti.Hypergeometric.katzExpSum_eq`: Beukers–Cohen–Mellit Proposition 3.1.
+* {forward}`TauCeti.Hypergeometric.katzExpSum`, with
+  {forward (full := TauCeti.Hypergeometric.katzExpSum_zero)}`katzExpSum_zero`,
+  {forward (full := TauCeti.Hypergeometric.katzExpSum_comp_equiv)}`katzExpSum_comp_equiv` (the
+  parameters may be permuted) and
+  {forward (full := TauCeti.Hypergeometric.isIntegral_katzExpSum)}`isIntegral_katzExpSum`.
+* {forward}`TauCeti.Hypergeometric.katzSum`, with
+  {forward (full := TauCeti.Hypergeometric.katzSum_zero)}`katzSum_zero` and
+  {forward (full := TauCeti.Hypergeometric.isIntegral_katzSum)}`isIntegral_katzSum`.
+* {forward}`TauCeti.Hypergeometric.hypergeometricSum`, with
+  {forward (full := TauCeti.Hypergeometric.hypergeometricSum_eq_sum)}`hypergeometricSum_eq_sum`
+  (Definition 1.1 of Beukers–Cohen–Mellit),
+  {forward (full := TauCeti.Hypergeometric.prod_gaussSum_mul_prod_gaussSum_ne_zero)}`prod_gaussSum_mul_prod_gaussSum_ne_zero`
+  (the normalizing product is nonzero),
+  {forward (full := TauCeti.Hypergeometric.katzSum_eq_neg_mul_hypergeometricSum)}`katzSum_eq_neg_mul_hypergeometricSum`
+  and {forward (full := TauCeti.Hypergeometric.hypergeometricSum_zero)}`hypergeometricSum_zero`.
+* {forward}`TauCeti.Hypergeometric.katzExpSum_eq`: Beukers–Cohen–Mellit Proposition 3.1.
 
 ## References
 
-* F. Beukers, H. Cohen and A. Mellit, *Finite hypergeometric functions*, Pure Appl. Math. Q. 11
+* F. Beukers, H. Cohen and A. Mellit, _Finite hypergeometric functions_, Pure Appl. Math. Q. 11
   (2015), no. 4, §§1–3: Definition 1.1, (3.1) and Proposition 3.1.
-* N. M. Katz, *Exponential sums and differential equations*, Annals of Mathematics Studies 124,
+* N. M. Katz, _Exponential sums and differential equations_, Annals of Mathematics Studies 124,
   Princeton University Press, 1990, §8.2.
 -/
 
@@ -71,15 +89,15 @@ open Finset
 variable {F : Type*} [Field F] [Fintype F]
 
 /-- The finite hypergeometric sum
-`S_q(a, b | t) = (q - 1)⁻¹ ∑_{m < q - 1} ∏ᵢ g(m + aᵢ) g(-m - bᵢ) · ω((-1)^d t)^m` over a finite
-field with `q` elements, where `g(n)` is the Gauss sum of `ω ^ n` and `ψ`, and `d` is the number
-of entries of `a`. -/
+$`S_q(a, b \mid t) = (q - 1)^{-1} \sum_{m < q - 1} \prod_i g(m + a_i) g(-m - b_i) \cdot \omega((-1)^d t)^m`
+over a finite field with $`q` elements, where $`g(n)` is the Gauss sum of $`\omega^n` and {lean}`ψ`,
+and $`d` is the number of entries of {lean}`a`. -/
 noncomputable def katzSum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset ℤ) (t : F) : ℂ :=
   ((Fintype.card F - 1 : ℕ) : ℂ)⁻¹ * ∑ m ∈ range (Fintype.card F - 1),
     (a.map fun aᵢ ↦ gaussSum (ω ^ ((m : ℤ) + aᵢ)) ψ).prod *
       (b.map fun bᵢ ↦ gaussSum (ω ^ (-(m : ℤ) - bᵢ)) ψ).prod * ω ((-1) ^ Multiset.card a * t) ^ m
 
-/-- The defining formula of `katzSum`. -/
+/-- The defining formula of {name}`katzSum`. -/
 theorem katzSum_def (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset ℤ) (t : F) :
     katzSum ω ψ a b t = ((Fintype.card F - 1 : ℕ) : ℂ)⁻¹ * ∑ m ∈ range (Fintype.card F - 1),
       (a.map fun aᵢ ↦ gaussSum (ω ^ ((m : ℤ) + aᵢ)) ψ).prod *
@@ -88,32 +106,34 @@ theorem katzSum_def (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset �
   (rfl)
 
 /-- The normalized finite hypergeometric sum of Beukers, Cohen and Mellit,
-`H_q(a, b | t) = -(∏ᵢ g(aᵢ) g(-bᵢ))⁻¹ S_q(a, b | t)`, where `g(n)` is the Gauss sum of `ω ^ n`
-and `ψ` and `S_q` is `katzSum`. With `ψ` primitive the normalizing product is nonzero, and the
-normalization makes the value at `t = 0` equal to `1/(1 - q)` (`hypergeometricSum_zero`). -/
+$`H_q(a, b \mid t) = -\left(\prod_i g(a_i) g(-b_i)\right)^{-1} S_q(a, b \mid t)`, where $`g(n)` is
+the Gauss sum of $`\omega^n` and {lean}`ψ` and $`S_q` is {name}`katzSum`. With {lean}`ψ` primitive
+the normalizing product is nonzero, and the normalization makes the value at $`t = 0` equal to
+$`1/(1 - q)` ({forward}`hypergeometricSum_zero`). -/
 noncomputable def hypergeometricSum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset ℤ)
     (t : F) : ℂ :=
   -((a.map fun aᵢ ↦ gaussSum (ω ^ aᵢ) ψ).prod * (b.map fun bᵢ ↦ gaussSum (ω ^ (-bᵢ)) ψ).prod)⁻¹ *
     katzSum ω ψ a b t
 
-/-- Beukers–Cohen–Mellit (3.1): `H_q(a, b | t) = -(∏ᵢ g(aᵢ) g(-bᵢ))⁻¹ S_q(a, b | t)`. -/
+/-- Beukers–Cohen–Mellit (3.1):
+$`H_q(a, b \mid t) = -\left(\prod_i g(a_i) g(-b_i)\right)^{-1} S_q(a, b \mid t)`. -/
 theorem hypergeometricSum_def (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset ℤ) (t : F) :
     hypergeometricSum ω ψ a b t =
       -((a.map fun aᵢ ↦ gaussSum (ω ^ aᵢ) ψ).prod *
         (b.map fun bᵢ ↦ gaussSum (ω ^ (-bᵢ)) ψ).prod)⁻¹ * katzSum ω ψ a b t :=
   (rfl)
 
-/-- `q - 1`, the number of terms of `katzSum`, is nonzero in `ℂ`. -/
+/-- $`q - 1`, the number of terms of {name}`katzSum`, is nonzero in $`\mathbb{C}`. -/
 private theorem card_sub_one_ne_zero : ((Fintype.card F - 1 : ℕ) : ℂ) ≠ 0 :=
   Nat.cast_ne_zero.mpr (Nat.sub_ne_zero_of_lt Fintype.one_lt_card)
 
-/-- `q - 1`, the number of terms of `katzSum`, is `#F - 1` in `ℂ`. -/
+/-- $`q - 1`, the number of terms of {name}`katzSum`, is {forward_lean}`#F - 1` in $`\mathbb{C}`. -/
 private theorem cast_card_sub_one : ((Fintype.card F - 1 : ℕ) : ℂ) = Fintype.card F - 1 := by
   rw [Nat.cast_sub Fintype.card_pos, Nat.cast_one]
 
-/-- **Beukers–Cohen–Mellit, Definition 1.1.** The normalized sum is
-`H_q(a, b | t) = (1 - q)⁻¹ ∑_{m < q - 1} ∏ᵢ (g(m + aᵢ) / g(aᵢ)) (g(-m - bᵢ) / g(-bᵢ))`
-`· ω((-1)^d t)^m`. -/
+/-- *Beukers–Cohen–Mellit, Definition 1.1.* The normalized sum is
+$`H_q(a, b \mid t) = (1 - q)^{-1} \sum_{m < q - 1} \prod_i \left(\frac{g(m + a_i)}{g(a_i)}\right) \left(\frac{g(-m - b_i)}{g(-b_i)}\right)`
+$`\cdot \omega((-1)^d t)^m`. -/
 theorem hypergeometricSum_eq_sum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset ℤ) (t : F) :
     hypergeometricSum ω ψ a b t = (1 - (Fintype.card F : ℂ))⁻¹ *
       ∑ m ∈ range (Fintype.card F - 1),
@@ -126,8 +146,8 @@ theorem hypergeometricSum_eq_sum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b 
   rw [← neg_sub, inv_neg]
   ring
 
-/-- With `ψ` primitive, the normalizing product `∏ᵢ g(aᵢ) g(-bᵢ)` of `hypergeometricSum` is
-nonzero, since every Gauss sum `g(n)`, `g(0) = -1` included, is. -/
+/-- With {lean}`ψ` primitive, the normalizing product $`\prod_i g(a_i) g(-b_i)` of
+{name}`hypergeometricSum` is nonzero, since every Gauss sum $`g(n)`, $`g(0) = -1` included, is. -/
 theorem prod_gaussSum_mul_prod_gaussSum_ne_zero (ω : MulChar F ℂ) {ψ : AddChar F ℂ}
     (hψ : ψ.IsPrimitive) (a b : Multiset ℤ) :
     (a.map fun aᵢ ↦ gaussSum (ω ^ aᵢ) ψ).prod * (b.map fun bᵢ ↦ gaussSum (ω ^ (-bᵢ)) ψ).prod ≠
@@ -136,8 +156,9 @@ theorem prod_gaussSum_mul_prod_gaussSum_ne_zero (ω : MulChar F ℂ) {ψ : AddCh
   refine mul_ne_zero ?_ ?_ <;> refine Multiset.prod_ne_zero fun h0 ↦ ?_ <;>
     obtain ⟨n, -, hn⟩ := Multiset.mem_map.mp h0 <;> exact gaussSum_ne_zero h _ hψ hn
 
-/-- With `ψ` primitive, `S_q(a, b | t) = -(∏ᵢ g(aᵢ) g(-bᵢ)) H_q(a, b | t)`, which inverts the
-normalization defining `hypergeometricSum`. -/
+/-- With {lean}`ψ` primitive,
+$`S_q(a, b \mid t) = -\left(\prod_i g(a_i) g(-b_i)\right) H_q(a, b \mid t)`, which inverts the
+normalization defining {name}`hypergeometricSum`. -/
 theorem katzSum_eq_neg_mul_hypergeometricSum (ω : MulChar F ℂ) {ψ : AddChar F ℂ}
     (hψ : ψ.IsPrimitive) (a b : Multiset ℤ) (t : F) :
     katzSum ω ψ a b t = -((a.map fun aᵢ ↦ gaussSum (ω ^ aᵢ) ψ).prod *
@@ -145,8 +166,8 @@ theorem katzSum_eq_neg_mul_hypergeometricSum (ω : MulChar F ℂ) {ψ : AddChar 
   rw [hypergeometricSum_def, ← mul_assoc, neg_mul_neg,
     mul_inv_cancel₀ (prod_gaussSum_mul_prod_gaussSum_ne_zero ω hψ a b), one_mul]
 
-/-- At `t = 0` only the term `m = 0` of `S_q` survives:
-`S_q(a, b | 0) = (q - 1)⁻¹ ∏ᵢ g(aᵢ) g(-bᵢ)`. -/
+/-- At $`t = 0` only the term $`m = 0` of $`S_q` survives:
+$`S_q(a, b \mid 0) = (q - 1)^{-1} \prod_i g(a_i) g(-b_i)`. -/
 @[simp]
 theorem katzSum_zero (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset ℤ) :
     katzSum ω ψ a b 0 = ((Fintype.card F - 1 : ℕ) : ℂ)⁻¹ *
@@ -156,7 +177,7 @@ theorem katzSum_zero (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a b : Multiset �
     (mem_range.mpr (Nat.sub_pos_of_lt Fintype.one_lt_card)) fun m _ hm ↦ by simp [hm]]
   simp [sub_eq_add_neg]
 
-/-- **The value at `0`.** With `ψ` primitive, `H_q(a, b | 0) = 1/(1 - q)`, whatever the
+/-- *The value at $`0`.* With {lean}`ψ` primitive, $`H_q(a, b | 0) = 1/(1 - q)`, whatever the
 parameters. -/
 @[simp]
 theorem hypergeometricSum_zero (ω : MulChar F ℂ) {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive)
@@ -172,9 +193,10 @@ section ExpSum
 
 variable [DecidableEq F] {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- **Katz's exponential sum** over the torus `t ∏ᵢ xᵢ = ∏ⱼ yⱼ`,
-`∑ ψ(∑ᵢ xᵢ - ∑ⱼ yⱼ) ∏ᵢ ω^{aᵢ}(xᵢ) ∏ⱼ ω^{-bⱼ}(yⱼ)`, the parameters indexed by finite types. A
-point with a zero coordinate contributes nothing, since every character vanishes at `0`. -/
+/-- *Katz's exponential sum* over the torus $`t \prod_i x_i = \prod_j y_j`,
+$`\sum \psi\left(\sum_i x_i - \sum_j y_j\right) \prod_i \omega^{a_i}(x_i) \prod_j \omega^{-b_j}(y_j)`,
+the parameters indexed by finite types. A point with a zero coordinate contributes nothing, since
+every character vanishes at $`0`. -/
 noncomputable def katzExpSum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a : ι → ℤ) (b : κ → ℤ)
     (t : F) : ℂ :=
   ∑ x : ι → F, ∑ y : κ → F,
@@ -182,7 +204,7 @@ noncomputable def katzExpSum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a : ι �
       ψ (∑ i, x i - ∑ j, y j) * ((∏ i, (ω ^ a i) (x i)) * ∏ j, (ω ^ (-b j)) (y j))
     else 0
 
-/-- The defining formula of `katzExpSum`. -/
+/-- The defining formula of {name}`katzExpSum`. -/
 theorem katzExpSum_def (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a : ι → ℤ) (b : κ → ℤ) (t : F) :
     katzExpSum ω ψ a b t = ∑ x : ι → F, ∑ y : κ → F,
       if t * ∏ i, x i = ∏ j, y j then
@@ -190,7 +212,7 @@ theorem katzExpSum_def (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a : ι → ℤ
       else 0 :=
   (rfl)
 
-/-- Katz's exponential sum vanishes at `t = 0`: there `∏ⱼ yⱼ = 0`, and a character factor
+/-- Katz's exponential sum vanishes at $`t = 0`: there $`\prod_j y_j = 0`, and a character factor
 vanishes at the zero coordinate. -/
 @[simp]
 theorem katzExpSum_zero (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a : ι → ℤ) (b : κ → ℤ) :
@@ -221,8 +243,9 @@ theorem isIntegral_katzExpSum (ω : MulChar F ℂ) (ψ : AddChar F ℂ) (a : ι 
   · exact isIntegral_zero
 
 omit [DecidableEq ι] [DecidableEq κ] in
-/-- The indicator of `t ∏ᵢ xᵢ = ∏ⱼ yⱼ`, multiplied by a factor `c P` whose last factor `P`
-carries the characters `ω ^ (-bⱼ)` at the `yⱼ`, expanded over the powers of a generator `ω`. -/
+/-- The indicator of $`t \prod_i x_i = \prod_j y_j`, multiplied by a factor $`c P` whose last factor
+$`P` carries the characters $`\omega^{-b_j}` at the $`y_j`, expanded over the powers of a generator
+{lean}`ω`. -/
 private theorem ite_eq_sum_range {ω : MulChar F ℂ} (hω : orderOf ω = Fintype.card F - 1)
     (a : ι → ℤ) (b : κ → ℤ) (t : F) (x : ι → F) (y : κ → F) (c : ℂ) :
     (if t * ∏ i, x i = ∏ j, y j then
@@ -245,8 +268,8 @@ private theorem ite_eq_sum_range {ω : MulChar F ℂ} (hω : orderOf ω = Fintyp
   · rw [inv_mul_cancel_left₀ card_sub_one_ne_zero]
   · simp
 
-/-- Expanding the indicator of the torus over the powers of a generator `ω` writes Katz's sum
-as a sum over `m < q - 1` of products of two sums over `F^ι` and `F^κ`. -/
+/-- Expanding the indicator of the torus over the powers of a generator {lean}`ω` writes Katz's sum
+as a sum over $`m < q - 1` of products of two sums over $`F^{\iota}` and $`F^{\kappa}`. -/
 private theorem katzExpSum_eq_sum_range {ω : MulChar F ℂ} (hω : orderOf ω = Fintype.card F - 1)
     (ψ : AddChar F ℂ) (a : ι → ℤ) (b : κ → ℤ) (t : F) :
     katzExpSum ω ψ a b t = ((Fintype.card F - 1 : ℕ) : ℂ)⁻¹ *
@@ -262,8 +285,9 @@ private theorem katzExpSum_eq_sum_range {ω : MulChar F ℂ} (hω : orderOf ω =
     sub_eq_add_neg, AddChar.map_add_eq_mul, ← sum_neg_distrib, AddChar.map_sum_eq_prod]
   ring
 
-/-- **Beukers–Cohen–Mellit, Proposition 3.1.** For `ω` of order `q - 1` and `t ≠ 0`, Katz's
-exponential sum is `ω(-1)^{∑ⱼ bⱼ} S_q(a, b | t)`, the parameters being equally many. -/
+/-- *Beukers–Cohen–Mellit, Proposition 3.1.* For {lean}`ω` of order $`q - 1` and $`t \ne 0`, Katz's
+exponential sum is $`\omega(-1)^{\sum_j b_j} S_q(a, b \mid t)`, the parameters being equally many.
+-/
 theorem katzExpSum_eq {ω : MulChar F ℂ} (hω : orderOf ω = Fintype.card F - 1) (ψ : AddChar F ℂ)
     (a : ι → ℤ) (b : κ → ℤ) (hab : Fintype.card ι = Fintype.card κ) {t : F} (ht : t ≠ 0) :
     katzExpSum ω ψ a b t =
@@ -297,8 +321,8 @@ theorem katzExpSum_eq {ω : MulChar F ℂ} (hω : orderOf ω = Fintype.card F - 
 
 end ExpSum
 
-/-- With `ω` of order `q - 1` and `t ≠ 0`, the sum `S_q(a, b | t)` over two multisets of equally
-many parameters is an algebraic integer. -/
+/-- With {lean}`ω` of order $`q - 1` and $`t \ne 0`, the sum $`S_q(a, b | t)` over two multisets of
+equally many parameters is an algebraic integer. -/
 theorem isIntegral_katzSum {ω : MulChar F ℂ} (hω : orderOf ω = Fintype.card F - 1)
     (ψ : AddChar F ℂ) {a b : Multiset ℤ} (hab : Multiset.card a = Multiset.card b) {t : F}
     (ht : t ≠ 0) : IsIntegral ℤ (katzSum ω ψ a b t) := by

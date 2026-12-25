@@ -9,28 +9,34 @@ public import Mathlib.Algebra.Module.LinearMap.End
 public import TauCeti.Algebra.Ring.QPochhammer.Basic
 public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic
 import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke polynomials on the image of a lift
 
-A Hecke polynomial on forms is evaluated with the reciprocal convention: the term for the
-`i`-th Hecke operator has degree `i` (`TauCeti.glnHeckePolynomialOperator`). On a simultaneous
+A Hecke polynomial on forms is evaluated with the reciprocal convention: the term for the $`i`-th
+Hecke operator has degree $`i` ({forward}`TauCeti.glnHeckePolynomialOperator`). On a simultaneous
 eigenvector it acts by the scalar reciprocal polynomial of the eigenvalues. When the eigenvalue
-polynomials of a lift `L` acquire a common `q`-Pochhammer factor, the evaluated operators
-intertwine through `L` up to that factor
-(`LinearMap.glnHeckePolynomialOperator_comp_eq_smul_of_eigenvalue_factorization`). At each `x`
-with `α x q ^ i = 1` for some `i < r`, a zero of the factor `1 - α x q ^ i` of the common factor,
-the evaluated operator kills the entire range of the lift, not just images of eigenvectors
-(`LinearMap.range_le_ker_glnHeckePolynomialOperator_of_qPochhammer_dvd`). Over a ring with zero
-divisors the common factor can vanish at other points, which this does not cover. No injectivity
-of the lift is needed.
+polynomials of a lift $`L` acquire a common $`q`-Pochhammer factor, the evaluated operators
+intertwine through $`L` up to that factor
+({forward}`LinearMap.glnHeckePolynomialOperator_comp_eq_smul_of_eigenvalue_factorization`). At each
+$`x` with $`\alpha x q^i = 1` for some $`i < r`, a zero of the factor $`1 - \alpha x q^i` of the
+common factor, the evaluated operator kills the entire range of the lift, not just images of
+eigenvectors ({forward}`LinearMap.range_le_ker_glnHeckePolynomialOperator_of_qPochhammer_dvd`). Over
+a ring with zero divisors the common factor can vanish at other points, which this does not cover.
+No injectivity of the lift is needed.
 
 The extra factor and the application to range annihilation are those of
-`New.DescentPair.hasHeckePolynomial_thetaLift` and
-`New.Data.heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero` in
-`grh/src/New/Determinant/Norms/AdjointThetaLift.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), as adapted in TauCetiProject/TauCeti#50500 by sqrt-of-2.
+the source's theta-lift Hecke polynomial lemma for descent pairs and
+the source's lemma that the Hecke polynomial on forms annihilates the single lift of a Hecke root in
+[grh/src/New/Determinant/Norms/AdjointThetaLift.lean][AdjointThetaLift] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), as adapted in TauCetiProject/TauCeti#50500 by sqrt-of-2.
+
+[AdjointThetaLift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,8 +48,9 @@ variable {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
 namespace TauCeti
 
-/-- Evaluate the reciprocal Hecke polynomial at `x`, giving an endomorphism of the form space.
-The term for the operator `T i` is scaled by `(-x)^i * q^(i.choose 2)`. -/
+/-- Evaluate the reciprocal Hecke polynomial at {lean}`x`, giving an endomorphism of the form space.
+The term for the operator {lean}`T` at index $`i` is scaled by
+{forward_lean}`(-x)^i * q^(i.choose 2)`. -/
 noncomputable def glnHeckePolynomialOperator {n : ℕ} (q : R) (T : Fin (n + 1) → Module.End R V)
     (x : R) : Module.End R V :=
   ((glnHeckePolynomial n (algebraMap R (Module.End R V) q) T).reflect n).eval₂
@@ -88,9 +95,9 @@ open TauCeti
 namespace LinearMap
 
 /-- If the reciprocal Hecke polynomial of each lifted generator has the same extra
-`q`-Pochhammer factor and the same rescaling `c` of its source polynomial, then the evaluated
-Hecke operators intertwine through `L` with that factor and rescaling. The generators need not
-be independent, and a generator may be killed by `L`. -/
+{lean}`q`-Pochhammer factor and the same rescaling {lean}`c` of its source polynomial, then the
+evaluated Hecke operators intertwine through {lean}`L` with that factor and rescaling. The
+generators need not be independent, and a generator may be killed by {lean}`L`. -/
 theorem glnHeckePolynomialOperator_comp_eq_smul_of_eigenvalue_factorization
     {ι : Type*} {n N r : ℕ} (L : V →ₗ[R] W) {q α c : R} {b : ι → V}
     (hb : Submodule.span R (Set.range b) = ⊤)
@@ -109,10 +116,11 @@ theorem glnHeckePolynomialOperator_comp_eq_smul_of_eigenvalue_factorization
     glnHeckePolynomialOperator_apply_of_forall_apply_eq_smul q T (c * x) (hT j),
     hfactor, eval_mul, eval_qPochhammer, eval_C, eval_X, eval_comp, map_smul, smul_smul]
 
-/-- Let `qPochhammer (α X) q r` divide the eigenvalue polynomials of all lifted generators. At an
-`x` with `α * x * q ^ i = 1` for some `i < r`, a zero of the factor `1 - α x q ^ i`, the target
-Hecke operator annihilates the range of the lift. Over a field take `x = (α * q ^ i)⁻¹` for any
-`i < r` with `α * q ^ i ≠ 0`. No source Hecke action is needed. -/
+/-- Let $`\operatorname{qPochhammer}(\alpha(X), q, r)` divide the eigenvalue polynomials of all
+lifted generators. At an {lean}`x` with $`\alpha \cdot x \cdot q^i = 1` for some $`i < r`, a zero of
+the factor $`1 - \alpha x q^i`, the target Hecke operator annihilates the range of the lift. Over a
+field take $`x = (\alpha \cdot q^i)^{-1}` for any $`i < r` with $`\alpha \cdot q^i \ne 0`. No source
+Hecke action is needed. -/
 theorem range_le_ker_glnHeckePolynomialOperator_of_qPochhammer_dvd
     {ι : Type*} {N r : ℕ} (L : V →ₗ[R] W) {q α x : R} {b : ι → V}
     (hb : Submodule.span R (Set.range b) = ⊤)

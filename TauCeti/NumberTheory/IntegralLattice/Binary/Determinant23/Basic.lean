@@ -10,17 +10,19 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
 import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 
+set_option doc.verso true
+
 /-!
 # The binary lattice of determinant 23
 
-The lattice with Gram matrix `!![4, 1; 1, 6]` has minimum four and precisely two minimal
+The lattice with Gram matrix {lean}`!![4, 1; 1, 6]` has minimum four and precisely two minimal
 vectors, the first basis vector and its negative. Preserving these vectors and the pairing with
 the second basis vector forces every integral automorphism to be the identity or negation.
 Both preserve orientation. Thus its full and special orthogonal groups have order two.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Section 2.
+* D. A. Cox, _Primes of the Form x² + ny²_, Section 2.
 -/
 
 public section
@@ -36,7 +38,7 @@ private theorem determinant23Matrix_isSymm : determinant23Matrix.IsSymm := by
   intro i j
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- The integral binary lattice with Gram matrix `!![4, 1; 1, 6]`. -/
+/-- The integral binary lattice with Gram matrix {lean}`!![4, 1; 1, 6]`. -/
 noncomputable def binaryDeterminant23 : IntegralLattice (Fin 2 → ℚ) :=
   ofGramMatrix (Pi.basisFun ℚ (Fin 2)) determinant23Matrix determinant23Matrix_isSymm
 
@@ -60,7 +62,7 @@ theorem mem_binaryDeterminant23_carrier_iff (x : Fin 2 → ℚ) :
     x ∈ binaryDeterminant23.carrier ↔ ∀ i, ∃ n : ℤ, (n : ℚ) = x i :=
   mem_ofGramMatrix_basisFun_carrier_iff _ _ x
 
-/-- The carrier of `!![4, 1; 1, 6]` is the span of the standard basis of `ℚ²`. -/
+/-- The carrier of {lean}`!![4, 1; 1, 6]` is the span of the standard basis of $`\mathbb{Q}^2`. -/
 theorem binaryDeterminant23_carrier :
     binaryDeterminant23.carrier = Submodule.span ℤ (Set.range (Pi.basisFun ℚ (Fin 2))) := by
   exact ofGramMatrix_carrier (Pi.basisFun ℚ (Fin 2)) _ _
@@ -73,13 +75,13 @@ theorem binaryDeterminant23_form_apply (x y : Fin 2 → ℚ) :
   simp [determinant23Matrix, Fin.sum_univ_two]
   ring
 
-/-- Its norm form is `4x² + 2xy + 6y²`. -/
+/-- Its norm form is $`4x^2 + 2xy + 6y^2`. -/
 @[simp] theorem binaryDeterminant23_binaryNormForm :
     binaryDeterminant23.binaryNormForm binaryDeterminant23Basis = ⟨4, 2, 6⟩ := by
   ext <;> simp only [binaryNormForm_a, binaryNormForm_b, binaryNormForm_c,
     gramMatrix_binaryDeterminant23Basis] <;> norm_num
 
-/-- Its primitive norm form is `2x² + xy + 3y²`. -/
+/-- Its primitive norm form is $`2x^2 + xy + 3y^2`. -/
 theorem binaryDeterminant23_primPart :
     (binaryDeterminant23.binaryNormForm binaryDeterminant23Basis).primPart = ⟨2, 1, 3⟩ := by
   rw [binaryDeterminant23_binaryNormForm]

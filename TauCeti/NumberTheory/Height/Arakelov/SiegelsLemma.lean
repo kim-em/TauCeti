@@ -8,58 +8,66 @@ module
 public import TauCeti.NumberTheory.Height.Arakelov.KernelBasis
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.NumberTheory.Height.Arakelov.Subspace.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's lemma via Arakelov subspace heights
 
-Taking the smallest-height vector in the basis theorems of `BombieriVaaler` and `KernelBasis` yields
-Bombieri–Vaaler and Evertse–Ferretti forms of Siegel's lemma over `ℚ` and over arbitrary number
-fields:
+Taking the smallest-height vector in the basis theorems of
+{module}`TauCeti.NumberTheory.Height.Arakelov.BombieriVaaler` and
+{module}`TauCeti.NumberTheory.Height.Arakelov.KernelBasis` yields Bombieri–Vaaler and
+Evertse–Ferretti forms of Siegel's lemma over $`\mathbb{Q}` and over arbitrary number fields:
 
-* **Over `ℚ` in the sup norm** (`Submodule.exists_ne_zero_mem_intPoints_norm_le`,
-  `Matrix.exists_ne_zero_mulVec_eq_zero_norm_le`): a nonzero `k`-dimensional subspace `V` of `ℚ^ι`
-  contains a nonzero integer vector `z` with `‖z‖ ≤ H(V) ^ (1 / k)`, and an integer system `A x = 0`
-  of `p` independent equations in `n > p` unknowns has a nonzero integer solution with
-  `‖x‖ ≤ (√det(A Aᵀ) / minorGcd A) ^ (1 / (n - p))` (Bombieri–Vaaler, Theorem 1).
-* **Over a number field `K` of degree `D = [K : ℚ]` with `r₁` real and `r₂` complex places**:
-  for a nonzero `k`-dimensional `K`-subspace `W` of `ι → K`, `W ∩ 𝓞_K^ι` contains nonzero integral
-  vectors satisfying `H_abs(z) ≤ (2 / π) ^ (r₂ / D) * |discr K| ^ (1 / (2 * D)) * H₂(W) ^ (1 / k)`
-  (`Submodule.exists_ne_zero_mem_integerPoints_absHeight_le`), the exact unit-ball Euclidean-height
-  bound (`Submodule.exists_ne_zero_mem_integerPoints_height2_le`), and the Gamma-free bound
-  `H₂(z) ≤ √k * |discr K| ^ (1 / (2 * D)) * H₂(W) ^ (1 / k)`
-  (`Submodule.exists_ne_zero_mem_integerPoints_height2_le_sqrt`), together with the corresponding
-  kernel theorems for any `m × ι` matrix `A` of rank `R < #ι`.
-* **Without row independence or coordinate ordering** (Evertse–Ferretti, Lemma 13.1): for any
-  `#m < #ι` nonzero linear forms `L : m → ι → K`, passing to a maximal linearly independent
-  subfamily bounds the row-space height by `∏ i, H₂(L i)`, yielding
-  `Matrix.exists_ne_zero_mulVec_eq_zero_height2_le_of_card_lt` over `𝓞 K` and
-  `TauCeti.exists_ne_zero_height2_le` over `K`:
-  `H₂(x) ≤ √(#ι) * |discr K| ^ (1 / (2 * D)) * (∏ i, H₂(L i)) ^ (1 / (#ι - #m))`.
+* *Over $`\mathbb{Q}` in the sup norm* ({forward}`Submodule.exists_ne_zero_mem_intPoints_norm_le`,
+  {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_norm_le`): a nonzero $`k`-dimensional subspace $`V`
+  of $`\mathbb{Q}^{\iota}` contains a nonzero integer vector $`z` with $`\|z\| \le H(V)^{1 / k}`,
+  and an integer system $`A x = 0` of $`p` independent equations in $`n > p` unknowns has a nonzero
+  integer solution with $`\|x\| \le (\sqrt{\det(A A^T)} / \operatorname{minorGcd}(A))^{1 / (n - p)}`
+  (Bombieri–Vaaler, Theorem 1).
+* *Over a number field $`K` of degree $`D = [K : \mathbb{Q}]` with $`r_1` real and $`r_2` complex
+  places*: for a nonzero $`k`-dimensional $`K`-subspace $`W` of $`\iota \to K`,
+  $`W \cap \mathcal{O}_K^{\iota}` contains nonzero integral vectors satisfying
+  $`H_{\mathrm{abs}}(z) \le (2 / \pi)^{r_2 / D} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(W)^{1 / k}`
+  ({forward}`Submodule.exists_ne_zero_mem_integerPoints_absHeight_le`), the exact unit-ball
+  Euclidean-height bound ({forward}`Submodule.exists_ne_zero_mem_integerPoints_height2_le`), and the
+  Gamma-free bound
+  $`H_2(z) \le \sqrt{k} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(W)^{1 / k}`
+  ({forward}`Submodule.exists_ne_zero_mem_integerPoints_height2_le_sqrt`), together with the
+  corresponding kernel theorems for any $`m \times \iota` matrix $`A` of rank $`R < \#\iota`.
+* *Without row independence or coordinate ordering* (Evertse–Ferretti, Lemma 13.1): for any
+  $`\#m < \#\iota` nonzero linear forms $`L : m \to \iota \to K`, passing to a maximal linearly
+  independent subfamily bounds the row-space height by $`\prod_i H_2(L(i))`, yielding
+  {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_height2_le_of_card_lt` over $`\mathcal{O} K` and
+  {forward}`TauCeti.exists_ne_zero_height2_le` over $`K`:
+  $`H_2(x) \le \sqrt{\#\iota} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot (\prod_i H_2(L(i)))^{1 / (\#\iota - \#m)}`.
 
 ## Main results
 
-* `Submodule.exists_ne_zero_mem_intPoints_norm_le`,
-  `Matrix.exists_ne_zero_mulVec_eq_zero_norm_le`: Bombieri and Vaaler's Theorem 1 over `ℚ` / `ℤ`.
-* `Submodule.exists_ne_zero_mem_integerPoints_absHeight_le`,
-  `Submodule.exists_ne_zero_mem_integerPoints_height2_le`,
-  `Submodule.exists_ne_zero_mem_integerPoints_height2_le_sqrt`: number-field subspace Siegel lemmas
-  in sup height and Euclidean height.
-* `Matrix.exists_ne_zero_mulVec_eq_zero_absHeight_le`,
-  `Matrix.exists_ne_zero_mulVec_eq_zero_height2_le`,
-  `Matrix.exists_ne_zero_mulVec_eq_zero_height2_le_sqrt`: number-field matrix Siegel lemmas in terms
-  of `A.rank` and the row-space height.
-* `Matrix.exists_ne_zero_mulVec_eq_zero_height2_le_of_card_lt`,
-  `TauCeti.exists_ne_zero_height2_le`: Evertse and Ferretti's fixed-field Siegel lemma (Lemma 13.1)
-  without row-independence or coordinate-order hypotheses.
+* {forward}`Submodule.exists_ne_zero_mem_intPoints_norm_le`,
+  {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_norm_le`: Bombieri and Vaaler's Theorem 1 over
+  $`\mathbb{Q}` / $`\mathbb{Z}`.
+* {forward}`Submodule.exists_ne_zero_mem_integerPoints_absHeight_le`,
+  {forward}`Submodule.exists_ne_zero_mem_integerPoints_height2_le`,
+  {forward}`Submodule.exists_ne_zero_mem_integerPoints_height2_le_sqrt`: number-field subspace
+  Siegel lemmas in sup height and Euclidean height.
+* {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_absHeight_le`,
+  {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_height2_le`,
+  {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_height2_le_sqrt`: number-field matrix Siegel lemmas
+  in terms of the rank ({name}`Matrix.rank`) of the matrix and the row-space height.
+* {forward}`Matrix.exists_ne_zero_mulVec_eq_zero_height2_le_of_card_lt`,
+  {forward}`TauCeti.exists_ne_zero_height2_le`: Evertse and Ferretti's fixed-field Siegel lemma
+  (Lemma 13.1) without row-independence or coordinate-order hypotheses.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32,
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32,
   Theorems 1, 2, and 8.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §2.9, Corollary 2.9.7.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §13, Lemma 13.1.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §13, Lemma 13.1.
 -/
 
 public section
@@ -85,9 +93,10 @@ section Rational
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **Siegel's lemma for a rational subspace, in the sup norm.** A nonzero subspace `V` of `ℚ^ι`
-contains a nonzero integral point `z` whose sup norm is at most `H(V) ^ (1 / k)`, where `H(V)` is
-the absolute Euclidean height of `V` and `k` its dimension. -/
+/-- *Siegel's lemma for a rational subspace, in the sup norm.* A nonzero subspace {lean}`V` of
+$`\mathbb{Q}^{\iota}` contains a nonzero integral point $`z` whose sup norm is at most
+$`H(V)^{1 / k}`, where $`H(V)` is the absolute Euclidean height of {lean}`V` and $`k` its dimension.
+-/
 theorem exists_ne_zero_mem_intPoints_norm_le {V : Submodule ℚ (ι → ℚ)} (hV : V ≠ ⊥) :
     ∃ z ∈ V.intPoints, z ≠ 0 ∧ ‖z‖ ≤ V.subspaceHeight ^ (finrank ℚ V : ℝ)⁻¹ := by
   have : Nontrivial V := Submodule.nontrivial_iff_ne_bot.mpr hV
@@ -118,11 +127,11 @@ private theorem exists_ne_zero_mem_integerPoints_of_prod_le {W : Submodule K (ι
     hj.trans_eq (hBC hk)⟩
 
 open scoped Classical in
-/-- **Siegel's lemma for a subspace over a number field, sup height** (Bombieri–Vaaler). A nonzero
-`K`-subspace `W` of `ι → K` of dimension `k` contains a nonzero integral point `z ∈ W ∩ 𝓞_K^ι`
-whose absolute projective sup height satisfies
-`H_abs(z) ≤ (2 / π) ^ (r₂ / D) * |discr K| ^ (1 / (2 * D)) * H₂(W) ^ (1 / k)`,
-where `D = [K : ℚ]` and `r₂ = nrComplexPlaces K`. -/
+/-- *Siegel's lemma for a subspace over a number field, sup height* (Bombieri–Vaaler). A nonzero
+{lean}`K`-subspace {lean}`W` of $`\iota \to K` of dimension $`k` contains a nonzero integral point
+$`z \in W \cap \mathcal{O}_K^{\iota}` whose absolute projective sup height satisfies
+$`H_{\mathrm{abs}}(z) \le (2 / \pi)^{r_2 / D} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(W)^{1 / k}`,
+where $`D = [K : \mathbb{Q}]` and $`r_2 = \operatorname{nrComplexPlaces}(K)`. -/
 theorem exists_ne_zero_mem_integerPoints_absHeight_le {W : Submodule K (ι → K)} (hW : W ≠ ⊥) :
     ∃ z ∈ W.integerPoints, z ≠ 0 ∧
       absoluteProjectiveTupleHeight (fun i ↦ (z i : K)) ≤
@@ -141,10 +150,11 @@ theorem exists_ne_zero_mem_integerPoints_absHeight_le {W : Submodule K (ι → K
   · congr 1; field_simp [hk_ne]
 
 open scoped Classical in
-/-- **Siegel's lemma for a subspace over a number field, Euclidean height.** A nonzero `K`-subspace
-`W` of `ι → K` of dimension `k` contains a nonzero integral point `z ∈ W ∩ 𝓞_K^ι` satisfying
-`H₂(z) ≤ ((2 ^ k / ω_k) ^ r₁ * (2 ^ k / ω_{2k}) ^ r₂) ^ (1 / (D * k)) *`
-`|discr K| ^ (1 / (2 * D)) * H₂(W) ^ (1 / k)`. -/
+/-- *Siegel's lemma for a subspace over a number field, Euclidean height.* A nonzero
+{lean}`K`-subspace {lean}`W` of $`\iota \to K` of dimension $`k` contains a nonzero integral point
+$`z \in W \cap \mathcal{O}_K^{\iota}` satisfying
+$`H_2(z) \le ((2^k / \omega_k)^r_1 \cdot (2^k / \omega_{2k})^r_2)^{1 / (D \cdot k)} \cdot`
+$`|\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(W)^{1 / k}`. -/
 theorem exists_ne_zero_mem_integerPoints_height2_le {W : Submodule K (ι → K)} (hW : W ≠ ⊥) :
     ∃ z ∈ W.integerPoints, z ≠ 0 ∧
       height2 (fun i ↦ (z i : K)) ≤
@@ -163,9 +173,10 @@ theorem exists_ne_zero_mem_integerPoints_height2_le {W : Submodule K (ι → K)}
     ← Real.rpow_mul (by positivity), ← Real.rpow_mul (abs_nonneg _), ← mul_inv]
   congr 2; congr 1; field_simp [hk_ne]
 
-/-- **Gamma-free Euclidean Siegel lemma for a subspace over a number field.** A nonzero `K`-subspace
-`W` of `ι → K` of dimension `k` contains a nonzero integral point `z ∈ W ∩ 𝓞_K^ι` satisfying
-`H₂(z) ≤ √k * |discr K| ^ (1 / (2 * D)) * H₂(W) ^ (1 / k)`. -/
+/-- *Gamma-free Euclidean Siegel lemma for a subspace over a number field.* A nonzero
+{lean}`K`-subspace {lean}`W` of $`\iota \to K` of dimension $`k` contains a nonzero integral point
+$`z \in W \cap \mathcal{O}_K^{\iota}` satisfying
+$`H_2(z) \le \sqrt{k} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(W)^{1 / k}`. -/
 theorem exists_ne_zero_mem_integerPoints_height2_le_sqrt {W : Submodule K (ι → K)} (hW : W ≠ ⊥) :
     ∃ z ∈ W.integerPoints, z ≠ 0 ∧
       height2 (fun i ↦ (z i : K)) ≤
@@ -186,10 +197,10 @@ section Rational
 
 variable {ι : Type*} [Fintype ι] {p : ℕ}
 
-/-- **Bombieri and Vaaler's Siegel lemma over `ℤ`, in the sup norm.** Let `A` be a `p × n` integer
-matrix with linearly independent rows and `p < n`, and let `g` be the greatest common divisor of
-its maximal minors. Then `A x = 0` has a nonzero integral solution `x` with
-`‖x‖ ≤ (√det (A Aᵀ) / g) ^ (1 / (n - p))`, where `‖x‖ = max_i |x i|`. -/
+/-- *Bombieri and Vaaler's Siegel lemma over $`\mathbb{Z}`, in the sup norm.* Let {lean}`A` be a
+$`p \times n` integer matrix with linearly independent rows and $`p < n`, and let $`g` be the
+greatest common divisor of its maximal minors. Then $`A x = 0` has a nonzero integral solution $`x`
+with $`\|x\| \le (\sqrt{d}et (A A^T) / g)^{1 / (n - p)}`, where $`\|x\| = \max_i |x i|`. -/
 theorem exists_ne_zero_mulVec_eq_zero_norm_le {A : Matrix (Fin p) ι ℤ}
     (hA : LinearIndependent ℚ (A.map ((↑) : ℤ → ℚ)).row) (hp : p < Fintype.card ι) :
     ∃ x : ι → ℤ, x ≠ 0 ∧ A *ᵥ x = 0 ∧
@@ -228,10 +239,11 @@ private theorem exists_ker_ne_zero_of_subspace {A : Matrix m ι K} (hA : A.rank 
   exact ⟨x, hx0, hxW, hle.trans_eq (hBC hfin A.subspaceHeight_ker_mulVecLin)⟩
 
 open scoped Classical in
-/-- **Siegel's lemma for a matrix over a number field, sup height** (Bombieri–Vaaler). If
-`A : Matrix m ι K` has rank `R < #ι`, then `A x = 0` has a nonzero integral solution `x : ι → 𝓞 K`
-satisfying
-`H_abs(x) ≤ (2 / π) ^ (r₂ / D) * |discr K| ^ (1 / (2 * D)) * H₂(rowSpace A) ^ (1 / (#ι - R))`. -/
+/-- *Siegel's lemma for a matrix over a number field, sup height* (Bombieri–Vaaler). If
+{lean}`A : Matrix m ι K` has rank $`R < \#\iota`, then $`A x = 0` has a nonzero integral solution
+$`x : \iota \to \mathcal{O} K` satisfying
+$`H_{\mathrm{abs}}(x) \le (2 / \pi)^{r_2 / D} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(\operatorname{rowSpace}(A))^{1 / (\#\iota - R)}`.
+-/
 theorem exists_ne_zero_mulVec_eq_zero_absHeight_le {A : Matrix m ι K}
     (hA : A.rank < Fintype.card ι) :
     ∃ x : ι → 𝓞 K, x ≠ 0 ∧ A *ᵥ (fun j ↦ (x j : K)) = 0 ∧
@@ -245,11 +257,11 @@ theorem exists_ne_zero_mulVec_eq_zero_absHeight_le {A : Matrix m ι K}
     fun hfin hH ↦ by rw [hfin, hH, ← Nat.cast_sub hA.le]
 
 open scoped Classical in
-/-- **Siegel's lemma for a matrix over a number field, Euclidean height.** If `A : Matrix m ι K` has
-rank `R < #ι` and `k = #ι - R`, then `A x = 0` has a nonzero integral solution `x : ι → 𝓞 K`
-satisfying
-`H₂(x) ≤ ((2 ^ k / ω_k) ^ r₁ * (2 ^ k / ω_{2k}) ^ r₂) ^ (1 / (D * k)) *`
-`|discr K| ^ (1 / (2 * D)) * H₂(rowSpace A) ^ (1 / k)`. -/
+/-- *Siegel's lemma for a matrix over a number field, Euclidean height.* If {lean}`A : Matrix m ι K`
+has rank $`R < \#\iota` and $`k = \#\iota - R`, then $`A x = 0` has a nonzero integral solution
+$`x : \iota \to \mathcal{O} K` satisfying
+$`H_2(x) \le ((2^k / \omega_k)^r_1 \cdot (2^k / \omega_{2k})^r_2)^{1 / (D \cdot k)} \cdot`
+$`|\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(\operatorname{rowSpace}(A))^{1 / k}`. -/
 theorem exists_ne_zero_mulVec_eq_zero_height2_le {A : Matrix m ι K}
     (hA : A.rank < Fintype.card ι) :
     ∃ x : ι → 𝓞 K, x ≠ 0 ∧ A *ᵥ (fun j ↦ (x j : K)) = 0 ∧
@@ -269,9 +281,11 @@ theorem exists_ne_zero_mulVec_eq_zero_height2_le {A : Matrix m ι K}
     (LinearMap.ker A.mulVecLin).exists_ne_zero_mem_integerPoints_height2_le
     fun hfin hH ↦ by rw [hfin, hH, ← Nat.cast_sub hA.le]
 
-/-- **Gamma-free Euclidean Siegel lemma for a matrix over a number field.** If `A : Matrix m ι K`
-has rank `R < #ι`, then `A x = 0` has a nonzero integral solution `x : ι → 𝓞 K` satisfying
-`H₂(x) ≤ √(#ι - R) * |discr K| ^ (1 / (2 * D)) * H₂(rowSpace A) ^ (1 / (#ι - R))`. -/
+/-- *Gamma-free Euclidean Siegel lemma for a matrix over a number field.* If
+{lean}`A : Matrix m ι K` has rank $`R < \#\iota`, then $`A x = 0` has a nonzero integral solution
+$`x : \iota \to \mathcal{O} K` satisfying
+$`H_2(x) \le \sqrt{\#\iota - R} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot H_2(\operatorname{rowSpace}(A))^{1 / (\#\iota - R)}`.
+-/
 theorem exists_ne_zero_mulVec_eq_zero_height2_le_sqrt {A : Matrix m ι K}
     (hA : A.rank < Fintype.card ι) :
     ∃ x : ι → 𝓞 K, x ≠ 0 ∧ A *ᵥ (fun j ↦ (x j : K)) = 0 ∧
@@ -285,11 +299,12 @@ theorem exists_ne_zero_mulVec_eq_zero_height2_le_sqrt {A : Matrix m ι K}
 
 end Ordered
 
-/-- **Fixed-field Siegel's lemma over `𝓞 K`, in Euclidean height** (Evertse–Ferretti, Lemma 13.1).
-For an `m × ι` matrix `A` over a number field `K` with `#m < #ι` and nonzero rows, without assuming
-that the rows are linearly independent, `A x = 0` has a nonzero integral solution `x : ι → 𝓞 K`
-satisfying
-`H₂(x) ≤ √(#ι) * |discr K| ^ (1 / (2 * [K : ℚ])) * (∏ i, H₂(A.row i)) ^ (1 / (#ι - #m))`. -/
+/-- *Fixed-field Siegel's lemma over {lean}`𝓞 K`, in Euclidean height* (Evertse–Ferretti, Lemma
+13.1). For an $`m \times \iota` matrix {lean}`A` over a number field {lean}`K` with $`\#m < \#\iota`
+and nonzero rows, without assuming that the rows are linearly independent, $`A x = 0` has a nonzero
+integral solution $`x : \iota \to \mathcal{O} K` satisfying
+$`H_2(x) \le \sqrt{\#\iota} \cdot |\operatorname{discr}(K)|^{1 / (2 [K : \mathbb{Q}])} \cdot (\prod_i H_2(\operatorname{row}(A, i)))^{1 / (\#\iota - \#m)}`.
+-/
 theorem exists_ne_zero_mulVec_eq_zero_height2_le_of_card_lt [Fintype m] [Fintype ι]
     {A : Matrix m ι K} (hA : ∀ i, A.row i ≠ 0) (hm : Fintype.card m < Fintype.card ι) :
     ∃ x : ι → 𝓞 K, x ≠ 0 ∧ A *ᵥ (fun j ↦ (x j : K)) = 0 ∧
@@ -323,11 +338,13 @@ end Matrix
 
 namespace TauCeti
 
-/-- **Fixed-field Siegel's lemma for linear forms, in Euclidean height** (Evertse–Ferretti,
-Lemma 13.1). Let `K` be a number field of degree `D = [K : ℚ]` and discriminant `discr K`. For any
-family `L : m → ι → K` of `#m < #ι` nonzero linear forms in `#ι` variables, without assuming linear
-independence, there exists a nonzero vector `x : ι → K` in their common kernel satisfying
-`H₂(x) ≤ √(#ι) * |discr K| ^ (1 / (2 * D)) * (∏ i, H₂(L i)) ^ (1 / (#ι - #m))`. -/
+/-- *Fixed-field Siegel's lemma for linear forms, in Euclidean height* (Evertse–Ferretti, Lemma
+13.1). Let {lean}`K` be a number field of degree $`D = [K : \mathbb{Q}]` and discriminant
+{lean}`discr K`. For any family $`L : m \to \iota \to K` of $`\#m < \#\iota` nonzero linear forms in
+$`\#\iota` variables, without assuming linear independence, there exists a nonzero vector
+$`x : \iota \to K` in their common kernel satisfying
+$`H_2(x) \le \sqrt{\#\iota} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot (\prod_i H_2(L(i)))^{1 / (\#\iota - \#m)}`.
+-/
 theorem exists_ne_zero_height2_le {K m ι : Type*} [Field K] [NumberField K] [Fintype m] [Fintype ι]
     {L : m → ι → K} (hL : ∀ i, L i ≠ 0) (hm : Fintype.card m < Fintype.card ι) :
     ∃ x : ι → K, x ≠ 0 ∧ (∀ i, ∑ j, L i j * x j = 0) ∧

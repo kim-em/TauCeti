@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Height.NumberField
 public import Mathlib.GroupTheory.OrderOfElement
 import TauCeti.NumberTheory.Height.NumberField
 
+set_option doc.verso true
+
 /-!
 # Height one and finite multiplicative order
 
@@ -21,7 +23,7 @@ the elements of finite order, the absolute height is therefore strictly greater 
 The absolute criteria require algebraicity, since the absolute height is totalized on
 arbitrary elements of characteristic-zero fields.
 
-See Bombieri and Gubler, *Heights in Diophantine Geometry* (2006), §1.5.9.
+See Bombieri and Gubler, _Heights in Diophantine Geometry_ (2006), §1.5.9.
 -/
 
 public section

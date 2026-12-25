@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.CentralIdempotent
 import TauCeti.NumberTheory.Height.FamilyOverPairs.IntegralAction
 import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentCoefficients
 
+set_option doc.verso true
+
 /-!
 # Scaled central projections on twisted lattices
 
@@ -19,10 +21,11 @@ suffices for integrality after the order-scaled central projection. No integral 
 source representation is required: the source submodule is the intersection of the tests
 in the allowed targets.
 
-This adapts `New.Data.goodProjTranslate_mem_integralForms` from
-[lsernau/grh-lean, `New/UpperBound/Size/ArchimedeanSize.lean`][source].
+This adapts [New.Data.goodProjTranslate_mem_integralForms][ArchimedeanSize-497] from
+[lsernau/grh-lean, New/UpperBound/Size/ArchimedeanSize.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
+[ArchimedeanSize-497]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L497
 -/
 
 public section

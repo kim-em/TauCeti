@@ -8,22 +8,29 @@ module
 public import TauCeti.NumberTheory.LFunctions.Data.Comparison
 public import TauCeti.NumberTheory.LSeries.CoefficientGrowth
 import TauCeti.NumberTheory.LSeries.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Average coefficient growth of analytic L-function cards
 
-`HasAverageCoefficientGrowth` requires `∑_{1 ≤ k ≤ n} ‖a(k)‖ = O(n ^ t)` for
-every `t > 1`, the usual `O(n ^ (1 + ε))` bound. This is an average absolute bound,
-not cancellation of coefficient sums or a pointwise Ramanujan bound. It is
-independent of the coefficient at zero and is equivalent to the abscissa of
-absolute convergence being at most one. Thus it supplies absolute convergence
-on the half-plane used by `HasDirichletAgreement`, without imposing any
-continuation or functional equation. Using `LSeriesSummable.isBounded_image_LSeries`,
-`HasAverageCoefficientGrowth.isBounded_image_LSeries` gives boundedness of the L-series image
-of each closed half-plane `Re s ≥ 1 + δ` with `δ > 0`.
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasAverageCoefficientGrowth)}`HasAverageCoefficientGrowth`
+requires $`\sum_{1 \le k \le n} \|a(k)\| = O(n^t)` for every $`t > 1`, the usual
+$`O(n^{1 + \varepsilon})` bound. This is an average absolute bound, not cancellation of coefficient
+sums or a pointwise Ramanujan bound. It is independent of the coefficient at zero and is equivalent
+to the abscissa of absolute convergence being at most one. Thus it supplies absolute convergence on
+the half-plane used by
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.EqOffZero)}`HasDirichletAgreement`,
+without imposing any continuation or functional equation. Using
+{name}`LSeriesSummable.isBounded_image_LSeries`,
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasAverageCoefficientGrowth.isBounded_image_LSeries)}`HasAverageCoefficientGrowth.isBounded_image_LSeries`
+gives boundedness of the L-series image of each closed half-plane
+$`\operatorname{Re} s \ge 1 + \delta` with $`\delta > 0`.
 
-Duality and `EqOffZero` preserve this predicate. Uniformly bounded positive-index
-coefficients provide a sufficient criterion, as for zeta and Dirichlet characters.
+Duality and {forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.EqOffZero)}`EqOffZero`
+preserve this predicate. Uniformly bounded positive-index coefficients provide a sufficient
+criterion, as for zeta and Dirichlet characters.
 -/
 
 public section
@@ -33,8 +40,8 @@ open scoped Topology
 
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
-/-- The absolute coefficient sums have growth `O(n ^ (1 + ε))` for every `ε > 0`.
-No condition is imposed on the coefficient at zero. -/
+/-- The absolute coefficient sums have growth $`O(n^{1 + \varepsilon})` for every
+$`\varepsilon > 0`. No condition is imposed on the coefficient at zero. -/
 def HasAverageCoefficientGrowth (d : AnalyticLFunctionData) : Prop :=
   ∀ t : ℝ, 1 < t →
     (fun n ↦ ∑ k ∈ Icc 1 n, ‖d.coeff k‖) =O[atTop] fun n ↦ (n : ℝ) ^ t
@@ -52,14 +59,14 @@ theorem hasAverageCoefficientGrowth_iff_abscissaOfAbsConv_le :
     d.HasAverageCoefficientGrowth ↔ LSeries.abscissaOfAbsConv d.coeff ≤ 1 := by
   exact (TauCeti.LSeries.abscissaOfAbsConv_le_iff_sum_norm_isBigO zero_le_one).symm
 
-/-- The growth bound supplies the absolute convergence required on `Re s > 1`. -/
+/-- The growth bound supplies the absolute convergence required on $`\operatorname{Re} s > 1`. -/
 theorem HasAverageCoefficientGrowth.LSeriesSummable (h : d.HasAverageCoefficientGrowth)
     {s : ℂ} (hs : 1 < s.re) : LSeriesSummable d.coeff s :=
   LSeriesSummable_of_abscissaOfAbsConv_lt_re
     ((hasAverageCoefficientGrowth_iff_abscissaOfAbsConv_le.mp h).trans_lt (by exact_mod_cast hs))
 
-/-- Under average coefficient growth, the image of the closed half-plane `σ ≤ Re s` under
-the L-series is bounded for every real `σ > 1`. -/
+/-- Under average coefficient growth, the image of the closed half-plane
+$`\sigma \le \operatorname{Re} s` under the L-series is bounded for every real $`\sigma > 1`. -/
 theorem HasAverageCoefficientGrowth.isBounded_image_LSeries (h : d.HasAverageCoefficientGrowth)
     {σ : ℝ} (hσ : 1 < σ) :
     Bornology.IsBounded (LSeries d.coeff '' {s : ℂ | σ ≤ s.re}) := by
@@ -91,7 +98,7 @@ theorem EqOffZero.hasAverageCoefficientGrowth (h : d.EqOffZero e)
   rw [← heq]
   exact hd t ht
 
-/-- Average growth is an invariant of cards compared by `EqOffZero`. -/
+/-- Average growth is an invariant of cards compared by {name}`EqOffZero`. -/
 theorem EqOffZero.hasAverageCoefficientGrowth_iff (h : d.EqOffZero e) :
     d.HasAverageCoefficientGrowth ↔ e.HasAverageCoefficientGrowth :=
   ⟨h.hasAverageCoefficientGrowth, h.symm.hasAverageCoefficientGrowth⟩

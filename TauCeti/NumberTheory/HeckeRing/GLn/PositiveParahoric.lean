@@ -13,75 +13,89 @@ public import TauCeti.NumberTheory.HeckeRing.Associativity
 import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.NumberTheory.HeckeRing.Algebra
 import TauCeti.NumberTheory.HeckeRing.GLn.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke ring of the positive parahoric monoid
 
-Let `O` be a commutative ring, `L` a commutative `O`-algebra into which `O` embeds, `b : I → β` a
-ranking of the indices into blocks, `K` an ideal of `O` in its Jacobson radical and `ϖ` the image in
-`L` of an element `π` of `O`. Write `𝒬 ⊆ GL_I(L)` for the image of the parahoric
-`TauCeti.blockCongruenceSubgroup b ⊤ K` of integral matrices that are block upper triangular
-modulo `K`, and `Δ = TauCeti.positiveParahoricMonoid b K ϖ` for the monoid of the double cosets
-`𝒬 ν_a(ϖ) 𝒬` of the antitone block-central cocharacters `a`. When `(Δ, 𝒬)` is a Hecke pair, its
-Hecke ring `HeckeRing Δ 𝒬 R` has the basis elements `T_a = [𝒬 ν_a(ϖ) 𝒬]`
-(`TauCeti.positiveParahoricHeckeElem`), and this file proves
+Let $`O` be a commutative ring, $`L` a commutative $`O`-algebra into which $`O` embeds,
+$`b : I \to \beta` a ranking of the indices into blocks, $`K` an ideal of $`O` in its Jacobson
+radical and $`\varpi` the image in $`L` of an element $`\pi` of $`O`. Write
+$`\mathcal{Q} \subseteq \operatorname{GL}_I(L)` for the image of the parahoric
+$`\operatorname{blockCongruenceSubgroup}(b, \top, K)` of integral matrices that are block upper
+triangular modulo $`K`, and $`\Delta = \operatorname{positiveParahoricMonoid}(b, K, \varpi)` for the
+monoid of the double cosets $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` of the antitone block-central
+cocharacters $`a`. When $`(\Delta, \mathcal{Q})` is a Hecke pair, its Hecke ring
+$`\operatorname{HeckeRing}(\Delta, \mathcal{Q}, R)` has the basis elements
+$`T_a = [\mathcal{Q} \nu_a(\varpi) \mathcal{Q}]` ({forward}`TauCeti.positiveParahoricHeckeElem`),
+and this file proves
 
-`T_a * T_{a'} = T_{a + a'}` (`TauCeti.positiveParahoricHeckeElem_mul`).
+$`T_a \cdot T_{a'} = T_{a + a'}` ({forward}`TauCeti.positiveParahoricHeckeElem_mul`).
 
-As the `T_a` span the Hecke ring (`TauCeti.span_range_positiveParahoricHeckeElem`), the Hecke ring
-is commutative (`TauCeti.mul_comm_heckeRing_positiveParahoricMonoid`). The pair `(Δ, 𝒬)` is a
-Hecke pair when every quotient of `O` by a nonzero ideal is finite, `L` is the fraction field of
-`O` and `K ≠ ⊥` (`TauCeti.isHeckeTriple_positiveParahoricMonoid`), as for the valuation ring of a
-nonarchimedean local field with `K` its maximal ideal.
+As the $`T_a` span the Hecke ring ({forward}`TauCeti.span_range_positiveParahoricHeckeElem`), the
+Hecke ring is commutative ({forward}`TauCeti.mul_comm_heckeRing_positiveParahoricMonoid`). The pair
+$`(\Delta, \mathcal{Q})` is a Hecke pair when every quotient of $`O` by a nonzero ideal is finite,
+$`L` is the fraction field of $`O` and $`K \ne \bot`
+({forward}`TauCeti.isHeckeTriple_positiveParahoricMonoid`), as for the valuation ring of a
+nonarchimedean local field with $`K` its maximal ideal.
 
-The double coset `𝒬 ν_a(ϖ) 𝒬` is `N₀ ν_a(ϖ) 𝒬`, where `N₀` is the group of integral block upper
-unitriangular matrices (`TauCeti.exists_map_mul_blockCocharacter_mul_map_eq`), and its left cosets
-`u ν_a(ϖ) 𝒬`, `u ∈ N₀`, are indexed by `N₀ / ν_a(ϖ) N₀ ν_a(ϖ)⁻¹`. The product
-`u ν_a(ϖ) u' ν_{a'}(ϖ) 𝒬 = u (ν_a(ϖ) u' ν_a(ϖ)⁻¹) ν_{a + a'}(ϖ) 𝒬` therefore determines the coset
-`u ν_a(ϖ) 𝒬` of its first factor
-(`TauCeti.mk_eq_mk_of_mk_mul_eq_mk_of_mem_doubleCoset_blockCocharacter`), which is the statement
-that `T_{a + a'}` occurs in `T_a * T_{a'}` with multiplicity one
-(`TauCeti.doubleCosetMultiplicity_le_one_of_mem_doubleCoset_blockCocharacter`). That no other
-double coset occurs is the monoid property
-`TauCeti.exists_blockCocharacter_mul_map_mul_blockCocharacter`.
+The double coset $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` is $`N_0 \nu_a(\varpi) \mathcal{Q}`, where
+$`N_0` is the group of integral block upper unitriangular matrices
+({name}`TauCeti.exists_map_mul_blockCocharacter_mul_map_eq`), and its left cosets
+$`u \nu_a(\varpi) \mathcal{Q}`, $`u \in N_0`, are indexed by
+$`N_0 / \nu_a(\varpi) N_0 \nu_a(\varpi)^{-1}`. The product
+$`u \nu_a(\varpi) u' \nu_{a'}(\varpi) \mathcal{Q} = u (\nu_a(\varpi) u' \nu_a(\varpi)^{-1}) \nu_{a + a'}(\varpi) \mathcal{Q}`
+therefore determines the coset $`u \nu_a(\varpi) \mathcal{Q}` of its first factor
+({forward}`TauCeti.mk_eq_mk_of_mk_mul_eq_mk_of_mem_doubleCoset_blockCocharacter`), which is the
+statement that $`T_{a + a'}` occurs in $`T_a \cdot T_{a'}` with multiplicity one
+({forward}`TauCeti.doubleCosetMultiplicity_le_one_of_mem_doubleCoset_blockCocharacter`). That no
+other double coset occurs is the monoid property
+{name}`TauCeti.exists_blockCocharacter_mul_map_mul_blockCocharacter`.
 
-In the setting of Caraiani–Newton, `O` is the valuation ring of the completion of the totally real
-field at a place above `p` that splits in the CM field, `K = (ϖ)`, and the ranking `b` describes the
-blocks of a standard parabolic `Q` of `GL_{2n}` contained in the Siegel parabolic. Then `𝒬` is
-their parahoric of type `Q` and `Δ` their monoid written `Δ^Q` with a tilde. The identity
-`T_a * T_{a'} = T_{a + a'}` and the commutativity of the Hecke ring are the content of part (3) of
-their Lemma 2.1.15 on the side of `(Δ, 𝒬)`; its comparison with the Hecke ring of the Levi factor
-of `Q` is not formalized here.
+In the setting of Caraiani–Newton, $`O` is the valuation ring of the completion of the totally real
+field at a place above $`p` that splits in the CM field, $`K = (\varpi)`, and the ranking $`b`
+describes the blocks of a standard parabolic $`Q` of $`\operatorname{GL}_{2n}` contained in the
+Siegel parabolic. Then $`\mathcal{Q}` is their parahoric of type $`Q` and $`\Delta` their monoid
+written $`\Delta^Q` with a tilde. The identity $`T_a \cdot T_{a'} = T_{a + a'}` and the
+commutativity of the Hecke ring are the content of part (3) of their Lemma 2.1.15 on the side of
+$`(\Delta, \mathcal{Q})`; its comparison with the Hecke ring of the Levi factor of $`Q` is not
+formalized here.
 
 ## Main definitions
 
-* `TauCeti.positiveParahoricHeckeElem R ϖ ha`: the basis element `T_a = [𝒬 ν_a(ϖ) 𝒬]` of the
-  Hecke ring of `(Δ, 𝒬)` with coefficients in `R`.
+* $`\operatorname{positiveParahoricHeckeElem}(R, \varpi, ha)`: the basis element
+  $`T_a = [\mathcal{Q} \nu_a(\varpi) \mathcal{Q}]` of the Hecke ring of $`(\Delta, \mathcal{Q})`
+  with coefficients in $`R`.
 
 ## Main results
 
-* `TauCeti.isHeckeTriple_positiveParahoricMonoid`: `(Δ, 𝒬)` is a Hecke pair when `O` has finite
-  quotients, `L` is its fraction field and `K ≠ ⊥`.
-* `TauCeti.doubleCoset_blockCocharacter_mul_subset`: `𝒬 ν_a(ϖ) 𝒬 · 𝒬 ν_{a'}(ϖ) 𝒬` lies in
-  `𝒬 ν_{a + a'}(ϖ) 𝒬`.
-* `TauCeti.mk_eq_mk_of_mk_mul_eq_mk_of_mem_doubleCoset_blockCocharacter`: for
-  `y, y' ∈ 𝒬 ν_a(ϖ) 𝒬` and `z, z' ∈ 𝒬 ν_{a'}(ϖ) 𝒬`, `y z 𝒬 = y' z' 𝒬` implies `y 𝒬 = y' 𝒬`.
-* `TauCeti.exists_antitone_eq_mk_blockCocharacter`: every double coset of `Δ` is `𝒬 ν_a(ϖ) 𝒬`
-  for some antitone `a`.
-* `TauCeti.positiveParahoricHeckeElem_mul`: `T_a * T_{a'} = T_{a + a'}`.
-* `TauCeti.positiveParahoricHeckeElem_zero`: `T_0 = 1`.
-* `TauCeti.span_range_positiveParahoricHeckeElem`: the `T_a` span the Hecke ring.
-* `TauCeti.mul_comm_heckeRing_positiveParahoricMonoid`: the Hecke ring is commutative.
+* {forward}`TauCeti.isHeckeTriple_positiveParahoricMonoid`: $`(\Delta, \mathcal{Q})` is a Hecke pair
+  when $`O` has finite quotients, $`L` is its fraction field and $`K \ne \bot`.
+* {forward}`TauCeti.doubleCoset_blockCocharacter_mul_subset`:
+  $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q} \cdot \mathcal{Q} \nu_{a'}(\varpi) \mathcal{Q}` lies in
+  $`\mathcal{Q} \nu_{a + a'}(\varpi) \mathcal{Q}`.
+* {forward}`TauCeti.mk_eq_mk_of_mk_mul_eq_mk_of_mem_doubleCoset_blockCocharacter`: for
+  $`y, y' \in \mathcal{Q} \nu_a(\varpi) \mathcal{Q}` and
+  $`z, z' \in \mathcal{Q} \nu_{a'}(\varpi) \mathcal{Q}`, $`y z \mathcal{Q} = y' z' \mathcal{Q}`
+  implies $`y \mathcal{Q} = y' \mathcal{Q}`.
+* {forward}`TauCeti.exists_antitone_eq_mk_blockCocharacter`: every double coset of $`\Delta` is
+  $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` for some antitone $`a`.
+* {forward}`TauCeti.positiveParahoricHeckeElem_mul`: $`T_a \cdot T_{a'} = T_{a + a'}`.
+* {forward}`TauCeti.positiveParahoricHeckeElem_zero`: $`T_0 = 1`.
+* {forward}`TauCeti.span_range_positiveParahoricHeckeElem`: the $`T_a` span the Hecke ring.
+* {forward}`TauCeti.mul_comm_heckeRing_positiveParahoricMonoid`: the Hecke ring is commutative.
 
 ## References
 
 * A. Caraiani and J. Newton, *On the modularity of elliptic curves over imaginary quadratic
-  fields*, §2.1.13 and Lemma 2.1.15 (the monoid `Δ^Q` and its Hecke algebra).
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+  fields*, §2.1.13 and Lemma 2.1.15 (the monoid $`\Delta^Q` and its Hecke algebra).
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995), §1.4, for the decomposition of the double cosets of positive
   elements into left cosets.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.1, for the Hecke ring of a Hecke pair.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.1, for the Hecke ring of a Hecke pair.
 -/
 
 public section
@@ -98,9 +112,10 @@ variable {O I β : Type*} [CommRing O] [Fintype I] [DecidableEq I] [LinearOrder 
 
 section HeckePair
 
-/-- **The positive parahoric monoid and the parahoric form a Hecke pair** when every quotient of
-`O` by a nonzero ideal is finite, `L` is the fraction field of `O` and `K ≠ ⊥`: the parahoric `𝒬`
-is commensurable with `GL_I(O)`, which every element of `GL_I(L)` commensurates. -/
+/-- *The positive parahoric monoid and the parahoric form a Hecke pair* when every quotient of
+{lean}`O` by a nonzero ideal is finite, {lean}`L` is the fraction field of {lean}`O` and
+$`K \ne \bot`: the parahoric $`\mathcal{Q}` is commensurable with $`\operatorname{GL}_I(O)`, which
+every element of $`\operatorname{GL}_I(L)` commensurates. -/
 theorem isHeckeTriple_positiveParahoricMonoid {L : Type*} [Field L] [Algebra O L]
     [IsFractionRing O L] [Ring.HasFiniteQuotients O]
     (hK : K ≠ ⊥) (ϖ : Lˣ) :
@@ -131,9 +146,10 @@ section Cosets
 
 variable {L : Type*} [CommRing L] [Algebra O L] {π : O} {ϖ : Lˣ} {a a' : β → ℤ}
 
-/-- The product of the double cosets of positive cocharacters `a` and `a'` lies in the double
-coset of `a + a'`, if `K` lies in the Jacobson radical and `ϖ` is the image of `π ∈ O`. This is
-the monoid property `TauCeti.exists_blockCocharacter_mul_map_mul_blockCocharacter` for sets. -/
+/-- The product of the double cosets of positive cocharacters {lean}`a` and {lean}`a'` lies in the
+double coset of $`a + a'`, if {lean}`K` lies in the Jacobson radical and {lean}`ϖ` is the image of
+$`\pi \in O`. This is the monoid property
+{name}`TauCeti.exists_blockCocharacter_mul_map_mul_blockCocharacter` for sets. -/
 theorem doubleCoset_blockCocharacter_mul_subset (hK : K ≤ Ring.jacobson O)
     (hπ : algebraMap O L π = ϖ) (ha : Antitone a) (ha' : Antitone a') :
     doubleCoset (blockCocharacter b ϖ a)
@@ -158,9 +174,10 @@ theorem doubleCoset_blockCocharacter_mul_subset (hK : K ≤ Ring.jacobson O)
           blockCocharacter b ϖ a') * GeneralLinearGroup.map (algebraMap O L) q₄ := by group
     _ = _ := by rw [h, map_mul, map_mul]; group
 
-/-- An element of `𝒬 ν_a(ϖ) 𝒬` is `u ν_a(ϖ) q` with `u` integral block upper unitriangular and
-`q ∈ 𝒬`, and its product with an element of `𝒬 ν_{a'}(ϖ) 𝒬` is `u ν_a(ϖ) w ν_{a'}(ϖ) r` with `w`
-integral block upper unitriangular and `r ∈ 𝒬`. -/
+/-- An element of $`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` is $`u \nu_a(\varpi) q` with $`u`
+integral block upper unitriangular and $`q \in \mathcal{Q}`, and its product with an element of
+$`\mathcal{Q} \nu_{a'}(\varpi) \mathcal{Q}` is $`u \nu_a(\varpi) w \nu_{a'}(\varpi) r` with $`w`
+integral block upper unitriangular and $`r \in \mathcal{Q}`. -/
 private theorem exists_eq_mul_of_mem_doubleCoset (hK : K ≤ Ring.jacobson O)
     (hπ : algebraMap O L π = ϖ) (ha : Antitone a) (ha' : Antitone a') {y z : GL I L}
     (hy : y ∈ doubleCoset (blockCocharacter b ϖ a)
@@ -188,8 +205,8 @@ private theorem exists_eq_mul_of_mem_doubleCoset (hK : K ≤ Ring.jacobson O)
           blockCocharacter b ϖ a' * GeneralLinearGroup.map (algebraMap O L) q₄) := by rw [hy]; group
     _ = _ := by rw [hz]; group
 
-/-- If `x` is block upper unitriangular over `L`, `a` is antitone and `ν_a(ϖ)⁻¹ x ν_a(ϖ) ∈ 𝒬`,
-then `x` is integral. -/
+/-- If {lean}`x` is block upper unitriangular over {lean}`L`, {lean}`a` is antitone and
+$`\nu_a(\varpi)^{-1} x \nu_a(\varpi) \in \mathcal{Q}`, then {lean}`x` is integral. -/
 private theorem mem_map_of_inv_blockCocharacter_mul_mul_mem
     (hO : Function.Injective (algebraMap O L)) (hπ : algebraMap O L π = ϖ) (ha : Antitone a)
     {x : GL I L} (hx : x ∈ unitriangularSubgroup b L)
@@ -206,9 +223,11 @@ private theorem mem_map_of_inv_blockCocharacter_mul_mul_mem
   rw [hueq, hq]
   group
 
-/-- **The coset of a product determines the coset of the first factor.** Let `K` lie in the
-Jacobson radical, `O` embed in `L`, `ϖ` be the image of `π ∈ O` and `a`, `a'` be antitone. If
-`y, y' ∈ 𝒬 ν_a(ϖ) 𝒬` and `z, z' ∈ 𝒬 ν_{a'}(ϖ) 𝒬` satisfy `y z 𝒬 = y' z' 𝒬`, then `y 𝒬 = y' 𝒬`. -/
+/-- *The coset of a product determines the coset of the first factor.* Let {lean}`K` lie in the
+Jacobson radical, {lean}`O` embed in {lean}`L`, {lean}`ϖ` be the image of $`\pi \in O` and
+{lean}`a`, {lean}`a'` be antitone. If $`y, y' \in \mathcal{Q} \nu_a(\varpi) \mathcal{Q}` and
+$`z, z' \in \mathcal{Q} \nu_{a'}(\varpi) \mathcal{Q}` satisfy
+$`y z \mathcal{Q} = y' z' \mathcal{Q}`, then $`y \mathcal{Q} = y' \mathcal{Q}`. -/
 theorem mk_eq_mk_of_mk_mul_eq_mk_of_mem_doubleCoset_blockCocharacter
     (hK : K ≤ Ring.jacobson O)
     (hO : Function.Injective (algebraMap O L)) (hπ : algebraMap O L π = ϖ) (ha : Antitone a)
@@ -272,10 +291,12 @@ theorem mk_eq_mk_of_mk_mul_eq_mk_of_mem_doubleCoset_blockCocharacter
   simp only [x, map_inv]
   group
 
-/-- **Multiplicity one.** If `K` lies in the Jacobson radical, `O` embeds in `L`, `ϖ` is the image
-of `π ∈ O` and `a`, `a'` are antitone, then for `g ∈ 𝒬 ν_a(ϖ) 𝒬` and `h ∈ 𝒬 ν_{a'}(ϖ) 𝒬` no left
-coset `d 𝒬` arises from more than one pair of left cosets of the decompositions of `𝒬 g 𝒬` and
-`𝒬 h 𝒬`: Shimura's multiplicity of `d` in the product is at most one. -/
+/-- *Multiplicity one.* If {lean}`K` lies in the Jacobson radical, {lean}`O` embeds in {lean}`L`,
+{lean}`ϖ` is the image of $`\pi \in O` and {lean}`a`, {lean}`a'` are antitone, then for
+$`g \in \mathcal{Q} \nu_a(\varpi) \mathcal{Q}` and $`h \in \mathcal{Q} \nu_{a'}(\varpi) \mathcal{Q}`
+no left coset $`d \mathcal{Q}` arises from more than one pair of left cosets of the decompositions
+of $`\mathcal{Q} g \mathcal{Q}` and $`\mathcal{Q} h \mathcal{Q}`: Shimura's multiplicity of
+{lean}`d` in the product is at most one. -/
 theorem doubleCosetMultiplicity_le_one_of_mem_doubleCoset_blockCocharacter
     (hK : K ≤ Ring.jacobson O)
     (hO : Function.Injective (algebraMap O L)) (hπ : algebraMap O L π = ϖ) (ha : Antitone a)
@@ -308,8 +329,8 @@ theorem doubleCosetMultiplicity_le_one_of_mem_doubleCoset_blockCocharacter
     rfl
   exact Finite.card_le_one_iff_subsingleton.mpr this
 
-/-- If `g = q₁ ν_a(ϖ) q₂` with `q₁, q₂ ∈ 𝒬`, the double coset `𝒬 g 𝒬` of `Δ` is that of
-`ν_a(ϖ)`. -/
+/-- If $`g = q_1 \nu_a(\varpi) q_2` with $`q_1, q_2 \in \mathcal{Q}`, the double coset
+$`\mathcal{Q} g \mathcal{Q}` of $`\Delta` is that of $`\nu_a(\varpi)`. -/
 theorem mk_blockCocharacter_eq_mk_of_map_mul_mul_map_eq (ha : Antitone a)
     {g : positiveParahoricMonoid b K ϖ} {q₁ q₂ : GL I O}
     (hq₁ : q₁ ∈ blockCongruenceSubgroup b ⊤ K) (hq₂ : q₂ ∈ blockCongruenceSubgroup b ⊤ K)
@@ -323,8 +344,9 @@ theorem mk_blockCocharacter_eq_mk_of_map_mul_mul_map_eq (ha : Antitone a)
   exact mem_doubleCoset.mpr
     ⟨_, Subgroup.mem_map_of_mem _ hq₁, _, Subgroup.mem_map_of_mem _ hq₂, hg.symm⟩
 
-/-- **Representatives of the double cosets of `Δ`.** If `K` lies in the Jacobson radical and `ϖ`
-is the image of `π ∈ O`, every double coset of `Δ` is `𝒬 ν_a(ϖ) 𝒬` for some antitone `a`. -/
+/-- *Representatives of the double cosets of $`\Delta`.* If {lean}`K` lies in the Jacobson radical
+and {lean}`ϖ` is the image of $`\pi \in O`, every double coset of $`\Delta` is
+$`\mathcal{Q} \nu_a(\varpi) \mathcal{Q}` for some antitone $`a`. -/
 theorem exists_antitone_eq_mk_blockCocharacter (hK : K ≤ Ring.jacobson O)
     (hπ : algebraMap O L π = ϖ)
     (D : HeckeCoset (positiveParahoricMonoid b K ϖ)
@@ -348,8 +370,9 @@ variable {L : Type*} [CommRing L] [Algebra O L] (R : Type*) [Semiring R] {π : O
   {a a' : β → ℤ}
 
 variable (b K) in
-/-- The basis element `T_a = [𝒬 ν_a(ϖ) 𝒬]` of the Hecke ring of the positive parahoric monoid `Δ`
-and the parahoric `𝒬`, with coefficients in `R`, for an antitone cocharacter `a`. -/
+/-- The basis element $`T_a = [\mathcal{Q} \nu_a(\varpi) \mathcal{Q}]` of the Hecke ring of the
+positive parahoric monoid $`\Delta` and the parahoric $`\mathcal{Q}`, with coefficients in
+{lean}`R`, for an antitone cocharacter {lean}`a`. -/
 noncomputable def positiveParahoricHeckeElem (ha : Antitone a) :
     HeckeRing (positiveParahoricMonoid b K ϖ)
       ((blockCongruenceSubgroup b ⊤ K).map (GeneralLinearGroup.map (algebraMap O L))) R :=
@@ -357,15 +380,15 @@ noncomputable def positiveParahoricHeckeElem (ha : Antitone a) :
     (HeckeCoset.mk _ _ ⟨blockCocharacter b ϖ a, blockCocharacter_mem_positiveParahoricMonoid ϖ ha⟩)
     1
 
-/-- Unfolds `TauCeti.positiveParahoricHeckeElem` to the basis element of the double coset of
-`ν_a(ϖ)`. -/
+/-- Unfolds {name}`TauCeti.positiveParahoricHeckeElem` to the basis element of the double coset of
+$`\nu_a(\varpi)`. -/
 theorem positiveParahoricHeckeElem_def (ha : Antitone a) :
     positiveParahoricHeckeElem b K R ϖ ha = HeckeCosetModule.single R
       (HeckeCoset.mk _ _
         ⟨blockCocharacter b ϖ a, blockCocharacter_mem_positiveParahoricMonoid ϖ ha⟩) 1 :=
   (rfl)
 
-/-- `T_a` depends only on the exponents `a ∘ b` of the rows. -/
+/-- $`T_a` depends only on the exponents $`a \circ b` of the rows. -/
 theorem positiveParahoricHeckeElem_congr (ha : Antitone a) (ha' : Antitone a')
     (h : a ∘ b = a' ∘ b) :
     positiveParahoricHeckeElem b K R ϖ ha = positiveParahoricHeckeElem b K R ϖ ha' := by
@@ -373,7 +396,7 @@ theorem positiveParahoricHeckeElem_congr (ha : Antitone a) (ha' : Antitone a')
   congr 1
   exact HeckeCoset.mk_congr_val (blockCocharacter_congr ϖ h)
 
-/-- `T_0` is the identity of the Hecke ring. -/
+/-- $`T_0` is the identity of the Hecke ring. -/
 @[simp]
 theorem positiveParahoricHeckeElem_zero :
     positiveParahoricHeckeElem b K R ϖ (antitone_const : Antitone fun _ : β ↦ (0 : ℤ)) = 1 := by
@@ -381,9 +404,10 @@ theorem positiveParahoricHeckeElem_zero :
   congr 1
   exact HeckeCoset.mk_congr_val (by simp)
 
-/-- **The Hecke ring is multiplicative in the cocharacter.** If `K` lies in the Jacobson radical,
-`O` embeds in `L` and `ϖ` is the image of `π ∈ O`, then `T_a * T_{a'} = T_{a + a'}` for antitone
-`a` and `a'`, in the Hecke ring of the Hecke pair `(Δ, 𝒬)`. -/
+/-- *The Hecke ring is multiplicative in the cocharacter.* If {lean}`K` lies in the Jacobson
+radical, {lean}`O` embeds in {lean}`L` and {lean}`ϖ` is the image of $`\pi \in O`, then
+$`T_a \cdot T_{a'} = T_{a + a'}` for antitone {lean}`a` and {lean}`a'`, in the Hecke ring of the
+Hecke pair $`(\Delta, \mathcal{Q})`. -/
 theorem positiveParahoricHeckeElem_mul
     [IsHeckeTriple (positiveParahoricMonoid b K ϖ)
       ((blockCongruenceSubgroup b ⊤ K).map (GeneralLinearGroup.map (algebraMap O L)))
@@ -405,9 +429,9 @@ theorem positiveParahoricHeckeElem_mul
         (⟨_, blockCocharacter_mem_positiveParahoricMonoid ϖ ha'⟩ : positiveParahoricMonoid b K ϖ))
       _
 
-/-- **The `T_a` span the Hecke ring.** If `K` lies in the Jacobson radical and `ϖ` is the image of
-`π ∈ O`, every element of the Hecke ring of `(Δ, 𝒬)` is a linear combination of the basis elements
-`T_a` with `a` antitone. -/
+/-- *The $`T_a` span the Hecke ring.* If {lean}`K` lies in the Jacobson radical and {lean}`ϖ` is the
+image of $`\pi \in O`, every element of the Hecke ring of $`(\Delta, \mathcal{Q})` is a linear
+combination of the basis elements $`T_a` with $`a` antitone. -/
 theorem span_range_positiveParahoricHeckeElem (hK : K ≤ Ring.jacobson O)
     (hπ : algebraMap O L π = ϖ) :
     Submodule.span R
@@ -421,10 +445,10 @@ theorem span_range_positiveParahoricHeckeElem (hK : K ≤ Ring.jacobson O)
   rw [← HeckeCosetModule.smul_single_one, ← positiveParahoricHeckeElem_def R ϖ ha]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨a, ha⟩, rfl⟩)
 
-/-- **The Hecke ring of the positive parahoric monoid is commutative**, if `K` lies in the Jacobson
-radical, `O` embeds in `L` and `ϖ` is the image of `π ∈ O`: by
-`TauCeti.positiveParahoricHeckeElem_mul`, the basis elements `T_a` multiply like the antitone
-cocharacters `a` add. -/
+/-- *The Hecke ring of the positive parahoric monoid is commutative*, if {lean}`K` lies in the
+Jacobson radical, {lean}`O` embeds in {lean}`L` and {lean}`ϖ` is the image of $`\pi \in O`: by
+{name}`TauCeti.positiveParahoricHeckeElem_mul`, the basis elements $`T_a` multiply like the antitone
+cocharacters $`a` add. -/
 theorem mul_comm_heckeRing_positiveParahoricMonoid (R : Type*) [CommSemiring R]
     [IsHeckeTriple (positiveParahoricMonoid b K ϖ)
       ((blockCongruenceSubgroup b ⊤ K).map (GeneralLinearGroup.map (algebraMap O L)))

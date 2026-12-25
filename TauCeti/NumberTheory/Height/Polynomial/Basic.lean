@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Height.Finsupp
 public import Mathlib.NumberTheory.Height.MvPolynomial
 public import Mathlib.Algebra.Polynomial.Degree.Support
 
+set_option doc.verso true
+
 /-!
 # Projective coefficient heights of univariate polynomials
 
@@ -17,16 +19,16 @@ It is unchanged by nonzero scalar multiplication; constants and the zero polynom
 have multiplicative height one. The normalization is relative to the admissible family
 of absolute values on the coefficient field, rather than its degree-root normalization.
 
-The product estimate uses Mathlib's `Height.mulHeight_linearMap_apply_le` on coefficient
+The product estimate uses Mathlib's {name}`Height.mulHeight_linearMap_apply_le` on coefficient
 convolution. Its archimedean factor counts the coefficients of the smaller-degree factor;
 the nonarchimedean estimate has no such factor. These estimates are used to control
 coefficients of auxiliary polynomials in Diophantine approximation.
 
 ## References
 
-* Lukas Pottmeyer, *Diophantine Approximation*, §3.2, Definition 3.2.1 and Lemma 3.2.2
+* Lukas Pottmeyer, _Diophantine Approximation_, §3.2, Definition 3.2.1 and Lemma 3.2.2
   (17 January 2022). Those notes use absolute heights; here we use the relative height
-  supplied by `Height.AdmissibleAbsValues`.
+  supplied by {name}`Height.AdmissibleAbsValues`.
 -/
 
 public section
@@ -171,7 +173,8 @@ theorem logHeight_C_mul (p : K[X]) {c : K} (hc : c ≠ 0) :
     (C c * p).logHeight = p.logHeight := by
   rw [logHeight_eq_log_mulHeight, mulHeight_C_mul p hc, logHeight_eq_log_mulHeight]
 
-/-- The coefficient height of the linear polynomial with root `a` is the scalar height of `a`.
+/-- The coefficient height of the linear polynomial with root {lean}`a` is the scalar height of
+{lean}`a`.
 -/
 @[simp↓]
 theorem mulHeight_X_sub_C (a : K) : (X - C a).mulHeight = Height.mulHeight₁ a := by
@@ -181,14 +184,14 @@ theorem mulHeight_X_sub_C (a : K) : (X - C a).mulHeight = Height.mulHeight₁ a 
     fin_cases i <;> simp
   rw [hc, ← Height.mulHeight₁_eq_mulHeight, Height.mulHeight₁_neg]
 
-/-- The logarithmic coefficient height of the linear polynomial with root `a` is the
-scalar logarithmic height of `a`. -/
+/-- The logarithmic coefficient height of the linear polynomial with root {lean}`a` is the
+scalar logarithmic height of {lean}`a`. -/
 @[simp↓]
 theorem logHeight_X_sub_C (a : K) : (X - C a).logHeight = Height.logHeight₁ a := by
   rw [logHeight_eq_log_mulHeight, mulHeight_X_sub_C, Height.logHeight₁_eq_log_mulHeight₁]
 
-/-- The coefficient matrix for multiplication by `g`, with columns indexed by the
-coefficients of `f`; entries outside the convolution range are padded by zeroes. -/
+/-- The coefficient matrix for multiplication by {lean}`g`, with columns indexed by the
+coefficients of {lean}`f`; entries outside the convolution range are padded by zeroes. -/
 private def convolutionMatrix (f g : K[X]) :
     Fin (f.natDegree + g.natDegree + 1) × Fin (f.natDegree + 1) → K :=
   fun ji ↦ if ji.2.val ≤ ji.1.val then g.coeff (ji.1.val - ji.2.val) else 0

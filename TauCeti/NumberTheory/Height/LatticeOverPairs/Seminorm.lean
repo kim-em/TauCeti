@@ -10,17 +10,23 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.Basic
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Algebra.Algebra.Hom.Rat
 
+set_option doc.verso true
+
 /-!
 # Conjugated seminorms of a twisted lattice
 
 Applying a complex field automorphism to the coordinates of the distinguished lift and
-then measuring in the rational Gram matrix gives a seminorm over `ℚ`, not in general over
-`ℂ`. This makes rational rescaling of the lifts valid at every conjugate without assuming
+then measuring in the rational Gram matrix gives a seminorm over $`\mathbb{Q}`, not in general over
+$`\mathbb{C}`. This makes rational rescaling of the lifts valid at every conjugate without assuming
 that the field automorphism commutes with complex conjugation or is an isometry.
 
-The squared norm is the one used for rational normalization in
-`New.Data.span_short_integralRamified_eq_top` in `New/Reduction/ShortAndEnough.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The squared norm is the one used for rational normalization in the source's lemma stating that the
+short integral ramified elements span everything in
+[New/Reduction/ShortAndEnough.lean][ShortAndEnough] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -37,7 +43,8 @@ section
 
 variable [AddCommMonoid V] [Module ℂ V]
 
-/-- At the conjugate `σ`, a complex scalar `c` scales the squared norm by `‖σ c‖²`. -/
+/-- At the conjugate {lean}`σ`, a complex scalar {lean}`c` scales the squared norm by
+$`\|\sigma(c)\|^2`. -/
 @[simp] theorem normSqAt_smul (L : TwistedLattice S C V) (σ : ℂ ≃+* ℂ) (c : ℂ) (x : V) :
     L.normSqAt σ (c • x) = ‖σ c‖ ^ 2 * L.normSqAt σ x := by
   let G := L.gram.map (algebraMap ℚ ℂ)
@@ -67,8 +74,8 @@ end
 
 variable [AddCommGroup V] [Module ℚ V] [Module ℂ V]
 
-/-- The seminorm of the distinguished lift after applying `σ` to its coordinates. The scalar
-field is `ℚ` because every complex field automorphism fixes the rational scalars. -/
+/-- The seminorm of the distinguished lift after applying {lean}`σ` to its coordinates. The scalar
+field is $`\mathbb{Q}` because every complex field automorphism fixes the rational scalars. -/
 def seminormAt (L : TwistedLattice S C V) (σ : ℂ ≃+* ℂ) : Seminorm ℚ V :=
   let G := L.gram.map (algebraMap ℚ ℂ)
   letI : SeminormedAddCommGroup (C → ℂ) := G.toSeminormedAddCommGroup L.posDef_gram.posSemidef
@@ -91,8 +98,8 @@ theorem seminormAt_apply (L : TwistedLattice S C V) (σ : ℂ ≃+* ℂ) (x : V)
     L.seminormAt σ x ^ 2 = L.normSqAt σ x := by
   rw [L.seminormAt_apply, Real.sq_sqrt (L.normSqAt_nonneg σ x)]
 
-/-- At the conjugate `σ`, scaling a vector by a complex number `c` scales the conjugated
-seminorm by `‖σ c‖`. -/
+/-- At the conjugate {lean}`σ`, scaling a vector by a complex number {lean}`c` scales the conjugated
+seminorm by {lean}`‖σ c‖`. -/
 @[simp] theorem seminormAt_smul (L : TwistedLattice S C V) (σ : ℂ ≃+* ℂ) (c : ℂ) (x : V) :
     L.seminormAt σ (c • x) = ‖σ c‖ * L.seminormAt σ x := by
   rw [L.seminormAt_apply, L.normSqAt_smul, Real.sqrt_mul (sq_nonneg _),

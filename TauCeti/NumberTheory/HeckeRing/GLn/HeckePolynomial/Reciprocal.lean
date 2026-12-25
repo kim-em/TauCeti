@@ -10,30 +10,35 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic
 
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Algebra.Ring.QPochhammer.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reciprocal `GL n` Hecke polynomials and `q`-Pochhammer factorizations
+# Reciprocal $`\operatorname{GL} n` Hecke polynomials and $`q`-Pochhammer factorizations
 
-For the integral `GL n` Hecke polynomial `TauCeti.glnHeckePolynomial n q T`, its degree-`n`
-reflection `(glnHeckePolynomial n q T).reflect n` is the reciprocal Hecke polynomial
-`∑ i, (-1)^i q^{i(i-1)/2} Tᵢ X^i`. Under theta lifts from rank `n` to `n + s`, a `q`-Pochhammer
-factorization of reciprocal Hecke polynomials translates via polynomial reflection and
-`TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots` into a factorization of
-`(glnHeckePolynomial (n + s) q T').scaleRoots a`.
+For the integral $`\operatorname{GL} n` Hecke polynomial {name}`TauCeti.glnHeckePolynomial` applied
+to $`n`, $`q` and $`T`, its degree-$`n` reflection {name}`Polynomial.reflect` (degree $`n`) of
+{name}`TauCeti.glnHeckePolynomial` applied to $`n`, $`q` and $`T` is the reciprocal Hecke polynomial
+$`\sum_i (-1)^i q^{i(i-1)/2} T_i X^i`. Under theta lifts from rank $`n` to $`n + s`, a
+$`q`-Pochhammer factorization of reciprocal Hecke polynomials translates via polynomial reflection
+and {name}`TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots` into a factorization of
+$`\operatorname{scaleRoots}(\operatorname{glnHeckePolynomial}(n + s, q, T'), a)`.
 
 ## Main results
 
-* `TauCeti.glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C`,
-  `TauCeti.scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C`,
-  `TauCeti.scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C_of_eval`: factorization of the
-  twisted / root-scaled Hecke polynomial induced by a `q`-Pochhammer relation on reciprocal Hecke
+* {forward}`TauCeti.glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C`,
+  {forward}`TauCeti.scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C`,
+  {forward}`TauCeti.scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C_of_eval`: factorization of the
+  twisted / root-scaled Hecke polynomial induced by a $`q`-Pochhammer relation on reciprocal Hecke
   polynomials.
 
 ## Attribution
 
-Adapted and generalized from `New.scaleRoots_heckePoly_eq`
-(`src/Lib/GaloisRep/Main/ThetaLift.lean`) of [grh-lean](https://github.com/lsernau/grh-lean)
-(commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma rescaling the roots of the Hecke polynomial
+([src/Lib/GaloisRep/Main/ThetaLift.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/Main/ThetaLift.lean))
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -46,9 +51,10 @@ section CommRing
 
 variable {A : Type*} [CommRing A]
 
-/-- If the reciprocal Hecke polynomial of `T'` factors as the rescaled reciprocal Hecke polynomial
-of `T` times a `q`-Pochhammer factor, with `μ * a = 1`, then twisting `T'` by `a^i` factors as
-`glnHeckePolynomial n q T * ∏ l ∈ range s, (X - C (ν * a * q ^ l))`. -/
+/-- If the reciprocal Hecke polynomial of {lean}`T'` factors as the rescaled reciprocal Hecke
+polynomial of {lean}`T` times a {lean}`q`-Pochhammer factor, with $`\mu \cdot a = 1`, then twisting
+{lean}`T'` by $`a^i` factors as
+{lean}`glnHeckePolynomial n q T * ∏ l ∈ range s, (X - C (ν * a * q ^ l))`. -/
 theorem glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C {q μ ν a : A} {n s : ℕ}
     {T : Fin (n + 1) → A} {T' : Fin (n + s + 1) → A}
     (h_rec : (glnHeckePolynomial (n + s) q T').reflect (n + s) =
@@ -77,9 +83,9 @@ theorem glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C {q μ ν a : A} {n s : �
     (natDegree_qPochhammer_le _ q s), reflect_reflect, reflect_qPochhammer] at h_ref
   exact h_ref
 
-/-- Under the hypotheses of `TauCeti.glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C` and
-`T' 0 ≠ 0`, `(glnHeckePolynomial (n + s) q T').scaleRoots a` factors as
-`glnHeckePolynomial n q T * ∏ l ∈ range s, (X - C (ν * a * q ^ l))`. -/
+/-- Under the hypotheses of {name}`TauCeti.glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C` and
+{lean}`T' 0 ≠ 0`, {lean}`(glnHeckePolynomial (n + s) q T').scaleRoots a` factors as
+{lean}`glnHeckePolynomial n q T * ∏ l ∈ range s, (X - C (ν * a * q ^ l))`. -/
 theorem scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C {q μ ν a : A} {n s : ℕ}
     {T : Fin (n + 1) → A} {T' : Fin (n + s + 1) → A}
     (hT' : T' 0 ≠ 0)
@@ -92,8 +98,8 @@ theorem scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C {q μ ν a : A} {n s :
   rw [← glnHeckePolynomial_pow_mul_eq_scaleRoots hT' a]
   exact glnHeckePolynomial_pow_mul_eq_mul_prod_X_sub_C h_rec h_scale
 
-/-- Pointwise evaluation form of `TauCeti.scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C` over
-an infinite integral domain. -/
+/-- Pointwise evaluation form of {name}`TauCeti.scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C`
+over an infinite integral domain. -/
 theorem scaleRoots_glnHeckePolynomial_eq_mul_prod_X_sub_C_of_eval [IsDomain A] [Infinite A]
     {q μ ν a : A} {n s : ℕ} {T : Fin (n + 1) → A} {T' : Fin (n + s + 1) → A}
     (hT' : T' 0 ≠ 0)

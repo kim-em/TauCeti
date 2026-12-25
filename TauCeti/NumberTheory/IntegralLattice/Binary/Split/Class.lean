@@ -8,26 +8,31 @@ module
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Split.Composition
 public import TauCeti.NumberTheory.IntegralLattice.Binary.Orientation
 public import TauCeti.NumberTheory.IntegralLattice.Binary.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split proper classes of binary lattices
 
-Let `L` be a binary lattice whose primitive discriminant is `s²` for a nonzero natural number `s`.
-Each orientation of `L` makes its primitive norm form a class `binarySplitProperClass` in the
-primitive split quotient `SplitProperClass s`, whose forgetful image is the existing oriented
-proper class. For `a` coprime to `s`, this split class is the class of the triangular form
-`sxy + ay²` exactly when some basis of the given orientation has norm form `c (sxy + ay²)`,
-where `c` is the content of `L`.
+Let $`L` be a binary lattice whose primitive discriminant is $`s^2` for a nonzero natural number
+$`s`. Each orientation of $`L` makes its primitive norm form a class
+{forward (full := TauCeti.IntegralLattice.binarySplitProperClass)}`binarySplitProperClass` in the
+primitive split quotient
+{name (full := TauCeti.BinaryQuadraticForm.SplitProperClass)}`SplitProperClass` of $`s`, whose
+forgetful image is the existing oriented proper class. For $`a` coprime to $`s`, this split class is
+the class of the triangular form $`sxy + ay^2` exactly when some basis of the given orientation has
+norm form $`c(sxy + ay^2)`, where $`c` is the content of $`L`.
 
-The case `s = 1` is primitive discriminant one: every orientation of such a lattice gives the
+The case $`s = 1` is primitive discriminant one: every orientation of such a lattice gives the
 principal proper class of the split product order. In particular the existing hyperbolic plane
-has this class; its split class is the triangular principal class with coefficients `1, 1`, the
+has this class; its split class is the triangular principal class with coefficients $`1, 1`, the
 composition identity, and its module is the unit module over the actual product order. No
 number-field order is used.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (proper-equivalence conventions).
+* D. A. Cox, _Primes of the Form x² + ny²_, §7 (proper-equivalence conventions).
 -/
 
 public section
@@ -69,9 +74,9 @@ def binarySplitProperClass (L : IntegralLattice V) (hV : Module.finrank ℚ V = 
     BinaryQuadraticForm.splitProperClassToProperClass_mk] using
     (L.binaryProperClass_eq_mk b hV o (Basis.orientation_adjustToOrientation _ _)).symm
 
-/-- **Triangular bases.** The oriented split class of a binary lattice is the class of the
-triangular form `sxy + ay²` exactly when some carrier basis of that orientation has norm form
-`c (sxy + ay²)`, where `c` is the content. -/
+/-- *Triangular bases.* The oriented split class of a binary lattice is the class of the
+triangular form $`sxy + ay^2` exactly when some carrier basis of that orientation has norm form
+$`c(sxy + ay^2)`, where $`c` is the content. -/
 theorem binarySplitProperClass_eq_splitProperClassMk_iff (L : IntegralLattice V)
     (hV : Module.finrank ℚ V = 2) (s : ℕ) [NeZero s] (hD : L.binaryDiscriminant hV = (s : ℤ) ^ 2)
     (o : Orientation ℤ L (Fin 2)) {a : ℤ} (ha : IsCoprime (s : ℤ) a) :

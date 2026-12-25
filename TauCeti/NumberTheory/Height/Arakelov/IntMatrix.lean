@@ -9,54 +9,65 @@ public import TauCeti.LinearAlgebra.Matrix.MaximalMinor
 public import TauCeti.NumberTheory.Height.Arakelov.Subspace.Covolume
 import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of the row space and the kernel of an integer matrix
 
-Let `A` be a `p × ι` integer matrix and let `g = Matrix.minorGcd A` be the greatest common divisor
-of its maximal minors, equivalently of the Plücker coordinates `TauCeti.plucker A.row` of its rows
-(`Matrix.minorGcd_eq_gcd_plucker`). The absolute Euclidean height
-of the rational row space of `A`, and that of the rational solution space of `A y = 0`, satisfy
-`g · subspaceHeight (ker A) = √det (A Aᵀ)`,
-which holds without any rank hypothesis: if the rows of `A` are linearly dependent, then all
-maximal minors vanish and both sides are zero. If the rows of `A` are linearly independent, then
-`g ≠ 0` and both heights are `√det (A Aᵀ) / g`.
+Let $`A` be a $`p \times \iota` integer matrix and let $`g = \operatorname{minorGcd}(A)` (with
+{name}`Matrix.minorGcd`) be the greatest common divisor of its maximal minors, equivalently of the
+Plücker coordinates $`\operatorname{plucker}(\operatorname{row}(A))` of its rows
+({name}`Matrix.minorGcd_eq_gcd_plucker`). The absolute Euclidean height of the rational row space of
+$`A`, and that of the rational solution space of $`A y = 0`, satisfy
+$`g \cdot \operatorname{subspaceHeight}(\ker A) = \sqrt{\det(A A^\top)}`, which holds without any
+rank hypothesis: if the rows of $`A` are linearly dependent, then all maximal minors vanish and both
+sides are zero. If the rows of $`A` are linearly independent, then $`g \ne 0` and both heights are
+$`\sqrt{\det(A A^\top)} / g`.
 
-With `Submodule.covolume_intLattice` this computes the covolume of the lattice of integral
-solutions of `A y = 0`: for `A` with linearly independent rows it is `√det (A Aᵀ) / g`. This is
-the quantity bounding the product of the sup norms of independent integral solutions in Bombieri
-and Vaaler's version of Siegel's lemma, and the identity shows that it is unchanged when `A` is
-replaced by any integer matrix with the same rational row space.
+With {name}`Submodule.covolume_intLattice` this computes the covolume of the lattice of integral
+solutions of $`A y = 0`: for $`A` with linearly independent rows it is $`\sqrt{\det(A A^\top)} / g`.
+This is the quantity bounding the product of the sup norms of independent integral solutions in
+Bombieri and Vaaler's version of Siegel's lemma, and the identity shows that it is unchanged when
+$`A` is replaced by any integer matrix with the same rational row space.
 
 ## Main results
 
-* `Matrix.minorGcd_mul_subspaceHeight_span_range_row`: the identity for the row space.
-* `Matrix.minorGcd_mul_subspaceHeight_ker_mulVecLin`: the identity for the kernel.
-* `Matrix.covolume_intLattice_ker_mulVecLin`: the covolume of the lattice of integral solutions.
-* `Matrix.sqrt_det_div_minorGcd_mul_left` and `Matrix.sqrt_det_div_minorGcd_unit_mul`: the
-  quotient `√det (A Aᵀ) / g` is unchanged by `A ↦ B * A` for `det B ≠ 0`, in particular for
-  `B ∈ GL_m(ℤ)`, unlike Siegel's bound in terms of the entries of `A`. This is proved directly,
-  without a rank hypothesis: the maximal minors are multiplied by `det B` and the Gram determinant
-  by `det B ^ 2`.
+* {forward}`Matrix.minorGcd_mul_subspaceHeight_span_range_row`: the identity for the row space.
+* {forward}`Matrix.minorGcd_mul_subspaceHeight_ker_mulVecLin`: the identity for the kernel.
+* {forward}`Matrix.covolume_intLattice_ker_mulVecLin`: the covolume of the lattice of integral
+  solutions.
+* {forward}`Matrix.sqrt_det_div_minorGcd_mul_left` and
+  {forward}`Matrix.sqrt_det_div_minorGcd_unit_mul`: the quotient $`\sqrt{\det(A A^\top)} / g` is
+  unchanged by $`A \mapsto B \cdot A` for $`\det B \ne 0`, in particular for
+  $`B \in \operatorname{GL}_m(\mathbb{Z})`, unlike Siegel's bound in terms of the entries of $`A`.
+  This is proved directly, without a rank hypothesis: the maximal minors are multiplied by $`\det B`
+  and the Gram determinant by $`\det B^2`.
 
 ## Implementation notes
 
 The height of the row space is the Euclidean height of the Plücker coordinates of the rows
-(`Submodule.subspaceHeight_span_range`). Dividing out the greatest common divisor
-(`TauCeti.gcd_mul_height2_intCast`) leaves the Euclidean norm of the maximal minors, whose square
-is `det (A Aᵀ)` by the Cauchy–Binet formula (`TauCeti.det_mul_transpose_eq_sum_plucker_mul`). The
-kernel has the same height as the row space (`Matrix.subspaceHeight_ker_mulVecLin`).
+({name}`Submodule.subspaceHeight_span_range`). Dividing out the greatest common divisor
+({name}`TauCeti.gcd_mul_height2_intCast`) leaves the Euclidean norm of the maximal minors, whose
+square is $`\det(A(A^T))` by the Cauchy–Binet formula
+({name}`TauCeti.det_mul_transpose_eq_sum_plucker_mul`). The kernel has the same height as the row
+space ({name}`Matrix.subspaceHeight_ker_mulVecLin`).
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32, Theorem 2.
-* I. Aliev and M. Henk, *Minkowski's successive minima in convex and discrete geometry*,
-  Commun. Math. **31** (2023), no. 2, 35–59, §6.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32, Theorem 2.
+* I. Aliev and M. Henk, _Minkowski's successive minima in convex and discrete geometry_,
+  Commun. Math. *31* (2023), no. 2, 35–59, §6.
 
-The proof plan follows Ralf Stephan's `Int.Matrix.minorGcd_mul_arakelovMulHeight_ker` and
-`NumberField.gcd_mul_arakelovMulHeight_intCast` in `ArithmeticHeights/BombieriVaaler.lean` of
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/ArithmeticHeights/BombieriVaaler.lean),
-commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+The proof plan follows Ralf Stephan's lemma on the minor gcd times the Arakelov height of the kernel
+and lemma on the gcd times the Arakelov height of integer points in
+[ArithmeticHeights/BombieriVaaler.lean][BombieriVaaler] of
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/ArithmeticHeights/BombieriVaaler.lean),
+commit [09835cb23557ae5ae0cf55a9c4ab9055f5d60338][SubspaceTheorems-09835cb] (Apache 2.0).
+
+[BombieriVaaler]: https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/ArithmeticHeights/BombieriVaaler.lean
+[SubspaceTheorems-09835cb]: https://github.com/rwst/Subspace-Theorems/tree/09835cb23557ae5ae0cf55a9c4ab9055f5d60338
 -/
 
 public section
@@ -69,9 +80,9 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι] {p : ℕ}
 
-/-- **The height of the row space of an integer matrix.** The greatest common divisor of the
-maximal minors of an integer matrix `A`, times the absolute Euclidean height of the rational row
-space of `A`, is `√det (A Aᵀ)`. If the rows are linearly dependent, both sides vanish. -/
+/-- *The height of the row space of an integer matrix.* The greatest common divisor of the maximal
+minors of an integer matrix {lean}`A`, times the absolute Euclidean height of the rational row space
+of {lean}`A`, is $`\sqrt{\det(A A^\top)}`. If the rows are linearly dependent, both sides vanish. -/
 theorem minorGcd_mul_subspaceHeight_span_range_row (A : Matrix (Fin p) ι ℤ) :
     (A.minorGcd : ℝ) * (span ℚ (range (A.map ((↑) : ℤ → ℚ)).row)).subspaceHeight =
       √((A * Aᵀ).det : ℝ) := by
@@ -88,9 +99,9 @@ theorem minorGcd_mul_subspaceHeight_span_range_row (A : Matrix (Fin p) ι ℤ) :
     have h0 : plucker A.row = 0 := funext fun s ↦ Finset.gcd_eq_zero_iff.mp hg s (Finset.mem_univ s)
     simp [h0, Finset.gcd_eq_zero_iff.mpr]
 
-/-- **The height of the kernel of an integer matrix.** The greatest common divisor of the maximal
-minors of an integer matrix `A`, times the absolute Euclidean height of the space of rational
-solutions of `A y = 0`, is `√det (A Aᵀ)`. If the rows are linearly dependent, both sides
+/-- *The height of the kernel of an integer matrix.* The greatest common divisor of the maximal
+minors of an integer matrix {lean}`A`, times the absolute Euclidean height of the space of rational
+solutions of $`A y = 0`, is $`\sqrt{\det(A A^\top)}`. If the rows are linearly dependent, both sides
 vanish. -/
 theorem minorGcd_mul_subspaceHeight_ker_mulVecLin (A : Matrix (Fin p) ι ℤ) :
     (A.minorGcd : ℝ) * (LinearMap.ker (A.map ((↑) : ℤ → ℚ)).mulVecLin).subspaceHeight =
@@ -98,9 +109,10 @@ theorem minorGcd_mul_subspaceHeight_ker_mulVecLin (A : Matrix (Fin p) ι ℤ) :
   rw [subspaceHeight_ker_mulVecLin, minorGcd_mul_subspaceHeight_span_range_row]
 
 omit [LinearOrder ι] in
-/-- **The covolume of the lattice of integral solutions of `A y = 0`.** For an integer matrix `A`
-with linearly independent rows, the lattice of integral solutions of `A y = 0` has covolume
-`√det (A Aᵀ)` divided by the greatest common divisor of the maximal minors of `A`. -/
+/-- *The covolume of the lattice of integral solutions of $`A y = 0`.* For an integer matrix
+{lean}`A` with linearly independent rows, the lattice of integral solutions of $`A y = 0` has
+covolume $`\sqrt{\det(A A^\top)}` divided by the greatest common divisor of the maximal minors of
+{lean}`A`. -/
 theorem covolume_intLattice_ker_mulVecLin {A : Matrix (Fin p) ι ℤ}
     (hA : LinearIndependent ℚ (A.map ((↑) : ℤ → ℚ)).row) :
     ZLattice.covolume (LinearMap.ker (A.map ((↑) : ℤ → ℚ)).mulVecLin).intLattice =
@@ -115,8 +127,9 @@ section Invariance
 
 variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
 
-/-- The quotient `√det (A * Aᵀ) / minorGcd A` is unchanged by `A ↦ B * A` for any square integer
-matrix `B` with `det B ≠ 0`: both numerator and denominator are multiplied by `|det B|`. -/
+/-- The quotient {lean}`√((A * Aᵀ).det : ℝ) / (A.minorGcd : ℝ)` is unchanged by
+$`A \mapsto B \cdot A` for any square integer matrix {lean}`B` with {lean}`det B ≠ 0`: both
+numerator and denominator are multiplied by {lean}`|det B|`. -/
 theorem sqrt_det_div_minorGcd_mul_left {B : Matrix m m ℤ} (hB : B.det ≠ 0)
     (A : Matrix m n ℤ) :
     √((B * A * (B * A)ᵀ).det : ℝ) / ((B * A).minorGcd : ℝ) =
@@ -125,7 +138,8 @@ theorem sqrt_det_div_minorGcd_mul_left {B : Matrix m m ℤ} (hB : B.det ≠ 0)
   push_cast [-Int.cast_det]
   rw [Real.sqrt_mul (by positivity), Real.sqrt_sq_eq_abs, mul_div_mul_left _ _ (by simpa)]
 
-/-- The quotient `√det (A * Aᵀ) / minorGcd A` is invariant under `A ↦ U * A` for `U ∈ GL_m(ℤ)`. -/
+/-- The quotient {lean}`√((A * Aᵀ).det : ℝ) / (A.minorGcd : ℝ)` is invariant under
+$`A \mapsto U \cdot A` for $`U \in \operatorname{GL}_m(\mathbb{Z})`. -/
 theorem sqrt_det_div_minorGcd_unit_mul (U : GL m ℤ) (A : Matrix m n ℤ) :
     √(((U : Matrix m m ℤ) * A * ((U : Matrix m m ℤ) * A)ᵀ).det : ℝ) /
         (((U : Matrix m m ℤ) * A).minorGcd : ℝ) =

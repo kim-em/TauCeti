@@ -11,19 +11,23 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.VonMangoldt
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.EulerKronecker
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.DedekindZeta
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Mellin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mellin transform of the first Dedekind zeta Riesz remainder
 
-For a number field `K`, take the first Riesz sum of the norm coefficients of `Λ_K` and
-subtract `y log y - (1 + EK(K)) y`, where `EK(K)` is the Euler–Kronecker constant. Its upper
-Mellin transform on `Re s > 1` equals the meromorphic expression `rieszRemainderMellin` for
-`dedekindZetaC K`. This connects the smoothed prime-ideal count to the meromorphic expression
-used for explicit formulas and one-sided bounds.
+For a number field $`K`, take the first Riesz sum of the norm coefficients of $`\Lambda_K` and
+subtract $`y \log y - (1 + \operatorname{EK}(K)) y`, where $`\operatorname{EK}(K)` is the
+Euler–Kronecker constant. Its upper Mellin transform on $`\operatorname{Re} s > 1` equals the
+meromorphic expression {forward_lean (ns := TauCeti.LFunctions)}`rieszRemainderMellin` for
+$`\operatorname{dedekindZetaC}(K)`. This connects the smoothed prime-ideal count to the meromorphic
+expression used for explicit formulas and one-sided bounds.
 
-Over `ℚ` this normalization is that of L. Alpöge's `Deduction.mellin_Gchi_modOne`.
-The Euler–Kronecker constant is normalized as in Y. Ihara, *On the Euler–Kronecker constants
-of global fields and primes with small norms*, §1.
+Over $`\mathbb{Q}` this normalization is that of L. Alpöge's Mellin transform lemma for the
+modulus-one case. The Euler–Kronecker constant is normalized as in Y. Ihara, *On the
+Euler–Kronecker constants of global fields and primes with small norms*, §1.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The value at `1` after the Riesz main-term subtraction. The derivative in the formula
-is the linear coefficient of the Laurent expansion of `ζ_K′/ζ_K` there. -/
+/-- The value at $`1` after the Riesz main-term subtraction. The derivative in the formula
+is the linear coefficient of the Laurent expansion of $`\zeta_K'/\zeta_K` there. -/
 theorem rieszRemainderMellin_dedekindZetaC_one :
     rieszRemainderMellin (dedekindZetaC K) 1 =
       1 + (eulerKroneckerConstant K : ℂ) - deriv (logDeriv (dedekindZetaPoleRemoved K)) 1 := by
@@ -45,9 +49,9 @@ theorem rieszRemainderMellin_dedekindZetaC_one :
     (logDeriv_dedekindZetaC_sub_order_eventuallyEq K)
   simpa [meromorphicOrderAt_dedekindZetaC_one, dslope_same, add_comm] using h.eq_of_nhds
 
-/-- The first Riesz sum of the norm coefficients of `Λ_K`, corrected by the Dedekind zeta main
-term `(1 + EK(K)) y - y log y`, has absolutely convergent upper Mellin transform
-`rieszRemainderMellin (dedekindZetaC K)` on `Re s > 1`. -/
+/-- The first Riesz sum of the norm coefficients of $`\Lambda_K`, corrected by the Dedekind zeta
+main term $`(1 + \operatorname{EK}(K)) y - y \log y`, has absolutely convergent upper Mellin
+transform {lean}`rieszRemainderMellin (dedekindZetaC K)` on $`\operatorname{Re} s > 1`. -/
 theorem integrableOn_and_integral_rieszSum_normCoeff_vonMangoldt_add_mul_cpow {s : ℂ}
     (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ (rieszSum (normCoeff K IdealArithmeticFunction.vonMangoldt) y +

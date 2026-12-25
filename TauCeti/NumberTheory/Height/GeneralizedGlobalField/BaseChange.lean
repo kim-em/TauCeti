@@ -11,23 +11,26 @@ import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.FieldTheory.Separable.GeometricallyReduced
 import TauCeti.RingTheory.Artinian.EquivPi
 
+set_option doc.verso true
+
 /-!
 # Base change of tuple heights over generalized global fields
 
-For a finite extension `L / K`, equip `L` with `Height.GeneralizedGlobalField.extendAbsValues K L`.
-Then the logarithmic height of a tuple from `K` is multiplied by `[L : K]`. This is the degree
-factor one divides out when computing a normalized projective height in a field of definition.
+For a finite extension $`L / K`, equip $`L` with
+{name}`Height.GeneralizedGlobalField.extendAbsValues` applied to $`K` and $`L`. Then the logarithmic
+height of a tuple from $`K` is multiplied by $`[L : K]`. This is the degree factor one divides out
+when computing a normalized projective height in a field of definition.
 
 Above an archimedean place the local maximum is repeated with multiplicity. Above a
 nonarchimedean place each maximum is raised to a local degree. Reducedness of the completed
 tensor product makes these degrees sum to the global degree even for inseparable extensions.
 
-We use `import all` for Mathlib's private finite support lemma
-`Height.hasFiniteMulSupport_iSup_nonarchAbsVal`.
+We use {lit}`import all` for Mathlib's private finite support lemma
+{name (scope := "Mathlib.NumberTheory.Height.Basic")}`Height.hasFiniteMulSupport_iSup_nonarchAbsVal`.
 
 ## References
 
-* B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, §9,
+* B. Conrad, _Chow's K/k-image and K/k-trace, and the Lang–Néron theorem_, §9,
   Remarks 9.1–9.2.
 -/
 

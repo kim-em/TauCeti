@@ -14,53 +14,60 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adelic heights of vectors
 
-Let `K` be a number field, `A` a matrix with entries in the adele ring `𝔸_K`, and `L / K` a
-finite extension. Twisting the Euclidean height of vectors in `L^n` by `A` place by place gives
-the **adelic height**
+Let $`K` be a number field, $`A` a matrix with entries in the adele ring $`\mathbb{A}_K`, and
+$`L / K` a finite extension. Twisting the Euclidean height of vectors in $`L^n` by $`A` place by
+place gives the *adelic height*
 
-```text
+```
 adelicHeight A x = ∏_{w ∣ ∞} |A_{v(w)} x|_w ^ (mult w / [L : ℚ])
                  · ∏_{w ∤ ∞} (max_i |(A_{v(w)} x)_i|_w) ^ (1 / [L : ℚ]),
 ```
 
-where `w` runs over the places of `L`, `v(w)` is the place of `K` below `w`, the component
-`A_{v(w)}` acts on `L_w^n` through the extension map `𝔸_K → 𝔸_L` (`NumberField.adeleExtension`),
-`|·|_w` is the Euclidean norm at an infinite place and the ideal-normalised absolute value at a
-finite one. This is the height `H_A` of Roy and Thunder's absolute Siegel lemma.
+where $`w` runs over the places of $`L`, $`v(w)` is the place of $`K` below $`w`, the component
+$`A_{v(w)}` acts on $`L_w^n` through the extension map $`\mathbb{A}_K \to \mathbb{A}_L`
+({name}`NumberField.adeleExtension`), $`|\cdot|_w` is the Euclidean norm at an infinite place and
+the ideal-normalised absolute value at a finite one. This is the height $`H_A` of Roy and Thunder's
+absolute Siegel lemma.
 
 ## Main definitions
 
-* `Matrix.adelicHeight A x`: the adelic height of `x ∈ L^ι` for an adelic matrix `A` over `K`.
+* {forward}`Matrix.adelicHeight` $`A` $`x`: the adelic height of $`x \in L^{\iota}` for an adelic
+  matrix $`A` over $`K`.
 
 ## Main results
 
-* `Matrix.adelicHeight_def`: the defining product over the places of `L`.
-* `Matrix.adelicHeight_eq_mulVec`: the same product through the local matrices `A_{v(w)}`.
-* `Matrix.adelicHeight_one`, `Matrix.adelicHeight_one_eq_absoluteHeight2`: for `A = 1` the
-  adelic height is the Euclidean height `TauCeti.height2` over `L`, that is
-  `TauCeti.absoluteHeight2`; for `x ∈ K^ι` it is `TauCeti.height2` over `K`
-  (`Matrix.adelicHeight_one_algebraMap`).
-* `Matrix.adelicHeight_mul_map_algebraMap`: change of basis, `H_{A g}(x) = H_A(g x)` for every
-  matrix `g` with entries in `K`.
-* `Matrix.adelicHeight_smul_of_mul_eq_one`, `Matrix.GeneralLinearGroup.adelicHeight_smul`: if
-  `A` has a left inverse over `𝔸_K` (for instance `A ∈ GL_n(𝔸_K)`), the adelic height is
-  invariant under scaling by `L^×`. At all but finitely many finite places both `A` and its left
-  inverse are integral, so the local factor of `x ≠ 0` is `1`; the product formula of `L` then
-  removes the scalar.
-* `Matrix.adelicHeight_reindex`: relabelling the rows and columns of `A` and the coordinates of `x`
-  does not change the adelic height.
-* `Matrix.adelicHeight_smul_one_of_unique`, `Matrix.GeneralLinearGroup.adelicHeight_of_unique`: in
-  one variable the adelic height of every nonzero vector is `|det A|_𝔸`, the idele norm of
-  `det A` raised to the power `1 / [K : ℚ]`, whatever the extension `L`.
+* {forward}`Matrix.adelicHeight_def`: the defining product over the places of $`L`.
+* {forward}`Matrix.adelicHeight_eq_mulVec`: the same product through the local matrices $`A_{v(w)}`.
+* {forward}`Matrix.adelicHeight_one`, {forward}`Matrix.adelicHeight_one_eq_absoluteHeight2`: for
+  $`A = 1` the adelic height is the Euclidean height {name}`TauCeti.height2` over $`L`, that is
+  {name}`TauCeti.absoluteHeight2`; for $`x \in K^{\iota}` it is {name}`TauCeti.height2` over $`K`
+  ({forward}`Matrix.adelicHeight_one_algebraMap`).
+* {forward}`Matrix.adelicHeight_mul_map_algebraMap`: change of basis, $`H_{A g}(x) = H_A(g x)` for
+  every matrix $`g` with entries in $`K`.
+* {forward}`Matrix.adelicHeight_smul_of_mul_eq_one`,
+  {forward}`Matrix.GeneralLinearGroup.adelicHeight_smul`: if $`A` has a left inverse over
+  $`\mathbb{A}_K` (for instance $`A \in \operatorname{GL}_n(\mathbb{A}_K)`), the adelic height is
+  invariant under scaling by $`L^{\times}`. At all but finitely many finite places both $`A` and its
+  left inverse are integral, so the local factor of $`x \ne 0` is $`1`; the product formula of $`L`
+  then removes the scalar.
+* {forward}`Matrix.adelicHeight_reindex`: relabelling the rows and columns of $`A` and the
+  coordinates of $`x` does not change the adelic height.
+* {forward}`Matrix.adelicHeight_smul_one_of_unique`,
+  {forward}`Matrix.GeneralLinearGroup.adelicHeight_of_unique`: in one variable the adelic height of
+  every nonzero vector is $`|\det A|_{\mathbb{A}}`, the idele norm of $`\det A` raised to the power
+  $`1 / [K : \mathbb{Q}]`, whatever the extension $`L`.
 
 ## References
 
-* D. Roy and J. L. Thunder, *An absolute Siegel's lemma*, J. reine angew. Math. 476 (1996), 1–26.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* D. Roy and J. L. Thunder, _An absolute Siegel's lemma_, J. reine angew. Math. 476 (1996), 1–26.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Chapter 2.
 -/
 
@@ -74,12 +81,13 @@ namespace Matrix
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 variable {ι ι' : Type*} [Fintype ι] [Fintype ι']
 
-/-- The **adelic height** of a vector `x ∈ L^ι` for an adelic matrix `A` over `K`: the product
-over the infinite places `w` of `L` of the Euclidean norm of `A_{v(w)} x`, with exponent
-`mult w / [L : ℚ]`, and over the finite places of `L` of the max norm of `A_{v(w)} x` for the
-ideal-normalised absolute value, with exponent `1 / [L : ℚ]`. The component `A_{v(w)}` acts on
-`L_w` through the extension map `𝔸_K → 𝔸_L`. For `A = 1` this is `TauCeti.height2` over `L`
-(`Matrix.adelicHeight_one`). -/
+/-- The *adelic height* of a vector $`x \in L^{\iota}` for an adelic matrix {lean}`A` over
+{lean}`K`: the product over the infinite places $`w` of {lean}`L` of the Euclidean norm of
+$`A_{v(w)} x`, with exponent $`\operatorname{mult}(w) / [L : \mathbb{Q}]`, and over the finite
+places of {lean}`L` of the max norm of $`A_{v(w)} x` for the ideal-normalised absolute value, with
+exponent $`1 / [L : \mathbb{Q}]`. The component $`A_{v(w)}` acts on $`L_w` through the extension map
+$`\mathbb{A}_K \to \mathbb{A}_L`. For $`A = 1` this is {name}`TauCeti.height2` over {lean}`L`
+({forward}`Matrix.adelicHeight_one`). -/
 noncomputable def adelicHeight (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : ι → L) : ℝ :=
   (∏ w : InfinitePlace L,
       (∑ i, ‖∑ j, (adeleExtension (𝓞 K) K (𝓞 L) L (A i j)).1 w *
@@ -88,8 +96,8 @@ noncomputable def adelicHeight (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : �
       (⨆ i, ‖∑ j, (adeleExtension (𝓞 K) K (𝓞 L) L (A i j)).2 v *
         algebraMap L (v.adicCompletion L) (x j)‖) ^ ((1 : ℝ) / finrank ℚ L)
 
-/-- The defining formula of `Matrix.adelicHeight`, as a product over the infinite places and the
-finite places of `L`. -/
+/-- The defining formula of {name}`Matrix.adelicHeight`, as a product over the infinite places and
+the finite places of {lean}`L`. -/
 theorem adelicHeight_def (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : ι → L) :
     adelicHeight A x =
       (∏ w : InfinitePlace L,
@@ -100,9 +108,10 @@ theorem adelicHeight_def (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : ι → 
             algebraMap L (v.adicCompletion L) (x j)‖) ^ ((1 : ℝ) / finrank ℚ L) :=
   (rfl)
 
-/-- The adelic height through the local matrices `A_{v(w)}`: the components of the entries of `A`
-at the places of `L` (`NumberField.adeleExtensionInfiniteComponent`,
-`NumberField.adeleExtensionFiniteComponent`) applied to the images of `x` in the completions. -/
+/-- The adelic height through the local matrices $`A_{v(w)}`: the components of the entries of
+{lean}`A` at the places of {lean}`L` ({name}`NumberField.adeleExtensionInfiniteComponent`,
+{name}`NumberField.adeleExtensionFiniteComponent`) applied to the images of {lean}`x` in the
+completions. -/
 theorem adelicHeight_eq_mulVec (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : ι → L) :
     adelicHeight A x =
       (∏ w : InfinitePlace L,
@@ -134,8 +143,8 @@ theorem adelicHeight_zero_right (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) :
   rw [adelicHeight, Finset.prod_eq_zero (Finset.mem_univ (Classical.arbitrary _)), zero_mul]
   simp [Real.zero_rpow (hw _)]
 
-/-- **Standard data.** For `A = 1` the adelic height is the Euclidean height `TauCeti.height2`
-over `L`. -/
+/-- *Standard data.* For $`A = 1` the adelic height is the Euclidean height {name}`TauCeti.height2`
+over {lean}`L`. -/
 theorem adelicHeight_one [DecidableEq ι] (x : ι → L) :
     adelicHeight (1 : Matrix ι ι (AdeleRing (𝓞 K) K)) x = height2 x := by
   rw [adelicHeight_eq_mulVec, height2_eq]
@@ -151,21 +160,22 @@ theorem adelicHeight_one [DecidableEq ι] (x : ι → L) :
     simp only [FinitePlace.equivHeightOneSpectrum_symm_apply,
       FinitePlace.norm_algebraMap_adicCompletion, FinitePlace.mk_apply]
 
-/-- **Standard data.** For `A = 1` and a vector `x ∈ K^ι` with entries in the base field, the
-adelic height of the image of `x` in `L^ι` is the Euclidean height `TauCeti.height2` over `K`. -/
+/-- *Standard data.* For $`A = 1` and a vector $`x \in K^{\iota}` with entries in the base field,
+the adelic height of the image of {lean}`x` in $`L^{\iota}` is the Euclidean height
+{name}`TauCeti.height2` over {lean}`K`. -/
 theorem adelicHeight_one_algebraMap [DecidableEq ι] (x : ι → K) :
     adelicHeight (1 : Matrix ι ι (AdeleRing (𝓞 K) K)) (algebraMap K L ∘ x) = height2 x := by
   rw [adelicHeight_one, height2_algebraMap]
 
-/-- **Standard data.** For `A = 1` the adelic height is the absolute Euclidean height
-`TauCeti.absoluteHeight2`. -/
+/-- *Standard data.* For $`A = 1` the adelic height is the absolute Euclidean height
+{name}`TauCeti.absoluteHeight2`. -/
 theorem adelicHeight_one_eq_absoluteHeight2 [DecidableEq ι] (x : ι → L) :
     adelicHeight (1 : Matrix ι ι (AdeleRing (𝓞 K) K)) x = absoluteHeight2 x := by
   rw [adelicHeight_one, absoluteHeight2_eq]
 
-/-- **Change of basis.** For a matrix `g` with entries in `K`, the adelic height of `x` for
-`A * g` is the adelic height of `g x` for `A`; for `g ∈ GL_n(K)` this is
-`H_{A g}(g⁻¹ x) = H_A(x)`. -/
+/-- *Change of basis.* For a matrix {lean}`g` with entries in {lean}`K`, the adelic height of
+{lean}`x` for $`A \cdot g` is the adelic height of $`g x` for {lean}`A`; for
+$`g \in \operatorname{GL}_n(K)` this is $`H_{A g}(g^{-1} x) = H_A(x)`. -/
 theorem adelicHeight_mul_map_algebraMap {ι'' : Type*} [Fintype ι'']
     (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (g : Matrix ι ι'' K) (x : ι'' → L) :
     adelicHeight (A * g.map (algebraMap K (AdeleRing (𝓞 K) K))) x =
@@ -176,8 +186,8 @@ theorem adelicHeight_mul_map_algebraMap {ι'' : Type*} [Fintype ι'']
 
 /-! ### Invariance under scaling -/
 
-/-- If `A` has a left inverse over `𝔸_K` and `x ≠ 0`, then at all but finitely many finite places
-of `L` the max norm of `A_{v(w)} x` is `1`. -/
+/-- If {lean}`A` has a left inverse over $`\mathbb{A}_K` and $`x \ne 0`, then at all but finitely
+many finite places of {lean}`L` the max norm of $`A_{v(w)} x` is $`1`. -/
 private theorem hasFiniteMulSupport_iSup_norm_mulVec [DecidableEq ι]
     {A : Matrix ι' ι (AdeleRing (𝓞 K) K)} {C : Matrix ι ι' (AdeleRing (𝓞 K) K)}
     (hCA : C * A = 1) {x : ι → L} (hx : x ≠ 0) :
@@ -212,8 +222,8 @@ private theorem hasFiniteMulSupport_iSup_norm_mulVec [DecidableEq ι]
   rw [Matrix.mulVec_mulVec, hCA', Matrix.one_mulVec] at hge
   exact le_antisymm (hle.trans hxv.le) (hxv.symm.le.trans hge)
 
-/-- **Scaling.** If `A` has a left inverse over `𝔸_K`, the adelic height is invariant under
-multiplication of the vector by a nonzero scalar. -/
+/-- *Scaling.* If {lean}`A` has a left inverse over $`\mathbb{A}_K`, the adelic height is invariant
+under multiplication of the vector by a nonzero scalar. -/
 theorem adelicHeight_smul_of_mul_eq_one [DecidableEq ι] {A : Matrix ι' ι (AdeleRing (𝓞 K) K)}
     {C : Matrix ι ι' (AdeleRing (𝓞 K) K)} (hCA : C * A = 1) (x : ι → L) {a : L} (ha : a ≠ 0) :
     adelicHeight A (a • x) = adelicHeight A x := by
@@ -260,8 +270,8 @@ theorem adelicHeight_smul_of_mul_eq_one [DecidableEq ι] {A : Matrix ι' ι (Ade
   rw [Finset.prod_mul_distrib, finprod_mul_distrib ha_supp hfin_supp, mul_mul_mul_comm,
     GlobalNumberFields.prod_rpow_mul_finprod_rpow_eq_one ha, one_mul]
 
-/-- **Reindexing.** Relabelling the rows and the columns of `A`, together with the coordinates of
-the vector, does not change the adelic height. -/
+/-- *Reindexing.* Relabelling the rows and the columns of {lean}`A`, together with the coordinates
+of the vector, does not change the adelic height. -/
 theorem adelicHeight_reindex {κ κ' : Type*} [Fintype κ] [Fintype κ'] (e' : ι' ≃ κ') (e : ι ≃ κ)
     (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : κ → L) :
     adelicHeight (reindex e' e A) x = adelicHeight A (x ∘ e) := by
@@ -284,9 +294,10 @@ theorem adelicHeight_reindex {κ κ' : Type*} [Fintype κ] [Fintype κ'] (e' : �
 
 /-! ### One variable -/
 
-/-- **One variable.** For an idele `a` of `K` and a one-element index type `σ`, the adelic height
-over `L` of every nonzero vector for the scalar matrix `a` is `|a|_𝔸`, the idele norm of `a` raised
-to the power `1 / [K : ℚ]`. In particular it depends neither on the vector nor on `L`. -/
+/-- *One variable.* For an idele {lean}`a` of {lean}`K` and a one-element index type {lean}`σ`, the
+adelic height over {lean}`L` of every nonzero vector for the scalar matrix {lean}`a` is
+$`|a|_{\mathbb{A}}`, the idele norm of {lean}`a` raised to the power $`1 / [K : \mathbb{Q}]`. In
+particular it depends neither on the vector nor on {lean}`L`. -/
 theorem adelicHeight_smul_one_of_unique {σ : Type*} [Unique σ] [DecidableEq σ]
     (a : IdeleGroup (𝓞 K) K) {y : σ → L} (hy : y ≠ 0) :
     adelicHeight ((a : AdeleRing (𝓞 K) K) • (1 : Matrix σ σ (AdeleRing (𝓞 K) K))) y =
@@ -334,9 +345,9 @@ theorem adelicHeight_smul_one_of_unique {σ : Type*} [Unique σ] [DecidableEq σ
 
 namespace GeneralLinearGroup
 
-/-- **One variable.** For `A ∈ GL_1(𝔸_K)` (indexed by any one-element type), the adelic height
-over `L` of every nonzero vector is `|det A|_𝔸`, the idele norm of `det A` raised to the power
-`1 / [K : ℚ]`. -/
+/-- *One variable.* For $`A \in \operatorname{GL}_1(\mathbb{A}_K)` (indexed by any one-element
+type), the adelic height over {lean}`L` of every nonzero vector is $`|\det A|_{\mathbb{A}}`, the
+idele norm of {lean}`det A` raised to the power $`1 / [K : \mathbb{Q}]`. -/
 theorem adelicHeight_of_unique {σ : Type*} [Unique σ] [DecidableEq σ]
     (A : GL σ (AdeleRing (𝓞 K) K)) {y : σ → L} (hy : y ≠ 0) :
     adelicHeight (A : Matrix σ σ (AdeleRing (𝓞 K) K)) y =
@@ -347,8 +358,8 @@ theorem adelicHeight_of_unique {σ : Type*} [Unique σ] [DecidableEq σ]
     simp [Subsingleton.elim i default, Subsingleton.elim j default, Matrix.det_unique]
   rw [hA, adelicHeight_smul_one_of_unique _ hy]
 
-/-- **Scaling.** For `A ∈ GL_n(𝔸_K)` the adelic height is invariant under multiplication of the
-vector by a nonzero scalar. -/
+/-- *Scaling.* For $`A \in \operatorname{GL}_n(\mathbb{A}_K)` the adelic height is invariant under
+multiplication of the vector by a nonzero scalar. -/
 theorem adelicHeight_smul [DecidableEq ι] (A : GL ι (AdeleRing (𝓞 K) K)) (x : ι → L) {a : L}
     (ha : a ≠ 0) : adelicHeight (A : Matrix ι ι (AdeleRing (𝓞 K) K)) (a • x) =
       adelicHeight (A : Matrix ι ι (AdeleRing (𝓞 K) K)) x :=

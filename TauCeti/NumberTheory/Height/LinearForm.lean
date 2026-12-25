@@ -12,68 +12,84 @@ public import TauCeti.NumberTheory.Height.FundamentalInequality
 
 import all Mathlib.NumberTheory.Height.Basic
 import Mathlib.Algebra.Order.AbsoluteValue.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of values of linear forms and of determinants
 
-The value `∑ i, a i * x i` of a linear form and the determinant of a matrix are not homogeneous
-of degree zero in their arguments: scaling the coefficient tuple `a` by `c` multiplies the value
-by `c` but leaves the projective height `Height.mulHeight a` unchanged. So no bound on the height
-of such a value in terms of projective heights can hold (`Height.exists_not_mulHeight₁_det_le`
-records this for determinants). The bounds that do hold use the affine height
-`Height.mulHeightAff`, whose local factor at a place `v` is `max (⨆ i, v (x i)) 1`.
+The value $`\sum_i a_i x_i` of a linear form and the determinant of a matrix are not homogeneous of
+degree zero in their arguments: scaling the coefficient tuple $`a` by $`c` multiplies the value by
+$`c` but leaves the projective height {name}`Height.mulHeight` of $`a` unchanged. So no bound on the
+height of such a value in terms of projective heights can hold
+({forward}`Height.exists_not_mulHeight₁_det_le` records this for determinants). The bounds that do
+hold use the affine height {name}`Height.mulHeightAff`, whose local factor at a place $`v` is
+$`\max(\sup_i v(x_i), 1)`.
 
-The affine bounds come from one estimate, `Height.mulHeight₁_sum_le_prod_mulHeightAff`: if every
-term of a finite sum is bounded, at every absolute value, by the product of the affine local factors
-of a fixed family of tuples, then the height of the sum is at most `#s ^ totalWeight K` times the
-product of the affine heights of the tuples. The factor `#s` is paid only at the archimedean
-places; at the nonarchimedean places the ultrametric inequality makes it disappear. It is in turn
-an instance of the local-to-global bound `Height.mulHeight₁_le_pow_mul_prod_mulHeightAff`: local
-bounds by `C` times the affine local factors at the archimedean places, and by the affine local
-factors alone at the nonarchimedean places, give the height bound with constant `C ^ totalWeight K`.
+The affine bounds come from one estimate, {forward}`Height.mulHeight₁_sum_le_prod_mulHeightAff`: if
+every term of a finite sum is bounded, at every absolute value, by the product of the affine local
+factors of a fixed family of tuples, then the height of the sum is at most
+$`\#s^{\operatorname{totalWeight}(K)}` times the product of the affine heights of the tuples. The
+factor $`\#s` is paid only at the archimedean places; at the nonarchimedean places the ultrametric
+inequality makes it disappear. It is in turn an instance of the local-to-global bound
+{forward}`Height.mulHeight₁_le_pow_mul_prod_mulHeightAff`: local bounds by $`C` times the affine
+local factors at the archimedean places, and by the affine local factors alone at the nonarchimedean
+places, give the height bound with constant $`C^{\operatorname{totalWeight}(K)}`.
 
 A scale-invariant alternative divides a product of coordinates by the linear-form value:
-`Height.mulHeight₁_mul_div_sum_mul_le` bounds the height of `a i * x j / ∑ k, a k * x k`
-by `card ι ^ totalWeight K * H(a) * H(x)`. At a number-field place, this gives local Liouville
-bounds comparing the product of the sup norms of `a` and `x` with the absolute value of the form.
-At an infinite place both local quantities are raised to its multiplicity. The same global
-constant is necessary even at a finite place, since the height still uses the infinite places.
-These bounds compare local factors of Plücker coordinates with their projective height in
-height estimates for subspaces.
+{forward}`Height.mulHeight₁_mul_div_sum_mul_le` bounds the height of $`a_i x_j / \sum_k a_k x_k` by
+$`\operatorname{card}(\iota)^{\operatorname{totalWeight}(K)} \cdot H(a) \cdot H(x)`. At a
+number-field place, this gives local Liouville bounds comparing the product of the sup norms of $`a`
+and $`x` with the absolute value of the form. At an infinite place both local quantities are raised
+to its multiplicity. The same global constant is necessary even at a finite place, since the height
+still uses the infinite places. These bounds compare local factors of Plücker coordinates with their
+projective height in height estimates for subspaces.
 
 ## Main results
 
-* `Height.mulHeight₁_sum_mul_le`, `Height.logHeight₁_sum_mul_le`: the height of the value of a
-  linear form is at most `Nat.card ι ^ totalWeight K * (mulHeightAff a * mulHeightAff x)`.
-* `Height.exists_mulHeight₁_sum_mul_eq`: over `ℚ` the constant `Nat.card ι ^ totalWeight K` is
-  attained, by `a = x = 1`, for every nonempty finite `ι`.
-* `Matrix.mulHeight₁_det_le`, `Matrix.logHeight₁_det_le`: the height of a determinant is at most
-  `(Nat.card n)! ^ totalWeight K` times the product of the affine heights of the columns, by the
-  Leibniz expansion; `Matrix.mulHeight₁_det_le_mulHeightAff_pow` and
-  `Matrix.logHeight₁_det_le_logHeightAff` bound it by the affine height of all the entries.
-* `Height.exists_not_mulHeight₁_det_le`: the determinant is not bounded by any multiple of the
-  projective height of the entries, already for `1 × 1` matrices over `ℚ`.
-* `NumberField.InfinitePlace.iSup_mul_iSup_pow_mult_le` and
-  `NumberField.FinitePlace.iSup_mul_iSup_le`: local Liouville bounds for linear-form values.
+* {forward}`Height.mulHeight₁_sum_mul_le`, {forward}`Height.logHeight₁_sum_mul_le`: the height of
+  the value of a linear form is at most
+  $`\operatorname{card}(\iota)^{\operatorname{totalWeight}(K)} \cdot
+  (\operatorname{mulHeightAff}(a) \cdot \operatorname{mulHeightAff}(x))`.
+* {forward}`Height.exists_mulHeight₁_sum_mul_eq`: over $`\mathbb{Q}` the constant
+  $`\operatorname{card}(\iota)^{\operatorname{totalWeight}(K)}` is attained, by $`a = x = 1`, for
+  every nonempty finite $`\iota`.
+* {forward}`Matrix.mulHeight₁_det_le`, {forward}`Matrix.logHeight₁_det_le`: the height of a
+  determinant is at most $`(\operatorname{card} n)!^{\operatorname{totalWeight}(K)}` times the
+  product of the affine heights of the columns, by the Leibniz expansion;
+  {forward}`Matrix.mulHeight₁_det_le_mulHeightAff_pow` and
+  {forward}`Matrix.logHeight₁_det_le_logHeightAff` bound it by the affine height of all the entries.
+* {forward}`Height.exists_not_mulHeight₁_det_le`: the determinant is not bounded by any multiple of
+  the projective height of the entries, already for $`1 \times 1` matrices over $`\mathbb{Q}`.
+* {forward}`NumberField.InfinitePlace.iSup_mul_iSup_pow_mult_le` and
+  {forward}`NumberField.FinitePlace.iSup_mul_iSup_le`: local Liouville bounds for linear-form
+  values.
 
 ## Implementation notes
 
 The global step needs the finiteness of the multiplicative support of the nonarchimedean local
-factors `max (v x) 1` of `Height.mulHeight₁`, which Mathlib proves by the `private`
-`fun_prop` lemma `Height.hasFiniteMulSupport_max_nonarchAbsVal` in
-`Mathlib/NumberTheory/Height/Basic.lean`; it is reached by `import all`, as Mathlib's own
-`Mathlib/NumberTheory/Height/MvPolynomial.lean` does. The affine counterpart is the public
-`Height.hasFiniteMulSupport_max_iSup_nonarchAbsVal`.
+factors $`\max(v(x), 1)` of {name}`Height.mulHeight₁`, which Mathlib proves by the private
+{tactic}`fun_prop` lemma
+{name (scope := "Mathlib.NumberTheory.Height.Basic")}`Height.hasFiniteMulSupport_max_nonarchAbsVal`
+in {module}`Mathlib.NumberTheory.Height.Basic`; it is reached by {lit}`import all`, as Mathlib's own
+{module}`Mathlib.NumberTheory.Height.MvPolynomial` does. The affine counterpart is the public
+{name}`Height.hasFiniteMulSupport_max_iSup_nonarchAbsVal`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press,
   2006, §1.5 (Proposition 1.5.15), §1.6, and §7.5 (the local value estimates used in
   Lemma 7.5.21).
-* The affine-height statements follow `ArithmeticHeights/LinearForm.lean` and
-  `ArithmeticHeights/Matrix.lean`
-  of `rwst/Subspace-Theorems` (commit `ad93117`, Apache 2.0); the proofs here are local, term by
-  term, and do not go through a tuple sum bound.
+* The affine-height statements follow
+  [ArithmeticHeights/LinearForm.lean](https://github.com/rwst/Subspace-Theorems/blob/ad93117/ArithmeticHeights/LinearForm.lean)
+  and
+  [ArithmeticHeights/Matrix.lean](https://github.com/rwst/Subspace-Theorems/blob/ad93117/ArithmeticHeights/Matrix.lean)
+  of [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems)
+  ([commit ad93117][commit-ad93117], Apache 2.0); the proofs here are local, term by term, and do
+  not go through a tuple sum bound.
+
+[commit-ad93117]: https://github.com/rwst/Subspace-Theorems/commit/ad93117
 -/
 
 public section
@@ -86,10 +102,11 @@ open AdmissibleAbsValues
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*}
 
-/-- **Local-to-global bound.** Let `y : κ → ι → K` be a finite family of tuples and `C ≥ 1`. If
-`v z ≤ C * ∏ k, max (⨆ i, v (y k i)) 1` at every archimedean absolute value `v` and
-`v z ≤ ∏ k, max (⨆ i, v (y k i)) 1` at every nonarchimedean one, then the height of `z` is at
-most `C ^ totalWeight K` times the product of the affine heights of the tuples `y k`. -/
+/-- *Local-to-global bound.* Let $`y : \kappa \to \iota \to K` be a finite family of tuples and
+$`C \ge 1`. If $`v(z) \le C \cdot \prod_k \max(\sup_i v(y_k(i)), 1)` at every archimedean absolute
+value $`v` and $`v(z) \le \prod_k \max(\sup_i v(y_k(i)), 1)` at every nonarchimedean one, then the
+height of {lean}`z` is at most {lean}`C ^ totalWeight K` times the product of the affine heights of
+the tuples $`y_k`. -/
 theorem mulHeight₁_le_pow_mul_prod_mulHeightAff {κ : Type*} [Fintype κ] [Finite ι] {C : ℝ}
     (hC : 1 ≤ C) (z : K) (y : κ → ι → K)
     (harch : ∀ v ∈ archAbsVal, v z ≤ C * ∏ k, max (⨆ i, v (y k i)) 1)
@@ -114,10 +131,11 @@ theorem mulHeight₁_le_pow_mul_prod_mulHeightAff {κ : Type*} [Fintype κ] [Fin
         univ)
       fun v ↦ max_le (hnonarch v v.prop) (hM1 v)
 
-/-- **Local-to-global bound for sums.** Let `y : κ → ι → K` be a finite family of tuples, and let
-every term `t a`, `a ∈ s`, of a nonempty finite sum satisfy `v (t a) ≤ ∏ k, max (⨆ i, v (y k i)) 1`
-at every absolute value `v`. Then the height of the sum is at most `#s ^ totalWeight K` times the
-product of the affine heights of the tuples `y k`. -/
+/-- *Local-to-global bound for sums.* Let $`y : \kappa \to \iota \to K` be a finite family of
+tuples, and let every term $`t(a)`, $`a \in s`, of a nonempty finite sum satisfy
+$`v(t(a)) \le \prod_k \max(\sup_i v(y_k(i)), 1)` at every absolute value $`v`. Then the height of
+the sum is at most {lean}`#s ^ totalWeight K` times the product of the affine heights of the tuples
+$`y_k`. -/
 theorem mulHeight₁_sum_le_prod_mulHeightAff {α κ : Type*} [Fintype κ] [Finite ι]
     {s : Finset α} (hs : s.Nonempty) (t : α → K) (y : κ → ι → K)
     (ht : ∀ v : AbsoluteValue K ℝ, ∀ a ∈ s, v (t a) ≤ ∏ k, max (⨆ i, v (y k i)) 1) :
@@ -133,13 +151,13 @@ theorem mulHeight₁_sum_le_prod_mulHeightAff {α κ : Type*} [Fintype κ] [Fini
 
 /-! ### The value of a linear form -/
 
-/-- **The height of the value of a linear form.** The height of `∑ i, a i * x i` is at most
-`Nat.card ι ^ totalWeight K` times the product of the affine heights of the coefficient tuple `a`
-and of the point `x`.
+/-- *The height of the value of a linear form.* The height of {lean}`∑ i, a i * x i` is at most
+{lean}`Nat.card ι ^ totalWeight K` times the product of the affine heights of the coefficient tuple
+{lean}`a` and of the point {lean}`x`.
 
-The heights on the right have to be affine: scaling `a` by `c` multiplies the value by `c` and
-leaves the projective height `mulHeight a` unchanged. The constant is attained over `ℚ`
-(`Height.exists_mulHeight₁_sum_mul_eq`). -/
+The heights on the right have to be affine: scaling {lean}`a` by $`c` multiplies the value by $`c`
+and leaves the projective height {lean}`mulHeight a` unchanged. The constant is attained over
+$`\mathbb{Q}` ({forward}`Height.exists_mulHeight₁_sum_mul_eq`). -/
 theorem mulHeight₁_sum_mul_le [Fintype ι] [Nonempty ι] (a x : ι → K) :
     mulHeight₁ (∑ i, a i * x i) ≤
       Nat.card ι ^ totalWeight K * (mulHeightAff a * mulHeightAff x) := by
@@ -151,8 +169,8 @@ theorem mulHeight₁_sum_mul_le [Fintype ι] [Nonempty ι] (a x : ι → K) :
       · exact le_max_of_le_left (Finite.le_ciSup_of_le i le_rfl)
   simpa [Fin.prod_univ_two, Nat.card_eq_fintype_card] using key
 
-/-- The logarithmic form of `Height.mulHeight₁_sum_mul_le`. It needs no nonemptiness hypothesis,
-thanks to the junk value `log 0 = 0`. -/
+/-- The logarithmic form of {name}`Height.mulHeight₁_sum_mul_le`. It needs no nonemptiness
+hypothesis, thanks to the junk value {lean}`log 0 = 0`. -/
 theorem logHeight₁_sum_mul_le [Fintype ι] (a x : ι → K) :
     logHeight₁ (∑ i, a i * x i) ≤
       totalWeight K * log (Nat.card ι) + (logHeightAff a + logHeightAff x) := by
@@ -168,9 +186,10 @@ theorem logHeight₁_sum_mul_le [Fintype ι] (a x : ι → K) :
     ← log_mul (by positivity) (mul_ne_zero (mulHeightAff_ne_zero a) (mulHeightAff_ne_zero x))]
   exact log_le_log (mulHeight₁_pos _) (mulHeight₁_sum_mul_le a x)
 
-/-- **The constant of `Height.mulHeight₁_sum_mul_le` is sharp.** Over `ℚ`, for every nonempty
-finite `ι`, the tuples `a = x = 1` have affine height `1` while the value `∑ i, a i * x i` is
-`Nat.card ι`, of height `Nat.card ι = Nat.card ι ^ totalWeight ℚ`. -/
+/-- *The constant of {name}`Height.mulHeight₁_sum_mul_le` is sharp.* Over $`\mathbb{Q}`, for every
+nonempty finite {lean}`ι`, the tuples $`a = x = 1` have affine height $`1` while the value
+$`\sum_i a_i x_i` is {lean}`Nat.card ι`, of height {lean}`Nat.card ι = Nat.card ι ^ totalWeight ℚ`.
+-/
 theorem exists_mulHeight₁_sum_mul_eq [Fintype ι] [Nonempty ι] :
     ∃ a x : ι → ℚ, mulHeight₁ (∑ i, a i * x i) =
       Nat.card ι ^ totalWeight ℚ * (mulHeightAff a * mulHeightAff x) := by
@@ -178,8 +197,8 @@ theorem exists_mulHeight₁_sum_mul_eq [Fintype ι] [Nonempty ι] :
   have : NeZero (Fintype.card ι) := ⟨Fintype.card_ne_zero⟩
   simp [NumberField.totalWeight_eq_finrank, Nat.card_eq_fintype_card, Rat.mulHeight₁_natCast]
 
-/-- The height of a product of two coordinates divided by the value of the corresponding
-linear form is at most `card ι ^ totalWeight K` times the product of the projective heights.
+/-- The height of a product of two coordinates divided by the value of the corresponding linear form
+is at most {lean}`(Fintype.card ι : ℝ) ^ totalWeight K` times the product of the projective heights.
 The denominator may vanish, with division interpreted as totalized division. -/
 theorem mulHeight₁_mul_div_sum_mul_le [Fintype ι] (a x : ι → K) (i j : ι) :
     mulHeight₁ (a i * x j / ∑ k, a k * x k) ≤
@@ -234,10 +253,10 @@ open Height
 
 variable {K ι : Type*} [Field K] [NumberField K] [Fintype ι]
 
-/-- **Local Liouville inequality for a linear form at an infinite place.** The product of
-the two local sup norms, raised to `v.mult`, is bounded by the local value of the form
-raised to `v.mult`, times `card ι ^ [K : ℚ]` and the product of the projective heights.
-The constant and the projective heights are not raised to `v.mult`. -/
+/-- *Local Liouville inequality for a linear form at an infinite place.* The product of the two
+local sup norms, raised to {lean}`v.mult`, is bounded by the local value of the form raised to
+{lean}`v.mult`, times $`\operatorname{card}(\iota)^{[K : \mathbb{Q}]}` and the product of the
+projective heights. The constant and the projective heights are not raised to {lean}`v.mult`. -/
 theorem InfinitePlace.iSup_mul_iSup_pow_mult_le (v : InfinitePlace K) (a x : ι → K)
     (hz : ∑ i, a i * x i ≠ 0) :
     ((⨆ i, v (a i)) * ⨆ i, v (x i)) ^ v.mult ≤
@@ -259,8 +278,9 @@ theorem InfinitePlace.iSup_mul_iSup_pow_mult_le (v : InfinitePlace K) (a x : ι 
   rw [div_pow] at hlocal
   exact (div_le_iff₀ (pow_pos (InfinitePlace.pos_iff.mpr hz) _)).mp hlocal
 
-/-- **Local Liouville inequality for a linear form at a finite place.** The constant
-`card ι ^ [K : ℚ]` remains present, since the global height still uses the infinite places. -/
+/-- *Local Liouville inequality for a linear form at a finite place.* The constant
+$`\operatorname{card}(\iota)^{[K : \mathbb{Q}]}` remains present, since the global height still uses
+the infinite places. -/
 theorem FinitePlace.iSup_mul_iSup_le (v : FinitePlace K) (a x : ι → K)
     (hz : ∑ i, a i * x i ≠ 0) :
     (⨆ i, v (a i)) * ⨆ i, v (x i) ≤
@@ -287,14 +307,15 @@ open Height
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The height of a determinant.** The height of `A.det` is at most
-`(Nat.card n)! ^ totalWeight K` times the product of the affine heights of the columns of `A`.
-This is the Leibniz expansion: the determinant is a sum of `(Nat.card n)!` signed products, each
-taking one entry from every column.
+/-- *The height of a determinant.* The height of {lean}`A.det` is at most
+{lean}`(Nat.card n).factorial ^ totalWeight K` times the product of the affine heights of the
+columns of {lean}`A`.
+This is the Leibniz expansion: the determinant is a sum of {lean}`(Nat.card n).factorial` signed
+products, each taking one entry from every column.
 
-The heights of the columns have to be affine: `A ↦ c • A` fixes the projective height of the
-entries and multiplies the determinant by `c ^ Nat.card n` (see
-`Height.exists_not_mulHeight₁_det_le`). -/
+The heights of the columns have to be affine: $`A \mapsto c \cdot A` fixes the projective height of
+the entries and multiplies the determinant by $`c^{\operatorname{card}(n)}` (see
+{forward}`Height.exists_not_mulHeight₁_det_le`). -/
 theorem mulHeight₁_det_le (A : Matrix n n K) :
     mulHeight₁ A.det ≤
       (Nat.card n).factorial ^ totalWeight K * ∏ j, mulHeightAff fun i ↦ A i j := by
@@ -307,7 +328,7 @@ theorem mulHeight₁_det_le (A : Matrix n n K) :
       exact le_max_of_le_left (Finite.le_ciSup_of_le (σ j) le_rfl)
   simpa [Fintype.card_perm, Nat.card_eq_fintype_card] using key
 
-/-- The logarithmic form of `Matrix.mulHeight₁_det_le`. -/
+/-- The logarithmic form of {name}`Matrix.mulHeight₁_det_le`. -/
 theorem logHeight₁_det_le (A : Matrix n n K) :
     logHeight₁ A.det ≤
       totalWeight K * log (Nat.card n).factorial + ∑ j, logHeightAff fun i ↦ A i j := by
@@ -317,7 +338,8 @@ theorem logHeight₁_det_le (A : Matrix n n K) :
   exact log_le_log (mulHeight₁_pos _) (mulHeight₁_det_le A)
 
 /-- The height of a determinant against the affine height of the tuple of all entries:
-`mulHeight₁ A.det ≤ (Nat.card n)! ^ totalWeight K * mulHeightAff (entries A) ^ Nat.card n`. -/
+{lean}`mulHeight₁ A.det` is at most {lean}`(Nat.card n).factorial ^ totalWeight K` times
+{lean}`mulHeightAff (fun p : n × n ↦ A p.1 p.2) ^ Nat.card n`. -/
 theorem mulHeight₁_det_le_mulHeightAff_pow (A : Matrix n n K) :
     mulHeight₁ A.det ≤ (Nat.card n).factorial ^ totalWeight K *
       mulHeightAff (fun p : n × n ↦ A p.1 p.2) ^ Nat.card n := by
@@ -326,7 +348,7 @@ theorem mulHeight₁_det_le_mulHeightAff_pow (A : Matrix n n K) :
   exact prod_le_prod₀ (fun _ _ ↦ (mulHeightAff_pos _).le) fun j _ ↦
     mulHeightAff_comp_le (fun i ↦ (i, j)) (fun p : n × n ↦ A p.1 p.2)
 
-/-- The logarithmic form of `Matrix.mulHeight₁_det_le_mulHeightAff_pow`. -/
+/-- The logarithmic form of {name}`Matrix.mulHeight₁_det_le_mulHeightAff_pow`. -/
 theorem logHeight₁_det_le_logHeightAff (A : Matrix n n K) :
     logHeight₁ A.det ≤ totalWeight K * log (Nat.card n).factorial +
       Nat.card n * logHeightAff fun p : n × n ↦ A p.1 p.2 := by
@@ -338,10 +360,11 @@ end Matrix
 
 namespace Height
 
-/-- **The determinant is not bounded by the projective height of the entries.** For every
-constant `C` some `1 × 1` matrix over `ℚ` violates `mulHeight₁ A.det ≤ C * mulHeight (entries A)`:
-a single entry has projective height `1`, while the determinant is that entry. This is why
-`Matrix.mulHeight₁_det_le` uses affine heights. -/
+/-- *The determinant is not bounded by the projective height of the entries.* For every constant
+{lean}`C` some $`1 \times 1` matrix over $`\mathbb{Q}` violates
+$`\operatorname{mulHeight}_1(\det A) \le C \cdot \operatorname{mulHeight}(\operatorname{entries}(A))`:
+a single entry has projective height $`1`, while the determinant is that entry. This is why
+{name}`Matrix.mulHeight₁_det_le` uses affine heights. -/
 theorem exists_not_mulHeight₁_det_le (C : ℝ) :
     ∃ A : Matrix (Fin 1) (Fin 1) ℚ,
       ¬ mulHeight₁ A.det ≤ C * mulHeight fun p : Fin 1 × Fin 1 ↦ A p.1 p.2 := by

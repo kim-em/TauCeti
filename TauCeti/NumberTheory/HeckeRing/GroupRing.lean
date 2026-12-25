@@ -13,94 +13,116 @@ import TauCeti.Algebra.MonoidAlgebra.LeftCoset
 import TauCeti.NumberTheory.HeckeRing.Associativity
 import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representatives of the Hecke ring in the group ring
 
-Let `(K, Δ)` be a Hecke pair in a group `G` (`IsHeckeTriple Δ K K`) and `A` a commutative
-semiring. An element `a = ∑_b c_b b` of the group ring `A[G]` acts on every representation of `G`;
-its **coset function** is `a ⋆ 1_K = ∑_b c_b 1_{bK}`, the function
-`Finsupp.mapDomain QuotientGroup.mk a.coeff` on `G ⧸ K`. On a `K`-fixed vector `v`,
-`ρ(a) v = ∑_{gK} (a ⋆ 1_K)(gK) ρ(g) v` depends only on the coset function
-(`Representation.asAlgebraHom_apply_eq_heckeOperator`), and `a` maps `K`-fixed vectors to
-`K`-fixed vectors in every representation if and only if its coset function is left `K`-invariant
-(`Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain`).
+Let $`(K, \Delta)` be a Hecke pair in a group $`G` ($`\operatorname{IsHeckeTriple}(\Delta, K, K)`)
+and $`A` a commutative semiring. An element $`a = \sum_b c_b b` of the group ring $`A[G]` acts on
+every representation of $`G`; its *coset function* is $`a \star 1_K = \sum_b c_b 1_{bK}`, the
+function
+{lean}`fun {G : Type} [Group G] {K : Subgroup G} {A : Type} [CommSemiring A] (a : MonoidAlgebra A G) => Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K) a.coeff`
+on $`G / K`. On a $`K`-fixed vector $`v`, $`\rho(a) v = \sum_{gK} (a \star 1_K)(gK) \rho(g) v`
+depends only on the coset function ({name}`Representation.asAlgebraHom_apply_eq_heckeOperator`), and
+$`a` maps $`K`-fixed vectors to $`K`-fixed vectors in every representation if and only if its coset
+function is left $`K`-invariant
+({name}`Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain`).
 
-* The elements with this property and supported on `Δ` form a subalgebra `𝔄(Δ, K)` of `A[G]`
-  (`Submonoid.heckeRepresentatives`). Reading the coset function of such an `a` on the double
-  cosets `K g K ⊆ Δ` gives an element of the Hecke ring `𝕋 Δ K A`
-  (`Submonoid.cosetFunctionHom_apply_mk`), and this is a surjective `A`-algebra homomorphism
-  `𝔄(Δ, K) →ₐ[A] 𝕋 Δ K A` (`Submonoid.cosetFunctionHom`, `Submonoid.cosetFunctionHom_surjective`).
-* Two elements of `𝔄(Δ, K)` have the same image exactly when they have the same coset function
-  (`Submonoid.cosetFunctionHom_eq_cosetFunctionHom_iff`), so the kernel consists of the elements
-  of coset function `0` (`Submonoid.cosetFunctionHom_eq_zero_iff`), that is, `𝔄(Δ, K) ∩ 𝔍_K` for
-  the left ideal `𝔍_K = Subgroup.cosetFunctionKer K A` (`Submonoid.ker_cosetFunctionHom`). Over a
-  commutative ring, the Hecke ring is the quotient of `𝔄(Δ, K)` by this kernel
-  (`Submonoid.quotientKerCosetFunctionHomEquiv`).
-* For `a ∈ A[G]` and `a′ ∈ 𝔄(Δ, K)` with image `f`, the coset function of `a a′` is the right
-  action `(a ⋆ 1_K) ∗ f` of `f` on the coset function of `a`
-  (`MonoidAlgebra.mapDomain_coeff_mul_apply_cosetFunctionHom`).
-* On `K`-fixed vectors, `a ∈ 𝔄(Δ, K)` acts as the Hecke operator of the function `∑_D f(D) 1_D` of
-  its image `f` (`Representation.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionHom`); over a
-  commutative ring, this is the action of `f` on the `K`-invariants
-  (`Representation.coe_invariantsAction_cosetFunctionHom_apply`).
+* The elements with this property and supported on $`\Delta` form a subalgebra
+  $`\mathfrak{A}(\Delta, K)` of $`A[G]` ({forward}`Submonoid.heckeRepresentatives`). Reading the
+  coset function of such an $`a` on the double cosets $`K g K \subseteq \Delta` gives an element of
+  the Hecke ring $`\mathbb{T} \Delta K A` ({forward}`Submonoid.cosetFunctionHom_apply_mk`), and this
+  is a surjective $`A`-algebra homomorphism from $`\mathfrak{A}(\Delta, K)` to
+  $`\mathbb{T} \Delta K A` ({forward}`Submonoid.cosetFunctionHom`,
+  {forward}`Submonoid.cosetFunctionHom_surjective`).
+* Two elements of $`\mathfrak{A}(\Delta, K)` have the same image exactly when they have the same
+  coset function ({forward}`Submonoid.cosetFunctionHom_eq_cosetFunctionHom_iff`), so the kernel
+  consists of the elements of coset function $`0`
+  ({forward}`Submonoid.cosetFunctionHom_eq_zero_iff`), that is,
+  $`\mathfrak{A}(\Delta, K) \cap \mathfrak{J}_K` for the left ideal $`\mathfrak{J}_K`, namely
+  {name}`Subgroup.cosetFunctionKer` of $`K` and $`A` ({forward}`Submonoid.ker_cosetFunctionHom`).
+  Over a commutative ring, the Hecke ring is the quotient of $`\mathfrak{A}(\Delta, K)` by this
+  kernel ({forward}`Submonoid.quotientKerCosetFunctionHomEquiv`).
+* For $`a \in A[G]` and $`a' \in \mathfrak{A}(\Delta, K)` with image $`f`, the coset function of
+  $`a a'` is the right action $`(a \star 1_K) \ast f` of $`f` on the coset function of $`a`
+  ({forward}`MonoidAlgebra.mapDomain_coeff_mul_apply_cosetFunctionHom`).
+* On $`K`-fixed vectors, $`a \in \mathfrak{A}(\Delta, K)` acts as the Hecke operator of the function
+  $`\sum_D f(D) 1_D` of its image $`f`
+  ({forward}`Representation.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionHom`); over a
+  commutative ring, this is the action of $`f` on the $`K`-invariants
+  ({forward}`Representation.coe_invariantsAction_cosetFunctionHom_apply`).
 
-So an element of `𝔄(Δ, K)` is an element of the Hecke ring written as a combination of elements of
-`Δ`. The comparison is multiplicative because the coset function of a product of the
-representatives `HeckeCosetModule.toMonoidAlgebra` counts the left cosets in a product of double
-cosets, which is Shimura's multiplicity (`HeckeCoset.sum_indicator_mul`).
+So an element of $`\mathfrak{A}(\Delta, K)` is an element of the Hecke ring written as a combination
+of elements of $`\Delta`. The comparison is multiplicative because the coset function of a product
+of the representatives {forward}`HeckeCosetModule.toMonoidAlgebra` counts the left cosets in a
+product of double cosets, which is Shimura's multiplicity ({name}`HeckeCoset.sum_indicator_mul`).
 
 ## Main definitions
 
-* `Submonoid.heckeRepresentatives Δ K A`: the subalgebra `𝔄(Δ, K)` of `A[G]`.
-* `HeckeCosetModule.toMonoidAlgebra A`: the `A`-linear map sending `f ∈ HeckeCosetModule Δ H₁ H₂ A`
-  to the element `∑_D f(D) ∑ᵢ bᵢ` of the group ring `A[G]`, over decompositions `D = ⊔ᵢ bᵢ H₂`.
-* `Submonoid.cosetFunctionHom Δ K A`: the `A`-algebra homomorphism `𝔄(Δ, K) →ₐ[A] 𝕋 Δ K A`
-  reading `a ⋆ 1_K` on the double cosets.
-* `Submonoid.quotientKerCosetFunctionHomEquiv Δ K A`: over a commutative ring, the `A`-algebra
-  equivalence between the quotient of `𝔄(Δ, K)` by the kernel of `Submonoid.cosetFunctionHom` and
-  the Hecke ring.
+* {forward}`Submonoid.heckeRepresentatives` Δ K A: the subalgebra $`\mathfrak{A}(\Delta, K)` of
+  $`A[G]`.
+* {forward}`HeckeCosetModule.toMonoidAlgebra` $`A`: the $`A`-linear map sending $`f` in
+  {name}`HeckeCosetModule` Δ H₁ H₂ A to the element $`\sum_D f(D) \sum_i b_i` of the group ring
+  $`A[G]`, over decompositions $`D = \bigsqcup_i b_i H_2`.
+* {forward}`Submonoid.cosetFunctionHom` Δ K A: the $`A`-algebra homomorphism from
+  $`\mathfrak{A}(\Delta, K)` to $`\mathbb{T} \Delta K A` reading $`a \star 1_K` on the double
+  cosets.
+* {forward}`Submonoid.quotientKerCosetFunctionHomEquiv` Δ K A: over a commutative ring, the
+  $`A`-algebra equivalence between the quotient of $`\mathfrak{A}(\Delta, K)` by the kernel of
+  {forward}`Submonoid.cosetFunctionHom` and the Hecke ring.
 
 ## Main results
 
-* `HeckeCosetModule.mapDomain_coeff_toMonoidAlgebra_apply`: the coset function of
-  `HeckeCosetModule.toMonoidAlgebra A f` at `x H₂` is `∑_D f(D) 1_D(x)`, and
-  `HeckeCosetModule.asAlgebraHom_toMonoidAlgebra_apply_eq_heckeOperator`: on `H₂`-fixed vectors it
-  acts as the Hecke operator of this function.
-* `HeckeCosetModule.toMonoidAlgebra_mem_heckeRepresentatives`,
-  `Submonoid.cosetFunctionHom_toMonoidAlgebra`: for `f ∈ 𝕋 Δ K A`, the group-ring element
-  `HeckeCosetModule.toMonoidAlgebra A f` lies in `𝔄(Δ, K)`, and
-  `f ↦ ⟨toMonoidAlgebra A f, toMonoidAlgebra_mem_heckeRepresentatives f⟩` is a section of
-  `Submonoid.cosetFunctionHom`.
-* `Submonoid.cosetFunctionHom_apply_mk`: the image of `a` takes the value `(a ⋆ 1_K)(g K)` at
-  `K g K`.
-* `Submonoid.sum_mul_indicator_cosetFunctionHom_apply`: the function `∑_D f(D) 1_D` on `G` of the
-  image `f` of `a` is the coset function `x ↦ (a ⋆ 1_K)(x K)`.
-* `Submonoid.cosetFunctionHom_surjective`, `Submonoid.cosetFunctionHom_eq_cosetFunctionHom_iff`,
-  `Submonoid.cosetFunctionHom_eq_zero_iff`: the homomorphism is onto, and its fibres are the
-  elements with a given coset function.
-* `Submonoid.ker_cosetFunctionHom`: the kernel is `𝔄(Δ, K) ∩ 𝔍_K`.
-* `MonoidAlgebra.mapDomain_coeff_mul_apply_cosetFunctionHom`: the product formula
-  `(a a′) ⋆ 1_K = (a ⋆ 1_K) ∗ f` for `a′ ∈ 𝔄(Δ, K)` with image `f`.
-* `Representation.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionHom`,
-  `Representation.coe_invariantsAction_cosetFunctionHom_apply`: on `K`-fixed vectors, `a` acts as
-  its image in `𝕋 Δ K A`.
+* {forward}`HeckeCosetModule.mapDomain_coeff_toMonoidAlgebra_apply`: the coset function of
+  {forward}`HeckeCosetModule.toMonoidAlgebra` $`A` $`f` at $`x H_2` is $`\sum_D f(D) 1_D(x)`, and
+  {forward}`HeckeCosetModule.asAlgebraHom_toMonoidAlgebra_apply_eq_heckeOperator`: on $`H_2`-fixed
+  vectors it acts as the Hecke operator of this function.
+* {forward}`HeckeCosetModule.toMonoidAlgebra_mem_heckeRepresentatives`,
+  {forward}`Submonoid.cosetFunctionHom_toMonoidAlgebra`: for $`f \in \mathbb{T} \Delta K A`, the
+  group-ring element {forward}`HeckeCosetModule.toMonoidAlgebra` $`A` $`f` lies in
+  $`\mathfrak{A}(\Delta, K)`, and
+  $`f \mapsto \langle \operatorname{toMonoidAlgebra}(A, f), \operatorname{toMonoidAlgebra\_mem\_heckeRepresentatives}(f) \rangle`
+  is a section of {forward}`Submonoid.cosetFunctionHom`.
+* {forward}`Submonoid.cosetFunctionHom_apply_mk`: the image of $`a` takes the value
+  $`(a \star 1_K)(g K)` at $`K g K`.
+* {forward}`Submonoid.sum_mul_indicator_cosetFunctionHom_apply`: the function $`\sum_D f(D) 1_D` on
+  $`G` of the image $`f` of $`a` is the coset function $`x \mapsto (a \star 1_K)(x K)`.
+* {forward}`Submonoid.cosetFunctionHom_surjective`,
+  {forward}`Submonoid.cosetFunctionHom_eq_cosetFunctionHom_iff`,
+  {forward}`Submonoid.cosetFunctionHom_eq_zero_iff`: the homomorphism is onto, and its fibres are
+  the elements with a given coset function.
+* {forward}`Submonoid.ker_cosetFunctionHom`: the kernel is
+  $`\mathfrak{A}(\Delta, K) \cap \mathfrak{J}_K`.
+* {forward}`MonoidAlgebra.mapDomain_coeff_mul_apply_cosetFunctionHom`: the product formula
+  $`(a a') \star 1_K = (a \star 1_K) \ast f` for $`a' \in \mathfrak{A}(\Delta, K)` with image $`f`.
+* {forward}`Representation.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionHom`,
+  {forward}`Representation.coe_invariantsAction_cosetFunctionHom_apply`: on $`K`-fixed vectors, $`a`
+  acts as its image in $`\mathbb{T} \Delta K A`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.1.
 
 ## Attribution
 
-The subalgebra `𝔄(Δ, K)` is the generalisation to any Hecke pair of `New.Variety.heckeAlgebra`
-(`src/Lib/Shimura/HeckeTower/HeckeData.lean`), the elements of the group ring supported on `GU⁺`
-that preserve the `K(𝔑)`-fixed vectors; the coset function `a ⋆ 1_K` is the coset projection
-`New.Variety.cosetFn` of the same file, and the action through cosets is `New.heckeFun`
-(`src/Lib/Adelic/Hecke/Basic.lean`), in the Riemann Hypothesis project of the Lean community
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
-`bc0e48a9c6`), which descends from grh-lean (https://github.com/lsernau/grh-lean). That project
-does not compare these elements with the double-coset ring; the comparison is new here.
+The subalgebra $`\mathfrak{A}(\Delta, K)` is the generalisation to any Hecke pair of the source's
+definition New.Variety.heckeAlgebra ([src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData]), the
+elements of the group ring supported on $`GU^+` that preserve the $`K(\mathfrak{N})`-fixed vectors;
+the coset function $`a \star 1_K` is the coset projection the source's definition
+New.Variety.cosetFn of the same file, and the action through cosets is the source's definition
+New.heckeFun ([src/Lib/Adelic/Hecke/Basic.lean][Basic]), in the Riemann Hypothesis project of the
+Lean community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean). That project does not compare these elements with the
+double-coset ring; the comparison is new here.
+
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
+[Basic]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/Basic.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -112,7 +134,7 @@ open scoped HeckeCosetModule
 
 variable {G : Type*} [Group G]
 
-/-! ### The subalgebra `𝔄(Δ, K)` -/
+/-! ### The subalgebra $`\mathfrak{A}(\Delta, K)` -/
 
 namespace Submonoid
 
@@ -120,16 +142,16 @@ section CommSemiring
 
 variable (Δ : Submonoid G) (K : Subgroup G) (A : Type*) [CommSemiring A]
 
-/-- **The representatives `𝔄(Δ, K)` of the Hecke ring in the group ring**: the elements of `A[G]`
-supported on `Δ` that map the `K`-fixed vectors to `K`-fixed vectors in every representation of
-`G` over `A`. -/
+/-- *The representatives $`\mathfrak{A}(\Delta, K)` of the Hecke ring in the group ring*: the
+elements of $`A[G]` supported on {lean}`Δ` that map the {lean}`K`-fixed vectors to {lean}`K`-fixed
+vectors in every representation of {lean}`G` over {lean}`A`. -/
 def heckeRepresentatives : Subalgebra A (MonoidAlgebra A G) :=
   K.toSubmonoid.universalLevelAlgebra A ⊓ Algebra.adjoin A (MonoidAlgebra.of A G '' (Δ : Set G))
 
 variable {Δ K A}
 
-/-- Membership in `𝔄(Δ, K)`: preserving `K`-fixed vectors in every representation, and being
-supported on `Δ`. -/
+/-- Membership in $`\mathfrak{A}(\Delta, K)`: preserving {lean}`K`-fixed vectors in every
+representation, and being supported on {lean}`Δ`. -/
 theorem mem_heckeRepresentatives {a : MonoidAlgebra A G} :
     a ∈ Δ.heckeRepresentatives K A ↔
       a ∈ K.toSubmonoid.universalLevelAlgebra A ∧ ↑a.coeff.support ⊆ (Δ : Set G) := by
@@ -148,10 +170,11 @@ section Semiring
 
 variable {Δ : Submonoid G} {H₁ H₂ : Subgroup G} (A : Type*) [Semiring A]
 
-/-- **Representatives in the group ring.** The `A`-linear map sending `f` to the element
-`∑_D f(D) ∑ᵢ bᵢ` of `A[G]`. For the representative `g` of a double coset `D = H₁ g H₂`, the `σᵢ`
-run over the chosen representatives of `H₁ ⧸ (H₁ ∩ g H₂ g⁻¹)` and `bᵢ = σᵢ g`, so that
-`D = ⊔ᵢ bᵢ H₂`. A double coset that is an infinite union of left cosets of `H₂` contributes `0`. -/
+/-- *Representatives in the group ring.* The {lean}`A`-linear map sending $`f` to the element
+$`\sum_D f(D) \sum_i b_i` of $`A[G]`. For the representative $`g` of a double coset
+$`D = H_1 g H_2`, the $`\sigma_i` run over the chosen representatives of
+$`H_1 / (H_1 \cap g H_2 g^{-1})` and $`b_i = \sigma_i g`, so that $`D = \bigsqcup_i b_i H_2`. A
+double coset that is an infinite union of left cosets of {lean}`H₂` contributes $`0`. -/
 def toMonoidAlgebra : HeckeCosetModule Δ H₁ H₂ A →ₗ[A] MonoidAlgebra A G :=
   Finsupp.linearCombination A fun D : HeckeCoset Δ H₁ H₂ ↦
     ∑ᶠ i : DecompQuotient H₁ H₂ (D.rep : G), MonoidAlgebra.single ((i.out : G) * D.rep) (1 : A)
@@ -163,16 +186,17 @@ private theorem toMonoidAlgebra_apply (f : HeckeCosetModule Δ H₁ H₂ A) :
       c • ∑ᶠ i : DecompQuotient H₁ H₂ (D.rep : G), MonoidAlgebra.single ((i.out : G) * D.rep) 1 :=
   Finsupp.linearCombination_apply A f
 
-/-- The representative of `c [D]` is `c ∑ᵢ bᵢ`, over the decomposition `D = ⊔ᵢ bᵢ H₂`. -/
+/-- The representative of $`c\,[D]` is $`c \sum_i b_i`, over the decomposition
+$`D = \bigsqcup_i b_i H_2`. -/
 @[simp]
 theorem toMonoidAlgebra_single (D : HeckeCoset Δ H₁ H₂) (c : A) :
     toMonoidAlgebra A (single A D c) =
       c • ∑ᶠ i : DecompQuotient H₁ H₂ (D.rep : G), MonoidAlgebra.single ((i.out : G) * D.rep) 1 :=
   sum_single_index A (zero_smul A _)
 
-/-- **The coset function of a representative.** If every double coset in the support of `f` is a
-finite union of left cosets of `H₂`, the coset function of `toMonoidAlgebra A f` takes the value
-`∑_D f(D) 1_D(x)` at `x H₂`. -/
+/-- *The coset function of a representative.* If every double coset in the support of {lean}`f` is a
+finite union of left cosets of {lean}`H₂`, the coset function of {lean}`toMonoidAlgebra A f` takes
+the value $`\sum_D f(D) 1_D(x)` at $`x H_2`. -/
 theorem mapDomain_coeff_toMonoidAlgebra_apply (f : HeckeCosetModule Δ H₁ H₂ A)
     (hf : ∀ D ∈ f.support, Finite (DecompQuotient H₁ H₂ (D.rep : G))) (x : G) :
     Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ H₂) (toMonoidAlgebra A f).coeff (x : G ⧸ H₂) =
@@ -197,7 +221,7 @@ theorem mapDomain_coeff_toMonoidAlgebra_apply (f : HeckeCosetModule Δ H₁ H₂
     exact hx (doubleCoset_eq_of_mem hy ▸
       mem_doubleCoset_of_quotient_eq H₁.one_mem (by rw [_root_.one_mul, hyx]))
 
-/-- On the diagonal, the representative of `f ∈ 𝕋 Δ K A` as a finite sum. -/
+/-- On the diagonal, the representative of $`f \in \mathbb{T} \Delta K A` as a finite sum. -/
 private theorem toMonoidAlgebra_eq_sum {K : Subgroup G} [IsHeckeTriple Δ K K] (f : 𝕋 Δ K A) :
     toMonoidAlgebra A f = ∑ D ∈ f.support, f D •
       ∑ i : DecompQuotient K K (D.rep : G), MonoidAlgebra.single ((i.out : G) * D.rep) (1 : A) := by
@@ -210,9 +234,10 @@ section CommSemiring
 
 variable {Δ : Submonoid G} {H₁ H₂ : Subgroup G} {A : Type*} [CommSemiring A]
 
-/-- **The action of a representative on fixed vectors.** If every double coset in the support of
-`f` is a finite union of left cosets of `H₂`, then on an `H₂`-fixed vector `v`,
-`toMonoidAlgebra A f` acts as the Hecke operator of the function `∑_D f(D) 1_D` on `G`. -/
+/-- *The action of a representative on fixed vectors.* If every double coset in the support of
+{lean}`f` is a finite union of left cosets of {lean}`H₂`, then on an {lean}`H₂`-fixed vector
+{lean}`v`, {lean}`toMonoidAlgebra A f` acts as the Hecke operator of the function $`\sum_D f(D) 1_D`
+on {lean}`G`. -/
 theorem asAlgebraHom_toMonoidAlgebra_apply_eq_heckeOperator (f : HeckeCosetModule Δ H₁ H₂ A)
     (hf : ∀ D ∈ f.support, Finite (DecompQuotient H₁ H₂ (D.rep : G))) {V : Type*}
     [AddCommMonoid V] [Module A V] (ρ : Representation A G V)
@@ -222,7 +247,8 @@ theorem asAlgebraHom_toMonoidAlgebra_apply_eq_heckeOperator (f : HeckeCosetModul
   rw [asAlgebraHom_apply_eq_heckeOperator ρ H₂ _ v]
   simp only [mapDomain_coeff_toMonoidAlgebra_apply f hf]
 
-/-- The representative `toMonoidAlgebra A f` of `f ∈ 𝕋 Δ K A` lies in `𝔄(Δ, K)`. -/
+/-- The representative {lean}`toMonoidAlgebra A f` of $`f \in \mathbb{T} \Delta K A` lies in
+$`\mathfrak{A}(\Delta, K)`. -/
 theorem toMonoidAlgebra_mem_heckeRepresentatives {K : Subgroup G} [IsHeckeTriple Δ K K]
     (f : 𝕋 Δ K A) : toMonoidAlgebra A f ∈ Δ.heckeRepresentatives K A := by
   refine Submonoid.mem_heckeRepresentatives.mpr
@@ -250,9 +276,10 @@ namespace Submonoid
 variable {Δ : Submonoid G} {K : Subgroup G} {A : Type*}
 
 variable (Δ K A) in
-/-- The element of the Hecke ring whose value at a double coset `D ⊆ Δ` is the value of the coset
-function `a ⋆ 1_K` at the coset of the representative of `D`. For `a ∈ 𝔄(Δ, K)` the coset
-function is constant on `D`; in general the value depends on the chosen representative. -/
+/-- The element of the Hecke ring whose value at a double coset $`D \subseteq \Delta` is the value
+of the coset function $`a \star 1_K` at the coset of the representative of $`D`. For
+$`a \in \mathfrak{A}(\Delta, K)` the coset function is constant on $`D`; in general the value
+depends on the chosen representative. -/
 private def heckeRingOfMonoidAlgebra [Semiring A] : MonoidAlgebra A G →ₗ[A] 𝕋 Δ K A :=
   Finsupp.lcomapDomain _ HeckeCoset.rep_coe_injective ∘ₗ
     Finsupp.lmapDomain A A (QuotientGroup.mk : G → G ⧸ K) ∘ₗ
@@ -264,8 +291,8 @@ private theorem heckeRingOfMonoidAlgebra_apply [Semiring A] (a : MonoidAlgebra A
       Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K) a.coeff ((D.rep : G) : G ⧸ K) :=
   (rfl)
 
-/-- An element of `A[G]` whose coset function at each `x K` is the value at `x` of the function
-`∑_D f(D) 1_D` of an element `f` of the Hecke ring maps to `f`. -/
+/-- An element of $`A[G]` whose coset function at each $`x K` is the value at $`x` of the function
+$`\sum_D f(D) 1_D` of an element {lean}`f` of the Hecke ring maps to {lean}`f`. -/
 private theorem heckeRingOfMonoidAlgebra_eq_of_forall [Semiring A] {a : MonoidAlgebra A G}
     {f : 𝕋 Δ K A}
     (h : ∀ x : G, Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K) a.coeff (x : G ⧸ K) =
@@ -275,8 +302,8 @@ private theorem heckeRingOfMonoidAlgebra_eq_of_forall [Semiring A] {a : MonoidAl
     rw [heckeRingOfMonoidAlgebra_apply, h,
       sum_mul_indicator_doubleCoset_apply_of_mem f (mem_doubleCoset_self K K (D.rep : G))]
 
-/-- For `a ∈ 𝔄(Δ, K)`, the function `∑_D f(D) 1_D` on `G` of its image `f` in the Hecke ring is
-its coset function `g ↦ (a ⋆ 1_K)(g K)`. -/
+/-- For $`a \in \mathfrak{A}(\Delta, K)`, the function $`\sum_D f(D) 1_D` on {lean}`G` of its image
+$`f` in the Hecke ring is its coset function $`g \mapsto (a \star 1_K)(g K)`. -/
 private theorem sum_mul_indicator_heckeRingOfMonoidAlgebra_apply [CommSemiring A]
     (hK : K.toSubmonoid ≤ Δ) {a : MonoidAlgebra A G} (ha : a ∈ Δ.heckeRepresentatives K A)
     (x : G) :
@@ -299,7 +326,7 @@ private theorem sum_mul_indicator_heckeRingOfMonoidAlgebra_apply [CommSemiring A
     exact hx (Submonoid.mem_of_mem_doubleCoset hK hK (ha₂ hb)
       (mem_doubleCoset_of_quotient_eq K.one_mem (by rw [_root_.one_mul, hbx])))
 
-/-- The image of the representative of `f` is `f`. -/
+/-- The image of the representative of {lean}`f` is {lean}`f`. -/
 private theorem heckeRingOfMonoidAlgebra_toMonoidAlgebra [Semiring A] [IsHeckeTriple Δ K K]
     (f : 𝕋 Δ K A) : heckeRingOfMonoidAlgebra Δ K A (toMonoidAlgebra A f) = f :=
   heckeRingOfMonoidAlgebra_eq_of_forall
@@ -309,9 +336,9 @@ section Mul
 
 variable [CommSemiring A] [IsHeckeTriple Δ K K]
 
-/-- The coset function of the product of the representatives of `f₁` and `f₂` at the
-representative of a double coset `E` is the value of `f₁ f₂` at `E`: the left cosets of the
-product of double cosets are counted by Shimura's multiplicities. -/
+/-- The coset function of the product of the representatives of {lean}`f₁` and {lean}`f₂` at the
+representative of a double coset {lean}`E` is the value of $`f_1 f_2` at {lean}`E`: the left cosets
+of the product of double cosets are counted by Shimura's multiplicities. -/
 private theorem mapDomain_coeff_toMonoidAlgebra_mul_apply_rep (f₁ f₂ : 𝕋 Δ K A)
     (E : HeckeCoset Δ K K) :
     Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K)
@@ -340,7 +367,8 @@ private theorem mapDomain_coeff_toMonoidAlgebra_mul_apply_rep (f₁ f₂ : 𝕋 
   rw [← h_count D₁ D₂]
   simp only [Finset.mul_sum]
 
-/-- For `a, b ∈ 𝔄(Δ, K)`, the image of `a b` is the product of the images. -/
+/-- For $`a, b \in \mathfrak{A}(\Delta, K)`, the image of {lean}`a * b` is the product of the
+images. -/
 private theorem heckeRingOfMonoidAlgebra_mul {a b : MonoidAlgebra A G}
     (ha : a ∈ Δ.heckeRepresentatives K A) (hb : b ∈ Δ.heckeRepresentatives K A) :
     heckeRingOfMonoidAlgebra Δ K A (a * b) =
@@ -374,7 +402,7 @@ private theorem heckeRingOfMonoidAlgebra_mul {a b : MonoidAlgebra A G}
     key, MonoidAlgebra.coeff_asAlgebraHom_ofMulAction_single_one,
     mapDomain_coeff_toMonoidAlgebra_mul_apply_rep]
 
-/-- The image of `1` is `1`: `1` is the product of `1` with the representative of `1`. -/
+/-- The image of $`1` is $`1`: $`1` is the product of $`1` with the representative of $`1`. -/
 private theorem heckeRingOfMonoidAlgebra_one : heckeRingOfMonoidAlgebra Δ K A 1 = 1 := by
   have h := heckeRingOfMonoidAlgebra_mul (Δ.heckeRepresentatives K A).one_mem
     (HeckeCosetModule.toMonoidAlgebra_mem_heckeRepresentatives (1 : 𝕋 Δ K A))
@@ -387,9 +415,9 @@ section CommSemiring
 variable [CommSemiring A] [IsHeckeTriple Δ K K]
 
 variable (Δ K A) in
-/-- **The representatives `𝔄(Δ, K)` map onto the Hecke ring.** The `A`-algebra homomorphism
-`𝔄(Δ, K) → 𝕋 Δ K A` reading the coset function `a ⋆ 1_K` of `a` on the double cosets
-`K g K ⊆ Δ`. -/
+/-- *The representatives $`\mathfrak{A}(\Delta, K)` map onto the Hecke ring.* The {lean}`A`-algebra
+homomorphism $`\mathfrak{A}(\Delta, K) \to \mathbb{T} \Delta K A` reading the coset function
+$`a \star 1_K` of $`a` on the double cosets $`K g K \subseteq \Delta`. -/
 def cosetFunctionHom : Δ.heckeRepresentatives K A →ₐ[A] 𝕋 Δ K A :=
   AlgHom.ofLinearMap
     (heckeRingOfMonoidAlgebra Δ K A ∘ₗ (Δ.heckeRepresentatives K A).val.toLinearMap)
@@ -399,9 +427,10 @@ private theorem cosetFunctionHom_apply (a : Δ.heckeRepresentatives K A) :
     cosetFunctionHom Δ K A a = heckeRingOfMonoidAlgebra Δ K A a :=
   (rfl)
 
-/-- **The image of `a ∈ 𝔄(Δ, K)` as a function on `G`.** The function `∑_D f(D) 1_D` on `G` of the
-image `f` of `a` in the Hecke ring is the coset function `x ↦ (a ⋆ 1_K)(x K)` of `a`; in
-particular this coset function vanishes outside `Δ`. -/
+/-- *The image of $`a \in \mathfrak{A}(\Delta, K)` as a function on {lean}`G`.* The function
+$`\sum_D f(D) 1_D` on {lean}`G` of the image $`f` of {lean}`a` in the Hecke ring is the coset
+function $`x \mapsto (a \star 1_K)(x K)` of {lean}`a`; in particular this coset function vanishes
+outside {lean}`Δ`. -/
 theorem sum_mul_indicator_cosetFunctionHom_apply (a : Δ.heckeRepresentatives K A) (x : G) :
     ∑ D ∈ (cosetFunctionHom Δ K A a).support,
         cosetFunctionHom Δ K A a D * (doubleCoset (D.rep : G) K K).indicator 1 x =
@@ -410,8 +439,8 @@ theorem sum_mul_indicator_cosetFunctionHom_apply (a : Δ.heckeRepresentatives K 
   sum_mul_indicator_heckeRingOfMonoidAlgebra_apply
     (fun _ hk ↦ IsHeckeTriple.mem_of_mem_left K hk) a.property x
 
-/-- **The image of `a ∈ 𝔄(Δ, K)` in the Hecke ring** takes the value `(a ⋆ 1_K)(g K)` of the coset
-function at the double coset `K g K`. -/
+/-- *The image of $`a \in \mathfrak{A}(\Delta, K)` in the Hecke ring* takes the value
+$`(a \star 1_K)(g K)` of the coset function at the double coset $`K g K`. -/
 @[simp]
 theorem cosetFunctionHom_apply_mk (a : Δ.heckeRepresentatives K A) (g : Δ) :
     cosetFunctionHom Δ K A a (HeckeCoset.mk K K g) =
@@ -420,9 +449,10 @@ theorem cosetFunctionHom_apply_mk (a : Δ.heckeRepresentatives K A) (g : Δ) :
   rw [← sum_mul_indicator_cosetFunctionHom_apply,
     sum_mul_indicator_doubleCoset_apply_of_mem _ (HeckeCoset.mem_doubleCoset_rep_mk g)]
 
-/-- **An element of `𝔄(Δ, K)` acts on `K`-fixed vectors through its image in the Hecke ring.** For
-`a ∈ 𝔄(Δ, K)` and a `K`-fixed vector `v` of a representation `ρ` of `G`, `ρ(a) v` is the Hecke
-operator of the function `∑_D f(D) 1_D` of the image `f` of `a`, applied to `v`. -/
+/-- *An element of $`\mathfrak{A}(\Delta, K)` acts on {lean}`K`-fixed vectors through its image in
+the Hecke ring.* For $`a \in \mathfrak{A}(\Delta, K)` and a {lean}`K`-fixed vector {lean}`v` of a
+representation {lean}`ρ` of {lean}`G`, $`\rho(a) v` is the Hecke operator of the function
+$`\sum_D f(D) 1_D` of the image $`f` of {lean}`a`, applied to {lean}`v`. -/
 theorem _root_.Representation.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionHom {V : Type*}
     [AddCommMonoid V] [Module A V] (ρ : Representation A G V) (a : Δ.heckeRepresentatives K A)
     (v : weightSpace (ρ.comp K.subtype) 1) :
@@ -430,20 +460,21 @@ theorem _root_.Representation.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionH
       cosetFunctionHom Δ K A a D * (doubleCoset (D.rep : G) K K).indicator 1 g) v := by
   simp only [asAlgebraHom_apply_eq_heckeOperator ρ K a v, sum_mul_indicator_cosetFunctionHom_apply]
 
-/-- The representative `HeckeCosetModule.toMonoidAlgebra A f` of `f` maps to `f` in the Hecke
-ring. -/
+/-- The representative {lean}`HeckeCosetModule.toMonoidAlgebra A f` of {lean}`f` maps to {lean}`f`
+in the Hecke ring. -/
 @[simp]
 theorem cosetFunctionHom_toMonoidAlgebra (f : 𝕋 Δ K A) :
     cosetFunctionHom Δ K A ⟨toMonoidAlgebra A f, toMonoidAlgebra_mem_heckeRepresentatives f⟩ = f :=
   heckeRingOfMonoidAlgebra_toMonoidAlgebra f
 
 variable (Δ K A) in
-/-- **Every element of the Hecke ring is the image of an element of `𝔄(Δ, K)`.** -/
+/-- *Every element of the Hecke ring is the image of an element of $`\mathfrak{A}(\Delta, K)`.* -/
 theorem cosetFunctionHom_surjective : Function.Surjective (cosetFunctionHom Δ K A) := fun f ↦
   ⟨_, cosetFunctionHom_toMonoidAlgebra f⟩
 
-/-- **The fibres of `𝔄(Δ, K) → 𝕋 Δ K A`.** Two elements of `𝔄(Δ, K)` have the same image in the
-Hecke ring if and only if they have the same coset function. -/
+/-- *The fibres of $`\mathfrak{A}(\Delta, K) \to \mathbb{T} \Delta K A`.* Two elements of
+$`\mathfrak{A}(\Delta, K)` have the same image in the Hecke ring if and only if they have the same
+coset function. -/
 theorem cosetFunctionHom_eq_cosetFunctionHom_iff {a b : Δ.heckeRepresentatives K A} :
     cosetFunctionHom Δ K A a = cosetFunctionHom Δ K A b ↔
       Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K) (a : MonoidAlgebra A G).coeff =
@@ -455,15 +486,18 @@ theorem cosetFunctionHom_eq_cosetFunctionHom_iff {a b : Δ.heckeRepresentatives 
   · rw [cosetFunctionHom_apply, cosetFunctionHom_apply, heckeRingOfMonoidAlgebra_apply,
       heckeRingOfMonoidAlgebra_apply, h]
 
-/-- **The kernel of `𝔄(Δ, K) → 𝕋 Δ K A`.** An element of `𝔄(Δ, K)` maps to `0` in the Hecke ring
-if and only if its coset function `a ⋆ 1_K` is `0`. -/
+/-- *The kernel of $`\mathfrak{A}(\Delta, K) \to \mathbb{T} \Delta K A`.* An element of
+$`\mathfrak{A}(\Delta, K)` maps to $`0` in the Hecke ring if and only if its coset function
+$`a \star 1_K` is $`0`. -/
 theorem cosetFunctionHom_eq_zero_iff (a : Δ.heckeRepresentatives K A) :
     cosetFunctionHom Δ K A a = 0 ↔
       Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K) (a : MonoidAlgebra A G).coeff = 0 := by
   simpa using cosetFunctionHom_eq_cosetFunctionHom_iff (a := a) (b := 0)
 
-/-- **The kernel of `𝔄(Δ, K) → 𝕋 Δ K A` is `𝔄(Δ, K) ∩ 𝔍_K`**, the elements of `𝔄(Δ, K)` lying in
-the left ideal `𝔍_K` of elements of coset function `0` (`Subgroup.cosetFunctionKer`). -/
+/-- *The kernel of $`\mathfrak{A}(\Delta, K) \to \mathbb{T} \Delta K A` is
+$`\mathfrak{A}(\Delta, K) \cap \mathfrak{J}_K`*, the elements of $`\mathfrak{A}(\Delta, K)` lying in
+the left ideal $`\mathfrak{J}_K` of elements of coset function $`0`
+({name}`Subgroup.cosetFunctionKer`). -/
 theorem ker_cosetFunctionHom :
     RingHom.ker (cosetFunctionHom Δ K A : Δ.heckeRepresentatives K A →+* 𝕋 Δ K A) =
       (K.cosetFunctionKer A).comap (Δ.heckeRepresentatives K A).val := by
@@ -471,11 +505,11 @@ theorem ker_cosetFunctionHom :
   rw [RingHom.mem_ker, Ideal.mem_comap, Subgroup.mem_cosetFunctionKer]
   exact cosetFunctionHom_eq_zero_iff a
 
-/-- **The product formula `(a a′) ⋆ 1_K = (a ⋆ 1_K) ∗ f`.** For `a ∈ A[G]` and `a′ ∈ 𝔄(Δ, K)` with
-image `f` in the Hecke ring, the coset function of `a a′` is the right action of `f` on the coset
-function `m` of `a`: its value at `x K` is `∑_{z K} m(z K) F(z⁻¹ x)`, where `F = ∑_D f(D) 1_D` is
-`f` as a function on `G` and the sum runs over the cosets in the support of `m`, with any
-representatives `z`. -/
+/-- *The product formula $`(a a') \star 1_K = (a \star 1_K) \ast f`.* For $`a \in A[G]` and
+$`a' \in \mathfrak{A}(\Delta, K)` with image $`f` in the Hecke ring, the coset function of $`a a'`
+is the right action of $`f` on the coset function $`m` of {lean}`a`: its value at $`x K` is
+$`\sum_{z K} m(z K) F(z^{-1} x)`, where $`F = \sum_D f(D) 1_D` is $`f` as a function on {lean}`G`
+and the sum runs over the cosets in the support of $`m`, with any representatives $`z`. -/
 theorem _root_.MonoidAlgebra.mapDomain_coeff_mul_apply_cosetFunctionHom (a : MonoidAlgebra A G)
     (a' : Δ.heckeRepresentatives K A) (x : G) :
     Finsupp.mapDomain (QuotientGroup.mk : G → G ⧸ K) (a * a').coeff (x : G ⧸ K) =
@@ -492,9 +526,10 @@ section CommRing
 
 variable [CommRing A] [IsHeckeTriple Δ K K]
 
-/-- **An element of `𝔄(Δ, K)` acts on `K`-invariants as its image in the Hecke ring.** Over a
-commutative ring, for `a ∈ 𝔄(Δ, K)` and a `K`-invariant vector `v` of a representation `ρ` of
-`G`, `ρ(a) v` is the action of `Submonoid.cosetFunctionHom Δ K A a` on `v`. -/
+/-- *An element of $`\mathfrak{A}(\Delta, K)` acts on {lean}`K`-invariants as its image in the Hecke
+ring.* Over a commutative ring, for $`a \in \mathfrak{A}(\Delta, K)` and a {lean}`K`-invariant
+vector {lean}`v` of a representation {lean}`ρ` of {lean}`G`, $`\rho(a) v` is the action of
+{lean}`Submonoid.cosetFunctionHom Δ K A a` on {lean}`v`. -/
 theorem _root_.Representation.coe_invariantsAction_cosetFunctionHom_apply {V : Type*}
     [AddCommGroup V] [Module A V] (ρ : Representation A G V) (a : Δ.heckeRepresentatives K A)
     (v : invariants (ρ.comp K.subtype)) :
@@ -502,8 +537,8 @@ theorem _root_.Representation.coe_invariantsAction_cosetFunctionHom_apply {V : T
   rw [coe_invariantsAction_apply,
     ρ.asAlgebraHom_apply_eq_heckeOperator_cosetFunctionHom a ⟨v, by simp⟩]
 
-/-- Over a commutative ring, on `K`-invariant vectors the representative
-`HeckeCosetModule.toMonoidAlgebra A f` acts as `f`. -/
+/-- Over a commutative ring, on {lean}`K`-invariant vectors the representative
+{lean}`HeckeCosetModule.toMonoidAlgebra A f` acts as {lean}`f`. -/
 theorem _root_.HeckeCosetModule.asAlgebraHom_toMonoidAlgebra_apply (f : 𝕋 Δ K A) {V : Type*}
     [AddCommGroup V] [Module A V] (ρ : Representation A G V) (v : invariants (ρ.comp K.subtype)) :
     ρ.asAlgebraHom (toMonoidAlgebra A f) v = invariantsAction ρ f v := by
@@ -511,16 +546,18 @@ theorem _root_.HeckeCosetModule.asAlgebraHom_toMonoidAlgebra_apply (f : 𝕋 Δ 
     (fun _ _ ↦ inferInstance) ρ ⟨v, by simp⟩]
 
 variable (Δ K A) in
-/-- **The Hecke ring as a quotient of `𝔄(Δ, K)`.** Over a commutative ring, the `A`-algebra
-equivalence between the quotient of `𝔄(Δ, K)` by the kernel of `Submonoid.cosetFunctionHom`, the
-elements of coset function `0` (`Submonoid.cosetFunctionHom_eq_zero_iff`), and `𝕋 Δ K A`. -/
+/-- *The Hecke ring as a quotient of $`\mathfrak{A}(\Delta, K)`.* Over a commutative ring, the
+{lean}`A`-algebra equivalence between the quotient of $`\mathfrak{A}(\Delta, K)` by the kernel of
+{name}`Submonoid.cosetFunctionHom`, the elements of coset function $`0`
+({name}`Submonoid.cosetFunctionHom_eq_zero_iff`), and {lean}`𝕋 Δ K A`. -/
 def quotientKerCosetFunctionHomEquiv :
     (Δ.heckeRepresentatives K A ⧸
       RingHom.ker (cosetFunctionHom Δ K A : Δ.heckeRepresentatives K A →+* 𝕋 Δ K A)) ≃ₐ[A]
         𝕋 Δ K A :=
   Ideal.quotientKerAlgEquivOfSurjective (cosetFunctionHom_surjective Δ K A)
 
-/-- `Submonoid.quotientKerCosetFunctionHomEquiv` sends the class of `a` to the image of `a`. -/
+/-- {name}`Submonoid.quotientKerCosetFunctionHomEquiv` sends the class of {lean}`a` to the image of
+{lean}`a`. -/
 @[simp]
 theorem quotientKerCosetFunctionHomEquiv_mk (a : Δ.heckeRepresentatives K A) :
     quotientKerCosetFunctionHomEquiv Δ K A (Ideal.Quotient.mk _ a) = cosetFunctionHom Δ K A a :=

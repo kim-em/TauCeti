@@ -8,52 +8,58 @@ module
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root strings from Tadić's classification of the unramified unitary dual
 
-In Tadić's classification of the unramified unitary dual of `GL_N` over a non-Archimedean local
-field with residue cardinality `q`, the roots of the spherical Hecke polynomial `P` of an
-irreducible unramified unitary representation decompose into *strings*
-`{c, c q⁻¹, …, c q^{1 - m}}` of length `m ≥ 1` with top `c` of two kinds:
+In Tadić's classification of the unramified unitary dual of $`\operatorname{GL}_N` over a
+non-Archimedean local field with residue cardinality $`q`, the roots of the spherical Hecke
+polynomial $`P` of an irreducible unramified unitary representation decompose into _strings_
+$`\{c, c q^{-1}, \ldots, c q^{1 - m}\}` of length $`m \ge 1` with top $`c` of two kinds:
 
-1. **Unitary (Speh) strings**: `‖c‖ ^ 2 = q ^ (N + m - 2)`.
-2. **Complementary-series strings**: `q ^ (N + m - 3) < ‖c‖ ^ 2 < q ^ (N + m - 1)` and
-   `‖c‖ ^ 2 ≠ q ^ (N + m - 2)`.
+1. *Unitary (Speh) strings*: $`\|c\|^2 = q^{N + m - 2}`.
+2. *Complementary-series strings*: $`q^{N + m - 3} < \|c\|^2 < q^{N + m - 1}` and
+   $`\|c\|^2 \ne q^{N + m - 2}`.
 
 This file proves the two root-chain consequences of such a string decomposition:
 
-* If `1 < q`, every root `c` of `P` whose upward translate `q * c` is not a root satisfies the
-  strict lower bound `q ^ (N - 2) < ‖c‖ ^ 2`.
-* If `0 < q`, every root `c` of `P` satisfying `‖c‖ ^ 2 * q ^ k = q ^ N` generates the upward
-  root chain `P.IsRoot (c * q ^ j)` for every `j < k`.
+* If $`1 < q`, every root $`c` of $`P` whose upward translate $`q \cdot c` is not a root satisfies
+  the strict lower bound $`q^{N - 2} < \|c\|^2`.
+* If $`0 < q`, every root $`c` of $`P` satisfying $`\|c\|^2 \cdot q^k = q^N` generates the upward
+  root chain $`P(c \cdot q^j) = 0` for every $`j < k`.
 
 ## Main declarations
 
-* `TauCeti.rootString` and `TauCeti.mem_rootString_iff`: the finite set `{c * q ^ (-i) | i < m}`
-  and its membership characterization.
-* `TauCeti.rootStringMultiset` counts each position of a string, including repeated roots.
-* `TauCeti.IsUnitaryRootString` and `TauCeti.isUnitaryRootString_iff`: the Speh-string norm
-  condition `‖c‖ ^ 2 = q ^ (N + m - 2)` and its characterization.
-* `TauCeti.IsComplementaryRootString` and `TauCeti.isComplementaryRootString_iff`: the
-  complementary-series norm condition `q ^ (N + m - 3) < ‖c‖ ^ 2 < q ^ (N + m - 1)` with
-  `‖c‖ ^ 2 ≠ q ^ (N + m - 2)` and its characterization.
-* `TauCeti.not_isComplementaryRootString_of_norm_sq_eq_zpow`: a complementary-series string
-  cannot have `‖c₀‖ ^ 2` equal to an integer power of `q`.
-* `TauCeti.eq_of_mem_rootString_of_mul_notMem`: an element of a string whose `q`-multiple
+* {forward}`TauCeti.rootString` and {forward}`TauCeti.mem_rootString_iff`: the finite set
+  $`\{c \cdot q^{-i} \mid i < m\}` and its membership characterization.
+* {forward}`TauCeti.rootStringMultiset` counts each position of a string, including repeated roots.
+* {forward}`TauCeti.IsUnitaryRootString` and {forward}`TauCeti.isUnitaryRootString_iff`: the
+  Speh-string norm condition $`\|c\|^2 = q^{N + m - 2}` and its characterization.
+* {forward}`TauCeti.IsComplementaryRootString` and {forward}`TauCeti.isComplementaryRootString_iff`:
+  the complementary-series norm condition $`q^{N + m - 3} < \|c\|^2 < q^{N + m - 1}` with
+  $`\|c\|^2 \ne q^{N + m - 2}` and its characterization.
+* {forward}`TauCeti.not_isComplementaryRootString_of_norm_sq_eq_zpow`: a complementary-series string
+  cannot have $`\|c_0\|^2` equal to an integer power of $`q`.
+* {forward}`TauCeti.eq_of_mem_rootString_of_mul_notMem`: an element of a string whose $`q`-multiple
   leaves the string is its top.
-* `TauCeti.zpow_lt_norm_sq_of_mem_rootString_of_mul_notMem`: strict lower bound
-  `q ^ (N - 2) < ‖c‖ ^ 2` for a top element of a unitary or complementary-series string.
-* `TauCeti.mul_pow_mem_rootString_of_norm_sq_mul_pow_eq`: upward root chain
-  `c * q ^ j ∈ rootString q c₀ m` for `j < k` when `‖c‖ ^ 2 * q ^ k = q ^ N`.
-* `TauCeti.HasTadicStringDecomposition` and `TauCeti.hasTadicStringDecomposition_iff`: the
-  predicate that every root of a complex polynomial lies in a unitary or complementary-series
-  string of roots of that polynomial, and its characterization.
-* `TauCeti.hasTadicStringDecomposition_prod_X_sub_C`: a product of the linear factors of
+* {forward}`TauCeti.zpow_lt_norm_sq_of_mem_rootString_of_mul_notMem`: strict lower bound
+  $`q^{N - 2} < \|c\|^2` for a top element of a unitary or complementary-series string.
+* {forward}`TauCeti.mul_pow_mem_rootString_of_norm_sq_mul_pow_eq`: upward root chain
+  $`c \cdot q^j \in \operatorname{rootString}(q, c_0, m)` for $`j < k` when
+  $`\|c\|^2 \cdot q^k = q^N`.
+* {forward}`TauCeti.HasTadicStringDecomposition` and
+  {forward}`TauCeti.hasTadicStringDecomposition_iff`: the predicate that every root of a complex
+  polynomial lies in a unitary or complementary-series string of roots of that polynomial, and its
+  characterization.
+* {forward}`TauCeti.hasTadicStringDecomposition_prod_X_sub_C`: a product of the linear factors of
   unitary and complementary strings has a Tadić string decomposition.
-* `TauCeti.zpow_lt_norm_sq_of_isRoot_of_not_isRoot_mul`: polynomial version of the strict top-root
-  lower bound.
-* `TauCeti.isRoot_mul_pow_of_norm_sq_mul_pow_eq`: polynomial version of the upward root chain.
+* {forward}`TauCeti.zpow_lt_norm_sq_of_isRoot_of_not_isRoot_mul`: polynomial version of the strict
+  top-root lower bound.
+* {forward}`TauCeti.isRoot_mul_pow_of_norm_sq_mul_pow_eq`: polynomial version of the upward root
+  chain.
 
 ## References
 
@@ -71,17 +77,19 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The string `{c, c * q⁻¹, …, c * q^{1 - m}}` of length `m` with top `c` and scale `q`. -/
+/-- The string $`\{c, c \cdot q^{-1}, \ldots, c \cdot q^{1 - m}\}` of length {lean}`m` with top
+{lean}`c` and scale {lean}`q`. -/
 noncomputable def rootString (q : ℝ) (c : ℂ) (m : ℕ) : Finset ℂ :=
   (Finset.range m).image fun i : ℕ => c * (q : ℂ) ^ (-(i : ℤ))
 
-/-- Membership in `rootString q c m`. -/
+/-- Membership in {lean}`rootString q c m`. -/
 @[simp]
 theorem mem_rootString_iff {q : ℝ} {c x : ℂ} {m : ℕ} :
     x ∈ rootString q c m ↔ ∃ i < m, c * (q : ℂ) ^ (-(i : ℤ)) = x := by
   simp [rootString]
 
-/-- The multiset of the `m` positions of a root string with top `c` and scale `q`. -/
+/-- The multiset of the {lean}`m` positions of a root string with top {lean}`c` and scale {lean}`q`.
+-/
 noncomputable def rootStringMultiset (q : ℝ) (c : ℂ) (m : ℕ) : Multiset ℂ :=
   (Finset.range m).val.map fun j : ℕ ↦ c * (q : ℂ) ^ (-(j : ℤ))
 
@@ -117,30 +125,30 @@ theorem rootStringMultiset_eq_sum (q : ℝ) (c : ℂ) (m : ℕ) :
     Finset.sum_map_val]
   rfl
 
-/-- A string of length `m` with top `c` is a *unitary* (Speh) string for `(q, N)` when
-`‖c‖ ^ 2 = q ^ (N + m - 2)`. -/
+/-- A string of length {lean}`m` with top {lean}`c` is a _unitary_ (Speh) string for $`(q, N)` when
+$`\|c\|^2 = q^{N + m - 2}`. -/
 def IsUnitaryRootString (q : ℝ) (N : ℤ) (c : ℂ) (m : ℕ) : Prop :=
   ‖c‖ ^ 2 = q ^ (N + (m : ℤ) - 2)
 
-/-- Characterization of `IsUnitaryRootString`. -/
+/-- Characterization of {name}`IsUnitaryRootString`. -/
 theorem isUnitaryRootString_iff {q : ℝ} {N : ℤ} {c : ℂ} {m : ℕ} :
     IsUnitaryRootString q N c m ↔ ‖c‖ ^ 2 = q ^ (N + (m : ℤ) - 2) :=
   Iff.rfl
 
-/-- A string of length `m` with top `c` is a *complementary-series* string for `(q, N)` when
-`q ^ (N + m - 3) < ‖c‖ ^ 2 < q ^ (N + m - 1)` and `‖c‖ ^ 2 ≠ q ^ (N + m - 2)`. -/
+/-- A string of length {lean}`m` with top {lean}`c` is a _complementary-series_ string for $`(q, N)`
+when $`q^{N + m - 3} < \|c\|^2 < q^{N + m - 1}` and $`\|c\|^2 \ne q^{N + m - 2}`. -/
 def IsComplementaryRootString (q : ℝ) (N : ℤ) (c : ℂ) (m : ℕ) : Prop :=
   q ^ (N + (m : ℤ) - 3) < ‖c‖ ^ 2 ∧ ‖c‖ ^ 2 < q ^ (N + (m : ℤ) - 1) ∧
     ‖c‖ ^ 2 ≠ q ^ (N + (m : ℤ) - 2)
 
-/-- Characterization of `IsComplementaryRootString`. -/
+/-- Characterization of {name}`IsComplementaryRootString`. -/
 theorem isComplementaryRootString_iff {q : ℝ} {N : ℤ} {c : ℂ} {m : ℕ} :
     IsComplementaryRootString q N c m ↔
       q ^ (N + (m : ℤ) - 3) < ‖c‖ ^ 2 ∧ ‖c‖ ^ 2 < q ^ (N + (m : ℤ) - 1) ∧
         ‖c‖ ^ 2 ≠ q ^ (N + (m : ℤ) - 2) :=
   Iff.rfl
 
-/-- Squared norm of a string element `c₀ * q ^ (-i)` for a real scale `q`. -/
+/-- Squared norm of a string element $`c_0 \cdot q^{-i}` for a real scale {lean}`q`. -/
 private theorem norm_sq_mul_zpow_neg (q : ℝ) (c₀ : ℂ) (i : ℕ) :
     ‖c₀ * (q : ℂ) ^ (-(i : ℤ))‖ ^ 2 = ‖c₀‖ ^ 2 * q ^ (-(2 * (i : ℤ))) := by
   have h : (|q| ^ i) ^ 2 = q ^ (2 * (i : ℤ)) := by
@@ -148,7 +156,8 @@ private theorem norm_sq_mul_zpow_neg (q : ℝ) (c₀ : ℂ) (i : ℕ) :
     norm_cast
   simp [mul_pow, h]
 
-/-- A complementary-series string cannot have `‖c₀‖ ^ 2` equal to an integer power of `q`. -/
+/-- A complementary-series string cannot have $`\|c_0\|^2` equal to an integer power of {lean}`q`.
+-/
 theorem not_isComplementaryRootString_of_norm_sq_eq_zpow {q : ℝ} {N e : ℤ} {c₀ : ℂ}
     {m : ℕ} (hnorm : ‖c₀‖ ^ 2 = q ^ e) :
     ¬ IsComplementaryRootString q N c₀ m := by
@@ -186,8 +195,8 @@ theorem not_isComplementaryRootString_of_norm_sq_eq_zpow {q : ℝ} {N e : ℤ} {
       have h2 := (zpow_lt_zpow_iff_right₀ hgt).mp hhi'
       exact hne (by congr 1; omega)
 
-/-- An element of `rootString q c₀ m` whose upward `q`-translate leaves the string must be the
-top `c₀`. -/
+/-- An element of {lean}`rootString q c₀ m` whose upward {lean}`q`-translate leaves the string must
+be the top {lean}`c₀`. -/
 theorem eq_of_mem_rootString_of_mul_notMem {q : ℝ} {c c₀ : ℂ} {m : ℕ}
     (hc : c ∈ rootString q c₀ m) (hqc : (q : ℂ) * c ∉ rootString q c₀ m) :
     c = c₀ := by
@@ -204,8 +213,8 @@ theorem eq_of_mem_rootString_of_mul_notMem {q : ℝ} {c c₀ : ℂ} {m : ℕ}
       congr 2
       omega
 
-/-- **Strict top-root lower bound on a single string.** If `q > 1` and `c` is the top of a unitary
-or complementary-series string for `(q, N)`, then `q ^ (N - 2) < ‖c‖ ^ 2`. -/
+/-- *Strict top-root lower bound on a single string.* If $`q > 1` and {lean}`c` is the top of a
+unitary or complementary-series string for $`(q, N)`, then $`q^{N - 2} < \|c\|^2`. -/
 theorem zpow_lt_norm_sq_of_mem_rootString_of_mul_notMem {q : ℝ} (hq : 1 < q) {N : ℤ} {c c₀ : ℂ}
     {m : ℕ} (hc : c ∈ rootString q c₀ m) (hqc : (q : ℂ) * c ∉ rootString q c₀ m)
     (hs : IsUnitaryRootString q N c₀ m ∨ IsComplementaryRootString q N c₀ m) :
@@ -219,9 +228,9 @@ theorem zpow_lt_norm_sq_of_mem_rootString_of_mul_notMem {q : ℝ} (hq : 1 < q) {
     exact (zpow_lt_zpow_iff_right₀ hq).mpr (by omega)
   · exact lt_of_le_of_lt ((zpow_le_zpow_iff_right₀ hq).mpr (by omega)) hlo
 
-/-- **Upward root chain on a single string.** If `0 < q`, `c` lies in a unitary or
-complementary-series string for `(q, N)`, and `‖c‖ ^ 2 * q ^ k = q ^ N`, then every upward
-translate `c * q ^ j` with `j < k` lies in the same string. -/
+/-- *Upward root chain on a single string.* If $`0 < q`, {lean}`c` lies in a unitary or
+complementary-series string for $`(q, N)`, and $`\|c\|^2 \cdot q^k = q^N`, then every upward
+translate $`c \cdot q^j` with $`j < k` lies in the same string. -/
 theorem mul_pow_mem_rootString_of_norm_sq_mul_pow_eq {q : ℝ} (hq : 0 < q) {N : ℤ} {c c₀ : ℂ}
     {m k : ℕ} (hc : c ∈ rootString q c₀ m)
     (hs : IsUnitaryRootString q N c₀ m ∨ IsComplementaryRootString q N c₀ m)
@@ -248,14 +257,15 @@ theorem mul_pow_mem_rootString_of_norm_sq_mul_pow_eq {q : ℝ} (hq : 0 < q) {N :
   congr 2
   omega
 
-/-- A complex polynomial `P` has a *Tadić string decomposition* for `(q, N)` when every root of `P`
-lies in a unitary or complementary-series string whose elements are all roots of `P`. -/
+/-- A complex polynomial {lean}`P` has a _Tadić string decomposition_ for $`(q, N)` when every root
+of {lean}`P` lies in a unitary or complementary-series string whose elements are all roots of
+{lean}`P`. -/
 def HasTadicStringDecomposition (q : ℝ) (N : ℤ) (P : Polynomial ℂ) : Prop :=
   ∀ z, P.IsRoot z → ∃ c₀ m, z ∈ rootString q c₀ m ∧
     (∀ w ∈ rootString q c₀ m, P.IsRoot w) ∧
     (IsUnitaryRootString q N c₀ m ∨ IsComplementaryRootString q N c₀ m)
 
-/-- Characterization of `HasTadicStringDecomposition`. -/
+/-- Characterization of {name}`HasTadicStringDecomposition`. -/
 theorem hasTadicStringDecomposition_iff {q : ℝ} {N : ℤ} {P : Polynomial ℂ} :
     HasTadicStringDecomposition q N P ↔
       ∀ z, P.IsRoot z → ∃ c₀ m, z ∈ rootString q c₀ m ∧
@@ -283,9 +293,9 @@ theorem hasTadicStringDecomposition_prod_X_sub_C {ι : Type*} {q : ℝ} {N : ℤ
   obtain ⟨k, hk, hkw⟩ := mem_rootString_iff.mp hw
   exact (hroot w).mpr ⟨⟨a, ⟨k, hk⟩⟩, hkw⟩
 
-/-- **Strict top-root lower bound for a polynomial whose roots decompose into unitary and
-complementary-series strings.** If `q > 1`, `P(c) = 0`, and `P(q * c) ≠ 0`, then
-`q ^ (N - 2) < ‖c‖ ^ 2`. -/
+/-- *Strict top-root lower bound for a polynomial whose roots decompose into unitary and
+complementary-series strings.* If $`q > 1`, $`P(c) = 0`, and $`P(q \cdot c) \ne 0`, then
+$`q^{N - 2} < \|c\|^2`. -/
 theorem zpow_lt_norm_sq_of_isRoot_of_not_isRoot_mul {q : ℝ} (hq : 1 < q) {N : ℤ} {P : Polynomial ℂ}
     (hP : HasTadicStringDecomposition q N P) {c : ℂ} (hc : P.IsRoot c)
     (hqc : ¬ P.IsRoot ((q : ℂ) * c)) :
@@ -293,9 +303,9 @@ theorem zpow_lt_norm_sq_of_isRoot_of_not_isRoot_mul {q : ℝ} (hq : 1 < q) {N : 
   obtain ⟨c₀, m, hcm, hsub, hs⟩ := hP c hc
   exact zpow_lt_norm_sq_of_mem_rootString_of_mul_notMem hq hcm (fun h => hqc (hsub _ h)) hs
 
-/-- **Upward root chain for a polynomial whose roots decompose into unitary and
-complementary-series strings.** If `0 < q`, `P(c) = 0`, and `‖c‖ ^ 2 * q ^ k = q ^ N`, then
-`P(c * q ^ j) = 0` for every `j < k`. -/
+/-- *Upward root chain for a polynomial whose roots decompose into unitary and
+complementary-series strings.* If $`0 < q`, $`P(c) = 0`, and $`\|c\|^2 \cdot q^k = q^N`, then
+$`P(c \cdot q^j) = 0` for every $`j < k`. -/
 theorem isRoot_mul_pow_of_norm_sq_mul_pow_eq {q : ℝ} (hq : 0 < q) {N : ℤ} {P : Polynomial ℂ}
     (hP : HasTadicStringDecomposition q N P) {c : ℂ} {k : ℕ} (hc : P.IsRoot c)
     (hnorm : ‖c‖ ^ 2 * q ^ k = q ^ N) {j : ℕ} (hj : j < k) :

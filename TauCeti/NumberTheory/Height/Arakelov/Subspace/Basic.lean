@@ -7,70 +7,75 @@ module
 
 public import TauCeti.NumberTheory.Height.Arakelov.Comparison
 public import TauCeti.NumberTheory.Height.Subspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Arakelov height of a subspace
 
-Let `K` be a number field and `ι` a finite linearly ordered type. The relative Arakelov height of
-a subspace `U` of `K^ι` is the relative Euclidean projective height `TauCeti.arakelovMulHeight` of
-its Plücker point, that is, of the Plücker coordinates of any basis of `U`. It differs from the
-relative sup height `Submodule.relativeSubspaceHeight` only at the infinite places, where it uses
-the Euclidean norm of the Plücker vector instead of its maximum norm. The zero subspace and the
-whole space have height `1`, and a line has the height of any nonzero vector spanning it.
+Let $`K` be a number field and $`\iota` a finite linearly ordered type. The relative Arakelov height
+of a subspace $`U` of $`K^{\iota}` is the relative Euclidean projective height
+{name}`TauCeti.arakelovMulHeight` of its Plücker point, that is, of the Plücker coordinates of any
+basis of $`U`. It differs from the relative sup height {name}`Submodule.relativeSubspaceHeight` only
+at the infinite places, where it uses the Euclidean norm of the Plücker vector instead of its
+maximum norm. The zero subspace and the whole space have height $`1`, and a line has the height of
+any nonzero vector spanning it.
 
-Comparing the two norms at the infinite places, for `U` of dimension `k` and `n = #ι`,
-`relativeSubspaceHeight U ≤ relativeSubspaceArakelovHeight U` and
-`relativeSubspaceArakelovHeight U ≤ √(n.choose k) ^ [K : ℚ] · relativeSubspaceHeight U`, since the
-Plücker vector has `n.choose k` coordinates. The first bound transfers the Northcott property of
-the sup height: `K^ι` has finitely many subspaces of bounded Arakelov height, of all dimensions
-together.
+Comparing the two norms at the infinite places, for $`U` of dimension $`k` and $`n = \#\iota`,
+$`\operatorname{relativeSubspaceHeight}(U) \le \operatorname{relativeSubspaceArakelovHeight}(U)` and
+$`\operatorname{relativeSubspaceArakelovHeight}(U) \le \sqrt{\binom{n}{k}}^{[K : \mathbb{Q}]} \cdot \operatorname{relativeSubspaceHeight}(U)`,
+since the Plücker vector has $`\binom{n}{k}` coordinates. The first bound transfers the Northcott
+property of the sup height: $`K^{\iota}` has finitely many subspaces of bounded Arakelov height, of
+all dimensions together.
 
-The absolute height `Submodule.subspaceHeight U` is the `[K : ℚ]`-th root of the relative Arakelov
-height, equivalently the absolute Euclidean height `TauCeti.height2` of the Plücker coordinates of
-any basis of `U`. This is the height of a subspace in Evertse–Ferretti's quantitative Subspace
-Theorem. It inherits the Northcott property.
+The absolute height {name}`Submodule.subspaceHeight` of $`U` is the $`[K : \mathbb{Q}]`-th root of
+the relative Arakelov height, equivalently the absolute Euclidean height {name}`TauCeti.height2` of
+the Plücker coordinates of any basis of $`U`. This is the height of a subspace in Evertse–Ferretti's
+quantitative Subspace Theorem. It inherits the Northcott property.
 
-The orthogonal complement of `U` for the dot product, `Submodule.euclideanDual`, has the same
-relative Arakelov height and the same absolute height as `U`, since its Plücker coordinates are
-the complementary Plücker coordinates of `U` up to a common nonzero factor and signs. Over `ℚ`,
-the plane in `ℚ³` orthogonal to `(1, 2, 2)` has absolute height `3`, the Euclidean norm of
-`(1, 2, 2)`.
+The orthogonal complement of $`U` for the dot product, {name}`Submodule.euclideanDual`, has the same
+relative Arakelov height and the same absolute height as $`U`, since its Plücker coordinates are the
+complementary Plücker coordinates of $`U` up to a common nonzero factor and signs. Over
+$`\mathbb{Q}`, the plane in $`\mathbb{Q}^3` orthogonal to $`(1, 2, 2)` has absolute height $`3`, the
+Euclidean norm of $`(1, 2, 2)`.
 
 ## Main definitions
 
-* `Submodule.relativeSubspaceArakelovHeight U`: the relative Arakelov height of `U`.
-* `Submodule.relativeSubspaceArakelovLogHeight U`: its logarithm.
-* `Submodule.subspaceHeight U`: the absolute Euclidean height of `U`.
-* `Submodule.subspaceLogHeight U`: its logarithm.
+* {name}`Submodule.relativeSubspaceArakelovHeight` of $`U`: the relative Arakelov height of $`U`.
+* $`\operatorname{relativeSubspaceArakelovLogHeight}(U)`: its logarithm.
+* {name}`Submodule.subspaceHeight` of $`U`: the absolute Euclidean height of $`U`.
+* $`\operatorname{subspaceLogHeight}(U)`: its logarithm.
 
 ## Main results
 
-* `Submodule.relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker`: the height of `U` is
-  the Arakelov height of the Plücker coordinates of any basis of `U`.
-* `Submodule.relativeSubspaceHeight_le_relativeSubspaceArakelovHeight` and
-  `Submodule.relativeSubspaceArakelovHeight_le_sqrt_choose_pow_mul_relativeSubspaceHeight`: the
-  comparison with the relative sup height.
-* `Submodule.instNorthcottRelativeSubspaceArakelovHeight` and
-  `Submodule.instNorthcottRelativeSubspaceArakelovLogHeight`: the Northcott property.
-* `Submodule.subspaceHeight_eq_height2_plucker`: the absolute height of `U` is the absolute
-  Euclidean height of the Plücker coordinates of any basis of `U`.
-* `Submodule.relativeSubspaceHeight_rpow_le_subspaceHeight` and
-  `Submodule.subspaceHeight_le_sqrt_choose_mul_relativeSubspaceHeight_rpow`: the comparison with
-  the absolute sup height, with their logarithmic forms.
-* `Submodule.relativeSubspaceArakelovHeight_euclideanDual` and
-  `Submodule.subspaceHeight_euclideanDual`: the orthogonal complement of `U` for the dot product
-  has the height of `U`, with their logarithmic forms.
-* `Matrix.subspaceHeight_ker_mulVecLin`: Hodge duality for matrices, equating the absolute
-  Euclidean height of `ker A` with that of the row space of `A`.
-* `Submodule.finite_subspaceHeight_le`, `Submodule.instNorthcottSubspaceHeight` and
-  `Submodule.instNorthcottSubspaceLogHeight`: Northcott's theorem for the absolute height.
+* {forward}`Submodule.relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker`: the height of
+  $`U` is the Arakelov height of the Plücker coordinates of any basis of $`U`.
+* {forward}`Submodule.relativeSubspaceHeight_le_relativeSubspaceArakelovHeight` and
+  {forward}`Submodule.relativeSubspaceArakelovHeight_le_sqrt_choose_pow_mul_relativeSubspaceHeight`:
+  the comparison with the relative sup height.
+* {forward}`Submodule.instNorthcottRelativeSubspaceArakelovHeight` and
+  {forward}`Submodule.instNorthcottRelativeSubspaceArakelovLogHeight`: the Northcott property.
+* {forward}`Submodule.subspaceHeight_eq_height2_plucker`: the absolute height of $`U` is the
+  absolute Euclidean height of the Plücker coordinates of any basis of $`U`.
+* {forward}`Submodule.relativeSubspaceHeight_rpow_le_subspaceHeight` and
+  {forward}`Submodule.subspaceHeight_le_sqrt_choose_mul_relativeSubspaceHeight_rpow`: the comparison
+  with the absolute sup height, with their logarithmic forms.
+* {forward}`Submodule.relativeSubspaceArakelovHeight_euclideanDual` and
+  {forward}`Submodule.subspaceHeight_euclideanDual`: the orthogonal complement of $`U` for the dot
+  product has the height of $`U`, with their logarithmic forms.
+* {forward}`Matrix.subspaceHeight_ker_mulVecLin`: Hodge duality for matrices, equating the absolute
+  Euclidean height of $`\ker A` with that of the row space of $`A`.
+* {forward}`Submodule.finite_subspaceHeight_le`, {forward}`Submodule.instNorthcottSubspaceHeight`
+  and {forward}`Submodule.instNorthcottSubspaceLogHeight`: Northcott's theorem for the absolute
+  height.
 
 ## References
 
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1 and §6.3.
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of
-  Math. **85** (1967), 430–472.
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of
+  Math. *85* (1967), 430–472.
 -/
 
 public noncomputable section
@@ -82,14 +87,14 @@ open Height TauCeti Set Module NumberField
 variable {ι K : Type*} [LinearOrder ι] [Finite ι] [Field K] [NumberField K]
   (U : Submodule K (ι → K))
 
-/-- The relative Arakelov height of a subspace `U` of `ι → K`: the relative Euclidean projective
-height `TauCeti.arakelovMulHeight` of the Plücker coordinates of any basis of `U`
-(`relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker`). -/
+/-- The relative Arakelov height of a subspace {lean}`U` of $`\iota \to K`: the relative Euclidean
+projective height {name}`TauCeti.arakelovMulHeight` of the Plücker coordinates of any basis of
+{lean}`U` ({forward}`relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker`). -/
 def relativeSubspaceArakelovHeight : ℝ :=
   arakelovMulHeight (relativePluckerPoint U).rep
 
-/-- The relative logarithmic Arakelov height of a subspace `U` of `ι → K`: the logarithm of
-`relativeSubspaceArakelovHeight U`. -/
+/-- The relative logarithmic Arakelov height of a subspace {lean}`U` of $`\iota \to K`: the
+logarithm of {lean}`relativeSubspaceArakelovHeight U`. -/
 def relativeSubspaceArakelovLogHeight : ℝ :=
   arakelovLogHeight (relativePluckerPoint U).rep
 
@@ -99,8 +104,8 @@ theorem relativeSubspaceArakelovLogHeight_eq_log_relativeSubspaceArakelovHeight 
   arakelovLogHeight_eq_log_arakelovMulHeight _
 
 variable {U} in
-/-- The relative Arakelov height of `U` is the Arakelov height of the Plücker coordinates of any
-basis of `U`. -/
+/-- The relative Arakelov height of {lean}`U` is the Arakelov height of the Plücker coordinates of
+any basis of {lean}`U`. -/
 theorem relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker {p : ℕ}
     (b : Basis (Fin p) K U) :
     relativeSubspaceArakelovHeight U = arakelovMulHeight (plucker fun i ↦ (b i : ι → K)) := by
@@ -112,8 +117,8 @@ theorem relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker {p : ℕ}
     arakelovMulHeight_smul _ a.ne_zero]
 
 variable {U} in
-/-- The relative logarithmic Arakelov height of `U` is the logarithmic Arakelov height of the
-Plücker coordinates of any basis of `U`. -/
+/-- The relative logarithmic Arakelov height of {lean}`U` is the logarithmic Arakelov height of the
+Plücker coordinates of any basis of {lean}`U`. -/
 theorem relativeSubspaceArakelovLogHeight_eq_arakelovLogHeight_plucker {p : ℕ}
     (b : Basis (Fin p) K U) :
     relativeSubspaceArakelovLogHeight U = arakelovLogHeight (plucker fun i ↦ (b i : ι → K)) := by
@@ -137,7 +142,7 @@ theorem relativeSubspaceArakelovLogHeight_span_range {p : ℕ} {x : Fin p → ι
   rw [relativeSubspaceArakelovLogHeight_eq_log_relativeSubspaceArakelovHeight,
     relativeSubspaceArakelovHeight_span_range hx, arakelovLogHeight_eq_log_arakelovMulHeight]
 
-/-- The relative Arakelov height of a subspace is at least `1`. -/
+/-- The relative Arakelov height of a subspace is at least $`1`. -/
 theorem one_le_relativeSubspaceArakelovHeight : 1 ≤ relativeSubspaceArakelovHeight U :=
   one_le_arakelovMulHeight _
 
@@ -156,9 +161,9 @@ theorem relativeSubspaceHeight_le_relativeSubspaceArakelovHeight :
     relativeSubspaceArakelovHeight_eq_arakelovMulHeight_plucker (finBasis K U)]
   exact mulHeight_le_arakelovMulHeight _
 
-/-- The relative Arakelov height of a subspace `U` of dimension `k` is at most
-`√(#ι.choose k) ^ [K : ℚ]` times its relative sup height: its Plücker vector has `#ι.choose k`
-coordinates. -/
+/-- The relative Arakelov height of a subspace {lean}`U` of dimension $`k` is at most
+$`\sqrt{\binom{\#\iota}{k}}^{[K : \mathbb{Q}]}` times its relative sup height: its Plücker vector
+has $`\binom{\#\iota}{k}` coordinates. -/
 theorem relativeSubspaceArakelovHeight_le_sqrt_choose_pow_mul_relativeSubspaceHeight :
     relativeSubspaceArakelovHeight U ≤
       √((Nat.card ι).choose (finrank K U)) ^ finrank ℚ K * relativeSubspaceHeight U := by
@@ -182,8 +187,8 @@ theorem relativeSubspaceLogHeight_le_relativeSubspaceArakelovLogHeight :
   exact Real.log_le_log (relativeSubspaceHeight_pos U)
     (relativeSubspaceHeight_le_relativeSubspaceArakelovHeight U)
 
-/-- The relative logarithmic Arakelov height of a subspace `U` of dimension `k` exceeds its
-relative logarithmic sup height by at most `[K : ℚ] / 2 · log (#ι.choose k)`. -/
+/-- The relative logarithmic Arakelov height of a subspace {lean}`U` of dimension $`k` exceeds its
+relative logarithmic sup height by at most $`[K : \mathbb{Q}] / 2 \cdot \log \binom{\#\iota}{k}`. -/
 theorem relativeSubspaceArakelovLogHeight_le_mul_log_choose_add_relativeSubspaceLogHeight :
     relativeSubspaceArakelovLogHeight U ≤
       finrank ℚ K / 2 * Real.log ((Nat.card ι).choose (finrank K U)) +
@@ -193,7 +198,7 @@ theorem relativeSubspaceArakelovLogHeight_le_mul_log_choose_add_relativeSubspace
     ← powersetCard.card]
   exact arakelovLogHeight_le_mul_log_natCard_add_logHeight _
 
-/-- The zero subspace has relative Arakelov height `1`. -/
+/-- The zero subspace has relative Arakelov height $`1`. -/
 @[simp]
 theorem relativeSubspaceArakelovHeight_bot :
     relativeSubspaceArakelovHeight (⊥ : Submodule K (ι → K)) = 1 := by
@@ -201,7 +206,7 @@ theorem relativeSubspaceArakelovHeight_bot :
   simpa using relativeSubspaceArakelovHeight_le_sqrt_choose_pow_mul_relativeSubspaceHeight
     (⊥ : Submodule K (ι → K))
 
-/-- The whole space has relative Arakelov height `1`. -/
+/-- The whole space has relative Arakelov height $`1`. -/
 @[simp]
 theorem relativeSubspaceArakelovHeight_top :
     relativeSubspaceArakelovHeight (⊤ : Submodule K (ι → K)) = 1 := by
@@ -211,13 +216,13 @@ theorem relativeSubspaceArakelovHeight_top :
     relativeSubspaceArakelovHeight_le_sqrt_choose_pow_mul_relativeSubspaceHeight
       (⊤ : Submodule K (ι → K))
 
-/-- The zero subspace has relative logarithmic Arakelov height `0`. -/
+/-- The zero subspace has relative logarithmic Arakelov height $`0`. -/
 @[simp]
 theorem relativeSubspaceArakelovLogHeight_bot :
     relativeSubspaceArakelovLogHeight (⊥ : Submodule K (ι → K)) = 0 := by
   simp [relativeSubspaceArakelovLogHeight_eq_log_relativeSubspaceArakelovHeight]
 
-/-- The whole space has relative logarithmic Arakelov height `0`. -/
+/-- The whole space has relative logarithmic Arakelov height $`0`. -/
 @[simp]
 theorem relativeSubspaceArakelovLogHeight_top :
     relativeSubspaceArakelovLogHeight (⊤ : Submodule K (ι → K)) = 0 := by
@@ -246,8 +251,8 @@ theorem relativeSubspaceArakelovLogHeight_span_singleton (x : ι → K) :
   rw [relativeSubspaceArakelovLogHeight_eq_log_relativeSubspaceArakelovHeight,
     relativeSubspaceArakelovHeight_span_singleton, arakelovLogHeight_eq_log_arakelovMulHeight]
 
-/-- **Duality of heights.** The orthogonal complement of a subspace `U` of `ι → K` for the dot
-product has the relative Arakelov height of `U`. -/
+/-- *Duality of heights.* The orthogonal complement of a subspace {lean}`U` of $`\iota \to K` for
+the dot product has the relative Arakelov height of {lean}`U`. -/
 @[simp]
 theorem relativeSubspaceArakelovHeight_euclideanDual [Fintype ι] :
     relativeSubspaceArakelovHeight U.euclideanDual = relativeSubspaceArakelovHeight U := by
@@ -263,16 +268,16 @@ theorem relativeSubspaceArakelovHeight_euclideanDual [Fintype ι] :
   -- The tuple `fun t ↦ c * plucker _ (compl _ t)` is `c • (plucker _ ∘ compl _)` pointwise.
   exact (arakelovMulHeight_smul _ hc).trans (arakelovMulHeight_comp_equiv _ _)
 
-/-- The orthogonal complement of a subspace `U` of `ι → K` for the dot product has the relative
-logarithmic Arakelov height of `U`. -/
+/-- The orthogonal complement of a subspace {lean}`U` of $`\iota \to K` for the dot product has the
+relative logarithmic Arakelov height of {lean}`U`. -/
 @[simp]
 theorem relativeSubspaceArakelovLogHeight_euclideanDual [Fintype ι] :
     relativeSubspaceArakelovLogHeight U.euclideanDual = relativeSubspaceArakelovLogHeight U := by
   simp [relativeSubspaceArakelovLogHeight_eq_log_relativeSubspaceArakelovHeight]
 
-/-- The relative Arakelov height of subspaces has the Northcott property: for every `B` there are
-finitely many subspaces of `ι → K` of relative Arakelov height at most `B`, of all dimensions
-together. -/
+/-- The relative Arakelov height of subspaces has the Northcott property: for every $`B` there are
+finitely many subspaces of $`\iota \to K` of relative Arakelov height at most $`B`, of all
+dimensions together. -/
 instance instNorthcottRelativeSubspaceArakelovHeight :
     Northcott (relativeSubspaceArakelovHeight (ι := ι) (K := K)) where
   finite_le B := (Northcott.finite_le (h := relativeSubspaceHeight (ι := ι) (K := K)) B).subset
@@ -290,14 +295,15 @@ instance instNorthcottRelativeSubspaceArakelovLogHeight :
 
 /-! ### The absolute Euclidean height of a subspace -/
 
-/-- The absolute Euclidean height of a subspace `U` of `ι → K`: the `[K : ℚ]`-th root of its
-relative Arakelov height. It is the absolute Euclidean height `TauCeti.height2` of the Plücker
-coordinates of any basis of `U` (`subspaceHeight_eq_height2_plucker`). -/
+/-- The absolute Euclidean height of a subspace {lean}`U` of $`\iota \to K`: the
+$`[K : \mathbb{Q}]`-th root of its relative Arakelov height. It is the absolute Euclidean height
+{name}`TauCeti.height2` of the Plücker coordinates of any basis of {lean}`U`
+({forward}`subspaceHeight_eq_height2_plucker`). -/
 def subspaceHeight : ℝ :=
   relativeSubspaceArakelovHeight U ^ (finrank ℚ K : ℝ)⁻¹
 
-/-- The absolute logarithmic Euclidean height of a subspace `U` of `ι → K`: the logarithm of
-`subspaceHeight U`. -/
+/-- The absolute logarithmic Euclidean height of a subspace {lean}`U` of $`\iota \to K`: the
+logarithm of {lean}`subspaceHeight U`. -/
 def subspaceLogHeight : ℝ :=
   Real.log (subspaceHeight U)
 
@@ -306,14 +312,14 @@ theorem subspaceLogHeight_eq_log_subspaceHeight :
     subspaceLogHeight U = Real.log (subspaceHeight U) :=
   (rfl)
 
-/-- The relative Arakelov height of a subspace is the `[K : ℚ]`-th power of its absolute
+/-- The relative Arakelov height of a subspace is the $`[K : \mathbb{Q}]`-th power of its absolute
 height. -/
 theorem subspaceHeight_pow_finrank :
     subspaceHeight U ^ finrank ℚ K = relativeSubspaceArakelovHeight U :=
   Real.rpow_inv_natCast_pow (relativeSubspaceArakelovHeight_pos U).le finrank_pos.ne'
 
 /-- The absolute logarithmic height of a subspace is its relative logarithmic Arakelov height
-divided by `[K : ℚ]`. -/
+divided by $`[K : \mathbb{Q}]`. -/
 theorem subspaceLogHeight_eq_relativeSubspaceArakelovLogHeight_div :
     subspaceLogHeight U = relativeSubspaceArakelovLogHeight U / finrank ℚ K := by
   rw [subspaceLogHeight, subspaceHeight,
@@ -321,8 +327,8 @@ theorem subspaceLogHeight_eq_relativeSubspaceArakelovLogHeight_div :
     Real.log_rpow (relativeSubspaceArakelovHeight_pos U), inv_mul_eq_div]
 
 variable {U} in
-/-- The absolute height of `U` is the absolute Euclidean height of the Plücker coordinates of any
-basis of `U`. -/
+/-- The absolute height of {lean}`U` is the absolute Euclidean height of the Plücker coordinates of
+any basis of {lean}`U`. -/
 theorem subspaceHeight_eq_height2_plucker {p : ℕ} (b : Basis (Fin p) K U) :
     subspaceHeight U = height2 (plucker fun i ↦ (b i : ι → K)) := by
   have h := arakelovMulHeight_eq_height2 (plucker fun i ↦ (b i : ι → K))
@@ -336,7 +342,7 @@ theorem subspaceHeight_span_range {p : ℕ} {x : Fin p → ι → K} (hx : Linea
   rw [subspaceHeight_eq_height2_plucker (Basis.span hx)]
   simp_rw [Basis.coe_span_apply]
 
-/-- The absolute height of a subspace is at least `1`. -/
+/-- The absolute height of a subspace is at least $`1`. -/
 theorem one_le_subspaceHeight : 1 ≤ subspaceHeight U :=
   Real.one_le_rpow (one_le_relativeSubspaceArakelovHeight U) (by positivity)
 
@@ -348,22 +354,22 @@ theorem subspaceHeight_pos : 0 < subspaceHeight U :=
 theorem subspaceLogHeight_nonneg : 0 ≤ subspaceLogHeight U :=
   Real.log_nonneg (one_le_subspaceHeight U)
 
-/-- The zero subspace has absolute height `1`. -/
+/-- The zero subspace has absolute height $`1`. -/
 @[simp]
 theorem subspaceHeight_bot : subspaceHeight (⊥ : Submodule K (ι → K)) = 1 := by
   simp [subspaceHeight]
 
-/-- The whole space has absolute height `1`. -/
+/-- The whole space has absolute height $`1`. -/
 @[simp]
 theorem subspaceHeight_top : subspaceHeight (⊤ : Submodule K (ι → K)) = 1 := by
   simp [subspaceHeight]
 
-/-- The zero subspace has absolute logarithmic height `0`. -/
+/-- The zero subspace has absolute logarithmic height $`0`. -/
 @[simp]
 theorem subspaceLogHeight_bot : subspaceLogHeight (⊥ : Submodule K (ι → K)) = 0 := by
   simp [subspaceLogHeight]
 
-/-- The whole space has absolute logarithmic height `0`. -/
+/-- The whole space has absolute logarithmic height $`0`. -/
 @[simp]
 theorem subspaceLogHeight_top : subspaceLogHeight (⊤ : Submodule K (ι → K)) = 0 := by
   simp [subspaceLogHeight]
@@ -385,29 +391,30 @@ theorem subspaceLogHeight_span_singleton (x : ι → K) :
   · simp
   rw [subspaceLogHeight, subspaceHeight_span_singleton hx]
 
-/-- **Duality of heights**, Evertse–Ferretti (6.13). The orthogonal complement of a subspace `U` of
-`ι → K` for the dot product has the absolute height of `U`. -/
+/-- *Duality of heights*, Evertse–Ferretti (6.13). The orthogonal complement of a subspace {lean}`U`
+of $`\iota \to K` for the dot product has the absolute height of {lean}`U`. -/
 @[simp]
 theorem subspaceHeight_euclideanDual [Fintype ι] :
     subspaceHeight U.euclideanDual = subspaceHeight U := by
   simp [subspaceHeight]
 
-/-- The orthogonal complement of a subspace `U` of `ι → K` for the dot product has the absolute
-logarithmic height of `U`. -/
+/-- The orthogonal complement of a subspace {lean}`U` of $`\iota \to K` for the dot product has the
+absolute logarithmic height of {lean}`U`. -/
 @[simp]
 theorem subspaceLogHeight_euclideanDual [Fintype ι] :
     subspaceLogHeight U.euclideanDual = subspaceLogHeight U := by
   simp [subspaceLogHeight]
 
-/-- The absolute sup height of a subspace, the `[K : ℚ]`-th root of its relative sup height, is at
-most its absolute Euclidean height. -/
+/-- The absolute sup height of a subspace, the $`[K : \mathbb{Q}]`-th root of its relative sup
+height, is at most its absolute Euclidean height. -/
 theorem relativeSubspaceHeight_rpow_le_subspaceHeight :
     relativeSubspaceHeight U ^ (finrank ℚ K : ℝ)⁻¹ ≤ subspaceHeight U :=
   Real.rpow_le_rpow (relativeSubspaceHeight_pos U).le
     (relativeSubspaceHeight_le_relativeSubspaceArakelovHeight U) (by positivity)
 
-/-- The absolute Euclidean height of a subspace `U` of dimension `k` is at most `√(#ι.choose k)`
-times its absolute sup height, the `[K : ℚ]`-th root of its relative sup height. -/
+/-- The absolute Euclidean height of a subspace {lean}`U` of dimension $`k` is at most
+$`\sqrt{\binom{\#\iota}{k}}` times its absolute sup height, the $`[K : \mathbb{Q}]`-th root of its
+relative sup height. -/
 theorem subspaceHeight_le_sqrt_choose_mul_relativeSubspaceHeight_rpow :
     subspaceHeight U ≤
       √((Nat.card ι).choose (finrank K U)) * relativeSubspaceHeight U ^ (finrank ℚ K : ℝ)⁻¹ := by
@@ -423,15 +430,15 @@ theorem subspaceHeight_le_sqrt_choose_mul_relativeSubspaceHeight_rpow :
           Real.pow_rpow_inv_natCast (Real.sqrt_nonneg _) hd]
 
 /-- The absolute logarithmic sup height of a subspace, its relative logarithmic sup height divided
-by `[K : ℚ]`, is at most its absolute logarithmic Euclidean height. -/
+by $`[K : \mathbb{Q}]`, is at most its absolute logarithmic Euclidean height. -/
 theorem relativeSubspaceLogHeight_div_le_subspaceLogHeight :
     relativeSubspaceLogHeight U / finrank ℚ K ≤ subspaceLogHeight U := by
   rw [subspaceLogHeight_eq_relativeSubspaceArakelovLogHeight_div]
   exact div_le_div_of_nonneg_right
     (relativeSubspaceLogHeight_le_relativeSubspaceArakelovLogHeight U) (Nat.cast_nonneg _)
 
-/-- The absolute logarithmic Euclidean height of a subspace `U` of dimension `k` exceeds its
-absolute logarithmic sup height by at most `log (#ι.choose k) / 2`. -/
+/-- The absolute logarithmic Euclidean height of a subspace {lean}`U` of dimension $`k` exceeds its
+absolute logarithmic sup height by at most $`\log \binom{\#\iota}{k} / 2`. -/
 theorem subspaceLogHeight_le_log_choose_div_two_add_relativeSubspaceLogHeight_div :
     subspaceLogHeight U ≤
       Real.log ((Nat.card ι).choose (finrank K U)) / 2 +
@@ -441,8 +448,8 @@ theorem subspaceLogHeight_le_log_choose_div_two_add_relativeSubspaceLogHeight_di
   exact (relativeSubspaceArakelovLogHeight_le_mul_log_choose_add_relativeSubspaceLogHeight
     U).trans_eq (by field_simp)
 
-/-- **Northcott's theorem for subspaces** (Schmidt): for every `B` there are finitely many
-subspaces of `ι → K` of absolute height at most `B`, of all dimensions together. -/
+/-- *Northcott's theorem for subspaces* (Schmidt): for every {lean}`B` there are finitely many
+subspaces of $`\iota \to K` of absolute height at most {lean}`B`, of all dimensions together. -/
 theorem finite_subspaceHeight_le (B : ℝ) :
     {U : Submodule K (ι → K) | subspaceHeight U ≤ B}.Finite :=
   (Northcott.finite_le (h := relativeSubspaceArakelovHeight (ι := ι) (K := K))
@@ -467,8 +474,9 @@ open Submodule
 
 variable {m ι K : Type*} [LinearOrder ι] [Fintype ι] [Field K] [NumberField K]
 
-/-- **Hodge duality for matrix kernels.** The absolute Euclidean height of `ker A` equals the
-absolute Euclidean height of the row space of `A`, without any rank assumption on `A`. -/
+/-- *Hodge duality for matrix kernels.* The absolute Euclidean height of $`\ker A` equals the
+absolute Euclidean height of the row space of {lean}`A`, without any rank assumption on {lean}`A`.
+-/
 theorem subspaceHeight_ker_mulVecLin (A : Matrix m ι K) :
     (LinearMap.ker A.mulVecLin).subspaceHeight = (span K (Set.range A.row)).subspaceHeight := by
   rw [← subspaceHeight_euclideanDual (span K (Set.range A.row))]
@@ -480,14 +488,15 @@ theorem subspaceHeight_ker_mulVecLin (A : Matrix m ι K) :
 
 end Matrix
 
-/-! Over `ℚ` there are finitely many subspaces of bounded relative logarithmic Arakelov height. -/
+/-! Over $`\mathbb{Q}` there are finitely many subspaces of bounded relative logarithmic Arakelov
+height. -/
 
 example (B : ℝ) :
     {U : Submodule ℚ (Fin 3 → ℚ) | U.relativeSubspaceArakelovLogHeight ≤ B}.Finite :=
   Northcott.finite_le B
 
-/-! Over `ℚ`, the line spanned by `(2, 2)` has absolute height `√2`: no primitive spanning vector
-is needed. -/
+/-! Over $`\mathbb{Q}`, the line spanned by $`(2, 2)` has absolute height $`\sqrt{2}`: no primitive
+spanning vector is needed. -/
 
 open TauCeti NumberField in
 example : (ℚ ∙ ![(2 : ℚ), 2]).subspaceHeight = √2 := by
@@ -499,8 +508,8 @@ example : (ℚ ∙ ![(2 : ℚ), 2]).subspaceHeight = √2 := by
   simp [InfinitePlace.mult, hw, Real.sqrt_eq_rpow, Fintype.card_eq_nat_card,
     -Nat.card_eq_fintype_card, Nat.card_fin]
 
-/-! Over `ℚ`, the plane in `ℚ³` orthogonal to `(1, 2, 2)` has absolute height `3`, the Euclidean
-norm of `(1, 2, 2)`. -/
+/-! Over $`\mathbb{Q}`, the plane in $`\mathbb{Q}^3` orthogonal to $`(1, 2, 2)` has absolute height
+$`3`, the Euclidean norm of $`(1, 2, 2)`. -/
 
 open TauCeti NumberField in
 example : (ℚ ∙ ![(1 : ℚ), 2, 2]).euclideanDual.subspaceHeight = 3 := by
@@ -525,7 +534,7 @@ example : (ℚ ∙ ![(1 : ℚ), 2, 2]).euclideanDual.subspaceHeight = 3 := by
     norm_num
   simp [InfinitePlace.mult, hw, hfin, hsum, h3]
 
-/-! Over `ℚ` there are finitely many subspaces of bounded absolute logarithmic height. -/
+/-! Over $`\mathbb{Q}` there are finitely many subspaces of bounded absolute logarithmic height. -/
 
 example (B : ℝ) : {U : Submodule ℚ (Fin 3 → ℚ) | U.subspaceLogHeight ≤ B}.Finite :=
   Northcott.finite_le B

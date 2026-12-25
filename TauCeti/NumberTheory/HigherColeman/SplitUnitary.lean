@@ -7,48 +7,55 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.MaximalParabolic
 public import TauCeti.NumberTheory.HigherColeman.BundleWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight dictionary of split `U(n, 1)`
+# The weight dictionary of split $`U(n, 1)`
 
-At a prime that splits in its imaginary quadratic field, the unitary group of signature `(n, 1)`
-becomes `GL_(n+1)`, and the Levi subgroup of its Hodge parabolic is `M = GL_n × GL_1`, whose simple
-roots are the simple roots `e_k - e_(k+1)` of `GL_(n+1)` but the last one. This file works out the
-weights of higher Coleman theory for this datum, in the rational root pairing
-`TauCeti.GeneralLinear.rationalRootPairing n`, where the Weyl group acts by permuting coordinates,
-`(w x)_a = x_(w⁻¹ a)`.
+At a prime that splits in its imaginary quadratic field, the unitary group of signature $`(n, 1)`
+becomes $`\operatorname{GL}_{n+1}`, and the Levi subgroup of its Hodge parabolic is
+$`M = \operatorname{GL}_n \times \operatorname{GL}_1`, whose simple roots are the simple roots
+$`e_k - e_{k+1}` of $`\operatorname{GL}_{n+1}` but the last one. This file works out the weights of
+higher Coleman theory for this datum, in the rational root pairing
+{forward_lean}`TauCeti.GeneralLinear.rationalRootPairing n`, where the Weyl group acts by permuting
+coordinates, $`(w x)_a = x_{w^{-1} a}`.
 
-* The minimal elements of the cosets `W_M w` are the `n + 1` permutations `w_r`, `r = 0, …, n`,
-  of length `r` (`TauCeti.GeneralLinear.MaximalParabolic.kostantRep`).
-* For a dominant weight `ν`, the bundle weight `κ_r = -w₀,M w_r (ν + ρ) - ρ` is dominant for `M`,
-  and `w_r`, of length `r`, is the only stratum compatible with it, `C_{κ_r}⁺ = {w_r}`. For
-  integral `ν` it is integral, although `ρ = (n/2, n/2 - 1, …, -n/2)` need not be.
-* Serre duality exchanges `κ_r(ν)` and `κ_(n-r)(-w₀ ν)`.
+* The minimal elements of the cosets $`W_M w` are the $`n + 1` permutations $`w_r`,
+  $`r = 0, \ldots, n`, of length $`r` ({name}`TauCeti.GeneralLinear.MaximalParabolic.kostantRep`).
+* For a dominant weight $`\nu`, the bundle weight $`\kappa_r = -w_0,M w_r (\nu + \rho) - \rho` is
+  dominant for $`M`, and $`w_r`, of length $`r`, is the only stratum compatible with it,
+  $`C_{\kappa_r}^+ = \{w_r\}`. For integral $`\nu` it is integral, although
+  $`\rho = (n/2, n/2 - 1, \ldots, -n/2)` need not be.
+* Serre duality exchanges $`\kappa_r(\nu)` and $`\kappa_{n-r}(-w_0 \nu)`.
 
-These are statements about weights and Weyl groups only: the cohomology of the strata, and with
-it the slope bounds and the Serre duality of cohomology, needs the geometry of the Shimura variety
-and is not treated here. The file ends with examples for `GL₂` and for `GL₃` with `ν = (4, 2, 0)`,
-including the two conventions for the action of the Weyl group, and with the compatible strata of
-the integral weights `κ = (κ₀, κ₁)` of `GL₂` with `κ₁ - κ₀ ≠ 1`.
+These are statements about weights and Weyl groups only: the cohomology of the strata, and with it
+the slope bounds and the Serre duality of cohomology, needs the geometry of the Shimura variety and
+is not treated here. The file ends with examples for $`\operatorname{GL}_2` and for
+$`\operatorname{GL}_3` with $`\nu = (4, 2, 0)`, including the two conventions for the action of the
+Weyl group, and with the compatible strata of the integral weights $`\kappa = (\kappa_0, \kappa_1)`
+of $`\operatorname{GL}_2` with $`\kappa_1 - \kappa_0 \ne 1`.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.stratumBundleWeight_integralWeight`: the bundle weights of `GL_(n+1)`
-  take integral weights to integral weights.
-* `TauCeti.SplitUnitary.stratumBundleWeight_kostantRep_integralWeight`: `κ_r` in coordinates.
-* `TauCeti.SplitUnitary.coroot'_stratumBundleWeight_kostantRep_nonneg`: `κ_r` is dominant for
-  `M`.
-* `TauCeti.SplitUnitary.plusCompatibleStrata_stratumBundleWeight_kostantRep`:
-  `C_{κ_r}⁺ = {w_r}`.
-* `TauCeti.SplitUnitary.serreDualWeight_stratumBundleWeight_kostantRep`:
-  `κ_r(ν)^∨ = κ_(n-r)(-w₀ ν)`.
-* `TauCeti.SplitUnitary.plusCompatibleStrata_one_of_two_le`,
-  `TauCeti.SplitUnitary.plusCompatibleStrata_one_of_le_zero`: the compatible stratum of an
-  integral weight of `GL₂`.
+* {forward}`TauCeti.GeneralLinear.stratumBundleWeight_integralWeight`: the bundle weights of
+  $`\operatorname{GL}_{n+1}` take integral weights to integral weights.
+* {forward}`TauCeti.SplitUnitary.stratumBundleWeight_kostantRep_integralWeight`: $`\kappa_r` in
+  coordinates.
+* {forward}`TauCeti.SplitUnitary.coroot'_stratumBundleWeight_kostantRep_nonneg`: $`\kappa_r` is
+  dominant for $`M`.
+* {forward}`TauCeti.SplitUnitary.plusCompatibleStrata_stratumBundleWeight_kostantRep`:
+  $`C_{\kappa_r}^+ = \{w_r\}`.
+* {forward}`TauCeti.SplitUnitary.serreDualWeight_stratumBundleWeight_kostantRep`:
+  $`\kappa_r(\nu)^\vee = \kappa_{n-r}(-w_0 \nu)`.
+* {forward}`TauCeti.SplitUnitary.plusCompatibleStrata_one_of_two_le`,
+  {forward}`TauCeti.SplitUnitary.plusCompatibleStrata_one_of_le_zero`: the compatible stratum of an
+  integral weight of $`\operatorname{GL}_2`.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, §1.1.
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, §1.1.
 -/
 
 public section
@@ -62,9 +69,9 @@ namespace TauCeti.GeneralLinear
 
 variable {n : ℕ}
 
-/-- **Bundle weights of integral weights are integral** for `GL_(n+1)`: the coordinate of
-`κ_w(x) = -w₀ w (x + ρ) - ρ` at `a` is `b + a - n - x_b`, for `b = σ⁻¹ a` and `σ` the permutation
-of `w₀ w`. -/
+/-- *Bundle weights of integral weights are integral* for $`\operatorname{GL}_{n+1}`: the coordinate
+of $`\kappa_w(x) = -w_0 w (x + \rho) - \rho` at $`a` is $`b + a - n - x_b`, for $`b = \sigma^{-1} a`
+and $`\sigma` the permutation of $`w_0 w`. -/
 theorem stratumBundleWeight_integralWeight (w₀ w : (rationalRootPairing.{u} n).weylGroup)
     (x : Fin (n + 1) → ℤ) :
     stratumBundleWeight _ (rationalRootBase n) w₀ w (integralWeight x) =
@@ -92,9 +99,9 @@ variable {n : ℕ}
 
 /-! ### The bundle weights -/
 
-/-- **The weights `κ_r` in coordinates.** For an integral weight `x`, `κ_r(x)` is integral: its
-coordinate at `k < n` is `-x_(n-k)` for `k < r` and `-x_(n-1-k) - 1` for `k ≥ r`, and its last
-coordinate is `n - r - x_(n-r)`. -/
+/-- *The weights $`\kappa_r` in coordinates.* For an integral weight {lean}`x`, $`\kappa_r(x)` is
+integral: its coordinate at $`k < n` is $`-x_{n-k}` for $`k < r` and $`-x_{n-1-k} - 1` for
+$`k \ge r`, and its last coordinate is $`n - r - x_{n-r}`. -/
 theorem stratumBundleWeight_kostantRep_integralWeight (r : Fin (n + 1)) (x : Fin (n + 1) → ℤ) :
     stratumBundleWeight _ (rationalRootBase.{u} n) (leviLongestElement n) (kostantRep n r)
         (integralWeight x) =
@@ -122,7 +129,8 @@ theorem stratumBundleWeight_kostantRep_integralWeight (r : Fin (n + 1)) (x : Fin
       simp only [Fin.val_castSucc, Fin.val_rev]
       omega
 
-/-- **`κ_r(ν)` is dominant for `M = GL_n × GL_1`** when `ν` is dominant. -/
+/-- *$`\kappa_r(\nu)` is dominant for $`M = \operatorname{GL}_n \times \operatorname{GL}_1`* when
+{lean}`ν` is dominant. -/
 theorem coroot'_stratumBundleWeight_kostantRep_nonneg (r : Fin (n + 1))
     {ν : ℚ ⊗[ℤ] (ULift.{u} (Fin (n + 1)) →₀ ℤ)}
     (hν : ν ∈ dominantChamber (rationalRootPairing.{u} n) (rationalRootBase n))
@@ -132,9 +140,10 @@ theorem coroot'_stratumBundleWeight_kostantRep_nonneg (r : Fin (n + 1))
   coroot'_stratumBundleWeight_nonneg (leviLongestElement_mem_parabolic n)
     length_le_length_leviLongestElement (isMinimalCosetRep_kostantRep_inv r) hν hj
 
-/-- **`w_r` is the only stratum compatible with `κ_r(ν)`**: `C_{κ_r(ν)}⁺ = {w_r}` when `ν + ρ` is
-strictly dominant, for instance for a dominant `ν`. This stratum has length `ℓ(w_r) = r`
-(`TauCeti.GeneralLinear.MaximalParabolic.length_kostantRep`). -/
+/-- *$`w_r` is the only stratum compatible with $`\kappa_r(\nu)`*: $`C_{\kappa_r(\nu)}^+ = \{w_r\}`
+when $`\nu + \rho` is strictly dominant, for instance for a dominant {lean}`ν`. This stratum has
+length $`\mathcal{l}(w_r) = r` ({name}`TauCeti.GeneralLinear.MaximalParabolic.length_kostantRep`).
+-/
 theorem plusCompatibleStrata_stratumBundleWeight_kostantRep (r : Fin (n + 1))
     {ν : ℚ ⊗[ℤ] (ULift.{u} (Fin (n + 1)) →₀ ℤ)}
     (hν : ν + weylVector _ (rationalRootBase n) ∈
@@ -145,7 +154,8 @@ theorem plusCompatibleStrata_stratumBundleWeight_kostantRep (r : Fin (n + 1))
   plusCompatibleStrata_stratumBundleWeight (leviLongestElement_mul_self n)
     (isMinimalCosetRep_kostantRep_inv r) hν
 
-/-- **Serre duality exchanges `r` and `n - r`**: `κ_r(ν)^∨ = κ_(n-r)(-w₀ ν)`. -/
+/-- *Serre duality exchanges {lean}`r` and $`n - r`*:
+$`\kappa_r(\nu)^\vee = \kappa_{n-r}(-w_0 \nu)`. -/
 theorem serreDualWeight_stratumBundleWeight_kostantRep (r : Fin (n + 1))
     (ν : ℚ ⊗[ℤ] (ULift.{u} (Fin (n + 1)) →₀ ℤ)) :
     serreDualWeight _ (rationalRootBase n) (leviSupport n) (leviLongestElement n)
@@ -157,9 +167,9 @@ theorem serreDualWeight_stratumBundleWeight_kostantRep (r : Fin (n + 1))
     ← leviLongestElement_mul_kostantRep_mul_longestElement,
     stratumBundleWeight_mul_mul_longestElement (leviLongestElement_mul_self n)]
 
-/-! ### Examples for `GL₂` -/
+/-! ### Examples for $`\operatorname{GL}_2` -/
 
-/-- For `GL₂` the Weyl vector is `ρ = (1/2, -1/2)`. -/
+/-- For $`\operatorname{GL}_2` the Weyl vector is $`\rho = (1/2, -1/2)`. -/
 theorem weylVector_rationalRootBase_one :
     weylVector (rationalRootPairing.{u} 1) (rationalRootBase 1) =
       (2⁻¹ : ℚ) • integralWeight ![1, -1] := by
@@ -168,7 +178,7 @@ theorem weylVector_rationalRootBase_one :
   funext a
   fin_cases a <;> decide
 
-/-- For `GL₂` the Levi subgroup `M` is the torus: it has no simple roots. -/
+/-- For $`\operatorname{GL}_2` the Levi subgroup $`M` is the torus: it has no simple roots. -/
 theorem leviSupport_one : leviSupport.{u} 1 = ∅ := by
   ext j
   obtain ⟨k, rfl⟩ := (rationalSupportEquiv.{u} 1).symm.surjective j
@@ -176,18 +186,19 @@ theorem leviSupport_one : leviSupport.{u} 1 = ∅ := by
   fin_cases k
   rfl
 
-/-- For `GL₂` the Weyl group `W_M` of `M` is trivial. -/
+/-- For $`\operatorname{GL}_2` the Weyl group $`W_M` of $`M` is trivial. -/
 theorem parabolic_leviSupport_one :
     (weylCoxeterSystem _ (rationalRootBase.{u} 1)).parabolic (leviSupport 1) = ⊥ := by
   rw [leviSupport_one, CoxeterSystem.parabolic_empty]
 
-/-- For `GL₂`, `w₀,M = 1`. -/
+/-- For $`\operatorname{GL}_2`, $`w_0,M = 1`. -/
 theorem leviLongestElement_one : leviLongestElement.{u} 1 = 1 := by
   have h := leviLongestElement_mem_parabolic.{u} 1
   rwa [parabolic_leviSupport_one, Subgroup.mem_bot] at h
 
-/-- For `GL₂` and `ν = (2, 0)`, `κ_0 = -(5/2, -1/2) - ρ = (-3, 1)` and
-`κ_1 = -(-1/2, 5/2) - ρ = (0, -2)`, on the strata of lengths `ℓ(w_0) = 0` and `ℓ(w_1) = 1`. -/
+/-- For $`\operatorname{GL}_2` and $`\nu = (2, 0)`, $`\kappa_0 = -(5/2, -1/2) - \rho = (-3, 1)` and
+$`\kappa_1 = -(-1/2, 5/2) - \rho = (0, -2)`, on the strata of lengths $`\mathcal{l}(w_0) = 0` and
+$`\mathcal{l}(w_1) = 1`. -/
 theorem stratumBundleWeight_kostantRep_one :
     stratumBundleWeight _ (rationalRootBase.{u} 1) (leviLongestElement 1) (kostantRep 1 0)
         (integralWeight ![2, 0]) = integralWeight ![-3, 1] ∧
@@ -196,8 +207,9 @@ theorem stratumBundleWeight_kostantRep_one :
   simp only [stratumBundleWeight_kostantRep_integralWeight]
   constructor <;> congr 1 <;> funext a <;> fin_cases a <;> decide
 
-/-- The torus weights of the two bundle weights for `GL₂` and `ν = (2, 0)` are both `ν`:
-`ν_(w_0)(κ_0) = -(-5/2, 1/2) - ρ` and `ν_(w_1)(κ_1) = -w_1⁻¹ (1/2, -5/2) - ρ`. -/
+/-- The torus weights of the two bundle weights for $`\operatorname{GL}_2` and $`\nu = (2, 0)` are
+both $`\nu`: $`\nu_{w_0}(\kappa_0) = -(-5/2, 1/2) - \rho` and
+$`\nu_{w_1}(\kappa_1) = -w_1^{-1} (1/2, -5/2) - \rho`. -/
 theorem stratumTorusWeight_kostantRep_one :
     stratumTorusWeight _ (rationalRootBase.{u} 1) (leviLongestElement 1) (kostantRep 1 0)
         (integralWeight ![-3, 1]) = integralWeight ![2, 0] ∧
@@ -208,10 +220,10 @@ theorem stratumTorusWeight_kostantRep_one :
   exact ⟨stratumTorusWeight_stratumBundleWeight (leviLongestElement_mul_self 1) _,
     stratumTorusWeight_stratumBundleWeight (leviLongestElement_mul_self 1) _⟩
 
-/-! ### Examples for `GL₃` -/
+/-! ### Examples for $`\operatorname{GL}_3` -/
 
-/-- For `GL₃` the Weyl vector is `ρ = (1, 0, -1)`, so that `ν + ρ = (5, 2, -1)` for
-`ν = (4, 2, 0)`. -/
+/-- For $`\operatorname{GL}_3` the Weyl vector is $`\rho = (1, 0, -1)`, so that
+$`\nu + \rho = (5, 2, -1)` for $`\nu = (4, 2, 0)`. -/
 theorem weylVector_rationalRootBase_two :
     weylVector (rationalRootPairing.{u} 2) (rationalRootBase 2) = integralWeight ![1, 0, -1] := by
   rw [weylVector_rationalRootBase, inv_smul_eq_iff₀ two_ne_zero, ofNat_smul_eq_nsmul,
@@ -220,8 +232,9 @@ theorem weylVector_rationalRootBase_two :
   funext a
   fin_cases a <;> decide
 
-/-- For `GL₃` and `ν = (4, 2, 0)`, the weights `κ_0`, `κ_1`, `κ_2` are `(-3, -5, 2)`,
-`(0, -5, -1)` and `(0, -2, -4)`, on the strata of lengths `0`, `1` and `2`. -/
+/-- For $`\operatorname{GL}_3` and $`\nu = (4, 2, 0)`, the weights $`\kappa_0`, $`\kappa_1`,
+$`\kappa_2` are $`(-3, -5, 2)`, $`(0, -5, -1)` and $`(0, -2, -4)`, on the strata of lengths $`0`,
+$`1` and $`2`. -/
 theorem stratumBundleWeight_kostantRep_two :
     stratumBundleWeight _ (rationalRootBase.{u} 2) (leviLongestElement 2) (kostantRep 2 0)
         (integralWeight ![4, 2, 0]) = integralWeight ![-3, -5, 2] ∧
@@ -232,15 +245,15 @@ theorem stratumBundleWeight_kostantRep_two :
   simp only [stratumBundleWeight_kostantRep_integralWeight]
   refine ⟨?_, ?_, ?_⟩ <;> congr 1 <;> funext a <;> fin_cases a <;> decide
 
-/-- For `GL₃`, `w_2` has one-line notation `(3, 1, 2)`: it sends the coordinates `0, 1, 2` to
-`2, 0, 1`. -/
+/-- For $`\operatorname{GL}_3`, $`w_2` has one-line notation $`(3, 1, 2)`: it sends the coordinates
+$`0, 1, 2` to $`2, 0, 1`. -/
 theorem rationalWeylGroupEquiv_kostantRep_two_two :
     ⇑(rationalWeylGroupEquiv.{u} 2 (kostantRep 2 2)) = ![2, 0, 1] := by
   rw [rationalWeylGroupEquiv_kostantRep]
   decide
 
-/-- For the action `(w x)_a = x_(w⁻¹ a)`, `w_2` sends `ν + ρ = (5, 2, -1)` to `(2, -1, 5)`, for
-`ν = (4, 2, 0)`. -/
+/-- For the action $`(w x)_a = x_{w^{-1} a}`, $`w_2` sends $`\nu + \rho = (5, 2, -1)` to
+$`(2, -1, 5)`, for $`\nu = (4, 2, 0)`. -/
 theorem kostantRep_two_two_smul_integralWeight :
     kostantRep.{u} 2 2 • integralWeight ![5, 2, -1] = integralWeight ![2, -1, 5] := by
   rw [kostantRep_smul_integralWeight]
@@ -248,8 +261,8 @@ theorem kostantRep_two_two_smul_integralWeight :
   funext a
   fin_cases a <;> decide
 
-/-- The other action, `(w x)_a = x_(w a)`, is the action of `w⁻¹`: it sends `ν + ρ = (5, 2, -1)`
-by `w_2⁻¹` to `(-1, 5, 2)`. -/
+/-- The other action, $`(w x)_a = x_{w a}`, is the action of $`w^{-1}`: it sends
+$`\nu + \rho = (5, 2, -1)` by $`w_2^{-1}` to $`(-1, 5, 2)`. -/
 theorem inv_kostantRep_two_two_smul_integralWeight :
     (kostantRep.{u} 2 2)⁻¹ • integralWeight ![5, 2, -1] = integralWeight ![-1, 5, 2] := by
   rw [inv_smul_eq_iff, kostantRep_smul_integralWeight]
@@ -257,8 +270,8 @@ theorem inv_kostantRep_two_two_smul_integralWeight :
   funext a
   fin_cases a <;> decide
 
-/-- With the other action, `ν = (4, 2, 0)` gives the weight
-`-w₀,M w_2⁻¹ (ν + ρ) - ρ = (-6, 1, -1)`. -/
+/-- With the other action, $`\nu = (4, 2, 0)` gives the weight
+$`-w_0,M w_2^{-1} (\nu + \rho) - \rho = (-6, 1, -1)`. -/
 theorem stratumBundleWeight_inv_kostantRep_two_two :
     stratumBundleWeight _ (rationalRootBase.{u} 2) (leviLongestElement 2) (kostantRep 2 2)⁻¹
       (integralWeight ![4, 2, 0]) = integralWeight ![-6, 1, -1] := by
@@ -270,8 +283,9 @@ theorem stratumBundleWeight_inv_kostantRep_two_two :
   funext a
   fin_cases a <;> decide
 
-/-- The weight `(-6, 1, -1)` of the other action is not dominant for `M`, since `-6 < 1`, unlike
-`κ_2 = (0, -2, -4)` (`TauCeti.SplitUnitary.coroot'_stratumBundleWeight_kostantRep_nonneg`). -/
+/-- The weight $`(-6, 1, -1)` of the other action is not dominant for $`M`, since $`-6 < 1`, unlike
+$`\kappa_2 = (0, -2, -4)`
+({name}`TauCeti.SplitUnitary.coroot'_stratumBundleWeight_kostantRep_nonneg`). -/
 theorem exists_coroot'_stratumBundleWeight_inv_kostantRep_two_two_neg :
     ∃ j ∈ leviSupport.{u} 2, (rationalRootPairing.{u} 2).coroot' j
       (stratumBundleWeight _ (rationalRootBase 2) (leviLongestElement 2) (kostantRep 2 2)⁻¹
@@ -281,14 +295,14 @@ theorem exists_coroot'_stratumBundleWeight_inv_kostantRep_two_two_neg :
   rw [stratumBundleWeight_inv_kostantRep_two_two, coroot'_rationalSupportEquiv_symm_integralWeight]
   norm_num
 
-/-- For `GL₃`, `w_1` is an involution. -/
+/-- For $`\operatorname{GL}_3`, $`w_1` is an involution. -/
 theorem kostantRep_two_one_mul_self : kostantRep.{u} 2 1 * kostantRep 2 1 = 1 := by
   apply (rationalWeylGroupEquiv.{u} 2).injective
   rw [map_mul, rationalWeylGroupEquiv_kostantRep, map_one]
   decide
 
-/-- For both actions, `w_1` sends `ν + ρ = (5, 2, -1)` to `(5, -1, 2)`: the two actions agree on
-the involution `w_1`. -/
+/-- For both actions, $`w_1` sends $`\nu + \rho = (5, 2, -1)` to $`(5, -1, 2)`: the two actions
+agree on the involution $`w_1`. -/
 theorem kostantRep_two_one_smul_integralWeight :
     kostantRep.{u} 2 1 • integralWeight ![5, 2, -1] = integralWeight ![5, -1, 2] ∧
       (kostantRep.{u} 2 1)⁻¹ • integralWeight ![5, 2, -1] = integralWeight ![5, -1, 2] := by
@@ -300,7 +314,7 @@ theorem kostantRep_two_one_smul_integralWeight :
   rw [inv_eq_of_mul_eq_one_right kostantRep_two_one_mul_self]
   exact ⟨h, h⟩
 
-/-- For `GL₃`, `2ρ_nc = (1, 1, -2)`. -/
+/-- For $`\operatorname{GL}_3`, $`2\rho_{nc} = (1, 1, -2)`. -/
 theorem twoParabolicWeylVector_leviSupport_two :
     twoParabolicWeylVector (rationalRootPairing.{u} 2) (rationalRootBase 2) (leviSupport 2) =
       integralWeight ![1, 1, -2] := by
@@ -309,7 +323,7 @@ theorem twoParabolicWeylVector_leviSupport_two :
   funext a
   fin_cases a <;> decide
 
-/-- For `GL₃` and `ν = (4, 2, 0)`, `-w₀ ν = (0, -2, -4)`. -/
+/-- For $`\operatorname{GL}_3` and $`\nu = (4, 2, 0)`, $`-w_0 \nu = (0, -2, -4)`. -/
 theorem neg_longestElement_smul_integralWeight_two :
     -(longestElement (rationalRootPairing.{u} 2) (rationalRootBase 2) •
       integralWeight ![4, 2, 0]) = integralWeight ![0, -2, -4] := by
@@ -318,8 +332,9 @@ theorem neg_longestElement_smul_integralWeight_two :
   funext a
   fin_cases a <;> decide
 
-/-- **Serre duality for `GL₃`**: for `ν = (4, 2, 0)`, `κ_0^∨ = -w₀,M κ_0 - 2ρ_nc` is
-`(4, 2, 0) = κ_2(-w₀ ν)`, and `κ_1^∨ = (4, -1, 3) = κ_1(-w₀ ν)`. -/
+/-- *Serre duality for $`\operatorname{GL}_3`*: for $`\nu = (4, 2, 0)`,
+$`\kappa_0^\vee = -w_{0,M} \kappa_0 - 2\rho_{nc}` is $`(4, 2, 0) = \kappa_2(-w_0 \nu)`, and
+$`\kappa_1^\vee = (4, -1, 3) = \kappa_1(-w_0 \nu)`. -/
 theorem serreDualWeight_stratumBundleWeight_kostantRep_two :
     serreDualWeight _ (rationalRootBase.{u} 2) (leviSupport 2) (leviLongestElement 2)
         (integralWeight ![-3, -5, 2]) = integralWeight ![4, 2, 0] ∧
@@ -334,10 +349,11 @@ theorem serreDualWeight_stratumBundleWeight_kostantRep_two :
     ← map_sub]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> congr 1 <;> funext a <;> fin_cases a <;> decide
 
-/-! ### The compatible strata of `GL₂` -/
+/-! ### The compatible strata of $`\operatorname{GL}_2` -/
 
-/-- **The compatible stratum of a weight `κ = (κ₀, κ₁)` of `GL₂` with `κ₁ - κ₀ ≥ 2`** is `w_0`, of
-length `0`: `κ = κ_0(ν)` for the dominant weight `ν = (-κ₀ - 1, -κ₁ + 1)`. -/
+/-- *The compatible stratum of a weight $`\kappa = (\kappa_0, \kappa_1)` of $`\operatorname{GL}_2`
+with $`\kappa_1 - \kappa_0 \ge 2`* is $`w_0`, of length $`0`: $`\kappa = \kappa_0(\nu)` for the
+dominant weight $`\nu = (-\kappa_0 - 1, -\kappa_1 + 1)`. -/
 theorem plusCompatibleStrata_one_of_two_le {x : Fin 2 → ℤ} (hx : 2 ≤ x 1 - x 0) :
     plusCompatibleStrata _ (rationalRootBase.{u} 1) (leviSupport 1) (leviLongestElement 1)
       (integralWeight x) = {kostantRep 1 0} := by
@@ -353,8 +369,9 @@ theorem plusCompatibleStrata_one_of_two_le {x : Fin 2 → ℤ} (hx : 2 ≤ x 1 -
   rw [integralWeight_fin_two_mem_dominantChamber_iff]
   omega
 
-/-- **The compatible stratum of a weight `κ = (κ₀, κ₁)` of `GL₂` with `κ₁ - κ₀ ≤ 0`** is `w_1`, of
-length `1`: `κ = κ_1(ν)` for the dominant weight `ν = (-κ₁, -κ₀)`. -/
+/-- *The compatible stratum of a weight $`\kappa = (\kappa_0, \kappa_1)` of $`\operatorname{GL}_2`
+with $`\kappa_1 - \kappa_0 \le 0`* is $`w_1`, of length $`1`: $`\kappa = \kappa_1(\nu)` for the
+dominant weight $`\nu = (-\kappa_1, -\kappa_0)`. -/
 theorem plusCompatibleStrata_one_of_le_zero {x : Fin 2 → ℤ} (hx : x 1 - x 0 ≤ 0) :
     plusCompatibleStrata _ (rationalRootBase.{u} 1) (leviSupport 1) (leviLongestElement 1)
       (integralWeight x) = {kostantRep 1 1} := by
@@ -370,8 +387,9 @@ theorem plusCompatibleStrata_one_of_le_zero {x : Fin 2 → ℤ} (hx : x 1 - x 0 
   rw [integralWeight_fin_two_mem_dominantChamber_iff]
   omega
 
-/-- **Serre duality for `GL₂`**: the Serre dual of `κ = (κ₀, κ₁)` is `κ^∨ = (-κ₀ - 1, -κ₁ + 1)`,
-which takes `k = κ₁ - κ₀` to `2 - k`. -/
+/-- *Serre duality for $`\operatorname{GL}_2`*: the Serre dual of $`\kappa = (\kappa_0, \kappa_1)`
+is $`\kappa^\vee = (-\kappa_0 - 1, -\kappa_1 + 1)`, which takes $`k = \kappa_1 - \kappa_0` to
+$`2 - k`. -/
 theorem serreDualWeight_one (x : Fin 2 → ℤ) :
     serreDualWeight _ (rationalRootBase.{u} 1) (leviSupport 1) (leviLongestElement 1)
       (integralWeight x) = integralWeight ![-x 0 - 1, -x 1 + 1] := by

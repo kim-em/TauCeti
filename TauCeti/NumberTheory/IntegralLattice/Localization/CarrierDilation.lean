@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.CarrierDilation
 
+set_option doc.verso true
+
 /-!
 # Localizing a dilated lattice carrier
 
@@ -68,7 +70,8 @@ theorem localizationToCompletion_carrierDilation (n : ℤ) (hn : n ≠ 0)
       coe_carrierDilationEquiv_apply]
     simp [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, mul_comm]
 
-/-- The embedded localization of `nL` is `n` times the embedded localization of `L`. -/
+/-- The embedded localization of $`nL` ({lean}`L.carrierDilation n hn`) is {lean}`n` times the
+embedded localization of {lean}`L`. -/
 theorem range_localizationToCompletion_carrierDilation (n : ℤ) (hn : n ≠ 0) :
     LinearMap.range ((L.carrierDilation n hn).localizationToCompletion p) =
       (n : ℤ_[p]) • LinearMap.range (L.localizationToCompletion p) := by

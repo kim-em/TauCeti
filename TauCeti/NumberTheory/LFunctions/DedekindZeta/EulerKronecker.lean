@@ -13,19 +13,23 @@ import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
 import TauCeti.Analysis.Meromorphic.Conj
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Rat
 
+set_option doc.verso true
+
 /-!
 # The Euler–Kronecker constant
 
 Removing the pole of the Dedekind zeta function gives the entire function
-`dedekindZetaPoleRemoved K`, equal to `(s - 1) ζ_K(s)` off `1` and to the residue at `1`.
-Its logarithmic derivative at `1` is real and equals `NumberField.eulerKroneckerConstant K`.
-Thus `ζ_K′/ζ_K` has expansion `-1/(s - 1) + EK(K) + O(s - 1)`, and `EK(K)` is the finite part
-`logDerivFinitePart (dedekindZetaC K) 1`. This regular part enters
-in the main term of smoothed prime-ideal counts. Over `ℚ` the constant is Euler's constant.
+{forward}`NumberField.dedekindZetaPoleRemoved` of $`K`, equal to $`(s - 1) \zeta_K(s)` off $`1` and
+to the residue at $`1`. Its logarithmic derivative at $`1` is real and equals
+{forward}`NumberField.eulerKroneckerConstant` of $`K`. Thus $`\zeta_K'/\zeta_K` has expansion
+$`-1/(s - 1) + \operatorname{EK}(K) + O(s - 1)`, and $`\operatorname{EK}(K)` is the finite part
+$`\operatorname{logDerivFinitePart}(\operatorname{dedekindZetaC}(K), 1)`. This regular part enters
+in the main term of smoothed prime-ideal counts. Over $`\mathbb{Q}` the constant is Euler's
+constant.
 
 For the normalization, see Y. Ihara, *On the Euler–Kronecker constants of global fields and
 primes with small norms*, in Algebraic Geometry and Number Theory (2006), §1.
-The rational evaluation uses Mathlib's `deriv_riemannZeta₁_one`.
+The rational evaluation uses Mathlib's {name}`deriv_riemannZeta₁_one`.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The entire extension of `(s - 1) ζ_K(s)` through the simple pole of `ζ_K` at `1`. -/
+/-- The entire extension of $`(s - 1) \zeta_K(s)` through the simple pole of $`\zeta_K` at $`1`. -/
 noncomputable def dedekindZetaPoleRemoved : ℂ → ℂ :=
   toMeromorphicNFOn (fun s ↦ (s - 1) * dedekindZetaC K s) univ
 
@@ -46,7 +50,7 @@ private theorem meromorphic_sub_one_mul_dedekindZetaC :
   (analyticOnNhd_id.sub analyticOnNhd_const).meromorphicOn.fun_mul
     (meromorphic_dedekindZetaC K).meromorphicOn |> meromorphicOn_univ.mp
 
-/-- Off the pole, regularization is ordinary multiplication by `s - 1`. -/
+/-- Off the pole, regularization is ordinary multiplication by $`s - 1`. -/
 theorem dedekindZetaPoleRemoved_apply_of_ne_one {s : ℂ} (hs : s ≠ 1) :
     dedekindZetaPoleRemoved K s = (s - 1) * dedekindZetaC K s :=
   toMeromorphicNFOn_apply_of_analyticAt (meromorphic_sub_one_mul_dedekindZetaC K)
@@ -73,7 +77,7 @@ theorem analyticAt_dedekindZetaPoleRemoved (s : ℂ) :
     filter_upwards [isOpen_ne.mem_nhds hs] with t ht
     exact (dedekindZetaPoleRemoved_apply_of_ne_one K ht).symm
 
-/-- At `1` the pole-removed function takes the residue of the Dedekind zeta function. -/
+/-- At $`1` the pole-removed function takes the residue of the Dedekind zeta function. -/
 @[simp]
 theorem dedekindZetaPoleRemoved_one :
     dedekindZetaPoleRemoved K 1 = dedekindZeta_residue K := by
@@ -84,7 +88,8 @@ theorem dedekindZetaPoleRemoved_one :
   filter_upwards [self_mem_nhdsWithin] with s hs
   exact (dedekindZetaPoleRemoved_apply_of_ne_one K hs).symm
 
-/-- The pole-removed zeta function of `ℚ` is Mathlib's entire regularization of `ζ`. -/
+/-- The pole-removed zeta function of $`\mathbb{Q}` is Mathlib's entire regularization of $`\zeta`.
+-/
 @[simp]
 theorem dedekindZetaPoleRemoved_rat : dedekindZetaPoleRemoved ℚ = riemannZeta₁ := by
   have heq (s : ℂ) (hs : s ≠ 1) : dedekindZetaPoleRemoved ℚ s = riemannZeta₁ s := by
@@ -115,8 +120,8 @@ theorem dedekindZetaPoleRemoved_conj (s : ℂ) :
       dedekindZetaPoleRemoved_apply_of_ne_one K (hne hz'), dedekindZetaC_eq_dedekindZeta K hz,
       dedekindZetaC_eq_dedekindZeta K hz', dedekindZeta_conj, map_mul, map_sub, map_one, conj_conj]
 
-/-- Subtracting the principal part of `ζ_K′/ζ_K` gives the logarithmic derivative of the
-pole-removed function as a punctured germ at `1`. -/
+/-- Subtracting the principal part of $`\zeta_K'/\zeta_K` gives the logarithmic derivative of the
+pole-removed function as a punctured germ at $`1`. -/
 theorem logDeriv_dedekindZetaC_add_inv_eventuallyEq :
     (fun s ↦ logDeriv (dedekindZetaC K) s + (s - 1)⁻¹) =ᶠ[𝓝[≠] 1]
       logDeriv (dedekindZetaPoleRemoved K) := by
@@ -135,9 +140,9 @@ theorem logDeriv_dedekindZetaC_add_inv_eventuallyEq :
     (differentiableAt_id.sub_const 1) (analyticAt_dedekindZetaC K hs).differentiableAt,
     logDeriv_apply (· - 1), deriv_sub_const, deriv_id'', one_div, add_comm]
 
-/-- The punctured germ at `1` of `ζ_K′/ζ_K` minus its principal part, written with the order
-of `ζ_K` at `1` as in `logDerivFinitePart`, is the logarithmic derivative of the pole-removed
-function. -/
+/-- The punctured germ at $`1` of $`\zeta_K'/\zeta_K` minus its principal part, written with the
+order of $`\zeta_K` at $`1` as in {name}`logDerivFinitePart`, is the logarithmic derivative of the
+pole-removed function. -/
 theorem logDeriv_dedekindZetaC_sub_order_eventuallyEq :
     (fun s ↦ logDeriv (dedekindZetaC K) s -
       (meromorphicOrderAt (dedekindZetaC K) 1).untop₀ / (s - 1)) =ᶠ[𝓝[≠] 1]
@@ -145,7 +150,7 @@ theorem logDeriv_dedekindZetaC_sub_order_eventuallyEq :
   simpa [meromorphicOrderAt_dedekindZetaC_one, neg_div, sub_neg_eq_add, one_div] using
     logDeriv_dedekindZetaC_add_inv_eventuallyEq K
 
-/-- The logarithmic derivative of the pole-removed zeta function is analytic at `1`. -/
+/-- The logarithmic derivative of the pole-removed zeta function is analytic at $`1`. -/
 @[fun_prop]
 theorem analyticAt_logDeriv_dedekindZetaPoleRemoved_one :
     AnalyticAt ℂ (logDeriv (dedekindZetaPoleRemoved K)) 1 :=
@@ -159,11 +164,11 @@ open TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The real constant term in the Laurent expansion of `ζ_K′/ζ_K` at `1`. -/
+/-- The real constant term in the Laurent expansion of $`\zeta_K'/\zeta_K` at $`1`. -/
 noncomputable def eulerKroneckerConstant : ℝ :=
   (logDeriv (dedekindZetaPoleRemoved K) 1).re
 
-/-- The logarithmic derivative of the pole-removed zeta function at `1` is the
+/-- The logarithmic derivative of the pole-removed zeta function at $`1` is the
 Euler–Kronecker constant (with no imaginary part). -/
 @[simp]
 theorem logDeriv_dedekindZetaPoleRemoved_one :
@@ -175,7 +180,7 @@ theorem logDeriv_dedekindZetaPoleRemoved_one :
   rw [heq, map_one] at hc
   simpa only [eulerKroneckerConstant] using (conj_eq_iff_re.mp hc.symm).symm
 
-/-- The constant term of `ζ_K′/ζ_K` at `1` is the limit after adding `1/(s - 1)`. -/
+/-- The constant term of $`\zeta_K'/\zeta_K` at $`1` is the limit after adding $`1/(s - 1)`. -/
 theorem tendsto_logDeriv_dedekindZetaC_add_inv :
     Tendsto (fun s ↦ logDeriv (dedekindZetaC K) s + (s - 1)⁻¹) (𝓝[≠] 1)
       (𝓝 (eulerKroneckerConstant K : ℂ)) := by
@@ -184,8 +189,8 @@ theorem tendsto_logDeriv_dedekindZetaC_add_inv :
   exact (h.mono_left nhdsWithin_le_nhds).congr'
     (logDeriv_dedekindZetaC_add_inv_eventuallyEq K).symm
 
-/-- The Laurent expansion of `ζ_K′/ζ_K` at `1` has principal part `-1/(s - 1)` and
-constant term `EK(K)`, with error of order `s - 1`. -/
+/-- The Laurent expansion of $`\zeta_K'/\zeta_K` at $`1` has principal part $`-1/(s - 1)` and
+constant term $`\operatorname{EK}(K)`, with error of order $`s - 1`. -/
 theorem isBigO_logDeriv_dedekindZetaC_add_inv_sub :
     (fun s ↦ logDeriv (dedekindZetaC K) s + (s - 1)⁻¹ - (eulerKroneckerConstant K : ℂ))
       =O[𝓝[≠] 1] (· - 1) := by
@@ -195,7 +200,7 @@ theorem isBigO_logDeriv_dedekindZetaC_add_inv_sub :
   filter_upwards [logDeriv_dedekindZetaC_add_inv_eventuallyEq K] with s hs
   rw [hs]
 
-/-- The Euler–Kronecker constant of `ℚ` is the Euler–Mascheroni constant. -/
+/-- The Euler–Kronecker constant of $`\mathbb{Q}` is the Euler–Mascheroni constant. -/
 @[simp]
 theorem eulerKroneckerConstant_rat : eulerKroneckerConstant ℚ = Real.eulerMascheroniConstant := by
   rw [eulerKroneckerConstant, dedekindZetaPoleRemoved_rat, logDeriv_apply, riemannZeta₁_one,
@@ -207,7 +212,7 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The finite part at `1` of the logarithmic derivative of the Dedekind zeta function is
+/-- The finite part at $`1` of the logarithmic derivative of the Dedekind zeta function is
 the Euler–Kronecker constant. -/
 @[simp] theorem logDerivFinitePart_dedekindZetaC_one :
     logDerivFinitePart (dedekindZetaC K) 1 = (eulerKroneckerConstant K : ℂ) := by

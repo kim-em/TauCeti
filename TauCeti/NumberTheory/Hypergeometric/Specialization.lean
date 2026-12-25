@@ -8,25 +8,27 @@ module
 public import TauCeti.NumberTheory.Hypergeometric.WildPrimes
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
+set_option doc.verso true
+
 /-!
 # Specialization cusps of hypergeometric data
 
-The valuations of a rational parameter `t` and `t - 1` determine whether its reduction approaches
-the cusp zero, infinity, or one. The zero cusp has positive valuation of `t`, the infinity cusp
-has negative valuation, and the one cusp has valuation zero for `t` and positive valuation for
-`t - 1`. These conventions identify which local monodromy enters a tame conductor calculation.
+The valuations of a rational parameter $`t` and $`t - 1` determine whether its reduction approaches
+the cusp zero, infinity, or one. The zero cusp has positive valuation of $`t`, the infinity cusp
+has negative valuation, and the one cusp has valuation zero for $`t` and positive valuation for
+$`t - 1`. These conventions identify which local monodromy enters a tame conductor calculation.
 
 For cyclotomic data, a prime is tame when it is not wild and a cusp occurs; it is good when it
 is not wild and no cusp occurs. Inversion exchanges the zero and infinity cusps, fixes the one
 cusp, and preserves the good and tame predicates, including when the datum is swapped.
 
-The definitions are total: Mathlib assigns valuation zero to zero, so both `t = 0` and `t = 1`
-have no cusp. Arithmetic applications to traces must separately require `t ≠ 0`. Good primes
-are exactly the non-wild primes where `t` and `t - 1` have valuation zero.
+The definitions are total: Mathlib assigns valuation zero to zero, so both $`t = 0` and $`t = 1`
+have no cusp. Arithmetic applications to traces must separately require $`t \ne 0`. Good primes
+are exactly the non-wild primes where $`t` and $`t - 1` have valuation zero.
 
 ## References
 
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc.
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc.
   69 (2022), §§10 and 13, especially equation (13.1).
 -/
 
@@ -67,8 +69,8 @@ theorem inv_inv (c : Cusp) : c.inv.inv = c := by
 
 end Cusp
 
-/-- The specialization cusp at `p`, or `none` if neither `t` nor `t - 1` approaches a cusp.
-At zero and one the totalized valuation convention gives `none`. -/
+/-- The specialization cusp at {lean}`p`, or {name}`none` if neither {lean}`t` nor $`t - 1`
+approaches a cusp. At zero and one the totalized valuation convention gives {name}`none`. -/
 noncomputable def cuspAt (t : ℚ) (p : ℕ) : Option Cusp :=
   if 0 < padicValRat p t then some .zero
   else if padicValRat p t < 0 then some .inf
@@ -90,15 +92,16 @@ theorem cuspAt_eq_some_inf_iff : cuspAt t p = some .inf ↔ padicValRat p t < 0 
   split_ifs <;> simp_all
   omega
 
-/-- Reduction to the one cusp requires valuation zero for `t` and positive valuation for
-`t - 1`. -/
+/-- Reduction to the one cusp requires valuation zero for {lean}`t` and positive valuation for
+$`t - 1`. -/
 @[simp]
 theorem cuspAt_eq_some_one_iff : cuspAt t p = some .one ↔
     padicValRat p t = 0 ∧ 0 < padicValRat p (t - 1) := by
   unfold cuspAt
   split_ifs <;> simp_all <;> omega
 
-/-- No cusp occurs exactly when `t` has valuation zero and `t - 1` has nonpositive valuation. -/
+/-- No cusp occurs exactly when {lean}`t` has valuation zero and $`t - 1` has nonpositive valuation.
+-/
 @[simp]
 theorem cuspAt_eq_none_iff : cuspAt t p = none ↔
     padicValRat p t = 0 ∧ padicValRat p (t - 1) ≤ 0 := by
@@ -119,7 +122,7 @@ section Prime
 
 variable [Fact p.Prime]
 
-/-- At a prime, absence of a cusp means that both `t` and `t - 1` have valuation zero.
+/-- At a prime, absence of a cusp means that both {lean}`t` and $`t - 1` have valuation zero.
 This includes the totalized parameters zero and one. -/
 theorem cuspAt_eq_none_iff_of_prime : cuspAt t p = none ↔
     padicValRat p t = 0 ∧ padicValRat p (t - 1) = 0 := by
@@ -175,7 +178,7 @@ theorem isTame_iff_cuspAt_ne_none : D.IsTame t p ↔
 theorem isGood_iff_cuspAt_eq_none : D.IsGood t p ↔
     p.Prime ∧ ¬ D.IsWild p ∧ cuspAt t p = none := (Iff.rfl)
 
-/-- Tameness is the non-wild valuation criterion. In particular no prime is tame at `t = 1`. -/
+/-- Tameness is the non-wild valuation criterion. In particular no prime is tame at $`t = 1`. -/
 theorem isTame_iff : D.IsTame t p ↔
     p.Prime ∧ ¬ D.IsWild p ∧ (padicValRat p t ≠ 0 ∨ 0 < padicValRat p (t - 1)) := by
   simp only [IsTame, ne_eq, cuspAt_eq_none_iff, not_and_or, not_le]
@@ -185,7 +188,7 @@ theorem isGood_iff : D.IsGood t p ↔
     p.Prime ∧ ¬ D.IsWild p ∧ padicValRat p t = 0 ∧ padicValRat p (t - 1) ≤ 0 := by
   simp [IsGood, cuspAt_eq_none_iff]
 
-/-- At a prime, goodness means absence of wildness and valuation zero for `t` and `t - 1`. -/
+/-- At a prime, goodness means absence of wildness and valuation zero for {lean}`t` and $`t - 1`. -/
 theorem isGood_iff_of_prime (hp : p.Prime) : D.IsGood t p ↔
     ¬ D.IsWild p ∧ padicValRat p t = 0 ∧ padicValRat p (t - 1) = 0 := by
   have : Fact p.Prime := ⟨hp⟩

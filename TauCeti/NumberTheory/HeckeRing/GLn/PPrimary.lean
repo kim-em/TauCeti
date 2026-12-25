@@ -7,38 +7,48 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GLn.PrimeDecomposition
 public import TauCeti.NumberTheory.HeckeRing.Map.Submonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-primary Hecke ring of `GL_n`
+# The $`p`-primary Hecke ring of $`\operatorname{GL}_n`
 
-The `p`-primary matrices are the elements of `GL_n(ℚ)` with integer entries whose determinant is a
-power of `p`. They form a submonoid `Δ_p` of Shimura's `Δ`, and enlarging `Δ_p` to `Δ` embeds the
-Hecke ring `𝕋(Δ_p, SL_n(ℤ))` into the integral Hecke ring of `GL_n`. For a prime `p`, the
-elementary divisors of a `p`-primary matrix are powers of `p`, so its double coset is
-`T(p^{e₁}, …, p^{eₙ})` for a monotone `e`, and the image of the embedding is Shimura's `p`-local
-subring `R_p` (`HeckeRing.GLn.pLocalSubring`). This presents `R_p` as the Hecke ring of a Hecke
-triple in its own right, which is the form in which it is compared with the local Hecke ring of
-`GL_n(ℚ_p)`.
+The $`p`-primary matrices are the elements of $`\operatorname{GL}_n(\mathbb{Q})` with integer
+entries whose determinant is a power of $`p`. They form a submonoid $`\Delta_p` of Shimura's
+$`\Delta`, and enlarging $`\Delta_p` to $`\Delta` embeds the Hecke ring
+$`\mathbb{T}(\Delta_p, \operatorname{SL}_n(\mathbb{Z}))` into the integral Hecke ring of
+$`\operatorname{GL}_n`. For a prime $`p`, the elementary divisors of a $`p`-primary matrix are
+powers of $`p`, so its double coset is $`T(p^{e_1}, \ldots, p^{e_n})` for a monotone $`e`, and the
+image of the embedding is Shimura's $`p`-local subring $`R_p` ({name}`HeckeRing.GLn.pLocalSubring`).
+This presents $`R_p` as the Hecke ring of a Hecke triple in its own right, which is the form in
+which it is compared with the local Hecke ring of $`\operatorname{GL}_n(\mathbb{Q}_p)`.
 
 ## Main definitions
 
-* `HeckeRing.GLn.pPrimaryInt n p`: the submonoid `Δ_p` of `p`-primary matrices.
-* `HeckeRing.GLn.PPrimaryHeckeRing n p`: the Hecke ring `𝕋(Δ_p, SL_n(ℤ))` over `ℤ`.
-* `HeckeRing.GLn.pPrimaryToIntegral n p`: its embedding into `IntegralHeckeRing n`.
-* `HeckeRing.GLn.pPrimaryEquivPLocalSubring n p`: the ring isomorphism onto `pLocalSubring n p`.
+* {forward_lean}`HeckeRing.GLn.pPrimaryInt n p`: the submonoid $`\Delta_p` of $`p`-primary matrices.
+* {forward_lean}`HeckeRing.GLn.PPrimaryHeckeRing n p`: the Hecke ring
+  $`\mathbb{T}(\Delta_p, \operatorname{SL}_n(\mathbb{Z}))` over $`\mathbb{Z}`.
+* {forward_lean}`HeckeRing.GLn.pPrimaryToIntegral n p`: its embedding into
+  {forward_lean (ns := HeckeRing.GLn)}`IntegralHeckeRing n`.
+* {forward}`HeckeRing.GLn.pPrimaryEquivPLocalSubring` applied to $`n` and $`p`: the ring isomorphism
+  onto {forward_lean (ns := HeckeRing.GLn)}`pLocalSubring n p`.
 
 ## Main results
 
-* `HeckeRing.GLn.exists_monotone_mk_eq_diagCoset`: the double coset of a `p`-primary matrix is
-  `diagCoset (primePowDiag n p e)` for a monotone `e`.
-* `HeckeRing.GLn.range_pPrimaryToIntegral`: the image of `pPrimaryToIntegral n p` is `R_p`.
-* `HeckeRing.GLn.deg_pPrimaryToIntegral`: `pPrimaryToIntegral n p` preserves degrees, a case of
-  `HeckeCosetModule.deg_mapSubmonoidRingHom`.
+* {forward}`HeckeRing.GLn.exists_monotone_mk_eq_diagCoset`: the double coset of a $`p`-primary
+  matrix is {forward_lean (ns := HeckeRing.GLn)}`diagCoset (primePowDiag n p e)` for a monotone
+  $`e`.
+* {forward}`HeckeRing.GLn.range_pPrimaryToIntegral`: the image of
+  {forward_lean (ns := HeckeRing.GLn)}`pPrimaryToIntegral n p` is $`R_p`.
+* {forward}`HeckeRing.GLn.deg_pPrimaryToIntegral`:
+  {forward_lean (ns := HeckeRing.GLn)}`pPrimaryToIntegral n p` preserves degrees, a case of
+  {name}`HeckeCosetModule.deg_mapSubmonoidRingHom`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2.
 -/
 
 public section
@@ -52,8 +62,8 @@ variable (n p : ℕ)
 
 section Submonoid
 
-/-- The `p`-primary matrices: the elements of `GL_n(ℚ)` with integer entries whose determinant is
-a power of `p`. -/
+/-- The {lean}`p`-primary matrices: the elements of $`\operatorname{GL}_n(\mathbb{Q})` with integer
+entries whose determinant is a power of {lean}`p`. -/
 noncomputable def pPrimaryInt : Submonoid (GL (Fin n) ℚ) where
   carrier := {g | HasIntEntries n g ∧ ∃ k : ℕ, (g : Matrix (Fin n) (Fin n) ℚ).det = (p : ℚ) ^ k}
   one_mem' := ⟨hasIntEntries_one n, 0, by simp⟩
@@ -62,27 +72,29 @@ noncomputable def pPrimaryInt : Submonoid (GL (Fin n) ℚ) where
     exact ⟨HasIntEntries.mul n ha hb, k + l, by rw [Units.val_mul, det_mul, hk, hl, pow_add]⟩
 
 variable {n p} in
-/-- Membership in `pPrimaryInt`: integer entries and a power of `p` as determinant. -/
+/-- Membership in {name}`pPrimaryInt`: integer entries and a power of {lean}`p` as determinant. -/
 @[simp]
 theorem mem_pPrimaryInt_iff {g : GL (Fin n) ℚ} :
     g ∈ pPrimaryInt n p ↔
       HasIntEntries n g ∧ ∃ k : ℕ, (g : Matrix (Fin n) (Fin n) ℚ).det = (p : ℚ) ^ k :=
   Iff.rfl
 
-/-- `p`-primary matrices have positive determinant, so they lie in Shimura's `Δ`. -/
+/-- {lean}`p`-primary matrices have positive determinant, so they lie in Shimura's $`\Delta`. -/
 theorem pPrimaryInt_le_posDetInt : pPrimaryInt n p ≤ posDetInt n := by
   rintro g ⟨hg, k, hk⟩
   have hne := (Matrix.isUnits_det_units g).ne_zero
   rw [hk] at hne
   exact (mem_posDetInt_iff n).mpr ⟨hg, hk ▸ lt_of_le_of_ne (by positivity) (Ne.symm hne)⟩
 
-/-- `SL_n(ℤ)` consists of `p`-primary matrices, of determinant `p ^ 0`. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` consists of {lean}`p`-primary matrices, of determinant
+$`p^0`. -/
 theorem SLnZ_le_pPrimaryInt : (SLnZ n).toSubmonoid ≤ pPrimaryInt n p :=
   fun _ hg ↦ ⟨hasIntEntries_of_mem_SLnZ n hg, 0, by rw [det_eq_one_of_mem_SLnZ n hg, pow_zero]⟩
 
-/-- `natDiagGL n (primePowDiag n p e)` is `p`-primary. It is the diagonal matrix
-`diag(p^{e₁}, …, p^{eₙ})` when every `p^{eᵢ}` is positive, and the identity, by the convention of
-`natDiagGL`, when some `p^{eᵢ}` vanishes, which happens only for `p = 0`. -/
+/-- {lean}`natDiagGL n (primePowDiag n p e)` is {lean}`p`-primary. It is the diagonal matrix
+$`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` when every $`p^{e_i}` is positive, and the
+identity, by the convention of {name}`natDiagGL`, when some $`p^{e_i}` vanishes, which happens only
+for $`p = 0`. -/
 theorem natDiagGL_primePowDiag_mem_pPrimaryInt (e : Fin n → ℕ) :
     natDiagGL n (primePowDiag n p e) ∈ pPrimaryInt n p := by
   by_cases he : ∀ i, 0 < primePowDiag n p e i
@@ -92,7 +104,8 @@ theorem natDiagGL_primePowDiag_mem_pPrimaryInt (e : Fin n → ℕ) :
   · rw [natDiagGL_of_not_pos n he]
     exact (pPrimaryInt n p).one_mem
 
-/-- The `p`-primary Hecke triple `(SL_n(ℤ), Δ_p, SL_n(ℤ))`. -/
+/-- The {lean}`p`-primary Hecke triple
+$`(\operatorname{SL}_n(\mathbb{Z}), \Delta_p, \operatorname{SL}_n(\mathbb{Z}))`. -/
 instance : IsHeckeTriple (pPrimaryInt n p) (SLnZ n) (SLnZ n) :=
   IsHeckeTriple.of_diagonal (SLnZ_le_pPrimaryInt n p)
     ((pPrimaryInt_le_posDetInt n p).trans (posDetInt_le_commensurator n))
@@ -103,9 +116,10 @@ section ElementaryDivisors
 
 variable {n p}
 
-/-- **`p`-primary double cosets are diagonal with `p`-power entries.** For a prime `p`, the
-double coset of a `p`-primary matrix is `T(p^{e₁}, …, p^{eₙ})` for a monotone `e`: its elementary
-divisors divide the determinant, a power of `p`, and divide one another. -/
+/-- *{lean}`p`-primary double cosets are diagonal with {lean}`p`-power entries.* For a prime
+{lean}`p`, the double coset of a {lean}`p`-primary matrix is $`T(p^{e_1}, \ldots, p^{e_n})` for a
+monotone $`e`: its elementary divisors divide the determinant, a power of {lean}`p`, and divide one
+another. -/
 theorem exists_monotone_mk_eq_diagCoset [hp : Fact p.Prime] {g : posDetInt n}
     (hg : (g : GL (Fin n) ℚ) ∈ pPrimaryInt n p) :
     ∃ e : Fin n → ℕ, Monotone e ∧
@@ -133,37 +147,40 @@ end ElementaryDivisors
 
 section Ring
 
-/-- The `p`-primary Hecke ring `𝕋(Δ_p, SL_n(ℤ))` over `ℤ`. -/
+/-- The {lean}`p`-primary Hecke ring $`\mathbb{T}(\Delta_p, \operatorname{SL}_n(\mathbb{Z}))` over
+$`\mathbb{Z}`. -/
 abbrev PPrimaryHeckeRing := 𝕋 (pPrimaryInt n p) (SLnZ n) ℤ
 
-/-- The embedding of the `p`-primary Hecke ring into the integral Hecke ring of `GL_n`, by
-enlarging `Δ_p` to `Δ`. -/
+/-- The embedding of the {lean}`p`-primary Hecke ring into the integral Hecke ring of
+$`\operatorname{GL}_n`, by enlarging $`\Delta_p` to $`\Delta`. -/
 noncomputable def pPrimaryToIntegral : PPrimaryHeckeRing n p →+* IntegralHeckeRing n :=
   HeckeCosetModule.mapSubmonoidRingHom ℤ (pPrimaryInt_le_posDetInt n p)
 
-/-- `pPrimaryToIntegral` sends a basis element to the basis element of the same double coset. -/
+/-- {name}`pPrimaryToIntegral` sends a basis element to the basis element of the same double coset.
+-/
 @[simp]
 theorem pPrimaryToIntegral_single (D : HeckeCoset (pPrimaryInt n p) (SLnZ n) (SLnZ n)) (b : ℤ) :
     pPrimaryToIntegral n p (HeckeCosetModule.single ℤ D b) =
       HeckeCosetModule.single ℤ (D.map (pPrimaryInt_le_posDetInt n p) le_rfl le_rfl) b :=
   HeckeCosetModule.mapSubmonoidRingHom_single ℤ _ D b
 
-/-- `pPrimaryToIntegral` is injective. -/
+/-- {name}`pPrimaryToIntegral` is injective. -/
 theorem pPrimaryToIntegral_injective : Function.Injective (pPrimaryToIntegral n p) :=
   HeckeCosetModule.mapSubmonoidRingHom_injective ℤ _
 
-/-- **`pPrimaryToIntegral` preserves degrees**: a double coset of `p`-primary matrices has the
-same left cosets in both Hecke triples. -/
+/-- *{name}`pPrimaryToIntegral` preserves degrees*: a double coset of {lean}`p`-primary matrices has
+the same left cosets in both Hecke triples. -/
 @[simp]
 theorem deg_pPrimaryToIntegral (f : PPrimaryHeckeRing n p) :
     LeftCosetModule.deg (posDetInt n) (SLnZ n) ℤ (pPrimaryToIntegral n p f) =
       LeftCosetModule.deg (pPrimaryInt n p) (SLnZ n) ℤ f :=
   HeckeCosetModule.deg_mapSubmonoidRingHom ℤ (pPrimaryInt_le_posDetInt n p) f
 
-/-- `pPrimaryToIntegral` sends the basis element of `natDiagGL n (primePowDiag n p e)` to
-`diagElem (primePowDiag n p e)`, that is the double coset of `diag(p^{e₁}, …, p^{eₙ})` to
-`T(p^{e₁}, …, p^{eₙ})`. When some `p^{eᵢ}` vanishes, which happens only for `p = 0`, both sides
-are the identity, by the convention of `natDiagGL`. -/
+/-- {name}`pPrimaryToIntegral` sends the basis element of {lean}`natDiagGL n (primePowDiag n p e)`
+to {lean}`diagElem (primePowDiag n p e)`, that is the double coset of
+$`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` to $`T(p^{e_1}, \ldots, p^{e_n})`. When some
+$`p^{e_i}` vanishes, which happens only for $`p = 0`, both sides are the identity, by the convention
+of {name}`natDiagGL`. -/
 theorem pPrimaryToIntegral_single_natDiagGL (e : Fin n → ℕ) :
     pPrimaryToIntegral n p (HeckeCosetModule.single ℤ (HeckeCoset.mk (SLnZ n) (SLnZ n)
       ⟨natDiagGL n (primePowDiag n p e), natDiagGL_primePowDiag_mem_pPrimaryInt n p e⟩) 1) =
@@ -172,10 +189,10 @@ theorem pPrimaryToIntegral_single_natDiagGL (e : Fin n → ℕ) :
   exact congrArg (HeckeCosetModule.single ℤ · 1)
     (HeckeCoset.mk_congr_val (Submonoid.coe_inclusion _ _))
 
-/-- **The `p`-primary Hecke ring is Shimura's `p`-local subring.** For a prime `p`, the image of
-`pPrimaryToIntegral n p` is `R_p`: the monotone generators `T(p^{e₁}, …, p^{eₙ})` of `R_p` are
-images of basis elements, and conversely every `p`-primary double coset is one of them
-(`exists_monotone_mk_eq_diagCoset`). -/
+/-- *The {lean}`p`-primary Hecke ring is Shimura's {lean}`p`-local subring.* For a prime {lean}`p`,
+the image of {lean}`pPrimaryToIntegral n p` is $`R_p`: the monotone generators
+$`T(p^{e_1}, \ldots, p^{e_n})` of $`R_p` are images of basis elements, and conversely every
+{lean}`p`-primary double coset is one of them ({name}`exists_monotone_mk_eq_diagCoset`). -/
 theorem range_pPrimaryToIntegral [Fact p.Prime] :
     (pPrimaryToIntegral n p).range = pLocalSubring n p := by
   refine le_antisymm ?_ ((pLocalSubring_le_iff n p _).mpr fun e _ ↦
@@ -197,8 +214,8 @@ theorem range_pPrimaryToIntegral [Fact p.Prime] :
       exact congrArg (HeckeCosetModule.single ℤ · 1)
         (HeckeCoset.mk_congr_val (Submonoid.coe_inclusion _ _))
 
-/-- **The `p`-primary Hecke ring as Shimura's `p`-local subring**: `pPrimaryToIntegral`
-corestricted to its image `R_p`. -/
+/-- *The {lean}`p`-primary Hecke ring as Shimura's {lean}`p`-local subring*:
+{name}`pPrimaryToIntegral` corestricted to its image $`R_p`. -/
 noncomputable def pPrimaryEquivPLocalSubring [Fact p.Prime] :
     PPrimaryHeckeRing n p ≃+* pLocalSubring n p :=
   (RingEquiv.ofBijective (pPrimaryToIntegral n p).rangeRestrict
@@ -206,7 +223,7 @@ noncomputable def pPrimaryEquivPLocalSubring [Fact p.Prime] :
       (pPrimaryToIntegral n p).rangeRestrict_surjective⟩).trans
     (RingEquiv.subringCongr (range_pPrimaryToIntegral n p))
 
-/-- `pPrimaryEquivPLocalSubring` is `pPrimaryToIntegral` with values in `R_p`. -/
+/-- {name}`pPrimaryEquivPLocalSubring` is {name}`pPrimaryToIntegral` with values in $`R_p`. -/
 @[simp]
 theorem coe_pPrimaryEquivPLocalSubring [Fact p.Prime] (f : PPrimaryHeckeRing n p) :
     (pPrimaryEquivPLocalSubring n p f : IntegralHeckeRing n) = pPrimaryToIntegral n p f :=

@@ -8,38 +8,44 @@ module
 public import TauCeti.NumberTheory.Height.Arakelov.Basic
 public import TauCeti.NumberTheory.Height.ProjectiveTuple
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of Euclidean and sup heights
 
-The relative Euclidean height `arakelovMulHeight` and the projective height `Height.mulHeight`
-of a tuple over a number field `K` have the same local factors at the finite places. At an
-infinite place one uses the Euclidean norm of the embedded tuple and the other its maximum norm,
-and for a tuple indexed by `ι` these satisfy `max ≤ ℓ² ≤ √#ι · max`. Taking the product over the
-places gives `H_K(x) ≤ arakelovMulHeight x ≤ √#ι ^ [K : ℚ] · H_K(x)` for the relative heights.
-For a nonzero tuple the absolute Euclidean height `height2` is the `[K : ℚ]`-th root of
-`arakelovMulHeight`, so `H(x) ≤ height2 x ≤ √#ι · H(x)`, where `H` is
-`absoluteProjectiveTupleHeight`.
+The relative Euclidean height {name}`TauCeti.arakelovMulHeight` and the projective height
+{name}`Height.mulHeight` of a tuple over a number field $`K` have the same local factors at the
+finite places. At an infinite place one uses the Euclidean norm of the embedded tuple and the other
+its maximum norm, and for a tuple indexed by $`\iota` these satisfy
+$`\max \le \ell^2 \le \sqrt{\#\iota} \cdot \max`. Taking the product over the places gives
+$`H_K(x) \le \operatorname{arakelovMulHeight}(x) \le \sqrt{\#\iota}^{[K : \mathbb{Q}]} \cdot H_K(x)`
+for the relative heights. For a nonzero tuple the absolute Euclidean height {name}`TauCeti.height2`
+is the $`[K : \mathbb{Q}]`-th root of {name}`TauCeti.arakelovMulHeight`, so
+$`H(x) \le \operatorname{height2}(x) \le \sqrt{\#\iota} \cdot H(x)`, where $`H` is
+{name}`TauCeti.absoluteProjectiveTupleHeight`.
 
 These comparisons transfer bounds between the two normalizations. For instance, a bound for the
 sup height of the Plücker coordinates of a subspace bounds its Euclidean height, at the cost of a
 power of the number of coordinates.
 
-For a tuple of algebraic integers the finite places contribute at most one, so a bound `c` on the
-Euclidean norm of the embedded tuple at every infinite place gives `height2 x ≤ c`.
+For a tuple of algebraic integers the finite places contribute at most one, so a bound $`c` on the
+Euclidean norm of the embedded tuple at every infinite place gives
+$`\operatorname{height2}(x) \le c`.
 
 ## Main results
 
-* `TauCeti.mulHeight_le_arakelovMulHeight`: the sup height is at most the Arakelov height.
-* `TauCeti.arakelovMulHeight_le_sqrt_natCard_pow_mul_mulHeight`: the Arakelov height is at most
-  `√#ι ^ [K : ℚ]` times the sup height.
-* `TauCeti.absoluteProjectiveTupleHeight_le_height2` and
-  `TauCeti.height2_le_sqrt_natCard_mul_absoluteProjectiveTupleHeight`: the absolute forms.
-* `TauCeti.arakelovMulHeight_le_pow_finrank_of_forall_le` and `TauCeti.height2_le_of_forall_le`:
-  Euclidean bounds at the infinite places bound the Euclidean height of a tuple of algebraic
-  integers.
-* `TauCeti.logHeight_le_arakelovLogHeight` and
-  `TauCeti.arakelovLogHeight_le_mul_log_natCard_add_logHeight`: the logarithmic forms.
+* {forward}`TauCeti.mulHeight_le_arakelovMulHeight`: the sup height is at most the Arakelov height.
+* {forward}`TauCeti.arakelovMulHeight_le_sqrt_natCard_pow_mul_mulHeight`: the Arakelov height is at
+  most $`\sqrt{\#\iota}^{[K : \mathbb{Q}]}` times the sup height.
+* {forward}`TauCeti.absoluteProjectiveTupleHeight_le_height2` and
+  {forward}`TauCeti.height2_le_sqrt_natCard_mul_absoluteProjectiveTupleHeight`: the absolute forms.
+* {forward}`TauCeti.arakelovMulHeight_le_pow_finrank_of_forall_le` and
+  {forward}`TauCeti.height2_le_of_forall_le`: Euclidean bounds at the infinite places bound the
+  Euclidean height of a tuple of algebraic integers.
+* {forward}`TauCeti.logHeight_le_arakelovLogHeight` and
+  {forward}`TauCeti.arakelovLogHeight_le_mul_log_natCard_add_logHeight`: the logarithmic forms.
 
 ## References
 
@@ -75,8 +81,8 @@ private theorem iSup_le_sqrt_sum_sq (w : InfinitePlace K) (y : ι → K) :
   exact Real.le_sqrt_of_sq_le (Finset.single_le_sum (f := fun j ↦ ‖w.embedding (y j)‖ ^ 2)
     (fun _ _ ↦ sq_nonneg _) (Finset.mem_univ i))
 
-/-- At an infinite place, the Euclidean norm of an embedded tuple is at most `√#ι` times its
-maximum norm. -/
+/-- At an infinite place, the Euclidean norm of an embedded tuple is at most $`\sqrt{\#\iota}` times
+its maximum norm. -/
 private theorem sqrt_sum_sq_le (w : InfinitePlace K) (y : ι → K) :
     letI := Fintype.ofFinite ι
     √(∑ i, ‖w.embedding (y i)‖ ^ 2) ≤ √(Nat.card ι) * ⨆ i, w (y i) := by
@@ -92,7 +98,7 @@ private theorem sqrt_sum_sq_le (w : InfinitePlace K) (y : ι → K) :
     _ = Nat.card ι * (⨆ j, w (y j)) ^ 2 := by
       simp [Nat.card_eq_fintype_card]
 
-/-- The infinite local factor of `arakelovMulHeight` is a power of the Euclidean norm. -/
+/-- The infinite local factor of {name}`arakelovMulHeight` is a power of the Euclidean norm. -/
 private theorem rpow_sum_sq_eq_sqrt_pow (w : InfinitePlace K) (y : ι → K) :
     letI := Fintype.ofFinite ι
     (∑ i, ‖w.embedding (y i)‖ ^ 2) ^ ((w.mult : ℝ) / 2) =
@@ -116,9 +122,9 @@ theorem mulHeight_le_arakelovMulHeight (y : ι → K) : mulHeight y ≤ arakelov
   rw [rpow_sum_sq_eq_sqrt_pow]
   exact pow_le_pow_left₀ (Real.iSup_nonneg_of_nonnegHomClass w _) (iSup_le_sqrt_sum_sq w y) _
 
-/-- The relative Euclidean projective height of a tuple over a number field `K` indexed by a
-nonempty type `ι` is at most `√#ι ^ [K : ℚ]` times its projective sup height. The nonemptiness
-is only needed at the zero tuple, where both heights are one. -/
+/-- The relative Euclidean projective height of a tuple over a number field {lean}`K` indexed by a
+nonempty type {lean}`ι` is at most $`\sqrt{\#\iota}^{[K : \mathbb{Q}]}` times its projective sup
+height. The nonemptiness is only needed at the zero tuple, where both heights are one. -/
 theorem arakelovMulHeight_le_sqrt_natCard_pow_mul_mulHeight [Nonempty ι] (y : ι → K) :
     arakelovMulHeight y ≤ √(Nat.card ι) ^ finrank ℚ K * mulHeight y := by
   let _ := Fintype.ofFinite ι
@@ -135,7 +141,7 @@ theorem arakelovMulHeight_le_sqrt_natCard_pow_mul_mulHeight [Nonempty ι] (y : �
   exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (sqrt_sum_sq_le w y) _
 
 /-- The absolute sup height of a nonzero tuple over a number field is at most its absolute
-Euclidean height. The zero tuple is excluded, since there `height2` is zero. -/
+Euclidean height. The zero tuple is excluded, since there {name}`height2` is zero. -/
 theorem absoluteProjectiveTupleHeight_le_height2 {y : ι → K} (hy : y ≠ 0) :
     absoluteProjectiveTupleHeight y ≤ height2 y := by
   have h := arakelovMulHeight_eq_height2 y
@@ -144,8 +150,8 @@ theorem absoluteProjectiveTupleHeight_le_height2 {y : ι → K} (hy : y ≠ 0) :
   exact Real.rpow_le_rpow (mulHeight_pos y).le (mulHeight_le_arakelovMulHeight y)
     (by positivity)
 
-/-- The absolute Euclidean height of a tuple over a number field indexed by `ι` is at most `√#ι`
-times its absolute sup height. -/
+/-- The absolute Euclidean height of a tuple over a number field indexed by {lean}`ι` is at most
+$`\sqrt{\#\iota}` times its absolute sup height. -/
 theorem height2_le_sqrt_natCard_mul_absoluteProjectiveTupleHeight (y : ι → K) :
     height2 y ≤ √(Nat.card ι) * absoluteProjectiveTupleHeight y := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -166,14 +172,14 @@ theorem height2_le_sqrt_natCard_mul_absoluteProjectiveTupleHeight (y : ι → K)
       rw [Real.mul_rpow (by positivity) (mulHeight_pos y).le, ← Real.rpow_natCast,
         ← Real.rpow_mul (Real.sqrt_nonneg _), mul_one_div_cancel hD, Real.rpow_one, one_div]
 
-/-- The logarithmic form of `mulHeight_le_arakelovMulHeight`. -/
+/-- The logarithmic form of {name}`mulHeight_le_arakelovMulHeight`. -/
 theorem logHeight_le_arakelovLogHeight (y : ι → K) : logHeight y ≤ arakelovLogHeight y := by
   rw [logHeight_eq_log_mulHeight, arakelovLogHeight_eq_log_arakelovMulHeight]
   exact Real.log_le_log (mulHeight_pos y) (mulHeight_le_arakelovMulHeight y)
 
-/-- The logarithmic form of `arakelovMulHeight_le_sqrt_natCard_pow_mul_mulHeight`: the relative
-logarithmic Euclidean height exceeds the logarithmic sup height by at most
-`[K : ℚ] / 2 · log #ι`. -/
+/-- The logarithmic form of {name}`arakelovMulHeight_le_sqrt_natCard_pow_mul_mulHeight`: the
+relative logarithmic Euclidean height exceeds the logarithmic sup height by at most
+$`[K : \mathbb{Q}] / 2 \cdot \log \#\iota`. -/
 theorem arakelovLogHeight_le_mul_log_natCard_add_logHeight (y : ι → K) :
     arakelovLogHeight y ≤ finrank ℚ K / 2 * Real.log (Nat.card ι) + logHeight y := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -197,7 +203,7 @@ section FintypeIndex
 variable [NumberField K]
 
 /-- A nonzero tuple of algebraic integers whose embedding at every infinite place has Euclidean
-norm at most `c` has relative Euclidean projective height at most `c ^ [K : ℚ]`. -/
+norm at most {lean}`c` has relative Euclidean projective height at most $`c^{[K : \mathbb{Q}]}`. -/
 theorem arakelovMulHeight_le_pow_finrank_of_forall_le [Fintype ι] {y : ι → 𝓞 K} (hy : y ≠ 0)
     {c : ℝ} (hc : ∀ w : InfinitePlace K, √(∑ i, ‖w.embedding (y i)‖ ^ 2) ≤ c) :
     arakelovMulHeight (fun i ↦ (y i : K)) ≤ c ^ finrank ℚ K := by
@@ -212,7 +218,7 @@ theorem arakelovMulHeight_le_pow_finrank_of_forall_le [Fintype ι] {y : ι → �
   exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (hc w) _
 
 /-- A tuple of algebraic integers whose embedding at every infinite place has Euclidean norm at
-most `c` has absolute Euclidean height at most `c`. -/
+most {lean}`c` has absolute Euclidean height at most {lean}`c`. -/
 theorem height2_le_of_forall_le [Fintype ι] {y : ι → 𝓞 K} {c : ℝ}
     (hc : ∀ w : InfinitePlace K, √(∑ i, ‖w.embedding (y i)‖ ^ 2) ≤ c) :
     height2 (fun i ↦ (y i : K)) ≤ c := by

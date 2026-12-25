@@ -9,32 +9,36 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 public import TauCeti.NumberTheory.IntegralLattice.Genus
 import TauCeti.LinearAlgebra.IntegralLattice.Characteristic.VanDerBlij
 import TauCeti.NumberTheory.IntegralLattice.Dyadic.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of unimodular lattices
 
-Evenness is a genus invariant (`TauCeti.IntegralLattice.SameGenus.isEven_iff`), since it is
+Evenness is a genus invariant ({name}`TauCeti.IntegralLattice.SameGenus.isEven_iff`), since it is
 detected by the dyadic localization. For unimodular lattices it is, together with the signature,
 a complete invariant of the genus: two unimodular lattices lie in one genus exactly when they have
 the same signature and are both even or both odd.
 
-The determinant of a unimodular lattice is `(-1) ^ n₋`, so only the prime `2` needs a local
-comparison. There the unimodular forms over `ℤ_[2]` are classified by rank, type, determinant
-square class and oddity, and the oddity of a unimodular lattice is the difference `n₊ - n₋` of its
-signature, taken modulo `8`, by van der Blij's theorem (`TauCeti.IntegralLattice.vanDerBlij`). For
-instance, if `p + q ≥ 1`, the odd unimodular lattices of signature `(p, 0, q)` form the single genus
-of `I_{p,q} = ⟨1⟩ ^ p ⊕ ⟨-1⟩ ^ q`.
+The determinant of a unimodular lattice is $`(-1)^n_-`, so only the prime $`2` needs a local
+comparison. There the unimodular forms over {lean}`ℤ_[2]` are classified by rank, type, determinant
+square class and oddity, and the oddity of a unimodular lattice is the difference $`n_+ - n_-` of
+its signature, taken modulo $`8`, by van der Blij's theorem
+({name}`TauCeti.IntegralLattice.vanDerBlij`). For instance, if $`p + q \ge 1`, the odd unimodular
+lattices of signature $`(p, 0, q)` form the single genus of
+$`I_{p,q} = \langle1\rangle^p \oplus \langle-1\rangle^q`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.sameGenus_iff_of_isUnimodular`: unimodular lattices lie in one genus
-  exactly when their signatures agree and they are even together.
+* {forward}`TauCeti.IntegralLattice.sameGenus_iff_of_isUnimodular`: unimodular lattices lie in one
+  genus exactly when their signatures agree and they are even together.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter V, §2.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Chapter II.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter V, §2.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Chapter II.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace TauCeti.IntegralLattice
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
   {L : IntegralLattice V} {M : IntegralLattice W}
 
-/-- **The genus of a unimodular lattice.** Two unimodular lattices lie in one genus exactly when
+/-- *The genus of a unimodular lattice.* Two unimodular lattices lie in one genus exactly when
 their signatures agree and they are both even or both odd. -/
 theorem sameGenus_iff_of_isUnimodular (hLu : L.IsUnimodular) (hMu : M.IsUnimodular) :
     L.SameGenus M ↔ L.signature = M.signature ∧ (L.IsEven ↔ M.IsEven) := by

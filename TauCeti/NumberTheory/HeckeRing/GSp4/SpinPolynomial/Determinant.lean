@@ -7,35 +7,42 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GSp4.SpinPolynomial.Basic
 public import TauCeti.RingTheory.PolynomialLaw.Determinant.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual spin polynomial as a characteristic polynomial
 
-Let `D` be a four-dimensional determinant (in the sense of Chenevier) and suppose that its
-characteristic polynomial at a unit `u` is the monic `GSp₄` spin polynomial
-`X⁴ - T₂ X³ + (q T₁ + (q³ + q) T₀) X² - q³ T₂ T₀ X + q⁶ T₀²`, with `T₀` a unit. Then the
-characteristic polynomial of `D` at `q³ u⁻¹` is the dual spin polynomial
-`TauCeti.gsp4DualSpinPolynomial q T₀ T₁ T₂`. The residue cardinality `q` need not be assumed
-invertible: the constant term `q⁶ T₀² = D(u)` is automatically a unit.
+Let $`D` be a four-dimensional determinant (in the sense of Chenevier) and suppose that its
+characteristic polynomial at a unit $`u` is the monic $`\mathrm{GSp}_4` spin polynomial
+$`X^4 - T_2 X^3 + (q T_1 + (q^3 + q) T_0) X^2 - q^3 T_2 T_0 X + q^6 T_0^2`, with $`T_0` a unit. Then
+the characteristic polynomial of $`D` at $`q^3 u^{-1}` is the dual spin polynomial
+{name}`TauCeti.gsp4DualSpinPolynomial` at $`q, T_0, T_1, T_2`. The residue cardinality $`q` need
+not be assumed invertible: the constant term $`q^6 T_0^2 = D(u)` is automatically a unit.
 
-For a determinant on a group algebra `A[G]` and `g ∈ G`, this identifies the characteristic
-polynomial of the contragredient `D∨` at `q³ g`, and that of the twist `D∨ ⊗ θ` at `g` for any
-character `θ` with `θ(g) = q³`. In the application `g` is a geometric Frobenius element at a place
-with residue cardinality `q`, at which the cyclotomic character `ε` takes the value `q⁻¹`, and
-`θ = ε⁻³`. Thus if `det(X - ρ(g))` is the monic spin polynomial, then `det(X - (ρ∨ ⊗ ε⁻³)(g))` is
-the dual spin polynomial. Arithmetic Frobenius values are the normalized reciprocals of these
-polynomials (`TauCeti.Determinant.charpoly_inv`).
+For a determinant on a group algebra $`A[G]` and $`g \in G`, this identifies the characteristic
+polynomial of the contragredient $`D\lor` at $`q^3 g`, and that of the twist $`D\lor \otimes \theta`
+at $`g` for any character $`\theta` with $`\theta(g) = q^3`. In the application $`g` is a geometric
+Frobenius element at a place with residue cardinality $`q`, at which the cyclotomic character
+$`\varepsilon` takes the value $`q^{-1}`, and $`\theta = \varepsilon^{-3}`. Thus if
+$`\det(X - \rho(g))` is the monic spin polynomial, then
+$`\det(X - (\rho\lor \otimes \varepsilon^{-3})(g))` is the dual spin polynomial. Arithmetic
+Frobenius values are the normalized reciprocals of these polynomials
+({name}`TauCeti.Determinant.charpoly_inv`).
 
 ## Main results
 
-* `TauCeti.Determinant.charpoly_smul_inv_eq_gsp4DualSpinPolynomial`: `χ_D(q³ u⁻¹) = P`.
-* `TauCeti.Determinant.charpoly_dual_smul_eq_gsp4DualSpinPolynomial`: `χ_{D∨}(q³ g) = P`.
-* `TauCeti.Determinant.charpoly_twist_dual_eq_gsp4DualSpinPolynomial`:
-  `χ_{D∨ ⊗ θ}(g) = P` when `θ(g) = q³`.
+* {forward}`TauCeti.Determinant.charpoly_smul_inv_eq_gsp4DualSpinPolynomial`:
+  $`\chi_D(q^3 u^{-1}) = P`.
+* {forward}`TauCeti.Determinant.charpoly_dual_smul_eq_gsp4DualSpinPolynomial`:
+  $`\chi_{D\lor}(q^3 g) = P`.
+* {forward}`TauCeti.Determinant.charpoly_twist_dual_eq_gsp4DualSpinPolynomial`:
+  $`\chi_{D\lor \otimes \theta}(g) = P` when $`\theta(g) = q^3`.
 
 ## References
 
-* G. Boxer, F. Calegari, T. Gee and V. Pilloni, *Modularity theorems for abelian surfaces*,
+* G. Boxer, F. Calegari, T. Gee and V. Pilloni, _Modularity theorems for abelian surfaces_,
   arXiv:2502.20645, Lemma 1.8.28.
 -/
 
@@ -53,9 +60,10 @@ section Units
 
 variable {R : Type*} [Semiring R] [Algebra A R]
 
-/-- **The dual spin polynomial at the inverse.** If the characteristic polynomial of a
-four-dimensional determinant `D` at a unit `u` is the monic spin polynomial with parameters
-`q, T₀, T₁, T₂`, then its characteristic polynomial at `q³ u⁻¹` is the dual spin polynomial. -/
+/-- *The dual spin polynomial at the inverse.* If the characteristic polynomial of a
+four-dimensional determinant {lean}`D` at a unit {lean}`u` is the monic spin polynomial with
+parameters $`q, T_0, T_1, T_2`, then its characteristic polynomial at $`q^3 u^{-1}` is the dual spin
+polynomial. -/
 theorem charpoly_smul_inv_eq_gsp4DualSpinPolynomial (D : Determinant A R 4) (u : Rˣ) {q T₁ T₂ : A}
     {T₀ : Aˣ} (h : D.charpoly u = (gsp4SpinPolynomial q T₀ T₁ T₂).reflect 4) :
     D.charpoly (q ^ 3 • (↑u⁻¹ : R)) = gsp4DualSpinPolynomial q T₀ T₁ T₂ := by
@@ -82,10 +90,10 @@ section Group
 variable {G : Type*} [Group G] (D : Determinant A (MonoidAlgebra A G) 4) (g : G)
   {q T₁ T₂ : A} {T₀ : Aˣ}
 
-/-- **The dual spin polynomial of the contragredient.** If the characteristic polynomial of a
-four-dimensional determinant `D` on `A[G]` at `g` is the monic spin polynomial with parameters
-`q, T₀, T₁, T₂`, then the characteristic polynomial of the contragredient `D∨` at `q³ g` is the
-dual spin polynomial. -/
+/-- *The dual spin polynomial of the contragredient.* If the characteristic polynomial of a
+four-dimensional determinant {lean}`D` on $`A[G]` at {lean}`g` is the monic spin polynomial with
+parameters $`q, T_0, T_1, T_2`, then the characteristic polynomial of the contragredient $`D\lor` at
+$`q^3 g` is the dual spin polynomial. -/
 theorem charpoly_dual_smul_eq_gsp4DualSpinPolynomial
     (h : D.charpoly (MonoidAlgebra.of A G g) = (gsp4SpinPolynomial q T₀ T₁ T₂).reflect 4) :
     D.dual.charpoly (q ^ 3 • MonoidAlgebra.of A G g) = gsp4DualSpinPolynomial q T₀ T₁ T₂ := by
@@ -100,12 +108,13 @@ theorem charpoly_dual_smul_eq_gsp4DualSpinPolynomial
   rw [hdual, ← hu_inv]
   exact D.charpoly_smul_inv_eq_gsp4DualSpinPolynomial u (hu ▸ h)
 
-/-- **Geometric-Frobenius dual spin conversion.** If the characteristic polynomial of a
-four-dimensional determinant `D` on `A[G]` at `g` is the monic spin polynomial with parameters
-`q, T₀, T₁, T₂`, and `θ` is a character with `θ(g) = q³`, then the characteristic polynomial of
-the twisted contragredient `D∨ ⊗ θ` at `g` is the dual spin polynomial. For `g` a geometric
-Frobenius element and `θ = ε⁻³`, with `ε` the cyclotomic character, this is the characteristic
-polynomial of `ρ∨ ⊗ ε⁻³` when `D = det ∘ ρ`. -/
+/-- *Geometric-Frobenius dual spin conversion.* If the characteristic polynomial of a
+four-dimensional determinant {lean}`D` on $`A[G]` at {lean}`g` is the monic spin polynomial with
+parameters $`q, T_0, T_1, T_2`, and {lean}`θ` is a character with $`\theta(g) = q^3`, then the
+characteristic polynomial of the twisted contragredient $`D\lor \otimes \theta` at {lean}`g` is the
+dual spin polynomial. For {lean}`g` a geometric Frobenius element and $`\theta = \varepsilon^{-3}`,
+with $`\varepsilon` the cyclotomic character, this is the characteristic polynomial of
+$`\rho\lor \otimes \varepsilon^{-3}` when $`D = \det \circ \rho`. -/
 theorem charpoly_twist_dual_eq_gsp4DualSpinPolynomial (θ : G →* Aˣ) (hθ : (θ g : A) = q ^ 3)
     (h : D.charpoly (MonoidAlgebra.of A G g) = (gsp4SpinPolynomial q T₀ T₁ T₂).reflect 4) :
     (D.dual.twist θ).charpoly (MonoidAlgebra.of A G g) = gsp4DualSpinPolynomial q T₀ T₁ T₂ := by

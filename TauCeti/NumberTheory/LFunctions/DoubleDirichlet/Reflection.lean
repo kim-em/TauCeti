@@ -8,18 +8,26 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic reflection of double Dirichlet series variables
 
-The variable change `quadraticReflectionVars` sends `(s, w)` to `(1 - s, s + w - 1 / 2)`.
-It is a continuous involution by `continuous_quadraticReflectionVars` and
-`quadraticReflectionVars_involutive`, and `quadraticReflectionVarsEquiv` packages it
-as a complex affine equivalence.
-The theorem `quadraticReflectionVars_eq_self_iff` identifies its fixed locus as the line
-`s = 1 / 2`.
+The variable change
+{forward (full := TauCeti.LFunctions.DoubleDirichlet.quadraticReflectionVars)}`quadraticReflectionVars`
+sends $`(s, w)` to $`(1 - s, s + w - 1 / 2)`. It is a continuous involution by
+{forward (full := TauCeti.LFunctions.DoubleDirichlet.continuous_quadraticReflectionVars)}`continuous_quadraticReflectionVars`
+and
+{forward (full := TauCeti.LFunctions.DoubleDirichlet.quadraticReflectionVars_involutive)}`quadraticReflectionVars_involutive`,
+and
+{forward (full := TauCeti.LFunctions.DoubleDirichlet.quadraticReflectionVarsEquiv)}`quadraticReflectionVarsEquiv`
+packages it as a complex affine equivalence. The theorem
+{forward (full := TauCeti.LFunctions.DoubleDirichlet.quadraticReflectionVars_eq_self_iff)}`quadraticReflectionVars_eq_self_iff`
+identifies its fixed locus as the line $`s = 1 / 2`.
 
-See V. Blomer, *Subconvexity for a double Dirichlet series*, Compos. Math. 147 (2011),
+See V. Blomer, _Subconvexity for a double Dirichlet series_, Compos. Math. 147 (2011),
 Lemma 2 and equations (31)–(35).
 -/
 
@@ -27,23 +35,23 @@ public section
 
 namespace TauCeti.LFunctions.DoubleDirichlet
 
-/-- The change of variables `(s, w) ↦ (1 - s, s + w - 1 / 2)` in the quadratic
+/-- The change of variables $`(s, w) \mapsto (1 - s, s + w - 1 / 2)` in the quadratic
 double Dirichlet series functional equation. -/
 noncomputable def quadraticReflectionVars (z : ℂ × ℂ) : ℂ × ℂ :=
   (1 - z.1, z.1 + z.2 - 1 / 2)
 
-/-- The first coordinate of `quadraticReflectionVars`. -/
+/-- The first coordinate of {name}`quadraticReflectionVars`. -/
 @[simp]
 theorem quadraticReflectionVars_fst (z : ℂ × ℂ) : (quadraticReflectionVars z).1 = 1 - z.1 := by
   rw [quadraticReflectionVars]
 
-/-- The second coordinate of `quadraticReflectionVars`. -/
+/-- The second coordinate of {name}`quadraticReflectionVars`. -/
 @[simp]
 theorem quadraticReflectionVars_snd (z : ℂ × ℂ) :
     (quadraticReflectionVars z).2 = z.1 + z.2 - 1 / 2 := by
   rw [quadraticReflectionVars]
 
-/-- The value of `quadraticReflectionVars` on a pair. -/
+/-- The value of {name}`quadraticReflectionVars` on a pair. -/
 @[simp]
 theorem quadraticReflectionVars_mk (s w : ℂ) :
     quadraticReflectionVars (s, w) = (1 - s, s + w - 1 / 2) := by
@@ -59,7 +67,7 @@ theorem quadraticReflectionVars_involutive : Function.Involutive quadraticReflec
 theorem quadraticReflectionVars_quadraticReflectionVars (z : ℂ × ℂ) :
     quadraticReflectionVars (quadraticReflectionVars z) = z := quadraticReflectionVars_involutive z
 
-/-- The complex affine equivalence induced by the involution `quadraticReflectionVars`. -/
+/-- The complex affine equivalence induced by the involution {name}`quadraticReflectionVars`. -/
 noncomputable def quadraticReflectionVarsEquiv : ℂ × ℂ ≃ᵃ[ℂ] ℂ × ℂ :=
   let reflection : ℂ × ℂ →ᵃ[ℂ] ℂ × ℂ :=
     { toFun := quadraticReflectionVars
@@ -93,8 +101,8 @@ theorem quadraticReflectionVarsEquiv_symm :
 theorem continuous_quadraticReflectionVars : Continuous quadraticReflectionVars := by
   fun_prop [quadraticReflectionVars]
 
-/-- A pair is fixed by `quadraticReflectionVars` exactly when its first coordinate is `1 / 2`;
-the second coordinate is unrestricted. -/
+/-- A pair is fixed by {name}`quadraticReflectionVars` exactly when its first coordinate is
+$`1 / 2`; the second coordinate is unrestricted. -/
 @[simp]
 theorem quadraticReflectionVars_eq_self_iff (z : ℂ × ℂ) :
     quadraticReflectionVars z = z ↔ z.1 = 1 / 2 := by

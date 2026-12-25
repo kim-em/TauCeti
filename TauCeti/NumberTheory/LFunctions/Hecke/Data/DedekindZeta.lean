@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Data.DedekindZeta
 public import TauCeti.NumberTheory.LFunctions.Hecke.Data.Basic
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.TrivialZeros
 
+set_option doc.verso true
+
 /-!
 # The trivial primitive Hecke character
 

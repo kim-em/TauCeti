@@ -17,86 +17,96 @@ import TauCeti.Analysis.Meromorphic.Conj
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed Dedekind zeta function
 
-For a number field `K` with `r₁` real and `r₂` complex places, the completed Dedekind zeta
-function is, on `Re s > 1`,
+For a number field $`K` with $`r_1` real and $`r_2` complex places, the completed Dedekind zeta
+function is, on $`\operatorname{Re} s > 1`,
 
-`Λ_K(s) = |d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)`.
+$`\Lambda_K(s) = |d_K|^{s / 2} \Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2 \zeta_K(s)`.
 
-We define `TauCeti.LFunctions.completedDedekindZeta K` globally on `ℂ` as the canonical
-meromorphic normal-form continuation (`TauCeti.meromorphicContinuation 1`) of this function from
-`Re s > 1`. The continuation exists because the Dirichlet series `ζ_K(s)` is the sum over the
-ideal classes of the partial Dirichlet series, so that `Λ_K` is the sum over `ClassGroup (𝓞 K)`
-of the completed partial zeta functions `completedPartialZeta I` of representatives
-(`completedDedekindZeta_eq_sum_completedPartialZeta`). Hecke's theory of these partial functions
-then gives:
+We define {forward}`TauCeti.LFunctions.completedDedekindZeta` of $`K` globally on $`\mathbb{C}` as
+the canonical meromorphic normal-form continuation ({name}`TauCeti.meromorphicContinuation` at $`1`)
+of this function from $`\operatorname{Re} s > 1`. The continuation exists because the Dirichlet
+series $`\zeta_K(s)` is the sum over the ideal classes of the partial Dirichlet series, so that
+$`\Lambda_K` is the sum over $`\operatorname{ClassGroup}(\mathcal{O}_K)` of the completed partial
+zeta functions $`\operatorname{completedPartialZeta}(I)` of representatives
+({forward (full := TauCeti.LFunctions.completedDedekindZeta_eq_sum_completedPartialZeta)}`completedDedekindZeta_eq_sum_completedPartialZeta`).
+Hecke's theory of these partial functions then gives:
 
-* analyticity of `Λ_K` away from `s = 0` and `s = 1`, where it has simple poles with residues
-  `∓ 2 ^ (r₁ + r₂) h R / w`, `h` the class number, `R` the regulator and `w` the number of roots
-  of unity in `K`;
-* the functional equation `Λ_K(1 - s) = Λ_K(s)`. The trace dual `I ↦ I^∨ = 𝔡⁻¹ I⁻¹` induces the
-  bijection `[I] ↦ [𝔡]⁻¹ [I]⁻¹` of the class group, so Hecke's functional equation
-  `Z(I, 1 - s) = Z(I^∨, s)` for the partial functions sums to that of `Λ_K`.
+* analyticity of $`\Lambda_K` away from $`s = 0` and $`s = 1`, where it has simple poles with
+  residues $`\mp 2^{r_1 + r_2} h R / w`, $`h` the class number, $`R` the regulator and $`w` the
+  number of roots of unity in $`K`;
+* the functional equation $`\Lambda_K(1 - s) = \Lambda_K(s)`. The trace dual
+  $`I \mapsto I^\vee = \mathfrak{d}^{-1} I^{-1}` induces the bijection
+  $`[I] \mapsto [\mathfrak{d}]^{-1} [I]^{-1}` of the class group, so Hecke's functional equation
+  $`Z(I, 1 - s) = Z(I^\vee, s)` for the partial functions sums to that of $`\Lambda_K`.
 
-Dividing by the archimedean factor, whose reciprocal `|d_K| ^ (-s / 2) Γ_ℝ(s)⁻¹ ^ r₁ Γ_ℂ(s)⁻¹ ^ r₂`
-is entire, transfers this to the continued Dedekind zeta function
-`TauCeti.LFunctions.dedekindZetaC K`: it agrees with Mathlib's `NumberField.dedekindZeta K` on
-`Re s > 1`, is analytic away from `s = 1` (the zero of the reciprocal factor at `s = 0` cancels the
-pole of `Λ_K` there), and has a simple pole at `s = 1` whose residue is Mathlib's
-`NumberField.dedekindZeta_residue K`, the analytic class number formula.
+Dividing by the archimedean factor, whose reciprocal
+$`|d_K|^{-s / 2} \Gamma_{\mathbb{R}}(s{)^{-1}}^r_1 \Gamma_{\mathbb{C}}(s{)^{-1}}^r_2` is entire,
+transfers this to the continued Dedekind zeta function {name}`TauCeti.LFunctions.dedekindZetaC` of
+$`K`: it agrees with Mathlib's {name}`NumberField.dedekindZeta` of $`K` on
+$`\operatorname{Re} s > 1`, is analytic away from $`s = 1` (the zero of the reciprocal factor at
+$`s = 0` cancels the pole of $`\Lambda_K` there), and has a simple pole at $`s = 1` whose residue is
+Mathlib's {name}`NumberField.dedekindZeta_residue` of $`K`, the analytic class number formula.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.completedDedekindZeta`: the completed Dedekind zeta function of `K` in
-  meromorphic normal form on `ℂ`.
+* {forward}`TauCeti.LFunctions.completedDedekindZeta`: the completed Dedekind zeta function of $`K`
+  in meromorphic normal form on $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.LFunctions.completedDedekindZeta_eq_mul_dedekindZeta`: on `Re s > 1`,
-  `Λ_K(s) = |d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)`.
-* `TauCeti.LFunctions.completedDedekindZeta_eq_sum_completedPartialZeta`: `Λ_K` is the sum of
-  the completed partial zeta functions of any system of representatives of the ideal classes.
-* `TauCeti.LFunctions.analyticAt_completedDedekindZeta_iff`,
-  `TauCeti.LFunctions.meromorphicOrderAt_completedDedekindZeta_one`,
-  `TauCeti.LFunctions.meromorphicOrderAt_completedDedekindZeta_zero`: `Λ_K` is analytic exactly
-  away from `0` and `1`, where it has simple poles.
-* `TauCeti.LFunctions.tendsto_sub_one_mul_completedDedekindZeta`,
-  `TauCeti.LFunctions.tendsto_mul_completedDedekindZeta_zero`: the residues
-  `2 ^ (r₁ + r₂) h R / w` at `s = 1` and `-2 ^ (r₁ + r₂) h R / w` at `s = 0`.
-* `TauCeti.LFunctions.toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum`: the entire repair of
-  `s(s - 1) Λ_K(s)` is the sum of the pole-cleared ideal-lattice Mellin completions. At both
-  former poles it takes the value of the residue of `Λ_K` at `1`.
-  The identity `completedPartialZeta_eq_mellinKernelFEPair_Λ` uses Neukirch's normalization
-  (Chapter VII, §5).
-* `TauCeti.LFunctions.completedDedekindZeta_one_sub`: the functional equation
-  `Λ_K(1 - s) = Λ_K(s)` for every `s : ℂ`.
-* `TauCeti.LFunctions.dedekindZetaC_eq_mul_completedDedekindZeta`,
-  `TauCeti.LFunctions.dedekindZetaC_eventuallyEq_invDedekindZetaCompletionFactor_mul`: away from
-  `0` and `1` (and as punctured germs everywhere),
-  `ζ_K(s) = |d_K| ^ (-s / 2) Γ_ℝ(s)⁻¹ ^ r₁ Γ_ℂ(s)⁻¹ ^ r₂ Λ_K(s)`.
-* `TauCeti.LFunctions.dedekindZetaC_eq_dedekindZeta`: `dedekindZetaC K` agrees with
-  `NumberField.dedekindZeta K` on `Re s > 1`.
-* `TauCeti.LFunctions.eqOn_dedekindZetaC_of_eqOn_dedekindZeta`: uniqueness away from `1` of
-  an analytic continuation agreeing with the Dedekind zeta series on `Re s > 1`.
-* `TauCeti.LFunctions.analyticAt_dedekindZetaC_iff`,
-  `TauCeti.LFunctions.meromorphicOrderAt_dedekindZetaC_one`,
-  `TauCeti.LFunctions.dedekindZetaC_one`: `ζ_K` is analytic exactly away from `1`, where it has
-  a simple pole.
-* `TauCeti.LFunctions.meromorphicOrderAt_dedekindZetaC_ne_top`: `ζ_K` has finite order
+* {forward}`TauCeti.LFunctions.completedDedekindZeta_eq_mul_dedekindZeta`: on
+  $`\operatorname{Re} s > 1`,
+  $`\Lambda_K(s) = |d_K|^{s / 2} \Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2 \zeta_K(s)`.
+* {forward}`TauCeti.LFunctions.completedDedekindZeta_eq_sum_completedPartialZeta`: $`\Lambda_K` is
+  the sum of the completed partial zeta functions of any system of representatives of the ideal
+  classes.
+* {forward}`TauCeti.LFunctions.analyticAt_completedDedekindZeta_iff`,
+  {forward}`TauCeti.LFunctions.meromorphicOrderAt_completedDedekindZeta_one`,
+  {forward}`TauCeti.LFunctions.meromorphicOrderAt_completedDedekindZeta_zero`: $`\Lambda_K` is
+  analytic exactly away from $`0` and $`1`, where it has simple poles.
+* {forward}`TauCeti.LFunctions.tendsto_sub_one_mul_completedDedekindZeta`,
+  {forward}`TauCeti.LFunctions.tendsto_mul_completedDedekindZeta_zero`: the residues
+  $`2^{r_1 + r_2} h R / w` at $`s = 1` and $`-2^{r_1 + r_2} h R / w` at $`s = 0`.
+* {forward}`TauCeti.LFunctions.toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum`: the entire
+  repair of $`s(s - 1) \Lambda_K(s)` is the sum of the pole-cleared ideal-lattice Mellin
+  completions. At both former poles it takes the value of the residue of $`\Lambda_K` at $`1`. The
+  identity
+  {name (full := TauCeti.LFunctions.completedPartialZeta_eq_mellinKernelFEPair_Λ)}`completedPartialZeta_eq_mellinKernelFEPair_Λ`
+  uses Neukirch's normalization (Chapter VII, §5).
+* {forward}`TauCeti.LFunctions.completedDedekindZeta_one_sub`: the functional equation
+  $`\Lambda_K(1 - s) = \Lambda_K(s)` for every $`s : \mathbb{C}`.
+* {forward}`TauCeti.LFunctions.dedekindZetaC_eq_mul_completedDedekindZeta`,
+  {forward}`TauCeti.LFunctions.dedekindZetaC_eventuallyEq_invDedekindZetaCompletionFactor_mul`: away
+  from $`0` and $`1` (and as punctured germs everywhere),
+  $`\zeta_K(s) = |d_K|^{-s / 2} \Gamma_{\mathbb{R}}(s{)^{-1}}^r_1 \Gamma_{\mathbb{C}}(s{)^{-1}}^r_2 \Lambda_K(s)`.
+* {forward}`TauCeti.LFunctions.dedekindZetaC_eq_dedekindZeta`: $`\operatorname{dedekindZetaC}(K)`
+  agrees with {name}`NumberField.dedekindZeta` of $`K` on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LFunctions.eqOn_dedekindZetaC_of_eqOn_dedekindZeta`: uniqueness away from $`1`
+  of an analytic continuation agreeing with the Dedekind zeta series on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LFunctions.analyticAt_dedekindZetaC_iff`,
+  {forward}`TauCeti.LFunctions.meromorphicOrderAt_dedekindZetaC_one`,
+  {forward}`TauCeti.LFunctions.dedekindZetaC_one`: $`\zeta_K` is analytic exactly away from $`1`,
+  where it has a simple pole.
+* {forward}`TauCeti.LFunctions.meromorphicOrderAt_dedekindZetaC_ne_top`: $`\zeta_K` has finite order
   everywhere.
-* `TauCeti.LFunctions.tendsto_sub_one_mul_dedekindZetaC`: `(s - 1) ζ_K(s)` tends to
-  `NumberField.dedekindZeta_residue K = 2 ^ r₁ (2π) ^ r₂ h R / (w √|d_K|)` as `s → 1`.
-* `TauCeti.LFunctions.residue_dedekindZetaC_one`: the complex residue at `1` is the same constant,
-  by `TauCeti.Contour.residue_eq_of_tendsto_sub_mul`.
+* {forward}`TauCeti.LFunctions.tendsto_sub_one_mul_dedekindZetaC`: $`(s - 1) \zeta_K(s)` tends to
+  $`\operatorname{dedekindZeta\_residue}(K) = 2^{r_1} (2\pi)^{r_2} h R / (w \sqrt{|d_K|})` as
+  $`s \to 1`.
+* {forward}`TauCeti.LFunctions.residue_dedekindZetaC_one`: the complex residue at $`1` is the same
+  constant, by {name}`TauCeti.Contour.residue_eq_of_tendsto_sub_mul`.
 
 ## References
 
-* E. Hecke, *Über die Zetafunktion beliebiger algebraischer Zahlkörper*, Nachr. Ges. Wiss.
+* E. Hecke, _Über die Zetafunktion beliebiger algebraischer Zahlkörper_, Nachr. Ges. Wiss.
   Göttingen (1917), 77–89.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -110,15 +120,15 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The completed Dedekind zeta function** of a number field `K`: the canonical whole-plane
-meromorphic normal-form continuation from `Re s > 1` of
-`|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)`. -/
+/-- *The completed Dedekind zeta function* of a number field {lean}`K`: the canonical whole-plane
+meromorphic normal-form continuation from $`\operatorname{Re} s > 1` of
+$`|d_K|^{s / 2} \Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2 \zeta_K(s)`. -/
 def completedDedekindZeta : ℂ → ℂ :=
   meromorphicContinuation 1 fun s ↦
     ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
       Gammaℂ s ^ nrComplexPlaces K * dedekindZeta K s
 
-/-- Defining equation of `TauCeti.LFunctions.completedDedekindZeta`. -/
+/-- Defining equation of {name}`TauCeti.LFunctions.completedDedekindZeta`. -/
 theorem completedDedekindZeta_def :
     completedDedekindZeta K = meromorphicContinuation 1 fun s ↦
       ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -131,8 +141,8 @@ section ClassSum
 
 variable {K}
 
-/-- On `Re s > 1`, the completed partial zeta functions of a system of representatives of the
-ideal classes sum to the archimedean factor times `ζ_K(s)`. -/
+/-- On $`\operatorname{Re} s > 1`, the completed partial zeta functions of a system of
+representatives of the ideal classes sum to the archimedean factor times $`\zeta_K(s)`. -/
 private theorem sum_completedPartialZeta_eq_mul_dedekindZeta
     {rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hrep : ∀ c, ClassGroup.mk K (rep c) = c) {s : ℂ} (hs : 1 < s.re) :
@@ -147,7 +157,7 @@ private theorem sum_completedPartialZeta_eq_mul_dedekindZeta
   exact Fintype.sum_equiv ((Equiv.inv _).trans (oneEquivClassGroup (K := K)).symm.toEquiv) _ _
     fun _ ↦ rfl
 
-/-- The residue at `s = 1` of the sum of the completed partial zeta functions of a system of
+/-- The residue at $`s = 1` of the sum of the completed partial zeta functions of a system of
 representatives of the ideal classes. -/
 private theorem tendsto_sub_one_mul_sum_completedPartialZeta
     (rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
@@ -157,7 +167,7 @@ private theorem tendsto_sub_one_mul_sum_completedPartialZeta
   convert tendsto_finsetSum Finset.univ fun c _ ↦ tendsto_sub_one_mul_completedPartialZeta (rep c)
   simp [classNumber]
 
-/-- The residue at `s = 0` of the sum of the completed partial zeta functions of a system of
+/-- The residue at $`s = 0` of the sum of the completed partial zeta functions of a system of
 representatives of the ideal classes. -/
 private theorem tendsto_mul_sum_completedPartialZeta_zero
     (rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
@@ -168,8 +178,8 @@ private theorem tendsto_mul_sum_completedPartialZeta_zero
   simp [classNumber]
 
 /-- The sum of the completed partial zeta functions of a system of representatives of the ideal
-classes is in meromorphic normal form on `ℂ`: it is analytic off `{0, 1}`, and at `0` and `1`
-it has a pole, where every summand takes the normal-form value `0`. -/
+classes is in meromorphic normal form on $`\mathbb{C}`: it is analytic off {lean}`({0, 1} : Set ℂ)`,
+and at $`0` and $`1` it has a pole, where every summand takes the normal-form value $`0`. -/
 private theorem meromorphicNFOn_sum_completedPartialZeta
     (rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     MeromorphicNFOn (∑ c, completedPartialZeta (rep c)) univ := by
@@ -196,9 +206,10 @@ private theorem meromorphicNFOn_sum_completedPartialZeta
   exact (Finset.analyticAt_sum _ fun c _ ↦ analyticAt_completedPartialZeta (rep c) h0 h1)
     |>.meromorphicNFAt
 
-/-- **`Λ_K` is the sum of the completed partial zeta functions over the ideal classes**: for any
-system of representatives `rep` of `ClassGroup (𝓞 K)`, `Λ_K = ∑_c Z(rep c, ·)`, as functions on
-`ℂ` (both sides take the value `0` at the poles `0` and `1`). -/
+/-- *$`\Lambda_K` is the sum of the completed partial zeta functions over the ideal classes*: for
+any system of representatives {lean}`rep` of {lean}`ClassGroup (𝓞 K)`,
+$`\Lambda_K = \sum_c Z(\operatorname{rep}(c), \cdot)`, as functions on $`\mathbb{C}` (both sides
+take the value $`0` at the poles $`0` and $`1`). -/
 theorem completedDedekindZeta_eq_sum_completedPartialZeta
     (rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (hrep : ∀ c, ClassGroup.mk K (rep c) = c) :
@@ -211,17 +222,17 @@ end ClassSum
 
 /-! ### Basic properties -/
 
-/-- `completedDedekindZeta K` is in meromorphic normal form on `ℂ`. -/
+/-- {lean}`completedDedekindZeta K` is in meromorphic normal form on $`\mathbb{C}`. -/
 theorem meromorphicNFOn_completedDedekindZeta : MeromorphicNFOn (completedDedekindZeta K) univ :=
   meromorphicNFOn_meromorphicContinuation _ _
 
-/-- `completedDedekindZeta K` is meromorphic on `ℂ`. -/
+/-- {lean}`completedDedekindZeta K` is meromorphic on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem meromorphic_completedDedekindZeta : Meromorphic (completedDedekindZeta K) :=
   meromorphicOn_univ.mp (meromorphicNFOn_completedDedekindZeta K).meromorphicOn
 
 /-- There is a system of representatives of the ideal classes, through which
-`completedDedekindZeta_eq_sum_completedPartialZeta` applies. -/
+{name}`completedDedekindZeta_eq_sum_completedPartialZeta` applies. -/
 theorem exists_completedDedekindZeta_eq_sum :
     ∃ rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ,
       (∀ c, ClassGroup.mk K (rep c) = c) ∧
@@ -231,8 +242,8 @@ theorem exists_completedDedekindZeta_eq_sum :
     rw [ClassGroup.mk_mk0, hJ]
   exact ⟨_, hrep, completedDedekindZeta_eq_sum_completedPartialZeta _ hrep⟩
 
-/-- **Agreement on `Re s > 1`**: there,
-`Λ_K(s) = |d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)`. -/
+/-- *Agreement on $`\operatorname{Re} s > 1`*: there,
+$`\Lambda_K(s) = |d_K|^{s / 2} \Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2 \zeta_K(s)`. -/
 theorem completedDedekindZeta_eq_mul_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
     completedDedekindZeta K s =
       ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -261,7 +272,7 @@ poles where both representatives have the canonical value zero. -/
 
 /-! ### Regularity, poles, and residues -/
 
-/-- `completedDedekindZeta K` is analytic away from `s = 0` and `s = 1`. -/
+/-- {lean}`completedDedekindZeta K` is analytic away from $`s = 0` and $`s = 1`. -/
 @[fun_prop]
 theorem analyticAt_completedDedekindZeta {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
     AnalyticAt ℂ (completedDedekindZeta K) s := by
@@ -269,8 +280,8 @@ theorem analyticAt_completedDedekindZeta {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1)
   rw [h]
   exact Finset.analyticAt_sum _ fun c _ ↦ analyticAt_completedPartialZeta (rep c) h0 h1
 
-/-- The common absolute value `2 ^ (r₁ + r₂) h R / w` of the residues of `Λ_K` is `h` times the
-residue `2 a₀` of each completed partial zeta function. -/
+/-- The common absolute value $`2^{r_1 + r_2} h R / w` of the residues of $`\Lambda_K` is $`h` times
+the residue $`2 a_0` of each completed partial zeta function. -/
 private theorem classNumber_mul_two_mul_mellinConstant :
     (classNumber K * (2 * mellinConstant K) : ℂ) =
       (2 ^ (nrRealPlaces K + nrComplexPlaces K) * classNumber K * regulator K /
@@ -283,8 +294,8 @@ private theorem classNumber_mul_two_mul_mellinConstant :
     ring
   exact_mod_cast h
 
-/-- **Residue of `Λ_K` at `s = 1`**:
-`lim_{s → 1} (s - 1) Λ_K(s) = 2 ^ (r₁ + r₂) h R / w`. -/
+/-- *Residue of $`\Lambda_K` at $`s = 1`*:
+$`\lim_{s \to 1} (s - 1) \Lambda_K(s) = 2^{r_1 + r_2} h R / w`. -/
 theorem tendsto_sub_one_mul_completedDedekindZeta :
     Tendsto (fun s : ℂ ↦ (s - 1) * completedDedekindZeta K s) (𝓝[≠] 1)
       (𝓝 (2 ^ (nrRealPlaces K + nrComplexPlaces K) * classNumber K * regulator K /
@@ -293,8 +304,8 @@ theorem tendsto_sub_one_mul_completedDedekindZeta :
   simpa only [h, Finset.sum_apply, classNumber_mul_two_mul_mellinConstant] using
     tendsto_sub_one_mul_sum_completedPartialZeta rep
 
-/-- **Residue of `Λ_K` at `s = 0`**:
-`lim_{s → 0} s Λ_K(s) = -2 ^ (r₁ + r₂) h R / w`. -/
+/-- *Residue of $`\Lambda_K` at $`s = 0`*:
+$`\lim_{s \to 0} s \Lambda_K(s) = -2^{r_1 + r_2} h R / w`. -/
 theorem tendsto_mul_completedDedekindZeta_zero :
     Tendsto (fun s : ℂ ↦ s * completedDedekindZeta K s) (𝓝[≠] 0)
       (𝓝 (-(2 ^ (nrRealPlaces K + nrComplexPlaces K) * classNumber K * regulator K /
@@ -303,7 +314,7 @@ theorem tendsto_mul_completedDedekindZeta_zero :
   simpa only [h, Finset.sum_apply, classNumber_mul_two_mul_mellinConstant] using
     tendsto_mul_sum_completedPartialZeta_zero rep
 
-/-- The residues `± 2 ^ (r₁ + r₂) h R / w` of `Λ_K` are nonzero. -/
+/-- The residues $`\pm 2^{r_1 + r_2} h R / w` of $`\Lambda_K` are nonzero. -/
 private theorem residue_completedDedekindZeta_ne_zero :
     ((2 ^ (nrRealPlaces K + nrComplexPlaces K) * classNumber K * regulator K /
         torsionOrder K : ℝ) : ℂ) ≠ 0 := by
@@ -312,20 +323,21 @@ private theorem residue_completedDedekindZeta_ne_zero :
   have : (0 : ℝ) < torsionOrder K := Nat.cast_pos.mpr (torsionOrder_pos K)
   exact ofReal_ne_zero.mpr (by positivity)
 
-/-- `completedDedekindZeta K` has a simple pole at `s = 1`. -/
+/-- {lean}`completedDedekindZeta K` has a simple pole at $`s = 1`. -/
 theorem meromorphicOrderAt_completedDedekindZeta_one :
     meromorphicOrderAt (completedDedekindZeta K) 1 = (-1 : ℤ) :=
   (meromorphic_completedDedekindZeta K 1).meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul
     (residue_completedDedekindZeta_ne_zero K) (tendsto_sub_one_mul_completedDedekindZeta K)
 
-/-- `completedDedekindZeta K` has a simple pole at `s = 0`. -/
+/-- {lean}`completedDedekindZeta K` has a simple pole at $`s = 0`. -/
 theorem meromorphicOrderAt_completedDedekindZeta_zero :
     meromorphicOrderAt (completedDedekindZeta K) 0 = (-1 : ℤ) :=
   (meromorphic_completedDedekindZeta K 0).meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul
     (neg_ne_zero.mpr (residue_completedDedekindZeta_ne_zero K))
     (by simpa only [sub_zero, smul_eq_mul] using tendsto_mul_completedDedekindZeta_zero K)
 
-/-- `completedDedekindZeta K` is analytic at `s` if and only if `s ≠ 0` and `s ≠ 1`. -/
+/-- {lean}`completedDedekindZeta K` is analytic at {lean}`s` if and only if $`s \ne 0` and
+$`s \ne 1`. -/
 @[simp]
 theorem analyticAt_completedDedekindZeta_iff {s : ℂ} :
     AnalyticAt ℂ (completedDedekindZeta K) s ↔ s ≠ 0 ∧ s ≠ 1 := by
@@ -339,15 +351,15 @@ theorem analyticAt_completedDedekindZeta_iff {s : ℂ} :
     rw [meromorphicOrderAt_completedDedekindZeta_one] at hnonneg
     exact absurd hnonneg (by decide)
 
-/-- As a meromorphic normal form, `completedDedekindZeta K` takes the canonical value `0` at its
-pole `s = 0`. -/
+/-- As a meromorphic normal form, {lean}`completedDedekindZeta K` takes the canonical value $`0` at
+its pole $`s = 0`. -/
 @[simp]
 theorem completedDedekindZeta_zero : completedDedekindZeta K 0 = 0 := by
   obtain ⟨rep, -, h⟩ := exists_completedDedekindZeta_eq_sum K
   simp [h]
 
-/-- As a meromorphic normal form, `completedDedekindZeta K` takes the canonical value `0` at its
-pole `s = 1`. -/
+/-- As a meromorphic normal form, {lean}`completedDedekindZeta K` takes the canonical value $`0` at
+its pole $`s = 1`. -/
 @[simp]
 theorem completedDedekindZeta_one : completedDedekindZeta K 1 = 0 := by
   obtain ⟨rep, -, h⟩ := exists_completedDedekindZeta_eq_sum K
@@ -357,7 +369,7 @@ theorem completedDedekindZeta_one : completedDedekindZeta K 1 = 0 := by
 
 open _root_.NumberField.mixedEmbedding in
 /-- The pole-cleared Dedekind completion is the sum of the pole-cleared Mellin completions
-of the lattices of any system of ideal class representatives, including at `0` and `1`. -/
+of the lattices of any system of ideal class representatives, including at $`0` and $`1`. -/
 theorem toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum
     {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D)
     (rep : ClassGroup (𝓞 K) → (FractionalIdeal (𝓞 K)⁰ K)ˣ)
@@ -388,7 +400,7 @@ theorem toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum
   exact ((hnf.eventuallyEq_nhdsNE_iff_eventuallyEq_nhds (hd.analyticAt z).meromorphicNFAt).mp
     ((hm.meromorphicOn.toMeromorphicNFOn_eq_self_on_nhdsNE (mem_univ z)).trans hgerm)).eq_of_nhds
 
-/-- The repaired product `s(s - 1) Λ_K(s)` is entire. -/
+/-- The repaired product $`s(s - 1) \Lambda_K(s)` is entire. -/
 @[fun_prop]
 theorem differentiable_toMeromorphicNFOn_mul_completedDedekindZeta :
     Differentiable ℂ (toMeromorphicNFOn
@@ -398,7 +410,8 @@ theorem differentiable_toMeromorphicNFOn_mul_completedDedekindZeta :
     isUnitFundamentalDomain_unitFundamentalDomain rep hrep]
   exact Differentiable.sum fun c _ ↦ differentiable_mellinKernelEntireCompletion _ _
 
-/-- The repaired product `s(s - 1) Λ_K(s)` at `0` equals the residue of `Λ_K` at `1`. -/
+/-- The repaired product $`s(s - 1) \Lambda_K(s)` at $`0` equals the residue of $`\Lambda_K` at
+$`1`. -/
 @[simp]
 theorem toMeromorphicNFOn_mul_completedDedekindZeta_zero :
     toMeromorphicNFOn (fun s : ℂ ↦ s * (s - 1) * completedDedekindZeta K s) univ 0 =
@@ -408,7 +421,8 @@ theorem toMeromorphicNFOn_mul_completedDedekindZeta_zero :
     isUnitFundamentalDomain_unitFundamentalDomain rep hrep, Finset.sum_apply]
   simp [classNumber]
 
-/-- The repaired product `s(s - 1) Λ_K(s)` at `1` equals the residue of `Λ_K` at `1`. -/
+/-- The repaired product $`s(s - 1) \Lambda_K(s)` at $`1` equals the residue of $`\Lambda_K` at
+$`1`. -/
 @[simp]
 theorem toMeromorphicNFOn_mul_completedDedekindZeta_one :
     toMeromorphicNFOn (fun s : ℂ ↦ s * (s - 1) * completedDedekindZeta K s) univ 1 =
@@ -418,7 +432,8 @@ theorem toMeromorphicNFOn_mul_completedDedekindZeta_one :
     isUnitFundamentalDomain_unitFundamentalDomain rep hrep, Finset.sum_apply]
   simp [classNumber]
 
-/-- Away from `0` and `1`, the repaired product `s(s - 1) Λ_K(s)` is the pointwise product. -/
+/-- Away from $`0` and $`1`, the repaired product $`s(s - 1) \Lambda_K(s)` is the pointwise product.
+-/
 theorem toMeromorphicNFOn_mul_completedDedekindZeta_eq {s : ℂ} (h₀ : s ≠ 0) (h₁ : s ≠ 1) :
     toMeromorphicNFOn (fun s : ℂ ↦ s * (s - 1) * completedDedekindZeta K s) univ s =
       s * (s - 1) * completedDedekindZeta K s :=
@@ -430,8 +445,9 @@ theorem toMeromorphicNFOn_mul_completedDedekindZeta_eq {s : ℂ} (h₀ : s ≠ 0
 
 /-! ### Functional equation -/
 
-/-- **The functional equation of the completed Dedekind zeta function**:
-`Λ_K(1 - s) = Λ_K(s)` for every `s : ℂ` (at the poles `0` and `1` both sides are `0`). -/
+/-- *The functional equation of the completed Dedekind zeta function*:
+$`\Lambda_K(1 - s) = \Lambda_K(s)` for every $`s : \mathbb{C}` (at the poles $`0` and $`1` both
+sides are $`0`). -/
 theorem completedDedekindZeta_one_sub (s : ℂ) :
     completedDedekindZeta K (1 - s) = completedDedekindZeta K s := by
   obtain ⟨rep, hrep, h⟩ := exists_completedDedekindZeta_eq_sum K
@@ -452,8 +468,9 @@ theorem completedDedekindZeta_one_sub (s : ℂ) :
 
 section Continued
 
-/-- The reciprocal `|d_K| ^ (-s / 2) Γ_ℝ(s)⁻¹ ^ r₁ Γ_ℂ(s)⁻¹ ^ r₂` of the factor completing
-`ζ_K` to `Λ_K`. -/
+/-- The reciprocal
+$`|d_K|^{-s / 2} \Gamma_{\mathbb{R}}(s{)^{-1}}^r_1 \Gamma_{\mathbb{C}}(s{)^{-1}}^r_2` of the factor
+completing $`\zeta_K` to $`\Lambda_K`. -/
 def invDedekindZetaCompletionFactor (s : ℂ) : ℂ :=
   ((|discr K| : ℤ) : ℂ) ^ (-s / 2) * (Gammaℝ s)⁻¹ ^ nrRealPlaces K *
     (Gammaℂ s)⁻¹ ^ nrComplexPlaces K
@@ -473,7 +490,8 @@ theorem analyticAt_invDedekindZetaCompletionFactor (s : ℂ) :
     ((differentiable_Gammaℝ_inv.analyticAt s).pow _)).mul
     ((differentiable_Gammaℂ_inv.analyticAt s).pow _)
 
-/-- On `Re s > 0` the completion factor has no zeros, so it cancels against its reciprocal. -/
+/-- On $`\operatorname{Re} s > 0` the completion factor has no zeros, so it cancels against its
+reciprocal. -/
 theorem invDedekindZetaCompletionFactor_mul_eq_one {s : ℂ} (hs : 0 < s.re) :
     invDedekindZetaCompletionFactor K s *
       (((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -485,8 +503,8 @@ theorem invDedekindZetaCompletionFactor_mul_eq_one {s : ℂ} (hs : 0 < s.re) :
   rw [invDedekindZetaCompletionFactor, neg_div, cpow_neg, inv_pow, inv_pow]
   field_simp
 
-/-- The reciprocal of the completion factor vanishes at `s = 0`, where `Γ_ℝ` and `Γ_ℂ` have
-poles and `K` has at least one infinite place. -/
+/-- The reciprocal of the completion factor vanishes at $`s = 0`, where $`\Gamma_{\mathbb{R}}` and
+$`\Gamma_{\mathbb{C}}` have poles and {lean}`K` has at least one infinite place. -/
 @[simp]
 theorem invDedekindZetaCompletionFactor_zero : invDedekindZetaCompletionFactor K 0 = 0 := by
   have hR : (Gammaℝ 0)⁻¹ = 0 := by simp [Gammaℝ_def]
@@ -497,9 +515,9 @@ theorem invDedekindZetaCompletionFactor_zero : invDedekindZetaCompletionFactor K
     rw [zero_pow (by omega : nrComplexPlaces K ≠ 0), mul_zero]
   · rw [zero_pow h.ne', mul_zero, zero_mul]
 
-/-- **The reciprocal completion factor cancels at most a simple pole at `s = 0`.** It vanishes at
-`0`, where `Γ_ℝ` and `Γ_ℂ` have poles, so its product with a function having at most a simple pole
-at `0` has nonnegative order there. -/
+/-- *The reciprocal completion factor cancels at most a simple pole at $`s = 0`.* It vanishes at
+$`0`, where $`\Gamma_{\mathbb{R}}` and $`\Gamma_{\mathbb{C}}` have poles, so its product with a
+function having at most a simple pole at $`0` has nonnegative order there. -/
 theorem meromorphicOrderAt_invDedekindZetaCompletionFactor_mul_zero_nonneg {g : ℂ → ℂ}
     (hg : MeromorphicAt g 0) (h : ((-1 : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt g 0) :
     0 ≤ meromorphicOrderAt (invDedekindZetaCompletionFactor K * g) 0 := by
@@ -521,13 +539,14 @@ theorem meromorphicOrderAt_invDedekindZetaCompletionFactor_mul_zero_nonneg {g : 
       norm_cast at hpos h ⊢
       omega
 
-/-- The reciprocal of the completion factor times `Λ_K` is meromorphic on `ℂ`. -/
+/-- The reciprocal of the completion factor times $`\Lambda_K` is meromorphic on $`\mathbb{C}`. -/
 private theorem meromorphic_invDedekindZetaCompletionFactor_mul :
     Meromorphic (invDedekindZetaCompletionFactor K * completedDedekindZeta K) :=
   fun s ↦ (analyticAt_invDedekindZetaCompletionFactor K s).meromorphicAt.mul
     (meromorphic_completedDedekindZeta K s)
 
-/-- `dedekindZetaC K` is the normal form of the reciprocal completion factor times `Λ_K`. -/
+/-- {lean}`dedekindZetaC K` is the normal form of the reciprocal completion factor times
+$`\Lambda_K`. -/
 private theorem dedekindZetaC_eq_toMeromorphicNFOn :
     dedekindZetaC K =
       toMeromorphicNFOn (invDedekindZetaCompletionFactor K * completedDedekindZeta K) univ := by
@@ -541,10 +560,12 @@ private theorem dedekindZetaC_eq_toMeromorphicNFOn :
   · rw [Pi.mul_apply, completedDedekindZeta_eq_mul_dedekindZeta K hs, ← mul_assoc,
       invDedekindZetaCompletionFactor_mul_eq_one K (zero_lt_one.trans hs), one_mul]
 
-/-- **`ζ_K` is the reciprocal of the completion factor times `Λ_K`**: away from `s = 0` and
-`s = 1`, `ζ_K(s) = |d_K| ^ (-s / 2) Γ_ℝ(s)⁻¹ ^ r₁ Γ_ℂ(s)⁻¹ ^ r₂ Λ_K(s)`, where `Γ_ℝ⁻¹` and `Γ_ℂ⁻¹`
-are entire. Together with `completedDedekindZeta_one_sub` this relates the values of `ζ_K` at
-`s` and `1 - s`. -/
+/-- *$`\zeta_K` is the reciprocal of the completion factor times $`\Lambda_K`*: away from $`s = 0`
+and $`s = 1`,
+$`\zeta_K(s) = |d_K|^{-s / 2} \Gamma_{\mathbb{R}}(s{)^{-1}}^r_1 \Gamma_{\mathbb{C}}(s{)^{-1}}^r_2 \Lambda_K(s)`,
+where $`\Gamma_{\mathbb{R}}^{-1}` and $`\Gamma_{\mathbb{C}}^{-1}` are entire. Together with
+{name}`completedDedekindZeta_one_sub` this relates the values of $`\zeta_K` at {lean}`s` and
+$`1 - s`. -/
 theorem dedekindZetaC_eq_mul_completedDedekindZeta {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
     dedekindZetaC K s = ((|discr K| : ℤ) : ℂ) ^ (-s / 2) * (Gammaℝ s)⁻¹ ^ nrRealPlaces K *
       (Gammaℂ s)⁻¹ ^ nrComplexPlaces K * completedDedekindZeta K s := by
@@ -553,8 +574,9 @@ theorem dedekindZetaC_eq_mul_completedDedekindZeta {s : ℂ} (h0 : s ≠ 0) (h1 
     ((analyticAt_invDedekindZetaCompletionFactor K s).mul
       (analyticAt_completedDedekindZeta K h0 h1)), Pi.mul_apply, invDedekindZetaCompletionFactor]
 
-/-- **Agreement on `Re s > 1`**: `dedekindZetaC K` agrees with Mathlib's Dirichlet series
-`NumberField.dedekindZeta K` there, since `ζ_K` has a meromorphic continuation to `ℂ`. -/
+/-- *Agreement on $`\operatorname{Re} s > 1`*: {lean}`dedekindZetaC K` agrees with Mathlib's
+Dirichlet series {lean}`NumberField.dedekindZeta K` there, since $`\zeta_K` has a meromorphic
+continuation to $`\mathbb{C}`. -/
 theorem dedekindZetaC_eq_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
     dedekindZetaC K s = dedekindZeta K s := by
   have h0 : s ≠ 0 := by rintro rfl; norm_num at hs
@@ -571,8 +593,8 @@ theorem dedekindZetaC_eventuallyEq_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
   filter_upwards [hopen.mem_nhds hs] with z hz
   exact dedekindZetaC_eq_dedekindZeta K hz
 
-/-- **`ζ_K` is analytic away from `s = 1`.** At `s = 0` the simple pole of `Λ_K` is cancelled by
-the zero of the reciprocal completion factor. -/
+/-- *$`\zeta_K` is analytic away from $`s = 1`.* At $`s = 0` the simple pole of $`\Lambda_K` is
+cancelled by the zero of the reciprocal completion factor. -/
 @[fun_prop]
 theorem analyticAt_dedekindZetaC {s : ℂ} (hs : s ≠ 1) : AnalyticAt ℂ (dedekindZetaC K) s := by
   rw [dedekindZetaC_eq_toMeromorphicNFOn, ← (meromorphicNFOn_toMeromorphicNFOn _ univ
@@ -586,8 +608,8 @@ theorem analyticAt_dedekindZetaC {s : ℂ} (hs : s ≠ 1) : AnalyticAt ℂ (dede
   · exact ((analyticAt_invDedekindZetaCompletionFactor K s).mul
       (analyticAt_completedDedekindZeta K h0 hs)).meromorphicOrderAt_nonneg
 
-/-- Any function analytic off `1` and agreeing with the Dedekind zeta series on `Re s > 1`
-agrees with the continued Dedekind zeta function off `1`. -/
+/-- Any function analytic off $`1` and agreeing with the Dedekind zeta series on
+$`\operatorname{Re} s > 1` agrees with the continued Dedekind zeta function off $`1`. -/
 theorem eqOn_dedekindZetaC_of_eqOn_dedekindZeta {Z : ℂ → ℂ}
     (hZ : ∀ z ≠ 1, AnalyticAt ℂ Z z)
     (hseries : Set.EqOn Z (dedekindZeta K) {z | 1 < z.re}) :
@@ -602,9 +624,9 @@ theorem eqOn_dedekindZetaC_of_eqOn_dedekindZeta {Z : ℂ → ℂ}
     (by norm_num : 1 < (2 : ℂ).re)] with z hz
   exact (hseries hz).trans (dedekindZetaC_eq_dedekindZeta K hz).symm
 
-/-- **The analytic class number formula for the continued Dedekind zeta function**:
-`lim_{s → 1} (s - 1) ζ_K(s) = 2 ^ r₁ (2π) ^ r₂ h R / (w √|d_K|)`, Mathlib's
-`NumberField.dedekindZeta_residue K`. -/
+/-- *The analytic class number formula for the continued Dedekind zeta function*:
+$`\lim_{s \to 1} (s - 1) \zeta_K(s) = 2^r_1 (2\pi)^r_2 h R / (w \sqrt{|}d_K|)`, Mathlib's
+{lean}`NumberField.dedekindZeta_residue K`. -/
 theorem tendsto_sub_one_mul_dedekindZetaC :
     Tendsto (fun s : ℂ ↦ (s - 1) * dedekindZetaC K s) (𝓝[≠] 1)
       (𝓝 (dedekindZeta_residue K : ℂ)) := by
@@ -627,27 +649,27 @@ theorem tendsto_sub_one_mul_dedekindZetaC :
   rw [dedekindZetaC_eq_mul_completedDedekindZeta K hs0 hs1, ← invDedekindZetaCompletionFactor]
   ring
 
-/-- The complex residue of `dedekindZetaC K` at `1` is the real class number
-formula constant `NumberField.dedekindZeta_residue K`, viewed in `ℂ`. -/
+/-- The complex residue of {lean}`dedekindZetaC K` at $`1` is the real class number
+formula constant {lean}`NumberField.dedekindZeta_residue K`, viewed in $`\mathbb{C}`. -/
 @[simp] theorem residue_dedekindZetaC_one :
     Contour.residue (dedekindZetaC K) 1 = (dedekindZeta_residue K : ℂ) := by
   have hζ : MeromorphicAt (dedekindZetaC K) 1 := meromorphic_dedekindZetaC K 1
   exact Contour.residue_eq_of_tendsto_sub_mul hζ (tendsto_sub_one_mul_dedekindZetaC K)
 
-/-- `ζ_K` has a simple pole at `s = 1`. -/
+/-- $`\zeta_K` has a simple pole at $`s = 1`. -/
 theorem meromorphicOrderAt_dedekindZetaC_one :
     meromorphicOrderAt (dedekindZetaC K) 1 = (-1 : ℤ) :=
   (meromorphic_dedekindZetaC K 1).meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul
     (ofReal_ne_zero.mpr (dedekindZeta_residue_pos K).ne') (tendsto_sub_one_mul_dedekindZetaC K)
 
-/-- `ζ_K` has finite order at every point, since it has a simple pole at `1` and therefore is
+/-- $`\zeta_K` has finite order at every point, since it has a simple pole at $`1` and therefore is
 not the zero meromorphic function. -/
 theorem meromorphicOrderAt_dedekindZetaC_ne_top (z : ℂ) :
     meromorphicOrderAt (dedekindZetaC K) z ≠ ⊤ :=
   ((meromorphic_dedekindZetaC K).exists_meromorphicOrderAt_ne_top_iff_forall.mp
     ⟨1, by simp [meromorphicOrderAt_dedekindZetaC_one]⟩) z
 
-/-- `ζ_K` is analytic at `s` if and only if `s ≠ 1`. -/
+/-- $`\zeta_K` is analytic at {lean}`s` if and only if $`s \ne 1`. -/
 @[simp]
 theorem analyticAt_dedekindZetaC_iff {s : ℂ} : AnalyticAt ℂ (dedekindZetaC K) s ↔ s ≠ 1 := by
   refine ⟨fun han ↦ ?_, analyticAt_dedekindZetaC K⟩
@@ -656,16 +678,16 @@ theorem analyticAt_dedekindZetaC_iff {s : ℂ} : AnalyticAt ℂ (dedekindZetaC K
   rw [meromorphicOrderAt_dedekindZetaC_one] at hnonneg
   exact absurd hnonneg (by decide)
 
-/-- As a meromorphic normal form, `dedekindZetaC K` takes the canonical value `0` at its pole
-`s = 1`. -/
+/-- As a meromorphic normal form, {lean}`dedekindZetaC K` takes the canonical value $`0` at its pole
+$`s = 1`. -/
 @[simp]
 theorem dedekindZetaC_one : dedekindZetaC K 1 = 0 :=
   not_not.mp <| (meromorphicNFOn_dedekindZetaC K (mem_univ 1)).meromorphicOrderAt_eq_zero_iff.not.mp
     (by simp [meromorphicOrderAt_dedekindZetaC_one])
 
-/-- **Relation between `ζ_K` and `Λ_K`, as germs.** At every complex number `s` (including `0`
-and `1`), `dedekindZetaC K` has the punctured germ of
-`invDedekindZetaCompletionFactor K z * completedDedekindZeta K z`. -/
+/-- *Relation between $`\zeta_K` and $`\Lambda_K`, as germs.* At every complex number {lean}`s`
+(including $`0` and $`1`), {lean}`dedekindZetaC K` has the punctured germ of
+{lean}`fun z : ℂ ↦ invDedekindZetaCompletionFactor K z * completedDedekindZeta K z`. -/
 theorem dedekindZetaC_eventuallyEq_invDedekindZetaCompletionFactor_mul (s : ℂ) :
     dedekindZetaC K =ᶠ[𝓝[≠] s]
       fun z ↦ invDedekindZetaCompletionFactor K z * completedDedekindZeta K z := by

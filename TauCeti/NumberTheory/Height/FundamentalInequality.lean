@@ -9,68 +9,78 @@ public import Mathlib.NumberTheory.Height.NumberField
 
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental inequality
 
-Let `K` be a number field and `x ≠ 0` an element of `K`. Multiply the local factors of `x` over a
-finite set `S∞` of infinite places, weighted by `InfinitePlace.mult`, and a finite set `S₀` of
-finite places. The **fundamental inequality** traps the result between the multiplicative height
-of `x` and its reciprocal:
+Let $`K` be a number field and $`x \ne 0` an element of $`K`. Multiply the local factors of $`x`
+over a finite set $`S_\infty` of infinite places, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`InfinitePlace.mult`, and a finite set $`S_0` of
+finite places. The *fundamental inequality* traps the result between the multiplicative height of
+$`x` and its reciprocal:
 
-```text
+```
 (mulHeight₁ x)⁻¹ ≤ (∏ v ∈ S∞, |x|_v ^ mult v) * ∏ v ∈ S₀, |x|_v ≤ mulHeight₁ x.
 ```
 
-The upper bound holds for `x = 0` as well. The lower bound follows from the upper bound for
-`x⁻¹`, since inversion inverts the product and preserves the height (`Height.mulHeight₁_inv`).
+The upper bound holds for $`x = 0` as well. The lower bound follows from the upper bound for
+$`x^{-1}`, since inversion inverts the product and preserves the height
+({name}`Height.mulHeight₁_inv`).
 
-In the form used by Liouville's inequality and Roth's theorem, every local factor is truncated
-to `min 1 |x|_v` and the product is taken over **all** places. Then it is exactly
-`(mulHeight₁ x)⁻¹`, because `min 1 t * max t 1 = t` turns the product formula into the definition
-of the height. Every truncated factor is at most `1`, so cutting the product down to `S∞` and `S₀`
-can only increase it. At a single place the two bounds read
-`(mulHeight₁ x)⁻¹ ≤ min 1 |x|_v` and `max |x|_v 1 ≤ mulHeight₁ x`.
+In the form used by Liouville's inequality and Roth's theorem, every local factor is truncated to
+$`\min 1 |x|_v` and the product is taken over *all* places. Then it is exactly
+{forward_lean}`(Height.mulHeight₁ (x : ℚ))⁻¹`, because {forward_lean}`min 1 t * max t 1 = t` turns
+the product formula into the definition of the height. Every truncated factor is at most $`1`, so
+cutting the product down to $`S_\infty` and $`S_0` can only increase it. At a single place the two
+bounds read $`\operatorname{mulHeight}_1(x)^{-1} \le \min(1, |x|_v)` and
+$`\max(|x|_v, 1) \le \operatorname{mulHeight}_1(x)`.
 
 ## Main results
 
-* `NumberField.prod_apply_le_mulHeight₁` and `NumberField.inv_mulHeight₁_le_prod_apply`: the two
-  halves of the fundamental inequality.
-* `NumberField.one_le_prod_apply_of_forall_le_one`: the product over all infinite places and a
-  finite set of finite places is at least one for a nonzero element integral outside that set.
-* `NumberField.log_abs_norm_le_logHeight₁` and `NumberField.abs_log_abs_norm_le_logHeight₁`:
-  `log |N_{K/ℚ}(x)|` and its absolute value are at most the relative height `logHeight₁ x`.
-* `NumberField.prod_max_apply_one_le_mulHeight₁`: the upper bound with every local factor
-  truncated to `max |x|_v 1`.
-* `NumberField.prod_min_one_apply_eq_inv_mulHeight₁`: over all places the truncated local factors
-  of `x ≠ 0` multiply to `(mulHeight₁ x)⁻¹`.
-* `NumberField.inv_mulHeight₁_le_prod_min_one_apply`: over finitely many places the truncated
-  product is at least `(mulHeight₁ x)⁻¹`.
-* `NumberField.InfinitePlace.max_apply_one_le_mulHeight₁`,
-  `NumberField.FinitePlace.max_apply_one_le_mulHeight₁`,
-  `NumberField.InfinitePlace.inv_mulHeight₁_le_min_one_apply` and
-  `NumberField.FinitePlace.inv_mulHeight₁_le_min_one_apply`: the bounds at a single place.
-* `NumberField.InfinitePlace.max_apply_one_pow_mult_le_mulHeight₁` and
-  `NumberField.InfinitePlace.inv_mulHeight₁_le_min_one_apply_pow_mult`: the bounds at a single
-  infinite place, keeping the weight `mult v`.
-* `NumberField.InfinitePlace.exp_neg_le_apply_sub_one`: Liouville's inequality
-  `|x - 1|_v ≥ exp (-([K : ℚ] log 2 + h(x)))` for `x ≠ 1` at an infinite place.
-* `NumberField.InfinitePlace.exp_neg_le_apply_prod_zpow_sub_one`: Liouville's inequality for
-  `∏ j, α j ^ s j - 1` at an infinite place.
-* `NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`: the same under a complex embedding, with
-  bounds on the heights of the `α j` and on the exponents `|s j|`.
+* {forward}`NumberField.prod_apply_le_mulHeight₁` and
+  {forward}`NumberField.inv_mulHeight₁_le_prod_apply`: the two halves of the fundamental inequality.
+* {forward}`NumberField.one_le_prod_apply_of_forall_le_one`: the product over all infinite places
+  and a finite set of finite places is at least one for a nonzero element integral outside that set.
+* {forward}`NumberField.log_abs_norm_le_logHeight₁` and
+  {forward}`NumberField.abs_log_abs_norm_le_logHeight₁`: $`\log |N_{K/\mathbb{Q}}(x)|` and its
+  absolute value are at most the relative height $`\operatorname{logHeight}_1(x)`.
+* {forward}`NumberField.prod_max_apply_one_le_mulHeight₁`: the upper bound with every local factor
+  truncated to $`\max |x|_v 1`.
+* {forward}`NumberField.prod_min_one_apply_eq_inv_mulHeight₁`: over all places the truncated local
+  factors of $`x \ne 0` multiply to {forward_lean}`(Height.mulHeight₁ (x : ℚ))⁻¹`.
+* {forward}`NumberField.inv_mulHeight₁_le_prod_min_one_apply`: over finitely many places the
+  truncated product is at least {forward_lean}`(Height.mulHeight₁ (x : ℚ))⁻¹`.
+* {forward}`NumberField.InfinitePlace.max_apply_one_le_mulHeight₁`,
+  {forward}`NumberField.FinitePlace.max_apply_one_le_mulHeight₁`,
+  {forward}`NumberField.InfinitePlace.inv_mulHeight₁_le_min_one_apply` and
+  {forward}`NumberField.FinitePlace.inv_mulHeight₁_le_min_one_apply`: the bounds at a single place.
+* {forward}`NumberField.InfinitePlace.max_apply_one_pow_mult_le_mulHeight₁` and
+  {forward}`NumberField.InfinitePlace.inv_mulHeight₁_le_min_one_apply_pow_mult`: the bounds at a
+  single infinite place, keeping the weight $`\operatorname{mult}(v)`.
+* {forward}`NumberField.InfinitePlace.exp_neg_le_apply_sub_one`: Liouville's inequality
+  $`|x - 1|_v \ge \exp (-([K : \mathbb{Q}] \log 2 + h(x)))` for $`x \ne 1` at an infinite place.
+* {forward}`NumberField.InfinitePlace.exp_neg_le_apply_prod_zpow_sub_one`: Liouville's inequality
+  for $`\prod_j \alpha(j)^{s(j)} - 1` at an infinite place.
+* {forward}`NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`: the same under a complex
+  embedding, with bounds on the heights of the $`\alpha j` and on the exponents $`|s(j)|`.
 
 The logarithmic form of the single-place bounds, for the normalized absolute value at a place, is
-`TauCeti.GlobalNumberFields.abs_log_normalizedAbsValue_le_logHeight₁`.
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Places.Height")}`TauCeti.GlobalNumberFields.abs_log_normalizedAbsValue_le_logHeight₁`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §1.5, the fundamental inequality (1.8).
 
 The same statements, along the same route, are formalized in Ralf Stephan's
-`rwst/Subspace-Theorems` at `09835cb23557ae5ae0cf55a9c4ab9055f5d60338`, file
-`DiophantineApproximation/FundamentalInequality.lean` (Apache 2.0).
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338),
+file
+[DiophantineApproximation/FundamentalInequality.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FundamentalInequality.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -85,8 +95,9 @@ variable (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
 
 /-! ### The fundamental inequality -/
 
-/-- The truncated local factors `max |x|_v 1` of `x` over finitely many places, weighted by `mult`
-at the infinite places, multiply to at most the height of `x`. -/
+/-- The truncated local factors $`\max |x|_v 1` of {lean}`x` over finitely many places, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`mult` at the infinite places, multiply to at most
+the height of {lean}`x`. -/
 theorem prod_max_apply_one_le_mulHeight₁ (x : K) :
     (∏ v ∈ Sinf, max (v x) 1 ^ v.mult) * ∏ v ∈ Sfin, max (v x) 1 ≤ mulHeight₁ x := by
   have hinf : ∏ v ∈ Sinf, max (v x) 1 ^ v.mult ≤ ∏ v : InfinitePlace K, max (v x) 1 ^ v.mult :=
@@ -98,17 +109,19 @@ theorem prod_max_apply_one_le_mulHeight₁ (x : K) :
   rw [mulHeight₁_eq]
   exact mul_le_mul hinf hfin (Finset.prod_nonneg fun v _ ↦ by positivity) (by positivity)
 
-/-- **The fundamental inequality, upper bound** (Bombieri–Gubler (1.8)): the product of the local
-factors of `x` over finitely many places, weighted by `mult` at the infinite places, is at most
-the height of `x`. -/
+/-- *The fundamental inequality, upper bound* (Bombieri–Gubler (1.8)): the product of the local
+factors of {lean}`x` over finitely many places, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`mult` at the infinite places, is at most the height
+of {lean}`x`. -/
 theorem prod_apply_le_mulHeight₁ (x : K) :
     (∏ v ∈ Sinf, v x ^ v.mult) * ∏ v ∈ Sfin, v x ≤ mulHeight₁ x := by
   refine le_trans ?_ (prod_max_apply_one_le_mulHeight₁ Sinf Sfin x)
   gcongr <;> exact le_max_left _ _
 
-/-- **The fundamental inequality, lower bound** (Bombieri–Gubler (1.8)): the product of the local
-factors of a nonzero `x` over finitely many places, weighted by `mult` at the infinite places, is
-at least the reciprocal of the height of `x`. -/
+/-- *The fundamental inequality, lower bound* (Bombieri–Gubler (1.8)): the product of the local
+factors of a nonzero {lean}`x` over finitely many places, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`mult` at the infinite places, is at least the
+reciprocal of the height of {lean}`x`. -/
 theorem inv_mulHeight₁_le_prod_apply {x : K} (hx : x ≠ 0) :
     (mulHeight₁ x)⁻¹ ≤ (∏ v ∈ Sinf, v x ^ v.mult) * ∏ v ∈ Sfin, v x := by
   have h := prod_apply_le_mulHeight₁ Sinf Sfin x⁻¹
@@ -118,8 +131,8 @@ theorem inv_mulHeight₁_le_prod_apply {x : K} (hx : x ≠ 0) :
       (Finset.prod_pos fun v _ ↦ FinitePlace.pos_iff.mpr hx)
   exact (inv_le_comm₀ hpos (mulHeight₁_pos x)).mp h
 
-/-- A nonzero element integral at every finite place outside `Sfin` has product of local
-absolute values at least one over all infinite places and `Sfin`. -/
+/-- A nonzero element integral at every finite place outside {lean}`Sfin` has product of local
+absolute values at least one over all infinite places and {lean}`Sfin`. -/
 theorem one_le_prod_apply_of_forall_le_one {x : K} (hx : x ≠ 0)
     (h : ∀ v : FinitePlace K, v ∉ Sfin → v x ≤ 1) :
     1 ≤ (∏ v : InfinitePlace K, v x ^ v.mult) * ∏ v ∈ Sfin, v x := by
@@ -131,9 +144,9 @@ theorem one_le_prod_apply_of_forall_le_one {x : K} (hx : x ≠ 0)
 
 /-! ### The norm -/
 
-/-- The logarithm of the absolute norm `|N_{K/ℚ}(x)|` is at most `logHeight₁ x`, the logarithmic
-height of `x` relative to `K` (not divided by `[K : ℚ]`). This is the upper bound over all
-infinite places and no finite place. For `x = 0` both sides are `0`. -/
+/-- The logarithm of the absolute norm $`|N_{K/\mathbb{Q}}(x)|` is at most {lean}`logHeight₁ x`, the
+logarithmic height of {lean}`x` relative to {lean}`K` (not divided by $`[K : \mathbb{Q}]`). This is
+the upper bound over all infinite places and no finite place. For $`x = 0` both sides are $`0`. -/
 theorem log_abs_norm_le_logHeight₁ (x : K) :
     Real.log |(Algebra.norm ℚ x : ℝ)| ≤ logHeight₁ x := by
   have h := prod_apply_le_mulHeight₁ Finset.univ ∅ x
@@ -146,9 +159,9 @@ theorem log_abs_norm_le_logHeight₁ (x : K) :
     _ ≤ Real.posLog (mulHeight₁ x) :=
         Real.posLog_le_posLog (neg_one_lt_zero.le.trans (abs_nonneg _)) h
 
-/-- The absolute value of `log |N_{K/ℚ}(x)|` is at most `logHeight₁ x`, the logarithmic height
-of `x` relative to `K` (not divided by `[K : ℚ]`). The lower bound is
-`NumberField.log_abs_norm_le_logHeight₁` for `x⁻¹`. -/
+/-- The absolute value of $`\log |N_{K/\mathbb{Q}}(x)|` is at most {lean}`logHeight₁ x`, the
+logarithmic height of {lean}`x` relative to {lean}`K` (not divided by $`[K : \mathbb{Q}]`). The
+lower bound is {name}`NumberField.log_abs_norm_le_logHeight₁` for $`x^{-1}`. -/
 theorem abs_log_abs_norm_le_logHeight₁ (x : K) :
     |Real.log (|(Algebra.norm ℚ x : ℝ)|)| ≤ logHeight₁ x := by
   refine abs_le.mpr ⟨neg_le.mp ?_, log_abs_norm_le_logHeight₁ x⟩
@@ -157,9 +170,10 @@ theorem abs_log_abs_norm_le_logHeight₁ (x : K) :
 
 /-! ### The truncated product -/
 
-/-- The truncated local factors `min 1 |x|_v` of a nonzero `x`, taken over all places and weighted
-by `mult` at the infinite places, multiply to the reciprocal of the height of `x`. This is the
-product formula read through `min 1 t * max t 1 = t`. -/
+/-- The truncated local factors $`\min 1 |x|_v` of a nonzero {lean}`x`, taken over all places and
+weighted by {name (full := NumberField.InfinitePlace.mult)}`mult` at the infinite places, multiply
+to the reciprocal of the height of {lean}`x`. This is the product formula read through
+{forward_lean}`min 1 t * max t 1 = t`. -/
 theorem prod_min_one_apply_eq_inv_mulHeight₁ {x : K} (hx : x ≠ 0) :
     (∏ v : InfinitePlace K, min 1 (v x) ^ v.mult) * ∏ᶠ v : FinitePlace K, min 1 (v x) =
       (mulHeight₁ x)⁻¹ := by
@@ -176,9 +190,10 @@ theorem prod_min_one_apply_eq_inv_mulHeight₁ {x : K} (hx : x ≠ 0) :
         simp_rw [← mul_pow, max_comm _ (1 : ℝ), min_mul_max, one_mul]
     _ = 1 := prod_abs_eq_one hx
 
-/-- **The fundamental inequality in truncated form**: the truncated local factors `min 1 |x|_v`
-of a nonzero `x` over finitely many places, weighted by `mult` at the infinite places, multiply to
-at least the reciprocal of the height of `x`. -/
+/-- *The fundamental inequality in truncated form*: the truncated local factors $`\min 1 |x|_v` of a
+nonzero {lean}`x` over finitely many places, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`mult` at the infinite places, multiply to at least
+the reciprocal of the height of {lean}`x`. -/
 theorem inv_mulHeight₁_le_prod_min_one_apply {x : K} (hx : x ≠ 0) :
     (mulHeight₁ x)⁻¹ ≤ (∏ v ∈ Sinf, min 1 (v x) ^ v.mult) * ∏ v ∈ Sfin, min 1 (v x) := by
   have h₀ (t : ℝ) (ht : 0 ≤ t) : 0 ≤ min 1 t := le_min zero_le_one ht
@@ -195,46 +210,51 @@ theorem inv_mulHeight₁_le_prod_min_one_apply {x : K} (hx : x ≠ 0) :
 
 /-! ### One place at a time -/
 
-/-- The truncated local factor of `x` at an infinite place, weighted by `mult`, is at most the
-height of `x`: `max |x|_v 1 ^ mult v ≤ H(x)`. -/
+/-- The truncated local factor of {lean}`x` at an infinite place, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`mult`, is at most the height of {lean}`x`:
+$`\max(|x|_v, 1)^{\operatorname{mult}(v)} \le H(x)`. -/
 theorem InfinitePlace.max_apply_one_pow_mult_le_mulHeight₁ (v : InfinitePlace K) (x : K) :
     max (v x) 1 ^ v.mult ≤ mulHeight₁ x := by
   simpa using prod_max_apply_one_le_mulHeight₁ {v} (∅ : Finset (FinitePlace K)) x
 
-/-- The value of `x` at an infinite place is at most the height of `x`: `max |x|_v 1 ≤ H(x)`. -/
+/-- The value of {lean}`x` at an infinite place is at most the height of {lean}`x`:
+$`\max |x|_v 1 \le H(x)`. -/
 theorem InfinitePlace.max_apply_one_le_mulHeight₁ (v : InfinitePlace K) (x : K) :
     max (v x) 1 ≤ mulHeight₁ x :=
   (le_self_pow₀ (le_max_right _ _) v.mult_ne_zero).trans (v.max_apply_one_pow_mult_le_mulHeight₁ x)
 
-/-- The value of `x` at a finite place is at most the height of `x`: `max |x|_v 1 ≤ H(x)`. -/
+/-- The value of {lean}`x` at a finite place is at most the height of {lean}`x`:
+$`\max |x|_v 1 \le H(x)`. -/
 theorem FinitePlace.max_apply_one_le_mulHeight₁ (v : FinitePlace K) (x : K) :
     max (v x) 1 ≤ mulHeight₁ x := by
   refine max_le ?_ (one_le_mulHeight₁ x)
   simpa using prod_apply_le_mulHeight₁ ∅ {v} x
 
-/-- The truncated local factor of a nonzero `x` at an infinite place, weighted by `mult`, is at
-least the reciprocal of the height of `x`: `H(x)⁻¹ ≤ min 1 |x|_v ^ mult v`. -/
+/-- The truncated local factor of a nonzero {lean}`x` at an infinite place, weighted by
+{name (full := NumberField.InfinitePlace.mult)}`mult`, is at least the reciprocal of the height of
+{lean}`x`: $`H(x)^{-1} \le \min(1, |x|_v)^{\operatorname{mult}(v)}`. -/
 theorem InfinitePlace.inv_mulHeight₁_le_min_one_apply_pow_mult (v : InfinitePlace K) {x : K}
     (hx : x ≠ 0) : (mulHeight₁ x)⁻¹ ≤ min 1 (v x) ^ v.mult := by
   simpa using inv_mulHeight₁_le_prod_min_one_apply {v} (∅ : Finset (FinitePlace K)) hx
 
-/-- The value of a nonzero `x` at an infinite place is at least the reciprocal of the height of
-`x`: `H(x)⁻¹ ≤ min 1 |x|_v`. -/
+/-- The value of a nonzero {lean}`x` at an infinite place is at least the reciprocal of the height
+of {lean}`x`: $`H(x)^{-1} \le \min 1 |x|_v`. -/
 theorem InfinitePlace.inv_mulHeight₁_le_min_one_apply (v : InfinitePlace K) {x : K}
     (hx : x ≠ 0) : (mulHeight₁ x)⁻¹ ≤ min 1 (v x) :=
   (v.inv_mulHeight₁_le_min_one_apply_pow_mult hx).trans <|
     pow_le_of_le_one (le_min zero_le_one (apply_nonneg _ _)) (min_le_left _ _) v.mult_ne_zero
 
-/-- The value of a nonzero `x` at a finite place is at least the reciprocal of the height of
-`x`: `H(x)⁻¹ ≤ min 1 |x|_v`. -/
+/-- The value of a nonzero {lean}`x` at a finite place is at least the reciprocal of the height of
+{lean}`x`: $`H(x)^{-1} \le \min 1 |x|_v`. -/
 theorem FinitePlace.inv_mulHeight₁_le_min_one_apply (v : FinitePlace K) {x : K} (hx : x ≠ 0) :
     (mulHeight₁ x)⁻¹ ≤ min 1 (v x) := by
   simpa using inv_mulHeight₁_le_prod_min_one_apply ∅ {v} hx
 
 /-! ### Liouville's inequality -/
 
-/-- **Liouville's inequality** at an infinite place: if `x ≠ 1`, then
-`|x - 1|_v ≥ exp (-([K : ℚ] log 2 + h(x)))`, where `h` is the logarithmic height `logHeight₁`. -/
+/-- *Liouville's inequality* at an infinite place: if $`x \ne 1`, then
+$`|x - 1|_v \ge \exp (-([K : \mathbb{Q}] \log 2 + h(x)))`, where $`h` is the logarithmic height
+{name}`logHeight₁`. -/
 theorem InfinitePlace.exp_neg_le_apply_sub_one (v : InfinitePlace K) {x : K} (hx : x ≠ 1) :
     Real.exp (-(Module.finrank ℚ K * Real.log 2 + logHeight₁ x)) ≤ v (x - 1) := by
   have hheight : logHeight₁ (x - 1) ≤ Module.finrank ℚ K * Real.log 2 + logHeight₁ x := by
@@ -246,9 +266,10 @@ theorem InfinitePlace.exp_neg_le_apply_sub_one (v : InfinitePlace K) {x : K} (hx
     _ ≤ v (x - 1) :=
         (v.inv_mulHeight₁_le_min_one_apply (sub_ne_zero.mpr hx)).trans (min_le_right _ _)
 
-/-- **Liouville's inequality** for a product of powers: if `∏ j, α j ^ s j ≠ 1`, then at every
-infinite place `v`, `|∏ j, α j ^ s j - 1|_v ≥ exp (-([K : ℚ] log 2 + ∑ j, |s j| h(α j)))`, where
-`h` is the logarithmic height `logHeight₁`. -/
+/-- *Liouville's inequality* for a product of powers: if {lean}`∏ j, α j ^ s j ≠ 1`, then at every
+infinite place {lean}`v`,
+$`\left|\prod_j \alpha(j)^{s(j)} - 1\right|_v \ge \exp(-([K : \mathbb{Q}] \log 2 + \sum_j |s(j)| h(\alpha(j))))`,
+where {lean}`h` is the logarithmic height {name}`logHeight₁`. -/
 theorem InfinitePlace.exp_neg_le_apply_prod_zpow_sub_one (v : InfinitePlace K) {ι : Type*}
     [Fintype ι] (α : ι → K) (s : ι → ℤ) (h : ∏ j, α j ^ s j ≠ 1) :
     Real.exp (-(Module.finrank ℚ K * Real.log 2 + ∑ j, |(s j : ℝ)| * logHeight₁ (α j))) ≤
@@ -258,9 +279,10 @@ theorem InfinitePlace.exp_neg_le_apply_prod_zpow_sub_one (v : InfinitePlace K) {
   refine (logHeight₁_prod_le _ _).trans_eq (Finset.sum_congr rfl fun j _ ↦ ?_)
   rw [logHeight₁_zpow, Nat.cast_natAbs, Int.cast_abs]
 
-/-- Liouville's inequality under a complex embedding, with bounds `h(α j) ≤ a j` on the heights
-and `|s j| ≤ R` on the exponents: if `∏ j, α j ^ s j ≠ 1`, then
-`‖∏ j, φ (α j) ^ s j - 1‖ ≥ exp (-([K : ℚ] log 2 + R ∑ j, a j))`. -/
+/-- Liouville's inequality under a complex embedding, with bounds $`h(\alpha j) \le a j` on the
+heights and $`|s j| \le R` on the exponents: if {lean}`∏ j, α j ^ s j ≠ 1`, then
+$`\left\|\prod_j \varphi(\alpha(j))^{s(j)} - 1\right\| \ge \exp(-([K : \mathbb{Q}] \log 2 + R \sum_j a(j)))`.
+-/
 theorem exp_neg_le_norm_prod_zpow_sub_one_of_le (φ : K →+* ℂ) {ι : Type*} [Fintype ι]
     (α : ι → K) (s : ι → ℤ) (h : ∏ j, α j ^ s j ≠ 1) {a : ι → ℝ} {R : ℝ}
     (ha : ∀ j, logHeight₁ (α j) ≤ a j) (hs : ∀ j, |(s j : ℝ)| ≤ R) :

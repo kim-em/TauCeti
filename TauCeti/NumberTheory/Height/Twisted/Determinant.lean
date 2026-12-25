@@ -7,13 +7,15 @@ module
 
 public import TauCeti.NumberTheory.Height.Twisted.Basic
 
+set_option doc.verso true
+
 /-!
 # The determinant product of a system of linear forms
 
-For a system of square coefficient matrices `L v` indexed by the places of a number field,
-`TauCeti.deltaL L` is the product of the degree-normalized absolute values of their determinants.
-This is the normalization factor in the product bounds for successive minima of twisted heights.
-It is distinct from the height of the tuple of all minors of the forms.
+For a system of square coefficient matrices $`L(v)` indexed by the places of a number field,
+{forward}`TauCeti.deltaL` of $`L` is the product of the degree-normalized absolute values of their
+determinants. This is the normalization factor in the product bounds for successive minima of
+twisted heights. It is distinct from the height of the tuple of all minors of the forms.
 
 For independent local systems taking finitely many values, the product has finite multiplicative
 support and is positive. A common invertible change of variables leaves it unchanged by the
@@ -39,9 +41,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The product `Δ_L = ∏ᶠ v, |det (L v)|_v`, using degree-normalized absolute values.
+/-- The product $`\Delta_L = \prod_v |\det(L(v))|_v`, using degree-normalized absolute values.
 For independent systems with finite range this is a genuine finite product. On arbitrary data
-it uses the `finprod` convention, giving one when the multiplicative support is infinite. -/
+it uses the {name}`finprod` convention, giving one when the multiplicative support is infinite. -/
 def deltaL (L : Place K → Matrix ι ι K) : ℝ :=
   ∏ᶠ v, normAbs v (L v).det
 
@@ -67,7 +69,7 @@ theorem deltaL_nonneg (L : Place K → Matrix ι ι K) : 0 ≤ deltaL L :=
   finprod_nonneg fun v ↦ normAbs_nonneg v _
 
 /-- Locally independent forms have positive determinant product. Finiteness of the range is
-not needed for this statement about the total `finprod` definition. -/
+not needed for this statement about the total {name}`finprod` definition. -/
 theorem deltaL_pos (hL : ∀ v, IsUnit (L v)) : 0 < deltaL L := by
   rw [deltaL_def]
   by_cases hfin : HasFiniteMulSupport fun v ↦ normAbs v (L v).det
@@ -84,7 +86,7 @@ theorem deltaL_const (A : Matrix ι ι K) (hA : IsUnit A) :
   finprod_normAbs_eq_one (A.isUnit_iff_isUnit_det.mp hA).ne_zero
 
 /-- A common invertible change of variables leaves the determinant product unchanged.
-There are no independence or finite-range assumptions on `L`. -/
+There are no independence or finite-range assumptions on {lean}`L`. -/
 @[simp]
 theorem deltaL_mul (L : Place K → Matrix ι ι K) {A : Matrix ι ι K} (hA : IsUnit A) :
     deltaL (fun v ↦ L v * A) = deltaL L := by

@@ -9,27 +9,31 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Content
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 public import TauCeti.LinearAlgebra.IntegralLattice.Ideals
 import TauCeti.Algebra.QuadraticDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary norm forms of integral lattices
 
-In a rank-two carrier basis, a lattice with Gram matrix `!![A, B; B, C]` has binary norm
-form `A x² + 2B x y + C y²`. Its discriminant is `-4 * determinant`. Dividing by its
-content produces a primitive form when the ambient form is nonzero. The content and primitive
-discriminant are basis-independent, although the polynomial depends on the basis.
+In a rank-two carrier basis, a lattice with Gram matrix {forward_lean}`!![A, B; B, C]` has binary
+norm form $`A x^2 + 2B x y + C y^2`. Its discriminant is $`-4 \cdot \operatorname{determinant}`.
+Dividing by its content produces a primitive form when the ambient form is nonzero. The content and
+primitive discriminant are basis-independent, although the polynomial depends on the basis.
 
-The intrinsic nonnegative content `binaryContent` and the primitive discriminant
-`binaryDiscriminant` are characterized by computation in any carrier basis. The content is also
-the nonnegative generator of the norm ideal. Nondegeneracy gives
-positive content and nonzero primitive discriminant. The latter is zero or one modulo four,
-negative for either definite sign, and positive for an indefinite lattice. It is not a square when
-the rational norm form is anisotropic, since a square discriminant factors the norm form over `ℚ`.
-A separate integer twist
-of the form multiplies its content by the absolute scalar.
+The intrinsic nonnegative content
+{forward (full := TauCeti.IntegralLattice.binaryContent)}`binaryContent` and the primitive
+discriminant {forward (full := TauCeti.IntegralLattice.binaryDiscriminant)}`binaryDiscriminant` are
+characterized by computation in any carrier basis. The content is also the nonnegative generator of
+the norm ideal. Nondegeneracy gives positive content and nonzero primitive discriminant. The latter
+is zero or one modulo four, negative for either definite sign, and positive for an indefinite
+lattice. It is not a square when the rational norm form is anisotropic, since a square discriminant
+factors the norm form over $`\mathbb{Q}`. A separate integer twist of the form multiplies its
+content by the absolute scalar.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Sections 1 and 2.
+* D. A. Cox, _Primes of the Form x² + ny²_, Sections 1 and 2.
 -/
 
 public section
@@ -185,9 +189,9 @@ theorem binaryContent_eq_content_binaryNormForm (hV : Module.finrank ℚ V = 2) 
     L.binaryContent hV = (L.binaryNormForm b).content :=
   L.content_binaryNormForm_eq _ b
 
-/-- **The content generates the norm ideal.** The values `B(x, x)` of a rank-two lattice generate
-the ideal of `ℤ` spanned by its content, so the content is the nonnegative generator of the norm
-ideal. -/
+/-- *The content generates the norm ideal.* The values $`B(x, x)` of a rank-two lattice generate the
+ideal of $`\mathbb{Z}` spanned by its content, so the content is the nonnegative generator of the
+norm ideal. -/
 theorem normIdeal_eq_span_binaryContent (hV : Module.finrank ℚ V = 2) :
     L.normIdeal = Ideal.span {(L.binaryContent hV : ℤ)} := by
   have key (n : ℕ) : L.normIdeal ≤ Ideal.span {(n : ℤ)} ↔ n ∣ L.binaryContent hV := by
@@ -326,8 +330,8 @@ theorem binaryDiscriminant_pos_of_isIndefinite (hV : Module.finrank ℚ V = 2)
 
 
 /-- The primitive discriminant of a rank-two lattice with anisotropic rational norm form is not a
-square: a square discriminant would let the norm form factor over `ℚ` and vanish on a nonzero
-vector. -/
+square: a square discriminant would let the norm form factor over $`\mathbb{Q}` and vanish on a
+nonzero vector. -/
 theorem not_isSquare_binaryDiscriminant_of_anisotropic (hV : Module.finrank ℚ V = 2)
     (hL : L.norm.Anisotropic) : ¬ IsSquare (L.binaryDiscriminant hV) := by
   rintro ⟨s, hs⟩

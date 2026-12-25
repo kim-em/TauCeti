@@ -10,36 +10,43 @@ public import TauCeti.LinearAlgebra.ExteriorPower.LinearForms
 
 import TauCeti.Analysis.ExteriorPower.Plucker
 import TauCeti.NumberTheory.Height.LinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Plücker bounds from nonvanishing wedge forms and projective height
 
-Let `K` be a number field and `l : κ → Dual K (ι → K)` a finite family of linear forms on `ι → K`.
-Each `p`-wedge form `TauCeti.wedgeForms l p T` acts on `Set.powersetCard ι p → K` by pairing
-against its Plücker coefficient tuple. Whenever `wedgeForms l p T w ≠ 0`, combining the local
-Liouville inequality (`NumberField.InfinitePlace.iSup_mul_iSup_pow_mult_le`,
-`NumberField.FinitePlace.iSup_mul_iSup_le`) with the minor bound on the `p × p` matrix of form
-values bounds the local Plücker sup norm `⨆ s, v (plucker x s)` at a place `v` in terms of the
-global projective height `Height.mulHeight (plucker x)` and columnwise bounds `b j` on `l j (x r)`
-for `j ∈ T`.
+Let $`K` be a number field and $`l : \kappa \to \operatorname{Dual}(K, \iota \to K)` a finite family
+of linear forms on $`\iota \to K`. Each $`p`-wedge form {name}`TauCeti.wedgeForms` $`l`, $`p`, $`T`
+acts on {forward_lean}`Set.powersetCard ι p → K` by pairing against its Plücker coefficient tuple.
+Whenever $`\operatorname{wedgeForms}(l, p, T, w) \ne 0`, combining the local Liouville inequality
+({name}`NumberField.InfinitePlace.iSup_mul_iSup_pow_mult_le`,
+{name}`NumberField.FinitePlace.iSup_mul_iSup_le`) with the minor bound on the $`p \times p` matrix
+of form values bounds the local Plücker sup norm $`\sup_s v(\operatorname{plucker}(x, s))` at a
+place $`v` in terms of the global projective height {name}`Height.mulHeight`
+$`(\operatorname{plucker}(x))` and columnwise bounds $`b(j)` on $`l(j, x(r))` for $`j \in T`.
 
-* `NumberField.InfinitePlace.exists_one_le_forall_iSup_plucker_pow_mult_le`: at an infinite place
-  `v`, some `A ≥ 1` (uniform across all `p`-subsets `T`, vectors `x`, and bounds `b`) satisfies
-  `(⨆ s, v (plucker x s)) ^ v.mult ≤ A * mulHeight (plucker x) * (∏ j ∈ T, b j) ^ v.mult`. Notice
-  that `mulHeight (plucker x)` carries exponent `1` rather than `v.mult`.
-* `NumberField.FinitePlace.exists_one_le_forall_iSup_plucker_le`: at a finite place `v`, some
-  `B ≥ 1` satisfies `⨆ s, v (plucker x s) ≤ B * mulHeight (plucker x) * ∏ j ∈ T, b j`.
+* {forward}`NumberField.InfinitePlace.exists_one_le_forall_iSup_plucker_pow_mult_le`: at an infinite
+  place $`v`, some $`A \ge 1` (uniform across all $`p`-subsets $`T`, vectors $`x`, and bounds $`b`)
+  satisfies
+  $`\left(\sup_s v(\operatorname{plucker}(x, s))\right)^{\operatorname{mult}(v)} \le A \cdot \operatorname{mulHeight}(\operatorname{plucker}(x)) \cdot \left(\prod_{j \in T} b(j)\right)^{\operatorname{mult}(v)}`.
+  Notice that $`\operatorname{mulHeight}(\operatorname{plucker}(x))` carries exponent $`1` rather
+  than {name}`NumberField.InfinitePlace.mult` of $`v`.
+* {forward}`NumberField.FinitePlace.exists_one_le_forall_iSup_plucker_le`: at a finite place $`v`,
+  some $`B \ge 1` satisfies
+  $`\sup_s v(\operatorname{plucker}(x, s)) \le B \cdot \operatorname{mulHeight}(\operatorname{plucker}(x)) \cdot \prod_{j \in T} b(j)`.
 
 Multiplying these estimates over the infinite places and a finite set of finite places yields lower
-bounds on the projective height of `plucker x` — and hence on the relative height of the subspace
-spanned by `x` — from upper bounds on `l j (x r)`.
+bounds on the projective height of $`\operatorname{plucker}(x)` — and hence on the relative height
+of the subspace spanned by $`x` — from upper bounds on $`l(j, x(r))`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 7.5.21.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the absolute Subspace Theorem*,
-  J. Reine Angew. Math. **548** (2002), Lemma 12.4.
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the absolute Subspace Theorem_,
+  J. Reine Angew. Math. *548* (2002), Lemma 12.4.
 -/
 
 public section
@@ -51,10 +58,12 @@ namespace NumberField
 variable {K ι κ : Type*} [Field K] [NumberField K] [LinearOrder ι] [Fintype ι]
   [LinearOrder κ] [Finite κ]
 
-/-- Shared local-Liouville step for `wedgeForms`: given a real-valued absolute value `v`, an
-exponent `m`, and the local Liouville inequality at `(v, m)`, some uniform constant `D ≥ 1` bounds
-`(⨆ s, v (w s)) ^ m` by `D * mulHeight w * v (wedgeForms l p T w) ^ m` for every `p`-subset `T`
-and every `w : powersetCard ι p → K` on which `wedgeForms l p T` does not vanish. -/
+/-- Shared local-Liouville step for {name}`wedgeForms`: given a real-valued absolute value
+{lean}`v`, an exponent {lean}`m`, and the local Liouville inequality at $`(v, m)`, some uniform
+constant $`D \ge 1` bounds $`\left(\sup_s v(w(s))\right)^m` by
+$`D \cdot \operatorname{mulHeight}(w) \cdot v(\operatorname{wedgeForms}(l, p, T, w))^m` for every
+{lean}`p`-subset $`T` and every $`w : \operatorname{powersetCard}(\iota, p) \to K` on which
+$`\operatorname{wedgeForms}(l, p, T)` does not vanish. -/
 private theorem exists_one_le_forall_iSup_pow_le_mul_apply_wedgeForms
     (v : AbsoluteValue K ℝ) (m : ℕ) (p : ℕ)
     (hliouv : ∀ (a w : powersetCard ι p → K), ∑ s, a s * w s ≠ 0 →
@@ -91,11 +100,12 @@ private theorem exists_one_le_forall_iSup_pow_le_mul_apply_wedgeForms
     ((Finite.le_ciSup_of_le T le_rfl).trans (le_max_right _ _)) (mulHeight_pos w).le)
     (pow_nonneg (v.nonneg _) m)
 
-/-- At an infinite place `v`, for any finite family `l : κ → Dual K (ι → K)` of linear forms, some
-uniform constant `A ≥ 1` bounds `(⨆ s, v (plucker x s)) ^ v.mult` by
-`A * mulHeight (plucker x) * (∏ j ∈ (T : Finset κ), b j) ^ v.mult` whenever `T` is a `p`-subset
-whose wedge form `wedgeForms l p T` does not vanish at `plucker x` and `v (l j (x r)) ≤ b j` for
-all `r` and `j ∈ T`. -/
+/-- At an infinite place {lean}`v`, for any finite family {lean}`l : κ → Dual K (ι → K)` of linear
+forms, some uniform constant $`A \ge 1` bounds
+$`\left(\sup_s v(\operatorname{plucker}(x, s))\right)^{\operatorname{mult}(v)}` by
+$`A \cdot \operatorname{mulHeight}(\operatorname{plucker}(x)) \cdot \left(\prod_{j \in T} b(j)\right)^{\operatorname{mult}(v)}`
+whenever $`T` is a {lean}`p`-subset whose wedge form $`\operatorname{wedgeForms}(l, p, T)` does not
+vanish at $`\operatorname{plucker}(x)` and $`v(l(j, x(r))) \le b(j)` for all $`r` and $`j \in T`. -/
 theorem InfinitePlace.exists_one_le_forall_iSup_plucker_pow_mult_le (v : InfinitePlace K)
     (l : κ → Dual K (ι → K)) (p : ℕ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ {x : Fin p → ι → K} (T : powersetCard κ p) {b : κ → ℝ},
@@ -119,11 +129,11 @@ theorem InfinitePlace.exists_one_le_forall_iSup_plucker_pow_mult_le (v : Infinit
           (∏ j ∈ (T : Finset κ), b j) ^ v.mult := by
         rw [mul_pow]; ring
 
-/-- At a finite place `v`, for any finite family `l : κ → Dual K (ι → K)` of linear forms, some
-uniform constant `B ≥ 1` bounds `⨆ s, v (plucker x s)` by
-`B * mulHeight (plucker x) * ∏ j ∈ (T : Finset κ), b j` whenever `T` is a `p`-subset whose wedge
-form `wedgeForms l p T` does not vanish at `plucker x` and `v (l j (x r)) ≤ b j` for all `r` and
-`j ∈ T`. -/
+/-- At a finite place {lean}`v`, for any finite family {lean}`l : κ → Dual K (ι → K)` of linear
+forms, some uniform constant $`B \ge 1` bounds $`\sup_s v(\operatorname{plucker}(x, s))` by
+$`B \cdot \operatorname{mulHeight}(\operatorname{plucker}(x)) \cdot \prod_{j \in T} b(j)` whenever
+$`T` is a {lean}`p`-subset whose wedge form $`\operatorname{wedgeForms}(l, p, T)` does not vanish at
+$`\operatorname{plucker}(x)` and $`v(l(j, x(r))) \le b(j)` for all $`r` and $`j \in T`. -/
 theorem FinitePlace.exists_one_le_forall_iSup_plucker_le (v : FinitePlace K)
     (l : κ → Dual K (ι → K)) (p : ℕ) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ {x : Fin p → ι → K} (T : powersetCard κ p) {b : κ → ℝ},

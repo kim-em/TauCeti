@@ -9,13 +9,16 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.LinearAlgebra.Matrix.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index bounds over prime-adic embeddings
 
-Given a local integral submodule at each prime-adic embedding of `ℂ`, a finite family has
-index at most `δ` if it can be made integral at every embedding by an integral matrix, with
-logarithmic determinant losses of total size at most `δ`. The loss budget at a prime is
+Given a local integral submodule at each prime-adic embedding of $`\mathbb{C}`, a finite family has
+index at most $`\delta` if it can be made integral at every embedding by an integral matrix, with
+logarithmic determinant losses of total size at most $`\delta`. The loss budget at a prime is
 common to all embeddings at that prime. In applications the local submodules can themselves
 be intersections of integral conditions, so the same matrix works for all those conditions.
 
@@ -24,10 +27,18 @@ when a family is drawn from a finite union of sets with uniform index bounds.
 
 ## References
 
-The determinant index and the finite-union bound follow the statements of `New.TwistedLattice`
-(`IndexLe`, `IndexLe.sumElim`, `indexLe_card_mul`) in `New/Reduction/Lattices/TwistedLattice.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
-Here the index only takes the local integral submodules, not the maps producing them.
+The determinant index and the finite-union bound follow the statements of the source's
+twisted-lattice module New.TwistedLattice
+({forward (full := TauCeti.PrimePadicIso.IndexLe)}`IndexLe`,
+{forward (full := TauCeti.PrimePadicIso.IndexLe.sumElim)}`IndexLe.sumElim`,
+{forward (full := TauCeti.PrimePadicIso.indexLe_card_mul)}`indexLe_card_mul`) in
+[New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. Here the index only takes the local
+integral submodules, not the maps producing them.
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,10 +52,11 @@ universe u
 variable {V : Type*} [AddCommMonoid V] [Module ℂ V]
 variable {I : Type u} {J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
 
-/-- A determinant index bound for a finite family relative to local integral submodules `L`.
-At each embedding `ι`, a matrix over `ι.integers` puts every row combination in `L ι`.
-The exponent in the determinant lower bound depends only on the prime, and the sum of these
-exponents weighted by `log ℓ` over any finite set of primes is at most `δ`. -/
+/-- A determinant index bound for a finite family relative to local integral submodules {lean}`L`.
+At each embedding $`\iota`, a matrix over the integers of $`\iota` puts every row combination in
+$`L \iota`. The exponent in the determinant lower bound depends only on the prime, and the sum of
+these exponents weighted by $`\log \mathcal{l}` over any finite set of primes is at most {lean}`δ`.
+-/
 def IndexLe (L : (ι : PrimePadicIso) → Submodule ι.integers V) (y : I → V) (δ : ℝ) : Prop :=
   ∃ d : ℕ → ℝ, (∀ p : ℕ, p.Prime → 0 ≤ d p) ∧
     (∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) → ∑ p ∈ S, d p * Real.log p ≤ δ) ∧
@@ -159,9 +171,9 @@ theorem indexLe_of_mem_biUnion {κ : Type*} (S : Finset κ) {A : κ → Set V} {
     rw [sum_insert hk, ← hcomp]
     exact (indexLe_comp_equiv_iff e.symm).mpr (h₁.sumElim h₂)
 
-/-- If every member of a finite collection of sets gives the same index bound `δ` on its
+/-- If every member of a finite collection of sets gives the same index bound {lean}`δ` on its
 finite families, a family drawn from the union has index bound the cardinality of the
-collection times `δ`. This is the uniform-budget form of `indexLe_of_mem_biUnion`. -/
+collection times {lean}`δ`. This is the uniform-budget form of {name}`indexLe_of_mem_biUnion`. -/
 theorem indexLe_card_mul {κ : Type*} (S : Finset κ) {A : κ → Set V} {δ : ℝ}
     (hA : ∀ k ∈ S, ∀ {J : Type u} [Fintype J] [DecidableEq J] (z : J → V),
       (∀ j, z j ∈ A k) → IndexLe L z δ)

@@ -9,33 +9,37 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Interval.Finset.Nat
 import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic cross
 
-The hyperbolic cross `Γ_d(N)` is the finite set of the integer vectors `k ∈ ℤᵈ` with
-`∏ⱼ max(1, |kⱼ|) ≤ N`. It is the set of frequencies that is adapted to periodic functions of
-dominating mixed smoothness. This file counts it.
+The hyperbolic cross $`\Gamma_d(N)` is the finite set of the integer vectors $`k \in \mathbb{Z}^d`
+with $`\prod_j \max(1, |k_j|) \le N`. It is the set of frequencies that is adapted to periodic
+functions of dominating mixed smoothness. This file counts it.
 
-A vector of the cross is determined by the set of its `j` nonzero coordinates, their signs, and
-their absolute values, which form a `j`-tuple of positive integers with product at most `N`. Hence
-`#Γ_d(N) = ∑_{j ≤ d} C(d, j) 2ʲ D_j(N)`, where `D_j(N)` is the number of these tuples. The bound
-`D_j(N) ≤ N (1 + log N) ^ (j - 1)` for the summatory function of the `j`-fold divisor function then
-gives `#Γ_d(N) ≤ 3ᵈ N (1 + log N) ^ (d - 1)`.
+A vector of the cross is determined by the set of its $`j` nonzero coordinates, their signs, and
+their absolute values, which form a $`j`-tuple of positive integers with product at most $`N`. Hence
+$`\#\Gamma_d(N) = \sum_{j \le d} C(d, j) 2^j D_j(N)`, where $`D_j(N)` is the number of these tuples.
+The bound $`D_j(N) \le N (1 + \log N)^{j - 1}` for the summatory function of the $`j`-fold divisor
+function then gives $`\#\Gamma_d(N) \le 3^d N (1 + \log N)^{d - 1}`.
 
 ## Main definitions
 
-* `TauCeti.hyperbolicCross d N`: the hyperbolic cross, as a finite set of vectors `Fin d → ℤ`.
+* {forward_lean}`TauCeti.hyperbolicCross d N`: the hyperbolic cross, as a finite set of vectors
+  {forward_lean}`Fin d → ℤ`.
 
 ## Main results
 
-* `TauCeti.mem_hyperbolicCross`: membership is the product condition.
-* `TauCeti.card_hyperbolicCross`: the count by the number of nonzero coordinates.
-* `TauCeti.card_hyperbolicCross_le`: the bound `3ᵈ N (1 + log N) ^ (d - 1)`.
+* {forward}`TauCeti.mem_hyperbolicCross`: membership is the product condition.
+* {forward}`TauCeti.card_hyperbolicCross`: the count by the number of nonzero coordinates.
+* {forward}`TauCeti.card_hyperbolicCross_le`: the bound $`3^d N (1 + \log N)^{d - 1}`.
 
 ## References
 
-* D. Dung, V. Temlyakov and T. Ullrich, *Hyperbolic Cross Approximation*, Advanced Courses in
+* D. Dung, V. Temlyakov and T. Ullrich, _Hyperbolic Cross Approximation_, Advanced Courses in
   Mathematics, CRM Barcelona, Birkhäuser, 2018, (2.3.1) and (2.3.2), pp. 21–22.
 -/
 
@@ -45,8 +49,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The **hyperbolic cross** `Γ_d(N) = {k ∈ ℤᵈ : ∏ⱼ max(1, |kⱼ|) ≤ N}`. It is computed inside the
-box `|kⱼ| ≤ N`, which contains it; see `TauCeti.mem_hyperbolicCross`. -/
+/-- The *hyperbolic cross* $`\Gamma_d(N) = \{k \in \mathbb{Z}^d : \prod_j \max(1, |k_j|) \le N\}`.
+It is computed inside the box $`|k_j| \le N`, which contains it; see
+{forward}`TauCeti.mem_hyperbolicCross`. -/
 def hyperbolicCross (d N : ℕ) : Finset (Fin d → ℤ) :=
   {k ∈ Fintype.piFinset fun _ ↦ Icc (-(N : ℤ)) N | ∏ j, max 1 |k j| ≤ N}
 
@@ -64,8 +69,8 @@ private theorem le_of_prod_max_le {b : Fin d → ℕ} (hb : ∏ j, max 1 (b j) �
   ((le_max_right 1 _).trans (single_le_prod (f := fun j ↦ max 1 (b j))
     (fun _ _ ↦ le_max_left _ _) (mem_univ j))).trans hb
 
-/-- A vector is in the hyperbolic cross exactly when the product of the `max(1, |kⱼ|)` is at most
-`N`. -/
+/-- A vector is in the hyperbolic cross exactly when the product of the $`\max(1, |k_j|)` is at most
+{lean}`N`. -/
 @[simp]
 theorem mem_hyperbolicCross {k : Fin d → ℤ} :
     k ∈ hyperbolicCross d N ↔ ∏ j, max 1 |k j| ≤ N := by
@@ -74,19 +79,19 @@ theorem mem_hyperbolicCross {k : Fin d → ℤ} :
   rw [Int.abs_eq_natAbs, Int.ofNat_le]
   exact le_of_prod_max_le (prod_max_abs_le_iff.mp h) j
 
-/-- The hyperbolic cross `Γ_d(0)` is empty. -/
+/-- The hyperbolic cross $`\Gamma_d(0)` is empty. -/
 @[simp]
 theorem hyperbolicCross_zero_right (d : ℕ) : hyperbolicCross d 0 = ∅ := by
   ext k
   have : 0 < ∏ j, max 1 |k j| := prod_pos fun j _ ↦ zero_lt_one.trans_le (le_max_left _ _)
   simpa using this
 
-/-- The hyperbolic crosses increase with `N`. -/
+/-- The hyperbolic crosses increase with $`N`. -/
 theorem hyperbolicCross_mono (d : ℕ) : Monotone (hyperbolicCross d) := fun _ _ h _ hk ↦
   mem_hyperbolicCross.mpr ((mem_hyperbolicCross.mp hk).trans (Int.ofNat_le.mpr h))
 
-/-- The number of vectors of the hyperbolic cross with given absolute values `b` is `2 ^ j`, where
-`j` is the number of nonzero coordinates. -/
+/-- The number of vectors of the hyperbolic cross with given absolute values {lean}`b` is $`2^j`,
+where $`j` is the number of nonzero coordinates. -/
 private theorem card_filter_natAbs_eq {b : Fin d → ℕ} (hb : ∏ j, max 1 (b j) ≤ N) :
     #{k ∈ hyperbolicCross d N | (fun j ↦ (k j).natAbs) = b} = 2 ^ #{j | b j ≠ 0} := by
   have h : {k ∈ hyperbolicCross d N | (fun j ↦ (k j).natAbs) = b} =
@@ -104,8 +109,9 @@ private theorem card_filter_natAbs_eq {b : Fin d → ℕ} (hb : ∏ j, max 1 (b 
   · have := (mem_filter.mp hj).2
     omega
 
-/-- The vectors of natural numbers with support `s` and `∏ⱼ max(1, bⱼ) ≤ N` correspond to the
-tuples of positive integers indexed by `Fin #s` with product at most `N`. -/
+/-- The vectors of natural numbers with support {lean}`s` and $`\prod_j \max(1, b_j) \le N`
+correspond to the tuples of positive integers indexed by {lean}`Fin #s` with product at most
+{lean}`N`. -/
 private theorem card_filter_support_eq (s : Finset (Fin d)) :
     #{b ∈ Fintype.piFinset fun _ : Fin d ↦ range (N + 1) |
         ∏ j, max 1 (b j) ≤ N ∧ ({j | b j ≠ 0} : Finset (Fin d)) = s} =
@@ -148,9 +154,9 @@ private theorem card_filter_support_eq (s : Finset (Fin d)) :
     · have : b j = 0 := by simpa [← hbs] using hj
       simp [ext0, hj, this]
 
-/-- **The hyperbolic cross counted by the number of nonzero coordinates**: `#Γ_d(N)` is the sum over
-`j ≤ d` of `C(d, j) 2ʲ` times the number of `j`-tuples of positive integers with product at most
-`N`. -/
+/-- *The hyperbolic cross counted by the number of nonzero coordinates*: $`\#\Gamma_d(N)` is the sum
+over $`j \le d` of $`C(d, j) 2^j` times the number of $`j`-tuples of positive integers with product
+at most {lean}`N`. -/
 theorem card_hyperbolicCross (d N : ℕ) :
     #(hyperbolicCross d N) = ∑ j ∈ range (d + 1), d.choose j * 2 ^ j *
       #{a ∈ Fintype.piFinset fun _ : Fin j ↦ Icc 1 N | ∏ i, a i ≤ N} := by
@@ -178,7 +184,7 @@ theorem card_hyperbolicCross (d N : ℕ) :
           2 ^ j * #{a ∈ Fintype.piFinset fun _ : Fin j ↦ Icc 1 N | ∏ i, a i ≤ N}]
         simp [mul_assoc]
 
-/-- The hyperbolic cross satisfies `#Γ_d(N) ≤ 3ᵈ N (1 + log N) ^ (d - 1)`
+/-- The hyperbolic cross satisfies $`\#\Gamma_d(N) \le 3^d N (1 + \log N)^{d - 1}`
 (Dung–Temlyakov–Ullrich, the upper bound in (2.3.2)). -/
 theorem card_hyperbolicCross_le (d N : ℕ) :
     (#(hyperbolicCross d N) : ℝ) ≤ 3 ^ d * N * (1 + Real.log N) ^ (d - 1) := by

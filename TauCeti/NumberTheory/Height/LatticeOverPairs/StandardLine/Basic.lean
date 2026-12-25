@@ -9,12 +9,15 @@ public import TauCeti.NumberTheory.Height.IndexOverPairs
 public import TauCeti.NumberTheory.Height.LatticeOverPairs.Covolume
 import TauCeti.NumberTheory.Height.LatticeOverPairs.IntegralGram
 
+set_option doc.verso true
+
 /-!
 # The standard line as a twisted lattice
 
-The construction `TwistedLattice.ofIntegralGram` gives the complex line its trivial twist
-and unit Gram matrix. Its local submodules are the valuation rings, and its squared norm at
-a complex automorphism is the square of the norm of the image of the scalar.
+The construction
+{name (full := TauCeti.TwistedLattice.ofIntegralGram)}`TwistedLattice.ofIntegralGram` gives the
+complex line its trivial twist and unit Gram matrix. Its local submodules are the valuation rings,
+and its squared norm at a complex automorphism is the square of the norm of the image of the scalar.
 -/
 
 public section
@@ -62,14 +65,14 @@ noncomputable def standardLine : TwistedLattice (fun _ : Unit ↦ ℂ) Unit ℂ 
   ext x
   simp [mem_integralVectors_iff]
 
-/-- At a complex automorphism `σ`, the squared norm of `x` is `‖σ x‖²`. -/
+/-- At a complex automorphism {lean}`σ`, the squared norm of {lean}`x` is $`\|\sigma(x)\|^2`. -/
 @[simp] theorem normSqAt_standardLine (σ : ℂ ≃+* ℂ) (x : ℂ) :
     standardLine.normSqAt σ x = ‖σ x‖ ^ 2 := by
   rw [← norm_dotProduct_liftCoord]
   simp [dotProduct, sq]
 
 /-- A singleton in the standard line satisfies the covolume bound exactly when every
-automorphic image has squared norm at most `exp c`. -/
+automorphic image has squared norm at most $`\exp c`. -/
 theorem covolumeLE_standardLine_iff {x : ℂ} {c : ℝ} :
     standardLine.CovolumeLE (fun _ : Unit ↦ x) c ↔
       ∀ σ : ℂ ≃+* ℂ, ‖σ x‖ ^ 2 ≤ Real.exp c := by

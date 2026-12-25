@@ -14,95 +14,116 @@ public import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.GroupTheory.DoubleCoset.Normalizer
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke sums on representations
 
-Let `D = Γ₁ δ Γ₂` be a double coset in a group `G` with finitely many right cosets of `Γ₁`,
-with chosen representative `δ = D.out`. Let `ρ` be a representation of a submonoid `Δ' ≤ G`
-containing `δ` and `Γ₂` on an `R`-module `V`. For semirings `R`, `S` and `σ : R →+* S`, let
-`q : V →ₛₗ[σ] W` be a semilinear map to an `S`-module `W`. The decomposition
-`Γ₁ δ Γ₂ = ⊔ᵥ Γ₁ aᵥ` into right cosets with representatives `aᵥ = rightCosetRep D v` defines the
-**Hecke sum**
+Let $`D = \Gamma_1 \delta \Gamma_2` be a double coset in a group $`G` with finitely many right
+cosets of $`\Gamma_1`, with chosen representative $`\delta = \operatorname{out}(D)`. Let $`\rho` be
+a representation of a submonoid $`\Delta' \le G` containing $`\delta` and $`\Gamma_2` on an
+$`R`-module $`V`. For semirings $`R`, $`S` and a ring homomorphism $`\sigma` from $`R` to $`S`, let
+$`q \colon V \to W`, semilinear over $`\sigma`, be a semilinear map to an $`S`-module $`W`. The
+decomposition $`\Gamma_1 \delta \Gamma_2 = \bigsqcup_v \Gamma_1 a_v` into right cosets with
+representatives $`a_v = \operatorname{rightCosetRep}(D, v)` defines the *Hecke sum*
 
-`heckeSum D ρ q = ∑ᵥ q ∘ ρ(aᵥ) : V →ₛₗ[σ] W`,
+$`\operatorname{heckeSum}(D, \rho, q) = \sum_v q \circ \rho(a_v)`, a $`\sigma`-semilinear map from
+$`V` to $`W`,
 
-the sum over the chosen representatives. Taking `S = R` and `σ = RingHom.id R` recovers
-linear maps over `R`; allowing a different `S` also covers maps that extend or twist the
-coefficients. The two invariance theorems are Shimura's, §3.4, transposed from functions to a
-representation:
+the sum over the chosen representatives. Taking $`S = R` and $`\sigma = \operatorname{id}_R`
+({name}`RingHom.id`) recovers linear maps over $`R`; allowing a different $`S` also covers maps that
+extend or twist the coefficients. The two invariance theorems are Shimura's, §3.4, transposed from
+functions to a representation:
 
-* when `q` is `Γ₁`-invariant — `q ∘ ρ(γ₁) = q` for `γ₁ ∈ Γ₁` — the sum is **independent of the
-  representatives** (`heckeSum_eq_sum_of_rightCosets`): any family `(aᵢ)` naming each right coset
-  of `Γ₁ δ Γ₂` exactly once gives the same map;
-* under the same hypothesis the sum is **`Γ₂`-invariant** (`heckeSum_comp_of_mem`):
-  `heckeSum D ρ q ∘ ρ(γ) = heckeSum D ρ q` for `γ ∈ Γ₂`, because right multiplication by `γ`
-  permutes the right cosets `Γ₁ aᵥ`.
+* when $`q` is $`\Gamma_1`-invariant — $`q \circ \rho(\gamma_1) = q` for $`\gamma_1 \in \Gamma_1` —
+  the sum is *independent of the representatives*
+  ({forward (full := HeckeCoset.heckeSum_eq_sum_of_rightCosets)}`heckeSum_eq_sum_of_rightCosets`):
+  any family $`(a_i)` naming each right coset of $`\Gamma_1 \delta \Gamma_2` exactly once gives the
+  same map;
+* under the same hypothesis the sum is *$`\Gamma_2`-invariant*
+  ({forward (full := HeckeCoset.heckeSum_comp_of_mem)}`heckeSum_comp_of_mem`):
+  $`\operatorname{heckeSum}(D, \rho, q) \circ \rho(\gamma) = \operatorname{heckeSum}(D, \rho, q)`
+  for $`\gamma \in \Gamma_2`, because right multiplication by $`\gamma` permutes the right cosets
+  $`\Gamma_1 a_v`.
 
-The second statement is what lets the Hecke sum descend to the `Γ₂`-coinvariants of `V` when
-`q` is the projection onto the `Γ₁`-coinvariants: a double coset then induces a map
-`V_{Γ₂} → V_{Γ₁}`, the Hecke operator on coinvariants. That descent is carried out where the
-coinvariants are, for the modular symbols in
-`TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Basic`; here `q` is an arbitrary
-`Γ₁`-invariant map so that the two theorems apply to coinvariants formed over any group whose
-image in `G` is `Γ₁`.
+The second statement is what lets the Hecke sum descend to the $`\Gamma_2`-coinvariants of $`V` when
+$`q` is the projection onto the $`\Gamma_1`-coinvariants: a double coset then induces a map
+$`V_{\Gamma_2} \to V_{\Gamma_1}`, the Hecke operator on coinvariants. That descent is carried out
+where the coinvariants are, for the modular symbols in
+{module -checked}`TauCeti.NumberTheory.ModularForms.ModularSymbols.Hecke.Basic`; here $`q` is an
+arbitrary $`\Gamma_1`-invariant map so that the two theorems apply to coinvariants formed over any
+group whose image in $`G` is $`\Gamma_1`.
 
-The slash sums of `TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic` are the same construction for
-the right action of `GL(2, ℚ)` on functions `ℍ → ℂ`, where invariance under `Γ₁` is invariance of
-the function itself and the sum acts on invariants rather than descending to coinvariants.
+The slash sums of {module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic` are the same
+construction for the right action of $`\operatorname{GL}(2, \mathbb{Q})` on functions
+$`\mathbb{H} \to \mathbb{C}`, where invariance under $`\Gamma_1` is invariance of the function
+itself and the sum acts on invariants rather than descending to coinvariants.
 
-In contrast to the right-coset sum above, let `ρ` be a representation of `G` and suppose
-`D = Γ₁ δ Γ₂` has a finite decomposition `D = ⊔ᵢ bᵢΓ₂` into left cosets of `Γ₂`.
-Applying `Representation.heckeOperator` to the indicator of `D` gives an operator that
-restricts to a map from `Γ₂`-invariants to `Γ₁`-invariants, sending `v` to `∑ᵢ ρ(bᵢ)v`.
-In the opposite convention, a double coset `D = ⊔ᵢ Γ₁ aᵢ` that is a finite union of right cosets
-acts from `Γ₁`-invariants to `Γ₂`-invariants by `v ↦ ∑ᵢ ρ(aᵢ⁻¹)v`: this is the operator of the
-inverted double coset `Γ₂ δ⁻¹ Γ₁` (`HeckeCoset.invEquiv`).
+In contrast to the right-coset sum above, let $`\rho` be a representation of $`G` and suppose
+$`D = \Gamma_1 \delta \Gamma_2` has a finite decomposition $`D = \bigsqcup_i b_i \Gamma_2` into left
+cosets of $`\Gamma_2`. Applying {name}`Representation.heckeOperator` to the indicator of $`D` gives
+an operator that restricts to a map from $`\Gamma_2`-invariants to $`\Gamma_1`-invariants, sending
+$`v` to $`\sum_i \rho(b_i) v`. In the opposite convention, a double coset
+$`D = \bigsqcup_i \Gamma_1 a_i` that is a finite union of right cosets acts from
+$`\Gamma_1`-invariants to $`\Gamma_2`-invariants by $`v \mapsto \sum_i \rho(a_i^{-1}) v`: this is
+the operator of the inverted double coset $`\Gamma_2 \delta^{-1} \Gamma_1`
+({name}`HeckeCoset.invEquiv`).
 
 ## Main definitions
 
-* `HeckeCoset.heckeSum`: the sum `∑ᵥ q ∘ ρ(aᵥ)` over the chosen right-coset representatives.
-* `HeckeCoset.invariantsHecke`: the restriction of `Representation.heckeOperator` for the
-  double coset indicator to a map from `Γ₂`-invariants to `Γ₁`-invariants.
-* `HeckeCoset.invariantsHeckeOpposite`: the operator of a double coset in the opposite
-  convention, from `Γ₁`-invariants to `Γ₂`-invariants.
+* {forward}`HeckeCoset.heckeSum`: the sum $`\sum_v q \circ \rho(a_v)` over the chosen right-coset
+  representatives.
+* {forward}`HeckeCoset.invariantsHecke`: the restriction of {name}`Representation.heckeOperator` for
+  the double coset indicator to a map from $`\Gamma_2`-invariants to $`\Gamma_1`-invariants.
+* {forward}`HeckeCoset.invariantsHeckeOpposite`: the operator of a double coset in the opposite
+  convention, from $`\Gamma_1`-invariants to $`\Gamma_2`-invariants.
 
 ## Main results
 
-* `Representation.comp_eq_of_rightCoset_eq` (in `RepresentationTheory/Coset.lean`): for
-  `Γ₁`-invariant `q`, `q ∘ ρ(x)` depends only on the right coset `Γ₁ x`.
-* `HeckeCoset.heckeSum_zero` and `HeckeCoset.heckeSum_add`: additivity in the target map.
-* `HeckeCoset.heckeSum_eq_sum_of_rightCosets`: the choice-free description of the Hecke sum.
-* `HeckeCoset.heckeSum_comp_of_mem`: the Hecke sum of a `Γ₁`-invariant map is `Γ₂`-invariant.
-* `HeckeCoset.heckeSum_comp_of_mem_normalizer`: an element normalizing both flanks and fixing
-  the double coset intertwines the Hecke sum with its induced target action.
-* `HeckeCoset.heckeSum_eq_comp_of_mem_normalizer` and
-  `HeckeCoset.heckeSum_mk_eq_comp_of_mem_normalizer`: when the double coset `Γ g Γ` is the single
-  right coset `Γ g` (for `g` normalizing `Γ`, for instance `Γ` normal), the Hecke sum of a
-  `Γ`-invariant map is `q ∘ ρ(g)`.
-* `HeckeCoset.invariantsHecke_apply` and `HeckeCoset.invariantsHecke_eq_sum_of_isCosetSystem`:
-  the sum formulas on invariants using canonical or arbitrary left coset representatives.
-* `HeckeCoset.invariantsHecke_map`: equivariance of `invariantsHecke` under the maps induced by
-  intertwining maps on subgroup invariants via `Representation.IntertwiningMap.invariantsMap`.
-* `HeckeCoset.invariantsHecke_comp`: composition on invariants is given by the mixed-level
-  product `HeckeCosetModule.mul`.
-* `HeckeCoset.invariantsHecke_one`: the identity double coset acts as the identity.
-* `HeckeCoset.invariantsHeckeOpposite_eq_sum_of_rightCosets`: if `D = ⊔ᵢ Γ₁ aᵢ`, the opposite
-  operator of `D` is `v ↦ ∑ᵢ ρ(aᵢ⁻¹) v`; `HeckeCoset.invariantsHeckeOpposite_apply` is the same at
-  the chosen representatives `HeckeCoset.rightCosetRep`.
-* `HeckeCoset.invariantsHeckeOpposite_map` and `HeckeCoset.invariantsHeckeOpposite_one`: the
-  opposite operators commute with intertwining maps, and the identity double coset acts as the
-  identity. Their reversed composition law, which needs the inversion anti-isomorphism, is
-  `HeckeCoset.invariantsHeckeOpposite_comp` in `TauCeti.NumberTheory.HeckeRing.InvariantsAction`.
+* {name}`Representation.comp_eq_of_rightCoset_eq` (in {module}`TauCeti.RepresentationTheory.Coset`):
+  for $`\Gamma_1`-invariant $`q`, $`q \circ \rho(x)` depends only on the right coset $`\Gamma_1 x`.
+* {forward}`HeckeCoset.heckeSum_zero` and {forward}`HeckeCoset.heckeSum_add`: additivity in the
+  target map.
+* {forward}`HeckeCoset.heckeSum_eq_sum_of_rightCosets`: the choice-free description of the Hecke
+  sum.
+* {forward}`HeckeCoset.heckeSum_comp_of_mem`: the Hecke sum of a $`\Gamma_1`-invariant map is
+  $`\Gamma_2`-invariant.
+* {forward}`HeckeCoset.heckeSum_comp_of_mem_normalizer`: an element normalizing both flanks and
+  fixing the double coset intertwines the Hecke sum with its induced target action.
+* {forward}`HeckeCoset.heckeSum_eq_comp_of_mem_normalizer` and
+  {forward}`HeckeCoset.heckeSum_mk_eq_comp_of_mem_normalizer`: when the double coset
+  $`\Gamma g \Gamma` is the single right coset $`\Gamma g` (for $`g` normalizing $`\Gamma`, for
+  instance $`\Gamma` normal), the Hecke sum of a $`\Gamma`-invariant map is $`q \circ \rho(g)`.
+* {forward}`HeckeCoset.invariantsHecke_apply` and
+  {forward}`HeckeCoset.invariantsHecke_eq_sum_of_isCosetSystem`: the sum formulas on invariants
+  using canonical or arbitrary left coset representatives.
+* {forward}`HeckeCoset.invariantsHecke_map`: equivariance of
+  {forward (full := HeckeCoset.invariantsHecke)}`invariantsHecke` under the maps induced by
+  intertwining maps on subgroup invariants via {name}`Representation.IntertwiningMap.invariantsMap`.
+* {forward}`HeckeCoset.invariantsHecke_comp`: composition on invariants is given by the mixed-level
+  product {name}`HeckeCosetModule.mul`.
+* {forward}`HeckeCoset.invariantsHecke_one`: the identity double coset acts as the identity.
+* {forward}`HeckeCoset.invariantsHeckeOpposite_eq_sum_of_rightCosets`: if
+  $`D = \bigsqcup_i \Gamma_1 a_i`, the opposite operator of $`D` is
+  $`v \mapsto \sum_i \rho(a_i^{-1}) v`; {forward}`HeckeCoset.invariantsHeckeOpposite_apply` is the
+  same at the chosen representatives
+  {name (scope := "TauCeti.NumberTheory.HeckeRing.Basic")}`HeckeCoset.rightCosetRep`.
+* {forward}`HeckeCoset.invariantsHeckeOpposite_map` and
+  {forward}`HeckeCoset.invariantsHeckeOpposite_one`: the opposite operators commute with
+  intertwining maps, and the identity double coset acts as the identity. Their reversed composition
+  law, which needs the inversion anti-isomorphism, is
+  {name (scope := "TauCeti.NumberTheory.HeckeRing.InvariantsAction")}`HeckeCoset.invariantsHeckeOpposite_comp`
+  in {module -checked}`TauCeti.NumberTheory.HeckeRing.InvariantsAction`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Ch. 3, §3.4, (3.4.1) and Proposition 3.37.
-* The invariants construction follows the abstract design of the Imperial College London
-  [FLT project](https://github.com/ImperialCollegeLondon/FLT),
-  `AbstractHeckeOperator.heckeOperator` in
-  `FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean`.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Ch. 3, §3.4, (3.4.1) and Proposition 3.37.
+* The invariants construction follows the abstract design of the Imperial College London [FLT
+  project](https://github.com/ImperialCollegeLondon/FLT), its abstract Hecke operator in
+  [FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean](https://github.com/ImperialCollegeLondon/FLT/blob/main/FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean).
 -/
 
 public section
@@ -120,10 +141,10 @@ open Representation
 variable {R G V : Type*} [CommRing R] [Group G] [AddCommGroup V] [Module R V]
   {Δ : Submonoid G} {Γ₁ Γ₂ : Subgroup G}
 
-/-- For a finite decomposition `D = ⊔ᵢ bᵢΓ₂`, the Hecke operator sends a `Γ₂`-invariant
-vector `v` to the `Γ₁`-invariant sum of `ρ(bᵢ)v` (`invariantsHecke_eq_sum_of_isCosetSystem`).
-The definition needs no finiteness: it restricts `Representation.heckeOperator`, which uses the
-`finsum` convention. -/
+/-- For a finite decomposition $`D = \bigsqcup_i b_i \Gamma_2`, the Hecke operator sends a
+{lean}`Γ₂`-invariant vector $`v` to the {lean}`Γ₁`-invariant sum of $`\rho(b_i)v`
+({forward}`invariantsHecke_eq_sum_of_isCosetSystem`). The definition needs no finiteness: it
+restricts {name}`Representation.heckeOperator`, which uses the {name}`finsum` convention. -/
 noncomputable def invariantsHecke (D : HeckeCoset Δ Γ₁ Γ₂) (ρ : Representation R G V) :
     invariants (ρ.comp Γ₂.subtype) →ₗ[R] invariants (ρ.comp Γ₁.subtype) :=
   let f := (doubleCoset (D.rep : G) Γ₁ Γ₂).indicator (1 : G → R)
@@ -140,7 +161,8 @@ noncomputable def invariantsHecke (D : HeckeCoset Δ Γ₁ Γ₂) (ρ : Represen
       rw [← weightSpace_one (ρ.comp Γ₁.subtype)]
       exact heckeOperator_apply_mem_weightSpace hright hleft hv
 
-/-- Coercing `invariantsHecke` to the representation space gives the underlying Hecke operator. -/
+/-- Coercing {name}`invariantsHecke` to the representation space gives the underlying Hecke
+operator. -/
 @[simp] theorem coe_invariantsHecke (D : HeckeCoset Δ Γ₁ Γ₂) (ρ : Representation R G V)
     (v : invariants (ρ.comp Γ₂.subtype)) :
     (D.invariantsHecke ρ v : V) =
@@ -149,8 +171,8 @@ noncomputable def invariantsHecke (D : HeckeCoset Δ Γ₁ Γ₂) (ρ : Represen
 
 variable (D : HeckeCoset Δ Γ₁ Γ₂) (ρ : Representation R G V)
 
-/-- The value of `invariantsHecke` can be computed with any finite left coset system for
-the double coset represented by `D.rep`. -/
+/-- The value of {name}`invariantsHecke` can be computed with any finite left coset system for
+the double coset represented by {lean}`D.rep`. -/
 theorem invariantsHecke_eq_sum_of_isCosetSystem
     {ι : Type*} [Fintype ι] {a : ι → G} (ha : Γ₁.IsCosetSystem Γ₂ (D.rep : G) a)
     (v : invariants (ρ.comp Γ₂.subtype)) :
@@ -169,8 +191,8 @@ theorem invariantsHecke_eq_sum_of_isCosetSystem
 
 -- Use the sum formulas explicitly: the linear map already simplifies by the usual linear map
 -- rules, without expanding its applications into sums over `Quotient.out`.
-/-- The value of `invariantsHecke` is the sum over the canonical left coset representatives
-`i.out * D.rep`. -/
+/-- The value of {name}`invariantsHecke` is the sum over the canonical left coset representatives
+$`\operatorname{out}(i) \cdot \operatorname{rep}(D)`. -/
 theorem invariantsHecke_apply [Fintype (DecompQuotient Γ₁ Γ₂ (D.rep : G))]
     (v : invariants (ρ.comp Γ₂.subtype)) :
     (D.invariantsHecke ρ v : V) =
@@ -179,8 +201,8 @@ theorem invariantsHecke_apply [Fintype (DecompQuotient Γ₁ Γ₂ (D.rep : G))]
 
 variable {ρ}
 
-/-- An intertwining map `φ` induces maps on the invariants for `Γ₂` and `Γ₁`
-that commute with `invariantsHecke` for a double coset of finite left coset index. -/
+/-- An intertwining map {lean}`φ` induces maps on the invariants for {lean}`Γ₂` and {lean}`Γ₁`
+that commute with {name}`invariantsHecke` for a double coset of finite left coset index. -/
 theorem invariantsHecke_map [Finite (DecompQuotient Γ₁ Γ₂ (D.rep : G))]
     {W : Type*} [AddCommGroup W] [Module R W] {σ : Representation R G W}
     (φ : ρ.IntertwiningMap σ) :
@@ -203,9 +225,10 @@ section Composition
 variable {Γ₃ : Subgroup G} [IsHeckeTriple Δ Γ₁ Γ₂] [IsHeckeTriple Δ Γ₂ Γ₃]
   [IsHeckeTriple Δ Γ₁ Γ₃]
 
-/-- For composable Hecke cosets `D₁` and `D₂`, the mixed-level product acts on
-`Γ₃`-invariants by first applying `D₂.invariantsHecke ρ`, then `D₁.invariantsHecke ρ`.
-The coefficients of `HeckeCosetModule.mul` weight the output operators. -/
+/-- For composable Hecke cosets {lean}`D₁` and {lean}`D₂`, the mixed-level product acts on
+{lean}`Γ₃`-invariants by first applying {lean}`D₂.invariantsHecke ρ`, then
+{lean}`D₁.invariantsHecke ρ`. The coefficients of {name}`HeckeCosetModule.mul` weight the output
+operators. -/
 theorem invariantsHecke_comp (D₁ : HeckeCoset Δ Γ₁ Γ₂) (D₂ : HeckeCoset Δ Γ₂ Γ₃)
     (ρ : Representation R G V) :
     (D₁.invariantsHecke ρ).comp (D₂.invariantsHecke ρ) =
@@ -244,7 +267,7 @@ theorem invariantsHecke_comp (D₁ : HeckeCoset Δ Γ₁ Γ₂) (D₂ : HeckeCos
 
 end Composition
 
-/-- **The identity double coset acts as the identity** on the `H`-invariants. -/
+/-- *The identity double coset acts as the identity* on the {lean}`H`-invariants. -/
 @[simp]
 theorem invariantsHecke_one {H : Subgroup G} (ρ : Representation R G V) :
     (1 : HeckeCoset Δ H H).invariantsHecke ρ = 1 := by
@@ -264,23 +287,25 @@ open Representation
 variable {R G V : Type*} [CommRing R] [Group G] [AddCommGroup V] [Module R V]
   {Δ : Submonoid G} {Γ₁ Γ₂ : Subgroup G} (ρ : Representation R G V)
 
-/-- **The Hecke operator of a double coset in the opposite convention.** For a double coset
-`D = Γ₁ g Γ₂ = ⊔ᵢ Γ₁ aᵢ` that is a finite union of right cosets of `Γ₁` (as it is for a Hecke
-triple `(Γ₁, Δ, Γ₂)`), the operator from `Γ₁`-invariants to `Γ₂`-invariants sending `v` to
-`∑ᵢ ρ(aᵢ⁻¹) v` (`HeckeCoset.invariantsHeckeOpposite_eq_sum_of_rightCosets`). It is the operator
-`HeckeCoset.invariantsHecke` of the inverted double coset `Γ₂ g⁻¹ Γ₁` of `Δ⁻¹`. -/
+/-- *The Hecke operator of a double coset in the opposite convention.* For a double coset
+$`D = \Gamma_1 g \Gamma_2 = \bigsqcup_i \Gamma_1 a_i` that is a finite union of right cosets of
+{lean}`Γ₁` (as it is for a Hecke triple $`(\Gamma_1, \Delta, \Gamma_2)`), the operator from
+{lean}`Γ₁`-invariants to {lean}`Γ₂`-invariants sending $`v` to $`\sum_i \rho(a_i^{-1}) v`
+({forward}`HeckeCoset.invariantsHeckeOpposite_eq_sum_of_rightCosets`). It is the operator
+{name}`HeckeCoset.invariantsHecke` of the inverted double coset $`\Gamma_2 g^{-1} \Gamma_1` of
+$`\Delta^{-1}`. -/
 noncomputable def invariantsHeckeOpposite (D : HeckeCoset Δ Γ₁ Γ₂) :
     invariants (ρ.comp Γ₁.subtype) →ₗ[R] invariants (ρ.comp Γ₂.subtype) :=
   (invEquiv D).invariantsHecke ρ
 
-/-- The opposite action of `D` is the action of the inverted double coset. -/
+/-- The opposite action of {lean}`D` is the action of the inverted double coset. -/
 theorem invariantsHeckeOpposite_def (D : HeckeCoset Δ Γ₁ Γ₂) :
     D.invariantsHeckeOpposite ρ = (invEquiv D).invariantsHecke ρ :=
   (rfl)
 
-/-- **The opposite action through right cosets.** If the right cosets `Γ₁ aᵢ` are pairwise
-distinct and cover `D = Γ₁ g Γ₂`, then `D` acts on a `Γ₁`-invariant vector `v` by
-`∑ᵢ ρ(aᵢ⁻¹) v`. -/
+/-- *The opposite action through right cosets.* If the right cosets $`\Gamma_1 a_i` are pairwise
+distinct and cover $`D = \Gamma_1 g \Gamma_2`, then {lean}`D` acts on a {lean}`Γ₁`-invariant vector
+{lean}`v` by $`\sum_i \rho(a_i^{-1}) v`. -/
 theorem invariantsHeckeOpposite_eq_sum_of_rightCosets (D : HeckeCoset Δ Γ₁ Γ₂) {ι : Type*}
     [Fintype ι] {a : ι → G}
     (hcover : doubleCoset (D.rep : G) Γ₁ Γ₂ = ⋃ i, MulOpposite.op (a i) • (Γ₁ : Set G))
@@ -291,8 +316,9 @@ theorem invariantsHeckeOpposite_eq_sum_of_rightCosets (D : HeckeCoset Δ Γ₁ �
     ((Subgroup.isCosetSystem_congr_of_mem (rep_invEquiv_mem_doubleCoset D)).mpr
       (Subgroup.isCosetSystem_inv_of_rightCosets hcover hinj)) v
 
-/-- The opposite action of `D` is the sum over the inverses of the chosen right-coset
-representatives `HeckeCoset.rightCosetRep`. -/
+/-- The opposite action of {lean}`D` is the sum over the inverses of the chosen right-coset
+representatives {name (scope := "TauCeti.NumberTheory.HeckeRing.Basic")}`HeckeCoset.rightCosetRep`.
+-/
 theorem invariantsHeckeOpposite_apply (D : HeckeCoset Δ Γ₁ Γ₂)
     [Fintype (DecompQuotient Γ₂ Γ₁ (D.out : G)⁻¹)] (v : invariants (ρ.comp Γ₁.subtype)) :
     (D.invariantsHeckeOpposite ρ v : V) =
@@ -302,7 +328,7 @@ theorem invariantsHeckeOpposite_apply (D : HeckeCoset Δ Γ₁ Γ₂)
   exact doubleCoset_eq_iUnion_rightCosetRep D
 
 variable {ρ} in
-/-- An intertwining map `φ` commutes with the opposite actions of a double coset on the
+/-- An intertwining map {lean}`φ` commutes with the opposite actions of a double coset on the
 invariants of its source and target. -/
 theorem invariantsHeckeOpposite_map (D : HeckeCoset Δ Γ₁ Γ₂)
     [Finite (DecompQuotient Γ₂ Γ₁ ((invEquiv D).rep : G))] {W : Type*} [AddCommGroup W]
@@ -329,28 +355,32 @@ variable (hD : (D.out : G) ∈ Δ') (hΓ₂ : Γ₂.toSubmonoid ≤ Δ') (q : V 
   [Finite (DecompQuotient Γ₂ Γ₁ (D.out : G)⁻¹)]
 
 /-- A chosen finite enumeration of the right-coset index. A Hecke triple supplies the
-`Finite` assumption, but the sum needs only finiteness of this index. -/
+{name}`Finite` assumption, but the sum needs only finiteness of this index. -/
 noncomputable local instance : Fintype (DecompQuotient Γ₂ Γ₁ (D.out : G)⁻¹) := Fintype.ofFinite _
 
-/-- **The Hecke sum of a double coset on a representation.** For `Γ₁ δ Γ₂ = ⊔ᵥ Γ₁ aᵥ` with
-`aᵥ = rightCosetRep D v`, this is `∑ᵥ q ∘ ρ(aᵥ) : V →ₛₗ[σ] W`.
+/-- *The Hecke sum of a double coset on a representation.* For
+$`\Gamma_1 \delta \Gamma_2 = \bigsqcup_v \Gamma_1 a_v` with
+$`a_v = \operatorname{rightCosetRep}(D, v)`, this is $`\sum_v q \circ \rho(a_v)`, a
+$`\sigma`-semilinear map from $`V` to $`W`.
 
-⚠ It is a sum over the *chosen* representatives `D.out` and `v.out`, and for an arbitrary `q` it
-depends on them. For a `Γ₁`-invariant `q` it does not (`heckeSum_eq_sum_of_rightCosets`), and it
-is then `Γ₂`-invariant (`heckeSum_comp_of_mem`).
+⚠ It is a sum over the _chosen_ representatives {lean}`D.out` and $`\operatorname{out}(v)`, and for
+an arbitrary {lean}`q` it depends on them. For a {lean}`Γ₁`-invariant {lean}`q` it does not
+({forward}`heckeSum_eq_sum_of_rightCosets`), and it is then {lean}`Γ₂`-invariant
+({forward}`heckeSum_comp_of_mem`).
 
-The representatives act through `ρ` because they lie in `Δ'`: only the chosen `D.out` and `Γ₂`
-are required to (`rightCosetRep_mem`), not the whole of `Δ`. -/
+The representatives act through {lean}`ρ` because they lie in {lean}`Δ'`: only the chosen
+{lean}`D.out` and {lean}`Γ₂` are required to ({name}`rightCosetRep_mem`), not the whole of
+{lean}`Δ`. -/
 noncomputable def heckeSum : V →ₛₗ[σ] W :=
   ∑ v, q ∘ₛₗ ρ ⟨rightCosetRep D v, rightCosetRep_mem D hD hΓ₂ v⟩
 
-/-- The defining equation of `heckeSum`. Since `heckeSum` is not `@[expose]`, a downstream module
-rewrites with this instead of unfolding the body. -/
+/-- The defining equation of {name}`heckeSum`. Since {name}`heckeSum` is not {attr}`@[expose]`, a
+downstream module rewrites with this instead of unfolding the body. -/
 theorem heckeSum_def :
     heckeSum D ρ hD hΓ₂ q =
       ∑ v, q ∘ₛₗ ρ ⟨rightCosetRep D v, rightCosetRep_mem D hD hΓ₂ v⟩ := (rfl)
 
-/-- The Hecke sum, evaluated: `heckeSum D ρ q x = ∑ᵥ q (ρ(aᵥ) x)`. -/
+/-- The Hecke sum, evaluated: $`\operatorname{heckeSum}(D, \rho, q)(x) = \sum_v q(\rho(a_v)(x))`. -/
 theorem heckeSum_apply (x : V) :
     heckeSum D ρ hD hΓ₂ q x =
       ∑ v, q (ρ ⟨rightCosetRep D v, rightCosetRep_mem D hD hΓ₂ v⟩ x) := by
@@ -372,14 +402,16 @@ theorem heckeSum_add (q₁ q₂ : V →ₛₗ[σ] W) :
 variable {q} (hΓ₁ : Γ₁.toSubmonoid ≤ Δ') (hq : ∀ γ (hγ : γ ∈ Γ₁), q ∘ₛₗ ρ ⟨γ, hΓ₁ hγ⟩ = q)
 
 include hΓ₁ hq in
-/-- **The Hecke sum of a `Γ₁`-invariant map is the sum over any decomposition of the double coset
-into right cosets.** If the right cosets `Γ₁ aᵢ` are pairwise distinct and cover `Γ₁ D.out Γ₂`,
-then `heckeSum D ρ q = ∑ᵢ q ∘ ρ(aᵢ)`.
+/-- *The Hecke sum of a {lean}`Γ₁`-invariant map is the sum over any decomposition of the double
+coset into right cosets.* If the right cosets $`\Gamma_1 a_i` are pairwise distinct and cover
+$`\Gamma_1 \operatorname{out}(D) \Gamma_2`, then
+$`\operatorname{heckeSum}(D, \rho, q) = \sum_i q \circ \rho(a_i)`.
 
-So the map is attached to the double coset itself: the representatives `D.out` and `v.out` that
-`heckeSum` happens to pick are one such family, and every other family gives the same map. The
-hypothesis `ha` records that the family lies in the monoid `ρ` acts through; it is automatic
-when the family lies in the double coset and `Γ₁ ≤ Δ'`. -/
+So the map is attached to the double coset itself: the representatives {lean}`D.out` and
+$`\operatorname{out}(v)` that {name}`heckeSum` happens to pick are one such family, and every other
+family gives the same map. The hypothesis {lean}`ha` records that the family lies in the monoid
+{lean}`ρ` acts through; it is automatic when the family lies in the double coset and
+$`\Gamma_1 \le \Delta'`. -/
 theorem heckeSum_eq_sum_of_rightCosets {ι : Type*} [Fintype ι] (a : ι → G) (ha : ∀ i, a i ∈ Δ')
     (hcover : doubleCoset (D.out : G) Γ₁ Γ₂ = ⋃ i, MulOpposite.op (a i) • (Γ₁ : Set G))
     (hinj : Function.Injective fun i ↦ MulOpposite.op (a i) • (Γ₁ : Set G)) :
@@ -390,10 +422,11 @@ theorem heckeSum_eq_sum_of_rightCosets {ι : Type*} [Fintype ι] (a : ι → G) 
     ρ.comp_eq_of_rightCoset_eq hΓ₁ hq (ha i) _ (hφ i)).symm
 
 include hΓ₁ hq in
-/-- **The Hecke sum of a `Γ₁`-invariant map is `Γ₂`-invariant.** For `γ ∈ Γ₂`,
-`heckeSum D ρ q ∘ ρ(γ) = heckeSum D ρ q`.
+/-- *The Hecke sum of a {lean}`Γ₁`-invariant map is {lean}`Γ₂`-invariant.* For
+$`\gamma \in \Gamma_2`,
+$`\operatorname{heckeSum}(D, \rho, q) \circ \rho(\gamma) = \operatorname{heckeSum}(D, \rho, q)`.
 
-This is the invariance needed to descend the sum to the `Γ₂`-coinvariants of `V`. -/
+This is the invariance needed to descend the sum to the {lean}`Γ₂`-coinvariants of {lean}`V`. -/
 theorem heckeSum_comp_of_mem {γ : G} (hγ : γ ∈ Γ₂) :
     heckeSum D ρ hD hΓ₂ q ∘ₛₗ ρ ⟨γ, hΓ₂ hγ⟩ = heckeSum D ρ hD hΓ₂ q := by
   -- Composing the `v`-th summand with `ρ(γ)` gives the summand at the permuted index.
@@ -424,8 +457,8 @@ theorem heckeSum_comp_of_mem {γ : G} (hγ : γ ∈ Γ₂) :
       LinearMap.congr_fun (hperm v) x
 
 include hΓ₁ hq in
-/-- A normalizing element fixing the double coset intertwines the Hecke sum with its action
-on the target. The equation `u ∘ q = q ∘ ρ(g)` expresses that target action without requiring
+/-- A normalizing element fixing the double coset intertwines the Hecke sum with its action on the
+target. The equation $`u \circ q = q \circ \rho(g)` expresses that target action without requiring
 an action of the whole monoid on the target. -/
 theorem heckeSum_comp_of_mem_normalizer {g : G} (hg : g ∈ Δ')
     (hg₁ : g ∈ Subgroup.normalizer (Γ₁ : Set G))
@@ -468,9 +501,10 @@ variable {G : Type*} [Group G] {Δ Δ' : Submonoid G} {Γ : Subgroup G}
   [AddCommMonoid W] [Module S W] {σ : R →+* S}
   (ρ : Representation R Δ' V) (hΓ : Γ.toSubmonoid ≤ Δ') {q : V →ₛₗ[σ] W}
 
-/-- **At a normalizing element the Hecke sum is a single term.** If `g ∈ Δ'` lies in the double
-coset `Γ D.out Γ` and normalizes `Γ`, the double coset is the single right coset `Γ g`, so for a
-`Γ`-invariant `q` the Hecke sum is `q ∘ ρ(g)`. -/
+/-- *At a normalizing element the Hecke sum is a single term.* If $`g \in \Delta'` lies in the
+double coset $`\Gamma \operatorname{out}(D) \Gamma` and normalizes {lean}`Γ`, the double coset is
+the single right coset $`\Gamma g`, so for a {lean}`Γ`-invariant {lean}`q` the Hecke sum is
+$`q \circ \rho(g)`. -/
 theorem heckeSum_eq_comp_of_mem_normalizer (D : HeckeCoset Δ Γ Γ) (hD : (D.out : G) ∈ Δ')
     [Finite (DecompQuotient Γ Γ (D.out : G)⁻¹)]
     (hq : ∀ γ (hγ : γ ∈ Γ), q ∘ₛₗ ρ ⟨γ, hΓ hγ⟩ = q) {g : G} (hg : g ∈ Δ')
@@ -482,9 +516,10 @@ theorem heckeSum_eq_comp_of_mem_normalizer (D : HeckeCoset Δ Γ Γ) (hD : (D.ou
   rw [heckeSum_eq_sum_of_rightCosets D ρ hD hΓ hΓ hq (fun _ : Unit ↦ g) (fun _ ↦ hg) hcover
     (Function.injective_of_subsingleton _), Fintype.sum_unique]
 
-/-- **For `g` normalizing `Γ` the Hecke sum of `Γ g Γ = Γ g` is `q ∘ ρ(g)`.** For `g` in the
-normalizer of `Γ` (for instance when `Γ` is normal) and `q` a `Γ`-invariant map, the Hecke sum over
-the double coset of `g` is `q ∘ ρ(g)`, whichever representative the double coset has chosen. -/
+/-- *For {lean}`g` normalizing {lean}`Γ` the Hecke sum of $`\Gamma g \Gamma = \Gamma g` is
+$`q \circ \rho(g)`.* For {lean}`g` in the normalizer of {lean}`Γ` (for instance when {lean}`Γ` is
+normal) and {lean}`q` a {lean}`Γ`-invariant map, the Hecke sum over the double coset of {lean}`g` is
+$`q \circ \rho(g)`, whichever representative the double coset has chosen. -/
 theorem heckeSum_mk_eq_comp_of_mem_normalizer (g : Δ) (hg : (g : G) ∈ Δ')
     (hgN : (g : G) ∈ Subgroup.normalizer (Γ : Set G))
     (hD : ((mk Γ Γ g).out : G) ∈ Δ') [Finite (DecompQuotient Γ Γ ((mk Γ Γ g).out : G)⁻¹)]

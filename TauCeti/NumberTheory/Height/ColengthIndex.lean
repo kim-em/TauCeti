@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Submodule.ColengthDvd
 public import TauCeti.NumberTheory.Height.IndexOverPairs
 
+set_option doc.verso true
+
 /-!
 # Index bounds from local colengths
 
@@ -18,13 +20,17 @@ finite subtotals of the logarithmic losses therefore bounds the index of the fam
 For a union of linear images, the local witnesses pass through the maps and the index
 bound adds one charge per element of the indexing finset, not per chosen vector.
 
-The basic comparison is `New.TwistedLattice.indexLe_of_colengthDvd`
-in `New/Reduction/Lattices/TwistedLattice.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead102f663d5c7a407964a13dc0cf9d977207`. The finite-image bound follows the single-translate
-and union arguments `New.Data.indexLe_of_mem_image_normalizedPoincare` and
-`New.Data.indexLe_normalizedPoincare` in [the same revision of `ShortAndEnough.lean`][short-proof].
+The basic comparison is [New.TwistedLattice.indexLe\_of\_colengthDvd][TwistedLattice-188]
+in [grh-lean](https://github.com/lsernau/grh-lean) at revision
+72fead102f663d5c7a407964a13dc0cf9d977207. The finite-image bound follows the single-translate
+and union arguments [New.Data.indexLe\_of\_mem\_image\_normalizedPoincare][ShortAndEnough-342]
+and [New.Data.indexLe\_normalizedPoincare][ShortAndEnough-373] in
+[the same revision of ShortAndEnough.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[TwistedLattice-188]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L188
+[ShortAndEnough-342]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L342
+[ShortAndEnough-373]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373
 -/
 
 public section
@@ -35,9 +41,9 @@ open scoped NNReal
 namespace TauCeti.PrimePadicIso
 
 /-- If at every prime-adic embedding the family belongs to a submodule in which the
-colength of the integral condition divides `p ^ j`, then its determinant index is bounded
-by any common logarithmic budget charging at least `j * log p` for that prime.
-The containing submodule and the natural exponent `j` may depend on the embedding. -/
+colength of the integral condition divides $`p^j`, then its determinant index is bounded
+by any common logarithmic budget charging at least $`j \cdot \log p` for that prime.
+The containing submodule and the natural exponent $`j` may depend on the embedding. -/
 theorem indexLe_of_colengthDvd {V I : Type*} [AddCommMonoid V] [Module ℂ V]
     [Fintype I] [DecidableEq I] {L : (ι : PrimePadicIso) → Submodule ι.integers V}
     {y : I → V} {δ : ℝ} (e : ℕ → ℝ≥0)
@@ -63,11 +69,11 @@ theorem indexLe_of_colengthDvd {V I : Type*} [AddCommMonoid V] [Module ℂ V]
       rw [Subring.coe_mul, map_mul, norm_mul]
       exact mul_le_of_le_one_right (norm_nonneg _) (mem_integers.mp a.property)
 
-/-- For each `k ∈ S` and each prime-adic embedding, suppose a submodule containing `A k`
-has colength dividing `p ^ j` for the pullback of the target integral submodule along `f k`,
-with `j ≤ e k p`. If every finite prime subtotal of `(e k p) * log p` is at most `d k`,
-then any finite family from the union of the images `f k '' A k` has index at most the sum
-of `d k` over `S`. Each index `k ∈ S` is charged once, even if some images coincide. -/
+/-- For each $`k \in S` and each prime-adic embedding, suppose a submodule containing $`A(k)`
+has colength dividing $`p^j` for the pullback of the target integral submodule along $`f(k)`,
+with $`j \le e k p`. If every finite prime subtotal of $`(e(k, p)) \cdot \log p` is at most $`d(k)`,
+then any finite family from the union of the images $`f(k)(A(k))` has index at most the sum
+of $`d(k)` over {lean}`S`. Each index $`k \in S` is charged once, even if some images coincide. -/
 theorem indexLe_of_mem_biUnion_image_of_colengthDvd
     {U V I κ : Type*} [AddCommMonoid U] [Module ℂ U] [AddCommMonoid V] [Module ℂ V]
     [Fintype I] [DecidableEq I] {L : (ι : PrimePadicIso) → Submodule ι.integers V}

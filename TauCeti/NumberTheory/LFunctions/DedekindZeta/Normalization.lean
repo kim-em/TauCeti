@@ -7,33 +7,40 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 public import TauCeti.NumberTheory.LFunctions.Theta.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization of Hecke's functional equation for the Dedekind zeta function
 
-The functional equation `Λ_K(1 - s) = Λ_K(s)` depends on several conventions at once: the additive
-character `𝐞 x = exp (2πi x)` and the Fourier sign inside `mixedFourier`, the self-dual measure
-`volume` for the Euclidean pairing `mixedInner` (a complex coordinate counted once), the covolume
-of an ideal lattice, the discriminant power `|d_K| ^ (s / 2)`, and the archimedean factors
-`Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂`, including the factor `2` inside Mathlib's
-`Gammaℂ s = 2 (2π) ^ (-s) Γ(s)`. A factor-of-two or an inverse-discriminant error in any one of
-them is invisible over `ℚ`.
+The functional equation $`\Lambda_K(1 - s) = \Lambda_K(s)` depends on several conventions at once:
+the additive character $`\mathbf{e}(x) = \exp(2\pi i x)` and the Fourier sign inside
+{name}`TauCeti.NumberField.mixedEmbedding.mixedFourier`, the self-dual measure
+{name}`MeasureTheory.MeasureSpace.volume` for the Euclidean pairing
+{name}`TauCeti.NumberField.mixedEmbedding.mixedInner` (a complex coordinate counted once), the
+covolume of an ideal lattice, the discriminant power $`|d_K|^{s / 2}`, and the archimedean factors
+$`\Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2`, including the factor $`2` inside Mathlib's
+$`\Gamma_{\mathbb{C}}(s) = 2 (2\pi)^{-s} \Gamma(s)`. A factor-of-two or an inverse-discriminant
+error in any one of them is invisible over $`\mathbb{Q}`.
 
-`TauCeti.LFunctions.gaussianTheta_mellin_normalization` audits all of these in one statement:
+{forward}`TauCeti.LFunctions.gaussianTheta_mellin_normalization` audits all of these in one
+statement:
 
-* the one-parameter Gaussian is self-dual up to `t ^ (-[K : ℚ] / 2)`;
+* the one-parameter Gaussian is self-dual up to $`t^{-[K : \mathbb{Q}] / 2}`;
 * the theta series of an ideal lattice transforms with that factor and the inverse covolume,
   against the Euclidean dual lattice (Neukirch VII (3.6) on the imaginary axis);
-* for every unit fundamental domain `D`, each completed partial zeta function is the Mellin
-  transform at `s / 2` of the named kernel `mellinKernel D σ(I)` minus its constant term
-  `mellinConstant K` (Neukirch VII (5.5)), the kernel averaging the theta series over `D`, which
-  is what cuts the sum over lattice points down to a sum over ideals in positive unit rank;
-* the completed Dedekind zeta function carries exactly `|d_K| ^ (s / 2)`, `Γ_ℝ(s) ^ r₁` and
-  `Γ_ℂ(s) ^ r₂` on `Re s > 1`.
+* for every unit fundamental domain $`D`, each completed partial zeta function is the Mellin
+  transform at $`s / 2` of the named kernel $`\operatorname{mellinKernel}(D, \sigma(I))` minus its
+  constant term $`\operatorname{mellinConstant}(K)` (Neukirch VII (5.5)), the kernel averaging the
+  theta series over $`D`, which is what cuts the sum over lattice points down to a sum over ideals
+  in positive unit rank;
+* the completed Dedekind zeta function carries exactly $`|d_K|^{s / 2}`,
+  $`\Gamma_{\mathbb{R}}(s)^r_1` and $`\Gamma_{\mathbb{C}}(s)^r_2` on $`\operatorname{Re} s > 1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§3 and 5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§3 and 5.
 -/
 
 public section
@@ -47,10 +54,10 @@ namespace TauCeti.LFunctions
 variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **The normalization theorem for Hecke's method.** The self-duality of the one-parameter
+/-- *The normalization theorem for Hecke's method.* The self-duality of the one-parameter
 Gaussian, the theta transformation of an ideal lattice, the Mellin representation of every
-completed partial zeta function through the kernel `mellinKernel` and its constant term
-`mellinConstant` for every unit fundamental domain, and the discriminant power and archimedean
+completed partial zeta function through the kernel {name}`mellinKernel` and its constant term
+{name}`mellinConstant` for every unit fundamental domain, and the discriminant power and archimedean
 factors of the completed Dedekind zeta function, stated together so that the four number-field
 constants are visibly compatible with the Fourier conventions. -/
 theorem gaussianTheta_mellin_normalization :

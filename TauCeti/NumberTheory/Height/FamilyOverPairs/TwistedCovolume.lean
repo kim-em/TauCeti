@@ -10,25 +10,31 @@ public import TauCeti.NumberTheory.GeometryOfNumbers.Covolume.Basic
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.NormDet
 import TauCeti.NumberTheory.Height.FamilyOverPairs.GramDeterminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height and covolume bounds from twisted Gram determinants
 
-`PrimePadicIso.HeightLe.det_gram_of_twists` transfers height bounds from scaled twisted
-Gram determinants to the Gram determinant of the reference lift. It uses
-`LinearMap.det_gram_comp_div_det_gram_comp` to compare the determinants.
+{forward (full := TauCeti.PrimePadicIso.HeightLe.det_gram_of_twists)}`PrimePadicIso.HeightLe.det_gram_of_twists`
+transfers height bounds from scaled twisted Gram determinants to the Gram determinant of the
+reference lift. It uses {name}`LinearMap.det_gram_comp_div_det_gram_comp` to compare the
+determinants.
 
-`LinearMap.covolumeBudget_add_nonneg_of_heightLe_scaled_det_gram` gives a lower bound on
+{forward}`LinearMap.covolumeBudget_add_nonneg_of_heightLe_scaled_det_gram` gives a lower bound on
 the logarithmic squared covolume budget of a basis in rational metric coordinates. It takes
 height budgets for the scaled twisted Gram determinants, the inverse squared scale, and the
 reference-to-twist determinant ratio. It applies the product formula to the resulting height
-bound via `Matrix.CovolumeLE.add_height_nonneg`.
+bound via {name}`Matrix.CovolumeLE.add_height_nonneg`.
 
-The comparison is that of `New.TwistedLattice.covolume_add_index_nonneg` in
-`grh/src/New/Reduction/Lattices/TwistedLattice.lean` of [lsernau/grh-lean][short-proof]
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
+The comparison is that of the source's auxiliary lemma in
+[grh/src/New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[lsernau/grh-lean][short-proof] (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
 -/
 
 public section
@@ -39,7 +45,7 @@ open scoped ComplexOrder
 namespace TauCeti.PrimePadicIso.HeightLe
 
 /-- Transfer a height bound for scaled Gram determinants of twists to the constant Gram
-determinant of the untwisted lift. The height of the inverse scale is paid `n` times, and
+determinant of the untwisted lift. The height of the inverse scale is paid {lean}`n` times, and
 the height of the ratio of squared norm determinants is paid once. Only the twisted lifts
 must be injective, and their codomains need not be finite dimensional. -/
 theorem det_gram_of_twists {β V W : Type*} {W' : PrimePadicIso → Type*}
@@ -74,9 +80,9 @@ end TauCeti.PrimePadicIso.HeightLe
 namespace LinearMap
 
 /-- For a basis whose reference Gram matrix is represented in a rational positive semidefinite
-metric, the logarithmic squared covolume budget plus the three height costs is nonnegative.
-The costs are for the twisted Gram determinants scaled by `‖γ‖ ^ (2 * k)`, the inverse squared
-scale counted `k` times, and the reference-to-twist ratio of squared norm determinants. -/
+metric, the logarithmic squared covolume budget plus the three height costs is nonnegative. The
+costs are for the twisted Gram determinants scaled by $`\|\gamma\|^{2 \cdot k}`, the inverse squared
+scale counted {lean}`k` times, and the reference-to-twist ratio of squared norm determinants. -/
 theorem covolumeBudget_add_nonneg_of_heightLe_scaled_det_gram
     {U V m n : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U]
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Fintype m] [Fintype n] [DecidableEq n]

@@ -28,9 +28,10 @@ set_option doc.verso true
 Let $`R` be a discrete valuation ring with fraction field $`K`, residue field $`k` with $`q`
 elements and uniformizer $`\varpi` with image $`\pi` in $`K`, and let
 $`K_0 = \operatorname{GL}_n(R)` with $`n \ge 2`. Write
-$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` (`HeckeRing.GLn.minusculeDiag π n j`) and
-$`T^{(j)} = [K_0 \eta_j K_0]` (`HeckeRing.GLn.minusculeCoset R π n j`) in the local Hecke ring of
-$`(\operatorname{GL}_n(K), K_0)`. This file proves the *quadratic relation*
+$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` ({name}`HeckeRing.GLn.minusculeDiag` applied
+to $`\pi, n, j`) and $`T^{(j)} = [K_0 \eta_j K_0]` ({name}`HeckeRing.GLn.minusculeCoset` applied to
+$`R, \pi, n, j`) in the local Hecke ring of $`(\operatorname{GL}_n(K), K_0)`. This file proves the
+*quadratic relation*
 
 $`(T^{(1)})^2 = [K_0 \operatorname{diag}(\pi^2, 1, \ldots, 1) K_0] + (q + 1) T^{(2)}`
 

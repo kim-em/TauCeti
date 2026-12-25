@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
 public import TauCeti.LinearAlgebra.IntegralLattice.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization and lattice operations
@@ -23,18 +26,20 @@ forms, rank zero, and the dyadic prime are included.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.localOrthogonalSumIsometry`: the integral localization of an
+* {forward}`TauCeti.IntegralLattice.localOrthogonalSumIsometry`: the integral localization of an
   orthogonal sum is the product of the localized forms.
-* `TauCeti.IntegralLattice.completedOrthogonalSumIsometry`: the analogous rational comparison.
-* `TauCeti.IntegralLattice.completedOrthogonalSumIsometry_localizationToCompletion`:
+* {forward}`TauCeti.IntegralLattice.completedOrthogonalSumIsometry`: the analogous rational
+  comparison.
+* {forward}`TauCeti.IntegralLattice.completedOrthogonalSumIsometry_localizationToCompletion`:
   compatibility of the comparisons with the embeddings into the completed spaces.
-* `TauCeti.IntegralLattice.localIntegralForm_smul` and
-  `TauCeti.IntegralLattice.completedRationalForm_smul`: localization commutes with form twists.
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_smul` and
+  {forward}`TauCeti.IntegralLattice.completedRationalForm_smul`: localization commutes with form
+  twists.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Chapter VIII.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Chapter VIII.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -180,14 +185,14 @@ theorem localizationToCompletion_smul (n : ℤ) :
   ext x
   simp
 
-/-- An integral form twist localizes to the same scalar twist over `ℤ_p`. -/
+/-- An integral form twist localizes to the same scalar twist over $`\mathbb{Z}_p`. -/
 @[simp]
 theorem localIntegralForm_smul (n : ℤ) :
     (n • L).localIntegralForm p = (n : ℤ_[p]) • L.localIntegralForm p := by
   ext x y
   simp
 
-/-- An integral form twist completes to the same scalar twist over `ℚ_p`. -/
+/-- An integral form twist completes to the same scalar twist over $`\mathbb{Q}_p`. -/
 @[simp]
 theorem completedRationalForm_smul (n : ℤ) :
     (n • L).completedRationalForm p = (n : ℚ_[p]) • L.completedRationalForm p := by

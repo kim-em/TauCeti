@@ -14,6 +14,8 @@ import TauCeti.LinearAlgebra.Dimension.Submodule
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Supermodularity of local subspace weights
 
@@ -86,8 +88,9 @@ private theorem localWeightBasis_card_filter {L : ι → Dual K V} {U : Submodul
   rw [card_eq_finrank_of_mem_localWeightBases hb] at h
   simpa only [not_le, add_comm, t] using h
 
-/-- Every restricted dual basis has at least as many forms of weight above `r` as the dimension
-of the intersection of `U` with the common kernel of the forms of weight at most `r`. -/
+/-- Every restricted dual basis has at least as many forms of weight above {lean}`r` as the
+dimension of the intersection of {lean}`U` with the common kernel of the forms of weight at most
+{lean}`r`. -/
 private theorem finrank_inf_iInf_ker_le_card_filter [Module.Finite K V] {L : ι → Dual K V}
     {U : Submodule K V} {b : Finset ι} (hb : b ∈ localWeightBases L U) (c : ι → ℝ) (r : ℝ) :
     finrank K ↥(U ⊓ ⨅ i ∈ {i | c i ≤ r}, LinearMap.ker (L i)) ≤

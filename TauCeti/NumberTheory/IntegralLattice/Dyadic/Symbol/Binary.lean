@@ -7,30 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Prod
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.JordanSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `2`-adic symbol of a diagonal binary form
+# The $`2`-adic symbol of a diagonal binary form
 
-The simplest forms over `ℤ_[2]` whose Conway–Sloane `2`-adic symbols show sign walking and oddity
-fusion are the diagonal binary forms `⟨c⟩ ⊕ ⟨d⟩`, the orthogonal sums of the rank-one forms
-`Matrix.toBilin' !![c]` on `Fin 1 → ℤ_[2]`. When `c = 2 ^ k * a` and `d = 2 ^ l * b` with `a`, `b`
-units, the two summands are the constituents of scales `2 ^ k` and `2 ^ l` of a Jordan
-splitting (`LinearMap.BilinForm.isJordanSplitting_prod_toBilin'`). For `k ≠ l` its symbol is
-`(2 ^ k)_a^{χ₈(a)} (2 ^ l)_b^{χ₈(b)}`: rank one and type I at the scales `2 ^ k` and `2 ^ l`,
-with sign `χ₈(a)` and oddity `a` modulo `8` at the first, `χ₈(b)` and `b` at the second, and
-nothing elsewhere.
+The simplest forms over {lean}`ℤ_[2]` whose Conway–Sloane $`2`-adic symbols show sign walking and
+oddity fusion are the diagonal binary forms $`\langle c\rangle \oplus \langle d\rangle`, the
+orthogonal sums of the rank-one forms {name}`Matrix.toBilin'` of the $`1 \times 1` matrix $`(c)` on
+{lean}`Fin 1 → ℤ_[2]`. When $`c = 2^k \cdot a` and $`d = 2^l \cdot b` with $`a`, $`b` units, the two
+summands are the constituents of scales $`2^k` and $`2^l` of a Jordan splitting
+({name}`LinearMap.BilinForm.isJordanSplitting_prod_toBilin'`). For $`k \ne l` its symbol is
+$`(2^k)_a^{\chi_8(a)} (2^l)_b^{\chi_8(b)}`: rank one and type I at the scales $`2^k` and $`2^l`,
+with sign $`\chi_8(a)` and oddity $`a` modulo $`8` at the first, $`\chi_8(b)` and $`b` at the
+second, and nothing elsewhere.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_ranks_prod_toBilin'`,
-  `LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_typeI_prod_toBilin'`,
-  `LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_sign_prod_toBilin'`,
-  `LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_oddity_prod_toBilin'`: the ranks, types,
-  signs and oddities of its symbol.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_ranks_prod_toBilin'`,
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_typeI_prod_toBilin'`,
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_sign_prod_toBilin'`,
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol_oddity_prod_toBilin'`: the ranks,
+  types, signs and oddities of its symbol.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -39,7 +43,7 @@ open Module ZMod
 
 namespace LinearMap.BilinForm.IsJordanSplitting
 
-/-- The rank of the constituent of scale `2 ^ i` of the diagonal splitting. -/
+/-- The rank of the constituent of scale $`2^i` of the diagonal splitting. -/
 private theorem finrank_prod_ite (k l i : ℕ) :
     finrank ℤ_[2] ↥(Submodule.prod (if i = k then (⊤ : Submodule ℤ_[2] (Fin 1 → ℤ_[2])) else ⊥)
       (if i = l then (⊤ : Submodule ℤ_[2] (Fin 1 → ℤ_[2])) else ⊥)) =
@@ -55,7 +59,8 @@ variable {a b c d : ℤ_[2]} {k l : ℕ}
     fun i ↦ Submodule.prod (if i = k then ⊤ else ⊥) (if i = l then ⊤ else ⊥))
   (hB : ((Matrix.toBilin' !![c]).prod (Matrix.toBilin' !![d])).IsSymm)
 
-/-- The diagonal splitting of `⟨c⟩ ⊕ ⟨d⟩` has rank one at the scales `2 ^ k` and `2 ^ l`. -/
+/-- The diagonal splitting of $`\langle c\rangle \oplus \langle d\rangle` has rank one at the scales
+$`2^k` and $`2^l`. -/
 theorem twoAdicSymbol_ranks_prod_toBilin' :
     (h.twoAdicSymbol hB).ranks = Finsupp.single k 1 + Finsupp.single l 1 := by
   ext i
@@ -63,8 +68,9 @@ theorem twoAdicSymbol_ranks_prod_toBilin' :
     LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_ranks,
     LinearMap.BilinForm.IsJordanSplitting.ranks_apply, finrank_prod_ite]
 
-/-- For `c = 2 ^ k * a` and `d = 2 ^ l * b` with units `a` and `b`, the diagonal splitting of
-`⟨c⟩ ⊕ ⟨d⟩` is of type I exactly at the scales `2 ^ k` and `2 ^ l`. -/
+/-- For $`c = 2^k \cdot a` and $`d = 2^l \cdot b` with units {lean}`a` and {lean}`b`, the diagonal
+splitting of $`\langle c\rangle \oplus \langle d\rangle` is of type I exactly at the scales $`2^k`
+and $`2^l`. -/
 theorem twoAdicSymbol_typeI_prod_toBilin' (ha : IsUnit a) (hb : IsUnit b) (hc : c = 2 ^ k * a)
     (hd : d = 2 ^ l * b) : (h.twoAdicSymbol hB).typeI = {k, l} := by
   ext i
@@ -83,9 +89,9 @@ theorem twoAdicSymbol_typeI_prod_toBilin' (ha : IsUnit a) (hb : IsUnit b) (hc : 
     · refine ⟨(0, fun _ ↦ 1), by simp, ?_⟩
       simpa [Matrix.toBilin'_apply', hd] using PadicInt.not_p_pow_succ_dvd_p_pow_mul (p := 2) hb i
 
-/-- For `c = 2 ^ k * a` and `d = 2 ^ l * b` with units `a` and `b` and `k ≠ l`, the diagonal
-splitting of `⟨c⟩ ⊕ ⟨d⟩` has oddity `a` at scale `2 ^ k`, `b` at scale `2 ^ l`, and `0`
-elsewhere. -/
+/-- For $`c = 2^k \cdot a` and $`d = 2^l \cdot b` with units {lean}`a` and {lean}`b` and $`k \ne l`,
+the diagonal splitting of $`\langle c\rangle \oplus \langle d\rangle` has oddity {lean}`a` at scale
+$`2^k`, {lean}`b` at scale $`2^l`, and $`0` elsewhere. -/
 theorem twoAdicSymbol_oddity_prod_toBilin' (hkl : k ≠ l) (ha : IsUnit a) (hb : IsUnit b)
     (hc : c = 2 ^ k * a) (hd : d = 2 ^ l * b) (i : ℕ) :
     (h.twoAdicSymbol hB).oddity i =
@@ -100,9 +106,10 @@ theorem twoAdicSymbol_oddity_prod_toBilin' (hkl : k ≠ l) (ha : IsUnit a) (hb :
       (v := (0, fun _ ↦ 1)) (by simp) hb (by simp [Matrix.toBilin'_apply', hd])
   · exact h.constituentOddity_of_eq_bot hB (by simp [hik, hil])
 
-/-- For `c = 2 ^ k * a` and `d = 2 ^ l * b` with units `a` and `b` and `k ≠ l`, the diagonal
-splitting of `⟨c⟩ ⊕ ⟨d⟩` has sign `χ₈(a)` at scale `2 ^ k`, `χ₈(b)` at scale `2 ^ l`, and `+1`
-elsewhere. The sign is encoded as `true` for `-1`. -/
+/-- For $`c = 2^k \cdot a` and $`d = 2^l \cdot b` with units {lean}`a` and {lean}`b` and $`k \ne l`,
+the diagonal splitting of $`\langle c\rangle \oplus \langle d\rangle` has sign $`\chi_8(a)` at scale
+$`2^k`, $`\chi_8(b)` at scale $`2^l`, and $`+1` elsewhere. The sign is encoded as {name}`true` for
+$`-1`. -/
 theorem twoAdicSymbol_sign_prod_toBilin' (hkl : k ≠ l) (ha : IsUnit a) (hb : IsUnit b)
     (hc : c = 2 ^ k * a) (hd : d = 2 ^ l * b) (i : ℕ) :
     (h.twoAdicSymbol hB).sign i =

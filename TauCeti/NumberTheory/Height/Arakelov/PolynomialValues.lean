@@ -11,50 +11,54 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.Height.NumberField
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.RingTheory.MvPolynomial.Abv.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's lemma for values of integer polynomials
 
-Let `K` be a number field of degree `D`. This file proves the form of Siegel's lemma used by Yu
-to construct the auxiliary functions of the theory of linear forms in `p`-adic logarithms
-(Yu 1990, Lemma 1.5). Let `β₁, …, β_r ∈ K` and let `P_{ij} ∈ ℤ[x₁, …, x_r]`
-(`1 ≤ i ≤ n`, `1 ≤ j ≤ m`) satisfy `deg_{x_k} P_{ij} ≤ N_{jk}`. If `X ≥ 1` bounds
+Let $`K` be a number field of degree $`D`. This file proves the form of Siegel's lemma used by Yu to
+construct the auxiliary functions of the theory of linear forms in $`p`-adic logarithms (Yu 1990,
+Lemma 1.5). Let $`\beta_1, \ldots, \beta_r \in K` and let $`P_{ij} \in \mathbb{Z}[x_1, \ldots, x_r]`
+($`1 \le i \le n`, $`1 \le j \le m`) satisfy $`\deg_{x_k} P_{ij} \le N_{jk}`. If $`X \ge 1` bounds
 
-`(∑ i, ℓ(P_{ij})) ∏ k, H(β_k) ^ N_{jk}`
+$`\Big(\sum_i \ell(P_{ij})\Big) \prod_k H(\beta_k)^{N_{jk}}`
 
-for every `j`, where `ℓ(P)` is the length of `P` (the sum of the absolute values of its
-coefficients) and `H` the absolute multiplicative height, and if `n > m D`, then there are
-rational integers `y₁, …, y_n`, not all zero, with
+for every $`j`, where $`\mathcal{l}(P)` is the length of $`P` (the sum of the absolute values of its
+coefficients) and $`H` the absolute multiplicative height, and if $`n > m D`, then there are
+rational integers $`y_1, \ldots, y_n`, not all zero, with
 
-`∑ i, P_{ij}(β) y_i = 0` for every `j`, and `|y_i| ≤ X ^ (m D / (n - m D))` for every `i`.
+$`\sum_i P_{ij}(\beta) y_i = 0` for every $`j`, and $`|y_i| \le X^{m D / (n - m D)}` for every $`i`.
 
 The lemma is a consequence of Bombieri and Vaaler's Siegel lemma relative to the extension
-`K / ℚ`, in the form `Matrix.exists_ne_zero_int_mulVec_eq_zero_abs_le`: it bounds the entries of
-a nonzero integer solution by a power of the product of the relative Euclidean heights of the rows
-of the system. The row bound is `TauCeti.arakelovMulHeight_aeval_le`:
+$`K / \mathbb{Q}`, in the form {name}`Matrix.exists_ne_zero_int_mulVec_eq_zero_abs_le`: it bounds
+the entries of a nonzero integer solution by a power of the product of the relative Euclidean
+heights of the rows of the system. The row bound is {forward}`TauCeti.arakelovMulHeight_aeval_le`:
 
-`H₂,K(P₁(β), …, P_n(β)) ≤ (∑ i, ℓ(P_i)) ^ D ∏ k, H_K(β_k) ^ N_k`
+$`H_{2,K}(P_1(\beta), \ldots, P_n(\beta)) \le \Big(\sum_i \ell(P_i)\Big)^D \prod_k H_K(\beta_k)^{N_k}`
 
-for the relative Euclidean height `H₂,K` and relative heights `H_K`, if `deg_{x_k} P_i ≤ N_k`. At
-an infinite place the Euclidean norm of the row is at most its `ℓ¹`-norm, and each value is at
-most `ℓ(P_i) ∏ k, max(1, |β_k|) ^ N_k`; at a finite place the ultrametric inequality removes the
-lengths. The local-to-global step is `TauCeti.arakelovMulHeight_le_pow_mul_prod_mulHeight₁_pow`.
+for the relative Euclidean height $`H_2,K` and relative heights $`H_K`, if
+$`\deg_{x_k} P_i \le N_k`. At an infinite place the Euclidean norm of the row is at most its
+$`\mathcal{l}^1`-norm, and each value is at most $`\ell(P_i) \prod_k \max(1, |\beta_k|)^{N_k}`; at a
+finite place the ultrametric inequality removes the lengths. The local-to-global step is
+{forward}`TauCeti.arakelovMulHeight_le_pow_mul_prod_mulHeight₁_pow`.
 
 ## Main results
 
-* `TauCeti.arakelovMulHeight_le_pow_mul_prod_mulHeight₁_pow`: local bounds by `C` times
-  `∏ k, max(1, v(x_k)) ^ N_k` at the infinite places, in Euclidean norm, and by
-  `∏ k, max(1, v(x_k)) ^ N_k` at the finite places give
-  `H₂,K(z) ≤ C ^ [K : ℚ] ∏ k, H_K(x_k) ^ N_k`.
-* `TauCeti.arakelovMulHeight_aeval_le`: the relative Euclidean height of a tuple of values of
-  integer polynomials.
-* `TauCeti.exists_ne_zero_int_sum_aeval_mul_eq_zero_abs_le`: Yu's Siegel lemma.
+* {forward}`TauCeti.arakelovMulHeight_le_pow_mul_prod_mulHeight₁_pow`: local bounds by $`C` times
+  $`\prod_k \max(1, v(x_k))^{N_k}` at the infinite places, in Euclidean norm, and by
+  $`\prod_k \max(1, v(x_k))^{N_k}` at the finite places give
+  $`H_{2,K}(z) \le C^{[K : \mathbb{Q}]} \prod_k H_K(x_k)^{N_k}`.
+* {forward}`TauCeti.arakelovMulHeight_aeval_le`: the relative Euclidean height of a tuple of values
+  of integer polynomials.
+* {forward}`TauCeti.exists_ne_zero_int_sum_aeval_mul_eq_zero_abs_le`: Yu's Siegel lemma.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1,
   Lemma 1.5.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.9, Theorem 2.9.19.
 -/
 
@@ -66,11 +70,12 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K] {ι α κ : Type*} [Fintype κ]
 
-/-- **Local-to-global bound for the Euclidean height.** Let `z : ι → K` and `x : κ → K` be finite
-tuples over a number field `K`, let `N : κ → ℕ` and `C ≥ 1`. If at every infinite place `w` the
-Euclidean norm of the embedded tuple `z` is at most `C ∏ k, max(w(x_k), 1) ^ N_k`, and at every
-finite place `v` every coordinate satisfies `v(z_i) ≤ ∏ k, max(v(x_k), 1) ^ N_k`, then the
-relative Euclidean height of `z` is at most `C ^ [K : ℚ] ∏ k, H_K(x_k) ^ N_k`. -/
+/-- *Local-to-global bound for the Euclidean height.* Let $`z : \iota \to K` and $`x : \kappa \to K`
+be finite tuples over a number field {lean}`K`, let $`N : \kappa \to \mathbb{N}` and $`C \ge 1`. If
+at every infinite place $`w` the Euclidean norm of the embedded tuple {lean}`z` is at most
+$`C \prod_k \max(w(x_k), 1)^{N_k}`, and at every finite place $`v` every coordinate satisfies
+$`v(z_i) \le \prod_k \max(v(x_k), 1)^{N_k}`, then the relative Euclidean height of {lean}`z` is at
+most $`C^{[K : \mathbb{Q}]} \prod_k H_K(x_k)^{N_k}`. -/
 theorem arakelovMulHeight_le_pow_mul_prod_mulHeight₁_pow [Fintype ι] {C : ℝ} (hC : 1 ≤ C)
     (z : ι → K) (x : κ → K) (N : κ → ℕ)
     (harch : ∀ w : InfinitePlace K,
@@ -104,11 +109,12 @@ theorem arakelovMulHeight_le_pow_mul_prod_mulHeight₁_pow [Fintype ι] {C : ℝ
         (fun k ↦ (FinitePlace.hasFiniteMulSupport_max_one (x k)).pow (N k)) univ)
       fun v ↦ ciSup_le (hnonarch v)
 
-/-- **The Euclidean height of a tuple of values of integer polynomials.** Let `P : ι → ℤ[x_k]`
-be a nonzero tuple of integer polynomials with `deg_{x_k} P_i ≤ N_k`, and let `x : κ → K` be a
-point of a number field `K`. Then the relative Euclidean height of `(P_i(x))_i` is at most
-`(∑ i, ℓ(P_i)) ^ [K : ℚ] ∏ k, H_K(x_k) ^ N_k`, where `ℓ(P)` is the sum of the absolute values of
-the coefficients of `P` and `H_K` the relative height. -/
+/-- *The Euclidean height of a tuple of values of integer polynomials.* Let
+$`P : \iota \to \mathbb{Z}[x_k]` be a nonzero tuple of integer polynomials with
+$`\deg_{x_k} P_i \le N_k`, and let $`x : \kappa \to K` be a point of a number field {lean}`K`. Then
+the relative Euclidean height of $`(P_i(x))_i` is at most
+$`\Big(\sum_i \ell(P_i)\Big)^{[K : \mathbb{Q}]} \prod_k H_K(x_k)^{N_k}`, where $`\mathcal{l}(P)` is
+the sum of the absolute values of the coefficients of {lean}`P` and $`H_K` the relative height. -/
 theorem arakelovMulHeight_aeval_le [Fintype ι] {P : ι → MvPolynomial κ ℤ} (hP : P ≠ 0)
     {N : κ → ℕ} (hN : ∀ i k, (P i).degreeOf k ≤ N k) (x : κ → K) :
     arakelovMulHeight (fun i ↦ aeval x (P i)) ≤
@@ -134,8 +140,9 @@ theorem arakelovMulHeight_aeval_le [Fintype ι] {P : ι → MvPolynomial κ ℤ}
 
 /-! ### Siegel's lemma -/
 
-/-- The relative Euclidean height of a row `(P_i(β))_i` of Yu's system is at most `X ^ [K : ℚ]`
-when `X ≥ 1` bounds `(∑ i, ℓ(P_i)) ∏ k, H(β_k) ^ N_k` in absolute heights. -/
+/-- The relative Euclidean height of a row $`(P_i(\beta))_i` of Yu's system is at most
+$`X^{[K : \mathbb{Q}]}` when $`X \ge 1` bounds
+$`\Big(\sum_i \ell(P_i)\Big) \prod_k H(\beta_k)^{N_k}` in absolute heights. -/
 private theorem arakelovMulHeight_aeval_le_pow [Fintype ι] {P : ι → MvPolynomial κ ℤ} {N : κ → ℕ}
     (hN : ∀ i k, (P i).degreeOf k ≤ N k) (β : κ → K) {X : ℝ} (hX : 1 ≤ X)
     (hrow : (∑ i, ∑ s ∈ (P i).support, |((P i).coeff s : ℝ)|) *
@@ -154,15 +161,17 @@ private theorem arakelovMulHeight_aeval_le_pow [Fintype ι] {P : ι → MvPolyno
   refine Finset.prod_congr rfl fun k _ ↦ ?_
   rw [← pow_mul, mul_comm, pow_mul, absMulHeight₁_pow_finrank]
 
-/-- **Siegel's lemma for values of integer polynomials** (Yu 1990, Lemma 1.5). Let `K` be a
-number field of degree `D`, `β : κ → K`, and let `P_{ij} ∈ ℤ[x_k : k ∈ κ]` (`i ∈ ι`, `j ∈ α`)
-satisfy `deg_{x_k} P_{ij} ≤ N_{jk}`. Suppose that `X ≥ 1` and that for every `j`
+/-- *Siegel's lemma for values of integer polynomials* (Yu 1990, Lemma 1.5). Let {lean}`K` be a
+number field of degree $`D`, $`\beta : \kappa \to K`, and let
+$`P_{ij} \in \mathbb{Z}[x_k : k \in \kappa]` ($`i \in \iota`, $`j \in \alpha`) satisfy
+$`\deg_{x_k} P_{ij} \le N_{jk}`. Suppose that $`X \ge 1` and that for every $`j`
 
-`(∑ i, ℓ(P_{ij})) ∏ k, H(β_k) ^ N_{jk} ≤ X`,
+$`\Big(\sum_i \ell(P_{ij})\Big) \prod_k H(\beta_k)^{N_{jk}} \le X`,
 
-where `ℓ(P)` is the sum of the absolute values of the coefficients of `P` and `H` the absolute
-multiplicative height. If `D · #α < #ι`, there are rational integers `y_i`, not all zero, with
-`∑ i, P_{ij}(β) y_i = 0` for every `j` and `|y_i| ≤ X ^ (D #α / (#ι - D #α))` for every `i`. -/
+where $`\mathcal{l}(P)` is the sum of the absolute values of the coefficients of {lean}`P` and $`H`
+the absolute multiplicative height. If $`D \cdot \#\alpha < \#\iota`, there are rational integers
+$`y_i`, not all zero, with $`\sum_i P_{ij}(\beta) y_i = 0` for every $`j` and
+$`|y_i| \le X^{D \#\alpha / (\#\iota - D \#\alpha)}` for every $`i`. -/
 theorem exists_ne_zero_int_sum_aeval_mul_eq_zero_abs_le [Fintype ι] [Fintype α]
     (P : ι → α → MvPolynomial κ ℤ) {N : α → κ → ℕ} (hN : ∀ i j k, (P i j).degreeOf k ≤ N j k)
     (β : κ → K) {X : ℝ} (hX : 1 ≤ X)

@@ -13,61 +13,66 @@ public import TauCeti.LinearAlgebra.Projectivization.Plucker
 import Mathlib.NumberTheory.Height.NumberField
 import TauCeti.NumberTheory.Height.Basic
 import TauCeti.NumberTheory.Height.Northcott
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative height of a subspace
 
-Let `K` be a field with admissible absolute values (`Height.AdmissibleAbsValues K`), for
-instance a number field, and let `ι` be a finite linearly ordered type. The relative height of a
-subspace `U` of `K^ι` is the multiplicative height of its Plücker point, that is, the projective
-height `Height.mulHeight` of the Plücker coordinates of any basis of `U`. Its logarithm is the
-relative logarithmic height. Neither needs a number field or characteristic zero.
+Let $`K` be a field with admissible absolute values ({name}`Height.AdmissibleAbsValues` of $`K`),
+for instance a number field, and let $`\iota` be a finite linearly ordered type. The relative height
+of a subspace $`U` of $`K^{\iota}` is the multiplicative height of its Plücker point, that is, the
+projective height {name}`Height.mulHeight` of the Plücker coordinates of any basis of $`U`. Its
+logarithm is the relative logarithmic height. Neither needs a number field or characteristic zero.
 
-The zero subspace and the whole space have height `1`, and a line has the height of any
-vector spanning it. The height of a subspace does not depend on the spanning vectors: over `ℚ`
-the line spanned by `(2, 2)` has height `1`, so no primitive spanning vector is needed.
+The zero subspace and the whole space have height $`1`, and a line has the height of any vector
+spanning it. The height of a subspace does not depend on the spanning vectors: over $`\mathbb{Q}`
+the line spanned by $`(2, 2)` has height $`1`, so no primitive spanning vector is needed.
 
-A subspace and its orthogonal complement for the dot product, `Submodule.euclideanDual`, have the
-same height: up to a common nonzero factor and signs, the Plücker coordinates of the complement
-are the complementary Plücker coordinates of the subspace. Over `ℚ`, the line spanned by `(1, 2)`
-and the line spanned by `(-2, 1)`, its orthogonal complement in `ℚ²`, both have height `2`.
+A subspace and its orthogonal complement for the dot product, {name}`Submodule.euclideanDual`, have
+the same height: up to a common nonzero factor and signs, the Plücker coordinates of the complement
+are the complementary Plücker coordinates of the subspace. Over $`\mathbb{Q}`, the line spanned by
+$`(1, 2)` and the line spanned by $`(-2, 1)`, its orthogonal complement in $`\mathbb{Q}^2`, both
+have height $`2`.
 
 If the field has finitely many elements of bounded height, for instance a number field, then
-`K^ι` has finitely many subspaces of bounded height, of all dimensions together. A subspace is
-determined by its dimension and its Plücker point, and the projective space of each dimension
-has finitely many points of bounded height.
+$`K^{\iota}` has finitely many subspaces of bounded height, of all dimensions together. A subspace
+is determined by its dimension and its Plücker point, and the projective space of each dimension has
+finitely many points of bounded height.
 
 ## Main definitions
 
-* `Submodule.relativeSubspaceHeight U`: the multiplicative height of the Plücker point of `U`.
-* `Submodule.relativeSubspaceLogHeight U`: its logarithm.
+* {forward}`Submodule.relativeSubspaceHeight` of $`U`: the multiplicative height of the Plücker
+  point of $`U`.
+* {forward}`Submodule.relativeSubspaceLogHeight` of $`U`: its logarithm.
 
 ## Main results
 
-* `Submodule.relativeSubspaceHeight_eq_mulHeight_plucker`: the height of `U` is the height of
-  the Plücker coordinates of any basis of `U`.
-* `Submodule.relativeSubspaceHeight_span_range`: the height of the span of a linearly
+* {forward}`Submodule.relativeSubspaceHeight_eq_mulHeight_plucker`: the height of $`U` is the height
+  of the Plücker coordinates of any basis of $`U`.
+* {forward}`Submodule.relativeSubspaceHeight_span_range`: the height of the span of a linearly
   independent family is the height of its Plücker coordinates.
-* `Submodule.relativeSubspaceHeight_bot`, `Submodule.relativeSubspaceHeight_top`: the zero
-  subspace and the whole space have height `1`.
-* `Submodule.relativeSubspaceHeight_span_singleton`: the line spanned by a vector has the
+* {forward}`Submodule.relativeSubspaceHeight_bot`, {forward}`Submodule.relativeSubspaceHeight_top`:
+  the zero subspace and the whole space have height $`1`.
+* {forward}`Submodule.relativeSubspaceHeight_span_singleton`: the line spanned by a vector has the
   height of that vector.
-* `Submodule.relativeSubspaceHeight_euclideanDual`,
-  `Submodule.relativeSubspaceHeight_eq_mulHeight_of_forall_dotProduct_eq_zero`: the orthogonal
-  complement of `U` for the dot product has the height of `U`; in particular, a hyperplane has the
-  height of any nonzero vector orthogonal to it.
-* `Submodule.instNorthcottRelativeSubspaceHeight` and
-  `Submodule.instNorthcottRelativeSubspaceLogHeight`: the Northcott property for the relative
-  height and the relative logarithmic height.
+* {forward}`Submodule.relativeSubspaceHeight_euclideanDual`,
+  {forward}`Submodule.relativeSubspaceHeight_eq_mulHeight_of_forall_dotProduct_eq_zero`: the
+  orthogonal complement of $`U` for the dot product has the height of $`U`; in particular, a
+  hyperplane has the height of any nonzero vector orthogonal to it.
+* {forward}`Submodule.instNorthcottRelativeSubspaceHeight` and
+  {forward}`Submodule.instNorthcottRelativeSubspaceLogHeight`: the Northcott property for the
+  relative height and the relative logarithmic height.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.8.
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1, (6.13).
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of
-  Math. **85** (1967), 430–472.
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of
+  Math. *85* (1967), 430–472.
 -/
 
 public section
@@ -81,14 +86,14 @@ section Finite
 variable {ι K : Type*} [LinearOrder ι] [Finite ι] [Field K] [AdmissibleAbsValues K]
   (U : Submodule K (ι → K))
 
-/-- The relative multiplicative height of a subspace `U` of `ι → K`: the multiplicative height
-`Height.mulHeight` of the Plücker coordinates of any basis of `U`
-(`relativeSubspaceHeight_eq_mulHeight_plucker`). -/
+/-- The relative multiplicative height of a subspace {lean}`U` of $`\iota \to K`: the multiplicative
+height {name}`Height.mulHeight` of the Plücker coordinates of any basis of {lean}`U`
+({forward}`relativeSubspaceHeight_eq_mulHeight_plucker`). -/
 noncomputable def relativeSubspaceHeight : ℝ :=
   (relativePluckerPoint U).mulHeight
 
-/-- The relative logarithmic height of a subspace `U` of `ι → K`: the logarithmic height
-`Height.logHeight` of the Plücker coordinates of any basis of `U`. -/
+/-- The relative logarithmic height of a subspace {lean}`U` of $`\iota \to K`: the logarithmic
+height {name}`Height.logHeight` of the Plücker coordinates of any basis of {lean}`U`. -/
 noncomputable def relativeSubspaceLogHeight : ℝ :=
   (relativePluckerPoint U).logHeight
 
@@ -98,16 +103,16 @@ theorem relativeSubspaceLogHeight_eq_log_relativeSubspaceHeight :
   Projectivization.logHeight_eq_log_mulHeight _
 
 variable {U} in
-/-- The relative height of `U` is the multiplicative height of the Plücker coordinates of any
-basis of `U`. -/
+/-- The relative height of {lean}`U` is the multiplicative height of the Plücker coordinates of any
+basis of {lean}`U`. -/
 theorem relativeSubspaceHeight_eq_mulHeight_plucker {p : ℕ} (b : Basis (Fin p) K U) :
     relativeSubspaceHeight U = mulHeight (plucker fun i ↦ (b i : ι → K)) := by
   obtain rfl : finrank K U = p := (finrank_eq_card_basis b).trans (Fintype.card_fin p)
   rw [relativeSubspaceHeight, relativePluckerPoint_eq_mk b, Projectivization.mulHeight_mk]
 
 variable {U} in
-/-- The relative logarithmic height of `U` is the logarithmic height of the Plücker coordinates of
-any basis of `U`. -/
+/-- The relative logarithmic height of {lean}`U` is the logarithmic height of the Plücker
+coordinates of any basis of {lean}`U`. -/
 theorem relativeSubspaceLogHeight_eq_logHeight_plucker {p : ℕ} (b : Basis (Fin p) K U) :
     relativeSubspaceLogHeight U = logHeight (plucker fun i ↦ (b i : ι → K)) := by
   rw [relativeSubspaceLogHeight_eq_log_relativeSubspaceHeight,
@@ -131,7 +136,7 @@ theorem relativeSubspaceLogHeight_span_range {p : ℕ} {x : Fin p → ι → K}
     relativeSubspaceHeight_span_range hx,
     logHeight_eq_log_mulHeight]
 
-/-- The relative height of a subspace is at least `1`. -/
+/-- The relative height of a subspace is at least $`1`. -/
 theorem one_le_relativeSubspaceHeight : 1 ≤ relativeSubspaceHeight U :=
   Projectivization.one_le_mulHeight _
 
@@ -143,7 +148,7 @@ theorem relativeSubspaceHeight_pos : 0 < relativeSubspaceHeight U :=
 theorem relativeSubspaceLogHeight_nonneg : 0 ≤ relativeSubspaceLogHeight U :=
   Projectivization.logHeight_nonneg _
 
-/-- The zero subspace has relative height `1`. -/
+/-- The zero subspace has relative height $`1`. -/
 @[simp]
 theorem relativeSubspaceHeight_bot : relativeSubspaceHeight (⊥ : Submodule K (ι → K)) = 1 := by
   have h := relativeSubspaceHeight_span_range (linearIndependent_empty_type (ι := Fin 0)
@@ -151,7 +156,7 @@ theorem relativeSubspaceHeight_bot : relativeSubspaceHeight (⊥ : Submodule K (
   rw [range_eq_empty, span_empty] at h
   rw [h, funext (plucker_fin_zero _), ← Pi.one_def, mulHeight_one]
 
-/-- The whole space has relative height `1`. -/
+/-- The whole space has relative height $`1`. -/
 @[simp]
 theorem relativeSubspaceHeight_top : relativeSubspaceHeight (⊤ : Submodule K (ι → K)) = 1 := by
   have := Fintype.ofFinite ι
@@ -164,13 +169,13 @@ theorem relativeSubspaceHeight_top : relativeSubspaceHeight (⊤ : Submodule K (
       (Finset.eq_univ_of_card _ (powersetCard.card_eq t)).symm⟩
   rw [h, mulHeight_eq_one_of_subsingleton]
 
-/-- The zero subspace has relative logarithmic height `0`. -/
+/-- The zero subspace has relative logarithmic height $`0`. -/
 @[simp]
 theorem relativeSubspaceLogHeight_bot :
     relativeSubspaceLogHeight (⊥ : Submodule K (ι → K)) = 0 := by
   simp [relativeSubspaceLogHeight_eq_log_relativeSubspaceHeight]
 
-/-- The whole space has relative logarithmic height `0`. -/
+/-- The whole space has relative logarithmic height $`0`. -/
 @[simp]
 theorem relativeSubspaceLogHeight_top :
     relativeSubspaceLogHeight (⊤ : Submodule K (ι → K)) = 0 := by
@@ -199,9 +204,9 @@ theorem relativeSubspaceLogHeight_span_singleton {x : ι → K} :
     relativeSubspaceHeight_span_singleton,
     logHeight_eq_log_mulHeight]
 
-/-- The relative height of subspaces has the Northcott property whenever the scalar height does,
-for instance over a number field: for every `B` there are finitely many subspaces of `ι → K` of
-relative height at most `B`, of all dimensions together. -/
+/-- The relative height of subspaces has the Northcott property whenever the scalar height does, for
+instance over a number field: for every $`B` there are finitely many subspaces of $`\iota \to K` of
+relative height at most $`B`, of all dimensions together. -/
 instance instNorthcottRelativeSubspaceHeight [Northcott (mulHeight₁ (K := K))] :
     Northcott (relativeSubspaceHeight (ι := ι) (K := K)) where
   finite_le B := by
@@ -234,8 +239,8 @@ section Fintype
 variable {ι K : Type*} [LinearOrder ι] [Fintype ι] [Field K] [AdmissibleAbsValues K]
   (U : Submodule K (ι → K))
 
-/-- **Duality of heights.** The orthogonal complement of a subspace `U` of `ι → K` for the dot
-product has the relative height of `U`. -/
+/-- *Duality of heights.* The orthogonal complement of a subspace {lean}`U` of $`\iota \to K` for
+the dot product has the relative height of {lean}`U`. -/
 @[simp]
 theorem relativeSubspaceHeight_euclideanDual :
     relativeSubspaceHeight U.euclideanDual = relativeSubspaceHeight U := by
@@ -250,16 +255,16 @@ theorem relativeSubspaceHeight_euclideanDual :
   -- The tuple `fun t ↦ c * plucker _ (compl _ t)` is `c • (plucker _ ∘ compl _)` pointwise.
   exact (mulHeight_smul_eq_mulHeight _ hc).trans (mulHeight_comp_equiv _ _)
 
-/-- The orthogonal complement of a subspace `U` of `ι → K` for the dot product has the relative
-logarithmic height of `U`. -/
+/-- The orthogonal complement of a subspace {lean}`U` of $`\iota \to K` for the dot product has the
+relative logarithmic height of {lean}`U`. -/
 @[simp]
 theorem relativeSubspaceLogHeight_euclideanDual :
     relativeSubspaceLogHeight U.euclideanDual = relativeSubspaceLogHeight U := by
   simp [relativeSubspaceLogHeight_eq_log_relativeSubspaceHeight]
 
 variable {U} in
-/-- The relative height of a hyperplane in `ι → K` equals the projective height of any nonzero
-vector orthogonal to it. -/
+/-- The relative height of a hyperplane in $`\iota \to K` equals the projective height of any
+nonzero vector orthogonal to it. -/
 theorem relativeSubspaceHeight_eq_mulHeight_of_forall_dotProduct_eq_zero
     (hU : finrank K U + 1 = Fintype.card ι) {a : ι → K} (ha : a ≠ 0)
     (hUa : ∀ x ∈ U, x ⬝ᵥ a = 0) :
@@ -268,8 +273,8 @@ theorem relativeSubspaceHeight_eq_mulHeight_of_forall_dotProduct_eq_zero
     euclideanDual_eq_span_singleton hU ha hUa, relativeSubspaceHeight_span_singleton]
 
 variable {U} in
-/-- The relative logarithmic height of a hyperplane in `ι → K` equals the logarithmic height of
-any nonzero vector orthogonal to it. -/
+/-- The relative logarithmic height of a hyperplane in $`\iota \to K` equals the logarithmic height
+of any nonzero vector orthogonal to it. -/
 theorem relativeSubspaceLogHeight_eq_logHeight_of_forall_dotProduct_eq_zero
     (hU : finrank K U + 1 = Fintype.card ι) {a : ι → K} (ha : a ≠ 0)
     (hUa : ∀ x ∈ U, x ⬝ᵥ a = 0) :
@@ -281,8 +286,8 @@ end Fintype
 
 end Submodule
 
-/-! The line spanned by `(2, 2)` has height `1`: no primitive spanning vector is needed. The line
-spanned by `(1, 2)` has height `2`. -/
+/-! The line spanned by $`(2, 2)` has height $`1`: no primitive spanning vector is needed. The line
+spanned by $`(1, 2)` has height $`2`. -/
 
 example : (ℚ ∙ ![(2 : ℚ), 2]).relativeSubspaceHeight = 1 := by
   rw [Submodule.relativeSubspaceHeight_span_singleton]
@@ -301,8 +306,8 @@ example : (ℚ ∙ ![(1 : ℚ), 2]).relativeSubspaceHeight = 2 := by
         rw [← Height.mulHeight₁_eq_mulHeight]
         exact_mod_cast Rat.mulHeight₁_natCast 2
 
-/-! In `ℚ²` the orthogonal complement of the line spanned by `(1, 2)` is the line spanned by
-`(-2, 1)`, so the two lines have the same height. -/
+/-! In $`\mathbb{Q}^2` the orthogonal complement of the line spanned by $`(1, 2)` is the line
+spanned by $`(-2, 1)`, so the two lines have the same height. -/
 
 example : (ℚ ∙ ![(-2 : ℚ), 1]).relativeSubspaceHeight =
     (ℚ ∙ ![(1 : ℚ), 2]).relativeSubspaceHeight := by
@@ -316,8 +321,8 @@ example : (ℚ ∙ ![(-2 : ℚ), 1]).relativeSubspaceHeight =
       omega
   rw [h, Submodule.relativeSubspaceHeight_euclideanDual]
 
-/-! Over `ℚ` the Northcott instance applies through Mathlib's number-field instance for the scalar
-height. -/
+/-! Over $`\mathbb{Q}` the Northcott instance applies through Mathlib's number-field instance for
+the scalar height. -/
 
 example (B : ℝ) : {U : Submodule ℚ (Fin 3 → ℚ) | U.relativeSubspaceHeight ≤ B}.Finite :=
   Northcott.finite_le B

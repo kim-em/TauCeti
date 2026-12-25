@@ -10,52 +10,72 @@ public import TauCeti.NumberTheory.Hypergeometric.Parameters
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.List.TakeDrop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zigzag walk of a hypergeometric parameter pair
 
 The weight and the Hodge numbers of a hypergeometric family are read off a closed walk. List the
-`2d` representatives in `(0, 1]` of the classes of `α` and `β`, with multiplicity, in increasing
-order; start at height `0`, step up at each class of `α` and down at each class of `β`. The copies
-of one class of `α` sit side by side in the list, and they are recorded at the heights from which
-their up-steps leave; the Hodge vector counts the records at each height.
+$`2d` representatives in $`(0, 1]` of the classes of $`\alpha` and $`\beta`, with multiplicity, in
+increasing order; start at height $`0`, step up at each class of $`\alpha` and down at each class of
+$`\beta`. The copies of one class of $`\alpha` sit side by side in the list, and they are recorded
+at the heights from which their up-steps leave; the Hodge vector counts the records at each height.
 
 This file sets up the walk and the counting function
-`Z(x) = #{a ∈ α : rep a ≤ x} - #{b ∈ β : rep b ≤ x}` (copies counted with multiplicity), and
-proves that the walk is `Z` read at the ends of its blocks of equal entries:
+$`Z(x) = \#\{a \in \alpha : \operatorname{rep}(a) \le x\} - \#\{b \in \beta : \operatorname{rep}(b) \le x\}`
+(copies counted with multiplicity), and proves that the walk is $`Z` read at the ends of its blocks
+of equal entries:
 
-* the walk starts and ends at `0` and moves by a unit step `2d` times;
-* after the entries at most `x` it is at height `Z(x)`; in particular, after the last entry of a
-  block of equal entries it is at `Z` of that entry;
-* the block form: if a class `a ∈ α` has multiplicity `c`, its block starts at height
-  `Z(rep a) - c`, and its copies are recorded at the `c` consecutive heights
-  `Z(rep a) - c, …, Z(rep a) - 1`, not all at `Z(rep a) - 1`. For `α = (1/2, 1/2)`,
-  `β = (1, 1)` the walk is `0, 1, 2, 1, 0` and the two copies of `1/2` are recorded at `0` and `1`.
+* the walk starts and ends at $`0` and moves by a unit step $`2d` times;
+* after the entries at most $`x` it is at height $`Z(x)`; in particular, after the last entry of a
+  block of equal entries it is at $`Z` of that entry;
+* the block form: if a class $`a \in \alpha` has multiplicity $`c`, its block starts at height
+  $`Z(\operatorname{rep}(a)) - c`, and its copies are recorded at the $`c` consecutive heights
+  $`Z(\operatorname{rep}(a)) - c, \ldots, Z(\operatorname{rep}(a)) - 1`, not all at
+  $`Z(\operatorname{rep}(a)) - 1`. For $`\alpha = (1/2, 1/2)`, $`\beta = (1, 1)` the walk is
+  $`0, 1, 2, 1, 0` and the two copies of $`1/2` are recorded at $`0` and $`1`.
 
-The swap reflects the walk and negates `Z`, and a shift by `μ` translates `Z` at the shifted
-representatives by `-Z(1 - rep μ)`.
+The swap reflects the walk and negates $`Z`, and a shift by $`\mu` translates $`Z` at the shifted
+representatives by $`-Z(1 - \operatorname{rep}(\mu))`.
 
 ## Main declarations
 
-* `TauCeti.Hypergeometric.Parameters.sortedReps`: the increasing list of representatives,
-  characterized by `sortedReps_eq_iff`.
-* `TauCeti.Hypergeometric.Parameters.height`: the height of the walk after `i` steps, with
-  `height_zero`, `height_succ`, `height_two_mul_degree`,
-  `height_succ_eq_add_one_or_sub_one` and the discrete intermediate-value property
-  `exists_height_eq_of_le_of_lt`.
-* `TauCeti.Hypergeometric.Parameters.countingFunction`: the counting function `Z`, with
-  `height_card_filter_rep_le`, `height_succ_eq_countingFunction` and its behaviour
-  `countingFunction_vadd_rep_add` under shifts.
-* `TauCeti.Hypergeometric.Parameters.blockStart`: the position of the block of a class, with
-  `take_count_drop_blockStart`, `height_blockStart`, the block form
-  `height_blockStart_add_of_mem_α`, and `blockStart_le`, `lt_blockStart_add_count` (every entry
-  lies in the block of its class).
+* {forward}`TauCeti.Hypergeometric.Parameters.sortedReps`: the increasing list of representatives,
+  characterized by
+  {forward (full := TauCeti.Hypergeometric.Parameters.sortedReps_eq_iff)}`sortedReps_eq_iff`.
+* {forward}`TauCeti.Hypergeometric.Parameters.height`: the height of the walk after $`i` steps, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_zero)}`height_zero`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_succ)}`height_succ`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_two_mul_degree)}`height_two_mul_degree`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_succ_eq_add_one_or_sub_one)}`height_succ_eq_add_one_or_sub_one`
+  and the discrete intermediate-value property
+  {forward (full := TauCeti.Hypergeometric.Parameters.exists_height_eq_of_le_of_lt)}`exists_height_eq_of_le_of_lt`.
+* {forward}`TauCeti.Hypergeometric.Parameters.countingFunction`: the counting function $`Z`, with
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_card_filter_rep_le)}`height_card_filter_rep_le`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_succ_eq_countingFunction)}`height_succ_eq_countingFunction`
+  and its behaviour
+  {forward (full := TauCeti.Hypergeometric.Parameters.countingFunction_vadd_rep_add)}`countingFunction_vadd_rep_add`
+  under shifts.
+* {forward}`TauCeti.Hypergeometric.Parameters.blockStart`: the position of the block of a class,
+  with
+  {forward (full := TauCeti.Hypergeometric.Parameters.take_count_drop_blockStart)}`take_count_drop_blockStart`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_blockStart)}`height_blockStart`, the
+  block form
+  {forward (full := TauCeti.Hypergeometric.Parameters.height_blockStart_add_of_mem_α)}`height_blockStart_add_of_mem_α`,
+  and {forward (full := TauCeti.Hypergeometric.Parameters.blockStart_le)}`blockStart_le`,
+  {forward (full := TauCeti.Hypergeometric.Parameters.lt_blockStart_add_count)}`lt_blockStart_add_count`
+  (every entry lies in the block of its class).
 
 ## References
 
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc. 69
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc. 69
   (2022) (the zigzag procedure for the Hodge numbers).
-* The LMFDB knowl `hgm.zigzagplot`, which fixes the representatives in `(0, 1]` read by the walk.
+* The LMFDB knowl [hgm.zigzagplot][knowl-zigzagplot], which fixes the representatives in $`(0, 1]`
+  read by the walk.
+
+[knowl-zigzagplot]: https://www.lmfdb.org/knowledge/show/hgm.zigzagplot
 -/
 
 public section
@@ -66,9 +86,9 @@ variable (P : Parameters) {a : AddCircle (1 : ℚ)} {i j : ℕ} {x : ℚ}
 
 /-! ### The sorted list of representatives -/
 
-/-- The representatives in `(0, 1]` of the `2d` classes of `α + β`, with multiplicity, in
-increasing order. An entry belongs to `α` or to `β` according to its class, since no class is in
-both. -/
+/-- The representatives in $`(0, 1]` of the $`2d` classes of $`\alpha + \beta`, with multiplicity,
+in increasing order. An entry belongs to {name}`α` or to {name}`β` according to its class, since no
+class is in both. -/
 noncomputable def sortedReps : List ℚ := ((P.α + P.β).map rep).sort
 
 @[simp]
@@ -79,7 +99,7 @@ theorem sortedLE_sortedReps : P.sortedReps.SortedLE :=
   List.sortedLE_iff_pairwise.2 (Multiset.pairwise_sort _ _)
 
 /-- The sorted list of representatives is the unique weakly increasing list of the
-representatives of `α + β`. -/
+representatives of $`\alpha + \beta`. -/
 theorem sortedReps_eq_iff {l : List ℚ} :
     P.sortedReps = l ↔ l.SortedLE ∧ (l : Multiset ℚ) = (P.α + P.β).map rep := by
   refine ⟨fun h ↦ h ▸ ⟨P.sortedLE_sortedReps, P.coe_sortedReps⟩, fun ⟨hl, hlrep⟩ ↦ ?_⟩
@@ -96,8 +116,8 @@ theorem mem_sortedReps : x ∈ P.sortedReps ↔ ∃ a ∈ P.α + P.β, rep a = x
 
 /-! ### The walk and the counting function -/
 
-/-- The step of the walk at a rational number: `1` if its class is in `α`, and `-1` otherwise,
-so `-1` at every representative of a class of `β`. -/
+/-- The step of the walk at a rational number: $`1` if its class is in {name}`α`, and $`-1`
+otherwise, so $`-1` at every representative of a class of {name}`β`. -/
 noncomputable def step (q : ℚ) : ℤ := if (q : AddCircle (1 : ℚ)) ∈ P.α then 1 else -1
 
 theorem step_of_mem {q : ℚ} (hq : (q : AddCircle (1 : ℚ)) ∈ P.α) : P.step q = 1 :=
@@ -116,15 +136,16 @@ theorem step_rep_of_mem_α (ha : a ∈ P.α) : P.step (rep a) = 1 :=
 theorem step_rep_of_mem_β (ha : a ∈ P.β) : P.step (rep a) = -1 :=
   P.step_of_notMem (by rw [coe_rep]; exact Multiset.disjoint_right.1 P.disjoint ha)
 
-/-- The height of the zigzag walk after its first `i` steps: the walk starts at `0` and steps
-up at each entry of `sortedReps` from `α` and down at each entry from `β`. It is `0` from step
-`2d` on (`height_of_two_mul_degree_le`). -/
+/-- The height of the zigzag walk after its first {lean}`i` steps: the walk starts at $`0` and steps
+up at each entry of {name}`sortedReps` from {name}`α` and down at each entry from {name}`β`. It is
+$`0` from step $`2d` on ({forward}`height_of_two_mul_degree_le`). -/
 noncomputable def height (i : ℕ) : ℤ := ((P.sortedReps.take i).map P.step).sum
 
 theorem height_def (i : ℕ) : P.height i = ((P.sortedReps.take i).map P.step).sum := (rfl)
 
-/-- The counting function `Z(x) = #{a ∈ α : rep a ≤ x} - #{b ∈ β : rep b ≤ x}`, copies counted
-with multiplicity. -/
+/-- The counting function
+$`Z(x) = \#\{a \in \alpha : \operatorname{rep}(a) \le x\} - \#\{b \in \beta : \operatorname{rep}(b) \le x\}`,
+copies counted with multiplicity. -/
 noncomputable def countingFunction (x : ℚ) : ℤ :=
   (P.α.filter fun a ↦ rep a ≤ x).card - (P.β.filter fun b ↦ rep b ≤ x).card
 
@@ -140,14 +161,14 @@ theorem height_succ (hi : i < P.sortedReps.length) :
     P.height (i + 1) = P.height i + P.step P.sortedReps[i] := by
   simp [height, List.sum_take_succ _ _ (by simpa using hi : i < (P.sortedReps.map P.step).length)]
 
-/-- The walk moves by a unit step at each of its `2d` steps. -/
+/-- The walk moves by a unit step at each of its $`2d` steps. -/
 theorem height_succ_eq_add_one_or_sub_one (hi : i < 2 * P.degree) :
     P.height (i + 1) = P.height i + 1 ∨ P.height (i + 1) = P.height i - 1 := by
   rw [P.height_succ (by simpa using hi), sub_eq_add_neg]
   exact (P.step_eq_one_or_eq_neg_one _).imp (congrArg _) (congrArg _)
 
-/-- A discrete intermediate-value property: a walk with unit steps that passes from at most `h`
-to above `h` takes an up-step from height `h` in between. -/
+/-- A discrete intermediate-value property: a walk with unit steps that passes from at most
+{lean}`h` to above {lean}`h` takes an up-step from height {lean}`h` in between. -/
 theorem exists_height_eq_of_le_of_lt {h : ℤ} {b c : ℕ} (hbc : b ≤ c) (hc : c ≤ 2 * P.degree)
     (hb : P.height b ≤ h) (hc' : h < P.height c) :
     ∃ k, b ≤ k ∧ k < c ∧ P.height k = h ∧ P.height (k + 1) = h + 1 := by
@@ -183,8 +204,8 @@ private theorem card_filter_eq_countP (p : ℚ → Prop) [DecidablePred p] :
     ((P.α + P.β).filter fun a ↦ p (rep a)).card = P.sortedReps.countP (p ·) := by
   simp [← Multiset.coe_countP, Multiset.countP_eq_card_filter, Multiset.filter_map]
 
-/-- Summing the steps over the classes of `α + β` satisfying `q` gives the number of those in
-`α` minus the number of those in `β`. -/
+/-- Summing the steps over the classes of $`\alpha + \beta` satisfying {lean}`q` gives the number of
+those in {name}`α` minus the number of those in {name}`β`. -/
 private theorem sum_map_step_rep_filter (q : AddCircle (1 : ℚ) → Prop) [DecidablePred q] :
     (((P.α + P.β).filter q).map fun a ↦ P.step (rep a)).sum =
       (P.α.filter q).card - (P.β.filter q).card := by
@@ -193,8 +214,9 @@ private theorem sum_map_step_rep_filter (q : AddCircle (1 : ℚ) → Prop) [Deci
     Multiset.map_congr rfl fun b hb ↦ P.step_rep_of_mem_β (Multiset.mem_filter.1 hb).1]
   simp [sub_eq_add_neg]
 
-/-- For a predicate `p` closed downwards, the walk after the entries satisfying `p` is at the
-number of classes of `α` whose representatives satisfy `p` minus the number of those of `β`. -/
+/-- For a predicate {lean}`p` closed downwards, the walk after the entries satisfying {lean}`p` is
+at the number of classes of {name}`α` whose representatives satisfy {lean}`p` minus the number of
+those of {name}`β`. -/
 private theorem height_card_filter (p : ℚ → Prop) [DecidablePred p]
     (hp : ∀ x y, x ≤ y → p y → p x) :
     P.height ((P.α + P.β).filter fun a ↦ p (rep a)).card =
@@ -206,12 +228,12 @@ private theorem height_card_filter (p : ℚ → Prop) [DecidablePred p]
     Multiset.map_map, Function.comp_def] using
     congrArg (fun s : Multiset ℚ ↦ ((s.filter (p ·)).map P.step).sum) P.coe_sortedReps
 
-/-- After the entries at most `x`, the walk is at height `Z(x)`. -/
+/-- After the entries at most {lean}`x`, the walk is at height $`Z(x)`. -/
 theorem height_card_filter_rep_le (x : ℚ) :
     P.height ((P.α + P.β).filter fun a ↦ rep a ≤ x).card = P.countingFunction x :=
   P.height_card_filter (· ≤ x) fun _ _ hxy hy ↦ hxy.trans hy
 
-/-- The walk returns to `0` after its `2d` steps, and stays there. -/
+/-- The walk returns to $`0` after its $`2d` steps, and stays there. -/
 theorem height_of_two_mul_degree_le (hi : 2 * P.degree ≤ i) : P.height i = 0 := by
   have h : ((P.α + P.β).filter fun a ↦ rep a ≤ 1) = P.α + P.β :=
     Multiset.filter_eq_self.2 fun a _ ↦ rep_le_one a
@@ -225,7 +247,7 @@ theorem height_two_mul_degree : P.height (2 * P.degree) = 0 :=
   P.height_of_two_mul_degree_le le_rfl
 
 /-- At the last entry of a block of equal entries the walk is at the counting function: if the
-`i`-th entry is followed by no entry or by a larger one, the height after it is `Z` of it. -/
+{lean}`i`-th entry is followed by no entry or by a larger one, the height after it is $`Z` of it. -/
 theorem height_succ_eq_countingFunction (hi : i < P.sortedReps.length)
     (hlast : ∀ h : i + 1 < P.sortedReps.length, P.sortedReps[i] < P.sortedReps[i + 1]) :
     P.height (i + 1) = P.countingFunction P.sortedReps[i] := by
@@ -247,24 +269,25 @@ theorem height_succ_eq_countingFunction (hi : i < P.sortedReps.length)
 
 /-! ### Blocks of equal entries -/
 
-/-- The position in `sortedReps` at which the block of copies of the representative of `a`
-starts: the number of classes of `α + β` with smaller representative. -/
+/-- The position in {name}`sortedReps` at which the block of copies of the representative of
+{lean}`a` starts: the number of classes of $`\alpha + \beta` with smaller representative. -/
 noncomputable def blockStart (a : AddCircle (1 : ℚ)) : ℕ :=
   ((P.α + P.β).filter fun c ↦ rep c < rep a).card
 
 theorem blockStart_def (a : AddCircle (1 : ℚ)) :
     P.blockStart a = ((P.α + P.β).filter fun c ↦ rep c < rep a).card := (rfl)
 
-/-- The number of classes with representative at most that of `a` is the number with smaller
-representative plus the multiplicity of `a`. -/
+/-- The number of classes with representative at most that of {lean}`a` is the number with smaller
+representative plus the multiplicity of {lean}`a`. -/
 private theorem card_filter_rep_le (s : Multiset (AddCircle (1 : ℚ))) (a : AddCircle (1 : ℚ)) :
     (s.filter fun c ↦ rep c ≤ rep a).card = (s.filter fun c ↦ rep c < rep a).card + s.count a := by
   have h (c : AddCircle (1 : ℚ)) : ¬(rep c < rep a ∧ a = c) := fun ⟨h, hc⟩ ↦ (hc ▸ h).false
   rw [Multiset.count_eq_card_filter_eq, ← Multiset.card_add, Multiset.filter_add_filter]
   simp [le_iff_lt_or_eq, rep_inj, eq_comm, h]
 
-/-- The block of a class `a`: the `c` entries of `sortedReps` from position `blockStart a` on,
-with `c` the multiplicity of `a` in `α + β`, all equal `rep a`. -/
+/-- The block of a class {lean}`a`: the $`c` entries of {name}`sortedReps` from position
+{forward_lean}`blockStart a` on, with $`c` the multiplicity of {lean}`a` in $`\alpha + \beta`, all
+equal {lean}`rep a`. -/
 theorem take_count_drop_blockStart (a : AddCircle (1 : ℚ)) :
     (P.sortedReps.drop (P.blockStart a)).take ((P.α + P.β).count a) =
       List.replicate ((P.α + P.β).count a) (rep a) := by
@@ -289,7 +312,7 @@ theorem take_count_drop_blockStart (a : AddCircle (1 : ℚ)) :
     rw [hlt] at hq'
     exact of_decide_eq_true (List.mem_filter.1 hq').2
 
-/-- Inside the block of a class `a`, the walk takes steps of the colour of `a`. -/
+/-- Inside the block of a class {lean}`a`, the walk takes steps of the colour of {lean}`a`. -/
 theorem height_blockStart_add (a : AddCircle (1 : ℚ)) (hj : j ≤ (P.α + P.β).count a) :
     P.height (P.blockStart a + j) = P.height (P.blockStart a) + j * P.step (rep a) := by
   have hblock : (P.sortedReps.drop (P.blockStart a)).take j = List.replicate j (rep a) := by
@@ -297,7 +320,8 @@ theorem height_blockStart_add (a : AddCircle (1 : ℚ)) (hj : j ≤ (P.α + P.β
   rw [height, height, List.take_add, hblock]
   simp
 
-/-- The block of a class `a` starts at height `Z(rep a) - α.count a + β.count a`. -/
+/-- The block of a class {lean}`a` starts at height
+$`Z(\operatorname{rep}(a)) - \operatorname{count}_{\alpha}(a) + \operatorname{count}_{\beta}(a)`. -/
 theorem height_blockStart (a : AddCircle (1 : ℚ)) :
     P.height (P.blockStart a) = P.countingFunction (rep a) - P.α.count a + P.β.count a := by
   rw [blockStart, P.height_card_filter (· < rep a) fun _ _ hxy hy ↦ hxy.trans_lt hy,
@@ -305,26 +329,29 @@ theorem height_blockStart (a : AddCircle (1 : ℚ)) :
   push_cast
   ring
 
-/-- The block of a class `a ∈ α` of multiplicity `c` starts at height `Z(rep a) - c`. -/
+/-- The block of a class $`a \in \alpha` of multiplicity $`c` starts at height
+$`Z(\operatorname{rep}(a)) - c`. -/
 theorem height_blockStart_of_mem_α (ha : a ∈ P.α) :
     P.height (P.blockStart a) = P.countingFunction (rep a) - P.α.count a := by
   simp [P.height_blockStart, Multiset.count_eq_zero.2 (Multiset.disjoint_left.1 P.disjoint ha)]
 
-/-- The block of a class `a ∈ β` of multiplicity `c` starts at height `Z(rep a) + c`. -/
+/-- The block of a class $`a \in \beta` of multiplicity $`c` starts at height
+$`Z(\operatorname{rep}(a)) + c`. -/
 theorem height_blockStart_of_mem_β (ha : a ∈ P.β) :
     P.height (P.blockStart a) = P.countingFunction (rep a) + P.β.count a := by
   simp [P.height_blockStart, Multiset.count_eq_zero.2 (Multiset.disjoint_right.1 P.disjoint ha)]
 
-/-- The block form of the walk at a class `a ∈ α` of multiplicity `c`: after `j ≤ c` steps into
-its block the walk is at `Z(rep a) - c + j`. So the `c` copies of `a` are recorded at the
-consecutive heights `Z(rep a) - c, …, Z(rep a) - 1`. -/
+/-- The block form of the walk at a class $`a \in \alpha` of multiplicity $`c`: after $`j \le c`
+steps into its block the walk is at $`Z(\operatorname{rep}(a)) - c + j`. So the $`c` copies of
+{lean}`a` are recorded at the consecutive heights
+$`Z(\operatorname{rep}(a)) - c, \ldots, Z(\operatorname{rep}(a)) - 1`. -/
 theorem height_blockStart_add_of_mem_α (ha : a ∈ P.α) (hj : j ≤ P.α.count a) :
     P.height (P.blockStart a + j) = P.countingFunction (rep a) - P.α.count a + j := by
   rw [P.height_blockStart_add a (by rwa [P.count_add_of_mem_α ha]), P.height_blockStart_of_mem_α ha,
     P.step_rep_of_mem_α ha, mul_one]
 
-/-- The block form of the walk at a class `a ∈ β` of multiplicity `c`: after `j ≤ c` steps into
-its block the walk is at `Z(rep a) + c - j`. -/
+/-- The block form of the walk at a class $`a \in \beta` of multiplicity $`c`: after $`j \le c`
+steps into its block the walk is at $`Z(\operatorname{rep}(a)) + c - j`. -/
 theorem height_blockStart_add_of_mem_β (ha : a ∈ P.β) (hj : j ≤ P.β.count a) :
     P.height (P.blockStart a + j) = P.countingFunction (rep a) + P.β.count a - j := by
   rw [P.height_blockStart_add a (by rwa [P.count_add_of_mem_β ha]), P.height_blockStart_of_mem_β ha,
@@ -336,8 +363,8 @@ theorem rep_coe_of_mem_sortedReps (hx : x ∈ P.sortedReps) : rep (x : AddCircle
   obtain ⟨a, -, rfl⟩ := P.mem_sortedReps.1 hx
   rw [coe_rep]
 
-/-- The `i`-th entry of the sorted list lies in the block of its class: that block starts at or
-before position `i`. -/
+/-- The {lean}`i`-th entry of the sorted list lies in the block of its class: that block starts at
+or before position {lean}`i`. -/
 theorem blockStart_le (hi : i < P.sortedReps.length) :
     P.blockStart (P.sortedReps[i] : AddCircle (1 : ℚ)) ≤ i := by
   -- No entry from position `i` on is below the `i`-th one.
@@ -351,8 +378,8 @@ theorem blockStart_le (hi : i < P.sortedReps.length) :
     simpa [← hx] using P.sortedLE_sortedReps.getElem_le_getElem_of_le (Nat.le_add_right i m)
       (hi := hi) (hj := by omega)
 
-/-- The `i`-th entry of the sorted list lies in the block of its class: that block ends after
-position `i`. -/
+/-- The {lean}`i`-th entry of the sorted list lies in the block of its class: that block ends after
+position {lean}`i`. -/
 theorem lt_blockStart_add_count (hi : i < P.sortedReps.length) :
     i < P.blockStart (P.sortedReps[i] : AddCircle (1 : ℚ)) +
       (P.α + P.β).count (P.sortedReps[i] : AddCircle (1 : ℚ)) := by
@@ -396,9 +423,9 @@ theorem countingFunction_swap (x : ℚ) : P.swap.countingFunction x = -P.countin
 
 /-! ### Shifts -/
 
-/-- How the representatives order after a shift by `μ`: the classes with representative
-above `1 - rep μ` come first, in their old order, followed by the others. Counted over a
-multiset, this is the counting identity behind `countingFunction_vadd_rep_add`. -/
+/-- How the representatives order after a shift by {lean}`μ`: the classes with representative
+above {lean}`1 - rep μ` come first, in their old order, followed by the others. Counted over a
+multiset, this is the counting identity behind {forward}`countingFunction_vadd_rep_add`. -/
 private theorem card_filter_rep_add_le (s : Multiset (AddCircle (1 : ℚ)))
     (μ a : AddCircle (1 : ℚ)) :
     ((s.filter fun c ↦ rep (μ + c) ≤ rep (μ + a)).card : ℤ) +
@@ -415,8 +442,8 @@ private theorem card_filter_rep_add_le (s : Multiset (AddCircle (1 : ℚ)))
     split_ifs at ih ⊢ <;> simp only [Multiset.card_singleton, Multiset.card_zero] <;> push_cast <;>
       first | omega | (exfalso; linarith [hx.1, hx.2, ha.1, ha.2, hμ.1, hμ.2])
 
-/-- After a shift by `μ`, the counting function at the shifted representatives is the old one
-minus its value at `1 - rep μ`. -/
+/-- After a shift by {lean}`μ`, the counting function at the shifted representatives is the old one
+minus its value at {lean}`1 - rep μ`. -/
 theorem countingFunction_vadd_rep_add (μ a : AddCircle (1 : ℚ)) :
     (μ +ᵥ P).countingFunction (rep (μ + a)) =
       P.countingFunction (rep a) - P.countingFunction (1 - rep μ) := by

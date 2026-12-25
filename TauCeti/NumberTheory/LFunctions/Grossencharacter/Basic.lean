@@ -12,69 +12,88 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Shift
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.LocalField.Uniformizer
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations of algebraic Hecke characters
 
-An algebraic Hecke character of a number field `K` (Weil's type `A₀`) is an idele class character
-`χ` whose archimedean restriction agrees on the identity component with the character
-`x ↦ ∏_τ τ(x) ^ n_τ` of integer exponents `n_τ`, one for each embedding `τ : K →+* ℂ`. Its
-L-function is a Dirichlet series over the ideals, and Hecke's theta-series proof of its
-functional equation works with the ideal-theoretic shadow of `χ`: the values of its unitary
-part at the prime ideals, the exponents `n_τ`, and a modulus outside of which `χ` is unramified.
+An algebraic Hecke character of a number field $`K` (Weil's type $`A_0`) is an idele class character
+$`\chi` whose archimedean restriction agrees on the identity component with the character
+$`x \mapsto \prod_{\tau} \tau(x)^n_{\tau}` of integer exponents $`n_{\tau}`, one for each embedding
+$`\tau`, a ring homomorphism from $`K` to $`\mathbb{C}`. Its L-function is a Dirichlet series over
+the ideals, and Hecke's theta-series proof of its functional equation works with the ideal-theoretic
+shadow of $`\chi`: the values of its unitary part at the prime ideals, the exponents $`n_{\tau}`,
+and a modulus outside of which $`\chi` is unramified.
 
-A `TauCeti.LFunctions.Grossencharacter K 𝔪` records all of these at a modulus `𝔪`, with the idele
-class character as the primary object and every other field pinned to it:
+A {forward (full := TauCeti.LFunctions.Grossencharacter)}`Grossencharacter` over $`K` records all
+of these at a modulus $`\mathfrak{m}`, with the idele class character
+as the primary object and every other field pinned to it:
 
-* `unitaryWeight` is the completely multiplicative ideal weight of the unitary part `χ_u`: at a
-  prime `𝔭 ∤ 𝔪` it is the local component of `χ_u` at any uniformizer of `K_𝔭`, and it vanishes
-  at the ideals not prime to `𝔪`;
-* `infinityType` is the algebraic infinity type `n`, agreeing with the archimedean restriction of
-  `χ` on the identity component, and on the nose at the real places outside `𝔪`;
-* `χ` is trivial on the ideles of `ideleCongruenceSubgroup 𝔪` with all archimedean coordinates
-  `1`. Triviality on the whole congruence subgroup, which contains the archimedean identity
-  components, would force finite order.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.unitaryWeight)}`unitaryWeight` is the
+  completely multiplicative ideal weight of the unitary part $`\chi_u`: at a prime
+  $`\mathfrak{p} \nmid \mathfrak{m}` it is the local component of $`\chi_u` at any uniformizer of
+  $`K_{\mathfrak{p}}`, and it vanishes at the ideals not prime to $`\mathfrak{m}`;
+* {forward (full := TauCeti.LFunctions.Grossencharacter.infinityType)}`infinityType` is the
+  algebraic infinity type $`n`, agreeing with the archimedean restriction of $`\chi` on the identity
+  component, and on the nose at the real places outside $`\mathfrak{m}`;
+* $`\chi` is trivial on the ideles of $`\operatorname{ideleCongruenceSubgroup}(\mathfrak{m})` with
+  all archimedean coordinates $`1`. Triviality on the whole congruence subgroup, which contains the
+  archimedean identity components, would force finite order.
 
-A presentation is therefore determined by its Hecke character (`Grossencharacter.ext`). Every
-finite-order character of a ray class group is presented (`Grossencharacter.ofRayClassCharacter`),
+A presentation is therefore determined by its Hecke character
+({forward (full := TauCeti.LFunctions.Grossencharacter.ext)}`Grossencharacter.ext`). Every
+finite-order character of a ray class group is presented
+({forward (full := TauCeti.LFunctions.Grossencharacter.ofRayClassCharacter)}`Grossencharacter.ofRayClassCharacter`),
 with the ray-class weight, the zero infinity type, and the presented L-function of the ray class
-character (`Grossencharacter.lFunctionC_ofRayClassCharacter`).
+character
+({forward (full := TauCeti.LFunctions.Grossencharacter.lFunctionC_ofRayClassCharacter)}`Grossencharacter.lFunctionC_ofRayClassCharacter`).
 
-The real shift is not a field. On ideals the convention is `χ = χ_u N^σ`: at a uniformizer `π_𝔭`
-of a prime `𝔭 ∤ 𝔪`, `χ(π_𝔭) = χ_u(𝔭) N𝔭 ^ σ` (`Grossencharacter.toHeckeCharacter_primeIdele`).
-Since `‖π_𝔭‖ = N𝔭⁻¹`, this ideal-side shift `σ = Grossencharacter.idealShift` is the negative of
-the idelic shift `HeckeCharacter.shift`, which is defined by `|χ| = ‖·‖ ^ shift`. The presented
-L-function `Grossencharacter.lFunctionC` is the canonical meromorphic continuation of
-`∑_𝔞 χ_u(𝔞) N𝔞 ^ (σ - s)` from its half-plane of absolute convergence `Re s > 1 + σ`.
+The real shift is not a field. On ideals the convention is $`\chi = \chi_u N^{\sigma}`: at a
+uniformizer $`\pi_{\mathfrak{p}}` of a prime $`\mathfrak{p} \nmid \mathfrak{m}`,
+$`\chi(\pi_{\mathfrak{p}}) = \chi_u(\mathfrak{p}) N\mathfrak{p}^{\sigma}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.toHeckeCharacter_primeIdele)}`Grossencharacter.toHeckeCharacter_primeIdele`).
+Since $`\|\pi_{\mathfrak{p}}\| = N\mathfrak{p}^{-1}`, this ideal-side shift $`\sigma` =
+{forward}`TauCeti.LFunctions.Grossencharacter.idealShift` is the negative of the idelic shift
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.shift)}`HeckeCharacter.shift`, which is
+defined by $`|\chi| = \|\cdot\|^{\operatorname{shift}}`. The presented L-function
+{forward (full := TauCeti.LFunctions.Grossencharacter.lFunctionC)}`Grossencharacter.lFunctionC` is
+the canonical meromorphic continuation of
+$`\sum_{\mathfrak{a}} \chi_u(\mathfrak{a}) N\mathfrak{a}^{\sigma - s}` from its half-plane of
+absolute convergence $`\operatorname{Re} s > 1 + \sigma`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.Grossencharacter`: a presentation of an algebraic Hecke character at a
-  modulus.
-* `TauCeti.LFunctions.Grossencharacter.idealShift`: the ideal-side shift.
-* `TauCeti.LFunctions.Grossencharacter.ofRayClassCharacter`: the presentation of a ray class
-  character.
-* `TauCeti.LFunctions.Grossencharacter.lFunctionC`: the presented L-function.
+* {forward}`TauCeti.LFunctions.Grossencharacter`: a presentation of an algebraic Hecke character at
+  a modulus.
+* {forward}`TauCeti.LFunctions.Grossencharacter.idealShift`: the ideal-side shift.
+* {forward}`TauCeti.LFunctions.Grossencharacter.ofRayClassCharacter`: the presentation of a ray
+  class character.
+* {forward}`TauCeti.LFunctions.Grossencharacter.lFunctionC`: the presented L-function.
 
 ## Main results
 
-* `TauCeti.LFunctions.Grossencharacter.ext`: a presentation is determined by its Hecke character.
-* `TauCeti.LFunctions.Grossencharacter.isAlgebraic`: the presented Hecke character is algebraic.
-* `TauCeti.LFunctions.Grossencharacter.conductorExponent_le_exponent`,
-  `TauCeti.LFunctions.Grossencharacter.finiteConductor_dvd_finitePart`,
-  `TauCeti.LFunctions.Grossencharacter.mk_finiteConductor_dvd_mk_finitePart` and
-  `TauCeti.LFunctions.Grossencharacter.mk_finiteConductor_dvd`: the finite conductor of the
+* {forward}`TauCeti.LFunctions.Grossencharacter.ext`: a presentation is determined by its Hecke
+  character.
+* {forward}`TauCeti.LFunctions.Grossencharacter.isAlgebraic`: the presented Hecke character is
+  algebraic.
+* {forward}`TauCeti.LFunctions.Grossencharacter.conductorExponent_le_exponent`,
+  {forward}`TauCeti.LFunctions.Grossencharacter.finiteConductor_dvd_finitePart`,
+  {forward}`TauCeti.LFunctions.Grossencharacter.mk_finiteConductor_dvd_mk_finitePart` and
+  {forward}`TauCeti.LFunctions.Grossencharacter.mk_finiteConductor_dvd`: the finite conductor of the
   presented character divides the finite part of the modulus.
-* `TauCeti.LFunctions.Grossencharacter.toHeckeCharacter_primeIdele`: the value at a prime idele.
-* `TauCeti.LFunctions.Grossencharacter.infinityType_unitaryPart`: the infinity type of the unitary
-  part has vanishing real and complex modulus exponents.
-* `TauCeti.LFunctions.Grossencharacter.lFunctionC_ofRayClassCharacter`: the presented L-function
-  of a ray class character is its Hecke L-function.
+* {forward}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter_primeIdele`: the value at a prime
+  idele.
+* {forward}`TauCeti.LFunctions.Grossencharacter.infinityType_unitaryPart`: the infinity type of the
+  unitary part has vanishing real and complex modulus exponents.
+* {forward}`TauCeti.LFunctions.Grossencharacter.lFunctionC_ofRayClassCharacter`: the presented
+  L-function of a ray class character is its Hecke L-function.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6 and §8.
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6 and §8.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -89,39 +108,50 @@ open GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **A presentation of an algebraic Hecke character at a modulus `𝔪`.** The idele class character
-`toHeckeCharacter` is the primary object, and every other field is pinned to it, so that a
-presentation is determined by its Hecke character (`Grossencharacter.ext`).
+/-- *A presentation of an algebraic Hecke character at a modulus {lean}`𝔪`.* The idele class
+character {forward (full := TauCeti.LFunctions.Grossencharacter.toHeckeCharacter)}`toHeckeCharacter`
+is the primary object, and every other field is pinned to it, so that a presentation is determined
+by its Hecke character ({forward}`Grossencharacter.ext`).
 
-* `unitaryWeight` is the ideal weight of the unitary part: at a prime `v ∤ 𝔪` it is the local
-  component of `toHeckeCharacter.unitaryPart` at any uniformizer of `K_v`, and it vanishes at the
-  ideals not prime to `𝔪`.
-* `infinityType` is the algebraic infinity type of the archimedean restriction: they agree on the
-  identity component, which witnesses that `toHeckeCharacter` is algebraic, and their parities
-  agree at the real places outside `𝔪`.
-* `𝔪` is a modulus of definition: `toHeckeCharacter` is trivial on the ideles of
-  `ideleCongruenceSubgroup 𝔪` whose archimedean coordinates are all `1`. -/
+* {forward (full := TauCeti.LFunctions.Grossencharacter.unitaryWeight)}`unitaryWeight` is the ideal
+  weight of the unitary part: at a prime $`v \nmid \mathfrak{m}` it is the local component of the
+  unitary part
+  ({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart)}`HeckeCharacter.unitaryPart`)
+  of {forward (full := TauCeti.LFunctions.Grossencharacter.toHeckeCharacter)}`toHeckeCharacter` at
+  any uniformizer of $`K_v`, and it vanishes at the ideals not prime to {lean}`𝔪`.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.infinityType)}`infinityType` is the
+  algebraic infinity type of the archimedean restriction: they agree on the identity component,
+  which witnesses that
+  {forward (full := TauCeti.LFunctions.Grossencharacter.toHeckeCharacter)}`toHeckeCharacter` is
+  algebraic, and their parities agree at the real places outside {lean}`𝔪`.
+* {lean}`𝔪` is a modulus of definition:
+  {forward (full := TauCeti.LFunctions.Grossencharacter.toHeckeCharacter)}`toHeckeCharacter` is
+  trivial on the ideles of {lean}`ideleCongruenceSubgroup 𝔪` whose archimedean coordinates are all
+  $`1`. -/
 structure Grossencharacter (K : Type*) [Field K] [NumberField K] (𝔪 : Modulus K) where
   /-- The presented idele class character. -/
   toHeckeCharacter : HeckeCharacter K
-  /-- The ideal weight of the unitary part, extended by zero at the ideals not prime to `𝔪`. -/
+  /-- The ideal weight of the unitary part, extended by zero at the ideals not prime to {lean}`𝔪`.
+-/
   unitaryWeight : UnitaryIdealWeight K
   /-- The integer exponents of the archimedean restriction, one at each complex embedding. -/
   infinityType : AlgebraicInfinityType K
-  /-- The character is trivial on the finite part of the congruence subgroup of `𝔪`. -/
+  /-- The character is trivial on the finite part of the congruence subgroup of {lean}`𝔪`. -/
   eq_one_of_mem : ∀ y ∈ ideleCongruenceSubgroup 𝔪,
     (∀ w : InfinitePlace K, w.ideleInfiniteCoord y = 1) →
       toHeckeCharacter (y : IdeleClassGroup (𝓞 K) K) = 1
-  /-- The archimedean restriction agrees with `infinityType` on the identity component. -/
+  /-- The archimedean restriction agrees with
+  {name (full := TauCeti.LFunctions.Grossencharacter.infinityType)}`infinityType` on the identity
+  component. -/
   agreesOnIdentityComponent : toHeckeCharacter.infinityType.AgreesOnIdentityComponent
     (AlgebraicInfinityType.toContinuous infinityType)
-  /-- At the real places outside `𝔪`, no sign twist is presented. -/
+  /-- At the real places outside {lean}`𝔪`, no sign twist is presented. -/
   realParity_eq : ∀ w, w ∉ 𝔪.infinitePart →
     toHeckeCharacter.infinityType.realParity w =
       (AlgebraicInfinityType.toContinuous infinityType).realParity w
-  /-- The weight vanishes at the ideals not prime to `𝔪`. -/
+  /-- The weight vanishes at the ideals not prime to {lean}`𝔪`. -/
   unitaryWeight_eq_zero : ∀ I : Ideal (𝓞 K), ¬ 𝔪.IsCoprimeTo I → unitaryWeight.val I = 0
-  /-- At a prime `v ∤ 𝔪`, the weight is the local component of the unitary part at a
+  /-- At a prime $`v \nmid \mathfrak{m}`, the weight is the local component of the unitary part at a
   uniformizer. -/
   unitaryWeight_apply : ∀ v : HeightOneSpectrum (𝓞 K), ¬ v.asIdeal ∣ 𝔪.finitePart →
     ∀ u : (v.adicCompletion K)ˣ, Valued.v (u : v.adicCompletion K) = WithZero.exp (-1) →
@@ -131,15 +161,15 @@ namespace Grossencharacter
 
 variable {𝔪 : Modulus K}
 
-/-- **The presented Hecke character is algebraic**, of Weil's type `A₀`, with algebraic infinity
-type `infinityType`. -/
+/-- *The presented Hecke character is algebraic*, of Weil's type $`A_0`, with algebraic infinity
+type {name}`infinityType`. -/
 theorem isAlgebraic (χ : Grossencharacter K 𝔪) : χ.toHeckeCharacter.IsAlgebraic :=
   HeckeCharacter.isAlgebraic_iff_exists_agreesOnIdentityComponent.mpr
     ⟨χ.infinityType, χ.agreesOnIdentityComponent⟩
 
-/-- Because `χ` is algebraic, the infinity type of `χ.toHeckeCharacter.unitaryPart` has vanishing
-real and complex modulus exponents at every archimedean place, retaining only the real parities and
-complex angular frequencies of `χ`. -/
+/-- Because {lean}`χ` is algebraic, the infinity type of {lean}`χ.toHeckeCharacter.unitaryPart` has
+vanishing real and complex modulus exponents at every archimedean place, retaining only the real
+parities and complex angular frequencies of {lean}`χ`. -/
 theorem infinityType_unitaryPart (χ : Grossencharacter K 𝔪) :
     χ.toHeckeCharacter.unitaryPart.infinityType =
       { realExponent := 0
@@ -183,10 +213,10 @@ theorem infinityType_eq_zero_of_isFiniteOrder (χ : Grossencharacter K 𝔪)
   exact AlgebraicInfinityType.agreesOnIdentityComponent_toContinuous_iff.mp
     (χ.agreesOnIdentityComponent.symm.trans hagrees)
 
-/-- **A presentation is determined by its Hecke character.** The infinity type is determined on
-the identity component (`AlgebraicInfinityType.agreesOnIdentityComponent_toContinuous_iff`), and
-the weight is determined at every prime: at the primes of `𝔪` it vanishes, and at the others it is
-a local component of the unitary part. -/
+/-- *A presentation is determined by its Hecke character.* The infinity type is determined on the
+identity component ({name}`AlgebraicInfinityType.agreesOnIdentityComponent_toContinuous_iff`), and
+the weight is determined at every prime: at the primes of {lean}`𝔪` it vanishes, and at the others
+it is a local component of the unitary part. -/
 @[ext]
 theorem ext {χ ψ : Grossencharacter K 𝔪} (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) :
     χ = ψ := by
@@ -204,16 +234,17 @@ theorem ext {χ ψ : Grossencharacter K 𝔪} (h : χ.toHeckeCharacter = ψ.toHe
   cases ψ
   simp_all
 
-/-- The presentations at `𝔪` embed into the Hecke characters. -/
+/-- The presentations at {lean}`𝔪` embed into the Hecke characters. -/
 theorem toHeckeCharacter_injective :
     Function.Injective (toHeckeCharacter : Grossencharacter K 𝔪 → HeckeCharacter K) :=
   fun _ _ ↦ ext
 
 /-! ### The finite conductor of a presentation -/
 
-/-- **The conductor exponents of a presentation are bounded by its modulus**: at every finite
-place `v`, the conductor exponent of the presented character is at most the exponent of `v` in
-`𝔪`, that is, the character is trivial on `U(K_v, 𝔪.exponent v)`. -/
+/-- *The conductor exponents of a presentation are bounded by its modulus*: at every finite place
+{lean}`v`, the conductor exponent of the presented character is at most the exponent of {lean}`v` in
+{lean}`𝔪`, that is, the character is trivial on $`U(K_v, e_v)`, where $`e_v` is
+{lean}`𝔪.exponent v`. -/
 theorem conductorExponent_le_exponent (χ : Grossencharacter K 𝔪)
     (v : HeightOneSpectrum (𝓞 K)) :
     χ.toHeckeCharacter.conductorExponent v ≤ 𝔪.exponent v :=
@@ -222,7 +253,7 @@ theorem conductorExponent_le_exponent (χ : Grossencharacter K 𝔪)
     exact χ.eq_one_of_mem _ (ofAdicCompletion_mem_ideleCongruenceSubgroup_iff.mpr hu)
       fun w ↦ InfinitePlace.ideleInfiniteCoord_ofAdicCompletion w v u
 
-/-- **The finite conductor of a presentation divides the finite part of its modulus.** -/
+/-- *The finite conductor of a presentation divides the finite part of its modulus.* -/
 theorem finiteConductor_dvd_finitePart (χ : Grossencharacter K 𝔪) :
     χ.toHeckeCharacter.finiteConductor ∣ 𝔪.finitePart := by
   rw [Ideal.dvd_iff_le]
@@ -234,15 +265,15 @@ theorem finiteConductor_dvd_finitePart (χ : Grossencharacter K 𝔪) :
   exact (Ideal.dvd_iff_le.mp (𝔪.pow_exponent_dvd_finitePart v)).trans
     (Ideal.pow_le_pow_right (χ.conductorExponent_le_exponent v))
 
-/-- **The finite conductor of a presentation, as a modulus without real places, divides the
-finite part of its modulus**, also taken without real places. -/
+/-- *The finite conductor of a presentation, as a modulus without real places, divides the
+finite part of its modulus*, also taken without real places. -/
 theorem mk_finiteConductor_dvd_mk_finitePart (χ : Grossencharacter K 𝔪) :
     Modulus.ofIdeal χ.toHeckeCharacter.finiteConductor
       χ.toHeckeCharacter.finiteConductor_ne_bot ∣ ⟨𝔪.finitePart, 𝔪.finitePart_ne_bot, ∅⟩ :=
   Modulus.dvd_iff.mpr ⟨χ.finiteConductor_dvd_finitePart, Finset.Subset.refl _⟩
 
-/-- **The finite conductor of a presentation, as a modulus without real places, divides the
-modulus of the presentation.** -/
+/-- *The finite conductor of a presentation, as a modulus without real places, divides the
+modulus of the presentation.* -/
 theorem mk_finiteConductor_dvd (χ : Grossencharacter K 𝔪) :
     Modulus.ofIdeal χ.toHeckeCharacter.finiteConductor
       χ.toHeckeCharacter.finiteConductor_ne_bot ∣ 𝔪 :=
@@ -251,10 +282,10 @@ theorem mk_finiteConductor_dvd (χ : Grossencharacter K 𝔪) :
 
 /-! ### The shift -/
 
-/-- **The ideal-side shift** `σ` of the convention `χ = χ_u N ^ σ` on ideals
-(`toHeckeCharacter_primeIdele`). It is the **negative** of the idelic shift
-`HeckeCharacter.shift`, defined by `|χ| = ‖·‖ ^ shift`, because a uniformizer at `𝔭` has idele
-norm `N𝔭⁻¹`. -/
+/-- *The ideal-side shift* $`\sigma` of the convention $`\chi = \chi_u N^{\sigma}` on ideals
+({forward}`toHeckeCharacter_primeIdele`). It is the *negative* of the idelic shift
+{name}`HeckeCharacter.shift`, defined by $`|\chi| = \|\cdot\|^{\operatorname{shift}}`, because a
+uniformizer at $`\mathfrak{p}` has idele norm $`N\mathfrak{p}^{-1}`. -/
 def idealShift (χ : Grossencharacter K 𝔪) : ℝ :=
   -χ.toHeckeCharacter.shift
 
@@ -268,14 +299,14 @@ theorem idealShift_congr {𝔫 : Modulus K} {χ : Grossencharacter K 𝔪} {ψ :
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) : χ.idealShift = ψ.idealShift := by
   rw [idealShift_def, idealShift_def, h]
 
-/-- A presentation of a finite-order Hecke character has ideal-side shift `0`. -/
+/-- A presentation of a finite-order Hecke character has ideal-side shift $`0`. -/
 theorem idealShift_eq_zero_of_isFiniteOrder (χ : Grossencharacter K 𝔪)
     (h : χ.toHeckeCharacter.IsFiniteOrder) : χ.idealShift = 0 := by
   rw [idealShift_def, HeckeCharacter.shift_eq_zero_of_isOfFinOrder h, neg_zero]
 
-/-- **The value at a prime idele.** At a uniformizer `π_v` of `K_v`, `v ∤ 𝔪`, the presented Hecke
-character is the unitary weight times the norm to the ideal-side shift:
-`χ(π_v) = χ_u(v) N(v) ^ idealShift`. -/
+/-- *The value at a prime idele.* At a uniformizer $`\pi_v` of $`K_v`, $`v \nmid \mathfrak{m}`, the
+presented Hecke character is the unitary weight times the norm to the ideal-side shift:
+$`\chi(\pi_v) = \chi_u(v) N(v)^{\operatorname{idealShift}}`. -/
 theorem toHeckeCharacter_primeIdele (χ : Grossencharacter K 𝔪) (v : HeightOneSpectrum (𝓞 K))
     (hv : ¬ v.asIdeal ∣ 𝔪.finitePart) (u : (v.adicCompletion K)ˣ)
     (hu : Valued.v (u : v.adicCompletion K) = WithZero.exp (-1)) :
@@ -286,9 +317,9 @@ theorem toHeckeCharacter_primeIdele (χ : Grossencharacter K 𝔪) (v : HeightOn
 
 /-! ### The presentation of a ray class character -/
 
-/-- **The presentation of a ray class character** `η` of `𝔪`: the Hecke character
-`HeckeCharacter.ofRayClassCharacter 𝔪 η`, the ray-class weight `η.toUnitaryIdealWeight` and the
-zero infinity type. -/
+/-- *The presentation of a ray class character* {lean}`η` of {lean}`𝔪`: the Hecke character
+{lean}`HeckeCharacter.ofRayClassCharacter 𝔪 η`, the ray-class weight {lean}`η.toUnitaryIdealWeight`
+and the zero infinity type. -/
 def ofRayClassCharacter (η : RayClassCharacter 𝔪) : Grossencharacter K 𝔪 where
   toHeckeCharacter := HeckeCharacter.ofRayClassCharacter 𝔪 η
   unitaryWeight := η.toUnitaryIdealWeight
@@ -321,13 +352,13 @@ def ofRayClassCharacter (η : RayClassCharacter 𝔪) : Grossencharacter K 𝔪 
         (v.isUniformizer_iff_valued_eq_exp_neg_one.mpr hu)]
     simp [Ideal.isPrimeTo_asIdeal_iff.mpr hv']
 
-/-- The Hecke character presented by `ofRayClassCharacter η` is that of `η`. -/
+/-- The Hecke character presented by {lean}`ofRayClassCharacter η` is that of {lean}`η`. -/
 @[simp]
 theorem toHeckeCharacter_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).toHeckeCharacter = HeckeCharacter.ofRayClassCharacter 𝔪 η :=
   (rfl)
 
-/-- The weight of `ofRayClassCharacter η` is the ray-class weight of `η`. -/
+/-- The weight of {lean}`ofRayClassCharacter η` is the ray-class weight of {lean}`η`. -/
 @[simp]
 theorem unitaryWeight_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).unitaryWeight = η.toUnitaryIdealWeight :=
@@ -339,7 +370,7 @@ theorem infinityType_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).infinityType = 0 :=
   (rfl)
 
-/-- A ray class character has ideal-side shift `0`, as it has finite order. -/
+/-- A ray class character has ideal-side shift $`0`, as it has finite order. -/
 @[simp]
 theorem idealShift_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).idealShift = 0 :=
@@ -347,16 +378,18 @@ theorem idealShift_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
 
 /-! ### The presented L-function -/
 
-/-- **The presented L-function** of `χ`: the canonical meromorphic continuation from
-`Re s > 1 + idealShift` of `∑_𝔞 χ_u(𝔞) N𝔞 ^ (idealShift - s)`, the norm-regrouped series of the
-unitary weight at `s - idealShift`. It agrees with the series on that half-plane once a
-continuation to the plane exists (`meromorphicContinuation_eqOn`), and is `0` otherwise. -/
+/-- *The presented L-function* of {lean}`χ`: the canonical meromorphic continuation from
+$`\operatorname{Re} s > 1 + \operatorname{idealShift}` of
+$`\sum_{\mathfrak{a}} \chi_u(\mathfrak{a}) N\mathfrak{a}^{\operatorname{idealShift} - s}`, the
+norm-regrouped series of the unitary weight at $`s - \operatorname{idealShift}`. It agrees with the
+series on that half-plane once a continuation to the plane exists
+({name}`meromorphicContinuation_eqOn`), and is $`0` otherwise. -/
 def lFunctionC (χ : Grossencharacter K 𝔪) : ℂ → ℂ :=
   meromorphicContinuation (1 + χ.idealShift) fun s ↦
     LSeries (normCoeff K χ.unitaryWeight.toIdealArithmeticFunction) (s - χ.idealShift)
 
 /-- The defining equation of the presented L-function, through which the general results on
-`meromorphicContinuation` apply to it. -/
+{name}`meromorphicContinuation` apply to it. -/
 theorem lFunctionC_def (χ : Grossencharacter K 𝔪) :
     χ.lFunctionC = meromorphicContinuation (1 + χ.idealShift) fun s ↦
       LSeries (normCoeff K χ.unitaryWeight.toIdealArithmeticFunction) (s - χ.idealShift) :=
@@ -380,7 +413,8 @@ theorem meromorphicNFOn_lFunctionC (χ : Grossencharacter K 𝔪) :
 theorem meromorphic_lFunctionC (χ : Grossencharacter K 𝔪) : Meromorphic χ.lFunctionC :=
   meromorphicOn_univ.mp χ.meromorphicNFOn_lFunctionC.meromorphicOn
 
-/-- The shifted Dirichlet series of `χ` is holomorphic on `Re s > 1 + idealShift`. -/
+/-- The shifted Dirichlet series of {lean}`χ` is holomorphic on
+$`\operatorname{Re} s > 1 + \operatorname{idealShift}`. -/
 theorem analyticOnNhd_LSeries_sub_idealShift (χ : Grossencharacter K 𝔪) :
     AnalyticOnNhd ℂ
       (fun s ↦ LSeries (normCoeff K χ.unitaryWeight.toIdealArithmeticFunction) (s - χ.idealShift))
@@ -390,12 +424,13 @@ theorem analyticOnNhd_LSeries_sub_idealShift (χ : Grossencharacter K 𝔪) :
   simp only [mem_ofPred_eq, Complex.sub_re, Complex.ofReal_re] at hs ⊢
   linarith
 
-/-- The presented L-function is holomorphic on `Re s > 1 + idealShift`. -/
+/-- The presented L-function is holomorphic on
+$`\operatorname{Re} s > 1 + \operatorname{idealShift}`. -/
 theorem analyticOnNhd_lFunctionC (χ : Grossencharacter K 𝔪) :
     AnalyticOnNhd ℂ χ.lFunctionC {s | 1 + χ.idealShift < s.re} :=
   analyticOnNhd_meromorphicContinuation χ.analyticOnNhd_LSeries_sub_idealShift
 
-/-- **The presented L-function of a ray class character** is its presented Hecke L-function. -/
+/-- *The presented L-function of a ray class character* is its presented Hecke L-function. -/
 theorem lFunctionC_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).lFunctionC = heckeLFunctionC η := by
   simp [lFunctionC_def, heckeLFunctionC_def]

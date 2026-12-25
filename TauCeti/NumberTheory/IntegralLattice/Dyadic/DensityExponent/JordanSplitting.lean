@@ -15,63 +15,68 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Unimodular
 public import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density profile of a dyadic Jordan splitting
 
-The exponents `N_M`, `N_Q` and `N` of Cho's dyadic local density formula are functions of the
+The exponents $`N_M`, $`N_Q` and $`N` of Cho's dyadic local density formula are functions of the
 ranks and parity types of the constituents of a Jordan splitting
-(`TauCeti.DyadicJordanProfile`). This file reads that profile off an actual splitting and shows
-that it is an invariant of the form.
+({name}`TauCeti.DyadicJordanProfile`). This file reads that profile off an actual splitting and
+shows that it is an invariant of the form.
 
-Let `B` be a symmetric bilinear form on a finite free module over a local domain `R`, and let
-`N` be a Jordan splitting of `B` with respect to a nonzero non-unit `π`. Its profile
-`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile` records the rank of each
-constituent `N i`, and declares `N i` of type I when it is not even at its own scale: some
-`x ∈ N i` has `π ^ (i + 1) ∤ B x x`. The type is measured against the scale `π ^ i` of the
-constituent, not against `R`, so that the unary form `⟨2⟩` over `ℤ_2` is of type I. A
-constituent of type II has even rank, because its unimodular rescaling is a perfect pairing with
-non-unit diagonal (`LinearMap.BilinForm.IsJordanSplitting.even_finrank_of_isScaleEven`). The
-profile is the same for any two splittings of isometric forms, since the
-ranks and the scale-relative parities of the constituents are isometry invariants
-(`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent`).
+Let $`B` be a symmetric bilinear form on a finite free module over a local domain $`R`, and let $`N`
+be a Jordan splitting of $`B` with respect to a nonzero non-unit $`\pi`. Its profile
+{forward}`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile` records the rank of each
+constituent $`N_i`, and declares $`N_i` of type I when it is not even at its own scale: some
+$`x \in N i` has $`\pi^{i + 1} \nmid B x x`. The type is measured against the scale $`\pi^i` of the
+constituent, not against $`R`, so that the unary form $`\langle2\rangle` over $`\mathbb{Z}_2` is of
+type I. A constituent of type II has even rank, because its unimodular rescaling is a perfect
+pairing with non-unit diagonal
+({name}`LinearMap.BilinForm.IsJordanSplitting.even_finrank_of_isScaleEven`). The profile is the same
+for any two splittings of isometric forms, since the ranks and the scale-relative parities of the
+constituents are isometry invariants
+({forward}`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent`).
 
-For an integral lattice `L`, `TauCeti.IntegralLattice.dyadicJordanProfile` is the profile of any
-Jordan splitting of the dyadic localization `ℤ_2 ⊗[ℤ] L`. It depends only on the isometry class
-of that localization, hence only on the genus of `L`, and so do the density exponents.
+For an integral lattice $`L`, {forward}`TauCeti.IntegralLattice.dyadicJordanProfile` is the profile
+of any Jordan splitting of the dyadic localization $`\mathbb{Z}_2 \otimes_{\mathbb{Z}} L`. It
+depends only on the isometry class of that localization, hence only on the genus of $`L`, and so do
+the density exponents.
 
-The file computes the worked values. An even lattice of odd determinant and rank `n`, such as
-`U` or `E₈`, is a single type II constituent of scale `1`, with density exponent `N = n`, and not
-`0`. The lattice `⟨2 ^ i u⟩` with `u` odd is a single type I constituent of scale `2 ^ i`, with
-`N = i + 1`; thus `⟨1⟩` has `N = 1` and `⟨2⟩` has `N = 2`.
+The file computes the worked values. An even lattice of odd determinant and rank $`n`, such as $`U`
+or $`E_8`, is a single type II constituent of scale $`1`, with density exponent $`N = n`, and not
+$`0`. The lattice $`\langle2^i u\rangle` with $`u` odd is a single type I constituent of scale
+$`2^i`, with $`N = i + 1`; thus $`\langle1\rangle` has $`N = 1` and $`\langle2\rangle` has $`N = 2`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile`: the ranks and parity types of the
-  constituents of a Jordan splitting.
-* `TauCeti.IntegralLattice.dyadicJordanProfile`: the profile of the dyadic localization of an
-  integral lattice.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile`: the ranks and parity types
+  of the constituents of a Jordan splitting.
+* {forward}`TauCeti.IntegralLattice.dyadicJordanProfile`: the profile of the dyadic localization of
+  an integral lattice.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent`: Jordan
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent`: Jordan
   splittings of isometric forms have the same profile.
-* `LinearMap.BilinForm.IsModular.mem_dyadicJordanProfile_typeI_iff`: the profile of a
-  `π ^ i`-modular form is a single constituent of scale `π ^ i`
-  (`LinearMap.BilinForm.IsModular.ranks_isJordanSplitting`).
-* `TauCeti.IntegralLattice.dyadicJordanProfile_eq_of_equivalent`,
-  `TauCeti.IntegralLattice.SameGenus.dyadicJordanProfile_eq`: the dyadic profile is an invariant
-  of the dyadic localization, and of the genus.
-* `TauCeti.IntegralLattice.IsEven.densityExponent_dyadicJordanProfile`: an even lattice of odd
-  determinant has density exponent equal to its rank.
-* `TauCeti.IntegralLattice.densityExponent_dyadicJordanProfile_rankOne_two_pow_mul`: the
-  lattice `⟨2 ^ i u⟩` with `u` odd has density exponent `i + 1`.
+* {forward}`LinearMap.BilinForm.IsModular.mem_dyadicJordanProfile_typeI_iff`: the profile of a
+  $`\pi^i`-modular form is a single constituent of scale $`\pi^i`
+  ({name}`LinearMap.BilinForm.IsModular.ranks_isJordanSplitting`).
+* {forward}`TauCeti.IntegralLattice.dyadicJordanProfile_eq_of_equivalent`,
+  {forward}`TauCeti.IntegralLattice.SameGenus.dyadicJordanProfile_eq`: the dyadic profile is an
+  invariant of the dyadic localization, and of the genus.
+* {forward}`TauCeti.IntegralLattice.IsEven.densityExponent_dyadicJordanProfile`: an even lattice of
+  odd determinant has density exponent equal to its rank.
+* {forward}`TauCeti.IntegralLattice.densityExponent_dyadicJordanProfile_rankOne_two_pow_mul`: the
+  lattice $`\langle2^i u\rangle` with $`u` odd has density exponent $`i + 1`.
 
 ## References
 
-* S. Cho, *Group schemes and local densities of quadratic lattices in residue characteristic 2*,
+* S. Cho, _Group schemes and local densities of quadratic lattices in residue characteristic 2_,
   Compositio Math. 151 (2015), Definition 2.1, Section 2.3, and Lemma 5.1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 93:28--29, for the invariance of the ranks
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 93:28--29, for the invariance of the ranks
   and types of dyadic Jordan constituents.
 -/
 
@@ -87,9 +92,10 @@ variable {R M : Type*} [CommRing R] [IsDomain R] [IsLocalRing R] [AddCommGroup M
   [Module.Free R M] [Module.Finite R M] {B : BilinForm R M} {π : R} {N : ℕ → Submodule R M}
 
 open Classical in
-/-- **The density profile of a Jordan splitting.** The rank of the constituent of scale
-`π ^ i` is `finrank R (N i)`, and the constituent is of type I when it is not even at its own
-scale. For `R = ℤ_2` and `π = 2` this is the dyadic Jordan data of Cho's Definition 2.1. -/
+/-- *The density profile of a Jordan splitting.* The rank of the constituent of scale $`\pi^i` is
+$`\operatorname{finrank}(R, N(i))`, and the constituent is of type I when it is not even at its own
+scale. For $`R = \mathbb{Z}_2` and $`\pi = 2` this is the dyadic Jordan data of Cho's Definition
+2.1. -/
 noncomputable def IsJordanSplitting.dyadicJordanProfile (h : B.IsJordanSplitting π N)
     (hB : B.IsSymm) (hπ : π ≠ 0) (hπ' : ¬IsUnit π) : TauCeti.DyadicJordanProfile where
   ranks := h.ranks
@@ -126,7 +132,7 @@ theorem IsJordanSplitting.mem_dyadicJordanProfile_typeI_iff {i : ℕ} :
   simp
 
 /-- A constituent is of type I in the profile exactly when one of its vectors has self-pairing
-not divisible by `π ^ (i + 1)`. -/
+not divisible by $`\pi^{i + 1}`. -/
 theorem IsJordanSplitting.mem_dyadicJordanProfile_typeI_iff_exists {i : ℕ} :
     i ∈ (h.dyadicJordanProfile hB hπ hπ').typeI ↔ ∃ x ∈ N i, ¬π ^ (i + 1) ∣ B x x := by
   have : Module.Free R (N i) := h.free i
@@ -134,14 +140,14 @@ theorem IsJordanSplitting.mem_dyadicJordanProfile_typeI_iff_exists {i : ℕ} :
   simp only [not_forall, exists_prop]
 
 /-- A constituent is of type II in the profile exactly when every self-pairing is divisible
-by `π ^ (i + 1)`. -/
+by $`\pi^{i + 1}`. -/
 theorem IsJordanSplitting.notMem_dyadicJordanProfile_typeI_iff {i : ℕ} :
     i ∉ (h.dyadicJordanProfile hB hπ hπ').typeI ↔ ∀ x ∈ N i, π ^ (i + 1) ∣ B x x := by
   rw [h.mem_dyadicJordanProfile_typeI_iff_exists]
   simp only [not_exists, not_not, not_and]
 
-/-- **The profile is an isometry invariant.** Jordan splittings of isometric symmetric forms with
-respect to the same nonzero non-unit `π` have the same profile. In particular the profile does
+/-- *The profile is an isometry invariant.* Jordan splittings of isometric symmetric forms with
+respect to the same nonzero non-unit {lean}`π` have the same profile. In particular the profile does
 not depend on the chosen splitting. -/
 theorem IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent {M' : Type*} [AddCommGroup M']
     [Module R M'] [Module.Free R M'] [Module.Finite R M'] {B' : BilinForm R M'}
@@ -157,9 +163,9 @@ theorem IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent {M' : Type*} [Add
     rw [h.mem_dyadicJordanProfile_typeI_iff, h'.mem_dyadicJordanProfile_typeI_iff,
       h.isScaleEven_iff_of_equivalent h' hBB' (mem_nonZeroDivisors_of_ne_zero hπ) i]
 
-/-- The profile of a `π ^ i`-modular form, split as a single constituent
-(`LinearMap.BilinForm.IsModular.isJordanSplitting`), is of type I exactly at `i`, and only when
-some vector has self-pairing not divisible by `π ^ (i + 1)`. -/
+/-- The profile of a $`\pi^i`-modular form, split as a single constituent
+({name}`LinearMap.BilinForm.IsModular.isJordanSplitting`), is of type I exactly at {lean}`i`, and
+only when some vector has self-pairing not divisible by $`\pi^{i + 1}`. -/
 theorem IsModular.mem_dyadicJordanProfile_typeI_iff {i j : ℕ} (hmod : B.IsModular (π ^ i)) :
     j ∈ (hmod.isJordanSplitting.dyadicJordanProfile hB hπ hπ').typeI ↔
       j = i ∧ ∃ x, ¬π ^ (i + 1) ∣ B x x := by
@@ -176,11 +182,12 @@ namespace TauCeti.IntegralLattice
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
 
 open Classical in
-/-- **The dyadic density profile of an integral lattice.** This is the profile of any Jordan
-splitting of the dyadic localization `ℤ_2 ⊗[ℤ] L`
-(`TauCeti.IntegralLattice.dyadicJordanProfile_eq`); such a splitting exists whenever `L` is
-nondegenerate (`TauCeti.IntegralLattice.exists_isJordanSplitting_localIntegralForm`). If there is
-none, the profile is the zero profile. -/
+/-- *The dyadic density profile of an integral lattice.* This is the profile of any Jordan splitting
+of the dyadic localization $`\mathbb{Z}_2 \otimes_{\mathbb{Z}} L`
+({forward}`TauCeti.IntegralLattice.dyadicJordanProfile_eq`); such a splitting exists whenever
+{lean}`L` is nondegenerate
+({name}`TauCeti.IntegralLattice.exists_isJordanSplitting_localIntegralForm`). If there is none, the
+profile is the zero profile. -/
 noncomputable def dyadicJordanProfile (L : IntegralLattice V) : DyadicJordanProfile :=
   if h : ∃ N, (L.localIntegralForm 2).IsJordanSplitting 2 N then
     h.choose_spec.dyadicJordanProfile (L.isSymm_localIntegralForm 2) two_ne_zero
@@ -200,7 +207,7 @@ theorem dyadicJordanProfile_eq {L : IntegralLattice V}
   exact h.choose_spec.dyadicJordanProfile_eq_of_equivalent _ _ _ hN _
     ⟨LinearMap.BilinForm.IsometryEquiv.refl _⟩
 
-/-- **The dyadic profile is a local invariant.** Lattices with isometric dyadic localizations
+/-- *The dyadic profile is a local invariant.* Lattices with isometric dyadic localizations
 have the same dyadic profile. -/
 theorem dyadicJordanProfile_eq_of_equivalent {L : IntegralLattice V} {M : IntegralLattice W}
     (h : (L.localIntegralForm 2).Equivalent (M.localIntegralForm 2)) :
@@ -214,16 +221,16 @@ theorem dyadicJordanProfile_eq_of_equivalent {L : IntegralLattice V} {M : Integr
       hL ⟨_, hN.map_isometryEquiv e.symm⟩
     rw [dyadicJordanProfile, dyadicJordanProfile, dite_eq_right hL, dite_eq_right hM]
 
-/-- **The dyadic profile is a genus invariant.** -/
+/-- *The dyadic profile is a genus invariant.* -/
 theorem SameGenus.dyadicJordanProfile_eq {L : IntegralLattice V} {M : IntegralLattice W}
     (h : L.SameGenus M) : L.dyadicJordanProfile = M.dyadicJordanProfile :=
   dyadicJordanProfile_eq_of_equivalent (h.localIntegralForm_equivalent 2)
 
 /-! ### Worked values -/
 
-/-- **An even lattice of odd determinant is one free type II constituent.** Its dyadic
+/-- *An even lattice of odd determinant is one free type II constituent.* Its dyadic
 localization is unimodular and even, so its profile is that of a single type II constituent of
-scale `1` whose rank is the rank of the lattice. -/
+scale $`1` whose rank is the rank of the lattice. -/
 theorem IsEven.dyadicJordanProfile_eq_unimodularTypeII {L : IntegralLattice V} (heven : L.IsEven)
     (hdet : IsUnit (L.determinant : ℤ_[2])) :
     L.dyadicJordanProfile = DyadicJordanProfile.unimodularTypeII (finrank ℤ L)
@@ -238,20 +245,20 @@ theorem IsEven.dyadicJordanProfile_eq_unimodularTypeII {L : IntegralLattice V} (
   · rw [hmod.mem_dyadicJordanProfile_typeI_iff, DyadicJordanProfile.unimodularTypeII_typeI]
     simpa using fun _ ↦ heven.two_dvd_localIntegralForm_apply_self
 
-/-- **The density exponent of an even lattice of odd determinant is its rank**, and not `0`. -/
+/-- *The density exponent of an even lattice of odd determinant is its rank*, and not $`0`. -/
 theorem IsEven.densityExponent_dyadicJordanProfile {L : IntegralLattice V} (heven : L.IsEven)
     (hdet : IsUnit (L.determinant : ℤ_[2])) :
     L.dyadicJordanProfile.densityExponent = finrank ℤ L := by
   rw [heven.dyadicJordanProfile_eq_unimodularTypeII hdet,
     DyadicJordanProfile.densityExponent_unimodularTypeII]
 
-/-- The hyperbolic plane `U` has dyadic density exponent `2`. -/
+/-- The hyperbolic plane $`U` has dyadic density exponent $`2`. -/
 theorem densityExponent_dyadicJordanProfile_hyperbolicPlane :
     hyperbolicPlane.dyadicJordanProfile.densityExponent = 2 := by
   rw [isEven_hyperbolicPlane.densityExponent_dyadicJordanProfile (by
     simp [hyperbolicPlane_determinant]), hyperbolicPlane.finrank_carrier, Module.finrank_fin_fun]
 
-/-- The `E₈` lattice has dyadic density exponent `8`. -/
+/-- The $`E_8` lattice has dyadic density exponent $`8`. -/
 theorem densityExponent_dyadicJordanProfile_typeE₈RootLattice :
     typeE₈RootLattice.dyadicJordanProfile.densityExponent = 8 := by
   have hdet : IsUnit typeE₈RootLattice.determinant :=
@@ -259,9 +266,9 @@ theorem densityExponent_dyadicJordanProfile_typeE₈RootLattice :
   rw [isEven_typeE₈RootLattice.densityExponent_dyadicJordanProfile (hdet.map (Int.castRingHom _)),
     typeE₈RootLattice.finrank_carrier, Module.finrank_fin_fun]
 
-/-- **The lattice `⟨2 ^ i u⟩` with `u` odd is one type I constituent of scale `2 ^ i`.** Its
-type is measured against its own scale: although every self-pairing is divisible by `2 ^ i`,
-the generator has self-pairing not divisible by `2 ^ (i + 1)`. -/
+/-- *The lattice $`\langle2^i u\rangle` with {lean}`u` odd is one type I constituent of scale
+$`2^i`.* Its type is measured against its own scale: although every self-pairing is divisible by
+$`2^i`, the generator has self-pairing not divisible by $`2^{i + 1}`. -/
 theorem dyadicJordanProfile_rankOne_two_pow_mul (i : ℕ) {u : ℤ} (hu : Odd u) :
     (rankOne (2 ^ i * u)).dyadicJordanProfile = DyadicJordanProfile.unaryTypeI i := by
   classical
@@ -286,18 +293,18 @@ theorem dyadicJordanProfile_rankOne_two_pow_mul (i : ℕ) {u : ℤ} (hu : Odd u)
     rw [hb]
     exact_mod_cast PadicInt.not_p_pow_succ_dvd_p_pow_mul hu' i
 
-/-- **`⟨2 ^ i u⟩` with `u` odd has dyadic density exponent `i + 1`.** -/
+/-- *$`\langle2^i u\rangle` with {lean}`u` odd has dyadic density exponent $`i + 1`.* -/
 theorem densityExponent_dyadicJordanProfile_rankOne_two_pow_mul (i : ℕ) {u : ℤ} (hu : Odd u) :
     (rankOne (2 ^ i * u)).dyadicJordanProfile.densityExponent = i + 1 := by
   rw [dyadicJordanProfile_rankOne_two_pow_mul i hu, DyadicJordanProfile.densityExponent_unaryTypeI]
 
-/-- The lattice `⟨1⟩` has dyadic density exponent `1`. -/
+/-- The lattice $`\langle1\rangle` has dyadic density exponent $`1`. -/
 theorem densityExponent_dyadicJordanProfile_rankOne_one :
     (rankOne 1).dyadicJordanProfile.densityExponent = 1 := by
   simpa using densityExponent_dyadicJordanProfile_rankOne_two_pow_mul 0 odd_one
 
-/-- The lattice `⟨2⟩` has dyadic density exponent `2`: it is a type I constituent of scale `2`,
-although all its self-pairings are even. -/
+/-- The lattice $`\langle2\rangle` has dyadic density exponent $`2`: it is a type I constituent of
+scale $`2`, although all its self-pairings are even. -/
 theorem densityExponent_dyadicJordanProfile_rankOne_two :
     (rankOne 2).dyadicJordanProfile.densityExponent = 2 := by
   simpa using densityExponent_dyadicJordanProfile_rankOne_two_pow_mul 1 odd_one

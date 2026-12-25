@@ -8,47 +8,52 @@ module
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 public import TauCeti.NumberTheory.HyperKloosterman.Basic
 import TauCeti.Algebra.BigOperators.GroupWithZero.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic hypergeometric sums
 
-Let `F` be a finite field with quadratic character `ρ`, and `ψ : AddChar F K` an additive
-character. The hypergeometric sum with `N` trivial upper parameters and the quadratic character as
-its one lower parameter is
+Let $`F` be a finite field with quadratic character $`\rho`, and
+$`\psi : \operatorname{AddChar}(F, K)` an additive character. The hypergeometric sum with $`N`
+trivial upper parameters and the quadratic character as its one lower parameter is
 
-  `H_N(ψ, b) = ∑_{x₁ ⋯ x_N = b y} ψ (x₁ + ⋯ + x_N - y) ρ(y)`,
+  $`H_N(\psi, b) = \sum_{x_1 \cdots x_N = b y} \psi (x_1 + \cdots + x_N - y) \rho(y)`,
 
-the sum running over the `N`-tuples of units `x` of `F`, with `y = (x₁ ⋯ x_N) / b` eliminated. It is
-total in `b`: at `b = 0` the character `ρ` is evaluated at `0`, and the sum vanishes. For a unit
-`b`, grouping the tuples by `y` writes it as a twist of hyper-Kloosterman sums,
+the sum running over the $`N`-tuples of units $`x` of $`F`, with $`y = (x_1 \cdots x_N) / b`
+eliminated. It is total in $`b`: at $`b = 0` the character $`\rho` is evaluated at $`0`, and the sum
+vanishes. For a unit $`b`, grouping the tuples by $`y` writes it as a twist of hyper-Kloosterman
+sums,
 
-  `H_N(ψ, b) = ∑_{y ∈ Fˣ} ρ(y) ψ (-y) Kl_N(ψ, b y)`,
+  $`H_N(\psi, b) = \sum_{y \in F^x} \rho(y) \psi (-y) \operatorname{Kl}_N(\psi, b y)`,
 
-and consequently `H_{j+k}` is the multiplicative convolution of `H_j` with the hyper-Kloosterman
-sums of rank `k`. In odd characteristic the sums `H_{2n+1}(ψ, 4a)` are the Gauss-sum multiples of
-the even orthogonal sums `U_n(ψ, a) - #F` (`TauCeti.NumberTheory.HyperKloosterman.OddChar`); they
-are the trace functions of Katz's hypergeometric sheaves with these parameters.
+and consequently $`H_{j+k}` is the multiplicative convolution of $`H_j` with the hyper-Kloosterman
+sums of rank $`k`. In odd characteristic the sums $`H_{2n+1}(\psi, 4a)` are the Gauss-sum multiples
+of the even orthogonal sums $`U_n(\psi, a) - \#F`
+({module -checked}`TauCeti.NumberTheory.HyperKloosterman.OddChar`); they are the trace functions of
+Katz's hypergeometric sheaves with these parameters.
 
 ## Main definitions
 
-* `TauCeti.quadraticHypergeometricSum F N ψ b`: the sum `H_N(ψ, b)`.
+* {forward_lean}`TauCeti.quadraticHypergeometricSum F N ψ b`: the sum $`H_N(\psi, b)`.
 
 ## Main statements
 
-* `TauCeti.quadraticHypergeometricSum_zero_right`: `H_N(ψ, 0) = 0`.
-* `TauCeti.quadraticHypergeometricSum_zero`: `H_0(ψ, b) = ψ (-b⁻¹) ρ(b⁻¹)`.
-* `TauCeti.quadraticHypergeometricSum_eq_sum_mul_hyperKloosterman`: for a unit `b`,
-  `H_N(ψ, b) = ∑_{y ∈ Fˣ} ρ(y) ψ (-y) Kl_N(ψ, b y)`.
-* `TauCeti.quadraticHypergeometricSum_add`: the convolution
-  `H_{j+k}(ψ, b) = ∑_{u ∈ Fˣ} H_j(ψ, u) Kl_k(ψ, u⁻¹ b)`.
-* `TauCeti.quadraticHypergeometricSum_one_addChar_succ`: in odd characteristic, for the trivial
-  additive character, `H_{N+1}(1, b) = 0`.
+* {forward}`TauCeti.quadraticHypergeometricSum_zero_right`: $`H_N(\psi, 0) = 0`.
+* {forward}`TauCeti.quadraticHypergeometricSum_zero`: $`H_0(\psi, b) = \psi (-b^{-1}) \rho(b^{-1})`.
+* {forward}`TauCeti.quadraticHypergeometricSum_eq_sum_mul_hyperKloosterman`: for a unit $`b`,
+  $`H_N(\psi, b) = \sum_{y \in F^x} \rho(y) \psi (-y) \operatorname{Kl}_N(\psi, b y)`.
+* {forward}`TauCeti.quadraticHypergeometricSum_add`: the convolution
+  $`H_{j+k}(\psi, b) = \sum_{u \in F^x} H_j(\psi, u) \operatorname{Kl}_k(\psi, u^{-1} b)`.
+* {forward}`TauCeti.quadraticHypergeometricSum_one_addChar_succ`: in odd characteristic, for the
+  trivial additive character, $`H_{N+1}(1, b) = 0`.
 
 ## References
 
-* N. M. Katz, *Exponential Sums and Differential Equations*, Annals of Mathematics Studies 124,
+* N. M. Katz, _Exponential Sums and Differential Equations_, Annals of Mathematics Studies 124,
   Princeton University Press, 1990, Chapter 8.
-* D. Xu and X. Zhu, *Bessel F-isocrystals for reductive groups*, Invent. Math. 227 (2022),
+* D. Xu and X. Zhu, _Bessel F-isocrystals for reductive groups_, Invent. Math. 227 (2022),
   997–1092, §1.2.9.
 -/
 
@@ -60,10 +65,11 @@ namespace TauCeti
 
 variable (F : Type*) [Field F] [Finite F] {K : Type*} [CommRing K]
 
-/-- The hypergeometric sum `H_N(ψ, b) = ∑_{x₁ ⋯ x_N = b y} ψ (x₁ + ⋯ + x_N - y) ρ(y)` with `N`
-trivial upper parameters and the quadratic character `ρ` of `F` as lower parameter, read in `K`
-through `ℤ → K`. The sum runs over the `N`-tuples of units `x`, with `y = (x₁ ⋯ x_N) b⁻¹`; at
-`b = 0` every term has the factor `ρ(0) = 0`. -/
+/-- The hypergeometric sum
+$`H_N(\psi, b) = \sum_{x_1 \cdots x_N = b y} \psi (x_1 + \cdots + x_N - y) \rho(y)` with {lean}`N`
+trivial upper parameters and the quadratic character $`\rho` of {lean}`F` as lower parameter, read
+in {lean}`K` through $`\mathbb{Z} \to K`. The sum runs over the {lean}`N`-tuples of units $`x`, with
+$`y = (x_1 \cdots x_N) b^{-1}`; at $`b = 0` every term has the factor $`\rho(0) = 0`. -/
 noncomputable def quadraticHypergeometricSum (N : ℕ) (ψ : AddChar F K) (b : F) : K := by
   classical
   letI := Fintype.ofFinite F
@@ -72,8 +78,8 @@ noncomputable def quadraticHypergeometricSum (N : ℕ) (ψ : AddChar F K) (b : F
 
 variable {F}
 
-/-- The defining sum of `quadraticHypergeometricSum`, for any choice of the `Fintype` and
-decidability instances. -/
+/-- The defining sum of {name}`quadraticHypergeometricSum`, for any choice of the {name}`Fintype`
+and decidability instances. -/
 theorem quadraticHypergeometricSum_def [Fintype F] [DecidableEq F] (N : ℕ) (ψ : AddChar F K)
     (b : F) :
     quadraticHypergeometricSum F N ψ b = ∑ x : Fin N → Fˣ,
@@ -81,7 +87,7 @@ theorem quadraticHypergeometricSum_def [Fintype F] [DecidableEq F] (N : ℕ) (ψ
   unfold quadraticHypergeometricSum
   congr!
 
-/-- At `b = 0` every term of the quadratic hypergeometric sum has the factor `ρ(0) = 0`. -/
+/-- At $`b = 0` every term of the quadratic hypergeometric sum has the factor $`\rho(0) = 0`. -/
 @[simp]
 theorem quadraticHypergeometricSum_zero_right (N : ℕ) (ψ : AddChar F K) :
     quadraticHypergeometricSum F N ψ 0 = 0 := by
@@ -89,15 +95,15 @@ theorem quadraticHypergeometricSum_zero_right (N : ℕ) (ψ : AddChar F K) :
   have := Fintype.ofFinite F
   simp [quadraticHypergeometricSum_def]
 
-/-- With no upper parameters the only tuple is the empty one, and `y = b⁻¹`. -/
+/-- With no upper parameters the only tuple is the empty one, and $`y = b^{-1}`. -/
 @[simp]
 theorem quadraticHypergeometricSum_zero [Fintype F] [DecidableEq F] (ψ : AddChar F K) (b : F) :
     quadraticHypergeometricSum F 0 ψ b = ψ (-b⁻¹) * quadraticChar F b⁻¹ := by
   simp [quadraticHypergeometricSum_def]
 
-/-- **The quadratic hypergeometric sum as a twist of hyper-Kloosterman sums.** For a unit `b`,
-`H_N(ψ, b) = ∑_{y ∈ Fˣ} ρ(y) ψ (-y) Kl_N(ψ, b y)`: the tuples `x` with `x₁ ⋯ x_N = b y` are those
-counted by `Kl_N(ψ, b y)`. -/
+/-- *The quadratic hypergeometric sum as a twist of hyper-Kloosterman sums.* For a unit {lean}`b`,
+$`H_N(\psi, b) = \sum_{y \in F^x} \rho(y) \psi (-y) \operatorname{Kl}_N(\psi, b y)`: the tuples $`x`
+with $`x_1 \cdots x_N = b y` are those counted by $`\operatorname{Kl}_N(\psi, b y)`. -/
 theorem quadraticHypergeometricSum_eq_sum_mul_hyperKloosterman [Fintype F] [DecidableEq F]
     (N : ℕ) (ψ : AddChar F K) (b : Fˣ) :
     quadraticHypergeometricSum F N ψ b =
@@ -113,9 +119,10 @@ theorem quadraticHypergeometricSum_eq_sum_mul_hyperKloosterman [Fintype F] [Deci
   rw [Units.coe_prod, Units.val_inv_eq_inv_val, sub_eq_add_neg, AddChar.map_add_eq_mul]
   ring
 
-/-- **Multiplicative convolution.** The quadratic hypergeometric sum with `j + k` upper parameters
-is the convolution over `Fˣ` of that with `j` upper parameters and the hyper-Kloosterman sums of
-rank `k`: `H_{j+k}(ψ, b) = ∑_{u ∈ Fˣ} H_j(ψ, u) Kl_k(ψ, u⁻¹ b)`. -/
+/-- *Multiplicative convolution.* The quadratic hypergeometric sum with $`j + k` upper parameters is
+the convolution over $`F^x` of that with {lean}`j` upper parameters and the hyper-Kloosterman sums
+of rank {lean}`k`:
+$`H_{j+k}(\psi, b) = \sum_{u \in F^x} H_j(\psi, u) \operatorname{Kl}_k(\psi, u^{-1} b)`. -/
 theorem quadraticHypergeometricSum_add [Fintype F] [DecidableEq F] (j k : ℕ) (ψ : AddChar F K)
     (b : Fˣ) :
     quadraticHypergeometricSum F (j + k) ψ b =

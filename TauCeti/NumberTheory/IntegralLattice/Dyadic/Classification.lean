@@ -9,29 +9,33 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Basic
 public import TauCeti.NumberTheory.Padics.BilinearForm.Classification.PartialOddity
 import TauCeti.NumberTheory.Padics.BilinearForm.Classification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of dyadic localizations of integral lattices
 
-This file transfers the complete classification of symmetric bilinear forms over `ℤ_[2]`
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_partialSignedOddity_eq` and
-`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_stdAddChar_partialSignedOddity_eq`) to the
-dyadic localizations `L.localIntegralForm 2` and `M.localIntegralForm 2` of integral lattices.
+This file transfers the complete classification of symmetric bilinear forms over {lean}`ℤ_[2]`
+({name}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_partialSignedOddity_eq` and
+{name}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_stdAddChar_partialSignedOddity_eq`) to
+the dyadic localizations {name}`TauCeti.IntegralLattice.localIntegralForm` of $`L` at $`2` and
+$`\operatorname{localIntegralForm}(M, 2)` of integral lattices.
 
 ## Main results
 
-In `namespace TauCeti.IntegralLattice`:
+In namespace {name}`TauCeti.IntegralLattice`:
 
-* `localIntegralForm_two_equivalent_iff_partialSignedOddity_eq`: `ZMod 8` partial-signed-oddity
-  classification of dyadic localizations of integral lattices.
-* `localIntegralForm_two_equivalent_iff_stdAddChar_partialSignedOddity_eq`: Gauss-sum formulation
-  obtained by applying `ZMod.stdAddChar`.
+* {forward (full := TauCeti.IntegralLattice.localIntegralForm_two_equivalent_iff_partialSignedOddity_eq)}`localIntegralForm_two_equivalent_iff_partialSignedOddity_eq`:
+  {lean}`ZMod 8` partial-signed-oddity classification of dyadic localizations of integral lattices.
+* {forward (full := TauCeti.IntegralLattice.localIntegralForm_two_equivalent_iff_stdAddChar_partialSignedOddity_eq)}`localIntegralForm_two_equivalent_iff_stdAddChar_partialSignedOddity_eq`:
+  Gauss-sum formulation obtained by applying {name}`ZMod.stdAddChar`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, §4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, §4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -42,13 +46,14 @@ namespace TauCeti.IntegralLattice
 
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
 
-/-- **Classification of dyadic localizations of integral lattices (`ZMod 8` partial signed oddity
-form).** Let `L` and `M` be integral lattices with Jordan splittings `N` and `N'` of their dyadic
-localizations `L.localIntegralForm 2` and `M.localIntegralForm 2`. Then `L.localIntegralForm 2`
-and `M.localIntegralForm 2` are isometric if and only if their Jordan constituents have equal
-ranks and parity types at every scale, and their partial signed oddities
-`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity` agree modulo `8` at every scale `j`
-with `N (j + 1)` of type II. -/
+/-- *Classification of dyadic localizations of integral lattices ({lean}`ZMod 8` partial signed
+oddity form).* Let {lean}`L` and {lean}`M` be integral lattices with Jordan splittings {lean}`N` and
+{lean}`N'` of their dyadic localizations {lean}`L.localIntegralForm 2` and
+{lean}`M.localIntegralForm 2`. Then {lean}`L.localIntegralForm 2` and {lean}`M.localIntegralForm 2`
+are isometric if and only if their Jordan constituents have equal ranks and parity types at every
+scale, and their partial signed oddities
+{name}`LinearMap.BilinForm.IsJordanSplitting.partialSignedOddity` agree modulo $`8` at every scale
+$`j` with $`N(j + 1)` of type II. -/
 theorem localIntegralForm_two_equivalent_iff_partialSignedOddity_eq
     (L : IntegralLattice V) (M : IntegralLattice W)
     {N : ℕ → Submodule ℤ_[2] (L.LocalCarrier 2)}
@@ -65,9 +70,9 @@ theorem localIntegralForm_two_equivalent_iff_partialSignedOddity_eq
   hN.equivalent_iff_partialSignedOddity_eq hN'
     (L.isSymm_localIntegralForm 2) (M.isSymm_localIntegralForm 2)
 
-/-- **Classification of dyadic localizations of integral lattices (Gauss-sum form).** Obtained
-from `TauCeti.IntegralLattice.localIntegralForm_two_equivalent_iff_partialSignedOddity_eq` by
-applying the standard additive character `ZMod.stdAddChar`. -/
+/-- *Classification of dyadic localizations of integral lattices (Gauss-sum form).* Obtained
+from {name}`TauCeti.IntegralLattice.localIntegralForm_two_equivalent_iff_partialSignedOddity_eq` by
+applying the standard additive character {name}`ZMod.stdAddChar`. -/
 theorem localIntegralForm_two_equivalent_iff_stdAddChar_partialSignedOddity_eq
     (L : IntegralLattice V) (M : IntegralLattice W)
     {N : ℕ → Submodule ℤ_[2] (L.LocalCarrier 2)}

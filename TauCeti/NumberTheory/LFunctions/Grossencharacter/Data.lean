@@ -13,63 +13,81 @@ public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Harmonic
 public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Inverse
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.TrivialZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic card of a Grossencharacter
 
-The analytic card `TauCeti.LFunctions.grossencharacterData χ` of a presentation `χ` of an
-algebraic Hecke character is the card of its **unitary part** at the conductor, built with
-`AnalyticLFunctionData.ofSeries`:
+The analytic card {forward_lean}`TauCeti.LFunctions.grossencharacterData χ` of a presentation
+$`\chi` of an algebraic Hecke character is the card of its *unitary part* at the conductor,
+built with
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries)}`AnalyticLFunctionData.ofSeries`:
 
 * coefficients: the norm-regrouped primitive unitary ideal weight
-  `χ.toHeckeCharacter.unitaryIdealWeight`, the ideal character of the unitary part on the ideals
-  prime to the finite conductor `𝔣₀` and `0` elsewhere;
-* conductor `|d_K| N(𝔣₀)`;
-* one real gamma shift per real place `w`, the parity `ε_w` of the archimedean restriction there,
-  and one complex gamma shift per complex place, half the absolute angular frequency
-  `|n_τ - n_{conj τ}| / 2`; both are read off `Grossencharacter.harmonicExponent`, so the gamma
-  factor is `∏_{w real} Γ_ℝ(s + P_w) ∏_{w complex} Γ_ℂ(s + P_w / 2)`;
-* simple poles at `0` and `1` exactly when the unitary part is trivial.
+  {forward_lean (ns := TauCeti.LFunctions)}`(Grossencharacter.toHeckeCharacter χ).unitaryIdealWeight`,
+  the ideal character of the unitary part on the ideals prime to the finite conductor
+  $`\mathfrak{f}_0` and $`0` elsewhere;
+* conductor $`|d_K| N(\mathfrak{f}_0)`;
+* one real gamma shift per real place $`w`, the parity $`\varepsilon_w` of the archimedean
+  restriction there, and one complex gamma shift per complex place, half the absolute angular
+  frequency $`|n_{\tau} - n_{\operatorname{conj}(\tau)}| / 2`; both are read off
+  {name (full := TauCeti.LFunctions.Grossencharacter.harmonicExponent)}`Grossencharacter.harmonicExponent`,
+  so the gamma factor is
+  $`\prod_{w \text{ real}} \Gamma_{\mathbb{R}}(s + P_w) \prod_{w \text{ complex}} \Gamma_{\mathbb{C}}(s + P_w / 2)`;
+* simple poles at $`0` and $`1` exactly when the unitary part is trivial.
 
-Its completed function and root number are the canonical continuation of the completed series
-from `Re s > 1` and `Λ(2) / conj Λ(-1)`; they define `Grossencharacter.unitaryCompletion` and
-`Grossencharacter.rootNumber`. The full completion `Grossencharacter.completed` recentres the
-unitary completion at the ideal-side shift: `Λ(χ, s) = Λ_u(χ, s - σ)`. For a general character
-no analytic property of the card is asserted here: agreement with the series and the functional
-equation need the continuation that Hecke's theta kernel supplies.
+Its completed function and root number are the canonical continuation of the completed series from
+$`\operatorname{Re} s > 1` and $`\Lambda(2) / \operatorname{conj}(\Lambda(-1))`; they define
+{forward (full := TauCeti.LFunctions.Grossencharacter.unitaryCompletion)}`Grossencharacter.unitaryCompletion`
+and {forward (full := TauCeti.LFunctions.Grossencharacter.rootNumber)}`Grossencharacter.rootNumber`.
+The full completion
+{forward (full := TauCeti.LFunctions.Grossencharacter.completed)}`Grossencharacter.completed`
+recentres the unitary completion at the ideal-side shift:
+$`\Lambda(\chi, s) = \Lambda_u(\chi, s - \sigma)`. For a general character no analytic property of
+the card is asserted here: agreement with the series and the functional equation need the
+continuation that Hecke's theta kernel supplies.
 
-What this file does prove is what the card is as a function of the character. It depends only
-on the Hecke character, not on the presentation modulus (`grossencharacterData_congr`). It has
-degree `[K : ℚ]`, first coefficient `1` and average coefficient growth. The card of a
+What this file does prove is what the card is as a function of the character. It depends only on the
+Hecke character, not on the presentation modulus
+({forward (full := TauCeti.LFunctions.grossencharacterData_congr)}`grossencharacterData_congr`). It
+has degree $`[K : \mathbb{Q}]`, first coefficient $`1` and average coefficient growth. The card of a
 presentation of the inverse character is the dual card
-(`grossencharacterData_of_toHeckeCharacter_eq_inv`), so its
-unitary completion is the reflected one and its root number is the conjugate. When the unitary
-part is trivial the card is the Dedekind zeta card away from the coefficient at zero
-(`grossencharacterData_eqOffZero_dedekindZetaData`), its root number is `1`, and its completion
-is `completedDedekindZeta`.
+({forward (full := TauCeti.LFunctions.grossencharacterData_of_toHeckeCharacter_eq_inv)}`grossencharacterData_of_toHeckeCharacter_eq_inv`),
+so its unitary completion is the reflected one and its root number is the conjugate. When the
+unitary part is trivial the card is the Dedekind zeta card away from the coefficient at zero
+({forward (full := TauCeti.LFunctions.grossencharacterData_eqOffZero_dedekindZetaData)}`grossencharacterData_eqOffZero_dedekindZetaData`),
+its root number is $`1`, and its completion is
+{forward_lean (ns := TauCeti.LFunctions.Grossencharacter)}`completedDedekindZeta`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.grossencharacterData`: the analytic card of a Grossencharacter.
-* `TauCeti.LFunctions.Grossencharacter.unitaryCompletion`,
-  `TauCeti.LFunctions.Grossencharacter.rootNumber`: its completed function and root number.
-* `TauCeti.LFunctions.Grossencharacter.completed`: the full completion, recentred at the shift.
+* {forward}`TauCeti.LFunctions.grossencharacterData`: the analytic card of a Grossencharacter.
+* {forward}`TauCeti.LFunctions.Grossencharacter.unitaryCompletion`,
+  {forward}`TauCeti.LFunctions.Grossencharacter.rootNumber`: its completed function and root number.
+* {forward}`TauCeti.LFunctions.Grossencharacter.completed`: the full completion, recentred at the
+  shift.
 
 ## Main results
 
-* `TauCeti.LFunctions.grossencharacterData_conductor`, `grossencharacterData_gammaFactor`,
-  `grossencharacterData_degree`, `grossencharacterData_coeff_one`: the data of the card.
-* `TauCeti.LFunctions.grossencharacterData_hasAverageCoefficientGrowth`.
-* `TauCeti.LFunctions.grossencharacterData_congr`: the card is a function of the Hecke character.
-* `TauCeti.LFunctions.grossencharacterData_of_toHeckeCharacter_eq_inv`: the inverse character has
-  the dual card.
-* `TauCeti.LFunctions.grossencharacterData_eqOffZero_dedekindZetaData`: a trivial unitary part
-  gives the Dedekind zeta card.
+* {forward}`TauCeti.LFunctions.grossencharacterData_conductor`,
+  {forward (full := TauCeti.LFunctions.grossencharacterData_gammaFactor)}`grossencharacterData_gammaFactor`,
+  {forward (full := TauCeti.LFunctions.grossencharacterData_degree)}`grossencharacterData_degree`,
+  {forward (full := TauCeti.LFunctions.grossencharacterData_coeff_one)}`grossencharacterData_coeff_one`:
+  the data of the card.
+* {forward}`TauCeti.LFunctions.grossencharacterData_hasAverageCoefficientGrowth`.
+* {forward}`TauCeti.LFunctions.grossencharacterData_congr`: the card is a function of the Hecke
+  character.
+* {forward}`TauCeti.LFunctions.grossencharacterData_of_toHeckeCharacter_eq_inv`: the inverse
+  character has the dual card.
+* {forward}`TauCeti.LFunctions.grossencharacterData_eqOffZero_dedekindZetaData`: a trivial unitary
+  part gives the Dedekind zeta card.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§7–8.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§7–8.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1.
 -/
 
 public section
@@ -85,8 +103,8 @@ open GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
-/-- The conductor `|d_K| N(𝔣₀)` of the card of a Hecke character, `𝔣₀` its finite conductor, as
-a positive natural number. -/
+/-- The conductor $`|d_K| N(\mathfrak{f}_0)` of the card of a Hecke character, $`\mathfrak{f}_0` its
+finite conductor, as a positive natural number. -/
 private def cardConductor (φ : HeckeCharacter K) : ℕ+ :=
   ⟨(discr K).natAbs * Ideal.absNorm φ.finiteConductor,
     Nat.mul_pos (Int.natAbs_pos.mpr (discr_ne_zero K))
@@ -98,13 +116,13 @@ private theorem coe_cardConductor (φ : HeckeCharacter K) :
   (rfl)
 
 open scoped Classical in
-/-- **The analytic card of a Grossencharacter** `χ` is the card of its unitary part at the
+/-- *The analytic card of a Grossencharacter* {lean}`χ` is the card of its unitary part at the
 conductor (Neukirch VII §8): coefficients the norm-regrouped primitive unitary ideal weight,
-conductor `|d_K| N(𝔣₀)` with `𝔣₀` the finite conductor, real gamma shifts the parities `ε_w` of
-the archimedean restriction, complex gamma shifts `|n_τ - n_{conj τ}| / 2`, and simple poles at
-`0` and `1` exactly when the unitary part is trivial. Its completed function and root number
-are those of `AnalyticLFunctionData.ofSeries`, both `0` when the completed series has no
-continuation. -/
+conductor $`|d_K| N(\mathfrak{f}_0)` with $`\mathfrak{f}_0` the finite conductor, real gamma shifts
+the parities $`\varepsilon_w` of the archimedean restriction, complex gamma shifts
+$`|n_{\tau} - n_{\operatorname{conj}(\tau)}| / 2`, and simple poles at $`0` and $`1` exactly when
+the unitary part is trivial. Its completed function and root number are those of
+{name}`AnalyticLFunctionData.ofSeries`, both $`0` when the completed series has no continuation. -/
 def grossencharacterData (χ : Grossencharacter K 𝔪) : AnalyticLFunctionData :=
   AnalyticLFunctionData.ofSeries
     (normCoeff K χ.toHeckeCharacter.unitaryIdealWeight.toIdealArithmeticFunction)
@@ -128,8 +146,8 @@ theorem grossencharacterData_coeff (n : ℕ) :
       normCoeff K χ.toHeckeCharacter.unitaryIdealWeight.toIdealArithmeticFunction n := by
   rw [grossencharacterData, AnalyticLFunctionData.ofSeries_coeff]
 
-/-- The conductor of the card is `|d_K|` times the norm of the finite part of the presentation
-conductor `χ.conductor`, which is the finite conductor of the Hecke character. -/
+/-- The conductor of the card is $`|d_K|` times the norm of the finite part of the presentation
+conductor {lean}`χ.conductor`, which is the finite conductor of the Hecke character. -/
 @[simp]
 theorem grossencharacterData_conductor :
     ((grossencharacterData χ).conductor : ℕ) =
@@ -138,8 +156,8 @@ theorem grossencharacterData_conductor :
     Grossencharacter.finitePart_conductor]
 
 open scoped Classical in
-/-- The real gamma shifts are the parities `ε_w` of the archimedean restriction at the real
-places. -/
+/-- The real gamma shifts are the parities $`\varepsilon_w` of the archimedean restriction at the
+real places. -/
 @[simp]
 theorem grossencharacterData_gammaR :
     (grossencharacterData χ).gammaR =
@@ -157,7 +175,7 @@ theorem grossencharacterData_gammaC :
   rw [grossencharacterData, AnalyticLFunctionData.ofSeries_gammaC]
 
 open scoped Classical in
-/-- The card records simple poles at `0` and `1` exactly when the unitary part is trivial. -/
+/-- The card records simple poles at $`0` and $`1` exactly when the unitary part is trivial. -/
 @[simp]
 theorem grossencharacterData_polarOrder :
     (grossencharacterData χ).polarOrder =
@@ -166,8 +184,9 @@ theorem grossencharacterData_polarOrder :
   rw [grossencharacterData, AnalyticLFunctionData.ofSeries_polarOrder]
 
 open scoped Classical in
-/-- The gamma factor of the card is `∏_{w real} Γ_ℝ(s + P_w) ∏_{w complex} Γ_ℂ(s + P_w / 2)`, with
-`P_w = χ.harmonicExponent w`. -/
+/-- The gamma factor of the card is
+$`\prod_{w \text{ real}} \Gamma_{\mathbb{R}}(s + P_w) \prod_{w \text{ complex}} \Gamma_{\mathbb{C}}(s + P_w / 2)`,
+with $`P_w` given by {lean}`χ.harmonicExponent` at $`w`. -/
 @[simp]
 theorem grossencharacterData_gammaFactor (s : ℂ) :
     (grossencharacterData χ).gammaFactor s =
@@ -178,7 +197,7 @@ theorem grossencharacterData_gammaFactor (s : ℂ) :
     Finset.prod_eq_multiset_prod]
 
 /-- The completed function of the card is the canonical continuation of its completed series from
-`Re s > 1`. -/
+$`\operatorname{Re} s > 1`. -/
 theorem grossencharacterData_completed :
     (grossencharacterData χ).completed =
       meromorphicContinuation 1 fun s ↦
@@ -189,27 +208,27 @@ theorem grossencharacterData_completed :
   rw [grossencharacterData, AnalyticLFunctionData.ofSeries_completed]
   simp only [coe_cardConductor, Nat.cast_mul, Grossencharacter.finitePart_conductor]
 
-/-- The card has degree `[K : ℚ]`: one real gamma factor per real place and one complex gamma
-factor, counting twice, per complex place. -/
+/-- The card has degree $`[K : \mathbb{Q}]`: one real gamma factor per real place and one complex
+gamma factor, counting twice, per complex place. -/
 @[simp]
 theorem grossencharacterData_degree :
     (grossencharacterData χ).degree = Module.finrank ℚ K := by
   simpa [AnalyticLFunctionData.degree_def] using card_add_two_mul_card_eq_rank K
 
-/-- The first coefficient of the card is `1`, the weight of the unit ideal. -/
+/-- The first coefficient of the card is $`1`, the weight of the unit ideal. -/
 theorem grossencharacterData_coeff_one : (grossencharacterData χ).coeff 1 = 1 := by
   rw [grossencharacterData_coeff, normCoeff_apply_one,
     UnitaryIdealWeight.toIdealArithmeticFunction_eq_val,
     MultiplicativeIdealWeight.toIdealArithmeticFunction_apply]
   exact map_one _
 
-/-- The completed function of the card is in meromorphic normal form on `ℂ`. -/
+/-- The completed function of the card is in meromorphic normal form on $`\mathbb{C}`. -/
 theorem meromorphicNFOn_grossencharacterData_completed :
     MeromorphicNFOn (grossencharacterData χ).completed Set.univ :=
   AnalyticLFunctionData.meromorphicNFOn_ofSeries_completed _ _ _ _ _
 
-/-- **Average coefficient growth.** The `n`-th coefficient is a sum of values of absolute value at
-most `1` over the integral ideals of norm `n`, so the partial sums of the absolute coefficients
+/-- *Average coefficient growth.* The $`n`-th coefficient is a sum of values of absolute value at
+most $`1` over the integral ideals of norm $`n`, so the partial sums of the absolute coefficients
 are at most the ideal counts. -/
 theorem grossencharacterData_hasAverageCoefficientGrowth :
     (grossencharacterData χ).HasAverageCoefficientGrowth := by
@@ -228,7 +247,7 @@ end Fields
 
 /-! ### Independence of the presentation -/
 
-/-- **The card is a function of the Hecke character alone**: it does not see the presentation
+/-- *The card is a function of the Hecke character alone*: it does not see the presentation
 modulus. -/
 theorem grossencharacterData_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) :
@@ -244,9 +263,10 @@ theorem grossencharacterData_primitive (χ : Grossencharacter K 𝔪) :
 
 /-! ### The inverse character and the dual card -/
 
-/-- **The inverse character has the dual card.** If `ψ` presents the inverse of the Hecke
-character of `χ`, the card of `ψ` has the conjugate coefficients, the same conductor and gamma
-shifts, the reflected completed function `s ↦ conj Λ(conj s)` and the conjugate root number: the
+/-- *The inverse character has the dual card.* If {lean}`ψ` presents the inverse of the Hecke
+character of {lean}`χ`, the card of {lean}`ψ` has the conjugate coefficients, the same conductor and
+gamma shifts, the reflected completed function
+$`s \mapsto \operatorname{conj}(\Lambda(\operatorname{conj}(s)))` and the conjugate root number: the
 unitary part of the inverse is the conjugate of the unitary part, and inversion keeps the finite
 conductor and every harmonic exponent. -/
 theorem grossencharacterData_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
@@ -274,11 +294,11 @@ theorem grossencharacterData_inverse (χ : Grossencharacter K 𝔪) :
 
 /-! ### A trivial unitary part -/
 
-/-- **A trivial unitary part gives the Dedekind zeta card**, away from the coefficient at zero:
-the coefficients count the ideals of each norm, the finite conductor is `𝓞_K`, every gamma shift
-is `0`, and the completed series is that of `ζ_K`, so its continuation is
-`completedDedekindZeta K` and its root number is `1`. The two cards differ at the coefficient at
-zero, which `LSeries` does not read. -/
+/-- *A trivial unitary part gives the Dedekind zeta card*, away from the coefficient at zero: the
+coefficients count the ideals of each norm, the finite conductor is $`\mathcal{O}_K`, every gamma
+shift is $`0`, and the completed series is that of $`\zeta_K`, so its continuation is
+{lean}`completedDedekindZeta K` and its root number is $`1`. The two cards differ at the coefficient
+at zero, which {name}`LSeries` does not read. -/
 theorem grossencharacterData_eqOffZero_dedekindZetaData (χ : Grossencharacter K 𝔪)
     (h : χ.toHeckeCharacter.unitaryPart = 1) :
     (grossencharacterData χ).EqOffZero (dedekindZetaData K) := by
@@ -320,42 +340,42 @@ theorem grossencharacterData_eqOffZero_dedekindZetaData (χ : Grossencharacter K
 
 namespace Grossencharacter
 
-/-- **The unitary completion** of a Grossencharacter: the completed function of its card, the
-completed L-function `Λ(χ_u, s)` of the unitary part at the conductor. -/
+/-- *The unitary completion* of a Grossencharacter: the completed function of its card, the
+completed L-function $`\Lambda(\chi_u, s)` of the unitary part at the conductor. -/
 def unitaryCompletion (χ : Grossencharacter K 𝔪) : ℂ → ℂ :=
   (grossencharacterData χ).completed
 
-/-- **The root number** of a Grossencharacter: the root number of its card. -/
+/-- *The root number* of a Grossencharacter: the root number of its card. -/
 def rootNumber (χ : Grossencharacter K 𝔪) : ℂ :=
   (grossencharacterData χ).rootNumber
 
-/-- **The full completion** of a Grossencharacter, recentred at the ideal-side shift `σ`:
-`Λ(χ, s) = Λ(χ_u, s - σ)`. It is not the completed function of an analytic card when `σ ≠ 0`: its
-critical line is `Re s = 1/2 + σ`. -/
+/-- *The full completion* of a Grossencharacter, recentred at the ideal-side shift $`\sigma`:
+$`\Lambda(\chi, s) = \Lambda(\chi_u, s - \sigma)`. It is not the completed function of an analytic
+card when $`\sigma \ne 0`: its critical line is $`\operatorname{Re} s = 1/2 + \sigma`. -/
 def completed (χ : Grossencharacter K 𝔪) (s : ℂ) : ℂ :=
   χ.unitaryCompletion (s - χ.idealShift)
 
-/-- The defining equation of `Grossencharacter.unitaryCompletion`. -/
+/-- The defining equation of {name}`Grossencharacter.unitaryCompletion`. -/
 theorem unitaryCompletion_def (χ : Grossencharacter K 𝔪) :
     χ.unitaryCompletion = (grossencharacterData χ).completed :=
   (rfl)
 
-/-- The defining equation of `Grossencharacter.rootNumber`. -/
+/-- The defining equation of {name}`Grossencharacter.rootNumber`. -/
 theorem rootNumber_def (χ : Grossencharacter K 𝔪) :
     χ.rootNumber = (grossencharacterData χ).rootNumber :=
   (rfl)
 
-/-- The defining equation of `Grossencharacter.completed`. -/
+/-- The defining equation of {name}`Grossencharacter.completed`. -/
 theorem completed_def (χ : Grossencharacter K 𝔪) (s : ℂ) :
     χ.completed s = χ.unitaryCompletion (s - χ.idealShift) :=
   (rfl)
 
-/-- The root number is `Λ(χ_u, 2) / conj Λ(χ_u, -1)`. -/
+/-- The root number is $`\Lambda(\chi_u, 2) / \operatorname{conj}(\Lambda(\chi_u, -1))`. -/
 theorem rootNumber_eq_div (χ : Grossencharacter K 𝔪) :
     χ.rootNumber = χ.unitaryCompletion 2 / conj (χ.unitaryCompletion (-1)) :=
   AnalyticLFunctionData.ofSeries_rootNumber _ _ _ _ _
 
-/-- The unitary completion is in meromorphic normal form on `ℂ`. -/
+/-- The unitary completion is in meromorphic normal form on $`\mathbb{C}`. -/
 theorem meromorphicNFOn_unitaryCompletion (χ : Grossencharacter K 𝔪) :
     MeromorphicNFOn χ.unitaryCompletion Set.univ :=
   meromorphicNFOn_grossencharacterData_completed χ
@@ -396,8 +416,8 @@ theorem rootNumber_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪} {ψ
     AnalyticLFunctionData.dual_rootNumber,
     rootNumber_def]
 
-/-- The full completion of a presentation of the inverse character, whose shift is `-σ`, is the
-reflection of the full completion with the argument moved by `2σ`. -/
+/-- The full completion of a presentation of the inverse character, whose shift is $`-\sigma`, is
+the reflection of the full completion with the argument moved by $`2\sigma`. -/
 theorem completed_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) (s : ℂ) :
     ψ.completed s = conj (χ.completed (conj s + 2 * χ.idealShift)) := by
@@ -416,7 +436,7 @@ theorem unitaryCompletion_eq_completedDedekindZeta (χ : Grossencharacter K 𝔪
   (grossencharacterData_eqOffZero_dedekindZetaData χ h).completed_eq.trans
     (dedekindZetaData_completed K)
 
-/-- If the unitary part is trivial, the root number is `1`. -/
+/-- If the unitary part is trivial, the root number is $`1`. -/
 theorem rootNumber_eq_one_of_unitaryPart_eq_one (χ : Grossencharacter K 𝔪)
     (h : χ.toHeckeCharacter.unitaryPart = 1) :
     χ.rootNumber = 1 :=

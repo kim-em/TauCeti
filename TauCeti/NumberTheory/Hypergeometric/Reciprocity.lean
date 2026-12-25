@@ -9,19 +9,26 @@ public import TauCeti.NumberTheory.Hypergeometric.CyclotomicData
 public import TauCeti.Algebra.Polynomial.Reverse
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Adjacency
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Reflect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocity of hypergeometric cyclotomic products
 
-Inverting a local monodromy operator reverses its characteristic polynomial up to
-normalization. For each of the two cyclotomic products the sign comes entirely from
-the copies of `X - 1`. The corresponding symmetry of the parameters under negation
-is `CyclotomicData.neg_toParameters` in the dictionary.
+Inverting a local monodromy operator reverses its characteristic polynomial up to normalization. For
+each of the two cyclotomic products the sign comes entirely from the copies of $`X - 1`. The
+corresponding symmetry of the parameters under negation is
+{name (scope := "TauCeti.NumberTheory.Hypergeometric.Dictionary")}`CyclotomicData.neg_toParameters`
+in the dictionary.
 
-* `reverse_phiA` and `reverse_phiB` give the signed reversal laws over any commutative ring.
-* `eval_one_phiA` and `eval_one_phiB` compute the values at one from the prime powers
-  among the indices, with multiplicity. Over a field of characteristic zero they detect
-  whether the corresponding operator has eigenvalue one.
+* {forward (full := TauCeti.Hypergeometric.CyclotomicData.reverse_phiA)}`reverse_phiA` and
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.reverse_phiB)}`reverse_phiB` give the
+  signed reversal laws over any commutative ring.
+* {forward (full := TauCeti.Hypergeometric.CyclotomicData.eval_one_phiA)}`eval_one_phiA` and
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.eval_one_phiB)}`eval_one_phiB` compute the
+  values at one from the prime powers among the indices, with multiplicity. Over a field of
+  characteristic zero they detect whether the corresponding operator has eigenvalue one.
 -/
 
 public section
@@ -81,7 +88,7 @@ theorem eval_one_phiB :
       ((D.B.map (cycloAdjIndex 1)).prod : ℕ) := by
   simpa only [phiA_swap, swap_A] using D.swap.eval_one_phiA R
 
-/-- The factor `X - 1` forces vanishing in every characteristic. -/
+/-- The factor $`X - 1` forces vanishing in every characteristic. -/
 @[simp]
 theorem eval_one_phiA_eq_zero_of_one_mem_A (h : 1 ∈ D.A) : (D.phiA R).eval 1 = 0 := by
   rw [eval_one_phiA, Multiset.prod_eq_zero (Multiset.mem_map.mpr ⟨1, h, cycloAdjIndex_self _⟩),

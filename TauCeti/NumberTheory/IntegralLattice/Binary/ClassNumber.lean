@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Binary.Isometry
 public import TauCeti.NumberTheory.IntegralLattice.ClassNumber
 public import TauCeti.NumberTheory.BinaryQuadraticForm.FiniteClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the class number of a binary lattice
@@ -17,35 +20,37 @@ signature. This is the rank-two case of the finiteness of the class number, and 
 special to rank two: it runs through the binary norm form rather than through reduction of
 definite forms or strong approximation.
 
-A carrier basis `b` of a rank-two lattice `L` gives the norm form `A x² + 2B x y + C y²`
-(`TauCeti.IntegralLattice.binaryNormForm`) of discriminant `-4 det L`, and lattices with bases of
-equal norm forms are isometric (`TauCeti.IntegralLattice.exists_isometry_map_basis_iff`). Changing
-`b` by `γ : SL(2, ℤ)` changes the norm form to a properly equivalent one, and every properly
-equivalent form arises in this way (`TauCeti.IntegralLattice.exists_binaryNormForm_eq_smul`). For
-a nonzero discriminant finitely many forms represent every proper class
-(`TauCeti.BinaryQuadraticForm.exists_finset_forall_exists_smul_mem`): Lagrange reduced forms for a
-nonsquare discriminant, triangular forms for a square one. Hence finitely many norm forms represent
-all rank-two lattices of a given nonzero determinant, and all lattices in one genus have the rank
-and the determinant of `L`.
+A carrier basis $`b` of a rank-two lattice $`L` gives the norm form $`A x^2 + 2B x y + C y^2`
+({name}`TauCeti.IntegralLattice.binaryNormForm`) of discriminant $`-4 \det L`, and lattices with
+bases of equal norm forms are isometric
+({name}`TauCeti.IntegralLattice.exists_isometry_map_basis_iff`). Changing $`b` by
+$`\gamma : \operatorname{SL}(2, \mathbb{Z})` changes the norm form to a properly equivalent one, and
+every properly equivalent form arises in this way
+({name}`TauCeti.IntegralLattice.exists_binaryNormForm_eq_smul`). For a nonzero discriminant finitely
+many forms represent every proper class
+({name}`TauCeti.BinaryQuadraticForm.exists_finset_forall_exists_smul_mem`): Lagrange reduced forms
+for a nonsquare discriminant, triangular forms for a square one. Hence finitely many norm forms
+represent all rank-two lattices of a given nonzero determinant, and all lattices in one genus have
+the rank and the determinant of $`L`.
 
-The statement covers indefinite binary lattices, isotropic or not, where reduction of definite
-forms does not apply, and it agrees with `TauCeti.IntegralLattice.IsPosDef.finite_genusClasses`
-for definite ones.
+The statement covers indefinite binary lattices, isotropic or not, where reduction of definite forms
+does not apply, and it agrees with {name}`TauCeti.IntegralLattice.IsPosDef.finite_genusClasses` for
+definite ones.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_finset_forall_exists_binaryNormForm_mem`: a finite set of binary
-  forms contains a norm form of every rank-two lattice of a given nonzero determinant.
-* `TauCeti.IntegralLattice.finite_of_pairwise_isEmpty_isometry_of_finrank_eq_two`: a family of
-  pairwise non-isometric rank-two lattices of one nonzero determinant is finite.
-* `TauCeti.IntegralLattice.finite_genusClasses_of_finrank_eq_two`: the genus of a nondegenerate
-  rank-two lattice contains finitely many classes.
+* {forward}`TauCeti.IntegralLattice.exists_finset_forall_exists_binaryNormForm_mem`: a finite set of
+  binary forms contains a norm form of every rank-two lattice of a given nonzero determinant.
+* {forward}`TauCeti.IntegralLattice.finite_of_pairwise_isEmpty_isometry_of_finrank_eq_two`: a family
+  of pairwise non-isometric rank-two lattices of one nonzero determinant is finite.
+* {forward}`TauCeti.IntegralLattice.finite_genusClasses_of_finrank_eq_two`: the genus of a
+  nondegenerate rank-two lattice contains finitely many classes.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 13, for binary forms of arbitrary
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 13, for binary forms of arbitrary
   discriminant and the class number of a binary lattice.
-* D. A. Cox, *Primes of the Form x² + ny²*, §2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2.
 -/
 
 public section
@@ -56,9 +61,9 @@ namespace TauCeti.IntegralLattice
 
 universe u
 
-/-- **Finitely many norm forms represent all rank-two lattices of a given nonzero determinant.**
-For `d ≠ 0` there is a finite set `S` of binary quadratic forms such that every integral lattice
-of rank two and determinant `d`, in any rational space, has a norm form in `S`. -/
+/-- *Finitely many norm forms represent all rank-two lattices of a given nonzero determinant.*
+For $`d \ne 0` there is a finite set $`S` of binary quadratic forms such that every integral lattice
+of rank two and determinant {lean}`d`, in any rational space, has a norm form in $`S`. -/
 theorem exists_finset_forall_exists_binaryNormForm_mem {d : ℤ} (hd : d ≠ 0) :
     ∃ S : Finset (BinaryQuadraticForm ℤ), ∀ {V : Type u} [AddCommGroup V] [Module ℚ V]
       (L : IntegralLattice V), finrank ℤ L = 2 → L.determinant = d →
@@ -71,8 +76,8 @@ theorem exists_finset_forall_exists_binaryNormForm_mem {d : ℤ} (hd : d ≠ 0) 
   obtain ⟨b', -, hb'⟩ := L.exists_binaryNormForm_eq_smul b γ
   exact ⟨b', hb' ▸ hγ⟩
 
-/-- **There are finitely many classes of rank-two lattices of a given nonzero determinant.** A
-family of pairwise non-isometric integral lattices of rank two and determinant `d ≠ 0` is finite.
+/-- *There are finitely many classes of rank-two lattices of a given nonzero determinant.* A
+family of pairwise non-isometric integral lattices of rank two and determinant $`d \ne 0` is finite.
 No definiteness is assumed. -/
 theorem finite_of_pairwise_isEmpty_isometry_of_finrank_eq_two {ι : Type*} {V : ι → Type u}
     [∀ i, AddCommGroup (V i)] [∀ i, Module ℚ (V i)] (L : ∀ i, IntegralLattice (V i)) {d : ℤ}
@@ -87,9 +92,9 @@ theorem finite_of_pairwise_isEmpty_isometry_of_finrank_eq_two {ι : Type*} {V : 
 
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 
-/-- **The genus of a nondegenerate binary lattice contains finitely many classes.** The lattices
-in the genus of `L` have the rank and the determinant of `L`. No definiteness is assumed, so this
-covers indefinite binary lattices, isotropic or anisotropic. -/
+/-- *The genus of a nondegenerate binary lattice contains finitely many classes.* The lattices in
+the genus of {lean}`L` have the rank and the determinant of {lean}`L`. No definiteness is assumed,
+so this covers indefinite binary lattices, isotropic or anisotropic. -/
 theorem finite_genusClasses_of_finrank_eq_two {L : IntegralLattice V} [L.IsNondegenerate]
     (h2 : finrank ℤ L = 2) : L.genusClasses.Finite := by
   have hgen (c : L.genusClasses) : L.SameGenus c.val.out := mem_genusClasses_iff.mp c.property

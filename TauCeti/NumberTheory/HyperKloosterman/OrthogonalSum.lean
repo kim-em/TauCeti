@@ -10,63 +10,72 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.GroupWithZero.Units
 import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even orthogonal exponential sums
 
-For a finite commutative ring `R`, an additive character `ψ : AddChar R K`, `n ≥ 1` and a unit
-`a` of `R`, the even orthogonal exponential sum is
+For a finite commutative ring $`R`, an additive character $`\psi` of type {name}`AddChar` $`R` $`K`,
+$`n \ge 1` and a unit $`a` of $`R`, the even orthogonal exponential sum is
 
-  `U_n(ψ, a) = ∑_{x₁, …, x_{2n} ∈ Rˣ} ψ (x₁ + ⋯ + x_{2n} + a (x₁ + x₂) / (x₁ ⋯ x_{2n}))`.
+  $`U_n(\psi, a) = \sum_{x_1, \ldots, x_{2n} \in R^\times} \psi(x_1 + \cdots + x_{2n} + a (x_1 + x_2) / (x_1 \cdots x_{2n}))`.
 
-Over a finite field `F` the shifted sums `U_n(ψ, a) - #F`, multiplied in odd characteristic by a
-quadratic Gauss sum, are, up to normalization, the Frobenius traces of the standard
-representation of the odd orthogonal Bessel F-isocrystal of Xu and Zhu. Their comparison with
-the hyper-Kloosterman sums `Kl_k(ψ, r) = ∑_{x₁ ⋯ xₖ = r} ψ (x₁ + ⋯ + xₖ)` starts from an
-elementary convolution identity. The two distinguished variables give the square of a classical
-Kloosterman sum,
+Over a finite field $`F` the shifted sums $`U_n(\psi, a) - \#F`, multiplied in odd characteristic by
+a quadratic Gauss sum, are, up to normalization, the Frobenius traces of the standard representation
+of the odd orthogonal Bessel F-isocrystal of Xu and Zhu. Their comparison with the hyper-Kloosterman
+sums $`\operatorname{Kl}_k(\psi, r) = \sum_{x_1 \cdots x_k = r} \psi (x_1 + \cdots + x_k)` starts
+from an elementary convolution identity. The two distinguished variables give the square of a
+classical Kloosterman sum,
 
-  `Kl₂(ψ, u)² = ∑_{x₁, x₂ ∈ Rˣ} ψ (x₁ + x₂ + u (x₁ + x₂) / (x₁ x₂))`,
+  $`\operatorname{Kl}_2(\psi, u)^2 = \sum_{x_1, x_2 \in R^x} \psi (x_1 + x_2 + u (x_1 + x_2) / (x_1 x_2))`,
 
-and substituting `u = a / (x₃ ⋯ x_{2n})` gives
+and substituting $`u = a / (x_3 \cdots x_{2n})` gives
 
-  `U_n(ψ, a) = ∑_{u ∈ Rˣ} Kl₂(ψ, u)² Kl_{2n-2}(ψ, u⁻¹ a)`.
+  $`U_n(\psi, a) = \sum_{u \in R^x} \operatorname{Kl}_2(\psi, u)^2 \operatorname{Kl}_{2n-2}(\psi, u^{-1} a)`.
 
-In particular `U₁(ψ, a) = Kl₂(ψ, a)²`. Over a finite field `F` and for a nontrivial `ψ`, the
-hyper-Kloosterman sums of rank `2n - 2` add up to `(-1) ^ (2n - 2) = 1`, which gives
+In particular $`U_1(\psi, a) = \operatorname{Kl}_2(\psi, a)^2`. Over a finite field $`F` and for a
+nontrivial $`\psi`, the hyper-Kloosterman sums of rank $`2n - 2` add up to $`(-1)^{2n - 2} = 1`,
+which gives
 
-  `U_n(ψ, a) - #F = ∑_{u ∈ Fˣ} (Kl₂(ψ, u)² - #F) Kl_{2n-2}(ψ, u⁻¹ a)`.
+  $`U_n(\psi, a) - \#F = \sum_{u \in F^\times} (\operatorname{Kl}_2(\psi, u)^2 - \#F) \operatorname{Kl}_{2n-2}(\psi, u^{-1} a)`.
 
-Together with the convolution `Kl_{2n+1} = Kl₃ * Kl_{2n-2}` of hyper-Kloosterman sums
-(`TauCeti.hyperKloosterman_add`), this reduces the identity `U_n(ψ, a) - #F = Kl_{2n+1}(ψ, a)`,
-which holds in characteristic two for the trace character, to its case `n = 1`, Carlitz's
-identity `Kl₂(ψ, a)² - #F = Kl₃(ψ, a)`.
+Together with the convolution
+$`\operatorname{Kl}_{2n+1} = \operatorname{Kl}_3 \cdot \operatorname{Kl}_{2n-2}` of
+hyper-Kloosterman sums ({name}`TauCeti.hyperKloosterman_add`), this reduces the identity
+$`U_n(\psi, a) - \#F = \operatorname{Kl}_{2n+1}(\psi, a)`, which holds in characteristic two for the
+trace character, to its case $`n = 1`, Carlitz's identity
+$`\operatorname{Kl}_2(\psi, a)^2 - \#F = \operatorname{Kl}_3(\psi, a)`.
 
 ## Main definitions
 
-* `TauCeti.orthogonalSum R n ψ a`: the even orthogonal exponential sum `U_n(ψ, a)`.
+* {forward_lean}`TauCeti.orthogonalSum R n ψ a`: the even orthogonal exponential sum
+  $`U_n(\psi, a)`.
 
 ## Main statements
 
-* `TauCeti.sq_hyperKloosterman_two`: the square of a classical Kloosterman sum as a sum over two
-  units.
-* `TauCeti.orthogonalSum_eq_sum_sq_mul_hyperKloosterman`: the convolution identity
-  `U_n(ψ, a) = ∑_u Kl₂(ψ, u)² Kl_{2n-2}(ψ, u⁻¹ a)`.
-* `TauCeti.orthogonalSum_one`: `U₁(ψ, a) = Kl₂(ψ, a)²`.
-* `TauCeti.orthogonalSum_sub_card_eq_sum`: over a finite field, for a nontrivial `ψ`,
-  `U_n(ψ, a) - #F = ∑_u (Kl₂(ψ, u)² - #F) Kl_{2n-2}(ψ, u⁻¹ a)`.
-* `TauCeti.orthogonalSum_sub_card_eq_hyperKloosterman_of_one`: if
-  `U₁(ψ, u) - #F = Kl₃(ψ, u)` for every unit `u`, then `U_n(ψ, a) - #F = Kl_{2n+1}(ψ, a)` for
-  every `n ≥ 1`.
-* `TauCeti.sq_hyperKloosterman_two_sub_card_eq_one_add_sum`: over a finite field, for a
-  nontrivial `ψ`, `Kl₂(ψ, a)² - #F = 1 + ∑_{s ∈ Fˣ} ∑_{z ∈ F} ψ (s + a / (s z (1 - z)))`, the
-  common first step of the comparisons of `Kl₂(ψ, a)² - #F` with sums of rank three.
+* {forward}`TauCeti.sq_hyperKloosterman_two`: the square of a classical Kloosterman sum as a sum
+  over two units.
+* {forward}`TauCeti.orthogonalSum_eq_sum_sq_mul_hyperKloosterman`: the convolution identity
+  $`U_n(\psi, a) = \sum_u \operatorname{Kl}_2(\psi, u)^2 \operatorname{Kl}_{2n-2}(\psi, u^{-1} a)`.
+* {forward}`TauCeti.orthogonalSum_one`: $`U_1(\psi, a) = \operatorname{Kl}_2(\psi, a)^2`.
+* {forward}`TauCeti.orthogonalSum_sub_card_eq_sum`: over a finite field, for a nontrivial $`\psi`,
+  $`U_n(\psi, a) - \#F = \sum_u (\operatorname{Kl}_2(\psi, u)^2 - \#F) \operatorname{Kl}_{2n-2}(\psi, u^{-1} a)`.
+* {forward}`TauCeti.orthogonalSum_sub_card_eq_hyperKloosterman_of_one`: if
+  $`U_1(\psi, u) - \#F = \operatorname{Kl}_3(\psi, u)` for every unit $`u`, then
+  $`U_n(\psi, a) - \#F = \operatorname{Kl}_{2n+1}(\psi, a)` for every $`n \ge 1`.
+* {forward}`TauCeti.sq_hyperKloosterman_two_sub_card_eq_one_add_sum`: over a finite field, for a
+  nontrivial $`\psi`,
+  $`\operatorname{Kl}_2(\psi, a)^2 - \#F = 1 + \sum_{s \in F^\times} \sum_{z \in F} \psi(s + a / (s z (1 - z)))`,
+  the common first step of the comparisons of $`\operatorname{Kl}_2(\psi, a)^2 - \#F` with sums of
+  rank three.
 
 ## References
 
-* D. Xu and X. Zhu, *Bessel F-isocrystals for reductive groups*, Invent. Math. 227 (2022),
+* D. Xu and X. Zhu, _Bessel F-isocrystals for reductive groups_, Invent. Math. 227 (2022),
   997–1092, §1.2.9 and Corollary 5.3.11.
-* L. Carlitz, *A note on exponential sums*, Pacific J. Math. 30 (1969), 35–37, identity (4).
+* L. Carlitz, _A note on exponential sums_, Pacific J. Math. 30 (1969), 35–37, identity (4).
 -/
 
 public section
@@ -78,10 +87,10 @@ namespace TauCeti
 variable (R : Type*) [CommRing R] [Finite R] {K : Type*} [CommSemiring K]
 
 /-- The even orthogonal exponential sum
-`U_n(ψ, a) = ∑ ψ (x₁ + ⋯ + x_{2n} + a (x₁ + x₂) / (x₁ ⋯ x_{2n}))` over the `2n`-tuples of
-units of `R`, written with the two distinguished variables `x₁, x₂` first and the `2n - 2`
-others as a tuple `y`. It is meant for `n ≥ 1`; at `n = 0` the truncated subtraction leaves the
-two distinguished variables, and the sum is `U₁(ψ, a)`. -/
+$`U_n(\psi, a) = \sum \psi(x_1 + \cdots + x_{2n} + a (x_1 + x_2) / (x_1 \cdots x_{2n}))` over the
+$`2n`-tuples of units of {lean}`R`, written with the two distinguished variables $`x_1, x_2` first
+and the $`2n - 2` others as a tuple $`y`. It is meant for $`n \ge 1`; at $`n = 0` the truncated
+subtraction leaves the two distinguished variables, and the sum is $`U_1(\psi, a)`. -/
 noncomputable def orthogonalSum (n : ℕ) (ψ : AddChar R K) (a : Rˣ) : K := by
   classical
   letI := Fintype.ofFinite R
@@ -90,16 +99,17 @@ noncomputable def orthogonalSum (n : ℕ) (ψ : AddChar R K) (a : Rˣ) : K := by
 
 variable {R}
 
-/-- The defining sum of `orthogonalSum`, for any choice of the `Fintype` and decidability
-instances. -/
+/-- The defining sum of {name}`orthogonalSum`, for any choice of the {name}`Fintype` and
+decidability instances. -/
 theorem orthogonalSum_def [Fintype R] [DecidableEq R] (n : ℕ) (ψ : AddChar R K) (a : Rˣ) :
     orthogonalSum R n ψ a = ∑ x₁ : Rˣ, ∑ x₂ : Rˣ, ∑ y : Fin (2 * n - 2) → Rˣ,
       ψ (x₁ + x₂ + ∑ i, (y i : R) + a * (x₁ + x₂) * ((x₁ * x₂ * ∏ i, y i)⁻¹ : Rˣ)) := by
   unfold orthogonalSum
   congr!
 
-/-- The square of the classical Kloosterman sum `Kl₂(ψ, u) = ∑_{x ∈ Rˣ} ψ (x + u x⁻¹)` is the
-sum over pairs of units `∑_{x₁, x₂} ψ (x₁ + x₂ + u (x₁ + x₂) / (x₁ x₂))`. -/
+/-- The square of the classical Kloosterman sum
+$`\operatorname{Kl}_2(\psi, u) = \sum_{x \in R^\times} \psi(x + u x^{-1})` is the sum over pairs of
+units $`\sum_{x_1, x_2} \psi (x_1 + x_2 + u (x_1 + x_2) / (x_1 x_2))`. -/
 theorem sq_hyperKloosterman_two [Fintype R] [DecidableEq R] (ψ : AddChar R K) (u : Rˣ) :
     hyperKloosterman R 2 ψ u ^ 2 =
       ∑ x₁ : Rˣ, ∑ x₂ : Rˣ, ψ (x₁ + x₂ + u * (x₁ + x₂) * ((x₁ * x₂)⁻¹ : Rˣ)) := by
@@ -111,9 +121,10 @@ theorem sq_hyperKloosterman_two [Fintype R] [DecidableEq R] (ψ : AddChar R K) (
   linear_combination (-(u * ((x₂⁻¹ : Rˣ) : R))) * Units.mul_inv x₁ -
     (u * ((x₁⁻¹ : Rˣ) : R)) * Units.mul_inv x₂
 
-/-- **The convolution identity.** The even orthogonal sum is the convolution over `Rˣ` of the
-squared classical Kloosterman sums with the hyper-Kloosterman sums of rank `2n - 2`:
-`U_n(ψ, a) = ∑_{u ∈ Rˣ} Kl₂(ψ, u)² Kl_{2n-2}(ψ, u⁻¹ a)`. Here `u = a / (x₃ ⋯ x_{2n})`. -/
+/-- *The convolution identity.* The even orthogonal sum is the convolution over $`R^x` of the
+squared classical Kloosterman sums with the hyper-Kloosterman sums of rank $`2n - 2`:
+$`U_n(\psi, a) = \sum_{u \in R^x} \operatorname{Kl}_2(\psi, u)^2 \operatorname{Kl}_{2n-2}(\psi, u^{-1} a)`.
+Here $`u = a / (x_3 \cdots x_{2n})`. -/
 theorem orthogonalSum_eq_sum_sq_mul_hyperKloosterman [Fintype R] [DecidableEq R] (n : ℕ)
     (ψ : AddChar R K) (a : Rˣ) :
     orthogonalSum R n ψ a =
@@ -134,8 +145,8 @@ theorem orthogonalSum_eq_sum_sq_mul_hyperKloosterman [Fintype R] [DecidableEq R]
   simp only [Units.val_mul, mul_inv]
   ring
 
-/-- With no further variables, the even orthogonal sum `U₁(ψ, a)` is the square of the classical
-Kloosterman sum `Kl₂(ψ, a)`. -/
+/-- With no further variables, the even orthogonal sum $`U_1(\psi, a)` is the square of the
+classical Kloosterman sum $`\operatorname{Kl}_2(\psi, a)`. -/
 @[simp]
 theorem orthogonalSum_one (ψ : AddChar R K) (a : Rˣ) :
     orthogonalSum R 1 ψ a = hyperKloosterman R 2 ψ a ^ 2 := by
@@ -147,10 +158,10 @@ section Field
 
 variable {F : Type*} [Field F] {K : Type*} [CommRing K] [IsDomain K] {ψ : AddChar F K}
 
-/-- **The convolution identity, centered.** Over a finite field `F` and for a nontrivial `ψ`
-with values in a domain,
-`U_n(ψ, a) - #F = ∑_{u ∈ Fˣ} (Kl₂(ψ, u)² - #F) Kl_{2n-2}(ψ, u⁻¹ a)`: the hyper-Kloosterman sums
-of the even rank `2n - 2` add up to `1`. -/
+/-- *The convolution identity, centered.* Over a finite field {lean}`F` and for a nontrivial
+{lean}`ψ` with values in a domain,
+$`U_n(\psi, a) - \#F = \sum_{u \in F^\times} (\operatorname{Kl}_2(\psi, u)^2 - \#F) \operatorname{Kl}_{2n-2}(\psi, u^{-1} a)`:
+the hyper-Kloosterman sums of the even rank $`2n - 2` add up to $`1`. -/
 theorem orthogonalSum_sub_card_eq_sum [Fintype F] [DecidableEq F] (hψ : ψ ≠ 1) (n : ℕ)
     (a : Fˣ) :
     orthogonalSum F n ψ a - Nat.card F =
@@ -164,10 +175,11 @@ theorem orthogonalSum_sub_card_eq_sum [Fintype F] [DecidableEq F] (hψ : ψ ≠ 
   simp_rw [orthogonalSum_eq_sum_sq_mul_hyperKloosterman, sub_mul, sum_sub_distrib, ← mul_sum,
     hsum, mul_one]
 
-/-- **Reduction to the first orthogonal sum.** Over a finite field `F` and for `ψ` with values in
-a domain, if `U₁(ψ, u) - #F = Kl₃(ψ, u)` for every unit `u`, then
-`U_n(ψ, a) - #F = Kl_{2n+1}(ψ, a)` for every `n ≥ 1` and every unit `a`. In characteristic two
-the hypothesis is Carlitz's identity `Kl₂(ψ, u)² - #F = Kl₃(ψ, u)` for the trace character. -/
+/-- *Reduction to the first orthogonal sum.* Over a finite field {lean}`F` and for {lean}`ψ` with
+values in a domain, if $`U_1(\psi, u) - \#F = \operatorname{Kl}_3(\psi, u)` for every unit $`u`,
+then $`U_n(\psi, a) - \#F = \operatorname{Kl}_{2n+1}(\psi, a)` for every $`n \ge 1` and every unit
+{lean}`a`. In characteristic two the hypothesis is Carlitz's identity
+$`\operatorname{Kl}_2(\psi, u)^2 - \#F = \operatorname{Kl}_3(\psi, u)` for the trace character. -/
 theorem orthogonalSum_sub_card_eq_hyperKloosterman_of_one [Finite F]
     (h : ∀ u : Fˣ, orthogonalSum F 1 ψ u - Nat.card F = hyperKloosterman F 3 ψ u) {n : ℕ}
     (hn : 1 ≤ n) (a : Fˣ) :
@@ -183,8 +195,8 @@ theorem orthogonalSum_sub_card_eq_hyperKloosterman_of_one [Finite F]
   rw [orthogonalSum_sub_card_eq_sum hψ]
   simp_rw [← orthogonalSum_one, h]
 
-/-- The square of the classical Kloosterman sum, extended to all pairs of elements of `F` with
-`0⁻¹ = 0`: the pairs with a zero entry contribute `-1`. -/
+/-- The square of the classical Kloosterman sum, extended to all pairs of elements of {lean}`F` with
+$`0^{-1} = 0`: the pairs with a zero entry contribute $`-1`. -/
 private theorem sum_sum_add_mul_add_mul_inv [Fintype F] (hψ : ψ ≠ 1) (a : Fˣ) :
     ∑ x : F, ∑ y : F, ψ (x + y + a * (x + y) * (x * y)⁻¹) =
       hyperKloosterman F 2 ψ a ^ 2 - 1 := by
@@ -195,9 +207,10 @@ private theorem sum_sum_add_mul_add_mul_inv [Fintype F] (hψ : ψ ≠ 1) (a : F�
     Units.val_inv_eq_inv_val]
   ring
 
-/-- **The squared Kloosterman sum by sum and ratio.** Over a finite field `F` with `q` elements,
-for a nontrivial `ψ` with values in a domain and every unit `a`,
-`Kl₂(ψ, a)² - q = 1 + ∑_{s ∈ Fˣ} ∑_{z ∈ F} ψ (s + a / (s z (1 - z)))`, with `0⁻¹ = 0`. -/
+/-- *The squared Kloosterman sum by sum and ratio.* Over a finite field {lean}`F` with $`q`
+elements, for a nontrivial {lean}`ψ` with values in a domain and every unit {lean}`a`,
+$`\operatorname{Kl}_2(\psi, a)^2 - q = 1 + \sum_{s \in F^x} \sum_{z \in F} \psi (s + a / (s z (1 - z)))`,
+with $`0^{-1} = 0`. -/
 theorem sq_hyperKloosterman_two_sub_card_eq_one_add_sum [Fintype F] [DecidableEq F]
     (hψ : ψ ≠ 1) (a : Fˣ) :
     hyperKloosterman F 2 ψ a ^ 2 - Nat.card F =

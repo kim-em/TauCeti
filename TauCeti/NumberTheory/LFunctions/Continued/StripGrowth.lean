@@ -8,42 +8,50 @@ module
 public import TauCeti.NumberTheory.LFunctions.Continued.Convexity
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.Polynomial.AtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of continued and completed L-functions on vertical strips
 
-For an analytic L-function record `d` of degree `n` with conductor `N`, gamma factor `γ`,
-continued function `L = d.continuedL` and analytic conductor `𝔮 = d.analyticConductorAt`, this
-file turns the convexity bound into polynomial bounds on arbitrary vertical strips, above the
-poles.
+For an analytic L-function record $`d` of degree $`n` with conductor $`N`, gamma factor $`\gamma`,
+continued function $`L` given by {name}`TauCeti.LFunctions.AnalyticLFunctionData.continuedL` of $`d`
+and analytic conductor $`\mathfrak{q}` given by
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.analyticConductorAt` of $`d`, this file turns the
+convexity bound into polynomial bounds on arbitrary vertical strips, above the poles.
 
-* **Wide strips, uniformly in the conductor.** Fix `δ > 0` and a polynomial `P ≠ 0` clearing the
-  poles of `L` on `-δ ≤ Re s ≤ 1 + δ`, and let `T₀` exceed the heights of the roots of `P`. Then
-  `‖L(s)‖ ≤ C S 𝔮(s) ^ (deg P + 1/2 + δ)` on the whole half-plane `Re s ≥ -δ` at heights
-  `|Im s| ≥ T₀`, where `S = ∑ ‖a(k)‖ k ^ (-(1 + δ))`
-  (`exists_norm_continuedL_le_analyticConductorAt_rpow_of_le_abs_im`). The constant depends only
-  on `δ`, the degree, a bound for the gamma shifts, their margin in the right half-plane, `P`
-  and `T₀`, not on the conductor. Inside the convexity strip this is the convexity bound for the
-  pole-cleared function divided by `‖P(s)‖`, which stays bounded below at those heights; to the
-  right it is the bound of the Dirichlet series. Since `δ` is arbitrary, every closed strip
-  `[a, b]` is covered.
-* **Vertical-strip growth.** For a single record with Dirichlet agreement, meromorphic
-  continuation with exact poles, a functional equation and finite order, the polar polynomial
-  clears the poles of `L`, so `L`, the completed function `Λ(s) = N ^ (s/2) γ(s) L(s)` and the
-  entire completion all have vertical-strip growth (`hasVerticalStripGrowth_continuedL`,
-  `hasVerticalStripGrowth_completed`, `hasVerticalStripGrowth_entireCompletion`). The gamma
-  factor contributes at most a power of `|Im s|` on each strip.
-* **The completed function to the right of the strip.** On `1 < a ≤ Re s ≤ b`, `Λ` is bounded at
-  large height (`exists_norm_completed_le_of_one_lt`): the exponential decay of `γ` beats every
-  power of `|Im s|`. No such bound is uniform in an unbounded range of real parts, since
-  `Λ(2m)` is unbounded as `m → ∞`.
+* *Wide strips, uniformly in the conductor.* Fix $`\delta > 0` and a polynomial $`P \ne 0` clearing
+  the poles of $`L` on $`-\delta \le \operatorname{Re} s \le 1 + \delta`, and let $`T_0` exceed the
+  heights of the roots of $`P`. Then $`\|L(s)\| \le C S \mathfrak{q}(s)^{\deg P + 1/2 + \delta}` on
+  the whole half-plane $`\operatorname{Re} s \ge -\delta` at heights
+  $`|\operatorname{Im} s| \ge T_0`, where $`S = \sum_k \|a(k)\| k^{-(1 + \delta)}`
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_continuedL_le_analyticConductorAt_rpow_of_le_abs_im)}`exists_norm_continuedL_le_analyticConductorAt_rpow_of_le_abs_im`).
+  The constant depends only on $`\delta`, the degree, a bound for the gamma shifts, their margin in
+  the right half-plane, $`P` and $`T_0`, not on the conductor. Inside the convexity strip this is
+  the convexity bound for the pole-cleared function divided by $`\|P(s)\|`, which stays bounded
+  below at those heights; to the right it is the bound of the Dirichlet series. Since $`\delta` is
+  arbitrary, every closed strip $`[a, b]` is covered.
+* *Vertical-strip growth.* For a single record with Dirichlet agreement, meromorphic continuation
+  with exact poles, a functional equation and finite order, the polar polynomial clears the poles of
+  $`L`, so $`L`, the completed function $`\Lambda(s) = N^{s/2} \gamma(s) L(s)` and the entire
+  completion all have vertical-strip growth
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.hasVerticalStripGrowth_continuedL)}`hasVerticalStripGrowth_continuedL`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.hasVerticalStripGrowth_completed)}`hasVerticalStripGrowth_completed`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.hasVerticalStripGrowth_entireCompletion)}`hasVerticalStripGrowth_entireCompletion`).
+  The gamma factor contributes at most a power of $`|\operatorname{Im} s|` on each strip.
+* *The completed function to the right of the strip.* On $`1 < a \le \operatorname{Re} s \le b`,
+  $`\Lambda` is bounded at large height
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_completed_le_of_one_lt)}`exists_norm_completed_le_of_one_lt`):
+  the exponential decay of $`\gamma` beats every power of $`|\operatorname{Im} s|`. No such bound is
+  uniform in an unbounded range of real parts, since $`\Lambda(2m)` is unbounded as $`m \to \infty`.
 
 These bounds feed the local zero counts of Jensen's formula on discs of fixed radius.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.2.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (1986), §§5.1 and 9.2.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.2.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (1986), §§5.1 and 9.2.
 -/
 
 public section
@@ -54,15 +62,18 @@ namespace TauCeti.LFunctions.AnalyticLFunctionData
 
 variable {d : AnalyticLFunctionData}
 
-/-- **The continued function above its poles, uniformly in the conductor.** Fix `δ > 0`, a degree
-`n`, a bound `M` for the gamma shifts, a margin `ε > 0` keeping the reflected shifts in the right
-half-plane, a polynomial `P ≠ 0` and a height `T₀` above every root of `P`. There is `C > 0` such
-that for every record `d` with these data, Dirichlet agreement, a functional equation and finite
-order, in which `P` clears the poles of `L = d.continuedL` on the closed strip
-`-δ ≤ Re s ≤ 1 + δ`,
-`‖L(s)‖ ≤ C S 𝔮(s) ^ (deg P + 1/2 + δ)` whenever `Re s ≥ -δ` and `|Im s| ≥ T₀`,
-where `S = ∑ ‖a(k)‖ k ^ (-(1 + δ))` and `𝔮 = d.analyticConductorAt`. The constant does not depend
-on the conductor or on the record. -/
+/-- *The continued function above its poles, uniformly in the conductor.* Fix $`\delta > 0`, a
+degree {lean}`n`, a bound {lean}`M` for the gamma shifts, a margin $`\varepsilon > 0` keeping the
+reflected shifts in the right half-plane, a polynomial $`P \ne 0` and a height {lean}`T₀` above
+every root of {lean}`P`. There is $`C > 0` such that for every record $`d` with these data,
+Dirichlet agreement, a functional equation and finite order, in which {lean}`P` clears the poles of
+$`L = \operatorname{continuedL}(d)` on the closed strip
+$`-\delta \le \operatorname{Re} s \le 1 + \delta`,
+$`\|L(s)\| \le C S \mathfrak{q}(s)^{\deg P + 1/2 + \delta}` whenever
+$`\operatorname{Re} s \ge -\delta` and $`|\operatorname{Im} s| \ge T_0`, where
+$`S = \sum_k \|a(k)\| k^{-(1 + \delta)}` and $`\mathfrak{q}` given by
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.analyticConductorAt` of $`d`. The constant does not
+depend on the conductor or on the record. -/
 theorem exists_norm_continuedL_le_analyticConductorAt_rpow_of_le_abs_im {δ : ℝ} (hδ : 0 < δ)
     {ε : ℝ} (hε : 0 < ε) (n : ℕ) (M : ℝ) {P : ℂ[X]} (hP : P ≠ 0) {T₀ : ℝ}
     (hT₀ : ∀ r ∈ P.roots, |r.im| < T₀) :
@@ -122,10 +133,11 @@ theorem exists_norm_continuedL_le_analyticConductorAt_rpow_of_le_abs_im {δ : �
         ring
     _ ≤ _ := by gcongr; exact le_max_left _ _
 
-/-- **Vertical-strip growth of the continued function.** For a record with Dirichlet agreement,
+/-- *Vertical-strip growth of the continued function.* For a record with Dirichlet agreement,
 meromorphic continuation with exact poles, a functional equation and finite order, the continued
-function `L = d.continuedL` is bounded at large height on every closed vertical strip by a power
-of `1 + |Im s|`. -/
+function $`L` given by {name}`TauCeti.LFunctions.AnalyticLFunctionData.continuedL` of $`d` is
+bounded at large height on every closed vertical strip by a power of $`1 + |\operatorname{Im} s|`.
+-/
 theorem hasVerticalStripGrowth_continuedL (hD : d.HasDirichletAgreement)
     (hm : d.HasMeromorphicContinuation) (hfe : d.HasFunctionalEquation) (hfin : d.IsFiniteOrder) :
     HasVerticalStripGrowth d.continuedL := by
@@ -171,10 +183,10 @@ theorem hasVerticalStripGrowth_continuedL (hD : d.HasDirichletAgreement)
         ring
     _ ≤ _ := by gcongr; linarith
 
-/-- **Vertical-strip growth of the completed function.** For a record with Dirichlet agreement,
+/-- *Vertical-strip growth of the completed function.* For a record with Dirichlet agreement,
 meromorphic continuation with exact poles, a functional equation and finite order, the completed
-function `Λ(s) = N ^ (s/2) γ(s) L(s)` is bounded at large height on every closed vertical strip by
-a power of `1 + |Im s|`. -/
+function $`\Lambda(s) = N^{s/2} \gamma(s) L(s)` is bounded at large height on every closed vertical
+strip by a power of $`1 + |\operatorname{Im} s|`. -/
 theorem hasVerticalStripGrowth_completed (hD : d.HasDirichletAgreement)
     (hm : d.HasMeromorphicContinuation) (hfe : d.HasFunctionalEquation) (hfin : d.IsFiniteOrder) :
     HasVerticalStripGrowth d.completed := by
@@ -187,11 +199,11 @@ theorem hasVerticalStripGrowth_completed (hD : d.HasDirichletAgreement)
   obtain ⟨C, -, T, -, hγ⟩ := d.exists_abs_log_norm_gammaFactor_vertical_sub_le a b
   exact ⟨T, fun s hs ht ↦ (hm.completed_eq_mul_continuedL (hγ s hs ht).1).symm⟩
 
-/-- **Vertical-strip growth of the entire completion.** For a record with Dirichlet agreement,
+/-- *Vertical-strip growth of the entire completion.* For a record with Dirichlet agreement,
 meromorphic continuation with exact poles, a functional equation and finite order, the entire
-completion is bounded at large height on every closed vertical strip by a power of `1 + |Im s|`.
-Being entire, it is then bounded by such a power on the whole strip
-(`TauCeti.HasVerticalStripGrowth.exists_bound_of_continuousOn`). -/
+completion is bounded at large height on every closed vertical strip by a power of
+$`1 + |\operatorname{Im} s|`. Being entire, it is then bounded by such a power on the whole strip
+({name}`TauCeti.HasVerticalStripGrowth.exists_bound_of_continuousOn`). -/
 theorem hasVerticalStripGrowth_entireCompletion (hD : d.HasDirichletAgreement)
     (hm : d.HasMeromorphicContinuation) (hfe : d.HasFunctionalEquation) (hfin : d.IsFiniteOrder) :
     HasVerticalStripGrowth d.entireCompletion := by
@@ -206,11 +218,12 @@ theorem hasVerticalStripGrowth_entireCompletion (hD : d.HasDirichletAgreement)
     exact hs
   linarith [hroots s hr]
 
-/-- **The completed function to the right of the critical strip.** For a record with Dirichlet
-agreement and meromorphic continuation with exact poles, and real `1 < a`, the completed function
-is bounded on the strip `a ≤ Re s ≤ b` at large height: the gamma factor decays exponentially in
-`|Im s|` there, while `N ^ (s/2)` and the Dirichlet series stay bounded. The constant depends on
-`b`; no bound holds uniformly on the half-plane `Re s ≥ a`. -/
+/-- *The completed function to the right of the critical strip.* For a record with Dirichlet
+agreement and meromorphic continuation with exact poles, and real $`1 < a`, the completed function
+is bounded on the strip $`a \le \operatorname{Re} s \le b` at large height: the gamma factor decays
+exponentially in $`|\operatorname{Im} s|` there, while $`N^{s/2}` and the Dirichlet series stay
+bounded. The constant depends on {lean}`b`; no bound holds uniformly on the half-plane
+$`\operatorname{Re} s \ge a`. -/
 theorem exists_norm_completed_le_of_one_lt (hD : d.HasDirichletAgreement)
     (hm : d.HasMeromorphicContinuation) {a : ℝ} (ha : 1 < a) (b : ℝ) :
     ∃ C > 0, ∃ T₀ ≥ 0, ∀ s : ℂ, s.re ∈ Icc a b → T₀ ≤ |s.im| → ‖d.completed s‖ ≤ C := by

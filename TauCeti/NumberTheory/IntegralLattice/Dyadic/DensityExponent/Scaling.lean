@@ -7,21 +7,23 @@ module
 
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.DensityExponent.Basic
 
+set_option doc.verso true
+
 /-!
 # Scaling dyadic Jordan profiles
 
-Multiplying the form of a dyadic lattice by `2` moves every Jordan constituent from scale
-`2 ^ i` to scale `2 ^ (i + 1)`. This file implements that shift on
-`TauCeti.DyadicJordanProfile` and computes its effect on Cho's density exponents.
+Multiplying the form of a dyadic lattice by $`2` moves every Jordan constituent from scale
+$`2^i` to scale $`2^{i + 1}`. This file implements that shift on
+{name}`TauCeti.DyadicJordanProfile` and computes its effect on Cho's density exponents.
 
-The parity types and the statistics `t`, `b`, and `c` are unchanged. The exponent `N_M` is
-unchanged because it only uses differences of scales, while `N_Q` and `N = N_Q - N_M` acquire
+The parity types and the statistics $`t`, $`b`, and $`c` are unchanged. The exponent $`N_M` is
+unchanged because it only uses differences of scales, while $`N_Q` and $`N = N_Q - N_M` acquire
 the same correction. The correction is the sum of the triangular rank contribution of each
 constituent and the products of the ranks of every pair of distinct constituents.
 
 ## References
 
-* S. Cho, *Group schemes and local densities of quadratic lattices in residue characteristic 2*,
+* S. Cho, _Group schemes and local densities of quadratic lattices in residue characteristic 2_,
   Compositio Math. 151 (2015), Section 2.3 and Lemma 5.1.
 -/
 
@@ -36,7 +38,7 @@ private def succEmbedding : ℕ ↪ ℕ :=
 private theorem succEmbedding_apply (i : ℕ) : succEmbedding i = Nat.succ i := rfl
 
 /-- Shift every constituent of a dyadic Jordan profile up by one scale. This is the profile
-operation induced by multiplying the underlying bilinear form by `2`. -/
+operation induced by multiplying the underlying bilinear form by $`2`. -/
 noncomputable def shift (P : DyadicJordanProfile) : DyadicJordanProfile where
   ranks := P.ranks.embDomain succEmbedding
   typeI := P.typeI.map succEmbedding
@@ -67,16 +69,16 @@ theorem shift_ranks_zero (P : DyadicJordanProfile) : P.shift.ranks 0 = 0 := by
   rw [shift_ranks_eq]
   exact Finsupp.embDomain_of_notMem_range _ _ _ (by simp [succEmbedding])
 
-/-- The constituent of scale `2 ^ (i + 1)` in a shifted profile is the old constituent of
-scale `2 ^ i`. -/
+/-- The constituent of scale $`2^{i + 1}` in a shifted profile is the old constituent of
+scale $`2^i`. -/
 @[simp]
 theorem shift_ranks_succ (P : DyadicJordanProfile) (i : ℕ) :
     P.shift.ranks (Nat.succ i) = P.ranks i := by
   rw [shift_ranks_eq, ← succEmbedding_apply]
   exact Finsupp.embDomain_apply_self _ _ _
 
-/-- The shifted profile has a type-I constituent at scale `2 ^ (i + 1)` exactly when the
-original profile has one at scale `2 ^ i`. -/
+/-- The shifted profile has a type-I constituent at scale $`2^{i + 1}` exactly when the
+original profile has one at scale $`2^i`. -/
 @[simp]
 theorem mem_shift_typeI_succ_iff (P : DyadicJordanProfile) (i : ℕ) :
     Nat.succ i ∈ P.shift.typeI ↔ i ∈ P.typeI := by
@@ -136,7 +138,7 @@ theorem typeIIRank_shift (P : DyadicJordanProfile) : P.shift.typeIIRank = P.type
   rw [hfilter, Finset.sum_map]
   simp
 
-/-- The correction acquired by `N_Q` and `N` when every dyadic scale is shifted by one.
+/-- The correction acquired by $`N_Q` and $`N` when every dyadic scale is shifted by one.
 It has one triangular contribution from each constituent and one product for each pair of
 constituents at distinct scales. -/
 def shiftCorrection (P : DyadicJordanProfile) : ℕ :=
@@ -204,7 +206,7 @@ theorem diagonalExponent_shift (P : DyadicJordanProfile) :
   rw [succEmbedding_apply, shift_ranks_succ]
   exact Nat.succ_mul i (P.ranks i * (P.ranks i + 1) / 2)
 
-/-- Cho's exponent `N_M` is invariant under multiplying all dyadic scales by `2`. -/
+/-- Cho's exponent $`N_M` is invariant under multiplying all dyadic scales by $`2`. -/
 @[simp]
 theorem nM_shift (P : DyadicJordanProfile) : P.shift.nM = P.nM := by
   rw [nM_def, nM_def, distanceCrossExponent_shift, adjacentTypeICount_shift]
@@ -215,8 +217,8 @@ theorem nM_shift (P : DyadicJordanProfile) : P.shift.nM = P.nM := by
     simp
   rw [htype]
 
-/-- Cho's exponent `N_Q` acquires `shiftCorrection` when all dyadic scales are multiplied
-by `2`. -/
+/-- Cho's exponent $`N_Q` acquires {name}`shiftCorrection` when all dyadic scales are multiplied
+by $`2`. -/
 theorem nQ_shift (P : DyadicJordanProfile) :
     P.shift.nQ = P.nQ + P.shiftCorrection := by
   rw [nQ_def, nQ_def, typeIIRank_shift, adjacentTypeICount_shift, upperCrossExponent_shift,
@@ -230,8 +232,8 @@ theorem nQ_shift (P : DyadicJordanProfile) :
   rw [htype]
   omega
 
-/-- Cho's density exponent `N = N_Q - N_M` acquires `shiftCorrection` when all dyadic scales
-are multiplied by `2`. -/
+/-- Cho's density exponent $`N = N_Q - N_M` acquires {name}`shiftCorrection` when all dyadic scales
+are multiplied by $`2`. -/
 theorem densityExponent_shift (P : DyadicJordanProfile) :
     P.shift.densityExponent = P.densityExponent + P.shiftCorrection := by
   have h : P.nM + P.shift.densityExponent =

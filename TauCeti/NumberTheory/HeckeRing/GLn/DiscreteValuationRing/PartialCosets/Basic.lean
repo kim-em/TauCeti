@@ -22,14 +22,14 @@ set_option doc.verso true
 Let $`R` be a discrete valuation ring with fraction field $`K`, uniformizer $`\varpi` with image
 $`\pi \in K^x`, and $`K_0 = \operatorname{GL}_n(R)`. Inside the minuscule double coset
 $`D_j = K_0 \eta_j K_0` ({forward_lean}`HeckeRing.GLn.minusculeDiag π n j`),
-{forward_lean}`HeckeRing.GLn.partialMinusculeCosets R π n m j` is the subset of those $`g \in D_j` whose lattice
-$`g R^n` contains the first $`m` standard basis vectors, equivalently whose inverse $`g^{-1}` has
-integral entries in its first $`m` columns.
+{forward_lean}`HeckeRing.GLn.partialMinusculeCosets R π n m j` is the subset of those
+$`g \in D_j` whose lattice $`g R^n` contains the first $`m` standard basis vectors, equivalently
+whose inverse $`g^{-1}` has integral entries in its first $`m` columns.
 
 ## Main definitions
 
-* {forward_lean}`HeckeRing.GLn.partialMinusculeCosets R π n m j`: elements $`g \in K_0 \eta_j K_0` whose inverse
-  has integral entries in columns $`b < m`.
+* {forward_lean}`HeckeRing.GLn.partialMinusculeCosets R π n m j`: elements
+  $`g \in K_0 \eta_j K_0` whose inverse has integral entries in columns $`b < m`.
 
 ## Main results
 

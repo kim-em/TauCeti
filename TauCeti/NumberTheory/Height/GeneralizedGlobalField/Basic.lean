@@ -11,45 +11,57 @@ import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized global fields
 
-A *generalized global field* (Conrad, Definition 8.1) is a field `K` with a family of absolute
+A _generalized global field_ (Conrad, Definition 8.1) is a field $`K` with a family of absolute
 values satisfying the product formula, in which the absolute values are pairwise inequivalent,
 there are infinitely many nonarchimedean ones and finitely many archimedean ones, and each
 nonarchimedean absolute value is discrete with an excellent valuation ring.
 
-`Height.GeneralizedGlobalField K` strengthens Mathlib's `Height.AdmissibleAbsValues K`, which
-already provides the product formula, the finiteness of the multiset `archAbsVal` of archimedean
-absolute values (counted with multiplicity) and the set `nonarchAbsVal` of nonarchimedean ones.
-The archimedean absolute values are genuine absolute values satisfying the triangle inequality,
-so a complex place is recorded once with multiplicity two. The extra fields are:
+{forward}`Height.GeneralizedGlobalField` of $`K` strengthens Mathlib's
+{name}`Height.AdmissibleAbsValues` of $`K`, which already provides the product formula, the
+finiteness of the multiset {name (full := Height.AdmissibleAbsValues.archAbsVal)}`archAbsVal` of
+archimedean absolute values (counted with multiplicity) and the set
+{name (full := Height.AdmissibleAbsValues.nonarchAbsVal)}`nonarchAbsVal` of nonarchimedean ones. The
+archimedean absolute values are genuine absolute values satisfying the triangle inequality, so a
+complex place is recorded once with multiplicity two. The extra fields are:
 
-* every member of `archAbsVal` is archimedean (not nonarchimedean), so in particular nontrivial;
-* a member of `archAbsVal` occurs with multiplicity `2` if its completion is isomorphic to `ℂ` (a
-  complex place) and `1` otherwise (a real place);
-* equivalent members of `archAbsVal`, and equivalent members of `nonarchAbsVal`, are equal;
-* `nonarchAbsVal` is infinite;
-* every member `v` of `nonarchAbsVal` is discrete: there is `π` with `0 < v π < 1` such that every
-  nonzero value of `v` is an integer power of `v π`;
-* the completion of `K` at every member of `nonarchAbsVal` is geometrically reduced (separable)
-  over `K`. For a discrete valuation ring with fraction field `K` this is equivalent to excellence:
-  its only nontrivial formal fibre is the completion of `K`, and a field extension is geometrically
-  regular exactly when it is separable.
+* every member of {name (full := Height.AdmissibleAbsValues.archAbsVal)}`archAbsVal` is archimedean
+  (not nonarchimedean), so in particular nontrivial;
+* a member of {name (full := Height.AdmissibleAbsValues.archAbsVal)}`archAbsVal` occurs with
+  multiplicity $`2` if its completion is isomorphic to $`\mathbb{C}` (a complex place) and $`1`
+  otherwise (a real place);
+* equivalent members of {name (full := Height.AdmissibleAbsValues.archAbsVal)}`archAbsVal`, and
+  equivalent members of {name (full := Height.AdmissibleAbsValues.nonarchAbsVal)}`nonarchAbsVal`,
+  are equal;
+* {name (full := Height.AdmissibleAbsValues.nonarchAbsVal)}`nonarchAbsVal` is infinite;
+* every member $`v` of {name (full := Height.AdmissibleAbsValues.nonarchAbsVal)}`nonarchAbsVal` is
+  discrete: there is $`\pi` with $`0 < v \pi < 1` such that every nonzero value of $`v` is an
+  integer power of $`v \pi`;
+* the completion of $`K` at every member of
+  {name (full := Height.AdmissibleAbsValues.nonarchAbsVal)}`nonarchAbsVal` is geometrically reduced
+  (separable) over $`K`. For a discrete valuation ring with fraction field $`K` this is equivalent
+  to excellence: its only nontrivial formal fibre is the completion of $`K`, and a field extension
+  is geometrically regular exactly when it is separable.
 
 The members of the family are chosen data satisfying the product formula; the class does not
-determine their scale. For a number field, `ofNumberField` normalizes the finite places by the
-absolute norm of their prime.
+determine their scale. For a number field,
+{forward (full := Height.GeneralizedGlobalField.ofNumberField)}`ofNumberField` normalizes the finite
+places by the absolute norm of their prime.
 
-`Height.GeneralizedGlobalField.ofNumberField` is the instance for a number field, extending
-Mathlib's `NumberField.instAdmissibleAbsValues`: infinite places with their multiplicities, a
+{forward}`Height.GeneralizedGlobalField.ofNumberField` is the instance for a number field, extending
+Mathlib's {name}`NumberField.instAdmissibleAbsValues`: infinite places with their multiplicities, a
 complex place being the ordinary modulus, and finite places normalized by the absolute norm of
 their prime.
 
 ## References
 
-* B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, Enseign. Math. 52
+* B. Conrad, _Chow's K/k-image and K/k-trace, and the Lang–Néron theorem_, Enseign. Math. 52
   (2006), Definition 8.1.
 -/
 
@@ -63,10 +75,10 @@ open AdmissibleAbsValues
 
 open Classical in
 /-- A generalized global field: a field with an admissible family of absolute values
-(`Height.AdmissibleAbsValues`) whose members are pairwise inequivalent, with infinitely many
+({name}`Height.AdmissibleAbsValues`) whose members are pairwise inequivalent, with infinitely many
 nonarchimedean ones, each archimedean member genuinely archimedean and counted twice exactly when
-its completion is `ℂ`, and each nonarchimedean member discrete with completion separable over `K`
-(equivalently, with excellent valuation ring). See Conrad, Definition 8.1. -/
+its completion is $`\mathbb{C}`, and each nonarchimedean member discrete with completion separable
+over {lean}`K` (equivalently, with excellent valuation ring). See Conrad, Definition 8.1. -/
 class GeneralizedGlobalField (K : Type*) [Field K] extends AdmissibleAbsValues K where
   /-- The archimedean absolute values are not nonarchimedean. -/
   not_isNonarchimedean_of_mem_archAbsVal {v : AbsoluteValue K ℝ} (hv : v ∈ archAbsVal) :
@@ -74,7 +86,7 @@ class GeneralizedGlobalField (K : Type*) [Field K] extends AdmissibleAbsValues K
   /-- Equivalent archimedean absolute values are equal; they may still occur with multiplicity. -/
   eq_of_mem_archAbsVal_of_isEquiv {v w : AbsoluteValue K ℝ} (hv : v ∈ archAbsVal)
     (hw : w ∈ archAbsVal) (h : v.IsEquiv w) : v = w
-  /-- An archimedean absolute value occurs twice if its completion is isomorphic to `ℂ` (a
+  /-- An archimedean absolute value occurs twice if its completion is isomorphic to $`\mathbb{C}` (a
   complex place) and once otherwise (a real place). -/
   count_archAbsVal {v : AbsoluteValue K ℝ} (hv : v ∈ archAbsVal) :
     archAbsVal.count v = if Nonempty (v.Completion ≃+* ℂ) then 2 else 1
@@ -84,11 +96,11 @@ class GeneralizedGlobalField (K : Type*) [Field K] extends AdmissibleAbsValues K
   /-- There are infinitely many nonarchimedean absolute values. -/
   infinite_nonarchAbsVal : nonarchAbsVal.Infinite
   /-- Each nonarchimedean absolute value is discrete: its nonzero values are the integer powers
-  of the value `v π ∈ (0, 1)` of a uniformizer `π`. -/
+  of the value $`v \pi \in (0, 1)` of a uniformizer $`\pi`. -/
   exists_uniformizer {v : AbsoluteValue K ℝ} (hv : v ∈ nonarchAbsVal) :
     ∃ π : K, 0 < v π ∧ v π < 1 ∧ ∀ x : K, x ≠ 0 → ∃ n : ℤ, v x = v π ^ n
-  /-- The completion at each nonarchimedean absolute value is separable over `K`; for the
-  discrete valuation ring of `v` this is excellence. -/
+  /-- The completion at each nonarchimedean absolute value is separable over {lean}`K`; for the
+  discrete valuation ring of {lean}`v` this is excellence. -/
   isGeometricallyReduced_completion {v : AbsoluteValue K ℝ} (hv : v ∈ nonarchAbsVal) :
     Algebra.IsGeometricallyReduced K v.Completion
 

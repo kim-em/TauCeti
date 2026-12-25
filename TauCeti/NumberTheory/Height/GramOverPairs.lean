@@ -11,6 +11,8 @@ import TauCeti.Analysis.InnerProductSpace.Gram.ChangeOfFamily
 import TauCeti.Analysis.InnerProductSpace.Gram.Ultrametric
 import TauCeti.Data.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # Prime-adic bounds for scaled Gram determinants
 
@@ -18,16 +20,18 @@ To bound a complex Gram determinant at a prime-adic embedding, one may change th
 in the inner products independently. The determinant pays for the two changes separately: the
 first determinant is measured at the conjugate embedding, and the second at the original one.
 
-For a family completed by auxiliary vectors, scaling just those vectors by `γ` contributes
-`‖γ‖ ^ (2 * n)` to the original Gram determinant, where `n` is the number of auxiliary vectors.
-A common budget at each prime for the two changes then gives a height bound for the family of
-scaled Gram determinants.
+For a family completed by auxiliary vectors, scaling just those vectors by $`\gamma` contributes
+$`\|\gamma\|^{2 \cdot n}` to the original Gram determinant, where $`n` is the number of auxiliary
+vectors. A common budget at each prime for the two changes then gives a height bound for the family
+of scaled Gram determinants.
 
 ## References
 
-* lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  `grh/src/New/Reduction/Lattices/TwistedLattice.lean`
-  (`New.TwistedLattice.norm_pow_mul_det_gram_le`, `New.TwistedLattice.heightLe_pow_mul_det_gram`).
+* lsernau/grh-lean, commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207),
+  [grh/src/New/Reduction/Lattices/TwistedLattice.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean)
+  (the source's lemma bounding the norm of a power times the Gram determinant
+  (norm\_pow\_mul\_det\_gram\_le in New.TwistedLattice), the source's height bound for a power times
+  the Gram determinant (heightLe\_pow\_mul\_det\_gram in New.TwistedLattice)).
 -/
 
 public section
@@ -64,9 +68,10 @@ theorem norm_map_det_gram_le_of_norm_inner_sum_smul_le_one
       (le_div_iff₀ (Real.rpow_pos_of_pos hp _)).2 (by simpa [mul_comm] using h)
     _ = (ι.prime : ℝ) ^ (a + b) := by rw [one_div, Real.rpow_neg hp.le, inv_inv]
 
-/-- If changing the original vectors on the two sides and rescaling each auxiliary vector
-by `γ` makes all pairings integral, the norm of the scaled Gram determinant at `ι` is bounded
-by `ℓ ^ (a + b)`, where `a` and `b` control the conjugate and ordinary change determinants. -/
+/-- If changing the original vectors on the two sides and rescaling each auxiliary vector by
+{lean}`γ` makes all pairings integral, the norm of the scaled Gram determinant at {lean}`ι` is
+bounded by $`\mathcal{l}^{a + b}`, where {lean}`a` and {lean}`b` control the conjugate and ordinary
+change determinants. -/
 theorem norm_map_scaled_det_gram_le (ι : PrimePadicIso) {m n E : Type*}
     [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
     [SeminormedAddCommGroup E] [InnerProductSpace ℂ E]
@@ -90,9 +95,9 @@ theorem norm_map_scaled_det_gram_le (ι : PrimePadicIso) {m n E : Type*}
   rw [hv] at hscale
   simpa [hscale, Fintype.prod_sum_type, ← pow_mul] using h
 
-/-- If the changes in a completed family cost at most `h ℓ` on each side at each prime `ℓ`,
-then the scaled Gram determinants have height at most twice the total prime-log budget. The
-space containing the vectors may vary with the prime-adic embedding. -/
+/-- If the changes in a completed family cost at most $`h \mathcal{l}` on each side at each prime
+$`\mathcal{l}`, then the scaled Gram determinants have height at most twice the total prime-log
+budget. The space containing the vectors may vary with the prime-adic embedding. -/
 theorem heightLe_scaled_det_gram {m n : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] {E : PrimePadicIso → Type*}
     [∀ ι, SeminormedAddCommGroup (E ι)] [∀ ι, InnerProductSpace ℂ (E ι)]

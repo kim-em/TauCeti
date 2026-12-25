@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.LFunctions.DedekindZeta.CompletedPartialZeta
 import TauCeti.Analysis.Contour.Residue.Germ
 import TauCeti.Analysis.Meromorphic.Basic
 
+set_option doc.verso true
+
 /-!
 # Pole cancellation in weighted sums of completed partial zeta functions
 
-The Laurent principal parts at `0` and `1` of a completed partial zeta function do not depend
-on the ideal class (Neukirch, *Algebraic Number Theory*, VII §5). Thus a linear combination
+The Laurent principal parts at $`0` and $`1` of a completed partial zeta function do not depend
+on the ideal class (Neukirch, _Algebraic Number Theory_, VII §5). Thus a linear combination
 with weights of sum zero has only removable singularities. Normalizing the sum, rather than
 normalizing only its summands, supplies the analytic values at the two endpoints.
 -/
@@ -26,7 +28,7 @@ open scoped nonZeroDivisors Topology
 namespace TauCeti.LFunctions
 
 /-- The normal form of a balanced linear combination of completed partial zeta functions
-is entire: their common residues at both `0` and `1` cancel. -/
+is entire: their common residues at both $`0` and $`1` cancel. -/
 theorem analyticAt_toMeromorphicNFOn_sum_mul_completedPartialZeta {K ι : Type*}
     [Field K] [NumberField K] (t : Finset ι) (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (w : ι → ℂ) (hw : ∑ i ∈ t, w i = 0) (s : ℂ) :

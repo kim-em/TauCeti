@@ -7,61 +7,78 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Data.Basic
 import TauCeti.NumberTheory.LSeries.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic and analytic normalizations of completed L-functions
 
-An L-function attached to arithmetic data of weight `w` (a modular form of weight `k` has
-`w = k - 1`) is usually written in its *arithmetic normalization*: the coefficients are
-algebraic, the Dirichlet series converges on `Re s > 1 + w/2`, and the completed function
-`Λ_ar(s) = N^(s/2) γ_ar(s) L_ar(s)` satisfies a functional equation reflecting `s ↦ w + 1 - s`.
-The *analytic normalization* of `TauCeti.LFunctions.AnalyticLFunctionData` instead centres the
-functional equation at `1/2`. The two are related by the substitution `s ↦ s + w/2`:
+An L-function attached to arithmetic data of weight $`w` (a modular form of weight $`k` has
+$`w = k - 1`) is usually written in its _arithmetic normalization_: the coefficients are algebraic,
+the Dirichlet series converges on $`\operatorname{Re} s > 1 + w/2`, and the completed function
+$`\Lambda_{ar}(s) = N^{s/2} \gamma_{ar}(s) L_{ar}(s)` satisfies a functional equation reflecting
+$`s \mapsto w + 1 - s`. The _analytic normalization_ of
+{name}`TauCeti.LFunctions.AnalyticLFunctionData` instead centres the functional equation at $`1/2`.
+The two are related by the substitution $`s \mapsto s + w/2`:
 ```
 a_an(n) = a_ar(n) / n^(w/2),   μ_an = μ_ar + w/2,   ν_an = ν_ar + w/2,
 Λ_an(s) = N^(-w/4) Λ_ar(s + w/2),   ord_p Λ_an = ord_(p + w/2) Λ_ar,
 ```
-with the same conductor and root number. The constant `N^(-w/4)` is forced: it is what makes
-`Λ_an(s) = N^(s/2) γ_an(s) L_an(s)` when `Λ_ar(s) = N^(s/2) γ_ar(s) L_ar(s)`.
+with the same conductor and root number. The constant $`N^{-w/4}` is forced: it is what makes
+$`\Lambda_{an}(s) = N^{s/2} \gamma_{an}(s) L_{an}(s)` when
+$`\Lambda_{ar}(s) = N^{s/2} \gamma_{ar}(s) L_{ar}(s)`.
 
-This file defines `TauCeti.LFunctions.ArithmeticLFunctionData`, the completed-function record
-with its unused zeroth coefficient fixed to `0`, and `TauCeti.LFunctions.NormalizationTranslation`,
-a pair of an arithmetic card and an analytic card of a given weight related by the formulas
-above. Every field of the analytic card is pinned by the arithmetic card and the weight, so a
-translation exists and is unique (`NormalizationTranslation.existsUnique`); the weight-zero
-translation is the identity (`NormalizationTranslation.analytic_eq_of_weight_zero`). The
-translation preserves the degree, shifts the gamma factor, commutes with duality, and
-translates each of the three basic properties of a card: agreement with the Dirichlet series
-on `Re s > 1 + w/2`, meromorphic continuation with exact poles, and the functional equation
-`Λ_ar(s) = ε conj Λ_ar(w + 1 - conj s)` together with the symmetry of the polar divisor under
-`s ↦ w + 1 - conj s` (`NormalizationTranslation.hasFunctionalEquation_iff`).
+This file defines {forward}`TauCeti.LFunctions.ArithmeticLFunctionData`, the completed-function
+record with its unused zeroth coefficient fixed to $`0`, and
+{forward}`TauCeti.LFunctions.NormalizationTranslation`, a pair of an arithmetic card and an analytic
+card of a given weight related by the formulas above. Every field of the analytic card is pinned by
+the arithmetic card and the weight, so a translation exists and is unique
+({forward (full := TauCeti.LFunctions.NormalizationTranslation.existsUnique)}`NormalizationTranslation.existsUnique`);
+the weight-zero translation is the identity
+({forward (full := TauCeti.LFunctions.NormalizationTranslation.analytic_eq_of_weight_zero)}`NormalizationTranslation.analytic_eq_of_weight_zero`).
+The translation preserves the degree, shifts the gamma factor, commutes with duality, and translates
+each of the three basic properties of a card: agreement with the Dirichlet series on
+$`\operatorname{Re} s > 1 + w/2`, meromorphic continuation with exact poles, and the functional
+equation $`\Lambda_{ar}(s) = \varepsilon \overline{\Lambda_{ar}(w + 1 - \overline{s})}` together
+with the symmetry of the polar divisor under $`s \mapsto w + 1 - \overline{s}`
+({forward (full := TauCeti.LFunctions.NormalizationTranslation.hasFunctionalEquation_iff)}`NormalizationTranslation.hasFunctionalEquation_iff`).
 
 The symmetry of the polar divisor is not implied by the other two clauses of the functional
-equation: the weight-zero card with completed function `0` and a single pole at `0` has a unit
+equation: the weight-zero card with completed function $`0` and a single pole at $`0` has a unit
 root number and satisfies the value equation off the polar loci, but has no functional
 equation. This is checked at the end of the file.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.ArithmeticLFunctionData`: a card with zeroth coefficient `0`.
-* `ArithmeticLFunctionData.dual`: its dual card.
-* `TauCeti.LFunctions.NormalizationTranslation`: the translation of weight `w`.
-* `NormalizationTranslation.of`: the translation of a given arithmetic card and weight.
-* `NormalizationTranslation.dual`: the dual translation.
+* {forward}`TauCeti.LFunctions.ArithmeticLFunctionData`: a card with zeroth coefficient $`0`.
+* {forward (full := TauCeti.LFunctions.ArithmeticLFunctionData.dual)}`ArithmeticLFunctionData.dual`:
+  its dual card.
+* {forward}`TauCeti.LFunctions.NormalizationTranslation`: the translation of weight $`w`.
+* {forward (full := TauCeti.LFunctions.NormalizationTranslation.of)}`NormalizationTranslation.of`:
+  the translation of a given arithmetic card and weight.
+* {forward (full := TauCeti.LFunctions.NormalizationTranslation.dual)}`NormalizationTranslation.dual`:
+  the dual translation.
 
 ## Main results
 
-* `NormalizationTranslation.ext`, `NormalizationTranslation.existsUnique`: a translation is
-  determined by its arithmetic card and its weight, and one exists for each.
-* `NormalizationTranslation.analytic_degree`, `analytic_gammaFactor`, `LSeries_analytic_coeff`.
-* `NormalizationTranslation.hasDirichletAgreement_iff`, `hasMeromorphicContinuation_iff`,
-  `hasFunctionalEquation_iff`: the three properties in the two normalizations.
+* {forward (full := TauCeti.LFunctions.NormalizationTranslation.ext)}`NormalizationTranslation.ext`,
+  {forward (full := TauCeti.LFunctions.NormalizationTranslation.existsUnique)}`NormalizationTranslation.existsUnique`:
+  a translation is determined by its arithmetic card and its weight, and one exists for each.
+* {forward (full := TauCeti.LFunctions.NormalizationTranslation.analytic_degree)}`NormalizationTranslation.analytic_degree`,
+  {forward (full := TauCeti.LFunctions.NormalizationTranslation.analytic_gammaFactor)}`analytic_gammaFactor`,
+  {forward (full := TauCeti.LFunctions.NormalizationTranslation.LSeries_analytic_coeff)}`LSeries_analytic_coeff`.
+* {forward (full := TauCeti.LFunctions.NormalizationTranslation.hasDirichletAgreement_iff)}`NormalizationTranslation.hasDirichletAgreement_iff`,
+  {forward (full := TauCeti.LFunctions.NormalizationTranslation.hasMeromorphicContinuation_iff)}`hasMeromorphicContinuation_iff`,
+  {forward (full := TauCeti.LFunctions.NormalizationTranslation.hasFunctionalEquation_iff)}`hasFunctionalEquation_iff`:
+  the three properties in the two normalizations.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004,
-  §5.1, where the analytic normalization `Λ(s) = ε conj Λ(1 - conj s)` is fixed and the
-  arithmetic normalization of the L-function of a weight-`k` form is shifted by `(k - 1)/2`.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53, 2004, §5.1,
+  where the analytic normalization $`\Lambda(s) = \varepsilon \overline{\Lambda(1 - \overline{s})}`
+  is fixed and the arithmetic normalization of the L-function of a weight-$`k` form is shifted by
+  $`(k - 1)/2`.
 -/
 
 public section
@@ -70,13 +87,13 @@ open Complex ComplexConjugate
 
 namespace TauCeti.LFunctions
 
-/-- **Completed L-function data in an arithmetic normalization.** An `AnalyticLFunctionData`
-record whose zeroth coefficient, which `LSeries` never reads, is fixed to be `0`. The record
-does not store a weight: the weight `w` enters through `NormalizationTranslation`, which
+/-- *Completed L-function data in an arithmetic normalization.* An {name}`AnalyticLFunctionData`
+record whose zeroth coefficient, which {name}`LSeries` never reads, is fixed to be $`0`. The record
+does not store a weight: the weight $`w` enters through {forward}`NormalizationTranslation`, which
 relates the card to its analytic normalization, whose functional equation reflects
-`s ↦ 1 - s` where the arithmetic one reflects `s ↦ w + 1 - s`. -/
+$`s \mapsto 1 - s` where the arithmetic one reflects $`s \mapsto w + 1 - s`. -/
 structure ArithmeticLFunctionData extends AnalyticLFunctionData where
-  /-- The coefficient at `0` is `0`. -/
+  /-- The coefficient at $`0` is $`0`. -/
   coeff_zero : toAnalyticLFunctionData.coeff 0 = 0
 
 namespace ArithmeticLFunctionData
@@ -93,8 +110,8 @@ theorem ext {a b : ArithmeticLFunctionData}
     (h : a.toAnalyticLFunctionData = b.toAnalyticLFunctionData) : a = b :=
   toAnalyticLFunctionData_injective h
 
-/-- The **dual** of an arithmetic card: the dual of the underlying card, whose zeroth
-coefficient `conj 0 = 0` is again `0`. -/
+/-- The *dual* of an arithmetic card: the dual of the underlying card, whose zeroth
+coefficient {lean}`conj 0 = 0` is again $`0`. -/
 noncomputable def dual (a : ArithmeticLFunctionData) : ArithmeticLFunctionData where
   toAnalyticLFunctionData := a.toAnalyticLFunctionData.dual
   coeff_zero := by simp
@@ -111,22 +128,25 @@ theorem dual_dual (a : ArithmeticLFunctionData) : a.dual.dual = a := by
 
 end ArithmeticLFunctionData
 
-/-- **The translation from the arithmetic normalization of weight `w` to the analytic
-normalization.** An arithmetic card `arithmetic`, an analytic card `analytic` and an integer
-weight `w`, related by
+/-- *The translation from the arithmetic normalization of weight $`w` to the analytic
+normalization.* An arithmetic card
+{forward (full := TauCeti.LFunctions.NormalizationTranslation.arithmetic)}`arithmetic`, an analytic
+card {forward (full := TauCeti.LFunctions.NormalizationTranslation.analytic)}`analytic` and an
+integer weight $`w`, related by
 ```
 a_an(n) = a_ar(n) / n^(w/2) (n ≠ 0),   a_an(0) = 0,   N_an = N_ar,   ε_an = ε_ar,
 μ_an = μ_ar + w/2,   ν_an = ν_ar + w/2,
 Λ_an(s) = N^(-w/4) Λ_ar(s + w/2),   ord_an(p) = ord_ar(p + w/2).
 ```
-These laws determine the analytic card (`NormalizationTranslation.ext`), and
-`NormalizationTranslation.of` constructs it. -/
+These laws determine the analytic card ({forward}`NormalizationTranslation.ext`), and
+{forward}`NormalizationTranslation.of` constructs it. -/
 structure NormalizationTranslation where
   /-- The card in the arithmetic normalization. -/
   arithmetic : ArithmeticLFunctionData
   /-- The card in the analytic normalization. -/
   analytic : AnalyticLFunctionData
-  /-- The arithmetic weight `w`: the arithmetic functional equation reflects `s ↦ w + 1 - s`. -/
+  /-- The arithmetic weight $`w`: the arithmetic functional equation reflects
+  $`s \mapsto w + 1 - s`. -/
   weight : ℤ
   coeff_eq : ∀ n : ℕ, n ≠ 0 →
     analytic.coeff n = arithmetic.coeff n / (n : ℂ) ^ ((weight : ℂ) / 2)
@@ -149,7 +169,7 @@ variable (T : NormalizationTranslation)
 private theorem conj_weight_div_two (w : ℤ) : conj ((w : ℂ) / 2) = (w : ℂ) / 2 := by
   rw [map_div₀, map_intCast, map_ofNat]
 
-/-- The coefficient translation holds at every index, `0` included, since both zeroth
+/-- The coefficient translation holds at every index, $`0` included, since both zeroth
 coefficients vanish. -/
 @[simp]
 theorem analytic_coeff (n : ℕ) :
@@ -161,14 +181,14 @@ theorem analytic_coeff (n : ℕ) :
 theorem analytic_coeff_one : T.analytic.coeff 1 = T.arithmetic.coeff 1 := by
   simp
 
-/-- The analytic Dirichlet series is the arithmetic one shifted by `w/2`. -/
+/-- The analytic Dirichlet series is the arithmetic one shifted by $`w/2`. -/
 theorem LSeries_analytic_coeff (s : ℂ) :
     LSeries T.analytic.coeff s = LSeries T.arithmetic.coeff (s + (T.weight : ℂ) / 2) := by
   have hc : T.analytic.coeff = fun n ↦ T.arithmetic.coeff n * (n : ℂ) ^ (-((T.weight : ℂ) / 2)) :=
     funext fun n ↦ by rw [T.analytic_coeff, cpow_neg, div_eq_mul_inv]
   rw [hc, TauCeti.LSeries.LSeries_mul_natCast_cpow_neg]
 
-/-- The analytic completed function is `N^(-w/4)` times the arithmetic one shifted by `w/2`. -/
+/-- The analytic completed function is $`N^{-w/4}` times the arithmetic one shifted by $`w/2`. -/
 theorem analytic_completed :
     T.analytic.completed = ((T.arithmetic.conductor : ℕ) : ℂ) ^ (-(T.weight : ℂ) / 4) •
       (T.arithmetic.completed ∘ (· + (T.weight : ℂ) / 2)) :=
@@ -178,14 +198,14 @@ theorem analytic_completed :
 theorem analytic_degree : T.analytic.degree = T.arithmetic.degree := by
   simp [AnalyticLFunctionData.degree_def]
 
-/-- The analytic gamma factor is the arithmetic one shifted by `w/2`. -/
+/-- The analytic gamma factor is the arithmetic one shifted by $`w/2`. -/
 @[simp]
 theorem analytic_gammaFactor (s : ℂ) :
     T.analytic.gammaFactor s = T.arithmetic.gammaFactor (s + (T.weight : ℂ) / 2) := by
   simp [AnalyticLFunctionData.gammaFactor_def, Multiset.map_map,
     ← add_assoc, add_right_comm _ ((T.weight : ℂ) / 2)]
 
-/-- **A translation is determined by its arithmetic card and its weight.** -/
+/-- *A translation is determined by its arithmetic card and its weight.* -/
 @[ext]
 theorem ext {T T' : NormalizationTranslation} (h : T.arithmetic = T'.arithmetic)
     (hw : T.weight = T'.weight) : T = T' := by
@@ -204,9 +224,9 @@ theorem ext {T T' : NormalizationTranslation} (h : T.arithmetic = T'.arithmetic)
   subst h hw hd
   rfl
 
-/-- **The translation of an arithmetic card of weight `w`.** Its analytic card has
-coefficients `a(n) / n^(w/2)`, the same conductor and root number, gamma shifts moved by
-`+w/2`, completed function `N^(-w/4) Λ(s + w/2)` and polar divisor moved by `-w/2`. -/
+/-- *The translation of an arithmetic card of weight {lean}`w`.* Its analytic card has
+coefficients $`a(n) / n^{w/2}`, the same conductor and root number, gamma shifts moved by
+$`+w/2`, completed function $`N^{-w/4} \Lambda(s + w/2)` and polar divisor moved by $`-w/2`. -/
 noncomputable def of (a : ArithmeticLFunctionData) (w : ℤ) : NormalizationTranslation where
   arithmetic := a
   analytic :=
@@ -233,18 +253,18 @@ theorem of_arithmetic (a : ArithmeticLFunctionData) (w : ℤ) : (of a w).arithme
 @[simp]
 theorem of_weight (a : ArithmeticLFunctionData) (w : ℤ) : (of a w).weight = w := (rfl)
 
-/-- Every translation is the one constructed by `NormalizationTranslation.of`. -/
+/-- Every translation is the one constructed by {name}`NormalizationTranslation.of`. -/
 theorem of_arithmetic_weight : of T.arithmetic T.weight = T :=
   ext (of_arithmetic _ _) (of_weight _ _)
 
-/-- **Existence and uniqueness of the translation** of an arithmetic card at a given weight. -/
+/-- *Existence and uniqueness of the translation* of an arithmetic card at a given weight. -/
 theorem existsUnique (a : ArithmeticLFunctionData) (w : ℤ) :
     ∃! T : NormalizationTranslation, T.arithmetic = a ∧ T.weight = w :=
   ⟨of a w, ⟨of_arithmetic a w, of_weight a w⟩, fun _ h ↦ ext (h.1.trans (of_arithmetic a w).symm)
     (h.2.trans (of_weight a w).symm)⟩
 
-/-- **The weight-zero translation is the identity**, as an equality of cards: both zeroth
-coefficients are `0`. -/
+/-- *The weight-zero translation is the identity*, as an equality of cards: both zeroth
+coefficients are $`0`. -/
 theorem analytic_eq_of_weight_zero (h : T.weight = 0) :
     T.analytic = T.arithmetic.toAnalyticLFunctionData := by
   ext n
@@ -256,8 +276,8 @@ theorem analytic_eq_of_weight_zero (h : T.weight = 0) :
   · simp [T.completed_eq, h]
   · simp [T.polarOrder_eq, h]
 
-/-- **The dual translation**, from the dual arithmetic card to the dual analytic card, at the
-same weight. The shift `w/2` and the conductor power `N^(-w/4)` are real, so they commute with
+/-- *The dual translation*, from the dual arithmetic card to the dual analytic card, at the
+same weight. The shift $`w/2` and the conductor power $`N^{-w/4}` are real, so they commute with
 conjugation. -/
 noncomputable def dual : NormalizationTranslation where
   arithmetic := T.arithmetic.dual
@@ -298,9 +318,9 @@ theorem dual_weight : T.dual.weight = T.weight := (rfl)
 theorem dual_dual : T.dual.dual = T :=
   ext (by simp) (by simp)
 
-/-- **Dirichlet agreement in the two normalizations.** The analytic card agrees with its
-Dirichlet series on `Re s > 1` exactly when the arithmetic card has first coefficient `1`,
-positive degree, and agrees with its Dirichlet series on `Re s > 1 + w/2`. -/
+/-- *Dirichlet agreement in the two normalizations.* The analytic card agrees with its Dirichlet
+series on $`\operatorname{Re} s > 1` exactly when the arithmetic card has first coefficient $`1`,
+positive degree, and agrees with its Dirichlet series on $`\operatorname{Re} s > 1 + w/2`. -/
 theorem hasDirichletAgreement_iff :
     T.analytic.HasDirichletAgreement ↔
       T.arithmetic.coeff 1 = 1 ∧ 0 < T.arithmetic.degree ∧
@@ -345,9 +365,9 @@ theorem hasDirichletAgreement_iff :
     exact ⟨by simpa using h1, by simpa using h2, fun s hs ↦ (hval s).2 (h3 _ (by
       rw [hre]; linarith))⟩
 
-/-- **Meromorphic continuation in the two normalizations.** The analytic card is
+/-- *Meromorphic continuation in the two normalizations.* The analytic card is
 meromorphically continued with exact poles exactly when the arithmetic card is: the two
-completed functions differ by a nonzero constant and the translation by `w/2`, which also
+completed functions differ by a nonzero constant and the translation by $`w/2`, which also
 moves the polar divisor. -/
 theorem hasMeromorphicContinuation_iff :
     T.analytic.HasMeromorphicContinuation ↔
@@ -383,12 +403,13 @@ theorem hasMeromorphicContinuation_iff :
     · rw [T.polarOrder_eq] at hp
       exact (han p).2 (h3 _ hp)
 
-/-- **The functional equation in the two normalizations.** The analytic card has its
-functional equation `Λ_an(s) = ε conj Λ_an(1 - conj s)` exactly when the arithmetic card has a
-unit root number, a polar divisor symmetric under `s ↦ w + 1 - conj s`, and the functional
-equation `Λ_ar(s) = ε conj Λ_ar(w + 1 - conj s)` at every `s` at which neither `s` nor
-`w + 1 - conj s` is a pole. The symmetry of the polar divisor is a separate clause: it is not
-implied by the other two. -/
+/-- *The functional equation in the two normalizations.* The analytic card has its functional
+equation $`\Lambda_{an}(s) = \varepsilon \overline{\Lambda_{an}(1 - \overline{s})}` exactly when the
+arithmetic card has a unit root number, a polar divisor symmetric under
+$`s \mapsto w + 1 - \overline{s}`, and the functional equation
+$`\Lambda_{ar}(s) = \varepsilon \overline{\Lambda_{ar}(w + 1 - \overline{s})}` at every $`s` at
+which neither $`s` nor {forward_lean}`w + 1 - conj s` is a pole. The symmetry of the polar divisor
+is a separate clause: it is not implied by the other two. -/
 theorem hasFunctionalEquation_iff :
     T.analytic.HasFunctionalEquation ↔
       ‖T.arithmetic.rootNumber‖ = 1 ∧

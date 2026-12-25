@@ -11,44 +11,49 @@ import TauCeti.NumberTheory.IntegralLattice.Binary.Genus
 import TauCeti.Data.ZMod.SquareMultiple
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of a binary lattice of square discriminant
 
-Let `L` be a binary lattice of content `c` whose primitive norm form has nonzero square
-discriminant `s²`. Its oriented proper class lies in the group of split proper classes, which is
-`(ℤ/sℤ)ˣ` through the triangular representatives `sxy + ay²`. This file proves that the genus of
-`L` is a coset of the subgroup of squares: two such lattices lie in one genus exactly when they
-have the same content and their classes differ by a square
-(`sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass`, in the
-`TauCeti.IntegralLattice` namespace like every lattice declaration of this file).
+Let $`L` be a binary lattice of content $`c` whose primitive norm form has nonzero square
+discriminant $`s^2`. Its oriented proper class lies in the group of split proper classes, which is
+$`(\mathbb{Z}/s\mathbb{Z})^\times` through the triangular representatives $`sxy + ay^2`. This file
+proves that the genus of $`L` is a coset of the subgroup of squares: two such lattices lie in one
+genus exactly when they have the same content and their classes differ by a square
+({forward (full := TauCeti.IntegralLattice.sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass)}`sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass`,
+in the {name}`TauCeti.IntegralLattice` namespace like every lattice declaration of this file).
 
 Both directions are local computations in a triangular basis
-(`TauCeti.IntegralLattice.binarySplitProperClass_eq_splitProperClassMk_iff`), whose Gram matrix is
-`!![0, cs/2; cs/2, ca]`.
+({name}`TauCeti.IntegralLattice.binarySplitProperClass_eq_splitProperClassMk_iff`), whose Gram
+matrix is $`\begin{pmatrix} 0 & cs/2 \\ cs/2 & ca \end{pmatrix}`.
 
-* If `a' ≡ a z² (mod s)`, lift `z` to an integer `u` coprime to `s`. Over `ℤ_p` with `p ∣ s`, the
-  basis `u⁻¹ e₀, t e₀ + u e₁` with `t = (a' - a u²) / (s u)` carries one Gram matrix to the other,
-  and at the remaining primes and over `ℚ` a unipotent change `e₁ ↦ e₁ + t e₀` does the same. The
-  rational isometry supplies the equality of signatures.
-* Conversely, an isometry of the localizations at `p` sends the second basis vector of `M_p` to
-  a vector `x e₀ + y e₁` of `L_p` of the same norm, so `ca' = c(sxy + ay²)` in `ℤ_p`. Hence
-  `a' ≡ a y² (mod p ^ k)` for every prime power `p ^ k` dividing `s`, and these congruences glue
-  by the Chinese remainder theorem (`ZMod.exists_intCast_eq_mul_sq_iff`).
+* If $`a' \equiv a(z^2, \operatorname{mod}(s))`, lift $`z` to an integer $`u` coprime to $`s`. Over
+  $`\mathbb{Z}_p` with $`p \mid s`, the basis $`u^{-1} e_0, t e_0 + u e_1` with
+  $`t = (a' - a u^2) / (s u)` carries one Gram matrix to the other, and at the remaining primes and
+  over $`\mathbb{Q}` a unipotent change $`e_1 \mapsto e_1 + t e_0` does the same. The rational
+  isometry supplies the equality of signatures.
+* Conversely, an isometry of the localizations at $`p` sends the second basis vector of $`M_p` to a
+  vector $`x e_0 + y e_1` of $`L_p` of the same norm, so $`ca' = c(sxy + ay^2)` in $`\mathbb{Z}_p`.
+  Hence $`a' \equiv a(y^2, \operatorname{mod}(p)^k)` for every prime power $`p^k` dividing $`s`, and
+  these congruences glue by the Chinese remainder theorem
+  ({name}`ZMod.exists_intCast_eq_mul_sq_iff`).
 
 The general step, isometry of two binary forms with an isotropic first basis vector, is
-`LinearMap.BilinForm.equivalent_of_toMatrix_eq_isotropic`.
+{name}`LinearMap.BilinForm.equivalent_of_toMatrix_eq_isotropic`.
 
 ## Main results
 
-* `sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass` (in
-  `TauCeti.IntegralLattice`): lattices of primitive discriminant `s²` lie in one genus exactly when
-  their contents agree and their split classes differ by a square.
+* {forward (full := TauCeti.IntegralLattice.sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass)}`sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass`
+  (in {name}`TauCeti.IntegralLattice`): lattices of primitive discriminant $`s^2` lie in one genus
+  exactly when their contents agree and their split classes differ by a square.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §3 (genus theory of binary forms).
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, for integral local equivalence.
+* D. A. Cox, _Primes of the Form x² + ny²_, §3 (genus theory of binary forms).
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, for integral local equivalence.
 -/
 
 public section
@@ -66,8 +71,8 @@ section Triangular
 variable {L : IntegralLattice V} {M : IntegralLattice W} {b : Basis (Fin 2) ℤ L}
   {b' : Basis (Fin 2) ℤ M} {c s a a' : ℤ}
 
-/-- In a basis with norm form `c (sxy + ay²)`, the Gram matrix is `!![0, β; β, ca]` with
-`2β = cs`. -/
+/-- In a basis with norm form $`c(sxy + ay^2)`, the Gram matrix is
+$`\begin{pmatrix} 0 & \beta \\ \beta & ca \end{pmatrix}` with $`2\beta = cs`. -/
 private theorem gramMatrix_eq_of_binaryNormForm_eq
     (hb : L.binaryNormForm b = c • splitTriangularForm s a) :
     L.gramMatrix b 0 0 = 0 ∧ 2 * L.gramMatrix b 0 1 = c * s ∧
@@ -79,9 +84,9 @@ private theorem gramMatrix_eq_of_binaryNormForm_eq
     splitTriangularForm_def, smul_eq_mul, mul_zero] at ha hb' hc
   exact ⟨ha, hb', (L.isSymm_gramMatrix b).apply 0 1, hc⟩
 
-/-- Two lattices with triangular norm forms `c (sxy + ay²)` and `c (sxy + a'y²)` become isometric
-over any commutative ring `R` in which `a' = stμ + μ²a` for a unit `μ`. The forms over `R` are
-given through bases in which their matrices are the integral Gram matrices. -/
+/-- Two lattices with triangular norm forms $`c(sxy + ay^2)` and $`c(sxy + a'y^2)` become isometric
+over any commutative ring {lean}`R` in which $`a' = st\mu + \mu^2 a` for a unit {lean}`μ`. The forms
+over {lean}`R` are given through bases in which their matrices are the integral Gram matrices. -/
 private theorem equivalent_of_toMatrix_eq_map_gramMatrix {R N N' : Type*} [CommRing R]
     [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
     {B : LinearMap.BilinForm R N} {B' : LinearMap.BilinForm R N'}
@@ -106,9 +111,10 @@ private theorem equivalent_of_toMatrix_eq_map_gramMatrix {R N N' : Type*} [CommR
     fin_cases i <;> fin_cases j <;> simp [-gramMatrix_apply, h00', h10', h11', hβ]
   · linear_combination (c : R) * h - t * μ * hβR
 
-/-- **Triangular lattices whose coefficients differ by a square modulo `s` share a genus.** Let
-`s ≠ 0` and let `a'` be coprime to `s`. If `L` and `M` have norm forms `c (sxy + ay²)` and
-`c (sxy + a'y²)` and `a' ≡ a z² (mod s)`, then `L` and `M` lie in one genus. -/
+/-- *Triangular lattices whose coefficients differ by a square modulo {lean}`s` share a genus.* Let
+$`s \ne 0` and let {lean}`a'` be coprime to {lean}`s`. If {lean}`L` and {lean}`M` have norm forms
+$`c(sxy + ay^2)` and $`c(sxy + a'y^2)` and $`a' \equiv a(z^2, \operatorname{mod}(s))`, then
+{lean}`L` and {lean}`M` lie in one genus. -/
 private theorem sameGenus_of_intCast_eq_mul_sq {s : ℕ} [NeZero s]
     (hb : L.binaryNormForm b = c • splitTriangularForm s a)
     (hb' : M.binaryNormForm b' = c • splitTriangularForm s a') (ha' : IsCoprime (s : ℤ) a')
@@ -148,9 +154,10 @@ private theorem sameGenus_of_intCast_eq_mul_sq {s : ℕ} [NeZero s]
         simp only [Units.val_one]
         linear_combination (a - a') * hsp.mul_val_inv)
 
-/-- **A local isometry forces a square congruence.** If `L` and `M` have norm forms
-`c (sxy + ay²)` and `c (sxy + a'y²)` with `c ≠ 0` and their localizations at `p` are isometric,
-then `a' ≡ a z² (mod p ^ k)` for every prime power `p ^ k` dividing `s`. -/
+/-- *A local isometry forces a square congruence.* If {lean}`L` and {lean}`M` have norm forms
+$`c(sxy + ay^2)` and $`c(sxy + a'y^2)` with $`c \ne 0` and their localizations at {lean}`p` are
+isometric, then $`a' \equiv a(z^2, \operatorname{mod}(p)^k)` for every prime power $`p^k` dividing
+{lean}`s`. -/
 private theorem exists_intCast_eq_mul_sq_of_localIntegralForm_equivalent (hc : c ≠ 0)
     (hb : L.binaryNormForm b = c • splitTriangularForm s a)
     (hb' : M.binaryNormForm b' = c • splitTriangularForm s a') {p k : ℕ} [Fact p.Prime]
@@ -191,11 +198,11 @@ private theorem exists_intCast_eq_mul_sq_of_localIntegralForm_equivalent (hc : c
 
 end Triangular
 
-/-- **The genus of a binary lattice of square discriminant is a coset of the squares.** Let `L` and
-`M` be binary lattices of primitive discriminant `s²`, `s ≠ 0`, with chosen orientations. They lie
-in one genus exactly when they have the same content and their split proper classes differ by a
-square in the group `(ℤ/sℤ)ˣ` of split proper classes. In particular the right-hand side does not
-depend on the chosen orientations. -/
+/-- *The genus of a binary lattice of square discriminant is a coset of the squares.* Let {lean}`L`
+and {lean}`M` be binary lattices of primitive discriminant $`s^2`, $`s \ne 0`, with chosen
+orientations. They lie in one genus exactly when they have the same content and their split proper
+classes differ by a square in the group $`(\mathbb{Z}/s\mathbb{Z})^\times` of split proper classes.
+In particular the right-hand side does not depend on the chosen orientations. -/
 theorem sameGenus_iff_binaryContent_eq_and_isSquare_inv_mul_binarySplitProperClass
     {L : IntegralLattice V} {M : IntegralLattice W} (hV : finrank ℚ V = 2)
     (hW : finrank ℚ W = 2) (s : ℕ) [NeZero s]

@@ -7,32 +7,42 @@ module
 
 public import TauCeti.NumberTheory.Height.ColengthIndex
 public import TauCeti.RingTheory.FittingIdeal.ColengthDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index bounds from Fitting ideals
 
-Let `L ι` be the submodule of vectors integral at the pair `ι`. Suppose that at every pair `ι` a
-finitely generated `ι.integers`-submodule `M` of `V` contains the finite family `y`, and that the
-zeroth Fitting ideal of `M / (M ∩ L ι)` contains `ℓ(ι) ^ j` for a natural number `j` at most the
-budget `e ℓ(ι)` of the prime `ℓ(ι)`. If `∑_{ℓ ∈ S} e ℓ · log ℓ ≤ δ` for every finite set `S` of
-primes, then `y` has index at most `δ`.
+Let $`L \iota` be the submodule of vectors integral at the pair $`\iota`. Suppose that at every pair
+$`\iota` a finitely generated submodule $`M` of $`V` over the integers at $`\iota`
+({name (full := TauCeti.PrimePadicIso.integers)}`PrimePadicIso.integers`) contains the finite
+family $`y`, and that the zeroth Fitting ideal of $`M / (M \cap L \iota)` contains
+$`\mathcal{l}(\iota)^j` for a natural number $`j` at most the budget $`e \mathcal{l}(\iota)` of the
+prime $`\mathcal{l}(\iota)`.
+If $`\sum_{\mathcal{l} \in S} e \mathcal{l} \cdot \log \mathcal{l} \le \delta` for every finite set
+$`S` of primes, then $`y` has index at most $`\delta`.
 
-The integers at a pair form a valuation ring, so the Fitting ideal condition at `ι` is the colength
-bound `M ⊸_{ℓ(ι) ^ j} M ∩ L ι` (`Submodule.colengthDvd_iff_mem_fittingIdeal`), the hypothesis of
-`TauCeti.PrimePadicIso.indexLe_of_colengthDvd`. By
-`Submodule.exists_mem_fittingIdeal_iff_exists_colengthDvd`, the hypothesis at `ι` holds exactly
-when the colength bound holds for some submodule containing the family, finitely generated or not.
+The integers at a pair form a valuation ring, so the Fitting ideal condition at $`\iota` is the
+colength bound $`M \multimap_{\mathcal{l}(\iota)^j} M \cap L \iota`
+({name}`Submodule.colengthDvd_iff_mem_fittingIdeal`), the hypothesis of
+{name}`TauCeti.PrimePadicIso.indexLe_of_colengthDvd`. By
+{name}`Submodule.exists_mem_fittingIdeal_iff_exists_colengthDvd`, the hypothesis at $`\iota` holds
+exactly when the colength bound holds for some submodule containing the family, finitely generated
+or not.
 
 ## Main results
 
-* `TauCeti.PrimePadicIso.indexLe_of_mem_fittingIdeal`: the index bound of a finite family from
-  Fitting ideal bounds at every pair.
+* {forward}`TauCeti.PrimePadicIso.indexLe_of_mem_fittingIdeal`: the index bound of a finite family
+  from Fitting ideal bounds at every pair.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.TwistedLattice.indexLe_of_colengthDvd`, stated
-  with colength bounds).
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (the
+  source's theorem indexLe_of_colengthDvd in its namespace New.TwistedLattice, stated with colength
+  bounds).
 -/
 
 public section
@@ -41,11 +51,14 @@ open scoped NNReal
 
 namespace TauCeti.PrimePadicIso
 
-/-- **Index bounds from Fitting ideals.** Let `e ℓ ≥ 0` be budgets for the primes with
-`∑_{ℓ ∈ S} e ℓ · log ℓ ≤ δ` for every finite set `S` of primes. Suppose that at every pair `ι`
-some finitely generated `ι.integers`-submodule `M` of `V` contains the family `y`, and that
-`ℓ(ι) ^ j ∈ Fitt₀(M / (M ∩ L ι))` for a natural number `j ≤ e ℓ(ι)`. Then `y` has index at
-most `δ` relative to `L`. The submodule `M` and the exponent `j` may depend on the pair. -/
+/-- *Index bounds from Fitting ideals.* Let $`e \mathcal{l} \ge 0` be budgets for the primes with
+$`\sum_{\mathcal{l} \in S} e \mathcal{l} \cdot \log \mathcal{l} \le \delta` for every finite set
+$`S` of primes. Suppose that at every pair $`\iota` some finitely generated
+submodule $`M` of {lean}`V` over the integers at $`\iota` ({name}`integers`) contains the family
+{lean}`y`, and that
+$`\mathcal{l}(\iota)^j \in \operatorname{Fitt}_0(M / (M \cap L \iota))` for a natural number
+$`j \le e \mathcal{l}(\iota)`. Then {lean}`y` has index at most {lean}`δ` relative to {lean}`L`. The
+submodule $`M` and the exponent $`j` may depend on the pair. -/
 theorem indexLe_of_mem_fittingIdeal {V I : Type*} [AddCommGroup V] [Module ℂ V]
     [Fintype I] [DecidableEq I] {L : (ι : PrimePadicIso) → Submodule ι.integers V}
     {y : I → V} {δ : ℝ} (e : ℕ → ℝ≥0)

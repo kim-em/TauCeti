@@ -9,14 +9,22 @@ public import TauCeti.NumberTheory.LFunctions.GammaFactor.Vertical
 public import TauCeti.NumberTheory.LFunctions.Data.Normalization
 public import TauCeti.NumberTheory.LFunctions.Data.RiemannZeta
 import TauCeti.NumberTheory.LFunctions.GammaFactor.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization and Riemann zeta specializations for archimedean gamma asymptotics
 
-Translating an arithmetic L-function record of weight `w` to the analytic normalization shifts the
-evaluation point of `AnalyticLFunctionData.gammaLogExponent` by `+w / 2`, matching
-`NormalizationTranslation.analytic_analyticConductorAt`. For `riemannZetaData` (`gammaR = {0}`,
-`gammaC = 0`), the logarithmic height exponent is `(σ - 1) / 2`.
+Translating an arithmetic L-function record of weight $`w` to the analytic normalization shifts the
+evaluation point of
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent)}`AnalyticLFunctionData.gammaLogExponent`
+by $`+w / 2`, matching
+{name (scope := "TauCeti.NumberTheory.LFunctions.Data.AnalyticConductor.Specializations")}`TauCeti.LFunctions.NormalizationTranslation.analytic_analyticConductorAt`.
+For {forward_lean (ns := TauCeti.LFunctions.NormalizationTranslation)}`riemannZetaData`
+({name (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaR)}`gammaR` $`= \{0\}`,
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaC)}`gammaC` $`= 0`), the logarithmic
+height exponent is $`(\sigma - 1) / 2`.
 -/
 
 public section
@@ -25,9 +33,11 @@ open Complex Filter Set Asymptotics
 
 namespace TauCeti.LFunctions
 
-/-- Translating an arithmetic record of weight `w` to the analytic normalization shifts
-`gammaLogExponent`'s evaluation point by `+w / 2`, matching
-`NormalizationTranslation.analytic_analyticConductorAt`. -/
+/-- Translating an arithmetic record of weight $`w` to the analytic normalization shifts
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaLogExponent)}`gammaLogExponent`'s
+evaluation point by $`+w / 2`, matching
+{name (scope := "TauCeti.NumberTheory.LFunctions.Data.AnalyticConductor.Specializations")}`TauCeti.LFunctions.NormalizationTranslation.analytic_analyticConductorAt`.
+-/
 @[simp]
 theorem NormalizationTranslation.analytic_gammaLogExponent (T : NormalizationTranslation)
     (σ : ℝ) :
@@ -37,8 +47,10 @@ theorem NormalizationTranslation.analytic_gammaLogExponent (T : NormalizationTra
     Multiset.map_map, Function.comp_def]
   congr 1 <;> congr 1 <;> refine Multiset.map_congr rfl fun z _ ↦ ?_ <;> simp <;> ring
 
-/-- For the Riemann zeta record (`gammaR = {0}`, `gammaC = 0`), the logarithmic height exponent is
-`(σ - 1) / 2`. -/
+/-- For the Riemann zeta record
+({name (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaR)}`gammaR` $`= \{0\}`,
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaC)}`gammaC` $`= 0`), the logarithmic
+height exponent is $`(\sigma - 1) / 2`. -/
 @[simp]
 theorem riemannZetaData_gammaLogExponent (σ : ℝ) :
     riemannZetaData.gammaLogExponent σ = (σ - 1) / 2 := by

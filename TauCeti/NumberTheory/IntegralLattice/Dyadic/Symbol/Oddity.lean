@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total oddity of a dyadic symbol
@@ -15,16 +18,16 @@ with an additional four for each constituent of odd scale exponent and negative 
 This correction is essential: the sum of the constituent oddities alone need not be
 preserved by sign walking.
 
-`TauCeti.TwoAdicSymbol.totalOddity` computes this residue modulo eight from the finite
+{forward}`TauCeti.TwoAdicSymbol.totalOddity` computes this residue modulo eight from the finite
 symbol. It agrees with the partial signed oddity at any sufficiently large odd index,
 and is therefore invariant under oddity fusion and sign walking. These statements hold
 for arbitrary symbols, without any realizability assumption.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   Chapter 15, §7.7 (the oddity condition).
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*,
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_,
   §3 (oddity and antisquares).
 -/
 

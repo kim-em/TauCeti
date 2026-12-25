@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.GeometryOfNumbers.Covolume.Completion
 import TauCeti.NumberTheory.Height.FamilyOverPairs.IndexGram
 import TauCeti.NumberTheory.Height.FamilyOverPairs.TwistedCovolume
 
+set_option doc.verso true
+
 /-!
 # The covolume-index inequality for twisted lifts
 
@@ -22,11 +24,16 @@ one combine the prime-adic estimate with the covolume of the original independen
 This bounds the sum of the covolume budget and twice the index budget from below by the
 negative of the basis-completion and determinant-ratio height costs.
 
-The comparison follows `New.TwistedLattice.covolume_add_index_nonneg` and the use of auxiliary
-vectors in `New.Data.integral_forms_long` in [lsernau/grh-lean][short-proof] (Apache 2.0),
-in `New/Reduction/Lattices/TwistedLattice.lean` and `New/Determinant/Twist/LongForms.lean`.
+The comparison follows the source's twisted-lattice lemma that covolume plus index is nonnegative
+and the use of auxiliary vectors in the source's lemma on long integral forms in
+[lsernau/grh-lean][short-proof] (Apache 2.0), in
+[New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] and
+[New/Determinant/Twist/LongForms.lean][LongForms].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -36,14 +43,14 @@ open scoped ComplexOrder InnerProductSpace
 
 namespace LinearIndependent
 
-/-- The sum of a covolume budget and twice an index budget is bounded below by minus the
-cost of basis completion and the height of the determinant ratio. The vectors of `S` span
-modulo `y`; the reference Gram identity is needed only on the union of `S` and the range of `y`.
-Each added vector costs `short` at infinity and `denom` for the inverse squared scale.
-At each embedding `ι`, `L₁ ι` and `L₂ ι` contain the index submodules at the conjugate and
-original embedding respectively, and both sets contain all scaled auxiliary vectors.
-Every pairing across the two sets, including mixed pairings, must be integral at `ι` under
-the **same** selected lift `g ι` on both sides. -/
+/-- The sum of a covolume budget and twice an index budget is bounded below by minus the cost of
+basis completion and the height of the determinant ratio. The vectors of {lean}`S` span modulo
+{lean}`y`; the reference Gram identity is needed only on the union of {lean}`S` and the range of
+{lean}`y`. Each added vector costs {lean}`short` at infinity and {lean}`denom` for the inverse
+squared scale. At each embedding $`\iota`, $`L_1 \iota` and $`L_2 \iota` contain the index
+submodules at the conjugate and original embedding respectively, and both sets contain all scaled
+auxiliary vectors. Every pairing across the two sets, including mixed pairings, must be integral at
+$`\iota` under the *same* selected lift $`g \iota` on both sides. -/
 theorem covolumeBudget_add_two_mul_index_nonneg
     {V E m I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [Fintype m] [Fintype I] [DecidableEq I]

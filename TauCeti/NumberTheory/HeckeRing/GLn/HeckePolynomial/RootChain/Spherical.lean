@@ -10,23 +10,29 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.RootChain.Basic
 public import TauCeti.NumberTheory.HeckeRing.GLn.ValuationSubring
 
 import TauCeti.GroupTheory.DoubleCoset.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root symmetry for spherical Hecke eigenvectors of `GL_N`
+# Root symmetry for spherical Hecke eigenvectors of $`\operatorname{GL}_N`
 
-Let `O : ValuationSubring F` be a valuation subring of a field `F`, `K₀ = integralGL O F (Fin N)`,
-and `ϖ ∈ Fˣ`.
+Let $`O` be a valuation subring of a field $`F`,
+$`K_0 = \operatorname{integralGL}(O, F, \operatorname{Fin}(N))`, and $`\varpi \in F^x`.
 
-* `TauCeti.map_eigenvalue_mul_eq_of_doubleCosetOperator`: for any commutative semiring `A`, ring
-  endomorphism `σ : A →+* A`, representation `ρ` of `GL_N(F)` on an `A`-module `W` preserving a
-  `σ`-sesquilinear form `B : W →ₛₗ[σ] W →ₗ[A] A`, and `K₀`-fixed eigenvector `x` of `[K₀ η_d K₀]`
-  and `[K₀ η_{N - d} K₀]` with eigenvalues `t_d` and `t_rev`, assuming `K₀ η_d K₀` is a finite
-  union of `K₀` cosets, Gelfand's trick with minuscule inversion gives
-  `σ t_d * B x x = t_rev * B (ρ η_N x) x`.
-* `TauCeti.isRoot_glnHeckePolynomial_of_doubleCosetOperator`: specializing to `A = ℂ` and
-  `σ = starRingEnd ℂ`, when `B x x ≠ 0`, `q ≠ 0`, and each `K₀ η_d K₀` is a finite union of `K₀`
-  cosets, the roots of `P = glnHeckePolynomial N (q : ℂ) t` (where `t d` is the
-  `[K₀ η_d K₀]`-eigenvalue of `x`) are symmetric under `y ↦ q ^ (N - 1) / star y`.
+* {forward}`TauCeti.map_eigenvalue_mul_eq_of_doubleCosetOperator`: for any commutative semiring
+  $`A`, ring endomorphism $`\sigma` of $`A`, representation $`\rho` of $`\operatorname{GL}_N(F)` on
+  an $`A`-module $`W` preserving a $`\sigma`-sesquilinear form $`B`, and $`K_0`-fixed eigenvector
+  $`x` of $`[K_0 \eta_d K_0]` and $`[K_0 \eta_{N - d} K_0]` with eigenvalues $`t_d` and
+  $`t_\mathrm{rev}`, assuming $`K_0 \eta_d K_0` is a finite union of $`K_0` cosets, Gelfand's trick
+  with minuscule inversion gives
+  $`\sigma(t_d) \cdot B(x, x) = t_\mathrm{rev} \cdot B(\rho(\eta_N)(x), x)`.
+* {forward}`TauCeti.isRoot_glnHeckePolynomial_of_doubleCosetOperator`: specializing to
+  $`A = \mathbb{C}` and {forward_lean}`σ = starRingEnd ℂ`, when $`B x x \ne 0`, $`q \ne 0`, and each
+  $`K_0 \eta_d K_0` is a finite union of $`K_0` cosets, the roots of
+  {forward_lean (ns := TauCeti)}`P = glnHeckePolynomial N (q : ℂ) t` (where $`t(d)` is the
+  $`[K_0 \eta_d K_0]`-eigenvalue of $`x`) are symmetric under
+  $`y \mapsto q^{N - 1} / \operatorname{star}(y)`.
 
 ## References
 
@@ -37,10 +43,14 @@ and `ϖ ∈ Fˣ`.
 
 ## Provenance
 
-Adapted from `grh-lean` (<https://github.com/lsernau/grh-lean> at commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/LocalGL/SphericalChainLemma.lean`
-(`New.Patching.star_heckeEigenvalue_mul_eq`, `New.Patching.isRoot_of_star_mul_mul_eq`), generalized
-to arbitrary valuation subrings, commutative semirings, and sesquilinear forms with `B x x ≠ 0`.
+Adapted from [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+({url}`https://github.com/lsernau/grh-lean` at commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), [src/Lib/LocalGL/SphericalChainLemma.lean][SphericalChainLemma] (the
+source's star-eigenvalue duality lemma, the source's root-symmetry lemma), generalized to arbitrary
+valuation subrings, commutative semirings, and sesquilinear forms with $`B x x \ne 0`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SphericalChainLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/SphericalChainLemma.lean
 -/
 
 public section
@@ -59,11 +69,12 @@ variable {F A W : Type*} [Field F] [CommSemiring A] [AddCommMonoid W] [Module A 
   (hx : x ∈ Representation.weightSpace (ρ.comp (integralGL O F (Fin N)).subtype) 1)
 
 include hB hx in
-/-- **Sesquilinear duality of minuscule Hecke eigenvalues.** For a representation `ρ` of `GL_N(F)`
-over a commutative semiring `A` preserving a `σ`-sesquilinear form `B : W →ₛₗ[σ] W →ₗ[A] A` and a
-`GL_N(O)`-fixed eigenvector `x` of `[K₀ η_d K₀]` and `[K₀ η_{N - d} K₀]` with eigenvalues `t_d`
-and `t_rev`, assuming `K₀ η_d K₀` is a finite union of `K₀` cosets, we have
-`σ t_d * B x x = t_rev * B (ρ η_N x) x`. -/
+/-- *Sesquilinear duality of minuscule Hecke eigenvalues.* For a representation {lean}`ρ` of
+$`\operatorname{GL}_N(F)` over a commutative semiring {lean}`A` preserving a {lean}`σ`-sesquilinear
+form {lean}`B : W →ₛₗ[σ] W →ₗ[A] A` and a $`\operatorname{GL}_N(O)`-fixed eigenvector {lean}`x` of
+$`[K_0 \eta_d K_0]` and $`[K_0 \eta_{N - d} K_0]` with eigenvalues {lean}`t_d` and {lean}`t_rev`,
+assuming $`K_0 \eta_d K_0` is a finite union of $`K_0` cosets, we have
+$`\sigma(t_d) \cdot B(x, x) = t_\mathrm{rev} \cdot B(\rho(\eta_N)(x), x)`. -/
 theorem map_eigenvalue_mul_eq_of_doubleCosetOperator
     {d : Fin (N + 1)} {t_d t_rev : A}
     (hf : (integralGL O F (Fin N)).IsHeckeFunction
@@ -116,11 +127,13 @@ variable {F W : Type*} [Field F] [AddCommMonoid W] [Module ℂ W] {N : ℕ}
   (hx : x ∈ Representation.weightSpace (ρ.comp (integralGL O F (Fin N)).subtype) 1)
 
 include hB hx in
-/-- **Root symmetry for spherical Hecke eigenvectors of `GL_N(F)`.** Let `x` be a `GL_N(O)`-fixed
-Hecke eigenvector in a complex representation `ρ` of `GL_N(F)` preserving `B` with `B x x ≠ 0`,
-and let `P = glnHeckePolynomial N (q : ℂ) t`, where `t d` is the `[K₀ η_d K₀]`-eigenvalue of `x`.
-Assuming each minuscule double coset `K₀ η_d K₀` is a finite union of `K₀` cosets, for `q ≠ 0`,
-`star y * y' * q = q ^ N` and `P.IsRoot y'` imply `P.IsRoot y`. -/
+/-- *Root symmetry for spherical Hecke eigenvectors of $`\operatorname{GL}_N(F)`.* Let {lean}`x` be
+a $`\operatorname{GL}_N(O)`-fixed Hecke eigenvector in a complex representation {lean}`ρ` of
+$`\operatorname{GL}_N(F)` preserving {lean}`B` with {lean}`B x x ≠ 0`, and let
+{forward_lean}`P = glnHeckePolynomial N (q : ℂ) t`, where $`t(d)` is the
+$`[K_0 \eta_d K_0]`-eigenvalue of {lean}`x`. Assuming each minuscule double coset $`K_0 \eta_d K_0`
+is a finite union of $`K_0` cosets, for $`q \ne 0`, {lean}`star y * y' * q = q ^ N` and
+$`P(y') = 0` imply $`P(y) = 0`. -/
 theorem isRoot_glnHeckePolynomial_of_doubleCosetOperator
     (hxB : B x x ≠ 0) {q : ℝ} (hq : q ≠ 0) {t : Fin (N + 1) → ℂ}
     (hf : ∀ d : Fin (N + 1), (integralGL O F (Fin N)).IsHeckeFunction

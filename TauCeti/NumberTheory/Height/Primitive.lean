@@ -12,53 +12,61 @@ public import TauCeti.RingTheory.DedekindDomain.SInteger.ClassGroup
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Primitive
 
 import TauCeti.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of a point through finitely many places
 
-Let `K` be a number field and `S` a finite set of finite places of `K`, carried as a `Finset` of
-height one primes of `𝓞 K`. For a nonzero finite tuple `x : ι → K` of `S`-integers, every local
-sup norm `⨆ i, |x i|_v` at a finite place `v ∉ S` is at most `1`, so
+Let $`K` be a number field and $`S` a finite set of finite places of $`K`, carried as a
+{name}`Finset` of height one primes of $`\mathcal{O} K`. For a nonzero finite tuple
+$`x : \iota \to K` of $`S`-integers, every local sup norm $`\sup_i |x(i)|_v` at a finite place
+$`v \notin S` is at most $`1`, so
 
-`mulHeight x ≤ (∏_{v | ∞} (⨆ i, v (x i)) ^ mult v) * ∏_{v ∈ S} ⨆ i, |x i|_v`,
+$`\operatorname{mulHeight}(x) \le \left(\prod_{v \mid \infty} \left(\sup_i v(x(i))\right)^{\operatorname{mult}(v)}\right) \cdot \prod_{v \in S} \sup_i |x(i)|_v`,
 
-with equality as soon as those local sup norms are all `1`. For a nonzero finite tuple this
-happens exactly when `x` is `S`-primitive (`Set.isPrimitive_iff_finitePlace`), its coordinates
-being `S`-integers that generate the unit ideal of `S.integer K`. Enlarging `S` until
-`S.integer K` is a principal ideal domain makes every nonzero finite tuple `S`-primitive after one
-scaling, so the height of every point of projective space over `K` is computed by the infinite
-places and a single finite set of finite places
-(`NumberField.exists_finset_superset_forall_exists_mulHeight_eq`). This is the normalisation with
-which Bombieri and Gubler open the proof of the `S`-integral form of the Subspace Theorem.
+with equality as soon as those local sup norms are all $`1`. For a nonzero finite tuple this happens
+exactly when $`x` is $`S`-primitive ({forward}`Set.isPrimitive_iff_finitePlace`), its coordinates
+being $`S`-integers that generate the unit ideal of {name}`Set.integer` of $`S` and $`K`.
+Enlarging $`S` until {name}`Set.integer` of $`S` and $`K` is a principal ideal domain makes
+every nonzero finite tuple $`S`-primitive after one scaling, so the height of every point of
+projective space over $`K` is computed by the infinite places and a single finite set of finite
+places ({forward}`NumberField.exists_finset_superset_forall_exists_mulHeight_eq`). This is the
+normalisation with which Bombieri and Gubler open the proof of the $`S`-integral form of the
+Subspace Theorem.
 
 ## Main results
 
-* `Set.isPrimitive_iff_finitePlace`: a nonzero tuple is `S`-primitive exactly when its local sup
-  norms at the finite places outside `S` are `1`.
-* `NumberField.mulHeight_le_prod`: the height of a nonzero tuple integral outside `S` is at most
-  the product of its local sup norms over the infinite places and `S`; this is
-  `NumberField.mulHeight_le_prod_of_forall_le_one` with `S` given as height one primes.
-* `NumberField.logHeightAff_le_sum_log_iSup`: the same bound for the affine height, the height
-  of `(1, x)`, in logarithmic form.
-* `NumberField.mulHeight_eq_prod_of_forall_iSup_eq_one` and
-  `NumberField.mulHeight_eq_prod_of_isPrimitive`: equality when the local sup norms outside `S`
-  are `1`, in particular for an `S`-primitive tuple.
-* `NumberField.mulHeight_eq_prod_of_isPrimitive_image_maximalIdeal`: the same equality with `S`
-  given as a finite set of finite places.
-* `NumberField.log_prod_iSup_eq`: the logarithm of this product of local sup norms as a weighted
-  sum of their logarithms.
-* `NumberField.exists_finset_superset_forall_exists_mulHeight_eq`: every finite `S` is contained
-  in a finite `S'` such that every nonzero finite tuple has a nonzero scalar multiple which is
-  `S'`-primitive, and whose local sup norms over the infinite places and `S'` multiply to the
-  height.
+* {forward}`Set.isPrimitive_iff_finitePlace`: a nonzero tuple is $`S`-primitive exactly when its
+  local sup norms at the finite places outside $`S` are $`1`.
+* {forward}`NumberField.mulHeight_le_prod`: the height of a nonzero tuple integral outside $`S` is
+  at most the product of its local sup norms over the infinite places and $`S`; this is
+  {name}`NumberField.mulHeight_le_prod_of_forall_le_one` with $`S` given as height one primes.
+* {forward}`NumberField.logHeightAff_le_sum_log_iSup`: the same bound for the affine height, the
+  height of $`(1, x)`, in logarithmic form.
+* {forward}`NumberField.mulHeight_eq_prod_of_forall_iSup_eq_one` and
+  {forward}`NumberField.mulHeight_eq_prod_of_isPrimitive`: equality when the local sup norms outside
+  $`S` are $`1`, in particular for an $`S`-primitive tuple.
+* {forward}`NumberField.mulHeight_eq_prod_of_isPrimitive_image_maximalIdeal`: the same equality with
+  $`S` given as a finite set of finite places.
+* {forward}`NumberField.log_prod_iSup_eq`: the logarithm of this product of local sup norms as a
+  weighted sum of their logarithms.
+* {forward}`NumberField.exists_finset_superset_forall_exists_mulHeight_eq`: every finite $`S` is
+  contained in a finite $`S'` such that every nonzero finite tuple has a nonzero scalar multiple
+  which is $`S'`-primitive, and whose local sup norms over the infinite places and $`S'` multiply to
+  the height.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §1.5.10, Proposition 5.3.6 and the proof of Theorem 7.2.6.
 
-The statements follow Ralf Stephan's `DiophantineApproximation/SAdicHeight.lean` in
-`rwst/Subspace-Theorems` at `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+The statements follow Ralf Stephan's
+[DiophantineApproximation/SAdicHeight.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/SAdicHeight.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+(Apache 2.0).
 -/
 
 public section
@@ -69,9 +77,9 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} {x : ι → K}
 
-/-- **A nonzero tuple is `S`-primitive exactly when its local sup norms at the finite places
-outside `S` are all `1`.** This is the `S`-primitive counterpart of
-`Set.mem_integer_iff_finitePlace`. -/
+/-- *A nonzero tuple is {lean}`S`-primitive exactly when its local sup norms at the finite places
+outside {lean}`S` are all $`1`.* This is the {lean}`S`-primitive counterpart of
+{name}`Set.mem_integer_iff_finitePlace`. -/
 theorem _root_.Set.isPrimitive_iff_finitePlace [Finite ι] (S : Set (HeightOneSpectrum (𝓞 K)))
     (hx : x ≠ 0) :
     S.IsPrimitive x ↔ ∀ v ∉ S, ⨆ i, FinitePlace.mk v (x i) = 1 := by
@@ -86,8 +94,9 @@ theorem _root_.Set.isPrimitive_iff_finitePlace [Finite ι] (S : Set (HeightOneSp
   · obtain ⟨i, hi⟩ := exists_eq_ciSup_of_finite (f := fun i ↦ FinitePlace.mk v (x i))
     exact ⟨i, hi.trans (h v hv)⟩
 
-/-- **The height of a nonzero tuple whose local sup norms at the finite places outside `S` are
-all `1` is the product of its local sup norms over the infinite places and the places of `S`.** -/
+/-- *The height of a nonzero tuple whose local sup norms at the finite places outside {lean}`S` are
+all $`1` is the product of its local sup norms over the infinite places and the places of
+{lean}`S`.* -/
 theorem mulHeight_eq_prod_of_forall_iSup_eq_one (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hx : x ≠ 0) (h : ∀ v ∉ S, ⨆ i, FinitePlace.mk v (x i) = 1) :
     mulHeight x = (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult)
@@ -98,10 +107,10 @@ theorem mulHeight_eq_prod_of_forall_iSup_eq_one (S : Finset (HeightOneSpectrum (
   by_contra hvS
   exact hv (h v hvS)
 
-/-- The logarithm of the product of the local sup norms of `x` over the infinite places and the
-places of `S`, the form of the height in `NumberField.mulHeight_le_prod` and
-`NumberField.mulHeight_eq_prod_of_isPrimitive`, is the weighted sum of their logarithms when they
-are positive. -/
+/-- The logarithm of the product of the local sup norms of {lean}`x` over the infinite places and
+the places of {lean}`S`, the form of the height in {forward}`NumberField.mulHeight_le_prod` and
+{forward}`NumberField.mulHeight_eq_prod_of_isPrimitive`, is the weighted sum of their logarithms
+when they are positive. -/
 theorem log_prod_iSup_eq (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hI : ∀ w : InfinitePlace K, 0 < ⨆ i, w (x i))
     (hF : ∀ v ∈ S, 0 < ⨆ i, FinitePlace.mk v (x i)) :
@@ -116,9 +125,9 @@ theorem log_prod_iSup_eq (S : Finset (HeightOneSpectrum (𝓞 K)))
 
 variable [Finite ι]
 
-/-- **The height of a nonzero tuple of `S`-integers is at most the product of its local sup norms
-over the infinite places and the places of `S`.** The local sup norms at the other finite places
-are at most `1`. -/
+/-- *The height of a nonzero tuple of {lean}`S`-integers is at most the product of its local sup
+norms over the infinite places and the places of {lean}`S`.* The local sup norms at the other finite
+places are at most $`1`. -/
 theorem mulHeight_le_prod (S : Finset (HeightOneSpectrum (𝓞 K))) (hx : x ≠ 0)
     (hxS : ∀ i, x i ∈ (S : Set (HeightOneSpectrum (𝓞 K))).integer K) :
     mulHeight x ≤ (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult)
@@ -129,8 +138,9 @@ theorem mulHeight_le_prod (S : Finset (HeightOneSpectrum (𝓞 K))) (hx : x ≠ 
       exact (Set.mem_integer_iff_finitePlace _ _).mp (hxS i) _ (by simpa using hv)
   rwa [Finset.prod_map] at h
 
-/-- **The affine height of a finite tuple of `S`-integers is at most the product of the local sup
-norms of `(1, x)` over the infinite places and the places of `S`**, in logarithmic form. -/
+/-- *The affine height of a finite tuple of {lean}`S`-integers is at most the product of the local
+sup norms of $`(1, x)` over the infinite places and the places of {lean}`S`*, in logarithmic form.
+-/
 theorem logHeightAff_le_sum_log_iSup (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hxS : ∀ i, x i ∈ (S : Set (HeightOneSpectrum (𝓞 K))).integer K) :
     logHeightAff x ≤
@@ -148,8 +158,8 @@ theorem logHeightAff_le_sum_log_iSup (S : Finset (HeightOneSpectrum (𝓞 K)))
       (fun v _ ↦ zero_lt_one.trans_le (one_le_iSup_option_elim (FinitePlace.mk v) x))]
   exact Real.log_le_log (mulHeight_pos _) (mulHeight_le_prod S hy0 hyS)
 
-/-- **The height of an `S`-primitive tuple is the product of its local sup norms over the
-infinite places and the places of `S`.** -/
+/-- *The height of an {lean}`S`-primitive tuple is the product of its local sup norms over the
+infinite places and the places of {lean}`S`.* -/
 theorem mulHeight_eq_prod_of_isPrimitive (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hx : (S : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive x) :
     mulHeight x = (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult)
@@ -157,10 +167,10 @@ theorem mulHeight_eq_prod_of_isPrimitive (S : Finset (HeightOneSpectrum (𝓞 K)
   mulHeight_eq_prod_of_forall_iSup_eq_one S hx.ne_zero fun v hv ↦
     (Set.isPrimitive_iff_finitePlace _ hx.ne_zero).mp hx v (by simpa using hv)
 
-/-- **The height of a tuple that is primitive at a finite set `S₀` of finite places is the
-product of its local sup norms over the infinite places and the places of `S₀`.** This is
-`NumberField.mulHeight_eq_prod_of_isPrimitive` with `S₀` given as finite places rather than as
-height one primes. -/
+/-- *The height of a tuple that is primitive at a finite set {lean}`S₀` of finite places is the
+product of its local sup norms over the infinite places and the places of {lean}`S₀`.* This is
+{name}`NumberField.mulHeight_eq_prod_of_isPrimitive` with {lean}`S₀` given as finite places rather
+than as height one primes. -/
 theorem mulHeight_eq_prod_of_isPrimitive_image_maximalIdeal (S₀ : Finset (FinitePlace K))
     (hx : (FinitePlace.maximalIdeal '' (S₀ : Set (FinitePlace K))).IsPrimitive x) :
     mulHeight x = (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult) * ∏ v ∈ S₀, ⨆ i, v (x i) := by
@@ -171,11 +181,11 @@ theorem mulHeight_eq_prod_of_isPrimitive_image_maximalIdeal (S₀ : Finset (Fini
   rw [mulHeight_eq_prod_of_isPrimitive _ hx, Finset.prod_map]
   simp
 
-/-- **The height of every point is computed by finitely many places.** Every finite set `S` of
-finite places is contained in a finite set `S'` such that every nonzero finite tuple has a nonzero
-scalar multiple `c • x` which is `S'`-primitive, so that the height of `x` is the product of the
-local sup norms of `c • x` over the infinite places and the places of `S'`. One may take any `S'`
-whose `S'`-integers are a principal ideal domain. -/
+/-- *The height of every point is computed by finitely many places.* Every finite set {lean}`S` of
+finite places is contained in a finite set $`S'` such that every nonzero finite tuple has a nonzero
+scalar multiple $`c \cdot x` which is $`S'`-primitive, so that the height of $`x` is the product of
+the local sup norms of $`c \cdot x` over the infinite places and the places of $`S'`. One may take
+any $`S'` whose $`S'`-integers are a principal ideal domain. -/
 theorem exists_finset_superset_forall_exists_mulHeight_eq (S : Finset (HeightOneSpectrum (𝓞 K))) :
     ∃ S' : Finset (HeightOneSpectrum (𝓞 K)), S ⊆ S' ∧ ∀ x : ι → K, x ≠ 0 →
       ∃ c : K, c ≠ 0 ∧ (S' : Set (HeightOneSpectrum (𝓞 K))).IsPrimitive (c • x) ∧

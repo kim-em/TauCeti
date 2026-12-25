@@ -12,40 +12,49 @@ public import TauCeti.RepresentationTheory.HeckeAlgebra.FunctionAlgebra
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.Symmetric
 import TauCeti.RepresentationTheory.HeckeAlgebra.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gelfand's trick for `GL_n` over a valuation subring
+# Gelfand's trick for $`\operatorname{GL}_n` over a valuation subring
 
-Let `O : ValuationSubring F` be a valuation subring of a field `F`, and let
-`K = HeckeRing.GLn.integralGL O F n` be the subgroup of `O`-integral matrices in `GL n F`.
-Combining the symmetrizing right factor over a valuation pair
-(`Subring.IsValuationPair.exists_isSymm_mul_map`) with inverse transpose
-(`Matrix.GeneralLinearGroup.inverseTranspose`), we establish:
+Let $`O \colon \operatorname{ValuationSubring}(F)` be a valuation subring of a field $`F`, and let
+$`K`, the value of {name}`HeckeRing.GLn.integralGL` at $`O`, $`F` and $`n`, be the subgroup of
+$`O`-integral matrices in $`\operatorname{GL}(n, F)`. Combining the symmetrizing right factor over a
+valuation pair ({name}`Subring.IsValuationPair.exists_isSymm_mul_map`) with inverse transpose
+({name}`Matrix.GeneralLinearGroup.inverseTranspose`), we establish:
 
-* `ValuationSubring.exists_inverseTranspose_inv_eq`: every `g : GL n F` satisfies
-  `inverseTranspose g⁻¹ = inverseTranspose k * g * k` for some `k ∈ integralGL O F n`.
-* `ValuationSubring.exists_inverseTranspose_inv_mem_doubleCoset`: every `g : GL n F` satisfies
-  `inverseTranspose g⁻¹ ∈ integralGL O F n * g * integralGL O F n`.
-* `Subgroup.IsHeckeFunction.dual_integralGL`: the dual `g ↦ σ (f g⁻¹)` of a Hecke function for
-  `integralGL O F n` is again a Hecke function.
-* `Subgroup.IsHeckeFunction.heckeOp_adjoint_integralGL`: adjointness of spherical Hecke operators
-  for `(GL n F, integralGL O F n)`.
-* `Subgroup.IsHeckeFunction.heckeConv_comm_integralGL`: commutativity of Hecke convolution for
-  `(GL n F, integralGL O F n)`.
-* `Subgroup.IsHeckeFunction.heckeOp_comm_integralGL`: commutativity of spherical Hecke operators
-  on `integralGL O F n`-fixed vectors.
-* `Representation.doubleCosetOperator_apply_comm_integralGL`: commutativity of the double coset
-  operators of `integralGL O F n` on `integralGL O F n`-fixed vectors.
-* `Subgroup.HeckeFunctionAlgebra.instCommSemiringIntegralGL`: the algebra of Hecke functions of
-  `(GL n F, integralGL O F n)` over a commutative semiring is commutative.
+* {forward}`ValuationSubring.exists_inverseTranspose_inv_eq`: every $`g : \operatorname{GL}(n, F)`
+  satisfies
+  $`\operatorname{inverseTranspose}(g^{-1}) = \operatorname{inverseTranspose}(k) \cdot g \cdot k`
+  for some $`k \in \operatorname{integralGL}(O, F, n)`.
+* {forward}`ValuationSubring.exists_inverseTranspose_inv_mem_doubleCoset`: every
+  $`g : \operatorname{GL}(n, F)` satisfies
+  $`\operatorname{inverseTranspose}(g^{-1}) \in \operatorname{integralGL}(O, F, n) \cdot g \cdot \operatorname{integralGL}(O, F, n)`.
+* {forward}`Subgroup.IsHeckeFunction.dual_integralGL`: the dual $`g \mapsto \sigma(f(g^{-1}))` of a
+  Hecke function for $`\operatorname{integralGL}(O, F, n)` is again a Hecke function.
+* {forward}`Subgroup.IsHeckeFunction.heckeOp_adjoint_integralGL`: adjointness of spherical Hecke
+  operators for $`(\operatorname{GL}(n, F), \operatorname{integralGL}(O, F, n))`.
+* {forward}`Subgroup.IsHeckeFunction.heckeConv_comm_integralGL`: commutativity of Hecke convolution
+  for $`(\operatorname{GL}(n, F), \operatorname{integralGL}(O, F, n))`.
+* {forward}`Subgroup.IsHeckeFunction.heckeOp_comm_integralGL`: commutativity of spherical Hecke
+  operators on $`\operatorname{integralGL}(O, F, n)`-fixed vectors.
+* {forward}`Representation.doubleCosetOperator_apply_comm_integralGL`: commutativity of the double
+  coset operators of $`\operatorname{integralGL}(O, F, n)` on
+  $`\operatorname{integralGL}(O, F, n)`-fixed vectors.
+* {forward}`Subgroup.HeckeFunctionAlgebra.instCommSemiringIntegralGL`: the algebra of Hecke
+  functions of $`(\operatorname{GL}(n, F), \operatorname{integralGL}(O, F, n))` over a commutative
+  semiring is commutative.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Automorphic Forms, Representations and
+* J. Tits, _Reductive groups over local fields_, Automorphic Forms, Representations and
   L-Functions, Proc. Sympos. Pure Math. 33 (1979), §3.3.3.
-* T. Tamagawa, *On the ζ-functions of a division algebra*, Ann. of Math. **77** (1963), 387–405.
-* Adapted from `src/Lib/General/LinearAlgebra/IntegralLattices.lean` in `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* T. Tamagawa, _On the ζ-functions of a division algebra_, Ann. of Math. *77* (1963), 387–405.
+* Adapted from src/Lib/General/LinearAlgebra/IntegralLattices.lean in
+  [grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+  Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -58,9 +67,11 @@ universe u
 
 namespace ValuationSubring
 
-/-- **Gelfand's double-coset condition for `GL_n(F)` over a valuation subring `O`.**
-For every `g ∈ GL n F`, there is `k ∈ integralGL O F n` such that `gᵀ = (kᵀ)⁻¹ * g * k`
-(written via `inverseTranspose g⁻¹ = inverseTranspose k * g * k`). -/
+/-- *Gelfand's double-coset condition for $`\operatorname{GL}_n(F)` over a valuation subring
+{lean}`O`.* For every $`g \in \operatorname{GL} n F`, there is
+$`k \in \operatorname{integralGL}(O, F, n)` such that $`g^T = (k^T)^{-1} \cdot g \cdot k` (written
+via
+$`\operatorname{inverseTranspose}(g^{-1}) = \operatorname{inverseTranspose}(k) \cdot g \cdot k`). -/
 theorem exists_inverseTranspose_inv_eq {n : Type u} [Fintype n] [DecidableEq n] {F : Type*}
     [Field F] (O : ValuationSubring F) (g : GL n F) :
     ∃ k ∈ integralGL O F n, inverseTranspose g⁻¹ = inverseTranspose k * g * k := by
@@ -77,8 +88,8 @@ theorem exists_inverseTranspose_inv_eq {n : Type u} [Fintype n] [DecidableEq n] 
   rw [mul_assoc, ← h, ← mul_assoc, ← map_mul]
   simp
 
-/-- For every `g ∈ GL n F`, `inverseTranspose g⁻¹` lies in the double coset
-`integralGL O F n * g * integralGL O F n`. -/
+/-- For every $`g \in \operatorname{GL} n F`, {lean}`inverseTranspose g⁻¹` lies in the double coset
+$`\operatorname{integralGL}(O, F, n) \cdot g \cdot \operatorname{integralGL}(O, F, n)`. -/
 theorem exists_inverseTranspose_inv_mem_doubleCoset {n : Type u} [Fintype n] [DecidableEq n]
     {F : Type*} [Field F] (O : ValuationSubring F) (g : GL n F) :
     ∃ a ∈ integralGL O F n, ∃ b ∈ integralGL O F n, inverseTranspose g⁻¹ = a * g * b := by
@@ -91,15 +102,16 @@ section GLnValuation
 
 variable {n : Type u} [Fintype n] [DecidableEq n]
 
-/-- The dual `g ↦ σ (f g⁻¹)` of a Hecke function for `(GL n F, integralGL O F n)` is again a
-Hecke function. -/
+/-- The dual {lean}`fun g ↦ σ (f g⁻¹)` of a Hecke function for {lean}`(GL n F, integralGL O F n)` is
+again a Hecke function. -/
 theorem Subgroup.IsHeckeFunction.dual_integralGL {A F : Type*} [CommSemiring A] [Field F]
     (O : ValuationSubring F) {f : GL n F → A} (hf : (integralGL O F n).IsHeckeFunction f)
     (σ : A →+* A) :
     (integralGL O F n).IsHeckeFunction (fun g ↦ σ (f g⁻¹)) :=
   hf.dual σ inverseTranspose O.exists_inverseTranspose_inv_mem_doubleCoset
 
-/-- **Gelfand's trick (adjointness) for `GL_n(F)` over a valuation subring `O`.** -/
+/-- *Gelfand's trick (adjointness) for $`\operatorname{GL}_n(F)` over a valuation subring
+{lean}`O`.* -/
 theorem Subgroup.IsHeckeFunction.heckeOp_adjoint_integralGL {A W W' Z F : Type*} [CommSemiring A]
     [AddCommMonoid W] [Module A W] [AddCommMonoid W'] [Module A W'] [AddCommMonoid Z] [Module A Z]
     [Field F] (O : ValuationSubring F) {f : GL n F → A}
@@ -113,7 +125,8 @@ theorem Subgroup.IsHeckeFunction.heckeOp_adjoint_integralGL {A W W' Z F : Type*}
       B v (π'.heckeOp (integralGL O F n) (fun g ↦ σ (f g⁻¹)) v') :=
   hf.heckeOp_adjoint inverseTranspose O.exists_inverseTranspose_inv_mem_doubleCoset B hv hv' hB
 
-/-- **Gelfand's trick (commutativity of convolution) for `GL_n(F)` over a valuation subring `O`.**
+/-- *Gelfand's trick (commutativity of convolution) for $`\operatorname{GL}_n(F)` over a valuation
+subring {lean}`O`.*
 -/
 theorem Subgroup.IsHeckeFunction.heckeConv_comm_integralGL {A F : Type*} [CommSemiring A] [Field F]
     (O : ValuationSubring F) {f f' : GL n F → A}
@@ -122,7 +135,8 @@ theorem Subgroup.IsHeckeFunction.heckeConv_comm_integralGL {A F : Type*} [CommSe
     (integralGL O F n).heckeConv f f' = (integralGL O F n).heckeConv f' f :=
   hf.heckeConv_comm hf' inverseTranspose O.exists_inverseTranspose_inv_mem_doubleCoset
 
-/-- **Gelfand's trick (commutativity) for `GL_n(F)` over a valuation subring `O`.** -/
+/-- *Gelfand's trick (commutativity) for $`\operatorname{GL}_n(F)` over a valuation subring
+{lean}`O`.* -/
 theorem Subgroup.IsHeckeFunction.heckeOp_comm_integralGL {A W F : Type*} [CommSemiring A]
     [AddCommMonoid W] [Module A W] [Field F] (O : ValuationSubring F) {f f' : GL n F → A}
     {π : Representation A (GL n F) W} {v : W}
@@ -133,9 +147,10 @@ theorem Subgroup.IsHeckeFunction.heckeOp_comm_integralGL {A W F : Type*} [CommSe
       π.heckeOp (integralGL O F n) f' (π.heckeOp (integralGL O F n) f v) :=
   hf.heckeOp_comm hf' hv inverseTranspose O.exists_inverseTranspose_inv_mem_doubleCoset
 
-/-- **Gelfand's trick for double coset operators of `GL_n(F)` over a valuation subring `O`.** If
-every double coset of `K = integralGL O F n` is a finite union of left cosets, then on `K`-fixed
-vectors the double coset operators `[K g K]` and `[K g' K]` commute. -/
+/-- *Gelfand's trick for double coset operators of $`\operatorname{GL}_n(F)` over a valuation
+subring {lean}`O`.* If every double coset of $`K = \operatorname{integralGL}(O, F, n)` is a finite
+union of left cosets, then on $`K`-fixed vectors the double coset operators $`[K g K]` and
+$`[K g' K]` commute. -/
 theorem Representation.doubleCosetOperator_apply_comm_integralGL {A W F : Type*} [CommSemiring A]
     [AddCommMonoid W] [Module A W] [Field F] (O : ValuationSubring F)
     [TauCeti.FiniteStabilizerOrbits (GL n F) (GL n F ⧸ integralGL O F n)]
@@ -154,9 +169,9 @@ theorem Representation.doubleCosetOperator_apply_comm_integralGL {A W F : Type*}
     heckeOperator_apply_eq_heckeOp _ hg'.finite_support]
   exact hg.heckeOp_comm_integralGL O hg' hv
 
-/-- **Gelfand's trick (commutativity of the Hecke algebra) for `GL_n(F)` over a valuation subring
-`O`.** The algebra of Hecke functions of `(GL n F, integralGL O F n)` over a commutative semiring
-`A` is commutative. -/
+/-- *Gelfand's trick (commutativity of the Hecke algebra) for $`\operatorname{GL}_n(F)` over a
+valuation subring {lean}`O`.* The algebra of Hecke functions of {lean}`(GL n F, integralGL O F n)`
+over a commutative semiring {lean}`A` is commutative. -/
 instance Subgroup.HeckeFunctionAlgebra.instCommSemiringIntegralGL {A F : Type*} [CommSemiring A]
     [Field F] (O : ValuationSubring F) :
     CommSemiring ((integralGL O F n).HeckeFunctionAlgebra A) where

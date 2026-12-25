@@ -11,36 +11,41 @@ public import TauCeti.RingTheory.Algebraic.Denominator
 public import TauCeti.Analysis.Polynomial.CoeffBound
 
 import TauCeti.FieldTheory.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominators and the size of an algebraic number
 
-The *denominator* `den(x) = Algebra.natDenominator x` of an algebraic number `x` is the least
-positive integer `D` such that `D x` is an algebraic integer: it generates the ideal of integers
-clearing the denominator of `x` (`Algebra.natDenominator_dvd_iff`), and it is `1` exactly for an
-algebraic integer (`Algebra.natDenominator_eq_one_iff`). It divides the leading coefficient of the
-primitive minimal polynomial of `x`
-(`TauCeti.natDenominator_dvd_leadingCoeff_primitiveMinpoly`), which is at most its `d`-th power
-(`TauCeti.leadingCoeff_primitiveMinpoly_le_natDenominator_pow`).
+The _denominator_ $`\operatorname{den}(x) = \operatorname{natDenominator}(x)` of an algebraic number
+$`x` is the least positive integer $`D` such that $`D x` is an algebraic integer: it generates the
+ideal of integers clearing the denominator of $`x` ({name}`Algebra.natDenominator_dvd_iff`), and it
+is $`1` exactly for an algebraic integer ({name}`Algebra.natDenominator_eq_one_iff`). It divides the
+leading coefficient of the primitive minimal polynomial of $`x`
+({name}`TauCeti.natDenominator_dvd_leadingCoeff_primitiveMinpoly`), which is at most its $`d`-th
+power ({name}`TauCeti.leadingCoeff_primitiveMinpoly_le_natDenominator_pow`).
 
-Evertse's lower bound for the conjugates of a nonzero algebraic number `z` of degree `d` over `ℚ`
-in a field of characteristic zero states that every complex conjugate `w` of `z` satisfies
+Evertse's lower bound for the conjugates of a nonzero algebraic number $`z` of degree $`d` over
+$`\mathbb{Q}` in a field of characteristic zero states that every complex conjugate $`w` of $`z`
+satisfies
 
-  `‖w‖⁻¹ ≤ den(z) ^ d * house(z) ^ (d - 1)`,
+  $`\|w\|^{-1} \le \operatorname{den}(z)^d \cdot \operatorname{house}(z)^{d - 1}`,
 
-equivalently `‖w‖ ≥ den(z) ^ (-d) * house(z) ^ (1 - d)`
-(`TauCeti.inv_norm_le_natDenominator_pow_mul_house_pow_of_mem_rootSet` and
-`TauCeti.inv_norm_le_natDenominator_pow_mul_house_pow` in `TauCeti.NumberTheory.Height.House`).
-This file records the sharper bound in terms of the leading coefficient of the primitive minimal
-polynomial (`TauCeti.one_le_leadingCoeff_primitiveMinpoly_mul_house_pow_mul_norm`), the form with
-integer powers (`TauCeti.zpow_natDenominator_mul_zpow_house_le_norm`), and the
-algebraic-integer specialization `house(z) ^ (d - 1) * ‖w‖ ≥ 1`
-(`TauCeti.one_le_house_pow_mul_norm_of_mem_rootSet`, `TauCeti.one_le_house_pow_mul_norm`), where
-the denominator is `1`.
+equivalently $`\|w\| \ge \operatorname{den}(z)^{-d} \cdot \operatorname{house}(z)^{1 - d}`
+({name}`TauCeti.inv_norm_le_natDenominator_pow_mul_house_pow_of_mem_rootSet` and
+{name}`TauCeti.inv_norm_le_natDenominator_pow_mul_house_pow` in
+{module}`TauCeti.NumberTheory.Height.House`). This file records the sharper bound in terms of the
+leading coefficient of the primitive minimal polynomial
+({forward}`TauCeti.one_le_leadingCoeff_primitiveMinpoly_mul_house_pow_mul_norm`), the form with
+integer powers ({forward}`TauCeti.zpow_natDenominator_mul_zpow_house_le_norm`), and the
+algebraic-integer specialization $`\operatorname{house}(z)^{d - 1} \cdot \|w\| \ge 1`
+({forward}`TauCeti.one_le_house_pow_mul_norm_of_mem_rootSet`,
+{forward}`TauCeti.one_le_house_pow_mul_norm`), where the denominator is $`1`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 3, Exercise 3.7, p. 60.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 3, Exercise 3.7, p. 60.
 -/
 
 public section
@@ -51,10 +56,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **The conjugate bound in terms of the leading coefficient.** Let `z` be a nonzero algebraic
-number of degree `d` in a field of characteristic zero and let `a₀` be the leading coefficient of
-its primitive minimal polynomial. Every complex conjugate `w` of `z` satisfies
-`a₀ * house(z) ^ (d - 1) * ‖w‖ ≥ 1`. -/
+/-- *The conjugate bound in terms of the leading coefficient.* Let {lean}`z` be a nonzero algebraic
+number of degree $`d` in a field of characteristic zero and let $`a_0` be the leading coefficient of
+its primitive minimal polynomial. Every complex conjugate {lean}`w` of {lean}`z` satisfies
+$`a_0 \cdot \operatorname{house}(z)^{d - 1} \cdot \|w\| \ge 1`. -/
 theorem one_le_leadingCoeff_primitiveMinpoly_mul_house_pow_mul_norm {z : K} {w : ℂ}
     (hz : IsAlgebraic ℚ z) (hz0 : z ≠ 0) (hw : w ∈ (minpoly ℚ z).rootSet ℂ) :
     1 ≤ ((primitiveMinpoly z).leadingCoeff : ℝ) * house z ^ ((minpoly ℚ z).natDegree - 1) *
@@ -108,9 +113,9 @@ theorem one_le_leadingCoeff_primitiveMinpoly_mul_house_pow_mul_norm {z : K} {w :
     _ = ((primitiveMinpoly z).leadingCoeff : ℝ) * house z ^ ((minpoly ℚ z).natDegree - 1) *
           ‖w‖ := by ring
 
-/-- The lower bound for the conjugates of a nonzero algebraic number of degree `d` as an
-inequality with integer powers: every complex conjugate `w` of `z` satisfies
-`den(z) ^ (-d) * house(z) ^ (1 - d) ≤ ‖w‖`. -/
+/-- The lower bound for the conjugates of a nonzero algebraic number of degree $`d` as an
+inequality with integer powers: every complex conjugate {lean}`w` of {lean}`z` satisfies
+$`\operatorname{den}(z)^{-d} \cdot \operatorname{house}(z)^{1 - d} \le \|w\|`. -/
 theorem zpow_natDenominator_mul_zpow_house_le_norm {z : K} {w : ℂ} (hz0 : z ≠ 0)
     (hw : w ∈ (minpoly ℚ z).rootSet ℂ) :
     (Algebra.natDenominator z : ℝ) ^ (-((minpoly ℚ z).natDegree : ℤ)) *
@@ -127,9 +132,9 @@ theorem zpow_natDenominator_mul_zpow_house_le_norm {z : K} {w : ℂ} (hz0 : z �
   rw [hzpow]
   exact inv_le_of_inv_le₀ (norm_pos_iff.2 hw0) h
 
-/-- **The bound for algebraic integers.** A nonzero algebraic integer `z` of degree `d` in a field
-of characteristic zero satisfies `house(z) ^ (d - 1) * ‖w‖ ≥ 1` for every complex conjugate `w`
-of `z`: its denominator is `1`. -/
+/-- *The bound for algebraic integers.* A nonzero algebraic integer {lean}`z` of degree $`d` in a
+field of characteristic zero satisfies $`\operatorname{house}(z)^{d - 1} \cdot \|w\| \ge 1` for
+every complex conjugate {lean}`w` of {lean}`z`: its denominator is $`1`. -/
 theorem one_le_house_pow_mul_norm_of_mem_rootSet {z : K} {w : ℂ} (hz : IsIntegral ℤ z)
     (hz0 : z ≠ 0) (hw : w ∈ (minpoly ℚ z).rootSet ℂ) :
     1 ≤ house z ^ ((minpoly ℚ z).natDegree - 1) * ‖w‖ := by
@@ -139,8 +144,8 @@ theorem one_le_house_pow_mul_norm_of_mem_rootSet {z : K} {w : ℂ} (hz : IsInteg
   have hD : Algebra.natDenominator z = 1 := Algebra.natDenominator_eq_one_iff.mpr hz
   simpa [hD] using h
 
-/-- **The bound for algebraic integers.** A nonzero algebraic integer `z ∈ ℂ` of degree `d`
-satisfies `house(z) ^ (d - 1) * ‖z‖ ≥ 1`: its denominator is `1`. -/
+/-- *The bound for algebraic integers.* A nonzero algebraic integer $`z \in \mathbb{C}` of degree
+$`d` satisfies $`\operatorname{house}(z)^{d - 1} \cdot \|z\| \ge 1`: its denominator is $`1`. -/
 theorem one_le_house_pow_mul_norm {z : ℂ} (hz : IsIntegral ℤ z) (hz0 : z ≠ 0) :
     1 ≤ house z ^ ((minpoly ℚ z).natDegree - 1) * ‖z‖ :=
   one_le_house_pow_mul_norm_of_mem_rootSet hz hz0

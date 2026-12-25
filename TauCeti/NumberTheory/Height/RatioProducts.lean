@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of products of inverse ratios
@@ -15,24 +18,32 @@ ratios of special values. A bound for each inverse ratio gives a bound for the i
 the full product, even after inserting a rational power of the twist modulus. This power
 costs no height when the modulus at each embedding is prime to its residue characteristic.
 
-The theorem `heightLe_norm_div_of_factorization` passes from a factorization of the ordinary
-complex modulus of a scalar to a height bound on its inverse modulus ratio. This supplies the
-scalar input to `HeightLe.normDet_sq_div_of_inner_map_map_eq` for comparing Gram determinants.
+The theorem
+{forward (full := TauCeti.PrimePadicIso.heightLe_norm_div_of_factorization)}`heightLe_norm_div_of_factorization`
+passes from a factorization of the ordinary complex modulus of a scalar to a height bound on its
+inverse modulus ratio. This supplies the scalar input to
+{name (scope := "TauCeti.NumberTheory.Height.GramOperators")}`TauCeti.PrimePadicIso.HeightLe.normDet_sq_div_of_inner_map_map_eq`
+for comparing Gram determinants.
 
-The estimates follow `New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod` in
-`grh/src/New/Determinant/Chain/Moduli.lean` and its application to quotient ratios in
-`grh/src/New/Determinant/Chain/NormOfChain.lean` of lsernau/grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, revision `72fead1`).
+The estimates follow the source's lemma New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod in
+[grh/src/New/Determinant/Chain/Moduli.lean][Moduli] and its application to quotient ratios in
+[grh/src/New/Determinant/Chain/NormOfChain.lean][NormOfChain] of lsernau/grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, revision [72fead1][grhlean-72fead1]).
+
+[Moduli]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/Moduli.lean
+[NormOfChain]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti.PrimePadicIso
 
-/-- If each of the products indexed by `A` contains at most `t` ratios whose inverses have
-height at most `c`, the inverse of the combined product has height at most `#A * t * c`.
-A rational power of a modulus prime to the prime of each embedding does not affect the bound.
-The products need not have the same length, and ratios are allowed to vanish. -/
+/-- If each of the products indexed by {lean}`A` contains at most {lean}`t` ratios whose inverses
+have height at most {lean}`c`, the inverse of the combined product has height at most
+{lean}`(A.card : ℝ) * t * c`. A rational power of a modulus prime to the prime of each embedding
+does not affect the bound. The products need not have the same length, and ratios are allowed to
+vanish. -/
 theorem heightLe_inv_rpow_mul_prod {α β : Type*} {A : Finset α} {B : α → Finset β} {t : ℕ}
     {f : α → β → PrimePadicIso → ℂ} {c : ℝ} (hc : 0 ≤ c)
     (hcard : ∀ a ∈ A, (B a).card ≤ t)
@@ -51,10 +62,11 @@ theorem heightLe_inv_rpow_mul_prod {α β : Type*} {A : Finset α} {B : α → F
   simp [Real.rpow_neg (Nat.cast_nonneg _), mul_inv_rev, mul_comm, Finset.prod_apply,
     Finset.prod_inv_distrib]
 
-/-- Suppose the modulus of a complex scalar family `g` is the reference modulus `‖g₀‖`
-times a rational power of a prime-to-residue-characteristic modulus and a product of real
-ratios, with at most `t` ratios per row. If the individual inverse ratios have height at most
-`c ≥ 0`, then `‖g₀ / g‖` has height at most `#A * t * c`. The reference scalar may vanish. -/
+/-- Suppose the modulus of a complex scalar family {lean}`g` is the reference modulus $`\|g_0\|`
+times a rational power of a prime-to-residue-characteristic modulus and a product of real ratios,
+with at most {lean}`t` ratios per row. If the individual inverse ratios have height at most
+$`c \ge 0`, then $`\|g_0 / g\|` has height at most {lean}`(A.card : ℝ) * t * c`. The reference
+scalar may vanish. -/
 theorem heightLe_norm_div_of_factorization {α β : Type*} {A : Finset α} {B : α → Finset β}
     {t : ℕ} {N : PrimePadicIso → ℕ} {e : ℚ}
     {f : α → β → PrimePadicIso → ℝ} {g₀ : ℂ} {g : PrimePadicIso → ℂ} {c : ℝ}

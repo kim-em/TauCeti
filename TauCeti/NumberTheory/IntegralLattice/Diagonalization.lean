@@ -10,34 +10,39 @@ public import TauCeti.NumberTheory.IntegralLattice.Localization.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizing an integral lattice at an odd prime
 
-Let `L` be an integral lattice and `p` an odd prime. Since `ℤ_p` is a valuation ring in which `2`
-is a unit, the localized integral form on `L_p = ℤ_p ⊗[ℤ] L` has an orthogonal basis
-(`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm`). When `L` is nondegenerate
-every diagonal entry is nonzero, hence of the form `u · p^k` with `u` a unit of `ℤ_p`
-(`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`). These are the
-Jordan data at an odd prime in diagonal form: the basis vectors with exponent `k` span a
-`p^k`-modular orthogonal summand, so grouping them by `k` gives the Jordan splitting, and the rank
+Let $`L` be an integral lattice and $`p` an odd prime. Since $`\mathbb{Z}_p` is a valuation ring in
+which $`2` is a unit, the localized integral form on $`L_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} L`
+has an orthogonal basis
+({forward}`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm`). When $`L` is
+nondegenerate every diagonal entry is nonzero, hence of the form $`u \cdot p^k` with $`u` a unit of
+$`\mathbb{Z}_p`
+({forward}`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`). These
+are the Jordan data at an odd prime in diagonal form: the basis vectors with exponent $`k` span a
+$`p^k`-modular orthogonal summand, so grouping them by $`k` gives the Jordan splitting, and the rank
 and the unit determinant of each constituent are read off the diagonal. The product of the diagonal
-entries is the determinant of `L` up to the square of a unit of `ℤ_p`
-(`TauCeti.IntegralLattice.exists_prod_mul_pow_eq_unit_sq_mul_determinant`).
+entries is the determinant of $`L` up to the square of a unit of $`\mathbb{Z}_p`
+({forward}`TauCeti.IntegralLattice.exists_prod_mul_pow_eq_unit_sq_mul_determinant`).
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm`: at an odd prime the
+* {forward}`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm`: at an odd prime the
   localized integral form of a lattice has an orthogonal basis.
-* `TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`: for a
-  nondegenerate lattice the diagonal entries are units times powers of `p`.
-* `TauCeti.IntegralLattice.exists_prod_mul_pow_eq_unit_sq_mul_determinant`: the product of the
-  diagonal entries is the determinant of `L` up to a unit square.
+* {forward}`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`: for a
+  nondegenerate lattice the diagonal entries are units times powers of $`p`.
+* {forward}`TauCeti.IntegralLattice.exists_prod_mul_pow_eq_unit_sq_mul_determinant`: the product of
+  the diagonal entries is the determinant of $`L` up to a unit square.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C and 92:1.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C and 92:1.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -54,16 +59,16 @@ namespace IntegralLattice
 
 variable (L : IntegralLattice V) {p : ℕ} [Fact p.Prime]
 
-/-- **Diagonalization at an odd prime.** For an odd prime `p` the localized integral form of an
-integral lattice has an orthogonal basis over `ℤ_p`. -/
+/-- *Diagonalization at an odd prime.* For an odd prime {lean}`p` the localized integral form of an
+integral lattice has an orthogonal basis over $`\mathbb{Z}_p`. -/
 theorem exists_basis_iIsOrtho_localIntegralForm (hp : p ≠ 2) :
     ∃ b : Basis (Fin (finrank ℤ_[p] (L.LocalCarrier p))) ℤ_[p] (L.LocalCarrier p),
       (L.localIntegralForm p).iIsOrtho b :=
   (L.isSymm_localIntegralForm p).exists_orthogonal_basis_of_isUnit_two (PadicInt.isUnit_two hp)
 
-/-- **Diagonal Jordan form at an odd prime.** For an odd prime `p` and a nondegenerate integral
+/-- *Diagonal Jordan form at an odd prime.* For an odd prime {lean}`p` and a nondegenerate integral
 lattice, the localized integral form has an orthogonal basis whose diagonal entries are units of
-`ℤ_p` times powers of `p`. -/
+$`\mathbb{Z}_p` times powers of {lean}`p`. -/
 theorem exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow (hp : p ≠ 2)
     (hL : L.form.Nondegenerate) :
     ∃ (b : Basis (Fin (finrank ℤ_[p] (L.LocalCarrier p))) ℤ_[p] (L.LocalCarrier p))
@@ -78,8 +83,9 @@ theorem exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow (hp : p ≠ 2)
     fun i ↦ (L.localIntegralForm p (b i) (b i)).valuation, hb,
     fun i ↦ _root_.PadicInt.unitCoeff_spec (hne i)⟩
 
-/-- In an orthogonal basis of `L_p` with self-pairings `uᵢ pᵏⁱ`, the Gram determinant
-`(∏ uᵢ) p^{∑ kᵢ}` is the determinant of `L` up to the square of a unit. -/
+/-- In an orthogonal basis of $`L_p` with self-pairings $`u_i p^{ki}`, the Gram determinant
+$`\left(\prod_i u_i\right) p^{\sum_i k_i}` is the determinant of {lean}`L` up to the square of a
+unit. -/
 theorem exists_prod_mul_pow_eq_unit_sq_mul_determinant {ι : Type*} [Fintype ι]
     {b : Basis ι ℤ_[p] (L.LocalCarrier p)}
     {u : ι → ℤ_[p]ˣ} {k : ι → ℕ} (hb : (L.localIntegralForm p).iIsOrtho b)

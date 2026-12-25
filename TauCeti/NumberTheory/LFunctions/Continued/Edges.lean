@@ -8,39 +8,48 @@ module
 public import TauCeti.NumberTheory.LFunctions.Continued.FunctionalEquation
 public import TauCeti.NumberTheory.LFunctions.GammaFactor.Vertical
 import TauCeti.NumberTheory.LSeries.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two edges of the convexity strip
 
-For an analytic L-function record `d` with conductor `N`, gamma factor `γ`, root number `ε` and
-continued function `L = d.continuedL`, this file proves the two edge estimates behind the
-convexity bound on the strip `-δ ≤ Re s ≤ 1 + δ`.
+For an analytic L-function record $`d` with conductor $`N`, gamma factor $`\gamma`, root number
+$`\varepsilon` and continued function $`L` =
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.continuedL` of $`d`, this file proves the two edge
+estimates behind the convexity bound on the strip $`-\delta \le \operatorname{Re} s \le 1 + \delta`.
 
-* **The right edge.** For a record with Dirichlet agreement and real `σ > 1`, `L` is bounded on
-  the closed half-plane `σ ≤ Re s` by `∑ ‖a(k)‖ k ^ (-σ)`
-  (`HasDirichletAgreement.norm_continuedL_le`). When the completion is globally meromorphic, `L`
-  is the Dirichlet series `∑ a(k) k ^ (-s)` on `Re s > 1`
-  (`HasDirichletAgreement.continuedL_eq_LSeries`) and the bound is that of the series; otherwise
-  `L` is the zero function by construction. Under `HasAverageCoefficientGrowth` the sum is finite
-  for every `σ > 1`. When it diverges, `LSeries` takes the value `0` on the strip
-  `1 < Re s < σ`, so `L` vanishes on an open set, hence identically, and the bound holds with both
-  sides `0`.
-* **The left edge.** On the line `Re s = -δ`, `δ > 0`, the functional equation solved for `L`,
-  `L(s) = ε N ^ (1/2 - s) (γ^∨(1 - s) / γ(s)) L^∨(1 - s)`
-  (`HasFunctionalEquation.continuedL_eq_of_analyticAt`), evaluates the dual function on the right
-  edge `Re (1 - s) = 1 + δ`, and the dual coefficients have the same norms. With the
-  conductor-uniform estimate
-  `exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow` for
-  the archimedean factor, this gives
-  `‖L(s)‖ ≤ C (∑ ‖a(k)‖ k ^ (-(1 + δ))) 𝔮(s) ^ (1/2 + δ)` with `𝔮 = d.analyticConductorAt`
-  (`exists_norm_continuedL_neg_line_le_analyticConductorAt_rpow`). The constant `C` depends only
-  on `δ`, the degree, a bound for the gamma shifts and their margin in the right half-plane; it
-  does not depend on the conductor or on the record.
+* *The right edge.* For a record with Dirichlet agreement and real $`\sigma > 1`, $`L` is bounded on
+  the closed half-plane $`\sigma \le \operatorname{Re} s` by $`\sum_k \|a(k)\| k^{-\sigma}`
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.norm_continuedL_le)}`HasDirichletAgreement.norm_continuedL_le`).
+  When the completion is globally meromorphic, $`L` is the Dirichlet series $`\sum_k a(k) k^{-s}` on
+  $`\operatorname{Re} s > 1`
+  ({name (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.continuedL_eq_LSeries)}`HasDirichletAgreement.continuedL_eq_LSeries`)
+  and the bound is that of the series; otherwise $`L` is the zero function by construction. Under
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasAverageCoefficientGrowth)}`HasAverageCoefficientGrowth`
+  the sum is finite for every $`\sigma > 1`. When it diverges, {name}`LSeries` takes the value $`0`
+  on the strip $`1 < \operatorname{Re} s < \sigma`, so $`L` vanishes on an open set, hence
+  identically, and the bound holds with both sides $`0`.
+* *The left edge.* On the line $`\operatorname{Re} s = -\delta`, $`\delta > 0`, the functional
+  equation solved for $`L`,
+  $`L(s) = \varepsilon N^{1/2 - s} \frac{\gamma^\vee(1 - s)}{\gamma(s)} L^\vee(1 - s)`
+  ({name (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.continuedL_eq_of_analyticAt)}`HasFunctionalEquation.continuedL_eq_of_analyticAt`),
+  evaluates the dual function on the right edge $`\operatorname{Re} (1 - s) = 1 + \delta`, and the
+  dual coefficients have the same norms. With the conductor-uniform estimate
+  {name (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow)}`exists_norm_conductor_cpow_mul_dual_gammaFactor_div_neg_line_le_analyticConductorAt_rpow`
+  for the archimedean factor, this gives
+  $`\|L(s)\| \le C \left(\sum_k \|a(k)\| k^{-(1 + \delta)}\right) \mathfrak{q}(s)^{1/2 + \delta}`
+  with $`\mathfrak{q}` = {name}`TauCeti.LFunctions.AnalyticLFunctionData.analyticConductorAt` of
+  $`d`
+  ({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_continuedL_neg_line_le_analyticConductorAt_rpow)}`exists_norm_continuedL_neg_line_le_analyticConductorAt_rpow`).
+  The constant $`C` depends only on $`\delta`, the degree, a bound for the gamma shifts and their
+  margin in the right half-plane; it does not depend on the conductor or on the record.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.2.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (1986), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.2.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (1986), §5.1.
 -/
 
 public section
@@ -52,8 +61,9 @@ namespace TauCeti.LFunctions.AnalyticLFunctionData
 variable {d : AnalyticLFunctionData}
 
 /-- If the Dirichlet series of a record with Dirichlet agreement does not converge absolutely at
-some real `σ > 1`, then `LSeries` takes the value `0` on the open strip `1 < Re s < σ`, so the
-continued function vanishes on an open set and hence everywhere. -/
+some real $`\sigma > 1`, then {name}`LSeries` takes the value $`0` on the open strip
+$`1 < \operatorname{Re} s < \sigma`, so the continued function vanishes on an open set and hence
+everywhere. -/
 private theorem HasDirichletAgreement.continuedL_eq_zero_of_not_LSeriesSummable
     (hD : d.HasDirichletAgreement) {σ : ℝ} (hσ : 1 < σ) (hsum : ¬LSeriesSummable d.coeff σ)
     (s : ℂ) : d.continuedL s = 0 := by
@@ -79,10 +89,10 @@ private theorem HasDirichletAgreement.continuedL_eq_zero_of_not_LSeriesSummable
   exact continuedL_eq_of_eventuallyEq (g := fun _ ↦ 0) continuousAt_const
     (meromorphicOrderAt_eq_top_iff.mp hs)
 
-/-- **The right edge of the convexity strip.** For a record with Dirichlet agreement and real
-`σ > 1`, the continued function is bounded on the closed half-plane `σ ≤ Re s` by the sum
-`∑ ‖a(k)‖ k ^ (-σ)` of the norms of the terms of its Dirichlet series at `σ`. If that series
-diverges, both sides vanish. -/
+/-- *The right edge of the convexity strip.* For a record with Dirichlet agreement and real
+$`\sigma > 1`, the continued function is bounded on the closed half-plane
+$`\sigma \le \operatorname{Re} s` by the sum $`\sum_k \|a(k)\| k^{-\sigma}` of the norms of the
+terms of its Dirichlet series at {lean}`σ`. If that series diverges, both sides vanish. -/
 theorem HasDirichletAgreement.norm_continuedL_le (hD : d.HasDirichletAgreement) {σ : ℝ}
     (hσ : 1 < σ) {s : ℂ} (hs : σ ≤ s.re) :
     ‖d.continuedL s‖ ≤ ∑' k, ‖LSeries.term d.coeff σ k‖ := by
@@ -95,12 +105,15 @@ theorem HasDirichletAgreement.norm_continuedL_le (hD : d.HasDirichletAgreement) 
   · rw [hD.continuedL_eq_zero_of_not_LSeriesSummable hσ hsum s, norm_zero]
     exact tsum_nonneg fun _ ↦ norm_nonneg _
 
-/-- **The left edge of the convexity strip, uniformly in the conductor.** Fix `δ > 0`, a degree
-`n`, a bound `M` for the gamma shifts and a margin `ε > 0` keeping the reflected shifts inside the
-right half-plane (`ε ≤ 1 + δ + Re μ`). There is `C > 0` such that every record with these data,
-Dirichlet agreement and a functional equation satisfies
-`‖L(s)‖ ≤ C (∑ ‖a(k)‖ k ^ (-(1 + δ))) 𝔮(s) ^ (1/2 + δ)` on the line `Re s = -δ`, where
-`𝔮 = d.analyticConductorAt` and `a = d.coeff`. -/
+/-- *The left edge of the convexity strip, uniformly in the conductor.* Fix $`\delta > 0`, a degree
+{lean}`n`, a bound {lean}`M` for the gamma shifts and a margin $`\varepsilon > 0` keeping the
+reflected shifts inside the right half-plane
+($`\varepsilon \le 1 + \delta + \operatorname{Re} \mu`). There is $`C > 0` such that every record
+with these data, Dirichlet agreement and a functional equation satisfies
+$`\|L(s)\| \le C \left(\sum_k \|a(k)\| k^{-(1 + \delta)}\right) \mathfrak{q}(s)^{1/2 + \delta}` on
+the line $`\operatorname{Re} s = -\delta`, where $`\mathfrak{q}` =
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.analyticConductorAt` of $`d` and $`a` =
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.coeff` of $`d`. -/
 theorem exists_norm_continuedL_neg_line_le_analyticConductorAt_rpow {δ : ℝ} (hδ : 0 < δ)
     {ε : ℝ} (hε : 0 < ε) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →

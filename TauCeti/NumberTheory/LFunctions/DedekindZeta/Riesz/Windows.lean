@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.LFunctions.DedekindZeta.Nonvanishing
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Riesz.ExplicitFormula
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Riesz.Poles
 
+set_option doc.verso true
+
 /-!
 # Power windows for the Dedekind zeta Riesz remainder
 
@@ -24,10 +26,13 @@ upper bound on arbitrarily far-out power windows rules out zeros, by the Mellin 
 windowed Landau. A pole of the Mellin expression at a real zero has positive leading
 coefficient and hence cannot be the rightmost pole required by that criterion.
 
-The window criterion for Dirichlet families follows Levent Alpöge's
-`Deduction.zeroFree_of_rpow_window` in `DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean`
-of his [formalization](https://github.com/leanprover-community/riemann-hypothesis)). Here the prime and
+The window criterion for Dirichlet families follows Levent Alpöge's zero-free-region lemma from an
+rpow window (an auxiliary lemma of the external project) in
+[DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean][RH-ZeroFreeOfRpowWindow] of his
+[formalization](https://github.com/leanprover-community/riemann-hypothesis)). Here the prime and
 zero sums are those of the Dedekind zeta function of an arbitrary number field.
+
+[RH-ZeroFreeOfRpowWindow]: https://github.com/leanprover-community/riemann-hypothesis/blob/5304c40aab70d2f9ec62df4f2685da7fecb18228/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean
 -/
 
 public section
@@ -39,7 +44,8 @@ namespace TauCeti.LFunctions
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- A zero-free half-plane for Dedekind zeta bounds the norm of its first Riesz remainder by
-`C * y ^ σ` for `y ≥ 1` and `σ ≥ 1/2`, with a constant independent of `σ`. -/
+$`C \cdot y^{\sigma}` for $`y \ge 1` and $`\sigma \ge 1/2`, with a constant independent of
+$`\sigma`. -/
 theorem exists_norm_dedekindZeta_rieszRemainder_le_of_zeroFreeRightOf :
     ∃ C : ℝ, ∀ σ : ℝ, 1 / 2 ≤ σ → ZeroFreeRightOf σ (dedekindZetaC K) → ∀ y ≥ 1,
       ‖(1 : PrimitiveRayClassCharacter K).rieszRemainder y‖ ≤ C * y ^ σ := by
@@ -128,9 +134,10 @@ theorem zeroFreeRightOf_dedekindZetaC_of_hasWindows_rieszRemainder_one
   exact (meromorphicOrderAt_rieszRemainderMellin_dedekindZetaC_neg_iff K
     (ne_zero_of_re_pos (hθ.trans_lt hz))).mpr hpos
 
-/-- For `σ ≥ 1/2`, the absence of Dedekind zeta zeros to the right of `σ` is equivalent to
-one-sided bounds at each exponent `σ + ε` on arbitrarily far-out power windows. The ratio
-may depend on `ε`; in the forward direction any fixed ratio greater than one works. -/
+/-- For $`\sigma \ge 1/2`, the absence of Dedekind zeta zeros to the right of {lean}`σ` is
+equivalent to one-sided bounds at each exponent $`\sigma + \varepsilon` on arbitrarily far-out power
+windows. The ratio may depend on $`\varepsilon`; in the forward direction any fixed ratio greater
+than one works. -/
 theorem zeroFreeRightOf_dedekindZetaC_iff_forall_exists_hasWindows_rieszRemainder_one
     {σ : ℝ} (hσ : 1 / 2 ≤ σ) : ZeroFreeRightOf σ (dedekindZetaC K) ↔
       ∀ ε > (0 : ℝ), ∃ L > 1, HasWindows

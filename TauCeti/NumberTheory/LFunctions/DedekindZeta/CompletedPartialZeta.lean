@@ -19,71 +19,84 @@ import TauCeti.NumberTheory.LFunctions.Theta.GammaIntegral
 import TauCeti.RingTheory.ClassGroup.Basic
 import TauCeti.RingTheory.FractionalIdeal.Norm
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed partial zeta functions of ideal classes
 
-For an invertible fractional ideal `I` of a number field `K`, let `𝔎` be the ideal class of `I⁻¹`.
-On `Re s > 1`, the completed partial zeta function attached to `I` is
+For an invertible fractional ideal $`I` of a number field $`K`, let $`\mathfrak{K}` be the ideal
+class of $`I^{-1}`. On $`\operatorname{Re} s > 1`, the completed partial zeta function attached to
+$`I` is
 
-`Z(I, s) = |d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ∑_{𝔟 ∈ 𝔎} N(𝔟) ^ (-s)`,
+$`Z(I, s) = |d_K|^{s / 2} \Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2 \sum_{\mathfrak{b} \in \mathfrak{K}} N(\mathfrak{b})^{-s}`,
 
-where the sum runs over the nonzero integral ideals `𝔟` of `𝓞 K` in the class of `I⁻¹` — that is,
-the nonzero integral ideals `𝔟` such that `𝔟 I` is principal. We define
-`TauCeti.LFunctions.completedPartialZeta I` globally on `ℂ` as the canonical meromorphic normal-form
-continuation (`TauCeti.meromorphicContinuation 1`) from `Re s > 1`.
+where the sum runs over the nonzero integral ideals $`\mathfrak{b}` of $`\mathcal{O} K` in the class
+of $`I^{-1}` — that is, the nonzero integral ideals $`\mathfrak{b}` such that $`\mathfrak{b} I` is
+principal. We define {name}`TauCeti.LFunctions.completedPartialZeta` of $`I` globally on
+$`\mathbb{C}` as the canonical meromorphic normal-form continuation
+({name}`TauCeti.meromorphicContinuation` with parameter $`1`) from $`\operatorname{Re} s > 1`.
 
 Following Hecke (Neukirch, Chapter VII, §5), we unfold the integral of the norm-weighted reduced
-theta series `N(y) ^ (s / 2) (θ_{σ(I)}(y) - 1)` over the cone `unitCone D` above any unit
-fundamental domain `D ⊆ S`. Grouping the nonzero points of the ideal lattice `σ(I)` into orbits
-under `(𝓞 K)ˣ` matches the orbits with the integral ideals `𝔟` of class `[I]⁻¹`; each orbit sums
-over `(𝓞 K)ˣ` (with torsion multiplicity `w = #μ(K)`) to a full archimedean Gaussian integral over
-`realSpace K`, evaluated by `integral_archGaussian_mul_archNorm_cpow`. Rescaling by the covolume
-`V_{σ(I)} = N(I) 2 ^ (-r₂) √|d_K|` identifies `completedPartialZeta I` on `Re s > 1` with the
-Mellin transform at `s / 2` of `mellinKernel D (idealLattice K I) - mellinConstant K`, and hence
-globally with the normal form of `s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)`.
+theta series $`N(y)^{s / 2} (\theta_{\sigma(I)}(y) - 1)` over the cone $`\operatorname{unitCone}(D)`
+above any unit fundamental domain $`D \subseteq S`. Grouping the nonzero points of the ideal lattice
+$`\sigma(I)` into orbits under $`(\mathcal{O} K)^x` matches the orbits with the integral ideals
+$`\mathfrak{b}` of class $`[I]^{-1}`; each orbit sums over $`(\mathcal{O} K)^x` (with torsion
+multiplicity $`w = \#\mu(K)`) to a full archimedean Gaussian integral over
+$`\operatorname{realSpace}(K)`, evaluated by
+{name (full := TauCeti.LFunctions.integral_archGaussian_mul_archNorm_cpow)}`integral_archGaussian_mul_archNorm_cpow`.
+Rescaling by the covolume $`V_{\sigma(I)} = N(I) 2^{-r_2} \sqrt{|}d_K|` identifies
+{name}`TauCeti.LFunctions.completedPartialZeta` of $`I` on $`\operatorname{Re} s > 1` with the
+Mellin transform at $`s / 2` of
+$`\operatorname{mellinKernel}(D, \operatorname{idealLattice}(K, I)) - \operatorname{mellinConstant}(K)`,
+and hence globally with the normal form of
+$`s \mapsto \Lambda_{\operatorname{mellinKernelFEPair}(hD, \operatorname{idealLattice}(K, I))}(s / 2)`.
 
-From `mellinKernelFEPair` and the trace-dual kernel identity `mellinKernel_mixedDual_idealLattice`
-we deduce meromorphic continuation to `ℂ`, analyticity away from simple poles at `s = 0` and
-`s = 1` with residues `-2 a₀` and `2 a₀` (`a₀ = mellinConstant K = 2 ^ (r - 1) R / w`), and
-Hecke's functional equation `Z(I, 1 - s) = Z(I^∨, s)` against the trace dual
-`FractionalIdeal.dualEquiv ℤ ℚ I`.
+From {name}`TauCeti.LFunctions.mellinKernelFEPair` and the trace-dual kernel identity
+{name (full := TauCeti.LFunctions.mellinKernel_mixedDual_idealLattice)}`mellinKernel_mixedDual_idealLattice`
+we deduce meromorphic continuation to $`\mathbb{C}`, analyticity away from simple poles at $`s = 0`
+and $`s = 1` with residues $`-2 a_0` and $`2 a_0`
+($`a_0 = \operatorname{mellinConstant}(K) = 2^{r - 1} R / w`), and Hecke's functional equation
+$`Z(I, 1 - s) = Z(I^\vee, s)` against the trace dual
+{forward_lean (ns := TauCeti.LFunctions)}`FractionalIdeal.dualEquiv ℤ ℚ I`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.completedPartialZeta`: the completed partial zeta function of `I` in
-  meromorphic normal form on `ℂ`.
+* {forward}`TauCeti.LFunctions.completedPartialZeta`: the completed partial zeta function of $`I` in
+  meromorphic normal form on $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.LFunctions.completedPartialZeta_eq_toMeromorphicNFOn`: identification of
-  `completedPartialZeta I` with the normal form of
-  `s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)`.
-* `TauCeti.LFunctions.completedPartialZeta_eq_tsum`,
-  `TauCeti.LFunctions.completedPartialZeta_eq_tsum_spanSingleton`,
-  `TauCeti.LFunctions.completedPartialZeta_eq_tsum_fundamentalCone`,
-  `TauCeti.LFunctions.completedPartialZeta_eq_mul_LSeries_rayClassCoeff_one`: representations on
-  `Re s > 1` over ideals in `[I]⁻¹`, principal products, fundamental-cone lattice points, and the
-  trivial-modulus ray-class Dirichlet series.
-* `TauCeti.LFunctions.completedPartialZeta_eq_integral_unitCone`,
-  `TauCeti.LFunctions.hasMellin_mellinKernel_idealLattice_sub_mellinConstant_completedPartialZeta`,
-  `TauCeti.LFunctions.completedPartialZeta_eq_mellin`: cone-integral and Mellin-transform
-  representations on `Re s > 1` (Neukirch VII (5.5)).
-* `TauCeti.LFunctions.analyticAt_completedPartialZeta_iff`,
-  `TauCeti.LFunctions.tendsto_sub_one_mul_completedPartialZeta`,
-  `TauCeti.LFunctions.tendsto_mul_completedPartialZeta_zero`,
-  `TauCeti.LFunctions.meromorphicOrderAt_completedPartialZeta_one`,
-  `TauCeti.LFunctions.meromorphicOrderAt_completedPartialZeta_zero`: regularity, simple poles at
-  `0` and `1`, and their residues.
-* `TauCeti.LFunctions.completedPartialZeta_one_sub`: Hecke's functional equation
-  `completedPartialZeta I (1 - s) = completedPartialZeta (FractionalIdeal.dualEquiv ℤ ℚ I) s`
+* {forward}`TauCeti.LFunctions.completedPartialZeta_eq_toMeromorphicNFOn`: identification of
+  {forward_lean (ns := TauCeti.LFunctions)}`completedPartialZeta I` with the normal form of
+  $`s \mapsto \Lambda_{\operatorname{mellinKernelFEPair}(hD, \operatorname{idealLattice}(K, I))}(s / 2)`.
+* {forward}`TauCeti.LFunctions.completedPartialZeta_eq_tsum`,
+  {forward}`TauCeti.LFunctions.completedPartialZeta_eq_tsum_spanSingleton`,
+  {forward}`TauCeti.LFunctions.completedPartialZeta_eq_tsum_fundamentalCone`,
+  {forward}`TauCeti.LFunctions.completedPartialZeta_eq_mul_LSeries_rayClassCoeff_one`:
+  representations on $`\operatorname{Re} s > 1` over ideals in $`[I]^{-1}`, principal products,
+  fundamental-cone lattice points, and the trivial-modulus ray-class Dirichlet series.
+* {forward}`TauCeti.LFunctions.completedPartialZeta_eq_integral_unitCone`,
+  {forward}`TauCeti.LFunctions.hasMellin_mellinKernel_idealLattice_sub_mellinConstant_completedPartialZeta`,
+  {forward}`TauCeti.LFunctions.completedPartialZeta_eq_mellin`: cone-integral and Mellin-transform
+  representations on $`\operatorname{Re} s > 1` (Neukirch VII (5.5)).
+* {forward}`TauCeti.LFunctions.analyticAt_completedPartialZeta_iff`,
+  {forward}`TauCeti.LFunctions.tendsto_sub_one_mul_completedPartialZeta`,
+  {forward}`TauCeti.LFunctions.tendsto_mul_completedPartialZeta_zero`,
+  {forward}`TauCeti.LFunctions.meromorphicOrderAt_completedPartialZeta_one`,
+  {forward}`TauCeti.LFunctions.meromorphicOrderAt_completedPartialZeta_zero`: regularity, simple
+  poles at $`0` and $`1`, and their residues.
+* {forward}`TauCeti.LFunctions.completedPartialZeta_one_sub`: Hecke's functional equation
+  {forward_lean (ns := TauCeti.LFunctions)}`completedPartialZeta I (1 - s) =
+    completedPartialZeta (FractionalIdeal.dualEquiv ℤ ℚ I) s`
   (Neukirch VII (5.9)).
 
 ## References
 
-* E. Hecke, *Über die Zetafunktion beliebiger algebraischer Zahlkörper*, Nachr. Ges. Wiss.
+* E. Hecke, _Über die Zetafunktion beliebiger algebraischer Zahlkörper_, Nachr. Ges. Wiss.
   Göttingen (1917), 77–89.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5, (5.3)–(5.9).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5, (5.3)–(5.9).
 -/
 
 public section
@@ -100,9 +113,11 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Definition and class invariance -/
 
-/-- **The completed partial zeta function** attached to an invertible fractional ideal `I` of `K`,
-Neukirch VII (5.4) and (5.9): the canonical whole-plane meromorphic normal-form continuation from
-`Re s > 1` of `|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ∑_{𝔟 ∈ [I]⁻¹} N(𝔟) ^ (-s)`. -/
+/-- *The completed partial zeta function* attached to an invertible fractional ideal {name}`I` of
+{lean}`K`, Neukirch VII (5.4) and (5.9): the canonical whole-plane meromorphic normal-form
+continuation from $`\operatorname{Re} s > 1` of
+$`|d_K|^{s / 2} \Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2 \sum_{\mathfrak{b} \in [I]^{-1}} N(\mathfrak{b})^{-s}`.
+-/
 def completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : ℂ → ℂ :=
   meromorphicContinuation 1 fun s ↦
     ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -110,7 +125,7 @@ def completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : ℂ → ℂ :
       ∑' 𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹},
         (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s)
 
-/-- Defining equation of `TauCeti.LFunctions.completedPartialZeta`. -/
+/-- Defining equation of {name}`TauCeti.LFunctions.completedPartialZeta`. -/
 theorem completedPartialZeta_def (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     completedPartialZeta I = meromorphicContinuation 1 fun s ↦
       ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K *
@@ -119,18 +134,19 @@ theorem completedPartialZeta_def (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
           (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) :=
   (rfl)
 
-/-- `completedPartialZeta I` is in meromorphic normal form on `ℂ`. -/
+/-- {lean}`completedPartialZeta I` is in meromorphic normal form on $`\mathbb{C}`. -/
 theorem meromorphicNFOn_completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     MeromorphicNFOn (completedPartialZeta I) univ :=
   meromorphicNFOn_meromorphicContinuation _ _
 
-/-- `completedPartialZeta I` is meromorphic on `ℂ`. -/
+/-- {lean}`completedPartialZeta I` is meromorphic on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem meromorphic_completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     Meromorphic (completedPartialZeta I) :=
   meromorphicOn_univ.mp (meromorphicNFOn_completedPartialZeta I).meromorphicOn
 
-/-- `completedPartialZeta I` depends on `I` only through its ideal class in `ClassGroup (𝓞 K)`. -/
+/-- {lean}`completedPartialZeta I` depends on {name}`I` only through its ideal class in
+{lean}`ClassGroup (𝓞 K)`. -/
 theorem completedPartialZeta_congr_class {I J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (h : ClassGroup.mk K I = ClassGroup.mk K J) :
     completedPartialZeta I = completedPartialZeta J := by
@@ -143,7 +159,8 @@ section Unfolding
 private abbrev InvClassIdeal (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : Type _ :=
   {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹}
 
-/-- Sum over `(𝓞 K)ˣ` of the complex weighted Gaussian cone integrals along one ideal orbit. -/
+/-- Sum over {lean}`(𝓞 K)ˣ` of the complex weighted Gaussian cone integrals along one ideal orbit.
+-/
 private theorem tsum_unit_setIntegral_archGaussian {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (𝔟 : InvClassIdeal I) {s : ℂ} (hs0 : 0 < s.re) :
@@ -172,8 +189,8 @@ private theorem tsum_unit_setIntegral_archGaussian {D : Set (realSpace K)}
     Complex.ofReal_mul_cpow (Nat.cast_nonneg _), ofReal_natCast, ofReal_ratCast]
   ring
 
-/-- Each nonzero lattice point gives an integrable weighted Gaussian on `unitCone D` for
-`Re s > 0`. -/
+/-- Each nonzero lattice point gives an integrable weighted Gaussian on {lean}`unitCone D` for
+$`\operatorname{Re} s > 0`. -/
 private theorem integrableOn_unitCone_archNorm_cpow_mul_archGaussian (D : Set (realSpace K))
     {x : mixedSpace K} (hx : mixedEmbedding.norm x ≠ 0) {s : ℂ} (hs : 0 < s.re) :
     IntegrableOn (fun y ↦ (archNorm y : ℂ) ^ (s / 2) * archGaussian y x)
@@ -182,8 +199,8 @@ private theorem integrableOn_unitCone_archNorm_cpow_mul_archGaussian (D : Set (r
     (integrable_archGaussian_mul_archNorm_cpow hx hs).integrableOn
 
 open scoped Classical in
-/-- Complex power `(V_{σ(I)} ^ 2) ^ (s / 2)` expanded in terms of `N(I)`, `2 ^ (-r₂)`, and
-`|d_K|`. -/
+/-- Complex power $`(V_{\sigma(I)}^2)^{s / 2}` expanded in terms of $`N(I)`, $`2^{-r_2}`, and
+$`|d_K|`. -/
 private theorem covolume_sq_idealLattice_cpow (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (s : ℂ) :
     (ZLattice.covolume (idealLattice K I) ^ 2 : ℂ) ^ (s / 2) =
       ((FractionalIdeal.absNorm I.val : ℝ) : ℂ) ^ s *
@@ -249,9 +266,10 @@ private theorem covolume_gamma_mul_eq (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (s
           (((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ r₁ * Gammaℂ s ^ r₂) * h2cancel
 
 open scoped Classical in
-/-- **Evaluation of Hecke's cone integral on `Re s > 1`.** Over any unit fundamental domain `D`,
-the covolume-rescaled cone integral of `(archNorm y) ^ (s / 2) * (θ_{σ(I)}(y) - 1)` equals the
-completed partial zeta series. -/
+/-- *Evaluation of Hecke's cone integral on $`\operatorname{Re} s > 1`.* Over any unit fundamental
+domain {lean}`D`, the covolume-rescaled cone integral of
+$`\operatorname{archNorm}(y)^{s / 2} \cdot (\theta_{\sigma(I)}(y) - 1)` equals the completed partial
+zeta series. -/
 private theorem unitCone_integral_eq_tsum {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
@@ -295,8 +313,9 @@ end Unfolding
 
 /-! ### Identification with the Mellin functional-equation pair -/
 
-/-- On `Re s > 1`, `mellinKernel D (idealLattice K I) - mellinConstant K` has Mellin transform at
-`s / 2` equal to the completed partial zeta series of `I`. -/
+/-- On $`\operatorname{Re} s > 1`,
+$`\operatorname{mellinKernel}(D, \operatorname{idealLattice}(K, I)) - \operatorname{mellinConstant}(K)`
+has Mellin transform at $`s / 2` equal to the completed partial zeta series of {name}`I`. -/
 private theorem hasMellin_mellinKernel_idealLattice_sub_mellinConstant_tsum
     {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
@@ -314,8 +333,8 @@ private theorem hasMellin_mellinKernel_idealLattice_sub_mellinConstant_tsum
     rfl
   rwa [← hconst, unitCone_integral_eq_tsum hD I hs] at hm
 
-/-- On `Re s > 1`, `(mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)` equals the completed
-partial zeta series of `I`. -/
+/-- On $`\operatorname{Re} s > 1`, {lean}`(mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)`
+equals the completed partial zeta series of {name}`I`. -/
 theorem mellinKernelFEPair_Λ_div_two_eq_tsum {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
@@ -330,15 +349,18 @@ theorem mellinKernelFEPair_Λ_div_two_eq_tsum {D : Set (realSpace K)}
   exact (hasMellin_mellinKernel_sub_mellinConstant hD (idealLattice K I) hs2).2.symm.trans
     (hasMellin_mellinKernel_idealLattice_sub_mellinConstant_tsum hD I hs).2
 
-/-- `s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)` is meromorphic on `ℂ`. -/
+/--
+$`s \mapsto \Lambda_{\operatorname{mellinKernelFEPair}(hD, \operatorname{idealLattice}(K, I))}(s / 2)`
+is meromorphic on $`\mathbb{C}`. -/
 private theorem meromorphic_mellinKernelFEPair_Λ_div_two {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     Meromorphic (fun s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)) :=
   fun z ↦ ((mellinKernelFEPair hD (idealLattice K I)).meromorphic_Λ (z / 2)).comp_analyticAt
     (g := fun w : ℂ ↦ w / 2) (analyticAt_id.div_const (c := (2 : ℂ)))
 
-/-- Away from `0` and `1`, `s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)` is analytic
-at `s`. -/
+/-- Away from $`0` and $`1`,
+$`s \mapsto \Lambda_{\operatorname{mellinKernelFEPair}(hD, \operatorname{idealLattice}(K, I))}(s / 2)`
+is analytic at {lean}`s`. -/
 private theorem analyticAt_mellinKernelFEPair_Λ_div_two {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (h0 : s ≠ 0) (h1 : s ≠ 1) :
@@ -351,7 +373,9 @@ private theorem analyticAt_mellinKernelFEPair_Λ_div_two {D : Set (realSpace K)}
     ((mellinKernelFEPair hD (idealLattice K I)).analyticAt_Λ_iff (s / 2)).mpr ⟨.inl h0', .inl h1'⟩
   exact han.comp (f := fun w : ℂ ↦ w / 2) (analyticAt_id.div_const (c := (2 : ℂ)))
 
-/-- On `{s | 1 < s.re}`, `s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)` is analytic. -/
+/-- On {lean}`{s : ℂ | 1 < s.re}`,
+$`s \mapsto \Lambda_{\operatorname{mellinKernelFEPair}(hD, \operatorname{idealLattice}(K, I))}(s / 2)`
+is analytic. -/
 private theorem analyticOnNhd_mellinKernelFEPair_Λ_div_two {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     AnalyticOnNhd ℂ (fun s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2))
@@ -359,9 +383,10 @@ private theorem analyticOnNhd_mellinKernelFEPair_Λ_div_two {D : Set (realSpace 
   fun s (hs : 1 < s.re) ↦ analyticAt_mellinKernelFEPair_Λ_div_two hD I
     (fun h ↦ by linarith [h ▸ hs, zero_re]) (fun h ↦ by linarith [h ▸ hs, one_re])
 
-/-- **Global identification with Hecke's Mellin pair.** Over any unit fundamental domain `D`,
-`completedPartialZeta I` is the whole-plane meromorphic normal form of
-`s ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)`. -/
+/-- *Global identification with Hecke's Mellin pair.* Over any unit fundamental domain {lean}`D`,
+{lean}`completedPartialZeta I` is the whole-plane meromorphic normal form of
+$`s \mapsto \Lambda_{\operatorname{mellinKernelFEPair}(hD, \operatorname{idealLattice}(K, I))}(s / 2)`.
+-/
 theorem completedPartialZeta_eq_toMeromorphicNFOn {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     completedPartialZeta I =
@@ -370,8 +395,8 @@ theorem completedPartialZeta_eq_toMeromorphicNFOn {D : Set (realSpace K)}
     (analyticOnNhd_mellinKernelFEPair_Λ_div_two hD I)
     fun _ hs ↦ mellinKernelFEPair_Λ_div_two_eq_tsum hD I hs
 
-/-- At every point `s : ℂ` (poles included), `completedPartialZeta I` has the same punctured germ
-as `z ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (z / 2)`. -/
+/-- At every point $`s : \mathbb{C}` (poles included), {lean}`completedPartialZeta I` has the same
+punctured germ as {lean}`fun z ↦ (mellinKernelFEPair hD (idealLattice K I)).Λ (z / 2)`. -/
 theorem completedPartialZeta_eventuallyEq_mellinKernelFEPair_Λ {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (s : ℂ) :
     completedPartialZeta I =ᶠ[𝓝[≠] s]
@@ -380,8 +405,8 @@ theorem completedPartialZeta_eventuallyEq_mellinKernelFEPair_Λ {D : Set (realSp
   exact (meromorphic_mellinKernelFEPair_Λ_div_two hD I).meromorphicOn
     |>.toMeromorphicNFOn_eq_self_on_nhdsNE (mem_univ s)
 
-/-- Off the poles `0` and `1`, `completedPartialZeta I s` agrees pointwise with
-`(mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)`. -/
+/-- Off the poles $`0` and $`1`, {lean}`completedPartialZeta I s` agrees pointwise with
+{lean}`(mellinKernelFEPair hD (idealLattice K I)).Λ (s / 2)`. -/
 theorem completedPartialZeta_eq_mellinKernelFEPair_Λ {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (h0 : s ≠ 0) (h1 : s ≠ 1) :
@@ -392,7 +417,7 @@ theorem completedPartialZeta_eq_mellinKernelFEPair_Λ {D : Set (realSpace K)}
 
 /-! ### Half-plane and integral representations -/
 
-/-- **Ideal-sum representation on `Re s > 1`**, Neukirch VII (5.4). -/
+/-- *Ideal-sum representation on $`\operatorname{Re} s > 1`*, Neukirch VII (5.4). -/
 theorem completedPartialZeta_eq_tsum (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta I s =
@@ -406,8 +431,8 @@ theorem completedPartialZeta_eq_tsum (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s 
       (analyticOnNhd_mellinKernelFEPair_Λ_div_two hD I s hs),
     mellinKernelFEPair_Λ_div_two_eq_tsum hD I hs]
 
-/-- **Principal-product ideal-sum representation on `Re s > 1`**: the sum runs over nonzero
-integral ideals `𝔟` such that `𝔟 I = (x)` for some `x : Kˣ`. -/
+/-- *Principal-product ideal-sum representation on $`\operatorname{Re} s > 1`*: the sum runs over
+nonzero integral ideals $`\mathfrak{b}` such that $`\mathfrak{b} I = (x)` for some $`x : K^x`. -/
 theorem completedPartialZeta_eq_tsum_spanSingleton (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta I s =
@@ -432,8 +457,9 @@ theorem completedPartialZeta_eq_tsum_spanSingleton (I : (FractionalIdeal (𝓞 K
   rw [← e.tsum_eq fun 𝔟 ↦ (Ideal.absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s)]
   simp [e]
 
-/-- **Fundamental-cone lattice-sum representation on `Re s > 1`**, Neukirch VII (5.3)–(5.4):
-each ideal of class `[I]⁻¹` contributes `w = #μ(K)` generators in `fundamentalCone K`. -/
+/-- *Fundamental-cone lattice-sum representation on $`\operatorname{Re} s > 1`*, Neukirch VII
+(5.3)–(5.4): each ideal of class $`[I]^{-1}` contributes $`w = \#\mu(K)` generators in
+{lean}`fundamentalCone K`. -/
 theorem completedPartialZeta_eq_tsum_fundamentalCone (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
     completedPartialZeta I s =
@@ -447,9 +473,10 @@ theorem completedPartialZeta_eq_tsum_fundamentalCone (I : (FractionalIdeal (𝓞
     tsum_absNorm_cpow_eq_mul_tsum_idealLattice_fundamentalCone I hs]
   ring
 
-/-- **Relation to the ray-class Dirichlet series at the trivial modulus**: on `Re s > 1`,
-`completedPartialZeta I s` is the archimedean factor times the trivial-modulus ray-class Dirichlet
-series at `oneEquivClassGroup.symm (ClassGroup.mk K I)⁻¹`. -/
+/-- *Relation to the ray-class Dirichlet series at the trivial modulus*: on
+$`\operatorname{Re} s > 1`, {lean}`completedPartialZeta I s` is the archimedean factor times the
+trivial-modulus ray-class Dirichlet series at {lean}`oneEquivClassGroup.symm (ClassGroup.mk K I)⁻¹`.
+-/
 theorem completedPartialZeta_eq_mul_LSeries_rayClassCoeff_one (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     {s : ℂ} (hs : 1 < s.re) :
     completedPartialZeta I s =
@@ -461,9 +488,9 @@ theorem completedPartialZeta_eq_mul_LSeries_rayClassCoeff_one (I : (FractionalId
     LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup _ hs, MulEquiv.apply_symm_apply]
 
 open scoped Classical in
-/-- **Cone-integral representation on `Re s > 1`**, Neukirch VII (5.5): over any unit fundamental
-domain `D`, `completedPartialZeta I s` is `(2 ^ r₂ / w) V_{σ(I)} ^ s` times the cone integral of
-`N(y) ^ (s / 2) (θ_{σ(I)}(y) - 1)`. -/
+/-- *Cone-integral representation on $`\operatorname{Re} s > 1`*, Neukirch VII (5.5): over any unit
+fundamental domain {lean}`D`, {lean}`completedPartialZeta I s` is $`(2^r_2 / w) V_{\sigma(I)}^s`
+times the cone integral of $`N(y)^{s / 2} (\theta_{\sigma(I)}(y) - 1)`. -/
 theorem completedPartialZeta_eq_integral_unitCone {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
@@ -474,9 +501,10 @@ theorem completedPartialZeta_eq_integral_unitCone {D : Set (realSpace K)}
           (latticeTheta (idealLattice K I) y - 1) ∂archHaar K := by
   rw [completedPartialZeta_eq_tsum I hs, unitCone_integral_eq_tsum hD I hs]
 
-/-- **Mellin-transform representation on `Re s > 1` (`HasMellin` form)**, Neukirch VII (5.5):
-`completedPartialZeta I s` is the Mellin transform at `s / 2` of
-`mellinKernel D (idealLattice K I) - mellinConstant K`. -/
+/-- *Mellin-transform representation on $`\operatorname{Re} s > 1` ({name}`HasMellin` form)*,
+Neukirch VII (5.5): {lean}`completedPartialZeta I s` is the Mellin transform at $`s / 2` of
+$`\operatorname{mellinKernel}(D, \operatorname{idealLattice}(K, I)) - \operatorname{mellinConstant}(K)`.
+-/
 theorem hasMellin_mellinKernel_idealLattice_sub_mellinConstant_completedPartialZeta
     {D : Set (realSpace K)} (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     {s : ℂ} (hs : 1 < s.re) :
@@ -485,7 +513,8 @@ theorem hasMellin_mellinKernel_idealLattice_sub_mellinConstant_completedPartialZ
   rw [completedPartialZeta_eq_tsum I hs]
   exact hasMellin_mellinKernel_idealLattice_sub_mellinConstant_tsum hD I hs
 
-/-- **Mellin-transform representation on `Re s > 1` (`mellin` form)**, Neukirch VII (5.5). -/
+/-- *Mellin-transform representation on $`\operatorname{Re} s > 1` ({name}`mellin` form)*, Neukirch
+VII (5.5). -/
 theorem completedPartialZeta_eq_mellin {D : Set (realSpace K)}
     (hD : IsUnitFundamentalDomain K D) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (hs : 1 < s.re) :
@@ -495,7 +524,7 @@ theorem completedPartialZeta_eq_mellin {D : Set (realSpace K)}
 
 /-! ### Regularity, poles, and residues -/
 
-/-- `completedPartialZeta I` is analytic away from `s = 0` and `s = 1`. -/
+/-- {lean}`completedPartialZeta I` is analytic away from $`s = 0` and $`s = 1`. -/
 @[fun_prop]
 theorem analyticAt_completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ}
     (h0 : s ≠ 0) (h1 : s ≠ 1) :
@@ -508,8 +537,8 @@ theorem analyticAt_completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) 
       (meromorphic_mellinKernelFEPair_Λ_div_two hD I).meromorphicOn (mem_univ s)]
   exact (analyticAt_mellinKernelFEPair_Λ_div_two hD I h0 h1).meromorphicOrderAt_nonneg
 
-/-- **Residue of `completedPartialZeta I` at `s = 1`**, Neukirch VII (5.9):
-`lim_{s → 1} (s - 1) Z(I, s) = 2 a₀ = 2 ^ r R / w`. -/
+/-- *Residue of {lean}`completedPartialZeta I` at $`s = 1`*, Neukirch VII (5.9):
+$`\lim_{s \to 1} (s - 1) Z(I, s) = 2 a_0 = 2^r R / w`. -/
 theorem tendsto_sub_one_mul_completedPartialZeta (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     Tendsto (fun s : ℂ ↦ (s - 1) * completedPartialZeta I s) (𝓝[≠] 1)
       (𝓝 (2 * mellinConstant K : ℂ)) := by
@@ -528,8 +557,8 @@ theorem tendsto_sub_one_mul_completedPartialZeta (I : (FractionalIdeal (𝓞 K)�
   push_cast
   ring
 
-/-- **Residue of `completedPartialZeta I` at `s = 0`**, Neukirch VII (5.9):
-`lim_{s → 0} s Z(I, s) = -2 a₀ = -2 ^ r R / w`. -/
+/-- *Residue of {lean}`completedPartialZeta I` at $`s = 0`*, Neukirch VII (5.9):
+$`\lim_{s \to 0} s Z(I, s) = -2 a_0 = -2^r R / w`. -/
 theorem tendsto_mul_completedPartialZeta_zero (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     Tendsto (fun s : ℂ ↦ s * completedPartialZeta I s) (𝓝[≠] 0)
       (𝓝 (-(2 * mellinConstant K : ℂ))) := by
@@ -548,7 +577,7 @@ theorem tendsto_mul_completedPartialZeta_zero (I : (FractionalIdeal (𝓞 K)⁰ 
   rw [Function.comp_apply, hs]
   ring
 
-/-- `completedPartialZeta I` has a simple pole at `s = 1`. -/
+/-- {lean}`completedPartialZeta I` has a simple pole at $`s = 1`. -/
 theorem meromorphicOrderAt_completedPartialZeta_one (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     meromorphicOrderAt (completedPartialZeta I) 1 = (-1 : ℤ) := by
   have ha : (2 * mellinConstant K : ℂ) ≠ 0 :=
@@ -556,7 +585,7 @@ theorem meromorphicOrderAt_completedPartialZeta_one (I : (FractionalIdeal (𝓞 
   exact (meromorphic_completedPartialZeta I 1).meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul ha
     (tendsto_sub_one_mul_completedPartialZeta I)
 
-/-- `completedPartialZeta I` has a simple pole at `s = 0`. -/
+/-- {lean}`completedPartialZeta I` has a simple pole at $`s = 0`. -/
 theorem meromorphicOrderAt_completedPartialZeta_zero (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     meromorphicOrderAt (completedPartialZeta I) 0 = (-1 : ℤ) := by
   have ha : -(2 * mellinConstant K : ℂ) ≠ 0 :=
@@ -565,7 +594,8 @@ theorem meromorphicOrderAt_completedPartialZeta_zero (I : (FractionalIdeal (𝓞
     ?_
   simpa only [sub_zero, smul_eq_mul] using tendsto_mul_completedPartialZeta_zero I
 
-/-- `completedPartialZeta I` is analytic at `s` if and only if `s ≠ 0` and `s ≠ 1`. -/
+/-- {lean}`completedPartialZeta I` is analytic at {lean}`s` if and only if $`s \ne 0` and
+$`s \ne 1`. -/
 @[simp]
 theorem analyticAt_completedPartialZeta_iff (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} :
     AnalyticAt ℂ (completedPartialZeta I) s ↔ s ≠ 0 ∧ s ≠ 1 := by
@@ -579,8 +609,8 @@ theorem analyticAt_completedPartialZeta_iff (I : (FractionalIdeal (𝓞 K)⁰ K)
     rw [meromorphicOrderAt_completedPartialZeta_one] at hnonneg
     exact absurd hnonneg (by decide)
 
-/-- As a meromorphic normal form, `completedPartialZeta I` takes the canonical value `0` at its
-pole `s = 0`. -/
+/-- As a meromorphic normal form, {lean}`completedPartialZeta I` takes the canonical value $`0` at
+its pole $`s = 0`. -/
 @[simp]
 theorem completedPartialZeta_zero (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     completedPartialZeta I 0 = 0 :=
@@ -588,8 +618,8 @@ theorem completedPartialZeta_zero (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     |>.meromorphicOrderAt_eq_zero_iff.not.mp
     (by simp [meromorphicOrderAt_completedPartialZeta_zero])
 
-/-- As a meromorphic normal form, `completedPartialZeta I` takes the canonical value `0` at its
-pole `s = 1`. -/
+/-- As a meromorphic normal form, {lean}`completedPartialZeta I` takes the canonical value $`0` at
+its pole $`s = 1`. -/
 @[simp]
 theorem completedPartialZeta_one (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     completedPartialZeta I 1 = 0 :=
@@ -599,9 +629,9 @@ theorem completedPartialZeta_one (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
 
 /-! ### Functional equation -/
 
-/-- **Hecke's functional equation for completed partial zeta functions**, Neukirch VII (5.9):
-`Z(I, 1 - s) = Z(I^∨, s)` for every `s : ℂ` (at the poles `0` and `1` both sides take the
-normal-form value `0`). -/
+/-- *Hecke's functional equation for completed partial zeta functions*, Neukirch VII (5.9):
+$`Z(I, 1 - s) = Z(I^\vee, s)` for every $`s : \mathbb{C}` (at the poles $`0` and $`1` both sides
+take the normal-form value $`0`). -/
 theorem completedPartialZeta_one_sub (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (s : ℂ) :
     completedPartialZeta I (1 - s) =
       completedPartialZeta (FractionalIdeal.dualEquiv ℤ ℚ I) s := by

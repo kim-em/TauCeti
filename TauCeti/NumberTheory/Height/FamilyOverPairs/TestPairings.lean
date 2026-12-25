@@ -9,21 +9,27 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
 
+set_option doc.verso true
+
 /-!
 # Inverse squared norms from test pairings
 
 To bound the inverse squared norm of a family of theta lifts, test each lift at a
 prime-adic embedding and at that embedding precomposed with complex conjugation. The
 pairing of the two projections to the lift line supplies the upper bound. In particular,
-the two lower bounds must test the **same** lift, even if the lift varies with the embedding.
+the two lower bounds must test the *same* lift, even if the lift varies with the embedding.
 
 ## Provenance
 
-* The two-test argument of `New.Data.heightLe_inv_ratio` in
-  `grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0).
+* The two-test argument of the source's height lemma for inverse ratios in
+  [grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean][TwistedValueHeights]
+  of the grh-lean project (https://github.com/lsernau/grh-lean,
+  commit [72fead1][grhlean-72fead1], Apache 2.0).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #51712](https://github.com/TauCetiProject/TauCeti/pull/51712).
+
+[TwistedValueHeights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,9 +39,9 @@ open scoped InnerProductSpace
 
 namespace TauCeti.PrimePadicIso
 
-/-- Lower bounds on the pairings with `v` at `ι` and `ι.conj`, relative to the norm of `z`
-at the respective embedding times `exp (-e)`, and a projected-pairing bound of `exp b` give
-`‖ι.iso (z * star z / ⟪v, v⟫_ℂ)‖ ≤ exp (b + 2 * e)`. -/
+/-- Lower bounds on the pairings with {lean}`v` at {lean}`ι` and {lean}`ι.conj`, relative to the
+norm of {lean}`z` at the respective embedding times {lean}`exp (-e)`, and a projected-pairing bound
+of {lean}`exp b` give {lean}`‖ι.iso (z * star z / ⟪v, v⟫_ℂ)‖ ≤ exp (b + 2 * e)`. -/
 theorem norm_div_inner_self_le_of_test_pairings (ι : PrimePadicIso)
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     {v x y : E} {z : ℂ} {e b : ℝ}
@@ -68,9 +74,10 @@ theorem norm_div_inner_self_le_of_test_pairings (ι : PrimePadicIso)
     _ ≤ ‖ι.iso ⟪v, v⟫_ℂ‖ * exp b * exp (2 * e) := by gcongr
     _ = exp (b + 2 * e) * ‖ι.iso ⟪v, v⟫_ℂ‖ := by rw [exp_add]; ring
 
-/-- The family `a_ι ^ 2 / ⟪v_ι, v_ι⟫` has height at most `2 * α + B` under the two tests
-with clearing scalar `c`. The scalar costs twice its archimedean bound `α`; the total local
-budget `B` bounds the sum of the two test losses and the projected pairing bound over primes. -/
+/-- The family $`a_{\iota}^2 / \langle v_{\iota}, v_{\iota} \rangle` has height at most
+$`2 \cdot \alpha + B` under the two tests with clearing scalar {lean}`c`. The scalar costs twice its
+archimedean bound {lean}`α`; the total local budget {lean}`B` bounds the sum of the two test losses
+and the projected pairing bound over primes. -/
 theorem heightLe_sq_div_inner_self_of_test_pairings
     {E : PrimePadicIso → Type*} [∀ ι, NormedAddCommGroup (E ι)] [∀ ι, InnerProductSpace ℂ (E ι)]
     {v : ∀ ι, E ι} {a : PrimePadicIso → ℝ} {c : ℂ} {α B : ℝ} {e b : ℕ → ℝ}
@@ -95,10 +102,11 @@ theorem heightLe_sq_div_inner_self_of_test_pairings
     ring
   · exact add_le_add_right (hbudget S hS) _
 
-/-- The family `n₀ / ⟪v_ι, v_ι⟫` has height at most `C + 2 * A + 2 * α + B`: the cost `C` of
-`n₀`, twice the cost `A` of the inverse auxiliary ratios `a_ι⁻¹`, twice the archimedean cost `α`
-of the clearing scalar, and the total local cost `B` of the two tests. A further natural-number
-factor, such as a power of a norm, costs nothing (`HeightLe.natCast_mul`). -/
+/-- The family $`n_0 / \langle v_{\iota}, v_{\iota} \rangle` has height at most
+$`C + 2 \cdot A + 2 \cdot \alpha + B`: the cost {lean}`C` of {lean}`n₀`, twice the cost {lean}`A` of
+the inverse auxiliary ratios $`a_{\iota}^{-1}`, twice the archimedean cost {lean}`α` of the clearing
+scalar, and the total local cost {lean}`B` of the two tests. A further natural-number factor, such
+as a power of a norm, costs nothing ({name}`HeightLe.natCast_mul`). -/
 theorem heightLe_div_inner_self_of_test_pairings
     {E : PrimePadicIso → Type*} [∀ ι, NormedAddCommGroup (E ι)] [∀ ι, InnerProductSpace ℂ (E ι)]
     {v : ∀ ι, E ι} {a : PrimePadicIso → ℝ} {c n₀ : ℂ} {α B C A : ℝ} {e b : ℕ → ℝ}

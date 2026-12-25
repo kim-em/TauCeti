@@ -13,101 +13,126 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Approximation
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
 import TauCeti.RingTheory.Ideal.Quotient.Representative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite character of a presentation
 
-Let `χ` be a presentation at the modulus `𝔪` of an algebraic Hecke character, with unitary weight
-`χ_u`, ideal-side shift `σ` and algebraic infinity type `n`. Hecke's twisted theta series and the
-Gauss sums of `χ` do not evaluate the ideal values `χ_u((a)) N(a) ^ σ` directly: they evaluate the
-**finite character** `χ_f`, the ideal value corrected by the whole archimedean character,
+Let $`\chi` be a presentation at the modulus $`\mathfrak{m}` of an algebraic Hecke character, with
+unitary weight $`\chi_u`, ideal-side shift $`\sigma` and algebraic infinity type $`n`. Hecke's
+twisted theta series and the Gauss sums of $`\chi` do not evaluate the ideal values
+$`\chi_u((a)) N(a)^{\sigma}` directly: they evaluate the *finite character* $`\chi_f`, the ideal
+value corrected by the whole archimedean character,
 
-`χ_f(a) = χ_u((a)) * N(a) ^ σ * χ_∞(a)`.
+$`\chi_f(a) = \chi_u((a)) \cdot N(a)^{\sigma} \cdot \chi_{\infty}(a)`.
 
-Here `χ_∞(a)` is the **archimedean value** `Grossencharacter.archimedeanValue`: the product of the
-components of the presented Hecke character at the infinite places, evaluated at `a`. This is the
-idelic archimedean component, which by Neukirch VII (6.13) is the inverse of the classical infinity
-character in `χ((a)) = χ_f(a) χ_∞(a)` of VII (6.1) (see `Grossencharacter.compatibility`), so
-Neukirch's `χ_f(a) = χ((a)) χ_∞(a)⁻¹` becomes multiplication by the archimedean value. It is the
-monomial `∏_τ τ(a) ^ (n τ)` of the infinity type when `a` is positive at the real places of `𝔪`
-(`Grossencharacter.archimedeanValue_eq_embeddingCharacter`). In general it is the monomial times,
-at each real place `w`, the sign of `a` there to the power `ε_w - n_w`, the difference between the
-sign parity `ε_w` of the Hecke character and the parity `n_w` of `n` at `w`
-(`Grossencharacter.coe_archimedeanValue_eq_embeddingCharacter_mul_sign`); this sign factor is
-trivial at the real places outside `𝔪`. With the
-monomial alone, the odd character `χ₄` modulo `4∞` of `ℚ`, of exponent `0`, would give the even
-function `a ↦ χ₄(|a|)` on `ℤ`, which is `1` at `-1` and `-1` at `3`, so does not even factor
-through the residues modulo `4`.
+Here $`\chi_{\infty}(a)` is the *archimedean value*
+{forward (full := TauCeti.LFunctions.Grossencharacter.archimedeanValue)}`Grossencharacter.archimedeanValue`:
+the product of the components of the presented Hecke character at the infinite places, evaluated at
+$`a`. This is the idelic archimedean component, which by Neukirch VII (6.13) is the inverse of the
+classical infinity character in $`\chi((a)) = \chi_f(a) \chi_{\infty}(a)` of VII (6.1) (see
+{name (full := TauCeti.LFunctions.Grossencharacter.compatibility)}`Grossencharacter.compatibility`),
+so Neukirch's $`\chi_f(a) = \chi((a)) \chi_{\infty}(a)^{-1}` becomes multiplication by the
+archimedean value. It is the monomial $`\prod_{\tau} \tau(a)^{n \tau}` of the infinity type when
+$`a` is positive at the real places of $`\mathfrak{m}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.archimedeanValue_eq_embeddingCharacter)}`Grossencharacter.archimedeanValue_eq_embeddingCharacter`).
+In general it is the monomial times, at each real place $`w`, the sign of $`a` there to the power
+$`\varepsilon_w - n_w`, the difference between the sign parity $`\varepsilon_w` of the Hecke
+character and the parity $`n_w` of $`n` at $`w`
+({forward (full := TauCeti.LFunctions.Grossencharacter.coe_archimedeanValue_eq_embeddingCharacter_mul_sign)}`Grossencharacter.coe_archimedeanValue_eq_embeddingCharacter_mul_sign`);
+this sign factor is trivial at the real places outside $`\mathfrak{m}`. With the monomial alone, the
+odd character $`\chi_4` modulo $`4\infty` of $`\mathbb{Q}`, of exponent $`0`, would give the even
+function $`a \mapsto \chi_4(|a|)` on $`\mathbb{Z}`, which is $`1` at $`-1` and $`-1` at $`3`, so
+does not even factor through the residues modulo $`4`.
 
-The point of the correction is that `χ_f` only sees residues modulo the finite part `𝔪₀` of `𝔪`.
-On the fractions prime to `𝔪₀` (the subgroup `primeToSubgroup 𝔪` of `Kˣ`), the finite character
-`Grossencharacter.finiteCharacterK` is the ideal character of the presented Hecke character at
-`(x)` times `χ_∞(x)`. An `x ≡ 1 mod 𝔪₀` is congruent to `1` modulo the finite conductor, where
-the ideal character at `(x)` is `χ_∞(x)⁻¹` because the Hecke character is trivial on the principal
-idele of `x` (`HeckeCharacter.idealCharacter_apply_toPrincipalIdeal`). So the finite character is
-trivial on every `x ≡ 1 mod 𝔪₀`, whatever the signs of `x` at the real places, and it factors
-through the reduction to `(𝓞 K ⧸ 𝔪₀)ˣ`. The factor is the **residue character**
-`Grossencharacter.residueCharacter`, a Mathlib `MulChar` of `𝓞 K ⧸ 𝔪₀`. On algebraic integers,
-`Grossencharacter.finiteCharacter` is the coefficient that the twisted theta series attaches to a
-lattice point: it is `0` exactly at the integers not prime to `𝔪` (`0` included), and the residue
-character at the class of every nonzero integer
-(`Grossencharacter.finiteCharacter_eq_residueCharacter`), which pins the residue character down
-(`Grossencharacter.existsUnique_residueCharacter`).
+The point of the correction is that $`\chi_f` only sees residues modulo the finite part
+$`\mathfrak{m}_0` of $`\mathfrak{m}`. On the fractions prime to $`\mathfrak{m}_0` (the subgroup
+$`\operatorname{primeToSubgroup}(\mathfrak{m})` of $`K^x`), the finite character
+{forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacterK)}`Grossencharacter.finiteCharacterK`
+is the ideal character of the presented Hecke character at $`(x)` times $`\chi_{\infty}(x)`. An
+$`x \equiv 1 \bmod \mathfrak{m}_0` is congruent to $`1` modulo the finite conductor, where the ideal
+character at $`(x)` is $`\chi_{\infty}(x)^{-1}` because the Hecke character is trivial on the
+principal idele of $`x`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.idealCharacter_apply_toPrincipalIdeal)}`HeckeCharacter.idealCharacter_apply_toPrincipalIdeal`).
+So the finite character is trivial on every $`x \equiv 1 \bmod \mathfrak{m}_0`, whatever the signs
+of $`x` at the real places, and it factors through the reduction to
+$`(\mathcal{O} K / \mathfrak{m}_0)^x`. The factor is the *residue character*
+{forward (full := TauCeti.LFunctions.Grossencharacter.residueCharacter)}`Grossencharacter.residueCharacter`,
+a Mathlib {name}`MulChar` of $`\mathcal{O} K / \mathfrak{m}_0`. On algebraic integers,
+{forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacter)}`Grossencharacter.finiteCharacter`
+is the coefficient that the twisted theta series attaches to a lattice point: it is $`0` exactly at
+the integers not prime to $`\mathfrak{m}` ($`0` included), and the residue character at the class of
+every nonzero integer
+({forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_residueCharacter)}`Grossencharacter.finiteCharacter_eq_residueCharacter`),
+which pins the residue character down
+({forward (full := TauCeti.LFunctions.Grossencharacter.existsUnique_residueCharacter)}`Grossencharacter.existsUnique_residueCharacter`).
 
-Read through the triviality of the Hecke character on the principal idele of `x`, the finite
-character is the inverse of the product of the local components at the primes dividing the
-finite conductor `𝔣` of the Hecke character,
-`χ_f(x) = ∏_{v ∣ 𝔣} χ_v(x)⁻¹` (`Grossencharacter.finiteCharacterK_eq_prod_finiteComponent_inv`).
+Read through the triviality of the Hecke character on the principal idele of $`x`, the finite
+character is the inverse of the product of the local components at the primes dividing the finite
+conductor $`\mathfrak{f}` of the Hecke character,
+$`\chi_f(x) = \prod_{v \mid \mathfrak{f}} \chi_v(x)^{-1}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacterK_eq_prod_finiteComponent_inv)}`Grossencharacter.finiteCharacterK_eq_prod_finiteComponent_inv`).
 Approximating a local unit by an integer, this shows that the finite conductor is the conductor of
-the residue character: it divides an ideal `𝔫` exactly when the residue character is trivial on
-the residue units congruent to `1` modulo `𝔫`
-(`Grossencharacter.finiteConductor_dvd_iff_residueCharacter_eq_one`).
+the residue character: it divides an ideal $`\mathfrak{n}` exactly when the residue character is
+trivial on the residue units congruent to $`1` modulo $`\mathfrak{n}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.finiteConductor_dvd_iff_residueCharacter_eq_one)}`Grossencharacter.finiteConductor_dvd_iff_residueCharacter_eq_one`).
 
-The coefficient and the residue character must be kept apart at `0`. When `𝔪₀ = 𝓞 K`, the residue
-ring has one element, a unit, at which the residue character is `1`, while the coefficient at the
-integer `0` is `0` (`Grossencharacter.residueCharacter_eq_one_of_finitePart_eq_top`).
+The coefficient and the residue character must be kept apart at $`0`. When
+$`\mathfrak{m}_0 = \mathcal{O} K`, the residue ring has one element, a unit, at which the residue
+character is $`1`, while the coefficient at the integer $`0` is $`0`
+({forward (full := TauCeti.LFunctions.Grossencharacter.residueCharacter_eq_one_of_finitePart_eq_top)}`Grossencharacter.residueCharacter_eq_one_of_finitePart_eq_top`).
 Accordingly the comparison is stated for nonzero integers only.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.Grossencharacter.archimedeanValue`: the archimedean value `χ_∞` on `Kˣ`.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacterK`: the finite character on the fractions
-  prime to `𝔪`.
-* `TauCeti.LFunctions.Grossencharacter.residueCharacter`: the induced character of `𝓞 K ⧸ 𝔪₀`.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacter`: the finite character on `𝓞 K`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.archimedeanValue`: the archimedean value
+  $`\chi_{\infty}` on $`K^x`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacterK`: the finite character on the
+  fractions prime to $`\mathfrak{m}`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.residueCharacter`: the induced character of
+  $`\mathcal{O} K / \mathfrak{m}_0`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacter`: the finite character on
+  $`\mathcal{O} K`.
 
 ## Main results
 
-* `TauCeti.LFunctions.Grossencharacter.coe_archimedeanValue_eq_embeddingCharacter_mul_sign`: the
-  archimedean value is the monomial of the infinity type times the signs at the real places.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacterK_eq_one_of_residueHom_eq_one`: the finite
-  character is trivial on the fractions congruent to `1` modulo `𝔪₀`.
-* `TauCeti.LFunctions.Grossencharacter.coe_finiteCharacterK_of_algebraMap_eq`: on an algebraic
-  integer `a` prime to `𝔪`, the finite character is `χ_u((a)) N(a) ^ σ χ_∞(a)`.
-* `TauCeti.LFunctions.Grossencharacter.residueCharacter_residue`: the residue character at the
-  reduction of `x` is the finite character at `x`.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_residueCharacter` and
-  `TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_of_sub_mem`: on nonzero integers the
-  finite character is a function of the residue modulo `𝔪₀`.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_zero_iff`: it vanishes exactly at the
-  integers not prime to `𝔪`.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_one_of_mk_eq_one`: it is `1` on the
-  nonzero integers congruent to one modulo `𝔪₀`.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacter_unit`: on a unit it is the archimedean
-  value.
-* `TauCeti.LFunctions.Grossencharacter.finiteCharacterK_eq_prod_finiteComponent_inv`: the finite
-  character is the inverse of the product of the components at the primes of the finite conductor.
-* `TauCeti.LFunctions.Grossencharacter.finiteConductor_dvd_iff_residueCharacter_eq_one`: the
-  finite conductor divides `𝔫` exactly when the residue character is trivial on the residue units
-  congruent to `1` modulo `𝔫`.
-* `TauCeti.LFunctions.Grossencharacter.existsUnique_finiteCharacterK`: `finiteCharacterK` is the
-  unique multiplicative extension of `finiteCharacter` to `primeToSubgroup 𝔪`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.coe_archimedeanValue_eq_embeddingCharacter_mul_sign`:
+  the archimedean value is the monomial of the infinity type times the signs at the real places.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacterK_eq_one_of_residueHom_eq_one`: the
+  finite character is trivial on the fractions congruent to $`1` modulo $`\mathfrak{m}_0`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.coe_finiteCharacterK_of_algebraMap_eq`: on an
+  algebraic integer $`a` prime to $`\mathfrak{m}`, the finite character is
+  $`\chi_u((a)) N(a)^{\sigma} \chi_{\infty}(a)`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.residueCharacter_residue`: the residue character at
+  the reduction of $`x` is the finite character at $`x`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_residueCharacter` and
+  {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_of_sub_mem`: on nonzero integers
+  the finite character is a function of the residue modulo $`\mathfrak{m}_0`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_zero_iff`: it vanishes exactly at
+  the integers not prime to $`\mathfrak{m}`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacter_eq_one_of_mk_eq_one`: it is $`1` on
+  the nonzero integers congruent to one modulo $`\mathfrak{m}_0`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacter_unit`: on a unit it is the
+  archimedean value.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteCharacterK_eq_prod_finiteComponent_inv`: the
+  finite character is the inverse of the product of the components at the primes of the finite
+  conductor.
+* {forward}`TauCeti.LFunctions.Grossencharacter.finiteConductor_dvd_iff_residueCharacter_eq_one`:
+  the finite conductor divides $`\mathfrak{n}` exactly when the residue character is trivial on the
+  residue units congruent to $`1` modulo $`\mathfrak{n}`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.existsUnique_finiteCharacterK`:
+  {forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacterK)}`finiteCharacterK` is the
+  unique multiplicative extension of
+  {forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacter)}`finiteCharacter` to
+  $`\operatorname{primeToSubgroup}(\mathfrak{m})`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, (6.1) and (6.13).
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §3.1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, (6.1) and (6.13).
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §3.1.
 -/
 
 public section
@@ -126,10 +151,11 @@ namespace Grossencharacter
 
 /-! ### The archimedean value -/
 
-/-- **The archimedean value** `χ_∞(x)` of a presentation at `x ∈ Kˣ`: the product, over the
-infinite places `w`, of the component of the presented Hecke character at `w` evaluated at the
-image of `x` in `K_w`. It is the monomial `∏_τ τ(x) ^ (n τ)` of the infinity type on the elements
-positive at the real places of `𝔪` (`archimedeanValue_eq_embeddingCharacter`). -/
+/-- *The archimedean value* $`\chi_{\infty}(x)` of a presentation at $`x \in K^x`: the product, over
+the infinite places $`w`, of the component of the presented Hecke character at $`w` evaluated at the
+image of $`x` in $`K_w`. It is the monomial $`\prod_{\tau} \tau(x)^{n \tau}` of the infinity type on
+the elements positive at the real places of {lean}`𝔪`
+({forward}`archimedeanValue_eq_embeddingCharacter`). -/
 def archimedeanValue (χ : Grossencharacter K 𝔪) : Kˣ →* ℂˣ :=
   ∏ w : InfinitePlace K, (χ.toHeckeCharacter.infiniteComponent w : w.Completionˣ →* ℂˣ).comp
     (Units.map (algebraMap K w.Completion).toMonoidHom)
@@ -141,9 +167,10 @@ theorem archimedeanValue_apply (χ : Grossencharacter K 𝔪) (x : Kˣ) :
         (Units.map (algebraMap K w.Completion).toMonoidHom x) := by
   simp [archimedeanValue]
 
-/-- **On the elements positive at the real places of `𝔪`, the archimedean value is the monomial**
-`∏_τ τ(x) ^ (n τ)` of the algebraic infinity type `n`. At a real place outside `𝔪` the parities of
-the Hecke character and of `n` agree, so no sign condition is needed there. -/
+/-- *On the elements positive at the real places of {lean}`𝔪`, the archimedean value is the
+monomial* $`\prod_{\tau} \tau(x)^{n \tau}` of the algebraic infinity type $`n`. At a real place
+outside {lean}`𝔪` the parities of the Hecke character and of $`n` agree, so no sign condition is
+needed there. -/
 theorem archimedeanValue_eq_embeddingCharacter (χ : Grossencharacter K 𝔪) {x : Kˣ}
     (hx : ∀ w ∈ 𝔪.infinitePart, 0 < InfinitePlace.embedding_of_isReal w.property (x : K)) :
     χ.archimedeanValue x = χ.infinityType.embeddingCharacter x := by
@@ -154,10 +181,11 @@ theorem archimedeanValue_eq_embeddingCharacter (χ : Grossencharacter K 𝔪) {x
     fun w hw ↦ hx w (not_imp_comm.mp (χ.realParity_eq w) hw)
 
 open scoped Classical in
-/-- **The archimedean value is the monomial of the infinity type times signs at the real places**:
-at each real place `w`, the sign of `x` there to the power `ε_w - n_w`, the difference between the
-sign parity of the Hecke character and the parity of the algebraic infinity type `n` at `w`. The
-factor is trivial at the real places outside `𝔪` (`realParity_eq`). -/
+/-- *The archimedean value is the monomial of the infinity type times signs at the real places*: at
+each real place $`w`, the sign of {lean}`x` there to the power $`\varepsilon_w - n_w`, the
+difference between the sign parity of the Hecke character and the parity of the algebraic infinity
+type $`n` at $`w`. The factor is trivial at the real places outside {lean}`𝔪`
+({name}`realParity_eq`). -/
 theorem coe_archimedeanValue_eq_embeddingCharacter_mul_sign (χ : Grossencharacter K 𝔪) (x : Kˣ) :
     (χ.archimedeanValue x : ℂ) = (χ.infinityType.embeddingCharacter x : ℂ) *
       ∏ w : {w : InfinitePlace K // w.IsReal},
@@ -170,11 +198,12 @@ theorem coe_archimedeanValue_eq_embeddingCharacter_mul_sign (χ : Grossencharact
 
 /-! ### The finite character on the fractions prime to the modulus -/
 
-/-- **The finite character on the fractions prime to `𝔪`**: at `x ∈ Kˣ`, a unit at the primes
-dividing `𝔪`, it is the ideal character of the presented Hecke character at the principal ideal
-`(x)` times the archimedean value `χ_∞(x)`. On an algebraic integer `a` it is
-`χ_u((a)) N(a) ^ σ χ_∞(a)` (`coe_finiteCharacterK_of_algebraMap_eq`), and it only depends on the
-residue of `x` modulo the finite part of `𝔪` (`residueCharacter_residue`). -/
+/-- *The finite character on the fractions prime to {lean}`𝔪`*: at $`x \in K^x`, a unit at the
+primes dividing {lean}`𝔪`, it is the ideal character of the presented Hecke character at the
+principal ideal $`(x)` times the archimedean value $`\chi_{\infty}(x)`. On an algebraic integer $`a`
+it is $`\chi_u((a)) N(a)^{\sigma} \chi_{\infty}(a)`
+({forward}`coe_finiteCharacterK_of_algebraMap_eq`), and it only depends on the residue of $`x`
+modulo the finite part of {lean}`𝔪` ({forward}`residueCharacter_residue`). -/
 def finiteCharacterK (χ : Grossencharacter K 𝔪) : primeToSubgroup 𝔪 →* ℂˣ :=
   χ.toHeckeCharacter.idealCharacter.comp
       ((NumberFieldArithmetic.idealsAwayInclusion K
@@ -182,7 +211,7 @@ def finiteCharacterK (χ : Grossencharacter K 𝔪) : primeToSubgroup 𝔪 →* 
         (NumberFieldArithmetic.principalIdealAway K 𝔪.support)) *
     χ.archimedeanValue.comp (primeToSubgroup 𝔪).subtype
 
-/-- The finite character as the ideal character of `(x)` times the archimedean value. -/
+/-- The finite character as the ideal character of $`(x)` times the archimedean value. -/
 theorem finiteCharacterK_apply (χ : Grossencharacter K 𝔪) (x : primeToSubgroup 𝔪) :
     χ.finiteCharacterK x = χ.toHeckeCharacter.idealCharacter
         (NumberFieldArithmetic.idealsAwayInclusion K
@@ -191,10 +220,10 @@ theorem finiteCharacterK_apply (χ : Grossencharacter K 𝔪) (x : primeToSubgro
       χ.archimedeanValue x :=
   (rfl)
 
-/-- **The finite character is trivial on the fractions congruent to `1` modulo `𝔪₀`**, with no
-condition at the real places. Such an `x` is congruent to `1` modulo the finite conductor, where
-the ideal character of `(x)` is the inverse of `χ_∞(x)`
-(`HeckeCharacter.idealCharacter_apply_toPrincipalIdeal`). -/
+/-- *The finite character is trivial on the fractions congruent to $`1` modulo $`\mathfrak{m}_0`*,
+with no condition at the real places. Such an {lean}`x` is congruent to $`1` modulo the finite
+conductor, where the ideal character of $`(x)` is the inverse of $`\chi_{\infty}(x)`
+({name}`HeckeCharacter.idealCharacter_apply_toPrincipalIdeal`). -/
 theorem finiteCharacterK_eq_one_of_residueHom_eq_one (χ : Grossencharacter K 𝔪)
     {x : primeToSubgroup 𝔪} (hx : residueHom 𝔪 x = 1) : χ.finiteCharacterK x = 1 := by
   set 𝔪₀ : Modulus K := ⟨𝔪.finitePart, 𝔪.finitePart_ne_bot, ∅⟩
@@ -216,10 +245,10 @@ theorem finiteCharacterK_eq_one_of_residueHom_eq_one (χ : Grossencharacter K �
     χ.toHeckeCharacter.idealCharacter_apply_toPrincipalIdeal (x : Kˣ) hx𝔣,
     archimedeanValue_apply, inv_mul_cancel]
 
-/-- **The finite character at an algebraic integer** `a` prime to `𝔪` is
-`χ_u((a)) N(a) ^ σ χ_∞(a)`: the ideal character of the presented Hecke character at an integral
-ideal prime to `𝔪` is the unitary weight times the norm to the ideal-side shift
-(`coe_idealCharacter_integralIdealsAwayHom`). -/
+/-- *The finite character at an algebraic integer* {lean}`a` prime to {lean}`𝔪` is
+$`\chi_u((a)) N(a)^{\sigma} \chi_{\infty}(a)`: the ideal character of the presented Hecke character
+at an integral ideal prime to {lean}`𝔪` is the unitary weight times the norm to the ideal-side shift
+({name}`coe_idealCharacter_integralIdealsAwayHom`). -/
 theorem coe_finiteCharacterK_of_algebraMap_eq (χ : Grossencharacter K 𝔪)
     (x : primeToSubgroup 𝔪) {a : 𝓞 K} (ha : algebraMap (𝓞 K) K a = ((x : Kˣ) : K)) :
     (χ.finiteCharacterK x : ℂ) =
@@ -245,23 +274,25 @@ theorem coe_finiteCharacterK_of_algebraMap_eq (χ : Grossencharacter K 𝔪)
 
 /-! ### The residue character -/
 
-/-- **The residue character** of a presentation: the character of `𝓞 K ⧸ 𝔪₀` through which the
-finite character factors (`residueCharacter_residue`). It is `0` at the non-units of the residue
-ring, and it is the unique such character with the value of `finiteCharacter` at the class of
-every nonzero integer (`existsUnique_residueCharacter`). -/
+/-- *The residue character* of a presentation: the character of $`\mathcal{O} K / \mathfrak{m}_0`
+through which the finite character factors ({forward}`residueCharacter_residue`). It is $`0` at the
+non-units of the residue ring, and it is the unique such character with the value of
+{forward}`finiteCharacter` at the class of every nonzero integer
+({forward}`existsUnique_residueCharacter`). -/
 def residueCharacter (χ : Grossencharacter K 𝔪) : MulChar (𝓞 K ⧸ 𝔪.finitePart) ℂ :=
   MulChar.ofUnitHom ((residueHom 𝔪).liftOfSurjective (residueHom_surjective 𝔪)
     ⟨χ.finiteCharacterK, fun _ hx ↦ χ.finiteCharacterK_eq_one_of_residueHom_eq_one hx⟩)
 
-/-- **The residue character at the reduction of `x` is the finite character at `x`.** -/
+/-- *The residue character at the reduction of {lean}`x` is the finite character at {lean}`x`.* -/
 @[simp]
 theorem residueCharacter_residue (χ : Grossencharacter K 𝔪) (x : primeToSubgroup 𝔪) :
     χ.residueCharacter (residue 𝔪 x) = χ.finiteCharacterK x := by
   rw [← coe_residueHom, residueCharacter, MulChar.ofUnitHom_coe,
     MonoidHom.liftOfRightInverse_comp_apply]
 
-/-- **The finite character takes values of norm `1`**: it factors through the finite group of
-residue units modulo `𝔪₀` (`residueCharacter_residue`), so its values are roots of unity. -/
+/-- *The finite character takes values of norm $`1`*: it factors through the finite group of residue
+units modulo $`\mathfrak{m}_0` ({name}`residueCharacter_residue`), so its values are roots of unity.
+-/
 theorem norm_finiteCharacterK (χ : Grossencharacter K 𝔪) (x : primeToSubgroup 𝔪) :
     ‖(χ.finiteCharacterK x : ℂ)‖ = 1 := by
   have : Finite (𝓞 K ⧸ 𝔪.finitePart) :=
@@ -270,8 +301,8 @@ theorem norm_finiteCharacterK (χ : Grossencharacter K 𝔪) (x : primeToSubgrou
   rw [← residueCharacter_residue, ← coe_residueHom, ← MulChar.coe_equivToUnitHom]
   exact Complex.norm_eq_one_of_mem_rootsOfUnity (MulChar.apply_mem_rootsOfUnity _)
 
-/-- **At a trivial finite modulus the finite character is trivial**: the residue ring modulo
-`𝓞 K` has a single element. -/
+/-- *At a trivial finite modulus the finite character is trivial*: the residue ring modulo
+{lean}`𝓞 K` has a single element. -/
 theorem finiteCharacterK_eq_one_of_finitePart_eq_top (χ : Grossencharacter K 𝔪)
     (h : 𝔪.finitePart = ⊤) (x : primeToSubgroup 𝔪) : χ.finiteCharacterK x = 1 := by
   have : Subsingleton (𝓞 K ⧸ 𝔪.finitePart) := Ideal.Quotient.subsingleton_iff.mpr h
@@ -279,20 +310,21 @@ theorem finiteCharacterK_eq_one_of_finitePart_eq_top (χ : Grossencharacter K �
 
 /-! ### The finite character on algebraic integers -/
 
-/-- **Hecke's finite character** of a presentation on the algebraic integers:
-`χ_f(a) = χ_u((a)) N(a) ^ σ χ_∞(a)` at `a ≠ 0`, and `0` at `a = 0`. It is the product of the norm
-twist of the unitary weight at `(a)` and the archimedean value, extended by `0` to a character of
-`K`, at `a`. It is the coefficient of the twisted theta series: it vanishes exactly at the integers
-not prime to `𝔪` (`finiteCharacter_eq_zero_iff`), and at a nonzero integer it is the residue
-character at its class modulo `𝔪₀` (`finiteCharacter_eq_residueCharacter`). -/
+/-- *Hecke's finite character* of a presentation on the algebraic integers:
+$`\chi_f(a) = \chi_u((a)) N(a)^{\sigma} \chi_{\infty}(a)` at $`a \ne 0`, and $`0` at $`a = 0`. It is
+the product of the norm twist of the unitary weight at $`(a)` and the archimedean value, extended by
+$`0` to a character of {lean}`K`, at $`a`. It is the coefficient of the twisted theta series: it
+vanishes exactly at the integers not prime to {lean}`𝔪` ({forward}`finiteCharacter_eq_zero_iff`),
+and at a nonzero integer it is the residue character at its class modulo $`\mathfrak{m}_0`
+({forward}`finiteCharacter_eq_residueCharacter`). -/
 def finiteCharacter (χ : Grossencharacter K 𝔪) : 𝓞 K →*₀ ℂ :=
   (MultiplicativeIdealWeight.normTwist (-(χ.idealShift : ℂ))
       χ.unitaryWeight.val).toMonoidWithZeroHom.comp (Submodule.spanSingleton (𝓞 K)) *
     (MulChar.ofUnitHom χ.archimedeanValue).toMonoidWithZeroHom.comp
       (algebraMap (𝓞 K) K : 𝓞 K →*₀ K)
 
-/-- The finite character as the norm twist of the unitary weight at `(a)` times the archimedean
-value, extended by `0`, at `a`. -/
+/-- The finite character as the norm twist of the unitary weight at $`(a)` times the archimedean
+value, extended by $`0`, at {lean}`a`. -/
 private theorem finiteCharacter_apply (χ : Grossencharacter K 𝔪) (a : 𝓞 K) :
     χ.finiteCharacter a =
       MultiplicativeIdealWeight.normTwist (-(χ.idealShift : ℂ)) χ.unitaryWeight.val
@@ -300,8 +332,8 @@ private theorem finiteCharacter_apply (χ : Grossencharacter K 𝔪) (a : 𝓞 K
         MulChar.ofUnitHom χ.archimedeanValue (algebraMap (𝓞 K) K a) :=
   (rfl)
 
-/-- The defining formula of the finite character at an algebraic integer `a` whose image in `K`
-is the unit `x`; such an `a` is nonzero. -/
+/-- The defining formula of the finite character at an algebraic integer {lean}`a` whose image in
+{lean}`K` is the unit {lean}`x`; such an {lean}`a` is nonzero. -/
 theorem finiteCharacter_apply_of_algebraMap_eq (χ : Grossencharacter K 𝔪) {a : 𝓞 K} {x : Kˣ}
     (hx : algebraMap (𝓞 K) K a = x) :
     χ.finiteCharacter a = χ.unitaryWeight.val (Ideal.span {a}) *
@@ -309,19 +341,19 @@ theorem finiteCharacter_apply_of_algebraMap_eq (χ : Grossencharacter K 𝔪) {a
         (χ.archimedeanValue x : ℂ) := by
   simp [finiteCharacter_apply, hx]
 
-/-- **The finite character vanishes at the integers not prime to `𝔪`**, `0` included. -/
+/-- *The finite character vanishes at the integers not prime to {lean}`𝔪`*, $`0` included. -/
 theorem finiteCharacter_eq_zero_of_not_isCoprimeTo (χ : Grossencharacter K 𝔪) {a : 𝓞 K}
     (ha : ¬ 𝔪.IsCoprimeTo (Ideal.span {a})) : χ.finiteCharacter a = 0 := by
   simp [finiteCharacter_apply, χ.unitaryWeight_eq_zero _ ha]
 
-/-- **At an integer prime to `𝔪`, the finite character is `finiteCharacterK`.** -/
+/-- *At an integer prime to {lean}`𝔪`, the finite character is {name}`finiteCharacterK`.* -/
 theorem finiteCharacter_eq_finiteCharacterK (χ : Grossencharacter K 𝔪) {a : 𝓞 K}
     (x : primeToSubgroup 𝔪) (ha : algebraMap (𝓞 K) K a = ((x : Kˣ) : K)) :
     χ.finiteCharacter a = χ.finiteCharacterK x := by
   rw [χ.coe_finiteCharacterK_of_algebraMap_eq x ha, χ.finiteCharacter_apply_of_algebraMap_eq ha]
 
-/-- **On a unit the finite character is the archimedean value**, since `(u) = 𝓞 K` and
-`N(u) = 1`. -/
+/-- *On a unit the finite character is the archimedean value*, since $`(u) = \mathcal{O} K` and
+$`N(u) = 1`. -/
 theorem finiteCharacter_unit (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) :
     χ.finiteCharacter (u : 𝓞 K) =
       χ.archimedeanValue (Units.map (algebraMap (𝓞 K) K).toMonoidHom u) := by
@@ -330,7 +362,8 @@ theorem finiteCharacter_unit (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) :
     Ideal.span_singleton_eq_top.mpr u.isUnit]
   simp
 
-/-- **On a unit the finite character on the fractions prime to `𝔪` is the archimedean value.** -/
+/-- *On a unit the finite character on the fractions prime to {lean}`𝔪` is the archimedean value.*
+-/
 @[simp]
 theorem finiteCharacterK_unitsToPrimeToSubgroup (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) :
     χ.finiteCharacterK (unitsToPrimeToSubgroup 𝔪 u) =
@@ -338,7 +371,7 @@ theorem finiteCharacterK_unitsToPrimeToSubgroup (χ : Grossencharacter K 𝔪) (
   refine Units.ext ?_
   rw [← χ.finiteCharacter_eq_finiteCharacterK (a := u) _ (by simp), finiteCharacter_unit]
 
-/-- **The finite character vanishes exactly at the integers not prime to `𝔪`.** -/
+/-- *The finite character vanishes exactly at the integers not prime to {lean}`𝔪`.* -/
 theorem finiteCharacter_eq_zero_iff (χ : Grossencharacter K 𝔪) {a : 𝓞 K} :
     χ.finiteCharacter a = 0 ↔ ¬ 𝔪.IsCoprimeTo (Ideal.span {a}) := by
   refine ⟨fun h ha ↦ ?_, χ.finiteCharacter_eq_zero_of_not_isCoprimeTo⟩
@@ -346,9 +379,10 @@ theorem finiteCharacter_eq_zero_iff (χ : Grossencharacter K 𝔪) {a : 𝓞 K} 
   rw [χ.finiteCharacter_eq_finiteCharacterK x hx.symm] at h
   exact (χ.finiteCharacterK x).ne_zero h
 
-/-- **On nonzero integers, the finite character is the residue character** at the class modulo
-`𝔪₀`. At an integer not prime to `𝔪` both vanish, the class not being a unit. The integer `0` is
-excluded: when `𝔪₀ = 𝓞 K` its class is the unit of the zero ring. -/
+/-- *On nonzero integers, the finite character is the residue character* at the class modulo
+$`\mathfrak{m}_0`. At an integer not prime to {lean}`𝔪` both vanish, the class not being a unit. The
+integer $`0` is excluded: when $`\mathfrak{m}_0 = \mathcal{O} K` its class is the unit of the zero
+ring. -/
 theorem finiteCharacter_eq_residueCharacter (χ : Grossencharacter K 𝔪) {a : 𝓞 K} (ha : a ≠ 0) :
     χ.finiteCharacter a = χ.residueCharacter (Ideal.Quotient.mk 𝔪.finitePart a) := by
   by_cases hcop : 𝔪.IsCoprimeTo (Ideal.span {a})
@@ -359,23 +393,23 @@ theorem finiteCharacter_eq_residueCharacter (χ : Grossencharacter K 𝔪) {a : 
     exact fun hu ↦ hcop (Modulus.isCoprimeTo_iff_sup_eq_top.mpr
       ⟨Ideal.span_singleton_eq_bot.not.mpr ha, Ideal.Quotient.isUnit_mk_iff.mp hu⟩)
 
-/-- **The finite character only sees residues modulo `𝔪₀`**: nonzero integers congruent modulo
-the finite part of `𝔪` have the same finite character. -/
+/-- *The finite character only sees residues modulo $`\mathfrak{m}_0`*: nonzero integers congruent
+modulo the finite part of {lean}`𝔪` have the same finite character. -/
 theorem finiteCharacter_eq_of_sub_mem (χ : Grossencharacter K 𝔪) {a b : 𝓞 K} (ha : a ≠ 0)
     (hb : b ≠ 0) (hab : a - b ∈ 𝔪.finitePart) : χ.finiteCharacter a = χ.finiteCharacter b := by
   rw [χ.finiteCharacter_eq_residueCharacter ha, χ.finiteCharacter_eq_residueCharacter hb,
     Ideal.Quotient.eq.mpr hab]
 
-/-- **The finite character is `1` on the nonzero integers congruent to one modulo `𝔪₀`**, with no
-sign condition at the real places of `𝔪`. The integer `0` is excluded: when `𝔪₀ = 𝓞 K` it is
-congruent to one, while `χ_f(0) = 0`. -/
+/-- *The finite character is $`1` on the nonzero integers congruent to one modulo
+$`\mathfrak{m}_0`*, with no sign condition at the real places of {lean}`𝔪`. The integer $`0` is
+excluded: when $`\mathfrak{m}_0 = \mathcal{O} K` it is congruent to one, while $`\chi_f(0) = 0`. -/
 theorem finiteCharacter_eq_one_of_mk_eq_one (χ : Grossencharacter K 𝔪) {a : 𝓞 K} (ha₀ : a ≠ 0)
     (ha : Ideal.Quotient.mk 𝔪.finitePart a = 1) : χ.finiteCharacter a = 1 := by
   rw [χ.finiteCharacter_eq_residueCharacter ha₀, ha, MulChar.map_one]
 
-/-- **The residue character is determined by the finite character**: it is the unique character
-of `𝓞 K ⧸ 𝔪₀` whose value at the class of every nonzero integer `a` is `χ_f(a)`. Every class has a
-nonzero representative, since `𝔪₀ ≠ 0`. -/
+/-- *The residue character is determined by the finite character*: it is the unique character of
+$`\mathcal{O} K / \mathfrak{m}_0` whose value at the class of every nonzero integer $`a` is
+$`\chi_f(a)`. Every class has a nonzero representative, since $`\mathfrak{m}_0 \ne 0`. -/
 theorem existsUnique_residueCharacter (χ : Grossencharacter K 𝔪) :
     ∃! ψ : MulChar (𝓞 K ⧸ 𝔪.finitePart) ℂ,
       ∀ a : 𝓞 K, a ≠ 0 → ψ (Ideal.Quotient.mk 𝔪.finitePart a) = χ.finiteCharacter a := by
@@ -384,17 +418,17 @@ theorem existsUnique_residueCharacter (χ : Grossencharacter K 𝔪) :
   obtain ⟨b, hb₀, rfl⟩ := Ideal.Quotient.exists_ne_zero_mk_eq 𝔪.finitePart_ne_bot r
   rw [hψ b hb₀, χ.finiteCharacter_eq_residueCharacter hb₀]
 
-/-- **At finite part `𝓞 K` the residue character is trivial**: the residue ring has a single
-element, the unit `1`. The finite character is nevertheless `0` at `0`. -/
+/-- *At finite part {lean}`𝓞 K` the residue character is trivial*: the residue ring has a single
+element, the unit $`1`. The finite character is nevertheless $`0` at $`0`. -/
 theorem residueCharacter_eq_one_of_finitePart_eq_top (χ : Grossencharacter K 𝔪)
     (h : 𝔪.finitePart = ⊤) : χ.residueCharacter = 1 := by
   have : Subsingleton (𝓞 K ⧸ 𝔪.finitePart) := Ideal.Quotient.subsingleton_iff.mpr h
   refine MulChar.ext fun u ↦ ?_
   rw [Subsingleton.elim (u : 𝓞 K ⧸ 𝔪.finitePart) 1, MulChar.map_one, MulChar.map_one]
 
-/-- **Existence and uniqueness of `finiteCharacterK`.** `χ.finiteCharacterK` is the unique group
-homomorphism `primeToSubgroup 𝔪 →* ℂˣ` agreeing with `χ.finiteCharacter` on algebraic integers
-prime to `𝔪`. -/
+/-- *Existence and uniqueness of {name}`finiteCharacterK`.* {lean}`χ.finiteCharacterK` is the unique
+group homomorphism {lean}`primeToSubgroup 𝔪 →* ℂˣ` agreeing with {lean}`χ.finiteCharacter` on
+algebraic integers prime to {lean}`𝔪`. -/
 theorem existsUnique_finiteCharacterK (χ : Grossencharacter K 𝔪) :
     ∃! f : primeToSubgroup 𝔪 →* ℂˣ,
       ∀ (a : 𝓞 K) (x : primeToSubgroup 𝔪),
@@ -413,30 +447,32 @@ theorem existsUnique_finiteCharacterK (χ : Grossencharacter K 𝔪) :
   rw [hb_eq] at h1
   exact mul_left_cancel₀ (χ.finiteCharacterK xb).ne_zero h1
 
-/-! ### The finite character on `K` -/
+/-! ### The finite character on $`K` -/
 
-/-- **Hecke's finite character on `K`**: the finite character `finiteCharacterK` at the elements
-of `K` that are units at the primes dividing `𝔪`, extended by `0` to every other element, `0`
-included. It extends `finiteCharacter` from `𝓞 K` to `K` (`finiteCharacterField_algebraMap`), and
-it is the coefficient of the twisted theta series of a fractional ideal. It is multiplicative
-along the fractions prime to `𝔪` (`finiteCharacterField_coe_mul`), but not on all of `K`: a
-uniformizer at a prime dividing `𝔪₀` and its inverse are both sent to `0`, their product to `1`. -/
+/-- *Hecke's finite character on {lean}`K`*: the finite character {name}`finiteCharacterK` at the
+elements of {lean}`K` that are units at the primes dividing {lean}`𝔪`, extended by $`0` to every
+other element, $`0` included. It extends {name}`finiteCharacter` from {lean}`𝓞 K` to {lean}`K`
+({forward}`finiteCharacterField_algebraMap`), and it is the coefficient of the twisted theta series
+of a fractional ideal. It is multiplicative along the fractions prime to {lean}`𝔪`
+({forward}`finiteCharacterField_coe_mul`), but not on all of {lean}`K`: a uniformizer at a prime
+dividing $`\mathfrak{m}_0` and its inverse are both sent to $`0`, their product to $`1`. -/
 def finiteCharacterField (χ : Grossencharacter K 𝔪) (x : K) : ℂ :=
   Function.extend (fun y : primeToSubgroup 𝔪 ↦ ((y : Kˣ) : K)) (fun y ↦ (χ.finiteCharacterK y : ℂ))
     0 x
 
-/-- **At a fraction prime to `𝔪`, the finite character on `K` is `finiteCharacterK`.** -/
+/-- *At a fraction prime to {lean}`𝔪`, the finite character on {lean}`K` is
+{name}`finiteCharacterK`.* -/
 @[simp]
 theorem finiteCharacterField_coe (χ : Grossencharacter K 𝔪) (x : primeToSubgroup 𝔪) :
     χ.finiteCharacterField ((x : Kˣ) : K) = χ.finiteCharacterK x :=
   Function.Injective.extend_apply (fun _ _ h ↦ Subtype.ext (Units.ext h)) _ _ x
 
-/-- **Off the fractions prime to `𝔪`, the finite character on `K` vanishes.** -/
+/-- *Off the fractions prime to {lean}`𝔪`, the finite character on {lean}`K` vanishes.* -/
 theorem finiteCharacterField_eq_zero (χ : Grossencharacter K 𝔪) {x : K}
     (hx : ∀ y : primeToSubgroup 𝔪, ((y : Kˣ) : K) ≠ x) : χ.finiteCharacterField x = 0 :=
   Function.extend_apply' _ _ x (not_exists.mpr hx)
 
-/-- **The finite character on `K` vanishes exactly off the fractions prime to `𝔪`.** -/
+/-- *The finite character on {lean}`K` vanishes exactly off the fractions prime to {lean}`𝔪`.* -/
 theorem finiteCharacterField_eq_zero_iff (χ : Grossencharacter K 𝔪) {x : K} :
     χ.finiteCharacterField x = 0 ↔ ∀ y : primeToSubgroup 𝔪, ((y : Kˣ) : K) ≠ x := by
   refine ⟨fun h y hy ↦ ?_, χ.finiteCharacterField_eq_zero⟩
@@ -447,7 +483,7 @@ theorem finiteCharacterField_eq_zero_iff (χ : Grossencharacter K 𝔪) {x : K} 
 theorem finiteCharacterField_zero (χ : Grossencharacter K 𝔪) : χ.finiteCharacterField 0 = 0 :=
   χ.finiteCharacterField_eq_zero fun y ↦ (y : Kˣ).ne_zero
 
-/-- **The finite character on `K` extends the finite character on `𝓞 K`.** -/
+/-- *The finite character on {lean}`K` extends the finite character on {lean}`𝓞 K`.* -/
 @[simp]
 theorem finiteCharacterField_algebraMap (χ : Grossencharacter K 𝔪) (a : 𝓞 K) :
     χ.finiteCharacterField (algebraMap (𝓞 K) K a) = χ.finiteCharacter a := by
@@ -459,8 +495,8 @@ theorem finiteCharacterField_algebraMap (χ : Grossencharacter K 𝔪) (a : 𝓞
     exact χ.finiteCharacterField_eq_zero fun y hy ↦
       ha (Modulus.isCoprimeTo_span_singleton_iff.mpr ⟨y, hy⟩)
 
-/-- **Multiplicativity along the fractions prime to `𝔪`**: multiplying by a fraction `y` prime
-to `𝔪` multiplies the finite character on `K` by `finiteCharacterK y`. -/
+/-- *Multiplicativity along the fractions prime to {lean}`𝔪`*: multiplying by a fraction {lean}`y`
+prime to {lean}`𝔪` multiplies the finite character on {lean}`K` by {lean}`χ.finiteCharacterK y`. -/
 theorem finiteCharacterField_coe_mul (χ : Grossencharacter K 𝔪) (y : primeToSubgroup 𝔪)
     (x : K) :
     χ.finiteCharacterField (((y : Kˣ) : K) * x) =
@@ -474,7 +510,7 @@ theorem finiteCharacterField_coe_mul (χ : Grossencharacter K 𝔪) (y : primeTo
     rw [Subgroup.coe_mul, Units.val_mul, hz, Subgroup.coe_inv, ← mul_assoc, Units.inv_mul,
       one_mul]
 
-/-- The values of the finite character on `K` have norm at most `1`. -/
+/-- The values of the finite character on {lean}`K` have norm at most $`1`. -/
 theorem norm_finiteCharacterField_le (χ : Grossencharacter K 𝔪) (x : K) :
     ‖χ.finiteCharacterField x‖ ≤ 1 := by
   by_cases hx : ∃ z : primeToSubgroup 𝔪, ((z : Kˣ) : K) = x
@@ -483,9 +519,9 @@ theorem norm_finiteCharacterField_le (χ : Grossencharacter K 𝔪) (x : K) :
   · rw [χ.finiteCharacterField_eq_zero (not_exists.mp hx), norm_zero]
     exact zero_le_one
 
-/-- **At a trivial finite modulus, the finite character on `K` is `1` at every nonzero element**:
-every element of `Kˣ` is prime to `𝔪`, and the finite character is trivial
-(`finiteCharacterK_eq_one_of_finitePart_eq_top`). -/
+/-- *At a trivial finite modulus, the finite character on {lean}`K` is $`1` at every nonzero
+element*: every element of $`K^x` is prime to {lean}`𝔪`, and the finite character is trivial
+({name}`finiteCharacterK_eq_one_of_finitePart_eq_top`). -/
 theorem finiteCharacterField_eq_one_of_finitePart_eq_top (χ : Grossencharacter K 𝔪)
     (h : 𝔪.finitePart = ⊤) {x : K} (hx : x ≠ 0) : χ.finiteCharacterField x = 1 := by
   have hmem : Units.mk0 x hx ∈ primeToSubgroup 𝔪 := mem_primeToSubgroup.mpr fun v hv ↦ by
@@ -495,8 +531,8 @@ theorem finiteCharacterField_eq_one_of_finitePart_eq_top (χ : Grossencharacter 
   rw [Units.val_mk0] at this
   rw [this, χ.finiteCharacterK_eq_one_of_finitePart_eq_top h, Units.val_one]
 
-/-- The finite character at a fraction prime to `𝔪`, through the ideal character of the presented
-Hecke character at the principal ideal it generates. -/
+/-- The finite character at a fraction prime to {lean}`𝔪`, through the ideal character of the
+presented Hecke character at the principal ideal it generates. -/
 private theorem exists_finiteCharacterK_eq_idealCharacter (χ : Grossencharacter K 𝔪)
     (x : primeToSubgroup 𝔪) :
     ∃ hx : toPrincipalIdeal (𝓞 K) K (x : Kˣ) ∈
@@ -514,7 +550,7 @@ private theorem exists_finiteCharacterK_eq_idealCharacter (χ : Grossencharacter
   rw [finiteCharacterK_apply, archimedeanValue_apply]
   exact congrArg (· * _) (congrArg _ (Subtype.ext hz))
 
-/-- **The finite character depends only on the Hecke character**: two presentations of the same
+/-- *The finite character depends only on the Hecke character*: two presentations of the same
 Hecke character agree at every fraction prime to both moduli. -/
 theorem finiteCharacterK_congr {𝔫 : Modulus K} {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : χ.toHeckeCharacter = ψ.toHeckeCharacter)
@@ -529,8 +565,8 @@ theorem finiteCharacterK_congr {𝔫 : Modulus K} {χ : Grossencharacter K 𝔪}
   subst h
   rfl
 
-/-- **The finite character on `K` depends only on the Hecke character and the finite part of the
-modulus.** -/
+/-- *The finite character on {lean}`K` depends only on the Hecke character and the finite part of
+the modulus.* -/
 theorem finiteCharacterField_congr {𝔫 : Modulus K} {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : χ.toHeckeCharacter = ψ.toHeckeCharacter)
     (h𝔪 : 𝔪.finitePart = 𝔫.finitePart) :
@@ -548,11 +584,11 @@ theorem finiteCharacterField_congr {𝔫 : Modulus K} {χ : Grossencharacter K �
 
 /-! ### The finite character as a product of local components -/
 
-/-- **The finite character is the inverse of the product of the components at the ramified
-primes**: at `x` prime to `𝔪`, `χ_f(x) = ∏_{v ∣ 𝔣} χ_v(x)⁻¹`, the product running over the primes
-dividing the finite conductor `𝔣` of the presented Hecke character. This is the triviality of
-the Hecke character on the principal idele of `x`
-(`HeckeCharacter.idealCharacter_apply_toPrincipalIdeal_eq_prod_inv_mul_prod_inv`). -/
+/-- *The finite character is the inverse of the product of the components at the ramified primes*:
+at {lean}`x` prime to {lean}`𝔪`, $`\chi_f(x) = \prod_{v \mid \mathfrak{f}} \chi_v(x)^{-1}`, the
+product running over the primes dividing the finite conductor $`\mathfrak{f}` of the presented Hecke
+character. This is the triviality of the Hecke character on the principal idele of {lean}`x`
+({name}`HeckeCharacter.idealCharacter_apply_toPrincipalIdeal_eq_prod_inv_mul_prod_inv`). -/
 theorem finiteCharacterK_eq_prod_finiteComponent_inv (χ : Grossencharacter K 𝔪)
     (x : primeToSubgroup 𝔪) :
     χ.finiteCharacterK x =
@@ -574,8 +610,8 @@ theorem finiteCharacterK_eq_prod_finiteComponent_inv (χ : Grossencharacter K �
 
 /-! ### The finite conductor and the residue character -/
 
-/-- An integer close to a given integral element of `K_v` at `v`, and congruent to `1` modulo the
-exponent of `𝔪` at every other prime dividing `𝔪`. -/
+/-- An integer close to a given integral element of $`K_v` at {lean}`v`, and congruent to $`1`
+modulo the exponent of {lean}`𝔪` at every other prime dividing {lean}`𝔪`. -/
 private theorem exists_sub_one_mem_and_valued_sub_le (𝔪 : Modulus K) (v : HeightOneSpectrum (𝓞 K))
     (t : v.adicCompletionIntegers K) :
     ∃ r : 𝓞 K, (∀ w ∈ 𝔪.support, w ≠ v → r - 1 ∈ w.asIdeal ^ 𝔪.exponent w) ∧
@@ -595,9 +631,10 @@ private theorem exists_sub_one_mem_and_valued_sub_le (𝔪 : Modulus K) (v : Hei
     rw [Function.update_self] at hrv
     exact hrv
 
-/-- An integer close to an element `t ≡ 1 mod v ^ n(v)` of `K_v` at `v`, `n(v)` the multiplicity of
-`v` in `𝔫 ⊇ 𝔪₀`, and congruent to `1` modulo the exponent of `𝔪` at every other prime of `𝔪`, is
-congruent to `1` modulo `𝔫`. -/
+/-- An integer close to an element $`t \equiv 1 \bmod v^{n(v)}` of $`K_v` at {lean}`v`, $`n(v)` the
+multiplicity of {lean}`v` in $`\mathfrak{n} \supseteq \mathfrak{m}_0`, and congruent to $`1` modulo
+the exponent of {lean}`𝔪` at every other prime of {lean}`𝔪`, is congruent to $`1` modulo {lean}`𝔫`.
+-/
 private theorem sub_one_mem_of_valued_sub_le {𝔫 : Ideal (𝓞 K)} (h𝔫 : 𝔪.finitePart ≤ 𝔫)
     {v : HeightOneSpectrum (𝓞 K)} {t : v.adicCompletion K}
     (ht : Valued.v (t - 1) ≤
@@ -632,8 +669,8 @@ private theorem sub_one_mem_of_valued_sub_le {𝔫 : Ideal (𝓞 K)} (h𝔫 : �
     rw [h0, pow_zero, Ideal.one_eq_top]
     exact Submodule.mem_top
 
-/-- An integer outside `v` and congruent to `1` modulo the exponent of `𝔪` at every other prime of
-`𝔪` lies outside every prime of `𝔪`. -/
+/-- An integer outside {lean}`v` and congruent to $`1` modulo the exponent of {lean}`𝔪` at every
+other prime of {lean}`𝔪` lies outside every prime of {lean}`𝔪`. -/
 private theorem notMem_of_sub_one_mem {v : HeightOneSpectrum (𝓞 K)} {r : 𝓞 K} (hrv : r ∉ v.asIdeal)
     (hrw : ∀ w ∈ 𝔪.support, w ≠ v → r - 1 ∈ w.asIdeal ^ 𝔪.exponent w) :
     ∀ w ∈ 𝔪.support, r ∉ w.asIdeal := by
@@ -643,8 +680,8 @@ private theorem notMem_of_sub_one_mem {v : HeightOneSpectrum (𝓞 K)} {r : 𝓞
   have h1 := Ideal.pow_le_self (Modulus.exponent_pos_of_mem_support hw).ne' (hrw w hw hwv)
   exact w.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa using sub_mem hrw0 h1))
 
-/-- The component at `v` of the presented Hecke character takes the same value at two units of
-`𝒪_v` congruent modulo `v ^ 𝔪.exponent v`. -/
+/-- The component at {lean}`v` of the presented Hecke character takes the same value at two units of
+$`\mathcal{O}_v` congruent modulo {lean}`v.asIdeal ^ 𝔪.exponent v`. -/
 private theorem finiteComponent_eq_of_valued_sub_le (χ : Grossencharacter K 𝔪)
     {v : HeightOneSpectrum (𝓞 K)} {s t : (v.adicCompletion K)ˣ}
     (hs : Valued.v (s : v.adicCompletion K) = 1) (ht : Valued.v (t : v.adicCompletion K) = 1)
@@ -665,8 +702,9 @@ private theorem finiteComponent_eq_of_valued_sub_le (χ : Grossencharacter K �
   rw [← mul_inv_cancel_left s t, map_mul,
     χ.toHeckeCharacter.finiteComponent_eq_one_of_mem_unitFiltration hq, mul_one]
 
-/-- If the residue character is trivial on the residue units of the integers congruent to `1`
-modulo an ideal `𝔫 ⊇ 𝔪₀`, then `𝔫` is contained in `v ^ a_v(χ)` for every prime `v`. -/
+/-- If the residue character is trivial on the residue units of the integers congruent to $`1`
+modulo an ideal $`\mathfrak{n} \supseteq \mathfrak{m}_0`, then {lean}`𝔫` is contained in
+$`v^a_v(\chi)` for every prime {lean}`v`. -/
 private theorem le_pow_conductorExponent_of_residueCharacter_eq_one (χ : Grossencharacter K 𝔪)
     {𝔫 : Ideal (𝓞 K)} (h𝔫 : 𝔪.finitePart ≤ 𝔫)
     (h : ∀ u : 𝓞 K, IsUnit (Ideal.Quotient.mk 𝔪.finitePart u) → u - 1 ∈ 𝔫 →
@@ -723,9 +761,9 @@ private theorem le_pow_conductorExponent_of_residueCharacter_eq_one (χ : Grosse
   exact (w.unitsMap_algebraMap_mem_unitFiltration_iff hx.symm).mpr
     ⟨hrw' w (h𝔣𝔪 hw), hrw w (h𝔣𝔪 hw) hwv⟩
 
-/-- **The finite conductor is read off the residue character.** The finite conductor of a
-presentation divides an ideal `𝔫` exactly when the residue character is trivial on the residue
-units modulo `𝔪₀` of the integers congruent to `1` modulo `𝔫`. -/
+/-- *The finite conductor is read off the residue character.* The finite conductor of a
+presentation divides an ideal {lean}`𝔫` exactly when the residue character is trivial on the residue
+units modulo $`\mathfrak{m}_0` of the integers congruent to $`1` modulo {lean}`𝔫`. -/
 theorem finiteConductor_dvd_iff_residueCharacter_eq_one (χ : Grossencharacter K 𝔪)
     (𝔫 : Ideal (𝓞 K)) :
     χ.toHeckeCharacter.finiteConductor ∣ 𝔫 ↔

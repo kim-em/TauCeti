@@ -22,16 +22,16 @@ reductions
 
 Let $`R` be a discrete valuation ring with fraction field $`K`, uniformizer $`\varpi` with image
 $`\pi` in $`K`, residue field $`k`, and $`K_0 = \operatorname{GL}_n(R)`. For $`0 \le j \le n` let
-$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` ({forward}`HeckeRing.GLn.minusculeDiag` applied to π, n and j). This
-file describes the double coset $`K_0 \eta_j K_0` and its decomposition into single cosets $`K_0 g`
-by the kernel of the reduction $`k^n \to k^n` of an integral representative of $`g`, written
-$`\ker g` below:
+$`\eta_j = \operatorname{diag}(\pi^{(j)}, 1^{(n - j)})` ({forward}`HeckeRing.GLn.minusculeDiag`
+applied to π, n and j). This file describes the double coset $`K_0 \eta_j K_0` and its decomposition
+into single cosets $`K_0 g` by the kernel of the reduction $`k^n \to k^n` of an integral
+representative of $`g`, written $`\ker g` below:
 
 * {forward}`HeckeRing.GLn.mem_doubleCoset_minusculeDiag_iff`: $`K_0 \eta_j K_0` is the set $`D_j` of
   the $`g` such that $`g` and $`\pi g^{-1}` are integral and $`\det g` has valuation $`j`; in terms
   of an integral matrix $`A` with image $`g`, the conditions are $`A \cdot B = \varpi \cdot 1` for
-  an integral $`B` and $`\det A` associated to $`\varpi^j`. In particular $`K_0 g K_0 = D_j` for every $`g \in D_j`
-  ({name}`DoubleCoset.doubleCoset_eq_of_mem`), and $`D_j` is empty for $`j > n`
+  an integral $`B` and $`\det A` associated to $`\varpi^j`. In particular $`K_0 g K_0 = D_j` for
+  every $`g \in D_j` ({name}`DoubleCoset.doubleCoset_eq_of_mem`), and $`D_j` is empty for $`j > n`
   ({name}`Matrix.le_card_of_associated_det`).
 * {forward}`HeckeRing.GLn.mem_doubleCoset_minusculeDiag_iff_forall_mem_range`: the same description
   of $`K_0 \eta_j K_0` by integrality: $`g`, $`\pi g^{-1}` are integral and $`\det g` is $`\pi^j`
@@ -67,12 +67,13 @@ split-place Hecke operators $`T^{(j)}`, is computed by {name}`HeckeRing.GLn.degr
 
 The description of $`K_0 \eta_j K_0` and of its single cosets by the kernel of the reduction is
 adapted from grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), the file Lib/Weil/Unramified/HeckeGL.lean, declarations the source's lemma identifying the basic double coset,
-the source's lemma on membership of a quotient in the local integral GL, the source's basic coset representative and `New.basicCosetRep_mem_and_residueKer_eq`.
-The coset system of transposed representatives
+Anthropic PBC), the file Lib/Weil/Unramified/HeckeGL.lean, declarations the source's lemma
+identifying the basic double coset, the source's lemma on membership of a quotient in the local
+integral GL, the source's basic coset representative and the source's lemma on membership of the
+basic coset representatives and the residue kernel. The coset system of transposed representatives
 {forward}`HeckeRing.GLn.isCosetSystem_minusculeDiag_transpose_reps` is adapted from the coverage and
-distinctness arguments of `New.heckeFun_basicDoubleCoset_inv` and the source's lemma expressing the Hecke operator as a sum in the same
-file.
+distinctness arguments of the source's lemma on the Hecke function of the inverse basic double coset
+and the source's lemma expressing the Hecke operator as a sum in the same file.
 -/
 
 public section
@@ -106,8 +107,9 @@ theorem mul_inv_mem_integralGL_iff_residueKer_eq {ι : Type*} [Fintype ι] [Deci
 variable {π : Kˣ} {n : ℕ}
 
 /-- *Representatives of the single cosets of $`K_0 \eta_j K_0`.* For every subspace {lean}`W` of
-$`k^n` of dimension {lean}`j`, the integral representative $`\operatorname{diag}(\varpi^{(j)}, 1^{(n - j)})\, u` of
-$`\eta_j u` has reduction with kernel {lean}`W` for some $`u \in \operatorname{GL}_n(R)`. -/
+$`k^n` of dimension {lean}`j`, the integral representative
+$`\operatorname{diag}(\varpi^{(j)}, 1^{(n - j)})\, u` of $`\eta_j u` has reduction with kernel
+{lean}`W` for some $`u \in \operatorname{GL}_n(R)`. -/
 theorem exists_residueKer_minusculeDiagLift_mul_eq (hϖ : Irreducible ϖ) {j : ℕ}
     {W : Submodule (ResidueField R) (Fin n → ResidueField R)}
     (hW : finrank (ResidueField R) W = j) :
@@ -227,9 +229,9 @@ theorem mem_doubleCoset_minusculeDiag_iff_forall_mem_range (hϖ : Irreducible ϖ
 
 /-- *The single cosets of $`K_0 \eta_j K_0` indexed by subspaces.* Let $`j \le n`, and for each
 {lean}`j`-dimensional subspace $`U` of $`k^n` let $`\gamma_U \in \operatorname{GL}_n(K)` be the
-image of an integral matrix $`A` with $`A B = \varpi 1` for an integral $`B` and with $`\ker \bar{A} = U`.
-Then the cosets $`\gamma_U^T K_0`, one for each such $`U`, are distinct and their union is
-$`K_0 \eta_j K_0`. -/
+image of an integral matrix $`A` with $`A B = \varpi 1` for an integral $`B` and with
+$`\ker \bar{A} = U`. Then the cosets $`\gamma_U^T K_0`, one for each such $`U`, are distinct and
+their union is $`K_0 \eta_j K_0`. -/
 theorem isCosetSystem_minusculeDiag_transpose_reps (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) {j : ℕ} (hj : j ≤ n)
     (γ : Submodule (ResidueField R) (Fin n → ResidueField R) → GL (Fin n) K)

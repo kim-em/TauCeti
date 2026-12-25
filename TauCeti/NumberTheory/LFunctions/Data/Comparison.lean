@@ -6,29 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LFunctions.Data.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing completed L-function cards
 
-`AnalyticLFunctionData.EqOffZero` compares every field of two completed L-function cards,
-except for the coefficient at index zero. Mathlib's `LSeries` ignores that coefficient, so
-independently constructed cards can describe the same completed L-function without being equal.
-The relation preserves the degree, gamma factor, Dirichlet series and its convergence, all three
-basic analytic predicates, and duality. If the coefficients at zero also agree, it gives equality.
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.EqOffZero)}`AnalyticLFunctionData.EqOffZero`
+compares every field of two completed L-function cards, except for the coefficient at index zero.
+Mathlib's {name}`LSeries` ignores that coefficient, so independently constructed cards can describe
+the same completed L-function without being equal. The relation preserves the degree, gamma factor,
+Dirichlet series and its convergence, all three basic analytic predicates, and duality. If the
+coefficients at zero also agree, it gives equality.
 
-The characterization `eqOffZero_iff_exists_update` says precisely how much freedom remains:
-one card is obtained from the other by changing its zeroth coefficient. No completed-function
-values, including values at poles, are discarded by this relation.
+The characterization
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.eqOffZero_iff_exists_update)}`eqOffZero_iff_exists_update`
+says precisely how much freedom remains: one card is obtained from the other by changing its zeroth
+coefficient. No completed-function values, including values at poles, are discarded by this
+relation.
 
-The proofs use Mathlib's `LSeries_congr` and `LSeriesSummable_congr` for the unused coefficient.
-The completed-function conventions are those of Iwaniec–Kowalski, *Analytic Number Theory*, §5.1.
+The proofs use Mathlib's {name}`LSeries_congr` and {name}`LSeriesSummable_congr` for the unused
+coefficient. The completed-function conventions are those of Iwaniec–Kowalski, _Analytic Number
+Theory_, §5.1.
 -/
 
 public section
 
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
-/-- Equality of all card data except the coefficient at zero, which `LSeries` does not read. -/
+/-- Equality of all card data except the coefficient at zero, which {name}`LSeries` does not read.
+-/
 structure EqOffZero (d e : AnalyticLFunctionData) : Prop where
   /-- The coefficients agree at every positive index. -/
   coeff_eq : ∀ n : ℕ, n ≠ 0 → d.coeff n = e.coeff n

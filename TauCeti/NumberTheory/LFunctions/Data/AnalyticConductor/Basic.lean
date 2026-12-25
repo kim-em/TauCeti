@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.LFunctions.Data.Basic
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
 
+set_option doc.verso true
+
 /-!
 # The analytic conductor of completed L-function data
 
 The analytic conductor combines the arithmetic conductor with the sizes of the shifted
 archimedean parameters. A complex gamma factor contributes two real-gamma shifts, separated
-by one. Every factor uses the offset `+3`.
+by one. Every factor uses the offset $`+3`.
 
 The strip comparison is uniform over records with fixed degree and bounded shifts: its
 constants are independent of the arithmetic conductor. This is the comparison needed to
@@ -21,7 +23,7 @@ express vertical growth and convexity estimates in terms of the analytic conduct
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1, equation (5.7).
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1, equation (5.7).
 -/
 
 public section
@@ -30,8 +32,8 @@ open Complex ComplexConjugate
 
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
-/-- The analytic conductor at `s`. Each complex gamma shift contributes the pair `ν, ν + 1`.
-The arithmetic conductor is the existing field `conductor`. -/
+/-- The analytic conductor at {lean}`s`. Each complex gamma shift contributes the pair
+$`\nu, \nu + 1`. The arithmetic conductor is the existing field {name}`conductor`. -/
 noncomputable def analyticConductorAt (d : AnalyticLFunctionData) (s : ℂ) : ℝ :=
   (d.conductor : ℝ) *
     ((d.gammaR + d.gammaC + d.gammaC.map (· + 1)).map fun μ ↦ ‖s + μ‖ + 3).prod
@@ -45,7 +47,7 @@ theorem analyticConductorAt_def (d : AnalyticLFunctionData) (s : ℂ) :
   simp [analyticConductorAt, Multiset.map_add, Multiset.prod_add, Multiset.map_map,
     Multiset.prod_map_mul, add_assoc, mul_assoc]
 
-/-- The analytic conductor at the analytic central point `1/2`. -/
+/-- The analytic conductor at the analytic central point $`1/2`. -/
 noncomputable def centralAnalyticConductor (d : AnalyticLFunctionData) : ℝ :=
   d.analyticConductorAt (1 / 2)
 
@@ -125,7 +127,7 @@ private theorem norm_le_of_mem_gammaShifts (d : AnalyticLFunctionData) {M : ℝ}
   · simpa using (norm_add_le ν 1).trans (by simpa using add_le_add_right (hC ν hν) 1)
 
 /-- An upper bound on a strip, uniform in the conductor. The same bound on the original
-real and complex shifts suffices; the extra `+1` shift is absorbed in the constant. -/
+real and complex shifts suffices; the extra $`+1` shift is absorbed in the constant. -/
 theorem analyticConductorAt_le (d : AnalyticLFunctionData) {B M : ℝ}
     (hB : 0 ≤ B) (hM : 0 ≤ M)
     (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M)
@@ -172,9 +174,9 @@ theorem conductor_mul_height_pow_le (d : AnalyticLFunctionData) {M : ℝ} (hM : 
   simpa only [analyticConductorAt, mul_comm, mul_left_comm, mul_assoc] using
     mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ (d.conductor : ℝ))
 
-/-- In positive degree the height itself is at most a multiple of the analytic conductor,
-uniformly in the conductor: `|Im s| + 3 ≤ (M + 2) ^ n 𝔮(s)`. In degree zero the analytic
-conductor is the constant `N`, and no such bound holds. -/
+/-- In positive degree the height itself is at most a multiple of the analytic conductor, uniformly
+in the conductor: $`|\operatorname{Im} s| + 3 \le (M + 2)^n \mathfrak{q}(s)`. In degree zero the
+analytic conductor is the constant $`N`, and no such bound holds. -/
 theorem abs_im_add_three_le_mul_analyticConductorAt (d : AnalyticLFunctionData) {M : ℝ}
     (hM : 0 ≤ M) (hR : ∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) (hC : ∀ ν ∈ d.gammaC, ‖ν‖ ≤ M)
     (hd : d.degree ≠ 0) (s : ℂ) :

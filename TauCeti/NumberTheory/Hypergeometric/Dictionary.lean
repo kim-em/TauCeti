@@ -11,46 +11,57 @@ public import TauCeti.NumberTheory.Hypergeometric.Parameters
 import TauCeti.Algebra.AddCircle
 import TauCeti.Data.Int.Progression
 import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dictionary between cyclotomic data and parameter pairs
 
-A cyclotomic datum `(A, B)` determines a hypergeometric parameter pair `(α, β)`: `α` collects,
-for each `a ∈ A`, the classes `k / a` in `ℚ/ℤ` with `1 ≤ k ≤ a` and `k` prime to `a`, and `β` is
-built from `B` in the same way. These are the arguments of the roots of `Φ_A = ∏_{a ∈ A} Φ_a` and
-of `Φ_B`, so that the local monodromy of the hypergeometric equation read off `(α, β)` has the
-characteristic polynomials `Φ_A` and `Φ_B`. This is how the LMFDB passes from the family label
-`A…_B…` to the parameters its zigzag, finite sums and Euler factors are computed from.
+A cyclotomic datum $`(A, B)` determines a hypergeometric parameter pair $`(\alpha, \beta)`:
+$`\alpha` collects, for each $`a \in A`, the classes $`k / a` in $`\mathbb{Q}/\mathbb{Z}` with
+$`1 \le k \le a` and $`k` prime to $`a`, and $`\beta` is built from $`B` in the same way. These are
+the arguments of the roots of $`\Phi_A = \prod_{a \in A} \Phi_a` and of $`\Phi_B`, so that the local
+monodromy of the hypergeometric equation read off $`(\alpha, \beta)` has the characteristic
+polynomials $`\Phi_A` and $`\Phi_B`. This is how the LMFDB passes from the family label
+$`A\ldots\_B\ldots` to the parameters its zigzag, finite sums and Euler factors are computed from.
 
-The classes `k / a` attached to an index `a` are exactly the classes of additive order `a`, each
-once. So a class `x` occurs in `α` as often as its order occurs in `A`, which gives the
-cardinality `∑_{a ∈ A} φ(a)`, disjointness of `α` and `β`, injectivity of the dictionary and its
-common denominator `lcm (A + B)`. Scaling by an integer prime to an index permutes the classes of
-that order, so the parameter pair of a datum is Galois stable. Conversely a Galois-stable pair
-gives every class of a fixed order the same multiplicity, because two classes of the same order are
-unit multiples of each other, and is the pair of a unique cyclotomic datum.
+The classes $`k / a` attached to an index $`a` are exactly the classes of additive order $`a`, each
+once. So a class $`x` occurs in $`\alpha` as often as its order occurs in $`A`, which gives the
+cardinality $`\sum_{a \in A} \varphi(a)`, disjointness of $`\alpha` and $`\beta`, injectivity of the
+dictionary and its common denominator $`\operatorname{lcm}(A + B)`. Scaling by an integer prime to
+an index permutes the classes of that order, so the parameter pair of a datum is Galois stable.
+Conversely a Galois-stable pair gives every class of a fixed order the same multiplicity, because
+two classes of the same order are unit multiples of each other, and is the pair of a unique
+cyclotomic datum.
 
 ## Main declarations
 
-* `TauCeti.Hypergeometric.primitiveClasses`: the multiset `α(A)` of classes of a multiset of
-  indices, with `count_primitiveClasses`, `card_primitiveClasses`, `primitiveClasses_inj` and
-  `map_zsmul_primitiveClasses`.
-* `TauCeti.Hypergeometric.count_eq_count_of_map_zsmul_eq` and
-  `TauCeti.Hypergeometric.exists_primitiveClasses_eq`: a multiset of classes stable under the
-  units modulo a common denominator is the multiset `α(A)` of some `A`.
-* `TauCeti.Hypergeometric.prod_X_sub_C_expCircle_primitiveClasses`: over `ℂ`,
-  `∏_{x ∈ α(A)} (X - e^{2πi x}) = ∏_{a ∈ A} Φ_a`, with `e^{2πi x}` the character
-  `TauCeti.expCircle`.
-* `TauCeti.Hypergeometric.CyclotomicData.toParameters`: the dictionary, with
-  `toParameters_injective`, `toParameters_swap`, `denominator_toParameters`,
-  `range_toParameters` (the image is the Galois-stable pairs) and
-  `existsUnique_toParameters_eq`.
+* {forward}`TauCeti.Hypergeometric.primitiveClasses`: the multiset $`\alpha(A)` of classes of a
+  multiset of indices, with
+  {forward (full := TauCeti.Hypergeometric.count_primitiveClasses)}`count_primitiveClasses`,
+  {forward (full := TauCeti.Hypergeometric.card_primitiveClasses)}`card_primitiveClasses`,
+  {forward (full := TauCeti.Hypergeometric.primitiveClasses_inj)}`primitiveClasses_inj` and
+  {forward (full := TauCeti.Hypergeometric.map_zsmul_primitiveClasses)}`map_zsmul_primitiveClasses`.
+* {forward}`TauCeti.Hypergeometric.count_eq_count_of_map_zsmul_eq` and
+  {forward}`TauCeti.Hypergeometric.exists_primitiveClasses_eq`: a multiset of classes stable under
+  the units modulo a common denominator is the multiset $`\alpha(A)` of some $`A`.
+* {forward}`TauCeti.Hypergeometric.prod_X_sub_C_expCircle_primitiveClasses`: over $`\mathbb{C}`,
+  $`\prod_{x \in \alpha(A)} (X - e^{2\pi i x}) = \prod_{a \in A} \Phi_a`, with $`e^{2\pi i x}` the
+  character {name}`TauCeti.expCircle`.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.toParameters`: the dictionary, with
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.toParameters_injective)}`toParameters_injective`,
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.toParameters_swap)}`toParameters_swap`,
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.denominator_toParameters)}`denominator_toParameters`,
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.range_toParameters)}`range_toParameters`
+  (the image is the Galois-stable pairs) and
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.existsUnique_toParameters_eq)}`existsUnique_toParameters_eq`.
 
 ## References
 
-* F. Beukers and G. Heckman, *Monodromy for the hypergeometric function `ₙFₙ₋₁`*, Invent. Math.
-  95 (1989), §3.
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc. 69
+* F. Beukers and G. Heckman, _Monodromy for the hypergeometric function $`{}_nF_{n-1}`_, Invent.
+  Math. 95 (1989), §3.
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc. 69
   (2022), §2.
 -/
 
@@ -62,10 +73,11 @@ namespace TauCeti.Hypergeometric
 
 /-! ### Primitive classes -/
 
-/-- The *primitive classes* `α(A)` of a multiset `A` of indices: for each `a ∈ A`, the classes
-`k / a` in `ℚ/ℤ` with `1 ≤ k ≤ a` and `k` prime to `a`. These are the classes of additive order
-exactly `a` (`mem_primitiveClasses_singleton`), and read through `x ↦ e^{2πi x}` they are the
-arguments of the roots of `∏_{a ∈ A} Φ_a` (`prod_X_sub_C_expCircle_primitiveClasses`). -/
+/-- The _primitive classes_ $`\alpha(A)` of a multiset {lean}`A` of indices: for each $`a \in A`,
+the classes $`k / a` in $`\mathbb{Q}/\mathbb{Z}` with $`1 \le k \le a` and $`k` prime to $`a`. These
+are the classes of additive order exactly $`a` ({forward}`mem_primitiveClasses_singleton`), and read
+through $`x \mapsto e^{2\pi i x}` they are the arguments of the roots of $`\prod_{a \in A} \Phi_a`
+({forward}`prod_X_sub_C_expCircle_primitiveClasses`). -/
 def primitiveClasses (A : Multiset ℕ) : Multiset (AddCircle (1 : ℚ)) :=
   A.bind fun a ↦ ((Finset.Icc 1 a).filter a.Coprime).val.map
     fun k : ℕ ↦ (((k : ℚ) / a : ℚ) : AddCircle (1 : ℚ))
@@ -95,14 +107,14 @@ theorem prod_map_primitiveClasses {M : Type*} [CommMonoid M] (A : Multiset ℕ)
       (A.map fun a ↦ ((primitiveClasses {a}).map f).prod).prod := by
   simp only [primitiveClasses, Multiset.map_bind, Multiset.prod_bind, Multiset.singleton_bind]
 
-/-- The class `k / a` with `1 ≤ k ≤ a` is represented by `k / a` itself in `(0, 1]`. -/
+/-- The class $`k / a` with $`1 \le k \le a` is represented by $`k / a` itself in $`(0, 1]`. -/
 private theorem div_mem_Ioc {a k : ℕ} (hk : k ∈ Finset.Icc 1 a) :
     (k : ℚ) / a ∈ Set.Ioc (0 : ℚ) 1 := by
   obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hk
   exact ⟨div_pos (by exact_mod_cast h1) (by exact_mod_cast h1.trans h2),
     div_le_one_of_le₀ (by exact_mod_cast h2) (Nat.cast_nonneg a)⟩
 
-/-- The classes `k / a`, `1 ≤ k ≤ a`, are pairwise distinct. -/
+/-- The classes $`k / a`, $`1 \le k \le a`, are pairwise distinct. -/
 theorem nodup_primitiveClasses_singleton (a : ℕ) : (primitiveClasses {a}).Nodup := by
   rw [primitiveClasses_singleton]
   refine Multiset.Nodup.map_on (fun k hk l hl h ↦ ?_) (Finset.nodup _)
@@ -112,7 +124,8 @@ theorem nodup_primitiveClasses_singleton (a : ℕ) : (primitiveClasses {a}).Nodu
     div_left_inj₀ (Nat.cast_ne_zero.mpr (by have := Finset.mem_Icc.mp hk.1; omega))] at h'
   exact_mod_cast h'
 
-/-- The primitive classes of a single index `a` are the classes of additive order `a`. -/
+/-- The primitive classes of a single index {lean}`a` are the classes of additive order {lean}`a`.
+-/
 theorem mem_primitiveClasses_singleton {a : ℕ} {x : AddCircle (1 : ℚ)} :
     x ∈ primitiveClasses {a} ↔ addOrderOf x = a := by
   rw [primitiveClasses_singleton, Multiset.mem_map]
@@ -131,7 +144,7 @@ theorem mem_primitiveClasses_singleton {a : ℕ} {x : AddCircle (1 : ℚ)} :
       rw [Finset.mem_val, Finset.mem_filter, Finset.mem_Icc]
       exact ⟨⟨hm0, hm.le⟩, Nat.Coprime.symm hgcd⟩
 
-/-- A class occurs in `α(A)` as often as its additive order occurs in `A`. -/
+/-- A class occurs in $`\alpha(A)` as often as its additive order occurs in {lean}`A`. -/
 @[simp]
 theorem count_primitiveClasses [DecidableEq (AddCircle (1 : ℚ))] (A : Multiset ℕ)
     (x : AddCircle (1 : ℚ)) : (primitiveClasses A).count x = A.count (addOrderOf x) := by
@@ -151,12 +164,12 @@ theorem mem_primitiveClasses {A : Multiset ℕ} {x : AddCircle (1 : ℚ)} :
   classical
   rw [← Multiset.count_pos, count_primitiveClasses, Multiset.count_pos]
 
-/-- For positive `a`, the class of `1 / a` lies in `α(A)` exactly when `a ∈ A`. -/
+/-- For positive {lean}`a`, the class of $`1 / a` lies in $`\alpha(A)` exactly when $`a \in A`. -/
 theorem coe_one_div_mem_primitiveClasses {A : Multiset ℕ} {a : ℕ} (ha : 0 < a) :
     ((1 / a : ℚ) : AddCircle (1 : ℚ)) ∈ primitiveClasses A ↔ a ∈ A := by
   rw [mem_primitiveClasses, AddCircle.addOrderOf_period_div ha]
 
-/-- `α(A)` has `∑_{a ∈ A} φ(a)` elements. -/
+/-- $`\alpha(A)` has $`\sum_{a \in A} \varphi(a)` elements. -/
 @[simp]
 theorem card_primitiveClasses (A : Multiset ℕ) :
     Multiset.card (primitiveClasses A) = (A.map Nat.totient).sum := by
@@ -169,8 +182,8 @@ theorem card_primitiveClasses (A : Multiset ℕ) :
   rw [Function.comp_apply, Multiset.card_map, Finset.card_val, h,
     Nat.filter_coprime_Ico_eq_totient]
 
-/-- Taking the primitive classes for all divisors of `m` gives each fraction
-`1/m, …, m/m` once, using representatives in `(0,1]`. -/
+/-- Taking the primitive classes for all divisors of {lean}`m` gives each fraction
+$`1/m, \ldots, m/m` once, using representatives in $`(0,1]`. -/
 theorem map_rep_primitiveClasses_divisors (m : ℕ) :
     (primitiveClasses m.divisors.val).map rep =
       (Finset.range m).val.map (fun i : ℕ ↦ (1 + i : ℚ) / m) := by
@@ -208,8 +221,8 @@ theorem primitiveClasses_inj {A B : Multiset ℕ} (hA : 0 ∉ A) (hB : 0 ∉ B) 
   · rw [← AddCircle.addOrderOf_period_div (p := (1 : ℚ)) ha, ← count_primitiveClasses, h,
       count_primitiveClasses]
 
-/-- The additive orders of the classes of `α(A)` have the same lcm as the positive indices
-`A`. -/
+/-- The additive orders of the classes of $`\alpha(A)` have the same lcm as the positive indices
+{lean}`A`. -/
 theorem lcm_map_addOrderOf_primitiveClasses {A : Multiset ℕ} (hA : 0 ∉ A) :
     ((primitiveClasses A).map addOrderOf).lcm = A.lcm := by
   rw [← Multiset.lcm_dedup, ← Multiset.lcm_dedup A]
@@ -220,7 +233,7 @@ theorem lcm_map_addOrderOf_primitiveClasses {A : Multiset ℕ} (hA : 0 ∉ A) :
   have ha0 : 0 < a := Nat.pos_of_ne_zero (ne_of_mem_of_not_mem ha hA)
   exact ⟨_, (coe_one_div_mem_primitiveClasses ha0).mpr ha, AddCircle.addOrderOf_period_div ha0⟩
 
-/-- Scaling by an integer prime to `a` permutes the classes of order `a`. -/
+/-- Scaling by an integer prime to {lean}`a` permutes the classes of order {lean}`a`. -/
 theorem map_zsmul_primitiveClasses_singleton {a : ℕ} {u : ℤ} (hu : IsCoprime u a) :
     (primitiveClasses {a}).map (u • ·) = primitiveClasses {a} := by
   have hinj : ∀ x ∈ primitiveClasses {a}, ∀ y ∈ primitiveClasses {a}, u • x = u • y → x = y :=
@@ -234,7 +247,7 @@ theorem map_zsmul_primitiveClasses_singleton {a : ℕ} {u : ℤ} (hu : IsCoprime
   rw [mem_primitiveClasses_singleton] at hx ⊢
   exact (IsCoprime.addOrderOf_zsmul (hx ▸ hu)).trans hx
 
-/-- Scaling by an integer prime to every index of `A` fixes `α(A)`. -/
+/-- Scaling by an integer prime to every index of {lean}`A` fixes $`\alpha(A)`. -/
 theorem map_zsmul_primitiveClasses {A : Multiset ℕ} {u : ℤ} (hu : ∀ a ∈ A, IsCoprime u a) :
     (primitiveClasses A).map (u • ·) = primitiveClasses A := by
   induction A using Multiset.induction_on with
@@ -265,9 +278,9 @@ theorem exists_primitiveClasses_eq [DecidableEq (AddCircle (1 : ℚ))]
     · rintro rfl
       exact ⟨hg.symm, by rw [hg]⟩
 
-/-- In a multiset of classes killed by `N ≠ 0` and stable under every scaling by an integer prime
-to `N`, classes of the same additive order occur equally often: such classes are exchanged by a
-scaling prime to `N`. -/
+/-- In a multiset of classes killed by $`N \ne 0` and stable under every scaling by an integer prime
+to {lean}`N`, classes of the same additive order occur equally often: such classes are exchanged by
+a scaling prime to {lean}`N`. -/
 theorem count_eq_count_of_map_zsmul_eq [DecidableEq (AddCircle (1 : ℚ))]
     {s : Multiset (AddCircle (1 : ℚ))} {N : ℕ} (hN : N ≠ 0) (hsN : ∀ x ∈ s, addOrderOf x ∣ N)
     (hs : ∀ u : ℤ, IsCoprime u N → s.map (u • ·) = s) {x y : AddCircle (1 : ℚ)}
@@ -291,7 +304,8 @@ theorem count_eq_count_of_map_zsmul_eq [DecidableEq (AddCircle (1 : ℚ))]
 
 /-! ### Roots of the cyclotomic products -/
 
-/-- Over `ℂ`, the classes of order `a` are the arguments of the roots of `Φ_a`. -/
+/-- Over $`\mathbb{C}`, the classes of order {lean}`a` are the arguments of the roots of $`\Phi_a`.
+-/
 theorem prod_X_sub_C_expCircle_primitiveClasses_singleton (a : ℕ) :
     ((primitiveClasses {a}).map fun x ↦ X - C (expCircle x)).prod = cyclotomic a ℂ := by
   rcases Nat.eq_zero_or_pos a with rfl | ha
@@ -311,8 +325,9 @@ theorem prod_X_sub_C_expCircle_primitiveClasses_singleton (a : ℕ) :
   rw [cyclotomic_eq_prod_X_sub_primitiveRoots (Complex.isPrimitiveRoot_exp a ha.ne'),
     Finset.prod_eq_multiset_prod, ← hroots, Multiset.map_map, Function.comp_def]
 
-/-- Over `ℂ`, `∏_{x ∈ α(A)} (X - e^{2πi x}) = ∏_{a ∈ A} Φ_a`: the primitive classes of `A` are
-the arguments of the roots of the cyclotomic product, with multiplicity. -/
+/-- Over $`\mathbb{C}`, $`\prod_{x \in \alpha(A)} (X - e^{2\pi i x}) = \prod_{a \in A} \Phi_a`: the
+primitive classes of {lean}`A` are the arguments of the roots of the cyclotomic product, with
+multiplicity. -/
 theorem prod_X_sub_C_expCircle_primitiveClasses (A : Multiset ℕ) :
     ((primitiveClasses A).map fun x ↦ X - C (expCircle x)).prod =
       (A.map fun a ↦ cyclotomic a ℂ).prod := by
@@ -325,8 +340,9 @@ namespace CyclotomicData
 
 variable (D : CyclotomicData)
 
-/-- The hypergeometric parameter pair of a cyclotomic datum: `α` is the multiset of primitive
-classes of `A` and `β` that of `B`, the LMFDB's reading of the label `A…_B…`. -/
+/-- The hypergeometric parameter pair of a cyclotomic datum: $`\alpha` is the multiset of primitive
+classes of {name}`A` and $`\beta` that of {name}`B`, the LMFDB's reading of the label
+$`A\ldots\_B\ldots`. -/
 def toParameters : Parameters where
   α := primitiveClasses D.A
   β := primitiveClasses D.B
@@ -417,13 +433,13 @@ theorem existsUnique_toParameters_eq {P : Parameters} (hP : P.IsGaloisStable) :
     exact hP
   exact ⟨D, rfl, fun D' h ↦ toParameters_injective h⟩
 
-/-- Over `ℂ`, `Φ_A` is `∏_{x ∈ α} (X - e^{2πi x})`. -/
+/-- Over $`\mathbb{C}`, $`\Phi_A` is $`\prod_{x \in \alpha} (X - e^{2\pi i x})`. -/
 theorem prod_X_sub_C_expCircle_toParameters_α :
     (D.toParameters.α.map fun x ↦ X - C (expCircle x)).prod = D.phiA ℂ := by
   rw [toParameters_α, phiA_def]
   exact prod_X_sub_C_expCircle_primitiveClasses D.A
 
-/-- Over `ℂ`, `Φ_B` is `∏_{x ∈ β} (X - e^{2πi x})`. -/
+/-- Over $`\mathbb{C}`, $`\Phi_B` is $`\prod_{x \in \beta} (X - e^{2\pi i x})`. -/
 theorem prod_X_sub_C_expCircle_toParameters_β :
     (D.toParameters.β.map fun x ↦ X - C (expCircle x)).prod = D.phiB ℂ := by
   rw [toParameters_β, phiB_def]

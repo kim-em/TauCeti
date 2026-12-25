@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Height.Arakelov.Basic
 public import TauCeti.RingTheory.MvPolynomial.Block.Homogenize
 
+set_option doc.verso true
+
 /-!
 # Euclidean coefficient height of block homogenizations
 

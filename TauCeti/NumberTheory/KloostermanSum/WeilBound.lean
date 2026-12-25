@@ -17,45 +17,50 @@ import TauCeti.NumberTheory.KloostermanSum.BinaryCurve
 import TauCeti.NumberTheory.KloostermanSum.DiscriminantCurve
 import TauCeti.NumberTheory.KloostermanSum.LSeries
 import TauCeti.NumberTheory.KloostermanSum.PointCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil's bound for untwisted Kloosterman sums
 
-Let `F` be a finite field with `q` elements and `ψ` a nontrivial additive character of `F`.
-For `a, b ∈ F`, not both zero, the untwisted Kloosterman sum
-`K(a, b) = ∑_{x ∈ Fˣ} ψ(a x + b x⁻¹)` satisfies Weil's bound `|K(a, b)| ≤ 2 √q`. In odd
-characteristic and for `a, b ≠ 0` this file proves more: the two reciprocal roots `ω₁, ω₂` of the
-`L`-polynomial `1 + K(a, b) T + q T²` both have absolute value `√q`.
+Let $`F` be a finite field with $`q` elements and $`\psi` a nontrivial additive character of $`F`.
+For $`a, b \in F`, not both zero, the untwisted Kloosterman sum
+$`K(a, b) = \sum_{x \in F^x} \psi(a x + b x^{-1})` satisfies Weil's bound
+$`|K(a, b)| \le 2 \sqrt{q}`. In odd characteristic and for $`a, b \ne 0` this file proves more: the
+two reciprocal roots $`\omega_1, \omega_2` of the $`L`-polynomial $`1 + K(a, b) T + q T^2` both have
+absolute value $`\sqrt{q}`.
 
 In odd characteristic the proof is Stepanov's elementary method. By
-`TauCeti.abs_natCard_pow_sub_eq_mul_add_div_sub_le`, the curve `y ^ q - y = a z + b / z` has
-`#E - 1 + O(√#E)` points with `z ≠ 0` over every finite extension `E` of `F`, with an implied
-constant depending only on `q`. Character orthogonality writes the error term as the sum of the
-lifted Kloosterman sums of the characters `ψ_t(x) = ψ(t x)`, `t ∈ Fˣ`. If `E` has degree `n` over
-`F`, the lifting relation turns this into minus the sum of the `n`-th powers of the reciprocal
-roots of the `L`-polynomials of the sums `K(1, ψ_t; a, b)`. Since the bound holds for every `n`,
-the power-sum lemma bounds every reciprocal root by `√q`, and the product `ω₁ ω₂ = q` forces
-equality. In characteristic two the bound is `TauCeti.norm_kloostermanSum_one_le_of_char_two`.
+{name}`TauCeti.abs_natCard_pow_sub_eq_mul_add_div_sub_le`, the curve $`y^q - y = a z + b / z` has
+$`\#E - 1 + O(\sqrt{\#E})` points with $`z \ne 0` over every finite extension $`E` of $`F`, with an
+implied constant depending only on $`q`. Character orthogonality writes the error term as the sum of
+the lifted Kloosterman sums of the characters $`\psi_t(x) = \psi(t x)`, $`t \in F^x`. If $`E` has
+degree $`n` over $`F`, the lifting relation turns this into minus the sum of the $`n`-th powers of
+the reciprocal roots of the $`L`-polynomials of the sums $`K(1, \psi_t; a, b)`. Since the bound
+holds for every $`n`, the power-sum lemma bounds every reciprocal root by $`\sqrt{q}`, and the
+product $`\omega_1 \omega_2 = q` forces equality. In characteristic two the bound is
+{name}`TauCeti.norm_kloostermanSum_one_le_of_char_two`.
 
 ## Main results
 
-* `TauCeti.norm_sum_kloostermanSum_one_mulShift_liftTrace_le`: the sum over `t ∈ Fˣ` of the
-  lifted Kloosterman sums of `ψ_t` to a finite extension `E` is at most `(40 q + 25) √#E` in
-  absolute value.
-* `TauCeti.norm_eq_sqrt_card_of_add_eq_neg_kloostermanSum_one`: in odd characteristic, the
-  reciprocal roots of the `L`-polynomial of an untwisted Kloosterman sum with nonzero
-  frequencies have absolute value `√q`.
-* `TauCeti.norm_kloostermanSum_one_le`: Weil's bound `|K(a, b)| ≤ 2 √q` over every finite field,
-  for nontrivial `ψ` and `(a, b) ≠ (0, 0)`.
+* {forward}`TauCeti.norm_sum_kloostermanSum_one_mulShift_liftTrace_le`: the sum over $`t \in F^x` of
+  the lifted Kloosterman sums of $`\psi_t` to a finite extension $`E` is at most
+  $`(40 q + 25) \sqrt{\#E}` in absolute value.
+* {forward}`TauCeti.norm_eq_sqrt_card_of_add_eq_neg_kloostermanSum_one`: in odd characteristic, the
+  reciprocal roots of the $`L`-polynomial of an untwisted Kloosterman sum with nonzero
+  frequencies have absolute value $`\sqrt{q}`.
+* {forward}`TauCeti.norm_kloostermanSum_one_le`: Weil's bound $`|K(a, b)| \le 2 \sqrt{q}` over every
+  finite field, for nontrivial $`\psi` and $`(a, b) \ne (0, 0)`.
 
 ## References
 
-* A. Weil, *On some exponential sums*, Proc. Nat. Acad. Sci. USA 34 (1948), 204–207.
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* A. Weil, _On some exponential sums_, Proc. Nat. Acad. Sci. USA 34 (1948), 204–207.
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
   §11.7.
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Chapter 5, §5.5.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Chapter 5, §5.5.
 -/
 
 public section
@@ -63,12 +68,12 @@ public section
 namespace TauCeti
 
 open scoped Classical in
-/-- **The error term of the Kloosterman curve.** Let `F` be a finite field of characteristic
-different from two with `q` elements, `ψ` a nontrivial additive character and `a, b ∈ F` nonzero.
-Over every finite extension `E` of `F`, the untwisted Kloosterman sums of the characters
-`x ↦ ψ(t Tr_{E/F} x)`, `t ∈ Fˣ`, at `a, b` add up to at most `(40 q + 25) √#E` in absolute
-value. Up to sign, this sum is the deviation of the number of points of
-`y ^ q - y = a z + b / z`, `z ≠ 0`, from `#E - 1`. -/
+/-- *The error term of the Kloosterman curve.* Let {lean}`F` be a finite field of characteristic
+different from two with $`q` elements, {lean}`ψ` a nontrivial additive character and $`a, b \in F`
+nonzero. Over every finite extension {lean}`E` of {lean}`F`, the untwisted Kloosterman sums of the
+characters $`x \mapsto \psi(t \operatorname{Tr}_{E/F} x)`, $`t \in F^x`, at $`a, b` add up to at
+most $`(40 q + 25) \sqrt{\#E}` in absolute value. Up to sign, this sum is the deviation of the
+number of points of $`y^q - y = a z + b / z`, $`z \ne 0`, from $`\#E - 1`. -/
 theorem norm_sum_kloostermanSum_one_mulShift_liftTrace_le {F : Type*} [Field F] [Fintype F]
     [NeZero (2 : F)] {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     (E : Type*) [Field E] [Finite E] [Algebra F E] :
@@ -104,10 +109,10 @@ theorem norm_sum_kloostermanSum_one_mulShift_liftTrace_le {F : Type*} [Field F] 
   exact_mod_cast hbound
 
 open scoped Classical in
-/-- If `r t` is a pair of reciprocal roots of the `L`-polynomial of `K(1, ψ_t; a, b)` for each
-`t ≠ 0` and `r 0 = 0`, then the sum of the `n`-th powers of all these roots is `O(q ^ (n / 2))`:
-over the extension of degree `n`, the lifting relation makes it minus the sum of lifted
-Kloosterman sums. -/
+/-- If $`r(t)` is a pair of reciprocal roots of the $`L`-polynomial of $`K(1, \psi_t; a, b)` for
+each $`t \ne 0` and {lean}`r 0 = 0`, then the sum of the {lean}`n`-th powers of all these roots is
+$`O(q^{n / 2})`: over the extension of degree {lean}`n`, the lifting relation makes it minus the sum
+of lifted Kloosterman sums. -/
 private theorem norm_sum_pow_add_pow_le {F : Type*} [Field F] [Fintype F] [NeZero (2 : F)]
     {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) {r : F → ℂ × ℂ}
     (hr0 : r 0 = 0)
@@ -146,10 +151,11 @@ private theorem norm_sum_pow_add_pow_le {F : Type*} [Field F] [Fintype F] [NeZer
       (by rw [← mul_pow, Real.mul_self_sqrt (Nat.cast_nonneg _)])
   rw [FiniteField.natCard_extension, Nat.cast_pow, hsqrt]
 
-/-- **The reciprocal roots of the Kloosterman `L`-polynomial.** Let `F` be a finite field of
-characteristic different from two with `q` elements, `ψ` a nontrivial additive character and
-`a, b ∈ F` nonzero. If `ω₁ + ω₂ = -K(1, ψ; a, b)` and `ω₁ ω₂ = q`, that is, if
-`1 + K(1, ψ; a, b) T + q T² = (1 - ω₁ T)(1 - ω₂ T)`, then `|ω₁| = √q`. -/
+/-- *The reciprocal roots of the Kloosterman $`L`-polynomial.* Let {lean}`F` be a finite field of
+characteristic different from two with $`q` elements, {lean}`ψ` a nontrivial additive character and
+$`a, b \in F` nonzero. If $`\omega_1 + \omega_2 = -K(1, \psi; a, b)` and $`\omega_1 \omega_2 = q`,
+that is, if $`1 + K(1, \psi; a, b) T + q T^2 = (1 - \omega_1 T)(1 - \omega_2 T)`, then
+$`|\omega_1| = \sqrt{q}`. -/
 theorem norm_eq_sqrt_card_of_add_eq_neg_kloostermanSum_one {F : Type*} [Field F] [Finite F]
     [NeZero (2 : F)] {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     {ω₁ ω₂ : ℂ} (hadd : ω₁ + ω₂ = -kloostermanSum 1 ψ a b) (hmul : ω₁ * ω₂ = Nat.card F) :
@@ -184,9 +190,9 @@ theorem norm_eq_sqrt_card_of_add_eq_neg_kloostermanSum_one {F : Type*} [Field F]
   have hpos : 0 < √(q : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast Nat.card_pos)
   exact le_antisymm h1 (by nlinarith [norm_nonneg ω₁, norm_nonneg ω₂])
 
-/-- **Weil's bound for untwisted Kloosterman sums.** Over a finite field `F` with `q` elements,
-for a nontrivial additive character `ψ` and frequencies `a, b` not both zero,
-`|K(1, ψ; a, b)| ≤ 2 √q`. -/
+/-- *Weil's bound for untwisted Kloosterman sums.* Over a finite field {lean}`F` with $`q` elements,
+for a nontrivial additive character {lean}`ψ` and frequencies $`a, b` not both zero,
+$`|K(1, \psi; a, b)| \le 2 \sqrt{q}`. -/
 theorem norm_kloostermanSum_one_le {F : Type*} [Field F] [Finite F] {ψ : AddChar F ℂ}
     (hψ : ψ ≠ 1) {a b : F} (hab : a ≠ 0 ∨ b ≠ 0) :
     ‖kloostermanSum 1 ψ a b‖ ≤ 2 * √(Nat.card F) := by

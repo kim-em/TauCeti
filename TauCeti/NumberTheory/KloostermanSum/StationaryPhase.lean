@@ -7,30 +7,34 @@ module
 
 public import TauCeti.NumberTheory.KloostermanSum.Basic
 import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary phase for untwisted Kloosterman sums
 
-Let `R` be a finite commutative ring, `ψ` a primitive additive character of `R` with values in a
-domain, and `t ∈ R` with `t * t = 0`. For every `j ∈ R`, the element `1 + t j` is a unit with
-inverse `1 - t j`, and the substitution `x ↦ x (1 + t j)` in the
-untwisted Kloosterman sum multiplies the term at `x` by `ψ(j t (a x - b x⁻¹))`. The average over
-`j ∈ R` of these factors is the indicator of `t (a x - b x⁻¹) = 0`, by the orthogonality of the
-primitive character `ψ`. So only the units `x` with `t (a x - b x⁻¹) = 0` contribute:
+Let $`R` be a finite commutative ring, $`\psi` a primitive additive character of $`R` with values in
+a domain, and $`t \in R` with $`t \cdot t = 0`. For every $`j \in R`, the element $`1 + t j` is a
+unit with inverse $`1 - t j`, and the substitution $`x \mapsto x (1 + t j)` in the untwisted
+Kloosterman sum multiplies the term at $`x` by $`\psi(j t (a x - b x^{-1}))`. The average over
+$`j \in R` of these factors is the indicator of $`t (a x - b x^{-1}) = 0`, by the orthogonality of
+the primitive character $`\psi`. So only the units $`x` with $`t (a x - b x^{-1}) = 0` contribute:
 
-  `K(1, ψ; a, b) = ∑_{x ∈ Rˣ, t (a x - b x⁻¹) = 0} ψ(a x + b x⁻¹)`.
+  $`K(1, \psi; a, b) = \sum_{x \in R^\times,\ t (a x - b x^{-1}) = 0} \psi(a x + b x^{-1})`.
 
-On `ZMod (p ^ k)` with `t = p ^ h` and `2 h ≥ k`, this is the stationary-phase step of the
-evaluation of `S(m, n; p ^ k)` (`TauCeti.NumberTheory.KloostermanSum.PrimePower`): the units
-that remain are the solutions of `m x² ≡ n (mod p ^ (k - h))`.
+On {forward_lean}`ZMod (p ^ k)` with $`t = p^h` and $`2 h \ge k`, this is the stationary-phase step
+of the evaluation of $`S(m, n; p^k)`
+({module -checked}`TauCeti.NumberTheory.KloostermanSum.PrimePower`): the units that remain are the
+solutions of $`m(x^2) \equiv n(\operatorname{mod}(p)^{k - h})`.
 
 ## Main results
 
-* `TauCeti.kloostermanSum_one_eq_sum_filter_of_mul_self_eq_zero`: the identity above.
+* {forward}`TauCeti.kloostermanSum_one_eq_sum_filter_of_mul_self_eq_zero`: the identity above.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium 53, Ch. 12 §12.3.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium 53, Ch. 12 §12.3.
 -/
 
 public section
@@ -41,14 +45,15 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {R' : Type*} [CommRing R'] [IsDomain R']
 
-/-- For `t * t = 0`, the unit `1 + t j` with inverse `1 - t j`. -/
+/-- For $`t \cdot t = 0`, the unit $`1 + t j` with inverse $`1 - t j`. -/
 private def unitOneAddMul {t : R} (ht : t * t = 0) (j : R) : Rˣ where
   val := 1 + t * j
   inv := 1 - t * j
   val_inv := by linear_combination (-(j * j)) * ht
   inv_val := by linear_combination (-(j * j)) * ht
 
-/-- The phase of the term at `x (1 + t j)` is the phase at `x` plus `j t (a x - b x⁻¹)`. -/
+/-- The phase of the term at $`x (1 + t j)` is the phase at {lean}`x` plus $`j t (a x - b x^{-1})`.
+-/
 private theorem phase_mul_unitOneAddMul {t : R} (ht : t * t = 0) (a b j : R) (x : Rˣ) :
     a * ↑(x * unitOneAddMul ht j) + b * ↑(x * unitOneAddMul ht j)⁻¹ =
       a * x + b * ↑x⁻¹ + j * (t * (a * x - b * ↑x⁻¹)) := by
@@ -56,9 +61,9 @@ private theorem phase_mul_unitOneAddMul {t : R} (ht : t * t = 0) (a b j : R) (x 
   simp only [unitOneAddMul, Units.inv_mk, Units.val_mk]
   ring
 
-/-- **Stationary phase.** For `t * t = 0` and a primitive additive character `ψ`, the untwisted
-Kloosterman sum `K(1, ψ; a, b)` is the sum of `ψ(a x + b x⁻¹)` over the units `x` with
-`t (a x - b x⁻¹) = 0`. -/
+/-- *Stationary phase.* For $`t \cdot t = 0` and a primitive additive character {lean}`ψ`, the
+untwisted Kloosterman sum $`K(1, \psi; a, b)` is the sum of $`\psi(a x + b x^{-1})` over the units
+$`x` with $`t (a x - b x^{-1}) = 0`. -/
 theorem kloostermanSum_one_eq_sum_filter_of_mul_self_eq_zero [Fintype R] [DecidableEq R]
     {t : R} (ht : t * t = 0) {ψ : AddChar R R'} (hψ : ψ.IsPrimitive) (a b : R) :
     kloostermanSum 1 ψ a b =

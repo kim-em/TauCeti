@@ -9,21 +9,26 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 public import TauCeti.NumberTheory.LFunctions.Data.RiemannZeta
 public import TauCeti.NumberTheory.DirichletCharacter.Conductor
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic cards of primitive Dirichlet characters
 
-`dirichletData χ hχ` packages Mathlib's completed primitive Dirichlet L-function with its
-conductor power `N^(s/2)`. This power is essential: Mathlib's completed function includes the
-gamma factor but not the conductor factor. The gamma shift is zero for an even character and
-one for an odd character. Only conductor one has poles, at zero and one; its card is exactly
-`riemannZetaData`, including the coefficient at zero.
+For a primitive Dirichlet character $`\chi`, the card
+{forward}`TauCeti.LFunctions.dirichletData` packages Mathlib's completed primitive Dirichlet
+L-function of $`\chi` with its conductor power $`N^{s/2}`. This power is essential: Mathlib's
+completed function includes the gamma factor but not the conductor factor. The gamma shift is
+zero for an even character and one for an odd character. Only conductor one has poles, at zero
+and one; its card is exactly {forward_lean (ns := TauCeti.LFunctions)}`riemannZetaData`,
+including the coefficient at zero.
 
 Dirichlet agreement, meromorphic continuation, the functional equation and average absolute
 coefficient growth hold. The functional equation uses the conjugate card,
 so non-real characters are not implicitly identified with their inverses. The analytic functions
 and Gauss-sum root number come from Mathlib's Dirichlet continuation, by David Loeffler and
-Michael Stoll. The normalization follows Iwaniec–Kowalski, *Analytic Number Theory*, §5.1.
+Michael Stoll. The normalization follows Iwaniec–Kowalski, _Analytic Number Theory_, §5.1.
 -/
 
 public section
@@ -159,7 +164,8 @@ theorem dirichletData_dual : (dirichletData χ hχ).dual = dirichletData χ⁻¹
       hp, χ.completedLFunction_inv_conj (.inr hN) (.inr hc)]
   · simp [hN]
 
-/-- The primitive Dirichlet card agrees with the associated Dirichlet series on `Re s > 1`. -/
+/-- The primitive Dirichlet card agrees with the associated Dirichlet series on
+$`\operatorname{Re} s > 1`. -/
 theorem dirichletData_hasDirichletAgreement :
     (dirichletData χ hχ).HasDirichletAgreement where
   coeff_one := by rw [dirichletData_coeff_of_ne_zero χ hχ one_ne_zero]; simp

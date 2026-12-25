@@ -19,67 +19,78 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.RingTheory.Trace.Basic
 import TauCeti.RingTheory.Trace.NormalClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's lemma relative to a field extension
 
-Let `F / K` be an extension of number fields of degree `r`, with `D = [K : ℚ]`, and let
-`A : Matrix m ι F`. The `K`-rational solutions of `A x = 0`, that is the vectors `x : ι → K`
-with `A *ᵥ (algebraMap K F ∘ x) = 0`, form the kernel `W` of the `K`-linear map
-`A.mulVecLin.restrictScalars K ∘ₗ Pi.algebraMap ι K F`. Writing each equation in coordinates
-over a `K`-basis of `F` turns it into `r` equations over `K`, so `W` has codimension at most
-`r · #m`. The coordinate equations depend on the basis and their heights are not controlled by
-those of the rows of `A`. The height of `W` itself is controlled: its relative Arakelov height is
-at most the product of the relative Arakelov heights of the rows of `A`
-(`Matrix.relativeSubspaceArakelovHeight_ker_restrictScalars_comp_le_prod`), that is
+Let $`F / K` be an extension of number fields of degree $`r`, with $`D = [K : \mathbb{Q}]`, and let
+{forward_lean (ns := Matrix)}`(A : Matrix m ι F)`. The $`K`-rational solutions of $`A x = 0`, that
+is the vectors $`x : \iota \to K` with $`A (\operatorname{algebraMap}(K, F) \circ x) = 0`, form the
+kernel $`W` of the $`K`-linear map the composite of {name}`LinearMap.restrictScalars` to $`K` of
+{name}`Matrix.mulVecLin` $`A` with {name}`Pi.algebraMap` from $`\iota \to K` to $`\iota \to F`.
+Writing each equation in coordinates over a $`K`-basis of $`F` turns it into $`r` equations over
+$`K`, so $`W` has codimension at most $`r \cdot \#m`. The coordinate equations depend on the basis
+and their heights are not controlled by those of the rows of $`A`. The height of $`W` itself is
+controlled: its relative Arakelov height is at most the product of the relative Arakelov heights of
+the rows of $`A`
+({forward}`Matrix.relativeSubspaceArakelovHeight_ker_restrictScalars_comp_le_prod`), that is
 
-`H₂(W) ≤ ∏ i, H₂(A i) ^ r`
+$`H_2(W) \le \prod_i H_2(A(i))^r`
 
-in absolute heights, where the zero row counts as `1`. Feeding this into the Bombieri–Vaaler
-kernel basis theorem over `K` gives Siegel's lemma for `K`-rational solutions of equations over
-`F` (Bombieri–Gubler, Theorem 2.9.19): `W` has a `K`-basis `x 0, …, x (k - 1)` in `𝓞_K^ι` with
+in absolute heights, where the zero row counts as $`1`. Feeding this into the Bombieri–Vaaler kernel
+basis theorem over $`K` gives Siegel's lemma for $`K`-rational solutions of equations over $`F`
+(Bombieri–Gubler, Theorem 2.9.19): $`W` has a $`K`-basis $`x 0, \ldots, x (k - 1)` in
+$`\mathcal{O}_K^{\iota}` with
 
-`∏ j, H(x j) ≤ (2 / π) ^ (k r₂ / D) |discr K| ^ (k / (2 D)) ∏ i, H₂(A i) ^ r`,
+$`\prod_j H(x(j)) \le (2 / \pi)^{k r_2 / D} |\operatorname{discr}(K)|^{k / (2 D)} \prod_i H_2(A(i))^r`,
 
-where `k = dim W` and `r₂` is the number of complex places of `K`
-(`Matrix.exists_linearIndependent_mulVec_algebraMap_eq_zero_prod_absHeight_le`). When
-`r · #m < #ι` there is a nonzero solution in `𝓞_K^ι` with
+where $`k = \dim W` and $`r_2` is the number of complex places of $`K`
+({forward}`Matrix.exists_linearIndependent_mulVec_algebraMap_eq_zero_prod_absHeight_le`). When
+$`r \cdot \#m < \#\iota` there is a nonzero solution in $`\mathcal{O}_K^{\iota}` with
 
-`H(x) ≤ (2 / π) ^ (r₂ / D) |discr K| ^ (1 / (2 D)) (∏ i, H₂(A i) ^ r) ^ (1 / (#ι - r · #m))`
+$`H(x) \le (2 / \pi)^{r_2 / D} |\operatorname{discr}(K)|^{1 / (2 D)} \left(\prod_i H_2(A(i))^r\right)^{1 / (\#\iota - r \cdot \#m)}`
 
-(`Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le`).
-This is the form of Siegel's lemma that produces auxiliary polynomials with coefficients in `K`
-vanishing to a prescribed order at points of `F`.
+({forward}`Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le`).
+This is the form of Siegel's lemma that produces auxiliary polynomials with coefficients in $`K`
+vanishing to a prescribed order at points of $`F`.
 
-The height bound is proved over the normal closure `L` of `F / K`. Let `b` be a `K`-basis of `F`
-and `b'` its dual basis for the trace form. The coordinates of `y ∈ F` in `b'` are the traces
-`Tr_{F/K}(y * b l)`, so `W` is the kernel of the matrix over `K` with rows
-`j ↦ Tr_{F/K}(A i j * b l)`. Over `L`, the span of these rows is the span of the conjugate rows
-`σ ∘ A i` for the `r` embeddings `σ : F →ₐ[K] L`: in one direction
-`Tr_{F/K}(y) = ∑ σ, σ y`, in the other `σ y = ∑ l, Tr_{F/K}(y * b l) σ(b' l)`. Absolute heights of
+The height bound is proved over the normal closure $`L` of $`F / K`. Let $`b` be a $`K`-basis of
+$`F` and $`b'` its dual basis for the trace form. The coordinates of $`y \in F` in $`b'` are the
+traces $`\operatorname{Tr}_{F/K}(y \cdot b(l))`, so $`W` is the kernel of the matrix over $`K` with
+rows $`j \mapsto \operatorname{Tr}_{F/K}(A(i, j) \cdot b(l))`. Over $`L`, the span of these rows is
+the span of the conjugate rows $`\sigma \circ A i` for the $`r` $`K`-algebra embeddings
+$`\sigma \colon F \to_{K} L`: in one direction
+$`\operatorname{Tr}_{F/K}(y) = \sum_\sigma \sigma(y)`, in the other
+$`\sigma(y) = \sum_l \operatorname{Tr}_{F/K}(y \cdot b(l)) \, \sigma(b'(l))`. Absolute heights of
 subspaces do not change under extension of the base field
-(`Submodule.subspaceHeight_span_image_algebraMap`), duality identifies the heights of a kernel and
-of the row space (`Matrix.subspaceHeight_ker_mulVecLin`), the height of a span is at most the
-product of the heights of the spanning vectors (`Submodule.subspaceHeight_span_range_le_prod`), and
-conjugation preserves absolute heights (`RingHom.absoluteHeight2_comp`).
+({name}`Submodule.subspaceHeight_span_image_algebraMap`), duality identifies the heights of a kernel
+and of the row space ({name}`Matrix.subspaceHeight_ker_mulVecLin`), the height of a span is at most
+the product of the heights of the spanning vectors
+({name}`Submodule.subspaceHeight_span_range_le_prod`), and conjugation preserves absolute heights
+({name}`RingHom.absoluteHeight2_comp`).
 
 ## Main results
 
-* `Matrix.relativeSubspaceArakelovHeight_ker_restrictScalars_comp_le_prod` and
-  `Matrix.subspaceHeight_ker_restrictScalars_comp_le`: the height of the space of `K`-rational
-  solutions, in relative and absolute form.
-* `Matrix.exists_linearIndependent_mulVec_algebraMap_eq_zero_prod_absHeight_le`: a basis of the
-  `K`-rational solutions in `𝓞_K^ι` with bounded product of heights.
-* `Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le`: a small nonzero `K`-rational
-  solution when `[F : K] · #m < #ι`.
-* `Matrix.exists_ne_zero_int_mulVec_eq_zero_abs_le`: for `K = ℚ`, a nonzero solution in `ℤ^ι`
-  whose entries are at most `(∏ i, H_F(A i)) ^ (1 / (#ι - [F : ℚ] · #m))` in absolute value.
-* `Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_logHeight_le`: the same in logarithmic heights,
-  `h(x) ≤ log |discr K| / 2 + (∑ i, h₂(A i)) / (#ι - [F : K] · #m)`.
+* {forward}`Matrix.relativeSubspaceArakelovHeight_ker_restrictScalars_comp_le_prod` and
+  {forward}`Matrix.subspaceHeight_ker_restrictScalars_comp_le`: the height of the space of
+  $`K`-rational solutions, in relative and absolute form.
+* {forward}`Matrix.exists_linearIndependent_mulVec_algebraMap_eq_zero_prod_absHeight_le`: a basis of
+  the $`K`-rational solutions in $`\mathcal{O}_K^{\iota}` with bounded product of heights.
+* {forward}`Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le`: a small nonzero
+  $`K`-rational solution when $`[F : K] \cdot \#m < \#\iota`.
+* {forward}`Matrix.exists_ne_zero_int_mulVec_eq_zero_abs_le`: for $`K = \mathbb{Q}`, a nonzero
+  solution in $`\mathbb{Z}^{\iota}` whose entries are at most
+  $`\left(\prod_i H_F(A(i))\right)^{1 / (\#\iota - [F : \mathbb{Q}] \cdot \#m)}` in absolute value.
+* {forward}`Matrix.exists_ne_zero_mulVec_algebraMap_eq_zero_logHeight_le`: the same in logarithmic
+  heights,
+  $`h(x) \le \log |\operatorname{discr}(K)| / 2 + \left(\sum_i h_2(A(i))\right) / (\#\iota - [F : K] \cdot \#m)`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.9, Theorem 2.9.19 and its proof.
 -/
 
@@ -96,8 +107,9 @@ section TraceRows
 
 variable {F : Type*} [Field F] {m ι κ : Type*}
 
-/-- The rows `j ↦ Tr_{F/K}(A i j * b l)`, indexed by `(i, l)`: the equations over `K` cut out by
-the equations `A x = 0` over `F` on `K`-rational vectors. -/
+/-- The rows $`j \mapsto \operatorname{Tr}_{F/K}(A(i, j) \cdot b(l))`, indexed by $`(i, l)`: the
+equations over {lean}`K` cut out by the equations $`A x = 0` over {lean}`F` on {lean}`K`-rational
+vectors. -/
 private def traceRows (K : Type*) [Field K] [Algebra K F] (b : κ → F) (A : Matrix m ι F) :
     Matrix (m × κ) ι K :=
   of fun p j ↦ Algebra.trace K F (A p.1 j * b p.2)
@@ -105,8 +117,8 @@ private def traceRows (K : Type*) [Field K] [Algebra K F] (b : κ → F) (A : Ma
 variable {K : Type*} [Field K] [Algebra K F] [FiniteDimensional K F] [Algebra.IsSeparable K F]
   [Finite κ]
 
-/-- Applied to a `K`-rational vector `x`, the trace rows read off the coordinates of `A x` in the
-basis dual to `b` for the trace form. -/
+/-- Applied to a {lean}`K`-rational vector {lean}`x`, the trace rows read off the coordinates of
+{lean}`A *ᵥ (algebraMap K F ∘ x)` in the basis dual to {lean}`b` for the trace form. -/
 private theorem traceRows_mulVec [Fintype ι] [DecidableEq κ] (b : Basis κ K F) (A : Matrix m ι F)
     (x : ι → K) :
     traceRows K b A *ᵥ x = fun p ↦
@@ -120,7 +132,7 @@ private theorem traceRows_mulVec [Fintype ι] [DecidableEq κ] (b : Basis κ K F
   rw [show A i j * algebraMap K F (x j) * b l = x j • (A i j * b l) by
     rw [Algebra.smul_def]; ring, map_smul, smul_eq_mul, mul_comm]
 
-/-- The trace rows cut out exactly the `K`-rational solutions of `A x = 0`. -/
+/-- The trace rows cut out exactly the {lean}`K`-rational solutions of $`A x = 0`. -/
 private theorem ker_traceRows [Fintype ι] (b : Basis κ K F) (A : Matrix m ι F) :
     LinearMap.ker (traceRows K b A).mulVecLin =
       LinearMap.ker (A.mulVecLin.restrictScalars K ∘ₗ Pi.algebraMap ι K F) := by
@@ -132,8 +144,9 @@ private theorem ker_traceRows [Fintype ι] (b : Basis κ K F) (A : Matrix m ι F
   simp only [funext_iff, Prod.forall, Pi.zero_apply, ← b'.forall_coord_eq_zero_iff,
     Basis.coord_apply, Function.comp_def]
 
-/-- Over a field `L` in which the trace of `F / K` is the sum of the `K`-embeddings of `F`, the
-trace rows and the conjugate rows `σ ∘ A i` span the same subspace of `ι → L`. -/
+/-- Over a field {lean}`L` in which the trace of $`F / K` is the sum of the {lean}`K`-embeddings of
+{lean}`F`, the trace rows and the conjugate rows $`\sigma \circ A i` span the same subspace of
+$`\iota \to L`. -/
 private theorem span_image_traceRows_eq (b : Basis κ K F) (A : Matrix m ι F) {L : Type*}
     [Field L] [Algebra K L] [Fintype (F →ₐ[K] L)]
     (htr : ∀ z, algebraMap K L (Algebra.trace K F z) = ∑ σ : F →ₐ[K] L, σ z) :
@@ -172,7 +185,7 @@ end TraceRows
 variable {K F : Type*} [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F]
   {m ι : Type*} [Fintype m] [Fintype ι] [LinearOrder ι]
 
-/-- The height bound for the `K`-rational solutions when every row of `A` is nonzero. -/
+/-- The height bound for the {lean}`K`-rational solutions when every row of {lean}`A` is nonzero. -/
 private theorem relativeSubspaceArakelovHeight_ker_le_prod_of_ne_zero (A : Matrix m ι F)
     (hA : ∀ i, A i ≠ 0) :
     relativeSubspaceArakelovHeight
@@ -205,11 +218,12 @@ private theorem relativeSubspaceArakelovHeight_ker_le_prod_of_ne_zero (A : Matri
   exact subspaceHeight_span_range_le_prod fun p ↦ by
     simpa [funext_iff] using hA p.2
 
-/-- **The height of the `K`-rational solutions of a linear system over `F`.** For an extension
-`F / K` of number fields and `A : Matrix m ι F`, the space of `x : ι → K` with
-`A *ᵥ (algebraMap K F ∘ x) = 0` has relative Arakelov height over `K` at most the product of the
-relative Arakelov heights over `F` of the rows of `A`. In absolute heights this is
-`H₂(W) ≤ ∏ i, H₂(A i) ^ [F : K]`, with the zero row counting as `1`. -/
+/-- *The height of the {lean}`K`-rational solutions of a linear system over {lean}`F`.* For an
+extension $`F / K` of number fields and {lean}`A : Matrix m ι F`, the space of $`x : \iota \to K`
+with $`A (\operatorname{algebraMap}(K, F) \circ x) = 0` has relative Arakelov height over {lean}`K`
+at most the product of the relative Arakelov heights over {lean}`F` of the rows of {lean}`A`. In
+absolute heights this is $`H_2(W) \le \prod_i H_2(A(i))^{[F : K]}`, with the zero row counting as
+$`1`. -/
 theorem relativeSubspaceArakelovHeight_ker_restrictScalars_comp_le_prod (A : Matrix m ι F) :
     relativeSubspaceArakelovHeight
         (LinearMap.ker (A.mulVecLin.restrictScalars K ∘ₗ Pi.algebraMap ι K F)) ≤
@@ -234,8 +248,9 @@ theorem relativeSubspaceArakelovHeight_ker_restrictScalars_comp_le_prod (A : Mat
   rw [hker, hprod]
   exact relativeSubspaceArakelovHeight_ker_le_prod_of_ne_zero A' fun i ↦ i.property
 
-/-- **The absolute height of the `K`-rational solutions of a linear system over `F`**: it is at
-most the `[K : ℚ]`-th root of the product of the relative Arakelov heights of the rows. -/
+/-- *The absolute height of the {lean}`K`-rational solutions of a linear system over {lean}`F`*: it
+is at most the $`[K : \mathbb{Q}]`-th root of the product of the relative Arakelov heights of the
+rows. -/
 theorem subspaceHeight_ker_restrictScalars_comp_le (A : Matrix m ι F) :
     (LinearMap.ker (A.mulVecLin.restrictScalars K ∘ₗ Pi.algebraMap ι K F)).subspaceHeight ≤
       (∏ i, arakelovMulHeight (A i)) ^ (finrank ℚ K : ℝ)⁻¹ := by
@@ -246,13 +261,14 @@ theorem subspaceHeight_ker_restrictScalars_comp_le (A : Matrix m ι F) :
 
 omit [LinearOrder ι] in
 open scoped Classical in
-/-- **Siegel's lemma relative to a field extension, basis form** (Bombieri–Gubler, Theorem
-2.9.19). Let `F / K` be an extension of number fields, `D = [K : ℚ]` and `r₂` the number of
-complex places of `K`, and let `A : Matrix m ι F`. The space `W` of `x : ι → K` with
-`A *ᵥ (algebraMap K F ∘ x) = 0` has a `K`-basis `x 0, …, x (k - 1)` in `𝓞_K^ι`, where
-`k = dim W`, satisfying
-`∏ j, H(x j) ≤ (2 / π) ^ (k r₂ / D) * |discr K| ^ (k / (2 D)) * (∏ i, H_F(A i)) ^ (1 / D)`,
-with `H` the absolute projective sup height and `H_F` the relative Arakelov height over `F`. -/
+/-- *Siegel's lemma relative to a field extension, basis form* (Bombieri–Gubler, Theorem 2.9.19).
+Let $`F / K` be an extension of number fields, $`D = [K : \mathbb{Q}]` and $`r_2` the number of
+complex places of {lean}`K`, and let {lean}`A : Matrix m ι F`. The space $`W` of $`x : \iota \to K`
+with $`A (\operatorname{algebraMap}(K, F) \circ x) = 0` has a {lean}`K`-basis
+$`x 0, \ldots, x (k - 1)` in $`\mathcal{O}_K^{\iota}`, where $`k = \dim W`, satisfying
+$`\prod_j H(x(j)) \le (2 / \pi)^{k r_2 / D} \cdot |\operatorname{discr}(K)|^{k / (2 D)} \cdot \left(\prod_i H_F(A(i))\right)^{1 / D}`,
+with $`H` the absolute projective sup height and $`H_F` the relative Arakelov height over {lean}`F`.
+-/
 theorem exists_linearIndependent_mulVec_algebraMap_eq_zero_prod_absHeight_le
     (A : Matrix m ι F) :
     ∃ x : Fin (finrank K (LinearMap.ker (A.mulVecLin.restrictScalars K ∘ₗ
@@ -278,13 +294,13 @@ theorem exists_linearIndependent_mulVec_algebraMap_eq_zero_prod_absHeight_le
 
 omit [LinearOrder ι] in
 open scoped Classical in
-/-- **Siegel's lemma relative to a field extension** (Bombieri–Gubler, Theorem 2.9.19). Let
-`F / K` be an extension of number fields, `D = [K : ℚ]` and `r₂` the number of complex places of
-`K`, and let `A : Matrix m ι F` have fewer than `#ι / [F : K]` rows. Then `A x = 0` has a nonzero
-solution `x ∈ 𝓞_K^ι` with
-`H(x) ≤ (2 / π) ^ (r₂ / D) * |discr K| ^ (1 / (2 D)) * (∏ i, H_F(A i)) ^ (1 / (D k))`,
-where `k = #ι - [F : K] #m`, `H` is the absolute projective sup height and `H_F` the relative
-Arakelov height over `F`. -/
+/-- *Siegel's lemma relative to a field extension* (Bombieri–Gubler, Theorem 2.9.19). Let $`F / K`
+be an extension of number fields, $`D = [K : \mathbb{Q}]` and $`r_2` the number of complex places of
+{lean}`K`, and let {lean}`A : Matrix m ι F` have fewer than $`\#\iota / [F : K]` rows. Then
+$`A x = 0` has a nonzero solution $`x \in \mathcal{O}_K^{\iota}` with
+$`H(x) \le (2 / \pi)^{r_2 / D} \cdot |\operatorname{discr}(K)|^{1 / (2 D)} \cdot \left(\prod_i H_F(A(i))\right)^{1 / (D k)}`,
+where $`k = \#\iota - [F : K] \, \#m`, $`H` is the absolute projective sup height and $`H_F` the
+relative Arakelov height over {lean}`F`. -/
 theorem exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le (A : Matrix m ι F)
     (hA : finrank K F * Fintype.card m < Fintype.card ι) :
     ∃ x : ι → 𝓞 K, x ≠ 0 ∧ A *ᵥ (fun i ↦ algebraMap K F (x i)) = 0 ∧
@@ -324,13 +340,14 @@ theorem exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le (A : Matrix m ι F
     _ = _ := by rw [← Real.rpow_mul hP, mul_inv]
 
 omit [LinearOrder ι] in
-/-- **Siegel's lemma relative to a field extension, in logarithmic heights.** Let `F / K` be an
-extension of number fields and let `A : Matrix m ι F` have fewer than `#ι / [F : K]` rows. Then
-`A x = 0` has a nonzero solution `x ∈ 𝓞_K^ι` with
-`h(x) ≤ log |discr K| / 2 + (∑ i, h₂(A i)) / (#ι - [F : K] #m)`,
-where `h` is the logarithmic height relative to `K` and `h₂` the relative logarithmic Arakelov
-height over `F`. This is `exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le` multiplied by
-`[K : ℚ]` in logarithms, the factor `(2 / π) ^ r₂` being at most one. -/
+/-- *Siegel's lemma relative to a field extension, in logarithmic heights.* Let $`F / K` be an
+extension of number fields and let {lean}`A : Matrix m ι F` have fewer than $`\#\iota / [F : K]`
+rows. Then $`A x = 0` has a nonzero solution $`x \in \mathcal{O}_K^{\iota}` with
+$`h(x) \le \log |\operatorname{discr}(K)| / 2 + \left(\sum_i h_2(A(i))\right) / (\#\iota - [F : K] \, \#m)`,
+where $`h` is the logarithmic height relative to {lean}`K` and $`h_2` the relative logarithmic
+Arakelov height over {lean}`F`. This is
+{name}`exists_ne_zero_mulVec_algebraMap_eq_zero_absHeight_le` multiplied by $`[K : \mathbb{Q}]` in
+logarithms, the factor $`(2 / \pi)^r_2` being at most one. -/
 theorem exists_ne_zero_mulVec_algebraMap_eq_zero_logHeight_le (A : Matrix m ι F)
     (hA : finrank K F * Fintype.card m < Fintype.card ι) :
     ∃ x : ι → 𝓞 K, x ≠ 0 ∧ A *ᵥ (fun i ↦ algebraMap K F (x i)) = 0 ∧
@@ -364,11 +381,12 @@ theorem exists_ne_zero_mulVec_algebraMap_eq_zero_logHeight_le (A : Matrix m ι F
     _ ≤ _ := by linarith
 
 omit [LinearOrder ι] in
-/-- **Siegel's lemma over a number field, with rational integer unknowns** (Bombieri–Gubler,
-Theorem 2.9.19, for the extension `F / ℚ`). Let `F` be a number field of degree `D` and let
-`A : Matrix m ι F` have `D · #m < #ι`. Then `A y = 0` has a nonzero solution `y ∈ ℤ^ι` with
-`|y_i| ≤ (∏ j, H_F(A j)) ^ (1 / (#ι - D · #m))` for every `i`, where `H_F` is the relative
-Arakelov height over `F`. -/
+/-- *Siegel's lemma over a number field, with rational integer unknowns* (Bombieri–Gubler, Theorem
+2.9.19, for the extension $`F / \mathbb{Q}`). Let {lean}`F` be a number field of degree $`D` and let
+{lean}`A : Matrix m ι F` have $`D \cdot \#m < \#\iota`. Then $`A y = 0` has a nonzero solution
+$`y \in \mathbb{Z}^{\iota}` with
+$`|y_i| \le \left(\prod_j H_F(A(j))\right)^{1 / (\#\iota - D \cdot \#m)}` for every $`i`, where
+$`H_F` is the relative Arakelov height over {lean}`F`. -/
 theorem exists_ne_zero_int_mulVec_eq_zero_abs_le (A : Matrix m ι F)
     (hA : finrank ℚ F * Fintype.card m < Fintype.card ι) :
     ∃ y : ι → ℤ, y ≠ 0 ∧ A *ᵥ (fun i ↦ (y i : F)) = 0 ∧

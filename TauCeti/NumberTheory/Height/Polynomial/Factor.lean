@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Polynomial.Gauss.Norm
 import TauCeti.Analysis.Polynomial.SupNorm.Factor
 import Mathlib.Algebra.FiniteSupport.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient heights under factorization
 
@@ -26,7 +28,7 @@ the corresponding absolute estimate.
 
 ## References
 
-* Lukas Pottmeyer, *Diophantine Approximation* (17 January 2022), §3.2,
+* Lukas Pottmeyer, _Diophantine Approximation_ (17 January 2022), §3.2,
   Lemma 3.2.10 and Proposition 3.2.12.
 -/
 
@@ -134,7 +136,7 @@ theorem mulHeight_mulHeight_le_two_pow_mul_mulHeight (f g : K[X])
       (by simp [Fin.forall_fin_two, hf, hg])
 
 /-- The sum of the relative logarithmic heights of two nonzero polynomial factors
-is at most the height of their product plus the field degree times its degree times `log 2`. -/
+is at most the height of their product plus the field degree times its degree times $`\log 2`. -/
 theorem logHeight_add_logHeight_le_logHeight_mul_add (f g : K[X])
     (hf : f ≠ 0) (hg : g ≠ 0) :
     f.logHeight + g.logHeight ≤ (f * g).logHeight +

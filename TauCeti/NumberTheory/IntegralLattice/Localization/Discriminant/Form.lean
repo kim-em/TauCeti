@@ -12,54 +12,62 @@ public import TauCeti.NumberTheory.IntegralLattice.Localization.Discriminant.Bas
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.NumberTheory.IntegralLattice.Localization.Ideals
 import TauCeti.NumberTheory.Padics.RatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant forms are local, and invariants of the genus
 
-Let `L` be a nondegenerate integral lattice with discriminant group `A_L = Lᵛ / L` and discriminant
-pairing `b_L(x, y) = B(x, y) mod ℤ`, and let `p` be a prime. The `p`-primary component of `A_L` is
-the discriminant group `(ℤ_p ⊗[ℤ] Lᵛ) / L_p` of the localization `L_p = ℤ_p ⊗[ℤ] L`
-(`TauCeti.IntegralLattice.primaryComponentEquivLocalDiscriminantGroup`). This file shows that the
-pairing on it is determined by `L_p` too: an isometry `φ : L_p ≃ M_p` of localizations induces an
-isometry between the `p`-primary components of `b_L` and `b_M`, and, for even lattices, between
-the `p`-primary components of the discriminant quadratic forms `q_L(x) = B(x, x) / 2 mod ℤ`.
+Let $`L` be a nondegenerate integral lattice with discriminant group $`A_L = L^v / L` and
+discriminant pairing $`b_L(x, y) = B(x, y) \bmod \mathbb{Z}`, and let $`p` be a prime. The
+$`p`-primary component of $`A_L` is the discriminant group
+$`(\mathbb{Z}_p \otimes_{\mathbb{Z}} L^v) / L_p` of the localization
+$`L_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} L`
+({name}`TauCeti.IntegralLattice.primaryComponentEquivLocalDiscriminantGroup`). This file shows that
+the pairing on it is determined by $`L_p` too: an isometry $`\varphi : L_p \simeq M_p` of
+localizations induces an isometry between the $`p`-primary components of $`b_L` and $`b_M`, and, for
+even lattices, between the $`p`-primary components of the discriminant quadratic forms
+$`q_L(x) = B(x, x) / 2 \bmod \mathbb{Z}`.
 
-The isometry `φ` extends to the completed rational spaces and carries the dual of `L_p` onto the
-dual of `M_p`, hence induces an equivalence of the local discriminant groups. On representatives
-`x, y ∈ Lᵛ` of `p`-primary classes, with representatives `x', y' ∈ Mᵛ` of the transported classes,
-the values `B(x', y')` and `B(x, y)` differ by an element of `ℤ_p`, since `x'` and `φ x` differ by a
-vector of `M_p`. Both values have `p`-power denominators, because their classes are killed by a
-power of `p`, and a rational number with `p`-power denominator that lies in `ℤ_p` is an integer
-(`Padic.den_eq_one_of_pow_mul_eq_of_norm_rat_le_one`). So `b_M(x', y') = b_L(x, y)`; the same
+The isometry $`\varphi` extends to the completed rational spaces and carries the dual of $`L_p` onto
+the dual of $`M_p`, hence induces an equivalence of the local discriminant groups. On
+representatives $`x, y \in L^v` of $`p`-primary classes, with representatives $`x', y' \in M^v` of
+the transported classes, the values $`B(x', y')` and $`B(x, y)` differ by an element of
+$`\mathbb{Z}_p`, since $`x'` and $`\varphi x` differ by a vector of $`M_p`. Both values have
+$`p`-power denominators, because their classes are killed by a power of $`p`, and a rational number
+with $`p`-power denominator that lies in $`\mathbb{Z}_p` is an integer
+({name}`Padic.den_eq_one_of_pow_mul_eq_of_norm_rat_le_one`). So $`b_M(x', y') = b_L(x, y)`; the same
 argument applies to the half-norms when the lattices are even.
 
 Lattices in one genus have isometric localizations at every prime, so their discriminant forms are
 isometric prime by prime, and hence isometric
-(`TauCeti.FiniteBilinearModule.nonempty_isometry_of_forall_primaryComponent`). This is the easy
-half of Nikulin's description of the genus of an even lattice by its signature and its
+({name}`TauCeti.FiniteBilinearModule.nonempty_isometry_of_forall_primaryComponent`). This is the
+easy half of Nikulin's description of the genus of an even lattice by its signature and its
 discriminant quadratic form, Corollary 1.9.4, and of its odd analogue, Corollary 1.16.3, where the
 discriminant bilinear form replaces the quadratic one.
 
 ## Main declarations
 
-* `TauCeti.IntegralLattice.exists_one_tmul_eq_add_localCarrierToDual` and
-  `TauCeti.IntegralLattice.exists_form_eq_completedRationalForm_add_algebraMap`: a representative
-  in `Lᵛ` of a `p`-primary class agrees with a local representative up to `L_p`, so their pairings
-  agree up to `ℤ_p`.
-* `TauCeti.IntegralLattice.primaryDiscriminantBilinearIsometry`: an isometry `L_p ≃ M_p` induces
-  an isometry of the `p`-primary components of the discriminant bilinear modules.
-* `TauCeti.IntegralLattice.primaryDiscriminantQuadraticIsometry`: for even lattices, it induces an
-  isometry of the `p`-primary components of the discriminant quadratic modules.
-* `TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantBilinearModule`: lattices in one
-  genus have isometric discriminant bilinear modules.
-* `TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantQuadraticModule`: even lattices
-  in one genus have isometric discriminant quadratic modules.
+* {forward}`TauCeti.IntegralLattice.exists_one_tmul_eq_add_localCarrierToDual` and
+  {forward}`TauCeti.IntegralLattice.exists_form_eq_completedRationalForm_add_algebraMap`: a
+  representative in $`L^v` of a $`p`-primary class agrees with a local representative up to $`L_p`,
+  so their pairings agree up to $`\mathbb{Z}_p`.
+* {forward}`TauCeti.IntegralLattice.primaryDiscriminantBilinearIsometry`: an isometry
+  $`L_p \simeq M_p` induces an isometry of the $`p`-primary components of the discriminant bilinear
+  modules.
+* {forward}`TauCeti.IntegralLattice.primaryDiscriminantQuadraticIsometry`: for even lattices, it
+  induces an isometry of the $`p`-primary components of the discriminant quadratic modules.
+* {forward}`TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantBilinearModule`:
+  lattices in one genus have isometric discriminant bilinear modules.
+* {forward}`TauCeti.IntegralLattice.SameGenus.nonempty_isometry_discriminantQuadraticModule`: even
+  lattices in one genus have isometric discriminant quadratic modules.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.9 and
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.9 and
   §1.16.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -71,10 +79,11 @@ namespace TauCeti.IntegralLattice
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
 variable {p : ℕ} [Fact p.Prime] {L : IntegralLattice V} {M : IntegralLattice W}
 
-/-! ### Representatives of `p`-primary classes -/
+/-! ### Representatives of $`p`-primary classes -/
 
 omit [Fact p.Prime] in
-/-- A representative of a `p`-primary discriminant class has a `p`-power multiple in `L`. -/
+/-- A representative of a {lean}`p`-primary discriminant class has a {lean}`p`-power multiple in
+{lean}`L`. -/
 private theorem exists_pow_smul_mem_carrierInDual {x : L.dualCarrier}
     (hx : (Submodule.Quotient.mk x : L.DiscriminantGroup) ∈
       primaryComponent L.DiscriminantGroup p) :
@@ -83,8 +92,8 @@ private theorem exists_pow_smul_mem_carrierInDual {x : L.dualCarrier}
   exact ⟨k, (Submodule.Quotient.mk_eq_zero _).mp (by rw [Submodule.Quotient.mk_smul]; exact hk)⟩
 
 omit [Fact p.Prime] in
-/-- The form pairs a representative of a `p`-primary discriminant class with any dual vector into
-`p`-power denominators. -/
+/-- The form pairs a representative of a {lean}`p`-primary discriminant class with any dual vector
+into {lean}`p`-power denominators. -/
 private theorem exists_pow_mul_form_eq_intCast {x : L.dualCarrier}
     (hx : (Submodule.Quotient.mk x : L.DiscriminantGroup) ∈
       primaryComponent L.DiscriminantGroup p)
@@ -100,8 +109,8 @@ private theorem exists_pow_mul_form_eq_intCast {x : L.dualCarrier}
     Nat.cast_pow]
 
 omit [Fact p.Prime] in
-/-- For an even lattice, the half-norm of a representative of a `p`-primary discriminant class has
-`p`-power denominator. -/
+/-- For an even lattice, the half-norm of a representative of a {lean}`p`-primary discriminant class
+has {lean}`p`-power denominator. -/
 private theorem exists_pow_mul_form_self_div_two_eq_intCast (hL : L.IsEven) {x : L.dualCarrier}
     (hx : (Submodule.Quotient.mk x : L.DiscriminantGroup) ∈
       primaryComponent L.DiscriminantGroup p) :
@@ -115,7 +124,7 @@ private theorem exists_pow_mul_form_self_div_two_eq_intCast (hL : L.IsEven) {x :
   push_cast at hn ⊢
   linear_combination hn / 2
 
-/-- The completed rational form on two dual vectors of `L`. -/
+/-- The completed rational form on two dual vectors of {lean}`L`. -/
 private theorem completedRationalForm_localizationDualToCompletion_one_tmul (x y : L.dualCarrier) :
     L.completedRationalForm p (L.localizationDualToCompletion p (1 ⊗ₜ x))
         (L.localizationDualToCompletion p (1 ⊗ₜ y)) = ((L.form x y : ℚ) : ℚ_[p]) := by
@@ -123,11 +132,11 @@ private theorem completedRationalForm_localizationDualToCompletion_one_tmul (x y
 
 variable [L.IsNondegenerate] [M.IsNondegenerate]
 
-/-! ### Local representatives of `p`-primary classes -/
+/-! ### Local representatives of $`p`-primary classes -/
 
 omit [M.IsNondegenerate] in
-/-- A representative `x ∈ Lᵛ` of the `p`-primary class corresponding to a local dual vector `z`
-agrees with `z` up to a vector of `L_p`. -/
+/-- A representative $`x \in L^v` of the {lean}`p`-primary class corresponding to a local dual
+vector {lean}`z` agrees with {lean}`z` up to a vector of $`L_p`. -/
 theorem exists_one_tmul_eq_add_localCarrierToDual {z : L.LocalDualCarrier p} {x : L.dualCarrier}
     (hx : (Submodule.Quotient.mk x : L.DiscriminantGroup) =
       ((L.primaryComponentEquivLocalDiscriminantGroup p).symm (Submodule.Quotient.mk z) :
@@ -144,8 +153,9 @@ theorem exists_one_tmul_eq_add_localCarrierToDual {z : L.LocalDualCarrier p} {x 
   exact ⟨m, by rw [hm, add_sub_cancel]⟩
 
 omit [M.IsNondegenerate] in
-/-- If `x, x' ∈ Lᵛ` agree with local dual vectors `z, z'` up to vectors of `L_p`, then the rational
-pairing `B(x, x')` and the completed pairing of `z` and `z'` differ by a `p`-adic integer. -/
+/-- If $`x, x' \in L^v` agree with local dual vectors $`z, z'` up to vectors of $`L_p`, then the
+rational pairing $`B(x, x')` and the completed pairing of {lean}`z` and {lean}`z'` differ by a
+{lean}`p`-adic integer. -/
 theorem exists_form_eq_completedRationalForm_add_algebraMap {x x' : L.dualCarrier}
     {z z' : L.LocalDualCarrier p} {m m' : L.LocalCarrier p}
     (hm : (1 : ℤ_[p]) ⊗ₜ x = z + L.localCarrierToDual p m)
@@ -165,8 +175,8 @@ theorem exists_form_eq_completedRationalForm_add_algebraMap {x x' : L.dualCarrie
 
 /-! ### Transport along an isometry of localizations -/
 
-/-- An isometry `L_p ≃ M_p` transports the localized dual carrier of `L` to that of `M`, through
-the perfect pairings with the localized carriers. -/
+/-- An isometry $`L_p \simeq M_p` transports the localized dual carrier of {lean}`L` to that of
+{lean}`M`, through the perfect pairings with the localized carriers. -/
 private noncomputable def localDualCarrierEquiv
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) :
     L.LocalDualCarrier p ≃ₗ[ℤ_[p]] M.LocalDualCarrier p :=
@@ -183,7 +193,7 @@ private theorem localDualPairingEquiv_localDualCarrierEquiv
   exact congrArg _ (φ.toLinearEquiv.symm_apply_apply x)
 
 /-- In the completed rational spaces, the transported dual carrier is the image of the dual
-carrier under the extension of `φ`. -/
+carrier under the extension of {lean}`φ`. -/
 private theorem completedIsometryEquiv_localizationDualToCompletion
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     (u : L.LocalDualCarrier p) :
@@ -215,8 +225,8 @@ private theorem localDualCarrierEquiv_localCarrierToDual
       localizationDualToCompletion_localCarrierToDual,
       completedIsometryEquiv_localizationToCompletion]
 
-/-- An isometry `L_p ≃ M_p` induces an equivalence of the discriminant groups of `L_p` and
-`M_p`. -/
+/-- An isometry $`L_p \simeq M_p` induces an equivalence of the discriminant groups of $`L_p` and
+$`M_p`. -/
 private noncomputable def localDiscriminantGroupEquiv
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) :
     L.LocalDiscriminantGroup p ≃ₗ[ℤ_[p]] M.LocalDiscriminantGroup p :=
@@ -226,8 +236,8 @@ private noncomputable def localDiscriminantGroupEquiv
       LinearMap.ext (localDualCarrierEquiv_localCarrierToDual φ)
     rw [← LinearMap.range_comp, h, LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)]
 
-/-- An isometry `L_p ≃ M_p` induces an additive equivalence of the `p`-primary components of the
-discriminant groups. -/
+/-- An isometry $`L_p \simeq M_p` induces an additive equivalence of the {lean}`p`-primary
+components of the discriminant groups. -/
 private noncomputable def primaryComponentEquiv
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) :
     primaryComponent L.DiscriminantGroup p ≃+ primaryComponent M.DiscriminantGroup p :=
@@ -235,8 +245,8 @@ private noncomputable def primaryComponentEquiv
     ((localDiscriminantGroupEquiv φ).toAddEquiv.trans
       (M.primaryComponentEquivLocalDiscriminantGroup p).symm)
 
-/-- After localization, a representative of the transport of a `p`-primary class is the transport
-of a representative, up to a vector of `M_p`. -/
+/-- After localization, a representative of the transport of a {lean}`p`-primary class is the
+transport of a representative, up to a vector of $`M_p`. -/
 private theorem exists_one_tmul_eq_add
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     {a : primaryComponent L.DiscriminantGroup p} {x : L.dualCarrier}
@@ -257,7 +267,8 @@ private theorem exists_one_tmul_eq_add
   obtain ⟨m, hm⟩ := h
   exact ⟨m, by rw [hm, LinearEquiv.coe_toLinearMap, add_sub_cancel]⟩
 
-/-- The completed rational form of `M` on transported dual vectors is the form of `L`. -/
+/-- The completed rational form of {lean}`M` on transported dual vectors is the form of {lean}`L`.
+-/
 private theorem completedRationalForm_localDualCarrierEquiv_one_tmul
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) (x y : L.dualCarrier) :
     M.completedRationalForm p
@@ -269,8 +280,8 @@ private theorem completedRationalForm_localDualCarrierEquiv_one_tmul
     LinearMap.BilinForm.IsometryEquiv.map_app,
     completedRationalForm_localizationDualToCompletion_one_tmul]
 
-/-- The completed rational form on transported dual vectors and vectors of `M_p` differs from the
-form on the original dual vectors by an element of `ℤ_p`. -/
+/-- The completed rational form on transported dual vectors and vectors of $`M_p` differs from the
+form on the original dual vectors by an element of $`\mathbb{Z}_p`. -/
 private theorem exists_form_eq_add_algebraMap
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     {x y : L.dualCarrier} {x' y' : M.dualCarrier} {m n : M.LocalCarrier p}
@@ -281,8 +292,8 @@ private theorem exists_form_eq_add_algebraMap
   rw [← completedRationalForm_localDualCarrierEquiv_one_tmul φ x y]
   exact exists_form_eq_completedRationalForm_add_algebraMap hm hn
 
-/-- For an even lattice `M`, the half-norm on a transported dual vector shifted by a vector of
-`M_p` differs from the half-norm on the original dual vector by an element of `ℤ_p`. -/
+/-- For an even lattice {lean}`M`, the half-norm on a transported dual vector shifted by a vector of
+$`M_p` differs from the half-norm on the original dual vector by an element of $`\mathbb{Z}_p`. -/
 private theorem exists_form_self_div_two_eq_add_algebraMap (hM : M.IsEven)
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     {x : L.dualCarrier} {x' : M.dualCarrier} {m : M.LocalCarrier p}
@@ -303,7 +314,8 @@ private theorem exists_form_self_div_two_eq_add_algebraMap (hM : M.IsEven)
   rw [map_mul, map_ofNat] at h
   linear_combination -h / 2
 
-/-- The transport of `p`-primary classes along `φ` preserves the discriminant pairing. -/
+/-- The transport of {lean}`p`-primary classes along {lean}`φ` preserves the discriminant pairing.
+-/
 private theorem discriminantPairing_primaryComponentEquiv
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     (a b : primaryComponent L.DiscriminantGroup p) :
@@ -327,8 +339,8 @@ private theorem discriminantPairing_primaryComponentEquiv
   push_cast
   linear_combination (p : ℚ) ^ k * hc' - (p : ℚ) ^ k' * hc
 
-/-- For even lattices, the transport of `p`-primary classes along `φ` preserves the discriminant
-quadratic map. -/
+/-- For even lattices, the transport of {lean}`p`-primary classes along {lean}`φ` preserves the
+discriminant quadratic map. -/
 private theorem discriminantQuadraticMap_primaryComponentEquiv (hL : L.IsEven) (hM : M.IsEven)
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     (a : primaryComponent L.DiscriminantGroup p) :
@@ -348,11 +360,12 @@ private theorem discriminantQuadraticMap_primaryComponentEquiv (hL : L.IsEven) (
   push_cast
   linear_combination (p : ℚ) ^ k * hc' - (p : ℚ) ^ k' * hc
 
-/-! ### The `p`-primary discriminant forms are local -/
+/-! ### The $`p`-primary discriminant forms are local -/
 
-/-- **The `p`-primary discriminant bilinear form is local.** An isometry `φ : L_p ≃ M_p` of the
-localizations at `p` of two nondegenerate integral lattices induces an isometry between the
-`p`-primary components of their discriminant bilinear modules. -/
+/-- *The {lean}`p`-primary discriminant bilinear form is local.* An isometry
+$`\varphi : L_p \simeq M_p` of the localizations at {lean}`p` of two nondegenerate integral lattices
+induces an isometry between the {lean}`p`-primary components of their discriminant bilinear modules.
+-/
 noncomputable def primaryDiscriminantBilinearIsometry
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) :
     FiniteBilinearModule.Isometry
@@ -367,10 +380,11 @@ noncomputable def primaryDiscriminantBilinearIsometry
       ((FiniteBilinearModule.restrict_pairing ..).trans
         (discriminantBilinearModule_pairing ..)).symm
 
-/-- The isometry induced by `φ` matches representatives: if `x ∈ Lᵛ` represents a `p`-primary
-class and `x' ∈ Mᵛ` represents its image, then `x'` and the image of `x` under the extension of
-`φ` to the completed rational spaces differ by a vector of `M_p`. As the `p`-primary component
-embeds in the discriminant group of `M_p`, this characterizes the isometry. -/
+/-- The isometry induced by {lean}`φ` matches representatives: if $`x \in L^v` represents a
+{lean}`p`-primary class and $`x' \in M^v` represents its image, then {lean}`x'` and the image of
+{lean}`x` under the extension of {lean}`φ` to the completed rational spaces differ by a vector of
+$`M_p`. As the {lean}`p`-primary component embeds in the discriminant group of $`M_p`, this
+characterizes the isometry. -/
 theorem localizationDualToCompletion_sub_mem_range_of_primaryDiscriminantBilinearIsometry
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
     {a : primaryComponent L.discriminantBilinearModule p} {x : L.dualCarrier}
@@ -385,9 +399,10 @@ theorem localizationDualToCompletion_sub_mem_range_of_primaryDiscriminantBilinea
   rw [hm, map_add, completedIsometryEquiv_localizationDualToCompletion,
     localizationDualToCompletion_localCarrierToDual, add_sub_cancel_left]
 
-/-- **The `p`-primary discriminant quadratic form is local.** An isometry `φ : L_p ≃ M_p` of the
-localizations at `p` of two even nondegenerate integral lattices induces an isometry between the
-`p`-primary components of their discriminant quadratic modules. -/
+/-- *The {lean}`p`-primary discriminant quadratic form is local.* An isometry
+$`\varphi : L_p \simeq M_p` of the localizations at {lean}`p` of two even nondegenerate integral
+lattices induces an isometry between the {lean}`p`-primary components of their discriminant
+quadratic modules. -/
 noncomputable def primaryDiscriminantQuadraticIsometry (hL : L.IsEven) (hM : M.IsEven)
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) :
     FiniteQuadraticModule.Isometry
@@ -403,7 +418,7 @@ noncomputable def primaryDiscriminantQuadraticIsometry (hL : L.IsEven) (hM : M.I
       ((FiniteQuadraticModule.restrict_quadratic ..).trans
         (discriminantQuadraticModule_quadratic ..)).symm
 
-/-- The quadratic and the bilinear isometries induced by `φ` act in the same way. -/
+/-- The quadratic and the bilinear isometries induced by {lean}`φ` act in the same way. -/
 @[simp]
 theorem primaryDiscriminantQuadraticIsometry_apply (hL : L.IsEven) (hM : M.IsEven)
     (φ : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p))
@@ -416,9 +431,9 @@ theorem primaryDiscriminantQuadraticIsometry_apply (hL : L.IsEven) (hM : M.IsEve
 
 namespace SameGenus
 
-/-- **Lattices in one genus have isometric discriminant bilinear forms.** This is the easy half of
+/-- *Lattices in one genus have isometric discriminant bilinear forms.* This is the easy half of
 Nikulin's Corollary 1.16.3: the genus of a nondegenerate lattice determines its discriminant
-bilinear form `b_L`. -/
+bilinear form $`b_L`. -/
 theorem nonempty_isometry_discriminantBilinearModule (h : L.SameGenus M) :
     Nonempty (FiniteBilinearModule.Isometry L.discriminantBilinearModule
       M.discriminantBilinearModule) :=
@@ -426,9 +441,9 @@ theorem nonempty_isometry_discriminantBilinearModule (h : L.SameGenus M) :
     have : Fact p.Prime := ⟨hp⟩
     (h.localIntegralForm_equivalent p).map primaryDiscriminantBilinearIsometry
 
-/-- **Even lattices in one genus have isometric discriminant quadratic forms.** This is the easy
+/-- *Even lattices in one genus have isometric discriminant quadratic forms.* This is the easy
 half of Nikulin's Corollary 1.9.4: the genus of an even nondegenerate lattice determines its
-discriminant quadratic form `q_L`. -/
+discriminant quadratic form $`q_L`. -/
 theorem nonempty_isometry_discriminantQuadraticModule (h : L.SameGenus M) (hL : L.IsEven) :
     Nonempty (FiniteQuadraticModule.Isometry (L.discriminantQuadraticModule hL)
       (M.discriminantQuadraticModule (h.isEven_iff.mp hL))) :=

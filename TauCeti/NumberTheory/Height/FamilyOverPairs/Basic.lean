@@ -13,65 +13,84 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.NumberTheory.Padics.Cardinality
 import TauCeti.NumberTheory.Padics.RatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of families of complex numbers over all places
 
-A *pair* `ι` (`TauCeti.PrimePadicIso`) is a prime `ℓ = ℓ(ι)` with a ring isomorphism
-`ι : ℂ ≃+* PadicAlgCl ℓ` onto an algebraic closure of `ℚ_[ℓ]`, which carries the norm extending
-`|·|_ℓ`. It serves only to read off an `ℓ`-adic size `‖ι z‖` of a complex number `z`.
+A _pair_ $`\iota` ({forward}`TauCeti.PrimePadicIso`) is a prime $`\mathcal{l} = \mathcal{l}(\iota)`
+with a ring isomorphism $`\iota : \mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\mathcal{l})`
+onto an algebraic closure of $`\mathbb{Q}_{\mathcal{l}}`, which carries the norm extending
+$`|\cdot|_{\mathcal{l}}`. It serves only to read off an $`\mathcal{l}`-adic size $`\|\iota z\|` of a
+complex number $`z`.
 
-A family `y = (y_ι)` of complex numbers indexed by the pairs has *height at most `c`*
-(`TauCeti.PrimePadicIso.HeightLe y c`) if there are a multiplier `H ∈ ℂ^×`, a real `α` and exponents
-`h_ℓ ≥ 0`, one for each prime `ℓ`, with `|σ(H)| ≤ e^α` for every field automorphism `σ` of `ℂ`,
-`|ι(H y_ι)| ≤ ℓ(ι)^{h_{ℓ(ι)}}` for every pair `ι`, and `α + ∑_{ℓ ∈ S} h_ℓ log ℓ ≤ c` for every
-finite set `S` of primes. Only this upper bound is defined.
+A family $`y = (y_{\iota})` of complex numbers indexed by the pairs has _height at most $`c`_
+({forward_lean}`TauCeti.PrimePadicIso.HeightLe y c`) if there are a multiplier
+$`H \in \mathbb{C}^{\times}`, a real $`\alpha` and exponents $`h_{\mathcal{l}} \ge 0`, one for each
+prime $`\mathcal{l}`, with $`|\sigma(H)| \le e^{\alpha}` for every field automorphism $`\sigma` of
+$`\mathbb{C}`, $`|\iota(H y_{\iota})| \le \mathcal{l}(\iota)^{h_{\mathcal{l}(\iota)}}` for every
+pair $`\iota`, and $`\alpha + \sum_{\mathcal{l} \in S} h_{\mathcal{l}} \log \mathcal{l} \le c` for
+every finite set $`S` of primes. Only this upper bound is defined.
 
 ## Main definitions
 
-* `TauCeti.PrimePadicIso`: a prime `ℓ` with a ring isomorphism `ℂ ≃+* PadicAlgCl ℓ`.
-* `TauCeti.PrimePadicIso.integers`: the subring of complex numbers integral at a pair.
-* `TauCeti.PrimePadicIso.HeightLe y c`: the family `y` has height at most `c`.
+* {forward}`TauCeti.PrimePadicIso`: a prime $`\mathcal{l}` with a ring isomorphism
+  $`\mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\mathcal{l})`.
+* {forward}`TauCeti.PrimePadicIso.integers`: the subring of complex numbers integral at a pair.
+* {forward_lean}`TauCeti.PrimePadicIso.HeightLe y c`: the family $`y` has height at most $`c`.
 
 ## Main results
 
-* `TauCeti.PrimePadicIso.mem_integers`, `TauCeti.PrimePadicIso.isUnit_iff_norm_iso_eq_one`:
-  local integrality means `|ι z| ≤ 1`, and a local integer is a unit exactly when `|ι z| = 1`.
-* `TauCeti.PrimePadicIso.mem_integers_of_isIntegral`: algebraic integers are integral at every pair.
-* `TauCeti.PrimePadicIso.instValuationRingIntegers`: the local integers form a valuation ring.
-* `TauCeti.PrimePadicIso.exists_prime_eq`,
-  `TauCeti.PrimePadicIso.den_eq_one_of_forall_ratCast_mem_integers`: every prime carries a pair,
-  and a rational number integral at every pair is an integer.
-* `TauCeti.PrimePadicIso.norm_rpow_ratCast_eq_one`: a real power `N ^ e`, with `e ∈ ℚ` and `N`
-  prime to `ℓ(ι)`, has `|ι(N ^ e)| = 1`.
-* `TauCeti.PrimePadicIso.HeightLe.mono`: the bound survives raising `c` and shrinking each
-  `|ι(y_ι)|`.
-* `TauCeti.PrimePadicIso.HeightLe.natCast_mul`: multiplying each `y_ι` by a natural number
-  keeps the bound, even at primes dividing that number.
-* `TauCeti.PrimePadicIso.HeightLe.rpow_mul`: multiplying each `y_ι` by a real power `N_ι ^ e_ι`,
-  with `e_ι ∈ ℚ` and `N_ι` prime to `ℓ(ι)`, keeps the bound.
-* `TauCeti.PrimePadicIso.HeightLe.of_mul_le`: a bound `|ι(H y_ι)| ≤ e^{e_{ℓ(ι)}}` with real
-  exponents of any sign gives a height bound.
-* `TauCeti.PrimePadicIso.HeightLe.div_const_of_le`: the corresponding quotient bound from
+* {forward}`TauCeti.PrimePadicIso.mem_integers`,
+  {forward}`TauCeti.PrimePadicIso.isUnit_iff_norm_iso_eq_one`: local integrality means
+  $`|\iota z| \le 1`, and a local integer is a unit exactly when $`|\iota z| = 1`.
+* {forward}`TauCeti.PrimePadicIso.mem_integers_of_isIntegral`: algebraic integers are integral at
+  every pair.
+* {forward}`TauCeti.PrimePadicIso.instValuationRingIntegers`: the local integers form a valuation
+  ring.
+* {forward}`TauCeti.PrimePadicIso.exists_prime_eq`,
+  {forward}`TauCeti.PrimePadicIso.den_eq_one_of_forall_ratCast_mem_integers`: every prime carries a
+  pair, and a rational number integral at every pair is an integer.
+* {forward}`TauCeti.PrimePadicIso.norm_rpow_ratCast_eq_one`: a real power $`N^e`, with
+  $`e \in \mathbb{Q}` and $`N` prime to $`\mathcal{l}(\iota)`, has $`|\iota(N^e)| = 1`.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.mono`: the bound survives raising $`c` and shrinking each
+  $`|\iota(y_{\iota})|`.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.natCast_mul`: multiplying each $`y_{\iota}` by a natural
+  number keeps the bound, even at primes dividing that number.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.rpow_mul`: multiplying each $`y_{\iota}` by a real power
+  $`N_{\iota}^{e_{\iota}}`, with $`e_{\iota} \in \mathbb{Q}` and $`N_{\iota}` prime to
+  $`\mathcal{l}(\iota)`, keeps the bound.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.of_mul_le`: a bound
+  $`|\iota(H y_{\iota})| \le e^{e_{\mathcal{l}(\iota)}}` with real exponents of any sign gives a
+  height bound.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.div_const_of_le`: the corresponding quotient bound from
   nonarchimedean bounds on a numerator family and an archimedean bound on its denominator.
-* `TauCeti.PrimePadicIso.HeightLe.inv_const`: the constant family `H⁻¹` has height at most `c`
-  when `|σ(H)| ≤ e^c` for every `σ`; `TauCeti.PrimePadicIso.heightLe_one`,
-  `TauCeti.PrimePadicIso.heightLe_zero`: the constant families `1` and `0` have heights at most
-  `0` and at most any `c`.
-* `TauCeti.PrimePadicIso.HeightLe.map_ringEquiv_comp`: an automorphism `σ` of `ℂ` carries a
-  height bound for `y` to the same bound for `ι ↦ σ (y_{ι ∘ σ})`.
-* `TauCeti.PrimePadicIso.HeightLe.mul`, `TauCeti.PrimePadicIso.HeightLe.prod`,
-  `TauCeti.PrimePadicIso.HeightLe.pow`: heights add under products.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.inv_const`: the constant family $`H^{-1}` has height at
+  most $`c` when $`|\sigma(H)| \le e^c` for every $`\sigma`;
+  {forward}`TauCeti.PrimePadicIso.heightLe_one`, {forward}`TauCeti.PrimePadicIso.heightLe_zero`: the
+  constant families $`1` and $`0` have heights at most $`0` and at most any $`c`.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.map_ringEquiv_comp`: an automorphism $`\sigma` of
+  $`\mathbb{C}` carries a height bound for $`y` to the same bound for
+  $`\iota \mapsto \sigma (y_{\iota \circ \sigma})`.
+* {forward}`TauCeti.PrimePadicIso.HeightLe.mul`, {forward}`TauCeti.PrimePadicIso.HeightLe.prod`,
+  {forward}`TauCeti.PrimePadicIso.HeightLe.pow`: heights add under products.
 
 The product formula for a rational number over the primes below a bound, which goes with this
-calculus, is `Rat.log_abs_add_sum_log_padicNorm_eq_zero`.
+calculus, is
+{name (scope := "TauCeti.NumberTheory.Padics.PadicNormProductFormula")}`Rat.log_abs_add_sum_log_padicNorm_eq_zero`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.PrimePadicIso`, `New.HeightLe`,
-  `New.HeightLe.mono`, `New.HeightLe.rpow_mul`, `New.HeightLe.of_mul_le`,
-  `New.HeightLe.inv_const`, `New.HeightLe.mul`, `New.HeightLe.prod`, `New.HeightLe.pow`).
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
+  (New.PrimePadicIso, New.HeightLe, New.HeightLe.mono, the source's version of
+  {forward}`TauCeti.PrimePadicIso.HeightLe.rpow_mul`, the source's version of
+  {forward}`TauCeti.PrimePadicIso.HeightLe.of_mul_le`, the source's version of
+  {forward}`TauCeti.PrimePadicIso.HeightLe.inv_const`, New.HeightLe.mul, New.HeightLe.prod,
+  New.HeightLe.pow).
 -/
 
 public section
@@ -80,14 +99,16 @@ open Finset
 
 namespace TauCeti
 
-/-- A *pair*: a prime `ℓ` together with a ring isomorphism `ℂ ≃+* PadicAlgCl ℓ` onto an
-algebraic closure of `ℚ_[ℓ]`, normed by the extension of the `ℓ`-adic norm. -/
+/-- A _pair_: a prime $`\mathcal{l}` together with a ring isomorphism
+$`\mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\mathcal{l})` onto an algebraic closure of
+$`\mathbb{Q}_{\mathcal{l}}`, normed by the extension of the $`\mathcal{l}`-adic norm. -/
 structure PrimePadicIso where
-  /-- The prime `ℓ(ι)` of the pair. -/
+  /-- The prime $`\mathcal{l}(\iota)` of the pair. -/
   prime : ℕ
-  /-- The prime `ℓ(ι)` is prime. -/
+  /-- The prime $`\mathcal{l}(\iota)` is prime. -/
   [fact_prime : Fact prime.Prime]
-  /-- The ring isomorphism `ℂ ≃+* PadicAlgCl ℓ` of the pair. -/
+  /-- The ring isomorphism $`\mathbb{C} \simeq_{+*} \operatorname{PadicAlgCl}(\mathcal{l})` of the
+  pair. -/
   iso : ℂ ≃+* PadicAlgCl prime
 
 attribute [instance] PrimePadicIso.fact_prime
@@ -115,7 +136,7 @@ theorem conj_def (ι : PrimePadicIso) :
 @[simp] theorem conj_primeIndex (ι : PrimePadicIso) : ι.conj.primeIndex = ι.primeIndex := (rfl)
 
 /-- After transport to the original target field, the conjugate embedding applies the
-original embedding to `star z`. -/
+original embedding to {lean}`star z`. -/
 @[simp] theorem conj_iso_apply (ι : PrimePadicIso) (z : ℂ) :
     (cast (by simp only [conj_prime]) (ι.conj.iso z) : PadicAlgCl ι.prime) = ι.iso (star z) := (rfl)
 
@@ -149,7 +170,7 @@ theorem mem_integers_of_isIntegral (ι : PrimePadicIso) {z : ℂ} (hz : IsIntegr
   exact IsUltrametricDist.norm_le_one_of_isIntegral (fun _ _ _ ↦ norm_pow _ _)
     (hz.map ι.iso.toRingHom.toIntAlgHom)
 
-/-- Multiplication by `p ^ n` absorbs an excess `C ≤ n` in the exponent of a prime-adic
+/-- Multiplication by $`p^n` absorbs an excess $`C \le n` in the exponent of a prime-adic
 norm bound. -/
 theorem norm_iso_natCast_pow_mul_le (ι : PrimePadicIso) {z : ℂ} {B C : ℝ} {n : ℕ}
     (hn : C ≤ n) (hz : ‖ι.iso z‖ ≤ (ι.prime : ℝ) ^ (B + C)) :
@@ -187,17 +208,19 @@ other. -/
 instance instValuationRingIntegers (ι : PrimePadicIso) : ValuationRing ι.integers :=
   inferInstanceAs (ValuationRing (Valued.v.comap ι.iso.toRingHom).integer)
 
-/-- A family `y = (y_ι)` of complex numbers indexed by the pairs has *height at most `c`* if there
-are `H ≠ 0`, `α ∈ ℝ` and `h_ℓ ≥ 0` for the primes `ℓ` with `|σ(H)| ≤ e^α` for every
-automorphism `σ` of `ℂ`, `|ι(H y_ι)| ≤ ℓ(ι)^{h_{ℓ(ι)}}` for every pair `ι`, and
-`α + ∑_{ℓ ∈ S} h_ℓ log ℓ ≤ c` for every finite set `S` of primes. -/
+/-- A family $`y = (y_{\iota})` of complex numbers indexed by the pairs has _height at most
+{lean}`c`_ if there are $`H \ne 0`, $`\alpha \in \mathbb{R}` and $`h_{\mathcal{l}} \ge 0` for the
+primes $`\mathcal{l}` with $`|\sigma(H)| \le e^{\alpha}` for every automorphism $`\sigma` of
+$`\mathbb{C}`, $`|\iota(H y_{\iota})| \le \mathcal{l}(\iota)^{h_{\mathcal{l}(\iota)}}` for every
+pair $`\iota`, and $`\alpha + \sum_{\mathcal{l} \in S} h_{\mathcal{l}} \log \mathcal{l} \le c` for
+every finite set $`S` of primes. -/
 def HeightLe (y : PrimePadicIso → ℂ) (c : ℝ) : Prop :=
   ∃ H : ℂ, H ≠ 0 ∧ ∃ α : ℝ, ∃ h : ℕ → ℝ, (∀ ℓ : ℕ, ℓ.Prime → 0 ≤ h ℓ) ∧
     (∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ Real.exp α) ∧
     (∀ ι : PrimePadicIso, ‖ι.iso (H * y ι)‖ ≤ (ι.prime : ℝ) ^ h ι.prime) ∧
     ∀ S : Finset ℕ, (∀ ℓ ∈ S, ℓ.Prime) → α + ∑ ℓ ∈ S, h ℓ * Real.log ℓ ≤ c
 
-/-- Unfolding `HeightLe`. -/
+/-- Unfolding {name}`HeightLe`. -/
 theorem heightLe_iff {y : PrimePadicIso → ℂ} {c : ℝ} :
     HeightLe y c ↔ ∃ H : ℂ, H ≠ 0 ∧ ∃ α : ℝ, ∃ h : ℕ → ℝ, (∀ ℓ : ℕ, ℓ.Prime → 0 ≤ h ℓ) ∧
       (∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ Real.exp α) ∧
@@ -207,8 +230,8 @@ theorem heightLe_iff {y : PrimePadicIso → ℂ} {c : ℝ} :
 
 variable {y y' : PrimePadicIso → ℂ} {c c' : ℝ}
 
-/-- A height bound survives raising the bound and replacing each `y_ι` by a `y'_ι` with
-`|ι(y'_ι)| ≤ |ι(y_ι)|`. -/
+/-- A height bound survives raising the bound and replacing each $`y_{\iota}` by a $`y'_{\iota}`
+with $`|\iota(y'_{\iota})| \le |\iota(y_{\iota})|`. -/
 theorem HeightLe.mono (hy : HeightLe y c) (hc : c ≤ c')
     (hle : ∀ ι : PrimePadicIso, ‖ι.iso (y' ι)‖ ≤ ‖ι.iso (y ι)‖) : HeightLe y' c' := by
   obtain ⟨H, hH, α, h, h0, hσ, hι, hS⟩ := hy
@@ -218,7 +241,8 @@ theorem HeightLe.mono (hy : HeightLe y c) (hc : c ≤ c')
     _ = ‖ι.iso (H * y ι)‖ := by rw [map_mul, norm_mul]
     _ ≤ _ := hι ι
 
-/-- The image of a positive integer prime to `ℓ` has norm `1` in `PadicAlgCl ℓ`. -/
+/-- The image of a positive integer prime to $`\mathcal{l}` has norm $`1` in
+$`\operatorname{PadicAlgCl}(\mathcal{l})`. -/
 theorem norm_natCast_eq_one (ι : PrimePadicIso) {N : ℕ} (hN : ι.prime.Coprime N) :
     ‖ι.iso (N : ℂ)‖ = 1 := by
   rw [map_natCast, ← map_natCast (algebraMap ℚ_[ι.prime] (PadicAlgCl ι.prime)),
@@ -229,7 +253,8 @@ theorem norm_natCast_eq_one (ι : PrimePadicIso) {N : ℕ} (hN : ι.prime.Coprim
 theorem exists_prime_eq (ℓ : ℕ) [Fact ℓ.Prime] : ∃ ι : PrimePadicIso, ι.prime = ℓ :=
   ⟨⟨ℓ, (Padic.nonempty_ringEquiv_complex ℓ (PadicAlgCl ℓ)).some.symm⟩, rfl⟩
 
-/-- A rational number is integral at a pair exactly when its `ℓ`-adic norm is at most one. -/
+/-- A rational number is integral at a pair exactly when its $`\mathcal{l}`-adic norm is at most
+one. -/
 theorem ratCast_mem_integers_iff (ι : PrimePadicIso) (q : ℚ) :
     (q : ℂ) ∈ ι.integers ↔ ‖(q : ℚ_[ι.prime])‖ ≤ 1 := by
   rw [mem_integers, map_ratCast, ← map_ratCast (algebraMap ℚ_[ι.prime] (PadicAlgCl ι.prime)),
@@ -243,8 +268,9 @@ theorem den_eq_one_of_forall_ratCast_mem_integers {q : ℚ}
   obtain ⟨ι, rfl⟩ := exists_prime_eq p
   exact (ratCast_mem_integers_iff ι q).mp (h ι)
 
-/-- The image of a real power `N ^ e`, with `e ∈ ℚ` and `N` prime to `ℓ`, has norm `1` in
-`PadicAlgCl ℓ`: its `e.den`-th power is `N ^ e.num`. -/
+/-- The image of a real power $`N^e`, with $`e \in \mathbb{Q}` and {lean}`N` prime to
+$`\mathcal{l}`, has norm $`1` in $`\operatorname{PadicAlgCl}(\mathcal{l})`: its {lean}`e.den`-th
+power is {lean}`(N : ℝ) ^ e.num`. -/
 theorem norm_rpow_ratCast_eq_one (ι : PrimePadicIso) {N : ℕ} (hN : ι.prime.Coprime N) (e : ℚ) :
     ‖ι.iso (((N : ℝ) ^ (e : ℝ) : ℝ) : ℂ)‖ = 1 := by
   have hpow : ((N : ℝ) ^ (e : ℝ)) ^ e.den = (N : ℝ) ^ e.num := by
@@ -257,16 +283,17 @@ theorem norm_rpow_ratCast_eq_one (ι : PrimePadicIso) {N : ℕ} (hN : ι.prime.C
   simp only [map_pow, map_zpow₀, norm_pow, norm_zpow, norm_natCast_eq_one ι hN, one_zpow] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) e.den_ne_zero).1 h
 
-/-- Multiplying each `y_ι` by a natural number `N_ι` keeps a height bound, with no coprimality
-condition: `‖ι N_ι‖ ≤ 1` at every pair. -/
+/-- Multiplying each $`y_{\iota}` by a natural number $`N_{\iota}` keeps a height bound, with no
+coprimality condition: $`\|\iota N_{\iota}\| \le 1` at every pair. -/
 theorem HeightLe.natCast_mul (hy : HeightLe y c) (N : PrimePadicIso → ℕ) :
     HeightLe (fun ι ↦ (N ι : ℂ) * y ι) c :=
   hy.mono le_rfl fun ι ↦ by
     simp only [map_mul, norm_mul, map_natCast]
     exact mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one _ _)
 
-/-- Multiplying each `y_ι` by a real power `N_ι ^ e_ι`, with `e_ι ∈ ℚ` and `N_ι` prime to
-`ℓ(ι)` (so `N_ι > 0`), keeps a height bound. -/
+/-- Multiplying each $`y_{\iota}` by a real power $`N_{\iota}^{e_{\iota}}`, with
+$`e_{\iota} \in \mathbb{Q}` and $`N_{\iota}` prime to $`\mathcal{l}(\iota)` (so $`N_{\iota} > 0`),
+keeps a height bound. -/
 theorem HeightLe.rpow_mul (hy : HeightLe y c) (N : PrimePadicIso → ℕ) (e : PrimePadicIso → ℚ)
     (hN : ∀ ι : PrimePadicIso, ι.prime.Coprime (N ι)) :
     HeightLe (fun ι ↦ (((N ι : ℝ) ^ (e ι : ℝ) : ℝ) : ℂ) * y ι) c :=
@@ -286,9 +313,10 @@ theorem HeightLe.of_ne_zero_exists_eq_zpow_mul {y y' : PrimePadicIso → ℂ} {c
     rw [hk, map_mul, norm_mul, map_zpow₀, norm_zpow,
       norm_natCast_eq_one i (hm i), one_zpow, one_mul]
 
-/-- A height bound from bounds `|ι(H y_ι)| ≤ e^{e_{ℓ(ι)}}` with real exponents `e_ℓ` of any sign:
-if `H ≠ 0`, `|σ(H)| ≤ e^α` for every `σ` and `α + ∑_{ℓ ∈ S} e_ℓ ≤ c` for every finite set `S` of
-primes, then `y` has height at most `c`. -/
+/-- A height bound from bounds $`|\iota(H y_{\iota})| \le e^{e_{\mathcal{l}(\iota)}}` with real
+exponents $`e_{\mathcal{l}}` of any sign: if $`H \ne 0`, $`|\sigma(H)| \le e^{\alpha}` for every
+$`\sigma` and $`\alpha + \sum_{\mathcal{l} \in S} e_{\mathcal{l}} \le c` for every finite set $`S`
+of primes, then {lean}`y` has height at most {lean}`c`. -/
 theorem HeightLe.of_mul_le {H : ℂ} (hH : H ≠ 0) {α : ℝ}
     (hσ : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ Real.exp α) (e : ℕ → ℝ)
     (hι : ∀ ι : PrimePadicIso, ‖ι.iso (H * y ι)‖ ≤ Real.exp (e ι.prime))
@@ -314,8 +342,8 @@ theorem HeightLe.of_mul_le {H : ℂ} (hH : H ≠ 0) {α : ℝ}
     rw [hsum]
     exact hS _ fun ℓ hℓ ↦ hS' ℓ (mem_filter.1 hℓ).1
 
-/-- The constant family `0` has height at most `c` for every `c`: take for the multiplier a
-positive rational number below `e^c`. -/
+/-- The constant family $`0` has height at most {lean}`c` for every {lean}`c`: take for the
+multiplier a positive rational number below $`e^c`. -/
 theorem heightLe_zero (c : ℝ) : HeightLe 0 c := by
   obtain ⟨r, hr0, hr⟩ := exists_rat_btwn (Real.exp_pos c)
   refine ⟨r, by exact_mod_cast hr0.ne', c, 0, fun _ _ ↦ le_rfl, fun σ ↦ ?_, fun ι ↦ by simp,
@@ -323,9 +351,9 @@ theorem heightLe_zero (c : ℝ) : HeightLe 0 c := by
   rw [map_ratCast, Complex.norm_ratCast, abs_of_pos (by exact_mod_cast hr0)]
   exact hr.le
 
-/-- A family divided by a constant `H` has height at most `c` when `H` has archimedean bound
-`exp α`, the numerator has local bounds `exp (e ℓ)`, and `α + ∑ ℓ ∈ S, e ℓ ≤ c` for every finite
-set of primes `S`. -/
+/-- A family divided by a constant {lean}`H` has height at most {lean}`c` when {lean}`H` has
+archimedean bound $`\exp \alpha`, the numerator has local bounds $`\exp(e(\mathcal{l}))`, and
+$`\alpha + \sum_{\mathcal{l} \in S} e(\mathcal{l}) \le c` for every finite set of primes $`S`. -/
 theorem HeightLe.div_const_of_le {H : ℂ} {α : ℝ}
     (hσ : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ Real.exp α) (e : ℕ → ℝ)
     (hι : ∀ ι : PrimePadicIso, ‖ι.iso (y ι)‖ ≤ Real.exp (e ι.prime))
@@ -338,8 +366,8 @@ theorem HeightLe.div_const_of_le {H : ℂ} {α : ℝ}
   exact HeightLe.of_mul_le hH hσ e
     (fun ι ↦ by simpa only [mul_div_cancel₀ _ hH] using hι ι) hS
 
-/-- If `|σ(H)| ≤ e^c` for every automorphism `σ` of `ℂ`, the constant family `H⁻¹` has height at
-most `c`. For `H = 0` this is `heightLe_zero`. -/
+/-- If $`|\sigma(H)| \le e^c` for every automorphism $`\sigma` of $`\mathbb{C}`, the constant family
+$`H^{-1}` has height at most {lean}`c`. For $`H = 0` this is {name}`heightLe_zero`. -/
 theorem HeightLe.inv_const {H : ℂ} (hσ : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ Real.exp c) :
     HeightLe (fun _ ↦ H⁻¹) c := by
   rcases eq_or_ne H 0 with rfl | hH
@@ -348,9 +376,10 @@ theorem HeightLe.inv_const {H : ℂ} (hσ : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ �
   exact ⟨H, hH, c, 0, fun _ _ ↦ le_rfl, hσ, fun ι ↦ by simp [mul_inv_cancel₀ hH],
     fun S _ ↦ by simp⟩
 
-/-- Let `σ` be an automorphism of `ℂ`. If `y` has height at most `c`, so does the family whose
-value at a pair `ι` is `σ (y ι')`, where `ι'` is the pair with the prime of `ι` and the embedding
-`ι.iso ∘ σ`. If `H` is a multiplier for `y`, then `σ H` is one for the new family. -/
+/-- Let {lean}`σ` be an automorphism of $`\mathbb{C}`. If {lean}`y` has height at most {lean}`c`, so
+does the family whose value at a pair $`\iota` is $`\sigma(y(\iota'))`, where $`\iota'` is the pair
+with the prime of $`\iota` and the embedding $`\iota \circ \sigma`. If $`H` is a multiplier for
+{lean}`y`, then $`\sigma H` is one for the new family. -/
 theorem HeightLe.map_ringEquiv_comp (hy : HeightLe y c) (σ : ℂ ≃+* ℂ) :
     HeightLe (fun ι ↦ σ (y ⟨ι.prime, σ.trans ι.iso⟩)) c := by
   obtain ⟨H, hH, α, h, h0, hσ, hι, hS⟩ := hy
@@ -359,12 +388,12 @@ theorem HeightLe.map_ringEquiv_comp (hy : HeightLe y c) (σ : ℂ ≃+* ℂ) :
   rw [← map_mul]
   simpa only [RingEquiv.trans_apply] using hι ⟨ι.prime, σ.trans ι.iso⟩
 
-/-- The constant family `1` has height at most `0`. -/
+/-- The constant family $`1` has height at most $`0`. -/
 theorem heightLe_one : HeightLe 1 0 :=
   ⟨1, one_ne_zero, 0, 0, fun _ _ ↦ le_rfl, fun σ ↦ by simp, fun ι ↦ by simp, fun S _ ↦ by simp⟩
 
-/-- Heights add: if `y` and `y'` have heights at most `c` and `c'`, the product `y y'` has height
-at most `c + c'`. -/
+/-- Heights add: if {lean}`y` and {lean}`y'` have heights at most {lean}`c` and {lean}`c'`, the
+product {lean}`y * y'` has height at most $`c + c'`. -/
 theorem HeightLe.mul (hy : HeightLe y c) (hy' : HeightLe y' c') : HeightLe (y * y') (c + c') := by
   obtain ⟨H, hH, α, h, h0, hσ, hι, hS⟩ := hy
   obtain ⟨H', hH', α', h', h0', hσ', hι', hS'⟩ := hy'
@@ -380,8 +409,8 @@ theorem HeightLe.mul (hy : HeightLe y c) (hy' : HeightLe y' c') : HeightLe (y * 
   · simp only [Pi.add_apply, add_mul, sum_add_distrib]
     linarith [hS S hSp, hS' S hSp]
 
-/-- Heights add over finite products: if each `y i` has height at most `c i`, the product
-`∏ i ∈ s, y i` has height at most `∑ i ∈ s, c i`. -/
+/-- Heights add over finite products: if each $`y(i)` has height at most $`c(i)`, the product
+{lean}`∏ i ∈ s, y i` has height at most {lean}`∑ i ∈ s, c i`. -/
 theorem HeightLe.prod {κ : Type*} {s : Finset κ} {y : κ → PrimePadicIso → ℂ} {c : κ → ℝ}
     (hy : ∀ i ∈ s, HeightLe (y i) (c i)) : HeightLe (∏ i ∈ s, y i) (∑ i ∈ s, c i) := by
   classical
@@ -391,7 +420,7 @@ theorem HeightLe.prod {κ : Type*} {s : Finset κ} {y : κ → PrimePadicIso →
     rw [prod_insert hi, sum_insert hi]
     exact (hy i (mem_insert_self i s)).mul (ih fun j hj ↦ hy j (mem_insert_of_mem hj))
 
-/-- If `y` has height at most `c`, then `y ^ n` has height at most `n c`. -/
+/-- If {lean}`y` has height at most {lean}`c`, then $`y^n` has height at most {lean}`n * c`. -/
 theorem HeightLe.pow (hy : HeightLe y c) (n : ℕ) : HeightLe (y ^ n) (n * c) := by
   simpa using HeightLe.prod (s := range n) fun _ _ ↦ hy
 

@@ -7,54 +7,59 @@ module
 
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Proper
 public import TauCeti.NumberTheory.IntegralLattice.ClassNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper classes in a genus and the proper class number
 
-The proper classes in the genus of `L` are the proper classes `cls⁺ M` of the lattices `M` of the
-genus, in the ambient space `V` of `L`; they form the subset `L.genusProperClasses` of
-`ProperIsometryQuotient V`. The proper class number `h⁺(L)` is its cardinality.
+The proper classes in the genus of $`L` are the proper classes $`\operatorname{cls}^+(M)` of the
+lattices $`M` of the genus, in the ambient space $`V` of $`L`; they form the subset
+$`\operatorname{genusProperClasses}(L)` of the quotient
+{name (full := TauCeti.IntegralLattice.ProperIsometryQuotient)}`ProperIsometryQuotient` of $`V`. The
+proper class number $`h^+(L)` is its cardinality.
 
 Each class of the genus consists of one or two proper classes, according to whether its lattices
-have an improper self-isometry, so `h(L) ≤ h⁺(L) ≤ 2 h(L)`, and the two class sets are finite
-together. More precisely, writing `a` for the number of classes in the genus whose lattices have
-an improper self-isometry, `h⁺(L) + a = 2 h(L)` in positive rank. Proper classes are what the
-proper mass `m⁺` sums over, and the classes with and without an improper self-isometry are the
-two cases in the comparison of `m⁺` with the mass `m`.
+have an improper self-isometry, so $`h(L) \le h^+(L) \le 2 h(L)`, and the two class sets are finite
+together. More precisely, writing $`a` for the number of classes in the genus whose lattices have
+an improper self-isometry, $`h^+(L) + a = 2 h(L)` in positive rank. Proper classes are what the
+proper mass $`m^+` sums over, and the classes with and without an improper self-isometry are the
+two cases in the comparison of $`m^+` with the mass $`m`.
 
 Like the class number, the proper class number depends only on the genus and not on the ambient
-space used to count it, it is finite for definite lattices, and it is `1` in rank at most one.
+space used to count it, it is finite for definite lattices, and it is $`1` in rank at most one.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.genusProperClasses`: the proper classes in the genus of `L`.
-* `TauCeti.IntegralLattice.properClassNumber`: the proper class number `h⁺(L)`.
+* {forward}`TauCeti.IntegralLattice.genusProperClasses`: the proper classes in the genus of $`L`.
+* {forward}`TauCeti.IntegralLattice.properClassNumber`: the proper class number $`h^+(L)`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.properIsometryClass_mem_genusProperClasses_iff`: the proper class of
-  `M` lies in the genus of `L` exactly when `M` has the same genus as `L`.
-* `TauCeti.IntegralLattice.SameGenus.properClassNumber_eq`: lattices of the same genus, in
+* {forward}`TauCeti.IntegralLattice.properIsometryClass_mem_genusProperClasses_iff`: the proper
+  class of $`M` lies in the genus of $`L` exactly when $`M` has the same genus as $`L`.
+* {forward}`TauCeti.IntegralLattice.SameGenus.properClassNumber_eq`: lattices of the same genus, in
   possibly different ambient spaces, have the same proper class number.
-* `TauCeti.IntegralLattice.finite_genusProperClasses_iff`: a genus has finitely many proper
+* {forward}`TauCeti.IntegralLattice.finite_genusProperClasses_iff`: a genus has finitely many proper
   classes exactly when it has finitely many classes; in particular
-  `TauCeti.IntegralLattice.IsPosDef.finite_genusProperClasses` and
-  `TauCeti.IntegralLattice.IsNegDef.finite_genusProperClasses`.
-* `TauCeti.IntegralLattice.classNumber_le_properClassNumber` and
-  `TauCeti.IntegralLattice.properClassNumber_le_two_mul_classNumber`: `h ≤ h⁺ ≤ 2h`.
-* `TauCeti.IntegralLattice.properClassNumber_add_card_eq_two_mul_classNumber`: `h⁺ + a = 2h`
-  in positive rank, where `a` counts the classes with an improper self-isometry.
-* `TauCeti.IntegralLattice.properClassNumber_eq_one_of_finrank_le_one`: in rank at most one the
-  genus is a single proper class.
-* `TauCeti.IntegralLattice.genusProperClasses_smul` and
-  `TauCeti.IntegralLattice.properClassNumber_smul`: scaling the form by a nonzero integer scales
-  the proper classes of the genus and keeps the proper class number.
+  {forward}`TauCeti.IntegralLattice.IsPosDef.finite_genusProperClasses` and
+  {forward}`TauCeti.IntegralLattice.IsNegDef.finite_genusProperClasses`.
+* {forward}`TauCeti.IntegralLattice.classNumber_le_properClassNumber` and
+  {forward}`TauCeti.IntegralLattice.properClassNumber_le_two_mul_classNumber`: $`h \le h^+ \le 2h`.
+* {forward}`TauCeti.IntegralLattice.properClassNumber_add_card_eq_two_mul_classNumber`:
+  $`h^+ + a = 2h` in positive rank, where $`a` counts the classes with an improper self-isometry.
+* {forward}`TauCeti.IntegralLattice.properClassNumber_eq_one_of_finrank_le_one`: in rank at most one
+  the genus is a single proper class.
+* {forward}`TauCeti.IntegralLattice.genusProperClasses_smul` and
+  {forward}`TauCeti.IntegralLattice.properClassNumber_smul`: scaling the form by a nonzero integer
+  scales the proper classes of the genus and keeps the proper class number.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §102A, for proper classes and the proper
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §102A, for proper classes and the proper
   class number.
-* J. H. Conway and N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*, §2, for the
+* J. H. Conway and N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_, §2, for the
   proper and full classes of a genus.
 -/
 
@@ -72,41 +77,41 @@ open ProperIsometryQuotient
 
 section GenusProperClasses
 
-/-- The proper classes in the genus of `L`: the proper classes of the lattices in the ambient
-space of `L` which have the same genus as `L`, that is, the proper classes contained in a class
-of the genus. -/
+/-- The proper classes in the genus of {lean}`L`: the proper classes of the lattices in the ambient
+space of {lean}`L` which have the same genus as {lean}`L`, that is, the proper classes contained in
+a class of the genus. -/
 def genusProperClasses (L : IntegralLattice V) : Set (ProperIsometryQuotient V) :=
   toIsometryQuotient ⁻¹' L.genusClasses
 
-/-- A proper class lies in the genus of `L` exactly when the class containing it does. -/
+/-- A proper class lies in the genus of {lean}`L` exactly when the class containing it does. -/
 theorem mem_genusProperClasses_iff {L : IntegralLattice V} {c : ProperIsometryQuotient V} :
     c ∈ L.genusProperClasses ↔ c.toIsometryQuotient ∈ L.genusClasses :=
   Iff.rfl
 
-/-- The proper class of `M` lies in the genus of `L` exactly when `M` has the same genus as
-`L`. -/
+/-- The proper class of {lean}`M` lies in the genus of {lean}`L` exactly when {lean}`M` has the same
+genus as {lean}`L`. -/
 @[simp]
 theorem properIsometryClass_mem_genusProperClasses_iff {L M : IntegralLattice V} :
     M.properIsometryClass ∈ L.genusProperClasses ↔ L.SameGenus M := by
   rw [mem_genusProperClasses_iff, toIsometryQuotient_properIsometryClass,
     isometryClass_mem_genusClasses_iff]
 
-/-- The genus of `L` contains the proper class of `L`. -/
+/-- The genus of {lean}`L` contains the proper class of {lean}`L`. -/
 theorem properIsometryClass_mem_genusProperClasses (L : IntegralLattice V) :
     L.properIsometryClass ∈ L.genusProperClasses :=
   properIsometryClass_mem_genusProperClasses_iff.mpr (SameGenus.refl L)
 
-/-- The genus of `L` contains a proper class. -/
+/-- The genus of {lean}`L` contains a proper class. -/
 theorem genusProperClasses_nonempty (L : IntegralLattice V) : L.genusProperClasses.Nonempty :=
   ⟨_, L.properIsometryClass_mem_genusProperClasses⟩
 
-/-- Every class in the genus of `L` contains a proper class of the genus. -/
+/-- Every class in the genus of {lean}`L` contains a proper class of the genus. -/
 @[simp]
 theorem image_toIsometryQuotient_genusProperClasses (L : IntegralLattice V) :
     toIsometryQuotient '' L.genusProperClasses = L.genusClasses :=
   Set.image_preimage_eq _ toIsometryQuotient_surjective
 
-/-- Two lattices in `V` have the same proper classes in their genus exactly when they have the
+/-- Two lattices in {lean}`V` have the same proper classes in their genus exactly when they have the
 same genus. -/
 theorem genusProperClasses_eq_genusProperClasses_iff {L M : IntegralLattice V} :
     L.genusProperClasses = M.genusProperClasses ↔ L.SameGenus M := by
@@ -119,8 +124,8 @@ theorem SameGenus.genusProperClasses_eq {L M : IntegralLattice V} (h : L.SameGen
     L.genusProperClasses = M.genusProperClasses :=
   genusProperClasses_eq_genusProperClasses_iff.mpr h
 
-/-- Transport along `f : V ≃ W` carries the proper classes in the genus of `L` onto the proper
-classes in the genus of any lattice in `W` with the same genus as `L`. -/
+/-- Transport along $`f : V \simeq W` carries the proper classes in the genus of {lean}`L` onto the
+proper classes in the genus of any lattice in {lean}`W` with the same genus as {lean}`L`. -/
 theorem properIsometryQuotientEquiv_mem_genusProperClasses_iff (f : V ≃ₗ[ℚ] W)
     {L : IntegralLattice V} {L' : IntegralLattice W} (h : L.SameGenus L')
     (c : ProperIsometryQuotient V) :
@@ -129,7 +134,7 @@ theorem properIsometryQuotientEquiv_mem_genusProperClasses_iff (f : V ≃ₗ[ℚ
     toIsometryQuotient_properIsometryQuotientEquiv,
     isometryQuotientEquiv_mem_genusClasses_iff f h]
 
-/-- **A genus has finitely many proper classes exactly when it has finitely many classes**, each
+/-- *A genus has finitely many proper classes exactly when it has finitely many classes*, each
 class consisting of at most two proper classes. -/
 theorem finite_genusProperClasses_iff {L : IntegralLattice V} :
     L.genusProperClasses.Finite ↔ L.genusClasses.Finite := by
@@ -151,8 +156,8 @@ end GenusProperClasses
 
 section ProperClassNumber
 
-/-- The proper class number `h⁺(L)`: the number of proper classes in the genus of `L`. It is `0`
-when the genus contains infinitely many proper classes. -/
+/-- The proper class number $`h^+(L)`: the number of proper classes in the genus of {lean}`L`. It is
+$`0` when the genus contains infinitely many proper classes. -/
 noncomputable def properClassNumber (L : IntegralLattice V) : ℕ :=
   Nat.card L.genusProperClasses
 
@@ -167,7 +172,7 @@ theorem properClassNumber_pos_iff {L : IntegralLattice V} :
   rw [properClassNumber_def, Nat.card_pos_iff, Set.finite_coe_iff, finite_genusProperClasses_iff]
   exact and_iff_right L.genusProperClasses_nonempty.to_subtype
 
-/-- **The proper class number is an invariant of the genus.** Lattices of the same genus have the
+/-- *The proper class number is an invariant of the genus.* Lattices of the same genus have the
 same proper class number, even when they live in different ambient spaces. -/
 theorem SameGenus.properClassNumber_eq {L : IntegralLattice V} {M : IntegralLattice W}
     (h : L.SameGenus M) : L.properClassNumber = M.properClassNumber := by
@@ -214,7 +219,7 @@ theorem properClassNumber_eq_sum {L : IntegralLattice V} (hL : L.genusClasses.Fi
     genusProperClasses]
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨by rw [h]; simpa using hc, h⟩⟩
 
-/-- **`h⁺ + a = 2h`.** In positive rank, the proper class number plus the number `a` of classes in
+/-- *$`h^+ + a = 2h`.* In positive rank, the proper class number plus the number $`a` of classes in
 the genus whose lattices have an improper self-isometry is twice the class number: a class with
 an improper self-isometry is one proper class, and any other class is two. -/
 theorem properClassNumber_add_card_eq_two_mul_classNumber {L : IntegralLattice V}
@@ -233,7 +238,7 @@ theorem properClassNumber_add_card_eq_two_mul_classNumber {L : IntegralLattice V
   · rw [hi, mul_eq_right₀ two_ne_zero] at h
     simp [hi, h]
 
-/-- Each class in the genus contains a proper class in the genus, so `h ≤ h⁺`. -/
+/-- Each class in the genus contains a proper class in the genus, so $`h \le h^+`. -/
 theorem classNumber_le_properClassNumber (L : IntegralLattice V) :
     L.classNumber ≤ L.properClassNumber := by
   by_cases hL : L.genusClasses.Finite
@@ -242,7 +247,7 @@ theorem classNumber_le_properClassNumber (L : IntegralLattice V) :
   · rw [classNumber_def, Set.Infinite.card_eq_zero hL]
     exact Nat.zero_le _
 
-/-- Each class in the genus contains at most two proper classes, so `h⁺ ≤ 2h`. -/
+/-- Each class in the genus contains at most two proper classes, so $`h^+ \le 2h`. -/
 theorem properClassNumber_le_two_mul_classNumber (L : IntegralLattice V) :
     L.properClassNumber ≤ 2 * L.classNumber := by
   by_cases hL : L.genusClasses.Finite
@@ -257,8 +262,8 @@ section Scaling
 
 open scoped Pointwise
 
-/-- The proper classes in the genus of the scaling `n • L` by a nonzero integer are the scalings
-of the proper classes in the genus of `L`. -/
+/-- The proper classes in the genus of the scaling $`n \cdot L` by a nonzero integer are the
+scalings of the proper classes in the genus of {lean}`L`. -/
 theorem genusProperClasses_smul {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) :
     (n • L).genusProperClasses = n • L.genusProperClasses := by
   ext d
@@ -284,8 +289,8 @@ end Scaling
 
 section RankLeOne
 
-/-- In rank at most one the genus of `L` is the single proper class of `L`: in rank zero every
-isometry is proper, and in rank one negation is an improper self-isometry. -/
+/-- In rank at most one the genus of {lean}`L` is the single proper class of {lean}`L`: in rank zero
+every isometry is proper, and in rank one negation is an improper self-isometry. -/
 theorem genusProperClasses_eq_singleton_of_finrank_le_one {L : IntegralLattice V}
     (hle : finrank ℤ L ≤ 1) : L.genusProperClasses = {L.properIsometryClass} := by
   rw [genusProperClasses, genusClasses_eq_singleton_of_finrank_le_one hle]
@@ -295,7 +300,7 @@ theorem genusProperClasses_eq_singleton_of_finrank_le_one {L : IntegralLattice V
       ((index_specialOrthogonalGroup_eq_two_iff L).mpr ⟨Isometry.neg L, ?_⟩)
     rw [Isometry.det_neg, h, pow_one]
 
-/-- In rank at most one the proper class number is `1`. -/
+/-- In rank at most one the proper class number is $`1`. -/
 theorem properClassNumber_eq_one_of_finrank_le_one {L : IntegralLattice V}
     (hle : finrank ℤ L ≤ 1) : L.properClassNumber = 1 := by
   rw [properClassNumber_def, genusProperClasses_eq_singleton_of_finrank_le_one hle,

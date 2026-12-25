@@ -12,18 +12,21 @@ import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ChangeLevel
 
+set_option doc.verso true
+
 /-!
 # Zero-free half-planes for cyclotomic Dedekind zeta functions
 
-The order of the zeta function of an `n`-th cyclotomic field is the sum of the orders of the
-primitive Dirichlet L-functions indexed by the characters modulo `n`. Only the principal
-factor has a pole, at `1`, where none of the other factors vanishes. Thus the zeros are the
-union of those of the factors. In the open right half-plane one can test the ambient level-`n`
-characters instead: the deleted Euler factors are nonvanishing there. At threshold `1 / 2`,
+The order of the zeta function of an $`n`-th cyclotomic field is the sum of the orders of the
+primitive Dirichlet L-functions indexed by the characters modulo $`n`. Only the principal
+factor has a pole, at $`1`, where none of the other factors vanishes. Thus the zeros are the
+union of those of the factors. In the open right half-plane one can test the ambient level-$`n`
+characters instead: the deleted Euler factors are nonvanishing there. At threshold $`1 / 2`,
 this gives the zero-free half-plane equivalence between cyclotomic zeta and Dirichlet L-functions.
 
-The factorization used here is Washington, *Introduction to Cyclotomic Fields*, Theorem 4.3,
-in the punctured-germ form `dedekindZetaC_eventuallyEq_prod_LFunction_primitiveCharacter`.
+The factorization used here is Washington, _Introduction to Cyclotomic Fields_, Theorem 4.3, in the
+punctured-germ form
+{name (full := TauCeti.LFunctions.dedekindZetaC_eventuallyEq_prod_LFunction_primitiveCharacter)}`dedekindZetaC_eventuallyEq_prod_LFunction_primitiveCharacter`.
 -/
 
 public section
@@ -36,7 +39,7 @@ variable {K : Type*} [Field K] [NumberField K]
 variable (n : ℕ) [NeZero n] [IsCyclotomicExtension {n} ℚ K]
 
 /-- The meromorphic order of cyclotomic Dedekind zeta is the sum of the orders of the
-primitive Dirichlet L-factors, including at the pole `s = 1`. -/
+primitive Dirichlet L-factors, including at the pole $`s = 1`. -/
 theorem meromorphicOrderAt_dedekindZetaC_eq_sum_primitiveCharacter (s : ℂ) :
     meromorphicOrderAt (dedekindZetaC K) s =
       ∑ χ : DirichletCharacter ℂ n, meromorphicOrderAt χ.primitiveCharacter.LFunction s := by
@@ -77,10 +80,11 @@ only if the L-functions of all Dirichlet characters at the cyclotomic level are.
 need not be primitive.
 
 The restriction on the threshold enters only when changing level. A deleted Euler factor
-`1 - χ(p) p^(-s)` can vanish only on `Re s = 0`, which the strict inequality `σ < Re s`
-excludes even when `σ = 0`. For instance, raising the trivial character from level one to
-prime level `p` introduces the factor `1 - p^(-s)`, which vanishes at zero while
-`ζ(0) = -1/2`. For thresholds below zero, use the primitive-factor criterion above. -/
+$`1 - \chi(p) p^{-s}` can vanish only on $`\operatorname{Re} s = 0`, which the strict inequality
+$`\sigma < \operatorname{Re} s` excludes even when $`\sigma = 0`. For instance, raising the trivial
+character from level one to prime level $`p` introduces the factor $`1 - p^{-s}`, which vanishes at
+zero while $`\zeta(0) = -1/2`. For thresholds below zero, use the primitive-factor criterion above.
+-/
 theorem zeroFreeRightOf_dedekindZetaC_iff_forall_LFunction {σ : ℝ} (hσ : 0 ≤ σ) :
     ZeroFreeRightOf σ (dedekindZetaC K) ↔
       ∀ χ : DirichletCharacter ℂ n, ZeroFreeRightOf σ χ.LFunction := by

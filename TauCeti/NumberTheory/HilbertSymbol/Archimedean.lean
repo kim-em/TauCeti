@@ -10,42 +10,47 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Real
 public import TauCeti.NumberTheory.HilbertSymbol.Basic
 import TauCeti.Algebra.Order.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hilbert symbol over `ℝ`
+# The Hilbert symbol over $`\mathbb{R}`
 
-This file computes the norm-equation Hilbert symbol `TauCeti.hilbertSymbol` over `ℝ`.
+This file computes the norm-equation Hilbert symbol {name}`TauCeti.hilbertSymbol` over
+$`\mathbb{R}`.
 
-Over `ℝ` the equation `b = x² - a y²` is solvable unless both `a` and `b` are negative, because
-`x² - a y²` is then positive for every nonzero `(x, y)`. Hence `(a, b) = -1` exactly when
-`a < 0` and `b < 0`. Bimultiplicativity over `ℝ` is read off this formula, and so is the value of
-the product `∏_{i<j} (a_i, a_j)` attached to a diagonal real form: it is `(-1)^(q(q-1)/2)`,
-where `q` is the number of negative coefficients.
+Over $`\mathbb{R}` the equation $`b = x^2 - a y^2` is solvable unless both $`a` and $`b` are
+negative, because $`x^2 - a y^2` is then positive for every nonzero $`(x, y)`. Hence $`(a, b) = -1`
+exactly when $`a < 0` and $`b < 0`. Bimultiplicativity over $`\mathbb{R}` is read off this formula,
+and so is the value of the product $`\prod_{i<j} (a_i, a_j)` attached to a diagonal real form: it is
+$`(-1)^{q(q-1)/2}`, where $`q` is the number of negative coefficients.
 
-By Sylvester's law of inertia that count is the negative index of the form the family
-diagonalizes, so the product is an invariant of the isometry class and is the archimedean
-counterpart of the Hasse invariant of a form over a nonarchimedean local field.  Evaluating it on
-the normal form `p⟨1⟩ ⊥ q⟨-1⟩` gives the archimedean Hasse sign `(-1)^(q(q-1)/2)` of that form.
+By Sylvester's law of inertia that count is the negative index of the form the family diagonalizes,
+so the product is an invariant of the isometry class and is the archimedean counterpart of the Hasse
+invariant of a form over a nonarchimedean local field. Evaluating it on the normal form
+$`p\langle1\rangle \bot q\langle-1\rangle` gives the archimedean Hasse sign $`(-1)^{q(q-1)/2}` of
+that form.
 
 ## Main results
 
-* `TauCeti.hilbertSymbol_real`: the closed formula for the real symbol.
-* `TauCeti.hilbertSymbol_real_mul_left`, `TauCeti.hilbertSymbol_real_mul_right`:
-  bimultiplicativity over `ℝ`.
-* `TauCeti.exists_hilbertSymbol_real_eq_neg_one`: every real nonsquare has a partner with symbol
-  `-1`.
-* `TauCeti.prod_hilbertSymbol_real`: the product of the symbols over ordered pairs of a finite
-  family of real units.
-* `TauCeti.prod_hilbertSymbol_real_of_equiv_weightedSumSquares`: that product is `(-1)^(q(q-1)/2)`
-  for the negative index `q` of any real form the family diagonalizes, so it depends only on the
-  isometry class.
-* `TauCeti.prod_hilbertSymbol_realCliffordWeight`: the archimedean Hasse sign of the coordinate
-  normal form is `(-1)^(q(q-1)/2)`.
+* {forward}`TauCeti.hilbertSymbol_real`: the closed formula for the real symbol.
+* {forward}`TauCeti.hilbertSymbol_real_mul_left`, {forward}`TauCeti.hilbertSymbol_real_mul_right`:
+  bimultiplicativity over $`\mathbb{R}`.
+* {forward}`TauCeti.exists_hilbertSymbol_real_eq_neg_one`: every real nonsquare has a partner with
+  symbol $`-1`.
+* {forward}`TauCeti.prod_hilbertSymbol_real`: the product of the symbols over ordered pairs of a
+  finite family of real units.
+* {forward}`TauCeti.prod_hilbertSymbol_real_of_equiv_weightedSumSquares`: that product is
+  $`(-1)^{q(q-1)/2}` for the negative index $`q` of any real form the family diagonalizes, so it
+  depends only on the isometry class.
+* {forward}`TauCeti.prod_hilbertSymbol_realCliffordWeight`: the archimedean Hasse sign of the
+  coordinate normal form is $`(-1)^{q(q-1)/2}`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 71:18.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 71:18.
 -/
 
 public section
@@ -56,7 +61,7 @@ open Finset
 
 section Real
 
-/-- The real Hilbert symbol is `-1` exactly when both parameters are negative. -/
+/-- The real Hilbert symbol is $`-1` exactly when both parameters are negative. -/
 theorem hilbertSymbol_real (a b : ℝˣ) :
     hilbertSymbol a b = if (a : ℝ) < 0 ∧ (b : ℝ) < 0 then -1 else 1 := by
   classical
@@ -77,13 +82,13 @@ theorem hilbertSymbol_real (a b : ℝˣ) :
       ring
     · exact ⟨√b, 0, by rw [Real.sq_sqrt hb.le]; ring⟩
 
-/-- The real Hilbert symbol is `-1` exactly when both parameters are negative. -/
+/-- The real Hilbert symbol is $`-1` exactly when both parameters are negative. -/
 theorem hilbertSymbol_real_eq_neg_one_iff (a b : ℝˣ) :
     hilbertSymbol a b = -1 ↔ (a : ℝ) < 0 ∧ (b : ℝ) < 0 := by
   rw [hilbertSymbol_real]
   split_ifs with h <;> simp [h]
 
-/-- The real Hilbert symbol is `1` exactly when one of the parameters is positive. -/
+/-- The real Hilbert symbol is $`1` exactly when one of the parameters is positive. -/
 theorem hilbertSymbol_real_eq_one_iff (a b : ℝˣ) :
     hilbertSymbol a b = 1 ↔ 0 < (a : ℝ) ∨ 0 < (b : ℝ) := by
   have ha := a.ne_zero
@@ -94,18 +99,22 @@ theorem hilbertSymbol_real_eq_one_iff (a b : ℝˣ) :
   · simp only [true_iff]
     grind
 
-/-- The real Hilbert symbol is multiplicative in its first parameter.  Being `[simp]`, it
-expands a product in the first parameter of any real symbol, in particular of a symbol read at a
-real place of a number field through `TauCeti.unitAtRealPlace`. -/
+/-- The real Hilbert symbol is multiplicative in its first parameter. Being {attr}`simp`, it expands
+a product in the first parameter of any real symbol, in particular of a symbol read at a real place
+of a number field through
+{name (scope := "TauCeti.NumberTheory.QuadraticForm.Global.Localization")}`TauCeti.unitAtRealPlace`.
+-/
 @[simp]
 theorem hilbertSymbol_real_mul_left (a a' b : ℝˣ) :
     hilbertSymbol (a * a') b = hilbertSymbol a b * hilbertSymbol a' b := by
   simp only [hilbertSymbol_real, Units.val_mul, and_comm (b := (b : ℝ) < 0)]
   exact ite_and_mul_lt_zero a.ne_zero a'.ne_zero
 
-/-- The real Hilbert symbol is multiplicative in its second parameter.  Being `[simp]`, it
+/-- The real Hilbert symbol is multiplicative in its second parameter. Being {attr}`simp`, it
 expands a product in the second parameter of any real symbol, in particular of a symbol read at a
-real place of a number field through `TauCeti.unitAtRealPlace`. -/
+real place of a number field through
+{name (scope := "TauCeti.NumberTheory.QuadraticForm.Global.Localization")}`TauCeti.unitAtRealPlace`.
+-/
 @[simp]
 theorem hilbertSymbol_real_mul_right (a b b' : ℝˣ) :
     hilbertSymbol a (b * b') = hilbertSymbol a b * hilbertSymbol a b' := by
@@ -116,7 +125,8 @@ theorem hilbertSymbol_real_mul_right (a b b' : ℝˣ) :
     _ = hilbertSymbol a b * hilbertSymbol a b' := by
       rw [hilbertSymbol_comm b a, hilbertSymbol_comm b' a]
 
-/-- Every real nonsquare `b` has a partner `a` with `(a, b) = -1`; one may take `a = -1`. -/
+/-- Every real nonsquare {lean}`b` has a partner $`a` with $`(a, b) = -1`; one may take $`a = -1`.
+-/
 theorem exists_hilbertSymbol_real_eq_neg_one {b : ℝˣ} (hb : ¬IsSquare b) :
     ∃ a : ℝˣ, hilbertSymbol a b = -1 := by
   refine ⟨-1, (hilbertSymbol_real_eq_neg_one_iff _ _).mpr ⟨by simp, ?_⟩⟩
@@ -124,8 +134,8 @@ theorem exists_hilbertSymbol_real_eq_neg_one {b : ℝˣ} (hb : ¬IsSquare b) :
   have hs : √(b : ℝ) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
   exact ⟨Units.mk0 _ hs, Units.ext <| by simp [Real.mul_self_sqrt hpos.le]⟩
 
-/-- The product of the real Hilbert symbols `(a_i, a_j)` over the pairs `i < j` of a finite
-family is `(-1)^(q(q-1)/2)`, where `q` is the number of negative members of the family. -/
+/-- The product of the real Hilbert symbols $`(a_i, a_j)` over the pairs $`i < j` of a finite
+family is $`(-1)^{q(q-1)/2}`, where $`q` is the number of negative members of the family. -/
 theorem prod_hilbertSymbol_real {ι : Type*} [Fintype ι] [LinearOrder ι] (a : ι → ℝˣ) :
     ∏ ij ∈ univ.filter (fun ij : ι × ι => ij.1 < ij.2), hilbertSymbol (a ij.1) (a ij.2) =
       (-1) ^ (#{i | (a i : ℝ) < 0}).choose 2 := by
@@ -138,10 +148,10 @@ theorem prod_hilbertSymbol_real {ι : Type*} [Fintype ι] [LinearOrder ι] (a : 
   simp only [mem_filter, mem_univ, mem_product, true_and]
   tauto
 
-/-- The product of the real Hilbert symbols over the ordered pairs of a diagonalization of a
-real quadratic form is `(-1)^(q(q-1)/2)`, where `q = sigNeg Q` is the negative index of the
-form.  In particular the product depends only on the isometry class of `Q` and not on the chosen
-diagonalization. -/
+/-- The product of the real Hilbert symbols over the ordered pairs of a diagonalization of a real
+quadratic form is $`(-1)^{q(q-1)/2}`, where $`q = \operatorname{sigNeg}(Q)` is the negative index of
+the form. In particular the product depends only on the isometry class of {lean}`Q` and not on the
+chosen diagonalization. -/
 theorem prod_hilbertSymbol_real_of_equiv_weightedSumSquares {M : Type*} [AddCommGroup M]
     [Module ℝ M] {ι : Type*} [Fintype ι] [LinearOrder ι] {Q : _root_.QuadraticForm ℝ M}
     {a : ι → ℝˣ}
@@ -152,9 +162,9 @@ theorem prod_hilbertSymbol_real_of_equiv_weightedSumSquares {M : Type*} [AddComm
   rw [prod_hilbertSymbol_real, _root_.QuadraticForm.sigNeg_of_equiv_weightedSumSquares h,
     Set.ncard_eq_toFinset_card', Set.toFinset_ofPred]
 
-/-- **The archimedean Hasse sign of the normal form.** The product of the real Hilbert symbols
-over the ordered pairs of the coordinate weights of `realCliffordForm p q` is
-`(-1)^(q(q-1)/2)`. -/
+/-- *The archimedean Hasse sign of the normal form.* The product of the real Hilbert symbols
+over the ordered pairs of the coordinate weights of {lean}`realCliffordForm p q` is
+$`(-1)^{q(q-1)/2}`. -/
 theorem prod_hilbertSymbol_realCliffordWeight (p q : ℕ) :
     ∏ ij ∈ univ.filter (fun ij : Fin (p + q) × Fin (p + q) => ij.1 < ij.2),
         hilbertSymbol

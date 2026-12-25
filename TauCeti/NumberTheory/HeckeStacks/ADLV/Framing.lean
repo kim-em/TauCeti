@@ -9,34 +9,38 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.NumberTheory.HeckeStacks.ADLV.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of framing for affine Deligne–Lusztig point loci
 
-The point locus `affineDeligneLusztigPoints σ I b w` depends on `b` only through its
-`σ`-conjugacy class, up to left translation in `H ⧸ I`. Since
-`(h * g)⁻¹ * (h * b * (σ h)⁻¹) * σ (h * g) = g⁻¹ * b * σ g`, left multiplication by `h`
-carries the locus for `b` onto the locus for `h * b * (σ h)⁻¹`.
+The point locus $`\operatorname{affineDeligneLusztigPoints}(\sigma, I, b, w)` depends on $`b` only
+through its $`\sigma`-conjugacy class, up to left translation in $`H / I`. Since
+$`(hg)^{-1} (h b \sigma(h)^{-1}) \sigma(hg) = g^{-1} b \sigma(g)`, left multiplication by $`h`
+carries the locus for $`b` onto the locus for $`h b \sigma(h)^{-1}`.
 
 ## Main results
 
-* `TauCeti.ADLV.affineDeligneLusztigPoints_twistedConj_eq_smul`: the locus for
-  `h * b * (σ h)⁻¹` is the left translate by `h` of the locus for `b`.
-* `TauCeti.ADLV.twistedConjEquiv`: the resulting bijection `gI ↦ hgI` between the two loci.
-* `TauCeti.ADLV.affineDeligneLusztigSubMulAction`: the `σ`-centralizer of `b`, the stabilizer of
-  `b` under twisted conjugation, preserves the locus for `b`. For the loop group of a reductive
-  group with Frobenius this is the action of `J_b(F)` on `X_w(b)`.
-* `TauCeti.ADLV.exists_twistedConjugate_eq_of_nonempty`: if a homomorphism `κ` intertwines `σ`
-  with `τ` and kills `I`, then a nonempty locus forces `κ b` and `κ w` to be `τ`-twisted
-  conjugate. For commutative targets this says that `κ b` and `κ w` have the same image in the
-  `τ`-coinvariants; applied to the Kottwitz homomorphism it is the Kottwitz obstruction to
-  nonemptiness.
+* {forward}`TauCeti.ADLV.affineDeligneLusztigPoints_twistedConj_eq_smul`: the locus for
+  $`h b \sigma(h)^{-1}` is the left translate by $`h` of the locus for $`b`.
+* {forward}`TauCeti.ADLV.twistedConjEquiv`: the resulting bijection $`gI \mapsto hgI` between the
+  two loci.
+* {forward}`TauCeti.ADLV.affineDeligneLusztigSubMulAction`: the $`\sigma`-centralizer of $`b`, the
+  stabilizer of $`b` under twisted conjugation, preserves the locus for $`b`. For the loop group of
+  a reductive group with Frobenius this is the action of $`J_b(F)` on $`X_w(b)`.
+* {forward}`TauCeti.ADLV.exists_twistedConjugate_eq_of_nonempty`: if a homomorphism $`\kappa`
+  intertwines $`\sigma` with $`\tau` and kills $`I`, then a nonempty locus forces $`\kappa b` and
+  $`\kappa w` to be $`\tau`-twisted conjugate. For commutative targets this says that $`\kappa b`
+  and $`\kappa w` have the same image in the $`\tau`-coinvariants; applied to the Kottwitz
+  homomorphism it is the Kottwitz obstruction to nonemptiness.
 
 ## References
 
-* [He14] X. He, *Geometric and homological properties of affine Deligne–Lusztig varieties*,
+* \[He14\] X. He, _Geometric and homological properties of affine Deligne–Lusztig varieties_,
   Ann. of Math. 179 (2014), 367–404, §1.3 and the proof of Theorem 4.8.
-* [He21] X. He, *Cordial elements and dimensions of affine Deligne–Lusztig varieties*,
+* \[He21\] X. He, _Cordial elements and dimensions of affine Deligne–Lusztig varieties_,
   Forum Math. Pi 9 (2021), e9, §6.2.
 -/
 
@@ -48,8 +52,9 @@ namespace TauCeti.ADLV
 
 variable {H : Type*} [Group H]
 
-/-- Left multiplication by `h` sends the point locus for `b` into the locus for the
-`σ`-conjugate `h * b * (σ h)⁻¹`, and only points of the locus for `b` land there. -/
+/-- Left multiplication by {lean}`h` sends the point locus for {lean}`b` into the locus for the
+{lean}`σ`-conjugate {lean}`h * b * (σ h)⁻¹`, and only points of the locus for {lean}`b` land there.
+-/
 @[simp] theorem smul_mem_affineDeligneLusztigPoints_twistedConj_iff (σ : H →* H)
     (I : Subgroup H) (b w h : H) (q : H ⧸ I) :
     h • q ∈ affineDeligneLusztigPoints σ I (h * b * (σ h)⁻¹) w ↔
@@ -63,8 +68,8 @@ variable {H : Type*} [Group H]
   · rintro ⟨g, hg, rfl⟩
     exact ⟨h * g, by rwa [σ.twistedConjugate_mul_left], rfl⟩
 
-/-- The point locus for the `σ`-conjugate `h * b * (σ h)⁻¹` is the left translate by `h` of the
-locus for `b`. -/
+/-- The point locus for the {lean}`σ`-conjugate {lean}`h * b * (σ h)⁻¹` is the left translate by
+{lean}`h` of the locus for {lean}`b`. -/
 theorem affineDeligneLusztigPoints_twistedConj_eq_smul (σ : H →* H) (I : Subgroup H)
     (b w h : H) :
     affineDeligneLusztigPoints σ I (h * b * (σ h)⁻¹) w =
@@ -73,8 +78,8 @@ theorem affineDeligneLusztigPoints_twistedConj_eq_smul (σ : H →* H) (I : Subg
   rw [Set.mem_smul_set_iff_inv_smul_mem,
     ← smul_mem_affineDeligneLusztigPoints_twistedConj_iff σ I b w h, smul_inv_smul]
 
-/-- Change of framing: left multiplication `gI ↦ hgI` identifies the point locus for `b` with
-the locus for the `σ`-conjugate `h * b * (σ h)⁻¹`. -/
+/-- Change of framing: left multiplication $`gI \mapsto hgI` identifies the point locus for
+{lean}`b` with the locus for the {lean}`σ`-conjugate {lean}`h * b * (σ h)⁻¹`. -/
 def twistedConjEquiv (σ : H →* H) (I : Subgroup H) (b w h : H) :
     affineDeligneLusztigPoints σ I b w ≃ affineDeligneLusztigPoints σ I (h * b * (σ h)⁻¹) w :=
   (MulAction.toPerm h).subtypeEquiv fun q =>
@@ -90,8 +95,8 @@ def twistedConjEquiv (σ : H →* H) (I : Subgroup H) (b w h : H) :
     ((twistedConjEquiv σ I b w h).symm q : H ⧸ I) = h⁻¹ • (q : H ⧸ I) :=
   (rfl)
 
-/-- An element of the `σ`-centralizer of `b`, the stabilizer of `b` under twisted conjugation,
-preserves the point locus for `b` under left multiplication. -/
+/-- An element of the {lean}`σ`-centralizer of {lean}`b`, the stabilizer of {lean}`b` under twisted
+conjugation, preserves the point locus for {lean}`b` under left multiplication. -/
 theorem smul_mem_affineDeligneLusztigPoints_iff_of_mem_stabilizer {σ : H →* H}
     {I : Subgroup H} {b j : H} (hj : j ∈ @MulAction.stabilizer H H _ σ.twistedConjAction b)
     (w : H) (q : H ⧸ I) :
@@ -99,9 +104,9 @@ theorem smul_mem_affineDeligneLusztigPoints_iff_of_mem_stabilizer {σ : H →* H
   rw [← smul_mem_affineDeligneLusztigPoints_twistedConj_iff σ I b w j q,
     (σ.mem_stabilizer_twistedConjAction_iff b j).1 hj]
 
-/-- The point locus for `b`, as a set stable under the `σ`-centralizer of `b` acting by left
-multiplication on `H ⧸ I`. For the loop group of a reductive group with Frobenius this is the
-action of `J_b(F)` on the points of `X_w(b)`. -/
+/-- The point locus for {lean}`b`, as a set stable under the {lean}`σ`-centralizer of {lean}`b`
+acting by left multiplication on $`H / I`. For the loop group of a reductive group with Frobenius
+this is the action of $`J_b(F)` on the points of $`X_w(b)`. -/
 def affineDeligneLusztigSubMulAction (σ : H →* H) (I : Subgroup H) (b w : H) :
     SubMulAction (@MulAction.stabilizer H H _ σ.twistedConjAction b) (H ⧸ I) where
   carrier := affineDeligneLusztigPoints σ I b w
@@ -118,10 +123,11 @@ def affineDeligneLusztigSubMulAction (σ : H →* H) (I : Subgroup H) (b w : H) 
       affineDeligneLusztigPoints σ I b w :=
   (rfl)
 
-/-- If a homomorphism `κ` intertwines `σ` with `τ` and kills `I`, then a nonempty point locus
-forces `κ w` to be a `τ`-twisted conjugate of `κ b`. For a commutative target this says that
-`κ b` and `κ w` agree in the `τ`-coinvariants; for the Kottwitz homomorphism it is the Kottwitz
-obstruction to nonemptiness ([He14, proof of Theorem 4.8]). -/
+/-- If a homomorphism {lean}`κ` intertwines {lean}`σ` with {lean}`τ` and kills {lean}`I`, then a
+nonempty point locus forces {lean}`κ w` to be a {lean}`τ`-twisted conjugate of {lean}`κ b`. For a
+commutative target this says that {lean}`κ b` and {lean}`κ w` agree in the {lean}`τ`-coinvariants;
+for the Kottwitz homomorphism it is the Kottwitz obstruction to nonemptiness (\[He14, proof of
+Theorem 4.8\]). -/
 theorem exists_twistedConjugate_eq_of_nonempty {A : Type*} [Group A] {σ : H →* H}
     {τ : A →* A} {κ : H →* A} (hκ : κ.comp σ = τ.comp κ) {I : Subgroup H} (hI : I ≤ κ.ker)
     {b w : H} (hX : (affineDeligneLusztigPoints σ I b w).Nonempty) :

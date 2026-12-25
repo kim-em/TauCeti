@@ -10,46 +10,51 @@ public import Mathlib.NumberTheory.MahlerMeasure
 public import TauCeti.FieldTheory.Minpoly.Primitive
 
 import Mathlib.Analysis.Complex.IsIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mahler measure of an algebraic number
 
-For an element `x` of a field of characteristic zero, the Mahler measure `M(x)` is the Mahler
-measure of its primitive minimal polynomial `F_x ∈ ℤ[X]`, mapped to `ℂ[X]`. For algebraic `x` of
-degree `d` with conjugates `x⁽¹⁾, …, x⁽ᵈ⁾ ∈ ℂ` this is
-`M(x) = a₀ ∏ᵢ max(1, |x⁽ⁱ⁾|)`: the positive integer leading coefficient `a₀` of `F_x` times the
-product of `max(1, |x⁽ⁱ⁾|)` over the conjugates. Keeping the leading coefficient gives
-`M(p/q) = max(|p|, q)` for a rational number in lowest terms. For transcendental `x` the value is
-`1`.
+For an element $`x` of a field of characteristic zero, the Mahler measure $`M(x)` is the Mahler
+measure of its primitive minimal polynomial $`F_x \in \mathbb{Z}[X]`, mapped to $`\mathbb{C}[X]`.
+For algebraic $`x` of degree $`d` with conjugates $`x^{(1)}, \ldots, x^{(d)} \in \mathbb{C}` this is
+$`M(x) = a_0 \prod_i \max(1, |x^{(i)}|)`: the positive integer leading coefficient $`a_0` of $`F_x`
+times the product of $`\max(1, |x^{(i)}|)` over the conjugates. Keeping the leading coefficient
+gives $`M(p/q) = \max(|p|, q)` for a rational number in lowest terms. For transcendental $`x` the
+value is $`1`.
 
-The definition needs no complex embedding of the ambient field: only the polynomial `F_x` is
-mapped to `ℂ`. Consequently `M(x)` is constant on conjugacy classes and invariant under field
-embeddings. Together with the naive and absolute heights, the Mahler measure is one of the
-classical size functions on algebraic numbers used in Liouville- and Roth-type approximation
-estimates and in Northcott finiteness.
+The definition needs no complex embedding of the ambient field: only the polynomial $`F_x` is mapped
+to $`\mathbb{C}`. Consequently $`M(x)` is constant on conjugacy classes and invariant under field
+embeddings. Together with the naive and absolute heights, the Mahler measure is one of the classical
+size functions on algebraic numbers used in Liouville- and Roth-type approximation estimates and in
+Northcott finiteness.
 
 ## Main definitions
 
-* `TauCeti.mahlerMeasure x`: the Mahler measure of `x`.
+* {forward}`TauCeti.mahlerMeasure` of $`x`: the Mahler measure of $`x`.
 
 ## Main results
 
-* `TauCeti.mahlerMeasure_eq_leadingCoeff_mul_prod`: `M(x) = a₀ ∏ max(1, |z|)` over the complex
-  roots `z` of `minpoly ℚ x`, counted with multiplicity.
-* `TauCeti.leadingCoeff_le_mahlerMeasure`, `TauCeti.one_le_mahlerMeasure`: `1 ≤ a₀ ≤ M(x)`.
-* `TauCeti.mahlerMeasure_ratCast`: `M(p/q) = max(|p|, q)`, the multiplicative height of `p/q`.
-* `TauCeti.mahlerMeasure_map`, `TauCeti.mahlerMeasure_eq_of_minpoly_eq`: invariance under field
-  embeddings and conjugation.
-* `TauCeti.mahlerMeasure_eq_one_iff`: Kronecker's theorem, for algebraic `x`, `M(x) = 1` exactly
-  when `x` is zero or a root of unity.
-* `TauCeti.finite_setOf_mahlerMeasure_le`: Northcott's theorem for the Mahler measure; in every
-  field of characteristic zero there are only finitely many algebraic elements of bounded degree
-  and bounded Mahler measure.
+* {forward}`TauCeti.mahlerMeasure_eq_leadingCoeff_mul_prod`: $`M(x) = a_0 \prod \max(1, |z|)` over
+  the complex roots $`z` of $`\operatorname{minpoly}(\mathbb{Q}, x)`, counted with multiplicity.
+* {forward}`TauCeti.leadingCoeff_le_mahlerMeasure`, {forward}`TauCeti.one_le_mahlerMeasure`:
+  $`1 \le a_0 \le M(x)`.
+* {forward}`TauCeti.mahlerMeasure_ratCast`: $`M(p/q) = \max(|p|, q)`, the multiplicative height of
+  $`p/q`.
+* {forward}`TauCeti.mahlerMeasure_map`, {forward}`TauCeti.mahlerMeasure_eq_of_minpoly_eq`:
+  invariance under field embeddings and conjugation.
+* {forward}`TauCeti.mahlerMeasure_eq_one_iff`: Kronecker's theorem, for algebraic $`x`, $`M(x) = 1`
+  exactly when $`x` is zero or a root of unity.
+* {forward}`TauCeti.finite_setOf_mahlerMeasure_le`: Northcott's theorem for the Mahler measure; in
+  every field of characteristic zero there are only finitely many algebraic elements of bounded
+  degree and bounded Mahler measure.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, §6.1 and Theorem 6.1.
-* C. Smyth, *The Mahler measure of algebraic numbers: a survey* (2008), §1.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, §6.1 and Theorem 6.1.
+* C. Smyth, _The Mahler measure of algebraic numbers: a survey_ (2008), §1.
 -/
 
 public section
@@ -60,18 +65,19 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] [CharZero F] {F' : Type*} [Field F'] [CharZero F']
 
-/-- The *Mahler measure* `M(x)` of `x`: the Mahler measure of its primitive minimal polynomial
-`F_x`, mapped to `ℂ[X]`. For algebraic `x` this is `a₀ ∏ max(1, |x⁽ⁱ⁾|)` over the complex
-conjugates of `x` (`mahlerMeasure_eq_leadingCoeff_mul_prod`); for transcendental `x` it is `1`. -/
+/-- The _Mahler measure_ $`M(x)` of {lean}`x`: the Mahler measure of its primitive minimal
+polynomial $`F_x`, mapped to $`\mathbb{C}[X]`. For algebraic {lean}`x` this is
+$`a_0 \prod \max(1, |x^{(i)}|)` over the complex conjugates of {lean}`x`
+({forward}`mahlerMeasure_eq_leadingCoeff_mul_prod`); for transcendental {lean}`x` it is $`1`. -/
 noncomputable def mahlerMeasure (x : F) : ℝ :=
   (primitiveMinpoly x).mapMahlerMeasure (Int.castRingHom ℂ)
 
-/-- The Mahler measure of `x` is the Mahler measure of `F_x` mapped to `ℂ[X]`. -/
+/-- The Mahler measure of {lean}`x` is the Mahler measure of $`F_x` mapped to $`\mathbb{C}[X]`. -/
 theorem mahlerMeasure_def (x : F) :
     mahlerMeasure x = ((primitiveMinpoly x).map (Int.castRingHom ℂ)).mahlerMeasure :=
   (rfl)
 
-/-- The Mahler measure depends only on `minpoly ℚ x`: conjugates, possibly lying in different
+/-- The Mahler measure depends only on {lean}`minpoly ℚ x`: conjugates, possibly lying in different
 fields, have equal Mahler measure. -/
 theorem mahlerMeasure_eq_of_minpoly_eq {x : F} {y : F'} (h : minpoly ℚ x = minpoly ℚ y) :
     mahlerMeasure x = mahlerMeasure y := by
@@ -82,14 +88,15 @@ theorem mahlerMeasure_eq_of_minpoly_eq {x : F} {y : F'} (h : minpoly ℚ x = min
 theorem mahlerMeasure_map (f : F →+* F') (x : F) : mahlerMeasure (f x) = mahlerMeasure x := by
   rw [mahlerMeasure_def, mahlerMeasure_def, primitiveMinpoly_map]
 
-/-- Transcendental elements have Mahler measure `1`. -/
+/-- Transcendental elements have Mahler measure $`1`. -/
 @[simp]
 theorem mahlerMeasure_of_not_isAlgebraic {x : F} (hx : ¬IsAlgebraic ℚ x) :
     mahlerMeasure x = 1 := by
   rw [mahlerMeasure_def, primitiveMinpoly_of_not_isAlgebraic hx, Polynomial.map_one,
     Polynomial.mahlerMeasure_one]
 
-/-- For algebraic `x`, the image of `F_x` in `ℂ[X]` is `a₀` times the image of `minpoly ℚ x`. -/
+/-- For algebraic {lean}`x`, the image of $`F_x` in $`\mathbb{C}[X]` is $`a_0` times the image of
+{lean}`minpoly ℚ x`. -/
 private lemma map_primitiveMinpoly_complex {x : F} (hx : IsAlgebraic ℚ x) :
     (primitiveMinpoly x).map (Int.castRingHom ℂ) =
       C ((primitiveMinpoly x).leadingCoeff : ℂ) * (minpoly ℚ x).map (algebraMap ℚ ℂ) := by
@@ -98,9 +105,9 @@ private lemma map_primitiveMinpoly_complex {x : F} (hx : IsAlgebraic ℚ x) :
   rw [hcomp, ← Polynomial.map_map, map_primitiveMinpoly hx]
   simp
 
-/-- The Mahler measure of `x` is `a₀ ∏ max(1, |z|)`, the product running over the complex roots
-`z` of `minpoly ℚ x` counted with multiplicity, where `a₀` is the leading coefficient of `F_x`.
-For transcendental `x` both sides are `1`. -/
+/-- The Mahler measure of {lean}`x` is $`a_0 \prod \max(1, |z|)`, the product running over the
+complex roots $`z` of {lean}`minpoly ℚ x` counted with multiplicity, where $`a_0` is the leading
+coefficient of $`F_x`. For transcendental {lean}`x` both sides are $`1`. -/
 theorem mahlerMeasure_eq_leadingCoeff_mul_prod (x : F) :
     mahlerMeasure x = (primitiveMinpoly x).leadingCoeff *
       (((minpoly ℚ x).aroots ℂ).map fun z ↦ max 1 ‖z‖).prod := by
@@ -115,19 +122,19 @@ theorem mahlerMeasure_eq_leadingCoeff_mul_prod (x : F) :
       minpoly.eq_zero (isAlgebraic_iff_isIntegral.not.mp hx)]
     simp
 
-/-- The leading coefficient `a₀` of `F_x` is at most the Mahler measure of `x`. -/
+/-- The leading coefficient $`a_0` of $`F_x` is at most the Mahler measure of {lean}`x`. -/
 theorem leadingCoeff_le_mahlerMeasure (x : F) :
     ((primitiveMinpoly x).leadingCoeff : ℝ) ≤ mahlerMeasure x := by
   rw [mahlerMeasure_eq_leadingCoeff_mul_prod]
   refine le_mul_of_one_le_right (by exact_mod_cast (leadingCoeff_primitiveMinpoly_pos x).le) ?_
   exact Polynomial.one_le_prod_max_one_norm_roots _
 
-/-- The Mahler measure of every element is at least `1`. -/
+/-- The Mahler measure of every element is at least $`1`. -/
 theorem one_le_mahlerMeasure (x : F) : 1 ≤ mahlerMeasure x :=
   mahlerMeasure_def x ▸ one_le_mahlerMeasure_of_ne_zero (primitiveMinpoly_ne_zero x)
 
-/-- The Mahler measure of a rational number `q` is the maximum of the absolute value of its
-numerator and its denominator, independently of the field containing `q`. -/
+/-- The Mahler measure of a rational number {lean}`q` is the maximum of the absolute value of its
+numerator and its denominator, independently of the field containing {lean}`q`. -/
 @[simp]
 theorem mahlerMeasure_ratCast (q : ℚ) :
     mahlerMeasure (q : F) = max (q.num.natAbs : ℝ) q.den := by
@@ -142,17 +149,17 @@ theorem mahlerMeasure_ratCast_eq_mulHeight₁ (q : ℚ) :
     mahlerMeasure (q : F) = Height.mulHeight₁ q := by
   rw [mahlerMeasure_ratCast, Rat.mulHeight₁_eq_max, Nat.cast_max]
 
-/-- The Mahler measure of `0` is `1`. -/
+/-- The Mahler measure of $`0` is $`1`. -/
 @[simp]
 theorem mahlerMeasure_zero : mahlerMeasure (0 : F) = 1 := by
   simpa using mahlerMeasure_ratCast (F := F) 0
 
-/-- The Mahler measure of `1` is `1`. -/
+/-- The Mahler measure of $`1` is $`1`. -/
 @[simp]
 theorem mahlerMeasure_one : mahlerMeasure (1 : F) = 1 := by
   simpa using mahlerMeasure_ratCast (F := F) 1
 
-/-- **Kronecker's theorem.** An algebraic element has Mahler measure `1` exactly when it is zero
+/-- *Kronecker's theorem.* An algebraic element has Mahler measure $`1` exactly when it is zero
 or a root of unity. -/
 theorem mahlerMeasure_eq_one_iff {x : F} (hx : IsAlgebraic ℚ x) :
     mahlerMeasure x = 1 ↔ x = 0 ∨ ∃ n : ℕ, 0 < n ∧ x ^ n = 1 := by
@@ -182,8 +189,9 @@ theorem mahlerMeasure_eq_one_iff {x : F} (hx : IsAlgebraic ℚ x) :
         ← cyclotomic_eq_minpoly hprim hm, ← algebraMap_int_eq]
       exact cyclotomic_mahlerMeasure_eq_one m
 
-/-- **Northcott's theorem for the Mahler measure.** In a field of characteristic zero, there are
-only finitely many algebraic elements of degree at most `d` and Mahler measure at most `B`. -/
+/-- *Northcott's theorem for the Mahler measure.* In a field of characteristic zero, there are only
+finitely many algebraic elements of degree at most {lean}`d` and Mahler measure at most {lean}`B`.
+-/
 theorem finite_setOf_mahlerMeasure_le (d : ℕ) (B : ℝ) :
     {z : F | IsAlgebraic ℚ z ∧ (minpoly ℚ z).natDegree ≤ d ∧ mahlerMeasure z ≤ B}.Finite := by
   classical

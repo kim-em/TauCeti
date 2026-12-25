@@ -11,11 +11,13 @@ public import TauCeti.NumberTheory.Height.Arakelov.Extension
 import TauCeti.LinearAlgebra.Basis.Submodule
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Euclidean subspace heights in extensions of number fields
 
-Extending a subspace from `K^ι` to its `L`-span in `L^ι` raises its relative Arakelov
-height to the power `[L : K]` and preserves its absolute Euclidean height. The same laws
+Extending a subspace from $`K^{\iota}` to its $`L`-span in $`L^{\iota}` raises its relative Arakelov
+height to the power $`[L : K]` and preserves its absolute Euclidean height. The same laws
 hold additively for their logarithms. They allow subspace-height estimates proved over a
 normal closure to descend to the original number field.
 
@@ -27,7 +29,7 @@ Plücker coordinate one, as is an empty ambient coordinate type.
 
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1 and §6.3.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.8.
 -/
 

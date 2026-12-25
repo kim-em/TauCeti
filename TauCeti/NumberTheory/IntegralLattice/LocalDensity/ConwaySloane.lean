@@ -10,77 +10,84 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Basic
 import TauCeti.Algebra.BigOperators.Finset.LayerCake
 import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Conway–Sloane `p`-mass at an odd prime
+# The Conway–Sloane $`p`-mass at an odd prime
 
-Conway and Sloane write the mass of a genus of positive definite lattices of rank `n` as
+Conway and Sloane write the mass of a genus of positive definite lattices of rank $`n` as
 
-```text
+```
 m(f) = 2 π^{-n (n + 1) / 4} ∏_{j=1}^{n} Γ(j / 2) ∏_p 2 m_p(f),
 ```
 
-where the `p`-mass `m_p(f)` is read off a Jordan decomposition `f = ⊕_q q f_q` of the Gram
-matrix over `ℤ_p`, with `q` running over the powers of `p` and each `f_q` unimodular of
-dimension `n(q)`. At an odd prime `p` it is
+where the $`p`-mass $`m_p(f)` is read off a Jordan decomposition $`f = \bigoplus_q q f_q` of the
+Gram matrix over $`\mathbb{Z}_p`, with $`q` running over the powers of $`p` and each $`f_q`
+unimodular of dimension $`n(q)`. At an odd prime $`p` it is
 
-```text
+```
 m_p(f) = ∏_q std(f_q) · ∏_{q < q'} (q' / q)^{n(q) n(q') / 2},
 ```
 
-a product of the *diagonal factors* `std(f_q)` and of the *cross terms*. The diagonal factor of a
-unimodular constituent of dimension `n` and determinant `d` is the standard `p`-mass
+a product of the _diagonal factors_ $`\operatorname{std}(f_q)` and of the _cross terms_. The
+diagonal factor of a unimodular constituent of dimension $`n` and determinant $`d` is the standard
+$`p`-mass
 
-```text
+```
 n = 2m + 1:  std = 1 / (2 ∏_{i=1}^{m} (1 - p^{-2i})),
 n = 2m + 2:  std = 1 / (2 (1 - ε p^{-(m+1)}) ∏_{i=1}^{m} (1 - p^{-2i})),  ε = ((-1)^{m+1} d | p),
 ```
 
-and `std = 1` for `n = 0`. The sign `ε` is the Legendre symbol of the *signed* determinant; the
-Conway–Sloane `p`-adic symbol records the Legendre symbol `(d | p)` of the determinant itself, and
-the two differ by `(-1 | p)^{m+1}`. The cross terms are half-integral powers of `p`, so `m_p(f)` is
-a real number that need not be rational.
+and $`\operatorname{std} = 1` for $`n = 0`. The sign $`\varepsilon` is the Legendre symbol of the
+_signed_ determinant; the Conway–Sloane $`p`-adic symbol records the Legendre symbol $`(d \mid p)`
+of the determinant itself, and the two differ by $`(-1 | p)^{m+1}`. The cross terms are
+half-integral powers of $`p`, so $`m_p(f)` is a real number that need not be rational.
 
-This file defines the standard `p`-mass (`TauCeti.conwaySloaneStdMass`) and the `p`-mass of a
-diagonal Jordan form `diag(uᵢ pᵏⁱ)` (`TauCeti.conwaySloanePMass`), and proves the dictionary to the
-local density `α_p` of `Matrix.localDensity`, the limit of
-`p^{-r n (n - 1) / 2} · #{X ∈ Mₙ(ℤ/pʳ) : Xᵀ A X ≡ A (mod pʳ)}`:
+This file defines the standard $`p`-mass ({forward}`TauCeti.conwaySloaneStdMass`) and the $`p`-mass
+of a diagonal Jordan form $`\operatorname{diag}(u_i(p^{ki}))`
+({forward}`TauCeti.conwaySloanePMass`), and proves the dictionary to the local density $`\alpha_p`
+of {name}`Matrix.localDensity`, the limit of
+$`p^{-r n (n - 1) / 2} \cdot \#\{X \in M_n(\mathbb{Z}/p^r) : X^T A X \equiv A \pmod{p^r}\}`:
 
-```text
+```
 m_p(f) · α_p(f) = p^{v_p(det f) (n + 1) / 2}.
 ```
 
-At a prime not dividing `2 det f` the valuation is `0` and this says `m_p(f) = α_p(f)⁻¹`, the
-inverse of the closed values of `α_p` recorded by the standard `p`-mass, so the factor `2 m_p(f)`
-of the mass formula is the normalized density `(α_p(f) / 2)⁻¹`. In general the power of
-`p` is the `p`-part of the factor `det(f)^{(n + 1) / 2}` of Siegel's form of the mass formula.
-Since `α_p` only depends on the isometry class of the lattice, so does `m_p`: two orthogonal bases
-of one form give the same `p`-mass.
+At a prime not dividing $`2 \det f` the valuation is $`0` and this says
+$`m_p(f) = \alpha_p(f)^{-1}`, the inverse of the closed values of $`\alpha_p` recorded by the
+standard $`p`-mass, so the factor $`2 m_p(f)` of the mass formula is the normalized density
+$`(\alpha_p(f) / 2)^{-1}`. In general the power of $`p` is the $`p`-part of the factor
+$`\det(f)^{(n + 1) / 2}` of Siegel's form of the mass formula. Since $`\alpha_p` only depends on the
+isometry class of the lattice, so does $`m_p`: two orthogonal bases of one form give the same
+$`p`-mass.
 
 ## Main definitions
 
-* `TauCeti.conwaySloaneStdMass p n d`: the standard `p`-mass of a unimodular `ℤ_p`-lattice of rank
-  `n` whose determinant reduces to `d` modulo `p`.
-* `TauCeti.conwaySloanePMass p u k`: the Conway–Sloane `p`-mass of the diagonal Jordan form
-  `diag(uᵢ pᵏⁱ)`.
+* {forward}`TauCeti.conwaySloaneStdMass` applied to $`p`, $`n` and $`d`: the standard $`p`-mass of a
+  unimodular $`\mathbb{Z}_p`-lattice of rank $`n` whose determinant reduces to $`d` modulo $`p`.
+* {forward}`TauCeti.conwaySloanePMass` applied to $`p`, $`u` and $`k`: the Conway–Sloane $`p`-mass
+  of the diagonal Jordan form $`\operatorname{diag}(u_i(p^{ki}))`.
 
 ## Main results
 
-* `TauCeti.conwaySloanePMass_def`, `TauCeti.conwaySloanePMass_zero`: the defining formula of the
-  `p`-mass, and its value on a unimodular diagonal form.
-* `TauCeti.conwaySloaneStdMass_mul_localDensity`: the standard `p`-mass of a unimodular Gram
-  matrix is the inverse of its local density.
-* `TauCeti.conwaySloanePMass_mul_localDensity_diagonal`: `m_p · α_p = p^{(n + 1) ∑ kᵢ / 2}` for
-  `diag(uᵢ pᵏⁱ)`.
-* `TauCeti.conwaySloanePMass_mul_localDensity_toMatrix`: the same identity for the Gram matrix,
-  in any basis, of a bilinear form over `ℤ_p` with an orthogonal basis of diagonal entries
-  `uᵢ pᵏⁱ`, with `∑ kᵢ` replaced by the valuation of the determinant.
-* `TauCeti.conwaySloanePMass_eq_of_iIsOrtho`: the `p`-mass does not depend on the orthogonal basis.
+* {forward}`TauCeti.conwaySloanePMass_def`, {forward}`TauCeti.conwaySloanePMass_zero`: the defining
+  formula of the $`p`-mass, and its value on a unimodular diagonal form.
+* {forward}`TauCeti.conwaySloaneStdMass_mul_localDensity`: the standard $`p`-mass of a unimodular
+  Gram matrix is the inverse of its local density.
+* {forward}`TauCeti.conwaySloanePMass_mul_localDensity_diagonal`:
+  $`m_p \cdot \alpha_p = p^{(n + 1) \sum k_i / 2}` for $`\operatorname{diag}(u_i(p^{ki}))`.
+* {forward}`TauCeti.conwaySloanePMass_mul_localDensity_toMatrix`: the same identity for the Gram
+  matrix, in any basis, of a bilinear form over $`\mathbb{Z}_p` with an orthogonal basis of diagonal
+  entries $`u_i p^{ki}`, with $`\sum k_i` replaced by the valuation of the determinant.
+* {forward}`TauCeti.conwaySloanePMass_eq_of_iIsOrtho`: the $`p`-mass does not depend on the
+  orthogonal basis.
 
 ## References
 
-* J. H. Conway, N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*, Proc. Roy.
-  Soc. London Ser. A 419 (1988), 259–285: the `p`-mass, its diagonal factors and cross terms, and
+* J. H. Conway, N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_, Proc. Roy.
+  Soc. London Ser. A 419 (1988), 259–285: the $`p`-mass, its diagonal factors and cross terms, and
   the standard mass, with §12 for the comparison with Siegel's local densities.
 -/
 
@@ -92,12 +99,12 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **The Conway–Sloane standard `p`-mass** of a unimodular `ℤ_p`-lattice of rank `n` whose Gram
-determinant reduces to `d` modulo `p`: it is `1` in rank `0`, and otherwise
-`1 / (2 ∏_{i=1}^{m} (1 - p^{-2i}))` in rank `2m + 1` and
-`1 / (2 (1 - ε p^{-(m+1)}) ∏_{i=1}^{m} (1 - p^{-2i}))` in rank `2m + 2`, where
-`ε = ((-1)^{m+1} d | p)`. For `p` odd it is the inverse of the local density
-(`TauCeti.conwaySloaneStdMass_mul_localDensity`). -/
+/-- *The Conway–Sloane standard {lean}`p`-mass* of a unimodular $`\mathbb{Z}_p`-lattice of rank
+{lean}`n` whose Gram determinant reduces to {lean}`d` modulo {lean}`p`: it is $`1` in rank $`0`, and
+otherwise $`1 / (2 \prod_{i=1}^m (1 - p^{-2i}))` in rank $`2m + 1` and
+$`1 / (2 (1 - \varepsilon p^{-(m+1)}) \prod_{i=1}^m (1 - p^{-2i}))` in rank $`2m + 2`, where
+$`\varepsilon = ((-1)^{m+1} d | p)`. For {lean}`p` odd it is the inverse of the local density
+({forward}`TauCeti.conwaySloaneStdMass_mul_localDensity`). -/
 noncomputable def conwaySloaneStdMass (n : ℕ) (d : ZMod p) : ℚ :=
   match n with
   | 0 => 1
@@ -110,20 +117,21 @@ noncomputable def conwaySloaneStdMass (n : ℕ) (d : ZMod p) : ℚ :=
 
 variable {p}
 
-/-- The standard `p`-mass in rank `0` is `1`. -/
+/-- The standard {lean}`p`-mass in rank $`0` is $`1`. -/
 @[simp]
 theorem conwaySloaneStdMass_zero (d : ZMod p) : conwaySloaneStdMass p 0 d = 1 := by
   simp [conwaySloaneStdMass]
 
-/-- The standard `p`-mass in odd rank `2m + 1` is `1 / (2 ∏_{i=1}^{m} (1 - p^{-2i}))`; it does
-not depend on the determinant. -/
+/-- The standard {lean}`p`-mass in odd rank $`2m + 1` is $`1 / (2 \prod_{i=1}^m (1 - p^{-2i}))`; it
+does not depend on the determinant. -/
 theorem conwaySloaneStdMass_two_mul_add_one (m : ℕ) (d : ZMod p) :
     conwaySloaneStdMass p (2 * m + 1) d =
       (2 * ∏ i ∈ range m, (1 - ((p : ℚ) ^ (2 * (i + 1)))⁻¹))⁻¹ := by
   simp [conwaySloaneStdMass]
 
-/-- The standard `p`-mass in even rank `2m + 2` is
-`1 / (2 (1 - ε p^{-(m+1)}) ∏_{i=1}^{m} (1 - p^{-2i}))`, with `ε = ((-1)^{m+1} d | p)`. -/
+/-- The standard {lean}`p`-mass in even rank $`2m + 2` is
+$`1 / (2 (1 - \varepsilon p^{-(m+1)}) \prod_{i=1}^m (1 - p^{-2i}))`, with
+$`\varepsilon = ((-1)^{m+1} d | p)`. -/
 theorem conwaySloaneStdMass_two_mul_add_two (m : ℕ) (d : ZMod p) :
     conwaySloaneStdMass p (2 * m + 2) d =
       (2 * (1 - quadraticChar (ZMod p) ((-1) ^ (m + 1) * d) * ((p : ℚ) ^ (m + 1))⁻¹) *
@@ -131,9 +139,10 @@ theorem conwaySloaneStdMass_two_mul_add_two (m : ℕ) (d : ZMod p) :
   have h : (2 * m + 1) / 2 = m := by omega
   simp [conwaySloaneStdMass, h]
 
-/-- **The standard `p`-mass is the inverse of the local density** of a unimodular lattice: for `p`
-odd and `A` a symmetric matrix over `ℤ_p` with unit determinant, `std_p(A) · α_p(A) = 1`, where
-`std_p(A)` is computed from the rank of `A` and the reduction of `det A` modulo `p`. -/
+/-- *The standard {lean}`p`-mass is the inverse of the local density* of a unimodular lattice: for
+{lean}`p` odd and {lean}`A` a symmetric matrix over $`\mathbb{Z}_p` with unit determinant,
+$`\operatorname{std}_p(A) \cdot \alpha_p(A) = 1`, where $`\operatorname{std}_p(A)` is computed from
+the rank of {lean}`A` and the reduction of {lean}`det A` modulo {lean}`p`. -/
 theorem conwaySloaneStdMass_mul_localDensity (hp : p ≠ 2) {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℤ_[p]} (hA : Aᵀ = A) (hdet : IsUnit A.det) :
     conwaySloaneStdMass p (Fintype.card n) (A.map PadicInt.toZMod).det * A.localDensity = 1 := by
@@ -156,24 +165,26 @@ theorem conwaySloaneStdMass_mul_localDensity (hp : p ≠ 2) {n : Type*} [Fintype
     exact inv_mul_cancel₀ hα
 
 variable (p) in
-/-- **The Conway–Sloane `p`-mass** of the diagonal Jordan form `diag(uᵢ pᵏⁱ)`, for units `uᵢ` of
-`ℤ_p`: the product over the scales `j` that occur of the standard `p`-masses of the unimodular
-constituents, of rank `#{i | kᵢ = j}` and determinant `∏_{kᵢ = j} uᵢ`, times the cross terms
-`∏_{j < j'} (p^{j'} / p^j)^{nⱼ n_{j'} / 2} = √p ^ ∑_{i, i'} (k_{i'} - kᵢ)⁺`.
+/-- *The Conway–Sloane {lean}`p`-mass* of the diagonal Jordan form
+$`\operatorname{diag}(u_i(p^{ki}))`, for units $`u_i` of $`\mathbb{Z}_p`: the product over the
+scales $`j` that occur of the standard {lean}`p`-masses of the unimodular constituents, of rank
+$`\#\{i \mid k_i = j\}` and determinant $`\prod_{k_i = j} u_i`, times the cross terms
+$`\prod_{j < j'} (p^{j'} / p^j)^{n_j n_{j'} / 2} = \sqrt{p}^{\sum_{i, i'} (k_{i'} - k_i)^+}`.
 
-This is Conway and Sloane's formula for `m_p` at an odd prime `p`, where it satisfies
-`m_p · α_p = p^{(n + 1) v_p(det) / 2}` (`TauCeti.conwaySloanePMass_mul_localDensity_toMatrix`).
-Their `2`-mass has different diagonal factors and an extra type factor, and is not this
-expression at `p = 2`. -/
+This is Conway and Sloane's formula for $`m_p` at an odd prime {lean}`p`, where it satisfies
+$`m_p \cdot \alpha_p = p^{(n + 1) v_p(\det) / 2}`
+({forward}`TauCeti.conwaySloanePMass_mul_localDensity_toMatrix`). Their $`2`-mass has different
+diagonal factors and an extra type factor, and is not this expression at $`p = 2`. -/
 noncomputable def conwaySloanePMass {ι : Type*} [Fintype ι] (u : ι → ℤ_[p]ˣ) (k : ι → ℕ) : ℝ :=
   (∏ j ∈ univ.image k,
       (conwaySloaneStdMass p #{i | k i = j} (∏ i with k i = j, PadicInt.toZMod (u i : ℤ_[p])) :
         ℝ)) *
     √(p : ℝ) ^ ∑ i, ∑ i', (k i' - k i)
 
-/-- The defining formula of the Conway–Sloane `p`-mass, the product of the standard `p`-masses of
-the unimodular constituents and of the cross terms. The body of `TauCeti.conwaySloanePMass` is not
-exposed to importing modules, so this is how they evaluate it. -/
+/-- The defining formula of the Conway–Sloane {lean}`p`-mass, the product of the standard
+{lean}`p`-masses of the unimodular constituents and of the cross terms. The body of
+{name}`TauCeti.conwaySloanePMass` is not exposed to importing modules, so this is how they evaluate
+it. -/
 theorem conwaySloanePMass_def {ι : Type*} [Fintype ι] (u : ι → ℤ_[p]ˣ) (k : ι → ℕ) :
     conwaySloanePMass p u k =
       (∏ j ∈ univ.image k,
@@ -182,8 +193,9 @@ theorem conwaySloanePMass_def {ι : Type*} [Fintype ι] (u : ι → ℤ_[p]ˣ) (
         √(p : ℝ) ^ ∑ i, ∑ i', (k i' - k i) := by
   rw [conwaySloanePMass]
 
-/-- The `p`-mass of a unimodular diagonal form `diag(uᵢ)` is the standard `p`-mass of its rank
-and of the reduction of `∏ uᵢ` modulo `p`: it has a single constituent and no cross terms. -/
+/-- The {lean}`p`-mass of a unimodular diagonal form $`\operatorname{diag}(u_i)` is the standard
+{lean}`p`-mass of its rank and of the reduction of $`\prod u_i` modulo {lean}`p`: it has a single
+constituent and no cross terms. -/
 @[simp]
 theorem conwaySloanePMass_zero {ι : Type*} [Fintype ι] (u : ι → ℤ_[p]ˣ) :
     conwaySloanePMass p u 0 =
@@ -194,10 +206,11 @@ theorem conwaySloanePMass_zero {ι : Type*} [Fintype ι] (u : ι → ℤ_[p]ˣ) 
   · have himage : univ.image (0 : ι → ℕ) = {0} := image_const univ_nonempty 0
     simp [himage]
 
-/-- **The Conway–Sloane dictionary at an odd prime, for a diagonal Jordan form.** For `p` odd,
-units `uᵢ` of `ℤ_p` and exponents `kᵢ`, the `p`-mass and the local density of the diagonal Gram
-matrix with entries `uᵢ pᵏⁱ` satisfy `m_p · α_p = p^{(n + 1) ∑ kᵢ / 2}`, where `n` is the rank and
-`∑ kᵢ` is the valuation of the determinant. -/
+/-- *The Conway–Sloane dictionary at an odd prime, for a diagonal Jordan form.* For {lean}`p` odd,
+units $`u_i` of $`\mathbb{Z}_p` and exponents $`k_i`, the {lean}`p`-mass and the local density of
+the diagonal Gram matrix with entries $`u_i p^{ki}` satisfy
+$`m_p \cdot \alpha_p = p^{(n + 1) \sum k_i / 2}`, where $`n` is the rank and $`\sum k_i` is the
+valuation of the determinant. -/
 theorem conwaySloanePMass_mul_localDensity_diagonal (hp : p ≠ 2) {ι : Type*} [Fintype ι]
     [DecidableEq ι] (u : ι → ℤ_[p]ˣ) (k : ι → ℕ) :
     conwaySloanePMass p u k *
@@ -230,11 +243,11 @@ open LinearMap.BilinForm Module
 
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[p] M]
 
-/-- **The Conway–Sloane dictionary at an odd prime.** Let `B` be a bilinear form over `ℤ_p`, `p`
-odd, with an orthogonal basis `b₀` whose diagonal entries are `B (b₀ i) (b₀ i) = uᵢ pᵏⁱ`. Then the
-Gram matrix `A` of `B` in every basis `b`, with any index type, satisfies
-`m_p · α_p(A) = p^{(n + 1) v_p(det A) / 2}`, where `m_p` is the Conway–Sloane `p`-mass of the
-Jordan data `(uᵢ, kᵢ)` and `n` is the rank. -/
+/-- *The Conway–Sloane dictionary at an odd prime.* Let {lean}`B` be a bilinear form over
+$`\mathbb{Z}_p`, {lean}`p` odd, with an orthogonal basis {lean}`b₀` whose diagonal entries are
+$`B(b_0(i), b_0(i)) = u_i p^{k_i}`. Then the Gram matrix $`A` of {lean}`B` in every basis {lean}`b`,
+with any index type, satisfies $`m_p \cdot \alpha_p(A) = p^{(n + 1) v_p(\det A) / 2}`, where $`m_p`
+is the Conway–Sloane {lean}`p`-mass of the Jordan data $`(u_i, k_i)` and $`n` is the rank. -/
 theorem conwaySloanePMass_mul_localDensity_toMatrix (hp : p ≠ 2) {ι : Type*} [Fintype ι]
     {B : BilinForm ℤ_[p] M} {b₀ : Basis ι ℤ_[p] M} (hb₀ : B.iIsOrtho b₀)
     {u : ι → ℤ_[p]ˣ} {k : ι → ℕ} (hu : ∀ i, B (b₀ i) (b₀ i) = u i * (p : ℤ_[p]) ^ k i)
@@ -246,9 +259,10 @@ theorem conwaySloanePMass_mul_localDensity_toMatrix (hp : p ≠ 2) {ι : Type*} 
     ← localDensity_diagonal_unit_mul_pow hp u k, ← Fintype.card_congr (b₀.indexEquiv b)]
   exact conwaySloanePMass_mul_localDensity_diagonal hp u k
 
-/-- **The Conway–Sloane `p`-mass is an invariant of the form**: at an odd prime, two orthogonal
-bases of one bilinear form over `ℤ_p`, with diagonal entries `uᵢ pᵏⁱ` and `u'ᵢ p^{k'ᵢ}`, give the
-same `p`-mass, although the Jordan data `(uᵢ, kᵢ)` and `(u'ᵢ, k'ᵢ)` themselves need not agree. -/
+/-- *The Conway–Sloane {lean}`p`-mass is an invariant of the form*: at an odd prime, two orthogonal
+bases of one bilinear form over $`\mathbb{Z}_p`, with diagonal entries $`u_i p^{ki}` and
+$`u'_i p^{k'_i}`, give the same {lean}`p`-mass, although the Jordan data $`(u_i, k_i)` and
+$`(u'_i, k'_i)` themselves need not agree. -/
 theorem conwaySloanePMass_eq_of_iIsOrtho (hp : p ≠ 2) {ι : Type*} [Fintype ι]
     {B : BilinForm ℤ_[p] M} {b₀ : Basis ι ℤ_[p] M} (hb₀ : B.iIsOrtho b₀) {u : ι → ℤ_[p]ˣ}
     {k : ι → ℕ} (hu : ∀ i, B (b₀ i) (b₀ i) = u i * (p : ℤ_[p]) ^ k i) {κ : Type*} [Fintype κ]

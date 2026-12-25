@@ -12,78 +12,85 @@ import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.LinearAlgebra.Basis.RangeSpan
 import TauCeti.Logic.Equiv.Set
 import TauCeti.NumberTheory.Padics.RatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local stabilizers of an integral lattice
 
-Let `L` be an integral lattice in a rational vector space `V`, with norm form `Q(x) = B(x, x)`.
-At a prime `p`, the completed rational space `V_p = ℚ_p ⊗[ℚ] V` contains the image of the integral
-localization `L_p = ℤ_p ⊗[ℤ] L` under the canonical injection
-`TauCeti.IntegralLattice.localizationToCompletion`. The **local stabilizer** of `L` at `p` is
+Let $`L` be an integral lattice in a rational vector space $`V`, with norm form $`Q(x) = B(x, x)`.
+At a prime $`p`, the completed rational space $`V_p = \mathbb{Q}_p \otimes_{\mathbb{Q}} V` contains
+the image of the integral localization $`L_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} L` under the
+canonical injection {name}`TauCeti.IntegralLattice.localizationToCompletion`. The *local stabilizer*
+of $`L` at $`p` is
 
-```text
+```
 K_p(L) = {g ∈ O(V_p) : g L_p = L_p},
 ```
 
-the isometries of the completed space which, together with their inverses, map the image of
-`L_p` into itself. Its intersection with `SO(V_p)` is the proper local stabilizer `K_p⁺(L)`.
-These are the compact open subgroups that cut the adelic orthogonal group down to the class set
-of the genus of `L`.
+the isometries of the completed space which, together with their inverses, map the image of $`L_p`
+into itself. Its intersection with $`\operatorname{SO}(V_p)` is the proper local stabilizer
+$`K_p^+(L)`. These are the compact open subgroups that cut the adelic orthogonal group down to the
+class set of the genus of $`L`.
 
-In a `ℤ`-basis `e` of `L`, which is also a `ℚ`-basis of `V`, the image of `L_p` consists of the
-vectors whose coordinates are `p`-adic integers. So `K_p(L)` is the subgroup of isometries whose
-matrices in `e`, and those of their inverses, have entries in `ℤ_p`
-(`TauCeti.IntegralLattice.localStabilizer_eq_integralOrthogonalSubgroup`). This identifies it with
-the integral orthogonal subgroup of `e`, which makes it compact and open, and shows that it agrees
-with the integral orthogonal subgroup of any fixed rational basis at almost every prime.
+In a $`\mathbb{Z}`-basis $`e` of $`L`, which is also a $`\mathbb{Q}`-basis of $`V`, the image of
+$`L_p` consists of the vectors whose coordinates are $`p`-adic integers. So $`K_p(L)` is the
+subgroup of isometries whose matrices in $`e`, and those of their inverses, have entries in
+$`\mathbb{Z}_p` ({forward}`TauCeti.IntegralLattice.localStabilizer_eq_integralOrthogonalSubgroup`).
+This identifies it with the integral orthogonal subgroup of $`e`, which makes it compact and open,
+and shows that it agrees with the integral orthogonal subgroup of any fixed rational basis at almost
+every prime.
 
-A rational isometry `g` of `V` lies in `K_p(L)` at every prime exactly when it preserves `L`
-(`TauCeti.IntegralLattice.forall_orthogonalGroupBaseChange_mem_localStabilizer_iff`). Indeed both
-conditions say that the matrices of `g` and `g⁻¹` in `e` have integral entries, and a rational
-number is an integer exactly when it is a `p`-adic integer at every prime. So the rational
-isometries lying in `∏_p K_p(L)` are exactly the isometries of `L`: this is the stabilizer of the
-base point in the dictionary between the classes in the genus of `L` and the finite adelic double
-cosets `O(V)(ℚ) \ O(V)(𝔸_f) / ∏_p K_p(L)`.
+A rational isometry $`g` of $`V` lies in $`K_p(L)` at every prime exactly when it preserves $`L`
+({forward}`TauCeti.IntegralLattice.forall_orthogonalGroupBaseChange_mem_localStabilizer_iff`).
+Indeed both conditions say that the matrices of $`g` and $`g^{-1}` in $`e` have integral entries,
+and a rational number is an integer exactly when it is a $`p`-adic integer at every prime. So the
+rational isometries lying in $`\prod_p K_p(L)` are exactly the isometries of $`L`: this is the
+stabilizer of the base point in the dictionary between the classes in the genus of $`L` and the
+finite adelic double cosets $`O(V)(\mathbb{Q}) \backslash O(V)(\mathbb{A}_f) / \prod_p K_p(L)`.
 
 For a nondegenerate lattice, the local stabilizers are the orthogonal reference subgroups of a
-compatible compact-open tuple `TauCeti.IntegralLattice.orthogonalCompactOpens`. Its finite adelic
-double cosets are the class sets `O(V)(ℚ) \ O(V)(𝔸_f) / ∏_p K_p(L)` and
-`SO(V)(ℚ) \ SO(V)(𝔸_f) / ∏_p K_p⁺(L)` on which the adelic description of the genus is stated; the
-comparison of these double cosets with the classes in the genus is not done here.
+compatible compact-open tuple {forward}`TauCeti.IntegralLattice.orthogonalCompactOpens`. Its finite
+adelic double cosets are the class sets
+$`O(V)(\mathbb{Q}) \backslash O(V)(\mathbb{A}_f) / \prod_p K_p(L)` and
+$`SO(V)(\mathbb{Q}) \backslash SO(V)(\mathbb{A}_f) / \prod_p K_p^+(L)` on which the adelic
+description of the genus is stated; the comparison of these double cosets with the classes in the
+genus is not done here.
 
 The orthogonal groups in which these stabilizers live are those of the norm forms, but since the
-forms are symmetric over fields in which `2` is invertible they are the isometry groups of the
-rational form of `L` and of its completions (`TauCeti.IntegralLattice.orthogonalGroup_norm` and
-`TauCeti.IntegralLattice.orthogonalGroup_norm_baseChange`).
+forms are symmetric over fields in which $`2` is invertible they are the isometry groups of the
+rational form of $`L` and of its completions ({name}`TauCeti.IntegralLattice.orthogonalGroup_norm`
+and {name}`TauCeti.IntegralLattice.orthogonalGroup_norm_baseChange`).
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.localStabilizer`: the local stabilizer `K_p(L)`.
-* `TauCeti.IntegralLattice.localTranslate`: the image `k L_p` of `L_p` under an isometry `k`
-  of `V_p`.
-* `TauCeti.IntegralLattice.orthogonalCompactOpens`: for a nondegenerate lattice, the compatible
-  compact-open tuple whose orthogonal reference subgroups are the local stabilizers.
+* {forward}`TauCeti.IntegralLattice.localStabilizer`: the local stabilizer $`K_p(L)`.
+* {forward}`TauCeti.IntegralLattice.localTranslate`: the image $`k L_p` of $`L_p` under an isometry
+  $`k` of $`V_p`.
+* {forward}`TauCeti.IntegralLattice.orthogonalCompactOpens`: for a nondegenerate lattice, the
+  compatible compact-open tuple whose orthogonal reference subgroups are the local stabilizers.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.mem_localStabilizer_iff`: `g ∈ K_p(L)` exactly when `g` maps the image
-  of `L_p` onto itself.
-* `TauCeti.IntegralLattice.mem_localStabilizer_iff_localTranslate_eq`: `g ∈ K_p(L)` exactly when
-  `g` maps the localization `L_p` onto itself.
-* `TauCeti.IntegralLattice.localStabilizer_eq_integralOrthogonalSubgroup`: in any basis of `L`,
-  the local stabilizer is the integral orthogonal subgroup.
-* `TauCeti.IntegralLattice.isOpen_localStabilizer`,
-  `TauCeti.IntegralLattice.isCompact_localStabilizer`: `K_p(L)` is compact and open.
-* `TauCeti.IntegralLattice.eventually_localStabilizer_eq`: for a fixed rational basis of `V`,
-  `K_p(L)` is its integral orthogonal subgroup at almost every prime.
-* `TauCeti.IntegralLattice.forall_orthogonalGroupBaseChange_mem_localStabilizer_iff`: a rational
-  isometry lies in every local stabilizer exactly when it preserves `L`.
+* {forward}`TauCeti.IntegralLattice.mem_localStabilizer_iff`: $`g \in K_p(L)` exactly when $`g` maps
+  the image of $`L_p` onto itself.
+* {forward}`TauCeti.IntegralLattice.mem_localStabilizer_iff_localTranslate_eq`: $`g \in K_p(L)`
+  exactly when $`g` maps the localization $`L_p` onto itself.
+* {forward}`TauCeti.IntegralLattice.localStabilizer_eq_integralOrthogonalSubgroup`: in any basis of
+  $`L`, the local stabilizer is the integral orthogonal subgroup.
+* {forward}`TauCeti.IntegralLattice.isOpen_localStabilizer`,
+  {forward}`TauCeti.IntegralLattice.isCompact_localStabilizer`: $`K_p(L)` is compact and open.
+* {forward}`TauCeti.IntegralLattice.eventually_localStabilizer_eq`: for a fixed rational basis of
+  $`V`, $`K_p(L)` is its integral orthogonal subgroup at almost every prime.
+* {forward}`TauCeti.IntegralLattice.forall_orthogonalGroupBaseChange_mem_localStabilizer_iff`: a
+  rational isometry lies in every local stabilizer exactly when it preserves $`L`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §§101–102, for the stabilizers of a
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §§101–102, for the stabilizers of a
   lattice in the local orthogonal groups and the adelic description of the genus.
-* M. Kneser, *Quadratische Formen* (2002), §§21–22.
+* M. Kneser, _Quadratische Formen_ (2002), §§21–22.
 -/
 
 public section
@@ -101,8 +108,8 @@ section Stabilizer
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **The local stabilizer** `K_p(L)` of an integral lattice at a prime `p`: the isometries of the
-completed rational space `V_p` which map the image of the integral localization `L_p` onto
+/-- *The local stabilizer* $`K_p(L)` of an integral lattice at a prime {lean}`p`: the isometries of
+the completed rational space $`V_p` which map the image of the integral localization $`L_p` onto
 itself. -/
 def localStabilizer : Subgroup (orthogonalGroup (L.norm.baseChange ℚ_[p])) where
   carrier := {g | ∀ x, (g : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V) x ∈
@@ -115,7 +122,7 @@ def localStabilizer : Subgroup (orthogonalGroup (L.norm.baseChange ℚ_[p])) whe
     simp
 
 variable {L p} in
-/-- An isometry of `V_p` lies in `K_p(L)` exactly when it maps the image of `L_p` onto itself. -/
+/-- An isometry of $`V_p` lies in $`K_p(L)` exactly when it maps the image of $`L_p` onto itself. -/
 @[simp]
 theorem mem_localStabilizer_iff {g : orthogonalGroup (L.norm.baseChange ℚ_[p])} :
     g ∈ L.localStabilizer p ↔ ∀ x, (g : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V) x ∈
@@ -123,19 +130,20 @@ theorem mem_localStabilizer_iff {g : orthogonalGroup (L.norm.baseChange ℚ_[p])
         x ∈ LinearMap.range (L.localizationToCompletion p) :=
   Iff.rfl
 
-/-- The image `k L_p ⊆ V_p` of the localization `L_p` under an isometry `k` of `V_p`. -/
+/-- The image $`k L_p \subseteq V_p` of the localization $`L_p` under an isometry {lean}`k` of
+$`V_p`. -/
 noncomputable def localTranslate (k : orthogonalGroup (L.norm.baseChange ℚ_[p])) :
     Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V) :=
   (L.carrier.padicLocalization p).map
     ((k : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V).restrictScalars ℤ_[p]).toLinearMap
 
-/-- The image `k L_p` of the full lattice `L_p` is a full lattice in `V_p`. -/
+/-- The image $`k L_p` of the full lattice $`L_p` is a full lattice in $`V_p`. -/
 instance isFullLattice_localTranslate (k : orthogonalGroup (L.norm.baseChange ℚ_[p])) :
     (L.localTranslate p k).IsFullLattice ℚ_[p] :=
   Submodule.isFullLattice_map _ _ (k : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V).surjective
 
 variable {L p} in
-/-- A vector lies in `k L_p` exactly when its preimage under `k` lies in `L_p`. -/
+/-- A vector lies in $`k L_p` exactly when its preimage under {lean}`k` lies in $`L_p`. -/
 @[simp]
 theorem mem_localTranslate_iff {k : orthogonalGroup (L.norm.baseChange ℚ_[p])}
     {x : ℚ_[p] ⊗[ℚ] V} : x ∈ L.localTranslate p k ↔
@@ -143,7 +151,8 @@ theorem mem_localTranslate_iff {k : orthogonalGroup (L.norm.baseChange ℚ_[p])}
   Submodule.mem_map_equiv _
 
 variable {L p} in
-/-- The image `k x` lies in `k L_p` exactly when `x` lies in `L_p`. -/
+/-- The image {lean}`(k : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V) x` lies in $`k L_p` exactly when
+{lean}`x` lies in $`L_p`. -/
 theorem apply_mem_localTranslate_iff {k : orthogonalGroup (L.norm.baseChange ℚ_[p])}
     {x : ℚ_[p] ⊗[ℚ] V} :
     (k : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V) x ∈ L.localTranslate p k ↔
@@ -151,23 +160,23 @@ theorem apply_mem_localTranslate_iff {k : orthogonalGroup (L.norm.baseChange ℚ
   rw [mem_localTranslate_iff, LinearEquiv.symm_apply_apply]
 
 variable {L p} in
-/-- An isometry `k` of `V_p` carries `L_p` onto `N` exactly when `k x ∈ N ↔ x ∈ L_p` for
-every `x`. -/
+/-- An isometry {lean}`k` of $`V_p` carries $`L_p` onto {lean}`N` exactly when
+$`k x \in N \leftrightarrow x \in L_p` for every $`x`. -/
 theorem localTranslate_eq_iff {k : orthogonalGroup (L.norm.baseChange ℚ_[p])}
     {N : Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)} :
     L.localTranslate p k = N ↔ ∀ x, (k : ℚ_[p] ⊗[ℚ] V ≃ₗ[ℚ_[p]] ℚ_[p] ⊗[ℚ] V) x ∈ N ↔
       x ∈ L.carrier.padicLocalization p :=
   Submodule.map_equiv_eq_iff
 
-/-- An isometry `k` of `V_p` lies in `K_p(L)` exactly when it carries the localization `L_p`
-onto itself. -/
+/-- An isometry {lean}`k` of $`V_p` lies in $`K_p(L)` exactly when it carries the localization
+$`L_p` onto itself. -/
 theorem mem_localStabilizer_iff_localTranslate_eq {k : orthogonalGroup (L.norm.baseChange ℚ_[p])} :
     k ∈ L.localStabilizer p ↔ L.localTranslate p k = L.carrier.padicLocalization p := by
   rw [localTranslate_eq_iff, mem_localStabilizer_iff, L.range_localizationToCompletion]
 
-/-- **The local stabilizer is an integral orthogonal subgroup.** In the rational basis of any basis
-`e` of `L`, the local stabilizer `K_p(L)` consists of the isometries whose matrices, and those of
-their inverses, have `p`-adic integral entries. -/
+/-- *The local stabilizer is an integral orthogonal subgroup.* In the rational basis of any basis
+{lean}`e` of {lean}`L`, the local stabilizer $`K_p(L)` consists of the isometries whose matrices,
+and those of their inverses, have {lean}`p`-adic integral entries. -/
 theorem localStabilizer_eq_integralOrthogonalSubgroup {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : Basis ι ℤ L) :
     L.localStabilizer p =
@@ -189,22 +198,22 @@ theorem localStabilizer_eq_integralOrthogonalSubgroup {ι : Type*} [Fintype ι] 
   -- The two sides now differ only in binder annotations.
   exact Iff.rfl
 
-/-- The local stabilizer of `L` is open in the local orthogonal group. -/
+/-- The local stabilizer of {lean}`L` is open in the local orthogonal group. -/
 theorem isOpen_localStabilizer :
     IsOpen (L.localStabilizer p : Set (orthogonalGroup (L.norm.baseChange ℚ_[p]))) := by
   classical
   rw [L.localStabilizer_eq_integralOrthogonalSubgroup p (Free.chooseBasis ℤ L)]
   exact isOpen_integralOrthogonalSubgroup _ _
 
-/-- The local stabilizer of `L` is compact. -/
+/-- The local stabilizer of {lean}`L` is compact. -/
 theorem isCompact_localStabilizer :
     IsCompact (L.localStabilizer p : Set (orthogonalGroup (L.norm.baseChange ℚ_[p]))) := by
   classical
   rw [L.localStabilizer_eq_integralOrthogonalSubgroup p (Free.chooseBasis ℤ L)]
   exact isCompact_integralOrthogonalSubgroup _ _
 
-/-- For a fixed rational basis `b` of `V`, the local stabilizer of `L` is the integral orthogonal
-subgroup of `b` at almost every prime. -/
+/-- For a fixed rational basis {lean}`b` of {lean}`V`, the local stabilizer of {lean}`L` is the
+integral orthogonal subgroup of {lean}`b` at almost every prime. -/
 theorem eventually_localStabilizer_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℚ V) :
     ∀ᶠ p : Nat.Primes in cofinite,
       L.localStabilizer p =
@@ -215,8 +224,8 @@ theorem eventually_localStabilizer_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [L.localStabilizer_eq_integralOrthogonalSubgroup p (Free.chooseBasis ℤ L)]
   exact hp
 
-/-- **A rational isometry preserves `L` exactly when it lies in every local stabilizer.** The
-rational isometries in `∏_p K_p(L)` are therefore the isometries of `L`. -/
+/-- *A rational isometry preserves {lean}`L` exactly when it lies in every local stabilizer.* The
+rational isometries in $`\prod_p K_p(L)` are therefore the isometries of {lean}`L`. -/
 theorem forall_orthogonalGroupBaseChange_mem_localStabilizer_iff (g : orthogonalGroup L.norm) :
     (∀ p : Nat.Primes, orthogonalGroupBaseChange (A := ℚ_[p]) L.norm g ∈ L.localStabilizer p) ↔
       ∀ x, (g : V ≃ₗ[ℚ] V) x ∈ L.carrier ↔ x ∈ L.carrier := by
@@ -261,15 +270,16 @@ end Stabilizer
 section CompactOpens
 
 /-- The compatible compact-open tuple of a nondegenerate integral lattice: the integral family of a
-basis of `L`, whose orthogonal reference subgroups are the local stabilizers `K_p(L)`
-(`TauCeti.IntegralLattice.orthogonalCompactOpens_orthogonal`) and whose derived special orthogonal
-subgroups are the proper local stabilizers `K_p⁺(L) = K_p(L) ∩ SO(V_p)`. -/
+basis of {lean}`L`, whose orthogonal reference subgroups are the local stabilizers $`K_p(L)`
+({forward}`TauCeti.IntegralLattice.orthogonalCompactOpens_orthogonal`) and whose derived special
+orthogonal subgroups are the proper local stabilizers
+$`K_p^+(L) = K_p(L) \cap \operatorname{SO}(V_p)`. -/
 noncomputable def orthogonalCompactOpens [L.IsNondegenerate] : OrthogonalCompactOpens L.norm := by
   classical
   have := L.finiteDimensional
   exact OrthogonalCompactOpens.integral L.norm L.nondegenerate_norm L.rationalBasis
 
-/-- The orthogonal reference subgroups of the compact-open tuple of `L` are its local
+/-- The orthogonal reference subgroups of the compact-open tuple of {lean}`L` are its local
 stabilizers. -/
 @[simp]
 theorem orthogonalCompactOpens_orthogonal [L.IsNondegenerate] (p : Nat.Primes) :

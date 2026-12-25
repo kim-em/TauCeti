@@ -14,59 +14,68 @@ import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IdealLattice
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Integral
 import TauCeti.NumberTheory.NumberField.Units.Dirichlet
 import TauCeti.RingTheory.FractionalIdeal.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial zeta function of an ideal class as a sum over the fundamental cone
 
-Let `J` be a nonzero integral ideal of a number field `K`, and let `𝔎` be the ideal class of `J⁻¹`.
-The integral ideals of `𝔎` are the ideals `𝔟` with `𝔟 J` principal, and `𝔟 ↦ 𝔟 J` matches them
-with the principal ideals `(a)` divisible by `J`, that is with the nonzero `a ∈ J` up to units.
-Mathlib's fundamental cone is a fundamental domain for the units modulo torsion, so each such
-ideal has exactly `w = #μ(K)` generators in the cone. Since `N(𝔟 J) = N(𝔟) N(J)` and
-`N((a)) = |N(a)|`, the partial zeta function of `𝔎` is, for `Re s > 1`,
+Let $`J` be a nonzero integral ideal of a number field $`K`, and let $`\mathfrak{K}` be the ideal
+class of $`J^{-1}`. The integral ideals of $`\mathfrak{K}` are the ideals $`\mathfrak{b}` with
+$`\mathfrak{b} J` principal, and $`\mathfrak{b} \mapsto \mathfrak{b} J` matches them with the
+principal ideals $`(a)` divisible by $`J`, that is with the nonzero $`a \in J` up to units.
+Mathlib's fundamental cone is a fundamental domain for the units modulo torsion, so each such ideal
+has exactly $`w = \#\mu(K)` generators in the cone. Since
+$`N(\mathfrak{b} J) = N(\mathfrak{b}) N(J)` and $`N((a)) = |N(a)|`, the partial zeta function of
+$`\mathfrak{K}` is, for $`\operatorname{Re} s > 1`,
 
-`ζ(𝔎, s) = ∑_{𝔟 ∈ 𝔎} N(𝔟)^(-s) = N(J)^s / w · ∑_{x ∈ σ(J) ∩ cone} |N(x)|^(-s)`
+$`\zeta(\mathfrak{K}, s) = \sum_{\mathfrak{b} \in \mathfrak{K}} N(\mathfrak{b})^{-s} = N(J)^s / w \cdot \sum_{x \in \sigma(J) \cap \operatorname{cone}} |N(x)|^{-s}`
 
-(`LSeries_rayClassCoeff_one_eq_tsum_idealSet`), where `σ(J) ∩ cone` is Mathlib's
-`NumberField.mixedEmbedding.fundamentalCone.idealSet K J`. This is Neukirch's (5.3)–(5.4): it turns
-the Dirichlet series of an ideal class into a sum over the points of a lattice in a fundamental
-domain for the units, which is the sum that the theta series of that lattice, integrated over a
-fundamental domain on the norm-one hypersurface, produces in Hecke's proof of the functional
-equation. Here `ζ(𝔎, s)` is the Dirichlet series of the class indicator
-`rayClassCoeff (Modulus.one K) c`, the ray class `c` of the trivial modulus being the class of
-`J⁻¹`.
+({forward (full := TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum_idealSet)}`LSeries_rayClassCoeff_one_eq_tsum_idealSet`),
+where $`\sigma(J) \cap \operatorname{cone}` is Mathlib's
+{name}`NumberField.mixedEmbedding.fundamentalCone.idealSet` applied to $`K` and $`J`. This is
+Neukirch's (5.3)–(5.4): it turns the Dirichlet series of an ideal class into a sum over the points
+of a lattice in a fundamental domain for the units, which is the sum that the theta series of that
+lattice, integrated over a fundamental domain on the norm-one hypersurface, produces in Hecke's
+proof of the functional equation. Here $`\zeta(\mathfrak{K}, s)` is the Dirichlet series of the
+class indicator {name (full := TauCeti.LFunctions.rayClassCoeff)}`rayClassCoeff` of $`c` for the
+trivial modulus {name (full := TauCeti.GlobalNumberFields.Modulus.one)}`Modulus.one`, the ray
+class $`c` of the trivial modulus being the class of $`J^{-1}`.
 
 The restriction to the cone, or to some other fundamental domain for the units, cannot be dropped.
 In positive unit rank every nonzero element of an ideal has infinitely many distinct unit multiples
-in that ideal, all generating the same principal ideal, so the sum of `N((a))^(-s)` over all
-nonzero `a` of a nonzero ideal does not converge for any `s`
-(`NumberField.Units.not_summable_absNorm_of_rank_pos`). A construction that sums over all the
+in that ideal, all generating the same principal ideal, so the sum of $`N((a))^{-s}` over all
+nonzero $`a` of a nonzero ideal does not converge for any $`s`
+({name}`NumberField.Units.not_summable_absNorm_of_rank_pos`). A construction that sums over all the
 points of the lattice, such as the radial Mellin transform of the theta series with a single
 parameter, therefore cannot produce a partial zeta function once the unit rank is positive.
 
 ## Main results
 
-* `TauCeti.LFunctions.hasSum_norm_cpow_idealLattice_fundamentalCone` and
-  `TauCeti.LFunctions.tsum_absNorm_cpow_eq_mul_tsum_idealLattice_fundamentalCone`: for an
-  invertible fractional ideal `I` and `Re s > 1`, the sum of `|N(x)|^(-s)` over the points of
-  `idealLattice K I` in `fundamentalCone K` is `w N(I)^(-s)` times the sum of `N(𝔟)^(-s)` over the
-  nonzero integral ideals `𝔟` of class `[I]⁻¹`.
-* `TauCeti.LFunctions.hasSum_norm_cpow_idealSet`: the integral-ideal specialization over
-  `idealSet K J`.
-* `TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup` and
-  `TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum`: the Dirichlet series of a trivial-modulus
-  ray class as a sum over ideals in its class.
-* `TauCeti.LFunctions.sum_tsum_mk0_eq_dedekindZeta`: the partial zeta functions of the ideal
-  classes sum to the Dedekind zeta function.
-* `TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum_idealSet`: Neukirch's (5.3)–(5.4), the
-  Dirichlet series of the class of `J⁻¹` as a sum over the points of `J` in the fundamental cone.
-* `TauCeti.LFunctions.hasSum_norm_cpow_fundamentalCone_inter_idealLattice`: the same for an
-  invertible fractional ideal `I`, as the sum of `|N(x)|^(-s)` over the points of the lattice of
-  `I` in the fundamental cone.
+* {forward}`TauCeti.LFunctions.hasSum_norm_cpow_idealLattice_fundamentalCone` and
+  {forward}`TauCeti.LFunctions.tsum_absNorm_cpow_eq_mul_tsum_idealLattice_fundamentalCone`: for an
+  invertible fractional ideal $`I` and $`\operatorname{Re} s > 1`, the sum of $`|N(x)|^{-s}` over
+  the points of $`\operatorname{idealLattice}(K, I)` in $`\operatorname{fundamentalCone}(K)` is
+  $`w N(I)^{-s}` times the sum of $`N(\mathfrak{b})^{-s}` over the nonzero integral ideals
+  $`\mathfrak{b}` of class $`[I]^{-1}`.
+* {forward}`TauCeti.LFunctions.hasSum_norm_cpow_idealSet`: the integral-ideal specialization over
+  $`\operatorname{idealSet}(K, J)`.
+* {forward}`TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup` and
+  {forward}`TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum`: the Dirichlet series of a
+  trivial-modulus ray class as a sum over ideals in its class.
+* {forward}`TauCeti.LFunctions.sum_tsum_mk0_eq_dedekindZeta`: the partial zeta functions of the
+  ideal classes sum to the Dedekind zeta function.
+* {forward}`TauCeti.LFunctions.LSeries_rayClassCoeff_one_eq_tsum_idealSet`: Neukirch's (5.3)–(5.4),
+  the Dirichlet series of the class of $`J^{-1}` as a sum over the points of $`J` in the fundamental
+  cone.
+* {forward}`TauCeti.LFunctions.hasSum_norm_cpow_fundamentalCone_inter_idealLattice`: the same for an
+  invertible fractional ideal $`I`, as the sum of $`|N(x)|^{-s}` over the points of the lattice of
+  $`I` in the fundamental cone.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, (5.3) and (5.4).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, (5.3) and (5.4).
 -/
 
 public section
@@ -81,9 +90,9 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Sum over the fundamental-cone points of a fractional-ideal lattice -/
 
-/-- **Sum of `|N(x)|^(-s)` over the points of an ideal lattice in `fundamentalCone K`.** For
-`Re s > 1`, the fundamental-cone lattice sum of an invertible fractional ideal `I` is
-`w N(I)^(-s)` times the ideal sum over `[I]⁻¹`. -/
+/-- *Sum of $`|N(x)|^{-s}` over the points of an ideal lattice in {lean}`fundamentalCone K`.* For
+$`\operatorname{Re} s > 1`, the fundamental-cone lattice sum of an invertible fractional ideal
+{lean}`I` is $`w N(I)^{-s}` times the ideal sum over $`[I]^{-1}`. -/
 theorem hasSum_norm_cpow_idealLattice_fundamentalCone (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun x : {x : idealLattice K I // (x : mixedSpace K) ∈ fundamentalCone K} ↦
@@ -123,8 +132,9 @@ theorem hasSum_norm_cpow_idealLattice_fundamentalCone (I : (FractionalIdeal (�
     Complex.ofReal_ratCast, mul_one]
   simp only [F, mul_comm]
 
-/-- **Ideal-class sum in `[I]⁻¹` as a sum over `idealLattice K I ∩ fundamentalCone K`** for
-`Re s > 1`, Neukirch (5.3)–(5.4). -/
+/-- *Ideal-class sum in $`[I]^{-1}` as a sum over
+$`\operatorname{idealLattice}(K, I) \cap \operatorname{fundamentalCone}(K)`* for
+$`\operatorname{Re} s > 1`, Neukirch (5.3)–(5.4). -/
 theorem tsum_absNorm_cpow_eq_mul_tsum_idealLattice_fundamentalCone
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {s : ℂ} (hs : 1 < s.re) :
     (∑' 𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk K I)⁻¹},
@@ -142,7 +152,7 @@ theorem tsum_absNorm_cpow_eq_mul_tsum_idealLattice_fundamentalCone
   rw [(hasSum_norm_cpow_idealLattice_fundamentalCone I hs).tsum_eq, Complex.cpow_neg]
   field_simp
 
-/-! ### The ideals of the class of `J⁻¹` -/
+/-! ### The ideals of the class of $`J^{-1}` -/
 
 private theorem tsum_mk0_eq_inv_mk0 (J : (Ideal (𝓞 K))⁰) (s : ℂ) :
     (∑' 𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = (ClassGroup.mk0 J)⁻¹},
@@ -156,11 +166,11 @@ private theorem tsum_mk0_eq_inv_mk0 (J : (Ideal (𝓞 K))⁰) (s : ℂ) :
       Submonoid.coe_mul]
   exact (Equiv.subtypeEquivRight h).tsum_eq fun 𝔟 ↦ (absNorm (𝔟.val : Ideal (𝓞 K)) : ℂ) ^ (-s)
 
-/-- **The sum over the points of `J` in the fundamental cone.** For `Re s > 1`, the sum of
-`|N(x)|^(-s)` over the points `x` of the fundamental cone that are images of elements of `J`
-(Mathlib's `idealSet K J`) is `w N(J)^(-s)` times the sum of `N(𝔟)^(-s)` over the nonzero integral
-ideals `𝔟` with `𝔟 J` principal, the ideals of the class of `J⁻¹`; here `w = #μ(K)` is
-`torsionOrder K`. -/
+/-- *The sum over the points of {lean}`J` in the fundamental cone.* For $`\operatorname{Re} s > 1`,
+the sum of $`|N(x)|^{-s}` over the points $`x` of the fundamental cone that are images of elements
+of {lean}`J` (Mathlib's {lean}`idealSet K J`) is $`w N(J)^{-s}` times the sum of
+$`N(\mathfrak{b})^{-s}` over the nonzero integral ideals $`\mathfrak{b}` with $`\mathfrak{b} J`
+principal, the ideals of the class of $`J^{-1}`; here $`w = \#\mu(K)` is {lean}`torsionOrder K`. -/
 theorem hasSum_norm_cpow_idealSet (J : (Ideal (𝓞 K))⁰) {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun a : idealSet K J ↦ ((mixedEmbedding.norm (a : mixedSpace K) : ℝ) : ℂ) ^ (-s))
       (torsionOrder K * (absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s) *
@@ -174,9 +184,10 @@ theorem hasSum_norm_cpow_idealSet (J : (Ideal (𝓞 K))⁰) {s : ℂ} (hs : 1 < 
 
 /-! ### The Dirichlet series of an ideal class -/
 
-/-- **The Dirichlet series of a trivial-modulus ray class as a sum over its ideal class.** For
-`Re s > 1`, the Dirichlet series of a class `c` of the trivial modulus is the sum of `N(𝔟)^(-s)`
-over the nonzero integral ideals `𝔟` with `ClassGroup.mk0 𝔟 = oneEquivClassGroup c`. -/
+/-- *The Dirichlet series of a trivial-modulus ray class as a sum over its ideal class.* For
+$`\operatorname{Re} s > 1`, the Dirichlet series of a class {lean}`c` of the trivial modulus is the
+sum of $`N(\mathfrak{b})^{-s}` over the nonzero integral ideals $`\mathfrak{b}` with
+{name}`ClassGroup.mk0` 𝔟 equal to {lean}`oneEquivClassGroup c`. -/
 theorem LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup (c : RayClassGroup (Modulus.one K))
     {s : ℂ} (hs : 1 < s.re) :
     LSeries (normCoeff K (rayClassCoeff (Modulus.one K) c)) s =
@@ -204,8 +215,9 @@ theorem LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup (c : RayClassGroup 
   · simp [hclass.mpr h, h, Complex.cpow_neg]
   · simp [mt hclass.mp h, h]
 
-/-- **The partial zeta functions of the ideal classes sum to the Dedekind zeta function.** For
-`Re s > 1`, summing `∑_{𝔟 ∈ C} N(𝔟)^(-s)` over the ideal classes `C` gives `ζ_K(s)`. -/
+/-- *The partial zeta functions of the ideal classes sum to the Dedekind zeta function.* For
+$`\operatorname{Re} s > 1`, summing $`\sum_{\mathfrak{b} \in C} N(\mathfrak{b})^{-s}` over the ideal
+classes $`C` gives $`\zeta_K(s)`. -/
 theorem sum_tsum_mk0_eq_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
     ∑ C : ClassGroup (𝓞 K), ∑' 𝔟 : {𝔟 : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 𝔟 = C},
       (absNorm (𝔟 : Ideal (𝓞 K)) : ℂ) ^ (-s) = dedekindZeta K s := by
@@ -214,9 +226,10 @@ theorem sum_tsum_mk0_eq_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
   exact (Fintype.sum_equiv oneEquivClassGroup.toEquiv _ _
     fun c ↦ LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup c hs).symm
 
-/-- **The Dirichlet series of an ideal class as a sum over ideals.** For `Re s > 1`, the
-Dirichlet series of the class `c` of the trivial modulus, the ideal class of `J⁻¹`, is the sum of
-`N(𝔟)^(-s)` over the nonzero integral ideals `𝔟` with `𝔟 J` principal. -/
+/-- *The Dirichlet series of an ideal class as a sum over ideals.* For $`\operatorname{Re} s > 1`,
+the Dirichlet series of the class {lean}`c` of the trivial modulus, the ideal class of $`J^{-1}`, is
+the sum of $`N(\mathfrak{b})^{-s}` over the nonzero integral ideals $`\mathfrak{b}` with
+$`\mathfrak{b} J` principal. -/
 theorem LSeries_rayClassCoeff_one_eq_tsum {c : RayClassGroup (Modulus.one K)}
     (J : (Ideal (𝓞 K))⁰) (hJ : idealClass (Modulus.one K) (integralIdealsPrimeToOneEquiv.symm J) =
       c⁻¹) {s : ℂ} (hs : 1 < s.re) :
@@ -227,14 +240,14 @@ theorem LSeries_rayClassCoeff_one_eq_tsum {c : RayClassGroup (Modulus.one K)}
     rw [← inv_inv c, map_inv, ← hJ, oneEquivClassGroup_idealClass, Equiv.apply_symm_apply]
   rw [LSeries_rayClassCoeff_one_eq_tsum_oneEquivClassGroup c hs, hc, tsum_mk0_eq_inv_mk0 J s]
 
-/-- **The Dirichlet series of an ideal class as a sum over the fundamental cone**, Neukirch (5.3)
-and (5.4). For a nonzero integral ideal `J` whose class is the inverse of the class `c` of the
-trivial modulus, and `Re s > 1`,
+/-- *The Dirichlet series of an ideal class as a sum over the fundamental cone*, Neukirch (5.3) and
+(5.4). For a nonzero integral ideal {lean}`J` whose class is the inverse of the class {lean}`c` of
+the trivial modulus, and $`\operatorname{Re} s > 1`,
 
-`ζ(c, s) = N(J)^s / w · ∑_{x ∈ σ(J) ∩ cone} |N(x)|^(-s)`,
+$`\zeta(c, s) = N(J)^s / w \cdot \sum_{x \in \sigma(J) \cap \operatorname{cone}} |N(x)|^{-s}`,
 
-where the sum runs over the points of Mathlib's fundamental cone that are images of elements of `J`
-and `w = #μ(K)` is `torsionOrder K`. -/
+where the sum runs over the points of Mathlib's fundamental cone that are images of elements of
+{lean}`J` and $`w = \#\mu(K)` is {lean}`torsionOrder K`. -/
 theorem LSeries_rayClassCoeff_one_eq_tsum_idealSet {c : RayClassGroup (Modulus.one K)}
     (J : (Ideal (𝓞 K))⁰) (hJ : idealClass (Modulus.one K) (integralIdealsPrimeToOneEquiv.symm J) =
       c⁻¹) {s : ℂ} (hs : 1 < s.re) :
@@ -250,11 +263,12 @@ theorem LSeries_rayClassCoeff_one_eq_tsum_idealSet {c : RayClassGroup (Modulus.o
 
 /-! ### Fractional ideals -/
 
-/-- **The sum over the points of a fractional ideal in the fundamental cone.** For an invertible
-fractional ideal `I` whose class is the inverse of the class `c` of the trivial modulus, and
-`Re s > 1`, the sum of `|N(x)|^(-s)` over the points `x` of the lattice of `I` in the fundamental
-cone is `w N(I)^(-s) ζ(c, s)`, where `w = #μ(K)` is `torsionOrder K`. For a nonzero integral ideal
-`LSeries_rayClassCoeff_one_eq_tsum_idealSet` is the corresponding `tsum` identity. -/
+/-- *The sum over the points of a fractional ideal in the fundamental cone.* For an invertible
+fractional ideal {lean}`I` whose class is the inverse of the class {lean}`c` of the trivial modulus,
+and $`\operatorname{Re} s > 1`, the sum of $`|N(x)|^{-s}` over the points $`x` of the lattice of
+{lean}`I` in the fundamental cone is $`w N(I)^{-s} \zeta(c, s)`, where $`w = \#\mu(K)` is
+{lean}`torsionOrder K`. For a nonzero integral ideal
+{name}`LSeries_rayClassCoeff_one_eq_tsum_idealSet` is the corresponding {name}`tsum` identity. -/
 theorem hasSum_norm_cpow_fundamentalCone_inter_idealLattice {c : RayClassGroup (Modulus.one K)}
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (hI : rayClassMk (Modulus.one K) ((idealsPrimeToEquiv Modulus.support_one).symm I) = c⁻¹)

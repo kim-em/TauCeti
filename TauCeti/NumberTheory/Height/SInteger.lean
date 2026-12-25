@@ -12,6 +12,9 @@ public import TauCeti.RingTheory.DedekindDomain.SInteger.Unit
 
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of S-integers
@@ -21,14 +24,16 @@ This file translates membership in Mathlib's S-integers and S-units into finite-
 absolute values, proves the resulting multiplicative and logarithmic height identities,
 shows that the multiplicative identity characterizes S-integers, and records the product formula
 for an S-unit as a product over the infinite places and S
-(`NumberField.prod_abs_eq_one_of_mem_unit`).
+({forward}`NumberField.prod_abs_eq_one_of_mem_unit`).
 The set S may be arbitrary; finset versions give ordinary products and sums.
-At `S = ∅` the element `1 / 2` shows that the S-integer hypothesis cannot be dropped.
+At $`S = \emptyset` the element $`1 / 2` shows that the S-integer hypothesis cannot be dropped.
 
-Adapted from Ralf Stephan's `ArithmeticHeights/SUnit.lean` in `rwst/Subspace-Theorems`,
-commit `e443c2479e19f7665b31d8e94e2317c8ced1ca06` (Apache 2.0), using Mathlib's height API.
-The mathematical reference is Bombieri and Gubler, *Heights in Diophantine Geometry*,
-Cambridge University Press (2006), §1.5.10.
+Adapted from Ralf Stephan's
+[ArithmeticHeights/SUnit.lean](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/SUnit.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+e443c2479e19f7665b31d8e94e2317c8ced1ca06 (Apache 2.0), using Mathlib's height API. The mathematical
+reference is Bombieri and Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
+(2006), §1.5.10.
 -/
 
 public section
@@ -39,22 +44,22 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **An `S`-integer is an element whose absolute values at the finite places outside `S` are at
-most `1`.** -/
+/-- *An {lean}`S`-integer is an element whose absolute values at the finite places outside {lean}`S`
+are at most $`1`.* -/
 theorem _root_.Set.mem_integer_iff_finitePlace (S : Set (HeightOneSpectrum (𝓞 K))) (x : K) :
     x ∈ S.integer K ↔ ∀ v ∉ S, FinitePlace.mk v x ≤ 1 :=
   (Set.mem_integer_iff K S).trans <|
     forall₂_congr fun v _ ↦ (FinitePlace.mk_apply_le_one_iff v x).symm
 
-/-- **An `S`-unit is an element of `Kˣ` whose absolute values at the finite places outside `S` are
-all `1`.** -/
+/-- *An {lean}`S`-unit is an element of $`K^x` whose absolute values at the finite places outside
+{lean}`S` are all $`1`.* -/
 theorem _root_.Set.mem_unit_iff_finitePlace (S : Set (HeightOneSpectrum (𝓞 K))) (x : Kˣ) :
     x ∈ S.unit K ↔ ∀ v ∉ S, FinitePlace.mk v (x : K) = 1 :=
   (Set.mem_unit_iff S K).trans <|
     forall₂_congr fun v _ ↦ (FinitePlace.mk_apply_eq_one_iff v (x : K)).symm
 
-/-- A nonzero element of `K` which has absolute value `1` at every finite place outside `S` is
-an `S`-unit. -/
+/-- A nonzero element of {lean}`K` which has absolute value $`1` at every finite place outside
+{lean}`S` is an {lean}`S`-unit. -/
 theorem exists_sUnit_coe_eq {S : Set (HeightOneSpectrum (𝓞 K))} {x : K} (hx0 : x ≠ 0)
     (hx : ∀ v ∉ S, HeightOneSpectrum.adicAbv K v x = 1) :
     ∃ y : S.unit K, ((y : Kˣ) : K) = x :=
@@ -66,14 +71,14 @@ section Height
 
 variable (S : Set (HeightOneSpectrum (𝓞 K)))
 
-/-- The local factor of an `S`-integer is trivial at every finite place outside `S`. -/
+/-- The local factor of an {lean}`S`-integer is trivial at every finite place outside {lean}`S`. -/
 private theorem max_mk_apply_one_eq_one {x : K} (hx : x ∈ S.integer K)
     {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) : max (FinitePlace.mk v x) 1 = 1 :=
   max_eq_right ((Set.mem_integer_iff_finitePlace S x).mp hx v hv)
 
-/-- **The height of an `S`-integer is carried by the infinite places and the places of `S`.**
-The `S`-unit case of this is Bombieri–Gubler 1.5.10; the hypothesis the proof uses is only that
-`x` is an `S`-integer. -/
+/-- *The height of an {lean}`S`-integer is carried by the infinite places and the places of
+{lean}`S`.* The {lean}`S`-unit case of this is Bombieri–Gubler 1.5.10; the hypothesis the proof uses
+is only that {lean}`x` is an {lean}`S`-integer. -/
 theorem mulHeight₁_eq_of_mem_integer {x : K} (hx : x ∈ S.integer K) :
     mulHeight₁ x
       = (∏ w : InfinitePlace K, max (w x) 1 ^ w.mult)
@@ -88,7 +93,7 @@ theorem mulHeight₁_eq_of_mem_integer {x : K} (hx : x ∈ S.integer K) :
   by_contra hvS
   exact hv (max_mk_apply_one_eq_one S hx hvS)
 
-/-- The logarithmic form of `NumberField.mulHeight₁_eq_of_mem_integer`. -/
+/-- The logarithmic form of {name}`NumberField.mulHeight₁_eq_of_mem_integer`. -/
 theorem logHeight₁_eq_of_mem_integer {x : K} (hx : x ∈ S.integer K) :
     logHeight₁ x
       = (∑ w : InfinitePlace K, w.mult * log⁺ (w x))
@@ -106,7 +111,7 @@ theorem logHeight₁_eq_of_mem_integer {x : K} (hx : x ∈ S.integer K) :
     rw [abs_of_nonneg (apply_nonneg _ _)]
     exact (Set.mem_integer_iff_finitePlace S x).mp hx v hvS)
 
-/-- **The height of an `S`-unit**, the statement of Bombieri–Gubler 1.5.10. -/
+/-- *The height of an {lean}`S`-unit*, the statement of Bombieri–Gubler 1.5.10. -/
 theorem mulHeight₁_eq_of_mem_unit {x : Kˣ} (hx : x ∈ S.unit K) :
     mulHeight₁ (x : K)
       = (∏ w : InfinitePlace K, max (w (x : K)) 1 ^ w.mult)
@@ -114,7 +119,7 @@ theorem mulHeight₁_eq_of_mem_unit {x : Kˣ} (hx : x ∈ S.unit K) :
   mulHeight₁_eq_of_mem_integer S ((Set.mem_integer_iff K S).mpr
     fun v hv ↦ ((Set.mem_unit_iff S K).mp hx v hv).le)
 
-/-- The logarithmic form of `NumberField.mulHeight₁_eq_of_mem_unit`. -/
+/-- The logarithmic form of {name}`NumberField.mulHeight₁_eq_of_mem_unit`. -/
 theorem logHeight₁_eq_of_mem_unit {x : Kˣ} (hx : x ∈ S.unit K) :
     logHeight₁ (x : K)
       = (∑ w : InfinitePlace K, w.mult * log⁺ (w (x : K)))
@@ -124,7 +129,7 @@ theorem logHeight₁_eq_of_mem_unit {x : Kˣ} (hx : x ∈ S.unit K) :
 
 end Height
 
-/-- The height of an `S`-integer when `S` is a finite set of primes. -/
+/-- The height of an {lean}`S`-integer when {lean}`S` is a finite set of primes. -/
 theorem mulHeight₁_eq_prod_of_mem_integer (S : Finset (HeightOneSpectrum (𝓞 K))) {x : K}
     (hx : x ∈ (S : Set (HeightOneSpectrum (𝓞 K))).integer K) :
     mulHeight₁ x
@@ -132,16 +137,17 @@ theorem mulHeight₁_eq_prod_of_mem_integer (S : Finset (HeightOneSpectrum (𝓞
         * ∏ v ∈ S, max (FinitePlace.mk v x) 1 := by
   rw [mulHeight₁_eq_of_mem_integer _ hx, finprod_mem_coe_finset]
 
-/-- The logarithmic height of an `S`-integer when `S` is a finite set of primes. -/
+/-- The logarithmic height of an {lean}`S`-integer when {lean}`S` is a finite set of primes. -/
 theorem logHeight₁_eq_sum_of_mem_integer (S : Finset (HeightOneSpectrum (𝓞 K))) {x : K}
     (hx : x ∈ (S : Set (HeightOneSpectrum (𝓞 K))).integer K) :
     logHeight₁ x = (∑ w : InfinitePlace K, w.mult * log⁺ (w x))
       + ∑ v ∈ S, log⁺ (FinitePlace.mk v x) := by
   rw [logHeight₁_eq_of_mem_integer _ hx, finsum_mem_coe_finset]
 
-/-- **The product formula for an `S`-unit**: its absolute values at the infinite places, with
-multiplicities, and at the places of `S` multiply to `1`. This is Mathlib's `prod_abs_eq_one` with
-the factors at the finite places outside `S`, all equal to `1`, removed. -/
+/-- *The product formula for an {lean}`S`-unit*: its absolute values at the infinite places, with
+multiplicities, and at the places of {lean}`S` multiply to $`1`. This is Mathlib's
+{name}`prod_abs_eq_one` with the factors at the finite places outside {lean}`S`, all equal to $`1`,
+removed. -/
 theorem prod_abs_eq_one_of_mem_unit (S : Finset (HeightOneSpectrum (𝓞 K))) {u : Kˣ}
     (hu : u ∈ (S : Set (HeightOneSpectrum (𝓞 K))).unit K) :
     (∏ w : InfinitePlace K, w (u : K) ^ w.mult) * ∏ v ∈ S, FinitePlace.mk v (u : K) = 1 := by
@@ -153,12 +159,13 @@ theorem prod_abs_eq_one_of_mem_unit (S : Finset (HeightOneSpectrum (𝓞 K))) {u
   exact hv ((Set.mem_unit_iff_finitePlace _ u).mp hu v hvS)
 
 /-!
-### The identity characterizes the `S`-integers
+## The identity characterizes the $`S`-integers
 -/
 
-/-- **The display of `NumberField.mulHeight₁_eq_of_mem_integer` characterizes the `S`-integers.**
-Every local factor is at least `1`, so a finite place outside `S` at which `x` has absolute value
-greater than `1` makes the full finite product strictly larger than its part over `S`. -/
+/-- *The display of {name}`NumberField.mulHeight₁_eq_of_mem_integer` characterizes the
+{lean}`S`-integers.* Every local factor is at least $`1`, so a finite place outside {lean}`S` at
+which {lean}`x` has absolute value greater than $`1` makes the full finite product strictly larger
+than its part over {lean}`S`. -/
 theorem mulHeight₁_eq_iff_mem_integer (S : Set (HeightOneSpectrum (𝓞 K))) {x : K} :
     mulHeight₁ x
         = (∏ w : InfinitePlace K, max (w x) 1 ^ w.mult)
@@ -212,11 +219,11 @@ theorem mulHeight₁_eq_iff_mem_integer (S : Set (HeightOneSpectrum (𝓞 K))) {
   exact le_of_max_le_left key
 
 /-!
-### The `S`-integer hypothesis cannot be dropped
+### The $`S`-integer hypothesis cannot be dropped
 
-At `S = ∅` the identity says that the height of an algebraic integer is carried by the infinite
-places. The element `1 / 2` is not an algebraic integer: its infinite factor is `1`, while its
-height is `2 ^ [K : ℚ]`, all of it carried by the finite places above `2`.
+At $`S = \emptyset` the identity says that the height of an algebraic integer is carried by the
+infinite places. The element $`1 / 2` is not an algebraic integer: its infinite factor is $`1`,
+while its height is $`2^{[K : \mathbb{Q}]}`, all of it carried by the finite places above $`2`.
 -/
 
 -- `1 / 2` has absolute value `1 / 2` at every infinite place, so its infinite factor is `1`.

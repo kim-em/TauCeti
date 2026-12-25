@@ -8,36 +8,42 @@ module
 public import TauCeti.NumberTheory.HeckeRing.Commutativity
 public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Cosets
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutativity of the `GL_n` Hecke ring
+# Commutativity of the $`\operatorname{GL}_n` Hecke ring
 
-Transposition `ξ ↦ ᵗξ` is an anti-automorphism of `GL_n(ℚ)` preserving both `SL_n(ℤ)` and
-the submonoid `Δ` of integral matrices of positive determinant, so it restricts to a
-`HeckeAntiInvolution` of the arithmetic Hecke datum. Every double coset has a diagonal
-representative and transposition fixes a diagonal matrix, so the involution it induces on
-`SL_n(ℤ) \ Δ / SL_n(ℤ)` is the identity. Shimura's Proposition 3.8 then applies: the
-integral Hecke ring of `GL_n` is commutative.
+Transposition $`\xi \mapsto {}^t\xi` is an anti-automorphism of $`\operatorname{GL}_n(\mathbb{Q})`
+preserving both $`\operatorname{SL}_n(\mathbb{Z})` and the submonoid $`\Delta` of integral matrices
+of positive determinant, so it restricts to a {name}`HeckeAntiInvolution` of the arithmetic Hecke
+datum. Every double coset has a diagonal representative and transposition fixes a diagonal matrix,
+so the involution it induces on
+$`\operatorname{SL}_n(\mathbb{Z}) \backslash \Delta / \operatorname{SL}_n(\mathbb{Z})` is the
+identity. Shimura's Proposition 3.8 then applies: the integral Hecke ring of $`\operatorname{GL}_n`
+is commutative.
 
 ## Main definitions
 
-* `HeckeRing.GLn.transposeAntiInvolution`: the induced `HeckeAntiInvolution` of `(Δ, SL_n(ℤ))`.
+* {forward}`HeckeRing.GLn.transposeAntiInvolution`: the induced {name}`HeckeAntiInvolution` of
+  $`(\Delta, \operatorname{SL}_n(\mathbb{Z}))`.
 
 ## Main results
 
-* `HeckeRing.GLn.transposeAntiInvolution_onHeckeCoset_eq_self`: transposition fixes every
+* {forward}`HeckeRing.GLn.transposeAntiInvolution_onHeckeCoset_eq_self`: transposition fixes every
   double coset.
-* `HeckeRing.GLn.commSemiringHeckeRing`: **Shimura's Proposition 3.8 for `GL_n`** — the
-  Hecke ring is commutative over any commutative semiring of coefficients, with
-  `HeckeRing.GLn.commSemiringIntegralHeckeRing` the integral case.
+* {forward}`HeckeRing.GLn.commSemiringHeckeRing`: *Shimura's Proposition 3.8 for
+  $`\operatorname{GL}_n`* — the Hecke ring is commutative over any commutative semiring of
+  coefficients, with {forward}`HeckeRing.GLn.commSemiringIntegralHeckeRing` the integral case.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.8.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.8.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GLn/TransposeAntiInvolution.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GLn/TransposeAntiInvolution.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck).
 -/
 
@@ -49,8 +55,8 @@ namespace HeckeRing.GLn
 
 variable (n : ℕ)
 
-/-- Transposition preserves `SL_n(ℤ)`: the transpose of an integral matrix of determinant
-one again has determinant one. -/
+/-- Transposition preserves $`\operatorname{SL}_n(\mathbb{Z})`: the transpose of an integral matrix
+of determinant one again has determinant one. -/
 lemma transposeMulEquiv_mem_SLnZ {g : GL (Fin n) ℚ} (hg : g ∈ SLnZ n) :
     (Matrix.GeneralLinearGroup.transposeMulEquiv (Fin n) g).unop ∈ SLnZ n := by
   obtain ⟨σ, rfl⟩ := (mem_SLnZ_iff n).mp hg
@@ -58,7 +64,7 @@ lemma transposeMulEquiv_mem_SLnZ {g : GL (Fin n) ℚ} (hg : g ∈ SLnZ n) :
   ext i j
   simp [mapGL_coe_matrix, algebraMap_int_eq, SpecialLinearGroup.coe_transpose]
 
-/-- Transposition preserves `Δ`: it transposes the integral witness and leaves the
+/-- Transposition preserves $`\Delta`: it transposes the integral witness and leaves the
 determinant unchanged. -/
 lemma transposeMulEquiv_mem_posDetInt {g : GL (Fin n) ℚ} (hg : g ∈ posDetInt n) :
     (Matrix.GeneralLinearGroup.transposeMulEquiv (Fin n) g).unop ∈ posDetInt n := by
@@ -68,7 +74,7 @@ lemma transposeMulEquiv_mem_posDetInt {g : GL (Fin n) ℚ} (hg : g ∈ posDetInt
   · rw [Matrix.GeneralLinearGroup.coe_unop_transposeMulEquiv, hA, Matrix.transpose_map]
   · rwa [Matrix.GeneralLinearGroup.coe_unop_transposeMulEquiv, Matrix.det_transpose]
 
-/-- Transposition fixes every diagonal matrix, including the junk value `1` taken when
+/-- Transposition fixes every diagonal matrix, including the junk value $`1` taken when
 some entry vanishes. -/
 @[simp] lemma transposeMulEquiv_natDiagGL (a : Fin n → ℕ) :
     (Matrix.GeneralLinearGroup.transposeMulEquiv (Fin n) (natDiagGL n a)).unop =
@@ -78,7 +84,8 @@ some entry vanishes. -/
   · rw [natDiagGL_of_not_pos n ha]
     exact Units.ext (by simp)
 
-/-- Transposition as an anti-involution of the arithmetic Hecke datum `(Δ, SL_n(ℤ))`. -/
+/-- Transposition as an anti-involution of the arithmetic Hecke datum
+$`(\Delta, \operatorname{SL}_n(\mathbb{Z}))`. -/
 noncomputable def transposeAntiInvolution :
     HeckeAntiInvolution (posDetInt n) (SLnZ n) :=
   HeckeAntiInvolution.ofAmbient
@@ -103,16 +110,16 @@ transposition fixes diagonal matrices. -/
   exact congrArg (HeckeCoset.mk (SLnZ n) (SLnZ n))
     (Subtype.ext ((transposeAntiInvolution_bar n _).trans (transposeMulEquiv_natDiagGL n a)))
 
-/-- **Shimura's Proposition 3.8 for `GL_n`**: the Hecke ring of `GL_n` over any commutative
-semiring is commutative, transposition being an anti-involution that fixes every double
-coset. -/
+/-- *Shimura's Proposition 3.8 for $`\operatorname{GL}_n`*: the Hecke ring of $`\operatorname{GL}_n`
+over any commutative semiring is commutative, transposition being an anti-involution that fixes
+every double coset. -/
 @[instance_reducible]
 noncomputable def commSemiringHeckeRing (R : Type*) [CommSemiring R] :
     CommSemiring (𝕋 (posDetInt n) (SLnZ n) R) :=
   commSemiringOfAntiInvolution R (transposeAntiInvolution n)
     (transposeAntiInvolution_onHeckeCoset_eq_self n)
 
-/-- The integral Hecke ring of `GL_n` is commutative. -/
+/-- The integral Hecke ring of $`\operatorname{GL}_n` is commutative. -/
 @[instance_reducible]
 noncomputable def commSemiringIntegralHeckeRing : CommSemiring (IntegralHeckeRing n) :=
   commSemiringHeckeRing n ℤ

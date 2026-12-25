@@ -10,50 +10,62 @@ public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Theta
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.TraceDual
 public import TauCeti.RingTheory.DedekindDomain.Different.Basic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IdealLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta transformation of Hecke's twisted theta series
 
-Let `χ` be a presentation of an algebraic Hecke character of a number field `K`, with finite
-conductor `𝔣`, residue character `χ_f` on `𝓞 K ⧸ 𝔣` (that of the primitive presentation),
-harmonic polynomial `N(x ^ p)` of degree `Tr p` and theta constant `ε(χ)`. For an integral ideal
-`𝔞` prime to `𝔣`, Hecke's twisted theta series is
+Let $`\chi` be a presentation of an algebraic Hecke character of a number field $`K`, with finite
+conductor $`\mathfrak{f}`, residue character $`\chi_f` on $`\mathcal{O} K / \mathfrak{f}` (that of
+the primitive presentation), harmonic polynomial $`N(x^p)` of degree $`\operatorname{Tr} p` and
+theta constant $`\varepsilon(\chi)`. For an integral ideal $`\mathfrak{a}` prime to $`\mathfrak{f}`,
+Hecke's twisted theta series is
 
-`θ_χ(𝔞, y) = ε(χ) + ∑_{a ∈ 𝔞} χ_f(a) N(a ^ p) exp(-π ∑_w y_w |a_w|²)`.
+$`\theta_\chi(\mathfrak{a}, y) = \varepsilon(\chi) + \sum_{a \in \mathfrak{a}} \chi_f(a) N(a^p) \exp\left(-\pi \sum_w y_w |a_w|^2\right)`.
 
-This file proves its transformation law under `y ↦ y⁻¹`, with Gauss sums as coefficients:
+This file proves its transformation law under $`y \mapsto y^{-1}`, with Gauss sums as coefficients:
 
-`θ_χ(𝔞, y) = covol(σ(𝔞𝔣))⁻¹ (-i) ^ Tr p N(y) ^ (-1/2) ∏_w y_w ^ (-P_w)`
-`    * ∑_{z ∈ (𝔞𝔣)^∨} τ(χ, α z) N((T σ z) ^ p) exp(-π ∑_w y_w⁻¹ |(T σ z)_w|²)`,
+$`\theta_\chi(\mathfrak{a}, y) = \operatorname{covol}(\sigma(\mathfrak{a}\mathfrak{f}))^{-1} (-i)^{\operatorname{Tr} p} N(y)^{-1/2} \prod_w y_w^{-P_w}`
+$`\cdot \sum_{z \in (\mathfrak{a}\mathfrak{f})^\vee} \tau(\chi, \alpha z) N((T \sigma z)^p) \exp\left(-\pi \sum_w y_w^{-1} |(T \sigma z)_w|^2\right)`,
 
-where `(𝔞𝔣)^∨ = (𝔞𝔣𝔡)⁻¹` is the trace dual, `T = traceToEuclidean K` carries it onto the Euclidean
-dual of the lattice `σ(𝔞𝔣)`, `τ(χ, ·)` is the Gauss sum of the residue character
-(`TauCeti.LFunctions.Grossencharacter.gaussSum`), and `α ∈ 𝔞` is any element with `α ≡ 1 mod 𝔣`,
-which exists because `𝔞` is prime to `𝔣`.
+where $`(\mathfrak{a}\mathfrak{f})^\vee = (\mathfrak{a}\mathfrak{f}\mathfrak{d})^{-1}` is the trace
+dual, $`T = \operatorname{traceToEuclidean}(K)` carries it onto the Euclidean dual of the lattice
+$`\sigma(\mathfrak{a}\mathfrak{f})`, $`\tau(\chi, \cdot)` is the Gauss sum of the residue character
+({name}`TauCeti.LFunctions.Grossencharacter.gaussSum`), and $`\alpha \in \mathfrak{a}` is any
+element with $`\alpha \equiv 1 \bmod \mathfrak{f}`, which exists because $`\mathfrak{a}` is prime to
+$`\mathfrak{f}`.
 
-The proof is Hecke's. The constant `ε(χ)` is the residue character at the class of `0` times the
-harmonic polynomial at `0`
-(`heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero`), so the twisted series
-is the sum of `χ_f(a mod 𝔣) N(a ^ p) exp(-π ∑_w y_w |a_w|²)` over all `a ∈ 𝔞`, the element `0`
-included. As `𝔞` is prime to `𝔣`, the map `(r, ℓ) ↦ α r + ℓ` is a bijection from
-`(𝓞 K ⧸ 𝔣) × 𝔞𝔣` onto `𝔞`, and on the coset of `r` the residue character is constant, equal to
-`χ_f(r)`. Poisson summation over the shifted lattice `σ(α r) + σ(𝔞𝔣)` with Hecke's Fourier
+The proof is Hecke's. The constant $`\varepsilon(\chi)` is the residue character at the class of
+$`0` times the harmonic polynomial at $`0`
+({name (full := TauCeti.LFunctions.Grossencharacter.heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero)}`heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero`),
+so the twisted series is the sum of
+$`\chi_f(a \bmod \mathfrak{f}) N(a^p) \exp\left(-\pi \sum_w y_w |a_w|^2\right)` over all
+$`a \in \mathfrak{a}`, the element $`0` included. As $`\mathfrak{a}` is prime to $`\mathfrak{f}`,
+the map $`(r, \mathcal{l}) \mapsto \alpha r + \mathcal{l}` is a bijection from
+$`(\mathcal{O}_K / \mathfrak{f}) \times \mathfrak{a}\mathfrak{f}` onto $`\mathfrak{a}`, and on the
+coset of $`r` the residue character is constant, equal to $`\chi_f(r)`. Poisson summation over the
+shifted lattice $`\sigma(\alpha r) + \sigma(\mathfrak{a}\mathfrak{f})` with Hecke's Fourier
 eigenfunction lemma puts the Euclidean dual lattice on the other side with the phases
-`exp(2πi ⟨σ(α r), T σ z⟩) = exp(2πi Tr(α r z))`, and the sum over `r` of `χ_f(r)` times these phases
-is the Gauss sum `τ(χ, α z)`.
+$`\exp(2\pi i \langle \sigma(\alpha r), T \sigma z \rangle) = \exp(2\pi i \operatorname{Tr}(\alpha r z))`,
+and the sum over $`r` of $`\chi_f(r)` times these phases is the Gauss sum $`\tau(\chi, \alpha z)`.
 
 ## Main results
 
-* `algebraMap_mul_mem_dual_finitePart`: `α z` lies in the trace dual of `𝔣` for `z ∈ (𝔞𝔣)^∨`.
-* `heckeTheta_eq_tsum_primitive_gaussSum`: the theta transformation.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.algebraMap_mul_mem_dual_finitePart)}`algebraMap_mul_mem_dual_finitePart`:
+  $`\alpha z` lies in the trace dual of $`\mathfrak{f}` for
+  $`z \in (\mathfrak{a}\mathfrak{f})^\vee`.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.heckeTheta_eq_tsum_primitive_gaussSum)}`heckeTheta_eq_tsum_primitive_gaussSum`:
+  the theta transformation.
 
-All names are in the namespace `TauCeti.LFunctions.Grossencharacter`.
+All names are in the namespace {name}`TauCeti.LFunctions.Grossencharacter`.
 
 ## References
 
 * E. Hecke, *Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen.
   Zweite Mitteilung*, Math. Z. 6 (1920), §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§6–8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§6–8.
 -/
 
 public section
@@ -71,7 +83,7 @@ open GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
-/-! ### The cosets of `𝔞𝔣` in `𝔞` -/
+/-! ### The cosets of $`\mathfrak{a}\mathfrak{f}` in $`\mathfrak{a}` -/
 
 section Transformation
 
@@ -81,7 +93,7 @@ variable (χ : Grossencharacter K 𝔪) {𝔞 F : (FractionalIdeal (𝓞 K)⁰ K
   {α : 𝓞 K} (hα : algebraMap (𝓞 K) K α ∈ (𝔞 : FractionalIdeal (𝓞 K)⁰ K))
   (hα₁ : α - 1 ∈ χ.conductor.finitePart)
 
-/-- A chosen representative in `𝓞 K` of each residue class modulo the finite conductor. -/
+/-- A chosen representative in {lean}`𝓞 K` of each residue class modulo the finite conductor. -/
 private def residueRep : 𝓞 K ⧸ χ.conductor.finitePart → 𝓞 K :=
   Function.surjInv Ideal.Quotient.mk_surjective
 
@@ -103,7 +115,7 @@ private theorem exists_mem_finitePart_of_mem_mul {x : K}
   exact (FractionalIdeal.mem_coeIdeal _).mp (mul_le_of_le_one_left' hI hx)
 
 include hα in
-/-- The shift `α r` of a residue class lies in `𝔞`. -/
+/-- The shift $`\alpha r` of a residue class lies in {lean}`𝔞`. -/
 private theorem algebraMap_mul_residueRep_mem (r : 𝓞 K ⧸ χ.conductor.finitePart) :
     algebraMap (𝓞 K) K (α * residueRep χ r) ∈ (𝔞 : FractionalIdeal (𝓞 K)⁰ K) := by
   rw [map_mul, mul_comm, ← Algebra.smul_def]
@@ -136,13 +148,16 @@ private theorem cosetMap_mem (r : 𝓞 K ⧸ χ.conductor.finitePart)
   exact Submodule.add_mem _ (algebraMap_mul_residueRep_mem χ hα r)
     (mem_of_mem_mul χ hF ℓ.property)
 
-/-- The map `(r, ℓ) ↦ α r + ℓ` from `(𝓞 K ⧸ 𝔣) × 𝔞𝔣` to `𝔞`. -/
+/-- The map $`(r, \mathcal{l}) \mapsto \alpha r + \mathcal{l}` from
+$`(\mathcal{O}_K / \mathfrak{f}) \times \mathfrak{a}\mathfrak{f}` to {lean}`𝔞`.
+-/
 private def cosetMap (p : (𝓞 K ⧸ χ.conductor.finitePart) × (F : Submodule (𝓞 K) K)) :
     (𝔞 : Submodule (𝓞 K) K) :=
   ⟨algebraMap (𝓞 K) K (α * residueRep χ p.1) + p.2, cosetMap_mem χ hF hα p.1 p.2⟩
 
 include hα₁ in
-/-- The residue class of `α r + ℓ` modulo `𝔣` is `r`, read on an integer representing `ℓ`. -/
+/-- The residue class of $`\alpha r + \mathcal{l}` modulo $`\mathfrak{f}` is {lean}`r`, read on an
+integer representing $`\mathcal{l}`. -/
 private theorem mk_mul_residueRep_add {r : 𝓞 K ⧸ χ.conductor.finitePart} {ℓ' : 𝓞 K}
     (hℓ' : ℓ' ∈ χ.conductor.finitePart) :
     Ideal.Quotient.mk χ.conductor.finitePart (α * residueRep χ r + ℓ') = r := by
@@ -185,7 +200,8 @@ private theorem cosetMap_surjective : Function.Surjective (cosetMap χ hF hα) :
   refine ⟨(r, ⟨_, mem_mul_of_mem χ hF hα hα₁ hmem hdiff⟩), Subtype.ext ?_⟩
   simp [cosetMap]
 
-/-- The bijection `(r, ℓ) ↦ α r + ℓ` from `(𝓞 K ⧸ 𝔣) × 𝔞𝔣` onto `𝔞`. -/
+/-- The bijection $`(r, \mathcal{l}) \mapsto \alpha r + \mathcal{l}` from
+$`(\mathcal{O}_K / \mathfrak{f}) \times \mathfrak{a}\mathfrak{f}` onto {lean}`𝔞`. -/
 private def cosetEquiv :
     (𝓞 K ⧸ χ.conductor.finitePart) × (F : Submodule (𝓞 K) K) ≃ (𝔞 : Submodule (𝓞 K) K) :=
   Equiv.ofBijective (cosetMap χ hF hα)
@@ -199,7 +215,7 @@ private theorem coe_cosetEquiv (p : (𝓞 K ⧸ χ.conductor.finitePart) × (F :
 
 open scoped Classical in
 /-- Pointwise on the cosets, the term of the twisted theta series, completed by the theta constant
-at `0`, is the residue character of the coset times the harmonic Gaussian. -/
+at $`0`, is the residue character of the coset times the harmonic Gaussian. -/
 private theorem term_cosetEquiv_add_ite (y : realSpace K)
     (p : (𝓞 K ⧸ χ.conductor.finitePart) × (F : Submodule (𝓞 K) K)) :
     χ.primitive.finiteCharacterField (cosetEquiv χ hI hF hα hα₁ p) *
@@ -226,8 +242,9 @@ private theorem term_cosetEquiv_add_ite (y : realSpace K)
     rw [hp0, map_zero, archGaussian_zero, mul_one]
   · simp [h0]
 
-/-- On an integral ideal `𝔞` prime to `𝔣`, the twisted theta series is the sum over the cosets
-`α r + 𝔞𝔣` of the residue character of `r` times the harmonic Gaussian. -/
+/-- On an integral ideal {lean}`𝔞` prime to $`\mathfrak{f}`, the twisted theta series is the sum
+over the cosets $`\alpha r + \mathfrak{a}\mathfrak{f}` of the residue character of $`r` times the
+harmonic Gaussian. -/
 private theorem hasSum_cosetEquiv {y : realSpace K} (hy : ∀ w, 0 < y w) :
     HasSum (fun p ↦ χ.primitive.residueCharacter p.1 *
       χ.harmonicFactor (mixedEmbedding K (cosetEquiv χ hI hF hα hα₁ p)) *
@@ -241,8 +258,9 @@ private theorem hasSum_cosetEquiv {y : realSpace K} (hy : ∀ w, 0 < y w) :
   exact hf.hasSum.add (hasSum_ite_eq _ _)
 
 open scoped Classical in
-/-- Poisson summation over the coset `α r + 𝔞𝔣`: Hecke's Fourier eigenfunction lemma puts the
-Euclidean dual of `σ(𝔞𝔣)` on the other side, with the phases of the shift `σ(α r)`. -/
+/-- Poisson summation over the coset $`\alpha r + \mathfrak{a}\mathfrak{f}`: Hecke's Fourier
+eigenfunction lemma puts the Euclidean dual of $`\sigma(\mathfrak{a}\mathfrak{f})` on the other
+side, with the phases of the shift $`\sigma(\alpha r)`. -/
 private theorem tsum_cosetEquiv_eq_mixedDual (y : realSpace K)
     (r : 𝓞 K ⧸ χ.conductor.finitePart) :
     ∑' ℓ : (F : Submodule (𝓞 K) K), χ.primitive.residueCharacter r *
@@ -262,8 +280,8 @@ private theorem tsum_cosetEquiv_eq_mixedDual (y : realSpace K)
     tsum_congr fun ℓ ↦ ?_
   rw [coe_idealLatticeEquiv, coe_cosetEquiv, map_add, mul_assoc]
 
-/-- The phases of the shifts `σ(α r)` against `T σ z`, summed against the residue character, form
-the Gauss sum at `α z`. -/
+/-- The phases of the shifts $`\sigma(\alpha r)` against $`T \sigma z`, summed against the residue
+character, form the Gauss sum at $`\alpha z`. -/
 private theorem sum_residueCharacter_mul_cexp {J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (z : (J : Submodule (𝓞 K) K))
     (hz : algebraMap (𝓞 K) K α * z ∈ (FractionalIdeal.dual ℤ ℚ
@@ -289,9 +307,10 @@ private theorem sum_residueCharacter_mul_cexp {J : (FractionalIdeal (𝓞 K)⁰ 
   ring
 
 include hF hα in
-/-- For `α ∈ 𝔞` and `z` in the trace dual `J = (𝔞𝔣)^∨`, the product `α z` lies in the trace dual
-of the finite conductor `𝔣`. This is the argument of the Gauss sums in
-`heckeTheta_eq_tsum_primitive_gaussSum`. -/
+/-- For $`\alpha \in \mathfrak{a}` and {lean}`z` in the trace dual
+$`J = (\mathfrak{a}\mathfrak{f})^\vee`, the product $`\alpha z` lies in the trace dual of the finite
+conductor $`\mathfrak{f}`. This is the argument of the Gauss sums in
+{forward}`heckeTheta_eq_tsum_primitive_gaussSum`. -/
 theorem algebraMap_mul_mem_dual_finitePart {J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) = FractionalIdeal.dual ℤ ℚ (F : FractionalIdeal (𝓞 K)⁰ K))
     (z : (J : Submodule (𝓞 K) K)) :
@@ -307,8 +326,9 @@ theorem algebraMap_mul_mem_dual_finitePart {J : (FractionalIdeal (𝓞 K)⁰ K)�
 
 include hF hα in
 open scoped Classical in
-/-- Summed against the residue character, the dual sums of the cosets combine into one sum over
-the trace dual `J = (𝔞𝔣)^∨`, with the Gauss sums `τ(χ, α z)` as coefficients. -/
+/-- Summed against the residue character, the dual sums of the cosets combine into one sum over the
+trace dual $`J = (\mathfrak{a}\mathfrak{f})^\vee`, with the Gauss sums $`\tau(\chi, \alpha z)` as
+coefficients. -/
 private theorem sum_residueCharacter_mul_tsum_mixedDual {J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) = FractionalIdeal.dual ℤ ℚ (F : FractionalIdeal (𝓞 K)⁰ K))
     {y : realSpace K} (hy : ∀ w, 0 < y w) (c : ℂ) :
@@ -351,18 +371,21 @@ private theorem sum_residueCharacter_mul_tsum_mixedDual {J : (FractionalIdeal (�
 
 include hI hF hα hα₁ in
 open scoped Classical in
-/-- **The theta transformation of Hecke's twisted theta series** (Hecke; Neukirch VII §§7–8, at
-`z = i y`). Let `𝔞` be an integral ideal, `𝔣` the finite conductor of `χ`, `α ∈ 𝔞` with
-`α ≡ 1 mod 𝔣` (so that `𝔞` is prime to `𝔣`), `F = 𝔞𝔣` and `J = F^∨` its trace dual. For every
-positive parameter `y`,
+/-- *The theta transformation of Hecke's twisted theta series* (Hecke; Neukirch VII §§7–8, at
+$`z = i y`). Let {lean}`𝔞` be an integral ideal, $`\mathfrak{f}` the finite conductor of {lean}`χ`,
+$`\alpha \in \mathfrak{a}` with $`\alpha \equiv 1 \bmod \mathfrak{f}` (so that {lean}`𝔞` is prime to
+$`\mathfrak{f}`), $`F = \mathfrak{a}\mathfrak{f}` and $`J = F^\vee` its trace dual. For every
+positive parameter {lean}`y`,
 
-`θ_χ(𝔞, y) = covol(σ(𝔞𝔣))⁻¹ (-i) ^ Tr p N(y) ^ (-1/2) ∏_w y_w ^ (-P_w)`
-`    * ∑_{z ∈ (𝔞𝔣)^∨} τ(χ, α z) N((T σ z) ^ p) exp(-π ∑_w y_w⁻¹ |(T σ z)_w|²)`,
+$`\theta_\chi(\mathfrak{a}, y) = \operatorname{covol}(\sigma(\mathfrak{a}\mathfrak{f}))^{-1} (-i)^{\operatorname{Tr} p} N(y)^{-1/2} \prod_w y_w^{-P_w}`
+$`\cdot \sum_{z \in (\mathfrak{a}\mathfrak{f})^\vee} \tau(\chi, \alpha z) N((T \sigma z)^p) \exp\left(-\pi \sum_w y_w^{-1} |(T \sigma z)_w|^2\right)`,
 
-with `τ(χ, ·)` the Gauss sum of the residue character of `χ` modulo `𝔣`
-(`TauCeti.LFunctions.Grossencharacter.gaussSum`), and `T = traceToEuclidean K`, which carries the
-trace dual `σ((𝔞𝔣)^∨)` onto the Euclidean dual of `σ(𝔞𝔣)`. The theta constant `ε(χ)` of the left
-side is absorbed: it is the term `a = 0` of the sum of the residue character over `𝔞`. -/
+with $`\tau(\chi, \cdot)` the Gauss sum of the residue character of {lean}`χ` modulo $`\mathfrak{f}`
+({name}`TauCeti.LFunctions.Grossencharacter.gaussSum`), and
+$`T = \operatorname{traceToEuclidean}(K)`, which carries the trace dual
+$`\sigma((\mathfrak{a}\mathfrak{f})^\vee)` onto the Euclidean dual of
+$`\sigma(\mathfrak{a}\mathfrak{f})`. The theta constant $`\varepsilon(\chi)` of the left side is
+absorbed: it is the term $`a = 0` of the sum of the residue character over {lean}`𝔞`. -/
 theorem heckeTheta_eq_tsum_primitive_gaussSum {J : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hJ : (J : FractionalIdeal (𝓞 K)⁰ K) = FractionalIdeal.dual ℤ ℚ (F : FractionalIdeal (𝓞 K)⁰ K))
     {y : realSpace K} (hy : ∀ w, 0 < y w) :

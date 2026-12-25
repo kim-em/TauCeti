@@ -8,56 +8,60 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Stabilizer
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.AdelicSpinorNorm.Idele
 import TauCeti.NumberTheory.LocalField.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of proper spinor genera of a lattice
 
-Let `L` be a nondegenerate integral lattice in the rational quadratic space `V`, let `J` be the
-idele group of `ℚ`, and let `K_p⁺(L)` be the proper local stabilizers of `L`. Put
+Let $`L` be a nondegenerate integral lattice in the rational quadratic space $`V`, let $`J` be the
+idele group of $`\mathbb{Q}`, and let $`K_p^+(L)` be the proper local stabilizers of $`L`. Put
 
-```text
+```
 J_L = {j ∈ J : j_∞ ∈ θ_∞(SO(V_∞)) and j_p ∈ θ_p(K_p⁺(L)) for every prime p},
 ```
 
-the conditions being read on square classes, where `θ` denotes the spinor norm; at the real place
-`θ_∞(SO(V_∞))` is trivial when `V` is definite and everything when `V` is indefinite. The group
+the conditions being read on square classes, where $`\theta` denotes the spinor norm; at the real
+place $`\theta_{\infty}(\operatorname{SO}(V_{\infty}))` is trivial when $`V` is definite and
+everything when $`V` is indefinite. The group
 
-```text
-ProperSpinorGenusClassGroup L = J / (ℚˣ J_L)
-```
+$$`\operatorname{ProperSpinorGenusClassGroup}(L) = J / (\mathbb{Q}^{\times} J_L)`
 
-is the group through which O'Meara counts the proper spinor genera in the genus of `L`: in rank at
+is the group through which O'Meara counts the proper spinor genera in the genus of $`L`: in rank at
 least three its order is their number (O'Meara 102:7). That comparison is not made here.
 
-Every element of this group has order dividing two, since `J_L` contains the square ideles. In rank
-at least two the group is finite: at almost every prime `p` the lattice `L_p` has an orthogonal
-basis of unit norms, so `θ_p(K_p⁺(L))` is the group of unit square classes (O'Meara 92:5,
-`OrthogonalCompactOpens.eventually_localSpinorNormImage_eq_unitSquareClasses`), and
-`J / (ℚˣ J_L)` is a quotient of a subgroup of `ℝˣ/(ℝˣ)² × ∏_{p ∈ S} ℚ_pˣ/(ℚ_pˣ)²` for a finite set
-`S` of primes. In rank at most one every spinor norm is trivial, so `J_L` consists of the ideles
-whose square classes are trivial everywhere, and the group is infinite: the ideles which are a
-nonsquare unit at one prime and `1` elsewhere have pairwise distinct classes, because a positive
-rational number with even valuation at every prime is a square. So the group is finite exactly in
-rank at least two.
+Every element of this group has order dividing two, since $`J_L` contains the square ideles. In rank
+at least two the group is finite: at almost every prime $`p` the lattice $`L_p` has an orthogonal
+basis of unit norms, so $`\theta_p(K_p^+(L))` is the group of unit square classes (O'Meara 92:5,
+{name (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.eventually_localSpinorNormImage_eq_unitSquareClasses)}`OrthogonalCompactOpens.eventually_localSpinorNormImage_eq_unitSquareClasses`),
+and $`J / (\mathbb{Q}^x J_L)` is a quotient of a subgroup of
+$`\mathbb{R}^x/(\mathbb{R}^x)^2 \times \prod_{p \in S} \mathbb{Q}_p^x/(\mathbb{Q}_p^x)^2` for a
+finite set $`S` of primes. In rank at most one every spinor norm is trivial, so $`J_L` consists of
+the ideles whose square classes are trivial everywhere, and the group is infinite: the ideles which
+are a nonsquare unit at one prime and $`1` elsewhere have pairwise distinct classes, because a
+positive rational number with even valuation at every prime is a square. So the group is finite
+exactly in rank at least two.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.ProperSpinorGenusClassGroup`: the group `J / (ℚˣ J_L)`.
+* {forward}`TauCeti.IntegralLattice.ProperSpinorGenusClassGroup`: the group
+  $`J / (\mathbb{Q}^x J_L)`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.properSpinorGenusClassGroup_sq_eq_one`: every element has order dividing
-  two.
-* `TauCeti.IntegralLattice.finite_properSpinorGenusClassGroup`: in rank at least two the group is
-  finite.
-* `TauCeti.IntegralLattice.infinite_properSpinorGenusClassGroup`: in rank at most one the group is
-  infinite.
-* `TauCeti.IntegralLattice.finite_properSpinorGenusClassGroup_iff`: the group is finite exactly in
-  rank at least two.
+* {forward}`TauCeti.IntegralLattice.properSpinorGenusClassGroup_sq_eq_one`: every element has order
+  dividing two.
+* {forward}`TauCeti.IntegralLattice.finite_properSpinorGenusClassGroup`: in rank at least two the
+  group is finite.
+* {forward}`TauCeti.IntegralLattice.infinite_properSpinorGenusClassGroup`: in rank at most one the
+  group is infinite.
+* {forward}`TauCeti.IntegralLattice.finite_properSpinorGenusClassGroup_iff`: the group is finite
+  exactly in rank at least two.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), 92:5 and §102, in particular 102:7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), 92:5 and §102, in particular 102:7.
 -/
 
 public section
@@ -69,27 +73,27 @@ namespace TauCeti.IntegralLattice
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V]
   (L : IntegralLattice V) [L.IsNondegenerate]
 
-/-- **The group of proper spinor genera** `J / (ℚˣ J_L)` of a nondegenerate lattice `L`: the
-quotient of the idele group of `ℚ` by the principal ideles and by the subgroup `J_L` of ideles
-whose square class is a spinor norm of a proper isometry of `V_∞` at the real place, and of an
-element of the proper local stabilizer `K_p⁺(L)` at every prime `p`.
+/-- *The group of proper spinor genera* $`J / (\mathbb{Q}^x J_L)` of a nondegenerate lattice
+{lean}`L`: the quotient of the idele group of $`\mathbb{Q}` by the principal ideles and by the
+subgroup $`J_L` of ideles whose square class is a spinor norm of a proper isometry of $`V_{\infty}`
+at the real place, and of an element of the proper local stabilizer $`K_p^+(L)` at every prime $`p`.
 
-The instance `FiniteDimensional ℚ V`, which the lattice `L` already forces
-(`TauCeti.IntegralLattice.finiteDimensional`), is the one under which the spinor norms are
+The instance {lean}`FiniteDimensional ℚ V`, which the lattice {lean}`L` already forces
+({name}`TauCeti.IntegralLattice.finiteDimensional`), is the one under which the spinor norms are
 formed. -/
 abbrev ProperSpinorGenusClassGroup : Type :=
   RatIdeleGroup ⧸ (RatIdeleGroup.diagonal.range ⊔
     L.orthogonalCompactOpens.spinorIdeleSubgroup L.nondegenerate_norm)
 
-/-- **The group of proper spinor genera has exponent dividing two.** -/
+/-- *The group of proper spinor genera has exponent dividing two.* -/
 theorem properSpinorGenusClassGroup_sq_eq_one (x : L.ProperSpinorGenusClassGroup) : x ^ 2 = 1 := by
   obtain ⟨j, rfl⟩ := QuotientGroup.mk_surjective x
   rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]
   exact le_sup_right (a := RatIdeleGroup.diagonal.range)
     (OrthogonalCompactOpens.sq_mem_spinorIdeleSubgroup _ _ j)
 
-/-- **The group of proper spinor genera is finite in rank at least two.** For a nondegenerate
-lattice `L` of rank at least two, `J / (ℚˣ J_L)` is finite. -/
+/-- *The group of proper spinor genera is finite in rank at least two.* For a nondegenerate
+lattice {lean}`L` of rank at least two, $`J / (\mathbb{Q}^x J_L)` is finite. -/
 theorem finite_properSpinorGenusClassGroup (hL : 2 ≤ finrank ℤ L) :
     Finite L.ProperSpinorGenusClassGroup := by
   classical
@@ -106,11 +110,11 @@ theorem finite_properSpinorGenusClassGroup (hL : 2 ≤ finrank ℤ L) :
       (L.finrank_carrier ▸ hL)).mono fun _ hp ↦ hp.ge
   exact Subgroup.finite_quotient_of_finiteIndex
 
-/-- **In rank at most one the group of proper spinor genera is infinite.** Every spinor norm is
-then trivial, so `J_L` consists of the ideles with trivial square classes everywhere. The ideles
-which are a nonsquare unit at one prime and `1` at every other place have pairwise distinct classes
-in `J / (ℚˣ J_L)`: a rational number which is positive and a unit times a square at every prime is
-a square. -/
+/-- *In rank at most one the group of proper spinor genera is infinite.* Every spinor norm is then
+trivial, so $`J_L` consists of the ideles with trivial square classes everywhere. The ideles which
+are a nonsquare unit at one prime and $`1` at every other place have pairwise distinct classes in
+$`J / (\mathbb{Q}^x J_L)`: a rational number which is positive and a unit times a square at every
+prime is a square. -/
 theorem infinite_properSpinorGenusClassGroup (hL : finrank ℤ L ≤ 1) :
     Infinite L.ProperSpinorGenusClassGroup := by
   classical
@@ -137,7 +141,7 @@ theorem infinite_properSpinorGenusClassGroup (hL : finrank ℤ L ≤ 1) :
   rw [← QuotientGroup.mk_inv, ← this]
   simp [e, RestrictedProduct.mulSingle_eq_of_ne _ _ hne]
 
-/-- **The group of proper spinor genera is finite exactly in rank at least two.** -/
+/-- *The group of proper spinor genera is finite exactly in rank at least two.* -/
 theorem finite_properSpinorGenusClassGroup_iff :
     Finite L.ProperSpinorGenusClassGroup ↔ 2 ≤ finrank ℤ L := by
   refine ⟨fun _ ↦ ?_, L.finite_properSpinorGenusClassGroup⟩

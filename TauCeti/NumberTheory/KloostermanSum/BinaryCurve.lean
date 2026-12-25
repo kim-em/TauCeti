@@ -11,28 +11,30 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
 import TauCeti.NumberTheory.MulChar.Basic
 
+set_option doc.verso true
+
 /-!
 # Binary Kloosterman sums and elliptic curves
 
-Over a finite field of characteristic two, the curve `Y² + XY = X³ + cX` has
-`q + 1 + K(1; 1, c)` rational points for the canonical additive character. For each unit
-`X`, dividing by `X²` gives an Artin–Schreier equation in `Y / X`. The fiber at zero
+Over a finite field of characteristic two, the curve $`Y^2 + XY = X^3 + cX` has
+$`q + 1 + K(1; 1, c)` rational points for the canonical additive character. For each unit
+$`X`, dividing by $`X^2` gives an Artin–Schreier equation in $`Y / X`. The fiber at zero
 and the point at infinity contribute one point each. Hasse's bound and the description of
 all nontrivial additive characters as shifts give Weil's bound for untwisted binary sums.
-Translating `Y` by `c` gives the classical model with right-hand side `X³ + c²`.
+Translating $`Y` by $`c` gives the classical model with right-hand side $`X^3 + c^2`.
 
 ## References
 
 * G. Lachaud and J. Wolfmann, *The weights of the orthogonals of the extended quadratic binary
   Goppa codes*, IEEE Trans. Inform. Theory 36 (1990), 686–692.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS, 2004, §11.7.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS, 2004, §11.7.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Weierstrass model `Y² + XY = X³ + cX` for binary Kloosterman sums. -/
+/-- The Weierstrass model $`Y^2 + XY = X^3 + cX` for binary Kloosterman sums. -/
 @[expose, simps] def binaryKloostermanCurve {R : Type*} [Zero R] [One R] (c : R) :
     WeierstrassCurve R :=
   ⟨1, 0, 0, c, 0⟩
@@ -75,7 +77,7 @@ private theorem card_binaryKloostermanCurve_fiber (c x : F) :
     rw [← Nat.card_congr e, FiniteField.natCard_sq_add_self_eq_one_add_stdAddChar,
       MulChar.one_apply (isUnit_iff_ne_zero.mpr hx), one_mul]
 
-/-- The binary Kloosterman sum at `(1,c)` is the negative Frobenius trace of its curve. -/
+/-- The binary Kloosterman sum at $`(1,c)` is the negative Frobenius trace of its curve. -/
 theorem kloostermanSum_one_stdAddChar_eq_neg_binaryKloostermanCurve_frobeniusTrace (c : F) :
     kloostermanSum 1 (FiniteField.stdAddChar F) 1 c =
       -((binaryKloostermanCurve c).frobeniusTrace : ℂ) := by

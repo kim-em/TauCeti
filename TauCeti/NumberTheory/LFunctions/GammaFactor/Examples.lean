@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.GammaFactor.Order
 
+set_option doc.verso true
+
 /-!
 # Gamma poles, reciprocal zeros and their multiplicities
 

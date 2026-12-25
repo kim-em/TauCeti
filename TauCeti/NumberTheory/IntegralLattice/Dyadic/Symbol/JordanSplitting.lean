@@ -9,40 +9,45 @@ public import TauCeti.NumberTheory.IntegralLattice.Dyadic.DensityExponent.Jordan
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Basic
 public import TauCeti.NumberTheory.Padics.BilinearForm.Classification.PartialOddity
 import TauCeti.NumberTheory.Padics.BilinearForm.Classification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `2`-adic symbol of a dyadic Jordan splitting
+# The $`2`-adic symbol of a dyadic Jordan splitting
 
-Let `B` be a symmetric bilinear form on a finite free `ℤ_[2]`-module with a Jordan splitting `N`
-with respect to `2`. Its Conway–Sloane symbol
-`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol` records, for each scale `2 ^ i`, the rank
-and the type of `N i` (`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile`), the sign
-`χ₈(det)` of its unimodular rescaling (`IsJordanSplitting.constituentSign`) and its oddity
-(`IsJordanSplitting.constituentOddity`).
+Let $`B` be a symmetric bilinear form on a finite free {lean}`ℤ_[2]`-module with a Jordan splitting
+$`N` with respect to $`2`. Its Conway–Sloane symbol
+{forward}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol` records, for each scale $`2^i`, the
+rank and the type of $`N(i)` ({name}`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile`),
+the sign $`\chi_8(\det)` of its unimodular rescaling
+({name (full := LinearMap.BilinForm.IsJordanSplitting.constituentSign)}`IsJordanSplitting.constituentSign`)
+and its oddity
+({name (full := LinearMap.BilinForm.IsJordanSplitting.constituentOddity)}`IsJordanSplitting.constituentOddity`).
 
-The symbol depends on the splitting, which over `ℤ_[2]` is not unique. The main theorem,
-`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_eqvGen_move`, says that two forms are
+The symbol depends on the splitting, which over {lean}`ℤ_[2]` is not unique. The main theorem,
+{forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_eqvGen_move`, says that two forms are
 isometric exactly when the symbols of any of their Jordan splittings are related by oddity fusion
-and sign walking (`TauCeti.TwoAdicSymbol.Move`). It combines the classification of forms over
-`ℤ_[2]` by ranks, types and partial signed oddities
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_partialSignedOddity_eq`) with the
-classification of symbols by the same invariants (`TauCeti.TwoAdicSymbol.eqvGen_move_iff`).
+and sign walking ({name}`TauCeti.TwoAdicSymbol.Move`). It combines the classification of forms over
+{lean}`ℤ_[2]` by ranks, types and partial signed oddities
+({name}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_partialSignedOddity_eq`) with the
+classification of symbols by the same invariants ({name}`TauCeti.TwoAdicSymbol.eqvGen_move_iff`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol`: the `2`-adic symbol of a Jordan
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol`: the $`2`-adic symbol of a Jordan
   splitting.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_eqvGen_move`: symmetric forms over
-  `ℤ_[2]` are isometric if and only if the `2`-adic symbols of their Jordan splittings are related
-  by oddity fusion and sign walking.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_eqvGen_move`: symmetric forms over
+  {lean}`ℤ_[2]` are isometric if and only if the $`2`-adic symbols of their Jordan splittings are
+  related by oddity fusion and sign walking.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_,
   L'Enseignement Math. 66 (2020).
 -/
 
@@ -57,10 +62,10 @@ open LinearMap (BilinForm)
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] [Module.Free ℤ_[2] M]
   [Module.Finite ℤ_[2] M] {B : BilinForm ℤ_[2] M} {N : ℕ → Submodule ℤ_[2] M}
 
-/-- **The `2`-adic symbol of a Jordan splitting.** For each scale `2 ^ i` it records the rank and
-the type of the constituent `N i`, the sign `χ₈(det)` of its unimodular rescaling
-(`IsJordanSplitting.constituentSign`, encoded as `true` for `-1`), and its oddity
-(`IsJordanSplitting.constituentOddity`). -/
+/-- *The $`2`-adic symbol of a Jordan splitting.* For each scale $`2^i` it records the rank and
+the type of the constituent $`N(i)`, the sign $`\chi_8(\det)` of its unimodular rescaling
+({name}`IsJordanSplitting.constituentSign`, encoded as {name}`true` for $`-1`), and its oddity
+({name}`IsJordanSplitting.constituentOddity`). -/
 noncomputable def IsJordanSplitting.twoAdicSymbol (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) : TauCeti.TwoAdicSymbol where
   toDyadicJordanProfile := h.dyadicJordanProfile hB two_ne_zero PadicInt.not_isUnit_two
@@ -104,10 +109,10 @@ theorem IsJordanSplitting.twoAdicSymbol_partialSignedOddity (j : ℕ) :
   rw [TauCeti.TwoAdicSymbol.partialSignedOddity_def, h.partialSignedOddity_def]
   simp
 
-/-- **Classification of symmetric bilinear forms over `ℤ_[2]` by `2`-adic symbols.** Symmetric
-forms `B` and `B'` on finite free `ℤ_[2]`-modules with Jordan splittings `N` and `N'` with respect
-to `2` are isometric if and only if the `2`-adic symbols of the two splittings are related by
-oddity fusion and sign walking. -/
+/-- *Classification of symmetric bilinear forms over {lean}`ℤ_[2]` by $`2`-adic symbols.* Symmetric
+forms {lean}`B` and {lean}`B'` on finite free {lean}`ℤ_[2]`-modules with Jordan splittings {lean}`N`
+and {lean}`N'` with respect to $`2` are isometric if and only if the $`2`-adic symbols of the two
+splittings are related by oddity fusion and sign walking. -/
 theorem IsJordanSplitting.equivalent_iff_eqvGen_move
     {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
     [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}

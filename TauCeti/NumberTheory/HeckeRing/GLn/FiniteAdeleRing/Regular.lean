@@ -19,11 +19,11 @@ set_option doc.verso true
 Let $`R` be a Dedekind domain with fraction field $`K`, $`\mathbb{A}_f` the finite adeles of $`K`
 and $`n` a finite index set, and let $`(H, \Delta)` be a Hecke pair in
 $`\operatorname{GL}_n(\mathbb{A}_f)`. For a CM field $`E` with $`R = \mathcal{O}_E`, the intended
-instance is `H = TauCeti.similitudePrincipalLevel E n 𝔑` and
-`Δ = TauCeti.unitarySimilitudesPlus E n`, whose Hecke ring is meant to model the Hecke algebra
-$`\mathcal{H}(\mathfrak{N})`; that identification is not made here.
+instance is $`H = \operatorname{similitudePrincipalLevel}(E, n, \mathfrak{N})` and
+$`\Delta = \operatorname{unitarySimilitudesPlus}(E, n)`, whose Hecke ring is meant to model the
+Hecke algebra $`\mathcal{H}(\mathfrak{N})`; that identification is not made here.
 
-An element $`f` of the Hecke ring, a finitely supported function on the double cosets `H g H` with
+An element $`f` of the Hecke ring, a finitely supported function on the double cosets $`H g H` with
 $`g \in \Delta`, is *regular* ({forward}`HeckeRing.IsRegularHecke`) if every
 $`y \in \operatorname{GL}_n(K)` with $`f(x^{-1} y^{-1} x) \ne 0` for some
 $`x \in \operatorname{GL}_n(\mathbb{A}_f)` has separable characteristic polynomial; here
@@ -37,8 +37,8 @@ rational element with a conjugate of its inverse in $`D` has separable character
 
 ## Main definitions
 
-* `HeckeRing.IsRegularHecke f`: the element $`f` of the Hecke ring is regular.
-* `HeckeRing.regularHeckeSubmodule Δ H S`: the submodule of regular elements.
+* {forward}`HeckeRing.IsRegularHecke` f: the element $`f` of the Hecke ring is regular.
+* {forward}`HeckeRing.regularHeckeSubmodule` Δ H S: the submodule of regular elements.
 
 ## Main results
 
@@ -56,11 +56,11 @@ rational element with a conjugate of its inverse in $`D` has separable character
 
 * https://github.com/leanprover-community/riemann-hypothesis at commit
   [bc0e48a9c6][riemannhypothesis-bc0e48a], file
-  [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] (`New.Variety.IsRegularHecke`); Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean. The source states regularity for the coset
-  function of an element of the group ring; here it is stated for an element of Tau Ceti's Hecke
-  ring of an arbitrary Hecke pair in $`\operatorname{GL}_n(\mathbb{A}_f)`, over the finite adeles of
-  any Dedekind domain.
+  [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] (the source's definition of regular Hecke
+  elements); Apache 2.0, descended from https://github.com/lsernau/grh-lean. The source states
+  regularity for the coset function of an element of the group ring; here it is stated for an
+  element of Tau Ceti's Hecke ring of an arbitrary Hecke pair in
+  $`\operatorname{GL}_n(\mathbb{A}_f)`, over the finite adeles of any Dedekind domain.
 
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 [HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean

@@ -15,6 +15,9 @@ import TauCeti.Analysis.Polynomial.SupNorm.Factor
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Mobius
 import TauCeti.RingTheory.Polynomial.Primitive
 import Mathlib.Analysis.Normed.Ring.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naive height of an algebraic number
@@ -24,22 +27,23 @@ integer minimal polynomial. It is defined in every characteristic-zero field,
 without a chosen complex embedding, and is constant on conjugacy classes.
 The value at a transcendental element is one.
 
-For rational numbers it agrees with the multiplicative Weil height. For general
-algebraic numbers it instead measures the size of their defining polynomial;
-its bounds control denominators and the norms of real or complex roots, Gelfond's
-divisor estimate bounds the naive height of any root of a nonzero integer polynomial `P`
-by `2 ^ deg P * P.supNorm` (`naiveHeight_le_two_pow_mul_supNorm_of_aeval_eq_zero`), and
-its bounds control denominators and the norms of real or complex roots,
-`norm_aeval_primitiveMinpoly_le` bounds the primitive minimal polynomial near its
-complex roots, and `naiveHeight_mul_add_div_mul_add_le` controls how the naive height
-grows under nonsingular integer Möbius transformations.
+For rational numbers it agrees with the multiplicative Weil height. For general algebraic numbers it
+instead measures the size of their defining polynomial; its bounds control denominators and the
+norms of real or complex roots, Gelfond's divisor estimate bounds the naive height of any root of a
+nonzero integer polynomial $`P` by $`2^{\deg P} \cdot \operatorname{supNorm}(P)`
+({forward (full := TauCeti.naiveHeight_le_two_pow_mul_supNorm_of_aeval_eq_zero)}`naiveHeight_le_two_pow_mul_supNorm_of_aeval_eq_zero`),
+and its bounds control denominators and the norms of real or complex roots,
+{forward (full := TauCeti.norm_aeval_primitiveMinpoly_le)}`norm_aeval_primitiveMinpoly_le` bounds
+the primitive minimal polynomial near its complex roots, and
+{forward (full := TauCeti.naiveHeight_mul_add_div_mul_add_le)}`naiveHeight_mul_add_div_mul_add_le`
+controls how the naive height grows under nonsingular integer Möbius transformations.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 3, §3.1,
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 3, §3.1,
   Exercise 3.1, and ch. 6, §6.1.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), Lemma A.3.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), ch. 3
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), Lemma A.3.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), ch. 3
   and Appendix A.
 -/
 
@@ -102,7 +106,7 @@ theorem one_le_naiveHeight (x : F) : 1 ≤ naiveHeight x := by
   exact h.trans (leadingCoeff_primitiveMinpoly_le_naiveHeight x)
 
 /-- The natural denominator is at most the naive height. For a transcendental element the
-natural denominator is the junk value `0`. -/
+natural denominator is the junk value $`0`. -/
 theorem natDenominator_le_naiveHeight (x : F) :
     (Algebra.natDenominator x : ℝ) ≤ naiveHeight x := by
   by_cases hx : IsAlgebraic ℚ x
@@ -194,9 +198,10 @@ theorem inv_naiveHeight_add_one_le_norm {K : Type*} [RCLike K] {x : K}
   ((primitiveMinpoly x).inv_supNorm_add_one_lt_norm_of_aeval_eq_zero
     (primitiveMinpoly_ne_zero x) (aeval_primitiveMinpoly hx) hx0).le
 
-/-- Near a complex algebraic number `α` of degree `d`, its primitive minimal polynomial `F_α` is
-small: `|F_α(z)| ≤ (d + 1) (2 + |z|) ^ d H(α) |z - α|`, where `H(α)` is the naive height of `α`.
-The bound is only informative when `|z - α| ≤ 1`, but holds for every `z`. -/
+/-- Near a complex algebraic number {lean}`α` of degree $`d`, its primitive minimal polynomial
+$`F_{\alpha}` is small: $`|F_{\alpha}(z)| \le (d + 1) (2 + |z|)^d H(\alpha) |z - \alpha|`, where
+$`H(\alpha)` is the naive height of {lean}`α`. The bound is only informative when
+$`|z - \alpha| \le 1`, but holds for every {lean}`z`. -/
 theorem norm_aeval_primitiveMinpoly_le {α z : ℂ} (hα : IsAlgebraic ℚ α) :
     ‖aeval z (primitiveMinpoly α)‖ ≤ ((minpoly ℚ α).natDegree + 1) *
       (2 + ‖z‖) ^ (minpoly ℚ α).natDegree * naiveHeight α * ‖z - α‖ := by
@@ -249,8 +254,9 @@ theorem norm_aeval_primitiveMinpoly_le {α z : ℂ} (hα : IsAlgebraic ℚ α) :
           le_mul_of_one_le_right (by positivity) hz.le
       _ = (d + 1) * (2 + ‖z‖) ^ d * naiveHeight α * ‖z - α‖ := by ring
 
-/-- If a nonzero integer polynomial `P` vanishes at `x`, then the naive height of `x` is at most
-`2 ^ P.natDegree * P.supNorm`, by Gelfond's factor bound applied to `primitiveMinpoly x ∣ P`. -/
+/-- If a nonzero integer polynomial {lean}`P` vanishes at {lean}`x`, then the naive height of
+{lean}`x` is at most {lean}`2 ^ P.natDegree * P.supNorm`, by Gelfond's factor bound applied to
+{lean}`primitiveMinpoly x ∣ P`. -/
 theorem naiveHeight_le_two_pow_mul_supNorm_of_aeval_eq_zero {x : F} {P : ℤ[X]} (hP : P ≠ 0)
     (hx : aeval x P = 0) :
     naiveHeight x ≤ 2 ^ P.natDegree * P.supNorm := by
@@ -258,11 +264,11 @@ theorem naiveHeight_le_two_pow_mul_supNorm_of_aeval_eq_zero {x : F} {P : ℤ[X]}
   exact supNorm_le_two_pow_mul_supNorm_of_dvd
     ((primitiveMinpoly_dvd_iff (isAlgebraic_rat_of_aeval_eq_zero hP hx)).2 hx) hP
 
-/-- **Naive height under an integer Möbius transformation.** For any `x` in a field of
-characteristic zero and integers `a, b, c, d` with `a * d - b * c ≠ 0`,
-`H((a x + b) / (c x + d)) ≤ (2 (|a| + |b| + |c| + |d|)) ^ deg(x) H(x)`. The bound holds at
-transcendental elements (where `deg(x) = 0` and both heights are `1`) and at the pole
-`c x + d = 0` (where the left-hand side is `H(0) = 1`). -/
+/-- *Naive height under an integer Möbius transformation.* For any {lean}`x` in a field of
+characteristic zero and integers $`a, b, c, d` with $`a \cdot d - b \cdot c \ne 0`,
+$`H((a x + b) / (c x + d)) \le (2 (|a| + |b| + |c| + |d|))^{\deg(x)} H(x)`. The bound holds at
+transcendental elements (where $`\deg(x) = 0` and both heights are $`1`) and at the pole
+{lean}`(c : F) * x + d = 0` (where the left-hand side is $`H(0) = 1`). -/
 theorem naiveHeight_mul_add_div_mul_add_le (x : F) {a b c d : ℤ} (hdet : a * d - b * c ≠ 0) :
     naiveHeight (((a : F) * x + b) / ((c : F) * x + d)) ≤
       (2 * (|(a : ℝ)| + |(b : ℝ)| + |(c : ℝ)| + |(d : ℝ)|)) ^ (minpoly ℚ x).natDegree *

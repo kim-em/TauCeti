@@ -9,43 +9,56 @@ public import TauCeti.NumberTheory.LFunctions.Continued.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.FiniteOrder
 import TauCeti.Analysis.Polynomial.Order
 import TauCeti.NumberTheory.LFunctions.GammaFactor.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pole-cleared continued functions and their order of growth
 
-For a polynomial `P`, `poleClearedContinuedL d P` is the removable extension of
-`s ↦ P(s) · continuedL d s` across the singularities of this product that `P` removes. At a
-pole of the continued function that `P` does not clear, the original representative is kept,
-as in `AnalyticLFunctionData.continuedL`. The raw product is not a substitute: at the pole of
-zeta at `1`, `(1 - 1) · riemannZeta 1 = 0`, while the pole-cleared value is the residue `1`.
+For a polynomial $`P`,
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation)}`poleClearedContinuedL d P`
+is the removable extension of $`s \mapsto P(s) \cdot \operatorname{continuedL}(d, s)` across the
+singularities of this product that $`P` removes. At a pole of the continued function that $`P` does
+not clear, the original representative is kept, as in
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.continuedL)}`AnalyticLFunctionData.continuedL`.
+The raw product is not a substitute: at the pole of zeta at $`1`,
+$`(1 - 1) \cdot \operatorname{riemannZeta}(1) = 0`, while the pole-cleared value is the residue
+$`1`.
 
-The main result is `orderLE_poleClearedContinuedL`: if the entire completion has order at most
-`A ≥ 1`, then so has the pole-cleared function, for every `P`. The proof multiplies the entire
-completion by the reciprocal gamma factor, which has order at most one, and by the conductor
-power `N^(-s/2)`, an exponential of order one. Off the roots of the polar polynomial and the poles
-of the entire completion, the result is `polarPolynomial · poleClearedContinuedL d P` divided by
-`P`, and dividing by a monic polynomial does not increase the order. Since the order only bounds
-growth outside bounded sets and a function of finite order has no poles outside a bounded set,
-neither `P ≠ 0`, nor the clearing of every pole, nor a meromorphic continuation with exact poles
-is needed. The first two make the function entire (`differentiable_poleClearedContinuedL`), and
-clearing the poles on a closed vertical strip makes it holomorphic on the open strip and
-continuous on its closure (`diffContOnCl_poleClearedContinuedL`).
-Taking `P = 1` bounds the order of the continued function itself (`orderLE_continuedL`).
+The main result is
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.orderLE_poleClearedContinuedL)}`orderLE_poleClearedContinuedL`:
+if the entire completion has order at most $`A \ge 1`, then so has the pole-cleared function, for
+every $`P`. The proof multiplies the entire completion by the reciprocal gamma factor, which has
+order at most one, and by the conductor power $`N^{-s/2}`, an exponential of order one. Off the
+roots of the polar polynomial and the poles of the entire completion, the result is
+$`\operatorname{polarPolynomial} \cdot \operatorname{poleClearedContinuedL}(d, P)` divided by $`P`,
+and dividing by a monic polynomial does not increase the order. Since the order only bounds growth
+outside bounded sets and a function of finite order has no poles outside a bounded set, neither
+$`P \ne 0`, nor the clearing of every pole, nor a meromorphic continuation with exact poles is
+needed. The first two make the function entire
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.differentiable_poleClearedContinuedL)}`differentiable_poleClearedContinuedL`),
+and clearing the poles on a closed vertical strip makes it holomorphic on the open strip and
+continuous on its closure
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.diffContOnCl_poleClearedContinuedL)}`diffContOnCl_poleClearedContinuedL`).
+Taking $`P = 1` bounds the order of the continued function itself
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.orderLE_continuedL)}`orderLE_continuedL`).
 
-Under meromorphic continuation with exact poles, the polar polynomial `d.polarPolynomial`, whose
-root multiplicities are the recorded polar orders
-(`AnalyticLFunctionData.rootMultiplicity_polarPolynomial`), clears every pole of the continued
-function
-(`HasMeromorphicContinuation.meromorphicOrderAt_continuedL_add_polarOrder_nonneg`): dividing by
-the gamma factor, which has no zeros, creates no new pole.
+Under meromorphic continuation with exact poles, the polar polynomial
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic")}`TauCeti.LFunctions.AnalyticLFunctionData.polarPolynomial`
+of $`d`, whose root multiplicities are the recorded polar orders
+({name (full := TauCeti.LFunctions.AnalyticLFunctionData.rootMultiplicity_polarPolynomial)}`AnalyticLFunctionData.rootMultiplicity_polarPolynomial`),
+clears every pole of the continued function
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.meromorphicOrderAt_continuedL_add_polarOrder_nonneg)}`HasMeromorphicContinuation.meromorphicOrderAt_continuedL_add_polarOrder_nonneg`):
+dividing by the gamma factor, which has no zeros, creates no new pole.
 
 The order bound is the finite-order hypothesis for the Phragmén–Lindelöf principle on vertical
 strips; it holds on the whole plane.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed. (2000), §12.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed. (2000), §12.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -60,8 +73,8 @@ private theorem analyticAt_eval (Q : ℂ[X]) (s : ℂ) : AnalyticAt ℂ (fun z �
 variable (d : AnalyticLFunctionData) (P : ℂ[X])
 
 /-- The pole-cleared continued function: the removable extension of
-`s ↦ P(s) · continuedL d s` at every point of nonnegative order. At a remaining pole the
-original representative of the product is kept. -/
+$`s \mapsto P(s) \cdot \operatorname{continuedL}(d, s)` at every point of nonnegative order. At a
+remaining pole the original representative of the product is kept. -/
 noncomputable def poleClearedContinuedL : ℂ → ℂ :=
   toMeromorphicNFOn (fun s ↦ P.eval s * d.continuedL s)
     {s | 0 ≤ meromorphicOrderAt (fun z ↦ P.eval z * d.continuedL z) s}
@@ -78,7 +91,7 @@ private theorem meromorphic_eval_mul_continuedL :
 
 variable {d P}
 
-/-- Where the product `P · continuedL d` is analytic, no repair is made. -/
+/-- Where the product $`P \cdot \operatorname{continuedL}(d)` is analytic, no repair is made. -/
 theorem poleClearedContinuedL_eq_of_analyticAt {s : ℂ}
     (ha : AnalyticAt ℂ (fun z ↦ P.eval z * d.continuedL z) s) :
     d.poleClearedContinuedL P s = P.eval s * d.continuedL s := by
@@ -86,14 +99,14 @@ theorem poleClearedContinuedL_eq_of_analyticAt {s : ℂ}
     (meromorphic_eval_mul_continuedL d P).meromorphicOn ha.meromorphicOrderAt_nonneg,
     toMeromorphicNFAt_eq_self.mpr ha.meromorphicNFAt]
 
-/-- The pole-cleared function has the punctured germs of `P · continuedL d`. -/
+/-- The pole-cleared function has the punctured germs of $`P \cdot \operatorname{continuedL}(d)`. -/
 theorem poleClearedContinuedL_eventuallyEq (s : ℂ) :
     d.poleClearedContinuedL P =ᶠ[𝓝[≠] s] fun z ↦ P.eval z * d.continuedL z := by
   filter_upwards [(meromorphic_eval_mul_continuedL d P s).eventually_analyticAt] with z hz
   exact poleClearedContinuedL_eq_of_analyticAt hz
 
-/-- Off the roots of `P`, the pole-cleared function is the product `P · continuedL d`, at poles
-of the continued function too. -/
+/-- Off the roots of {lean}`P`, the pole-cleared function is the product
+$`P \cdot \operatorname{continuedL}(d)`, at poles of the continued function too. -/
 theorem poleClearedContinuedL_eq_of_eval_ne_zero {s : ℂ} (hP : P.eval s ≠ 0) :
     d.poleClearedContinuedL P s = P.eval s * d.continuedL s := by
   have hPa := analyticAt_eval P s
@@ -104,7 +117,7 @@ theorem poleClearedContinuedL_eq_of_eval_ne_zero {s : ℂ} (hP : P.eval s ≠ 0)
     rwa [← Pi.mul_def (fun z ↦ P.eval z) d.continuedL,
       meromorphicOrderAt_mul_of_ne_zero hPa hP]
 
-/-- Clearing by `P ≠ 0` adds the root multiplicity of `P` to the meromorphic order. -/
+/-- Clearing by $`P \ne 0` adds the root multiplicity of {lean}`P` to the meromorphic order. -/
 theorem meromorphicOrderAt_poleClearedContinuedL (hP : P ≠ 0) (s : ℂ) :
     meromorphicOrderAt (d.poleClearedContinuedL P) s =
       meromorphicOrderAt d.continuedL s + (P.rootMultiplicity s : ℕ) := by
@@ -132,15 +145,16 @@ theorem poleClearedContinuedL_zero : d.poleClearedContinuedL 0 = 0 :=
     rw [poleClearedContinuedL_eq_of_analyticAt (by simpa using analyticAt_const), eval_zero,
       zero_mul, Pi.zero_apply]
 
-/-- Clearing by the constant polynomial `1` changes nothing, at poles too. -/
+/-- Clearing by the constant polynomial $`1` changes nothing, at poles too. -/
 @[simp]
 theorem poleClearedContinuedL_one : d.poleClearedContinuedL 1 = d.continuedL :=
   funext fun s ↦ by rw [poleClearedContinuedL_eq_of_eval_ne_zero (by simp), eval_one, one_mul]
 
-/-- **The polar polynomial clears the poles of the continued function.** Under meromorphic
-continuation with exact poles, the continued function has order at least `-polarOrder s` at
-every `s`: dividing the completed function by the gamma factor, which has no zeros, creates no
-pole. Hence `d.polarPolynomial` is a clearing polynomial for `d.continuedL` on the whole plane. -/
+/-- *The polar polynomial clears the poles of the continued function.* Under meromorphic
+continuation with exact poles, the continued function has order at least
+$`-\operatorname{polarOrder}(s)` at every {lean}`s`: dividing the completed function by the gamma
+factor, which has no zeros, creates no pole. Hence {lean}`d.polarPolynomial` is a clearing
+polynomial for {lean}`d.continuedL` on the whole plane. -/
 theorem HasMeromorphicContinuation.meromorphicOrderAt_continuedL_add_polarOrder_nonneg
     (h : d.HasMeromorphicContinuation) (s : ℂ) :
     0 ≤ meromorphicOrderAt d.continuedL s + (d.polarOrder s : ℕ) := by
@@ -154,7 +168,8 @@ theorem HasMeromorphicContinuation.meromorphicOrderAt_continuedL_add_polarOrder_
     norm_cast at hE ⊢
     omega
 
-/-- If `P` clears every pole of the continued function, the pole-cleared function is entire. -/
+/-- If {lean}`P` clears every pole of the continued function, the pole-cleared function is entire.
+-/
 theorem differentiable_poleClearedContinuedL
     (hclear : ∀ s, 0 ≤ meromorphicOrderAt d.continuedL s + (P.rootMultiplicity s : ℕ)) :
     Differentiable ℂ (d.poleClearedContinuedL P) := by
@@ -164,8 +179,9 @@ theorem differentiable_poleClearedContinuedL
   exact fun s ↦ (analyticAt_poleClearedContinuedL
     ((meromorphicOrderAt_poleClearedContinuedL hP s).symm ▸ hclear s)).differentiableAt
 
-/-- If `P` clears every pole of the continued function on the closed strip `a ≤ Re s ≤ b`, the
-pole-cleared function is holomorphic on the open strip and continuous on its closure. -/
+/-- If {lean}`P` clears every pole of the continued function on the closed strip
+$`a \le \operatorname{Re} s \le b`, the pole-cleared function is holomorphic on the open strip and
+continuous on its closure. -/
 theorem diffContOnCl_poleClearedContinuedL {a b : ℝ}
     (hclear : ∀ s : ℂ, s.re ∈ Set.Icc a b →
       0 ≤ meromorphicOrderAt d.continuedL s + (P.rootMultiplicity s : ℕ)) :
@@ -187,8 +203,10 @@ private theorem analyticAt_clearedProduct {s : ℂ} (hE : AnalyticAt ℂ d.entir
   ((d.analyticAt_conductor_cpow (g := fun z ↦ -z / 2) (by fun_prop)).mul hE).mul
     (d.analyticAt_invGammaFactor s)
 
-/-- With a meromorphic completion, the polar polynomial times the continued function is
-`N^(-s/2) · entireCompletion · invGammaFactor`, as punctured germs. -/
+/-- With a meromorphic completion, the polar polynomial times the continued function is $`N^{-s/2}`
+times {name (full := TauCeti.LFunctions.AnalyticLFunctionData.entireCompletion)}`entireCompletion`
+times {name (full := TauCeti.LFunctions.AnalyticLFunctionData.invGammaFactor)}`invGammaFactor`, as
+punctured germs. -/
 private theorem polarPolynomial_mul_continuedL_eventuallyEq (hm : Meromorphic d.completed)
     (s : ℂ) :
     (fun z ↦ d.polarPolynomial.eval z * d.continuedL z) =ᶠ[𝓝[≠] s]
@@ -202,8 +220,8 @@ private theorem polarPolynomial_mul_continuedL_eventuallyEq (hm : Meromorphic d.
   rw [hz, hent, uncompletedProduct_def]
   ring
 
-/-- **Order of the pole-cleared continued function.** If the entire completion has order at most
-`A ≥ 1`, then the pole-cleared function has order at most `A`. -/
+/-- *Order of the pole-cleared continued function.* If the entire completion has order at most
+$`A \ge 1`, then the pole-cleared function has order at most {lean}`A`. -/
 theorem orderLE_poleClearedContinuedL {A : ℝ} (hA : OrderLE d.entireCompletion A)
     (h1 : 1 ≤ A) : OrderLE (d.poleClearedContinuedL P) A := by
   by_cases hm : ¬ Meromorphic d.completed
@@ -244,7 +262,7 @@ theorem orderLE_poleClearedContinuedL {A : ℝ} (hA : OrderLE d.entireCompletion
   exact (orderLE_polynomial_mul_iff d.monic_polarPolynomial.ne_zero (by linarith)).mp
     (heq.isBigO.orderLE ((P.orderLE_eval.mono (by linarith)).mul hG))
 
-/-- **Finite order of the pole-cleared continued function.** For a record of finite order, every
+/-- *Finite order of the pole-cleared continued function.* For a record of finite order, every
 pole-cleared continued function has finite order. -/
 theorem isFiniteOrder_poleClearedContinuedL (hfin : d.IsFiniteOrder) :
     TauCeti.IsFiniteOrder (d.poleClearedContinuedL P) := by
@@ -252,7 +270,7 @@ theorem isFiniteOrder_poleClearedContinuedL (hfin : d.IsFiniteOrder) :
   exact (orderLE_poleClearedContinuedL (hA.mono (le_max_left A 1))
     (le_max_right A 1)).isFiniteOrder
 
-/-- **Order of the continued function.** If the entire completion has order at most `A ≥ 1`, then
+/-- *Order of the continued function.* If the entire completion has order at most $`A \ge 1`, then
 so has the continued function, whether or not the record has poles. -/
 theorem orderLE_continuedL {A : ℝ} (hA : OrderLE d.entireCompletion A) (h1 : 1 ≤ A) :
     OrderLE d.continuedL A :=

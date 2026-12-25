@@ -19,14 +19,15 @@ set_option doc.verso true
 Let $`R` be a commutative ring with an algebra map to a field $`K`, let
 $`K_0 = \operatorname{integralGL}(R, K, \operatorname{Fin}(n))`, and let $`\pi \in K^x`. For
 $`r, j : \mathbb{N}`, the _partial minuscule Hecke operator_
-`HeckeRing.GLn.partialMinusculeOperator R ρ π r j` of a representation $`\rho` of
-$`\operatorname{GL}_n(K)` over a commutative semiring $`A` is the Hecke operator at level $`K_0` of
-the indicator function of `HeckeRing.GLn.partialMinusculeCosets R π n r j`. Inside the minuscule
-double coset $`K_0 \eta_j K_0`, the cutoff $`r` selects the cosets $`g K_0` whose lattice $`g R^n`
-contains the first $`r` standard basis vectors (equivalently, whose inverse $`g^{-1}` has integral
-entries in its first $`r` columns). Varying $`r` interpolates between the full minuscule Hecke
-operator ($`r = 0`) and the empty sum ($`r \ge n`, $`j > 0`), giving the partial sums used in the
-staged Satake formula.
+{forward}`HeckeRing.GLn.partialMinusculeOperator` (applied to $`R`, $`\rho`, $`\pi`, $`r`, $`j`) of
+a representation $`\rho` of $`\operatorname{GL}_n(K)` over a commutative semiring $`A` is the Hecke
+operator at level $`K_0` of the indicator function of
+{name}`HeckeRing.GLn.partialMinusculeCosets` (applied to $`R`, $`\pi`, $`n`, $`r`, $`j`). Inside
+the minuscule double coset $`K_0 \eta_j K_0`, the cutoff $`r` selects the cosets $`g K_0` whose
+lattice $`g R^n` contains the first $`r` standard basis vectors (equivalently, whose inverse
+$`g^{-1}` has integral entries in its first $`r` columns). Varying $`r` interpolates between the
+full minuscule Hecke operator ($`r = 0`) and the empty sum ($`r \ge n`, $`j > 0`), giving the
+partial sums used in the staged Satake formula.
 
 This file establishes the boundary cases, vanishing, and two-block parahoric invariance for
 {forward (full := HeckeRing.GLn.partialMinusculeOperator)}`partialMinusculeOperator`:
@@ -45,7 +46,8 @@ This file establishes the boundary cases, vanishing, and two-block parahoric inv
 ## Main definitions
 
 * {forward}`HeckeRing.GLn.partialMinusculeOperator`: the Hecke operator at level
-  $`\operatorname{GL}_n(R)` of the indicator of `HeckeRing.GLn.partialMinusculeCosets R π n r j`.
+  $`\operatorname{GL}_n(R)` of the indicator of {name}`HeckeRing.GLn.partialMinusculeCosets`
+  (applied to $`R`, $`\pi`, $`n`, $`r`, $`j`).
 
 ## Main results
 
@@ -67,7 +69,7 @@ This file establishes the boundary cases, vanishing, and two-block parahoric inv
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
 [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
 PBC), file [src/Lib/LocalGL/Iwahori/HeckeDegrees.lean][HeckeDegrees] (the source's New.partialHecke,
 the source's New.partialHecke_zero_eq_heckeGL, the source's New.partialHecke_zero_right, the

@@ -11,50 +11,57 @@ import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.FromBlocks
 import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Smul
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the unimodular Jordan constituent of a local density
 
-Let `p` be an odd prime and let `L = L₀ ⊥ L'` be an orthogonal splitting of a `ℤ_p`-lattice in which
-`L₀` is unimodular and the Gram matrix of `L'` is divisible by `p`, as in the Jordan splitting
-`L = ⊥ⱼ pʲ Lⱼ` with `L' = ⊥_{j ≥ 1} pʲ Lⱼ`. Then the local density is multiplicative:
+Let $`p` be an odd prime and let $`L = L_0 \bot L'` be an orthogonal splitting of a
+$`\mathbb{Z}_p`-lattice in which $`L_0` is unimodular and the Gram matrix of $`L'` is divisible by
+$`p`, as in the Jordan splitting $`L = \bot_j p^j L_j` with $`L' = \bot_{j \ge 1} p^j L_j`. Then the
+local density is multiplicative:
 
-```text
+```
 α_p(L₀ ⊥ L') = α_p(L₀) · α_p(L').
 ```
 
-At the level of counts, `#{X mod pʳ : Xᵀ (A ⊕ B) X = A ⊕ B}` is
-`p^{r n₀ n'} · #{X mod pʳ : Xᵀ A X = A} · #{X mod pʳ : Xᵀ B X = B}` at every level `r`, for
-`n₀` and `n'` the ranks of `L₀` and `L'`. This is
-`Matrix.natCard_isometryMatrices_fromBlocks_of_isNilpotent` over `ℤ/pʳ`, where the multiples of `p`
-form a nilpotent ideal. The factor `p^{r n₀ n'}` is the
-cross term of `n (n - 1) / 2 = n₀ (n₀ - 1) / 2 + n' (n' - 1) / 2 + n₀ n'`, so it disappears after
+At the level of counts, $`\#\{X \bmod p^r : X^T (A \oplus B) X = A \oplus B\}` is
+$`p^{r n_0 n'} \cdot \#\{X \bmod p^r : X^T A X = A\} \cdot \#\{X \bmod p^r : X^T B X = B\}` at every
+level $`r`, for $`n_0` and $`n'` the ranks of $`L_0` and $`L'`. This is
+{name}`Matrix.natCard_isometryMatrices_fromBlocks_of_isNilpotent` over $`\mathbb{Z}/p^r`, where the
+multiples of $`p` form a nilpotent ideal. The factor $`p^{r n_0 n'}` is the cross term of
+$`n (n - 1) / 2 = n_0 (n_0 - 1) / 2 + n' (n' - 1) / 2 + n_0 n'`, so it disappears after
 normalization.
 
-Writing `L' = p L''` and combining with the scaling of local densities gives the recursion
+Writing $`L' = p L''` and combining with the scaling of local densities gives the recursion
 
-```text
+```
 α_p(L₀ ⊥ p^k L'') = α_p(L₀) · p^{k n'' (n'' + 1) / 2} · α_p(L''),
 ```
 
-for `k ≥ 1` and `n''` the rank of `L''`. Together with the values of `α_p` on unimodular
+for $`k \ge 1` and $`n''` the rank of $`L''`. Together with the values of $`\alpha_p` on unimodular
 lattices it evaluates the local density at an odd prime from a Jordan splitting.
 
 ## Main results
 
-* `Matrix.localDensityCount_fromBlocks`: the count for `fromBlocks A 0 0 B` with `A` unimodular
-  and `B` divisible by `p` is `p ^ (r * (n₀ * n'))` times the product of the counts.
-* `Matrix.localDensityCount_fromBlocks_div_pow`: the normalized counts multiply.
-* `Matrix.tendsto_localDensityCount_fromBlocks_div`, `Matrix.localDensity_fromBlocks`: the local
-  density of `fromBlocks A 0 0 B` is `α_p(A) · α_p(B)`.
-* `Matrix.localDensity_fromBlocks_smul`: the recursion for `fromBlocks A 0 0 (c • B)` with `p ∣ c`.
+* {forward}`Matrix.localDensityCount_fromBlocks`: the count for
+  $`\operatorname{fromBlocks}(A, 0, 0, B)` with $`A` unimodular and $`B` divisible by $`p` is
+  $`p^{r \cdot (n_0 \cdot n')}` times the product of the counts.
+* {forward}`Matrix.localDensityCount_fromBlocks_div_pow`: the normalized counts multiply.
+* {forward}`Matrix.tendsto_localDensityCount_fromBlocks_div`,
+  {forward}`Matrix.localDensity_fromBlocks`: the local density of
+  $`\operatorname{fromBlocks}(A, 0, 0, B)` is $`\alpha_p(A) \cdot \alpha_p(B)`.
+* {forward}`Matrix.localDensity_fromBlocks_smul`: the recursion for
+  $`\operatorname{fromBlocks}(A, 0, 0, c \cdot B)` with $`p \mid c`.
 
 ## References
 
-* Y. Kitaoka, *Arithmetic of Quadratic Forms*, Cambridge Tracts in Mathematics 106 (1993),
+* Y. Kitaoka, _Arithmetic of Quadratic Forms_, Cambridge Tracts in Mathematics 106 (1993),
   Chapter 5, for the reduction of local densities along a Jordan splitting.
-* J. H. Conway, N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*, Proc. Roy.
-  Soc. London Ser. A 419 (1988), where the `p`-mass at odd `p` is assembled from the Jordan
+* J. H. Conway, N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_, Proc. Roy.
+  Soc. London Ser. A 419 (1988), where the $`p`-mass at odd $`p` is assembled from the Jordan
   constituents.
 -/
 
@@ -67,10 +74,11 @@ namespace Matrix
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] {p : ℕ}
   [Fact p.Prime]
 
-/-- **The local density count of an orthogonal sum with a unimodular summand.** For `p` odd, `A`
-symmetric with unit determinant and `B` symmetric with entries divisible by `p`, the number of
-`X ∈ M(ℤ/pʳ)` with `Xᵀ (A ⊕ B) X = A ⊕ B` is `p ^ (r * (n₀ * n'))` times the product of the counts
-for `A` and for `B`, where `n₀` and `n'` are the sizes of `A` and `B`. -/
+/-- *The local density count of an orthogonal sum with a unimodular summand.* For {lean}`p` odd,
+{lean}`A` symmetric with unit determinant and {lean}`B` symmetric with entries divisible by
+{lean}`p`, the number of $`X \in M(\mathbb{Z}/p^r)` with $`X^T (A \oplus B) X = A \oplus B` is
+$`p^{r \cdot (n_0 \cdot n')}` times the product of the counts for {lean}`A` and for {lean}`B`, where
+$`n_0` and $`n'` are the sizes of {lean}`A` and {lean}`B`. -/
 theorem localDensityCount_fromBlocks (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]} {B : Matrix κ κ ℤ_[p]}
     (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B) (hBp : ∀ i j, (p : ℤ_[p]) ∣ B i j)
     (r : ℕ) :
@@ -97,10 +105,11 @@ theorem localDensityCount_fromBlocks (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]} {
     natCard_isometryMatrices_fromBlocks_of_isNilpotent h2 hI (by rw [← transpose_map, hA]) hdet'
       (by rw [← transpose_map, hB]) hBI, Nat.card_zmod, ← pow_mul]
 
-/-- **The normalized local density count of an orthogonal sum with a unimodular summand.** For
-`p` odd, `A` symmetric with unit determinant and `B` symmetric with entries divisible by `p`, the
-normalized count `#{X : Xᵀ (A ⊕ B) X = A ⊕ B} / p ^ (r * n.choose 2)` is the product of the
-normalized counts for `A` and for `B`. -/
+/-- *The normalized local density count of an orthogonal sum with a unimodular summand.* For
+{lean}`p` odd, {lean}`A` symmetric with unit determinant and {lean}`B` symmetric with entries
+divisible by {lean}`p`, the normalized count
+$`\#\{X : X^T (A \oplus B) X = A \oplus B\} / p^{r \binom{n}{2}}` is the product of the normalized
+counts for {lean}`A` and for {lean}`B`. -/
 theorem localDensityCount_fromBlocks_div_pow (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]}
     {B : Matrix κ κ ℤ_[p]} (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B)
     (hBp : ∀ i j, (p : ℤ_[p]) ∣ B i j) (r : ℕ) :
@@ -114,10 +123,10 @@ theorem localDensityCount_fromBlocks_div_pow (hp : p ≠ 2) {A : Matrix ι ι �
   field_simp
   ring
 
-/-- **The local density of an orthogonal sum with a unimodular summand.** For `p` odd, `A`
-symmetric with unit determinant and `B` symmetric with entries divisible by `p`, if the
-normalized counts of `B` converge to `β`, then those of `fromBlocks A 0 0 B` converge to
-`α_p(A) · β`. -/
+/-- *The local density of an orthogonal sum with a unimodular summand.* For {lean}`p` odd, {lean}`A`
+symmetric with unit determinant and {lean}`B` symmetric with entries divisible by {lean}`p`, if the
+normalized counts of {lean}`B` converge to {lean}`β`, then those of {lean}`fromBlocks A 0 0 B`
+converge to $`\alpha_p(A) \cdot \beta`. -/
 theorem tendsto_localDensityCount_fromBlocks_div (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]}
     {B : Matrix κ κ ℤ_[p]} (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B)
     (hBp : ∀ i j, (p : ℤ_[p]) ∣ B i j) {β : ℚ}
@@ -128,9 +137,9 @@ theorem tendsto_localDensityCount_fromBlocks_div (hp : p ≠ 2) {A : Matrix ι �
   simpa only [localDensityCount_fromBlocks_div_pow hp hA hdet hB hBp] using
     (tendsto_localDensityCount_div_of_det_ne_zero hA hdet.ne_zero).mul h
 
-/-- **The local density is multiplicative across a unimodular Jordan constituent.** For `p` odd,
-`A` symmetric with unit determinant and `B` symmetric and nondegenerate with entries divisible by
-`p`, `α_p(A ⊕ B) = α_p(A) · α_p(B)`. -/
+/-- *The local density is multiplicative across a unimodular Jordan constituent.* For {lean}`p` odd,
+{lean}`A` symmetric with unit determinant and {lean}`B` symmetric and nondegenerate with entries
+divisible by {lean}`p`, $`\alpha_p(A \oplus B) = \alpha_p(A) \cdot \alpha_p(B)`. -/
 theorem localDensity_fromBlocks (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]} {B : Matrix κ κ ℤ_[p]}
     (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B) (hBdet : B.det ≠ 0)
     (hBp : ∀ i j, (p : ℤ_[p]) ∣ B i j) :
@@ -142,9 +151,10 @@ theorem localDensity_fromBlocks (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]} {B : M
     (tendsto_localDensityCount_fromBlocks_div hp hA hdet hB hBp
       (tendsto_localDensityCount_div_of_det_ne_zero hB hBdet))
 
-/-- **The recursion along a Jordan splitting at an odd prime.** For `p` odd, `A` symmetric with
-unit determinant, `B` symmetric and nondegenerate of size `n''`, and `c ≠ 0` divisible by `p` of
-valuation `k`, `α_p(A ⊕ c B) = p ^ (k * (n'' + 1).choose 2) · α_p(A) · α_p(B)`. -/
+/-- *The recursion along a Jordan splitting at an odd prime.* For {lean}`p` odd, {lean}`A` symmetric
+with unit determinant, {lean}`B` symmetric and nondegenerate of size $`n''`, and $`c \ne 0`
+divisible by {lean}`p` of valuation $`k`,
+$`\alpha_p(A \oplus c B) = p^{k \binom{n''+1}{2}} \cdot \alpha_p(A) \cdot \alpha_p(B)`. -/
 theorem localDensity_fromBlocks_smul (hp : p ≠ 2) {A : Matrix ι ι ℤ_[p]} {B : Matrix κ κ ℤ_[p]}
     (hA : Aᵀ = A) (hdet : IsUnit A.det) (hB : Bᵀ = B) (hBdet : B.det ≠ 0) {c : ℤ_[p]}
     (hc : c ≠ 0) (hcp : (p : ℤ_[p]) ∣ c) :

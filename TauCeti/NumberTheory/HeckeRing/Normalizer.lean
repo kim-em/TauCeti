@@ -9,58 +9,67 @@ public import TauCeti.GroupTheory.DoubleCoset.Normalizer
 public import TauCeti.NumberTheory.HeckeRing.Associativity
 
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke double cosets at a normalizing element
 
-`GroupTheory/DoubleCoset/Normalizer.lean` collapses a double coset `ΓgΓ` to the single right
-coset `Γg` when `g` normalizes `Γ`. This file draws the Hecke-ring consequences, for a Hecke
-triple `(Δ, Γ, Γ)` and an `x : Δ` normalizing `Γ`:
+{module}`TauCeti.GroupTheory.DoubleCoset.Normalizer` collapses a double coset $`\Gamma g \Gamma` to
+the single right coset $`\Gamma g` when $`g` normalizes $`\Gamma`. This file draws the Hecke-ring
+consequences, for a Hecke triple $`(\Delta, \Gamma, \Gamma)` and an $`x : \Delta` normalizing
+$`\Gamma`:
 
-* the underlying set of `HeckeCoset.mk Γ Γ x` is `Γx`, and so is the double coset of its chosen
-  representative — the shape in which the slash sum of a double coset consumes a decomposition;
-* the chosen representative again normalizes `Γ`, so the decomposition quotient
-  `Γ ⧸ (Γ ∩ xΓx⁻¹)` is a subsingleton;
+* the underlying set of {name}`HeckeCoset.mk` applied to Γ, Γ and x is $`\Gamma x`, and so is the
+  double coset of its chosen representative — the shape in which the slash sum of a double coset
+  consumes a decomposition;
+* the chosen representative again normalizes $`\Gamma`, so the decomposition quotient
+  $`\Gamma / (\Gamma \cap x \Gamma x^{-1})` is a subsingleton;
 * consequently the basis elements multiply with no structure constant to count,
-  `[ΓxΓ] · [ΓyΓ] = [Γ(xy)Γ]`, as soon as **one** of the two factors normalizes `Γ` — the other
-  is an arbitrary element of `Δ`. Both handednesses are proved, and neither follows from the
-  other: `multiplicity Γ₁ Γ₂ Γ₃ g h d` quotients by `Γ₃` on the right only, so it is not
-  symmetric in its two arguments.
+  $`[\Gamma x \Gamma] \cdot [\Gamma y \Gamma] = [\Gamma (xy) \Gamma]`, as soon as *one* of the two
+  factors normalizes $`\Gamma` — the other is an arbitrary element of $`\Delta`. Both handednesses
+  are proved, and neither follows from the other:
+  $`\operatorname{multiplicity}(\Gamma_1, \Gamma_2, \Gamma_3, g, h, d)` quotients by $`\Gamma_3` on
+  the right only, so it is not symmetric in its two arguments.
 
-The last statement is what lets a submonoid of the normalizer of `Γ` act on the Hecke ring
+The last statement is what lets a submonoid of the normalizer of $`\Gamma` act on the Hecke ring
 through its basis elements, and, because the right factor is unconstrained, lets that action be
-computed against an arbitrary basis element rather than only against another normalizing one.
-For `Γ₁(N) ⊴ Γ₀(N)` it is the diamond direction of the `Γ₁(N)` Hecke ring, in
-`HeckeRing/GL2/Gamma1/DiamondCosets.lean`.
+computed against an arbitrary basis element rather than only against another normalizing one. For
+$`\Gamma_1(N) \trianglelefteq \Gamma_0(N)` it is the diamond direction of the $`\Gamma_1(N)` Hecke
+ring, in {module -checked}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.DiamondCosets`.
 
 ## Main results
 
-* `DoubleCoset.subsingleton_decompQuotient_of_mem_normalizer`: the decomposition quotient at a
-  normalizing element is a subsingleton.
-* `HeckeCoset.toSet_mk_eq_rightCoset_of_mem_normalizer` and
-  `HeckeCoset.doubleCoset_out_mk_eq_rightCoset_of_mem_normalizer`: the double coset of a
-  normalizing element is the single right coset `Γx`, at `x` itself and at the chosen
+* {forward}`DoubleCoset.subsingleton_decompQuotient_of_mem_normalizer`: the decomposition quotient
+  at a normalizing element is a subsingleton.
+* {forward}`HeckeCoset.toSet_mk_eq_rightCoset_of_mem_normalizer` and
+  {forward}`HeckeCoset.doubleCoset_out_mk_eq_rightCoset_of_mem_normalizer`: the double coset of a
+  normalizing element is the single right coset $`\Gamma x`, at $`x` itself and at the chosen
   representative.
-* `DoubleCoset.multiplicity_le_one_of_mem_normalizer_right`: the mirror of
-  `multiplicity_le_one_of_subsingleton`, bounding via the *second* decomposition quotient. It
-  asks only that the second element normalize `Γ`; the subsingleton hypothesis its counterpart
-  takes is implied here.
-* `HeckeCosetModule.single_mul_single_of_mem_normalizer` and
-  `HeckeCosetModule.single_mul_single_of_mem_normalizer_right`: the basis element of a
+* {forward}`DoubleCoset.multiplicity_le_one_of_mem_normalizer_right`: the mirror of
+  {name (full := DoubleCoset.multiplicity_le_one_of_subsingleton)}`multiplicity_le_one_of_subsingleton`,
+  bounding via the _second_ decomposition quotient. It asks only that the second element normalize
+  $`\Gamma`; the subsingleton hypothesis its counterpart takes is implied here.
+* {forward}`HeckeCosetModule.single_mul_single_of_mem_normalizer` and
+  {forward}`HeckeCosetModule.single_mul_single_of_mem_normalizer_right`: the basis element of a
   normalizing element times the basis element of an arbitrary one is the basis element of their
   product, with the normalizing factor on either side.
-* `HeckeCosetModule.commute_single_of_mem_normalizer`: consequently a commutation question in
-  the Hecke ring is discharged by the single coset identity `Γ(xy)Γ = Γ(yx)Γ`.
-* `HeckeCosetModule.single_pow_of_mem_normalizer`: the powers `[ΓxΓ]ᵏ = [ΓxᵏΓ]` of the basis
-  element of a normalizing `x ∈ Δ`, also when `x⁻¹ ∉ Δ`.
-* `HeckeCosetModule.unitOfMemNormalizer`: when `x ∈ Δ` normalizes `Γ` and `x⁻¹ ∈ Δ`, the basis
-  elements `[ΓxΓ]` and `[Γx⁻¹Γ]` form a two-sided unit of `𝕋 Δ Γ R`, whose `k`-th power is the
-  basis element `[Γxᵏ Γ]` (`HeckeCosetModule.val_unitOfMemNormalizer_pow`).
+* {forward}`HeckeCosetModule.commute_single_of_mem_normalizer`: consequently a commutation question
+  in the Hecke ring is discharged by the single coset identity
+  $`\Gamma(xy)\Gamma = \Gamma(yx)\Gamma`.
+* {forward}`HeckeCosetModule.single_pow_of_mem_normalizer`: the powers
+  $`[\Gamma x \Gamma]^k = [\Gamma x^k \Gamma]` of the basis element of a normalizing
+  $`x \in \Delta`, also when $`x^{-1} \notin \Delta`.
+* {forward}`HeckeCosetModule.unitOfMemNormalizer`: when $`x \in \Delta` normalizes $`\Gamma` and
+  $`x^{-1} \in \Delta`, the basis elements $`[\Gamma x \Gamma]` and $`[\Gamma x^{-1} \Gamma]` form a
+  two-sided unit of $`\mathbb{T} \Delta \Gamma R`, whose $`k`-th power is the basis element
+  $`[\Gamma x^k \Gamma]` ({forward}`HeckeCosetModule.val_unitOfMemNormalizer_pow`).
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.1.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.1.
 -/
 
 public section
@@ -73,20 +82,21 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G] {Γ : Subgroup G} {g : G}
 
-/-- **The decomposition quotient at a normalizing element is a subsingleton**: the stabilizer
-`Γ ∩ gΓg⁻¹` is all of `Γ`. This is `subsingleton_decompQuotient_of_mem` with membership in `Γ`
-weakened to membership in its normalizer. -/
+/-- *The decomposition quotient at a normalizing element is a subsingleton*: the stabilizer
+$`\Gamma \cap g \Gamma g^{-1}` is all of {lean}`Γ`. This is
+{name}`subsingleton_decompQuotient_of_mem` with membership in {lean}`Γ` weakened to membership in
+its normalizer. -/
 lemma subsingleton_decompQuotient_of_mem_normalizer
     (hg : g ∈ Subgroup.normalizer (Γ : Set G)) : Subsingleton (DecompQuotient Γ Γ g) :=
   subsingleton_decompQuotient (Subgroup.conjAct_pointwise_smul_eq_self hg).ge
 
-/-- **A second factor that normalizes `Γ` forces multiplicity at most one.**
+/-- *A second factor that normalizes {lean}`Γ` forces multiplicity at most one.*
 
-The mirror of `multiplicity_le_one_of_subsingleton`, which bounds via the *first* decomposition
-quotient. `multiplicity` is not symmetric — it quotients by `Γ₃` on the right only — so this is
-a separate statement rather than that one applied backwards, and normalisation is what replaces
-the subsingleton hypothesis the first-quotient version takes: here it is implied, by
-`subsingleton_decompQuotient_of_mem_normalizer`. -/
+The mirror of {name}`multiplicity_le_one_of_subsingleton`, which bounds via the _first_
+decomposition quotient. {name}`multiplicity` is not symmetric — it quotients by $`\Gamma_3` on the
+right only — so this is a separate statement rather than that one applied backwards, and
+normalisation is what replaces the subsingleton hypothesis the first-quotient version takes: here it
+is implied, by {name}`subsingleton_decompQuotient_of_mem_normalizer`. -/
 lemma multiplicity_le_one_of_mem_normalizer_right {Γ : Subgroup G} {g h d : G}
     (hh : h ∈ Subgroup.normalizer (Γ : Set G)) :
     multiplicity Γ Γ Γ g h d ≤ 1 := by
@@ -124,13 +134,14 @@ namespace HeckeCoset
 
 variable {G : Type*} [Group G] {Δ : Submonoid G} {Γ : Subgroup G} {x y : Δ}
 
-/-- **The double coset of a normalizing element is a single right coset**, `ΓxΓ = Γx`. -/
+/-- *The double coset of a normalizing element is a single right coset*,
+$`\Gamma x \Gamma = \Gamma x`. -/
 lemma toSet_mk_eq_rightCoset_of_mem_normalizer
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G)) :
     (mk Γ Γ x).toSet = op (x : G) • (Γ : Set G) :=
   (toSet_mk x).trans (DoubleCoset.doubleCoset_eq_rightCoset_of_mem_normalizer hx)
 
-/-- The same collapse read at the chosen representative of `HeckeCoset.mk Γ Γ x`, which is the
+/-- The same collapse read at the chosen representative of {lean}`HeckeCoset.mk Γ Γ x`, which is the
 shape a decomposition of a double coset into right cosets is stated in. -/
 lemma doubleCoset_out_mk_eq_rightCoset_of_mem_normalizer
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G)) :
@@ -138,23 +149,23 @@ lemma doubleCoset_out_mk_eq_rightCoset_of_mem_normalizer
   (eq_iff.mp (Quotient.out_eq (mk Γ Γ x))).trans
     (DoubleCoset.doubleCoset_eq_rightCoset_of_mem_normalizer hx)
 
-/-- The chosen representative of `HeckeCoset.mk Γ Γ x` lies in the right coset `Γx`. -/
+/-- The chosen representative of {lean}`HeckeCoset.mk Γ Γ x` lies in the right coset $`\Gamma x`. -/
 lemma rep_mk_mem_rightCoset_of_mem_normalizer
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G)) :
     (((mk Γ Γ x).rep : Δ) : G) ∈ op (x : G) • (Γ : Set G) :=
   toSet_mk_eq_rightCoset_of_mem_normalizer hx ▸ (mk Γ Γ x).rep_mem
 
-/-- The chosen representative of `HeckeCoset.mk Γ Γ x` again normalizes `Γ`: it lies in `ΓxΓ`,
-all of whose elements do. -/
+/-- The chosen representative of {lean}`HeckeCoset.mk Γ Γ x` again normalizes {lean}`Γ`: it lies in
+$`\Gamma x \Gamma`, all of whose elements do. -/
 lemma rep_mk_mem_normalizer_of_mem_normalizer
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G)) :
     (((mk Γ Γ x).rep : Δ) : G) ∈ Subgroup.normalizer (Γ : Set G) :=
   DoubleCoset.mem_normalizer_of_mem_doubleCoset hx (toSet_mk x ▸ (mk Γ Γ x).rep_mem)
 
-/-- **Every value of `HeckeCoset.mulMap` at a normalizing left factor is the double coset of
-the product**, `Γ · xy · Γ` — so there is no structure constant to compute.
+/-- *Every value of {name}`HeckeCoset.mulMap` at a normalizing left factor is the double coset of
+the product*, $`\Gamma \cdot xy \cdot \Gamma` — so there is no structure constant to compute.
 
-Only the **left** factor need normalize `Γ`. The right one is an arbitrary element of `Δ`,
+Only the *left* factor need normalize {lean}`Γ`. The right one is an arbitrary element of {lean}`Δ`,
 which is what lets this compute a product against an arbitrary basis element rather than only
 against another normalizing one. -/
 lemma mulMap_rep_mk_eq_of_mem_normalizer [IsHeckeTriple Δ Γ Γ]
@@ -183,8 +194,8 @@ lemma mulMap_rep_mk_eq_of_mem_normalizer [IsHeckeTriple Δ Γ Γ]
   exact mulMap_eq_of_eq_mul_mul (d := x * y)
     (Subgroup.mul_mem _ (Subgroup.mul_mem _ p.1.out.property ha) hc) hd' key
 
-/-- **Every value of `HeckeCoset.mulMap` at a normalizing right factor is the double coset of
-the product** — the mirror of `mulMap_rep_mk_eq_of_mem_normalizer`, with the normalisation
+/-- *Every value of {name}`HeckeCoset.mulMap` at a normalizing right factor is the double coset of
+the product* — the mirror of {name}`mulMap_rep_mk_eq_of_mem_normalizer`, with the normalisation
 hypothesis on the right factor instead of the left. -/
 lemma mulMap_rep_mk_eq_of_mem_normalizer_right [IsHeckeTriple Δ Γ Γ]
     (hy : (y : G) ∈ Subgroup.normalizer (Γ : Set G))
@@ -215,12 +226,14 @@ namespace HeckeCosetModule
 
 variable {G : Type*} [Group G] {Δ : Submonoid G} {Γ : Subgroup G} {x y : Δ}
 
-/-- **A normalizing basis element multiplies any other**, `[ΓxΓ] · [ΓyΓ] = [Γ(xy)Γ]`, over any
-coefficient semiring, when `x` normalizes `Γ`. `y` is arbitrary.
+/-- *A normalizing basis element multiplies any other*,
+$`[\Gamma x \Gamma] \cdot [\Gamma y \Gamma] = [\Gamma (xy) \Gamma]`, over any coefficient semiring,
+when {lean}`x` normalizes {lean}`Γ`. {lean}`y` is arbitrary.
 
-There is no structure constant to compute: `x` normalizes `Γ`, so its decomposition quotient is
-a subsingleton and `multiplicity ≤ 1` follows, and every pair of representatives multiplies into
-the same double coset. Both facts need only `x`. -/
+There is no structure constant to compute: {lean}`x` normalizes {lean}`Γ`, so its decomposition
+quotient is a subsingleton and {name (full := DoubleCoset.multiplicity)}`multiplicity` $`\le 1`
+follows, and every pair of representatives multiplies into the same double coset. Both facts need
+only {lean}`x`. -/
 theorem single_mul_single_of_mem_normalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G)) :
     single R (HeckeCoset.mk Γ Γ x) 1 * single R (HeckeCoset.mk Γ Γ y) 1 =
@@ -233,13 +246,14 @@ theorem single_mul_single_of_mem_normalizer [IsHeckeTriple Δ Γ Γ] (R : Type*)
     (DoubleCoset.subsingleton_decompQuotient_of_mem_normalizer
       (HeckeCoset.rep_mk_mem_normalizer_of_mem_normalizer hx))
 
-/-- **A normalizing basis element multiplies any other from the right**, `[ΓxΓ] · [ΓyΓ] =
-[Γ(xy)Γ]`, when `y` normalizes `Γ`. `x` is arbitrary.
+/-- *A normalizing basis element multiplies any other from the right*,
+$`[\Gamma x \Gamma] \cdot [\Gamma y \Gamma] = [\Gamma (xy) \Gamma]`, when {lean}`y` normalizes
+{lean}`Γ`. {lean}`x` is arbitrary.
 
-The mirror of `single_mul_single_of_mem_normalizer`. It is a separate proof rather than that
-one applied backwards: `multiplicity Γ₁ Γ₂ Γ₃ g h d` quotients by `Γ₃` on the right only, so
-the two sides are not interchangeable, and the bound used here is
-`multiplicity_le_one_of_mem_normalizer_right`. -/
+The mirror of {name}`single_mul_single_of_mem_normalizer`. It is a separate proof rather than that
+one applied backwards: $`\operatorname{multiplicity}(\Gamma_1, \Gamma_2, \Gamma_3, g, h, d)`
+quotients by $`\Gamma_3` on the right only, so the two sides are not interchangeable, and the bound
+used here is {name}`multiplicity_le_one_of_mem_normalizer_right`. -/
 theorem single_mul_single_of_mem_normalizer_right [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     (hy : (y : G) ∈ Subgroup.normalizer (Γ : Set G)) :
     single R (HeckeCoset.mk Γ Γ x) 1 * single R (HeckeCoset.mk Γ Γ y) 1 =
@@ -251,15 +265,17 @@ theorem single_mul_single_of_mem_normalizer_right [IsHeckeTriple Δ Γ Γ] (R : 
   exact DoubleCoset.multiplicity_le_one_of_mem_normalizer_right
     (HeckeCoset.rep_mk_mem_normalizer_of_mem_normalizer hy)
 
-/-- **A normalizing basis element commutes with another whenever the double cosets of their two
-products agree**, `Γ(xy)Γ = Γ(yx)Γ`.
+/-- *A normalizing basis element commutes with another whenever the double cosets of their two
+products agree*, $`\Gamma(xy)\Gamma = \Gamma(yx)\Gamma`.
 
-This is what having both handednesses buys: the left-handed lemma computes `[ΓxΓ] · [ΓyΓ]` and
-the right-handed one computes `[ΓyΓ] · [ΓxΓ]`, both as basis elements, so a commutation
-question in the Hecke ring is discharged by the single coset identity `Γ(xy)Γ = Γ(yx)Γ`. Neither
-lemma alone suffices, since each constrains a different side.
+This is what having both handednesses buys: the left-handed lemma computes
+$`[\Gamma x \Gamma] \cdot [\Gamma y \Gamma]` and the right-handed one computes
+$`[\Gamma y \Gamma] \cdot [\Gamma x \Gamma]`, both as basis elements, so a commutation question in
+the Hecke ring is discharged by the single coset identity $`\Gamma(xy)\Gamma = \Gamma(yx)\Gamma`.
+Neither lemma alone suffices, since each constrains a different side.
 
-Only this direction is claimed, and only `x` need normalize `Γ`; `y` is arbitrary. -/
+Only this direction is claimed, and only {lean}`x` need normalize {lean}`Γ`; {lean}`y` is arbitrary.
+-/
 theorem commute_single_of_mem_normalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G))
     (hxy : HeckeCoset.mk Γ Γ (x * y) = HeckeCoset.mk Γ Γ (y * x)) :
@@ -267,8 +283,9 @@ theorem commute_single_of_mem_normalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [S
   rw [Commute, SemiconjBy, single_mul_single_of_mem_normalizer R hx,
     single_mul_single_of_mem_normalizer_right R hx, hxy]
 
-/-- **Powers of a normalizing basis element**, `[ΓxΓ]ᵏ = [ΓxᵏΓ]`, over any coefficient semiring,
-when `x ∈ Δ` normalizes `Γ`. Nothing is asked of `x⁻¹`, which need not lie in `Δ`. -/
+/-- *Powers of a normalizing basis element*, $`[\Gamma x \Gamma]^k = [\Gamma x^k \Gamma]`, over any
+coefficient semiring, when $`x \in \Delta` normalizes {lean}`Γ`. Nothing is asked of $`x^{-1}`,
+which need not lie in {lean}`Δ`. -/
 theorem single_pow_of_mem_normalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     (hx : (x : G) ∈ Subgroup.normalizer (Γ : Set G)) (k : ℕ) :
     single R (HeckeCoset.mk Γ Γ x) 1 ^ k = single R (HeckeCoset.mk Γ Γ (x ^ k)) 1 := by
@@ -282,8 +299,9 @@ section Units
 
 open scoped HeckeCosetModule
 
-/-- **A normalizing element invertible in `Δ` gives a unit of the Hecke ring.** When `x ∈ Δ`
-normalizes `Γ` and `x⁻¹ ∈ Δ`, `[ΓxΓ]` and `[Γx⁻¹Γ]` are two-sided inverses in `𝕋 Δ Γ R`. -/
+/-- *A normalizing element invertible in {lean}`Δ` gives a unit of the Hecke ring.* When
+$`x \in \Delta` normalizes {lean}`Γ` and $`x^{-1} \in \Delta`, $`[\Gamma x \Gamma]` and
+$`[\Gamma x^{-1} \Gamma]` are two-sided inverses in {lean}`𝕋 Δ Γ R`. -/
 noncomputable def unitOfMemNormalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R] {x : G}
     (hx : x ∈ Δ) (hxi : x⁻¹ ∈ Δ) (hnorm : x ∈ Subgroup.normalizer (Γ : Set G)) : (𝕋 Δ Γ R)ˣ where
   val := single R (HeckeCoset.mk Γ Γ ⟨x, hx⟩) 1
@@ -295,21 +313,25 @@ noncomputable def unitOfMemNormalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semi
     rw [single_mul_single_of_mem_normalizer_right R hnorm, one_def R, HeckeCoset.one_def]
     exact congrArg (single R · 1) (HeckeCoset.mk_congr_val (by simp))
 
-/-- The underlying Hecke-ring element of `unitOfMemNormalizer` is the basis element `[ΓxΓ]`. -/
+/-- The underlying Hecke-ring element of {name}`unitOfMemNormalizer` is the basis element
+$`[\Gamma x \Gamma]`.
+-/
 @[simp]
 theorem val_unitOfMemNormalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     {x : G} (hx : x ∈ Δ) (hxi : x⁻¹ ∈ Δ) (hnorm : x ∈ Subgroup.normalizer (Γ : Set G)) :
     (unitOfMemNormalizer R hx hxi hnorm : 𝕋 Δ Γ R) = single R (HeckeCoset.mk Γ Γ ⟨x, hx⟩) 1 := (rfl)
 
-/-- The inverse of `unitOfMemNormalizer` has underlying element the basis element `[Γx⁻¹Γ]`. -/
+/-- The inverse of {name}`unitOfMemNormalizer` has underlying element the basis element
+$`[\Gamma x^{-1} \Gamma]`.
+-/
 @[simp]
 theorem val_inv_unitOfMemNormalizer [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     {x : G} (hx : x ∈ Δ) (hxi : x⁻¹ ∈ Δ) (hnorm : x ∈ Subgroup.normalizer (Γ : Set G)) :
     (↑(unitOfMemNormalizer R hx hxi hnorm)⁻¹ : 𝕋 Δ Γ R) =
       single R (HeckeCoset.mk Γ Γ ⟨x⁻¹, hxi⟩) 1 := (rfl)
 
-/-- The `k`-th power of `unitOfMemNormalizer` has underlying element the basis element `[Γxᵏ Γ]`,
-by `single_pow_of_mem_normalizer`. -/
+/-- The {lean}`k`-th power of {name}`unitOfMemNormalizer` has underlying element the basis element
+$`[\Gamma x^k \Gamma]`, by {name}`single_pow_of_mem_normalizer`. -/
 theorem val_unitOfMemNormalizer_pow [IsHeckeTriple Δ Γ Γ] (R : Type*) [Semiring R]
     {x : G} (hx : x ∈ Δ) (hxi : x⁻¹ ∈ Δ) (hnorm : x ∈ Subgroup.normalizer (Γ : Set G)) (k : ℕ) :
     (↑(unitOfMemNormalizer R hx hxi hnorm ^ k) : 𝕋 Δ Γ R) =

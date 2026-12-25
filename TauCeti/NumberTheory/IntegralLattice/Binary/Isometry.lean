@@ -8,24 +8,28 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.Binary.Orientation
 public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary isometries and reflected proper classes
 
 An improper automorphism of an integral binary lattice exists exactly when its primitive norm
-form is properly equivalent to its reflection `(a, -b, c)`. Consequently the special orthogonal
+form is properly equivalent to its reflection $`(a, -b, c)`. Consequently the special orthogonal
 group has index two exactly in this case, and otherwise has index one.
 
 The comparison uses the actual lattice isometry group and the existing proper action on binary
 forms. It does not require an ideal-class correspondence.
 
 Writing a proper isometry as its matrix in a carrier basis identifies the special orthogonal group
-with the stabilizer in `SL(2, ℤ)` of the binary norm form, that is, with its proper automorphs
-(`specialOrthogonalGroupEquivStabilizer`).
+with the stabilizer in $`\operatorname{SL}(2, \mathbb{Z})` of the binary norm form, that is, with
+its proper automorphs
+({forward (full := TauCeti.IntegralLattice.specialOrthogonalGroupEquivStabilizer)}`specialOrthogonalGroupEquivStabilizer`).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Section 2.
+* D. A. Cox, _Primes of the Form x² + ny²_, Section 2.
 -/
 
 public section
@@ -165,9 +169,9 @@ private theorem exists_toMatrix_eq {γ : SL(2, ℤ)}
   exact ⟨⟨e, hdet⟩, Subtype.ext ((coe_toMatrix_apply b _).trans hm)⟩
 
 open specialOrthogonalGroup in
-/-- **Proper isometries are proper automorphs.** In a carrier basis `b` of a rank-two lattice, the
-matrix of a proper isometry is an element of `SL(2, ℤ)` fixing the binary norm form, and every such
-automorph arises from exactly one proper isometry. -/
+/-- *Proper isometries are proper automorphs.* In a carrier basis {lean}`b` of a rank-two lattice,
+the matrix of a proper isometry is an element of $`\operatorname{SL}(2, \mathbb{Z})` fixing the
+binary norm form, and every such automorph arises from exactly one proper isometry. -/
 noncomputable def specialOrthogonalGroupEquivStabilizer :
     specialOrthogonalGroup L ≃* stabilizer SL(2, ℤ) (L.binaryNormForm b) :=
   MulEquiv.ofBijective ((toMatrix b).codRestrict _ (toMatrix_mem_stabilizer b))

@@ -9,27 +9,30 @@ public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Oddity
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Unimodular
 public import TauCeti.NumberTheory.IntegralLattice.Genus
 public import TauCeti.NumberTheory.IntegralLattice.JordanSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic oddity of an integral lattice
 
-`TauCeti.IntegralLattice.twoAdicOddity` is the dyadic term of the global oddity formula.
+{forward}`TauCeti.IntegralLattice.twoAdicOddity` is the dyadic term of the global oddity formula.
 It is computed from any Jordan splitting of the dyadic localization by summing its
 constituent oddities and adding four for each constituent of odd scale exponent with
-negative sign. Invariance of `TauCeti.TwoAdicSymbol.totalOddity` under sign walking and
+negative sign. Invariance of {name}`TauCeti.TwoAdicSymbol.totalOddity` under sign walking and
 oddity fusion makes the result independent of the splitting and invariant under local
 integral isometry, hence under genus.
 
-For a lattice of odd determinant this is the norm of any integral characteristic vector
-modulo eight. For `⟨2 ^ i * u⟩` with odd `u`, it is `u` plus the antisquare correction.
-In particular, `⟨6⟩` has oddity seven: its unimodular rescaling has oddity three, and its
+For a lattice of odd determinant this is the norm of any integral characteristic vector modulo
+eight. For $`\langle2^i \cdot u\rangle` with odd $`u`, it is $`u` plus the antisquare correction. In
+particular, $`\langle6\rangle` has oddity seven: its unimodular rescaling has oddity three, and its
 negative sign at scale two contributes four.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_,
   Chapter 15, §7.7 (the oddity condition).
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*,
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_,
   §3 (oddity and antisquares).
 -/
 
@@ -99,8 +102,8 @@ theorem IsEven.twoAdicOddity_eq_zero_of_isUnit_determinant {L : IntegralLattice 
   rw [twoAdicOddity_eq_integralNorm_of_isUnit_determinant hdet
     ((L.isEven_iff_isCharacteristicVector_zero).mp hL), integralNorm_zero, Int.cast_zero]
 
-/-- The dyadic oddity of `⟨2 ^ i * u⟩` for odd `u`. The extra four occurs exactly at
-odd exponent when the unit coefficient has negative `χ₈` sign. -/
+/-- The dyadic oddity of $`\langle2^i \cdot u\rangle` for odd {lean}`u`. The extra four occurs
+exactly at odd exponent when the unit coefficient has negative $`\chi_8` sign. -/
 theorem twoAdicOddity_rankOne_pow_mul (i : ℕ) {u : ℤ} (hu : ¬(2 : ℤ) ∣ u) :
     (rankOne (2 ^ i * u)).twoAdicOddity = (u : ZMod 8) +
       if Odd i ∧ ZMod.χ₈ (u : ZMod 8) = -1 then 4 else 0 := by
@@ -130,17 +133,19 @@ theorem twoAdicOddity_rankOne_pow_mul (i : ℕ) {u : ℤ} (hu : ¬(2 : ℤ) ∣ 
   simp only [LinearMap.BilinForm.IsJordanSplitting.constituentSignBool_eq_true_iff,
     hs, ho, map_intCast]
 
-/-- The dyadic oddity of `⟨1⟩` is one. -/
+/-- The dyadic oddity of $`\langle1\rangle` is one. -/
 @[simp]
 theorem twoAdicOddity_rankOne_one : (rankOne 1).twoAdicOddity = 1 := by
   simpa using twoAdicOddity_rankOne_pow_mul 0 (u := 1) (by norm_num)
 
-/-- The dyadic oddity of `⟨3⟩` is three. Its negative sign at scale one needs no correction. -/
+/-- The dyadic oddity of $`\langle3\rangle` is three. Its negative sign at scale one needs no
+correction. -/
 @[simp]
 theorem twoAdicOddity_rankOne_three : (rankOne 3).twoAdicOddity = 3 := by
   simpa using twoAdicOddity_rankOne_pow_mul 0 (u := 3) (by norm_num)
 
-/-- The dyadic oddity of `⟨6⟩` is seven. Its negative sign at scale two contributes four. -/
+/-- The dyadic oddity of $`\langle6\rangle` is seven. Its negative sign at scale two contributes
+four. -/
 @[simp]
 theorem twoAdicOddity_rankOne_six : (rankOne 6).twoAdicOddity = 7 := by
   have h3 : ZMod.χ₈ ((3 : ℤ) : ZMod 8) = -1 := by

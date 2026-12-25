@@ -43,16 +43,19 @@ $`v \mapsto \sum_U \rho(\gamma_U^T) v`.
 * G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.2, Proposition 3.16.
 
-The sum over subspaces is adapted from the source's lemma New.heckeGL_eq_sum in
-[src/Lib/Weil/Unramified/HeckeGL.lean][HeckeGL] and its use in the source's lemma
-New.Variety.asAlgebraHom_heckeSum in [src/Lib/Shimura/HeckeTower/Model.lean][Model] of the Riemann
-Hypothesis project of the Lean community
+The sum over subspaces is adapted from the source's lemma
+[New.heckeGL\_eq\_sum][HeckeGL-500] in [src/Lib/Weil/Unramified/HeckeGL.lean][HeckeGL] and its use
+in the source's lemma [New.Variety.asAlgebraHom\_heckeSum][Model-518] in
+[src/Lib/Shimura/HeckeTower/Model.lean][Model] of the Riemann Hypothesis project of the Lean
+community
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
 [bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
 (https://github.com/lsernau/grh-lean).
 
 [HeckeGL]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Unramified/HeckeGL.lean
 [Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[HeckeGL-500]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Unramified/HeckeGL.lean#L500
+[Model-518]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean#L518
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 

@@ -7,78 +7,84 @@ module
 
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.Compartment
 import TauCeti.NumberTheory.LegendreSymbol.ZModChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trains, signways and the canonical `2`-adic symbol
+# Trains, signways and the canonical $`2`-adic symbol
 
-Sign walking moves signs between the constituents of a Conway–Sloane `2`-adic symbol, but not
-arbitrarily far. Conway and Sloane cut a symbol into *trains*: there is a train break between the
-scales `2 ^ j` and `2 ^ (j + 1)` when neither constituent is of type I, an empty constituent
-counting as type II (`TauCeti.DyadicJordanProfile.IsTrainBreak`). Allcock, Gal and Mark observed
-that signs cannot always walk along a whole train, and cut the trains further into *signways*:
-a compartment `[q ^ {±1} (2q) ^ {±1}]` made of two constituents of rank one, whose compartment
-oddity is not `±2`, is cut in the middle (`TauCeti.TwoAdicSymbol.IsSignwayBreak`). The signways are
-the maximal runs of scales not separated by a signway break.
+Sign walking moves signs between the constituents of a Conway–Sloane $`2`-adic symbol, but not
+arbitrarily far. Conway and Sloane cut a symbol into _trains_: there is a train break between the
+scales $`2^j` and $`2^{j + 1}` when neither constituent is of type I, an empty constituent counting
+as type II ({forward}`TauCeti.DyadicJordanProfile.IsTrainBreak`). Allcock, Gal and Mark observed
+that signs cannot always walk along a whole train, and cut the trains further into _signways_: a
+compartment $`[q^{\pm1} (2q)^{\pm1}]` made of two constituents of rank one, whose compartment oddity
+is not $`\pm2`, is cut in the middle ({forward}`TauCeti.TwoAdicSymbol.IsSignwayBreak`). The signways
+are the maximal runs of scales not separated by a signway break.
 
-A symbol is in *canonical form* (`TauCeti.TwoAdicSymbol.IsCanonical`) when every constituent of
-sign `-1` is the first nonempty constituent of its signway: all minus signs have been walked to the
-left end of their signway, or cancelled. For symbols whose constituents of rank one have oddities
-compatible with their signs (`TauCeti.TwoAdicSymbol.IsRankOneCompatible`), which is the case for
-the symbol of every Jordan splitting
-(`LinearMap.BilinForm.IsJordanSplitting.isRankOneCompatible_twoAdicSymbol`), the canonical form is
-unique: two canonical symbols related by oddity fusion and sign walking have the same signs
-(`TauCeti.TwoAdicSymbol.sign_eq_of_eqvGen_move`), and hence the same compartment oddities. So two
-forms over `ℤ_[2]` with Jordan splittings whose symbols are canonical are isometric exactly when
-the two symbols have the same ranks, types, signs and compartment oddities
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_isCanonical`). This is Allcock–Gal–Mark's
-Corollary 6.4, which corrects the canonical form of Conway and Sloane, who walked signs along whole
-trains.
+A symbol is in _canonical form_ ({forward}`TauCeti.TwoAdicSymbol.IsCanonical`) when every
+constituent of sign $`-1` is the first nonempty constituent of its signway: all minus signs have
+been walked to the left end of their signway, or cancelled. For symbols whose constituents of rank
+one have oddities compatible with their signs
+({forward}`TauCeti.TwoAdicSymbol.IsRankOneCompatible`), which is the case for the symbol of every
+Jordan splitting
+({forward}`LinearMap.BilinForm.IsJordanSplitting.isRankOneCompatible_twoAdicSymbol`), the canonical
+form is unique: two canonical symbols related by oddity fusion and sign walking have the same signs
+({forward}`TauCeti.TwoAdicSymbol.sign_eq_of_eqvGen_move`), and hence the same compartment oddities.
+So two forms over {lean}`ℤ_[2]` with Jordan splittings whose symbols are canonical are isometric
+exactly when the two symbols have the same ranks, types, signs and compartment oddities
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_isCanonical`). This is
+Allcock–Gal–Mark's Corollary 6.4, which corrects the canonical form of Conway and Sloane, who walked
+signs along whole trains.
 
 The canonical form exists: every symbol with oddities compatible with its signs is related by
 oddity fusion and sign walking to a canonical symbol with the same property
-(`TauCeti.TwoAdicSymbol.exists_isCanonical_eqvGen_move`). So every Jordan splitting over
-`ℤ_[2]` has a canonical symbol
-(`LinearMap.BilinForm.IsJordanSplitting.exists_isCanonical_eqvGen_move`), and two forms are
+({forward}`TauCeti.TwoAdicSymbol.exists_isCanonical_eqvGen_move`). So every Jordan splitting over
+{lean}`ℤ_[2]` has a canonical symbol
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_isCanonical_eqvGen_move`), and two forms are
 isometric exactly when canonical symbols of theirs have the same ranks, types, signs and
 compartment oddities
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical`).
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical`).
 
-The uniqueness proof follows the invariants of `TauCeti.TwoAdicSymbol.eqvGen_move_iff`: at every
-signway break `2 ^ j`, the parity of the number of minus signs at the scales up to `2 ^ j` is an
-invariant. At a train break this is a difference of two partial signed oddities; in the middle of
-a cut compartment it needs in addition that the oddities of its two constituents of rank one are
+The uniqueness proof follows the invariants of {name}`TauCeti.TwoAdicSymbol.eqvGen_move_iff`: at
+every signway break $`2^j`, the parity of the number of minus signs at the scales up to $`2^j` is an
+invariant. At a train break this is a difference of two partial signed oddities; in the middle of a
+cut compartment it needs in addition that the oddities of its two constituents of rank one are
 determined by their signs up to the compartment oddity. The existence proof walks the minus signs
 down, the highest misplaced one first, each time to the previous nonempty constituent of its
 signway. Between adjacent constituents of rank one, the walk is completed by oddity fusion, using
-that the compartment oddity is `±2` or that a third constituent of type I lies next to them.
+that the compartment oddity is $`\pm2` or that a third constituent of type I lies next to them.
 
 ## Main definitions
 
-* `TauCeti.DyadicJordanProfile.IsTrainBreak`: a break between two trains.
-* `TauCeti.TwoAdicSymbol.IsSignwayBreak`: a break between two signways.
-* `TauCeti.TwoAdicSymbol.IsCanonical`: every minus sign is at the start of its signway.
-* `TauCeti.TwoAdicSymbol.IsRankOneCompatible`: the sign of every constituent of rank one is `χ₈`
-  of its oddity.
+* {forward}`TauCeti.DyadicJordanProfile.IsTrainBreak`: a break between two trains.
+* {forward}`TauCeti.TwoAdicSymbol.IsSignwayBreak`: a break between two signways.
+* {forward}`TauCeti.TwoAdicSymbol.IsCanonical`: every minus sign is at the start of its signway.
+* {forward}`TauCeti.TwoAdicSymbol.IsRankOneCompatible`: the sign of every constituent of rank one is
+  $`\chi_8` of its oddity.
 
 ## Main results
 
-* `TauCeti.TwoAdicSymbol.isSignwayBreak_iff_of_eqvGen`: related symbols have the same signways.
-* `TauCeti.TwoAdicSymbol.sign_eq_of_eqvGen_move`: related canonical symbols have the same signs.
-* `TauCeti.TwoAdicSymbol.eqvGen_move_iff_of_isCanonical`: canonical symbols are related exactly
-  when they have the same ranks, types, signs and compartment oddities.
-* `TauCeti.TwoAdicSymbol.exists_isCanonical_eqvGen_move`: every symbol with oddities compatible
-  with its signs is related to a canonical one.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_isCanonical_eqvGen_move`: every Jordan splitting
-  over `ℤ_[2]` has a canonical symbol.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical`: the
-  canonical symbol is a complete isometry invariant of symmetric bilinear forms over `ℤ_[2]`, and
-  `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_isCanonical` is its case for
+* {forward}`TauCeti.TwoAdicSymbol.isSignwayBreak_iff_of_eqvGen`: related symbols have the same
+  signways.
+* {forward}`TauCeti.TwoAdicSymbol.sign_eq_of_eqvGen_move`: related canonical symbols have the same
+  signs.
+* {forward}`TauCeti.TwoAdicSymbol.eqvGen_move_iff_of_isCanonical`: canonical symbols are related
+  exactly when they have the same ranks, types, signs and compartment oddities.
+* {forward}`TauCeti.TwoAdicSymbol.exists_isCanonical_eqvGen_move`: every symbol with oddities
+  compatible with its signs is related to a canonical one.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_isCanonical_eqvGen_move`: every Jordan
+  splitting over {lean}`ℤ_[2]` has a canonical symbol.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical`: the
+  canonical symbol is a complete isometry invariant of symmetric bilinear forms over {lean}`ℤ_[2]`,
+  and {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_of_isCanonical` is its case for
   splittings whose own symbols are canonical.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.5.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.5.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_,
   L'Enseignement Math. 66 (2020), §6, Lemma 6.1 and Corollary 6.4.
 -/
 
@@ -92,13 +98,13 @@ namespace DyadicJordanProfile
 
 variable (P : DyadicJordanProfile)
 
-/-- There is a **train break** between the scales `2 ^ j` and `2 ^ (j + 1)` when neither of their
+/-- There is a *train break* between the scales $`2^j` and $`2^{j + 1}` when neither of their
 constituents is of type I; an empty constituent is not of type I. The trains of Conway and Sloane
 are the maximal runs of scales not separated by a train break. -/
 def IsTrainBreak (j : ℕ) : Prop :=
   j ∉ P.typeI ∧ j + 1 ∉ P.typeI
 
-/-- Unfolding `TauCeti.DyadicJordanProfile.IsTrainBreak`. -/
+/-- Unfolding {name}`TauCeti.DyadicJordanProfile.IsTrainBreak`. -/
 theorem isTrainBreak_iff {j : ℕ} : P.IsTrainBreak j ↔ j ∉ P.typeI ∧ j + 1 ∉ P.typeI :=
   Iff.rfl
 
@@ -119,18 +125,18 @@ namespace TwoAdicSymbol
 
 variable {S T : TwoAdicSymbol}
 
-/-- There is a **signway break** between the scales `2 ^ j` and `2 ^ (j + 1)` when there is a
-train break there, or when the constituents of these two scales form a compartment of two
-constituents of rank one whose compartment oddity is not `±2`. The signways of Allcock–Gal–Mark
-(§6) are the maximal runs of scales not separated by a signway break: by their Lemma 6.1, a sign
-walk between symbols of lattices never crosses one. The calculus `TauCeti.TwoAdicSymbol.Move` on
+/-- There is a *signway break* between the scales $`2^j` and $`2^{j + 1}` when there is a train
+break there, or when the constituents of these two scales form a compartment of two constituents of
+rank one whose compartment oddity is not $`\pm2`. The signways of Allcock–Gal–Mark (§6) are the
+maximal runs of scales not separated by a signway break: by their Lemma 6.1, a sign walk between
+symbols of lattices never crosses one. The calculus {name}`TauCeti.TwoAdicSymbol.Move` on
 unconstrained symbols can cross the middle of such a compartment, through symbols that are not
-`TauCeti.TwoAdicSymbol.IsRankOneCompatible`. -/
+{forward}`TauCeti.TwoAdicSymbol.IsRankOneCompatible`. -/
 def IsSignwayBreak (S : TwoAdicSymbol) (j : ℕ) : Prop :=
   S.IsTrainBreak j ∨ S.IsCompartment j (j + 1) ∧ S.ranks j = 1 ∧ S.ranks (j + 1) = 1 ∧
     S.compartmentOddity j (j + 1) ≠ 2 ∧ S.compartmentOddity j (j + 1) ≠ -2
 
-/-- Unfolding `TauCeti.TwoAdicSymbol.IsSignwayBreak`. -/
+/-- Unfolding {name}`TauCeti.TwoAdicSymbol.IsSignwayBreak`. -/
 theorem isSignwayBreak_iff {j : ℕ} :
     S.IsSignwayBreak j ↔ S.IsTrainBreak j ∨ S.IsCompartment j (j + 1) ∧ S.ranks j = 1 ∧
       S.ranks (j + 1) = 1 ∧ S.compartmentOddity j (j + 1) ≠ 2 ∧
@@ -144,32 +150,32 @@ instance (S : TwoAdicSymbol) (j : ℕ) : Decidable (S.IsSignwayBreak j) :=
 theorem IsSignwayBreak.of_isTrainBreak {j : ℕ} (h : S.IsTrainBreak j) : S.IsSignwayBreak j :=
   Or.inl h
 
-/-- A `2`-adic symbol is in **canonical form** when every constituent of sign `-1` is the first
+/-- A $`2`-adic symbol is in *canonical form* when every constituent of sign $`-1` is the first
 nonempty constituent of its signway: every nonempty constituent of smaller scale is separated from
 it by a signway break. -/
 def IsCanonical (S : TwoAdicSymbol) : Prop :=
   ∀ i, S.sign i = true → ∀ k < i, S.ranks k ≠ 0 → ∃ j, k ≤ j ∧ j < i ∧ S.IsSignwayBreak j
 
-/-- Unfolding `TauCeti.TwoAdicSymbol.IsCanonical`. -/
+/-- Unfolding {name}`TauCeti.TwoAdicSymbol.IsCanonical`. -/
 theorem isCanonical_iff : S.IsCanonical ↔
     ∀ i, S.sign i = true → ∀ k < i, S.ranks k ≠ 0 → ∃ j, k ≤ j ∧ j < i ∧ S.IsSignwayBreak j :=
   Iff.rfl
 
-/-- The constituents of rank one of `S` have **oddities compatible with their signs**: the sign of
-each is `χ₈` of its oddity. A constituent `⟨u⟩` of rank one has sign `χ₈ u` and oddity `u`, so the
-symbol of every Jordan splitting has this property
-(`LinearMap.BilinForm.IsJordanSplitting.isRankOneCompatible_twoAdicSymbol`). -/
+/-- The constituents of rank one of {lean}`S` have *oddities compatible with their signs*: the sign
+of each is {name}`χ₈` of its oddity. A constituent $`\langle u\rangle` of rank one has sign
+$`\chi_8 u` and oddity $`u`, so the symbol of every Jordan splitting has this property
+({forward}`LinearMap.BilinForm.IsJordanSplitting.isRankOneCompatible_twoAdicSymbol`). -/
 def IsRankOneCompatible (S : TwoAdicSymbol) : Prop :=
   ∀ i, S.ranks i = 1 → χ₈ (S.oddity i) = if S.sign i then -1 else 1
 
-/-- Unfolding `TauCeti.TwoAdicSymbol.IsRankOneCompatible`. -/
+/-- Unfolding {name}`TauCeti.TwoAdicSymbol.IsRankOneCompatible`. -/
 theorem isRankOneCompatible_iff : S.IsRankOneCompatible ↔
     ∀ i, S.ranks i = 1 → χ₈ (S.oddity i) = if S.sign i then -1 else 1 :=
   Iff.rfl
 
 /-! ### Signs up to a scale and prefix sums of the invariants -/
 
-/-- `4` times the number of minus signs at the scales up to `2 ^ j`, modulo `8`. -/
+/-- $`4` times the number of minus signs at the scales up to $`2^j`, modulo $`8`. -/
 private def signCount (S : TwoAdicSymbol) (j : ℕ) : ZMod (2 ^ 3) :=
   ∑ i ∈ Finset.range (j + 1), if S.sign i then 4 else 0
 
@@ -181,8 +187,8 @@ private theorem two_mul_signCount (S : TwoAdicSymbol) (j : ℕ) : 2 * signCount 
   rw [signCount, Finset.mul_sum]
   exact Finset.sum_eq_zero fun i _ ↦ by split_ifs <;> decide
 
-/-- The sum of the oddities and of `signCount` at the scales below `2 ^ n`. Its value at `j + 1`
-is the partial signed oddity at `2 ^ j`. -/
+/-- The sum of the oddities and of {name}`signCount` at the scales below $`2^n`. Its value at
+$`j + 1` is the partial signed oddity at $`2^j`. -/
 private def prefixSum (S : TwoAdicSymbol) (n : ℕ) : ZMod (2 ^ 3) :=
   ∑ i ∈ Finset.range n, (S.oddity i + signCount S i)
 
@@ -217,8 +223,8 @@ private theorem partialSignedOddity_eq_prefixSum (S : TwoAdicSymbol) (j : ℕ) :
     simp only [odd_one, true_and]
     ring
 
-/-- Symbols with the invariants of `eqvGen_move_iff` have the same prefix sums at the scales not of
-type I. -/
+/-- Symbols with the invariants of {name}`eqvGen_move_iff` have the same prefix sums at the scales
+not of type I. -/
 private theorem prefixSum_eq (hinv : ∀ j, j + 1 ∉ S.typeI →
     S.partialSignedOddity j = T.partialSignedOddity j) {n : ℕ} (hn : n ∉ S.typeI) :
     prefixSum S n = prefixSum T n := by
@@ -246,7 +252,7 @@ private theorem two_mul_compartmentOddity (S : TwoAdicSymbol) {c d : ℕ} (hcd :
     ← Finset.sum_Ico_eq_sub _ hcd, Finset.sum_add_distrib]
   simp [mul_add, Finset.mul_sum, Finset.sum_eq_zero fun i _ ↦ two_mul_signCount S i]
 
-/-- **Compartment oddities modulo `4` are invariants.** -/
+/-- *Compartment oddities modulo $`4` are invariants.* -/
 private theorem two_mul_compartmentOddity_eq (hprofile : S.toDyadicJordanProfile =
     T.toDyadicJordanProfile) (hinv : ∀ j, j + 1 ∉ S.typeI →
     S.partialSignedOddity j = T.partialSignedOddity j) {c d : ℕ} (h : S.IsCompartment c d) :
@@ -269,7 +275,7 @@ private theorem isSignwayBreak_iff_of_invariants (hprofile : S.toDyadicJordanPro
   · rwa [← two_mul_compartmentOddity_eq hprofile hinv h]
   · rwa [two_mul_compartmentOddity_eq hprofile hinv (hprofile ▸ h)]
 
-/-- At a train break, the number of minus signs up to the break is an invariant modulo `2`. -/
+/-- At a train break, the number of minus signs up to the break is an invariant modulo $`2`. -/
 private theorem signCount_eq_of_isTrainBreak (hprofile : S.toDyadicJordanProfile =
     T.toDyadicJordanProfile) (hinv : ∀ j, j + 1 ∉ S.typeI →
     S.partialSignedOddity j = T.partialSignedOddity j) {j : ℕ} (h : S.IsTrainBreak j) :
@@ -283,7 +289,7 @@ private theorem signCount_eq_of_isTrainBreak (hprofile : S.toDyadicJordanProfile
   simpa using h₁
 
 /-- The oddities of a compartment of two constituents of rank one with compatible signs and
-compartment oddity not `±2` are determined by its signs. -/
+compartment oddity not $`\pm2` are determined by its signs. -/
 private theorem oddity_add_oddity_succ (hS : S.IsRankOneCompatible) {c : ℕ}
     (hc : S.ranks c = 1) (hc₁ : S.ranks (c + 1) = 1) (h2 : S.compartmentOddity c (c + 1) ≠ 2)
     (h2' : S.compartmentOddity c (c + 1) ≠ -2) :
@@ -295,8 +301,8 @@ private theorem oddity_add_oddity_succ (hS : S.IsRankOneCompatible) {c : ℕ}
     χ₈ a = (if s then -1 else 1) → χ₈ b = (if t then -1 else 1) → a + b ≠ 2 → a + b ≠ -2 →
       a + b = (if s then 4 else 0) + if t then 4 else 0) _ _ _ _ (hS c hc) (hS (c + 1) hc₁) h2 h2'
 
-/-- In the middle `2 ^ c` of a compartment cut by a signway break, the number of minus signs at the
-scales up to `2 ^ c` is an invariant modulo `2`, for symbols with compatible signs. -/
+/-- In the middle $`2^c` of a compartment cut by a signway break, the number of minus signs at the
+scales up to $`2^c` is an invariant modulo $`2`, for symbols with compatible signs. -/
 private theorem signCount_eq_of_isCompartment (hS : S.IsRankOneCompatible)
     (hT : T.IsRankOneCompatible) (hprofile : S.toDyadicJordanProfile = T.toDyadicJordanProfile)
     (hinv : ∀ j, j + 1 ∉ S.typeI → S.partialSignedOddity j = T.partialSignedOddity j) {c : ℕ}
@@ -330,8 +336,8 @@ private theorem signCount_eq_of_isCompartment (hS : S.IsRankOneCompatible)
     rw [signCount_succ, signCount_succ]
     linear_combination hkey
 
-/-- At every signway break `2 ^ j`, the number of minus signs at the scales up to `2 ^ j` is an
-invariant modulo `2`, for symbols with compatible signs. -/
+/-- At every signway break $`2^j`, the number of minus signs at the scales up to $`2^j` is an
+invariant modulo $`2`, for symbols with compatible signs. -/
 private theorem signCount_eq_of_isSignwayBreak (hS : S.IsRankOneCompatible)
     (hT : T.IsRankOneCompatible) (hprofile : S.toDyadicJordanProfile = T.toDyadicJordanProfile)
     (hinv : ∀ j, j + 1 ∉ S.typeI → S.partialSignedOddity j = T.partialSignedOddity j) {j : ℕ}
@@ -341,7 +347,7 @@ private theorem signCount_eq_of_isSignwayBreak (hS : S.IsRankOneCompatible)
   · exact signCount_eq_of_isCompartment hS hT hprofile hinv h hc hc₁ h2 h2'
 
 /-- Canonical symbols with the same ranks and signway breaks, and the same numbers of minus signs
-modulo `2` up to every signway break, have the same signs. -/
+modulo $`2` up to every signway break, have the same signs. -/
 private theorem sign_eq_of_signCount_eq (hS : S.IsCanonical) (hT : T.IsCanonical)
     (hranks : S.ranks = T.ranks) (hbreak : ∀ j, S.IsSignwayBreak j ↔ T.IsSignwayBreak j)
     (hcount : ∀ j, S.IsSignwayBreak j → signCount S j = signCount T j) : S.sign = T.sign := by
@@ -380,15 +386,15 @@ private theorem sign_eq_of_signCount_eq (hS : S.IsCanonical) (hT : T.IsCanonical
     Finset.sum_congr rfl fun k hk ↦ by rw [ih k (Finset.mem_range.mp hk)], add_right_inj] at h
   revert h; cases S.sign i <;> cases T.sign i <;> decide
 
-/-- **Related symbols have the same signways.** Oddity fusion and sign walking do not change the
+/-- *Related symbols have the same signways.* Oddity fusion and sign walking do not change the
 signway breaks: they change neither the ranks nor the types, nor any compartment oddity modulo
-`4`. -/
+$`4`. -/
 theorem isSignwayBreak_iff_of_eqvGen (h : Relation.EqvGen Move S T) (j : ℕ) :
     S.IsSignwayBreak j ↔ T.IsSignwayBreak j :=
   isSignwayBreak_iff_of_invariants (eqvGen_move_iff.mp h).1 (eqvGen_move_iff.mp h).2 j
 
-/-- **Canonical symbols have invariant signs** (Allcock–Gal–Mark, Corollary 6.4). Two canonical
-`2`-adic symbols whose constituents of rank one have oddities compatible with their signs, and
+/-- *Canonical symbols have invariant signs* (Allcock–Gal–Mark, Corollary 6.4). Two canonical
+$`2`-adic symbols whose constituents of rank one have oddities compatible with their signs, and
 which are related by oddity fusion and sign walking, have the same signs. -/
 theorem sign_eq_of_eqvGen_move (hS : S.IsCanonical) (hT : T.IsCanonical)
     (hS₁ : S.IsRankOneCompatible) (hT₁ : T.IsRankOneCompatible) (h : Relation.EqvGen Move S T) :
@@ -398,8 +404,8 @@ theorem sign_eq_of_eqvGen_move (hS : S.IsCanonical) (hT : T.IsCanonical)
     (isSignwayBreak_iff_of_invariants hprofile hinv)
     fun j hj ↦ signCount_eq_of_isSignwayBreak hS₁ hT₁ hprofile hinv hj
 
-/-- **Uniqueness of the canonical symbol** (Allcock–Gal–Mark, Corollary 6.4). Two canonical
-`2`-adic symbols whose constituents of rank one have oddities compatible with their signs are
+/-- *Uniqueness of the canonical symbol* (Allcock–Gal–Mark, Corollary 6.4). Two canonical
+$`2`-adic symbols whose constituents of rank one have oddities compatible with their signs are
 related by oddity fusion and sign walking if and only if they have the same ranks, types and signs
 and the same oddity on every compartment. -/
 theorem eqvGen_move_iff_of_isCanonical (hS : S.IsCanonical) (hT : T.IsCanonical)
@@ -414,8 +420,8 @@ theorem eqvGen_move_iff_of_isCanonical (hS : S.IsCanonical) (hT : T.IsCanonical)
 
 /-! ### Existence of the canonical form -/
 
-/-- A sign walk between the nonempty constituents of scales `2 ^ p` and `2 ^ l` that adds `4` to
-the oddities at the scales satisfying `q`, among them every constituent of rank one of the two,
+/-- A sign walk between the nonempty constituents of scales $`2^p` and $`2^l` that adds $`4` to the
+oddities at the scales satisfying {lean}`q`, among them every constituent of rank one of the two,
 leads to a symbol with oddities compatible with its signs. -/
 private theorem exists_walk (hS : S.IsRankOneCompatible) {p l : ℕ} (q : ℕ → Prop)
     [DecidablePred q] (hp : S.ranks p ≠ 0) (hl : S.ranks l ≠ 0) (hqI : ∀ i, q i → i ∈ S.typeI)
@@ -443,12 +449,12 @@ private theorem exists_walk (hS : S.IsRankOneCompatible) {p l : ℕ} (q : ℕ �
     simp only [hu, hpl, hq, ↓reduceIte, add_zero]
     exact hS i hi
 
-/-- A sign walk between adjacent constituents of type I, followed by oddity fusion. Let `s` contain
-`p` and `p + 1`, consist of scales of type I, and not be separated by a scale `2 ^ (j + 1)` not of
-type I. If the oddities `t` differ from those of `S` only on `s`, have a sum on `s` larger by `4`,
-and on the constituents of rank one in `s` have `χ₈` changed exactly at `2 ^ p` and
-`2 ^ (p + 1)`, then they are the oddities of a compatible symbol related to `S` with the signs at
-`2 ^ p` and `2 ^ (p + 1)` changed. -/
+/-- A sign walk between adjacent constituents of type I, followed by oddity fusion. Let {lean}`s`
+contain {lean}`p` and $`p + 1`, consist of scales of type I, and not be separated by a scale
+$`2^{j + 1}` not of type I. If the oddities {lean}`t` differ from those of {lean}`S` only on
+{lean}`s`, have a sum on {lean}`s` larger by $`4`, and on the constituents of rank one in {lean}`s`
+have {name}`χ₈` changed exactly at $`2^p` and $`2^{p + 1}`, then they are the oddities of a
+compatible symbol related to {lean}`S` with the signs at $`2^p` and $`2^{p + 1}` changed. -/
 private theorem exists_flip_of_sum (hS : S.IsRankOneCompatible) {p : ℕ} {s : Finset ℕ}
     (hps : p ∈ s) (hps₁ : p + 1 ∈ s) (hsI : ∀ i ∈ s, i ∈ S.typeI)
     (hs : ∀ j, j + 1 ∉ S.typeI → (∀ i ∈ s, i ≤ j) ∨ ∀ i ∈ s, j < i) (t : ℕ → ZMod (2 ^ 3))
@@ -498,7 +504,7 @@ private theorem exists_flip_of_sum (hS : S.IsRankOneCompatible) {p : ℕ} {s : F
     exact hS i hi
 
 /-- Sign walking between adjacent constituents of rank one, next to a further constituent of type
-I at the scale `2 ^ q`. -/
+I at the scale $`2^q`. -/
 private theorem exists_flip_succ_of_mem_typeI (hS : S.IsRankOneCompatible) {p q : ℕ}
     (hp : S.ranks p = 1) (hp₁ : S.ranks (p + 1) = 1) (hqI : q ∈ S.typeI)
     (hq : q + 1 = p ∨ q = p + 2) :
@@ -547,7 +553,7 @@ private theorem exists_flip_succ_of_mem_typeI (hS : S.IsRankOneCompatible) {p q 
     · simp [hpq, hp₁q, hz hi₁]
 
 /-- Sign walking between adjacent constituents of rank one with no further constituent of type I
-next to them, and not separated by a signway break: they form a compartment of oddity `±2`. -/
+next to them, and not separated by a signway break: they form a compartment of oddity $`\pm2`. -/
 private theorem exists_flip_succ_of_notMem_typeI (hS : S.IsRankOneCompatible) {p : ℕ}
     (hp : S.ranks p = 1) (hp₁ : S.ranks (p + 1) = 1)
     (hq : ∀ q, q + 1 = p ∨ q = p + 2 → q ∉ S.typeI) (hbreak : ¬S.IsSignwayBreak p) :
@@ -594,8 +600,8 @@ private theorem exists_flip_succ_of_notMem_typeI (hS : S.IsRankOneCompatible) {p
     · simp only [Nat.succ_ne_self, ↓reduceIte, or_true]
       exact χ₈_four_sub _
 
-/-- **Sign walking between adjacent constituents.** If the nonempty constituents of scales `2 ^ p`
-and `2 ^ (p + 1)` are not separated by a signway break, the signs of both can be changed by
+/-- *Sign walking between adjacent constituents.* If the nonempty constituents of scales $`2^p`
+and $`2^{p + 1}` are not separated by a signway break, the signs of both can be changed by
 oddity fusion and sign walking, through to a symbol with oddities compatible with its signs. -/
 private theorem exists_flip_succ (hS : S.IsRankOneCompatible) {p : ℕ} (hp : S.ranks p ≠ 0)
     (hp₁ : S.ranks (p + 1) ≠ 0) (hbreak : ¬S.IsSignwayBreak p) :
@@ -634,9 +640,9 @@ private theorem exists_flip_succ (hS : S.IsRankOneCompatible) {p : ℕ} (hp : S.
     exact exists_flip_succ_of_mem_typeI hS h₀ h₁ hqI hq
   exact exists_flip_succ_of_notMem_typeI hS h₀ h₁ (fun q hq' hqI ↦ hq ⟨q, hq', hqI⟩) hbreak
 
-/-- One step of the normalization: a minus sign at `2 ^ n` sharing its signway with a nonempty
-constituent of smaller scale `2 ^ k` walks to the previous nonempty constituent, keeping the signs
-above `2 ^ n` and the compatibility of oddities with signs. -/
+/-- One step of the normalization: a minus sign at $`2^n` sharing its signway with a nonempty
+constituent of smaller scale $`2^k` walks to the previous nonempty constituent, keeping the signs
+above $`2^n` and the compatibility of oddities with signs. -/
 private theorem exists_walk_down (hS : S.IsRankOneCompatible) {k n : ℕ} (hkn : k < n)
     (hk : S.ranks k ≠ 0) (hn : S.ranks n ≠ 0)
     (hbreak : ∀ j, k ≤ j → j < n → ¬S.IsSignwayBreak j) :
@@ -677,7 +683,7 @@ private theorem exists_walk_down (hS : S.IsRankOneCompatible) {k n : ℕ} (hkn :
     exact absurd ⟨hnotI (p + 1) (by omega) (by omega), hnotI (p + 2) (by omega) (by omega)⟩
       (htrain (p + 1) (by omega) (by omega))
 
-/-- The normalization: a symbol whose minus signs at the scales `2 ^ i` with `n ≤ i` are at the
+/-- The normalization: a symbol whose minus signs at the scales $`2^i` with $`n \le i` are at the
 start of their signways is related to a canonical symbol, through symbols with oddities compatible
 with their signs. -/
 private theorem exists_isCanonical_of_le (n : ℕ) : ∀ S : TwoAdicSymbol, S.IsRankOneCompatible →
@@ -704,7 +710,7 @@ private theorem exists_isCanonical_of_le (n : ℕ) : ∀ S : TwoAdicSymbol, S.Is
       exact ⟨j, hkj, hji, (isSignwayBreak_iff_of_eqvGen hST j).mp hj⟩
     exact ⟨U, hU, hU₁, .trans _ _ _ hST hTU⟩
 
-/-- **Existence of the canonical symbol** (Allcock–Gal–Mark, §6). A `2`-adic symbol whose
+/-- *Existence of the canonical symbol* (Allcock–Gal–Mark, §6). A $`2`-adic symbol whose
 constituents of rank one have oddities compatible with their signs is related by oddity fusion and
 sign walking to a canonical symbol with the same property: every minus sign can be walked to the
 start of its signway. -/
@@ -728,7 +734,7 @@ open LinearMap (BilinForm)
 variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] [Module.Free ℤ_[2] M]
   [Module.Finite ℤ_[2] M] {B : BilinForm ℤ_[2] M} {N : ℕ → Submodule ℤ_[2] M}
 
-/-- The `2`-adic symbol of a Jordan splitting has oddities compatible with its signs on the
+/-- The $`2`-adic symbol of a Jordan splitting has oddities compatible with its signs on the
 constituents of rank one. -/
 theorem IsJordanSplitting.isRankOneCompatible_twoAdicSymbol (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) : (h.twoAdicSymbol hB).IsRankOneCompatible := by
@@ -737,9 +743,9 @@ theorem IsJordanSplitting.isRankOneCompatible_twoAdicSymbol (h : B.IsJordanSplit
   rw [twoAdicSymbol_oddity, twoAdicSymbol_sign, ← h.constituentSign_eq_χ₈_constituentOddity hB hi]
   rcases h.constituentSign_eq_one_or_neg_one i with h1 | h1 <;> simp [h1]
 
-/-- **Every dyadic Jordan splitting has a canonical symbol** (Allcock–Gal–Mark, §6). The `2`-adic
-symbol of a Jordan splitting with respect to `2` of a symmetric form on a finite free
-`ℤ_[2]`-module is related by oddity fusion and sign walking to a canonical symbol whose
+/-- *Every dyadic Jordan splitting has a canonical symbol* (Allcock–Gal–Mark, §6). The $`2`-adic
+symbol of a Jordan splitting with respect to $`2` of a symmetric form on a finite free
+{lean}`ℤ_[2]`-module is related by oddity fusion and sign walking to a canonical symbol whose
 constituents of rank one have oddities compatible with their signs. -/
 theorem IsJordanSplitting.exists_isCanonical_eqvGen_move (h : B.IsJordanSplitting 2 N)
     (hB : B.IsSymm) :
@@ -750,13 +756,14 @@ theorem IsJordanSplitting.exists_isCanonical_eqvGen_move (h : B.IsJordanSplittin
 variable {M' : Type*} [AddCommGroup M'] [Module ℤ_[2] M'] [Module.Free ℤ_[2] M']
   [Module.Finite ℤ_[2] M'] {B' : BilinForm ℤ_[2] M'} {N' : ℕ → Submodule ℤ_[2] M'}
 
-/-- **Isometry is equality of canonical symbols** (Allcock–Gal–Mark, Corollary 6.4). Let `N` and
-`N'` be Jordan splittings with respect to `2` of symmetric forms `B` and `B'` on finite free
-`ℤ_[2]`-modules, and let `T` and `T'` be canonical symbols, with oddities compatible with their
-signs on the constituents of rank one, related by oddity fusion and sign walking to the `2`-adic
-symbols of `N` and `N'` (they exist by `IsJordanSplitting.exists_isCanonical_eqvGen_move`). Then
-`B` and `B'` are isometric if and only if `T` and `T'` have the same ranks, types and signs and the
-same oddity on every compartment. -/
+/-- *Isometry is equality of canonical symbols* (Allcock–Gal–Mark, Corollary 6.4). Let {lean}`N` and
+{lean}`N'` be Jordan splittings with respect to $`2` of symmetric forms {lean}`B` and {lean}`B'` on
+finite free {lean}`ℤ_[2]`-modules, and let {lean}`T` and {lean}`T'` be canonical symbols, with
+oddities compatible with their signs on the constituents of rank one, related by oddity fusion and
+sign walking to the $`2`-adic symbols of {lean}`N` and {lean}`N'` (they exist by
+{name}`IsJordanSplitting.exists_isCanonical_eqvGen_move`). Then {lean}`B` and {lean}`B'` are
+isometric if and only if {lean}`T` and {lean}`T'` have the same ranks, types and signs and the same
+oddity on every compartment. -/
 theorem IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical
     (h : B.IsJordanSplitting 2 N) (h' : B'.IsJordanSplitting 2 N') (hB : B.IsSymm)
     (hB' : B'.IsSymm) {T T' : TauCeti.TwoAdicSymbol} (hT : T.IsCanonical) (hT' : T'.IsCanonical)
@@ -770,11 +777,11 @@ theorem IsJordanSplitting.equivalent_iff_of_eqvGen_move_of_isCanonical
   exact ⟨fun e ↦ .trans _ _ _ (.symm _ _ hNT) (.trans _ _ _ e hNT'),
     fun e ↦ .trans _ _ _ hNT (.trans _ _ _ e (.symm _ _ hNT'))⟩
 
-/-- **The canonical `2`-adic symbol is a complete invariant** (Allcock–Gal–Mark, Corollary 6.4).
-Let `N` and `N'` be Jordan splittings with respect to `2` of symmetric forms `B` and `B'` on finite
-free `ℤ_[2]`-modules, whose `2`-adic symbols are in canonical form. Then `B` and `B'` are isometric
-if and only if the two splittings have the same ranks, types and constituent signs and, on every
-compartment, the same sum of constituent oddities. -/
+/-- *The canonical $`2`-adic symbol is a complete invariant* (Allcock–Gal–Mark, Corollary 6.4). Let
+{lean}`N` and {lean}`N'` be Jordan splittings with respect to $`2` of symmetric forms {lean}`B` and
+{lean}`B'` on finite free {lean}`ℤ_[2]`-modules, whose $`2`-adic symbols are in canonical form. Then
+{lean}`B` and {lean}`B'` are isometric if and only if the two splittings have the same ranks, types
+and constituent signs and, on every compartment, the same sum of constituent oddities. -/
 theorem IsJordanSplitting.equivalent_iff_of_isCanonical
     (h : B.IsJordanSplitting 2 N) (h' : B'.IsJordanSplitting 2 N') (hB : B.IsSymm)
     (hB' : B'.IsSymm) (hc : (h.twoAdicSymbol hB).IsCanonical)

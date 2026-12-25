@@ -18,45 +18,65 @@ import TauCeti.NumberTheory.Padics.AlgebraicClosure.ComplexEmbed
 import TauCeti.NumberTheory.Padics.Cardinality
 import TauCeti.NumberTheory.Padics.PadicNormProductFormula
 import TauCeti.RingTheory.Norm.Logarithm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula for constant families
 
-The constant family `1` has no negative height bound. A multiplier is algebraic because its
-complex images are bounded. Taking its norm to `ℚ` turns each place bound into a bound for a
+The constant family $`1` has no negative height bound. A multiplier is algebraic because its complex
+images are bounded. Taking its norm to $`\mathbb{Q}` turns each place bound into a bound for a
 rational number, to which the finite rational product formula applies.
 
-A complex number whose constant family has a height bound is algebraic. A height bound `c`
-for the constant family of a nonzero `z` of degree `n` gives `log |N_{ℚ(z)/ℚ}(z)| ≥ -n c`: the
-conjugates of `z` have the same height bound, and their product is the rational number
-`N_{ℚ(z)/ℚ}(z)`. Since `log |N_{ℚ(z)/ℚ}(z)|` is at most the logarithmic height of `z` relative to
-`ℚ(z)`, which is `n` times the absolute logarithmic Weil height of `z`, the latter is at least
-`-c`. For rational `z` the bound `c` is admissible exactly when `-c ≤ log |z|`.
+A complex number whose constant family has a height bound is algebraic. A height bound $`c` for the
+constant family of a nonzero $`z` of degree $`n` gives
+$`\log |N_{\mathbb{Q}(z)/\mathbb{Q}}(z)| \ge -n c`: the conjugates of $`z` have the same height
+bound, and their product is the rational number $`N_{\mathbb{Q}(z)/\mathbb{Q}}(z)`. Since
+$`\log |N_{\mathbb{Q}(z)/\mathbb{Q}}(z)|` is at most the logarithmic height of $`z` relative to
+$`\mathbb{Q}(z)`, which is $`n` times the absolute logarithmic Weil height of $`z`, the latter is at
+least $`-c`. For rational $`z` the bound $`c` is admissible exactly when $`-c \le \log |z|`.
 
-The proofs of `HeightLe.nonneg_of_one` and `HeightLe.neg_le_of_norm_map_le` follow
-`New.HeightLe.nonneg_of_one` and `New.HeightLe.neg_le_of_norm_map_le` in
-`grh/src/New/Reduction/Lattices/Heights.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`). Here algebraicity follows from the
-archimedean bound alone. The algebraicity criterion, the norm bound, the Weil height bound and
-the rational criterion are not from grh-lean.
+The proofs of
+{forward (full := TauCeti.PrimePadicIso.HeightLe.nonneg_of_one)}`HeightLe.nonneg_of_one` and
+{forward (full := TauCeti.PrimePadicIso.HeightLe.neg_le_of_norm_map_le)}`HeightLe.neg_le_of_norm_map_le`
+follow the grh-lean lemma of the same name in its namespace New and
+[New.HeightLe.neg\_le\_of\_norm\_map\_le][Heights-225] in
+[grh/src/New/Reduction/Lattices/Heights.lean][Heights] of
+grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]). Here algebraicity follows from the
+archimedean bound alone. The algebraicity criterion, the norm bound, the Weil height bound and the
+rational criterion are not from grh-lean.
 
 ## Main results
 
-* `HeightLe.nonneg_of_one`, `heightLe_one_iff`: the constant family `1` has height at most `c`
-  exactly when `0 ≤ c`.
-* `HeightLe.neg_le_of_norm_map_le`: a height bound `c` of a nonzero constant family `z` satisfies
-  `-c ≤ a` whenever every conjugate of `z` has absolute value at most `e ^ a`.
-* `HeightLe.isAlgebraic_const`: a complex number whose constant family has a height bound is
-  algebraic over `ℚ`.
-* `HeightLe.neg_finrank_mul_le_log_abs_norm`: if the constant family `f x` has height at most
-  `c`, for `x ≠ 0` in a field `K` of finite degree `n` over `ℚ`, then
-  `-n c ≤ log |N_{K/ℚ}(x)|`; `HeightLe.neg_finrank_mul_le_log_abs_norm_adjoin` is the case
-  `K = ℚ(z)`. Its proof uses `HeightLe.map_ringEquiv_comp` from `FamilyOverPairs/Basic.lean`.
-* `HeightLe.neg_le_absLogHeight₁`: if the constant family of a nonzero `z` has height at most
-  `c`, then `-c` is at most the absolute logarithmic Weil height of `z`. Its proof uses
-  `NumberField.log_abs_norm_le_logHeight₁` from `Height/FundamentalInequality.lean`.
-* `heightLe_ratCast_iff`: for a nonzero rational `q`, the constant family `q` has height at most
-  `c` exactly when `-c ≤ log |q|`.
+* {forward (full := TauCeti.PrimePadicIso.HeightLe.nonneg_of_one)}`HeightLe.nonneg_of_one`,
+  {forward (full := TauCeti.PrimePadicIso.heightLe_one_iff)}`heightLe_one_iff`: the constant family
+  $`1` has height at most $`c` exactly when $`0 \le c`.
+* {forward (full := TauCeti.PrimePadicIso.HeightLe.neg_le_of_norm_map_le)}`HeightLe.neg_le_of_norm_map_le`:
+  a height bound $`c` of a nonzero constant family $`z` satisfies $`-c \le a` whenever every
+  conjugate of $`z` has absolute value at most $`e^a`.
+* {forward (full := TauCeti.PrimePadicIso.HeightLe.isAlgebraic_const)}`HeightLe.isAlgebraic_const`:
+  a complex number whose constant family has a height bound is algebraic over $`\mathbb{Q}`.
+* {forward (full := TauCeti.PrimePadicIso.HeightLe.neg_finrank_mul_le_log_abs_norm)}`HeightLe.neg_finrank_mul_le_log_abs_norm`:
+  if the constant family $`f(x)` has height at most $`c`, for $`x \ne 0` in a field $`K` of finite
+  degree $`n` over $`\mathbb{Q}`, then $`-n c \le \log |N_{K/\mathbb{Q}}(x)|`;
+  {forward (full := TauCeti.PrimePadicIso.HeightLe.neg_finrank_mul_le_log_abs_norm_adjoin)}`HeightLe.neg_finrank_mul_le_log_abs_norm_adjoin`
+  is the case $`K = \mathbb{Q}(z)`. Its proof uses
+  {name (full := TauCeti.PrimePadicIso.HeightLe.map_ringEquiv_comp)}`HeightLe.map_ringEquiv_comp`
+  from {module}`TauCeti.NumberTheory.Height.FamilyOverPairs.Basic`.
+* {forward (full := TauCeti.PrimePadicIso.HeightLe.neg_le_absLogHeight₁)}`HeightLe.neg_le_absLogHeight₁`:
+  if the constant family of a nonzero $`z` has height at most $`c`, then $`-c` is at most the
+  absolute logarithmic Weil height of $`z`. Its proof uses
+  {name}`NumberField.log_abs_norm_le_logHeight₁` from
+  {module}`TauCeti.NumberTheory.Height.FundamentalInequality`.
+* {forward (full := TauCeti.PrimePadicIso.heightLe_ratCast_iff)}`heightLe_ratCast_iff`: for a
+  nonzero rational $`q`, the constant family $`q` has height at most $`c` exactly when
+  $`-c \le \log |q|`.
+
+[Heights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Heights-225]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Heights.lean#L225
 -/
 
 public section
@@ -90,7 +110,7 @@ private theorem log_padicNorm_norm_le {K : Type*} [Field K] [Algebra ℚ K] [Fin
     _ ≤ _ := by
       simpa [AlgHom.card ℚ K (PadicAlgCl p)] using sum_le_sum (fun g (_ : g ∈ univ) ↦ he g)
 
-/-- The constant family `1` cannot have height bounded by a negative number. -/
+/-- The constant family $`1` cannot have height bounded by a negative number. -/
 theorem HeightLe.nonneg_of_one {c : ℝ} (h : HeightLe 1 c) : 0 ≤ c := by
   obtain ⟨H, hH, a, b, _, hArch, hf, hbudget⟩ := heightLe_iff.mp h
   have hfinite : ∀ ι : PrimePadicIso, ‖ι.iso H‖ ≤ (ι.prime : ℝ) ^ b ι.prime := by
@@ -125,7 +145,7 @@ theorem HeightLe.nonneg_of_one {c : ℝ} (h : HeightLe 1 c) : 0 ≤ c := by
     nonneg_of_mul_nonneg_right (hq ▸ hupper) hdeg
   exact hnonneg.trans (hbudget S hS)
 
-/-- The constant family `1` has exactly the nonnegative numbers as height bounds. -/
+/-- The constant family $`1` has exactly the nonnegative numbers as height bounds. -/
 @[simp] theorem heightLe_one_iff {c : ℝ} : HeightLe 1 c ↔ 0 ≤ c :=
   ⟨HeightLe.nonneg_of_one, fun hc ↦ heightLe_one.mono hc fun _ ↦ le_rfl⟩
 
@@ -142,9 +162,9 @@ theorem HeightLe.neg_le_of_norm_map_le {z : ℂ} {c a : ℝ}
     exact h.mul (HeightLe.inv_const hσ)
   linarith [hone.nonneg_of_one]
 
-/-- A complex number `z` whose constant family has a height bound is algebraic over `ℚ`. The
-archimedean bound makes the multiplier `H` algebraic, and the bound at the pairs over the prime
-`2` makes `H z` algebraic. -/
+/-- A complex number {lean}`z` whose constant family has a height bound is algebraic over
+$`\mathbb{Q}`. The archimedean bound makes the multiplier $`H` algebraic, and the bound at the pairs
+over the prime $`2` makes $`H z` algebraic. -/
 theorem HeightLe.isAlgebraic_const {z : ℂ} {c : ℝ} (h : HeightLe (fun _ ↦ z) c) :
     IsAlgebraic ℚ z := by
   obtain ⟨H, hH, a, b, -, hArch, hfin, -⟩ := heightLe_iff.mp h
@@ -153,11 +173,12 @@ theorem HeightLe.isAlgebraic_const {z : ℂ} {c : ℝ} (h : HeightLe (fun _ ↦ 
     isAlgebraic_of_forall_ringEquiv_norm_apply_le (ℓ := 2) (c := 2 ^ b 2) fun ι ↦ hfin ⟨2, ι⟩
   simpa only [inv_mul_cancel_left₀ hH] using hHalg.inv.mul hHz
 
-/-- Let `K` be a field of finite degree `n` over `ℚ` with a complex embedding `f`, and `x ≠ 0` in
-`K`. If the constant family `f x` has height at most `c`, then `-n c ≤ log |N_{K/ℚ}(x)|`. The
-family `∏_g g x` over the complex embeddings `g` has height at most `n c`, and is the rational
-number `N_{K/ℚ}(x)`. If `K` has infinite degree over `ℚ`, then `finrank ℚ K = 0` and
-`Algebra.norm ℚ x = 1`, so the conclusion reads `0 ≤ 0`. -/
+/-- Let {lean}`K` be a field of finite degree $`n` over $`\mathbb{Q}` with a complex embedding
+{lean}`f`, and $`x \ne 0` in {lean}`K`. If the constant family {lean}`f x` has height at most
+{lean}`c`, then $`-n c \le \log |N_{K/\mathbb{Q}}(x)|`. The family $`\prod_g g x` over the complex
+embeddings $`g` has height at most $`n c`, and is the rational number $`N_{K/\mathbb{Q}}(x)`. If
+{lean}`K` has infinite degree over $`\mathbb{Q}`, then {lean}`finrank ℚ K = 0` and
+{lean}`Algebra.norm ℚ x = 1`, so the conclusion reads $`0 \le 0`. -/
 theorem HeightLe.neg_finrank_mul_le_log_abs_norm {K : Type*} [Field K] [Algebra ℚ K]
     (f : K →+* ℂ) {x : K} (hx : x ≠ 0) {c : ℝ} (h : HeightLe (fun _ ↦ f x) c) :
     -(finrank ℚ K * c) ≤ Real.log |(Algebra.norm ℚ x : ℝ)| := by
@@ -177,10 +198,11 @@ theorem HeightLe.neg_finrank_mul_le_log_abs_norm {K : Type*} [Field K] [Algebra 
   refine hprod.neg_le_of_norm_map_le (by exact_mod_cast hq) fun σ ↦ ?_
   simp [Real.exp_log_eq_abs, hq]
 
-/-- If the constant family of a nonzero complex number `z` has height at most `c`, then
-`-[ℚ(z) : ℚ] c ≤ log |N_{ℚ(z)/ℚ}(z)|`, where `z` is viewed as the generator of `ℚ(z)`. The degree
-is finite by `HeightLe.isAlgebraic_const`; for a transcendental `z`, where `finrank ℚ ℚ(z) = 0`
-and the norm is `1`, the conclusion would read `0 ≤ 0`. -/
+/-- If the constant family of a nonzero complex number {lean}`z` has height at most {lean}`c`, then
+$`-[\mathbb{Q}(z) : \mathbb{Q}] c \le \log |N_{\mathbb{Q}(z)/\mathbb{Q}}(z)|`, where {lean}`z` is
+viewed as the generator of $`\mathbb{Q}(z)`. The degree is finite by
+{name}`HeightLe.isAlgebraic_const`; for a transcendental {lean}`z`, where {lean}`finrank ℚ ℚ⟮z⟯ = 0`
+and the norm is $`1`, the conclusion would read $`0 \le 0`. -/
 theorem HeightLe.neg_finrank_mul_le_log_abs_norm_adjoin {z : ℂ} (hz : z ≠ 0) {c : ℝ}
     (h : HeightLe (fun _ ↦ z) c) :
     -(finrank ℚ ℚ⟮z⟯ * c) ≤
@@ -190,9 +212,9 @@ theorem HeightLe.neg_finrank_mul_le_log_abs_norm_adjoin {z : ℂ} (hz : z ≠ 0)
       congrArg Subtype.val h0
   · simpa only [IntermediateField.AdjoinSimple.algebraMap_gen] using h
 
-/-- If the constant family of a nonzero complex number `z` has height at most `c`, then the
-absolute logarithmic Weil height of `z` is at least `-c`. The number `z` is algebraic by
-`HeightLe.isAlgebraic_const`. -/
+/-- If the constant family of a nonzero complex number {lean}`z` has height at most {lean}`c`, then
+the absolute logarithmic Weil height of {lean}`z` is at least $`-c`. The number {lean}`z` is
+algebraic by {name}`HeightLe.isAlgebraic_const`. -/
 theorem HeightLe.neg_le_absLogHeight₁ {z : ℂ} (hz : z ≠ 0) {c : ℝ}
     (h : HeightLe (fun _ ↦ z) c) : -c ≤ NumberField.absLogHeight₁ z := by
   have : FiniteDimensional ℚ ℚ⟮z⟯ :=
@@ -204,8 +226,8 @@ theorem HeightLe.neg_le_absLogHeight₁ {z : ℂ} (hz : z ≠ 0) {c : ℝ}
   linarith [h.neg_finrank_mul_le_log_abs_norm_adjoin hz,
     NumberField.log_abs_norm_le_logHeight₁ (IntermediateField.AdjoinSimple.gen ℚ z)]
 
-/-- The constant family of a nonzero rational number `q` has height at most `c` exactly when
-`-c ≤ log |q|`: the multiplier `q⁻¹` gives the bound `-log |q|`. -/
+/-- The constant family of a nonzero rational number {lean}`q` has height at most {lean}`c` exactly
+when $`-c \le \log |q|`: the multiplier $`q^{-1}` gives the bound $`-\log |q|`. -/
 @[simp]
 theorem heightLe_ratCast_iff {q : ℚ} (hq : q ≠ 0) {c : ℝ} :
     HeightLe (fun _ ↦ (q : ℂ)) c ↔ -c ≤ Real.log |(q : ℝ)| := by

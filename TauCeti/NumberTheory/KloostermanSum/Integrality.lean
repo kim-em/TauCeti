@@ -8,49 +8,55 @@ module
 public import TauCeti.NumberTheory.KloostermanSum.Series
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.RingTheory.RootsOfUnity.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of the symmetric-power Kloosterman moments
 
-Let `F` be a finite field of characteristic `p` and `ψ` a complex additive character of `F`. The
-symmetric-power moment `m_k(ψ) = ∑_{a ∈ Fˣ} h_k(-Kl₂(a), q)` is built from sums and products of
-values of `ψ`, which are `p`-th roots of unity, so a priori it is an algebraic integer of
-`ℚ(ζ_p)`. This file proves that it is a rational integer.
+Let $`F` be a finite field of characteristic $`p` and $`\psi` a complex additive character of $`F`.
+The symmetric-power moment $`m_k(\psi) = \sum_{a \in F^x} h_k(-\operatorname{Kl}_2(a), q)` is built
+from sums and products of values of $`\psi`, which are $`p`-th roots of unity, so a priori it is an
+algebraic integer of $`\mathbb{Q}(\zeta_p)`. This file proves that it is a rational integer.
 
-The argument is Galois-theoretic. Let `ζ` be a primitive `p`-th root of unity in a field `K` of
-characteristic zero, and `ψ_ζ(x) = ζ ^ Tr(x)` the trace character of `F` with values in `K`. A
-field automorphism `σ` of `ℚ(ζ)` sends `ζ` to a power `ζ ^ c`, so it carries `ψ_ζ` to the shift
-`ψ_ζ(c ·)`, and `c` is a unit of `F` because `σ ∘ ψ_ζ` is still nontrivial. The moments are
-unchanged under shifts by units (`TauCeti.symPowerKloostermanMoment_mulShift`) and commute with
-ring homomorphisms of the coefficients (`TauCeti.map_symPowerKloostermanMoment`), so `σ` fixes
-the moment of `ψ_ζ`. As `ℚ(ζ)/ℚ` is Galois the moment is rational, and as the values of `ψ_ζ` are
-integral over `ℤ`, so is the moment; a rational number integral over `ℤ` is an integer. Over `ℂ`,
-every nontrivial character has the moments of `ψ_ζ` for `ζ = exp (2 π i / p)`
-(`TauCeti.symPowerKloostermanMoment_eq_of_ne_one`), and the trivial character has the moments of
-the integer-valued trivial character.
+The argument is Galois-theoretic. Let $`\zeta` be a primitive $`p`-th root of unity in a field $`K`
+of characteristic zero, and $`\psi_{\zeta}(x) = \zeta^{\operatorname{Tr}(x)}` the trace character of
+$`F` with values in $`K`. A field automorphism $`\sigma` of $`\mathbb{Q}(\zeta)` sends $`\zeta` to a
+power $`\zeta^c`, so it carries $`\psi_{\zeta}` to the shift $`\psi_{\zeta}(c \cdot)`, and $`c` is a
+unit of $`F` because $`\sigma \circ \psi_{\zeta}` is still nontrivial. The moments are unchanged
+under shifts by units ({name}`TauCeti.symPowerKloostermanMoment_mulShift`) and commute with ring
+homomorphisms of the coefficients ({name}`TauCeti.map_symPowerKloostermanMoment`), so $`\sigma`
+fixes the moment of $`\psi_{\zeta}`. As $`\mathbb{Q}(\zeta)/\mathbb{Q}` is Galois the moment is
+rational, and as the values of $`\psi_{\zeta}` are integral over $`\mathbb{Z}`, so is the moment; a
+rational number integral over $`\mathbb{Z}` is an integer. Over $`\mathbb{C}`, every nontrivial
+character has the moments of $`\psi_{\zeta}` for $`\zeta = \exp(2 \pi i / p)`
+({name}`TauCeti.symPowerKloostermanMoment_eq_of_ne_one`), and the trivial character has the moments
+of the integer-valued trivial character.
 
-The generating series `Z_k(p; X) = exp (∑_{m ≥ 1} m_k(p^m) X^m / m)` is then the image of
-the same substitution into the exponential series over `ℚ`, so it has rational coefficients.
-Integrality of those coefficients, and polynomiality of `Z_k(p; X)` for `k ≥ 1`, are not proved
-here: they come from the cohomological interpretation of `Z_k(p; X)` as a reciprocal
+The generating series $`Z_k(p; X) = \exp\left(\sum_{m \ge 1} m_k(p^m) X^m / m\right)` is then the
+image of the same substitution into the exponential series over $`\mathbb{Q}`, so it has rational
+coefficients. Integrality of those coefficients, and polynomiality of $`Z_k(p; X)` for $`k \ge 1`,
+are not proved here: they come from the cohomological interpretation of $`Z_k(p; X)` as a reciprocal
 characteristic polynomial of Frobenius.
 
 ## Main results
 
-* `TauCeti.map_symPowerKloostermanMoment_traceChar`: a ring endomorphism of a field `K` fixes the
-  moments of the trace character `ψ_ζ` attached to a primitive `p`-th root of unity `ζ ∈ K`.
-* `TauCeti.exists_intCast_eq_symPowerKloostermanMoment_traceChar`: in a field of characteristic
-  zero, the moments of `ψ_ζ` are integers.
-* `TauCeti.exists_intCast_eq_symPowerKloostermanMoment`: the moments of every complex additive
-  character of a finite field are integers.
-* `TauCeti.exists_intCast_eq_symPowerKloostermanMomentAt`: the moments `m_k(p^m)` of the canonical
-  additive characters of the extensions `𝔽_{p^m}` are integers.
-* `TauCeti.exists_map_eq_symPowerKloostermanMomentSeries`: the moment generating series
-  `Z_k(p; X)` has rational coefficients.
+* {forward}`TauCeti.map_symPowerKloostermanMoment_traceChar`: a ring endomorphism of a field $`K`
+  fixes the moments of the trace character $`\psi_{\zeta}` attached to a primitive $`p`-th root of
+  unity $`\zeta \in K`.
+* {forward}`TauCeti.exists_intCast_eq_symPowerKloostermanMoment_traceChar`: in a field of
+  characteristic zero, the moments of $`\psi_{\zeta}` are integers.
+* {forward}`TauCeti.exists_intCast_eq_symPowerKloostermanMoment`: the moments of every complex
+  additive character of a finite field are integers.
+* {forward}`TauCeti.exists_intCast_eq_symPowerKloostermanMomentAt`: the moments $`m_k(p^m)` of the
+  canonical additive characters of the extensions $`\mathbb{F}_{p^m}` are integers.
+* {forward}`TauCeti.exists_map_eq_symPowerKloostermanMomentSeries`: the moment generating series
+  $`Z_k(p; X)` has rational coefficients.
 
 ## References
 
-* J. Fresán, C. Sabbah and J.-D. Yu, *Hodge theory of Kloosterman connections*, Duke Math.
+* J. Fresán, C. Sabbah and J.-D. Yu, _Hodge theory of Kloosterman connections_, Duke Math.
   J. 171 (2022), 1649–1747, §1.1: the moments are rational integers, independent of the
   nontrivial additive character.
 -/
@@ -67,9 +73,9 @@ section TraceChar
 
 variable {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) F] {K : Type*} [Field K] {ζ : K}
 
-/-- **Galois invariance of the moments.** A ring endomorphism `f` of a field `K` fixes the
-symmetric-power moments of the trace character `x ↦ ζ ^ Tr(x)` of a finite field of
-characteristic `p`, for a primitive `p`-th root of unity `ζ ∈ K`. -/
+/-- *Galois invariance of the moments.* A ring endomorphism {lean}`f` of a field {lean}`K` fixes the
+symmetric-power moments of the trace character $`x \mapsto \zeta^{\operatorname{Tr}(x)}` of a finite
+field of characteristic {lean}`p`, for a primitive {lean}`p`-th root of unity $`\zeta \in K`. -/
 theorem map_symPowerKloostermanMoment_traceChar (hζ : IsPrimitiveRoot ζ p) (f : K →+* K)
     (k : ℕ) :
     f (symPowerKloostermanMoment (AddChar.traceChar F hζ) k) =
@@ -93,8 +99,8 @@ theorem map_symPowerKloostermanMoment_traceChar (hζ : IsPrimitiveRoot ζ p) (f 
   rw [map_symPowerKloostermanMoment, hfψ, ← Units.val_mk0 hc0,
     symPowerKloostermanMoment_mulShift]
 
-/-- The moments of a trace character are carried by an injective ring homomorphism `f` to the
-moments of the trace character at the image `f ξ = ζ` of the root of unity. -/
+/-- The moments of a trace character are carried by an injective ring homomorphism {lean}`f` to the
+moments of the trace character at the image {lean}`f ξ = ζ` of the root of unity. -/
 private theorem map_symPowerKloostermanMoment_traceChar_of_injective {R : Type*} [CommRing R]
     {ξ : R} (hξ : IsPrimitiveRoot ξ p) (hζ : IsPrimitiveRoot ζ p) {f : R →+* K}
     (hf : Function.Injective f) (hfξ : f ξ = ζ) (k : ℕ) :
@@ -103,7 +109,7 @@ private theorem map_symPowerKloostermanMoment_traceChar_of_injective {R : Type*}
   subst hfξ
   rw [map_symPowerKloostermanMoment, AddChar.compAddChar_traceChar hξ hf]
 
-/-- The moments of a trace character with values in a finite Galois extension of `ℚ` are
+/-- The moments of a trace character with values in a finite Galois extension of $`\mathbb{Q}` are
 integers. -/
 private theorem exists_intCast_eq_symPowerKloostermanMoment_traceChar_of_isGalois
     [Algebra ℚ K] [FiniteDimensional ℚ K] [IsGalois ℚ K] (hζ : IsPrimitiveRoot ζ p) (k : ℕ) :
@@ -127,9 +133,10 @@ private theorem exists_intCast_eq_symPowerKloostermanMoment_traceChar_of_isGaloi
   obtain ⟨n, rfl⟩ := hint
   exact ⟨n, by rw [← hr, eq_intCast, map_intCast]⟩
 
-/-- **Integrality of the moments of a trace character.** For a primitive `p`-th root of unity `ζ`
-in a field `K` of characteristic zero, the symmetric-power moments of the trace character
-`x ↦ ζ ^ Tr(x)` of a finite field of characteristic `p` are rational integers. -/
+/-- *Integrality of the moments of a trace character.* For a primitive {lean}`p`-th root of unity
+{lean}`ζ` in a field {lean}`K` of characteristic zero, the symmetric-power moments of the trace
+character $`x \mapsto \zeta^{\operatorname{Tr}(x)}` of a finite field of characteristic {lean}`p`
+are rational integers. -/
 theorem exists_intCast_eq_symPowerKloostermanMoment_traceChar [CharZero K]
     (hζ : IsPrimitiveRoot ζ p) (k : ℕ) :
     ∃ n : ℤ, (n : K) = symPowerKloostermanMoment (AddChar.traceChar F hζ) k := by
@@ -148,7 +155,7 @@ theorem exists_intCast_eq_symPowerKloostermanMoment_traceChar [CharZero K]
 
 end TraceChar
 
-/-- **Integrality of the moments.** The symmetric-power Kloosterman moments of a complex additive
+/-- *Integrality of the moments.* The symmetric-power Kloosterman moments of a complex additive
 character of a finite field are rational integers. -/
 theorem exists_intCast_eq_symPowerKloostermanMoment (ψ : AddChar F ℂ) (k : ℕ) :
     ∃ n : ℤ, (n : ℂ) = symPowerKloostermanMoment ψ k := by
@@ -169,15 +176,15 @@ theorem exists_intCast_eq_symPowerKloostermanMoment (ψ : AddChar F ℂ) (k : �
   rw [symPowerKloostermanMoment_eq_of_ne_one (AddChar.traceChar_ne_one hζ) hψ]
   exact exists_intCast_eq_symPowerKloostermanMoment_traceChar hζ k
 
-/-- **Integrality of the moments over `𝔽_{p^m}`.** The symmetric-power Kloosterman moment
-`m_k(p^m)` of the canonical additive character of `𝔽_{p^m}` is a rational integer. -/
+/-- *Integrality of the moments over $`\mathbb{F}_{p^m}`.* The symmetric-power Kloosterman moment
+$`m_k(p^m)` of the canonical additive character of $`\mathbb{F}_{p^m}` is a rational integer. -/
 theorem exists_intCast_eq_symPowerKloostermanMomentAt (p : ℕ) [Fact p.Prime] (k m : ℕ) :
     ∃ n : ℤ, (n : ℂ) = symPowerKloostermanMomentAt p k m := by
   rw [symPowerKloostermanMomentAt_def]
   exact exists_intCast_eq_symPowerKloostermanMoment _ k
 
-/-- The symmetric-power Kloosterman moment generating series `Z_k(p; X)` has rational
-coefficients: it is the image of a series over `ℚ`. -/
+/-- The symmetric-power Kloosterman moment generating series $`Z_k(p; X)` has rational
+coefficients: it is the image of a series over $`\mathbb{Q}`. -/
 theorem exists_map_eq_symPowerKloostermanMomentSeries (p : ℕ) [Fact p.Prime] (k : ℕ) :
     ∃ Q : ℚ⟦X⟧, map (algebraMap ℚ ℂ) Q = symPowerKloostermanMomentSeries p k := by
   -- Substitute the rational logarithm `∑ m_k(p^j) X^j / j` into `exp` over `ℚ`.

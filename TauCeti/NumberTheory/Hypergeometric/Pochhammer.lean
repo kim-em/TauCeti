@@ -9,17 +9,19 @@ public import TauCeti.NumberTheory.Hypergeometric.Dictionary
 public import TauCeti.NumberTheory.Hypergeometric.GammaVector
 public import TauCeti.RingTheory.Polynomial.Pochhammer
 
+set_option doc.verso true
+
 /-!
 # The factorial ratio of a cyclotomic datum
 
-For parameters in `(0, 1]`, the quotient of rising factorials giving the degree-`n`
-hypergeometric series coefficient equals `M⁻ⁿ ∏ₘ ((mn)!)^γ(m)`. The normalization `M`
-comes from clearing the denominator in each grid of fractions `1/m, …, m/m`.
-Möbius inversion on divisors separates these grids into primitive parameter classes.
+For parameters in $`(0, 1]`, the quotient of rising factorials giving the degree-$`n` hypergeometric
+series coefficient equals $`M^{-n} \prod_m ((mn)!)^{\gamma(m)}`. The normalization $`M` comes from
+clearing the denominator in each grid of fractions $`1/m, \ldots, m/m`. Möbius inversion on divisors
+separates these grids into primitive parameter classes.
 
 ## References
 
-* F. Beukers, H. Cohen and A. Mellit, *Finite hypergeometric functions*,
+* F. Beukers, H. Cohen and A. Mellit, _Finite hypergeometric functions_,
   Pure Appl. Math. Q. 11 (2015), §1.
 -/
 
@@ -28,7 +30,7 @@ public section
 namespace TauCeti.Hypergeometric.CyclotomicData
 
 /-- The Pochhammer quotient of a cyclotomic datum is the factorial ratio
-with exponents `γ(m)`, scaled by `M⁻ⁿ` (Beukers–Cohen–Mellit, §1). -/
+with exponents $`\gamma(m)`, scaled by $`M^{-n}` (Beukers–Cohen–Mellit, §1). -/
 theorem prod_ascPochhammer_div_eq_mul_prod_factorial (D : CyclotomicData) (n : ℕ) :
     (D.toParameters.α.map fun a ↦ (ascPochhammer ℚ n).eval (rep a)).prod /
         (D.toParameters.β.map fun b ↦ (ascPochhammer ℚ n).eval (rep b)).prod =

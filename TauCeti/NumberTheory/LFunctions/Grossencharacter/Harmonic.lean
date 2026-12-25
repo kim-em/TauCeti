@@ -9,48 +9,70 @@ public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Basic
 public import TauCeti.NumberTheory.LFunctions.Theta.Harmonic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.RealParity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic polynomials and Hecke's Fourier lemma for Grossencharacters
 
-A presentation `χ : Grossencharacter K 𝔪` of an algebraic Hecke character determines an
-archimedean harmonic polynomial `χ.harmonicFactor` on `mixedSpace K`, its local and total degrees
-`χ.harmonicExponent` and `χ.harmonicDegree`, the parameter weight `χ.archWeight`, and the constant
-term `χ.heckeEpsilon` of Hecke's twisted theta series.
+A presentation $`\chi : \operatorname{Grossencharacter}(K, \mathfrak{m})` of an algebraic Hecke
+character determines an archimedean harmonic polynomial
+{forward}`TauCeti.LFunctions.Grossencharacter.harmonicFactor` of χ on
+$`\operatorname{mixedSpace}(K)`, its local and total degrees
+{forward}`TauCeti.LFunctions.Grossencharacter.harmonicExponent` of χ and
+{forward}`TauCeti.LFunctions.Grossencharacter.harmonicDegree` of χ, the parameter weight
+{forward}`TauCeti.LFunctions.Grossencharacter.archWeight` of χ, and the constant term
+$`\operatorname{heckeEpsilon}(\chi)` of Hecke's twisted theta series.
 
-At a real place `w`, `χ.harmonicFactor` carries the parity of `χ.toHeckeCharacter.infinityType`
-rather than that of `χ.infinityType` (so a finite-order character ramified at `w ∈ 𝔪.infinitePart`
-retains the odd factor `x_w`). At a complex place `w`, `χ.agreesOnIdentityComponent` identifies the
-angular frequency of `χ.toHeckeCharacter.infinityType` with `n τ - n (conj τ)`, so all four
-archimedean quantities agree with their `ContinuousInfinityType` counterparts on
-`χ.toHeckeCharacter.infinityType` and are independent of the presentation modulus `𝔪`:
+At a real place $`w`, {forward}`TauCeti.LFunctions.Grossencharacter.harmonicFactor` of χ carries the
+parity of {name}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType` of
+{name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ rather than that of
+{name}`TauCeti.LFunctions.Grossencharacter.infinityType` of χ (so a finite-order character
+ramified at $`w` in {name}`TauCeti.GlobalNumberFields.Modulus.infinitePart` of 𝔪 retains the odd
+factor $`x_w`). At a complex place $`w`,
+{name}`TauCeti.LFunctions.Grossencharacter.agreesOnIdentityComponent` of χ identifies the angular
+frequency of {name}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType` of
+{name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ with $`n(\tau) - n(\operatorname{conj}(\tau))`, so
+all four archimedean quantities agree with their
+{name}`TauCeti.GlobalNumberFields.ContinuousInfinityType` counterparts on
+{name}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType` of
+{name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ and are independent of the
+presentation modulus $`\mathfrak{m}`:
 
-* `χ.harmonicFactor * archGaussian y` transforms under `mixedFourier K` into
-  `χ.harmonicFactor * archGaussian y⁻¹` up to
-  `(-i) ^ χ.harmonicDegree * N(y)^(-1/2) * ∏_w y_w^(-P_w)`;
-* multiplying `χ.harmonicFactor (mixedEmbedding K x)` by the archimedean components of
-  `χ.toHeckeCharacter.unitaryPart` clears all signs and phases on `Kˣ`, leaving `∏_w |x_w| ^ P_w`
-  (and likewise for the unnormalized `χ.toHeckeCharacter` on `(𝓞 K)ˣ`).
+* {forward}`TauCeti.LFunctions.Grossencharacter.harmonicFactor` of χ times
+  $`\operatorname{archGaussian}(y)` transforms under $`\operatorname{mixedFourier}(K)` into
+  $`\operatorname{harmonicFactor}(\chi) \cdot \operatorname{archGaussian}(y^{-1})` up to
+  $`(-i)^{\operatorname{harmonicDegree}(\chi)} \cdot N(y)^{-1/2} \cdot \prod_w y_w^{-P_w}`;
+* multiplying {forward}`TauCeti.LFunctions.Grossencharacter.harmonicFactor` of χ at
+  {name}`NumberField.mixedEmbedding` K x by the archimedean components of
+  {name}`TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart` of
+  {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ clears all signs and phases on $`K^x`, leaving
+  $`\prod_w |x_w|^{P_w}` (and likewise for the unnormalized
+  {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` χ on $`(\mathcal{O} K)^x`).
 
 ## Main definitions
 
-* `TauCeti.LFunctions.Grossencharacter.harmonicExponent`, `harmonicDegree`, `harmonicFactor`,
-  `archWeight`, `heckeEpsilon`: local/total harmonic degrees, harmonic polynomial, weight, and
-  theta constant term.
+* {forward}`TauCeti.LFunctions.Grossencharacter.harmonicExponent`,
+  {forward (full := TauCeti.LFunctions.Grossencharacter.harmonicDegree)}`harmonicDegree`,
+  {forward (full := TauCeti.LFunctions.Grossencharacter.harmonicFactor)}`harmonicFactor`,
+  {forward (full := TauCeti.LFunctions.Grossencharacter.archWeight)}`archWeight`,
+  {forward (full := TauCeti.LFunctions.Grossencharacter.heckeEpsilon)}`heckeEpsilon`: local/total
+  harmonic degrees, harmonic polynomial, weight, and theta constant term.
 
 ## Main results
 
-* `TauCeti.LFunctions.Grossencharacter.mixedFourier_harmonicFactor_mul_archGaussian`: Hecke's
-  Fourier eigenfunction lemma for `χ`.
-* `TauCeti.LFunctions.Grossencharacter.integral_archGaussian_mul_archWeight_mul_archNorm_cpow`:
-  the shifted archimedean gamma integral for `χ`.
-* `TauCeti.LFunctions.Grossencharacter.prod_unitaryPart_infiniteComponent_mul_harmonicFactor` and
-  `TauCeti.LFunctions.Grossencharacter.prod_infiniteComponent_unit_mul_harmonicFactor`: archimedean
-  sign and phase cancellation on `Kˣ` and `(𝓞 K)ˣ`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.mixedFourier_harmonicFactor_mul_archGaussian`:
+  Hecke's Fourier eigenfunction lemma for $`\chi`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.integral_archGaussian_mul_archWeight_mul_archNorm_cpow`:
+  the shifted archimedean gamma integral for $`\chi`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.prod_unitaryPart_infiniteComponent_mul_harmonicFactor`
+  and {forward}`TauCeti.LFunctions.Grossencharacter.prod_infiniteComponent_unit_mul_harmonicFactor`:
+  archimedean sign and phase cancellation on $`K^x` and $`(\mathcal{O} K)^x`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§3, 7–8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§3, 7–8.
 -/
 
 public noncomputable section
@@ -70,16 +92,16 @@ variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 /-! ### Local and total harmonic degrees -/
 
 open scoped Classical in
-/-- The local harmonic degree `P_w` of `χ` at an infinite place `w`: the parity of the archimedean
-restriction at a real place, and the absolute angular frequency `|n τ - n (conj τ)|` at a complex
-place. -/
+/-- The local harmonic degree $`P_w` of {lean}`χ` at an infinite place {lean}`w`: the parity of the
+archimedean restriction at a real place, and the absolute angular frequency
+$`|n(\tau) - n(\operatorname{conj}(\tau))|` at a complex place. -/
 def harmonicExponent (χ : Grossencharacter K 𝔪) (w : InfinitePlace K) : ℕ :=
   if h : w.IsReal then (χ.toHeckeCharacter.infinityType.realParity ⟨w, h⟩).val
   else ((AlgebraicInfinityType.toContinuous χ.infinityType).complexAngularFrequency
     ⟨w, not_isReal_iff_isComplex.mp h⟩).natAbs
 
 open scoped Classical in
-/-- The defining formula of `Grossencharacter.harmonicExponent`. -/
+/-- The defining formula of {name}`Grossencharacter.harmonicExponent`. -/
 theorem harmonicExponent_def (χ : Grossencharacter K 𝔪) (w : InfinitePlace K) :
     χ.harmonicExponent w =
       if h : w.IsReal then (χ.toHeckeCharacter.infinityType.realParity ⟨w, h⟩).val
@@ -87,8 +109,8 @@ theorem harmonicExponent_def (χ : Grossencharacter K 𝔪) (w : InfinitePlace K
         ⟨w, not_isReal_iff_isComplex.mp h⟩).natAbs :=
   (rfl)
 
-/-- `Grossencharacter.harmonicExponent` agrees with the `ContinuousInfinityType` harmonic exponent
-of `χ.toHeckeCharacter.infinityType`. -/
+/-- {name}`Grossencharacter.harmonicExponent` agrees with the {name}`ContinuousInfinityType`
+harmonic exponent of {lean}`χ.toHeckeCharacter.infinityType`. -/
 theorem harmonicExponent_eq_infinityType (χ : Grossencharacter K 𝔪) (w : InfinitePlace K) :
     χ.harmonicExponent w = χ.toHeckeCharacter.infinityType.harmonicExponent w := by
   classical
@@ -114,15 +136,15 @@ theorem harmonicExponent_of_isComplex (χ : Grossencharacter K 𝔪) {w : Infini
       χ.agreesOnIdentityComponent hw,
     ContinuousInfinityType.toContinuous_harmonicExponent_of_isComplex _ hw]
 
-/-- At a real place, `χ.harmonicExponent w` is `0` or `1`. -/
+/-- At a real place, {lean}`χ.harmonicExponent w` is $`0` or $`1`. -/
 theorem harmonicExponent_le_one_of_isReal (χ : Grossencharacter K 𝔪) {w : InfinitePlace K}
     (hw : w.IsReal) :
     χ.harmonicExponent w ≤ 1 := by
   rw [harmonicExponent_eq_infinityType]
   exact χ.toHeckeCharacter.infinityType.harmonicExponent_le_one_of_isReal hw
 
-/-- At a real place outside `𝔪.infinitePart`, the harmonic exponent is the parity of the algebraic
-exponent `χ.infinityType w.embedding`. -/
+/-- At a real place outside {lean}`𝔪.infinitePart`, the harmonic exponent is the parity of the
+algebraic exponent {lean}`χ.infinityType w.val.embedding`. -/
 theorem harmonicExponent_of_notMem_infinitePart (χ : Grossencharacter K 𝔪)
     (w : {w : InfinitePlace K // w.IsReal}) (hw : w ∉ 𝔪.infinitePart) :
     χ.harmonicExponent w.val = (χ.infinityType w.val.embedding : ZMod 2).val := by
@@ -146,11 +168,12 @@ theorem harmonicExponent_eq_zero_of_unitaryPart_eq_one
   · simp [← hpar]
   · simp only [← hfreq, Pi.zero_apply, Int.natAbs_zero]
 
-/-- Neukirch's `Tr(p)`: the total degree `∑_w P_w` of the harmonic polynomial of `χ`. -/
+/-- Neukirch's $`\operatorname{Tr}(p)`: the total degree $`\sum_w P_w` of the harmonic polynomial of
+{lean}`χ`. -/
 def harmonicDegree (χ : Grossencharacter K 𝔪) : ℕ :=
   ∑ w : InfinitePlace K, χ.harmonicExponent w
 
-/-- The defining equation of `Grossencharacter.harmonicDegree`. -/
+/-- The defining equation of {name}`Grossencharacter.harmonicDegree`. -/
 theorem harmonicDegree_def (χ : Grossencharacter K 𝔪) :
     χ.harmonicDegree = ∑ w : InfinitePlace K, χ.harmonicExponent w :=
   (rfl)
@@ -161,8 +184,8 @@ theorem harmonicExponent_eq_zero_of_harmonicDegree_eq_zero (χ : Grossencharacte
   rw [harmonicDegree_def, Finset.sum_eq_zero_iff] at h
   exact h w (Finset.mem_univ _)
 
-/-- `Grossencharacter.harmonicDegree` agrees with the `ContinuousInfinityType` harmonic degree of
-`χ.toHeckeCharacter.infinityType`. -/
+/-- {name}`Grossencharacter.harmonicDegree` agrees with the {name}`ContinuousInfinityType` harmonic
+degree of {lean}`χ.toHeckeCharacter.infinityType`. -/
 theorem harmonicDegree_eq_infinityType (χ : Grossencharacter K 𝔪) :
     χ.harmonicDegree = χ.toHeckeCharacter.infinityType.harmonicDegree := by
   simp only [harmonicDegree_def, ContinuousInfinityType.harmonicDegree_def,
@@ -171,11 +194,13 @@ theorem harmonicDegree_eq_infinityType (χ : Grossencharacter K 𝔪) :
 /-! ### The harmonic polynomial and parameter weight -/
 
 open scoped Classical in
-/-- **The harmonic polynomial of the theta kernel** (Neukirch VII §7, p. 489): at a real place `w`
-it is `x_w ^ ε_w`, where `ε_w` is the parity of the archimedean restriction; at a complex place `w`
-with angular frequency `k_w = n τ - n (conj τ)` it is `conj(z_w) ^ k_w` for `k_w ≥ 0` and
-`z_w ^ (-k_w)` for `k_w < 0`. Because the ideal-side value in `Grossencharacter.compatibility` is
-the inverse of the idelic archimedean value, positive angular frequency places the conjugate
+/-- *The harmonic polynomial of the theta kernel* (Neukirch VII §7, p. 489): at a real place $`w` it
+is $`x_w^{\varepsilon_w}`, where $`\varepsilon_w` is the parity of the archimedean restriction; at a
+complex place $`w` with angular frequency $`k_w = n(\tau) - n(\operatorname{conj}(\tau))` it is
+$`\operatorname{conj}(z_w)^{k_w}` for $`k_w \ge 0` and $`z_w^{-k_w}` for $`k_w < 0`. Because the
+ideal-side value in
+{name (scope := "TauCeti.NumberTheory.LFunctions.Grossencharacter.Compatibility")}`TauCeti.LFunctions.Grossencharacter.compatibility`
+is the inverse of the idelic archimedean value, positive angular frequency places the conjugate
 coordinate in the polynomial. -/
 def harmonicFactor (χ : Grossencharacter K 𝔪) (x : mixedSpace K) : ℂ :=
   (∏ w : {w : InfinitePlace K // w.IsReal},
@@ -185,7 +210,7 @@ def harmonicFactor (χ : Grossencharacter K 𝔪) (x : mixedSpace K) : ℂ :=
         ((AlgebraicInfinityType.toContinuous χ.infinityType).complexAngularFrequency w) (x.2 w)
 
 open scoped Classical in
-/-- The defining formula of `Grossencharacter.harmonicFactor`. -/
+/-- The defining formula of {name}`Grossencharacter.harmonicFactor`. -/
 theorem harmonicFactor_def (χ : Grossencharacter K 𝔪) (x : mixedSpace K) :
     χ.harmonicFactor x =
       (∏ w : {w : InfinitePlace K // w.IsReal},
@@ -197,8 +222,8 @@ theorem harmonicFactor_def (χ : Grossencharacter K 𝔪) (x : mixedSpace K) :
   (rfl)
 
 open scoped Classical in
-/-- Explicit piecewise formula for `χ.harmonicFactor` in terms of `conj(z_w) ^ k_w` (`k_w ≥ 0`)
-and `z_w ^ (-k_w)` (`k_w < 0`). -/
+/-- Explicit piecewise formula for {lean}`χ.harmonicFactor` in terms of
+$`\operatorname{conj}(z_w)^{k_w}` ($`k_w \ge 0`) and $`z_w^{-k_w}` ($`k_w < 0`). -/
 theorem harmonicFactor_eq_prod_mul_prod_ite (χ : Grossencharacter K 𝔪) (x : mixedSpace K) :
     χ.harmonicFactor x =
       (∏ w : {w : InfinitePlace K // w.IsReal},
@@ -213,8 +238,8 @@ theorem harmonicFactor_eq_prod_mul_prod_ite (χ : Grossencharacter K 𝔪) (x : 
                 χ.infinityType).complexAngularFrequency w).toNat := by
   simp only [harmonicFactor_def, TauCeti.complexHarmonicMonomial_def]
 
-/-- `Grossencharacter.harmonicFactor` agrees with the `ContinuousInfinityType` harmonic polynomial
-of `χ.toHeckeCharacter.infinityType`. -/
+/-- {name}`Grossencharacter.harmonicFactor` agrees with the {name}`ContinuousInfinityType` harmonic
+polynomial of {lean}`χ.toHeckeCharacter.infinityType`. -/
 theorem harmonicFactor_eq_infinityType (χ : Grossencharacter K 𝔪) (x : mixedSpace K) :
     χ.harmonicFactor x = χ.toHeckeCharacter.infinityType.harmonicFactor x := by
   classical
@@ -227,31 +252,34 @@ theorem harmonicFactor_eq_infinityType (χ : Grossencharacter K 𝔪) (x : mixed
 theorem harmonicFactor_one (χ : Grossencharacter K 𝔪) : χ.harmonicFactor 1 = 1 := by
   rw [harmonicFactor_eq_infinityType, ContinuousInfinityType.harmonicFactor_one]
 
-/-- `χ.harmonicFactor` is completely multiplicative on `mixedSpace K`. -/
+/-- {lean}`χ.harmonicFactor` is completely multiplicative on {lean}`mixedSpace K`. -/
 theorem harmonicFactor_mul (χ : Grossencharacter K 𝔪) (x z : mixedSpace K) :
     χ.harmonicFactor (x * z) = χ.harmonicFactor x * χ.harmonicFactor z := by
   simp only [harmonicFactor_eq_infinityType, ContinuousInfinityType.harmonicFactor_mul]
 
-/-- The norm of `χ.harmonicFactor x` is `∏_w normAtPlace w x ^ χ.harmonicExponent w`. -/
+/-- The norm of {lean}`χ.harmonicFactor x` is
+$`\prod_w \operatorname{normAtPlace}(w, x)^{\operatorname{harmonicExponent}(\chi, w)}`. -/
 theorem norm_harmonicFactor (χ : Grossencharacter K 𝔪) (x : mixedSpace K) :
     ‖χ.harmonicFactor x‖ = ∏ w : InfinitePlace K, normAtPlace w x ^ χ.harmonicExponent w := by
   simp only [harmonicFactor_eq_infinityType, ContinuousInfinityType.norm_harmonicFactor,
     harmonicExponent_eq_infinityType]
 
-/-- When the total harmonic degree vanishes, `χ.harmonicFactor` is the constant `1`. -/
+/-- When the total harmonic degree vanishes, {lean}`χ.harmonicFactor` is the constant $`1`. -/
 theorem harmonicFactor_eq_one_of_harmonicDegree_eq_zero (χ : Grossencharacter K 𝔪)
     (h : χ.harmonicDegree = 0) (x : mixedSpace K) : χ.harmonicFactor x = 1 := by
   rw [harmonicFactor_eq_infinityType]
   exact ContinuousInfinityType.harmonicFactor_eq_one_of_harmonicDegree_eq_zero _
     (by rwa [← harmonicDegree_eq_infinityType]) x
 
-/-- At `0`, `χ.harmonicFactor` takes the value `1` if `χ.harmonicDegree = 0` and `0` otherwise. -/
+/-- At $`0`, {lean}`χ.harmonicFactor` takes the value $`1` if {lean}`χ.harmonicDegree = 0` and $`0`
+otherwise. -/
 theorem harmonicFactor_zero_right (χ : Grossencharacter K 𝔪) :
     χ.harmonicFactor 0 = if χ.harmonicDegree = 0 then 1 else 0 := by
   rw [harmonicFactor_eq_infinityType, harmonicDegree_eq_infinityType,
     ContinuousInfinityType.harmonicFactor_zero_right]
 
-/-- Scaling by `mixedSpaceOfRealSpace r` multiplies `χ.harmonicFactor` by `∏_w r_w ^ P_w`. -/
+/-- Scaling by {lean}`mixedSpaceOfRealSpace r` multiplies {lean}`χ.harmonicFactor` by
+$`\prod_w r_w^{P_w}`. -/
 theorem harmonicFactor_mixedSpaceOfRealSpace_mul (χ : Grossencharacter K 𝔪) (r : realSpace K)
     (x : mixedSpace K) :
     χ.harmonicFactor (mixedSpaceOfRealSpace r * x) =
@@ -260,23 +288,23 @@ theorem harmonicFactor_mixedSpaceOfRealSpace_mul (χ : Grossencharacter K 𝔪) 
     ContinuousInfinityType.harmonicFactor_mixedSpaceOfRealSpace_mul,
     harmonicExponent_eq_infinityType]
 
-/-- The action of a unit `u` on `mixedSpace K` multiplies `χ.harmonicFactor` by its value at
-`mixedEmbedding K u`. -/
+/-- The action of a unit {lean}`u` on {lean}`mixedSpace K` multiplies {lean}`χ.harmonicFactor` by
+its value at {lean}`mixedEmbedding K u`. -/
 theorem harmonicFactor_unit_smul (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) (x : mixedSpace K) :
     χ.harmonicFactor (u • x) = χ.harmonicFactor (mixedEmbedding K u) * χ.harmonicFactor x := by
   simp only [harmonicFactor_eq_infinityType, ContinuousInfinityType.harmonicFactor_unit_smul]
 
-/-- The archimedean parameter weight `∏_w y_w ^ (P_w / 2)` of Neukirch VII (8.2)–(8.3). -/
+/-- The archimedean parameter weight $`\prod_w y_w^{P_w / 2}` of Neukirch VII (8.2)–(8.3). -/
 def archWeight (χ : Grossencharacter K 𝔪) (y : realSpace K) : ℝ :=
   ∏ w : InfinitePlace K, y w ^ ((χ.harmonicExponent w : ℝ) / 2)
 
-/-- The defining equation of `Grossencharacter.archWeight`. -/
+/-- The defining equation of {name}`Grossencharacter.archWeight`. -/
 theorem archWeight_def (χ : Grossencharacter K 𝔪) (y : realSpace K) :
     χ.archWeight y = ∏ w : InfinitePlace K, y w ^ ((χ.harmonicExponent w : ℝ) / 2) :=
   (rfl)
 
-/-- `Grossencharacter.archWeight` agrees with the `ContinuousInfinityType` parameter weight of
-`χ.toHeckeCharacter.infinityType`. -/
+/-- {name}`Grossencharacter.archWeight` agrees with the {name}`ContinuousInfinityType` parameter
+weight of {lean}`χ.toHeckeCharacter.infinityType`. -/
 theorem archWeight_eq_infinityType (χ : Grossencharacter K 𝔪) (y : realSpace K) :
     χ.archWeight y = χ.toHeckeCharacter.infinityType.archWeight y := by
   simp only [archWeight_def, ContinuousInfinityType.archWeight_def,
@@ -286,7 +314,7 @@ theorem archWeight_eq_infinityType (χ : Grossencharacter K 𝔪) (y : realSpace
 theorem archWeight_one (χ : Grossencharacter K 𝔪) : χ.archWeight 1 = 1 := by
   rw [archWeight_eq_infinityType, ContinuousInfinityType.archWeight_one]
 
-/-- For nonnegative parameters, `χ.archWeight` is nonnegative. -/
+/-- For nonnegative parameters, {lean}`χ.archWeight` is nonnegative. -/
 theorem archWeight_nonneg (χ : Grossencharacter K 𝔪) {y : realSpace K} (hy : ∀ w, 0 ≤ y w) :
     0 ≤ χ.archWeight y := by
   rw [archWeight_eq_infinityType]
@@ -300,31 +328,31 @@ theorem archWeight_le_of_le_const (χ : Grossencharacter K 𝔪) {y : realSpace 
   exact Finset.prod_le_prod₀ (fun w _ ↦ Real.rpow_nonneg (hy w) _)
     (fun w _ ↦ Real.rpow_le_rpow (hy w) (hC w) (by positivity))
 
-/-- For positive parameters, `χ.archWeight` is strictly positive. -/
+/-- For positive parameters, {lean}`χ.archWeight` is strictly positive. -/
 theorem archWeight_pos (χ : Grossencharacter K 𝔪) {y : realSpace K} (hy : ∀ w, 0 < y w) :
     0 < χ.archWeight y := by
   rw [archWeight_eq_infinityType]
   exact χ.toHeckeCharacter.infinityType.archWeight_pos hy
 
-/-- `χ.archWeight` distributes over a product whose first factor is nonnegative, with no sign
+/-- {lean}`χ.archWeight` distributes over a product whose first factor is nonnegative, with no sign
 condition on the second factor. -/
 theorem archWeight_mul (χ : Grossencharacter K 𝔪) {y : realSpace K} (hy : ∀ w, 0 ≤ y w)
     (z : realSpace K) :
     χ.archWeight (y * z) = χ.archWeight y * χ.archWeight z := by
   simp only [archWeight_eq_infinityType, ContinuousInfinityType.archWeight_mul _ hy z]
 
-/-- `χ.archWeight` commutes with coordinatewise parameter inversion. -/
+/-- {lean}`χ.archWeight` commutes with coordinatewise parameter inversion. -/
 theorem archWeight_inv (χ : Grossencharacter K 𝔪) (y : realSpace K) :
     χ.archWeight y⁻¹ = (χ.archWeight y)⁻¹ := by
   simp only [archWeight_eq_infinityType, ContinuousInfinityType.archWeight_inv]
 
-/-- For nonnegative parameters, squaring `χ.archWeight y` gives `∏_w y_w ^ P_w`. -/
+/-- For nonnegative parameters, squaring {lean}`χ.archWeight y` gives $`\prod_w y_w^{P_w}`. -/
 theorem archWeight_sq (χ : Grossencharacter K 𝔪) {y : realSpace K} (hy : ∀ w, 0 ≤ y w) :
     χ.archWeight y ^ 2 = ∏ w : InfinitePlace K, y w ^ χ.harmonicExponent w := by
   simp only [archWeight_eq_infinityType, ContinuousInfinityType.archWeight_sq _ hy,
     harmonicExponent_eq_infinityType]
 
-/-- Under `unitScale u`, `χ.archWeight` multiplies by `∏_w |u_w| ^ P_w`. -/
+/-- Under {lean}`unitScale u`, {lean}`χ.archWeight` multiplies by $`\prod_w |u_w|^{P_w}`. -/
 theorem archWeight_unitScale (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) (y : realSpace K) :
     χ.archWeight (unitScale u y) =
       (∏ w : InfinitePlace K, normAtPlace w (mixedEmbedding K u) ^ χ.harmonicExponent w) *
@@ -334,14 +362,16 @@ theorem archWeight_unitScale (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) (y 
 
 /-! ### Constant term of Hecke's theta series -/
 
-/-- Neukirch's `ε(χ)`: the constant term of the twisted theta series, equal to `1` when the finite
-conductor `χ.toHeckeCharacter.finiteConductor` is trivial (`⊤`) and `χ.harmonicDegree = 0`, and `0`
-otherwise. It uses `finiteConductor` rather than a full modulus conductor because odd norm powers
-of `ℚ` have real places in their modulus discrepancy while still having `ε(χ) = 1`. -/
+/-- Neukirch's $`\varepsilon(\chi)`: the constant term of the twisted theta series, equal to $`1`
+when the finite conductor {lean}`χ.toHeckeCharacter.finiteConductor` is trivial ($`\top`) and
+{lean}`χ.harmonicDegree = 0`, and $`0` otherwise. It uses
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.finiteConductor)}`finiteConductor` rather
+than a full modulus conductor because odd norm powers of $`\mathbb{Q}` have real places in their
+modulus discrepancy while still having $`\varepsilon(\chi) = 1`. -/
 def heckeEpsilon (χ : Grossencharacter K 𝔪) : ℂ :=
   if χ.toHeckeCharacter.finiteConductor = ⊤ ∧ χ.harmonicDegree = 0 then 1 else 0
 
-/-- The defining equation of `Grossencharacter.heckeEpsilon`. -/
+/-- The defining equation of {name}`Grossencharacter.heckeEpsilon`. -/
 theorem heckeEpsilon_def (χ : Grossencharacter K 𝔪) :
     χ.heckeEpsilon =
       if χ.toHeckeCharacter.finiteConductor = ⊤ ∧ χ.harmonicDegree = 0 then 1 else 0 :=
@@ -371,12 +401,13 @@ theorem heckeEpsilon_eq_zero_iff (χ : Grossencharacter K 𝔪) :
     χ.heckeEpsilon = 0 ↔ χ.toHeckeCharacter.finiteConductor ≠ ⊤ ∨ χ.harmonicDegree ≠ 0 := by
   simp only [heckeEpsilon_def, ite_eq_right_iff, one_ne_zero, imp_false, not_and_or]
 
-/-- When `χ.toHeckeCharacter.finiteConductor ≠ ⊤`, the constant term `χ.heckeEpsilon` vanishes. -/
+/-- When {lean}`χ.toHeckeCharacter.finiteConductor ≠ ⊤`, the constant term {lean}`χ.heckeEpsilon`
+vanishes. -/
 theorem heckeEpsilon_eq_zero_of_finiteConductor_ne_top (χ : Grossencharacter K 𝔪)
     (h : χ.toHeckeCharacter.finiteConductor ≠ ⊤) : χ.heckeEpsilon = 0 :=
   χ.heckeEpsilon_eq_zero_iff.mpr (Or.inl h)
 
-/-- When `χ.harmonicDegree ≠ 0`, the constant term `χ.heckeEpsilon` vanishes. -/
+/-- When {lean}`χ.harmonicDegree ≠ 0`, the constant term {lean}`χ.heckeEpsilon` vanishes. -/
 theorem heckeEpsilon_eq_zero_of_harmonicDegree_ne_zero (χ : Grossencharacter K 𝔪)
     (h : χ.harmonicDegree ≠ 0) : χ.heckeEpsilon = 0 :=
   χ.heckeEpsilon_eq_zero_iff.mpr (Or.inr h)
@@ -387,31 +418,36 @@ section Congruence
 
 variable {𝔫 : Modulus K}
 
-/-- Two presentations with the same underlying `HeckeCharacter` have the same `harmonicExponent`. -/
+/-- Two presentations with the same underlying {name}`HeckeCharacter` have the same
+{name}`harmonicExponent`. -/
 theorem harmonicExponent_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) (w : InfinitePlace K) :
     χ.harmonicExponent w = ψ.harmonicExponent w := by
   rw [harmonicExponent_eq_infinityType, harmonicExponent_eq_infinityType, h]
 
-/-- Two presentations with the same underlying `HeckeCharacter` have the same `harmonicDegree`. -/
+/-- Two presentations with the same underlying {name}`HeckeCharacter` have the same
+{name}`harmonicDegree`. -/
 theorem harmonicDegree_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) :
     χ.harmonicDegree = ψ.harmonicDegree := by
   rw [harmonicDegree_eq_infinityType, harmonicDegree_eq_infinityType, h]
 
-/-- Two presentations with the same underlying `HeckeCharacter` have the same `harmonicFactor`. -/
+/-- Two presentations with the same underlying {name}`HeckeCharacter` have the same
+{name}`harmonicFactor`. -/
 theorem harmonicFactor_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) (x : mixedSpace K) :
     χ.harmonicFactor x = ψ.harmonicFactor x := by
   rw [harmonicFactor_eq_infinityType, harmonicFactor_eq_infinityType, h]
 
-/-- Two presentations with the same underlying `HeckeCharacter` have the same `archWeight`. -/
+/-- Two presentations with the same underlying {name}`HeckeCharacter` have the same
+{name}`archWeight`. -/
 theorem archWeight_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) (y : realSpace K) :
     χ.archWeight y = ψ.archWeight y := by
   rw [archWeight_eq_infinityType, archWeight_eq_infinityType, h]
 
-/-- Two presentations with the same underlying `HeckeCharacter` have the same `heckeEpsilon`. -/
+/-- Two presentations with the same underlying {name}`HeckeCharacter` have the same
+{name}`heckeEpsilon`. -/
 theorem heckeEpsilon_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) :
     χ.heckeEpsilon = ψ.heckeEpsilon := by
@@ -425,14 +461,14 @@ theorem harmonicExponent_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K �
   rw [harmonicExponent_eq_infinityType, harmonicExponent_eq_infinityType, h,
     HeckeCharacter.infinityType_inv, ContinuousInfinityType.neg_harmonicExponent]
 
-/-- Inverting the underlying Hecke character preserves `harmonicDegree`. -/
+/-- Inverting the underlying Hecke character preserves {name}`harmonicDegree`. -/
 theorem harmonicDegree_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) :
     ψ.harmonicDegree = χ.harmonicDegree := by
   rw [harmonicDegree_eq_infinityType, harmonicDegree_eq_infinityType, h,
     HeckeCharacter.infinityType_inv, ContinuousInfinityType.neg_harmonicDegree]
 
-/-- Inverting the underlying Hecke character conjugates `harmonicFactor`. -/
+/-- Inverting the underlying Hecke character conjugates {name}`harmonicFactor`. -/
 theorem harmonicFactor_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
     (x : mixedSpace K) :
@@ -440,7 +476,7 @@ theorem harmonicFactor_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
   rw [harmonicFactor_eq_infinityType, harmonicFactor_eq_infinityType, h,
     HeckeCharacter.infinityType_inv, ContinuousInfinityType.neg_harmonicFactor]
 
-/-- Inverting the underlying Hecke character preserves `archWeight`. -/
+/-- Inverting the underlying Hecke character preserves {name}`archWeight`. -/
 theorem archWeight_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹)
     (y : realSpace K) :
@@ -448,7 +484,7 @@ theorem archWeight_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
   rw [archWeight_eq_infinityType, archWeight_eq_infinityType, h,
     HeckeCharacter.infinityType_inv, ContinuousInfinityType.neg_archWeight]
 
-/-- Inverting the underlying Hecke character preserves `heckeEpsilon`. -/
+/-- Inverting the underlying Hecke character preserves {name}`heckeEpsilon`. -/
 theorem heckeEpsilon_of_toHeckeCharacter_eq_inv {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : ψ.toHeckeCharacter = χ.toHeckeCharacter⁻¹) :
     ψ.heckeEpsilon = χ.heckeEpsilon := by
@@ -460,7 +496,7 @@ end Congruence
 /-! ### Hecke's Fourier lemma, Poisson summation, and gamma integral -/
 
 /-- Uniformly over all positive parameters, the archimedean weight times the harmonic
-Gaussian of `χ` is bounded in norm by a constant times the Gaussian at half the parameter. -/
+Gaussian of {lean}`χ` is bounded in norm by a constant times the Gaussian at half the parameter. -/
 theorem exists_norm_archWeight_mul_harmonicFactor_mul_archGaussian_le
     (χ : Grossencharacter K 𝔪) :
     ∃ C ≥ 0, ∀ (y : realSpace K), (∀ w, 0 < y w) → ∀ x : mixedSpace K,
@@ -488,8 +524,8 @@ theorem exists_norm_archWeight_mul_harmonicFactor_mul_archGaussian_le
   simpa only [f, harmonicArchGaussianSchwartz_apply, harmonicFactor_eq_infinityType] using
     SchwartzMap.norm_le_seminorm ℝ f z
 
-/-- For positive parameters `y`, a shifted harmonic-weighted archimedean Gaussian of `χ` is
-summable over any discrete `ℤ`-submodule of `mixedSpace K`. -/
+/-- For positive parameters {lean}`y`, a shifted harmonic-weighted archimedean Gaussian of {lean}`χ`
+is summable over any discrete $`\mathbb{Z}`-submodule of {lean}`mixedSpace K`. -/
 theorem summable_harmonicFactor_mul_archGaussian_add (χ : Grossencharacter K 𝔪)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] (y : realSpace K) (hy : ∀ w, 0 < y w)
     (v : mixedSpace K) :
@@ -498,16 +534,16 @@ theorem summable_harmonicFactor_mul_archGaussian_add (χ : Grossencharacter K �
   exact TauCeti.LFunctions.summable_harmonicFactor_mul_archGaussian_add
     χ.toHeckeCharacter.infinityType L y hy v
 
-/-- For positive parameters `y`, `χ.harmonicFactor x * archGaussian y x` is summable over any
-discrete `ℤ`-submodule of `mixedSpace K`. -/
+/-- For positive parameters {lean}`y`, {lean}`fun x => χ.harmonicFactor x * archGaussian y x` is
+summable over any discrete $`\mathbb{Z}`-submodule of {lean}`mixedSpace K`. -/
 theorem summable_harmonicFactor_mul_archGaussian (χ : Grossencharacter K 𝔪)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] (y : realSpace K) (hy : ∀ w, 0 < y w) :
     Summable fun x : L ↦ χ.harmonicFactor x * archGaussian y x := by
   simpa using χ.summable_harmonicFactor_mul_archGaussian_add L y hy 0
 
 open scoped Classical in
-/-- Over a full lattice `L` of `mixedSpace K`, the shifted harmonic-weighted archimedean Gaussian of
-`χ` is summable if and only if every parameter coordinate `y w` is positive. -/
+/-- Over a full lattice {lean}`L` of {lean}`mixedSpace K`, the shifted harmonic-weighted archimedean
+Gaussian of {lean}`χ` is summable if and only if every parameter coordinate $`y(w)` is positive. -/
 theorem summable_harmonicFactor_mul_archGaussian_add_iff (χ : Grossencharacter K 𝔪)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
     (y : realSpace K) (v : mixedSpace K) :
@@ -517,15 +553,16 @@ theorem summable_harmonicFactor_mul_archGaussian_add_iff (χ : Grossencharacter 
     χ.toHeckeCharacter.infinityType L y v
 
 open scoped Classical in
-/-- Over a full lattice `L` of `mixedSpace K`, `χ.harmonicFactor x * archGaussian y x` is summable
-if and only if every parameter coordinate `y w` is positive. -/
+/-- Over a full lattice {lean}`L` of {lean}`mixedSpace K`,
+{lean}`fun x => χ.harmonicFactor x * archGaussian y x` is summable if and only if every parameter
+coordinate $`y(w)` is positive. -/
 theorem summable_harmonicFactor_mul_archGaussian_iff (χ : Grossencharacter K 𝔪)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L] (y : realSpace K) :
     (Summable fun x : L ↦ χ.harmonicFactor x * archGaussian y x) ↔ ∀ w, 0 < y w := by
   simpa using χ.summable_harmonicFactor_mul_archGaussian_add_iff L y 0
 
-/-- **Hecke's Fourier eigenfunction lemma at parameter `1`** for a presented algebraic Hecke
-character `χ`. -/
+/-- *Hecke's Fourier eigenfunction lemma at parameter $`1`* for a presented algebraic Hecke
+character {lean}`χ`. -/
 theorem mixedFourier_harmonicFactor_mul_archGaussian_one (χ : Grossencharacter K 𝔪)
     (ξ : mixedSpace K) :
     mixedFourier K (fun x ↦ χ.harmonicFactor x * archGaussian 1 x) ξ =
@@ -534,10 +571,11 @@ theorem mixedFourier_harmonicFactor_mul_archGaussian_one (χ : Grossencharacter 
   exact TauCeti.LFunctions.mixedFourier_harmonicFactor_mul_archGaussian_one
     χ.toHeckeCharacter.infinityType ξ
 
-/-- **Hecke's Fourier eigenfunction lemma** (Neukirch VII (3.5)–(3.6) at `z = i y`): for every
-presented algebraic Hecke character `χ` and positive parameter vector `y`, `χ.harmonicFactor` times
-`archGaussian y` transforms under `mixedFourier K` into `χ.harmonicFactor` times `archGaussian y⁻¹`
-multiplied by `(-i) ^ χ.harmonicDegree * N(y)^(-1/2) * ∏_w y_w^(-P_w)`. -/
+/-- *Hecke's Fourier eigenfunction lemma* (Neukirch VII (3.5)–(3.6) at $`z = i y`): for every
+presented algebraic Hecke character {lean}`χ` and positive parameter vector {lean}`y`,
+{lean}`χ.harmonicFactor` times {lean}`archGaussian y` transforms under {lean}`mixedFourier K` into
+{lean}`χ.harmonicFactor` times {lean}`archGaussian y⁻¹` multiplied by
+$`(-i)^{\operatorname{harmonicDegree}(\chi)} \cdot N(y)^{-1/2} \cdot \prod_w y_w^{-P_w}`. -/
 theorem mixedFourier_harmonicFactor_mul_archGaussian (χ : Grossencharacter K 𝔪)
     (y : realSpace K) (hy : ∀ w, 0 < y w) (ξ : mixedSpace K) :
     mixedFourier K (fun x ↦ χ.harmonicFactor x * archGaussian y x) ξ =
@@ -550,8 +588,9 @@ theorem mixedFourier_harmonicFactor_mul_archGaussian (χ : Grossencharacter K �
     χ.toHeckeCharacter.infinityType y hy ξ
 
 open scoped Classical in
-/-- Shifted Poisson summation for `χ.harmonicFactor * archGaussian y` over a full lattice `L` of
-`mixedSpace K` (when any coordinate `y w ≤ 0`, both series fail to converge absolutely and vanish).
+/-- Shifted Poisson summation for {lean}`χ.harmonicFactor * archGaussian y` over a full lattice
+{lean}`L` of {lean}`mixedSpace K` (when any coordinate $`y w \le 0`, both series fail to converge
+absolutely and vanish).
 -/
 theorem tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual (χ : Grossencharacter K 𝔪)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
@@ -567,8 +606,8 @@ theorem tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual (χ : Grossenchara
     χ.toHeckeCharacter.infinityType L y v
 
 open scoped Classical in
-/-- Poisson summation for `χ.harmonicFactor * archGaussian y` over a full lattice `L` of
-`mixedSpace K` at shift `0`. -/
+/-- Poisson summation for {lean}`χ.harmonicFactor * archGaussian y` over a full lattice {lean}`L` of
+{lean}`mixedSpace K` at shift $`0`. -/
 theorem tsum_harmonicFactor_mul_archGaussian_eq_mixedDual (χ : Grossencharacter K 𝔪)
     (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattice ℝ L]
     (y : realSpace K) :
@@ -579,9 +618,10 @@ theorem tsum_harmonicFactor_mul_archGaussian_eq_mixedDual (χ : Grossencharacter
   simpa [← mixedInnerBilin_apply] using
     χ.tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual L y 0
 
-/-- For `x` of nonzero norm and `s` in the local convergence half-plane
-`∀ w, 0 < mult w * Re s + P_w`, `archGaussian y x * χ.archWeight y * N(y)^(s / 2)` is integrable
-over `archHaar K`. -/
+/-- For {lean}`x` of nonzero norm and {lean}`s` in the local convergence half-plane
+$`\forall w,\ 0 < \operatorname{mult}(w) \cdot \operatorname{Re}(s) + P_w`,
+$`\operatorname{archGaussian}(y, x) \cdot \operatorname{archWeight}(\chi, y) \cdot N(y)^{s/2}` is
+integrable over {lean}`archHaar K`. -/
 theorem integrable_archGaussian_mul_archWeight_mul_archNorm_cpow (χ : Grossencharacter K 𝔪)
     {x : mixedSpace K} (hx : mixedEmbedding.norm x ≠ 0) {s : ℂ}
     (hs : ∀ w : InfinitePlace K, 0 < (mult w : ℝ) * s.re + χ.harmonicExponent w) :
@@ -592,8 +632,9 @@ theorem integrable_archGaussian_mul_archWeight_mul_archNorm_cpow (χ : Grossench
     χ.toHeckeCharacter.infinityType hx fun w ↦ ?_
   simpa only [← harmonicExponent_eq_infinityType] using hs w
 
-/-- **The weighted archimedean gamma integral** for a presented algebraic Hecke character `χ` on the
-half-plane `∀ w, 0 < mult w * Re s + P_w` (when `mixedEmbedding.norm x = 0`, both sides vanish). -/
+/-- *The weighted archimedean gamma integral* for a presented algebraic Hecke character {lean}`χ` on
+the half-plane $`\forall w,\ 0 < \operatorname{mult}(w) \cdot \operatorname{Re}(s) + P_w` (when
+{lean}`mixedEmbedding.norm x = 0`, both sides vanish). -/
 theorem integral_archGaussian_mul_archWeight_mul_archNorm_cpow (χ : Grossencharacter K 𝔪)
     (x : mixedSpace K) {s : ℂ}
     (hs : ∀ w : InfinitePlace K, 0 < (mult w : ℝ) * s.re + χ.harmonicExponent w) :
@@ -606,7 +647,7 @@ theorem integral_archGaussian_mul_archWeight_mul_archNorm_cpow (χ : Grossenchar
     χ.toHeckeCharacter.infinityType x fun w ↦ ?_
   simpa only [← harmonicExponent_eq_infinityType] using hs w
 
-/-! ### Archimedean sign and phase cancellation on `Kˣ` and `(𝓞 K)ˣ` -/
+/-! ### Archimedean sign and phase cancellation on $`K^x` and $`(\mathcal{O} K)^x` -/
 
 private theorem unitaryPart_real_mul_pow (χ : Grossencharacter K 𝔪)
     (w : {w : InfinitePlace K // w.IsReal}) (x : Kˣ) :
@@ -650,10 +691,10 @@ private theorem unitaryPart_complex_mul_monomial (χ : Grossencharacter K 𝔪)
       χ.agreesOnIdentityComponent w.property,
     ContinuousInfinityType.harmonicExponent_of_isComplex _ w.property, ofReal_pow]
 
-/-- **Archimedean sign and phase cancellation on `Kˣ`**: for any `x : Kˣ`, multiplying the product
-of the archimedean components of `χ.toHeckeCharacter.unitaryPart` at `x` by
-`χ.harmonicFactor (mixedEmbedding K x)` cancels all real signs and complex angular phases, leaving
-`∏_w |x_w| ^ P_w`. -/
+/-- *Archimedean sign and phase cancellation on $`K^x`*: for any $`x : K^x`, multiplying the product
+of the archimedean components of {lean}`χ.toHeckeCharacter.unitaryPart` at {lean}`x` by
+{lean}`χ.harmonicFactor (mixedEmbedding K x)` cancels all real signs and complex angular phases,
+leaving $`\prod_w |x_w|^{P_w}`. -/
 theorem prod_unitaryPart_infiniteComponent_mul_harmonicFactor (χ : Grossencharacter K 𝔪)
     (x : Kˣ) :
     (∏ w : InfinitePlace K,
@@ -670,10 +711,11 @@ theorem prod_unitaryPart_infiniteComponent_mul_harmonicFactor (χ : Grossenchara
   · exact Finset.prod_congr rfl fun w _ ↦ unitaryPart_real_mul_pow χ w x
   · exact Finset.prod_congr rfl fun w _ ↦ unitaryPart_complex_mul_monomial χ w x
 
-/-- **Archimedean sign and phase cancellation on global units**: for any integer unit `u : (𝓞 K)ˣ`,
-multiplying the product of the archimedean components of `χ.toHeckeCharacter` at `u` by
-`χ.harmonicFactor (mixedEmbedding K u)` yields `∏_w |u_w| ^ P_w`. At `u = -1` for an odd character
-modulo `4∞`, both factors are `-1` and their product is `1`. -/
+/-- *Archimedean sign and phase cancellation on global units*: for any integer unit
+{lean}`u : (𝓞 K)ˣ`, multiplying the product of the archimedean components of
+{lean}`χ.toHeckeCharacter` at {lean}`u` by {lean}`χ.harmonicFactor (mixedEmbedding K u)` yields
+$`\prod_w |u_w|^{P_w}`. At $`u = -1` for an odd character modulo $`4\infty`, both factors are $`-1`
+and their product is $`1`. -/
 theorem prod_infiniteComponent_unit_mul_harmonicFactor (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) :
     (∏ w : InfinitePlace K,
         (χ.toHeckeCharacter.infiniteComponent w
@@ -705,14 +747,16 @@ theorem prod_infiniteComponent_unit_mul_harmonicFactor (χ : Grossencharacter K 
 
 /-! ### Specializations to ray class characters -/
 
-/-- For a ray class character `η`, `harmonicExponent` vanishes at every complex place `w`. -/
+/-- For a ray class character {lean}`η`, {name}`harmonicExponent` vanishes at every complex place
+{lean}`w`. -/
 theorem harmonicExponent_ofRayClassCharacter_of_isComplex (η : RayClassCharacter 𝔪)
     {w : InfinitePlace K} (hw : w.IsComplex) :
     (ofRayClassCharacter η).harmonicExponent w = 0 := by
   simp [hw]
 
-/-- For a ray class character `η`, `harmonicExponent` at a real place `w` is `1` if and only if `w`
-lies in the infinite part of the conductor of `HeckeCharacter.ofRayClassCharacter 𝔪 η`. -/
+/-- For a ray class character {lean}`η`, {name}`harmonicExponent` at a real place {lean}`w` is $`1`
+if and only if {lean}`w` lies in the infinite part of the conductor of
+{lean}`HeckeCharacter.ofRayClassCharacter 𝔪 η`. -/
 theorem harmonicExponent_ofRayClassCharacter_eq_one_iff (η : RayClassCharacter 𝔪)
     {w : InfinitePlace K} (hw : w.IsReal) :
     (ofRayClassCharacter η).harmonicExponent w = 1 ↔

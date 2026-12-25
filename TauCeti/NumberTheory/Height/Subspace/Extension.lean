@@ -11,11 +11,13 @@ public import TauCeti.NumberTheory.Height.NumberField
 import TauCeti.LinearAlgebra.Basis.Submodule
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Relative subspace heights in extensions of number fields
 
-For a number-field extension `L / K`, extend a subspace of `K^ι` by taking the `L`-span of
-its coordinatewise image in `L^ι`. Its relative sup height raises to the power `[L : K]`,
+For a number-field extension $`L / K`, extend a subspace of $`K^{\iota}` by taking the $`L`-span of
+its coordinatewise image in $`L^{\iota}`. Its relative sup height raises to the power $`[L : K]`,
 and its relative logarithmic height multiplies by that degree. This includes the zero
 and whole subspaces, whose heights are one.
 
@@ -25,7 +27,7 @@ extension law without any choice of integral basis or primitive coordinates.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.8.
 -/
 

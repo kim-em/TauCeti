@@ -10,27 +10,31 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic
 public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.RootChain.UnitaryStrings
 import TauCeti.Data.Multiset.Fintype
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Satake parameters of unitary and complementary strings
 
 The unitary and complementary block patterns come from Tadić's classification (Theorem D).
-We take the blocks as input. A length-`m` block with character value `z` and real twist `s`
-contributes the unramified parameters `z q^((m-1)/2-s-j)` for `0 ≤ j < m`. For `0 < q`, the
-Hecke normalization multiplies each by `q^((n-1)/2)`. We compute the resulting string tops,
+We take the blocks as input. A length-$`m` block with character value $`z` and real twist $`s`
+contributes the unramified parameters $`z q^{(m-1)/2-s-j}` for $`0 \le j < m`. For $`0 < q`, the
+Hecke normalization multiplies each by $`q^{(n-1)/2}`. We compute the resulting string tops,
 their norms and arguments, and the multiset of roots of a family with finitely many positions
 in total. There may be infinitely many empty blocks.
 
-For `0 < q`, each block position contributes one linear factor in
-`TauCeti.glnHeckePolynomial_satakeBlockEigenvalues` and one root occurrence in
-`TauCeti.roots_glnHeckePolynomial_satakeBlockEigenvalues`. The block factorization determines
-the eigenvalue tuple by `TauCeti.glnHeckePolynomial_eq_prod_X_sub_C_iff_eq_satakeBlockEigenvalues`.
-The theorem `TauCeti.roots_glnHeckePolynomial_satakeBlockEigenvalues_eq_sum` groups the roots
-by occupied block, preserving multiplicities even when roots coincide.
+For $`0 < q`, each block position contributes one linear factor in
+{forward}`TauCeti.glnHeckePolynomial_satakeBlockEigenvalues` and one root occurrence in
+{forward}`TauCeti.roots_glnHeckePolynomial_satakeBlockEigenvalues`. The block factorization
+determines the eigenvalue tuple by
+{forward}`TauCeti.glnHeckePolynomial_eq_prod_X_sub_C_iff_eq_satakeBlockEigenvalues`. The theorem
+{forward}`TauCeti.roots_glnHeckePolynomial_satakeBlockEigenvalues_eq_sum` groups the roots by
+occupied block, preserving multiplicities even when roots coincide.
 
-These results specialize `TauCeti.glnHeckePolynomial_pow_mul_esymm`, its converse and
-`Polynomial.roots_prod_X_sub_C_map`. The top criteria then give
-`TauCeti.HasTadicStringDecomposition` for the upward root-chain bounds. This membership
+These results specialize {name}`TauCeti.glnHeckePolynomial_pow_mul_esymm`, its converse and
+{name}`Polynomial.roots_prod_X_sub_C_map`. The top criteria then give
+{name}`TauCeti.HasTadicStringDecomposition` for the upward root-chain bounds. This membership
 statement does not record multiplicities or pair complementary strings.
 
 ## References
@@ -46,8 +50,9 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The normalized top formula for a length-`m` block with character value `z` and twist
-`s` in rank `N`. For `0 < q` and `0 < m`, this is the normalized root at position zero. -/
+/-- The normalized top formula for a length-{lean}`m` block with character value {lean}`z` and twist
+{lean}`s` in rank {lean}`N`. For $`0 < q` and $`0 < m`, this is the normalized root at position
+zero. -/
 noncomputable def satakeStringTop (q : ℝ) (N : ℤ) (m : ℕ) (z : ℂ) (s : ℝ) : ℂ :=
   z * (q ^ (((N : ℝ) + m - 2) / 2 - s) : ℝ)
 
@@ -58,14 +63,14 @@ theorem satakeStringTop_def (q : ℝ) (N : ℤ) (m : ℕ) (z : ℂ) (s : ℝ) :
     satakeStringTop q N m z s = z * (q ^ (((N : ℝ) + m - 2) / 2 - s) : ℝ) :=
   (rfl)
 
-/-- For `0 < q`, normalization and the real twist preserve the character's argument. -/
+/-- For $`0 < q`, normalization and the real twist preserve the character's argument. -/
 @[simp]
 theorem arg_satakeStringTop (hq : 0 < q) (N : ℤ) (m : ℕ) (z : ℂ) (s : ℝ) :
     (satakeStringTop q N m z s).arg = z.arg := by
   rw [satakeStringTop_def]
   exact Complex.arg_mul_ofReal z (Real.rpow_pos_of_pos hq _)
 
-/-- For `0 ≤ q`, the squared norm of a string top is the squared norm of the character value
+/-- For $`0 \le q`, the squared norm of a string top is the squared norm of the character value
 times the scale factor determined by the rank, length and twist. -/
 theorem norm_sq_satakeStringTop (hq : 0 ≤ q) (N : ℤ) (m : ℕ) (z : ℂ) (s : ℝ) :
     ‖satakeStringTop q N m z s‖ ^ 2 = ‖z‖ ^ 2 * q ^ ((N : ℝ) + m - 2 - 2 * s) := by
@@ -75,13 +80,13 @@ theorem norm_sq_satakeStringTop (hq : 0 ≤ q) (N : ℤ) (m : ℕ) (z : ℂ) (s 
   push_cast
   ring
 
-/-- For `0 ≤ q` and `‖z‖ = 1`, an untwisted block gives a unitary string. -/
+/-- For $`0 \le q` and $`\|z\| = 1`, an untwisted block gives a unitary string. -/
 theorem isUnitaryRootString_satakeStringTop (hq : 0 ≤ q) (hz : ‖z‖ = 1) (N : ℤ) (m : ℕ) :
     IsUnitaryRootString q N (satakeStringTop q N m z 0) m := by
   rw [isUnitaryRootString_iff, norm_sq_satakeStringTop hq, ← Real.rpow_intCast]
   simp [hz]
 
-/-- For `1 < q` and `‖z‖ = 1`, either sign of a nonzero twist of magnitude less than one half
+/-- For $`1 < q` and $`\|z\| = 1`, either sign of a nonzero twist of magnitude less than one half
 gives a complementary-series string. -/
 theorem isComplementaryRootString_satakeStringTop (hq : 1 < q) (hz : ‖z‖ = 1)
     (hs : |s| < 1 / 2) (hs₀ : s ≠ 0) (N : ℤ) (m : ℕ) :
@@ -96,7 +101,7 @@ theorem isComplementaryRootString_satakeStringTop (hq : 1 < q) (hz : ‖z‖ = 1
   intro he
   exact hs₀ (by linarith [(Real.rpow_right_inj hq₀ hq.ne').mp he])
 
-/-- For `0 < q`, opposite twists cancel in the product of the squared norms of two tops
+/-- For $`0 < q`, opposite twists cancel in the product of the squared norms of two tops
 with the same length and character value. -/
 theorem norm_sq_satakeStringTop_mul_norm_sq_satakeStringTop_neg (hq : 0 < q)
     (N : ℤ) (m : ℕ) (z : ℂ) (s : ℝ) :
@@ -121,7 +126,7 @@ noncomputable def satakeBlockParameter (q : ℝ) (z : ι → ℂ) (s : ι → �
   z x.1 * (q ^ (((lengths x.1 : ℝ) - 1) / 2 - s x.1 - (x.2 : ℕ)) : ℝ)
 
 /-- The Hecke eigenvalues obtained by the normalized Satake substitution on a block family.
-The equivalence `e` lists the positions of all blocks in any order. -/
+The equivalence {lean}`e` lists the positions of all blocks in any order. -/
 noncomputable def satakeBlockEigenvalues (q : ℝ) (z : ι → ℂ) (s : ι → ℝ)
     (e : Fin n ≃ Σ a, Fin (lengths a)) (i : Fin (n + 1)) : ℂ :=
   (Real.sqrt q : ℂ) ^ ((i : ℕ) * (n - i)) *
@@ -135,13 +140,13 @@ theorem satakeBlockParameter_apply (q : ℝ) (x : Σ a, Fin (lengths a)) :
       z x.1 * (q ^ (((lengths x.1 : ℝ) - 1) / 2 - s x.1 - (x.2 : ℕ)) : ℝ) :=
   (rfl)
 
-/-- The eigenvalue at index `i` is a normalized elementary symmetric sum. -/
+/-- The eigenvalue at index {lean}`i` is a normalized elementary symmetric sum. -/
 theorem satakeBlockEigenvalues_apply (q : ℝ) (i : Fin (n + 1)) :
     satakeBlockEigenvalues q z s e i = (Real.sqrt q : ℂ) ^ ((i : ℕ) * (n - i)) *
       (Finset.univ.val.map (satakeBlockParameter q z s ∘ e)).esymm i :=
   (rfl)
 
-/-- For `0 < q`, the normalized Satake parameter equals the root at the same position in
+/-- For $`0 < q`, the normalized Satake parameter equals the root at the same position in
 the block's string. -/
 theorem rpow_mul_satakeBlockParameter (hq : 0 < q) (N : ℤ) (x : Σ a, Fin (lengths a)) :
     (q ^ (((N : ℝ) - 1) / 2) : ℝ) * satakeBlockParameter q z s x =
@@ -166,7 +171,7 @@ theorem satakeBlockEigenvalues_eq (q : ℝ) (e' : Fin n ≃ Σ a, Fin (lengths a
   funext i
   rw [satakeBlockEigenvalues_apply, satakeBlockEigenvalues_apply, h]
 
-/-- For `0 < q`, a Hecke tuple is the Satake tuple exactly when its polynomial factors
+/-- For $`0 < q`, a Hecke tuple is the Satake tuple exactly when its polynomial factors
 over all block positions with the specified normalized roots. -/
 theorem glnHeckePolynomial_eq_prod_X_sub_C_iff_eq_satakeBlockEigenvalues (hq : 0 < q)
     (T : Fin (n + 1) → ℂ) :
@@ -191,8 +196,8 @@ theorem glnHeckePolynomial_eq_prod_X_sub_C_iff_eq_satakeBlockEigenvalues (hq : 0
   rw [Function.comp_apply, Equiv.coe_toEmbedding, ← Complex.ofReal_pow, hsqrt,
     rpow_mul_satakeBlockParameter z s hq]
 
-/-- For `0 < q`, the Hecke polynomial factors into one linear factor per block position.
-The enumeration `e` supplies the finite set of all positions. -/
+/-- For $`0 < q`, the Hecke polynomial factors into one linear factor per block position.
+The enumeration {lean}`e` supplies the finite set of all positions. -/
 theorem glnHeckePolynomial_satakeBlockEigenvalues (hq : 0 < q) :
     glnHeckePolynomial n (q : ℂ) (satakeBlockEigenvalues q z s e) =
       ∏ x ∈ Finset.univ.map e.toEmbedding,
@@ -200,7 +205,7 @@ theorem glnHeckePolynomial_satakeBlockEigenvalues (hq : 0 < q) :
           (q : ℂ) ^ (-((x.2 : ℕ) : ℤ)))) :=
   (glnHeckePolynomial_eq_prod_X_sub_C_iff_eq_satakeBlockEigenvalues z s e hq _).mpr rfl
 
-/-- For `0 < q`, the root multiset keeps every position, including coincidences between
+/-- For $`0 < q`, the root multiset keeps every position, including coincidences between
 different strings. -/
 theorem roots_glnHeckePolynomial_satakeBlockEigenvalues (hq : 0 < q) :
     (glnHeckePolynomial n (q : ℂ) (satakeBlockEigenvalues q z s e)).roots =
@@ -209,7 +214,7 @@ theorem roots_glnHeckePolynomial_satakeBlockEigenvalues (hq : 0 < q) :
   rw [glnHeckePolynomial_satakeBlockEigenvalues z s e hq]
   exact roots_prod_X_sub_C_map _ _
 
-/-- For `0 < q`, the roots are the sum of the root multisets of the occupied blocks.
+/-- For $`0 < q`, the roots are the sum of the root multisets of the occupied blocks.
 Projecting the enumerated positions onto their first indices selects each such block once,
 even when the family has infinitely many empty blocks. -/
 theorem roots_glnHeckePolynomial_satakeBlockEigenvalues_eq_sum [DecidableEq ι] (hq : 0 < q) :
@@ -225,9 +230,9 @@ theorem roots_glnHeckePolynomial_satakeBlockEigenvalues_eq_sum [DecidableEq ι] 
     ← Multiset.sum_map_singleton (Multiset.map _ _), Multiset.map_map, Finset.sum_map_val]
   simp only [rootStringMultiset_eq_sum, Finset.sum_sigma', hpositions, Function.comp_apply]
 
-/-- For `0 < q`, suppose `‖z a‖ = 1` on occupied blocks. All twists at `q = 1` and all zero
-twists give unitary strings. For the other occupied blocks, assume `1 < q` and
-`|s a| < 1 / 2`. This gives the string membership needed for the upward root-chain bounds
+/-- For $`0 < q`, suppose $`\|z a\| = 1` on occupied blocks. All twists at $`q = 1` and all zero
+twists give unitary strings. For the other occupied blocks, assume $`1 < q` and
+$`|s(a)| < 1 / 2`. This gives the string membership needed for the upward root-chain bounds
 without a pairing assumption on the twists. -/
 theorem hasTadicStringDecomposition_glnHeckePolynomial_satakeBlockEigenvalues
     (hq : 0 < q) (hz : ∀ a, 0 < lengths a → ‖z a‖ = 1)

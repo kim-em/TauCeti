@@ -10,38 +10,41 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.LinearAlgebra.Dual.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization commutes with integral lattice duality
 
-The dual of a nondegenerate integral lattice need not have an integral form, so its localization
-is formed from its carrier rather than by treating it as another integral lattice. The canonical map
-from
-`ℤ_p ⊗[ℤ] L.dualCarrier` to the completed rational space has image exactly the dual of the
-localized carrier with respect to the completed rational form. This identifies the embedded local
-dual, including at the prime `2`, with both carriers in the same completed ambient space and
-with the same pairing.
+The dual of a nondegenerate integral lattice need not have an integral form, so its localization is
+formed from its carrier rather than by treating it as another integral lattice. The canonical map
+from $`\mathbb{Z}_p \otimes_{\mathbb{Z}} \operatorname{dualCarrier}(L)` to the completed rational
+space has image exactly the dual of the localized carrier with respect to the completed rational
+form. This identifies the embedded local dual, including at the prime $`2`, with both carriers in
+the same completed ambient space and with the same pairing.
 
-The perfect integral pairing `TauCeti.IntegralLattice.dualPairingEquiv` is scalar-extended using
-`TauCeti.Module.Dual.baseChangeEvaluationEquiv`. The localized dual carrier therefore represents
-every `ℤ_p`-linear functional on the localized carrier.
+The perfect integral pairing {name}`TauCeti.IntegralLattice.dualPairingEquiv` is scalar-extended
+using {name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`. The localized dual carrier therefore
+represents every $`\mathbb{Z}_p`-linear functional on the localized carrier.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.isBaseChange_localizationDualToCompletion`: the completed ambient
-  space is the scalar extension of the localized dual carrier.
-* `TauCeti.IntegralLattice.localCarrierToDual`: the localized inclusion `L_p → ℤ_p ⊗[ℤ] Lᵛ`,
-  which is injective and compatible with the embeddings into the completed ambient space.
-* `TauCeti.IntegralLattice.localDualPairingEquiv`: the perfect pairing after localization.
-* `TauCeti.IntegralLattice.completedRationalForm_localizationDualToCompletion`: compatibility
-  with the completed rational form.
-* `TauCeti.IntegralLattice.range_localizationDualToCompletion`: equality of the localized dual
-  and the dual of the localized carrier.
+* {forward}`TauCeti.IntegralLattice.isBaseChange_localizationDualToCompletion`: the completed
+  ambient space is the scalar extension of the localized dual carrier.
+* {forward}`TauCeti.IntegralLattice.localCarrierToDual`: the localized inclusion
+  $`L_p \to \mathbb{Z}_p \otimes_{\mathbb{Z}} L^v`, which is injective and compatible with the
+  embeddings into the completed ambient space.
+* {forward}`TauCeti.IntegralLattice.localDualPairingEquiv`: the perfect pairing after localization.
+* {forward}`TauCeti.IntegralLattice.completedRationalForm_localizationDualToCompletion`:
+  compatibility with the completed rational form.
+* {forward}`TauCeti.IntegralLattice.range_localizationDualToCompletion`: equality of the localized
+  dual and the dual of the localized carrier.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Chapter VIII.
-* W. Ebeling, *Lattices and Codes*, Chapter 1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Chapter VIII.
+* W. Ebeling, _Lattices and Codes_, Chapter 1.
 -/
 
 public section
@@ -55,11 +58,11 @@ universe u
 variable {V : Type u} [AddCommGroup V] [Module ℚ V]
 variable (L : IntegralLattice V) (p : ℕ) [Fact p.Prime]
 
-/-- The scalar extension to `ℤ_p` of the dual carrier of an integral lattice. -/
+/-- The scalar extension to $`\mathbb{Z}_p` of the dual carrier of an integral lattice. -/
 abbrev LocalDualCarrier := ℤ_[p] ⊗[ℤ] L.dualCarrier
 
 /-- The canonical embedding map from the localized dual carrier into the completed ambient
-rational space, sending `a ⊗ x` to `a ⊗ x`. -/
+rational space, sending $`a \otimes x` to $`a \otimes x`. -/
 noncomputable def localizationDualToCompletion :
     L.LocalDualCarrier p →ₗ[ℤ_[p]] ℚ_[p] ⊗[ℚ] V :=
   (((TensorProduct.mk ℚ ℚ_[p] V 1).restrictScalars ℤ).comp
@@ -72,8 +75,9 @@ theorem localizationDualToCompletion_tmul (a : ℤ_[p]) (x : L.dualCarrier) :
   rw [localizationDualToCompletion, LinearMap.liftBaseChange_tmul]
   simp [TensorProduct.smul_tmul', Algebra.smul_def]
 
-/-- Extending the localized dual carrier from `ℤ_p` to `ℚ_p` recovers the completed ambient
-space. This requires no nondegeneracy: the dual carrier contains the original full carrier. -/
+/-- Extending the localized dual carrier from $`\mathbb{Z}_p` to $`\mathbb{Q}_p` recovers the
+completed ambient space. This requires no nondegeneracy: the dual carrier contains the original full
+carrier. -/
 theorem isBaseChange_localizationDualToCompletion :
     IsBaseChange ℚ_[p] (L.localizationDualToCompletion p) := by
   have hL : IsLocalizedModule (nonZeroDivisors ℤ) L.carrier.subtype :=
@@ -99,7 +103,8 @@ theorem localizationDualToCompletion_injective :
     (L.isBaseChange_localizationDualToCompletion p).liftBaseChange_injective).mpr
     (Module.Flat.tensorProduct_mk_injective ℤ_[p] (L.LocalDualCarrier p) ℚ_[p])
 
-/-- The localization at `p` of the inclusion of the carrier of `L` in its dual carrier. -/
+/-- The localization at {lean}`p` of the inclusion of the carrier of {lean}`L` in its dual carrier.
+-/
 noncomputable def localCarrierToDual : L.LocalCarrier p →ₗ[ℤ_[p]] L.LocalDualCarrier p :=
   (Submodule.inclusion L.le_dualCarrier).baseChange ℤ_[p]
 
@@ -109,7 +114,7 @@ theorem localCarrierToDual_tmul (a : ℤ_[p]) (x : L) :
     L.localCarrierToDual p (a ⊗ₜ x) = a ⊗ₜ ⟨(x : V), L.le_dualCarrier x.property⟩ :=
   (rfl)
 
-/-- In the completed rational space, the localized inclusion is the inclusion of `L_p` in the
+/-- In the completed rational space, the localized inclusion is the inclusion of $`L_p` in the
 localized dual. -/
 @[simp]
 theorem localizationDualToCompletion_localCarrierToDual (x : L.LocalCarrier p) :

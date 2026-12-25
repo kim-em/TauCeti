@@ -9,14 +9,16 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.RemainderMell
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Nonvanishing
 
+set_option doc.verso true
+
 /-!
 # Poles of the Dedekind zeta Riesz remainder Mellin expression
 
-The first Riesz kernel changes a zero of `ζ_K` of multiplicity `m`, away from the origin,
-into a simple pole with residue `m / (ρ * (1 - ρ))`. The main-term subtraction removes the
-pole at `1`. On the open right half-plane the poles thus lie in the open critical strip,
-and at real poles the residues are positive. This is the sign needed when combining
-smoothed prime sums with nonnegative weights.
+The first Riesz kernel changes a zero of $`\zeta_K` of multiplicity $`m`, away from the origin, into
+a simple pole with residue $`m / (\rho \cdot (1 - \rho))`. The main-term subtraction removes the
+pole at $`1`. On the open right half-plane the poles thus lie in the open critical strip, and at
+real poles the residues are positive. This is the sign needed when combining smoothed prime sums
+with nonnegative weights.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- Away from the origin, the poles of the Riesz remainder Mellin expression for `ζ_K`
+/-- Away from the origin, the poles of the Riesz remainder Mellin expression for $`\zeta_K`
 are precisely the points where the continued zeta function has positive order. -/
 @[simp] theorem meromorphicOrderAt_rieszRemainderMellin_dedekindZetaC_neg_iff {ρ : ℂ}
     (h₀ : ρ ≠ 0) :
@@ -42,8 +44,8 @@ are precisely the points where the continued zeta function has positive order. -
     exact ⟨fun h ↦ ⟨(analyticAt_dedekindZetaC K h₁).meromorphicOrderAt_nonneg, h.symm⟩,
       fun h ↦ h.2.symm⟩
 
-/-- At a nonzero zero `ρ` of `ζ_K`, the Riesz remainder Mellin expression has a simple pole
-whose residue is the zero multiplicity divided by `ρ * (1 - ρ)`. -/
+/-- At a nonzero zero {lean}`ρ` of $`\zeta_K`, the Riesz remainder Mellin expression has a simple
+pole whose residue is the zero multiplicity divided by $`\rho \cdot (1 - \rho)`. -/
 theorem rieszRemainderMellin_dedekindZetaC_simplePole {ρ : ℂ} (h₀ : ρ ≠ 0)
     (hρ : 0 < meromorphicOrderAt (dedekindZetaC K) ρ) :
     meromorphicOrderAt (rieszRemainderMellin (dedekindZetaC K)) ρ = -1 ∧
@@ -58,8 +60,8 @@ theorem rieszRemainderMellin_dedekindZetaC_simplePole {ρ : ℂ} (h₀ : ρ ≠ 
   exact (meromorphic_dedekindZetaC K).rieszRemainderMellin_simplePole h₀ h₁ hm.symm
     (WithTop.coe_lt_coe.mp hρ).ne'
 
-/-- The Riesz remainder Mellin expression for `ζ_K` is holomorphic on `Re s ≥ 1`,
-including the removed singularity at `1`. -/
+/-- The Riesz remainder Mellin expression for $`\zeta_K` is holomorphic on
+$`\operatorname{Re} s \ge 1`, including the removed singularity at $`1`. -/
 theorem analyticAt_rieszRemainderMellin_dedekindZetaC_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
     AnalyticAt ℂ (rieszRemainderMellin (dedekindZetaC K)) s := by
   rcases eq_or_ne s 1 with rfl | h₁

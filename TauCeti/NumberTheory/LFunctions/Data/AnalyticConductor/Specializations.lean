@@ -9,12 +9,14 @@ public import TauCeti.NumberTheory.LFunctions.Data.AnalyticConductor.Basic
 public import TauCeti.NumberTheory.LFunctions.Data.Normalization
 public import TauCeti.NumberTheory.LFunctions.Data.RiemannZeta
 
+set_option doc.verso true
+
 /-!
 # Normalization and the Riemann zeta analytic conductor
 
-Shifting an arithmetic normalization of weight `w` to the analytic normalization translates
-its conductor by `s ↦ s + w/2`. In particular, the analytic central point corresponds to the
-arithmetic point `(w+1)/2`. For the Riemann zeta record the analytic conductor is `‖s‖ + 3`.
+Shifting an arithmetic normalization of weight $`w` to the analytic normalization translates
+its conductor by $`s \mapsto s + w/2`. In particular, the analytic central point corresponds to the
+arithmetic point $`(w+1)/2`. For the Riemann zeta record the analytic conductor is $`\|s\| + 3`.
 -/
 
 public section
@@ -24,7 +26,7 @@ open Complex
 namespace TauCeti.LFunctions
 
 /-- Translation to the analytic normalization shifts the conductor's evaluation point by
-`+w/2`, just as it shifts each gamma parameter. -/
+$`+w/2`, just as it shifts each gamma parameter. -/
 @[simp]
 theorem NormalizationTranslation.analytic_analyticConductorAt (T : NormalizationTranslation)
     (s : ℂ) :
@@ -33,7 +35,7 @@ theorem NormalizationTranslation.analytic_analyticConductorAt (T : Normalization
   simp [AnalyticLFunctionData.analyticConductorAt_def, Multiset.map_map,
     ← add_assoc, add_right_comm s]
 
-/-- The analytic central point corresponds to the arithmetic central point `(w+1)/2`. -/
+/-- The analytic central point corresponds to the arithmetic central point $`(w+1)/2`. -/
 @[simp]
 theorem NormalizationTranslation.analytic_centralAnalyticConductor (T : NormalizationTranslation) :
     T.analytic.centralAnalyticConductor =
@@ -48,7 +50,7 @@ theorem riemannZetaData_analyticConductorAt (s : ℂ) :
     riemannZetaData.analyticConductorAt s = ‖s‖ + 3 := by
   simp [AnalyticLFunctionData.analyticConductorAt_def]
 
-/-- In the offset-three convention the central conductor of zeta is `7/2`. -/
+/-- In the offset-three convention the central conductor of zeta is $`7/2`. -/
 @[simp]
 theorem riemannZetaData_centralAnalyticConductor :
     riemannZetaData.centralAnalyticConductor = 7 / 2 := by

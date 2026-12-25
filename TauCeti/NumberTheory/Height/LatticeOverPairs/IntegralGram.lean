@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Twisted lattices from locally integral Gram matrices
 
@@ -18,9 +20,14 @@ vectors in the pairing are tested at different embeddings: the first at the conj
 so that conjugation of its coordinates puts them in the same local ring as the second vector.
 
 For class-sum inner products without stabilizer denominators, the coordinate matrix is the block
-diagonal matrix of the coefficient pairings. This is the integral pairing used by
-`New.Data.targetLattice` in `grh/src/New/Reduction/IntegralTargetForms.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+diagonal matrix of the coefficient pairings. This is the integral pairing used by the external
+project's target lattice definition in
+[grh/src/New/Reduction/IntegralTargetForms.lean][IntegralTargetForms] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[IntegralTargetForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

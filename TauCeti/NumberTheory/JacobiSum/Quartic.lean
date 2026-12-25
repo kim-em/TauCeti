@@ -10,40 +10,47 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 public import Mathlib.NumberTheory.MulChar.Lemmas
 public import TauCeti.NumberTheory.MulChar.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi sum of a quartic character
 
-Let `χ` be a multiplicative character with `χ ^ 4 = 1` on a finite field `F` with `q ≡ 1 (mod 4)`
-elements, such as a character of order `4`, with values in an integral domain `R`, and let
-`ι ∈ R` be a primitive fourth root of unity. Then `χ (-1) J(χ, χ) ≡ -1` modulo `(1 + ι) ^ 3`. For
-the quartic residue symbol `χ = (· / π)_4` of a prime `π` of `ℤ[i]` this says that
-`-χ (-1) J(χ, χ)` is *primary*, the normalisation that identifies `-χ (-1) J(χ, χ)` with the
-primary generator `π`.
+Let $`\chi` be a multiplicative character with $`\chi^4 = 1` on a finite field $`F` with
+$`q \equiv 1 (\operatorname{mod}(4))` elements, such as a character of order $`4`, with values in an
+integral domain $`R`, and let $`\iota \in R` be a primitive fourth root of unity. Then
+$`\chi (-1) J(\chi, \chi) \equiv -1` modulo $`(1 + \iota)^3`. For the quartic residue symbol
+$`\chi = (\cdot / \pi)_4` of a prime $`\pi` of $`\mathbb{Z}[i]` this says that
+$`-\chi (-1) J(\chi, \chi)` is _primary_, the normalisation that identifies
+$`-\chi (-1) J(\chi, \chi)` with the primary generator $`\pi`.
 
-The proof evaluates `J(χ, χ) = ∑ t, χ (t) χ (1 - t)` term by term.
+The proof evaluates $`J(\chi, \chi) = \sum_t \chi(t) \chi(1 - t)` term by term.
 
-* The terms `t = 0` and `t = 1` vanish.
-* Since `q ≡ 1 (mod 4)`, the field `F` contains a square root `j` of `-1`, and `-4 = (1 + j) ^ 4`
-  is a fourth power. Hence the term `t = 1 / 2` is `χ (1 / 4) = χ (-1)`.
-* The remaining `q - 3` terms are fourth roots of unity, each congruent to `1` modulo `1 + ι`,
-  and the terms at `t` and `1 - t` agree. So they contribute `q - 3` modulo `2 (1 + ι)`, an
-  associate of `(1 + ι) ^ 3`.
+* The terms $`t = 0` and $`t = 1` vanish.
+* Since $`q \equiv 1 (\operatorname{mod}(4))`, the field $`F` contains a square root $`j` of $`-1`,
+  and $`-4 = (1 + j)^4` is a fourth power. Hence the term $`t = 1 / 2` is
+  $`\chi (1 / 4) = \chi (-1)`.
+* The remaining $`q - 3` terms are fourth roots of unity, each congruent to $`1` modulo
+  $`1 + \iota`, and the terms at $`t` and $`1 - t` agree. So they contribute $`q - 3` modulo
+  $`2 (1 + \iota)`, an associate of $`(1 + \iota)^3`.
 
-So `J(χ, χ) ≡ χ (-1) + q - 3`, and `q ≡ 1 (mod 4)` with `4 ∈ ((1 + ι) ^ 3)` gives the claim.
+So $`J(\chi, \chi) \equiv \chi (-1) + q - 3`, and $`q \equiv 1 (\operatorname{mod}(4))` with
+$`4 \in ((1 + \iota)^3)` gives the claim.
 
 ## Main results
 
-* `TauCeti.one_add_pow_three_dvd_apply_neg_one_mul_jacobiSum_add_one`:
-  `(1 + ι) ^ 3 ∣ χ (-1) J(χ, χ) + 1`.
-* `TauCeti.gaussSum_pow_four_eq_card_mul_jacobiSum_sq`: `g(χ, ψ) ^ 4 = q * J(χ, χ) ^ 2` for a
-  character `χ` of order `4` and a primitive additive character `ψ` of `F`.
+* {forward}`TauCeti.one_add_pow_three_dvd_apply_neg_one_mul_jacobiSum_add_one`:
+  $`(1 + \iota)^3 \mid \chi (-1) J(\chi, \chi) + 1`.
+* {forward}`TauCeti.gaussSum_pow_four_eq_card_mul_jacobiSum_sq`:
+  $`g(\chi, \psi)^4 = q \cdot J(\chi, \chi)^2` for a character $`\chi` of order $`4` and a primitive
+  additive character $`\psi` of $`F`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §9.
-* N. Xu, *Reciprocity Laws*, §5, Proposition 5.9, and the proof of Proposition 4.8.
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3, proof of Lemma 3.2.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §9.
+* N. Xu, _Reciprocity Laws_, §5, Proposition 5.9, and the proof of Proposition 4.8.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3, proof of Lemma 3.2.
 -/
 
 public section
@@ -55,8 +62,9 @@ namespace TauCeti
 variable {F R : Type*} [Field F] [Fintype F] [CommRing R] [IsDomain R]
 
 omit [Fintype F] [IsDomain R] in
-/-- The middle term `t = 1 / 2` of `J(χ, χ)`: if `χ ^ 4 = 1` and `-1` is a square in `F`, then
-`-4 = (1 + j) ^ 4` for a square root `j` of `-1`, so `χ (1 / 4) = χ (-4)⁻¹ χ (-1) = χ (-1)`. -/
+/-- The middle term $`t = 1 / 2` of $`J(\chi, \chi)`: if $`\chi^4 = 1` and $`-1` is a square in
+{lean}`F`, then $`-4 = (1 + j)^4` for a square root $`j` of $`-1`, so
+$`\chi (1 / 4) = \chi (-4)^{-1} \chi (-1) = \chi (-1)`. -/
 private theorem apply_inv_two_mul_apply_one_sub_inv_two {χ : MulChar F R} (hχ : χ ^ 4 = 1)
     (h2 : (2 : F) ≠ 0) (hF : IsSquare (-1 : F)) : χ 2⁻¹ * χ (1 - 2⁻¹) = χ (-1) := by
   obtain ⟨j, hj⟩ := hF
@@ -72,9 +80,9 @@ private theorem apply_inv_two_mul_apply_one_sub_inv_two {χ : MulChar F R} (hχ 
   congr 1
   linear_combination (-1 - 2⁻¹ * 2) * mul_inv_cancel₀ h2
 
-/-- The terms of `J(χ, χ)` off `t ∈ {0, 1, 1 / 2}`: the terms at `t` and `1 - t` agree and are
-fourth roots of unity, hence `1` modulo `1 + ι`, so each pair contributes `2` modulo
-`2 (1 + ι)`, an associate of `(1 + ι) ^ 3`. -/
+/-- The terms of $`J(\chi, \chi)` off $`t \in \{0, 1, 1 / 2\}`: the terms at $`t` and $`1 - t` agree
+and are fourth roots of unity, hence $`1` modulo $`1 + \iota`, so each pair contributes $`2` modulo
+$`2 (1 + \iota)`, an associate of $`(1 + \iota)^3`. -/
 private theorem one_add_pow_three_dvd_sum_erase_inv_two [DecidableEq F] {χ : MulChar F R}
     (hχ : χ ^ 4 = 1) {ι : R} (hι : IsPrimitiveRoot ι 4) (h2 : (2 : F) ≠ 0) :
     (1 + ι) ^ 3 ∣ ∑ t ∈ (univ \ {0, 1}).erase 2⁻¹, (χ t * χ (1 - t) - 1) := by
@@ -101,10 +109,10 @@ private theorem one_add_pow_three_dvd_sum_erase_inv_two [DecidableEq F] {χ : Mu
     · linear_combination -h - mul_inv_cancel₀ h2
     · linear_combination -h
 
-/-- **The Jacobi sum of a quartic character.** Let `χ` be a multiplicative character with
-`χ ^ 4 = 1` on a finite field `F` with `#F ≡ 1 (mod 4)`, such as a character of order `4`, with
-values in an integral domain `R`. If `ι ∈ R` is a primitive fourth root of unity, then
-`χ (-1) J(χ, χ) ≡ -1` modulo `(1 + ι) ^ 3`. -/
+/-- *The Jacobi sum of a quartic character.* Let {lean}`χ` be a multiplicative character with
+$`\chi^4 = 1` on a finite field {lean}`F` with $`\#F \equiv 1 \pmod{4}`, such as a character of
+order $`4`, with values in an integral domain {lean}`R`. If $`\iota \in R` is a primitive fourth
+root of unity, then $`\chi (-1) J(\chi, \chi) \equiv -1` modulo $`(1 + \iota)^3`. -/
 theorem one_add_pow_three_dvd_apply_neg_one_mul_jacobiSum_add_one {χ : MulChar F R}
     (hχ : χ ^ 4 = 1) (hq : 4 ∣ Fintype.card F - 1) {ι : R} (hι : IsPrimitiveRoot ι 4) :
     (1 + ι) ^ 3 ∣ χ (-1) * jacobiSum χ χ + 1 := by
@@ -140,9 +148,9 @@ theorem one_add_pow_three_dvd_apply_neg_one_mul_jacobiSum_add_one {χ : MulChar 
   · exact ⟨c + d * (k + 1), by linear_combination ((k : R) + 1) * hd⟩
   · exact ⟨-c - d * k, by linear_combination -(k : R) * hd⟩
 
-/-- **The fourth power of a quartic Gauss sum.** If `χ` is a multiplicative character of order `4`
-on a finite field `F` and `ψ` is a primitive additive character of `F`, then
-`g(χ, ψ) ^ 4 = #F * J(χ, χ) ^ 2`. -/
+/-- *The fourth power of a quartic Gauss sum.* If {lean}`χ` is a multiplicative character of order
+$`4` on a finite field {lean}`F` and {lean}`ψ` is a primitive additive character of {lean}`F`, then
+$`g(\chi, \psi)^4 = \#F \cdot J(\chi, \chi)^2`. -/
 theorem gaussSum_pow_four_eq_card_mul_jacobiSum_sq {χ : MulChar F R} (hχ : orderOf χ = 4)
     {ψ : AddChar F R} (hψ : ψ.IsPrimitive) :
     gaussSum χ ψ ^ 4 = Fintype.card F * jacobiSum χ χ ^ 2 := by

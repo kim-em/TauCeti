@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.Height.Arakelov.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
+set_option doc.verso true
+
 /-!
 # Euclidean heights in extensions of number fields
 
-The Euclidean height `TauCeti.height2` of a tuple is independent of the number field in
-which it is computed. Its relative version `TauCeti.arakelovMulHeight` instead raises to
+The Euclidean height {name}`TauCeti.height2` of a tuple is independent of the number field in
+which it is computed. Its relative version {name}`TauCeti.arakelovMulHeight` instead raises to
 the extension degree. These comparisons allow Euclidean heights of coefficient and Plücker
 vectors to be computed in a common number field.
 
@@ -21,15 +23,16 @@ The statements include zero and empty tuples: their Euclidean height is zero and
 relative projective height is one. Ring isomorphisms preserve both heights. Appending a
 coordinate one gives the corresponding extension and isomorphism laws for affine heights.
 
-The argument follows the integral-tuple reduction of `NumberField.mulHeight_algebraMap`:
-the finite-place product is the inverse norm of the coordinate ideal, and the archimedean
-Euclidean factors group by restriction of infinite places, retaining complex multiplicity.
+The argument follows the integral-tuple reduction of
+{name (scope := "TauCeti.NumberTheory.Height.NumberField")}`NumberField.mulHeight_algebraMap`: the
+finite-place product is the inverse norm of the coordinate ideal, and the archimedean Euclidean
+factors group by restriction of infinite places, retaining complex multiplicity.
 
 ## References
 
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1 and §6.3.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §2.8.
 -/
 

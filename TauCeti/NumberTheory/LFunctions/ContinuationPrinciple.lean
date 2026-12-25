@@ -12,32 +12,35 @@ import TauCeti.Analysis.MellinInversion
 import TauCeti.Analysis.MellinTransform.ZeroFree
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation principle for zero-free half-planes of families
 
-For a family of `L`-functions this is the *continuation principle*: suppose an average `J η`
-attached to each member has a direct bound `O(Z^{θ + c})`, and is close, up to
-`O(Z^{β* + c - σ})` with `σ > 0`, to a Mellin integral whose integrand carries
-`exp ((s - 5/6)²) H η / (L η D η)`. Here `β*` is the zero abscissa of the family
-(`TauCeti.zeroAbscissa`). Then `β* ≤ θ`: otherwise a zero of some member just left of `β*` would
-lie in a half-plane where the two estimates continue `1 / (L η D η)`. The exponents `θ`, `c`, `σ`
-are fixed before the member, while the implied constants and the auxiliary factors may depend on
-it. This is how a direct estimate for an average over a family of `L`-functions yields a
-zero-free half-plane for the whole family.
+For a family of $`L`-functions this is the _continuation principle_: suppose an average $`J \eta`
+attached to each member has a direct bound $`O(Z^{\theta + c})`, and is close, up to
+$`O(Z^{\beta^* + c - \sigma})` with $`\sigma > 0`, to a Mellin integral whose integrand carries
+$`\exp ((s - 5/6)^2) H \eta / (L \eta D \eta)`. Here $`\beta^*` is the zero abscissa of the family
+({name}`TauCeti.zeroAbscissa`). Then $`\beta^* \le \theta`: otherwise a zero of some member just
+left of $`\beta^*` would lie in a half-plane where the two estimates continue
+$`1 / (L \eta D \eta)`. The exponents $`\theta`, $`c`, $`\sigma` are fixed before the member, while
+the implied constants and the auxiliary factors may depend on it. This is how a direct estimate for
+an average over a family of $`L`-functions yields a zero-free half-plane for the whole family.
 
-The continuation itself is `TauCeti.zeroFreeRightOf_of_mellinInv_isBigO`, applied to the Gaussian
-integrand on the lines `re s = 2` and `re s = 3`.
+The continuation itself is {name}`TauCeti.zeroFreeRightOf_of_mellinInv_isBigO`, applied to the
+Gaussian integrand on the lines $`\operatorname{re} s = 2` and $`\operatorname{re} s = 3`.
 
 ## Main results
 
-* `TauCeti.zeroAbscissa_le_of_isBigO`: the continuation principle for a family.
+* {forward}`TauCeti.zeroAbscissa_le_of_isBigO`: the continuation principle for a family.
 
 ## References
 
-* OpenAI, *The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane `Re(s) > 7/8`*, preprint of
-  30 September 2026, Proposition 2.1, whose proof this file follows.
-* B. Liu, *Improved zero-free half-planes for the quasi-Riemann hypothesis*, arXiv:2610.12234,
+* OpenAI, _The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $`\operatorname{Re}(s) > 7/8`_,
+  preprint of 30 September 2026, Proposition 2.1, whose proof this file follows.
+* B. Liu, _Improved zero-free half-planes for the quasi-Riemann hypothesis_, arXiv:2610.12234,
   Proposition 3.1.
 -/
 
@@ -48,8 +51,8 @@ open scoped Topology Real
 
 namespace TauCeti
 
-/-- On the strip `2 ≤ re s ≤ 3`, the Gaussian factor `exp ((s - 5/6)²)` is bounded by
-`exp ((13/6)² - (im s)²)`. -/
+/-- On the strip $`2 \le re s \le 3`, the Gaussian factor $`\exp ((s - 5/6)^2)` is bounded by
+$`\exp ((13/6)^2 - (im s)^2)`. -/
 private theorem norm_cexp_sq_le {s : ℂ} (hs : s.re ∈ Icc (2 : ℝ) 3) :
     ‖cexp ((s - 5 / 6) ^ 2)‖ ≤ Real.exp ((13 / 6) ^ 2 - s.im ^ 2) := by
   rw [norm_exp]
@@ -59,22 +62,25 @@ private theorem norm_cexp_sq_le {s : ℂ} (hs : s.re ∈ Icc (2 : ℝ) 3) :
   rw [this]
   nlinarith [hs.1, hs.2]
 
-/-- **The continuation principle.** Let `L : ι → ℂ → ℂ` be a family each of whose members is
-meromorphic on `θ < re s` and analytic and nonzero on `1 < re s`, where `1/2 ≤ θ`. For each `η`
-let `D η` and `H η` be analytic and nonzero on `θ < re s`, with `H η / (L η * D η)` bounded on
-`2 ≤ re s`, and put
+/-- *The continuation principle.* Let $`L : \iota \to \mathbb{C} \to \mathbb{C}` be a family each of
+whose members is meromorphic on $`\theta < re s` and analytic and nonzero on
+{forward_lean}`1 < re s`, where $`1/2 \le \theta`. For each $`\eta` let $`D \eta` and $`H \eta` be
+analytic and nonzero on $`\theta < re s`, with $`H(\eta) / (L(\eta) \cdot D(\eta))` bounded on
+$`2 \le re s`, and put
 
-`f η Z = (2πi)⁻¹ ∫_{re s = 2} Z^{s + c} exp ((s - 5/6)²) H η s / (L η s * D η s) ds`.
+$`f(\eta, Z) = (2\pi i)^{-1} \int_{\operatorname{re} s = 2} Z^{s + c} \exp((s - 5/6)^2) H(\eta, s) / (L(\eta, s) D(\eta, s)) \, ds`.
 
-If, for each `η`, some function `J η` satisfies `J η Z = O(Z^{θ + c})` and
-`J η Z - f η Z = O(Z^{β* + c - σ})` as `Z → ∞`, where `β*` is the zero abscissa of the family and
-`σ > 0`, then `β* ≤ θ`, so every member is zero-free right of `θ`.
+If, for each $`\eta`, some function $`J \eta` satisfies $`J \eta Z = O(Z^{\theta + c})` and
+$`J \eta Z - f \eta Z = O(Z^{\beta^* + c - \sigma})` as $`Z \to \infty`, where $`\beta^*` is the
+zero abscissa of the family and $`\sigma > 0`, then $`\beta^* \le \theta`, so every member is
+zero-free right of {lean}`θ`.
 
-Only `c`, `θ` and `σ` are fixed in advance; the implied constants, `D`, `H` and `J` may depend on
-`η`. With `θ = σ₀ + ω`, this says that when `σ₀ < β*` no such data exist with
-`0 < ω < β* - σ₀` and `1/2 ≤ σ₀ + ω`. The hypotheses on `H` and `D` hold when `D η` is analytic
-and nonzero on `0 < re s`, `1 / (L η * D η)` is bounded on `2 ≤ re s`, and `H η` is analytic with
-`‖H η s - 1‖ ≤ 1/2` on `σ₀ < re s`. -/
+Only {lean}`c`, {lean}`θ` and {lean}`σ` are fixed in advance; the implied constants, {lean}`D`,
+{lean}`H` and {lean}`J` may depend on $`\eta`. With $`\theta = \sigma_0 + \omega`, this says that
+when $`\sigma_0 < \beta^*` no such data exist with $`0 < \omega < \beta^* - \sigma_0` and
+$`1/2 \le \sigma_0 + \omega`. The hypotheses on {lean}`H` and {lean}`D` hold when $`D \eta` is
+analytic and nonzero on {forward_lean}`0 < re s`, $`1 / (L(\eta) \cdot D(\eta))` is bounded on
+$`2 \le re s`, and $`H \eta` is analytic with $`\|H \eta s - 1\| \le 1/2` on $`\sigma_0 < re s`. -/
 theorem zeroAbscissa_le_of_isBigO {ι : Type*} {L D H : ι → ℂ → ℂ} {J : ι → ℝ → ℂ}
     {θ c σ : ℝ} (hθ : 1 / 2 ≤ θ) (hσ : 0 < σ)
     (hLm : ∀ η s, θ < s.re → MeromorphicAt (L η) s)

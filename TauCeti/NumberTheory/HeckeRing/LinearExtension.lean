@@ -7,38 +7,43 @@ module
 
 public import Mathlib.Algebra.Module.Equiv.Opposite
 public import TauCeti.NumberTheory.HeckeRing.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of a linear extension is a basis-level condition
 
-A `Z`-linear map out of the Hecke ring is determined by its values on the basis elements
-`single Z D 1`, one for each double coset. The same is true of its *multiplicativity*:
-`F (x * y) = F x * F y` for all `x` and `y` follows from the special case where both arguments
-are basis elements, and likewise for the reversed identity `F (x * y) = F y * F x`.
+A $`Z`-linear map out of the Hecke ring is determined by its values on the basis elements
+{name}`HeckeCosetModule.single` applied to $`Z`, $`D` and $`1`, one for each double coset. The same
+is true of its _multiplicativity_: $`F(x \cdot y) = F(x) \cdot F(y)` for all $`x` and $`y` follows
+from the special case where both arguments are basis elements, and likewise for the reversed
+identity $`F(x \cdot y) = F(y) \cdot F(x)`.
 
 ## The reversed identity
 
-The Hecke ring acts on modular forms through the slash, which is a *right* action, while
-`Module.End` multiplies by composition; that is what motivates recording the reversed order
+The Hecke ring acts on modular forms through the slash, which is a _right_ action, while
+{name}`Module.End` multiplies by composition; that is what motivates recording the reversed order
 alongside the plain one, so a consumer whose basis identity comes out reversed — as
-`HeckeRing.GL2.twistedHeckeSlashRingCharLinearMap_mul_single_single` does — need not route
-through `MulOpposite` itself. Both live in the `LinearMap` namespace, so a consumer writes
-`F.map_mul_of_basis`.
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composition")}`HeckeRing.GL2.twistedHeckeSlashRingCharLinearMap_mul_single_single`
+does — need not route through {name}`MulOpposite` itself. Both live in the {name}`LinearMap`
+namespace, so a consumer writes {forward}`LinearMap.map_mul_of_basis` with dot notation on $`F`, as
+in $`F`.map\_mul\_of\_basis.
 
 ## Main results
 
-* `HeckeCosetModule.map_mul_of_structureConstants`: linear maps on `HeckeCosetModule` acting on
-  basis elements via `HeckeCoset.map` intertwine `HeckeCosetModule.mul` whenever they preserve
-  `structureConstants` on chosen representatives.
-* `LinearMap.map_mul_of_basis`: a linear map that is multiplicative on basis elements is
+* {forward}`HeckeCosetModule.map_mul_of_structureConstants`: linear maps on {name}`HeckeCosetModule`
+  acting on basis elements via {name}`HeckeCoset.map` intertwine {name}`HeckeCosetModule.mul`
+  whenever they preserve {name}`HeckeCosetModule.structureConstants` on chosen representatives.
+* {forward}`LinearMap.map_mul_of_basis`: a linear map that is multiplicative on basis elements is
   multiplicative.
-* `LinearMap.map_mul_reverse_of_basis`: the same with the factors on the right-hand side in
+* {forward}`LinearMap.map_mul_reverse_of_basis`: the same with the factors on the right-hand side in
   the opposite order.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.1 (the Hecke ring as a free module on the double cosets).
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.1 (the Hecke ring as a free module on the double cosets).
 -/
 
 public section
@@ -51,8 +56,8 @@ variable {G : Type*} [Group G] {Δ : Submonoid G} {H : Subgroup G} [IsHeckeTripl
 variable {Z : Type*} [Semiring Z] {A : Type*} [NonUnitalNonAssocSemiring A] [Module Z A]
   [IsScalarTower Z A A] [SMulCommClass Z A A]
 
-/-- The product of two basis elements is the product of the two *unit* basis elements, scaled by
-the two coefficients. This is `single_mul_single` with the structure constants eliminated between
+/-- The product of two basis elements is the product of the two _unit_ basis elements, scaled by the
+two coefficients. This is {name}`single_mul_single` with the structure constants eliminated between
 the general and the unit case, which is the form the reductions below consume. -/
 private lemma single_mul_single_eq_smul_smul (D₁ D₂ : HeckeCoset Δ H H) (a b : Z) :
     single Z D₁ a * single Z D₂ b = a • b • (single Z D₁ 1 * single Z D₂ 1) := by
@@ -65,10 +70,10 @@ section BimoduleMap
 variable {G : Type*} [Group G] {Δ₁ Δ₂ : Submonoid G} {H₁ H₂ H₃ H₁' H₂' H₃' : Subgroup G}
   (R : Type*) [Semiring R]
 
-/-- `R`-linear maps between Hecke coset modules that send basis elements along `HeckeCoset.map`
-intertwine the bimodule convolution product `HeckeCosetModule.mul` whenever they map
-`structureConstants` at chosen representatives to `structureConstants` at the mapped
-representatives. -/
+/-- {lean}`R`-linear maps between Hecke coset modules that send basis elements along
+{name}`HeckeCoset.map` intertwine the bimodule convolution product {name}`HeckeCosetModule.mul`
+whenever they map {name}`structureConstants` at chosen representatives to {name}`structureConstants`
+at the mapped representatives. -/
 theorem map_mul_of_structureConstants
     [IsHeckeTriple Δ₁ H₁ H₂] [IsHeckeTriple Δ₁ H₂ H₃]
     [IsHeckeTriple Δ₂ H₁' H₂'] [IsHeckeTriple Δ₂ H₂' H₃']
@@ -105,8 +110,9 @@ variable {G : Type*} [Group G] {Δ : Submonoid G} {H : Subgroup G} [IsHeckeTripl
 variable {Z : Type*} [Semiring Z] {A : Type*} [NonUnitalNonAssocSemiring A] [Module Z A]
   [IsScalarTower Z A A] [SMulCommClass Z A A]
 
-/-- **Multiplicativity is a basis-level condition.** A `Z`-linear map out of the Hecke ring that
-is multiplicative on the basis elements `HeckeCosetModule.single Z D 1` is multiplicative. -/
+/-- *Multiplicativity is a basis-level condition.* A {lean}`Z`-linear map out of the Hecke ring that
+is multiplicative on the basis elements
+{lean}`fun D : HeckeCoset Δ H H => HeckeCosetModule.single Z D 1` is multiplicative. -/
 theorem map_mul_of_basis (F : 𝕋 Δ H Z →ₗ[Z] A)
     (h : ∀ D₁ D₂ : HeckeCoset Δ H H,
       F (HeckeCosetModule.single Z D₁ 1 * HeckeCosetModule.single Z D₂ 1) =
@@ -127,8 +133,8 @@ theorem map_mul_of_basis (F : 𝕋 Δ H Z →ₗ[Z] A)
         ← HeckeCosetModule.smul_single_one Z D₁ a, ← HeckeCosetModule.smul_single_one Z D₂ b,
         map_smul, map_smul, smul_mul_assoc, mul_smul_comm]
 
-/-- **Anti-multiplicativity is a basis-level condition.** A `Z`-linear map out of the Hecke ring
-that sends a product of basis elements to the product of their images *in the opposite order* does
+/-- *Anti-multiplicativity is a basis-level condition.* A {lean}`Z`-linear map out of the Hecke ring
+that sends a product of basis elements to the product of their images _in the opposite order_ does
 so on all of the ring.
 
 This is the order a right action produces, so it is the shape a slash-derived extension arrives

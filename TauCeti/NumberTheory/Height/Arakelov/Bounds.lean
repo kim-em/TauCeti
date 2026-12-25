@@ -11,32 +11,35 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import TauCeti.Data.Matrix.Mul
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arakelov height bounds for linear maps and matrix products
 
-The Euclidean local factors in `arakelovMulHeight` make linear algebra estimates possible with
-constant one. At an infinite place this is the submultiplicativity of the Frobenius norm, while
-at a finite place it is the ultrametric inequality. Combining the local estimates gives bounds
-for matrix products and, by viewing a vector as a one-column matrix, for linear maps.
+The Euclidean local factors in {name}`TauCeti.arakelovMulHeight` make linear algebra estimates
+possible with constant one. At an infinite place this is the submultiplicativity of the Frobenius
+norm, while at a finite place it is the ultrametric inequality. Combining the local estimates gives
+bounds for matrix products and, by viewing a vector as a one-column matrix, for linear maps.
 
 These bounds contrast with the corresponding sup-height estimate: at archimedean places the
 sup norm of a matrix product incurs a factor equal to the size of the contracted index.
 
 ## Main results
 
-* `Matrix.arakelovMulHeight_mul_le`: the Arakelov height of a matrix product is at most the
+* {forward}`Matrix.arakelovMulHeight_mul_le`: the Arakelov height of a matrix product is at most the
   product of the heights of the factors.
-* `TauCeti.arakelovMulHeight_linearMap_apply_le`: the one-column specialization for a linear
-  map applied to a vector.
-* `Matrix.arakelovLogHeight_mul_le` and
-  `TauCeti.arakelovLogHeight_linearMap_apply_le`: their logarithmic forms.
+* {forward}`TauCeti.arakelovMulHeight_linearMap_apply_le`: the one-column specialization for a
+  linear map applied to a vector.
+* {forward}`Matrix.arakelovLogHeight_mul_le` and
+  {forward}`TauCeti.arakelovLogHeight_linearMap_apply_le`: their logarithmic forms.
 
 ## References
 
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1 and §6.3.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, §5.6.
 -/
 
@@ -169,7 +172,7 @@ theorem arakelovMulHeight_mul_le (A : Matrix m n K) (B : Matrix n p K) :
   · exact mul_nonneg (Finset.prod_nonneg fun _ _ ↦ by positivity)
       (Finset.prod_nonneg fun _ _ ↦ by positivity)
 
-/-- Logarithmic form of `Matrix.arakelovMulHeight_mul_le`. -/
+/-- Logarithmic form of {name}`Matrix.arakelovMulHeight_mul_le`. -/
 theorem arakelovLogHeight_mul_le (A : Matrix m n K) (B : Matrix n p K) :
     TauCeti.arakelovLogHeight (fun q : m × p ↦ (A * B) q.1 q.2) ≤
       TauCeti.arakelovLogHeight (fun q : m × n ↦ A q.1 q.2) +
@@ -220,7 +223,7 @@ theorem arakelovMulHeight_linearMap_apply_le {m n : Type*} [Finite m] [Fintype n
   rw [← hOut, ← hA, ← hX] at h
   exact h
 
-/-- Logarithmic form of `TauCeti.arakelovMulHeight_linearMap_apply_le`. -/
+/-- Logarithmic form of {name}`TauCeti.arakelovMulHeight_linearMap_apply_le`. -/
 theorem arakelovLogHeight_linearMap_apply_le {m n : Type*} [Finite m] [Fintype n]
     (A : m × n → K) (x : n → K) :
     arakelovLogHeight (fun i ↦ ∑ j, A (i, j) * x j) ≤

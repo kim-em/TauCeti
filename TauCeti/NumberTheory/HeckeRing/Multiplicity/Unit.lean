@@ -7,27 +7,31 @@ module
 
 public import TauCeti.GroupTheory.DoubleCoset.Basic
 public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: the multiplicity of the identity double coset
 
-For `e ∈ Γ₂` the double coset `Γ₂eΓ₂` is `Γ₂` itself, the identity of the Hecke ring of `Γ₂`;
-this file proves the two computations expressing this at the level of Shimura's multiplicity:
-multiplying by such an `e` on either side, the multiplicity is `1` exactly on the diagonal
-`Γ₁gΓ₂ = Γ₁dΓ₂`. Specialised to a Hecke coset module, these compute the products `T(g) * T(1)`
-and `T(1) * T(g)` in later files.
+For $`e \in \Gamma_2` the double coset $`\Gamma_2 e \Gamma_2` is $`\Gamma_2` itself, the identity of
+the Hecke ring of $`\Gamma_2`; this file proves the two computations expressing this at the level of
+Shimura's multiplicity: multiplying by such an $`e` on either side, the multiplicity is $`1` exactly
+on the diagonal $`\Gamma_1 g \Gamma_2 = \Gamma_1 d \Gamma_2`. Specialised to a Hecke coset module,
+these compute the products $`T(g) \cdot T(1)` and $`T(1) \cdot T(g)` in later files.
 
 Vendored from mathlib4 PR
 [#41255](https://github.com/leanprover-community/mathlib4/pull/41255) (Chris Birkbeck).
 
 ## Main results
 
-* `DoubleCoset.multiplicity_eq_one_iff_of_mem_right`: for `e ∈ Γ₂`,
-  `multiplicity Γ₁ Γ₂ Γ₂ g e d = 1 ↔ Γ₁gΓ₂ = Γ₁dΓ₂`.
-* `DoubleCoset.multiplicity_eq_one_iff_of_mem_left`: for `e ∈ Γ₁`,
-  `multiplicity Γ₁ Γ₁ Γ₂ e g d = 1 ↔ Γ₁gΓ₂ = Γ₁dΓ₂`.
-* `HeckeCoset.multiplicity_one_right_eq_zero`, `HeckeCoset.multiplicity_one_left_eq_zero`: the
-  multiplicity of the identity double coset on a Hecke coset vanishes off the diagonal.
+* {forward}`DoubleCoset.multiplicity_eq_one_iff_of_mem_right`: for $`e \in \Gamma_2`,
+  $`\operatorname{multiplicity}(\Gamma_1, \Gamma_2, \Gamma_2, g, e, d) = 1 \iff \Gamma_1 g \Gamma_2 = \Gamma_1 d \Gamma_2`.
+* {forward}`DoubleCoset.multiplicity_eq_one_iff_of_mem_left`: for $`e \in \Gamma_1`,
+  $`\operatorname{multiplicity}(\Gamma_1, \Gamma_1, \Gamma_2, e, g, d) = 1 \iff \Gamma_1 g \Gamma_2 = \Gamma_1 d \Gamma_2`.
+* {forward}`HeckeCoset.multiplicity_one_right_eq_zero`,
+  {forward}`HeckeCoset.multiplicity_one_left_eq_zero`: the multiplicity of the identity double coset
+  on a Hecke coset vanishes off the diagonal.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G] {Γ₁ Γ₂ : Subgroup G}
 
-/-- Every element `d` of the double coset `Γ₁gΓ₂` has a representative pair in its
-multiplicity fibre, when the middle element lies in `Γ₂`. -/
+/-- Every element {lean}`d` of the double coset $`\Gamma_1 g \Gamma_2` has a representative pair in
+its multiplicity fibre, when the middle element lies in {lean}`Γ₂`. -/
 private lemma exists_fibre_of_mem_right {g e d : G} (he : e ∈ Γ₂)
     (hd : d ∈ doubleCoset g Γ₁ Γ₂) :
     ∃ p : DecompQuotient Γ₁ Γ₂ g × DecompQuotient Γ₂ Γ₂ e,
@@ -71,8 +75,8 @@ private lemma exists_fibre_of_mem_left {e g d : G} (he : e ∈ Γ₁)
   rw [QuotientGroup.eq]
   simpa [ha_def, mul_assoc] using hj₀
 
-/-- For `e ∈ Γ₂`, the multiplicity of right multiplication by the identity double coset
-`Γ₂eΓ₂ = Γ₂` vanishes off the diagonal. -/
+/-- For $`e \in \Gamma_2`, the multiplicity of right multiplication by the identity double coset
+$`\Gamma_2 e \Gamma_2 = \Gamma_2` vanishes off the diagonal. -/
 theorem multiplicity_eq_zero_of_mem_right {g e d : G} (he : e ∈ Γ₂)
     (h : doubleCoset g Γ₁ Γ₂ ≠ doubleCoset d Γ₁ Γ₂) : multiplicity Γ₁ Γ₂ Γ₂ g e d = 0 := by
   by_contra h0
@@ -83,8 +87,8 @@ theorem multiplicity_eq_zero_of_mem_right {g e d : G} (he : e ∈ Γ₂)
   exact h (doubleCoset_eq_of_mem (mem_doubleCoset.mpr
     ⟨(p.1.out : G), p.1.out.property, _, hp', (mul_inv_cancel_left _ _).symm⟩)).symm
 
-/-- For `e ∈ Γ₂`, right multiplication by the identity double coset `Γ₂eΓ₂ = Γ₂` has
-multiplicity `1` exactly on the diagonal. -/
+/-- For $`e \in \Gamma_2`, right multiplication by the identity double coset
+$`\Gamma_2 e \Gamma_2 = \Gamma_2` has multiplicity $`1` exactly on the diagonal. -/
 theorem multiplicity_eq_one_iff_of_mem_right {g e d : G} (he : e ∈ Γ₂) :
     multiplicity Γ₁ Γ₂ Γ₂ g e d = 1 ↔ doubleCoset g Γ₁ Γ₂ = doubleCoset d Γ₁ Γ₂ := by
   constructor
@@ -102,8 +106,8 @@ theorem multiplicity_eq_one_iff_of_mem_right {g e d : G} (he : e ∈ Γ₂) :
     rw [← hsnd] at h₂
     exact Prod.ext (fst_eq_of_mul_snd_mem (Γ₂.mul_mem q₁.val.2.out.property he) h₁ h₂) hsnd
 
-/-- For `e ∈ Γ₁`, the multiplicity of left multiplication by the identity double coset
-`Γ₁eΓ₁ = Γ₁` vanishes off the diagonal. -/
+/-- For $`e \in \Gamma_1`, the multiplicity of left multiplication by the identity double coset
+$`\Gamma_1 e \Gamma_1 = \Gamma_1` vanishes off the diagonal. -/
 theorem multiplicity_eq_zero_of_mem_left {e g d : G} (he : e ∈ Γ₁)
     (h : doubleCoset g Γ₁ Γ₂ ≠ doubleCoset d Γ₁ Γ₂) : multiplicity Γ₁ Γ₁ Γ₂ e g d = 0 := by
   by_contra h0
@@ -116,8 +120,8 @@ theorem multiplicity_eq_zero_of_mem_left {e g d : G} (he : e ∈ Γ₁)
         hp',
       by simp [mul_assoc]⟩)).symm
 
-/-- For `e ∈ Γ₁`, left multiplication by the identity double coset `Γ₁eΓ₁ = Γ₁` has
-multiplicity `1` exactly on the diagonal. -/
+/-- For $`e \in \Gamma_1`, left multiplication by the identity double coset
+$`\Gamma_1 e \Gamma_1 = \Gamma_1` has multiplicity $`1` exactly on the diagonal. -/
 theorem multiplicity_eq_one_iff_of_mem_left {e g d : G} (he : e ∈ Γ₁) :
     multiplicity Γ₁ Γ₁ Γ₂ e g d = 1 ↔ doubleCoset g Γ₁ Γ₂ = doubleCoset d Γ₁ Γ₂ := by
   constructor
@@ -143,7 +147,7 @@ open DoubleCoset
 
 variable {G : Type*} [Group G] {Δ : Submonoid G} {H₁ H₂ : Subgroup G}
 
-/-- Every pair of representatives multiplies into `mk H₁ H₂ g₁` when the second double coset
+/-- Every pair of representatives multiplies into {lean}`mk H₁ H₂ g₁` when the second double coset
 is the identity, from bare containments. -/
 lemma mulMapOf_one_right (h₁ : H₁.toSubmonoid ≤ Δ) (h₂ : H₂.toSubmonoid ≤ Δ) (g₁ : Δ)
     (p : DecompQuotient H₁ H₂ (g₁ : G) ×
@@ -152,8 +156,8 @@ lemma mulMapOf_one_right (h₁ : H₁.toSubmonoid ≤ Δ) (h₂ : H₂.toSubmono
   HeckeCoset.mulMapOf_eq_of_eq_mul_mul p.1.out.property
     (H₂.mul_mem p.2.out.property HeckeCoset.rep_one_mem) rfl
 
-/-- Every pair of representatives multiplies into `mk H₁ H₂ g₁` when the second double coset is
-the identity. -/
+/-- Every pair of representatives multiplies into {lean}`mk H₁ H₂ g₁` when the second double coset
+is the identity. -/
 @[simp]
 lemma mulMap_one_right [IsHeckeTriple Δ H₁ H₂] (g₁ : Δ)
     (p : DecompQuotient H₁ H₂ (g₁ : G) ×
@@ -161,7 +165,7 @@ lemma mulMap_one_right [IsHeckeTriple Δ H₁ H₂] (g₁ : Δ)
     mulMap H₁ H₂ H₂ g₁ (1 : HeckeCoset Δ H₂ H₂).rep p = mk H₁ H₂ g₁ :=
   (mulMap_eq_mulMapOf _ _ _ _ _ _).trans (mulMapOf_one_right _ _ g₁ p)
 
-/-- Every pair of representatives multiplies into `mk H₁ H₂ g₁` when the first double coset
+/-- Every pair of representatives multiplies into {lean}`mk H₁ H₂ g₁` when the first double coset
 is the identity, from bare containments. -/
 lemma mulMapOf_one_left (h₁ : H₁.toSubmonoid ≤ Δ) (g₁ : Δ)
     (p : DecompQuotient H₁ H₁ (((1 : HeckeCoset Δ H₁ H₁).rep : G)) ×
@@ -172,7 +176,7 @@ lemma mulMapOf_one_left (h₁ : H₁.toSubmonoid ≤ Δ) (g₁ : Δ)
         := Δ))) p.2.out.property) H₂.one_mem
     (by simp [mul_assoc])
 
-/-- Every pair of representatives multiplies into `mk H₁ H₂ g₁` when the first double coset is
+/-- Every pair of representatives multiplies into {lean}`mk H₁ H₂ g₁` when the first double coset is
 the identity. -/
 @[simp]
 lemma mulMap_one_left [IsHeckeTriple Δ H₁ H₁] (g₁ : Δ)
@@ -181,7 +185,7 @@ lemma mulMap_one_left [IsHeckeTriple Δ H₁ H₁] (g₁ : Δ)
     mulMap H₁ H₁ H₂ (1 : HeckeCoset Δ H₁ H₁).rep g₁ p = mk H₁ H₂ g₁ :=
   (mulMap_eq_mulMapOf _ _ _ _ _ _).trans (mulMapOf_one_left _ g₁ p)
 
-/-- Right multiplication by the identity double coset has multiplicity `1` exactly on the
+/-- Right multiplication by the identity double coset has multiplicity $`1` exactly on the
 diagonal. -/
 @[simp]
 theorem multiplicity_mul_one (g d : Δ) :
@@ -189,7 +193,7 @@ theorem multiplicity_mul_one (g d : Δ) :
       mk H₁ H₂ g = mk H₁ H₂ d := by
   rw [multiplicity_eq_one_iff_of_mem_right HeckeCoset.rep_one_mem, HeckeCoset.eq_iff]
 
-/-- Left multiplication by the identity double coset has multiplicity `1` exactly on the
+/-- Left multiplication by the identity double coset has multiplicity $`1` exactly on the
 diagonal. -/
 @[simp]
 theorem multiplicity_one_mul (g d : Δ) :

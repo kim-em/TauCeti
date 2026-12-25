@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.DensityExponent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic Jordan profiles of orthogonal sums
 
 A Jordan splitting of an orthogonal sum is obtained by adding the constituents of equal scale,
 and such a sum of constituents is of type I when one of the two summands is. Accordingly the sum
-`P + Q` of two dyadic Jordan profiles adds the ranks and takes the union of the type-I scales.
+$`P + Q` of two dyadic Jordan profiles adds the ranks and takes the union of the type-I scales.
 
-This file computes Cho's exponents of `P + Q` when the scales of `P` and `Q` do not interleave:
-every scale of `P` is smaller than every scale of `Q`. Writing `n_i` for the ranks of `P`, `n'_j`
-for those of `Q`, and `ε ∈ {0, 1}` for the number of type-I scales `i` of `P` such that `i + 1` is
-a type-I scale of `Q`, the statistics `t` and `c` are additive, `b(P + Q) = b(P) + b(Q) + ε`, and
+This file computes Cho's exponents of $`P + Q` when the scales of $`P` and $`Q` do not interleave:
+every scale of $`P` is smaller than every scale of $`Q`. Writing $`n_i` for the ranks of $`P`,
+$`n'_j` for those of $`Q`, and $`\varepsilon \in \{0, 1\}` for the number of type-I scales $`i` of
+$`P` such that $`i + 1` is a type-I scale of $`Q`, the statistics $`t` and $`c` are additive,
+$`b(P + Q) = b(P) + b(Q) + \varepsilon`, and
 
-```text
+```
 N_M(P + Q) = N_M(P) + N_M(Q) + ∑_{i, j} (j - i) n_i n'_j + 2ε,
 N_Q(P + Q) = N_Q(P) + N_Q(Q) + ∑_{i, j} j n_i n'_j + ε,
 N(P + Q)   = N(P) + N(Q) + ∑_{i, j} i n_i n'_j - ε,
 ```
 
-the sums running over the scales `i` of `P` and `j` of `Q`. The only interaction between the two
+the sums running over the scales $`i` of $`P` and $`j` of $`Q`. The only interaction between the two
 profiles is through the cross terms of the rank products and the possible adjacent type-I pair
-straddling the two. For instance `⟨1⟩ ⊕ ⟨2⟩`, the sum of a type-I constituent at scale `1` and
-one at scale `2`, has `ε = 1` and `N = 1 + 2 + 0 - 1 = 2`.
+straddling the two. For instance $`\langle1\rangle \oplus \langle2\rangle`, the sum of a type-I
+constituent at scale $`1` and one at scale $`2`, has $`\varepsilon = 1` and
+$`N = 1 + 2 + 0 - 1 = 2`.
 
 ## Main definitions
 
-* `TauCeti.DyadicJordanProfile.instAdd`: the sum of two profiles, the profile of an orthogonal
-  sum.
-* `TauCeti.DyadicJordanProfile.instAddCommMonoid`: profiles form a commutative monoid under this
-  sum, with the profile `0` of no constituents as zero.
+* {forward}`TauCeti.DyadicJordanProfile.instAdd`: the sum of two profiles, the profile of an
+  orthogonal sum.
+* {forward}`TauCeti.DyadicJordanProfile.instAddCommMonoid`: profiles form a commutative monoid under
+  this sum, with the profile $`0` of no constituents as zero.
 
 ## Main results
 
-* `TauCeti.DyadicJordanProfile.nM_add`, `TauCeti.DyadicJordanProfile.nQ_add`,
-  `TauCeti.DyadicJordanProfile.densityExponent_add`: Cho's exponents of a sum of profiles whose
-  scales do not interleave.
-* `TauCeti.DyadicJordanProfile.unaryTypeI_zero_add_unaryTypeI_one`: the profile of
-  `⟨1⟩ ⊕ ⟨2⟩` is the sum of the profiles of `⟨1⟩` and `⟨2⟩`.
+* {forward}`TauCeti.DyadicJordanProfile.nM_add`, {forward}`TauCeti.DyadicJordanProfile.nQ_add`,
+  {forward}`TauCeti.DyadicJordanProfile.densityExponent_add`: Cho's exponents of a sum of profiles
+  whose scales do not interleave.
+* {forward}`TauCeti.DyadicJordanProfile.unaryTypeI_zero_add_unaryTypeI_one`: the profile of
+  $`\langle1\rangle \oplus \langle2\rangle` is the sum of the profiles of $`\langle1\rangle` and
+  $`\langle2\rangle`.
 
 ## References
 
-* S. Cho, *Group schemes and local densities of quadratic lattices in residue characteristic 2*,
+* S. Cho, _Group schemes and local densities of quadratic lattices in residue characteristic 2_,
   Compositio Math. 151 (2015), Section 2.3 and Lemma 5.1.
 -/
 
@@ -91,8 +97,8 @@ noncomputable instance instAddCommMonoid : AddCommMonoid DyadicJordanProfile whe
   add_comm P Q := by ext <;> simp [add_comm, Finset.union_comm]
   nsmul := nsmulRec
 
-/-- The profile of `⟨1⟩ ⊕ ⟨2⟩`, two adjacent type-I constituents at scales `1` and `2`, is the sum
-of the profiles of its two unary summands. -/
+/-- The profile of $`\langle1\rangle \oplus \langle2\rangle`, two adjacent type-I constituents at
+scales $`1` and $`2`, is the sum of the profiles of its two unary summands. -/
 theorem unaryTypeI_zero_add_unaryTypeI_one : unaryTypeI 0 + unaryTypeI 1 = adjacentUnaryTypeI := by
   ext i
   · simp
@@ -157,7 +163,7 @@ theorem diagonalExponent_add :
   · rw [add_ranks_of_mem_left h hi]
   · rw [add_ranks_of_mem_right h hi]
 
-/-- The total rank `c` of the type-II constituents is additive over profiles with disjoint
+/-- The total rank $`c` of the type-II constituents is additive over profiles with disjoint
 supports. -/
 theorem typeIIRank_add : (P + Q).typeIIRank = P.typeIIRank + Q.typeIIRank := by
   simp only [typeIIRank_def]
@@ -178,8 +184,9 @@ include hPQ
 private theorem disjoint_support : Disjoint P.ranks.support Q.ranks.support :=
   Finset.disjoint_left.mpr fun i hi hi' ↦ lt_irrefl i (hPQ i hi i hi')
 
-/-- A sum of weighted rank products over the ordered pairs of scales of `P + Q` splits into the
-sums for `P` and for `Q` and a cross term over the pairs of a scale of `P` and one of `Q`. -/
+/-- A sum of weighted rank products over the ordered pairs of scales of $`P + Q` splits into the
+sums for {lean}`P` and for {lean}`Q` and a cross term over the pairs of a scale of {lean}`P` and one
+of {lean}`Q`. -/
 private theorem sum_sum_add (w : ℕ → ℕ → ℕ) :
     ∑ i ∈ (P + Q).ranks.support, ∑ j ∈ (P + Q).ranks.support.filter fun j ↦ i < j,
         w i j * (P + Q).ranks i * (P + Q).ranks j =
@@ -214,26 +221,26 @@ private theorem sum_sum_add (w : ℕ → ℕ → ℕ) :
   rw [Finset.sum_congr rfl hP, Finset.sum_congr rfl hQ, Finset.sum_add_distrib]
   omega
 
-/-- The distance cross term of `N_M` for profiles whose scales do not interleave. -/
+/-- The distance cross term of $`N_M` for profiles whose scales do not interleave. -/
 theorem distanceCrossExponent_add :
     (P + Q).distanceCrossExponent = P.distanceCrossExponent + Q.distanceCrossExponent +
       ∑ i ∈ P.ranks.support, ∑ j ∈ Q.ranks.support, (j - i) * P.ranks i * Q.ranks j :=
   by simpa only [distanceCrossExponent_def] using sum_sum_add hPQ fun i j ↦ j - i
 
-/-- The upper cross term of `N_Q` for profiles whose scales do not interleave. -/
+/-- The upper cross term of $`N_Q` for profiles whose scales do not interleave. -/
 theorem upperCrossExponent_add :
     (P + Q).upperCrossExponent = P.upperCrossExponent + Q.upperCrossExponent +
       ∑ i ∈ P.ranks.support, ∑ j ∈ Q.ranks.support, j * P.ranks i * Q.ranks j :=
   by simpa only [upperCrossExponent_def] using sum_sum_add hPQ fun _ j ↦ j
 
-/-- The lower cross term of `N` for profiles whose scales do not interleave. -/
+/-- The lower cross term of $`N` for profiles whose scales do not interleave. -/
 theorem lowerCrossExponent_add :
     (P + Q).lowerCrossExponent = P.lowerCrossExponent + Q.lowerCrossExponent +
       ∑ i ∈ P.ranks.support, ∑ j ∈ Q.ranks.support, i * P.ranks i * Q.ranks j :=
   by simpa only [lowerCrossExponent_def] using sum_sum_add hPQ fun i _ ↦ i
 
-/-- The number `b` of adjacent type-I pairs for profiles whose scales do not interleave: the
-pairs of each summand, and a type-I scale `i` of `P` with `i + 1` a type-I scale of `Q`. -/
+/-- The number $`b` of adjacent type-I pairs for profiles whose scales do not interleave: the pairs
+of each summand, and a type-I scale $`i` of {lean}`P` with $`i + 1` a type-I scale of {lean}`Q`. -/
 theorem adjacentTypeICount_add :
     (P + Q).adjacentTypeICount = P.adjacentTypeICount + Q.adjacentTypeICount +
       (P.typeI.filter fun i ↦ i + 1 ∈ Q.typeI).card := by
@@ -250,7 +257,7 @@ theorem adjacentTypeICount_add :
   rw [adjacentTypeICount_def, adjacentTypeICount_def]
   omega
 
-/-- **Cho's exponent `N_M` of a sum of profiles whose scales do not interleave.** -/
+/-- *Cho's exponent $`N_M` of a sum of profiles whose scales do not interleave.* -/
 theorem nM_add :
     (P + Q).nM = P.nM + Q.nM +
       (∑ i ∈ P.ranks.support, ∑ j ∈ Q.ranks.support, (j - i) * P.ranks i * Q.ranks j) +
@@ -260,7 +267,7 @@ theorem nM_add :
   rw [nM_def, hs, distanceCrossExponent_add hPQ, adjacentTypeICount_add hPQ, nM_def, nM_def]
   omega
 
-/-- **Cho's exponent `N_Q` of a sum of profiles whose scales do not interleave.** -/
+/-- *Cho's exponent $`N_Q` of a sum of profiles whose scales do not interleave.* -/
 theorem nQ_add :
     (P + Q).nQ = P.nQ + Q.nQ +
       (∑ i ∈ P.ranks.support, ∑ j ∈ Q.ranks.support, j * P.ranks i * Q.ranks j) +
@@ -271,10 +278,10 @@ theorem nQ_add :
     adjacentTypeICount_add hPQ, typeIIRank_add h, nQ_def, nQ_def]
   omega
 
-/-- **The density exponent `N` of a sum of profiles whose scales do not interleave.** The
-subtraction is that of natural numbers, but it does not truncate: an adjacent type-I pair
-straddling the two summands starts at a type-I scale of `P` that starts no adjacent pair within
-`P`, so it is accounted for in `N(P)`. -/
+/-- *The density exponent $`N` of a sum of profiles whose scales do not interleave.* The subtraction
+is that of natural numbers, but it does not truncate: an adjacent type-I pair straddling the two
+summands starts at a type-I scale of {lean}`P` that starts no adjacent pair within {lean}`P`, so it
+is accounted for in $`N(P)`. -/
 theorem densityExponent_add :
     (P + Q).densityExponent = P.densityExponent + Q.densityExponent +
       (∑ i ∈ P.ranks.support, ∑ j ∈ Q.ranks.support, i * P.ranks i * Q.ranks j) -

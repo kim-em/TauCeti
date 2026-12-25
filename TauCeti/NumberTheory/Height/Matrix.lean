@@ -9,70 +9,83 @@ public import Mathlib.Data.Matrix.Mul
 public import TauCeti.NumberTheory.Height.ScalarSum
 import Mathlib.NumberTheory.Height.MvPolynomial
 import TauCeti.NumberTheory.NumberField.AdjoinPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entry heights of matrices
 
-Over a field `K` with admissible absolute values, the entry height `Matrix.mulHeight A` of a
-matrix `A` with finite row and column index types is the projective multiplicative height
-`Height.mulHeight` of the tuple of its entries, indexed by pairs of a row and a column, and
-`Matrix.logHeight A` is its logarithm. Like every projective height, it is unchanged by nonzero
-scalar multiplication, and the zero matrix, in particular every matrix with an empty row or
-column index type, has entry height one. So do the identity matrix and every matrix with at most
-one row and at most one column. The entry height is unchanged by transposition and by reindexing
-rows and columns, and it does not increase on passing to a submatrix. Over number fields it is
-relative: in an extension `L / K` the entry height of `A` is raised to the degree `[L : K]`.
+Over a field $`K` with admissible absolute values, the entry height {forward}`Matrix.mulHeight` $`A`
+of a matrix $`A` with finite row and column index types is the projective multiplicative height
+{name}`Height.mulHeight` of the tuple of its entries, indexed by pairs of a row and a column, and
+{forward}`Matrix.logHeight` $`A` is its logarithm. Like every projective height, it is unchanged by
+nonzero scalar multiplication, and the zero matrix, in particular every matrix with an empty row or
+column index type, has entry height one. So do the identity matrix and every matrix with at most one
+row and at most one column. The entry height is unchanged by transposition and by reindexing rows
+and columns, and it does not increase on passing to a submatrix. Over number fields it is relative:
+in an extension $`L / K` the entry height of $`A` is raised to the degree $`[L : K]`.
 
-The entry height of a product is at most `(#n) ^ totalWeight K` times the product of the entry
-heights of the factors, where `n` is the inner index type
-(`Matrix.mulHeight_mul_le`). The factor `#n` is paid only at the archimedean places, and the
-bound needs `n` nonempty: a product over an empty inner index type is the zero matrix, of entry
-height one, while `(#n) ^ totalWeight ℚ = 0`. Over `ℚ` the constant is attained by
-`[1 1] * [[1, 0], [1, 1]] = [2 1]`, whose factors have entry height one and whose product has
-entry height `2`. The Arakelov height, whose archimedean local factors are Euclidean norms, obeys
-the same product bound with constant one (`Matrix.arakelovMulHeight_mul_le`).
+The entry height of a product is at most $`(\#n)^{\operatorname{totalWeight}(K)}` times the product
+of the entry heights of the factors, where $`n` is the inner index type
+({forward}`Matrix.mulHeight_mul_le`). The factor $`\#n` is paid only at the archimedean places, and
+the bound needs $`n` nonempty: a product over an empty inner index type is the zero matrix, of entry
+height one, while $`(\#n)^{\operatorname{totalWeight}(\mathbb{Q})} = 0`. Over $`\mathbb{Q}` the
+constant is attained by
+$`\begin{pmatrix}1 & 1\end{pmatrix} \begin{pmatrix}1 & 0\\ 1 & 1\end{pmatrix} = \begin{pmatrix}2 & 1\end{pmatrix}`,
+whose factors have entry height one and whose product has entry height $`2`. The Arakelov height,
+whose archimedean local factors are Euclidean norms, obeys the same product bound with constant one
+({name (scope := "TauCeti.NumberTheory.Height.Arakelov.Bounds")}`Matrix.arakelovMulHeight_mul_le`).
 
 The entry height of a matrix is a different object from the height of its row space, which is
-computed from its maximal minors (`Submodule.relativeSubspaceHeight`).
+computed from its maximal minors
+({name (scope := "TauCeti.NumberTheory.Height.Subspace.Basic")}`Submodule.relativeSubspaceHeight`).
 
 ## Main definitions
 
-* `Matrix.mulHeight A`, `Matrix.logHeight A`: the multiplicative and logarithmic entry heights.
-* `Matrix.absMulHeight A`, `Matrix.absLogHeight A`: their absolute versions, invariant under
-  embeddings of characteristic-zero fields and given by degree roots/division over number fields.
+* {forward}`Matrix.mulHeight` $`A`, {forward}`Matrix.logHeight` $`A`: the multiplicative and
+  logarithmic entry heights.
+* {forward}`Matrix.absMulHeight` $`A`, {forward}`Matrix.absLogHeight` $`A`: their absolute versions,
+  invariant under embeddings of characteristic-zero fields and given by degree roots/division over
+  number fields.
 
 ## Main results
 
-* `Matrix.mulHeight_smul`, `Matrix.mulHeight_transpose`, `Matrix.mulHeight_submatrix_equiv` and
-  `Matrix.mulHeight_submatrix_le`: projectivity and behaviour under reindexing.
-* `Matrix.mulHeight_le_prod_mulHeight₁`: the entry height is bounded by the product of the
-  scalar heights of the entries, by `Height.mulHeight_le_prod_mulHeight₁`.
-* `Matrix.logHeight_le_sum_logHeight₁`: the logarithmic entry height is bounded by the sum of
-  the scalar logarithmic heights of the entries.
-* `Matrix.absoluteLogHeightAff_prod_apply_le`: for a matrix with algebraic entries, the absolute
-  affine logarithmic height of a tuple of products formed by selecting one entry per row is
+* {forward}`Matrix.mulHeight_smul`, {forward}`Matrix.mulHeight_transpose`,
+  {forward}`Matrix.mulHeight_submatrix_equiv` and {forward}`Matrix.mulHeight_submatrix_le`:
+  projectivity and behaviour under reindexing.
+* {forward}`Matrix.mulHeight_le_prod_mulHeight₁`: the entry height is bounded by the product of the
+  scalar heights of the entries, by {name}`Height.mulHeight_le_prod_mulHeight₁`.
+* {forward}`Matrix.logHeight_le_sum_logHeight₁`: the logarithmic entry height is bounded by the sum
+  of the scalar logarithmic heights of the entries.
+* {forward}`Matrix.absoluteLogHeightAff_prod_apply_le`: for a matrix with algebraic entries, the
+  absolute affine logarithmic height of a tuple of products formed by selecting one entry per row is
   bounded by the sum of the scalar heights of all entries.
-* `Matrix.mulHeight_mul_le` and `Matrix.logHeight_mul_le`: the entry height of a product.
-* `Matrix.logHeight_mulVec_le`, `Matrix.logHeight_le_logHeight_mulVec_add` and
-  `Matrix.abs_logHeight_mulVec_sub_le`: the height of a matrix-vector product is bounded above in
-  terms of the entry height of the matrix, and below in terms of the entry height of a left
+* {forward}`Matrix.mulHeight_mul_le` and {forward}`Matrix.logHeight_mul_le`: the entry height of a
+  product.
+* {forward}`Matrix.logHeight_mulVec_le`, {forward}`Matrix.logHeight_le_logHeight_mulVec_add` and
+  {forward}`Matrix.abs_logHeight_mulVec_sub_le`: the height of a matrix-vector product is bounded
+  above in terms of the entry height of the matrix, and below in terms of the entry height of a left
   inverse.
-* `Matrix.mulHeight_map_algebraMap`: over number fields, the entry height in an extension
-  `L / K` is the `[L : K]`-th power of the entry height over `K`.
-* `Matrix.mulHeight_map_intCast_eq`: over `ℚ`, an integer matrix with coprime entries has entry
-  height the largest absolute value of its entries.
+* {forward}`Matrix.mulHeight_map_algebraMap`: over number fields, the entry height in an extension
+  $`L / K` is the $`[L : K]`-th power of the entry height over $`K`.
+* {forward}`Matrix.mulHeight_map_intCast_eq`: over $`\mathbb{Q}`, an integer matrix with coprime
+  entries has entry height the largest absolute value of its entries.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press,
   2006, §1.6 and §2.8.
 
 The matrix-entry construction and product bound follow Ralf Stephan's CC0 development in
 [rwst/lean-code](https://github.com/rwst/lean-code), file
-`ForMathlib/NumberTheory/HeightTuple.lean` at commit
-`2eadabb0e181b894a4c49fb38b7e45daf6214b25`.
+[ForMathlib/NumberTheory/HeightTuple.lean][HeightTuple] at commit
+[2eadabb0e181b894a4c49fb38b7e45daf6214b25][leancode-2eadabb].
 The proofs here reduce to Mathlib's tuple-height bounds by Michael Stoll,
-`Height.mulHeight_linearMap_apply_le` and `Height.mulHeight_mul_le`.
+{name}`Height.mulHeight_linearMap_apply_le` and {name}`Height.mulHeight_mul_le`.
+
+[HeightTuple]: https://github.com/rwst/lean-code/blob/2eadabb0e181b894a4c49fb38b7e45daf6214b25/ForMathlib/NumberTheory/HeightTuple.lean
+[leancode-2eadabb]: https://github.com/rwst/lean-code/tree/2eadabb0e181b894a4c49fb38b7e45daf6214b25
 -/
 
 public section
@@ -89,20 +102,20 @@ section Defs
 
 variable {m n m' n' : Type*}
 
-/-- The multiplicative entry height of a matrix: the projective multiplicative height of the
-finite tuple of its entries, indexed by pairs of a row and a column. The construction uses a
-finite enumeration; `mulHeight_def` identifies it with the entry tuple independently of that
+/-- The multiplicative entry height of a matrix: the projective multiplicative height of the finite
+tuple of its entries, indexed by pairs of a row and a column. The construction uses a finite
+enumeration; {forward}`mulHeight_def` identifies it with the entry tuple independently of that
 enumeration. -/
 noncomputable def mulHeight [Finite m] [Finite n] (A : Matrix m n K) : ℝ :=
   letI := Fintype.ofFinite (m × n)
   Height.mulHeight ((fun q : m × n ↦ A q.1 q.2) ∘ (Fintype.equivFin (m × n)).symm)
 
-/-- The logarithmic entry height of a matrix, the logarithm of `Matrix.mulHeight`. -/
+/-- The logarithmic entry height of a matrix, the logarithm of {name}`Matrix.mulHeight`. -/
 noncomputable def logHeight [Finite m] [Finite n] (A : Matrix m n K) : ℝ := Real.log A.mulHeight
 
 variable [Finite m] [Finite n]
 
-/-- The finite enumeration in `Matrix.mulHeight` gives the projective height of the original
+/-- The finite enumeration in {name}`Matrix.mulHeight` gives the projective height of the original
 entry tuple, so its value is independent of that enumeration. -/
 theorem mulHeight_def (A : Matrix m n K) :
     A.mulHeight = Height.mulHeight fun q : m × n ↦ A q.1 q.2 := by
@@ -136,7 +149,7 @@ theorem logHeight_neg (A : Matrix m n K) : (-A).logHeight = A.logHeight := by
   simp [logHeight_eq_log_mulHeight]
 
 /-- The entry height does not change under reindexing the rows and the columns along
-equivalences, in particular under `Matrix.reindex`. -/
+equivalences, in particular under {name}`Matrix.reindex`. -/
 @[simp]
 theorem mulHeight_submatrix_equiv [Finite m'] [Finite n'] (A : Matrix m n K)
     (e₁ : m' ≃ m) (e₂ : n' ≃ n) :
@@ -208,21 +221,21 @@ theorem logHeight_smul (A : Matrix m n K) {c : K} (hc : c ≠ 0) :
 
 end Defs
 
-/-- The projective entry height `A.mulHeight` is at most the product of the scalar heights
-`Height.mulHeight₁ (A i j)` of the entries. -/
+/-- The projective entry height {lean}`A.mulHeight` is at most the product of the scalar heights
+{name}`Height.mulHeight₁` $`(A(i, j))` of the entries. -/
 theorem mulHeight_le_prod_mulHeight₁ {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n K) :
     A.mulHeight ≤ ∏ i, ∏ j, Height.mulHeight₁ (A i j) := by
   rw [mulHeight_def, ← Fintype.prod_prod_type' (fun i j ↦ Height.mulHeight₁ (A i j))]
   exact Height.mulHeight_le_prod_mulHeight₁ _
 
-/-- The projective logarithmic entry height `A.logHeight` is at most the sum of the scalar
-logarithmic heights `Height.logHeight₁ (A i j)` of the entries. -/
+/-- The projective logarithmic entry height {lean}`A.logHeight` is at most the sum of the scalar
+logarithmic heights {name}`Height.logHeight₁` $`(A(i, j))` of the entries. -/
 theorem logHeight_le_sum_logHeight₁ {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n K) :
     A.logHeight ≤ ∑ i, ∑ j, Height.logHeight₁ (A i j) := by
   rw [logHeight_def, ← Fintype.sum_prod_type' (fun i j ↦ Height.logHeight₁ (A i j))]
   exact Height.logHeight_le_sum_logHeight₁ _
 
-/-- The identity matrix has entry height one: its nonzero entries all equal `1`. -/
+/-- The identity matrix has entry height one: its nonzero entries all equal $`1`. -/
 @[simp]
 theorem mulHeight_one {n : Type*} [Finite n] [DecidableEq n] :
     (1 : Matrix n n K).mulHeight = 1 := by
@@ -262,9 +275,9 @@ end Relative
 
 section Products
 
-/-- The entries of `A * B` are the values at the all-ones vector of the linear map with
-coefficients `A i j * B j k`, the pointwise product of two subtuples of the entries of `A` and of
-`B`. -/
+/-- The entries of $`A \cdot B` are the values at the all-ones vector of the linear map with
+coefficients $`A(i, j) \cdot B(j, k)`, the pointwise product of two subtuples of the entries of
+{lean}`A` and of {lean}`B`. -/
 private theorem mul_entries_eq_linearMap_apply {K m n p : Type*} [MulOneClass K] [AddCommMonoid K]
     [Fintype n] (A : Matrix m n K) (B : Matrix n p K) :
     (fun q : m × p ↦ (A * B) q.1 q.2) = fun q ↦ ∑ j,
@@ -275,9 +288,9 @@ private theorem mul_entries_eq_linearMap_apply {K m n p : Type*} [MulOneClass K]
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {m n p : Type*}
 
-/-- The pointwise product of the subtuples of the entries of `A` and of `B` appearing in
-`mul_entries_eq_linearMap_apply` has height at most the product of the entry heights of `A` and
-`B`. -/
+/-- The pointwise product of the subtuples of the entries of {lean}`A` and of {lean}`B` appearing in
+{name}`mul_entries_eq_linearMap_apply` has height at most the product of the entry heights of
+{lean}`A` and {lean}`B`. -/
 private theorem mulHeight_mul_entries_le [Finite m] [Finite n] [Finite p] (A : Matrix m n K)
     (B : Matrix n p K) :
     Height.mulHeight ((fun q : (m × p) × n ↦ A q.1.1 q.2) * fun q : (m × p) × n ↦ B q.2 q.1.2) ≤
@@ -288,9 +301,9 @@ private theorem mulHeight_mul_entries_le [Finite m] [Finite n] [Finite p] (A : M
     (mulHeight_comp_le (fun q : (m × p) × n ↦ (q.2, q.1.2)) fun q : n × p ↦ B q.1 q.2)
     (Height.mulHeight_pos _).le (Height.mulHeight_pos _).le
 
-/-- **The entry height of a matrix product.** For a nonempty inner index type `n`, the entry
-height of `A * B` is at most `(#n) ^ totalWeight K` times the product of the entry heights of `A`
-and `B`. -/
+/-- *The entry height of a matrix product.* For a nonempty inner index type {lean}`n`, the entry
+height of $`A \cdot B` is at most $`(\#n)^{\operatorname{totalWeight}(K)}` times the product of the
+entry heights of {lean}`A` and {lean}`B`. -/
 theorem mulHeight_mul_le [Finite m] [Fintype n] [Nonempty n] [Finite p] (A : Matrix m n K)
     (B : Matrix n p K) :
     (A * B).mulHeight ≤ Nat.card n ^ totalWeight K * A.mulHeight * B.mulHeight := by
@@ -306,8 +319,8 @@ theorem mulHeight_mul_le [Finite m] [Fintype n] [Nonempty n] [Finite p] (A : Mat
         rw [Height.mulHeight_one, mul_one, mul_assoc]
         exact mul_le_mul_of_nonneg_left hc hpos
 
-/-- The logarithmic form of `Matrix.mulHeight_mul_le`. It needs no nonemptiness hypothesis,
-because `Real.log 0 = 0`. -/
+/-- The logarithmic form of {name}`Matrix.mulHeight_mul_le`. It needs no nonemptiness hypothesis,
+because {lean}`Real.log 0 = 0`. -/
 theorem logHeight_mul_le [Finite m] [Fintype n] [Finite p] (A : Matrix m n K) (B : Matrix n p K) :
     (A * B).logHeight ≤ totalWeight K * Real.log (Nat.card n) + A.logHeight + B.logHeight := by
   let x : (m × p) × n → K := fun q ↦ A q.1.1 q.2
@@ -328,10 +341,10 @@ theorem logHeight_mul_le [Finite m] [Fintype n] [Finite p] (A : Matrix m n K) (B
         rw [Height.logHeight_one, add_zero, add_assoc]
         exact add_le_add le_rfl hc
 
-/-- **The height of a matrix-vector product.** The logarithmic height of `A *ᵥ x` is at most the
-sum of the logarithmic entry height of `A` and the logarithmic height of `x`, up to
-`totalWeight K * log #n`. This is `Height.logHeight_linearMap_apply_le` for the linear map with
-matrix `A`. -/
+/-- *The height of a matrix-vector product.* The logarithmic height of {lean}`A *ᵥ x` is at most the
+sum of the logarithmic entry height of {lean}`A` and the logarithmic height of {lean}`x`, up to
+$`\operatorname{totalWeight}(K) \cdot \log \#n`. This is {name}`Height.logHeight_linearMap_apply_le`
+for the linear map with matrix {lean}`A`. -/
 theorem logHeight_mulVec_le [Finite m] [Fintype n] (A : Matrix m n K) (x : n → K) :
     Height.logHeight (A *ᵥ x) ≤
       totalWeight K * Real.log (Nat.card n) + A.logHeight + Height.logHeight x := by
@@ -341,8 +354,9 @@ theorem logHeight_mulVec_le [Finite m] [Fintype n] (A : Matrix m n K) (x : n →
   rw [h, logHeight_def]
   exact logHeight_linearMap_apply_le (fun q : m × n ↦ A q.1 q.2) x
 
-/-- **The height of a matrix-vector product, from below.** If `B * A = 1`, then `x ↦ A *ᵥ x`
-lowers logarithmic height by at most `totalWeight K * log #m + B.logHeight`. -/
+/-- *The height of a matrix-vector product, from below.* If $`B \cdot A = 1`, then
+{lean}`fun x ↦ A *ᵥ x` lowers logarithmic height by at most
+$`\operatorname{totalWeight}(K) \cdot \log \#m + \operatorname{logHeight}(B)`. -/
 theorem logHeight_le_logHeight_mulVec_add [Fintype m] [Fintype n] [DecidableEq n]
     {A : Matrix m n K} {B : Matrix n m K} (hBA : B * A = 1) (x : n → K) :
     Height.logHeight x ≤
@@ -351,11 +365,12 @@ theorem logHeight_le_logHeight_mulVec_add [Fintype m] [Fintype n] [DecidableEq n
   rw [mulVec_mulVec, hBA, one_mulVec] at h
   linarith
 
-/-- **Linear coordinate changes move heights boundedly.** If `B * A = 1`, then `x ↦ A *ᵥ x`
-changes logarithmic height by at most the larger of `totalWeight K * log #n + A.logHeight` and
-`totalWeight K * log #m + B.logHeight`. The bound depends on `A` and `B` only through their entry
-heights, which over a number field scale with the degree of a field extension, as `totalWeight`
-does. -/
+/-- *Linear coordinate changes move heights boundedly.* If $`B \cdot A = 1`, then
+{lean}`fun x ↦ A *ᵥ x` changes logarithmic height by at most the larger of
+$`\operatorname{totalWeight}(K) \cdot \log \#n + \operatorname{logHeight}(A)` and
+$`\operatorname{totalWeight}(K) \cdot \log \#m + \operatorname{logHeight}(B)`. The bound depends on
+{lean}`A` and {lean}`B` only through their entry heights, which over a number field scale with the
+degree of a field extension, as {name}`totalWeight` does. -/
 theorem abs_logHeight_mulVec_sub_le [Fintype m] [Fintype n] [DecidableEq n]
     {A : Matrix m n K} {B : Matrix n m K} (hBA : B * A = 1) (x : n → K) :
     |Height.logHeight (A *ᵥ x) - Height.logHeight x| ≤
@@ -373,13 +388,13 @@ section Absolute
 
 variable {m n : Type*} [Finite m] [Finite n] {F : Type*} [Field F] [CharZero F]
 
-/-- The absolute multiplicative entry height of a matrix in characteristic zero. It is the
-absolute projective height of the entry tuple, with value one when some entry is transcendental.
-Over number fields, `absMulHeight_eq_rpow` computes it as a degree root of the relative height. -/
+/-- The absolute multiplicative entry height of a matrix in characteristic zero. It is the absolute
+projective height of the entry tuple, with value one when some entry is transcendental. Over number
+fields, {forward}`absMulHeight_eq_rpow` computes it as a degree root of the relative height. -/
 noncomputable def absMulHeight (A : Matrix m n F) : ℝ :=
   TauCeti.absoluteProjectiveTupleHeight fun q : m × n ↦ A q.1 q.2
 
-/-- The absolute logarithmic entry height, the logarithm of `Matrix.absMulHeight`. -/
+/-- The absolute logarithmic entry height, the logarithm of {name}`Matrix.absMulHeight`. -/
 noncomputable def absLogHeight (A : Matrix m n F) : ℝ := Real.log A.absMulHeight
 
 /-- Absolute logarithmic entry height is the logarithm of absolute multiplicative entry height. -/
@@ -625,9 +640,9 @@ theorem absLogHeight_eq_div (A : Matrix m n F) :
   rw [absLogHeight, absMulHeight_eq_rpow, Real.log_rpow A.mulHeight_pos,
     logHeight_eq_log_mulHeight, inv_mul_eq_div]
 
-/-- **Entry heights in an extension.** For an extension of number fields `L / F`, the entry
-height of a matrix over `F`, computed over `L`, is its entry height over `F` raised to the degree
-`[L : F]`. -/
+/-- *Entry heights in an extension.* For an extension of number fields $`L / F`, the entry height of
+a matrix over {lean}`F`, computed over {lean}`L`, is its entry height over {lean}`F` raised to the
+degree $`[L : F]`. -/
 @[simp]
 theorem mulHeight_map_algebraMap (A : Matrix m n F) :
     (A.map (algebraMap F L)).mulHeight = A.mulHeight ^ Module.finrank F L :=
@@ -643,14 +658,14 @@ theorem logHeight_map_algebraMap (A : Matrix m n F) :
 
 end NumberField
 
-/-! ### Integer matrices over `ℚ` -/
+/-! ### Integer matrices over $`\mathbb{Q}` -/
 
 section IntCast
 
 variable {m n : Type*} [Fintype m] [Fintype n]
 
-/-- Over `ℚ`, the entry height of an integer matrix with coprime entries is the largest absolute
-value of its entries. -/
+/-- Over $`\mathbb{Q}`, the entry height of an integer matrix with coprime entries is the largest
+absolute value of its entries. -/
 theorem mulHeight_map_intCast_eq {A : Matrix m n ℤ}
     (hA : Finset.univ.gcd (fun q : m × n ↦ A q.1 q.2) = 1) :
     (A.map ((↑) : ℤ → ℚ)).mulHeight = ((⨆ q : m × n, |A q.1 q.2| : ℤ) : ℝ) := by
@@ -664,8 +679,8 @@ theorem mulHeight_map_intCast_eq {A : Matrix m n ℤ}
     funext fun q ↦ map_apply ..
   rw [mulHeight_def, hcomp, Rat.mulHeight_eq_max_abs_of_gcd_eq_one hA]
 
-/-- Over `ℚ`, the logarithmic entry height of an integer matrix with coprime entries is the
-logarithm of the largest absolute value of its entries. -/
+/-- Over $`\mathbb{Q}`, the logarithmic entry height of an integer matrix with coprime entries is
+the logarithm of the largest absolute value of its entries. -/
 theorem logHeight_map_intCast_eq {A : Matrix m n ℤ}
     (hA : Finset.univ.gcd (fun q : m × n ↦ A q.1 q.2) = 1) :
     (A.map ((↑) : ℤ → ℚ)).logHeight = Real.log ((⨆ q : m × n, |A q.1 q.2| : ℤ) : ℝ) := by
@@ -698,7 +713,7 @@ example (L : Type*) [Field L] [NumberField L] :
       (le_ciSup_of_le (Finite.bddAbove_range _) (0, 1) (by decide))
   rw [mulHeight_map_algebraMap, h2]
 
-/-- **The constant of `Matrix.mulHeight_mul_le` is attained.** Over `ℚ`, the matrices `[1 1]`
+/-- *The constant of `Matrix.mulHeight_mul_le` is attained.* Over `ℚ`, the matrices `[1 1]`
 and `[[1, 0], [1, 1]]` have entry height `1`, and their product `[2 1]` has entry height
 `2 = 2 ^ totalWeight ℚ`. -/
 example : !![(1 : ℚ), 1].mulHeight = 1 ∧ !![(1 : ℚ), 0; 1, 1].mulHeight = 1 ∧

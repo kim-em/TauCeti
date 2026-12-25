@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Height.RationalSubspace.Basic
 public import TauCeti.Order.MarkedFlag
 
+set_option doc.verso true
+
 /-!
 # Lower bound for the norm of an integer vector at a marked time
 
@@ -25,9 +27,9 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [LinearOrder ι] {T : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)}
   {δ ρ : ℝ}
 
-/-- Suppose `F` agrees with the height under `T` on the nonzero rational subspaces
-at a marked time `t` with thresholds `δ ≤ ρ ≤ 1`. Then every nonzero integer vector
-`x` satisfies `δ / (Fintype.card ι + 1) ≤ ‖T x‖`. -/
+/-- Suppose {lean}`F` agrees with the height under {lean}`T` on the nonzero rational subspaces at a
+marked time {lean}`t` with thresholds $`\delta \le \rho \le 1`. Then every nonzero integer vector
+{lean}`x` satisfies {lean}`δ / (Fintype.card ι + 1) ≤ ‖T x‖`. -/
 theorem le_norm_of_isMarked (hδρ : δ ≤ ρ) (hρ : ρ ≤ 1)
     {F : Submodule ℝ (ι → ℝ) → ℝ → ℝ} {t : ℝ}
     (h : TauCeti.IsMarked (rationalSubspaces ι) F δ ρ t)

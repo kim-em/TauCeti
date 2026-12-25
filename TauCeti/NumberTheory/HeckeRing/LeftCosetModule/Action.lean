@@ -9,38 +9,41 @@ public import TauCeti.NumberTheory.HeckeRing.LeftCosetModule.Basic
 public import TauCeti.NumberTheory.HeckeRing.Associativity
 
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the Hecke ring on the left-coset module
 
-The scalar operations of `LeftCosetModule` (defined with the module itself) satisfy the
-compatibility law of [Shimura][shimura1971], Proposition 3.4: acting by a convolution
-product is acting by its factors in sequence. Since `HgH` sends `βH` to `Σᵢ βσᵢgH` by right
-multiplication, this is a **right** action, encoded per Mathlib convention as a left action
-of the opposite ring `(𝕋 Δ H R)ᵐᵒᵖ` — so the compatibility law is `mul_smul` there, and the
-operations become a genuine `Module`.
+The scalar operations of {name}`LeftCosetModule` (defined with the module itself) satisfy the
+compatibility law of {cite "shimura1971"}[Shimura], Proposition 3.4: acting by a convolution product
+is acting by its factors in sequence. Since $`HgH` sends $`\beta H` to $`\sum_i \beta \sigma_i g H`
+by right multiplication, this is a *right* action, encoded per Mathlib convention as a left action
+of the opposite ring $`(\mathbb{T} \Delta H R)^{mop}` — so the compatibility law is {name}`mul_smul`
+there, and the operations become a genuine {name}`Module`.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/AbstractHeckeRing/Module.lean`, Chris Birkbeck,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), on top of the
+Ported from the AINTLIB LeanModularForms project
+(file LeanModularForms/HeckeRIngs/AbstractHeckeRing/Module.lean, Chris Birkbeck,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), on top of the
 coset vocabulary vendored from mathlib4 PR
 [#41253](https://github.com/leanprover-community/mathlib4/pull/41253).
 
 ## Main results
 
-* `LeftCosetModule.instModuleMulOpposite`: the opposite Hecke ring acts on the left-coset
-  module — Shimura's right action through the standard `Module` API.
-* `LeftCosetModule.instIsScalarTowerMulOpposite`,
-  `LeftCosetModule.instSMulCommClassMulOpposite`: the scalar operations are homogeneous in,
+* {forward}`LeftCosetModule.instModuleMulOpposite`: the opposite Hecke ring acts on the left-coset
+  module — Shimura's right action through the standard {name}`Module` API.
+* {forward}`LeftCosetModule.instIsScalarTowerMulOpposite`,
+  {forward}`LeftCosetModule.instSMulCommClassMulOpposite`: the scalar operations are homogeneous in,
   and commute with, the coefficients.
-* `HeckeCoset.card_filter_smulOrbit_eq_multiplicity`: Shimura's pair count, the
+* {forward}`HeckeCoset.card_filter_smulOrbit_eq_multiplicity`: Shimura's pair count, the
   combinatorial core of the compatibility law and the public bridge from iterated coset orbits
   to the Hecke ring's structure constants.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Chapter 3.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Chapter 3.
 -/
 
 public section
@@ -57,9 +60,9 @@ open scoped HeckeCosetModule
 
 variable [IsHeckeTriple Δ H H] {R : Type*} [CommSemiring R]
 
-/-- The scalar operations are `R`-homogeneous in the Hecke-ring argument; over the
-opposite-ring encoding the scalar crosses the reversed product, so commutativity of `R` is
-required. Packaged as `instIsScalarTowerMulOpposite`. -/
+/-- The scalar operations are {lean}`R`-homogeneous in the Hecke-ring argument; over the
+opposite-ring encoding the scalar crosses the reversed product, so commutativity of {lean}`R` is
+required. Packaged as {forward}`instIsScalarTowerMulOpposite`. -/
 private lemma op_smul_assoc (r : R) (t : 𝕋 Δ H R) (m : LeftCosetModule Δ H R) :
     MulOpposite.op (r • t) • m = r • (MulOpposite.op t • m) := by
   classical
@@ -74,8 +77,8 @@ private lemma op_smul_assoc (r : R) (t : 𝕋 Δ H R) (m : LeftCosetModule Δ H 
       rw [Finsupp.smul_single, smul_eq_mul]
       exact congrArg _ (mul_left_comm _ _ _)
 
-/-- The scalar tower `R → (𝕋 Δ H R)ᵐᵒᵖ → LeftCosetModule Δ H R`: the canonical form of the
-`R`-homogeneity of the scalar operations. -/
+/-- The scalar tower {lean}`R → (𝕋 Δ H R)ᵐᵒᵖ → LeftCosetModule Δ H R`: the canonical form of the
+{lean}`R`-homogeneity of the scalar operations. -/
 noncomputable instance instIsScalarTowerMulOpposite :
     IsScalarTower R (𝕋 Δ H R)ᵐᵒᵖ (LeftCosetModule Δ H R) where
   smul_assoc r t m := by
@@ -92,8 +95,8 @@ open scoped HeckeCosetModule
 
 variable [IsHeckeTriple Δ H H] {R : Type*} [Semiring R]
 
-/-- The scalar operations commute with the `R`-scalars of the module argument. Packaged as
-`instSMulCommClassMulOpposite`. -/
+/-- The scalar operations commute with the {lean}`R`-scalars of the module argument. Packaged as
+{forward}`instSMulCommClassMulOpposite`. -/
 private lemma op_smul_comm (r : R) (t : 𝕋 Δ H R) (m : LeftCosetModule Δ H R) :
     MulOpposite.op t • (r • m) = r • (MulOpposite.op t • m) := by
   classical
@@ -107,8 +110,8 @@ private lemma op_smul_comm (r : R) (t : 𝕋 Δ H R) (m : LeftCosetModule Δ H R
     rw [Finsupp.smul_single, smul_eq_mul]
     exact congrArg _ (mul_assoc _ _ _)
 
-/-- The scalar operations of the opposite Hecke ring commute with the `R`-scalars: the
-canonical `SMulCommClass` form. -/
+/-- The scalar operations of the opposite Hecke ring commute with the {lean}`R`-scalars: the
+canonical {name}`SMulCommClass` form. -/
 noncomputable instance instSMulCommClassMulOpposite :
     SMulCommClass (𝕋 Δ H R)ᵐᵒᵖ R (LeftCosetModule Δ H R) where
   smul_comm t r m := by
@@ -216,7 +219,7 @@ variable [IsHeckeTriple Δ H H]
 
 open Classical in
 /-- The orbit elements counted by the filtered pair count correspond bijectively to the
-decomposition classes in the one-sided formula for `DoubleCoset.multiplicity`. -/
+decomposition classes in the one-sided formula for {name}`DoubleCoset.multiplicity`. -/
 private theorem card_filter_smulOrbit_eq_card_decomp (g₁ g₂ β ξ : Δ) :
     ((smulOrbit H g₁ β).filter fun i ↦ mk ⊥ H ξ ∈ smulOrbit H g₂ i.rep).card =
       Nat.card {i : DecompQuotient H H (g₁ : G) |
@@ -231,13 +234,13 @@ private theorem card_filter_smulOrbit_eq_card_decomp (g₁ g₂ β ξ : Δ) :
   exact Iff.rfl
 
 open Classical in
-/-- **Shimura's pair count** (the heart of Proposition 3.4): the number of cosets in the
-orbit of `g₁` on `βH` whose `g₂`-orbit contains the coset `ξH` is the multiplicity of the
-double coset of `β⁻¹ * ξ` in the product `Hg₁H * Hg₂H`.
+/-- *Shimura's pair count* (the heart of Proposition 3.4): the number of cosets in the orbit of
+{lean}`g₁` on $`\beta H` whose {lean}`g₂`-orbit contains the coset $`\xi H` is the multiplicity of
+the double coset of $`\beta^{-1} \cdot \xi` in the product $`H g_1 H \cdot H g_2 H`.
 
-This is the pointwise bridge between the iterated orbit enumeration `smulOrbit` — the left
-cosets `βσᵢg₁H` through which the Hecke ring acts — and the pair count defining
-`DoubleCoset.multiplicity`. In particular, it is the count needed to regroup a composite of
+This is the pointwise bridge between the iterated orbit enumeration {name}`smulOrbit` — the left
+cosets $`\beta \sigma_i g_1 H` through which the Hecke ring acts — and the pair count defining
+{name}`DoubleCoset.multiplicity`. In particular, it is the count needed to regroup a composite of
 two orbit sums by its output coset. -/
 theorem card_filter_smulOrbit_eq_multiplicity (g₁ g₂ β ξ : Δ) :
     ((smulOrbit H g₁ β).filter fun i ↦ mk ⊥ H ξ ∈ smulOrbit H g₂ i.rep).card =
@@ -245,7 +248,7 @@ theorem card_filter_smulOrbit_eq_multiplicity (g₁ g₂ β ξ : Δ) :
   rw [card_filter_smulOrbit_eq_card_decomp, multiplicity_eq_card_filter]
 
 /-- Iterated orbit membership factors through a single orbit at the original base: the
-witnessing double coset is that of `β⁻¹ · x.rep`. -/
+witnessing double coset is that of {lean}`(β : G)⁻¹ * ((x.rep : Δ) : G)`. -/
 private lemma exists_orbit_of_mem_orbit_orbit {g₁ g₂ β : Δ} {x i : HeckeCoset Δ ⊥ H}
     (hi : i ∈ smulOrbit H g₁ β) (hx : x ∈ smulOrbit H g₂ i.rep) :
     ∃ D₀ : HeckeCoset Δ H H, x ∈ smulOrbit H D₀.rep β := by
@@ -281,7 +284,7 @@ open scoped HeckeCosetModule Pointwise
 variable [IsHeckeTriple Δ H H] {R : Type*} [Semiring R]
 
 open Classical in
-/-- **The compatibility law on basis elements** (Shimura, Proposition 3.4, single case):
+/-- *The compatibility law on basis elements* (Shimura, Proposition 3.4, single case):
 acting by a product of two basis elements is acting by them in sequence. -/
 private lemma single_mul_smul_single (D₁ D₂ : HeckeCoset Δ H H) (q : HeckeCoset Δ ⊥ H)
     (a b c : R) :
@@ -319,7 +322,7 @@ private lemma single_mul_smul_single (D₁ D₂ : HeckeCoset Δ H H) (q : HeckeC
         h (exists_orbit_of_mem_orbit_orbit hi hpi)
     rw [hzero, hempty, Finset.card_empty, zero_nsmul]
 
-/-- **The compatibility law of the left-coset action** (Shimura, Proposition 3.4): acting
+/-- *The compatibility law of the left-coset action* (Shimura, Proposition 3.4): acting
 by a convolution product is acting by its factors in sequence. -/
 private theorem mul_smul' (f g : 𝕋 Δ H R) (m : LeftCosetModule Δ H R) :
     MulOpposite.op (f * g) • m = MulOpposite.op g • (MulOpposite.op f • m) := by
@@ -339,8 +342,8 @@ private theorem mul_smul' (f g : 𝕋 Δ H R) (m : LeftCosetModule Δ H R) :
         rw [mul_add, MulOpposite.op_add, MulOpposite.op_add, add_smul, add_smul, h₁, h₂]
       | hsingle D₂ b => exact single_mul_smul_single D₁ D₂ q a b c
 
-/-- The orbit of the identity double coset is the singleton of the base coset: `H·1·H = H`
-decomposes into a single left coset, which absorbs into `βH`. -/
+/-- The orbit of the identity double coset is the singleton of the base coset: $`H\cdot1\cdot H = H`
+decomposes into a single left coset, which absorbs into $`\beta H`. -/
 private lemma smulOrbit_one_rep (q : HeckeCoset Δ ⊥ H) :
     smulOrbit H (1 : HeckeCoset Δ H H).rep q.rep = {q} := by
   classical
@@ -377,9 +380,9 @@ private lemma one_smul_single (q : HeckeCoset Δ ⊥ H) (c : R) :
   rw [HeckeCosetModule.one_def, single_smul_single, smulOrbit_one_rep,
     Finset.sum_singleton, mul_one]
 
-/-- **The left-coset module is a module over the opposite Hecke ring** (Shimura,
+/-- *The left-coset module is a module over the opposite Hecke ring* (Shimura,
 Propositions 3.2 and 3.4): the scalar operations of the defining file, packaged with the
-unit and compatibility laws through the standard `Module` API. -/
+unit and compatibility laws through the standard {name}`Module` API. -/
 noncomputable instance instModuleMulOpposite :
     Module (𝕋 Δ H R)ᵐᵒᵖ (LeftCosetModule Δ H R) where
   one_smul m := by

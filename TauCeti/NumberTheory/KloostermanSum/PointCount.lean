@@ -11,21 +11,24 @@ public import TauCeti.NumberTheory.AddCharacter.LiftTrace
 public import TauCeti.NumberTheory.MulChar.LiftNorm
 import TauCeti.FieldTheory.Finite.ArtinSchreier
 import TauCeti.NumberTheory.MulChar.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point count for the Kloosterman family
 
-Over an extension of a finite field of cardinality `q`, the equation `y ^ q - y = c` has
-`q` solutions if `c` has trace zero, and none otherwise. Additive and multiplicative character
+Over an extension of a finite field of cardinality $`q`, the equation $`y^q - y = c` has
+$`q` solutions if $`c` has trace zero, and none otherwise. Additive and multiplicative character
 orthogonality express the associated curve count as a sum of twisted Kloosterman sums.
 The identity holds in a coefficient domain containing enough roots of unity for the characters
-of the quotient of the units by their `d`-th powers.
+of the quotient of the units by their $`d`-th powers.
 
 ## References
 
-* A. Weil, *On some exponential sums*, Proc. Nat. Acad. Sci. USA 34 (1948), 204–207.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 11, §11.7.
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Chapter 5, §5.5.
+* A. Weil, _On some exponential sums_, Proc. Nat. Acad. Sci. USA 34 (1948), 204–207.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 11, §11.7.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Chapter 5, §5.5.
 -/
 
 public section
@@ -38,8 +41,8 @@ variable {F E : Type*} [Field F] [Fintype F] [Field E] [Finite E] [Algebra F E]
   {R : Type*} [CommRing R] [IsDomain R]
 
 open scoped Classical in
-/-- Counting `y ^ q - y = a z ^ d + b z ^ (-d)` over the nonzero `z` gives a sum
-of Kloosterman sums, with additive characters from `F` and `d`-torsion twists on `E`. -/
+/-- Counting $`y^q - y = a z^d + b z^{-d}` over the nonzero $`z` gives a sum of Kloosterman sums,
+with additive characters from {lean}`F` and {lean}`d`-torsion twists on {lean}`E`. -/
 theorem natCard_sigma_pow_card_sub_eq_sum_kloostermanSum [Fintype (MulChar E R)]
     {ψ : AddChar F R} (hψ : ψ ≠ 1) (a b : E) (d : ℕ)
     [HasEnoughRootsOfUnity R (Monoid.exponent (Eˣ ⧸ (powMonoidHom d : Eˣ →* Eˣ).range))] :
@@ -58,8 +61,8 @@ theorem natCard_sigma_pow_card_sub_eq_sum_kloostermanSum [Fintype (MulChar E R)]
     (fun x : Eˣ ↦ ψ (t * Algebra.trace F E (a * ↑x + b * ↑x⁻¹)))
 
 open scoped Classical in
-/-- If `d ∣ #F - 1`, all twists in the curve count come from `F` by the norm. The trivial
-additive character contributes the constant term `#E - 1`. -/
+/-- If {forward_lean}`d ∣ #F - 1`, all twists in the curve count come from {lean}`F` by the norm.
+The trivial additive character contributes the constant term {forward_lean}`#E - 1`. -/
 theorem natCard_sigma_pow_card_sub_eq_sum_kloostermanSum_liftNorm [Fintype (MulChar F R)]
     {ψ : AddChar F R} (hψ : ψ ≠ 1) (a b : E) {d : ℕ} (hd : d ∣ Nat.card F - 1)
     [HasEnoughRootsOfUnity R (Monoid.exponent (Eˣ ⧸ (powMonoidHom d : Eˣ →* Eˣ).range))] :

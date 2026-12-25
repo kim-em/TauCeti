@@ -9,27 +9,31 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
 public import TauCeti.NumberTheory.IntegralLattice.Mass
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.SmallRankUnimodular
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.WeylGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The genus of `E₈`
+# The genus of $`E_8`
 
-The genus of the root lattice `E₈` has a single class, because `E₈` is the only positive definite
-even unimodular lattice of rank eight
-(`TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`). So its class
-number is `1` and the mass of its genus is the reciprocal `1 / 696729600` of the order of its
-isometry group (`TauCeti.IntegralLattice.card_isometry_typeE₈RootLattice`).
+The genus of the root lattice $`E_8` has a single class, because $`E_8` is the only positive
+definite even unimodular lattice of rank eight
+({name}`TauCeti.IntegralLattice.IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`). So its
+class number is $`1` and the mass of its genus is the reciprocal $`1 / 696729600` of the order of
+its isometry group ({name}`TauCeti.IntegralLattice.card_isometry_typeE₈RootLattice`).
 
 ## Main results
 
-* `TauCeti.IntegralLattice.genusClasses_typeE₈RootLattice`: the genus of `E₈` is the single class
-  of `E₈`.
-* `TauCeti.IntegralLattice.classNumber_typeE₈RootLattice`: the class number of `E₈` is `1`.
-* `TauCeti.IntegralLattice.mass_typeE₈RootLattice`: the mass of the genus of `E₈` is
-  `1 / 696729600`.
+* {forward}`TauCeti.IntegralLattice.genusClasses_typeE₈RootLattice`: the genus of $`E_8` is the
+  single class of $`E_8`.
+* {forward}`TauCeti.IntegralLattice.classNumber_typeE₈RootLattice`: the class number of $`E_8` is
+  $`1`.
+* {forward}`TauCeti.IntegralLattice.mass_typeE₈RootLattice`: the mass of the genus of $`E_8` is
+  $`1 / 696729600`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §8.1, and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §8.1, and
   Chapter 16, §1.
 -/
 
@@ -37,8 +41,8 @@ public section
 
 namespace TauCeti.IntegralLattice
 
-/-- **The genus of `E₈` is a single class.** A lattice in the genus of `E₈` is positive definite,
-even and unimodular of rank eight, hence isometric to `E₈`. -/
+/-- *The genus of $`E_8` is a single class.* A lattice in the genus of $`E_8` is positive definite,
+even and unimodular of rank eight, hence isometric to $`E_8`. -/
 theorem genusClasses_typeE₈RootLattice :
     typeE₈RootLattice.genusClasses = {typeE₈RootLattice.isometryClass} := by
   ext c
@@ -54,12 +58,12 @@ theorem genusClasses_typeE₈RootLattice :
     exact isUnit_one
   · rw [← h.finrank_eq, typeE₈RootLattice.finrank_carrier, Module.finrank_fin_fun]
 
-/-- The class number of `E₈` is `1`. -/
+/-- The class number of $`E_8` is $`1`. -/
 @[simp]
 theorem classNumber_typeE₈RootLattice : typeE₈RootLattice.classNumber = 1 := by
   rw [classNumber_def, genusClasses_typeE₈RootLattice, Nat.card_unique]
 
-/-- **The mass of the genus of `E₈` is `1 / 696729600`**, the reciprocal order of the isometry
+/-- *The mass of the genus of $`E_8` is $`1 / 696729600`*, the reciprocal order of the isometry
 group of its single class. -/
 @[simp]
 theorem mass_typeE₈RootLattice : typeE₈RootLattice.mass = 696729600⁻¹ := by

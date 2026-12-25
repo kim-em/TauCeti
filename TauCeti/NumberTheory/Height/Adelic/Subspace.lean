@@ -9,57 +9,62 @@ public import TauCeti.LinearAlgebra.Matrix.Compound
 public import TauCeti.NumberTheory.Height.Adelic.Basic
 public import TauCeti.NumberTheory.Height.Arakelov.Subspace.Basic
 import TauCeti.NumberTheory.Height.Arakelov.Subspace.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adelic heights of subspaces
 
-Let `K` be a number field, `A` a square matrix with entries in the adele ring `𝔸_K` and `L / K` a
-finite extension. The **adelic height** of a subspace `U ⊆ L^ι` of dimension `p` is the adelic
-height (`Matrix.adelicHeight`) of a Plücker vector of `U` for the matrix `Λ^p A` of the `p × p`
-minors of `A`, the `p`-th compound matrix `A.compound p`, which is the action of `A` on Plücker
-coordinates:
+Let $`K` be a number field, $`A` a square matrix with entries in the adele ring $`\mathbb{A}_K` and
+$`L / K` a finite extension. The *adelic height* of a subspace $`U \subseteq L^{\iota}` of dimension
+$`p` is the adelic height ({name}`Matrix.adelicHeight`) of a Plücker vector of $`U` for the matrix
+$`\Lambda^p A` of the $`p \times p` minors of $`A`, the $`p`-th compound matrix
+{name}`Matrix.compound` of $`A` and $`p`, which is the action of $`A` on Plücker coordinates:
 
-```text
-adelicSubspaceHeight A U = adelicHeight (Λ^p A) (b₁ ∧ ⋯ ∧ b_p)
-```
+$$`\operatorname{adelicSubspaceHeight}(A, U) =
+  \operatorname{adelicHeight}(\Lambda^p A,\ b_1 \wedge \cdots \wedge b_p)`
 
-for a basis `b` of `U`. For `A ∈ GL_n(𝔸_K)` the value does not depend on the basis: two Plücker
-vectors of `U` differ by a nonzero scalar, which the product formula of `L` removes. This is the
-subspace height `H_A(U)` of Roy and Thunder's absolute Siegel lemma, through which the degree of a
-subbundle of a Hermitian vector bundle over `𝓞 K` is read.
+for a basis $`b` of $`U`. For $`A \in \operatorname{GL}_n(\mathbb{A}_K)` the value does not depend
+on the basis: two Plücker vectors of $`U` differ by a nonzero scalar, which the product formula of
+$`L` removes. This is the subspace height $`H_A(U)` of Roy and Thunder's absolute Siegel lemma,
+through which the degree of a subbundle of a Hermitian vector bundle over $`\mathcal{O} K` is read.
 
-The elementary properties of these heights are proved here. At `A = 1` the adelic height of a
-subspace of `L^ι` is its absolute Euclidean height `Submodule.subspaceHeight`, also when the
-subspace is defined over `K`. The zero subspace has height `1`. For invertible `A`, a line has the
-height of a vector spanning it, and the height transforms under a change of basis `g ∈ GL_n(K)` by
-`H_{A g}(U) = H_A(g U)`. The whole space has height
-`|det A|_𝔸 = ∏_v |det A_v|_v ^ (w_v)`, the idele norm of `det A` raised to the power `1 / [K : ℚ]`,
-whatever `L`.
+The elementary properties of these heights are proved here. At $`A = 1` the adelic height of a
+subspace of $`L^{\iota}` is its absolute Euclidean height {name}`Submodule.subspaceHeight`, also
+when the subspace is defined over $`K`. The zero subspace has height $`1`. For invertible $`A`, a
+line has the height of a vector spanning it, and the height transforms under a change of basis
+$`g \in \operatorname{GL}_n(K)` by $`H_{A g}(U) = H_A(g U)`. The whole space has height
+$`|\det A|_{\mathbb{A}} = \prod_v |\det A_v|_v^{w_v}`, the idele norm of $`\det A` raised to the
+power $`1 / [K : \mathbb{Q}]`, whatever $`L`.
 
 ## Main definitions
 
-* `Matrix.adelicSubspaceHeight A U`: the adelic height of a subspace `U ⊆ L^ι` for an adelic
-  matrix `A` over `K`.
+* {forward}`Matrix.adelicSubspaceHeight` $`A` $`U`: the adelic height of a subspace
+  $`U \subseteq L^{\iota}` for an adelic matrix $`A` over $`K`.
 
 ## Main results
 
-* `Matrix.adelicSubspaceHeight_eq_adelicHeight_plucker`: for `A` invertible the height is computed
-  by the Plücker coordinates of any basis of `U`, and
-  `Matrix.adelicSubspaceHeight_span_range` by those of any linearly independent family spanning `U`.
-* `Matrix.adelicSubspaceHeight_one`, `Matrix.adelicSubspaceHeight_one_span_image_algebraMap`: for
-  `A = 1` the height is the absolute Euclidean height `Submodule.subspaceHeight`, over `L` and for
-  subspaces defined over `K`.
-* `Matrix.adelicSubspaceHeight_bot`: the zero subspace has height `1`.
-* `Matrix.adelicSubspaceHeight_span_singleton`: for `A` invertible the line spanned by `x ≠ 0` has
-  height `Matrix.adelicHeight A x`.
-* `Matrix.adelicSubspaceHeight_mul_map_algebraMap`: change of basis, `H_{A g}(U) = H_A(g U)` for
-  `A` invertible and `g ∈ GL_n(K)`.
-* `Matrix.GeneralLinearGroup.adelicSubspaceHeight_top`: the whole space has height `|det A|_𝔸`.
+* {forward}`Matrix.adelicSubspaceHeight_eq_adelicHeight_plucker`: for $`A` invertible the height is
+  computed by the Plücker coordinates of any basis of $`U`, and
+  {forward}`Matrix.adelicSubspaceHeight_span_range` by those of any linearly independent family
+  spanning $`U`.
+* {forward}`Matrix.adelicSubspaceHeight_one`,
+  {forward}`Matrix.adelicSubspaceHeight_one_span_image_algebraMap`: for $`A = 1` the height is the
+  absolute Euclidean height {name}`Submodule.subspaceHeight`, over $`L` and for subspaces defined
+  over $`K`.
+* {forward}`Matrix.adelicSubspaceHeight_bot`: the zero subspace has height $`1`.
+* {forward}`Matrix.adelicSubspaceHeight_span_singleton`: for $`A` invertible the line spanned by
+  $`x \ne 0` has height {name}`Matrix.adelicHeight` of $`A` at $`x`.
+* {forward}`Matrix.adelicSubspaceHeight_mul_map_algebraMap`: change of basis,
+  $`H_{A g}(U) = H_A(g U)` for $`A` invertible and $`g \in \operatorname{GL}_n(K)`.
+* {forward}`Matrix.GeneralLinearGroup.adelicSubspaceHeight_top`: the whole space has height
+  $`|\det A|_{\mathbb{A}}`.
 
 ## References
 
-* D. Roy and J. L. Thunder, *An absolute Siegel's lemma*, J. reine angew. Math. 476 (1996), 1–26.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* D. Roy and J. L. Thunder, _An absolute Siegel's lemma_, J. reine angew. Math. 476 (1996), 1–26.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §2.8.
 -/
 
@@ -73,16 +78,18 @@ namespace Matrix
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- The **adelic height** of a subspace `U ⊆ L^ι` for an adelic matrix `A` over `K`: the adelic
-height, for the `p`-th compound matrix of `A` (its action on Plücker coordinates, `p = dim U`), of
-the Plücker coordinates of a basis of `U`. For invertible `A` the value does not depend on the
-basis (`Matrix.adelicSubspaceHeight_eq_adelicHeight_plucker`), and the zero subspace has height
-`1` (`Matrix.adelicSubspaceHeight_bot`). -/
+/-- The *adelic height* of a subspace $`U \subseteq L^{\iota}` for an adelic matrix {lean}`A` over
+{lean}`K`: the adelic height, for the $`p`-th compound matrix of {lean}`A` (its action on Plücker
+coordinates, $`p = \dim U`), of the Plücker coordinates of a basis of {lean}`U`. For invertible
+{lean}`A` the value does not depend on the basis
+({forward}`Matrix.adelicSubspaceHeight_eq_adelicHeight_plucker`), and the zero subspace has height
+$`1` ({forward}`Matrix.adelicSubspaceHeight_bot`). -/
 noncomputable def adelicSubspaceHeight (A : Matrix ι ι (AdeleRing (𝓞 K) K))
     (U : Submodule L (ι → L)) : ℝ :=
   adelicHeight (A.compound (finrank L U)) (plucker fun i ↦ (finBasis L U i : ι → L))
 
-/-- The defining formula of `Matrix.adelicSubspaceHeight`, through the basis `Module.finBasis`. -/
+/-- The defining formula of {name}`Matrix.adelicSubspaceHeight`, through the basis
+{name}`Module.finBasis`. -/
 theorem adelicSubspaceHeight_def (A : Matrix ι ι (AdeleRing (𝓞 K) K)) (U : Submodule L (ι → L)) :
     adelicSubspaceHeight A U =
       adelicHeight (A.compound (finrank L U)) (plucker fun i ↦ (finBasis L U i : ι → L)) :=
@@ -93,9 +100,9 @@ theorem adelicSubspaceHeight_nonneg (A : Matrix ι ι (AdeleRing (𝓞 K) K))
     (U : Submodule L (ι → L)) : 0 ≤ adelicSubspaceHeight A U :=
   adelicHeight_nonneg _ _
 
-/-- **Independence of the basis.** For an invertible adelic matrix `A`, the adelic height of a
-subspace `U` is the adelic height, for the `p`-th compound matrix of `A`, of the Plücker
-coordinates of any basis of `U` indexed by `Fin p`. -/
+/-- *Independence of the basis.* For an invertible adelic matrix {lean}`A`, the adelic height of a
+subspace {lean}`U` is the adelic height, for the {lean}`p`-th compound matrix of {lean}`A`, of the
+Plücker coordinates of any basis of {lean}`U` indexed by {lean}`Fin p`. -/
 theorem adelicSubspaceHeight_eq_adelicHeight_plucker {A : Matrix ι ι (AdeleRing (𝓞 K) K)}
     (hA : IsUnit A) {U : Submodule L (ι → L)} {p : ℕ} (b : Basis (Fin p) L U) :
     adelicSubspaceHeight A U = adelicHeight (A.compound p) (plucker fun i ↦ (b i : ι → L)) := by
@@ -109,31 +116,31 @@ theorem adelicSubspaceHeight_eq_adelicHeight_plucker {A : Matrix ι ι (AdeleRin
   rw [adelicSubspaceHeight_def, ← ha, Units.smul_def,
     adelicHeight_smul_of_mul_eq_one hC _ a.ne_zero]
 
-/-- For an invertible adelic matrix `A`, the adelic height of the span of a linearly independent
-family `x` of `p` vectors is the adelic height of the Plücker coordinates of `x` for the `p`-th
-compound matrix of `A`. -/
+/-- For an invertible adelic matrix {lean}`A`, the adelic height of the span of a linearly
+independent family {lean}`x` of {lean}`p` vectors is the adelic height of the Plücker coordinates of
+{lean}`x` for the {lean}`p`-th compound matrix of {lean}`A`. -/
 theorem adelicSubspaceHeight_span_range {A : Matrix ι ι (AdeleRing (𝓞 K) K)} (hA : IsUnit A)
     {p : ℕ} {x : Fin p → ι → L} (hx : LinearIndependent L x) :
     adelicSubspaceHeight A (span L (range x)) = adelicHeight (A.compound p) (plucker x) := by
   rw [adelicSubspaceHeight_eq_adelicHeight_plucker hA (Basis.span hx)]
   simp_rw [Basis.coe_span_apply]
 
-/-- **Standard data.** For `A = 1` the adelic height of a subspace of `L^ι` is its absolute
-Euclidean height `Submodule.subspaceHeight`. -/
+/-- *Standard data.* For $`A = 1` the adelic height of a subspace of $`L^{\iota}` is its absolute
+Euclidean height {name}`Submodule.subspaceHeight`. -/
 @[simp]
 theorem adelicSubspaceHeight_one (U : Submodule L (ι → L)) :
     adelicSubspaceHeight (1 : Matrix ι ι (AdeleRing (𝓞 K) K)) U = U.subspaceHeight := by
   rw [adelicSubspaceHeight_def, compound_one, adelicHeight_one,
     subspaceHeight_eq_height2_plucker]
 
-/-- **Standard data.** For `A = 1` the adelic height of the subspace of `L^ι` spanned by a
-subspace `U` of `K^ι` is the absolute Euclidean height of `U`. -/
+/-- *Standard data.* For $`A = 1` the adelic height of the subspace of $`L^{\iota}` spanned by a
+subspace {lean}`U` of $`K^{\iota}` is the absolute Euclidean height of {lean}`U`. -/
 theorem adelicSubspaceHeight_one_span_image_algebraMap (U : Submodule K (ι → K)) :
     adelicSubspaceHeight (1 : Matrix ι ι (AdeleRing (𝓞 K) K))
         (span L ((Pi.algebraMap ι K L) '' (U : Set (ι → K)))) = U.subspaceHeight := by
   rw [adelicSubspaceHeight_one, subspaceHeight_span_image_algebraMap]
 
-/-- The zero subspace has adelic height `1`, for every adelic matrix. -/
+/-- The zero subspace has adelic height $`1`, for every adelic matrix. -/
 @[simp]
 theorem adelicSubspaceHeight_bot (A : Matrix ι ι (AdeleRing (𝓞 K) K)) :
     adelicSubspaceHeight A (⊥ : Submodule L (ι → L)) = 1 := by
@@ -142,8 +149,8 @@ theorem adelicSubspaceHeight_bot (A : Matrix ι ι (AdeleRing (𝓞 K) K)) :
   rw [adelicSubspaceHeight_def, h0, adelicHeight_one, ← subspaceHeight_eq_height2_plucker,
     subspaceHeight_bot]
 
-/-- **Lines.** For an invertible adelic matrix `A`, the line spanned by a nonzero vector `x` has
-the adelic height of `x`. -/
+/-- *Lines.* For an invertible adelic matrix {lean}`A`, the line spanned by a nonzero vector
+{lean}`x` has the adelic height of {lean}`x`. -/
 theorem adelicSubspaceHeight_span_singleton {A : Matrix ι ι (AdeleRing (𝓞 K) K)} (hA : IsUnit A)
     {x : ι → L} (hx : x ≠ 0) : adelicSubspaceHeight A (L ∙ x) = adelicHeight A x := by
   have h : adelicSubspaceHeight A (L ∙ x) = adelicHeight (A.compound 1) (plucker ![x]) := by
@@ -157,9 +164,11 @@ theorem adelicSubspaceHeight_span_singleton {A : Matrix ι ι (AdeleRing (𝓞 K
   rw [h, hpl, ← adelicHeight_reindex powersetCard.ofSingleton.symm powersetCard.ofSingleton.symm,
     reindex_ofSingleton_symm_compound]
 
-/-- **Change of basis.** For an invertible adelic matrix `A` and `g ∈ GL_n(K)`, the adelic height
-of `U` for `A g` is the adelic height of `g U` for `A`; equivalently,
-`H_{A g}(g⁻¹ U) = H_A(U)`. -/
+/-- *Change of basis.* For an invertible adelic matrix {lean}`A` and
+$`g \in \operatorname{GL}_n(K)`, the adelic height of {lean}`U` for
+{lean}`A * g.map (algebraMap K (AdeleRing (𝓞 K) K))` is the adelic height of
+{lean}`U.map (g.map (algebraMap K L)).mulVecLin` for {lean}`A`; equivalently,
+$`H_{A g}(g^{-1} U) = H_A(U)`. -/
 theorem adelicSubspaceHeight_mul_map_algebraMap {A : Matrix ι ι (AdeleRing (𝓞 K) K)}
     (hA : IsUnit A) {g : Matrix ι ι K} (hg : IsUnit g) (U : Submodule L (ι → L)) :
     adelicSubspaceHeight (A * g.map (algebraMap K (AdeleRing (𝓞 K) K))) U =
@@ -180,10 +189,12 @@ namespace Matrix.GeneralLinearGroup
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **The whole space.** For `A ∈ GL_n(𝔸_K)` and every finite extension `L` of `K`, the adelic
-height of `L^ι` is `|det A|_𝔸 = ∏_v |det A_v|_v ^ (w_v)`, with `w_v = mult(v) / [K : ℚ]` at the
-infinite and `1 / [K : ℚ]` at the finite places: the idele norm of `det A` raised to the power
-`1 / [K : ℚ]`. -/
+/-- *The whole space.* For $`A \in \operatorname{GL}_n(\mathbb{A}_K)` and every finite extension
+{lean}`L` of {lean}`K`, the adelic height of $`L^{\iota}` is
+$`|\det A|_{\mathbb{A}} = \prod_v |\det A_v|_v^{w_v}`, with
+$`w_v = \operatorname{mult}(v) / [K : \mathbb{Q}]` at the infinite and $`1 / [K : \mathbb{Q}]` at
+the finite places: the idele norm of {lean}`det A` raised to the power $`1 / [K : \mathbb{Q}]`.
+-/
 theorem adelicSubspaceHeight_top (A : GL ι (AdeleRing (𝓞 K) K)) :
     adelicSubspaceHeight (A : Matrix ι ι (AdeleRing (𝓞 K) K)) (⊤ : Submodule L (ι → L)) =
       (GlobalNumberFields.ideleNorm (det A) : ℝ) ^ ((finrank ℚ K : ℝ)⁻¹) := by

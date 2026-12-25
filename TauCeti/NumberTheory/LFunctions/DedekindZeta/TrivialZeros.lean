@@ -10,19 +10,21 @@ public import TauCeti.NumberTheory.LFunctions.Data.DedekindZeta
 import TauCeti.Analysis.SpecialFunctions.Gamma.LeadingCoefficient
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
 
+set_option doc.verso true
+
 /-!
 # Trivial zeros of the Dedekind zeta function
 
-On the open left half-plane the completed zeta function is nonvanishing by the functional
-equation. Thus only the reciprocal Gamma factors contribute to the order of the uncompleted
-function there. At `s = 0`, the simple pole of the completed zeta function subtracts one from
-the Gamma order, giving vanishing order `NumberField.Units.rank K` and vanishing when
-`0 < NumberField.Units.rank K`. This gives the multiplicities in the trivial-zero terms of
-explicit formulas.
+On the open left half-plane the completed zeta function is nonvanishing by the functional equation.
+Thus only the reciprocal Gamma factors contribute to the order of the uncompleted function there. At
+$`s = 0`, the simple pole of the completed zeta function subtracts one from the Gamma order, giving
+vanishing order {name}`NumberField.Units.rank` of $`K` and vanishing when
+{name}`NumberField.Units.rank` of $`K` is positive. This gives the multiplicities in the
+trivial-zero terms of explicit formulas.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -33,7 +35,8 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The functional equation and Euler product exclude zeros of the completion in `Re s < 0`. -/
+/-- The functional equation and Euler product exclude zeros of the completion in
+$`\operatorname{Re} s < 0`. -/
 theorem completedDedekindZeta_ne_zero_of_re_neg {s : ℂ} (hs : s.re < 0) :
     completedDedekindZeta K s ≠ 0 := by
   have h : 1 < (1 - s).re := by simpa using sub_lt_sub_left hs (1 : ℝ)
@@ -65,8 +68,8 @@ theorem meromorphicOrderAt_dedekindZetaC_of_re_neg {s : ℂ} (hs : s.re < 0) :
   rw [AnalyticLFunctionData.invGammaFactor_def, dedekindZetaData_gammaFactor,
     mul_inv_rev, ← inv_pow, ← inv_pow, mul_comm]
 
-/-- At `1 - n` for `n ≥ 2`, the order of Dedekind zeta is the number of complex places,
-plus the number of real places when `n` is odd. -/
+/-- At $`1 - n` for $`n \ge 2`, the order of Dedekind zeta is the number of complex places,
+plus the number of real places when {lean}`n` is odd. -/
 theorem meromorphicOrderAt_dedekindZetaC_one_sub_nat {n : ℕ} (hn : 2 ≤ n) :
     meromorphicOrderAt (dedekindZetaC K) (1 - n) =
       (((if Even n then 0 else nrRealPlaces K) + nrComplexPlaces K : ℕ) : ℤ) := by
@@ -87,7 +90,7 @@ theorem meromorphicOrderAt_dedekindZetaData_gammaFactor_zero :
 
 /-- The order of Dedekind zeta at zero is the unit rank: the gamma poles contribute
 one for each infinite place, the pole of the completed function subtracts one, and
-`r₁ + r₂ - 1 = Units.rank K`. -/
+$`r_1 + r_2 - 1 =` {lean}`NumberField.Units.rank K`. -/
 @[simp]
 theorem meromorphicOrderAt_dedekindZetaC_zero :
     meromorphicOrderAt (dedekindZetaC K) 0 = (NumberField.Units.rank K : ℤ) := by
@@ -100,8 +103,8 @@ theorem meromorphicOrderAt_dedekindZetaC_zero :
     ← WithTop.LinearOrderedAddCommGroup.coe_sub, hrank]
   exact congrArg _ (by ring)
 
-/-- At `s = 0`, `dedekindZetaC K` has analytic vanishing order equal to the Dirichlet unit rank
-`NumberField.Units.rank K = r₁ + r₂ - 1`. -/
+/-- At $`s = 0`, {lean}`dedekindZetaC K` has analytic vanishing order equal to the Dirichlet unit
+rank $`r_1 + r_2 - 1`, that is {lean}`NumberField.Units.rank K`. -/
 @[simp]
 theorem analyticOrderAt_dedekindZetaC_zero :
     analyticOrderAt (dedekindZetaC K) 0 = NumberField.Units.rank K := by
@@ -109,7 +112,7 @@ theorem analyticOrderAt_dedekindZetaC_zero :
   rw [meromorphicOrderAt_dedekindZetaC_zero K, ← ENat.map_natCast] at h
   exact ENat.map_natCast_injective h.symm
 
-/-- **Value of `ζ_K` at `s = 0` in positive unit rank**: `ζ_K(0) = 0`. -/
+/-- *Value of $`\zeta_K` at $`s = 0` in positive unit rank*: $`\zeta_K(0) = 0`. -/
 @[simp]
 theorem dedekindZetaC_zero_of_rank_pos (hr : 0 < NumberField.Units.rank K) :
     dedekindZetaC K 0 = 0 := by

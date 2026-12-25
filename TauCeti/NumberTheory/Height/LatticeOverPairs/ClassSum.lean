@@ -10,18 +10,24 @@ public import TauCeti.RepresentationTheory.LevelForms.InnerProduct
 import Mathlib.Analysis.Matrix.Order
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 
+set_option doc.verso true
+
 /-!
 # Twisted lattices of level forms
 
-For lifts with values in spaces of level forms, put one copy of the coefficient Gram matrix at
-each double coset. At free levels with unitary coefficient action this represents the class-sum
-inner product (`Representation.inner_levelFormsInnerProductCore_eq_doubleCosetClassSum`). Local
-integrality can be tested on the coefficient coordinates of the values of the lifts. At the
-trivial twist, the conjugated squared norm is the sum of the conjugated coefficient norms.
+For lifts with values in spaces of level forms, put one copy of the coefficient Gram matrix at each
+double coset. At free levels with unitary coefficient action this represents the class-sum inner
+product ({name}`Representation.inner_levelFormsInnerProductCore_eq_doubleCosetClassSum`). Local
+integrality can be tested on the coefficient coordinates of the values of the lifts. At the trivial
+twist, the conjugated squared norm is the sum of the conjugated coefficient norms.
 
-This is the class-sum construction used in `New.Data.targetLattice` in
-`grh/src/New/Reduction/IntegralTargetForms.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+This is the class-sum construction used in the source's target-lattice definition
+New.Data.targetLattice in [grh/src/New/Reduction/IntegralTargetForms.lean][IntegralTargetForms] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[IntegralTargetForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,7 +69,7 @@ local notation "evalInner" =>
 chosen representatives. At free levels with unitary coefficient action this is the class-sum
 inner product. The lift is integral at a place if its value coordinates there are integral.
 To use APIs that synthesize the target norms and inner products, install them locally from
-`Representation.levelFormsInnerProductCore` for each twist. -/
+{name}`Representation.levelFormsInnerProductCore` for each twist. -/
 noncomputable def ofClassSum :
     @TwistedLattice T _ Forms (Classes 1 × I 1) V _ evalNorms evalInner _ _ := by
   letI : ∀ t, NormedAddCommGroup (Forms t) := evalNorms

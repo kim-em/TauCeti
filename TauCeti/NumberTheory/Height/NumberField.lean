@@ -14,70 +14,77 @@ import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.NumberTheory.NumberField.AdjoinPair
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.RingTheory.FractionalIdeal.SpanFinset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative and absolute heights in extensions of number fields
 
-The multiplicative height `Height.mulHeight x` of a tuple `x` over a number field `K` is relative
-to `K`: it is computed from the places of `K`. This file compares it across fields.
+The multiplicative height $`\operatorname{mulHeight}(x)` of a tuple $`x` over a number field $`K` is
+relative to $`K`: it is computed from the places of $`K`. This file compares it across fields.
 
-For an extension of number fields `L / K` and a finite tuple `x` over `K`,
-`H_L(x) = H_K(x) ^ [L : K]`, including the zero tuple, where both sides are `1`. Consequently a
+For an extension of number fields $`L / K` and a finite tuple $`x` over $`K`,
+$`H_L(x) = H_K(x)^{[L : K]}`, including the zero tuple, where both sides are $`1`. Consequently a
 ring isomorphism of number fields preserves relative heights, and the absolute height
-`NumberField.absMulHeight₁ x`, which Mathlib defines through the number field `ℚ(x)`, may be
-computed in any number field `K` containing `x` as `H_K(x) ^ (1 / [K : ℚ])`. Elements of possibly
-different characteristic-zero fields with the same rational minimal polynomial have the same
-absolute height; in particular the absolute height is invariant under field embeddings.
+{name}`NumberField.absMulHeight₁` of $`x`, which Mathlib defines through the number field
+$`\mathbb{Q}(x)`, may be computed in any number field $`K` containing $`x` as
+$`H_K(x)^{1 / [K : \mathbb{Q}]}`. Elements of possibly different characteristic-zero fields with the
+same rational minimal polynomial have the same absolute height; in particular the absolute height is
+invariant under field embeddings.
 
-For a nonzero tuple over `K` the finite places contribute the inverse norm `N(𝔟)⁻¹` of the
-fractional ideal `𝔟` spanned by its coordinates. For a nonzero tuple of algebraic integers they
-contribute at most one to the height, so archimedean bounds on the coordinates bound the height.
-More generally, for a nonzero tuple integral outside a finite set of finite places, only those
-places and the infinite places contribute more than one.
+For a nonzero tuple over $`K` the finite places contribute the inverse norm $`N(\mathfrak{b})^{-1}`
+of the fractional ideal $`\mathfrak{b}` spanned by its coordinates. For a nonzero tuple of algebraic
+integers they contribute at most one to the height, so archimedean bounds on the coordinates bound
+the height. More generally, for a nonzero tuple integral outside a finite set of finite places, only
+those places and the infinite places contribute more than one.
 
 ## Main results
 
-* `NumberField.mulHeight_algebraMap`: `H_L(x) = H_K(x) ^ [L : K]`, together with the scalar and
-  logarithmic versions.
-* `NumberField.mulHeight₁_natCast`: a positive natural number `n` has height `n ^ [K : ℚ]` over
-  `K`.
-* `NumberField.mulHeight_ringEquiv`: a ring isomorphism of number fields preserves relative height,
-  together with the scalar and logarithmic versions.
-* `NumberField.prod_mulHeight₁_pow_eq`: a product of powers of relative heights as a product of
-  local factors over the places of `K`.
-* `NumberField.absMulHeight₁_eq_rpow`: for `x` in a number field `K`, the absolute height of `x` is
-  `H_K(x) ^ (1 / [K : ℚ])`, and `NumberField.absMulHeight₁_pow_finrank`: `H(x) ^ [K : ℚ] = H_K(x)`.
-* `NumberField.one_le_absMulHeight₁`: the absolute height is at least one.
-* `NumberField.absMulHeight₁_eq_of_minpoly_eq`: equal rational minimal polynomials give equal
-  absolute heights.
-* `NumberField.absMulHeight₁_ratCast`: the absolute height of a rational number is its height
-  over `ℚ`.
-* `NumberField.absMulHeight₁_pow`: `H(x ^ n) = H(x) ^ n`.
-* `NumberField.absMulHeight₁_inv`: `H(x⁻¹) = H(x)`, and `NumberField.absMulHeight₁_neg`:
-  `H(-x) = H(x)`.
-* `NumberField.absLogHeight₁_sum_le` and `NumberField.absLogHeight₁_prod_le`: for algebraic
-  numbers, `h(∑ xᵢ) ≤ log n + ∑ h(xᵢ)` and `h(∏ xᵢ) ≤ ∑ h(xᵢ)`, with the two-term forms
-  `NumberField.absLogHeight₁_add_le`, `NumberField.absLogHeight₁_sub_le` and
-  `NumberField.absLogHeight₁_mul_le`.
-* `NumberField.absNorm_spanFinset_mul_finprod_finitePlace_eq_one`: for a nonzero tuple `x`, the
-  finite places contribute the inverse norm `N(𝔟)⁻¹` of the fractional ideal `𝔟` spanned by its
-  coordinates.
-* `NumberField.FinitePlace.finprod_iSup_ne_zero`: for a nonzero tuple, the finite part of the
-  height is nonzero.
-* `NumberField.mulHeight_le_pow_finrank_of_forall_le`: a nonzero tuple of algebraic integers
-  whose coordinates are at most `c` at every infinite place has height at most `c ^ [K : ℚ]`.
-* `NumberField.mulHeight_le_prod_of_forall_le_one`: the height of a nonzero tuple with absolute
-  value at most `1` at every finite place outside a finite set `S₀` is at most the product of its
-  local sup norms over the infinite places and `S₀`.
-* `NumberField.one_le_mulHeight_mul_prod_of_apply_le`: the product formula for a nonzero `a`
-  bounded at every place by a multiple of the sup norm of a tuple `x`, the multiple being `1`
-  outside the infinite places and a finite set `S₀`.
+* {forward}`NumberField.mulHeight_algebraMap`: $`H_L(x) = H_K(x)^{[L : K]}`, together with the
+  scalar and logarithmic versions.
+* {forward}`NumberField.mulHeight₁_natCast`: a positive natural number $`n` has height
+  $`n^{[K : \mathbb{Q}]}` over $`K`.
+* {forward}`NumberField.mulHeight_ringEquiv`: a ring isomorphism of number fields preserves relative
+  height, together with the scalar and logarithmic versions.
+* {forward}`NumberField.prod_mulHeight₁_pow_eq`: a product of powers of relative heights as a
+  product of local factors over the places of $`K`.
+* {forward}`NumberField.absMulHeight₁_eq_rpow`: for $`x` in a number field $`K`, the absolute height
+  of $`x` is $`H_K(x)^{1 / [K : \mathbb{Q}]}`, and {forward}`NumberField.absMulHeight₁_pow_finrank`:
+  $`H(x)^{[K : \mathbb{Q}]} = H_K(x)`.
+* {forward}`NumberField.one_le_absMulHeight₁`: the absolute height is at least one.
+* {forward}`NumberField.absMulHeight₁_eq_of_minpoly_eq`: equal rational minimal polynomials give
+  equal absolute heights.
+* {forward}`NumberField.absMulHeight₁_ratCast`: the absolute height of a rational number is its
+  height over $`\mathbb{Q}`.
+* {forward}`NumberField.absMulHeight₁_pow`: $`H(x^n) = H(x)^n`.
+* {forward}`NumberField.absMulHeight₁_inv`: $`H(x^{-1}) = H(x)`, and
+  {forward}`NumberField.absMulHeight₁_neg`: $`H(-x) = H(x)`.
+* {forward}`NumberField.absLogHeight₁_sum_le` and {forward}`NumberField.absLogHeight₁_prod_le`: for
+  algebraic numbers, $`h\left(\sum_i x_i\right) \le \log n + \sum_i h(x_i)` and
+  $`h\left(\prod_i x_i\right) \le \sum_i h(x_i)`, with the two-term forms
+  {forward}`NumberField.absLogHeight₁_add_le`, {forward}`NumberField.absLogHeight₁_sub_le` and
+  {forward}`NumberField.absLogHeight₁_mul_le`.
+* {forward}`NumberField.absNorm_spanFinset_mul_finprod_finitePlace_eq_one`: for a nonzero tuple
+  $`x`, the finite places contribute the inverse norm $`N(\mathfrak{b})^{-1}` of the fractional
+  ideal $`\mathfrak{b}` spanned by its coordinates.
+* {forward}`NumberField.FinitePlace.finprod_iSup_ne_zero`: for a nonzero tuple, the finite part of
+  the height is nonzero.
+* {forward}`NumberField.mulHeight_le_pow_finrank_of_forall_le`: a nonzero tuple of algebraic
+  integers whose coordinates are at most $`c` at every infinite place has height at most
+  $`c^{[K : \mathbb{Q}]}`.
+* {forward}`NumberField.mulHeight_le_prod_of_forall_le_one`: the height of a nonzero tuple with
+  absolute value at most $`1` at every finite place outside a finite set $`S_0` is at most the
+  product of its local sup norms over the infinite places and $`S_0`.
+* {forward}`NumberField.one_le_mulHeight_mul_prod_of_apply_le`: the product formula for a nonzero
+  $`a` bounded at every place by a multiple of the sup norm of a tuple $`x`, the multiple being $`1`
+  outside the infinite places and a finite set $`S_0`.
 
 ## References
 
-* X. Wu, *Diophantine geometry, week 08: arithmetic heights* (2023), §2, Lemma 2.5 and
+* X. Wu, _Diophantine geometry, week 08: arithmetic heights_ (2023), §2, Lemma 2.5 and
   Definition 2.7.
-* C. Smyth, *The Mahler measure of algebraic numbers: a survey* (2008), §1.
+* C. Smyth, _The Mahler measure of algebraic numbers: a survey_ (2008), §1.
 -/
 
 public section
@@ -91,9 +98,9 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] [NumberField K] [Number
 variable {ι : Type*}
 
 variable [Finite ι] in
-/-- For a tuple `y` of algebraic integers, the multiplicative height times the absolute
+/-- For a tuple {lean}`y` of algebraic integers, the multiplicative height times the absolute
 norm of the ideal generated by the coordinates is the archimedean part of the height. For the zero
-tuple both sides are `0`. -/
+tuple both sides are $`0`. -/
 theorem mulHeight_mul_absNorm_span_range (y : ι → 𝓞 K) :
     mulHeight (fun i ↦ (y i : K)) * (span (Set.range y)).absNorm =
       ∏ v : InfinitePlace K, (⨆ i, v (y i)) ^ v.mult := by
@@ -127,11 +134,11 @@ theorem finprod_iSup_finitePlace_le_one (y : ι → 𝓞 K) :
       fun v _ ↦ hv v
   · rw [finprod_of_infinite_mulSupport hs]
 
-/-- **The finite part of the height of a tuple is the inverse norm of its coordinate ideal.** For
-a nonzero tuple `x` over `K`, with `𝔟` the fractional ideal of `𝓞 K` spanned by its coordinates,
-`N(𝔟) · ∏_{v finite} max_i |x_i|_v = 1`. This extends
-`NumberField.absNorm_mul_finprod_finitePlace_eq_one` from tuples of algebraic integers to tuples
-over `K`. -/
+/-- *The finite part of the height of a tuple is the inverse norm of its coordinate ideal.* For a
+nonzero tuple {lean}`x` over {lean}`K`, with $`\mathfrak{b}` the fractional ideal of {lean}`𝓞 K`
+spanned by its coordinates, $`N(\mathfrak{b}) \cdot \prod_{v \text{ finite}} \max_i |x_i|_v = 1`.
+This extends {name}`NumberField.absNorm_mul_finprod_finitePlace_eq_one` from tuples of algebraic
+integers to tuples over {lean}`K`. -/
 theorem absNorm_spanFinset_mul_finprod_finitePlace_eq_one [Fintype ι] {x : ι → K}
     (hx : x ≠ 0) :
     (FractionalIdeal.absNorm (FractionalIdeal.spanFinset (𝓞 K) Finset.univ x) : ℝ) *
@@ -172,15 +179,15 @@ theorem absNorm_spanFinset_mul_finprod_finitePlace_eq_one [Fintype ι] {x : ι �
   field_simp
 
 variable [Finite ι] in
-/-- The finite part `∏_{v finite} max_i |x_i|_v` of the height of a nonzero tuple over `K` is
-nonzero: it is the inverse norm of the fractional ideal spanned by the coordinates. -/
+/-- The finite part $`\prod_{v \text{ finite}} \max_i |x_i|_v` of the height of a nonzero tuple over
+{lean}`K` is nonzero: it is the inverse norm of the fractional ideal spanned by the coordinates. -/
 theorem FinitePlace.finprod_iSup_ne_zero {x : ι → K} (hx : x ≠ 0) :
     ∏ᶠ v : FinitePlace K, ⨆ i, v (x i) ≠ 0 :=
   have := Fintype.ofFinite ι
   right_ne_zero_of_mul_eq_one (absNorm_spanFinset_mul_finprod_finitePlace_eq_one hx)
 
-/-- A nonzero tuple of algebraic integers whose coordinates have absolute value at most `c` at
-every infinite place has multiplicative height at most `c ^ [K : ℚ]`. -/
+/-- A nonzero tuple of algebraic integers whose coordinates have absolute value at most {lean}`c` at
+every infinite place has multiplicative height at most $`c^{[K : \mathbb{Q}]}`. -/
 theorem mulHeight_le_pow_finrank_of_forall_le {y : ι → 𝓞 K} (hy : y ≠ 0) {c : ℝ}
     (hc : ∀ i (w : InfinitePlace K), w (y i) ≤ c) :
     mulHeight (fun i ↦ (y i : K)) ≤ c ^ finrank ℚ K := by
@@ -196,10 +203,11 @@ theorem mulHeight_le_pow_finrank_of_forall_le {y : ι → 𝓞 K} (hy : y ≠ 0)
 
 variable [Finite ι]
 
-/-- **The height of a nonzero tuple integral outside a finite set `S₀` of finite places is at most
-the product of its local sup norms over the infinite places and the places of `S₀`.** It is
-stated with `S₀` given as finite places, and integrality through their absolute values;
-`NumberField.mulHeight_le_prod` is the form for height one primes and `S`-integers. -/
+/-- *The height of a nonzero tuple integral outside a finite set {lean}`S₀` of finite places is at
+most the product of its local sup norms over the infinite places and the places of {lean}`S₀`.* It
+is stated with {lean}`S₀` given as finite places, and integrality through their absolute values;
+{name (scope := "TauCeti.NumberTheory.Height.Primitive")}`NumberField.mulHeight_le_prod` is the form
+for height one primes and $`S`-integers. -/
 theorem mulHeight_le_prod_of_forall_le_one {x : ι → K} (S₀ : Finset (FinitePlace K))
     (hx : x ≠ 0) (hxS₀ : ∀ v : FinitePlace K, v ∉ S₀ → ∀ i, v (x i) ≤ 1) :
     mulHeight x ≤ (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult) * ∏ v ∈ S₀, ⨆ i, v (x i) := by
@@ -210,11 +218,12 @@ theorem mulHeight_le_prod_of_forall_le_one {x : ι → K} (S₀ : Finset (Finite
       (fun v ↦ Real.iSup_nonneg fun i ↦ apply_nonneg _ _)
       fun v hv ↦ Real.iSup_le (hxS₀ v hv) zero_le_one
 
-/-- **The product formula against a tuple.** Let `a ≠ 0` and let `x` be a tuple. If `a` is at
-most `Binf v` times the sup norm of `x` at every infinite place, at most `Bfin v` times that norm
-at every place of a finite set `S₀` of finite places, and at most that norm at every other finite
-place, then
-`1 ≤ H(x) · ∏_w Binf w ^ mult w · ∏_{v ∈ S₀} Bfin v`. -/
+/-- *The product formula against a tuple.* Let $`a \ne 0` and let {lean}`x` be a tuple. If {lean}`a`
+is at most $`\operatorname{Binf}(v)` times the sup norm of {lean}`x` at every infinite place, at
+most $`\operatorname{Bfin}(v)` times that norm at every place of a finite set {lean}`S₀` of finite
+places, and at most that norm at every other finite place, then
+$`1 \le H(x) \cdot \prod_w \operatorname{Binf}(w)^{\operatorname{mult}(w)} \cdot \prod_{v \in S_0} \operatorname{Bfin}(v)`.
+-/
 theorem one_le_mulHeight_mul_prod_of_apply_le {x : ι → K} {a : K} (ha : a ≠ 0)
     (S₀ : Finset (FinitePlace K)) (Binf : InfinitePlace K → ℝ) (Bfin : FinitePlace K → ℝ)
     (hinf : ∀ v : InfinitePlace K, v a ≤ Binf v * ⨆ i, v (x i))
@@ -285,9 +294,9 @@ private theorem mulHeight_algebraMap_coe (y : ι → 𝓞 K) :
   simp_rw [hyz, ← InfinitePlace.comap_apply, InfinitePlace.prod_comap_pow_mult
     (fun v : InfinitePlace K ↦ ⨆ i, v (y i)), pow_mul, Finset.prod_pow]
 
-/-- **Relative heights in an extension.** For an extension of number fields `L / K` and a finite
-tuple `x` over `K`, the multiplicative height of `x` over `L` is its height over `K` raised to
-the degree `[L : K]`. -/
+/-- *Relative heights in an extension.* For an extension of number fields $`L / K` and a finite
+tuple {lean}`x` over {lean}`K`, the multiplicative height of {lean}`x` over {lean}`L` is its height
+over {lean}`K` raised to the degree $`[L : K]`. -/
 @[simp]
 theorem mulHeight_algebraMap (x : ι → K) :
     mulHeight (algebraMap K L ∘ x) = mulHeight x ^ finrank K L := by
@@ -305,14 +314,15 @@ theorem mulHeight_algebraMap (x : ι → K) :
   ext i
   simp [← congrFun hxy i]
 
-/-- The logarithmic height of a tuple over `L / K` is `[L : K]` times its height over `K`. -/
+/-- The logarithmic height of a tuple over $`L / K` is $`[L : K]` times its height over {lean}`K`.
+-/
 @[simp]
 theorem logHeight_algebraMap (x : ι → K) :
     logHeight (algebraMap K L ∘ x) = finrank K L * logHeight x := by
   rw [logHeight_eq_log_mulHeight, mulHeight_algebraMap, Real.log_pow, logHeight_eq_log_mulHeight]
 
-/-- The multiplicative height of `x ∈ K` over `L / K` is its height over `K` raised to the degree
-`[L : K]`. -/
+/-- The multiplicative height of $`x \in K` over $`L / K` is its height over {lean}`K` raised to the
+degree $`[L : K]`. -/
 @[simp]
 theorem mulHeight₁_algebraMap (x : K) :
     mulHeight₁ (algebraMap K L x) = mulHeight₁ x ^ finrank K L := by
@@ -321,21 +331,22 @@ theorem mulHeight₁_algebraMap (x : K) :
   ext i
   fin_cases i <;> simp
 
-/-- The logarithmic height of `x ∈ K` over `L / K` is `[L : K]` times its height over `K`. -/
+/-- The logarithmic height of $`x \in K` over $`L / K` is $`[L : K]` times its height over
+{lean}`K`. -/
 @[simp]
 theorem logHeight₁_algebraMap (x : K) :
     logHeight₁ (algebraMap K L x) = finrank K L * logHeight₁ x := by
   rw [logHeight₁_eq_log_mulHeight₁, mulHeight₁_algebraMap, Real.log_pow,
     logHeight₁_eq_log_mulHeight₁]
 
-/-- The multiplicative height of a positive natural number `n` over a number field `K` is
-`n ^ [K : ℚ]`. Relative heights are not invariant under extension: over `ℚ(i)` the height of `2`
-is `4`. -/
+/-- The multiplicative height of a positive natural number {lean}`n` over a number field {lean}`K`
+is $`n^{[K : \mathbb{Q}]}`. Relative heights are not invariant under extension: over
+$`\mathbb{Q}(i)` the height of $`2` is $`4`. -/
 theorem mulHeight₁_natCast (n : ℕ) [NeZero n] : mulHeight₁ (n : K) = n ^ finrank ℚ K := by
   rw [← map_natCast (algebraMap ℚ K), mulHeight₁_algebraMap, Rat.mulHeight₁_natCast]
 
-/-- The logarithmic height of a natural number `n` over a number field `K` is
-`[K : ℚ] * log n`; both sides are `0` for `n = 0`. -/
+/-- The logarithmic height of a natural number {lean}`n` over a number field {lean}`K` is
+$`[K : \mathbb{Q}] \cdot \log n`; both sides are $`0` for $`n = 0`. -/
 theorem logHeight₁_natCast (n : ℕ) :
     logHeight₁ (n : K) = finrank ℚ K * Real.log n := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -344,9 +355,9 @@ theorem logHeight₁_natCast (n : ℕ) :
     rw [logHeight₁_eq_log_mulHeight₁, mulHeight₁_natCast, Real.log_pow]
 
 /-- A product of powers of relative heights over a number field, written as a product of local
-factors: `∏ k, H_K(x_k) ^ N_k` is the product over the infinite places `w` of
-`(∏ k, max(w(x_k), 1) ^ N_k) ^ m_w`, with `m_w` the multiplicity of `w`, times the product over the
-finite places `v` of `∏ k, max(v(x_k), 1) ^ N_k`. -/
+factors: $`\prod_k H_K(x_k)^{N_k}` is the product over the infinite places $`w` of
+$`\left(\prod_k \max(w(x_k), 1)^{N_k}\right)^{m_w}`, with $`m_w` the multiplicity of $`w`, times the
+product over the finite places $`v` of $`\prod_k \max(v(x_k), 1)^{N_k}`. -/
 theorem prod_mulHeight₁_pow_eq {κ : Type*} [Fintype κ] (x : κ → K) (N : κ → ℕ) :
     ∏ k, mulHeight₁ (x k) ^ N k =
       (∏ w : InfinitePlace K, (∏ k, max (w (x k)) 1 ^ N k) ^ w.mult) *
@@ -397,8 +408,8 @@ theorem logHeight₁_ringEquiv (e : K ≃+* K') (x : K) : logHeight₁ (e x) = l
 
 end RingEquiv
 
-/-- The absolute height of an element `x` of a number field `K` is its height relative to `K`
-raised to the power `1 / [K : ℚ]`. -/
+/-- The absolute height of an element {lean}`x` of a number field {lean}`K` is its height relative
+to {lean}`K` raised to the power $`1 / [K : \mathbb{Q}]`. -/
 theorem absMulHeight₁_eq_rpow (x : K) :
     absMulHeight₁ x = mulHeight₁ x ^ (finrank ℚ K : ℝ)⁻¹ := by
   have hx : IsIntegral ℚ x := .of_finite ℚ x
@@ -413,20 +424,20 @@ theorem absMulHeight₁_eq_rpow (x : K) :
   push_cast
   field_simp
 
-/-- The `[K : ℚ]`-th power of the absolute height of an element `x` of a number field `K` is its
-height relative to `K`. -/
+/-- The $`[K : \mathbb{Q}]`-th power of the absolute height of an element {lean}`x` of a number
+field {lean}`K` is its height relative to {lean}`K`. -/
 theorem absMulHeight₁_pow_finrank (x : K) : absMulHeight₁ x ^ finrank ℚ K = mulHeight₁ x := by
   rw [absMulHeight₁_eq_rpow, Real.rpow_inv_natCast_pow (mulHeight₁_nonneg _) finrank_pos.ne']
 
-/-- The absolute logarithmic height of an element `x` of a number field `K` is its logarithmic
-height relative to `K` divided by `[K : ℚ]`. -/
+/-- The absolute logarithmic height of an element {lean}`x` of a number field {lean}`K` is its
+logarithmic height relative to {lean}`K` divided by $`[K : \mathbb{Q}]`. -/
 theorem absLogHeight₁_eq_div (x : K) : absLogHeight₁ x = logHeight₁ x / finrank ℚ K := by
   rw [absLogHeight₁, absMulHeight₁_eq_rpow, Real.log_rpow (mulHeight₁_pos x),
     logHeight₁_eq_log_mulHeight₁, inv_mul_eq_div]
 
 omit [Field L] [Algebra K L] [NumberField L] in
-/-- On a number field `K`, comparing absolute logarithmic heights is comparing heights relative
-to `K`. -/
+/-- On a number field {lean}`K`, comparing absolute logarithmic heights is comparing heights
+relative to {lean}`K`. -/
 theorem absLogHeight₁_le_absLogHeight₁_iff {x y : K} :
     absLogHeight₁ x ≤ absLogHeight₁ y ↔ mulHeight₁ x ≤ mulHeight₁ y := by
   rw [absLogHeight₁_eq_div, absLogHeight₁_eq_div,
@@ -457,9 +468,9 @@ section MinpolyEq
 
 variable {F F' : Type*} [Field F] [CharZero F] [Field F'] [CharZero F']
 
-/-- Elements of characteristic-zero fields with the same minimal polynomial over `ℚ` have the
-same absolute height. This includes transcendental elements, whose minimal polynomial is `0` and
-whose absolute height is the junk value `1`. -/
+/-- Elements of characteristic-zero fields with the same minimal polynomial over $`\mathbb{Q}` have
+the same absolute height. This includes transcendental elements, whose minimal polynomial is $`0`
+and whose absolute height is the junk value $`1`. -/
 theorem absMulHeight₁_eq_of_minpoly_eq {x : F} {y : F'} (h : minpoly ℚ x = minpoly ℚ y) :
     absMulHeight₁ x = absMulHeight₁ y := by
   by_cases hx : IsIntegral ℚ x
@@ -481,8 +492,8 @@ theorem absMulHeight₁_eq_of_minpoly_eq {x : F} {y : F'} (h : minpoly ℚ x = m
   · have hy : ¬IsIntegral ℚ y := fun hy ↦ minpoly.ne_zero hy (h.symm.trans (minpoly.eq_zero hx))
     rw [absMulHeight₁, dite_eq_right hx, absMulHeight₁, dite_eq_right hy]
 
-/-- Elements of characteristic-zero fields with the same minimal polynomial over `ℚ` have the
-same absolute logarithmic height. -/
+/-- Elements of characteristic-zero fields with the same minimal polynomial over $`\mathbb{Q}` have
+the same absolute logarithmic height. -/
 theorem absLogHeight₁_eq_of_minpoly_eq {x : F} {y : F'} (h : minpoly ℚ x = minpoly ℚ y) :
     absLogHeight₁ x = absLogHeight₁ y := by
   rw [absLogHeight₁, absLogHeight₁, absMulHeight₁_eq_of_minpoly_eq h]
@@ -505,57 +516,57 @@ section Cast
 variable {F : Type*} [Field F] [CharZero F]
 
 /-- The absolute height of a rational number in a characteristic-zero field is its height
-over `ℚ`. -/
+over $`\mathbb{Q}`. -/
 @[simp]
 theorem absMulHeight₁_ratCast (q : ℚ) : absMulHeight₁ (q : F) = mulHeight₁ q := by
   rw [← eq_ratCast (algebraMap ℚ F), absMulHeight₁_map, absMulHeight₁_eq_rpow, finrank_self,
     Nat.cast_one, inv_one, Real.rpow_one]
 
 /-- The absolute logarithmic height of a rational number in a characteristic-zero field is its
-logarithmic height over `ℚ`. -/
+logarithmic height over $`\mathbb{Q}`. -/
 @[simp]
 theorem absLogHeight₁_ratCast (q : ℚ) : absLogHeight₁ (q : F) = logHeight₁ q := by
   rw [absLogHeight₁, absMulHeight₁_ratCast, logHeight₁_eq_log_mulHeight₁]
 
-/-- The absolute height of `0` is `1`. -/
+/-- The absolute height of $`0` is $`1`. -/
 @[simp]
 theorem absMulHeight₁_zero : absMulHeight₁ (0 : F) = 1 := by
   rw [← Rat.cast_zero, absMulHeight₁_ratCast, mulHeight₁_zero]
 
-/-- The absolute logarithmic height of `0` is `0`. -/
+/-- The absolute logarithmic height of $`0` is $`0`. -/
 @[simp]
 theorem absLogHeight₁_zero : absLogHeight₁ (0 : F) = 0 := by
   rw [absLogHeight₁, absMulHeight₁_zero, Real.log_one]
 
-/-- The absolute height of `1` is `1`. -/
+/-- The absolute height of $`1` is $`1`. -/
 @[simp]
 theorem absMulHeight₁_one : absMulHeight₁ (1 : F) = 1 := by
   rw [← Rat.cast_one, absMulHeight₁_ratCast, mulHeight₁_one]
 
-/-- The absolute logarithmic height of `1` is `0`. -/
+/-- The absolute logarithmic height of $`1` is $`0`. -/
 @[simp]
 theorem absLogHeight₁_one : absLogHeight₁ (1 : F) = 0 := by
   rw [absLogHeight₁, absMulHeight₁_one, Real.log_one]
 
-/-- The absolute height of a positive natural number `n` is `n`. -/
+/-- The absolute height of a positive natural number {lean}`n` is {lean}`n`. -/
 theorem absMulHeight₁_natCast (n : ℕ) [NeZero n] : absMulHeight₁ (n : F) = n := by
   rw [← Rat.cast_natCast, absMulHeight₁_ratCast, Rat.mulHeight₁_natCast]
 
-/-- The absolute logarithmic height of a natural number `n` is `log n`; both sides are `0` for
-`n = 0`. -/
+/-- The absolute logarithmic height of a natural number {lean}`n` is $`\log n`; both sides are $`0`
+for $`n = 0`. -/
 theorem absLogHeight₁_natCast (n : ℕ) : absLogHeight₁ (n : F) = Real.log n := by
   rcases n.eq_zero_or_pos with rfl | hn
   · simp
   · have : NeZero n := ⟨hn.ne'⟩
     rw [absLogHeight₁, absMulHeight₁_natCast]
 
-/-- The absolute height of a numeral `n ≥ 2` is `n`. -/
+/-- The absolute height of a numeral $`n \ge 2` is {lean}`n`. -/
 @[simp]
 theorem absMulHeight₁_ofNat (n : ℕ) [n.AtLeastTwo] :
     absMulHeight₁ (ofNat(n) : F) = ofNat(n) := by
   simpa using absMulHeight₁_natCast (F := F) ofNat(n)
 
-/-- The absolute logarithmic height of a numeral `n ≥ 2` is `log n`. -/
+/-- The absolute logarithmic height of a numeral $`n \ge 2` is $`\log n`. -/
 @[simp]
 theorem absLogHeight₁_ofNat (n : ℕ) [n.AtLeastTwo] :
     absLogHeight₁ (ofNat(n) : F) = Real.log ofNat(n) := by
@@ -569,9 +580,9 @@ universe u
 
 variable {F : Type u} [Field F] [CharZero F]
 
-/-- An operation `op`, defined uniformly on fields, preserves the absolute height if it commutes
-with ring homomorphisms, preserves the height relative to every number field, and reflects
-integrality over `ℚ`. -/
+/-- An operation $`\operatorname{op}`, defined uniformly on fields, preserves the absolute height if
+it commutes with ring homomorphisms, preserves the height relative to every number field, and
+reflects integrality over $`\mathbb{Q}`. -/
 private theorem absMulHeight₁_eq_of_mulHeight₁_eq (op : ∀ {K : Type u} [Field K], K → K)
     (map_op : ∀ {K : Type u} [Field K] (f : K →+* F) (z : K), f (op z) = op (f z))
     (mulHeight₁_op : ∀ {K : Type u} [Field K] [NumberField K] (z : K),
@@ -588,7 +599,7 @@ private theorem absMulHeight₁_eq_of_mulHeight₁_eq (op : ∀ {K : Type u} [Fi
 
 /-- The absolute height of a power is the power of the absolute height. This includes
 transcendental elements, whose positive powers are transcendental and all have the junk
-height `1`. -/
+height $`1`. -/
 theorem absMulHeight₁_pow (x : F) (n : ℕ) : absMulHeight₁ (x ^ n) = absMulHeight₁ x ^ n := by
   by_cases hx : IsIntegral ℚ x
   · have : FiniteDimensional ℚ ℚ⟮x⟯ := adjoin.finiteDimensional hx
@@ -601,30 +612,30 @@ theorem absMulHeight₁_pow (x : F) (n : ℕ) : absMulHeight₁ (x ^ n) = absMul
     · rw [absMulHeight₁, dite_eq_right fun h ↦ hx (h.of_pow hn), absMulHeight₁, dite_eq_right hx,
         one_pow]
 
-/-- The absolute logarithmic height of `x ^ n` is `n` times that of `x`. -/
+/-- The absolute logarithmic height of $`x^n` is {lean}`n` times that of {lean}`x`. -/
 theorem absLogHeight₁_pow (x : F) (n : ℕ) : absLogHeight₁ (x ^ n) = n * absLogHeight₁ x := by
   rw [absLogHeight₁, absMulHeight₁_pow, Real.log_pow, absLogHeight₁]
 
-/-- The absolute height of `x⁻¹` is the absolute height of `x`. This includes `x = 0`, where
-`0⁻¹ = 0`, and transcendental elements, whose inverses are transcendental. -/
+/-- The absolute height of $`x^{-1}` is the absolute height of {lean}`x`. This includes $`x = 0`,
+where $`0^{-1} = 0`, and transcendental elements, whose inverses are transcendental. -/
 @[simp]
 theorem absMulHeight₁_inv (x : F) : absMulHeight₁ x⁻¹ = absMulHeight₁ x :=
   absMulHeight₁_eq_of_mulHeight₁_eq (fun z ↦ z⁻¹) (fun f z ↦ map_inv₀ f z) mulHeight₁_inv
     (fun _ h ↦ by simpa using h.inv) x
 
-/-- The absolute logarithmic height of `x⁻¹` is the absolute logarithmic height of `x`. -/
+/-- The absolute logarithmic height of $`x^{-1}` is the absolute logarithmic height of {lean}`x`. -/
 @[simp]
 theorem absLogHeight₁_inv (x : F) : absLogHeight₁ x⁻¹ = absLogHeight₁ x := by
   rw [absLogHeight₁, absMulHeight₁_inv, absLogHeight₁]
 
-/-- The absolute height of `-x` is the absolute height of `x`. This includes transcendental
+/-- The absolute height of $`-x` is the absolute height of {lean}`x`. This includes transcendental
 elements, whose negatives are transcendental. -/
 @[simp]
 theorem absMulHeight₁_neg (x : F) : absMulHeight₁ (-x) = absMulHeight₁ x :=
   absMulHeight₁_eq_of_mulHeight₁_eq (fun z ↦ -z) (fun f z ↦ map_neg f z) mulHeight₁_neg
     (fun _ h ↦ by simpa using h.neg) x
 
-/-- The absolute logarithmic height of `-x` is the absolute logarithmic height of `x`. -/
+/-- The absolute logarithmic height of $`-x` is the absolute logarithmic height of {lean}`x`. -/
 @[simp]
 theorem absLogHeight₁_neg (x : F) : absLogHeight₁ (-x) = absLogHeight₁ x := by
   rw [absLogHeight₁, absMulHeight₁_neg, absLogHeight₁]
@@ -635,10 +646,10 @@ section SumProd
 
 variable {F : Type*} [Field F] [CharZero F] {α : Type*}
 
-/-- The absolute logarithmic height of a sum of `n` algebraic numbers is at most `log n` plus the
-sum of their absolute logarithmic heights. This is the absolute form of `Height.logHeight₁_sum_le`:
-over a number field `K` the factor `totalWeight K` is `[K : ℚ]`, which the absolute height divides
-out. -/
+/-- The absolute logarithmic height of a sum of $`n` algebraic numbers is at most $`\log n` plus the
+sum of their absolute logarithmic heights. This is the absolute form of
+{name}`Height.logHeight₁_sum_le`: over a number field $`K` the factor
+$`\operatorname{totalWeight}(K)` is $`[K : \mathbb{Q}]`, which the absolute height divides out. -/
 theorem absLogHeight₁_sum_le (s : Finset α) {x : α → F} (hx : ∀ a ∈ s, IsAlgebraic ℚ (x a)) :
     absLogHeight₁ (∑ a ∈ s, x a) ≤ Real.log s.card + ∑ a ∈ s, absLogHeight₁ (x a) := by
   rw [← Finset.sum_coe_sort s x, ← Finset.sum_coe_sort s fun a ↦ absLogHeight₁ (x a),
@@ -666,22 +677,22 @@ theorem absLogHeight₁_prod_le (s : Finset α) {x : α → F} (hx : ∀ a ∈ s
   gcongr
   exact logHeight₁_prod_le Finset.univ y
 
-/-- The absolute logarithmic height of `x + y` is at most `log 2` plus the absolute logarithmic
-heights of `x` and `y`, for algebraic `x` and `y`. -/
+/-- The absolute logarithmic height of $`x + y` is at most $`\log 2` plus the absolute logarithmic
+heights of {lean}`x` and {lean}`y`, for algebraic {lean}`x` and {lean}`y`. -/
 theorem absLogHeight₁_add_le {x y : F} (hx : IsAlgebraic ℚ x) (hy : IsAlgebraic ℚ y) :
     absLogHeight₁ (x + y) ≤ Real.log 2 + absLogHeight₁ x + absLogHeight₁ y := by
   have h := absLogHeight₁_sum_le Finset.univ (x := ![x, y]) (by simp [Fin.forall_fin_two, hx, hy])
   simpa [Fin.sum_univ_two, add_assoc] using h
 
-/-- The absolute logarithmic height of `x - y` is at most `log 2` plus the absolute logarithmic
-heights of `x` and `y`, for algebraic `x` and `y`. -/
+/-- The absolute logarithmic height of $`x - y` is at most $`\log 2` plus the absolute logarithmic
+heights of {lean}`x` and {lean}`y`, for algebraic {lean}`x` and {lean}`y`. -/
 theorem absLogHeight₁_sub_le {x y : F} (hx : IsAlgebraic ℚ x) (hy : IsAlgebraic ℚ y) :
     absLogHeight₁ (x - y) ≤ Real.log 2 + absLogHeight₁ x + absLogHeight₁ y := by
   rw [sub_eq_add_neg, ← absLogHeight₁_neg y]
   exact absLogHeight₁_add_le hx hy.neg
 
-/-- The absolute logarithmic height of `x * y` is at most the sum of the absolute logarithmic
-heights of `x` and `y`, for algebraic `x` and `y`. -/
+/-- The absolute logarithmic height of $`x \cdot y` is at most the sum of the absolute logarithmic
+heights of {lean}`x` and {lean}`y`, for algebraic {lean}`x` and {lean}`y`. -/
 theorem absLogHeight₁_mul_le {x y : F} (hx : IsAlgebraic ℚ x) (hy : IsAlgebraic ℚ y) :
     absLogHeight₁ (x * y) ≤ absLogHeight₁ x + absLogHeight₁ y := by
   have h := absLogHeight₁_prod_le Finset.univ (x := ![x, y]) (by simp [Fin.forall_fin_two, hx, hy])

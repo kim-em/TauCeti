@@ -12,52 +12,60 @@ import Mathlib.Algebra.BigOperators.Balance
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted heights
 
-Let `K` be a number field and `n` a natural number. A *system of linear forms* attaches to every
-place `v` of `K` a family `L v : Fin n → Fin n → K` of `n` linear forms on `K ^ n`, written as
-coefficient vectors, so that the `i`-th form at `v` sends `x` to `L v i ⬝ᵥ x`. Given real weights
-`c v i` and a real parameter `Q`, the *twisted height* of a nonzero `x : Fin n → K` is
-`H_{L,c,Q}(x) = ∏_v max_i (|L v i ⬝ᵥ x|_v * Q ^ (-c v i))`, where `|·|_v` is the
-degree-normalized absolute value `TauCeti.GlobalNumberFields.normAbs`. The twisted height of `0`
-is `0`.
+Let $`K` be a number field and $`n` a natural number. A _system of linear forms_ attaches to every
+place $`v` of $`K` a family $`L(v) : \operatorname{Fin}(n) \to \operatorname{Fin}(n) \to K` of $`n`
+linear forms on $`K^n`, written as coefficient vectors, so that the $`i`-th form at $`v` sends $`x`
+to $`L(v, i) \cdot x`. Given real weights $`c(v, i)` and a real parameter $`Q`, the _twisted height_
+of a nonzero $`x : \operatorname{Fin}(n) \to K` is
+$`H_{L,c,Q}(x) = \prod_v \max_i \left(|L(v, i) \cdot x|_v \cdot Q^{-c(v, i)}\right)`, where
+$`|\cdot|_v` is the degree-normalized absolute value {name}`TauCeti.GlobalNumberFields.normAbs`. The
+twisted height of $`0` is $`0`.
 
 Twisted heights are the heights in which Evertse and Ferretti state and prove the quantitative
-Subspace Theorem: for suitable data and all large `Q`, the points `x` with
-`H_{L,c,Q}(x) ≤ Δ_L ^ (1 / n) * Q ^ (-δ)` lie in a proper linear subspace, one of finitely many
-as `Q` varies. Here `Δ_L = ∏_v |det (L v)|_v` is the product over the places of the
-degree-normalized absolute values of the determinants of the forms.
+Subspace Theorem: for suitable data and all large $`Q`, the points $`x` with
+$`H_{L,c,Q}(x) \le \Delta_L^{1 / n} \cdot Q^{-\delta}` lie in a proper linear subspace, one of
+finitely many as $`Q` varies. Here $`\Delta_L = \prod_v |\det(L(v))|_v` is the product over the
+places of the degree-normalized absolute values of the determinants of the forms.
 
-The local factors are `TauCeti.twistedLocalHeight`. The usual hypotheses on the data are that the
-forms at each place are linearly independent, that only finitely many distinct systems of forms
-occur, and that the weights `c v` vanish at all but finitely many places; under them the local
-factors at a nonzero point are `1` at all but finitely many places
-(`TauCeti.hasFiniteMulSupport_twistedLocalHeight`), so that the twisted height is a genuine finite
-product. The definition does not assume these hypotheses: the product over the places is Mathlib's
-`finprod`, which is `1` when infinitely many local factors differ from `1`.
+The local factors are {forward}`TauCeti.twistedLocalHeight`. The usual hypotheses on the data are
+that the forms at each place are linearly independent, that only finitely many distinct systems of
+forms occur, and that the weights $`c(v)` vanish at all but finitely many places; under them the
+local factors at a nonzero point are $`1` at all but finitely many places
+({forward}`TauCeti.hasFiniteMulSupport_twistedLocalHeight`), so that the twisted height is a genuine
+finite product. The definition does not assume these hypotheses: the product over the places is
+Mathlib's {name}`finprod`, which is $`1` when infinitely many local factors differ from $`1`.
 
 ## Main definitions
 
-* `TauCeti.coordForms`: the coordinate forms `X_1, …, X_n` at every place.
-* `TauCeti.twistedLocalHeight`: the local factor `max_i (|L v i ⬝ᵥ x|_v * Q ^ (-c v i))`.
-* `TauCeti.twistedHeight`: the twisted height `H_{L,c,Q}`.
+* {forward}`TauCeti.coordForms`: the coordinate forms $`X_1, \ldots, X_n` at every place.
+* {forward}`TauCeti.twistedLocalHeight`: the local factor
+  $`\max_i \left(|L(v, i) \cdot x|_v \cdot Q^{-c(v, i)}\right)`.
+* {forward}`TauCeti.twistedHeight`: the twisted height $`H_{L,c,Q}`.
 
 ## Main results
 
-* `TauCeti.twistedHeight_pos`: for `Q > 0` and forms linearly independent at every place,
+* {forward}`TauCeti.twistedHeight_pos`: for $`Q > 0` and forms linearly independent at every place,
   the twisted height of a nonzero point is positive.
-* `TauCeti.twistedHeight_smul`: the twisted height is projective, by the product formula.
-* `TauCeti.twistedHeight_coordForms_zero`: for coordinate forms and zero weights the twisted
-  height is the absolute multiplicative height `Height.mulHeight x ^ (1 / [K : ℚ])`.
-* `TauCeti.twistedHeight_shift_of_hasFiniteMulSupport`, `TauCeti.twistedHeight_shift`: shifting
-  the weights at each place by `θ v` multiplies the twisted height by `Q ^ (∑ᶠ v, θ v)`.
-* `TauCeti.exists_centered_weights_twistedHeight_eq`: subtracting the local means preserves the
-  twisted height when the weights sum to zero globally.
-* `TauCeti.twistedHeight_vecMul`: a common invertible change of variables of the forms is a change
-  of variables of the point.
-* `TauCeti.twistedHeight_one`: for `Q = 1` the twisted height does not depend on the weights.
+* {forward}`TauCeti.twistedHeight_smul`: the twisted height is projective, by the product formula.
+* {forward}`TauCeti.twistedHeight_coordForms_zero`: for coordinate forms and zero weights the
+  twisted height is the absolute multiplicative height
+  $`\operatorname{mulHeight}(x)^{1 / [K : \mathbb{Q}]}`.
+* {forward}`TauCeti.twistedHeight_shift_of_hasFiniteMulSupport`,
+  {forward}`TauCeti.twistedHeight_shift`: shifting the weights at each place by $`\theta v`
+  multiplies the twisted height by $`Q^{\sum_v \theta(v)}`.
+* {forward}`TauCeti.exists_centered_weights_twistedHeight_eq`: subtracting the local means preserves
+  the twisted height when the weights sum to zero globally.
+* {forward}`TauCeti.twistedHeight_vecMul`: a common invertible change of variables of the forms is a
+  change of variables of the point.
+* {forward}`TauCeti.twistedHeight_one`: for $`Q = 1` the twisted height does not depend on the
+  weights.
 
 ## References
 
@@ -77,7 +85,7 @@ variable {K : Type*} [Field K] {n : ℕ}
 /-! ### Coordinate forms -/
 
 variable (K n) in
-/-- The coordinate forms `X_1, …, X_n` on `K ^ n`, at every place of `K`. -/
+/-- The coordinate forms $`X_1, \ldots, X_n` on $`K^n`, at every place of {lean}`K`. -/
 def coordForms : Place K → Fin n → Fin n → K :=
   fun _ i ↦ Pi.single i 1
 
@@ -91,7 +99,7 @@ theorem coordForms_eq_one (v : Place K) :
   ext i
   simp only [Matrix.of_apply, coordForms_apply, Matrix.one_eq_pi_single]
 
-/-- The `i`-th coordinate form sends a point to its `i`-th coordinate. -/
+/-- The {lean}`i`-th coordinate form sends a point to its {lean}`i`-th coordinate. -/
 theorem coordForms_dotProduct (v : Place K) (i : Fin n) (x : Fin n → K) :
     coordForms K n v i ⬝ᵥ x = x i := by
   simp
@@ -100,8 +108,8 @@ variable [NumberField K]
 
 /-! ### Local factors -/
 
-/-- The local factor `max_i (|L v i ⬝ᵥ x|_v * Q ^ (-c v i))` of the twisted height at a place
-`v`. -/
+/-- The local factor $`\max_i \left(|L(v, i) \cdot x|_v \cdot Q^{-c(v, i)}\right)` of the twisted
+height at a place {lean}`v`. -/
 def twistedLocalHeight (L : Place K → Fin n → Fin n → K) (c : Place K → Fin n → ℝ) (Q : ℝ)
     (v : Place K) (x : Fin n → K) : ℝ :=
   ⨆ i, normAbs v (L v i ⬝ᵥ x) * Q ^ (-c v i)
@@ -121,13 +129,14 @@ theorem twistedLocalHeight_pos (hQ : 0 < Q) {v : Place K} (hL : LinearIndependen
   exact (mul_pos (normAbs_pos v hi) (Real.rpow_pos_of_pos hQ _)).trans_le <|
     le_ciSup (f := fun i ↦ normAbs v (L v i ⬝ᵥ x) * Q ^ (-c v i)) (Set.finite_range _).bddAbove i
 
-/-- The local factor of a multiple `a • x` is the local factor of `x` times `|a|_v`. -/
+/-- The local factor of a multiple $`a \cdot x` is the local factor of {lean}`x` times $`|a|_v`. -/
 theorem twistedLocalHeight_smul (v : Place K) (a : K) (x : Fin n → K) :
     twistedLocalHeight L c Q v (a • x) = normAbs v a * twistedLocalHeight L c Q v x := by
   simp only [twistedLocalHeight_def, dotProduct_smul, smul_eq_mul, map_mul, mul_assoc]
   exact (Real.mul_iSup_of_nonneg (normAbs_nonneg v a) _).symm
 
-/-- Shifting the weights at `v` by `θ v` multiplies the local factor by `Q ^ θ v`. -/
+/-- Shifting the weights at {lean}`v` by {lean}`θ v` multiplies the local factor by {lean}`Q ^ θ v`.
+-/
 theorem twistedLocalHeight_shift (hQ : 0 < Q) (θ : Place K → ℝ) (v : Place K)
     (x : Fin n → K) :
     twistedLocalHeight L (fun w i ↦ c w i - θ w) Q v x =
@@ -148,14 +157,15 @@ theorem twistedLocalHeight_coordForms_zero (v : Place K) (x : Fin n → K) :
     twistedLocalHeight (coordForms K n) 0 Q v x = ⨆ i, normAbs v (x i) := by
   simp [twistedLocalHeight_def]
 
-/-- Composing every form with the linear map `y ↦ A *ᵥ y` is evaluating at `A *ᵥ x`. -/
+/-- Composing every form with the linear map {lean}`fun y ↦ A *ᵥ y` is evaluating at {lean}`A *ᵥ x`.
+-/
 theorem twistedLocalHeight_vecMul (A : Matrix (Fin n) (Fin n) K) (v : Place K) (x : Fin n → K) :
     twistedLocalHeight (fun w i ↦ L w i ᵥ* A) c Q v x = twistedLocalHeight L c Q v (A *ᵥ x) := by
   simp [twistedLocalHeight_def, dotProduct_mulVec]
 
 /-- If the forms at every place are linearly independent, only finitely many distinct systems of
-forms occur and the weights `c v` vanish at all but finitely many places, then the local factors of
-the twisted height of a nonzero point are `1` at all but finitely many places. -/
+forms occur and the weights $`c(v)` vanish at all but finitely many places, then the local factors
+of the twisted height of a nonzero point are $`1` at all but finitely many places. -/
 theorem hasFiniteMulSupport_twistedLocalHeight (hL : ∀ v, LinearIndependent K (L v))
     (hLfin : (Set.range L).Finite) (hc : HasFiniteSupport c) {x : Fin n → K} (hx : x ≠ 0) :
     HasFiniteMulSupport fun v ↦ twistedLocalHeight L c Q v x := by
@@ -173,13 +183,14 @@ theorem hasFiniteMulSupport_twistedLocalHeight (hL : ∀ v, LinearIndependent K 
 /-! ### The twisted height -/
 
 open Classical in
-/-- The twisted height `H_{L,c,Q}(x) = ∏_v max_i (|L v i ⬝ᵥ x|_v * Q ^ (-c v i))` of a point
-`x ≠ 0` of `K ^ n`, for linear forms `L v i` and weights `c v i` indexed by the places `v` of `K`.
-The twisted height of `0` is `0`.
+/-- The twisted height
+$`H_{L,c,Q}(x) = \prod_v \max_i \left(|L(v, i) \cdot x|_v \cdot Q^{-c(v, i)}\right)` of a point
+$`x \ne 0` of $`K^n`, for linear forms $`L(v, i)` and weights $`c(v, i)` indexed by the places $`v`
+of {lean}`K`. The twisted height of $`0` is $`0`.
 
-The product is Mathlib's `finprod`. It is the true product over the places when the local factors
-are `1` at all but finitely many places, as under the usual hypotheses on the data
-(`hasFiniteMulSupport_twistedLocalHeight`), and it is `1` otherwise. -/
+The product is Mathlib's {name}`finprod`. It is the true product over the places when the local
+factors are $`1` at all but finitely many places, as under the usual hypotheses on the data
+({name}`hasFiniteMulSupport_twistedLocalHeight`), and it is $`1` otherwise. -/
 def twistedHeight (L : Place K → Fin n → Fin n → K) (c : Place K → Fin n → ℝ) (Q : ℝ)
     (x : Fin n → K) : ℝ :=
   if x = 0 then 0 else ∏ᶠ v, twistedLocalHeight L c Q v x
@@ -198,7 +209,7 @@ theorem twistedHeight_nonneg (hQ : 0 ≤ Q) (x : Fin n → K) : 0 ≤ twistedHei
   · rw [twistedHeight_of_ne_zero hx]
     exact finprod_nonneg fun v ↦ twistedLocalHeight_nonneg hQ v x
 
-/-- For `Q > 0` and forms linearly independent at every place, the twisted height of a nonzero
+/-- For $`Q > 0` and forms linearly independent at every place, the twisted height of a nonzero
 point is positive. -/
 theorem twistedHeight_pos (hQ : 0 < Q) (hL : ∀ v, LinearIndependent K (L v)) {x : Fin n → K}
     (hx : x ≠ 0) : 0 < twistedHeight L c Q x := by
@@ -213,7 +224,8 @@ theorem twistedHeight_eq_zero_iff (hQ : 0 < Q) (hL : ∀ v, LinearIndependent K 
     {x : Fin n → K} : twistedHeight L c Q x = 0 ↔ x = 0 :=
   ⟨fun h ↦ by_contra fun hx ↦ (twistedHeight_pos hQ hL hx).ne' h, fun h ↦ h ▸ twistedHeight_zero⟩
 
-/-- The twisted height is projective: it is unchanged by scaling with a nonzero element of `K`. -/
+/-- The twisted height is projective: it is unchanged by scaling with a nonzero element of
+{lean}`K`. -/
 theorem twistedHeight_smul {a : K} (ha : a ≠ 0) (x : Fin n → K) :
     twistedHeight L c Q (a • x) = twistedHeight L c Q x := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -223,14 +235,14 @@ theorem twistedHeight_smul {a : K} (ha : a ≠ 0) (x : Fin n → K) :
   exact finprod_mul_eq_right_of_finprod_eq_one (hasFiniteMulSupport_normAbs ha)
     (finprod_normAbs_eq_one ha)
 
-/-- For `Q = 1` the twisted height of a nonzero point is `∏_v max_i |L v i ⬝ᵥ x|_v`; in particular
-it does not depend on the weights. -/
+/-- For $`Q = 1` the twisted height of a nonzero point is $`\prod_v \max_i |L(v, i) \cdot x|_v`; in
+particular it does not depend on the weights. -/
 theorem twistedHeight_one {x : Fin n → K} (hx : x ≠ 0) :
     twistedHeight L c 1 x = ∏ᶠ v, ⨆ i, normAbs v (L v i ⬝ᵥ x) := by
   simp_rw [twistedHeight_of_ne_zero hx, twistedLocalHeight_one]
 
 /-- For the coordinate forms and zero weights, the twisted height of a nonzero point is its
-absolute multiplicative height `Height.mulHeight x ^ (1 / [K : ℚ])`. -/
+absolute multiplicative height $`\operatorname{mulHeight}(x)^{1 / [K : \mathbb{Q}]}`. -/
 theorem twistedHeight_coordForms_zero {x : Fin n → K} (hx : x ≠ 0) :
     twistedHeight (coordForms K n) 0 Q x = Height.mulHeight x ^ ((1 : ℝ) / finrank ℚ K) := by
   have hD : finrank ℚ K ≠ 0 := finrank_pos.ne'
@@ -240,9 +252,9 @@ theorem twistedHeight_coordForms_zero {x : Fin n → K} (hx : x ≠ 0) :
     Real.pow_rpow_inv_natCast (finprod_nonneg fun v ↦
       Real.iSup_nonneg fun i ↦ normAbs_nonneg v (x i)) hD]
 
-/-- Shifting the weights at each place `v` by a finitely supported `θ v` multiplies the twisted
-height of `x` by `Q ^ (∑ᶠ v, θ v)`, provided the local factors at `x` are `1` at all but finitely
-many places. -/
+/-- Shifting the weights at each place $`v` by a finitely supported $`\theta v` multiplies the
+twisted height of {lean}`x` by {lean}`Q ^ (∑ᶠ v, θ v)`, provided the local factors at {lean}`x` are
+$`1` at all but finitely many places. -/
 theorem twistedHeight_shift_of_hasFiniteMulSupport (hQ : 0 < Q) {θ : Place K → ℝ}
     (hθ : HasFiniteSupport θ) {x : Fin n → K}
     (hx : HasFiniteMulSupport fun v ↦ twistedLocalHeight L c Q v x) :
@@ -253,8 +265,8 @@ theorem twistedHeight_shift_of_hasFiniteMulSupport (hQ : 0 < Q) {θ : Place K �
     ← finprod_mul_distrib (hθ.hasFiniteMulSupport_fun_rpow fun _ ↦ Q) hx]
   exact finprod_congr fun v ↦ twistedLocalHeight_shift hQ θ v x
 
-/-- Shifting the weights at each place `v` by a finitely supported `θ v` multiplies the twisted
-height by `Q ^ (∑ᶠ v, θ v)`, under the usual hypotheses on the data. -/
+/-- Shifting the weights at each place $`v` by a finitely supported $`\theta v` multiplies the
+twisted height by {lean}`Q ^ (∑ᶠ v, θ v)`, under the usual hypotheses on the data. -/
 theorem twistedHeight_shift (hQ : 0 < Q) (hL : ∀ v, LinearIndependent K (L v))
     (hLfin : (Set.range L).Finite) (hc : HasFiniteSupport c) {θ : Place K → ℝ}
     (hθ : HasFiniteSupport θ) (x : Fin n → K) :
@@ -267,7 +279,7 @@ theorem twistedHeight_shift (hQ : 0 < Q) (hL : ∀ v, LinearIndependent K (L v))
 /-- Finitely supported weights with total sum zero can be centered by subtracting each place's
 mean. The resulting weights sum to zero at each place and vanish wherever the original weights
 vanish. The sum of their local maxima is at most the original total absolute weight, and the
-twisted height agrees for the given forms and every `Q > 0`. -/
+twisted height agrees for the given forms and every $`Q > 0`. -/
 theorem exists_centered_weights_twistedHeight_eq (hn : 0 < n)
     (hc : HasFiniteSupport c) (hsum : (∑ᶠ v, ∑ i, c v i) = 0) :
     ∃ d : Place K → Fin n → ℝ, (∀ v, c v = 0 → d v = 0) ∧
@@ -301,8 +313,8 @@ theorem exists_centered_weights_twistedHeight_eq (hn : 0 < n)
     exact finprod_mul_eq_right_of_finprod_eq_one (hθ.hasFiniteMulSupport_fun_rpow fun _ ↦ Q)
       (by rw [← Real.rpow_finsum_of_pos hQ hθ, hθsum, Real.rpow_zero])
 
-/-- Composing every form with an invertible linear change of variables `y ↦ A *ᵥ y` is
-evaluating the twisted height at `A *ᵥ x`. -/
+/-- Composing every form with an invertible linear change of variables {lean}`fun y ↦ A *ᵥ y` is
+evaluating the twisted height at {lean}`A *ᵥ x`. -/
 theorem twistedHeight_vecMul {A : Matrix (Fin n) (Fin n) K} (hA : IsUnit A) (x : Fin n → K) :
     twistedHeight (fun v i ↦ L v i ᵥ* A) c Q x = twistedHeight L c Q (A *ᵥ x) := by
   rcases eq_or_ne x 0 with rfl | hx

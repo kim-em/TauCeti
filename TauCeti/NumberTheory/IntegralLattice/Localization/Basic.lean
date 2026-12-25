@@ -17,89 +17,102 @@ public import TauCeti.RingTheory.TensorProduct.IsBaseChange
 import TauCeti.Algebra.Module.Submodule.Map
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Polar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing an integral lattice at a prime
 
-Let `L` be an integral lattice in a rational vector space `V`, with rational form `B`, and let `p`
-be a prime.  Two `p`-adic objects are attached to `L`, and they are kept apart:
+Let $`L` be an integral lattice in a rational vector space $`V`, with rational form $`B`, and let
+$`p` be a prime. Two $`p`-adic objects are attached to $`L`, and they are kept apart:
 
-* the **integral localization** `L_p = ℤ_p ⊗[ℤ] L`, with the base change
-  `B_{L,p} = L.integralForm.baseChange ℤ_p` of the integral form on the carrier;
-* the **completed rational space** `V_p = ℚ_p ⊗[ℚ] V`, with the base change
-  `B_{V,p} = B.baseChange ℚ_p` of the rational form.
+* the *integral localization* $`L_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} L`, with the base change
+  $`B_{L,p} = \operatorname{baseChange}_{\mathbb{Z}_p}(\operatorname{integralForm}(L))`
+  ({forward}`TauCeti.IntegralLattice.localIntegralForm`) of the integral form on the carrier;
+* the *completed rational space* $`V_p = \mathbb{Q}_p \otimes_{\mathbb{Q}} V`, with the base change
+  $`B_{V,p} = \operatorname{baseChange}_{\mathbb{Q}_p}(B)`
+  ({forward}`TauCeti.IntegralLattice.completedRationalForm`) of the rational form.
 
 The integral object is where scale, norm, Jordan splittings and integral duality live; the rational
-object is where dimension, determinant square class and Hasse invariant live.  This file builds the
-canonical `ℤ_p`-linear map `L_p → V_p`, `a ⊗ x ↦ a ⊗ x`, and proves that it is the bridge between
-them:
+object is where dimension, determinant square class and Hasse invariant live. This file builds the
+canonical $`\mathbb{Z}_p`-linear map $`L_p \to V_p`, $`a \otimes x \mapsto a \otimes x`, and proves
+that it is the bridge between them:
 
-* it is injective, and it becomes an isomorphism after extending scalars from `ℤ_p` to `ℚ_p`
-  (`isBaseChange_localizationToCompletion`), so its image is a full `ℤ_p`-lattice in `V_p`;
+* it is injective, and it becomes an isomorphism after extending scalars from $`\mathbb{Z}_p` to
+  $`\mathbb{Q}_p`
+  ({forward (full := TauCeti.IntegralLattice.isBaseChange_localizationToCompletion)}`isBaseChange_localizationToCompletion`),
+  so its image is a full $`\mathbb{Z}_p`-lattice in $`V_p`;
 * the localized integral form is the restriction of the completed rational form along it
-  (`completedRationalForm_localizationToCompletion`).
+  ({forward (full := TauCeti.IntegralLattice.completedRationalForm_localizationToCompletion)}`completedRationalForm_localizationToCompletion`).
 
-Nothing here inverts `2`: bilinear-form base change needs no such hypothesis, so the construction
-applies at `p = 2` exactly as at odd `p`.  The Gram matrix of `L_p` in a base-changed basis is the
-image of the integral Gram matrix of `L`, and both local forms are nondegenerate exactly when `B`
+Nothing here inverts $`2`: bilinear-form base change needs no such hypothesis, so the construction
+applies at $`p = 2` exactly as at odd $`p`. The Gram matrix of $`L_p` in a base-changed basis is the
+image of the integral Gram matrix of $`L`, and both local forms are nondegenerate exactly when $`B`
 is.
 
-An isometry of the integral localizations of two lattices extends to an isometry of their
-completed rational spaces, so integral local isometry implies rational local isometry
-(`completedRationalForm_equivalent_of_localIntegralForm_equivalent`). This is what carries the
-local data of the genus over to the rational quadratic spaces.
+An isometry of the integral localizations of two lattices extends to an isometry of their completed
+rational spaces, so integral local isometry implies rational local isometry
+({forward (full := TauCeti.IntegralLattice.completedRationalForm_equivalent_of_localIntegralForm_equivalent)}`completedRationalForm_equivalent_of_localIntegralForm_equivalent`).
+This is what carries the local data of the genus over to the rational quadratic spaces.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.LocalCarrier`: the integral localization `ℤ_p ⊗[ℤ] L`.
-* `TauCeti.IntegralLattice.localIntegralForm`: its base-changed integral form.
-* `TauCeti.IntegralLattice.completedRationalForm`: the rational form base-changed to the
-  completed rational space `ℚ_p ⊗[ℚ] V`.
-* `TauCeti.IntegralLattice.localizationToCompletion`: the canonical map `L_p → V_p`.
-* `TauCeti.IntegralLattice.Isometry.localCarrierIsometry` and
-  `TauCeti.IntegralLattice.Isometry.completedIsometry`: an isometry `L ≅ M` induces isometries
-  `L_p ≅ M_p` and `V_p ≅ W_p`.
-* `TauCeti.IntegralLattice.completedRationalFormIsometryEquiv`: the scalar extension of the
-  localized integral form to `ℚ_p` is the completed rational form.
-* `TauCeti.IntegralLattice.completedIsometryEquiv`: an isometry `L_p ≅ M_p` of the localized
-  integral forms extends to an isometry `V_p ≅ W_p` of the completed rational forms.
-* `TauCeti.IntegralLattice.localIsometryEquivOfMapsRange`: conversely, an isometry `V_p ≅ W_p`
-  carrying the image of `L_p` onto that of `M_p` restricts to an isometry `L_p ≅ M_p`.
+* {forward}`TauCeti.IntegralLattice.LocalCarrier`: the integral localization
+  $`\mathbb{Z}_p \otimes_{\mathbb{Z}} L`.
+* {forward}`TauCeti.IntegralLattice.localIntegralForm`: its base-changed integral form.
+* {forward}`TauCeti.IntegralLattice.completedRationalForm`: the rational form base-changed to the
+  completed rational space $`\mathbb{Q}_p \otimes_{\mathbb{Q}} V`.
+* {forward}`TauCeti.IntegralLattice.localizationToCompletion`: the canonical map $`L_p \to V_p`.
+* {forward}`TauCeti.IntegralLattice.Isometry.localCarrierIsometry` and
+  {forward}`TauCeti.IntegralLattice.Isometry.completedIsometry`: an isometry $`L \cong M` induces
+  isometries $`L_p \cong M_p` and $`V_p \cong W_p`.
+* {forward}`TauCeti.IntegralLattice.completedRationalFormIsometryEquiv`: the scalar extension of the
+  localized integral form to $`\mathbb{Q}_p` is the completed rational form.
+* {forward}`TauCeti.IntegralLattice.completedIsometryEquiv`: an isometry $`L_p \cong M_p` of the
+  localized integral forms extends to an isometry $`V_p \cong W_p` of the completed rational forms.
+* {forward}`TauCeti.IntegralLattice.localIsometryEquivOfMapsRange`: conversely, an isometry
+  $`V_p \cong W_p` carrying the image of $`L_p` onto that of $`M_p` restricts to an isometry
+  $`L_p \cong M_p`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.isBaseChange_localizationToCompletion`: `V_p` is the scalar extension
-  of `L_p` from `ℤ_p` to `ℚ_p` along the canonical map.
-* `TauCeti.IntegralLattice.localizationToCompletion_injective`: the canonical map is injective.
-* `TauCeti.IntegralLattice.span_range_localizationToCompletion`: its image spans `V_p` over `ℚ_p`.
-* `TauCeti.IntegralLattice.range_localizationToCompletion`: its image is the localization
-  `Submodule.padicLocalization` of the carrier of `L`, the `ℤ_p`-span of the vectors `1 ⊗ x`.
-* `TauCeti.IntegralLattice.mem_range_localizationToCompletion_iff`: in the rational basis of a
-  basis of `L`, its image consists of the vectors with `p`-adic integral coordinates.
-* `TauCeti.IntegralLattice.completedRationalForm_localizationToCompletion`: the localized integral
-  form is the restriction of the completed rational form.
-* `TauCeti.IntegralLattice.toMatrix_localIntegralForm`: the Gram matrix of `L_p` is the image of
-  the Gram matrix of `L`.
-* `TauCeti.IntegralLattice.det_toMatrix_localIntegralForm`: its determinant in any base-changed
-  carrier basis is the image of the lattice's signed determinant.
-* `TauCeti.IntegralLattice.nondegenerate_localIntegralForm_iff` and
-  `TauCeti.IntegralLattice.nondegenerate_completedRationalForm_iff`: both local forms are
-  nondegenerate exactly when the rational form of `L` is.
-* `TauCeti.IntegralLattice.orthogonalGroup_norm_baseChange`: the local orthogonal group `O(V_p)`
-  of the completed norm form is the isometry group of the completed rational form.
-* `TauCeti.IntegralLattice.Isometry.localizationToCompletion_localCarrierIsometry`: the canonical
-  map is natural in isometries.
-* `TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_exists_isometryEquiv`: the integral
-  localizations are isometric exactly when an isometry of the completions carries one image onto
-  the other.
-* `TauCeti.IntegralLattice.completedRationalForm_equivalent_of_localIntegralForm_equivalent`:
+* {forward}`TauCeti.IntegralLattice.isBaseChange_localizationToCompletion`: $`V_p` is the scalar
+  extension of $`L_p` from $`\mathbb{Z}_p` to $`\mathbb{Q}_p` along the canonical map.
+* {forward}`TauCeti.IntegralLattice.localizationToCompletion_injective`: the canonical map is
+  injective.
+* {forward}`TauCeti.IntegralLattice.span_range_localizationToCompletion`: its image spans $`V_p`
+  over $`\mathbb{Q}_p`.
+* {forward}`TauCeti.IntegralLattice.range_localizationToCompletion`: its image is the localization
+  {name}`Submodule.padicLocalization` of the carrier of $`L`, the $`\mathbb{Z}_p`-span of the
+  vectors $`1 \otimes x`.
+* {forward}`TauCeti.IntegralLattice.mem_range_localizationToCompletion_iff`: in the rational basis
+  of a basis of $`L`, its image consists of the vectors with $`p`-adic integral coordinates.
+* {forward}`TauCeti.IntegralLattice.completedRationalForm_localizationToCompletion`: the localized
+  integral form is the restriction of the completed rational form.
+* {forward}`TauCeti.IntegralLattice.toMatrix_localIntegralForm`: the Gram matrix of $`L_p` is the
+  image of the Gram matrix of $`L`.
+* {forward}`TauCeti.IntegralLattice.det_toMatrix_localIntegralForm`: its determinant in any
+  base-changed carrier basis is the image of the lattice's signed determinant.
+* {forward}`TauCeti.IntegralLattice.nondegenerate_localIntegralForm_iff` and
+  {forward}`TauCeti.IntegralLattice.nondegenerate_completedRationalForm_iff`: both local forms are
+  nondegenerate exactly when the rational form of $`L` is.
+* {forward}`TauCeti.IntegralLattice.orthogonalGroup_norm_baseChange`: the local orthogonal group
+  $`O(V_p)` of the completed norm form is the isometry group of the completed rational form.
+* {forward}`TauCeti.IntegralLattice.Isometry.localizationToCompletion_localCarrierIsometry`: the
+  canonical map is natural in isometries.
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_exists_isometryEquiv`: the
+  integral localizations are isometric exactly when an isometry of the completions carries one image
+  onto the other.
+* {forward}`TauCeti.IntegralLattice.completedRationalForm_equivalent_of_localIntegralForm_equivalent`:
   isometric integral localizations have isometric completed rational spaces.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Chapter VIII, for lattices in a quadratic
-  space over the fraction field of a Dedekind domain, applied here to `ℤ_p ⊂ ℚ_p`.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, for integral forms over `ℤ_p`.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Chapter VIII, for lattices in a quadratic space
+  over the fraction field of a Dedekind domain, applied here to
+  $`\mathbb{Z}_p \subset \mathbb{Q}_p`.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, for integral forms over $`\mathbb{Z}_p`.
 -/
 
 public section
@@ -116,11 +129,13 @@ namespace IntegralLattice
 
 variable (L : IntegralLattice V) (p : ℕ) [Fact p.Prime]
 
-/-- The integral localization `ℤ_p ⊗[ℤ] L` of the carrier of an integral lattice. -/
+/-- The integral localization $`\mathbb{Z}_p \otimes_{\mathbb{Z}} L` of the carrier of an integral
+lattice. -/
 abbrev LocalCarrier := ℤ_[p] ⊗[ℤ] L.carrier
 
-/-- The integral form of an integral lattice, base-changed from `ℤ` to `ℤ_p`.  This is built from
-the integral form on the carrier, not from the rational form on the ambient space. -/
+/-- The integral form of an integral lattice, base-changed from $`\mathbb{Z}` to $`\mathbb{Z}_p`.
+This is built from the integral form on the carrier, not from the rational form on the ambient
+space. -/
 noncomputable def localIntegralForm : LinearMap.BilinForm ℤ_[p] (L.LocalCarrier p) :=
   L.integralForm.baseChange ℤ_[p]
 
@@ -129,7 +144,7 @@ theorem localIntegralForm_def :
     L.localIntegralForm p = L.integralForm.baseChange ℤ_[p] :=
   (rfl)
 
-/-- The rational form of an integral lattice, base-changed from `ℚ` to `ℚ_p`. -/
+/-- The rational form of an integral lattice, base-changed from $`\mathbb{Q}` to $`\mathbb{Q}_p`. -/
 noncomputable def completedRationalForm : LinearMap.BilinForm ℚ_[p] (ℚ_[p] ⊗[ℚ] V) :=
   L.form.baseChange ℚ_[p]
 
@@ -170,7 +185,7 @@ theorem norm_baseChange :
   ext v
   simp [norm_apply]
 
-/-- The local orthogonal group `O(V_p)` is the isometry group of the completed rational form. -/
+/-- The local orthogonal group $`O(V_p)` is the isometry group of the completed rational form. -/
 theorem orthogonalGroup_norm_baseChange :
     QuadraticMap.orthogonalGroup (L.norm.baseChange ℚ_[p]) =
       (L.completedRationalForm p).isometryGroup := by
@@ -178,8 +193,8 @@ theorem orthogonalGroup_norm_baseChange :
   exact QuadraticMap.orthogonalGroup_toQuadraticMap_eq_isometryGroup
     ((isUnit_of_invertible (2 : ℚ_[p])).isSMulRegular ℚ_[p]) (L.isSymm_completedRationalForm p)
 
-/-- The canonical `ℤ_p`-linear map from the integral localization of `L` to the completion of its
-ambient space, sending `a ⊗ x` to `a ⊗ x`. -/
+/-- The canonical $`\mathbb{Z}_p`-linear map from the integral localization of {lean}`L` to the
+completion of its ambient space, sending $`a \otimes x` to $`a \otimes x`. -/
 noncomputable def localizationToCompletion : L.LocalCarrier p →ₗ[ℤ_[p]] ℚ_[p] ⊗[ℚ] V :=
   (((TensorProduct.mk ℚ ℚ_[p] V 1).restrictScalars ℤ).comp L.carrier.subtype).liftBaseChange ℤ_[p]
 
@@ -190,8 +205,9 @@ theorem localizationToCompletion_tmul (a : ℤ_[p]) (x : L) :
   rw [localizationToCompletion, LinearMap.liftBaseChange_tmul]
   simp [TensorProduct.smul_tmul', Algebra.smul_def]
 
-/-- **The completion is the scalar extension of the localization.**  Extending scalars along the
-canonical map `L_p → V_p` from `ℤ_p` to `ℚ_p` is an isomorphism `ℚ_p ⊗[ℤ_p] L_p ≃ V_p`. -/
+/-- *The completion is the scalar extension of the localization.* Extending scalars along the
+canonical map $`L_p \to V_p` from $`\mathbb{Z}_p` to $`\mathbb{Q}_p` is an isomorphism
+$`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} L_p \simeq V_p`. -/
 theorem isBaseChange_localizationToCompletion :
     IsBaseChange ℚ_[p] (L.localizationToCompletion p) := by
   refine (TensorProduct.isBaseChange ℤ L ℤ_[p]).of_comp ?_
@@ -204,14 +220,14 @@ theorem isBaseChange_localizationToCompletion :
   ext x
   simp
 
-/-- **The canonical map `L_p → V_p` is injective.** -/
+/-- *The canonical map $`L_p \to V_p` is injective.* -/
 theorem localizationToCompletion_injective :
     Function.Injective (L.localizationToCompletion p) :=
   (LinearMap.injective_iff_tensorProduct_mk_injective
     (L.isBaseChange_localizationToCompletion p).liftBaseChange_injective).mpr
     (Module.Flat.tensorProduct_mk_injective ℤ_[p] (L.LocalCarrier p) ℚ_[p])
 
-/-- **The image of `L_p` spans `V_p` over `ℚ_p`**, so `L_p` is full in the completion. -/
+/-- *The image of $`L_p` spans $`V_p` over $`\mathbb{Q}_p`*, so $`L_p` is full in the completion. -/
 theorem span_range_localizationToCompletion :
     Submodule.span ℚ_[p] (Set.range (L.localizationToCompletion p)) = ⊤ := by
   have h := L.isBaseChange_localizationToCompletion p
@@ -223,7 +239,7 @@ theorem span_range_localizationToCompletion :
     exact Submodule.smul_mem _ a (Submodule.subset_span ⟨x, rfl⟩)
   | add s t hs ht => simpa only [map_add] using add_mem hs ht
 
-/-- The image of the integral localization is a full `ℤ_p`-lattice in the completion. -/
+/-- The image of the integral localization is a full $`\mathbb{Z}_p`-lattice in the completion. -/
 instance isFullLattice_range_localizationToCompletion :
     (LinearMap.range (L.localizationToCompletion p)).IsFullLattice ℚ_[p] where
   toIsLattice := Submodule.IsLattice.of_fg ℚ_[p] (Submodule.fg_range _)
@@ -231,8 +247,8 @@ instance isFullLattice_range_localizationToCompletion :
     rw [LinearMap.coe_range]
     exact L.span_range_localizationToCompletion p
 
-/-- **The image of `L_p` in `V_p` is the localization of the carrier of `L`**, the `ℤ_p`-span of
-the vectors `1 ⊗ x` with `x ∈ L`. -/
+/-- *The image of $`L_p` in $`V_p` is the localization of the carrier of {lean}`L`*, the
+$`\mathbb{Z}_p`-span of the vectors $`1 \otimes x` with $`x \in L`. -/
 theorem range_localizationToCompletion :
     LinearMap.range (L.localizationToCompletion p) = L.carrier.padicLocalization p := by
   rw [localizationToCompletion, LinearMap.range_liftBaseChange, LinearMap.range_comp,
@@ -243,16 +259,16 @@ section Coordinates
 
 variable {ι : Type*} (e : Basis ι ℤ L)
 
-/-- The canonical map `L_p → V_p` carries the scalar extension of a basis of `L` to the scalar
-extension of the corresponding rational basis of `V`. -/
+/-- The canonical map $`L_p \to V_p` carries the scalar extension of a basis of {lean}`L` to the
+scalar extension of the corresponding rational basis of {lean}`V`. -/
 theorem localizationToCompletion_basis_baseChange (i : ι) :
     L.localizationToCompletion p (e.baseChange ℤ_[p] i) =
       (e.extendOfIsFullLattice ℚ).baseChange ℚ_[p] i := by
   simp [Basis.baseChange_apply, Basis.extendOfIsFullLattice_apply]
 
-/-- The coordinates of a vector of `L_p`, read in `V_p`, are the images of its `ℤ_p`-coordinates:
-in the rational basis of a basis `e` of `L`, the image of `L_p` has `p`-adic integral
-coordinates. -/
+/-- The coordinates of a vector of $`L_p`, read in $`V_p`, are the images of its
+$`\mathbb{Z}_p`-coordinates: in the rational basis of a basis {lean}`e` of {lean}`L`, the image of
+$`L_p` has {lean}`p`-adic integral coordinates. -/
 theorem repr_localizationToCompletion (x : L.LocalCarrier p) (i : ι) :
     ((e.extendOfIsFullLattice ℚ).baseChange ℚ_[p]).repr (L.localizationToCompletion p x) i =
       ((e.baseChange ℤ_[p]).repr x i : ℚ_[p]) := by
@@ -269,8 +285,8 @@ theorem repr_localizationToCompletion (x : L.LocalCarrier p) (i : ι) :
       split_ifs <;> simp
   exact LinearMap.congr_fun h x
 
-/-- In the rational basis of a basis `e` of `L`, the image of `L_p` in `V_p` consists of the
-vectors whose coordinates are `p`-adic integers. -/
+/-- In the rational basis of a basis {lean}`e` of {lean}`L`, the image of $`L_p` in $`V_p` consists
+of the vectors whose coordinates are {lean}`p`-adic integers. -/
 theorem mem_range_localizationToCompletion_iff (x : ℚ_[p] ⊗[ℚ] V) :
     x ∈ LinearMap.range (L.localizationToCompletion p) ↔
       ∀ i, ‖((e.extendOfIsFullLattice ℚ).baseChange ℚ_[p]).repr x i‖ ≤ 1 := by
@@ -279,8 +295,8 @@ theorem mem_range_localizationToCompletion_iff (x : ℚ_[p] ⊗[ℚ] V) :
 
 end Coordinates
 
-/-- **The localized integral form is the restriction of the completed rational form** along the
-canonical map `L_p → V_p`. -/
+/-- *The localized integral form is the restriction of the completed rational form* along the
+canonical map $`L_p \to V_p`. -/
 @[simp]
 theorem completedRationalForm_localizationToCompletion (x y : L.LocalCarrier p) :
     L.completedRationalForm p (L.localizationToCompletion p x)
@@ -320,7 +336,7 @@ theorem det_toMatrix_localIntegralForm (e : Basis ι ℤ L) :
 
 end Gram
 
-/-- **The localized form of a rank-one lattice.** In a basis indexed by a one-element type, the
+/-- *The localized form of a rank-one lattice.* In a basis indexed by a one-element type, the
 localized integral form pairs any two base-changed basis vectors to the determinant of the
 lattice. -/
 theorem localIntegralForm_baseChange_apply_of_unique {ι : Type*} [Unique ι] (e : Basis ι ℤ L)
@@ -348,15 +364,16 @@ theorem nondegenerate_completedRationalForm_iff :
 
 section LocalIsometry
 
-/-- The scalar extension from `ℤ_p` to `ℚ_p` of the localized integral form is the completed
-rational form, through the canonical isomorphism `ℚ_p ⊗[ℤ_p] L_p ≃ V_p`. -/
+/-- The scalar extension from $`\mathbb{Z}_p` to $`\mathbb{Q}_p` of the localized integral form is
+the completed rational form, through the canonical isomorphism
+$`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} L_p \simeq V_p`. -/
 noncomputable def completedRationalFormIsometryEquiv :
     ((L.localIntegralForm p).baseChange ℚ_[p]).IsometryEquiv (L.completedRationalForm p) :=
   (L.isBaseChange_localizationToCompletion p).bilinFormIsometryEquiv _ _
     (L.completedRationalForm_localizationToCompletion p)
 
-/-- The isomorphism `ℚ_p ⊗[ℤ_p] L_p ≃ V_p` sends `a ⊗ x` to `a` times the image of `x` in the
-completion. -/
+/-- The isomorphism $`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} L_p \simeq V_p` sends $`a \otimes x` to
+{lean}`a` times the image of {lean}`x` in the completion. -/
 @[simp]
 theorem completedRationalFormIsometryEquiv_tmul (a : ℚ_[p]) (x : L.LocalCarrier p) :
     L.completedRationalFormIsometryEquiv p (a ⊗ₜ x) = a • L.localizationToCompletion p x := by
@@ -365,17 +382,17 @@ theorem completedRationalFormIsometryEquiv_tmul (a : ℚ_[p]) (x : L.LocalCarrie
 
 variable {W : Type*} [AddCommGroup W] [Module ℚ W] {L} {M : IntegralLattice W}
 
-/-- **An isometry of integral localizations extends to the completed rational spaces.** An
-isometry `L_p ≃ M_p` of the localized integral forms extends `ℚ_p`-linearly to an isometry
-`V_p ≃ W_p` of the completed rational forms. -/
+/-- *An isometry of integral localizations extends to the completed rational spaces.* An isometry
+$`L_p \simeq M_p` of the localized integral forms extends $`\mathbb{Q}_p`-linearly to an isometry
+$`V_p \simeq W_p` of the completed rational forms. -/
 noncomputable def completedIsometryEquiv
     (e : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) :
     (L.completedRationalForm p).IsometryEquiv (M.completedRationalForm p) :=
   (L.completedRationalFormIsometryEquiv p).symm.trans
     ((e.baseChange ℚ_[p]).trans (M.completedRationalFormIsometryEquiv p))
 
-/-- The completed isometry extends the integral one along the canonical maps `L_p → V_p` and
-`M_p → W_p`. -/
+/-- The completed isometry extends the integral one along the canonical maps $`L_p \to V_p` and
+$`M_p \to W_p`. -/
 @[simp]
 theorem completedIsometryEquiv_localizationToCompletion
     (e : (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p)) (x : L.LocalCarrier p) :
@@ -388,7 +405,7 @@ theorem completedIsometryEquiv_localizationToCompletion
     LinearMap.BilinForm.IsometryEquiv.symm_apply_apply]
   simp
 
-/-- The linear equivalence `L_p ≃ M_p` underlying `localIsometryEquivOfMapsRange`. -/
+/-- The linear equivalence $`L_p \simeq M_p` underlying {forward}`localIsometryEquivOfMapsRange`. -/
 private noncomputable def localLinearEquivOfMapsRange
     (φ : (L.completedRationalForm p).IsometryEquiv (M.completedRationalForm p))
     (hφ : ∀ x, φ x ∈ LinearMap.range (M.localizationToCompletion p) ↔
@@ -422,8 +439,8 @@ private theorem localLinearEquivOfMapsRange_map_app
     localizationToCompletion_localLinearEquivOfMapsRange,
     localizationToCompletion_localLinearEquivOfMapsRange, φ.map_app]
 
-/-- An isometry of the completed rational spaces which carries the image of `L_p` onto that of
-`M_p` restricts to an isometry of the integral localizations. -/
+/-- An isometry of the completed rational spaces which carries the image of $`L_p` onto that of
+$`M_p` restricts to an isometry of the integral localizations. -/
 noncomputable def localIsometryEquivOfMapsRange
     (φ : (L.completedRationalForm p).IsometryEquiv (M.completedRationalForm p))
     (hφ : ∀ x, φ x ∈ LinearMap.range (M.localizationToCompletion p) ↔
@@ -442,9 +459,9 @@ theorem localizationToCompletion_localIsometryEquivOfMapsRange
       φ (L.localizationToCompletion p x) :=
   localizationToCompletion_localLinearEquivOfMapsRange p φ hφ x
 
-/-- **Integral local isometry is completed isometry preserving the integral lattices.** The
-integral localizations of `L` and `M` at `p` are isometric exactly when some isometry of their
-completed rational spaces carries the image of `L_p` onto that of `M_p`. -/
+/-- *Integral local isometry is completed isometry preserving the integral lattices.* The integral
+localizations of {lean}`L` and {lean}`M` at {lean}`p` are isometric exactly when some isometry of
+their completed rational spaces carries the image of $`L_p` onto that of $`M_p`. -/
 theorem localIntegralForm_equivalent_iff_exists_isometryEquiv :
     (L.localIntegralForm p).Equivalent (M.localIntegralForm p) ↔
       ∃ φ : (L.completedRationalForm p).IsometryEquiv (M.completedRationalForm p),
@@ -459,8 +476,8 @@ theorem localIntegralForm_equivalent_iff_exists_isometryEquiv :
   · rintro ⟨y, rfl⟩
     exact ⟨e y, (completedIsometryEquiv_localizationToCompletion p e y).symm⟩
 
-/-- **Integral local isometry implies rational local isometry**: if the integral localizations of
-`L` and `M` at `p` are isometric, then so are their completed rational spaces. -/
+/-- *Integral local isometry implies rational local isometry*: if the integral localizations of
+{lean}`L` and {lean}`M` at {lean}`p` are isometric, then so are their completed rational spaces. -/
 theorem completedRationalForm_equivalent_of_localIntegralForm_equivalent
     (h : (L.localIntegralForm p).Equivalent (M.localIntegralForm p)) :
     (L.completedRationalForm p).Equivalent (M.completedRationalForm p) :=
@@ -473,7 +490,7 @@ namespace Isometry
 variable {W : Type*} [AddCommGroup W] [Module ℚ W] {L} {M : IntegralLattice W}
 
 /-- An isometry of integral lattices localizes to an isometry of the localized integral forms: the
-base change to `ℤ_p` of its carrier equivalence. -/
+base change to $`\mathbb{Z}_p` of its carrier equivalence. -/
 noncomputable def localCarrierIsometry (e : Isometry L M) :
     (L.localIntegralForm p).IsometryEquiv (M.localIntegralForm p) :=
   LinearMap.BilinForm.IsometryEquiv.baseChange ℤ_[p]
@@ -496,7 +513,7 @@ theorem completedIsometry_tmul (e : Isometry L M) (a : ℚ_[p]) (v : V) :
     e.completedIsometry p (a ⊗ₜ v) = a ⊗ₜ e v :=
   LinearMap.BilinForm.IsometryEquiv.baseChange_tmul _ a v
 
-/-- **Localization is natural in isometries**: the canonical maps `L_p → V_p` and `M_p → W_p`
+/-- *Localization is natural in isometries*: the canonical maps $`L_p \to V_p` and $`M_p \to W_p`
 intertwine the localized and the completed isometries. -/
 theorem localizationToCompletion_localCarrierIsometry (e : Isometry L M)
     (x : L.LocalCarrier p) :

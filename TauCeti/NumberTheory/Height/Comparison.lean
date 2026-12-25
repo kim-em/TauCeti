@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.Height.Absolute
 public import TauCeti.NumberTheory.Height.Naive
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Polynomial.SupNorm.MahlerMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of naive height, Mahler measure, and absolute height
@@ -18,15 +21,16 @@ polynomial, while its Mahler measure records the sizes of the roots as well as t
 coefficient. The standard coefficient estimate and Landau's inequality compare these two size
 functions in terms of the degree of the rational minimal polynomial.
 
-The statements include transcendental elements under the conventions that their primitive
-minimal polynomial is `1`, their rational minimal polynomial is `0`, and both heights are `1`.
-Using `mahlerMeasure_eq_absMulHeight₁_pow`, the same estimates give lower and upper bounds on
-the degree-th power of the absolute multiplicative height in terms of `naiveHeight`.
+The statements include transcendental elements under the conventions that their primitive minimal
+polynomial is $`1`, their rational minimal polynomial is $`0`, and both heights are $`1`. Using
+{name (full := TauCeti.mahlerMeasure_eq_absMulHeight₁_pow)}`mahlerMeasure_eq_absMulHeight₁_pow`, the
+same estimates give lower and upper bounds on the degree-th power of the absolute multiplicative
+height in terms of {name (full := TauCeti.naiveHeight)}`naiveHeight`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), Chapter 6, Theorem 6.1.
-* Xiaorun Wu, *Diophantine geometry, week 08: arithmetic heights* (2023), Lemma 3.3.
+* J.-H. Evertse, _Diophantine Approximation_ (2019), Chapter 6, Theorem 6.1.
+* Xiaorun Wu, _Diophantine geometry, week 08: arithmetic heights_ (2023), Lemma 3.3.
 -/
 
 public section
@@ -38,7 +42,7 @@ namespace TauCeti
 variable {F : Type*} [Field F] [CharZero F]
 
 /-- The rational minimal polynomial has the same degree as the primitive minimal polynomial
-mapped to `ℂ`. -/
+mapped to $`\mathbb{C}`. -/
 private theorem natDegree_map_primitiveMinpoly (x : F) :
     ((primitiveMinpoly x).map (Int.castRingHom ℂ)).natDegree = (minpoly ℚ x).natDegree := by
   rw [natDegree_map_eq_of_injective (RingHom.injective_int (Int.castRingHom ℂ)),
@@ -53,7 +57,7 @@ theorem naiveHeight_le_choose_natDegree_div_two_mul_mahlerMeasure (x : F) :
     ← natDegree_map_primitiveMinpoly x]
   exact supNorm_le_choose_natDegree_div_two_mul_mahlerMeasure _
 
-/-- The naive height is at most `2 ^ d` times the Mahler measure, where `d` is the degree of the
+/-- The naive height is at most $`2^d` times the Mahler measure, where $`d` is the degree of the
 rational minimal polynomial. -/
 theorem naiveHeight_le_two_pow_mul_mahlerMeasure (x : F) :
     naiveHeight x ≤ 2 ^ (minpoly ℚ x).natDegree * mahlerMeasure x := by
@@ -71,15 +75,15 @@ theorem mahlerMeasure_le_sqrt_natDegree_add_one_mul_naiveHeight (x : F) :
     ← natDegree_map_primitiveMinpoly x]
   exact mahlerMeasure_le_sqrt_natDegree_add_one_mul_supNorm _
 
-/-- The naive height is at most `2 ^ d` times `absMulHeight₁ x ^ d`, where `d` is the
-degree of the rational minimal polynomial of `x`. -/
+/-- The naive height is at most $`2^d` times {name}`absMulHeight₁` of {lean}`x` raised to the power
+$`d`, where $`d` is the degree of the rational minimal polynomial of {lean}`x`. -/
 theorem naiveHeight_le_two_pow_mul_absMulHeight₁_pow (x : F) :
     naiveHeight x ≤ 2 ^ (minpoly ℚ x).natDegree * absMulHeight₁ x ^ (minpoly ℚ x).natDegree := by
   rw [← mahlerMeasure_eq_absMulHeight₁_pow]
   exact naiveHeight_le_two_pow_mul_mahlerMeasure x
 
-/-- The `d`-th power of the absolute multiplicative height is at most the naive height times
-`Real.sqrt (d + 1)`, where `d` is the degree of the rational minimal polynomial. -/
+/-- The $`d`-th power of the absolute multiplicative height is at most the naive height times
+{forward_lean}`Real.sqrt (d + 1)`, where $`d` is the degree of the rational minimal polynomial. -/
 theorem absMulHeight₁_pow_le_sqrt_natDegree_add_one_mul_naiveHeight (x : F) :
     absMulHeight₁ x ^ (minpoly ℚ x).natDegree ≤
       Real.sqrt ((minpoly ℚ x).natDegree + 1) * naiveHeight x := by

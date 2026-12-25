@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.PluckerPath
 public import TauCeti.Analysis.Polynomial.VectorPathNorm
 public import TauCeti.NumberTheory.Height.RationalSubspace.Basic
 
+set_option doc.verso true
+
 /-!
 # Heights along polynomial paths
 

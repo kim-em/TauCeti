@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LocalField.Padic
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationRing
 
+set_option doc.verso true
+
 /-!
 # Positive Cartan representatives for the integral local Hecke ring of `GL_n`
 
@@ -31,10 +33,10 @@ coset of the integral local Hecke ring `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p
 
 ## References
 
-* I. G. Macdonald, *Spherical Functions on a Group of p-adic Type*, Ramanujan Institute (1971),
+* I. G. Macdonald, _Spherical Functions on a Group of p-adic Type_, Ramanujan Institute (1971),
   Chapter II, §2.6.
-* [J. A. Rhodes and T. R. Shemanske,
-  *Rationality theorems for Hecke operators on GL_n*][rhodes1999], §3.
+* \[J. A. Rhodes and T. R. Shemanske,
+  _Rationality theorems for Hecke operators on_ $`\mathrm{GL}_n`\]\[rhodes1999\], §3.
 -/
 
 public section
@@ -45,7 +47,7 @@ namespace HeckeRing.GLn
 
 variable (n p : ℕ) [Fact p.Prime]
 
-/-- `diag(p^{e₁}, …, p^{eₙ})` has entries in `ℤ_p`. -/
+/-- $`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` has entries in $`\mathbb{Z}_p`. -/
 theorem diagGL_padicPrimeUnit_pow_mem_padicIntEntries (e : Fin n → ℕ) :
     (GeneralLinearGroup.diagonal fun i ↦ padicPrimeUnit p ^ e i) ∈ padicIntEntries (Fin n) p := by
   refine mem_padicIntEntries_iff_norm_le_one.mpr fun i j ↦ ?_
@@ -58,8 +60,10 @@ theorem diagGL_padicPrimeUnit_pow_mem_padicIntEntries (e : Fin n → ℕ) :
 
 variable {n p}
 
-/-- **Positive Cartan representatives of integral matrices**: an invertible matrix with entries
-in `ℤ_p` lies in `GL_n(ℤ_p) diag(p^{e₁}, …, p^{eₙ}) GL_n(ℤ_p)` for a monotone `e : Fin n → ℕ`. -/
+/-- *Positive Cartan representatives of integral matrices*: an invertible matrix with entries in
+$`\mathbb{Z}_p` lies in
+$`\operatorname{GL}_n(\mathbb{Z}_p) \operatorname{diag}(p^{e_1}, \ldots, p^{e_n}) \operatorname{GL}_n(\mathbb{Z}_p)`
+for a monotone $`e : \operatorname{Fin}(n) \to \mathbb{N}`. -/
 theorem exists_monotone_mem_doubleCoset_diagGL_pow {δ : GL (Fin n) ℚ_[p]}
     (hδ : δ ∈ padicIntEntries (Fin n) p) :
     ∃ e : Fin n → ℕ, Monotone e ∧ δ ∈ doubleCoset (GeneralLinearGroup.diagonal fun i ↦
@@ -95,8 +99,9 @@ theorem exists_monotone_mem_doubleCoset_diagGL_pow {δ : GL (Fin n) ℚ_[p]}
   exact mem_doubleCoset.mpr ⟨k₁, hk₁, k₂, hk₂, rfl⟩
 
 variable (n p) in
-/-- **Positive Smith representatives** of the integral local Hecke ring: every double coset of
-`(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))` is that of `diag(p^{e₁}, …, p^{eₙ})` for a monotone `e`. -/
+/-- *Positive Smith representatives* of the integral local Hecke ring: every double coset of
+$`(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))` is
+that of $`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` for a monotone $`e`. -/
 theorem exists_monotone_eq_mk_diagGL (D : HeckeCoset (padicIntEntries (Fin n) p)
     (GLPadicInt (Fin n) p) (GLPadicInt (Fin n) p)) :
     ∃ e : Fin n → ℕ, Monotone e ∧ D = HeckeCoset.mk _ _

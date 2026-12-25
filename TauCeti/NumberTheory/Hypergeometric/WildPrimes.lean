@@ -11,6 +11,8 @@ public import Mathlib.Data.ZMod.Basic
 import TauCeti.Algebra.GCDMonoid.Multiset
 import Mathlib.FieldTheory.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Wild primes of cyclotomic data
 
@@ -21,8 +23,8 @@ the prime divisors of indices where the gamma vector is nonzero, and the prime d
 the additive orders of parameter classes.
 
 Cancellation in the gamma vector cannot remove a wild prime: by
-`exists_dvd_gamma_ne_zero_iff`, every divisor of an index divides an index where the gamma
-vector is nonzero.
+{name (full := TauCeti.Hypergeometric.CyclotomicData.exists_dvd_gamma_ne_zero_iff)}`exists_dvd_gamma_ne_zero_iff`,
+every divisor of an index divides an index where the gamma vector is nonzero.
 
 Outside the wild set, a prime is a unit modulo every index and modulo the common denominator.
 By Euler's theorem, the totient of the common denominator is then a positive extension degree
@@ -30,9 +32,9 @@ for which every parameter is killed by the field cardinality minus one.
 
 ## References
 
-* F. Beukers, H. Cohen and A. Mellit, *Finite hypergeometric functions*, Pure Appl. Math. Q. 11
+* F. Beukers, H. Cohen and A. Mellit, _Finite hypergeometric functions_, Pure Appl. Math. Q. 11
   (2015), §1, Theorem 1.3 and Assumption 1.4.
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc. 69
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc. 69
   (2022), §10.
 -/
 

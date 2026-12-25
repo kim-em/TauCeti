@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LFunctions.Continued.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional equation of the continued function
 
-A functional equation `Λ(s) = ε Λ^∨(1 - s)` for a completed function passes to the continued
-function against the dual record:
+A functional equation $`\Lambda(s) = \varepsilon \Lambda^\vee(1 - s)` for a completed function
+passes to the continued function against the dual record:
 
-`γ(s) L(s) = ε N^(1/2 - s) γ^∨(1 - s) L^∨(1 - s)`.
+$`\gamma(s) L(s) = \varepsilon N^{1/2 - s} \gamma^\vee(1 - s) L^\vee(1 - s)`.
 
-It holds as an equality of punctured germs at every point, with no hypothesis beyond the
-functional equation. For a record with a meromorphic continuation (`HasMeromorphicContinuation`)
-it also holds pointwise wherever both gamma factors are regular and the record has no pole at `s`.
-The pole at `1 - conj s` is then excluded by the symmetry of the polar divisor. At a pole of the
-record the pointwise statement compares retained representatives and can fail.
+It holds as an equality of punctured germs at every point, with no hypothesis beyond the functional
+equation. For a record with a meromorphic continuation
+({forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation)}`HasMeromorphicContinuation`)
+it also holds pointwise wherever both gamma factors are regular and the record has no pole at $`s`.
+The pole at $`1 - \operatorname{conj}(s)` is then excluded by the symmetry of the polar divisor. At
+a pole of the record the pointwise statement compares retained representatives and can fail.
 
 Solved for the continued function, the equation reads
-`L(s) = ε N^(1/2 - s) (γ^∨(1 - s) / γ(s)) L^∨(1 - s)`
-(`HasFunctionalEquation.continuedL_eq_of_analyticAt`). This form holds at every `s` at which the
-dual gamma factor is regular and the dual continued function is analytic at `1 - s`, with no
-meromorphic continuation assumed and including the poles of `γ`, where both sides vanish.
-Under the same hypotheses the continued function is analytic at `s`
-(`HasFunctionalEquation.analyticAt_continuedL`).
+$`L(s) = \varepsilon N^{1/2 - s} \left(\gamma^\vee(1 - s) / \gamma(s)\right) L^\vee(1 - s)`
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.continuedL_eq_of_analyticAt)}`HasFunctionalEquation.continuedL_eq_of_analyticAt`).
+This form holds at every $`s` at which the dual gamma factor is regular and the dual continued
+function is analytic at $`1 - s`, with no meromorphic continuation assumed and including the poles
+of $`\gamma`, where both sides vanish. Under the same hypotheses the continued function is analytic
+at $`s`
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.analyticAt_continuedL)}`HasFunctionalEquation.analyticAt_continuedL`).
 
-The statements follow Christian Merten's earlier construction in Tau Ceti PR #41996,
-transported to the canonical `AnalyticLFunctionData.continuedL`.
+The statements follow Christian Merten's earlier construction in Tau Ceti PR #41996, transported to
+the canonical
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.continuedL)}`AnalyticLFunctionData.continuedL`.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -58,9 +64,9 @@ private theorem gammaFactor_mul_continuedL_eq_of_completed {z : ℂ}
   rw [hexp, cpow_add _ _ (Nat.cast_ne_zero.mpr d.conductor.ne_zero)] at hc'
   linear_combination -hc + hfz + d.rootNumber * hc'
 
-/-- **The functional equation of the continued function, as germs.** The functions
-`γ(z) L(z)` and `ε N^(1/2 - z) γ^∨(1 - z) L^∨(1 - z)` agree on a punctured neighbourhood of every
-point, poles included. Without a meromorphic completion both continued functions vanish. -/
+/-- *The functional equation of the continued function, as germs.* The functions $`\gamma(z) L(z)`
+and $`\varepsilon N^{1/2 - z} \gamma^\vee(1 - z) L^\vee(1 - z)` agree on a punctured neighbourhood
+of every point, poles included. Without a meromorphic completion both continued functions vanish. -/
 theorem HasFunctionalEquation.gammaFactor_mul_continuedL_eventuallyEq
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     (fun z ↦ d.gammaFactor z * d.continuedL z) =ᶠ[𝓝[≠] s]
@@ -82,9 +88,9 @@ theorem HasFunctionalEquation.gammaFactor_mul_continuedL_eventuallyEq
   rw [dual_conductor] at hc'
   exact gammaFactor_mul_continuedL_eq_of_completed hfz hc hc'
 
-/-- **The pointwise functional equation of the continued function.** For a record with a
-meromorphic continuation, it holds at `s` when the record has no pole there and both gamma factors
-are regular. The record then has no pole at `1 - conj s` either. -/
+/-- *The pointwise functional equation of the continued function.* For a record with a meromorphic
+continuation, it holds at {lean}`s` when the record has no pole there and both gamma factors are
+regular. The record then has no pole at {lean}`1 - conj s` either. -/
 theorem HasFunctionalEquation.gammaFactor_mul_continuedL_eq
     (hfe : d.HasFunctionalEquation) (hm : d.HasMeromorphicContinuation) {s : ℂ}
     (hp : d.polarOrder s = 0) (hγ : d.gammaFactor s ≠ 0)
@@ -99,8 +105,8 @@ theorem HasFunctionalEquation.gammaFactor_mul_continuedL_eq
     (hm.completed_eq_mul_continuedL hγ) hc'
 
 /-- The continued function has the punctured germs of the right side
-`ε N ^ (1/2 - z) (γ^∨(1 - z) / γ(z)) L^∨(1 - z)` of the solved functional equation, poles
-included. -/
+$`\varepsilon N^{1/2 - z} \left(\gamma^\vee(1 - z) / \gamma(z)\right) L^\vee(1 - z)` of the solved
+functional equation, poles included. -/
 private theorem HasFunctionalEquation.continuedL_eventuallyEq_reflected
     (hfe : d.HasFunctionalEquation) (s : ℂ) :
     d.continuedL =ᶠ[𝓝[≠] s] fun z ↦ d.rootNumber * ((d.conductor : ℕ) : ℂ) ^ (1 / 2 - z) *
@@ -110,8 +116,8 @@ private theorem HasFunctionalEquation.continuedL_eventuallyEq_reflected
   rw [← mul_div_cancel_left₀ (d.continuedL z) hγz, hz]
   ring
 
-/-- The right side of the solved functional equation is analytic at `s` when the dual gamma
-factor is regular at `1 - s` and the dual continued function is analytic there. -/
+/-- The right side of the solved functional equation is analytic at {lean}`s` when the dual gamma
+factor is regular at $`1 - s` and the dual continued function is analytic there. -/
 private theorem analyticAt_reflected {s : ℂ} (hγ : d.dual.gammaFactor (1 - s) ≠ 0)
     (ha : AnalyticAt ℂ d.dual.continuedL (1 - s)) :
     AnalyticAt ℂ (fun z ↦ d.rootNumber * ((d.conductor : ℕ) : ℂ) ^ (1 / 2 - z) *
@@ -121,11 +127,11 @@ private theorem analyticAt_reflected {s : ℂ} (hγ : d.dual.gammaFactor (1 - s)
   exact ((analyticAt_const.mul (d.analyticAt_conductor_cpow (g := fun z ↦ 1 / 2 - z)
     (by fun_prop))).mul h1).mul h2
 
-/-- **The functional equation solved for the continued function.** If the dual gamma factor is
-regular at `1 - s` and the dual continued function is analytic there, then
-`L(s) = ε N ^ (1/2 - s) (γ^∨(1 - s) / γ(s)) L^∨(1 - s)`.
-No regularity of `γ` at `s` is assumed: at a pole of `γ` the quotient takes Mathlib's value `0`,
-and so does `L(s)`. -/
+/-- *The functional equation solved for the continued function.* If the dual gamma factor is regular
+at $`1 - s` and the dual continued function is analytic there, then
+$`L(s) = \varepsilon N^{1/2 - s} \left(\gamma^\vee(1 - s) / \gamma(s)\right) L^\vee(1 - s)`. No
+regularity of $`\gamma` at {lean}`s` is assumed: at a pole of $`\gamma` the quotient takes Mathlib's
+value $`0`, and so does $`L(s)`. -/
 theorem HasFunctionalEquation.continuedL_eq_of_analyticAt (hfe : d.HasFunctionalEquation)
     {s : ℂ} (hγ : d.dual.gammaFactor (1 - s) ≠ 0)
     (ha : AnalyticAt ℂ d.dual.continuedL (1 - s)) :
@@ -134,9 +140,9 @@ theorem HasFunctionalEquation.continuedL_eq_of_analyticAt (hfe : d.HasFunctional
   continuedL_eq_of_eventuallyEq (analyticAt_reflected hγ ha).continuousAt
     (hfe.continuedL_eventuallyEq_reflected s)
 
-/-- **Analyticity through the functional equation.** If the dual gamma factor is regular at
-`1 - s` and the dual continued function is analytic there, then the continued function is
-analytic at `s`, including at the poles of `γ`. -/
+/-- *Analyticity through the functional equation.* If the dual gamma factor is regular at
+$`1 - s` and the dual continued function is analytic there, then the continued function is
+analytic at {lean}`s`, including at the poles of $`\gamma`. -/
 theorem HasFunctionalEquation.analyticAt_continuedL (hfe : d.HasFunctionalEquation)
     {s : ℂ} (hγ : d.dual.gammaFactor (1 - s) ≠ 0)
     (ha : AnalyticAt ℂ d.dual.continuedL (1 - s)) :

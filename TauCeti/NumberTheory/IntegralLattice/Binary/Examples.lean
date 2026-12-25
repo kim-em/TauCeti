@@ -11,21 +11,23 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Unit
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Binary lattice examples
 
-The standard square lattice has norm `x² + y²`. Its sublattices spanned by
-`(2, 0), (0, 1)` and by `(1, 1), (1, -1)` share the same ambient rational form and
-both have index two. Their norm forms are `4x² + y²` and `2x² + 2y²`, with contents
+The standard square lattice has norm $`x^2 + y^2`. Its sublattices spanned by
+$`(2, 0), (0, 1)` and by $`(1, 1), (1, -1)` share the same ambient rational form and
+both have index two. Their norm forms are $`4x^2 + y^2` and $`2x^2 + 2y^2`, with contents
 one and two. Thus the sublattice index alone does not determine binary content.
 
-The existing hyperbolic plane has norm `2xy`, content two, primitive norm form `xy`,
+The existing hyperbolic plane has norm $`2xy`, content two, primitive norm form $`xy`,
 and primitive discriminant one. The calculations use actual embedded lattice carriers
 and their integral bases.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §1.
+* D. A. Cox, _Primes of the Form x² + ny²_, §1.
 -/
 
 public section
@@ -162,41 +164,41 @@ private theorem diagonalMatrix_det_unit :
     IsUnit ((!![1, 1; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom ℚ)).det := by
   norm_num [Matrix.det_fin_two]
 
-/-- The sublattice spanned by `(2, 0)` and `(0, 1)`, with the standard square form. -/
+/-- The sublattice spanned by $`(2, 0)` and $`(0, 1)`, with the standard square form. -/
 noncomputable def coordinateIndexTwoSublattice : IntegralLattice (Fin 2 → ℚ) :=
   integralMatrixSublattice !![2, 0; 0, 1] coordinateMatrix_det_unit
 
-/-- The sublattice spanned by `(1, 1)` and `(1, -1)`, with the standard square form. -/
+/-- The sublattice spanned by $`(1, 1)` and $`(1, -1)`, with the standard square form. -/
 noncomputable def diagonalIndexTwoSublattice : IntegralLattice (Fin 2 → ℚ) :=
   integralMatrixSublattice !![1, 1; 1, -1] diagonalMatrix_det_unit
 
-/-- The integral carrier basis induced by `(2, 0), (0, 1)`. -/
+/-- The integral carrier basis induced by $`(2, 0), (0, 1)`. -/
 noncomputable def coordinateIndexTwoSublatticeBasis :
     Basis (Fin 2) ℤ coordinateIndexTwoSublattice :=
   integralMatrixSublatticeBasis _ _
 
-/-- The integral carrier basis induced by `(1, 1), (1, -1)`. -/
+/-- The integral carrier basis induced by $`(1, 1), (1, -1)`. -/
 noncomputable def diagonalIndexTwoSublatticeBasis : Basis (Fin 2) ℤ diagonalIndexTwoSublattice :=
   integralMatrixSublatticeBasis _ _
 
-/-- The coordinate sublattice basis vectors are the columns `(2, 0), (0, 1)`. -/
+/-- The coordinate sublattice basis vectors are the columns $`(2, 0), (0, 1)`. -/
 @[simp] theorem coe_coordinateIndexTwoSublatticeBasis_apply (i j : Fin 2) :
     (coordinateIndexTwoSublatticeBasis i : Fin 2 → ℚ) j =
       ((!![2, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) j i : ℚ) :=
   integralMatrixSublatticeBasis_apply _ _ i j
 
-/-- The diagonal sublattice basis vectors are the columns `(1, 1), (1, -1)`. -/
+/-- The diagonal sublattice basis vectors are the columns $`(1, 1), (1, -1)`. -/
 @[simp] theorem coe_diagonalIndexTwoSublatticeBasis_apply (i j : Fin 2) :
     (diagonalIndexTwoSublatticeBasis i : Fin 2 → ℚ) j =
       ((!![1, 1; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) j i : ℚ) :=
   integralMatrixSublatticeBasis_apply _ _ i j
 
-/-- Restriction to the coordinate sublattice gives `4x² + y²`. -/
+/-- Restriction to the coordinate sublattice gives $`4x^2 + y^2`. -/
 @[simp] theorem coordinateIndexTwoSublattice_binaryNormForm :
     coordinateIndexTwoSublattice.binaryNormForm coordinateIndexTwoSublatticeBasis = ⟨4, 0, 1⟩ :=
   (binaryNormForm_integralMatrixSublattice _ _).trans (by ext <;> norm_num)
 
-/-- Restriction to the diagonal sublattice gives `2x² + 2y²`. -/
+/-- Restriction to the diagonal sublattice gives $`2x^2 + 2y^2`. -/
 @[simp] theorem diagonalIndexTwoSublattice_binaryNormForm :
     diagonalIndexTwoSublattice.binaryNormForm diagonalIndexTwoSublatticeBasis = ⟨2, 0, 2⟩ :=
   (binaryNormForm_integralMatrixSublattice _ _).trans (by ext <;> norm_num)
@@ -295,7 +297,7 @@ theorem indexTwoSublattices_binaryContent_ne :
       diagonalIndexTwoSublattice.binaryContent (by simp) := by
   simp
 
-/-- The integral norm form of the hyperbolic plane is `2xy`. -/
+/-- The integral norm form of the hyperbolic plane is $`2xy`. -/
 @[simp] theorem hyperbolicPlane_binaryNormForm :
     hyperbolicPlane.binaryNormForm hyperbolicPlaneBasis = ⟨0, 2, 0⟩ := by
   ext <;> simp only [binaryNormForm_a, binaryNormForm_b, binaryNormForm_c,
@@ -307,7 +309,7 @@ theorem indexTwoSublattices_binaryContent_ne :
     hyperbolicPlane_binaryNormForm]
   norm_num [BinaryQuadraticForm.content_def]
 
-/-- The primitive norm form of the hyperbolic plane is `xy`. -/
+/-- The primitive norm form of the hyperbolic plane is $`xy`. -/
 theorem hyperbolicPlane_binaryNormForm_primPart :
     (hyperbolicPlane.binaryNormForm hyperbolicPlaneBasis).primPart = ⟨0, 1, 0⟩ := by
   rw [hyperbolicPlane_binaryNormForm]
@@ -321,7 +323,7 @@ theorem hyperbolicPlane_binaryNormForm_primPart :
     hyperbolicPlane_binaryNormForm_primPart]
   norm_num [BinaryQuadraticForm.discrim_def, discrim]
 
-/-- The standard unit lattice has binary norm form `x² + y²`. -/
+/-- The standard unit lattice has binary norm form $`x^2 + y^2`. -/
 @[simp] theorem unitLattice_binaryNormForm :
     (unitLattice (Fin 2)).binaryNormForm (unitLatticeBasis (Fin 2)) = ⟨1, 0, 1⟩ := by
   ext <;> simp only [binaryNormForm_a, binaryNormForm_b, binaryNormForm_c,

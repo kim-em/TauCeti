@@ -10,97 +10,112 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.Algebra.Order.Ring.Multiset
 import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 import TauCeti.Data.Multiset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean factors and root numbers of pure Hodge data
 
-A regular weakly compatible system `ℛ` of `n`-dimensional representations of the absolute Galois
-group of a number field `F`, pure of weight `w`, has at each embedding `τ : F → ℂ` a multiset `H_τ`
-of `n` Hodge–Tate numbers, and purity says `H_{cτ} = {w - h : h ∈ H_τ}` for the complex conjugate
-embedding `cτ`. Barnet-Lamb, Gee, Geraghty and Taylor attach to each infinite place `v` of `F` an
-archimedean factor `L_v(s)` and a root number `ε_v`, depending only on these Hodge numbers, on `w`
-and, at a real place, on the sign `det ℛ(c_v) = ±1` of complex conjugation. They complete the
-partial L-function of `ℛ` to `Λ(s) = L(s) ∏_{v ∣ ∞} L_v(s)`. This file defines these factors.
+A regular weakly compatible system $`\mathcal{R}` of $`n`-dimensional representations of the
+absolute Galois group of a number field $`F`, pure of weight $`w`, has at each embedding
+$`\tau : F \to \mathbb{C}` a multiset $`H_{\tau}` of $`n` Hodge–Tate numbers, and purity says
+$`H_{c\tau} = \{w - h : h \in H_{\tau}\}` for the complex conjugate embedding $`c\tau`. Barnet-Lamb,
+Gee, Geraghty and Taylor attach to each infinite place $`v` of $`F` an archimedean factor $`L_v(s)`
+and a root number $`\varepsilon_v`, depending only on these Hodge numbers, on $`w` and, at a real
+place, on the sign $`\det \mathcal{R}(c_v) = \pm1` of complex conjugation. They complete the partial
+L-function of $`\mathcal{R}` to $`\Lambda(s) = L(s) \prod_{v \mid \infty} L_v(s)`. This file defines
+these factors.
 
-With `Γ_ℝ(s) = π^{-s/2} Γ(s/2)` and `Γ_ℂ(s) = 2 (2π)^{-s} Γ(s) = Γ_ℝ(s) Γ_ℝ(s + 1)`, the displayed
-formulas are, at a complex place with embeddings `τ, τ'`,
+With $`\Gamma_{\mathbb{R}}(s) = \pi^{-s/2} \Gamma(s/2)` and
+$`\Gamma_{\mathbb{C}}(s) = 2 (2\pi)^{-s} \Gamma(s) = \Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{R}}(s + 1)`,
+the displayed formulas are, at a complex place with embeddings $`\tau, \tau'`,
 
-`L_v(s) = Γ_ℂ(s - w/2)^n ∏_{h ∈ H_τ, h < w/2} Γ_ℂ(s - h) / Γ_ℂ(s - w/2)`
-`         ∏_{h ∈ H_τ', h < w/2} Γ_ℂ(s - h) / Γ_ℂ(s - w/2)`,
-`ε_v = i^{Σ_{h ∈ H_τ} |h - w/2| + Σ_{h ∈ H_τ'} |h - w/2|}`,
+$`L_v(s) = \Gamma_{\mathbb{C}}(s - w/2)^n \prod_{h \in H_{\tau}, h < w/2} \Gamma_{\mathbb{C}}(s - h) / \Gamma_{\mathbb{C}}(s - w/2)`
+$`\prod_{h \in H_{\tau}', h < w/2} \Gamma_{\mathbb{C}}(s - h) / \Gamma_{\mathbb{C}}(s - w/2)`,
+$`\varepsilon_v = i^{\sum_{h \in H_{\tau}} |h - w/2| + \sum_{h \in H_{\tau}'} |h - w/2|}`,
 
-and at a real place, with multiplicities `d_± = n/2` for even `n` and
-`d_± = (n ± (-1)^{w/2 + (n-1)/2} det ℛ(c_v)) / 2` for odd `n` (then `w` is even; this sign
-corrects BLGGT's printed `(-1)^{w/2}`, see below),
+and at a real place, with multiplicities $`d_\pm = n/2` for even $`n` and
+$`d_\pm = (n \pm (-1)^{w/2 + (n-1)/2} \det \mathcal{R}(c_v)) / 2` for odd $`n` (then $`w` is even;
+this sign corrects BLGGT's printed $`(-1)^{w/2}`, see below),
 
-`L_v(s) = Γ_ℝ(s - w/2)^{d_+} Γ_ℝ(s + 1 - w/2)^{d_-}`
-`         ∏_{h ∈ H_τ, h < w/2} Γ_ℂ(s - h) / Γ_ℂ(s - w/2)`,
-`ε_v = i^{d_- + Σ_{h ∈ H_τ} |h - w/2|}`.
+$`L_v(s) = \Gamma_{\mathbb{R}}(s - w/2)^{d_+} \Gamma_{\mathbb{R}}(s + 1 - w/2)^{d_-}`
+$`\prod_{h \in H_{\tau}, h < w/2} \Gamma_{\mathbb{C}}(s - h) / \Gamma_{\mathbb{C}}(s - w/2)`,
+$`\varepsilon_v = i^{d_- + \sum_{h \in H_{\tau}} |h - w/2|}`.
 
-For odd `n`, `(-1)^{w/2} (d_+ - d_-)` is the eigenvalue of `c_v` on the line of Hodge–Tate
-number `w/2`, which is `tr ℛ(c_v)`. Each of the `(n-1)/2` pairs `{h, w - h}` with `h ≠ w/2` spans
-a plane whose two lines `c_v` swaps, contributing `-1` to `det ℛ(c_v)`; whence the factor
-`(-1)^{(n-1)/2}`. For the adjoint of a weight-two newform (`n = 3`, `w = 0`, `det = 1`) this gives
-`Γ_ℝ(s + 1) Γ_ℂ(s + 1)` and `ε_∞ = 1`.
+For odd $`n`, $`(-1)^{w/2} (d_+ - d_-)` is the eigenvalue of $`c_v` on the line of Hodge–Tate number
+$`w/2`, which is $`tr \mathcal{R}(c_v)`. Each of the $`(n-1)/2` pairs $`\{h, w - h\}` with
+$`h \ne w/2` spans a plane whose two lines $`c_v` swaps, contributing $`-1` to
+$`\det \mathcal{R}(c_v)`; whence the factor $`(-1)^{(n-1)/2}`. For the adjoint of a weight-two
+newform ($`n = 3`, $`w = 0`, $`\det = 1`) this gives
+$`\Gamma_{\mathbb{R}}(s + 1) \Gamma_{\mathbb{C}}(s + 1)` and $`\varepsilon_{\infty} = 1`.
 
-This sign departs from the cited source: BLGGT print `d_± = (n ± (-1)^{w/2} det ℛ(c_v)) / 2`.
-The extra factor `(-1)^{(n-1)/2}` is a correction justified by the trace argument above; the two
-formulas agree when `n ≡ 1 mod 4` and differ (swapping `d_+` and `d_-`) when `n ≡ 3 mod 4`, as for
-the adjoint example, where the printed form would give `Γ_ℝ(s) Γ_ℂ(s + 1)`.
+This sign departs from the cited source: BLGGT print
+$`d_\pm = (n \pm (-1)^{w/2} \det \mathcal{R}(c_v)) / 2`. The extra factor $`(-1)^{(n-1)/2}` is a
+correction justified by the trace argument above; the two formulas agree when $`n \equiv 1 \bmod 4`
+and differ (swapping $`d_+` and $`d_-`) when $`n \equiv 3 \bmod 4`, as for the adjoint example,
+where the printed form would give $`\Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{C}}(s + 1)`.
 
-These quotients are meromorphic expressions: the powers of `Γ_ℂ(s - w/2)` cancel. Mathlib's
-`Gammaℂ` takes the junk value `0` at its poles, so evaluating the displayed quotient literally is
-wrong exactly where `Γ_ℂ(s - w/2) = 0`; for `H = {0, 1}`, `w = 1` at `s = 1/2` it gives `0`, while
-the cancelled factor is `Γ_ℂ(1/2) ≠ 0`. The definitions here are the cancelled products:
+These quotients are meromorphic expressions: the powers of $`\Gamma_{\mathbb{C}}(s - w/2)` cancel.
+Mathlib's {name}`Complex.Gammaℂ` takes the junk value $`0` at its poles, so evaluating the displayed
+quotient literally is wrong exactly where $`\Gamma_{\mathbb{C}}(s - w/2) = 0`; for $`H = \{0, 1\}`,
+$`w = 1` at $`s = 1/2` it gives $`0`, while the cancelled factor is
+$`\Gamma_{\mathbb{C}}(1/2) \ne 0`. The definitions here are the cancelled products:
 
-* at a complex place, `L_v(s) = ∏_{h ∈ H_τ} Γ_ℂ(s - min(h, w - h))`
-  (`TauCeti.LFunctions.complexPlaceGammaFactor`);
-* at a real place, where purity makes `H_τ` symmetric under `h ↦ w - h`,
-  `L_v(s) = Γ_ℝ(s - w/2)^{d_+ - a} Γ_ℝ(s + 1 - w/2)^{d_- - a} ∏_{h ∈ H_τ, 2h < w} Γ_ℂ(s - h)`
-  with `a = #{h ∈ H_τ : 2h < w}` (`TauCeti.LFunctions.realPlaceGammaFactor`).
+* at a complex place, $`L_v(s) = \prod_{h \in H_{\tau}} \Gamma_{\mathbb{C}}(s - \min(h, w - h))`
+  ({forward}`TauCeti.LFunctions.complexPlaceGammaFactor`);
+* at a real place, where purity makes $`H_{\tau}` symmetric under $`h \mapsto w - h`,
+  $`L_v(s) = \Gamma_{\mathbb{R}}(s - w/2)^{d_+ - a} \Gamma_{\mathbb{R}}(s + 1 - w/2)^{d_- - a} \prod_{h \in H_{\tau}, 2h < w} \Gamma_{\mathbb{C}}(s - h)`
+  with $`a = \#\{h \in H_{\tau} : 2h < w\}` ({forward}`TauCeti.LFunctions.realPlaceGammaFactor`).
 
-They agree with the displayed quotients wherever `Γ_ℂ(s - w/2) ≠ 0`
-(`TauCeti.LFunctions.complexPlaceGammaFactor_eq_mul_prod_div` and
-`TauCeti.LFunctions.realPlaceGammaFactor_eq_mul_prod_div`), and they have no zeros on the half-plane
-`Re s > w/2`, which contains the half-plane `Re s > 1 + w/2` where the Euler product of a pure
-system converges. The half-integral
-sums `Σ |h - w/2|` in the root numbers are integers for pure data; the root numbers are defined
-through the integral exponents `TauCeti.LFunctions.complexPlaceRootExponent` and
-`TauCeti.LFunctions.realPlaceRootExponent`, which are identified with those sums.
+They agree with the displayed quotients wherever $`\Gamma_{\mathbb{C}}(s - w/2) \ne 0`
+({forward}`TauCeti.LFunctions.complexPlaceGammaFactor_eq_mul_prod_div` and
+{forward}`TauCeti.LFunctions.realPlaceGammaFactor_eq_mul_prod_div`), and they have no zeros on the
+half-plane $`\operatorname{Re} s > w/2`, which contains the half-plane
+$`\operatorname{Re} s > 1 + w/2` where the Euler product of a pure system converges. The
+half-integral sums $`\Sigma |h - w/2|` in the root numbers are integers for pure data; the root
+numbers are defined through the integral exponents
+{forward}`TauCeti.LFunctions.complexPlaceRootExponent` and
+{forward}`TauCeti.LFunctions.realPlaceRootExponent`, which are identified with those sums.
 
 The convention is BLGGT's: geometric Frobenius, and the cyclotomic character has Hodge–Tate number
-`-1`. Hodge multisets of regular algebraic weights are `TauCeti.DominantWeight.hodgeMultiset`.
+$`-1`. Hodge multisets of regular algebraic weights are
+{name (scope := "TauCeti.NumberTheory.AlgebraicWeight.Hodge")}`TauCeti.DominantWeight.hodgeMultiset`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.realPlaceMultiplicityPos`, `TauCeti.LFunctions.realPlaceMultiplicityNeg`:
-  the multiplicities `d_±` at a real place.
-* `TauCeti.LFunctions.complexPlaceGammaFactor`, `TauCeti.LFunctions.realPlaceGammaFactor`: the
-  archimedean factors `L_v(s)`.
-* `TauCeti.LFunctions.complexPlaceRootNumber`, `TauCeti.LFunctions.realPlaceRootNumber`: the
-  archimedean root numbers `ε_v`.
-* `TauCeti.LFunctions.archimedeanGammaFactor`, `TauCeti.LFunctions.archimedeanRootNumber`: their
-  products over the infinite places of a number field.
+* {forward}`TauCeti.LFunctions.realPlaceMultiplicityPos`,
+  {forward}`TauCeti.LFunctions.realPlaceMultiplicityNeg`: the multiplicities $`d_\pm` at a real
+  place.
+* {forward}`TauCeti.LFunctions.complexPlaceGammaFactor`,
+  {forward}`TauCeti.LFunctions.realPlaceGammaFactor`: the archimedean factors $`L_v(s)`.
+* {forward}`TauCeti.LFunctions.complexPlaceRootNumber`,
+  {forward}`TauCeti.LFunctions.realPlaceRootNumber`: the archimedean root numbers $`\varepsilon_v`.
+* {forward}`TauCeti.LFunctions.archimedeanGammaFactor`,
+  {forward}`TauCeti.LFunctions.archimedeanRootNumber`: their products over the infinite places of a
+  number field.
 
 ## Main results
 
-* `TauCeti.LFunctions.complexPlaceGammaFactor_eq_mul_prod_div` and
-  `TauCeti.LFunctions.realPlaceGammaFactor_eq_mul_prod_div`: agreement with the displayed quotients
-  away from the poles of `Γ_ℂ(s - w/2)`.
-* `TauCeti.LFunctions.complexPlaceGammaFactor_ne_zero`,
-  `TauCeti.LFunctions.realPlaceGammaFactor_ne_zero`,
-  `TauCeti.LFunctions.archimedeanGammaFactor_ne_zero`: nonvanishing on `Re s > w/2`.
-* `TauCeti.LFunctions.cast_complexPlaceRootExponent`,
-  `TauCeti.LFunctions.cast_realPlaceRootExponent`: the exponents of the root numbers are BLGGT's.
-* `TauCeti.LFunctions.archimedeanGammaFactor_eq_prod_of_mk_eq`,
-  `TauCeti.LFunctions.archimedeanRootNumber_eq_prod_of_mk_eq`: for pure Hodge data, the factor and
-  root number at each place may be computed from any of its embeddings.
+* {forward}`TauCeti.LFunctions.complexPlaceGammaFactor_eq_mul_prod_div` and
+  {forward}`TauCeti.LFunctions.realPlaceGammaFactor_eq_mul_prod_div`: agreement with the displayed
+  quotients away from the poles of $`\Gamma_{\mathbb{C}}(s - w/2)`.
+* {forward}`TauCeti.LFunctions.complexPlaceGammaFactor_ne_zero`,
+  {forward}`TauCeti.LFunctions.realPlaceGammaFactor_ne_zero`,
+  {forward}`TauCeti.LFunctions.archimedeanGammaFactor_ne_zero`: nonvanishing on
+  $`\operatorname{Re} s > w/2`.
+* {forward}`TauCeti.LFunctions.cast_complexPlaceRootExponent`,
+  {forward}`TauCeti.LFunctions.cast_realPlaceRootExponent`: the exponents of the root numbers are
+  BLGGT's.
+* {forward}`TauCeti.LFunctions.archimedeanGammaFactor_eq_prod_of_mk_eq`,
+  {forward}`TauCeti.LFunctions.archimedeanRootNumber_eq_prod_of_mk_eq`: for pure Hodge data, the
+  factor and root number at each place may be computed from any of its embeddings.
 
 ## References
 
-* T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, *Potential automorphy and change of weight*,
+* T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, _Potential automorphy and change of weight_,
   Ann. of Math. 179 (2014), §5.1 (arXiv version 4, pp. 63–64).
-* J.-P. Serre, *Facteurs locaux des fonctions zêta des variétés algébriques*, Séminaire
+* J.-P. Serre, _Facteurs locaux des fonctions zêta des variétés algébriques_, Séminaire
   Delange–Pisot–Poitou 11 (1969/70), exposé 19, §3.
 -/
 
@@ -114,25 +129,27 @@ namespace TauCeti.LFunctions
 
 /-! ### Multiplicities at a real place -/
 
-/-- The multiplicity `d_+` at a real place of a system of rank `n` and weight `w` whose complex
-conjugation has determinant `δ`: `n / 2` for even `n`, and `(n + (-1)^{w/2 + (n-1)/2} δ) / 2` for
-odd `n`. Here `(-1)^{(n-1)/2} δ` is the trace of complex conjugation, its eigenvalue on the line of
-Hodge–Tate number `w / 2`. It is meaningful only for even `w` when `n` is odd; this holds for pure
-data at a real place, whose Hodge multiset, symmetric under `h ↦ w - h` and of odd cardinality,
-contains `w / 2`. Otherwise `w / 2` is integer division.
+/-- The multiplicity $`d_+` at a real place of a system of rank {lean}`n` and weight {lean}`w` whose
+complex conjugation has determinant {lean}`δ`: $`n / 2` for even {lean}`n`, and
+$`(n + (-1)^{w/2 + (n-1)/2} \delta) / 2` for odd {lean}`n`. Here $`(-1)^{(n-1)/2} \delta` is the
+trace of complex conjugation, its eigenvalue on the line of Hodge–Tate number $`w / 2`. It is
+meaningful only for even {lean}`w` when {lean}`n` is odd; this holds for pure data at a real place,
+whose Hodge multiset, symmetric under $`h \mapsto w - h` and of odd cardinality, contains $`w / 2`.
+Otherwise $`w / 2` is integer division.
 
-BLGGT §5.1 print `(n + (-1)^{w/2} δ) / 2`; the extra factor `(-1)^{(n-1)/2}` is a correction
-justified by this trace argument, and the two formulas differ when `n ≡ 3 mod 4`. -/
+BLGGT §5.1 print $`(n + (-1)^{w/2} \delta) / 2`; the extra factor $`(-1)^{(n-1)/2}` is a correction
+justified by this trace argument, and the two formulas differ when $`n \equiv 3 \bmod 4`. -/
 def realPlaceMultiplicityPos (n : ℕ) (w : ℤ) (δ : ℤˣ) : ℕ :=
   n / 2 + if Odd n ∧ (-1) ^ (w / 2 + (n / 2 : ℕ)) * δ = 1 then 1 else 0
 
-/-- The multiplicity `d_-` at a real place of a system of rank `n` and weight `w` whose complex
-conjugation has determinant `δ`: `n / 2` for even `n`, and `(n - (-1)^{w/2 + (n-1)/2} δ) / 2` for
-odd `n`. It is meaningful only for even `w` when `n` is odd, as for `realPlaceMultiplicityPos`.
+/-- The multiplicity $`d_-` at a real place of a system of rank {lean}`n` and weight {lean}`w` whose
+complex conjugation has determinant {lean}`δ`: $`n / 2` for even {lean}`n`, and
+$`(n - (-1)^{w/2 + (n-1)/2} \delta) / 2` for odd {lean}`n`. It is meaningful only for even {lean}`w`
+when {lean}`n` is odd, as for {name}`realPlaceMultiplicityPos`.
 
-BLGGT §5.1 print `(n - (-1)^{w/2} δ) / 2`; the extra factor `(-1)^{(n-1)/2}` is the same
-trace-based correction as for `realPlaceMultiplicityPos`, and the two formulas differ when
-`n ≡ 3 mod 4`. -/
+BLGGT §5.1 print $`(n - (-1)^{w/2} \delta) / 2`; the extra factor $`(-1)^{(n-1)/2}` is the same
+trace-based correction as for {name}`realPlaceMultiplicityPos`, and the two formulas differ when
+$`n \equiv 3 \bmod 4`. -/
 def realPlaceMultiplicityNeg (n : ℕ) (w : ℤ) (δ : ℤˣ) : ℕ :=
   n / 2 + if Odd n ∧ (-1) ^ (w / 2 + (n / 2 : ℕ)) * δ ≠ 1 then 1 else 0
 
@@ -169,7 +186,7 @@ theorem realPlaceMultiplicityNeg_of_even (hn : Even n) (w : ℤ) (δ : ℤˣ) :
     realPlaceMultiplicityNeg n w δ = n / 2 := by
   simp [realPlaceMultiplicityNeg_def, Nat.not_odd_iff_even.2 hn]
 
-/-- For odd `n`, `2 d_+ = n + (-1)^{w/2 + (n-1)/2} δ`. -/
+/-- For odd {lean}`n`, $`2 d_+ = n + (-1)^{w/2 + (n-1)/2} \delta`. -/
 theorem two_mul_realPlaceMultiplicityPos_of_odd (hn : Odd n) (w : ℤ) (δ : ℤˣ) :
     (2 * realPlaceMultiplicityPos n w δ : ℤ) =
       n + (((-1) ^ (w / 2 + (n / 2 : ℕ)) * δ : ℤˣ) : ℤ) := by
@@ -178,7 +195,7 @@ theorem two_mul_realPlaceMultiplicityPos_of_odd (hn : Odd n) (w : ℤ) (δ : ℤ
   obtain ⟨k, rfl⟩ := hn
   rcases Int.units_eq_one_or ε with rfl | rfl <;> simp <;> omega
 
-/-- For odd `n`, `2 d_- = n - (-1)^{w/2 + (n-1)/2} δ`. -/
+/-- For odd {lean}`n`, $`2 d_- = n - (-1)^{w/2 + (n-1)/2} \delta`. -/
 theorem two_mul_realPlaceMultiplicityNeg_of_odd (hn : Odd n) (w : ℤ) (δ : ℤˣ) :
     (2 * realPlaceMultiplicityNeg n w δ : ℤ) =
       n - (((-1) ^ (w / 2 + (n / 2 : ℕ)) * δ : ℤˣ) : ℤ) := by
@@ -197,15 +214,15 @@ theorem div_two_le_realPlaceMultiplicityNeg (n : ℕ) (w : ℤ) (δ : ℤˣ) :
 
 variable {w : ℤ} {H : Multiset ℤ}
 
-/-- If `H` is symmetric under `h ↦ w - h`, as purity forces at a real place, the number of
-`h ∈ H` below `w / 2` is at most `d_+`. -/
+/-- If {lean}`H` is symmetric under $`h \mapsto w - h`, as purity forces at a real place, the number
+of $`h \in H` below $`w / 2` is at most $`d_+`. -/
 theorem countP_lt_le_realPlaceMultiplicityPos (δ : ℤˣ) (hH : H.map (w - ·) = H) :
     H.countP (2 * · < w) ≤ realPlaceMultiplicityPos (Multiset.card H) w δ :=
   le_trans (by have := H.two_mul_countP_lt_le_card_of_map_sub_eq hH; omega)
     (div_two_le_realPlaceMultiplicityPos _ w δ)
 
-/-- If `H` is symmetric under `h ↦ w - h`, as purity forces at a real place, the number of
-`h ∈ H` below `w / 2` is at most `d_-`. -/
+/-- If {lean}`H` is symmetric under $`h \mapsto w - h`, as purity forces at a real place, the number
+of $`h \in H` below $`w / 2` is at most $`d_-`. -/
 theorem countP_lt_le_realPlaceMultiplicityNeg (δ : ℤˣ) (hH : H.map (w - ·) = H) :
     H.countP (2 * · < w) ≤ realPlaceMultiplicityNeg (Multiset.card H) w δ :=
   le_trans (by have := H.two_mul_countP_lt_le_card_of_map_sub_eq hH; omega)
@@ -215,27 +232,27 @@ end Multiplicity
 
 /-! ### The archimedean factors -/
 
-/-- The archimedean factor at a complex place of a system pure of weight `w`, whose Hodge numbers
-at one of the two embeddings of the place form the multiset `H`:
-`L_v(s) = ∏_{h ∈ H} Γ_ℂ(s - min(h, w - h))`.
+/-- The archimedean factor at a complex place of a system pure of weight {lean}`w`, whose Hodge
+numbers at one of the two embeddings of the place form the multiset {lean}`H`:
+$`L_v(s) = \prod_{h \in H} \Gamma_{\mathbb{C}}(s - \min(h, w - h))`.
 
 This is the cancelled form of the quotient of BLGGT §5.1
-(`TauCeti.LFunctions.complexPlaceGammaFactor_eq_mul_prod_div`). By purity the Hodge numbers at
-the conjugate embedding are `w - H`, which gives the same factor
-(`TauCeti.LFunctions.complexPlaceGammaFactor_map_sub`). -/
+({forward}`TauCeti.LFunctions.complexPlaceGammaFactor_eq_mul_prod_div`). By purity the Hodge numbers
+at the conjugate embedding are $`w - H`, which gives the same factor
+({forward}`TauCeti.LFunctions.complexPlaceGammaFactor_map_sub`). -/
 def complexPlaceGammaFactor (w : ℤ) (H : Multiset ℤ) (s : ℂ) : ℂ :=
   (H.map fun h ↦ Gammaℂ (s - (min h (w - h) : ℤ))).prod
 
-/-- The archimedean factor at a real place of a system pure of weight `w`, with Hodge numbers `H`
-and complex conjugation of determinant `δ`:
-`L_v(s) = Γ_ℝ(s - w/2)^{d_+ - a} Γ_ℝ(s + 1 - w/2)^{d_- - a} ∏_{h ∈ H, 2h < w} Γ_ℂ(s - h)`,
-where `d_±` are `realPlaceMultiplicityPos` and `realPlaceMultiplicityNeg` and `a` is the number
-of `h ∈ H` with `2h < w`.
+/-- The archimedean factor at a real place of a system pure of weight {lean}`w`, with Hodge numbers
+{lean}`H` and complex conjugation of determinant {lean}`δ`:
+$`L_v(s) = \Gamma_{\mathbb{R}}(s - w/2)^{d_+ - a} \Gamma_{\mathbb{R}}(s + 1 - w/2)^{d_- - a} \prod_{h \in H, 2h < w} \Gamma_{\mathbb{C}}(s - h)`,
+where $`d_\pm` are {name}`realPlaceMultiplicityPos` and {name}`realPlaceMultiplicityNeg` and $`a` is
+the number of $`h \in H` with $`2h < w`.
 
-By purity `H` is symmetric under `h ↦ w - h`, so `a ≤ d_±`
-(`TauCeti.LFunctions.countP_lt_le_realPlaceMultiplicityPos` and
-`TauCeti.LFunctions.countP_lt_le_realPlaceMultiplicityNeg`), and this is the cancelled form of the
-quotient of BLGGT §5.1 (`TauCeti.LFunctions.realPlaceGammaFactor_eq_mul_prod_div`). -/
+By purity {lean}`H` is symmetric under $`h \mapsto w - h`, so $`a \le d_\pm`
+({name}`TauCeti.LFunctions.countP_lt_le_realPlaceMultiplicityPos` and
+{name}`TauCeti.LFunctions.countP_lt_le_realPlaceMultiplicityNeg`), and this is the cancelled form of
+the quotient of BLGGT §5.1 ({forward}`TauCeti.LFunctions.realPlaceGammaFactor_eq_mul_prod_div`). -/
 def realPlaceGammaFactor (w : ℤ) (δ : ℤˣ) (H : Multiset ℤ) (s : ℂ) : ℂ :=
   Gammaℝ (s - w / 2) ^ (realPlaceMultiplicityPos (Multiset.card H) w δ - H.countP (2 * · < w)) *
     Gammaℝ (s + 1 - w / 2) ^
@@ -275,8 +292,8 @@ theorem complexPlaceGammaFactor_add (w : ℤ) (H₁ H₂ : Multiset ℤ) (s : �
       complexPlaceGammaFactor w H₁ s * complexPlaceGammaFactor w H₂ s := by
   simp [complexPlaceGammaFactor_def]
 
-/-- The two embeddings of a complex place give the same factor: replacing `H` by the Hodge numbers
-`w - H` of the conjugate embedding does not change it. -/
+/-- The two embeddings of a complex place give the same factor: replacing {lean}`H` by the Hodge
+numbers $`w - H` of the conjugate embedding does not change it. -/
 @[simp]
 theorem complexPlaceGammaFactor_map_sub (w : ℤ) (H : Multiset ℤ) :
     complexPlaceGammaFactor w (H.map (w - ·)) = complexPlaceGammaFactor w H := by
@@ -287,9 +304,11 @@ theorem complexPlaceGammaFactor_map_sub (w : ℤ) (H : Multiset ℤ) :
 theorem realPlaceGammaFactor_zero (w : ℤ) (δ : ℤˣ) (s : ℂ) : realPlaceGammaFactor w δ 0 s = 1 := by
   simp [realPlaceGammaFactor_def, realPlaceMultiplicityPos_def, realPlaceMultiplicityNeg_def]
 
-/-- **Agreement with BLGGT's quotient at a complex place.** Wherever `Γ_ℂ(s - w/2) ≠ 0`, the
-factor is `Γ_ℂ(s - w/2)^n ∏_{h ∈ H, h < w/2} Γ_ℂ(s - h) / Γ_ℂ(s - w/2)` times the same product over
-the Hodge numbers `w - H` of the conjugate embedding, where `n` is the cardinality of `H`. -/
+/-- *Agreement with BLGGT's quotient at a complex place.* Wherever
+$`\Gamma_{\mathbb{C}}(s - w/2) \ne 0`, the factor is
+$`\Gamma_{\mathbb{C}}(s - w/2)^n \prod_{h \in H, h < w/2} \Gamma_{\mathbb{C}}(s - h) / \Gamma_{\mathbb{C}}(s - w/2)`
+times the same product over the Hodge numbers $`w - H` of the conjugate embedding, where $`n` is the
+cardinality of {lean}`H`. -/
 theorem complexPlaceGammaFactor_eq_mul_prod_div (w : ℤ) (H : Multiset ℤ)
     (hs : Gammaℂ (s - w / 2) ≠ 0) :
     complexPlaceGammaFactor w H s = Gammaℂ (s - w / 2) ^ Multiset.card H *
@@ -318,9 +337,11 @@ theorem complexPlaceGammaFactor_eq_mul_prod_div (w : ℤ) (H : Multiset ℤ)
       generalize Gammaℂ (s - w / 2) = G at hs ⊢
       field_simp
 
-/-- **Agreement with BLGGT's quotient at a real place.** If `H` is symmetric under `h ↦ w - h`,
-as purity forces at a real place, then wherever `Γ_ℂ(s - w/2) ≠ 0` the factor is
-`Γ_ℝ(s - w/2)^{d_+} Γ_ℝ(s + 1 - w/2)^{d_-} ∏_{h ∈ H, h < w/2} Γ_ℂ(s - h) / Γ_ℂ(s - w/2)`. -/
+/-- *Agreement with BLGGT's quotient at a real place.* If {lean}`H` is symmetric under
+$`h \mapsto w - h`, as purity forces at a real place, then wherever
+$`\Gamma_{\mathbb{C}}(s - w/2) \ne 0` the factor is
+$`\Gamma_{\mathbb{R}}(s - w/2)^{d_+} \Gamma_{\mathbb{R}}(s + 1 - w/2)^{d_-} \prod_{h \in H, h < w/2} \Gamma_{\mathbb{C}}(s - h) / \Gamma_{\mathbb{C}}(s - w/2)`.
+-/
 theorem realPlaceGammaFactor_eq_mul_prod_div {w : ℤ} (δ : ℤˣ) (hH : H.map (w - ·) = H)
     (hs : Gammaℂ (s - w / 2) ≠ 0) :
     realPlaceGammaFactor w δ H s =
@@ -346,7 +367,7 @@ theorem realPlaceGammaFactor_eq_mul_prod_div {w : ℤ} (δ : ℤˣ) (hH : H.map 
   field_simp
   ring
 
-/-- The factor at a complex place has no zeros on the half-plane `Re s > w / 2`. -/
+/-- The factor at a complex place has no zeros on the half-plane $`\operatorname{Re} s > w / 2`. -/
 theorem complexPlaceGammaFactor_ne_zero {w : ℤ} (H : Multiset ℤ) (hs : (w : ℝ) / 2 < s.re) :
     complexPlaceGammaFactor w H s ≠ 0 := by
   refine Multiset.prod_ne_zero fun h0 ↦ ?_
@@ -357,7 +378,7 @@ theorem complexPlaceGammaFactor_ne_zero {w : ℤ} (H : Multiset ℤ) (hs : (w : 
   simp only [sub_re, intCast_re]
   linarith
 
-/-- The factor at a real place has no zeros on the half-plane `Re s > w / 2`. -/
+/-- The factor at a real place has no zeros on the half-plane $`\operatorname{Re} s > w / 2`. -/
 theorem realPlaceGammaFactor_ne_zero {w : ℤ} (δ : ℤˣ) (H : Multiset ℤ)
     (hs : (w : ℝ) / 2 < s.re) : realPlaceGammaFactor w δ H s ≠ 0 := by
   rw [realPlaceGammaFactor_def]
@@ -377,24 +398,27 @@ end Factors
 
 /-! ### Root numbers -/
 
-/-- The exponent of the root number at a complex place: `Σ_{h ∈ H} |2h - w|`. For Hodge numbers `H`
-and `w - H` at the two embeddings, it is BLGGT's `Σ_{h ∈ H} |h - w/2| + Σ_{h ∈ w - H} |h - w/2|`
-(`TauCeti.LFunctions.cast_complexPlaceRootExponent`). -/
+/-- The exponent of the root number at a complex place: $`\Sigma_{h \in H} |2h - w|`. For Hodge
+numbers {lean}`H` and $`w - H` at the two embeddings, it is BLGGT's
+$`\Sigma_{h \in H} |h - w/2| + \Sigma_{h \in w - H} |h - w/2|`
+({forward}`TauCeti.LFunctions.cast_complexPlaceRootExponent`). -/
 def complexPlaceRootExponent (w : ℤ) (H : Multiset ℤ) : ℕ :=
   (H.map fun h ↦ (2 * h - w).natAbs).sum
 
-/-- The exponent of the root number at a real place:
-`d_- + Σ_{h ∈ H, 2h < w} (w - 2h)`. For `H` symmetric under `h ↦ w - h` it is BLGGT's
-`d_- + Σ_{h ∈ H} |h - w/2|` (`TauCeti.LFunctions.cast_realPlaceRootExponent`). -/
+/-- The exponent of the root number at a real place: $`d_- + \sum_{h \in H, 2h < w} (w - 2h)`. For
+{lean}`H` symmetric under $`h \mapsto w - h` it is BLGGT's $`d_- + \sum_{h \in H} |h - w/2|`
+({forward}`TauCeti.LFunctions.cast_realPlaceRootExponent`). -/
 def realPlaceRootExponent (w : ℤ) (δ : ℤˣ) (H : Multiset ℤ) : ℕ :=
   realPlaceMultiplicityNeg (Multiset.card H) w δ +
     ((H.filter (2 * · < w)).map fun h ↦ (w - 2 * h).natAbs).sum
 
-/-- The root number `ε_v = i ^ e` at a complex place, `e` being `complexPlaceRootExponent`. -/
+/-- The root number $`\varepsilon_v = i^e` at a complex place, $`e` being
+{name}`complexPlaceRootExponent`. -/
 def complexPlaceRootNumber (w : ℤ) (H : Multiset ℤ) : ℂ :=
   I ^ complexPlaceRootExponent w H
 
-/-- The root number `ε_v = i ^ e` at a real place, `e` being `realPlaceRootExponent`. -/
+/-- The root number $`\varepsilon_v = i^e` at a real place, $`e` being
+{name}`realPlaceRootExponent`. -/
 def realPlaceRootNumber (w : ℤ) (δ : ℤˣ) (H : Multiset ℤ) : ℂ :=
   I ^ realPlaceRootExponent w δ H
 
@@ -458,7 +482,7 @@ theorem realPlaceRootNumber_zero (w : ℤ) (δ : ℤˣ) : realPlaceRootNumber w 
   simp [realPlaceRootNumber_def]
 
 /-- The exponent of the root number at a complex place is BLGGT's
-`Σ_{h ∈ H} |h - w/2| + Σ_{h ∈ w - H} |h - w/2|`. -/
+$`\Sigma_{h \in H} |h - w/2| + \Sigma_{h \in w - H} |h - w/2|`. -/
 theorem cast_complexPlaceRootExponent (w : ℤ) (H : Multiset ℤ) :
     (complexPlaceRootExponent w H : ℚ) = (H.map fun h : ℤ ↦ |(h : ℚ) - w / 2|).sum +
       ((H.map (w - ·)).map fun h : ℤ ↦ |(h : ℚ) - w / 2|).sum := by
@@ -472,8 +496,8 @@ theorem cast_complexPlaceRootExponent (w : ℤ) (H : Multiset ℤ) :
     show (2 : ℚ) * h - w = 2 * (h - w / 2) by ring, abs_mul, abs_two]
   ring
 
-/-- If `H` is symmetric under `h ↦ w - h`, the exponent of the root number at a real place is
-BLGGT's `d_- + Σ_{h ∈ H} |h - w/2|`. -/
+/-- If {lean}`H` is symmetric under $`h \mapsto w - h`, the exponent of the root number at a real
+place is BLGGT's $`d_- + \sum_{h \in H} |h - w/2|`. -/
 theorem cast_realPlaceRootExponent {w : ℤ} (δ : ℤˣ) (hH : H.map (w - ·) = H) :
     (realPlaceRootExponent w δ H : ℚ) = realPlaceMultiplicityNeg (Multiset.card H) w δ +
       (H.map fun h : ℤ ↦ |(h : ℚ) - w / 2|).sum := by
@@ -513,21 +537,23 @@ section NumberField
 variable {K : Type*} [Field K] [NumberField K]
 
 open Classical in
-/-- The archimedean factor `∏_{v ∣ ∞} L_v(s)` of a system over the number field `K`, pure of weight
-`w`, with Hodge numbers `H τ` at the embedding `τ : K → ℂ`, whose complex conjugation at the real
-place `v` has determinant `δ v`. The factor at `v` is computed from the embedding
-`InfinitePlace.embedding v`; for pure Hodge data any embedding of `v` gives the same value
-(`TauCeti.LFunctions.archimedeanGammaFactor_eq_prod_of_mk_eq`). -/
+/-- The archimedean factor $`\prod_{v \mid \infty} L_v(s)` of a system over the number field
+{lean}`K`, pure of weight {lean}`w`, with Hodge numbers $`H \tau` at the embedding
+$`\tau : K \to \mathbb{C}`, whose complex conjugation at the real place $`v` has determinant
+$`\delta v`. The factor at $`v` is computed from the embedding {name}`InfinitePlace.embedding` of
+$`v`; for pure Hodge data any embedding of $`v` gives the same value
+({forward}`TauCeti.LFunctions.archimedeanGammaFactor_eq_prod_of_mk_eq`). -/
 def archimedeanGammaFactor (w : ℤ) (H : (K →+* ℂ) → Multiset ℤ)
     (δ : {v : InfinitePlace K // v.IsReal} → ℤˣ) (s : ℂ) : ℂ :=
   ∏ v : InfinitePlace K, if hv : v.IsReal then realPlaceGammaFactor w (δ ⟨v, hv⟩) (H v.embedding) s
     else complexPlaceGammaFactor w (H v.embedding) s
 
 open Classical in
-/-- The archimedean root number `∏_{v ∣ ∞} ε_v` of a system over the number field `K`, pure of
-weight `w`, with Hodge numbers `H τ` at the embedding `τ : K → ℂ`, whose complex conjugation at
-the real place `v` has determinant `δ v`. As for `archimedeanGammaFactor`, the root number at `v`
-is computed from `InfinitePlace.embedding v`. -/
+/-- The archimedean root number $`\prod_{v \mid \infty} \varepsilon_v` of a system over the number
+field {lean}`K`, pure of weight {lean}`w`, with Hodge numbers $`H \tau` at the embedding
+$`\tau : K \to \mathbb{C}`, whose complex conjugation at the real place $`v` has determinant
+$`\delta v`. As for {name}`archimedeanGammaFactor`, the root number at $`v` is computed from
+{name}`InfinitePlace.embedding` of $`v`. -/
 def archimedeanRootNumber (w : ℤ) (H : (K →+* ℂ) → Multiset ℤ)
     (δ : {v : InfinitePlace K // v.IsReal} → ℤˣ) : ℂ :=
   ∏ v : InfinitePlace K, if hv : v.IsReal then realPlaceRootNumber w (δ ⟨v, hv⟩) (H v.embedding)
@@ -553,8 +579,9 @@ theorem archimedeanRootNumber_def (w : ℤ) (H : (K →+* ℂ) → Multiset ℤ)
   (rfl)
 
 omit [NumberField K] in
-/-- Under purity, an embedding `φ` of an infinite place `v` has Hodge numbers equal to those of
-`InfinitePlace.embedding v`, or reflected in `w / 2` if `v` is complex. -/
+/-- Under purity, an embedding {lean}`φ` of an infinite place $`v` has Hodge numbers equal to those
+of the place's chosen embedding {lean}`(InfinitePlace.mk φ).embedding`, or reflected in $`w / 2` if
+$`v` is complex. -/
 private theorem hodge_embedding_eq
     (hH : ∀ φ, H (NumberField.ComplexEmbedding.conjugate φ) = (H φ).map (w - ·)) (φ : K →+* ℂ) :
     H (InfinitePlace.mk φ).embedding = H φ ∨
@@ -567,9 +594,9 @@ private theorem hodge_embedding_eq
     · exact .inr ⟨hφ, by rw [h, hH]⟩
 
 open Classical in
-/-- **Independence of the chosen embeddings.** For pure Hodge data, `H (conj φ) = w - H φ`, the
-archimedean factor may be computed from any choice of an embedding `e v` of each infinite place
-`v`. -/
+/-- *Independence of the chosen embeddings.* For pure Hodge data,
+$`H(\operatorname{conj}(\varphi)) = w - H(\varphi)`, the archimedean factor may be computed from any
+choice of an embedding $`e(v)` of each infinite place $`v`. -/
 theorem archimedeanGammaFactor_eq_prod_of_mk_eq
     (hH : ∀ φ, H (NumberField.ComplexEmbedding.conjugate φ) = (H φ).map (w - ·))
     (e : InfinitePlace K → K →+* ℂ) (he : ∀ v, InfinitePlace.mk (e v) = v) (s : ℂ) :
@@ -584,9 +611,9 @@ theorem archimedeanGammaFactor_eq_prod_of_mk_eq
     simp only [hv, ↓reduceDIte, h, complexPlaceGammaFactor_map_sub]
 
 open Classical in
-/-- **Independence of the chosen embeddings.** For pure Hodge data, `H (conj φ) = w - H φ`, the
-archimedean root number may be computed from any choice of an embedding `e v` of each infinite
-place `v`. -/
+/-- *Independence of the chosen embeddings.* For pure Hodge data,
+$`H(\operatorname{conj}(\varphi)) = w - H(\varphi)`, the archimedean root number may be computed
+from any choice of an embedding $`e(v)` of each infinite place $`v`. -/
 theorem archimedeanRootNumber_eq_prod_of_mk_eq
     (hH : ∀ φ, H (NumberField.ComplexEmbedding.conjugate φ) = (H φ).map (w - ·))
     (e : InfinitePlace K → K →+* ℂ) (he : ∀ v, InfinitePlace.mk (e v) = v) :
@@ -600,7 +627,7 @@ theorem archimedeanRootNumber_eq_prod_of_mk_eq
   · rw [he v] at hv
     simp only [hv, ↓reduceDIte, h, complexPlaceRootNumber_map_sub]
 
-/-- The archimedean factor has no zeros on the half-plane `Re s > w / 2`. -/
+/-- The archimedean factor has no zeros on the half-plane $`\operatorname{Re} s > w / 2`. -/
 theorem archimedeanGammaFactor_ne_zero (w : ℤ) (H : (K →+* ℂ) → Multiset ℤ)
     (δ : {v : InfinitePlace K // v.IsReal} → ℤˣ) {s : ℂ} (hs : (w : ℝ) / 2 < s.re) :
     archimedeanGammaFactor w H δ s ≠ 0 := by

@@ -10,10 +10,12 @@ public import TauCeti.NumberTheory.LFunctions.Dirichlet.Basic
 
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives of conductor-normalized Dirichlet completions
 
-The conductor power contributes `½ log N` to the logarithmic derivative on top of the
+The conductor power contributes $`\tfrac{1}{2} \log N` to the logarithmic derivative on top of the
 archimedean and ordinary L-function terms.
 -/
 
@@ -25,8 +27,8 @@ namespace DirichletCharacter.IsPrimitive
 
 variable {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N} (hχ : χ.IsPrimitive)
 
-/-- Where the completed L-value is nonzero, the conductor normalization adds `½ log N` to
-its logarithmic derivative. -/
+/-- Where the completed L-value is nonzero, the conductor normalization adds $`\tfrac{1}{2} \log N`
+to its logarithmic derivative. -/
 theorem logDeriv_dirichletData_completed_eq_completed {s : ℂ} (hs : χ.completedLFunction s ≠ 0) :
     logDeriv (dirichletData χ hχ).completed s =
       (Real.log N : ℂ) / 2 + logDeriv χ.completedLFunction s := by
@@ -48,9 +50,9 @@ theorem logDeriv_dirichletData_completed_eq_completed {s : ℂ} (hs : χ.complet
         hne s), hpow]
 
 open scoped Classical in
-/-- Away from the poles of the completion and the zeros of the ordinary L-function, the
-logarithmic derivative of the conductor-normalized completion splits into `½ log N`, the
-digamma term `½ ψ((s + a) / 2) - ½ log π` at parity `a`, and `L′/L`. -/
+/-- Away from the poles of the completion and the zeros of the ordinary L-function, the logarithmic
+derivative of the conductor-normalized completion splits into $`\tfrac{1}{2} \log N`, the digamma
+term $`\tfrac{1}{2} \psi((s + a) / 2) - \tfrac{1}{2} \log \pi` at parity $`a`, and $`L'/L`. -/
 theorem logDeriv_dirichletData_completed_eq_digamma {s : ℂ} (hs₀ : s ≠ 0 ∨ N ≠ 1)
     (hs₁ : s ≠ 1 ∨ χ ≠ 1) (hL : χ.LFunction s ≠ 0) :
     logDeriv (dirichletData χ hχ).completed s =

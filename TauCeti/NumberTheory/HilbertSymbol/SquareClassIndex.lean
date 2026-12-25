@@ -10,36 +10,40 @@ public import TauCeti.NumberTheory.HilbertSymbol.NormSubgroup
 
 import TauCeti.Algebra.Group.PowMonoidHom
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic norm index through square classes
 
-Let `K` be a field with `2 ≠ 0`, let `a : Kˣ` be a nonsquare, and let `L = K(√a)` be the quadratic
-algebra `QuadraticAlgebra K a 0`, which is then a field. The inclusion `Kˣ → Lˣ` and the norm
-`Lˣ → Kˣ` induce homomorphisms of square-class groups
+Let $`K` be a field with $`2 \ne 0`, let $`a : K^x` be a nonsquare, and let $`L = K(\sqrt{a})` be
+the quadratic algebra {name}`QuadraticAlgebra` applied to $`K`, $`a` and $`0`, which is then a
+field. The inclusion $`K^x \to L^x` and the norm $`L^x \to K^x` induce homomorphisms of square-class
+groups
 
-`Kˣ/(Kˣ)² → Lˣ/(Lˣ)² → Kˣ/(Kˣ)²`.
+$`K^x/(K^x)^2 \to L^x/(L^x)^2 \to K^x/(K^x)^2`.
 
-The first has kernel `{1, [a]}`, because an element of `K` that is a square in `L` has the form
-`x²` or `a y²` with `x, y ∈ K`. Its image is the kernel of the second, which is the quadratic case
-of Hilbert's Theorem 90: an element `w` of norm one is either `-1`, which lies in `K`, or
-`u / ū = u² / N(u)` with `u = 1 + w`. The image of the second map is the image of the norm
-subgroup `N = N_{L/K}(Lˣ)`, which contains the squares. Counting the three groups gives
+The first has kernel $`\{1, [a]\}`, because an element of $`K` that is a square in $`L` has the form
+$`x^2` or $`a y^2` with $`x, y \in K`. Its image is the kernel of the second, which is the quadratic
+case of Hilbert's Theorem 90: an element $`w` of norm one is either $`-1`, which lies in $`K`, or
+$`u / \bar{u} = u^2 / N(u)` with $`u = 1 + w`. The image of the second map is the image of the norm
+subgroup $`N = N_{L/K}(L^x)`, which contains the squares. Counting the three groups gives
 
-`2 · (Kˣ : N) · #(Lˣ/(Lˣ)²) = #(Kˣ/(Kˣ)²)²`.
+$`2 \cdot (K^x : N) \cdot \#(L^x/(L^x)^2) = \#(K^x/(K^x)^2)^2`.
 
-No finiteness is assumed: indices and cardinalities are `Subgroup.index` and `Nat.card`, which
-are `0` for infinite groups. Over a field whose two square-class groups are finite and known, such
-as a nonarchimedean local field in which `2 ≠ 0`, the identity determines the index of the norm
-subgroup.
+No finiteness is assumed: indices and cardinalities are {name}`Subgroup.index` and {name}`Nat.card`,
+which are $`0` for infinite groups. Over a field whose two square-class groups are finite and known,
+such as a nonarchimedean local field in which $`2 \ne 0`, the identity determines the index of the
+norm subgroup.
 
 ## Main results
 
-* `TauCeti.two_mul_index_quadraticNormSubgroup_mul_card_squareClass`: the identity above.
+* {forward}`TauCeti.two_mul_index_quadraticNormSubgroup_mul_card_squareClass`: the identity above.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter VII, §3, for the exact
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter VII, §3, for the exact
   sequence of square-class groups of a quadratic extension.
 -/
 
@@ -49,7 +53,7 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- The map `K(√a)ˣ/(K(√a)ˣ)² → Kˣ/(Kˣ)²` induced by the norm. -/
+/-- The map $`K(\sqrt{a})^x/(K(\sqrt{a})^x)^2 \to K^x/(K^x)^2` induced by the norm. -/
 private noncomputable def squareClassNorm (a : K) :
     (QuadraticAlgebra K a 0)ˣ ⧸ Subgroup.square (QuadraticAlgebra K a 0)ˣ →*
       MultiplicativeSquareClassGroup K :=
@@ -83,7 +87,8 @@ private theorem quadraticNormHom_units_map_algebraMap (c : Kˣ) :
 
 variable {a}
 
-/-- An element of `Kˣ` that becomes a square in `K(√a)` is a square or `a` times a square. -/
+/-- An element of $`K^x` that becomes a square in $`K(\sqrt{a})` is a square or {lean}`a` times a
+square. -/
 private theorem isSquare_or_isSquare_inv_mul_of_isSquare_units_map (h2 : (2 : K) ≠ 0) {c : Kˣ}
     (hc : IsSquare (Units.map (algebraMap K (QuadraticAlgebra K (a : K) 0)).toMonoidHom c)) :
     IsSquare c ∨ IsSquare (a⁻¹ * c) := by
@@ -110,7 +115,8 @@ private theorem isSquare_or_isSquare_inv_mul_of_isSquare_units_map (h2 : (2 : K)
 
 variable [Fact (¬IsSquare (a : K))]
 
-/-- The kernel of `Kˣ/(Kˣ)² → K(√a)ˣ/(K(√a)ˣ)²` has two elements, `1` and the class of `a`. -/
+/-- The kernel of $`K^x/(K^x)^2 \to K(\sqrt{a})^x/(K(\sqrt{a})^x)^2` has two elements, $`1` and the
+class of {lean}`a`. -/
 private theorem natCard_ker_multiplicativeSquareClassMap (h2 : (2 : K) ≠ 0) :
     Nat.card (algebraMap K (QuadraticAlgebra K (a : K) 0)).multiplicativeSquareClassMap.ker =
       2 := by
@@ -141,8 +147,8 @@ private theorem natCard_ker_multiplicativeSquareClassMap (h2 : (2 : K) ≠ 0) :
       ext <;> simp
   rw [hker, Nat.card_zpowers, orderOf_eq_prime hx2 hx]
 
-/-- The image of `Kˣ/(Kˣ)² → K(√a)ˣ/(K(√a)ˣ)²` is the kernel of the norm map on square classes.
-This is the quadratic case of Hilbert's Theorem 90. -/
+/-- The image of $`K^x/(K^x)^2 \to K(\sqrt{a})^x/(K(\sqrt{a})^x)^2` is the kernel of the norm map on
+square classes. This is the quadratic case of Hilbert's Theorem 90. -/
 private theorem range_multiplicativeSquareClassMap :
     (algebraMap K (QuadraticAlgebra K (a : K) 0)).multiplicativeSquareClassMap.range =
       (squareClassNorm (a : K)).ker := by
@@ -197,9 +203,9 @@ private theorem range_multiplicativeSquareClassMap :
       exact hkey
 
 variable (a) in
-/-- **The norm index of a quadratic extension through square classes.** If `2 ≠ 0` in `K` and
-`a : Kˣ` is not a square, then `2 · (Kˣ : N) · #(Lˣ/(Lˣ)²) = #(Kˣ/(Kˣ)²)²`, where `L = K(√a)` and
-`N` is the subgroup of norms from `L`. -/
+/-- *The norm index of a quadratic extension through square classes.* If $`2 \ne 0` in {lean}`K` and
+$`a : K^x` is not a square, then $`2 \cdot (K^x : N) \cdot \#(L^x/(L^x)^2) = \#(K^x/(K^x)^2)^2`,
+where $`L = K(\sqrt{a})` and $`N` is the subgroup of norms from $`L`. -/
 theorem two_mul_index_quadraticNormSubgroup_mul_card_squareClass (h2 : (2 : K) ≠ 0) :
     2 * (quadraticNormSubgroup (a : K)).index *
         Nat.card (MultiplicativeSquareClassGroup (QuadraticAlgebra K (a : K) 0)) =

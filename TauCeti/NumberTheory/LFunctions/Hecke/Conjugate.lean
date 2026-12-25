@@ -11,13 +11,15 @@ import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
 import TauCeti.Analysis.Meromorphic.Conj
 import TauCeti.Analysis.Meromorphic.Continuation.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Conjugation of presented Hecke L-functions
 
 The inverse of a ray class character has the conjugate Hecke L-function at conjugate arguments.
 The identity holds in meromorphic normal form on the whole plane and so also identifies orders
 and logarithmic derivatives. In particular, the inverse character has the same zero-free right
-half-planes, and its logarithmic derivative at `1` is the conjugate of the original one.
+half-planes, and its logarithmic derivative at $`1` is the conjugate of the original one.
 -/
 
 public section

@@ -8,13 +8,17 @@ module
 public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Inverse
 import TauCeti.Analysis.Meromorphic.Continuation.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Conjugation of presented Grössencharacter L-functions
 
 After removing the real shift of a presentation, inversion of the character conjugates the
-L-function and its argument. In particular, for unitary characters it does not change the norm
-of a real L-value. The formula extends `TauCeti.LFunctions.heckeLFunctionC_inv` from ray class
-characters to algebraic characters, with opposite shifts for a character and its inverse.
+L-function and its argument. In particular, for unitary characters it does not change the norm of a
+real L-value. The formula extends
+{name (scope := "TauCeti.NumberTheory.LFunctions.Hecke.Conjugate")}`TauCeti.LFunctions.heckeLFunctionC_inv`
+from ray class characters to algebraic characters, with opposite shifts for a character and its
+inverse.
 -/
 
 public section

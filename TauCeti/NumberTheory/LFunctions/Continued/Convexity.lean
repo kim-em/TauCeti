@@ -10,38 +10,44 @@ public import TauCeti.NumberTheory.LFunctions.Continued.PoleCleared
 import Mathlib.Analysis.Analytic.Polynomial
 import TauCeti.Analysis.Complex.PhragmenLindelof.Polynomial
 import TauCeti.Analysis.Polynomial.AtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convexity bound for continued L-functions
 
-For an analytic L-function record `d` of degree `n` with conductor `N`, continued function
-`L = d.continuedL` and analytic conductor `𝔮 = d.analyticConductorAt`, fix `δ > 0`. On the two
-edges of the strip `-δ ≤ Re s ≤ 1 + δ` the continued function satisfies `‖L(s)‖ ≤ S` on the right
-and `‖L(s)‖ ≤ C S 𝔮(s) ^ (1/2 + δ)` on the left, where `S = ∑ ‖a(k)‖ k ^ (-(1 + δ))`
-(`TauCeti/NumberTheory/LFunctions/Continued/Edges.lean`). Interpolating these by the
-Phragmén–Lindelöf principle gives the **convexity bound**
-$$\|L(s)\| \le C\, S\, \mathfrak q(s)^{(1/2 + \delta)(1 + \delta - \sigma)/(1 + 2\delta)},
-  \qquad \sigma = \operatorname{Re} s \in [-\delta, 1 + \delta].$$
+For an analytic L-function record $`d` of degree $`n` with conductor $`N`, continued function
+$`L = \operatorname{continuedL}(d)` and analytic conductor
+$`\mathfrak{q} = \operatorname{analyticConductorAt}(d)`, fix $`\delta > 0`. On the two edges of the
+strip $`-\delta \le \operatorname{Re} s \le 1 + \delta` the continued function satisfies
+$`\|L(s)\| \le S` on the right and $`\|L(s)\| \le C S \mathfrak{q}(s)^{1/2 + \delta}` on the left,
+where $`S = \sum_k \|a(k)\| k^{-(1 + \delta)}`
+({module}`TauCeti.NumberTheory.LFunctions.Continued.Edges`). Interpolating these by the
+Phragmén–Lindelöf principle gives the *convexity bound*
+$$`\|L(s)\| \le C\, S\, \mathfrak q(s)^{(1/2 + \delta)(1 + \delta - \sigma)/(1 + 2\delta)}, \qquad \sigma = \operatorname{Re} s \in [-\delta, 1 + \delta].`
 
-Phragmén–Lindelöf needs a function holomorphic on the closed strip, so the bound is proved for
-the pole-cleared function `d.poleClearedContinuedL P`, the removable extension of `P · L`, for a
-polynomial `P` whose roots clear the poles of `L` in the strip; the bound then carries the extra
-factor `(1 + |Im s|) ^ deg P` (`exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow`).
-The constant `C` depends only on `δ`, the degree, a bound for the gamma shifts, a margin keeping
-the reflected shifts in the right half-plane, and `P`. It does not depend on the arithmetic
-conductor: the conductor powers `N ^ (1/2 + δ)` and `N ^ 0` of the two edges are interpolated
-together with the archimedean factors, and the result is reassembled into a power of `𝔮` by the
-two-sided comparison `𝔮(s) ≍ N (|Im s| + 3) ^ n` on the strip.
+Phragmén–Lindelöf needs a function holomorphic on the closed strip, so the bound is proved for the
+pole-cleared function $`\operatorname{poleClearedContinuedL}(d, P)`, the removable extension of
+$`P \cdot L`, for a polynomial $`P` whose roots clear the poles of $`L` in the strip; the bound then
+carries the extra factor $`(1 + |\operatorname{Im} s|)^{\deg P}`
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow)}`exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow`).
+The constant $`C` depends only on $`\delta`, the degree, a bound for the gamma shifts, a margin
+keeping the reflected shifts in the right half-plane, and $`P`. It does not depend on the arithmetic
+conductor: the conductor powers $`N^{1/2 + \delta}` and $`N^0` of the two edges are interpolated
+together with the archimedean factors, and the result is reassembled into a power of $`\mathfrak{q}`
+by the two-sided comparison $`\mathfrak{q}(s) \asymp N (|\operatorname{Im} s| + 3)^n` on the strip.
 
-When `L` has no pole in the strip, `P = 1` bounds `L` itself
-(`exists_norm_continuedL_le_analyticConductorAt_rpow`). On the critical line the exponent is
-`1/4 + δ/2`, the convexity bound `L(1/2 + it) ≪ 𝔮(1/2 + it) ^ (1/4 + δ/2)`
-(`exists_norm_continuedL_one_half_add_mul_I_le_analyticConductorAt_rpow`).
+When $`L` has no pole in the strip, $`P = 1` bounds $`L` itself
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_continuedL_le_analyticConductorAt_rpow)}`exists_norm_continuedL_le_analyticConductorAt_rpow`).
+On the critical line the exponent is $`1/4 + \delta/2`, the convexity bound
+$`L(1/2 + it) \ll \mathfrak{q}(1/2 + it)^{1/4 + \delta/2}`
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_continuedL_one_half_add_mul_I_le_analyticConductorAt_rpow)}`exists_norm_continuedL_one_half_add_mul_I_le_analyticConductorAt_rpow`).
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.2.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (1986), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.2.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (1986), §5.1.
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace TauCeti.LFunctions.AnalyticLFunctionData
 
 variable {d : AnalyticLFunctionData} {P : ℂ[X]}
 
-/-- The right edge for the pole-cleared function: on `Re w = 1 + δ`, it is `P · L`, bounded by
-`K S (3 + |Im w|) ^ deg P`. -/
+/-- The right edge for the pole-cleared function: on $`\operatorname{Re} w = 1 + \delta`, it is
+$`P \cdot L`, bounded by $`K S (3 + |\operatorname{Im} w|)^{\deg P}`. -/
 private theorem norm_poleClearedContinuedL_right_le (hD : d.HasDirichletAgreement) {δ K : ℝ}
     (hδ : 0 < δ)
     (hP : ∀ s : ℂ, |s.re| ≤ 1 + δ → ‖P.eval s‖ ≤ K * (3 + |s.im|) ^ (P.natDegree : ℝ))
@@ -70,9 +76,10 @@ private theorem norm_poleClearedContinuedL_right_le (hD : d.HasDirichletAgreemen
         mul_le_mul h1 h2 (norm_nonneg _) ((norm_nonneg _).trans h1)
     _ = _ := by ring
 
-/-- The left edge for the pole-cleared function: on `Re w = -δ`, it is `P · L`, and the edge
-bound `‖L(w)‖ ≤ C S 𝔮(w) ^ (1/2 + δ)` with `𝔮(w) ≤ c N (|Im w| + 3) ^ n` gives
-`K S C (c N) ^ (1/2 + δ) (3 + |Im w|) ^ (deg P + n (1/2 + δ))`. -/
+/-- The left edge for the pole-cleared function: on $`\operatorname{Re} w = -\delta`, it is
+$`P \cdot L`, and the edge bound $`\|L(w)\| \le C S \mathfrak{q}(w)^{1/2 + \delta}` with
+$`\mathfrak{q}(w) \le c N (|\operatorname{Im} w| + 3)^n` gives
+$`K S C (c N)^{1/2 + \delta} (3 + |\operatorname{Im} w|)^{\deg P + n(1/2 + \delta)}`. -/
 private theorem norm_poleClearedContinuedL_left_le (hD : d.HasDirichletAgreement)
     (hfe : d.HasFunctionalEquation) {δ K C c : ℝ} (hδ : 0 < δ)
     (hR : ∀ μ ∈ d.gammaR, 0 < 1 + δ + μ.re) (hC : ∀ ν ∈ d.gammaC, 0 < 1 + δ + ν.re)
@@ -120,9 +127,11 @@ private theorem norm_poleClearedContinuedL_left_le (hD : d.HasDirichletAgreement
           ((norm_nonneg _).trans h1)
     _ = _ := by rw [Real.rpow_add h3]; ring
 
-/-- The Phragmén–Lindelöf output reassembled: with `Y = C (c₂ N) ^ (1/2 + δ)`, the interpolation
-`(A Y) ^ (1 - θ) A ^ θ (3 + u) ^ ((1 - θ) (m + n (1/2 + δ)) + θ m)` of the two edge bounds is at
-most a constant times `A (1 + u) ^ m 𝔮 ^ ((1/2 + δ) (1 - θ))` once `c₁ N (u + 3) ^ n ≤ 𝔮`. -/
+/-- The Phragmén–Lindelöf output reassembled: with $`Y = C (c_2 N)^{1/2 + \delta}`, the
+interpolation
+$`(A Y)^{1 - \theta} A^{\theta} (3 + u)^{(1 - \theta) (m + n (1/2 + \delta)) + \theta m}` of the two
+edge bounds is at most a constant times $`A (1 + u)^m \mathfrak{q}^{(1/2 + \delta) (1 - \theta)}`
+once $`c_1 N (u + 3)^n \le \mathfrak{q}`. -/
 private theorem interp_le {A C c₁ c₂ N 𝔮 u θ δ : ℝ} (m n : ℕ) (hA : 0 ≤ A) (hC : 0 < C)
     (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hN : 0 < N) (hu : 0 ≤ u) (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1)
     (hδ : 0 < δ) (h𝔮 : c₁ * N * (u + 3) ^ n ≤ 𝔮) :
@@ -168,15 +177,18 @@ private theorem interp_le {A C c₁ c₂ N 𝔮 u θ δ : ℝ} (m n : ℕ) (hA :
         gcongr
     _ = _ := by ring
 
-/-- **The convexity bound for pole-cleared continued functions, uniformly in the conductor.**
-Fix `δ > 0`, a degree `n`, a bound `M` for the gamma shifts, a margin `ε > 0` keeping the
-reflected shifts in the right half-plane (`ε ≤ 1 + δ + Re μ`) and a polynomial `P`. There is
-`C > 0` such that for every record `d` with these data, Dirichlet agreement, a functional
-equation and finite order, in which `P` clears the poles of `L = d.continuedL` on the closed strip
-`-δ ≤ Re s ≤ 1 + δ`, the pole-cleared function satisfies, for `σ = Re s` in that strip,
-`‖(P L)(s)‖ ≤ C S (1 + |Im s|) ^ deg P 𝔮(s) ^ ((1/2 + δ) (1 + δ - σ) / (1 + 2 δ))`,
-where `S = ∑ ‖a(k)‖ k ^ (-(1 + δ))` and `𝔮 = d.analyticConductorAt`. The constant `C` does not
-depend on the conductor or on the record. -/
+/-- *The convexity bound for pole-cleared continued functions, uniformly in the conductor.* Fix
+$`\delta > 0`, a degree {lean}`n`, a bound {lean}`M` for the gamma shifts, a margin
+$`\varepsilon > 0` keeping the reflected shifts in the right half-plane
+($`\varepsilon \le 1 + \delta + \operatorname{Re} \mu`) and a polynomial {lean}`P`. There is
+$`C > 0` such that for every record $`d` with these data, Dirichlet agreement, a functional equation
+and finite order, in which {lean}`P` clears the poles of $`L = \operatorname{continuedL}(d)` on the
+closed strip $`-\delta \le \operatorname{Re} s \le 1 + \delta`, the pole-cleared function satisfies,
+for $`\sigma = \operatorname{Re} s` in that strip,
+$`\|(P L)(s)\| \le C S (1 + |\operatorname{Im} s|)^{\deg P} \mathfrak{q}(s)^{(1/2 + \delta) (1 + \delta - \sigma) / (1 + 2 \delta)}`,
+where $`S = \sum_k \|a(k)\| k^{-(1 + \delta)}` and
+$`\mathfrak{q} = \operatorname{analyticConductorAt}(d)`. The constant {name}`C` does not depend on
+the conductor or on the record. -/
 theorem exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow {δ : ℝ} (hδ : 0 < δ)
     {ε : ℝ} (hε : 0 < ε) (n : ℕ) (M : ℝ) (P : ℂ[X]) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -235,13 +247,15 @@ theorem exists_norm_poleClearedContinuedL_le_analyticConductorAt_rpow {δ : ℝ}
   rw [hexp]
   ring
 
-/-- **The convexity bound for pole-free continued functions, uniformly in the conductor.** Fix
-`δ > 0`, a degree `n`, a bound `M` for the gamma shifts and a margin `ε > 0` keeping the
-reflected shifts in the right half-plane. There is `C > 0` such that for every record `d` with
-these data, Dirichlet agreement, a functional equation and finite order, whose continued function
-`L` is analytic on the closed strip `-δ ≤ Re s ≤ 1 + δ`,
-`‖L(s)‖ ≤ C S 𝔮(s) ^ ((1/2 + δ) (1 + δ - Re s) / (1 + 2 δ))` on that strip, where
-`S = ∑ ‖a(k)‖ k ^ (-(1 + δ))` and `𝔮 = d.analyticConductorAt`. -/
+/-- *The convexity bound for pole-free continued functions, uniformly in the conductor.* Fix
+$`\delta > 0`, a degree {lean}`n`, a bound {lean}`M` for the gamma shifts and a margin
+$`\varepsilon > 0` keeping the reflected shifts in the right half-plane. There is $`C > 0` such that
+for every record $`d` with these data, Dirichlet agreement, a functional equation and finite order,
+whose continued function $`L` is analytic on the closed strip
+$`-\delta \le \operatorname{Re} s \le 1 + \delta`,
+$`\|L(s)\| \le C S \mathfrak{q}(s)^{(1/2 + \delta) (1 + \delta - \operatorname{Re} s) / (1 + 2 \delta)}`
+on that strip, where $`S = \sum_k \|a(k)\| k^{-(1 + \delta)}` and
+$`\mathfrak{q} = \operatorname{analyticConductorAt}(d)`. -/
 theorem exists_norm_continuedL_le_analyticConductorAt_rpow {δ : ℝ} (hδ : 0 < δ) {ε : ℝ}
     (hε : 0 < ε) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →
@@ -258,9 +272,9 @@ theorem exists_norm_continuedL_le_analyticConductorAt_rpow {δ : ℝ} (hδ : 0 <
     rw [rootMultiplicity_eq_zero (by simp)]
     simpa using (ha z hz).meromorphicOrderAt_nonneg) s hs
 
-/-- **Convexity on the critical line, uniformly in the conductor.** Under the hypotheses of
-`exists_norm_continuedL_le_analyticConductorAt_rpow`, the continued function satisfies
-`‖L(1/2 + it)‖ ≤ C S 𝔮(1/2 + it) ^ (1/4 + δ/2)` for every real `t`. -/
+/-- *Convexity on the critical line, uniformly in the conductor.* Under the hypotheses of
+{name}`exists_norm_continuedL_le_analyticConductorAt_rpow`, the continued function satisfies
+$`\|L(1/2 + it)\| \le C S \mathfrak{q}(1/2 + it)^{1/4 + \delta/2}` for every real $`t`. -/
 theorem exists_norm_continuedL_one_half_add_mul_I_le_analyticConductorAt_rpow {δ : ℝ}
     (hδ : 0 < δ) {ε : ℝ} (hε : 0 < ε) (n : ℕ) (M : ℝ) :
     ∃ C > 0, ∀ d : AnalyticLFunctionData, d.degree = n →

@@ -10,19 +10,24 @@ public import TauCeti.Analysis.Meromorphic.ZeroFree
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.Basic
 public import TauCeti.NumberTheory.LFunctions.Hecke.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic orders, divisors, and zero counts under ray class induction
 
-Inducing a ray class character deletes finitely many Euler factors. Their correction is entire
-and nonvanishing off `Re s = 0`. Thus wherever the correction is nonzero (in particular at every
-point off the imaginary axis), changing the presentation preserves the meromorphic order, divisor,
-signed divisor count, and zero count, including at a pole. In particular, a zero-free right
+Inducing a ray class character deletes finitely many Euler factors. Their correction is entire and
+nonvanishing off $`\operatorname{Re} s = 0`. Thus wherever the correction is nonzero (in particular
+at every point off the imaginary axis), changing the presentation preserves the meromorphic order,
+divisor, signed divisor count, and zero count, including at a pole. In particular, a zero-free right
 half-plane with nonnegative threshold can be checked at the primitive conductor. For a trivial
-character at an arbitrary modulus, the punctured germs everywhere agree with Dedekind zeta times
-the finite Euler correction (`heckeLFunctionC_one_eventuallyEq`, reducing to `dedekindZetaC K` at
-`Modulus.one K`), and zero-freeness on right half-planes with nonnegative threshold reduces to
-`dedekindZetaC K`.
+character at an arbitrary modulus, the punctured germs everywhere agree with Dedekind zeta times the
+finite Euler correction
+({forward (full := TauCeti.LFunctions.heckeLFunctionC_one_eventuallyEq)}`heckeLFunctionC_one_eventuallyEq`,
+reducing to $`\operatorname{dedekindZetaC}(K)` at
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`Modulus.one K`), and zero-freeness on right
+half-planes with nonnegative threshold reduces to $`\operatorname{dedekindZetaC}(K)`.
 -/
 
 public section
@@ -44,8 +49,9 @@ function in meromorphic normal form. -/
   exact congrArg (meromorphicContinuation 1)
     (funext fun s ↦ (dedekindZeta_eq_LSeries_normCoeff_one K s).symm)
 
-/-- **As punctured germs everywhere, the presented Hecke L-function of the trivial character of `𝔪`
-is `dedekindZetaC K` times the finite Euler correction at the primes dividing `𝔪`.** -/
+/-- *As punctured germs everywhere, the presented Hecke L-function of the trivial character of
+{lean}`𝔪` is {lean}`dedekindZetaC K` times the finite Euler correction at the primes dividing
+{lean}`𝔪`.* -/
 theorem heckeLFunctionC_one_eventuallyEq (𝔪 : Modulus K) (s : ℂ) :
     heckeLFunctionC (1 : RayClassCharacter 𝔪) =ᶠ[𝓝[≠] s] fun z ↦
       dedekindZetaC K z * ∏ 𝔭 ∈ 𝔪.support, (1 - (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ (-z)) := by
@@ -54,7 +60,7 @@ theorem heckeLFunctionC_one_eventuallyEq (𝔪 : Modulus K) (s : ℂ) :
   rw [hz, heckeLFunctionC_one_modulus_one, RayClassCharacter.eulerCorrection_one]
 
 /-- Wherever the deleted Euler correction is nonzero, inducing a ray class character to a larger
-modulus does not change the meromorphic order of `heckeLFunctionC`. -/
+modulus does not change the meromorphic order of {name}`heckeLFunctionC`. -/
 theorem meromorphicOrderAt_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h : 𝔪 ∣ 𝔫)
     (χ : RayClassCharacter 𝔪) {s : ℂ} (hs : χ.eulerCorrection 𝔫 s ≠ 0) :
     meromorphicOrderAt (heckeLFunctionC (χ.induced h)) s =
@@ -66,8 +72,9 @@ theorem meromorphicOrderAt_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h
   rw [meromorphicOrderAt_congr hev,
     meromorphicOrderAt_mul_of_ne_zero ((χ.differentiable_eulerCorrection 𝔫).analyticAt s) hs]
 
-/-- Pointwise divisor equality for `heckeLFunctionC (χ.induced h)` and `heckeLFunctionC χ` on
-`U`, assuming `χ.eulerCorrection 𝔫 s ≠ 0` when `s ∈ U`. -/
+/-- Pointwise divisor equality for {lean}`heckeLFunctionC (χ.induced h)` and
+{lean}`heckeLFunctionC χ` on {lean}`U`, assuming {lean}`χ.eulerCorrection 𝔫 s ≠ 0` when $`s \in U`.
+-/
 private theorem divisor_heckeLFunctionC_induced_of_mem_imp (h : 𝔪 ∣ 𝔫)
     (χ : RayClassCharacter 𝔪) (U : Set ℂ) {s : ℂ} (hs : s ∈ U → χ.eulerCorrection 𝔫 s ≠ 0) :
     MeromorphicOn.divisor (heckeLFunctionC (χ.induced h)) U s =
@@ -81,15 +88,15 @@ private theorem divisor_heckeLFunctionC_induced_of_mem_imp (h : 𝔪 ∣ 𝔫)
   · simp only [Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _ hsU]
 
 /-- Wherever the deleted Euler correction is nonzero, inducing does not change the divisor of
-`heckeLFunctionC` on any domain `U`. -/
+{name}`heckeLFunctionC` on any domain {lean}`U`. -/
 theorem divisor_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h : 𝔪 ∣ 𝔫)
     (χ : RayClassCharacter 𝔪) (U : Set ℂ) {s : ℂ} (hs : χ.eulerCorrection 𝔫 s ≠ 0) :
     MeromorphicOn.divisor (heckeLFunctionC (χ.induced h)) U s =
       MeromorphicOn.divisor (heckeLFunctionC χ) U s :=
   divisor_heckeLFunctionC_induced_of_mem_imp h χ U fun _ ↦ hs
 
-/-- Off the imaginary axis, inducing does not change the divisor of `heckeLFunctionC` on any
-domain `U`. -/
+/-- Off the imaginary axis, inducing does not change the divisor of {name}`heckeLFunctionC` on any
+domain {lean}`U`. -/
 theorem divisor_heckeLFunctionC_induced_of_re_ne_zero (h : 𝔪 ∣ 𝔫) (χ : RayClassCharacter 𝔪)
     (U : Set ℂ) {s : ℂ} (hs : s.re ≠ 0) :
     MeromorphicOn.divisor (heckeLFunctionC (χ.induced h)) U s =
@@ -97,8 +104,9 @@ theorem divisor_heckeLFunctionC_induced_of_re_ne_zero (h : 𝔪 ∣ 𝔫) (χ : 
   divisor_heckeLFunctionC_induced_of_eulerCorrection_ne_zero h χ U
     (χ.eulerCorrection_ne_zero 𝔫 hs)
 
-/-- On any region `R` and divisor domain `U` such that the deleted Euler correction is nonzero on
-`R ∩ U`, inducing does not change the signed divisor count of `heckeLFunctionC`. -/
+/-- On any region {lean}`R` and divisor domain {lean}`U` such that the deleted Euler correction is
+nonzero on $`R \cap U`, inducing does not change the signed divisor count of
+{name}`heckeLFunctionC`. -/
 theorem divisorCount_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h : 𝔪 ∣ 𝔫)
     (χ : RayClassCharacter 𝔪) {U R : Set ℂ} (hR : ∀ s ∈ R ∩ U, χ.eulerCorrection 𝔫 s ≠ 0) :
     divisorCount (heckeLFunctionC (χ.induced h)) U R =
@@ -106,8 +114,8 @@ theorem divisorCount_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h : �
   divisorCount_congr_divisor fun s hsR ↦
     divisor_heckeLFunctionC_induced_of_mem_imp h χ U fun hsU ↦ hR s ⟨hsR, hsU⟩
 
-/-- On any region `R` and divisor domain `U` whose intersection avoids the imaginary axis, inducing
-does not change the signed divisor count of `heckeLFunctionC`. -/
+/-- On any region {lean}`R` and divisor domain {lean}`U` whose intersection avoids the imaginary
+axis, inducing does not change the signed divisor count of {name}`heckeLFunctionC`. -/
 theorem divisorCount_heckeLFunctionC_induced_of_re_ne_zero (h : 𝔪 ∣ 𝔫) (χ : RayClassCharacter 𝔪)
     {U R : Set ℂ} (hR : ∀ s ∈ R ∩ U, s.re ≠ 0) :
     divisorCount (heckeLFunctionC (χ.induced h)) U R =
@@ -115,8 +123,8 @@ theorem divisorCount_heckeLFunctionC_induced_of_re_ne_zero (h : 𝔪 ∣ 𝔫) (
   divisorCount_heckeLFunctionC_induced_of_eulerCorrection_ne_zero h χ fun s hs ↦
     χ.eulerCorrection_ne_zero 𝔫 (hR s hs)
 
-/-- On any region `R` and divisor domain `U` such that the deleted Euler correction is nonzero on
-`R ∩ U`, inducing does not change the zero count of `heckeLFunctionC`. -/
+/-- On any region {lean}`R` and divisor domain {lean}`U` such that the deleted Euler correction is
+nonzero on $`R \cap U`, inducing does not change the zero count of {name}`heckeLFunctionC`. -/
 theorem zeroCount_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h : 𝔪 ∣ 𝔫)
     (χ : RayClassCharacter 𝔪) {U R : Set ℂ} (hR : ∀ s ∈ R ∩ U, χ.eulerCorrection 𝔫 s ≠ 0) :
     zeroCount (heckeLFunctionC (χ.induced h)) U R =
@@ -124,8 +132,8 @@ theorem zeroCount_heckeLFunctionC_induced_of_eulerCorrection_ne_zero (h : 𝔪 �
   zeroCount_congr_divisor_toNat fun s hsR ↦
     congrArg Int.toNat (divisor_heckeLFunctionC_induced_of_mem_imp h χ U fun hsU ↦ hR s ⟨hsR, hsU⟩)
 
-/-- On any region `R` and divisor domain `U` whose intersection avoids the imaginary axis, inducing
-does not change the zero count of `heckeLFunctionC`. -/
+/-- On any region {lean}`R` and divisor domain {lean}`U` whose intersection avoids the imaginary
+axis, inducing does not change the zero count of {name}`heckeLFunctionC`. -/
 theorem zeroCount_heckeLFunctionC_induced_of_re_ne_zero (h : 𝔪 ∣ 𝔫) (χ : RayClassCharacter 𝔪)
     {U R : Set ℂ} (hR : ∀ s ∈ R ∩ U, s.re ≠ 0) :
     zeroCount (heckeLFunctionC (χ.induced h)) U R =
@@ -133,8 +141,8 @@ theorem zeroCount_heckeLFunctionC_induced_of_re_ne_zero (h : 𝔪 ∣ 𝔫) (χ 
   zeroCount_heckeLFunctionC_induced_of_eulerCorrection_ne_zero h χ fun s hs ↦
     χ.eulerCorrection_ne_zero 𝔫 (hR s hs)
 
-/-- On any region `R` and divisor domain `U` whose intersection avoids the imaginary axis, a
-presented Hecke L-function has the same zero count as its underlying primitive character. -/
+/-- On any region {lean}`R` and divisor domain {lean}`U` whose intersection avoids the imaginary
+axis, a presented Hecke L-function has the same zero count as its underlying primitive character. -/
 theorem zeroCount_heckeLFunctionC_eq_primitive (χ : RayClassCharacter 𝔪)
     {U R : Set ℂ} (hR : ∀ s ∈ R ∩ U, s.re ≠ 0) :
     zeroCount (heckeLFunctionC χ) U R =

@@ -10,22 +10,30 @@ public import TauCeti.NumberTheory.LFunctions.Data.Series
 public import TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Basic
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.RealParity
 import TauCeti.Analysis.Meromorphic.Continuation.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic cards of primitive ray class characters
 
-`heckeData` uses the primitive character both for the coefficients and for the conductor.
-At a real place the shift is the indicator of the infinite part of the conductor, equivalently
-the parity of the associated Hecke character. Each complex place contributes one unshifted
-complex gamma factor. Thus the absolute degree is the degree of the number field.
+{forward (full := TauCeti.LFunctions.heckeData)}`heckeData` uses the primitive character both for
+the coefficients and for the conductor. At a real place the shift is the indicator of the infinite
+part of the conductor, equivalently the parity of the associated Hecke character. Each complex place
+contributes one unshifted complex gamma factor. Thus the absolute degree is the degree of the number
+field.
 
-The completion and root number come from `AnalyticLFunctionData.ofSeries`. The construction
-records the expected poles. It does not establish continuation of the series or a functional
-equation. Duality already holds for these canonical cards, since conjugate reflection
+The completion and root number come from
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries)}`AnalyticLFunctionData.ofSeries`.
+The construction records the expected poles. It does not establish continuation of the series or a
+functional equation. Duality already holds for these canonical cards, since conjugate reflection
 commutes with canonical continuation even when no continuation exists.
 
-The normalization follows Neukirch, *Algebraic Number Theory*, Chapter VII, §8. The duality
-argument follows `AnalyticLFunctionData.HasDirichletAgreement.dual` and `heckeLFunctionC_inv`.
+The normalization follows Neukirch, _Algebraic Number Theory_, Chapter VII, §8. The duality argument
+follows
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.dual)}`AnalyticLFunctionData.HasDirichletAgreement.dual`
+and
+{name (scope := "TauCeti.NumberTheory.LFunctions.Hecke.Conjugate")}`TauCeti.LFunctions.heckeLFunctionC_inv`.
 -/
 
 public section
@@ -42,7 +50,7 @@ variable (K : Type*) [Field K] [NumberField K] (ψ : PrimitiveRayClassCharacter 
 
 open scoped Classical in
 /-- The analytic card of a primitive ray class character, with arithmetic conductor
-`|d_K| N(𝔣₀)` and real shifts determined by the signs at infinity. -/
+$`|d_K| N(\mathfrak{f}_0)` and real shifts determined by the signs at infinity. -/
 def heckeData : AnalyticLFunctionData :=
   AnalyticLFunctionData.ofSeries
     (normCoeff K ψ.character.toUnitaryIdealWeight.toIdealArithmeticFunction)
@@ -119,7 +127,8 @@ character and is empty for all other primitive characters. -/
   simpa [AnalyticLFunctionData.degree_def] using card_add_two_mul_card_eq_rank K
 
 open scoped Classical in
-/-- The archimedean factor as a product over the real places and a power of `Γ_ℂ`. -/
+/-- The archimedean factor as a product over the real places and a power of $`\Gamma_{\mathbb{C}}`.
+-/
 @[simp] theorem heckeData_gammaFactor (s : ℂ) :
     (heckeData K ψ).gammaFactor s =
       (∏ w, Gammaℝ (s + if w ∈ ψ.conductor.infinitePart then 1 else 0)) *
@@ -133,7 +142,7 @@ theorem heckeData_hasAverageCoefficientGrowth : (heckeData K ψ).HasAverageCoeff
   exact LSeriesSummable_normCoeff K (summable_idealTerm_of_unitary_of_one_lt_re _
     (by simpa using hy))
 
-/-- The completed function is the canonical continuation from `Re s > 1`. -/
+/-- The completed function is the canonical continuation from $`\operatorname{Re} s > 1`. -/
 theorem completedHeckeLFunction_def :
     completedHeckeLFunction K ψ = meromorphicContinuation 1 (fun s ↦
       (((heckeData K ψ).conductor : ℕ) : ℂ) ^ (s / 2) * (heckeData K ψ).gammaFactor s *

@@ -11,17 +11,19 @@ public import TauCeti.NumberTheory.LFunctions.Data.DedekindZeta
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.TrivialZeros
 
+set_option doc.verso true
+
 /-!
 # The negative gamma contribution to the first Dedekind zeta Riesz formula
 
 The negative poles of the archimedean factor are spaced by two at real places and by one at
-complex places. Their first Riesz contribution is continuous on `[1, ∞)` and is `O(1/y)`.
-`s(s−1)` times its Mellin transform equals the logarithmic derivative of the gamma factor with
-the pole at zero removed, minus the affine interpolant of the resulting function at `0` and `1`.
+complex places. Their first Riesz contribution is continuous on $`[1, \infty)` and is $`O(1/y)`.
+$`s(s-1)` times its Mellin transform equals the logarithmic derivative of the gamma factor with
+the pole at zero removed, minus the affine interpolant of the resulting function at $`0` and $`1`.
 This separates the negative trivial-zero contribution from the term at the origin.
 
-The calculation uses `TauCeti.mul_integral_rieszGammaCorrection` and the digamma recurrence
-`Complex.digamma_apply_add_one` to account for the pole at zero.
+The calculation uses {name}`TauCeti.mul_integral_rieszGammaCorrection` and the digamma recurrence
+{name}`Complex.digamma_apply_add_one` to account for the pole at zero.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace TauCeti.LFunctions
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- The negative gamma contribution in first Riesz smoothing of Dedekind zeta: one series
-starting at `−2` per real place and one starting at `−1` per complex place. -/
+starting at $`-2` per real place and one starting at $`-1` per complex place. -/
 noncomputable def dedekindZetaRieszGammaCorrection (y : ℝ) : ℂ :=
   nrRealPlaces K * rieszGammaCorrection 2 2 y + nrComplexPlaces K * rieszGammaCorrection 1 1 y
 
@@ -45,13 +47,14 @@ theorem dedekindZetaRieszGammaCorrection_def (y : ℝ) :
         nrComplexPlaces K * rieszGammaCorrection 1 1 y :=
   (rfl)
 
-/-- The negative gamma contribution is continuous on `[1, ∞)`, the range of the Mellin integral. -/
+/-- The negative gamma contribution is continuous on $`[1, \infty)`, the range of the Mellin
+integral. -/
 theorem continuousOn_dedekindZetaRieszGammaCorrection :
     ContinuousOn (dedekindZetaRieszGammaCorrection K) (Ici 1) :=
   (continuousOn_const.mul (continuousOn_rieszGammaCorrection zero_lt_two zero_lt_two)).add
     (continuousOn_const.mul (continuousOn_rieszGammaCorrection zero_lt_one zero_lt_one))
 
-/-- The negative gamma contribution is bounded in norm by a constant times `1/y` for `y ≥ 1`. -/
+/-- The negative gamma contribution is bounded in norm by a constant times $`1/y` for $`y \ge 1`. -/
 theorem exists_norm_dedekindZetaRieszGammaCorrection_le :
     ∃ C : ℝ, ∀ y ≥ 1, ‖dedekindZetaRieszGammaCorrection K y‖ ≤ C * y ^ (-1 : ℝ) := by
   obtain ⟨A, hA⟩ := exists_norm_rieszGammaCorrection_le zero_lt_two zero_lt_two
@@ -68,7 +71,8 @@ theorem exists_norm_dedekindZetaRieszGammaCorrection_le :
     gcongr
     exact hB y hy
 
-/-- The Mellin integral of the negative gamma contribution converges absolutely for `Re s > −1`. -/
+/-- The Mellin integral of the negative gamma contribution converges absolutely for
+$`\operatorname{Re} s > -1`. -/
 theorem integrableOn_dedekindZetaRieszGammaCorrection_mul_cpow {s : ℂ} (hs : -1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ dedekindZetaRieszGammaCorrection K y * (y : ℂ) ^ (-s - 1))
       (Ioi 1) := by
@@ -131,9 +135,9 @@ private theorem regularGammaLogDeriv_zero :
   push_cast
   ring
 
-/-- Multiply the Mellin integral of the negative gamma contribution by `s(s−1)` to obtain
-`logDeriv` of the gamma factor with its pole at zero and its affine interpolant removed.
-The constant in the interpolant is the finite part at zero, not the value of `logDeriv` there. -/
+/-- Multiply the Mellin integral of the negative gamma contribution by $`s(s-1)` to obtain
+{name}`logDeriv` of the gamma factor with its pole at zero and its affine interpolant removed. The
+constant in the interpolant is the finite part at zero, not the value of {name}`logDeriv` there. -/
 theorem mul_integral_dedekindZetaRieszGammaCorrection {s : ℂ} (hs : -1 < s.re) (h₀ : s ≠ 0) :
     s * (s - 1) * (∫ y : ℝ in Ioi 1,
         dedekindZetaRieszGammaCorrection K y * (y : ℂ) ^ (-s - 1)) =

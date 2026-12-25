@@ -18,71 +18,86 @@ import TauCeti.MeasureTheory.Measure.Haar.Cube
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel bases and subspace bases of bounded height over number fields
 
-Let `K` be a number field of degree `D = [K : ℚ]` with `r₁` real places and `r₂` complex places,
-and let `W` be a `K`-subspace of `ι → K` of dimension `k`. Inside `W.euclideanSpan` (of real
-dimension `D * k`), `W ∩ 𝓞_K^ι` embeds as the full `ℤ`-lattice `W.integerLattice`, of covolume
-`((2⁻¹) ^ r₂ * √|discr K|) ^ k * H₂(W) ^ D` by `Submodule.covolume_integerLattice`.
+Let $`K` be a number field of degree $`D = [K : \mathbb{Q}]` with $`r_1` real places and $`r_2`
+complex places, and let $`W` be a $`K`-subspace of $`\iota \to K` of dimension $`k`. Inside
+{name}`Submodule.euclideanSpan` of $`W` (of real dimension $`D \cdot k`),
+$`W \cap \mathcal{O}_K^{\iota}` embeds as the full $`\mathbb{Z}`-lattice
+{name}`Submodule.integerLattice` of $`W`, of covolume
+$`\left((2^{-1})^{r_2} \cdot \sqrt{|\operatorname{discr}(K)|}\right)^k \cdot H_2(W)^D` by
+{name}`Submodule.covolume_integerLattice`.
 
-For any convex body `B` in `W.euclideanSpan` with `0` in its interior, `W.integerLattice` contains
-`D * k` `ℝ`-linearly independent vectors attaining the successive minima of `B`
-(`ZLattice.exists_linearIndependent_gauge_eq_successiveMin`). Field-tower extraction
-(`TauCeti.exists_linearIndependent_comp_finrank_mul_prod_le_rpow_inv`) selects a `K`-basis
-`z 0, …, z (k - 1)` of `W` in `W ∩ 𝓞_K^ι` at real minimum indices `s j ≤ D * j`, bounding the
-product of their gauges by the `D`-th root of the product of all `D * k` successive minima
-(`Submodule.exists_linearIndependent_integerPoints_prod_gauge_le_successiveMin`).
+For any convex body $`B` in {name}`Submodule.euclideanSpan` of $`W` with $`0` in its interior,
+{name}`Submodule.integerLattice` of $`W` contains $`D \cdot k` $`\mathbb{R}`-linearly independent
+vectors attaining the successive minima of $`B`
+({name}`ZLattice.exists_linearIndependent_gauge_eq_successiveMin`). Field-tower extraction
+({name}`TauCeti.exists_linearIndependent_comp_finrank_mul_prod_le_rpow_inv`) selects a $`K`-basis
+$`z 0, \ldots, z (k - 1)` of $`W` in $`W \cap \mathcal{O}_K^{\iota}` at real minimum indices
+$`s(j) \le D \cdot j`, bounding the product of their gauges by the $`D`-th root of the product of
+all $`D \cdot k` successive minima
+({forward}`Submodule.exists_linearIndependent_integerPoints_prod_gauge_le_successiveMin`).
 
 Combining this extraction with Minkowski's second theorem
-(`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`) and the slice volume bounds
-of `PlaceDecomposition.lean` yields integral `K`-bases of `W` (and, via Hodge duality, of `ker A`
-for any `A : Matrix m ι K` without assuming row independence or freeness over `𝓞 K`):
+({name}`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`) and the slice volume
+bounds of the place-decomposition file yields integral $`K`-bases of $`W` (and, via Hodge duality,
+of $`\ker A` for any $`A \in K^{m \times \iota}` without assuming row independence or freeness over
+$`\mathcal{O} K`):
 
-* For `W.supSlice` (volume `≥ 2 ^ (r₁ * k) * π ^ (r₂ * k)`), an integral `K`-basis with
-  `∏ j, H_abs(z j) ≤ (2 / π) ^ (k * r₂ / D) * |discr K| ^ (k / (2 * D)) * H₂(W)`.
-* For `W.euclideanBallSlice` (volume `ω_k ^ r₁ * ω_{2k} ^ r₂`), an integral `K`-basis with
-  `∏ j, H₂(z j) ≤ ((2 ^ k / ω_k) ^ r₁ * (2 ^ k / ω_{2k}) ^ r₂) ^ (1 / D) *`
-  `|discr K| ^ (k / (2 * D)) * H₂(W)`, and, via the inscribed cube in the unit ball,
-  `∏ j, H₂(z j) ≤ (√k * |discr K| ^ (1 / (2 * D))) ^ k * H₂(W)`.
+* For {name}`Submodule.supSlice` of $`W` (volume $`\ge 2^{r_1 \cdot k} \cdot \pi^{r_2 \cdot k}`), an
+  integral $`K`-basis with
+  $`\prod_j H_{\mathrm{abs}}(z(j)) \le (2 / \pi)^{k r_2 / D} \cdot |\operatorname{discr}(K)|^{k / (2 D)} \cdot H_2(W)`.
+* For {name}`Submodule.euclideanBallSlice` of $`W` (volume
+  $`\omega_k^{r_1} \cdot \omega_{2k}^{r_2}`), an integral $`K`-basis with
+  $`\prod_j H_2(z(j)) \le \left((2^k / \omega_k)^{r_1} \cdot (2^k / \omega_{2k})^{r_2}\right)^{1 / D} \cdot`
+  $`|\operatorname{discr}(K)|^{k / (2 D)} \cdot H_2(W)`, and, via the inscribed cube in the unit
+  ball,
+  $`\prod_j H_2(z(j)) \le \left(\sqrt{k} \cdot |\operatorname{discr}(K)|^{1 / (2 D)}\right)^k \cdot H_2(W)`.
 
-Over `ℚ`, for an integer matrix `A` with linearly independent rows, the primitive solutions of
-`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_norm_le` recover `√det(A Aᵀ) / minorGcd A` in
-`absoluteProjectiveTupleHeight` (`r₂ = 0`, `discr ℚ = 1`).
+Over $`\mathbb{Q}`, for an integer matrix $`A` with linearly independent rows, the primitive
+solutions of {name}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_norm_le` recover
+$`\sqrt{d}et(A(A^T)) / \operatorname{minorGcd}(A)` in {name}`TauCeti.absoluteProjectiveTupleHeight`
+($`r_2 = 0`, $`\operatorname{discr}(\mathbb{Q}) = 1`).
 
 ## Main results
 
-* `Submodule.absoluteProjectiveTupleHeight_le_gauge_supSlice`,
-  `Submodule.height2_le_gauge_euclideanBallSlice`: gauge-to-height bounds on `W.integerPoints`.
-* `Submodule.exists_linearIndependent_integerPoints_prod_gauge_le_successiveMin`,
-  `Submodule.exists_linearIndependent_integerPoints_prod_absHeight_le_successiveMin`,
-  `Submodule.exists_linearIndependent_integerPoints_prod_height2_le_successiveMin`: field-tower
-  extraction of integral `K`-bases from real successive minima.
-* `Submodule.prod_successiveMin_integerLattice_supSlice_le` and
-  `Submodule.prod_successiveMin_integerLattice_euclideanBallSlice_le`: Minkowski's second theorem
-  bounds on the product of real successive minima of `W.integerLattice` for `W.supSlice` and
-  `W.euclideanBallSlice`.
-* `Submodule.exists_linearIndependent_integerPoints_prod_absHeight_le`,
-  `Submodule.exists_linearIndependent_integerPoints_prod_height2_le`,
-  `Submodule.exists_linearIndependent_integerPoints_prod_height2_le_sqrt_pow`: integral `K`-bases of
-  `W` with bounded product of absolute sup or Euclidean heights.
-* `Matrix.exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le`,
-  `Matrix.exists_linearIndependent_mulVec_eq_zero_prod_height2_le`,
-  `Matrix.exists_linearIndependent_mulVec_eq_zero_prod_height2_le_sqrt_pow`,
-  `Matrix.exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le_rat`: Bombieri–Vaaler
-  kernel-basis height bounds over number fields and over `ℚ`.
+* {forward}`Submodule.absoluteProjectiveTupleHeight_le_gauge_supSlice`,
+  {forward}`Submodule.height2_le_gauge_euclideanBallSlice`: gauge-to-height bounds on
+  {name}`Submodule.integerPoints` of $`W`.
+* {forward}`Submodule.exists_linearIndependent_integerPoints_prod_gauge_le_successiveMin`,
+  {forward}`Submodule.exists_linearIndependent_integerPoints_prod_absHeight_le_successiveMin`,
+  {forward}`Submodule.exists_linearIndependent_integerPoints_prod_height2_le_successiveMin`:
+  field-tower extraction of integral $`K`-bases from real successive minima.
+* {forward}`Submodule.prod_successiveMin_integerLattice_supSlice_le` and
+  {forward}`Submodule.prod_successiveMin_integerLattice_euclideanBallSlice_le`: Minkowski's second
+  theorem bounds on the product of real successive minima of
+  {name}`Submodule.integerLattice` of $`W` for
+  {name}`Submodule.supSlice` of $`W` and {name}`Submodule.euclideanBallSlice` of $`W`.
+* {forward}`Submodule.exists_linearIndependent_integerPoints_prod_absHeight_le`,
+  {forward}`Submodule.exists_linearIndependent_integerPoints_prod_height2_le`,
+  {forward}`Submodule.exists_linearIndependent_integerPoints_prod_height2_le_sqrt_pow`: integral
+  $`K`-bases of $`W` with bounded product of absolute sup or Euclidean heights.
+* {forward}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le`,
+  {forward}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_height2_le`,
+  {forward}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_height2_le_sqrt_pow`,
+  {forward}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le_rat`: Bombieri–Vaaler
+  kernel-basis height bounds over number fields and over $`\mathbb{Q}`.
 
 ## References
 
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of Math.
-  **85** (1967), 430–472, §3, Theorem 1.
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32,
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of Math.
+  *85* (1967), 430–472, §3, Theorem 1.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32,
   Theorems 1, 2, and 8.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §2.8, §2.9 (Theorem 2.9.4, Corollary 2.9.7, Proposition 2.9.18), and Appendix C, Theorem C.3.8.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §6.1 and §13.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §6.1 and §13.
 -/
 
 public section
@@ -101,8 +116,9 @@ section GaugeBounds
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
-/-- At every coordinate `i` and infinite place `w`, the archimedean valuation of an integral point
-`z` of `W` is bounded by the Minkowski gauge of `W.supSlice` at its image in `W.euclideanSpan`. -/
+/-- At every coordinate {lean}`i` and infinite place {lean}`w`, the archimedean valuation of an
+integral point {lean}`z` of {lean}`W` is bounded by the Minkowski gauge of {lean}`W.supSlice` at its
+image in {lean}`W.euclideanSpan`. -/
 theorem apply_le_gauge_supSlice (W : Submodule K (ι → K)) (z : W.integerPoints) (i : ι)
     (w : InfinitePlace K) :
     w ((z : ι → 𝓞 K) i) ≤
@@ -111,16 +127,17 @@ theorem apply_le_gauge_supSlice (W : Submodule K (ι → K)) (z : W.integerPoint
     ContinuousLinearEquiv.apply_symm_apply, normAtPlace_apply] using
     W.normAtPlace_le_gauge_supSlice (W.integerPointsEquivIntegerLattice z) w i
 
-/-- The absolute projective sup height of a nonzero integral point `z` of `W` is at most the gauge
-of `W.supSlice` at its image in `W.euclideanSpan`. -/
+/-- The absolute projective sup height of a nonzero integral point {lean}`z` of {lean}`W` is at most
+the gauge of {lean}`W.supSlice` at its image in {lean}`W.euclideanSpan`. -/
 theorem absoluteProjectiveTupleHeight_le_gauge_supSlice (W : Submodule K (ι → K))
     {z : W.integerPoints} (hz : (z : ι → 𝓞 K) ≠ 0) :
     absoluteProjectiveTupleHeight (fun i ↦ ((z : ι → 𝓞 K) i : K)) ≤
       gauge (W.supSlice : Set W.euclideanSpan) (W.integerPointsEquivIntegerLattice z) :=
   absoluteProjectiveTupleHeight_le_of_forall_le hz fun i w ↦ W.apply_le_gauge_supSlice z i w
 
-/-- At every infinite place `w`, the Euclidean norm of an integral point `z` of `W` is bounded by
-the Minkowski gauge of `W.euclideanBallSlice` at its image in `W.euclideanSpan`. -/
+/-- At every infinite place {lean}`w`, the Euclidean norm of an integral point {lean}`z` of
+{lean}`W` is bounded by the Minkowski gauge of {lean}`W.euclideanBallSlice` at its image in
+{lean}`W.euclideanSpan`. -/
 theorem sqrt_sum_norm_embedding_sq_le_gauge_euclideanBallSlice (W : Submodule K (ι → K))
     (z : W.integerPoints) (w : InfinitePlace K) :
     √(∑ i : ι, ‖w.embedding ((z : ι → 𝓞 K) i)‖ ^ 2) ≤
@@ -132,8 +149,8 @@ theorem sqrt_sum_norm_embedding_sq_le_gauge_euclideanBallSlice (W : Submodule K 
     ContinuousLinearEquiv.apply_symm_apply, normAtPlace_apply, ← w.norm_embedding_eq] at h
   exact (Real.sqrt_le_sqrt h).trans_eq (Real.sqrt_sq (gauge_nonneg _))
 
-/-- The absolute Euclidean height `height2` of any integral point `z` of `W` is at most the gauge of
-`W.euclideanBallSlice` at its image in `W.euclideanSpan`. -/
+/-- The absolute Euclidean height {name}`height2` of any integral point {lean}`z` of {lean}`W` is at
+most the gauge of {lean}`W.euclideanBallSlice` at its image in {lean}`W.euclideanSpan`. -/
 theorem height2_le_gauge_euclideanBallSlice (W : Submodule K (ι → K)) (z : W.integerPoints) :
     height2 (fun i ↦ ((z : ι → 𝓞 K) i : K)) ≤
       gauge (W.euclideanBallSlice : Set W.euclideanSpan) (W.integerPointsEquivIntegerLattice z) :=
@@ -141,18 +158,20 @@ theorem height2_le_gauge_euclideanBallSlice (W : Submodule K (ι → K)) (z : W.
 
 end GaugeBounds
 
-/-! ### Extraction of `K`-bases from real successive minima -/
+/-! ### Extraction of $`K`-bases from real successive minima -/
 
 section Extraction
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- **Field-tower extraction from successive minima.** For a `K`-subspace `W` of `ι → K` and a
-convex body `B` in `W.euclideanSpan` with `0` in its interior, there exist an integral `K`-basis `z`
-of `W` in `W.integerPoints` and indices `s j ≤ [K : ℚ] * j` such that `z j` attains `s j`-th real
-successive minimum of `W.integerLattice` with respect to `B` and the product of the gauges of `z j`
-is at most the `[K : ℚ]`-th root of the product of all `[K : ℚ] * finrank K W` successive minima. -/
+/-- *Field-tower extraction from successive minima.* For a {lean}`K`-subspace {lean}`W` of
+$`\iota \to K` and a convex body {lean}`B` in {lean}`W.euclideanSpan` with $`0` in its interior,
+there exist an integral {lean}`K`-basis $`z` of {lean}`W` in {lean}`W.integerPoints` and indices
+$`s(j) \le [K : \mathbb{Q}] \cdot j` such that $`z(j)` attains $`s(j)`-th real successive minimum of
+{lean}`W.integerLattice` with respect to {lean}`B` and the product of the gauges of $`z(j)` is at
+most the $`[K : \mathbb{Q}]`-th root of the product of all
+$`[K : \mathbb{Q}] \cdot \operatorname{finrank}(K, W)` successive minima. -/
 theorem exists_linearIndependent_integerPoints_prod_gauge_le_successiveMin
     (W : Submodule K (ι → K)) {B : ConvexBody W.euclideanSpan}
     (hB : 0 ∈ interior (B : Set W.euclideanSpan)) :
@@ -204,10 +223,10 @@ theorem exists_linearIndependent_integerPoints_prod_gauge_le_successiveMin
   rwa [e.symm.prod_comp (ZLattice.successiveMin W.integerLattice B)] at hs_prod
 
 open scoped Classical in
-/-- **Basis extraction for `W.supSlice`.** A `K`-subspace `W` of `ι → K` has an integral `K`-basis
-`z` in `W.integerPoints` whose absolute projective sup heights have product at most the `[K : ℚ]`-th
-root of the product of the real successive minima of `W.integerLattice` with respect to
-`W.supSlice`. -/
+/-- *Basis extraction for {lean}`W.supSlice`.* A {lean}`K`-subspace {lean}`W` of $`\iota \to K` has
+an integral {lean}`K`-basis $`z` in {lean}`W.integerPoints` whose absolute projective sup heights
+have product at most the $`[K : \mathbb{Q}]`-th root of the product of the real successive minima of
+{lean}`W.integerLattice` with respect to {lean}`W.supSlice`. -/
 theorem exists_linearIndependent_integerPoints_prod_absHeight_le_successiveMin
     (W : Submodule K (ι → K)) :
     ∃ z : Fin (finrank K W) → ι → 𝓞 K,
@@ -225,10 +244,10 @@ theorem exists_linearIndependent_integerPoints_prod_absHeight_le_successiveMin
   exact fun h0 ↦ hz_li.ne_zero j (RingOfIntegers.coe_tuple_eq_zero_iff.2 h0)
 
 open scoped Classical in
-/-- **Basis extraction for `W.euclideanBallSlice`.** A `K`-subspace `W` of `ι → K` has an integral
-`K`-basis `z` in `W.integerPoints` whose Euclidean heights `height2` have product at most the
-`[K : ℚ]`-th root of the product of the real successive minima of `W.integerLattice` with respect to
-`W.euclideanBallSlice`. -/
+/-- *Basis extraction for {lean}`W.euclideanBallSlice`.* A {lean}`K`-subspace {lean}`W` of
+$`\iota \to K` has an integral {lean}`K`-basis $`z` in {lean}`W.integerPoints` whose Euclidean
+heights {name}`height2` have product at most the $`[K : \mathbb{Q}]`-th root of the product of the
+real successive minima of {lean}`W.integerLattice` with respect to {lean}`W.euclideanBallSlice`. -/
 theorem exists_linearIndependent_integerPoints_prod_height2_le_successiveMin
     (W : Submodule K (ι → K)) :
     ∃ z : Fin (finrank K W) → ι → 𝓞 K,
@@ -251,7 +270,8 @@ end Extraction
 
 section UnitBallCube
 
-/-- Across all archimedean places of `K`, the unit-ball volume factor is bounded by `√k ^ k`. -/
+/-- Across all archimedean places of {lean}`K`, the unit-ball volume factor is bounded by
+$`\sqrt{k}^k`. -/
 private theorem unitBall_factor_rpow_le_sqrt_pow (K : Type*) [Field K] [NumberField K] (k : ℕ) :
     (((2 : ℝ) ^ k / volume.real (ball (0 : EuclideanSpace ℝ (Fin k)) 1)) ^ nrRealPlaces K *
       ((2 : ℝ) ^ k / volume.real (ball (0 : EuclideanSpace ℝ (Fin (2 * k))) 1)) ^
@@ -312,8 +332,9 @@ section SubspaceBounds
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- Minkowski's second theorem on `W.integerLattice`, combined with `covolume_integerLattice`, for
-any symmetric convex body `B` of volume at least `a ^ r₁ * b ^ r₂` with `0 < a` and `0 < b`. -/
+/-- Minkowski's second theorem on {lean}`W.integerLattice`, combined with
+{name}`covolume_integerLattice`, for any symmetric convex body {lean}`B` of volume at least
+$`a^r_1 \cdot b^r_2` with $`0 < a` and $`0 < b`. -/
 private theorem prod_successiveMin_le {ι : Type*} [Fintype ι] [LinearOrder ι]
     (W : Submodule K (ι → K))
     {B : ConvexBody W.euclideanSpan} (hB_symm : ∀ x, x ∈ B → -x ∈ B) {a b : ℝ}
@@ -357,7 +378,8 @@ private theorem prod_successiveMin_le {ι : Type*} [Fintype ι] [LinearOrder ι]
           √|(discr K : ℝ)| ^ k * W.subspaceHeight ^ D * (a ^ r₁ * b ^ r₂) := by ring
 
 open scoped Classical in
-/-- Take the `[K : ℚ]`-th root of an established Minkowski product bound on `W.integerLattice`. -/
+/-- Take the $`[K : \mathbb{Q}]`-th root of an established Minkowski product bound on
+{lean}`W.integerLattice`. -/
 private theorem prod_successiveMin_rpow_inv_le {ι : Type*} [Fintype ι] [LinearOrder ι]
     (W : Submodule K (ι → K)) {B : ConvexBody W.euclideanSpan} {c : ℝ} (hc : 0 ≤ c)
     (hprod_min : ∏ m, ZLattice.successiveMin W.integerLattice B m ≤
@@ -386,9 +408,10 @@ private theorem prod_successiveMin_rpow_inv_le {ι : Type*} [Fintype ι] [Linear
           rw [hdiscr, hH]
 
 open scoped Classical in
-/-- **Product of successive minima of `W.integerLattice` for `W.supSlice`.** Minkowski's second
-theorem, Schmidt's covolume identity, and the cube-and-polydisc slice lower bound yield
-`∏ i, λ_i ≤ (2 / π) ^ (k * r₂) * √|discr K| ^ k * W.subspaceHeight ^ [K : ℚ]`. -/
+/-- *Product of successive minima of {lean}`W.integerLattice` for {lean}`W.supSlice`.* Minkowski's
+second theorem, Schmidt's covolume identity, and the cube-and-polydisc slice lower bound yield
+$`\prod_i \lambda_i \le (2 / \pi)^{k r_2} \cdot \sqrt{|\operatorname{discr}(K)|}^{\,k} \cdot \operatorname{subspaceHeight}(W)^{[K : \mathbb{Q}]}`.
+-/
 theorem prod_successiveMin_integerLattice_supSlice_le {ι : Type*} [Fintype ι] [LinearOrder ι]
     (W : Submodule K (ι → K)) :
     ∏ i, ZLattice.successiveMin W.integerLattice W.supSlice i ≤
@@ -404,9 +427,11 @@ theorem prod_successiveMin_integerLattice_supSlice_le {ι : Type*} [Fintype ι] 
   simp only [← div_pow, div_self (two_ne_zero : (2 : ℝ) ≠ 0), one_pow, one_mul, ← pow_mul]
 
 open scoped Classical in
-/-- **Product of successive minima of `W.integerLattice` for `W.euclideanBallSlice`.** Minkowski's
-second theorem, Schmidt's covolume identity, and `W.volume_real_euclideanBallSlice` yield
-`∏ i, λ_i ≤ (2 ^ k / ω_k) ^ r₁ * (2 ^ k / ω_{2k}) ^ r₂ * √|discr K| ^ k * W.subspaceHeight ^ D`. -/
+/-- *Product of successive minima of {lean}`W.integerLattice` for {lean}`W.euclideanBallSlice`.*
+Minkowski's second theorem, Schmidt's covolume identity, and
+{lean}`W.volume_real_euclideanBallSlice` yield
+$`\prod_i \lambda_i \le (2^k / \omega_k)^{r_1} \cdot (2^k / \omega_{2k})^{r_2} \cdot \sqrt{|\operatorname{discr}(K)|}^{\,k} \cdot \operatorname{subspaceHeight}(W)^D`.
+-/
 theorem prod_successiveMin_integerLattice_euclideanBallSlice_le {ι : Type*} [Fintype ι]
     [LinearOrder ι] (W : Submodule K (ι → K)) :
     ∏ i, ZLattice.successiveMin W.integerLattice W.euclideanBallSlice i ≤
@@ -423,11 +448,12 @@ theorem prod_successiveMin_integerLattice_euclideanBallSlice_le {ι : Type*} [Fi
 variable {ι : Type*} [Finite ι] [LinearOrder ι]
 
 open scoped Classical in
-/-- **Bombieri–Vaaler subspace basis theorem over a number field, sup height.** A `K`-subspace `W`
-of `ι → K` of dimension `k` has a `K`-basis `z 0, …, z (k - 1)` in `W ∩ 𝓞_K^ι` satisfying
-`∏ j, H_abs(z j) ≤ (2 / π) ^ (k * r₂ / D) * |discr K| ^ (k / (2 * D)) * H₂(W)`,
-where `D = [K : ℚ]` and `r₂ = nrComplexPlaces K`. No freeness of `W ∩ 𝓞_K^ι` over `𝓞 K` is
-assumed, and the bound includes `k = 0`. -/
+/-- *Bombieri–Vaaler subspace basis theorem over a number field, sup height.* A {lean}`K`-subspace
+{lean}`W` of $`\iota \to K` of dimension $`k` has a {lean}`K`-basis $`z 0, \ldots, z (k - 1)` in
+$`W \cap \mathcal{O}_K^{\iota}` satisfying
+$`\prod_j H_{\mathrm{abs}}(z(j)) \le (2 / \pi)^{k r_2 / D} \cdot |\operatorname{discr}(K)|^{k / (2 D)} \cdot H_2(W)`,
+where $`D = [K : \mathbb{Q}]` and $`r_2 = \operatorname{nrComplexPlaces}(K)`. No freeness of
+$`W \cap \mathcal{O}_K^{\iota}` over {lean}`𝓞 K` is assumed, and the bound includes $`k = 0`. -/
 theorem exists_linearIndependent_integerPoints_prod_absHeight_le (W : Submodule K (ι → K)) :
     ∃ z : Fin (finrank K W) → ι → 𝓞 K,
       LinearIndependent K (fun j i ↦ (z j i : K)) ∧
@@ -452,11 +478,12 @@ theorem exists_linearIndependent_integerPoints_prod_absHeight_le (W : Submodule 
       W.prod_successiveMin_integerLattice_supSlice_le).trans_eq (by rw [hexp])⟩
 
 open scoped Classical in
-/-- **Bombieri–Vaaler subspace basis theorem over a number field, Euclidean height.** A `K`-subspace
-`W` of `ι → K` of dimension `k` has a `K`-basis `z 0, …, z (k - 1)` in `W ∩ 𝓞_K^ι` satisfying
-`∏ j, H₂(z j) ≤ ((2 ^ k / ω_k) ^ r₁ * (2 ^ k / ω_{2k}) ^ r₂) ^ (1 / D) *`
-`|discr K| ^ (k / (2 * D)) * H₂(W)`, where `ω_a` is the volume of the Euclidean unit ball in
-`ℝ^a`. -/
+/-- *Bombieri–Vaaler subspace basis theorem over a number field, Euclidean height.* A
+{lean}`K`-subspace {lean}`W` of $`\iota \to K` of dimension $`k` has a {lean}`K`-basis
+$`z 0, \ldots, z (k - 1)` in $`W \cap \mathcal{O}_K^{\iota}` satisfying
+$`\prod_j H_2(z(j)) \le \left((2^k / \omega_k)^{r_1} \cdot (2^k / \omega_{2k})^{r_2}\right)^{1 / D} \cdot`
+$`|\operatorname{discr}(K)|^{k / (2 D)} \cdot H_2(W)`, where $`\omega_a` is the volume of the
+Euclidean unit ball in $`\mathbb{R}^a`. -/
 theorem exists_linearIndependent_integerPoints_prod_height2_le (W : Submodule K (ι → K)) :
     ∃ z : Fin (finrank K W) → ι → 𝓞 K,
       LinearIndependent K (fun j i ↦ (z j i : K)) ∧
@@ -476,9 +503,10 @@ theorem exists_linearIndependent_integerPoints_prod_height2_le (W : Submodule K 
     W.prod_successiveMin_rpow_inv_le (by positivity)
       W.prod_successiveMin_integerLattice_euclideanBallSlice_le⟩
 
-/-- **Gamma-free Euclidean subspace basis bound.** Bounding each unit-ball volume from below by its
-inscribed hypercube gives an integral `K`-basis `z` of `W` satisfying
-`∏ j, H₂(z j) ≤ (√k * |discr K| ^ (1 / (2 * D))) ^ k * H₂(W)`. -/
+/-- *Gamma-free Euclidean subspace basis bound.* Bounding each unit-ball volume from below by its
+inscribed hypercube gives an integral {lean}`K`-basis $`z` of {lean}`W` satisfying
+$`\prod_j H_2(z(j)) \le \left(\sqrt{k} \cdot |\operatorname{discr}(K)|^{1 / (2 D)}\right)^k \cdot H_2(W)`.
+-/
 theorem exists_linearIndependent_integerPoints_prod_height2_le_sqrt_pow
     (W : Submodule K (ι → K)) :
     ∃ z : Fin (finrank K W) → ι → 𝓞 K,
@@ -539,11 +567,13 @@ private theorem exists_ker_basis_of_subspace (A : Matrix m ι K) (f : (ι → K)
     exact hz_le
 
 open scoped Classical in
-/-- **Siegel's kernel basis theorem over a number field, sup height** (Bombieri–Vaaler). Let `A` be
-an `m × ι` matrix over a number field `K` of degree `D = [K : ℚ]` with `r₂` complex places, and let
-`k = #ι - A.rank`. Without assuming row independence or freeness of the integral kernel over `𝓞 K`,
-`ker A` has a `K`-basis `x 0, …, x (k - 1)` in `𝓞_K^ι` satisfying
-`∏ j, H_abs(x j) ≤ (2 / π) ^ (k * r₂ / D) * |discr K| ^ (k / (2 * D)) * H₂(rowSpace A)`. -/
+/-- *Siegel's kernel basis theorem over a number field, sup height* (Bombieri–Vaaler). Let {lean}`A`
+be an $`m \times \iota` matrix over a number field {lean}`K` of degree $`D = [K : \mathbb{Q}]` with
+$`r_2` complex places, and let $`k = \#\iota - \operatorname{rank}(A)`. Without assuming row
+independence or freeness of the integral kernel over {lean}`𝓞 K`, $`\ker A` has a {lean}`K`-basis
+$`x 0, \ldots, x (k - 1)` in $`\mathcal{O}_K^{\iota}` satisfying
+$`\prod_j H_{\mathrm{abs}}(x(j)) \le (2 / \pi)^{k r_2 / D} \cdot |\operatorname{discr}(K)|^{k / (2 D)} \cdot H_2(\operatorname{rowSpace}(A))`.
+-/
 theorem exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le (A : Matrix m ι K) :
     ∃ x : Fin (Fintype.card ι - A.rank) → ι → 𝓞 K,
       LinearIndependent K (fun j i ↦ (x j i : K)) ∧
@@ -559,11 +589,11 @@ theorem exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le (A : Matrix m 
     fun hfin hH ↦ by rw [hfin, hH]
 
 open scoped Classical in
-/-- **Siegel's kernel basis theorem over a number field, Euclidean height** (Bombieri–Vaaler). For
-any `m × ι` matrix `A` over `K` and `k = #ι - A.rank`, `ker A` has a `K`-basis `x` in `𝓞_K^ι`
-satisfying
-`∏ j, H₂(x j) ≤ ((2 ^ k / ω_k) ^ r₁ * (2 ^ k / ω_{2k}) ^ r₂) ^ (1 / D) *`
-`|discr K| ^ (k / (2 * D)) * H₂(rowSpace A)`. -/
+/-- *Siegel's kernel basis theorem over a number field, Euclidean height* (Bombieri–Vaaler). For any
+$`m \times \iota` matrix {lean}`A` over {lean}`K` and $`k = \#\iota - \operatorname{rank}(A)`,
+$`\ker A` has a {lean}`K`-basis $`x` in $`\mathcal{O}_K^{\iota}` satisfying
+$`\prod_j H_2(x(j)) \le \left((2^k / \omega_k)^{r_1} \cdot (2^k / \omega_{2k})^{r_2}\right)^{1 / D} \cdot`
+$`|\operatorname{discr}(K)|^{k / (2 D)} \cdot H_2(\operatorname{rowSpace}(A))`. -/
 theorem exists_linearIndependent_mulVec_eq_zero_prod_height2_le (A : Matrix m ι K) :
     ∃ x : Fin (Fintype.card ι - A.rank) → ι → 𝓞 K,
       LinearIndependent K (fun j i ↦ (x j i : K)) ∧
@@ -583,9 +613,11 @@ theorem exists_linearIndependent_mulVec_eq_zero_prod_height2_le (A : Matrix m ι
     (LinearMap.ker A.mulVecLin).exists_linearIndependent_integerPoints_prod_height2_le
     fun hfin hH ↦ by rw [hfin, hH]
 
-/-- **Gamma-free Euclidean kernel basis theorem over a number field.** For any `m × ι` matrix `A`
-over `K` and `k = #ι - A.rank`, `ker A` has a `K`-basis `x` in `𝓞_K^ι` satisfying
-`∏ j, H₂(x j) ≤ (√k * |discr K| ^ (1 / (2 * D))) ^ k * H₂(rowSpace A)`. -/
+/-- *Gamma-free Euclidean kernel basis theorem over a number field.* For any $`m \times \iota`
+matrix {lean}`A` over {lean}`K` and $`k = \#\iota - \operatorname{rank}(A)`, $`\ker A` has a
+{lean}`K`-basis $`x` in $`\mathcal{O}_K^{\iota}` satisfying
+$`\prod_j H_2(x(j)) \le \left(\sqrt{k} \cdot |\operatorname{discr}(K)|^{1 / (2 D)}\right)^k \cdot H_2(\operatorname{rowSpace}(A))`.
+-/
 theorem exists_linearIndependent_mulVec_eq_zero_prod_height2_le_sqrt_pow (A : Matrix m ι K) :
     ∃ x : Fin (Fintype.card ι - A.rank) → ι → 𝓞 K,
       LinearIndependent K (fun j i ↦ (x j i : K)) ∧
@@ -605,11 +637,12 @@ section Rational
 
 variable {ι : Type*} [Fintype ι] {p : ℕ}
 
-/-- **Bombieri–Vaaler Theorem 2 over `ℚ` in terms of `absoluteProjectiveTupleHeight`.** For a
-`p × ι` integer matrix `A` with linearly independent rows, the primitive integral solutions from
-`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_norm_le` form a `ℚ`-basis of the rational
-kernel of `A` whose absolute projective heights satisfy
-`∏ l, H_abs(x l) ≤ √det(A Aᵀ) / minorGcd A`. -/
+/-- *Bombieri–Vaaler Theorem 2 over $`\mathbb{Q}` in terms of
+{name}`absoluteProjectiveTupleHeight`.* For a $`p \times \iota` integer matrix {lean}`A` with
+linearly independent rows, the primitive integral solutions from
+{name}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_norm_le` form a $`\mathbb{Q}`-basis of
+the rational kernel of {lean}`A` whose absolute projective heights satisfy
+$`\prod_l H_{\mathrm{abs}}(x(l)) \le \sqrt{\det(A A^T)} / \operatorname{minorGcd}(A)`. -/
 theorem exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le_rat {A : Matrix (Fin p) ι ℤ}
     (hA : LinearIndependent ℚ (A.map ((↑) : ℤ → ℚ)).row) :
     ∃ x : Fin (Fintype.card ι - p) → ι → ℤ,

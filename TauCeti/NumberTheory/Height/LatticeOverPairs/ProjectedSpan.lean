@@ -11,6 +11,8 @@ import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentCoefficients
 import TauCeti.Analysis.Normed.Ring.Ultra
 
+set_option doc.verso true
+
 /-!
 # Short generators of a projected twisted lattice
 
@@ -20,10 +22,12 @@ this makes its coefficients integral at every finite place, at a controlled cost
 conjugated squared norms. The resulting generators can complete independent families in
 that summand for a covolume comparison.
 
-This is the projection step of `New.Data.exists_span_isAuxiliaryForm_eq_top` in
-`New/Determinant/Twist/LongForms.lean` of [lsernau/grh-lean][short-proof].
+This is the projection step of the source's auxiliary-form spanning theorem in
+[New/Determinant/Twist/LongForms.lean][LongForms] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
+
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -37,9 +41,9 @@ variable {T C V G : Type*} [One T] [Fintype C] [AddCommMonoid V] [Module ℂ V]
   [∀ t, NormedAddCommGroup (S t)] [∀ t, InnerProductSpace ℂ (S t)]
 
 /-- Suppose a set projects onto a spanning set of the image of the supplied central
-idempotent acting through `ρ`. If the translates of the original set are uniformly short
+idempotent acting through {lean}`ρ`. If the translates of the original set are uniformly short
 and cleared at the allowed embeddings by one scalar per twist, the image is spanned by
-vectors with the same clearing scalars and at most `|G|⁴` times the original conjugated
+vectors with the same clearing scalars and at most $`|G|^4` times the original conjugated
 squared-length bound. -/
 theorem span_short_cleared_vectors_eq_range (L : TwistedLattice S C V)
     (ρ : Representation ℂ G V) {e : MonoidAlgebra ℂ G} (he : IsIdempotentElem e)

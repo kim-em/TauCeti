@@ -17,69 +17,81 @@ import TauCeti.LinearAlgebra.Pi
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PoissonSummation.Basic
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.FinitePlace.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covolume of the lattice of integral points of a number-field subspace
 
-Let `K` be a number field of degree `D = [K : ℚ]` with `r₂` complex places, let `ι` be a finite
-linearly ordered coordinate type, and let `W` be a `K`-subspace of `ι → K` of dimension `m`. Inside
-the Euclidean Minkowski span `W.euclideanSpan` of `W`, the saturated integral lattice
-`W.integerLattice` (`W ∩ 𝓞_K^ι`) is a discrete full `ℤ`-lattice of rank `D * m`. Schmidt's
-covolume identity computes its Euclidean covolume in terms of the discriminant of `K` and the
-Arakelov height of `W`:
+Let $`K` be a number field of degree $`D = [K : \mathbb{Q}]` with $`r_2` complex places, let
+$`\iota` be a finite linearly ordered coordinate type, and let $`W` be a $`K`-subspace of
+$`\iota \to K` of dimension $`m`. Inside the Euclidean Minkowski span
+$`\operatorname{euclideanSpan}(W)` of $`W`, the saturated integral lattice
+$`\operatorname{integerLattice}(W)` ($`W \cap \mathcal{O}_K^{\iota}`) is a discrete full
+$`\mathbb{Z}`-lattice of rank $`D \cdot m`. Schmidt's covolume identity computes its Euclidean
+covolume in terms of the discriminant of $`K` and the Arakelov height of $`W`:
 
-```text
+```
 covolume W.integerLattice = ((2⁻¹) ^ r₂ * √|discr K|) ^ m * W.subspaceHeight ^ D
                           = covolume (mixedEmbedding.integerLattice K) ^ m *
                               W.relativeSubspaceArakelovHeight.
 ```
 
-Over `ℚ` (`D = 1`, `r₂ = 0`, `discr ℚ = 1`), this recovers `Submodule.covolume_intLattice`:
-`covolume V.intLattice = V.subspaceHeight`. Over a
-general number field, no freeness of `W ∩ 𝓞_K^ι` over `𝓞 K` is assumed: choosing a Steinitz
-pseudo-basis `W ∩ 𝓞_K^ι = ⊕ k, J k • b k` (`Submodule.exists_pseudoBasis_integerPoints`), the
-norms `N(J k)` appear both in the archimedean change-of-basis determinant from the ideal lattices
-`J k` and in the nonarchimedean Plücker product of `b`, cancelling in the product formula for
-`W.relativeSubspaceArakelovHeight`.
+Over $`\mathbb{Q}` ($`D = 1`, $`r_2 = 0`, $`\operatorname{discr}(\mathbb{Q}) = 1`), this recovers
+{forward}`Submodule.covolume_intLattice`:
+$`\operatorname{covolume}(\operatorname{intLattice}(V)) = \operatorname{subspaceHeight}(V)`. Over a
+general number field, no freeness of $`W \cap \mathcal{O}_K^{\iota}` over $`\mathcal{O} K` is
+assumed: choosing a Steinitz pseudo-basis $`W \cap \mathcal{O}_K^{\iota} = \oplus k, J k \cdot b k`
+({name}`Submodule.exists_pseudoBasis_integerPoints`), the norms $`N(J(k))` appear both in the
+archimedean change-of-basis determinant from the ideal lattices {forward_lean (ns := Matrix)}`J k`
+and in the nonarchimedean Plücker product of $`b`, cancelling in the product formula for
+$`\operatorname{relativeSubspaceArakelovHeight}(W)`.
 
-For the kernel of a `K`-matrix `A`, combining Schmidt's identity with Hodge duality of heights
-(`Matrix.subspaceHeight_ker_mulVecLin`) expresses the covolume of the lattice of integral
-solutions of `A x = 0` directly through the height of the row space of `A`, without any rank
-assumption on `A`. This is the arithmetic input to Siegel's lemma and its basis forms over number
+For the kernel of a $`K`-matrix $`A`, combining Schmidt's identity with Hodge duality of heights
+({name}`Matrix.subspaceHeight_ker_mulVecLin`) expresses the covolume of the lattice of integral
+solutions of $`A x = 0` directly through the height of the row space of $`A`, without any rank
+assumption on $`A`. This is the arithmetic input to Siegel's lemma and its basis forms over number
 fields.
 
 ## Main results
 
-* `Submodule.covolume_integerLattice`: Schmidt's formula
-  `ZLattice.covolume W.integerLattice = ((2⁻¹) ^ nrComplexPlaces K * √|discr K|) ^ finrank K W *
-    W.subspaceHeight ^ finrank ℚ K`.
-* `Submodule.covolume_integerLattice_eq_covolume_pow_mul_relativeSubspaceArakelovHeight`: the same
-  identity written in terms of `ZLattice.covolume (mixedEmbedding.integerLattice K)` and
-  `W.relativeSubspaceArakelovHeight`.
-* `Submodule.covolume_integerLattice_bot`, `Submodule.covolume_integerLattice_top`: the boundary
-  cases `W = ⊥` (covolume `1`) and `W = ⊤` (`#ι`-th power of the ring-of-integers covolume).
-* `Submodule.covolume_intLattice_eq_covolume_integerLattice`, `Submodule.covolume_intLattice`: over
-  `ℚ`, the covolume of `V.intLattice` in `V.realSpan` agrees with that of `V.integerLattice` in
-  `V.euclideanSpan` and equals `V.subspaceHeight`.
-* `Matrix.covolume_integerLattice_ker_mulVecLin`: the covolume of the lattice of integral solutions
-  of `A x = 0` in terms of the absolute height of the row space of `A`.
+* {forward}`Submodule.covolume_integerLattice`: Schmidt's formula
+  $`\operatorname{covolume}(\operatorname{integerLattice}(W)) = \left((2^{-1})^{\operatorname{nrComplexPlaces}(K)} \cdot \sqrt{|\operatorname{discr}(K)|}\right)^{\operatorname{finrank}_K(W)} \cdot \operatorname{subspaceHeight}(W)^{\operatorname{finrank}_{\mathbb{Q}}(K)}`.
+* {forward}`Submodule.covolume_integerLattice_eq_covolume_pow_mul_relativeSubspaceArakelovHeight`:
+  the same identity written in terms of $`\operatorname{covolume}(\operatorname{integerLattice}(K))`
+  and $`\operatorname{relativeSubspaceArakelovHeight}(W)`.
+* {forward}`Submodule.covolume_integerLattice_bot`,
+  {forward}`Submodule.covolume_integerLattice_top`: the boundary cases $`W = \bot` (covolume $`1`)
+  and $`W = \top` ($`\#\iota`-th power of the ring-of-integers covolume).
+* {forward}`Submodule.covolume_intLattice_eq_covolume_integerLattice`,
+  {forward}`Submodule.covolume_intLattice`: over $`\mathbb{Q}`, the covolume of
+  $`\operatorname{intLattice}(V)` in
+  {name (scope := "TauCeti.Algebra.Module.ZLattice.RationalSubspace")}`Submodule.realSpan` of $`V`
+  agrees with that of $`\operatorname{integerLattice}(V)` in $`\operatorname{euclideanSpan}(V)` and
+  equals $`\operatorname{subspaceHeight}(V)`.
+* {forward}`Matrix.covolume_integerLattice_ker_mulVecLin`: the covolume of the lattice of integral
+  solutions of $`A x = 0` in terms of the absolute height of the row space of $`A`.
 
 ## References
 
-* W. M. Schmidt, *On heights of algebraic subspaces and diophantine approximations*, Ann. of Math.
-  **85** (1967), 430–472, §3, Theorem 1.
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32.
-* L. Fukshansky, *Siegel's lemma with additional conditions*, J. Number Theory **120** (2006),
+* W. M. Schmidt, _On heights of algebraic subspaces and diophantine approximations_, Ann. of Math.
+  *85* (1967), 430–472, §3, Theorem 1.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32.
+* L. Fukshansky, _Siegel's lemma with additional conditions_, J. Number Theory *120* (2006),
   13–25, §3, (17).
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §2.8 and Appendix C.2.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §6.1 and §13.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §6.1 and §13.
 
-The rational specialization `Submodule.covolume_intLattice` is adapted from Ralf Stephan's
-`ArithmeticHeights/RationalLattice.lean` in
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
-commit `9894a1c4baf805296b249e95575f0e16e8e1afa3` (Apache 2.0).
+The rational specialization {forward}`Submodule.covolume_intLattice` is adapted from Ralf Stephan's
+[ArithmeticHeights/RationalLattice.lean][RationalLattice] in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
+commit [9894a1c4baf805296b249e95575f0e16e8e1afa3][SubspaceTheorems-9894a1c] (Apache 2.0).
+
+[RationalLattice]: https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean
+[SubspaceTheorems-9894a1c]: https://github.com/rwst/Subspace-Theorems/tree/9894a1c4baf805296b249e95575f0e16e8e1afa3
 -/
 
 public section
@@ -97,8 +109,8 @@ section FinitePlaces
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Finite ι] [LinearOrder ι]
 
 omit [LinearOrder ι] in
-/-- Denominator-clearing bound for the inverse of a `v`-adic maximal-minor pivot submatrix of a
-scaled Steinitz pseudo-basis. -/
+/-- Denominator-clearing bound for the inverse of a {lean}`v`-adic maximal-minor pivot submatrix of
+a scaled Steinitz pseudo-basis. -/
 private theorem apply_nonsing_inv_pivot_le_one {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) {J : Fin p → Ideal (𝓞 K)} (hW : W.IsIntegerPseudoBasis b J)
     (v : FinitePlace K) {a : Fin p → 𝓞 K}
@@ -141,8 +153,9 @@ private theorem apply_nonsing_inv_pivot_le_one {W : Submodule K (ι → K)} {p :
         rw [hvc, mul_assoc]
     _ ≤ 1 := hc_le
 
-/-- Scaling each vector `b k` of a pseudo-basis `(b, J)` by an element `a k ∈ J k` attaining the
-largest value of `v` on `J k` normalizes the local maximum Plücker norm at `v` to `1`. -/
+/-- Scaling each vector $`b(k)` of a pseudo-basis $`(b, J)` by an element $`a k \in J k` attaining
+the largest value of {lean}`v` on {forward_lean (ns := Matrix)}`J k` normalizes the local maximum
+Plücker norm at {lean}`v` to $`1`. -/
 private theorem iSup_apply_plucker_scaled_eq_one {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) {J : Fin p → Ideal (𝓞 K)} (hW : W.IsIntegerPseudoBasis b J)
     (v : FinitePlace K) {a : Fin p → 𝓞 K} (haJ : ∀ k, a k ∈ J k)
@@ -174,8 +187,9 @@ private theorem iSup_apply_plucker_scaled_eq_one {W : Submodule K (ι → K)} {p
       (fun i j ↦ hx_le i (e j)) (apply_nonsing_inv_pivot_le_one b hW v ha_eq hPx)
   simpa [x, Matrix.row_apply, FinitePlace.coe_apply] using hP_sup.symm.trans hP_one
 
-/-- At each finite place `v`, the maximum `v`-adic Plücker coordinate of the `K`-basis `b` from a
-pseudo-basis `(b, J)` of `W.integerPoints` equals `∏ k, N(𝔭_v) ^ multiplicity 𝔭_v (J k)`. -/
+/-- At each finite place {lean}`v`, the maximum {lean}`v`-adic Plücker coordinate of the
+{lean}`K`-basis {lean}`b` from a pseudo-basis $`(b, J)` of {lean}`W.integerPoints` equals
+$`\prod_k N(\mathfrak{p}_v)^{\operatorname{multiplicity}(\mathfrak{p}_v, J(k))}`. -/
 private theorem iSup_apply_plucker_of_pseudoBasis {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) {J : Fin p → Ideal (𝓞 K)} (hJ : ∀ k, J k ≠ ⊥)
     (hW : W.IsIntegerPseudoBasis b J) (v : FinitePlace K) :
@@ -205,9 +219,9 @@ private theorem iSup_apply_plucker_of_pseudoBasis {W : Submodule K (ι → K)} {
     exact Finset.prod_eq_one fun k _ ↦ ha_eq k
   exact mul_left_cancel₀ (left_ne_zero_of_mul_eq_one hprod_eq) (hsup.trans hprod_eq.symm)
 
-/-- Across all finite places, the product of the maximum local Plücker norms of `b` from a
-pseudo-basis `(b, J)` of `W.integerPoints` is the product `∏ k, N(J k)` of the norms of the
-coefficient ideals. -/
+/-- Across all finite places, the product of the maximum local Plücker norms of {lean}`b` from a
+pseudo-basis $`(b, J)` of {lean}`W.integerPoints` is the product $`\prod_k N(J(k))` of the norms of
+the coefficient ideals. -/
 private theorem finprod_iSup_plucker_of_pseudoBasis {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) {J : Fin p → Ideal (𝓞 K)} (hJ : ∀ k, J k ≠ ⊥)
     (hW : W.IsIntegerPseudoBasis b J) :
@@ -226,7 +240,7 @@ section Archimedean
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Placewise rearrangement between real/complex place factors and `Fin p → mixedSpace K`. -/
+/-- Placewise rearrangement between real/complex place factors and {lean}`Fin p → mixedSpace K`. -/
 private def equivMixedPi (p : ℕ) :
     (({w : InfinitePlace K // w.IsReal} → Fin p → ℝ) ×
       ({w : InfinitePlace K // w.IsComplex} → Fin p → ℂ)) ≃ₗ[ℝ]
@@ -240,14 +254,14 @@ private def equivMixedPi (p : ℕ) :
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- The real Gram matrix of `b` at a real place `w`. -/
+/-- The real Gram matrix of {lean}`b` at a real place {lean}`w`. -/
 private def realPlaceGramMatrix {W : Submodule K (ι → K)} {p : ℕ} (b : Basis (Fin p) K W)
     (w : {w : InfinitePlace K // w.IsReal}) : Matrix (Fin p) (Fin p) ℝ :=
   Matrix.of fun k₂ k₁ ↦
     ∑ i : ι, (mixedEmbedding K ((b k₂ : ι → K) i)).1 w *
       (mixedEmbedding K ((b k₁ : ι → K) i)).1 w
 
-/-- The transpose of the Hermitian Gram matrix of `b` at a complex place `w`. -/
+/-- The transpose of the Hermitian Gram matrix of {lean}`b` at a complex place {lean}`w`. -/
 private def complexPlaceGramMatrix {W : Submodule K (ι → K)} {p : ℕ} (b : Basis (Fin p) K W)
     (w : {w : InfinitePlace K // w.IsComplex}) : Matrix (Fin p) (Fin p) ℂ :=
   Matrix.of fun k₂ k₁ ↦
@@ -255,8 +269,9 @@ private def complexPlaceGramMatrix {W : Submodule K (ι → K)} {p : ℕ} (b : B
       conj ((mixedEmbedding K ((b k₂ : ι → K) i)).2 w)
 
 open scoped Classical in
-/-- The real-linear endomorphism of `Fin p → mixedSpace K` acting at each real place by
-`realPlaceGramMatrix b w` and at each complex place by `complexPlaceGramMatrix b w`. -/
+/-- The real-linear endomorphism of {lean}`Fin p → mixedSpace K` acting at each real place by
+$`\operatorname{realPlaceGramMatrix}(b, w)` and at each complex place by
+{name}`complexPlaceGramMatrix` applied to {lean}`b` and $`w`. -/
 private def archimedeanGramEndo {W : Submodule K (ι → K)} {p : ℕ} (b : Basis (Fin p) K W) :
     Module.End ℝ (Fin p → mixedSpace K) :=
   (equivMixedPi (K := K) p).toLinearMap ∘ₗ
@@ -313,7 +328,7 @@ private theorem archimedeanGramEndo_apply_pi_single_snd {W : Submodule K (ι →
   simp
 
 omit [NumberField K] in
-/-- Cauchy–Binet evaluation of the real-place Gram determinant of `b`. -/
+/-- Cauchy–Binet evaluation of the real-place Gram determinant of {lean}`b`. -/
 private theorem det_realPlaceGramMatrix {W : Submodule K (ι → K)} {p : ℕ} (b : Basis (Fin p) K W)
     (w : {w : InfinitePlace K // w.IsReal}) :
     LinearMap.det (Matrix.toLin' (realPlaceGramMatrix b w)) =
@@ -335,7 +350,7 @@ private theorem det_realPlaceGramMatrix {W : Submodule K (ι → K)} {p : ℕ} (
 
 omit [NumberField K] in
 /-- Hermitian Cauchy–Binet evaluation of the real-restricted complex-place Gram determinant of
-`b`. -/
+{lean}`b`. -/
 private theorem det_restrictScalars_complexPlaceGramMatrix {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) (w : {w : InfinitePlace K // w.IsComplex}) :
     LinearMap.det ((Matrix.toLin' (complexPlaceGramMatrix b w)).restrictScalars ℝ) =
@@ -360,8 +375,9 @@ private theorem det_restrictScalars_complexPlaceGramMatrix {W : Submodule K (ι 
   rw [hsum, Complex.norm_of_nonneg (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)]
 
 open scoped Classical in
-/-- The determinant of `archimedeanGramEndo b` is the product over all infinite places `w` of the
-`w.mult`-th power of the squared Euclidean Plücker norm of `b` at `w`. -/
+/-- The determinant of {lean}`archimedeanGramEndo b` is the product over all infinite places $`w` of
+the $`\operatorname{mult}(w)`-th power of the squared Euclidean Plücker norm of {lean}`b` at $`w`.
+-/
 private theorem det_archimedeanGramEndo {W : Submodule K (ι → K)} {p : ℕ} (b : Basis (Fin p) K W) :
     LinearMap.det (archimedeanGramEndo b) =
       ∏ w : InfinitePlace K,
@@ -381,9 +397,9 @@ private theorem det_archimedeanGramEndo {W : Submodule K (ι → K)} {p : ℕ} (
 
 open scoped Classical in
 omit [LinearOrder ι] in
-/-- In the `ℤ`-basis `integerLatticeBasisOfPseudoBasis b hJ hW`, the Euclidean Gram matrix on
-`Fin p × index K` factors through `archimedeanGramEndo b` and the change-of-basis matrix from
-`stdBasis K` to `(J k).mixedLatticeBasis (hJ k)`. -/
+/-- In the $`\mathbb{Z}`-basis {lean}`integerLatticeBasisOfPseudoBasis b hJ hW`, the Euclidean Gram
+matrix on {lean}`Fin p × index K` factors through {lean}`archimedeanGramEndo b` and the
+change-of-basis matrix from {lean}`stdBasis K` to {lean}`fun k ↦ (J k).mixedLatticeBasis (hJ k)`. -/
 private theorem gram_integerLatticeBasisOfPseudoBasis {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) {J : Fin p → Ideal (𝓞 K)} (hJ : ∀ k, J k ≠ ⊥)
     (hW : W.IsIntegerPseudoBasis b J) :
@@ -449,9 +465,10 @@ private theorem gram_integerLatticeBasisOfPseudoBasis {W : Submodule K (ι → K
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
 open scoped Classical in
-/-- For a pseudo-basis `(b, J)` of `W.integerPoints`, the squared covolume of `W.integerLattice`
-factors into the ideal-lattice covolume squares `∏ k, (N(J k) * covolume 𝓞_K) ^ 2` times the
-product of archimedean Euclidean Plücker factors. -/
+/-- For a pseudo-basis $`(b, J)` of {lean}`W.integerPoints`, the squared covolume of
+{lean}`W.integerLattice` factors into the ideal-lattice covolume squares
+$`\prod_k \left(N(J(k)) \cdot \operatorname{covolume}(\mathcal{O}_K)\right)^2` times the product of
+archimedean Euclidean Plücker factors. -/
 private theorem covolume_integerLattice_sq_of_pseudoBasis {W : Submodule K (ι → K)} {p : ℕ}
     (b : Basis (Fin p) K W) {J : Fin p → Ideal (𝓞 K)} (hJ : ∀ k, J k ≠ ⊥)
     (hW : W.IsIntegerPseudoBasis b J) :
@@ -494,9 +511,10 @@ section MainTheorems
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [LinearOrder ι]
 
 open Classical in
-/-- **Schmidt's covolume identity (relative form).** For any `K`-subspace `W` of `ι → K`, the
-covolume of `W.integerLattice` in `W.euclideanSpan` equals the `(finrank K W)`-th power of the
-ring-of-integers covolume times the relative Arakelov height of `W`. -/
+/-- *Schmidt's covolume identity (relative form).* For any {lean}`K`-subspace {lean}`W` of
+$`\iota \to K`, the covolume of {lean}`W.integerLattice` in {lean}`W.euclideanSpan` equals the
+{lean}`(finrank K W)`-th power of the ring-of-integers covolume times the relative Arakelov height
+of {lean}`W`. -/
 theorem covolume_integerLattice_eq_covolume_pow_mul_relativeSubspaceArakelovHeight
     (W : Submodule K (ι → K)) :
     ZLattice.covolume W.integerLattice =
@@ -544,9 +562,10 @@ theorem covolume_integerLattice_eq_covolume_pow_mul_relativeSubspaceArakelovHeig
   exact (pow_left_inj₀ (ZLattice.covolume_pos _ volume).le hrhs_nonneg two_ne_zero).mp hsq
 
 open Classical in
-/-- **Schmidt's covolume identity.** For a `K`-subspace `W` of `ι → K`, the covolume of the
-saturated lattice `W.integerLattice` (`W ∩ 𝓞_K^ι`) in the Euclidean Minkowski span `W.euclideanSpan`
-is `((2⁻¹) ^ nrComplexPlaces K * √|discr K|) ^ finrank K W * W.subspaceHeight ^ finrank ℚ K`. -/
+/-- *Schmidt's covolume identity.* For a {lean}`K`-subspace {lean}`W` of $`\iota \to K`, the
+covolume of the saturated lattice {lean}`W.integerLattice` ($`W \cap \mathcal{O}_K^{\iota}`) in the
+Euclidean Minkowski span {lean}`W.euclideanSpan` is
+{lean}`((2⁻¹) ^ nrComplexPlaces K * √|discr K|) ^ finrank K W * W.subspaceHeight ^ finrank ℚ K`. -/
 theorem covolume_integerLattice (W : Submodule K (ι → K)) :
     ZLattice.covolume W.integerLattice =
       ((2⁻¹ : ℝ) ^ nrComplexPlaces K * √|discr K|) ^ finrank K W *
@@ -555,15 +574,15 @@ theorem covolume_integerLattice (W : Submodule K (ι → K)) :
     mixedEmbedding.covolume_integerLattice, subspaceHeight_pow_finrank]
 
 open Classical in
-/-- The zero subspace has integral lattice of covolume `1` in its `0`-dimensional real span. -/
+/-- The zero subspace has integral lattice of covolume $`1` in its $`0`-dimensional real span. -/
 @[simp]
 theorem covolume_integerLattice_bot :
     ZLattice.covolume (⊥ : Submodule K (ι → K)).integerLattice = 1 := by
   simp [covolume_integerLattice]
 
 open Classical in
-/-- The whole space `ι → K` has integral lattice covolume equal to the `#ι`-th power of the
-ring-of-integers covolume. -/
+/-- The whole space $`\iota \to K` has integral lattice covolume equal to the $`\#\iota`-th power of
+the ring-of-integers covolume. -/
 theorem covolume_integerLattice_top_eq_covolume_pow :
     ZLattice.covolume (⊤ : Submodule K (ι → K)).integerLattice =
       ZLattice.covolume (mixedEmbedding.integerLattice K) ^ Fintype.card ι := by
@@ -571,8 +590,8 @@ theorem covolume_integerLattice_top_eq_covolume_pow :
     Module.finrank_fintype_fun_eq_card]
 
 open Classical in
-/-- The whole space `ι → K` has integral lattice covolume
-`((2⁻¹) ^ nrComplexPlaces K * √|discr K|) ^ #ι`. -/
+/-- The whole space $`\iota \to K` has integral lattice covolume
+{lean}`((2⁻¹ : ℝ) ^ nrComplexPlaces K * √|discr K|) ^ Fintype.card ι`. -/
 @[simp]
 theorem covolume_integerLattice_top :
     ZLattice.covolume (⊤ : Submodule K (ι → K)).integerLattice =
@@ -581,8 +600,8 @@ theorem covolume_integerLattice_top :
 
 omit [LinearOrder ι] in
 open Classical in
-/-- Over `ℚ`, the covolume of `V.intLattice` in `V.realSpan` equals the covolume of
-`V.integerLattice` in `V.euclideanSpan`. -/
+/-- Over $`\mathbb{Q}`, the covolume of {lean}`V.intLattice` in {lean}`V.realSpan` equals the
+covolume of {lean}`V.integerLattice` in {lean}`V.euclideanSpan`. -/
 theorem covolume_intLattice_eq_covolume_integerLattice (V : Submodule ℚ (ι → ℚ)) :
     ZLattice.covolume V.intLattice = ZLattice.covolume V.integerLattice := by
   have he := LinearIsometryEquiv.measurePreserving
@@ -593,9 +612,9 @@ theorem covolume_intLattice_eq_covolume_integerLattice (V : Submodule ℚ (ι �
 
 end MainTheorems
 
-/-- **The covolume of the lattice of integral points of a rational subspace is its absolute
-Euclidean height.** For a subspace `V` of `ℚ^ι`, the lattice `V ∩ ℤ^ι` in the real span of `V`
-has covolume `V.subspaceHeight`. -/
+/-- *The covolume of the lattice of integral points of a rational subspace is its absolute Euclidean
+height.* For a subspace {lean}`V` of $`\mathbb{Q}^{\iota}`, the lattice $`V \cap \mathbb{Z}^{\iota}`
+in the real span of {lean}`V` has covolume {lean}`V.subspaceHeight`. -/
 theorem covolume_intLattice {ι : Type*} [Fintype ι] [LinearOrder ι] (V : Submodule ℚ (ι → ℚ)) :
     ZLattice.covolume V.intLattice = V.subspaceHeight := by
   classical
@@ -612,11 +631,13 @@ open Set Submodule NumberField
 variable {K : Type*} [Field K] [NumberField K] {m ι : Type*} [Fintype ι] [LinearOrder ι]
 
 open scoped Classical in
-/-- **The covolume of the lattice of integral solutions of `A x = 0` over a number field.**
-For any `m × ι` matrix `A` over `K` (without any row-independence assumption), the lattice of
-integral solutions `(LinearMap.ker A.mulVecLin).integerLattice` in the real span of `ker A` has
-covolume `((2⁻¹) ^ nrComplexPlaces K * √|discr K|) ^ finrank K (ker A)` times the `[K : ℚ]`-th
-power of the absolute Euclidean height of the row space of `A`. -/
+/-- *The covolume of the lattice of integral solutions of $`A x = 0` over a number field.* For any
+$`m \times \iota` matrix {lean}`A` over {lean}`K` (without any row-independence assumption), the
+lattice of integral solutions {lean}`(LinearMap.ker A.mulVecLin).integerLattice` in the real span of
+$`\ker A` has covolume
+$`\left((2^{-1})^{\operatorname{nrComplexPlaces}(K)} \cdot \sqrt{|\operatorname{discr}(K)|}\right)^{\operatorname{finrank}_K(\ker A)}`
+times the $`[K : \mathbb{Q}]`-th power of the absolute Euclidean height of the row space of
+{lean}`A`. -/
 theorem covolume_integerLattice_ker_mulVecLin (A : Matrix m ι K) :
     ZLattice.covolume (LinearMap.ker A.mulVecLin).integerLattice =
       ((2⁻¹ : ℝ) ^ nrComplexPlaces K * √|discr K|) ^ finrank K (LinearMap.ker A.mulVecLin) *

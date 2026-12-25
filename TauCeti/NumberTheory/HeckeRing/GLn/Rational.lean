@@ -17,13 +17,17 @@ import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.LinearAlgebra.Matrix.Integer
 import Mathlib.Tactic.Group
 import TauCeti.NumberTheory.HeckeRing.GLn.ScalarMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational and full `GL_n` Hecke rings, global comparison, and central scalar units
 
-Following Proposition 3.16 of [Shimura][shimura1971] and §2 of [Rhodes–Shemanske][rhodes1999], this
-file constructs the rational Hecke triples `(SL_n(ℤ), GL_n^+(ℚ))` and `(GL_n(ℤ), GL_n(ℚ))` inside
-`GL_n(ℚ)`, proves their commutativity, establishes the global comparison chain
+Following Proposition 3.16 of {cite "shimura1971"}[Shimura] and §2 of
+{cite "rhodes1999"}[Rhodes–Shemanske], this file constructs the rational Hecke triples
+`(SL_n(ℤ), GL_n^+(ℚ))` and `(GL_n(ℤ), GL_n(ℚ))` inside `GL_n(ℚ)`, proves their commutativity,
+establishes the global comparison chain
 `IntegralHeckeRing n ↪ RationalHeckeRing n ≃+* FullHeckeRing n` over any coefficient semiring `R`,
 and packages the central scalar units `T(c, …, c)` that clear denominators across
 `RationalHeckeRing n`.
@@ -55,10 +59,10 @@ and packages the central scalar units `T(c, …, c)` that clear denominators acr
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.16.
-* [J. A. Rhodes and T. R. Shemanske,
-  *Rationality theorems for Hecke operators on GL_n*][rhodes1999], §2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.16.
+* {cite "rhodes1999"}[J. A. Rhodes and T. R. Shemanske,
+  _Rationality theorems for Hecke operators on $`\mathrm{GL}_n`_], §2.
 -/
 
 public section
@@ -72,28 +76,30 @@ variable (n : ℕ)
 
 section SignFlip
 
-/-- The diagonal sign-flip matrix `diag(-1, 1, …, 1) ∈ GL_n(ℤ)` in positive rank `n`. -/
+/-- The diagonal sign-flip matrix
+$`\operatorname{diag}(-1, 1, \ldots, 1) \in \operatorname{GL}_n(\mathbb{Z})` in positive rank
+{lean}`n`. -/
 noncomputable def signFlipGL [NeZero n] : GL (Fin n) ℚ :=
   GeneralLinearGroup.diagonal fun i : Fin n ↦ if i = 0 then (-1 : ℚˣ) else 1
 
-/-- `signFlipGL` belongs to `GL_n(ℤ)`. -/
+/-- {name}`signFlipGL` belongs to $`\operatorname{GL}_n(\mathbb{Z})`. -/
 theorem signFlipGL_mem_GLnZ [NeZero n] : signFlipGL n ∈ GLnZ n := by
   refine (mem_GLnZ_iff n).mpr ⟨GeneralLinearGroup.diagonal fun i : Fin n ↦ if i =
       0 then (-1 : ℤˣ) else 1, ?_⟩
   rw [TauCeti.map_diagGL, signFlipGL]; congr 1; funext i; split_ifs <;> simp
 
-/-- `signFlipGL` is an involution. -/
+/-- {name}`signFlipGL` is an involution. -/
 @[simp]
 theorem signFlipGL_mul_self [NeZero n] : signFlipGL n * signFlipGL n = 1 := by
   rw [signFlipGL, ← map_mul]; convert map_one GeneralLinearGroup.diagonal
   funext i; simp only [Pi.mul_apply, Pi.one_apply]; split_ifs <;> simp
 
-/-- `signFlipGL` equals its own inverse. -/
+/-- {name}`signFlipGL` equals its own inverse. -/
 @[simp]
 theorem signFlipGL_inv [NeZero n] : (signFlipGL n)⁻¹ = signFlipGL n :=
   inv_eq_of_mul_eq_one_right (signFlipGL_mul_self n)
 
-/-- `signFlipGL` has determinant `-1`. -/
+/-- {name}`signFlipGL` has determinant $`-1`. -/
 @[simp]
 theorem det_signFlipGL [NeZero n] : (↑(signFlipGL n) : Matrix (Fin n) (Fin n) ℚ).det = -1 := by
   rw [← Matrix.GeneralLinearGroup.val_det_apply, signFlipGL, TauCeti.det_diagGL,
@@ -102,12 +108,12 @@ theorem det_signFlipGL [NeZero n] : (↑(signFlipGL n) : Matrix (Fin n) (Fin n) 
   · exact fun i _ hi ↦ by rw [ite_eq_right hi]
   · exact fun h ↦ absurd (Finset.mem_univ (0 : Fin n)) h
 
-/-- `signFlipGL` commutes with every diagonal matrix in `GL_n(ℚ)`. -/
+/-- {name}`signFlipGL` commutes with every diagonal matrix in $`\operatorname{GL}_n(\mathbb{Q})`. -/
 theorem signFlipGL_comm_diagGL [NeZero n] (t : Fin n → ℚˣ) :
     signFlipGL n * GeneralLinearGroup.diagonal t = GeneralLinearGroup.diagonal t * signFlipGL n :=
   ((Commute.all _ t).map GeneralLinearGroup.diagonal).eq
 
-/-- `signFlipGL` commutes with every natural diagonal matrix `natDiagGL n a`. -/
+/-- {name}`signFlipGL` commutes with every natural diagonal matrix {lean}`natDiagGL n a`. -/
 theorem signFlipGL_comm_natDiagGL [NeZero n] (a : Fin n → ℕ) :
     signFlipGL n * natDiagGL n a = natDiagGL n a * signFlipGL n := by
   by_cases ha : ∀ i, 0 < a i
@@ -119,8 +125,9 @@ end SignFlip
 
 section Commensurator
 
-/-- **Clearing denominators in `GL_n(ℚ)`**: for every `g ∈ GL_n(ℚ)` there is a positive natural `c`
-such that `diag(c, …, c) * g` has integer entries. -/
+/-- *Clearing denominators in $`\operatorname{GL}_n(\mathbb{Q})`*: for every
+$`g \in \operatorname{GL}_n(\mathbb{Q})` there is a positive natural $`c` such that
+$`\operatorname{diag}(c, \ldots, c) \cdot g` has integer entries. -/
 theorem exists_pos_natDiagGL_mul_mem_intEntries (g : GL (Fin n) ℚ) :
     ∃ c : ℕ, 0 < c ∧ natDiagGL n (fun _ ↦ c) * g ∈ intEntries n := by
   set A : Matrix (Fin n) (Fin n) ℚ := ↑g with hA
@@ -130,8 +137,10 @@ theorem exists_pos_natDiagGL_mul_mem_intEntries (g : GL (Fin n) ℚ) :
     Matrix.map_apply]
   exact (A.num_apply_eq_den_mul i j).symm
 
-/-- **Clearing denominators in `GL_n^+(ℚ)`**: for every `g ∈ GL_n^+(ℚ)` there is a positive natural
-`c` such that `diag(c, …, c) * g` lies in Shimura's integral submonoid `posDetInt n`. -/
+/-- *Clearing denominators in $`\operatorname{GL}_n^+(\mathbb{Q})`*: for every
+$`g \in \operatorname{GL}_n^+(\mathbb{Q})` there is a positive natural $`c` such that
+$`\operatorname{diag}(c, \ldots, c) \cdot g` lies in Shimura's integral submonoid
+{lean}`posDetInt n`. -/
 theorem exists_pos_natDiagGL_mul_mem_posDetInt {g : GL (Fin n) ℚ}
     (hg : g ∈ Matrix.GLPos (Fin n) ℚ) :
     ∃ c : ℕ, 0 < c ∧ natDiagGL n (fun _ ↦ c) * g ∈ posDetInt n := by
@@ -141,7 +150,8 @@ theorem exists_pos_natDiagGL_mul_mem_posDetInt {g : GL (Fin n) ℚ}
   rw [Matrix.mem_glpos, Matrix.GeneralLinearGroup.val_det_apply] at hprod
   exact ⟨c, hc, (mem_posDetInt_iff n).mpr ⟨(mem_intEntries n).mp hint, hprod⟩⟩
 
-/-- **The commensurator of `SL_n(ℤ)` in `GL_n(ℚ)` is the whole group.** -/
+/-- *The commensurator of $`\operatorname{SL}_n(\mathbb{Z})` in $`\operatorname{GL}_n(\mathbb{Q})`
+is the whole group.* -/
 theorem commensurator_SLnZ_eq_top : commensurator (SLnZ n) = ⊤ := by
   rw [Subgroup.eq_top_iff']; intro g
   obtain ⟨c, -, hcg⟩ := exists_pos_natDiagGL_mul_mem_intEntries n g
@@ -150,49 +160,57 @@ theorem commensurator_SLnZ_eq_top : commensurator (SLnZ n) = ⊤ := by
   simpa only [inv_mul_cancel_left] using
     (commensurator (SLnZ n)).mul_mem ((commensurator (SLnZ n)).inv_mem h1) h2
 
-/-- `GL_n(ℤ)` is the subgroup `integralGL ℤ ℚ (Fin n)` of integral points of `GL_n(ℚ)`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z})` is the subgroup {lean}`integralGL ℤ ℚ (Fin n)` of integral
+points of $`\operatorname{GL}_n(\mathbb{Q})`. -/
 theorem GLnZ_eq_integralGL : GLnZ n = integralGL ℤ ℚ (Fin n) := by
   ext g
   rw [mem_GLnZ_iff, integralGL, MonoidHom.mem_range, algebraMap_int_eq]
 
-/-- **The commensurator of `GL_n(ℤ)` in `GL_n(ℚ)` is the whole group**: the case `ℤ ⊂ ℚ` of
-`commensurator_integralGL_eq_top`. -/
+/-- *The commensurator of $`\operatorname{GL}_n(\mathbb{Z})` in $`\operatorname{GL}_n(\mathbb{Q})`
+is the whole group*: the case $`\mathbb{Z} \subset \mathbb{Q}` of
+{name}`commensurator_integralGL_eq_top`. -/
 theorem commensurator_GLnZ_eq_top : commensurator (GLnZ n) = ⊤ := by
   rw [GLnZ_eq_integralGL]
   exact commensurator_integralGL_eq_top
 
-/-- The positive-determinant rational Hecke triple `(SL_n(ℤ), GL_n^+(ℚ))`. -/
+/-- The positive-determinant rational Hecke triple
+$`(\operatorname{SL}_n(\mathbb{Z}), \operatorname{GL}_n^+(\mathbb{Q}))`. -/
 instance instIsHeckeTripleGLPosSLnZ :
     IsHeckeTriple (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) (SLnZ n) :=
   IsHeckeTriple.of_diagonal (SLnZ_le_glpos n) (by rw [commensurator_SLnZ_eq_top]; exact le_top)
 
-/-- The full rational Hecke triple `(GL_n(ℤ), GL_n(ℚ))`. -/
+/-- The full rational Hecke triple
+$`(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))`. -/
 instance instIsHeckeTripleTopGLnZ :
     IsHeckeTriple (⊤ : Submonoid (GL (Fin n) ℚ)) (GLnZ n) (GLnZ n) :=
   IsHeckeTriple.of_diagonal le_top (by rw [commensurator_GLnZ_eq_top]; exact le_top)
 
-/-- The positive-determinant rational Hecke ring `H(SL_n(ℤ), GL_n^+(ℚ))` over `ℤ`. -/
+/-- The positive-determinant rational Hecke ring
+$`H(\operatorname{SL}_n(\mathbb{Z}), \operatorname{GL}_n^+(\mathbb{Q}))` over $`\mathbb{Z}`. -/
 abbrev RationalHeckeRing := 𝕋 (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) ℤ
 
-/-- The full rational Hecke ring `H(GL_n(ℤ), GL_n(ℚ))` over `ℤ`. -/
+/-- The full rational Hecke ring
+$`H(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))` over $`\mathbb{Z}`. -/
 abbrev FullHeckeRing := 𝕋 (⊤ : Submonoid (GL (Fin n) ℚ)) (GLnZ n) ℤ
 
 end Commensurator
 
 section Comparison
 
-/-- **Integral-to-rational Hecke ring embedding** (`Shimura` Proposition 3.16 /
-`Rhodes–Shemanske` §2): enlarging `posDetInt n` to `GL_n^+(ℚ)` embeds `𝕋 (posDetInt n) (SLnZ n) R`
-injectively into `𝕋 (GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) R` over any coefficient semiring `R`. -/
+/-- *Integral-to-rational Hecke ring embedding* (Shimura Proposition 3.16 / Rhodes–Shemanske §2):
+enlarging {lean}`posDetInt n` to $`\operatorname{GL}_n^+(\mathbb{Q})` embeds
+{lean}`𝕋 (posDetInt n) (SLnZ n) R` injectively into
+{lean}`𝕋 (GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) R` over any coefficient semiring {lean}`R`. -/
 noncomputable def integralToRationalRingHom (R : Type*) [Semiring R] :
     𝕋 (posDetInt n) (SLnZ n) R →+* 𝕋 (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) R :=
   HeckeCosetModule.mapSubmonoidRingHom R (posDetInt_le_glpos n)
 
-/-- The integral-to-rational embedding over `ℤ`. -/
+/-- The integral-to-rational embedding over $`\mathbb{Z}`. -/
 noncomputable abbrev integralToRational : IntegralHeckeRing n →+* RationalHeckeRing n :=
   integralToRationalRingHom n ℤ
 
-/-- `integralToRationalRingHom` maps a basis element to the corresponding rational basis element. -/
+/-- {name}`integralToRationalRingHom` maps a basis element to the corresponding rational basis
+element. -/
 @[simp]
 theorem integralToRationalRingHom_single (R : Type*) [Semiring R]
     (D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)) (b : R) :
@@ -200,16 +218,16 @@ theorem integralToRationalRingHom_single (R : Type*) [Semiring R]
       HeckeCosetModule.single R (D.map (posDetInt_le_glpos n) le_rfl le_rfl) b :=
   HeckeCosetModule.mapSubmonoidRingHom_single R (posDetInt_le_glpos n) D b
 
-/-- `integralToRationalRingHom` is injective over any coefficient semiring `R`. -/
+/-- {name}`integralToRationalRingHom` is injective over any coefficient semiring {lean}`R`. -/
 theorem integralToRationalRingHom_injective (R : Type*) [Semiring R] :
     Function.Injective (integralToRationalRingHom n R) :=
   HeckeCosetModule.mapSubmonoidRingHom_injective R (posDetInt_le_glpos n)
 
-/-- `integralToRational` is injective. -/
+/-- {name}`integralToRational` is injective. -/
 theorem integralToRational_injective : Function.Injective (integralToRational n) :=
   integralToRationalRingHom_injective n ℤ
 
-/-- Image of a diagonal Hecke operator `diagElem a` under `integralToRational`. -/
+/-- Image of a diagonal Hecke operator {lean}`diagElem a` under {name}`integralToRational`. -/
 theorem integralToRational_diagElem (a : Fin n → ℕ) :
     integralToRational n (diagElem a) = HeckeCosetModule.single ℤ
       (HeckeCoset.mk (SLnZ n) (SLnZ n)
@@ -218,7 +236,8 @@ theorem integralToRational_diagElem (a : Fin n → ℕ) :
   exact congrArg (HeckeCosetModule.single ℤ · 1)
     (HeckeCoset.mk_congr_val (Submonoid.coe_inclusion _ _))
 
-/-- Every `g ∈ GL_n(ℚ)` can be translated on the left into `GL_n^+(ℚ)` by `GL_n(ℤ)`. -/
+/-- Every $`g \in \operatorname{GL}_n(\mathbb{Q})` can be translated on the left into
+$`\operatorname{GL}_n^+(\mathbb{Q})` by $`\operatorname{GL}_n(\mathbb{Z})`. -/
 theorem exists_mem_GLnZ_mul_mem_glpos (g : GL (Fin n) ℚ) :
     ∃ u ∈ GLnZ n, u * g ∈ Matrix.GLPos (Fin n) ℚ := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -231,9 +250,11 @@ theorem exists_mem_GLnZ_mul_mem_glpos (g : GL (Fin n) ℚ) :
     · exact ⟨1, (GLnZ n).one_mem,
         by rwa [one_mul, Matrix.mem_glpos, Matrix.GeneralLinearGroup.val_det_apply]⟩
 
-/-- For every `g ∈ GL_n^+(ℚ)` in positive rank `n`, clearing denominators and putting
-`diag(c, …, c) * g = γ₁ * diag(a) * γ₂` in Smith normal form produces `s₁, s₂ ∈ GL_n(ℤ)` with
-`det s₁ = -1` and `s₁ * g = g * s₂` (`Rhodes–Shemanske`, §2). -/
+/-- For every $`g \in \operatorname{GL}_n^+(\mathbb{Q})` in positive rank {lean}`n`, clearing
+denominators and putting
+$`\operatorname{diag}(c, \ldots, c) \cdot g = \gamma_1 \cdot \operatorname{diag}(a) \cdot \gamma_2`
+in Smith normal form produces $`s_1, s_2 \in \operatorname{GL}_n(\mathbb{Z})` with $`\det s_1 = -1`
+and $`s_1 \cdot g = g \cdot s_2` (Rhodes–Shemanske, §2). -/
 private lemma exists_mem_GLnZ_det_neg_one_mul_eq_mul [NeZero n] {g : GL (Fin n) ℚ}
     (hg : g ∈ Matrix.GLPos (Fin n) ℚ) :
     ∃ s₁ ∈ GLnZ n, ∃ s₂ ∈ GLnZ n,
@@ -259,8 +280,12 @@ private lemma exists_mem_GLnZ_det_neg_one_mul_eq_mul [NeZero n] {g : GL (Fin n) 
       _ = natDiagGL n (fun _ ↦ c) * (g * (γ₂⁻¹ * signFlipGL n * γ₂)) := by
             rw [← mul_assoc (natDiagGL n _), hsnf]; group
 
-/-- **Stabilizer coset condition for `(SL_n(ℤ), GL_n(ℤ))` along `GL_n^+(ℚ)`.** For every
-`g ∈ GL_n^+(ℚ)`, `SL_n(ℤ)` meets every left coset of `GL_n(ℤ) ∩ g · GL_n(ℤ) · g⁻¹` in `GL_n(ℤ)`. -/
+/-- *Stabilizer coset condition for
+$`(\operatorname{SL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Z}))` along
+$`\operatorname{GL}_n^+(\mathbb{Q})`.* For every $`g \in \operatorname{GL}_n^+(\mathbb{Q})`,
+$`\operatorname{SL}_n(\mathbb{Z})` meets every left coset of
+$`\operatorname{GL}_n(\mathbb{Z}) \cap g \cdot \operatorname{GL}_n(\mathbb{Z}) \cdot g^{-1}` in
+$`\operatorname{GL}_n(\mathbb{Z})`. -/
 theorem exists_mem_SLnZ_inv_mul_mem_conj_GLnZ {g : GL (Fin n) ℚ}
     (hg : g ∈ Matrix.GLPos (Fin n) ℚ) {u : GL (Fin n) ℚ} (hu : u ∈ GLnZ n) :
     ∃ x ∈ SLnZ n, x⁻¹ * u ∈ ConjAct.toConjAct g • GLnZ n := by
@@ -279,9 +304,9 @@ theorem exists_mem_SLnZ_inv_mul_mem_conj_GLnZ {g : GL (Fin n) ℚ}
         ConjAct.ofConjAct_toConjAct, inv_inv, _root_.mul_inv_rev, inv_inv, inv_mul_cancel_right,
         mul_assoc, hintertwine, inv_mul_cancel_left]; exact hs₂
 
-/-- **Rational-to-full Hecke ring isomorphism** (`Shimura` Proposition 3.16 /
-`Rhodes–Shemanske` §2): `H_R(SL_n(ℤ), GL_n^+(ℚ)) ≃+* H_R(GL_n(ℤ), GL_n(ℚ))` over any coefficient
-semiring `R`. -/
+/-- *Rational-to-full Hecke ring isomorphism* (Shimura Proposition 3.16 / Rhodes–Shemanske §2):
+$`H_R(\operatorname{SL}_n(\mathbb{Z}), \operatorname{GL}_n^+(\mathbb{Q})) \simeq_{+*} H_R(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))`
+over any coefficient semiring {lean}`R`. -/
 noncomputable def rationalToFullRingEquiv (R : Type*) [Semiring R] :
     𝕋 (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) R ≃+*
       𝕋 (⊤ : Submonoid (GL (Fin n) ℚ)) (GLnZ n) R :=
@@ -289,12 +314,12 @@ noncomputable def rationalToFullRingEquiv (R : Type*) [Semiring R] :
     (fun δ' ↦ exists_mem_GLnZ_mul_mem_glpos n (δ' : GL (Fin n) ℚ))
     (fun g _ hu ↦ exists_mem_SLnZ_inv_mul_mem_conj_GLnZ n g.property hu)
 
-/-- The rational-to-full Hecke ring isomorphism over `ℤ`. -/
+/-- The rational-to-full Hecke ring isomorphism over $`\mathbb{Z}`. -/
 noncomputable abbrev rationalToFullEquiv : RationalHeckeRing n ≃+* FullHeckeRing n :=
   rationalToFullRingEquiv n ℤ
 
-/-- `rationalToFullRingEquiv` sends each basis element to the corresponding `GL_n(ℤ)`-coset basis
-element. -/
+/-- {name}`rationalToFullRingEquiv` sends each basis element to the corresponding
+$`\operatorname{GL}_n(\mathbb{Z})`-coset basis element. -/
 @[simp]
 theorem rationalToFullRingEquiv_single (R : Type*) [Semiring R]
     (D : HeckeCoset (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) (SLnZ n)) (b : R) :
@@ -302,14 +327,15 @@ theorem rationalToFullRingEquiv_single (R : Type*) [Semiring R]
       HeckeCosetModule.single R (D.map le_top (SLnZ_le_GLnZ n) (SLnZ_le_GLnZ n)) b :=
   HeckeCosetModule.mapSubgroupRingEquiv_single R (SLnZ_eq_GLnZ_inf_glpos n) le_top le_rfl _ _ D b
 
-/-- Composite embedding `H_R(SL_n(ℤ), M_n^+(ℤ)) ↪ H_R(GL_n(ℤ), GL_n(ℚ))` of the integral Hecke ring
-into the full rational Hecke ring. -/
+/-- Composite embedding
+$`H_R(\operatorname{SL}_n(\mathbb{Z}), M_n^+(\mathbb{Z})) \hookrightarrow H_R(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))`
+of the integral Hecke ring into the full rational Hecke ring. -/
 noncomputable def integralToFullRingHom (R : Type*) [Semiring R] :
     𝕋 (posDetInt n) (SLnZ n) R →+* 𝕋 (⊤ : Submonoid (GL (Fin n) ℚ)) (GLnZ n) R :=
   (rationalToFullRingEquiv n R).toRingHom.comp (integralToRationalRingHom n R)
 
-/-- `integralToFullRingHom` maps a basis element to the corresponding `GL_n(ℤ)`-coset basis
-element. -/
+/-- {name}`integralToFullRingHom` maps a basis element to the corresponding
+$`\operatorname{GL}_n(\mathbb{Z})`-coset basis element. -/
 @[simp]
 theorem integralToFullRingHom_single (R : Type*) [Semiring R]
     (D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)) (b : R) :
@@ -317,7 +343,7 @@ theorem integralToFullRingHom_single (R : Type*) [Semiring R]
       HeckeCosetModule.single R (D.map le_top (SLnZ_le_GLnZ n) (SLnZ_le_GLnZ n)) b := by
   simp [integralToFullRingHom]
 
-/-- `integralToFullRingHom` is injective over any coefficient semiring `R`. -/
+/-- {name}`integralToFullRingHom` is injective over any coefficient semiring {lean}`R`. -/
 theorem integralToFullRingHom_injective (R : Type*) [Semiring R] :
     Function.Injective (integralToFullRingHom n R) :=
   (rationalToFullRingEquiv n R).injective.comp (integralToRationalRingHom_injective n R)
@@ -326,7 +352,8 @@ end Comparison
 
 section Commutativity
 
-/-- Transposition as an anti-involution of the rational Hecke datum `(GL_n^+(ℚ), SL_n(ℤ))`. -/
+/-- Transposition as an anti-involution of the rational Hecke datum
+$`(\operatorname{GL}_n^+(\mathbb{Q}), \operatorname{SL}_n(\mathbb{Z}))`. -/
 noncomputable def transposeRationalAntiInvolution :
     HeckeAntiInvolution (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) :=
   HeckeAntiInvolution.ofAmbient
@@ -335,7 +362,8 @@ noncomputable def transposeRationalAntiInvolution :
     (fun _ hg ↦ transposeMulEquiv_mem_SLnZ n hg)
     (fun _ hg ↦ Matrix.GeneralLinearGroup.transposeMulEquiv_mem_glpos hg)
 
-/-- `transposeRationalAntiInvolution` acts on `GL_n^+(ℚ)` by matrix transposition. -/
+/-- {name}`transposeRationalAntiInvolution` acts on $`\operatorname{GL}_n^+(\mathbb{Q})` by matrix
+transposition. -/
 @[simp]
 theorem transposeRationalAntiInvolution_bar {x : GL (Fin n) ℚ}
     (hx : x ∈ (Matrix.GLPos (Fin n) ℚ).toSubmonoid) :
@@ -343,7 +371,9 @@ theorem transposeRationalAntiInvolution_bar {x : GL (Fin n) ℚ}
       (Matrix.GeneralLinearGroup.transposeMulEquiv (Fin n) x).unop :=
   HeckeAntiInvolution.ofAmbient_bar _ _ _ _ x hx
 
-/-- Transposition fixes every double coset in `SL_n(ℤ) \ GL_n^+(ℚ) / SL_n(ℤ)`. -/
+/-- Transposition fixes every double coset in
+$`\operatorname{SL}_n(\mathbb{Z}) \backslash \operatorname{GL}_n^+(\mathbb{Q}) / \operatorname{SL}_n(\mathbb{Z})`.
+-/
 @[simp]
 theorem transposeRationalAntiInvolution_onHeckeCoset_eq_self
     (D : HeckeCoset (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) (SLnZ n)) :
@@ -367,7 +397,7 @@ theorem transposeRationalAntiInvolution_onHeckeCoset_eq_self
         rw [hEq, ← mul_assoc γ₁, ← natDiagGL_const_comm n c γ₁]; group
 
 /-- The positive-determinant rational Hecke ring is commutative over any commutative semiring
-`R`. -/
+{lean}`R`. -/
 @[instance_reducible]
 noncomputable def commSemiringRationalHeckeRing (R : Type*) [CommSemiring R] :
     CommSemiring (𝕋 (Matrix.GLPos (Fin n) ℚ).toSubmonoid (SLnZ n) R) :=
@@ -375,7 +405,7 @@ noncomputable def commSemiringRationalHeckeRing (R : Type*) [CommSemiring R] :
     (transposeRationalAntiInvolution_onHeckeCoset_eq_self n)
 
 /-- The positive-determinant rational Hecke ring is a commutative ring over any commutative ring
-`R`, extending the ambient `Ring` instance. -/
+{lean}`R`, extending the ambient {name}`Ring` instance. -/
 -- `@[expose]` keeps `toRing` definitionally equal to the ambient `Ring` instance when activated
 -- as a local instance in downstream modules (e.g. `PolynomialRing/Localization.lean`).
 @[expose, instance_reducible]
@@ -385,8 +415,9 @@ noncomputable def commRingRationalHeckeRing (R : Type*) [CommRing R] :
     mul_comm := HeckeCosetModule.mul_comm_of_antiInvolution R (transposeRationalAntiInvolution n)
       (transposeRationalAntiInvolution_onHeckeCoset_eq_self n) }
 
-/-- Multiplication in the full rational Hecke ring `H_R(GL_n(ℤ), GL_n(ℚ))` is commutative over any
-commutative semiring `R`. -/
+/-- Multiplication in the full rational Hecke ring
+$`H_R(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))` is commutative over any
+commutative semiring {lean}`R`. -/
 theorem mul_comm_fullHeckeRing (R : Type*) [CommSemiring R]
     (f g : 𝕋 (⊤ : Submonoid (GL (Fin n) ℚ)) (GLnZ n) R) : f * g = g * f :=
   (rationalToFullRingEquiv n R).symm.injective (by
@@ -394,15 +425,17 @@ theorem mul_comm_fullHeckeRing (R : Type*) [CommSemiring R]
     exact HeckeCosetModule.mul_comm_of_antiInvolution R (transposeRationalAntiInvolution n)
       (transposeRationalAntiInvolution_onHeckeCoset_eq_self n) _ _)
 
-/-- The full rational Hecke ring `H_R(GL_n(ℤ), GL_n(ℚ))` is a commutative semiring over any
-commutative semiring `R`. -/
+/-- The full rational Hecke ring
+$`H_R(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))` is a commutative semiring
+over any commutative semiring {lean}`R`. -/
 @[instance_reducible]
 noncomputable def commSemiringFullHeckeRing (R : Type*) [CommSemiring R] :
     CommSemiring (𝕋 (⊤ : Submonoid (GL (Fin n) ℚ)) (GLnZ n) R) :=
   { HeckeCosetModule.instSemiringHeckeRing R with mul_comm := mul_comm_fullHeckeRing n R }
 
-/-- The full rational Hecke ring `H_R(GL_n(ℤ), GL_n(ℚ))` is a commutative ring over any commutative
-ring `R`, extending the ambient `Ring` instance. -/
+/-- The full rational Hecke ring
+$`H_R(\operatorname{GL}_n(\mathbb{Z}), \operatorname{GL}_n(\mathbb{Q}))` is a commutative ring over
+any commutative ring {lean}`R`, extending the ambient {name}`Ring` instance. -/
 -- See `commRingRationalHeckeRing` for `@[expose]`.
 @[expose, instance_reducible]
 noncomputable def commRingFullHeckeRing (R : Type*) [CommRing R] :
@@ -417,7 +450,7 @@ attribute [local instance] commRingRationalHeckeRing
 section ScalarUnits
 
 /-- Multiplying a rational double-coset basis element on the right by the scalar coset of
-`natDiagGL n (fun _ ↦ c)` gives the single double coset of the product representative. -/
+{lean}`natDiagGL n (fun _ ↦ c)` gives the single double coset of the product representative. -/
 theorem single_mul_natDiagGL_const (g : (Matrix.GLPos (Fin n) ℚ).toSubmonoid) (c : ℕ) :
     HeckeCosetModule.single ℤ (HeckeCoset.mk (SLnZ n) (SLnZ n) g) 1 * HeckeCosetModule.single ℤ
         (HeckeCoset.mk (SLnZ n) (SLnZ n)
@@ -429,16 +462,17 @@ theorem single_mul_natDiagGL_const (g : (Matrix.GLPos (Fin n) ℚ).toSubmonoid) 
     (y := ⟨natDiagGL n (fun _ ↦ c), posDetInt_le_glpos n (natDiagGL_mem_posDetInt n _)⟩) ℤ
     (natDiagGL_const_mem_normalizer n c (SLnZ n))
 
-/-- The scalar operator `T(c, …, c)` as a central unit of `RationalHeckeRing n`, with inverse
-`[SL_n(ℤ) · (natDiagGL n (fun _ ↦ c))⁻¹ · SL_n(ℤ)]` (fallback `1` at `c = 0`). -/
+/-- The scalar operator $`T(c, \ldots, c)` as a central unit of {lean}`RationalHeckeRing n`, with
+inverse $`[\operatorname{SL}_n(\mathbb{Z}) \cdot d^{-1} \cdot \operatorname{SL}_n(\mathbb{Z})]`,
+where $`d` is {lean}`natDiagGL n (fun _ ↦ c)` (fallback $`1` at $`c = 0`). -/
 noncomputable def scalarUnit (c : ℕ) : (RationalHeckeRing n)ˣ :=
   HeckeCosetModule.unitOfMemNormalizer ℤ
     (posDetInt_le_glpos n (natDiagGL_mem_posDetInt n (fun _ ↦ c)))
     ((Matrix.GLPos (Fin n) ℚ).inv_mem (posDetInt_le_glpos n (natDiagGL_mem_posDetInt n _)))
     (natDiagGL_const_mem_normalizer n c (SLnZ n))
 
-/-- The inverse of `scalarUnit` is the single double-coset operator of
-`(natDiagGL n (fun _ ↦ c))⁻¹`. -/
+/-- The inverse of {name}`scalarUnit` is the single double-coset operator of
+{lean}`(natDiagGL n (fun _ ↦ c))⁻¹`. -/
 @[simp]
 theorem val_inv_scalarUnit (c : ℕ) :
     (↑(scalarUnit n c)⁻¹ : RationalHeckeRing n) = HeckeCosetModule.single ℤ
@@ -446,17 +480,17 @@ theorem val_inv_scalarUnit (c : ℕ) :
         (Matrix.GLPos (Fin n) ℚ).inv_mem (posDetInt_le_glpos n (natDiagGL_mem_posDetInt n _))⟩) 1 :=
   HeckeCosetModule.val_inv_unitOfMemNormalizer _ _ _ _
 
-/-- At `c = 0`, `scalarUnit` takes the fallback value `1`. -/
+/-- At $`c = 0`, {name}`scalarUnit` takes the fallback value $`1`. -/
 @[simp]
 theorem scalarUnit_zero : scalarUnit n 0 = 1 :=
   Units.ext (by simp [scalarUnit, HeckeCosetModule.one_def, HeckeCoset.one_def])
 
-/-- At `c = 1`, `scalarUnit` is the multiplicative identity. -/
+/-- At $`c = 1`, {name}`scalarUnit` is the multiplicative identity. -/
 @[simp]
 theorem scalarUnit_one : scalarUnit n 1 = 1 :=
   Units.ext (by simp [scalarUnit, HeckeCosetModule.one_def, HeckeCoset.one_def])
 
-/-- `scalarUnit` is multiplicative in positive scalars `c` and `d`. -/
+/-- {name}`scalarUnit` is multiplicative in positive scalars {lean}`c` and {lean}`d`. -/
 theorem scalarUnit_mul {c d : ℕ} (hc : 0 < c) (hd : 0 < d) :
     scalarUnit n (c * d) = scalarUnit n c * scalarUnit n d := by
   apply Units.ext
@@ -465,7 +499,7 @@ theorem scalarUnit_mul {c d : ℕ} (hc : 0 < c) (hd : 0 < d) :
   exact congrArg (HeckeCosetModule.single ℤ · 1) (HeckeCoset.mk_congr_val
     (natDiagGL_mul n (fun _ ↦ c) (fun _ ↦ d) (fun _ ↦ hc) (fun _ ↦ hd)).symm)
 
-/-- The `k`-th power of `scalarUnit` at `c` is `scalarUnit` at `c ^ k`. -/
+/-- The {lean}`k`-th power of {name}`scalarUnit` at {lean}`c` is {name}`scalarUnit` at $`c^k`. -/
 theorem scalarUnit_pow (c k : ℕ) : scalarUnit n c ^ k = scalarUnit n (c ^ k) := by
   rcases Nat.eq_zero_or_pos c with rfl | hc
   · rcases k with _ | k <;> simp
@@ -473,15 +507,15 @@ theorem scalarUnit_pow (c k : ℕ) : scalarUnit n c ^ k = scalarUnit n (c ^ k) :
     | zero => simp
     | succ k ih => rw [pow_succ, pow_succ, ih, scalarUnit_mul n (pow_pos hc k) hc]
 
-/-- The underlying element of `scalarUnit` is the image of `diagElem (fun _ ↦ c)` in
-`RationalHeckeRing n`. -/
+/-- The underlying element of {name}`scalarUnit` is the image of {lean}`diagElem (fun _ ↦ c)` in
+{lean}`RationalHeckeRing n`. -/
 @[simp]
 theorem val_scalarUnit (c : ℕ) :
     (scalarUnit n c : RationalHeckeRing n) = integralToRational n (diagElem (fun _ ↦ c)) := by
   rw [scalarUnit, HeckeCosetModule.val_unitOfMemNormalizer, integralToRational_diagElem]
 
-/-- The multiplicative submonoid of `IntegralHeckeRing n` consisting of the positive scalar Hecke
-operators `T(c, …, c)` (`0 < c`). -/
+/-- The multiplicative submonoid of {lean}`IntegralHeckeRing n` consisting of the positive scalar
+Hecke operators $`T(c, \ldots, c)` ($`0 < c`). -/
 noncomputable def scalarSubmonoid : Submonoid (IntegralHeckeRing n) where
   carrier := {f | ∃ c : ℕ, 0 < c ∧ f = diagElem (fun _ ↦ c)}
   one_mem' := ⟨1, Nat.one_pos, diagElem_one.symm⟩
@@ -489,24 +523,25 @@ noncomputable def scalarSubmonoid : Submonoid (IntegralHeckeRing n) where
     rintro _ _ ⟨c, hc, rfl⟩ ⟨d, hd, rfl⟩
     exact ⟨c * d, mul_pos hc hd, diagElem_const_mul n c hc _ fun _ ↦ hd⟩
 
-/-- Membership in `scalarSubmonoid n` by a positive scalar witness `c`. -/
+/-- Membership in {lean}`scalarSubmonoid n` by a positive scalar witness $`c`. -/
 @[simp]
 theorem mem_scalarSubmonoid_iff {f : IntegralHeckeRing n} :
     f ∈ scalarSubmonoid n ↔ ∃ c : ℕ, 0 < c ∧ f = diagElem (fun _ ↦ c) := Iff.rfl
 
-/-- Every positive scalar operator `diagElem (fun _ ↦ c)` belongs to `scalarSubmonoid n`. -/
+/-- Every positive scalar operator {lean}`diagElem (fun _ ↦ c)` belongs to
+{lean}`scalarSubmonoid n`. -/
 theorem diagElem_const_mem_scalarSubmonoid {c : ℕ} (hc : 0 < c) :
     diagElem (fun _ ↦ c) ∈ scalarSubmonoid n := ⟨c, hc, rfl⟩
 
-/-- Every element of `scalarSubmonoid n` maps to a unit under `integralToRational n`. -/
+/-- Every element of {lean}`scalarSubmonoid n` maps to a unit under {lean}`integralToRational n`. -/
 theorem isUnit_integralToRational_of_mem_scalarSubmonoid {s : IntegralHeckeRing n}
     (hs : s ∈ scalarSubmonoid n) : IsUnit (integralToRational n s) := by
   obtain ⟨c, -, rfl⟩ := hs
   exact val_scalarUnit n c ▸ (scalarUnit n c).isUnit
 
-/-- **Global denominator clearing in `RationalHeckeRing n`** (`Shimura`, Proposition 3.16): every
-rational Hecke operator `z` becomes integral after multiplying by a positive scalar operator
-`s ∈ scalarSubmonoid n`. -/
+/-- *Global denominator clearing in {lean}`RationalHeckeRing n`* (Shimura, Proposition 3.16):
+every rational Hecke operator {lean}`z` becomes integral after multiplying by a positive scalar
+operator {forward_lean}`s ∈ scalarSubmonoid n`. -/
 theorem exists_mul_mem_scalarSubmonoid_eq (z : RationalHeckeRing n) :
     ∃ x : IntegralHeckeRing n, ∃ s ∈ scalarSubmonoid n,
       z * integralToRational n s = integralToRational n x := by

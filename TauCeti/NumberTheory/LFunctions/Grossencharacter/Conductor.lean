@@ -14,85 +14,113 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Restrict
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Rat
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.RealParity
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation conductor, primitive reduction, and norm-power Grossencharacters
 
-One algebraic Hecke character of a number field `K` can be presented (`Grossencharacter K 𝔪`) at
-every modulus `𝔪` that clears both its finite ramification and the real sign mismatches between its
-archimedean restriction and its algebraic infinity type. This file identifies the least such
-modulus, constructs the primitive presentation there and the induced presentations at its
-multiples, compares their L-functions by the deleted Euler factors, relates finite-order
-presentations to ray class characters, and builds the integral norm-power presentations `N ^ m`.
+One algebraic Hecke character of a number field $`K` can be presented
+($`\operatorname{Grossencharacter}(K, \mathfrak{m})`) at every modulus $`\mathfrak{m}` that clears
+both its finite ramification and the real sign mismatches between its archimedean restriction and
+its algebraic infinity type. This file identifies the least such modulus, constructs the primitive
+presentation there and the induced presentations at its multiples, compares their L-functions by the
+deleted Euler factors, relates finite-order presentations to ray class characters, and builds the
+integral norm-power presentations $`N^m`.
 
 ## The presentation conductor
 
-For a presentation `χ : Grossencharacter K 𝔪`, `χ.conductor` is the modulus whose finite part is
-`χ.toHeckeCharacter.finiteConductor` (`∏_v v ^ a_v(χ)`) and whose infinite part consists of the
-real places `w` at which the parity `χ.toHeckeCharacter.infinityType.realParity w` of the
-archimedean restriction differs from
-`(AlgebraicInfinityType.toContinuous χ.infinityType).realParity w`.
+For a presentation $`\chi : \operatorname{Grossencharacter}(K, \mathfrak{m})`, the
+{forward}`TauCeti.LFunctions.Grossencharacter.conductor` of $`\chi` is the modulus whose finite part
+is $`\operatorname{finiteConductor}(\operatorname{toHeckeCharacter}(\chi))` ($`\prod_v v^a_v(\chi)`)
+and whose infinite part consists of the real places $`w` at which the parity
+$`\operatorname{realParity}(\operatorname{infinityType}(\operatorname{toHeckeCharacter}(\chi)), w)`
+of the archimedean restriction differs from
+$`\operatorname{realParity}(\operatorname{toContinuous}(\operatorname{infinityType}(\chi)), w)`, the
+parity of the image of the algebraic infinity type of $`\chi` under
+{name}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.toContinuous`.
 
-At a real place, this is the conductor of the **presentation**, not the ramification conductor of
-the idele class character: the odd norm powers `N ^ m = ‖·‖ ^ (-m)` (`Grossencharacter.normPow`)
-have archimedean component `x ↦ |x| ^ (-m)` trivial on `±1`, yet every real place divides their
-presentation conductor (`Grossencharacter.conductor_normPow_of_odd`) because their algebraic
-exponent `-m` is odd while `realParity_eq` forbids an unrecorded parity mismatch outside the
-modulus. For a character of finite order the algebraic infinity type is `0`, the two notions agree,
-and `Grossencharacter.conductor` equals `HeckeCharacter.conductor`
-(`Grossencharacter.conductor_eq_heckeCharacter_conductor`).
+At a real place, this is the conductor of the *presentation*, not the ramification conductor of the
+idele class character: the odd norm powers $`N^m = \|\cdot\|^{-m}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.normPow)}`Grossencharacter.normPow`) have
+archimedean component $`x \mapsto |x|^{-m}` trivial on $`\pm1`, yet every real place divides their
+presentation conductor
+({forward (full := TauCeti.LFunctions.Grossencharacter.conductor_normPow_of_odd)}`Grossencharacter.conductor_normPow_of_odd`)
+because their algebraic exponent $`-m` is odd while
+{name (full := TauCeti.LFunctions.Grossencharacter.realParity_eq)}`realParity_eq` forbids an
+unrecorded parity mismatch outside the modulus. For a character of finite order the algebraic
+infinity type is $`0`, the two notions agree, and
+{forward (full := TauCeti.LFunctions.Grossencharacter.conductor)}`Grossencharacter.conductor` equals
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.conductor)}`HeckeCharacter.conductor`
+({forward (full := TauCeti.LFunctions.Grossencharacter.conductor_eq_heckeCharacter_conductor)}`Grossencharacter.conductor_eq_heckeCharacter_conductor`).
 
-A modulus `𝔫` presents `χ.toHeckeCharacter` if and only if `χ.conductor ∣ 𝔫`
-(`Grossencharacter.conductor_dvd_iff`). In particular, `χ.primitive` is the canonical presentation
-at `χ.conductor`, with unitary weight `χ.toHeckeCharacter.unitaryIdealWeight`, and every algebraic
+A modulus $`\mathfrak{n}` presents the Hecke character
+{name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` of $`\chi` if and only if the
+{forward}`TauCeti.LFunctions.Grossencharacter.conductor` of $`\chi` divides $`\mathfrak{n}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.conductor_dvd_iff)}`Grossencharacter.conductor_dvd_iff`).
+In particular, the {forward}`TauCeti.LFunctions.Grossencharacter.primitive` presentation of $`\chi`
+is the canonical presentation at the {forward}`TauCeti.LFunctions.Grossencharacter.conductor` of
+$`\chi`, with unitary weight
+$`\operatorname{unitaryIdealWeight}(\operatorname{toHeckeCharacter}(\chi))`, and every algebraic
 Hecke character admits a presentation at some modulus
-(`Grossencharacter.exists_grossencharacter_iff_isAlgebraic`).
+({forward (full := TauCeti.LFunctions.Grossencharacter.exists_grossencharacter_iff_isAlgebraic)}`Grossencharacter.exists_grossencharacter_iff_isAlgebraic`).
 
 ## Imprimitive Euler factors
 
-Presenting `χ` at a multiple `𝔫` of `𝔪` restricts its unitary weight away from `𝔫.support`,
-multiplying its L-series on `Re s > 1 + χ.idealShift` and the punctured germs of `lFunctionC` at
-every point of `ℂ` by the entire product
-`Grossencharacter.eulerCorrection χ 𝔫 s = ∏_{𝔭 ∣ 𝔫, 𝔭 ∤ 𝔪} (1 - χ_u(𝔭) N𝔭 ^ (idealShift - s))`,
-whose zeros lie on the vertical line `Re s = χ.idealShift`.
+Presenting $`\chi` at a multiple $`\mathfrak{n}` of $`\mathfrak{m}` restricts its unitary weight
+away from $`\operatorname{support}(\mathfrak{n})`, multiplying its L-series on
+$`\operatorname{Re}(s) > 1 + \operatorname{idealShift}(\chi)` and the punctured germs of
+{name}`TauCeti.LFunctions.Grossencharacter.lFunctionC` at every point of $`\mathbb{C}` by the entire
+product
+{forward (full := TauCeti.LFunctions.Grossencharacter.eulerCorrection)}`Grossencharacter.eulerCorrection`
+$`(\chi, \mathfrak{n}, s) = \prod_{\mathfrak{p} \mid \mathfrak{n},\ \mathfrak{p} \nmid \mathfrak{m}} (1 - \chi_u(\mathfrak{p})\, N\mathfrak{p}^{\operatorname{idealShift} - s})`,
+whose zeros lie on the vertical line $`\operatorname{Re}(s) = \operatorname{idealShift}(\chi)`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.Grossencharacter.conductor`: the least modulus presenting `χ`.
-* `TauCeti.LFunctions.Grossencharacter.changeModulus`: the presentation of `χ` at any multiple of
-  `χ.conductor`.
-* `TauCeti.LFunctions.Grossencharacter.primitive`: the canonical presentation at `χ.conductor`.
-* `TauCeti.LFunctions.Grossencharacter.eulerCorrection`: the Euler factors deleted when passing to
-  a larger modulus.
-* `TauCeti.LFunctions.Grossencharacter.normPow`: the presentation at `narrowModulus K` of the
-  integral norm power `‖·‖ ^ (-m)` (`m : ℤ`), with ideal-side shift `m` and L-function
-  `dedekindZetaC K (s - m)` (`riemannZeta (s - m)` over `ℚ` away from `s = 1 + m`).
+* {forward}`TauCeti.LFunctions.Grossencharacter.conductor`: the least modulus presenting $`\chi`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.changeModulus`: the presentation of $`\chi` at any
+  multiple of $`\operatorname{conductor}(\chi)`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.primitive`: the canonical presentation at
+  $`\operatorname{conductor}(\chi)`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.eulerCorrection`: the Euler factors deleted when
+  passing to a larger modulus.
+* {forward}`TauCeti.LFunctions.Grossencharacter.normPow`: the presentation at
+  $`\operatorname{narrowModulus}(K)` of the integral norm power $`\|\cdot\|^{-m}`
+  ($`m : \mathbb{Z}`), with ideal-side shift $`m` and L-function
+  $`\operatorname{dedekindZetaC}(K, s - m)` ({forward_lean}`riemannZeta (s - m)` over $`\mathbb{Q}`
+  away from $`s = 1 + m`).
 
 ## Main results
 
-* `TauCeti.LFunctions.Grossencharacter.conductor_dvd_iff`: `χ.conductor ∣ 𝔫` iff
-  `χ.toHeckeCharacter` admits a presentation at `𝔫`.
-* `TauCeti.LFunctions.Grossencharacter.exists_grossencharacter_iff_isAlgebraic`: a Hecke character
-  admits a `Grossencharacter` presentation iff it is algebraic.
-* `TauCeti.LFunctions.Grossencharacter.lFunctionC_eq_primitive` and
-  `TauCeti.LFunctions.Grossencharacter.lFunctionC_eventuallyEq_primitive`: every presented
+* {forward}`TauCeti.LFunctions.Grossencharacter.conductor_dvd_iff`: the
+  {forward}`TauCeti.LFunctions.Grossencharacter.conductor` of $`\chi` divides $`\mathfrak{n}` iff
+  the Hecke character {name}`TauCeti.LFunctions.Grossencharacter.toHeckeCharacter` of $`\chi` admits
+  a presentation at $`\mathfrak{n}`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.exists_grossencharacter_iff_isAlgebraic`: a Hecke
+  character admits a {forward_lean (ns := TauCeti.LFunctions.Grossencharacter)}`Grossencharacter`
+  presentation iff it is algebraic.
+* {forward}`TauCeti.LFunctions.Grossencharacter.lFunctionC_eq_primitive` and
+  {forward}`TauCeti.LFunctions.Grossencharacter.lFunctionC_eventuallyEq_primitive`: every presented
   L-function is the primitive L-function times the deleted Euler factors, on
-  `Re s > 1 + χ.idealShift` and as punctured germs everywhere.
-* `TauCeti.LFunctions.Grossencharacter.conductor_eq_heckeCharacter_conductor` and
-  `TauCeti.LFunctions.Grossencharacter.isFiniteOrder_iff_mem_range_ofRayClassCharacter`:
+  $`\operatorname{Re}(s) > 1 + \operatorname{idealShift}(\chi)` and as punctured germs everywhere.
+* {forward}`TauCeti.LFunctions.Grossencharacter.conductor_eq_heckeCharacter_conductor` and
+  {forward}`TauCeti.LFunctions.Grossencharacter.isFiniteOrder_iff_mem_range_ofRayClassCharacter`:
   finite-order presentations and ray class characters.
-* `TauCeti.LFunctions.Grossencharacter.conductor_normPow_of_even`,
-  `TauCeti.LFunctions.Grossencharacter.conductor_normPow_of_odd`, and
-  `TauCeti.LFunctions.Grossencharacter.not_exists_grossencharacter_one_normPow_of_odd`: parity
-  dichotomy for `normPow K m` and non-presentability at the trivial modulus when `m` is odd and `K`
-  has a real place.
-* `TauCeti.LFunctions.Grossencharacter.lFunctionC_normPow` and
-  `TauCeti.LFunctions.Grossencharacter.lFunctionC_normPow_rat`: the L-function of `normPow`.
+* {forward}`TauCeti.LFunctions.Grossencharacter.conductor_normPow_of_even`,
+  {forward}`TauCeti.LFunctions.Grossencharacter.conductor_normPow_of_odd`, and
+  {forward}`TauCeti.LFunctions.Grossencharacter.not_exists_grossencharacter_one_normPow_of_odd`:
+  parity dichotomy for $`\operatorname{normPow}(K, m)` and non-presentability at the trivial modulus
+  when $`m` is odd and $`K` has a real place.
+* {forward}`TauCeti.LFunctions.Grossencharacter.lFunctionC_normPow` and
+  {forward}`TauCeti.LFunctions.Grossencharacter.lFunctionC_normPow_rat`: the L-function of
+  {forward (full := TauCeti.LFunctions.Grossencharacter.normPow)}`normPow`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6 and §8.
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6 and §8.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -113,8 +141,8 @@ variable {𝔪 𝔫 : Modulus K}
 
 /-! ### The unitary weight of a presentation -/
 
-/-- **The unitary weight of any presentation at `𝔪` is the primitive unitary ideal weight of its
-Hecke character restricted away from `𝔪.support`.** -/
+/-- *The unitary weight of any presentation at {lean}`𝔪` is the primitive unitary ideal weight of
+its Hecke character restricted away from {lean}`𝔪.support`.* -/
 theorem unitaryWeight_eq_restrictAway (χ : Grossencharacter K 𝔪) :
     χ.unitaryWeight =
       χ.toHeckeCharacter.unitaryIdealWeight.restrictAway 𝔪.support 𝔪.support.finite_toSet := by
@@ -140,14 +168,16 @@ theorem unitaryWeight_eq_restrictAway (χ : Grossencharacter K 𝔪) :
 /-! ### The presentation conductor and primitive reduction -/
 
 open Classical in
-/-- **The presentation conductor** of a Grossencharacter `χ`: the modulus whose finite part is
-`χ.toHeckeCharacter.finiteConductor` and whose infinite part consists of the real places at which
-the parity of `χ.toHeckeCharacter.infinityType` differs from the parity of `χ.infinityType`.
+/-- *The presentation conductor* of a Grossencharacter {lean}`χ`: the modulus whose finite part is
+{lean}`χ.toHeckeCharacter.finiteConductor` and whose infinite part consists of the real places at
+which the parity of {lean}`χ.toHeckeCharacter.infinityType` differs from the parity of
+{lean}`χ.infinityType`.
 
-It is the least modulus at which `χ.toHeckeCharacter` admits a presentation
-(`conductor_dvd_iff`). At real places this records sign-parity mismatch against the algebraic
-infinity type rather than local ramification on `±1`; for finite-order characters the algebraic
-infinity type vanishes and the two agree (`conductor_eq_heckeCharacter_conductor`). -/
+It is the least modulus at which {lean}`χ.toHeckeCharacter` admits a presentation
+({forward}`conductor_dvd_iff`). At real places this records sign-parity mismatch against the
+algebraic infinity type rather than local ramification on $`\pm1`; for finite-order characters the
+algebraic infinity type vanishes and the two agree
+({forward}`conductor_eq_heckeCharacter_conductor`). -/
 def conductor (χ : Grossencharacter K 𝔪) : Modulus K where
   finitePart := χ.toHeckeCharacter.finiteConductor
   finitePart_ne_bot := χ.toHeckeCharacter.finiteConductor_ne_bot
@@ -155,14 +185,14 @@ def conductor (χ : Grossencharacter K 𝔪) : Modulus K where
     χ.toHeckeCharacter.infinityType.realParity w ≠
       (AlgebraicInfinityType.toContinuous χ.infinityType).realParity w
 
-/-- The finite part of `χ.conductor` is the finite conductor of `χ.toHeckeCharacter`. -/
+/-- The finite part of {lean}`χ.conductor` is the finite conductor of {lean}`χ.toHeckeCharacter`. -/
 @[simp]
 theorem finitePart_conductor (χ : Grossencharacter K 𝔪) :
     χ.conductor.finitePart = χ.toHeckeCharacter.finiteConductor :=
   (rfl)
 
-/-- A real place divides `χ.conductor` exactly when the archimedean parity of
-`χ.toHeckeCharacter` differs from that of `χ.infinityType` there. -/
+/-- A real place divides {lean}`χ.conductor` exactly when the archimedean parity of
+{lean}`χ.toHeckeCharacter` differs from that of {lean}`χ.infinityType` there. -/
 @[simp]
 theorem mem_conductor_infinitePart_iff (χ : Grossencharacter K 𝔪)
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -171,27 +201,27 @@ theorem mem_conductor_infinitePart_iff (χ : Grossencharacter K 𝔪)
         (AlgebraicInfinityType.toContinuous χ.infinityType).realParity w := by
   simp [conductor]
 
-/-- The `v`-adic exponent of `χ.conductor` is the conductor exponent of `χ.toHeckeCharacter` at
-`v`. -/
+/-- The {lean}`v`-adic exponent of {lean}`χ.conductor` is the conductor exponent of
+{lean}`χ.toHeckeCharacter` at {lean}`v`. -/
 @[simp]
 theorem exponent_conductor (χ : Grossencharacter K 𝔪) (v : HeightOneSpectrum (𝓞 K)) :
     χ.conductor.exponent v = χ.toHeckeCharacter.conductorExponent v := by
   rw [Modulus.exponent_def, finitePart_conductor, HeckeCharacter.count_finiteConductor]
 
-/-- A finite prime lies in the support of `χ.conductor` iff it divides the finite conductor of
-`χ.toHeckeCharacter`. -/
+/-- A finite prime lies in the support of {lean}`χ.conductor` iff it divides the finite conductor of
+{lean}`χ.toHeckeCharacter`. -/
 theorem mem_support_conductor_iff (χ : Grossencharacter K 𝔪)
     (v : HeightOneSpectrum (𝓞 K)) :
     v ∈ χ.conductor.support ↔ v.asIdeal ∣ χ.toHeckeCharacter.finiteConductor :=
   Modulus.mem_support_iff _ v
 
-/-- **The presentation conductor divides the modulus of every presentation.** -/
+/-- *The presentation conductor divides the modulus of every presentation.* -/
 theorem conductor_dvd (χ : Grossencharacter K 𝔪) : χ.conductor ∣ 𝔪 := by
   refine Modulus.dvd_iff.mpr ⟨χ.finiteConductor_dvd_finitePart, fun w hw ↦ ?_⟩
   by_contra hnot
   exact (χ.mem_conductor_infinitePart_iff w).mp hw (χ.realParity_eq w hnot)
 
-/-- **The presentation conductor depends only on the underlying Hecke character**, not on the
+/-- *The presentation conductor depends only on the underlying Hecke character*, not on the
 modulus at which it is presented. -/
 theorem conductor_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) :
@@ -200,8 +230,8 @@ theorem conductor_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 
   ext w
   simp [h, infinityType_congr h]
 
-/-- **Change of modulus**: presenting `χ` at any multiple `𝔫` of `χ.conductor`, with its unitary
-weight restricted away from `𝔫.support`. -/
+/-- *Change of modulus*: presenting {lean}`χ` at any multiple {lean}`𝔫` of {lean}`χ.conductor`, with
+its unitary weight restricted away from {lean}`𝔫.support`. -/
 def changeModulus (χ : Grossencharacter K 𝔪) (h : χ.conductor ∣ 𝔫) :
     Grossencharacter K 𝔫 where
   toHeckeCharacter := χ.toHeckeCharacter
@@ -237,7 +267,8 @@ theorem toHeckeCharacter_changeModulus (χ : Grossencharacter K 𝔪)
     (χ.changeModulus h).toHeckeCharacter = χ.toHeckeCharacter :=
   (rfl)
 
-/-- Changing modulus to `𝔫` restricts the primitive unitary ideal weight away from `𝔫.support`. -/
+/-- Changing modulus to {lean}`𝔫` restricts the primitive unitary ideal weight away from
+{lean}`𝔫.support`. -/
 @[simp]
 theorem unitaryWeight_changeModulus (χ : Grossencharacter K 𝔪)
     (h : χ.conductor ∣ 𝔫) :
@@ -266,7 +297,7 @@ theorem conductor_changeModulus (χ : Grossencharacter K 𝔪)
     (χ.changeModulus h).conductor = χ.conductor :=
   conductor_congr (χ.toHeckeCharacter_changeModulus h)
 
-/-- Changing modulus to the current modulus `𝔪` is the identity. -/
+/-- Changing modulus to the current modulus {lean}`𝔪` is the identity. -/
 @[simp]
 theorem changeModulus_self (χ : Grossencharacter K 𝔪) (h : χ.conductor ∣ 𝔪) :
     χ.changeModulus h = χ :=
@@ -279,9 +310,9 @@ theorem changeModulus_changeModulus {𝔨 : Modulus K} (χ : Grossencharacter K 
       χ.changeModulus ((χ.conductor_changeModulus h) ▸ h') :=
   ext rfl
 
-/-- Construct a presentation carrying the primitive unitary ideal weight `φ.unitaryIdealWeight`
-at any modulus whose finite part is `φ.finiteConductor` and whose infinite part clears all real
-sign-parity mismatches against `n`. -/
+/-- Construct a presentation carrying the primitive unitary ideal weight
+{lean}`φ.unitaryIdealWeight` at any modulus whose finite part is {lean}`φ.finiteConductor` and whose
+infinite part clears all real sign-parity mismatches against {lean}`n`. -/
 private def mkOfFiniteConductor (φ : HeckeCharacter K) (n : AlgebraicInfinityType K)
     (hn : φ.infinityType.AgreesOnIdentityComponent n.toContinuous) {𝔪 : Modulus K}
     (hfin : 𝔪.finitePart = φ.finiteConductor)
@@ -302,44 +333,44 @@ private def mkOfFiniteConductor (φ : HeckeCharacter K) (n : AlgebraicInfinityTy
   unitaryWeight_apply v hv u hu :=
     φ.unitaryIdealWeight_apply_prime v (hfin ▸ hv) u hu
 
-/-- **The primitive presentation** of `χ` at `χ.conductor`, carrying the canonical primitive
-unitary ideal weight `χ.toHeckeCharacter.unitaryIdealWeight`. -/
+/-- *The primitive presentation* of {lean}`χ` at {lean}`χ.conductor`, carrying the canonical
+primitive unitary ideal weight {lean}`χ.toHeckeCharacter.unitaryIdealWeight`. -/
 def primitive (χ : Grossencharacter K 𝔪) : Grossencharacter K χ.conductor :=
   mkOfFiniteConductor χ.toHeckeCharacter χ.infinityType χ.agreesOnIdentityComponent
     χ.finitePart_conductor fun w hw ↦
       not_not.mp ((χ.mem_conductor_infinitePart_iff w).not.mp hw)
 
-/-- The primitive presentation has the same underlying Hecke character as `χ`. -/
+/-- The primitive presentation has the same underlying Hecke character as {lean}`χ`. -/
 @[simp]
 theorem toHeckeCharacter_primitive (χ : Grossencharacter K 𝔪) :
     χ.primitive.toHeckeCharacter = χ.toHeckeCharacter :=
   (rfl)
 
-/-- The unitary weight of `χ.primitive` is `χ.toHeckeCharacter.unitaryIdealWeight`. -/
+/-- The unitary weight of {lean}`χ.primitive` is {lean}`χ.toHeckeCharacter.unitaryIdealWeight`. -/
 @[simp]
 theorem unitaryWeight_primitive (χ : Grossencharacter K 𝔪) :
     χ.primitive.unitaryWeight = χ.toHeckeCharacter.unitaryIdealWeight :=
   (rfl)
 
-/-- The primitive presentation has the same algebraic infinity type as `χ`. -/
+/-- The primitive presentation has the same algebraic infinity type as {lean}`χ`. -/
 @[simp]
 theorem infinityType_primitive (χ : Grossencharacter K 𝔪) :
     χ.primitive.infinityType = χ.infinityType :=
   (rfl)
 
-/-- The primitive presentation has the same ideal-side shift as `χ`. -/
+/-- The primitive presentation has the same ideal-side shift as {lean}`χ`. -/
 @[simp]
 theorem idealShift_primitive (χ : Grossencharacter K 𝔪) :
     χ.primitive.idealShift = χ.idealShift :=
   idealShift_congr χ.toHeckeCharacter_primitive
 
-/-- The presentation conductor of `χ.primitive` is `χ.conductor`. -/
+/-- The presentation conductor of {lean}`χ.primitive` is {lean}`χ.conductor`. -/
 @[simp]
 theorem conductor_primitive (χ : Grossencharacter K 𝔪) :
     χ.primitive.conductor = χ.conductor :=
   conductor_congr χ.toHeckeCharacter_primitive
 
-/-- Changing modulus to `χ.conductor` recovers `χ.primitive`. -/
+/-- Changing modulus to {lean}`χ.conductor` recovers {lean}`χ.primitive`. -/
 @[simp]
 theorem changeModulus_conductor (χ : Grossencharacter K 𝔪) :
     χ.changeModulus (Modulus.dvd_refl _) = χ.primitive :=
@@ -359,22 +390,22 @@ theorem lFunctionC_primitive_changeModulus (χ : Grossencharacter K 𝔪)
     (χ.changeModulus h).primitive.lFunctionC = χ.primitive.lFunctionC :=
   lFunctionC_primitive_congr (χ.toHeckeCharacter_changeModulus h)
 
-/-- Passing to `primitive` is idempotent on the presented L-function. -/
+/-- Passing to {name}`primitive` is idempotent on the presented L-function. -/
 @[simp]
 theorem lFunctionC_primitive_primitive (χ : Grossencharacter K 𝔪) :
     χ.primitive.primitive.lFunctionC = χ.primitive.lFunctionC :=
   lFunctionC_primitive_congr χ.toHeckeCharacter_primitive
 
-/-- **Universal property of the presentation conductor**: a modulus `𝔫` admits a presentation of
-`χ.toHeckeCharacter` if and only if `χ.conductor ∣ 𝔫`. -/
+/-- *Universal property of the presentation conductor*: a modulus {lean}`𝔫` admits a presentation of
+{lean}`χ.toHeckeCharacter` if and only if {lean}`χ.conductor ∣ 𝔫`. -/
 theorem conductor_dvd_iff (χ : Grossencharacter K 𝔪) (𝔫 : Modulus K) :
     χ.conductor ∣ 𝔫 ↔
       ∃ ψ : Grossencharacter K 𝔫, ψ.toHeckeCharacter = χ.toHeckeCharacter :=
   ⟨fun h ↦ ⟨χ.changeModulus h, rfl⟩,
     fun ⟨ψ, hψ⟩ ↦ conductor_congr hψ.symm ▸ ψ.conductor_dvd⟩
 
-/-- **A Hecke character admits a `Grossencharacter` presentation at some modulus if and only if it
-is algebraic** (of Weil's type `A₀`). -/
+/-- *A Hecke character admits a {name}`Grossencharacter` presentation at some modulus if and only if
+it is algebraic* (of Weil's type $`A_0`). -/
 theorem exists_grossencharacter_iff_isAlgebraic {φ : HeckeCharacter K} :
     (∃ (𝔪 : Modulus K) (χ : Grossencharacter K 𝔪), χ.toHeckeCharacter = φ) ↔ φ.IsAlgebraic := by
   refine ⟨fun ⟨_, χ, hχ⟩ ↦ hχ ▸ χ.isAlgebraic, fun hφ ↦ ?_⟩
@@ -385,17 +416,18 @@ theorem exists_grossencharacter_iff_isAlgebraic {φ : HeckeCharacter K} :
 /-! ### Imprimitive Euler factors and comparison of L-functions -/
 
 open Classical in
-/-- **The Euler factors deleted by passing from `𝔪` to `𝔫`**:
-`∏_{𝔭 ∣ 𝔫₀, 𝔭 ∤ 𝔪₀} (1 - χ_u(𝔭) N(𝔭) ^ (idealShift - s))`. Since `χ.unitaryWeight` vanishes on the
-primes dividing `𝔪₀`, the product may equivalently be taken over all primes in `𝔫.support`
-(`eulerCorrection_eq_prod_support`). -/
+/-- *The Euler factors deleted by passing from {lean}`𝔪` to {lean}`𝔫`*:
+$`\prod_{\mathfrak{p} \mid \mathfrak{n}_0,\ \mathfrak{p} \nmid \mathfrak{m}_0} (1 - \chi_u(\mathfrak{p}) N(\mathfrak{p})^{\operatorname{idealShift} - s})`.
+Since {lean}`χ.unitaryWeight` vanishes on the primes dividing $`\mathfrak{m}_0`, the product may
+equivalently be taken over all primes in {lean}`𝔫.support`
+({forward}`eulerCorrection_eq_prod_support`). -/
 def eulerCorrection (χ : Grossencharacter K 𝔪) (𝔫 : Modulus K) (s : ℂ) : ℂ :=
   ∏ 𝔭 ∈ 𝔫.support \ 𝔪.support,
     (1 - χ.unitaryWeight.val 𝔭.asIdeal *
       (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ ((χ.idealShift : ℂ) - s))
 
-/-- Since `χ.unitaryWeight` vanishes at every prime dividing `𝔪.finitePart`, the Euler correction
-may be taken over the whole support of `𝔫`. -/
+/-- Since {lean}`χ.unitaryWeight` vanishes at every prime dividing {lean}`𝔪.finitePart`, the Euler
+correction may be taken over the whole support of {lean}`𝔫`. -/
 theorem eulerCorrection_eq_prod_support (χ : Grossencharacter K 𝔪) (𝔫 : Modulus K) (s : ℂ) :
     χ.eulerCorrection 𝔫 s = ∏ 𝔭 ∈ 𝔫.support,
       (1 - χ.unitaryWeight.val 𝔭.asIdeal *
@@ -413,21 +445,21 @@ theorem eulerCorrection_self (χ : Grossencharacter K 𝔪) (s : ℂ) : χ.euler
   classical
   rw [eulerCorrection, Finset.sdiff_self, Finset.prod_empty]
 
-/-- No Euler factor is deleted when every prime dividing `𝔫` already divides `𝔪`. -/
+/-- No Euler factor is deleted when every prime dividing {lean}`𝔫` already divides {lean}`𝔪`. -/
 theorem eulerCorrection_of_support_subset (χ : Grossencharacter K 𝔪)
     (h : 𝔫.support ⊆ 𝔪.support) (s : ℂ) : χ.eulerCorrection 𝔫 s = 1 := by
   classical
   rw [eulerCorrection, Finset.sdiff_eq_empty_iff_subset.mpr h, Finset.prod_empty]
 
-/-- For a ray class character `η`, the Grossencharacter Euler correction reduces to
-`RayClassCharacter.eulerCorrection`. -/
+/-- For a ray class character {lean}`η`, the Grossencharacter Euler correction reduces to
+{name}`RayClassCharacter.eulerCorrection`. -/
 @[simp]
 theorem eulerCorrection_ofRayClassCharacter (η : RayClassCharacter 𝔪) (𝔫 : Modulus K) (s : ℂ) :
     (ofRayClassCharacter η).eulerCorrection 𝔫 s = η.eulerCorrection 𝔫 s := by
   rw [eulerCorrection_eq_prod_support, RayClassCharacter.eulerCorrection_eq_prod_support]
   simp
 
-/-- The Euler correction is an entire function of `s`. -/
+/-- The Euler correction is an entire function of $`s`. -/
 theorem differentiable_eulerCorrection (χ : Grossencharacter K 𝔪) (𝔫 : Modulus K) :
     Differentiable ℂ (χ.eulerCorrection 𝔫) := by
   classical
@@ -436,7 +468,8 @@ theorem differentiable_eulerCorrection (χ : Grossencharacter K 𝔪) (𝔫 : Mo
       (((differentiable_const _).sub differentiable_id).const_cpow
         (.inl 𝔭.natCast_absNorm_ne_zero)))
 
-/-- Every zero of `χ.eulerCorrection 𝔫` lies on the vertical line `Re s = χ.idealShift`. -/
+/-- Every zero of {lean}`χ.eulerCorrection 𝔫` lies on the vertical line
+$`\operatorname{Re}(s) = \operatorname{idealShift}(\chi)`. -/
 theorem re_eq_idealShift_of_eulerCorrection_eq_zero (χ : Grossencharacter K 𝔪) (𝔫 : Modulus K)
     {s : ℂ} (hs : χ.eulerCorrection 𝔫 s = 0) : s.re = χ.idealShift := by
   classical
@@ -456,13 +489,15 @@ theorem re_eq_idealShift_of_eulerCorrection_eq_zero (χ : Grossencharacter K �
   simp only [Complex.sub_re, Complex.ofReal_re] at hre
   linarith
 
-/-- The Euler correction does not vanish off the line `Re s = χ.idealShift`. -/
+/-- The Euler correction does not vanish off the line
+$`\operatorname{Re}(s) = \operatorname{idealShift}(\chi)`. -/
 theorem eulerCorrection_ne_zero (χ : Grossencharacter K 𝔪) (𝔫 : Modulus K) {s : ℂ}
     (hs : s.re ≠ χ.idealShift) : χ.eulerCorrection 𝔫 s ≠ 0 :=
   fun hz ↦ hs (χ.re_eq_idealShift_of_eulerCorrection_eq_zero 𝔫 hz)
 
-/-- When `𝔪 ∣ 𝔫` and `ψ` presents the same Hecke character at `𝔫` as `χ` at `𝔪`, the unitary
-weight of `ψ` is obtained by restricting `χ.unitaryWeight` away from `𝔫.support`. -/
+/-- When $`\mathfrak{m} \mid \mathfrak{n}` and {lean}`ψ` presents the same Hecke character at
+{lean}`𝔫` as {lean}`χ` at {lean}`𝔪`, the unitary weight of {lean}`ψ` is obtained by restricting
+{lean}`χ.unitaryWeight` away from {lean}`𝔫.support`. -/
 theorem unitaryWeight_eq_restrictAway_of_dvd {χ : Grossencharacter K 𝔪}
     {ψ : Grossencharacter K 𝔫} (h : 𝔪 ∣ 𝔫) (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter) :
     ψ.unitaryWeight = χ.unitaryWeight.restrictAway 𝔫.support 𝔫.support.finite_toSet := by
@@ -476,8 +511,9 @@ theorem unitaryWeight_eq_restrictAway_of_dvd {χ : Grossencharacter K 𝔪}
   · have hv𝔪 : v ∉ 𝔪.support := fun hm ↦ hv (Modulus.support_mono h hm)
     simp [hv, hv𝔪]
 
-/-- **Passing to a multiple of the modulus deletes Euler factors on `Re s > 1 + χ.idealShift`**
-at the level of the defining Dirichlet series. -/
+/-- *Passing to a multiple of the modulus deletes Euler factors on
+$`\operatorname{Re}(s) > 1 + \operatorname{idealShift}(\chi)`* at the level of the defining
+Dirichlet series. -/
 theorem LSeries_eq_of_dvd {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : 𝔪 ∣ 𝔫) (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter) {s : ℂ}
     (hs : 1 + χ.idealShift < s.re) :
@@ -507,8 +543,8 @@ private theorem lFunctionC_eq_meromorphicContinuation_smul {χ : Grossencharacte
   rw [idealShift_congr hψ] at hL
   rw [hL, Pi.smul_apply', smul_eq_mul, mul_comm]
 
-/-- **Passing to a larger modulus multiplies `lFunctionC` by the deleted Euler factors as punctured
-germs at every point of `ℂ`.** -/
+/-- *Passing to a larger modulus multiplies {name}`lFunctionC` by the deleted Euler factors as
+punctured germs at every point of $`\mathbb{C}`.* -/
 theorem lFunctionC_eventuallyEq_of_dvd {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : 𝔪 ∣ 𝔫) (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter) (s : ℂ) :
     ψ.lFunctionC =ᶠ[𝓝[≠] s] fun z ↦ χ.lFunctionC z * χ.eulerCorrection 𝔫 z := by
@@ -521,8 +557,8 @@ theorem lFunctionC_eventuallyEq_of_dvd {χ : Grossencharacter K 𝔪} {ψ : Gros
     hne χ.analyticOnNhd_LSeries_sub_idealShift s] with z hz
   rw [hz, Pi.smul_apply', smul_eq_mul, mul_comm, χ.lFunctionC_def]
 
-/-- **Passing to a larger modulus multiplies `lFunctionC` by the deleted Euler factors on
-`Re s > 1 + χ.idealShift`.** -/
+/-- *Passing to a larger modulus multiplies {name}`lFunctionC` by the deleted Euler factors on
+$`\operatorname{Re}(s) > 1 + \operatorname{idealShift}(\chi)`.* -/
 theorem lFunctionC_eq_of_dvd {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : 𝔪 ∣ 𝔫) (hψ : ψ.toHeckeCharacter = χ.toHeckeCharacter) {s : ℂ}
     (hs : 1 + χ.idealShift < s.re) :
@@ -535,15 +571,15 @@ theorem lFunctionC_eq_of_dvd {χ : Grossencharacter K 𝔪} {ψ : Grossencharact
   exact tendsto_nhds_unique hψc.continuousWithinAt
     (hχc.continuousWithinAt.congr' (lFunctionC_eventuallyEq_of_dvd h hψ s).symm)
 
-/-- **Every presented L-function is the primitive L-function times the deleted Euler factors** on
-`Re s > 1 + χ.idealShift`. -/
+/-- *Every presented L-function is the primitive L-function times the deleted Euler factors* on
+$`\operatorname{Re}(s) > 1 + \operatorname{idealShift}(\chi)`. -/
 theorem lFunctionC_eq_primitive (χ : Grossencharacter K 𝔪) {s : ℂ}
     (hs : 1 + χ.idealShift < s.re) :
     χ.lFunctionC s = χ.primitive.lFunctionC s * χ.primitive.eulerCorrection 𝔪 s :=
   lFunctionC_eq_of_dvd χ.conductor_dvd rfl (by rwa [idealShift_primitive])
 
-/-- **Every presented L-function is the primitive L-function times the deleted Euler factors** as
-punctured germs at every point of `ℂ`. -/
+/-- *Every presented L-function is the primitive L-function times the deleted Euler factors* as
+punctured germs at every point of $`\mathbb{C}`. -/
 theorem lFunctionC_eventuallyEq_primitive (χ : Grossencharacter K 𝔪) (s : ℂ) :
     χ.lFunctionC =ᶠ[𝓝[≠] s]
       fun z ↦ χ.primitive.lFunctionC z * χ.primitive.eulerCorrection 𝔪 z :=
@@ -551,8 +587,8 @@ theorem lFunctionC_eventuallyEq_primitive (χ : Grossencharacter K 𝔪) (s : �
 
 /-! ### Finite-order Grossencharacters and ray class characters -/
 
-/-- **For a finite-order Hecke character, the presentation conductor agrees with
-`HeckeCharacter.conductor`.** -/
+/-- *For a finite-order Hecke character, the presentation conductor agrees with
+{name}`HeckeCharacter.conductor`.* -/
 theorem conductor_eq_heckeCharacter_conductor (χ : Grossencharacter K 𝔪)
     (h : χ.toHeckeCharacter.IsFiniteOrder) :
     χ.conductor = χ.toHeckeCharacter.conductor h := by
@@ -562,7 +598,7 @@ theorem conductor_eq_heckeCharacter_conductor (χ : Grossencharacter K 𝔪)
     map_zero, ContinuousInfinityType.zero_realParity, Pi.zero_apply]
   exact (HeckeCharacter.realParity_infinityType_eq_zero_iff h w).not.trans not_not
 
-/-- The presentation conductor of `ofRayClassCharacter η` is `η.conductor`. -/
+/-- The presentation conductor of {lean}`ofRayClassCharacter η` is {lean}`η.conductor`. -/
 @[simp]
 theorem conductor_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).conductor = η.conductor := by
@@ -574,7 +610,7 @@ theorem conductor_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
   subst heq
   exact HeckeCharacter.conductor_ofRayClassCharacter η hfin
 
-/-- **Every finite-order presentation at `𝔪` comes from a ray class character of `𝔪`.** -/
+/-- *Every finite-order presentation at {lean}`𝔪` comes from a ray class character of {lean}`𝔪`.* -/
 theorem exists_rayClassCharacter_of_isFiniteOrder (χ : Grossencharacter K 𝔪)
     (h : χ.toHeckeCharacter.IsFiniteOrder) :
     ∃ η : RayClassCharacter 𝔪, ofRayClassCharacter η = χ := by
@@ -583,8 +619,8 @@ theorem exists_rayClassCharacter_of_isFiniteOrder (χ : Grossencharacter K 𝔪)
   obtain ⟨η, hη⟩ := (HeckeCharacter.conductor_dvd_iff h).mp hdvd
   exact ⟨η, ext ((toHeckeCharacter_ofRayClassCharacter η).trans hη)⟩
 
-/-- **A presentation at `𝔪` has finite order if and only if it lies in the range of
-`ofRayClassCharacter` at `𝔪`.** -/
+/-- *A presentation at {lean}`𝔪` has finite order if and only if it lies in the range of
+{name}`ofRayClassCharacter` at {lean}`𝔪`.* -/
 theorem isFiniteOrder_iff_mem_range_ofRayClassCharacter (χ : Grossencharacter K 𝔪) :
     χ.toHeckeCharacter.IsFiniteOrder ↔ χ ∈ Set.range (ofRayClassCharacter (𝔪 := 𝔪)) := by
   refine ⟨χ.exists_rayClassCharacter_of_isFiniteOrder, ?_⟩
@@ -592,8 +628,8 @@ theorem isFiniteOrder_iff_mem_range_ofRayClassCharacter (χ : Grossencharacter K
   rw [toHeckeCharacter_ofRayClassCharacter]
   exact HeckeCharacter.isFiniteOrder_ofRayClassCharacter η
 
-/-- The primitive L-function of `ofRayClassCharacter η` is the presented Hecke L-function of
-`η.primitiveCharacter`. -/
+/-- The primitive L-function of {lean}`ofRayClassCharacter η` is the presented Hecke L-function of
+{lean}`η.primitiveCharacter`. -/
 @[simp]
 theorem lFunctionC_primitive_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter η).primitive.lFunctionC = heckeLFunctionC η.primitiveCharacter := by
@@ -610,9 +646,10 @@ theorem lFunctionC_primitive_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
 /-! ### Integral norm-power presentations and real-parity separation -/
 
 variable (K) in
-/-- **The integral norm-power Grossencharacter `N ^ m`** (`m : ℤ`) of a number field `K`,
-presented at `narrowModulus K`: the idele class character `HeckeCharacter.normPow K (-m)`, with
-unitary weight `1`, constant algebraic infinity type `-m`, and ideal-side shift `m`. -/
+/-- *The integral norm-power Grossencharacter $`N^m`* ($`m : \mathbb{Z}`) of a number field
+{lean}`K`, presented at {lean}`narrowModulus K`: the idele class character
+{lean}`HeckeCharacter.normPow K (-m)`, with unitary weight $`1`, constant algebraic infinity type
+$`-m`, and ideal-side shift {lean}`m`. -/
 def normPow (m : ℤ) : Grossencharacter K (narrowModulus K) where
   toHeckeCharacter := HeckeCharacter.normPow K (-m)
   unitaryWeight := 1
@@ -637,28 +674,31 @@ def normPow (m : ℤ) : Grossencharacter K (narrowModulus K) where
     rw [hunit]
     simp [MultiplicativeIdealWeight.one_apply, v.ne_bot]
 
-/-- The underlying Hecke character of `normPow K m` is `HeckeCharacter.normPow K (-m)`. -/
+/-- The underlying Hecke character of {lean}`normPow K m` is {lean}`HeckeCharacter.normPow K (-m)`.
+-/
 @[simp]
 theorem toHeckeCharacter_normPow (m : ℤ) :
     (normPow K m).toHeckeCharacter = HeckeCharacter.normPow K (-m) :=
   (rfl)
 
-/-- The unitary weight of `normPow K m` is `1`. -/
+/-- The unitary weight of {lean}`normPow K m` is $`1`. -/
 @[simp]
 theorem unitaryWeight_normPow (m : ℤ) : (normPow K m).unitaryWeight = 1 :=
   (rfl)
 
-/-- The algebraic infinity type of `normPow K m` is the constant exponent `-m`. -/
+/-- The algebraic infinity type of {lean}`normPow K m` is the constant exponent $`-m`. -/
 @[simp]
 theorem infinityType_normPow (m : ℤ) : (normPow K m).infinityType = fun _ ↦ -m :=
   (rfl)
 
-/-- **The ideal-side shift of `normPow K m` is `m`**, opposite to its idelic shift `-m`. -/
+/-- *The ideal-side shift of {lean}`normPow K m` is {lean}`m`*, opposite to its idelic shift $`-m`.
+-/
 @[simp]
 theorem idealShift_normPow (m : ℤ) : (normPow K m).idealShift = m := by
   simp [idealShift_def]
 
-/-- **For even `m`, the presentation conductor of `normPow K m` is the trivial modulus.** -/
+/-- *For even {lean}`m`, the presentation conductor of {lean}`normPow K m` is the trivial modulus.*
+-/
 theorem conductor_normPow_of_even {m : ℤ} (hm : Even m) :
     (normPow K m).conductor = Modulus.one K := by
   refine Modulus.ext (by simp) ?_
@@ -666,9 +706,9 @@ theorem conductor_normPow_of_even {m : ℤ} (hm : Even m) :
   simp [HeckeCharacter.infinityType_normPow, AlgebraicInfinityType.toContinuous_realParity,
     hm.neg.intCast_zmod_two]
 
-/-- **For odd `m`, the presentation conductor of `normPow K m` is `narrowModulus K`**: every real
-place divides it because `HeckeCharacter.normPow K (-m)` has even real parity while the algebraic
-exponent `-m` is odd. -/
+/-- *For odd {lean}`m`, the presentation conductor of {lean}`normPow K m` is
+{lean}`narrowModulus K`*: every real place divides it because {lean}`HeckeCharacter.normPow K (-m)`
+has even real parity while the algebraic exponent $`-m` is odd. -/
 theorem conductor_normPow_of_odd {m : ℤ} (hm : Odd m) :
     (normPow K m).conductor = narrowModulus K := by
   refine Modulus.ext (by simp) ?_
@@ -676,9 +716,9 @@ theorem conductor_normPow_of_odd {m : ℤ} (hm : Odd m) :
   simp [HeckeCharacter.infinityType_normPow, AlgebraicInfinityType.toContinuous_realParity,
     hm.neg.intCast_zmod_two]
 
-/-- **Real-parity separation**: over any number field `K` with a real place, an odd norm power
-`HeckeCharacter.normPow K (-m)` admits no presentation at `Modulus.one K`, even though it is
-unramified at every finite place and trivial on `-1` at every real place. -/
+/-- *Real-parity separation*: over any number field {lean}`K` with a real place, an odd norm power
+{lean}`HeckeCharacter.normPow K (-m)` admits no presentation at {lean}`Modulus.one K`, even though
+it is unramified at every finite place and trivial on $`-1` at every real place. -/
 theorem not_exists_grossencharacter_one_normPow_of_odd
     [hK : Nonempty {w : InfinitePlace K // w.IsReal}] {m : ℤ} (hm : Odd m) :
     ¬ ∃ ψ : Grossencharacter K (Modulus.one K),
@@ -692,8 +732,8 @@ theorem not_exists_grossencharacter_one_normPow_of_odd
   rw [Modulus.one_infinitePart] at hw
   exact Finset.notMem_empty w hw
 
-/-- **The presented L-function of `normPow K m` is the shifted continued Dedekind zeta function
-`dedekindZetaC K (s - m)`** at every point of `ℂ`. -/
+/-- *The presented L-function of {lean}`normPow K m` is the shifted continued Dedekind zeta function
+{lean}`dedekindZetaC K (s - m)`* at every point of $`\mathbb{C}`. -/
 @[simp]
 theorem lFunctionC_normPow (m : ℤ) (s : ℂ) :
     (normPow K m).lFunctionC s = dedekindZetaC K (s - m) := by
@@ -707,8 +747,8 @@ theorem lFunctionC_normPow (m : ℤ) (s : ℂ) :
     congrFun (meromorphicContinuation_comp_sub_ofReal 1 (NumberField.dedekindZeta K) m) s,
     dedekindZetaC_def, Complex.ofReal_intCast]
 
-/-- Over `ℚ`, the presented L-function of `normPow ℚ m` has the punctured germ of `ζ(s - m)` at
-every point of `ℂ`. -/
+/-- Over $`\mathbb{Q}`, the presented L-function of {lean}`normPow ℚ m` has the punctured germ of
+$`\zeta(s - m)` at every point of $`\mathbb{C}`. -/
 theorem lFunctionC_normPow_rat_eventuallyEq (m : ℤ) (s : ℂ) :
     (normPow ℚ m).lFunctionC =ᶠ[𝓝[≠] s] fun z ↦ riemannZeta (z - m) := by
   rw [funext (lFunctionC_normPow m)]
@@ -717,8 +757,9 @@ theorem lFunctionC_normPow_rat_eventuallyEq (m : ℤ) (s : ℂ) :
       (((continuous_id.sub continuous_const).tendsto s).mono_left nhdsWithin_le_nhds)
       (eventually_nhdsWithin_of_forall fun _ hz ↦ sub_left_inj.not.mpr hz))
 
-/-- **Over `ℚ`, the presented L-function of `normPow ℚ m` equals `riemannZeta (s - m)` at every
-`s ≠ 1 + m`** (in particular on `1 + m < Re s`). -/
+/-- *Over $`\mathbb{Q}`, the presented L-function of {lean}`normPow ℚ m` equals
+{lean}`riemannZeta (s - m)` at every $`s \ne 1 + m`* (in particular on
+$`1 + m < \operatorname{Re} s`). -/
 theorem lFunctionC_normPow_rat (m : ℤ) {s : ℂ} (hs : s ≠ 1 + m) :
     (normPow ℚ m).lFunctionC s = riemannZeta (s - m) := by
   rw [lFunctionC_normPow]

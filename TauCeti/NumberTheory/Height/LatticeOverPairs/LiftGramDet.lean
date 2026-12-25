@@ -7,25 +7,34 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import TauCeti.NumberTheory.Height.LatticeOverPairs.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram determinants of twisted lifts
 
-The Gram determinant of the image of an orthonormal basis under a lift measures the
-squared volume of that lift. For any common basis, the Gram determinants of two lifts
-have the same change-of-basis factor. Their ratio therefore compares the lifts without
-requiring an orthonormal basis adapted to the arithmetic of the lattice. To use the
-arbitrary-basis formulas, rewrite `liftGramDet` via `liftGramDet_eq_normDet_sq` and apply
-`LinearMap.det_gram_comp_eq_normDet_sq_mul` or `LinearMap.det_gram_comp_div_det_gram_comp`
-from `TauCeti.Analysis.InnerProductSpace.Gram.NormDet`, using the basis's cardinality and,
-for the ratio, its linear independence.
+The Gram determinant of the image of an orthonormal basis under a lift measures the squared volume
+of that lift. For any common basis, the Gram determinants of two lifts have the same change-of-basis
+factor. Their ratio therefore compares the lifts without requiring an orthonormal basis adapted to
+the arithmetic of the lattice. To use the arbitrary-basis formulas, rewrite
+{forward (full := TauCeti.TwistedLattice.liftGramDet)}`liftGramDet` via
+{forward (full := TauCeti.TwistedLattice.liftGramDet_eq_normDet_sq)}`liftGramDet_eq_normDet_sq` and
+apply
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Gram.NormDet")}`LinearMap.det_gram_comp_eq_normDet_sq_mul`
+or
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Gram.NormDet")}`LinearMap.det_gram_comp_div_det_gram_comp`
+from {module -checked}`TauCeti.Analysis.InnerProductSpace.Gram.NormDet`, using the basis's
+cardinality and, for the ratio, its linear independence.
 
-The normalization, nonvanishing criterion, and adjoint formula follow
-`New.TwistedLattice.volume`, `New.TwistedLattice.volume_ne_zero`, and
-`New.TwistedLattice.volume_eq_det_adjoint_comp`, respectively. The common-basis comparison
-follows the Gram factorization in `New.TwistedLattice.covolume_add_index_nonneg`. These are in
-`grh/src/New/Reduction/Lattices/TwistedLattice.lean` of
+The normalization, nonvanishing criterion, and adjoint formula follow the source's definition of the
+twisted lattice volume, the source's lemma that this volume is nonzero, and the source's lemma
+expressing the volume as the determinant of the adjoint composition, respectively. The common-basis
+comparison follows the Gram factorization in the source's lemma on the nonnegativity of covolume
+plus index. These are in [grh/src/New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
 -/
 
 public section

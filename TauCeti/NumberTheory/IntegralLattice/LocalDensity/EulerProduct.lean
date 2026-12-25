@@ -9,67 +9,74 @@ public import TauCeti.NumberTheory.DirichletCharacter.EulerProduct
 public import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Basic
 public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of the local densities over the good primes
 
-Let `A` be the Gram matrix of a nondegenerate integral lattice `L` of rank `n`, and let `S` be the
-set of primes dividing `2 det A`. At a prime `p ∉ S` the local density `α_p(L)`, the limit of the
-normalized counts `p^{-r n (n - 1) / 2} · #{X ∈ Mₙ(ℤ/pʳ) : Xᵀ A X ≡ A (mod pʳ)}`, tends to `2` as
-`p → ∞`, so the raw product `∏_p α_p(L)⁻¹` diverges to `0`. The factor that enters a mass formula
-is the *normalized* density `α_p(L) / 2`. This file evaluates the product of its inverses over
-the good primes: writing `ζ^{(S)}(s) = ∏_{q ∈ S} (1 - q⁻ˢ) · ζ(s)` for the zeta function with the
-Euler factors at `S` removed,
+Let $`A` be the Gram matrix of a nondegenerate integral lattice $`L` of rank $`n`, and let $`S` be
+the set of primes dividing $`2 \det A`. At a prime $`p \notin S` the local density $`\alpha_p(L)`,
+the limit of the normalized counts
+$`p^{-r n (n - 1) / 2} \cdot \#\{X \in M_n(\mathbb{Z}/p^r) : X^T A X \equiv A \pmod{p^r}\}`, tends
+to $`2` as $`p \to \infty`, so the raw product $`\prod_p \alpha_p(L)^{-1}` diverges to $`0`. The
+factor that enters a mass formula is the _normalized_ density $`\alpha_p(L) / 2`. This file
+evaluates the product of its inverses over the good primes: writing
+$`\zeta^{(S)}(s) = \prod_{q \in S} (1 - q^{-s}) \cdot \zeta(s)` for the zeta function with the Euler
+factors at $`S` removed,
 
-```text
+```
 n = 2m + 1:  ∏_{p ∉ S} (α_p(L) / 2)⁻¹ = ∏_{i=1}^{m} ζ^{(S)}(2i),
 n = 2m + 2:  ∏_{p ∉ S} (α_p(L) / 2)⁻¹ = ∏_{i=1}^{m} ζ^{(S)}(2i) · L(m + 1, χ_L),
 ```
 
-where `χ_L` is the quadratic character `p ↦ ((-1)^{m+1} det A | p)` of the signed determinant,
-realized as the Kronecker character of the discriminant `4 (-1)^{m+1} det A`. That character
-already vanishes at every prime of `S`, so `L(s, χ_L)` is its own `S`-truncation. The products
-converge unconditionally (as `HasProd`), and to nonzero values, in rank `1` and in every rank at
-least `3`: in odd rank `2m + 1` every factor is a `ζ(2i)` with `2i ≥ 2`, while in even rank
-`2m + 2 ≥ 4` the `L`-value is at `m + 1 ≥ 2`. In rank `1` the product is empty and equals `1`.
+where $`\chi_L` is the quadratic character $`p \mapsto ((-1)^{m+1} \det A | p)` of the signed
+determinant, realized as the Kronecker character of the discriminant $`4 (-1)^{m+1} \det A`. That
+character already vanishes at every prime of $`S`, so $`L(s, \chi_L)` is its own $`S`-truncation.
+The products converge unconditionally (as {name}`HasProd`), and to nonzero values, in rank $`1` and
+in every rank at least $`3`: in odd rank $`2m + 1` every factor is a $`\zeta(2i)` with $`2i \ge 2`,
+while in even rank $`2m + 2 \ge 4` the $`L`-value is at $`m + 1 \ge 2`. In rank $`1` the product is
+empty and equals $`1`.
 
-In rank `2` the inverse normalized density at a good prime `p` is `(1 - χ_L(p) p⁻¹)⁻¹`, the Euler
-factor at `s = 1` of the Kronecker character `χ_L` of `-4 det A`, whose value at `p` is the
-Legendre symbol `(-det A | p)`. At `s = 1` the Euler product of `χ_L` converges at best
-conditionally, so the rank-two statements here concern the local factors and not their product.
-The factors fall into two regimes: every factor is `(1 - p⁻¹)⁻¹`, the Euler factor of `ζ` at its
-pole, exactly when `-det A` is a square, as for the hyperbolic plane; otherwise `χ_L` is a
-nontrivial character (`TauCeti.kroneckerChar_eq_one_iff_isSquare`).
+In rank $`2` the inverse normalized density at a good prime $`p` is $`(1 - \chi_L(p) p^{-1})^{-1}`,
+the Euler factor at $`s = 1` of the Kronecker character $`\chi_L` of $`-4 \det A`, whose value at
+$`p` is the Legendre symbol $`(-\det A \mid p)`. At $`s = 1` the Euler product of $`\chi_L`
+converges at best conditionally, so the rank-two statements here concern the local factors and not
+their product. The factors fall into two regimes: every factor is $`(1 - p^{-1})^{-1}`, the Euler
+factor of $`\zeta` at its pole, exactly when $`-\det A` is a square, as for the hyperbolic plane;
+otherwise $`\chi_L` is a nontrivial character ({name}`TauCeti.kroneckerChar_eq_one_iff_isSquare`).
 
-In the normalization of Conway and Sloane, whose standard factor `std_p(f)` is `α_p(L)⁻¹`, the
-factor `(α_p(L) / 2)⁻¹` is their `2 · std_p(f)` at a good prime.
+In the normalization of Conway and Sloane, whose standard factor $`\operatorname{std}_p(f)` is
+$`\alpha_p(L)^{-1}`, the factor $`(\alpha_p(L) / 2)^{-1}` is their
+$`2 \cdot \operatorname{std}_p(f)` at a good prime.
 
-The statements take the local densities as a family `α` together with the hypothesis that `α p` is
-the limit of the normalized counts at every good prime `p`. The limit exists there
-(`Matrix.tendsto_localDensityCount_div_of_isUnit_det`), so the hypothesis only names it, and
-determines `α p` for every good prime.
+The statements take the local densities as a family $`\alpha` together with the hypothesis that
+$`\alpha p` is the limit of the normalized counts at every good prime $`p`. The limit exists there
+({name}`Matrix.tendsto_localDensityCount_div_of_isUnit_det`), so the hypothesis only names it, and
+determines $`\alpha p` for every good prime.
 
 ## Main results
 
-* `Matrix.hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one`: the odd-rank product.
-* `Matrix.hasProd_inv_half_localDensity_of_card_eq_one`: in rank `1` the product is `1`.
-* `Matrix.hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two`: the even-rank product, in
-  rank at least `4`.
-* `Matrix.tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_one`,
-  `Matrix.tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_two`: the products are
+* {forward}`Matrix.hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one`: the odd-rank product.
+* {forward}`Matrix.hasProd_inv_half_localDensity_of_card_eq_one`: in rank $`1` the product is $`1`.
+* {forward}`Matrix.hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two`: the even-rank product,
+  in rank at least $`4`.
+* {forward}`Matrix.tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_one`,
+  {forward}`Matrix.tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_two`: the products are
   nonzero.
-* `Matrix.inv_half_localDensity_eq_inv_one_sub_kroneckerChar_of_card_eq_two`,
-  `Matrix.inv_half_localDensity_eq_inv_one_sub_legendreSym_of_card_eq_two`: in rank `2`, the
-  inverse normalized density at a good prime `p` is the Euler factor at `s = 1` of `χ_L`, with
-  `χ_L(p) = (-det A | p)`.
-* `Matrix.forall_inv_half_localDensity_eq_iff_isSquare_neg_det_of_card_eq_two`: in rank `2`,
-  every good local factor is `(1 - p⁻¹)⁻¹` exactly when `-det A` is a square.
+* {forward}`Matrix.inv_half_localDensity_eq_inv_one_sub_kroneckerChar_of_card_eq_two`,
+  {forward}`Matrix.inv_half_localDensity_eq_inv_one_sub_legendreSym_of_card_eq_two`: in rank $`2`,
+  the inverse normalized density at a good prime $`p` is the Euler factor at $`s = 1` of $`\chi_L`,
+  with $`\chi_L(p) = (-\det A | p)`.
+* {forward}`Matrix.forall_inv_half_localDensity_eq_iff_isSquare_neg_det_of_card_eq_two`: in rank
+  $`2`, every good local factor is $`(1 - p^{-1})^{-1}` exactly when $`-\det A` is a square.
 
 ## References
 
-* C. L. Siegel, *Über die analytische Theorie der quadratischen Formen*, Ann. of Math. 36
+* C. L. Siegel, _Über die analytische Theorie der quadratischen Formen_, Ann. of Math. 36
   (1935).
-* J. H. Conway, N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*, Proc. Roy.
+* J. H. Conway, N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_, Proc. Roy.
   Soc. London Ser. A 419 (1988), equation (6) and section 12.
 -/
 
@@ -82,12 +89,13 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The modulus `(2 det A).natAbs` of the good primes is nonzero. -/
+/-- The modulus {lean}`(2 * A.det).natAbs` of the good primes is nonzero. -/
 private theorem neZero_natAbs_two_mul_det {A : Matrix n n ℤ} (hdet : A.det ≠ 0) :
     NeZero (2 * A.det).natAbs :=
   ⟨Int.natAbs_ne_zero.mpr (mul_ne_zero two_ne_zero hdet)⟩
 
-/-- A prime `p ∤ 2 det A` is odd, and the determinant of `A` is a unit in `ℤ_p`. -/
+/-- A prime $`p \nmid 2 \det A` is odd, and the determinant of {lean}`A` is a unit in
+$`\mathbb{Z}_p`. -/
 private theorem ne_two_and_isUnit_det_map {A : Matrix n n ℤ} {p : ℕ} [Fact p.Prime]
     (hp : ¬ p ∣ (2 * A.det).natAbs) :
     p ≠ 2 ∧ IsUnit (A.map (Int.castRingHom ℤ_[p])).det := by
@@ -96,8 +104,8 @@ private theorem ne_two_and_isUnit_det_map {A : Matrix n n ℤ} {p : ℕ} [Fact p
   rintro rfl
   exact hp (dvd_mul_right _ _)
 
-/-- At an odd prime the Kronecker symbol of `4 (-1)^m det A` is the quadratic character of the
-signed determinant of the reduction of `A`, the sign in the even-rank local density. -/
+/-- At an odd prime the Kronecker symbol of $`4 (-1)^m \det A` is the quadratic character of the
+signed determinant of the reduction of {lean}`A`, the sign in the even-rank local density. -/
 private theorem kroneckerSym_eq_quadraticChar {A : Matrix n n ℤ} {p : ℕ} [Fact p.Prime]
     (hp : p ≠ 2) (m : ℕ) :
     TauCeti.kroneckerSym (4 * ((-1) ^ m * A.det)) p = quadraticChar (ZMod p)
@@ -116,11 +124,12 @@ private theorem kroneckerSym_eq_quadraticChar {A : Matrix n n ℤ} {p : ℕ} [Fa
 
 variable {A : Matrix n n ℤ}
 
-/-- **The product of the normalized local densities over the good primes, in odd rank.** Let `A`
-be a symmetric `(2m + 1) × (2m + 1)` integer matrix with nonzero determinant, and let `α p` be
-its local density at every prime `p ∤ 2 det A`. Then the product of `(α p / 2)⁻¹` over those
-primes converges to `∏_{i=1}^{m} ζ^{(S)}(2i)`, where `ζ^{(S)}(s) = ∏_{q ∈ S} (1 - q⁻ˢ) · ζ(s)` and
-`S` is the set of primes dividing `2 det A`. -/
+/-- *The product of the normalized local densities over the good primes, in odd rank.* Let {lean}`A`
+be a symmetric $`(2m + 1) \times (2m + 1)` integer matrix with nonzero determinant, and let
+$`\alpha p` be its local density at every prime $`p \nmid 2 \det A`. Then the product of
+$`(\alpha p / 2)^{-1}` over those primes converges to $`\prod_{i=1}^m \zeta^{(S)}(2i)`, where
+$`\zeta^{(S)}(s) = \prod_{q \in S} (1 - q^{-s}) \cdot \zeta(s)` and $`S` is the set of primes
+dividing $`2 \det A`. -/
 theorem hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one (hA : Aᵀ = A)
     (hdet : A.det ≠ 0) {m : ℕ} (hn : Fintype.card n = 2 * m + 1) {α : ℕ → ℚ}
     (hα : ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →
@@ -142,8 +151,8 @@ theorem hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one (hA : Aᵀ = A)
   push_cast
   ring
 
-/-- **The product of the normalized local densities over the good primes is nonzero, in odd
-rank.** -/
+/-- *The product of the normalized local densities over the good primes is nonzero, in odd
+rank.* -/
 theorem tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_one (hA : Aᵀ = A)
     (hdet : A.det ≠ 0) {m : ℕ} (hn : Fintype.card n = 2 * m + 1) {α : ℕ → ℚ}
     (hα : ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →
@@ -155,8 +164,8 @@ theorem tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_one (hA : A�
   exact TauCeti.prod_mul_riemannZeta_ne_zero _ _ (fun i _ => Nat.cast_ne_one.mpr (by omega))
     fun i _ => by simp; norm_cast; omega
 
-/-- **The product of the normalized local densities over the good primes, in rank `1`**: every
-normalized density `α p / 2` is `1`, and the product is `1`. -/
+/-- *The product of the normalized local densities over the good primes, in rank $`1`*: every
+normalized density $`\alpha p / 2` is $`1`, and the product is $`1`. -/
 theorem hasProd_inv_half_localDensity_of_card_eq_one (hdet : A.det ≠ 0)
     (hn : Fintype.card n = 1) {α : ℕ → ℚ}
     (hα : ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →
@@ -170,13 +179,14 @@ theorem hasProd_inv_half_localDensity_of_card_eq_one (hdet : A.det ≠ 0)
     rw [transpose_apply, Subsingleton.elim j i]
   simpa using hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one hA hdet (m := 0) hn hα
 
-/-- **The product of the normalized local densities over the good primes, in even rank at
-least `4`.** Let `A` be a symmetric `(2m + 2) × (2m + 2)` integer matrix with `m ≥ 1` and nonzero
-determinant, and let `α p` be its local density at every prime `p ∤ 2 det A`. Then the product of
-`(α p / 2)⁻¹` over those primes converges to `∏_{i=1}^{m} ζ^{(S)}(2i) · L(m + 1, χ_L)`, where
-`ζ^{(S)}(s) = ∏_{q ∈ S} (1 - q⁻ˢ) · ζ(s)` for `S` the set of primes dividing `2 det A`, and `χ_L` is
-the Kronecker character of `4 (-1)^{m+1} det A`: it vanishes on `S`, and its value at a prime
-`p ∉ S` is the Legendre symbol `((-1)^{m+1} det A | p)`. -/
+/-- *The product of the normalized local densities over the good primes, in even rank at least
+$`4`.* Let {lean}`A` be a symmetric $`(2m + 2) \times (2m + 2)` integer matrix with $`m \ge 1` and
+nonzero determinant, and let $`\alpha p` be its local density at every prime $`p \nmid 2 \det A`.
+Then the product of $`(\alpha p / 2)^{-1}` over those primes converges to
+$`\prod_{i=1}^m \zeta^{(S)}(2i) \cdot L(m + 1, \chi_L)`, where
+$`\zeta^{(S)}(s) = \prod_{q \in S} (1 - q^{-s}) \cdot \zeta(s)` for $`S` the set of primes dividing
+$`2 \det A`, and $`\chi_L` is the Kronecker character of $`4 (-1)^{m+1} \det A`: it vanishes on
+$`S`, and its value at a prime $`p \notin S` is the Legendre symbol $`((-1)^{m+1} \det A | p)`. -/
 theorem hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two (hA : Aᵀ = A)
     (hdet : A.det ≠ 0) {m : ℕ} (hm : m ≠ 0) (hn : Fintype.card n = 2 * m + 2) {α : ℕ → ℚ}
     (hα : ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →
@@ -215,8 +225,8 @@ theorem hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two (hA : Aᵀ = A)
   simp only [div_eq_mul_inv, mul_inv]
   ring
 
-/-- **The product of the normalized local densities over the good primes is nonzero, in even rank
-at least `4`.** -/
+/-- *The product of the normalized local densities over the good primes is nonzero, in even rank
+at least $`4`.* -/
 theorem tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_two (hA : Aᵀ = A)
     (hdet : A.det ≠ 0) {m : ℕ} (hm : m ≠ 0) (hn : Fintype.card n = 2 * m + 2) {α : ℕ → ℚ}
     (hα : ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →
@@ -232,15 +242,15 @@ theorem tprod_inv_half_localDensity_ne_zero_of_card_eq_two_mul_add_two (hA : A�
 
 /-! ### Rank two
 
-In rank `2` the inverse normalized density at a good prime is the Euler factor at `s = 1` of the
-quadratic character of `-det A`. There the Euler product of this character converges at best
+In rank $`2` the inverse normalized density at a good prime is the Euler factor at $`s = 1` of the
+quadratic character of $`-\det A`. There the Euler product of this character converges at best
 conditionally, so the statements below concern the local factors only. -/
 
-/-- **The local factor at a good prime, in rank `2`.** Let `A` be a symmetric `2 × 2` integer
-matrix with nonzero determinant, and let `α_p` be its local density at a prime `p ∤ 2 det A`.
-Then the inverse normalized density `(α_p / 2)⁻¹` is the Euler factor `(1 - χ_L(p) p⁻¹)⁻¹` at
-`s = 1` of the Kronecker character `χ_L` of `-4 det A`, whose value at `p` is the Legendre symbol
-`(-det A | p)`. -/
+/-- *The local factor at a good prime, in rank $`2`.* Let {lean}`A` be a symmetric $`2 \times 2`
+integer matrix with nonzero determinant, and let $`\alpha_p` be its local density at a prime
+$`p \nmid 2 \det A`. Then the inverse normalized density $`(\alpha_p / 2)^{-1}` is the Euler factor
+$`(1 - \chi_L(p) p^{-1})^{-1}` at $`s = 1` of the Kronecker character $`\chi_L` of $`-4 \det A`,
+whose value at {lean}`p` is the Legendre symbol $`(-\det A \mid p)`. -/
 theorem inv_half_localDensity_eq_inv_one_sub_kroneckerChar_of_card_eq_two {K : Type*} [Field K]
     [CharZero K] (hA : Aᵀ = A) (hdet : A.det ≠ 0) (hn : Fintype.card n = 2)
     (p : ℕ) [Fact p.Prime] (hp : ¬ p ∣ (2 * A.det).natAbs) :
@@ -260,9 +270,10 @@ theorem inv_half_localDensity_eq_inv_one_sub_kroneckerChar_of_card_eq_two {K : T
   push_cast
   ring
 
-/-- **The local factor at a good prime, in rank `2`, as a Legendre symbol.** Let `A` be a symmetric
-`2 × 2` integer matrix, and let `α_p` be its local density at a prime `p ∤ 2 det A` (so that
-`det A ≠ 0`). Then `(α_p / 2)⁻¹ = (1 - (-det A | p) p⁻¹)⁻¹`. -/
+/-- *The local factor at a good prime, in rank $`2`, as a Legendre symbol.* Let {lean}`A` be a
+symmetric $`2 \times 2` integer matrix, and let $`\alpha_p` be its local density at a prime
+$`p \nmid 2 \det A` (so that {lean}`det A ≠ 0`). Then
+$`(\alpha_p / 2)^{-1} = (1 - (-\det A | p) p^{-1})^{-1}`. -/
 theorem inv_half_localDensity_eq_inv_one_sub_legendreSym_of_card_eq_two {K : Type*} [Field K]
     [CharZero K] (hA : Aᵀ = A) (hn : Fintype.card n = 2)
     (p : ℕ) [Fact p.Prime] (hp : ¬ p ∣ (2 * A.det).natAbs) :
@@ -277,12 +288,13 @@ theorem inv_half_localDensity_eq_inv_one_sub_legendreSym_of_card_eq_two {K : Typ
   rw [← Nat.cast_ofNat, Int.gcd_natCast_natCast]
   exact Nat.coprime_two_left.mpr ((Fact.out : p.Prime).odd_of_ne_two hp2)
 
-/-- **The split regime in rank `2`.** Let `A` be a symmetric `2 × 2` integer matrix, and let `α_p`
-be its local density at each prime `p`. Then every good local factor
-`(α_p / 2)⁻¹`, at a prime `p ∤ 2 det A`, is the Euler factor `(1 - p⁻¹)⁻¹` of `ζ` at `s = 1`
-exactly when `-det A` is a square. Otherwise some good prime has factor `(1 + p⁻¹)⁻¹`, and the
-character of the local factors is nontrivial (`TauCeti.kroneckerChar_eq_one_iff_isSquare`). The
-hyperbolic plane, with `-det = 1`, is split. -/
+/-- *The split regime in rank $`2`.* Let {lean}`A` be a symmetric $`2 \times 2` integer matrix, and
+let $`\alpha_p` be its local density at each prime $`p`. Then every good local factor
+$`(\alpha_p / 2)^{-1}`, at a prime $`p \nmid 2 \det A`, is the Euler factor $`(1 - p^{-1})^{-1}` of
+$`\zeta` at $`s = 1` exactly when $`-\det A` is a square. Otherwise some good prime has factor
+$`(1 + p^{-1})^{-1}`, and the character of the local factors is nontrivial
+({name}`TauCeti.kroneckerChar_eq_one_iff_isSquare`). The hyperbolic plane, with $`-\det = 1`, is
+split. -/
 theorem forall_inv_half_localDensity_eq_iff_isSquare_neg_det_of_card_eq_two {K : Type*}
     [Field K] [CharZero K] (hA : Aᵀ = A) (hn : Fintype.card n = 2) :
     (∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →
@@ -315,9 +327,9 @@ theorem forall_inv_half_localDensity_eq_iff_isSquare_neg_det_of_card_eq_two {K :
     rw [hfactor p hp, (legendreSym.eq_one_iff p ((hgood p).mp hp).2).mpr
       ⟨(s : ZMod p), by rw [hs, Int.cast_mul]⟩, Int.cast_one, one_mul]
 
-/-! The hyperbolic plane `U = !![0, 1; 1, 0]` has `-det U = 1`, a square, so every good local
-factor is `(1 - p⁻¹)⁻¹`. The sum of two squares `!![1, 0; 0, 1]` has `-det = -1`, which is not a
-square, so its local factors are not all of this form. -/
+/-! The hyperbolic plane {forward_lean}`U = !![0, 1; 1, 0]` has $`-\det U = 1`, a square, so every
+good local factor is $`(1 - p^{-1})^{-1}`. The sum of two squares {lean}`!![1, 0; 0, 1]` has
+$`-\det = -1`, which is not a square, so its local factors are not all of this form. -/
 
 example {A : Matrix (Fin 2) (Fin 2) ℤ} (hU : A = !![0, 1; 1, 0]) :
     ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ (2 * A.det).natAbs →

@@ -15,49 +15,53 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.Squares
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations at odd primes from the discriminant bilinear form
 
-Let `L` and `M` be nondegenerate integral lattices and `p` an odd prime. The localizations
-`L_p = ℤ_p ⊗[ℤ] L` and `M_p` are integrally isometric exactly when `L` and `M` have the same rank,
-their determinants lie in one square class of `ℤ_p`, and the `p`-primary components of their
-discriminant bilinear modules are isometric
-(`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_nonempty_isometry_primaryComponent`).
+Let $`L` and $`M` be nondegenerate integral lattices and $`p` an odd prime. The localizations
+$`L_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} L` and $`M_p` are integrally isometric exactly when $`L`
+and $`M` have the same rank, their determinants lie in one square class of $`\mathbb{Z}_p`, and the
+$`p`-primary components of their discriminant bilinear modules are isometric
+({forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_nonempty_isometry_primaryComponent`).
 
 Necessity is the invariance of the rank, of the determinant square class and of the discriminant
-form under local isometry. For sufficiency, diagonalize: `L_p` has an orthogonal basis with
-self-pairings `uᵢ pᵏⁱ`, `uᵢ` a unit, and the `p`-primary component of `b_L` is the orthogonal sum
-of the odd cyclic pairings `b_{θᵢ}^{(p)}(pᵏⁱ)` for integers `θᵢ ≡ uᵢ (mod pᵏⁱ)` with the same
-reduction modulo `p` as `uᵢ` (`PadicInt.exists_intCast_dvd_sub_and_toZMod_eq`). The
-classification of such sums gives, for every `m ≥ 1`, equally many basis vectors of `L_p` and of
-`M_p` with exponent `m`, and equal products of the Legendre symbols of their coefficients, so that
-the products of the corresponding units of `L_p` and `M_p` lie in one square class. The rank then
-fixes the number of unimodular basis vectors, and the determinant fixes the square class of the
-product of their units. An orthogonal basis with these data determines the form up to isometry
-(`LinearMap.BilinForm.iIsOrtho.equivalent_of_card_eq_of_isSquare_prod_mul_prod`).
+form under local isometry. For sufficiency, diagonalize: $`L_p` has an orthogonal basis with
+self-pairings $`u_i p^{ki}`, $`u_i` a unit, and the $`p`-primary component of $`b_L` is the
+orthogonal sum of the odd cyclic pairings $`b_{\theta_i}^{(p)}(p^{ki})` for integers
+$`\theta_i \equiv u_i(\operatorname{mod}(p^{ki}))` with the same reduction modulo $`p` as $`u_i`
+({name}`PadicInt.exists_intCast_dvd_sub_and_toZMod_eq`). The classification of such sums gives, for
+every $`m \ge 1`, equally many basis vectors of $`L_p` and of $`M_p` with exponent $`m`, and equal
+products of the Legendre symbols of their coefficients, so that the products of the corresponding
+units of $`L_p` and $`M_p` lie in one square class. The rank then fixes the number of unimodular
+basis vectors, and the determinant fixes the square class of the product of their units. An
+orthogonal basis with these data determines the form up to isometry
+({name}`LinearMap.BilinForm.iIsOrtho.equivalent_of_card_eq_of_isSquare_prod_mul_prod`).
 
-So, away from `2`, the genus of a nondegenerate lattice is determined by its signature and its
+So, away from $`2`, the genus of a nondegenerate lattice is determined by its signature and its
 discriminant bilinear form: two nondegenerate lattices lie in one genus exactly when their
-signatures agree, their discriminant bilinear modules are isometric, and their localizations at
-`2` are isometric
-(`TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_and_localIntegralForm_two_equivalent`).
+signatures agree, their discriminant bilinear modules are isometric, and their localizations at $`2`
+are isometric
+({forward}`TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_and_localIntegralForm_two_equivalent`).
 
 ## Main results
 
-* `TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_nonempty_isometry_primaryComponent`:
-  at an odd prime, the localization of a nondegenerate lattice is determined up to isometry by
-  the rank, the determinant square class and the `p`-primary discriminant bilinear form.
-* `TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_and_localIntegralForm_two_equivalent`:
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_nonempty_isometry_primaryComponent`:
+  at an odd prime, the localization of a nondegenerate lattice is determined up to isometry by the
+  rank, the determinant square class and the $`p`-primary discriminant bilinear form.
+* {forward}`TauCeti.IntegralLattice.sameGenus_iff_nonempty_isometry_and_localIntegralForm_two_equivalent`:
   the genus of a nondegenerate lattice is determined by its signature, its discriminant bilinear
-  form and its localization at `2`.
+  form and its localization at $`2`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.9 and
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.9 and
   Corollary 1.16.3.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 92:2.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 92:2.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -71,11 +75,11 @@ variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module 
 
 /-! ### Diagonal Jordan data -/
 
-/-- **Square classes of the diagonal Jordan data.** Let `u` and `v` be families of `p`-adic units,
-grouped by exponents `k` and `l`, with integer representatives `θ` and `η` modulo `p`. If the
-products of the Legendre symbols of the representatives agree in every positive exponent, and the
-product of all the units is a square, then in every exponent the products of the units lie in one
-square class. -/
+/-- *Square classes of the diagonal Jordan data.* Let {lean}`u` and {lean}`v` be families of
+{lean}`p`-adic units, grouped by exponents {lean}`k` and {lean}`l`, with integer representatives
+{lean}`θ` and {lean}`η` modulo {lean}`p`. If the products of the Legendre symbols of the
+representatives agree in every positive exponent, and the product of all the units is a square, then
+in every exponent the products of the units lie in one square class. -/
 private theorem isSquare_prod_filter_mul_prod_filter (hp : p ≠ 2) {ι κ : Type*} [Fintype ι]
     [Fintype κ] {u : ι → ℤ_[p]ˣ} {v : κ → ℤ_[p]ˣ} {k : ι → ℕ} {l : κ → ℕ} {θ : ι → ℤ} {η : κ → ℤ}
     (hθz : ∀ i, PadicInt.toZMod (u i : ℤ_[p]) = θ i)
@@ -107,8 +111,9 @@ private theorem isSquare_prod_filter_mul_prod_filter (hp : p ≠ 2) {ι κ : Typ
 
 variable {L : IntegralLattice V} {M : IntegralLattice W} [L.IsNondegenerate] [M.IsNondegenerate]
 
-/-- **Sufficiency.** At an odd prime, lattices of equal rank, with determinants in one square class
-of `ℤ_p` and isometric `p`-primary discriminant bilinear forms, have isometric localizations. -/
+/-- *Sufficiency.* At an odd prime, lattices of equal rank, with determinants in one square class of
+$`\mathbb{Z}_p` and isometric {lean}`p`-primary discriminant bilinear forms, have isometric
+localizations. -/
 private theorem localIntegralForm_equivalent_of_isometry (hp : p ≠ 2)
     (hrank : finrank ℤ L = finrank ℤ M)
     (hdet : IsSquare ((L.determinant : ℤ_[p]) * (M.determinant : ℤ_[p])))
@@ -161,12 +166,12 @@ private theorem localIntegralForm_equivalent_of_isometry (hp : p ≠ 2)
     (PadicInt.isUnit_two hp) hb hc hbu hcv hcard
     (isSquare_prod_filter_mul_prod_filter hp hθz hηz (fun m hm ↦ (hdata m hm).2) htot)
 
-/-- **Localizations at odd primes from the discriminant bilinear form.** At an odd prime `p`, the
-localizations of two nondegenerate lattices are integrally isometric exactly when the lattices
-have the same rank, their determinants lie in one square class of `ℤ_p`, and the `p`-primary
-components of their discriminant bilinear modules are isometric. When the determinants are units
-at `p` the last condition is empty, and this is the unimodular classification
-`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff`. -/
+/-- *Localizations at odd primes from the discriminant bilinear form.* At an odd prime {lean}`p`,
+the localizations of two nondegenerate lattices are integrally isometric exactly when the lattices
+have the same rank, their determinants lie in one square class of $`\mathbb{Z}_p`, and the
+{lean}`p`-primary components of their discriminant bilinear modules are isometric. When the
+determinants are units at {lean}`p` the last condition is empty, and this is the unimodular
+classification {name}`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff`. -/
 theorem localIntegralForm_equivalent_iff_nonempty_isometry_primaryComponent (hp : p ≠ 2) :
     (L.localIntegralForm p).Equivalent (M.localIntegralForm p) ↔
       finrank ℤ L = finrank ℤ M ∧
@@ -180,9 +185,9 @@ theorem localIntegralForm_equivalent_iff_nonempty_isometry_primaryComponent (hp 
     (L.localIntegralForm_equivalent_imp M p h).2, h.map primaryDiscriminantBilinearIsometry⟩,
     fun ⟨hrank, hdet, ⟨f⟩⟩ ↦ localIntegralForm_equivalent_of_isometry hp hrank hdet f⟩
 
-/-- **The genus away from `2`.** Two nondegenerate lattices lie in one genus exactly when their
+/-- *The genus away from $`2`.* Two nondegenerate lattices lie in one genus exactly when their
 signatures agree, their discriminant bilinear modules are isometric, and their localizations at
-`2` are isometric. So away from `2` the genus is determined by the signature and the discriminant
+$`2` are isometric. So away from $`2` the genus is determined by the signature and the discriminant
 bilinear form. -/
 theorem sameGenus_iff_nonempty_isometry_and_localIntegralForm_two_equivalent :
     L.SameGenus M ↔ L.signature = M.signature ∧

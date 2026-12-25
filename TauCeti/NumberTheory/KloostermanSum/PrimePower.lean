@@ -12,38 +12,46 @@ import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.Data.ZMod.ReductionFiber
 import TauCeti.Data.ZMod.Units
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisted Kloosterman sums modulo a prime power
 
-For a prime `p`, an exponent `k` and `m, n ∈ ZMod (p ^ k)`, the untwisted Kloosterman sum modulo
-`p ^ k` is `S(m, n; p ^ k) = K(1, ψ; m, n) = ∑_{x ∈ (ZMod (p ^ k))ˣ} ψ(m x + n x⁻¹)` with
-`ψ = ZMod.stdAddChar`, that is `ψ(x) = e(x / p ^ k)`. This file evaluates it in two cases.
-Both proofs use the stationary phase of `TauCeti.NumberTheory.KloostermanSum.StationaryPhase`
-with `t = p ^ (k - ⌊k / 2⌋)`, so that `t * t = 0`.
+For a prime $`p`, an exponent $`k` and $`m, n \in \operatorname{ZMod}(p^k)`, the untwisted
+Kloosterman sum modulo $`p^k` is
+$`S(m, n; p^k) = K(1, \psi; m, n) = \sum_{x \in (\operatorname{ZMod}(p^k))^\times} \psi(m x + n x^{-1})`
+with $`\psi =` {name}`ZMod.stdAddChar`, that is $`\psi(x) = e(x / p^k)`. This file evaluates it in
+two cases. Both proofs use the stationary phase of
+{module}`TauCeti.NumberTheory.KloostermanSum.StationaryPhase` with
+$`t = p^{k - \lfloor k / 2\rfloor}`, so that $`t \cdot t = 0`.
 
-* **Non-square case.** For every `k ≥ 2` and every prime `p` (more generally every `p ≠ 0`): if
-  `m n` is not a square modulo `p`, then `S(m, n; p ^ k) = 0`. A unit `x` that contributes satisfies
-  `m x ≡ n x⁻¹ (mod p)`, and then `m n ≡ (m x)² (mod p)`.
-* **Even exponent.** For an odd prime `p`, `k = 2 h` with `h ≥ 1`, `m n` a unit and
-  `m n = ℓ²`: `S(m, n; p ^ (2 h)) = p ^ h (ψ(2 ℓ) + ψ(-2 ℓ)) = 2 p ^ h Re e(2 ℓ / p ^ (2 h))`.
-  After the substitution `x ↦ ℓ m⁻¹ x` the sum is `S(ℓ, ℓ; p ^ (2 h))`. The units that contribute
-  to it are the `x` with `x ≡ ±1 (mod p ^ h)`. For each of them `x + x⁻¹ = ±2`, and there are
-  `p ^ h` of them in each of the two classes.
+* *Non-square case.* For every $`k \ge 2` and every prime $`p` (more generally every $`p \ne 0`): if
+  $`m n` is not a square modulo $`p`, then $`S(m, n; p^k) = 0`. A unit $`x` that contributes
+  satisfies $`m(x) \equiv n(x^{-1}, \operatorname{mod}(p))`, and then
+  $`m n \equiv (m x)^2 \pmod{p}`.
+* *Even exponent.* For an odd prime $`p`, $`k = 2 h` with $`h \ge 1`, $`m n` a unit and
+  $`m n = \mathcal{l}^2`:
+  $`S(m, n; p^{2h}) = p^h (\psi(2 \ell) + \psi(-2 \ell)) = 2 p^h \operatorname{Re} e(2 \ell / p^{2h})`.
+  After the substitution $`x \mapsto \mathcal{l} m^{-1} x` the sum is $`S(\ell, \ell; p^{2h})`. The
+  units that contribute to it are the $`x` with $`x \equiv \pm1 (\operatorname{mod}(p)^h)`. For each
+  of them $`x + x^{-1} = \pm2`, and there are $`p^h` of them in each of the two classes.
 
 ## Main results
 
-* `TauCeti.kloostermanSum_one_zmod_pow_eq_zero_of_not_isSquare`: `S(m, n; p ^ k) = 0` for
-  `k ≥ 2` when `m n` is not a square modulo `p`, for every primitive additive character of
-  `ZMod (p ^ k)`.
-* `TauCeti.kloostermanSum_one_zmod_prime_pow_two_mul`: the even-exponent evaluation
-  `K(1, ψ; m, n) = p ^ h (ψ(2 ℓ) + ψ(-2 ℓ))` modulo `p ^ (2 h)`, for every primitive `ψ`.
-* `TauCeti.kloostermanSum_one_zmod_prime_pow_two_mul_eq_re`: the same evaluation for
-  `ψ = ZMod.stdAddChar`, in the form `2 p ^ h Re(ψ(2 ℓ))`.
+* {forward}`TauCeti.kloostermanSum_one_zmod_pow_eq_zero_of_not_isSquare`: $`S(m, n; p^k) = 0` for
+  $`k \ge 2` when $`m n` is not a square modulo $`p`, for every primitive additive character of
+  {forward_lean}`ZMod (p ^ k)`.
+* {forward}`TauCeti.kloostermanSum_one_zmod_prime_pow_two_mul`: the even-exponent evaluation
+  $`K(1, \psi; m, n) = p^h (\psi(2 \ell) + \psi(-2 \ell))` modulo $`p^{2 h}`, for every primitive
+  $`\psi`.
+* {forward}`TauCeti.kloostermanSum_one_zmod_prime_pow_two_mul_eq_re`: the same evaluation for
+  $`\psi =` {name}`ZMod.stdAddChar`, in the form $`2 p^h \operatorname{Re}(\psi(2 \mathcal{l}))`.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium 53, Ch. 12 §12.3,
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium 53, Ch. 12 §12.3,
   evaluation (12.39).
 -/
 
@@ -55,8 +63,9 @@ namespace TauCeti
 
 variable {R' : Type*} [CommRing R']
 
-/-- For an odd prime `p` and a unit `ℓ`, a unit `x` of `ZMod (p ^ (2 h))` satisfies
-`p ^ h (ℓ x - ℓ x⁻¹) = 0` if and only if `x ≡ ±1 (mod p ^ h)`. -/
+/-- For an odd prime {lean}`p` and a unit {lean}`ℓ`, a unit {lean}`x` of {lean}`ZMod (p ^ (2 * h))`
+satisfies {lean}`((p ^ h : ℕ) : ZMod (p ^ (2 * h))) * (ℓ * x - ℓ * x⁻¹) = 0` if and only if
+$`x \equiv \pm1 (\operatorname{mod}(p)^h)`. -/
 private theorem natCast_mul_eq_zero_iff_unitsMap {p h : ℕ} [Fact p.Prime] [NeZero h] (hp : p ≠ 2)
     (hrc : p ^ h ∣ p ^ (2 * h)) {ℓ : ZMod (p ^ (2 * h))} (hℓ : IsUnit ℓ)
     (x : (ZMod (p ^ (2 * h)))ˣ) :
@@ -75,8 +84,10 @@ private theorem natCast_mul_eq_zero_iff_unitsMap {p h : ℕ} [Fact p.Prime] [NeZ
   simpa only [Units.ext_iff, Units.val_mul, Units.val_one, Units.val_neg] using
     IsLocalRing.mul_self_eq_one_iff h2
 
-/-- For `E * E = 1` in `(ZMod (r * r))ˣ`, the sum of `ψ(ℓ x + ℓ x⁻¹)` over the units `x` with
-`x ≡ E (mod r)` is `r ψ(2 E ℓ)`: each such `x` has `x + x⁻¹ = 2 E`. -/
+/-- For $`E \cdot E = 1` in {lean}`(ZMod (r * r))ˣ`, the sum of
+$`\psi(\mathcal{l} x + \mathcal{l} x^{-1})` over the units $`x` with
+$`x \equiv E(\operatorname{mod}(r))` is $`r \psi(2 E \mathcal{l})`: each such $`x` has
+$`x + x^{-1} = 2 E`. -/
 private theorem sum_filter_unitsMap_eq {r c : ℕ} [NeZero c] (hc : r * r = c)
     (hrc : r ∣ c) (ψ : AddChar (ZMod c) R') (ℓ : ZMod c) (E : (ZMod c)ˣ) (hE : E * E = 1) :
     ∑ x : (ZMod c)ˣ with ZMod.unitsMap hrc x = ZMod.unitsMap hrc E,
@@ -108,9 +119,10 @@ private theorem sum_filter_unitsMap_eq {r c : ℕ} [NeZero c] (hc : r * r = c)
     rw [this, ← hc, Nat.mul_div_cancel _ (NeZero.pos r)]
   rw [sum_congr rfl hterm, sum_const, hcard, nsmul_eq_mul]
 
-/-- **Salié's evaluation for an even exponent.** For an odd prime `p`, `h ≥ 1`, a primitive
-additive character `ψ` of `ZMod (p ^ (2 h))`, and `m, n, ℓ ∈ ZMod (p ^ (2 h))` with `m n` a unit
-and `ℓ² = m n`: `K(1, ψ; m, n) = p ^ h (ψ(2 ℓ) + ψ(-2 ℓ))`. -/
+/-- *Salié's evaluation for an even exponent.* For an odd prime {lean}`p`, $`h \ge 1`, a primitive
+additive character {lean}`ψ` of {lean}`ZMod (p ^ (2 * h))`, and
+$`m, n, \ell \in \operatorname{ZMod}(p^{2h})` with $`m n` a unit and $`\mathcal{l}^2 = m n`:
+$`K(1, \psi; m, n) = p^h (\psi(2 \ell) + \psi(-2 \ell))`. -/
 theorem kloostermanSum_one_zmod_prime_pow_two_mul [IsDomain R'] {p h : ℕ} [Fact p.Prime]
     (hp : p ≠ 2) (hh : h ≠ 0) {ψ : AddChar (ZMod (p ^ (2 * h))) R'} (hψ : ψ.IsPrimitive)
     {m n ℓ : ZMod (p ^ (2 * h))}
@@ -149,9 +161,9 @@ theorem kloostermanSum_one_zmod_prime_pow_two_mul [IsDomain R'] {p h : ℕ} [Fac
   simp only [Units.val_one, Units.val_neg, mul_one, mul_neg, neg_mul, Nat.cast_pow]
   ring
 
-/-- **Salié's evaluation for an even exponent**, against `ZMod.stdAddChar`: for an odd prime
-`p`, `h ≥ 1`, `m n` a unit and `ℓ² = m n` in `ZMod (p ^ (2 h))`,
-`S(m, n; p ^ (2 h)) = 2 p ^ h Re e(2 ℓ / p ^ (2 h))`. -/
+/-- *Salié's evaluation for an even exponent*, against {name}`ZMod.stdAddChar`: for an odd prime
+{lean}`p`, $`h \ge 1`, $`m n` a unit and $`\mathcal{l}^2 = m n` in {lean}`ZMod (p ^ (2 * h))`,
+$`S(m, n; p^{2h}) = 2 p^h \operatorname{Re} e(2 \ell / p^{2h})`. -/
 theorem kloostermanSum_one_zmod_prime_pow_two_mul_eq_re {p h : ℕ} [Fact p.Prime] (hp : p ≠ 2)
     (hh : h ≠ 0) {m n ℓ : ZMod (p ^ (2 * h))} (hmn : IsUnit (m * n)) (hℓ : ℓ ^ 2 = m * n) :
     kloostermanSum (1 : MulChar (ZMod (p ^ (2 * h))) ℂ) ZMod.stdAddChar m n =
@@ -161,9 +173,9 @@ theorem kloostermanSum_one_zmod_prime_pow_two_mul_eq_re {p h : ℕ} [Fact p.Prim
   push_cast
   ring
 
-/-- **The non-square case.** For `p ≠ 0` (in particular a prime), `k ≥ 2`, a primitive additive
-character `ψ` of `ZMod (p ^ k)`, and `m, n ∈ ZMod (p ^ k)` with `m n` not a square modulo `p`:
-`K(1, ψ; m, n) = 0`. -/
+/-- *The non-square case.* For $`p \ne 0` (in particular a prime), $`k \ge 2`, a primitive additive
+character {lean}`ψ` of {lean}`ZMod (p ^ k)`, and $`m, n \in \operatorname{ZMod}(p^k)` with $`m n`
+not a square modulo {lean}`p`: $`K(1, \psi; m, n) = 0`. -/
 theorem kloostermanSum_one_zmod_pow_eq_zero_of_not_isSquare [IsDomain R'] {p k : ℕ} [NeZero p]
     (hk : 2 ≤ k) {ψ : AddChar (ZMod (p ^ k)) R'} (hψ : ψ.IsPrimitive) {m n : ZMod (p ^ k)}
     (hmn : ¬ IsSquare ((m * n).cast : ZMod p)) :

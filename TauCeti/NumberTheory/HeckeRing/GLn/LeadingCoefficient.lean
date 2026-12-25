@@ -9,37 +9,43 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.PrimeDecomposition
 public import TauCeti.NumberTheory.HeckeRing.Multiplication
 import TauCeti.LinearAlgebra.Matrix.ChainConjugate
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The leading coefficient of a product of diagonal double cosets
 
-For positive divisibility chains `a` and `b`, the double coset `T(a b)` occurs in the product
-`T(a) · T(b)` of the integral Hecke ring of `(SL_n(ℤ), Δ)` with coefficient exactly one. For
-`p`-power diagonals with monotone exponent vectors `e` and `f` this is the coefficient of the
-leading term `T(p ^ (e + f))` of `T(p ^ e) · T(p ^ f)`; the companion statement that every other
-coset of the product lies strictly below it in the dominance order is
-`HeckeRing.GLn.exists_primePowDiag_of_diagElem_mul_apply_ne_zero`. Together they form the
-triangular expansion on which Shimura's presentation of the `p`-local Hecke ring as a polynomial
-ring rests (Theorem 3.20).
+For positive divisibility chains $`a` and $`b`, the double coset $`T(a b)` occurs in the product
+$`T(a) \cdot T(b)` of the integral Hecke ring of $`(\operatorname{SL}_n(\mathbb{Z}), \Delta)` with
+coefficient exactly one. For $`p`-power diagonals with monotone exponent vectors $`e` and $`f` this
+is the coefficient of the leading term $`T(p^{e + f})` of $`T(p^e) \cdot T(p^f)`; the companion
+statement that every other coset of the product lies strictly below it in the dominance order is
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.ProductSupport")}`HeckeRing.GLn.exists_primePowDiag_of_diagElem_mul_apply_ne_zero`.
+Together they form the triangular expansion on which Shimura's presentation of the $`p`-local Hecke
+ring as a polynomial ring rests (Theorem 3.20).
 
-The coefficient is Shimura's multiplicity: the number of left cosets `σ diag(a) SL_n(ℤ)` in the
-double coset `T(a)` for which `σ diag(a) τ diag(b)` lies in `diag(a b) SL_n(ℤ)` for some `τ`.
-The coset of `σ = 1` is one of them, and it is the only one by
-`Matrix.dvd_apply_mul_of_dvd_mul_diagonal_mul_diagonal_apply`: an equation
-`σ diag(a) τ diag(b) = diag(a) diag(b) γ` with `σ`, `τ`, `γ` in `SL_n(ℤ)` forces
-`diag(a)⁻¹ σ diag(a)` to be integral.
+The coefficient is Shimura's multiplicity: the number of left cosets
+$`\sigma \operatorname{diag}(a) \operatorname{SL}_n(\mathbb{Z})` in the double coset $`T(a)` for
+which $`\sigma \operatorname{diag}(a) \tau \operatorname{diag}(b)` lies in
+$`\operatorname{diag}(a b) \operatorname{SL}_n(\mathbb{Z})` for some $`\tau`. The coset of
+$`\sigma = 1` is one of them, and it is the only one by
+{name}`Matrix.dvd_apply_mul_of_dvd_mul_diagonal_mul_diagonal_apply`: an equation
+$`\sigma \operatorname{diag}(a) \tau \operatorname{diag}(b) = \operatorname{diag}(a) \operatorname{diag}(b) \gamma`
+with $`\sigma`, $`\tau`, $`\gamma` in $`\operatorname{SL}_n(\mathbb{Z})` forces
+$`\operatorname{diag}(a)^{-1} \sigma \operatorname{diag}(a)` to be integral.
 
 ## Main results
 
-* `HeckeRing.GLn.diagElem_mul_apply_diagCoset_mul`: the coefficient of `T(a b)` in
-  `T(a) · T(b)` is `1`.
-* `HeckeRing.GLn.diagElem_primePowDiag_mul_apply_diagCoset_add`: the coefficient of
-  `T(p ^ (e + f))` in `T(p ^ e) · T(p ^ f)` is `1`.
+* {forward}`HeckeRing.GLn.diagElem_mul_apply_diagCoset_mul`: the coefficient of $`T(a b)` in
+  $`T(a) \cdot T(b)` is $`1`.
+* {forward}`HeckeRing.GLn.diagElem_primePowDiag_mul_apply_diagCoset_add`: the coefficient of
+  $`T(p^{e + f})` in $`T(p^e) \cdot T(p^f)` is $`1`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2, the proof of Theorem 3.20.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2, the proof of Theorem 3.20.
 -/
 
 public section
@@ -50,8 +56,9 @@ namespace HeckeRing.GLn
 
 variable {n : ℕ}
 
-/-- If `a i ∣ σ i j * a j` for all `i` and `j`, then conjugating `σ ∈ SL_n(ℤ)` by `diag(a)`
-stays in `SL_n(ℤ)`. -/
+/-- If $`a(i) \mid \sigma(i, j) \cdot a(j)` for all $`i` and $`j`, then conjugating
+$`\sigma \in \operatorname{SL}_n(\mathbb{Z})` by $`\operatorname{diag}(a)` stays in
+$`\operatorname{SL}_n(\mathbb{Z})`. -/
 private lemma natDiagGL_inv_mul_mul_mem_SLnZ {a : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (σ : SpecialLinearGroup (Fin n) ℤ) (h : ∀ i j, (a i : ℤ) ∣ σ i j * a j) :
     (natDiagGL n a)⁻¹ * mapGL ℚ σ * natDiagGL n a ∈ SLnZ n := by
@@ -72,9 +79,13 @@ private lemma natDiagGL_inv_mul_mul_mem_SLnZ {a : Fin n → ℕ} (ha : ∀ i, 0 
     Int.coe_castRingHom, map_apply]
   exact_mod_cast hij.symm
 
-/-- **A product landing in `diag(a b) SL_n(ℤ)` has a trivial first factor.** If
-`σ diag(a) τ diag(b) = diag(a b) γ` in `GL_n(ℚ)` with `σ`, `τ`, `γ` in `SL_n(ℤ)`, then
-`diag(a)⁻¹ σ diag(a)` lies in `SL_n(ℤ)`. -/
+/-- *A product landing in $`\operatorname{diag}(a b) \operatorname{SL}_n(\mathbb{Z})` has a trivial
+first factor.* If
+$`\sigma \operatorname{diag}(a) \tau \operatorname{diag}(b) = \operatorname{diag}(a b) \gamma` in
+$`\operatorname{GL}_n(\mathbb{Q})` with {lean}`σ`, {lean}`τ`, {lean}`γ` in
+$`\operatorname{SL}_n(\mathbb{Z})`, then
+$`\operatorname{diag}(a)^{-1} \sigma \operatorname{diag}(a)` lies in
+$`\operatorname{SL}_n(\mathbb{Z})`. -/
 private lemma natDiagGL_inv_mul_mul_mem_SLnZ_of_eq {a b : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (ha' : IsDvdChain a) (hb : ∀ i, 0 < b i) (hb' : IsDvdChain b) {σ τ γ : GL (Fin n) ℚ}
     (hσ : σ ∈ SLnZ n) (hτ : τ ∈ SLnZ n) (hγ : γ ∈ SLnZ n)
@@ -107,7 +118,7 @@ private lemma natDiagGL_inv_mul_mul_mem_SLnZ_of_eq {a b : Fin n → ℕ} (ha : �
   rw [hint, diagonal_mul, Pi.mul_apply]
   exact ⟨γ' i j, by push_cast; ring⟩
 
-/-- `T(a b)` occurs in `T(a) · T(b)` at most once. -/
+/-- $`T(a b)` occurs in $`T(a) \cdot T(b)` at most once. -/
 private lemma multiplicity_diagCoset_mul_le_one {a b : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (ha' : IsDvdChain a) (hb : ∀ i, 0 < b i) (hb' : IsDvdChain b) :
     multiplicity (SLnZ n) (SLnZ n) (SLnZ n) ((diagCoset a).rep : GL (Fin n) ℚ)
@@ -160,7 +171,7 @@ private lemma multiplicity_diagCoset_mul_le_one {a b : Fin n → ℕ} (ha : ∀ 
   obtain rfl : j₁ = j₂ := snd_eq_of_fst_eq hp₁ hp₂
   rfl
 
-/-- `T(a b)` occurs in `T(a) · T(b)`. -/
+/-- $`T(a b)` occurs in $`T(a) \cdot T(b)`. -/
 private lemma multiplicity_diagCoset_mul_ne_zero {a b : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (hb : ∀ i, 0 < b i) :
     multiplicity (SLnZ n) (SLnZ n) (SLnZ n) ((diagCoset a).rep : GL (Fin n) ℚ)
@@ -176,8 +187,9 @@ private lemma multiplicity_diagCoset_mul_ne_zero {a b : Fin n → ℕ} (ha : ∀
   rw [hδc, hδa, hδb, ← natDiagGL_mul n a b ha hb]
   group
 
-/-- **The leading coefficient of a product of diagonal double cosets.** For positive divisibility
-chains `a` and `b`, the double coset `T(a b)` occurs in `T(a) · T(b)` with coefficient `1`. -/
+/-- *The leading coefficient of a product of diagonal double cosets.* For positive divisibility
+chains {lean}`a` and {lean}`b`, the double coset $`T(a b)` occurs in $`T(a) \cdot T(b)` with
+coefficient $`1`. -/
 theorem diagElem_mul_apply_diagCoset_mul {a b : Fin n → ℕ} (ha : ∀ i, 0 < a i)
     (ha' : IsDvdChain a) (hb : ∀ i, 0 < b i) (hb' : IsDvdChain b) :
     (diagElem a * diagElem b) (diagCoset (a * b)) = 1 := by
@@ -187,9 +199,9 @@ theorem diagElem_mul_apply_diagCoset_mul {a b : Fin n → ℕ} (ha : ∀ i, 0 < 
   exact le_antisymm (multiplicity_diagCoset_mul_le_one ha ha' hb hb')
     (Nat.one_le_iff_ne_zero.2 (multiplicity_diagCoset_mul_ne_zero ha hb))
 
-/-- **The leading term of a product of `p`-power diagonal cosets has coefficient one.** For
-`0 < p` and monotone exponent vectors `e` and `f`, the coset `T(p ^ (e + f))` occurs in
-`T(p ^ e) · T(p ^ f)` with coefficient `1`. -/
+/-- *The leading term of a product of {lean}`p`-power diagonal cosets has coefficient one.* For
+$`0 < p` and monotone exponent vectors {lean}`e` and {lean}`f`, the coset $`T(p^{e + f})` occurs in
+$`T(p^e) \cdot T(p^f)` with coefficient $`1`. -/
 theorem diagElem_primePowDiag_mul_apply_diagCoset_add {p : ℕ} (hp : 0 < p) {e f : Fin n → ℕ}
     (he : Monotone e) (hf : Monotone f) :
     (diagElem (primePowDiag n p e) * diagElem (primePowDiag n p f))

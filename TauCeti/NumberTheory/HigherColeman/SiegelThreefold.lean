@@ -17,102 +17,119 @@ import TauCeti.LinearAlgebra.RootSystem.Weyl.Automorphism
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DotAction
 import TauCeti.LinearAlgebra.TensorProduct.ZSMul
 import TauCeti.NumberTheory.HigherColeman.BundleWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four weights of the Siegel threefold
 
-The Siegel threefold is the Shimura variety of `GSp₄`. In the higher Hida and Coleman theory of
-Boxer and Pilloni its strata are indexed by Kostant's representatives `^MW` of the cosets
-`W_M \ W`, where `M = GL₂ × GL₁` is the Levi subgroup of the Siegel parabolic. To a stratum `w`
-and a weight `ν` of the torus they attach the weight `κ_w(ν) = -w₀,M w (ν + ρ) - ρ`
-(`TauCeti.stratumBundleWeight`); when it is `M`-dominant, that is `κ₁ ≥ κ₂` in the derived
-coordinates below, it is the weight of an automorphic vector bundle. This file computes the four
-weights `κ_w(ν)` as lattice weights, for every `ν` and with no dominance condition, their Serre
-duals, and the strata compatible with the weights `(k + 2, 2)`, on the root datum
-`TauCeti.gspRootDatum` of `GSp₄` with the conventions of Boxer and Pilloni.
+The Siegel threefold is the Shimura variety of $`\operatorname{GSp}_4`. In the higher Hida and
+Coleman theory of Boxer and Pilloni its strata are indexed by Kostant's representatives $`{}^M W` of
+the cosets $`W_M \backslash W`, where $`M = \operatorname{GL}_2 \times \operatorname{GL}_1` is the
+Levi subgroup of the Siegel parabolic. To a stratum $`w` and a weight $`\nu` of the torus they
+attach the weight $`\kappa_w(\nu) = -w_0,M w (\nu + \rho) - \rho`
+({name}`TauCeti.stratumBundleWeight`); when it is $`M`-dominant, that is $`\kappa_1 \ge \kappa_2` in
+the derived coordinates below, it is the weight of an automorphic vector bundle. This file computes
+the four weights $`\kappa_w(\nu)` as lattice weights, for every $`\nu` and with no dominance
+condition, their Serre duals, and the strata compatible with the weights $`(k + 2, 2)`, on the root
+datum {name}`TauCeti.gspRootDatum` of $`\operatorname{GSp}_4` with the conventions of Boxer and
+Pilloni.
 
 ## Conventions
 
-A weight of the diagonal torus `diag(z₁, z₂, t/z₁, t/z₂)` is written `(m, u)` for the character
-`t^m z₁^{u₁} z₂^{u₂}` (`TauCeti.SymplecticSimilitude.Weight`, where `u₁ = u 0` and `u₂ = u 1`).
-Boxer and Pilloni write it `(u₁, u₂; k)`, with central coordinate `k = 2m + u₁ + u₂`
-(`TauCeti.SymplecticSimilitude.coverPullback`); `(u₁, u₂)` are its derived coordinates.
+A weight of the diagonal torus $`\operatorname{diag}(z_1, z_2, t/z_1, t/z_2)` is written $`(m, u)`
+for the character $`t^m z_1^{u_1} z_2^{u_2}` ({name}`TauCeti.SymplecticSimilitude.Weight`, where
+$`u_1 = u 0` and $`u_2 = u 1`). Boxer and Pilloni write it $`(u_1, u_2; k)`, with central coordinate
+$`k = 2m + u_1 + u_2` ({name}`TauCeti.SymplecticSimilitude.coverPullback`); $`(u_1, u_2)` are its
+derived coordinates.
 
 Their parabolic is the lower Siegel parabolic and their Borel subgroup lies inside it, so their
-positive roots are not those of `TauCeti.gspBase`. Their base is a second base of the same root
-datum, `TauCeti.SiegelThreefold.integralBase`: the image of `TauCeti.gspBase` under the reflection
-in `e₁ + e₂ - e_t`, where `e_t` is the multiplier weight. Its simple roots are `e₁ - e₂` and
-`e_t - 2e₁`, and its positive roots are `e₁ - e₂`, `e_t - 2e₁`, `e_t - 2e₂` and `e_t - e₁ - e₂`.
-So `2ρ = (3, (-2, -4))`, that is `ρ = (-1, -2)` in derived coordinates, `2ρ_nc = (3, (-3, -3))`,
-both of central degree `0`, and a weight is dominant exactly when `0 ≥ u₁ ≥ u₂`.
+positive roots are not those of {name}`TauCeti.gspBase`. Their base is a second base of the same
+root datum, {forward}`TauCeti.SiegelThreefold.integralBase`: the image of {name}`TauCeti.gspBase`
+under the reflection in $`e_1 + e_2 - e_t`, where $`e_t` is the multiplier weight. Its simple roots
+are $`e_1 - e_2` and $`e_t - 2e_1`, and its positive roots are $`e_1 - e_2`, $`e_t - 2e_1`,
+$`e_t - 2e_2` and $`e_t - e_1 - e_2`. So $`2\rho = (3, (-2, -4))`, that is $`\rho = (-1, -2)` in
+derived coordinates, $`2\rho_{nc} = (3, (-3, -3))`, both of central degree $`0`, and a weight is
+dominant exactly when $`0 \ge u_1 \ge u_2`.
 
-The Weyl vector `ρ` needs `2` to be invertible, so the weights `κ_w(ν)` live in the
-rational weight space `ℚ ⊗ X*(T)` of `TauCeti.SiegelThreefold.rootPairing`, with the base
-`TauCeti.SiegelThreefold.base`; a lattice weight `(m, u)` is `1 ⊗ (m, u)` there. The Siegel Levi
-is the set `TauCeti.SiegelThreefold.leviSet = {e₁ - e₂}` of simple roots. Its Weyl group is
-`{1, s₀}`, so `w₀,M = s₀`, where `s₀` and `s₁` are the reflections in `e₁ - e₂` and `e_t - 2e₁`
-(`TauCeti.SiegelThreefold.shortReflection`, `TauCeti.SiegelThreefold.longReflection`). In the
-coordinates of Boxer and Pilloni, `s₀ (u₁, u₂; k) = (u₂, u₁; k)` and
-`s₁ (u₁, u₂; k) = (-u₁, u₂; k)`.
+The Weyl vector $`\rho` needs $`2` to be invertible, so the weights $`\kappa_w(\nu)` live in the
+rational weight space $`\mathbb{Q} \otimes X\cdot(T)` of
+{forward}`TauCeti.SiegelThreefold.rootPairing`, with the base
+{forward}`TauCeti.SiegelThreefold.base`; a lattice weight $`(m, u)` is $`1 \otimes (m, u)` there.
+The Siegel Levi is the set $`\{e_1 - e_2\}` ({forward}`TauCeti.SiegelThreefold.leviSet`) of simple
+roots. Its Weyl group is $`\{1, s_0\}`, so $`w_0,M = s_0`, where $`s_0` and $`s_1` are the
+reflections in $`e_1 - e_2` and $`e_t - 2e_1` ({forward}`TauCeti.SiegelThreefold.shortReflection`,
+{forward}`TauCeti.SiegelThreefold.longReflection`). In the coordinates of Boxer and Pilloni,
+$`s_0(u_1, u_2; k) = (u_2, u_1; k)` and $`s_1(u_1, u_2; k) = (-u_1, u_2; k)`.
 
 ## The four weights
 
-Kostant's representatives are `1, s₁, s₁s₀, s₁s₀s₁` (`TauCeti.SiegelThreefold.kostantRep`), of
-lengths `0, 1, 2, 3`; on derived coordinates they act by `(a, b) ↦ (a, b), (-a, b), (-b, a),
-(-b, -a)`. The weight `κ_r(ν)` of the representative of length `r` is
-`TauCeti.SiegelThreefold.bundleWeight r ν`; in derived coordinates
+Kostant's representatives are $`1, s_1, s_1s_0, s_1s_0s_1`
+({forward}`TauCeti.SiegelThreefold.kostantRep`), of lengths $`0, 1, 2, 3`; on derived coordinates
+they act by $`(a, b) \mapsto (a, b), (-a, b), (-b, a), (-b, -a)`. The weight $`\kappa_r(\nu)` of the
+representative of length $`r` is {forward_lean}`TauCeti.SiegelThreefold.bundleWeight r ν`; in
+derived coordinates
 
-* `κ₀(ν) = (3 - ν₂, 3 - ν₁)`, `κ₁(ν) = (3 - ν₂, ν₁ + 1)`,
-* `κ₂(ν) = (2 - ν₁, ν₂)`, `κ₃(ν) = (ν₁, ν₂)`,
+* $`\kappa_0(\nu) = (3 - \nu_2, 3 - \nu_1)`, $`\kappa_1(\nu) = (3 - \nu_2, \nu_1 + 1)`,
+* $`\kappa_2(\nu) = (2 - \nu_1, \nu_2)`, $`\kappa_3(\nu) = (\nu_1, \nu_2)`,
 
-and its central coordinate is the negative of that of `ν`. The derived coordinates alone do not
-determine a weight of `GSp₄`: the multiplier coordinate of the character lattice restores the
-central one.
+and its central coordinate is the negative of that of $`\nu`. The derived coordinates alone do not
+determine a weight of $`\operatorname{GSp}_4`: the multiplier coordinate of the character lattice
+restores the central one.
 
 ## Main definitions
 
-* `TauCeti.SiegelThreefold.integralBase`: the base of Boxer and Pilloni of `TauCeti.gspRootDatum`.
-* `TauCeti.SiegelThreefold.rootPairing` and `TauCeti.SiegelThreefold.base`: the rational root
-  datum of `GSp₄` and its base.
-* `TauCeti.SiegelThreefold.leviSet`: the simple root `e₁ - e₂` of the Siegel Levi.
-* `TauCeti.SiegelThreefold.shortReflection` and `TauCeti.SiegelThreefold.longReflection`: the
-  simple reflections `s₀` and `s₁`.
-* `TauCeti.SiegelThreefold.kostantRep`: Kostant's representatives `1, s₁, s₁s₀, s₁s₀s₁`.
-* `TauCeti.SiegelThreefold.bundleWeight`: the four weights `κ_r(ν)` on the character lattice.
+* {forward}`TauCeti.SiegelThreefold.integralBase`: the base of Boxer and Pilloni of
+  {name}`TauCeti.gspRootDatum`.
+* {forward}`TauCeti.SiegelThreefold.rootPairing` and {forward}`TauCeti.SiegelThreefold.base`: the
+  rational root datum of $`\operatorname{GSp}_4` and its base.
+* {forward}`TauCeti.SiegelThreefold.leviSet`: the simple root $`e_1 - e_2` of the Siegel Levi.
+* {forward}`TauCeti.SiegelThreefold.shortReflection` and
+  {forward}`TauCeti.SiegelThreefold.longReflection`: the simple reflections $`s_0` and $`s_1`.
+* {forward}`TauCeti.SiegelThreefold.kostantRep`: Kostant's representatives
+  $`1, s_1, s_1s_0, s_1s_0s_1`.
+* {forward}`TauCeti.SiegelThreefold.bundleWeight`: the four weights $`\kappa_r(\nu)` on the
+  character lattice.
 
 ## Main results
 
-* `TauCeti.SiegelThreefold.twoWeylVector_integralBase`, `TauCeti.SiegelThreefold.weylVector_base`
-  and `TauCeti.SiegelThreefold.twoParabolicWeylVector_base`: `2ρ`, `ρ` and `2ρ_nc`.
-* `TauCeti.SiegelThreefold.tmul_mem_dominantChamber_iff`: dominance is `0 ≥ u₁ ≥ u₂`, and
-  `TauCeti.SiegelThreefold.tmul_mem_dominantChamber_flip_iff`: for a coweight `(e, s)` it is
-  `s ≥ 2e₁ ≥ 2e₂`.
-* `TauCeti.SiegelThreefold.isMinimalCosetRep_inv_iff` and
-  `TauCeti.SiegelThreefold.length_kostantRep`: the minimal representatives of `W_M \ W` are the
-  four Kostant representatives, of lengths `0, 1, 2, 3`.
-* `TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep`: `κ_w(ν)` is the displayed weight,
-  with central coordinate negated (`TauCeti.SiegelThreefold.centralDegree_bundleWeight`), and
-  `TauCeti.SiegelThreefold.stratumTorusWeight_bundleWeight`: `ν_w(κ_w(ν)) = ν`.
-* `TauCeti.SiegelThreefold.serreDualWeight_one_tmul`: the Serre dual of `κ` is
-  `(3 - κ₂, 3 - κ₁)`, and `TauCeti.SiegelThreefold.serreDualWeight_stratumBundleWeight_kostantRep`:
-  Serre duality exchanges `κ_r` with `κ_{3 - r}`.
-* `TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_zero_neg_two`: `ν = (0, -2)` gives
-  `(5, 3), (5, 1), (2, -2), (0, -2)`, and
-  `TauCeti.SiegelThreefold.stratumTorusWeight_kostantRep_zero_neg_two`: substituting each returns
-  `ν`.
-* `TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_zero_eq_kostantRep_one_iff`: the
-  singular wall `ν₁ = 1`, where `κ₀(ν) = κ₁(ν)`;
-  `TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_one_one_sub` computes it at
-  `ν = (1, 1 - k)`.
-* `TauCeti.SiegelThreefold.serreDualWeight_five_three` and
-  `TauCeti.SiegelThreefold.serreDualWeight_five_one`: `(5, 3) ↔ (0, -2)` and `(5, 1) ↔ (2, -2)`.
-* `TauCeti.SiegelThreefold.plusCompatibleStrata_add_two_two`: for `k ≥ 0` the strata compatible
-  with `κ = (k + 2, 2)` for the `+` supports are the first two representatives.
+* {forward}`TauCeti.SiegelThreefold.twoWeylVector_integralBase`,
+  {forward}`TauCeti.SiegelThreefold.weylVector_base` and
+  {forward}`TauCeti.SiegelThreefold.twoParabolicWeylVector_base`: $`2\rho`, $`\rho` and
+  $`2\rho_{nc}`.
+* {forward}`TauCeti.SiegelThreefold.tmul_mem_dominantChamber_iff`: dominance is
+  $`0 \ge u_1 \ge u_2`, and {forward}`TauCeti.SiegelThreefold.tmul_mem_dominantChamber_flip_iff`:
+  for a coweight $`(e, s)` it is $`s \ge 2e_1 \ge 2e_2`.
+* {forward}`TauCeti.SiegelThreefold.isMinimalCosetRep_inv_iff` and
+  {forward}`TauCeti.SiegelThreefold.length_kostantRep`: the minimal representatives of
+  $`W_M \backslash W` are the four Kostant representatives, of lengths $`0, 1, 2, 3`.
+* {forward}`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep`: $`\kappa_w(\nu)` is the
+  displayed weight, with central coordinate negated
+  ({forward}`TauCeti.SiegelThreefold.centralDegree_bundleWeight`), and
+  {forward}`TauCeti.SiegelThreefold.stratumTorusWeight_bundleWeight`: $`\nu_w(\kappa_w(\nu)) = \nu`.
+* {forward}`TauCeti.SiegelThreefold.serreDualWeight_one_tmul`: the Serre dual of $`\kappa` is
+  $`(3 - \kappa_2, 3 - \kappa_1)`, and
+  {forward}`TauCeti.SiegelThreefold.serreDualWeight_stratumBundleWeight_kostantRep`: Serre duality
+  exchanges $`\kappa_r` with $`\kappa_{3 - r}`.
+* {forward}`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_zero_neg_two`: $`\nu = (0, -2)`
+  gives $`(5, 3), (5, 1), (2, -2), (0, -2)`, and
+  {forward}`TauCeti.SiegelThreefold.stratumTorusWeight_kostantRep_zero_neg_two`: substituting each
+  returns $`\nu`.
+* {forward}`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_zero_eq_kostantRep_one_iff`: the
+  singular wall $`\nu_1 = 1`, where $`\kappa_0(\nu) = \kappa_1(\nu)`;
+  {forward}`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_one_one_sub` computes it at
+  $`\nu = (1, 1 - k)`.
+* {forward}`TauCeti.SiegelThreefold.serreDualWeight_five_three` and
+  {forward}`TauCeti.SiegelThreefold.serreDualWeight_five_one`: $`(5, 3) \leftrightarrow (0, -2)` and
+  $`(5, 1) \leftrightarrow (2, -2)`.
+* {forward}`TauCeti.SiegelThreefold.plusCompatibleStrata_add_two_two`: for $`k \ge 0` the strata
+  compatible with $`\kappa = (k + 2, 2)` for the $`+` supports are the first two representatives.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §3.1.
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, §§1.1–1.3 and §5.14.3.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §3.1.
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, §§1.1–1.3 and §5.14.3.
 -/
 
 public section
@@ -125,20 +142,22 @@ open GLSymplecticFin SymplecticSimilitude RootPairing
 
 /-! ### The base of Boxer and Pilloni -/
 
-/-- **The base of Boxer and Pilloni** of the root datum of `GSp₄`, with simple roots `e₁ - e₂` and
-`e_t - 2e₁`: the image of `TauCeti.gspBase` under the reflection in `e₁ + e₂ - e_t`. Its positive
-roots are `e₁ - e₂`, `e_t - 2e₁`, `e_t - 2e₂` and `e_t - e₁ - e₂`. -/
+/-- *The base of Boxer and Pilloni* of the root datum of $`\operatorname{GSp}_4`, with simple roots
+$`e_1 - e_2` and $`e_t - 2e_1`: the image of {name}`TauCeti.gspBase` under the reflection in
+$`e_1 + e_2 - e_t`. Its positive roots are $`e_1 - e_2`, $`e_t - 2e_1`, $`e_t - 2e_2` and
+$`e_t - e_1 - e_2`. -/
 noncomputable def integralBase : (gspRootDatum.{0} 2).Base :=
   (gspBase.{0} 2).map (RootPairing.Equiv.reflection _ (.positiveSum 0 1 Fin.zero_lt_one))
 
-/-- `TauCeti.SiegelThreefold.integralBase` is the image of `TauCeti.gspBase` under the reflection
-in `e₁ + e₂ - e_t`. -/
+/-- {name}`TauCeti.SiegelThreefold.integralBase` is the image of {name}`TauCeti.gspBase` under the
+reflection in $`e_1 + e_2 - e_t`. -/
 theorem integralBase_def :
     integralBase =
       (gspBase.{0} 2).map (RootPairing.Equiv.reflection _ (.positiveSum 0 1 Fin.zero_lt_one)) :=
   (rfl)
 
-/-- The simple roots of `TauCeti.SiegelThreefold.integralBase` are `e₁ - e₂` and `e_t - 2e₁`. -/
+/-- The simple roots of {name}`TauCeti.SiegelThreefold.integralBase` are $`e_1 - e_2` and
+$`e_t - 2e_1`. -/
 theorem mem_integralBase_support (p : RootSubgroupIndex 2) :
     p ∈ integralBase.support ↔ p = .difference 0 1 Fin.zero_ne_one ∨ p = .negativeLong 0 := by
   have h₀ : (gspRootDatum.{0} 2).reflectionPerm (.positiveSum 0 1 Fin.zero_lt_one)
@@ -154,8 +173,8 @@ theorem mem_integralBase_support (p : RootSubgroupIndex 2) :
     h₁]
   exact or_congr eq_comm eq_comm
 
-/-- The root `eᵢ - eⱼ` is positive for `TauCeti.SiegelThreefold.integralBase` exactly when
-`i < j`. -/
+/-- The root $`e_i - e_j` is positive for {name}`TauCeti.SiegelThreefold.integralBase` exactly when
+$`i < j`. -/
 @[simp]
 theorem integralBase_isPos_difference_iff {i j : Fin 2} (hij : i ≠ j) :
     integralBase.IsPos (.difference i j hij) ↔ i < j := by
@@ -167,7 +186,7 @@ theorem integralBase_isPos_difference_iff {i j : Fin 2} (hij : i ≠ j) :
   · exact iff_of_false (not_isPos_of_root_eq_neg h (by simp)) (by decide)
   · exact absurd rfl hij
 
-/-- The root `e_t - e₁ - e₂` is positive for `TauCeti.SiegelThreefold.integralBase`. -/
+/-- The root $`e_t - e_1 - e_2` is positive for {name}`TauCeti.SiegelThreefold.integralBase`. -/
 @[simp]
 theorem integralBase_isPos_negativeSum {i j : Fin 2} (hij : i < j) :
     integralBase.IsPos (.negativeSum i j hij) := by
@@ -178,7 +197,7 @@ theorem integralBase_isPos_negativeSum {i j : Fin 2} (hij : i < j) :
   · fin_cases a <;> simp
   · simp
 
-/-- The roots `e_t - 2eᵢ` are positive for `TauCeti.SiegelThreefold.integralBase`. -/
+/-- The roots $`e_t - 2e_i` are positive for {name}`TauCeti.SiegelThreefold.integralBase`. -/
 @[simp]
 theorem integralBase_isPos_negativeLong (i : Fin 2) : integralBase.IsPos (.negativeLong i) := by
   fin_cases i
@@ -189,20 +208,21 @@ theorem integralBase_isPos_negativeLong (i : Fin 2) : integralBase.IsPos (.negat
     · fin_cases a <;> simp
     · simp
 
-/-- The roots `2eᵢ - e_t` are negative for `TauCeti.SiegelThreefold.integralBase`. -/
+/-- The roots $`2e_i - e_t` are negative for {name}`TauCeti.SiegelThreefold.integralBase`. -/
 @[simp]
 theorem not_integralBase_isPos_positiveLong (i : Fin 2) :
     ¬integralBase.IsPos (.positiveLong i) :=
   not_isPos_of_root_eq_neg (integralBase_isPos_negativeLong i) (by simp)
 
-/-- The root `e₁ + e₂ - e_t` is negative for `TauCeti.SiegelThreefold.integralBase`. -/
+/-- The root $`e_1 + e_2 - e_t` is negative for {name}`TauCeti.SiegelThreefold.integralBase`. -/
 @[simp]
 theorem not_integralBase_isPos_positiveSum {i j : Fin 2} (hij : i < j) :
     ¬integralBase.IsPos (.positiveSum i j hij) :=
   not_isPos_of_root_eq_neg (integralBase_isPos_negativeSum hij) (by simp)
 
-/-- **The sum of the positive roots** of `TauCeti.SiegelThreefold.integralBase` is
-`2ρ = (3, (-2, -4))`: the sum of `e₁ - e₂`, `e_t - 2e₁`, `e_t - 2e₂` and `e_t - e₁ - e₂`. -/
+/-- *The sum of the positive roots* of {name}`TauCeti.SiegelThreefold.integralBase` is
+$`2\rho = (3, (-2, -4))`: the sum of $`e_1 - e_2`, $`e_t - 2e_1`, $`e_t - 2e_2` and
+$`e_t - e_1 - e_2`. -/
 theorem twoWeylVector_integralBase :
     twoWeylVector (gspRootDatum.{0} 2) integralBase = toGspCharacterLattice 2 (3, ![-2, -4]) := by
   classical
@@ -224,8 +244,8 @@ theorem twoWeylVector_integralBase :
   · fin_cases a <;> simp
   · simp
 
-/-- **Dominance for `TauCeti.SiegelThreefold.integralBase`**: a weight `(m, u)` is dominant
-exactly when `0 ≥ u₁ ≥ u₂`. -/
+/-- *Dominance for {name}`TauCeti.SiegelThreefold.integralBase`*: a weight $`(m, u)` is dominant
+exactly when $`0 \ge u_1 \ge u_2`. -/
 theorem toGspCharacterLattice_mem_dominantChamber_integralBase_iff (wt : Weight 2) :
     toGspCharacterLattice 2 wt ∈ dominantChamber (gspRootDatum.{0} 2) integralBase ↔
       wt.2 1 ≤ wt.2 0 ∧ wt.2 0 ≤ 0 := by
@@ -235,52 +255,56 @@ theorem toGspCharacterLattice_mem_dominantChamber_integralBase_iff (wt : Weight 
 
 /-! ### The rational root datum -/
 
-/-- **The rational root datum of `GSp₄`**: `TauCeti.gspRootDatum` with its scalars extended to
-`ℚ`, on `ℚ ⊗ X*(T)` and `ℚ ⊗ X_*(T)`. The Weyl vector `ρ`, and with it the weights `κ_w(ν)`,
-live in `ℚ ⊗ X*(T)`, where a lattice weight `(m, u)` is `1 ⊗ (m, u)`. -/
+/-- *The rational root datum of $`\operatorname{GSp}_4`*: {name}`TauCeti.gspRootDatum` with its
+scalars extended to $`\mathbb{Q}`, on $`\mathbb{Q} \otimes X\cdot(T)` and
+$`\mathbb{Q} \otimes X_*(T)`. The Weyl vector $`\rho`, and with it the weights $`\kappa_w(\nu)`,
+live in $`\mathbb{Q} \otimes X\cdot(T)`, where a lattice weight $`(m, u)` is $`1 \otimes (m, u)`. -/
 noncomputable abbrev rootPairing := (gspRootDatum.{0} 2).baseChange ℚ
 
-/-- The base of Boxer and Pilloni of the rational root datum of `GSp₄`. -/
+/-- The base of Boxer and Pilloni of the rational root datum of $`\operatorname{GSp}_4`. -/
 noncomputable def base : rootPairing.Base :=
   integralBase.baseChange ℚ
 
-/-- `TauCeti.SiegelThreefold.base` is `TauCeti.SiegelThreefold.integralBase` over `ℚ`. -/
+/-- {name}`TauCeti.SiegelThreefold.base` is {name}`TauCeti.SiegelThreefold.integralBase` over
+$`\mathbb{Q}`. -/
 theorem base_def : base = integralBase.baseChange ℚ :=
   (rfl)
 
-/-- The simple roots of `TauCeti.SiegelThreefold.base` are `e₁ - e₂` and `e_t - 2e₁`. -/
+/-- The simple roots of {name}`TauCeti.SiegelThreefold.base` are $`e_1 - e_2` and $`e_t - 2e_1`. -/
 theorem mem_base_support (p : RootSubgroupIndex 2) :
     p ∈ base.support ↔ p = .difference 0 1 Fin.zero_ne_one ∨ p = .negativeLong 0 := by
   rw [base, Base.support_baseChange, mem_integralBase_support]
 
-/-- The positive roots of `TauCeti.SiegelThreefold.base` are those of
-`TauCeti.SiegelThreefold.integralBase`. -/
+/-- The positive roots of {name}`TauCeti.SiegelThreefold.base` are those of
+{name}`TauCeti.SiegelThreefold.integralBase`. -/
 @[simp]
 theorem base_isPos_iff (p : RootSubgroupIndex 2) : base.IsPos p ↔ integralBase.IsPos p := by
   rw [base, Base.isPos_baseChange_iff]
 
-/-- **The Weyl vector** of `TauCeti.SiegelThreefold.base` is `ρ = ½ ⊗ (3, (-2, -4))`, that is
-`(-1, -2)` in derived coordinates, of central degree `0`. -/
+/-- *The Weyl vector* of {name}`TauCeti.SiegelThreefold.base` is
+$`\rho = \tfrac{1}{2} \otimes (3, (-2, -4))`, that is $`(-1, -2)` in derived coordinates, of central
+degree $`0`. -/
 theorem weylVector_base :
     weylVector rootPairing base = (⅟2 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 (3, ![-2, -4]) := by
   rw [base, RootPairing.weylVector_baseChange, twoWeylVector_integralBase]
 
-/-- The `ρ`-shift of a lattice weight `ν` is `ν + ρ = ½ ⊗ (2ν + (3, (-2, -4)))`. -/
+/-- The $`\rho`-shift of a lattice weight {lean}`ν` is
+$`\nu + \rho = \tfrac{1}{2} \otimes (2\nu + (3, (-2, -4)))`. -/
 theorem one_tmul_add_weylVector (ν : Weight 2) :
     (1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 ν + weylVector rootPairing base =
       (⅟2 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 ((2 : ℤ) • ν + (3, ![-2, -4])) := by
   rw [weylVector_base, ← invOf_two_tmul_two_zsmul, ← map_zsmul, ← tmul_add, ← map_add]
 
-/-- **Dominance for `TauCeti.SiegelThreefold.base`**: for `a > 0`, the weight `a ⊗ (m, u)` is
-dominant exactly when `0 ≥ u₁ ≥ u₂`. -/
+/-- *Dominance for {name}`TauCeti.SiegelThreefold.base`*: for $`a > 0`, the weight
+$`a \otimes (m, u)` is dominant exactly when $`0 \ge u_1 \ge u_2`. -/
 theorem tmul_mem_dominantChamber_iff {a : ℚ} (ha : 0 < a) (wt : Weight 2) :
     a ⊗ₜ[ℤ] toGspCharacterLattice 2 wt ∈ dominantChamber rootPairing base ↔
       wt.2 1 ≤ wt.2 0 ∧ wt.2 0 ≤ 0 :=
   (tmul_mem_dominantChamber_baseChange_iff _ integralBase ha _).trans
     (toGspCharacterLattice_mem_dominantChamber_integralBase_iff wt)
 
-/-- **The pairing in coordinates**: the pairing of the weight `a ⊗ (u, m)` with the coweight
-`b ⊗ (e, s)` is `ab (u₁e₁ + u₂e₂ + ms)`. -/
+/-- *The pairing in coordinates*: the pairing of the weight $`a \otimes (u, m)` with the coweight
+$`b \otimes (e, s)` is $`ab (u_1e_1 + u_2e_2 + ms)`. -/
 theorem toLinearMap_tmul_tmul (a b : ℚ) (x : (ULift.{0} (Fin 2) →₀ ℤ) × ℤ)
     (t : (ULift.{0} (Fin 2) → ℤ) × ℤ) :
     rootPairing.toLinearMap (a ⊗ₜ[ℤ] x) (b ⊗ₜ[ℤ] t) =
@@ -290,8 +314,8 @@ theorem toLinearMap_tmul_tmul (a b : ℚ) (x : (ULift.{0} (Fin 2) →₀ ℤ) ×
     ← Equiv.ulift.symm.sum_comp, Fin.sum_univ_two]
   simp
 
-/-- **Dominance of coweights for `TauCeti.SiegelThreefold.base`**: for `a > 0`, the coweight
-`a ⊗ (e, s)` is dominant exactly when `e₂ ≤ e₁` and `2e₁ ≤ s`. -/
+/-- *Dominance of coweights for {name}`TauCeti.SiegelThreefold.base`*: for $`a > 0`, the coweight
+$`a \otimes (e, s)` is dominant exactly when $`e_2 \le e_1` and $`2e_1 \le s`. -/
 theorem tmul_mem_dominantChamber_flip_iff {a : ℚ} (ha : 0 < a) (t : (ULift.{0} (Fin 2) → ℤ) × ℤ) :
     a ⊗ₜ[ℤ] t ∈ dominantChamber rootPairing.flip base.flip ↔
       t.1 ⟨1⟩ ≤ t.1 ⟨0⟩ ∧ 2 * t.1 ⟨0⟩ ≤ t.2 := by
@@ -303,69 +327,69 @@ theorem tmul_mem_dominantChamber_flip_iff {a : ℚ} (ha : 0 < a) (t : (ULift.{0}
 
 /-! ### The simple reflections -/
 
-/-- The simple reflection `s₀` in the root `e₁ - e₂`. On the coordinates `(u₁, u₂; k)` of Boxer
-and Pilloni it is `(u₁, u₂; k) ↦ (u₂, u₁; k)`, and it is the longest element `w₀,M` of the Weyl
-group of the Siegel Levi. -/
+/-- The simple reflection $`s_0` in the root $`e_1 - e_2`. On the coordinates $`(u_1, u_2; k)` of
+Boxer and Pilloni it is $`(u_1, u_2; k) \mapsto (u_2, u_1; k)`, and it is the longest element
+$`w_0,M` of the Weyl group of the Siegel Levi. -/
 noncomputable def shortReflection : rootPairing.weylGroup :=
   weylGroup.ofIdx rootPairing (.difference 0 1 Fin.zero_ne_one)
 
-/-- `s₀` is the reflection in the root `e₁ - e₂`. -/
+/-- $`s_0` is the reflection in the root $`e_1 - e_2`. -/
 theorem shortReflection_def :
     shortReflection = weylGroup.ofIdx rootPairing (.difference 0 1 Fin.zero_ne_one) :=
   (rfl)
 
-/-- The simple reflection `s₁` in the root `e_t - 2e₁`. On the coordinates `(u₁, u₂; k)` of Boxer
-and Pilloni it is `(u₁, u₂; k) ↦ (-u₁, u₂; k)`. -/
+/-- The simple reflection $`s_1` in the root $`e_t - 2e_1`. On the coordinates $`(u_1, u_2; k)` of
+Boxer and Pilloni it is $`(u_1, u_2; k) \mapsto (-u_1, u_2; k)`. -/
 noncomputable def longReflection : rootPairing.weylGroup :=
   weylGroup.ofIdx rootPairing (.negativeLong 0)
 
-/-- `s₁` is the reflection in the root `e_t - 2e₁`. -/
+/-- $`s_1` is the reflection in the root $`e_t - 2e_1`. -/
 theorem longReflection_def : longReflection = weylGroup.ofIdx rootPairing (.negativeLong 0) :=
   (rfl)
 
-/-- `s₀` is an involution. -/
+/-- $`s_0` is an involution. -/
 @[simp]
 theorem shortReflection_mul_self : shortReflection * shortReflection = 1 :=
   weylGroup.ofIdx_mul_self _ _
 
-/-- `s₁` is an involution. -/
+/-- $`s_1` is an involution. -/
 @[simp]
 theorem longReflection_mul_self : longReflection * longReflection = 1 :=
   weylGroup.ofIdx_mul_self _ _
 
-/-- `s₀` is its own inverse. -/
+/-- $`s_0` is its own inverse. -/
 @[simp]
 theorem shortReflection_inv : shortReflection⁻¹ = shortReflection :=
   weylGroup.ofIdx_inv_eq _ _
 
-/-- `s₁` is its own inverse. -/
+/-- $`s_1` is its own inverse. -/
 @[simp]
 theorem longReflection_inv : longReflection⁻¹ = longReflection :=
   weylGroup.ofIdx_inv_eq _ _
 
-/-- `s₀` is the simple reflection of the Coxeter system of `TauCeti.SiegelThreefold.base` at
-`e₁ - e₂`. -/
+/-- $`s_0` is the simple reflection of the Coxeter system of {name}`TauCeti.SiegelThreefold.base` at
+$`e_1 - e_2`. -/
 theorem weylCoxeterSystem_simple_difference
     (h : RootSubgroupIndex.difference 0 1 Fin.zero_ne_one ∈ base.support) :
     (weylCoxeterSystem rootPairing base).simple ⟨.difference 0 1 Fin.zero_ne_one, h⟩ =
       shortReflection :=
   weylCoxeterSystem_simple _ _ _
 
-/-- `s₁` is the simple reflection of the Coxeter system of `TauCeti.SiegelThreefold.base` at
-`e_t - 2e₁`. -/
+/-- $`s_1` is the simple reflection of the Coxeter system of {name}`TauCeti.SiegelThreefold.base` at
+$`e_t - 2e_1`. -/
 theorem weylCoxeterSystem_simple_negativeLong
     (h : RootSubgroupIndex.negativeLong 0 ∈ base.support) :
     (weylCoxeterSystem rootPairing base).simple ⟨.negativeLong 0, h⟩ = longReflection :=
   weylCoxeterSystem_simple _ _ _
 
-/-- `s₀` exchanges the two pairs: `(m, u₁, u₂) ↦ (m, u₂, u₁)`. -/
+/-- $`s_0` exchanges the two pairs: $`(m, u_1, u_2) \mapsto (m, u_2, u_1)`. -/
 theorem shortReflection_smul_tmul (a : ℚ) (wt : Weight 2) :
     shortReflection • (a ⊗ₜ[ℤ] toGspCharacterLattice 2 wt) =
       a ⊗ₜ[ℤ] toGspCharacterLattice 2 (permWeight (Equiv.swap 0 1) wt) := by
   rw [shortReflection, weylGroup.ofIdx_smul, Equiv.reflection_smul, baseChange_reflection_tmul,
     reflection_difference_toGspCharacterLattice]
 
-/-- `s₁` flips the first pair: `(m, u₁, u₂) ↦ (m + u₁, -u₁, u₂)`. -/
+/-- $`s_1` flips the first pair: $`(m, u_1, u_2) \mapsto (m + u_1, -u_1, u_2)`. -/
 theorem longReflection_smul_tmul (a : ℚ) (wt : Weight 2) :
     longReflection • (a ⊗ₜ[ℤ] toGspCharacterLattice 2 wt) =
       a ⊗ₜ[ℤ] toGspCharacterLattice 2 (flipWeight 0 wt) := by
@@ -386,31 +410,32 @@ private theorem flipWeight_zero (wt : Weight 2) :
 
 /-! ### The Siegel Levi -/
 
-/-- **The Siegel Levi** `M = GL₂ × GL₁`, as its set `{e₁ - e₂}` of simple roots. -/
+/-- *The Siegel Levi* $`M = \operatorname{GL}_2 \times \operatorname{GL}_1`, as its set
+$`\{e_1 - e_2\}` of simple roots. -/
 def leviSet : Set base.support :=
   {⟨.difference 0 1 Fin.zero_ne_one, (mem_base_support _).2 (Or.inl rfl)⟩}
 
-/-- The only simple root of the Siegel Levi is `e₁ - e₂`. -/
+/-- The only simple root of the Siegel Levi is $`e_1 - e_2`. -/
 @[simp]
 theorem mem_leviSet {p : base.support} :
     p ∈ leviSet ↔ (p : RootSubgroupIndex 2) = .difference 0 1 Fin.zero_ne_one := by
   rw [leviSet, Set.mem_singleton_iff, Subtype.ext_iff]
 
-/-- **The Weyl group of the Siegel Levi** is `{1, s₀}`. -/
+/-- *The Weyl group of the Siegel Levi* is $`\{1, s_0\}`. -/
 theorem eq_one_or_eq_shortReflection_of_mem_parabolic {v : rootPairing.weylGroup}
     (hv : v ∈ (weylCoxeterSystem rootPairing base).parabolic leviSet) :
     v = 1 ∨ v = shortReflection := by
   rwa [leviSet, CoxeterSystem.mem_parabolic_singleton_iff,
     weylCoxeterSystem_simple_difference] at hv
 
-/-- `s₀` lies in the Weyl group of the Siegel Levi. -/
+/-- $`s_0` lies in the Weyl group of the Siegel Levi. -/
 @[simp]
 theorem shortReflection_mem_parabolic :
     shortReflection ∈ (weylCoxeterSystem rootPairing base).parabolic leviSet := by
   rw [← weylCoxeterSystem_simple_difference ((mem_base_support _).2 (Or.inl rfl))]
   exact CoxeterSystem.simple_mem_parabolic _ (mem_leviSet.mpr rfl)
 
-/-- **`s₀` is the longest element `w₀,M`** of the Weyl group of the Siegel Levi. -/
+/-- *$`s_0` is the longest element $`w_0,M`* of the Weyl group of the Siegel Levi. -/
 theorem length_le_length_shortReflection {v : rootPairing.weylGroup}
     (hv : v ∈ (weylCoxeterSystem rootPairing base).parabolic leviSet) :
     (weylCoxeterSystem rootPairing base).length v ≤
@@ -419,8 +444,8 @@ theorem length_le_length_shortReflection {v : rootPairing.weylGroup}
   rw [← weylCoxeterSystem_simple_difference ((mem_base_support _).2 (Or.inl rfl))]
   exact (weylCoxeterSystem rootPairing base).length_le_length_simple_of_mem_parabolic_singleton hv
 
-/-- **The sum of the noncompact positive roots** is `2ρ_nc = 1 ⊗ (3, (-3, -3))`, that is
-`(-3, -3)` in derived coordinates, of central degree `0`. -/
+/-- *The sum of the noncompact positive roots* is $`2\rho_{nc} = 1 \otimes (3, (-3, -3))`, that is
+$`(-3, -3)` in derived coordinates, of central degree $`0`. -/
 theorem twoParabolicWeylVector_base :
     twoParabolicWeylVector rootPairing base leviSet =
       (1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 (3, ![-3, -3]) := by
@@ -436,36 +461,38 @@ theorem twoParabolicWeylVector_base :
 
 /-! ### Kostant's representatives -/
 
-/-- **Kostant's representatives** `1, s₁, s₁s₀, s₁s₀s₁` of the cosets `W_M \ W` of the Weyl group
-of the Siegel Levi, listed by length (`TauCeti.SiegelThreefold.length_kostantRep`). They are the
-minimal representatives (`TauCeti.SiegelThreefold.isMinimalCosetRep_inv_iff`). -/
+/-- *Kostant's representatives* $`1, s_1, s_1s_0, s_1s_0s_1` of the cosets $`W_M \backslash W` of
+the Weyl group of the Siegel Levi, listed by length
+({forward}`TauCeti.SiegelThreefold.length_kostantRep`). They are the minimal representatives
+({forward}`TauCeti.SiegelThreefold.isMinimalCosetRep_inv_iff`).
+-/
 noncomputable def kostantRep : Fin 4 → rootPairing.weylGroup :=
   ![1, longReflection, longReflection * shortReflection,
     longReflection * shortReflection * longReflection]
 
-/-- The representative of length `0` is `1`. -/
+/-- The representative of length $`0` is $`1`. -/
 @[simp]
 theorem kostantRep_zero : kostantRep 0 = 1 :=
   (rfl)
 
-/-- The representative of length `1` is `s₁`. -/
+/-- The representative of length $`1` is $`s_1`. -/
 @[simp]
 theorem kostantRep_one : kostantRep 1 = longReflection :=
   (rfl)
 
-/-- The representative of length `2` is `s₁s₀`. -/
+/-- The representative of length $`2` is $`s_1s_0`. -/
 @[simp]
 theorem kostantRep_two : kostantRep 2 = longReflection * shortReflection :=
   (rfl)
 
-/-- The representative of length `3` is `s₁s₀s₁`. -/
+/-- The representative of length $`3` is $`s_1s_0s_1`. -/
 @[simp]
 theorem kostantRep_three : kostantRep 3 = longReflection * shortReflection * longReflection :=
   (rfl)
 
-/-- **Kostant's representatives in coordinates**: on derived coordinates they act by
-`(a, b) ↦ (a, b), (-a, b), (-b, a), (-b, -a)`, and the multiplier coordinate moves so that the
-central degree `2m + u₁ + u₂` is kept. -/
+/-- *Kostant's representatives in coordinates*: on derived coordinates they act by
+$`(a, b) \mapsto (a, b), (-a, b), (-b, a), (-b, -a)`, and the multiplier coordinate moves so that
+the central degree $`2m + u_1 + u_2` is kept. -/
 theorem kostantRep_smul_tmul (r : Fin 4) (a : ℚ) (wt : Weight 2) :
     kostantRep r • (a ⊗ₜ[ℤ] toGspCharacterLattice 2 wt) =
       a ⊗ₜ[ℤ] toGspCharacterLattice 2
@@ -475,11 +502,11 @@ theorem kostantRep_smul_tmul (r : Fin 4) (a : ℚ) (wt : Weight 2) :
     simp [mul_smul, shortReflection_smul_tmul, longReflection_smul_tmul, permWeight_swap_zero_one,
       flipWeight_zero]
 
-/-- The simple root `e₁ - e₂` of `TauCeti.SiegelThreefold.base`. -/
+/-- The simple root $`e_1 - e_2` of {name}`TauCeti.SiegelThreefold.base`. -/
 private def shortIndex : base.support :=
   ⟨.difference 0 1 Fin.zero_ne_one, (mem_base_support _).2 (Or.inl rfl)⟩
 
-/-- The simple root `e_t - 2e₁` of `TauCeti.SiegelThreefold.base`. -/
+/-- The simple root $`e_t - 2e_1` of {name}`TauCeti.SiegelThreefold.base`. -/
 private def longIndex : base.support :=
   ⟨.negativeLong 0, (mem_base_support _).2 (Or.inr rfl)⟩
 
@@ -490,8 +517,8 @@ private theorem pair_shortIndex_longIndex :
     longIndex, Subtype.mk.injEq]
   exact (mem_base_support p).1 hp
 
-/-- The Cartan integers of the two simple roots are `-1` and `-2`, so `s₀ s₁` has Coxeter order
-`4`: the Weyl group is dihedral of order `8`. -/
+/-- The Cartan integers of the two simple roots are $`-1` and $`-2`, so $`s_0 s_1` has Coxeter order
+$`4`: the Weyl group is dihedral of order $`8`. -/
 private theorem coxeterMatrixOfBase_shortIndex_longIndex :
     coxeterMatrixOfBase rootPairing base shortIndex longIndex = 4 := by
   simp only [coxeterMatrixOfBase_apply, Base.cartanMatrix, Base.cartanMatrixIn_def,
@@ -500,8 +527,8 @@ private theorem coxeterMatrixOfBase_shortIndex_longIndex :
     Symplectic.diagonalRootDatum_coroot_difference, SplitTorus.dotPairing_apply,
     Finsupp.sum_fintype, Pi.single_apply, Finsupp.single_apply]
 
-/-- The inverse of the Kostant representative of length `r` is the alternating word of length
-`r` in `s₀` and `s₁` ending in `s₁`. -/
+/-- The inverse of the Kostant representative of length {lean}`r` is the alternating word of length
+{lean}`r` in $`s_0` and $`s_1` ending in $`s_1`. -/
 private theorem inv_kostantRep (r : Fin 4) :
     (kostantRep r)⁻¹ =
       (weylCoxeterSystem rootPairing base).wordProd
@@ -510,7 +537,7 @@ private theorem inv_kostantRep (r : Fin 4) :
     simp [CoxeterSystem.alternatingWord, shortIndex, longIndex, ← shortReflection_def,
       ← longReflection_def, mul_assoc]
 
-/-- Kostant's representatives are minimal representatives of the cosets `W_M w`: `w⁻¹` has no
+/-- Kostant's representatives are minimal representatives of the cosets $`W_M w`: $`w^{-1}` has no
 descent in the Siegel Levi. -/
 @[simp↓]
 theorem isMinimalCosetRep_kostantRep_inv (r : Fin 4) :
@@ -530,7 +557,7 @@ theorem isMinimalCosetRep_kostantRep_inv (r : Fin 4) :
   rw [CoxeterSystem.IsRightDescent, inv_kostantRep, h₂, h₁]
   simp
 
-/-- **Kostant's representatives have lengths `0, 1, 2, 3`.** -/
+/-- *Kostant's representatives have lengths $`0, 1, 2, 3`.* -/
 @[simp↓]
 theorem length_kostantRep (r : Fin 4) :
     (weylCoxeterSystem rootPairing base).length (kostantRep r) = r := by
@@ -539,8 +566,10 @@ theorem length_kostantRep (r : Fin 4) :
       (Or.inl (by rw [coxeterMatrixOfBase_shortIndex_longIndex]; omega))).eq,
     CoxeterSystem.length_alternatingWord]
 
-/-- **The minimal representatives of `W_M \ W` are Kostant's representatives**: `w` is the
-minimal representative of its coset `W_M w` exactly when it is one of `1, s₁, s₁s₀, s₁s₀s₁`. -/
+/-- *The minimal representatives of $`W_M \backslash W` are Kostant's representatives*: {lean}`w` is
+the minimal representative of its coset $`W_M w` exactly when it is one of
+$`1, s_1, s_1s_0, s_1s_0s_1`.
+-/
 theorem isMinimalCosetRep_inv_iff {w : rootPairing.weylGroup} :
     (weylCoxeterSystem rootPairing base).IsMinimalCosetRep leviSet w⁻¹ ↔
       w ∈ Set.range kostantRep := by
@@ -560,51 +589,52 @@ theorem isMinimalCosetRep_inv_iff {w : rootPairing.weylGroup} :
 
 /-! ### The four weights -/
 
-/-- **The four weights** `κ_r(ν)` of the Siegel threefold on the character lattice of `GSp₄`: the
-bundle weight `κ_w(ν)` of the torus weight `ν = (m, u)` on the stratum of Kostant's representative
-`w` of length `r` (`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep`). In derived
-coordinates they are `(3 - ν₂, 3 - ν₁)`, `(3 - ν₂, ν₁ + 1)`, `(2 - ν₁, ν₂)` and `(ν₁, ν₂)`, and
-the central coordinate of `κ_r(ν)` is that of `ν` negated
-(`TauCeti.SiegelThreefold.centralDegree_bundleWeight`). -/
+/-- *The four weights* $`\kappa_r(\nu)` of the Siegel threefold on the character lattice of
+$`\operatorname{GSp}_4`: the bundle weight $`\kappa_w(\nu)` of the torus weight $`\nu = (m, u)` on
+the stratum of Kostant's representative $`w` of length {lean}`r`
+({forward}`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep`). In derived coordinates they are
+$`(3 - \nu_2, 3 - \nu_1)`, $`(3 - \nu_2, \nu_1 + 1)`, $`(2 - \nu_1, \nu_2)` and $`(\nu_1, \nu_2)`,
+and the central coordinate of $`\kappa_r(\nu)` is that of {lean}`ν` negated
+({forward}`TauCeti.SiegelThreefold.centralDegree_bundleWeight`). -/
 def bundleWeight (r : Fin 4) (ν : Weight 2) : Weight 2 :=
   ![(-ν.1 - 3, ![3 - ν.2 1, 3 - ν.2 0]),
     (-ν.1 - ν.2 0 - 2, ![3 - ν.2 1, ν.2 0 + 1]),
     (-ν.1 - ν.2 1 - 1, ![2 - ν.2 0, ν.2 1]),
     (-ν.1 - ν.2 0 - ν.2 1, ν.2)] r
 
-/-- `κ₀(m, u) = (-m - 3, (3 - u₂, 3 - u₁))`. -/
+/-- $`\kappa_0(m, u) = (-m - 3, (3 - u_2, 3 - u_1))`. -/
 @[simp]
 theorem bundleWeight_zero (ν : Weight 2) :
     bundleWeight 0 ν = (-ν.1 - 3, ![3 - ν.2 1, 3 - ν.2 0]) :=
   (rfl)
 
-/-- `κ₁(m, u) = (-m - u₁ - 2, (3 - u₂, u₁ + 1))`. -/
+/-- $`\kappa_1(m, u) = (-m - u_1 - 2, (3 - u_2, u_1 + 1))`. -/
 @[simp]
 theorem bundleWeight_one (ν : Weight 2) :
     bundleWeight 1 ν = (-ν.1 - ν.2 0 - 2, ![3 - ν.2 1, ν.2 0 + 1]) :=
   (rfl)
 
-/-- `κ₂(m, u) = (-m - u₂ - 1, (2 - u₁, u₂))`. -/
+/-- $`\kappa_2(m, u) = (-m - u_2 - 1, (2 - u_1, u_2))`. -/
 @[simp]
 theorem bundleWeight_two (ν : Weight 2) :
     bundleWeight 2 ν = (-ν.1 - ν.2 1 - 1, ![2 - ν.2 0, ν.2 1]) :=
   (rfl)
 
-/-- `κ₃(m, u) = (-m - u₁ - u₂, u)`. -/
+/-- $`\kappa_3(m, u) = (-m - u_1 - u_2, u)`. -/
 @[simp]
 theorem bundleWeight_three (ν : Weight 2) :
     bundleWeight 3 ν = (-ν.1 - ν.2 0 - ν.2 1, ν.2) :=
   (rfl)
 
-/-- **The central coordinate of `κ_r(ν)` is that of `ν` negated.** -/
+/-- *The central coordinate of $`\kappa_r(\nu)` is that of {lean}`ν` negated.* -/
 @[simp↓]
 theorem centralDegree_bundleWeight (r : Fin 4) (ν : Weight 2) :
     centralDegree 2 (bundleWeight r ν) = -centralDegree 2 ν := by
   fin_cases r <;> simp [centralDegree_apply, Fin.sum_univ_two] <;> ring
 
-/-- **The four weights of the Siegel threefold**: on the stratum of Kostant's representative of
-length `r`, the bundle weight `κ_w(ν) = -w₀,M w (ν + ρ) - ρ` of a lattice weight `ν` is the lattice
-weight `TauCeti.SiegelThreefold.bundleWeight r ν`. -/
+/-- *The four weights of the Siegel threefold*: on the stratum of Kostant's representative of length
+{lean}`r`, the bundle weight $`\kappa_w(\nu) = -w_0,M w (\nu + \rho) - \rho` of a lattice weight
+{lean}`ν` is the lattice weight {lean}`TauCeti.SiegelThreefold.bundleWeight r ν`. -/
 theorem stratumBundleWeight_kostantRep (r : Fin 4) (ν : Weight 2) :
     stratumBundleWeight rootPairing base shortReflection (kostantRep r)
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 ν) =
@@ -617,8 +647,8 @@ theorem stratumBundleWeight_kostantRep (r : Fin 4) (ν : Weight 2) :
   all_goals simp [permWeight_apply, Matrix.vecHead, Matrix.vecTail]
   all_goals ring
 
-/-- **Substituting `κ_r(ν)` returns `ν`**: the torus weight `ν_w` of the weight `κ_r(ν)` on the
-stratum of the matching representative `w` is `ν`. -/
+/-- *Substituting $`\kappa_r(\nu)` returns {lean}`ν`*: the torus weight $`\nu_w` of the weight
+$`\kappa_r(\nu)` on the stratum of the matching representative $`w` is {lean}`ν`. -/
 @[simp↓]
 theorem stratumTorusWeight_bundleWeight (r : Fin 4) (ν : Weight 2) :
     stratumTorusWeight rootPairing base shortReflection (kostantRep r)
@@ -627,8 +657,8 @@ theorem stratumTorusWeight_bundleWeight (r : Fin 4) (ν : Weight 2) :
   rw [← stratumBundleWeight_kostantRep,
     stratumTorusWeight_stratumBundleWeight shortReflection_mul_self]
 
-/-- **The Serre dual weight** of `κ = (m, u)` is `κ^∨ = (-m - 3, (3 - u₂, 3 - u₁))`: in derived
-coordinates `(3 - κ₂, 3 - κ₁)`, with the central coordinate negated. -/
+/-- *The Serre dual weight* of $`\kappa = (m, u)` is $`\kappa^\vee = (-m - 3, (3 - u_2, 3 - u_1))`:
+in derived coordinates $`(3 - \kappa_2, 3 - \kappa_1)`, with the central coordinate negated. -/
 theorem serreDualWeight_one_tmul (κ : Weight 2) :
     serreDualWeight rootPairing base leviSet shortReflection
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 κ) =
@@ -640,9 +670,9 @@ theorem serreDualWeight_one_tmul (κ : Weight 2) :
   · simp [permWeight_apply]
   · fin_cases i <;> simp [permWeight_apply, Matrix.vecHead, Matrix.vecTail] <;> ring
 
-/-- **Serre duality exchanges `κ_r` with `κ_{3 - r}`**: `κ_r(ν)^∨ = κ_{3 - r}(ν*)`, where
-`ν* = (-m - u₁ - u₂, u)` has the derived coordinates of `ν = (m, u)` and the negated central
-coordinate. -/
+/-- *Serre duality exchanges $`\kappa_r` with $`\kappa_{3 - r}`*:
+$`\kappa_r(\nu)^\vee = \kappa_{3 - r}(\nu^*)`, where $`\nu^* = (-m - u_1 - u_2, u)` has the derived
+coordinates of $`\nu = (m, u)` and the negated central coordinate. -/
 theorem serreDualWeight_stratumBundleWeight_kostantRep (r : Fin 4) (ν : Weight 2) :
     serreDualWeight rootPairing base leviSet shortReflection
         (stratumBundleWeight rootPairing base shortReflection (kostantRep r)
@@ -657,8 +687,9 @@ theorem serreDualWeight_stratumBundleWeight_kostantRep (r : Fin 4) (ν : Weight 
 
 /-! ### Particular weights -/
 
-/-- **The weights of `ν = (0, -2)`**: on the strata of lengths `0, 1, 2, 3`, the torus weight
-`ν = (m, (0, -2))` gives the weights `(5, 3), (5, 1), (2, -2), (0, -2)` in derived coordinates. -/
+/-- *The weights of $`\nu = (0, -2)`*: on the strata of lengths $`0, 1, 2, 3`, the torus weight
+$`\nu = (m, (0, -2))` gives the weights $`(5, 3), (5, 1), (2, -2), (0, -2)` in derived coordinates.
+-/
 theorem stratumBundleWeight_kostantRep_zero_neg_two (m : ℤ) (r : Fin 4) :
     stratumBundleWeight rootPairing base shortReflection (kostantRep r)
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 (m, ![0, -2])) =
@@ -670,9 +701,10 @@ theorem stratumBundleWeight_kostantRep_zero_neg_two (m : ℤ) (r : Fin 4) :
   all_goals simp
   ring
 
-/-- **The weights of `ν = (0, -2)` return `ν`**: on the strata of lengths `0, 1, 2, 3`, the torus
-weight of `(5, 3), (5, 1), (2, -2), (0, -2)` in derived coordinates, with the central coordinates
-of `TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_zero_neg_two`, is `ν = (m, (0, -2))`. -/
+/-- *The weights of $`\nu = (0, -2)` return $`\nu`*: on the strata of lengths $`0, 1, 2, 3`, the
+torus weight of $`(5, 3), (5, 1), (2, -2), (0, -2)` in derived coordinates, with the central
+coordinates of {name}`TauCeti.SiegelThreefold.stratumBundleWeight_kostantRep_zero_neg_two`, is
+$`\nu = (m, (0, -2))`. -/
 theorem stratumTorusWeight_kostantRep_zero_neg_two (m : ℤ) (r : Fin 4) :
     stratumTorusWeight rootPairing base shortReflection (kostantRep r)
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2
@@ -681,8 +713,8 @@ theorem stratumTorusWeight_kostantRep_zero_neg_two (m : ℤ) (r : Fin 4) :
   rw [← stratumBundleWeight_kostantRep_zero_neg_two,
     stratumTorusWeight_stratumBundleWeight shortReflection_mul_self]
 
-/-- **The singular wall** `ν₁ = 1`: the first two strata give the same weight `κ₀(ν) = κ₁(ν)`
-exactly when `ν₁ = 1`. -/
+/-- *The singular wall* $`\nu_1 = 1`: the first two strata give the same weight
+$`\kappa_0(\nu) = \kappa_1(\nu)` exactly when $`\nu_1 = 1`. -/
 theorem stratumBundleWeight_kostantRep_zero_eq_kostantRep_one_iff (ν : Weight 2) :
     stratumBundleWeight rootPairing base shortReflection (kostantRep 0)
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 ν) =
@@ -696,8 +728,8 @@ theorem stratumBundleWeight_kostantRep_zero_eq_kostantRep_one_iff (ν : Weight 2
     baseChange_coroot'_tmul, coroot'_negativeLong_toGspCharacterLattice]
   simp
 
-/-- **The weights on the wall**: the torus weight `ν = (m, (1, 1 - k))` gives the same weight
-`κ₀(ν) = κ₁(ν) = (-m - 3, (k + 2, 2))` on the first two strata. -/
+/-- *The weights on the wall*: the torus weight $`\nu = (m, (1, 1 - k))` gives the same weight
+$`\kappa_0(\nu) = \kappa_1(\nu) = (-m - 3, (k + 2, 2))` on the first two strata. -/
 theorem stratumBundleWeight_kostantRep_one_one_sub (m k : ℤ) :
     stratumBundleWeight rootPairing base shortReflection (kostantRep 0)
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 (m, ![1, 1 - k])) =
@@ -710,7 +742,7 @@ theorem stratumBundleWeight_kostantRep_one_one_sub (m k : ℤ) :
   all_goals simp
   all_goals ring
 
-/-- **The Serre duals of `(5, 3)` and `(0, -2)`** are `(0, -2)` and `(5, 3)`, with the central
+/-- *The Serre duals of $`(5, 3)` and $`(0, -2)`* are $`(0, -2)` and $`(5, 3)`, with the central
 coordinate negated. -/
 theorem serreDualWeight_five_three (m : ℤ) :
     serreDualWeight rootPairing base leviSet shortReflection
@@ -722,7 +754,7 @@ theorem serreDualWeight_five_three (m : ℤ) :
   simp only [serreDualWeight_one_tmul]
   norm_num
 
-/-- **The Serre duals of `(5, 1)` and `(2, -2)`** are `(2, -2)` and `(5, 1)`, with the central
+/-- *The Serre duals of $`(5, 1)` and $`(2, -2)`* are $`(2, -2)` and $`(5, 1)`, with the central
 coordinate negated. -/
 theorem serreDualWeight_five_one (m : ℤ) :
     serreDualWeight rootPairing base leviSet shortReflection
@@ -734,10 +766,11 @@ theorem serreDualWeight_five_one (m : ℤ) :
   simp only [serreDualWeight_one_tmul]
   norm_num
 
-/-- **The compatible strata of `κ = (k + 2, 2)`**: for `k ≥ 0`, where `κ + ρ = (k + 1, 0)` is
-singular, the strata compatible with `κ` for the `+` supports are exactly the first two Kostant
-representatives. On the stratum of length `r`, `κ` is `κ_r(ν)` for `ν = (1, 1 - k)`, `(1, 1 - k)`,
-`(-k, 2)` and `(k + 2, 2)` in derived coordinates, and `ν + ρ` is dominant only for `r ≤ 1`. -/
+/-- *The compatible strata of $`\kappa = (k + 2, 2)`*: for $`k \ge 0`, where
+$`\kappa + \rho = (k + 1, 0)` is singular, the strata compatible with $`\kappa` for the $`+`
+supports are exactly the first two Kostant representatives. On the stratum of length $`r`, $`\kappa`
+is $`\kappa_r(\nu)` for $`\nu = (1, 1 - k)`, $`(1, 1 - k)`, $`(-k, 2)` and $`(k + 2, 2)` in derived
+coordinates, and $`\nu + \rho` is dominant only for $`r \le 1`. -/
 theorem plusCompatibleStrata_add_two_two (m k : ℤ) (hk : 0 ≤ k) :
     plusCompatibleStrata rootPairing base leviSet shortReflection
         ((1 : ℚ) ⊗ₜ[ℤ] toGspCharacterLattice 2 (m, ![k + 2, 2])) =

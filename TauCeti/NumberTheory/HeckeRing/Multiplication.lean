@@ -6,36 +6,41 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: the convolution product
 
 The convolution product
-`HeckeCosetModule Δ H₁ H₂ R × HeckeCosetModule Δ H₂ H₃ R → HeckeCosetModule Δ H₁ H₃ R`
-of Hecke coset modules with coefficients in a semiring `R`, following [Shimura][shimura1971],
-Chapter 3. On basis elements the product is `[D₁] * [D₂] = ∑_D m(D₁, D₂; D) [D]`, where the
-structure constants `m` are Shimura's multiplicities cast into `R`. On the diagonal
-`H₁ = H₂ = H₃` this is the multiplication of the Hecke ring.
+$`\operatorname{HeckeCosetModule}(\Delta, H_1, H_2, R) \times \operatorname{HeckeCosetModule}(\Delta, H_2, H_3, R) \to \operatorname{HeckeCosetModule}(\Delta, H_1, H_3, R)`
+of Hecke coset modules with coefficients in a semiring $`R`, following
+{cite "shimura1971"}[Shimura], Chapter
+3. On basis elements the product is $`[D_1] * [D_2] = \sum_D m(D_1, D_2; D) [D]`, where the
+   structure constants $`m` are Shimura's multiplicities cast into $`R`. On the diagonal
+   $`H_1 = H_2 = H_3` this is the multiplication of the Hecke ring.
 
 Vendored from mathlib4 PR
 [#41277](https://github.com/leanprover-community/mathlib4/pull/41277) (Chris Birkbeck).
 
 ## Main definitions
 
-* `HeckeCosetModule.structureConstants`: the formal sum `∑_D m(g₁, g₂; D) [D]` of the structure
-  constants of a product of two double cosets.
-* `HeckeCosetModule.mul`: the convolution product
-  `HeckeCosetModule Δ H₁ H₂ R → HeckeCosetModule Δ H₂ H₃ R → HeckeCosetModule Δ H₁ H₃ R`.
+* {forward}`HeckeCosetModule.structureConstants`: the formal sum $`\sum_D m(g_1, g_2; D) [D]` of the
+  structure constants of a product of two double cosets.
+* {forward}`HeckeCosetModule.mul`: the convolution product
+  $`\operatorname{HeckeCosetModule}(\Delta, H_1, H_2, R) \to \operatorname{HeckeCosetModule}(\Delta, H_2, H_3, R) \to \operatorname{HeckeCosetModule}(\Delta, H_1, H_3, R)`.
 
 ## Main results
 
-* `HeckeCosetModule.single_mul_single`: the product of two basis elements.
-* `HeckeCosetModule.mul_apply_eq_sum`: the coefficients of a product, expanded along the support
-  of the left factor.
-* `HeckeCosetModule.mul_single_single_of_mulMap_eq`: when the coset decomposition of `D₁ · D₂`
-  multiplies into a single coset `D₃` with multiplicity at most one, `[D₁] · [D₂] = [D₃]` —
-  stated for three subgroups and `mul`, so it covers the bimodule case, not only the ring.
-* the `NonUnitalNonAssocSemiring (𝕋 Δ H R)` instance.
+* {forward}`HeckeCosetModule.single_mul_single`: the product of two basis elements.
+* {forward}`HeckeCosetModule.mul_apply_eq_sum`: the coefficients of a product, expanded along the
+  support of the left factor.
+* {forward}`HeckeCosetModule.mul_single_single_of_mulMap_eq`: when the coset decomposition of
+  $`D_1 \cdot D_2` multiplies into a single coset $`D_3` with multiplicity at most one,
+  $`[D_1] \cdot [D_2] = [D_3]` — stated for three subgroups and
+  {forward (full := HeckeCosetModule.mul)}`mul`, so it covers the bimodule case, not only the ring.
+* the {name}`NonUnitalNonAssocSemiring` (𝕋 Δ H R) instance.
 -/
 
 public section
@@ -50,9 +55,9 @@ variable {G : Type*} [Group G] {Δ : Submonoid G} {H₁ H₂ H₃ : Subgroup G}
 variable (R : Type*) [Semiring R]
 
 open Classical in
-/-- The structure constants of the Hecke product: `structureConstants H₁ H₂ H₃ R g₁ g₂` is the
-formal sum `∑_D m(g₁, g₂; D) [D]` over mixed double cosets, with Shimura's multiplicities cast
-into `R`. -/
+/-- The structure constants of the Hecke product: {lean}`structureConstants R H₁ H₂ H₃ g₁ g₂` is the
+formal sum $`\sum_D m(g_1, g_2; D) [D]` over mixed double cosets, with Shimura's multiplicities cast
+into {lean}`R`. -/
 noncomputable def structureConstants (H₁ H₂ H₃ : Subgroup G) [IsHeckeTriple Δ H₁ H₂]
     [IsHeckeTriple Δ H₂ H₃] (g₁ g₂ : Δ) : HeckeCosetModule Δ H₁ H₃ R :=
   Finsupp.onFinset (Finset.univ.image (HeckeCoset.mulMap H₁ H₂ H₃ g₁ g₂))
@@ -65,10 +70,10 @@ noncomputable def structureConstants (H₁ H₂ H₃ : Subgroup G) [IsHeckeTripl
     structureConstants R H₁ H₂ H₃ g₁ g₂ D =
       (multiplicity H₁ H₂ H₃ (g₁ : G) (g₂ : G) (D.rep : G) : R) := (rfl)
 
-/-- **The structure constants collapse to one basis element when the multiplicity does.** Given
-that the multiplicity at `D` is one and vanishes at every other coset, `g₁ * g₂` has `D`'s basis
-element for its structure constants. Every "a product of basis elements is again a basis
-element" result in this development reduces to supplying these two facts. -/
+/-- *The structure constants collapse to one basis element when the multiplicity does.* Given that
+the multiplicity at {lean}`D` is one and vanishes at every other coset, $`g_1 \cdot g_2` has
+{lean}`D`'s basis element for its structure constants. Every "a product of basis elements is again a
+basis element" result in this development reduces to supplying these two facts. -/
 lemma structureConstants_eq_single [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     {g₁ g₂ : Δ} {D : HeckeCoset Δ H₁ H₃}
     (hone : multiplicity H₁ H₂ H₃ (g₁ : G) (g₂ : G) (D.rep : G) = 1)
@@ -83,7 +88,8 @@ lemma structureConstants_eq_single [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple �
   · rw [hzero A h, Nat.cast_zero]
 
 open Classical in
-/-- The support of the structure constants is contained in the image of `mulMap`. -/
+/-- The support of the structure constants is contained in the image of
+{name (full := HeckeCoset.mulMap)}`mulMap`. -/
 lemma support_structureConstants_subset [IsHeckeTriple Δ H₁ H₂]
     [IsHeckeTriple Δ H₂ H₃] (g₁ g₂ : Δ) :
     (structureConstants R H₁ H₂ H₃ g₁ g₂).support ⊆
@@ -91,7 +97,7 @@ lemma support_structureConstants_subset [IsHeckeTriple Δ H₁ H₂]
   Finsupp.support_onFinset_subset
 
 /-- The convolution product of Hecke coset modules, defined via the structure constants. The
-diagonal case is the multiplication of the Hecke ring; see the `Mul (𝕋 Δ H R)` instance. -/
+diagonal case is the multiplication of the Hecke ring; see the {name}`Mul` (𝕋 Δ H R) instance. -/
 noncomputable def mul [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (f : HeckeCosetModule Δ H₁ H₂ R) (g : HeckeCosetModule Δ H₂ H₃ R) :
     HeckeCosetModule Δ H₁ H₃ R :=
@@ -103,7 +109,7 @@ lemma mul_eq_sum [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
   (rfl)
 
 /-- The multiplication of the Hecke ring: the diagonal case of the convolution product
-`HeckeCosetModule.mul`. -/
+{name}`HeckeCosetModule.mul`. -/
 noncomputable instance instMulHeckeRing {H : Subgroup G} [IsHeckeTriple Δ H H] :
     Mul (𝕋 Δ H R) where
   mul f g := mul R f g
@@ -121,7 +127,7 @@ lemma mul_single_single [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃
   · rw [sum_single_index] <;> simp
 
 /-- The coefficients of a convolution product, expanded along the support of the left factor:
-the coefficient of `E` in `f * g` is `∑_D f(D) · ([D] * g)(E)`. -/
+the coefficient of {lean}`E` in $`f \cdot g` is $`\sum_D f(D) \cdot ([D] \cdot g)(E)`. -/
 lemma mul_apply_eq_sum [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (f : HeckeCosetModule Δ H₁ H₂ R) (g : HeckeCosetModule Δ H₂ H₃ R) (E : HeckeCoset Δ H₁ H₃) :
     mul R f g E = ∑ D ∈ f.support, f D * mul R (single R D 1) g E := by
@@ -138,14 +144,16 @@ lemma single_mul_single {H : Subgroup G} [IsHeckeTriple Δ H H]
     single R D₁ a * single R D₂ b = a • b • structureConstants R H H H D₁.rep D₂.rep :=
   mul_single_single R D₁ D₂ a b
 
-/-- **The single-basis-element product criterion.** If every pair in the coset decomposition of
-`D₁ · D₂` multiplies into the single double coset `D₃`, and `D₃` occurs there with multiplicity
-at most one, then the product of the two basis elements is the third basis element.
+/-- *The single-basis-element product criterion.* If every pair in the coset decomposition of
+$`D_1 \cdot D_2` multiplies into the single double coset {lean}`D₃`, and {lean}`D₃` occurs there
+with multiplicity at most one, then the product of the two basis elements is the third basis
+element.
 
-Stated at the natural level of the convolution: three subgroups and `mul R`, so it applies to
-the whole `HeckeCosetModule` bimodule API and not only to the ring case `H₁ = H₂ = H₃`. This is
-the structure-constant computation shared by every "a product of basis elements is again a
-basis element" result; only the two hypotheses vary between them. -/
+Stated at the natural level of the convolution: three subgroups and
+{name (full := HeckeCosetModule.mul)}`mul` applied to {lean}`R`, so it applies to the whole
+{name}`HeckeCosetModule` bimodule API and not only to the ring case $`H_1 = H_2 = H_3`. This is the
+structure-constant computation shared by every "a product of basis elements is again a basis
+element" result; only the two hypotheses vary between them. -/
 lemma mul_single_single_of_mulMap_eq [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (D₁ : HeckeCoset Δ H₁ H₂) (D₂ : HeckeCoset Δ H₂ H₃) (D₃ : HeckeCoset Δ H₁ H₃)
     (hmulMap : ∀ p, HeckeCoset.mulMap H₁ H₂ H₃ D₁.rep D₂.rep p = D₃)

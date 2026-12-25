@@ -9,21 +9,25 @@ public import TauCeti.Algebra.Polynomial.RootChain
 public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.RootChain.Basic
 
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root-chain orthogonality for `GL n` Hecke polynomials
+# Root-chain orthogonality for $`\operatorname{GL} n` Hecke polynomials
 
 This file derives the orthogonality consequence of
-`Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`: when a `GL_N`
-Hecke polynomial `P = glnHeckePolynomial (n + 1) q t` has a chain of `k + 1` roots
-`d⁻¹, q / d, …, q ^ k / d` whose cofactor divides `R`, any operator `H` preserving a subset `S`
-and agreeing in adjointness with `U'` on `S` satisfies
-`B (T 0) (aeval H (((X - C (q ^ k)) * R).comp (C d * X)) y) = 0` for all `y ∈ S`.
+{name}`Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`: when a
+$`\operatorname{GL}_N` Hecke polynomial $`P = \operatorname{glnHeckePolynomial}(n + 1, q, t)` has a
+chain of $`k + 1` roots $`d^{-1}, q / d, \ldots, q^k / d` whose cofactor divides $`R`, any operator
+$`H` preserving a subset $`S` and agreeing in adjointness with $`U'` on $`S` satisfies
+$`B(T(0), \operatorname{aeval}(H, ((X - C(q^k)) \cdot R) \circ (C(d) \cdot X))(y)) = 0` for all
+$`y \in S`.
 
 ## Main declarations
 
-* `Module.End.apply_aeval_comp_eq_zero_of_hasRootChain`: orthogonality of `T 0` to
-  `((dX - q ^ k) * R(dX))(H) y` for `y ∈ S`.
+* {forward}`Module.End.apply_aeval_comp_eq_zero_of_hasRootChain`: orthogonality of $`T(0)` to
+  $`((dX - q^k) \cdot R(dX))(H)(y)` for $`y \in S`.
 
 ## References
 
@@ -35,10 +39,13 @@ and agreeing in adjointness with `U'` on `S` satisfies
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/LocalGL/SphericalChainLemma.lean`
-(the orthogonality half of `New.Patching.chain_lemma` /
-`New.Patching.pairing_aeval_heckeCoset_eq_zero`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/LocalGL/SphericalChainLemma.lean][SphericalChainLemma] (the orthogonality half of the
+source's chain lemma / the source's lemma that the pairing with the evaluated Hecke coset vanishes).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SphericalChainLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/SphericalChainLemma.lean
 -/
 
 public section
@@ -49,11 +56,14 @@ section Orthogonality
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-/-- **Root-chain orthogonality for `GL_N` Hecke polynomials.** Under the adjoint-recursion
-hypotheses of `Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`, let
-`H` preserve a subset `S` and have the same left adjoint `U'` on `S`. If
-`P = glnHeckePolynomial (n + 1) (q : ℂ) t` satisfies `P.HasRootChain R (q : ℂ) d⁻¹ (k + 1)`, then
-`T 0` is `B`-orthogonal to `(((X - C (q ^ k)) * R).comp (C d * X))(H) y` for every `y ∈ S`. -/
+/-- *Root-chain orthogonality for $`\operatorname{GL}_N` Hecke polynomials.* Under the
+adjoint-recursion hypotheses of
+{name}`Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`, let {lean}`H`
+preserve a subset {lean}`S` and have the same left adjoint {lean}`U'` on {lean}`S`. If
+{forward_lean}`P = glnHeckePolynomial (n + 1) (q : ℂ) t` satisfies $`P` has a root chain of length
+$`k + 1` with ratio $`q` starting at $`d^{-1}` whose cofactor divides $`R`, then {lean}`T 0` is
+{lean}`B`-orthogonal to $`(((X - C(q^k)) \cdot R) \circ (C(d) \cdot X))(H)(y)` for every $`y \in S`.
+-/
 theorem Module.End.apply_aeval_comp_eq_zero_of_hasRootChain
     {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ}
     (U U' H : End ℂ V) {S : Set V} {n : ℕ} {q : ℝ} {t : Fin (n + 2) → ℂ} (T : Fin (n + 1) → V)

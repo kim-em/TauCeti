@@ -11,61 +11,75 @@ import TauCeti.NumberTheory.AddCharacter.FiniteField
 import TauCeti.NumberTheory.GaussSum.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.MulChar.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiple Jacobi sums
 
-For a family `χ = (χᵢ)_{i ∈ ι}` of multiplicative characters of a finite commutative ring `R` and
-`t ∈ R`, the multiple Jacobi sum is `J_t(χ) = ∑_{x₁ + ⋯ + x_r = t} χ₁(x₁) ⋯ χ_r(x_r)`. The sums
-`J(χ) = J_1(χ)` and `J₀(χ) = J_0(χ)` are the multiple Jacobi sums of Ireland and Rosen; for two
-characters `J(χ, φ)` is Mathlib's `jacobiSum χ φ`. Over a finite field these sums relate products
-of Gauss sums to a single Gauss sum, and they count the solutions of diagonal equations
-`∑ᵢ aᵢ xᵢ ^ dᵢ = b` (`TauCeti.card_sum_mul_pow_eq`).
+For a family $`\chi = (\chi_i)_{i \in \iota}` of multiplicative characters of a finite commutative
+ring $`R` and $`t \in R`, the multiple Jacobi sum is
+$`J_t(\chi) = \sum_{x_1 + \cdots + x_r = t} \chi_1(x_1) \cdots \chi_r(x_r)`. The sums
+$`J(\chi) = J_1(\chi)` and $`J_0(\chi) = J_0(\chi)` are the multiple Jacobi sums of Ireland and
+Rosen; for two characters $`J(\chi, \varphi)` is Mathlib's
+$`\operatorname{jacobiSum}(\chi, \varphi)`. Over a finite field these sums relate products of Gauss
+sums to a single Gauss sum, and they count the solutions of diagonal equations
+$`\sum_i a_i x_i^{d_i} = b`
+({name (scope := "TauCeti.NumberTheory.JacobiSum.Diagonal")}`TauCeti.card_sum_mul_pow_eq`).
 
-As in Mathlib, every character vanishes at `0`, the trivial one included, in contrast with
-sources that set `1(0) = 1`. So the trivial character gives no exceptional cases in the scaling
-results, the vanishing of `J₀`, the Gauss-sum relation and the recursion for `J₀`: there only the
-product `∏ᵢ χᵢ` decides which formula applies. The recursion `J(χ) = -χ_p(-1) J(χ')` needs `χ_p`
-to be nontrivial, and the absolute-value formulas need every `χᵢ` to be nontrivial, since
-`g(1, ψ) = -1`.
+As in Mathlib, every character vanishes at $`0`, the trivial one included, in contrast with sources
+that set $`1(0) = 1`. So the trivial character gives no exceptional cases in the scaling results,
+the vanishing of $`J_0`, the Gauss-sum relation and the recursion for $`J_0`: there only the product
+$`\prod_i \chi_i` decides which formula applies. The recursion $`J(\chi) = -\chi_p(-1) J(\chi')`
+needs $`\chi_p` to be nontrivial, and the absolute-value formulas need every $`\chi_i` to be
+nontrivial, since $`g(1, \psi) = -1`.
 
 ## Main definitions
 
-* `TauCeti.multiJacobiSum χ t`: the multiple Jacobi sum `J_t(χ)`.
+* {forward}`TauCeti.multiJacobiSum`, applied to $`\chi` and $`t`: the multiple Jacobi sum
+  $`J_t(\chi)`.
 
 ## Main results
 
-* `TauCeti.multiJacobiSum_def`: `J_t(χ)` is the sum of `∏ᵢ χᵢ(xᵢ)` over `∑ᵢ xᵢ = t`.
-* `TauCeti.multiJacobiSum_fin_two_one`: for two characters, `J(χ, φ)` is `jacobiSum χ φ`.
-* `TauCeti.multiJacobiSum_eq_sum_mul`: removing the `p`-th character,
-  `J_t(χ) = ∑_y χ_p(y) J_{t - y}(χ')`.
-* `TauCeti.multiJacobiSum_eq_mul_multiJacobiSum_one`: at a unit `t`, `J_t(χ) = (∏ᵢ χᵢ)(t) J(χ)`.
-* `TauCeti.sum_filter_sum_mul_eq_prod_mul_multiJacobiSum`: the sum over `∑ᵢ aᵢ xᵢ = t` for units
-  `aᵢ` is `∏ᵢ χᵢ(aᵢ⁻¹) J_t(χ)`.
-* `TauCeti.multiJacobiSum_zero_eq_zero`: `J₀(χ) = 0` if `∏ᵢ χᵢ ≠ 1`.
-* `TauCeti.prod_gaussSum_eq_gaussSum_prod_mul_add`: over a finite field,
-  `∏ᵢ g(χᵢ, ψ) = g(∏ᵢ χᵢ, ψ) J(χ) + J₀(χ)` for every additive character `ψ`.
-* `TauCeti.gaussSum_prod_mul_multiJacobiSum_one`: if `∏ᵢ χᵢ ≠ 1`, then
-  `g(∏ᵢ χᵢ, ψ) J(χ) = ∏ᵢ g(χᵢ, ψ)` for every additive character `ψ`.
-* `TauCeti.multiJacobiSum_one_eq_prod_gaussSum_div`: if moreover `ψ` is primitive and the number
-  of elements of the field is nonzero in the value field, then `J(χ) = ∏ᵢ g(χᵢ, ψ) / g(∏ᵢ χᵢ, ψ)`.
-* `TauCeti.multiJacobiSum_zero_of_prod_eq_one`: if `∏ᵢ χᵢ = 1`, then
-  `J₀(χ) = χ_p(-1) (q - 1) J(χ')`.
-* `TauCeti.multiJacobiSum_one_eq_mul_jacobiSum`, `TauCeti.multiJacobiSum_one_of_prod_eq_one`: the
-  recursions `J(χ) = J(χ') J(χ_p, ∏ᵢ χ'ᵢ)` if `∏ᵢ χ'ᵢ ≠ 1`, and `J(χ) = -χ_p(-1) J(χ')` if
-  `∏ᵢ χᵢ = 1 ≠ χ_p`.
-* `TauCeti.norm_multiJacobiSum_one_of_prod_ne_one`,
-  `TauCeti.norm_multiJacobiSum_one_of_prod_eq_one`: for `r ≥ 1` nontrivial complex characters,
-  `‖J(χ)‖ = √q ^ (r - 1)` if `∏ᵢ χᵢ ≠ 1` and `‖J(χ)‖ = √q ^ (r - 2)` if `∏ᵢ χᵢ = 1`.
+* {forward}`TauCeti.multiJacobiSum_def`: $`J_t(\chi)` is the sum of $`\prod_i \chi_i(x_i)` over
+  $`\sum_i x_i = t`.
+* {forward}`TauCeti.multiJacobiSum_fin_two_one`: for two characters, $`J(\chi, \varphi)` is
+  $`\operatorname{jacobiSum}(\chi, \varphi)`.
+* {forward}`TauCeti.multiJacobiSum_eq_sum_mul`: removing the $`p`-th character,
+  $`J_t(\chi) = \sum_y \chi_p(y) J_{t - y}(\chi')`.
+* {forward}`TauCeti.multiJacobiSum_eq_mul_multiJacobiSum_one`: at a unit $`t`,
+  $`J_t(\chi) = (\prod_i \chi_i)(t) J(\chi)`.
+* {forward}`TauCeti.sum_filter_sum_mul_eq_prod_mul_multiJacobiSum`: the sum over
+  $`\sum_i a_i x_i = t` for units $`a_i` is $`\prod_i \chi_i(a_i^{-1}) J_t(\chi)`.
+* {forward}`TauCeti.multiJacobiSum_zero_eq_zero`: $`J_0(\chi) = 0` if $`\prod_i \chi_i \ne 1`.
+* {forward}`TauCeti.prod_gaussSum_eq_gaussSum_prod_mul_add`: over a finite field,
+  $`\prod_i g(\chi_i, \psi) = g(\prod_i \chi_i, \psi) J(\chi) + J_0(\chi)` for every additive
+  character $`\psi`.
+* {forward}`TauCeti.gaussSum_prod_mul_multiJacobiSum_one`: if $`\prod_i \chi_i \ne 1`, then
+  $`g(\prod_i \chi_i, \psi) J(\chi) = \prod_i g(\chi_i, \psi)` for every additive character $`\psi`.
+* {forward}`TauCeti.multiJacobiSum_one_eq_prod_gaussSum_div`: if moreover $`\psi` is primitive and
+  the number of elements of the field is nonzero in the value field, then
+  $`J(\chi) = \prod_i g(\chi_i, \psi) / g(\prod_i \chi_i, \psi)`.
+* {forward}`TauCeti.multiJacobiSum_zero_of_prod_eq_one`: if $`\prod_i \chi_i = 1`, then
+  $`J_0(\chi) = \chi_p(-1) (q - 1) J(\chi')`.
+* {forward}`TauCeti.multiJacobiSum_one_eq_mul_jacobiSum`,
+  {forward}`TauCeti.multiJacobiSum_one_of_prod_eq_one`: the recursions
+  $`J(\chi) = J(\chi') J(\chi_p, \prod_i \chi'_i)` if $`\prod_i \chi'_i \ne 1`, and
+  $`J(\chi) = -\chi_p(-1) J(\chi')` if $`\prod_i \chi_i = 1 \ne \chi_p`.
+* {forward}`TauCeti.norm_multiJacobiSum_one_of_prod_ne_one`,
+  {forward}`TauCeti.norm_multiJacobiSum_one_of_prod_eq_one`: for $`r \ge 1` nontrivial complex
+  characters, $`\|J(\chi)\| = \sqrt{q}^{r - 1}` if $`\prod_i \chi_i \ne 1` and
+  $`\|J(\chi)\| = \sqrt{q}^{r - 2}` if $`\prod_i \chi_i = 1`.
 
-Here `χ'` is the family `χ` with its `p`-th character removed, `Fin.removeNth p χ`, and `q` is the
-number of elements of the field.
+Here $`\chi'` is the family $`\chi` with its $`p`-th character removed,
+{forward_lean}`Fin.removeNth p χ`, and $`q` is the number of elements of the field.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., Chapter 8,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed., Chapter 8,
   §5 (Proposition 8.5.1, Theorem 3 and its corollaries).
-* B. C. Berndt, R. J. Evans and K. S. Williams, *Gauss and Jacobi Sums*, Chapter 10.
+* B. C. Berndt, R. J. Evans and K. S. Williams, _Gauss and Jacobi Sums_, Chapter 10.
 -/
 
 public section
@@ -79,27 +93,29 @@ section CommRing
 variable {ι R R' : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [Fintype R] [DecidableEq R]
   [CommRing R']
 
-/-- The **multiple Jacobi sum** `J_t(χ) = ∑_{x₁ + ⋯ + x_r = t} χ₁(x₁) ⋯ χ_r(x_r)` of a family
-`χ` of multiplicative characters of a finite commutative ring `R`, summed over the tuples
-`x : ι → R` with `∑ᵢ xᵢ = t`. The classical multiple Jacobi sum `J(χ₁, …, χ_r)` is the sum at
-`t = 1` and the sum `J₀(χ₁, …, χ_r)` is the sum at `t = 0`; for two characters the former is
-Mathlib's `jacobiSum` (`TauCeti.multiJacobiSum_fin_two_one`). -/
+/-- The *multiple Jacobi sum*
+$`J_t(\chi) = \sum_{x_1 + \cdots + x_r = t} \chi_1(x_1) \cdots \chi_r(x_r)` of a family {lean}`χ` of
+multiplicative characters of a finite commutative ring {lean}`R`, summed over the tuples
+$`x : \iota \to R` with $`\sum_i x_i = t`. The classical multiple Jacobi sum
+$`J(\chi_1, \ldots, \chi_r)` is the sum at $`t = 1` and the sum $`J_0(\chi_1, \ldots, \chi_r)` is
+the sum at $`t = 0`; for two characters the former is Mathlib's {name}`jacobiSum`
+({forward}`TauCeti.multiJacobiSum_fin_two_one`). -/
 def multiJacobiSum (χ : ι → MulChar R R') (t : R) : R' :=
   ∑ x : ι → R with ∑ i, x i = t, ∏ i, χ i (x i)
 
-/-- The multiple Jacobi sum `J_t(χ)` is the sum of `∏ᵢ χᵢ(xᵢ)` over the tuples with
-`∑ᵢ xᵢ = t`. -/
+/-- The multiple Jacobi sum $`J_t(\chi)` is the sum of $`\prod_i \chi_i(x_i)` over the tuples with
+$`\sum_i x_i = t`. -/
 theorem multiJacobiSum_def (χ : ι → MulChar R R') (t : R) :
     multiJacobiSum χ t = ∑ x : ι → R with ∑ i, x i = t, ∏ i, χ i (x i) :=
   (rfl)
 
-/-- With no characters the only tuple is the empty one, whose sum is `0`. -/
+/-- With no characters the only tuple is the empty one, whose sum is $`0`. -/
 @[simp]
 theorem multiJacobiSum_of_isEmpty [IsEmpty ι] (χ : ι → MulChar R R') (t : R) :
     multiJacobiSum χ t = if t = 0 then 1 else 0 := by
   split_ifs with ht <;> simp [multiJacobiSum_def, eq_comm, ht]
 
-/-- For a single character `χ`, `J_t(χ) = χ(t)`. -/
+/-- For a single character {lean}`χ`, $`J_t(\chi) = \chi(t)`. -/
 @[simp]
 theorem multiJacobiSum_of_unique [Unique ι] (χ : ι → MulChar R R') (t : R) :
     multiJacobiSum χ t = χ default t := by
@@ -116,8 +132,9 @@ theorem multiJacobiSum_comp_equiv {κ : Type*} [Fintype κ] [DecidableEq κ] (e 
   refine sum_congr rfl fun x _ ↦ ?_
   simp [e.sum_comp (fun i ↦ x i), e.prod_comp (fun i ↦ χ i (x i))]
 
-/-- **Splitting off one character.** Separating the `p`-th coordinate,
-`J_t(χ) = ∑_y χ_p(y) J_{t - y}(χ')`, where `χ'` is the family with `χ_p` removed. -/
+/-- *Splitting off one character.* Separating the {lean}`p`-th coordinate,
+$`J_t(\chi) = \sum_y \chi_p(y) J_{t - y}(\chi')`, where $`\chi'` is the family with $`\chi_p`
+removed. -/
 theorem multiJacobiSum_eq_sum_mul {n : ℕ} (χ : Fin (n + 1) → MulChar R R') (p : Fin (n + 1))
     (t : R) : multiJacobiSum χ t = ∑ y, χ p y * multiJacobiSum (p.removeNth χ) (t - y) := by
   simp only [multiJacobiSum_def, sum_filter, mul_sum]
@@ -126,20 +143,20 @@ theorem multiJacobiSum_eq_sum_mul {n : ℕ} (χ : Fin (n + 1) → MulChar R R') 
   simp [Fin.sum_univ_succAbove _ p, Fin.prod_univ_succAbove _ p, eq_sub_iff_add_eq, add_comm y,
     Fin.removeNth]
 
-/-- For two characters, `J_t(χ, φ) = ∑_x χ(x) φ(t - x)`. -/
+/-- For two characters, $`J_t(\chi, \varphi) = \sum_x \chi(x) \varphi(t - x)`. -/
 theorem multiJacobiSum_fin_two (χ φ : MulChar R R') (t : R) :
     multiJacobiSum ![χ, φ] t = ∑ x, χ x * φ (t - x) := by
   rw [multiJacobiSum_eq_sum_mul _ 0]
   simp [multiJacobiSum_of_unique]
 
-/-- For two characters, the multiple Jacobi sum at `1` is Mathlib's `jacobiSum`. -/
+/-- For two characters, the multiple Jacobi sum at $`1` is Mathlib's {name}`jacobiSum`. -/
 @[simp]
 theorem multiJacobiSum_fin_two_one (χ φ : MulChar R R') :
     multiJacobiSum ![χ, φ] 1 = jacobiSum χ φ :=
   multiJacobiSum_fin_two χ φ 1
 
-/-- **Scaling.** Multiplying the target `t` by a unit `u` multiplies the multiple Jacobi sum by
-the value at `u` of the product of the characters. -/
+/-- *Scaling.* Multiplying the target {lean}`t` by a unit {lean}`u` multiplies the multiple Jacobi
+sum by the value at {lean}`u` of the product of the characters. -/
 theorem multiJacobiSum_mul_of_isUnit (χ : ι → MulChar R R') {u : R} (hu : IsUnit u) (t : R) :
     multiJacobiSum χ (u * t) = (∏ i, χ i) u * multiJacobiSum χ t := by
   obtain ⟨u, rfl⟩ := hu
@@ -148,8 +165,8 @@ theorem multiJacobiSum_mul_of_isUnit (χ : ι → MulChar R R') {u : R} (hu : Is
   refine sum_congr rfl fun x _ ↦ ?_
   simp [← mul_sum, MulChar.prod_apply_coe, prod_mul_distrib]
 
-/-- **Weighted sums.** For units `aᵢ`, the sum of `∏ᵢ χᵢ(xᵢ)` over the tuples with
-`∑ᵢ aᵢ xᵢ = t` is `∏ᵢ χᵢ(aᵢ⁻¹) J_t(χ)`. -/
+/-- *Weighted sums.* For units $`a_i`, the sum of $`\prod_i \chi_i(x_i)` over the tuples with
+$`\sum_i a_i x_i = t` is $`\prod_i \chi_i(a_i^{-1}) J_t(\chi)`. -/
 theorem sum_filter_sum_mul_eq_prod_mul_multiJacobiSum (χ : ι → MulChar R R') (a : ι → Rˣ)
     (t : R) :
     ∑ x : ι → R with ∑ i, (a i : R) * x i = t, ∏ i, χ i (x i) =
@@ -159,12 +176,12 @@ theorem sum_filter_sum_mul_eq_prod_mul_multiJacobiSum (χ : ι → MulChar R R')
   refine sum_congr rfl fun x _ ↦ ?_
   simp [prod_mul_distrib]
 
-/-- At a unit `t`, the multiple Jacobi sum is `(∏ᵢ χᵢ)(t) J(χ)`. -/
+/-- At a unit {lean}`t`, the multiple Jacobi sum is $`(\prod_i \chi_i)(t) J(\chi)`. -/
 theorem multiJacobiSum_eq_mul_multiJacobiSum_one (χ : ι → MulChar R R') {t : R}
     (ht : IsUnit t) : multiJacobiSum χ t = (∏ i, χ i) t * multiJacobiSum χ 1 := by
   simpa using multiJacobiSum_mul_of_isUnit χ ht 1
 
-/-- If the product of the characters is nontrivial, then `J₀(χ) = 0`. -/
+/-- If the product of the characters is nontrivial, then $`J_0(\chi) = 0`. -/
 theorem multiJacobiSum_zero_eq_zero [IsDomain R'] {χ : ι → MulChar R R'}
     (hχ : ∏ i, χ i ≠ 1) : multiJacobiSum χ 0 = 0 := by
   obtain ⟨u, hu⟩ := MulChar.ne_one_iff.mp hχ
@@ -178,8 +195,8 @@ section FiniteField
 variable {ι F R : Type*} [Fintype ι] [DecidableEq ι] [Field F] [Fintype F] [DecidableEq F]
   [CommRing R]
 
-/-- **Products of Gauss sums.** For any additive character `ψ`,
-`∏ᵢ g(χᵢ, ψ) = g(∏ᵢ χᵢ, ψ) J(χ) + J₀(χ)`. -/
+/-- *Products of Gauss sums.* For any additive character {lean}`ψ`,
+$`\prod_i g(\chi_i, \psi) = g(\prod_i \chi_i, \psi) J(\chi) + J_0(\chi)`. -/
 theorem prod_gaussSum_eq_gaussSum_prod_mul_add (χ : ι → MulChar F R) (ψ : AddChar F R) :
     ∏ i, gaussSum (χ i) ψ =
       gaussSum (∏ i, χ i) ψ * multiJacobiSum χ 1 + multiJacobiSum χ 0 := by
@@ -202,16 +219,17 @@ theorem prod_gaussSum_eq_gaussSum_prod_mul_add (χ : ι → MulChar F R) (ψ : A
     _ = _ := by
         simp_rw [hfib, sum_add_distrib, ← sum_mul, gaussSum, sum_ite_eq', mem_univ, ite_true]
 
-/-- **The Gauss-sum relation.** If the product of the characters is nontrivial, then
-`g(∏ᵢ χᵢ, ψ) J(χ) = ∏ᵢ g(χᵢ, ψ)` for any additive character `ψ`. -/
+/-- *The Gauss-sum relation.* If the product of the characters is nontrivial, then
+$`g(\prod_i \chi_i, \psi) J(\chi) = \prod_i g(\chi_i, \psi)` for any additive character {lean}`ψ`.
+-/
 theorem gaussSum_prod_mul_multiJacobiSum_one [IsDomain R] {χ : ι → MulChar F R}
     (hχ : ∏ i, χ i ≠ 1) (ψ : AddChar F R) :
     gaussSum (∏ i, χ i) ψ * multiJacobiSum χ 1 = ∏ i, gaussSum (χ i) ψ := by
   rw [prod_gaussSum_eq_gaussSum_prod_mul_add, multiJacobiSum_zero_eq_zero hχ, add_zero]
 
-/-- **Multiple Jacobi sums as quotients of Gauss sums.** If the product of the characters is
-nontrivial, `ψ` is primitive and the number of elements of `F` is nonzero in `F'`, then
-`J(χ) = ∏ᵢ g(χᵢ, ψ) / g(∏ᵢ χᵢ, ψ)`. -/
+/-- *Multiple Jacobi sums as quotients of Gauss sums.* If the product of the characters is
+nontrivial, {lean}`ψ` is primitive and the number of elements of {lean}`F` is nonzero in {lean}`F'`,
+then $`J(\chi) = \prod_i g(\chi_i, \psi) / g(\prod_i \chi_i, \psi)`. -/
 theorem multiJacobiSum_one_eq_prod_gaussSum_div {F' : Type*} [Field F']
     (h : (Fintype.card F : F') ≠ 0) {χ : ι → MulChar F F'} (hχ : ∏ i, χ i ≠ 1)
     {ψ : AddChar F F'} (hψ : ψ.IsPrimitive) :
@@ -219,8 +237,8 @@ theorem multiJacobiSum_one_eq_prod_gaussSum_div {F' : Type*} [Field F']
   rw [eq_div_iff (gaussSum_ne_zero_of_nontrivial h hχ hψ), mul_comm]
   exact gaussSum_prod_mul_multiJacobiSum_one hχ ψ
 
-/-- **The recursion for `J₀`.** If the product of the characters is trivial, then removing the
-`p`-th character gives `J₀(χ) = χ_p(-1) (q - 1) J(χ')`. -/
+/-- *The recursion for $`J_0`.* If the product of the characters is trivial, then removing the
+{lean}`p`-th character gives $`J_0(\chi) = \chi_p(-1) (q - 1) J(\chi')`. -/
 theorem multiJacobiSum_zero_of_prod_eq_one {n : ℕ} {χ : Fin (n + 1) → MulChar F R}
     (hχ : ∏ i, χ i = 1) (p : Fin (n + 1)) :
     multiJacobiSum χ 0 =
@@ -239,9 +257,10 @@ theorem multiJacobiSum_zero_of_prod_eq_one {n : ℕ} {χ : Fin (n + 1) → MulCh
   rw [multiJacobiSum_eq_sum_mul χ p, sum_congr rfl fun y _ ↦ hterm y, ← sum_mul, ← mul_sum,
     MulChar.sum_one_eq_card_units, Fintype.card_units, Nat.cast_sub Fintype.card_pos, Nat.cast_one]
 
-/-- **The recursion for `J`.** If the product of the characters other than the `p`-th one is
-nontrivial, then removing the `p`-th character gives `J(χ) = J(χ') J(χ_p, ∏ᵢ χ'ᵢ)`, the last
-factor being Mathlib's `jacobiSum`. -/
+/-- *The recursion for $`J`.* If the product of the characters other than the {lean}`p`-th one is
+nontrivial, then removing the {lean}`p`-th character gives
+$`J(\chi) = J(\chi') J(\chi_p, \prod_i \chi'_i)`, the last factor being Mathlib's {name}`jacobiSum`.
+-/
 theorem multiJacobiSum_one_eq_mul_jacobiSum [IsDomain R] {n : ℕ} {χ : Fin (n + 1) → MulChar F R}
     {p : Fin (n + 1)} (hχ : ∏ i, p.removeNth χ i ≠ 1) :
     multiJacobiSum χ 1 =
@@ -255,8 +274,8 @@ theorem multiJacobiSum_one_eq_mul_jacobiSum [IsDomain R] {n : ℕ} {χ : Fin (n 
       ring
   rw [multiJacobiSum_eq_sum_mul χ p, sum_congr rfl fun y _ ↦ hterm y, ← mul_sum, jacobiSum]
 
-/-- If the product of the characters is trivial and the `p`-th character `χ_p` is not, then
-removing it gives `J(χ) = -χ_p(-1) J(χ')`. -/
+/-- If the product of the characters is trivial and the {lean}`p`-th character $`\chi_p` is not,
+then removing it gives $`J(\chi) = -\chi_p(-1) J(\chi')`. -/
 theorem multiJacobiSum_one_of_prod_eq_one [IsDomain R] {n : ℕ} {χ : Fin (n + 1) → MulChar F R}
     (hχ : ∏ i, χ i = 1) {p : Fin (n + 1)} (hp : χ p ≠ 1) :
     multiJacobiSum χ 1 = -χ p (-1) * multiJacobiSum (p.removeNth χ) 1 := by
@@ -271,8 +290,9 @@ section Complex
 
 variable {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F] [Fintype F] [DecidableEq F]
 
-/-- **The absolute value of `J`, nontrivial product.** If every character and their product are
-nontrivial, then `‖J(χ)‖ = √q ^ (r - 1)`, for `r` characters on a field with `q` elements. -/
+/-- *The absolute value of $`J`, nontrivial product.* If every character and their product are
+nontrivial, then $`\|J(\chi)\| = \sqrt{q}^{r - 1}`, for $`r` characters on a field with $`q`
+elements. -/
 theorem norm_multiJacobiSum_one_of_prod_ne_one {χ : ι → MulChar F ℂ} (hχ : ∀ i, χ i ≠ 1)
     (hprod : ∏ i, χ i ≠ 1) :
     ‖multiJacobiSum χ 1‖ = √(Fintype.card F) ^ (Fintype.card ι - 1) := by
@@ -287,9 +307,9 @@ theorem norm_multiJacobiSum_one_of_prod_ne_one {χ : ι → MulChar F ℂ} (hχ 
     prod_const, card_univ, ← Nat.sub_add_cancel hι, pow_succ, mul_comm] at h
   exact mul_right_cancel₀ hq.ne' h
 
-/-- **The absolute value of `J`, trivial product.** If every character is nontrivial but their
-product is trivial, then `‖J(χ)‖ = √q ^ (r - 2)`, for `r ≥ 1` characters on a field with `q`
-elements. -/
+/-- *The absolute value of $`J`, trivial product.* If every character is nontrivial but their
+product is trivial, then $`\|J(\chi)\| = \sqrt{q}^{r - 2}`, for $`r \ge 1` characters on a field
+with $`q` elements. -/
 theorem norm_multiJacobiSum_one_of_prod_eq_one [Nonempty ι] {χ : ι → MulChar F ℂ}
     (hχ : ∀ i, χ i ≠ 1) (hprod : ∏ i, χ i = 1) :
     ‖multiJacobiSum χ 1‖ = √(Fintype.card F) ^ (Fintype.card ι - 2) := by

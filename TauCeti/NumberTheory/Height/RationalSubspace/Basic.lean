@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+
 /-!
 # Heights of rational subspaces
 
@@ -44,7 +46,7 @@ structure IsIntegralFrame (W : Submodule ℝ (ι → ℝ)) (v : Fin k → ι →
 def rationalSubspaces (ι : Type*) : Set (Submodule ℝ (ι → ℝ)) :=
   {W | ∃ k : ℕ, ∃ v : Fin k → ι → ℝ, IsIntegralFrame W v}
 
-/-- A subspace belongs to `rationalSubspaces` exactly when it has an integral frame. -/
+/-- A subspace belongs to {name}`rationalSubspaces` exactly when it has an integral frame. -/
 theorem mem_rationalSubspaces_iff :
     W ∈ rationalSubspaces ι ↔ ∃ k : ℕ, ∃ v : Fin k → ι → ℝ, IsIntegralFrame W v := Iff.rfl
 
@@ -141,7 +143,7 @@ theorem exists_minimal_frame (hW : W ∈ rationalSubspaces ι) :
   rw [he, hn]
   exact_mod_cast Nat.find_min' hex ⟨_, w, hw, hn⟩
 
-/-- The height of a nonzero rational subspace under `T` is the least
+/-- The height of a nonzero rational subspace under {lean}`T` is the least
 norm of the Plücker coordinates of the images of its integral frames. -/
 noncomputable def rationalSubspaceHeight (T : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))
     (W : Submodule ℝ (ι → ℝ)) : ℝ :=

@@ -11,65 +11,80 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.QuadraticMap
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Stabilizer
 public import TauCeti.NumberTheory.IntegralLattice.Binary.NormForm
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm-one torus of a binary lattice and its local points
 
-Let `L` be an integral lattice of rank two with nonzero form, let `Δ` be the discriminant of its
-primitive norm form (`TauCeti.IntegralLattice.binaryDiscriminant`), and let
-`𝒪 = ℤ[ω]/(ω² - Δ ω + (Δ² - Δ)/4)` be the quadratic order of discriminant `Δ`, written
-`QuadraticAlgebra ℤ ((Δ - Δ²)/4) Δ`. For a commutative ring `R`, the norm-one elements of
-`R ⊗ 𝒪 = QuadraticAlgebra R ((Δ - Δ²)/4) Δ`, which are its unitary elements, form the group
-`T_L(R)` of `R`-points of the norm-one group of `𝒪`. Over a `ℚ`-algebra these are, for nonsquare
-`Δ`, the points of the norm-one torus of the quadratic field `ℚ(√Δ)`, and for nonzero square `Δ`
-those of the split torus. A ring homomorphism `R → S` maps `T_L(R)` to `T_L(S)` coefficientwise
-(`QuadraticAlgebra.unitaryMap`); for the inclusions `ℤ_p → ℚ_p` and `ℚ → ℚ_p` this map is
-injective.
+Let $`L` be an integral lattice of rank two with nonzero form, let $`\Delta` be the discriminant of
+its primitive norm form ({name}`TauCeti.IntegralLattice.binaryDiscriminant`), and let
+$`\mathcal{O} = \mathbb{Z}[\omega]/(\omega^2 - \Delta \omega + (\Delta^2 - \Delta)/4)` be the
+quadratic order of discriminant $`\Delta`, written
+$`\operatorname{QuadraticAlgebra}(\mathbb{Z}, (\Delta - \Delta^2)/4, \Delta)`. For a commutative
+ring $`R`, the norm-one elements of
+$`R \otimes \mathcal{O} = \operatorname{QuadraticAlgebra}(R, (\Delta - \Delta^2)/4, \Delta)`, which
+are its unitary elements, form the group $`T_L(R)` of $`R`-points of the norm-one group of
+$`\mathcal{O}`. Over a $`\mathbb{Q}`-algebra these are, for nonsquare $`\Delta`, the points of the
+norm-one torus of the quadratic field $`\mathbb{Q}(\sqrt{\Delta})`, and for nonzero square $`\Delta`
+those of the split torus. A ring homomorphism $`R \to S` maps $`T_L(R)` to $`T_L(S)` coefficientwise
+({name}`QuadraticAlgebra.unitaryMap`); for the inclusions $`\mathbb{Z}_p \to \mathbb{Q}_p` and
+$`\mathbb{Q} \to \mathbb{Q}_p` this map is injective.
 
-This file identifies the special orthogonal groups of `L` over rings with points of `T_L`:
+This file identifies the special orthogonal groups of $`L` over rings with points of $`T_L`:
 
-* over every `ℚ`-algebra `A`, the proper isometries of the base change to `A ⊗ V` of the rational
-  norm form of `L` form a group isomorphic to `T_L(A)`
-  (`TauCeti.IntegralLattice.specialOrthogonalGroupBaseChangeEquivUnitary`); this covers
-  `SO(ℚ ⊗ V) ≅ T_L(ℚ)`, `SO(V_p) ≅ T_L(ℚ_p)` and `SO(ℝ ⊗ V) ≅ T_L(ℝ)`;
-* at a prime `p`, the proper isometries of `V_p` preserving the localization `L_p`, which form the
-  proper local stabilizer `K_p⁺(L)`, are those whose norm-one elements have coordinates in `ℤ_p`
-  (`TauCeti.IntegralLattice.specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range`).
-  They form a group isomorphic to `T_L(ℤ_p)`, compatibly with the inclusion
-  `T_L(ℤ_p) → T_L(ℚ_p)` (`TauCeti.IntegralLattice.localStabilizerSpecialOrthogonalEquivUnitary`).
+* over every $`\mathbb{Q}`-algebra $`A`, the proper isometries of the base change to $`A \otimes V`
+  of the rational norm form of $`L` form a group isomorphic to $`T_L(A)`
+  ({forward}`TauCeti.IntegralLattice.specialOrthogonalGroupBaseChangeEquivUnitary`); this covers
+  $`\operatorname{SO}(\mathbb{Q} \otimes V) \cong T_L(\mathbb{Q})`,
+  $`\operatorname{SO}(V_p) \cong T_L(\mathbb{Q}_p)` and
+  $`\operatorname{SO}(\mathbb{R} \otimes V) \cong T_L(\mathbb{R})`;
+* at a prime $`p`, the proper isometries of $`V_p` preserving the localization $`L_p`, which form
+  the proper local stabilizer $`K_p^+(L)`, are those whose norm-one elements have coordinates in
+  $`\mathbb{Z}_p`
+  ({forward}`TauCeti.IntegralLattice.specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range`).
+  They form a group isomorphic to $`T_L(\mathbb{Z}_p)`, compatibly with the inclusion
+  $`T_L(\mathbb{Z}_p) \to T_L(\mathbb{Q}_p)`
+  ({forward}`TauCeti.IntegralLattice.localStabilizerSpecialOrthogonalEquivUnitary`).
 
-The identifications depend on a carrier basis `b` of `L`, through conjugation. They are the
-rank-two computation `SO(Q) ≅ Stab_{SL(2)}(f)` of the special orthogonal group of a binary
-quadratic space (`QuadraticMap.specialOrthogonalGroupEquivStabilizer`), applied to the norm form
-of `L` read over `A`, followed by the description of the automorphs of a primitive binary form by
-norm-one elements (`TauCeti.BinaryQuadraticForm.stabilizerEquivUnitary`). Over a `ℚ`-algebra the
-content of the norm form is a unit, so the norm form and its primitive part have the same
-automorphs; over `ℤ_p` the content may be divisible by `p`, and the integrality of the automorph
-of a norm-one element is read off its coordinates
-(`TauCeti.BinaryQuadraticForm.forall_coe_stabilizerEquivUnitary_symm_apply_mem_iff`). Together
-with `TauCeti.IntegralLattice.specialOrthogonalGroupEquivNormOneUnits` for `SO(L) ≅ T_L(ℤ)`, these
-identify the local stabilizers and local groups entering the adelic double cosets of the genus of
-a binary lattice with the local points of `T_L`.
+The identifications depend on a carrier basis $`b` of $`L`, through conjugation. They are the
+rank-two computation $`\operatorname{SO}(Q) \cong \operatorname{Stab}_{\operatorname{SL}(2)}(f)` of
+the special orthogonal group of a binary quadratic space
+({name}`QuadraticMap.specialOrthogonalGroupEquivStabilizer`), applied to the norm form of $`L` read
+over $`A`, followed by the description of the automorphs of a primitive binary form by norm-one
+elements ({name}`TauCeti.BinaryQuadraticForm.stabilizerEquivUnitary`). Over a $`\mathbb{Q}`-algebra
+the content of the norm form is a unit, so the norm form and its primitive part have the same
+automorphs; over $`\mathbb{Z}_p` the content may be divisible by $`p`, and the integrality of the
+automorph of a norm-one element is read off its coordinates
+({name}`TauCeti.BinaryQuadraticForm.forall_coe_stabilizerEquivUnitary_symm_apply_mem_iff`). Together
+with
+{name (scope := "TauCeti.NumberTheory.IntegralLattice.Binary.NormOne")}`TauCeti.IntegralLattice.specialOrthogonalGroupEquivNormOneUnits`
+for $`\operatorname{SO}(L) \cong T_L(\mathbb{Z})`, these identify the local stabilizers and local
+groups entering the adelic double cosets of the genus of a binary lattice with the local points of
+$`T_L`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.specialOrthogonalGroupBaseChangeEquivUnitary`: `SO(A ⊗ V) ≅ T_L(A)`.
-* `TauCeti.IntegralLattice.localStabilizerSpecialOrthogonalEquivUnitary`: `K_p⁺(L) ≅ T_L(ℤ_p)`.
+* {forward}`TauCeti.IntegralLattice.specialOrthogonalGroupBaseChangeEquivUnitary`:
+  $`\operatorname{SO}(A \otimes V) \cong T_L(A)`.
+* {forward}`TauCeti.IntegralLattice.localStabilizerSpecialOrthogonalEquivUnitary`:
+  $`K_p^+(L) \cong T_L(\mathbb{Z}_p)`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.toBinaryQuadraticForm_norm_baseChange`: the binary form of the norm of
-  `A ⊗ V` in the basis of `b` is the binary norm form of `b` read in `A`.
-* `TauCeti.IntegralLattice.specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range`:
-  a proper isometry of `V_p` preserves `L_p` exactly when its norm-one element has coordinates
-  in `ℤ_p`.
-* `TauCeti.IntegralLattice.unitaryMap_localStabilizerSpecialOrthogonalEquivUnitary`: the two
-  identifications are compatible with `T_L(ℤ_p) → T_L(ℚ_p)`.
+* {forward}`TauCeti.IntegralLattice.toBinaryQuadraticForm_norm_baseChange`: the binary form of the
+  norm of $`A \otimes V` in the basis of $`b` is the binary norm form of $`b` read in $`A`.
+* {forward}`TauCeti.IntegralLattice.specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range`:
+  a proper isometry of $`V_p` preserves $`L_p` exactly when its norm-one element has coordinates in
+  $`\mathbb{Z}_p`.
+* {forward}`TauCeti.IntegralLattice.unitaryMap_localStabilizerSpecialOrthogonalEquivUnitary`: the
+  two identifications are compatible with $`T_L(\mathbb{Z}_p) \to T_L(\mathbb{Q}_p)`.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 13.
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §§101–102.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 13.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §§101–102.
 -/
 
 public section
@@ -86,8 +101,9 @@ section BaseChange
 
 variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
-/-- In the basis of `A ⊗ V` given by a carrier basis `b`, the binary form of the base change of the
-rational norm form of `L` is the binary norm form of `b`, read in `A`. -/
+/-- In the basis of $`A \otimes V` given by a carrier basis {lean}`b`, the binary form of the base
+change of the rational norm form of {lean}`L` is the binary norm form of {lean}`b`, read in
+{lean}`A`. -/
 theorem toBinaryQuadraticForm_norm_baseChange :
     (L.norm.baseChange A).toBinaryQuadraticForm ((b.extendOfIsFullLattice ℚ).baseChange A) =
       (L.binaryNormForm b).map (Int.castRingHom A) := by
@@ -105,8 +121,8 @@ theorem toBinaryQuadraticForm_norm_baseChange :
   push_cast
   ring
 
-/-- Over a `ℚ`-algebra, the binary norm form of `b` and its primitive part have the same
-automorphs: they differ by the content, which is a nonzero integer and hence a unit. -/
+/-- Over a $`\mathbb{Q}`-algebra, the binary norm form of {lean}`b` and its primitive part have the
+same automorphs: they differ by the content, which is a nonzero integer and hence a unit. -/
 private theorem stabilizer_map_binaryNormForm (hL : L.form ≠ 0) :
     stabilizer SL(2, A) ((L.binaryNormForm b).map (Int.castRingHom A)) =
       stabilizer SL(2, A) ((L.binaryNormForm b).primPart.map (Int.castRingHom A)) := by
@@ -125,14 +141,16 @@ private theorem stabilizer_map_binaryNormForm (hL : L.form ≠ 0) :
   have : SMulCommClass SL(2, A) A (BinaryQuadraticForm A) := SMulCommClass.symm _ _ _
   rw [hmap, ← hc.unit_spec, ← Units.smul_def, stabilizer_smul_eq_right]
 
-/-- **The special orthogonal group of a binary lattice over a `ℚ`-algebra.** For a rank-two
-lattice `L` with nonzero form and a `ℚ`-algebra `A`, the proper isometries of the base change to
-`A ⊗ V` of the rational norm form of `L` form a group isomorphic to `T_L(A)`, the norm-one elements
-of the quadratic order of discriminant `Δ = binaryDiscriminant L` with coefficients in `A`. A
-proper isometry corresponds to the norm-one element `x + y ω` whose automorph
-`!![x + y (Δ - β)/2, -c y; a y, x + y (Δ + β)/2]` of the primitive part `⟨a, β, c⟩` of the
-binary norm form of `b` is the matrix of the isometry in the basis of `A ⊗ V` given by `b`
-(`coe_stabilizerEquivUnitary_symm_specialOrthogonalGroupBaseChangeEquivUnitary`). -/
+/-- *The special orthogonal group of a binary lattice over a $`\mathbb{Q}`-algebra.* For a rank-two
+lattice {lean}`L` with nonzero form and a $`\mathbb{Q}`-algebra {lean}`A`, the proper isometries of
+the base change to $`A \otimes V` of the rational norm form of {lean}`L` form a group isomorphic to
+$`T_L(A)`, the norm-one elements of the quadratic order of discriminant
+$`\Delta = \operatorname{binaryDiscriminant}(L)` with coefficients in {lean}`A`. A proper isometry
+corresponds to the norm-one element $`x + y \omega` whose automorph
+$`\begin{pmatrix} x + y(\Delta - \beta)/2 & -c y \\ a y & x + y(\Delta + \beta)/2 \end{pmatrix}` of
+the primitive part $`\langle a, \beta, c\rangle` of the binary norm form of {lean}`b` is the matrix
+of the isometry in the basis of $`A \otimes V` given by {lean}`b`
+({forward}`coe_stabilizerEquivUnitary_symm_specialOrthogonalGroupBaseChangeEquivUnitary`). -/
 noncomputable def specialOrthogonalGroupBaseChangeEquivUnitary (hL : L.form ≠ 0) :
     QuadraticMap.specialOrthogonalGroup (L.norm.baseChange A) ≃*
       unitary (QuadraticAlgebra A
@@ -149,8 +167,8 @@ noncomputable def specialOrthogonalGroupBaseChangeEquivUnitary (hL : L.form ≠ 
         -- `2` is a unit in a `ℚ`-algebra, so it is not a zero divisor.
         (@isUnit_of_invertible _ _ _ (invertibleTwoOfAlgebraRat A)).isRegular.left
 
-/-- The matrix, in the basis of `A ⊗ V` given by `b`, of a proper isometry is the automorph of the
-primitive norm form attached to its norm-one element. -/
+/-- The matrix, in the basis of $`A \otimes V` given by {lean}`b`, of a proper isometry is the
+automorph of the primitive norm form attached to its norm-one element. -/
 theorem coe_stabilizerEquivUnitary_symm_specialOrthogonalGroupBaseChangeEquivUnitary
     (hL : L.form ≠ 0) (g : QuadraticMap.specialOrthogonalGroup (L.norm.baseChange A)) :
     (((BinaryQuadraticForm.stabilizerEquivUnitary
@@ -171,9 +189,9 @@ section Local
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **Integral proper isometries are integral norm-one elements.** A proper isometry of `V_p`
-preserves the localization `L_p`, that is, lies in the local stabilizer `K_p(L)`, exactly when both
-coordinates of its norm-one element are `p`-adic integers. -/
+/-- *Integral proper isometries are integral norm-one elements.* A proper isometry of $`V_p`
+preserves the localization $`L_p`, that is, lies in the local stabilizer $`K_p(L)`, exactly when
+both coordinates of its norm-one element are {lean}`p`-adic integers. -/
 theorem specialOrthogonalToOrthogonal_mem_localStabilizer_iff (hL : L.form ≠ 0)
     (g : QuadraticMap.specialOrthogonalGroup (L.norm.baseChange ℚ_[p])) :
     QuadraticMap.specialOrthogonalToOrthogonal _ g ∈ L.localStabilizer p ↔
@@ -205,9 +223,9 @@ theorem specialOrthogonalToOrthogonal_mem_localStabilizer_iff (hL : L.form ≠ 0
   refine ⟨fun h ↦ h.1, fun h ↦ ⟨h, ?_, S.neg_mem h.2⟩⟩
   exact S.add_mem h.1 (S.mul_mem (intCast_mem S _) h.2)
 
-/-- **The proper local stabilizer consists of the `ℤ_p`-points.** A proper isometry of `V_p`
-preserves `L_p` exactly when its norm-one element comes from a norm-one element of the order with
-coefficients in `ℤ_p`. -/
+/-- *The proper local stabilizer consists of the $`\mathbb{Z}_p`-points.* A proper isometry of
+$`V_p` preserves $`L_p` exactly when its norm-one element comes from a norm-one element of the order
+with coefficients in $`\mathbb{Z}_p`. -/
 theorem specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range
     (hL : L.form ≠ 0) (g : QuadraticMap.specialOrthogonalGroup (L.norm.baseChange ℚ_[p])) :
     QuadraticMap.specialOrthogonalToOrthogonal _ g ∈ L.localStabilizer p ↔
@@ -219,8 +237,8 @@ theorem specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range
   rw [specialOrthogonalToOrthogonal_mem_localStabilizer_iff,
     mem_range_unitaryMap_iff Subtype.coe_injective, hrange]
 
-/-- The image of the proper local stabilizer `K_p⁺(L)` under `SO(V_p) ≅ T_L(ℚ_p)` is the image of
-`T_L(ℤ_p)`. -/
+/-- The image of the proper local stabilizer $`K_p^+(L)` under
+$`\operatorname{SO}(V_p) \cong T_L(\mathbb{Q}_p)` is the image of $`T_L(\mathbb{Z}_p)`. -/
 private theorem map_localStabilizer_comap (hL : L.form ≠ 0) :
     ((L.localStabilizer p).comap (QuadraticMap.specialOrthogonalToOrthogonal _)).map
         (MonoidHom.ofClass (specialOrthogonalGroupBaseChangeEquivUnitary b hV ℚ_[p] hL)) =
@@ -231,11 +249,12 @@ private theorem map_localStabilizer_comap (hL : L.form ≠ 0) :
     specialOrthogonalToOrthogonal_mem_localStabilizer_iff_mem_range b hV p hL,
     MulEquiv.apply_symm_apply]
 
-/-- **The proper local stabilizer of a binary lattice.** For a rank-two lattice `L` with nonzero
-form and a prime `p`, the proper isometries of `V_p` preserving `L_p` form a group isomorphic to
-`T_L(ℤ_p)`, the norm-one elements of the quadratic order of discriminant `binaryDiscriminant L`
-with coefficients in `ℤ_p`. It is the restriction of `SO(V_p) ≅ T_L(ℚ_p)`
-(`TauCeti.IntegralLattice.unitaryMap_localStabilizerSpecialOrthogonalEquivUnitary`). -/
+/-- *The proper local stabilizer of a binary lattice.* For a rank-two lattice {lean}`L` with nonzero
+form and a prime {lean}`p`, the proper isometries of $`V_p` preserving $`L_p` form a group
+isomorphic to $`T_L(\mathbb{Z}_p)`, the norm-one elements of the quadratic order of discriminant
+{lean}`binaryDiscriminant L` with coefficients in $`\mathbb{Z}_p`. It is the restriction of
+$`\operatorname{SO}(V_p) \cong T_L(\mathbb{Q}_p)`
+({forward}`TauCeti.IntegralLattice.unitaryMap_localStabilizerSpecialOrthogonalEquivUnitary`). -/
 noncomputable def localStabilizerSpecialOrthogonalEquivUnitary (hL : L.form ≠ 0) :
     (L.localStabilizer p).comap (QuadraticMap.specialOrthogonalToOrthogonal _) ≃*
       unitary (QuadraticAlgebra ℤ_[p]
@@ -246,8 +265,9 @@ noncomputable def localStabilizerSpecialOrthogonalEquivUnitary (hL : L.form ≠ 
       (MonoidHom.ofInjective (unitaryMap_injective (f := PadicInt.Coe.ringHom (p := p))
         Subtype.coe_injective _ _)).symm
 
-/-- The identification `K_p⁺(L) ≅ T_L(ℤ_p)`, followed by `T_L(ℤ_p) → T_L(ℚ_p)`, is the
-restriction of `SO(V_p) ≅ T_L(ℚ_p)` to `K_p⁺(L)`. -/
+/-- The identification $`K_p^+(L) \cong T_L(\mathbb{Z}_p)`, followed by
+$`T_L(\mathbb{Z}_p) \to T_L(\mathbb{Q}_p)`, is the restriction of
+$`\operatorname{SO}(V_p) \cong T_L(\mathbb{Q}_p)` to $`K_p^+(L)`. -/
 @[simp]
 theorem unitaryMap_localStabilizerSpecialOrthogonalEquivUnitary (hL : L.form ≠ 0)
     (k : (L.localStabilizer p).comap (QuadraticMap.specialOrthogonalToOrthogonal _)) :

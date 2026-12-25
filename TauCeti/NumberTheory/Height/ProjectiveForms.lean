@@ -12,13 +12,15 @@ public import TauCeti.RingTheory.MvPolynomial.Homogeneous.ProjectiveNullstellens
 
 import Mathlib.NumberTheory.Height.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Height comparison for projective forms
 
-For a fixed family of homogeneous polynomials of degree `d`, the logarithmic projective
-height of the value tuple is at most `d` times the height of the input plus a constant. For
+For a fixed family of homogeneous polynomials of degree $`d`, the logarithmic projective
+height of the value tuple is at most $`d` times the height of the input plus a constant. For
 forms without a common projective zero on a homogeneous algebraic set, the reverse inequality
-holds up to a constant on that set. Both inequalities use Mathlib's native `Height.logHeight`.
+holds up to a constant on that set. Both inequalities use Mathlib's native {name}`Height.logHeight`.
 -/
 
 public section
@@ -29,9 +31,9 @@ namespace Height
 
 variable {K σ ι : Type*} [Field K] [AdmissibleAbsValues K]
 
-/-- If the forms have no common nonzero zero over `AlgebraicClosure K` on the zero set of the
-homogeneous equations `S`, then their value tuple has height bounded below by the degree times the
-input height minus a constant. In degree zero the lower bound follows from nonnegativity. -/
+/-- If the forms have no common nonzero zero over {lean}`AlgebraicClosure K` on the zero set of the
+homogeneous equations {lean}`S`, then their value tuple has height bounded below by the degree times
+the input height minus a constant. In degree zero the lower bound follows from nonnegativity. -/
 theorem exists_logHeight_eval_ge_of_zeroLocus [Finite σ] [Finite ι] {d : ℕ}
     (S : Set (MvPolynomial σ K)) (hS : d ≠ 0 → ∀ P ∈ S, ∃ e, P.IsHomogeneous e)
     (F : ι → MvPolynomial σ K) (hF : d ≠ 0 → ∀ j, (F j).IsHomogeneous d)
@@ -58,8 +60,8 @@ theorem exists_logHeight_eval_ge_of_zeroLocus [Finite σ] [Finite ι] {d : ℕ}
   linarith [hA F he, le_max_right 0 (-A)]
 
 /-- Projective forms multiply the input height by their degree up to a bounded error on the
-homogeneous algebraic set cut out by `S`. In positive degree, this requires that the forms have
-no common nonzero zeros over `AlgebraicClosure K` on that set. -/
+homogeneous algebraic set cut out by {lean}`S`. In positive degree, this requires that the forms
+have no common nonzero zeros over {lean}`AlgebraicClosure K` on that set. -/
 theorem exists_abs_logHeight_eval_sub_le [Finite σ] [Finite ι] {d : ℕ}
     (S : Set (MvPolynomial σ K)) (hS : d ≠ 0 → ∀ P ∈ S, ∃ e, P.IsHomogeneous e)
     (F : ι → MvPolynomial σ K) (hF : ∀ j, (F j).IsHomogeneous d)

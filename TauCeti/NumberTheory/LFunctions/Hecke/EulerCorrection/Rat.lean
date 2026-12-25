@@ -10,28 +10,32 @@ public import TauCeti.NumberTheory.LFunctions.Hecke.EulerCorrection.Basic
 public import TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Rat
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Weight.Rat
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deleted Euler factors for rational ray class characters
 
-Mapping height-one primes of `𝓞 ℚ` to their absolute norms identifies `𝔪.support` with
-`(Ideal.absNorm 𝔪.finitePart).primeFactors`, expressing `RayClassCharacter.eulerCorrection` over
-`ℚ` in terms of `Nat.primeFactors` and `DirichletCharacter` values.
+Mapping height-one primes of $`\mathcal{O} \mathbb{Q}` to their absolute norms identifies
+the support of $`\mathfrak{m}` with {lean}`(Ideal.absNorm 𝔪.finitePart).primeFactors`, expressing
+{name (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection)}`RayClassCharacter.eulerCorrection`
+over $`\mathbb{Q}` in terms of {name}`Nat.primeFactors` and {name}`DirichletCharacter` values.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection_eq_prod_primeFactors` and
-  `eulerCorrection_eq_prod_sdiff_primeFactors`: rational deleted Euler factors in terms of prime
-  factors of modulus norms.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection_ratDirichletEquiv_symm`,
-  `TauCeti.LFunctions.PrimitiveRayClassCharacter.eulerCorrection_character_of`, and
-  `TauCeti.LFunctions.PrimitiveRayClassCharacter.eulerCorrection_toPrimitiveRayClassCharacter`:
-  Euler corrections for `(ratDirichletEquiv m hm).symm χ` and primitive ray class characters over
-  `ℚ`.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection_eq_prod_primeFactors` and
+  {forward (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection_eq_prod_sdiff_primeFactors)}`eulerCorrection_eq_prod_sdiff_primeFactors`:
+  rational deleted Euler factors in terms of prime factors of modulus norms.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection_ratDirichletEquiv_symm`,
+  {forward}`TauCeti.LFunctions.PrimitiveRayClassCharacter.eulerCorrection_character_of`, and
+  {forward}`TauCeti.LFunctions.PrimitiveRayClassCharacter.eulerCorrection_toPrimitiveRayClassCharacter`:
+  Euler corrections for $`\operatorname{ratDirichletEquiv}(m, hm)^{-1}(\chi)` and primitive ray class characters over
+  $`\mathbb{Q}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public section
@@ -48,9 +52,9 @@ namespace GlobalNumberFields.RayClassCharacter
 
 variable {𝔪 : Modulus ℚ}
 
-/-- **Over `ℚ`, the deleted Euler correction of `η` at `𝔫` is the product over all prime factors of
-`Ideal.absNorm 𝔫.finitePart`** (primes dividing `𝔪` contribute `1` because `η.toDirichletCharacter`
-vanishes there). -/
+/-- *Over $`\mathbb{Q}`, the deleted Euler correction of {lean}`η` at {lean}`𝔫` is the product over
+all prime factors of {lean}`Ideal.absNorm 𝔫.finitePart`* (primes dividing {lean}`𝔪` contribute $`1`
+because {lean}`η.toDirichletCharacter` vanishes there). -/
 theorem eulerCorrection_eq_prod_primeFactors (η : RayClassCharacter 𝔪) (𝔫 : Modulus ℚ) (s : ℂ) :
     η.eulerCorrection 𝔫 s = ∏ p ∈ (Ideal.absNorm 𝔫.finitePart).primeFactors,
       (1 - η.toDirichletCharacter p * (p : ℂ) ^ (-s)) := by
@@ -60,8 +64,9 @@ theorem eulerCorrection_eq_prod_primeFactors (η : RayClassCharacter 𝔪) (𝔫
   exact Finset.prod_congr rfl fun 𝔭 _ ↦ by
     rw [toMultiplicativeIdealWeight_eq_toDirichletCharacter_absNorm η 𝔭.ne_bot]
 
-/-- **Over `ℚ`, the deleted Euler correction of `η` at `𝔫` is the product over prime factors of
-`Ideal.absNorm 𝔫.finitePart` not dividing `Ideal.absNorm 𝔪.finitePart`.** -/
+/-- *Over $`\mathbb{Q}`, the deleted Euler correction of {lean}`η` at {lean}`𝔫` is the product over
+prime factors of {lean}`Ideal.absNorm 𝔫.finitePart` not dividing
+{lean}`Ideal.absNorm 𝔪.finitePart`.* -/
 theorem eulerCorrection_eq_prod_sdiff_primeFactors (η : RayClassCharacter 𝔪) (𝔫 : Modulus ℚ)
     (s : ℂ) :
     η.eulerCorrection 𝔫 s =
@@ -74,9 +79,9 @@ theorem eulerCorrection_eq_prod_sdiff_primeFactors (η : RayClassCharacter 𝔪)
   exact Finset.prod_congr rfl fun 𝔭 _ ↦ by
     rw [toMultiplicativeIdealWeight_eq_toDirichletCharacter_absNorm η 𝔭.ne_bot]
 
-/-- For `χ : DirichletCharacter ℂ m`, the deleted Euler correction of
-`(ratDirichletEquiv m hm).symm χ` at `(n)·∞` is
-`∏ p ∈ n.primeFactors \ m.primeFactors, (1 - χ p * p ^ (-s))`. -/
+/-- For {lean}`χ : DirichletCharacter ℂ m`, the deleted Euler correction of
+{lean}`(ratDirichletEquiv m hm).symm χ` at $`(n)\cdot\infty` is
+{lean}`∏ p ∈ n.primeFactors \ m.primeFactors, (1 - χ p * p ^ (-s))`. -/
 theorem eulerCorrection_ratDirichletEquiv_symm {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0)
     (χ : DirichletCharacter ℂ m) (s : ℂ) :
     ((ratDirichletEquiv m hm).symm χ).eulerCorrection (ratModulus n hn) s =
@@ -89,9 +94,9 @@ end GlobalNumberFields.RayClassCharacter
 
 namespace LFunctions.PrimitiveRayClassCharacter
 
-/-- Over `ℚ`, the deleted Euler correction from the primitive character `of η` to `𝔪` is the
-product over primes dividing `Ideal.absNorm 𝔪.finitePart` and not dividing the Dirichlet conductor
-of `η`. -/
+/-- Over $`\mathbb{Q}`, the deleted Euler correction from the primitive character {lean}`of η` to
+{lean}`𝔪` is the product over primes dividing {lean}`Ideal.absNorm 𝔪.finitePart` and not dividing
+the Dirichlet conductor of {lean}`η`. -/
 theorem eulerCorrection_character_of {𝔪 : Modulus ℚ} (η : RayClassCharacter 𝔪) (s : ℂ) :
     (of η).character.eulerCorrection 𝔪 s =
       ∏ p ∈ (Ideal.absNorm 𝔪.finitePart).primeFactors \
@@ -101,12 +106,13 @@ theorem eulerCorrection_character_of {𝔪 : Modulus ℚ} (η : RayClassCharacte
   refine Finset.prod_congr ?_ fun p _ ↦ by simp only [toDirichletCharacter_of_natCast]
   rw [conductor_of, ← RayClassCharacter.conductor_toDirichletCharacter]
 
-/-- For a primitive Dirichlet bundle `ψ`, `eulerCorrection` of
-`(toPrimitiveRayClassCharacter ψ).character` evaluated at any modulus `𝔫` of `ℚ` is the product of
-`1 - ψ.character p * p ^ (-s)` over
-`p ∈ (Ideal.absNorm 𝔫.finitePart).primeFactors \ ψ.level.primeFactors`. When the conductor of
-`toPrimitiveRayClassCharacter ψ` divides `𝔫`, this represents the deleted Euler factors under
-induction. -/
+/-- For a primitive Dirichlet bundle {lean}`ψ`,
+{name (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection)}`eulerCorrection` of
+{lean}`(PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter ψ).character` evaluated at any modulus {lean}`𝔫` of $`\mathbb{Q}` is
+the product of {lean}`fun (p : ℕ) => 1 - ψ.character p * (p : ℂ) ^ (-s)` over
+{lean}`fun (p : ℕ) => p ∈ (Ideal.absNorm 𝔫.finitePart).primeFactors \ (ψ.level : ℕ).primeFactors`. When the conductor of
+$`\operatorname{toPrimitiveRayClassCharacter}(\psi)` divides {lean}`𝔫`, this represents the deleted
+Euler factors under induction. -/
 theorem eulerCorrection_toPrimitiveRayClassCharacter (ψ : PrimitiveDirichletCharacter)
     (𝔫 : Modulus ℚ) (s : ℂ) :
     (PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter ψ).character.eulerCorrection 𝔫 s =

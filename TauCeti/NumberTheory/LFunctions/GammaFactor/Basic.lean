@@ -9,36 +9,53 @@ public import TauCeti.NumberTheory.LFunctions.Data.Basic
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import TauCeti.Analysis.Calculus.FDeriv.Multiset
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic reciprocals of archimedean factors
 
-The total reciprocals of Mathlib's `Gammaℝ` and `Gammaℂ` are entire, with zero
-values at their poles. A finite product of shifted factors therefore has a
-canonical entire reciprocal. This module supplies that reciprocal for every
-analytic L-function record, without assuming a functional equation or any
+The total reciprocals of Mathlib's {name (full := Complex.Gammaℝ)}`Gammaℝ` and
+{name (full := Complex.Gammaℂ)}`Gammaℂ` are entire, with zero values at their poles. A finite
+product of shifted factors therefore has a canonical entire reciprocal. This module supplies that
+reciprocal for every analytic L-function record, without assuming a functional equation or any
 properties of its completed function.
 
 ## Main results
 
-* `invGammaFactor_eq_prod` expresses the reciprocal as a finite product.
-* `differentiable_invGammaFactor` gives entirety; `meromorphic_gammaFactor` and
-  `analyticAt_gammaFactor` give meromorphy and analyticity off exceptional values.
-* `gammaFactor_eq_zero_iff` and `invGammaFactor_eq_zero_iff_exists` identify the shifted
-  pole lattices; `gammaFactor_ne_zero_of_forall_im_add_ne_zero`,
-  `gammaFactor_ne_zero_of_forall_abs_im_lt`, `gammaFactor_ne_zero_of_forall_re_add_pos`, and
-  `log_norm_gammaFactor` record nonvanishing off those lattices and the additive log-norm
-  decomposition.
-* `invGammaFactor_eq_zero_iff_meromorphicOrderAt_pos` characterizes zeros by positive order.
-* `analyticAt_dual_gammaFactor_one_sub_div`, `differentiableOn_dual_gammaFactor_one_sub_div`: the
-  dual gamma quotient `γ^∨(1 - w) / γ(w)` is analytic wherever `γ^∨` is regular at `1 - w`, in
-  particular on a left half-plane free of reflected poles.
-* `meromorphicOrderAt_invGammaFactor` negates orders, and `invGammaFactor_dual` describes
-  compatibility with duality.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.invGammaFactor_eq_prod)}`invGammaFactor_eq_prod`
+  expresses the reciprocal as a finite product.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.differentiable_invGammaFactor)}`differentiable_invGammaFactor`
+  gives entirety;
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.meromorphic_gammaFactor)}`meromorphic_gammaFactor`
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.analyticAt_gammaFactor)}`analyticAt_gammaFactor`
+  give meromorphy and analyticity off exceptional values.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor_eq_zero_iff)}`gammaFactor_eq_zero_iff`
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.invGammaFactor_eq_zero_iff_exists)}`invGammaFactor_eq_zero_iff_exists`
+  identify the shifted pole lattices;
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor_ne_zero_of_forall_im_add_ne_zero)}`gammaFactor_ne_zero_of_forall_im_add_ne_zero`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor_ne_zero_of_forall_abs_im_lt)}`gammaFactor_ne_zero_of_forall_abs_im_lt`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor_ne_zero_of_forall_re_add_pos)}`gammaFactor_ne_zero_of_forall_re_add_pos`,
+  and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.log_norm_gammaFactor)}`log_norm_gammaFactor`
+  record nonvanishing off those lattices and the additive log-norm decomposition.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.invGammaFactor_eq_zero_iff_meromorphicOrderAt_pos)}`invGammaFactor_eq_zero_iff_meromorphicOrderAt_pos`
+  characterizes zeros by positive order.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.analyticAt_dual_gammaFactor_one_sub_div)}`analyticAt_dual_gammaFactor_one_sub_div`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.differentiableOn_dual_gammaFactor_one_sub_div)}`differentiableOn_dual_gammaFactor_one_sub_div`:
+  the dual gamma quotient $`\gamma^\vee(1 - w) / \gamma(w)` is analytic wherever $`\gamma^\vee` is
+  regular at $`1 - w`, in particular on a left half-plane free of reflected poles.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.meromorphicOrderAt_invGammaFactor)}`meromorphicOrderAt_invGammaFactor`
+  negates orders, and
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.invGammaFactor_dual)}`invGammaFactor_dual`
+  describes compatibility with duality.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -127,8 +144,8 @@ theorem gammaFactor_eq_zero_iff (s : ℂ) :
   simp only [gammaFactor_def, mul_eq_zero, Multiset.prod_eq_zero_iff, Multiset.mem_map,
     Gammaℝ_eq_zero_iff, Gammaℂ_eq_zero_iff]
 
-/-- `d.gammaFactor s` is nonzero whenever `s + μ` and `s + ν` lie off the real axis for all shifts
-`μ ∈ d.gammaR` and `ν ∈ d.gammaC`. -/
+/-- {lean}`d.gammaFactor s` is nonzero whenever $`s + \mu` and $`s + \nu` lie off the real axis for
+all shifts $`\mu` in {lean}`d.gammaR` and $`\nu` in {lean}`d.gammaC`. -/
 theorem gammaFactor_ne_zero_of_forall_im_add_ne_zero {s : ℂ}
     (hR : ∀ μ ∈ d.gammaR, s.im + μ.im ≠ 0) (hC : ∀ ν ∈ d.gammaC, s.im + ν.im ≠ 0) :
     d.gammaFactor s ≠ 0 := by
@@ -137,8 +154,8 @@ theorem gammaFactor_ne_zero_of_forall_im_add_ne_zero {s : ℂ}
   · exact hR μ hμ (by simpa using congrArg im hn)
   · exact hC ν hν (by simpa using congrArg im hn)
 
-/-- `d.gammaFactor s` is nonzero once `|s.im|` strictly exceeds the absolute values `|μ.im|` and
-`|ν.im|` of the imaginary parts of all shifts. -/
+/-- {lean}`d.gammaFactor s` is nonzero once {lean}`|s.im|` strictly exceeds the absolute values
+$`|\operatorname{Im} \mu|` and $`|\operatorname{Im} \nu|` of the imaginary parts of all shifts. -/
 theorem gammaFactor_ne_zero_of_forall_abs_im_lt {s : ℂ}
     (hR : ∀ μ ∈ d.gammaR, |μ.im| < |s.im|) (hC : ∀ ν ∈ d.gammaC, |ν.im| < |s.im|) :
     d.gammaFactor s ≠ 0 := by
@@ -150,8 +167,9 @@ theorem gammaFactor_ne_zero_of_forall_abs_im_lt {s : ℂ}
     have habs : |ν.im| = |s.im| := by rw [hνs, abs_neg]
     exact (hC ν hν).ne habs
 
-/-- `d.gammaFactor s` is nonzero whenever every shifted real part `s.re + μ.re` and `s.re + ν.re`
-is strictly positive. -/
+/-- {lean}`d.gammaFactor s` is nonzero whenever every shifted real part
+$`\operatorname{Re} s + \operatorname{Re} \mu` and $`\operatorname{Re} s + \operatorname{Re} \nu` is
+strictly positive. -/
 theorem gammaFactor_ne_zero_of_forall_re_add_pos {s : ℂ}
     (hR : ∀ μ ∈ d.gammaR, 0 < s.re + μ.re) (hC : ∀ ν ∈ d.gammaC, 0 < s.re + ν.re) :
     d.gammaFactor s ≠ 0 := by
@@ -162,9 +180,10 @@ theorem gammaFactor_ne_zero_of_forall_re_add_pos {s : ℂ}
   · have hre : s.re + ν.re = -(n : ℝ) := by simpa using congrArg re hn
     linarith [hC ν hν, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 
-/-- The dual gamma factor is nonzero at the reflected point `1 - s` whenever every reflected
-shifted real part `1 - s.re + μ.re` and `1 - s.re + ν.re` is strictly positive: conjugating a
-shift leaves its real part unchanged. -/
+/-- The dual gamma factor is nonzero at the reflected point $`1 - s` whenever every reflected
+shifted real part $`1 - \operatorname{Re} s + \operatorname{Re} \mu` and
+$`1 - \operatorname{Re} s + \operatorname{Re} \nu` is strictly positive: conjugating a shift leaves
+its real part unchanged. -/
 theorem dual_gammaFactor_one_sub_ne_zero {s : ℂ}
     (hR : ∀ μ ∈ d.gammaR, 0 < 1 - s.re + μ.re) (hC : ∀ ν ∈ d.gammaC, 0 < 1 - s.re + ν.re) :
     d.dual.gammaFactor (1 - s) ≠ 0 := by
@@ -176,18 +195,19 @@ theorem dual_gammaFactor_one_sub_ne_zero {s : ℂ}
     obtain ⟨ν₀, hν₀, rfl⟩ := Multiset.mem_map.mp hν
     simpa using hC ν₀ hν₀
 
-/-- The dual gamma quotient `z ↦ γ^∨(1 - z) / γ(z)` of the functional equation is analytic at
-every `s` at which the dual gamma factor is regular at `1 - s`: the reciprocal `1 / γ` is
-entire. -/
+/-- The dual gamma quotient $`z \mapsto \gamma^\vee(1 - z) / \gamma(z)` of the functional equation
+is analytic at every {lean}`s` at which the dual gamma factor is regular at $`1 - s`: the reciprocal
+$`1 / \gamma` is entire. -/
 theorem analyticAt_dual_gammaFactor_one_sub_div {s : ℂ} (hγ : d.dual.gammaFactor (1 - s) ≠ 0) :
     AnalyticAt ℂ (fun z ↦ d.dual.gammaFactor (1 - z) / d.gammaFactor z) s := by
   have h : AnalyticAt ℂ (fun z ↦ d.dual.gammaFactor (1 - z) * d.invGammaFactor z) s :=
     ((d.dual.analyticAt_gammaFactor hγ).comp (by fun_prop)).mul (d.analyticAt_invGammaFactor s)
   simpa only [invGammaFactor_def, ← div_eq_mul_inv] using h
 
-/-- The dual gamma quotient `w ↦ γ^∨(1 - w) / γ(w)` of the functional equation is holomorphic on
-the half-plane `Re w < κ` whenever `κ ≤ 1 + Re μ` and `κ ≤ 1 + Re ν` for all shifts: there the
-dual factor at `1 - w` has no poles. -/
+/-- The dual gamma quotient $`w \mapsto \gamma^\vee(1 - w) / \gamma(w)` of the functional equation
+is holomorphic on the half-plane $`\operatorname{Re} w < \kappa` whenever
+$`\kappa \le 1 + \operatorname{Re} \mu` and $`\kappa \le 1 + \operatorname{Re} \nu` for all shifts:
+there the dual factor at $`1 - w` has no poles. -/
 theorem differentiableOn_dual_gammaFactor_one_sub_div {κ : ℝ}
     (hR : ∀ μ ∈ d.gammaR, κ ≤ 1 + μ.re) (hC : ∀ ν ∈ d.gammaC, κ ≤ 1 + ν.re) :
     DifferentiableOn ℂ (fun w ↦ d.dual.gammaFactor (1 - w) / d.gammaFactor w)
@@ -196,8 +216,8 @@ theorem differentiableOn_dual_gammaFactor_one_sub_div {κ : ℝ}
     (fun μ hμ ↦ by linarith [hR μ hμ]) (fun ν hν ↦ by linarith [hC ν hν]))).differentiableAt
     |>.differentiableWithinAt
 
-/-- Away from the poles of `d.gammaFactor`, `log ‖d.gammaFactor s‖` is the sum of the logarithms of
-the norms of its shifted `Gammaℝ` and `Gammaℂ` factors. -/
+/-- Away from the poles of {lean}`d.gammaFactor`, {lean}`log ‖d.gammaFactor s‖` is the sum of the
+logarithms of the norms of its shifted {name}`Gammaℝ` and {name}`Gammaℂ` factors. -/
 theorem log_norm_gammaFactor {s : ℂ} (hs : d.gammaFactor s ≠ 0) :
     Real.log ‖d.gammaFactor s‖ =
       (d.gammaR.map fun μ ↦ Real.log ‖Gammaℝ (s + μ)‖).sum +

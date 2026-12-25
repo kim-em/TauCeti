@@ -8,46 +8,51 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.PrimeDecomposition
 public import TauCeti.NumberTheory.HeckeRing.Multiplication
 import TauCeti.LinearAlgebra.Matrix.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of Hecke products
 
 The structure constants of a product of two double cosets of the arithmetic Hecke triple of
-`GL_n` are constrained in two ways. First, they are supported on cosets whose representatives
-have the product determinant. Second, the elementary divisors of every coset in the support
-dominate those of the factors: if `T(c)` occurs in `T(a) · T(b)`, then for each `k` the product
-of the first `k` elementary divisors of `c` is divisible by those of `a` times those of `b`. A
-representative of `T(c)` is `P · diag(a) · Q · diag(b) · S` with `P`, `Q`, `S` in `SL_n(ℤ)`, so
-this is the divisibility of the `k × k` minors of such a product,
-`Matrix.prod_castLE_mul_prod_castLE_dvd_of_mul_diagonal_mul_diagonal_mul_eq`.
+$`\operatorname{GL}_n` are constrained in two ways. First, they are supported on cosets whose
+representatives have the product determinant. Second, the elementary divisors of every coset in the
+support dominate those of the factors: if $`T(c)` occurs in $`T(a) \cdot T(b)`, then for each $`k`
+the product of the first $`k` elementary divisors of $`c` is divisible by those of $`a` times those
+of $`b`. A representative of $`T(c)` is
+$`P \cdot \operatorname{diag}(a) \cdot Q \cdot \operatorname{diag}(b) \cdot S` with $`P`, $`Q`, $`S`
+in $`\operatorname{SL}_n(\mathbb{Z})`, so this is the divisibility of the $`k \times k` minors of
+such a product, {name}`Matrix.prod_castLE_mul_prod_castLE_dvd_of_mul_diagonal_mul_diagonal_mul_eq`.
 
-For prime-power diagonals `T(p ^ e)` and `T(p ^ f)` with monotone exponent vectors, the second
-constraint says that every coset of the support is `T(p ^ g)` with `∑ g = ∑ (e + f)` and with
-leading partial sums `∑_{j < k} g j` at least those of `e + f`. This is the support half of the
+For prime-power diagonals $`T(p^e)` and $`T(p^f)` with monotone exponent vectors, the second
+constraint says that every coset of the support is $`T(p^g)` with $`\sum g = \sum (e + f)` and with
+leading partial sums $`\sum_{j < k} g j` at least those of $`e + f`. This is the support half of the
 triangular expansion of a product of diagonal prime-power cosets with respect to the leading
-diagonal `T(p ^ (e + f))`, on which the presentation of the `p`-local Hecke ring as a polynomial
-ring rests (Shimura, Theorem 3.20). The other half, that `T(p ^ (e + f))` occurs with
-coefficient one, is `HeckeRing.GLn.diagElem_primePowDiag_mul_apply_diagCoset_add`, in
-`GLn/LeadingCoefficient.lean`.
+diagonal $`T(p^{e + f})`, on which the presentation of the $`p`-local Hecke ring as a polynomial
+ring rests (Shimura, Theorem 3.20). The other half, that $`T(p^{e + f})` occurs with coefficient
+one, is
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.LeadingCoefficient")}`HeckeRing.GLn.diagElem_primePowDiag_mul_apply_diagCoset_add`,
+in {module -checked}`TauCeti.NumberTheory.HeckeRing.GLn.LeadingCoefficient`.
 
 ## Main results
 
-* `HeckeCoset.rep_det_eq_mul_of_structureConstants_ne_zero`: the determinant of a coset in the
-  support is the product of the determinants.
-* `HeckeRing.GLn.prod_castLE_mul_prod_castLE_dvd_of_diagElem_mul_apply_ne_zero`: the leading
-  elementary divisors of a coset in the support of `T(a) · T(b)` are divisible by those of
-  `a` times those of `b`.
-* `HeckeRing.GLn.exists_primePowDiag_of_diagElem_mul_apply_ne_zero`: every coset in the
-  support of `T(p ^ e) · T(p ^ f)` is `T(p ^ g)` for a monotone `g` with total `∑ (e + f)` whose
-  leading partial sums dominate those of `e + f`.
+* {forward}`HeckeCoset.rep_det_eq_mul_of_structureConstants_ne_zero`: the determinant of a coset in
+  the support is the product of the determinants.
+* {forward}`HeckeRing.GLn.prod_castLE_mul_prod_castLE_dvd_of_diagElem_mul_apply_ne_zero`: the
+  leading elementary divisors of a coset in the support of $`T(a) \cdot T(b)` are divisible by those
+  of $`a` times those of $`b`.
+* {forward}`HeckeRing.GLn.exists_primePowDiag_of_diagElem_mul_apply_ne_zero`: every coset in the
+  support of $`T(p^e) \cdot T(p^f)` is $`T(p^g)` for a monotone $`g` with total $`\sum (e + f)`
+  whose leading partial sums dominate those of $`e + f`.
 
 The determinant argument generalizes the one in AINTLIB's
-`LeanModularForms/HeckeRIngs/GLn/PolynomialRing.lean`, which is used there for `n = 2`.
+file LeanModularForms/HeckeRIngs/GLn/PolynomialRing.lean, which is used there for $`n = 2`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2, Theorem 3.20.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2, Theorem 3.20.
 -/
 
 public section
@@ -58,7 +63,8 @@ namespace HeckeRing.GLn
 
 variable {n : ℕ}
 
-/-- Representatives of the same `SL_n(ℤ)` double coset have equal determinant. -/
+/-- Representatives of the same $`\operatorname{SL}_n(\mathbb{Z})` double coset have equal
+determinant. -/
 private lemma det_rep_eq_of_heckeCoset_eq {g₁ g₂ : posDetInt n}
     (h : HeckeCoset.mk (SLnZ n) (SLnZ n) g₁ = HeckeCoset.mk (SLnZ n) (SLnZ n) g₂) :
     (↑(↑g₁ : GL (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℚ).det =
@@ -118,7 +124,7 @@ variable {n : ℕ}
 
 section Dominance
 
-/-- A coset occurring in `T(a) · T(b)` has a nonzero structure constant there. -/
+/-- A coset occurring in $`T(a) \cdot T(b)` has a nonzero structure constant there. -/
 private lemma structureConstants_ne_zero_of_diagElem_mul_apply_ne_zero {a b : Fin n → ℕ}
     {D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)} (h : (diagElem a * diagElem b) D ≠ 0) :
     HeckeCosetModule.structureConstants ℤ (SLnZ n) (SLnZ n) (SLnZ n)
@@ -126,9 +132,11 @@ private lemma structureConstants_ne_zero_of_diagElem_mul_apply_ne_zero {a b : Fi
   rwa [diagElem_def, diagElem_def, HeckeCosetModule.single_mul_single,
     HeckeCosetModule.smul_apply, HeckeCosetModule.smul_apply, one_mul, one_mul] at h
 
-/-- A coset `T(c)` occurring in `T(a) · T(b)` has the integral representative
-`P * diag(a) * Q * diag(b) * S`: the product of two coset representatives, each of the form
-`SL_n(ℤ) · diag · SL_n(ℤ)`, moved into `T(c)` by two further elements of `SL_n(ℤ)`. -/
+/-- A coset $`T(c)` occurring in $`T(a) \cdot T(b)` has the integral representative
+$`P \cdot \operatorname{diag}(a) \cdot Q \cdot \operatorname{diag}(b) \cdot S`: the product of two
+coset representatives, each of the form
+$`\operatorname{SL}_n(\mathbb{Z}) \cdot \operatorname{diag} \cdot \operatorname{SL}_n(\mathbb{Z})`,
+moved into $`T(c)` by two further elements of $`\operatorname{SL}_n(\mathbb{Z})`. -/
 private lemma exists_mul_diagonal_mul_diagonal_mul_eq_diagonal {a b c : Fin n → ℕ}
     (ha : ∀ i, 0 < a i) (hb : ∀ i, 0 < b i) (hc : ∀ i, 0 < c i)
     (h : (diagElem a * diagElem b) (diagCoset c) ≠ 0) :
@@ -173,12 +181,12 @@ private lemma exists_mul_diagonal_mul_diagonal_mul_eq_diagonal {a b c : Fin n �
   rw [hmat]
   simp only [hcast, map_mul]
 
-/-- **The leading elementary divisors of a Hecke product dominate those of its factors.** If the
-double coset `T(c)` occurs in `T(a) · T(b)`, where `a` and `b` are positive divisibility chains
-and `c` is positive, then for every `k ≤ n` the product of the first `k` entries of `c` is
-divisible by the product of the first `k` entries of `a` times that of `b`. For `k = n` the
-two sides are the determinants, and they are equal
-(`HeckeCoset.rep_det_eq_mul_of_structureConstants_ne_zero`). -/
+/-- *The leading elementary divisors of a Hecke product dominate those of its factors.* If the
+double coset $`T(c)` occurs in $`T(a) \cdot T(b)`, where {lean}`a` and {lean}`b` are positive
+divisibility chains and {lean}`c` is positive, then for every $`k \le n` the product of the first
+{lean}`k` entries of {lean}`c` is divisible by the product of the first {lean}`k` entries of
+{lean}`a` times that of {lean}`b`. For $`k = n` the two sides are the determinants, and they are
+equal ({name}`HeckeCoset.rep_det_eq_mul_of_structureConstants_ne_zero`). -/
 theorem prod_castLE_mul_prod_castLE_dvd_of_diagElem_mul_apply_ne_zero {a b c : Fin n → ℕ}
     (ha : ∀ i, 0 < a i) (ha' : IsDvdChain a) (hb : ∀ i, 0 < b i) (hb' : IsDvdChain b)
     (hc : ∀ i, 0 < c i) (h : (diagElem a * diagElem b) (diagCoset c) ≠ 0) {k : ℕ}
@@ -190,11 +198,11 @@ theorem prod_castLE_mul_prod_castLE_dvd_of_diagElem_mul_apply_ne_zero {a b c : F
     (fun _ _ hij ↦ Int.natCast_dvd_natCast.mpr (isDvdChain_iff.mp ha' hij))
     (fun _ _ hij ↦ Int.natCast_dvd_natCast.mpr (isDvdChain_iff.mp hb' hij)) P Q S hPQS hk
 
-/-- **The support of a product of `p`-power diagonal cosets lies above the sum of the exponents.**
-Let `p` be prime and `e`, `f` monotone exponent vectors. Every double coset occurring in
-`T(p ^ e) · T(p ^ f)` is `T(p ^ g)` for a monotone exponent vector `g` with the same total
-`∑ i, g i = ∑ i, (e i + f i)`, whose leading partial sums dominate those of `e + f`:
-`∑_{j < k} (e j + f j) ≤ ∑_{j < k} g j` for every `k ≤ n`. -/
+/-- *The support of a product of {lean}`p`-power diagonal cosets lies above the sum of the
+exponents.* Let {lean}`p` be prime and {lean}`e`, {lean}`f` monotone exponent vectors. Every double
+coset occurring in $`T(p^e) \cdot T(p^f)` is $`T(p^g)` for a monotone exponent vector $`g` with the
+same total $`\sum_i g(i) = \sum_i (e(i) + f(i))`, whose leading partial sums dominate those of
+$`e + f`: $`\sum_{j < k} (e j + f j) \le \sum_{j < k} g j` for every $`k \le n`. -/
 theorem exists_primePowDiag_of_diagElem_mul_apply_ne_zero {p : ℕ} (hp : p.Prime)
     {e f : Fin n → ℕ} (he : Monotone e) (hf : Monotone f)
     {D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)}

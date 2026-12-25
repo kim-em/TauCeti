@@ -9,48 +9,55 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.LeadingCoefficient
 public import TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.LeadingExponent
 public import TauCeti.NumberTheory.HeckeRing.GLn.ProductSupport
 import TauCeti.Algebra.Order.BigOperators.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-local Hecke ring of `GL_n` is a polynomial ring
+# The $`p`-local Hecke ring of $`\operatorname{GL}_n` is a polynomial ring
 
-**Shimura's Theorem 3.20**: for `p` prime, the `p`-local Hecke ring `R_p = pLocalSubring n p` of
-`(SL_n(ℤ), Δ)` is the polynomial ring `ℤ[X₁, …, Xₙ]` on the diagonal prime cosets
-`heckeGen k = T(1, …, 1, p, …, p)`, with `k + 1` entries equal to `p`. Here `R_p` is spanned by
-the double cosets of integral matrices with `p`-power determinant: it is the positive part of the
-spherical Hecke algebra of `GL_n(ℚ_p)`, which is obtained from it by inverting the scalar coset
-`T(p, …, p)`.
+*Shimura's Theorem 3.20*: for $`p` prime, the $`p`-local Hecke ring
+$`R_p = \operatorname{pLocalSubring}(n, p)` of $`(\operatorname{SL}_n(\mathbb{Z}), \Delta)` is the
+polynomial ring $`\mathbb{Z}[X_1, \ldots, X_n]` on the diagonal prime cosets
+$`\operatorname{heckeGen}(k) = T(1, \ldots, 1, p, \ldots, p)`, with $`k + 1` entries equal to $`p`.
+Here $`R_p` is spanned by the double cosets of integral matrices with $`p`-power determinant: it is
+the positive part of the spherical Hecke algebra of $`\operatorname{GL}_n(\mathbb{Q}_p)`, which is
+obtained from it by inverting the scalar coset $`T(p, \ldots, p)`.
 
-The proof is a leading-term argument. The monomial `∏ k, heckeGen k ^ e k` is a sum of diagonal
-double cosets `T(p ^ g)` that is triangular for the dominance order of exponent vectors
-(`TauCeti.Dominates`), `a` dominating `g` when the two have the same total and every leading
-partial sum `∑_{j < k} a j` is at most that of `g`:
+The proof is a leading-term argument. The monomial $`\prod_k \operatorname{heckeGen}(k)^{e(k)}` is a
+sum of diagonal double cosets $`T(p^g)` that is triangular for the dominance order of exponent
+vectors ({name}`TauCeti.Dominates`), $`a` dominating $`g` when the two have the same total and every
+leading partial sum $`\sum_{j < k} a j` is at most that of $`g`:
 
-* the leading coset `T(p ^ leadingExponent e)` occurs with coefficient `1`;
-* every coset that occurs is `T(p ^ g)` for a monotone `g` dominated by `leadingExponent e`.
+* the leading coset $`T(p^{\operatorname{leadingExponent}(e)})` occurs with coefficient $`1`;
+* every coset that occurs is $`T(p^g)` for a monotone $`g` dominated by
+  {forward_lean (ns := HeckeRing.GLn.IsTriangular)}`leadingExponent e`.
 
-This is proved one generator at a time, from the two halves of the statement for a product of
-two diagonal cosets, `HeckeRing.GLn.diagElem_primePowDiag_mul_apply_diagCoset_add` (the
-leading coefficient) and `HeckeRing.GLn.exists_primePowDiag_of_diagElem_mul_apply_ne_zero` (the
+This is proved one generator at a time, from the two halves of the statement for a product of two
+diagonal cosets, {name}`HeckeRing.GLn.diagElem_primePowDiag_mul_apply_diagCoset_add` (the leading
+coefficient) and {name}`HeckeRing.GLn.exists_primePowDiag_of_diagElem_mul_apply_ne_zero` (the
 support), since dominance is compatible with adding exponent vectors. Since
-`HeckeRing.GLn.leadingExponent` is injective with image the monotone vectors, the leading
-cosets of distinct monomials are distinct and every coset `T(p ^ g)` of `R_p` is a leading coset.
-Injectivity then follows by looking at a monomial whose leading coset is maximal, and
-surjectivity by induction along the dominance order.
+{name}`HeckeRing.GLn.leadingExponent` is injective with image the monotone vectors, the leading
+cosets of distinct monomials are distinct and every coset $`T(p^g)` of $`R_p` is a leading coset.
+Injectivity then follows by looking at a monomial whose leading coset is maximal, and surjectivity
+by induction along the dominance order.
 
 ## Main results
 
-* `HeckeRing.GLn.prod_heckeGen_pow_apply_diagCoset_leadingExponent`: the leading coset of a
-  monomial occurs with coefficient `1`.
-* `HeckeRing.GLn.exists_primePowDiag_of_prod_heckeGen_pow_apply_ne_zero`: every coset of the
-  support of a monomial is `T(p ^ g)` for a monotone `g` dominated by the leading exponent vector.
-* `HeckeRing.GLn.evalHom_injective`, `HeckeRing.GLn.range_evalHom`: the generators are
-  algebraically independent and generate `R_p`.
-* `HeckeRing.GLn.polynomialRingEquiv`: **Shimura, Theorem 3.20**, `ℤ[X₁, …, Xₙ] ≃+* R_p`.
+* {forward}`HeckeRing.GLn.prod_heckeGen_pow_apply_diagCoset_leadingExponent`: the leading coset of a
+  monomial occurs with coefficient $`1`.
+* {forward}`HeckeRing.GLn.exists_primePowDiag_of_prod_heckeGen_pow_apply_ne_zero`: every coset of
+  the support of a monomial is $`T(p^g)` for a monotone $`g` dominated by the leading exponent
+  vector.
+* {forward}`HeckeRing.GLn.evalHom_injective`, {forward}`HeckeRing.GLn.range_evalHom`: the generators
+  are algebraically independent and generate $`R_p`.
+* {forward}`HeckeRing.GLn.polynomialRingEquiv`: *Shimura, Theorem 3.20*,
+  $`\mathbb{Z}[X_1, \ldots, X_n] \simeq_{+*} R_p`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2, Theorem 3.20.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2, Theorem 3.20.
 -/
 
 public section
@@ -63,8 +70,8 @@ variable {n : ℕ}
 
 attribute [local instance] commSemiringIntegralHeckeRingLocal
 
-/-- `x` is triangular with leading coset `T(p ^ a)`: that coset occurs with coefficient `1`, and
-every coset that occurs is `T(p ^ g)` for a monotone `g` dominated by `a`. -/
+/-- {lean}`x` is triangular with leading coset $`T(p^a)`: that coset occurs with coefficient $`1`,
+and every coset that occurs is $`T(p^g)` for a monotone $`g` dominated by {lean}`a`. -/
 private def IsTriangular (p : ℕ) (a : Fin n → ℕ) (x : IntegralHeckeRing n) : Prop :=
   x (diagCoset (primePowDiag n p a)) = 1 ∧
     ∀ D, x D ≠ 0 → ∃ g, Monotone g ∧ D = diagCoset (primePowDiag n p g) ∧ Dominates a g
@@ -80,9 +87,9 @@ private lemma isTriangular_one (p : ℕ) : IsTriangular p 0 (1 : IntegralHeckeRi
     by_contra hne
     exact hD (by simp [HeckeCosetModule.one_def, Ne.symm hne])
 
-/-- **Triangularity passes to a product with a diagonal coset.** If `x` is triangular with
-leading coset `T(p ^ a)` and `f` is monotone, then `x * T(p ^ f)` is triangular with leading coset
-`T(p ^ (a + f))`. -/
+/-- *Triangularity passes to a product with a diagonal coset.* If {lean}`x` is triangular with
+leading coset $`T(p^a)` and {lean}`f` is monotone, then $`x \cdot T(p^f)` is triangular with leading
+coset $`T(p^{a + f})`. -/
 private lemma IsTriangular.mul_diagElem {p : ℕ} (hp : p.Prime) {a f : Fin n → ℕ}
     (ha : Monotone a) (hf : Monotone f) {x : IntegralHeckeRing n} (hx : IsTriangular p a x) :
     IsTriangular p (a + f) (x * diagElem (primePowDiag n p f)) := by
@@ -151,17 +158,18 @@ private lemma isTriangular_prod_heckeGen_pow_univ {p : ℕ} (hp : p.Prime) (e : 
   rw [leadingExponent_eq_sum_smul_heckeGenExponent]
   exact isTriangular_prod_heckeGen_pow hp e univ
 
-/-- **The leading coset of a Hecke monomial has coefficient one.** For `p` prime, the coset
-`T(p ^ leadingExponent e)` occurs in `∏ k, heckeGen k ^ e k` with coefficient `1`. -/
+/-- *The leading coset of a Hecke monomial has coefficient one.* For {lean}`p` prime, the coset
+$`T(p^{\operatorname{leadingExponent}(e)})` occurs in $`\prod_k \operatorname{heckeGen}(k)^{e(k)}`
+with coefficient $`1`. -/
 theorem prod_heckeGen_pow_apply_diagCoset_leadingExponent {p : ℕ} (hp : p.Prime)
     (e : Fin n → ℕ) :
     (∏ k, heckeGen n p k ^ e k) (diagCoset (primePowDiag n p (leadingExponent e))) = 1 :=
   (isTriangular_prod_heckeGen_pow_univ hp e).1
 
-/-- **The support of a Hecke monomial lies below its leading coset.** For `p` prime, every
-double coset occurring in `∏ k, heckeGen k ^ e k` is `T(p ^ g)` for a monotone exponent vector
-`g` with total `∑ i, leadingExponent e i` whose leading partial sums are at least those of
-`leadingExponent e`. -/
+/-- *The support of a Hecke monomial lies below its leading coset.* For {lean}`p` prime, every
+double coset occurring in $`\prod_k \operatorname{heckeGen}(k)^{e(k)}` is $`T(p^g)` for a monotone
+exponent vector $`g` with total {lean}`∑ i, leadingExponent e i` whose leading partial sums are at
+least those of {lean}`leadingExponent e`. -/
 theorem exists_primePowDiag_of_prod_heckeGen_pow_apply_ne_zero {p : ℕ} (hp : p.Prime)
     (e : Fin n → ℕ) {D : HeckeCoset (posDetInt n) (SLnZ n) (SLnZ n)}
     (h : (∏ k, heckeGen n p k ^ e k) D ≠ 0) :
@@ -173,8 +181,9 @@ theorem exists_primePowDiag_of_prod_heckeGen_pow_apply_ne_zero {p : ℕ} (hp : p
   ⟨g, hg, hD, dominates_def.1 hdom⟩
 
 variable (n) in
-/-- **The generators are algebraically independent** (Shimura, Theorem 3.20): for `p` prime,
-evaluation of `ℤ[X₁, …, Xₙ]` at the generators `heckeGen k = T(1, …, 1, p, …, p)` is injective.
+/-- *The generators are algebraically independent* (Shimura, Theorem 3.20): for {lean}`p` prime,
+evaluation of $`\mathbb{Z}[X_1, \ldots, X_n]` at the generators
+$`\operatorname{heckeGen}(k) = T(1, \ldots, 1, p, \ldots, p)` is injective.
 
 The image of a nonzero polynomial is nonzero at the leading coset of a monomial of its support
 whose leading exponent vector is maximal for the dominance order: no other monomial of the
@@ -199,9 +208,9 @@ theorem evalHom_injective {p : ℕ} (hp : p.Prime) : Function.Injective (evalHom
   · exact hne (DFunLike.coe_injective (leadingExponent_injective heq))
   · exact (hmax d' hd').not_gt (hdom.dominanceDefect_lt heq)
 
-/-- Every generator `T(p ^ g)` of `R_p` is a polynomial in the `heckeGen k`. A coset `T(p ^ g)`
-with `g` monotone is the leading coset of a monomial, whose remaining cosets lie strictly below
-`T(p ^ g)` in the dominance order, so this follows by induction along that order. -/
+/-- Every generator $`T(p^g)` of $`R_p` is a polynomial in the {forward_lean}`heckeGen k`. A coset
+$`T(p^g)` with $`g` monotone is the leading coset of a monomial, whose remaining cosets lie strictly
+below $`T(p^g)` in the dominance order, so this follows by induction along that order. -/
 private lemma pLocalSubring_le_evalHom_range {p : ℕ} (hp : p.Prime) :
     pLocalSubring n p ≤ (evalHom n p).range := by
   classical
@@ -234,19 +243,22 @@ private lemma pLocalSubring_le_evalHom_range {p : ℕ} (hp : p.Prime) :
   exact ih _ (hm ▸ hdom.dominanceDefect_lt hne') h hh rfl
 
 variable (n) in
-/-- **The generators generate `R_p`** (Shimura, Theorem 3.20): for `p` prime, the polynomials in
-the generators `heckeGen k` are exactly the elements of the `p`-local Hecke ring. -/
+/-- *The generators generate $`R_p`* (Shimura, Theorem 3.20): for {lean}`p` prime, the polynomials
+in the generators {forward_lean}`heckeGen k` are exactly the elements of the {lean}`p`-local Hecke
+ring. -/
 theorem range_evalHom {p : ℕ} (hp : p.Prime) : (evalHom n p).range = pLocalSubring n p :=
   le_antisymm (fun _ ⟨P, hP⟩ ↦ hP ▸ evalHom_mem_pLocalSubring n p P)
     (pLocalSubring_le_evalHom_range hp)
 
 variable (n) in
-/-- The presentation map `ℤ[X₁, …, Xₙ] → R_p` is injective, for `p` prime. -/
+/-- The presentation map $`\mathbb{Z}[X_1, \ldots, X_n] \to R_p` is injective, for {lean}`p` prime.
+-/
 theorem evalHomLocal_injective {p : ℕ} (hp : p.Prime) : Function.Injective (evalHomLocal n p) :=
   fun P Q hPQ ↦ evalHom_injective n hp (by rw [← evalHomLocal_coe, ← evalHomLocal_coe, hPQ])
 
 variable (n) in
-/-- The presentation map `ℤ[X₁, …, Xₙ] → R_p` is surjective, for `p` prime. -/
+/-- The presentation map $`\mathbb{Z}[X_1, \ldots, X_n] \to R_p` is surjective, for {lean}`p` prime.
+-/
 theorem evalHomLocal_surjective {p : ℕ} (hp : p.Prime) :
     Function.Surjective (evalHomLocal n p) := by
   rintro ⟨y, hy⟩
@@ -254,9 +266,10 @@ theorem evalHomLocal_surjective {p : ℕ} (hp : p.Prime) :
   exact ⟨f, Subtype.ext ((evalHomLocal_coe n p f).trans hf)⟩
 
 variable (n) in
-/-- **Shimura, Theorem 3.20**: for `p` prime, the `p`-local Hecke ring `R_p` of `GL_n` is the
-polynomial ring `ℤ[X₁, …, Xₙ]` on the diagonal prime cosets
-`heckeGen k = T(1, …, 1, p, …, p)`, with `k + 1` entries equal to `p`. -/
+/-- *Shimura, Theorem 3.20*: for {lean}`p` prime, the {lean}`p`-local Hecke ring $`R_p` of
+$`\operatorname{GL}_n` is the polynomial ring $`\mathbb{Z}[X_1, \ldots, X_n]` on the diagonal prime
+cosets $`\operatorname{heckeGen}(k) = T(1, \ldots, 1, p, \ldots, p)`, with $`k + 1` entries equal to
+{lean}`p`. -/
 noncomputable def polynomialRingEquiv {p : ℕ} (hp : p.Prime) :
     MvPolynomial (Fin n) ℤ ≃+* pLocalSubring n p :=
   RingEquiv.ofBijective (evalHomLocal n p)

@@ -8,48 +8,54 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.Dominance
 public import TauCeti.NumberTheory.HigherColeman.Weight
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalizing characters of the stratum Hecke operators
 
-Let `ρ` be the Weyl vector, `w₀` the longest element of the Weyl group of the Levi subgroup `M` of
-a parabolic, and `ν_w(κ) = -w⁻¹ w₀ (κ + ρ) - ρ` the torus weight of a bundle weight `κ` on the
-stratum `w` (`TauCeti.stratumTorusWeight`). Call `w` *compatible* with `κ` when `-w⁻¹ w₀ (κ + ρ)`
-is dominant; the compatible Kostant representatives form `C_κ⁺` (`TauCeti.plusCompatibleStrata`).
-For an integral weight `κ`, Boxer and Pilloni normalize the Hecke operator of a strictly dominant
-torus element `t` on the stratum `w` by the scalar `ν_w(κ)(t)`, and the global operator by the
-scalar of a compatible stratum. On another stratum `w'` the two normalizations differ by the
-character `ν_w(κ) - ν_{w'}(κ)`. This file proves the algebra behind these normalizations, for any
-`w₀`, and for any weight `κ` where integrality is not needed.
+Let $`\rho` be the Weyl vector, $`w_0` the longest element of the Weyl group of the Levi subgroup
+$`M` of a parabolic, and $`\nu_w(\kappa) = -w^{-1} w_0 (\kappa + \rho) - \rho` the torus weight of a
+bundle weight $`\kappa` on the stratum $`w` ({name}`TauCeti.stratumTorusWeight`). Call $`w`
+_compatible_ with $`\kappa` when $`-w^{-1} w_0 (\kappa + \rho)` is dominant; the compatible Kostant
+representatives form $`C_{\kappa}^+` ({name}`TauCeti.plusCompatibleStrata`). For an integral weight
+$`\kappa`, Boxer and Pilloni normalize the Hecke operator of a strictly dominant torus element $`t`
+on the stratum $`w` by the scalar $`\nu_w(\kappa)(t)`, and the global operator by the scalar of a
+compatible stratum. On another stratum $`w'` the two normalizations differ by the character
+$`\nu_w(\kappa) - \nu_{w'}(\kappa)`. This file proves the algebra behind these normalizations, for
+any $`w_0`, and for any weight $`\kappa` where integrality is not needed.
 
 * The global scalar does not depend on the compatible stratum: a Weyl orbit contains only one
-  dominant weight, so if `w` is compatible, then `ν_{w'}(κ) = ν_w(κ)` exactly when `w'` is.
-* For `w` compatible, `ν_w(κ)` is the largest torus weight. For every `w'`, the difference
-  `ν_w(κ) - ν_{w'}(κ)` is `x - w'⁻¹ w x` for the dominant weight `x = -w⁻¹ w₀ (κ + ρ)`
-  (`TauCeti.stratumTorusWeight_sub_stratumTorusWeight`), and a dominant weight strictly maximizes
-  over its Weyl orbit the pairing with every coweight positive on the simple roots. So if `w'` is
-  not compatible, the difference pairs strictly positively with every such coweight, whatever the
-  weight `κ`. For integral `κ` the difference is moreover a natural sum of simple roots, `x` being
-  dominant integral, so it is a character of the torus. Its pairing with the cocharacter of a
-  strictly dominant torus element is then the exponent of `p` in the factor relating the two
-  normalizations on the stratum `w'`, which is therefore positive.
+  dominant weight, so if $`w` is compatible, then $`\nu_{w'}(\kappa) = \nu_w(\kappa)` exactly when
+  $`w'` is.
+* For $`w` compatible, $`\nu_w(\kappa)` is the largest torus weight. For every $`w'`, the difference
+  $`\nu_w(\kappa) - \nu_{w'}(\kappa)` is $`x - w'^{-1} w x` for the dominant weight
+  $`x = -w^{-1} w_0 (\kappa + \rho)` ({name}`TauCeti.stratumTorusWeight_sub_stratumTorusWeight`),
+  and a dominant weight strictly maximizes over its Weyl orbit the pairing with every coweight
+  positive on the simple roots. So if $`w'` is not compatible, the difference pairs strictly
+  positively with every such coweight, whatever the weight $`\kappa`. For integral $`\kappa` the
+  difference is moreover a natural sum of simple roots, $`x` being dominant integral, so it is a
+  character of the torus. Its pairing with the cocharacter of a strictly dominant torus element is
+  then the exponent of $`p` in the factor relating the two normalizations on the stratum $`w'`,
+  which is therefore positive.
 
-The trace factor `w⁻¹ w₀ ρ + ρ` of the stratum `w` is computed in
-`TauCeti.inv_mul_smul_weylVector_add_weylVector`.
+The trace factor $`w^{-1} w_0 \rho + \rho` of the stratum $`w` is computed in
+{name}`TauCeti.inv_mul_smul_weylVector_add_weylVector`.
 
 ## Main results
 
-* `TauCeti.stratumTorusWeight_eq_stratumTorusWeight_iff`: the torus weight is the same on all the
-  strata compatible with `κ`, and only on those.
-* `TauCeti.rootLE_stratumTorusWeight`: for integral `κ`, the torus weight of a compatible stratum
-  lies above every other one in integral root dominance.
-* `TauCeti.toLinearMap_stratumTorusWeight_sub_apply_pos`: the difference with the torus weight of
-  an incompatible stratum pairs strictly positively with every coweight positive on the simple
-  roots, for every `κ`.
+* {forward}`TauCeti.stratumTorusWeight_eq_stratumTorusWeight_iff`: the torus weight is the same on
+  all the strata compatible with $`\kappa`, and only on those.
+* {forward}`TauCeti.rootLE_stratumTorusWeight`: for integral $`\kappa`, the torus weight of a
+  compatible stratum lies above every other one in integral root dominance.
+* {forward}`TauCeti.toLinearMap_stratumTorusWeight_sub_apply_pos`: the difference with the torus
+  weight of an incompatible stratum pairs strictly positively with every coweight positive on the
+  simple roots, for every $`\kappa`.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §4.3.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §4.3.
 -/
 
 public section
@@ -66,9 +72,10 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
   [PartialOrder R] [P.IsCrystallographic] [P.IsReduced] {w₀ w : P.weylGroup} {κ : M}
 
 variable [CharZero R] [IsOrderedAddMonoid R] in
-/-- **All the strata compatible with `κ` have the same torus weight.** If `-w⁻¹ w₀ (κ + ρ)` is
-dominant, then `ν_{w'}(κ) = ν_w(κ)` exactly when `-w'⁻¹ w₀ (κ + ρ)` is dominant too, since a Weyl
-orbit contains only one dominant weight. In particular `ν_w(κ)` is the same for every `w ∈ C_κ⁺`. -/
+/-- *All the strata compatible with {lean}`κ` have the same torus weight.* If
+$`-w^{-1} w_0 (\kappa + \rho)` is dominant, then $`\nu_{w'}(\kappa) = \nu_w(\kappa)` exactly when
+$`-w'^{-1} w_0 (\kappa + \rho)` is dominant too, since a Weyl orbit contains only one dominant
+weight. In particular $`\nu_w(\kappa)` is the same for every $`w \in C_{\kappa}^+`. -/
 theorem stratumTorusWeight_eq_stratumTorusWeight_iff {w' : P.weylGroup}
     (hw : -((w⁻¹ * w₀) • (κ + weylVector P b)) ∈ dominantChamber P b) :
     stratumTorusWeight P b w₀ w' κ = stratumTorusWeight P b w₀ w κ ↔
@@ -80,9 +87,10 @@ theorem stratumTorusWeight_eq_stratumTorusWeight_iff {w' : P.weylGroup}
   exact MulAction.smul_mem_orbit_smul _ _ _
 
 variable [CharZero R] [IsOrderedAddMonoid R] [ZeroLEOneClass R] in
-/-- **The torus weight of a compatible stratum is the largest.** If `κ` is integral and
-`x = -w⁻¹ w₀ (κ + ρ)` is dominant, then `ν_w(κ) - ν_{w'}(κ) = x - w'⁻¹ w x` is a natural sum of
-simple roots for every `w'`, because `x` is dominant integral. -/
+/-- *The torus weight of a compatible stratum is the largest.* If {lean}`κ` is integral and
+$`x = -w^{-1} w_0 (\kappa + \rho)` is dominant, then
+$`\nu_w(\kappa) - \nu_{w'}(\kappa) = x - w'^{-1} w x` is a natural sum of simple roots for every
+{lean}`w'`, because $`x` is dominant integral. -/
 theorem rootLE_stratumTorusWeight (hκ : ∀ i ∈ b.support, ∃ n : ℤ, P.coroot' i κ = n)
     (hw : -((w⁻¹ * w₀) • (κ + weylVector P b)) ∈ dominantChamber P b) (w' : P.weylGroup) :
     P.rootLE b (stratumTorusWeight P b w₀ w' κ) (stratumTorusWeight P b w₀ w κ) := by
@@ -105,14 +113,16 @@ theorem rootLE_stratumTorusWeight (hκ : ∀ i ∈ b.support, ∃ n : ℤ, P.cor
   exact sub_weylGroup_smul_mem_posRootCone_of_dominantIntegral hnat _
 
 variable [IsOrderedRing R] in
-/-- **The normalizing weight of an incompatible stratum is positive.** If `-w⁻¹ w₀ (κ + ρ)` is
-dominant and `-w'⁻¹ w₀ (κ + ρ)` is not, then `ν_w(κ) - ν_{w'}(κ)` pairs strictly positively with
-every coweight `c` that is positive on the simple roots, for any weight `κ`: it is `x - w'⁻¹ w x`
-for the dominant weight `x = -w⁻¹ w₀ (κ + ρ)`, which strictly maximizes the pairing with `c` over
-its Weyl orbit (`RootPairing.toLinearMap_smul_apply_lt_of_mem_dominantChamber`). When `κ` is
-integral, `ν_w(κ) - ν_{w'}(κ)` is a character of the torus, and for the cocharacter `λ'` of a
-strictly dominant torus element `t = λ'(p) u` this pairing is the exponent of `p` in the scalar
-`(ν_w(κ) - ν_{w'}(κ))(t)` relating the normalizations on the stratum `w'`. -/
+/-- *The normalizing weight of an incompatible stratum is positive.* If
+$`-w^{-1} w_0 (\kappa + \rho)` is dominant and $`-w'^{-1} w_0 (\kappa + \rho)` is not, then
+$`\nu_w(\kappa) - \nu_{w'}(\kappa)` pairs strictly positively with every coweight {lean}`c` that is
+positive on the simple roots, for any weight {lean}`κ`: it is $`x - w'^{-1} w x` for the dominant
+weight $`x = -w^{-1} w_0 (\kappa + \rho)`, which strictly maximizes the pairing with {lean}`c` over
+its Weyl orbit ({name}`RootPairing.toLinearMap_smul_apply_lt_of_mem_dominantChamber`). When
+{lean}`κ` is integral, $`\nu_w(\kappa) - \nu_{w'}(\kappa)` is a character of the torus, and for the
+cocharacter $`\lambda'` of a strictly dominant torus element $`t = \lambda'(p) u` this pairing is
+the exponent of $`p` in the scalar $`(\nu_w(\kappa) - \nu_{w'}(\kappa))(t)` relating the
+normalizations on the stratum {lean}`w'`. -/
 theorem toLinearMap_stratumTorusWeight_sub_apply_pos {w' : P.weylGroup}
     (hw : -((w⁻¹ * w₀) • (κ + weylVector P b)) ∈ dominantChamber P b)
     (hw' : -((w'⁻¹ * w₀) • (κ + weylVector P b)) ∉ dominantChamber P b) {c : N}

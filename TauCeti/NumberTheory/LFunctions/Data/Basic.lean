@@ -10,61 +10,81 @@ public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Analysis.Meromorphic.Conj
 public import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 public import TauCeti.NumberTheory.LSeries.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed L-function data in the analytic normalization
 
 An L-function in the analytic normalization is described by its Dirichlet coefficients
-`a : ℕ → ℂ`, a positive integral conductor `N`, two multisets of gamma shifts `μ_j` and `ν_k`, a
-root number `ε`, a completed function `Λ`, and a finitely supported polar divisor. The expected
-shape of the theory is
+$`a : \mathbb{N} \to \mathbb{C}`, a positive integral conductor $`N`, two multisets of gamma shifts
+$`\mu_j` and $`\nu_k`, a root number $`\varepsilon`, a completed function $`\Lambda`, and a finitely
+supported polar divisor. The expected shape of the theory is
 ```
 Λ(s) = N^(s/2) γ(s) L(s),   γ(s) = ∏_j Γ_ℝ(s + μ_j) ∏_k Γ_ℂ(s + ν_k),
 Λ(s) = ε · conj Λ(1 - conj s),
 ```
-with the functional equation centred at `s = 1/2` and the conductor power included in `Λ`, so
-that the functional equation carries no further constant. The structure
-`TauCeti.LFunctions.AnalyticLFunctionData` records these data, and three `Prop`-valued
-predicates record the properties a card is expected to have:
+with the functional equation centred at $`s = 1/2` and the conductor power included in $`\Lambda`,
+so that the functional equation carries no further constant. The structure
+{forward}`TauCeti.LFunctions.AnalyticLFunctionData` records these data, and three
+{lean}`Prop`-valued predicates record the properties a card is expected to have:
 
-* `HasDirichletAgreement`: `a 1 = 1`, the degree is positive, and `Λ(s) = N^(s/2) γ(s) L(a, s)`
-  on `Re s > 1`;
-* `HasMeromorphicContinuation`: `Λ` is meromorphic on `ℂ`, has a pole of exactly the recorded
-  order at every point of the polar divisor, and is analytic elsewhere;
-* `HasFunctionalEquation`: `|ε| = 1`, the polar divisor is symmetric under `s ↦ 1 - conj s`, and
-  `Λ(s) = ε Λ^∨(1 - s)` wherever both sides are regular.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement)}`HasDirichletAgreement`:
+  $`a(1) = 1`, the degree is positive, and $`\Lambda(s) = N^{s/2} \gamma(s) L(a, s)` on
+  $`\operatorname{Re} s > 1`;
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation)}`HasMeromorphicContinuation`:
+  $`\Lambda` is meromorphic on $`\mathbb{C}`, has a pole of exactly the recorded order at every
+  point of the polar divisor, and is analytic elsewhere;
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation)}`HasFunctionalEquation`:
+  $`|\varepsilon| = 1`, the polar divisor is symmetric under $`s \mapsto 1 - \overline{s}`, and
+  $`\Lambda(s) = \varepsilon \Lambda^\vee(1 - s)` wherever both sides are regular.
 
-The dual card `AnalyticLFunctionData.dual` conjugates the coefficients, the gamma shifts and the
-root number, reflects the completed function to `s ↦ conj Λ(conj s)` and conjugates the polar
-divisor. It is involutive, preserves the degree, conjugates the gamma factor, and preserves each
-of the three predicates. Since Mathlib's value of a function at a pole carries no information, the
-functional equation is asserted only off the polar loci; `HasFunctionalEquation.eventuallyEq`
+The dual card
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.dual)}`AnalyticLFunctionData.dual`
+conjugates the coefficients, the gamma shifts and the root number, reflects the completed function
+to $`s \mapsto \overline{\Lambda(\overline{s})}` and conjugates the polar divisor. It is involutive,
+preserves the degree, conjugates the gamma factor, and preserves each of the three predicates. Since
+Mathlib's value of a function at a pole carries no information, the functional equation is asserted
+only off the polar loci;
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.eventuallyEq)}`HasFunctionalEquation.eventuallyEq`
 upgrades it to an equality of punctured germs at every point.
 
-The coefficient at `0`, which `LSeries` never reads, is deliberately left free: independently
+The coefficient at $`0`, which {name}`LSeries` never reads, is deliberately left free: independently
 defined analytic presentations may use different values there, so no global zero convention is
 imposed on the analytic record.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.AnalyticLFunctionData`: the completed-function record.
-* `AnalyticLFunctionData.degree`, `AnalyticLFunctionData.gammaFactor`: the degree
-  `#μ + 2 #ν` and the gamma factor `γ(s)`.
-* `AnalyticLFunctionData.dual`: the dual card.
-* `AnalyticLFunctionData.HasDirichletAgreement`, `HasMeromorphicContinuation`,
-  `HasFunctionalEquation`: the basic properties.
+* {forward}`TauCeti.LFunctions.AnalyticLFunctionData`: the completed-function record.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.degree)}`AnalyticLFunctionData.degree`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor)}`AnalyticLFunctionData.gammaFactor`:
+  the degree $`\#\mu + 2 \#\nu` and the gamma factor $`\gamma(s)`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.dual)}`AnalyticLFunctionData.dual`: the
+  dual card.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement)}`AnalyticLFunctionData.HasDirichletAgreement`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation)}`HasMeromorphicContinuation`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation)}`HasFunctionalEquation`:
+  the basic properties.
 
 ## Main results
 
-* `AnalyticLFunctionData.dual_dual`, `degree_dual`, `gammaFactor_dual`, `exists_shift_norm_le`.
-* `HasDirichletAgreement.dual`, `HasMeromorphicContinuation.dual`, `HasFunctionalEquation.dual`.
-* `HasFunctionalEquation.eventuallyEq`: the functional equation as germs at every point.
-* `HasFunctionalEquation.meromorphicOrderAt_completed_one_sub`: the functional equation reflects
-  meromorphic orders of the completed functions across the critical line.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.dual_dual)}`AnalyticLFunctionData.dual_dual`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.degree_dual)}`degree_dual`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.gammaFactor_dual)}`gammaFactor_dual`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_shift_norm_le)}`exists_shift_norm_le`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.dual)}`HasDirichletAgreement.dual`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation.dual)}`HasMeromorphicContinuation.dual`,
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.dual)}`HasFunctionalEquation.dual`.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.eventuallyEq)}`HasFunctionalEquation.eventuallyEq`:
+  the functional equation as germs at every point.
+* {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.meromorphicOrderAt_completed_one_sub)}`HasFunctionalEquation.meromorphicOrderAt_completed_one_sub`:
+  the functional equation reflects meromorphic orders of the completed functions across the critical
+  line.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004,
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53, 2004,
   §5.1.
 -/
 
@@ -74,29 +94,39 @@ open Complex ComplexConjugate Filter Topology
 
 namespace TauCeti.LFunctions
 
-/-- **Completed L-function data in the analytic normalization.** The Dirichlet coefficients
-`coeff`, the conductor `N`, the real and complex gamma shifts, the root number `ε`, the completed
-function `Λ`, and the polar divisor, intended to record the order of the pole of `Λ` at each point.
-The intended properties of these data are the predicates `HasDirichletAgreement`,
-`HasMeromorphicContinuation` and `HasFunctionalEquation`; the record itself imposes none of them.
+/-- *Completed L-function data in the analytic normalization.* The Dirichlet coefficients
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.coeff)}`coeff`, the conductor $`N`, the
+real and complex gamma shifts, the root number $`\varepsilon`, the completed function $`\Lambda`,
+and the polar divisor, intended to record the order of the pole of $`\Lambda` at each point. The
+intended properties of these data are the predicates
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement)}`HasDirichletAgreement`,
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation)}`HasMeromorphicContinuation`
+and
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation)}`HasFunctionalEquation`;
+the record itself imposes none of them.
 -/
 @[ext]
 structure AnalyticLFunctionData where
-  /-- The Dirichlet coefficients `a n`; the coefficient at `0` is never read by `LSeries`. -/
+  /-- The Dirichlet coefficients $`a(n)`; the coefficient at $`0` is never read by {name}`LSeries`.
+-/
   coeff : ℕ → ℂ
-  /-- The conductor `N`. -/
+  /-- The conductor $`N`. -/
   conductor : ℕ+
-  /-- The real gamma shifts `μ_j`, each contributing a factor `Γ_ℝ(s + μ_j)`. -/
+  /-- The real gamma shifts $`\mu_j`, each contributing a factor $`\Gamma_{\mathbb{R}}(s + \mu_j)`.
+-/
   gammaR : Multiset ℂ
-  /-- The complex gamma shifts `ν_k`, each contributing a factor `Γ_ℂ(s + ν_k)`. -/
+  /-- The complex gamma shifts $`\nu_k`, each contributing a factor
+  $`\Gamma_{\mathbb{C}}(s + \nu_k)`. -/
   gammaC : Multiset ℂ
-  /-- The root number `ε`. -/
+  /-- The root number $`\varepsilon`. -/
   rootNumber : ℂ
-  /-- The completed function `Λ`; `HasDirichletAgreement` asks that it equal
-  `N^(s/2) γ(s) L(s)` on `Re s > 1`. -/
+  /-- The completed function $`\Lambda`;
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement)}`HasDirichletAgreement`
+  asks that it equal $`N^{s/2} \gamma(s) L(s)` on $`\operatorname{Re} s > 1`. -/
   completed : ℂ → ℂ
-  /-- The intended polar divisor of `Λ`; `HasMeromorphicContinuation` asks that it record the
-  exact pole orders. -/
+  /-- The intended polar divisor of $`\Lambda`;
+  {forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation)}`HasMeromorphicContinuation`
+  asks that it record the exact pole orders. -/
   polarOrder : ℂ →₀ ℕ
 
 namespace AnalyticLFunctionData
@@ -113,13 +143,15 @@ theorem analyticAt_conductor_cpow {g : ℂ → ℂ} {s : ℂ} (hg : AnalyticAt �
     AnalyticAt ℂ (fun z ↦ ((d.conductor : ℕ) : ℂ) ^ g z) s :=
   hg.const_cpow (Or.inl (Nat.cast_ne_zero.mpr d.conductor.ne_zero))
 
-/-- The **degree** `#μ + 2 #ν` of a card: a real gamma shift counts once and a complex gamma
-shift twice, as `Γ_ℂ(s) = Γ_ℝ(s) Γ_ℝ(s + 1)`. -/
+/-- The *degree* $`\#\mu + 2 \#\nu` of a card: a real gamma shift counts once and a complex gamma
+shift twice, as $`\Gamma_{\mathbb{C}}(s) = \Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{R}}(s + 1)`. -/
 def degree : ℕ := d.gammaR.card + 2 * d.gammaC.card
 
 theorem degree_def : d.degree = d.gammaR.card + 2 * d.gammaC.card := (rfl)
 
-/-- The **gamma factor** `γ(s) = ∏_j Γ_ℝ(s + μ_j) ∏_k Γ_ℂ(s + ν_k)` of a card. -/
+/-- The *gamma factor*
+$`\gamma(s) = \prod_j \Gamma_{\mathbb{R}}(s + \mu_j) \prod_k \Gamma_{\mathbb{C}}(s + \nu_k)` of a
+card. -/
 noncomputable def gammaFactor (s : ℂ) : ℂ :=
   (d.gammaR.map fun μ ↦ Gammaℝ (s + μ)).prod * (d.gammaC.map fun ν ↦ Gammaℂ (s + ν)).prod
 
@@ -128,7 +160,7 @@ theorem gammaFactor_def (s : ℂ) :
       (d.gammaR.map fun μ ↦ Gammaℝ (s + μ)).prod * (d.gammaC.map fun ν ↦ Gammaℂ (s + ν)).prod :=
   (rfl)
 
-/-- Every record `d` has a finite norm bound on its real and complex gamma shifts. -/
+/-- Every record {lean}`d` has a finite norm bound on its real and complex gamma shifts. -/
 theorem exists_shift_norm_le :
     ∃ M ≥ 0, (∀ μ ∈ d.gammaR, ‖μ‖ ≤ M) ∧ (∀ ν ∈ d.gammaC, ‖ν‖ ≤ M) := by
   have hnn (m : Multiset ℂ) : ∀ x ∈ m.map norm, (0 : ℝ) ≤ x := by
@@ -144,9 +176,9 @@ theorem exists_shift_norm_le :
   · have h2 := Multiset.single_le_sum (hnn d.gammaC) ‖ν‖ (Multiset.mem_map_of_mem norm hν)
     linarith
 
-/-- The **dual card**: conjugate coefficients, conjugate gamma shifts, conjugate root number, the
-reflected completed function `s ↦ conj Λ(conj s)`, and the conjugate polar divisor. The conductor
-is unchanged. -/
+/-- The *dual card*: conjugate coefficients, conjugate gamma shifts, conjugate root number, the
+reflected completed function $`s \mapsto \overline{\Lambda(\overline{s})}`, and the conjugate polar
+divisor. The conductor is unchanged. -/
 noncomputable def dual : AnalyticLFunctionData where
   coeff n := conj (d.coeff n)
   conductor := d.conductor
@@ -204,33 +236,36 @@ theorem LSeries_dual_coeff (s : ℂ) :
   have hc : d.dual.coeff = star d.coeff := funext fun n ↦ by simp
   simpa [hc, Complex.star_def] using TauCeti.LSeries.LSeries_star d.coeff (conj s)
 
-/-- The conductor power `N ^ (s / 2)` at the conjugate point is the conjugate value. -/
+/-- The conductor power $`N^{s / 2}` at the conjugate point is the conjugate value. -/
 theorem conductor_cpow_conj_div_two (s : ℂ) :
     ((d.conductor : ℕ) : ℂ) ^ (conj s / 2) = conj (((d.conductor : ℕ) : ℂ) ^ (s / 2)) := by
   have hN := TauCeti.ofReal_cpow_conj (d.conductor : ℕ).cast_nonneg (s / 2)
   rwa [Complex.ofReal_natCast, map_div₀, map_ofNat] at hN
 
-/-- **Agreement with a Dirichlet series.** The first coefficient is `1`, the degree is positive,
-and the completed function is `N^(s/2) γ(s) L(a, s)` on the half-plane `Re s > 1`. -/
+/-- *Agreement with a Dirichlet series.* The first coefficient is $`1`, the degree is positive, and
+the completed function is $`N^{s/2} \gamma(s) L(a, s)` on the half-plane $`\operatorname{Re} s > 1`.
+-/
 structure HasDirichletAgreement : Prop where
   coeff_one : d.coeff 1 = 1
   degree_pos : 0 < d.degree
   completed_eq : ∀ s : ℂ, 1 < s.re →
     d.completed s = ((d.conductor : ℕ) : ℂ) ^ (s / 2) * d.gammaFactor s * LSeries d.coeff s
 
-/-- **Meromorphic continuation with exact poles.** The completed function is meromorphic on `ℂ`,
-has a pole of exactly the recorded order at each point of the polar divisor, and is analytic at
-every other point. -/
+/-- *Meromorphic continuation with exact poles.* The completed function is meromorphic on
+$`\mathbb{C}`, has a pole of exactly the recorded order at each point of the polar divisor, and is
+analytic at every other point. -/
 structure HasMeromorphicContinuation : Prop where
   meromorphic : Meromorphic d.completed
   meromorphicOrderAt_eq : ∀ p : ℂ, d.polarOrder p ≠ 0 →
     meromorphicOrderAt d.completed p = (-(d.polarOrder p : ℤ) : WithTop ℤ)
   analyticAt : ∀ p : ℂ, d.polarOrder p = 0 → AnalyticAt ℂ d.completed p
 
-/-- **The functional equation.** The root number has absolute value `1`, the polar divisor is
-symmetric under the reflection `s ↦ 1 - conj s`, and `Λ(s) = ε Λ^∨(1 - s)` at every `s` at which
-neither `s` nor `1 - conj s` is a pole. Here `Λ^∨(1 - s) = conj Λ(1 - conj s)` is the completed
-function of the dual card. -/
+/-- *The functional equation.* The root number has absolute value $`1`, the polar divisor is
+symmetric under the reflection $`s \mapsto 1 - \overline{s}`, and
+$`\Lambda(s) = \varepsilon \Lambda^\vee(1 - s)` at every $`s` at which neither $`s` nor
+{forward_lean}`1 - conj s` is a pole. Here
+$`\Lambda^\vee(1 - s) = \overline{\Lambda(1 - \overline{s})}` is the completed function of the dual
+card. -/
 structure HasFunctionalEquation : Prop where
   norm_rootNumber : ‖d.rootNumber‖ = 1
   polarOrder_one_sub_conj : ∀ s : ℂ, d.polarOrder (1 - conj s) = d.polarOrder s
@@ -292,7 +327,8 @@ theorem HasFunctionalEquation.rootNumber_eq_div (h : d.HasFunctionalEquation) {s
     exact hne heq
   exact (eq_div_iff hden).mpr heq.symm
 
-/-- A functional equation equates the polar order of `d` at `1 - s` with that of `d.dual` at `s`. -/
+/-- A functional equation equates the polar order of {lean}`d` at $`1 - s` with that of
+{lean}`d.dual` at {lean}`s`. -/
 theorem HasFunctionalEquation.polarOrder_one_sub (h : d.HasFunctionalEquation) (s : ℂ) :
     d.polarOrder (1 - s) = d.dual.polarOrder s := by
   rw [dual_polarOrder_apply, ← h.polarOrder_one_sub_conj (conj s), Complex.conj_conj]
@@ -303,16 +339,16 @@ theorem HasFunctionalEquation.polarOrder_neg_one (h : d.HasFunctionalEquation) :
   simpa only [map_ofNat, (by norm_num : (1 : ℂ) - 2 = -1)] using
     h.polarOrder_one_sub_conj 2
 
-/-- Extract the root number at the regular nonzero value at `2`. -/
+/-- Extract the root number at the regular nonzero value at $`2`. -/
 theorem HasFunctionalEquation.rootNumber_eq_div_two (h : d.HasFunctionalEquation)
     (h2 : d.polarOrder 2 = 0) (hne : d.completed 2 ≠ 0) :
     d.rootNumber = d.completed 2 / conj (d.completed (-1)) := by
   simpa only [map_ofNat, (by norm_num : (1 : ℂ) - 2 = -1)] using
     h.rootNumber_eq_div h2 hne
 
-/-- **The functional equation as germs.** If a card satisfies its functional equation off the
-polar loci, then `Λ(z) = ε Λ^∨(1 - z)` on a punctured neighbourhood of every point, poles
-included: the polar divisor is finitely supported, so both polar loci are finite. -/
+/-- *The functional equation as germs.* If a card satisfies its functional equation off the polar
+loci, then $`\Lambda(z) = \varepsilon \Lambda^\vee(1 - z)` on a punctured neighbourhood of every
+point, poles included: the polar divisor is finitely supported, so both polar loci are finite. -/
 theorem HasFunctionalEquation.eventuallyEq (h : d.HasFunctionalEquation) (s : ℂ) :
     d.completed =ᶠ[𝓝[≠] s] fun z ↦ d.rootNumber * d.dual.completed (1 - z) := by
   have hfin : (d.polarOrder.support : Set ℂ).Finite := d.polarOrder.support.finite_toSet
@@ -325,8 +361,8 @@ theorem HasFunctionalEquation.eventuallyEq (h : d.HasFunctionalEquation) (s : �
     Set.mem_preimage, true_and, not_or, not_not] at hz
   exact h.completed_eq z hz.1 hz.2
 
-/-- The functional equation carries the meromorphic order of the dual completed function at `s`
-to that of the completed function at `1 - s`, including at poles. -/
+/-- The functional equation carries the meromorphic order of the dual completed function at
+{lean}`s` to that of the completed function at $`1 - s`, including at poles. -/
 theorem HasFunctionalEquation.meromorphicOrderAt_completed_one_sub
     (h : d.HasFunctionalEquation) (s : ℂ) :
     meromorphicOrderAt d.completed (1 - s) = meromorphicOrderAt d.dual.completed s := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GLn.Padic.Comparison
 public import TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Shimura's generator `T(p, …, p)` in the local Hecke ring of `GL_n`
 
@@ -26,8 +28,8 @@ rational local Hecke ring. This module links the two presentations and so import
 
 ## References
 
-* [J. A. Rhodes and T. R. Shemanske,
-  *Rationality theorems for Hecke operators on GL_n*][rhodes1999], §3.1.
+* \[J. A. Rhodes and T. R. Shemanske,
+  _Rationality theorems for Hecke operators on GL\_n_\]\[rhodes1999\], §3.1.
 -/
 
 public section
@@ -38,9 +40,10 @@ namespace HeckeRing.GLn
 
 variable (n p : ℕ) [Fact p.Prime]
 
-/-- `pLocalSubringPadicEquiv` sends the last Shimura generator `T(p, …, p)`, the element that the
-Laurent presentation `laurentPolynomialRingEquiv` inverts, to the central coset `[K (p I) K]`,
-whose image in the rational local Hecke ring is the unit `padicScalarUnit`. -/
+/-- {name}`pLocalSubringPadicEquiv` sends the last Shimura generator $`T(p, \ldots, p)`, the element
+that the Laurent presentation {forward}`HeckeRing.GLn.laurentPolynomialRingEquiv` inverts, to the
+central coset $`[K (p I) K]`, whose image in the rational local Hecke ring is the unit
+{name}`padicScalarUnit`. -/
 theorem pLocalSubringPadicEquiv_heckeGen_rev_zero [NeZero n] :
     pLocalSubringPadicEquiv n p ⟨heckeGen n p (Fin.rev 0), heckeGen_mem_pLocalSubring n p _⟩ =
       padicScalarElem n p ℤ := by

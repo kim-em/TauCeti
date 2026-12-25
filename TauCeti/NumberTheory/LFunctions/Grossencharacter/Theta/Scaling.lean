@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Theta
 
+set_option doc.verso true
+
 /-!
 # Change of ideal representative for Hecke theta series
 
@@ -15,7 +17,7 @@ Gaussian parameter by the squared absolute value of a generator. For the archime
 series with the constant term removed, the multiplier is the unitary ideal character at the
 principal ideal. This is the change of representative used in Hecke's Mellin formula.
 
-See J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§7–8.
+See J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§7–8.
 -/
 
 public section
@@ -29,8 +31,8 @@ open GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
-/-- Changing an ideal `I` to `(a)I`, for a generator prime to the finite conductor, rescales
-its theta parameters and multiplies the nonconstant part by `χ_f(a) N(a^p)`. -/
+/-- Changing an ideal {lean}`I` to $`(a)I`, for a generator prime to the finite conductor, rescales
+its theta parameters and multiplies the nonconstant part by $`\chi_f(a) N(a^p)`. -/
 theorem heckeTheta_toPrincipalIdeal_mul_sub_heckeEpsilon
     (χ : Grossencharacter K 𝔪) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (a : primeToSubgroup χ.conductor) (y : realSpace K) :
@@ -58,7 +60,7 @@ theorem heckeTheta_toPrincipalIdeal_mul_sub_heckeEpsilon
     archGaussian_mul]
   ring
 
-/-- The multiplier `χ_f(a) N(a^p)` is the unitary ideal character of `(a)` times the
+/-- The multiplier $`\chi_f(a) N(a^p)` is the unitary ideal character of $`(a)` times the
 absolute value of the harmonic polynomial. -/
 theorem finiteCharacterK_mul_harmonicFactor_eq_unitaryPart_idealCharacter_mul_norm
     (χ : Grossencharacter K 𝔪) (a : primeToSubgroup χ.conductor)
@@ -104,9 +106,9 @@ theorem finiteCharacterK_mul_harmonicFactor_eq_unitaryPart_idealCharacter_mul_no
     one_mul]
   exact Units.ne_zero _
 
-/-- For the weighted Hecke theta series minus its constant term, changing `I` to `(a)I`
-rescales the parameters by `|a|_w²` and multiplies the result by the unitary ideal character
-at `(a)`. -/
+/-- For the weighted Hecke theta series minus its constant term, changing {lean}`I` to $`(a)I`
+rescales the parameters by $`|a|_w^2` and multiplies the result by the unitary ideal character
+at $`(a)`. -/
 theorem archWeight_mul_heckeTheta_toPrincipalIdeal_mul_sub_heckeEpsilon
     (χ : Grossencharacter K 𝔪) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (a : primeToSubgroup χ.conductor)

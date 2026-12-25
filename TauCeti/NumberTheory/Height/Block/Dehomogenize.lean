@@ -7,29 +7,35 @@ module
 
 public import TauCeti.NumberTheory.Height.MvPolynomial
 public import TauCeti.RingTheory.MvPolynomial.Block.Dehomogenize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective coefficient heights of block dehomogenizations
 
-On a multihomogeneous polynomial `P` in two-coordinate blocks `κ × Fin 2` of any multidegree
-`e : κ → ℕ`, setting every homogenizing coordinate `X (h, 0)` to `1`
-(`MvPolynomial.blockDehomogenize`) maps the support bijectively onto the support of the
+On a multihomogeneous polynomial $`P` in two-coordinate blocks {forward_lean}`κ × Fin 2` of any
+multidegree $`e : \kappa \to \mathbb{N}`, setting every homogenizing coordinate $`X(h, 0)` to $`1`
+({name}`MvPolynomial.blockDehomogenize`) maps the support bijectively onto the support of the
 dehomogenization without combining terms, so the set of nonzero coefficients is unchanged. Both the
 multiplicative and logarithmic projective coefficient heights are therefore preserved
-(`MvPolynomial.IsMultiHomogeneous.mulHeight_blockDehomogenize`,
-`MvPolynomial.IsMultiHomogeneous.logHeight_blockDehomogenize`).
+({forward}`MvPolynomial.IsMultiHomogeneous.mulHeight_blockDehomogenize`,
+{forward}`MvPolynomial.IsMultiHomogeneous.logHeight_blockDehomogenize`).
 
-The equalities include `P = 0` and require no finiteness assumption on the block index type `κ`.
-Combined with `MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize`, they
-pass coefficient-height bounds from multihomogeneous auxiliary polynomials in projective blocks to
-their affine dehomogenizations.
+The equalities include $`P = 0` and require no finiteness assumption on the block index type
+$`\kappa`. Combined with
+{name (scope := "TauCeti.RingTheory.MvPolynomial.FormIndex.Dehomogenize")}`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize`,
+they pass coefficient-height bounds from multihomogeneous auxiliary polynomials in projective blocks
+to their affine dehomogenizations.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   proof of Lemma 7.5.19.
-* Ralf Stephan, `DiophantineApproximation/GeneralizedRothLemma.lean` in `rwst/Subspace-Theorems`,
-  commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* Ralf Stephan,
+  [DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  09835cb23557ae5ae0cf55a9c4ab9055f5d60338 (Apache 2.0).
 -/
 
 public section
@@ -38,8 +44,8 @@ namespace MvPolynomial
 
 variable {K κ : Type*} [Field K] [Height.AdmissibleAbsValues K] [DecidableEq κ]
 
-/-- On a multihomogeneous polynomial `P` in two-coordinate blocks, `blockDehomogenize` preserves
-the set of nonzero coefficients and therefore preserves `mulHeight`. -/
+/-- On a multihomogeneous polynomial {lean}`P` in two-coordinate blocks, {name}`blockDehomogenize`
+preserves the set of nonzero coefficients and therefore preserves {name}`mulHeight`. -/
 -- Cannot be `@[simp]` because `e` cannot be inferred by `simp` (`simpNF`).
 theorem IsMultiHomogeneous.mulHeight_blockDehomogenize {e : κ → ℕ}
     {P : MvPolynomial (κ × Fin 2) K} (hP : IsMultiHomogeneous e P) :
@@ -56,8 +62,8 @@ theorem IsMultiHomogeneous.mulHeight_blockDehomogenize {e : κ → ℕ}
 grind_pattern IsMultiHomogeneous.mulHeight_blockDehomogenize =>
   IsMultiHomogeneous e P, (blockDehomogenize P).mulHeight
 
-/-- On a multihomogeneous polynomial `P` in two-coordinate blocks, `blockDehomogenize` preserves
-`logHeight`. -/
+/-- On a multihomogeneous polynomial {lean}`P` in two-coordinate blocks, {name}`blockDehomogenize`
+preserves {name}`logHeight`. -/
 -- Cannot be `@[simp]` because `e` cannot be inferred by `simp` (`simpNF`).
 theorem IsMultiHomogeneous.logHeight_blockDehomogenize {e : κ → ℕ}
     {P : MvPolynomial (κ × Fin 2) K} (hP : IsMultiHomogeneous e P) :

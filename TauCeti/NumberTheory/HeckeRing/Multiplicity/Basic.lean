@@ -6,31 +6,35 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.NumberTheory.HeckeRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: the multiplicity function
 
-Shimura's multiplicity (Proposition 3.2 of [Shimura][shimura1971]) counts, for double cosets
-`Γ₁gΓ₂`, `Γ₂hΓ₃` and `Γ₁dΓ₃`, the pairs of left-coset representatives `(σᵢ, τⱼ)` with
-`σᵢ g τⱼ h Γ₃ = d Γ₃`. These natural numbers are the structure constants of the Hecke product
-defined in later files: the diagonal case `Γ₁ = Γ₂ = Γ₃` gives the multiplication of the Hecke
-ring, and the general case gives the composition of Hecke coset modules between different
-levels. This file defines the multiplicity, the map `mulMap` sending a pair of representatives
-to the mixed double coset of their product, and the uniqueness lemmas for the fibres of the
-multiplicity.
+Shimura's multiplicity (Proposition 3.2 of {cite "shimura1971"}[Shimura]) counts, for double cosets
+$`\Gamma_1 g \Gamma_2`, $`\Gamma_2 h \Gamma_3` and $`\Gamma_1 d \Gamma_3`, the pairs of left-coset
+representatives $`(\sigma_i, \tau_j)` with $`\sigma_i g \tau_j h \Gamma_3 = d \Gamma_3`. These
+natural numbers are the structure constants of the Hecke product defined in later files: the
+diagonal case $`\Gamma_1 = \Gamma_2 = \Gamma_3` gives the multiplication of the Hecke ring, and the
+general case gives the composition of Hecke coset modules between different levels. This file
+defines the multiplicity, the map {forward (full := HeckeCoset.mulMap)}`mulMap` sending a pair of
+representatives to the mixed double coset of their product, and the uniqueness lemmas for the fibres
+of the multiplicity.
 
 Vendored from mathlib4 PR
 [#41254](https://github.com/leanprover-community/mathlib4/pull/41254) (Chris Birkbeck).
 
 ## Main definitions
 
-* `DoubleCoset.multiplicity`: Shimura's multiplicity, a natural number structure constant.
-* `HeckeCoset.mulMap`: the double coset `H₁ (σᵢ g₁ τⱼ g₂) H₃` of a pair of coset
-  representatives.
+* {forward}`DoubleCoset.multiplicity`: Shimura's multiplicity, a natural number structure constant.
+* {forward}`HeckeCoset.mulMap`: the double coset $`H_1 (\sigma_i g_1 \tau_j g_2) H_3` of a pair of
+  coset representatives.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971]
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic functions_]
 -/
 
 public section
@@ -42,7 +46,8 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G]
 
-/-- The decomposition quotient collapses when `Γ₁` lies in the conjugate `gΓ₂g⁻¹`. -/
+/-- The decomposition quotient collapses when {lean}`Γ₁` lies in the conjugate $`g \Gamma_2 g^{-1}`.
+-/
 lemma subsingleton_decompQuotient {Γ₁ Γ₂ : Subgroup G} {g : G}
     (h : Γ₁ ≤ ConjAct.toConjAct g • Γ₂) : Subsingleton (DecompQuotient Γ₁ Γ₂ g) := by
   -- unfold the reducible `DecompQuotient` so the subgroup rewrite below applies
@@ -50,33 +55,35 @@ lemma subsingleton_decompQuotient {Γ₁ Γ₂ : Subgroup G} {g : G}
   rw [Subgroup.subgroupOf_eq_top.mpr h]
   exact QuotientGroup.subsingleton_quotient_top
 
-/-- The diagonal decomposition quotient of an element of `Γ` is a singleton. -/
+/-- The diagonal decomposition quotient of an element of {lean}`Γ` is a singleton. -/
 lemma subsingleton_decompQuotient_of_mem {Γ : Subgroup G} {g : G} (hg : g ∈ Γ) :
     Subsingleton (DecompQuotient Γ Γ g) :=
   subsingleton_decompQuotient
     (Subgroup.conjAct_pointwise_smul_eq_self (Subgroup.le_normalizer hg)).ge
 
-/-- For a normal subgroup `Γ` every diagonal decomposition quotient is a singleton, since
-`Γ ∩ gΓg⁻¹ = Γ`. -/
+/-- For a normal subgroup {lean}`Γ` every diagonal decomposition quotient is a singleton, since
+$`\Gamma \cap g \Gamma g^{-1} = \Gamma`. -/
 instance subsingleton_decompQuotient_of_normal {Γ : Subgroup G} [Γ.Normal] (g : G) :
     Subsingleton (DecompQuotient Γ Γ g) :=
   subsingleton_decompQuotient (Subgroup.Normal.conjAct ‹_› _).ge
 
-/-- Shimura's multiplicity (Proposition 3.2 of [Shimura][shimura1971]): the number of pairs
-`(i, j)` of coset representatives such that `σᵢ g τⱼ h Γ₃ = d Γ₃`. The diagonal case
-`Γ₁ = Γ₂ = Γ₃` gives the structure constants of the Hecke ring.
+/-- Shimura's multiplicity (Proposition 3.2 of {cite "shimura1971"}[Shimura]): the number of pairs
+$`(i, j)` of coset representatives such that $`\sigma_i g \tau_j h \Gamma_3 = d \Gamma_3`. The
+diagonal case $`\Gamma_1 = \Gamma_2 = \Gamma_3` gives the structure constants of the Hecke ring.
 
-On an infinite fibre `Nat.card` returns `0` — the standard junk-value convention, as for
-`Module.finrank`. For a Hecke triple the decomposition quotients are finite (the
-`IsHeckeTriple` instances provide `Fintype`), which is the only case the theory uses: the
-support results assume finite decomposition quotients, while the identity-coset results
-(`Multiplicity/Unit.lean`) prove their fibres are singletons directly and need no finiteness. -/
+On an infinite fibre {name}`Nat.card` returns $`0` — the standard junk-value convention, as for
+{name (scope := "TauCeti.RingTheory.RootsOfUnity.PadicTateTwist")}`Module.finrank`. For a Hecke
+triple the decomposition quotients are finite (the {name}`IsHeckeTriple` instances provide
+{name}`Fintype`), which is the only case the theory uses: the support results assume finite
+decomposition quotients, while the identity-coset results
+({module -checked}`TauCeti.NumberTheory.HeckeRing.Multiplicity.Unit`) prove their fibres are
+singletons directly and need no finiteness. -/
 noncomputable def multiplicity (Γ₁ Γ₂ Γ₃ : Subgroup G) (g h d : G) : ℕ :=
   Nat.card {p : DecompQuotient Γ₁ Γ₂ g × DecompQuotient Γ₂ Γ₃ h |
     ((p.1.out : G) * g * ((p.2.out : G) * h) : G ⧸ Γ₃) = (d : G ⧸ Γ₃)}
 
 /-- The defining formula of the multiplicity: the characterisation through which all
-computations with `multiplicity` go, keeping the definition itself opaque. -/
+computations with {name}`multiplicity` go, keeping the definition itself opaque. -/
 theorem multiplicity_def (Γ₁ Γ₂ Γ₃ : Subgroup G) (g h d : G) :
     multiplicity Γ₁ Γ₂ Γ₃ g h d =
       Nat.card {p : DecompQuotient Γ₁ Γ₂ g × DecompQuotient Γ₂ Γ₃ h |
@@ -95,9 +102,9 @@ lemma snd_eq_of_fst_eq {Γ₁ Γ₂ Γ₃ : Subgroup G} {g h d : G} {i : DecompQ
   rw [QuotientGroup.eq] at h ⊢
   simpa [mul_assoc] using h
 
-/-- **A first factor that does not split forces multiplicity at most one.** When `Γ₁ g Γ₂`
-consists of a single left coset, no double coset occurs more than once in the product, for any
-`h` and `d`.
+/-- *A first factor that does not split forces multiplicity at most one.* When
+$`\Gamma_1 g \Gamma_2` consists of a single left coset, no double coset occurs more than once in the
+product, for any {lean}`h` and {lean}`d`.
 
 No finiteness hypothesis is needed, in particular none on the second decomposition quotient. -/
 lemma multiplicity_le_one_of_subsingleton {Γ₁ Γ₂ Γ₃ : Subgroup G} {g h d : G}
@@ -115,7 +122,7 @@ lemma multiplicity_le_one_of_subsingleton {Γ₁ Γ₂ Γ₃ : Subgroup G} {g h 
   exact Finite.card_le_one_iff_subsingleton.mpr hfib
 
 /-- When the common second component of two pairs in the fibre of the multiplicity satisfies
-`τⱼ h ∈ Γ₂`, the first components agree. -/
+$`\tau_j h \in \Gamma_2`, the first components agree. -/
 lemma fst_eq_of_mul_snd_mem {Γ₁ Γ₂ : Subgroup G} {g h d : G} {i₁ i₂ : DecompQuotient Γ₁ Γ₂ g}
     {j : DecompQuotient Γ₂ Γ₂ h} (hj : (j.out : G) * h ∈ Γ₂)
     (h₁ : ((i₁.out : G) * g * ((j.out : G) * h) : G ⧸ Γ₂) = (d : G ⧸ Γ₂))
@@ -132,9 +139,9 @@ open DoubleCoset
 
 variable {G : Type*} [Group G] {Δ : Submonoid G}
 
-/-- The map sending a pair of coset representatives `(σᵢ, τⱼ)` to the mixed double coset
-`H₁ (σᵢ g₁ τⱼ g₂) H₃` of their product, from bare containments `H₁ ≤ Δ` and `H₂ ≤ Δ`; the
-Hecke-triple wrapper is `mulMap`. -/
+/-- The map sending a pair of coset representatives $`(\sigma_i, \tau_j)` to the mixed double coset
+$`H_1 (\sigma_i g_1 \tau_j g_2) H_3` of their product, from bare containments $`H_1 \le \Delta` and
+$`H_2 \le \Delta`; the Hecke-triple wrapper is {forward}`mulMap`. -/
 noncomputable def mulMapOf {H₁ H₂ : Subgroup G} (h₁ : H₁.toSubmonoid ≤ Δ)
     (h₂ : H₂.toSubmonoid ≤ Δ) (H₃ : Subgroup G) (g₁ g₂ : Δ)
     (p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)) : HeckeCoset Δ H₁ H₃ :=
@@ -142,13 +149,13 @@ noncomputable def mulMapOf {H₁ H₂ : Subgroup G} (h₁ : H₁.toSubmonoid ≤
     Δ.mul_mem (Δ.mul_mem (h₁ p.1.out.property) g₁.property) (Δ.mul_mem
         (h₂ p.2.out.property) g₂.property)⟩
 
-/-- The map sending a pair of coset representatives `(σᵢ, τⱼ)` to the mixed double coset
-`H₁ (σᵢ g₁ τⱼ g₂) H₃` of their product: the Hecke-triple form of `mulMapOf`. -/
+/-- The map sending a pair of coset representatives $`(\sigma_i, \tau_j)` to the mixed double coset
+$`H_1 (\sigma_i g_1 \tau_j g_2) H_3` of their product: the Hecke-triple form of {name}`mulMapOf`. -/
 noncomputable def mulMap (H₁ H₂ H₃ : Subgroup G) [IsHeckeTriple Δ H₁ H₂] (g₁ g₂ : Δ)
     (p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)) : HeckeCoset Δ H₁ H₃ :=
   mulMapOf (IsHeckeTriple.left_le (H₂ := H₂)) (IsHeckeTriple.right_le (H₁ := H₁)) H₃ g₁ g₂ p
 
-/-- `mulMap` is `mulMapOf` at the containments provided by the Hecke triple. -/
+/-- {name}`mulMap` is {name}`mulMapOf` at the containments provided by the Hecke triple. -/
 theorem mulMap_eq_mulMapOf (H₁ H₂ H₃ : Subgroup G) [IsHeckeTriple Δ H₁ H₂] (g₁ g₂ : Δ)
     (p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)) :
     mulMap H₁ H₂ H₃ g₁ g₂ p =
@@ -156,8 +163,8 @@ theorem mulMap_eq_mulMapOf (H₁ H₂ H₃ : Subgroup G) [IsHeckeTriple Δ H₁ 
         H₃ g₁ g₂ p :=
   (rfl)
 
-/-- The value of `mulMapOf` on a pair of representatives, as an explicit `mk`: the
-characterisation through which computations with `mulMapOf` go, keeping the definition itself
+/-- The value of {name}`mulMapOf` on a pair of representatives, as an explicit {name}`mk`: the
+characterisation through which computations with {name}`mulMapOf` go, keeping the definition itself
 opaque. -/
 theorem mulMapOf_eq_mk {H₁ H₂ : Subgroup G} (h₁ : H₁.toSubmonoid ≤ Δ)
     (h₂ : H₂.toSubmonoid ≤ Δ) (H₃ : Subgroup G) (g₁ g₂ : Δ)
@@ -168,8 +175,8 @@ theorem mulMapOf_eq_mk {H₁ H₂ : Subgroup G} (h₁ : H₁.toSubmonoid ≤ Δ)
             (h₂ p.2.out.property) g₂.property)⟩ :=
   (rfl)
 
-/-- The value of `mulMap` on a pair of representatives: the Hecke-triple form of
-`mulMapOf_eq_mk`. -/
+/-- The value of {name}`mulMap` on a pair of representatives: the Hecke-triple form of
+{name}`mulMapOf_eq_mk`. -/
 theorem mulMap_eq_mk (H₁ H₂ H₃ : Subgroup G) [IsHeckeTriple Δ H₁ H₂] (g₁ g₂ : Δ)
     (p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)) :
     mulMap H₁ H₂ H₃ g₁ g₂ p =
@@ -178,10 +185,10 @@ theorem mulMap_eq_mk (H₁ H₂ H₃ : Subgroup G) [IsHeckeTriple Δ H₁ H₂] 
           (Δ.mul_mem (IsHeckeTriple.mem_of_mem_right H₁ p.2.out.property) g₂.property)⟩ :=
   mulMapOf_eq_mk _ _ H₃ g₁ g₂ p
 
-/-- **A factorisation `σᵢ g₁ τⱼ g₂ = l d r` with `l ∈ H₁` and `r ∈ H₃` names the double coset
-of the product**, from bare containments. This is the shape a structure-constant computation
-arrives at: the product of two representatives is rearranged until the intended representative
-`d` stands alone between a left factor and a right factor. -/
+/-- *A factorisation $`\sigma_i g_1 \tau_j g_2 = l d r` with $`l \in H_1` and $`r \in H_3` names the
+double coset of the product*, from bare containments. This is the shape a structure-constant
+computation arrives at: the product of two representatives is rearranged until the intended
+representative {lean}`d` stands alone between a left factor and a right factor. -/
 lemma mulMapOf_eq_of_eq_mul_mul {H₁ H₂ H₃ : Subgroup G} {h₁ : H₁.toSubmonoid ≤ Δ}
     {h₂ : H₂.toSubmonoid ≤ Δ} {g₁ g₂ d : Δ}
     {p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)} {l r : G}
@@ -191,8 +198,8 @@ lemma mulMapOf_eq_of_eq_mul_mul {H₁ H₂ H₃ : Subgroup G} {h₁ : H₁.toSub
   (mulMapOf_eq_mk h₁ h₂ H₃ g₁ g₂ p).trans
     (HeckeCoset.mk_eq_mk_of_mem (DoubleCoset.mem_doubleCoset.mpr ⟨l, hl, r, hr, h⟩))
 
-/-- A factorisation `σᵢ g₁ τⱼ g₂ = l d r` with `l ∈ H₁` and `r ∈ H₃` names the double coset of
-the product: the Hecke-triple form of `mulMapOf_eq_of_eq_mul_mul`. -/
+/-- A factorisation $`\sigma_i g_1 \tau_j g_2 = l d r` with $`l \in H_1` and $`r \in H_3` names the
+double coset of the product: the Hecke-triple form of {name}`mulMapOf_eq_of_eq_mul_mul`. -/
 lemma mulMap_eq_of_eq_mul_mul {H₁ H₂ H₃ : Subgroup G} [IsHeckeTriple Δ H₁ H₂] {g₁ g₂ d : Δ}
     {p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)} {l r : G}
     (hl : l ∈ H₁) (hr : r ∈ H₃)
@@ -200,8 +207,8 @@ lemma mulMap_eq_of_eq_mul_mul {H₁ H₂ H₃ : Subgroup G} [IsHeckeTriple Δ H�
     mulMap H₁ H₂ H₃ g₁ g₂ p = mk H₁ H₃ d :=
   mulMapOf_eq_of_eq_mul_mul hl hr h
 
-/-- If `σᵢ g₁ τⱼ g₂ H₃ = d H₃` then the double coset of `σᵢ g₁ τⱼ g₂` equals that of `d`,
-from bare containments. -/
+/-- If $`\sigma_i g_1 \tau_j g_2 H_3 = d H_3` then the double coset of $`\sigma_i g_1 \tau_j g_2`
+equals that of {lean}`d`, from bare containments. -/
 lemma mulMapOf_eq_of_mk_eq {H₁ H₂ H₃ : Subgroup G} {h₁ : H₁.toSubmonoid ≤ Δ}
     {h₂ : H₂.toSubmonoid ≤ Δ} {g₁ g₂ d : Δ}
     {p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)}
@@ -211,17 +218,17 @@ lemma mulMapOf_eq_of_mk_eq {H₁ H₂ H₃ : Subgroup G} {h₁ : H₁.toSubmonoi
   exact mulMapOf_eq_of_eq_mul_mul H₁.one_mem (H₃.inv_mem h)
     (by rw [one_mul, mul_inv_rev, inv_inv, mul_inv_cancel_left])
 
-/-- If `σᵢ g₁ τⱼ g₂ H₃ = d H₃` then the double coset of `σᵢ g₁ τⱼ g₂` equals that of `d`:
-the Hecke-triple form of `mulMapOf_eq_of_mk_eq`. -/
+/-- If $`\sigma_i g_1 \tau_j g_2 H_3 = d H_3` then the double coset of $`\sigma_i g_1 \tau_j g_2`
+equals that of {lean}`d`: the Hecke-triple form of {name}`mulMapOf_eq_of_mk_eq`. -/
 lemma mulMap_eq_of_mk_eq {H₁ H₂ H₃ : Subgroup G} [IsHeckeTriple Δ H₁ H₂] {g₁ g₂ d : Δ}
     {p : DecompQuotient H₁ H₂ (g₁ : G) × DecompQuotient H₂ H₃ (g₂ : G)}
     (h : ((p.1.out : G) * g₁ * ((p.2.out : G) * g₂) : G ⧸ H₃) = ((d : G) : G ⧸ H₃)) :
     mulMap H₁ H₂ H₃ g₁ g₂ p = mk H₁ H₃ d :=
   mulMapOf_eq_of_mk_eq h
 
-/-- **If the product set of two double cosets lies in the double coset of `d`, so does every
-product of coset representatives**, from bare containments: `mulMapOf` is constant with value
-the double coset of `d`. -/
+/-- *If the product set of two double cosets lies in the double coset of {lean}`d`, so does every
+product of coset representatives*, from bare containments: {name}`mulMapOf` is constant with value
+the double coset of {lean}`d`. -/
 theorem mulMapOf_eq_of_mul_subset_doubleCoset {H₁ H₂ H₃ : Subgroup G}
     {h₁ : H₁.toSubmonoid ≤ Δ} {h₂ : H₂.toSubmonoid ≤ Δ} {g₁ g₂ d : Δ}
     (hd : doubleCoset (g₁ : G) H₁ H₂ * doubleCoset (g₂ : G) H₂ H₃ ⊆ doubleCoset (d : G) H₁ H₃)
@@ -231,9 +238,9 @@ theorem mulMapOf_eq_of_mul_subset_doubleCoset {H₁ H₂ H₃ : Subgroup G}
     (mem_doubleCoset.mpr ⟨p.1.out, p.1.out.property, 1, H₂.one_mem, (mul_one _).symm⟩)
     (mem_doubleCoset.mpr ⟨p.2.out, p.2.out.property, 1, H₃.one_mem, (mul_one _).symm⟩)
 
-/-- If the product set of two double cosets lies in the double coset of `d`, so does every
+/-- If the product set of two double cosets lies in the double coset of {lean}`d`, so does every
 product of coset representatives: the Hecke-triple form of
-`mulMapOf_eq_of_mul_subset_doubleCoset`. -/
+{name}`mulMapOf_eq_of_mul_subset_doubleCoset`. -/
 theorem mulMap_eq_of_mul_subset_doubleCoset {H₁ H₂ H₃ : Subgroup G} [IsHeckeTriple Δ H₁ H₂]
     {g₁ g₂ d : Δ}
     (hd : doubleCoset (g₁ : G) H₁ H₂ * doubleCoset (g₂ : G) H₂ H₃ ⊆ doubleCoset (d : G) H₁ H₃)

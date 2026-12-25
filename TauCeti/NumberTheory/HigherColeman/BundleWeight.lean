@@ -10,41 +10,50 @@ public import TauCeti.NumberTheory.HigherColeman.Weight
 import TauCeti.GroupTheory.Coxeter.LongestElement
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bundle weights of the strata
 
-Let `J` be a set of simple roots, with Levi subgroup `M`, Levi Weyl group `W_M` and longest
-element `w₀,M` of `W_M`, and let `w ∈ ^MW` be a Kostant representative, the minimal element of its
-coset `W_M w`. To a weight `ν` of the torus, higher Coleman theory attaches on the stratum `w` the
-bundle weight `κ_w(ν) = -w₀,M w (ν + ρ) - ρ` (`TauCeti.stratumBundleWeight`). This file says when
-two of these weights are equal, and proves the three properties of them that the cohomological
-weight dictionary relies on.
+Let $`J` be a set of simple roots, with Levi subgroup $`M`, Levi Weyl group $`W_M` and longest
+element $`w_0,M` of $`W_M`, and let $`w \in {}^M W` be a Kostant representative, the minimal element
+of its coset $`W_M w`. To a weight $`\nu` of the torus, higher Coleman theory attaches on the
+stratum $`w` the bundle weight $`\kappa_w(\nu) = -w_0,M w (\nu + \rho) - \rho`
+({name}`TauCeti.stratumBundleWeight`). This file says when two of these weights are equal, and
+proves the three properties of them that the cohomological weight dictionary relies on.
 
-* **`κ_w(ν)` is dominant for `M`** when `ν` is dominant: `w₀,M` sends a simple root `αⱼ` of `M`
-  to the negative of a positive root of `M`, which `w⁻¹` keeps positive, so `⟨κ_w(ν) + ρ, αⱼ^∨⟩`
-  is the pairing of `ν + ρ` with a positive coroot, at least `1`.
-* **`w` is the only stratum compatible with `κ_w(ν)`** for the `+` supports, `C_{κ_w(ν)}⁺ = {w}`,
-  when `ν + ρ` is strictly dominant.
-* **Serre duality** is `κ_w(ν)^∨ = w (ν + ρ) - ρ = κ_{w₀,M w w₀}(-w₀ ν)`, the dot action of `w`
-  on `ν`, where `w₀` is the longest element of `W`.
+* *$`\kappa_w(\nu)` is dominant for $`M`* when $`\nu` is dominant: $`w_0,M` sends a simple root
+  $`\alpha_j` of $`M` to the negative of a positive root of $`M`, which $`w^{-1}` keeps positive, so
+  $`\langle \kappa_w(\nu) + \rho, \alpha_j^\vee \rangle` is the pairing of $`\nu + \rho` with a
+  positive coroot, at least $`1`.
+* *$`w` is the only stratum compatible with $`\kappa_w(\nu)`* for the $`+` supports,
+  $`C_{\kappa_w(\nu)}^+ = \{w\}`, when $`\nu + \rho` is strictly dominant.
+* *Serre duality* is $`\kappa_w(\nu)^\vee = w(\nu + \rho) - \rho = \kappa_{w_0,M w w_0}(-w_0 \nu)`,
+  the dot action of $`w` on $`\nu`, where $`w_0` is the longest element of $`W`.
 
-For all `w, w' ∈ W`, `κ_w(ν) = κ_{w'}(ν')` exactly when `w⁻¹ w'` sends `ν'` to `ν` for the dot
-action. So two strata `w, w'` give `ν` the same bundle weight exactly when `w⁻¹ w'` fixes `ν`.
+For all $`w, w' \in W`, $`\kappa_w(\nu) = \kappa_{w'}(\nu')` exactly when $`w^{-1} w'` sends $`\nu'`
+to $`\nu` for the dot action. So two strata $`w, w'` give $`\nu` the same bundle weight exactly when
+$`w^{-1} w'` fixes $`\nu`.
 
 ## Main results
 
-* `TauCeti.stratumBundleWeight_eq_stratumBundleWeight_iff`: when `κ_w(ν) = κ_{w'}(ν')`.
-* `TauCeti.coroot'_stratumBundleWeight_nonneg`: `κ_w(ν)` is dominant for the Levi subgroup.
-* `TauCeti.plusCompatibleStrata_eq_singleton`: `C_κ⁺ = {w}` when `ν_w(κ) + ρ` is strictly
-  dominant.
-* `TauCeti.plusCompatibleStrata_stratumBundleWeight`: `C_{κ_w(ν)}⁺ = {w}`.
-* `TauCeti.serreDualWeight_stratumBundleWeight`: `κ_w(ν)^∨ = w (ν + ρ) - ρ`.
-* `TauCeti.stratumBundleWeight_mul_mul_longestElement`: `κ_{w₀,M w w₀}(-w₀ ν) = w (ν + ρ) - ρ`.
+* {forward}`TauCeti.stratumBundleWeight_eq_stratumBundleWeight_iff`: when
+  $`\kappa_w(\nu) = \kappa_{w'}(\nu')`.
+* {forward}`TauCeti.coroot'_stratumBundleWeight_nonneg`: $`\kappa_w(\nu)` is dominant for the Levi
+  subgroup.
+* {forward}`TauCeti.plusCompatibleStrata_eq_singleton`: $`C_\kappa^+ = \{w\}` when
+  $`\nu_w(\kappa) + \rho` is strictly dominant.
+* {forward}`TauCeti.plusCompatibleStrata_stratumBundleWeight`: $`C_{\kappa_w(\nu)}^+ = \{w\}`.
+* {forward}`TauCeti.serreDualWeight_stratumBundleWeight`:
+  $`\kappa_w(\nu)^\vee = w(\nu + \rho) - \rho`.
+* {forward}`TauCeti.stratumBundleWeight_mul_mul_longestElement`:
+  $`\kappa_{w_0,M w w_0}(-w_0 \nu) = w (\nu + \rho) - \rho`.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, §1.1 and §5.11.
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, §1.1 and §5.11.
 -/
 
 public section
@@ -59,9 +68,9 @@ variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommG
 
 /-! ### Equality of bundle weights -/
 
-/-- **Equality of bundle weights**: `κ_w(ν) = κ_{w'}(ν')` exactly when `w⁻¹ w'` sends `ν'` to `ν`
-for the dot action. In particular `w` and `w'` give `ν` the same bundle weight exactly when
-`w⁻¹ w'` fixes `ν`. -/
+/-- *Equality of bundle weights*: $`\kappa_w(\nu) = \kappa_{w'}(\nu')` exactly when $`w^{-1} w'`
+sends {lean}`ν'` to {lean}`ν` for the dot action. In particular {lean}`w` and {lean}`w'` give
+{lean}`ν` the same bundle weight exactly when $`w^{-1} w'` fixes {lean}`ν`. -/
 theorem stratumBundleWeight_eq_stratumBundleWeight_iff {w w' : P.weylGroup} {ν ν' : M} :
     stratumBundleWeight P b w₀ w ν = stratumBundleWeight P b w₀ w' ν' ↔
       dotAction P b (w⁻¹ * w') ν' = ν := by
@@ -76,9 +85,9 @@ section SerreDual
 
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **Twisting a stratum by the longest elements** gives the dot action:
-`κ_{w₀,M w w₀}(-w₀ ν) = w (ν + ρ) - ρ`, for an involution `w₀,M` and the longest element `w₀` of
-the Weyl group. -/
+/-- *Twisting a stratum by the longest elements* gives the dot action:
+$`\kappa_{w_0,M w w_0}(-w_0 \nu) = w (\nu + \rho) - \rho`, for an involution $`w_0,M` and the
+longest element {lean}`w₀` of the Weyl group. -/
 theorem stratumBundleWeight_mul_mul_longestElement (h₀ : w₀ * w₀ = 1) (w : P.weylGroup)
     (ν : M) :
     stratumBundleWeight P b w₀ (w₀ * w * longestElement P b) (-(longestElement P b • ν)) =
@@ -95,8 +104,9 @@ variable (hw₀ : w₀ ∈ (weylCoxeterSystem P b).parabolic J)
     (weylCoxeterSystem P b).length v ≤ (weylCoxeterSystem P b).length w₀)
 
 include hw₀ hmax in
-/-- **The Serre dual of a bundle weight is the dot action**: `κ_w(ν)^∨ = w (ν + ρ) - ρ`, for
-`w₀,M` the longest element of the Levi Weyl group. -/
+/-- *The Serre dual of a bundle weight is the dot action*:
+$`\kappa_w(\nu)^\vee = w(\nu + \rho) - \rho`, for $`w_0,M` the longest element of the Levi Weyl
+group. -/
 theorem serreDualWeight_stratumBundleWeight (w : P.weylGroup) (ν : M) :
     serreDualWeight P b J w₀ (stratumBundleWeight P b w₀ w ν) = dotAction P b w ν := by
   have h := serreDualWeight_add_weylVector hw₀ hmax (stratumBundleWeight P b w₀ w ν)
@@ -119,9 +129,11 @@ variable [LinearOrder R] [IsStrictOrderedRing R] [P.IsCrystallographic] [P.IsRed
   (hν : ν ∈ dominantChamber P b)
 
 include hw₀ hmax hw hν in
-/-- **`κ_w(ν) + ρ` is strictly dominant for the Levi subgroup, with integral margin**: for a
-Kostant representative `w` and a dominant `ν`, `⟨κ_w(ν) + ρ, αⱼ^∨⟩ ≥ 1` for every simple root `αⱼ`
-of `J`. It is the pairing of `ν + ρ` with the coroot of the positive root `-w⁻¹ w₀,M αⱼ`. -/
+/-- *$`\kappa_w(\nu) + \rho` is strictly dominant for the Levi subgroup, with integral margin*: for
+a Kostant representative {lean}`w` and a dominant {lean}`ν`,
+$`\langle \kappa_w(\nu) + \rho, \alpha_j^\vee \rangle \ge 1` for every simple root $`\alpha_j` of
+{lean}`J`. It is the pairing of $`\nu + \rho` with the coroot of the positive root
+$`-w^{-1} w_0,M \alpha_j`. -/
 theorem one_le_coroot'_stratumBundleWeight_add_weylVector {j : b.support} (hj : j ∈ J) :
     1 ≤ P.coroot' j (stratumBundleWeight P b w₀ w ν + weylVector P b) := by
   let := P.indexNeg
@@ -151,8 +163,9 @@ theorem one_le_coroot'_stratumBundleWeight_add_weylVector {j : b.support} (hj : 
   linarith
 
 include hw₀ hmax hw hν in
-/-- **`κ_w(ν)` is dominant for the Levi subgroup**: for a Kostant representative `w` and a
-dominant `ν`, `⟨κ_w(ν), αⱼ^∨⟩ ≥ 0` for every simple root `αⱼ` of `J`. -/
+/-- *$`\kappa_w(\nu)` is dominant for the Levi subgroup*: for a Kostant representative {lean}`w` and
+a dominant {lean}`ν`, $`\langle \kappa_w(\nu), \alpha_j^\vee \rangle \ge 0` for every simple root
+$`\alpha_j` of {lean}`J`. -/
 theorem coroot'_stratumBundleWeight_nonneg {j : b.support} (hj : j ∈ J) :
     0 ≤ P.coroot' j (stratumBundleWeight P b w₀ w ν) := by
   have h := one_le_coroot'_stratumBundleWeight_add_weylVector hw₀ hmax hw hν hj
@@ -168,8 +181,8 @@ section Compatible
 variable [LinearOrder R] [IsStrictOrderedRing R] [P.IsCrystallographic] [P.IsReduced]
   {w : P.weylGroup}
 
-/-- **The compatible stratum, read off the torus weight**: for a Kostant representative `w` with
-`ν_w(κ) + ρ` strictly dominant, `C_κ⁺ = {w}`. -/
+/-- *The compatible stratum, read off the torus weight*: for a Kostant representative {lean}`w` with
+$`\nu_w(\kappa) + \rho` strictly dominant, $`C_\kappa^+ = \{w\}`. -/
 theorem plusCompatibleStrata_eq_singleton
     (hw : (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹) {κ : M}
     (hκ : stratumTorusWeight P b w₀ w κ + weylVector P b ∈ openDominantChamber P b) :
@@ -184,8 +197,9 @@ theorem plusCompatibleStrata_eq_singleton
   exact Set.eq_singleton_iff_unique_mem.mpr
     ⟨hmem, fun _ hw' ↦ plusCompatibleStrata_subsingleton hreg hw' hmem⟩
 
-/-- **The stratum `w` is the only one compatible with `κ_w(ν)`**: for an involution `w₀,M`, a
-Kostant representative `w` and a strictly dominant `ν + ρ`, `C_{κ_w(ν)}⁺ = {w}`. -/
+/-- *The stratum {lean}`w` is the only one compatible with $`\kappa_w(\nu)`*: for an involution
+$`w_0,M`, a Kostant representative {lean}`w` and a strictly dominant $`\nu + \rho`,
+$`C_{\kappa_w(\nu)}^+ = \{w\}`. -/
 theorem plusCompatibleStrata_stratumBundleWeight (h₀ : w₀ * w₀ = 1)
     (hw : (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹) {ν : M}
     (hν : ν + weylVector P b ∈ openDominantChamber P b) :

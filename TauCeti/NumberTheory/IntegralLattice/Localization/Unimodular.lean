@@ -13,41 +13,45 @@ import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of unimodular localizations at odd primes
 
 When the signed determinants of two integral lattices are units at an odd prime, their integral
-localizations are isometric exactly when they have equal ranks and their determinants agree
-modulo squares in `ℤ_p`. Global unimodularity is unnecessary: the hypotheses concern the local
-determinants alone. The isometry preserves the actual integral forms on `ℤ_p ⊗[ℤ] L`.
+localizations are isometric exactly when they have equal ranks and their determinants agree modulo
+squares in $`\mathbb{Z}_p`. Global unimodularity is unnecessary: the hypotheses concern the local
+determinants alone. The isometry preserves the actual integral forms on
+$`\mathbb{Z}_p \otimes_{\mathbb{Z}} L`.
 
 The forward implication holds at every prime and without any determinant-unit hypothesis.
-At every prime, a lattice of rank at least two that is unimodular at `p` splits off a rank-two
+At every prime, a lattice of rank at least two that is unimodular at $`p` splits off a rank-two
 perfect summand orthogonally after localization.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.isPerfPair_localIntegralForm_of_isUnit_determinant`: the localized
-  integral form is a perfect pairing when the determinant is a unit at `p`.
-* `TauCeti.IntegralLattice.isModular_one_localIntegralForm_of_isUnit_determinant`: equivalently,
-  it is `1`-modular.
-* `TauCeti.IntegralLattice.exists_binary_isPerfPair_isCompl_orthogonal_localIntegralForm`: a
-  lattice of rank at least two unimodular at `p` splits off a perfect binary summand after
+* {forward}`TauCeti.IntegralLattice.isPerfPair_localIntegralForm_of_isUnit_determinant`: the
+  localized integral form is a perfect pairing when the determinant is a unit at $`p`.
+* {forward}`TauCeti.IntegralLattice.isModular_one_localIntegralForm_of_isUnit_determinant`:
+  equivalently, it is $`1`-modular.
+* {forward}`TauCeti.IntegralLattice.exists_binary_isPerfPair_isCompl_orthogonal_localIntegralForm`:
+  a lattice of rank at least two unimodular at $`p` splits off a perfect binary summand after
   localization, at every prime.
-* `TauCeti.IntegralLattice.localIntegralForm_equivalent_imp`: integral local isometry preserves
-  the rank and determinant square class at every prime.
-* `TauCeti.IntegralLattice.exists_determinant_eq_unit_sq_mul_of_localIntegralForm_equivalent`:
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_imp`: integral local isometry
+  preserves the rank and determinant square class at every prime.
+* {forward}`TauCeti.IntegralLattice.exists_determinant_eq_unit_sq_mul_of_localIntegralForm_equivalent`:
   the signed determinants of integrally isometric localizations differ by a unit square.
-* `TauCeti.IntegralLattice.localIntegralForm_equivalent_iff`: for local unit determinants at an
-  odd prime, these invariants classify the integral local forms.
-* `TauCeti.IntegralLattice.localIntegralForm_equivalent_of_not_dvd`: equal rank and signed
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_iff`: for local unit determinants
+  at an odd prime, these invariants classify the integral local forms.
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_of_not_dvd`: equal rank and signed
   determinant give integral local isometry outside the prime factors of twice the determinant.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 92:1--92:2.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 92:1--92:2.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -58,8 +62,8 @@ namespace TauCeti.IntegralLattice
 
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
 
-/-- **A lattice whose determinant is a unit at `p` has a unimodular localization.** The localized
-integral form is then a perfect pairing on `ℤ_p ⊗[ℤ] L`. -/
+/-- *A lattice whose determinant is a unit at {lean}`p` has a unimodular localization.* The
+localized integral form is then a perfect pairing on $`\mathbb{Z}_p \otimes_{\mathbb{Z}} L`. -/
 theorem isPerfPair_localIntegralForm_of_isUnit_determinant (L : IntegralLattice V) (p : ℕ)
     [Fact p.Prime] (hdet : IsUnit (L.determinant : ℤ_[p])) :
     (L.localIntegralForm p).IsPerfPair := by
@@ -67,18 +71,19 @@ theorem isPerfPair_localIntegralForm_of_isUnit_determinant (L : IntegralLattice 
   -- `LinearMap.BilinForm.toMatrix b` is defined as `LinearMap.toMatrix₂ b b`.
   exact Module.Basis.isPerfPair_of_isUnit_det _ _ _ hdet
 
-/-- **A lattice whose determinant is a unit at `p` has a `1`-modular localization**: the localized
-integral form is unimodular in the sense of `LinearMap.BilinForm.IsModular`. -/
+/-- *A lattice whose determinant is a unit at {lean}`p` has a $`1`-modular localization*: the
+localized integral form is unimodular in the sense of {name}`LinearMap.BilinForm.IsModular`. -/
 theorem isModular_one_localIntegralForm_of_isUnit_determinant (L : IntegralLattice V) (p : ℕ)
     [Fact p.Prime] (hdet : IsUnit (L.determinant : ℤ_[p])) :
     (L.localIntegralForm p).IsModular 1 :=
   LinearMap.BilinForm.isModular_one_iff.mpr <|
     L.isPerfPair_localIntegralForm_of_isUnit_determinant p hdet
 
-/-- **A lattice unimodular at `p` splits off a perfect binary summand.** If the rank is at least
-two and the determinant is a unit at `p`, the localization at `p` has a rank-two submodule
-carrying a perfect restriction of the local integral form and complementary to its orthogonal
-complement. This holds at every prime, including `2`, and the lattice need not be even. -/
+/-- *A lattice unimodular at {lean}`p` splits off a perfect binary summand.* If the rank is at least
+two and the determinant is a unit at {lean}`p`, the localization at {lean}`p` has a rank-two
+submodule carrying a perfect restriction of the local integral form and complementary to its
+orthogonal complement. This holds at every prime, including $`2`, and the lattice need not be even.
+-/
 theorem exists_binary_isPerfPair_isCompl_orthogonal_localIntegralForm (L : IntegralLattice V)
     (p : ℕ) [Fact p.Prime] (hrank : 2 ≤ finrank ℤ L) (hdet : IsUnit (L.determinant : ℤ_[p])) :
     ∃ S : Submodule ℤ_[p] (L.LocalCarrier p),
@@ -111,7 +116,7 @@ theorem localIntegralForm_equivalent_imp
       h (b.baseChange ℤ_[p]) (c'.baseChange ℤ_[p])
 
 /-- Integrally isometric localizations have signed determinants differing by the square of a
-`p`-adic unit, at every prime and without any determinant-unit hypothesis. -/
+{lean}`p`-adic unit, at every prime and without any determinant-unit hypothesis. -/
 theorem exists_determinant_eq_unit_sq_mul_of_localIntegralForm_equivalent
     (L : IntegralLattice V) (M : IntegralLattice W) (p : ℕ) [Fact p.Prime]
     (h : (L.localIntegralForm p).Equivalent (M.localIntegralForm p)) :

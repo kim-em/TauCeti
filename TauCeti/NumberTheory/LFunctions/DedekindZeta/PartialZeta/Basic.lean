@@ -17,91 +17,115 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Restrict
 import TauCeti.NumberTheory.LSeries.SumCoeff
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Count.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet series of a ray class
 
-For a modulus `𝔪` of a number field `K` and a ray class `c` of `𝔪`, the partial zeta function of
-`c` is `ζ(s, c) = ∑_{𝔞 ∈ c} N(𝔞) ^ (-s)`, the sum over the nonzero integral ideals prime to the
-finite part `𝔪₀` of `𝔪` whose ray class is `c`. This file develops its Dirichlet series on and
-across the line `Re s = 1`.
+For a modulus $`\mathfrak{m}` of a number field $`K` and a ray class $`c` of $`\mathfrak{m}`, the
+partial zeta function of $`c` is $`\zeta(s, c) = \sum_{\mathfrak{a} \in c} N(\mathfrak{a})^{-s}`,
+the sum over the nonzero integral ideals prime to the finite part $`\mathfrak{m}_0` of
+$`\mathfrak{m}` whose ray class is $`c`. This file develops its Dirichlet series on and across the
+line $`\operatorname{Re} s = 1`.
 
-The coefficient is the class indicator `rayClassCoeff 𝔪 c`, an ideal arithmetic function equal
-to `1` exactly at the ideals prime to `𝔪₀` of class `c`. The class is read off the prime-to
-carrier `integralIdealsPrimeTo 𝔪`, so no ray class is attached to an ideal sharing a prime with
-`𝔪₀`. The indicator of a nontrivial class is not multiplicative, so it is not an ideal weight.
+The coefficient is the class indicator $`\operatorname{rayClassCoeff}(\mathfrak{m}, c)`, an ideal
+arithmetic function equal to $`1` exactly at the ideals prime to $`\mathfrak{m}_0` of class $`c`.
+The class is read off the prime-to carrier $`\operatorname{integralIdealsPrimeTo}(\mathfrak{m})`, so
+no ray class is attached to an ideal sharing a prime with $`\mathfrak{m}_0`. The indicator of a
+nontrivial class is not multiplicative, so it is not an ideal weight.
 
-Summing the indicators over the classes gives the indicator of the ideals prime to `𝔪₀`, so
+Summing the indicators over the classes gives the indicator of the ideals prime to
+$`\mathfrak{m}_0`, so
 
-`∑_c ζ(s, c) = ζ_K(s) * ∏_{𝔭 ∣ 𝔪₀} (1 - N(𝔭) ^ (-s))`  for `Re s > 1`.
+$`\sum_c \zeta(s, c) = \zeta_K(s) \cdot \prod_{\mathfrak{p} \mid \mathfrak{m}_0} (1 - N(\mathfrak{p})^{-s})`
+for $`\operatorname{Re} s > 1`.
 
-The product is `finiteEulerCorrection 𝔪 s`; at a real `s > 0` it is `1` exactly when the finite
-part of `𝔪` is trivial (`finiteEulerCorrection_eq_one_iff`).
+The product is $`\operatorname{finiteEulerCorrection}(\mathfrak{m}, s)`; at a real $`s > 0` it is
+$`1` exactly when the finite part of $`\mathfrak{m}` is trivial
+({forward (full := TauCeti.LFunctions.finiteEulerCorrection_eq_one_iff)}`finiteEulerCorrection_eq_one_iff`).
 
-For `𝔪 ∣ 𝔫` the transition map `classMap : Cl_𝔫 → Cl_𝔪` sends the class of an ideal prime to `𝔫₀`
-to its class modulo `𝔪`, so the indicators of the classes of `𝔫` over a class `c` of `𝔪` sum to
-the indicator of `c` restricted to the ideals prime to `𝔫₀`. When every prime dividing `𝔫₀`
-divides `𝔪₀` nothing is lost, and the partial zeta function of `c` is the sum of the partial zeta
-functions of the classes of `𝔫` over it.
+For $`\mathfrak{m} \mid \mathfrak{n}` the transition map
+$`\operatorname{classMap} : \operatorname{Cl}_{\mathfrak{n}} \to \operatorname{Cl}_{\mathfrak{m}}`
+sends the class of an ideal prime to $`\mathfrak{n}_0` to its class modulo $`\mathfrak{m}`, so the
+indicators of the classes of $`\mathfrak{n}` over a class $`c` of $`\mathfrak{m}` sum to the
+indicator of $`c` restricted to the ideals prime to $`\mathfrak{n}_0`. When every prime dividing
+$`\mathfrak{n}_0` divides $`\mathfrak{m}_0` nothing is lost, and the partial zeta function of $`c`
+is the sum of the partial zeta functions of the classes of $`\mathfrak{n}` over it.
 
-The number of ideals of class `c` of norm at most `x` is `κ_𝔪 x + O(x ^ (1 - 1 / [K : ℚ]))`, with
-`κ_𝔪 = rayClassIdealMainTerm 𝔪` the same for every class. By partial summation,
-`ζ(s, c) - κ_𝔪 / (s - 1)` continues holomorphically to `Re s > 1 - 1 / [K : ℚ]`, so every
-partial zeta function has a simple pole at `s = 1` with the common residue
-`κ_𝔪 = ρ_K * finiteEulerCorrection 𝔪 1 / #Cl_𝔪`, where `ρ_K = dedekindZeta_residue K`.
+The number of ideals of class $`c` of norm at most $`x` is
+$`\kappa_{\mathfrak{m}} x + O(x^{1 - 1 / [K : \mathbb{Q}]})`, with
+$`\kappa_{\mathfrak{m}} = \operatorname{rayClassIdealMainTerm}(\mathfrak{m})` the same for every
+class. By partial summation, $`\zeta(s, c) - \kappa_{\mathfrak{m}} / (s - 1)` continues
+holomorphically to $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`, so every partial zeta function
+has a simple pole at $`s = 1` with the common residue
+$`\kappa_{\mathfrak{m}} = \rho_K \cdot \operatorname{finiteEulerCorrection}(\mathfrak{m}, 1) / \#\operatorname{Cl}_{\mathfrak{m}}`,
+where $`\rho_K = \operatorname{dedekindZeta\_residue}(K)`.
 
-The partial zeta function `partialZeta 𝔪 c` is the canonical meromorphic continuation of this
-series from `Re s > 1` (`TauCeti.meromorphicContinuation`). It agrees with the series on
-`Re s > 1` once a continuation to the whole plane is known to exist; at the trivial modulus this
-is proved from Hecke's completed partial zeta functions, in
-`TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta.ModulusOne`.
+The partial zeta function $`\operatorname{partialZeta}(\mathfrak{m}, c)` is the canonical
+meromorphic continuation of this series from $`\operatorname{Re} s > 1`
+({name}`TauCeti.meromorphicContinuation`). It agrees with the series on $`\operatorname{Re} s > 1`
+once a continuation to the whole plane is known to exist; at the trivial modulus this is proved from
+Hecke's completed partial zeta functions, in
+{module -checked}`TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta.ModulusOne`.
 
 ## Main definitions
 
-* `TauCeti.LFunctions.rayClassCoeff 𝔪 c`: the indicator of the ray class `c` on nonzero ideals.
-* `TauCeti.LFunctions.finiteEulerCorrection 𝔪 s`: the Euler factors
-  `∏_{𝔭 ∣ 𝔪₀} (1 - N(𝔭) ^ (-s))` deleted by coprimality to `𝔪`.
-* `TauCeti.LFunctions.partialZeta 𝔪 c`: the partial zeta function of the ray class `c`, the
-  canonical meromorphic continuation of its Dirichlet series.
+* {forward_lean}`TauCeti.LFunctions.rayClassCoeff 𝔪 c`: the indicator of the ray class $`c` on
+  nonzero ideals.
+* {forward_lean}`TauCeti.LFunctions.finiteEulerCorrection 𝔪 s`: the Euler factors
+  $`\prod_{\mathfrak{p} \mid \mathfrak{m}_0} (1 - N(\mathfrak{p})^{-s})` deleted by coprimality to
+  $`\mathfrak{m}`.
+* {forward_lean}`TauCeti.LFunctions.partialZeta 𝔪 c`: the partial zeta function of the ray class
+  $`c`, the canonical meromorphic continuation of its Dirichlet series.
 
 ## Main results
 
-* `TauCeti.LFunctions.sum_rayClassCoeff`: the class indicators sum to the indicator of the ideals
-  prime to `𝔪₀`.
-* `TauCeti.LFunctions.idealSummatory_rayClassCoeff`: the partial sums of a class indicator are the
-  ray class ideal counts.
-* `TauCeti.LFunctions.sum_rayClassCoeff_classMap_apply`: for `𝔪 ∣ 𝔫`, the indicators of the
-  classes of `𝔫` over a class `c` of `𝔪` sum to the indicator of `c` restricted to the ideals prime
-  to `𝔫₀`, and `sum_rayClassCoeff_classMap` is the case without new primes, in which the sum is the
-  indicator of `c`.
-* `TauCeti.LFunctions.LSeriesSummable_rayClassCoeff`: the Dirichlet series of a ray class
-  converges absolutely on `Re s > 1`.
-* `TauCeti.LFunctions.sum_LSeries_rayClassCoeff`: the sum over the ray classes is
-  `ζ_K(s) * finiteEulerCorrection 𝔪 s`, and `sum_LSeries_rayClassCoeff_one` is the class-group
-  case, in which it is `ζ_K(s)`.
-* `TauCeti.LFunctions.finiteEulerCorrection_eq_one_iff`: at a real `s > 0` the correction is `1`
-  exactly when the finite part of `𝔪` is trivial.
-* `TauCeti.LFunctions.sum_LSeries_rayClassCoeff_eq_dedekindZeta_iff`: at a real `s > 1` the sum
-  over the ray classes is `ζ_K(s)` exactly when the finite part of `𝔪` is trivial.
-* `TauCeti.LFunctions.sum_LSeries_rayClassCoeff_classMap_eq_tsum_idealTerm`: for `𝔪 ∣ 𝔫` and
-  `1 < s.re`, summing over a `classMap` fiber gives the lower ray class Dirichlet series restricted
-  to ideals prime to `𝔫`.
-* `TauCeti.LFunctions.sum_LSeries_rayClassCoeff_classMap`: for `𝔪 ∣ 𝔫` without new primes, the
-  partial zeta function of a class of `𝔪` is the sum of those of the classes of `𝔫` over it.
-* `TauCeti.LFunctions.exists_differentiableOn_eq_LSeries_rayClassCoeff_sub`:
-  `ζ(s, c) - κ_𝔪 / (s - 1)` extends holomorphically from `Re s > 1` to
-  `Re s > 1 - 1 / [K : ℚ]`.
-* `TauCeti.LFunctions.tendsto_sub_one_mul_LSeries_rayClassCoeff`: the residue of
-  `ζ(s, c)` at `s = 1` is `κ_𝔪`, and `ofReal_rayClassIdealMainTerm` writes it as
-  `ρ_K * finiteEulerCorrection 𝔪 1 / #Cl_𝔪`.
-* `TauCeti.LFunctions.meromorphicNFOn_partialZeta` and
-  `TauCeti.LFunctions.analyticOnNhd_partialZeta`: the partial zeta function is in meromorphic
-  normal form on `ℂ` and holomorphic on `Re s > 1`.
+* {forward}`TauCeti.LFunctions.sum_rayClassCoeff`: the class indicators sum to the indicator of the
+  ideals prime to $`\mathfrak{m}_0`.
+* {forward}`TauCeti.LFunctions.idealSummatory_rayClassCoeff`: the partial sums of a class indicator
+  are the ray class ideal counts.
+* {forward}`TauCeti.LFunctions.sum_rayClassCoeff_classMap_apply`: for
+  $`\mathfrak{m} \mid \mathfrak{n}`, the indicators of the classes of $`\mathfrak{n}` over a class
+  $`c` of $`\mathfrak{m}` sum to the indicator of $`c` restricted to the ideals prime to
+  $`\mathfrak{n}_0`, and
+  {forward (full := TauCeti.LFunctions.sum_rayClassCoeff_classMap)}`sum_rayClassCoeff_classMap` is
+  the case without new primes, in which the sum is the indicator of $`c`.
+* {forward}`TauCeti.LFunctions.LSeriesSummable_rayClassCoeff`: the Dirichlet series of a ray class
+  converges absolutely on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LFunctions.sum_LSeries_rayClassCoeff`: the sum over the ray classes is
+  $`\zeta_K(s) \cdot \operatorname{finiteEulerCorrection}(\mathfrak{m}, s)`, and
+  {forward (full := TauCeti.LFunctions.sum_LSeries_rayClassCoeff_one)}`sum_LSeries_rayClassCoeff_one`
+  is the class-group case, in which it is $`\zeta_K(s)`.
+* {forward}`TauCeti.LFunctions.finiteEulerCorrection_eq_one_iff`: at a real $`s > 0` the correction
+  is $`1` exactly when the finite part of $`\mathfrak{m}` is trivial.
+* {forward}`TauCeti.LFunctions.sum_LSeries_rayClassCoeff_eq_dedekindZeta_iff`: at a real $`s > 1`
+  the sum over the ray classes is $`\zeta_K(s)` exactly when the finite part of $`\mathfrak{m}` is
+  trivial.
+* {forward}`TauCeti.LFunctions.sum_LSeries_rayClassCoeff_classMap_eq_tsum_idealTerm`: for
+  $`\mathfrak{m} \mid \mathfrak{n}` and {forward_lean}`1 < (s : ℂ).re`, summing over a
+  {name}`TauCeti.GlobalNumberFields.classMap` fiber gives the lower ray class Dirichlet series
+  restricted to ideals prime to $`\mathfrak{n}`.
+* {forward}`TauCeti.LFunctions.sum_LSeries_rayClassCoeff_classMap`: for
+  $`\mathfrak{m} \mid \mathfrak{n}` without new primes, the partial zeta function of a class of
+  $`\mathfrak{m}` is the sum of those of the classes of $`\mathfrak{n}` over it.
+* {forward}`TauCeti.LFunctions.exists_differentiableOn_eq_LSeries_rayClassCoeff_sub`:
+  $`\zeta(s, c) - \kappa_{\mathfrak{m}} / (s - 1)` extends holomorphically from
+  $`\operatorname{Re} s > 1` to $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`.
+* {forward}`TauCeti.LFunctions.tendsto_sub_one_mul_LSeries_rayClassCoeff`: the residue of
+  $`\zeta(s, c)` at $`s = 1` is $`\kappa_{\mathfrak{m}}`, and
+  {forward (full := TauCeti.LFunctions.ofReal_rayClassIdealMainTerm)}`ofReal_rayClassIdealMainTerm`
+  writes it as
+  $`\rho_K \cdot \operatorname{finiteEulerCorrection}(\mathfrak{m}, 1) / \#\operatorname{Cl}_{\mathfrak{m}}`.
+* {forward}`TauCeti.LFunctions.meromorphicNFOn_partialZeta` and
+  {forward}`TauCeti.LFunctions.analyticOnNhd_partialZeta`: the partial zeta function is in
+  meromorphic normal form on $`\mathbb{C}` and holomorphic on $`\operatorname{Re} s > 1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5 and §6.
-* S. Lang, *Algebraic Number Theory*, Chapter VIII, §2 and §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5 and §6.
+* S. Lang, _Algebraic Number Theory_, Chapter VIII, §2 and §3.
 -/
 
 public section
@@ -117,18 +141,18 @@ variable {K : Type*} [Field K] [NumberField K]
 /-! ### The class indicator -/
 
 open scoped Classical in
-/-- **The indicator of a ray class** on nonzero integral ideals: `1` at an ideal prime to the
-finite part of `𝔪` whose ray class is `c`, and `0` elsewhere. The class is read off the prime-to
-carrier `integralIdealsPrimeTo 𝔪`, so an ideal sharing a prime with the finite part of `𝔪` has
-coefficient `0` in every class. This is a general ideal arithmetic function, not an ideal
-weight: the indicator of a nontrivial class is not multiplicative. -/
+/-- *The indicator of a ray class* on nonzero integral ideals: $`1` at an ideal prime to the finite
+part of {lean}`𝔪` whose ray class is {lean}`c`, and $`0` elsewhere. The class is read off the
+prime-to carrier {lean}`integralIdealsPrimeTo 𝔪`, so an ideal sharing a prime with the finite part
+of {lean}`𝔪` has coefficient $`0` in every class. This is a general ideal arithmetic function, not
+an ideal weight: the indicator of a nontrivial class is not multiplicative. -/
 noncomputable def rayClassCoeff (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     IdealArithmeticFunction K := fun I ↦
   if ∃ hI : 𝔪.IsCoprimeTo (I : Ideal (𝓞 K)),
       idealClass 𝔪 ⟨I, Modulus.mem_integralIdealsPrimeTo.mpr hI⟩ = c then 1 else 0
 
 open scoped Classical in
-/-- Defining equation of `TauCeti.LFunctions.rayClassCoeff`. -/
+/-- Defining equation of {name}`TauCeti.LFunctions.rayClassCoeff`. -/
 theorem rayClassCoeff_apply (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (I : (Ideal (𝓞 K))⁰) :
     rayClassCoeff 𝔪 c I =
       if ∃ hI : 𝔪.IsCoprimeTo (I : Ideal (𝓞 K)),
@@ -152,7 +176,7 @@ theorem rayClassCoeff_apply_of_not_isCoprimeTo {𝔪 : Modulus K} (c : RayClassG
     rayClassCoeff 𝔪 c I = 0 := by
   rw [rayClassCoeff_apply, ite_eq_right fun ⟨h, _⟩ ↦ hI h]
 
-/-- The class indicator takes the value `1` at an ideal of its own class. -/
+/-- The class indicator takes the value $`1` at an ideal of its own class. -/
 @[simp]
 theorem rayClassCoeff_idealClass {𝔪 : Modulus K} (J : integralIdealsPrimeTo 𝔪)
     (hJ : (J : Ideal (𝓞 K)) ∈ (Ideal (𝓞 K))⁰) :
@@ -168,14 +192,15 @@ theorem rayClassCoeff_apply_of_idealClass_ne {𝔪 : Modulus K} {c : RayClassGro
   rw [rayClassCoeff_apply_of_isCoprimeTo c (Modulus.mem_integralIdealsPrimeTo.mp hI),
     ite_eq_right hc]
 
-/-- The class indicator takes values in `{0, 1}`, so it is bounded by `1`. -/
+/-- The class indicator takes values in $`\{0, 1\}`, so it is bounded by $`1`. -/
 theorem norm_rayClassCoeff_le_one (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (I : (Ideal (𝓞 K))⁰) :
     ‖rayClassCoeff 𝔪 c I‖ ≤ 1 := by
   rw [rayClassCoeff_apply]
   split_ifs <;> simp
 
-/-- **The class indicators sum to the indicator of the ideals prime to the modulus.** Every ideal
-prime to the finite part of `𝔪` lies in exactly one ray class, and every other ideal in none. -/
+/-- *The class indicators sum to the indicator of the ideals prime to the modulus.* Every ideal
+prime to the finite part of {lean}`𝔪` lies in exactly one ray class, and every other ideal in none.
+-/
 theorem sum_rayClassCoeff (𝔪 : Modulus K) [Fintype (RayClassGroup 𝔪)] :
     ∑ c : RayClassGroup 𝔪, rayClassCoeff 𝔪 c =
       (MultiplicativeIdealWeight.ofBadPrimes (𝔪.support : Set (HeightOneSpectrum (𝓞 K)))
@@ -192,9 +217,9 @@ theorem sum_rayClassCoeff (𝔪 : Modulus K) [Fintype (RayClassGroup 𝔪)] :
     rw [Finset.sum_const_zero,
       ite_eq_right fun h ↦ hI (Modulus.isCoprimeTo_iff.mpr (Ideal.isPrimeTo_iff.mp h))]
 
-/-- **The partial sums of a class indicator are the ray class ideal counts**: summing
-`rayClassCoeff 𝔪 c` over the nonzero ideals of norm at most `x` counts the ideals of class `c`
-of norm at most `x`. -/
+/-- *The partial sums of a class indicator are the ray class ideal counts*: summing
+{lean}`rayClassCoeff 𝔪 c` over the nonzero ideals of norm at most {lean}`x` counts the ideals of
+class {lean}`c` of norm at most {lean}`x`. -/
 theorem idealSummatory_rayClassCoeff (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (x : ℝ) :
     idealSummatory K (rayClassCoeff 𝔪 c) x = rayClassIdealCountingFunction 𝔪 c x := by
   classical
@@ -219,10 +244,11 @@ theorem idealSummatory_rayClassCoeff (𝔪 : Modulus K) (c : RayClassGroup 𝔪)
 /-! ### Change of modulus -/
 
 open scoped Classical in
-/-- **Change of modulus for the class indicators.** For `𝔪 ∣ 𝔫` and a ray class `c` of `𝔪`, the
-indicators of the ray classes of `𝔫` lying over `c` under the transition map `classMap` sum to the
-indicator of `c` restricted to the ideals prime to the finite part of `𝔫`. An ideal prime to
-`𝔫₀` lies in exactly one class of `𝔫`, whose image under `classMap` is its class modulo `𝔪`. -/
+/-- *Change of modulus for the class indicators.* For $`\mathfrak{m} \mid \mathfrak{n}` and a ray
+class {lean}`c` of {lean}`𝔪`, the indicators of the ray classes of {lean}`𝔫` lying over {lean}`c`
+under the transition map {name}`classMap` sum to the indicator of {lean}`c` restricted to the ideals
+prime to the finite part of {lean}`𝔫`. An ideal prime to $`\mathfrak{n}_0` lies in exactly one class
+of {lean}`𝔫`, whose image under {name}`classMap` is its class modulo {lean}`𝔪`. -/
 theorem sum_rayClassCoeff_classMap_apply {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫)
     [Fintype (RayClassGroup 𝔫)] [DecidableEq (RayClassGroup 𝔪)] (c : RayClassGroup 𝔪)
     (I : (Ideal (𝓞 K))⁰) :
@@ -238,9 +264,10 @@ theorem sum_rayClassCoeff_classMap_apply {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ �
     exact Subtype.ext (coe_integralIdealsPrimeToInclusion h _)
   · simp [hI]
 
-/-- **Change of modulus without new primes.** If `𝔪 ∣ 𝔫` and every prime dividing `𝔫₀` divides
-`𝔪₀`, as when only the exponents or the real places of the modulus grow, then the indicator of a
-ray class `c` of `𝔪` is the sum of the indicators of the ray classes of `𝔫` lying over `c`. -/
+/-- *Change of modulus without new primes.* If $`\mathfrak{m} \mid \mathfrak{n}` and every prime
+dividing $`\mathfrak{n}_0` divides $`\mathfrak{m}_0`, as when only the exponents or the real places
+of the modulus grow, then the indicator of a ray class {lean}`c` of {lean}`𝔪` is the sum of the
+indicators of the ray classes of {lean}`𝔫` lying over {lean}`c`. -/
 theorem sum_rayClassCoeff_classMap {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫)
     (h' : 𝔫.support ⊆ 𝔪.support) [Fintype (RayClassGroup 𝔫)] [DecidableEq (RayClassGroup 𝔪)]
     (c : RayClassGroup 𝔪) :
@@ -256,14 +283,16 @@ theorem sum_rayClassCoeff_classMap {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫)
 
 /-! ### The finite Euler correction -/
 
-/-- **The finite Euler correction** `∏_{𝔭 ∣ 𝔪₀} (1 - N(𝔭) ^ (-s))`: the Euler factors of `ζ_K`
-deleted by coprimality to the finite part `𝔪₀` of `𝔪`. The product runs over `𝔪.support`, the
-primes dividing `𝔪₀` (`Modulus.mem_support_iff`). At a real `s > 0` it is `1` only when the finite
-part of `𝔪` is trivial (`finiteEulerCorrection_eq_one_iff`). -/
+/-- *The finite Euler correction*
+$`\prod_{\mathfrak{p} \mid \mathfrak{m}_0} (1 - N(\mathfrak{p})^{-s})`: the Euler factors of
+$`\zeta_K` deleted by coprimality to the finite part $`\mathfrak{m}_0` of {lean}`𝔪`. The product
+runs over {lean}`𝔪.support`, the primes dividing $`\mathfrak{m}_0`
+({name}`Modulus.mem_support_iff`). At a real $`s > 0` it is $`1` only when the finite part of
+{lean}`𝔪` is trivial ({forward}`finiteEulerCorrection_eq_one_iff`). -/
 noncomputable def finiteEulerCorrection (𝔪 : Modulus K) (s : ℂ) : ℂ :=
   ∏ 𝔭 ∈ 𝔪.support, (1 - (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ (-s))
 
-/-- Defining equation of `TauCeti.LFunctions.finiteEulerCorrection`. -/
+/-- Defining equation of {name}`TauCeti.LFunctions.finiteEulerCorrection`. -/
 theorem finiteEulerCorrection_def (𝔪 : Modulus K) (s : ℂ) :
     finiteEulerCorrection 𝔪 s = ∏ 𝔭 ∈ 𝔪.support, (1 - (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ (-s)) :=
   (rfl)
@@ -273,14 +302,14 @@ theorem finiteEulerCorrection_def (𝔪 : Modulus K) (s : ℂ) :
 theorem finiteEulerCorrection_one (s : ℂ) : finiteEulerCorrection (Modulus.one K) s = 1 := by
   rw [finiteEulerCorrection_def, Modulus.support_one, Finset.prod_empty]
 
-/-- The finite Euler correction does not vanish on `Re s > 0`. -/
+/-- The finite Euler correction does not vanish on $`\operatorname{Re} s > 0`. -/
 theorem finiteEulerCorrection_ne_zero (𝔪 : Modulus K) {s : ℂ} (hs : 0 < s.re) :
     finiteEulerCorrection 𝔪 s ≠ 0 :=
   prod_one_sub_absNorm_cpow_neg_ne_zero 𝔪.support hs
 
-/-- **The finite Euler correction detects the finite part.** At a real `s > 0` every deleted
-factor `1 - N(𝔭) ^ (-s)` lies strictly between `0` and `1`, so the correction is `1` exactly when
-no prime divides the finite part of `𝔪`. -/
+/-- *The finite Euler correction detects the finite part.* At a real $`s > 0` every deleted factor
+$`1 - N(\mathfrak{p})^{-s}` lies strictly between $`0` and $`1`, so the correction is $`1` exactly
+when no prime divides the finite part of {lean}`𝔪`. -/
 theorem finiteEulerCorrection_eq_one_iff (𝔪 : Modulus K) {s : ℝ} (hs : 0 < s) :
     finiteEulerCorrection 𝔪 s = 1 ↔ 𝔪.support = ∅ := by
   classical
@@ -306,8 +335,8 @@ theorem finiteEulerCorrection_eq_one_iff (𝔪 : Modulus K) {s : ℝ} (hs : 0 < 
   have hq : 1 - (Ideal.absNorm 𝔮.asIdeal : ℝ) ^ (-s) < 1 := sub_lt_self _ (hpos 𝔮)
   nlinarith [sub_pos.mpr (hlt 𝔮)]
 
-/-- **The main term of the ray class count, as a residue.** The common main term of the ray class
-ideal counts is the Dedekind-zeta residue times the finite Euler correction at `s = 1`, divided by
+/-- *The main term of the ray class count, as a residue.* The common main term of the ray class
+ideal counts is the Dedekind-zeta residue times the finite Euler correction at $`s = 1`, divided by
 the order of the ray class group. -/
 theorem ofReal_rayClassIdealMainTerm (𝔪 : Modulus K) :
     (rayClassIdealMainTerm 𝔪 : ℂ) =
@@ -319,16 +348,19 @@ theorem ofReal_rayClassIdealMainTerm (𝔪 : Modulus K) :
 
 /-! ### The Dirichlet series of a ray class -/
 
-/-- The norm-regrouped Dirichlet series of a ray class converges absolutely on `Re s > 1`. -/
+/-- The norm-regrouped Dirichlet series of a ray class converges absolutely on
+$`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_rayClassCoeff (𝔪 : Modulus K) (c : RayClassGroup 𝔪) {s : ℂ}
     (hs : 1 < s.re) : LSeriesSummable (normCoeff K (rayClassCoeff 𝔪 c)) s :=
   LSeriesSummable_normCoeff K
     (summable_idealTerm_of_bounded_of_one_lt_re (norm_rayClassCoeff_le_one 𝔪 c) hs)
 
-/-- **The sum over the ray classes.** On `Re s > 1` the Dirichlet series of the ray classes of `𝔪`
-sum to `ζ_K(s) * finiteEulerCorrection 𝔪 s`: the Dedekind zeta function with the Euler factors at
-the primes dividing the finite part of `𝔪` deleted. At a real `s > 1` the correction factor is `1`
-exactly when `𝔪.support` is empty (`finiteEulerCorrection_eq_one_iff`). -/
+/-- *The sum over the ray classes.* On $`\operatorname{Re} s > 1` the Dirichlet series of the ray
+classes of {lean}`𝔪` sum to
+$`\zeta_K(s) \cdot \operatorname{finiteEulerCorrection}(\mathfrak{m}, s)`: the Dedekind zeta
+function with the Euler factors at the primes dividing the finite part of {lean}`𝔪` deleted. At a
+real $`s > 1` the correction factor is $`1` exactly when {lean}`𝔪.support` is empty
+({name}`finiteEulerCorrection_eq_one_iff`). -/
 theorem sum_LSeries_rayClassCoeff (𝔪 : Modulus K) [Fintype (RayClassGroup 𝔪)] {s : ℂ}
     (hs : 1 < s.re) :
     ∑ c : RayClassGroup 𝔪, LSeries (normCoeff K (rayClassCoeff 𝔪 c)) s =
@@ -341,17 +373,18 @@ theorem sum_LSeries_rayClassCoeff (𝔪 : Modulus K) [Fintype (RayClassGroup �
     exact Finset.sum_comm
   rw [hcoe, sum_rayClassCoeff, LSeries_ofBadPrimes _ hs, finiteEulerCorrection_def]
 
-/-- **The class-group case.** For the trivial modulus no Euler factor is deleted, and the
-Dirichlet series of the ideal classes sum to `ζ_K(s)` on `Re s > 1`. -/
+/-- *The class-group case.* For the trivial modulus no Euler factor is deleted, and the
+Dirichlet series of the ideal classes sum to $`\zeta_K(s)` on $`\operatorname{Re} s > 1`. -/
 theorem sum_LSeries_rayClassCoeff_one [Fintype (RayClassGroup (Modulus.one K))] {s : ℂ}
     (hs : 1 < s.re) :
     ∑ c : RayClassGroup (Modulus.one K), LSeries (normCoeff K (rayClassCoeff (Modulus.one K) c)) s =
       dedekindZeta K s := by
   rw [sum_LSeries_rayClassCoeff _ hs, finiteEulerCorrection_one, mul_one]
 
-/-- **The sum over the ray classes is `ζ_K` only for a trivial finite part.** At a real `s > 1`
-the Dirichlet series of the ray classes of `𝔪` sum to `ζ_K(s)` exactly when `𝔪.support` is
-empty; one prime dividing the finite part of `𝔪` already breaks the equality. -/
+/-- *The sum over the ray classes is $`\zeta_K` only for a trivial finite part.* At a real $`s > 1`
+the Dirichlet series of the ray classes of {lean}`𝔪` sum to $`\zeta_K(s)` exactly when
+{lean}`𝔪.support` is empty; one prime dividing the finite part of {lean}`𝔪` already breaks the
+equality. -/
 theorem sum_LSeries_rayClassCoeff_eq_dedekindZeta_iff (𝔪 : Modulus K)
     [Fintype (RayClassGroup 𝔪)] {s : ℝ} (hs : 1 < s) :
     ∑ c : RayClassGroup 𝔪, LSeries (normCoeff K (rayClassCoeff 𝔪 c)) s = dedekindZeta K s ↔
@@ -360,8 +393,9 @@ theorem sum_LSeries_rayClassCoeff_eq_dedekindZeta_iff (𝔪 : Modulus K)
   rw [sum_LSeries_rayClassCoeff 𝔪 hs', mul_eq_left₀ (dedekindZeta_ne_zero_of_one_lt_re hs'),
     finiteEulerCorrection_eq_one_iff 𝔪 (zero_lt_one.trans hs)]
 
-/-- On `Re s > 1`, summing the partial zeta series over the fiber of `classMap h` above `c`
-gives the ideal-indexed series for `c` restricted to ideals prime to the larger modulus `𝔫`. -/
+/-- On $`\operatorname{Re} s > 1`, summing the partial zeta series over the fiber of
+{lean}`classMap h` above {lean}`c` gives the ideal-indexed series for {lean}`c` restricted to ideals
+prime to the larger modulus {lean}`𝔫`. -/
 theorem sum_LSeries_rayClassCoeff_classMap_eq_tsum_idealTerm {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫)
     [Fintype (RayClassGroup 𝔫)] [DecidableEq (RayClassGroup 𝔪)] (c : RayClassGroup 𝔪)
     {s : ℂ} (hs : 1 < s.re) :
@@ -380,13 +414,15 @@ theorem sum_LSeries_rayClassCoeff_classMap_eq_tsum_idealTerm {𝔪 𝔫 : Modulu
     Set.indicator_apply, Set.mem_ofPred_eq]
   split_ifs <;> simp only [zero_div]
 
-/-- **Change of modulus for the partial zeta functions, without new primes.** If `𝔪 ∣ 𝔫` and
-every prime dividing `𝔫₀` divides `𝔪₀`, then on `Re s > 1` the partial zeta function of a ray class
-`c` of `𝔪` is the sum of the partial zeta functions of the ray classes of `𝔫` lying over `c`. When
-`𝔫₀` has primes not dividing `𝔪₀` the two sides differ by the ideals of class `c` that meet those
-primes, and the sum over the fibre is expressed through the deleted Euler factors of the
-characters of `𝔪` by
-`TauCeti.LFunctions.sum_inv_mul_LSeries_toUnitaryIdealWeight_mul_eulerCorrection`. -/
+/-- *Change of modulus for the partial zeta functions, without new primes.* If
+$`\mathfrak{m} \mid \mathfrak{n}` and every prime dividing $`\mathfrak{n}_0` divides
+$`\mathfrak{m}_0`, then on $`\operatorname{Re} s > 1` the partial zeta function of a ray class
+{lean}`c` of {lean}`𝔪` is the sum of the partial zeta functions of the ray classes of {lean}`𝔫`
+lying over {lean}`c`. When $`\mathfrak{n}_0` has primes not dividing $`\mathfrak{m}_0` the two sides
+differ by the ideals of class {lean}`c` that meet those primes, and the sum over the fibre is
+expressed through the deleted Euler factors of the characters of {lean}`𝔪` by
+{name (scope := "TauCeti.NumberTheory.LFunctions.Hecke.Orthogonality")}`TauCeti.LFunctions.sum_inv_mul_LSeries_toUnitaryIdealWeight_mul_eulerCorrection`.
+-/
 theorem sum_LSeries_rayClassCoeff_classMap {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫)
     (h' : 𝔫.support ⊆ 𝔪.support) [Fintype (RayClassGroup 𝔫)] [DecidableEq (RayClassGroup 𝔪)]
     (c : RayClassGroup 𝔪) {s : ℂ} (hs : 1 < s.re) :
@@ -398,20 +434,22 @@ theorem sum_LSeries_rayClassCoeff_classMap {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣
   funext n
   simp only [Finset.sum_apply, sum_apply]
 
-/-- **The partial sums of the coefficients of a ray class are the ray class ideal counts**: the
-norm coefficients of `rayClassCoeff 𝔪 c` up to `n` add up to the number of ideals of class `c`
-of norm at most `n`. -/
+/-- *The partial sums of the coefficients of a ray class are the ray class ideal counts*: the norm
+coefficients of {lean}`rayClassCoeff 𝔪 c` up to {lean}`n` add up to the number of ideals of class
+{lean}`c` of norm at most {lean}`n`. -/
 theorem sum_Icc_normCoeff_rayClassCoeff (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (n : ℕ) :
     ∑ k ∈ Finset.Icc 1 n, normCoeff K (rayClassCoeff 𝔪 c) k =
       rayClassIdealCountingFunction 𝔪 c n := by
   rw [← Nat.floor_natCast (R := ℝ) n, ← idealSummatory_eq_sum_Icc_normCoeff,
     idealSummatory_rayClassCoeff, Nat.floor_natCast]
 
-/-- **The Dirichlet series of a ray class across `Re s = 1`.** There is a function holomorphic on
-the half-plane `Re s > 1 - 1 / [K : ℚ]` that agrees with `ζ(s, c) - κ_𝔪 / (s - 1)` on `Re s > 1`,
-where `ζ(s, c)` is the Dirichlet series of the ray class `c` and
-`κ_𝔪 = rayClassIdealMainTerm 𝔪`. So `ζ(s, c)` continues meromorphically to
-`Re s > 1 - 1 / [K : ℚ]`, with a single pole, simple with residue `κ_𝔪`, at `s = 1`. -/
+/-- *The Dirichlet series of a ray class across $`\operatorname{Re} s = 1`.* There is a function
+holomorphic on the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]` that agrees with
+$`\zeta(s, c) - \kappa_{\mathfrak{m}} / (s - 1)` on $`\operatorname{Re} s > 1`, where $`\zeta(s, c)`
+is the Dirichlet series of the ray class {lean}`c` and
+$`\kappa_{\mathfrak{m}} = \operatorname{rayClassIdealMainTerm}(\mathfrak{m})`. So $`\zeta(s, c)`
+continues meromorphically to $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`, with a single pole,
+simple with residue $`\kappa_{\mathfrak{m}}`, at $`s = 1`. -/
 theorem exists_differentiableOn_eq_LSeries_rayClassCoeff_sub (𝔪 : Modulus K)
     (c : RayClassGroup 𝔪) :
     ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {s | 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re} ∧
@@ -429,10 +467,12 @@ theorem exists_differentiableOn_eq_LSeries_rayClassCoeff_sub (𝔪 : Modulus K)
   exact Complex.isBigO_ofReal_left.mpr
     ((isBigO_rayClassIdealCountingFunction_sub 𝔪 c).comp_tendsto tendsto_natCast_atTop_atTop)
 
-/-- **The common residue.** As `s → 1⁺`, `(s - 1) ζ(s, c)` tends to `κ_𝔪 = rayClassIdealMainTerm 𝔪`
-for every ray class `c` of `𝔪`. By `ofReal_rayClassIdealMainTerm` this residue is
-`ρ_K * finiteEulerCorrection 𝔪 1 / #Cl_𝔪`; the correction is the one deleted from the sum over
-the classes in `sum_LSeries_rayClassCoeff`. -/
+/-- *The common residue.* As $`s \to 1^+`, $`(s - 1) \zeta(s, c)` tends to
+$`\kappa_{\mathfrak{m}} = \operatorname{rayClassIdealMainTerm}(\mathfrak{m})` for every ray class
+{lean}`c` of {lean}`𝔪`. By {name}`ofReal_rayClassIdealMainTerm` this residue is
+$`\rho_K \cdot \operatorname{finiteEulerCorrection}(\mathfrak{m}, 1) / \#\operatorname{Cl}_{\mathfrak{m}}`;
+the correction is the one deleted from the sum over the classes in
+{name}`sum_LSeries_rayClassCoeff`. -/
 theorem tendsto_sub_one_mul_LSeries_rayClassCoeff (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     Tendsto (fun s : ℝ ↦ (s - 1) * LSeries (normCoeff K (rayClassCoeff 𝔪 c)) s) (𝓝[>] 1)
       (𝓝 (rayClassIdealMainTerm 𝔪 : ℂ)) := by
@@ -444,15 +484,16 @@ theorem tendsto_sub_one_mul_LSeries_rayClassCoeff (𝔪 : Modulus K) (c : RayCla
 
 /-! ### The partial zeta function -/
 
-/-- **The partial zeta function of a ray class** `c` of `𝔪`: the canonical meromorphic
-continuation from `Re s > 1` of the Dirichlet series `ζ(s, c) = ∑_{𝔞 ∈ c} N(𝔞) ^ (-s)` of the
-class indicator `rayClassCoeff 𝔪 c`. It agrees with the series on `Re s > 1` once a continuation
-to the plane exists (`meromorphicContinuation_eqOn`), and is `0` otherwise. -/
+/-- *The partial zeta function of a ray class* {lean}`c` of {lean}`𝔪`: the canonical meromorphic
+continuation from $`\operatorname{Re} s > 1` of the Dirichlet series
+$`\zeta(s, c) = \sum_{\mathfrak{a} \in c} N(\mathfrak{a})^{-s}` of the class indicator
+{lean}`rayClassCoeff 𝔪 c`. It agrees with the series on $`\operatorname{Re} s > 1` once a
+continuation to the plane exists ({name}`meromorphicContinuation_eqOn`), and is $`0` otherwise. -/
 noncomputable def partialZeta (𝔪 : Modulus K) (c : RayClassGroup 𝔪) : ℂ → ℂ :=
   meromorphicContinuation 1 (LSeries (normCoeff K (rayClassCoeff 𝔪 c)))
 
 /-- The defining equation of the partial zeta function, through which the general results on
-`meromorphicContinuation` apply to it. -/
+{name}`meromorphicContinuation` apply to it. -/
 theorem partialZeta_def (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     partialZeta 𝔪 c = meromorphicContinuation 1 (LSeries (normCoeff K (rayClassCoeff 𝔪 c))) :=
   (rfl)
@@ -468,7 +509,7 @@ theorem meromorphic_partialZeta (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     Meromorphic (partialZeta 𝔪 c) :=
   meromorphicOn_univ.mp (meromorphicNFOn_partialZeta 𝔪 c).meromorphicOn
 
-/-- The partial zeta function of a ray class is holomorphic on `Re s > 1`. -/
+/-- The partial zeta function of a ray class is holomorphic on $`\operatorname{Re} s > 1`. -/
 theorem analyticOnNhd_partialZeta (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     AnalyticOnNhd ℂ (partialZeta 𝔪 c) {s | 1 < s.re} :=
   analyticOnNhd_meromorphicContinuation

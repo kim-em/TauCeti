@@ -9,54 +9,61 @@ public import TauCeti.NumberTheory.AddCharacter.LiftTrace
 public import TauCeti.NumberTheory.HyperKloosterman.OrthogonalSum
 import TauCeti.Algebra.CharP.Two
 import TauCeti.NumberTheory.AddCharacter.Binary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carlitz's identity and the characteristic-two orthogonal identity
 
-Let `F` be a finite field of characteristic two with `q` elements, `ψ₀` a nontrivial additive
-character of `ZMod 2` with values in a domain `K`, and `ψ = ψ₀ ∘ Tr` (`AddChar.liftTrace`) the
-trace character of `F`, where `Tr` is the trace to `ZMod 2`. For a unit `a` of `F`, Carlitz's
-identity relates the classical Kloosterman sum `Kl₂(ψ, a) = ∑_{x ∈ Fˣ} ψ (x + a x⁻¹)` to the
-hyper-Kloosterman sum of rank three,
+Let $`F` be a finite field of characteristic two with $`q` elements, $`\psi_0` a nontrivial additive
+character of {lean}`ZMod 2` with values in a domain $`K`, and
+$`\psi = \psi_0 \circ \operatorname{Tr}` ({name}`AddChar.liftTrace`) the trace character of $`F`,
+where $`\operatorname{Tr}` is the trace to {lean}`ZMod 2`. For a unit $`a` of $`F`, Carlitz's
+identity relates the classical Kloosterman sum
+$`\operatorname{Kl}_2(\psi, a) = \sum_{x \in F^\times} \psi(x + a x^{-1})` to the hyper-Kloosterman
+sum of rank three,
 
-  `Kl₂(ψ, a)² - q = Kl₃(ψ, a)`.
+  $`\operatorname{Kl}_2(\psi, a)^2 - q = \operatorname{Kl}_3(\psi, a)`.
 
 Together with the convolution identity for the even orthogonal sums
-(`TauCeti.orthogonalSum_sub_card_eq_hyperKloosterman_of_one`) it gives, for every `n ≥ 1`,
+({name}`TauCeti.orthogonalSum_sub_card_eq_hyperKloosterman_of_one`) it gives, for every $`n \ge 1`,
 
-  `U_n(ψ, a) - q = Kl_{2n+1}(ψ, a)`,
+  $`U_n(\psi, a) - q = \operatorname{Kl}_{2n+1}(\psi, a)`,
 
 where
 
-  `U_n(ψ, a) = ∑_{x₁, …, x_{2n} ∈ Fˣ} ψ (x₁ + ⋯ + x_{2n} + a (x₁ + x₂) / (x₁ ⋯ x_{2n}))`.
+  $`U_n(\psi, a) = \sum_{x_1, \ldots, x_{2n} \in F^\times} \psi\left(x_1 + \cdots + x_{2n} + \frac{a (x_1 + x_2)}{x_1 \cdots x_{2n}}\right)`.
 
 This is the trace identity of the isomorphism, found by Xu and Zhu, between the Bessel
-F-isocrystal of rank `2n + 1` and the standard representation of the odd orthogonal Bessel
+F-isocrystal of rank $`2n + 1` and the standard representation of the odd orthogonal Bessel
 F-isocrystal in characteristic two.
 
-The proof of Carlitz's identity is elementary. Writing the pairs `(x, y)` of
-`Kl₂(ψ, a)² = ∑_{x, y} ψ (x + y + a (x + y) / (x y))` as `(s z, s (1 - z))`
-(`TauCeti.sq_hyperKloosterman_two_sub_card_eq_one_add_sum`) gives
-`Kl₂(ψ, a)² - q = 1 + ∑_{s ∈ Fˣ} ∑_{z ∈ F} ψ (s + a / (s z (1 - z)))`, with `0⁻¹ = 0`, and
-`z (1 - z) = z² + z` in characteristic two. The fiber of `z ↦ z² + z` over `w` has `1 + ψ w`
-elements (`TauCeti.FiniteField.sum_comp_sq_add_self`), so the sum over `z` becomes a sum over `w`
-weighted by `1 + ψ w`; the weight `1` contributes nothing, and the weight `ψ w` gives the sum
-`∑_{s, w} ψ (w + s + a / (s w))` over `s ∈ Fˣ` and `w ∈ F`. Its terms with `w = 0` add up to
-`∑_{s ∈ Fˣ} ψ s = -1` and the others to `Kl₃(ψ, a)`, so it is `Kl₃(ψ, a) - 1`
-(`TauCeti.sum_units_sum_add_add_mul_inv_eq_hyperKloosterman_three_sub_one`), leaving
-`Kl₂(ψ, a)² - q = Kl₃(ψ, a)`.
+The proof of Carlitz's identity is elementary. Writing the pairs $`(x, y)` of
+$`\operatorname{Kl}_2(\psi, a)^2 = \sum_{x, y} \psi (x + y + a (x + y) / (x y))` as
+$`(s z, s (1 - z))` ({name}`TauCeti.sq_hyperKloosterman_two_sub_card_eq_one_add_sum`) gives
+$`\operatorname{Kl}_2(\psi, a)^2 - q = 1 + \sum_{s \in F^x} \sum_{z \in F} \psi (s + a / (s z (1 - z)))`,
+with $`0^{-1} = 0`, and $`z (1 - z) = z^2 + z` in characteristic two. The fiber of
+$`z \mapsto z^2 + z` over $`w` has $`1 + \psi w` elements
+({name}`TauCeti.FiniteField.sum_comp_sq_add_self`), so the sum over $`z` becomes a sum over $`w`
+weighted by $`1 + \psi w`; the weight $`1` contributes nothing, and the weight $`\psi w` gives the
+sum $`\sum_{s, w} \psi (w + s + a / (s w))` over $`s \in F^x` and $`w \in F`. Its terms with
+$`w = 0` add up to $`\sum_{s \in F^x} \psi s = -1` and the others to
+$`\operatorname{Kl}_3(\psi, a)`, so it is $`\operatorname{Kl}_3(\psi, a) - 1`
+({name}`TauCeti.sum_units_sum_add_add_mul_inv_eq_hyperKloosterman_three_sub_one`), leaving
+$`\operatorname{Kl}_2(\psi, a)^2 - q = \operatorname{Kl}_3(\psi, a)`.
 
 ## Main statements
 
-* `TauCeti.sq_hyperKloosterman_two_sub_card_eq_hyperKloosterman_three`: Carlitz's identity
-  `Kl₂(ψ, a)² - q = Kl₃(ψ, a)` for the trace character.
-* `TauCeti.orthogonalSum_sub_card_eq_hyperKloosterman`: `U_n(ψ, a) - q = Kl_{2n+1}(ψ, a)` for
-  `n ≥ 1` and the trace character.
+* {forward}`TauCeti.sq_hyperKloosterman_two_sub_card_eq_hyperKloosterman_three`: Carlitz's identity
+  $`\operatorname{Kl}_2(\psi, a)^2 - q = \operatorname{Kl}_3(\psi, a)` for the trace character.
+* {forward}`TauCeti.orthogonalSum_sub_card_eq_hyperKloosterman`:
+  $`U_n(\psi, a) - q = \operatorname{Kl}_{2n+1}(\psi, a)` for $`n \ge 1` and the trace character.
 
 ## References
 
-* L. Carlitz, *A note on exponential sums*, Pacific J. Math. 30 (1969), 35–37, identity (4).
-* D. Xu and X. Zhu, *Bessel F-isocrystals for reductive groups*, Invent. Math. 227 (2022),
+* L. Carlitz, _A note on exponential sums_, Pacific J. Math. 30 (1969), 35–37, identity (4).
+* D. Xu and X. Zhu, _Bessel F-isocrystals for reductive groups_, Invent. Math. 227 (2022),
   997–1092, §1.2.9 and Corollary 5.3.11.
 -/
 
@@ -69,9 +76,10 @@ namespace TauCeti
 variable {F : Type*} [Field F] [Finite F] [Algebra (ZMod 2) F] {K : Type*} [CommRing K]
   [IsDomain K] {ψ₀ : AddChar (ZMod 2) K}
 
-/-- **Carlitz's identity.** Over a finite field `F` of characteristic two with `q` elements, for
-the trace character `ψ = ψ₀ ∘ Tr` of a nontrivial character `ψ₀` of `ZMod 2` with values in a
-domain, and for every unit `a`, `Kl₂(ψ, a)² - q = Kl₃(ψ, a)`. -/
+/-- *Carlitz's identity.* Over a finite field {lean}`F` of characteristic two with $`q` elements,
+for the trace character $`\psi = \psi_0 \circ \operatorname{Tr}` of a nontrivial character
+{lean}`ψ₀` of {lean}`ZMod 2` with values in a domain, and for every unit {lean}`a`,
+$`\operatorname{Kl}_2(\psi, a)^2 - q = \operatorname{Kl}_3(\psi, a)`. -/
 theorem sq_hyperKloosterman_two_sub_card_eq_hyperKloosterman_three (hψ₀ : ψ₀ ≠ 1) (a : Fˣ) :
     hyperKloosterman F 2 (ψ₀.liftTrace F) a ^ 2 - Nat.card F =
       hyperKloosterman F 3 (ψ₀.liftTrace F) a := by
@@ -102,10 +110,11 @@ theorem sq_hyperKloosterman_two_sub_card_eq_hyperKloosterman_three (hψ₀ : ψ�
     sum_units_sum_add_add_mul_inv_eq_hyperKloosterman_three_sub_one hψ]
   ring
 
-/-- **The characteristic-two orthogonal identity.** Over a finite field `F` of characteristic two
-with `q` elements, for the trace character `ψ = ψ₀ ∘ Tr` of a nontrivial character `ψ₀` of
-`ZMod 2` with values in a domain, every `n ≥ 1` and every unit `a`,
-`U_n(ψ, a) - q = Kl_{2n+1}(ψ, a)`. At `n = 1` this is Carlitz's identity. -/
+/-- *The characteristic-two orthogonal identity.* Over a finite field {lean}`F` of characteristic
+two with $`q` elements, for the trace character $`\psi = \psi_0 \circ \operatorname{Tr}` of a
+nontrivial character {lean}`ψ₀` of {lean}`ZMod 2` with values in a domain, every $`n \ge 1` and
+every unit {lean}`a`, $`U_n(\psi, a) - q = \operatorname{Kl}_{2n+1}(\psi, a)`. At $`n = 1` this is
+Carlitz's identity. -/
 theorem orthogonalSum_sub_card_eq_hyperKloosterman (hψ₀ : ψ₀ ≠ 1) {n : ℕ} (hn : 1 ≤ n)
     (a : Fˣ) :
     orthogonalSum F n (ψ₀.liftTrace F) a - Nat.card F =

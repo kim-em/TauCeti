@@ -7,26 +7,30 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.Multiplication
 public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: the identity and the unital non-associative semiring
 
-The identity double coset `(1 : HeckeCoset Δ H H)` gives the multiplicative identity of the
-Hecke ring `𝕋 Δ H R`, following [Shimura][shimura1971], Chapter 3. This file proves that the
-structure constants collapse to a single basis element on convolution by the identity, deduces
-the unit laws `1 * f = f` and `f * 1 = f` of the convolution product of Hecke coset modules
-(where the two identities live at the two different levels), and assembles the
-`NonAssocSemiring (𝕋 Δ H R)` instance.
+The identity double coset $`1 \in \operatorname{HeckeCoset}(\Delta, H, H)` gives the multiplicative
+identity of the Hecke ring $`\mathbb{T} \Delta H R`, following {cite "shimura1971"}[Shimura],
+Chapter 3. This file proves that the structure constants collapse to a single basis element on
+convolution by the identity, deduces the unit laws $`1 \cdot f = f` and $`f \cdot 1 = f` of the
+convolution product of Hecke coset modules (where the two identities live at the two different
+levels), and assembles the $`\operatorname{NonAssocSemiring}(\mathbb{T} \Delta H R)` instance.
 
 Vendored from mathlib4 PR
 [#41279](https://github.com/leanprover-community/mathlib4/pull/41279) (Chris Birkbeck).
 
 ## Main results
 
-* `HeckeCosetModule.one_def`: `(1 : 𝕋 Δ H R) = single R 1 1`.
-* `HeckeCosetModule.one_mul`, `HeckeCosetModule.mul_one`: the identities of the diagonal
-  Hecke rings are one-sided units for the convolution product of Hecke coset modules.
-* the `NonAssocSemiring (𝕋 Δ H R)` instance.
+* {forward}`HeckeCosetModule.one_def`: $`1 = \operatorname{single}(R, 1, 1)` in
+  $`\mathbb{T} \Delta H R`.
+* {forward}`HeckeCosetModule.one_mul`, {forward}`HeckeCosetModule.mul_one`: the identities of the
+  diagonal Hecke rings are one-sided units for the convolution product of Hecke coset modules.
+* the $`\operatorname{NonAssocSemiring}(\mathbb{T} \Delta H R)` instance.
 -/
 
 public section

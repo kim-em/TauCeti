@@ -10,32 +10,38 @@ public import TauCeti.NumberTheory.Height.NumberField
 import Mathlib.Analysis.Complex.IsIntegral
 import TauCeti.Analysis.Complex.AlgebraicReIm
 import TauCeti.NumberTheory.Height.FiniteOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of the real and imaginary parts of an algebraic number
 
-The real and imaginary parts of an algebraic complex number `x` are real algebraic numbers
-(`Complex.isAlgebraic_re`, `Complex.isAlgebraic_im`, in `TauCeti.Analysis.Complex.AlgebraicReIm`).
-Their absolute logarithmic heights are controlled by that of `x`: `h(Re x) ≤ 2 h(x) + 2 log 2` and
-`h(Im x) ≤ 2 h(x) + 2 log 2`. Together with the degree bounds `Complex.natDegree_minpoly_re_le`
-and `Complex.natDegree_minpoly_im_le` of the same file, these let a point of `ℂⁿ` with algebraic
-coordinates be measured through the real point of `ℝ²ⁿ` formed by the real and imaginary parts of
-its coordinates, at the cost of a bounded change of height and degree, as in counting arguments
-for algebraic points on definable sets.
+The real and imaginary parts of an algebraic complex number $`x` are real algebraic numbers
+({name}`Complex.isAlgebraic_re`, {name}`Complex.isAlgebraic_im`, in
+{module}`TauCeti.Analysis.Complex.AlgebraicReIm`). Their absolute logarithmic heights are controlled
+by that of $`x`: $`h(\operatorname{Re} x) \le 2 h(x) + 2 \log 2` and
+$`h(\operatorname{Im} x) \le 2 h(x) + 2 \log 2`. Together with the degree bounds
+{name}`Complex.natDegree_minpoly_re_le` and {name}`Complex.natDegree_minpoly_im_le` of the same
+file, these let a point of $`\mathbb{C}^n` with algebraic coordinates be measured through the real
+point of $`\mathbb{R}^{2n}` formed by the real and imaginary parts of its coordinates, at the cost
+of a bounded change of height and degree, as in counting arguments for algebraic points on definable
+sets.
 
-The height bounds come from `Re x = (x + conj x) / 2` and `Im x = (x - conj x) / (2 i)`, since
-complex conjugation preserves absolute heights, together with the absolute bounds
-`NumberField.absLogHeight₁_add_le` and `NumberField.absLogHeight₁_mul_le`.
+The height bounds come from $`\operatorname{Re} x = (x + \operatorname{conj}(x)) / 2` and
+$`\operatorname{Im} x = (x - \operatorname{conj}(x)) / (2 i)`, since complex conjugation preserves
+absolute heights, together with the absolute bounds {name}`NumberField.absLogHeight₁_add_le` and
+{name}`NumberField.absLogHeight₁_mul_le`.
 
 ## Main results
 
-* `Complex.absLogHeight₁_re_le`, `Complex.absLogHeight₁_im_le`: the height bounds.
+* {forward}`Complex.absLogHeight₁_re_le`, {forward}`Complex.absLogHeight₁_im_le`: the height bounds.
 
 ## References
 
-* B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, Enseign. Math. 52
+* B. Conrad, _Chow's K/k-image and K/k-trace, and the Lang–Néron theorem_, Enseign. Math. 52
   (2006), §9, for the height inequalities.
-* J. Tsimerman, *The André–Oort conjecture for `A_g`*, Ann. of Math. 187 (2018), §6.2, for the
+* J. Tsimerman, _The André–Oort conjecture for $`A_g`_, Ann. of Math. 187 (2018), §6.2, for the
   passage to real and imaginary parts in point counting.
 -/
 
@@ -45,8 +51,8 @@ open ComplexConjugate NumberField
 
 namespace Complex
 
-/-- **Height of the real part.** The real part of an algebraic complex number `x` has absolute
-logarithmic height at most `2 h(x) + 2 log 2`. -/
+/-- *Height of the real part.* The real part of an algebraic complex number {lean}`x` has absolute
+logarithmic height at most $`2 h(x) + 2 \log 2`. -/
 theorem absLogHeight₁_re_le (x : ℂ) (hx : IsAlgebraic ℚ x) :
     absLogHeight₁ x.re ≤ 2 * absLogHeight₁ x + 2 * Real.log 2 := by
   have hc : IsAlgebraic ℚ (conj x) := isAlgebraic_conj hx
@@ -58,8 +64,8 @@ theorem absLogHeight₁_re_le (x : ℂ) (hx : IsAlgebraic ℚ x) :
   rw [absLogHeight₁_map] at h₁
   linarith
 
-/-- **Height of the imaginary part.** The imaginary part of an algebraic complex number `x` has
-absolute logarithmic height at most `2 h(x) + 2 log 2`. -/
+/-- *Height of the imaginary part.* The imaginary part of an algebraic complex number {lean}`x` has
+absolute logarithmic height at most $`2 h(x) + 2 \log 2`. -/
 theorem absLogHeight₁_im_le (x : ℂ) (hx : IsAlgebraic ℚ x) :
     absLogHeight₁ x.im ≤ 2 * absLogHeight₁ x + 2 * Real.log 2 := by
   have hc : IsAlgebraic ℚ (conj x) := isAlgebraic_conj hx

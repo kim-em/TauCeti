@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LFunctions.Data.Basic
 
 import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives of the completed functional equation
 
@@ -20,7 +22,7 @@ zeros. These are the reflection identities used to shift contours in explicit fo
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section

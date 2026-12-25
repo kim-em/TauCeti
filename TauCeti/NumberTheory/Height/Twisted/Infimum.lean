@@ -9,24 +9,26 @@ public import TauCeti.NumberTheory.Height.Twisted.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Order.Minimal
 
+set_option doc.verso true
+
 /-!
 # Rational successive infima of twisted heights
 
-The `i`-th rational successive infimum is the infimum of the nonnegative thresholds at
-which the points of bounded twisted height span a space of dimension at least `i`.
+The $`i`-th rational successive infimum is the infimum of the nonnegative thresholds at
+which the points of bounded twisted height span a space of dimension at least $`i`.
 The rational infimum space is the intersection of those spans at all thresholds strictly
-above that infimum. All points and spans here are over the fixed number field `K`, not
+above that infimum. All points and spans here are over the fixed number field $`K`, not
 its algebraic closure.
 
 Finite dimension makes this intersection equal to one of the threshold spans, without
 asserting that the infimum itself is attained. In particular, a strict gap between the
-`i`-th and `(i+1)`-st infima gives an infimum space of dimension exactly `i`.
-For unweighted coordinate forms the positive-index infima are `1`, the zeroth infimum
+$`i`-th and $`(i+1)`-st infima gives an infimum space of dimension exactly $`i`.
+For unweighted coordinate forms the positive-index infima are $`1`, the zeroth infimum
 space is zero, and every positive-index infimum space is the whole space.
 
 These order and dimension statements require no independence or finite-support conditions
-on the forms and weights: they apply even to the total `finprod` convention of
-`twistedHeight`. The index bounds are essential, since the real infimum of an empty
+on the forms and weights: they apply even to the total {name}`finprod` convention of
+{name}`TauCeti.twistedHeight`. The index bounds are essential, since the real infimum of an empty
 threshold set is a junk value.
 
 ## References
@@ -45,17 +47,17 @@ variable {K : Type*} [Field K] [NumberField K] {n : ℕ}
   (L : GlobalNumberFields.Place K → Fin n → Fin n → K)
   (c : GlobalNumberFields.Place K → Fin n → ℝ) (Q : ℝ)
 
-/-- The `K`-span of the `K`-points of twisted height at most `r`. -/
+/-- The {lean}`K`-span of the {lean}`K`-points of twisted height at most {lean}`r`. -/
 def twistedHeightSpan (r : ℝ) : Submodule K (Fin n → K) :=
   span K {x | twistedHeight L c Q x ≤ r}
 
-/-- The `i`-th rational successive infimum, with the zeroth infimum equal to zero.
-Only indices at most `n` have a nonempty threshold set. -/
+/-- The {lean}`i`-th rational successive infimum, with the zeroth infimum equal to zero.
+Only indices at most {lean}`n` have a nonempty threshold set. -/
 def rationalSuccessiveInfimum (i : ℕ) : ℝ :=
   sInf {r : ℝ | 0 ≤ r ∧ i ≤ finrank K (twistedHeightSpan L c Q r)}
 
 /-- The rational infimum space: intersect the bounded-height spans at every threshold
-strictly larger than the `i`-th rational successive infimum. -/
+strictly larger than the {lean}`i`-th rational successive infimum. -/
 def rationalInfimumSpace (i : ℕ) : Submodule K (Fin n → K) :=
   ⨅ r > rationalSuccessiveInfimum L c Q i, twistedHeightSpan L c Q r
 
@@ -76,7 +78,7 @@ theorem twistedHeightSpan_le {r : ℝ} {S : Submodule K (Fin n → K)} :
   rw [twistedHeightSpan_def, span_le]
   rfl
 
-/-- The defining threshold infimum for the `i`-th rational successive infimum. -/
+/-- The defining threshold infimum for the {lean}`i`-th rational successive infimum. -/
 theorem rationalSuccessiveInfimum_def (i : ℕ) :
     rationalSuccessiveInfimum L c Q i =
       sInf {r : ℝ | 0 ≤ r ∧ i ≤ finrank K (twistedHeightSpan L c Q r)} := (rfl)
@@ -123,7 +125,8 @@ theorem rationalSuccessiveInfimum_nonneg (i : ℕ) :
     0 ≤ rationalSuccessiveInfimum L c Q i :=
   Real.sInf_nonneg fun _ hr ↦ hr.1
 
-/-- A nonnegative threshold whose span has dimension at least `i` bounds the `i`-th infimum. -/
+/-- A nonnegative threshold whose span has dimension at least {lean}`i` bounds the {lean}`i`-th
+infimum. -/
 theorem rationalSuccessiveInfimum_le {i : ℕ} {r : ℝ} (hr : 0 ≤ r)
     (hi : i ≤ finrank K (twistedHeightSpan L c Q r)) :
     rationalSuccessiveInfimum L c Q i ≤ r :=
@@ -141,7 +144,7 @@ theorem rationalSuccessiveInfimum_mono {i j : ℕ} (hij : i ≤ j) (hj : j ≤ n
   csInf_le_csInf ⟨0, fun _ h ↦ h.1⟩ (successiveThreshold_nonempty L c Q hj)
     fun _ h ↦ ⟨h.1, hij.trans h.2⟩
 
-/-- Every threshold strictly above the `i`-th infimum has span dimension at least `i`.
+/-- Every threshold strictly above the {lean}`i`-th infimum has span dimension at least {lean}`i`.
 No attainment at the infimum is required. -/
 theorem le_finrank_twistedHeightSpan_of_infimum_lt {i : ℕ} (hi : i ≤ n)
     {r : ℝ} (hr : rationalSuccessiveInfimum L c Q i < r) :
@@ -149,7 +152,7 @@ theorem le_finrank_twistedHeightSpan_of_infimum_lt {i : ℕ} (hi : i ≤ n)
   obtain ⟨t, ht, htr⟩ := exists_lt_of_csInf_lt (successiveThreshold_nonempty L c Q hi) hr
   exact ht.2.trans (Submodule.finrank_mono (monotone_twistedHeightSpan L c Q htr.le))
 
-/-- Below the next infimum, a nonnegative threshold has span dimension at most `i`. -/
+/-- Below the next infimum, a nonnegative threshold has span dimension at most {lean}`i`. -/
 theorem finrank_twistedHeightSpan_le_of_lt_infimum {i : ℕ} {r : ℝ} (hr : 0 ≤ r)
     (hi : r < rationalSuccessiveInfimum L c Q (i + 1)) :
     finrank K (twistedHeightSpan L c Q r) ≤ i := by
@@ -179,7 +182,8 @@ theorem exists_rationalInfimumSpace_eq_twistedHeightSpan (i : ℕ) :
     exact (Submodule.eq_of_le_of_finrank_eq hle
       (le_antisymm (Submodule.finrank_mono hle) (hr.2 ht (Submodule.finrank_mono hle)))).ge
 
-/-- In its meaningful index range the `i`-th infimum space has dimension at least `i`. -/
+/-- In its meaningful index range the {lean}`i`-th infimum space has dimension at least {lean}`i`.
+-/
 theorem le_finrank_rationalInfimumSpace {i : ℕ} (hi : i ≤ n) :
     i ≤ finrank K (rationalInfimumSpace L c Q i) := by
   obtain ⟨r, hr, heq⟩ := exists_rationalInfimumSpace_eq_twistedHeightSpan L c Q i
@@ -213,7 +217,7 @@ theorem rationalInfimumSpace_last : rationalInfimumSpace L c Q n = ⊤ := by
 /-! ## Unweighted coordinate forms -/
 
 /-- The bounded-height span for unweighted coordinate forms jumps from zero to the whole
-space at threshold `1`. This includes empty coordinate spaces. -/
+space at threshold $`1`. This includes empty coordinate spaces. -/
 theorem twistedHeightSpan_coordForms_zero (r : ℝ) :
     twistedHeightSpan (coordForms K n) 0 Q r = if 1 ≤ r then ⊤ else ⊥ := by
   classical
@@ -242,7 +246,7 @@ theorem twistedHeightSpan_coordForms_zero (r : ℝ) :
       exact Real.one_le_rpow (Height.one_le_mulHeight x) (by positivity)
     exact hr (hheight.trans hx)
 
-/-- The positive-index rational successive infima of unweighted coordinate forms are `1`. -/
+/-- The positive-index rational successive infima of unweighted coordinate forms are $`1`. -/
 @[simp]
 theorem rationalSuccessiveInfimum_coordForms_zero {i : ℕ} (hi : 0 < i) (hin : i ≤ n) :
     rationalSuccessiveInfimum (coordForms K n) 0 Q i = 1 := by

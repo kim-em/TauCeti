@@ -7,35 +7,40 @@ module
 
 public import Mathlib.NumberTheory.Height.NumberField
 public import TauCeti.Order.Northcott.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequences of rapidly growing height
 
 Roth's theorem is proved by contradiction from an infinite set of solutions, and the proof needs
 from that set a tuple of solutions whose heights are spread out: the first height is at least a
-large `L`, so that the error terms of the auxiliary polynomial are small against every height,
-and each height is at least `M` times the previous one, so that the partial degrees
-`d j ≈ D / h (β j)` drop fast enough for Roth's lemma. Such a sequence is called
-`(L, M)`-independent. By Northcott's theorem every infinite subset of a number field contains one,
-for all `L` and `M`.
+large $`L`, so that the error terms of the auxiliary polynomial are small against every height,
+and each height is at least $`M` times the previous one, so that the partial degrees
+$`d_j \approx D / h(\beta_j)` drop fast enough for Roth's lemma. Such a sequence is called
+$`(L, M)`-independent. By Northcott's theorem every infinite subset of a number field contains one,
+for all $`L` and $`M`.
 
-The heights are Mathlib's relative logarithmic heights `Height.logHeight₁`; since `M` is a ratio
-of heights and `L` is arbitrary, the notion is the same for the absolute heights.
+The heights are Mathlib's relative logarithmic heights {name}`Height.logHeight₁`; since $`M` is a
+ratio of heights and $`L` is arbitrary, the notion is the same for the absolute heights.
 
 ## Main results
 
-* `TauCeti.IsHeightIndependent`: `(L, M)`-independence of a sequence.
-* `Set.Infinite.exists_isHeightIndependent`: every infinite set in a field with the Northcott
-  property contains an `(L, M)`-independent sequence.
-* `TauCeti.IsHeightIndependent.strictMono_logHeight₁` and `TauCeti.IsHeightIndependent.injective`:
-  for `0 < L` and `1 < M` the heights strictly increase and the terms are distinct.
+* {forward}`TauCeti.IsHeightIndependent`: $`(L, M)`-independence of a sequence.
+* {forward}`Set.Infinite.exists_isHeightIndependent`: every infinite set in a field with the
+  Northcott property contains an $`(L, M)`-independent sequence.
+* {forward}`TauCeti.IsHeightIndependent.strictMono_logHeight₁` and
+  {forward}`TauCeti.IsHeightIndependent.injective`: for $`0 < L` and $`1 < M` the heights strictly
+  increase and the terms are distinct.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), 6.4.4.
-* The statements follow Ralf Stephan's formalization
-  `DiophantineApproximation/IndependentHeights.lean` in `rwst/Subspace-Theorems` (Apache 2.0).
+* The statements follow Ralf Stephan's formalization the file
+  DiophantineApproximation/IndependentHeights.lean in
+  [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (Apache 2.0).
 -/
 
 public section
@@ -46,8 +51,9 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K]
 
-/-- A sequence `β` is **`(L, M)`-independent** if its first term has logarithmic height at least
-`L` and each term has logarithmic height at least `M` times that of its predecessor. -/
+/-- A sequence {lean}`β` is *$`(L, M)`-independent* if its first term has logarithmic height at
+least {lean}`L` and each term has logarithmic height at least {lean}`M` times that of its
+predecessor. -/
 def IsHeightIndependent (L M : ℝ) (β : ℕ → K) : Prop :=
   L ≤ logHeight₁ (β 0) ∧ ∀ j, M * logHeight₁ (β j) ≤ logHeight₁ (β (j + 1))
 
@@ -67,7 +73,7 @@ theorem mul_logHeight₁_le (hβ : IsHeightIndependent L M β) (j : ℕ) :
     M * logHeight₁ (β j) ≤ logHeight₁ (β (j + 1)) :=
   hβ.2 j
 
-/-- The logarithmic heights of an `(L, M)`-independent sequence with `0 < L` and `1 < M` are
+/-- The logarithmic heights of an $`(L, M)`-independent sequence with $`0 < L` and $`1 < M` are
 strictly increasing. -/
 theorem strictMono_logHeight₁ (hβ : IsHeightIndependent L M β) (hL : 0 < L) (hM : 1 < M) :
     StrictMono fun j ↦ logHeight₁ (β j) := by
@@ -79,7 +85,7 @@ theorem strictMono_logHeight₁ (hβ : IsHeightIndependent L M β) (hL : 0 < L) 
   refine strictMono_nat_of_lt_succ fun j ↦ lt_of_lt_of_le ?_ (hβ.2 j)
   nlinarith [hpos j]
 
-/-- The terms of an `(L, M)`-independent sequence with `0 < L` and `1 < M` are distinct. -/
+/-- The terms of an $`(L, M)`-independent sequence with $`0 < L` and $`1 < M` are distinct. -/
 theorem injective (hβ : IsHeightIndependent L M β) (hL : 0 < L) (hM : 1 < M) :
     Function.Injective β :=
   fun _ _ h ↦ (hβ.strictMono_logHeight₁ hL hM).injective (congrArg logHeight₁ h)
@@ -94,7 +100,7 @@ open TauCeti
 
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] [Northcott (logHeight₁ (K := K))]
 
-/-- **Every infinite set contains an `(L, M)`-independent sequence**, in a field whose logarithmic
+/-- *Every infinite set contains an $`(L, M)`-independent sequence*, in a field whose logarithmic
 height has the Northcott property, such as a number field. -/
 theorem exists_isHeightIndependent {X : Set K} (hX : X.Infinite) (L M : ℝ) :
     ∃ β : ℕ → K, (∀ j, β j ∈ X) ∧ IsHeightIndependent L M β := by

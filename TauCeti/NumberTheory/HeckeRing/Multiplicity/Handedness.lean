@@ -7,42 +7,51 @@ module
 
 public import TauCeti.GroupTheory.DoubleCoset.Inv
 public import TauCeti.NumberTheory.HeckeRing.Associativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right-coset collisions and the handedness of Shimura's multiplicity
 
-`DoubleCoset.multiplicity Γ₁ Γ₂ Γ₃ g h d` counts the pairs of representatives of the *left*-coset
-decompositions `Γ₁ g Γ₂ = ⊔ᵢ σᵢ g Γ₂` and `Γ₂ h Γ₃ = ⊔ⱼ τⱼ h Γ₃` whose product lies in the left
-coset `d Γ₃`. A slash sum runs instead over the *right*-coset decomposition
-`Γ₁ δ Γ₂ = ⊔ᵥ Γ₁ (δ τᵥ⁻¹)`, so composing two slash sums produces a count of pairs whose product
-lies in a *right* coset `Γ₁ d`. This file identifies the two counts.
+{name}`DoubleCoset.multiplicity` applied to Γ₁, Γ₂, Γ₃, g, h, d counts the pairs of representatives
+of the _left_-coset decompositions $`\Gamma_1 g \Gamma_2 = \bigsqcup_i \sigma_i g \Gamma_2` and
+$`\Gamma_2 h \Gamma_3 = \bigsqcup_j \tau_j h \Gamma_3` whose product lies in the left coset
+$`d \Gamma_3`. A slash sum runs instead over the _right_-coset decomposition
+$`\Gamma_1 \delta \Gamma_2 = \bigsqcup_v \Gamma_1 (\delta \tau_v^{-1})`, so composing two slash sums
+produces a count of pairs whose product lies in a _right_ coset $`\Gamma_1 d`. This file identifies
+the two counts.
 
-Inversion is an anti-automorphism carrying `Γ₁ δ Γ₂` to `Γ₂ δ⁻¹ Γ₁` and right cosets to left
-cosets, and it carries the product `(δ₁ τᵥ⁻¹) (δ₂ σ_w⁻¹)` of two right-coset representatives to
-`(σ_w δ₂⁻¹) (τᵥ δ₁⁻¹)`, which is exactly the product `multiplicity` counts — with the two factors
-*exchanged*. So
+Inversion is an anti-automorphism carrying $`\Gamma_1 \delta \Gamma_2` to
+$`\Gamma_2 \delta^{-1} \Gamma_1` and right cosets to left cosets, and it carries the product
+$`(\delta_1 \tau_v^{-1}) (\delta_2 \sigma_w^{-1})` of two right-coset representatives to
+$`(\sigma_w \delta_2^{-1}) (\tau_v \delta_1^{-1})`, which is exactly the product
+{name (full := DoubleCoset.multiplicity)}`multiplicity` counts — with the two factors _exchanged_.
+So
 
-`#{(v, w) | (δ₁ τᵥ⁻¹) (δ₂ σ_w⁻¹) ∈ Γ₁ d} = m_{Γ₃ Γ₂ Γ₁}(δ₂⁻¹, δ₁⁻¹; d⁻¹)`.
+$`\#\{(v, w) \mid (\delta_1 \tau_v^{-1}) (\delta_2 \sigma_w^{-1}) \in \Gamma_1 d\} = m_{\Gamma_3 \Gamma_2 \Gamma_1}(\delta_2^{-1}, \delta_1^{-1}; d^{-1})`.
 
 The exchange of factors is not an artefact of the proof: it is the same order reversal that makes
-the action of a Hecke ring on modular forms an *anti*-homomorphism.
+the action of a Hecke ring on modular forms an _anti_-homomorphism.
 
-Nothing here mentions a slash action, a weight or `GL (Fin 2) ℚ`: which right cosets the products
-of representatives meet is a question about the group alone, so it is answered alongside the rest
-of the multiplicity API rather than in a file about modular forms.
+Nothing here mentions a slash action, a weight or
+$`\operatorname{GL}(\operatorname{Fin} 2, \mathbb{Q})`: which right cosets the products of
+representatives meet is a question about the group alone, so it is answered alongside the rest of
+the multiplicity API rather than in a file about modular forms.
 
 ## Main results
 
-* `DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity`: the right-coset collision count of a
-  pair of right-coset decompositions is Shimura's multiplicity, with the factors exchanged and
+* {forward}`DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity`: the right-coset collision count
+  of a pair of right-coset decompositions is Shimura's multiplicity, with the factors exchanged and
   the arguments inverted.
-* `DoubleCoset.card_pairs_mem_rightCoset_congr`: that count depends on the target only through
-  its double coset — each right coset of a fixed double coset is hit the same number of times.
+* {forward}`DoubleCoset.card_pairs_mem_rightCoset_congr`: that count depends on the target only
+  through its double coset — each right coset of a fixed double coset is hit the same number of
+  times.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.1 (the multiplicity) and §3.4 (the slash sum).
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.1 (the multiplicity) and §3.4 (the slash sum).
 -/
 
 public section
@@ -55,15 +64,16 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G]
 
-/-- **The right-coset collision count is Shimura's multiplicity.**
+/-- *The right-coset collision count is Shimura's multiplicity.*
 
-`δ₁ τᵥ⁻¹` runs over the representatives of the right cosets of `Γ₁ δ₁ Γ₂` and `δ₂ σ_w⁻¹` over
-those of `Γ₂ δ₂ Γ₃`; the number of pairs whose product lands in the right coset `Γ₁ d` is the
-multiplicity of `d⁻¹` for the *reversed* triple.
+$`\delta_1 \tau_v^{-1}` runs over the representatives of the right cosets of
+$`\Gamma_1 \delta_1 \Gamma_2` and $`\delta_2 \sigma_w^{-1}` over those of
+$`\Gamma_2 \delta_2 \Gamma_3`; the number of pairs whose product lands in the right coset
+$`\Gamma_1 d` is the multiplicity of $`d^{-1}` for the _reversed_ triple.
 
 Both the exchange of the two factors and the inversion of all three arguments come from the same
 source: inversion is an anti-automorphism, and it is what turns the right-coset index a slash sum
-uses into the left-coset index `multiplicity` is defined with. -/
+uses into the left-coset index {name}`multiplicity` is defined with. -/
 theorem card_pairs_mem_rightCoset_eq_multiplicity (Γ₁ Γ₂ Γ₃ : Subgroup G) (δ₁ δ₂ d : G) :
     Nat.card {p : DecompQuotient Γ₂ Γ₁ δ₁⁻¹ × DecompQuotient Γ₃ Γ₂ δ₂⁻¹ |
         δ₁ * (p.1.out : G)⁻¹ * (δ₂ * (p.2.out : G)⁻¹) ∈ op d • (Γ₁ : Set G)} =
@@ -76,9 +86,9 @@ theorem card_pairs_mem_rightCoset_eq_multiplicity (Γ₁ Γ₂ Γ₃ : Subgroup 
   simp only [mul_assoc, mem_rightCoset_iff, SetLike.mem_coe, Set.mem_ofPred_eq, QuotientGroup.eq,
     mul_inv_rev, inv_inv, Equiv.prodComm_apply, Prod.snd_swap, Prod.fst_swap]
 
-/-- **Each right coset of a fixed double coset is hit the same number of times.** The right-coset
-collision count of `card_pairs_mem_rightCoset_eq_multiplicity` depends on the target `d` only
-through the double coset `Γ₁ d Γ₃`.
+/-- *Each right coset of a fixed double coset is hit the same number of times.* The right-coset
+collision count of {name}`card_pairs_mem_rightCoset_eq_multiplicity` depends on the target {lean}`d`
+only through the double coset $`\Gamma_1 d \Gamma_3`.
 
 This is the uniformity that turns the composite of two slash sums into a multiplicity-weighted
 sum of slash sums: within one double coset every right coset contributes the same count, so that

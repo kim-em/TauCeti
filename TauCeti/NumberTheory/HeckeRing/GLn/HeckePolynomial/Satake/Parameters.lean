@@ -9,38 +9,45 @@ public import Mathlib.Algebra.Polynomial.Splits
 public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic
 import TauCeti.Algebra.Polynomial.Splits
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Satake parameter extraction and exponent identification for the `GL_n` Hecke polynomial
+# Satake parameter extraction and exponent identification for the $`\operatorname{GL}_n` Hecke
+polynomial
 
-This file develops the existence of Satake root tuples for `TauCeti.glnHeckePolynomial n q T` over
-any commutative ring in which the polynomial splits, and the identification (up to permutation) of
-its roots with exponent parameters when evaluated on a nonzero linear functional at a simultaneous
-Hecke eigenvector.
+This file develops the existence of Satake root tuples for
+$`\operatorname{glnHeckePolynomial}(n, q, T)` over any commutative ring in which the polynomial
+splits, and the identification (up to permutation) of its roots with exponent parameters when
+evaluated on a nonzero linear functional at a simultaneous Hecke eigenvector.
 
 ## Main results
 
-* `TauCeti.exists_glnHeckePolynomial_eq_prod_X_sub_C`: over any commutative ring `A`, if `T 0 = 1`
-  and `glnHeckePolynomial n q T` splits, there exists `y : Fin n → A` with
-  `glnHeckePolynomial n q T = ∏ j, (X - C (y j))`.
-* `LinearMap.exists_perm_of_glnHeckePolynomial_eq_prod_X_sub_C_of_pow_choose_two_mul_apply`: if a
-  linear functional `ℓ : V →ₗ[A] A` is nonzero at a simultaneous Hecke eigenvector `x`
-  (`T i x = t i • x`) and satisfies `q ^ i.choose 2 * ℓ (T i x) = e_i(θ) * ℓ x`, then the roots of
-  `glnHeckePolynomial n q t` are a permutation of `θ`.
+* {forward}`TauCeti.exists_glnHeckePolynomial_eq_prod_X_sub_C`: over any commutative ring $`A`, if
+  $`T(0) = 1` and $`\operatorname{glnHeckePolynomial}(n, q, T)` splits, there exists
+  $`y : \operatorname{Fin}(n) \to A` with
+  $`\operatorname{glnHeckePolynomial}(n, q, T) = \prod_j (X - C(y(j)))`.
+* {forward}`LinearMap.exists_perm_of_glnHeckePolynomial_eq_prod_X_sub_C_of_pow_choose_two_mul_apply`:
+  if a linear functional $`\ell`, an $`A`-linear map from $`V` to $`A`, is nonzero at a simultaneous
+  Hecke eigenvector $`x` ($`T i x = t i \cdot x`) and satisfies
+  $`q^{\binom{i}{2}} \cdot \ell(T(i, x)) = e_i(\theta) \cdot \ell(x)`, then the roots of
+  $`\operatorname{glnHeckePolynomial}(n, q, t)` are a permutation of $`\theta`.
 
 ## References
 
-* I. Satake, *Theory of spherical functions on reductive algebraic groups over `𝔭`-adic fields*,
-  Publ. Math. IHÉS **18** (1963), 5–69.
-* W. Casselman, *The unramified principal series of `p`-adic groups I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
+* I. Satake, _Theory of spherical functions on reductive algebraic groups over $`\mathfrak{p}`-adic
+  fields_, Publ. Math. IHÉS *18* (1963), 5–69.
+* W. Casselman, _The unramified principal series of $`p`-adic groups I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
 
 ## Provenance
 
-* New results built on `TauCeti.glnHeckePolynomial` and
-  `TauCeti.glnHeckePolynomial_eq_prod_X_sub_C_of_pow_choose_two_mul` (whose underlying Hecke
-  polynomial framework is adapted from `src/Lib/LocalGL/Iwahori/` in `grh-lean`,
-  https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* New results built on {name}`TauCeti.glnHeckePolynomial` and
+  {name}`TauCeti.glnHeckePolynomial_eq_prod_X_sub_C_of_pow_choose_two_mul` (whose underlying Hecke
+  polynomial framework is adapted from
+  [src/Lib/LocalGL/Iwahori/](https://github.com/lsernau/grh-lean/tree/HEAD/src/Lib/LocalGL/Iwahori)
+  in grh-lean, https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -50,9 +57,10 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- **Existence of Satake root parameters over any splitting ring.** Over any commutative ring `A`,
-if `T 0 = 1` and `glnHeckePolynomial n q T` splits, there exists `y : Fin n → A` such that
-`glnHeckePolynomial n q T = ∏ j, (X - C (y j))`. -/
+/-- *Existence of Satake root parameters over any splitting ring.* Over any commutative ring
+{lean}`A`, if {lean}`T 0 = 1` and {lean}`glnHeckePolynomial n q T` splits, there exists
+$`y : \operatorname{Fin}(n) \to A` such that
+$`\operatorname{glnHeckePolynomial}(n, q, T) = \prod_j (X - C(y(j)))`. -/
 theorem exists_glnHeckePolynomial_eq_prod_X_sub_C {A : Type*} [CommRing A] {n : ℕ}
     {q : A} {T : Fin (n + 1) → A}
     (hT0 : T 0 = 1) (hsplits : (glnHeckePolynomial n q T).Splits) :
@@ -68,11 +76,12 @@ end TauCeti
 
 namespace LinearMap
 
-/-- **Identification of Hecke polynomial roots with exponent parameters.** Let `x` be a simultaneous
-eigenvector of operators `T i` (`T i x = t i • x`) with Hecke polynomial
-`glnHeckePolynomial n q t = ∏ j, (X - C (y j))`. If a linear functional `ℓ : V →ₗ[A] A` satisfies
-`ℓ x ≠ 0` and `q ^ i.choose 2 * ℓ (T i x) = e_i(θ) * ℓ x` for all `i : Fin (n + 1)`, then `y` is
-a permutation of `θ`. -/
+/-- *Identification of Hecke polynomial roots with exponent parameters.* Let {lean}`x` be a
+simultaneous eigenvector of operators $`T(i)` ($`T i x = t i \cdot x`) with Hecke polynomial
+{lean}`TauCeti.glnHeckePolynomial n q t = ∏ j, (X - C (y j))`. If a linear functional
+{lean}`ℓ : V →ₗ[A] A` satisfies {lean}`ℓ x ≠ 0` and
+$`q^{\binom{i}{2}} \cdot \ell(T(i, x)) = e_i(\theta) \cdot \ell(x)` for all
+$`i : \operatorname{Fin}(n + 1)`, then {lean}`y` is a permutation of {lean}`θ`. -/
 theorem exists_perm_of_glnHeckePolynomial_eq_prod_X_sub_C_of_pow_choose_two_mul_apply
     {A : Type*} [CommRing A] [IsDomain A] {n : ℕ}
     {V : Type*} [AddCommGroup V] [Module A V]

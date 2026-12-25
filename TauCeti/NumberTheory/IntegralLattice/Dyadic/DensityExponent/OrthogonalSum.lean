@@ -9,36 +9,41 @@ public import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Prod
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.DensityExponent.JordanSplitting
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.DensityExponent.Sum
 import TauCeti.NumberTheory.IntegralLattice.JordanSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic density profile of an orthogonal sum
 
-The sum of Jordan splittings of the summands, constituent by constituent, is a Jordan splitting
-of the orthogonal sum (`LinearMap.BilinForm.IsJordanSplitting.prod`). The constituent of scale
-`π ^ i` of that splitting has rank the sum of the two ranks, and it is of type I exactly when one
-of the two summed constituents is: a self-pairing `B x x + C y y` escapes `π ^ (i + 1)` only if
-one of `B x x` and `C y y` does. So the dyadic density profile of `L ⊕ M` is the sum of the
-profiles of `L` and `M`, and Cho's exponents of `L ⊕ M` are computed from those of `L` and `M` by
-`TauCeti.DyadicJordanProfile.nM_add`, `TauCeti.DyadicJordanProfile.nQ_add` and
-`TauCeti.DyadicJordanProfile.densityExponent_add` when the dyadic scales of `L` lie below those
-of `M`.
+The sum of Jordan splittings of the summands, constituent by constituent, is a Jordan splitting of
+the orthogonal sum ({name}`LinearMap.BilinForm.IsJordanSplitting.prod`). The constituent of scale
+$`\pi^i` of that splitting has rank the sum of the two ranks, and it is of type I exactly when one
+of the two summed constituents is: a self-pairing $`B(x, x) + C(y, y)` escapes $`\pi^{i + 1}` only
+if one of $`B(x, x)` and $`C(y, y)` does. So the dyadic density profile of $`L \oplus M` is the sum
+of the profiles of $`L` and $`M`, and Cho's exponents of $`L \oplus M` are computed from those of
+$`L` and $`M` by {name}`TauCeti.DyadicJordanProfile.nM_add`,
+{name}`TauCeti.DyadicJordanProfile.nQ_add` and
+{name}`TauCeti.DyadicJordanProfile.densityExponent_add` when the dyadic scales of $`L` lie below
+those of $`M`.
 
-The lattice `⟨1⟩ ⊕ ⟨2⟩` is the first example where a type-I pair straddles the two summands:
-its profile is two type-I constituents at the adjacent scales `1` and `2`, and its density
-exponent is `2`, not the sum `1 + 2` of the exponents of `⟨1⟩` and `⟨2⟩`.
+The lattice $`\langle1\rangle \oplus \langle2\rangle` is the first example where a type-I pair
+straddles the two summands: its profile is two type-I constituents at the adjacent scales $`1` and
+$`2`, and its density exponent is $`2`, not the sum $`1 + 2` of the exponents of $`\langle1\rangle`
+and $`\langle2\rangle`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_prod`: the profile of the product
-  of two Jordan splittings is the sum of their profiles.
-* `TauCeti.IntegralLattice.dyadicJordanProfile_orthogonalSum`: the dyadic profile of the
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.dyadicJordanProfile_prod`: the profile of the
+  product of two Jordan splittings is the sum of their profiles.
+* {forward}`TauCeti.IntegralLattice.dyadicJordanProfile_orthogonalSum`: the dyadic profile of the
   orthogonal sum of two nondegenerate lattices is the sum of their dyadic profiles.
-* `TauCeti.IntegralLattice.densityExponent_dyadicJordanProfile_rankOne_one_orthogonalSum_two`:
-  the lattice `⟨1⟩ ⊕ ⟨2⟩` has dyadic density exponent `2`.
+* {forward}`TauCeti.IntegralLattice.densityExponent_dyadicJordanProfile_rankOne_one_orthogonalSum_two`:
+  the lattice $`\langle1\rangle \oplus \langle2\rangle` has dyadic density exponent $`2`.
 
 ## References
 
-* S. Cho, *Group schemes and local densities of quadratic lattices in residue characteristic 2*,
+* S. Cho, _Group schemes and local densities of quadratic lattices in residue characteristic 2_,
   Compositio Math. 151 (2015), Definition 2.1, Section 2.3, and Lemma 5.1.
 -/
 
@@ -55,8 +60,9 @@ variable {R M M' : Type*} [CommRing R] [IsDomain R] [IsLocalRing R] [AddCommGrou
   [Module.Finite R M'] {B : BilinForm R M} {C : BilinForm R M'} {π : R}
   {N : ℕ → Submodule R M} {N' : ℕ → Submodule R M'}
 
-/-- **The profile of an orthogonal sum.** The profile of the Jordan splitting of `B.prod C` by
-the products `N i × N' i` is the sum of the profiles of the splittings `N` and `N'`. -/
+/-- *The profile of an orthogonal sum.* The profile of the Jordan splitting of {lean}`B.prod C` by
+the products $`N i \times N' i` is the sum of the profiles of the splittings {lean}`N` and
+{lean}`N'`. -/
 theorem IsJordanSplitting.dyadicJordanProfile_prod (h : B.IsJordanSplitting π N)
     (h' : C.IsJordanSplitting π N') (hB : B.IsSymm) (hC : C.IsSymm) (hπ : π ≠ 0)
     (hπ' : ¬IsUnit π) :
@@ -89,7 +95,7 @@ namespace TauCeti.IntegralLattice
 
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
 
-/-- **The dyadic profile of an orthogonal sum** of two nondegenerate lattices is the sum of their
+/-- *The dyadic profile of an orthogonal sum* of two nondegenerate lattices is the sum of their
 dyadic profiles. -/
 theorem dyadicJordanProfile_orthogonalSum {L : IntegralLattice V} {M : IntegralLattice W}
     (hL : L.form.Nondegenerate) (hM : M.form.Nondegenerate) :
@@ -104,7 +110,8 @@ theorem dyadicJordanProfile_orthogonalSum {L : IntegralLattice V} {M : IntegralL
   exact hsum.dyadicJordanProfile_eq_of_equivalent _ _ _ hprod _
     ⟨L.localOrthogonalSumIsometry M 2⟩
 
-/-- **The lattice `⟨1⟩ ⊕ ⟨2⟩` is two adjacent type I constituents** at the scales `1` and `2`. -/
+/-- *The lattice $`\langle1\rangle \oplus \langle2\rangle` is two adjacent type I constituents* at
+the scales $`1` and $`2`. -/
 theorem dyadicJordanProfile_rankOne_one_orthogonalSum_two :
     ((rankOne 1).orthogonalSum (rankOne 2)).dyadicJordanProfile =
       DyadicJordanProfile.adjacentUnaryTypeI := by
@@ -117,9 +124,9 @@ theorem dyadicJordanProfile_rankOne_one_orthogonalSum_two :
       ((isPosDef_iff_isPosSemidef_and_nondegenerate _).mp (isPosDef_rankOne two_pos)).2,
     h1, h2, DyadicJordanProfile.unaryTypeI_zero_add_unaryTypeI_one]
 
-/-- **The lattice `⟨1⟩ ⊕ ⟨2⟩` has dyadic density exponent `2`**, while `⟨1⟩` and `⟨2⟩` have
-density exponents `1` and `2`: the adjacent type I pair straddling the two summands lowers the
-sum by one. -/
+/-- *The lattice $`\langle1\rangle \oplus \langle2\rangle` has dyadic density exponent $`2`*, while
+$`\langle1\rangle` and $`\langle2\rangle` have density exponents $`1` and $`2`: the adjacent type I
+pair straddling the two summands lowers the sum by one. -/
 theorem densityExponent_dyadicJordanProfile_rankOne_one_orthogonalSum_two :
     ((rankOne 1).orthogonalSum (rankOne 2)).dyadicJordanProfile.densityExponent = 2 := by
   rw [dyadicJordanProfile_rankOne_one_orthogonalSum_two,

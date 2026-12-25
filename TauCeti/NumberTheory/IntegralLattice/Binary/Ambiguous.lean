@@ -10,33 +10,39 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Reflection
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite
 import TauCeti.NumberTheory.IntegralLattice.Binary.Determinant23.Basic
 import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improper automorphisms of binary lattices and ambiguous ideal classes
 
-Let `L` be an integral lattice of rank two whose primitive discriminant `Δ` is not a square, and
-let `f` be the primitive part of its norm form in a carrier basis. The special orthogonal group
-`SO(L)` has index two in `O(L)` exactly when `f` is properly equivalent to its opposite form
-(`index_specialOrthogonalGroup_eq_two_iff_reflected`). The opposite form has the inverse ideal
-class, so this happens exactly when the class of `f` has order dividing two:
+Let $`L` be an integral lattice of rank two whose primitive discriminant $`\Delta` is not a square,
+and let $`f` be the primitive part of its norm form in a carrier basis. The special orthogonal group
+$`\operatorname{SO}(L)` has index two in $`O(L)` exactly when $`f` is properly equivalent to its
+opposite form
+({name (full := TauCeti.IntegralLattice.index_specialOrthogonalGroup_eq_two_iff_reflected)}`index_specialOrthogonalGroup_eq_two_iff_reflected`).
+The opposite form has the inverse ideal class, so this happens exactly when the class of $`f` has
+order dividing two:
 
-* for positive `Δ`, in the narrow Picard group of the quadratic order of discriminant `Δ`
-  (`index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`);
-* for positive definite `L`, where `Δ < 0`, in its Picard group
-  (`IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`).
+* for positive $`\Delta`, in the narrow Picard group of the quadratic order of discriminant
+  $`\Delta`
+  ({forward (full := TauCeti.IntegralLattice.index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one)}`index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`);
+* for positive definite $`L`, where $`\Delta < 0`, in its Picard group
+  ({forward (full := TauCeti.IntegralLattice.IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one)}`IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`).
 
 The statements are made in a fixed carrier basis; changing the orientation of the basis replaces
-`f` by an improperly equivalent form, whose class is the inverse one, so the condition that the
+$`f` by an improperly equivalent form, whose class is the inverse one, so the condition that the
 square of the class is trivial does not depend on the basis. A negative definite lattice has the
 same isometry groups as its negation, which is positive definite.
 
-The lattice `!![4, 1; 1, 6]` of determinant `23` has `O(L) = SO(L) = {±1}`, so the Picard class of
-its primitive norm form `2x² + xy + 3y²` does not have order dividing two
-(`picClass_two_one_three_sq_ne_one`).
+The lattice {lean}`!![4, 1; 1, 6]` of determinant $`23` has $`O(L) = SO(L) = \{\pm 1\}`, so the
+Picard class of its primitive norm form $`2x^2 + xy + 3y^2` does not have order dividing two
+({forward (full := TauCeti.IntegralLattice.picClass_two_one_three_sq_ne_one)}`picClass_two_one_three_sq_ne_one`).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §3 and §7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §3 and §7.
 -/
 
 public section
@@ -49,9 +55,9 @@ namespace TauCeti.IntegralLattice
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 variable {L : IntegralLattice V} (b : Basis (Fin 2) ℤ L) (hV : Module.finrank ℚ V = 2)
 
-/-- **Improper automorphisms at positive discriminant.** For a rank-two lattice whose primitive
-discriminant is positive and not a square, `SO(L)` has index two in `O(L)` exactly when the
-oriented narrow class of the primitive norm form has order dividing two. -/
+/-- *Improper automorphisms at positive discriminant.* For a rank-two lattice whose primitive
+discriminant is positive and not a square, $`\operatorname{SO}(L)` has index two in $`O(L)` exactly
+when the oriented narrow class of the primitive norm form has order dividing two. -/
 theorem index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one
     [Fact (¬ IsSquare (L.binaryDiscriminant hV))] (hpos : 0 < L.binaryDiscriminant hV) :
     (specialOrthogonalGroup L).index = 2 ↔
@@ -73,9 +79,9 @@ private theorem IsPosDef.primPart_binaryNormForm_a_pos (hL : L.IsPosDef) :
   exact Int.ediv_pos_of_pos_of_dvd ha (Int.natCast_nonneg _)
     (L.binaryNormForm b).content_dvd_a
 
-/-- **Improper automorphisms of positive definite binary lattices.** For a positive definite
-rank-two lattice, whose primitive discriminant is negative, `SO(L)` has index two in `O(L)` exactly
-when the Picard class of the primitive norm form has order dividing two. -/
+/-- *Improper automorphisms of positive definite binary lattices.* For a positive definite rank-two
+lattice, whose primitive discriminant is negative, $`\operatorname{SO}(L)` has index two in $`O(L)`
+exactly when the Picard class of the primitive norm form has order dividing two. -/
 theorem IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one (hL : L.IsPosDef)
     [Fact (¬ IsSquare (L.binaryDiscriminant hV))] :
     (specialOrthogonalGroup L).index = 2 ↔
@@ -94,9 +100,9 @@ theorem IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one (hL 
         (L.binaryDiscriminant_neg_of_isPosDef hV hL).ne))
       (hL.primPart_binaryNormForm_a_pos b))
 
-/-- **The form `2x² + xy + 3y²` is not ambiguous.** Its Picard class in `Pic(O_{-23})` does not
-have order dividing two: it is the primitive norm form of the lattice `!![4, 1; 1, 6]`, all of
-whose automorphisms are proper. -/
+/-- *The form $`2x^2 + xy + 3y^2` is not ambiguous.* Its Picard class in
+$`\operatorname{Pic}(O_{-23})` does not have order dividing two: it is the primitive norm form of
+the lattice {lean}`!![4, 1; 1, 6]`, all of whose automorphisms are proper. -/
 theorem picClass_two_one_three_sq_ne_one :
     BinaryQuadraticForm.picClass (-(23 : ℕ) : ℤ) (by decide)
       ⟨⟨2, 1, 3⟩, (BinaryQuadraticForm.mem_primitiveForms _ _).mpr

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Gram.ChainRatio
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 
+set_option doc.verso true
+
 /-!
 # Heights of Gram determinant ratios
 
@@ -18,21 +20,22 @@ ratio. The comparison maps may have different codomains. In the theta-lift appli
 factors are Rallis operators, and the individual Gram determinants are computed on other
 spaces with the same determinant factors up to a common scale.
 
-The height budget is that of `New.Data.heightLe_chainDeterminant_one_div` in
-`grh/src/New/Determinant/Twist/LongForms.lean` of lsernau/grh-lean (revision `72fead1`).
-The determinant comparison uses `LinearMap.normDet_sq_div_eq_pow_mul_prod`.
+The height budget is that of the source's chain-determinant height lemma in
+[grh/src/New/Determinant/Twist/LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Determinant/Twist/LongForms.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). The
+determinant comparison uses {name}`LinearMap.normDet_sq_div_eq_pow_mul_prod`.
 -/
 
 public section
 
 namespace TauCeti.PrimePadicIso
 
-/-- Bound the height of the ratio of squared norm determinants, with the reference map `f₀`
-in the numerator. The Gram operators are scalar multiples of the ordered products of
-`A₀` and `A`. The single-factor determinants `Z₀ j` and `Z j ι` include the same nonzero
-normalization `a j`, which cancels from their quotient. The normalizations and the scalar
-norms are real numbers; the ratios in the height bounds are embedded in `ℂ`. No
-injectivity assumptions are needed for the inequality with totalized division. -/
+/-- Bound the height of the ratio of squared norm determinants, with the reference map {lean}`f₀` in
+the numerator. The Gram operators are scalar multiples of the ordered products of {lean}`A₀` and
+{lean}`A`. The single-factor determinants $`Z_0 j` and $`Z j \iota` include the same nonzero
+normalization $`a(j)`, which cancels from their quotient. The normalizations and the scalar norms
+are real numbers; the ratios in the height bounds are embedded in $`\mathbb{C}`. No injectivity
+assumptions are needed for the inequality with totalized division. -/
 theorem HeightLe.normDet_sq_div_of_inner_map_map_eq
     {B : ℝ} {c₀ : ℂ} {c : PrimePadicIso → ℂ}
     (hscalar : HeightLe (fun ι ↦ (‖c₀ / c ι‖ : ℂ)) B)

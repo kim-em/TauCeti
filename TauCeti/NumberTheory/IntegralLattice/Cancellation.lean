@@ -9,40 +9,42 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Neighbor.Hyperbolic
 public import TauCeti.NumberTheory.IntegralLattice.EvenUnimodular.Genus
 import TauCeti.LinearAlgebra.IntegralLattice.Neighbor.Two
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cancellation fails over `ℤ`
+# Cancellation fails over $`\mathbb{Z}`
 
-The two even unimodular positive definite lattices `E₈ ⊕ E₈` and `D₁₆⁺` of rank sixteen are not
-isometric, but they become isometric after adding a hyperbolic plane:
+The two even unimodular positive definite lattices $`E_8 \oplus E_8` and $`D_{16}^+` of rank sixteen
+are not isometric, but they become isometric after adding a hyperbolic plane:
 
-```text
-E₈ ⊕ E₈ ⊕ U ≅ D₁₆⁺ ⊕ U.
-```
+$$`E_8 \oplus E_8 \oplus U \cong D_{16}^+ \oplus U.`
 
-So `L ⊕ N ≅ M ⊕ N` does not imply `L ≅ M` for integral lattices, in contrast with Witt
-cancellation over a field.
+So $`L \oplus N \cong M \oplus N` does not imply $`L \cong M` for integral lattices, in contrast
+with Witt cancellation over a field.
 
-The proof is explicit. Split the coordinates of `ℚ¹⁶` into two blocks of eight, and let `v` be
-the vector with entries `1` on the first block and `0` on the second. It lies in `D₁₆⁺`, has norm
-`8`, and pairs oddly with `e₁ + e₉`, so its two-neighbor `M` is defined and is an even neighbor of
-`D₁₆⁺`. Placing the eight `E₈` glue roots `TauCeti.IntegralLattice.e8GlueRoot` of `D₈⁺` in each
-block gives sixteen vectors of `M` with Gram matrix that of `E₈ ⊕ E₈`; since `E₈ ⊕ E₈` is
-unimodular and `M` is integral they span `M`, so `M ≅ E₈ ⊕ E₈`. The general theorem
-`TauCeti.IntegralLattice.nonempty_isometry_orthogonalSum_hyperbolicPlane_neighbor` then gives
-`D₁₆⁺ ⊕ U ≅ M ⊕ U`.
+The proof is explicit. Split the coordinates of $`\mathbb{Q}^{16}` into two blocks of eight, and let
+$`v` be the vector with entries $`1` on the first block and $`0` on the second. It lies in
+$`D_{16}^+`, has norm $`8`, and pairs oddly with $`e_1 + e_9`, so its two-neighbor $`M` is defined
+and is an even neighbor of $`D_{16}^+`. Placing the eight $`E_8` glue roots
+{name}`TauCeti.IntegralLattice.e8GlueRoot` of $`D_8^+` in each block gives sixteen vectors of $`M`
+with Gram matrix that of $`E_8 \oplus E_8`; since $`E_8 \oplus E_8` is unimodular and $`M` is
+integral they span $`M`, so $`M \cong E_8 \oplus E_8`. The general theorem
+{name}`TauCeti.IntegralLattice.nonempty_isometry_orthogonalSum_hyperbolicPlane_neighbor` then gives
+$`D_{16}^+ \oplus U \cong M \oplus U`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice`:
-  `E₈ ⊕ E₈ ⊕ U ≅ D₁₆⁺ ⊕ U`.
-* `TauCeti.IntegralLattice.not_forall_nonempty_isometry_of_orthogonalSum`: cancellation of an
-  orthogonal summand fails for integral lattices.
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice`:
+  $`E_8 \oplus E_8 \oplus U \cong D_{16}^+ \oplus U`.
+* {forward}`TauCeti.IntegralLattice.not_forall_nonempty_isometry_of_orthogonalSum`: cancellation of
+  an orthogonal summand fails for integral lattices.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Chapter II.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter V.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Chapter II.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter V.
 -/
 
 public section
@@ -51,7 +53,8 @@ namespace TauCeti.IntegralLattice
 
 open Module
 
-/-- The vector of `ℚ¹⁶` with `g` on the block `a` and zero on the other block. -/
+/-- The vector of $`\mathbb{Q}^{16}` with {lean}`g` on the block {lean}`a` and zero on the other
+block. -/
 private def blockVector (a : Fin 2) (g : Fin 8 → ℚ) : Fin (8 * 2) → ℚ :=
   fun j ↦ if (e8PowIndexEquiv 2 j).1 = a then g (e8PowIndexEquiv 2 j).2 else 0
 
@@ -59,7 +62,7 @@ private theorem blockVector_apply_symm (a b : Fin 2) (g : Fin 8 → ℚ) (i : Fi
     blockVector a g ((e8PowIndexEquiv 2).symm (b, i)) = if b = a then g i else 0 := by
   simp [blockVector]
 
-/-- A sum over `Fin 16` is the sum over the two blocks. -/
+/-- A sum over {lean}`Fin 16` is the sum over the two blocks. -/
 private theorem sum_eq_sum_blocks (f : Fin (8 * 2) → ℚ) :
     ∑ j, f j = ∑ i, f ((e8PowIndexEquiv 2).symm (0, i)) +
       ∑ i, f ((e8PowIndexEquiv 2).symm (1, i)) := by
@@ -73,7 +76,7 @@ private theorem forall_exists_intCast_of_blocks {x : Fin (8 * 2) → ℚ}
   rw [← (e8PowIndexEquiv 2).symm_apply_apply j]
   exact h _ _
 
-/-- A vector with integral coordinates and even coordinate sum lies in `D₁₆⁺`. -/
+/-- A vector with integral coordinates and even coordinate sum lies in $`D_{16}^+`. -/
 private theorem mem_checkerboardPlusLattice_of {x : Fin (8 * 2) → ℚ}
     (h : ∀ b i, ∃ z : ℤ, x ((e8PowIndexEquiv 2).symm (b, i)) = z) (m : ℤ)
     (hm : ∑ j, x j = 2 * m) :
@@ -82,7 +85,7 @@ private theorem mem_checkerboardPlusLattice_of {x : Fin (8 * 2) → ℚ}
   exact Or.inl ((mem_checkerboardLattice_carrier_iff x).mpr
     ⟨forall_exists_intCast_of_blocks h, m, hm⟩)
 
-/-- The neighbor vector: `1` on the first block and `0` on the second. -/
+/-- The neighbor vector: $`1` on the first block and $`0` on the second. -/
 private noncomputable def neighborVector : checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2) :=
   ⟨blockVector 0 1, mem_checkerboardPlusLattice_of
     (fun b i ↦ ⟨if b = 0 then 1 else 0, by rw [blockVector_apply_symm]; split_ifs <;> simp⟩) 4
@@ -115,12 +118,13 @@ private theorem two_sq_dvd_integralNorm_neighborVector :
   rw [integralNorm_neighborVector]
   norm_num
 
-/-- The neighbor `M` of `D₁₆⁺` along `neighborVector`, which will turn out to be `E₈ ⊕ E₈`. -/
+/-- The neighbor $`M` of $`D_{16}^+` along {name}`neighborVector`, which will turn out to be
+$`E_8 \oplus E_8`. -/
 private noncomputable abbrev neighborLattice : IntegralLattice (Fin (8 * 2) → ℚ) :=
   (checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2)).neighbor 2 neighborVector
     two_sq_dvd_integralNorm_neighborVector
 
-/-- A vector of `D₁₆⁺` whose first-block coordinate sum is even lies in the neighbor kernel. -/
+/-- A vector of $`D_{16}^+` whose first-block coordinate sum is even lies in the neighbor kernel. -/
 private theorem mem_neighborKernel_of {x : Fin (8 * 2) → ℚ}
     (hx : x ∈ (checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2)).carrier) (m : ℤ)
     (hm : ∑ i, x ((e8PowIndexEquiv 2).symm (0, i)) = 2 * m) :
@@ -133,7 +137,7 @@ private theorem mem_neighborKernel_of {x : Fin (8 * 2) → ℚ}
   exact_mod_cast h
 
 /-- A vector which differs from the spinor vector by an integral vector of even coordinate sum
-lies in `D₁₆⁺`. -/
+lies in $`D_{16}^+`. -/
 private theorem mem_checkerboardPlusLattice_of_sub {x : Fin (8 * 2) → ℚ}
     (h : ∀ b i, ∃ z : ℤ, x ((e8PowIndexEquiv 2).symm (b, i)) - 1 / 2 = z) (m : ℤ)
     (hm : ∑ j, (x j - 1 / 2) = 2 * m) :
@@ -144,14 +148,14 @@ private theorem mem_checkerboardPlusLattice_of_sub {x : Fin (8 * 2) → ℚ}
   · simpa only [Pi.sub_apply, checkerboardSpinor_apply] using h b i
   · simpa only [Pi.sub_apply, checkerboardSpinor_apply] using hm
 
-/-- A vector of `D₁₆⁺` with even first-block coordinate sum lies in the neighbor. -/
+/-- A vector of $`D_{16}^+` with even first-block coordinate sum lies in the neighbor. -/
 private theorem mem_neighborLattice_of {x : Fin (8 * 2) → ℚ}
     (hx : x ∈ (checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2)).carrier) (m : ℤ)
     (hm : ∑ i, x ((e8PowIndexEquiv 2).symm (0, i)) = 2 * m) : x ∈ neighborLattice.carrier :=
   (mem_neighbor_two_carrier_iff_mem_or_sub_mem _ _ x).mpr (Or.inl (mem_neighborKernel_of hx m hm))
 
-/-- A vector whose difference with half the neighbor vector lies in `D₁₆⁺` with even first-block
-coordinate sum lies in the neighbor. -/
+/-- A vector whose difference with half the neighbor vector lies in $`D_{16}^+` with even
+first-block coordinate sum lies in the neighbor. -/
 private theorem mem_neighborLattice_of_sub {x : Fin (8 * 2) → ℚ}
     (hx : x - blockVector 0 (fun _ ↦ 1 / 2) ∈
       (checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2)).carrier) (m : ℤ)
@@ -166,7 +170,7 @@ private theorem mem_neighborLattice_of_sub {x : Fin (8 * 2) → ℚ}
   rw [h]
   exact mem_neighborKernel_of hx m hm
 
-/-- The `E₈` glue roots placed in either block lie in the neighbor. -/
+/-- The $`E_8` glue roots placed in either block lie in the neighbor. -/
 private theorem blockVector_e8GlueRoot_mem (a : Fin 2) (i : Fin 8) :
     blockVector a (e8GlueRoot i) ∈ neighborLattice.carrier := by
   have hg := e8GlueRoot_mem_d8PlusCarrier i
@@ -213,12 +217,12 @@ private theorem blockVector_e8GlueRoot_mem (a : Fin 2) (i : Fin 8) :
       simp
       norm_num
 
-/-- The image of the `k`-th standard basis vector of `E₈ ⊕ E₈`: the corresponding glue root of
-`D₈⁺`, placed in its block. -/
+/-- The image of the {lean}`k`-th standard basis vector of $`E_8 \oplus E_8`: the corresponding glue
+root of $`D_8^+`, placed in its block. -/
 private def glueVector (k : Fin (8 * 2)) : Fin (8 * 2) → ℚ :=
   blockVector (e8PowIndexEquiv 2 k).1 (e8GlueRoot (e8PowIndexEquiv 2 k).2)
 
-/-- The glue vectors have the Gram matrix of `E₈ ⊕ E₈`. -/
+/-- The glue vectors have the Gram matrix of $`E_8 \oplus E_8`. -/
 private theorem form_glueVector (k l : Fin (8 * 2)) :
     neighborLattice.form (glueVector k) (glueVector l) =
       (e8PowLattice 2).form (Pi.basisFun ℚ _ k) (Pi.basisFun ℚ _ l) := by
@@ -231,7 +235,7 @@ private theorem form_glueVector (k l : Fin (8 * 2)) :
     checkerboardLattice_form_apply, sum_eq_sum_blocks, blockVector_apply_symm]
   fin_cases a <;> fin_cases b <;> simp [key, -e8GlueRoot_apply]
 
-/-- The rational linear map sending the standard basis of `E₈ ⊕ E₈` to the glue vectors. -/
+/-- The rational linear map sending the standard basis of $`E_8 \oplus E_8` to the glue vectors. -/
 private noncomputable def glueMap : (Fin (8 * 2) → ℚ) →ₗ[ℚ] (Fin (8 * 2) → ℚ) :=
   (Pi.basisFun ℚ (Fin (8 * 2))).constr ℚ glueVector
 
@@ -260,7 +264,8 @@ private noncomputable def glueEquiv : (Fin (8 * 2) → ℚ) ≃ₗ[ℚ] (Fin (8 
 private theorem glueEquiv_apply (x : Fin (8 * 2) → ℚ) : glueEquiv x = glueMap x :=
   LinearEquiv.ofBijective_apply _ _
 
-/-- The glue map carries the carrier of `E₈ ⊕ E₈` onto the integral span of the glue vectors. -/
+/-- The glue map carries the carrier of $`E_8 \oplus E_8` onto the integral span of the glue
+vectors. -/
 private theorem map_carrier_glueEquiv :
     (e8PowLattice 2).carrier.map (glueEquiv.restrictScalars ℤ).toLinearMap =
       Submodule.span ℤ (Set.range glueVector) := by
@@ -276,9 +281,9 @@ private theorem span_range_glueVector_le :
   rintro _ ⟨k, rfl⟩
   exact blockVector_e8GlueRoot_mem _ _
 
-/-- **The glue vectors span the neighbor.** A vector of the neighbor has a rational preimage which
-pairs integrally with the carrier of `E₈ ⊕ E₈`, because the neighbor is integral; so it lies in
-the dual of `E₈ ⊕ E₈`, which is `E₈ ⊕ E₈` itself. -/
+/-- *The glue vectors span the neighbor.* A vector of the neighbor has a rational preimage which
+pairs integrally with the carrier of $`E_8 \oplus E_8`, because the neighbor is integral; so it lies
+in the dual of $`E_8 \oplus E_8`, which is $`E_8 \oplus E_8` itself. -/
 private theorem span_range_glueVector :
     Submodule.span ℤ (Set.range glueVector) = neighborLattice.carrier := by
   refine le_antisymm span_range_glueVector_le fun x hx ↦ ?_
@@ -297,7 +302,8 @@ private theorem span_range_glueVector :
   rw [← map_carrier_glueEquiv]
   exact ⟨glueEquiv.symm x, hdual, (glueEquiv_apply _).trans hxu⟩
 
-/-- `E₈ ⊕ E₈` is isometric to the two-neighbor of `D₁₆⁺` along `neighborVector`. -/
+/-- $`E_8 \oplus E_8` is isometric to the two-neighbor of $`D_{16}^+` along {name}`neighborVector`.
+-/
 private noncomputable def e8PowLatticeIsometryNeighborLattice :
     Isometry (e8PowLattice 2) neighborLattice where
   toIsometryEquiv :=
@@ -306,8 +312,8 @@ private noncomputable def e8PowLatticeIsometryNeighborLattice :
   map_carrier := by
     rw [map_carrier_glueEquiv, span_range_glueVector]
 
-/-- **`E₈ ⊕ E₈ ⊕ U ≅ D₁₆⁺ ⊕ U`.** Adding the hyperbolic plane `U` makes the two non-isometric even
-unimodular lattices of rank sixteen isometric. -/
+/-- *$`E_8 \oplus E_8 \oplus U \cong D_{16}^+ \oplus U`.* Adding the hyperbolic plane $`U` makes the
+two non-isometric even unimodular lattices of rank sixteen isometric. -/
 theorem nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice :
     Nonempty (Isometry ((e8PowLattice 2).orthogonalSum hyperbolicPlane)
       ((checkerboardPlusLattice (8 * 2) (dvd_mul_right 8 2)).orthogonalSum hyperbolicPlane)) := by
@@ -339,8 +345,9 @@ theorem nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice :
     (w := ⟨w, hw⟩) (by rw [hvw]; exact isCoprime_one_left)
   exact ⟨(e8PowLatticeIsometryNeighborLattice.orthogonalSum (Isometry.refl _)).trans e.symm⟩
 
-/-- **Cancellation fails over `ℤ`.** There are integral lattices `L`, `M` and `N` with
-`L ⊕ N ≅ M ⊕ N` but `L ≇ M`: take `L = E₈ ⊕ E₈`, `M = D₁₆⁺` and `N = U`. -/
+/-- *Cancellation fails over $`\mathbb{Z}`.* There are integral lattices $`L`, $`M` and $`N` with
+$`L \oplus N \cong M \oplus N` but $`L \not\cong M`: take $`L = E_8 \oplus E_8`, $`M = D_{16}^+` and
+$`N = U`. -/
 theorem not_forall_nonempty_isometry_of_orthogonalSum :
     ¬ ∀ (L M : IntegralLattice (Fin (8 * 2) → ℚ)) (N : IntegralLattice (Fin 2 → ℚ)),
       Nonempty (Isometry (L.orthogonalSum N) (M.orthogonalSum N)) → Nonempty (Isometry L M) :=

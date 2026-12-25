@@ -8,30 +8,36 @@ module
 public import Mathlib.NumberTheory.Height.Basic
 public import Mathlib.Data.Finsupp.SMul
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of finitely supported coefficient vectors
 
-The native `Finsupp.mulHeight` is a projective height on the nonzero support.
+The native {name}`Finsupp.mulHeight` is a projective height on the nonzero support.
 This module identifies it with finite tuples containing that support and with the full
-coefficient function `⇑x`, and proves invariance under scalar multiplication and injective
+coefficient function $`x`, and proves invariance under scalar multiplication and injective
 reindexing. These interfaces allow polynomial coefficient heights to use the finite-tuple height
 estimates in Mathlib.
 
-`Finsupp.mulHeight_eq_mul_of_injOn` transfers Mathlib's Segre relation
-`Height.mulHeight_fun_mul_eq` to finitely supported vectors: a vector whose nonzero entries are
-exactly the products `x a * y b`, each occurring once, has the product of the heights of `x` and
-`y`. The coefficients of a product of polynomials in disjoint sets of variables have this form.
-More generally, `Finsupp.mulHeight_le_of_forall_exists_eq` and
-`Finsupp.logHeight_le_of_forall_exists_eq` bound the height of `y` by that of `x` whenever every
-nonzero entry of `y` occurs in `x`.
+{forward}`Finsupp.mulHeight_eq_mul_of_injOn` transfers Mathlib's Segre relation
+{name}`Height.mulHeight_fun_mul_eq` to finitely supported vectors: a vector whose nonzero entries
+are exactly the products $`x(a) \cdot y(b)`, each occurring once, has the product of the heights of
+$`x` and $`y`. The coefficients of a product of polynomials in disjoint sets of variables have this
+form. More generally, {forward}`Finsupp.mulHeight_le_of_forall_exists_eq` and
+{forward}`Finsupp.logHeight_le_of_forall_exists_eq` bound the height of $`y` by that of $`x`
+whenever every nonzero entry of $`y` occurs in $`x`.
 
 ## References
 
-* The multiplication-table height follows `DiophantineApproximation/DisjointVariables.lean` in
-  Ralf Stephan's `rwst/Subspace-Theorems`, snapshot `c26d909dc48cf7fe` (Apache 2.0), and the
-  subfamily height bound follows `DiophantineApproximation/GeneralizedRothLemma.lean` of the same
-  repository, commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* The multiplication-table height follows
+  [DiophantineApproximation/DisjointVariables.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/DisjointVariables.lean)
+  in Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache
+  2.0), and the subfamily height bound follows
+  [DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+  of the same repository, commit 09835cb23557ae5ae0cf55a9c4ab9055f5d60338 (Apache 2.0).
 -/
 
 public section
@@ -90,9 +96,9 @@ theorem mulHeight_eq_mulHeight_coe (x : α →₀ K) : x.mulHeight = Height.mulH
   simp only [Finsupp.mulHeight, Height.mulHeight_eq hs, Height.mulHeight_eq hfun, hv]
 
 /-- The logarithmic height of a finitely supported vector is the logarithm of its
-multiplicative height. By definition `Finsupp.logHeight x` is the logarithm of
-`Height.mulHeight ⇑x`, the height of the full coefficient function; this lemma rewrites it in
-terms of `Finsupp.mulHeight x`, the height on the finite support. -/
+multiplicative height. By definition {lean}`Finsupp.logHeight x` is the logarithm of
+{lean}`Height.mulHeight ⇑x`, the height of the full coefficient function; this lemma rewrites it in
+terms of {lean}`Finsupp.mulHeight x`, the height on the finite support. -/
 theorem logHeight_eq_log_mulHeight_support (x : α →₀ K) :
     x.logHeight = Real.log x.mulHeight := by
   rw [Finsupp.logHeight, mulHeight_eq_mulHeight_coe]
@@ -143,11 +149,11 @@ theorem logHeight_embDomain (x : α →₀ K) (f : α ↪ β) :
   rw [logHeight_eq_log_mulHeight_support, mulHeight_embDomain,
     logHeight_eq_log_mulHeight_support]
 
-/-- **The height of a multiplication table.** Suppose that `e` is injective on pairs of indices
-in the supports of `x` and `y`, that `z (e (a, b)) = x a * y b` for such pairs, and that every
-index in the support of `z` is of this form. If `x` and `y` are nonzero, then the height of `z`
-is the product of the heights of `x` and `y`. This is the Segre relation
-`Height.mulHeight_fun_mul_eq` for finitely supported vectors. -/
+/-- *The height of a multiplication table.* Suppose that {lean}`e` is injective on pairs of indices
+in the supports of {lean}`x` and {lean}`y`, that $`z(e(a, b)) = x(a) \cdot y(b)` for such pairs, and
+that every index in the support of {lean}`z` is of this form. If {lean}`x` and {lean}`y` are
+nonzero, then the height of {lean}`z` is the product of the heights of {lean}`x` and {lean}`y`. This
+is the Segre relation {name}`Height.mulHeight_fun_mul_eq` for finitely supported vectors. -/
 theorem mulHeight_eq_mul_of_injOn {γ : Type*} {x : α →₀ K} {y : β →₀ K} {z : γ →₀ K}
     {e : α × β → γ} (he : Set.InjOn e (x.support ×ˢ y.support : Finset (α × β)))
     (hz : ∀ a ∈ x.support, ∀ b ∈ y.support, z (e (a, b)) = x a * y b)
@@ -175,9 +181,9 @@ theorem mulHeight_eq_mul_of_injOn {γ : Type*} {x : α →₀ K} {y : β →₀ 
   -- `Finsupp.mulHeight` is by definition the height of the restriction to the support.
   simp only [Finsupp.mulHeight]
 
-/-- **The logarithmic height of a multiplication table.** Under the hypotheses of
-`Finsupp.mulHeight_eq_mul_of_injOn`, the logarithmic height of `z` is the sum of the logarithmic
-heights of `x` and `y`. -/
+/-- *The logarithmic height of a multiplication table.* Under the hypotheses of
+{name}`Finsupp.mulHeight_eq_mul_of_injOn`, the logarithmic height of {lean}`z` is the sum of the
+logarithmic heights of {lean}`x` and {lean}`y`. -/
 theorem logHeight_eq_add_of_injOn {γ : Type*} {x : α →₀ K} {y : β →₀ K} {z : γ →₀ K}
     {e : α × β → γ} (he : Set.InjOn e (x.support ×ˢ y.support : Finset (α × β)))
     (hz : ∀ a ∈ x.support, ∀ b ∈ y.support, z (e (a, b)) = x a * y b)
@@ -188,8 +194,8 @@ theorem logHeight_eq_add_of_injOn {γ : Type*} {x : α →₀ K} {y : β →₀ 
     logHeight_eq_log_mulHeight_support, mulHeight_eq_mul_of_injOn he hz hsupp hx hy,
     Real.log_mul (mulHeight_pos x).ne' (mulHeight_pos y).ne']
 
-/-- If every nonzero entry of `y` occurs among the entries of `x`, then
-`y.mulHeight ≤ x.mulHeight`. -/
+/-- If every nonzero entry of {lean}`y` occurs among the entries of {lean}`x`, then
+{lean}`y.mulHeight ≤ x.mulHeight`. -/
 theorem mulHeight_le_of_forall_exists_eq {x : α →₀ K} {y : β →₀ K}
     (h : ∀ b ∈ y.support, ∃ a, y b = x a) :
     y.mulHeight ≤ x.mulHeight := by
@@ -203,8 +209,8 @@ theorem mulHeight_le_of_forall_exists_eq {x : α →₀ K} {y : β →₀ K}
     mulHeight_eq_of_support_subset x x.support subset_rfl, hcomp]
   exact Height.mulHeight_comp_le f _
 
-/-- If every nonzero entry of `y` occurs among the entries of `x`, then
-`y.logHeight ≤ x.logHeight`. -/
+/-- If every nonzero entry of {lean}`y` occurs among the entries of {lean}`x`, then
+{lean}`y.logHeight ≤ x.logHeight`. -/
 theorem logHeight_le_of_forall_exists_eq {x : α →₀ K} {y : β →₀ K}
     (h : ∀ b ∈ y.support, ∃ a, y b = x a) :
     y.logHeight ≤ x.logHeight := by

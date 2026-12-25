@@ -11,14 +11,16 @@ public import TauCeti.NumberTheory.IntegralLattice.Dyadic.DensityExponent.Scalin
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Operations
 public import TauCeti.NumberTheory.IntegralLattice.JordanSplitting
 
+set_option doc.verso true
+
 /-!
 # Dyadic density exponents under a form twist by two
 
-Twisting an integral lattice's form by `2` shifts its dyadic Jordan constituents up one
+Twisting an integral lattice's form by $`2` shifts its dyadic Jordan constituents up one
 scale. Their ranks and scale-relative parity types are unchanged. We identify the profile
 of the twisted lattice with the shift of the original profile, so the profile-level scaling
-formulas compute the exponents of the actual lattice. In particular `N_M` is unchanged and
-`N_Q` and `N` both increase by the scale-shift correction.
+formulas compute the exponents of the actual lattice. In particular $`N_M` is unchanged and
+$`N_Q` and $`N` both increase by the scale-shift correction.
 
 This operation changes the form, not the carrier: it is distinct from dilating the lattice
 inside its rational ambient space. The results apply to nondegenerate lattices of any
@@ -26,9 +28,9 @@ signature, including rank zero.
 
 ## References
 
-* S. Cho, *Group schemes and local densities of quadratic lattices in residue characteristic 2*,
+* S. Cho, _Group schemes and local densities of quadratic lattices in residue characteristic 2_,
   Compositio Math. 151 (2015), Definition 2.1, Section 2.3, and Lemma 5.1.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C.
 -/
 
 public section
@@ -70,7 +72,7 @@ namespace TauCeti.IntegralLattice
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
   (L : IntegralLattice V) [L.IsNondegenerate]
 
-/-- Twisting a nondegenerate integral lattice's form by `2` shifts every dyadic Jordan scale
+/-- Twisting a nondegenerate integral lattice's form by $`2` shifts every dyadic Jordan scale
 up one, preserving the constituent ranks and parity types. -/
 @[simp]
 theorem dyadicJordanProfile_two_smul :
@@ -85,14 +87,14 @@ theorem dyadicJordanProfile_two_smul :
     hN.dyadicJordanProfile_uniformizer_smul (L.isSymm_localIntegralForm 2)
       two_ne_zero PadicInt.not_isUnit_two
 
-/-- Cho's exponent `N_Q` increases by the scale-shift correction under a form twist by `2`. -/
+/-- Cho's exponent $`N_Q` increases by the scale-shift correction under a form twist by $`2`. -/
 theorem nQ_dyadicJordanProfile_two_smul :
     ((2 : ℤ) • L).dyadicJordanProfile.nQ =
       L.dyadicJordanProfile.nQ + L.dyadicJordanProfile.shiftCorrection := by
   rw [dyadicJordanProfile_two_smul, DyadicJordanProfile.nQ_shift]
 
-/-- Cho's density exponent `N` increases by the scale-shift correction under a form twist
-by `2`. -/
+/-- Cho's density exponent $`N` increases by the scale-shift correction under a form twist
+by $`2`. -/
 theorem densityExponent_dyadicJordanProfile_two_smul :
     ((2 : ℤ) • L).dyadicJordanProfile.densityExponent =
       L.dyadicJordanProfile.densityExponent + L.dyadicJordanProfile.shiftCorrection := by

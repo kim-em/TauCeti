@@ -7,23 +7,26 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Basic
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse presentations of algebraic Hecke characters
 
-The functional equation of a Hecke L-function pairs a character with its inverse. For a
-presentation `χ = χ_u N^σ`, the inverse has unitary weight `conj χ_u`, infinity type `-n`, and
-ideal-side shift `-σ`. In particular, conjugating only the unitary weight would not invert a
-nonunitary character.
+The functional equation of a Hecke L-function pairs a character with its inverse. For a presentation
+$`\chi = \chi_u N^{\sigma}`, the inverse has unitary weight $`\operatorname{conj}(\chi_u)`, infinity
+type $`-n`, and ideal-side shift $`-\sigma`. In particular, conjugating only the unitary weight
+would not invert a nonunitary character.
 
-`Grossencharacter.inverse` constructs this presentation at the same modulus, using inversion
-of the underlying Hecke character. It is involutive and commutes with the presentation of a
-ray class character. The characteristic projection lemmas allow the inverse presentation to be
-used without unfolding its construction.
+{forward (full := TauCeti.LFunctions.Grossencharacter.inverse)}`Grossencharacter.inverse` constructs
+this presentation at the same modulus, using inversion of the underlying Hecke character. It is
+involutive and commutes with the presentation of a ray class character. The characteristic
+projection lemmas allow the inverse presentation to be used without unfolding its construction.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6 and §8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6 and §8.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
 /-- The inverse presentation at the same modulus: inverse Hecke character, conjugate unitary
 weight, and negated algebraic infinity type. Its ideal-side shift is the negative of the
-original shift (`idealShift_inverse`). -/
+original shift ({forward}`idealShift_inverse`). -/
 def inverse (χ : Grossencharacter K 𝔪) : Grossencharacter K 𝔪 where
   toHeckeCharacter := χ.toHeckeCharacter⁻¹
   unitaryWeight := χ.unitaryWeight.conj
@@ -84,7 +87,8 @@ place. -/
 theorem infinityType_inverse (χ : Grossencharacter K 𝔪) :
     χ.inverse.infinityType = -χ.infinityType := (rfl)
 
-/-- Inversion negates the ideal-side shift: `χ_u N^σ` becomes `conj(χ_u) N^(-σ)`. -/
+/-- Inversion negates the ideal-side shift: $`\chi_u N^{\sigma}` becomes
+$`\overline{\chi_u} N^{-\sigma}`. -/
 @[simp]
 theorem idealShift_inverse (χ : Grossencharacter K 𝔪) :
     χ.inverse.idealShift = -χ.idealShift := by

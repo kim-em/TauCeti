@@ -7,35 +7,39 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GLn.Degree
 public import TauCeti.NumberTheory.HeckeRing.GLn.TransposeAntiInvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar multiplication in the `GL_n` Hecke ring
+# Scalar multiplication in the $`\operatorname{GL}_n` Hecke ring
 
 One row of the multiplication table of the integral Hecke ring of the arithmetic Hecke
-triple (Shimura, Proposition 3.17): the scalar double coset `T(c, …, c)` has degree `1`, so
+triple (Shimura, Proposition 3.17): the scalar double coset $`T(c, \ldots, c)` has degree $`1`, so
 multiplying by it merely rescales diagonal cosets,
-`T(c, …, c) · T(b₁, …, bₙ) = T(cb₁, …, cbₙ)`.
+$`T(c, \ldots, c) \cdot T(b_1, \ldots, b_n) = T(cb_1, \ldots, cb_n)`.
 
 Degree one is what makes this elementary: the double coset of a scalar matrix is a single
-left coset, so the convolution has exactly one term and the structure constant is `1`. The
+left coset, so the convolution has exactly one term and the structure constant is $`1`. The
 mirror identity then follows from commutativity of the Hecke ring rather than a second
 multiplicity computation.
 
-Ported from the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GLn/CoprimeMul.lean`](https://github.com/CBirkbeck/AINTLIB),
+Ported from the AINTLIB LeanModularForms project
+([file LeanModularForms/HeckeRIngs/GLn/CoprimeMul.lean](https://github.com/CBirkbeck/AINTLIB),
 Chris Birkbeck), scalar row.
 
 ## Main results
 
-* `HeckeRing.GLn.diagElem_const_mul` and `diagElem_mul_const`: `T(c, …, c) · T(b) = T(c·b)`
-  and its mirror.
-* `HeckeRing.GLn.diagElem_const_pow`: `T(c, …, c)^k = T(c^k, …, c^k)`, the iterate of the
-  left-hand case.
+* {forward}`HeckeRing.GLn.diagElem_const_mul` and
+  {forward (full := HeckeRing.GLn.diagElem_mul_const)}`diagElem_mul_const`:
+  $`T(c, \ldots, c) \cdot T(b) = T(c\cdot b)` and its mirror.
+* {forward}`HeckeRing.GLn.diagElem_const_pow`: $`T(c, \ldots, c)^k = T(c^k, \ldots, c^k)`, the
+  iterate of the left-hand case.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Proposition 3.17.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Proposition 3.17.
 -/
 
 public section
@@ -93,16 +97,16 @@ private lemma multiplicity_const_le_one (c : ℕ) (b : Fin n → ℕ)
   exact multiplicity_le_one_of_subsingleton (Fintype.card_le_one_iff_subsingleton.mp hcard.le)
 
 /-- Scalar multiplication in the Hecke ring (Shimura, Proposition 3.17):
-`T(c,...,c) · T(b) = T(c·b)`. -/
+$`T(c,\ldots,c) \cdot T(b) = T(c \cdot b)`. -/
 @[simp]
 theorem diagElem_const_mul (c : ℕ) (hc : 0 < c) (b : Fin n → ℕ) (hb : ∀ i, 0 < b i) :
     diagElem (fun _ : Fin n ↦ c) * diagElem b = diagElem ((fun _ ↦ c) * b) :=
   diagElem_mul_of_mulMap_eq _ _ _ (mulMap_const_eq n c hc b hb)
     (multiplicity_const_le_one n c b _)
 
-/-- **The scalar product, on the right**: `T(b) · T(c,...,c) = T(b·c)`. The Hecke ring of
-`GL_n` is commutative (transposition fixes every diagonal double coset), so this is the
-left-hand case read backwards. -/
+/-- *The scalar product, on the right*: $`T(b) \cdot T(c,\ldots,c) = T(b \cdot c)`. The Hecke ring
+of $`\operatorname{GL}_n` is commutative (transposition fixes every diagonal double coset), so this
+is the left-hand case read backwards. -/
 @[simp]
 theorem diagElem_mul_const (b : Fin n → ℕ) (hb : ∀ i, 0 < b i) (c : ℕ) (hc : 0 < c) :
     diagElem b * diagElem (fun _ ↦ c) = diagElem (b * fun _ ↦ c) := by
@@ -110,8 +114,8 @@ theorem diagElem_mul_const (b : Fin n → ℕ) (hb : ∀ i, 0 < b i) (c : ℕ) (
       (transposeAntiInvolution_onHeckeCoset_eq_self n),
     diagElem_const_mul n c hc b hb, mul_comm (fun _ : Fin n ↦ c) b]
 
-/-- `T(c, …, c)^k = T(c^k, …, c^k)`: the scalar double cosets are closed under powers, the
-iterate of `diagElem_const_mul`. -/
+/-- $`T(c, \ldots, c)^k = T(c^k, \ldots, c^k)`: the scalar double cosets are closed under powers,
+the iterate of {name}`diagElem_const_mul`. -/
 @[simp]
 theorem diagElem_const_pow (c : ℕ) (hc : 0 < c) (k : ℕ) :
     diagElem (fun _ : Fin n ↦ c) ^ k = diagElem (fun _ : Fin n ↦ c ^ k) := by

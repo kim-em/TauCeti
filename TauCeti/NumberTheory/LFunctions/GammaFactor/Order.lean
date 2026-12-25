@@ -10,13 +10,16 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 public import TauCeti.Analysis.Meromorphic.Multiset
 public import Mathlib.Analysis.Meromorphic.Divisor
 
+set_option doc.verso true
+
 /-!
 # Orders and divisors of shifted archimedean factors
 
-A record's gamma factor is a finite product of shifted `Gammaℝ` and `Gammaℂ` factors. Each
-factor has a simple pole on its own shifted lattice and no zeros as a meromorphic germ.
-Consequently the record's order is minus the number of factors whose pole lattice contains
-the point, counting repeated parameters and overlaps between the two kinds of factor.
+A record's gamma factor is a finite product of shifted {name}`Complex.Gammaℝ` and
+{name}`Complex.Gammaℂ` factors. Each factor has a simple pole on its own shifted lattice and no
+zeros as a meromorphic germ. Consequently the record's order is minus the number of factors whose
+pole lattice contains the point, counting repeated parameters and overlaps between the two kinds of
+factor.
 
 The entire reciprocal has exactly that number as its analytic zero multiplicity. The native
 divisors on arbitrary domains evaluate to the negative and positive counts respectively.
@@ -24,9 +27,9 @@ These statements concern meromorphic germs: the native total gamma value at a po
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
-* The simple factor orders come from `TauCeti.Analysis.SpecialFunctions.Gamma.Order`;
-  finite-product order additivity extends Mathlib's `meromorphicOrderAt_mul`.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
+* The simple factor orders come from {module}`TauCeti.Analysis.SpecialFunctions.Gamma.Order`;
+  finite-product order additivity extends Mathlib's {name}`meromorphicOrderAt_mul`.
 -/
 
 public section

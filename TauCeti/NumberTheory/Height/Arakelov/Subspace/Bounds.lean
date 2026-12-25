@@ -8,23 +8,26 @@ module
 public import TauCeti.NumberTheory.Height.Arakelov.Subspace.Basic
 import TauCeti.Analysis.ExteriorPower.Plucker
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height of a subspace in terms of a spanning family
 
 The Euclidean height of a subspace is at most the product of the Euclidean
 heights of any basis, and more generally of any finite family of nonzero
-spanning vectors (`Submodule.subspaceHeight_span_range_le_prod`). The constant
+spanning vectors ({forward}`Submodule.subspaceHeight_span_range_le_prod`). The constant
 is one: the local estimate is Hadamard's inequality at infinity and the
 ultrametric determinant bound at finite places. This bound lets one estimate
 the height of a kernel using its defining forms and dot-product duality.
 
-We first bound the relative Arakelov height of a Plücker vector, including
-dependent families with the projective zero convention. Taking degree roots
-gives the absolute Euclidean bound for vectors and subspaces, for arbitrary
-finite spanning families (`Submodule.relativeSubspaceArakelovHeight_span_range_le_prod`,
-`Submodule.subspaceHeight_span_range_le_prod_arakelovMulHeight_rpow`, and for nonzero generators
-`Submodule.subspaceHeight_span_range_le_prod`).
+We first bound the relative Arakelov height of a Plücker vector, including dependent families with
+the projective zero convention. Taking degree roots gives the absolute Euclidean bound for vectors
+and subspaces, for arbitrary finite spanning families
+({forward}`Submodule.relativeSubspaceArakelovHeight_span_range_le_prod`,
+{forward}`Submodule.subspaceHeight_span_range_le_prod_arakelovMulHeight_rpow`, and for nonzero
+generators {forward}`Submodule.subspaceHeight_span_range_le_prod`).
 
 ## References
 
@@ -112,7 +115,7 @@ variable {K ι : Type*} [Field K] [NumberField K] [LinearOrder ι] [Finite ι]
 
 /-- The relative Arakelov height of the span of a finite family of vectors is at most the product
 of their relative Arakelov heights, without assuming linear independence or nonvanishing
-(`arakelovMulHeight 0 = 1`). -/
+($`\operatorname{arakelovMulHeight}(0) = 1`). -/
 theorem relativeSubspaceArakelovHeight_span_range_le_prod {m : Type*} [Fintype m]
     (x : m → ι → K) :
     relativeSubspaceArakelovHeight (span K (range x)) ≤ ∏ i, arakelovMulHeight (x i) := by
@@ -142,8 +145,8 @@ theorem relativeSubspaceArakelovHeight_span_range_le_prod {m : Type*} [Fintype m
           (fun _ _ ↦ arakelovMulHeight_nonneg _) fun i _ _ ↦ one_le_arakelovMulHeight (x i)
 
 /-- The absolute Euclidean height of the span of a finite family of vectors is at most the product
-of the `[K : ℚ]`-th roots of their relative Arakelov heights, without assuming linear independence
-or nonvanishing (`arakelovMulHeight 0 = 1`). -/
+of the $`[K : \mathbb{Q}]`-th roots of their relative Arakelov heights, without assuming linear
+independence or nonvanishing ($`\operatorname{arakelovMulHeight}(0) = 1`). -/
 theorem subspaceHeight_span_range_le_prod_arakelovMulHeight_rpow {m : Type*} [Fintype m]
     (x : m → ι → K) :
     subspaceHeight (span K (range x)) ≤

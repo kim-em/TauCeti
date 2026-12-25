@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
 import TauCeti.NumberTheory.NumberField.DedekindZeta
 
+set_option doc.verso true
+
 /-!
-# Nonvanishing of the continued Dedekind zeta function on `Re s ≥ 1`
+# Nonvanishing of the continued Dedekind zeta function on $`\operatorname{Re} s \ge 1`
 
 The Euler product gives nonvanishing on the open half-plane. On its boundary we
-apply `TauCeti.ne_zero_of_eqOn_dedekindZeta`, the `3-4-1` criterion for any
+apply {name}`TauCeti.ne_zero_of_eqOn_dedekindZeta`, the $`3-4-1` criterion for any
 local continuation agreeing with the Dirichlet series, to the canonical continuation.
 -/
 
@@ -23,7 +25,8 @@ namespace TauCeti.LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The continued Dedekind zeta function does not vanish on `Re s ≥ 1` away from its pole. -/
+/-- The continued Dedekind zeta function does not vanish on $`\operatorname{Re} s \ge 1` away from
+its pole. -/
 theorem dedekindZetaC_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) (hs₁ : s ≠ 1) :
     dedekindZetaC K s ≠ 0 := by
   rcases hs.lt_or_eq with h | h
@@ -33,7 +36,8 @@ theorem dedekindZetaC_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) (hs₁ : 
       (analyticAt_dedekindZetaC K hs₁).differentiableAt fun _ hz ↦
         dedekindZetaC_eq_dedekindZeta K hz
 
-/-- The repaired product `s(s - 1) Λ_K(s)` does not vanish on `Re s ≥ 1`. -/
+/-- The repaired product $`s(s - 1) \Lambda_K(s)` does not vanish on $`\operatorname{Re} s \ge 1`.
+-/
 theorem toMeromorphicNFOn_mul_completedDedekindZeta_ne_zero_of_one_le_re {s : ℂ}
     (hs : 1 ≤ s.re) :
     toMeromorphicNFOn (fun s : ℂ ↦ s * (s - 1) * completedDedekindZeta K s) Set.univ s ≠ 0 := by
@@ -47,7 +51,7 @@ theorem toMeromorphicNFOn_mul_completedDedekindZeta_ne_zero_of_one_le_re {s : �
   rw [toMeromorphicNFOn_mul_completedDedekindZeta_eq K h₀ h₁]
   exact mul_ne_zero (mul_ne_zero h₀ (sub_ne_zero.mpr h₁)) (right_ne_zero_of_mul hn)
 
-/-- The zeros of the repaired product `s(s - 1) Λ_K(s)` lie in `Re s < 1`. -/
+/-- The zeros of the repaired product $`s(s - 1) \Lambda_K(s)` lie in $`\operatorname{Re} s < 1`. -/
 theorem re_lt_one_of_toMeromorphicNFOn_mul_completedDedekindZeta_eq_zero {ρ : ℂ}
     (hρ : toMeromorphicNFOn (fun s : ℂ ↦ s * (s - 1) * completedDedekindZeta K s) Set.univ ρ =
       0) :

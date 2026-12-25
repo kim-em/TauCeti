@@ -8,28 +8,32 @@ module
 public import Mathlib.NumberTheory.JacobiSum.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Jacobi sum `J(χ, χ)` and the quadratic character
+# The Jacobi sum $`J(\chi, \chi)` and the quadratic character
 
-Let `F` be a finite field of odd characteristic with quadratic character `η`, and let `χ` be a
-nontrivial multiplicative character of `F` with values in an integral domain. This file proves
-`χ(4) J(χ, χ) = J(χ, η)` by the substitution `u = 1 - 2x`, which turns `4 x (1 - x)` into
-`1 - u²`.
+Let $`F` be a finite field of odd characteristic with quadratic character $`\eta`, and let $`\chi`
+be a nontrivial multiplicative character of $`F` with values in an integral domain. This file proves
+$`\chi(4) J(\chi, \chi) = J(\chi, \eta)` by the substitution $`u = 1 - 2x`, which turns
+$`4x(1 - x)` into $`1 - u^2`.
 
 ## Main results
 
-* `TauCeti.apply_four_mul_jacobiSum_self`: `χ(4) J(χ, χ) = J(χ, η)` for `χ ≠ 1`.
+* {forward}`TauCeti.apply_four_mul_jacobiSum_self`: $`\chi(4) J(\chi, \chi) = J(\chi, \eta)` for
+  $`\chi \ne 1`.
 
 ## References
 
-Over a prime field `𝔽_p`, the identity is Lemma 4.3 of H.-L. Wu and H. Pan, *On new identities of
-Jacobi sums and related cyclotomic matrices*, arXiv:2512.21177, which refers for it to
-B. C. Berndt, R. J. Evans and K. S. Williams, *Gauss and Jacobi Sums*, Wiley, New York, 1998,
+Over a prime field $`\mathbb{F}_p`, the identity is Lemma 4.3 of H.-L. Wu and H. Pan, *On new
+identities of Jacobi sums and related cyclotomic matrices*, arXiv:2512.21177, which refers for it to
+B. C. Berndt, R. J. Evans and K. S. Williams, _Gauss and Jacobi Sums_, Wiley, New York, 1998,
 Theorem 2.1.4. This file proves it over every finite field of odd characteristic.
 
 The identity is a step toward the duplication formula, which K. Conrad states in *Gauss and
-Jacobi sums on finite fields and Z/mZ*, Appendix, (A.5), p. 19, as the case `n = 2` of the
+Jacobi sums on finite fields and Z/mZ*, Appendix, (A.5), p. 19, as the case $`n = 2` of the
 Hasse-Davenport product relation (A.6).
 -/
 
@@ -41,9 +45,9 @@ namespace TauCeti
 
 variable {F R : Type*} [Field F] [Fintype F] [DecidableEq F] [CommRing R] [IsDomain R]
 
-/-- **`J(χ, χ)` against `J(χ, η)`**: in a finite field of odd characteristic, a nontrivial
-multiplicative character `χ` with values in an integral domain satisfies `χ(4) J(χ, χ) = J(χ, η)`,
-with `η` the quadratic character. -/
+/-- *$`J(\chi, \chi)` against $`J(\chi, \eta)`*: in a finite field of odd characteristic, a
+nontrivial multiplicative character {lean}`χ` with values in an integral domain satisfies
+$`\chi(4) J(\chi, \chi) = J(\chi, \eta)`, with $`\eta` the quadratic character. -/
 theorem apply_four_mul_jacobiSum_self (hF : ringChar F ≠ 2) {χ : MulChar F R} (hχ : χ ≠ 1) :
     χ 4 * jacobiSum χ χ = jacobiSum χ ((quadraticChar F).ringHomComp (Int.castRingHom R)) := by
   have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF

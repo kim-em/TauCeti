@@ -14,6 +14,9 @@ import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationRing
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.NumberTheory.Padics.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The `p`-local integral Hecke ring of `GL_n` as a `p`-adic double-coset ring
@@ -68,10 +71,10 @@ every unit determinant.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.2.
-* [J. A. Rhodes and T. R. Shemanske,
-  *Rationality theorems for Hecke operators on GL_n*][rhodes1999], §3.1, Proposition 3.2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.2.
+* {cite "rhodes1999"}[J. A. Rhodes and T. R. Shemanske,
+  _Rationality theorems for Hecke operators on GLₙ_], §3.1, Proposition 3.2.
 -/
 
 public section
@@ -83,7 +86,7 @@ namespace HeckeRing.GLn
 
 section PPowDen
 
-/-- A rational matrix has `p`-power denominators if a power of `p` times it has integer
+/-- A rational matrix has {lean}`p`-power denominators if a power of {lean}`p` times it has integer
 entries. -/
 private def HasPPowDen (p : ℕ) {n : ℕ} (M : Matrix (Fin n) (Fin n) ℚ) : Prop :=
   ∃ (k : ℕ) (A : Matrix (Fin n) (Fin n) ℤ), A.map (Int.cast : ℤ → ℚ) = (p : ℚ) ^ k • M
@@ -102,7 +105,8 @@ private theorem hasPPowDen_of_hasIntEntries {p n : ℕ} {g : GL (Fin n) ℚ}
   obtain ⟨A, hA⟩ := (hasIntEntries_iff n).mp hg
   exact ⟨0, A, by rw [pow_zero, one_smul, hA]⟩
 
-/-- The positive-determinant elements of `GL_n(ℤ[1/p])` inside `GL_n(ℚ)`. -/
+/-- The positive-determinant elements of $`\operatorname{GL}_n(\mathbb{Z}[1/p])` inside
+$`\operatorname{GL}_n(\mathbb{Q})`. -/
 private def posDetPPowDen (p n : ℕ) : Subgroup (GL (Fin n) ℚ) where
   carrier := {g | 0 < (g : Matrix (Fin n) (Fin n) ℚ).det ∧
     HasPPowDen p (g : Matrix (Fin n) (Fin n) ℚ) ∧ HasPPowDen p (↑g⁻¹ : Matrix (Fin n) (Fin n) ℚ)}
@@ -139,8 +143,8 @@ private theorem mem_posDetPPowDen_of_mem_pPrimaryInt {γ : GL (Fin n) ℚ}
   rw [h, ← hA, coe_units_inv, inv_def, hk, smul_smul, Ring.inverse_eq_inv', mul_inv_cancel₀ hp,
     one_smul]
 
-/-- A rational matrix with `p`-power denominators whose entries are `p`-adic integers has integer
-entries. -/
+/-- A rational matrix with {lean}`p`-power denominators whose entries are {lean}`p`-adic integers
+has integer entries. -/
 private theorem hasIntEntries_of_hasPPowDen [Fact p.Prime] {g : GL (Fin n) ℚ}
     (hg : HasPPowDen p (g : Matrix (Fin n) (Fin n) ℚ))
     (hK : GeneralLinearGroup.map (algebraMap ℚ ℚ_[p]) g ∈ padicIntEntries (Fin n) p) :
@@ -158,7 +162,7 @@ section Integrality
 
 variable {n p}
 
-/-- A rational matrix with integer entries has entries in `ℤ_p`. -/
+/-- A rational matrix with integer entries has entries in $`\mathbb{Z}_p`. -/
 theorem map_mem_padicIntEntries_of_hasIntEntries {g : GL (Fin n) ℚ} (hg : HasIntEntries n g) :
     GeneralLinearGroup.map (algebraMap ℚ ℚ_[p]) g ∈ padicIntEntries (Fin n) p := by
   obtain ⟨A, hA⟩ := (hasIntEntries_iff n).mp hg
@@ -166,15 +170,16 @@ theorem map_mem_padicIntEntries_of_hasIntEntries {g : GL (Fin n) ℚ} (hg : HasI
   rw [GeneralLinearGroup.map_apply, hA, Matrix.map_apply, map_intCast]
   exact Padic.norm_int_le_one _
 
-/-- A `p`-primary matrix has entries in `ℤ_p`. -/
+/-- A {lean}`p`-primary matrix has entries in $`\mathbb{Z}_p`. -/
 theorem map_mem_padicIntEntries_of_mem_pPrimaryInt {γ : GL (Fin n) ℚ}
     (hγ : γ ∈ pPrimaryInt n p) :
     GeneralLinearGroup.map (algebraMap ℚ ℚ_[p]) γ ∈ padicIntEntries (Fin n) p :=
   map_mem_padicIntEntries_of_hasIntEntries (mem_pPrimaryInt_iff.mp hγ).1
 
 variable (n p) in
-/-- For every exponent vector `e`, the diagonal matrix `diag(p^{e₁}, …, p^{eₙ})` over `ℚ` maps to
-the diagonal matrix of the same powers of `p` over `ℚ_p`. -/
+/-- For every exponent vector {lean}`e`, the diagonal matrix
+$`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` over $`\mathbb{Q}` maps to the diagonal matrix of
+the same powers of {lean}`p` over $`\mathbb{Q}_p`. -/
 theorem map_natDiagGL_primePowDiag (e : Fin n → ℕ) :
     GeneralLinearGroup.map (algebraMap ℚ ℚ_[p]) (natDiagGL n (primePowDiag n p e)) =
       GeneralLinearGroup.diagonal fun i ↦ padicPrimeUnit p ^ e i := by
@@ -194,10 +199,12 @@ section Approximation
 
 variable {n p}
 
-/-- **`SL_n(ℤ)` meets every left coset of `GL_n(ℤ_p) ∩ g GL_n(ℤ_p) g⁻¹` in `GL_n(ℤ_p)`**, for
-every `g ∈ GL_n(ℚ_p)`: each `u ∈ GL_n(ℤ_p)` is `x y` with `x ∈ SL_n(ℤ)` and
-`y ∈ g GL_n(ℤ_p) g⁻¹`. This is the stabilizer condition of
-`HeckeCosetModule.mapSubgroupRingEquiv` for the `p`-adic comparison. -/
+/-- *$`\operatorname{SL}_n(\mathbb{Z})` meets every left coset of
+$`\operatorname{GL}_n(\mathbb{Z}_p) \cap g \operatorname{GL}_n(\mathbb{Z}_p) g^{-1}` in
+$`\operatorname{GL}_n(\mathbb{Z}_p)`*, for every $`g \in \operatorname{GL}_n(\mathbb{Q}_p)`: each
+$`u \in \operatorname{GL}_n(\mathbb{Z}_p)` is $`x y` with $`x \in \operatorname{SL}_n(\mathbb{Z})`
+and $`y \in g \operatorname{GL}_n(\mathbb{Z}_p) g^{-1}`. This is the stabilizer condition of
+{name}`HeckeCosetModule.mapSubgroupRingEquiv` for the {lean}`p`-adic comparison. -/
 theorem exists_mem_map_SLnZ_inv_mul_mem_conjAct (g : GL (Fin n) ℚ_[p]) {u : GL (Fin n) ℚ_[p]}
     (hu : u ∈ GLPadicInt (Fin n) p) :
     ∃ x ∈ (SLnZ n).map (GeneralLinearGroup.map (algebraMap ℚ ℚ_[p])),
@@ -217,8 +224,9 @@ theorem exists_mem_map_SLnZ_inv_mul_mem_conjAct (g : GL (Fin n) ℚ_[p]) {u : GL
   simp only [map_mul, map_inv, SpecialLinearGroup.map_mapGL_int]
   group
 
-/-- Right-coset surjectivity for the comparison: every right coset `GL_n(ℤ_p) δ` of an integral `δ`
-contains a `p`-primary matrix. -/
+/-- Right-coset surjectivity for the comparison: every right coset
+$`\operatorname{GL}_n(\mathbb{Z}_p) \delta` of an integral {lean}`δ` contains a {lean}`p`-primary
+matrix. -/
 private theorem exists_mul_mem_map_pPrimaryInt (δ : padicIntEntries (Fin n) p) :
     ∃ u ∈ GLPadicInt (Fin n) p, u * (δ : GL (Fin n) ℚ_[p]) ∈
       (pPrimaryInt n p).map (GeneralLinearGroup.map (algebraMap ℚ ℚ_[p])) := by
@@ -240,13 +248,14 @@ end Approximation
 
 section Comparison
 
-/-- The entrywise embedding `GL_n(ℚ) → GL_n(ℚ_p)` is injective. -/
+/-- The entrywise embedding $`\operatorname{GL}_n(\mathbb{Q}) \to \operatorname{GL}_n(\mathbb{Q}_p)`
+is injective. -/
 private theorem map_algebraMap_injective :
     Function.Injective (GeneralLinearGroup.map (n := Fin n) (algebraMap ℚ ℚ_[p])) :=
   GeneralLinearGroup.map_injective (algebraMap ℚ ℚ_[p]).injective
 
-/-- `SL_n(ℤ)` is the intersection of `GL_n(ℤ_p)` with the positive-determinant elements of
-`GL_n(ℤ[1/p])`. -/
+/-- $`\operatorname{SL}_n(\mathbb{Z})` is the intersection of $`\operatorname{GL}_n(\mathbb{Z}_p)`
+with the positive-determinant elements of $`\operatorname{GL}_n(\mathbb{Z}[1/p])`. -/
 private theorem map_SLnZ_eq_inf :
     (SLnZ n).map (GeneralLinearGroup.map (algebraMap ℚ ℚ_[p])) = GLPadicInt (Fin n) p ⊓
       (posDetPPowDen p n).map (GeneralLinearGroup.map (algebraMap ℚ ℚ_[p])) := by
@@ -277,8 +286,8 @@ private theorem map_pPrimaryInt_le_map_posDetPPowDen :
   rintro _ ⟨γ, hγ, rfl⟩
   exact ⟨γ, mem_posDetPPowDen_of_mem_pPrimaryInt hγ, rfl⟩
 
-/-- The stabilizer condition for the comparison, `exists_mem_map_SLnZ_inv_mul_mem_conjAct` stated
-with the binders of `HeckeCosetModule.mapSubgroupRingEquiv`. -/
+/-- The stabilizer condition for the comparison, {name}`exists_mem_map_SLnZ_inv_mul_mem_conjAct`
+stated with the binders of {name}`HeckeCosetModule.mapSubgroupRingEquiv`. -/
 -- Stating it separately keeps the elaboration of `pPrimaryPadicRingEquiv` fast.
 private theorem padicComparison_stab
     (g : (pPrimaryInt n p).map (GeneralLinearGroup.map (algebraMap ℚ ℚ_[p])))
@@ -287,18 +296,20 @@ private theorem padicComparison_stab
       x⁻¹ * u ∈ ConjAct.toConjAct (g : GL (Fin n) ℚ_[p]) • GLPadicInt (Fin n) p :=
   exists_mem_map_SLnZ_inv_mul_mem_conjAct (n := n) (p := p) g.val hu
 
-/-- **The `p`-adic comparison** (Rhodes–Shemanske, §3.1 Proposition 3.2): the Hecke ring of
-`(SL_n(ℤ), Δ_p)` is isomorphic to `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))`, the double coset of a
-`p`-primary `γ` going to the double coset of `γ` in `GL_n(ℚ_p)`
-(`pPrimaryPadicRingEquiv_single`). -/
+/-- *The {lean}`p`-adic comparison* (Rhodes–Shemanske, §3.1 Proposition 3.2): the Hecke ring of
+$`(\operatorname{SL}_n(\mathbb{Z}), \Delta_p)` is isomorphic to
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))`,
+the double coset of a {lean}`p`-primary $`\gamma` going to the double coset of $`\gamma` in
+$`\operatorname{GL}_n(\mathbb{Q}_p)` ({forward}`pPrimaryPadicRingEquiv_single`). -/
 noncomputable def pPrimaryPadicRingEquiv : PPrimaryHeckeRing n p ≃+* PadicIntegralHeckeRing n p :=
   (HeckeCosetModule.mapHomRingEquiv ℤ (map_algebraMap_injective n p)).trans
     (HeckeCosetModule.mapSubgroupRingEquiv ℤ (map_SLnZ_eq_inf n p)
       (map_pPrimaryInt_le_padicIntEntries n p) (map_pPrimaryInt_le_map_posDetPPowDen n p)
       exists_mul_mem_map_pPrimaryInt (padicComparison_stab n p))
 
-/-- `pPrimaryPadicRingEquiv` sends the double coset `SL_n(ℤ) γ SL_n(ℤ)` of a `p`-primary `γ` to
-`GL_n(ℤ_p) γ GL_n(ℤ_p)`. -/
+/-- {name}`pPrimaryPadicRingEquiv` sends the double coset
+$`\operatorname{SL}_n(\mathbb{Z}) \gamma \operatorname{SL}_n(\mathbb{Z})` of a {lean}`p`-primary
+{lean}`γ` to $`\operatorname{GL}_n(\mathbb{Z}_p) \gamma \operatorname{GL}_n(\mathbb{Z}_p)`. -/
 @[simp]
 theorem pPrimaryPadicRingEquiv_single (γ : pPrimaryInt n p) (b : ℤ) :
     pPrimaryPadicRingEquiv n p
@@ -311,7 +322,7 @@ theorem pPrimaryPadicRingEquiv_single (γ : pPrimaryInt n p) (b : ℤ) :
   exact congrArg (HeckeCosetModule.single ℤ · b)
     (HeckeCoset.mk_congr_val (Submonoid.coe_inclusion _ _))
 
-/-- **`pPrimaryPadicRingEquiv` preserves degrees.** -/
+/-- *{name}`pPrimaryPadicRingEquiv` preserves degrees.* -/
 @[simp]
 theorem deg_pPrimaryPadicRingEquiv (f : PPrimaryHeckeRing n p) :
     LeftCosetModule.deg (padicIntEntries (Fin n) p) (GLPadicInt (Fin n) p) ℤ
@@ -320,22 +331,24 @@ theorem deg_pPrimaryPadicRingEquiv (f : PPrimaryHeckeRing n p) :
   rw [pPrimaryPadicRingEquiv, RingEquiv.trans_apply, HeckeCosetModule.deg_mapSubgroupRingEquiv,
     HeckeCosetModule.deg_mapHomRingEquiv]
 
-/-- **The `p`-local integral Hecke ring as a `p`-adic double-coset ring**: Shimura's `p`-local
-subring `R_p` of the integral Hecke ring of `GL_n` is isomorphic to
-`H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))`. -/
+/-- *The {lean}`p`-local integral Hecke ring as a {lean}`p`-adic double-coset ring*: Shimura's
+{lean}`p`-local subring $`R_p` of the integral Hecke ring of $`\operatorname{GL}_n` is isomorphic to
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))`.
+-/
 noncomputable def pLocalSubringPadicEquiv : pLocalSubring n p ≃+* PadicIntegralHeckeRing n p :=
   (pPrimaryEquivPLocalSubring n p).symm.trans (pPrimaryPadicRingEquiv n p)
 
-/-- On `R_p`, read through the identification `pPrimaryEquivPLocalSubring` of the `p`-primary
-Hecke ring with `R_p`, the comparison is `pPrimaryPadicRingEquiv`. -/
+/-- On $`R_p`, read through the identification {name}`pPrimaryEquivPLocalSubring` of the
+{lean}`p`-primary Hecke ring with $`R_p`, the comparison is {name}`pPrimaryPadicRingEquiv`. -/
 @[simp]
 theorem pLocalSubringPadicEquiv_pPrimaryEquivPLocalSubring (f : PPrimaryHeckeRing n p) :
     pLocalSubringPadicEquiv n p (pPrimaryEquivPLocalSubring n p f) =
       pPrimaryPadicRingEquiv n p f := by
   rw [pLocalSubringPadicEquiv, RingEquiv.trans_apply, RingEquiv.symm_apply_apply]
 
-/-- `pLocalSubringPadicEquiv` sends `T(p^{e₁}, …, p^{eₙ})` to the double coset of
-`diag(p^{e₁}, …, p^{eₙ})` in `GL_n(ℚ_p)`, for every exponent vector `e`. -/
+/-- {name}`pLocalSubringPadicEquiv` sends $`T(p^{e_1}, \ldots, p^{e_n})` to the double coset of
+$`\operatorname{diag}(p^{e_1}, \ldots, p^{e_n})` in $`\operatorname{GL}_n(\mathbb{Q}_p)`, for every
+exponent vector {lean}`e`. -/
 @[simp]
 theorem pLocalSubringPadicEquiv_diagElem (e : Fin n → ℕ) :
     pLocalSubringPadicEquiv n p ⟨diagElem (primePowDiag n p e),
@@ -353,7 +366,7 @@ theorem pLocalSubringPadicEquiv_diagElem (e : Fin n → ℕ) :
   exact congrArg (HeckeCosetModule.single ℤ · 1)
     (HeckeCoset.mk_congr_val (map_natDiagGL_primePowDiag n p e))
 
-/-- **`pLocalSubringPadicEquiv` preserves degrees**: an element of `R_p` and its image have the
+/-- *{name}`pLocalSubringPadicEquiv` preserves degrees*: an element of $`R_p` and its image have the
 same degree. -/
 @[simp]
 theorem deg_pLocalSubringPadicEquiv (x : pLocalSubring n p) :

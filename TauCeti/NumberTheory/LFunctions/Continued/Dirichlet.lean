@@ -7,21 +7,28 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Continued.RiemannZeta
 public import TauCeti.NumberTheory.LFunctions.Dirichlet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continued function of a primitive Dirichlet record
 
-For every primitive Dirichlet character `χ` modulo `N`, removing the conductor and gamma factors
-from `dirichletData χ hχ` gives Mathlib's `χ.LFunction` at every point of `ℂ`.
+For every primitive Dirichlet character $`\chi` modulo $`N`, removing the conductor and gamma
+factors from {forward}`TauCeti.LFunctions.dirichletData` applied to χ and hχ gives Mathlib's
+{name}`DirichletCharacter.LFunction` of χ at every point of $`\mathbb{C}`.
 
-* At `N = 1` the record is `riemannZetaData` and `χ.LFunction = riemannZeta`, including the
-  removable value `-1 / 2` at zero.
-* At `N ≠ 1` the record has no poles, so the continued function is the raw product, which is
-  `χ.completedLFunction s / χ.gammaFactor s` by Mathlib's
-  `DirichletCharacter.LFunction_eq_completed_div_gammaFactor`, also at the gamma poles.
+* At $`N = 1` the record is {forward_lean (ns := TauCeti.LFunctions)}`riemannZetaData` and
+  {lean}`∀ χ : DirichletCharacter ℂ 1, χ.LFunction = riemannZeta`, including the removable value
+  $`-1 / 2` at zero.
+* At $`N \ne 1` the record has no poles, so the continued function is the raw product, which is
+  {lean}`fun (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) => χ.completedLFunction s / χ.gammaFactor s`
+  by Mathlib's {name}`DirichletCharacter.LFunction_eq_completed_div_gammaFactor`, also at the gamma
+  poles.
 
-The comparison follows Christian Merten's earlier construction in Tau Ceti PR #41996,
-transported to the canonical `AnalyticLFunctionData.continuedL`.
+The comparison follows Christian Merten's earlier construction in Tau Ceti PR #41996, transported to
+the canonical
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.continuedL)}`AnalyticLFunctionData.continuedL`.
 -/
 
 public section
@@ -30,8 +37,8 @@ open Complex
 
 namespace TauCeti.LFunctions
 
-/-- **The continued function of a primitive Dirichlet record is `χ.LFunction`**, for the
-principal character modulo `1` as well as every nonprincipal primitive character. -/
+/-- *The continued function of a primitive Dirichlet record is {lean}`χ.LFunction`*, for the
+principal character modulo $`1` as well as every nonprincipal primitive character. -/
 @[simp]
 theorem dirichletData_continuedL {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (hχ : χ.IsPrimitive) : (dirichletData χ hχ).continuedL = χ.LFunction := by
@@ -44,7 +51,7 @@ theorem dirichletData_continuedL {N : ℕ} [NeZero N] (χ : DirichletCharacter �
     simp [AnalyticLFunctionData.uncompletedProduct_def, AnalyticLFunctionData.invGammaFactor_def,
       ← mul_assoc, ← cpow_add _ _ (Nat.cast_ne_zero.mpr (NeZero.ne N)), div_eq_mul_inv]
 
-/-! ### Checks -/
+/-! ## Checks -/
 
 /-- For a nonprincipal primitive character the continued function is entire. -/
 example {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (hne : χ ≠ 1) :

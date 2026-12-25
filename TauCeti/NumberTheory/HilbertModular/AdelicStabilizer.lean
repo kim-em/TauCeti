@@ -8,14 +8,18 @@ module
 public import TauCeti.NumberTheory.HilbertModular.PolarizationLattice
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.RowStabilizer
 
+set_option doc.verso true
+
 /-!
 # The finite adelic stabilizer of a polarization lattice
 
-For `J = c⁻¹𝔡⁻¹`, the finite adelic row lattice is `Ô ⊕ JÔ`. Its endomorphism order
-consists of matrices with entries in `[[Ô, JÔ], [J⁻¹Ô, Ô]]`. The subgroup
-`adelicPolarizationStabilizer c` consists of the matrices in this order whose determinant
-is an everywhere integral unit. The diagonal rational points of the row lattice recover
-`polarizationLattice c`. These constructions include nonprincipal polarization ideals.
+For $`J = c^{-1}\mathfrak{d}^{-1}`, the finite adelic row lattice is $`\hat{O} \oplus J\hat{O}`. Its
+endomorphism order consists of matrices with entries in
+$`\begin{pmatrix} \hat{O} & J\hat{O} \\ J^{-1}\hat{O} & \hat{O} \end{pmatrix}`. The subgroup
+$`\operatorname{adelicPolarizationStabilizer}(c)` consists of the matrices in this order whose
+determinant is an everywhere integral unit. The diagonal rational points of the row lattice recover
+$`\operatorname{polarizationLattice}(c)`. These constructions include nonprincipal polarization
+ideals.
 
 ## References
 
@@ -32,7 +36,7 @@ namespace TauCeti.HilbertModular
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The finite adelic row stabilizer of the Hilbert polarization lattice with ideal `c`. -/
+/-- The finite adelic row stabilizer of the Hilbert polarization lattice with ideal {lean}`c`. -/
 noncomputable abbrev adelicPolarizationStabilizer (c : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     Subgroup (Matrix.GeneralLinearGroup (Fin 2) 𝔸ᶠ[𝓞 K, K]) :=
   finiteAdelicRowStabilizer (polarizationCoordinateIdeal c)

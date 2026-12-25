@@ -7,18 +7,22 @@ module
 
 public import TauCeti.NumberTheory.Height.GramOverPairs
 public import TauCeti.NumberTheory.Height.IndexOverPairs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaled Gram heights from index bounds
 
-`PrimePadicIso.IndexLe.heightLe_scaled_det_gram` bounds the height of a family of Gram
-determinants completed by auxiliary vectors. It uses the same index budget for the two
-opposite prime-adic embeddings and the pairing bound
-`PrimePadicIso.heightLe_scaled_det_gram`.
+{forward (full := TauCeti.PrimePadicIso.IndexLe.heightLe_scaled_det_gram)}`PrimePadicIso.IndexLe.heightLe_scaled_det_gram`
+bounds the height of a family of Gram determinants completed by auxiliary vectors. It uses the same
+index budget for the two opposite prime-adic embeddings and the pairing bound
+{name (full := TauCeti.PrimePadicIso.heightLe_scaled_det_gram)}`PrimePadicIso.heightLe_scaled_det_gram`.
 
-The estimate adapts `New.TwistedLattice.heightLe_pow_mul_det_gram` from
-[TwistedLattice.lean in lsernau/grh-lean][short-proof] (Apache 2.0), the finite-place step of
-`New.TwistedLattice.covolume_add_index_nonneg`.
+The estimate adapts the source's lemma bounding the height by a power times the Gram determinant
+(heightLe pow mul det gram in the TwistedLattice namespace) from [TwistedLattice.lean in
+lsernau/grh-lean][short-proof] (Apache 2.0), the finite-place step of the source's lemma that the
+covolume plus the index is nonnegative (covolume add index nonneg in the TwistedLattice namespace).
 
 [short-proof]:
 https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Lattices/TwistedLattice.lean
@@ -31,12 +35,13 @@ open scoped InnerProductSpace
 
 namespace TauCeti.PrimePadicIso
 
-/-- Suppose `y` has index at most `δ` relative to the submodules `L`. For each embedding `ι`,
-let `L₁ ι` contain the index submodule at the embedding obtained by precomposing `ι` with
-complex conjugation, and let `L₂ ι` contain `L ι`. Suppose both sets contain every scaled
-auxiliary vector `γ ι • z j`, and the pairing of `f ι u` with `f ι v` is integral at `ι` for
-every `u ∈ L₁ ι` and `v ∈ L₂ ι`. Then the scaled Gram determinants of the lifted family
-completed by `z` have height at most `2 * δ`. -/
+/-- Suppose {lean}`y` has index at most {lean}`δ` relative to the submodules {lean}`L`. For each
+embedding $`\iota`, let $`L_1 \iota` contain the index submodule at the embedding obtained by
+precomposing $`\iota` with complex conjugation, and let $`L_2 \iota` contain $`L \iota`. Suppose
+both sets contain every scaled auxiliary vector $`\gamma \iota \cdot z j`, and the pairing of
+$`f \iota u` with $`f \iota v` is integral at $`\iota` for every $`u \in L_1 \iota` and
+$`v \in L_2 \iota`. Then the scaled Gram determinants of the lifted family completed by {lean}`z`
+have height at most $`2 \cdot \delta`. -/
 theorem IndexLe.heightLe_scaled_det_gram {V I J : Type*} [AddCommMonoid V] [Module ℂ V]
     [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     {E : PrimePadicIso → Type*} [∀ ι, SeminormedAddCommGroup (E ι)]

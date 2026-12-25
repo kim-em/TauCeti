@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic
 public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 import TauCeti.Algebra.Ring.QPochhammer.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Hecke polynomials with Gaussian binomial coefficients
 
 The degrees of the minuscule spherical double cosets are Gaussian binomial coefficients.
-Cauchy's finite `q`-binomial theorem gives the Hecke polynomial of these degrees, including
+Cauchy's finite $`q`-binomial theorem gives the Hecke polynomial of these degrees, including
 when each degree is weighted by the corresponding power of a determinant character value.
 -/
 
@@ -23,8 +25,8 @@ open Polynomial Finset
 
 namespace TauCeti
 
-/-- The reciprocal Hecke polynomial with eigenvalues `c^j [n j]_q` is
-`∏ i < n, (1 - cq^i X)`, the finite `q`-Pochhammer polynomial. -/
+/-- The reciprocal Hecke polynomial with eigenvalues $`c^j [n j]_q` is
+$`\prod_{i < n} (1 - c q^i X)`, the finite {lean}`q`-Pochhammer polynomial. -/
 theorem reflect_glnHeckePolynomial_gaussianBinomial {A : Type*} [CommRing A] (q c : A) (n : ℕ) :
     (glnHeckePolynomial n q (fun j ↦ c ^ (j : ℕ) * gaussianBinomial q n j)).reflect n =
       qPochhammer (C c * X) (C q) n := by
@@ -44,8 +46,8 @@ theorem reflect_glnHeckePolynomial_gaussianBinomial {A : Type*} [CommRing A] (q 
   simp only [map_mul, map_pow, map_neg, map_one]
   ring
 
-/-- The monic Hecke polynomial with eigenvalues `c^j [n j]_q` factors as
-`∏ i < n, (X - cq^i)`. -/
+/-- The monic Hecke polynomial with eigenvalues $`c^j [n j]_q` factors as
+$`\prod_{i < n} (X - c q^i)`. -/
 theorem glnHeckePolynomial_gaussianBinomial {A : Type*} [CommRing A] (q c : A) (n : ℕ) :
     glnHeckePolynomial n q (fun j ↦ c ^ (j : ℕ) * gaussianBinomial q n j) =
       ∏ i ∈ range n, (X - C (c * q ^ i)) := by

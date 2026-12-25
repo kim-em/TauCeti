@@ -9,20 +9,24 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local weights of subspaces
 
-For a finite family of linear forms `L` and real weights `c`, the local weight of a
-subspace `U` is the minimum of `∑ i ∈ s, c i` over the subfamilies whose restrictions
-form a basis of `U`'s dual. This is the local input to the weight optimization defining
+For a finite family of linear forms $`L` and real weights $`c`, the local weight of a
+subspace $`U` is the minimum of $`\sum_{i \in s} c_i` over the subfamilies whose restrictions
+form a basis of $`U`'s dual. This is the local input to the weight optimization defining
 exceptional subspaces in the quantitative Subspace Theorem.
 
-`localWeightBases` records the eligible index sets, and `localWeight` records the
-minimum. If the forms span the ambient dual, an eligible set always exists, including
-for the zero subspace. The API gives attainment, the minimum characterization,
-monotonicity in the weights, and the effect of adding a constant to every weight.
-The forms need not be independent; redundant generating systems are allowed.
+{forward (full := TauCeti.localWeightBases)}`localWeightBases` records the eligible index sets, and
+{forward (full := TauCeti.localWeight)}`localWeight` records the minimum. If the forms span the
+ambient dual, an eligible set always exists, including for the zero subspace. The API gives
+attainment, the minimum characterization, monotonicity in the weights, and the effect of adding a
+constant to every weight. The forms need not be independent; redundant generating systems are
+allowed.
 
 ## References
 
@@ -39,7 +43,7 @@ namespace TauCeti
 variable {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V]
   [Fintype ι]
 
-/-- The index sets whose restricted forms are a basis of the dual of `U`. -/
+/-- The index sets whose restricted forms are a basis of the dual of {lean}`U`. -/
 def localWeightBases (L : ι → Module.Dual K V)
     (U : Submodule K V) : Finset (Finset ι) := by
   classical
@@ -101,7 +105,7 @@ theorem localWeightBases_nonempty {L : ι → Module.Dual K V}
   refine ⟨b.toFinset, mem_localWeightBases.mpr ⟨?_, hb'⟩⟩
   simpa only [Finset.coe_sort_coe] using hbi'.linearIndependent
 
-/-- The minimum weight of a restricted dual basis; its value is `0` if there is no such basis. -/
+/-- The minimum weight of a restricted dual basis; its value is $`0` if there is no such basis. -/
 def localWeight (L : ι → Module.Dual K V) (c : ι → ℝ) (U : Submodule K V) : ℝ :=
   sInf ((fun s : Finset ι ↦ ∑ i ∈ s, c i) '' (localWeightBases L U : Set (Finset ι)))
 
@@ -142,7 +146,8 @@ theorem le_localWeight_iff {L : ι → Module.Dual K V} {U : Submodule K V}
     rw [heq]
     exact ha s hs
 
-/-- The local weight is at most `a` exactly when some eligible basis has weight at most `a`. -/
+/-- The local weight is at most {lean}`a` exactly when some eligible basis has weight at most
+{lean}`a`. -/
 theorem localWeight_le_iff {L : ι → Module.Dual K V} {U : Submodule K V}
     (h : (localWeightBases L U).Nonempty) (c : ι → ℝ) (a : ℝ) :
     localWeight L c U ≤ a ↔ ∃ s ∈ localWeightBases L U, (∑ i ∈ s, c i) ≤ a := by
@@ -318,8 +323,8 @@ theorem localWeightBases_comp_of_injective (L : ι → Module.Dual K V)
   rw [hfun, LinearMap.linearIndependent_iff _ e.dualMap.ker, Set.range_comp,
     ← LinearMap.map_span, Submodule.map_eq_top_iff (e := e.dualMap)]
 
-/-- Restricting forms to a subspace `W` identifies local dual bases on `U ≤ W` with those of its
-ambient image `U.map W.subtype`. -/
+/-- Restricting forms to a subspace {lean}`W` identifies local dual bases on $`U \le W` with those
+of its ambient image {lean}`U.map W.subtype`. -/
 @[simp]
 theorem localWeightBases_comp_subtype (L : ι → Module.Dual K V)
     (W : Submodule K V) (U : Submodule K W) :
@@ -334,14 +339,15 @@ theorem localWeight_comp_of_injective (L : ι → Module.Dual K V) (c : ι → �
     localWeight (fun i ↦ (L i).comp f) c U = localWeight L c (U.map f) := by
   rw [localWeight_def, localWeight_def, localWeightBases_comp_of_injective L hf U]
 
-/-- Restricting forms to a subspace `W` gives the local weight of the ambient image subspace. -/
+/-- Restricting forms to a subspace {lean}`W` gives the local weight of the ambient image subspace.
+-/
 @[simp]
 theorem localWeight_comp_subtype (L : ι → Module.Dual K V) (c : ι → ℝ)
     (W : Submodule K V) (U : Submodule K W) :
     localWeight (fun i ↦ (L i).comp W.subtype) c U = localWeight L c (U.map W.subtype) :=
   localWeight_comp_of_injective L c W.injective_subtype U
 
-/-- An infinite-dimensional subspace has no finite dual basis extracted from `L`. -/
+/-- An infinite-dimensional subspace has no finite dual basis extracted from {lean}`L`. -/
 theorem localWeightBases_eq_empty_of_not_finite (L : ι → Module.Dual K V)
     {U : Submodule K V} (hU : ¬Module.Finite K U) :
     localWeightBases L U = ∅ := by

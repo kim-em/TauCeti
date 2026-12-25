@@ -16,64 +16,69 @@ import TauCeti.NumberTheory.IntegralLattice.Localization.Ideals
 import TauCeti.LinearAlgebra.BilinearForm.Characteristic
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of an integral lattice
 
 Two integral lattices have the same genus when their real signatures agree and their integral
-localizations are isometric at every prime. This relation also makes sense for degenerate forms.
-The local condition concerns the actual forms on `ℤ_p ⊗[ℤ] L`, rather than just their extensions
-to `ℚ_p`.
+localizations are isometric at every prime. This relation also makes sense for degenerate forms. The
+local condition concerns the actual forms on $`\mathbb{Z}_p \otimes_{\mathbb{Z}} L`, rather than
+just their extensions to $`\mathbb{Q}_p`.
 
-The genus determines the signed determinant. Integral local isometry at `p` changes the
-determinant by the square of a unit of `ℤ_p`, so the absolute determinants have the same
-`p`-adic valuation at every prime and are therefore equal. The real signature fixes the sign,
-since the signed determinant is `(-1) ^ n₋` times the absolute determinant. For nondegenerate
-lattices the absolute determinant is the order of the discriminant group `Lᵛ / L`, so the genus
+The genus determines the signed determinant. Integral local isometry at $`p` changes the
+determinant by the square of a unit of $`\mathbb{Z}_p`, so the absolute determinants have the same
+$`p`-adic valuation at every prime and are therefore equal. The real signature fixes the sign,
+since the signed determinant is $`(-1)^n_-` times the absolute determinant. For nondegenerate
+lattices the absolute determinant is the order of the discriminant group $`L^v / L`, so the genus
 also determines that order.
 
-The scale and norm ideals are genus invariants in the same way: their extensions to `ℤ_p` are
-the scale and norm ideals of the localization, and an ideal of `ℤ` is determined by its extensions
-to all `ℤ_p`.
+The scale and norm ideals are genus invariants in the same way: their extensions to $`\mathbb{Z}_p`
+are the scale and norm ideals of the localization, and an ideal of $`\mathbb{Z}` is determined by
+its extensions to all $`\mathbb{Z}_p`.
 
 For lattices with equal nonzero signed determinants, the local tests reduce to the finite set
 of prime factors of twice the absolute determinant. Outside that set, the local determinants
 are units at an odd prime, so the rank and determinant classification gives an isometry. The
 signature equality already supplies the rank equality.
 
-The genus also fixes the rational quadratic space at every place. An integral local isometry
-extends to the completions, so lattices in one genus have isometric completed rational spaces
-`ℚ_p ⊗[ℚ] V` at every prime, while at the real place their signatures agree by definition.
-Combining these local isometries into an isometry of the rational forms over `ℚ` is the
-Hasse–Minkowski theorem, applied in `TauCeti.NumberTheory.IntegralLattice.RationalForm`.
-Conversely, for lattices whose rational forms are isometric, the signature condition holds
-automatically, and the genus is decided by the integral localizations alone.
+The genus also fixes the rational quadratic space at every place. An integral local isometry extends
+to the completions, so lattices in one genus have isometric completed rational spaces
+$`\mathbb{Q}_p \otimes_{\mathbb{Q}} V` at every prime, while at the real place their signatures
+agree by definition. Combining these local isometries into an isometry of the rational forms over
+$`\mathbb{Q}` is the Hasse–Minkowski theorem, applied in
+{module -checked}`TauCeti.NumberTheory.IntegralLattice.RationalForm`. Conversely, for lattices whose
+rational forms are isometric, the signature condition holds automatically, and the genus is decided
+by the integral localizations alone.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.SameGenus.determinant_eq`: the genus determines the signed determinant.
-* `TauCeti.IntegralLattice.SameGenus.natCard_discriminantGroup_eq`: lattices in one genus have
-  discriminant groups of the same order.
-* `TauCeti.IntegralLattice.SameGenus.isEven_iff`: lattices in one genus are even together.
-* `TauCeti.IntegralLattice.SameGenus.scaleIdeal_eq` and
-  `TauCeti.IntegralLattice.SameGenus.normIdeal_eq`: lattices in one genus have the same scale and
-  norm ideals.
-* `TauCeti.IntegralLattice.sameGenus_smul_iff` and
-  `TauCeti.IntegralLattice.SameGenus.exists_eq_smul`: scaling the forms by a nonzero integer `n`
-  preserves and reflects the genus, and every lattice in the genus of `n • L` is the scaling by
-  `n` of a lattice in the genus of `L`.
-* `TauCeti.IntegralLattice.SameGenus.completedRationalForm_equivalent`: lattices in one genus have
-  isometric completed rational spaces at every prime.
-* `TauCeti.IntegralLattice.sameGenus_iff_localIntegralForm_equivalent_primeFactors`: for equal
-  nonzero determinants, only the primes dividing twice the determinant need checking.
-* `TauCeti.IntegralLattice.sameGenus_iff_localIntegralForm_equivalent`: on isometric rational
-  spaces, the genus is decided by integral local isometry.
+* {forward}`TauCeti.IntegralLattice.SameGenus.determinant_eq`: the genus determines the signed
+  determinant.
+* {forward}`TauCeti.IntegralLattice.SameGenus.natCard_discriminantGroup_eq`: lattices in one genus
+  have discriminant groups of the same order.
+* {forward}`TauCeti.IntegralLattice.SameGenus.isEven_iff`: lattices in one genus are even together.
+* {forward}`TauCeti.IntegralLattice.SameGenus.scaleIdeal_eq` and
+  {forward}`TauCeti.IntegralLattice.SameGenus.normIdeal_eq`: lattices in one genus have the same
+  scale and norm ideals.
+* {forward}`TauCeti.IntegralLattice.sameGenus_smul_iff` and
+  {forward}`TauCeti.IntegralLattice.SameGenus.exists_eq_smul`: scaling the forms by a nonzero
+  integer $`n` preserves and reflects the genus, and every lattice in the genus of $`n \cdot L` is
+  the scaling by $`n` of a lattice in the genus of $`L`.
+* {forward}`TauCeti.IntegralLattice.SameGenus.completedRationalForm_equivalent`: lattices in one
+  genus have isometric completed rational spaces at every prime.
+* {forward}`TauCeti.IntegralLattice.sameGenus_iff_localIntegralForm_equivalent_primeFactors`: for
+  equal nonzero determinants, only the primes dividing twice the determinant need checking.
+* {forward}`TauCeti.IntegralLattice.sameGenus_iff_localIntegralForm_equivalent`: on isometric
+  rational spaces, the genus is decided by integral local isometry.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Chapter IX, for genera of lattices and
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Chapter IX, for genera of lattices and
   the odd-prime unimodular classification.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, for integral local equivalence.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, for integral local equivalence.
 -/
 
 public section
@@ -148,14 +153,14 @@ theorem isNegDef_iff (h : L.SameGenus M) : L.IsNegDef ↔ M.IsNegDef := by
   rw [M.isNegDef_iff_sigPos_eq_zero_and_sigNull_eq_zero,
     L.isNegDef_iff_sigPos_eq_zero_and_sigNull_eq_zero, h.sigPos_eq, h.sigNull_eq]
 
-/-- **Evenness is a genus invariant.** Lattices in one genus have isometric dyadic localizations,
+/-- *Evenness is a genus invariant.* Lattices in one genus have isometric dyadic localizations,
 and a lattice is even exactly when its dyadic localization is. -/
 theorem isEven_iff (h : L.SameGenus M) : L.IsEven ↔ M.IsEven := by
   rw [isEven_iff_forall_two_dvd_localIntegralForm_apply_self,
     isEven_iff_forall_two_dvd_localIntegralForm_apply_self]
   exact (h.localIntegralForm_equivalent 2).forall_two_dvd_apply_self_iff
 
-/-- **The scale ideal is a genus invariant.** -/
+/-- *The scale ideal is a genus invariant.* -/
 theorem scaleIdeal_eq (h : L.SameGenus M) : L.scaleIdeal = M.scaleIdeal :=
   -- Localization at `p` extends the scale ideal to `ℤ_[p]`, isometric localizations have equal
   -- scale ideals, and an ideal of `ℤ` is determined by its extensions to all `ℤ_[p]`.
@@ -163,7 +168,7 @@ theorem scaleIdeal_eq (h : L.SameGenus M) : L.scaleIdeal = M.scaleIdeal :=
     rw [← localScaleIdeal_eq_map, ← localScaleIdeal_eq_map]
     exact (h.localIntegralForm_equivalent p).scaleIdeal_eq
 
-/-- **The norm ideal is a genus invariant.** -/
+/-- *The norm ideal is a genus invariant.* -/
 theorem normIdeal_eq (h : L.SameGenus M) : L.normIdeal = M.normIdeal :=
   -- The same localization argument as for `scaleIdeal_eq`.
   Int.ideal_eq_iff_forall_map_padicInt_eq.mpr fun p _ ↦ by
@@ -188,7 +193,7 @@ theorem trans (h : L.SameGenus M) (h' : M.SameGenus N) : L.SameGenus N :=
     ⟨h.signature_eq.trans h'.signature_eq,
       fun p ↦ (h.localIntegralForm_equivalent p).trans (h'.localIntegralForm_equivalent p)⟩
 
-/-- **Lattices in the same genus have equal signed determinants.** No nondegeneracy assumption is
+/-- *Lattices in the same genus have equal signed determinants.* No nondegeneracy assumption is
 needed: degenerate lattices in one genus both have determinant zero. -/
 theorem determinant_eq (h : L.SameGenus M) : L.determinant = M.determinant := by
   have habs : L.determinant.natAbs = M.determinant.natAbs := by
@@ -221,9 +226,10 @@ theorem smul {n : ℤ} (hn : n ≠ 0) (h : L.SameGenus M) : (n • L).SameGenus 
       (IsRegular.of_ne_zero (by exact_mod_cast hn))).mpr
       (h.localIntegralForm_equivalent p)
 
-/-- **Lattices in the same genus have isometric completed rational spaces**: at every prime `p`
-the quadratic spaces `ℚ_p ⊗[ℚ] V` and `ℚ_p ⊗[ℚ] W` are isometric, since the integral local
-isometry extends to the completions. -/
+/-- *Lattices in the same genus have isometric completed rational spaces*: at every prime {lean}`p`
+the quadratic spaces $`\mathbb{Q}_p \otimes_{\mathbb{Q}} V` and
+$`\mathbb{Q}_p \otimes_{\mathbb{Q}} W` are isometric, since the integral local isometry extends to
+the completions. -/
 theorem completedRationalForm_equivalent (h : L.SameGenus M) (p : ℕ) [Fact p.Prime] :
     (L.completedRationalForm p).Equivalent (M.completedRationalForm p) :=
   completedRationalForm_equivalent_of_localIntegralForm_equivalent p
@@ -246,9 +252,9 @@ theorem sameGenus_smul_iff {L : IntegralLattice V} {M : IntegralLattice W} {n : 
     exact (LinearMap.BilinForm.equivalent_smul_iff
       (IsRegular.of_ne_zero (by exact_mod_cast hn))).mp hloc
 
-/-- A lattice in the genus of the scaling `n • L` by a nonzero integer is the scaling by `n` of a
-lattice in the genus of `L`. The genus fixes the scale ideal, so `n` divides every value of the
-integral form of such a lattice. -/
+/-- A lattice in the genus of the scaling $`n \cdot L` by a nonzero integer is the scaling by
+{lean}`n` of a lattice in the genus of {lean}`L`. The genus fixes the scale ideal, so {lean}`n`
+divides every value of the integral form of such a lattice. -/
 theorem SameGenus.exists_eq_smul {L : IntegralLattice V} {M : IntegralLattice W} {n : ℤ}
     (hn : n ≠ 0) (h : (n • L).SameGenus M) :
     ∃ M' : IntegralLattice W, M = n • M' ∧ L.SameGenus M' := by
@@ -286,10 +292,10 @@ theorem sameGenus_iff_localIntegralForm_equivalent_primeFactors
     · exact L.localIntegralForm_equivalent_of_not_dvd M (L.finrank_eq_of_signature_eq hsig)
         hdet hp
 
-/-- **On isometric rational spaces the genus is decided by the integral localizations.** If the
-rational forms of `L` and `M` are isometric, then `L` and `M` lie in one genus exactly when their
-integral localizations are isometric at every prime: the rational isometry already supplies the
-equality of signatures. -/
+/-- *On isometric rational spaces the genus is decided by the integral localizations.* If the
+rational forms of {lean}`L` and {lean}`M` are isometric, then {lean}`L` and {lean}`M` lie in one
+genus exactly when their integral localizations are isometric at every prime: the rational isometry
+already supplies the equality of signatures. -/
 theorem sameGenus_iff_localIntegralForm_equivalent {L : IntegralLattice V} {M : IntegralLattice W}
     (hform : L.form.Equivalent M.form) :
     L.SameGenus M ↔

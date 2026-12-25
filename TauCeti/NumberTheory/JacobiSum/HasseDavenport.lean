@@ -11,37 +11,41 @@ import TauCeti.NumberTheory.GaussSum.HasseDavenport
 import TauCeti.NumberTheory.JacobiSum.Norm
 import TauCeti.NumberTheory.MulChar.Cyclic
 import TauCeti.RingTheory.RootsOfUnity.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse–Davenport lifting relation for Jacobi sums
 
-For a finite extension `E / F` of finite fields of degree `n = [E : F]` and multiplicative
-characters `χ` and `ψ` of `F` with values in an integral domain `R` that are not both trivial, the
-Hasse–Davenport lifting relation for Jacobi sums states that
+For a finite extension $`E / F` of finite fields of degree $`n = [E : F]` and multiplicative
+characters $`\chi` and $`\psi` of $`F` with values in an integral domain $`R` that are not both
+trivial, the Hasse–Davenport lifting relation for Jacobi sums states that
 
-`-J(χ ∘ N_{E/F}, ψ ∘ N_{E/F}) = (-J(χ, ψ)) ^ n`
+$`-J(\chi \circ N_{E/F}, \psi \circ N_{E/F}) = (-J(\chi, \psi))^n`
 
-(`TauCeti.jacobiSum_lift`). In particular, for nontrivial complex characters `χ` and `ψ`, the
-lifted Jacobi sum has absolute value `1` when `χ * ψ = 1` and `√(#E)` when `χ * ψ ≠ 1`
-(`TauCeti.norm_jacobiSum_lift`).
+({forward}`TauCeti.jacobiSum_lift`). In particular, for nontrivial complex characters $`\chi` and
+$`\psi`, the lifted Jacobi sum has absolute value $`1` when $`\chi \cdot \psi = 1` and $`\sqrt{\#E}`
+when $`\chi \cdot \psi \ne 1` ({forward}`TauCeti.norm_jacobiSum_lift`).
 
-The hypothesis `χ ≠ 1 ∨ ψ ≠ 1` is sharp, since for trivial characters `J(1, 1) = #F - 2`. Together
-with the Gauss-sum lifting relation, these identities govern how Jacobi sums and their archimedean
-magnitudes behave under base-change of finite fields, as in zeta functions of diagonal
-hypersurfaces.
+The hypothesis $`\chi \ne 1 \lor \psi \ne 1` is sharp, since for trivial characters
+$`J(1, 1) = \#F - 2`. Together with the Gauss-sum lifting relation, these identities govern how
+Jacobi sums and their archimedean magnitudes behave under base-change of finite fields, as in zeta
+functions of diagonal hypersurfaces.
 
 ## Main results
 
-* `TauCeti.jacobiSum_lift`: `-J(χ.liftNorm E, ψ.liftNorm E) = (-J(χ, ψ)) ^ [E : F]` for characters
-  valued in any integral domain `R` with `χ ≠ 1 ∨ ψ ≠ 1`.
-* `TauCeti.norm_jacobiSum_lift`: absolute value of the lifted complex Jacobi sum
-  `J(χ.liftNorm E, ψ.liftNorm E)`.
+* {forward}`TauCeti.jacobiSum_lift`:
+  $`-J(\chi \circ N_{E/F}, \psi \circ N_{E/F}) = (-J(\chi, \psi))^{[E : F]}` for characters valued
+  in any integral domain $`R` with $`\chi \ne 1 \lor \psi \ne 1`.
+* {forward}`TauCeti.norm_jacobiSum_lift`: absolute value of the lifted complex Jacobi sum
+  $`J(\chi \circ N_{E/F}, \psi \circ N_{E/F})`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., Chapter 11,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed., Chapter 11,
   §4, Corollary to Theorem 1.
-* R. Lidl and H. Niederreiter, *Finite Fields*, Chapter 5, §5.2.
+* R. Lidl and H. Niederreiter, _Finite Fields_, Chapter 5, §5.2.
 -/
 
 public section
@@ -95,9 +99,10 @@ private theorem jacobiSum_lift_complex {F : Type*} [Field F] [Fintype F] (E : Ty
         (FiniteField.isPrimitive_stdAddChar F)
     exact mul_left_cancel₀ hne hprod
 
-/-- **The Hasse–Davenport lifting relation for Jacobi sums.** For a finite extension `E / F` of
-finite fields and multiplicative characters `χ` and `ψ` of `F` with values in an integral domain
-`R` that are not both trivial, `-J(χ ∘ N_{E/F}, ψ ∘ N_{E/F}) = (-J(χ, ψ)) ^ [E : F]`. -/
+/-- *The Hasse–Davenport lifting relation for Jacobi sums.* For a finite extension $`E / F` of
+finite fields and multiplicative characters {lean}`χ` and {lean}`ψ` of {lean}`F` with values in an
+integral domain {lean}`R` that are not both trivial,
+$`-J(\chi \circ N_{E/F}, \psi \circ N_{E/F}) = (-J(\chi, \psi))^{[E : F]}`. -/
 theorem jacobiSum_lift {F : Type*} [Field F] [Fintype F] (E : Type*) [Field E] [Fintype E]
     [Algebra F E] {R : Type*} [CommRing R] [IsDomain R] {χ ψ : MulChar F R}
     (h : χ ≠ 1 ∨ ψ ≠ 1) :
@@ -143,8 +148,9 @@ end Lift
 
 section Norm
 
-/-- For a finite extension `E / F` of finite fields and nontrivial complex characters `χ` and `ψ`
-of `F`, `‖J(χ.liftNorm E, ψ.liftNorm E)‖` is `1` if `χ * ψ = 1` and `√(#E)` if `χ * ψ ≠ 1`. -/
+/-- For a finite extension $`E / F` of finite fields and nontrivial complex characters {lean}`χ` and
+{lean}`ψ` of {lean}`F`, $`\lVert J(\chi \circ N_{E/F}, \psi \circ N_{E/F}) \rVert` is $`1` if
+$`\chi \cdot \psi = 1` and $`\sqrt{\#E}` if $`\chi \cdot \psi \ne 1`. -/
 theorem norm_jacobiSum_lift {F : Type*} [Field F] (E : Type*) [Field E] [Fintype E]
     [Algebra F E] {χ ψ : MulChar F ℂ} [Decidable (χ * ψ = 1)] (hχ : χ ≠ 1) (hψ : ψ ≠ 1) :
     ‖jacobiSum (χ.liftNorm E) (ψ.liftNorm E)‖ = if χ * ψ = 1 then 1 else √(Fintype.card E) := by

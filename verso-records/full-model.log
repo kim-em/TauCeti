@@ -4103,3 +4103,5 @@
 2026-12-25 12:41:53 pause: avail 27 GB, swap free 31 GB, load 332
 2026-12-25 13:04:09 chunk 178 done in 2334s: 500 files, chunk cost $30.74, escalated 95, errors 0; total 56551 files, $3672.55
 2026-12-25 13:04:12 chunk 179: 500 files from TauCeti/NumberTheory/FrobeniusRiesz/Host/Splitting.lean to TauCeti/NumberTheory/IntegralLattice/LMFDB/StoredClassNumberCertificate.lean
+2026-12-25 13:47:29 chunk 179 done in 2597s: 500 files, chunk cost $41.85, escalated 148, errors 0; total 57051 files, $3714.40
+2026-12-25 13:47:32 chunk 180: 500 files from TauCeti/NumberTheory/IntegralLattice/LMFDB/StoredGenusCertificate.lean to TauCeti/NumberTheory/LSeries/HigherPole/Smoothed/Boundary.lean

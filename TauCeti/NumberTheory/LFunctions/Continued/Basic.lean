@@ -7,28 +7,32 @@ module
 
 public import TauCeti.NumberTheory.LFunctions.Data.Series
 public import TauCeti.NumberTheory.LFunctions.Data.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing the conductor and gamma factors from a completed L-function
 
-`AnalyticLFunctionData.continuedL` removes the conductor power and the gamma factor
-from the completed function. A pole of the completion can be cancelled by a zero of the
-reciprocal gamma factor. The raw pointwise product has an incorrect value at such a
-removable singularity, so we repair its nonnegative-order germs using Mathlib's
-`toMeromorphicNFOn`. When the raw product is meromorphic on `ℂ`, genuine poles retain
-the original representative; otherwise the construction returns the zero function.
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.continuedL)}`AnalyticLFunctionData.continuedL`
+removes the conductor power and the gamma factor from the completed function. A pole of the
+completion can be cancelled by a zero of the reciprocal gamma factor. The raw pointwise product has
+an incorrect value at such a removable singularity, so we repair its nonnegative-order germs using
+Mathlib's {name}`toMeromorphicNFOn`. When the raw product is meromorphic on $`\mathbb{C}`, genuine
+poles retain the original representative; otherwise the construction returns the zero function.
 
-The repaired function is always meromorphic and analytic at every point of nonnegative
-order. When the completion is meromorphic, its order is the order of the completion minus
-that of the gamma factor, and it recovers the completion as a punctured germ everywhere.
-Under `HasMeromorphicContinuation`, it also agrees with the raw product away from the recorded
-poles. These statements do not require a functional equation or a Dirichlet series.
-With a meromorphic completion and Dirichlet agreement, it agrees with the Dirichlet series
-throughout `Re s > 1`, including any gamma poles there.
+The repaired function is always meromorphic and analytic at every point of nonnegative order. When
+the completion is meromorphic, its order is the order of the completion minus that of the gamma
+factor, and it recovers the completion as a punctured germ everywhere. Under
+{forward_lean (ns := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement)}`HasMeromorphicContinuation`,
+it also agrees with the raw product away from the recorded poles. These statements do not require a
+functional equation or a Dirichlet series. With a meromorphic completion and Dirichlet agreement, it
+agrees with the Dirichlet series throughout $`\operatorname{Re} s > 1`, including any gamma poles
+there.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -73,10 +77,10 @@ theorem EqOffZero.uncompletedProduct_eq {d e : AnalyticLFunctionData} (h : d.EqO
   simp only [uncompletedProduct_def, invGammaFactor_def, h.conductor_eq, h.completed_eq,
     h.gammaFactor_eq]
 
-/-- The uncompleted function obtained by removing the conductor and gamma factors.
-When the raw product is meromorphic on `ℂ` (in particular, under meromorphic continuation),
-its nonnegative-order singularities are repaired analytically and the representative at any
-remaining pole is unchanged. Otherwise this is the zero function. -/
+/-- The uncompleted function obtained by removing the conductor and gamma factors. When the raw
+product is meromorphic on $`\mathbb{C}` (in particular, under meromorphic continuation), its
+nonnegative-order singularities are repaired analytically and the representative at any remaining
+pole is unchanged. Otherwise this is the zero function. -/
 noncomputable def continuedL : ℂ → ℂ :=
   toMeromorphicNFOn d.uncompletedProduct {s | 0 ≤ meromorphicOrderAt d.uncompletedProduct s}
 
@@ -255,7 +259,7 @@ theorem analyticAt_continuedL_of_analyticAt {s : ℂ} (ha : AnalyticAt ℂ d.com
     AnalyticAt ℂ d.continuedL s :=
   analyticAt_continuedL_of_analyticAt_uncompletedProduct (analyticAt_uncompletedProduct ha)
 
-/-- Away from the recorded poles, `continuedL` equals the raw uncompleted product. -/
+/-- Away from the recorded poles, {name}`continuedL` equals the raw uncompleted product. -/
 theorem HasMeromorphicContinuation.continuedL_eq (h : d.HasMeromorphicContinuation)
     {s : ℂ} (hs : d.polarOrder s = 0) :
     d.continuedL s = d.uncompletedProduct s := by
@@ -292,7 +296,7 @@ theorem meromorphicNFOn_continuedL {U : Set ℂ}
     (hNF : MeromorphicNFOn d.completed U) : MeromorphicNFOn d.continuedL U :=
   fun _ hs ↦ meromorphicNFAt_continuedL (hNF hs)
 
-/-- `continuedL` is analytic at every point where the record has no pole. -/
+/-- {name}`continuedL` is analytic at every point where the record has no pole. -/
 theorem HasMeromorphicContinuation.analyticAt_continuedL_of_polarOrder_eq_zero
     (h : d.HasMeromorphicContinuation) {s : ℂ}
     (hs : d.polarOrder s = 0) : AnalyticAt ℂ d.continuedL s :=
@@ -339,8 +343,8 @@ theorem continuedL_eq_of_eventuallyEq {g : ℂ → ℂ} {s : ℂ}
     (by rw [meromorphicOrderAt_congr heq]; exact hga.meromorphicOrderAt_nonneg)
   exact ((ha.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE hg).mp heq).eq_of_nhds
 
-/-- With a meromorphic completion and Dirichlet agreement, removing the conductor and gamma
-factors recovers the Dirichlet series on `Re s > 1`, even at a cancelled gamma pole. -/
+/-- With a meromorphic completion and Dirichlet agreement, removing the conductor and gamma factors
+recovers the Dirichlet series on $`\operatorname{Re} s > 1`, even at a cancelled gamma pole. -/
 theorem HasDirichletAgreement.continuedL_eq_LSeries (hD : d.HasDirichletAgreement)
     (hm : Meromorphic d.completed) {s : ℂ} (hs : 1 < s.re) :
     d.continuedL s = LSeries d.coeff s := by
@@ -352,7 +356,7 @@ theorem HasDirichletAgreement.continuedL_eq_LSeries (hD : d.HasDirichletAgreemen
   have hN := d.conductor_cpow_ne_zero (z / 2)
   exact mul_left_cancel₀ (mul_ne_zero hN hzγ) (hz.symm.trans (hD.completed_eq z hzre))
 
-/-- With Dirichlet agreement, the continued function is analytic on `Re s > 1`,
+/-- With Dirichlet agreement, the continued function is analytic on $`\operatorname{Re} s > 1`,
 including at cancelled gamma poles, without any global meromorphy assumption. -/
 theorem HasDirichletAgreement.analyticAt_continuedL (hD : d.HasDirichletAgreement)
     {s : ℂ} (hs : 1 < s.re) : AnalyticAt ℂ d.continuedL s := by
@@ -373,9 +377,9 @@ theorem HasDirichletAgreement.toMeromorphicNFOn_continuedL (hD : d.HasDirichletA
     (fun _ hs ↦ hD.analyticAt_continuedL hs)
     (fun _ hs ↦ hD.continuedL_eq_LSeries hm hs)).symm
 
-/-- With Dirichlet agreement and a completion in normal form on `ℂ`, the continued uncompleted
-function is exactly the canonical meromorphic continuation of its Dirichlet series,
-also at remaining poles. -/
+/-- With Dirichlet agreement and a completion in normal form on $`\mathbb{C}`, the continued
+uncompleted function is exactly the canonical meromorphic continuation of its Dirichlet series, also
+at remaining poles. -/
 theorem HasDirichletAgreement.continuedL_eq_meromorphicContinuation
     (hD : d.HasDirichletAgreement) (hNF : MeromorphicNFOn d.completed Set.univ) :
     d.continuedL = meromorphicContinuation 1 (LSeries d.coeff) := by

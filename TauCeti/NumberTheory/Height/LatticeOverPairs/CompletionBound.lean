@@ -12,6 +12,8 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.Covolume
 import TauCeti.NumberTheory.Height.FamilyOverPairs.IndexGram
 import TauCeti.NumberTheory.Height.FamilyOverPairs.TwistedCovolume
 
+set_option doc.verso true
+
 /-!
 # A lower bound on covolume and index in a twisted lattice
 
@@ -21,10 +23,13 @@ at both that embedding and its conjugate. The product formula bounds the covolum
 the index of the original family from below, with costs for the completion, the scaling, and
 the ratio of the squared norm determinants of the lifts.
 
-This is the comparison of `New.TwistedLattice.covolume_add_index_nonneg` in
-`grh/src/New/Reduction/Lattices/TwistedLattice.lean` of [lsernau/grh-lean][short-proof].
+This is the comparison of the source's twisted-lattice lemma that covolume plus index is nonnegative
+in [grh/src/New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
 -/
 
 public section

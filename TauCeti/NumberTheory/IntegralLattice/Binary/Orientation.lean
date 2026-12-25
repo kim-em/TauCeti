@@ -10,25 +10,29 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Reflection
 public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.GroupTheory.GroupAction.Defs
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented proper classes of binary lattices
 
-The basis matrix of an oriented integral change has determinant one. Its inverse acts on the
-binary norm form through the existing left `SL₂(ℤ)` action. Primitive normalization commutes
-with that action, so the proper class `binaryProperClass` depends only on the lattice and its
-fixed orientation. The characteristic lemma computes it using any carrier basis of that
-orientation. Conversely, every representative of the class, scaled by the content, is the norm
+The basis matrix of an oriented integral change has determinant one. Its inverse acts on the binary
+norm form through the existing left $`\operatorname{SL}_2(\mathbb{Z})` action. Primitive
+normalization commutes with that action, so the proper class
+{forward (full := TauCeti.IntegralLattice.binaryProperClass)}`binaryProperClass` depends only on the
+lattice and its fixed orientation. The characteristic lemma computes it using any carrier basis of
+that orientation. Conversely, every representative of the class, scaled by the content, is the norm
 form of a carrier basis of that orientation.
 
 Reversing the second basis vector realizes the determinant-minus-one substitution
-`(x, y) ↦ (x, -y)`. It negates the middle coefficient of both the norm form and its primitive
+$`(x, y) \mapsto (x, -y)`. It negates the middle coefficient of both the norm form and its primitive
 part. A basis with the opposite orientation gives a properly equivalent representative of that
 reflected form.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Section 2.
+* D. A. Cox, _Primes of the Form x² + ny²_, Section 2.
 -/
 
 public section
@@ -56,9 +60,9 @@ theorem binaryNormForm_eq_inv_smul (γ : SL(2, ℤ))
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, hs]
     ring
 
-/-- Every form properly equivalent to a norm form of `L` is again a norm form of `L`: for each
-`γ : SL(2, ℤ)` some carrier basis with the orientation of `b` has norm form
-`γ • L.binaryNormForm b`. -/
+/-- Every form properly equivalent to a norm form of {lean}`L` is again a norm form of {lean}`L`:
+for each $`\gamma : \operatorname{SL}(2, \mathbb{Z})` some carrier basis with the orientation of
+{lean}`b` has norm form {lean}`γ • L.binaryNormForm b`. -/
 theorem exists_binaryNormForm_eq_smul (γ : SL(2, ℤ)) :
     ∃ b' : Basis (Fin 2) ℤ L,
       b'.orientation = b.orientation ∧ L.binaryNormForm b' = γ • L.binaryNormForm b := by
@@ -115,8 +119,9 @@ theorem binaryProperClass_eq_mk (hV : Module.finrank ℚ V = 2)
   exact L.binaryProperClass_eq_of_orientation_eq b b₀
     (hb.trans (Basis.orientation_adjustToOrientation _ o).symm)
 
-/-- **Bases representing a proper class.** If the oriented proper class of `L` is the class of
-`f`, then some carrier basis of that orientation has norm form `c f`, where `c` is the content. -/
+/-- *Bases representing a proper class.* If the oriented proper class of {lean}`L` is the class of
+{lean}`f`, then some carrier basis of that orientation has norm form $`c f`, where $`c` is the
+content. -/
 theorem exists_binaryNormForm_eq_smul_of_binaryProperClass_eq (hV : Module.finrank ℚ V = 2)
     (o : Orientation ℤ L (Fin 2)) {f : BinaryQuadraticForm ℤ}
     (h : L.binaryProperClass hV o = Quotient.mk'' f) :
@@ -142,7 +147,8 @@ theorem exists_binaryNormForm_eq_smul_of_binaryProperClass_eq (hV : Module.finra
   rw [binaryNormForm_unitsSMul_neg, BinaryQuadraticForm.primPart_reflected]
 
 /-- Changing orientation gives a form properly equivalent to the reflection of the original
-primitive form. The reflection is the determinant-minus-one substitution `(x, y) ↦ (x, -y)`. -/
+primitive form. The reflection is the determinant-minus-one substitution $`(x, y) \mapsto (x, -y)`.
+-/
 theorem exists_primPart_eq_smul_of_orientation_neg
     (h : b'.orientation = -b.orientation) :
     ∃ γ : SL(2, ℤ), (L.binaryNormForm b').primPart =

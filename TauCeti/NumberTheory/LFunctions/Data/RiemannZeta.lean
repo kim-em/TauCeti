@@ -9,34 +9,43 @@ public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import TauCeti.NumberTheory.LFunctions.Data.Series
 public import TauCeti.NumberTheory.LFunctions.Data.Growth
 public import TauCeti.NumberTheory.LSeries.CompletedRiemannZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed L-function card of the Riemann zeta function
 
-The Riemann zeta function is the basic example of completed L-function data: its coefficients
-are those of the arithmetic function `ArithmeticFunction.zeta`, that is, `1` at every positive
-index, its conductor is `1`, it has the single real gamma shift `0` and no complex one, so
-its gamma factor is `Γ_ℝ(s) = π^(-s/2) Γ(s/2)` and its degree is `1`, its root number is `1`, its
-completed function is Mathlib's `completedRiemannZeta`, and its polar divisor consists of the
-simple poles at `0` and `1`.
+The Riemann zeta function is the basic example of completed L-function data: its coefficients are
+those of the arithmetic function {name}`ArithmeticFunction.zeta`, that is, $`1` at every positive
+index, its conductor is $`1`, it has the single real gamma shift $`0` and no complex one, so its
+gamma factor is $`\Gamma_{\mathbb{R}}(s) = \pi^{-s/2} \Gamma(s/2)` and its degree is $`1`, its root
+number is $`1`, its completed function is Mathlib's {name}`completedRiemannZeta`, and its polar
+divisor consists of the simple poles at $`0` and $`1`.
 
-This file defines that card, `TauCeti.LFunctions.riemannZetaData`, shows that it is its own dual,
-and proves that it satisfies `HasDirichletAgreement`, `HasMeromorphicContinuation`,
-`HasFunctionalEquation` and `HasAverageCoefficientGrowth`. The analytic input is the meromorphy
-and the simple poles of `completedRiemannZeta`
-(`TauCeti.NumberTheory.LSeries.CompletedRiemannZeta`) and, from Mathlib, the functional equation
-`completedRiemannZeta_one_sub`, the reflection symmetry `completedRiemannZeta_conj`,
-and the Dirichlet series
-`ArithmeticFunction.LSeries_zeta_eq_riemannZeta`.
+This file defines that card, {forward}`TauCeti.LFunctions.riemannZetaData`, shows that it is its own
+dual, and proves that it satisfies
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement`,
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation`,
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation` and
+{name}`TauCeti.LFunctions.AnalyticLFunctionData.HasAverageCoefficientGrowth`. The analytic input is
+the meromorphy and the simple poles of {name}`completedRiemannZeta`
+({module}`TauCeti.NumberTheory.LSeries.CompletedRiemannZeta`) and, from Mathlib, the functional
+equation {name}`completedRiemannZeta_one_sub`, the reflection symmetry
+{name}`completedRiemannZeta_conj`, and the Dirichlet series
+{name}`ArithmeticFunction.LSeries_zeta_eq_riemannZeta`.
 
 ## Main results
 
-* `TauCeti.LFunctions.riemannZetaData`: the card of the Riemann zeta function.
-* `riemannZetaData_dual`: the card is self-dual.
-* `riemannZetaData_hasDirichletAgreement`, `riemannZetaData_hasMeromorphicContinuation`,
-  `riemannZetaData_hasFunctionalEquation`.
-* `ofSeries_riemannZetaData`: the canonical series construction recovers this card after
-  normalizing the completed function at its poles; in particular its root number is `1`.
+* {forward}`TauCeti.LFunctions.riemannZetaData`: the card of the Riemann zeta function.
+* {forward (full := TauCeti.LFunctions.riemannZetaData_dual)}`riemannZetaData_dual`: the card is
+  self-dual.
+* {forward (full := TauCeti.LFunctions.riemannZetaData_hasDirichletAgreement)}`riemannZetaData_hasDirichletAgreement`,
+  {forward (full := TauCeti.LFunctions.riemannZetaData_hasMeromorphicContinuation)}`riemannZetaData_hasMeromorphicContinuation`,
+  {forward (full := TauCeti.LFunctions.riemannZetaData_hasFunctionalEquation)}`riemannZetaData_hasFunctionalEquation`.
+* {forward (full := TauCeti.LFunctions.ofSeries_riemannZetaData)}`ofSeries_riemannZetaData`: the
+  canonical series construction recovers this card after normalizing the completed function at its
+  poles; in particular its root number is $`1`.
 -/
 
 public section
@@ -45,9 +54,9 @@ open Complex ComplexConjugate
 
 namespace TauCeti.LFunctions
 
-/-- **The Riemann zeta card.** Coefficients `ArithmeticFunction.zeta`, conductor `1`, the single
-real gamma shift `0` and no complex gamma shift, root number `1`, completed function
-`completedRiemannZeta`, and simple poles at `0` and `1`. -/
+/-- *The Riemann zeta card.* Coefficients {name}`ArithmeticFunction.zeta`, conductor $`1`, the
+single real gamma shift $`0` and no complex gamma shift, root number $`1`, completed function
+{name}`completedRiemannZeta`, and simple poles at $`0` and $`1`. -/
 noncomputable def riemannZetaData : AnalyticLFunctionData where
   coeff n := ArithmeticFunction.zeta n
   conductor := 1
@@ -106,8 +115,9 @@ theorem riemannZetaData_dual : riemannZetaData.dual = riemannZetaData := by
   · simp [completedRiemannZeta_conj]
   · simp [Finsupp.single_apply, map_eq_one_iff _ (starRingEnd ℂ).injective]
 
-/-- On `Re s > 1`, the completed Riemann zeta function is `Γ_ℝ(s) ζ(s)`, the completion of the
-Dirichlet series with all coefficients `1`. -/
+/-- On $`\operatorname{Re} s > 1`, the completed Riemann zeta function is
+$`\Gamma_{\mathbb{R}}(s) \zeta(s)`, the completion of the Dirichlet series with all coefficients
+$`1`. -/
 theorem riemannZetaData_hasDirichletAgreement : riemannZetaData.HasDirichletAgreement where
   coeff_one := by simp
   degree_pos := by simp
@@ -121,7 +131,7 @@ theorem riemannZetaData_hasDirichletAgreement : riemannZetaData.HasDirichletAgre
     rw [hL, riemannZeta_def_of_ne_zero hs0]
     simp [field]
 
-/-- The completed Riemann zeta function is meromorphic, with simple poles at `0` and `1` and no
+/-- The completed Riemann zeta function is meromorphic, with simple poles at $`0` and $`1` and no
 others. -/
 theorem riemannZetaData_hasMeromorphicContinuation :
     riemannZetaData.HasMeromorphicContinuation where
@@ -137,8 +147,8 @@ theorem riemannZetaData_hasMeromorphicContinuation :
   analyticAt p hp := by
     refine analyticAt_completedRiemannZeta ?_ ?_ <;> rintro rfl <;> simp at hp
 
-/-- The functional equation `Λ(s) = Λ(1 - s)` of the completed Riemann zeta function, with root
-number `1`. -/
+/-- The functional equation $`\Lambda(s) = \Lambda(1 - s)` of the completed Riemann zeta function,
+with root number $`1`. -/
 theorem riemannZetaData_hasFunctionalEquation : riemannZetaData.HasFunctionalEquation where
   norm_rootNumber := by simp
   polarOrder_one_sub_conj s := by
@@ -154,7 +164,7 @@ theorem riemannZetaData_hasFunctionalEquation : riemannZetaData.HasFunctionalEqu
       completedRiemannZeta_one_sub]
 
 /-- Constructing the Riemann-zeta card from its series recovers every field, with the completed
-function put in meromorphic normal form. In particular, the extracted root number is `1`.
+function put in meromorphic normal form. In particular, the extracted root number is $`1`.
 No equality with Mathlib's representative at its poles is asserted. -/
 theorem ofSeries_riemannZetaData :
     AnalyticLFunctionData.ofSeries riemannZetaData.coeff riemannZetaData.conductor

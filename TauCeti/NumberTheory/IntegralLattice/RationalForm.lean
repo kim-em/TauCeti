@@ -11,48 +11,51 @@ import TauCeti.LinearAlgebra.IntegralLattice.Examples
 import TauCeti.LinearAlgebra.QuadraticForm.FreeBaseChange
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.NumberTheory.QuadraticForm.Global.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational form of a genus
 
-Lattices in one genus have isometric rational quadratic spaces. The genus fixes the real
-signature by definition, and an integral isometry of the localizations at a prime `p` extends to
-an isometry of the completed rational spaces `ℚ_p ⊗[ℚ] V`
-(`TauCeti.IntegralLattice.SameGenus.completedRationalForm_equivalent`). For nondegenerate
-lattices the Hasse–Minkowski theorem over `ℚ`
-(`QuadraticForm.equivalent_iff_forall_padic_and_sigPos_eq_and_sigNeg_eq`) assembles these local
-isometries into an isometry of the rational forms over `ℚ`.
+Lattices in one genus have isometric rational quadratic spaces. The genus fixes the real signature
+by definition, and an integral isometry of the localizations at a prime $`p` extends to an isometry
+of the completed rational spaces $`\mathbb{Q}_p \otimes_{\mathbb{Q}} V`
+({name}`TauCeti.IntegralLattice.SameGenus.completedRationalForm_equivalent`). For nondegenerate
+lattices the Hasse–Minkowski theorem over $`\mathbb{Q}`
+({name}`QuadraticForm.equivalent_iff_forall_padic_and_sigPos_eq_and_sigNeg_eq`) assembles these
+local isometries into an isometry of the rational forms over $`\mathbb{Q}`.
 
-The converse fails: rational isometry does not imply the genus. `E₈` and `I₈`, or `U` and
-`⟨1⟩ ⊕ ⟨-1⟩`, have isometric rational forms, but in each pair one lattice is even and the other is
-odd, so their localizations at `2` are not isometric
-(`TauCeti.IntegralLattice.exists_form_equivalent_not_sameGenus` proves this for the second pair).
-What is true is that on isometric rational spaces the genus is decided by the integral
-localizations alone (`TauCeti.IntegralLattice.sameGenus_iff_localIntegralForm_equivalent`), and
-together with the theorem here this characterizes the genus of a nondegenerate lattice by its
+The converse fails: rational isometry does not imply the genus. $`E_8` and $`I_8`, or $`U` and
+$`\langle1\rangle \oplus \langle-1\rangle`, have isometric rational forms, but in each pair one
+lattice is even and the other is odd, so their localizations at $`2` are not isometric
+({forward}`TauCeti.IntegralLattice.exists_form_equivalent_not_sameGenus` proves this for the second
+pair). What is true is that on isometric rational spaces the genus is decided by the integral
+localizations alone ({name}`TauCeti.IntegralLattice.sameGenus_iff_localIntegralForm_equivalent`),
+and together with the theorem here this characterizes the genus of a nondegenerate lattice by its
 rational form and its integral localizations.
 
-A consequence is that every lattice in the genus of `L` is isometric to a lattice on the rational
-quadratic space `(V, B_L)` of `L` itself, carrying the form of `L`. Such representatives are what
-the description of the classes in a genus by double cosets of the orthogonal group of `(V, B_L)`
+A consequence is that every lattice in the genus of $`L` is isometric to a lattice on the rational
+quadratic space $`(V, B_L)` of $`L` itself, carrying the form of $`L`. Such representatives are what
+the description of the classes in a genus by double cosets of the orthogonal group of $`(V, B_L)`
 is stated for.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.SameGenus.form_equivalent`: lattices in the genus of a nondegenerate
-  lattice have isometric rational forms.
-* `TauCeti.IntegralLattice.sameGenus_iff_form_equivalent_and_localIntegralForm_equivalent`: a
-  lattice lies in the genus of a nondegenerate lattice exactly when their rational forms are
+* {forward}`TauCeti.IntegralLattice.SameGenus.form_equivalent`: lattices in the genus of a
+  nondegenerate lattice have isometric rational forms.
+* {forward}`TauCeti.IntegralLattice.sameGenus_iff_form_equivalent_and_localIntegralForm_equivalent`:
+  a lattice lies in the genus of a nondegenerate lattice exactly when their rational forms are
   isometric and their integral localizations are isometric at every prime.
-* `TauCeti.IntegralLattice.SameGenus.exists_isometry_form_eq`: every lattice in the genus of a
-  nondegenerate lattice `L` is isometric to a lattice in the genus of `L` on the rational
-  quadratic space of `L`.
-* `TauCeti.IntegralLattice.exists_form_equivalent_not_sameGenus`: isometric rational forms do not
-  force the genus, as `U` and `⟨1⟩ ⊕ ⟨-1⟩` show.
+* {forward}`TauCeti.IntegralLattice.SameGenus.exists_isometry_form_eq`: every lattice in the genus
+  of a nondegenerate lattice $`L` is isometric to a lattice in the genus of $`L` on the rational
+  quadratic space of $`L`.
+* {forward}`TauCeti.IntegralLattice.exists_form_equivalent_not_sameGenus`: isometric rational forms
+  do not force the genus, as $`U` and $`\langle1\rangle \oplus \langle-1\rangle` show.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 66:4 for the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 66:4 for the
   Hasse–Minkowski theorem.
 -/
 
@@ -63,9 +66,9 @@ namespace TauCeti.IntegralLattice
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
   {L : IntegralLattice V} {M : IntegralLattice W}
 
-/-- **The rational form of a genus.** Lattices in the genus of a nondegenerate lattice have
-isometric rational forms: they are isometric over every `ℚ_p` and have the same signature, so
-the Hasse–Minkowski theorem makes them isometric over `ℚ`. -/
+/-- *The rational form of a genus.* Lattices in the genus of a nondegenerate lattice have isometric
+rational forms: they are isometric over every $`\mathbb{Q}_p` and have the same signature, so the
+Hasse–Minkowski theorem makes them isometric over $`\mathbb{Q}`. -/
 theorem SameGenus.form_equivalent [L.IsNondegenerate] (h : L.SameGenus M) :
     L.form.Equivalent M.form := by
   have := L.finiteDimensional
@@ -83,8 +86,8 @@ theorem SameGenus.form_equivalent [L.IsNondegenerate] (h : L.SameGenus M) :
   have hp := (h.completedRationalForm_equivalent p).toQuadraticMap
   rwa [completedRationalForm_def, completedRationalForm_def] at hp
 
-/-- **The genus of a nondegenerate lattice by its rational form.** A lattice lies in the genus of
-a nondegenerate lattice `L` exactly when their rational forms are isometric and their integral
+/-- *The genus of a nondegenerate lattice by its rational form.* A lattice lies in the genus of
+a nondegenerate lattice {lean}`L` exactly when their rational forms are isometric and their integral
 localizations are isometric at every prime. -/
 theorem sameGenus_iff_form_equivalent_and_localIntegralForm_equivalent [L.IsNondegenerate] :
     L.SameGenus M ↔ L.form.Equivalent M.form ∧
@@ -92,9 +95,9 @@ theorem sameGenus_iff_form_equivalent_and_localIntegralForm_equivalent [L.IsNond
   ⟨fun h ↦ ⟨h.form_equivalent, fun p _ ↦ h.localIntegralForm_equivalent p⟩,
     fun ⟨hform, hloc⟩ ↦ (sameGenus_iff_localIntegralForm_equivalent hform).mpr hloc⟩
 
-/-- **A genus class on the rational space of `L`.** Every lattice `M` in the genus of a
-nondegenerate lattice `L` is isometric to a lattice `N` in the genus of `L` on the ambient space
-of `L` whose form is the form of `L`. -/
+/-- *A genus class on the rational space of {lean}`L`.* Every lattice {lean}`M` in the genus of a
+nondegenerate lattice {lean}`L` is isometric to a lattice $`N` in the genus of {lean}`L` on the
+ambient space of {lean}`L` whose form is the form of {lean}`L`. -/
 theorem SameGenus.exists_isometry_form_eq [L.IsNondegenerate] (h : L.SameGenus M) :
     ∃ N : IntegralLattice V, N.form = L.form ∧ L.SameGenus N ∧ Nonempty (Isometry M N) := by
   obtain ⟨g⟩ := h.form_equivalent
@@ -104,10 +107,10 @@ theorem SameGenus.exists_isometry_form_eq [L.IsNondegenerate] (h : L.SameGenus M
   simp
 
 open Matrix in
-/-- **Rational isometry does not determine the genus.** The hyperbolic plane `U` and the odd
-plane `⟨1⟩ ⊕ ⟨-1⟩` are nondegenerate lattices with isometric rational forms, both being the
-hyperbolic plane over `ℚ`, but they lie in different genera: `U` is even and `⟨1⟩ ⊕ ⟨-1⟩` is
-not. -/
+/-- *Rational isometry does not determine the genus.* The hyperbolic plane $`U` and the odd plane
+$`\langle1\rangle \oplus \langle-1\rangle` are nondegenerate lattices with isometric rational forms,
+both being the hyperbolic plane over $`\mathbb{Q}`, but they lie in different genera: $`U` is even
+and $`\langle1\rangle \oplus \langle-1\rangle` is not. -/
 theorem exists_form_equivalent_not_sameGenus :
     ∃ L M : IntegralLattice (Fin 2 → ℚ), L.IsNondegenerate ∧ L.form.Equivalent M.form ∧
       ¬L.SameGenus M := by

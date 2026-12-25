@@ -9,72 +9,86 @@ public import Mathlib.RingTheory.Multiplicity
 public import TauCeti.Data.Nat.Factorization.OddExponentPart
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees and conductors of the symmetric-power moments of Kloosterman sums
 
-Let `p` be a prime and `k ≥ 1`. The symmetric-power moments of the rank-two Kloosterman sums
-over the finite fields `𝔽_{pᵐ}` assemble into a generating series `Z_k(p; T)`, which is a polynomial
-with integer coefficients. Fresán, Sabbah and Yu [FSY, §5.1] describe its degree and the local
-data of the moment motive by a few explicit arithmetic functions of `p` and `k`, which this file
-defines and relates.
+Let $`p` be a prime and $`k \ge 1`. The symmetric-power moments of the rank-two Kloosterman sums
+over the finite fields $`\mathbb{F}_{p^m}` assemble into a generating series $`Z_k(p; T)`, which is
+a polynomial with integer coefficients. Fresán, Sabbah and Yu \[FSY, §5.1\] describe its degree and
+the local data of the moment motive by a few explicit arithmetic functions of $`p` and $`k`, which
+this file defines and relates.
 
-* The degree of `Z_k(p; T)` is `kloostermanMomentDegree p k`: `(k + 1)/2 − ⌊(k + p)/(2p)⌋` for odd
-  `k` and odd `p`, `(k + 1)/2` for odd `k` and `p = 2`, `k/2 − ⌊k/(2p)⌋` for even `k` and odd `p`,
-  and `⌊(k + 2)/4⌋` for even `k` and `p = 2` [FSY, (5.1)–(5.4)], after Fu–Wan and Yun; it is also
-  the Swan conductor at `∞` of `Sym^k Kl₂`. That `Z_k(p; T)` is a polynomial of this degree is not
-  proved here.
-* The sets `Θ⁺_p` and `Θ⁻_p` (`kloostermanThetaPlus k p` and `kloostermanThetaMinus k p`) of odd
-  `a ≥ 1` with `a p ≤ k` and `v_p(a)` odd, respectively even [FSY, §5.1.2]. For odd `k` they index
-  the inertia-invariant, respectively ramified, extra lines of the moment motive at an odd prime
-  `p`, so `|Θ⁻_p|` is the exponent of `p` in its conductor.
-* The conductor of the odd moment motive, `kloostermanOddConductor k = ∏_{p odd} p^{|Θ⁻_p|}`, and
-  the odd part of the conductor of the even moment motive,
-  `kloostermanEvenConductor k = ∏_{p odd} p^{⌊k/(2p)⌋}` [FSY, (5.14) and §5.1.4].
+* The degree of $`Z_k(p; T)` is {forward_lean (ns := TauCeti)}`kloostermanMomentDegree p k`:
+  $`(k + 1)/2 - \lfloor(k + p)/(2p)\rfloor` for odd $`k` and odd $`p`, $`(k + 1)/2` for odd $`k` and
+  $`p = 2`, $`k/2 - \lfloor k/(2p)\rfloor` for even $`k` and odd $`p`, and
+  $`\lfloor(k + 2)/4\rfloor` for even $`k` and $`p = 2` \[FSY, (5.1)–(5.4)\], after Fu–Wan and Yun;
+  it is also the Swan conductor at $`\infty` of $`\operatorname{Sym}^k \operatorname{Kl}_2`. That
+  $`Z_k(p; T)` is a polynomial of this degree is not proved here.
+* The sets $`\Theta^+_p` and $`\Theta^-_p` ({forward_lean (ns := TauCeti)}`kloostermanThetaPlus k p`
+  and {forward_lean (ns := TauCeti)}`kloostermanThetaMinus k p`) of odd $`a \ge 1` with $`a p \le k`
+  and $`v_p(a)` odd, respectively even \[FSY, §5.1.2\]. For odd $`k` they index the
+  inertia-invariant, respectively ramified, extra lines of the moment motive at an odd prime $`p`,
+  so $`|\Theta^-_p|` is the exponent of $`p` in its conductor.
+* The conductor of the odd moment motive,
+  $`\operatorname{kloostermanOddConductor}(k) = \prod_{p \text{ odd}} p^{|\Theta^-_p|}`, and the odd
+  part of the conductor of the even moment motive,
+  $`\operatorname{kloostermanEvenConductor}(k) = \prod_{p \text{ odd}} p^{\lfloor k/(2p)\rfloor}`
+  \[FSY, (5.14) and §5.1.4\].
 
-The content is elementary counting. Together `Θ⁺_p` and `Θ⁻_p` are the odd `a ≤ ⌊k/p⌋`, of which
-there are `⌊(k + p)/(2p)⌋`; so for odd `k` and odd `p` the degree is `(k + 1)/2 − |Θ⁺_p| − |Θ⁻_p|`,
-and it takes the uniform value `⌊(k + 1)/2⌋` once `p > k`. Multiplication by an odd prime `p`
-matches the odd `a` with `a p ≤ k` and `v_p(a)` even with the odd `j ≤ k` with `v_p(j)` odd, so
-the odd conductor is the product `∏_{j ≤ k odd} sf(j)` of the squarefree parts of `1, 3, …, k`
-[FSY, Remark 5.15]. Likewise the even `j ≤ k` divisible by an odd prime `p` are the multiples of
-`2p`, so the even conductor is the product of the odd radicals of `2, 4, …, k`. For instance the
-odd conductor at `k = 9` is `sf(3) sf(5) sf(7) sf(9) = 3 · 5 · 7 · 1 = 105`, although the radical
-of `9` is `3`, and the even conductor at `k = 6` is `3`.
+The content is elementary counting. Together $`\Theta^+_p` and $`\Theta^-_p` are the odd
+$`a \le \lfloor k/p\rfloor`, of which there are $`\lfloor(k + p)/(2p)\rfloor`; so for odd $`k` and
+odd $`p` the degree is $`(k + 1)/2 - |\Theta^+_p| - |\Theta^-_p|`, and it takes the uniform value
+$`\lfloor(k + 1)/2\rfloor` once $`p > k`. Multiplication by an odd prime $`p` matches the odd $`a`
+with $`a p \le k` and $`v_p(a)` even with the odd $`j \le k` with $`v_p(j)` odd, so the odd
+conductor is the product $`\prod_{j \le k \text{ odd}} \operatorname{sf}(j)` of the squarefree parts
+of $`1, 3, \ldots, k` \[FSY, Remark 5.15\]. Likewise the even $`j \le k` divisible by an odd prime
+$`p` are the multiples of $`2p`, so the even conductor is the product of the odd radicals of
+$`2, 4, \ldots, k`. For instance the odd conductor at $`k = 9` is
+$`sf(3) sf(5) sf(7) sf(9) = 3 \cdot 5 \cdot 7 \cdot 1 = 105`, although the radical of $`9` is $`3`,
+and the even conductor at $`k = 6` is $`3`.
 
 ## Main definitions
 
-* `TauCeti.kloostermanMomentDegree p k`: the explicit degree of `Z_k(p; T)`.
-* `TauCeti.kloostermanThetaPlus k p`, `TauCeti.kloostermanThetaMinus k p`: the sets `Θ⁺_p`, `Θ⁻_p`.
-* `TauCeti.kloostermanOddConductor k`, `TauCeti.kloostermanEvenConductor k`: the conductors.
+* {forward_lean}`TauCeti.kloostermanMomentDegree p k`: the explicit degree of $`Z_k(p; T)`.
+* {forward_lean}`TauCeti.kloostermanThetaPlus k p`,
+  {forward_lean}`TauCeti.kloostermanThetaMinus k p`: the sets $`\Theta^+_p`, $`\Theta^-_p`.
+* {forward_lean}`TauCeti.kloostermanOddConductor k`,
+  {forward_lean}`TauCeti.kloostermanEvenConductor k`: the conductors.
 
 ## Main results
 
-* `TauCeti.card_kloostermanThetaPlus_add_card_kloostermanThetaMinus`:
-  `|Θ⁺_p| + |Θ⁻_p| = ⌊(k + p)/(2p)⌋`.
-* `TauCeti.kloostermanThetaPlus_two`: `Θ⁺_2 = ∅`.
-* `TauCeti.kloostermanMomentDegree_of_lt`: for `k < p` the degree is `⌊(k + 1)/2⌋`.
-* `TauCeti.kloostermanMomentDegree_eq_sub_card`: for odd `k` and odd `p`, the degree is
-  `(k + 1)/2 − |Θ⁺_p| − |Θ⁻_p|`.
-* `TauCeti.kloostermanMomentDegree_of_even`: for even `k` the degree is `k/2 − ⌊k/(2p)⌋` at every
-  `p`, including `p = 2`, where `k/2 − ⌊k/4⌋ = ⌊(k + 2)/4⌋`.
-* `TauCeti.factorization_kloostermanOddConductor`, `TauCeti.factorization_kloostermanEvenConductor`:
-  the exponent of a prime `q` in the conductors is `|Θ⁻_q|`, respectively `⌊k/(2q)⌋`, for odd `q`,
-  and `0` for `q = 2`.
-* `TauCeti.kloostermanOddConductor_eq_prod_oddExpPart`: the odd conductor is the product of the
-  squarefree parts `Nat.oddExpPart 1 j` of the odd `j ≤ k`.
-* `TauCeti.kloostermanEvenConductor_eq_prod_prod_primeFactors`: the even conductor is the
-  product, over the even `j ≤ k`, of the odd primes dividing `j`.
+* {forward}`TauCeti.card_kloostermanThetaPlus_add_card_kloostermanThetaMinus`:
+  $`|\Theta^+_p| + |\Theta^-_p| = \lfloor(k + p)/(2p)\rfloor`.
+* {forward}`TauCeti.kloostermanThetaPlus_two`: $`\Theta^+_2 = \emptyset`.
+* {forward}`TauCeti.kloostermanMomentDegree_of_lt`: for $`k < p` the degree is
+  $`\lfloor(k + 1)/2\rfloor`.
+* {forward}`TauCeti.kloostermanMomentDegree_eq_sub_card`: for odd $`k` and odd $`p`, the degree is
+  $`(k + 1)/2 - |\Theta^+_p| - |\Theta^-_p|`.
+* {forward}`TauCeti.kloostermanMomentDegree_of_even`: for even $`k` the degree is
+  $`k/2 - \lfloor k/(2p)\rfloor` at every $`p`, including $`p = 2`, where
+  $`k/2 - \lfloor k/4\rfloor = \lfloor(k + 2)/4\rfloor`.
+* {forward}`TauCeti.factorization_kloostermanOddConductor`,
+  {forward}`TauCeti.factorization_kloostermanEvenConductor`: the exponent of a prime $`q` in the
+  conductors is $`|\Theta^-_q|`, respectively $`\lfloor k/(2q)\rfloor`, for odd $`q`, and $`0` for
+  $`q = 2`.
+* {forward}`TauCeti.kloostermanOddConductor_eq_prod_oddExpPart`: the odd conductor is the product of
+  the squarefree parts {forward_lean}`Nat.oddExpPart 1 j` of the odd $`j \le k`.
+* {forward}`TauCeti.kloostermanEvenConductor_eq_prod_prod_primeFactors`: the even conductor is the
+  product, over the even $`j \le k`, of the odd primes dividing $`j`.
 
 ## References
 
-* [FSY] J. Fresán, C. Sabbah and J.-D. Yu, *Hodge theory of Kloosterman connections*, Duke Math.
-  J. **171** (2022), 1649–1747, §5.1: the degrees (5.1)–(5.4), the sets `Θ^±_p` of §5.1.2, the
+* \[FSY\] J. Fresán, C. Sabbah and J.-D. Yu, _Hodge theory of Kloosterman connections_, Duke Math.
+  J. *171* (2022), 1649–1747, §5.1: the degrees (5.1)–(5.4), the sets $`\Theta^\pm_p` of §5.1.2, the
   conductor (5.14) and Remark 5.15, and the even conductor of §5.1.4.
-* L. Fu and D. Wan, *L-functions for symmetric products of Kloosterman sums*, J. Reine Angew. Math.
-  **589** (2005), 79–103: the degree for odd `p`.
+* L. Fu and D. Wan, _L-functions for symmetric products of Kloosterman sums_, J. Reine Angew. Math.
+  *589* (2005), 79–103: the degree for odd $`p`.
 * Z. Yun, *Galois representations attached to moments of Kloosterman sums and conjectures of
-  Evans*, Compos. Math. **151** (2015), 68–120: the degree for `p = 2`.
+  Evans*, Compos. Math. *151* (2015), 68–120: the degree for $`p = 2`.
 -/
 
 public section
@@ -83,18 +97,19 @@ open Finset
 
 namespace TauCeti
 
-/-! ### The sets `Θ⁺_p` and `Θ⁻_p` -/
+/-! ### The sets $`\Theta^+_p` and $`\Theta^-_p` -/
 
-/-- The set `Θ⁺_p` of odd integers `a ≥ 1` with `a p ≤ k` and `v_p(a)` odd [FSY, §5.1.2]. For odd
-`k` and an odd prime `p`, it indexes the inertia-invariant extra lines of the `k`-th moment motive
-at `p`. Membership is `mem_kloostermanThetaPlus`. -/
+/-- The set $`\Theta^+_p` of odd integers $`a \ge 1` with $`a p \le k` and $`v_p(a)` odd \[FSY,
+§5.1.2\]. For odd {lean}`k` and an odd prime {lean}`p`, it indexes the inertia-invariant extra lines
+of the {lean}`k`-th moment motive at {lean}`p`. Membership is {forward}`mem_kloostermanThetaPlus`.
+-/
 noncomputable def kloostermanThetaPlus (k p : ℕ) : Finset ℕ :=
   (range (k + 1)).filter fun a ↦ Odd a ∧ a * p ≤ k ∧ Odd (multiplicity p a)
 
-/-- The set `Θ⁻_p` of odd integers `a ≥ 1` with `a p ≤ k` and `v_p(a)` even [FSY, §5.1.2]. For odd
-`k` and an odd prime `p`, it indexes the ramified extra lines of the `k`-th moment motive at `p`,
-and its cardinality is the exponent of `p` in the conductor. Membership is
-`mem_kloostermanThetaMinus`. -/
+/-- The set $`\Theta^-_p` of odd integers $`a \ge 1` with $`a p \le k` and $`v_p(a)` even \[FSY,
+§5.1.2\]. For odd {lean}`k` and an odd prime {lean}`p`, it indexes the ramified extra lines of the
+{lean}`k`-th moment motive at {lean}`p`, and its cardinality is the exponent of {lean}`p` in the
+conductor. Membership is {forward}`mem_kloostermanThetaMinus`. -/
 noncomputable def kloostermanThetaMinus (k p : ℕ) : Finset ℕ :=
   (range (k + 1)).filter fun a ↦ Odd a ∧ a * p ≤ k ∧ Even (multiplicity p a)
 
@@ -116,7 +131,7 @@ theorem mem_kloostermanThetaMinus (hp : p ≠ 0) :
   have := Nat.le_mul_of_pos_right a (Nat.pos_of_ne_zero hp)
   omega
 
-/-- `Θ⁺_2` is empty: an odd integer has `2`-adic valuation `0`. -/
+/-- $`\Theta^+_2` is empty: an odd integer has $`2`-adic valuation $`0`. -/
 @[simp]
 theorem kloostermanThetaPlus_two (k : ℕ) : kloostermanThetaPlus k 2 = ∅ := by
   refine filter_false_of_mem fun a _ ⟨ha, _, hv⟩ ↦ ?_
@@ -128,7 +143,7 @@ theorem disjoint_kloostermanThetaPlus_kloostermanThetaMinus (k p : ℕ) :
   disjoint_filter_filter' _ _ fun _ h₁ h₂ a ha ↦
     Nat.not_even_iff_odd.mpr (h₁ a ha).2.2 (h₂ a ha).2.2
 
-/-- Together, `Θ⁺_p` and `Θ⁻_p` are the odd integers `a ≤ ⌊k/p⌋`. -/
+/-- Together, $`\Theta^+_p` and $`\Theta^-_p` are the odd integers $`a \le \lfloor k/p\rfloor`. -/
 theorem kloostermanThetaPlus_union_kloostermanThetaMinus (hp : p ≠ 0) :
     kloostermanThetaPlus k p ∪ kloostermanThetaMinus k p = (range (k / p + 1)).filter Odd := by
   ext a
@@ -138,7 +153,8 @@ theorem kloostermanThetaPlus_union_kloostermanThetaMinus (hp : p ≠ 0) :
   · simp [h, Nat.not_odd_iff_even.mpr h, and_comm]
   · simp [h, Nat.not_even_iff_odd.mpr h, and_comm]
 
-/-- **The number of extra lines.** `|Θ⁺_p| + |Θ⁻_p| = ⌊(k + p)/(2p)⌋ = ⌊k/(2p) + 1/2⌋`. -/
+/-- *The number of extra lines.*
+$`|\Theta^+_p| + |\Theta^-_p| = \lfloor(k + p)/(2p)\rfloor = \lfloor k/(2p) + 1/2\rfloor`. -/
 theorem card_kloostermanThetaPlus_add_card_kloostermanThetaMinus (hp : p ≠ 0) :
     #(kloostermanThetaPlus k p) + #(kloostermanThetaMinus k p) = (k + p) / (2 * p) := by
   rw [← card_union_of_disjoint (disjoint_kloostermanThetaPlus_kloostermanThetaMinus k p),
@@ -147,12 +163,14 @@ theorem card_kloostermanThetaPlus_add_card_kloostermanThetaMinus (hp : p ≠ 0) 
 
 /-! ### The degree of the moment generating series -/
 
-/-- The explicit value [FSY, (5.1)–(5.4)] of the degree of the generating series `Z_k(p; T)` of the
-`k`-th symmetric-power moments of Kloosterman sums over the finite fields of characteristic `p`,
-for `k ≥ 1`: `(k + 1)/2 − ⌊(k + p)/(2p)⌋` for odd `k` and odd `p`, `(k + 1)/2` for odd `k` and
-`p = 2`, `k/2 − ⌊k/(2p)⌋` for even `k` and odd `p`, and `⌊(k + 2)/4⌋` for even `k` and `p = 2`.
-The four cases unfold by `kloostermanMomentDegree_of_odd_of_ne_two`,
-`kloostermanMomentDegree_two_of_odd` and `kloostermanMomentDegree_of_even`. -/
+/-- The explicit value \[FSY, (5.1)–(5.4)\] of the degree of the generating series $`Z_k(p; T)` of
+the {lean}`k`-th symmetric-power moments of Kloosterman sums over the finite fields of
+characteristic {lean}`p`, for $`k \ge 1`: $`(k + 1)/2 - \lfloor(k + p)/(2p)\rfloor` for odd
+{lean}`k` and odd {lean}`p`, $`(k + 1)/2` for odd {lean}`k` and $`p = 2`,
+$`k/2 - \lfloor k/(2p)\rfloor` for even {lean}`k` and odd {lean}`p`, and $`\lfloor(k + 2)/4\rfloor`
+for even {lean}`k` and $`p = 2`. The four cases unfold by
+{forward}`kloostermanMomentDegree_of_odd_of_ne_two`, {forward}`kloostermanMomentDegree_two_of_odd`
+and {forward}`kloostermanMomentDegree_of_even`. -/
 def kloostermanMomentDegree (p k : ℕ) : ℕ :=
   if Odd k then
     if p = 2 then (k + 1) / 2 else (k + 1) / 2 - (k + p) / (2 * p)
@@ -167,8 +185,8 @@ theorem kloostermanMomentDegree_two_of_odd (hk : Odd k) :
     kloostermanMomentDegree 2 k = (k + 1) / 2 := by
   simp [kloostermanMomentDegree, hk]
 
-/-- For even `k` the degree is `k/2 − ⌊k/(2p)⌋` at every `p`: at `p = 2` the defining value
-`⌊(k + 2)/4⌋` equals `k/2 − ⌊k/4⌋`. -/
+/-- For even {lean}`k` the degree is $`k/2 - \lfloor k/(2p)\rfloor` at every {lean}`p`: at $`p = 2`
+the defining value $`\lfloor(k + 2)/4\rfloor` equals $`k/2 - \lfloor k/4\rfloor`. -/
 theorem kloostermanMomentDegree_of_even (hk : Even k) :
     kloostermanMomentDegree p k = k / 2 - k / (2 * p) := by
   simp only [kloostermanMomentDegree, Nat.not_odd_iff_even.mpr hk, ite_false]
@@ -178,7 +196,7 @@ theorem kloostermanMomentDegree_of_even (hk : Even k) :
     omega
   · rfl
 
-/-- **The uniform degree.** For `p > k` the degree is `⌊(k + 1)/2⌋`. -/
+/-- *The uniform degree.* For $`p > k` the degree is $`\lfloor(k + 1)/2\rfloor`. -/
 theorem kloostermanMomentDegree_of_lt (h : k < p) :
     kloostermanMomentDegree p k = (k + 1) / 2 := by
   have hp : 0 < 2 * p := by omega
@@ -191,8 +209,8 @@ theorem kloostermanMomentDegree_of_lt (h : k < p) :
     · rw [kloostermanMomentDegree_of_odd_of_ne_two hk hp2,
         Nat.div_eq_of_lt (by omega : k + p < 2 * p), Nat.sub_zero]
 
-/-- For odd `k` and odd `p`, the degree is `(k + 1)/2 − |Θ⁺_p| − |Θ⁻_p|`: each extra line of the
-moment motive at `p` lowers the degree of `Z_k(p; T)` by one. -/
+/-- For odd {lean}`k` and odd {lean}`p`, the degree is $`(k + 1)/2 - |\Theta^+_p| - |\Theta^-_p|`:
+each extra line of the moment motive at {lean}`p` lowers the degree of $`Z_k(p; T)` by one. -/
 theorem kloostermanMomentDegree_eq_sub_card (hk : Odd k) (hp₀ : p ≠ 0) (hp : p ≠ 2) :
     kloostermanMomentDegree p k =
       (k + 1) / 2 - #(kloostermanThetaPlus k p) - #(kloostermanThetaMinus k p) := by
@@ -201,16 +219,17 @@ theorem kloostermanMomentDegree_eq_sub_card (hk : Odd k) (hp₀ : p ≠ 0) (hp :
 
 /-! ### The conductors -/
 
-/-- The conductor `N_k = ∏_{p odd} p^{|Θ⁻_p|}` of the odd moment motive [FSY, (5.14)]; only the
-odd primes `p ≤ k` contribute. It unfolds by `kloostermanOddConductor_def`, and it is the product
-of the squarefree parts of `1, 3, …, k` (`kloostermanOddConductor_eq_prod_oddExpPart`). -/
+/-- The conductor $`N_k = \prod_{p \text{ odd}} p^{|\Theta^-_p|}` of the odd moment motive \[FSY,
+(5.14)\]; only the odd primes $`p \le k` contribute. It unfolds by
+{forward}`kloostermanOddConductor_def`, and it is the product of the squarefree parts of
+$`1, 3, \ldots, k` ({forward}`kloostermanOddConductor_eq_prod_oddExpPart`). -/
 noncomputable def kloostermanOddConductor (k : ℕ) : ℕ :=
   ∏ p ∈ (range (k + 1)).filter (fun p ↦ p.Prime ∧ p ≠ 2), p ^ #(kloostermanThetaMinus k p)
 
-/-- The odd part `N′_k = ∏_{p odd} p^{⌊k/(2p)⌋}` of the conductor of the even moment motive
-[FSY, §5.1.4]; only the odd primes `p ≤ k` contribute. It unfolds by
-`kloostermanEvenConductor_def`, and it is the product of the odd radicals of `2, 4, …, k`
-(`kloostermanEvenConductor_eq_prod_prod_primeFactors`). -/
+/-- The odd part $`N'_k = \prod_{p \text{ odd}} p^{\lfloor k/(2p)\rfloor}` of the conductor of the
+even moment motive \[FSY, §5.1.4\]; only the odd primes $`p \le k` contribute. It unfolds by
+{forward}`kloostermanEvenConductor_def`, and it is the product of the odd radicals of
+$`2, 4, \ldots, k` ({forward}`kloostermanEvenConductor_eq_prod_prod_primeFactors`). -/
 def kloostermanEvenConductor (k : ℕ) : ℕ :=
   ∏ p ∈ (range (k + 1)).filter (fun p ↦ p.Prime ∧ p ≠ 2), p ^ (k / (2 * p))
 
@@ -224,8 +243,8 @@ theorem kloostermanEvenConductor_def (k : ℕ) :
       ∏ p ∈ (range (k + 1)).filter (fun p ↦ p.Prime ∧ p ≠ 2), p ^ (k / (2 * p)) := by
   rw [kloostermanEvenConductor]
 
-/-- A product `∏_{p ≤ k odd prime} p^{e(p)}` has exponent `e(q)` at an odd prime `q` and `0`
-elsewhere, provided `e` vanishes beyond `k`. -/
+/-- A product $`\prod_{p \le k \text{ odd prime}} p^{e(p)}` has exponent $`e(q)` at an odd prime
+{lean}`q` and $`0` elsewhere, provided {lean}`e` vanishes beyond {lean}`k`. -/
 private theorem factorization_prod_pow_oddPrime (k : ℕ) (e : ℕ → ℕ) (he : ∀ q, k < q → e q = 0)
     (q : ℕ) :
     (∏ p ∈ (range (k + 1)).filter (fun p ↦ p.Prime ∧ p ≠ 2), p ^ e p).factorization q =
@@ -242,8 +261,8 @@ theorem kloostermanOddConductor_ne_zero (k : ℕ) : kloostermanOddConductor k �
 theorem kloostermanEvenConductor_ne_zero (k : ℕ) : kloostermanEvenConductor k ≠ 0 :=
   prod_ne_zero_iff.mpr fun _ hp ↦ pow_ne_zero _ (mem_filter.mp hp).2.1.ne_zero
 
-/-- The exponent of a prime `q` in the odd conductor is `|Θ⁻_q|` for odd `q`, and `0` for
-`q = 2` [FSY, (5.14)]. -/
+/-- The exponent of a prime {lean}`q` in the odd conductor is $`|\Theta^-_q|` for odd {lean}`q`, and
+$`0` for $`q = 2` \[FSY, (5.14)\]. -/
 theorem factorization_kloostermanOddConductor (k q : ℕ) :
     (kloostermanOddConductor k).factorization q =
       if q.Prime ∧ q ≠ 2 then #(kloostermanThetaMinus k q) else 0 := by
@@ -252,15 +271,15 @@ theorem factorization_kloostermanOddConductor (k q : ℕ) :
   have := Nat.le_mul_of_pos_left q ha.pos
   omega
 
-/-- The exponent of a prime `q` in the even conductor is `⌊k/(2q)⌋` for odd `q`, and `0` for
-`q = 2` [FSY, §5.1.4]. -/
+/-- The exponent of a prime {lean}`q` in the even conductor is $`\lfloor k/(2q)\rfloor` for odd
+{lean}`q`, and $`0` for $`q = 2` \[FSY, §5.1.4\]. -/
 theorem factorization_kloostermanEvenConductor (k q : ℕ) :
     (kloostermanEvenConductor k).factorization q =
       if q.Prime ∧ q ≠ 2 then k / (2 * q) else 0 :=
   factorization_prod_pow_oddPrime k _ (fun q hq ↦ Nat.div_eq_of_lt (by omega)) q
 
-/-- Multiplication by an odd prime `p` matches `Θ⁻_p` with the odd `j ≤ k` of odd `p`-adic
-valuation. -/
+/-- Multiplication by an odd prime {lean}`p` matches $`\Theta^-_p` with the odd $`j \le k` of odd
+{lean}`p`-adic valuation. -/
 private theorem card_kloostermanThetaMinus_eq_card_filter (hp : p.Prime) (hp2 : p ≠ 2) :
     #(kloostermanThetaMinus k p) =
       #(((range (k + 1)).filter Odd).filter fun j ↦ Odd (j.factorization p)) := by
@@ -287,9 +306,10 @@ private theorem card_kloostermanThetaMinus_eq_card_filter (hp : p.Prime) (hp2 : 
   · rw [mem_coe, mem_filter] at hj
     exact Nat.div_mul_cancel (Nat.dvd_of_factorization_pos hj.2.2.pos.ne')
 
-/-- **The odd conductor as a product of squarefree parts** [FSY, Remark 5.15]. The conductor of
-the odd moment motive is `∏_{j ≤ k odd} sf(j)`, where the squarefree part `sf(j)`, the product of
-the primes dividing `j` to an odd power, is `Nat.oddExpPart 1 j`. -/
+/-- *The odd conductor as a product of squarefree parts* \[FSY, Remark 5.15\]. The conductor of the
+odd moment motive is $`\prod_{j \le k \text{ odd}} \operatorname{sf}(j)`, where the squarefree part
+$`\operatorname{sf}(j)`, the product of the primes dividing $`j` to an odd power, is
+{forward_lean}`Nat.oddExpPart 1 j`. -/
 theorem kloostermanOddConductor_eq_prod_oddExpPart (k : ℕ) :
     kloostermanOddConductor k = ∏ j ∈ (range (k + 1)).filter Odd, Nat.oddExpPart 1 j := by
   set P := (range (k + 1)).filter Nat.Prime
@@ -327,9 +347,9 @@ theorem kloostermanOddConductor_eq_prod_oddExpPart (k : ℕ) :
     rw [Nat.factorization_eq_zero_of_not_dvd (mem_filter.mp hj).2.not_two_dvd_nat]
     exact Nat.not_odd_zero
 
-/-- **The even conductor as a product of odd radicals.** The odd part of the conductor of the
-even moment motive is the product, over the even `j` with `2 ≤ j ≤ k`, of the odd radical of `j`,
-the product of the odd primes dividing `j`. -/
+/-- *The even conductor as a product of odd radicals.* The odd part of the conductor of the even
+moment motive is the product, over the even $`j` with $`2 \le j \le k`, of the odd radical of $`j`,
+the product of the odd primes dividing $`j`. -/
 theorem kloostermanEvenConductor_eq_prod_prod_primeFactors (k : ℕ) :
     kloostermanEvenConductor k =
       ∏ j ∈ (Ioc 0 k).filter Even, ∏ p ∈ j.primeFactors.filter (· ≠ 2), p := by

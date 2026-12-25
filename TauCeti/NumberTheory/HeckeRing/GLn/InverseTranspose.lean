@@ -9,34 +9,43 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.FractionRing
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 
 import TauCeti.RepresentationTheory.HeckeOperator.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inverse-transpose duality for indicator Hecke operators of `GL_n`
+# Inverse-transpose duality for indicator Hecke operators of $`\operatorname{GL}_n`
 
-Let `R` be a commutative ring with an algebra map to a field `K`, and let
-`K₀ = integralGL R K (Fin n)`. The inverse-transpose automorphism `θ(g) = (g⁻¹)ᵀ`
-(`Matrix.GeneralLinearGroup.inverseTranspose`) preserves `K₀`. Consequently, if a set `S'` is
-stable under right multiplication by `K₀` and `g ↦ c⁻¹ · θ(g)` pulls `S'` back to `S`, then on any
-representation `ρ` of `GL_n(K)` and any `K₀`-invariant vector `v`, the Hecke operator of
-`S.indicator 1` for `ρ ∘ θ` equals `ρ c` applied to the Hecke operator of `S'.indicator 1` for `ρ`.
+Let $`R` be a commutative ring with an algebra map to a field $`K`, and let
+$`K_0 = \operatorname{integralGL}(R, K, \operatorname{Fin}(n))`. The inverse-transpose automorphism
+$`\theta(g) = (g^{-1})^T` ({name}`Matrix.GeneralLinearGroup.inverseTranspose`) preserves $`K_0`.
+Consequently, if a set $`S'` is stable under right multiplication by $`K_0` and
+$`g \mapsto c^{-1} \cdot \theta(g)` pulls $`S'` back to $`S`, then on any representation $`\rho` of
+$`\operatorname{GL}_n(K)` and any $`K_0`-invariant vector $`v`, the Hecke operator of
+$`\operatorname{indicator}_S(1)` for $`\rho \circ \theta` equals $`\rho c` applied to the Hecke
+operator of $`\operatorname{indicator}_{S'}(1)` for $`\rho`.
 
 ## Main results
 
-* `Representation.heckeOperator_comp_inverseTranspose_indicator`: inverse-transpose duality for
-  right-`GL_n(R)`-invariant indicator Hecke operators on `GL_n(R)`-invariant vectors.
+* {forward}`Representation.heckeOperator_comp_inverseTranspose_indicator`: inverse-transpose duality
+  for right-$`\operatorname{GL}_n(R)`-invariant indicator Hecke operators on
+  $`\operatorname{GL}_n(R)`-invariant vectors.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), Chapter 3.
 
 ## Provenance
 
-Extracted as a general indicator-duality lemma from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/LocalGL/Iwahori/HeckeDegrees.lean`
-(`New.partialHecke_dual`), generalized to arbitrary right-`GL_n(R)`-invariant indicator functions
-and representations over any commutative semiring `A`.
+Extracted as a general indicator-duality lemma from grh-lean (https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), file [src/Lib/LocalGL/Iwahori/HeckeDegrees.lean][HeckeDegrees] (the source's
+partial Hecke duality lemma), generalized to arbitrary right-$`\operatorname{GL}_n(R)`-invariant
+indicator functions and representations over any commutative semiring $`A`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[HeckeDegrees]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean
 -/
 
 public section
@@ -48,11 +57,12 @@ namespace Representation
 variable {R K A W : Type*} [CommRing R] [Field K] [Algebra R K]
   [CommSemiring A] [AddCommMonoid W] [Module A W] {n : ℕ}
 
-/-- **Inverse-transpose duality for right-`GL_n(R)`-invariant indicator Hecke operators.**
-If `S'` is stable under right multiplication by `integralGL R K (Fin n)` and
-`g ↦ c⁻¹ * (g⁻¹)ᵀ` pulls `S'` back to `S`, then on any `GL_n(R)`-invariant vector `v`, the Hecke
-operator of `S.indicator 1` for `ρ ∘ θ` equals `ρ c` applied to the Hecke operator of
-`S'.indicator 1` for `ρ`. -/
+/-- *Inverse-transpose duality for right-$`\operatorname{GL}_n(R)`-invariant indicator Hecke
+operators.* If {lean}`S'` is stable under right multiplication by {lean}`integralGL R K (Fin n)` and
+$`g \mapsto c^{-1} \cdot (g^{-1})^T` pulls {lean}`S'` back to {lean}`S`, then on any
+$`\operatorname{GL}_n(R)`-invariant vector {lean}`v`, the Hecke operator of
+$`\operatorname{indicator}_S(1)` for $`\rho \circ \theta` equals {lean}`ρ c` applied to the Hecke
+operator of $`\operatorname{indicator}_{S'}(1)` for {lean}`ρ`. -/
 theorem heckeOperator_comp_inverseTranspose_indicator
     (ρ : Representation A (GL (Fin n) K) W) {S S' : Set (GL (Fin n) K)}
     (hS'_right : ∀ g, ∀ k ∈ integralGL R K (Fin n), g * k ∈ S' ↔ g ∈ S')

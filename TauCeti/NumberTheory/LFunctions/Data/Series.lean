@@ -10,35 +10,45 @@ public import TauCeti.NumberTheory.LFunctions.Data.Comparison
 public import TauCeti.Analysis.Meromorphic.Continuation
 public import TauCeti.NumberTheory.LSeries.Meromorphic
 import TauCeti.Analysis.Meromorphic.Continuation.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical analytic cards from Dirichlet series
 
-`HasDirichletAgreement.analyticAt_LSeries` recovers analyticity at a point of `Re s > 1` from
-Dirichlet agreement and local meromorphy of the completion, without assuming coefficient growth.
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement.analyticAt_LSeries)}`HasDirichletAgreement.analyticAt_LSeries`
+recovers analyticity at a point of $`\operatorname{Re} s > 1` from Dirichlet agreement and local
+meromorphy of the completion, without assuming coefficient growth.
 
-`AnalyticLFunctionData.ofSeries` constructs a card from coefficients, a conductor, gamma shifts
-and a proposed polar divisor. Its completed function is the canonical meromorphic continuation
-of the completed Dirichlet series from `Re s > 1`. Its root number is extracted as
-`Λ(2) / conj Λ(-1)`, rather than supplied independently.
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries)}`AnalyticLFunctionData.ofSeries`
+constructs a card from coefficients, a conductor, gamma shifts and a proposed polar divisor. Its
+completed function is the canonical meromorphic continuation of the completed Dirichlet series from
+$`\operatorname{Re} s > 1`. Its root number is extracted as $`\Lambda(2) / \overline{\Lambda(-1)}`,
+rather than supplied independently.
 
 This construction alone does not assert existence of a continuation, correctness of the polar
-divisor, or a functional equation. The comparison theorem `ofSeries_eq_normalized` identifies it
-with any card having those properties, up to replacing the completed function by its meromorphic
-normal form. That replacement matters at poles: arbitrary meromorphic representatives need not
-have the canonical value zero there. `ofSeries_eq` gives exact recovery for a normal-form card.
+divisor, or a functional equation. The comparison theorem
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_eq_normalized)}`ofSeries_eq_normalized`
+identifies it with any card having those properties, up to replacing the completed function by its
+meromorphic normal form. That replacement matters at poles: arbitrary meromorphic representatives
+need not have the canonical value zero there.
+{forward (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_eq)}`ofSeries_eq` gives exact
+recovery for a normal-form card.
 
-The card reads its coefficients only through `LSeries`, so coefficients that agree away from
-zero give cards that agree away from zero (`ofSeries_eqOffZero`), and the dual of a series card
-is the series card of the conjugate data (`ofSeries_dual`).
+The card reads its coefficients only through {name}`LSeries`, so coefficients that agree away from
+zero give cards that agree away from zero
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_eqOffZero)}`ofSeries_eqOffZero`),
+and the dual of a series card is the series card of the conjugate data
+({forward (full := TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_dual)}`ofSeries_dual`).
 
 The root-number extraction uses the functional equation at a regular point where the completed
 function is nonzero. No Euler-product or gamma-factor nonvanishing assumption is hidden in the
-constructor; applications supply nonvanishing at `2`.
+constructor; applications supply nonvanishing at $`2`.
 
 The completion and functional-equation conventions are those of Iwaniec--Kowalski,
-*Analytic Number Theory*, §5.1. Canonical continuation uses Mathlib's `toMeromorphicNFOn`
-through `TauCeti.meromorphicContinuation`.
+_Analytic Number Theory_, §5.1. Canonical continuation uses Mathlib's {name}`toMeromorphicNFOn`
+through {name}`TauCeti.meromorphicContinuation`.
 -/
 
 public section
@@ -48,9 +58,10 @@ open Complex ComplexConjugate Filter Set Topology
 namespace TauCeti.LFunctions.AnalyticLFunctionData
 
 /-- The analytic card obtained by canonically continuing a completed Dirichlet series from
-`Re s > 1`. The root number is `Λ(2) / conj Λ(-1)`. The supplied polar divisor is data, not a
-claim about the resulting function. If no continuation exists, the completed function and root
-number are zero, by the convention for `meromorphicContinuation`. -/
+$`\operatorname{Re} s > 1`. The root number is $`\Lambda(2) / \overline{\Lambda(-1)}`. The supplied
+polar divisor is data, not a claim about the resulting function. If no continuation exists, the
+completed function and root number are zero, by the convention for {name}`meromorphicContinuation`.
+-/
 noncomputable def ofSeries (coeff : ℕ → ℂ) (conductor : ℕ+) (gammaR gammaC : Multiset ℂ)
     (polarOrder : ℂ →₀ ℕ) : AnalyticLFunctionData :=
   let Λ := meromorphicContinuation 1 fun s ↦ ((conductor : ℕ) : ℂ) ^ (s / 2) *
@@ -112,7 +123,7 @@ theorem hasDirichletAgreement_ofSeries (ha : a 1 = 1) (hdeg : 0 < μ.card + 2 * 
     rw [ofSeries_completed]
     exact meromorphicContinuation_eqOn h hs
 
-/-- The series card reads its coefficients only through `LSeries`, which ignores the
+/-- The series card reads its coefficients only through {name}`LSeries`, which ignores the
 coefficient at zero: coefficients that agree away from zero give cards that agree away from
 zero. -/
 theorem ofSeries_eqOffZero {b : ℕ → ℂ} (h : ∀ n, n ≠ 0 → a n = b n) :
@@ -129,10 +140,11 @@ theorem ofSeries_eqOffZero {b : ℕ → ℂ} (h : ∀ n, n ≠ 0 → a n = b n) 
       completed_eq := hc
       polarOrder_eq := by simp only [ofSeries_polarOrder] }
 
-/-- **The dual of a series card is the series card of the conjugate data.** Canonical
-continuation from `Re s > 1` commutes with the reflection `F ↦ conj ∘ F ∘ conj`, which carries
-the completed series of the coefficients `a` to that of `conj ∘ a` with conjugate gamma shifts.
-This holds whether or not a continuation exists. -/
+/-- *The dual of a series card is the series card of the conjugate data.* Canonical continuation
+from $`\operatorname{Re} s > 1` commutes with the reflection
+$`F \mapsto \operatorname{conj} \circ F \circ \operatorname{conj}`, which carries the completed
+series of the coefficients {lean}`a` to that of {lean}`conj ∘ a` with conjugate gamma shifts. This
+holds whether or not a continuation exists. -/
 theorem ofSeries_dual :
     (ofSeries a N μ ν p).dual =
       ofSeries (conj ∘ a) N (μ.map conj) (ν.map conj) (p.mapDomain conj) := by
@@ -170,7 +182,7 @@ theorem ofSeries_dual :
 variable {d : AnalyticLFunctionData}
 
 /-- Dirichlet agreement transports local meromorphy of the completion to the totalized
-Dirichlet series at points of `Re s > 1`. -/
+Dirichlet series at points of $`\operatorname{Re} s > 1`. -/
 theorem HasDirichletAgreement.meromorphicAt_LSeries (hD : d.HasDirichletAgreement)
     {s : ℂ} (hm : MeromorphicAt d.completed s) (hs : 1 < s.re) :
     MeromorphicAt (LSeries d.coeff) s := by
@@ -182,15 +194,16 @@ theorem HasDirichletAgreement.meromorphicAt_LSeries (hD : d.HasDirichletAgreemen
   simp only [Pi.div_apply, Pi.mul_apply, hD.completed_eq z hz, mul_div_cancel_left₀ _
     (mul_ne_zero (d.conductor_cpow_ne_zero _) hzγ)]
 
-/-- Dirichlet agreement and local meromorphy of the completion at a point of `Re s > 1`
-make the Dirichlet series analytic there, without a coefficient-growth hypothesis. -/
+/-- Dirichlet agreement and local meromorphy of the completion at a point of
+$`\operatorname{Re} s > 1` make the Dirichlet series analytic there, without a coefficient-growth
+hypothesis. -/
 theorem HasDirichletAgreement.analyticAt_LSeries (hD : d.HasDirichletAgreement)
     {s : ℂ} (hm : MeromorphicAt d.completed s) (hs : 1 < s.re) :
     AnalyticAt ℂ (LSeries d.coeff) s :=
   (hD.meromorphicAt_LSeries hm hs).analyticAt_LSeries
 
 /-- Dirichlet agreement identifies the completion with the series defining its series card
-on `Re s > 1`. -/
+on $`\operatorname{Re} s > 1`. -/
 theorem HasDirichletAgreement.eqOn_ofSeries (h : d.HasDirichletAgreement) :
     EqOn d.completed (fun s ↦ ((d.conductor : ℕ) : ℂ) ^ (s / 2) *
       (ofSeries d.coeff d.conductor d.gammaR d.gammaC d.polarOrder).gammaFactor s *
@@ -199,8 +212,8 @@ theorem HasDirichletAgreement.eqOn_ofSeries (h : d.HasDirichletAgreement) :
   simpa only [gammaFactor_def, ofSeries_gammaR, ofSeries_gammaC] using h.completed_eq s hs
 
 /-- A card with Dirichlet agreement, continuation and functional equation is recovered by
-`ofSeries`, with its completed function replaced by the canonical normal form. The original
-completion must be regular on the defining half-plane and nonzero at `2`. -/
+{name}`ofSeries`, with its completed function replaced by the canonical normal form. The original
+completion must be regular on the defining half-plane and nonzero at $`2`. -/
 theorem ofSeries_eq_normalized (hD : d.HasDirichletAgreement)
     (hM : d.HasMeromorphicContinuation) (hF : d.HasFunctionalEquation)
     (hreg : ∀ s : ℂ, 1 < s.re → d.polarOrder s = 0) (hne : d.completed 2 ≠ 0) :

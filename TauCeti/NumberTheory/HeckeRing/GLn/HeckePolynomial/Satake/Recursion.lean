@@ -9,42 +9,51 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic
 
 import Mathlib.Data.List.OfFn
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Staged Satake recursion and unnormalized factorization of the `GL_N` Hecke polynomial
+# Staged Satake recursion and unnormalized factorization of the $`\operatorname{GL}_N` Hecke
+polynomial
 
-In the pro-`p` Iwahori theory of `GL_N` over a non-archimedean local field with residue cardinality
-`q`, evaluating an exponent `ℓ` on the partial Hecke sums `T_{r, j} x` (`0 ≤ r ≤ N`, `j ≥ 0`) of a
-spherical vector `x` yields a family `a r j = ℓ (T_{r, j} x)` satisfying `a r 0 = w₀` (`r ≤ N`),
-`a N (j + 1) = 0`, and the staged recursion
-`q ^ j • (a r (j + 1) - a (r + 1) (j + 1)) = y r • a (r + 1) j`.
+In the pro-$`p` Iwahori theory of $`\operatorname{GL}_N` over a non-archimedean local field with
+residue cardinality $`q`, evaluating an exponent $`\mathcal{l}` on the partial Hecke sums
+$`T_{r, j} x` ($`0 \le r \le N`, $`j \ge 0`) of a spherical vector $`x` yields a family
+$`a r j = \mathcal{l} (T_{r, j} x)` satisfying $`a r 0 = w_0` ($`r \le N`), $`a N (j + 1) = 0`, and
+the staged recursion $`q^j \cdot (a r (j + 1) - a (r + 1) (j + 1)) = y r \cdot a (r + 1) j`.
 
-Multiplying by `q ^ j.choose 2` avoids division and gives the integral staged Satake formula
-`q ^ j.choose 2 • a r j = e_j(y_r, …, y_{N-1}) • w₀` over any commutative semiring `R` and
-`R`-module `W`. At `r = 0`, when `a 0 j = t j • w₀` on a faithful vector `w₀` over a commutative
-ring `R`, this factors `TauCeti.glnHeckePolynomial N q t` as `∏ i, (X - C (y i))` without choosing
-a square root of `q`.
+Multiplying by $`q^{\binom{j}{2}}` avoids division and gives the integral staged Satake formula
+$`q^{\binom{j}{2}} \cdot a r j = e_j(y_r, \ldots, y_{N-1}) \cdot w_0` over any commutative semiring
+$`R` and $`R`-module $`W`. At $`r = 0`, when $`a 0 j = t j \cdot w_0` on a faithful vector $`w_0`
+over a commutative ring $`R`, this factors {name}`TauCeti.glnHeckePolynomial` of $`N`, $`q` and $`t`
+as $`\prod_i (X - C(y(i)))` without choosing a square root of $`q`.
 
 ## Main results
 
-* `TauCeti.pow_choose_two_smul_eq_esymm_smul`: integral staged Satake formula over any commutative
-  semiring and module.
-* `TauCeti.pow_choose_two_smul_zero_eq_esymm_smul`: `r = 0` specialization via `Finset.univ`.
-* `TauCeti.eq_esymm_div_pow_choose_two_smul`: semifield-level staged Satake formula from the
-  hyperplane-count and shifted-eigenvalue equations.
-* `TauCeti.glnHeckePolynomial_eq_prod_X_sub_C_of_satake_recursion`: factorization of
-  `TauCeti.glnHeckePolynomial` directly from the staged recursion on a faithful vector.
+* {forward}`TauCeti.pow_choose_two_smul_eq_esymm_smul`: integral staged Satake formula over any
+  commutative semiring and module.
+* {forward}`TauCeti.pow_choose_two_smul_zero_eq_esymm_smul`: $`r = 0` specialization via
+  {name}`Finset.univ`.
+* {forward}`TauCeti.eq_esymm_div_pow_choose_two_smul`: semifield-level staged Satake formula from
+  the hyperplane-count and shifted-eigenvalue equations.
+* {forward}`TauCeti.glnHeckePolynomial_eq_prod_X_sub_C_of_satake_recursion`: factorization of
+  {name}`TauCeti.glnHeckePolynomial` directly from the staged recursion on a faithful vector.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I*, Compositio Math. **40**
-  (1980), 387–406; I. G. Macdonald, *Spherical functions on a group of `p`-adic type* (1971).
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I_, Compositio Math. *40*
+  (1980), 387–406; I. G. Macdonald, _Spherical functions on a group of $`p`-adic type_ (1971).
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/LocalGL/Iwahori/HeckeDegrees.lean` (`New.IsExponent.apply_partialHecke`).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/LocalGL/Iwahori/HeckeDegrees.lean][HeckeDegrees]
+  (the source's lemma evaluating an exponent on partial Hecke sums).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[HeckeDegrees]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean
 -/
 
 public section
@@ -57,11 +66,11 @@ section Integral
 
 variable {R W : Type*} [CommSemiring R] [AddCommGroup W] [Module R W] {N : ℕ}
 
-/-- **Integral staged Satake formula.** Let `a : ℕ → ℕ → W` satisfy `a r 0 = w₀` for `r ≤ N`,
-`a N (j + 1) = 0`, and the staged hyperplane-eigenvalue recursion
-`q ^ j • (a r (j + 1) - a (r + 1) (j + 1)) = y r • a (r + 1) j` for `r : Fin N`. Then
-`q ^ j.choose 2 • a r j = e_j(y_r, …, y_{N-1}) • w₀` for all `r ≤ N` and `j : ℕ`, with no
-invertibility assumption on `q`. -/
+/-- *Integral staged Satake formula.* Let $`a : \mathbb{N} \to \mathbb{N} \to W` satisfy
+{lean}`a r 0 = w₀` for $`r \le N`, {lean}`a N (j + 1) = 0`, and the staged hyperplane-eigenvalue
+recursion $`q^j \cdot (a r (j + 1) - a (r + 1) (j + 1)) = y r \cdot a (r + 1) j` for
+{lean}`r : Fin N`. Then $`q^{\binom{j}{2}} \cdot a r j = e_j(y_r, \ldots, y_{N-1}) \cdot w_0` for
+all $`r \le N` and $`j : \mathbb{N}`, with no invertibility assumption on {lean}`q`. -/
 theorem pow_choose_two_smul_eq_esymm_smul {q : R} {y : Fin N → R} {w₀ : W} {a : ℕ → ℕ → W}
     (h0 : ∀ r ≤ N, a r 0 = w₀) (hN : ∀ j : ℕ, a N (j + 1) = 0)
     (hrec : ∀ (r : Fin N) (j : ℕ),
@@ -95,8 +104,8 @@ theorem pow_choose_two_smul_eq_esymm_smul {q : R} {y : Fin N → R} {w₀ : W} {
       rw [hstep, List.drop_eq_getElem_cons (i := r) (by simpa using hr), List.getElem_ofFn,
         ← Multiset.cons_coe, Multiset.esymm_cons]
 
-/-- Specialization of `TauCeti.pow_choose_two_smul_eq_esymm_smul` at `r = 0`, expressed using
-`(Finset.univ.val.map y).esymm j`. -/
+/-- Specialization of {name}`TauCeti.pow_choose_two_smul_eq_esymm_smul` at $`r = 0`, expressed using
+{lean}`(Finset.univ.val.map y).esymm j`. -/
 theorem pow_choose_two_smul_zero_eq_esymm_smul {q : R} {y : Fin N → R} {w₀ : W} {a : ℕ → ℕ → W}
     (h0 : ∀ r ≤ N, a r 0 = w₀) (hN : ∀ j : ℕ, a N (j + 1) = 0)
     (hrec : ∀ (r : Fin N) (j : ℕ),
@@ -112,10 +121,12 @@ section Semifield
 
 variable {K W : Type*} [Semifield K] [AddCommGroup W] [Module K W] {N : ℕ}
 
-/-- **Semifield-level staged Satake formula.** From the residue-field hyperplane count
-`q ^ r.rev.val • b r j = q ^ j • (a r (j + 1) - a (r + 1) (j + 1))` and the shifted exponent
-eigenvalue equation `b r j = (y r / q ^ r.rev.val) • a (r + 1) j` for nonzero `q`, one recovers
-`a r j = (e_j(y_r, …, y_{N-1}) / q ^ j.choose 2) • w₀` for all `r ≤ N` and `j : ℕ`. -/
+/-- *Semifield-level staged Satake formula.* From the residue-field hyperplane count
+{lean}`∀ (r : Fin N) (j : ℕ), q ^ r.rev.val • b r j = q ^ j • (a r (j + 1) - a (r + 1) (j + 1))` and
+the shifted exponent eigenvalue equation
+{lean}`∀ (r : Fin N) (j : ℕ), b r j = (y r / q ^ r.rev.val) • a (r + 1) j` for nonzero {lean}`q`,
+one recovers $`a r j = \frac{e_j(y_r, \ldots, y_{N-1})}{q^{\binom{j}{2}}} \cdot w_0` for all
+$`r \le N` and $`j : \mathbb{N}`. -/
 theorem eq_esymm_div_pow_choose_two_smul {q : K} (hq : q ≠ 0) {y : Fin N → K} {w₀ : W}
     {a : ℕ → ℕ → W} {b : Fin N → ℕ → W}
     (h0 : ∀ r ≤ N, a r 0 = w₀) (hN : ∀ j : ℕ, a N (j + 1) = 0)
@@ -141,9 +152,10 @@ section HeckePolynomialModule
 
 variable {R W : Type*} [CommRing R] [AddCommGroup W] [Module R W] {N : ℕ}
 
-/-- **Satake factorization from the staged recursion on a faithful vector.** If `a` satisfies the
-staged Satake recursion with parameters `y`, `a 0 j = t j • w₀` for all `j : Fin (N + 1)`, and
-scalar multiplication on `w₀` is injective, then `glnHeckePolynomial N q t = ∏ i, (X - C (y i))`. -/
+/-- *Satake factorization from the staged recursion on a faithful vector.* If {lean}`a` satisfies
+the staged Satake recursion with parameters {lean}`y`, $`a 0 j = t j \cdot w_0` for all
+$`j : \operatorname{Fin}(N + 1)`, and scalar multiplication on {lean}`w₀` is injective, then
+{lean}`glnHeckePolynomial N q t = ∏ i, (X - C (y i))`. -/
 theorem glnHeckePolynomial_eq_prod_X_sub_C_of_satake_recursion {q : R} {y : Fin N → R}
     {t : Fin (N + 1) → R} {w₀ : W} {a : ℕ → ℕ → W}
     (hreg : ∀ r s : R, r • w₀ = s • w₀ → r = s)

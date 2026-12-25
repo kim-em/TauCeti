@@ -9,18 +9,21 @@ public import TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Basic
 public import TauCeti.NumberTheory.NumberField.Ideal.LogNorm
 public import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
 
+set_option doc.verso true
+
 /-!
 # Zeros and logarithmic derivatives of imprimitive Hecke Euler corrections
 
-The native finite correction `RayClassCharacter.eulerCorrection` can vanish only on
-`Re s = 0`. On `Re s ≥ 1` its logarithmic derivative is bounded in norm by
-`log N(𝔫₀)`, where `𝔫₀` is the finite part of the presentation modulus.
-The bound is uniform in the field and character. It controls the error contributed
-by deleted Euler factors in logarithmic-derivative zero-free-region arguments.
+The native finite correction
+{name (full := TauCeti.GlobalNumberFields.RayClassCharacter.eulerCorrection)}`RayClassCharacter.eulerCorrection`
+can vanish only on $`\operatorname{Re} s = 0`. On $`\operatorname{Re} s \ge 1` its logarithmic
+derivative is bounded in norm by $`\log N(\mathfrak{n}_0)`, where $`\mathfrak{n}_0` is the finite
+part of the presentation modulus. The bound is uniform in the field and character. It controls the
+error contributed by deleted Euler factors in logarithmic-derivative zero-free-region arguments.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
 -/
 
 public section

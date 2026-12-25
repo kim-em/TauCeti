@@ -8,54 +8,66 @@ module
 public import TauCeti.NumberTheory.Hypergeometric.CyclotomicData
 import TauCeti.RingTheory.Polynomial.Cyclotomic.ProdXPowSubOne
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gamma vector of a cyclotomic datum
 
-Every cyclotomic polynomial is a product of integer powers of the polynomials `X ^ n - 1`
-(Möbius inversion of `X ^ n - 1 = ∏_{d ∣ n} Φ_d`). Hence so is the defining rational function
-`Q = Φ_A / Φ_B` of a cyclotomic datum `(A, B)`:
-`Φ_A / Φ_B = ∏_n (X ^ n - 1) ^ γ(n)` with
-`γ(n) = ∑_{a ∈ A, n ∣ a} μ(a / n) - ∑_{b ∈ B, n ∣ b} μ(b / n)`.
-The function `γ` is the *gamma vector* of the datum. It is the parametrization of
-Beukers, Cohen and Mellit, in which the finite hypergeometric sums take their gamma-vector form
-at every prime power prime to the indices.
+Every cyclotomic polynomial is a product of integer powers of the polynomials $`X^n - 1` (Möbius
+inversion of $`X^n - 1 = \prod_{d \mid n} \Phi_d`). Hence so is the defining rational function
+$`Q = \Phi_A / \Phi_B` of a cyclotomic datum $`(A, B)`:
+$`\Phi_A / \Phi_B = \prod_n (X^n - 1)^{\gamma}(n)` with
+$`\gamma(n) = \sum_{a \in A, n \mid a} \mu(a / n) - \sum_{b \in B, n \mid b} \mu(b / n)`. The
+function $`\gamma` is the _gamma vector_ of the datum. It is the parametrization of Beukers, Cohen
+and Mellit, in which the finite hypergeometric sums take their gamma-vector form at every prime
+power prime to the indices.
 
 This file defines the gamma vector, proves its defining identity, cleared of denominators,
-`Φ_A · ∏_n (X ^ n - 1) ^ max(-γ(n), 0) = Φ_B · ∏_n (X ^ n - 1) ^ max(γ(n), 0)` over every
-commutative ring, and proves that in characteristic zero this identity determines `γ` among
-all finitely supported exponent functions, because the polynomials `X ^ n - 1`, `n ≥ 1`, are
-multiplicatively independent there (`Polynomial.eq_of_prod_X_pow_sub_one_pow_eq`).
-It also defines the *gamma multiset* of the LMFDB, which lists `n` with multiplicity `γ(n)` when
-`γ(n) > 0` and `-n` with multiplicity `-γ(n)` when `γ(n) < 0`, and proves that it has no zero
-entry and sum `0`; the latter is the comparison of degrees in the defining identity.
+$`\Phi_A \cdot \prod_n (X^n - 1)^{\max(-\gamma(n), 0)} = \Phi_B \cdot \prod_n (X^n - 1)^{\max(\gamma(n), 0)}`
+over every commutative ring, and proves that in characteristic zero this identity determines
+$`\gamma` among all finitely supported exponent functions, because the polynomials $`X^n - 1`,
+$`n \ge 1`, are multiplicatively independent there
+({name}`Polynomial.eq_of_prod_X_pow_sub_one_pow_eq`). It also defines the _gamma multiset_ of the
+LMFDB, which lists $`n` with multiplicity $`\gamma(n)` when $`\gamma(n) > 0` and $`-n` with
+multiplicity $`-\gamma(n)` when $`\gamma(n) < 0`, and proves that it has no zero entry and sum $`0`;
+the latter is the comparison of degrees in the defining identity.
 
-Cancellation in `γ` loses no divisibility information: every divisor of an index divides an
-index where `γ` is nonzero, since a largest such index has `γ` equal to its signed multiplicity.
+Cancellation in $`\gamma` loses no divisibility information: every divisor of an index divides an
+index where $`\gamma` is nonzero, since a largest such index has $`\gamma` equal to its signed
+multiplicity.
 
-The positive and negative entries are counted with multiplicity by `gammaPosCount` and
-`gammaNegCount`. The rational scale `gammaScale` is the product of the powers `n ^ (n γ(n))`
-that normalize the hypergeometric coefficients.
+The positive and negative entries are counted with multiplicity by
+{forward (full := TauCeti.Hypergeometric.CyclotomicData.gammaPosCount)}`gammaPosCount` and
+{forward (full := TauCeti.Hypergeometric.CyclotomicData.gammaNegCount)}`gammaNegCount`. The rational
+scale {forward (full := TauCeti.Hypergeometric.CyclotomicData.gammaScale)}`gammaScale` is the
+product of the powers $`n^{n \gamma(n)}` that normalize the hypergeometric coefficients.
 
 ## Main declarations
 
-* `TauCeti.Hypergeometric.CyclotomicData.gamma`: the gamma vector, supported in
-  `gammaSupport`, the divisors of the indices, and negated by the swap.
-* `TauCeti.Hypergeometric.CyclotomicData.ratFunc_eq_prod_zpow`: `Q = ∏_n (X ^ n - 1) ^ γ(n)`.
-* `TauCeti.Hypergeometric.CyclotomicData.phiA_mul_prod_eq_phiB_mul_prod`: the defining identity
-  in `R[X]`.
-* `TauCeti.Hypergeometric.CyclotomicData.eq_gamma_of_phiA_mul_prod_eq_phiB_mul_prod`: its
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.gamma`: the gamma vector, supported in
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.gammaSupport)}`gammaSupport`, the divisors
+  of the indices, and negated by the swap.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.ratFunc_eq_prod_zpow`:
+  $`Q = \prod_n (X^n - 1)^{\gamma}(n)`.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.phiA_mul_prod_eq_phiB_mul_prod`: the defining
+  identity in $`R[X]`.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.eq_gamma_of_phiA_mul_prod_eq_phiB_mul_prod`: its
   uniqueness in characteristic zero.
-* `TauCeti.Hypergeometric.CyclotomicData.sum_mul_gamma_eq_zero`: `∑_n n γ(n) = 0`.
-* `TauCeti.Hypergeometric.CyclotomicData.gammaMultiset`: the gamma multiset, with
-  `count_gammaMultiset`, `mem_gammaMultiset`, `zero_notMem_gammaMultiset` and
-  `sum_gammaMultiset_eq_zero`.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.sum_mul_gamma_eq_zero`: $`\sum_n n \gamma(n) = 0`.
+* {forward}`TauCeti.Hypergeometric.CyclotomicData.gammaMultiset`: the gamma multiset, with
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.count_gammaMultiset)}`count_gammaMultiset`,
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.mem_gammaMultiset)}`mem_gammaMultiset`,
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.zero_notMem_gammaMultiset)}`zero_notMem_gammaMultiset`
+  and
+  {forward (full := TauCeti.Hypergeometric.CyclotomicData.sum_gammaMultiset_eq_zero)}`sum_gammaMultiset_eq_zero`.
 
 ## References
 
-* F. Beukers, H. Cohen and A. Mellit, *Finite hypergeometric functions*, Pure Appl. Math. Q. 11
+* F. Beukers, H. Cohen and A. Mellit, _Finite hypergeometric functions_, Pure Appl. Math. Q. 11
   (2015), §1.
-* D. P. Roberts and F. Rodriguez-Villegas, *Hypergeometric motives*, Notices Amer. Math. Soc. 69
+* D. P. Roberts and F. Rodriguez-Villegas, _Hypergeometric motives_, Notices Amer. Math. Soc. 69
   (2022), §2.
 -/
 
@@ -73,7 +85,7 @@ variable (D : CyclotomicData)
 /-! ### The gamma vector -/
 
 /-- The finite set of indices at which the gamma vector can be nonzero: the divisors of the
-elements of `A` and `B`. -/
+elements of {name}`A` and {name}`B`. -/
 def gammaSupport : Finset ℕ := (D.A + D.B).toFinset.biUnion Nat.divisors
 
 theorem gammaSupport_eq_biUnion_divisors :
@@ -98,9 +110,11 @@ theorem gammaSupport_swap : D.swap.gammaSupport = D.gammaSupport := by
 theorem gammaSupport_default : (default : CyclotomicData).gammaSupport = ∅ := by
   simp [gammaSupport]
 
-/-- The gamma vector `γ(n) = ∑_{a ∈ A, n ∣ a} μ(a / n) - ∑_{b ∈ B, n ∣ b} μ(b / n)` of a
-cyclotomic datum: the exponents with `Φ_A / Φ_B = ∏_n (X ^ n - 1) ^ γ(n)`. The sum over `A`
-enters with a plus sign and the sum over `B` with a minus sign, so the swap negates `γ`. -/
+/-- The gamma vector
+$`\gamma(n) = \sum_{a \in A, n \mid a} \mu(a / n) - \sum_{b \in B, n \mid b} \mu(b / n)` of a
+cyclotomic datum: the exponents with $`\Phi_A / \Phi_B = \prod_n (X^n - 1)^{\gamma}(n)`. The sum
+over {name}`A` enters with a plus sign and the sum over {name}`B` with a minus sign, so the swap
+negates $`\gamma`. -/
 def gamma (n : ℕ) : ℤ :=
   ((D.A.filter (n ∣ ·)).map fun a ↦ μ (a / n)).sum -
     ((D.B.filter (n ∣ ·)).map fun b ↦ μ (b / n)).sum
@@ -163,12 +177,12 @@ theorem exists_dvd_gamma_ne_zero_iff (k : ℕ) :
       simp only [hA, Nat.cast_zero, zero_sub, ne_eq, neg_eq_zero, Nat.cast_eq_zero]
       omega
 
-/-- The swap `(A, B) ↦ (B, A)` negates the gamma vector. -/
+/-- The swap $`(A, B) \mapsto (B, A)` negates the gamma vector. -/
 @[simp]
 theorem gamma_swap (n : ℕ) : D.swap.gamma n = -D.gamma n := by
   rw [gamma_def, gamma_def, swap_A, swap_B, neg_sub]
 
-/-- The empty datum has gamma vector `0`. -/
+/-- The empty datum has gamma vector $`0`. -/
 @[simp]
 theorem gamma_default (n : ℕ) : (default : CyclotomicData).gamma n = 0 := by
   simp [gamma_def]
@@ -205,8 +219,8 @@ private theorem prod_map_div_prod_map_eq_prod_zpow_gamma_of_moebius {G : Type*}
   exact Finset.prod_congr rfl fun m hm ↦ by
     rw [gamma_def, sub_eq_add_neg, hadd m hm, zpow_neg, div_eq_mul_inv]
 
-/-- For weights `f` on cyclotomic indices, the quotient of products on the two
-sides equals the product of their divisor products with exponents given by `γ`. -/
+/-- For weights {lean}`f` on cyclotomic indices, the quotient of products on the two
+sides equals the product of their divisor products with exponents given by $`\gamma`. -/
 theorem prod_map_div_prod_map_eq_prod_zpow_gamma {G : Type*} [CommGroup G]
     (f : ℕ → G) :
     (D.A.map f).prod / (D.B.map f).prod =
@@ -216,7 +230,7 @@ theorem prod_map_div_prod_map_eq_prod_zpow_gamma {G : Type*} [CommGroup G]
     (fun _ _ ↦ rfl) a (D.pos a ha)
 
 /-- The gamma product formula in a commutative group with zero, for weights nonzero on
-`gammaSupport`. -/
+{name}`gammaSupport`. -/
 theorem prod_map_div_prod_map_eq_prod_zpow_gamma_of_ne_zero {G : Type*} [CommGroupWithZero G]
     (f : ℕ → G) (hf : ∀ a ∈ D.gammaSupport, f a ≠ 0) :
     (D.A.map f).prod / (D.B.map f).prod =
@@ -253,7 +267,7 @@ section RatFunc
 
 variable {K : Type*} [Field K]
 
-/-- The defining rational function of a cyclotomic datum is `∏_n (X ^ n - 1) ^ γ(n)`. -/
+/-- The defining rational function of a cyclotomic datum is $`\prod_n (X^n - 1)^{\gamma}(n)`. -/
 theorem ratFunc_eq_prod_zpow :
     D.ratFunc K = ∏ n ∈ D.gammaSupport, algebraMap K[X] (RatFunc K) (X ^ n - 1) ^ D.gamma n := by
   simp only [ratFunc_def, phiA_def, phiB_def, map_multiset_prod, Multiset.map_map,
@@ -265,8 +279,8 @@ theorem ratFunc_eq_prod_zpow :
 
 end RatFunc
 
-/-- An identity of the shape of the defining identity holds over `S` as soon as it holds over
-`R`, for every ring homomorphism `R →+* S`. -/
+/-- An identity of the shape of the defining identity holds over {lean}`S` as soon as it holds over
+{lean}`R`, for every ring homomorphism {lean}`R →+* S`. -/
 private lemma phiA_mul_prod_eq_of_ringHom {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     {I : Finset ℕ} {e e' : ℕ → ℕ}
     (h : D.phiA R * ∏ n ∈ I, (X ^ n - 1 : R[X]) ^ e n =
@@ -277,8 +291,8 @@ private lemma phiA_mul_prod_eq_of_ringHom {R S : Type*} [CommRing R] [CommRing S
   rwa [Polynomial.map_mul, Polynomial.map_mul, map_phiA, map_phiB, map_prod_X_pow_sub_one_pow,
     map_prod_X_pow_sub_one_pow] at h'
 
-/-- An identity of the shape of the defining identity holds over `ℤ` as soon as it holds over
-some ring of characteristic zero. -/
+/-- An identity of the shape of the defining identity holds over $`\mathbb{Z}` as soon as it holds
+over some ring of characteristic zero. -/
 private lemma phiA_mul_prod_eq_int {R : Type*} [CommRing R] [CharZero R] {I : Finset ℕ}
     {e e' : ℕ → ℕ}
     (h : D.phiA R * ∏ n ∈ I, (X ^ n - 1 : R[X]) ^ e n =
@@ -290,8 +304,8 @@ private lemma phiA_mul_prod_eq_int {R : Type*} [CommRing R] [CharZero R] {I : Fi
     map_prod_X_pow_sub_one_pow]
 
 /-- The defining identity of the gamma vector, cleared of denominators:
-`Φ_A · ∏_{γ(n) < 0} (X ^ n - 1) ^ (-γ(n)) = Φ_B · ∏_{γ(n) > 0} (X ^ n - 1) ^ γ(n)`, over every
-commutative ring. -/
+$`\Phi_A \cdot \prod_{\gamma(n) < 0} (X^n - 1)^{-\gamma(n)} = \Phi_B \cdot \prod_{\gamma(n) > 0} (X^n - 1)^{\gamma}(n)`,
+over every commutative ring. -/
 theorem phiA_mul_prod_eq_phiB_mul_prod (R : Type*) [CommRing R] :
     D.phiA R * ∏ n ∈ D.gammaSupport, (X ^ n - 1 : R[X]) ^ (-D.gamma n).toNat =
       D.phiB R * ∏ n ∈ D.gammaSupport, (X ^ n - 1 : R[X]) ^ (D.gamma n).toNat := by
@@ -314,10 +328,10 @@ theorem phiA_mul_prod_eq_phiB_mul_prod (R : Type*) [CommRing R] :
 
 /-! ### Uniqueness -/
 
-/-- Uniqueness of the gamma vector: in characteristic zero, a finitely supported `g : ℕ → ℤ`
-satisfying the defining identity
-`Φ_A · ∏_n (X ^ n - 1) ^ max(-g(n), 0) = Φ_B · ∏_n (X ^ n - 1) ^ max(g(n), 0)` is the gamma
-vector. In characteristic `p` uniqueness fails, since `X ^ p - 1 = (X - 1) ^ p`. -/
+/-- Uniqueness of the gamma vector: in characteristic zero, a finitely supported
+$`g : \mathbb{N} \to \mathbb{Z}` satisfying the defining identity
+$`\Phi_A \cdot \prod_n (X^n - 1)^{\max(-g(n), 0)} = \Phi_B \cdot \prod_n (X^n - 1)^{\max(g(n), 0)}`
+is the gamma vector. In characteristic $`p` uniqueness fails, since $`X^p - 1 = (X - 1)^p`. -/
 theorem eq_gamma_of_phiA_mul_prod_eq_phiB_mul_prod {R : Type*} [CommRing R] [CharZero R]
     {g : ℕ → ℤ} {I : Finset ℕ} (hI : ∀ n ∉ I, g n = 0)
     (hg : D.phiA R * ∏ n ∈ I, (X ^ n - 1 : R[X]) ^ (-g n).toNat =
@@ -366,7 +380,7 @@ theorem eq_gamma_of_phiA_mul_prod_eq_phiB_mul_prod {R : Type*} [CommRing R] [Cha
 
 /-! ### The degree identity and the gamma multiset -/
 
-/-- Comparing degrees in the defining identity: `∑_n n γ(n) = 0`. -/
+/-- Comparing degrees in the defining identity: $`\sum_n n \gamma(n) = 0`. -/
 theorem sum_mul_gamma_eq_zero : ∑ n ∈ D.gammaSupport, (n : ℤ) * D.gamma n = 0 := by
   have h := congr_arg natDegree (D.phiA_mul_prod_eq_phiB_mul_prod ℤ)
   rw [(D.monic_phiA ℤ).natDegree_mul (monic_prod_X_pow_sub_one_pow (by simp)),
@@ -380,8 +394,9 @@ theorem sum_mul_gamma_eq_zero : ∑ n ∈ D.gammaSupport, (n : ℤ) * D.gamma n 
   refine Finset.sum_congr rfl fun n _ ↦ ?_
   linear_combination (n : ℤ) * Int.toNat_sub_toNat_neg (D.gamma n)
 
-/-- The gamma multiset of the LMFDB: the positive integer `n` with multiplicity `γ(n)` when
-`γ(n) > 0`, and the negative integer `-n` with multiplicity `-γ(n)` when `γ(n) < 0`. -/
+/-- The gamma multiset of the LMFDB: the positive integer $`n` with multiplicity $`\gamma(n)` when
+$`\gamma(n) > 0`, and the negative integer $`-n` with multiplicity $`-\gamma(n)` when
+$`\gamma(n) < 0`. -/
 def gammaMultiset : Multiset ℤ :=
   ∑ n ∈ D.gammaSupport,
     (Multiset.replicate (D.gamma n).toNat (n : ℤ) + Multiset.replicate (-D.gamma n).toNat (-n : ℤ))
@@ -391,9 +406,9 @@ theorem gammaMultiset_def : D.gammaMultiset = ∑ n ∈ D.gammaSupport,
       Multiset.replicate (-D.gamma n).toNat (-n : ℤ)) :=
   (rfl)
 
-/-- An integer `z` occurs in the gamma multiset with multiplicity `max(sign(z) γ(|z|), 0)`: a
-positive `n` occurs `max(γ(n), 0)` times, a negative `-n` occurs `max(-γ(n), 0)` times, and `0`
-does not occur. -/
+/-- An integer {lean}`z` occurs in the gamma multiset with multiplicity
+$`\max(\operatorname{sign}(z) \gamma(|z|), 0)`: a positive $`n` occurs $`\max(\gamma(n), 0)` times,
+a negative $`-n` occurs $`\max(-\gamma(n), 0)` times, and $`0` does not occur. -/
 @[simp]
 theorem count_gammaMultiset (z : ℤ) :
     D.gammaMultiset.count z = (z.sign * D.gamma z.natAbs).toNat := by
@@ -414,14 +429,16 @@ theorem count_gammaMultiset (z : ℤ) :
   · rfl
   · rw [D.gamma_eq_zero_of_notMem hz, mul_zero, Int.toNat_zero]
 
-/-- A positive integer `n` occurs in the gamma multiset with multiplicity `max(γ(n), 0)`. -/
+/-- A positive integer {lean}`n` occurs in the gamma multiset with multiplicity
+$`\max(\gamma(n), 0)`. -/
 theorem count_natCast_gammaMultiset (n : ℕ) :
     D.gammaMultiset.count (n : ℤ) = (D.gamma n).toNat := by
   rcases eq_or_ne n 0 with rfl | hn
   · rw [Nat.cast_zero, count_gammaMultiset, Int.sign_zero, zero_mul, gamma_zero]
   · rw [count_gammaMultiset, Int.sign_natCast_of_ne_zero hn, Int.natAbs_natCast, one_mul]
 
-/-- A negative integer `-n` occurs in the gamma multiset with multiplicity `max(-γ(n), 0)`. -/
+/-- A negative integer $`-n` occurs in the gamma multiset with multiplicity $`\max(-\gamma(n), 0)`.
+-/
 theorem count_neg_natCast_gammaMultiset (n : ℕ) :
     D.gammaMultiset.count (-n : ℤ) = (-D.gamma n).toNat := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -429,7 +446,8 @@ theorem count_neg_natCast_gammaMultiset (n : ℕ) :
   · rw [count_gammaMultiset, Int.sign_neg, Int.sign_natCast_of_ne_zero hn, Int.natAbs_neg,
       Int.natAbs_natCast, neg_one_mul]
 
-/-- An integer `z` lies in the gamma multiset exactly when `sign(z) γ(|z|) > 0`. -/
+/-- An integer {lean}`z` lies in the gamma multiset exactly when
+$`\operatorname{sign}(z) \gamma(|z|) > 0`. -/
 theorem mem_gammaMultiset {z : ℤ} : z ∈ D.gammaMultiset ↔ 0 < z.sign * D.gamma z.natAbs := by
   rw [← Multiset.count_pos, count_gammaMultiset, Int.lt_toNat, Nat.cast_zero]
 
@@ -437,7 +455,7 @@ theorem mem_gammaMultiset {z : ℤ} : z ∈ D.gammaMultiset ↔ 0 < z.sign * D.g
 theorem zero_notMem_gammaMultiset : (0 : ℤ) ∉ D.gammaMultiset := by
   simp [mem_gammaMultiset]
 
-/-- The entries of the gamma multiset sum to `0`. -/
+/-- The entries of the gamma multiset sum to $`0`. -/
 theorem sum_gammaMultiset_eq_zero : D.gammaMultiset.sum = 0 := by
   rw [gammaMultiset_def, ← Multiset.coe_sumAddMonoidHom, map_sum, ← D.sum_mul_gamma_eq_zero]
   refine Finset.sum_congr rfl fun n _ ↦ ?_
@@ -445,7 +463,7 @@ theorem sum_gammaMultiset_eq_zero : D.gammaMultiset.sum = 0 := by
     Multiset.sum_replicate, nsmul_eq_mul, nsmul_eq_mul]
   linear_combination (n : ℤ) * Int.toNat_sub_toNat_neg (D.gamma n)
 
-/-- The swap `(A, B) ↦ (B, A)` negates the entries of the gamma multiset. -/
+/-- The swap $`(A, B) \mapsto (B, A)` negates the entries of the gamma multiset. -/
 @[simp]
 theorem gammaMultiset_swap : D.swap.gammaMultiset = D.gammaMultiset.map Neg.neg := by
   rw [gammaMultiset_def, gammaMultiset_def, gammaSupport_swap, ← Multiset.coe_mapAddMonoidHom,
@@ -459,10 +477,10 @@ theorem gammaMultiset_swap : D.swap.gammaMultiset = D.gammaMultiset.map Neg.neg 
 theorem gammaMultiset_default : (default : CyclotomicData).gammaMultiset = 0 := by
   simp [gammaMultiset_def]
 
-/-- The number `r` of positive entries in the signed gamma multiset. -/
+/-- The number $`r` of positive entries in the signed gamma multiset. -/
 def gammaPosCount : ℕ := D.gammaMultiset.countP (0 < ·)
 
-/-- The number `s` of negative entries in the signed gamma multiset. -/
+/-- The number $`s` of negative entries in the signed gamma multiset. -/
 def gammaNegCount : ℕ := D.gammaMultiset.countP (· < 0)
 
 theorem gammaPosCount_eq_countP : D.gammaPosCount = D.gammaMultiset.countP (0 < ·) := (rfl)
@@ -506,7 +524,7 @@ theorem sum_mul_gamma_toNat_eq :
   rw [← sub_eq_zero, ← Finset.sum_sub_distrib, ← D.sum_mul_gamma_eq_zero]
   exact Finset.sum_congr rfl fun m _ ↦ by rw [← mul_sub, Int.toNat_sub_toNat_neg]
 
-/-- The positive rational scale `M = ∏ m ^ (m γ(m))` in the factorial
+/-- The positive rational scale $`M = \prod m^{m \gamma(m)}` in the factorial
 formula for the hypergeometric coefficients. -/
 def gammaScale : ℚ := ∏ m ∈ D.gammaSupport, (m : ℚ) ^ ((m : ℤ) * D.gamma m)
 

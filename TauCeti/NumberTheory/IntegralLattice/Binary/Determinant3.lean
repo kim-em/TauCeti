@@ -9,17 +9,19 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 public import TauCeti.NumberTheory.IntegralLattice.Binary.Isometry
 import TauCeti.NumberTheory.BinaryQuadraticForm.Reduction
 
+set_option doc.verso true
+
 /-!
 # The even binary lattice of determinant three
 
 Every positive definite even integral lattice of rank two and determinant three is isometric
-to `A₂`. Binary reduction supplies a basis with norm form `2x² + 2xy + 2y²`; reversing the
+to $`A_2`. Binary reduction supplies a basis with norm form $`2x^2 + 2xy + 2y^2`; reversing the
 second vector gives the Cartan Gram matrix. This classification also determines the genus of
-`A₂`, without a mass formula.
+$`A_2`, without a mass formula.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, reduction of positive definite binary forms.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, reduction of positive definite binary forms.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
 
-/-- The norm form of `A₂` in its simple-root basis is `2x² - 2xy + 2y²`. -/
+/-- The norm form of $`A_2` in its simple-root basis is $`2x^2 - 2xy + 2y^2`. -/
 @[simp]
 theorem binaryNormForm_typeASimpleRootBasis_two :
     (typeARootLattice 2).binaryNormForm (typeASimpleRootBasis 2) = ⟨2, -2, 2⟩ := by
@@ -38,7 +40,7 @@ theorem binaryNormForm_typeASimpleRootBasis_two :
     gramMatrix_typeASimpleRootBasis] <;> norm_num [CartanMatrix.A]
 
 /-- A positive definite even binary lattice of determinant three has a basis whose norm form
-is `2x² + 2xy + 2y²`. -/
+is $`2x^2 + 2xy + 2y^2`. -/
 private theorem IsPosDef.exists_binaryNormForm_eq_two_two_two (hL : L.IsPosDef) (he : L.IsEven)
     (hn : finrank ℤ L = 2) (hd : L.determinant = 3) :
     ∃ b : Basis (Fin 2) ℤ L, L.binaryNormForm b = ⟨2, 2, 2⟩ := by
@@ -73,8 +75,8 @@ private theorem IsPosDef.exists_binaryNormForm_eq_two_two_two (hL : L.IsPosDef) 
     nlinarith
   exact ⟨b', BinaryQuadraticForm.ext ha2 hb2 hc2⟩
 
-/-- **Uniqueness of `A₂`.** Every positive definite even rank-two lattice of determinant three
-is isometric to the `A₂` root lattice. -/
+/-- *Uniqueness of $`A_2`.* Every positive definite even rank-two lattice of determinant three
+is isometric to the $`A_2` root lattice. -/
 theorem IsPosDef.nonempty_isometry_typeARootLattice_two (hL : L.IsPosDef) (he : L.IsEven)
     (hn : finrank ℤ L = 2) (hd : L.determinant = 3) :
     Nonempty (Isometry L (typeARootLattice 2)) := by

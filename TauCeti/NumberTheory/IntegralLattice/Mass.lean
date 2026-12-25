@@ -7,80 +7,89 @@ module
 
 public import TauCeti.NumberTheory.IntegralLattice.ProperClassNumber
 public import Mathlib.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass and the proper mass of a genus
 
-For an integral lattice `L` in a rational space `V`, the **mass** of its genus is
+For an integral lattice $`L` in a rational space $`V`, the *mass* of its genus is
 
-  `m(L) = ∑_{cls M ∈ gen L} 1 / |O(M)|`,
+  $`m(L) = \sum_{\operatorname{cls}(M) \in \operatorname{gen}(L)} 1 / |O(M)|`,
 
-the sum over the classes in the genus of `L` (`TauCeti.IntegralLattice.genusClasses`), and the
-**proper mass** is
+the sum over the classes in the genus of $`L` ({name}`TauCeti.IntegralLattice.genusClasses`), and
+the *proper mass* is
 
-  `m⁺(L) = ∑_{cls⁺ M ∈ gen L} 1 / |SO(M)|`,
+  $`m^+(L) = \sum_{\operatorname{cls}^+(M) \in \operatorname{gen}(L)} 1 / |\operatorname{SO}(M)|`,
 
 the sum over the proper classes of the lattices in the genus
-(`TauCeti.IntegralLattice.genusProperClasses`). Both are sums over finite sets when
-the genus contains finitely many classes, which holds for definite lattices
-(`TauCeti.IntegralLattice.IsPosDef.finite_genusClasses`) and in rank at most one. They are defined
-for every lattice, through `finsum`. Some of the comparison theorems, for example
-`properMass_eq_two_mul_mass` and `sum_inv_natCard_isometry_le_mass`, assume a finite genus,
-while the mass-check criterion `sum_inv_natCard_isometry_eq_mass_iff` does not. A class with
-infinite isometry group contributes `0`, because `Nat.card` of an infinite type is `0` and
-`0⁻¹ = 0`. This happens for every degenerate lattice of rank at least two, whose shears along the
-radical are isometries, and for many indefinite lattices, although some indefinite lattices (such
-as the hyperbolic plane `xy`, with four isometries) have finite isometry
+({name}`TauCeti.IntegralLattice.genusProperClasses`). Both are sums over finite sets when the genus
+contains finitely many classes, which holds for definite lattices
+({name}`TauCeti.IntegralLattice.IsPosDef.finite_genusClasses`) and in rank at most one. They are
+defined for every lattice, through {name}`finsum`. Some of the comparison theorems, for example
+{forward (full := TauCeti.IntegralLattice.properMass_eq_two_mul_mass)}`properMass_eq_two_mul_mass`
+and
+{forward (full := TauCeti.IntegralLattice.sum_inv_natCard_isometry_le_mass)}`sum_inv_natCard_isometry_le_mass`,
+assume a finite genus, while the mass-check criterion
+{forward (full := TauCeti.IntegralLattice.sum_inv_natCard_isometry_eq_mass_iff)}`sum_inv_natCard_isometry_eq_mass_iff`
+does not. A class with infinite isometry group contributes $`0`, because {name}`Nat.card` of an
+infinite type is $`0` and $`0^{-1} = 0`. This happens for every degenerate lattice of rank at least
+two, whose shears along the radical are isometries, and for many indefinite lattices, although some
+indefinite lattices (such as the hyperbolic plane $`xy`, with four isometries) have finite isometry
 groups. So the masses have their classical meaning only for definite lattices, where the isometry
 groups are always finite.
 
-In positive rank the two masses are related by `m⁺ = 2m`
-(`TauCeti.IntegralLattice.properMass_eq_two_mul_mass`). A class `cls M` of the genus either is a
-single proper class, when `M` has an improper automorphism and `|O(M)| = 2 |SO(M)|`, or splits
-into two proper classes, when `O(M) = SO(M)`; in both cases it contributes `2 / |O(M)|` to the
-proper mass. The relation fails in rank zero, where the only lattice is the zero lattice and
-`m⁺ = m = 1`. In rank one the genus of `L` is the class of `L` and `O(L) = {±1}`, so `m = 1/2` and
-`m⁺ = 1`.
+In positive rank the two masses are related by $`m^+ = 2m`
+({forward}`TauCeti.IntegralLattice.properMass_eq_two_mul_mass`). A class $`\operatorname{cls}(M)` of
+the genus either is a single proper class, when $`M` has an improper automorphism and
+$`|O(M)| = 2 |\operatorname{SO}(M)|`, or splits into two proper classes, when
+$`O(M) = \operatorname{SO}(M)`; in both cases it contributes $`2 / |O(M)|` to the proper mass. The
+relation fails in rank zero, where the only lattice is the zero lattice and $`m^+ = m = 1`. In rank
+one the genus of $`L` is the class of $`L` and $`O(L) = \{\pm 1\}`, so $`m = 1/2` and $`m^+ = 1`.
 
-Scaling the form by a nonzero integer `n` changes neither the mass nor the proper mass
-(`TauCeti.IntegralLattice.mass_smul`, `TauCeti.IntegralLattice.properMass_smul`). The lattices in
-the genus of `n • L` are exactly the scalings by `n` of the lattices in the genus of `L`, because
-the genus fixes the scale ideal, and a lattice and its scaling have the same isometries, proper
-and improper. In particular the twist `L(a)` of `L` by an integer `a > 0` has the masses of `L`;
-for `a < 0` the twist exchanges positive and negative definite genera, and the equalities persist.
+Scaling the form by a nonzero integer $`n` changes neither the mass nor the proper mass
+({forward}`TauCeti.IntegralLattice.mass_smul`, {forward}`TauCeti.IntegralLattice.properMass_smul`).
+The lattices in the genus of $`n \cdot L` are exactly the scalings by $`n` of the lattices in the
+genus of $`L`, because the genus fixes the scale ideal, and a lattice and its scaling have the same
+isometries, proper and improper. In particular the twist $`L(a)` of $`L` by an integer $`a > 0` has
+the masses of $`L`; for $`a < 0` the twist exchanges positive and negative definite genera, and the
+equalities persist.
 
-There is no product formula for the mass of an orthogonal sum: the genus of `L ⊕ M` can contain
-classes that are not orthogonal sums of classes from the genera of `L` and `M`, such as `D₁₆⁺` in
-the genus of `E₈ ⊕ E₈`.
+There is no product formula for the mass of an orthogonal sum: the genus of $`L \oplus M` can
+contain classes that are not orthogonal sums of classes from the genera of $`L` and $`M`, such as
+$`D_{16}^+` in the genus of $`E_8 \oplus E_8`.
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.mass`: the mass `m(L)` of the genus of `L`.
-* `TauCeti.IntegralLattice.properMass`: the proper mass `m⁺(L)` of the genus of `L`.
+* {forward}`TauCeti.IntegralLattice.mass`: the mass $`m(L)` of the genus of $`L`.
+* {forward}`TauCeti.IntegralLattice.properMass`: the proper mass $`m^+(L)` of the genus of $`L`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.two_mul_mass_le_classNumber`: in positive rank with finitely many
-  classes in the genus, twice the mass is at most the class number.
-* `TauCeti.IntegralLattice.properMass_eq_two_mul_mass`: in positive rank, `m⁺ = 2m`.
-* `TauCeti.IntegralLattice.mass_smul` and `TauCeti.IntegralLattice.properMass_smul`: the twist
-  `n • L` by a nonzero integer has the mass and the proper mass of `L`.
-* `TauCeti.IntegralLattice.sum_inv_natCard_isometry_le_mass` and
-  `TauCeti.IntegralLattice.sum_inv_natCard_isometry_eq_mass_iff`: pairwise non-isometric lattices
-  in a genus carry at most its mass, and, when every class has a finite isometry group, they carry
-  all of it exactly when their number is the class number, that is, in a genus with finitely many
-  classes, exactly when they represent every class.
-* `TauCeti.IntegralLattice.mass_eq_one_of_finrank_eq_zero` and
-  `TauCeti.IntegralLattice.properMass_eq_one_of_finrank_eq_zero`: in rank zero, `m = m⁺ = 1`.
-* `TauCeti.IntegralLattice.mass_eq_inv_two_of_finrank_eq_one` and
-  `TauCeti.IntegralLattice.properMass_eq_one_of_finrank_eq_one`: in rank one, `m = 1/2` and
-  `m⁺ = 1`.
+* {forward}`TauCeti.IntegralLattice.two_mul_mass_le_classNumber`: in positive rank with finitely
+  many classes in the genus, twice the mass is at most the class number.
+* {forward}`TauCeti.IntegralLattice.properMass_eq_two_mul_mass`: in positive rank, $`m^+ = 2m`.
+* {forward}`TauCeti.IntegralLattice.mass_smul` and
+  {forward}`TauCeti.IntegralLattice.properMass_smul`: the twist $`n \cdot L` by a nonzero integer
+  has the mass and the proper mass of $`L`.
+* {forward}`TauCeti.IntegralLattice.sum_inv_natCard_isometry_le_mass` and
+  {forward}`TauCeti.IntegralLattice.sum_inv_natCard_isometry_eq_mass_iff`: pairwise non-isometric
+  lattices in a genus carry at most its mass, and, when every class has a finite isometry group,
+  they carry all of it exactly when their number is the class number, that is, in a genus with
+  finitely many classes, exactly when they represent every class.
+* {forward}`TauCeti.IntegralLattice.mass_eq_one_of_finrank_eq_zero` and
+  {forward}`TauCeti.IntegralLattice.properMass_eq_one_of_finrank_eq_zero`: in rank zero,
+  $`m = m^+ = 1`.
+* {forward}`TauCeti.IntegralLattice.mass_eq_inv_two_of_finrank_eq_one` and
+  {forward}`TauCeti.IntegralLattice.properMass_eq_one_of_finrank_eq_one`: in rank one, $`m = 1/2`
+  and $`m^+ = 1`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*,
+* J. H. Conway and N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_,
   Proc. R. Soc. Lond. A 419 (1988), §2, equation (1), and §§3, 6, for the low-rank values.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §102A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §102A.
 -/
 
 public section
@@ -96,20 +105,22 @@ variable {V : Type u} {W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup 
 
 section Mass
 
-/-- The **mass** of the genus of `L`: the sum of `1 / |O(M)|` over the classes `cls M` in the genus
-of `L`. It is a finite sum when the genus contains finitely many classes.
+/-- The *mass* of the genus of {lean}`L`: the sum of $`1 / |O(M)|` over the classes
+$`\operatorname{cls}(M)` in the genus of {lean}`L`. It is a finite sum when the genus contains
+finitely many classes.
 
-Since `Nat.card` of an infinite type is `0` and `0⁻¹ = 0`, a class whose isometry group is infinite
-contributes `0`, and `finsum` makes the mass of a genus with infinitely many classes `0`. The mass
-therefore has its classical meaning only for definite lattices, where `O(M)` is finite. -/
+Since {name}`Nat.card` of an infinite type is $`0` and $`0^{-1} = 0`, a class whose isometry group
+is infinite contributes $`0`, and {name}`finsum` makes the mass of a genus with infinitely many
+classes $`0`. The mass therefore has its classical meaning only for definite lattices, where $`O(M)`
+is finite. -/
 noncomputable def mass (L : IntegralLattice V) : ℚ :=
   ∑ᶠ c ∈ L.genusClasses, ((Nat.card (Isometry c.out c.out) : ℚ))⁻¹
 
-/-- The **proper mass** of the genus of `L`: the sum of `1 / |SO(M)|` over the proper classes
-`cls⁺ M` of the lattices `M` in the genus of `L`.
+/-- The *proper mass* of the genus of {lean}`L`: the sum of $`1 / |\operatorname{SO}(M)|` over the
+proper classes $`\operatorname{cls}^+(M)` of the lattices $`M` in the genus of {lean}`L`.
 
-As for `TauCeti.IntegralLattice.mass`, a proper class whose special isometry group is infinite
-contributes `0`, and a genus with infinitely many proper classes has proper mass `0`, so the
+As for {name}`TauCeti.IntegralLattice.mass`, a proper class whose special isometry group is infinite
+contributes $`0`, and a genus with infinitely many proper classes has proper mass $`0`, so the
 proper mass has its classical meaning only for definite lattices. -/
 noncomputable def properMass (L : IntegralLattice V) : ℚ :=
   ∑ᶠ c ∈ L.genusProperClasses, ((Nat.card (specialOrthogonalGroup c.out) : ℚ))⁻¹
@@ -123,7 +134,7 @@ theorem properMass_def (L : IntegralLattice V) :
       ∑ᶠ c ∈ L.genusProperClasses, ((Nat.card (specialOrthogonalGroup c.out) : ℚ))⁻¹ :=
   (rfl)
 
-/-- **The mass is an invariant of the genus.** Lattices of the same genus have the same mass, even
+/-- *The mass is an invariant of the genus.* Lattices of the same genus have the same mass, even
 when they live in different ambient spaces. -/
 theorem SameGenus.mass_eq {M : IntegralLattice W} (h : L.SameGenus M) : L.mass = M.mass := by
   obtain ⟨f⟩ := h.nonempty_linearEquiv
@@ -134,7 +145,7 @@ theorem SameGenus.mass_eq {M : IntegralLattice W} (h : L.SameGenus M) : L.mass =
   obtain ⟨e⟩ := c.nonempty_isometry_transport_out f
   rw [((c.out.transportIsometry f).trans e).natCard_isometry_eq]
 
-/-- **The proper mass is an invariant of the genus.** Lattices of the same genus have the same
+/-- *The proper mass is an invariant of the genus.* Lattices of the same genus have the same
 proper mass, even when they live in different ambient spaces. -/
 theorem SameGenus.properMass_eq {M : IntegralLattice W} (h : L.SameGenus M) :
     L.properMass = M.properMass := by
@@ -147,9 +158,9 @@ theorem SameGenus.properMass_eq {M : IntegralLattice W} (h : L.SameGenus M) :
     rw [((d.out.transportIsometry f).trans e).natCard_specialOrthogonalGroup_eq]
 
 open scoped Pointwise in
-/-- **The mass of a twist.** Scaling the form by a nonzero integer does not change the mass: the
-classes in the genus of `n • L` are the scalings of the classes in the genus of `L`, and a lattice
-and its scaling have the same isometries. -/
+/-- *The mass of a twist.* Scaling the form by a nonzero integer does not change the mass: the
+classes in the genus of $`n \cdot L` are the scalings of the classes in the genus of {lean}`L`, and
+a lattice and its scaling have the same isometries. -/
 @[simp]
 theorem mass_smul {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) : (n • L).mass = L.mass := by
   rw [mass_def, mass_def, genusClasses_smul hn, ← Set.image_smul,
@@ -161,9 +172,9 @@ theorem mass_smul {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) : (n • L).m
   rw [e.natCard_isometry_eq, natCard_isometry_smul hn]
 
 open scoped Pointwise in
-/-- **The proper mass of a twist.** Scaling the form by a nonzero integer does not change the
-proper mass: the proper classes in the genus of `n • L` are the scalings of the proper classes in
-the genus of `L`, and a lattice and its scaling have the same proper isometries. -/
+/-- *The proper mass of a twist.* Scaling the form by a nonzero integer does not change the proper
+mass: the proper classes in the genus of $`n \cdot L` are the scalings of the proper classes in the
+genus of {lean}`L`, and a lattice and its scaling have the same proper isometries. -/
 @[simp]
 theorem properMass_smul {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) :
     (n • L).properMass = L.properMass := by
@@ -176,8 +187,9 @@ theorem properMass_smul {n : ℤ} (hn : n ≠ 0) (L : IntegralLattice V) :
     ((properIsometryClass_out (n • d)).trans hd)
   rw [e.natCard_specialOrthogonalGroup_eq, natCard_specialOrthogonalGroup_smul hn]
 
-/-- A class of the genus contributes `2 / |O(M)|` to the proper mass: it splits into
-`2 / [O(M) : SO(M)]` proper classes, each contributing `1 / |SO(M)|`. -/
+/-- A class of the genus contributes $`2 / |O(M)|` to the proper mass: it splits into
+$`2 / [O(M) : \operatorname{SO}(M)]` proper classes, each contributing
+$`1 / |\operatorname{SO}(M)|`. -/
 private theorem ncard_mul_inv_natCard_specialOrthogonalGroup (hV : 0 < finrank ℚ V)
     (c : IsometryQuotient V) :
     ((ProperIsometryQuotient.toIsometryQuotient ⁻¹' {c}).ncard : ℚ) *
@@ -193,7 +205,7 @@ private theorem ncard_mul_inv_natCard_specialOrthogonalGroup (hV : 0 < finrank �
   rw [← (specialOrthogonalGroup c.out).card_mul_index, Nat.cast_mul, ← h']
   field_simp
 
-/-- **The proper mass is twice the mass** in positive rank, for a genus with finitely many
+/-- *The proper mass is twice the mass* in positive rank, for a genus with finitely many
 classes. -/
 theorem properMass_eq_two_mul_mass (hL : L.genusClasses.Finite) (hn : 0 < finrank ℤ L) :
     L.properMass = 2 * L.mass := by
@@ -225,7 +237,7 @@ theorem properMass_eq_two_mul_mass (hL : L.genusClasses.Finite) (hn : 0 < finran
     ncard_mul_inv_natCard_specialOrthogonalGroup hV c]
 
 /-- Twice the mass of a positive-rank lattice with finitely many classes in its genus is at most
-its class number: each class has distinct isometries `id` and `-id`. -/
+its class number: each class has distinct isometries {name}`id` and $`-\operatorname{id}`. -/
 theorem two_mul_mass_le_classNumber (hgen : L.genusClasses.Finite) (hn : 0 < finrank ℤ L) :
     2 * L.mass ≤ (L.classNumber : ℚ) := by
   classical
@@ -265,14 +277,15 @@ private theorem sum_inv_natCard_isometry_eq_sum_image [DecidableEq (IsometryQuot
   obtain ⟨e⟩ := isometryClass_eq_isometryClass_iff.mp (isometryClass_out (f i).isometryClass)
   rw [Function.comp_apply, e.natCard_isometry_eq]
 
-/-- The classes of a family of lattices in the genus of `L` are classes in the genus of `L`. -/
+/-- The classes of a family of lattices in the genus of {lean}`L` are classes in the genus of
+{lean}`L`. -/
 private theorem image_isometryClass_comp_subset [DecidableEq (IsometryQuotient V)]
     (hL : L.genusClasses.Finite) (hgen : ∀ i, L.SameGenus (f i)) :
     Finset.univ.image (isometryClass ∘ f) ⊆ hL.toFinset := fun _ hc ↦ by
   obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hc
   exact hL.mem_toFinset.mpr (range_isometryClass_comp_subset hgen ⟨i, rfl⟩)
 
-/-- **Pairwise non-isometric lattices in a genus carry at most its mass**: the reciprocal orders
+/-- *Pairwise non-isometric lattices in a genus carry at most its mass*: the reciprocal orders
 of their isometry groups sum to at most the mass, for a genus with finitely many classes. -/
 theorem sum_inv_natCard_isometry_le_mass (hL : L.genusClasses.Finite)
     (hgen : ∀ i, L.SameGenus (f i)) (hf : Pairwise fun i j ↦ IsEmpty (Isometry (f i) (f j))) :
@@ -283,7 +296,7 @@ theorem sum_inv_natCard_isometry_le_mass (hL : L.genusClasses.Finite)
     fun _ _ _ ↦ by positivity
 
 /-- A positive reciprocal isometry group order: the isometry group of a lattice in the genus of
-`L` is finite and nonempty, so its order contributes a positive term. -/
+{lean}`L` is finite and nonempty, so its order contributes a positive term. -/
 private theorem inv_natCard_isometry_pos
     (hO : ∀ M : IntegralLattice V, L.SameGenus M → Finite (Isometry M M))
     {M : IntegralLattice V} (hM : L.SameGenus M) :
@@ -291,8 +304,8 @@ private theorem inv_natCard_isometry_pos
   inv_pos.mpr (Nat.cast_pos.mpr (Nat.card_pos_iff.mpr ⟨⟨Isometry.refl _⟩, hO _ hM⟩))
 
 /-- In a genus with infinitely many classes, each with a finite isometry group, a family of
-lattices in the genus has reciprocal isometry group orders summing to the mass (which is `0` by
-the `finsum` convention) exactly when the family is empty, and the class number is `0`. -/
+lattices in the genus has reciprocal isometry group orders summing to the mass (which is $`0` by
+the {name}`finsum` convention) exactly when the family is empty, and the class number is $`0`. -/
 private theorem sum_inv_natCard_isometry_eq_mass_iff_of_infinite (hL : ¬ L.genusClasses.Finite)
     (hO : ∀ M : IntegralLattice V, L.SameGenus M → Finite (Isometry M M))
     (hgen : ∀ i, L.SameGenus (f i)) :
@@ -311,12 +324,12 @@ private theorem sum_inv_natCard_isometry_eq_mass_iff_of_infinite (hL : ¬ L.genu
     · exact h.false i |>.elim
     · exact (@not_finite ι h _).elim
 
-/-- **A mass check certifies a complete set of classes.** Let each lattice in the genus of `L` have
-a finite isometry group, as for a definite lattice. Then, for pairwise non-isometric lattices in
-the genus, the reciprocal orders of their isometry groups sum to the mass exactly when their
+/-- *A mass check certifies a complete set of classes.* Let each lattice in the genus of {lean}`L`
+have a finite isometry group, as for a definite lattice. Then, for pairwise non-isometric lattices
+in the genus, the reciprocal orders of their isometry groups sum to the mass exactly when their
 number is the class number. In a genus with finitely many classes this says that they represent
 every class: a missing class would contribute a positive term. For a genus with infinitely many
-classes the mass and the class number are `0` by convention and both sides say that the family is
+classes the mass and the class number are $`0` by convention and both sides say that the family is
 empty. -/
 theorem sum_inv_natCard_isometry_eq_mass_iff
     (hO : ∀ M : IntegralLattice V, L.SameGenus M → Finite (Isometry M M))
@@ -350,26 +363,28 @@ end Family
 
 section LowRank
 
-/-- In rank zero the mass is `1`: the genus is the single class of the zero lattice, whose
+/-- In rank zero the mass is $`1`: the genus is the single class of the zero lattice, whose
 isometry group is trivial. -/
 theorem mass_eq_one_of_finrank_eq_zero (h : finrank ℤ L = 0) : L.mass = 1 := by
   have := subsingleton_of_finrank_eq_zero h
   rw [mass_def, genusClasses_eq_singleton_of_finrank_le_one (h.trans_le zero_le_one),
     finsum_mem_singleton, Nat.card_unique, Nat.cast_one, inv_one]
 
-/-- In rank zero the proper mass is `1`, so `m⁺ = 2m` fails there. -/
+/-- In rank zero the proper mass is $`1`, so $`m^+ = 2m` fails there. -/
 theorem properMass_eq_one_of_finrank_eq_zero (h : finrank ℤ L = 0) : L.properMass = 1 := by
   have := subsingleton_of_finrank_eq_zero h
   rw [properMass_def, genusProperClasses_eq_singleton_of_finrank_le_one (h.trans_le zero_le_one),
     finsum_mem_singleton, Nat.card_unique, Nat.cast_one, inv_one]
 
-/-- In rank one the mass is `1/2`: the genus is the single class of `L`, and `O(L) = {±1}`. -/
+/-- In rank one the mass is $`1/2`: the genus is the single class of {lean}`L`, and
+$`O(L) = \{\pm 1\}`.
+-/
 theorem mass_eq_inv_two_of_finrank_eq_one (h : finrank ℤ L = 1) : L.mass = 2⁻¹ := by
   obtain ⟨e⟩ := isometryClass_eq_isometryClass_iff.mp (isometryClass_out L.isometryClass)
   rw [mass_def, genusClasses_eq_singleton_of_finrank_le_one h.le, finsum_mem_singleton,
     e.natCard_isometry_eq, natCard_isometry_of_finrank_eq_one h, Nat.cast_ofNat]
 
-/-- In rank one the proper mass is `1`. -/
+/-- In rank one the proper mass is $`1`. -/
 theorem properMass_eq_one_of_finrank_eq_one (h : finrank ℤ L = 1) : L.properMass = 1 := by
   rw [properMass_eq_two_mul_mass ((genusClasses_eq_singleton_of_finrank_le_one h.le) ▸
       Set.finite_singleton _) (h ▸ one_pos), mass_eq_inv_two_of_finrank_eq_one h,

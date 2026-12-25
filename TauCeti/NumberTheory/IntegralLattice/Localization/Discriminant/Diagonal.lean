@@ -13,50 +13,57 @@ import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.NumberTheory.IntegralLattice.Localization.Discriminant.Form
 import TauCeti.NumberTheory.Padics.RatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-primary discriminant form from a diagonal Jordan form
+# The $`p`-primary discriminant form from a diagonal Jordan form
 
-Let `L` be a nondegenerate integral lattice and `p` an odd prime. The localization
-`L_p = ℤ_p ⊗[ℤ] L` has an orthogonal basis `b` with self-pairings `B(bᵢ, bᵢ) = uᵢ pᵏⁱ`, `uᵢ` a unit
-of `ℤ_p` (`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`). This
-file reads the `p`-primary component of the discriminant bilinear form `b_L` off these Jordan data:
-for integers `θᵢ ≡ uᵢ (mod pᵏⁱ)`,
+Let $`L` be a nondegenerate integral lattice and $`p` an odd prime. The localization
+$`L_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} L` has an orthogonal basis $`b` with self-pairings
+$`B(b_i, b_i) = u_i p^{ki}`, $`u_i` a unit of $`\mathbb{Z}_p`
+({name (scope := "TauCeti.NumberTheory.IntegralLattice.Diagonalization")}`TauCeti.IntegralLattice.exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`).
+This file reads the $`p`-primary component of the discriminant bilinear form $`b_L` off these Jordan
+data: for integers $`\theta_i \equiv u_i(\operatorname{mod}(p^{ki}))`,
 
-```text
+```
 (A_L)_p ≅ ⊕ᵢ q_{θᵢ}^{(p)}(pᵏⁱ)
 ```
 
-as finite bilinear modules, where `q_θ^{(p)}(pᵏ)` is Nikulin's odd cyclic generator, the group
-`ℤ/pᵏ` with pairing `b(x, y) = θxy / pᵏ`. Summands with `kᵢ = 0` are trivial, so only the
-non-unimodular Jordan constituents of `L_p` contribute. Orthogonal sums of odd cyclic generators
-are classified by their exponents and the Legendre symbols of their coefficients
-(`TauCeti.FiniteQuadraticModule.nonempty_isometry_pi_oddCyclic_iff`), which is how this
-computation feeds the description of the genus of `L` at odd primes by its discriminant form
-(Nikulin, Corollaries 1.9.4 and 1.16.3).
+as finite bilinear modules, where $`q_{\theta}^{(p)}(p^k)` is Nikulin's odd cyclic generator, the
+group $`\mathbb{Z}/p^k` with pairing $`b(x, y) = \theta x y / p^k`. Summands with $`k_i = 0` are
+trivial, so only the non-unimodular Jordan constituents of $`L_p` contribute. Orthogonal sums of odd
+cyclic generators are classified by their exponents and the Legendre symbols of their coefficients
+({name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.PiClassification")}`TauCeti.FiniteQuadraticModule.nonempty_isometry_pi_oddCyclic_iff`),
+which is how this computation feeds the description of the genus of $`L` at odd primes by its
+discriminant form (Nikulin, Corollaries 1.9.4 and 1.16.3).
 
 ## Main results
 
-* `TauCeti.IntegralLattice.nonempty_isometry_pi_oddCyclic_primaryComponent`: at an odd prime, the
-  `p`-primary component of the discriminant bilinear module of `L` is isometric to the orthogonal
-  sum of the odd cyclic generators `q_{θᵢ}^{(p)}(pᵏⁱ)` read off a diagonal Jordan form of `L_p`.
+* {forward}`TauCeti.IntegralLattice.nonempty_isometry_pi_oddCyclic_primaryComponent`: at an odd
+  prime, the $`p`-primary component of the discriminant bilinear module of $`L` is isometric to the
+  orthogonal sum of the odd cyclic generators $`q_{\theta_i}^{(p)}(p^{ki})` read off a diagonal
+  Jordan form of $`L_p`.
 
 ## Implementation notes
 
-The `p`-primary component of `A_L` is the discriminant group `(ℤ_p ⊗[ℤ] Lᵛ) / L_p` of the
-localization (`TauCeti.IntegralLattice.primaryComponentEquivLocalDiscriminantGroup`). The dual of
-`L_p` has the basis `p^{-kᵢ} bᵢ`, so the classes of these vectors generate that group, the class of
-`p^{-kᵢ} bᵢ` is killed by `pᵏⁱ`, and `B(p^{-kᵢ} bᵢ, p^{-kⱼ} bⱼ) = δᵢⱼ uᵢ p^{-kᵢ}`. Representatives
-in `Lᵛ` of these classes pair by rational numbers that differ from these values by `p`-adic
-integers, and a rational number with `p`-power denominator that is a `p`-adic integer is an
-integer (`Padic.addCircle_coe_eq_coe_of_eq_add_algebraMap`), so the classes pair to
-`δᵢⱼ θᵢ / pᵏⁱ` in `ℚ/ℤ`.
+The $`p`-primary component of $`A_L` is the discriminant group
+$`(\mathbb{Z}_p \otimes_{\mathbb{Z}} L^v) / L_p` of the localization
+({name}`TauCeti.IntegralLattice.primaryComponentEquivLocalDiscriminantGroup`). The dual of $`L_p`
+has the basis $`p^{-k_i} b_i`, so the classes of these vectors generate that group, the class of
+$`p^{-k_i} b_i` is killed by $`p^{ki}`, and
+$`B(p^{-k_i} b_i, p^{-k_j} b_j) = \delta_{ij} u_i p^{-k_i}`. Representatives in $`L^v` of these
+classes pair by rational numbers that differ from these values by $`p`-adic integers, and a rational
+number with $`p`-power denominator that is a $`p`-adic integer is an integer
+({name}`Padic.addCircle_coe_eq_coe_of_eq_add_algebraMap`), so the classes pair to
+$`\delta_{ij} \theta_i / p^{ki}` in $`\mathbb{Q}/\mathbb{Z}`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.8 and
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.8 and
   Corollaries 1.9.4 and 1.16.3.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -69,10 +76,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V} [L.
   {p : ℕ} [Fact p.Prime] {ι : Type*} {b : Basis ι ℤ_[p] (L.LocalCarrier p)} {u : ι → ℤ_[p]ˣ}
   {k : ι → ℕ}
 
-/-! ### The dual basis vectors `p^{-kᵢ} bᵢ` -/
+/-! ### The dual basis vectors $`p^{-k_i} b_i` -/
 
-/-- For a diagonal Jordan form `B(bᵢ, bᵢ) = uᵢ pᵏⁱ`, the vector `p^{-kᵢ} bᵢ` of the completed
-rational space lies in the localized dual. -/
+/-- For a diagonal Jordan form $`B(b_i, b_i) = u_i p^{ki}`, the vector $`p^{-k_i} b_i` of the
+completed rational space lies in the localized dual. -/
 private theorem exists_localizationDualToCompletion_eq
     (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i) (i : ι) :
@@ -90,7 +97,7 @@ private theorem exists_localizationDualToCompletion_eq
 
 variable {y : ι → L.LocalDualCarrier p}
 
-/-- The dual vector `p^{-kᵢ} bᵢ` pairs with `bⱼ` to `δᵢⱼ uᵢ`. -/
+/-- The dual vector $`p^{-k_i} b_i` pairs with $`b_j` to $`\delta_{ij} u_i`. -/
 private theorem localDualPairingEquiv_basis [DecidableEq ι]
     (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i)
@@ -109,7 +116,7 @@ private theorem localDualPairingEquiv_basis [DecidableEq ι]
   · simp [LinearMap.BilinForm.iIsOrtho_def.mp hb i j hij]
 
 omit [L.IsNondegenerate] in
-/-- `pᵏⁱ` times the dual vector `p^{-kᵢ} bᵢ` is `bᵢ`. -/
+/-- $`p^{ki}` times the dual vector $`p^{-k_i} b_i` is $`b_i`. -/
 private theorem pow_nsmul_eq_localCarrierToDual
     (hy : ∀ i, L.localizationDualToCompletion p (y i) =
       ((p : ℚ_[p]) ^ k i)⁻¹ • L.localizationToCompletion p (b i)) (i : ι) :
@@ -120,7 +127,7 @@ private theorem pow_nsmul_eq_localCarrierToDual
     ← Nat.cast_smul_eq_nsmul ℚ_[p], smul_smul, Nat.cast_pow, mul_inv_cancel₀ (pow_ne_zero _ hp),
     one_smul]
 
-/-- The classes of the dual vectors `p^{-kᵢ} bᵢ` generate the discriminant group of `L_p`. -/
+/-- The classes of the dual vectors $`p^{-k_i} b_i` generate the discriminant group of $`L_p`. -/
 private theorem exists_mk_eq_sum_nsmul [Fintype ι] (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i)
     (hy : ∀ i, L.localizationDualToCompletion p (y i) =
@@ -151,8 +158,9 @@ private theorem exists_mk_eq_sum_nsmul [Fintype ι] (hb : (L.localIntegralForm p
     Submodule.Quotient.mk_smul _ (t i), h0, smul_zero, add_zero, Nat.cast_smul_eq_nsmul,
     Submodule.Quotient.mk_smul]
 
-/-- The completed pairing of the dual vectors `p^{-kᵢ} bᵢ` and `p^{-kⱼ} bⱼ` is `δᵢⱼ θᵢ / pᵏⁱ` up to
-a `p`-adic integer, for `θᵢ ≡ uᵢ (mod pᵏⁱ)`. -/
+/-- The completed pairing of the dual vectors $`p^{-k_i} b_i` and $`p^{-k_j} b_j` is
+$`\delta_{ij} \theta_i / p^{ki}` up to a {lean}`p`-adic integer, for
+$`\theta_i \equiv u_i(\operatorname{mod}(p^{ki}))`. -/
 private theorem exists_completedRationalForm_eq_add_algebraMap [DecidableEq ι]
     (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i)
@@ -176,9 +184,9 @@ private theorem exists_completedRationalForm_eq_add_algebraMap [DecidableEq ι]
     ring
   · exact ⟨0, by simp⟩
 
-/-! ### The classes of the dual basis vectors in `A_L` -/
+/-! ### The classes of the dual basis vectors in $`A_L` -/
 
-/-- The `p`-primary class of the dual vector `p^{-kᵢ} bᵢ` is killed by `pᵏⁱ`. -/
+/-- The {lean}`p`-primary class of the dual vector $`p^{-k_i} b_i` is killed by $`p^{ki}`. -/
 private theorem pow_nsmul_symm_mk_eq_zero
     (hy : ∀ i, L.localizationDualToCompletion p (y i) =
       ((p : ℚ_[p]) ^ k i)⁻¹ • L.localizationToCompletion p (b i)) (i : ι) :
@@ -187,7 +195,8 @@ private theorem pow_nsmul_symm_mk_eq_zero
   rw [← map_nsmul, ← Submodule.Quotient.mk_smul, pow_nsmul_eq_localCarrierToDual hy,
     (Submodule.Quotient.mk_eq_zero _).mpr (LinearMap.mem_range_self _ (b i)), map_zero]
 
-/-- The `p`-primary classes of the dual vectors `p^{-kᵢ} bᵢ` pair to `δᵢⱼ θᵢ / pᵏⁱ` in `ℚ/ℤ`. -/
+/-- The {lean}`p`-primary classes of the dual vectors $`p^{-k_i} b_i` pair to
+$`\delta_{ij} \theta_i / p^{ki}` in $`\mathbb{Q}/\mathbb{Z}`. -/
 private theorem discriminantPairing_symm_mk [DecidableEq ι]
     (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i)
@@ -229,8 +238,8 @@ private theorem discriminantPairing_symm_mk [DecidableEq ι]
   · push_cast
     linear_combination -hn
 
-/-- Integer combinations of the classes of the dual vectors `p^{-kᵢ} bᵢ` pair like vectors of the
-orthogonal sum of the cyclic forms `θᵢ xy / pᵏⁱ`. -/
+/-- Integer combinations of the classes of the dual vectors $`p^{-k_i} b_i` pair like vectors of the
+orthogonal sum of the cyclic forms $`\theta_i xy / p^{ki}`. -/
 private theorem discriminantPairing_sum_zsmul [Fintype ι]
     (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i)
@@ -252,11 +261,11 @@ private theorem discriminantPairing_sum_zsmul [Fintype ι]
   congr 1
   ring
 
-/-! ### The `p`-primary discriminant form -/
+/-! ### The $`p`-primary discriminant form -/
 
 omit [L.IsNondegenerate] in
-/-- The orthogonal sum of the odd cyclic generators `q_{θᵢ}^{(p)}(pᵏⁱ)` is nondegenerate when each
-`θᵢ` is congruent modulo `pᵏⁱ` to a unit of `ℤ_p`. -/
+/-- The orthogonal sum of the odd cyclic generators $`q_{\theta_i}^{(p)}(p^{ki})` is nondegenerate
+when each $`\theta_i` is congruent modulo $`p^{ki}` to a unit of $`\mathbb{Z}_p`. -/
 private theorem isNondegenerate_pi_oddCyclic [Fintype ι] (hp : Odd p) {θ : ι → ℤ}
     (hθ : ∀ i, (p : ℤ_[p]) ^ k i ∣ u i - θ i) :
     (FiniteQuadraticModule.pi fun i ↦
@@ -275,11 +284,12 @@ private theorem isNondegenerate_pi_oddCyclic [Fintype ι] (hp : Odd p) {θ : ι 
     simpa using ((dvd_pow_self _ hk.ne').trans (hθ i)).add hθp
   exact ((PadicInt.norm_lt_one_iff_dvd _).mpr hup).ne (PadicInt.isUnit_iff.mp (u i).isUnit)
 
-/-- **The `p`-primary discriminant form from a diagonal Jordan form.** Let `p` be an odd prime and
-let `b` be an orthogonal basis of the localization `L_p` with `B(bᵢ, bᵢ) = uᵢ pᵏⁱ`, `uᵢ` a unit
-of `ℤ_p`. For integers `θᵢ ≡ uᵢ (mod pᵏⁱ)`, the `p`-primary component of the discriminant
-bilinear module of `L` is isometric to the orthogonal sum of Nikulin's odd cyclic generators
-`q_{θᵢ}^{(p)}(pᵏⁱ)`. -/
+/-- *The {lean}`p`-primary discriminant form from a diagonal Jordan form.* Let {lean}`p` be an odd
+prime and let {lean}`b` be an orthogonal basis of the localization $`L_p` with
+$`B(b_i, b_i) = u_i p^{ki}`, $`u_i` a unit of $`\mathbb{Z}_p`. For integers
+$`\theta_i \equiv u_i(\operatorname{mod}(p^{ki}))`, the {lean}`p`-primary component of the
+discriminant bilinear module of {lean}`L` is isometric to the orthogonal sum of Nikulin's odd cyclic
+generators $`q_{\theta_i}^{(p)}(p^{ki})`. -/
 theorem nonempty_isometry_pi_oddCyclic_primaryComponent [Fintype ι] (hp : Odd p)
     (hb : (L.localIntegralForm p).iIsOrtho b)
     (hbu : ∀ i, L.localIntegralForm p (b i) (b i) = u i * (p : ℤ_[p]) ^ k i)

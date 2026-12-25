@@ -9,74 +9,90 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector.Parabolic
 import TauCeti.GroupTheory.Coxeter.LongestElement
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Chamber
 import TauCeti.LinearAlgebra.RootSystem.Weyl.ParabolicQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomological weight dictionary of higher Coleman theory
 
-Let `G` be a reductive group with a Borel subgroup `B ⊆ P` inside the parabolic subgroup `P` of a
-Hodge cocharacter, with Levi subgroup `M` and Weyl group `W_M ⊆ W`, and let `w₀,M` be the longest
-element of `W_M`. The strata of the flag variety relevant to higher Hida and Coleman theory are
-indexed by Kostant's representatives `^MW`, the minimal elements of the cosets `W_M w`. To an
-automorphic vector bundle of `M`-dominant weight `κ` and a stratum `w`, Boxer and Pilloni attach a
-weight `ν_w(κ)` of the torus, and conversely; and coherent Serre duality replaces `κ` by a dual
-weight `κ^∨`. In the root datum of `G`, with `ρ` the half-sum of the positive roots and `2ρ_nc`
-the sum of the roots of the unipotent radical of `P`:
+Let $`G` be a reductive group with a Borel subgroup $`B \subseteq P` inside the parabolic subgroup
+$`P` of a Hodge cocharacter, with Levi subgroup $`M` and Weyl group $`W_M \subseteq W`, and let
+$`w_0,M` be the longest element of $`W_M`. The strata of the flag variety relevant to higher Hida
+and Coleman theory are indexed by Kostant's representatives $`{}^M W`, the minimal elements of the
+cosets $`W_M w`. To an automorphic vector bundle of $`M`-dominant weight $`\kappa` and a stratum
+$`w`, Boxer and Pilloni attach a weight $`\nu_w(\kappa)` of the torus, and conversely; and coherent
+Serre duality replaces $`\kappa` by a dual weight $`\kappa^\vee`. In the root datum of $`G`, with
+$`\rho` the half-sum of the positive roots and $`2\rho_{nc}` the sum of the roots of the unipotent
+radical of $`P`:
 
-* `ν_w(κ) = -w⁻¹ w₀,M (κ + ρ) - ρ` (`TauCeti.stratumTorusWeight`);
-* `κ_w(ν) = -w₀,M w (ν + ρ) - ρ` (`TauCeti.stratumBundleWeight`);
-* `κ^∨ = -w₀,M κ - 2ρ_nc` (`TauCeti.serreDualWeight`);
-* the strata compatible with `κ` for the two cohomology theories with supports,
-  `C_κ⁺ = {w ∈ ^MW | -w⁻¹ w₀,M (κ + ρ) is dominant}` (`TauCeti.plusCompatibleStrata`) and
-  `C_κ⁻ = {w ∈ ^MW | w⁻¹ (κ + ρ) is dominant}` (`TauCeti.minusCompatibleStrata`).
+* $`\nu_w(\kappa) = -w^{-1} w_0,M (\kappa + \rho) - \rho` ({forward}`TauCeti.stratumTorusWeight`);
+* $`\kappa_w(\nu) = -w_0,M w (\nu + \rho) - \rho` ({forward}`TauCeti.stratumBundleWeight`);
+* $`\kappa^\vee = -w_0,M \kappa - 2\rho_{nc}` ({forward}`TauCeti.serreDualWeight`);
+* the strata compatible with $`\kappa` for the two cohomology theories with supports,
+  $`C_{\kappa}^+ = \{w \in {}^M W \mid -w^{-1} w_0,M (\kappa + \rho) \text{ is dominant}\}`
+  ({forward}`TauCeti.plusCompatibleStrata`) and
+  $`C_{\kappa}^- = \{w \in {}^M W \mid w^{-1} (\kappa + \rho) \text{ is dominant}\}`
+  ({forward}`TauCeti.minusCompatibleStrata`).
 
-The parabolic is encoded by its set `J` of simple roots and `W_M` by the standard parabolic
-subgroup `(weylCoxeterSystem P b).parabolic J`; Kostant's representatives `w` of the cosets
-`W_M w` are the `w` with `IsMinimalCosetRep J w⁻¹`.
+The parabolic is encoded by its set $`J` of simple roots and $`W_M` by the standard parabolic
+subgroup {name}`CoxeterSystem.parabolic` of $`J` in the Coxeter system
+{name}`TauCeti.weylCoxeterSystem` of $`P` and $`b`; Kostant's representatives $`w` of the cosets
+$`W_M w` are the $`w` for which $`w^{-1}` is a minimal coset representative for $`J`
+({name}`CoxeterSystem.IsMinimalCosetRep`).
 
 The main results are:
 
-* `ν_w` and `κ_w` are mutually inverse (`TauCeti.stratumTorusWeight_stratumBundleWeight`,
-  `TauCeti.stratumBundleWeight_stratumTorusWeight`), and `w ∈ C_κ⁺` exactly when
-  `ν_w(κ) + ρ` is dominant (`TauCeti.mem_plusCompatibleStrata_iff_stratumTorusWeight`). For two
-  strata, `ν_w(κ) - ν_{w'}(κ) = x - w'⁻¹ w x` with `x = -w⁻¹ w₀,M (κ + ρ)`
-  (`TauCeti.stratumTorusWeight_sub_stratumTorusWeight`).
-* `κ^∨ + ρ = -w₀,M (κ + ρ)` (`TauCeti.serreDualWeight_add_weylVector`), because `w₀,M` negates
-  the positive roots of `M` and permutes the others, so `w₀,M ρ = 2ρ_nc - ρ`
-  (`TauCeti.smul_weylVector_eq_twoParabolicWeylVector_sub`). Hence **Serre duality is an
-  involution exchanging the two theories**: `(κ^∨)^∨ = κ`
-  (`TauCeti.serreDualWeight_serreDualWeight`,
-  `TauCeti.serreDualWeight_serreDualWeight_of_forall_length_le`), and `C_{κ^∨}⁺ = C_κ⁻`,
-  `C_{κ^∨}⁻ = C_κ⁺`
-  (`TauCeti.plusCompatibleStrata_serreDualWeight`,
-  `TauCeti.minusCompatibleStrata_serreDualWeight`).
-* **A regular `κ + ρ` has at most one compatible stratum** for each theory
-  (`TauCeti.plusCompatibleStrata_subsingleton`, `TauCeti.minusCompatibleStrata_subsingleton`),
-  since the Weyl group acts freely on regular weights; a singular one may have several.
-* **The Kostant involution `w ↦ w₀,M w w₀` exchanges the two theories at a fixed weight**, for `w₀`
-  the longest element of `W`: `w₀,M w w₀ ∈ C_κ⁺` exactly when `w ∈ C_κ⁻`
-  (`TauCeti.mul_mul_longestElement_mem_plusCompatibleStrata_iff`). It sends `ℓ(w)` to
-  `d - ℓ(w)` (`TauCeti.length_mul_mul_longestElement_add_length`), where `d = |Φ_u|` is the
-  dimension of the flag variety `G / P`, so for a regular
-  `κ + ρ` the compatible strata `w⁺ ∈ C_κ⁺` and `w⁻ ∈ C_κ⁻` have `ℓ(w⁺) + ℓ(w⁻) = d`
-  (`TauCeti.length_add_length_eq_ncard_unipotentRoots`): the degree `ℓ⁺(w⁺) = ℓ(w⁺)` of the `+`
-  theory equals the degree `ℓ⁻(w⁻) = d - ℓ(w⁻)` of the `-` theory.
-* **Compatible strata exist** when `κ + ρ` is strictly dominant for `M`, in particular when `κ` is
-  `M`-dominant: then the minimality condition in `C_κ^±` is automatic
-  (`TauCeti.mem_minusCompatibleStrata_iff_of_forall_coroot'_pos`,
-  `TauCeti.mem_plusCompatibleStrata_iff_of_forall_coroot'_pos`), and moving `κ + ρ` into the
-  dominant chamber produces a compatible stratum (`TauCeti.minusCompatibleStrata_nonempty`,
-  `TauCeti.plusCompatibleStrata_nonempty`). If moreover `κ + ρ` is regular, there is exactly one
-  (`TauCeti.exists_minusCompatibleStrata_eq_singleton`,
-  `TauCeti.exists_plusCompatibleStrata_eq_singleton`).
+* $`\nu_w` and $`\kappa_w` are mutually inverse
+  ({forward}`TauCeti.stratumTorusWeight_stratumBundleWeight`,
+  {forward}`TauCeti.stratumBundleWeight_stratumTorusWeight`), and $`w \in C_{\kappa}^+` exactly when
+  $`\nu_w(\kappa) + \rho` is dominant
+  ({forward}`TauCeti.mem_plusCompatibleStrata_iff_stratumTorusWeight`). For two strata,
+  $`\nu_w(\kappa) - \nu_{w'}(\kappa) = x - w'^{-1} w x` with $`x = -w^{-1} w_0,M (\kappa + \rho)`
+  ({forward}`TauCeti.stratumTorusWeight_sub_stratumTorusWeight`).
+* $`\kappa^\vee + \rho = -w_0,M (\kappa + \rho)`
+  ({forward}`TauCeti.serreDualWeight_add_weylVector`), because $`w_0,M` negates the positive roots
+  of $`M` and permutes the others, so $`w_0,M \rho = 2\rho_{nc} - \rho`
+  ({name}`TauCeti.smul_weylVector_eq_twoParabolicWeylVector_sub`). Hence *Serre duality is an
+  involution exchanging the two theories*: $`(\kappa^\vee)^\vee = \kappa`
+  ({forward}`TauCeti.serreDualWeight_serreDualWeight`,
+  {forward}`TauCeti.serreDualWeight_serreDualWeight_of_forall_length_le`), and
+  $`C_{\kappa^\vee}^+ = C_{\kappa}^-`, $`C_{\kappa^\vee}^- = C_{\kappa}^+`
+  ({forward}`TauCeti.plusCompatibleStrata_serreDualWeight`,
+  {forward}`TauCeti.minusCompatibleStrata_serreDualWeight`).
+* *A regular $`\kappa + \rho` has at most one compatible stratum* for each theory
+  ({forward}`TauCeti.plusCompatibleStrata_subsingleton`,
+  {forward}`TauCeti.minusCompatibleStrata_subsingleton`), since the Weyl group acts freely on
+  regular weights; a singular one may have several.
+* *The Kostant involution $`w \mapsto w_0,M w w_0` exchanges the two theories at a fixed weight*,
+  for $`w_0` the longest element of $`W`: $`w_0,M w w_0 \in C_{\kappa}^+` exactly when
+  $`w \in C_{\kappa}^-` ({forward}`TauCeti.mul_mul_longestElement_mem_plusCompatibleStrata_iff`). It
+  sends $`\mathcal{l}(w)` to $`d - \mathcal{l}(w)`
+  ({name}`TauCeti.length_mul_mul_longestElement_add_length`), where $`d = |\Phi_u|` is the dimension
+  of the flag variety $`G / P`, so for a regular $`\kappa + \rho` the compatible strata
+  $`w^+ \in C_{\kappa}^+` and $`w^- \in C_{\kappa}^-` have
+  $`\mathcal{l}(w^+) + \mathcal{l}(w^-) = d`
+  ({forward}`TauCeti.length_add_length_eq_ncard_unipotentRoots`): the degree
+  $`\mathcal{l}^+(w^+) = \mathcal{l}(w^+)` of the $`+` theory equals the degree
+  $`\mathcal{l}^-(w^-) = d - \mathcal{l}(w^-)` of the $`-` theory.
+* *Compatible strata exist* when $`\kappa + \rho` is strictly dominant for $`M`, in particular when
+  $`\kappa` is $`M`-dominant: then the minimality condition in $`C_{\kappa}^{\pm}` is automatic
+  ({forward}`TauCeti.mem_minusCompatibleStrata_iff_of_forall_coroot'_pos`,
+  {forward}`TauCeti.mem_plusCompatibleStrata_iff_of_forall_coroot'_pos`), and moving
+  $`\kappa + \rho` into the dominant chamber produces a compatible stratum
+  ({forward}`TauCeti.minusCompatibleStrata_nonempty`,
+  {forward}`TauCeti.plusCompatibleStrata_nonempty`). If moreover $`\kappa + \rho` is regular, there
+  is exactly one ({forward}`TauCeti.exists_minusCompatibleStrata_eq_singleton`,
+  {forward}`TauCeti.exists_plusCompatibleStrata_eq_singleton`).
 
-The formulas are stated on the real (or rational) weight space `M` of the root datum, where `ρ`
+The formulas are stated on the real (or rational) weight space $`M` of the root datum, where $`\rho`
 lives; on the character lattice they agree with the lattice formulas of Boxer–Pilloni, the
-differences `w ρ - ρ` and `2ρ_nc` being sums of roots.
+differences $`w \rho - \rho` and $`2\rho_{nc}` being sums of roots.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, §§1.1–1.3, §4.1, §5.11 and §6.5.4.
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §1.3.
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, §§1.1–1.3, §4.1, §5.11 and §6.5.4.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §1.3.
 -/
 
 public section
@@ -97,13 +113,14 @@ section Weights
 
 variable [Invertible (2 : R)]
 
-/-- The torus weight `ν_w(κ) = -w⁻¹ w₀,M (κ + ρ) - ρ` attached to a bundle weight `κ` on the
-stratum `w`, for `w₀` the longest element of the Levi Weyl group. -/
+/-- The torus weight $`\nu_w(\kappa) = -w^{-1} w_0,M (\kappa + \rho) - \rho` attached to a bundle
+weight {lean}`κ` on the stratum {lean}`w`, for {lean}`w₀` the longest element of the Levi Weyl
+group. -/
 noncomputable def stratumTorusWeight (w₀ w : P.weylGroup) (κ : M) : M :=
   -((w⁻¹ * w₀) • (κ + weylVector P b)) - weylVector P b
 
-/-- The bundle weight `κ_w(ν) = -w₀,M w (ν + ρ) - ρ` attached to a torus weight `ν` on the
-stratum `w`, for `w₀` the longest element of the Levi Weyl group. -/
+/-- The bundle weight $`\kappa_w(\nu) = -w_0,M w (\nu + \rho) - \rho` attached to a torus weight
+{lean}`ν` on the stratum {lean}`w`, for {lean}`w₀` the longest element of the Levi Weyl group. -/
 noncomputable def stratumBundleWeight (w₀ w : P.weylGroup) (ν : M) : M :=
   -((w₀ * w) • (ν + weylVector P b)) - weylVector P b
 
@@ -117,14 +134,14 @@ lemma stratumBundleWeight_def (ν : M) :
     stratumBundleWeight P b w₀ w ν = -((w₀ * w) • (ν + weylVector P b)) - weylVector P b :=
   (rfl)
 
-/-- The `ρ`-shift of `ν_w(κ)` is `-w⁻¹ w₀,M (κ + ρ)`. -/
+/-- The $`\rho`-shift of $`\nu_w(\kappa)` is $`-w^{-1} w_0,M (\kappa + \rho)`. -/
 @[simp]
 theorem stratumTorusWeight_add_weylVector (κ : M) :
     stratumTorusWeight P b w₀ w κ + weylVector P b = -((w⁻¹ * w₀) • (κ + weylVector P b)) := by
   rw [stratumTorusWeight_def, sub_add_cancel]
 
-/-- **The difference of the torus weights of two strata** is `x - w'⁻¹ w x` for
-`x = -w⁻¹ w₀,M (κ + ρ)`, the `ρ`-shift of `ν_w(κ)`. -/
+/-- *The difference of the torus weights of two strata* is $`x - w'^{-1} w x` for
+$`x = -w^{-1} w_0,M (\kappa + \rho)`, the $`\rho`-shift of $`\nu_w(\kappa)`. -/
 theorem stratumTorusWeight_sub_stratumTorusWeight (w' : P.weylGroup) (κ : M) :
     stratumTorusWeight P b w₀ w κ - stratumTorusWeight P b w₀ w' κ =
       -((w⁻¹ * w₀) • (κ + weylVector P b)) -
@@ -132,20 +149,20 @@ theorem stratumTorusWeight_sub_stratumTorusWeight (w' : P.weylGroup) (κ : M) :
   rw [← add_sub_add_right_eq_sub _ _ (weylVector P b), stratumTorusWeight_add_weylVector,
     stratumTorusWeight_add_weylVector, smul_neg, smul_smul, mul_assoc, mul_inv_cancel_left]
 
-/-- The `ρ`-shift of `κ_w(ν)` is `-w₀,M w (ν + ρ)`. -/
+/-- The $`\rho`-shift of $`\kappa_w(\nu)` is $`-w_0,M w (\nu + \rho)`. -/
 @[simp]
 theorem stratumBundleWeight_add_weylVector (ν : M) :
     stratumBundleWeight P b w₀ w ν + weylVector P b = -((w₀ * w) • (ν + weylVector P b)) := by
   rw [stratumBundleWeight_def, sub_add_cancel]
 
-/-- **`ν_w` inverts `κ_w`**, for an involution `w₀`. -/
+/-- *$`\nu_w` inverts $`\kappa_w`*, for an involution {lean}`w₀`. -/
 @[simp]
 theorem stratumTorusWeight_stratumBundleWeight (h₀ : w₀ * w₀ = 1) (ν : M) :
     stratumTorusWeight P b w₀ w (stratumBundleWeight P b w₀ w ν) = ν := by
   have h₀' (v : P.weylGroup) : w₀ * (w₀ * v) = v := by rw [← mul_assoc, h₀, one_mul]
   simp [stratumTorusWeight_def, smul_smul, mul_assoc, h₀']
 
-/-- **`κ_w` inverts `ν_w`**, for an involution `w₀`. -/
+/-- *$`\kappa_w` inverts $`\nu_w`*, for an involution {lean}`w₀`. -/
 @[simp]
 theorem stratumBundleWeight_stratumTorusWeight (h₀ : w₀ * w₀ = 1) (κ : M) :
     stratumBundleWeight P b w₀ w (stratumTorusWeight P b w₀ w κ) = κ := by
@@ -159,10 +176,11 @@ section SerreDual
 
 variable (J : Set b.support)
 
-/-- The **Serre dual weight** `κ^∨ = -w₀,M κ - 2ρ_nc` of a bundle weight `κ`, for `w₀` the longest
-element of the Weyl group of the Levi subgroup of `J`. On a Shimura variety with Hodge parabolic
-`P_J`, whose canonical bundle has weight `-2ρ_nc`, coherent Serre duality pairs the cohomology of
-the automorphic bundle of weight `κ` with that of weight `κ^∨`. -/
+/-- The *Serre dual weight* $`\kappa^\vee = -w_0,M \kappa - 2\rho_{nc}` of a bundle weight
+{lean}`κ`, for {lean}`w₀` the longest element of the Weyl group of the Levi subgroup of {lean}`J`.
+On a Shimura variety with Hodge parabolic $`P_J`, whose canonical bundle has weight $`-2\rho_{nc}`,
+coherent Serre duality pairs the cohomology of the automorphic bundle of weight {lean}`κ` with that
+of weight $`\kappa^\vee`. -/
 noncomputable def serreDualWeight (w₀ : P.weylGroup) (κ : M) : M :=
   -(w₀ • κ) - twoParabolicWeylVector P b J
 
@@ -174,7 +192,7 @@ lemma serreDualWeight_def (κ : M) :
 
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced]
 
-/-- **Serre duality is an involution**: `(κ^∨)^∨ = κ`. -/
+/-- *Serre duality is an involution*: $`(\kappa^\vee)^\vee = \kappa`. -/
 @[simp]
 theorem serreDualWeight_serreDualWeight (hw₀ : w₀ ∈ (weylCoxeterSystem P b).parabolic J)
     (h₀ : w₀ * w₀ = 1) (κ : M) :
@@ -186,8 +204,8 @@ variable (hw₀ : w₀ ∈ (weylCoxeterSystem P b).parabolic J)
     (weylCoxeterSystem P b).length v ≤ (weylCoxeterSystem P b).length w₀)
 
 include hw₀ hmax in
-/-- **Serre duality is an involution** when `w₀` is the longest element of the Levi Weyl group
-`W_M`: `(κ^∨)^∨ = κ`. -/
+/-- *Serre duality is an involution* when {lean}`w₀` is the longest element of the Levi Weyl group
+$`W_M`: $`(\kappa^\vee)^\vee = \kappa`. -/
 theorem serreDualWeight_serreDualWeight_of_forall_length_le (κ : M) :
     serreDualWeight P b J w₀ (serreDualWeight P b J w₀ κ) = κ :=
   serreDualWeight_serreDualWeight hw₀
@@ -196,14 +214,16 @@ theorem serreDualWeight_serreDualWeight_of_forall_length_le (κ : M) :
 variable [Invertible (2 : R)]
 
 include hw₀ hmax in
-/-- **The `ρ`-shift of the Serre dual weight** is `κ^∨ + ρ = -w₀,M (κ + ρ)`. -/
+/-- *The $`\rho`-shift of the Serre dual weight* is $`\kappa^\vee + \rho = -w_0,M (\kappa + \rho)`.
+-/
 theorem serreDualWeight_add_weylVector (κ : M) :
     serreDualWeight P b J w₀ κ + weylVector P b = -(w₀ • (κ + weylVector P b)) := by
   rw [serreDualWeight_def, smul_add, smul_weylVector_eq_twoParabolicWeylVector_sub hw₀ hmax]
   abel
 
 include hw₀ hmax in
-/-- The torus weight of the Serre dual weight on a stratum `w` is `w⁻¹ (κ + ρ) - ρ`. -/
+/-- The torus weight of the Serre dual weight on a stratum {lean}`w` is
+$`w^{-1} (\kappa + \rho) - \rho`. -/
 theorem stratumTorusWeight_serreDualWeight (w : P.weylGroup) (κ : M) :
     stratumTorusWeight P b w₀ w (serreDualWeight P b J w₀ κ) =
       w⁻¹ • (κ + weylVector P b) - weylVector P b := by
@@ -219,16 +239,19 @@ section Compatible
 variable [Invertible (2 : R)] [LinearOrder R] [IsStrictOrderedRing R] [P.IsCrystallographic]
   [P.IsReduced] (J : Set b.support)
 
-/-- The strata `C_κ⁺ = {w ∈ ^MW | -w⁻¹ w₀,M (κ + ρ) is dominant}` **compatible with `κ`** for
-cohomology with the `+` supports, where `^MW` is the set of minimal representatives `w` of the
-cosets `W_M w` of the Weyl group of the Levi subgroup of `J`. -/
+/-- The strata
+$`C_{\kappa}^+ = \{w \in {}^M W \mid -w^{-1} w_0,M (\kappa + \rho) \text{ is dominant}\}`
+*compatible with {lean}`κ`* for cohomology with the $`+` supports, where $`{}^M W` is the set of
+minimal representatives $`w` of the cosets $`W_M w` of the Weyl group of the Levi subgroup of
+{lean}`J`. -/
 def plusCompatibleStrata (w₀ : P.weylGroup) (κ : M) : Set P.weylGroup :=
   {w | (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹ ∧
     -((w⁻¹ * w₀) • (κ + weylVector P b)) ∈ dominantChamber P b}
 
-/-- The strata `C_κ⁻ = {w ∈ ^MW | w⁻¹ (κ + ρ) is dominant}` **compatible with `κ`** for cohomology
-with the `-` supports, where `^MW` is the set of minimal representatives `w` of the cosets `W_M w`
-of the Weyl group of the Levi subgroup of `J`. -/
+/-- The strata $`C_{\kappa}^- = \{w \in {}^M W \mid w^{-1} (\kappa + \rho) \text{ is dominant}\}`
+*compatible with {lean}`κ`* for cohomology with the $`-` supports, where $`{}^M W` is the set of
+minimal representatives $`w` of the cosets $`W_M w` of the Weyl group of the Levi subgroup of
+{lean}`J`. -/
 def minusCompatibleStrata (κ : M) : Set P.weylGroup :=
   {w | (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹ ∧
     w⁻¹ • (κ + weylVector P b) ∈ dominantChamber P b}
@@ -247,20 +270,22 @@ lemma mem_minusCompatibleStrata :
       w⁻¹ • (κ + weylVector P b) ∈ dominantChamber P b :=
   Iff.rfl
 
-/-- **The compatibility test reads off the torus weight**: `w ∈ C_κ⁺` exactly when `w ∈ ^MW` and
-`ν_w(κ) + ρ` is dominant. -/
+/-- *The compatibility test reads off the torus weight*: $`w \in C_{\kappa}^+` exactly when
+$`w \in {}^M W` and $`\nu_w(\kappa) + \rho` is dominant. -/
 theorem mem_plusCompatibleStrata_iff_stratumTorusWeight :
     w ∈ plusCompatibleStrata P b J w₀ κ ↔ (weylCoxeterSystem P b).IsMinimalCosetRep J w⁻¹ ∧
       stratumTorusWeight P b w₀ w κ + weylVector P b ∈ dominantChamber P b := by
   rw [stratumTorusWeight_add_weylVector, mem_plusCompatibleStrata]
 
-/-- **A regular `κ + ρ` has at most one stratum compatible with `κ` for the `-` supports.** -/
+/-- *A regular $`\kappa + \rho` has at most one stratum compatible with {lean}`κ` for the $`-`
+supports.* -/
 theorem minusCompatibleStrata_subsingleton [P.flip.IsReduced]
     (hκ : IsRegularWeight P (κ + weylVector P b)) :
     (minusCompatibleStrata P b J κ).Subsingleton := fun _ hw _ hw' ↦
   inv_injective (eq_of_smul_mem_dominantChamber_of_isRegularWeight P b hκ hw.2 hw'.2)
 
-/-- **A regular `κ + ρ` has at most one stratum compatible with `κ` for the `+` supports.** -/
+/-- *A regular $`\kappa + \rho` has at most one stratum compatible with {lean}`κ` for the $`+`
+supports.* -/
 theorem plusCompatibleStrata_subsingleton [P.flip.IsReduced]
     (hκ : IsRegularWeight P (κ + weylVector P b)) :
     (plusCompatibleStrata P b J w₀ κ).Subsingleton := by
@@ -275,8 +300,8 @@ variable (hw₀ : w₀ ∈ (weylCoxeterSystem P b).parabolic J)
     (weylCoxeterSystem P b).length v ≤ (weylCoxeterSystem P b).length w₀)
 
 include hw₀ hmax in
-/-- **Serre duality exchanges the two theories**: the strata compatible with `κ^∨` for the `+`
-supports are those compatible with `κ` for the `-` supports. -/
+/-- *Serre duality exchanges the two theories*: the strata compatible with $`\kappa^\vee` for the
+$`+` supports are those compatible with {lean}`κ` for the $`-` supports. -/
 theorem plusCompatibleStrata_serreDualWeight (κ : M) :
     plusCompatibleStrata P b J w₀ (serreDualWeight P b J w₀ κ) = minusCompatibleStrata P b J κ := by
   ext w
@@ -284,8 +309,8 @@ theorem plusCompatibleStrata_serreDualWeight (κ : M) :
     (weylCoxeterSystem P b).mul_self_of_forall_length_le hw₀ hmax]
 
 include hw₀ hmax in
-/-- **Serre duality exchanges the two theories**: the strata compatible with `κ^∨` for the `-`
-supports are those compatible with `κ` for the `+` supports. -/
+/-- *Serre duality exchanges the two theories*: the strata compatible with $`\kappa^\vee` for the
+$`-` supports are those compatible with {lean}`κ` for the $`+` supports. -/
 theorem minusCompatibleStrata_serreDualWeight (κ : M) :
     minusCompatibleStrata P b J (serreDualWeight P b J w₀ κ) = plusCompatibleStrata P b J w₀ κ := by
   ext w
@@ -297,9 +322,9 @@ theorem minusCompatibleStrata_serreDualWeight (κ : M) :
 variable [P.flip.IsReduced]
 
 include hw₀ hmax in
-/-- **The Kostant involution exchanges the two theories at a fixed weight**: `w₀,M w w₀` is
-compatible with `κ` for the `+` supports exactly when `w` is compatible with `κ` for the `-`
-supports, where `w₀` is the longest element of `W`. -/
+/-- *The Kostant involution exchanges the two theories at a fixed weight*: $`w_0,M w w_0` is
+compatible with {lean}`κ` for the $`+` supports exactly when {lean}`w` is compatible with {lean}`κ`
+for the $`-` supports, where {lean}`w₀` is the longest element of $`W`. -/
 theorem mul_mul_longestElement_mem_plusCompatibleStrata_iff :
     w₀ * w * longestElement P b ∈ plusCompatibleStrata P b J w₀ κ ↔
       w ∈ minusCompatibleStrata P b J κ := by
@@ -315,9 +340,9 @@ theorem mul_mul_longestElement_mem_plusCompatibleStrata_iff :
   · simpa [smul_smul_longestElement] using neg_smul_mem_dominantChamber_longestElement h
 
 include hw₀ hmax in
-/-- **The Kostant involution exchanges the two theories at a fixed weight**: `w₀,M w w₀` is
-compatible with `κ` for the `-` supports exactly when `w` is compatible with `κ` for the `+`
-supports, where `w₀` is the longest element of `W`. -/
+/-- *The Kostant involution exchanges the two theories at a fixed weight*: $`w_0,M w w_0` is
+compatible with {lean}`κ` for the $`-` supports exactly when {lean}`w` is compatible with {lean}`κ`
+for the $`+` supports, where {lean}`w₀` is the longest element of $`W`. -/
 theorem mul_mul_longestElement_mem_minusCompatibleStrata_iff :
     w₀ * w * longestElement P b ∈ minusCompatibleStrata P b J κ ↔
       w ∈ plusCompatibleStrata P b J w₀ κ := by
@@ -325,10 +350,11 @@ theorem mul_mul_longestElement_mem_minusCompatibleStrata_iff :
     (isLongest_longestElement P b).mul_mul_mul_mul_cancel hw₀ hmax]
 
 include hw₀ hmax in
-/-- **The strata compatible with a regular weight for the two theories have complementary
-lengths.** If `κ + ρ` is regular, `w ∈ C_κ⁺` and `w' ∈ C_κ⁻`, then `ℓ(w) + ℓ(w') = d`, where
-`d = |Φ_u|` is the dimension of `G / P`: the degree `ℓ⁺(w) = ℓ(w)` attached to `w` equals the
-degree `ℓ⁻(w') = d - ℓ(w')` attached to `w'`. -/
+/-- *The strata compatible with a regular weight for the two theories have complementary lengths.*
+If $`\kappa + \rho` is regular, $`w \in C_{\kappa}^+` and $`w' \in C_{\kappa}^-`, then
+$`\mathcal{l}(w) + \mathcal{l}(w') = d`, where $`d = |\Phi_u|` is the dimension of $`G / P`: the
+degree $`\mathcal{l}^+(w) = \mathcal{l}(w)` attached to {lean}`w` equals the degree
+$`\mathcal{l}^-(w') = d - \mathcal{l}(w')` attached to {lean}`w'`. -/
 theorem length_add_length_eq_ncard_unipotentRoots (hreg : IsRegularWeight P (κ + weylVector P b))
     {w' : P.weylGroup} (hw : w ∈ plusCompatibleStrata P b J w₀ κ)
     (hw' : w' ∈ minusCompatibleStrata P b J κ) :
@@ -340,18 +366,18 @@ theorem length_add_length_eq_ncard_unipotentRoots (hreg : IsRegularWeight P (κ 
 
 /-! ### Existence of compatible strata -/
 
-/-- **The minimality condition in `C_κ⁻` is automatic** when every simple coroot of `M` is positive
-on `κ + ρ`, as it is for an `M`-dominant `κ`: then `w ∈ C_κ⁻` exactly when `w⁻¹ (κ + ρ)` is
-dominant. -/
+/-- *The minimality condition in $`C_{\kappa}^-` is automatic* when every simple coroot of {lean}`M`
+is positive on $`\kappa + \rho`, as it is for an {lean}`M`-dominant {lean}`κ`: then
+$`w \in C_{\kappa}^-` exactly when $`w^{-1} (\kappa + \rho)` is dominant. -/
 theorem mem_minusCompatibleStrata_iff_of_forall_coroot'_pos
     (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ + weylVector P b)) :
     w ∈ minusCompatibleStrata P b J κ ↔ w⁻¹ • (κ + weylVector P b) ∈ dominantChamber P b :=
   ⟨And.right, fun h ↦ ⟨isMinimalCosetRep_of_smul_mem_dominantChamber hκ h, h⟩⟩
 
 include hw₀ hmax in
-/-- **The minimality condition in `C_κ⁺` is automatic** when every simple coroot of `M` is positive
-on `κ + ρ`, as it is for an `M`-dominant `κ`: then `w ∈ C_κ⁺` exactly when `-w⁻¹ w₀,M (κ + ρ)` is
-dominant. -/
+/-- *The minimality condition in $`C_{\kappa}^+` is automatic* when every simple coroot of {lean}`M`
+is positive on $`\kappa + \rho`, as it is for an {lean}`M`-dominant {lean}`κ`: then
+$`w \in C_{\kappa}^+` exactly when $`-w^{-1} w_0,M (\kappa + \rho)` is dominant. -/
 theorem mem_plusCompatibleStrata_iff_of_forall_coroot'_pos
     (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ + weylVector P b)) :
     w ∈ plusCompatibleStrata P b J w₀ κ ↔
@@ -364,8 +390,8 @@ theorem mem_plusCompatibleStrata_iff_of_forall_coroot'_pos
     simpa using neg_smul_mem_dominantChamber_longestElement h
   exact ((mul_mul_longestElement_mem_minusCompatibleStrata_iff hw₀ hmax).mp hmem).1
 
-/-- **A stratum compatible with `κ` for the `-` supports exists** when every simple coroot of `M` is
-positive on `κ + ρ`, as it is for an `M`-dominant `κ`. -/
+/-- *A stratum compatible with {lean}`κ` for the $`-` supports exists* when every simple coroot of
+{lean}`M` is positive on $`\kappa + \rho`, as it is for an {lean}`M`-dominant {lean}`κ`. -/
 theorem minusCompatibleStrata_nonempty (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ + weylVector P b)) :
     (minusCompatibleStrata P b J κ).Nonempty := by
   have := P.finite_weylGroup_of_base b
@@ -373,15 +399,15 @@ theorem minusCompatibleStrata_nonempty (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ +
   exact ⟨u⁻¹, (mem_minusCompatibleStrata_iff_of_forall_coroot'_pos hκ).mpr (by rwa [inv_inv])⟩
 
 include hw₀ hmax in
-/-- **A stratum compatible with `κ` for the `+` supports exists** when every simple coroot of `M` is
-positive on `κ + ρ`, as it is for an `M`-dominant `κ`. -/
+/-- *A stratum compatible with {lean}`κ` for the $`+` supports exists* when every simple coroot of
+{lean}`M` is positive on $`\kappa + \rho`, as it is for an {lean}`M`-dominant {lean}`κ`. -/
 theorem plusCompatibleStrata_nonempty (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ + weylVector P b)) :
     (plusCompatibleStrata P b J w₀ κ).Nonempty :=
   let ⟨_, hw⟩ := minusCompatibleStrata_nonempty hκ
   ⟨_, (mul_mul_longestElement_mem_plusCompatibleStrata_iff hw₀ hmax).mpr hw⟩
 
-/-- **A regular `κ + ρ` has exactly one stratum compatible with `κ` for the `-` supports**, when
-every simple coroot of `M` is positive on `κ + ρ`. -/
+/-- *A regular $`\kappa + \rho` has exactly one stratum compatible with {lean}`κ` for the $`-`
+supports*, when every simple coroot of {lean}`M` is positive on $`\kappa + \rho`. -/
 theorem exists_minusCompatibleStrata_eq_singleton
     (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ + weylVector P b))
     (hreg : IsRegularWeight P (κ + weylVector P b)) :
@@ -390,8 +416,8 @@ theorem exists_minusCompatibleStrata_eq_singleton
     ⟨minusCompatibleStrata_nonempty hκ, minusCompatibleStrata_subsingleton hreg⟩
 
 include hw₀ hmax in
-/-- **A regular `κ + ρ` has exactly one stratum compatible with `κ` for the `+` supports**, when
-every simple coroot of `M` is positive on `κ + ρ`. -/
+/-- *A regular $`\kappa + \rho` has exactly one stratum compatible with {lean}`κ` for the $`+`
+supports*, when every simple coroot of {lean}`M` is positive on $`\kappa + \rho`. -/
 theorem exists_plusCompatibleStrata_eq_singleton
     (hκ : ∀ j ∈ J, 0 < P.coroot' j (κ + weylVector P b))
     (hreg : IsRegularWeight P (κ + weylVector P b)) :

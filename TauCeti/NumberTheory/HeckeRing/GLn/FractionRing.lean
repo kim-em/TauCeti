@@ -25,32 +25,36 @@ set_option doc.verso true
 $`R`
 
 Let $`R` be a domain with fraction field $`K`. The integral points $`\operatorname{GL}_{\iota}(R)`
-form a subgroup of $`\operatorname{GL}_{\iota}(K)` (`HeckeRing.GLn.integralGL R K ι`), the image of
-{name}`Matrix.GeneralLinearGroup.map`. When every quotient of $`R` by a nonzero ideal is finite
-(`Ring.HasFiniteQuotients R`), as for the valuation ring of a nonarchimedean local field, *every
-element of $`\operatorname{GL}_{\iota}(K)` commensurates $`\operatorname{GL}_{\iota}(R)`*
+form a subgroup of $`\operatorname{GL}_{\iota}(K)` ({forward}`HeckeRing.GLn.integralGL` applied
+to $`R`, $`K`, $`\iota`), the image of {name}`Matrix.GeneralLinearGroup.map`. When every quotient
+of $`R` by a nonzero ideal is finite ({name}`Ring.HasFiniteQuotients` for $`R`), as for the
+valuation ring of a nonarchimedean local field, *every element of $`\operatorname{GL}_{\iota}(K)`
+commensurates $`\operatorname{GL}_{\iota}(R)`*
 ({forward}`HeckeRing.GLn.commensurator_integralGL_eq_top`), so
 $`(\top, \operatorname{GL}_{\iota}(R))` is a Hecke pair and
 $`\mathbb{T} \top (\operatorname{integralGL}(R, K, \iota))(S)` is the local Hecke ring
 $`H(\operatorname{GL}_{\iota}(K), \operatorname{GL}_{\iota}(R))` over any coefficient semiring $`S`.
 For a nonarchimedean local field $`L` with valuation ring $`O_L` this is the spherical Hecke ring
 $`H(\operatorname{GL}_n(L), \operatorname{GL}_n(O_L))`. The cases $`\mathbb{Z} \subset \mathbb{Q}`
-and $`\mathbb{Z}_p \subset \mathbb{Q}_p`, `HeckeRing.GLn.commensurator_GLnZ_eq_top` and
-`HeckeRing.GLn.commensurator_glPadicInt_eq_top`, are derived from this one.
+and $`\mathbb{Z}_p \subset \mathbb{Q}_p`,
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.Rational")}`HeckeRing.GLn.commensurator_GLnZ_eq_top`
+and
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GLn.Padic.Basic")}`HeckeRing.GLn.commensurator_glPadicInt_eq_top`,
+are derived from this one.
 
 The proof is the usual congruence argument. For $`g \in \operatorname{GL}_{\iota}(K)` clear
-denominators, `b g = A` and $`c g^{-1} = B` with $`A`, $`B` integral and $`b, c \in R` nonzero. If
-$`\gamma \in \operatorname{GL}_{\iota}(R)` is congruent to $`1` modulo `b c`, say
+denominators, $`b g = A` and $`c g^{-1} = B` with $`A`, $`B` integral and $`b, c \in R` nonzero. If
+$`\gamma \in \operatorname{GL}_{\iota}(R)` is congruent to $`1` modulo $`b c`, say
 $`\gamma = 1 + b c C`, then $`g^{-1} \gamma g = 1 + B C A` is integral with unit determinant, so it
-lies in $`\operatorname{GL}_{\iota}(R)`. The congruence subgroup of level `b c` is the kernel of
+lies in $`\operatorname{GL}_{\iota}(R)`. The congruence subgroup of level $`b c` is the kernel of
 reduction to the finite group $`\operatorname{GL}_{\iota}(R / (b c))`, so it has finite index in
 $`\operatorname{GL}_{\iota}(R)`, and it lies in $`g \operatorname{GL}_{\iota}(R) g^{-1}`. By
 {name}`Subgroup.Commensurable.commensurator_eq_top_iff` this suffices.
 
 ## Main definitions
 
-* `HeckeRing.GLn.integralGL R K ι`: the subgroup $`\operatorname{GL}_{\iota}(R)` of
-  $`\operatorname{GL}_{\iota}(K)`.
+* {forward}`HeckeRing.GLn.integralGL` (applied to $`R`, $`K`, $`\iota`): the subgroup
+  $`\operatorname{GL}_{\iota}(R)` of $`\operatorname{GL}_{\iota}(K)`.
 
 ## Main results
 
@@ -65,9 +69,9 @@ $`\operatorname{GL}_{\iota}(R)`, and it lies in $`g \operatorname{GL}_{\iota}(R)
   $`\operatorname{GL}_{\iota}(R)`, since its determinant is that of $`\gamma`
   ({forward}`HeckeRing.GLn.det_inv_mul_map_mul`).
 * {forward}`HeckeRing.GLn.inv_mul_map_mul_mem_integralGL_of_eq_one_add_smul`: the conjugation step
-  of the congruence argument: if `b g` and $`c g^{-1}` are integral, the conjugate of
-  $`\gamma = 1 + b c C` is the integral matrix `g⁻¹ γ g = 1 + (c g⁻¹) C (b g)`, so it lies in
-  $`\operatorname{GL}_{\iota}(R)`.
+  of the congruence argument: if $`b g` and $`c g^{-1}` are integral, the conjugate of
+  $`\gamma = 1 + b c C` is the integral matrix $`g^{-1} \gamma g = 1 + (c g^{-1}) C (b g)`, so it
+  lies in $`\operatorname{GL}_{\iota}(R)`.
 * {forward}`HeckeRing.GLn.commensurator_integralGL_eq_top`: the commensurator of
   $`\operatorname{GL}_{\iota}(R)` in $`\operatorname{GL}_{\iota}(K)` is the whole group.
 * the {name}`IsHeckeTriple` instance for $`(\top, \operatorname{GL}_{\iota}(R))`.
@@ -94,7 +98,9 @@ variable (R K : Type*) [CommRing R] [CommRing K] [Algebra R K] (ι : Type*) [Fin
 image of the entrywise map $`\operatorname{GL}_{\iota}(R) \to \operatorname{GL}_{\iota}(K)`. For the
 valuation ring {lean}`R` of a nonarchimedean local field {lean}`K` this is the maximal compact
 subgroup $`\operatorname{GL}_{\iota}(O_K)` that defines the spherical Hecke ring. It is the subgroup
-used by the Cartan decomposition `TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`. -/
+used by the Cartan decomposition
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.DiscreteValuationRing")}`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`.
+-/
 abbrev integralGL : Subgroup (GL ι K) :=
   (GeneralLinearGroup.map (n := ι) (algebraMap R K)).range
 
@@ -112,8 +118,9 @@ theorem mem_integralGL_iff {g : GL ι K} :
     exact ⟨GeneralLinearGroup.mk'' A hA, Units.ext hAg⟩
 
 /-- Inverse transpose preserves $`\operatorname{GL}_{\iota}(R)`. Not tagged {attr}`@[simp]` because
-{name}`integralGL` is an `abbrev` for {name}`MonoidHom.range`, so {name}`MonoidHom.mem_range`
-already simplifies the left-hand side (`simpNF`). -/
+{name}`integralGL` is a reducible abbreviation of {name}`MonoidHom.range`, so
+{name}`MonoidHom.mem_range` already simplifies the left-hand side (the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter). -/
 theorem inverseTranspose_mem_integralGL_iff {g : GL ι K} :
     GeneralLinearGroup.inverseTranspose g ∈ integralGL R K ι ↔ g ∈ integralGL R K ι := by
   have hmap (u : GL ι R) :
@@ -205,8 +212,8 @@ theorem inv_mul_map_mul_mem_integralGL_of_map_eq (hinj : Function.Injective (alg
   mem_integralGL_of_map_eq hinj hA (det_inv_mul_map_mul g γ)
 
 /-- *The conjugation step of the congruence argument.* Let {lean}`algebraMap R K` be injective. If
-`b g = A` and $`c g^{-1} = B` are integral and $`\gamma = 1 + b c C` for a matrix {lean}`C` over
-{lean}`R`, then the conjugate $`g^{-1} \gamma g`, which is the integral matrix `1 + B C A`, lies in
+$`b g = A` and $`c g^{-1} = B` are integral and $`\gamma = 1 + b c C` for a matrix {lean}`C` over
+{lean}`R`, then the conjugate $`g^{-1} \gamma g`, which is the integral matrix $`1 + B C A`, lies in
 $`\operatorname{GL}_{\iota}(R)`. -/
 theorem inv_mul_map_mul_mem_integralGL_of_eq_one_add_smul
     (hinj : Function.Injective (algebraMap R K)) {g : GL ι K} {b c : R} {A B C : Matrix ι ι R}
@@ -230,8 +237,8 @@ section Commensurator
 
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The conjugation step for the congruence subgroup: if `b g` and $`c g^{-1}` are integral and
-$`\gamma \in \operatorname{GL}_{\iota}(R)` is congruent to $`1` modulo `b c`, then
+/-- The conjugation step for the congruence subgroup: if $`b g` and $`c g^{-1}` are integral and
+$`\gamma \in \operatorname{GL}_{\iota}(R)` is congruent to $`1` modulo $`b c`, then
 $`g^{-1} \gamma g` lies in $`\operatorname{GL}_{\iota}(R)`. -/
 private theorem inv_mul_map_mul_mem_integralGL {g : GL ι K} {b c : R} {A B : Matrix ι ι R}
     (hA : A.map (algebraMap R K) = b • (g : Matrix ι ι K))

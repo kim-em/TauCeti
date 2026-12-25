@@ -7,28 +7,32 @@ module
 
 public import TauCeti.NumberTheory.IntegralLattice.Localization.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Localizing a sublattice of index prime to `p`
+# Localizing a sublattice of index prime to $`p`
 
-Let `L ≤ M` be integral lattices on the same rational quadratic space. If the index `[M : L]` is
-not divisible by the prime `p`, then the inclusion becomes an isometry of the integral
-localizations `ℤ_p ⊗[ℤ] L ≃ ℤ_p ⊗[ℤ] M`. Indeed multiplication by the index maps `M` into `L`,
-and after base change to `ℤ_p` the index is a unit, which inverts the inclusion.
+Let $`L \le M` be integral lattices on the same rational quadratic space. If the index $`[M : L]` is
+not divisible by the prime $`p`, then the inclusion becomes an isometry of the integral
+localizations $`\mathbb{Z}_p \otimes_{\mathbb{Z}} L \simeq \mathbb{Z}_p \otimes_{\mathbb{Z}} M`.
+Indeed multiplication by the index maps $`M` into $`L`, and after base change to $`\mathbb{Z}_p` the
+index is a unit, which inverts the inclusion.
 
 This is the local input for comparing the genera of lattices that agree up to index prime to
-`p`, for instance Kneser neighbors.
+$`p`, for instance Kneser neighbors.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.localInclusionIsometryEquiv`: the localized inclusion of a sublattice
-  of index prime to `p`, as an isometry of the integral local forms.
-* `TauCeti.IntegralLattice.localIntegralForm_equivalent_of_le`: such a sublattice has an
-  integrally isometric localization at `p`.
+* {forward}`TauCeti.IntegralLattice.localInclusionIsometryEquiv`: the localized inclusion of a
+  sublattice of index prime to $`p`, as an isometry of the integral local forms.
+* {forward}`TauCeti.IntegralLattice.localIntegralForm_equivalent_of_le`: such a sublattice has an
+  integrally isometric localization at $`p`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §82.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §82.
 -/
 
 public section
@@ -40,7 +44,8 @@ namespace TauCeti.IntegralLattice
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 variable (L M : IntegralLattice V) (p : ℕ) [Fact p.Prime]
 
-/-- Multiplication by the index `[M : L]`, as a map from the carrier of `M` to that of `L`. -/
+/-- Multiplication by the index $`[M : L]`, as a map from the carrier of {lean}`M` to that of
+{lean}`L`. -/
 private noncomputable def relIndexSMul : M →ₗ[ℤ] L :=
   ((L.carrier.toAddSubgroup.relIndex M.carrier.toAddSubgroup : ℤ) •
     M.carrier.subtype).codRestrict L.carrier fun x ↦ by
@@ -60,10 +65,10 @@ private theorem relIndexSMul_comp_inclusion (hle : L.carrier ≤ M.carrier) :
   ext x
   simp [relIndexSMul]
 
-/-- **The localized inclusion of a sublattice of index prime to `p` is an isometry.** If two
-integral lattices share their ambient form, the carrier of `L` lies in that of `M`, and `p`
-does not divide the index `[M : L]`, then the base change to `ℤ_p` of the inclusion is an
-isometry of the integral local forms. -/
+/-- *The localized inclusion of a sublattice of index prime to {lean}`p` is an isometry.* If two
+integral lattices share their ambient form, the carrier of {lean}`L` lies in that of {lean}`M`, and
+{lean}`p` does not divide the index $`[M : L]`, then the base change to $`\mathbb{Z}_p` of the
+inclusion is an isometry of the integral local forms. -/
 noncomputable def localInclusionIsometryEquiv (hform : L.form = M.form)
     (hle : L.carrier ≤ M.carrier)
     (hp : ¬p ∣ L.carrier.toAddSubgroup.relIndex M.carrier.toAddSubgroup) :
@@ -103,7 +108,7 @@ theorem localInclusionIsometryEquiv_tmul (hform : L.form = M.form)
     L.localInclusionIsometryEquiv M p hform hle hp (a ⊗ₜ x) = a ⊗ₜ Submodule.inclusion hle x :=
   (rfl)
 
-/-- **A sublattice of index prime to `p` has an isometric localization at `p`.** -/
+/-- *A sublattice of index prime to {lean}`p` has an isometric localization at {lean}`p`.* -/
 theorem localIntegralForm_equivalent_of_le (hform : L.form = M.form)
     (hle : L.carrier ≤ M.carrier)
     (hp : ¬p ∣ L.carrier.toAddSubgroup.relIndex M.carrier.toAddSubgroup) :

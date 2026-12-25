@@ -8,42 +8,51 @@ module
 public import TauCeti.NumberTheory.Height.Matrix
 public import TauCeti.NumberTheory.Height.MvPolynomial
 public import TauCeti.RingTheory.MvPolynomial.Abv.LinearSubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective coefficient heights under linear and block-linear substitutions
 
-Over a field `K` with admissible absolute values, applying `MvPolynomial.linearSubst M` to a
-homogeneous polynomial `p` of degree `n` multiplies the local sup norm at each archimedean place by
-at most `(card σ ^ 2 * max_{i, j} v (M i j)) ^ n` and at each nonarchimedean place by at most
-`(max_{i, j} v (M i j)) ^ n`. Combining the `n`-th power of the matrix entry tuple with the nonzero
-coefficient tuple of `p` via `MvPolynomial.mulHeight_le_of_abv_coeff_le` gives
-`H(linearSubst M p) ≤ ((card σ ^ 2) ^ n) ^ totalWeight K * H(M) ^ n * H(p)`.
+Over a field $`K` with admissible absolute values, applying {name}`MvPolynomial.linearSubst` $`M` to
+a homogeneous polynomial $`p` of degree $`n` multiplies the local sup norm at each archimedean place
+by at most $`(\operatorname{card}(\sigma)^2 \cdot \max_{i, j} v(M(i, j)))^n` and at each
+nonarchimedean place by at most $`(\max_{i, j} v (M i j))^n`. Combining the $`n`-th power of the
+matrix entry tuple with the nonzero coefficient tuple of $`p` via
+{name}`MvPolynomial.mulHeight_le_of_abv_coeff_le` gives
+$`H(\operatorname{linearSubst}(M, p)) \le ((\operatorname{card}(\sigma)^2)^n)^{\operatorname{totalWeight}(K)} \cdot H(M)^n \cdot H(p)`.
 
-For a multihomogeneous polynomial `P` of multidegree `d : κ → ℕ` under `MvPolynomial.blockSubst A`,
-each variable expands within its own block of size `card ι`, so the archimedean factor depends on
-`card ι` rather than on `card (κ × ι)`:
-`H(blockSubst A P) ≤ ((card ι ^ 2) ^ ∑ h, d h) ^ totalWeight K * H(A) ^ (∑ h, d h) * H(P)`.
-Composing with `MvPolynomial.mulHeight_hasseDeriv_le` bounds the projective height of
-`blockSubst A (hasseDeriv I P)` uniformly in the derivative order `I`, with archimedean constant
-`(2 * card ι ^ 2) ^ ∑ h, d h`.
+For a multihomogeneous polynomial $`P` of multidegree $`d : \kappa \to \mathbb{N}` under
+{name}`MvPolynomial.blockSubst` $`A`, each variable expands within its own block of size
+$`\operatorname{card} \iota`, so the archimedean factor depends on $`\operatorname{card} \iota`
+rather than on $`\operatorname{card} (\kappa \times \iota)`:
+$`H(\operatorname{blockSubst}(A, P)) \le ((\operatorname{card}(\iota)^2)^{\sum_h d(h)})^{\operatorname{totalWeight}(K)} \cdot H(A)^{\sum_h d(h)} \cdot H(P)`.
+Composing with {name}`MvPolynomial.mulHeight_hasseDeriv_le` bounds the projective height of
+$`\operatorname{blockSubst}(A, \operatorname{hasseDeriv}(I, P))` uniformly in the derivative order
+$`I`, with archimedean constant $`(2 \cdot \operatorname{card}(\iota)^2)^{\sum_h d(h)}`.
 
-The multiplicative bounds require the variable block to be nonempty (`0 ^ 1 = 0 < 1 = H(0)` over
-`ℚ` when `σ = Fin 0`), whereas the logarithmic bounds hold unconditionally since `Real.log 0 = 0`
-and every polynomial in zero variables is constant of logarithmic height zero.
+The multiplicative bounds require the variable block to be nonempty ($`0^1 = 0 < 1 = H(0)` over
+$`\mathbb{Q}` when {forward_lean}`σ = Fin 0`), whereas the logarithmic bounds hold unconditionally
+since {lean}`Real.log 0 = 0` and every polynomial in zero variables is constant of logarithmic
+height zero.
 
 ## Main results
 
-* `MvPolynomial.mulHeight_linearSubst_le` and `MvPolynomial.logHeight_linearSubst_le`: height of a
-  homogeneous polynomial under `linearSubst`.
-* `MvPolynomial.mulHeight_blockSubst_le` and `MvPolynomial.logHeight_blockSubst_le`: height of a
-  multihomogeneous polynomial under `blockSubst`.
-* `MvPolynomial.mulHeight_blockSubst_hasseDeriv_le` and
-  `MvPolynomial.logHeight_blockSubst_hasseDeriv_le`: height of a Hasse derivative of a
-  multihomogeneous polynomial under `blockSubst`, uniform in the derivative order.
+* {forward}`MvPolynomial.mulHeight_linearSubst_le` and
+  {forward}`MvPolynomial.logHeight_linearSubst_le`: height of a homogeneous polynomial under
+  {name}`MvPolynomial.linearSubst`.
+* {forward}`MvPolynomial.mulHeight_blockSubst_le` and
+  {forward}`MvPolynomial.logHeight_blockSubst_le`: height of a multihomogeneous polynomial under
+  {name}`MvPolynomial.blockSubst`.
+* {forward}`MvPolynomial.mulHeight_blockSubst_hasseDeriv_le` and
+  {forward}`MvPolynomial.logHeight_blockSubst_hasseDeriv_le`: height of a Hasse derivative of a
+  multihomogeneous polynomial under {name}`MvPolynomial.blockSubst`, uniform in the derivative
+  order.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma 1.6.11 and Lemma 7.5.15.
 -/
 
@@ -74,9 +83,10 @@ private theorem logHeight_le_of_mulHeight_matrix_le [Fintype ι]
     (fun ⟨q⟩ ↦ by simpa only [← Matrix.mulHeight_def] using hmul ⟨q.1⟩)
   simpa only [← Matrix.logHeight_def] using h
 
-/-- **The multiplicative height of a homogeneous polynomial under `linearSubst`.** For a
-homogeneous polynomial `p` of degree `n` in a nonempty finite variable type `σ`,
-`H(linearSubst M p) ≤ ((card σ ^ 2) ^ n) ^ totalWeight K * H(M) ^ n * H(p)`. -/
+/-- *The multiplicative height of a homogeneous polynomial under {name}`linearSubst`.* For a
+homogeneous polynomial {lean}`p` of degree {lean}`n` in a nonempty finite variable type {lean}`σ`,
+$`H(\operatorname{linearSubst}(M, p)) \le ((\operatorname{card}(\sigma)^2)^n)^{\operatorname{totalWeight}(K)} \cdot H(M)^n \cdot H(p)`.
+-/
 theorem mulHeight_linearSubst_le [Fintype σ] [Nonempty σ] {p : MvPolynomial σ K} {n : ℕ}
     (hp : p.IsHomogeneous n) (M : Matrix σ σ K) :
     (linearSubst M p).mulHeight ≤
@@ -95,8 +105,9 @@ theorem mulHeight_linearSubst_le [Fintype σ] [Nonempty σ] {p : MvPolynomial σ
       abv_coeff_linearSubst_le_of_isHomogeneous_of_isNonarchimedean
         (isNonarchimedean v hv) hp hB0 (fun i j ↦ hMB (i, j)) hpC t)
 
-/-- **The logarithmic height of a homogeneous polynomial under `linearSubst`:**
-`h(linearSubst M p) ≤ h(p) + n h(M) + 2 * totalWeight K * n * log (card σ)`. -/
+/-- *The logarithmic height of a homogeneous polynomial under {name}`linearSubst`:*
+$`h(\operatorname{linearSubst}(M, p)) \le h(p) + n\, h(M) + 2 \cdot \operatorname{totalWeight}(K) \cdot n \cdot \log(\operatorname{card}(\sigma))`.
+-/
 theorem logHeight_linearSubst_le [Fintype σ] {p : MvPolynomial σ K} {n : ℕ}
     (hp : p.IsHomogeneous n) (M : Matrix σ σ K) :
     (linearSubst M p).logHeight ≤
@@ -105,9 +116,11 @@ theorem logHeight_linearSubst_le [Fintype σ] {p : MvPolynomial σ K} {n : ℕ}
     fun _ ↦ by simpa only [one_mul] using mulHeight_linearSubst_le hp M).trans_eq
     (by rw [one_mul, Real.log_pow, Nat.cast_ofNat]; ring)
 
-/-- **The multiplicative height of a multihomogeneous polynomial under `blockSubst`.** For a
-multihomogeneous polynomial `P` of multidegree `d` over a nonempty block variable type `ι`,
-`H(blockSubst A P) ≤ ((card ι ^ 2) ^ ∑ h, d h) ^ totalWeight K * H(A) ^ (∑ h, d h) * H(P)`. -/
+/-- *The multiplicative height of a multihomogeneous polynomial under {name}`blockSubst`.* For a
+multihomogeneous polynomial {lean}`P` of multidegree {lean}`d` over a nonempty block variable type
+{lean}`ι`,
+$`H(\operatorname{blockSubst}(A, P)) \le ((\operatorname{card}(\iota)^2)^{\sum_h d(h)})^{\operatorname{totalWeight}(K)} \cdot H(A)^{\sum_h d(h)} \cdot H(P)`.
+-/
 theorem mulHeight_blockSubst_le [Fintype κ] [DecidableEq κ] [Fintype ι] [Nonempty ι]
     {P : MvPolynomial (κ × ι) K} {d : κ → ℕ} (hP : IsMultiHomogeneous d P) (A : Matrix ι ι K) :
     (blockSubst A P).mulHeight ≤
@@ -127,8 +140,9 @@ theorem mulHeight_blockSubst_le [Fintype κ] [DecidableEq κ] [Fintype ι] [None
       abv_coeff_blockSubst_le_of_isHomogeneous_of_isNonarchimedean
         (isNonarchimedean v hv) hP.isHomogeneous hB0 (fun i j ↦ hAB (i, j)) hPC t)
 
-/-- **The logarithmic height of a multihomogeneous polynomial under `blockSubst`:**
-`h(blockSubst A P) ≤ h(P) + (∑ h, d h) h(A) + 2 * totalWeight K * (∑ h, d h) * log (card ι)`. -/
+/-- *The logarithmic height of a multihomogeneous polynomial under {name}`blockSubst`:*
+$`h(\operatorname{blockSubst}(A, P)) \le h(P) + \left(\sum_h d(h)\right) h(A) + 2 \cdot \operatorname{totalWeight}(K) \cdot \left(\sum_h d(h)\right) \cdot \log(\operatorname{card}(\iota))`.
+-/
 theorem logHeight_blockSubst_le [Fintype κ] [DecidableEq κ] [Fintype ι]
     {P : MvPolynomial (κ × ι) K} {d : κ → ℕ} (hP : IsMultiHomogeneous d P) (A : Matrix ι ι K) :
     (blockSubst A P).logHeight ≤
@@ -138,10 +152,12 @@ theorem logHeight_blockSubst_le [Fintype κ] [DecidableEq κ] [Fintype ι]
     fun _ ↦ by simpa only [one_mul] using mulHeight_blockSubst_le hP A).trans_eq
     (by rw [one_mul, Real.log_pow, Nat.cast_ofNat]; ring)
 
-/-- **The multiplicative height of a Hasse derivative under `blockSubst`.** For a multihomogeneous
-polynomial `P` of multidegree `d` over a nonempty block variable type `ι` and any derivative order
-`I`, `H(blockSubst A (∂^I P))` is at most
-`((2 * card ι ^ 2) ^ ∑ h, d h) ^ totalWeight K * H(A) ^ (∑ h, d h) * H(P)`. -/
+/-- *The multiplicative height of a Hasse derivative under {name}`blockSubst`.* For a
+multihomogeneous polynomial {lean}`P` of multidegree {lean}`d` over a nonempty block variable type
+{lean}`ι` and any derivative order {lean}`I`, $`H(\operatorname{blockSubst}(A, \partial^I P))` is at
+most
+$`((2 \cdot \operatorname{card}(\iota)^2)^{\sum_h d(h)})^{\operatorname{totalWeight}(K)} \cdot H(A)^{\sum_h d(h)} \cdot H(P)`.
+-/
 theorem mulHeight_blockSubst_hasseDeriv_le [Fintype κ] [DecidableEq κ] [Fintype ι] [Nonempty ι]
     {P : MvPolynomial (κ × ι) K} {d : κ → ℕ} (hP : IsMultiHomogeneous d P)
     (A : Matrix ι ι K) (I : κ × ι →₀ ℕ) :
@@ -175,9 +191,10 @@ theorem mulHeight_blockSubst_hasseDeriv_le [Fintype κ] [DecidableEq κ] [Fintyp
         rw [← mul_assoc, mul_right_comm _ (A.mulHeight ^ _), ← mul_pow, ← mul_pow,
           mul_comm (Fintype.card ι ^ 2 : ℝ) 2]
 
-/-- **The logarithmic height of a Hasse derivative under `blockSubst`:** `h(blockSubst A (∂^I P))`
-is at most `h(P) + (∑ h, d h) h(A) + totalWeight K * (∑ h, d h) * log (2 * card ι ^ 2)`, uniformly
-in the derivative order `I`. -/
+/-- *The logarithmic height of a Hasse derivative under {name}`blockSubst`:*
+$`h(\operatorname{blockSubst}(A, \partial^I P))` is at most
+$`h(P) + \left(\sum_h d(h)\right) h(A) + \operatorname{totalWeight}(K) \cdot \left(\sum_h d(h)\right) \cdot \log(2 \cdot \operatorname{card}(\iota)^2)`,
+uniformly in the derivative order {lean}`I`. -/
 theorem logHeight_blockSubst_hasseDeriv_le [Fintype κ] [DecidableEq κ] [Fintype ι]
     {P : MvPolynomial (κ × ι) K} {d : κ → ℕ} (hP : IsMultiHomogeneous d P)
     (A : Matrix ι ι K) (I : κ × ι →₀ ℕ) :

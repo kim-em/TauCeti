@@ -11,46 +11,52 @@ public import TauCeti.LinearAlgebra.Projectivization.Basic
 public import TauCeti.NumberTheory.Height.Basic
 public import TauCeti.NumberTheory.Height.ProjectiveTuple
 import TauCeti.NumberTheory.Height.Absolute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Northcott property on projective space
 
-If a field has finitely many elements of bounded scalar height, its finite-dimensional
-projective spaces have finitely many points of bounded multiplicative or logarithmic height.
-The instances allow callers to use `Northcott.finite_le` and `Northcott.exists_min_image`.
-Over a number field the scalar hypothesis follows from Mathlib's number-field instance.
+If a field has finitely many elements of bounded scalar height, its finite-dimensional projective
+spaces have finitely many points of bounded multiplicative or logarithmic height. The instances
+allow callers to use {name}`Northcott.finite_le` and {name}`Northcott.exists_min_image`. Over a
+number field the scalar hypothesis follows from Mathlib's number-field instance.
 
 As a consequence, the nonzero tuples of bounded height lie on finitely many lines
-(`Real.exists_finset_finrank_eq_one_forall_exists_mem_of_mulHeight_le`). This is how points of
-small height are disposed of in finiteness statements about subspaces, such as the Subspace
+({forward}`Real.exists_finset_finrank_eq_one_forall_exists_mem_of_mulHeight_le`). This is how points
+of small height are disposed of in finiteness statements about subspaces, such as the Subspace
 Theorem.
 
-Normalizing a nonzero coordinate to `1` bounds the scalar height of every coordinate of the
+Normalizing a nonzero coordinate to $`1` bounds the scalar height of every coordinate of the
 representative by the projective height. Such representatives form a finite product of finite
 scalar sublevel sets. The statement concerns projective points: tuple heights are invariant
 under nonzero scaling, so bounded-height tuples need not form a finite set.
 
-The same normalization proves Northcott's theorem over an algebraic closure of `ℚ`, for the
-absolute height `TauCeti.absoluteProjectiveTupleHeight`: in a field of characteristic zero,
-projective space has only finitely many points of bounded degree and bounded absolute height
-(`TauCeti.finite_setOf_absoluteProjectiveTupleHeight_le`). Here a point has degree at most `D`
-when some representative has algebraic coordinates generating a field of degree at most `D`
-over `ℚ`. Normalizing a nonzero coordinate to `1` keeps the coordinates in that field, so each
-coordinate has degree at most `D`, and bounds its absolute height by that of the point. The
-bounded-degree Northcott theorem for algebraic numbers, `TauCeti.finite_setOf_absMulHeight₁_le`,
-then leaves finitely many choices for each coordinate. Both bounds are needed: there are
-infinitely many roots of unity, all of absolute height one, and infinitely many rationals.
+The same normalization proves Northcott's theorem over an algebraic closure of $`\mathbb{Q}`, for
+the absolute height {name}`TauCeti.absoluteProjectiveTupleHeight`: in a field of characteristic
+zero, projective space has only finitely many points of bounded degree and bounded absolute height
+({forward}`TauCeti.finite_setOf_absoluteProjectiveTupleHeight_le`). Here a point has degree at most
+$`D` when some representative has algebraic coordinates generating a field of degree at most $`D`
+over $`\mathbb{Q}`. Normalizing a nonzero coordinate to $`1` keeps the coordinates in that field, so
+each coordinate has degree at most $`D`, and bounds its absolute height by that of the point. The
+bounded-degree Northcott theorem for algebraic numbers,
+{name}`TauCeti.finite_setOf_absMulHeight₁_le`, then leaves finitely many choices for each
+coordinate. Both bounds are needed: there are infinitely many roots of unity, all of absolute height
+one, and infinitely many rationals.
 
 ## References
 
-The proof is adapted from Ralf Stephan's `ArithmeticHeights/Northcott.lean` in
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean),
-commit `e443c2479e19f7665b31d8e94e2317c8ced1ca06` (Apache 2.0).
-The mathematical argument is Hindry–Silverman, *Diophantine Geometry: An Introduction*,
-Theorem B.2.3, for points over a fixed number field; see also Bombieri–Gubler,
-*Heights in Diophantine Geometry*, Theorem 2.4.9, specialized to projective space and degree `1`.
-For points of bounded degree over an algebraic closure of `ℚ`, see Bombieri–Gubler,
-Theorem 1.6.8.
+The proof is adapted from Ralf Stephan's [ArithmeticHeights/Northcott.lean][Northcott] in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean),
+commit [e443c2479e19f7665b31d8e94e2317c8ced1ca06][SubspaceTheorems-e443c24] (Apache 2.0). The
+mathematical argument is Hindry–Silverman, _Diophantine Geometry: An Introduction_, Theorem B.2.3,
+for points over a fixed number field; see also Bombieri–Gubler, _Heights in Diophantine Geometry_,
+Theorem 2.4.9, specialized to projective space and degree $`1`. For points of bounded degree over an
+algebraic closure of $`\mathbb{Q}`, see Bombieri–Gubler, Theorem 1.6.8.
+
+[Northcott]: https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean
+[SubspaceTheorems-e443c24]: https://github.com/rwst/Subspace-Theorems/tree/e443c2479e19f7665b31d8e94e2317c8ced1ca06
 -/
 
 public section
@@ -98,10 +104,10 @@ open Height
 variable {K : Type*} [Field K] [AdmissibleAbsValues K] {ι : Type*} [Finite ι]
 
 /-- The nonzero tuples of bounded height lie on finitely many lines: if the projective height has
-the Northcott property, then for every `B` there are finitely many one-dimensional subspaces of
-`ι → K` such that every nonzero `x` with `mulHeight x ≤ B` lies in one of them. The instance
-`Projectivization.instNorthcottMulHeight` supplies the Northcott property from that of the scalar
-height, for instance over a number field. -/
+the Northcott property, then for every {lean}`B` there are finitely many one-dimensional subspaces
+of $`\iota \to K` such that every nonzero $`x` with $`\operatorname{mulHeight}(x) \le B` lies in one
+of them. The instance {name}`Projectivization.instNorthcottMulHeight` supplies the Northcott
+property from that of the scalar height, for instance over a number field. -/
 theorem exists_finset_finrank_eq_one_forall_exists_mem_of_mulHeight_le
     [Northcott (Projectivization.mulHeight (K := K) (ι := ι))] (B : ℝ) :
     ∃ T : Finset (Submodule K (ι → K)), (∀ W ∈ T, Module.finrank K W = 1) ∧
@@ -124,11 +130,12 @@ open IntermediateField Module NumberField
 
 variable {F : Type*} [Field F] [CharZero F] {ι : Type*} [Finite ι]
 
-/-- **Northcott's theorem for projective space over an algebraic closure of `ℚ`.** In a field `F`
-of characteristic zero there are only finitely many points of the projective space of `ι → F`
-that have degree at most `D` and absolute height at most `B`. A point has degree at most `D` and
-height at most `B` when it has a representative `x` with algebraic coordinates, generating a field
-`ℚ(x)` of degree at most `D` over `ℚ`, and with `TauCeti.absoluteProjectiveTupleHeight x ≤ B`. -/
+/-- *Northcott's theorem for projective space over an algebraic closure of $`\mathbb{Q}`.* In a
+field {lean}`F` of characteristic zero there are only finitely many points of the projective space
+of $`\iota \to F` that have degree at most {lean}`D` and absolute height at most {lean}`B`. A point
+has degree at most {lean}`D` and height at most {lean}`B` when it has a representative $`x` with
+algebraic coordinates, generating a field $`\mathbb{Q}(x)` of degree at most {lean}`D` over
+$`\mathbb{Q}`, and with {name}`TauCeti.absoluteProjectiveTupleHeight` of $`x` at most {lean}`B`. -/
 theorem finite_setOf_absoluteProjectiveTupleHeight_le (D : ℕ) (B : ℝ) :
     {p : Projectivization F (ι → F) | ∃ (x : ι → F) (hx : x ≠ 0),
       Projectivization.mk F x hx = p ∧ (∀ i, IsAlgebraic ℚ (x i)) ∧

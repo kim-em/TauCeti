@@ -11,25 +11,31 @@ import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Ideal.Int
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import TauCeti.Algebra.Group.AddChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of untwisted Kloosterman sums
 
-Over a finite field of characteristic `p`, an additive character takes values in the
-`p`-th roots of unity. In a reduced ring of characteristic `p`, each of these roots maps to
+Over a finite field of characteristic $`p`, an additive character takes values in the
+$`p`-th roots of unity. In a reduced ring of characteristic $`p`, each of these roots maps to
 one. The untwisted Kloosterman sum therefore reduces to the number of units, which is minus one.
 If its square were four times the cardinality of the field, the same reduction would give
 both one and zero. This excludes equality at the Weil endpoint.
 
 ## Main results
 
-* `map_kloostermanSum_one_eq_neg_one` computes the image of the sum under reduction.
-* `modEq_of_kloostermanSum_one_pow_eq_intCast` gives the residue of each integer-valued power.
-* `norm_kloostermanSum_one_ne_two_mul_sqrt_card` excludes the endpoint over any finite field.
+* {forward (full := TauCeti.map_kloostermanSum_one_eq_neg_one)}`map_kloostermanSum_one_eq_neg_one`
+  computes the image of the sum under reduction.
+* {forward (full := TauCeti.modEq_of_kloostermanSum_one_pow_eq_intCast)}`modEq_of_kloostermanSum_one_pow_eq_intCast`
+  gives the residue of each integer-valued power.
+* {forward (full := TauCeti.norm_kloostermanSum_one_ne_two_mul_sqrt_card)}`norm_kloostermanSum_one_ne_two_mul_sqrt_card`
+  excludes the endpoint over any finite field.
 
 ## References
 
-* G. van der Geer and M. van der Vlugt, *Kloosterman sums and the p-torsion of certain Jacobians*,
+* G. van der Geer and M. van der Vlugt, _Kloosterman sums and the p-torsion of certain Jacobians_,
   Math. Ann. 290 (1991), Corollary 3.2, DOI 10.1007/BF01459260.
 -/
 

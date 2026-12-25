@@ -11,15 +11,17 @@ import TauCeti.Algebra.Group.Units.Countable
 import TauCeti.NumberTheory.LFunctions.Theta.Surface.FundamentalDomain
 import TauCeti.NumberTheory.NumberField.Countable
 
+set_option doc.verso true
+
 /-!
 # Changing the ideal in a Hecke Mellin kernel
 
-Multiplying the ideal by `(a)` translates the domain of surface parameters by the norm-one
-part of `(|a|_w²)_w`. The change in lattice covolume absorbs the radial part, so the radius
-itself is unchanged. The centered integral picks up the unitary ideal character at `(a)`,
+Multiplying the ideal by $`(a)` translates the domain of surface parameters by the norm-one
+part of $`(|a|_w^2)_w`. The change in lattice covolume absorbs the radial part, so the radius
+itself is unchanged. The centered integral picks up the unitary ideal character at $`(a)`,
 which cancels against the inverse ideal-character weight in a sum over classes.
 
-The normalization is that of J. Neukirch, *Algebraic Number Theory*, Chapter VII, (8.2)–(8.3).
+The normalization is that of J. Neukirch, _Algebraic Number Theory_, Chapter VII, (8.2)–(8.3).
 -/
 
 public section
@@ -34,8 +36,8 @@ open GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
-/-- Multiplying an ideal by `(a)` scales the radial coordinate of its Mellin kernel by the
-square of the absolute field norm of `a`. -/
+/-- Multiplying an ideal by $`(a)` scales the radial coordinate of its Mellin kernel by the
+square of the absolute field norm of {lean}`a`. -/
 theorem heckeScale_toPrincipalIdeal_mul (χ : Grossencharacter K 𝔪)
     (J : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (a : Kˣ) :
     χ.heckeScale (toPrincipalIdeal (𝓞 K) K a * J) =
@@ -141,8 +143,8 @@ theorem toPrincipalIdeal_mem_idealsPrimeTo_unitaryPart (χ : Grossencharacter K 
   rw [idealsPrimeTo, hsupport, ← NumberFieldArithmetic.coe_principalIdealAway _ a]
   exact (NumberFieldArithmetic.principalIdealAway K χ.conductor.support a).property
 
-/-- The Hecke Mellin kernel at `(a)J` is the kernel at `J` multiplied by the unitary
-character value at `(a)`. This factor cancels against the inverse character weight in a class
+/-- The Hecke Mellin kernel at $`(a)J` is the kernel at {lean}`J` multiplied by the unitary
+character value at $`(a)`. This factor cancels against the inverse character weight in a class
 sum. -/
 theorem heckeMellinKernel_toPrincipalIdeal_mul (χ : Grossencharacter K 𝔪)
     (J : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (a : primeToSubgroup χ.conductor)

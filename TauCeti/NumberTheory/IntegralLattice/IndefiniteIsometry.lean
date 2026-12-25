@@ -11,45 +11,50 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Restriction
 public import TauCeti.NumberTheory.IntegralLattice.Binary.NormOne
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
 import TauCeti.GroupTheory.Index.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometry groups of indefinite lattices are infinite
 
-A nondegenerate indefinite integral lattice `L` of rank at least three has infinitely many
-isometries, in contrast with the finiteness of `O(L)` for definite lattices. The proof splits
-according to whether the rational norm form of `L` is isotropic. The isotropic case, in which the
+A nondegenerate indefinite integral lattice $`L` of rank at least three has infinitely many
+isometries, in contrast with the finiteness of $`O(L)` for definite lattices. The proof splits
+according to whether the rational norm form of $`L` is isotropic. The isotropic case, in which the
 Eichler transvections already form an infinite group, is
-`TauCeti.IntegralLattice.infinite_isometry_of_not_anisotropic`. This file treats the anisotropic
-case and assembles the two.
+{name}`TauCeti.IntegralLattice.infinite_isometry_of_not_anisotropic`. This file treats the
+anisotropic case and assembles the two.
 
-Suppose the rational norm form is anisotropic and indefinite; no rank or nondegeneracy hypothesis
-is needed. Choose lattice vectors `x` and `y` of positive and negative norm. They span a binary
-sublattice `M` whose rational norm form is indefinite and anisotropic, so its primitive
-discriminant is positive and not a square, and `O(M)` is infinite by Pell's equation. Its rational
-form is nondegenerate, so every isometry of `M` extends to a rational isometry of `L` acting as the
-identity on the orthogonal complement of `ℚ x + ℚ y`
-(`LinearMap.BilinForm.Isometry.isometryGroupExtend`). Such an extension need not preserve `L`, but
-a nonzero integer `d` carries the orthogonal projection of `L` into `M`, and then every isometry of
-`M` acting trivially on `M / d M` extends to an isometry of `L`. These isometries form a subgroup
-of finite index in the infinite group `O(M)`, and distinct ones have distinct extensions.
+Suppose the rational norm form is anisotropic and indefinite; no rank or nondegeneracy hypothesis is
+needed. Choose lattice vectors $`x` and $`y` of positive and negative norm. They span a binary
+sublattice $`M` whose rational norm form is indefinite and anisotropic, so its primitive
+discriminant is positive and not a square, and $`O(M)` is infinite by Pell's equation. Its rational
+form is nondegenerate, so every isometry of $`M` extends to a rational isometry of $`L` acting as
+the identity on the orthogonal complement of $`\mathbb{Q} x + \mathbb{Q} y`
+({name}`LinearMap.BilinForm.Isometry.isometryGroupExtend`). Such an extension need not preserve
+$`L`, but a nonzero integer $`d` carries the orthogonal projection of $`L` into $`M`, and then every
+isometry of $`M` acting trivially on $`M / d M` extends to an isometry of $`L`. These isometries
+form a subgroup of finite index in the infinite group $`O(M)`, and distinct ones have distinct
+extensions.
 
 In rank two an indefinite lattice with isotropic norm form, such as the hyperbolic plane, can have
 a finite isometry group, so the rank hypothesis of the combined statement cannot be dropped.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.infinite_isometry_of_isIndefinite_of_anisotropic`: an indefinite lattice
-  with anisotropic rational norm form has infinite `O(L)`, and
-  `TauCeti.IntegralLattice.infinite_specialOrthogonalGroup_of_isIndefinite_of_anisotropic`
-  infinite `SO(L)`.
-* `TauCeti.IntegralLattice.infinite_isometry_of_isIndefinite` and
-  `TauCeti.IntegralLattice.infinite_specialOrthogonalGroup_of_isIndefinite`: a nondegenerate
-  indefinite lattice of rank at least three has infinite `O(L)` and `SO(L)`.
+* {forward}`TauCeti.IntegralLattice.infinite_isometry_of_isIndefinite_of_anisotropic`: an indefinite
+  lattice with anisotropic rational norm form has infinite $`O(L)`, and
+  {forward}`TauCeti.IntegralLattice.infinite_specialOrthogonalGroup_of_isIndefinite_of_anisotropic`
+  infinite $`\operatorname{SO}(L)`.
+* {forward}`TauCeti.IntegralLattice.infinite_isometry_of_isIndefinite` and
+  {forward}`TauCeti.IntegralLattice.infinite_specialOrthogonalGroup_of_isIndefinite`: a
+  nondegenerate indefinite lattice of rank at least three has infinite $`O(L)` and
+  $`\operatorname{SO}(L)`.
 
 ## References
 
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 13.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 13.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
 -/
 
 public section
@@ -89,10 +94,10 @@ private theorem restrict_span_pair {L : IntegralLattice V} {x y : L} (hx : 0 < L
 
 /-! ## Extending isometries of the binary sublattice -/
 
-/-- **The extension preserves the lattice.** Let `M` be the restriction of `L` to a submodule `S`
-with nondegenerate rational form, and let `d ≠ 0` carry the orthogonal projection of `L` into the
-carrier of `M`. Then the extension of an isometry of `M` acting trivially on `M / d M` maps `L`
-into itself. -/
+/-- *The extension preserves the lattice.* Let $`M` be the restriction of {lean}`L` to a submodule
+{lean}`S` with nondegenerate rational form, and let $`d \ne 0` carry the orthogonal projection of
+{lean}`L` into the carrier of $`M`. Then the extension of an isometry of $`M` acting trivially on
+$`M / d M` maps {lean}`L` into itself. -/
 private theorem isometryGroupExtend_mem_carrier {L : IntegralLattice V} {S : Submodule ℤ L}
     (hS : (L.restrict S).form.Nondegenerate) {d : ℤ} (hd : d ≠ 0)
     (hdπ : ∀ x ∈ L.carrier,
@@ -119,7 +124,7 @@ private theorem isometryGroupExtend_mem_carrier {L : IntegralLattice V} {S : Sub
 
 /-! ## The anisotropic case -/
 
-/-- **The anisotropic case of the infiniteness of `O(L)`.** An indefinite integral lattice whose
+/-- *The anisotropic case of the infiniteness of $`O(L)`.* An indefinite integral lattice whose
 rational norm form is anisotropic has infinitely many isometries. No rank or nondegeneracy
 hypothesis is needed: anisotropy forces nondegeneracy, and in rank two this is the Pell case. -/
 theorem infinite_isometry_of_isIndefinite_of_anisotropic {L : IntegralLattice V}
@@ -159,8 +164,8 @@ theorem infinite_isometry_of_isIndefinite_of_anisotropic {L : IntegralLattice V}
       hφ (congrArg Subtype.val hgh)
   exact Infinite.of_surjective _ (Isometry.toIsometryGroup L).rangeRestrict_surjective
 
-/-- **The anisotropic case of the infiniteness of `SO(L)`.** An indefinite integral lattice whose
-rational norm form is anisotropic has infinitely many proper isometries. -/
+/-- *The anisotropic case of the infiniteness of $`\operatorname{SO}(L)`.* An indefinite integral
+lattice whose rational norm form is anisotropic has infinitely many proper isometries. -/
 theorem infinite_specialOrthogonalGroup_of_isIndefinite_of_anisotropic {L : IntegralLattice V}
     (hL : L.IsIndefinite) (haniso : L.norm.Anisotropic) : Infinite (specialOrthogonalGroup L) := by
   have := infinite_isometry_of_isIndefinite_of_anisotropic hL haniso
@@ -168,7 +173,7 @@ theorem infinite_specialOrthogonalGroup_of_isIndefinite_of_anisotropic {L : Inte
 
 /-! ## Indefinite lattices of rank at least three -/
 
-/-- **Indefinite lattices have infinite isometry groups.** A nondegenerate indefinite integral
+/-- *Indefinite lattices have infinite isometry groups.* A nondegenerate indefinite integral
 lattice of rank at least three has infinitely many isometries. -/
 theorem infinite_isometry_of_isIndefinite {L : IntegralLattice V} [L.IsNondegenerate]
     (hrank : 3 ≤ finrank ℤ L) (hL : L.IsIndefinite) : Infinite (Isometry L L) := by
@@ -176,7 +181,7 @@ theorem infinite_isometry_of_isIndefinite {L : IntegralLattice V} [L.IsNondegene
   · exact infinite_isometry_of_isIndefinite_of_anisotropic hL haniso
   · exact infinite_isometry_of_not_anisotropic hrank haniso
 
-/-- **Indefinite lattices have infinite special isometry groups.** A nondegenerate indefinite
+/-- *Indefinite lattices have infinite special isometry groups.* A nondegenerate indefinite
 integral lattice of rank at least three has infinitely many proper isometries. -/
 theorem infinite_specialOrthogonalGroup_of_isIndefinite {L : IntegralLattice V}
     [L.IsNondegenerate] (hrank : 3 ≤ finrank ℤ L) (hL : L.IsIndefinite) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Height.Twisted.Weight.Supermodular
 public import Mathlib.Algebra.BigOperators.Finprod
 
+set_option doc.verso true
+
 /-!
 # Global weights of subspaces
 
@@ -33,7 +35,7 @@ namespace TauCeti
 variable {K V ι Ω : Type*} [Field K] [AddCommGroup V] [Module K V] [Fintype ι]
 
 /-- The sum over places of the minimum weights of restricted dual bases.
-As for `finsum`, the value is zero when the local contributions have infinite support. -/
+As for {name}`finsum`, the value is zero when the local contributions have infinite support. -/
 def weight (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     (U : Submodule K V) : ℝ :=
   ∑ᶠ v, localWeight (L v) (c v) U
@@ -119,15 +121,16 @@ theorem weight_comp_of_injective (L : Ω → ι → Module.Dual K V) (c : Ω →
     weight (fun v i ↦ (L v i).comp f) c U = weight L c (U.map f) := by
   simp [weight_def, localWeight_comp_of_injective _ _ hf]
 
-/-- Restricting forms to a subspace `W` gives the global weight of the ambient image subspace. -/
+/-- Restricting forms to a subspace {lean}`W` gives the global weight of the ambient image subspace.
+-/
 @[simp]
 theorem weight_comp_subtype (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     (W : Submodule K V) (U : Submodule K W) :
     weight (fun v i ↦ (L v i).comp W.subtype) c U = weight L c (U.map W.subtype) :=
   weight_comp_of_injective L c W.injective_subtype U
 
-/-- On a subspace `U ≤ W`, the global weight of `U.comap W.subtype` for the restricted forms on
-`W` equals the ambient global weight of `U`. -/
+/-- On a subspace $`U \le W`, the global weight of {lean}`U.comap W.subtype` for the restricted
+forms on {lean}`W` equals the ambient global weight of {lean}`U`. -/
 theorem weight_comap_subtype (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     {U W : Submodule K V} (hUW : U ≤ W) :
     weight (fun v i ↦ (L v i).comp W.subtype) c (U.comap W.subtype) = weight L c U := by

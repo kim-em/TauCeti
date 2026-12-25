@@ -14,25 +14,28 @@ import TauCeti.NumberTheory.NumberField.AdjoinPair
 import TauCeti.RingTheory.MvPolynomial.Abv.Eval
 import TauCeti.RingTheory.MvPolynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # Power vanishing for points of small height
 
-Let `P` be an integer polynomial and `x` an algebraic zero of `P`. If `p` is prime, the
-Frobenius congruence ensures that `P(x ^ p) / p` is the value at `x` of an integer polynomial
-of degree at most `p * P.totalDegree`. The product formula then forces `P(x ^ p) = 0` when
-`log ℓ(P) + p * P.totalDegree * h_aff(x) < log p`, where `ℓ(P)` is the sum of the absolute
-values of the coefficients. This gives vanishing at composite powers when the corresponding
-inequality holds for each prime divisor.
+Let $`P` be an integer polynomial and $`x` an algebraic zero of $`P`. If $`p` is prime, the
+Frobenius congruence ensures that $`P(x^p) / p` is the value at $`x` of an integer polynomial of
+degree at most $`p \cdot \operatorname{totalDegree}(P)`. The product formula then forces
+$`P(x^p) = 0` when
+$`\log \ell(P) + p \cdot \operatorname{totalDegree}(P) \cdot h_{\mathrm{aff}}(x) < \log p`, where
+$`\mathcal{l}(P)` is the sum of the absolute values of the coefficients. This gives vanishing at
+composite powers when the corresponding inequality holds for each prime divisor.
 
-When `P ≠ 0` and the coordinates of `x` are nonzero, vanishing at the exponents
-`N! * j + 1` forces two distinct monomials of `P` to have equal `N!`-th powers at `x`.
+When $`P \ne 0` and the coordinates of $`x` are nonzero, vanishing at the exponents
+$`N! \cdot j + 1` forces two distinct monomials of $`P` to have equal $`N!`-th powers at $`x`.
 
 ## References
 
-* E. Bombieri, *Subvarieties of Linear Tori and the Unit Equation: A Survey*, in
+* E. Bombieri, _Subvarieties of Linear Tori and the Unit Equation: A Survey_, in
   Analytic Number Theory, London Math. Soc. Lecture Note Ser. 247 (1997), 1–20, Lemma 1,
   its corollary, and the proof of Theorem 1.
-* W. M. Schmidt, *Heights of points on subvarieties of 𝔾ₘⁿ*, in Number Theory (Paris 1993–94),
+* W. M. Schmidt, _Heights of points on subvarieties of 𝔾ₘⁿ_, in Number Theory (Paris 1993–94),
   London Math. Soc. Lecture Note Ser. 235 (1996), 157–188.
 -/
 
@@ -42,10 +45,11 @@ open Finset Height Height.AdmissibleAbsValues MvPolynomial NumberField Real
 
 namespace TauCeti
 
-/-- If an algebraic zero `x` of an integer polynomial `P` has a nonzero evaluation at the
-coordinatewise `p`-th power, with `p` prime, then
-`log p ≤ log ℓ(P) + p * P.totalDegree * h_aff(x)`. This is the prime step of Schmidt's
-small-point argument. The heights are normalized here by the degree of the number field. -/
+/-- If an algebraic zero {lean}`x` of an integer polynomial {lean}`P` has a nonzero evaluation at
+the coordinatewise {lean}`p`-th power, with {lean}`p` prime, then
+$`\log p \le \log \ell(P) + p \cdot \operatorname{totalDegree}(P) \cdot h_{\mathrm{aff}}(x)`. This
+is the prime step of Schmidt's small-point argument. The heights are normalized here by the degree
+of the number field. -/
 theorem log_prime_le_of_aeval_pow_ne_zero_of_numberField {K ι : Type*}
     [Field K] [NumberField K] [Finite ι] {P : MvPolynomial ι ℤ} {x : ι → K}
     {p : ℕ} (hp : p.Prime) (hx : aeval x P = 0) (hne : aeval (x ^ p) P ≠ 0) :
@@ -97,8 +101,9 @@ theorem log_prime_le_of_aeval_pow_ne_zero_of_numberField {K ι : Type*}
   rw [mul_div_assoc, sub_le_iff_le_add'] at hscaled
   exact hscaled
 
-/-- For prime `p`, the coordinatewise `p`-th power of an algebraic zero `x` is again a
-zero if the affine height of `x` and the polynomial length satisfy Schmidt's inequality. -/
+/-- For prime {lean}`p`, the coordinatewise {lean}`p`-th power of an algebraic zero {lean}`x` is
+again a zero if the affine height of {lean}`x` and the polynomial length satisfy Schmidt's
+inequality. -/
 theorem aeval_prime_pow_eq_zero_of_small_height {F : Type*} [Field F] [CharZero F]
     {n : ℕ} {P : MvPolynomial (Fin n) ℤ} {x : Fin n → F} (hxa : ∀ i, IsAlgebraic ℚ (x i))
     {p : ℕ} (hp : p.Prime) (hx : aeval x P = 0)
@@ -123,9 +128,10 @@ theorem aeval_prime_pow_eq_zero_of_small_height {F : Type*} [Field F] [CharZero 
   by_contra hne
   exact hsmall.not_ge (log_prime_le_of_aeval_pow_ne_zero_of_numberField hp hy hne)
 
-/-- A power `x ^ m` of an algebraic zero of an integer polynomial is again a zero if, for every
-prime divisor `p` of `m`, one has `log ℓ(P) + m * P.totalDegree * h_aff(x) < log p`.
-The exponent `m = 1` recovers the original zero. -/
+/-- A power $`x^m` of an algebraic zero of an integer polynomial is again a zero if, for every prime
+divisor $`p` of {lean}`m`, one has
+$`\log \ell(P) + m \cdot \operatorname{totalDegree}(P) \cdot h_{\mathrm{aff}}(x) < \log p`. The
+exponent $`m = 1` recovers the original zero. -/
 theorem aeval_pow_eq_zero_of_small_height {F : Type*} [Field F] [CharZero F] {n : ℕ}
     {P : MvPolynomial (Fin n) ℤ} {x : Fin n → F} (hxa : ∀ i, IsAlgebraic ℚ (x i))
     (hx : aeval x P = 0) {m : ℕ} (hm : m ≠ 0)
@@ -148,9 +154,9 @@ theorem aeval_pow_eq_zero_of_small_height {F : Type*} [Field F] [CharZero F] {n 
       hsmall p hp (dvd_mul_right p a)
 
 /-- A sufficiently small algebraic torus zero of a nonzero integer polynomial has two
-distinct support monomials whose ratio is an `N!`-th root of unity. Here the threshold uses an
-integer cutoff `N`, and the inequality of the two exponent vectors gives a nontrivial
-monomial equation through `x`. -/
+distinct support monomials whose ratio is an $`N!`-th root of unity. Here the threshold uses an
+integer cutoff {lean}`N`, and the inequality of the two exponent vectors gives a nontrivial
+monomial equation through {lean}`x`. -/
 theorem exists_ne_support_monomial_pow_eq_of_small_height {F : Type*} [Field F] [CharZero F]
     {n : ℕ} {P : MvPolynomial (Fin n) ℤ} (hP : P ≠ 0)
     {x : Fin n → F} (hxa : ∀ i, IsAlgebraic ℚ (x i)) (hx₀ : ∀ i, x i ≠ 0)

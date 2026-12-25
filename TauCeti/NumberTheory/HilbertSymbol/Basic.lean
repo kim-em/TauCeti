@@ -9,29 +9,33 @@ public import TauCeti.Algebra.Quaternion.SplittingCriterion
 public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm-equation Hilbert symbol
 
-`TauCeti.hilbertSymbol a b` is the sign `+1` when `b = x² - a y²` is solvable, and
-`-1` otherwise. The definition makes sense over any field. This file supplies the
-field-generic part of its theory: the quadratic-algebra norm and quaternion splitting
-criteria, symmetry, square rescaling, invariance under isomorphisms of fields, and the elementary
-split values.
+{forward}`TauCeti.hilbertSymbol` of $`a` and $`b` is the sign $`+1` when $`b = x^2 - a y^2` is
+solvable, and $`-1` otherwise. The definition makes sense over any field. This file supplies the
+field-generic part of its theory: the quadratic-algebra norm and quaternion splitting criteria,
+symmetry, square rescaling, invariance under isomorphisms of fields, and the elementary split
+values.
 
 The comparison theorems reuse the four-fold splitting criterion in
-`TauCeti.Algebra.Quaternion.SplittingCriterion`. No local classification enters the
+{module}`TauCeti.Algebra.Quaternion.SplittingCriterion`. No local classification enters the
 definition. In particular, no bimultiplicativity is asserted over an arbitrary field:
 that property needs a local norm-index theorem.
 
 The symbol factors through square classes, so its value can be computed from any unit
-representatives. Inverting either parameter preserves its square class and hence the symbol,
-as expressed by `TauCeti.hilbertSymbol_inv_left` and `TauCeti.hilbertSymbol_inv_right`.
+representatives. Inverting either parameter preserves its square class and hence the symbol, as
+expressed by {forward}`TauCeti.hilbertSymbol_inv_left` and
+{forward}`TauCeti.hilbertSymbol_inv_right`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1, Proposition 1.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter III, §2.7.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1, Proposition 1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter III, §2.7.
 -/
 
 public section
@@ -95,16 +99,16 @@ theorem hilbertSymbol_eq_one_of_isSquare_right (a : Kˣ) {b : Kˣ} (hb : IsSquar
   obtain ⟨c, rfl⟩ := hb
   exact (hilbertSymbol_eq_one_iff _ _).mpr ⟨c, 0, by simp [pow_two]⟩
 
-/-- The second parameter `1` has positive symbol. -/
+/-- The second parameter $`1` has positive symbol. -/
 @[simp] theorem hilbertSymbol_one_right (a : Kˣ) : hilbertSymbol a 1 = 1 :=
   hilbertSymbol_eq_one_of_isSquare_right a (by simp)
 
-/-- The norm of the square-root generator is `-a`. -/
+/-- The norm of the square-root generator is $`-a`. -/
 @[simp] theorem hilbertSymbol_neg_self (a : Kˣ) : hilbertSymbol a (-a) = 1 :=
   (hilbertSymbol_eq_one_iff _ _).mpr ⟨0, 1, by simp⟩
 
-/-- `(a, ab)_K = (a, -b)_K`: the two second arguments differ by the norm `-a` from `K(√a)`. This
-holds over every field, since both norm equations are solvable together. -/
+/-- $`(a, ab)_K = (a, -b)_K`: the two second arguments differ by the norm $`-a` from $`K(\sqrt{a})`.
+This holds over every field, since both norm equations are solvable together. -/
 theorem hilbertSymbol_self_mul (a b : Kˣ) :
     hilbertSymbol a (a * b) = hilbertSymbol a (-b) := by
   have h : hilbertSymbol a (a * b) = 1 ↔ hilbertSymbol a (-b) = 1 := by
@@ -121,12 +125,13 @@ theorem hilbertSymbol_self_mul (a b : Kˣ) :
   · rw [h1, h.1 h1]
   · rw [Int.units_ne_iff_eq_neg.mp h1, Int.units_ne_iff_eq_neg.mp (mt h.2 h1)]
 
-/-- `(a, -ab)_K = (a, b)_K`: the two second arguments differ by the norm `-a` from `K(√a)`. -/
+/-- $`(a, -ab)_K = (a, b)_K`: the two second arguments differ by the norm $`-a` from $`K(\sqrt{a})`.
+-/
 theorem hilbertSymbol_neg_self_mul (a b : Kˣ) :
     hilbertSymbol a (-(a * b)) = hilbertSymbol a b := by
   rw [← mul_neg, hilbertSymbol_self_mul, neg_neg]
 
-/-- The Steinberg relation follows from the norm of `1 + √a`. -/
+/-- The Steinberg relation follows from the norm of $`1 + \sqrt{a}`. -/
 @[simp] theorem hilbertSymbol_one_sub (a : Kˣ) (h : (1 : K) - a ≠ 0) :
     hilbertSymbol a (Units.mk0 (1 - a) h) = 1 :=
   (hilbertSymbol_eq_one_iff _ _).mpr ⟨1, 1, by simp⟩
@@ -198,7 +203,7 @@ theorem hilbertSymbol_inv_right (a b : Kˣ) :
   · simpa only [inv_mul_cancel] using (IsSquare.one : IsSquare (1 : Kˣ))
 
 /-- The Hilbert symbol is invariant under a ring isomorphism of fields: the norm equation
-`b = x² - a y²` is solvable over `K` exactly when its image is solvable over `L`. -/
+$`b = x^2 - a y^2` is solvable over {lean}`K` exactly when its image is solvable over {lean}`L`. -/
 @[simp]
 theorem hilbertSymbol_units_map_ringEquiv {L : Type*} [Field L] (e : K ≃+* L) (a b : Kˣ) :
     hilbertSymbol (Units.map (e : K →* L) a) (Units.map (e : K →* L) b) = hilbertSymbol a b := by
@@ -236,13 +241,13 @@ theorem hilbertSymbol_eq_one_iff_nonempty_algEquiv_matrix (a b : Kˣ) :
   rw [hilbertSymbol_eq_one_iff,
     QuaternionAlgebra.nonempty_algEquiv_matrix_iff_exists_eq_sq_sub_mul_sq]
 
-/-- The negative sign is equivalent to `ℍ[K,a,b]` being a division algebra. -/
+/-- The negative sign is equivalent to $`\mathbb{H}[K,a,b]` being a division algebra. -/
 theorem hilbertSymbol_eq_neg_one_iff_forall_isUnit (a b : Kˣ) :
     hilbertSymbol a b = -1 ↔ ∀ x : ℍ[K,(a : K),(b : K)], x ≠ 0 → IsUnit x := by
   rw [← Int.units_ne_iff_eq_neg, Ne, hilbertSymbol_eq_one_iff_nonempty_algEquiv_matrix,
     QuaternionAlgebra.nonempty_algEquiv_matrix_iff_not_forall_isUnit, not_not]
 
-/-- The positive sign is equivalent to isotropy of the ternary form `⟨1,-a,-b⟩`. -/
+/-- The positive sign is equivalent to isotropy of the ternary form $`\langle1,-a,-b\rangle`. -/
 theorem hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares (a b : Kˣ) :
     hilbertSymbol a b = 1 ↔
       ¬(QuadraticMap.weightedSumSquares K ![1, -(a : K), -(b : K)]).Anisotropic := by
@@ -283,7 +288,7 @@ theorem hilbertSymbol_eq_one_of_isSquare_left {a : Kˣ} (ha : IsSquare a) (b : K
   rw [hilbertSymbol_comm]
   exact hilbertSymbol_eq_one_of_isSquare_right b ha
 
-/-- The first parameter `1` has positive symbol. -/
+/-- The first parameter $`1` has positive symbol. -/
 @[simp] theorem hilbertSymbol_one_left (b : Kˣ) : hilbertSymbol 1 b = 1 :=
   hilbertSymbol_eq_one_of_isSquare_left (by simp) b
 

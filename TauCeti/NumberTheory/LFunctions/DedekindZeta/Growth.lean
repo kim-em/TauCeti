@@ -10,13 +10,17 @@ public import TauCeti.Analysis.Complex.GrowthOrder.Logarithmic
 
 import TauCeti.NumberTheory.LFunctions.Theta.Mellin.Growth
 
+set_option doc.verso true
+
 /-!
 # Order of the completed Dedekind zeta function
 
-By `toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum`, the entire extension of
-`s(s - 1) Λ_K(s)` is a finite sum of the pole-cleared Mellin completions of ideal lattices.
-The split Mellin estimates for these lattices bound the entire extension by
-`exp (C (1 + ‖s‖) log (2 + ‖s‖))`, the order-one estimate used for Hadamard factorization.
+By
+{name (full := TauCeti.LFunctions.toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum)}`toMeromorphicNFOn_mul_completedDedekindZeta_eq_sum`,
+the entire extension of $`s(s - 1) \Lambda_K(s)` is a finite sum of the pole-cleared Mellin
+completions of ideal lattices. The split Mellin estimates for these lattices bound the entire
+extension by $`\exp (C (1 + \|s\|) \log (2 + \|s\|))`, the order-one estimate used for Hadamard
+factorization.
 -/
 
 public section
@@ -28,7 +32,7 @@ namespace TauCeti.LFunctions
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- The pole-cleared completed Dedekind zeta function satisfies a global
-`exp (C (1 + ‖s‖) log (2 + ‖s‖))` bound. -/
+$`\exp (C (1 + \|s\|) \log (2 + \|s\|))` bound. -/
 theorem exists_norm_toMeromorphicNFOn_mul_completedDedekindZeta_le_exp_mul_log :
     ∃ C > 0, ∀ s : ℂ, ‖toMeromorphicNFOn
       (fun z : ℂ ↦ z * (z - 1) * completedDedekindZeta K z) univ s‖ ≤
@@ -52,7 +56,7 @@ theorem exists_norm_toMeromorphicNFOn_mul_completedDedekindZeta_le_exp_mul_log :
   exact (by simpa using hsum : _ ≤ _).trans
     (Real.mul_exp_mul_one_add_mul_log_two_add_le (by positivity) (norm_nonneg s))
 
-/-- The entire extension of `s(s - 1) Λ_K(s)` has growth order at most one. -/
+/-- The entire extension of $`s(s - 1) \Lambda_K(s)` has growth order at most one. -/
 theorem orderLE_toMeromorphicNFOn_mul_completedDedekindZeta :
     OrderLE (toMeromorphicNFOn
       (fun s : ℂ ↦ s * (s - 1) * completedDedekindZeta K s) univ) 1 := by

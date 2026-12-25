@@ -10,61 +10,79 @@ public import Mathlib.NumberTheory.Height.Basic
 import all Mathlib.NumberTheory.Height.Basic
 import TauCeti.Algebra.Field.LinearFractional
 import TauCeti.NumberTheory.Height.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height bounds for coordinate ratios and from local estimates
 
-The height of a ratio of two coordinates is bounded by the projective height of the tuple, and
-the height of a quotient by the sum of the heights of its numerator and denominator. Conversely,
-normalizing at any nonzero coordinate `x i₀ ≠ 0` bounds `mulHeight x` by the product of
-`mulHeight₁ (x i / x i₀)` over `i ≠ i₀` (`Height.mulHeight_le_prod_mulHeight₁_div`), so on a
-nontrivial index type at least one ratio has logarithmic height at least `h(x) / (card ι - 1)`
-(`Height.exists_ne_logHeight_le_mul_logHeight₁_div`,
-`Height.exists_logHeight_le_mul_logHeight₁_div`). If
-`t (x - θ₂ y) = x - θ₀ y`, the formula `x / y = (θ₀ - t θ₂) / (1 - t)` bounds the height of
-`x / y` by those of `t`, `θ₀` and `θ₂`; this recovers a Thue solution from a unit equation.
-These bounds control the affine coordinates of a projective point after normalization.
-Both multiplicative and logarithmic heights are treated over any field with admissible
-absolute values and any finite coordinate type.
+The height of a ratio of two coordinates is bounded by the projective height of the tuple, and the
+height of a quotient by the sum of the heights of its numerator and denominator. Conversely,
+normalizing at any nonzero coordinate $`x i_0 \ne 0` bounds $`\operatorname{mulHeight}(x)` by the
+product of $`\operatorname{mulHeight}_1(x(i) / x(i_0))` over $`i \ne i_0`
+({forward}`Height.mulHeight_le_prod_mulHeight₁_div`), so on a nontrivial index type at least one
+ratio has logarithmic height at least $`h(x) / (\operatorname{card} \iota - 1)`
+({forward}`Height.exists_ne_logHeight_le_mul_logHeight₁_div`,
+{forward}`Height.exists_logHeight_le_mul_logHeight₁_div`). If
+$`t (x - \theta_2 y) = x - \theta_0 y`, the formula $`x / y = (\theta_0 - t \theta_2) / (1 - t)`
+bounds the height of $`x / y` by those of $`t`, $`\theta_0` and $`\theta_2`; this recovers a Thue
+solution from a unit equation. These bounds control the affine coordinates of a projective point
+after normalization. Both multiplicative and logarithmic heights are treated over any field with
+admissible absolute values and any finite coordinate type.
 
 Changing the signs of some coordinates of a tuple changes none of its local factors, so it does
 not change the height. Together with invariance under scaling and reindexing, this is how the
 height of a subspace is compared with the height of its orthogonal complement, whose Plücker
 coordinates are those of the subspace up to a common factor, signs and reindexing.
 
-A height bound for a tuple `z` in terms of a tuple `x` often comes from estimates at each
-absolute value separately: the local factor `⨆ i, v (z i)` is at most a constant times
-`(⨆ j, v (x j)) ^ p` at the archimedean absolute values, and at most `(⨆ j, v (x j)) ^ p` at the
-nonarchimedean ones. `Height.mulHeight_le_of_forall_iSup_le` multiplies these estimates over all
-absolute values. This is how heights of polynomial expressions such as determinants are bounded,
-since no bound for the height of a sum in terms of the heights of its terms holds. Its constant
-case `Height.mulHeight_le_pow_totalWeight` bounds the height of a single tuple whose local factors
-are at most `C` at the archimedean absolute values and at most `1` at the others; for instance a
-tuple of natural numbers at most `N ≥ 1` has height at most `N ^ totalWeight K`
-(`Height.mulHeight_natCast_le`). Conversely, two tuples with the same local factors everywhere
-have the same height (`Height.mulHeight_eq_of_forall_iSup_eq`), which computes the height of the
-tuple of powers `α ^ k`, `0 ≤ k ≤ d`, as `mulHeight₁ α ^ d` (`Height.mulHeight_pow_range`).
+A height bound for a tuple $`z` in terms of a tuple $`x` often comes from estimates at each absolute
+value separately: the local factor $`\sup_i v(z(i))` is at most a constant times
+$`(\sup_j v(x(j)))^p` at the archimedean absolute values, and at most $`(\sup_j v(x(j)))^p` at the
+nonarchimedean ones. {forward}`Height.mulHeight_le_of_forall_iSup_le` multiplies these estimates
+over all absolute values. This is how heights of polynomial expressions such as determinants are
+bounded, since no bound for the height of a sum in terms of the heights of its terms holds. Its
+constant case {forward}`Height.mulHeight_le_pow_totalWeight` bounds the height of a single tuple
+whose local factors are at most $`C` at the archimedean absolute values and at most $`1` at the
+others; for instance a tuple of natural numbers at most $`N \ge 1` has height at most
+$`N^{\operatorname{totalWeight}(K)}` ({forward}`Height.mulHeight_natCast_le`). Conversely, two
+tuples with the same local factors everywhere have the same height
+({forward}`Height.mulHeight_eq_of_forall_iSup_eq`), which computes the height of the tuple of powers
+$`\alpha^k`, $`0 \le k \le d`, as $`\operatorname{mulHeight}_1(\alpha)^d`
+({forward}`Height.mulHeight_pow_range`).
 
 ## Implementation notes
 
 The nonarchimedean step needs the finiteness of the multiplicative support of the local factors
-`⨆ i, v (x i)`, which Mathlib proves by the `private` `fun_prop` lemma
-`Height.hasFiniteMulSupport_iSup_nonarchAbsVal` in `Mathlib/NumberTheory/Height/Basic.lean`; it
-is reached by `import all`, as in `TauCeti/NumberTheory/Height/LinearForm.lean`.
+$`\sup_i v(x(i))`, which Mathlib proves by the private {tactic}`fun_prop` lemma
+{name (scope := "Mathlib.NumberTheory.Height.Basic")}`Height.hasFiniteMulSupport_iSup_nonarchAbsVal`
+in {module}`Mathlib.NumberTheory.Height.Basic`; it is reached by {lit}`import all`, as in
+{module -checked}`TauCeti.NumberTheory.Height.LinearForm`.
 
 ## References
 
-The ratio bounds are adapted from Ralf Stephan's `ArithmeticHeights/Northcott.lean` in
-[`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean),
-commit `e443c2479e19f7665b31d8e94e2317c8ced1ca06` (Apache 2.0), and the converse Segre ratio lower
-bound follows E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), proof of
-Lemma 7.5.19, and `DiophantineApproximation/GeneralizedRothLemma.lean` in `rwst/Subspace-Theorems`,
-commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0). The local-to-global bound follows
-`DiophantineApproximation/HeightTransport.lean` in the same repository, snapshot
-`c26d909dc48cf7fe` (Apache 2.0); see also Bombieri–Gubler, §1.6. The constant bound, the bound for
-natural numbers and the height of the tuple of powers follow
-`DiophantineApproximation/MonomialHeight.lean` in the same repository, commit
-`09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+The ratio bounds are adapted from Ralf Stephan's
+[ArithmeticHeights/Northcott.lean](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean)
+in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/Northcott.lean),
+commit [e443c2479e19f7665b31d8e94e2317c8ced1ca06][SubspaceTheorems-e443c24] (Apache 2.0), and the
+converse Segre ratio lower bound follows E. Bombieri and W. Gubler, _Heights in Diophantine
+Geometry_ (2006), proof of Lemma 7.5.19, and
+[DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338][SubspaceTheorems-09835cb] (Apache 2.0). The
+local-to-global bound follows
+[DiophantineApproximation/HeightTransport.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/HeightTransport.lean)
+in the same repository, snapshot
+[c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache 2.0);
+see also Bombieri–Gubler, §1.6. The constant bound, the bound for natural numbers and the height of
+the tuple of powers follow
+[DiophantineApproximation/MonomialHeight.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/MonomialHeight.lean)
+in the same repository, commit [09835cb23557ae5ae0cf55a9c4ab9055f5d60338][SubspaceTheorems-09835cb]
+(Apache 2.0).
+
+[SubspaceTheorems-e443c24]: https://github.com/rwst/Subspace-Theorems/tree/e443c2479e19f7665b31d8e94e2317c8ced1ca06
+[SubspaceTheorems-09835cb]: https://github.com/rwst/Subspace-Theorems/tree/09835cb23557ae5ae0cf55a9c4ab9055f5d60338
 -/
 
 public section
@@ -87,8 +105,10 @@ lemma logHeight₁_div_le_logHeight (x : ι → K) (i j : ι) :
   simpa only [Matrix.vecCons, Fin.comp_cons, Matrix.empty_eq] using logHeight_comp_le ![i, j] x
 
 omit [Finite ι] in
-/-- For any nonzero coordinate `x i₀ ≠ 0`, the multiplicative height `mulHeight x` is at most the
-product of the heights `mulHeight₁ (x i / x i₀)` of the coordinate ratios for `i ≠ i₀`. -/
+/-- For any nonzero coordinate {lean}`x i₀ ≠ 0`, the multiplicative height {lean}`mulHeight x` is at
+most the product of the heights $`\operatorname{mulHeight}_1(x(i) / x(i_0))` of the coordinate
+ratios for $`i \ne i_0`.
+-/
 lemma mulHeight_le_prod_mulHeight₁_div [Fintype ι] [DecidableEq ι] {x : ι → K} {i₀ : ι}
     (hx₀ : x i₀ ≠ 0) :
     mulHeight x ≤ ∏ i ∈ Finset.univ.erase i₀, mulHeight₁ (x i / x i₀) := by
@@ -103,8 +123,9 @@ lemma mulHeight_le_prod_mulHeight₁_div [Fintype ι] [DecidableEq ι] {x : ι �
         rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i₀), div_self hx₀, mulHeight₁_one, one_mul]
 
 omit [Finite ι] in
-/-- For any nonzero coordinate `x i₀ ≠ 0`, the logarithmic height `logHeight x` is at most the sum
-of the logarithmic heights `logHeight₁ (x i / x i₀)` of the coordinate ratios for `i ≠ i₀`. -/
+/-- For any nonzero coordinate {lean}`x i₀ ≠ 0`, the logarithmic height {lean}`logHeight x` is at
+most the sum of the logarithmic heights $`\operatorname{logHeight}_1(x(i) / x(i_0))` of the
+coordinate ratios for $`i \ne i_0`. -/
 lemma logHeight_le_sum_logHeight₁_div [Fintype ι] [DecidableEq ι] {x : ι → K} {i₀ : ι}
     (hx₀ : x i₀ ≠ 0) :
     logHeight x ≤ ∑ i ∈ Finset.univ.erase i₀, logHeight₁ (x i / x i₀) := by
@@ -113,8 +134,9 @@ lemma logHeight_le_sum_logHeight₁_div [Fintype ι] [DecidableEq ι] {x : ι �
   rw [Real.log_prod fun i _ ↦ (mulHeight₁_pos _).ne']
   exact Finset.sum_congr rfl fun i _ ↦ (logHeight₁_eq_log_mulHeight₁ _).symm
 
-/-- For any nonzero coordinate `x i₀ ≠ 0` of a tuple on a nontrivial finite index type `ι`, there
-exists `i₁ ≠ i₀` such that `mulHeight x ≤ mulHeight₁ (x i₁ / x i₀) ^ (Nat.card ι - 1)`. -/
+/-- For any nonzero coordinate {lean}`x i₀ ≠ 0` of a tuple on a nontrivial finite index type
+{lean}`ι`, there exists $`i_1 \ne i_0` such that
+{forward_lean}`mulHeight x ≤ mulHeight₁ (x i₁ / x i₀) ^ (Nat.card ι - 1)`. -/
 lemma exists_ne_mulHeight_le_mulHeight₁_div_pow [Nontrivial ι] {x : ι → K} {i₀ : ι}
     (hx₀ : x i₀ ≠ 0) :
     ∃ i₁ ≠ i₀, mulHeight x ≤ mulHeight₁ (x i₁ / x i₀) ^ (Nat.card ι - 1) := by
@@ -134,8 +156,9 @@ lemma exists_ne_mulHeight_le_mulHeight₁_div_pow [Nontrivial ι] {x : ι → K}
         rw [Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_univ,
           Nat.card_eq_fintype_card]
 
-/-- Every nonzero tuple on a nontrivial finite index type `ι` has two distinct coordinates `i₀ ≠ i₁`
-with `x i₀ ≠ 0` such that `mulHeight x ≤ mulHeight₁ (x i₁ / x i₀) ^ (Nat.card ι - 1)`. -/
+/-- Every nonzero tuple on a nontrivial finite index type {lean}`ι` has two distinct coordinates
+$`i_0 \ne i_1` with $`x i_0 \ne 0` such that
+{forward_lean}`mulHeight x ≤ mulHeight₁ (x i₁ / x i₀) ^ (Nat.card ι - 1)`. -/
 lemma exists_mulHeight_le_mulHeight₁_div_pow [Nontrivial ι] {x : ι → K} (hx : x ≠ 0) :
     ∃ i₀ i₁ : ι, i₀ ≠ i₁ ∧ x i₀ ≠ 0 ∧
       mulHeight x ≤ mulHeight₁ (x i₁ / x i₀) ^ (Nat.card ι - 1) := by
@@ -143,8 +166,9 @@ lemma exists_mulHeight_le_mulHeight₁_div_pow [Nontrivial ι] {x : ι → K} (h
   obtain ⟨i₁, hi₁, hle⟩ := exists_ne_mulHeight_le_mulHeight₁_div_pow hx₀
   exact ⟨i₀, i₁, hi₁.symm, hx₀, hle⟩
 
-/-- For any nonzero coordinate `x i₀ ≠ 0` of a tuple on a nontrivial finite index type `ι`, there
-exists `i₁ ≠ i₀` such that `logHeight x ≤ (Nat.card ι - 1) * logHeight₁ (x i₁ / x i₀)`. -/
+/-- For any nonzero coordinate {lean}`x i₀ ≠ 0` of a tuple on a nontrivial finite index type
+{lean}`ι`, there exists $`i_1 \ne i_0` such that
+{forward_lean}`logHeight x ≤ (Nat.card ι - 1) * logHeight₁ (x i₁ / x i₀)`. -/
 lemma exists_ne_logHeight_le_mul_logHeight₁_div [Nontrivial ι] {x : ι → K} {i₀ : ι}
     (hx₀ : x i₀ ≠ 0) :
     ∃ i₁ ≠ i₀, logHeight x ≤ (Nat.card ι - 1 : ℝ) * logHeight₁ (x i₁ / x i₀) := by
@@ -155,8 +179,9 @@ lemma exists_ne_logHeight_le_mul_logHeight₁_div [Nontrivial ι] {x : ι → K}
   refine (Real.log_le_log (mulHeight_pos x) hle).trans_eq ?_
   rw [Real.log_pow, Nat.cast_sub hcard, Nat.cast_one, logHeight₁_eq_log_mulHeight₁]
 
-/-- Every nonzero tuple on a nontrivial finite index type `ι` has two distinct coordinates `i₀ ≠ i₁`
-with `x i₀ ≠ 0` such that `logHeight x ≤ (Nat.card ι - 1) * logHeight₁ (x i₁ / x i₀)`. -/
+/-- Every nonzero tuple on a nontrivial finite index type {lean}`ι` has two distinct coordinates
+$`i_0 \ne i_1` with $`x i_0 \ne 0` such that
+{forward_lean}`logHeight x ≤ (Nat.card ι - 1) * logHeight₁ (x i₁ / x i₀)`. -/
 lemma exists_logHeight_le_mul_logHeight₁_div [Nontrivial ι] {x : ι → K} (hx : x ≠ 0) :
     ∃ i₀ i₁ : ι, i₀ ≠ i₁ ∧ x i₀ ≠ 0 ∧
       logHeight x ≤ (Nat.card ι - 1 : ℝ) * logHeight₁ (x i₁ / x i₀) := by
@@ -169,10 +194,10 @@ lemma logHeight₁_div_le (x y : K) : logHeight₁ (x / y) ≤ logHeight₁ x + 
   rw [div_eq_mul_inv, ← logHeight₁_inv y]
   exact logHeight₁_mul_le x y⁻¹
 
-/-- If `t (x - θ₂ y) = x - θ₀ y` with `θ₀ ≠ θ₂`, so that for `y ≠ 0`
-`x / y = (θ₀ - t θ₂) / (1 - t)`, then
-`h(x / y) ≤ 2 h(t) + h(θ₀) + h(θ₂) + 2 totalWeight K log 2`.
-For `y = 0` the quotient is the field's totalized `0` and the bound is trivial. -/
+/-- If $`t (x - \theta_2 y) = x - \theta_0 y` with $`\theta_0 \ne \theta_2`, so that for $`y \ne 0`
+$`x / y = (\theta_0 - t \theta_2) / (1 - t)`, then
+$`h(x / y) \le 2 h(t) + h(\theta_0) + h(\theta_2) + 2 \operatorname{totalWeight}(K) \log 2`.
+For $`y = 0` the quotient is the field's totalized $`0` and the bound is trivial. -/
 lemma logHeight₁_div_le_of_mul_sub_mul_eq {θ₀ θ₂ x y t : K} (hθ : θ₀ ≠ θ₂)
     (ht : t * (x - θ₂ * y) = x - θ₀ * y) :
     logHeight₁ (x / y) ≤ 2 * logHeight₁ t + logHeight₁ θ₀ + logHeight₁ θ₂ +
@@ -187,9 +212,10 @@ lemma logHeight₁_div_le_of_mul_sub_mul_eq {θ₀ θ₂ x y t : K} (hθ : θ₀
     logHeight₁_mul_le t θ₂]
 
 open AdmissibleAbsValues in
-/-- **Local-to-global height bound.** Suppose that at every archimedean absolute value `v` the
-local factor `⨆ i, v (z i)` is at most `C * (⨆ j, v (x j)) ^ p`, and at every nonarchimedean one
-it is at most `(⨆ j, v (x j)) ^ p`. Then `mulHeight z ≤ C ^ totalWeight K * mulHeight x ^ p`. -/
+/-- *Local-to-global height bound.* Suppose that at every archimedean absolute value $`v` the local
+factor $`\sup_i v(z(i))` is at most $`C \cdot (\sup_j v(x(j)))^p`, and at every nonarchimedean one
+it is at most $`(\sup_j v(x(j)))^p`. Then {lean}`mulHeight z ≤ C ^ totalWeight K * mulHeight x ^ p`.
+-/
 lemma mulHeight_le_of_forall_iSup_le {ι' : Type*} [Finite ι'] (x : ι → K) (z : ι' → K) {C : ℝ}
     (hC : 1 ≤ C) {p : ℕ}
     (harch : ∀ v ∈ archAbsVal (K := K), ⨆ i, v (z i) ≤ C * (⨆ j, v (x j)) ^ p)
@@ -224,7 +250,7 @@ lemma mulHeight_le_of_forall_iSup_le {ι' : Type*} [Finite ι'] (x : ι → K) (
       ((hasFiniteMulSupport_iSup_nonarchAbsVal hx).pow p) fun v ↦ hnon v.val v.prop
 
 omit [Finite ι] [AdmissibleAbsValues K] in
-/-- A tuple with the same local factor `⨆ i, v (x i)` at every absolute value as a nonzero tuple
+/-- A tuple with the same local factor $`\sup_i v(x(i))` at every absolute value as a nonzero tuple
 is nonzero: the trivial absolute value sees a nonzero coordinate. -/
 lemma ne_zero_of_forall_iSup_eq {ι' : Type*} {x : ι → K} {y : ι' → K} (hx : x ≠ 0)
     (h : ∀ v : AbsoluteValue K ℝ, ⨆ i, v (x i) = ⨆ i, v (y i)) : y ≠ 0 := by
@@ -239,7 +265,7 @@ lemma ne_zero_of_forall_iSup_eq {ι' : Type*} {x : ι → K} {y : ι' → K} (hx
   norm_num [h AbsoluteValue.trivial] at h1
 
 omit [Finite ι] in
-/-- Two tuples with the same local factor `⨆ i, v (x i)` at every absolute value have the same
+/-- Two tuples with the same local factor $`\sup_i v(x(i))` at every absolute value have the same
 height. -/
 lemma mulHeight_eq_of_forall_iSup_eq {ι' : Type*} {x : ι → K} {y : ι' → K}
     (h : ∀ v : AbsoluteValue K ℝ, ⨆ i, v (x i) = ⨆ i, v (y i)) :
@@ -266,8 +292,8 @@ lemma logHeight_eq_of_forall_eq_or_eq_neg {x y : ι → K} (h : ∀ i, y i = x i
     mulHeight_eq_of_forall_eq_or_eq_neg h]
 
 open AdmissibleAbsValues in
-/-- A tuple whose local factor `⨆ i, v (x i)` is at most `C` at every archimedean absolute value
-and at most `1` at every nonarchimedean one has height at most `C ^ totalWeight K`. -/
+/-- A tuple whose local factor $`\sup_i v(x(i))` is at most {lean}`C` at every archimedean absolute
+value and at most $`1` at every nonarchimedean one has height at most {lean}`C ^ totalWeight K`. -/
 lemma mulHeight_le_pow_totalWeight {x : ι → K} {C : ℝ} (hC : 1 ≤ C)
     (harch : ∀ v ∈ archAbsVal (K := K), ⨆ i, v (x i) ≤ C)
     (hnon : ∀ v ∈ nonarchAbsVal (K := K), ⨆ i, v (x i) ≤ 1) :
@@ -277,8 +303,8 @@ lemma mulHeight_le_pow_totalWeight {x : ι → K} {C : ℝ} (hC : 1 ≤ C)
 
 omit [Finite ι] in
 open AdmissibleAbsValues in
-/-- A tuple of natural numbers bounded by `N ≥ 1` has height at most `N ^ totalWeight K`. The
-index type need not be finite: the tuple takes only finitely many values. -/
+/-- A tuple of natural numbers bounded by $`N \ge 1` has height at most {lean}`N ^ totalWeight K`.
+The index type need not be finite: the tuple takes only finitely many values. -/
 lemma mulHeight_natCast_le {n : ι → ℕ} {N : ℕ} (hN : 1 ≤ N) (hn : ∀ i, n i ≤ N) :
     mulHeight (fun i ↦ (n i : K)) ≤ (N : ℝ) ^ totalWeight K := by
   have : Finite (Set.range n) :=
@@ -296,8 +322,8 @@ lemma mulHeight_natCast_le {n : ι → ℕ} {N : ℕ} (hN : 1 ≤ N) (hn : ∀ i
   · exact Real.iSup_le (fun s ↦ (isNonarchimedean v hv).apply_natCast_le_one (by simp) (by simp))
       zero_le_one
 
-/-- The tuple of powers `α ^ k`, `0 ≤ k ≤ d`, has height exactly `mulHeight₁ α ^ d`: at every
-absolute value its local factor is `max (v α) 1 ^ d`. -/
+/-- The tuple of powers $`\alpha^k`, $`0 \le k \le d`, has height exactly {lean}`mulHeight₁ α ^ d`:
+at every absolute value its local factor is $`\max(v(\alpha), 1)^d`. -/
 lemma mulHeight_pow_range (α : K) (d : ℕ) :
     mulHeight (fun k : Fin (d + 1) ↦ α ^ (k : ℕ)) = mulHeight₁ α ^ d := by
   have key (v : AbsoluteValue K ℝ) :

@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.Padic.Generator
 public import TauCeti.NumberTheory.HeckeRing.GLn.Padic.Localization
 public import TauCeti.NumberTheory.HeckeRing.GLn.PolynomialRing.Localization
 
+set_option doc.verso true
+
 /-!
 # Polynomial and Laurent presentations of the local Hecke rings of `GL_n`
 
@@ -53,10 +55,10 @@ the rational local Hecke ring, which extends the integral comparison.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Theorem 3.20.
-* [J. A. Rhodes and T. R. Shemanske,
-  *Rationality theorems for Hecke operators on GL_n*][rhodes1999], §3.1 Proposition 3.2 and §3.2
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Theorem 3.20.
+* {cite "rhodes1999"}[J. A. Rhodes and T. R. Shemanske,
+  _Rationality theorems for Hecke operators on_ $`\mathrm{GL}_n`], §3.1 Proposition 3.2 and §3.2
   Lemma 3.3.
 -/
 
@@ -68,15 +70,18 @@ namespace HeckeRing.GLn
 
 variable (n p : ℕ) [Fact p.Prime]
 
-/-- **The integral local Hecke ring of `GL_n` is a polynomial ring**: Shimura's presentation
-`polynomialRingEquiv` of `R_p` followed by the integral comparison `pLocalSubringPadicEquiv`
-identifies `ℤ[X₀, …, X_{n-1}]` with `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))`. -/
+/-- *The integral local Hecke ring of $`\operatorname{GL}_n` is a polynomial ring*: Shimura's
+presentation {name}`polynomialRingEquiv` of $`R_p` followed by the integral comparison
+{name}`pLocalSubringPadicEquiv` identifies $`\mathbb{Z}[X_0, \ldots, X_{n-1}]` with
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))`.
+-/
 noncomputable def polynomialRingPadicEquiv :
     MvPolynomial (Fin n) ℤ ≃+* PadicIntegralHeckeRing n p :=
   (polynomialRingEquiv n (Fact.out : p.Prime)).trans (pLocalSubringPadicEquiv n p)
 
-/-- `polynomialRingPadicEquiv` sends the variable `X k` to the double coset of
-`diag(1, …, 1, p, …, p)`, with `k + 1` entries equal to `p`. -/
+/-- {name}`polynomialRingPadicEquiv` sends the variable {lean}`MvPolynomial.X (R := ℤ) k` to the
+double coset of $`\operatorname{diag}(1, \ldots, 1, p, \ldots, p)`, with $`k + 1` entries equal to
+{lean}`p`. -/
 @[simp]
 theorem polynomialRingPadicEquiv_X (k : Fin n) :
     polynomialRingPadicEquiv n p (MvPolynomial.X k) =
@@ -90,7 +95,7 @@ theorem polynomialRingPadicEquiv_X (k : Fin n) :
   rw [polynomialRingPadicEquiv, RingEquiv.trans_apply, polynomialRingEquiv_apply, evalHomLocal_X,
     h, pLocalSubringPadicEquiv_diagElem]
 
-/-- `polynomialRingPadicEquiv` sends the last variable to the central coset `[K (p I) K]`. -/
+/-- {name}`polynomialRingPadicEquiv` sends the last variable to the central coset $`[K (p I) K]`. -/
 theorem polynomialRingPadicEquiv_X_rev_zero [NeZero n] :
     polynomialRingPadicEquiv n p (MvPolynomial.X (Fin.rev 0)) = padicScalarElem n p ℤ := by
   rw [polynomialRingPadicEquiv, RingEquiv.trans_apply, polynomialRingEquiv_apply, evalHomLocal_X,
@@ -102,10 +107,11 @@ variable [NeZero n]
 
 attribute [local instance] commSemiringPadicIntegralHeckeRing commSemiringPadicRationalHeckeRing
 
-/-- **The rational local Hecke ring of `GL_n` is a Laurent polynomial ring**: inverting the last
-variable, which `polynomialRingPadicEquiv` sends to `[K (p I) K]`, identifies
-`ℤ[X₀, …, X_{n-1}, X_{n-1}⁻¹]` with `H(GL_n(ℤ_p), GL_n(ℚ_p))`, the localization of the integral
-local Hecke ring away from `[K (p I) K]`. -/
+/-- *The rational local Hecke ring of $`\operatorname{GL}_n` is a Laurent polynomial ring*:
+inverting the last variable, which {name}`polynomialRingPadicEquiv` sends to $`[K (p I) K]`,
+identifies $`\mathbb{Z}[X_0, \ldots, X_{n-1}, X_{n-1}^{-1}]` with
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), \operatorname{GL}_n(\mathbb{Q}_p))`, the localization of the
+integral local Hecke ring away from $`[K (p I) K]`. -/
 noncomputable def laurentPolynomialRingPadicEquiv :
     Localization.Away (MvPolynomial.X (Fin.rev (0 : Fin n)) : MvPolynomial (Fin n) ℤ) ≃+*
       PadicRationalHeckeRing n p :=
@@ -118,8 +124,8 @@ noncomputable def laurentPolynomialRingPadicEquiv :
       rw [Submonoid.map_powers]
       exact congrArg Submonoid.powers (polynomialRingPadicEquiv_X_rev_zero n p))
 
-/-- On polynomials, `laurentPolynomialRingPadicEquiv` is `polynomialRingPadicEquiv` followed by the
-integral inclusion `padicIntegralToRationalRingHom`. -/
+/-- On polynomials, {name}`laurentPolynomialRingPadicEquiv` is {name}`polynomialRingPadicEquiv`
+followed by the integral inclusion {name}`padicIntegralToRationalRingHom`. -/
 @[simp]
 theorem laurentPolynomialRingPadicEquiv_algebraMap (P : MvPolynomial (Fin n) ℤ) :
     laurentPolynomialRingPadicEquiv n p (algebraMap (MvPolynomial (Fin n) ℤ)
@@ -129,8 +135,8 @@ theorem laurentPolynomialRingPadicEquiv_algebraMap (P : MvPolynomial (Fin n) ℤ
   haveI := isLocalization_away_padicScalarElem n p ℤ
   IsLocalization.ringEquivOfRingEquiv_eq _ P
 
-/-- `laurentPolynomialRingPadicEquiv` sends the formal inverse of the last variable to
-`[K (p⁻¹ I) K]`, the inverse of the central unit `padicScalarUnit`. -/
+/-- {name}`laurentPolynomialRingPadicEquiv` sends the formal inverse of the last variable to
+$`[K (p^{-1} I) K]`, the inverse of the central unit {name}`padicScalarUnit`. -/
 @[simp]
 theorem laurentPolynomialRingPadicEquiv_invSelf :
     laurentPolynomialRingPadicEquiv n p (IsLocalization.Away.invSelf
@@ -144,17 +150,18 @@ theorem laurentPolynomialRingPadicEquiv_invSelf :
     ← laurentPolynomialRingPadicEquiv_algebraMap, ← map_mul, IsLocalization.Away.mul_invSelf,
     map_one]
 
-/-- **The rational comparison**: the `p`-local rational Hecke ring `pLocalRationalSubring n p` is
-isomorphic to the rational local Hecke ring `H(GL_n(ℤ_p), GL_n(ℚ_p))`, through the Laurent
+/-- *The rational comparison*: the {lean}`p`-local rational Hecke ring
+{lean}`pLocalRationalSubring n p` is isomorphic to the rational local Hecke ring
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), \operatorname{GL}_n(\mathbb{Q}_p))`, through the Laurent
 presentations of both. -/
 noncomputable def pLocalRationalSubringPadicEquiv :
     pLocalRationalSubring n p ≃+* PadicRationalHeckeRing n p :=
   (laurentPolynomialRingEquiv n (Fact.out : p.Prime)).symm.trans
     (laurentPolynomialRingPadicEquiv n p)
 
-/-- The rational comparison extends the integral one: on `R_p`, included by
-`integralToRationalLocal`, it is `pLocalSubringPadicEquiv` followed by the integral inclusion
-`padicIntegralToRationalRingHom`. -/
+/-- The rational comparison extends the integral one: on $`R_p`, included by
+{name}`integralToRationalLocal`, it is {name}`pLocalSubringPadicEquiv` followed by the integral
+inclusion {name}`padicIntegralToRationalRingHom`. -/
 @[simp]
 theorem pLocalRationalSubringPadicEquiv_integralToRationalLocal (x : pLocalSubring n p) :
     pLocalRationalSubringPadicEquiv n p (integralToRationalLocal n p x) =
@@ -168,8 +175,8 @@ theorem pLocalRationalSubringPadicEquiv_integralToRationalLocal (x : pLocalSubri
   rw [pLocalRationalSubringPadicEquiv, RingEquiv.trans_apply, h,
     laurentPolynomialRingPadicEquiv_algebraMap, polynomialRingPadicEquiv, RingEquiv.trans_apply]
 
-/-- The rational comparison sends the inverse of the central unit `scalarLocalUnit`, that is of
-`T(p, …, p)`, to `[K (p⁻¹ I) K]`. -/
+/-- The rational comparison sends the inverse of the central unit {name}`scalarLocalUnit`, that is
+of $`T(p, \ldots, p)`, to $`[K (p^{-1} I) K]`. -/
 @[simp]
 theorem pLocalRationalSubringPadicEquiv_inv_scalarLocalUnit :
     pLocalRationalSubringPadicEquiv n p ↑(scalarLocalUnit n p)⁻¹ =

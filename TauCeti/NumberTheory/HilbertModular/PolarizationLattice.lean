@@ -11,50 +11,59 @@ public import Mathlib.RingTheory.DedekindDomain.Different
 public import TauCeti.RingTheory.Trace.WedgeForm
 import TauCeti.RingTheory.DedekindDomain.Different.Basic
 import TauCeti.RingTheory.FractionalIdeal.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polarization lattices of Hilbert modular varieties
 
-Let `K` be a number field with ring of integers `𝓞 K` and inverse different
-`𝔡⁻¹ = FractionalIdeal.dual ℤ ℚ 1`. For a fractional ideal `c` of `𝓞 K`, the polarization lattice
-is the `𝓞 K`-submodule of row vectors
+Let $`K` be a number field with ring of integers $`\mathcal{O} K` and inverse different
+$`\mathfrak{d}^{-1}`, given by {name}`FractionalIdeal.dual` over $`\mathbb{Z}` and $`\mathbb{Q}`
+applied to $`1`. For a fractional ideal $`c` of $`\mathcal{O} K`, the polarization lattice is the
+$`\mathcal{O} K`-submodule of row vectors
 
-```text
+```
 L_c = 𝓞_K ⊕ c⁻¹𝔡⁻¹ ⊆ K².
 ```
 
-For a totally real `K` and a nonzero ideal `c` it is the integral lattice of the Hilbert modular
-Shimura datum with `c`-polarization, refining its rational representation on `K²`. The integral
+For a totally real $`K` and a nonzero ideal $`c` it is the integral lattice of the Hilbert modular
+Shimura datum with $`c`-polarization, refining its rational representation on $`K^2`. The integral
 alternating forms on it are the restrictions of the trace symplectic forms
-`ψ_a(x, y) = Tr_{K/ℚ}(a (x₀ y₁ - x₁ y₀))` of `TauCeti.traceWedgeForm` with parameter `a ∈ c`,
-an `𝓞 K`-module family of `ℤ`-valued forms rather than a single principal form. The lattice is
-defined without choosing a generator of `c`, so nonprincipal polarization modules are included.
-Its `ℤ`-dual for `ψ₁` is `c ⊕ 𝔡⁻¹ = c L_c`, which determines the level groups stabilizing it.
+$`\psi_a(x, y) = \operatorname{Tr}_{K/\mathbb{Q}}(a (x_0 y_1 - x_1 y_0))` of
+{name}`TauCeti.traceWedgeForm` with parameter $`a \in c`, an $`\mathcal{O} K`-module family of
+$`\mathbb{Z}`-valued forms rather than a single principal form. The lattice is defined without
+choosing a generator of $`c`, so nonprincipal polarization modules are included. Its
+$`\mathbb{Z}`-dual for $`\psi_1` is $`c \oplus \mathfrak{d}^{-1} = c L_c`, which determines the
+level groups stabilizing it.
 
 ## Main definitions
 
-* `TauCeti.HilbertModular.polarizationLattice c`: the lattice `L_c = 𝓞_K ⊕ c⁻¹𝔡⁻¹`.
-* `TauCeti.HilbertModular.polarizationCoordinateIdeal c`: the second coordinate ideal as a
-  fractional ideal unit for nonzero `c`.
-* `TauCeti.HilbertModular.polarizationLatticeEquivProd c`: `L_c` is the product of its two
-  coordinate fractional ideals.
-* `TauCeti.HilbertModular.integralTraceWedgeForm c`: the `ℤ`-linear family `a ↦ ψ_{c, a}` of
-  alternating `ℤ`-valued `ℤ`-bilinear forms on `L_c`, indexed by `a ∈ c`.
+* {forward}`TauCeti.HilbertModular.polarizationLattice` $`c`: the lattice
+  $`L_c = \mathcal{O}_K \oplus c^{-1}\mathfrak{d}^{-1}`.
+* {forward}`TauCeti.HilbertModular.polarizationCoordinateIdeal` $`c`: the second coordinate ideal as
+  a fractional ideal unit for nonzero $`c`.
+* {forward}`TauCeti.HilbertModular.polarizationLatticeEquivProd` $`c`: $`L_c` is the product of its
+  two coordinate fractional ideals.
+* {forward}`TauCeti.HilbertModular.integralTraceWedgeForm` $`c`: the $`\mathbb{Z}`-linear family
+  $`a \mapsto \psi_{c, a}` of alternating $`\mathbb{Z}`-valued $`\mathbb{Z}`-bilinear forms on
+  $`L_c`, indexed by $`a \in c`.
 
 ## Main statements
 
-* `TauCeti.HilbertModular.mem_polarizationLattice`: `x ∈ L_c ↔ x₀ ∈ 𝓞_K ∧ x₁ ∈ c⁻¹𝔡⁻¹`.
-* `TauCeti.HilbertModular.projective_polarizationLattice`,
-  `TauCeti.HilbertModular.finrank_polarizationLattice`: `L_c` is projective over `𝓞 K`, of rank
-  two for `c ≠ 0`.
-* `TauCeti.HilbertModular.finrank_int_polarizationLattice`: for `c ≠ 0`, `L_c` is free of rank
-  `2 [K : ℚ]` over `ℤ`.
-* `TauCeti.HilbertModular.vecMul_diagonal_mem_polarizationLattice_iff`: the row action of
-  `diag(1, a⁻¹)` carries `L_c` onto `L_{a c}`.
-* `TauCeti.HilbertModular.exists_traceWedgeForm_eq_intCast`: for `a ∈ c` the trace symplectic
-  form `ψ_a` is integral on `L_c`.
-* `TauCeti.HilbertModular.mem_dualSubmodule_polarizationLattice`: for `c ≠ 0` the `ℤ`-dual of
-  `L_c` for `ψ₁` is `c ⊕ 𝔡⁻¹`.
+* {forward}`TauCeti.HilbertModular.mem_polarizationLattice`:
+  $`x \in L_c \leftrightarrow x_0 \in \mathcal{O}_K \land x_1 \in c^{-1}\mathfrak{d}^{-1}`.
+* {forward}`TauCeti.HilbertModular.projective_polarizationLattice`,
+  {forward}`TauCeti.HilbertModular.finrank_polarizationLattice`: $`L_c` is projective over
+  $`\mathcal{O} K`, of rank two for $`c \ne 0`.
+* {forward}`TauCeti.HilbertModular.finrank_int_polarizationLattice`: for $`c \ne 0`, $`L_c` is free
+  of rank $`2 [K : \mathbb{Q}]` over $`\mathbb{Z}`.
+* {forward}`TauCeti.HilbertModular.vecMul_diagonal_mem_polarizationLattice_iff`: the row action of
+  $`\operatorname{diag}(1, a^{-1})` carries $`L_c` onto $`L_{a c}`.
+* {forward}`TauCeti.HilbertModular.exists_traceWedgeForm_eq_intCast`: for $`a \in c` the trace
+  symplectic form $`\psi_a` is integral on $`L_c`.
+* {forward}`TauCeti.HilbertModular.mem_dualSubmodule_polarizationLattice`: for $`c \ne 0` the
+  $`\mathbb{Z}`-dual of $`L_c` for $`\psi_1` is $`c \oplus \mathfrak{d}^{-1}`.
 
 ## References
 
@@ -73,8 +82,10 @@ namespace TauCeti.HilbertModular
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The polarization lattice `L_c = 𝓞_K ⊕ c⁻¹𝔡⁻¹` of row vectors in `K²`, for a fractional ideal
-`c` of `𝓞 K`, where `𝔡⁻¹ = FractionalIdeal.dual ℤ ℚ 1` is the inverse different. -/
+/-- The polarization lattice $`L_c = \mathcal{O}_K \oplus c^{-1}\mathfrak{d}^{-1}` of row vectors in
+$`K^2`, for a fractional ideal {lean}`c` of {lean}`𝓞 K`, where $`\mathfrak{d}^{-1}`, given by
+{name}`FractionalIdeal.dual` over $`\mathbb{Z}` and $`\mathbb{Q}` applied to $`1` is the inverse
+different. -/
 noncomputable def polarizationLattice (c : FractionalIdeal (𝓞 K)⁰ K) :
     Submodule (𝓞 K) (Fin 2 → K) :=
   Submodule.pi Set.univ
@@ -88,7 +99,8 @@ theorem mem_polarizationLattice {c : FractionalIdeal (𝓞 K)⁰ K} {x : Fin 2 �
   simp only [polarizationLattice, Submodule.mem_pi, Set.mem_univ, true_implies,
     Fin.forall_fin_two, Matrix.cons_val_zero, Matrix.cons_val_one, mem_coeToSubmodule]
 
-/-- The nonzero second coordinate ideal `J = c⁻¹𝔡⁻¹` of the polarization lattice. -/
+/-- The nonzero second coordinate ideal $`J = c^{-1}\mathfrak{d}^{-1}` of the polarization lattice.
+-/
 noncomputable def polarizationCoordinateIdeal (c : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     (FractionalIdeal (𝓞 K)⁰ K)ˣ :=
   c⁻¹ * dualEquiv ℤ ℚ 1
@@ -100,19 +112,20 @@ theorem coe_polarizationCoordinateIdeal (c : (FractionalIdeal (𝓞 K)⁰ K)ˣ) 
   simp only [polarizationCoordinateIdeal, Units.val_mul, Units.val_inv_eq_inv_val,
     coe_dualEquiv, Units.val_one]
 
-/-- For `c ≠ 0`, the second coordinate ideal `c⁻¹𝔡⁻¹` of `L_c` is nonzero. -/
+/-- For $`c \ne 0`, the second coordinate ideal $`c^{-1}\mathfrak{d}^{-1}` of $`L_c` is nonzero. -/
 private theorem inv_mul_dual_one_ne_zero {c : FractionalIdeal (𝓞 K)⁰ K} (hc : c ≠ 0) :
     c⁻¹ * dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K) ≠ 0 :=
   mul_ne_zero (inv_ne_zero hc) (dual_ne_zero ℤ ℚ one_ne_zero)
 
-/-- For `c ≠ 0`, `u ∈ c` and `v ∈ c⁻¹𝔡⁻¹`, the product `u v` lies in `𝔡⁻¹`. -/
+/-- For $`c \ne 0`, $`u \in c` and $`v \in c^{-1}\mathfrak{d}^{-1}`, the product {lean}`u * v` lies
+in $`\mathfrak{d}^{-1}`. -/
 private theorem mul_mem_dual_one_of_mem_inv_mul {c : FractionalIdeal (𝓞 K)⁰ K} (hc : c ≠ 0)
     {u v : K} (hu : u ∈ c) (hv : v ∈ c⁻¹ * dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K)) :
     u * v ∈ dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K) := by
   simpa only [mul_inv_cancel_left₀ hc] using mul_mem_mul hu hv
 
-/-- The polarization lattice `L_c` is the product of the fractional ideals `𝓞_K` and `c⁻¹𝔡⁻¹`
-of its two coordinates. -/
+/-- The polarization lattice $`L_c` is the product of the fractional ideals $`\mathcal{O}_K` and
+$`c^{-1}\mathfrak{d}^{-1}` of its two coordinates. -/
 noncomputable def polarizationLatticeEquivProd (c : FractionalIdeal (𝓞 K)⁰ K) :
     polarizationLattice c ≃ₗ[𝓞 K]
       (1 : FractionalIdeal (𝓞 K)⁰ K) × (c⁻¹ * dual ℤ ℚ 1 : FractionalIdeal (𝓞 K)⁰ K) where
@@ -147,7 +160,8 @@ instance (c : FractionalIdeal (𝓞 K)⁰ K) : Module.Free ℤ (polarizationLatt
 instance (c : FractionalIdeal (𝓞 K)⁰ K) : Module.Finite ℤ (polarizationLattice c) :=
   Module.Finite.equiv ((polarizationLatticeEquivProd c).restrictScalars ℤ).symm
 
-/-- For `c ≠ 0`, the polarization lattice `L_c` is free of rank `2 [K : ℚ]` over `ℤ`. -/
+/-- For $`c \ne 0`, the polarization lattice $`L_c` is free of rank $`2 [K : \mathbb{Q}]` over
+$`\mathbb{Z}`. -/
 theorem finrank_int_polarizationLattice {c : FractionalIdeal (𝓞 K)⁰ K} (hc : c ≠ 0) :
     finrank ℤ (polarizationLattice c) = 2 * finrank ℚ K := by
   have h₀ := fractionalIdeal_rank K (1 : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
@@ -157,12 +171,12 @@ theorem finrank_int_polarizationLattice {c : FractionalIdeal (𝓞 K)⁰ K} (hc 
   rw [((polarizationLatticeEquivProd c).restrictScalars ℤ).finrank_eq, finrank_prod, h₀, h₁,
     RingOfIntegers.rank, two_mul]
 
-/-- The polarization lattice `L_c` is a projective `𝓞 K`-module. -/
+/-- The polarization lattice $`L_c` is a projective {lean}`𝓞 K`-module. -/
 instance projective_polarizationLattice (c : FractionalIdeal (𝓞 K)⁰ K) :
     Module.Projective (𝓞 K) (polarizationLattice c) :=
   Module.Projective.of_equiv (polarizationLatticeEquivProd c).symm
 
-/-- For `c ≠ 0`, the polarization lattice `L_c` has rank two over `𝓞 K`. -/
+/-- For $`c \ne 0`, the polarization lattice $`L_c` has rank two over {lean}`𝓞 K`. -/
 theorem finrank_polarizationLattice {c : FractionalIdeal (𝓞 K)⁰ K} (hc : c ≠ 0) :
     finrank (𝓞 K) (polarizationLattice c) = 2 := by
   -- `L_c` spans `K²`, of rank two over `𝓞 K`; it contains `(1, 0)` and `(0, d)` for some
@@ -187,8 +201,10 @@ theorem finrank_polarizationLattice {c : FractionalIdeal (𝓞 K)⁰ K} (hc : c 
       · exact_mod_cast (mul_eq_zero.1 h₁).resolve_right hd0
     simpa using hv.cardinal_lift_le_rank
 
-/-- A row vector `x` lies in `L_c` exactly when `x diag(1, a⁻¹)` lies in `L_{a c}`: the row
-action of `diag(1, a⁻¹)` carries the polarization lattice `L_c` onto `L_{a c}`. -/
+/-- A row vector {lean}`x` lies in $`L_c` exactly when $`x \operatorname{diag}(1, a^{-1})` lies in
+$`L_{a c}`: the row action of $`\operatorname{diag}(1, a^{-1})` carries the polarization lattice
+$`L_c` onto $`L_{a c}`.
+-/
 theorem vecMul_diagonal_mem_polarizationLattice_iff {a : K} (ha : a ≠ 0)
     {c : FractionalIdeal (𝓞 K)⁰ K} {x : Fin 2 → K} :
     x ᵥ* Matrix.diagonal ![1, a⁻¹] ∈ polarizationLattice (spanSingleton (𝓞 K)⁰ a * c) ↔
@@ -199,7 +215,9 @@ theorem vecMul_diagonal_mem_polarizationLattice_iff {a : K} (ha : a ≠ 0)
   rw [mul_comm, mul_right_inj' (inv_ne_zero ha)] at h
   rwa [h]
 
-/-- For `a ∈ c` and `x, y ∈ L_c`, the wedge `a (x₀ y₁ - x₁ y₀)` lies in `𝔡⁻¹`. -/
+/-- For $`a \in c` and $`x, y \in L_c`, the wedge $`a (x_0 y_1 - x_1 y_0)` lies in
+$`\mathfrak{d}^{-1}`.
+-/
 private theorem mul_wedge_mem_dual_one {c : FractionalIdeal (𝓞 K)⁰ K} {a : K} (ha : a ∈ c)
     {x y : Fin 2 → K} (hx : x ∈ polarizationLattice c) (hy : y ∈ polarizationLattice c) :
     a * (x 0 * y 1 - x 1 * y 0) ∈ dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K) := by
@@ -216,16 +234,16 @@ private theorem mul_wedge_mem_dual_one {c : FractionalIdeal (𝓞 K)⁰ K} {a : 
   convert Submodule.sub_mem _ (h hx₀ hy₁) (h hy₀ hx₁) using 1
   ring
 
-/-- For `a ∈ c`, the trace symplectic form `ψ_a` takes integer values on the polarization
-lattice `L_c`. -/
+/-- For $`a \in c`, the trace symplectic form $`\psi_a` takes integer values on the polarization
+lattice $`L_c`. -/
 theorem exists_traceWedgeForm_eq_intCast {c : FractionalIdeal (𝓞 K)⁰ K} {a : K} (ha : a ∈ c)
     {x y : Fin 2 → K} (hx : x ∈ polarizationLattice c) (hy : y ∈ polarizationLattice c) :
     ∃ n : ℤ, traceWedgeForm ℚ a x y = n := by
   obtain ⟨n, hn⟩ := trace_mem_range_of_mem_dual_one (mul_wedge_mem_dual_one ha hx hy)
   exact ⟨n, by rw [traceWedgeForm_apply, ← hn, algebraMap_int_eq, eq_intCast]⟩
 
-/-- The restriction of the trace symplectic form `ψ_a` to `L_c`, for `a ∈ c`, as a `ℤ`-valued
-form. It is the value at `a` of `integralTraceWedgeForm c`. -/
+/-- The restriction of the trace symplectic form $`\psi_a` to $`L_c`, for $`a \in c`, as a
+$`\mathbb{Z}`-valued form. It is the value at {lean}`a` of {lean}`integralTraceWedgeForm c`. -/
 private noncomputable def integralTraceWedgeFormAux (c : FractionalIdeal (𝓞 K)⁰ K)
     (a : (c : Submodule (𝓞 K) K)) :
     LinearMap.BilinForm ℤ (polarizationLattice c) :=
@@ -244,9 +262,10 @@ private theorem intCast_integralTraceWedgeFormAux_apply (c : FractionalIdeal (�
   exact LinearMap.codRestrict₂_apply (i := (Int.castAddHom ℚ).toIntLinearMap)
     (hi := Int.cast_injective) _ _ x y
 
-/-- The integral trace polarization forms on `L_c`: the `ℤ`-linear family `a ↦ ψ_{c, a}` indexed
-by `a ∈ c`, where `ψ_{c, a}` is the restriction of the trace symplectic form `ψ_a` to `L_c`, an
-alternating `ℤ`-bilinear form with values in `ℤ` (`intCast_integralTraceWedgeForm_apply`). -/
+/-- The integral trace polarization forms on $`L_c`: the $`\mathbb{Z}`-linear family
+$`a \mapsto \psi_{c, a}` indexed by $`a \in c`, where $`\psi_{c, a}` is the restriction of the trace
+symplectic form $`\psi_a` to $`L_c`, an alternating $`\mathbb{Z}`-bilinear form with values in
+$`\mathbb{Z}` ({forward}`intCast_integralTraceWedgeForm_apply`). -/
 noncomputable def integralTraceWedgeForm (c : FractionalIdeal (𝓞 K)⁰ K) :
     (c : Submodule (𝓞 K) K) →ₗ[ℤ] LinearMap.BilinForm ℤ (polarizationLattice c) where
   toFun := integralTraceWedgeFormAux c
@@ -275,8 +294,8 @@ theorem isAlt_integralTraceWedgeForm (a : (c : Submodule (𝓞 K) K)) :
     (integralTraceWedgeForm c a).IsAlt :=
   integralTraceWedgeForm_self a
 
-/-- The parameter of `ψ_c` can be moved into the first argument:
-`ψ_{c, b a}(x, y) = ψ_{c, a}(b x, y)` for `b ∈ 𝓞 K`. -/
+/-- The parameter of $`\psi_c` can be moved into the first argument:
+$`\psi_{c, b a}(x, y) = \psi_{c, a}(b x, y)` for $`b \in \mathcal{O} K`. -/
 theorem integralTraceWedgeForm_smul_left (b : 𝓞 K) (a : (c : Submodule (𝓞 K) K))
     (x y : polarizationLattice c) :
     integralTraceWedgeForm c (b • a) x y = integralTraceWedgeForm c a (b • x) y :=
@@ -285,8 +304,8 @@ theorem integralTraceWedgeForm_smul_left (b : 𝓞 K) (a : (c : Submodule (𝓞 
       Submodule.coe_smul, Submodule.coe_smul, Algebra.smul_def, ← algebraMap_smul K b]
     exact traceWedgeForm_mul_smul_left _ _ _ _
 
-/-- The parameter of `ψ_c` can be moved into the second argument:
-`ψ_{c, b a}(x, y) = ψ_{c, a}(x, b y)` for `b ∈ 𝓞 K`. -/
+/-- The parameter of $`\psi_c` can be moved into the second argument:
+$`\psi_{c, b a}(x, y) = \psi_{c, a}(x, b y)` for $`b \in \mathcal{O} K`. -/
 theorem integralTraceWedgeForm_smul_right (b : 𝓞 K) (a : (c : Submodule (𝓞 K) K))
     (x y : polarizationLattice c) :
     integralTraceWedgeForm c (b • a) x y = integralTraceWedgeForm c a x (b • y) :=
@@ -295,8 +314,9 @@ theorem integralTraceWedgeForm_smul_right (b : 𝓞 K) (a : (c : Submodule (𝓞
       Submodule.coe_smul, Submodule.coe_smul, Algebra.smul_def, ← algebraMap_smul K b]
     exact traceWedgeForm_mul_smul_right _ _ _ _
 
-/-- For `c ≠ 0`, the `ℤ`-dual of the polarization lattice `L_c = 𝓞_K ⊕ c⁻¹𝔡⁻¹` for the trace
-symplectic form `ψ₁` is `c ⊕ 𝔡⁻¹`. -/
+/-- For $`c \ne 0`, the $`\mathbb{Z}`-dual of the polarization lattice
+$`L_c = \mathcal{O}_K \oplus c^{-1}\mathfrak{d}^{-1}` for the trace symplectic form $`\psi_1` is
+$`c \oplus \mathfrak{d}^{-1}`. -/
 theorem mem_dualSubmodule_polarizationLattice (hc : c ≠ 0) {x : Fin 2 → K} :
     x ∈ (traceWedgeForm ℚ (1 : K)).dualSubmodule ((polarizationLattice c).restrictScalars ℤ) ↔
       x 0 ∈ c ∧ x 1 ∈ dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K) := by

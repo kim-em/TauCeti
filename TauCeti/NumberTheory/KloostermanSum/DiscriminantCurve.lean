@@ -13,23 +13,25 @@ import TauCeti.FieldTheory.Finite.Stepanov.Kummer
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant model for the untwisted Kloosterman curve
 
-Completing the square in the invertible coordinate of `a x + b / x = h(y)` gives the
-double cover `z² = h(y)² − 4ab`. For the Artin–Schreier choice `h(y) = y^q − y`
-its defining polynomial is squarefree in odd characteristic dividing `q` when both pole
-coefficients are nonzero. Over a finite field, Stepanov's bound for `y ^ d = f(x)` then shows
-that the curve `y ^ q - y = a z + b / z` has `#E - 1 + O(√#E)` points `(z, y)` with `z ≠ 0`,
-with an implied constant depending only on `q`. This is the point count that Weil's bound for
-Kloosterman sums needs.
+Completing the square in the invertible coordinate of $`a x + b / x = h(y)` gives the double cover
+$`z^2 = h(y)^2 - 4ab`. For the Artin–Schreier choice $`h(y) = y^q - y` its defining polynomial is
+squarefree in odd characteristic dividing $`q` when both pole coefficients are nonzero. Over a
+finite field, Stepanov's bound for $`y^d = f(x)` then shows that the curve $`y^q - y = a z + b / z`
+has $`\#E - 1 + O(\sqrt{\#E})` points $`(z, y)` with $`z \ne 0`, with an implied constant depending
+only on $`q`. This is the point count that Weil's bound for Kloosterman sums needs.
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
   §11.7.
 -/
 
@@ -87,7 +89,7 @@ def unitMulAddDivEquivSqEqSqSubMul {Y : Type*} (a b : Fˣ) (h : Y → F) :
     (unitMulAddDivEquivSqEqSqSubMul a b h p).val =
       (p.val.2, 2 * (a : F) * p.val.1 - h p.val.2) := (rfl)
 
-/-- The inverse reconstructs the invertible coordinate by division by `2a`. -/
+/-- The inverse reconstructs the invertible coordinate by division by $`2a`. -/
 @[simp] theorem unitMulAddDivEquivSqEqSqSubMul_symm_apply_fst {Y : Type*} (a b : Fˣ) (h : Y → F)
     (p : {p : Y × F // p.2 ^ 2 = (h p.1) ^ 2 - 4 * (a : F) * b}) :
     (((unitMulAddDivEquivSqEqSqSubMul a b h).symm p).val.1 : F) =
@@ -101,7 +103,7 @@ def unitMulAddDivEquivSqEqSqSubMul {Y : Type*} (a b : Fˣ) (h : Y → F) :
 open _root_.Polynomial
 
 /-- The discriminant of the Artin–Schreier double cover is separable in characteristic
-different from two when `q` vanishes in the field and both pole coefficients are nonzero. -/
+different from two when {lean}`q` vanishes in the field and both pole coefficients are nonzero. -/
 theorem separable_X_pow_sub_X_sq_sub_C (a b : Fˣ) {q : ℕ} (hq : (q : F) = 0) :
     (((X ^ q - X) ^ 2 - C (4 * (a : F) * b)) : F[X]).Separable := by
   have hfour : (4 : F) ≠ 0 := by
@@ -111,10 +113,10 @@ theorem separable_X_pow_sub_X_sq_sub_C (a b : Fˣ) {q : ℕ} (hq : (q : F) = 0) 
     (mul_ne_zero (mul_ne_zero hfour a.ne_zero) b.ne_zero)
 
 open Finset in
-/-- **Stepanov's bound for the simple-pole Kloosterman curve.** Let `E` be a finite field of
-characteristic different from two, let `q` vanish in `E`, and let `a, b ∈ E` be nonzero.
-The number of points `(z, y) ∈ Eˣ × E` of `y ^ q - y = a z + b / z` differs from `#E - 1` by at
-most `(40 q + 25) √#E`. -/
+/-- *Stepanov's bound for the simple-pole Kloosterman curve.* Let {lean}`E` be a finite field of
+characteristic different from two, let {lean}`q` vanish in {lean}`E`, and let $`a, b \in E` be
+nonzero. The number of points $`(z, y) \in E^x \times E` of $`y^q - y = a z + b / z` differs from
+{forward_lean}`#E - 1` by at most $`(40 q + 25) \sqrt{\#E}`. -/
 theorem abs_natCard_pow_sub_eq_mul_add_div_sub_le {E : Type*} [Field E] [Finite E]
     [NeZero (2 : E)] {q : ℕ} (hq : (q : E) = 0) {a b : E} (ha : a ≠ 0)
     (hb : b ≠ 0) :

@@ -9,18 +9,26 @@ public import TauCeti.NumberTheory.LFunctions.Continued.PoleCleared
 public import TauCeti.NumberTheory.LFunctions.Continued.RiemannZeta
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Growth
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order of the pole-cleared continued functions of the Dirichlet and zeta records
 
-* `dirichletData_orderLE_continuedL`: for a primitive character the continued function has
-  order at most one. For the character modulo `1` it is zeta, with its pole at `1`.
-* `riemannZetaData_orderLE_poleClearedContinuedL`: clearing the pole of zeta at `1` by `X - 1`
-  gives a function of order at most one, which is entire by
-  `differentiable_poleClearedContinuedL` and `riemannZetaData_continuedL_cleared_by_X_sub_one`.
-* `riemannZetaData_poleClearedContinuedL_X_sub_one_apply_one`: its value at `1` is the residue
-  `1`, whereas the raw product `(1 - 1) · riemannZeta 1` is `0`. Elsewhere it is `(s - 1) ζ(s)`
-  (`riemannZetaData_poleClearedContinuedL_X_sub_one_apply_of_ne_one`).
+* {forward (full := TauCeti.LFunctions.dirichletData_orderLE_continuedL)}`dirichletData_orderLE_continuedL`:
+  for a primitive character the continued function has order at most one. For the character modulo
+  $`1` it is zeta, with its pole at $`1`.
+* {forward (full := TauCeti.LFunctions.riemannZetaData_orderLE_poleClearedContinuedL)}`riemannZetaData_orderLE_poleClearedContinuedL`:
+  clearing the pole of zeta at $`1` by $`X - 1` gives a function of order at most one, which is
+  entire by
+  {name (full := TauCeti.LFunctions.AnalyticLFunctionData.differentiable_poleClearedContinuedL)}`differentiable_poleClearedContinuedL`
+  and
+  {forward (full := TauCeti.LFunctions.riemannZetaData_continuedL_cleared_by_X_sub_one)}`riemannZetaData_continuedL_cleared_by_X_sub_one`.
+* {forward (full := TauCeti.LFunctions.riemannZetaData_poleClearedContinuedL_X_sub_one_apply_one)}`riemannZetaData_poleClearedContinuedL_X_sub_one_apply_one`:
+  its value at $`1` is the residue $`1`, whereas the raw product
+  $`(1 - 1) \cdot \operatorname{riemannZeta}(1)` is $`0`. Elsewhere it is $`(s - 1) \zeta(s)`
+  ({forward (full := TauCeti.LFunctions.riemannZetaData_poleClearedContinuedL_X_sub_one_apply_of_ne_one)}`riemannZetaData_poleClearedContinuedL_X_sub_one_apply_of_ne_one`).
 -/
 
 public section
@@ -29,13 +37,13 @@ open Complex Filter Topology Polynomial
 
 namespace TauCeti.LFunctions
 
-/-- **Order of a Dirichlet continued function.** For a primitive character `χ`, the continued
-function of `dirichletData χ hχ` has order at most one. -/
+/-- *Order of a Dirichlet continued function.* For a primitive character {lean}`χ`, the continued
+function of {lean}`dirichletData χ hχ` has order at most one. -/
 theorem dirichletData_orderLE_continuedL {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (hχ : χ.IsPrimitive) : OrderLE (dirichletData χ hχ).continuedL 1 :=
   AnalyticLFunctionData.orderLE_continuedL (dirichletData_entireCompletion_orderLE_one χ hχ) le_rfl
 
-/-- The polynomial `X - 1` clears the only pole of the zeta continued function. -/
+/-- The polynomial $`X - 1` clears the only pole of the zeta continued function. -/
 theorem riemannZetaData_continuedL_cleared_by_X_sub_one (s : ℂ) :
     0 ≤ meromorphicOrderAt riemannZetaData.continuedL s +
       ((X - C 1 : ℂ[X]).rootMultiplicity s : ℕ) := by
@@ -51,16 +59,17 @@ theorem riemannZetaData_continuedL_cleared_by_X_sub_one (s : ℂ) :
     exact le_add_of_le_of_nonneg (analyticOn_riemannZeta s hs).meromorphicOrderAt_nonneg
       (by exact_mod_cast Nat.zero_le _)
 
-/-- **Order of the pole-cleared zeta function.** Clearing the pole of zeta at `1` by `X - 1`
-gives a function of order at most one. It is entire by `differentiable_poleClearedContinuedL`
-and `riemannZetaData_continuedL_cleared_by_X_sub_one`. -/
+/-- *Order of the pole-cleared zeta function.* Clearing the pole of zeta at $`1` by $`X - 1` gives a
+function of order at most one. It is entire by
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.differentiable_poleClearedContinuedL)}`differentiable_poleClearedContinuedL`
+and {name}`riemannZetaData_continuedL_cleared_by_X_sub_one`. -/
 theorem riemannZetaData_orderLE_poleClearedContinuedL :
     OrderLE (riemannZetaData.poleClearedContinuedL (X - C 1)) 1 :=
   AnalyticLFunctionData.orderLE_poleClearedContinuedL
     (by rw [riemannZetaData_entireCompletion]; exact orderLE_zetaEntireCompletion) le_rfl
 
-/-- **The repaired value at the pole of zeta is its residue.** Clearing by `X - 1` gives the
-value `1` at `1`, whereas the raw product `(1 - 1) · riemannZeta 1` is `0`. -/
+/-- *The repaired value at the pole of zeta is its residue.* Clearing by $`X - 1` gives the value
+$`1` at $`1`, whereas the raw product $`(1 - 1) \cdot \operatorname{riemannZeta}(1)` is $`0`. -/
 theorem riemannZetaData_poleClearedContinuedL_X_sub_one_apply_one :
     riemannZetaData.poleClearedContinuedL (X - C 1) 1 = 1 := by
   have ha := AnalyticLFunctionData.analyticAt_poleClearedContinuedL (P := X - C 1)
@@ -72,14 +81,14 @@ theorem riemannZetaData_poleClearedContinuedL_X_sub_one_apply_one :
     (P := X - C 1) 1] with z hz
   rw [hz, eval_sub, eval_X, eval_C, riemannZetaData_continuedL]
 
-/-- **Off the pole the cleared zeta function is `(s - 1) ζ(s)`.** -/
+/-- *Off the pole the cleared zeta function is $`(s - 1) \zeta(s)`.* -/
 theorem riemannZetaData_poleClearedContinuedL_X_sub_one_apply_of_ne_one {s : ℂ} (hs : s ≠ 1) :
     riemannZetaData.poleClearedContinuedL (X - C 1) s = (s - 1) * riemannZeta s := by
   rw [AnalyticLFunctionData.poleClearedContinuedL_eq_of_eval_ne_zero (by simpa [sub_eq_zero]),
     riemannZetaData_continuedL]
   simp
 
-/-! ### Checks -/
+/-! ## Checks -/
 
 /-- Away from `1` the pole-cleared zeta function is `(s - 1) ζ(s)`; at `0` it is `1/2`. -/
 example : riemannZetaData.poleClearedContinuedL (X - C 1) 0 = 1 / 2 := by

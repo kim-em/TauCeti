@@ -13,31 +13,37 @@ import TauCeti.GroupTheory.DoubleCoset.Inv
 import TauCeti.GroupTheory.DoubleCoset.Map
 import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 import TauCeti.NumberTheory.HeckeRing.StabConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting Hecke multiplicities along group equivalences, inclusions and inversion
 
-The double-coset multiplicity is unchanged when the ambient group, its three subgroups, and
-the three elements are transported along an injective group homomorphism, in particular along a
-group equivalence, when representatives are varied
-within their double cosets (including along `HeckeCoset.map`), or when a subgroup `H'` is
-intersected with an ambient subgroup `P` containing the representatives and meeting all
-stabilizer cosets. Inversion `g ↦ g⁻¹`, an anti-automorphism of `G`, transports it too, with the
-two factors and the outer subgroups exchanged.
+The double-coset multiplicity is unchanged when the ambient group, its three subgroups, and the
+three elements are transported along an injective group homomorphism, in particular along a group
+equivalence, when representatives are varied within their double cosets (including along
+{name}`HeckeCoset.map`), or when a subgroup $`H'` is intersected with an ambient subgroup $`P`
+containing the representatives and meeting all stabilizer cosets. Inversion $`g \mapsto g^{-1}`, an
+anti-automorphism of $`G`, transports it too, with the two factors and the outer subgroups
+exchanged.
 
 ## Main results
 
-* `DoubleCoset.multiplicity_map_of_injective`, `DoubleCoset.multiplicity_map_equiv`: transport of
-  Shimura's multiplicity along an injective group homomorphism and along a group equivalence.
-* `DoubleCoset.multiplicity_doubleCoset_congr_first` and
-  `DoubleCoset.multiplicity_doubleCoset_congr_second`: invariance in the first and second inputs,
-  with `HeckeCoset.multiplicity_map_rep` for chosen representatives of mapped cosets.
-* `DoubleCoset.multiplicity_eq_of_inf`: equality of Shimura's multiplicities for `H = H' ⊓ P` and
-  `H'` on elements of `P`.
-* `DoubleCoset.multiplicity_inv`: inversion transports Shimura's multiplicity,
-  `m_{H₁H₂H₃}(g, h; d) = m_{H₃H₂H₁}(h⁻¹, g⁻¹; d⁻¹)`. Both sides count left cosets of `H₂`: the
-  right side those `y H₂ ⊆ H₃ h⁻¹ H₂` with `y⁻¹ d⁻¹ ∈ H₂ g⁻¹ H₁`, the left side those
-  `x H₂ ⊆ H₁ g H₂` with `x⁻¹ d ∈ H₂ h H₃`, and left multiplication by `d⁻¹` matches the two.
+* {forward}`DoubleCoset.multiplicity_map_of_injective`,
+  {forward}`DoubleCoset.multiplicity_map_equiv`: transport of Shimura's multiplicity along an
+  injective group homomorphism and along a group equivalence.
+* {forward}`DoubleCoset.multiplicity_doubleCoset_congr_first` and
+  {forward}`DoubleCoset.multiplicity_doubleCoset_congr_second`: invariance in the first and second
+  inputs, with {forward}`HeckeCoset.multiplicity_map_rep` for chosen representatives of mapped
+  cosets.
+* {forward}`DoubleCoset.multiplicity_eq_of_inf`: equality of Shimura's multiplicities for
+  $`H = H' \sqcap P` and $`H'` on elements of $`P`.
+* {forward}`DoubleCoset.multiplicity_inv`: inversion transports Shimura's multiplicity,
+  $`m_{H_1 H_2 H_3}(g, h; d) = m_{H_3 H_2 H_1}(h^{-1}, g^{-1}; d^{-1})`. Both sides count left
+  cosets of $`H_2`: the right side those $`y H_2 \subseteq H_3 h^{-1} H_2` with
+  $`y^{-1} d^{-1} \in H_2 g^{-1} H_1`, the left side those $`x H_2 \subseteq H_1 g H_2` with
+  $`x^{-1} d \in H_2 h H_3`, and left multiplication by $`d^{-1}` matches the two.
 -/
 
 public section
@@ -49,8 +55,8 @@ namespace DoubleCoset
 
 variable {G K : Type*} [Group G] [Group K]
 
-/-- **Shimura's multiplicity is unchanged along an injective homomorphism** `φ : G →* K`, when all
-of its data are transported, without any finiteness hypothesis. -/
+/-- *Shimura's multiplicity is unchanged along an injective homomorphism* {lean}`φ : G →* K`, when
+all of its data are transported, without any finiteness hypothesis. -/
 theorem multiplicity_map_of_injective {φ : G →* K} (hφ : Function.Injective φ)
     (H₁ H₂ H₃ : Subgroup G) (g h d : G) :
     multiplicity (H₁.map φ) (H₂.map φ) (H₃.map φ) (φ g) (φ h) (φ d) =
@@ -78,7 +84,7 @@ theorem multiplicity_map_of_injective {φ : G →* K} (hφ : Function.Injective 
     mem_doubleCoset_image_iff hφ]
 
 /-- Shimura's multiplicity is unchanged when all of its data are transported along a group
-equivalence: the case of an isomorphism of `DoubleCoset.multiplicity_map_of_injective`. -/
+equivalence: the case of an isomorphism of {name}`DoubleCoset.multiplicity_map_of_injective`. -/
 @[simp] theorem multiplicity_map_equiv (e : G ≃* K) (H₁ H₂ H₃ : Subgroup G) (g h d : G) :
     multiplicity (H₁.map (e : G →* K)) (H₂.map (e : G →* K)) (H₃.map (e : G →* K))
         (e g) (e h) (e d) =
@@ -171,8 +177,9 @@ theorem multiplicity_doubleCoset_congr_first (H₁ H₂ H₃ : Subgroup G)
     ((((eg i).out : G) * g * ((q.out : G) * h) : G ⧸ H₃) = (d : G ⧸ H₃))
   rw [hprod]
 
-/-- When `H = H' ⊓ P` and `H` meets all relevant stabilizer cosets in `H'`, Shimura's multiplicity
-for `H'` agrees with that for `H` on elements `g, h, d ∈ P`. -/
+/-- When $`H = H' \sqcap P` and {lean}`H` meets all relevant stabilizer cosets in {lean}`H'`,
+Shimura's multiplicity for {lean}`H'` agrees with that for {lean}`H` on elements $`g, h, d \in P`.
+-/
 theorem multiplicity_eq_of_inf {H H' P : Subgroup G} (hHP : H = H' ⊓ P) {g h d : G}
     (hgP : g ∈ P) (hhP : h ∈ P) (hdP : d ∈ P)
     (hstab_g : ∀ u ∈ H', ∃ x ∈ H, x⁻¹ * u ∈ ConjAct.toConjAct g • H')
@@ -221,9 +228,10 @@ theorem multiplicity_eq_of_inf {H H' P : Subgroup G} (hHP : H = H' ⊓ P) {g h d
   rw [hprodH', QuotientGroup.eq, QuotientGroup.eq, hmem_iff]
   exact and_iff_left hzP
 
-/-- **Inversion transports Shimura's multiplicity**, exchanging the two factors and the outer
-subgroups: `m_{Γ₃Γ₂Γ₁}(h⁻¹, g⁻¹; d⁻¹) = m_{Γ₁Γ₂Γ₃}(g, h; d)`. No finiteness hypothesis is needed:
-the two count sets are matched by an explicit bijection. -/
+/-- *Inversion transports Shimura's multiplicity*, exchanging the two factors and the outer
+subgroups:
+$`m_{\Gamma_3 \Gamma_2 \Gamma_1}(h^{-1}, g^{-1}; d^{-1}) = m_{\Gamma_1 \Gamma_2 \Gamma_3}(g, h; d)`.
+No finiteness hypothesis is needed: the two count sets are matched by an explicit bijection. -/
 theorem multiplicity_inv (Γ₁ Γ₂ Γ₃ : Subgroup G) (g h d : G) :
     multiplicity Γ₃ Γ₂ Γ₁ h⁻¹ g⁻¹ d⁻¹ = multiplicity Γ₁ Γ₂ Γ₃ g h d := by
   -- Both multiplicities count left cosets of `Γ₂`, in `Γ₁gΓ₂ ∩ S` and `Γ₃h⁻¹Γ₂ ∩ T`.
@@ -255,7 +263,7 @@ end DoubleCoset
 namespace HeckeCoset
 
 /-- Replacing the chosen representatives of mapped Hecke cosets by the source representatives
-leaves Shimura's `(H₁', H₂', H₃')`-multiplicity unchanged. -/
+leaves Shimura's $`(H_1', H_2', H_3')`-multiplicity unchanged. -/
 theorem multiplicity_map_rep {G : Type*} [Group G] {Δ₁ Δ₂ : Submonoid G}
     {H₁ H₂ H₃ H₁' H₂' H₃' : Subgroup G}
     (hΔ : Δ₁ ≤ Δ₂) (h₁ : H₁ ≤ H₁') (h₂ : H₂ ≤ H₂') (h₃ : H₃ ≤ H₃')

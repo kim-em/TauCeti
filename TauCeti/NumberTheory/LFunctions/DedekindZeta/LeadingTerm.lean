@@ -14,30 +14,38 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.TrivialZeros
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dedekind zeta leading term at nonpositive integers
 
-For a number field `K` and `n ≥ 2`, the continued Dedekind zeta function has order of
-vanishing `d` at `1 - n`, where `d` is the real dimension of the embedding Tate space in
-twist `n - 1`. Its leading Taylor coefficient is a nonzero real number and is a nonzero
-rational multiple of `√|discr K| * π ^ (d - [K : ℚ] * n) * ζ_K(n)`.
+For a number field $`K` and $`n \ge 2`, the continued Dedekind zeta function has order of vanishing
+$`d` at $`1 - n`, where $`d` is the real dimension of the embedding Tate space in twist $`n - 1`.
+Its leading Taylor coefficient is a nonzero real number and is a nonzero rational multiple of
+$`\sqrt{|\operatorname{discr}(K)|} \cdot \pi^{d - [K : \mathbb{Q}] \cdot n} \cdot \zeta_K(n)`.
 
-The functional equation identifies the nonvanishing completed factor at `1 - n` with
-its value at `n`. The reciprocal archimedean factors account for the whole vanishing
-order, and their leading coefficients give the power of `π`.
+The functional equation identifies the nonvanishing completed factor at $`1 - n` with
+its value at $`n`. The reciprocal archimedean factors account for the whole vanishing
+order, and their leading coefficients give the power of $`\pi`.
 
-At `s = 0`, the simple pole of `Λ_K` with residue `-2 ^ (r₁ + r₂) h R / w` combines with the
-order-`r₁ + r₂` zero of `|d_K| ^ (-s / 2) Γ_ℝ(s)⁻¹ ^ r₁ Γ_ℂ(s)⁻¹ ^ r₂` to give a zero of order
-`Units.rank K` and leading coefficient `-(h R / w)` (`tendsto_dedekindZetaC_div_pow_rank_zero`,
-`meromorphicTrailingCoeffAt_dedekindZetaC_zero`), specializing to `ζ_K(0) = -h / w` when
-`Units.rank K = 0` (`dedekindZetaC_zero_of_rank_eq_zero`).
+At $`s = 0`, the simple pole of $`\Lambda_K` with residue $`-2^{r_1 + r_2} h R / w` combines with
+the order-$`r_1 + r_2` zero of
+$`|d_K|^{-s / 2} \Gamma_{\mathbb{R}}(s{)^{-1}}^r_1 \Gamma_{\mathbb{C}}(s{)^{-1}}^r_2` to give a zero
+of order {name (full := NumberField.Units.rank)}`Units.rank` of $`K` and leading coefficient
+$`-(h R / w)`
+({forward (full := TauCeti.LFunctions.tendsto_dedekindZetaC_div_pow_rank_zero)}`tendsto_dedekindZetaC_div_pow_rank_zero`,
+{forward (full := TauCeti.LFunctions.meromorphicTrailingCoeffAt_dedekindZetaC_zero)}`meromorphicTrailingCoeffAt_dedekindZetaC_zero`),
+specializing to $`\zeta_K(0) = -h / w` when {name (full := NumberField.Units.rank)}`Units.rank` of
+$`K` equals $`0`
+({forward (full := TauCeti.LFunctions.dedekindZetaC_zero_of_rank_eq_zero)}`dedekindZetaC_zero_of_rank_eq_zero`).
 
 ## References
 
-* A. Borel, [*Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers*][Borel1977],
+* A. Borel, [_Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers_][Borel1977],
   §§1.4 and 6.4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 
 [Borel1977]: https://www.numdam.org/item/ASNSP_1977_4_4_4_613_0/
 -/
@@ -71,8 +79,8 @@ private theorem analyticAt_leadingTermFactor {s : ℂ} (h₀ : s ≠ 0) (h₁ : 
   ((by fun_prop : AnalyticAt ℂ (fun z : ℂ ↦ -z / 2) s).const_cpow (.inl hd)).mul
     (analyticAt_completedDedekindZeta K h₀ h₁)
 
-/-- The functional equation evaluates the analytic factor at `1 - n` using the convergent
-Dedekind zeta value at `n`. -/
+/-- The functional equation evaluates the analytic factor at $`1 - n` using the convergent
+Dedekind zeta value at {lean}`n`. -/
 private theorem leadingTermFactor_one_sub_nat {n : ℕ} (hn : 2 ≤ n) :
     leadingTermFactor K (1 - n) =
       (((|discr K| : ℤ) : ℂ) ^ (-((1 : ℂ) - n) / 2) *
@@ -98,8 +106,8 @@ private theorem eventuallyEq_dedekindZetaC_mul_reciprocalGamma {s : ℂ} (h₀ :
   rw [dedekindZetaC_eq_mul_completedDedekindZeta K hz₀ hz₁, leadingTermFactor]
   ring
 
-/-- At `1 - n` for `n ≥ 2`, the vanishing order of the continued Dedekind zeta function
-equals the dimension of the embedding Tate space in twist `n - 1`. -/
+/-- At $`1 - n` for $`n \ge 2`, the vanishing order of the continued Dedekind zeta function
+equals the dimension of the embedding Tate space in twist $`n - 1`. -/
 theorem analyticOrderAt_dedekindZetaC_one_sub_nat {n : ℕ} (hn : 2 ≤ n) :
     analyticOrderAt (dedekindZetaC K) (1 - n) =
       (finrank ℝ (TauCeti.NumberField.tateEmbeddingSpace K (n - 1)) : ℕ∞) := by
@@ -120,8 +128,9 @@ private theorem discr_cpow_mul_one_sub {n : ℕ} (hn : 2 ≤ n) :
     ofReal_cpow (by exact_mod_cast (abs_discr_pos K).le)]
   simp only [ofReal_div, ofReal_one, ofReal_ofNat, ofReal_intCast]
 
-/-- At `1 - n` for `n ≥ 2`, the leading coefficient of the continued Dedekind zeta function is
-a nonzero rational multiple of `√|discr K| * π ^ (d - [K : ℚ] * n) * ζ_K(n)`. -/
+/-- At $`1 - n` for $`n \ge 2`, the leading coefficient of the continued Dedekind zeta function is a
+nonzero rational multiple of
+$`\sqrt{|\operatorname{discr}(K)|} \cdot \pi^{d - [K : \mathbb{Q}] \cdot n} \cdot \zeta_K(n)`. -/
 private theorem exists_rat_meromorphicTrailingCoeffAt_dedekindZetaC_one_sub_nat
     {n : ℕ} (hn : 2 ≤ n) :
     ∃ q : ℚ, q ≠ 0 ∧
@@ -159,9 +168,9 @@ private theorem exists_rat_meromorphicTrailingCoeffAt_dedekindZetaC_one_sub_nat
         Nat.cast_ofNat]
       ring
 
-/-- The real part of the degree-`d` Taylor coefficient of the continued Dedekind zeta
-function at `1 - n`, where `d` is the dimension of the embedding Tate space in twist `n - 1`.
-For `n ≥ 2` this is its real, nonzero leading coefficient. -/
+/-- The real part of the degree-$`d` Taylor coefficient of the continued Dedekind zeta
+function at $`1 - n`, where $`d` is the dimension of the embedding Tate space in twist $`n - 1`.
+For $`n \ge 2` this is its real, nonzero leading coefficient. -/
 noncomputable def dedekindZetaCLeadingCoeff (n : ℕ) : ℝ :=
   let d := finrank ℝ (TauCeti.NumberField.tateEmbeddingSpace K (n - 1))
   (iteratedDeriv d (dedekindZetaC K) (1 - n) / (d.factorial : ℂ)).re
@@ -172,11 +181,12 @@ theorem dedekindZetaCLeadingCoeff_def (n : ℕ) :
       let d := finrank ℝ (TauCeti.NumberField.tateEmbeddingSpace K (n - 1))
       (iteratedDeriv d (dedekindZetaC K) (1 - n) / (d.factorial : ℂ)).re := (rfl)
 
-/-- Let `Z` be a continuation of the Dedekind zeta series analytic away from `1`.
-At `1 - n`, with `n ≥ 2`, its vanishing order is the dimension `d` of the embedding Tate space
-in twist `n - 1`. The degree-`d` Taylor coefficient is real and nonzero, is the punctured limit
-of the quotient by `(s - (1 - n)) ^ d`, and is a nonzero rational multiple of
-`√|discr K| * π ^ (d - [K : ℚ] * n) * ζ_K(n)`. The convergent value `ζ_K(n)` is positive. -/
+/-- Let {lean}`Z` be a continuation of the Dedekind zeta series analytic away from $`1`. At
+$`1 - n`, with $`n \ge 2`, its vanishing order is the dimension $`d` of the embedding Tate space in
+twist $`n - 1`. The degree-$`d` Taylor coefficient is real and nonzero, is the punctured limit of
+the quotient by $`(s - (1 - n))^d`, and is a nonzero rational multiple of
+$`\sqrt{|\operatorname{discr}(K)|} \cdot \pi^{d - [K : \mathbb{Q}] \cdot n} \cdot \zeta_K(n)`. The
+convergent value $`\zeta_K(n)` is positive. -/
 theorem dedekindZeta_continuation_leadingTerm {n : ℕ} (hn : 2 ≤ n) {Z : ℂ → ℂ}
     (hZ : ∀ z ≠ 1, AnalyticAt ℂ Z z)
     (hseries : Set.EqOn Z (dedekindZeta K) {z | 1 < z.re}) :
@@ -231,8 +241,9 @@ theorem dedekindZeta_continuation_leadingTerm {n : ℕ} (hn : 2 ≤ n) {Z : ℂ 
       (hZ a ha).tendsto_inv_pow_smul_meromorphicTrailingCoeffAt hord
   · simpa only [ofReal_natCast] using dedekindZeta_re_pos (K := K) hnat
 
-/-- **Trailing coefficient of the reciprocal Dedekind zeta completion factor at `s = 0`**:
-`meromorphicTrailingCoeffAt (invDedekindZetaCompletionFactor K) 0 = 2⁻¹ ^ (r₁ + r₂)`. -/
+/-- *Trailing coefficient of the reciprocal Dedekind zeta completion factor at $`s = 0`*:
+$`\operatorname{meromorphicTrailingCoeffAt}(\operatorname{invDedekindZetaCompletionFactor}(K), 0) = {2^{-1}}^{r_1 + r_2}`.
+-/
 @[simp]
 theorem meromorphicTrailingCoeffAt_invDedekindZetaCompletionFactor_zero :
     meromorphicTrailingCoeffAt (invDedekindZetaCompletionFactor K) 0 =
@@ -260,8 +271,9 @@ theorem meromorphicTrailingCoeffAt_invDedekindZetaCompletionFactor_zero :
   rw [hfac, (hdiscrA.meromorphicAt.fun_mul hGℝ).meromorphicTrailingCoeffAt_fun_mul hGℂ,
     hdiscrA.meromorphicAt.meromorphicTrailingCoeffAt_fun_mul hGℝ, hdiscr, hR, hC, one_mul, pow_add]
 
-/-- **Trailing coefficient of `Λ_K` at `s = 0`** (Neukirch VII §5):
-`meromorphicTrailingCoeffAt (completedDedekindZeta K) 0 = -(2 ^ (r₁ + r₂) h R / w)`. -/
+/-- *Trailing coefficient of $`\Lambda_K` at $`s = 0`* (Neukirch VII §5):
+$`\operatorname{meromorphicTrailingCoeffAt}(\operatorname{completedDedekindZeta}(K), 0) = -(2^{r_1 + r_2} h R / w)`.
+-/
 @[simp]
 theorem meromorphicTrailingCoeffAt_completedDedekindZeta_zero :
     meromorphicTrailingCoeffAt (completedDedekindZeta K) 0 =
@@ -274,8 +286,8 @@ theorem meromorphicTrailingCoeffAt_completedDedekindZeta_zero :
     simp [meromorphicOrderAt_completedDedekindZeta_zero]
   exact tendsto_nhds_unique hlim (tendsto_mul_completedDedekindZeta_zero K)
 
-/-- **Trailing coefficient of `ζ_K` at `s = 0`** (Neukirch VII (5.11)):
-`meromorphicTrailingCoeffAt (dedekindZetaC K) 0 = -(h R / w)`. -/
+/-- *Trailing coefficient of $`\zeta_K` at $`s = 0`* (Neukirch VII (5.11)):
+$`\operatorname{meromorphicTrailingCoeffAt}(\operatorname{dedekindZetaC}(K), 0) = -(h(R) / w)`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_dedekindZetaC_zero :
     meromorphicTrailingCoeffAt (dedekindZetaC K) 0 =
@@ -291,8 +303,9 @@ theorem meromorphicTrailingCoeffAt_dedekindZetaC_zero :
   rw [inv_pow]
   field_simp
 
-/-- **Leading term of `ζ_K` at `s = 0`** (Neukirch VII (5.11)):
-`dedekindZetaC K s / s ^ Units.rank K → -(h R / w)` as `s → 0`, `s ≠ 0`. -/
+/-- *Leading term of $`\zeta_K` at $`s = 0`* (Neukirch VII (5.11)):
+{lean}`fun s : ℂ => dedekindZetaC K s / s ^ Units.rank K` tends to $`-(h R / w)` as $`s \to 0`,
+$`s \ne 0`. -/
 theorem tendsto_dedekindZetaC_div_pow_rank_zero :
     Tendsto (fun s : ℂ ↦ dedekindZetaC K s / s ^ Units.rank K) (𝓝[≠] 0)
       (𝓝 (-((classNumber K : ℝ) * regulator K / torsionOrder K : ℝ) : ℂ)) := by
@@ -302,8 +315,8 @@ theorem tendsto_dedekindZetaC_div_pow_rank_zero :
   refine hM.tendsto_nhds_meromorphicTrailingCoeffAt.congr fun s ↦ ?_
   simp [zpow_neg, div_eq_inv_mul]
 
-/-- **Value of `ζ_K` at `s = 0` in unit rank zero** (such as `ℚ` and imaginary quadratic
-fields): `ζ_K(0) = -h / w`. -/
+/-- *Value of $`\zeta_K` at $`s = 0` in unit rank zero* (such as $`\mathbb{Q}` and imaginary
+quadratic fields): $`\zeta_K(0) = -h / w`. -/
 @[simp]
 theorem dedekindZetaC_zero_of_rank_eq_zero (hr : Units.rank K = 0) :
     dedekindZetaC K 0 = (-((classNumber K : ℝ) / torsionOrder K : ℝ) : ℂ) := by

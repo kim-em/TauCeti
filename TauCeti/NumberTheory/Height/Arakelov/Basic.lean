@@ -9,42 +9,51 @@ public import Mathlib.NumberTheory.Height.NumberField
 
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Euclidean heights over number fields
 
-This file defines the degree-normalized Euclidean height `height2` of a finite tuple over a
-number field. At an infinite place it uses the Euclidean norm of the tuple, while at a finite
-place it uses the maximum norm. The relative Arakelov height `arakelovMulHeight` is its
-field-degree power, with the usual projective junk value one at the zero tuple.
+This file defines the degree-normalized Euclidean height
+{forward (full := TauCeti.height2)}`height2` of a finite tuple over a number field. At an
+infinite place it uses the Euclidean norm of the tuple, while at a finite place it uses the
+maximum norm. The relative Arakelov height
+{forward (full := TauCeti.arakelovMulHeight)}`arakelovMulHeight` is its field-degree power, with
+the usual projective junk value one at the zero tuple.
 
 The local formula and its normalization follow Evertse--Ferretti, where this Euclidean height is
 used for Plücker coordinates of subspaces. The elementary API here records the zero convention,
 reindexing, sign changes of coordinates, and the corresponding logarithmic and affine heights.
-Over `ℚ`, the Euclidean height of a tuple of coprime integers is its Euclidean norm
-(`TauCeti.height2_intCast_eq_sqrt_of_gcd_eq_one`), and for any tuple of integers it is the
+Over $`\mathbb{Q}`, the Euclidean height of a tuple of coprime integers is its Euclidean norm
+({forward}`TauCeti.height2_intCast_eq_sqrt_of_gcd_eq_one`), and for any tuple of integers it is the
 Euclidean norm divided by the greatest common divisor of the entries
-(`TauCeti.gcd_mul_height2_intCast`).
+({forward}`TauCeti.gcd_mul_height2_intCast`).
 
 ## Main definitions
 
-* `TauCeti.height2`: the absolute Euclidean height of a tuple over a number field.
-* `TauCeti.arakelovMulHeight`: the relative Euclidean projective height.
-* `TauCeti.arakelovLogHeight`: the logarithm of the relative Euclidean projective height.
-* `TauCeti.arakelovMulHeightAff`: the relative affine Euclidean height of a finite tuple.
-* `TauCeti.arakelovLogHeightAff`: its logarithm.
+* {forward}`TauCeti.height2`: the absolute Euclidean height of a tuple over a number field.
+* {forward}`TauCeti.arakelovMulHeight`: the relative Euclidean projective height.
+* {forward}`TauCeti.arakelovLogHeight`: the logarithm of the relative Euclidean projective height.
+* {forward}`TauCeti.arakelovMulHeightAff`: the relative affine Euclidean height of a finite tuple.
+* {forward}`TauCeti.arakelovLogHeightAff`: its logarithm.
 
 ## References
 
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace
   Theorem*, Ann. of Math. 177 (2013), §6.1 and §6.3.
 
-`TauCeti.height2_intCast_eq_sqrt_of_gcd_eq_one` is adapted from Ralf Stephan's
-`NumberField.arakelovMulHeight_intCast_of_gcd_eq_one` in `ArithmeticHeights/RationalLattice.lean`
-of [`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean),
-commit `9894a1c4baf805296b249e95575f0e16e8e1afa3` (Apache 2.0), and
-`TauCeti.gcd_mul_height2_intCast` from his `NumberField.gcd_mul_arakelovMulHeight_intCast` in
-`ArithmeticHeights/BombieriVaaler.lean` of the same repository at
-[commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338`](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/ArithmeticHeights/BombieriVaaler.lean).
+{forward}`TauCeti.height2_intCast_eq_sqrt_of_gcd_eq_one` is adapted from Ralf Stephan's
+[NumberField.arakelovMulHeight\_intCast\_of\_gcd\_eq\_one][RationalLattice-447] in
+[ArithmeticHeights/RationalLattice.lean](https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean)
+of [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+9894a1c4baf805296b249e95575f0e16e8e1afa3 (Apache 2.0), and
+{forward}`TauCeti.gcd_mul_height2_intCast` from his
+[NumberField.gcd\_mul\_arakelovMulHeight\_intCast][BombieriVaaler-261] in
+[ArithmeticHeights/BombieriVaaler.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/ArithmeticHeights/BombieriVaaler.lean)
+of the same repository at commit 09835cb23557ae5ae0cf55a9c4ab9055f5d60338.
+
+[RationalLattice-447]: https://github.com/rwst/Subspace-Theorems/blob/9894a1c4baf805296b249e95575f0e16e8e1afa3/ArithmeticHeights/RationalLattice.lean#L447
+[BombieriVaaler-261]: https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/ArithmeticHeights/BombieriVaaler.lean#L261
 -/
 
 public noncomputable section
@@ -118,7 +127,7 @@ theorem height2_comp_equiv {ι ι' : Type*} [Finite ι] [Finite ι'] (e : ι ≃
       (e.iSup_comp (g := fun i ↦ v (y i)))
 
 open Classical in
-/-- The relative Euclidean projective height. It is the field-degree power of `height2` away
+/-- The relative Euclidean projective height. It is the field-degree power of {name}`height2` away
 from zero, and has the projective junk value one at the zero tuple. -/
 def arakelovMulHeight {ι : Type*} [Finite ι] (y : ι → K) : ℝ :=
   if y = 0 then 1 else height2 y ^ finrank ℚ K
@@ -147,7 +156,7 @@ theorem arakelovMulHeight_zero {ι : Type*} [Finite ι] :
     arakelovMulHeight (0 : ι → K) = 1 := by
   simp [arakelovMulHeight]
 
-/-- Away from zero, the relative height is the field-degree power of `height2`. -/
+/-- Away from zero, the relative height is the field-degree power of {name}`height2`. -/
 theorem arakelovMulHeight_of_ne_zero {ι : Type*} [Finite ι] {y : ι → K} (hy : y ≠ 0) :
     arakelovMulHeight y = height2 y ^ finrank ℚ K := by
   simp [arakelovMulHeight, hy]
@@ -161,7 +170,7 @@ theorem arakelovMulHeight_nonneg {ι : Type*} [Finite ι] (y : ι → K) :
     exact pow_nonneg (height2_nonneg y) _
 
 /-- The local formula for the relative Euclidean projective height of a nonzero tuple. The
-degree power removes the normalizing field-degree roots from `height2`. -/
+degree power removes the normalizing field-degree roots from {name}`height2`. -/
 theorem arakelovMulHeight_eq {ι : Type*} [Finite ι] {y : ι → K} (hy : y ≠ 0) :
     arakelovMulHeight y =
       letI := Fintype.ofFinite ι
@@ -283,8 +292,8 @@ theorem arakelovMulHeight_ne_zero {ι : Type*} [Finite ι] (y : ι → K) :
   (arakelovMulHeight_pos y).ne'
 
 open Classical in
-/-- Taking the field-degree root recovers `height2` away from zero and preserves the projective
-junk value at zero. -/
+/-- Taking the field-degree root recovers {name}`height2` away from zero and preserves the
+projective junk value at zero. -/
 theorem arakelovMulHeight_eq_height2 {ι : Type*} [Finite ι] (y : ι → K) :
     arakelovMulHeight y ^ ((1 : ℝ) / finrank ℚ K) = if y = 0 then 1 else height2 y := by
   by_cases hy : y = 0
@@ -468,9 +477,9 @@ theorem arakelovLogHeightAff_zero {ι : Type*} [Finite ι] :
     arakelovLogHeightAff (0 : ι → K) = 0 := by
   simp [arakelovLogHeightAff]
 
-/-- Over `ℚ`, the Euclidean height of a tuple of coprime integers is its Euclidean norm: the finite
-places do not contribute. This is the Euclidean analogue of Mathlib's
-`Rat.mulHeight_eq_max_abs_of_gcd_eq_one`. -/
+/-- Over $`\mathbb{Q}`, the Euclidean height of a tuple of coprime integers is its Euclidean norm:
+the finite places do not contribute. This is the Euclidean analogue of Mathlib's
+{name}`Rat.mulHeight_eq_max_abs_of_gcd_eq_one`. -/
 theorem height2_intCast_eq_sqrt_of_gcd_eq_one {ι : Type*} [Fintype ι] {x : ι → ℤ}
     (hx : Finset.univ.gcd x = 1) :
     height2 (((↑) : ℤ → ℚ) ∘ x) = √(∑ i, (x i : ℝ) ^ 2) := by
@@ -489,10 +498,10 @@ theorem height2_intCast_eq_sqrt_of_gcd_eq_one {ι : Type*} [Fintype ι] {x : ι 
   -- The two sides differ only in the `Fintype` instance on `ι` used to form the sums.
   convert rfl
 
-/-- Over `ℚ`, the Euclidean height of a tuple of integers, multiplied by the greatest common divisor
-of its entries, is its Euclidean norm. Both sides vanish for the zero tuple. This is the Euclidean
-analogue of the sup-norm statement that the height of an integer tuple is its largest absolute value
-divided by the greatest common divisor of its entries. -/
+/-- Over $`\mathbb{Q}`, the Euclidean height of a tuple of integers, multiplied by the greatest
+common divisor of its entries, is its Euclidean norm. Both sides vanish for the zero tuple. This is
+the Euclidean analogue of the sup-norm statement that the height of an integer tuple is its largest
+absolute value divided by the greatest common divisor of its entries. -/
 theorem gcd_mul_height2_intCast {ι : Type*} [Fintype ι] (x : ι → ℤ) :
     ((Finset.univ.gcd x : ℤ) : ℝ) * height2 (((↑) : ℤ → ℚ) ∘ x) = √(∑ i, (x i : ℝ) ^ 2) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -514,8 +523,8 @@ end TauCeti
 
 namespace NumberField.InfinitePlace
 
-/-- For a nonzero tuple `x`, the sum `∑ i, ‖v.embedding (x i)‖ ^ 2` of the Euclidean height at an
-infinite place `v` is positive. -/
+/-- For a nonzero tuple {lean}`x`, the sum {lean}`∑ i, ‖v.embedding (x i)‖ ^ 2` of the Euclidean
+height at an infinite place {lean}`v` is positive. -/
 theorem sum_norm_embedding_sq_pos {K : Type*} [Field K] {ι : Type*} [Fintype ι] {x : ι → K}
     (hx : x ≠ 0) (v : InfinitePlace K) :
     0 < ∑ i, ‖v.embedding (x i)‖ ^ 2 :=

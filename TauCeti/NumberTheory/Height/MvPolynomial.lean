@@ -19,6 +19,9 @@ import TauCeti.Algebra.MvPolynomial.Division
 import TauCeti.NumberTheory.Height.Basic
 import TauCeti.NumberTheory.Height.Arakelov.Comparison
 import TauCeti.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective coefficient heights of multivariate polynomials
@@ -29,68 +32,87 @@ many nonzero coefficients contribute. Nonzero scalar multiplication, injective v
 renaming, and placement of a univariate polynomial in one coordinate preserve the height.
 These comparisons allow auxiliary polynomials to be handled in their natural variable types.
 
-The normalization is relative to the admissible family of absolute values of the field.
-In particular, constant polynomials, the zero polynomial, and all polynomials in an empty variable
-type have multiplicative height one (`mulHeight_eq_one_of_isEmpty`, `logHeight_eq_zero_of_isEmpty`).
-For polynomials over number fields, `logHeight_eq_of_numberField` expresses the height
-as a sum of local logarithmic sup norms, with complex-place multiplicity two, and
-`mulHeight_le_pow_finrank_of_house_le` / `logHeight_le_finrank_mul_log_of_house_le` bound the
-height of a polynomial whose nonzero coefficients are algebraic integers of bounded house.
+The normalization is relative to the admissible family of absolute values of the field. In
+particular, constant polynomials, the zero polynomial, and all polynomials in an empty variable type
+have multiplicative height one
+({forward (full := MvPolynomial.mulHeight_eq_one_of_isEmpty)}`mulHeight_eq_one_of_isEmpty`,
+{forward (full := MvPolynomial.logHeight_eq_zero_of_isEmpty)}`logHeight_eq_zero_of_isEmpty`). For
+polynomials over number fields,
+{forward (full := MvPolynomial.logHeight_eq_of_numberField)}`logHeight_eq_of_numberField` expresses
+the height as a sum of local logarithmic sup norms, with complex-place multiplicity two, and
+{forward (full := MvPolynomial.mulHeight_le_pow_finrank_of_house_le)}`mulHeight_le_pow_finrank_of_house_le`
+/
+{forward (full := MvPolynomial.logHeight_le_finrank_mul_log_of_house_le)}`logHeight_le_finrank_mul_log_of_house_le`
+bound the height of a polynomial whose nonzero coefficients are algebraic integers of bounded house.
 
-There is no bound for the height of a sum of polynomials in terms of the heights of its terms,
-so the height of a determinant of a matrix of polynomials is bounded place by place.
-`Matrix.mulHeight_det_le` and `Matrix.logHeight_det_le` do this for an `n × n` matrix whose
-entries have partial degrees at most `d j` and coefficients dominated by those of one polynomial
-`P`, up to a factor `C` at the archimedean absolute values:
-`h(det A) ≤ n h(P) + totalWeight K * (log n! + n (∑ j, d j * log 2 + log C))`.
-This applies to the generalized Wronskians of Hasse derivatives of `P` in Roth's lemma:
-`MvPolynomial.logHeight_det_hasseDeriv_le` bounds the height of any `n × n` determinant of Hasse
-derivatives of `P` by `n h(P) + totalWeight K * (log n! + 2 n ∑ j, d j * log 2)`, while for a
-single derivative `MvPolynomial.mulHeight_hasseDeriv_le` and `MvPolynomial.logHeight_hasseDeriv_le`
-bound `H(∂^I P)` by `(2 ^ P.totalDegree) ^ totalWeight K * H(P)` without assuming `σ` is finite.
-More generally, `MvPolynomial.mulHeight_le_of_abv_coeff_le` and
-`MvPolynomial.logHeight_le_of_mulHeight_le` compare
-the height of `Q` with those of a finite tuple `x` and polynomial `P` from place-by-place
-coefficient estimates.
+There is no bound for the height of a sum of polynomials in terms of the heights of its terms, so
+the height of a determinant of a matrix of polynomials is bounded place by place.
+{forward}`Matrix.mulHeight_det_le` and {forward}`Matrix.logHeight_det_le` do this for an
+$`n \times n` matrix whose entries have partial degrees at most $`d(j)` and coefficients dominated
+by those of one polynomial $`P`, up to a factor $`C` at the archimedean absolute values:
+$`h(\det A) \le n\, h(P) + \operatorname{totalWeight}(K) \cdot (\log n! + n (\sum_j d(j) \log 2 + \log C))`.
+This applies to the generalized Wronskians of Hasse derivatives of $`P` in Roth's lemma:
+{forward}`MvPolynomial.logHeight_det_hasseDeriv_le` bounds the height of any $`n \times n`
+determinant of Hasse derivatives of $`P` by
+$`n\, h(P) + \operatorname{totalWeight}(K) \cdot (\log n! + 2 n \sum_j d(j) \log 2)`, while for a
+single derivative {forward}`MvPolynomial.mulHeight_hasseDeriv_le` and
+{forward}`MvPolynomial.logHeight_hasseDeriv_le` bound $`H(\partial^I P)` by
+$`(2^{\operatorname{totalDegree}(P)})^{\operatorname{totalWeight}(K)} \cdot H(P)` without assuming
+$`\sigma` is finite. More generally, {forward}`MvPolynomial.mulHeight_le_of_abv_coeff_le` and
+{forward}`MvPolynomial.logHeight_le_of_mulHeight_le` compare the height of $`Q` with those of a
+finite tuple $`x` and polynomial $`P` from place-by-place coefficient estimates.
 
-Although the height of a product is not the product of the heights in general, it is when the
-two factors involve disjoint sets of variables: then the coefficients of the product are exactly
-the products of the coefficients of the factors. `mulHeight_mul_of_disjoint_vars` and
-`logHeight_mul_of_disjoint_vars` state `H(P Q) = H(P) H(Q)` and `h(P Q) = h(P) + h(Q)` for nonzero
-`P` and `Q`, and `mulHeight_mul_toMvPolynomial` specializes them to a product of a polynomial not
-involving `Xᵢ` with a one-variable polynomial placed in `Xᵢ`. In the inductive step of Roth's
-lemma, this is the shape of the product of a generalized Wronskian and a one-variable Wronskian.
+Although the height of a product is not the product of the heights in general, it is when the two
+factors involve disjoint sets of variables: then the coefficients of the product are exactly the
+products of the coefficients of the factors.
+{forward (full := MvPolynomial.mulHeight_mul_of_disjoint_vars)}`mulHeight_mul_of_disjoint_vars` and
+{forward (full := MvPolynomial.logHeight_mul_of_disjoint_vars)}`logHeight_mul_of_disjoint_vars`
+state $`H(P Q) = H(P) H(Q)` and $`h(P Q) = h(P) + h(Q)` for nonzero $`P` and $`Q`, and
+{forward (full := MvPolynomial.mulHeight_mul_toMvPolynomial)}`mulHeight_mul_toMvPolynomial`
+specializes them to a product of a polynomial not involving $`X_i` with a one-variable polynomial
+placed in $`X_i`. In the inductive step of Roth's lemma, this is the shape of the product of a
+generalized Wronskian and a one-variable Wronskian.
 
-For a polynomial whose partial degrees are bounded by `d`, the height is the height of its
-coefficient vector on the box `∀ j, Fin (d j + 1)` (`MvPolynomial.mulHeight_ofBox`). The vanishing
-of a Hasse derivative at a point `α` is a linear condition on that vector with row
-`MvPolynomial.hasseDerivRow d α μ`, and `MvPolynomial.mulHeight_hasseDerivRow_le` bounds the height
-of the row by `(2 ^ ∑ j, d j) ^ totalWeight K * ∏ j, mulHeight₁ (α j) ^ d j`. Over a number field,
-`MvPolynomial.arakelovLogHeight_hasseDerivRow_le` bounds the Arakelov height of the row, which is
-the height that Siegel's lemma charges when it produces a polynomial of prescribed index at given
-points.
-Conversely, any operation that only selects a subfamily of nonzero coefficients — such as
-`divMonomial` or `modMonomial` — cannot increase `mulHeight` or `logHeight`
-(`MvPolynomial.mulHeight_le_of_forall_exists_coeff_eq`, `MvPolynomial.mulHeight_divMonomial_le`,
-`MvPolynomial.mulHeight_modMonomial_le`).
+For a polynomial whose partial degrees are bounded by $`d`, the height is the height of its
+coefficient vector on the box $`\prod_j \operatorname{Fin}(d(j) + 1)`
+({forward}`MvPolynomial.mulHeight_ofBox`). The vanishing of a Hasse derivative at a point $`\alpha`
+is a linear condition on that vector with row {forward_lean}`MvPolynomial.hasseDerivRow d α μ`, and
+{forward}`MvPolynomial.mulHeight_hasseDerivRow_le` bounds the height of the row by
+$`(2^{\sum_j d(j)})^{\operatorname{totalWeight}(K)} \cdot \prod_j \operatorname{mulHeight}_1(\alpha(j))^{d(j)}`.
+Over a number field, {forward}`MvPolynomial.arakelovLogHeight_hasseDerivRow_le` bounds the Arakelov
+height of the row, which is the height that Siegel's lemma charges when it produces a polynomial of
+prescribed index at given points. Conversely, any operation that only selects a subfamily of nonzero
+coefficients — such as {name (full := MvPolynomial.divMonomial)}`divMonomial` or
+{name (full := MvPolynomial.modMonomial)}`modMonomial` — cannot increase
+{forward (full := MvPolynomial.mulHeight)}`mulHeight` or
+{forward (full := MvPolynomial.logHeight)}`logHeight`
+({forward}`MvPolynomial.mulHeight_le_of_forall_exists_coeff_eq`,
+{forward}`MvPolynomial.mulHeight_divMonomial_le`, {forward}`MvPolynomial.mulHeight_modMonomial_le`).
 
 ## References
 
-* Lukas Pottmeyer, *Diophantine Approximation*, §3.2, Definition 3.2.1 and Lemma 3.2.2
+* Lukas Pottmeyer, _Diophantine Approximation_, §3.2, Definition 3.2.1 and Lemma 3.2.2
   (17 January 2022). The absolute heights in those notes correspond to degree-root
   normalizations of the relative heights defined here. The determinant bound is the
   estimate of §3.4.6. The height of a product in disjoint variables is Exercise 3.3.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Proposition 1.6.2.
-* The determinant bound follows `DiophantineApproximation/PolynomialDeterminantHeight.lean` in
-  Ralf Stephan's `rwst/Subspace-Theorems`, snapshot `c26d909dc48cf7fe` (Apache 2.0). The height
-  of a product in disjoint variables adapts `DiophantineApproximation/DisjointVariables.lean` of
-  the same snapshot. The heights of coefficient vectors on the box, of the rows of the vanishing
-  conditions, and under coefficient selection follow `DiophantineApproximation/BoxMonomial.lean`,
-  `DiophantineApproximation/MonomialHeight.lean`, and
-  `DiophantineApproximation/GeneralizedRothLemma.lean` of the same repository, commit
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0); the row bound there assumes the order
-  lies in the box, which is not needed here. See also Bombieri–Gubler, Lemma 6.3.4.
+* The determinant bound follows
+  [DiophantineApproximation/PolynomialDeterminantHeight.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/PolynomialDeterminantHeight.lean)
+  in Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache
+  2.0). The height of a product in disjoint variables adapts
+  [DiophantineApproximation/DisjointVariables.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/DisjointVariables.lean)
+  of the same snapshot. The heights of coefficient vectors on the box, of the rows of the vanishing
+  conditions, and under coefficient selection follow
+  [DiophantineApproximation/BoxMonomial.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/BoxMonomial.lean),
+  [DiophantineApproximation/MonomialHeight.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/MonomialHeight.lean),
+  and
+  [DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+  of the same repository, commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0); the row bound there assumes the order lies in the box, which is not needed here.
+  See also Bombieri–Gubler, Lemma 6.3.4.
 -/
 
 public section
@@ -274,14 +296,14 @@ namespace MvPolynomial
 
 variable {K σ : Type*} [Field K] [Height.AdmissibleAbsValues K]
 
-/-- The coefficient height of `X i - C a` is the scalar multiplicative height of `a`. -/
+/-- The coefficient height of {lean}`X i - C a` is the scalar multiplicative height of {lean}`a`. -/
 @[simp↓]
 theorem mulHeight_X_sub_C (i : σ) (a : K) :
     (X i - C a).mulHeight = Height.mulHeight₁ a := by
   rw [← Polynomial.toMvPolynomial_X i, ← Polynomial.toMvPolynomial_C i,
     ← map_sub, Polynomial.mulHeight_toMvPolynomial, Polynomial.mulHeight_X_sub_C]
 
-/-- The coefficient height of `X i - C a` is the scalar logarithmic height of `a`. -/
+/-- The coefficient height of {lean}`X i - C a` is the scalar logarithmic height of {lean}`a`. -/
 @[simp↓]
 theorem logHeight_X_sub_C (i : σ) (a : K) :
     (X i - C a).logHeight = Height.logHeight₁ a := by
@@ -293,9 +315,10 @@ namespace MvPolynomial
 
 variable {K σ : Type*} [Field K] [Height.AdmissibleAbsValues K]
 
-/-- **The height of a product in disjoint variables.** If the nonzero polynomials `P` and `Q`
-involve disjoint sets of variables, then `H(P * Q) = H(P) H(Q)`. In general the height of a
-product is only bounded by the product of the heights up to a factor depending on the degrees. -/
+/-- *The height of a product in disjoint variables.* If the nonzero polynomials {lean}`P` and
+{lean}`Q` involve disjoint sets of variables, then $`H(P \cdot Q) = H(P) H(Q)`. In general the
+height of a product is only bounded by the product of the heights up to a factor depending on the
+degrees. -/
 theorem mulHeight_mul_of_disjoint_vars {P Q : MvPolynomial σ K} (h : Disjoint P.vars Q.vars)
     (hP : P ≠ 0) (hQ : Q ≠ 0) : (P * Q).mulHeight = P.mulHeight * Q.mulHeight := by
   classical
@@ -310,16 +333,17 @@ theorem mulHeight_mul_of_disjoint_vars {P Q : MvPolynomial σ K} (h : Disjoint P
   exact ⟨Finset.coe_subset.2 (support_subset_vars_of_mem_support ha),
     Finset.coe_subset.2 (support_subset_vars_of_mem_support hb)⟩
 
-/-- **The logarithmic height of a product in disjoint variables.** If the nonzero polynomials
-`P` and `Q` involve disjoint sets of variables, then `h(P * Q) = h(P) + h(Q)`. -/
+/-- *The logarithmic height of a product in disjoint variables.* If the nonzero polynomials
+{lean}`P` and {lean}`Q` involve disjoint sets of variables, then $`h(P \cdot Q) = h(P) + h(Q)`. -/
 theorem logHeight_mul_of_disjoint_vars {P Q : MvPolynomial σ K} (h : Disjoint P.vars Q.vars)
     (hP : P ≠ 0) (hQ : Q ≠ 0) : (P * Q).logHeight = P.logHeight + Q.logHeight := by
   rw [logHeight_eq_log_mulHeight, mulHeight_mul_of_disjoint_vars h hP hQ,
     Real.log_mul (mulHeight_pos P).ne' (mulHeight_pos Q).ne', logHeight_eq_log_mulHeight,
     logHeight_eq_log_mulHeight]
 
-/-- If the nonzero polynomial `F` does not involve the variable `Xᵢ`, then multiplying it by a
-nonzero one-variable polynomial `p` placed in `Xᵢ` multiplies its height by the height of `p`. -/
+/-- If the nonzero polynomial {lean}`F` does not involve the variable $`X_i`, then multiplying it by
+a nonzero one-variable polynomial {lean}`p` placed in $`X_i` multiplies its height by the height of
+{lean}`p`. -/
 theorem mulHeight_mul_toMvPolynomial {F : MvPolynomial σ K} {i : σ} (hi : i ∉ F.vars)
     (hF : F ≠ 0) {p : Polynomial K} (hp : p ≠ 0) :
     (F * p.toMvPolynomial i).mulHeight = F.mulHeight * p.mulHeight := by
@@ -329,8 +353,9 @@ theorem mulHeight_mul_toMvPolynomial {F : MvPolynomial σ K} {i : σ} (hi : i �
       hF ((map_ne_zero_iff _ (Polynomial.toMvPolynomial_injective i)).2 hp),
     Polynomial.mulHeight_toMvPolynomial]
 
-/-- If the nonzero polynomial `F` does not involve the variable `Xᵢ`, then multiplying it by a
-nonzero one-variable polynomial `p` placed in `Xᵢ` adds the logarithmic height of `p`. -/
+/-- If the nonzero polynomial {lean}`F` does not involve the variable $`X_i`, then multiplying it by
+a nonzero one-variable polynomial {lean}`p` placed in $`X_i` adds the logarithmic height of
+{lean}`p`. -/
 theorem logHeight_mul_toMvPolynomial {F : MvPolynomial σ K} {i : σ} (hi : i ∉ F.vars)
     (hF : F ≠ 0) {p : Polynomial K} (hp : p ≠ 0) :
     (F * p.toMvPolynomial i).logHeight = F.logHeight + p.logHeight := by
@@ -358,7 +383,7 @@ variable {K σ : Type*} [Field K] [NumberField K]
 
 /-- Over a number field, the relative logarithmic coefficient height is the sum of local
 logarithmic sup norms. Infinite places occur with their real or complex multiplicity; divide
-by `[K : ℚ]` for the absolute normalization. The variables may form an infinite type. -/
+by $`[K : \mathbb{Q}]` for the absolute normalization. The variables may form an infinite type. -/
 theorem logHeight_eq_of_numberField (p : MvPolynomial σ K) :
     p.logHeight =
       (∑ v : NumberField.InfinitePlace K,
@@ -390,8 +415,9 @@ theorem logHeight_eq_of_numberField (p : MvPolynomial σ K) :
     Real.log_finprod hf]
   simp only [Real.log_pow]
 
-/-- A polynomial over a number field `K` whose nonzero coefficients are algebraic integers with
-house at most `B` (`1 ≤ B`) has multiplicative height at most `B ^ [K : ℚ]`. -/
+/-- A polynomial over a number field {lean}`K` whose nonzero coefficients are algebraic integers
+with house at most {lean}`B` ($`1 \le B`) has multiplicative height at most $`B^{[K : \mathbb{Q}]}`.
+-/
 theorem mulHeight_le_pow_finrank_of_house_le {P : MvPolynomial σ K} {B : ℝ} (hB : 1 ≤ B)
     (hint : ∀ m ∈ P.support, IsIntegral ℤ (P.coeff m))
     (hhouse : ∀ m ∈ P.support, NumberField.house (P.coeff m) ≤ B) :
@@ -409,8 +435,9 @@ theorem mulHeight_le_pow_finrank_of_house_le {P : MvPolynomial σ K} {B : ℝ} (
   rw [← NumberField.InfinitePlace.norm_embedding_eq]
   exact (NumberField.norm_embedding_le_house _ _).trans (hhouse m m.property)
 
-/-- Logarithmic form of `mulHeight_le_pow_finrank_of_house_le`: if the nonzero coefficients of `P`
-are algebraic integers with house at most `B` (`1 ≤ B`), then `h(P) ≤ [K : ℚ] * log B`. -/
+/-- Logarithmic form of {name}`mulHeight_le_pow_finrank_of_house_le`: if the nonzero coefficients of
+{lean}`P` are algebraic integers with house at most {lean}`B` ($`1 \le B`), then
+$`h(P) \le [K : \mathbb{Q}] \cdot \log B`. -/
 theorem logHeight_le_finrank_mul_log_of_house_le {P : MvPolynomial σ K} {B : ℝ} (hB : 1 ≤ B)
     (hint : ∀ m ∈ P.support, IsIntegral ℤ (P.coeff m))
     (hhouse : ∀ m ∈ P.support, NumberField.house (P.coeff m) ≤ B) :
@@ -429,12 +456,13 @@ open scoped Nat
 variable {K σ : Type*} [Field K] [AdmissibleAbsValues K] [Fintype σ]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The height of a determinant of polynomials.** Let `A` be an `n × n` matrix of polynomials
-whose entries have partial degrees at most `d j`, and let `P` be a polynomial. Suppose that,
-at every archimedean absolute value `v`, each coefficient of each entry is bounded by `C` times
-`v` of some coefficient of `P`, and at every nonarchimedean `v` by `v` of some coefficient of `P`.
-Then
-`H(det A) ≤ (n! (2 ^ (∑ j, d j) * C) ^ n) ^ totalWeight K * H(P) ^ n`. -/
+/-- *The height of a determinant of polynomials.* Let {lean}`A` be an $`n \times n` matrix of
+polynomials whose entries have partial degrees at most $`d(j)`, and let {lean}`P` be a polynomial.
+Suppose that, at every archimedean absolute value $`v`, each coefficient of each entry is bounded by
+{name}`C` times $`v` of some coefficient of {lean}`P`, and at every nonarchimedean $`v` by $`v` of
+some coefficient of {lean}`P`. Then
+$`H(\det A) \le (n! \, (2^{\sum_j d(j)} \cdot C)^n)^{\operatorname{totalWeight}(K)} \cdot H(P)^n`.
+-/
 theorem mulHeight_det_le (A : Matrix n n (MvPolynomial σ K)) {P : MvPolynomial σ K}
     {d : σ → ℕ} (hd : ∀ i j k, (A i j).degreeOf k ≤ d k) {C : ℝ} (hC : 1 ≤ C)
     (harch : ∀ v ∈ archAbsVal (K := K), ∀ i j a, ∃ b, v ((A i j).coeff a) ≤ C * v (P.coeff b))
@@ -464,9 +492,10 @@ theorem mulHeight_det_le (A : Matrix n n (MvPolynomial σ K)) {P : MvPolynomial 
     obtain ⟨b, hb⟩ := hnon v hv i j a
     exact hb.trans (abv_coeff_le_iSup_support v P b)
 
-/-- **The logarithmic height of a determinant of polynomials.** Under the hypotheses of
-`Matrix.mulHeight_det_le`,
-`h(det A) ≤ n h(P) + totalWeight K * (log n! + n (∑ j, d j * log 2 + log C))`. -/
+/-- *The logarithmic height of a determinant of polynomials.* Under the hypotheses of
+{name}`Matrix.mulHeight_det_le`,
+$`h(\det A) \le n\, h(P) + \operatorname{totalWeight}(K) \cdot (\log n! + n (\sum_j d(j) \log 2 + \log C))`.
+-/
 theorem logHeight_det_le (A : Matrix n n (MvPolynomial σ K)) {P : MvPolynomial σ K}
     {d : σ → ℕ} (hd : ∀ i j k, (A i j).degreeOf k ≤ d k) {C : ℝ} (hC : 1 ≤ C)
     (harch : ∀ v ∈ archAbsVal (K := K), ∀ i j a, ∃ b, v ((A i j).coeff a) ≤ C * v (P.coeff b))
@@ -494,9 +523,11 @@ section HasseDeriv
 
 variable {K σ : Type*} [Field K] [AdmissibleAbsValues K]
 
-/-- **The multiplicative height of a Hasse derivative.** Each binomial factor in `∂^I P` is bounded
-by `2 ^ P.totalDegree` at archimedean absolute values and by `1` at nonarchimedean ones, so
-`H(∂^I P) ≤ (2 ^ P.totalDegree) ^ totalWeight K * H(P)` over any variable type `σ`. -/
+/-- *The multiplicative height of a Hasse derivative.* Each binomial factor in $`\partial^I P` is
+bounded by {lean}`2 ^ P.totalDegree` at archimedean absolute values and by $`1` at nonarchimedean
+ones, so
+$`H(\partial^I P) \le (2^{\operatorname{totalDegree}(P)})^{\operatorname{totalWeight}(K)} \cdot H(P)`
+over any variable type {lean}`σ`. -/
 theorem mulHeight_hasseDeriv_le (I : σ →₀ ℕ) (P : MvPolynomial σ K) :
     (hasseDeriv I P).mulHeight ≤ ((2 : ℝ) ^ P.totalDegree) ^ totalWeight K * P.mulHeight := by
   have hC : (1 : ℝ) ≤ (2 : ℝ) ^ P.totalDegree := one_le_pow₀ one_le_two
@@ -519,8 +550,9 @@ theorem mulHeight_hasseDeriv_le (I : σ →₀ ℕ) (P : MvPolynomial σ K) :
     exact (abv_coeff_hasseDeriv_le_of_isNonarchimedean (isNonarchimedean v hv) I m.val P).trans
       (abv_coeff_le_iSup_support v P (m.val + I))
 
-/-- **The logarithmic height of a Hasse derivative:**
-`h(∂^I P) ≤ h(P) + totalWeight K * (P.totalDegree * log 2)`. -/
+/-- *The logarithmic height of a Hasse derivative:*
+$`h(\partial^I P) \le h(P) + \operatorname{totalWeight}(K) \cdot (\operatorname{totalDegree}(P) \cdot \log 2)`.
+-/
 theorem logHeight_hasseDeriv_le (I : σ →₀ ℕ) (P : MvPolynomial σ K) :
     (hasseDeriv I P).logHeight ≤
       P.logHeight + totalWeight K * (P.totalDegree * Real.log 2) := by
@@ -535,12 +567,13 @@ section Comparison
 
 variable {K σ τ α : Type*} [Field K] [AdmissibleAbsValues K]
 
-/-- **Local-to-global polynomial height comparison.** Let `x : α → K` be a finite nonempty tuple
-and `P`, `Q` multivariate polynomials over `K`. Suppose `P = 0 → Q = 0`, `x = 0 → D ≠ 0 → Q = 0`,
-and at every archimedean (resp. nonarchimedean) absolute value `v`, uniform bounds `v (x i) ≤ B`
-and `v (P.coeff a) ≤ C` imply `v (Q.coeff t) ≤ (c * B) ^ D * C` (resp. `B ^ D * C`, for `0 ≤ B`),
-with `1 ≤ c`. Then
-`Q.mulHeight ≤ (c ^ D) ^ totalWeight K * Height.mulHeight x ^ D * P.mulHeight`. -/
+/-- *Local-to-global polynomial height comparison.* Let $`x : \alpha \to K` be a finite nonempty
+tuple and {lean}`P`, {lean}`Q` multivariate polynomials over {lean}`K`. Suppose $`P = 0 \to Q = 0`,
+$`x = 0 \to D \ne 0 \to Q = 0`, and at every archimedean (resp. nonarchimedean) absolute value $`v`,
+uniform bounds $`v(x(i)) \le B` and $`v(\operatorname{coeff}_a(P)) \le C` imply
+$`v(\operatorname{coeff}_t(Q)) \le (c \cdot B)^D \cdot C` (resp. $`B^D \cdot C`, for $`0 \le B`),
+with $`1 \le c`. Then
+{lean}`Q.mulHeight ≤ (c ^ D) ^ totalWeight K * Height.mulHeight x ^ D * P.mulHeight`. -/
 theorem mulHeight_le_of_abv_coeff_le [Finite α] [Nonempty α] {x : α → K}
     {P : MvPolynomial σ K} {Q : MvPolynomial τ K} {D : ℕ} {c : ℝ} (hc : 1 ≤ c)
     (h0P : P = 0 → Q = 0) (h0x : x = 0 → D ≠ 0 → Q = 0)
@@ -596,8 +629,8 @@ theorem mulHeight_le_of_abv_coeff_le [Finite α] [Nonempty α] {x : α → K}
     simpa only [pow_one] using (hnon v ‹_› hB0 hxB hPC t.val).trans hBC
 
 /-- Logarithmic form of a multiplicative height bound of the shape
-`Q.mulHeight ≤ (c ^ D) ^ totalWeight K * Height.mulHeight x ^ D * P.mulHeight`, handling the
-empty-index case (`0 ≤ Real.log c`, `IsEmpty τ`) unconditionally. -/
+{lean}`Q.mulHeight ≤ (c ^ D) ^ totalWeight K * Height.mulHeight x ^ D * P.mulHeight`, handling the
+empty-index case ({lean}`0 ≤ Real.log c`, {lean}`IsEmpty τ`) unconditionally. -/
 theorem logHeight_le_of_mulHeight_le [Finite α] {x : α → K}
     {P : MvPolynomial σ K} {Q : MvPolynomial τ K} {D : ℕ} {c : ℝ}
     (hEmpty : IsEmpty α → IsEmpty τ) (hc_pos : Nonempty α → 0 < c)
@@ -627,9 +660,10 @@ end Comparison
 variable {K σ : Type*} [Field K] [AdmissibleAbsValues K] [Fintype σ]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The height of a determinant of Hasse derivatives** (Pottmeyer, §3.4.6). If `P` has
-partial degrees at most `d j`, then any `n × n` determinant of Hasse derivatives `∂^(E k l) P`
-has height `h(det) ≤ n h(P) + totalWeight K * (log n! + 2 n ∑ j, d j * log 2)`. -/
+/-- *The height of a determinant of Hasse derivatives* (Pottmeyer, §3.4.6). If {lean}`P` has partial
+degrees at most $`d(j)`, then any $`n \times n` determinant of Hasse derivatives
+$`\partial^{E(k, l)} P` has height
+$`h(\det) \le n\, h(P) + \operatorname{totalWeight}(K) \cdot (\log n! + 2 n \sum_j d(j) \log 2)`. -/
 theorem logHeight_det_hasseDeriv_le {P : MvPolynomial σ K} {d : σ → ℕ}
     (hd : ∀ j, P.degreeOf j ≤ d j) (E : n → n → σ →₀ ℕ) :
     (Matrix.of fun k l ↦ hasseDeriv (E k l) P).det.logHeight ≤
@@ -654,8 +688,8 @@ open Finset Height AdmissibleAbsValues
 
 variable {K σ : Type*} [Field K] [AdmissibleAbsValues K] [Fintype σ] {d : σ → ℕ}
 
-/-- The height of the polynomial with coefficient vector `x` on the box `∀ j, Fin (d j + 1)` is
-the height of `x`. -/
+/-- The height of the polynomial with coefficient vector {lean}`x` on the box
+{lean}`∀ j, Fin (d j + 1)` is the height of {lean}`x`. -/
 @[simp]
 theorem mulHeight_ofBox [DecidableEq σ] (x : (∀ j, Fin (d j + 1)) → K) :
     (ofBox d x).mulHeight = Height.mulHeight x := by
@@ -672,16 +706,16 @@ theorem mulHeight_ofBox [DecidableEq σ] (x : (∀ j, Fin (d j + 1)) → K) :
   rw [mulHeight_eq_coeff _ s hs, ← mulHeight_comp_equiv e]
   exact congrArg Height.mulHeight (funext fun I ↦ coeff_ofBox x I)
 
-/-- The logarithmic height of the polynomial with coefficient vector `x` on the box is the
-logarithmic height of `x`. -/
+/-- The logarithmic height of the polynomial with coefficient vector {lean}`x` on the box is the
+logarithmic height of {lean}`x`. -/
 @[simp]
 theorem logHeight_ofBox [DecidableEq σ] (x : (∀ j, Fin (d j + 1)) → K) :
     (ofBox d x).logHeight = Height.logHeight x := by
   rw [logHeight_eq_log_mulHeight, mulHeight_ofBox, Height.logHeight_eq_log_mulHeight]
 
-/-- The height of a row of the vanishing conditions on the box `∀ j, Fin (d j + 1)` at the point
-`α` is at most `(2 ^ ∑ j, d j) ^ totalWeight K * ∏ j, mulHeight₁ (α j) ^ d j`. The order `μ`
-need not lie in the box: outside it the row is zero. -/
+/-- The height of a row of the vanishing conditions on the box {lean}`∀ j, Fin (d j + 1)` at the
+point {lean}`α` is at most {lean}`(2 ^ ∑ j, d j) ^ totalWeight K * ∏ j, mulHeight₁ (α j) ^ d j`. The
+order {lean}`μ` need not lie in the box: outside it the row is zero. -/
 theorem mulHeight_hasseDerivRow_le (d : σ → ℕ) (α : σ → K) (μ : σ →₀ ℕ) :
     Height.mulHeight (hasseDerivRow d α μ) ≤
       ((2 : ℝ) ^ ∑ j, d j) ^ totalWeight K * ∏ j, mulHeight₁ (α j) ^ d j := by
@@ -720,8 +754,10 @@ theorem mulHeight_hasseDerivRow_le (d : σ → ℕ) (α : σ → K) (μ : σ →
     exact one_le_mul_of_one_le_of_one_le (one_le_pow₀ (one_le_pow₀ one_le_two))
       (one_le_prod₀ fun j _ ↦ one_le_pow₀ (one_le_mulHeight₁ _))
 
-/-- The logarithmic height of a row of the vanishing conditions on the box at the point `α` is
-at most `totalWeight K * (∑ j, d j) * log 2 + ∑ j, d j * logHeight₁ (α j)`. -/
+/-- The logarithmic height of a row of the vanishing conditions on the box at the point {lean}`α` is
+at most
+$`\operatorname{totalWeight}(K) \cdot (\sum_j d(j)) \cdot \log 2 + \sum_j d(j) \cdot \operatorname{logHeight}_1(\alpha(j))`.
+-/
 theorem logHeight_hasseDerivRow_le (d : σ → ℕ) (α : σ → K) (μ : σ →₀ ℕ) :
     Height.logHeight (hasseDerivRow d α μ) ≤
       totalWeight K * (∑ j, d j) * Real.log 2 + ∑ j, d j * logHeight₁ (α j) := by
@@ -741,10 +777,11 @@ open Finset Height Module NumberField
 variable {K σ : Type*} [Field K] [NumberField K] [Fintype σ]
 
 /-- The relative logarithmic Arakelov height of a row of the vanishing conditions on the box of
-`M = ∏ j, (d j + 1)` points at the point `α` is at most
-`[K : ℚ] (log M / 2 + (∑ j, d j) log 2) + ∑ j, d j * logHeight₁ (α j)`. This is the Arakelov
-companion of `logHeight_hasseDerivRow_le`, the factor `√M ^ [K : ℚ]` coming from
-`TauCeti.arakelovLogHeight_le_mul_log_natCard_add_logHeight`. -/
+$`M = \prod_j (d(j) + 1)` points at the point {lean}`α` is at most
+$`[K : \mathbb{Q}] (\log M / 2 + (\sum_j d(j)) \log 2) + \sum_j d(j) \cdot \operatorname{logHeight}_1(\alpha(j))`.
+This is the Arakelov companion of {name}`logHeight_hasseDerivRow_le`, the factor
+$`\sqrt{M}^{[K : \mathbb{Q}]}` coming from
+{name}`TauCeti.arakelovLogHeight_le_mul_log_natCard_add_logHeight`. -/
 theorem arakelovLogHeight_hasseDerivRow_le (d : σ → ℕ) (α : σ → K) (μ : σ →₀ ℕ) :
     TauCeti.arakelovLogHeight (hasseDerivRow d α μ) ≤
       finrank ℚ K * (Real.log (∏ j, (d j + 1) : ℕ) / 2 + (∑ j, d j) * Real.log 2) +
@@ -763,8 +800,8 @@ namespace MvPolynomial
 
 variable {K σ τ : Type*} [Field K] [Height.AdmissibleAbsValues K]
 
-/-- If every nonzero coefficient of `q` occurs among the coefficients of `p`, then
-`q.mulHeight ≤ p.mulHeight`. -/
+/-- If every nonzero coefficient of {lean}`q` occurs among the coefficients of {lean}`p`, then
+{lean}`q.mulHeight ≤ p.mulHeight`. -/
 theorem mulHeight_le_of_forall_exists_coeff_eq {p : MvPolynomial σ K} {q : MvPolynomial τ K}
     (h : ∀ m ∈ q.support, ∃ n, q.coeff m = p.coeff n) :
     q.mulHeight ≤ p.mulHeight := by
@@ -772,8 +809,8 @@ theorem mulHeight_le_of_forall_exists_coeff_eq {p : MvPolynomial σ K} {q : MvPo
   exact Finsupp.mulHeight_le_of_forall_exists_eq
     (by simpa only [finsupp_support_eq_support] using h)
 
-/-- If every nonzero coefficient of `q` occurs among the coefficients of `p`, then
-`q.logHeight ≤ p.logHeight`. -/
+/-- If every nonzero coefficient of {lean}`q` occurs among the coefficients of {lean}`p`, then
+{lean}`q.logHeight ≤ p.logHeight`. -/
 theorem logHeight_le_of_forall_exists_coeff_eq {p : MvPolynomial σ K} {q : MvPolynomial τ K}
     (h : ∀ m ∈ q.support, ∃ n, q.coeff m = p.coeff n) :
     q.logHeight ≤ p.logHeight := by

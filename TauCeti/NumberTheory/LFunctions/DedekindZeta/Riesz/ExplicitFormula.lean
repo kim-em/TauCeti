@@ -17,15 +17,18 @@ import TauCeti.NumberTheory.LFunctions.DedekindZeta.TrivialZeros
 import TauCeti.NumberTheory.LFunctions.GammaFactor.Order
 import TauCeti.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+
 /-!
 # The first Riesz explicit formula for Dedekind zeta
 
-The first Riesz sum of the ideal von Mangoldt coefficients, after main-term subtraction,
-is a sum over the zeros of the pole-cleared completion, together with a gamma correction
-and an affine function of `log y` from the origin. As in the Riemann zeta case
-(`TauCeti.riemannZetaRieszZeroSide`), the proof matches Mellin transforms using the
-Hadamard expansion rather than shifting a contour. The remainder uses the normalization
-of Levent Alpöge's `Deduction.Gchi` (<https://github.com/leanprover-community/riemann-hypothesis>).
+The first Riesz sum of the ideal von Mangoldt coefficients, after main-term subtraction, is a sum
+over the zeros of the pole-cleared completion, together with a gamma correction and an affine
+function of $`\log y` from the origin. As in the Riemann zeta case
+({name (scope := "TauCeti.NumberTheory.LSeries.RiemannZeta.ExplicitFormula")}`TauCeti.riemannZetaRieszZeroSide`),
+the proof matches Mellin transforms using the Hadamard expansion rather than shifting a contour. The
+remainder uses the normalization of Levent Alpöge's Gchi definition in its Deduction namespace
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -159,7 +162,7 @@ private theorem logDeriv_clearedCompletion_one :
   simpa [logDeriv_dedekindZetaPoleRemoved_one] using heq
 
 /-- The zero side of the first Riesz formula for Dedekind zeta. The nontrivial zeros are
-counted with their orders by `rieszZeroSeries`; the two corrections account for strictly
+counted with their orders by {name}`rieszZeroSeries`; the two corrections account for strictly
 negative trivial zeros and the origin, respectively. -/
 noncomputable def dedekindZetaRieszZeroSide (y : ℝ) : ℂ :=
   rieszZeroSeries (clearedCompletion K) y + dedekindZetaRieszGammaCorrection K y +
@@ -174,7 +177,7 @@ theorem dedekindZetaRieszZeroSide_def (y : ℝ) :
         dedekindZetaRieszGammaCorrection K y + (logDerivFinitePart (dedekindZetaC K) 0 +
           ((nrRealPlaces K : ℂ) + nrComplexPlaces K - 1) * (1 + (Real.log y : ℂ))) := (rfl)
 
-/-- The explicit zero expression is continuous up to and including the cutoff `1`. -/
+/-- The explicit zero expression is continuous up to and including the cutoff $`1`. -/
 theorem continuousOn_dedekindZetaRieszZeroSide :
     ContinuousOn (dedekindZetaRieszZeroSide K) (Ici 1) := by
   have hZ := (orderLE_toMeromorphicNFOn_mul_completedDedekindZeta K).continuousOn_rieszZeroSeries
@@ -201,7 +204,7 @@ private theorem mellin_dedekindZetaRieszOrigin {s : ℂ} (hs : 0 < s.re) :
   exact ⟨integrableOn_cpow_mul_affine_log_Ioi_one _ _ hp,
     (integral_cpow_mul_affine_log_Ioi_one _ _ hp).trans (by rw [hz])⟩
 
-/-- The zero side has absolutely convergent Mellin transform on `Re s > 1`, and that
+/-- The zero side has absolutely convergent Mellin transform on $`\operatorname{Re} s > 1`, and that
 transform is the same pole-subtracted quotient as on the prime side. -/
 theorem integrableOn_and_integral_dedekindZetaRieszZeroSide_mul_cpow {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ dedekindZetaRieszZeroSide K y * (y : ℂ) ^ (-s - 1)) (Ioi 1) ∧
@@ -239,8 +242,8 @@ theorem integrableOn_and_integral_dedekindZetaRieszZeroSide_mul_cpow {s : ℂ} (
   field_simp [hs₀, sub_ne_zero.mpr hs₁]
   ring
 
-/-- The first Riesz remainder of the trivial primitive ray class character of `K` is the
-Dedekind zeta zero side for every real cutoff `y ≥ 1`, including the endpoint. -/
+/-- The first Riesz remainder of the trivial primitive ray class character of {lean}`K` is the
+Dedekind zeta zero side for every real cutoff $`y \ge 1`, including the endpoint. -/
 theorem PrimitiveRayClassCharacter.rieszRemainder_one_eq_dedekindZetaRieszZeroSide {y : ℝ}
     (hy : 1 ≤ y) : (1 : PrimitiveRayClassCharacter K).rieszRemainder y =
       dedekindZetaRieszZeroSide K y := by

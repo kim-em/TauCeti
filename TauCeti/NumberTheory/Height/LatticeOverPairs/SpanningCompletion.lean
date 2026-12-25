@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Height.LatticeOverPairs.CompletionBound
 import TauCeti.LinearAlgebra.Basis.SumExtend
 
+set_option doc.verso true
+
 /-!
 # Covolume bounds from a spanning set of auxiliary vectors
 
@@ -16,10 +18,12 @@ covolume plus twice the index of any independent family. The auxiliary cost is p
 the missing dimensions. When only a bound on the missing fraction is known, this cost can be
 bounded by a budget per ambient dimension.
 
-This is the basis completion step of `New.Data.integral_forms_long` in
-`grh/src/New/Determinant/Twist/LongForms.lean` of [lsernau/grh-lean][short-proof].
+This is the basis completion step of the source's lemma on long integral forms in
+[grh/src/New/Determinant/Twist/LongForms.lean][LongForms] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
+
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -28,10 +32,11 @@ namespace TauCeti.TwistedLattice
 
 open Module PrimePadicIso
 
-/-- If an independent family with covolume bound `c` and index bound `δ` spans together with
-short auxiliary vectors whose scaled lifts are integral at both conjugate embeddings, then
-`c + 2 * δ` is bounded below by the negative of the dimension deficit times `short + denom`,
-minus `volume`. Only the missing dimensions incur the squared-length and denominator costs. -/
+/-- If an independent family with covolume bound {lean}`c` and index bound {lean}`δ` spans together
+with short auxiliary vectors whose scaled lifts are integral at both conjugate embeddings, then
+$`c + 2 \cdot \delta` is bounded below by the negative of the dimension deficit times
+{lean}`short + denom`, minus {lean}`volume`. Only the missing dimensions incur the squared-length
+and denominator costs. -/
 theorem CovolumeLE.add_two_mul_index_nonneg_of_span_union_eq_top
     {T C V n : Type*} [One T] [Fintype C] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FiniteDimensional ℂ V] {S : T → Type*} [∀ t, NormedAddCommGroup (S t)]
@@ -60,11 +65,11 @@ theorem CovolumeLE.add_two_mul_index_nonneg_of_span_union_eq_top
   rw [Nat.cast_sub hy.fintype_card_le_finrank] at h
   linarith
 
-/-- If the codimension is at most a fraction `ε` of the ambient dimension, the auxiliary cost
-is at most `budget` per ambient dimension provided `ε * (short + denom) ≤ budget` and the
-combined logarithmic squared-length and denominator cost `short + denom` is nonnegative.
-Thus the covolume plus twice the index is bounded below by the negative of that total budget
-and the height allowance `volume` for the squared reference-to-chosen determinant ratio. -/
+/-- If the codimension is at most a fraction {lean}`ε` of the ambient dimension, the auxiliary cost
+is at most {lean}`budget` per ambient dimension provided {lean}`ε * (short + denom) ≤ budget` and
+the combined logarithmic squared-length and denominator cost {lean}`short + denom` is nonnegative.
+Thus the covolume plus twice the index is bounded below by the negative of that total budget and the
+height allowance {lean}`volume` for the squared reference-to-chosen determinant ratio. -/
 theorem CovolumeLE.add_two_mul_index_ge_of_near_spanning
     {T C V n : Type*} [One T] [Fintype C] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FiniteDimensional ℂ V] {S : T → Type*} [∀ t, NormedAddCommGroup (S t)]

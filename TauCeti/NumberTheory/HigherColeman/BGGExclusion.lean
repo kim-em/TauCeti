@@ -10,80 +10,96 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.DotAction
 public import TauCeti.NumberTheory.HigherColeman.Weight
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector.Dominance
 import TauCeti.NumberTheory.HigherColeman.BundleWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic slope bounds and the BGG exclusion region
 
 In higher Coleman theory with analytic coefficients, Boxer and Pilloni bound the slopes of the
-finite-slope cohomology of a stratum `w ∈ ^MW` by weights which do not depend on the analytic
-weight `ν` of the coefficients. Writing `ρ` for the Weyl vector, `w₀,M` for the longest element of
-the Levi Weyl group `W_M` and `2ρ_nc` for the sum of the unipotent roots, the valuation `λ` of a
-finite-slope eigencharacter satisfies, in the cone order of the simple roots,
+finite-slope cohomology of a stratum $`w \in {}^M W` by weights which do not depend on the analytic
+weight $`\nu` of the coefficients. Writing $`\rho` for the Weyl vector, $`w_0,M` for the longest
+element of the Levi Weyl group $`W_M` and $`2\rho_{\mathrm{nc}}` for the sum of the unipotent roots,
+the valuation $`\lambda` of a finite-slope eigencharacter satisfies, in the cone order of the simple
+roots,
 
-* `λ ≥ a_an(w)` and `λ ≥ a_an(w) + w⁻¹ 2ρ_nc` with `+` supports, where
-  `a_an(w) = -w⁻¹ w₀,M ρ - ρ` (`TauCeti.analyticPlusSlopeBound`);
-* `λ ≤ b_an(w)` and `λ ≤ b_an(w) + w⁻¹ 2ρ_nc` with `-` supports, where
-  `b_an(w) = -w⁻¹ ρ + ρ` (`TauCeti.analyticMinusSlopeBound`).
+* $`\lambda \ge a_{\mathrm{an}}(w)` and
+  $`\lambda \ge a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}}` with $`+` supports, where
+  $`a_{\mathrm{an}}(w) = -w^{-1} w_{0,M} \rho - \rho` ({forward}`TauCeti.analyticPlusSlopeBound`);
+* $`\lambda \le b_{\mathrm{an}}(w)` and
+  $`\lambda \le b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}}` with $`-` supports, where
+  $`b_{\mathrm{an}}(w) = -w^{-1} \rho + \rho` ({forward}`TauCeti.analyticMinusSlopeBound`).
 
-This file develops the root-datum side of these bounds: the weights `a_an(w)` and `b_an(w)`, their
-relation to the bounds `a_w(κ) = w⁻¹ w₀,M κ` of algebraic coefficients, and the region of slopes on
-which they exclude every nonidentity column of the Bernstein–Gelfand–Gelfand (BGG) spectral
-sequence comparing algebraic with analytic coefficients.
+This file develops the root-datum side of these bounds: the weights $`a_{\mathrm{an}}(w)` and
+$`b_{\mathrm{an}}(w)`, their relation to the bounds $`a_w(\kappa) = w^{-1} w_0,M \kappa` of
+algebraic coefficients, and the region of slopes on which they exclude every nonidentity column of
+the Bernstein–Gelfand–Gelfand (BGG) spectral sequence comparing algebraic with analytic
+coefficients.
 
 ## The BGG characters
 
-For a bundle weight `κ` on the stratum `w`, with torus weight `ν = ν_w(κ)`
-(`TauCeti.stratumTorusWeight`) and `u = w₀,M w`, the column of the BGG spectral sequence indexed by
-`v ∈ W_M` has analytic coefficients of weight `ν_v = (u⁻¹ v u) · ν` (`TauCeti.bggCharacter`), for
-the dot action `x ↦ x (η + ρ) - ρ` (`TauCeti.dotAction`). The bundle weight of `ν_v` is the dot
-translate `v · κ` (`TauCeti.stratumBundleWeight_bggCharacter`), which is in general not
-`M`-dominant, so `ν_v` is not the weight of an algebraic coefficient. Twisted by `-ν_v`, the two `+`
-analytic bounds for `ν_v` become the algebraic bounds `a_w(v · κ)` and `a_w(v · κ) + w⁻¹ 2ρ_nc` at
-the dot translate (`TauCeti.analyticPlusSlopeBound_sub_bggCharacter`).
+For a bundle weight $`\kappa` on the stratum $`w`, with torus weight $`\nu = \nu_w(\kappa)`
+({name}`TauCeti.stratumTorusWeight`) and $`u = w_0,M w`, the column of the BGG spectral sequence
+indexed by $`v \in W_M` has analytic coefficients of weight $`\nu_v = (u^{-1} v u) \cdot \nu`
+({forward}`TauCeti.bggCharacter`), for the dot action $`x \mapsto x (\eta + \rho) - \rho`
+({name}`TauCeti.dotAction`). The bundle weight of $`\nu_v` is the dot translate $`v \cdot \kappa`
+({forward}`TauCeti.stratumBundleWeight_bggCharacter`), which is in general not $`M`-dominant, so
+$`\nu_v` is not the weight of an algebraic coefficient. Twisted by $`-\nu_v`, the two $`+` analytic
+bounds for $`\nu_v` become the algebraic bounds $`a_w(v \cdot \kappa)` and
+$`a_w(v \cdot \kappa) + w^{-1} 2\rho_{\mathrm{nc}}` at the dot translate
+({forward}`TauCeti.analyticPlusSlopeBound_sub_bggCharacter`).
 
 ## The BGG exclusion region
 
-The **BGG exclusion region** of `w` and `κ` for the `+` supports
-(`TauCeti.plusBGGSafeRegion`) consists of the slopes `λ` such that, for every `v ≠ 1` in `W_M`,
-at least one of `λ ≥ a_an(w) - ν_v` and `λ ≥ a_an(w) + w⁻¹ 2ρ_nc - ν_v` fails. By the analytic
-slope bounds for the weight `ν_v`, both inequalities hold for the slope of an eigencharacter of the
-column `v` twisted by `-ν_v`, so on this region every nonidentity column is excluded. The region
-for the `-` supports (`TauCeti.minusBGGSafeRegion`) uses the twisted `-` bounds `b_an(w) + ν_v`
-and `b_an(w) + w⁻¹ 2ρ_nc + ν_v`; indexed by `κ`, it is the `-` test for the comparison whose target
-is the Serre dual weight `κ^∨`.
+The *BGG exclusion region* of $`w` and $`\kappa` for the $`+` supports
+({forward}`TauCeti.plusBGGSafeRegion`) consists of the slopes $`\lambda` such that, for every
+$`v \ne 1` in $`W_M`, at least one of $`\lambda \ge a_{\mathrm{an}}(w) - \nu_v` and
+$`\lambda \ge a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} - \nu_v` fails. By the analytic slope
+bounds for the weight $`\nu_v`, both inequalities hold for the slope of an eigencharacter of the
+column $`v` twisted by $`-\nu_v`, so on this region every nonidentity column is excluded. The region
+for the $`-` supports ({forward}`TauCeti.minusBGGSafeRegion`) uses the twisted $`-` bounds
+$`b_{\mathrm{an}}(w) + \nu_v` and $`b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} + \nu_v`;
+indexed by $`\kappa`, it is the $`-` test for the comparison whose target is the Serre dual weight
+$`\kappa^\vee`.
 
 The main results are:
 
-* **The two bounds are exchanged by `2ρ_nc`**: `a_an(w) + w⁻¹ 2ρ_nc = -b_an(w)` and
-  `b_an(w) + w⁻¹ 2ρ_nc = -a_an(w)`
-  (`TauCeti.analyticPlusSlopeBound_add_smul_twoParabolicWeylVector`,
-  `TauCeti.analyticMinusSlopeBound_add_smul_twoParabolicWeylVector`), since
-  `w₀,M ρ = 2ρ_nc - ρ`.
-* **The analytic bounds are the algebraic bounds twisted by the weight**: for `κ = κ_w(ν)`,
-  `a_w(κ) = a_an(w) - ν` and `w⁻¹ κ^∨ = b_an(w) + ν`
-  (`TauCeti.inv_mul_smul_stratumBundleWeight`,
-  `TauCeti.inv_smul_serreDualWeight_stratumBundleWeight`).
-* `a_an(w) ≤ 0 ≤ b_an(w)` (`TauCeti.rootLE_analyticPlusSlopeBound_zero`,
-  `TauCeti.rootLE_zero_analyticMinusSlopeBound`): the conjectural bounds `λ ≥ 0` and `λ ≤ 0` are
-  sharper.
-* **The `+` region in algebraic form**: `λ` lies in the `+` BGG exclusion region exactly when, for
-  every `v ≠ 1` in `W_M`, at least one of `λ ≥ a_w(v · κ)` and `λ ≥ a_w(v · κ) + w⁻¹ 2ρ_nc` fails
-  (`TauCeti.mem_plusBGGSafeRegion_iff_smul_dotAction`).
-* **The `-` region is the negative of the `+` region** (`TauCeti.minusBGGSafeRegion_eq_neg`): for
-  the same `κ`, the `-` exclusion at `λ` is the `+` exclusion at `-λ`.
-* If `W_M` is trivial, both regions are everything (`TauCeti.plusBGGSafeRegion_eq_univ`,
-  `TauCeti.minusBGGSafeRegion_eq_univ`). The `+` region is closed downwards and the `-` region
-  upwards in cone dominance (`TauCeti.mem_plusBGGSafeRegion_of_rootConeLE`,
-  `TauCeti.mem_minusBGGSafeRegion_of_rootConeLE`).
+* *The two bounds are exchanged by $`2\rho_{\mathrm{nc}}`*:
+  $`a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} = -b_{\mathrm{an}}(w)` and
+  $`b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} = -a_{\mathrm{an}}(w)`
+  ({forward}`TauCeti.analyticPlusSlopeBound_add_smul_twoParabolicWeylVector`,
+  {forward}`TauCeti.analyticMinusSlopeBound_add_smul_twoParabolicWeylVector`), since
+  $`w_{0,M} \rho = 2\rho_{\mathrm{nc}} - \rho`.
+* *The analytic bounds are the algebraic bounds twisted by the weight*: for
+  $`\kappa = \kappa_w(\nu)`, $`a_w(\kappa) = a_{\mathrm{an}}(w) - \nu` and
+  $`w^{-1} \kappa^\vee = b_{\mathrm{an}}(w) + \nu`
+  ({forward}`TauCeti.inv_mul_smul_stratumBundleWeight`,
+  {forward}`TauCeti.inv_smul_serreDualWeight_stratumBundleWeight`).
+* $`a_{\mathrm{an}}(w) \le 0 \le b_{\mathrm{an}}(w)`
+  ({forward}`TauCeti.rootLE_analyticPlusSlopeBound_zero`,
+  {forward}`TauCeti.rootLE_zero_analyticMinusSlopeBound`): the conjectural bounds $`\lambda \ge 0`
+  and $`\lambda \le 0` are sharper.
+* *The $`+` region in algebraic form*: $`\lambda` lies in the $`+` BGG exclusion region exactly
+  when, for every $`v \ne 1` in $`W_M`, at least one of $`\lambda \ge a_w(v \cdot \kappa)` and
+  $`\lambda \ge a_w(v \cdot \kappa) + w^{-1} 2\rho_{\mathrm{nc}}` fails
+  ({forward}`TauCeti.mem_plusBGGSafeRegion_iff_smul_dotAction`).
+* *The $`-` region is the negative of the $`+` region*
+  ({forward}`TauCeti.minusBGGSafeRegion_eq_neg`): for the same $`\kappa`, the $`-` exclusion at
+  $`\lambda` is the $`+` exclusion at $`-\lambda`.
+* If $`W_M` is trivial, both regions are everything ({forward}`TauCeti.plusBGGSafeRegion_eq_univ`,
+  {forward}`TauCeti.minusBGGSafeRegion_eq_univ`). The $`+` region is closed downwards and the $`-`
+  region upwards in cone dominance ({forward}`TauCeti.mem_plusBGGSafeRegion_of_rootConeLE`,
+  {forward}`TauCeti.mem_minusBGGSafeRegion_of_rootConeLE`).
 
-As in `TauCeti.NumberTheory.HigherColeman.Slope`, everything is stated on the weight space `M` of an
-abstract root datum, with the parabolic encoded by its set `J` of simple roots and `w₀,M` given as
-an element `w₀` of the Weyl group; the theorems that need `w₀` to be the longest element of `W_M`
-assume it explicitly.
+As in {module -checked}`TauCeti.NumberTheory.HigherColeman.Slope`, everything is stated on the
+weight space $`M` of an abstract root datum, with the parabolic encoded by its set $`J` of simple
+roots and $`w_0,M` given as an element $`w_0` of the Weyl group; the theorems that need $`w_0` to be
+the longest element of $`W_M` assume it explicitly.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Coleman theory*, Theorem 6.5.5, Theorem 6.8.3 and
+* G. Boxer and V. Pilloni, _Higher Coleman theory_, Theorem 6.5.5, Theorem 6.8.3 and
   Corollary 6.8.4.
 -/
 
@@ -103,17 +119,20 @@ variable {ι : Type u} {R : Type v} {M : Type w} {N : Type x}
 
 section Bounds
 
-/-- The **analytic slope bound** `a_an(w) = -w⁻¹ w₀,M ρ - ρ` of the stratum `w` for cohomology with
-the `+` supports, for `w₀` the longest element of the Levi Weyl group: by Boxer and Pilloni, with
-analytic coefficients of any weight, the valuation `λ` of a finite-slope eigencharacter satisfies
-`λ ≥ a_an(w)` and `λ ≥ a_an(w) + w⁻¹ 2ρ_nc`. It is the torus weight `ν_w(0)` of the trivial
-bundle weight (`TauCeti.stratumTorusWeight_zero`). -/
+/-- The *analytic slope bound* $`a_{\mathrm{an}}(w) = -w^{-1} w_{0,M} \rho - \rho` of the stratum
+{lean}`w` for cohomology with the $`+` supports, for {lean}`w₀` the longest element of the Levi Weyl
+group: by Boxer and Pilloni, with analytic coefficients of any weight, the valuation $`\lambda` of a
+finite-slope eigencharacter satisfies $`\lambda \ge a_{\mathrm{an}}(w)` and
+$`\lambda \ge a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}}`. It is the torus weight $`\nu_w(0)`
+of the trivial bundle weight ({forward}`TauCeti.stratumTorusWeight_zero`). -/
 noncomputable def analyticPlusSlopeBound (w₀ w : P.weylGroup) : M :=
   -((w⁻¹ * w₀) • weylVector P b) - weylVector P b
 
-/-- The **analytic slope bound** `b_an(w) = -w⁻¹ ρ + ρ` of the stratum `w` for cohomology with the
-`-` supports: by Boxer and Pilloni, with analytic coefficients of any weight, the valuation `λ` of
-a finite-slope eigencharacter satisfies `λ ≤ b_an(w)` and `λ ≤ b_an(w) + w⁻¹ 2ρ_nc`. -/
+/-- The *analytic slope bound* $`b_{\mathrm{an}}(w) = -w^{-1} \rho + \rho` of the stratum {lean}`w`
+for cohomology with the $`-` supports: by Boxer and Pilloni, with analytic coefficients of any
+weight, the valuation $`\lambda` of a finite-slope eigencharacter satisfies
+$`\lambda \le b_{\mathrm{an}}(w)` and
+$`\lambda \le b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}}`. -/
 noncomputable def analyticMinusSlopeBound (w : P.weylGroup) : M :=
   -(w⁻¹ • weylVector P b) + weylVector P b
 
@@ -127,28 +146,31 @@ lemma analyticMinusSlopeBound_def :
     analyticMinusSlopeBound P b w = -(w⁻¹ • weylVector P b) + weylVector P b :=
   (rfl)
 
-/-- The analytic `+` bound `a_an(w)` is the torus weight `ν_w(0)` of the trivial bundle weight. -/
+/-- The analytic $`+` bound $`a_{\mathrm{an}}(w)` is the torus weight $`\nu_w(0)` of the trivial
+bundle weight.
+-/
 @[simp]
 theorem stratumTorusWeight_zero :
     stratumTorusWeight P b w₀ w 0 = analyticPlusSlopeBound P b w₀ w := by
   rw [stratumTorusWeight_def, zero_add, analyticPlusSlopeBound_def]
 
-/-- **`a_an(w) ≤ 0`**: the conjectural `+` bound `λ ≥ 0` is sharper than `λ ≥ a_an(w)`, since
-`ρ + w⁻¹ w₀,M ρ` is a sum of positive roots. -/
+/-- *$`a_{\mathrm{an}}(w) \le 0`*: the conjectural $`+` bound $`\lambda \ge 0` is sharper than
+$`\lambda \ge a_{\mathrm{an}}(w)`, since $`\rho + w^{-1} w_0,M \rho` is a sum of positive roots. -/
 theorem rootLE_analyticPlusSlopeBound_zero : P.rootLE b (analyticPlusSlopeBound P b w₀ w) 0 := by
   rw [← P.rootLE_add_right_iff b _ _ (weylVector P b), analyticPlusSlopeBound_def, sub_add_cancel,
     zero_add]
   exact rootLE_neg_smul_weylVector P b (w⁻¹ * w₀)
 
-/-- **`0 ≤ b_an(w)`**: the conjectural `-` bound `λ ≤ 0` is sharper than `λ ≤ b_an(w)`, since
-`ρ - w⁻¹ ρ` is a sum of positive roots. -/
+/-- *$`0 \le b_{\mathrm{an}}(w)`*: the conjectural $`-` bound $`\lambda \le 0` is sharper than
+$`\lambda \le b_{\mathrm{an}}(w)`, since $`\rho - w^{-1} \rho` is a sum of positive roots. -/
 theorem rootLE_zero_analyticMinusSlopeBound : P.rootLE b 0 (analyticMinusSlopeBound P b w) := by
   rw [← P.rootLE_add_left_iff b _ _ (w⁻¹ • weylVector P b), analyticMinusSlopeBound_def,
     add_zero, add_neg_cancel_left]
   exact rootLE_smul_weylVector P b w⁻¹
 
-/-- **The `+` algebraic bound of `κ_w(ν)` is the analytic one twisted by `-ν`**:
-`a_w(κ_w(ν)) = w⁻¹ w₀,M κ_w(ν) = a_an(w) - ν`, for an involution `w₀`. -/
+/-- *The $`+` algebraic bound of $`\kappa_w(\nu)` is the analytic one twisted by $`-\nu`*:
+$`a_w(\kappa_w(\nu)) = w^{-1} w_{0,M} \kappa_w(\nu) = a_{\mathrm{an}}(w) - \nu`, for an involution
+{lean}`w₀`. -/
 theorem inv_mul_smul_stratumBundleWeight (h₀ : w₀ * w₀ = 1) (ν : M) :
     (w⁻¹ * w₀) • stratumBundleWeight P b w₀ w ν = analyticPlusSlopeBound P b w₀ w - ν := by
   have h : w⁻¹ * w₀ * (w₀ * w) = 1 := by
@@ -163,8 +185,9 @@ variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced] (J : Set b.support)
     (weylCoxeterSystem P b).length v ≤ (weylCoxeterSystem P b).length w₀)
 
 include hw₀ hmax in
-/-- **The transposed `+` bound is the negated `-` bound**: `a_an(w) + w⁻¹ 2ρ_nc = -b_an(w)`, since
-`w₀,M ρ = 2ρ_nc - ρ`. -/
+/-- *The transposed $`+` bound is the negated $`-` bound*:
+$`a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} = -b_{\mathrm{an}}(w)`, since
+$`w_{0,M} \rho = 2\rho_{\mathrm{nc}} - \rho`. -/
 theorem analyticPlusSlopeBound_add_smul_twoParabolicWeylVector :
     analyticPlusSlopeBound P b w₀ w + w⁻¹ • twoParabolicWeylVector P b J =
       -analyticMinusSlopeBound P b w := by
@@ -173,7 +196,8 @@ theorem analyticPlusSlopeBound_add_smul_twoParabolicWeylVector :
   abel
 
 include hw₀ hmax in
-/-- **The transposed `-` bound is the negated `+` bound**: `b_an(w) + w⁻¹ 2ρ_nc = -a_an(w)`. -/
+/-- *The transposed $`-` bound is the negated $`+` bound*:
+$`b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} = -a_{\mathrm{an}}(w)`. -/
 theorem analyticMinusSlopeBound_add_smul_twoParabolicWeylVector :
     analyticMinusSlopeBound P b w + w⁻¹ • twoParabolicWeylVector P b J =
       -analyticPlusSlopeBound P b w₀ w := by
@@ -182,8 +206,8 @@ theorem analyticMinusSlopeBound_add_smul_twoParabolicWeylVector :
   abel
 
 include hw₀ hmax in
-/-- **The `-` algebraic bound of the Serre dual of `κ_w(ν)` is the analytic one twisted by `ν`**:
-`w⁻¹ κ_w(ν)^∨ = b_an(w) + ν`. -/
+/-- *The $`-` algebraic bound of the Serre dual of $`\kappa_w(\nu)` is the analytic one twisted by
+{lean}`ν`*: $`w^{-1} \kappa_w(\nu)^\vee = b_{\mathrm{an}}(w) + \nu`. -/
 theorem inv_smul_serreDualWeight_stratumBundleWeight (ν : M) :
     w⁻¹ • serreDualWeight P b J w₀ (stratumBundleWeight P b w₀ w ν) =
       analyticMinusSlopeBound P b w + ν := by
@@ -197,10 +221,11 @@ end Bounds
 
 section Characters
 
-/-- The **BGG character** `ν_v = (u⁻¹ v u) · ν` of `v ∈ W_M` on the stratum `w`, where
-`u = w₀,M w` and `·` is the dot action. It is the weight of the analytic coefficients in the column
-of the BGG spectral sequence indexed by `v`, for analytic coefficients of weight `ν`. Its bundle
-weight is the dot translate `v · κ_w(ν)` (`TauCeti.stratumBundleWeight_bggCharacter`). -/
+/-- The *BGG character* $`\nu_v = (u^{-1} v u) \cdot \nu` of $`v \in W_M` on the stratum {lean}`w`,
+where $`u = w_0,M w` and {tactic}`·` is the dot action. It is the weight of the analytic
+coefficients in the column of the BGG spectral sequence indexed by {lean}`v`, for analytic
+coefficients of weight {lean}`ν`. Its bundle weight is the dot translate $`v \cdot \kappa_w(\nu)`
+({forward}`TauCeti.stratumBundleWeight_bggCharacter`). -/
 noncomputable def bggCharacter (w₀ w v : P.weylGroup) (ν : M) : M :=
   dotAction P b ((w₀ * w)⁻¹ * v * (w₀ * w)) ν
 
@@ -215,8 +240,8 @@ lemma bggCharacter_def (v : P.weylGroup) (ν : M) :
 theorem bggCharacter_one (ν : M) : bggCharacter P b w₀ w 1 ν = ν := by
   rw [bggCharacter_def, mul_one, inv_mul_cancel, dotAction_one]
 
-/-- The BGG characters turn multiplication into composition: `ν_{v v'}` is the BGG character of
-`v` at `ν_{v'}`. -/
+/-- The BGG characters turn multiplication into composition: $`\nu_{v v'}` is the BGG character of
+{lean}`v` at $`\nu_{v'}`. -/
 @[simp]
 theorem bggCharacter_mul (v v' : P.weylGroup) (ν : M) :
     bggCharacter P b w₀ w (v * v') ν = bggCharacter P b w₀ w v (bggCharacter P b w₀ w v' ν) := by
@@ -224,7 +249,8 @@ theorem bggCharacter_mul (v v' : P.weylGroup) (ν : M) :
   congr 1
   group
 
-/-- **The bundle weight of a BGG character is the dot translate**: `κ_w(ν_v) = v · κ_w(ν)`. -/
+/-- *The bundle weight of a BGG character is the dot translate*:
+$`\kappa_w(\nu_v) = v \cdot \kappa_w(\nu)`. -/
 @[simp]
 theorem stratumBundleWeight_bggCharacter (v : P.weylGroup) (ν : M) :
     stratumBundleWeight P b w₀ w (bggCharacter P b w₀ w v ν) =
@@ -233,8 +259,9 @@ theorem stratumBundleWeight_bggCharacter (v : P.weylGroup) (ν : M) :
   rw [stratumBundleWeight_def, bggCharacter_def, dotAction_add_weylVector, smul_smul, h,
     dotAction_def, stratumBundleWeight_add_weylVector, smul_neg, mul_smul]
 
-/-- **The BGG characters of a bundle weight**: for an involution `w₀`, the BGG character of `v` at
-the torus weight `ν_w(κ)` is the torus weight `ν_w(v · κ)` of the dot translate. -/
+/-- *The BGG characters of a bundle weight*: for an involution {lean}`w₀`, the BGG character of
+{lean}`v` at the torus weight $`\nu_w(\kappa)` is the torus weight $`\nu_w(v \cdot \kappa)` of the
+dot translate. -/
 theorem bggCharacter_stratumTorusWeight (h₀ : w₀ * w₀ = 1) (v : P.weylGroup) (κ : M) :
     bggCharacter P b w₀ w v (stratumTorusWeight P b w₀ w κ) =
       stratumTorusWeight P b w₀ w (dotAction P b v κ) := by
@@ -242,9 +269,9 @@ theorem bggCharacter_stratumTorusWeight (h₀ : w₀ * w₀ = 1) (v : P.weylGrou
       (bggCharacter P b w₀ w v (stratumTorusWeight P b w₀ w κ)),
     stratumBundleWeight_bggCharacter, stratumBundleWeight_stratumTorusWeight h₀]
 
-/-- **The twisted analytic `+` bound of a BGG column is an algebraic bound at the dot translate**:
-`a_an(w) - ν_v = a_w(v · κ) = w⁻¹ w₀,M (v · κ)` for `ν_v` the BGG character at `ν_w(κ)`, for an
-involution `w₀`. -/
+/-- *The twisted analytic $`+` bound of a BGG column is an algebraic bound at the dot translate*:
+$`a_{\mathrm{an}}(w) - \nu_v = a_w(v \cdot \kappa) = w^{-1} w_{0,M} (v \cdot \kappa)` for $`\nu_v`
+the BGG character at $`\nu_w(\kappa)`, for an involution {lean}`w₀`. -/
 theorem analyticPlusSlopeBound_sub_bggCharacter (h₀ : w₀ * w₀ = 1) (v : P.weylGroup) (κ : M) :
     analyticPlusSlopeBound P b w₀ w - bggCharacter P b w₀ w v (stratumTorusWeight P b w₀ w κ) =
       (w⁻¹ * w₀) • dotAction P b v κ := by
@@ -260,13 +287,14 @@ section Regions
 variable [IsDomain R] [P.IsCrystallographic] [P.IsReduced] [PartialOrder R] [IsOrderedRing R]
   (J : Set b.support)
 
-/-- The **BGG exclusion region** of the stratum `w` and the bundle weight `κ` for cohomology with
-the `+` supports: the slopes `λ` such that, for every `v ≠ 1` in the Levi Weyl group `W_M`, at
-least one of the cone inequalities `λ ≥ a_an(w) - ν_v` and `λ ≥ a_an(w) + w⁻¹ 2ρ_nc - ν_v` fails,
-where `ν_v` is the BGG character of `v` at `ν_w(κ)`. By the analytic slope bounds for the weight
-`ν_v`, both inequalities hold for the slope of an eigencharacter of the column `v` of the BGG
-spectral sequence twisted by `-ν_v`, so on this region that column has no eigencharacter of slope
-`λ`. -/
+/-- The *BGG exclusion region* of the stratum {lean}`w` and the bundle weight {lean}`κ` for
+cohomology with the $`+` supports: the slopes $`\lambda` such that, for every $`v \ne 1` in the Levi
+Weyl group $`W_M`, at least one of the cone inequalities $`\lambda \ge a_{\mathrm{an}}(w) - \nu_v`
+and $`\lambda \ge a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} - \nu_v` fails, where $`\nu_v` is
+the BGG character of $`v` at $`\nu_w(\kappa)`. By the analytic slope bounds for the weight $`\nu_v`,
+both inequalities hold for the slope of an eigencharacter of the column $`v` of the BGG spectral
+sequence twisted by $`-\nu_v`, so on this region that column has no eigencharacter of slope
+$`\lambda`. -/
 def plusBGGSafeRegion (w₀ w : P.weylGroup) (κ : M) : Set M :=
   {s | ∀ v ∈ (weylCoxeterSystem P b).parabolic J, v ≠ 1 →
     ¬ (P.rootConeLE b (analyticPlusSlopeBound P b w₀ w -
@@ -274,14 +302,16 @@ def plusBGGSafeRegion (w₀ w : P.weylGroup) (κ : M) : Set M :=
         P.rootConeLE b (analyticPlusSlopeBound P b w₀ w + w⁻¹ • twoParabolicWeylVector P b J -
           bggCharacter P b w₀ w v (stratumTorusWeight P b w₀ w κ)) s)}
 
-/-- The **BGG exclusion region** of the stratum `w` for cohomology with the `-` supports, indexed by
-the bundle weight `κ` whose Serre dual `κ^∨` is the target weight of the `-` comparison being
-tested: the slopes `λ` such that, for every `v ≠ 1` in `W_M`, at least one of the cone
-inequalities `λ ≤ b_an(w) + ν_v` and `λ ≤ b_an(w) + w⁻¹ 2ρ_nc + ν_v` fails, where `ν_v` is the BGG
-character of `v` at `ν_w(κ)`. These are the two `-` analytic bounds twisted by `+ν_v`; for
-`v = 1` and `w₀` the longest element of `W_M`, `b_an(w) + ν_w(κ) = w⁻¹ κ^∨` is the `-` algebraic
-bound of `κ^∨` (`TauCeti.inv_smul_serreDualWeight_stratumBundleWeight`). It is the negative of
-the `+` region of the same `κ` (`TauCeti.minusBGGSafeRegion_eq_neg`). -/
+/-- The *BGG exclusion region* of the stratum {lean}`w` for cohomology with the $`-` supports,
+indexed by the bundle weight {lean}`κ` whose Serre dual $`\kappa^\vee` is the target weight of the
+$`-` comparison being tested: the slopes $`\lambda` such that, for every $`v \ne 1` in $`W_M`, at
+least one of the cone inequalities $`\lambda \le b_{\mathrm{an}}(w) + \nu_v` and
+$`\lambda \le b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} + \nu_v` fails, where $`\nu_v` is the
+BGG character of $`v` at $`\nu_w(\kappa)`. These are the two $`-` analytic bounds twisted by
+$`+\nu_v`; for $`v = 1` and {lean}`w₀` the longest element of $`W_M`,
+$`b_{\mathrm{an}}(w) + \nu_w(\kappa) = w^{-1} \kappa^\vee` is the $`-` algebraic bound of
+$`\kappa^\vee` ({name}`TauCeti.inv_smul_serreDualWeight_stratumBundleWeight`). It is the negative of
+the $`+` region of the same {lean}`κ` ({forward}`TauCeti.minusBGGSafeRegion_eq_neg`). -/
 def minusBGGSafeRegion (w₀ w : P.weylGroup) (κ : M) : Set M :=
   {s | ∀ v ∈ (weylCoxeterSystem P b).parabolic J, v ≠ 1 →
     ¬ (P.rootConeLE b s (analyticMinusSlopeBound P b w +
@@ -311,9 +341,10 @@ lemma mem_minusBGGSafeRegion :
               bggCharacter P b w₀ w v (stratumTorusWeight P b w₀ w κ))) :=
   Iff.rfl
 
-/-- **The `+` BGG exclusion region in algebraic form**: for an involution `w₀`, a slope `λ` lies in
-it exactly when, for every `v ≠ 1` in `W_M`, at least one of the algebraic bounds
-`λ ≥ a_w(v · κ) = w⁻¹ w₀,M (v · κ)` and `λ ≥ a_w(v · κ) + w⁻¹ 2ρ_nc` at the dot translate fails. -/
+/-- *The $`+` BGG exclusion region in algebraic form*: for an involution {lean}`w₀`, a slope
+$`\lambda` lies in it exactly when, for every $`v \ne 1` in $`W_M`, at least one of the algebraic
+bounds $`\lambda \ge a_w(v \cdot \kappa) = w^{-1} w_{0,M} (v \cdot \kappa)` and
+$`\lambda \ge a_w(v \cdot \kappa) + w^{-1} 2\rho_{\mathrm{nc}}` at the dot translate fails. -/
 theorem mem_plusBGGSafeRegion_iff_smul_dotAction (h₀ : w₀ * w₀ = 1) :
     s ∈ plusBGGSafeRegion P b J w₀ w κ ↔
       ∀ v ∈ (weylCoxeterSystem P b).parabolic J, v ≠ 1 →
@@ -323,25 +354,25 @@ theorem mem_plusBGGSafeRegion_iff_smul_dotAction (h₀ : w₀ * w₀ = 1) :
   refine forall₃_congr fun v _ _ ↦ ?_
   rw [← analyticPlusSlopeBound_sub_bggCharacter h₀, sub_add_eq_add_sub]
 
-/-- A slope below a slope of the `+` BGG exclusion region lies in it. -/
+/-- A slope below a slope of the $`+` BGG exclusion region lies in it. -/
 theorem mem_plusBGGSafeRegion_of_rootConeLE (hs : s ∈ plusBGGSafeRegion P b J w₀ w κ)
     (h : P.rootConeLE b t s) : t ∈ plusBGGSafeRegion P b J w₀ w κ :=
   fun v hv hv1 ha ↦ hs v hv hv1
     ⟨P.rootConeLE_trans b ha.1 h, P.rootConeLE_trans b ha.2 h⟩
 
-/-- A slope above a slope of the `-` BGG exclusion region lies in it. -/
+/-- A slope above a slope of the $`-` BGG exclusion region lies in it. -/
 theorem mem_minusBGGSafeRegion_of_rootConeLE (hs : s ∈ minusBGGSafeRegion P b J w₀ w κ)
     (h : P.rootConeLE b s t) : t ∈ minusBGGSafeRegion P b J w₀ w κ :=
   fun v hv hv1 hb ↦ hs v hv hv1
     ⟨P.rootConeLE_trans b h hb.1, P.rootConeLE_trans b h hb.2⟩
 
-/-- **The `+` BGG exclusion condition is vacuous when `W_M` is trivial**: the BGG spectral sequence
+/-- *The $`+` BGG exclusion condition is vacuous when $`W_M` is trivial*: the BGG spectral sequence
 then has only its identity column. -/
 theorem plusBGGSafeRegion_eq_univ (hJ : (weylCoxeterSystem P b).parabolic J = ⊥) :
     plusBGGSafeRegion P b J w₀ w κ = Set.univ :=
   Set.eq_univ_of_forall fun _ v hv hv1 ↦ (hv1 (by rwa [hJ, Subgroup.mem_bot] at hv)).elim
 
-/-- **The `-` BGG exclusion condition is vacuous when `W_M` is trivial.** -/
+/-- *The $`-` BGG exclusion condition is vacuous when $`W_M` is trivial.* -/
 theorem minusBGGSafeRegion_eq_univ (hJ : (weylCoxeterSystem P b).parabolic J = ⊥) :
     minusBGGSafeRegion P b J w₀ w κ = Set.univ :=
   Set.eq_univ_of_forall fun _ v hv hv1 ↦ (hv1 (by rwa [hJ, Subgroup.mem_bot] at hv)).elim
@@ -351,10 +382,11 @@ variable (hw₀ : w₀ ∈ (weylCoxeterSystem P b).parabolic J)
     (weylCoxeterSystem P b).length v ≤ (weylCoxeterSystem P b).length w₀)
 
 include hw₀ hmax in
-/-- **The `-` BGG exclusion region is the negative of the `+` one**: for the same `κ`, `λ` lies in
-the `-` region exactly when `-λ` lies in the `+` region, since
-`-(a_an(w) - ν_v) = b_an(w) + w⁻¹ 2ρ_nc + ν_v` and
-`-(a_an(w) + w⁻¹ 2ρ_nc - ν_v) = b_an(w) + ν_v`. -/
+/-- *The $`-` BGG exclusion region is the negative of the $`+` one*: for the same {lean}`κ`,
+$`\lambda` lies in the $`-` region exactly when $`-\lambda` lies in the $`+` region, since
+$`-(a_{\mathrm{an}}(w) - \nu_v) = b_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} + \nu_v` and
+$`-(a_{\mathrm{an}}(w) + w^{-1} 2\rho_{\mathrm{nc}} - \nu_v) = b_{\mathrm{an}}(w) + \nu_v`.
+-/
 theorem minusBGGSafeRegion_eq_neg :
     minusBGGSafeRegion P b J w₀ w κ = -plusBGGSafeRegion P b J w₀ w κ := by
   ext s

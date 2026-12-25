@@ -6,49 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.DedekindDomain.Different
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic trace phases
 
-Let `K` be a field of characteristic zero, `A` and `B` additive subgroups of `K` (that is,
-`ℤ`-submodules) and `n` a natural number with `n • B ⊆ A`. For `x` in the trace dual
-`Aᵛ = {x | Tr_{K/ℚ}(x a) ∈ ℤ for all a ∈ A}` and `ξ ∈ B`, the rational number
-`n · Tr_{K/ℚ}(ξ x)` is an integer, since `n • ξ ∈ A`. This gives the `ℤ`-linear form
-`traceExponent hAB x : B →ₗ[ℤ] ℤ`, and for an element `ζ` of a group the additive character
+Let $`K` be a field of characteristic zero, $`A` and $`B` additive subgroups of $`K` (that is,
+$`\mathbb{Z}`-submodules) and $`n` a natural number with $`n \cdot B \subseteq A`. For $`x` in the
+trace dual
+$`A^\vee = \{x \mid \operatorname{Tr}_{K/\mathbb{Q}}(x a) \in \mathbb{Z} \text{ for all } a \in A\}`
+and $`\xi \in B`, the rational number $`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)` is an
+integer, since $`n \cdot \xi \in A`. This gives the $`\mathbb{Z}`-linear form
+$`\operatorname{traceExponent}(hAB, x)`, a $`\mathbb{Z}`-linear map from $`B` to $`\mathbb{Z}`, and
+for an element $`\zeta` of a group the additive character
 
-`tracePhase hAB x ζ : B →+ Additive G`, `ξ ↦ ζ ^ (n · Tr_{K/ℚ}(ξ x))`.
+$`\operatorname{tracePhase}(hAB, x, \zeta)`, an additive map from $`B` to
+$`\operatorname{Additive}(G)`,
+$`\xi \mapsto \zeta^{n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)}`.
 
-No generator of `B` is chosen. When `ζ ^ n = 1`, the character is unchanged when `x` changes by
-an element of the trace dual `Bᵛ` (`tracePhase_eq_of_sub_mem`), since every exponent then changes
-by a multiple of `n` (`dvd_traceExponent_sub`), but in general not when `x` changes by an element
-of `Aᵛ`. The root of unity `ζ` need not be primitive, and the character is
-natural in group homomorphisms (`tracePhase_map`), for instance in `Units.map` of a ring
-homomorphism.
+No generator of $`B` is chosen. When $`\zeta^n = 1`, the character is unchanged when $`x` changes by
+an element of the trace dual $`B^v`
+({forward (full := TauCeti.CyclotomicPhase.tracePhase_eq_of_sub_mem)}`tracePhase_eq_of_sub_mem`),
+since every exponent then changes by a multiple of $`n`
+({forward (full := TauCeti.CyclotomicPhase.dvd_traceExponent_sub)}`dvd_traceExponent_sub`), but in
+general not when $`x` changes by an element of $`A^v`. The root of unity $`\zeta` need not be
+primitive, and the character is natural in group homomorphisms
+({forward (full := TauCeti.CyclotomicPhase.tracePhase_map)}`tracePhase_map`), for instance in
+{name}`Units.map` of a ring homomorphism.
 
-At a cusp of a Hilbert modular variety, with `K` a totally real field, `A = ab`, `B = ab′` for
-fractional ideals `b ⊆ b′` and `n` the exponent of `b′/b`, these are the phases
-`q^ξ ↦ ζ_n^{n · Tr(ξ x)} q^ξ` by which a change of the uniformization
-`x ∈ (ab)^∨ / (ab′)^∨` acts on the monomials of the completed cusp chart.
+At a cusp of a Hilbert modular variety, with $`K` a totally real field, $`A = ab`, $`B = ab'` for
+fractional ideals $`b \subseteq b'` and $`n` the exponent of $`b'/b`, these are the phases
+$`q^{\xi} \mapsto \zeta_n^{n \cdot \operatorname{Tr}(\xi x)} q^{\xi}` by which a change of the
+uniformization $`x \in (ab)^\vee / (ab')^\vee` acts on the monomials of the completed cusp chart.
 
 ## Main definitions
 
-* `TauCeti.CyclotomicPhase.traceExponent`: the integer `n · Tr_{K/ℚ}(ξ x)`, as a `ℤ`-linear form
-  in `ξ ∈ B`.
-* `TauCeti.CyclotomicPhase.tracePhase`: the additive character `ξ ↦ ζ ^ (n · Tr_{K/ℚ}(ξ x))`.
+* {forward}`TauCeti.CyclotomicPhase.traceExponent`: the integer
+  $`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)`, as a $`\mathbb{Z}`-linear form in
+  $`\xi \in B`.
+* {forward}`TauCeti.CyclotomicPhase.tracePhase`: the additive character
+  $`\xi \mapsto \zeta^{n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)}`.
 
 ## Main statements
 
-* `TauCeti.CyclotomicPhase.dvd_traceExponent_sub`: if `x′ - x ∈ Bᵛ`, the two exponents at
-  `ξ ∈ B` differ by a multiple of `n`.
-* `TauCeti.CyclotomicPhase.tracePhase_eq_of_sub_mem`: if moreover `ζ ^ n = 1`, the two characters
-  agree.
-* `TauCeti.CyclotomicPhase.tracePhase_add_mul`: if `a` preserves `B`, the phase of `x + a y` at
-  `ξ` is the phase of `x` at `ξ` times the phase of `y` at `a ξ`.
+* {forward}`TauCeti.CyclotomicPhase.dvd_traceExponent_sub`: if $`x' - x \in B^v`, the two exponents
+  at $`\xi \in B` differ by a multiple of $`n`.
+* {forward}`TauCeti.CyclotomicPhase.tracePhase_eq_of_sub_mem`: if moreover $`\zeta^n = 1`, the two
+  characters agree.
+* {forward}`TauCeti.CyclotomicPhase.tracePhase_add_mul`: if $`a` preserves $`B`, the phase of
+  $`x + a y` at $`\xi` is the phase of $`x` at $`\xi` times the phase of $`y` at $`a \xi`.
 
 ## References
 
 * M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de
-  Hilbert pour `Γ₁(c, n)`*, in *Geometric aspects of Dwork theory*, de Gruyter (2004),
+  Hilbert pour $`\Gamma_1(c, n)`*, in _Geometric aspects of Dwork theory_, de Gruyter (2004),
   Proposition 4.1(ii) and equation (5).
 -/
 
@@ -60,10 +73,11 @@ namespace TauCeti.CyclotomicPhase
 
 variable {K : Type*} [Field K] [Algebra ℚ K] {A B : Submodule ℤ K} {n : ℕ}
 
-/-- The integer `n · Tr_{K/ℚ}(ξ x)`, as a `ℤ`-linear form in `ξ ∈ B`, for `x` in the trace dual
-of `A` and `n • B ⊆ A`. It is characterized by `intCast_traceExponent`. It is the pairing of
-Mathlib's `LinearMap.BilinForm.dualSubmoduleToDual` for the trace form, restricted along
-multiplication by `n`. -/
+/-- The integer $`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)`, as a $`\mathbb{Z}`-linear form
+in $`\xi \in B`, for {lean}`x` in the trace dual of {lean}`A` and $`n \cdot B \subseteq A`. It is
+characterized by {forward}`intCast_traceExponent`. It is the pairing of Mathlib's
+{name}`LinearMap.BilinForm.dualSubmoduleToDual` for the trace form, restricted along multiplication
+by {lean}`n`. -/
 noncomputable def traceExponent (hAB : ∀ ξ ∈ B, n • ξ ∈ A) (x : traceDual ℤ ℚ A) :
     B →ₗ[ℤ] ℤ :=
   ((traceForm ℚ K).dualSubmoduleToDual A ⟨x, (traceForm ℚ K).mem_dualSubmodule.mpr
@@ -72,7 +86,7 @@ noncomputable def traceExponent (hAB : ∀ ξ ∈ B, n • ξ ∈ A) (x : traceD
 
 variable (hAB : ∀ ξ ∈ B, n • ξ ∈ A)
 
-/-- The trace exponent is the integer `n · Tr_{K/ℚ}(ξ x)`. -/
+/-- The trace exponent is the integer $`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)`. -/
 @[simp]
 theorem intCast_traceExponent (x : traceDual ℤ ℚ A) (ξ : B) :
     (traceExponent hAB x ξ : ℚ) = n * trace ℚ K (ξ * x) := by
@@ -80,13 +94,15 @@ theorem intCast_traceExponent (x : traceDual ℤ ℚ A) (ξ : B) :
     ← eq_intCast (algebraMap ℤ ℚ), LinearMap.BilinForm.dualSubmodulePairing_spec]
   simp [traceForm_apply, mul_comm (x : K), ← nsmul_eq_mul]
 
-/-- An integer is the trace exponent exactly when it equals `n · Tr_{K/ℚ}(ξ x)`. -/
+/-- An integer is the trace exponent exactly when it equals
+$`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)`. -/
 theorem traceExponent_eq_iff (x : traceDual ℤ ℚ A) (ξ : B) (m : ℤ) :
     traceExponent hAB x ξ = m ↔ (m : ℚ) = n * trace ℚ K (ξ * x) := by
   rw [← intCast_traceExponent hAB, eq_comm, Int.cast_inj]
 
-/-- Changing `x` by an element of the trace dual of `B` changes the trace exponent at every
-`ξ ∈ B` by a multiple of `n`. The trace dual of `B`, not that of `A`, is the relevant one. -/
+/-- Changing {lean}`x` by an element of the trace dual of {lean}`B` changes the trace exponent at
+every $`\xi \in B` by a multiple of {lean}`n`. The trace dual of {lean}`B`, not that of {lean}`A`,
+is the relevant one. -/
 theorem dvd_traceExponent_sub {x x' : traceDual ℤ ℚ A} (h : (x' : K) - x ∈ traceDual ℤ ℚ B)
     (ξ : B) : (n : ℤ) ∣ traceExponent hAB x' ξ - traceExponent hAB x ξ := by
   obtain ⟨k, hk⟩ := mem_traceDual.mp h ξ ξ.property
@@ -97,8 +113,8 @@ theorem dvd_traceExponent_sub {x x' : traceDual ℤ ℚ A} (h : (x' : K) - x ∈
   simp only [sub_mul, map_sub, mul_comm (ξ : K)]
   ring
 
-/-- The trace exponent of `x + a y` at `ξ` is the exponent of `x` at `ξ` plus the exponent of `y`
-at `a ξ`, whenever `a` preserves `B`. -/
+/-- The trace exponent of $`x + a y` at {lean}`ξ` is the exponent of {lean}`x` at {lean}`ξ` plus the
+exponent of {lean}`y` at $`a \xi`, whenever {lean}`a` preserves {lean}`B`. -/
 theorem traceExponent_add_mul {a : K} (ha : ∀ ξ ∈ B, a * ξ ∈ B) (x y : traceDual ℤ ℚ A)
     (hxy : (x : K) + a * y ∈ traceDual ℤ ℚ A) (ξ : B) :
     traceExponent hAB ⟨_, hxy⟩ ξ =
@@ -109,34 +125,40 @@ theorem traceExponent_add_mul {a : K} (ha : ∀ ξ ∈ B, a * ξ ∈ B) (x y : t
 
 variable {G : Type*} [Group G]
 
-/-- The cyclotomic trace phase `ξ ↦ ζ ^ (n · Tr_{K/ℚ}(ξ x))`, an additive character of `B` with
-values in `G`, for `x` in the trace dual of `A`, `n • B ⊆ A` and `ζ ∈ G`. When `ζ ^ n = 1` it
-depends on `x` only modulo the trace dual of `B` (`tracePhase_eq_of_sub_mem`). -/
+/-- The cyclotomic trace phase
+$`\xi \mapsto \zeta^{n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)}`, an additive character of
+{lean}`B` with values in {lean}`G`, for {lean}`x` in the trace dual of {lean}`A`,
+$`n \cdot B \subseteq A` and $`\zeta \in G`. When $`\zeta^n = 1` it depends on {lean}`x` only modulo
+the trace dual of {lean}`B` ({forward}`tracePhase_eq_of_sub_mem`). -/
 noncomputable def tracePhase (x : traceDual ℤ ℚ A) (ζ : G) : B →+ Additive G :=
   (zmultiplesHom (Additive G) (.ofMul ζ)).comp (traceExponent hAB x).toAddMonoidHom
 
-/-- The trace phase at `ξ` is `ζ` raised to the trace exponent `n · Tr_{K/ℚ}(ξ x)`. -/
+/-- The trace phase at {lean}`ξ` is {lean}`ζ` raised to the trace exponent
+$`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)`. -/
 @[simp]
 theorem toMul_tracePhase (x : traceDual ℤ ℚ A) (ζ : G) (ξ : B) :
     (tracePhase hAB x ζ ξ).toMul = ζ ^ traceExponent hAB x ξ := by
   simp [tracePhase]
 
-/-- The trace phase at `ξ` is `ζ ^ m` for any integer `m` equal to `n · Tr_{K/ℚ}(ξ x)`. -/
+/-- The trace phase at {lean}`ξ` is $`\zeta^m` for any integer {lean}`m` equal to
+$`n \cdot \operatorname{Tr}_{K/\mathbb{Q}}(\xi x)`. -/
 theorem toMul_tracePhase_of_intCast_eq (x : traceDual ℤ ℚ A) (ζ : G) {ξ : B} {m : ℤ}
     (hm : (m : ℚ) = n * trace ℚ K (ξ * x)) : (tracePhase hAB x ζ ξ).toMul = ζ ^ m := by
   rw [toMul_tracePhase, (traceExponent_eq_iff hAB x ξ m).mpr hm]
 
-/-- If `ζ ^ n = 1`, the trace phase depends on `x` only modulo the trace dual of `B`. -/
+/-- If $`\zeta^n = 1`, the trace phase depends on {lean}`x` only modulo the trace dual of {lean}`B`.
+-/
 theorem tracePhase_eq_of_sub_mem {x x' : traceDual ℤ ℚ A} (h : (x' : K) - x ∈ traceDual ℤ ℚ B)
     {ζ : G} (hζ : ζ ^ n = 1) : tracePhase hAB x ζ = tracePhase hAB x' ζ := by
   ext ξ
   obtain ⟨k, hk⟩ := dvd_traceExponent_sub hAB h ξ
   simp [sub_eq_iff_eq_add'.mp hk, zpow_add, zpow_mul, hζ]
 
-/-- **The phase cocycle.** If `a` preserves `B`, the trace phase of `x + a y` at `ξ` is the
-phase of `x` at `ξ` times the phase of `y` at `a ξ`. At a Hilbert cusp, where `a` is the multiplier
-`u² ε` of a stabilizer element and `x`, `y` are translation classes, this is the composition law
-`φ_{gh}(ξ) = φ_g(ξ) φ_h(a_g ξ)` of the phases of stabilizer elements. -/
+/-- *The phase cocycle.* If {lean}`a` preserves {lean}`B`, the trace phase of $`x + a y` at
+{lean}`ξ` is the phase of {lean}`x` at {lean}`ξ` times the phase of {lean}`y` at $`a \xi`. At a
+Hilbert cusp, where {lean}`a` is the multiplier $`u^2 \varepsilon` of a stabilizer element and
+{lean}`x`, {lean}`y` are translation classes, this is the composition law
+$`\varphi_{gh}(\xi) = \varphi_g(\xi) \varphi_h(a_g \xi)` of the phases of stabilizer elements. -/
 theorem tracePhase_add_mul {a : K} (ha : ∀ ξ ∈ B, a * ξ ∈ B) (x y : traceDual ℤ ℚ A)
     (hxy : (x : K) + a * y ∈ traceDual ℤ ℚ A) (ζ : G) (ξ : B) :
     tracePhase hAB ⟨_, hxy⟩ ζ ξ =

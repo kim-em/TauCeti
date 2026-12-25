@@ -9,53 +9,67 @@ public import TauCeti.Analysis.Convex.Extreme
 public import TauCeti.NumberTheory.Height.Twisted.Weight.Slope
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.Order.Interval.Set.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harder--Narasimhan filtration of a weighted system of linear forms
 
-For a finite-dimensional vector space `V` equipped with spanning finite families of linear forms
-`L v` and finitely supported real weights `c v`, iterating `exceptionalSubspace` downward from `⊤`
-constructs a strictly increasing chain `⊥ = T₀ < T₁ < ⋯ < Tᵣ = ⊤`, exposed as `twistedFiltration`.
+For a finite-dimensional vector space $`V` equipped with spanning finite families of linear forms
+$`L(v)` and finitely supported real weights $`c(v)`, iterating
+{name (full := TauCeti.exceptionalSubspace)}`exceptionalSubspace` downward from $`\top` constructs a
+strictly increasing chain $`\bot = T_0 < T_1 < \cdots < T_r = \top`, exposed as
+{forward (full := TauCeti.twistedFiltration)}`twistedFiltration`.
 
-Measuring segment slopes by `weightSlope L c U W = (weight L c W - weight L c U) / (dim W - dim U)`
-(Evertse--Ferretti, §15, (15.5), defined in `TauCeti.NumberTheory.Height.Twisted.Weight.Slope`),
-consecutive slopes of `twistedFiltration L c` strictly decrease, every segment line supports
-`{(dim U, weight U)}` from above across all subspaces `U` of `V` with equality only when
-`Tᵢ ≤ U ≤ Tᵢ₊₁`, each `Tᵢ` uniquely maximizes weight in its dimension, and
-`{(finrank K T, weight L c T) | T ∈ twistedFiltration L c}` is the set of extreme points of the
-upper convex hull hypograph of `{(finrank K U, weight L c U)}`.
+Measuring segment slopes by
+$`\operatorname{weightSlope}(L, c, U, W) = (\operatorname{weight}(L, c, W) - \operatorname{weight}(L, c, U)) / (\dim W - \dim U)`
+(Evertse--Ferretti, §15, (15.5), defined in
+{module}`TauCeti.NumberTheory.Height.Twisted.Weight.Slope`), consecutive slopes of
+$`\operatorname{twistedFiltration}(L, c)` strictly decrease, every segment line supports
+$`\{(\dim U, \operatorname{weight}(U))\}` from above across all subspaces $`U` of $`V` with equality
+only when $`T_i \le U \le T_{i+1}`, each $`T_i` uniquely maximizes weight in its dimension, and
+$`\{(\operatorname{finrank}(K, T), \operatorname{weight}(L, c, T)) \mid T \in \operatorname{twistedFiltration}(L, c)\}`
+is the set of extreme points of the upper convex hull hypograph of
+$`\{(\operatorname{finrank}(K, U), \operatorname{weight}(L, c, U))\}`.
 
 ## Main definitions
 
-* `TauCeti.twistedFiltration`: the strictly increasing Harder--Narasimhan filtration `⊥ = T₀ < ⋯ <
-  Tᵣ = ⊤` obtained by repeatedly passing to the exceptional subspace on restricted forms.
+* {forward}`TauCeti.twistedFiltration`: the strictly increasing Harder--Narasimhan filtration
+  $`\bot = T_0 < \cdots < T_r = \top` obtained by repeatedly passing to the exceptional subspace on
+  restricted forms.
 
 ## Main results
 
-* `TauCeti.isChain_lt_twistedFiltration`, `TauCeti.head_twistedFiltration`,
-  `TauCeti.getLast_twistedFiltration`, `TauCeti.length_twistedFiltration_le_finrank_add_one`:
-  structural chain properties.
-* `TauCeti.map_twistedFiltration_comp_linearEquiv`, `TauCeti.twistedFiltration_comp_linearEquiv`:
-  behavior under pullback along a linear equivalence.
-* `TauCeti.getElem_length_sub_two_twistedFiltration`,
-  `TauCeti.map_exceptionalSubspace_comp_subtype_twistedFiltration`,
-  `TauCeti.exceptionalSubspace_comp_subtype_twistedFiltration`,
-  `TauCeti.map_twistedFiltration_comp_subtype_twistedFiltration`: consecutive steps and prefixes.
-* `TauCeti.strictAnti_weightSlope_twistedFiltration`: consecutive segment slopes strictly decrease.
-* `TauCeti.weight_sub_weightSlope_twistedFiltration_mul_finrank_le`,
-  `TauCeti.weight_sub_weightSlope_twistedFiltration_mul_finrank_le_left`,
-  `TauCeti.getElem_twistedFiltration_le_and_le_of_weight_sub_weightSlope_mul_finrank_eq`: global
-  supporting-line upper bounds and interval containment on equality.
-* `TauCeti.eq_of_mem_twistedFiltration_of_finrank_eq_of_le_weight`,
-  `TauCeti.weight_le_of_mem_twistedFiltration_of_finrank_eq`: unique weight maximization by rank.
-* `TauCeti.extremePoints_convexHull_hypograph_weight_eq_image_twistedFiltration`,
-  `TauCeti.mem_twistedFiltration_iff`: extreme-point and strict-supporting-slope characterizations
-  of `twistedFiltration L c`.
-* `TauCeti.twistedFiltration_fin_two_proj_of_lt`: two-coordinate evaluation `[⊥, K ∙ e₂, ⊤]`.
+* {forward}`TauCeti.isChain_lt_twistedFiltration`, {forward}`TauCeti.head_twistedFiltration`,
+  {forward}`TauCeti.getLast_twistedFiltration`,
+  {forward}`TauCeti.length_twistedFiltration_le_finrank_add_one`: structural chain properties.
+* {forward}`TauCeti.map_twistedFiltration_comp_linearEquiv`,
+  {forward}`TauCeti.twistedFiltration_comp_linearEquiv`: behavior under pullback along a linear
+  equivalence.
+* {forward}`TauCeti.getElem_length_sub_two_twistedFiltration`,
+  {forward}`TauCeti.map_exceptionalSubspace_comp_subtype_twistedFiltration`,
+  {forward}`TauCeti.exceptionalSubspace_comp_subtype_twistedFiltration`,
+  {forward}`TauCeti.map_twistedFiltration_comp_subtype_twistedFiltration`: consecutive steps and
+  prefixes.
+* {forward}`TauCeti.strictAnti_weightSlope_twistedFiltration`: consecutive segment slopes strictly
+  decrease.
+* {forward}`TauCeti.weight_sub_weightSlope_twistedFiltration_mul_finrank_le`,
+  {forward}`TauCeti.weight_sub_weightSlope_twistedFiltration_mul_finrank_le_left`,
+  {forward}`TauCeti.getElem_twistedFiltration_le_and_le_of_weight_sub_weightSlope_mul_finrank_eq`:
+  global supporting-line upper bounds and interval containment on equality.
+* {forward}`TauCeti.eq_of_mem_twistedFiltration_of_finrank_eq_of_le_weight`,
+  {forward}`TauCeti.weight_le_of_mem_twistedFiltration_of_finrank_eq`: unique weight maximization by
+  rank.
+* {forward}`TauCeti.extremePoints_convexHull_hypograph_weight_eq_image_twistedFiltration`,
+  {forward}`TauCeti.mem_twistedFiltration_iff`: extreme-point and strict-supporting-slope
+  characterizations of $`\operatorname{twistedFiltration}(L, c)`.
+* {forward}`TauCeti.twistedFiltration_fin_two_proj_of_lt`: two-coordinate evaluation
+  $`[\bot, K \cdot e_2, \top]`.
 
 ## References
 
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the Quantitative Subspace Theorem*,
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the Quantitative Subspace Theorem_,
   §15, (15.5) and Lemma 15.4.
 -/
 
@@ -135,9 +149,10 @@ private theorem map_twistedFiltrationAux_comp_of_injective (L : Ω → ι → Mo
 termination_by finrank K U
 decreasing_by exact finrank_nextSubspace_lt _ c hU
 
-/-- The Harder--Narasimhan filtration `⊥ = T₀ < T₁ < ⋯ < Tᵣ = ⊤` of a weighted system of linear
-forms (Evertse--Ferretti, §15, Lemma 15.4). On a zero-dimensional space it is `[⊥]`; on a
-nontrivial space with invalid (non-spanning or infinitely supported) data it is `[⊥, ⊤]`. -/
+/-- The Harder--Narasimhan filtration $`\bot = T_0 < T_1 < \cdots < T_r = \top` of a weighted system
+of linear forms (Evertse--Ferretti, §15, Lemma 15.4). On a zero-dimensional space it is
+{lean}`([⊥] : List (Submodule K V))`; on a nontrivial space with invalid (non-spanning or infinitely
+supported) data it is {lean}`([⊥, ⊤] : List (Submodule K V))`. -/
 def twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) : List (Submodule K V) :=
   twistedFiltrationAux L c ⊤
 
@@ -148,8 +163,9 @@ private theorem twistedFiltrationAux_eq_map_subtype (L : Ω → ι → Module.Du
   simpa only [twistedFiltration, Submodule.map_subtype_top] using
     (map_twistedFiltrationAux_comp_of_injective L c W.injective_subtype ⊤).symm
 
-/-- Mapping along a linear equivalence `e` sends the filtration of the pulled-back forms
-`(L v i).comp e.toLinearMap` to `twistedFiltration L c`, even for degenerate data. -/
+/-- Mapping along a linear equivalence {lean}`e` sends the filtration of the pulled-back forms
+{lean}`fun v i ↦ (L v i).comp e.toLinearMap` to {lean}`twistedFiltration L c`, even for degenerate
+data. -/
 theorem map_twistedFiltration_comp_linearEquiv (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     {M : Type*} [AddCommGroup M] [Module K M] [FiniteDimensional K M] (e : M ≃ₗ[K] V) :
     (twistedFiltration (fun v i ↦ (L v i).comp e.toLinearMap) c).map
@@ -158,7 +174,7 @@ theorem map_twistedFiltration_comp_linearEquiv (L : Ω → ι → Module.Dual K 
     map_twistedFiltrationAux_comp_of_injective L c e.injective ⊤
 
 /-- Pulling forms back along a linear equivalence transports every subspace in
-`twistedFiltration` by preimage, even for degenerate data. -/
+{name}`twistedFiltration` by preimage, even for degenerate data. -/
 theorem twistedFiltration_comp_linearEquiv (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     {M : Type*} [AddCommGroup M] [Module K M] [FiniteDimensional K M] (e : M ≃ₗ[K] V) :
     twistedFiltration (fun v i ↦ (L v i).comp e.toLinearMap) c =
@@ -166,14 +182,15 @@ theorem twistedFiltration_comp_linearEquiv (L : Ω → ι → Module.Dual K V) (
   rw [← map_twistedFiltration_comp_linearEquiv L c e, List.map_map]
   simp [Function.comp_def, Submodule.comap_map_eq_of_injective e.injective]
 
-/-- On a zero-dimensional space, the filtration is the single-term list `[⊥]`. -/
+/-- On a zero-dimensional space, the filtration is the single-term list
+{lean}`([⊥] : List (Submodule K V))`. -/
 @[simp]
 theorem twistedFiltration_of_subsingleton [Subsingleton V]
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) : twistedFiltration L c = [⊥] := by
   rw [twistedFiltration, Subsingleton.elim (⊤ : Submodule K V) ⊥, twistedFiltrationAux_bot]
 
-/-- On a nontrivial space, `twistedFiltration L c` is obtained by mapping the filtration of the
-forms restricted to `exceptionalSubspace L c` into `V` and appending `⊤`. -/
+/-- On a nontrivial space, {lean}`twistedFiltration L c` is obtained by mapping the filtration of
+the forms restricted to {lean}`exceptionalSubspace L c` into {lean}`V` and appending $`\top`. -/
 theorem twistedFiltration_eq_append_top [Nontrivial V]
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     twistedFiltration L c =
@@ -225,19 +242,19 @@ private theorem head_twistedFiltrationAux (L : Ω → ι → Module.Dual K V) (c
 termination_by finrank K W
 decreasing_by exact finrank_nextSubspace_lt L c hW
 
-/-- The first term of `twistedFiltration L c` is `⊥`. -/
+/-- The first term of {lean}`twistedFiltration L c` is {lean}`(⊥ : Submodule K V)`. -/
 @[simp]
 theorem head_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c).head (twistedFiltration_ne_nil L c) = ⊥ :=
   head_twistedFiltrationAux L c ⊤
 
-/-- Index `0` of `twistedFiltration L c` is `⊥`. -/
+/-- Index $`0` of {lean}`twistedFiltration L c` is {lean}`(⊥ : Submodule K V)`. -/
 @[simp]
 theorem getElem_zero_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c)[0]'(length_twistedFiltration_pos L c) = ⊥ := by
   rw [← List.head_eq_getElem_zero (twistedFiltration_ne_nil L c), head_twistedFiltration]
 
-/-- The zero subspace always belongs to `twistedFiltration L c`. -/
+/-- The zero subspace always belongs to {lean}`twistedFiltration L c`. -/
 @[simp]
 theorem bot_mem_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     ⊥ ∈ twistedFiltration L c :=
@@ -284,20 +301,20 @@ private theorem getElem_twistedFiltrationAux_of_eq_length_sub_two
     (twistedFiltrationAux L c W)[j]'hj = nextSubspace L c W := by
   subst hjeq; exact getElem_length_sub_two_twistedFiltrationAux L c hW
 
-/-- The last term of `twistedFiltration L c` is `⊤`. -/
+/-- The last term of {lean}`twistedFiltration L c` is $`\top`. -/
 @[simp]
 theorem getLast_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c).getLast (twistedFiltration_ne_nil L c) = ⊤ :=
   getLast_twistedFiltrationAux L c ⊤
 
-/-- The last index of `twistedFiltration L c` equals `⊤`. -/
+/-- The last index of {lean}`twistedFiltration L c` equals $`\top`. -/
 @[simp]
 theorem getElem_length_sub_one_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c)[(twistedFiltration L c).length - 1]'(by
       have := length_twistedFiltration_pos L c; omega) = ⊤ :=
   getElem_length_sub_one_twistedFiltrationAux L c ⊤
 
-/-- The ambient space `⊤` always belongs to `twistedFiltration L c`. -/
+/-- The ambient space $`\top` always belongs to {lean}`twistedFiltration L c`. -/
 @[simp]
 theorem top_mem_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     ⊤ ∈ twistedFiltration L c :=
@@ -316,33 +333,34 @@ private theorem isChain_lt_twistedFiltrationAux (L : Ω → ι → Module.Dual K
 termination_by finrank K W
 decreasing_by exact finrank_nextSubspace_lt L c hW
 
-/-- `twistedFiltration L c` is a strictly increasing chain of submodules. -/
+/-- {lean}`twistedFiltration L c` is a strictly increasing chain of submodules. -/
 theorem isChain_lt_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c).IsChain (· < ·) := isChain_lt_twistedFiltrationAux L c ⊤
 
-/-- Each term of `twistedFiltration L c` is strictly contained in the next term. -/
+/-- Each term of {lean}`twistedFiltration L c` is strictly contained in the next term. -/
 theorem getElem_lt_getElem_succ_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     (i : Fin ((twistedFiltration L c).length - 1)) :
     (twistedFiltration L c)[i.val]'(by omega) < (twistedFiltration L c)[i.val + 1]'(by omega) :=
   (isChain_lt_twistedFiltration L c).getElem i.val (by omega)
 
-/-- Every earlier term of `twistedFiltration L c` is strictly contained in every later term. -/
+/-- Every earlier term of {lean}`twistedFiltration L c` is strictly contained in every later term.
+-/
 theorem pairwise_lt_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c).Pairwise (· < ·) :=
   List.isChain_iff_pairwise.mp (isChain_lt_twistedFiltration L c)
 
-/-- `twistedFiltration L c` has no duplicate terms. -/
+/-- {lean}`twistedFiltration L c` has no duplicate terms. -/
 theorem nodup_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c).Nodup := (pairwise_lt_twistedFiltration L c).imp ne_of_lt
 
-/-- Subspace dimensions strictly increase along `twistedFiltration L c`. -/
+/-- Subspace dimensions strictly increase along {lean}`twistedFiltration L c`. -/
 theorem strictMono_finrank_twistedFiltration (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     StrictMono fun i : Fin (twistedFiltration L c).length ↦
       finrank K (twistedFiltration L c)[i.val] := fun i j hij ↦
   Submodule.finrank_lt_finrank_of_lt
     (List.pairwise_iff_getElem.mp (pairwise_lt_twistedFiltration L c) i.val j.val i.isLt j.isLt hij)
 
-/-- `twistedFiltration L c` has at most `finrank K V + 1` terms. -/
+/-- {lean}`twistedFiltration L c` has at most {lean}`finrank K V + 1` terms. -/
 theorem length_twistedFiltration_le_finrank_add_one
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c).length ≤ finrank K V + 1 := by
@@ -351,21 +369,22 @@ theorem length_twistedFiltration_le_finrank_add_one
       Nat.lt_succ_of_le (Submodule.finrank_le _)⟩ : Fin (finrank K V + 1)))
     fun i j h ↦ (strictMono_finrank_twistedFiltration L c).injective (congrArg Fin.val h)
 
-/-- On a nontrivial space, `twistedFiltration L c` has at least two terms. -/
+/-- On a nontrivial space, {lean}`twistedFiltration L c` has at least two terms. -/
 theorem two_le_length_twistedFiltration [Nontrivial V]
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) : 2 ≤ (twistedFiltration L c).length := by
   rw [twistedFiltration, length_twistedFiltrationAux_of_ne_bot L c top_ne_bot]
   have := length_twistedFiltrationAux_pos L c (nextSubspace L c ⊤); omega
 
-/-- The filtration equals `[⊥]` if and only if the ambient space is zero-dimensional. -/
+/-- The filtration equals {lean}`([⊥] : List (Submodule K V))` if and only if the ambient space is
+zero-dimensional. -/
 theorem twistedFiltration_eq_singleton_bot_iff (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     twistedFiltration L c = [⊥] ↔ Subsingleton V := by
   refine ⟨fun h ↦ not_nontrivial_iff_subsingleton.mp fun _ ↦ ?_,
     fun _ ↦ twistedFiltration_of_subsingleton L c⟩
   have hlen := two_le_length_twistedFiltration L c; rw [h, List.length_singleton] at hlen; omega
 
-/-- On a nontrivial space, the penultimate term of `twistedFiltration L c` is
-`exceptionalSubspace L c`. -/
+/-- On a nontrivial space, the penultimate term of {lean}`twistedFiltration L c` is
+{lean}`exceptionalSubspace L c`. -/
 theorem getElem_length_sub_two_twistedFiltration [Nontrivial V]
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     (twistedFiltration L c)[(twistedFiltration L c).length - 2]'(by
@@ -389,8 +408,8 @@ private theorem nextSubspace_getElem_succ_twistedFiltrationAux
 termination_by finrank K W
 decreasing_by exact finrank_nextSubspace_lt L c hW
 
-/-- Each step `(twistedFiltration L c)[i]` is the ambient image of the exceptional subspace of the
-forms restricted to `(twistedFiltration L c)[i + 1]`. -/
+/-- Each step {lean}`(twistedFiltration L c)[i]` is the ambient image of the exceptional subspace of
+the forms restricted to $`(\operatorname{twistedFiltration}(L, c))[i + 1]`. -/
 theorem map_exceptionalSubspace_comp_subtype_twistedFiltration
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) (i : Fin ((twistedFiltration L c).length - 1)) :
     (exceptionalSubspace
@@ -400,8 +419,9 @@ theorem map_exceptionalSubspace_comp_subtype_twistedFiltration
   nextSubspace_getElem_succ_twistedFiltrationAux L c ⊤
     (by have hi := i.isLt; simp only [twistedFiltration] at hi; omega)
 
-/-- For forms restricted to `W = (twistedFiltration L c)[i + 1]`, the exceptional subspace is the
-preimage `((twistedFiltration L c)[i]).comap W.subtype`. -/
+/-- For forms restricted to $`W = (\operatorname{twistedFiltration}(L, c))[i + 1]`, the exceptional
+subspace is the preimage {name}`Submodule.comap` of $`(\operatorname{twistedFiltration}(L, c))[i]`
+along {name}`Submodule.subtype` of $`W`. -/
 theorem exceptionalSubspace_comp_subtype_twistedFiltration
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) (i : Fin ((twistedFiltration L c).length - 1)) :
     exceptionalSubspace
@@ -428,8 +448,8 @@ private theorem twistedFiltrationAux_getElem_eq_take (L : Ω → ι → Module.D
 termination_by finrank K W
 decreasing_by exact finrank_nextSubspace_lt L c hW
 
-/-- Mapping the filtration of the forms restricted to `(twistedFiltration L c)[k]` into `V`
-recovers the prefix `(twistedFiltration L c).take (k + 1)`. -/
+/-- Mapping the filtration of the forms restricted to {lean}`(twistedFiltration L c)[k]` into
+{lean}`V` recovers the prefix {lean}`(twistedFiltration L c).take (k + 1)`. -/
 theorem map_twistedFiltration_comp_subtype_twistedFiltration
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) (k : Fin (twistedFiltration L c).length) :
     (twistedFiltration (fun v j ↦ (L v j).comp (twistedFiltration L c)[k.val].subtype) c).map
@@ -438,8 +458,9 @@ theorem map_twistedFiltration_comp_subtype_twistedFiltration
   (twistedFiltrationAux_eq_map_subtype L c _).symm.trans
     (twistedFiltrationAux_getElem_eq_take L c ⊤ k.isLt)
 
-/-- On a nontrivial space, the filtration is the two-term list `[⊥, ⊤]` if and only if the
-exceptional subspace is `⊥`. -/
+/-- On a nontrivial space, the filtration is the two-term list
+{lean}`([⊥, ⊤] : List (Submodule K V))` if and only if the exceptional subspace is
+{lean}`(⊥ : Submodule K V)`. -/
 theorem twistedFiltration_eq_pair_bot_top_iff [Nontrivial V]
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
     twistedFiltration L c = [⊥, ⊤] ↔ exceptionalSubspace L c = ⊥ := by
@@ -448,7 +469,8 @@ theorem twistedFiltration_eq_pair_bot_top_iff [Nontrivial V]
   rw [twistedFiltration, twistedFiltrationAux_of_ne_bot L c top_ne_bot, nextSubspace_top, h,
     twistedFiltrationAux_bot]; rfl
 
-/-- Failure of spanning on a nontrivial space gives the fallback filtration `[⊥, ⊤]`. -/
+/-- Failure of spanning on a nontrivial space gives the fallback filtration
+{lean}`([⊥, ⊤] : List (Submodule K V))`. -/
 @[simp]
 theorem twistedFiltration_of_not_forall_span_eq_top [Nontrivial V]
     {L : Ω → ι → Module.Dual K V} {c : Ω → ι → ℝ} (hL : ¬∀ v, span K (range (L v)) = ⊤) :
@@ -457,7 +479,7 @@ theorem twistedFiltration_of_not_forall_span_eq_top [Nontrivial V]
     (exceptionalSubspace_eq_bot_of_not_forall_span_eq_top hL)
 
 /-- Failure of finite weight support on a nontrivial space gives the fallback filtration
-`[⊥, ⊤]`. -/
+{lean}`([⊥, ⊤] : List (Submodule K V))`. -/
 @[simp]
 theorem twistedFiltration_of_not_hasFiniteSupport [Nontrivial V]
     {L : Ω → ι → Module.Dual K V} {c : Ω → ι → ℝ} (hc : ¬HasFiniteSupport c) :
@@ -465,15 +487,17 @@ theorem twistedFiltration_of_not_hasFiniteSupport [Nontrivial V]
   (twistedFiltration_eq_pair_bot_top_iff L c).mpr
     (exceptionalSubspace_eq_bot_of_not_hasFiniteSupport hc)
 
-/-- Zero form weights on a nontrivial space give the two-term filtration `[⊥, ⊤]`, showing in
-particular that the filtration need not be a complete flag in dimension at least `2`. -/
+/-- Zero form weights on a nontrivial space give the two-term filtration
+{lean}`([⊥, ⊤] : List (Submodule K V))`, showing in particular that the filtration need not be a
+complete flag in dimension at least $`2`. -/
 @[simp]
 theorem twistedFiltration_zero [Nontrivial V] (L : Ω → ι → Module.Dual K V) :
     twistedFiltration L 0 = [⊥, ⊤] :=
   (twistedFiltration_eq_pair_bot_top_iff L 0).mpr (exceptionalSubspace_zero L)
 
-/-- Under total weight zero, the filtration on a nontrivial space is `[⊥, ⊤]` if and only if every
-proper subspace has nonpositive weight (semistability). -/
+/-- Under total weight zero, the filtration on a nontrivial space is
+{lean}`([⊥, ⊤] : List (Submodule K V))` if and only if every proper subspace has nonpositive weight
+(semistability). -/
 theorem twistedFiltration_eq_pair_bot_top_iff_of_weight_top_eq_zero [Nontrivial V]
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c) (htop : weight L c ⊤ = 0) :
@@ -569,7 +593,7 @@ private theorem strictAnti_weightSlope_twistedFiltrationAux
     exact (weightSlope_succ_lt_twistedFiltrationAux hL hc W k (by omega)).trans
       (ih (Nat.lt_of_succ_lt hb))
 
-/-- Consecutive segment slopes of `twistedFiltration L c` strictly decrease.
+/-- Consecutive segment slopes of {lean}`twistedFiltration L c` strictly decrease.
 This holds unconditionally: for invalid data the filtration has at most one segment. -/
 theorem strictAnti_weightSlope_twistedFiltration
     (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ) :
@@ -661,8 +685,9 @@ private theorem supporting_line_twistedFiltrationAux
 termination_by finrank K W
 decreasing_by all_goals exact finrank_nextSubspace_lt L c hW
 
-/-- Every segment of `twistedFiltration L c` defines a supporting line lying at or above
-`(finrank K U, weight L c U)` for every subspace `U` of `V` (Evertse--Ferretti, Lemma 15.4). -/
+/-- Every segment of {lean}`twistedFiltration L c` defines a supporting line lying at or above
+{lean}`(finrank K U, weight L c U)` for every subspace {lean}`U` of {lean}`V` (Evertse--Ferretti,
+Lemma 15.4). -/
 theorem weight_sub_weightSlope_twistedFiltration_mul_finrank_le
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c)
@@ -675,8 +700,8 @@ theorem weight_sub_weightSlope_twistedFiltration_mul_finrank_le
           finrank K ((twistedFiltration L c)[i.val + 1]'(by omega)) :=
   (supporting_line_twistedFiltrationAux hL hc ⊤ i le_top).1
 
-/-- Supporting-line upper bound for the `i`-th segment of `twistedFiltration L c`, expressed
-relative to the left endpoint `(twistedFiltration L c)[i]`. -/
+/-- Supporting-line upper bound for the {lean}`i`-th segment of {lean}`twistedFiltration L c`,
+expressed relative to the left endpoint {lean}`(twistedFiltration L c)[i]`. -/
 theorem weight_sub_weightSlope_twistedFiltration_mul_finrank_le_left
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c)
@@ -691,8 +716,9 @@ theorem weight_sub_weightSlope_twistedFiltration_mul_finrank_le_left
     (weight_sub_weightSlope_mul_finrank_eq L c
       (getElem_lt_getElem_succ_twistedFiltration L c i).le).symm
 
-/-- Any subspace `U` attaining the `i`-th supporting-line bound of `twistedFiltration L c` is
-sandwiched between the `i`-th and `(i + 1)`-st filtration subspaces. -/
+/-- Any subspace {lean}`U` attaining the {lean}`i`-th supporting-line bound of
+{lean}`twistedFiltration L c` is sandwiched between the {lean}`i`-th and $`(i + 1)`-st filtration
+subspaces. -/
 theorem getElem_twistedFiltration_le_and_le_of_weight_sub_weightSlope_mul_finrank_eq
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c)
@@ -707,8 +733,8 @@ theorem getElem_twistedFiltration_le_and_le_of_weight_sub_weightSlope_mul_finran
       U ≤ ((twistedFiltration L c)[i.val + 1]'(by omega)) :=
   (supporting_line_twistedFiltrationAux hL hc ⊤ i le_top).2 heq.ge
 
-/-- Every subspace `T` in `twistedFiltration L c` is the unique subspace of dimension
-`finrank K T` having weight at least `weight L c T`. -/
+/-- Every subspace {lean}`T` in {lean}`twistedFiltration L c` is the unique subspace of dimension
+{lean}`finrank K T` having weight at least {lean}`weight L c T`. -/
 theorem eq_of_mem_twistedFiltration_of_finrank_eq_of_le_weight
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c) {T U : Submodule K V}
@@ -724,8 +750,8 @@ theorem eq_of_mem_twistedFiltration_of_finrank_eq_of_le_weight
       hL hc j (le_antisymm hle (by rw [hdim]; linarith))).2
     exact Submodule.eq_of_le_of_finrank_eq hUT hdim
 
-/-- Every subspace `T` in `twistedFiltration L c` maximizes `weight L c` among all subspaces of
-its dimension. -/
+/-- Every subspace {lean}`T` in {lean}`twistedFiltration L c` maximizes {lean}`weight L c` among all
+subspaces of its dimension. -/
 theorem weight_le_of_mem_twistedFiltration_of_finrank_eq
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c) {T U : Submodule K V}
@@ -919,8 +945,9 @@ private theorem mem_extremePoints_hypograph_of_strict_supporting {L : Ω → ι 
   · linarith [hμ U hUT]
 
 /-- The vertices (extreme points) of the upper convex hull hypograph of
-`{(finrank K U, weight L c U)}` are precisely the pairs `(finrank K T, weight L c T)` for
-`T ∈ twistedFiltration L c` (Evertse--Ferretti, §15, Lemma 15.4). -/
+$`\{(\operatorname{finrank}(K, U), \operatorname{weight}(L, c, U))\}` are precisely the pairs
+$`(\operatorname{finrank}(K, T), \operatorname{weight}(L, c, T))` for
+$`T \in \operatorname{twistedFiltration}(L, c)` (Evertse--Ferretti, §15, Lemma 15.4). -/
 theorem extremePoints_convexHull_hypograph_weight_eq_image_twistedFiltration
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c) :
@@ -949,9 +976,9 @@ theorem extremePoints_convexHull_hypograph_weight_eq_image_twistedFiltration
     exact mem_extremePoints_hypograph_of_strict_supporting
       (exists_strict_supporting_slope_of_mem hL hc hT).choose_spec
 
-/-- A subspace belongs to `twistedFiltration L c` if and only if some slope `μ` makes
-`U ↦ weight L c U - μ * finrank K U` take its strict global maximum at `T`
-(Evertse--Ferretti, §15, Lemma 15.4). -/
+/-- A subspace belongs to {lean}`twistedFiltration L c` if and only if some slope $`\mu` makes
+$`U \mapsto \operatorname{weight}(L, c, U) - \mu \cdot \operatorname{finrank}(K, U)` take its strict
+global maximum at {lean}`T` (Evertse--Ferretti, §15, Lemma 15.4). -/
 theorem mem_twistedFiltration_iff
     {L : Ω → ι → Module.Dual K V} (hL : ∀ v, span K (range (L v)) = ⊤)
     {c : Ω → ι → ℝ} (hc : HasFiniteSupport c) {T : Submodule K V} :
@@ -968,8 +995,9 @@ end Filtration
 
 section FinTwo
 
-/-- For the two coordinate forms on `K²` with finitely supported weights satisfying
-`∑ᶠ v, c v 0 < ∑ᶠ v, c v 1`, the Harder--Narasimhan filtration is `[⊥, K ∙ e₂, ⊤]`. -/
+/-- For the two coordinate forms on $`K^2` with finitely supported weights satisfying
+{lean}`∑ᶠ v, c v 0 < ∑ᶠ v, c v 1`, the Harder--Narasimhan filtration is
+$`[\bot, K \cdot e_2, \top]`. -/
 theorem twistedFiltration_fin_two_proj_of_lt {K Ω : Type*} [Field K]
     {c : Ω → Fin 2 → ℝ} (hc : HasFiniteSupport c) (hlt : ∑ᶠ v, c v 0 < ∑ᶠ v, c v 1) :
     twistedFiltration (fun (_ : Ω) (i : Fin 2) ↦

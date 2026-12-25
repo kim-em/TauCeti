@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.Covolume
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.NumberTheory.GeometryOfNumbers.Covolume.Completion
 
+set_option doc.verso true
+
 /-!
 # Auxiliary vectors of a twisted lattice
 
@@ -20,10 +22,13 @@ family supplies auxiliary vectors once its effects on denominators and sizes are
 One can then complete an independent family to a basis using only these auxiliary vectors,
 without losing the common scalar in the completion.
 
-The auxiliary vectors, their normalized spanning set, and their use in basis completion are
-those of `New.Data.IsAuxiliaryForm`, `New.Data.exists_span_isAuxiliaryForm_eq_top`, and
-`New.Data.integral_forms_long` in `grh/src/New/Determinant/Twist/LongForms.lean` of
+The auxiliary vectors, their normalized spanning set, and their use in basis completion are those of
+the source's auxiliary-form predicate, the source's lemma that the auxiliary forms span everything,
+and the source's long-form integrality lemma in
+[grh/src/New/Determinant/Twist/LongForms.lean][LongForms] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[LongForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace TauCeti.TwistedLattice
 variable {T C V : Type*} [One T] [Fintype C] [AddCommMonoid V] [Module ℂ V]
 variable {S : T → Type*} [∀ t, NormedAddCommGroup (S t)] [∀ t, InnerProductSpace ℂ (S t)]
 
-/-- Vectors whose lifts become integral after multiplication by the common scalar `γ` at
+/-- Vectors whose lifts become integral after multiplication by the common scalar {lean}`γ` at
 all allowed twists, and whose conjugated squared norms at the reference twist are at most
-`exp h`. -/
+$`\exp h`. -/
 def auxiliaryVectors (L : TwistedLattice S C V) (γ : T → ℂ) (h : ℝ) : Set V :=
   {v | (∀ t ι (ht : L.allowed t ι.primeIndex), γ t • L.lift t v ∈ L.integral t ι ht) ∧
     ∀ σ : ℂ ≃+* ℂ, L.normSqAt σ v ≤ Real.exp h}
@@ -49,9 +54,10 @@ def auxiliaryVectors (L : TwistedLattice S C V) (γ : T → ℂ) (h : ℝ) : Set
         ∀ σ : ℂ ≃+* ℂ, L.normSqAt σ v ≤ Real.exp h := Iff.rfl
 
 /-- Suppose a surjection sends a spanning set to vectors with a common clearing scalar
-`c(t) / c(1)` and bounded conjugate lengths. Then the auxiliary vectors span, with a scalar
-of value `1` at the reference twist and modulus given by a single power of the twisting norms
-times `F`. Here `F` is positive even away from the reference twist, so the scalar never vanishes. -/
+$`c(t) / c(1)` and bounded conjugate lengths. Then the auxiliary vectors span, with a scalar of
+value $`1` at the reference twist and modulus given by a single power of the twisting norms times
+{lean}`F`. Here {lean}`F` is positive even away from the reference twist, so the scalar never
+vanishes. -/
 theorem exists_span_auxiliaryVectors_eq_top (L : TwistedLattice S C V)
     {U : Type*} [AddCommMonoid U] [Module ℂ U] (p : U →ₗ[ℂ] V) (hp : Function.Surjective p)
     {A : Set U} (hA : span ℂ A = ⊤) {c : T → ℂ} {N : T → ℕ+} {F : T → ℝ}

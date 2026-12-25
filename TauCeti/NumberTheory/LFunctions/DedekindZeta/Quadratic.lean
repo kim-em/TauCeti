@@ -12,51 +12,56 @@ public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realiz
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.NonpositiveIntegers
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic factorization of the continued Dedekind zeta function
 
-Let `K` be a quadratic number field of discriminant `D`, and let `χ_D` be the primitive quadratic
-Dirichlet character of conductor `|D|` (`TauCeti.Multiquadratic.fundamentalDiscriminantChar`),
-regarded as a complex character. On the half-plane `Re s > 1` of absolute convergence the
-Dedekind zeta function factors as `ζ_K(s) = ζ(s) L(s, χ_D)`
-(`TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction`), an identity of Dirichlet
-coefficients. The right side is meromorphic on the whole plane and analytic away from `s = 1`:
-`ζ` is meromorphic (`TauCeti.meromorphic_riemannZeta`) and analytic off `s = 1`, and `L(s, χ_D)`
-is entire because `χ_D` is not the trivial character. So the product is a meromorphic
-continuation of `ζ_K`, and the factorization holds for the continued Dedekind zeta function
-`TauCeti.LFunctions.dedekindZetaC K`.
+Let $`K` be a quadratic number field of discriminant $`D`, and let $`\chi_D` be the primitive
+quadratic Dirichlet character of conductor $`|D|`
+({name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar`), regarded as a complex character. On
+the half-plane $`\operatorname{Re} s > 1` of absolute convergence the Dedekind zeta function factors
+as $`\zeta_K(s) = \zeta(s) L(s, \chi_D)`
+({name}`TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction`), an identity of Dirichlet
+coefficients. The right side is meromorphic on the whole plane and analytic away from $`s = 1`:
+$`\zeta` is meromorphic ({name}`TauCeti.meromorphic_riemannZeta`) and analytic off $`s = 1`, and
+$`L(s, \chi_D)` is entire because $`\chi_D` is not the trivial character. So the product is a
+meromorphic continuation of $`\zeta_K`, and the factorization holds for the continued Dedekind zeta
+function {name}`TauCeti.LFunctions.dedekindZetaC` applied to $`K`.
 
-At the nonpositive integers `s = 1 - k` the factorization evaluates the continued Dedekind zeta
-function in closed form: `ζ(1 - k) = -B'ₖ / k` and `L(1 - k, χ_D) = -Bₖ,χ_D / k`, so
-`ζ_K(1 - k) = B'ₖ Bₖ,χ_D / k²`, a rational number. At `s = -1` this reads
-`ζ_K(-1) = B₂,χ_D / 24`.
+At the nonpositive integers $`s = 1 - k` the factorization evaluates the continued Dedekind zeta
+function in closed form: $`\zeta(1 - k) = -B'_k / k` and $`L(1 - k, \chi_D) = -B_k,\chi_D / k`, so
+$`\zeta_K(1 - k) = B'_k B_k,\chi_D / k^2`, a rational number. At $`s = -1` this reads
+$`\zeta_K(-1) = B_2,\chi_D / 24`.
 For a real quadratic field this is the value entering the volume of the Hilbert modular group
-and Siegel's formula for `ζ_K(-1)`; for an imaginary quadratic field `χ_D` is odd, so
-`B₂,χ_D = 0` and the value is a trivial zero.
+and Siegel's formula for $`\zeta_K(-1)`; for an imaginary quadratic field $`\chi_D` is odd, so
+$`B_2,\chi_D = 0` and the value is a trivial zero.
 
-Both sides have a pole at `s = 1`, where the values of the total functions carry no meaning, so
+Both sides have a pole at $`s = 1`, where the values of the total functions carry no meaning, so
 the factorization of the continued function is stated as an equality of punctured germs at every
-point of the plane and as an equality of values away from `s = 1`.
+point of the plane and as an equality of values away from $`s = 1`.
 
 ## Main results
 
-* `TauCeti.LFunctions.dedekindZetaC_eventuallyEq_riemannZeta_mul_LFunction`: the continued
-  Dedekind zeta function of a quadratic field has the punctured germ of `ζ(s) L(s, χ_D)` at every
-  point.
-* `TauCeti.LFunctions.dedekindZetaC_eq_riemannZeta_mul_LFunction`:
-  `dedekindZetaC K s = ζ(s) L(s, χ_D)` for every `s ≠ 1`.
-* `TauCeti.LFunctions.dedekindZetaC_one_sub_natCast`: `ζ_K(1 - k) = B'ₖ Bₖ,χ_D / k²` for
-  `k ≥ 1`, with `Bₖ,χ_D` the rational generalized Bernoulli number of `χ_D`.
-* `TauCeti.LFunctions.dedekindZetaC_neg_one`: `ζ_K(-1) = B₂,χ_D / 24`.
+* {forward}`TauCeti.LFunctions.dedekindZetaC_eventuallyEq_riemannZeta_mul_LFunction`: the continued
+  Dedekind zeta function of a quadratic field has the punctured germ of $`\zeta(s) L(s, \chi_D)` at
+  every point.
+* {forward}`TauCeti.LFunctions.dedekindZetaC_eq_riemannZeta_mul_LFunction`:
+  $`\operatorname{dedekindZetaC}(K, s) = \zeta(s) L(s, \chi_D)` for every $`s \ne 1`.
+* {forward}`TauCeti.LFunctions.dedekindZetaC_one_sub_natCast`:
+  $`\zeta_K(1 - k) = B'_k B_k,\chi_D / k^2` for $`k \ge 1`, with $`B_k,\chi_D` the rational
+  generalized Bernoulli number of $`\chi_D`.
+* {forward}`TauCeti.LFunctions.dedekindZetaC_neg_one`: $`\zeta_K(-1) = B_2,\chi_D / 24`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 6.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 4.2.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 4.2.
 * D. Zagier, *On the values at negative integers of the zeta-function of a real quadratic
-  field*, Enseign. Math. (2) **22** (1976), 55–95.
+  field*, Enseign. Math. (2) *22* (1976), 55–95.
 -/
 
 public section
@@ -70,7 +75,7 @@ namespace TauCeti.LFunctions
 variable {K : Type*} [Field K] [NumberField K] (hK : finrank ℚ K = 2)
 include hK
 
-/-- The product `ζ(s) L(s, χ_D)` is analytic away from `s = 1`. -/
+/-- The product $`\zeta(s) L(s, \chi_D)` is analytic away from $`s = 1`. -/
 private theorem analyticAt_riemannZeta_mul_LFunction {s : ℂ} (hs : s ≠ 1) :
     AnalyticAt ℂ (fun z ↦ riemannZeta z * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -78,7 +83,7 @@ private theorem analyticAt_riemannZeta_mul_LFunction {s : ℂ} (hs : s ≠ 1) :
   (analyticOn_riemannZeta s hs).mul ((DirichletCharacter.differentiable_LFunction
     (ringHomComp_fundamentalDiscriminantChar_discr_ne_one hK)).analyticAt s)
 
-/-- The product `ζ(s) L(s, χ_D)` is meromorphic on the plane. -/
+/-- The product $`\zeta(s) L(s, \chi_D)` is meromorphic on the plane. -/
 private theorem meromorphic_riemannZeta_mul_LFunction :
     Meromorphic fun z ↦ riemannZeta z * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -86,24 +91,26 @@ private theorem meromorphic_riemannZeta_mul_LFunction :
   (meromorphic_riemannZeta z).mul ((DirichletCharacter.differentiable_LFunction
     (ringHomComp_fundamentalDiscriminantChar_discr_ne_one hK)).analyticAt z).meromorphicAt
 
-/-- The product `ζ(s) L(s, χ_D)` is analytic on the half-plane `Re s > 1`. -/
+/-- The product $`\zeta(s) L(s, \chi_D)` is analytic on the half-plane $`\operatorname{Re} s > 1`.
+-/
 private theorem analyticOnNhd_riemannZeta_mul_LFunction :
     AnalyticOnNhd ℂ (fun z ↦ riemannZeta z * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
         (Int.castRingHom ℂ)) z) {s | 1 < s.re} := fun s hs ↦
   analyticAt_riemannZeta_mul_LFunction hK fun h ↦ by simp [h] at hs
 
-/-- The product `ζ(s) L(s, χ_D)` agrees with `ζ_K` on the half-plane `Re s > 1`. -/
+/-- The product $`\zeta(s) L(s, \chi_D)` agrees with $`\zeta_K` on the half-plane
+$`\operatorname{Re} s > 1`. -/
 private theorem eqOn_riemannZeta_mul_LFunction :
     Set.EqOn (fun z ↦ riemannZeta z * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
         (Int.castRingHom ℂ)) z) (dedekindZeta K) {s | 1 < s.re} := fun _ hs ↦
   (NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction hK hs).symm
 
-/-- **The quadratic factorization of the continued Dedekind zeta function, as germs.** If `K` is
-a quadratic field of discriminant `D`, then at every point of the plane, including the pole
-`s = 1`, the continued Dedekind zeta function has the punctured germ of `ζ(s) L(s, χ_D)`, where
-`χ_D` is the complex quadratic character of `D`. -/
+/-- *The quadratic factorization of the continued Dedekind zeta function, as germs.* If {lean}`K` is
+a quadratic field of discriminant $`D`, then at every point of the plane, including the pole
+$`s = 1`, the continued Dedekind zeta function has the punctured germ of $`\zeta(s) L(s, \chi_D)`,
+where $`\chi_D` is the complex quadratic character of $`D`. -/
 theorem dedekindZetaC_eventuallyEq_riemannZeta_mul_LFunction (s : ℂ) :
     dedekindZetaC K =ᶠ[𝓝[≠] s] fun z ↦ riemannZeta z * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -112,10 +119,11 @@ theorem dedekindZetaC_eventuallyEq_riemannZeta_mul_LFunction (s : ℂ) :
   exact meromorphicContinuation_eventuallyEq (meromorphic_riemannZeta_mul_LFunction hK)
     (analyticOnNhd_riemannZeta_mul_LFunction hK) (eqOn_riemannZeta_mul_LFunction hK) s
 
-/-- **The quadratic factorization of the continued Dedekind zeta function.** If `K` is a
-quadratic field of discriminant `D`, then `dedekindZetaC K s = ζ(s) L(s, χ_D)` at every `s ≠ 1`,
-where `χ_D` is the complex quadratic character of `D`. At `s = 1` both sides have a pole, and
-`dedekindZetaC_eventuallyEq_riemannZeta_mul_LFunction` compares their germs there. -/
+/-- *The quadratic factorization of the continued Dedekind zeta function.* If {lean}`K` is a
+quadratic field of discriminant $`D`, then
+$`\operatorname{dedekindZetaC}(K, s) = \zeta(s) L(s, \chi_D)` at every $`s \ne 1`, where $`\chi_D`
+is the complex quadratic character of $`D`. At $`s = 1` both sides have a pole, and
+{name}`dedekindZetaC_eventuallyEq_riemannZeta_mul_LFunction` compares their germs there. -/
 theorem dedekindZetaC_eq_riemannZeta_mul_LFunction {s : ℂ} (hs : s ≠ 1) :
     dedekindZetaC K s = riemannZeta s * DirichletCharacter.LFunction
       ((fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩)).ringHomComp
@@ -125,13 +133,13 @@ theorem dedekindZetaC_eq_riemannZeta_mul_LFunction {s : ℂ} (hs : s ≠ 1) :
     (analyticOnNhd_riemannZeta_mul_LFunction hK) (eqOn_riemannZeta_mul_LFunction hK)
     (analyticAt_riemannZeta_mul_LFunction hK hs)
 
-/-- **The values of a quadratic Dedekind zeta function at the nonpositive integers.** If `K` is
-a quadratic field of discriminant `D` and `k ≥ 1`, then the continued Dedekind zeta function
-satisfies `ζ_K(1 - k) = B'ₖ Bₖ,χ_D / k²`, where `B'ₖ` is the Bernoulli number with the
-positive-first convention (`bernoulli'`, equal to `bernoulli k` for `k ≠ 1`) and `Bₖ,χ_D` is the
-generalized Bernoulli number of the rational-valued quadratic character `χ_D`. In particular every
-such value is rational. It is the product of `ζ(1 - k) = -B'ₖ / k` and
-`L(1 - k, χ_D) = -Bₖ,χ_D / k`. -/
+/-- *The values of a quadratic Dedekind zeta function at the nonpositive integers.* If {lean}`K` is
+a quadratic field of discriminant $`D` and $`k \ge 1`, then the continued Dedekind zeta function
+satisfies $`\zeta_K(1 - k) = B'_k B_k,\chi_D / k^2`, where $`B'_k` is the Bernoulli number with the
+positive-first convention ({name}`bernoulli'`, equal to {lean}`bernoulli k` for $`k \ne 1`) and
+$`B_k,\chi_D` is the generalized Bernoulli number of the rational-valued quadratic character
+$`\chi_D`. In particular every such value is rational. It is the product of
+$`\zeta(1 - k) = -B'_k / k` and $`L(1 - k, \chi_D) = -B_k,\chi_D / k`. -/
 theorem dedekindZetaC_one_sub_natCast {k : ℕ} (hk : k ≠ 0) :
     dedekindZetaC K (1 - k) =
       ((bernoulli' k * (fundamentalDiscriminantCharCast ℚ (discr K)
@@ -150,11 +158,12 @@ theorem dedekindZetaC_one_sub_natCast {k : ℕ} (hk : k ≠ 0) :
   push_cast
   ring
 
-/-- **The value of a quadratic Dedekind zeta function at `-1`.** If `K` is a quadratic field of
-discriminant `D`, then the continued Dedekind zeta function satisfies `ζ_K(-1) = B₂,χ_D / 24`,
-where `B₂,χ_D` is the second generalized Bernoulli number of the rational-valued quadratic
-character `χ_D`. In particular `ζ_K(-1)` is rational. For imaginary `K` the character `χ_D` is
-odd, so the right side vanishes. This is the case `k = 2` of `dedekindZetaC_one_sub_natCast`. -/
+/-- *The value of a quadratic Dedekind zeta function at $`-1`.* If {lean}`K` is a quadratic field of
+discriminant $`D`, then the continued Dedekind zeta function satisfies
+$`\zeta_K(-1) = B_2,\chi_D / 24`, where $`B_2,\chi_D` is the second generalized Bernoulli number of
+the rational-valued quadratic character $`\chi_D`. In particular $`\zeta_K(-1)` is rational. For
+imaginary {lean}`K` the character $`\chi_D` is odd, so the right side vanishes. This is the case
+$`k = 2` of {name}`dedekindZetaC_one_sub_natCast`. -/
 theorem dedekindZetaC_neg_one :
     dedekindZetaC K (-1) =
       (((fundamentalDiscriminantCharCast ℚ (discr K)

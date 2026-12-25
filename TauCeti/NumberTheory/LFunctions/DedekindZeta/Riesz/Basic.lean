@@ -12,6 +12,8 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.PrimeIdealTheorem
 import TauCeti.NumberTheory.LFunctions.Mertens
 
+set_option doc.verso true
+
 /-!
 # Linear growth of the first Dedekind zeta Riesz remainder
 
@@ -19,8 +21,8 @@ Mertens' first theorem over a number field gives a uniform linear bound for the 
 Riesz sum of its ideal von Mangoldt coefficients after subtraction of the Dedekind zeta
 main term. The bound does not require an explicit formula over zeros.
 
-For the normalization over `ℚ`, see L. Alpöge, *The Riemann hypothesis*, `Deduction.Gchi`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+For the normalization over $`\mathbb{Q}`, see L. Alpöge, _The Riemann hypothesis_, the declaration
+Deduction.Gchi ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -29,8 +31,8 @@ open Asymptotics Filter NumberField Set
 
 namespace TauCeti.LFunctions
 
-/-- The first Riesz remainder for `ζ_K`, obtained by subtracting `y log y` and adding
-`(1 + EK(K)) y`, is bounded in norm by `C y` uniformly for `y ≥ 1`. -/
+/-- The first Riesz remainder for $`\zeta_K`, obtained by subtracting $`y \log y` and adding
+$`(1 + \operatorname{EK}(K))\, y`, is bounded in norm by $`C y` uniformly for $`y \ge 1`. -/
 theorem exists_norm_rieszSum_normCoeff_vonMangoldt_sub_mul_log_add_le (K : Type*)
     [Field K] [NumberField K] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y : ℝ, 1 ≤ y →

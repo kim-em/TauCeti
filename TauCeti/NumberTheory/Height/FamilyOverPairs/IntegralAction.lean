@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 public import Mathlib.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.AsAlgebraHom
 
+set_option doc.verso true
+
 /-!
 # Prime-adic integrality under monoid-algebra actions
 
@@ -16,10 +18,12 @@ A monoid-algebra action preserves local integrality through an intertwiner if it
 are algebraic integers and the target integral submodule is stable. In particular, an equivariant
 theta lift can act on a translate by a group-order-scaled projection without losing prime-adic
 integrality. The scalar used to normalize the lift need not itself be integral: it is the
-*normalized lift* that must be integral.
+_normalized lift_ that must be integral.
 
-This is the integrality argument in `New.Data.goodProjTranslate_mem_integralForms` in
-`grh/src/New/UpperBound/Size/ArchimedeanSize.lean` of lsernau/grh-lean (revision `72fead1`).
+This is the integrality argument in the source's lemma New.Data.goodProjTranslate_mem_integralForms
+in
+[grh/src/New/UpperBound/Size/ArchimedeanSize.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/ArchimedeanSize.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -28,10 +32,11 @@ open TauCeti
 
 namespace Representation.IntertwiningMap
 
-/-- Suppose the coefficients of `a` on its support are algebraic integers and the local integral
-submodule `L` is stable under the target action. If `c • T v` lies in `L`, then so does the lift
-of `c` times the action of `a` on any translate of `v`. For a projection `e` on a finite group,
-take `a = |G| • e` when this scaling makes the coefficients algebraic integers. -/
+/-- Suppose the coefficients of {lean}`a` on its support are algebraic integers and the local
+integral submodule {lean}`L` is stable under the target action. If {lean}`c • T v` lies in
+{lean}`L`, then so does the lift of {lean}`c` times the action of {lean}`a` on any translate of
+{lean}`v`. For a projection $`e` on a finite group, take $`a = |G| \cdot e` when this scaling makes
+the coefficients algebraic integers. -/
 theorem apply_smul_asAlgebraHom_mem_of_isIntegral_coeff {G V W : Type*} [Monoid G]
     [AddCommMonoid V] [Module ℂ V] [AddCommMonoid W] [Module ℂ W]
     {ρ : Representation ℂ G V} {σ : Representation ℂ G W} (T : IntertwiningMap ρ σ)

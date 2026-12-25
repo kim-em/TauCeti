@@ -13,37 +13,41 @@ import TauCeti.Algebra.BigOperators.Hyperplane
 import TauCeti.NumberTheory.MulChar.Cyclic
 import TauCeti.NumberTheory.MulChar.Orthogonality
 import TauCeti.NumberTheory.MulChar.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal equations over finite fields
 
-Let `F` be a finite field with `q` elements. For units `aᵢ ∈ F`, exponents `dᵢ ≥ 1` and `b ∈ F`,
-the number `N` of solutions `x ∈ F ^ r` of the diagonal equation `∑ᵢ aᵢ xᵢ ^ dᵢ = b` is expressed
-through multiple Jacobi sums. Writing the number of `d`-th roots of `u` as `1 + ∑ χ(u)`, over the
-nontrivial characters with `χ ^ d = 1` (`TauCeti.card_pow_eq_eq_one_add_sum_filter_mulChar`), and
-expanding the product over `i`, the terms with some trivial factor contribute `q ^ (r - 1)` and
-`0`, and the others are multiple Jacobi sums:
-`N = q ^ (r - 1) + ∑_χ ∏ᵢ χᵢ(aᵢ⁻¹) J_b(χ)`.
+Let $`F` be a finite field with $`q` elements. For units $`a_i \in F`, exponents $`d_i \ge 1` and
+$`b \in F`, the number $`N` of solutions $`x \in F^r` of the diagonal equation
+$`\sum_i a_i x_i^{d_i} = b` is expressed through multiple Jacobi sums. Writing the number of $`d`-th
+roots of $`u` as $`1 + \sum \chi(u)`, over the nontrivial characters with $`\chi^d = 1`
+({name}`TauCeti.card_pow_eq_eq_one_add_sum_filter_mulChar`), and expanding the product over $`i`,
+the terms with some trivial factor contribute $`q^{r - 1}` and $`0`, and the others are multiple
+Jacobi sums: $`N = q^{r - 1} + \sum_\chi \prod_i \chi_i(a_i^{-1}) J_b(\chi)`.
 
-For `b ≠ 0` every `J_b(χ)` has absolute value at most `√q ^ (r - 1)`, and there are at most
-`∏ᵢ (dᵢ - 1)` families `χ`, which bounds the error `|N - q ^ (r - 1)|`. For `b = 0` no such bound
-holds: `x² + y² = 0` has `2q - 1` solutions when `q ≡ 1 (mod 4)`.
+For $`b \ne 0` every $`J_b(\chi)` has absolute value at most $`\sqrt{q}^{r - 1}`, and there are at
+most $`\prod_i (d_i - 1)` families $`\chi`, which bounds the error $`|N - q^{r - 1}|`. For $`b = 0`
+no such bound holds: $`x^2 + y^2 = 0` has $`2q - 1` solutions when
+$`q \equiv 1 (\operatorname{mod}(4))`.
 
-The characters take complex values, so no divisibility `dᵢ ∣ q - 1` is needed: the characters
-with `χ ^ dᵢ = 1` are those with `χ ^ gcd(dᵢ, q - 1) = 1`.
+The characters take complex values, so no divisibility $`d_i \mid q - 1` is needed: the characters
+with $`\chi^d_i = 1` are those with $`\chi^{\gcd(d_i, q - 1)} = 1`.
 
 ## Main results
 
-* `TauCeti.card_sum_mul_pow_eq`: the number of solutions of `∑ᵢ aᵢ xᵢ ^ dᵢ = b` is
-  `q ^ (r - 1) + ∑_χ ∏ᵢ χᵢ(aᵢ⁻¹) J_b(χ)`.
-* `TauCeti.abs_card_sum_mul_pow_eq_sub_le`: for `b ≠ 0` it differs from `q ^ (r - 1)` by at most
-  `∏ᵢ (dᵢ - 1) · √q ^ (r - 1)`.
+* {forward}`TauCeti.card_sum_mul_pow_eq`: the number of solutions of $`\sum_i a_i x_i^{d_i} = b` is
+  $`q^{r - 1} + \sum_\chi \prod_i \chi_i(a_i^{-1}) J_b(\chi)`.
+* {forward}`TauCeti.abs_card_sum_mul_pow_eq_sub_le`: for $`b \ne 0` it differs from $`q^{r - 1}` by
+  at most $`\prod_i (d_i - 1) \cdot \sqrt{q}^{r - 1}`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., Chapter 8,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed., Chapter 8,
   §7 (Theorem 5), and Chapter 10, §3.
-* A. Weil, *Numbers of solutions of equations in finite fields*, Bull. Amer. Math. Soc. 55 (1949),
+* A. Weil, _Numbers of solutions of equations in finite fields_, Bull. Amer. Math. Soc. 55 (1949),
   497–508.
 -/
 
@@ -55,7 +59,7 @@ namespace TauCeti
 
 variable {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F] [Fintype F] [DecidableEq F]
 
-/-- The solutions of `∑ᵢ aᵢ xᵢ ^ dᵢ = b`, counted through the values `uᵢ = xᵢ ^ dᵢ`. -/
+/-- The solutions of $`\sum_i a_i x_i^{d_i} = b`, counted through the values $`u_i = x_i^{d_i}`. -/
 private theorem card_sum_mul_pow_eq_sum_prod_card (a : ι → F) (d : ι → ℕ) (b : F) :
     #{x : ι → F | ∑ i, a i * x i ^ d i = b} =
       ∑ u : ι → F with ∑ i, a i * u i = b, ∏ i, #{y : F | y ^ d i = u i} := by
@@ -69,11 +73,12 @@ private theorem card_sum_mul_pow_eq_sum_prod_card (a : ι → F) (d : ι → ℕ
   simp only [mem_filter, mem_univ, true_and, Fintype.mem_piFinset, funext_iff]
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨by simp [h, hu], h⟩⟩
 
-/-- **Solutions of a diagonal equation.** For units `aᵢ`, positive exponents `dᵢ` and any `b`, the
-number of solutions of `∑ᵢ aᵢ xᵢ ^ dᵢ = b` in `F ^ r`, `r ≥ 1`, is
-`q ^ (r - 1) + ∑_χ ∏ᵢ χᵢ(aᵢ⁻¹) J_b(χ)`, the sum over the families of nontrivial characters `χᵢ`
-with `χᵢ ^ dᵢ = 1`. For `b ≠ 0` the Jacobi sum `J_b(χ)` is `(∏ᵢ χᵢ)(b) J(χ)`
-(`TauCeti.multiJacobiSum_eq_mul_multiJacobiSum_one`); for `b = 0` it is `J₀(χ)`. -/
+/-- *Solutions of a diagonal equation.* For units $`a_i`, positive exponents $`d_i` and any
+{lean}`b`, the number of solutions of $`\sum_i a_i x_i^{d_i} = b` in $`F^r`, $`r \ge 1`, is
+$`q^{r - 1} + \sum_\chi \prod_i \chi_i(a_i^{-1}) J_b(\chi)`, the sum over the families of nontrivial
+characters $`\chi_i` with {forward_lean}`χᵢ ^ dᵢ = 1`. For $`b \ne 0` the Jacobi sum $`J_b(\chi)` is
+$`(\prod_i \chi_i)(b) J(\chi)` ({name}`TauCeti.multiJacobiSum_eq_mul_multiJacobiSum_one`); for
+$`b = 0` it is $`J_0(\chi)`. -/
 theorem card_sum_mul_pow_eq [Nonempty ι] [DecidableEq (MulChar F ℂ)] (a : ι → Fˣ) {d : ι → ℕ}
     (hd : ∀ i, d i ≠ 0) (b : F) :
     (#{x : ι → F | ∑ i, (a i : F) * x i ^ d i = b} : ℂ) =
@@ -102,9 +107,9 @@ theorem card_sum_mul_pow_eq [Nonempty ι] [DecidableEq (MulChar F ℂ)] (a : ι 
   rw [sum_comm]
   exact sum_congr rfl fun χ _ ↦ sum_filter_sum_mul_eq_prod_mul_multiJacobiSum χ a b
 
-/-- **The error term of a diagonal equation.** For units `aᵢ`, positive exponents `dᵢ` and
-`b ≠ 0`, the number `N` of solutions of `∑ᵢ aᵢ xᵢ ^ dᵢ = b` in `F ^ r`, `r ≥ 1`, satisfies
-`|N - q ^ (r - 1)| ≤ ∏ᵢ (dᵢ - 1) · √q ^ (r - 1)`. -/
+/-- *The error term of a diagonal equation.* For units $`a_i`, positive exponents $`d_i` and
+$`b \ne 0`, the number $`N` of solutions of $`\sum_i a_i x_i^{d_i} = b` in $`F^r`, $`r \ge 1`,
+satisfies $`|N - q^{r - 1}| \le \prod_i (d_i - 1) \cdot \sqrt{q}^{r - 1}`. -/
 theorem abs_card_sum_mul_pow_eq_sub_le [Nonempty ι] (a : ι → Fˣ) {d : ι → ℕ}
     (hd : ∀ i, d i ≠ 0) {b : F} (hb : b ≠ 0) :
     |(#{x : ι → F | ∑ i, (a i : F) * x i ^ d i = b} : ℝ) -

@@ -7,35 +7,43 @@ module
 
 public import TauCeti.NumberTheory.Height.Polynomial.Factor
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights bound root multiplicities
 
-A root `β` of multiplicity `m` of a polynomial `P` over a number field `K` contributes the
-factor `(X - β) ^ m`, whose `m` linear factors each have coefficient height `H(β)`. Gelfond's
-inequality bounds the product of the heights of the factors by the height of `P`, which gives
+A root $`\beta` of multiplicity $`m` of a polynomial $`P` over a number field $`K` contributes the
+factor $`(X - \beta)^m`, whose $`m` linear factors each have coefficient height $`H(\beta)`.
+Gelfond's inequality bounds the product of the heights of the factors by the height of $`P`, which
+gives
 
-`m * h(β) ≤ h(P) + [K : ℚ] * deg P * log 2`
+$`m \cdot h(\beta) \le h(P) + [K : \mathbb{Q}] \cdot \deg P \cdot \log 2`
 
-for relative logarithmic heights. Thus a polynomial of small height cannot vanish to high order
-at a point of large height. In terms of indices: if `P ≠ 0`, `r ≥ deg P` and `r * h(β)` is at
-least `s⁻¹ * (h(P) + [K : ℚ] * r * log 2)` for some `s > 0`, then the index of `P` at `β` with
-weight `r` is at most `s`. This is Roth's lemma in one variable, the base case of the inductive
-bound on indices of auxiliary polynomials in the proof of Roth's theorem.
+for relative logarithmic heights. Thus a polynomial of small height cannot vanish to high order at a
+point of large height. In terms of indices: if $`P \ne 0`, $`r \ge \deg P` and $`r \cdot h(\beta)`
+is at least $`s^{-1} \cdot (h(P) + [K : \mathbb{Q}] \cdot r \cdot \log 2)` for some $`s > 0`, then
+the index of $`P` at $`\beta` with weight $`r` is at most $`s`. This is Roth's lemma in one
+variable, the base case of the inductive bound on indices of auxiliary polynomials in the proof of
+Roth's theorem.
 
 ## Main results
 
-* `Polynomial.rootMultiplicity_mul_logHeight₁_le`: `m * h(β) ≤ h(P) + [K : ℚ] * deg P * log 2`.
-* `MvPolynomial.weightedIndex_toMvPolynomial_le`: the index form of Roth's lemma in one variable,
-  for a univariate polynomial placed in one coordinate.
+* {forward}`Polynomial.rootMultiplicity_mul_logHeight₁_le`:
+  $`m \cdot h(\beta) \le h(P) + [K : \mathbb{Q}] \cdot \deg P \cdot \log 2`.
+* {forward}`MvPolynomial.weightedIndex_toMvPolynomial_le`: the index form of Roth's lemma in one
+  variable, for a univariate polynomial placed in one coordinate.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §3.4, Lemma 3.4.3.
 * The statement of the corresponding lemma in Ralf Stephan's
-  `DiophantineApproximation/RothBaseCase.lean` in `rwst/Subspace-Theorems`, snapshot
-  `c26d909dc48cf7fe` (Apache 2.0), was consulted for reference; the proof here is independent.
+  [DiophantineApproximation/RothBaseCase.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/RothBaseCase.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  [c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/tree/c26d909dc48cf7fe) (Apache 2.0),
+  was consulted for reference; the proof here is independent.
 -/
 
 public section
@@ -46,9 +54,10 @@ open Height
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Roth's lemma in one variable**, multiplicity form: the multiplicity of a root `β` of a
-polynomial `P` over a number field, times the relative logarithmic height of `β`, is at most
-`h(P) + [K : ℚ] * deg P * log 2`. The zero polynomial has root multiplicity zero. -/
+/-- *Roth's lemma in one variable*, multiplicity form: the multiplicity of a root {lean}`β` of a
+polynomial {lean}`P` over a number field, times the relative logarithmic height of {lean}`β`, is at
+most $`h(P) + [K : \mathbb{Q}] \cdot \deg P \cdot \log 2`. The zero polynomial has root multiplicity
+zero. -/
 theorem rootMultiplicity_mul_logHeight₁_le (P : K[X]) (β : K) :
     (P.rootMultiplicity β : ℝ) * logHeight₁ β ≤
       P.logHeight + Module.finrank ℚ K * P.natDegree * Real.log 2 := by
@@ -80,10 +89,12 @@ open Polynomial Height
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Roth's lemma in one variable**, index form. Let `P ≠ 0` be placed in the coordinate `i`,
-with `deg P ≤ r i`. If `r i * h(a i) ≥ s⁻¹ * (h(P) + [K : ℚ] * r i * log 2)` for some `s > 0`,
-then the index of `P` at `a` with weights `r` is at most `s`. Heights are relative. Replacing
-`log 2` by a larger constant, such as Pottmeyer's `4`, only strengthens the hypothesis. -/
+/-- *Roth's lemma in one variable*, index form. Let $`P \ne 0` be placed in the coordinate
+{lean}`i`, with $`\deg P \le r i`. If
+$`r(i) \cdot h(a(i)) \ge s^{-1} \cdot (h(P) + [K : \mathbb{Q}] \cdot r(i) \cdot \log 2)` for some
+$`s > 0`, then the index of {lean}`P` at {lean}`a` with weights {lean}`r` is at most {lean}`s`.
+Heights are relative. Replacing $`\log 2` by a larger constant, such as Pottmeyer's $`4`, only
+strengthens the hypothesis. -/
 theorem weightedIndex_toMvPolynomial_le {σ : Type*} (r : σ → ℕ) (a : σ → K) (i : σ)
     {P : K[X]} (hP : P ≠ 0) (hr : P.natDegree ≤ r i) {s : ℝ} (hs : 0 < s)
     (h : s⁻¹ * (P.logHeight + Module.finrank ℚ K * r i * Real.log 2) ≤

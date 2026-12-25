@@ -7,24 +7,28 @@ module
 
 public import TauCeti.GroupTheory.DoubleCoset.Basic
 public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke rings: the support of the multiplicity
 
-Shimura's multiplicity `m(g, h; d)` is nonzero exactly when `d` lies in the product set
-`Γ₁gΓ₂hΓ₃` of the two double cosets. For a Hecke triple this identifies the support
-of the structure constants of the Hecke product with the image of `HeckeCoset.mulMap`, which is
-a finite set; this is what makes the convolution product of Hecke coset modules well-defined in
-the next file.
+Shimura's multiplicity $`m(g, h; d)` is nonzero exactly when $`d` lies in the product set
+$`\Gamma_1 g \Gamma_2 h \Gamma_3` of the two double cosets. For a Hecke triple this identifies the
+support of the structure constants of the Hecke product with the image of {name}`HeckeCoset.mulMap`,
+which is a finite set; this is what makes the convolution product of Hecke coset modules
+well-defined in the next file.
 
 Vendored from mathlib4 PR
 [#41256](https://github.com/leanprover-community/mathlib4/pull/41256) (Chris Birkbeck).
 
 ## Main results
 
-* `DoubleCoset.multiplicity_ne_zero_iff`: `m(g, h; d) ≠ 0 ↔ d ∈ Γ₁gΓ₂hΓ₃`.
-* `HeckeCoset.mem_image_mulMap_iff`: the support of the structure constants at `(g₁, g₂)` is
-  the image of `mulMap`.
+* {forward}`DoubleCoset.multiplicity_ne_zero_iff`:
+  $`m(g, h; d) \ne 0 \iff d \in \Gamma_1 g \Gamma_2 h \Gamma_3`.
+* {forward}`HeckeCoset.mem_image_mulMap_iff`: the support of the structure constants at
+  $`(g_1, g_2)` is the image of {name}`HeckeCoset.mulMap`.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G] {Γ₁ Γ₂ Γ₃ : Subgroup G}
 
-/-- Shimura's multiplicity `m(g, h; d)` is nonzero exactly when `d` lies in the product set
-`Γ₁gΓ₂hΓ₃` of the double cosets of `g` and `h`. -/
+/-- Shimura's multiplicity $`m(g, h; d)` is nonzero exactly when {lean}`d` lies in the product set
+$`\Gamma_1 g \Gamma_2 h \Gamma_3` of the double cosets of {lean}`g` and {lean}`h`. -/
 theorem multiplicity_ne_zero_iff {g h d : G} [Finite (DecompQuotient Γ₁ Γ₂ g)]
     [Finite (DecompQuotient Γ₂ Γ₃ h)] :
     multiplicity Γ₁ Γ₂ Γ₃ g h d ≠ 0 ↔ d ∈ doubleCoset h (doubleCoset g Γ₁ Γ₂) Γ₃ := by
@@ -77,10 +81,10 @@ open DoubleCoset
 variable {G : Type*} [Group G] {Δ : Submonoid G} {H₁ H₂ H₃ : Subgroup G}
 
 open Classical in
-/-- The support of the structure constants of the Hecke product at `(g₁, g₂)` is the image
-of `HeckeCoset.mulMap`: the multiplicity of a double coset `D` in the product `H₁g₁H₂ * H₂g₂H₃`
-is nonzero exactly when `D` is the double coset of `σᵢ g₁ τⱼ g₂` for some pair of coset
-representatives. -/
+/-- The support of the structure constants of the Hecke product at $`(g_1, g_2)` is the image of
+{name}`HeckeCoset.mulMap`: the multiplicity of a double coset {lean}`D` in the product
+$`H_1 g_1 H_2 \cdot H_2 g_2 H_3` is nonzero exactly when {lean}`D` is the double coset of
+$`\sigma_i g_1 \tau_j g_2` for some pair of coset representatives. -/
 theorem mem_image_mulMap_iff [IsHeckeTriple Δ H₁ H₂] [IsHeckeTriple Δ H₂ H₃]
     (g₁ g₂ : Δ) (D : HeckeCoset Δ H₁ H₃) :
     D ∈ Finset.univ.image (mulMap H₁ H₂ H₃ g₁ g₂) ↔

@@ -12,15 +12,17 @@ import TauCeti.LinearAlgebra.Basis.Submodule
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Submodularity of Euclidean subspace heights
 
 The Euclidean heights of an intersection and a sum satisfy
-`H(U ∩ W) H(U + W) ≤ H(U) H(W)`, with constant one. We prove the
+$`H(U \cap W) H(U + W) \le H(U) H(W)`, with constant one. We prove the
 relative Arakelov and absolute Euclidean versions, and their logarithmic forms.
 The zero and whole subspaces are included.
 
-Choose bases of `U` and `W` with a common initial basis of their intersection.
+Choose bases of $`U` and $`W` with a common initial basis of their intersection.
 The archimedean local inequality is Koteljanskii's inequality for Gram
 determinants; at finite places it is the overlapping-family exterior maximum
 norm inequality. Multiplication over all places and taking degree roots give
@@ -32,7 +34,7 @@ the global inequalities on the native Plücker heights.
   and the Thue–Siegel principle* (1990).
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative
   Subspace Theorem*, Ann. of Math. 177 (2013), §6.1, (6.12).
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), §2.8.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), §2.8.
 -/
 
 public section
@@ -132,7 +134,7 @@ open TauCeti
 
 variable {K ι : Type*} [Field K] [NumberField K] [LinearOrder ι] [Finite ι]
 
-/-- **Submodularity of the relative Euclidean subspace height.** The product
+/-- *Submodularity of the relative Euclidean subspace height.* The product
 of the heights of an intersection and a sum is bounded by the original product. -/
 theorem relativeSubspaceArakelovHeight_inf_mul_sup_le (U W : Submodule K (ι → K)) :
     relativeSubspaceArakelovHeight (U ⊓ W) * relativeSubspaceArakelovHeight (U ⊔ W) ≤
@@ -147,7 +149,7 @@ theorem relativeSubspaceArakelovHeight_inf_mul_sup_le (U W : Submodule K (ι →
     relativeSubspaceArakelovHeight_span_range hxz]
   exact arakelovMulHeight_plucker_overlap_le h
 
-/-- **Struppeck–Vaaler submodularity of absolute Euclidean subspace heights.**
+/-- *Struppeck–Vaaler submodularity of absolute Euclidean subspace heights.*
 No disjointness, complementarity or positive-dimension hypothesis is required. -/
 theorem subspaceHeight_inf_mul_sup_le (U W : Submodule K (ι → K)) :
     subspaceHeight (U ⊓ W) * subspaceHeight (U ⊔ W) ≤ subspaceHeight U * subspaceHeight W := by

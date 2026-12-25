@@ -8,21 +8,32 @@ module
 public import TauCeti.NumberTheory.Height.LatticeOverPairs.Basic
 import Mathlib.LinearAlgebra.Basis.Submodule
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted lattice of an integral lattice
 
-Let `L ⊂ ℚ^C` be a `ℤ`-submodule on which a rational matrix `G` is integral. With a single twist,
-allowed at every prime, and the vectors integral at a pair `ι` taken to be those whose
-coordinates lie in the `𝒪_ι`-span of `L`, this is a twisted lattice
-(`TauCeti.TwistedLattice.ofLattice`). When `L` is the `ℤ`-span of a basis of `ℚ^C`, a vector
-with rational coordinates is integral at every pair exactly when its coordinates lie in `L`.
-This uses that every prime carries a pair (`TauCeti.PrimePadicIso.exists_prime_eq`). Covolume
-bounds of families with rational coordinates are `TauCeti.TwistedLattice.covolumeLE_iff_det_le`.
+Let $`L \subset \mathbb{Q}^C` be a $`\mathbb{Z}`-submodule on which a rational matrix $`G` is
+integral. With a single twist, allowed at every prime, and the vectors integral at a pair $`\iota`
+taken to be those whose coordinates lie in the $`\mathcal{O}_{\iota}`-span of $`L`, this is a
+twisted lattice ({forward}`TauCeti.TwistedLattice.ofLattice`). When $`L` is the $`\mathbb{Z}`-span
+of a basis of $`\mathbb{Q}^C`, a vector with rational coordinates is integral at every pair exactly
+when its coordinates lie in $`L`. This uses that every prime carries a pair
+({name}`TauCeti.PrimePadicIso.exists_prime_eq`). Covolume bounds of families with rational
+coordinates are
+{name (scope := "TauCeti.NumberTheory.Height.LatticeOverPairs.Covolume")}`TauCeti.TwistedLattice.covolumeLE_iff_det_le`.
 
-The construction follows `TauCeti.TwistedLattice.ofIntegralGram`, itself adapted from
-`New.TwistedLattice` in `New/Reduction/Lattices/TwistedLattice.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The construction follows
+{name (scope := "TauCeti.NumberTheory.Height.LatticeOverPairs.IntegralGram")}`TauCeti.TwistedLattice.ofIntegralGram`,
+itself adapted from the source's twisted lattice structure in
+[New/Reduction/Lattices/TwistedLattice.lean][TwistedLattice] of
+[grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[TwistedLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -35,8 +46,8 @@ namespace TauCeti
 variable {C V S : Type*} [Fintype C] [AddCommMonoid V] [Module ℂ V]
   [NormedAddCommGroup S] [InnerProductSpace ℂ S]
 
-/-- If `G` is integral on `L`, it pairs the `ι.conj.integers`-span of `L` with its `𝒪_ι`-span
-into `𝒪_ι`. -/
+/-- If {lean}`G` is integral on {lean}`L`, it pairs the {lean}`ι.conj.integers`-span of {lean}`L`
+with its $`\mathcal{O}_{\iota}`-span into $`\mathcal{O}_{\iota}`. -/
 theorem PrimePadicIso.star_dotProduct_mulVec_mem_integers_of_mem_span (G : Matrix C C ℚ)
     (L : Submodule ℤ (C → ℚ)) (hL : ∀ v ∈ L, ∀ w ∈ L, ∃ n : ℤ, v ⬝ᵥ (G *ᵥ w) = n)
     (ι : PrimePadicIso) {x y : C → ℂ}
@@ -66,9 +77,9 @@ theorem PrimePadicIso.star_dotProduct_mulVec_mem_integers_of_mem_span (G : Matri
 
 namespace TwistedLattice
 
-/-- The twisted lattice of a `ℤ`-submodule `L ⊂ ℚ^C` on which `G` is integral: one twist,
-allowed at every prime, whose vectors integral at `ι` are those with coordinates in the
-`𝒪_ι`-span of `L`. -/
+/-- The twisted lattice of a $`\mathbb{Z}`-submodule $`L \subset \mathbb{Q}^C` on which {lean}`G` is
+integral: one twist, allowed at every prime, whose vectors integral at $`\iota` are those with
+coordinates in the $`\mathcal{O}_{\iota}`-span of {lean}`L`. -/
 noncomputable def ofLattice (lift : V →ₗ[ℂ] S) (coord : S →ₗ[ℂ] (C → ℂ)) (G : Matrix C C ℚ)
     (hpos : (G.map (algebraMap ℚ ℂ)).PosDef)
     (hinner : ∀ x y : S, ⟪x, y⟫_ℂ = star (coord x) ⬝ᵥ (G.map (algebraMap ℚ ℂ) *ᵥ coord y))
@@ -91,33 +102,36 @@ variable (lift : V →ₗ[ℂ] S) (coord : S →ₗ[ℂ] (C → ℂ)) (G : Matri
   (hinner : ∀ x y : S, ⟪x, y⟫_ℂ = star (coord x) ⬝ᵥ (G.map (algebraMap ℚ ℂ) *ᵥ coord y))
   (L : Submodule ℤ (C → ℚ)) (hL : ∀ v ∈ L, ∀ w ∈ L, ∃ n : ℤ, v ⬝ᵥ (G *ᵥ w) = n)
 
-/-- The lift of the twisted lattice of `L` is the given map. -/
+/-- The lift of the twisted lattice of {lean}`L` is the given map. -/
 @[simp] theorem ofLattice_lift (t : Unit) :
     (ofLattice lift coord G hpos hinner L hL).lift t = lift := (rfl)
 
-/-- The only twist of the twisted lattice of `L` is allowed at every prime. -/
+/-- The only twist of the twisted lattice of {lean}`L` is allowed at every prime. -/
 @[simp] theorem ofLattice_allowed (t : Unit) (ℓ : Nat.Primes) :
     (ofLattice lift coord G hpos hinner L hL).allowed t ℓ := trivial
 
-/-- The Gram matrix of the twisted lattice of `L` is `G`. -/
+/-- The Gram matrix of the twisted lattice of {lean}`L` is {lean}`G`. -/
 @[simp] theorem ofLattice_gram : (ofLattice lift coord G hpos hinner L hL).gram = G := (rfl)
 
-/-- The coordinates of the twisted lattice of `L` are the given ones. -/
+/-- The coordinates of the twisted lattice of {lean}`L` are the given ones. -/
 @[simp] theorem ofLattice_coord : (ofLattice lift coord G hpos hinner L hL).coord = coord := (rfl)
 
-/-- A point is integral at `ι` exactly when its coordinates lie in the `𝒪_ι`-span of `L`. -/
+/-- A point is integral at {lean}`ι` exactly when its coordinates lie in the
+$`\mathcal{O}_{\iota}`-span of {lean}`L`. -/
 @[simp] theorem mem_integral_ofLattice_iff (t : Unit) (ι : PrimePadicIso)
     (ht : (ofLattice lift coord G hpos hinner L hL).allowed t ι.primeIndex) {s : S} :
     s ∈ (ofLattice lift coord G hpos hinner L hL).integral t ι ht ↔
       coord s ∈ span ι.integers ((fun v i ↦ (v i : ℂ)) '' (L : Set (C → ℚ))) := Iff.rfl
 
-/-- A vector is integral at `ι` exactly when its coordinates lie in the `𝒪_ι`-span of `L`. -/
+/-- A vector is integral at {lean}`ι` exactly when its coordinates lie in the
+$`\mathcal{O}_{\iota}`-span of {lean}`L`. -/
 theorem mem_integralVectors_ofLattice_iff (ι : PrimePadicIso) {x : V} :
     x ∈ (ofLattice lift coord G hpos hinner L hL).integralVectors ι ↔
       coord (lift x) ∈ span ι.integers ((fun v i ↦ (v i : ℂ)) '' (L : Set (C → ℚ))) := by
   simp
 
-/-- Expanding a rational vector in the basis `b` commutes with the passage to `ℂ`. -/
+/-- Expanding a rational vector in the basis {lean}`b` commutes with the passage to $`\mathbb{C}`.
+-/
 private theorem sum_ratCast_mul_repr [DecidableEq C] {κ : Type*} (b : Module.Basis κ ℚ (C → ℚ))
     (v : C → ℚ) (k : κ) :
     ∑ i, (v i : ℂ) * (b.repr (Pi.single i 1) k : ℂ) = (b.repr v k : ℂ) := by
@@ -125,8 +139,8 @@ private theorem sum_ratCast_mul_repr [DecidableEq C] {κ : Type*} (b : Module.Ba
   simp only [Pi.basisFun_apply, Pi.basisFun_repr, mul_comm] at h
   exact_mod_cast h
 
-/-- The `k`th coordinate in the basis `b`, extended linearly to `ℂ^C`, is integral at `ι` on
-the `𝒪_ι`-span of the `ℤ`-span of `b`. -/
+/-- The {lean}`k`th coordinate in the basis {lean}`b`, extended linearly to $`\mathbb{C}^C`, is
+integral at {lean}`ι` on the $`\mathcal{O}_{\iota}`-span of the $`\mathbb{Z}`-span of {lean}`b`. -/
 private theorem sum_mul_repr_mem_integers [DecidableEq C] {κ : Type*} (b : Module.Basis κ ℚ (C → ℚ))
     (ι : PrimePadicIso) (k : κ) {w : C → ℂ}
     (hw : w ∈ span ι.integers ((fun v i ↦ (v i : ℂ)) '' (span ℤ (Set.range b) : Set (C → ℚ)))) :
@@ -144,8 +158,8 @@ private theorem sum_mul_repr_mem_integers [DecidableEq C] {κ : Type*} (b : Modu
     simpa only [Subring.smul_def, Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum] using
       mul_mem a.property h
 
-/-- If `L` is the `ℤ`-span of a basis of `ℚ^C`, a vector with rational coordinates is integral at
-every pair exactly when its coordinates lie in `L`. -/
+/-- If {lean}`L` is the $`\mathbb{Z}`-span of a basis of $`\mathbb{Q}^C`, a vector with rational
+coordinates is integral at every pair exactly when its coordinates lie in {lean}`L`. -/
 theorem forall_mem_integralVectors_ofLattice_iff {κ : Type*} (b : Module.Basis κ ℚ (C → ℚ))
     (hb : span ℤ (Set.range b) = L) {x : V} {v : C → ℚ}
     (hx : coord (lift x) = fun i ↦ (v i : ℂ)) :

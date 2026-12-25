@@ -8,15 +8,17 @@ module
 public import TauCeti.NumberTheory.Height.Twisted.Weight.Global
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The exceptional subspace of a weighted system of forms
 
 The exceptional subspace is the smallest-dimensional proper subspace maximizing
-`(weight U - weight ⊤) / codim U`. Finite support makes the set of possible
-ratios finite. Supermodularity then makes this optimizer unique; in fact it is
-contained in every maximizing proper subspace. With zero total weight, the
-exceptional subspace is zero exactly when every proper subspace has nonpositive
-weight. This is the semistability criterion used in twisted-height estimates.
+$`(\operatorname{weight}(U) - \operatorname{weight}(\top)) / \operatorname{codim}(U)`. Finite
+support makes the set of possible ratios finite. Supermodularity then makes this optimizer unique;
+in fact it is contained in every maximizing proper subspace. With zero total weight, the exceptional
+subspace is zero exactly when every proper subspace has nonpositive weight. This is the
+semistability criterion used in twisted-height estimates.
 
 The construction works for spanning, possibly redundant, finite systems of forms
 over any field and an arbitrary index type of places. Its value is zero if the
@@ -340,8 +342,9 @@ theorem exceptionalSubspace_zero (L : Ω → ι → Module.Dual K V) :
   · exact (exceptionalSubspace_eq_bot_iff hL (by simp [HasFiniteSupport])).mpr (by simp)
   · exact exceptionalSubspace_eq_bot_of_not_forall_span_eq_top hL
 
-/-- Mapping along a linear equivalence `e` sends the exceptional subspace of the pulled-back forms
-`(L v i).comp e.toLinearMap` to `exceptionalSubspace L c`, even for degenerate data. -/
+/-- Mapping along a linear equivalence {lean}`e` sends the exceptional subspace of the pulled-back
+forms {lean}`fun v i ↦ (L v i).comp e.toLinearMap` to {lean}`exceptionalSubspace L c`, even for
+degenerate data. -/
 theorem map_exceptionalSubspace_comp_linearEquiv (L : Ω → ι → Module.Dual K V) (c : Ω → ι → ℝ)
     {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensional K W] (e : W ≃ₗ[K] V) :
     (exceptionalSubspace (fun v i ↦ (L v i).comp e.toLinearMap) c).map e.toLinearMap =
@@ -460,8 +463,9 @@ private theorem weightRatio_fin_two_proj_lt_single_one {K Ω : Type*} [Field K]
       Module.finrank_fin_fun]
     linarith
 
-/-- For the two coordinate forms on `K²` with finitely supported weights satisfying
-`∑ᶠ v, c v 0 < ∑ᶠ v, c v 1`, the exceptional subspace is the second coordinate axis `K ∙ e₂`. -/
+/-- For the two coordinate forms on $`K^2` with finitely supported weights satisfying
+{lean}`∑ᶠ v, c v 0 < ∑ᶠ v, c v 1`, the exceptional subspace is the second coordinate axis
+$`K \cdot e_2`. -/
 theorem exceptionalSubspace_fin_two_proj_of_lt {K Ω : Type*} [Field K]
     {c : Ω → Fin 2 → ℝ} (hc : HasFiniteSupport c) (hlt : ∑ᶠ v, c v 0 < ∑ᶠ v, c v 1) :
     exceptionalSubspace (fun (_ : Ω) (i : Fin 2) ↦

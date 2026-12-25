@@ -9,42 +9,48 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Characteristic.Basic
 public import TauCeti.NumberTheory.IntegralLattice.Dyadic.Symbol.JordanSplitting
 import TauCeti.NumberTheory.IntegralLattice.Dyadic.Unimodular
 import TauCeti.NumberTheory.IntegralLattice.Localization.Characteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `2`-adic symbol of a lattice of odd determinant
+# The $`2`-adic symbol of a lattice of odd determinant
 
-Over `ℤ_[2]` a form has many Jordan splittings, and their Conway–Sloane `2`-adic symbols
-(`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol`) differ by sign walking and oddity fusion.
+Over {lean}`ℤ_[2]` a form has many Jordan splittings, and their Conway–Sloane $`2`-adic symbols
+({name}`LinearMap.BilinForm.IsJordanSplitting.twoAdicSymbol`) differ by sign walking and oddity
+fusion.
 
-When the determinant of an integral lattice `L` is odd, its dyadic localization is unimodular, and
-it has only one Jordan splitting, with the whole localization as constituent of scale `1`
-(`LinearMap.BilinForm.IsModular.eq_ite_of_isJordanSplitting`). Its symbol is then determined by
-`L` alone, and is Conway and Sloane's `1_t^{ε n}` for odd `L` and `1_{II}^{ε n}` for even `L`:
+When the determinant of an integral lattice $`L` is odd, its dyadic localization is unimodular, and
+it has only one Jordan splitting, with the whole localization as constituent of scale $`1`
+({name}`LinearMap.BilinForm.IsModular.eq_ite_of_isJordanSplitting`). Its symbol is then determined
+by $`L` alone, and is Conway and Sloane's $`1_t^{\varepsilon n}` for odd $`L` and
+$`1_{\mathrm{II}}^{\varepsilon n}` for even $`L`:
 
-* the rank `n` of `L` at scale `1`, and nothing at the other scales
-  (`TauCeti.IntegralLattice.twoAdicSymbol_ranks_of_isUnit_determinant`);
-* type I exactly when `L` is odd
-  (`TauCeti.IntegralLattice.mem_twoAdicSymbol_typeI_iff_of_isUnit_determinant`);
-* the sign `ε = χ₈(det L)` (`TauCeti.IntegralLattice.twoAdicSymbol_sign_of_isUnit_determinant`);
-* the oddity `t`, the norm of a characteristic vector of `L` modulo `8`, which is `0` for even
-  `L` (`TauCeti.IntegralLattice.twoAdicSymbol_oddity_of_isUnit_determinant`).
+* the rank $`n` of $`L` at scale $`1`, and nothing at the other scales
+  ({forward}`TauCeti.IntegralLattice.twoAdicSymbol_ranks_of_isUnit_determinant`);
+* type I exactly when $`L` is odd
+  ({forward}`TauCeti.IntegralLattice.mem_twoAdicSymbol_typeI_iff_of_isUnit_determinant`);
+* the sign $`\varepsilon = \chi_8(\det L)`
+  ({forward}`TauCeti.IntegralLattice.twoAdicSymbol_sign_of_isUnit_determinant`);
+* the oddity $`t`, the norm of a characteristic vector of $`L` modulo $`8`, which is $`0` for even
+  $`L` ({forward}`TauCeti.IntegralLattice.twoAdicSymbol_oddity_of_isUnit_determinant`).
 
-For instance `U` has the symbol `1_{II}^{+2}`, since `det U = -1` and `χ₈(-1) = 1`, `E₈` has
-`1_{II}^{+8}`, and the standard lattice `I₈` has `1_0^{+8}`, its characteristic vector
-`(1, …, 1)` having norm `8`.
+For instance $`U` has the symbol $`1_{\mathrm{II}}^{+2}`, since $`\det U = -1` and
+$`\chi_8(-1) = 1`, $`E_8` has $`1_{\mathrm{II}}^{+8}`, and the standard lattice $`I_8` has
+$`1_0^{+8}`, its characteristic vector $`(1, \ldots, 1)` having norm $`8`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.twoAdicSymbol_ranks_of_isUnit_determinant`,
-  `TauCeti.IntegralLattice.mem_twoAdicSymbol_typeI_iff_of_isUnit_determinant`,
-  `TauCeti.IntegralLattice.twoAdicSymbol_sign_of_isUnit_determinant`,
-  `TauCeti.IntegralLattice.twoAdicSymbol_oddity_of_isUnit_determinant`: the symbol of a lattice
-  of odd determinant.
+* {forward}`TauCeti.IntegralLattice.twoAdicSymbol_ranks_of_isUnit_determinant`,
+  {forward}`TauCeti.IntegralLattice.mem_twoAdicSymbol_typeI_iff_of_isUnit_determinant`,
+  {forward}`TauCeti.IntegralLattice.twoAdicSymbol_sign_of_isUnit_determinant`,
+  {forward}`TauCeti.IntegralLattice.twoAdicSymbol_oddity_of_isUnit_determinant`: the symbol of a
+  lattice of odd determinant.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
-* D. Allcock, I. Gal and A. Mark, *The Conway–Sloane calculus for 2-adic lattices*,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
+* D. Allcock, I. Gal and A. Mark, _The Conway–Sloane calculus for 2-adic lattices_,
   L'Enseignement Math. 66 (2020), Theorem 5.1.
 -/
 
@@ -58,7 +64,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : IntegralLattice V}
   {N : ℕ → Submodule ℤ_[2] (L.LocalCarrier 2)}
 
 /-- A Jordan splitting of the dyadic localization of a lattice of odd determinant is the single
-constituent of scale `1`. -/
+constituent of scale $`1`. -/
 private theorem eq_ite_of_isUnit_determinant (hdet : IsUnit (L.determinant : ℤ_[2]))
     (hN : (L.localIntegralForm 2).IsJordanSplitting 2 N) :
     N = fun j ↦ if j = 0 then ⊤ else ⊥ := by
@@ -70,8 +76,8 @@ variable (hdet : IsUnit (L.determinant : ℤ_[2]))
   (hN : (L.localIntegralForm 2).IsJordanSplitting 2 N)
 include hdet hN
 
-/-- **The ranks of the symbol of a lattice of odd determinant.** The whole rank of `L` sits at
-scale `1`. -/
+/-- *The ranks of the symbol of a lattice of odd determinant.* The whole rank of {lean}`L` sits at
+scale $`1`. -/
 theorem twoAdicSymbol_ranks_of_isUnit_determinant :
     (hN.twoAdicSymbol (L.isSymm_localIntegralForm 2)).ranks = Finsupp.single 0 (finrank ℤ L) := by
   have hN' := eq_ite_of_isUnit_determinant hdet hN
@@ -84,8 +90,8 @@ theorem twoAdicSymbol_ranks_of_isUnit_determinant :
   · simp
   · simp [hj, Finsupp.single_eq_of_ne hj]
 
-/-- **The type of the symbol of a lattice of odd determinant.** The only constituent is of type I
-exactly when `L` is odd. -/
+/-- *The type of the symbol of a lattice of odd determinant.* The only constituent is of type I
+exactly when {lean}`L` is odd. -/
 theorem mem_twoAdicSymbol_typeI_iff_of_isUnit_determinant {i : ℕ} :
     i ∈ (hN.twoAdicSymbol (L.isSymm_localIntegralForm 2)).typeI ↔ i = 0 ∧ ¬L.IsEven := by
   have hN' := eq_ite_of_isUnit_determinant hdet hN
@@ -96,8 +102,8 @@ theorem mem_twoAdicSymbol_typeI_iff_of_isUnit_determinant {i : ℕ} :
   · simp [isEven_iff_forall_two_dvd_localIntegralForm_apply_self]
   · simp [hi]
 
-/-- **The sign of the symbol of a lattice of odd determinant** is `χ₈(det L)` at scale `1`, and
-`+1` at the other, empty, scales. The sign is encoded as `true` for `-1`. -/
+/-- *The sign of the symbol of a lattice of odd determinant* is $`\chi_8(\det L)` at scale $`1`, and
+$`+1` at the other, empty, scales. The sign is encoded as {name}`true` for $`-1`. -/
 theorem twoAdicSymbol_sign_of_isUnit_determinant (i : ℕ) :
     (hN.twoAdicSymbol (L.isSymm_localIntegralForm 2)).sign i =
       decide (i = 0 ∧ χ₈ (L.determinant : ZMod (2 ^ 3)) = -1) := by
@@ -117,8 +123,8 @@ theorem twoAdicSymbol_sign_of_isUnit_determinant (i : ℕ) :
     simp
   · simp [hN.constituentSign_of_eq_bot (i := i) (by simp [hN', hi]), hi]
 
-/-- **The oddity of the symbol of a lattice of odd determinant** is the norm of any characteristic
-vector `w` of `L` modulo `8` at scale `1`, and `0` at the other scales. -/
+/-- *The oddity of the symbol of a lattice of odd determinant* is the norm of any characteristic
+vector {lean}`w` of {lean}`L` modulo $`8` at scale $`1`, and $`0` at the other scales. -/
 theorem twoAdicSymbol_oddity_of_isUnit_determinant {w : L} (hw : L.IsCharacteristicVector w)
     (i : ℕ) :
     (hN.twoAdicSymbol (L.isSymm_localIntegralForm 2)).oddity i =

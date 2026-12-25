@@ -9,55 +9,73 @@ public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Conductor
 public import TauCeti.NumberTheory.LFunctions.Grossencharacter.FiniteCharacter
 public import TauCeti.NumberTheory.LFunctions.Grossencharacter.Harmonic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IdealLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke's twisted theta series of a Grossencharacter
 
-Let `χ` be a presentation of an algebraic Hecke character, with finite character `χ_f`, harmonic
-polynomial `N(x ^ p) = χ.harmonicFactor x` and theta constant `ε(χ) = χ.heckeEpsilon`. For a
-fractional ideal `𝔞` and a positive parameter `y`, one per infinite place, Hecke's twisted theta
-series is
+Let $`\chi` be a presentation of an algebraic Hecke character, with finite character $`\chi_f`,
+harmonic polynomial $`N(x^p)` (in Lean,
+{name (full := TauCeti.LFunctions.Grossencharacter.harmonicFactor)}`Grossencharacter.harmonicFactor`
+at $`x`) and theta constant $`\varepsilon(\chi)` (in Lean,
+{name (full := TauCeti.LFunctions.Grossencharacter.heckeEpsilon)}`Grossencharacter.heckeEpsilon`).
+For a fractional ideal $`\mathfrak{a}` and a positive parameter $`y`, one per infinite place,
+Hecke's twisted theta series is
 
-`θ_χ(𝔞, y) = ε(χ) + ∑_{a ∈ 𝔞} χ_f(a) N(a ^ p) exp(-π ∑_w y_w |a_w|²)`,
+$`\theta_\chi(\mathfrak{a}, y) = \varepsilon(\chi) + \sum_{a \in \mathfrak{a}} \chi_f(a) N(a^p) \exp\left(-\pi \sum_w y_w |a_w|^2\right)`,
 
-Neukirch's `θ^p(𝔎, χ_f, z)` of VII §7 on the imaginary axis `z = i y`, with one parameter per
-infinite place. The finite character is that of the primitive presentation, extended to `K` by
-`Grossencharacter.finiteCharacterField`, so the series is a function of the Hecke character alone
-(`Grossencharacter.heckeTheta_congr`). It is the series whose average over a fundamental domain
-for the units is the Mellin kernel of the completed L-function of `χ`.
+Neukirch's $`\theta^p(\mathfrak{K}, \chi_f, z)` of VII §7 on the imaginary axis $`z = i y`, with one
+parameter per infinite place. The finite character is that of the primitive presentation, extended
+to $`K` by
+{name (full := TauCeti.LFunctions.Grossencharacter.finiteCharacterField)}`Grossencharacter.finiteCharacterField`,
+so the series is a function of the Hecke character alone
+({forward (full := TauCeti.LFunctions.Grossencharacter.heckeTheta_congr)}`Grossencharacter.heckeTheta_congr`).
+It is the series whose average over a fundamental domain for the units is the Mellin kernel of the
+completed L-function of $`\chi`.
 
 That average makes sense because of Neukirch VII (8.2): weighted by the archimedean weight
-`N(y ^ (p/2)) = χ.archWeight y`, the series is invariant under the action `y ↦ |u|² y` of a unit
-(`Grossencharacter.archWeight_mul_heckeTheta_unitScale`). Reindexing the sum by `a ↦ u a`
-multiplies it by `(χ_f(u) N(u ^ p))⁻¹`, and on a unit the finite character cancels the signs and
-phases of the harmonic polynomial, `χ_f(u) N(u ^ p) = ∏_w |u_w| ^ P_w`
-(`Grossencharacter.finiteCharacter_mul_harmonicFactor_unit`), which is exactly the factor the
-weight gains. The constant `ε(χ)` does not move, and it is nonzero only when the polynomial is
-constant, where that factor is `1`.
+$`N(y^{p/2})` (in Lean,
+{name (full := TauCeti.LFunctions.Grossencharacter.archWeight)}`Grossencharacter.archWeight` at
+$`y`), the series is invariant under the action $`y \mapsto |u|^2 y` of a unit
+({forward (full := TauCeti.LFunctions.Grossencharacter.archWeight_mul_heckeTheta_unitScale)}`Grossencharacter.archWeight_mul_heckeTheta_unitScale`).
+Reindexing the sum by $`a \mapsto u a` multiplies it by $`(\chi_f(u) N(u^p))^{-1}`, and on a unit
+the finite character cancels the signs and phases of the harmonic polynomial,
+$`\chi_f(u) N(u^p) = \prod_w |u_w|^{P_w}`
+({forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacter_mul_harmonicFactor_unit)}`Grossencharacter.finiteCharacter_mul_harmonicFactor_unit`),
+which is exactly the factor the weight gains. The constant $`\varepsilon(\chi)` does not move, and
+it is nonzero only when the polynomial is constant, where that factor is $`1`.
 
-When the finite conductor is trivial and the polynomial is constant, as for the trivial
-character, the finite character is `1` off `0` and the twisted series is the theta series of the
-ideal lattice (`Grossencharacter.heckeTheta_eq_latticeTheta`).
+When the finite conductor is trivial and the polynomial is constant, as for the trivial character,
+the finite character is $`1` off $`0` and the twisted series is the theta series of the ideal
+lattice
+({forward (full := TauCeti.LFunctions.Grossencharacter.heckeTheta_eq_latticeTheta)}`Grossencharacter.heckeTheta_eq_latticeTheta`).
 
 ## Main definitions
 
-All names are in the namespace `TauCeti.LFunctions.Grossencharacter`.
+All names are in the namespace {name}`TauCeti.LFunctions.Grossencharacter`.
 
-* `heckeTheta`: the twisted theta series `θ_χ(𝔞, y)`.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.heckeTheta)}`heckeTheta`: the twisted theta
+  series $`\theta_{\chi}(\mathfrak{a}, y)`.
 
 ## Main results
 
-* `finiteCharacter_mul_harmonicFactor_unit`: `χ_f(u) N(u ^ p) = ∏_w |u_w| ^ P_w` on a unit.
-* `heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero`:
-  `ε(χ) = χ_f(0 mod 𝔣) N(0 ^ p)`, with the residue character of the primitive presentation.
-* `summable_finiteCharacterField_mul_harmonicFactor_mul_archGaussian`: the series converges
-  absolutely at positive parameters.
-* `archWeight_mul_heckeTheta_unitScale`: Neukirch VII (8.2).
-* `heckeTheta_eq_latticeTheta`: the untwisted case.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.finiteCharacter_mul_harmonicFactor_unit)}`finiteCharacter_mul_harmonicFactor_unit`:
+  $`\chi_f(u) N(u^p) = \prod_w |u_w|^{P_w}` on a unit.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero)}`heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero`:
+  $`\varepsilon(\chi) = \chi_f(0 \bmod \mathfrak{f}) N(0^p)`, with the residue character of the
+  primitive presentation.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.summable_finiteCharacterField_mul_harmonicFactor_mul_archGaussian)}`summable_finiteCharacterField_mul_harmonicFactor_mul_archGaussian`:
+  the series converges absolutely at positive parameters.
+* {forward (full := TauCeti.LFunctions.Grossencharacter.archWeight_mul_heckeTheta_unitScale)}`archWeight_mul_heckeTheta_unitScale`:
+  Neukirch VII (8.2).
+* {forward (full := TauCeti.LFunctions.Grossencharacter.heckeTheta_eq_latticeTheta)}`heckeTheta_eq_latticeTheta`:
+  the untwisted case.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§7–8, (8.2).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§7–8, (8.2).
 -/
 
 public section
@@ -78,11 +96,11 @@ variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
 /-! ### The finite character at units -/
 
-/-- **On a unit the finite character cancels the harmonic polynomial up to absolute values**:
-`χ_f(u) N(u ^ p) = ∏_w |u_w| ^ P_w`. The sign of `u_w ^ ε_w` at a real place and the phase of the
-monomial at a complex place are cancelled by the archimedean value, which is the finite character
-on a unit (`finiteCharacter_unit`). At `u = -1` for the odd character modulo `4∞` both factors
-are `-1`. -/
+/-- *On a unit the finite character cancels the harmonic polynomial up to absolute values*:
+$`\chi_f(u) N(u^p) = \prod_w |u_w|^{P_w}`. The sign of $`u_w^{\varepsilon_w}` at a real place and
+the phase of the monomial at a complex place are cancelled by the archimedean value, which is the
+finite character on a unit ({name}`finiteCharacter_unit`). At $`u = -1` for the odd character modulo
+$`4\infty` both factors are $`-1`. -/
 theorem finiteCharacter_mul_harmonicFactor_unit (χ : Grossencharacter K 𝔪) (u : (𝓞 K)ˣ) :
     χ.finiteCharacter (u : 𝓞 K) * χ.harmonicFactor (mixedEmbedding K (u : K)) =
       ((∏ w : InfinitePlace K,
@@ -92,20 +110,23 @@ theorem finiteCharacter_mul_harmonicFactor_unit (χ : Grossencharacter K 𝔪) (
 
 /-! ### The twisted theta series -/
 
-/-- **Hecke's twisted theta series** `θ_χ(𝔞, y)` of the fractional ideal `𝔞` at the parameter
-`y`, one coordinate per infinite place: the theta constant `ε(χ)` plus the sum over `a ∈ 𝔞` of
-`χ_f(a) N(a ^ p) exp(-π ∑_w y_w |a_w|²)`. This is Neukirch's `θ^p(𝔎, χ_f, z)` (VII §7) at
-`z = i y`. The finite character `χ_f` is that of the primitive presentation `χ.primitive`, read on
-`K` by `finiteCharacterField`, so it vanishes at `0` and at every element that is not a unit at
-some prime dividing the finite conductor. The series converges absolutely when every coordinate of
-`y` is positive (`summable_finiteCharacterField_mul_harmonicFactor_mul_archGaussian`). -/
+/-- *Hecke's twisted theta series* $`\theta_{\chi}(\mathfrak{a}, y)` of the fractional ideal
+$`\mathfrak{a}` at the parameter {lean}`y`, one coordinate per infinite place: the theta constant
+$`\varepsilon(\chi)` plus the sum over $`a \in \mathfrak{a}` of
+$`\chi_f(a) N(a^p) \exp\left(-\pi \sum_w y_w |a_w|^2\right)`. This is Neukirch's
+$`\theta^p(\mathfrak{K}, \chi_f, z)` (VII §7) at $`z = i y`. The finite character $`\chi_f` is that
+of the primitive presentation {lean}`χ.primitive`, read on {lean}`K` by
+{name}`finiteCharacterField`, so it vanishes at $`0` and at every element that is not a unit at some
+prime dividing the finite conductor. The series converges absolutely when every coordinate of
+{lean}`y` is positive
+({forward}`summable_finiteCharacterField_mul_harmonicFactor_mul_archGaussian`). -/
 def heckeTheta (χ : Grossencharacter K 𝔪) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (y : realSpace K) :
     ℂ :=
   χ.heckeEpsilon + ∑' a : (I : Submodule (𝓞 K) K),
     χ.primitive.finiteCharacterField a * χ.harmonicFactor (mixedEmbedding K a) *
       archGaussian y (mixedEmbedding K a)
 
-/-- The defining formula of `Grossencharacter.heckeTheta`. -/
+/-- The defining formula of {name}`Grossencharacter.heckeTheta`. -/
 theorem heckeTheta_def (χ : Grossencharacter K 𝔪) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (y : realSpace K) :
     χ.heckeTheta I y = χ.heckeEpsilon + ∑' a : (I : Submodule (𝓞 K) K),
@@ -113,10 +134,12 @@ theorem heckeTheta_def (χ : Grossencharacter K 𝔪) (I : (FractionalIdeal (�
         archGaussian y (mixedEmbedding K a) :=
   (rfl)
 
-/-- **The theta constant is the residue character at `0` times the harmonic polynomial at `0`**:
-`ε(χ) = χ_f(0 mod 𝔣) N(0 ^ p)`, with `χ_f` the residue character of the primitive presentation.
-The class of `0` is a unit of `𝓞 K ⧸ 𝔣` exactly when `𝔣 = 𝓞 K`, and the polynomial is nonzero at
-`0` exactly when it is constant. -/
+/-- *The theta constant is the residue character at $`0` times the harmonic polynomial at $`0`*:
+$`\varepsilon(\chi) = \chi_f(0 \bmod \mathfrak{f}) N(0^p)`, with $`\chi_f` the residue character of
+the primitive presentation. The class of $`0` is a unit of $`\mathcal{O} K / \mathfrak{f}` exactly
+when $`\mathfrak{f} = \mathcal{O} K`, and the polynomial is nonzero at $`0` exactly when it is
+constant.
+-/
 theorem heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero
     (χ : Grossencharacter K 𝔪) :
     χ.heckeEpsilon = χ.primitive.residueCharacter 0 * χ.harmonicFactor 0 := by
@@ -129,9 +152,9 @@ theorem heckeEpsilon_eq_primitive_residueCharacter_zero_mul_harmonicFactor_zero
     rw [MulChar.map_nonunit _ not_isUnit_zero, zero_mul]
     simp_all
 
-/-- On an algebraic integer `a`, the coefficient of the twisted theta series, completed by the
-theta constant at `a = 0`, is the residue character of `a` (that of the primitive presentation)
-times the harmonic polynomial. -/
+/-- On an algebraic integer {lean}`a`, the coefficient of the twisted theta series, completed by the
+theta constant at $`a = 0`, is the residue character of {lean}`a` (that of the primitive
+presentation) times the harmonic polynomial. -/
 theorem primitive_finiteCharacterField_mul_harmonicFactor_add_ite (χ : Grossencharacter K 𝔪)
     (a : 𝓞 K) [Decidable (a = 0)] :
     χ.primitive.finiteCharacterField (algebraMap (𝓞 K) K a) *
@@ -146,9 +169,9 @@ theorem primitive_finiteCharacterField_mul_harmonicFactor_add_ite (χ : Grossenc
   · rw [ite_eq_right ha, add_zero, finiteCharacterField_algebraMap,
       χ.primitive.finiteCharacter_eq_residueCharacter ha]
 
-/-- **The twisted theta series converges absolutely** at every parameter with positive
+/-- *The twisted theta series converges absolutely* at every parameter with positive
 coordinates: its terms are dominated by the harmonic Gaussian on the ideal lattice, since the
-finite character has values of norm at most `1`. -/
+finite character has values of norm at most $`1`. -/
 theorem summable_finiteCharacterField_mul_harmonicFactor_mul_archGaussian
     (χ : Grossencharacter K 𝔪) (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {y : realSpace K}
     (hy : ∀ w, 0 < y w) :
@@ -234,7 +257,7 @@ theorem exists_norm_archWeight_mul_heckeTheta_sub_le (χ : Grossencharacter K �
     _ ≤ _ := (mul_le_of_le_one_left (norm_nonneg _)
       (χ.primitive.norm_finiteCharacterField_le _)).trans (hbound y hy (mixedEmbedding K x))
 
-/-- **The twisted theta series depends only on the Hecke character**, not on the presentation
+/-- *The twisted theta series depends only on the Hecke character*, not on the presentation
 modulus. -/
 theorem heckeTheta_congr {χ : Grossencharacter K 𝔪} {ψ : Grossencharacter K 𝔫}
     (h : χ.toHeckeCharacter = ψ.toHeckeCharacter) : χ.heckeTheta = ψ.heckeTheta := by
@@ -251,11 +274,11 @@ theorem heckeTheta_primitive (χ : Grossencharacter K 𝔪) : χ.primitive.hecke
 
 /-! ### Unit invariance, Neukirch VII (8.2) -/
 
-/-- **Reindexing the twisted theta series by a unit.** Moving a unit `u` from the parameter to
-the lattice point multiplies the nonconstant part of the series by `(χ_f(u) N(u ^ p))⁻¹`, that is,
-by `∏_w |u_w| ^ (-P_w)` (`finiteCharacter_mul_harmonicFactor_unit`):
-`∏_w |u_w| ^ P_w (θ_χ(𝔞, |u|² y) - ε(χ)) = θ_χ(𝔞, y) - ε(χ)`. No positivity of `y` is needed:
-the reindexing is a bijection of the lattice points. -/
+/-- *Reindexing the twisted theta series by a unit.* Moving a unit {lean}`u` from the parameter to
+the lattice point multiplies the nonconstant part of the series by $`(\chi_f(u) N(u^p))^{-1}`, that
+is, by $`\prod_w |u_w|^{-P_w}` ({name}`finiteCharacter_mul_harmonicFactor_unit`):
+$`\prod_w |u_w|^{P_w} (\theta_\chi(\mathfrak{a}, |u|^2 y) - \varepsilon(\chi)) = \theta_\chi(\mathfrak{a}, y) - \varepsilon(\chi)`.
+No positivity of {lean}`y` is needed: the reindexing is a bijection of the lattice points. -/
 theorem prod_mul_heckeTheta_unitScale_sub_heckeEpsilon (χ : Grossencharacter K 𝔪)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (u : (𝓞 K)ˣ) (y : realSpace K) :
     ((∏ w : InfinitePlace K,
@@ -286,11 +309,12 @@ theorem prod_mul_heckeTheta_unitScale_sub_heckeEpsilon (χ : Grossencharacter K 
   rw [he, map_mul, χ.harmonicFactor_mul, hmul, ← unitSMul_smul, archGaussian_unit_smul, ← hu]
   ring
 
-/-- **Neukirch VII (8.2): the weighted twisted theta series is invariant under the units.**
-For every unit `u`, `N((|u|² y) ^ (p/2)) θ_χ(𝔞, |u|² y) = N(y ^ (p/2)) θ_χ(𝔞, y)`: the weight
-gains the factor `∏_w |u_w| ^ P_w` (`archWeight_unitScale`) that the reindexed series loses
-(`prod_mul_heckeTheta_unitScale_sub_heckeEpsilon`), and the constant `ε(χ)` is nonzero only when
-every `P_w` vanishes. -/
+/-- *Neukirch VII (8.2): the weighted twisted theta series is invariant under the units.* For every
+unit {lean}`u`,
+$`N((|u|^2 y)^{p/2}) \theta_\chi(\mathfrak{a}, |u|^2 y) = N(y^{p/2}) \theta_\chi(\mathfrak{a}, y)`:
+the weight gains the factor $`\prod_w |u_w|^{P_w}` ({name}`archWeight_unitScale`) that the reindexed
+series loses ({name}`prod_mul_heckeTheta_unitScale_sub_heckeEpsilon`), and the constant
+$`\varepsilon(\chi)` is nonzero only when every $`P_w` vanishes. -/
 theorem archWeight_mul_heckeTheta_unitScale (χ : Grossencharacter K 𝔪)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (u : (𝓞 K)ˣ) (y : realSpace K) :
     (χ.archWeight (unitScale u y) : ℂ) * χ.heckeTheta I (unitScale u y) =
@@ -310,12 +334,13 @@ theorem archWeight_mul_heckeTheta_unitScale (χ : Grossencharacter K 𝔪)
 
 /-! ### The untwisted case -/
 
-/-- **With trivial finite conductor and constant harmonic polynomial, the twisted theta series is
-the theta series of the ideal lattice**: then `ε(χ) = 1`, the polynomial is `1`, and the finite
-character is `1` at every nonzero element. This covers the trivial character, whose twisted theta
-series is Hecke's theta series of `𝔞`, and the odd norm powers of `ℚ`, which have presentation
-conductor `∞` and the same series. The positivity of `y` is needed: at `y = 0` the theta series of
-the lattice is `0`, by the convention for nonsummable series, while the twisted series is `1`. -/
+/-- *With trivial finite conductor and constant harmonic polynomial, the twisted theta series is the
+theta series of the ideal lattice*: then $`\varepsilon(\chi) = 1`, the polynomial is $`1`, and the
+finite character is $`1` at every nonzero element. This covers the trivial character, whose twisted
+theta series is Hecke's theta series of $`\mathfrak{a}`, and the odd norm powers of $`\mathbb{Q}`,
+which have presentation conductor $`\infty` and the same series. The positivity of {lean}`y` is
+needed: at $`y = 0` the theta series of the lattice is $`0`, by the convention for nonsummable
+series, while the twisted series is $`1`. -/
 theorem heckeTheta_eq_latticeTheta (χ : Grossencharacter K 𝔪) (hχ : χ.heckeEpsilon = 1)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {y : realSpace K} (hy : ∀ w, 0 < y w) :
     χ.heckeTheta I y = latticeTheta (idealLattice K I) y := by

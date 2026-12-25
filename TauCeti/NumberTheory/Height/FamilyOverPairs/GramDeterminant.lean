@@ -9,15 +9,19 @@ public import TauCeti.NumberTheory.GeometryOfNumbers.Covolume.Basic
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
 import TauCeti.NumberTheory.Height.FamilyOverPairs.ProductFormula
 
+set_option doc.verso true
+
 /-!
 # The product formula for covolume bounds
 
-A `PrimePadicIso.HeightLe` bound on a nonzero Gram determinant gives a lower bound on any
-logarithmic squared-covolume budget for the same family. In particular, the bound applies to
-a basis completed by adding short vectors once its full covolume is bounded.
+A {name (full := TauCeti.PrimePadicIso.HeightLe)}`PrimePadicIso.HeightLe` bound on a nonzero Gram
+determinant gives a lower bound on any logarithmic squared-covolume budget for the same family. In
+particular, the bound applies to a basis completed by adding short vectors once its full covolume is
+bounded.
 
-This is the product-formula step of `New.TwistedLattice.covolume_add_index_nonneg` in
-[`New/Reduction/Lattices/TwistedLattice.lean`][short-proof] of lsernau/grh-lean.
+This is the product-formula step of the source's lemma that the twisted lattice's covolume plus
+index is nonnegative in the file [New/Reduction/Lattices/TwistedLattice.lean][short-proof] of
+lsernau/grh-lean.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean
 -/

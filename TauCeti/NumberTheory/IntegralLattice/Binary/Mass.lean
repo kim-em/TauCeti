@@ -9,44 +9,49 @@ public import TauCeti.NumberTheory.IntegralLattice.Binary.ClassNumber
 public import TauCeti.NumberTheory.IntegralLattice.Binary.Genus
 public import TauCeti.NumberTheory.IntegralLattice.Binary.NormOne
 public import TauCeti.NumberTheory.IntegralLattice.Mass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of a definite binary genus
 
-Let `L` be a rank-two lattice of negative primitive discriminant `Δ`, that is, a positive or
-negative definite binary lattice, and let `w = #𝒪(L)ˣ` be the number of units of its quadratic
-order `𝒪(L) = ℤ[(Δ + √Δ)/2]`: `6` for `Δ = -3`, `4` for `Δ = -4` and `2` otherwise. Every lattice
-`M` of the genus of `L` has the same primitive discriminant, hence `|SO(M)| = w`, so the proper
-mass of the genus is
+Let $`L` be a rank-two lattice of negative primitive discriminant $`\Delta`, that is, a positive or
+negative definite binary lattice, and let $`w = \#\mathcal{O}(L)^\times` be the number of units of
+its quadratic order $`\mathcal{O}(L) = \mathbb{Z}[(\Delta + \sqrt{\Delta})/2]`: $`6` for
+$`\Delta = -3`, $`4` for $`\Delta = -4` and $`2` otherwise. Every lattice $`M` of the genus of $`L`
+has the same primitive discriminant, hence $`|\operatorname{SO}(M)| = w`, so the proper mass of the
+genus is
 
-  `m⁺(L) = h⁺(L) / w`,
+  $`m^+(L) = h^+(L) / w`,
 
-where `h⁺(L)` is the proper class number. As `m⁺ = 2m` in positive rank, the mass is
+where $`h^+(L)` is the proper class number. As $`m^+ = 2m` in positive rank, the mass is
 
-  `m(L) = h⁺(L) / (2w)`.
+  $`m(L) = h^+(L) / (2w)`.
 
-It is the proper class number, not the class number `h(L)`, that enters the mass, because `|O(M)|`
-is not constant on the genus: it is `2w` when `M` has an improper automorphism and `w` otherwise.
-Writing `a` for the number of classes of the first kind, `h⁺ + a = 2h`
-(`TauCeti.IntegralLattice.properClassNumber_add_card_eq_two_mul_classNumber`), and the mass does
-not depend on `a`. For example, the genus of the lattice `!![4, 1; 1, 6]` of determinant `23` has
-`Δ = -23`, `w = 2`, `h⁺ = 3` and `a = 1`, so `h = 2` and its mass is `3/4 = h⁺/(2w)` rather than
-`h/(2w) = 1/2` (`TauCeti.IntegralLattice.mass_binaryDeterminant23`).
+It is the proper class number, not the class number $`h(L)`, that enters the mass, because $`|O(M)|`
+is not constant on the genus: it is $`2w` when $`M` has an improper automorphism and $`w` otherwise.
+Writing $`a` for the number of classes of the first kind, $`h^+ + a = 2h`
+({name}`TauCeti.IntegralLattice.properClassNumber_add_card_eq_two_mul_classNumber`), and the mass
+does not depend on $`a`. For example, the genus of the lattice {lean}`!![4, 1; 1, 6]` of determinant
+$`23` has $`\Delta = -23`, $`w = 2`, $`h^+ = 3` and $`a = 1`, so $`h = 2` and its mass is
+$`3/4 = h^+/(2w)` rather than $`h/(2w) = 1/2`
+({name (scope := "TauCeti.NumberTheory.IntegralLattice.Binary.Determinant23.Genus")}`TauCeti.IntegralLattice.mass_binaryDeterminant23`).
 
 ## Main results
 
-* `TauCeti.IntegralLattice.SameGenus.natCard_specialOrthogonalGroup_eq_of_binaryDiscriminant_neg`:
-  in a genus of negative primitive discriminant, every special orthogonal group has `w` elements.
-* `TauCeti.IntegralLattice.properMass_eq_properClassNumber_div_of_binaryDiscriminant_neg`:
-  `m⁺ = h⁺ / w`.
-* `TauCeti.IntegralLattice.mass_eq_properClassNumber_div_of_binaryDiscriminant_neg`:
-  `m = h⁺ / (2w)`.
+* {forward}`TauCeti.IntegralLattice.SameGenus.natCard_specialOrthogonalGroup_eq_of_binaryDiscriminant_neg`:
+  in a genus of negative primitive discriminant, every special orthogonal group has $`w` elements.
+* {forward}`TauCeti.IntegralLattice.properMass_eq_properClassNumber_div_of_binaryDiscriminant_neg`:
+  $`m^+ = h^+ / w`.
+* {forward}`TauCeti.IntegralLattice.mass_eq_properClassNumber_div_of_binaryDiscriminant_neg`:
+  $`m = h^+ / (2w)`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*,
+* J. H. Conway and N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_,
   Proc. R. Soc. Lond. A 419 (1988), §2, equation (1), for the mass and the proper mass.
-* D. A. Cox, *Primes of the Form x² + ny²*, §2 and §7, for proper classes of binary forms and
+* D. A. Cox, _Primes of the Form x² + ny²_, §2 and §7, for proper classes of binary forms and
   the units of quadratic orders.
 -/
 
@@ -60,7 +65,7 @@ variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module 
   {L : IntegralLattice V} (hV : finrank ℚ V = 2)
 
 /-- In a genus of negative primitive discriminant, every lattice has as many proper isometries as
-there are units in the quadratic order of `L`. -/
+there are units in the quadratic order of {lean}`L`. -/
 theorem SameGenus.natCard_specialOrthogonalGroup_eq_of_binaryDiscriminant_neg
     {M : IntegralLattice W} (h : L.SameGenus M) (hneg : L.binaryDiscriminant hV < 0) :
     Nat.card (specialOrthogonalGroup M) = Nat.card (L.binaryOrder hV)ˣ := by
@@ -71,9 +76,9 @@ theorem SameGenus.natCard_specialOrthogonalGroup_eq_of_binaryDiscriminant_neg
     binaryOrder_def, QuadraticOrder.card_units_of_neg _ _ (hΔ ▸ hneg),
     QuadraticOrder.card_units_of_neg _ _ hneg, hΔ]
 
-/-- **The proper mass of a definite binary genus.** For a rank-two lattice of negative primitive
-discriminant, `m⁺ = h⁺ / w`, where `h⁺` is the proper class number and `w` the number of units of
-the quadratic order of `L`. -/
+/-- *The proper mass of a definite binary genus.* For a rank-two lattice of negative primitive
+discriminant, $`m^+ = h^+ / w`, where $`h^+` is the proper class number and $`w` the number of units
+of the quadratic order of {lean}`L`. -/
 theorem properMass_eq_properClassNumber_div_of_binaryDiscriminant_neg
     (hneg : L.binaryDiscriminant hV < 0) :
     L.properMass = L.properClassNumber / Nat.card (L.binaryOrder hV)ˣ := by
@@ -89,9 +94,9 @@ theorem properMass_eq_properClassNumber_div_of_binaryDiscriminant_neg
     Finset.sum_const, nsmul_eq_mul, properClassNumber_def, Nat.card_coe_set_eq,
     Set.ncard_eq_toFinset_card _ hfin, div_eq_mul_inv]
 
-/-- **The mass of a definite binary genus.** For a rank-two lattice of negative primitive
-discriminant, `m = h⁺ / (2w)`, where `h⁺` is the proper class number and `w` the number of units of
-the quadratic order of `L`. -/
+/-- *The mass of a definite binary genus.* For a rank-two lattice of negative primitive
+discriminant, $`m = h^+ / (2w)`, where $`h^+` is the proper class number and $`w` the number of
+units of the quadratic order of {lean}`L`. -/
 theorem mass_eq_properClassNumber_div_of_binaryDiscriminant_neg
     (hneg : L.binaryDiscriminant hV < 0) :
     L.mass = L.properClassNumber / (2 * Nat.card (L.binaryOrder hV)ˣ) := by

@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LFunctions.Data.Growth
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 
+set_option doc.verso true
+
 /-!
 # Analytic L-function data for Dedekind zeta
 
@@ -19,9 +21,10 @@ root number one and simple poles of the completion at zero and one. The card exp
 continued Dedekind zeta function to the general theory of completed L-functions, including
 pole clearing and the functional equation.
 
-The completion and functional equation are those of Neukirch, *Algebraic Number Theory*,
-Chapter VII, §5, formalized here in `TauCeti.LFunctions.completedDedekindZeta`.
-The card follows the interface of `TauCeti.LFunctions.riemannZetaData`.
+The completion and functional equation are those of Neukirch, _Algebraic Number Theory_, Chapter
+VII, §5, formalized here in {name}`TauCeti.LFunctions.completedDedekindZeta`. The card follows the
+interface of
+{name (scope := "TauCeti.NumberTheory.LFunctions.Data.RiemannZeta")}`TauCeti.LFunctions.riemannZetaData`.
 -/
 
 public section
@@ -34,7 +37,7 @@ namespace TauCeti.LFunctions
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- The Dedekind zeta card of a number field, with the coefficients of Mathlib's
-`NumberField.dedekindZeta` and the meromorphic-normal-form completion. -/
+{name}`NumberField.dedekindZeta` and the meromorphic-normal-form completion. -/
 noncomputable def dedekindZetaData : AnalyticLFunctionData where
   coeff n := dedekindZetaCoeff K n
   conductor := ⟨(discr K).natAbs, Int.natAbs_pos.mpr (discr_ne_zero K)⟩
@@ -44,7 +47,7 @@ noncomputable def dedekindZetaData : AnalyticLFunctionData where
   completed := completedDedekindZeta K
   polarOrder := Finsupp.single 0 1 + Finsupp.single 1 1
 
-/-- The coefficient at `n` counts integral ideals of absolute norm `n`. -/
+/-- The coefficient at {lean}`n` counts integral ideals of absolute norm {lean}`n`. -/
 @[simp] theorem dedekindZetaData_coeff (n : ℕ) :
     (dedekindZetaData K).coeff n = (dedekindZetaCoeff K n : ℂ) := (rfl)
 
@@ -75,7 +78,8 @@ noncomputable def dedekindZetaData : AnalyticLFunctionData where
 @[simp] theorem dedekindZetaData_degree : (dedekindZetaData K).degree = Module.finrank ℚ K := by
   simpa [AnalyticLFunctionData.degree_def] using card_add_two_mul_card_eq_rank K
 
-/-- The archimedean factor has one `Γ_ℝ` per real place and one `Γ_ℂ` per complex place. -/
+/-- The archimedean factor has one $`\Gamma_{\mathbb{R}}` per real place and one
+$`\Gamma_{\mathbb{C}}` per complex place. -/
 @[simp] theorem dedekindZetaData_gammaFactor (s : ℂ) :
     (dedekindZetaData K).gammaFactor s =
       Gammaℝ s ^ nrRealPlaces K * Gammaℂ s ^ nrComplexPlaces K := by
@@ -88,7 +92,7 @@ theorem dedekindZetaData_hasAverageCoefficientGrowth :
     funext (dedekindZetaData_coeff K), abscissaOfAbsConv_dedekindZetaCoeff]
 
 /-- The completed Dedekind zeta function agrees with the completed Dirichlet series on
-`Re s > 1`. -/
+$`\operatorname{Re} s > 1`. -/
 theorem dedekindZetaData_hasDirichletAgreement : (dedekindZetaData K).HasDirichletAgreement where
   coeff_one := by simp
   degree_pos := by simpa only [dedekindZetaData_degree] using Module.finrank_pos (R := ℚ) (M := K)
@@ -123,7 +127,7 @@ theorem dedekindZetaData_hasMeromorphicContinuation :
   · simp [Finsupp.single_apply,
       map_eq_one_iff _ (starRingEnd ℂ).injective]
 
-/-- The completed card satisfies `Λ(s) = Λ(1 - s)`, with root number one. -/
+/-- The completed card satisfies $`\Lambda(s) = \Lambda(1 - s)`, with root number one. -/
 theorem dedekindZetaData_hasFunctionalEquation : (dedekindZetaData K).HasFunctionalEquation where
   norm_rootNumber := by simp
   polarOrder_one_sub_conj s := by

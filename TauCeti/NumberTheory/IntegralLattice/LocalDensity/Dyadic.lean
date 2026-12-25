@@ -8,21 +8,23 @@ module
 public import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Smul
 import Mathlib.LinearAlgebra.Matrix.Unique
 
+set_option doc.verso true
+
 /-!
 # Dyadic local densities in rank one and for the hyperbolic plane
 
-The bilinear congruence count gives density `4` for both the rank-one unit form and the
-hyperbolic plane over `ℤ_[2]`. Rescaling the rank-one unit form by a nonzero `a` gives density
-`4 * 2 ^ a.valuation`, in particular density `8` for `⟨2⟩`.
+The bilinear congruence count gives density $`4` for both the rank-one unit form and the hyperbolic
+plane over {lean}`ℤ_[2]`. Rescaling the rank-one unit form by a nonzero $`a` gives density
+{forward_lean}`4 * 2 ^ (a : ℤ_[2]).valuation`, in particular density $`8` for $`\langle2\rangle`.
 
 These values distinguish the bilinear congruence count from the count for the half-norm
-quadratic form: for the hyperbolic plane the latter has density `1`, not `4`.
-The calculations use exact counts modulo `8` followed by stabilization, without an integral
+quadratic form: for the hyperbolic plane the latter has density $`1`, not $`4`.
+The calculations use exact counts modulo $`8` followed by stabilization, without an integral
 orthogonal group scheme or a smoothness assumption.
 
 ## References
 
-* S. Cho, *Group schemes and local densities of quadratic lattices in residue characteristic 2*,
+* S. Cho, _Group schemes and local densities of quadratic lattices in residue characteristic 2_,
   Compositio Math. 151 (2015), 793–827, Lemma 5.1 and Theorem 5.2, for the dyadic normalization.
 -/
 
@@ -48,7 +50,7 @@ private theorem localDensityCount_one_fin_one_two_eq_density {r : ℕ} (hr : 3 �
     (A := (1 : Matrix (Fin 1) (Fin 1) ℤ_[2])) (by simp) (e := 1) (by simp) (r := r)
     (by omega)
 
-/-- **The dyadic rank-one unit form has bilinear local density `4`.** -/
+/-- *The dyadic rank-one unit form has bilinear local density $`4`.* -/
 @[simp] theorem localDensity_one_fin_one_two :
     (1 : Matrix (Fin 1) (Fin 1) ℤ_[2]).localDensity = 4 := by
   have h := localDensityCount_one_fin_one_two_eq_density (r := 3) (by omega)
@@ -94,8 +96,8 @@ private theorem localDensityCount_hyperbolicPlane_two_div_eq_density {r : ℕ} (
   simpa using localDensityCount_div_pow_of_dvd hs (e := 1)
     (by simp [det_fin_two]) (r := r) (by omega)
 
-/-- **The dyadic hyperbolic plane has bilinear local density `4`.** In particular it does not
-have the density `1` of the congruence count for its half-norm quadratic form. -/
+/-- *The dyadic hyperbolic plane has bilinear local density $`4`.* In particular it does not
+have the density $`1` of the congruence count for its half-norm quadratic form. -/
 @[simp] theorem localDensity_hyperbolicPlane_two :
     (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℤ_[2]).localDensity = 4 := by
   have h := localDensityCount_hyperbolicPlane_two_div_eq_density (r := 3) (by omega)
@@ -108,15 +110,15 @@ have the density `1` of the congruence count for its half-norm quadratic form. -
   norm_num [hc] at h
   exact h.symm
 
-/-- **Every nonzero dyadic rank-one form has density `4 · 2^k`**, where `k` is the valuation
+/-- *Every nonzero dyadic rank-one form has density $`4 \cdot 2^k`*, where $`k` is the valuation
 of its coefficient. The unit part of that coefficient does not affect the count. -/
 theorem localDensity_smul_one_fin_one_two {a : ℤ_[2]} (ha : a ≠ 0) :
     (a • (1 : Matrix (Fin 1) (Fin 1) ℤ_[2])).localDensity = (2 : ℚ) ^ a.valuation * 4 := by
   simpa [localDensity_one_fin_one_two] using
     localDensity_smul ha (A := (1 : Matrix (Fin 1) (Fin 1) ℤ_[2])) (by simp) (by simp)
 
-/-- **The rank-one dyadic congruence count stabilizes to `4 · 2^k`.** For a coefficient of
-valuation `k`, the formula holds at every level `r + k` with `r ≥ 3`. -/
+/-- *The rank-one dyadic congruence count stabilizes to $`4 \cdot 2^k`.* For a coefficient of
+valuation $`k`, the formula holds at every level $`r + k` with $`r \ge 3`. -/
 theorem localDensityCount_smul_one_fin_one_two {a : ℤ_[2]} (ha : a ≠ 0) {r : ℕ}
     (hr : 3 ≤ r) :
     (a • (1 : Matrix (Fin 1) (Fin 1) ℤ_[2])).localDensityCount (r + a.valuation) =
@@ -127,15 +129,15 @@ theorem localDensityCount_smul_one_fin_one_two {a : ℤ_[2]} (ha : a ≠ 0) {r :
     exact_mod_cast h
   simpa [hc] using localDensityCount_smul ha (1 : Matrix (Fin 1) (Fin 1) ℤ_[2]) r
 
-/-- **The scale-two rank-one form has bilinear local density `8`.** -/
+/-- *The scale-two rank-one form has bilinear local density $`8`.* -/
 @[simp] theorem localDensity_two_smul_one_fin_one :
     ((2 : ℤ_[2]) • (1 : Matrix (Fin 1) (Fin 1) ℤ_[2])).localDensity = 8 := by
   have hv : (2 : ℤ_[2]).valuation = 1 := PadicInt.valuation_p
   rw [localDensity_smul_one_fin_one_two (by norm_num), hv]
   norm_num
 
-/-- **The stabilized dyadic hyperbolic count is `2^(r+2)`.** This counts bilinear
-isometries modulo `2^r`, including all lifts that need not preserve the half-norm modulo `2^r`. -/
+/-- *The stabilized dyadic hyperbolic count is $`2^{r+2}`.* This counts bilinear
+isometries modulo $`2^r`, including all lifts that need not preserve the half-norm modulo $`2^r`. -/
 theorem localDensityCount_hyperbolicPlane_two {r : ℕ} (hr : 3 ≤ r) :
     (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℤ_[2]).localDensityCount r = 2 ^ (r + 2) := by
   have h := localDensityCount_hyperbolicPlane_two_div_eq_density hr

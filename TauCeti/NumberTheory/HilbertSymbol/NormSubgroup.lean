@@ -13,35 +13,38 @@ public import TauCeti.NumberTheory.HilbertSymbol.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic norm subgroup
 
-For `a : R` over a commutative ring `R`, this file packages the unit norms from the quadratic
-algebra `R[√a] = QuadraticAlgebra R a 0` as a subgroup of `Rˣ`. Over a field the norm-equation
-Hilbert symbol is exactly the sign indicator of this subgroup.
+For $`a : R` over a commutative ring $`R`, this file packages the unit norms from the quadratic
+algebra $`R[\sqrt{a}]` = {forward_lean}`QuadraticAlgebra R a 0` as a subgroup of $`R^x`. Over a
+field the norm-equation Hilbert symbol is exactly the sign indicator of this subgroup.
 
 This separates the ring-generic group theory from the arithmetic input used over a
 nonarchimedean local field. Once the quadratic norm subgroup is known to have index two, its
 sign indicator is multiplicative, which is the group-theoretic step in the
-bimultiplicativity of the local Hilbert symbol, and it takes the value `-1` off the subgroup,
+bimultiplicativity of the local Hilbert symbol, and it takes the value $`-1` off the subgroup,
 which is the group-theoretic step in the nondegeneracy of that symbol.
 
-The diagonal entry of the symbol, `TauCeti.hilbertSymbol_self`, needs no arithmetic input at
-all: it is the case `b = 1` of `TauCeti.hilbertSymbol_self_mul`.
+The diagonal entry of the symbol, {forward}`TauCeti.hilbertSymbol_self`, needs no arithmetic input
+at all: it is the case $`b = 1` of {name}`TauCeti.hilbertSymbol_self_mul`.
 
-The subgroup contains every square and, when `a` is a unit, `-a`, the norm of the square-root
-generator; when `2` is invertible and `a` is a square unit, it is the whole unit group
-(`TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`). Thus its index may be computed in the
-square-class group, as in O'Meara, *Introduction to Quadratic Forms*, §63A.
+The subgroup contains every square and, when $`a` is a unit, $`-a`, the norm of the square-root
+generator; when $`2` is invertible and $`a` is a square unit, it is the whole unit group
+({forward}`TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`). Thus its index may be computed in the
+square-class group, as in O'Meara, _Introduction to Quadratic Forms_, §63A.
 
-The unit values of a binary diagonal form `⟨a, b⟩` are the coset `a N` of the norm subgroup `N`
-of its discriminant algebra `R[√(-a b)]`
-(`TauCeti.mem_unitValueSet_binary_iff_mul_mem_quadraticNormSubgroup`); this is how the norm
+The unit values of a binary diagonal form $`\langle a, b\rangle` are the coset $`a N` of the norm
+subgroup $`N` of its discriminant algebra $`R[\sqrt{-a b}]`
+({forward}`TauCeti.mem_unitValueSet_binary_iff_mul_mem_quadraticNormSubgroup`); this is how the norm
 subgroup computes the spinor norms of binary forms. In particular the unit values of the norm form
-`⟨1, -b⟩` of the quadratic algebra `K[√b]` are the units `c` with `(b, c) = 1`
-(`TauCeti.mem_unitValueSet_binary_one_neg_iff_hilbertSymbol_eq_one`); this algebra is the field
-`K(√b)` only when `b` is not a square.
+$`\langle1, -b\rangle` of the quadratic algebra $`K[\sqrt{b}]` are the units $`c` with $`(b, c) = 1`
+({forward}`TauCeti.mem_unitValueSet_binary_one_neg_iff_hilbertSymbol_eq_one`); this algebra is the
+field $`K(\sqrt{b})` only when $`b` is not a square.
 -/
 
 public section
@@ -53,7 +56,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The norm on the units of the quadratic algebra `R[√a]`, with values in `Rˣ`. -/
+/-- The norm on the units of the quadratic algebra $`R[\sqrt{a}]`, with values in $`R^x`. -/
 noncomputable def quadraticNormHom (a : R) :
     (QuadraticAlgebra R a 0)ˣ →* Rˣ :=
   Units.map (QuadraticAlgebra.norm (R := R) (a := a) (b := 0))
@@ -65,7 +68,7 @@ theorem quadraticNormHom_apply (a : R) (z : (QuadraticAlgebra R a 0)ˣ) :
       (z : QuadraticAlgebra R a 0).norm :=
   by simp [quadraticNormHom]
 
-/-- The subgroup of `Rˣ` consisting of unit norms from `R[√a]`. -/
+/-- The subgroup of $`R^x` consisting of unit norms from $`R[\sqrt{a}]`. -/
 noncomputable def quadraticNormSubgroup (a : R) : Subgroup Rˣ :=
   (quadraticNormHom a).range
 
@@ -88,7 +91,7 @@ theorem mem_quadraticNormSubgroup_iff (a : R) (b : Rˣ) :
     refine ⟨z, Units.ext ?_⟩
     exact (quadraticNormHom_apply a z).trans hz
 
-/-- An element of `R[√a]` whose norm is a unit already witnesses membership in the quadratic
+/-- An element of $`R[\sqrt{a}]` whose norm is a unit already witnesses membership in the quadratic
 norm subgroup, so no unit hypothesis on the witness is needed. -/
 theorem mem_quadraticNormSubgroup_iff_exists_norm_eq (a : R) (b : Rˣ) :
     b ∈ quadraticNormSubgroup a ↔ ∃ z : QuadraticAlgebra R a 0, z.norm = b := by
@@ -120,7 +123,7 @@ theorem finiteIndex_quadraticNormSubgroup (a : R) [(Subgroup.square Rˣ).FiniteI
     (quadraticNormSubgroup a).FiniteIndex :=
   Subgroup.finiteIndex_of_le (square_le_quadraticNormSubgroup a)
 
-/-- A unit equal to `ξ² - a` is a norm from `R[√a]`. -/
+/-- A unit equal to $`\xi^2 - a` is a norm from $`R[\sqrt{a}]`. -/
 theorem sq_sub_mem_quadraticNormSubgroup (a ξ : R) {x : Rˣ}
     (hx : (x : R) = ξ ^ 2 - a) : x ∈ quadraticNormSubgroup a := by
   refine (mem_quadraticNormSubgroup_iff_exists_norm_eq _ _).mpr ⟨⟨ξ, 1⟩, ?_⟩
@@ -128,13 +131,13 @@ theorem sq_sub_mem_quadraticNormSubgroup (a ξ : R) {x : Rˣ}
   rw [hx]
   ring
 
-/-- The element `-a` is the norm of the square-root generator of `R[√a]`. -/
+/-- The element $`-a` is the norm of the square-root generator of $`R[\sqrt{a}]`. -/
 theorem neg_radicand_mem_quadraticNormSubgroup (a : Rˣ) :
     -a ∈ quadraticNormSubgroup (a : R) := by
   apply sq_sub_mem_quadraticNormSubgroup (a : R) 0
   simp
 
-/-- If `-a` is not a square, the norm `-a` of the square-root generator lies outside the squares,
+/-- If $`-a` is not a square, the norm $`-a` of the square-root generator lies outside the squares,
 so the quadratic norm subgroup has strictly smaller index than the subgroup of squares. -/
 theorem quadraticNormSubgroup_index_lt_square_index (a : Rˣ) (ha : ¬IsSquare (-a))
     [(Subgroup.square Rˣ).FiniteIndex] :
@@ -158,8 +161,9 @@ theorem quadraticNormSubgroup_mul_sq (a : R) (c : Rˣ) :
   have h := key (a * (c : R) ^ 2) c⁻¹
   simpa [mul_assoc, ← mul_pow, ← Units.val_mul] using h
 
-/-- Over a commutative ring in which `2` is invertible, a square unit radicand has quadratic norm
-subgroup `⊤`: every unit is a norm from the split quadratic algebra `R[√a]`. -/
+/-- Over a commutative ring in which $`2` is invertible, a square unit radicand has quadratic norm
+subgroup {lean}`(⊤ : Subgroup Rˣ)`: every unit is a norm from the split quadratic algebra
+$`R[\sqrt{a}]`. -/
 theorem quadraticNormSubgroup_eq_top_of_isSquare [Invertible (2 : R)] {a : Rˣ} (ha : IsSquare a) :
     quadraticNormSubgroup (a : R) = ⊤ := by
   refine eq_top_iff.mpr fun b _ ↦ ?_
@@ -167,10 +171,11 @@ theorem quadraticNormSubgroup_eq_top_of_isSquare [Invertible (2 : R)] {a : Rˣ} 
   exact (mem_quadraticNormSubgroup_iff_exists_norm_eq _ _).mpr
     ⟨⟨x, y⟩, by rw [QuadraticAlgebra.norm_def, h]; ring⟩
 
-/-- **The values of a binary form are a coset of norms.** A unit `c` is represented by the binary
-diagonal form `⟨a, b⟩` exactly when `a * c` is a norm from the discriminant algebra
-`R[√(-a b)]`, because `a (a x² + b y²) = (a x)² + a b y²`. Over a field this says that the
-nonzero values of `⟨a, b⟩` are the coset `a N` of the norm group `N` of `R[√(-a b)]`. -/
+/-- *The values of a binary form are a coset of norms.* A unit {lean}`c` is represented by the
+binary diagonal form $`\langle a, b\rangle` exactly when $`a \cdot c` is a norm from the
+discriminant algebra $`R[\sqrt{-a b}]`, because $`a (a x^2 + b y^2) = (a x)^2 + a b y^2`. Over a
+field this says that the nonzero values of $`\langle a, b\rangle` are the coset $`a N` of the norm
+group $`N` of $`R[\sqrt{-a b}]`. -/
 theorem mem_unitValueSet_binary_iff_mul_mem_quadraticNormSubgroup (a : Rˣ) (b : R) (c : Rˣ) :
     c ∈ QuadraticMap.unitValueSet (QuadraticMap.weightedSumSquares R ![(a : R), b]) ↔
       a * c ∈ quadraticNormSubgroup (-(a * b) : R) := by
@@ -200,7 +205,7 @@ variable {K : Type*} [Field K]
 
 /-- The quadratic norm subgroup depends only on the square class of the radicand: radicands whose
 product is a square have the same norm subgroup. This is the square-class form of
-`TauCeti.quadraticNormSubgroup_mul_sq`. -/
+{name}`TauCeti.quadraticNormSubgroup_mul_sq`. -/
 theorem quadraticNormSubgroup_eq_of_isSquare_mul {a Δ : Kˣ} (h : IsSquare (a * Δ)) :
     quadraticNormSubgroup (a : K) = quadraticNormSubgroup (Δ : K) := by
   obtain ⟨c, hc⟩ := h
@@ -219,16 +224,17 @@ theorem hilbertSymbol_eq_one_iff_mem_quadraticNormSubgroup (a b : Kˣ) :
     hilbertSymbol a b = 1 ↔ b ∈ quadraticNormSubgroup (a : K) := by
   rw [mem_quadraticNormSubgroup_iff, hilbertSymbol_eq_one_iff_exists_unit_norm_eq]
 
-/-- **The values of the norm form.** The binary form `⟨1, -b⟩`, the norm form of the quadratic
-algebra `K[√b]`, represents a unit `c` exactly when the Hilbert symbol `(b, c)` is `1`. -/
+/-- *The values of the norm form.* The binary form $`\langle1, -b\rangle`, the norm form of the
+quadratic algebra $`K[\sqrt{b}]`, represents a unit {lean}`c` exactly when the Hilbert symbol
+$`(b, c)` is $`1`. -/
 theorem mem_unitValueSet_binary_one_neg_iff_hilbertSymbol_eq_one (b c : Kˣ) :
     c ∈ QuadraticMap.unitValueSet (QuadraticMap.weightedSumSquares K ![1, -(b : K)]) ↔
       hilbertSymbol b c = 1 := by
   simpa using mem_unitValueSet_binary_iff_mul_mem_quadraticNormSubgroup 1 (-(b : K)) c
 
-/-- **The diagonal entry of the Hilbert symbol.** The sign of `(a, a)` is the sign of `(a, -1)` for
-every `a`, with no hypothesis beyond `K` being a field, so the diagonal entry is no separate
-choice of normalization. -/
+/-- *The diagonal entry of the Hilbert symbol.* The sign of $`(a, a)` is the sign of $`(a, -1)` for
+every {lean}`a`, with no hypothesis beyond {lean}`K` being a field, so the diagonal entry is no
+separate choice of normalization. -/
 @[simp]
 theorem hilbertSymbol_self (a : Kˣ) : hilbertSymbol a a = hilbertSymbol a (-1) := by
   simpa only [mul_one] using hilbertSymbol_self_mul a 1
@@ -273,9 +279,9 @@ theorem ker_hilbertSymbolHom (a : Kˣ)
     (hilbertSymbolHom a hindex).ker = quadraticNormSubgroup (a : K) := by
   rw [hilbertSymbolHom, Subgroup.ker_signIndicatorHom]
 
-/-- **Nondegeneracy of the Hilbert symbol for a radicand of norm index two.** If the quadratic
-norm subgroup of `a` has index two, then the Hilbert symbol with first argument `a` is a
-nontrivial sign-valued character, so it takes the value `-1`. This is the field-level form:
+/-- *Nondegeneracy of the Hilbert symbol for a radicand of norm index two.* If the quadratic
+norm subgroup of {lean}`a` has index two, then the Hilbert symbol with first argument {lean}`a` is a
+nontrivial sign-valued character, so it takes the value $`-1`. This is the field-level form:
 no arithmetic beyond the index is needed. -/
 theorem exists_hilbertSymbol_eq_neg_one_of_index_eq_two (a : Kˣ)
     (hindex : (quadraticNormSubgroup (a : K)).index = 2) :

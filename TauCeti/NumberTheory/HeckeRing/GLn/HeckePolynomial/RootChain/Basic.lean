@@ -21,13 +21,16 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Aeval
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 import TauCeti.LinearAlgebra.SesquilinearForm.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root chains of `GL n` Hecke polynomials
+# Root chains of $`\operatorname{GL} n` Hecke polynomials
 
-This file isolates the linear-algebraic and polynomial core of the root-chain lemma for
-spherical Hecke polynomials of `GL_N` in unitary representations (cf. Bernstein and Tadić on
-the classification of the unitary dual of `GL_N`).
+This file isolates the linear-algebraic and polynomial core of the root-chain lemma for spherical
+Hecke polynomials of $`\operatorname{GL}_N` in unitary representations (cf. Bernstein and Tadić on
+the classification of the unitary dual of $`\operatorname{GL}_N`).
 
 ## References
 
@@ -39,35 +42,43 @@ the classification of the unitary dual of `GL_N`).
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/LocalGL/SphericalChainLemma.lean`
-(`New.Patching.chain_lemma_of_adjoint`, `New.Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul`,
-and `New.Patching.isRoot_chain_of_norm`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/LocalGL/SphericalChainLemma.lean][SphericalChainLemma] (the source's chain lemma for
+adjoint operators, the source's lower bound on the norm of a root whose $`q`-multiple is not a root,
+and the source's root-chain lemma from a norm identity).
 
-Given a positive-definite sesquilinear form `B` on a complex vector space `V`, an endomorphism
-`U : Module.End ℂ V` with left adjoint `U'`, a real scale `q > 1`, coefficients `t` with
-`t 0 • T 0 = T 0` and `t (Fin.last (n + 1)) ≠ 0`, and vectors `T₀, …, Tₙ` satisfying the
-hyperplane-count recursions attached to `P = glnHeckePolynomial (n + 1) (q : ℂ) t` — namely, `U`
-sends `T j` to `q ^ j • (t (j + 1) • T 0 - T (j + 1))` with `U (T n) = q ^ n • t (n + 1) • T 0`,
-while `U'` satisfies the reversed recursion starting from `U' (T 0) = q ^ n • t (n + 1)⁻¹ • T n`:
+Given a positive-definite sesquilinear form $`B` on a complex vector space $`V`, an endomorphism
+$`U \in \operatorname{End}_{\mathbb{C}}(V)` with left adjoint $`U'`, a real scale $`q > 1`,
+coefficients $`t` with $`t 0 \cdot T 0 = T 0` and $`t(\operatorname{Fin.last}(n + 1)) \ne 0`, and
+vectors $`T_0, \ldots, T_n` satisfying the hyperplane-count recursions attached to
+{forward_lean (ns := TauCeti)}`P = glnHeckePolynomial (n + 1) (q : ℂ) t` — namely, $`U` sends
+$`T(j)` to $`q^j \cdot (t (j + 1) \cdot T 0 - T (j + 1))` with
+$`U(T(n)) = q^n \cdot t(n + 1) \cdot T(0)`, while $`U'` satisfies the reversed recursion starting
+from $`U' (T 0) = q^n \cdot t (n + 1)^{-1} \cdot T n`:
 
-* `Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`: when `T 0 ≠ 0`, every root `c` of
-  `P` such that `q * c` is not a root satisfies `q ^ (n + 1) / q ^ 2 ≤ ‖c‖ ^ 2`.
-* `Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`: if `d ≠ 0`,
-  `q ^ k / d` is a root of `P`, and `P = (∏ i < k, (C d * X - C (q ^ i))) * R`, then
-  `aeval U' (R.map (starRingEnd ℂ)) (T 0) = 0`.
-* `TauCeti.isRoot_glnHeckePolynomial_of_star_mul_eq` derives the root symmetry
-  `y ↦ q ^ (N - 1) / star y` from coefficient duality `star (t d) * b₀ = t d.rev * z`.
-* `TauCeti.isRoot_glnHeckePolynomial_mul_pow_of_norm_sq_mul_pow_eq` combines that root symmetry
-  with the top-root lower bound: any root `c` with `‖c‖ ^ 2 * q ^ k = q ^ N` generates the full
-  root chain `c, c * q, …, c * q ^ (k - 1)`.
+* {forward}`Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`: when $`T 0 \ne 0`, every
+  root $`c` of $`P` such that $`q \cdot c` is not a root satisfies $`q^{n + 1} / q^2 \le \|c\|^2`.
+* {forward}`Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`: if
+  $`d \ne 0`, $`q^k / d` is a root of $`P`, and
+  $`P = \left(\prod_{i < k} (C(d) \cdot X - C(q^i))\right) \cdot R`, then
+  $`\operatorname{aeval}(U', \operatorname{map}(\operatorname{starRingEnd}, R))(T(0)) = 0`.
+* {forward}`TauCeti.isRoot_glnHeckePolynomial_of_star_mul_eq` derives the root symmetry
+  $`y \mapsto q^{N - 1} / \operatorname{star}(y)` from coefficient duality
+  $`\operatorname{star}(t(d)) \cdot b_0 = t(\operatorname{rev}(d)) \cdot z`.
+* {forward}`TauCeti.isRoot_glnHeckePolynomial_mul_pow_of_norm_sq_mul_pow_eq` combines that root
+  symmetry with the top-root lower bound: any root $`c` with $`\|c\|^2 \cdot q^k = q^N` generates
+  the full root chain $`c, c \cdot q, \ldots, c \cdot q^{k - 1}`.
 
 ## Main declarations
 
-* `Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`
-* `Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`
-* `TauCeti.isRoot_glnHeckePolynomial_of_star_mul_eq`
-* `TauCeti.isRoot_glnHeckePolynomial_mul_pow_of_norm_sq_mul_pow_eq`
+* {forward}`Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`
+* {forward}`Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial`
+* {forward}`TauCeti.isRoot_glnHeckePolynomial_of_star_mul_eq`
+* {forward}`TauCeti.isRoot_glnHeckePolynomial_mul_pow_of_norm_sq_mul_pow_eq`
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SphericalChainLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/SphericalChainLemma.lean
 -/
 
 public section
@@ -78,7 +89,8 @@ section RootChain
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-/-- Applying `glnHeckePolynomial (m + 1)` at `U` unfolds via `glnHeckePolynomial_succ`. -/
+/-- Applying $`\operatorname{glnHeckePolynomial}(m + 1)` at {lean}`U` unfolds via
+{name}`glnHeckePolynomial_succ`. -/
 private lemma aeval_glnHeckePolynomial_succ_apply (U : End ℂ V) (m : ℕ) (q : ℂ)
     (T : Fin (m + 2) → ℂ) (y : V) :
     aeval U (glnHeckePolynomial (m + 1) q T) y =
@@ -88,13 +100,13 @@ private lemma aeval_glnHeckePolynomial_succ_apply (U : End ℂ V) (m : ℕ) (q :
   simp only [map_add, LinearMap.add_apply, map_mul, aeval_X, mul_apply_eq_comp,
     aeval_C, Module.algebraMap_end_apply, smul_smul, ← mul_assoc, Function.comp_def]
 
-/-- For real `q > 1`, `0 < (q : ℂ) ^ (n + 1) - 1`. -/
+/-- For real $`q > 1`, $`0 < (q : \mathbb{C})^{n + 1} - 1`. -/
 private lemma pow_succ_sub_one_pos {q : ℝ} (hq : 1 < q) (n : ℕ) :
     (0 : ℂ) < (q : ℂ) ^ (n + 1) - 1 :=
   sub_pos.mpr (one_lt_pow₀ (by exact_mod_cast hq) n.succ_ne_zero)
 
-/-- If `R (U)` kills every `T j` (`j : Fin (n + 1)`) and the adjoint `U'` preserves their span,
-then `aeval U' (R.map (starRingEnd ℂ)) (T 0) = 0`. -/
+/-- If $`R(U)` kills every $`T(j)` ($`j \in \operatorname{Fin}(n + 1)`) and the adjoint {lean}`U'`
+preserves their span, then {lean}`aeval U' (R.map (starRingEnd ℂ)) (T 0) = 0`. -/
 private lemma aeval_conj_eq_zero {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ} {U U' : End ℂ V} {n : ℕ}
     {T : Fin (n + 1) → V} {R : ℂ[X]} {a : ℂ} {b c : Fin n → ℂ}
     (hB : ∀ f ≠ (0 : V), 0 < B f f) (adj : ∀ y z : V, B (U' y) z = B y (U z))
@@ -115,7 +127,7 @@ private lemma aeval_conj_eq_zero {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ]
   rw [B.apply_aeval_apply_eq_apply_aeval_map adj, Polynomial.map_map,
     RingHomCompTriple.comp_eq, Polynomial.map_id, kills_span _ 0, map_zero]
 
-/-- Prefix evaluation of `glnHeckePolynomial` at `U` along the `U`-recursion. -/
+/-- Prefix evaluation of {name}`glnHeckePolynomial` at {lean}`U` along the {lean}`U`-recursion. -/
 private lemma aeval_glnHeckePolynomial_prefix {U : End ℂ V} {n : ℕ} {q : ℂ} {t : Fin (n + 2) → ℂ}
     {T : Fin (n + 1) → V} (ht_zero : t 0 • T 0 = T 0)
     (rec_U : ∀ j : Fin n,
@@ -136,7 +148,7 @@ private lemma aeval_glnHeckePolynomial_prefix {U : End ℂ V} {n : ℕ} {q : ℂ
       Nat.choose_succ_succ, Nat.choose_one_right]
     module
 
-/-- Action of `U'` on the quotient of a prefix Hecke polynomial by `X - c`. -/
+/-- Action of {lean}`U'` on the quotient of a prefix Hecke polynomial by $`X - c`. -/
 private lemma exists_mul_eq_sub_eval_and_apply {U U' : End ℂ V} {n : ℕ} {q : ℂ}
     {t : Fin (n + 2) → ℂ} {T : Fin (n + 1) → V} (hq : q ≠ 0) (ht_last : t (Fin.last (n + 1)) ≠ 0)
     (rec_U' : ∀ i : Fin n,
@@ -198,7 +210,9 @@ private lemma exists_mul_eq_sub_eval_and_apply {U U' : End ℂ V} {n : ℕ} {q :
         rw [hrec, hpow, aeval_p m hmlt.le]
         match_scalars <;> field
 
-/-- Pairing estimate behind `div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`. -/
+/-- Pairing estimate behind
+{forward (full := Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial)}`div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`.
+-/
 private lemma le_norm_sq_of_pairing {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ} {U U' : End ℂ V}
     {x z : V} {c a : ℂ} {q : ℝ} {n : ℕ} (hB : ∀ f ≠ (0 : V), 0 < B f f)
     (adj : ∀ y w : V, B (U' y) w = B y (U w)) (hq : 1 < q) (hx_ne : x ≠ 0) (ha : a ≠ 0)
@@ -225,7 +239,8 @@ private lemma le_norm_sq_of_pairing {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[�
     gap.ge.trans' (by positivity)
   exact Complex.real_le_real.mp (by simpa using gap_nonneg)
 
-/-- Pairing `U' x` with `c • U' z` yields `c * B x z * (q ^ (n + 1) - 1) = a * B x x`. -/
+/-- Pairing {lean}`U' x` with {lean}`c • U' z` yields
+{lean}`c * B x z * (q ^ (n + 1) - 1) = a * B x x`. -/
 private lemma mul_pair_eq_of_adjoint {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ} {U U' : End ℂ V}
     {n : ℕ} {q : ℝ} {x z : V} {c a : ℂ} (hq : 1 < q)
     (adj : ∀ y w : V, B (U' y) w = B y (U w)) (adj' : ∀ y w : V, B (U y) w = B y (U' w))
@@ -241,7 +256,8 @@ private lemma mul_pair_eq_of_adjoint {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[
   simp only [map_add, map_smul, pair_U', adj _ z, U_z, smul_eq_mul] at paired
   linear_combination (norm := field) (q : ℂ) / (q : ℂ) ^ n * paired
 
-/-- If `c ≠ 0` and `q * c` are both roots of `P`, then `(P / (X - c)) (U)` kills `T 0`. -/
+/-- If $`c \ne 0` and $`q \cdot c` are both roots of {lean}`P`, then $`(P / (X - c))(U)` kills
+$`T(0)`. -/
 private lemma aeval_quot_eq_zero_of_two_roots {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ}
     {U U' : End ℂ V} {n : ℕ} {q : ℝ} {P D F : ℂ[X]} {x : V} {c : ℂ}
     (hB : ∀ f ≠ (0 : V), 0 < B f f) (adj' : ∀ a y : V, B (U a) y = B a (U' y))
@@ -263,7 +279,8 @@ private lemma aeval_quot_eq_zero_of_two_roots {B : V →ₛₗ[starRingEnd ℂ] 
       Module.End.aeval_apply_of_mem_apply_eq_smul eigen_z, map_smul, orth_x, smul_zero]
   exact by_contra fun hz ↦ (hB _ hz).ne' hself
 
-/-- Shared pairing and two-root vanishing setup for the `GL_N` Hecke polynomial adjoint lemma. -/
+/-- Shared pairing and two-root vanishing setup for the $`\operatorname{GL}_N` Hecke polynomial
+adjoint lemma. -/
 private lemma glnHeckePolynomial_adjoint_core {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ}
     (U U' : End ℂ V) {n : ℕ} {q : ℝ} {t : Fin (n + 2) → ℂ} (T : Fin (n + 1) → V)
     (hB : ∀ f ≠ (0 : V), 0 < B f f) (adj : ∀ a y : V, B (U' a) y = B a (U y))
@@ -329,13 +346,15 @@ private lemma glnHeckePolynomial_adjoint_core {B : V →ₛₗ[starRingEnd ℂ] 
   rw [haeval_j, map_smul, kills_x, map_zero] at hcomm
   exact (smul_eq_zero_iff_right hscalar_ne).mp hcomm
 
-/-- **Top-root lower bound for `GL_N` Hecke polynomials.** Let `B` be a positive-definite
-sesquilinear form on `V`, `U'` left-adjoint to `U` for `B`, `q > 1` real,
-`P = glnHeckePolynomial (n + 1) (q : ℂ) t`, and `T : Fin (n + 1) → V` with `T 0 ≠ 0`,
-`t 0 • T 0 = T 0`, and `t (Fin.last (n + 1)) ≠ 0`. Assume `U` sends each `T j` to
-`q ^ j • (t (j + 1) • T 0 - T (j + 1))` with `U (T n) = q ^ n • t (n + 1) • T 0`, while `U'`
-satisfies the reversed recursion starting from `U' (T 0) = q ^ n • t (n + 1)⁻¹ • T n`. Then every
-root `c` of `P` such that `q * c` is not a root satisfies `q ^ (n + 1) / q ^ 2 ≤ ‖c‖ ^ 2`. -/
+/-- *Top-root lower bound for $`\operatorname{GL}_N` Hecke polynomials.* Let {lean}`B` be a
+positive-definite sesquilinear form on {lean}`V`, {lean}`U'` left-adjoint to {lean}`U` for
+{lean}`B`, $`q > 1` real, {forward_lean}`P = glnHeckePolynomial (n + 1) (q : ℂ) t`, and
+{lean}`T : Fin (n + 1) → V` with {lean}`T 0 ≠ 0`, {lean}`t 0 • T 0 = T 0`, and
+{lean}`t (Fin.last (n + 1)) ≠ 0`. Assume {lean}`U` sends each $`T(j)` to
+$`q^j \cdot (t (j + 1) \cdot T 0 - T (j + 1))` with $`U(T(n)) = q^n \cdot t(n + 1) \cdot T(0)`,
+while {lean}`U'` satisfies the reversed recursion starting from
+$`U' (T 0) = q^n \cdot t (n + 1)^{-1} \cdot T n`. Then every root {lean}`c` of $`P` such that
+$`q \cdot c` is not a root satisfies $`q^{n + 1} / q^2 \le \|c\|^2`. -/
 theorem Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial
     {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ}
     (U U' : End ℂ V) {n : ℕ} {q : ℝ} {t : Fin (n + 2) → ℂ} (T : Fin (n + 1) → V)
@@ -356,10 +375,12 @@ theorem Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial
   (glnHeckePolynomial_adjoint_core U U' T hB adj hq hT_ne ht_zero ht_last rec_U rec_U'
     U'_first U_last).1 c hc hqc
 
-/-- **Chain cancellation for `GL_N` Hecke polynomials.** Under the same adjoint-recursion
-hypotheses as `Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`, if `d ≠ 0`, `q ^ k / d`
-is a root of `P = glnHeckePolynomial (n + 1) (q : ℂ) t`, and
-`P = (∏ i < k, (C d * X - C (q ^ i))) * R`, then `aeval U' (R.map (starRingEnd ℂ)) (T 0) = 0`. -/
+/-- *Chain cancellation for $`\operatorname{GL}_N` Hecke polynomials.* Under the same
+adjoint-recursion hypotheses as {name}`Module.End.div_sq_le_norm_sq_of_isRoot_glnHeckePolynomial`,
+if $`d \ne 0`, $`q^k / d` is a root of {forward_lean}`P = glnHeckePolynomial (n + 1) (q : ℂ) t`, and
+$`P = \left(\prod_{i < k} (C(d) \cdot X - C(q^i))\right) \cdot R`, then
+{lean}`aeval U' (R.map (starRingEnd ℂ)) (T 0) = 0`.
+-/
 theorem Module.End.aeval_map_starRingEnd_apply_eq_zero_of_isRoot_glnHeckePolynomial
     {B : V →ₛₗ[starRingEnd ℂ] V →ₗ[ℂ] ℂ}
     (U U' : End ℂ V) {n : ℕ} {q : ℝ} {t : Fin (n + 2) → ℂ} (T : Fin (n + 1) → V)
@@ -390,9 +411,9 @@ namespace TauCeti
 
 section RootSymmetry
 
-/-- Root symmetry of a `GL_N` Hecke polynomial under Hermitian coefficient duality:
-if `star (t d) * b₀ = t d.rev * z` with `b₀ ≠ 0` and `q ≠ 0`, then `P(y') = 0` and
-`star y * y' * q = q ^ N` imply `P(y) = 0`. -/
+/-- Root symmetry of a $`\operatorname{GL}_N` Hecke polynomial under Hermitian coefficient duality:
+if $`\operatorname{star}(t(d)) \cdot b_0 = t(\operatorname{rev}(d)) \cdot z` with $`b_0 \ne 0` and
+$`q \ne 0`, then $`P(y') = 0` and {lean}`star y * y' * q = q ^ N` imply $`P(y) = 0`. -/
 theorem isRoot_glnHeckePolynomial_of_star_mul_eq {N : ℕ} {q : ℝ} {t : Fin (N + 1) → ℂ}
     {b₀ z y y' : ℂ} (hq : q ≠ 0) (hb₀ : b₀ ≠ 0)
     (h_dual : ∀ d : Fin (N + 1), star (t d) * b₀ = t d.rev * z)
@@ -433,9 +454,9 @@ theorem isRoot_glnHeckePolynomial_of_star_mul_eq {N : ℕ} {q : ℝ} {t : Fin (N
       rwa [← hstar] at h
     exact star_eq_zero.mp ((mul_eq_zero.mp h_eval_conj).resolve_right hb₀)
 
-/-- Root-chain propagation for a `GL_N` Hecke polynomial: combining the top-root lower bound with
-Hermitian coefficient duality, any root `c` satisfying `‖c‖ ^ 2 * q ^ k = q ^ N` generates the
-full chain of roots `c * q ^ i` for `i < k`. -/
+/-- Root-chain propagation for a $`\operatorname{GL}_N` Hecke polynomial: combining the top-root
+lower bound with Hermitian coefficient duality, any root {lean}`c` satisfying
+$`\|c\|^2 \cdot q^k = q^N` generates the full chain of roots $`c \cdot q^i` for $`i < k`. -/
 theorem isRoot_glnHeckePolynomial_mul_pow_of_norm_sq_mul_pow_eq {N k : ℕ} {q : ℝ}
     {t : Fin (N + 1) → ℂ} {b₀ z c : ℂ} (hq : 1 < q) (hb₀ : b₀ ≠ 0)
     (h_dual : ∀ d : Fin (N + 1), star (t d) * b₀ = t d.rev * z)
