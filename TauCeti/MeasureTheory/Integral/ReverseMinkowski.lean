@@ -11,35 +11,43 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reverse Minkowski inequality
 
-For an exponent `0 < p ≤ 1` and arbitrary functions `f g : α → ℝ≥0∞` on a measure space,
+For an exponent $`0 < p \le 1` and arbitrary functions $`f g : \alpha \to \mathbb{R}\ge0\infty` on a
+measure space,
 
-`(∫⁻ f ^ p) ^ (1/p) + (∫⁻ g ^ p) ^ (1/p) ≤ (∫⁻ (f + g) ^ p) ^ (1/p)`.
+$`\left(\int^{-} f^p\right)^{1/p} + \left(\int^{-} g^p\right)^{1/p} \le \left(\int^{-} (f + g)^p\right)^{1/p}`.
 
-For `p < 1` this reverses Minkowski's inequality; for `p = 1` it is superadditivity of the lower
+For $`p < 1` this reverses Minkowski's inequality; for $`p = 1` it is superadditivity of the lower
 Lebesgue integral. Nonnegativity of the values is essential: for signed functions only the
-quasi-triangle inequality `MeasureTheory.eLpNorm'_add_le_of_le_one` holds. The statement is in
-`ℝ≥0∞`, so it needs neither measurability nor integrability hypotheses; for `p > 1` it fails
-(indicators of two disjoint sets of measure `1` give `2 ≤ 2 ^ (1/p)`).
+quasi-triangle inequality
+{name (scope := "Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality")}`MeasureTheory.eLpNorm'_add_le_of_le_one`
+holds. The statement is in $`\mathbb{R}\ge0\infty`, so it needs neither measurability nor
+integrability hypotheses; for $`p > 1` it fails (indicators of two disjoint sets of measure $`1`
+give $`2 \le 2^{1/p}`).
 
-The proof applies Hölder's inequality with the weights `p` and `1 - p` to `f (f + g) ^ (p - 1)`
-and `(f + g) ^ p`, which gives the reverse Hölder inequality
-`∫⁻ f ^ p ≤ (∫⁻ f (f + g) ^ (p - 1)) ^ p (∫⁻ (f + g) ^ p) ^ (1 - p)`, and the same for `g`; the
-two integrals `∫⁻ f (f + g) ^ (p - 1)` and `∫⁻ g (f + g) ^ (p - 1)` add up to `∫⁻ (f + g) ^ p`.
-Non-measurable functions are reduced to measurable minorants with the same integrals.
+The proof applies Hölder's inequality with the weights $`p` and $`1 - p` to $`f (f + g)^{p - 1}` and
+$`(f + g)^p`, which gives the reverse Hölder inequality
+$`\int^{-} f^p \le \left(\int^{-} f (f + g)^{p - 1}\right)^p \left(\int^{-} (f + g)^p\right)^{1 - p}`,
+and the same for $`g`; the two integrals $`\int^{-} f (f + g)^{p - 1}` and
+$`\int^{-} g (f + g)^{p - 1}` add up to $`\int^{-} (f + g)^p`. Non-measurable functions are reduced
+to measurable minorants with the same integrals.
 
 ## Main results
 
-* `TauCeti.lintegral_rpow_add_rpow_le`: the reverse Minkowski inequality.
-* `TauCeti.lintegral_rpow_le_lintegral_mul_rpow_sub_one`: the reverse Hölder inequality
-  `∫⁻ f ^ p ≤ (∫⁻ f s ^ (p - 1)) ^ p (∫⁻ s ^ p) ^ (1 - p)` for `f ≤ s < ∞` and `0 ≤ p ≤ 1`.
+* {forward}`TauCeti.lintegral_rpow_add_rpow_le`: the reverse Minkowski inequality.
+* {forward}`TauCeti.lintegral_rpow_le_lintegral_mul_rpow_sub_one`: the reverse Hölder inequality
+  $`\int^{-} f^p \le \left(\int^{-} f s^{p - 1}\right)^p \left(\int^{-} s^p\right)^{1 - p}` for
+  $`f \le s < \infty` and $`0 \le p \le 1`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, 2nd ed., Cambridge University
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, 2nd ed., Cambridge University
   Press, 1952, Theorem 198, (6.13.2), p. 146 (reverse Minkowski for integrals), and Theorem 24,
   (2.11.2), p. 30 (reverse Minkowski for sums).
 -/
@@ -54,7 +62,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ}
 namespace TauCeti
 
 /-- The pointwise factorization behind the reverse Hölder inequality:
-`x ^ p = (x s ^ (p - 1)) ^ p (s ^ p) ^ (1 - p)` for `x ≤ s < ∞`. -/
+$`x^p = (x s^{p - 1})^p (s^p)^{1 - p}` for $`x \le s < \infty`. -/
 private lemma rpow_eq_mul_rpow_sub_one_rpow_mul {x s : ℝ≥0∞} (hxs : x ≤ s) (hs : s ≠ ⊤) :
     x ^ p = (x * s ^ (p - 1)) ^ p * (s ^ p) ^ (1 - p) := by
   rcases eq_or_ne s 0 with rfl | hs0
@@ -68,9 +76,10 @@ private lemma rpow_eq_mul_rpow_sub_one_rpow_mul {x s : ℝ≥0∞} (hxs : x ≤ 
     ← ENNReal.rpow_mul, mul_assoc, ← ENNReal.rpow_add _ _ hs0 hs,
     show (p - 1) * p + p * (1 - p) = 0 by ring, ENNReal.rpow_zero, mul_one]
 
-/-- **The reverse Hölder inequality**: for `f ≤ s < ∞` a.e., `s` a.e.-measurable and
-`0 ≤ p ≤ 1`, `∫⁻ f ^ p ≤ (∫⁻ f s ^ (p - 1)) ^ p (∫⁻ s ^ p) ^ (1 - p)`. No measurability of `f`
-is needed. -/
+/-- *The reverse Hölder inequality*: for $`f \le s < \infty` a.e., {lean}`s` a.e.-measurable and
+$`0 \le p \le 1`,
+$`\int^{-} f^p \le \left(\int^{-} f s^{p - 1}\right)^p \left(\int^{-} s^p\right)^{1 - p}`. No
+measurability of {lean}`f` is needed. -/
 theorem lintegral_rpow_le_lintegral_mul_rpow_sub_one {f s : α → ℝ≥0∞}
     (hs : AEMeasurable s μ) (hfs : ∀ᵐ a ∂μ, f a ≤ s a) (hs_top : ∀ᵐ a ∂μ, s a ≠ ⊤)
     (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
@@ -89,7 +98,7 @@ theorem lintegral_rpow_le_lintegral_mul_rpow_sub_one {f s : α → ℝ≥0∞}
         gcongr with a
         exact hgf a
 
-/-- Taking `p`-th roots in `A ≤ X ^ p F ^ (1 - p)` gives `A ^ (1/p) ≤ X F ^ ((1 - p)/p)`. -/
+/-- Taking {lean}`p`-th roots in $`A \le X^p F^{1 - p}` gives $`A^{1/p} \le X F^{(1 - p)/p}`. -/
 private lemma rpow_one_div_le_mul_rpow {A X F : ℝ≥0∞} (h : A ≤ X ^ p * F ^ (1 - p))
     (hp : 0 < p) : A ^ (1 / p) ≤ X * F ^ ((1 - p) / p) := by
   have hp' : 0 ≤ 1 / p := one_div_nonneg.2 hp.le
@@ -98,9 +107,10 @@ private lemma rpow_one_div_le_mul_rpow {A X F : ℝ≥0∞} (h : A ≤ X ^ p * F
       rw [ENNReal.mul_rpow_of_nonneg _ _ hp', ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
         mul_one_div_cancel hp.ne', ENNReal.rpow_one, mul_one_div]
 
-/-- **The reverse Minkowski inequality.** For `0 < p ≤ 1` and arbitrary functions
-`f g : α → ℝ≥0∞`, `(∫⁻ f ^ p) ^ (1/p) + (∫⁻ g ^ p) ^ (1/p) ≤ (∫⁻ (f + g) ^ p) ^ (1/p)`.
-For `p < 1` this reverses Minkowski's inequality; for `p = 1` it is the superadditivity of the
+/-- *The reverse Minkowski inequality.* For $`0 < p \le 1` and arbitrary functions
+$`f g : \alpha \to \mathbb{R}\ge0\infty`,
+$`\left(\int^{-} f^p\right)^{1/p} + \left(\int^{-} g^p\right)^{1/p} \le \left(\int^{-} (f + g)^p\right)^{1/p}`.
+For $`p < 1` this reverses Minkowski's inequality; for $`p = 1` it is the superadditivity of the
 lower Lebesgue integral. -/
 theorem lintegral_rpow_add_rpow_le (f g : α → ℝ≥0∞) (hp0 : 0 < p) (hp1 : p ≤ 1) :
     (∫⁻ a, f a ^ p ∂μ) ^ (1 / p) + (∫⁻ a, g a ^ p ∂μ) ^ (1 / p) ≤

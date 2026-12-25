@@ -16,28 +16,31 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.WLOG
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic Whitney cubes in frequency space
 
-The half-open cubic shell between radii `2 ^ k` and `2 ^ (k + 1)` is a disjoint union
-of cubes of side `2 ^ k`. A shape is a vector with entries in `Fin 4`, interpreted as
-lower corners with coordinates `-2, -1, 0, 1`, excluding the central shapes whose
-coordinates are all `-1` or `0`. There are exactly `2 ^ d * (2 ^ d - 1)` shapes.
+The half-open cubic shell between radii $`2^k` and $`2^{k + 1}` is a disjoint union
+of cubes of side $`2^k`. A shape is a vector with entries in {lean}`Fin 4`, interpreted as
+lower corners with coordinates $`-2, -1, 0, 1`, excluding the central shapes whose
+coordinates are all $`-1` or $`0`. There are exactly $`2^d \cdot (2^d - 1)` shapes.
 
 Each shape has a coordinate separated from zero. The same coordinate works at every
 scale, as required when localizing Fourier multipliers to rectangular frequency bands.
 Half-open boundaries give unique membership even on the coordinate faces. The cubes use
-`TauCeti.dyadicCube`; only their finite set of positions is new.
+{name}`TauCeti.dyadicCube`; only their finite set of positions is new.
 
-A dilation by `2 ^ j` composed with reflections of some coordinates maps each open Whitney cube
+A dilation by $`2^j` composed with reflections of some coordinates maps each open Whitney cube
 into an open Whitney cube, whose shape reverses the indices of the reflected coordinates
-(`TauCeti.mem_interior_dyadicCube_reflectDyadicWhitneyShape`); reflections map noncentral
-shapes to noncentral shapes (`TauCeti.reflectDyadicWhitneyShape_mem_dyadicWhitneyShapes`).
+({forward}`TauCeti.mem_interior_dyadicCube_reflectDyadicWhitneyShape`); reflections map noncentral
+shapes to noncentral shapes ({forward}`TauCeti.reflectDyadicWhitneyShape_mem_dyadicWhitneyShapes`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Chapter 5, pp. 434–446.
 -/
 
@@ -49,11 +52,11 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- The half-open cube centered at zero with coordinate radius `2 ^ k`. -/
+/-- The half-open cube centered at zero with coordinate radius $`2^k`. -/
 def dyadicFrequencyCube (k : ℤ) : Set (ι → ℝ) :=
   Set.pi Set.univ fun _ ↦ Ico (-(2 : ℝ) ^ k) ((2 : ℝ) ^ k)
 
-/-- The cubic frequency shell with inner radius `2 ^ k` and outer radius `2 ^ (k + 1)`. -/
+/-- The cubic frequency shell with inner radius $`2^k` and outer radius $`2^{k + 1}`. -/
 def dyadicFrequencyShell (k : ℤ) : Set (ι → ℝ) :=
   dyadicFrequencyCube (k + 1) \ dyadicFrequencyCube k
 
@@ -63,7 +66,7 @@ theorem dyadicFrequencyShell_eq_sdiff (k : ℤ) :
       dyadicFrequencyCube (k + 1) \ dyadicFrequencyCube k := (rfl)
 
 /-- The integer position of a shape in the standard dyadic grid. The four indices
-`0, 1, 2, 3` correspond to lower-corner coordinates `-2, -1, 0, 1`. -/
+$`0, 1, 2, 3` correspond to lower-corner coordinates $`-2, -1, 0, 1`. -/
 def dyadicWhitneyPosition (s : ι → Fin 4) : ι → ℤ := fun i ↦ (s i : ℤ) - 2
 
 /-- The integer coordinate represented by a shape index. -/
@@ -102,18 +105,19 @@ theorem mem_dyadicCube_whitneyPosition {k : ℤ} {s : ι → Fin 4} {x : ι → 
   have h (a : ℝ) : a - 2 + 1 = a - 1 := by ring
   simp only [h, mul_comm]
 
-/-- The shape of the Whitney cube onto which the coordinate reflections `σ`, with `|σ i| = 1`, map
-the cube of shape `s`: the coordinates with `σ i ≠ 1` are reflected, which reverses their index. -/
+/-- The shape of the Whitney cube onto which the coordinate reflections {lean}`σ`, with
+$`|\sigma i| = 1`, map the cube of shape {lean}`s`: the coordinates with $`\sigma i \ne 1` are
+reflected, which reverses their index. -/
 def reflectDyadicWhitneyShape (σ : ι → ℝ) (s : ι → Fin 4) : ι → Fin 4 :=
   fun i ↦ if σ i = 1 then s i else (s i).rev
 
-/-- A coordinate of a reflected shape is kept when `σ i = 1` and reversed otherwise. -/
+/-- A coordinate of a reflected shape is kept when {lean}`σ i = 1` and reversed otherwise. -/
 @[simp] theorem reflectDyadicWhitneyShape_apply (σ : ι → ℝ) (s : ι → Fin 4) (i : ι) :
     reflectDyadicWhitneyShape σ s i = if σ i = 1 then s i else (s i).rev := (rfl)
 
-/-- The dilation by `2 ^ j` composed with the reflections `σ` of the coordinates, `|σ i| = 1`,
-maps the open Whitney cube of scale `2 ^ k` and shape `s` into the one of scale `2 ^ (k + j)` and
-shape `reflectDyadicWhitneyShape σ s`. -/
+/-- The dilation by $`2^j` composed with the reflections {lean}`σ` of the coordinates,
+$`|\sigma i| = 1`, maps the open Whitney cube of scale $`2^k` and shape {lean}`s` into the one of
+scale $`2^{k + j}` and shape {lean}`reflectDyadicWhitneyShape σ s`. -/
 theorem mem_interior_dyadicCube_reflectDyadicWhitneyShape [Finite ι] {σ : ι → ℝ}
     (hσ : ∀ i, |σ i| = 1) (j : ℤ) {k : ℤ} {s : ι → Fin 4} {x : ι → ℝ}
     (hx : x ∈ interior (dyadicCube k (dyadicWhitneyPosition s))) :
@@ -163,7 +167,7 @@ def dyadicWhitneyShapes : Finset (ι → Fin 4) :=
     omega
   · rintro (h | h) <;> simp [h]
 
-/-- In dimension `d`, the number of Whitney shapes is `2 ^ d * (2 ^ d - 1)`. -/
+/-- In dimension $`d`, the number of Whitney shapes is $`2^d \cdot (2^d - 1)`. -/
 @[simp] theorem card_dyadicWhitneyShapes :
     (dyadicWhitneyShapes (ι := ι)).card = 2 ^ Fintype.card ι * (2 ^ Fintype.card ι - 1) := by
   rw [dyadicWhitneyShapes, Finset.card_sdiff_of_subset (Finset.subset_univ _)]

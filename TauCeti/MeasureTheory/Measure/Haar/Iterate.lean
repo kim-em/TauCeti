@@ -7,13 +7,16 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measure under iterates of a continuous group automorphism
 
 The Haar factor gives the measures of images and preimages under each iterate.
 The set can be arbitrary because the measure is regular.
-`MeasureTheory.quasiMeasurePreserving_mulEquiv_of_regular` shows that the preimage
+{forward}`MeasureTheory.quasiMeasurePreserving_mulEquiv_of_regular` shows that the preimage
 of a null set is null. This also applies when the automorphism changes Haar measure.
 -/
 
@@ -37,8 +40,8 @@ theorem quasiMeasurePreserving_mulEquiv_of_regular (m : Measure G) [m.IsHaarMeas
     (ENNReal.coe_ne_zero.mpr (mulEquivHaarChar_pos D).ne')
   rwa [ht] at hu
 
-/-- The `n`th power of the Haar factor times the measure of the preimage under the
-`n`th iterate equals the measure of the original set. -/
+/-- The {lean}`n`th power of the Haar factor times the measure of the preimage under the
+{lean}`n`th iterate equals the measure of the original set. -/
 theorem mulEquivHaarChar_pow_mul_preimage_iterate (m : Measure G) [m.IsHaarMeasure]
     [m.Regular] (D : G ≃ₜ* G) (X : Set G) (n : ℕ) :
     (mulEquivHaarChar D : ℝ≥0∞) ^ n * m (D^[n] ⁻¹' X) = m X := by
@@ -49,8 +52,8 @@ theorem mulEquivHaarChar_pow_mul_preimage_iterate (m : Measure G) [m.IsHaarMeasu
     rw [ENNReal.smul_def, smul_eq_mul] at hs
     rw [Function.iterate_succ, Set.preimage_comp, pow_succ, mul_assoc, hs, ih]
 
-/-- The image under the `n`th iterate has measure equal to the original
-measure times the `n`th power of the Haar factor. -/
+/-- The image under the {lean}`n`th iterate has measure equal to the original
+measure times the {lean}`n`th power of the Haar factor. -/
 theorem measure_image_iterate_mulEquiv (m : Measure G) [m.IsHaarMeasure]
     [m.Regular] (D : G ≃ₜ* G) (X : Set G) (n : ℕ) :
     m (D^[n] '' X) = (mulEquivHaarChar D : ℝ≥0∞) ^ n * m X := by

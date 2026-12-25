@@ -10,100 +10,109 @@ import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Topology.MetricSpace.Antilipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff measure
 
-Results on the `d`-dimensional Hausdorff measure `μH[d]`: it is counting measure in dimension
-zero, the fiber measures of a map continuous on a compact or σ-compact set are measurable, and
-countable covers by closed balls of small radii bound `μH[d]` from above. Inverse-Lipschitz
-control on a set gives a lower image-measure bound. Lipschitz and inverse-Lipschitz maps compare
-`μH[d]` on an image with the push-forward of `μH[d]` on the parameter set, and hence `Lᵖ(μH[d])`
-norms of a function and of its pullback; these are the change-of-variables inequalities for
-surface integrals over images of a reference set. Lipschitz and inverse-Lipschitz maps
-transport a.e. assertions forward and backward respectively, giving null-set and a.e.
-equivalences for bi-Lipschitz parametrizations in every nonnegative real dimension. A map that
-multiplies all distances by the same factor `K ≠ 0`, a similarity of ratio `K`, multiplies
-`μH[d]` by `K ^ d` for `d ≥ 0`.
-No measurability of the parameter set or its image is required for these transport results.
+Results on the $`d`-dimensional Hausdorff measure $`\mu\mathrm{H}[d]`: it is counting measure in
+dimension zero, the fiber measures of a map continuous on a compact or σ-compact set are measurable,
+and countable covers by closed balls of small radii bound $`\mu\mathrm{H}[d]` from above.
+Inverse-Lipschitz control on a set gives a lower image-measure bound. Lipschitz and
+inverse-Lipschitz maps compare $`\mu\mathrm{H}[d]` on an image with the push-forward of
+$`\mu\mathrm{H}[d]` on the parameter set, and hence $`L^p(\mu\mathrm{H}[d])` norms of a function and
+of its pullback; these are the change-of-variables inequalities for surface integrals over images of
+a reference set. Lipschitz and inverse-Lipschitz maps transport a.e. assertions forward and backward
+respectively, giving null-set and a.e. equivalences for bi-Lipschitz parametrizations in every
+nonnegative real dimension. A map that multiplies all distances by the same factor $`K \ne 0`, a
+similarity of ratio $`K`, multiplies $`\mu\mathrm{H}[d]` by $`K^d` for $`d \ge 0`. No measurability
+of the parameter set or its image is required for these transport results.
 
 ## Zero-dimensional Hausdorff measure
 
-Zero-dimensional Hausdorff measure `μH[0]` is counting measure on every extended metric Borel
-space: each singleton has measure `1`, so finite sets are counted by finite additivity, and an
-infinite set contains finite subsets of every cardinality, so its measure is `∞`.
+Zero-dimensional Hausdorff measure $`\mu\mathrm{H}[0]` is counting measure on every extended metric
+Borel space: each singleton has measure $`1`, so finite sets are counted by finite additivity, and
+an infinite set contains finite subsets of every cardinality, so its measure is $`\infty`.
 
 ## Fiber measures on compact sets
 
-If `K` is a compact subset of an extended metric space and `f` is continuous on `K` with values in
-a Hausdorff space, then `y ↦ μH[d] (K ∩ f ⁻¹' {y})` is Borel measurable for every real `d`. The
-same follows for σ-compact sets, by continuity of measures from below, and up to `μ`-null sets when
-`A` contains a σ-compact subset `S` whose complement `A \ S` has `μH[d]`-null fibers `μ`-almost
-everywhere. These are the fiber measures integrated by the coarea formula.
+If $`K` is a compact subset of an extended metric space and $`f` is continuous on $`K` with values
+in a Hausdorff space, then $`y \mapsto \mu\mathrm{H}[d](K \cap f^{-1}(\{y\}))` is Borel measurable
+for every real $`d`. The same follows for σ-compact sets, by continuity of measures from below, and
+up to $`\mu`-null sets when $`A` contains a σ-compact subset $`S` whose complement $`A \setminus S`
+has $`\mu\mathrm{H}[d]`-null fibers $`\mu`-almost everywhere. These are the fiber measures
+integrated by the coarea formula.
 
-Fix a scale `r`. Write `H_r (s)` for the approximate Hausdorff content of `s` at scale `r`,
-the infimum of `∑ i, diam (t i) ^ d` over countable covers of `s` by sets of diameter at most
-`r`, and `G_r (s)` for the same infimum over covers by *open* sets. For a compact set `K`, the
-function `y ↦ G_r (K ∩ f ⁻¹' {y})` is upper semicontinuous. Indeed, if an open set `U` contains
-the fiber over `y`, then the image under `f` of the compact set `K \ U` is closed and misses `y`,
-so `U` also contains the fibers over all `y'` near `y`. Enlarging each set of a cover to a small
-open neighbourhood gives `H_r ≤ G_r ≤ H_r'` for `r' < r`. Hence
-`μH[d] (s) = ⨆ r > 0, H_r (s)` is the countable supremum `⨆ k, G_(1 / k) (s)` of upper
-semicontinuous functions of `y`.
+Fix a scale $`r`. Write $`H_r (s)` for the approximate Hausdorff content of $`s` at scale $`r`, the
+infimum of $`\sum_i \operatorname{diam}(t_i)^d` over countable covers of $`s` by sets of diameter at
+most $`r`, and $`G_r (s)` for the same infimum over covers by _open_ sets. For a compact set $`K`,
+the function $`y \mapsto G_r(K \cap f^{-1}(\{y\}))` is upper semicontinuous. Indeed, if an open set
+$`U` contains the fiber over $`y`, then the image under $`f` of the compact set $`K \setminus U` is
+closed and misses $`y`, so $`U` also contains the fibers over all $`y'` near $`y`. Enlarging each
+set of a cover to a small open neighbourhood gives $`H_r \le G_r \le H_r'` for $`r' < r`. Hence
+$`\mu\mathrm{H}[d](s) = \sup_{r > 0} H_r(s)` is the countable supremum $`\sup_k G_{1/k}(s)` of upper
+semicontinuous functions of $`y`.
 
 ## Covers by closed balls
 
-In a metric space, `μH[d] A ≤ M` as soon as `A` has countable covers by closed balls of arbitrarily
-small radii `rᵢ` with `∑ (2 rᵢ) ^ d` arbitrarily close to `M`, since a closed ball of radius `r` has
-diameter at most `2 r`. Conversely, if `μH[d] A ≠ 0` with `d ≥ 0`, the sums `∑ ediam (tᵢ) ^ d`
-over all countable covers of `A`, of any size, are bounded below by a positive constant: this is
-the lower bound that Frostman's lemma needs, since its covers by dyadic cubes are not small.
+In a metric space, $`\mu\mathrm{H}[d](A) \le M` as soon as $`A` has countable covers by closed balls
+of arbitrarily small radii $`r_i` with $`\sum_i (2 r_i)^d` arbitrarily close to $`M`, since a closed
+ball of radius $`r` has diameter at most $`2 r`. Conversely, if $`\mu\mathrm{H}[d](A) \ne 0` with
+$`d \ge 0`, the sums $`\sum_i \operatorname{ediam}(t_i)^d` over all countable covers of $`A`, of any
+size, are bounded below by a positive constant: this is the lower bound that Frostman's lemma needs,
+since its covers by dyadic cubes are not small.
 
 ## Volume in real coordinates
 
 For the maximum norm on a finite product of real lines, a Lipschitz map with constant
-`K` expands volume by at most `K` to the power of the dimension. An antilipschitz bound
+$`K` expands volume by at most $`K` to the power of the dimension. An antilipschitz bound
 gives the corresponding estimate on preimages within the domain.
 
 ## Main declarations
 
-* `LipschitzOnWith.volume_image_le` bounds the volume of an image.
-* `AntilipschitzWith.volume_inter_preimage_le` bounds the volume of a preimage.
+* {forward}`LipschitzOnWith.volume_image_le` bounds the volume of an image.
+* {forward}`AntilipschitzWith.volume_inter_preimage_le` bounds the volume of a preimage.
 
-* `AntilipschitzWith.le_hausdorffMeasure_image_of_domRestrict`: localized lower image-measure bound.
-* `AntilipschitzWith.ae_hausdorffMeasure_of_image` and
-  `LipschitzOnWith.ae_hausdorffMeasure_image`: one-sided a.e. transport.
-* `LipschitzOnWith.hausdorffMeasure_image_eq_zero_iff` and
-  `LipschitzOnWith.ae_hausdorffMeasure_image_iff`: bi-Lipschitz null-set and a.e. transport.
-* `LipschitzOnWith.hausdorffMeasure_image_lt_top`: a Lipschitz image of a bounded subset of a
-  finite-dimensional real normed space `E` has finite `μH[dim E]`.
-* `LipschitzOnWith.restrict_image_hausdorffMeasure_le` and
-  `AntilipschitzWith.map_restrict_hausdorffMeasure_le`: comparison of `μH[d]` on `f '' s` with
-  the push-forward of `μH[d]` on `s`, with factor `K ^ d` for a `K`-Lipschitz map and `L ^ d` in
-  the other direction for an `L`-inverse-Lipschitz one.
-* `LipschitzOnWith.eLpNorm_restrict_image_smul_hausdorffMeasure_le` and
-  `AntilipschitzWith.eLpNorm_comp_restrict_hausdorffMeasure_le`: the resulting two-sided
-  comparison of `Lᵖ(μH[d])` norms of `g` on `f '' s` and of `g ∘ f` on `s`.
-* `TauCeti.hausdorffMeasure_image_of_edist_eq`: a map scaling all distances by `K ≠ 0` scales
-  `μH[d]` by `K ^ d` for `d ≥ 0`.
-* `TauCeti.hausdorffMeasure_zero_eq_count`: zero-dimensional Hausdorff measure is counting
-  measure, and `TauCeti.hausdorffMeasure_zero_apply`: it gives `encard` on every set.
-* `IsCompact.measurable_hausdorffMeasure_inter_preimage`: fiber measures of a continuous map on a
-  compact set are measurable.
-* `IsSigmaCompact.measurable_hausdorffMeasure_inter_preimage`: the same on a σ-compact set.
-* `TauCeti.aemeasurable_hausdorffMeasure_inter_preimage_of_ae_eq_zero`: almost-everywhere
-  measurability of fiber measures when `A` contains a σ-compact subset `S` on which `f` is
-  continuous and `A \ S` has almost-everywhere null fibers.
-* `TauCeti.hausdorffMeasure_le_of_forall_exists_closedBall_cover`: an upper bound for `μH[d]` from
-  countable covers by small closed balls.
-* `TauCeti.exists_pos_forall_le_tsum_ediam_rpow`: a set of nonzero `μH[d]`, `d ≥ 0`, has
-  `d`-dimensional cover sums bounded below by a positive constant, for covers of any size.
+* {forward}`AntilipschitzWith.le_hausdorffMeasure_image_of_domRestrict`: localized lower
+  image-measure bound.
+* {forward}`AntilipschitzWith.ae_hausdorffMeasure_of_image` and
+  {forward}`LipschitzOnWith.ae_hausdorffMeasure_image`: one-sided a.e. transport.
+* {forward}`LipschitzOnWith.hausdorffMeasure_image_eq_zero_iff` and
+  {forward}`LipschitzOnWith.ae_hausdorffMeasure_image_iff`: bi-Lipschitz null-set and a.e.
+  transport.
+* {forward}`LipschitzOnWith.hausdorffMeasure_image_lt_top`: a Lipschitz image of a bounded subset of
+  a finite-dimensional real normed space $`E` has finite $`\mu\mathrm{H}[\dim E]`.
+* {forward}`LipschitzOnWith.restrict_image_hausdorffMeasure_le` and
+  {forward}`AntilipschitzWith.map_restrict_hausdorffMeasure_le`: comparison of $`\mu\mathrm{H}[d]`
+  on $`f '' s` with the push-forward of $`\mu\mathrm{H}[d]` on $`s`, with factor $`K^d` for a
+  $`K`-Lipschitz map and $`L^d` in the other direction for an $`L`-inverse-Lipschitz one.
+* {forward}`LipschitzOnWith.eLpNorm_restrict_image_smul_hausdorffMeasure_le` and
+  {forward}`AntilipschitzWith.eLpNorm_comp_restrict_hausdorffMeasure_le`: the resulting two-sided
+  comparison of $`L^p(\mu\mathrm{H}[d])` norms of $`g` on $`f '' s` and of $`g \circ f` on $`s`.
+* {forward}`TauCeti.hausdorffMeasure_image_of_edist_eq`: a map scaling all distances by $`K \ne 0`
+  scales $`\mu\mathrm{H}[d]` by $`K^d` for $`d \ge 0`.
+* {forward}`TauCeti.hausdorffMeasure_zero_eq_count`: zero-dimensional Hausdorff measure is counting
+  measure, and {forward}`TauCeti.hausdorffMeasure_zero_apply`: it gives {name}`Set.encard` on every
+  set.
+* {forward}`IsCompact.measurable_hausdorffMeasure_inter_preimage`: fiber measures of a continuous
+  map on a compact set are measurable.
+* {forward}`IsSigmaCompact.measurable_hausdorffMeasure_inter_preimage`: the same on a σ-compact set.
+* {forward}`TauCeti.aemeasurable_hausdorffMeasure_inter_preimage_of_ae_eq_zero`: almost-everywhere
+  measurability of fiber measures when $`A` contains a σ-compact subset $`S` on which $`f` is
+  continuous and $`A \setminus S` has almost-everywhere null fibers.
+* {forward}`TauCeti.hausdorffMeasure_le_of_forall_exists_closedBall_cover`: an upper bound for
+  $`\mu\mathrm{H}[d]` from countable covers by small closed balls.
+* {forward}`TauCeti.exists_pos_forall_le_tsum_ediam_rpow`: a set of nonzero $`\mu\mathrm{H}[d]`,
+  $`d \ge 0`, has $`d`-dimensional cover sums bounded below by a positive constant, for covers of
+  any size.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4.1 (measurability of the fiber measures in the coarea formula).
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, draft of 1 December 2015,
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, draft of 1 December 2015,
   Proposition 1.2.6 (covers of any size).
 -/
 
@@ -118,7 +127,7 @@ variable {X Y : Type*} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
   {L : ℝ≥0} {f : X → Y} {s : Set X}
 
-/-- Inverse-Lipschitz control on `s` bounds its raw Hausdorff measure by that of its image. -/
+/-- Inverse-Lipschitz control on {lean}`s` bounds its raw Hausdorff measure by that of its image. -/
 theorem le_hausdorffMeasure_image_of_domRestrict
     (hi : AntilipschitzWith L (s.domRestrict f)) {d : ℝ} (hd : 0 ≤ d) :
     μH[d] s ≤ (L : ℝ≥0∞) ^ d * μH[d] (f '' s) := by
@@ -140,9 +149,10 @@ theorem ae_hausdorffMeasure_of_image (hi : AntilipschitzWith L (s.domRestrict f)
     (s := s ∩ f ⁻¹' {y | ¬p y}) hd
   exact nonpos_iff_eq_zero.mp (hle.trans_eq (by rw [h, mul_zero]))
 
-/-- **Push-forward of Hausdorff measure under an inverse-Lipschitz map.** If `f` is
-`L`-inverse-Lipschitz on `s`, then the push-forward under `f` of `μH[d]` restricted to `s` is at
-most `L ^ d` times `μH[d]` restricted to `f '' s`, for every `d ≥ 0`. -/
+/-- *Push-forward of Hausdorff measure under an inverse-Lipschitz map.* If {lean}`f` is
+{lean}`L`-inverse-Lipschitz on {lean}`s`, then the push-forward under {lean}`f` of
+$`\mu\mathrm{H}[d]` restricted to {lean}`s` is at most $`L^d` times $`\mu\mathrm{H}[d]` restricted
+to $`f '' s`, for every $`d \ge 0`. -/
 theorem map_restrict_hausdorffMeasure_le (hi : AntilipschitzWith L (s.domRestrict f)) {d : ℝ}
     (hfm : AEMeasurable f (μH[d].restrict s)) (hd : 0 ≤ d) :
     (μH[d].restrict s).map f ≤ ((L : ℝ≥0∞) ^ d) • (μH[d] : Measure Y).restrict (f '' s) := by
@@ -152,9 +162,10 @@ theorem map_restrict_hausdorffMeasure_le (hi : AntilipschitzWith L (s.domRestric
     Measure.restrict_apply ht, ← Set.image_preimage_inter]
   exact (hi.domRestrict_mono Set.inter_subset_right).le_hausdorffMeasure_image_of_domRestrict hd
 
-/-- **`Lᵖ` norms on the source of an inverse-Lipschitz map.** If `f` is `L`-inverse-Lipschitz on
-`s` and `d ≥ 0`, then for every `p` the `Lᵖ(μH[d])` norm of `g ∘ f` on `s` is at most
-`(L ^ d) ^ (1 / p)` times the `Lᵖ(μH[d])` norm of `g` on `f '' s`. -/
+/-- *$`L^p` norms on the source of an inverse-Lipschitz map.* If {lean}`f` is
+{lean}`L`-inverse-Lipschitz on {lean}`s` and $`d \ge 0`, then for every {lean}`p` the
+$`L^p(\mu\mathrm{H}[d])` norm of $`g \circ f` on {lean}`s` is at most $`(L^d)^{1 / p}` times the
+$`L^p(\mu\mathrm{H}[d])` norm of {lean}`g` on $`f '' s`. -/
 theorem eLpNorm_comp_restrict_hausdorffMeasure_le {ε : Type*} [TopologicalSpace ε]
     [ContinuousENorm ε] (hi : AntilipschitzWith L (s.domRestrict f)) {d : ℝ}
     (hfm : AEMeasurable f (μH[d].restrict s)) (hd : 0 ≤ d) {g : Y → ε}
@@ -205,10 +216,11 @@ theorem ae_hausdorffMeasure_image_iff (hf : LipschitzOnWith K f s)
       ∀ᵐ x ∂(μH[d] : Measure X), x ∈ s → p (f x) := by
   exact ⟨hi.ae_hausdorffMeasure_of_image hd, hf.ae_hausdorffMeasure_image hd⟩
 
-/-- **Lipschitz images of bounded sets have finite Hausdorff measure in the source dimension.**
-If `f` is Lipschitz on a bounded subset `s` of a finite-dimensional real normed space `E`, then
-`f '' s` has finite `μH[dim E]`: the image measure is at most `K ^ dim E` times `μH[dim E] s`,
-which is finite since `μH[dim E]` is an additive Haar measure on `E`. -/
+/-- *Lipschitz images of bounded sets have finite Hausdorff measure in the source dimension.* If
+{lean}`f` is Lipschitz on a bounded subset {lean}`s` of a finite-dimensional real normed space
+{lean}`E`, then $`f '' s` has finite $`\mu\mathrm{H}[\dim E]`: the image measure is at most
+$`K^{\dim E}` times $`\mu\mathrm{H}[\dim E](s)`, which is finite since $`\mu\mathrm{H}[\dim E]` is
+an additive Haar measure on {lean}`E`. -/
 theorem hausdorffMeasure_image_lt_top {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {f : E → Y} {s : Set E}
     (hf : LipschitzOnWith K f s) (hs : Bornology.IsBounded s) :
@@ -216,9 +228,10 @@ theorem hausdorffMeasure_image_lt_top {E : Type*} [NormedAddCommGroup E] [Normed
   (hf.hausdorffMeasure_image_le (Nat.cast_nonneg _)).trans_lt
     (ENNReal.mul_lt_top (by finiteness) hs.measure_lt_top)
 
-/-- **Hausdorff measure on a Lipschitz image.** If `f` is `K`-Lipschitz on `s`, then `μH[d]`
-restricted to `f '' s` is at most `K ^ d` times the push-forward under `f` of `μH[d]` restricted
-to `s`, for every `d ≥ 0`. No injectivity of `f` is needed. -/
+/-- *Hausdorff measure on a Lipschitz image.* If {lean}`f` is {lean}`K`-Lipschitz on {lean}`s`, then
+$`\mu\mathrm{H}[d]` restricted to $`f '' s` is at most $`K^d` times the push-forward under {lean}`f`
+of $`\mu\mathrm{H}[d]` restricted to {lean}`s`, for every $`d \ge 0`. No injectivity of {lean}`f` is
+needed. -/
 theorem restrict_image_hausdorffMeasure_le (hf : LipschitzOnWith K f s) {d : ℝ}
     (hfm : AEMeasurable f (μH[d].restrict s)) (hd : 0 ≤ d) :
     (μH[d] : Measure Y).restrict (f '' s) ≤ ((K : ℝ≥0∞) ^ d) • (μH[d].restrict s).map f := by
@@ -228,8 +241,8 @@ theorem restrict_image_hausdorffMeasure_le (hf : LipschitzOnWith K f s) {d : ℝ
   exact ((hf.mono Set.inter_subset_right).hausdorffMeasure_image_le hd).trans
     (mul_le_mul_right (Measure.le_restrict_apply _ _) _)
 
-/-- For a finite nonnegative multiple of Hausdorff measure in dimension `d ≥ 0`, the `Lᵖ`
-seminorm on the image of a `K`-Lipschitz map is at most `(K ^ d) ^ (1 / p)` times the seminorm
+/-- For a finite nonnegative multiple of Hausdorff measure in dimension $`d \ge 0`, the $`L^p`
+seminorm on the image of a {lean}`K`-Lipschitz map is at most $`(K^d)^{1 / p}` times the seminorm
 of the pullback. The map is a.e. measurable on the source for Hausdorff measure, and the
 function is a.e. strongly measurable for the pushforward of the scaled source measure. -/
 theorem eLpNorm_restrict_image_smul_hausdorffMeasure_le {ε : Type*} [TopologicalSpace ε]
@@ -248,8 +261,10 @@ end LipschitzOnWith
 
 namespace TauCeti
 
-/-- Zero-dimensional Hausdorff measure is counting measure. Thus the normalized Euclidean
-Hausdorff measure `μHE[0]` also counts points, by `euclideanHausdorffMeasure_zero`. -/
+/-- Zero-dimensional Hausdorff measure is counting measure. Thus the normalized Euclidean Hausdorff
+measure $`\mu\mathrm{HE}[0]` also counts points, by
+{name (scope := "Mathlib.Geometry.Euclidean.Volume.Measure")}`MeasureTheory.Measure.euclideanHausdorffMeasure_zero`.
+-/
 @[simp]
 theorem hausdorffMeasure_zero_eq_count {X : Type*} [EMetricSpace X] [MeasurableSpace X]
     [BorelSpace X] : (μH[0] : Measure X) = count := by
@@ -275,8 +290,8 @@ theorem hausdorffMeasure_zero_apply {X : Type*} [EMetricSpace X] [MeasurableSpac
   · exact count_apply hfin.measurableSet
   · rw [count_apply_infinite hinf, hinf.encard_eq, ENat.toENNReal_top]
 
-/-- A map multiplying every extended distance by the same factor `K ≠ 0` multiplies the
-`d`-dimensional Hausdorff measure of every set by `K ^ d`, for `d ≥ 0`. -/
+/-- A map multiplying every extended distance by the same factor $`K \ne 0` multiplies the
+{lean}`d`-dimensional Hausdorff measure of every set by $`K^d`, for $`d \ge 0`. -/
 theorem hausdorffMeasure_image_of_edist_eq {X Y : Type*} [EMetricSpace X] [MeasurableSpace X]
     [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {K : ℝ≥0}
     (hK : K ≠ 0) (hf : ∀ x y, edist (f x) (f y) = K * edist x y) {d : ℝ} (hd : 0 ≤ d)
@@ -299,14 +314,15 @@ end TauCeti
 
 variable {X Y : Type*} [EMetricSpace X]
 
-/-- The approximate `d`-dimensional Hausdorff content of `s` at scale `r`: the infimum of the
-`d`-dimensional sums of countable covers of `s` by sets of diameter at most `r`. -/
+/-- The approximate {lean}`d`-dimensional Hausdorff content of {lean}`s` at scale {lean}`r`: the
+infimum of the {lean}`d`-dimensional sums of countable covers of {lean}`s` by sets of diameter at
+most {lean}`r`. -/
 private noncomputable def content (d : ℝ) (r : ℝ≥0∞) (s : Set X) : ℝ≥0∞ :=
   ⨅ (t : ℕ → Set X) (_ : s ⊆ ⋃ n, t n) (_ : ∀ n, ediam (t n) ≤ r),
     ∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ d
 
-/-- The approximate `d`-dimensional Hausdorff content of `s` at scale `r` computed with covers by
-open sets. -/
+/-- The approximate {lean}`d`-dimensional Hausdorff content of {lean}`s` at scale {lean}`r` computed
+with covers by open sets. -/
 private noncomputable def openContent (d : ℝ) (r : ℝ≥0∞) (s : Set X) : ℝ≥0∞ :=
   ⨅ (t : ℕ → Set X) (_ : ∀ n, IsOpen (t n)) (_ : s ⊆ ⋃ n, t n) (_ : ∀ n, ediam (t n) ≤ r),
     ∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ d
@@ -320,7 +336,7 @@ private theorem content_le_openContent (d : ℝ) (r : ℝ≥0∞) (s : Set X) :
   iInf_mono fun _ ↦ le_iInf fun _ ↦ le_rfl
 
 /-- Enlarging the sets of a cover to small open neighbourhoods shows that covers by open sets of
-diameter at most `r` are as efficient as arbitrary covers of diameter at most `r' < r`. -/
+diameter at most {lean}`r` are as efficient as arbitrary covers of diameter at most $`r' < r`. -/
 private theorem openContent_le_content (d : ℝ) {r r' : ℝ≥0∞} (hr : r' < r) (s : Set X) :
     openContent d r s ≤ content d r' s := by
   refine le_iInf₂ fun t hst ↦ le_iInf fun htr ↦ ENNReal.le_of_forall_pos_le_add fun ε hε _ ↦ ?_
@@ -369,7 +385,7 @@ private theorem upperSemicontinuous_openContent [TopologicalSpace Y] [T2Space Y]
 variable [MeasurableSpace X] [BorelSpace X]
 
 /-- Hausdorff measure is the countable supremum of the open-cover contents at the scales
-`1 / k`. -/
+$`1 / k`. -/
 private theorem hausdorffMeasure_eq_iSup_openContent (d : ℝ) (s : Set X) :
     μH[d] s = ⨆ k : ℕ, openContent d (k : ℝ≥0∞)⁻¹ s := by
   refine le_antisymm ?_ (iSup_le fun k ↦ ?_)
@@ -389,17 +405,17 @@ section Compact
 variable [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   {f : X → Y}
 
-/-- **Fiber measures on a compact set are measurable.** If `f` is continuous on a compact set
-`K` of an extended metric space, with values in a Hausdorff space, then for every `d` the
-function `y ↦ μH[d] (K ∩ f ⁻¹' {y})` is Borel measurable. -/
+/-- *Fiber measures on a compact set are measurable.* If {lean}`f` is continuous on a compact set
+{lean}`K` of an extended metric space, with values in a Hausdorff space, then for every {lean}`d`
+the function $`y \mapsto \mu\mathrm{H}[d](K \cap f^{-1}(\{y\}))` is Borel measurable. -/
 theorem IsCompact.measurable_hausdorffMeasure_inter_preimage {K : Set X} (hK : IsCompact K)
     (hf : ContinuousOn f K) (d : ℝ) : Measurable fun y ↦ μH[d] (K ∩ f ⁻¹' {y}) := by
   simp_rw [hausdorffMeasure_eq_iSup_openContent d]
   exact Measurable.iSup fun k ↦ (upperSemicontinuous_openContent hK hf d _).measurable
 
-/-- **Fiber measures on a σ-compact set are measurable.** If `f` is continuous on a σ-compact set
-`A` of an extended metric space, with values in a Hausdorff space, then for every `d` the
-function `y ↦ μH[d] (A ∩ f ⁻¹' {y})` is Borel measurable. -/
+/-- *Fiber measures on a σ-compact set are measurable.* If {lean}`f` is continuous on a σ-compact
+set {lean}`A` of an extended metric space, with values in a Hausdorff space, then for every
+{lean}`d` the function {lean}`fun y ↦ μH[d] (A ∩ f ⁻¹' {y})` is Borel measurable. -/
 theorem IsSigmaCompact.measurable_hausdorffMeasure_inter_preimage {A : Set X}
     (hA : IsSigmaCompact A) (hf : ContinuousOn f A) (d : ℝ) :
     Measurable fun y ↦ μH[d] (A ∩ f ⁻¹' {y}) := by
@@ -413,10 +429,11 @@ theorem IsSigmaCompact.measurable_hausdorffMeasure_inter_preimage {A : Set X}
     (isCompact_accumulate hK n).measurable_hausdorffMeasure_inter_preimage
       (hf.mono (accumulate_subset_iUnion n)) d
 
-/-- **Fiber measures on a set σ-compact up to a fiberwise-null remainder are almost everywhere
-measurable.** If `f` is continuous on a σ-compact subset `S ⊆ A` of an extended metric space, with
-values in a Hausdorff space whose open sets are measurable, and `μ`-almost every fiber of `A \ S`
-is `μH[d]`-null, then `y ↦ μH[d] (A ∩ f ⁻¹' {y})` is `μ`-almost everywhere measurable. -/
+/-- *Fiber measures on a set σ-compact up to a fiberwise-null remainder are almost everywhere
+measurable.* If {lean}`f` is continuous on a σ-compact subset $`S \subseteq A` of an extended metric
+space, with values in a Hausdorff space whose open sets are measurable, and {lean}`μ`-almost every
+fiber of {lean}`A \ S` is $`\mu\mathrm{H}[d]`-null, then {lean}`fun y ↦ μH[d] (A ∩ f ⁻¹' {y})` is
+{lean}`μ`-almost everywhere measurable. -/
 theorem TauCeti.aemeasurable_hausdorffMeasure_inter_preimage_of_ae_eq_zero {A S : Set X}
     {μ : Measure Y} {d : ℝ} (hSA : S ⊆ A) (hS : IsSigmaCompact S) (hf : ContinuousOn f S)
     (hnull : ∀ᵐ y ∂μ, μH[d] ((A \ S) ∩ f ⁻¹' {y}) = 0) :
@@ -432,9 +449,10 @@ universe u
 
 namespace TauCeti
 
-/-- **Hausdorff measure from closed-ball covers.** If for every `δ > 0` and `ε > 0` the set `A` is
-covered by countably many closed balls of radii at most `δ` with `∑ (2 rᵢ) ^ d ≤ M + ε`, then
-`μH[d] A ≤ M`. This is `hausdorffMeasure_le_liminf_tsum` for covers by closed balls. -/
+/-- *Hausdorff measure from closed-ball covers.* If for every $`\delta > 0` and $`\varepsilon > 0`
+the set {lean}`A` is covered by countably many closed balls of radii at most $`\delta` with
+$`\sum_i (2 r_i)^d \le M + \varepsilon`, then {lean}`μH[d] A ≤ M`. This is
+{name}`hausdorffMeasure_le_liminf_tsum` for covers by closed balls. -/
 theorem hausdorffMeasure_le_of_forall_exists_closedBall_cover {X : Type u} [MetricSpace X]
     [MeasurableSpace X] [BorelSpace X] {d : ℝ} {A : Set X} {M : ℝ≥0∞}
     (h : ∀ δ : ℝ, 0 < δ → ∀ ε : ℝ≥0∞, 0 < ε →
@@ -474,10 +492,11 @@ theorem hausdorffMeasure_le_of_forall_exists_closedBall_cover {X : Type u} [Metr
           ENNReal.rpow_le_rpow (hball n i) hd).trans (hsum n))
     _ = M := hlim.liminf_eq
 
-/-- **Covers of any size.** If `μH[d] A ≠ 0` for some `d ≥ 0`, the sums `∑ i, ediam (t i) ^ d`
-over the countable covers `t` of `A`, with no restriction on the diameters of the sets, are
-bounded below by a positive constant (Bishop and Peres, Proposition 1.2.6: `μH[d] A` vanishes
-if and only if the `d`-dimensional Hausdorff content of `A` does). -/
+/-- *Covers of any size.* If {lean}`μH[d] A ≠ 0` for some $`d \ge 0`, the sums
+$`\sum_i \operatorname{ediam}(t_i)^d` over the countable covers $`t` of {lean}`A`, with no
+restriction on the diameters of the sets, are bounded below by a positive constant (Bishop and
+Peres, Proposition 1.2.6: {lean}`μH[d] A` vanishes if and only if the {lean}`d`-dimensional
+Hausdorff content of {lean}`A` does). -/
 theorem exists_pos_forall_le_tsum_ediam_rpow {X : Type*} [EMetricSpace X] [MeasurableSpace X]
     [BorelSpace X] {d : ℝ} (hd : 0 ≤ d) {A : Set X} (h : μH[d] A ≠ 0) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ (ι : Type*) [Countable ι] (t : ι → Set X), A ⊆ ⋃ i, t i →

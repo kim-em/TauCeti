@@ -15,27 +15,34 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Algebra.Star.SelfAdjoint.BaseChange
 import TauCeti.Logic.Equiv.StrictUpper
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue measure on skew-Hermitian matrices
 
-`TauCeti.skewHermitianLebesgue p` is the image of the coordinate Lebesgue measure
-`TauCeti.hermitianLebesgue p` on the Hermitian matrices of size `p` under `S ↦ i S`. In
-coordinates it is the Lebesgue measure of the entries `Im S_aa` and `Re S_ab`, `Im S_ab` (`a < b`)
-of a skew-Hermitian matrix `S`; divided by the volume of `U(p)` it is the measure that gives the
-compact-dual normalisation of the Cayley measure (`Matrix.unitaryGroupOf.cayleyMeasure`).
+{forward_lean}`TauCeti.skewHermitianLebesgue p` is the image of the coordinate Lebesgue measure
+{forward_lean}`TauCeti.hermitianLebesgue p` on the Hermitian matrices of size $`p` under
+$`S \mapsto i S`. In coordinates it is the Lebesgue measure of the entries
+$`\operatorname{Im} S_{aa}` and $`\operatorname{Re} S_{ab}`, $`\operatorname{Im} S_{ab}` ($`a < b`)
+of a skew-Hermitian matrix $`S`; divided by the volume of $`U(p)` it is the measure that gives the
+compact-dual normalisation of the Cayley measure
+({name (scope := "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Haar.Basic")}`Matrix.unitaryGroupOf.cayleyMeasure`).
 
 ## Main results
 
-* `TauCeti.skewHermitianLebesgue`, with `TauCeti.lintegral_skewHermitianLebesgue`:
-  `∫⁻ S, g S ∂skewHermitianLebesgue p = ∫⁻ H, g (i H) ∂hermitianLebesgue p`.
-* `TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add`: writing a square complex matrix
-  as `Z = S + T / 2` with `S` skew-Hermitian and `T` Hermitian, `dZ = 2 ^ (-p) dS dT`. This is
-  `TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_I_smul_add` with `S = i H`.
-* `TauCeti.lintegral_skewHermitianLebesgue_eq_lintegral_upper`: integrals for
-  `TauCeti.skewHermitianLebesgue p` are Lebesgue integrals over the entries `S_ab` (`a < b`) in
-  `ℂ` and the numbers `Im S_aa` in `ℝ`, with
-  `S = TauCeti.skewAdjointOfStrictUpper (S_ab) + diag(i Im S_aa)`.
+* {forward}`TauCeti.skewHermitianLebesgue`, with {forward}`TauCeti.lintegral_skewHermitianLebesgue`:
+  $`\int^- g(S) \, \partial \operatorname{skewHermitianLebesgue}(p) = \int^- g(i H) \, \partial \operatorname{hermitianLebesgue}(p)`.
+* {forward}`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add`: writing a square complex
+  matrix as $`Z = S + T / 2` with $`S` skew-Hermitian and $`T` Hermitian,
+  $`dZ = 2^{-p} \, dS \, dT`. This is
+  {name}`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_I_smul_add` with $`S = i H`.
+* {forward}`TauCeti.lintegral_skewHermitianLebesgue_eq_lintegral_upper`: integrals for
+  {forward_lean}`TauCeti.skewHermitianLebesgue p` are Lebesgue integrals over the entries $`S_{ab}`
+  ($`a < b`) in $`\mathbb{C}` and the numbers $`\operatorname{Im} S_{aa}` in $`\mathbb{R}`, with
+  $`S = \operatorname{skewAdjointOfStrictUpper}(S_{ab}) + \operatorname{diag}(i \operatorname{Im} S_{aa})`
+  (see {forward}`TauCeti.skewAdjointOfStrictUpper`).
 -/
 
 public section
@@ -49,16 +56,17 @@ namespace TauCeti
 
 variable (p : ℕ)
 
-/-- **Lebesgue measure on the skew-Hermitian matrices** of size `p`: the image of
-`TauCeti.hermitianLebesgue p` under `H ↦ i H`, that is, the Lebesgue measure of the coordinates
-`Im S_aa` and `Re S_ab`, `Im S_ab` (`a < b`). The map `H ↦ i H` is the inverse of
-`TauCeti.skewAdjointEquivSelfAdjoint` for the skew-adjoint unit `-i`. -/
+/-- *Lebesgue measure on the skew-Hermitian matrices* of size {lean}`p`: the image of
+{lean}`TauCeti.hermitianLebesgue p` under $`H \mapsto i H`, that is, the Lebesgue measure of the
+coordinates $`\operatorname{Im} S_{aa}` and $`\operatorname{Re} S_{ab}`, $`\operatorname{Im} S_{ab}`
+($`a < b`). The map $`H \mapsto i H` is the inverse of {name}`TauCeti.skewAdjointEquivSelfAdjoint`
+for the skew-adjoint unit $`-i`. -/
 def skewHermitianLebesgue : Measure (skewAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :=
   (hermitianLebesgue p).map (skewAdjointEquivSelfAdjoint (-Units.mk0 I I_ne_zero)
     (neg_mem Complex.val_mk0_I_mem_skewAdjoint)).symm
 
-/-- Defining formula for `TauCeti.skewHermitianLebesgue`: the image of
-`TauCeti.hermitianLebesgue p` under `H ↦ i H`. -/
+/-- Defining formula for {name}`TauCeti.skewHermitianLebesgue`: the image of
+{lean}`TauCeti.hermitianLebesgue p` under $`H \mapsto i H`. -/
 theorem skewHermitianLebesgue_def :
     skewHermitianLebesgue p =
       (hermitianLebesgue p).map (skewAdjointEquivSelfAdjoint (-Units.mk0 I I_ne_zero)
@@ -67,8 +75,8 @@ theorem skewHermitianLebesgue_def :
 instance isAddHaarMeasure_skewHermitianLebesgue : (skewHermitianLebesgue p).IsAddHaarMeasure :=
   (skewAdjointEquivSelfAdjoint _ _).symm.toContinuousLinearEquiv.isAddHaarMeasure_map _
 
-/-- Integrals for `TauCeti.skewHermitianLebesgue` are integrals of `H ↦ g (i H)` for
-`TauCeti.hermitianLebesgue`. -/
+/-- Integrals for {name}`TauCeti.skewHermitianLebesgue` are integrals of $`H \mapsto g(i H)` for
+{name}`TauCeti.hermitianLebesgue`. -/
 theorem lintegral_skewHermitianLebesgue (g : Matrix (Fin p) (Fin p) ℂ → ℝ≥0∞) :
     ∫⁻ S, g S ∂skewHermitianLebesgue p =
       ∫⁻ H, g (I • (H : Matrix (Fin p) (Fin p) ℂ)) ∂hermitianLebesgue p := by
@@ -78,9 +86,10 @@ theorem lintegral_skewHermitianLebesgue (g : Matrix (Fin p) (Fin p) ℂ → ℝ�
   simp
 
 variable {p} in
-/-- **Lebesgue measure on square matrices in skew-Hermitian and Hermitian coordinates.** Writing a
-complex matrix of size `p` as `Z = S + T / 2`, with `S` skew-Hermitian and `T` Hermitian,
-`dZ = 2 ^ (-p) dS dT` for `TauCeti.skewHermitianLebesgue p` and `TauCeti.hermitianLebesgue p`. -/
+/-- *Lebesgue measure on square matrices in skew-Hermitian and Hermitian coordinates.* Writing a
+complex matrix of size {lean}`p` as $`Z = S + T / 2`, with $`S` skew-Hermitian and $`T` Hermitian,
+$`dZ = 2^{-p} \, dS \, dT` for {lean}`TauCeti.skewHermitianLebesgue p` and
+{lean}`TauCeti.hermitianLebesgue p`. -/
 theorem lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add
     {g : Matrix (Fin p) (Fin p) ℂ → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ Z, g Z = (2 ^ p)⁻¹ * ∫⁻ T, ∫⁻ S, g ((S : Matrix (Fin p) (Fin p) ℂ) +
@@ -92,10 +101,10 @@ theorem lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add
     fun M ↦ g (M + (2⁻¹ : ℝ) • (T : Matrix (Fin p) (Fin p) ℂ))).symm
 
 variable {p} in
-/-- Real coordinates for the pairs `(q₁, q₂)` of complex entries above the diagonal and real
-numbers on it, preserving Lebesgue measure: `Im q₁` above the diagonal, `-Re q₁` below it and `q₂`
-on it. These are the Hermitian coordinates of `-i S` for the skew-Hermitian `S` with entries `q₁`
-above the diagonal and `i q₂` on it. -/
+/-- Real coordinates for the pairs $`(q_1, q_2)` of complex entries above the diagonal and real
+numbers on it, preserving Lebesgue measure: $`\operatorname{Im} q_1` above the diagonal,
+$`-\operatorname{Re} q_1` below it and $`q_2` on it. These are the Hermitian coordinates of $`-i S`
+for the skew-Hermitian $`S` with entries $`q_1` above the diagonal and $`i q_2` on it. -/
 private theorem exists_measurePreserving_upperCoords :
     ∃ E : (FinStrictUpper p → ℂ) × (Fin p → ℝ) ≃ᵐ (Fin p × Fin p → ℝ),
       MeasurePreserving E volume volume ∧ ∀ q a b, E q (a, b) =
@@ -134,10 +143,11 @@ private theorem exists_measurePreserving_upperCoords :
       measurableEquivRealProd_apply]
 
 variable {p} in
-/-- **`TauCeti.skewHermitianLebesgue p` in the entries above the diagonal and on it.** Integrals for
-it are Lebesgue integrals of the skew-Hermitian matrix `skewAdjointOfStrictUpper q₁ + diag(i q₂)`,
-with the entries `q₁(a, b)` in `ℂ` above the diagonal (`a < b`), `-conj q₁(a, b)` below it and
-`i q₂(a)` with `q₂(a)` in `ℝ` on it. -/
+/-- *{lean}`TauCeti.skewHermitianLebesgue p` in the entries above the diagonal and on it.* Integrals
+for it are Lebesgue integrals of the skew-Hermitian matrix
+$`\operatorname{skewAdjointOfStrictUpper}(q_1) + \operatorname{diag}(i(q_2))`, with the entries
+$`q_1(a, b)` in $`\mathbb{C}` above the diagonal ($`a < b`), $`-\overline{q_1(a, b)}` below it and
+$`i q_2(a)` with $`q_2(a)` in $`\mathbb{R}` on it. -/
 theorem lintegral_skewHermitianLebesgue_eq_lintegral_upper
     (g : Matrix (Fin p) (Fin p) ℂ → ℝ≥0∞) :
     ∫⁻ S, g S ∂skewHermitianLebesgue p =

@@ -14,55 +14,59 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Homothety
 -- Proof-only: a subset of a ball with the ball's volume agrees with it a.e.
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isodiametric inequality
 
-In a finite-dimensional real inner product space of dimension `n`, a set of diameter `d`
-has measure at most that of a ball of radius `d / 2`, for any additive Haar measure `μ`:
-`μ s ≤ ω_n (d / 2) ^ n`, where `ω_n = μ (ball 0 1)`. The proof reduces to `volume` by the
-uniqueness of Haar measure, as Brunn–Minkowski is stated for `volume`.
-The constant is sharp: in a nontrivial space a closed ball of radius `r` has diameter `2 r`
-(`Metric.diam_closedBall_eq`).
+In a finite-dimensional real inner product space of dimension $`n`, a set of diameter $`d` has
+measure at most that of a ball of radius $`d / 2`, for any additive Haar measure $`\mu`:
+$`\mu s \le \omega_n (d / 2)^n`, where $`\omega_n = \mu(\operatorname{ball}(0, 1))`. The proof
+reduces to `volume` by the uniqueness of Haar measure, as Brunn–Minkowski is stated for `volume`.
+The constant is sharp: in a nontrivial space a closed ball of radius $`r` has diameter `2 r`
+({name}`Metric.diam_closedBall_eq`).
 
-No measurability is assumed: the outer volume of `s` is bounded through its closure,
+No measurability is assumed: the outer volume of $`s` is bounded through its closure,
 which has the same diameter. Brunn–Minkowski for the closure and its reflection,
-each scaled by `1 / 2`, shows that half the difference body has at least the volume
-of the closure, and half the difference body lies in the closed ball of radius `d / 2`
-(`TauCeti.half_smul_add_neg_half_smul_subset_closedBall_diam_div_two`).
+each scaled by $`1 / 2`, shows that half the difference body has at least the volume
+of the closure, and half the difference body lies in the closed ball of radius $`d / 2`
+({name}`TauCeti.half_smul_add_neg_half_smul_subset_closedBall_diam_div_two`).
 
 We give the bound against a closed ball of any center
-(`MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two`), the normalized form
-with `ω_n` (`MeasureTheory.Measure.addHaar_le_ofReal_diam_div_two_pow_mul_addHaar_ball`), a
-hypothesis-free extended form using `Metric.ediam`
-(`MeasureTheory.Measure.addHaar_le_ediam_div_two_pow_mul_addHaar_ball`), and a real-valued form
-(`MeasureTheory.Measure.addHaar_real_le_diam_div_two_pow_mul_addHaar_real_ball`).
+({forward}`MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two`), the normalized form
+with $`\omega_n`
+({forward}`MeasureTheory.Measure.addHaar_le_ofReal_diam_div_two_pow_mul_addHaar_ball`), a
+hypothesis-free extended form using {name}`Metric.ediam`
+({forward}`MeasureTheory.Measure.addHaar_le_ediam_div_two_pow_mul_addHaar_ball`), and a real-valued
+form ({forward}`MeasureTheory.Measure.addHaar_real_le_diam_div_two_pow_mul_addHaar_real_ball`).
 
 ## Equality
 
-Equality forces a ball. If a bounded set `s` has outer volume at least that of a ball of radius
-`d / 2`, `d = diam s`, then its closed convex hull `H` has the same volume and diameter, so
-Brunn–Minkowski for `H` and `-H` with weight `1 / 2` is an equality. For convex bodies of positive
-volume this makes `-H` a translate `v +ᵥ H`, so `H` is symmetric about `-(1 / 2) • v`; a symmetric
-set of diameter `d` lies in the closed ball of radius `d / 2` about its center of symmetry. Hence
-`s` lies in a closed ball of radius `d / 2`
-(`MeasureTheory.Measure.exists_subset_closedBall_diam_div_two_of_addHaar_ge`), a containment
-that fails for general sets of diameter `d`, such as equilateral triangles.
+Equality forces a ball. If a bounded set $`s` has outer volume at least that of a ball of radius
+$`d / 2`, $`d = \operatorname{diam} s`, then its closed convex hull $`H` has the same volume and
+diameter, so Brunn–Minkowski for $`H` and $`-H` with weight $`1 / 2` is an equality. For convex
+bodies of positive volume this makes $`-H` a translate `v +ᵥ H`, so $`H` is symmetric about
+$`-(1 / 2) \cdot v`; a symmetric set of diameter $`d` lies in the closed ball of radius $`d / 2`
+about its center of symmetry. Hence $`s` lies in a closed ball of radius $`d / 2`
+({forward}`MeasureTheory.Measure.exists_subset_closedBall_diam_div_two_of_addHaar_ge`), a
+containment that fails for general sets of diameter $`d`, such as equilateral triangles.
 
 For a null-measurable set, equality holds exactly when the set agrees a.e. with a
-closed ball of radius `diam s / 2`
-(`MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_ae_eq`). The
-radius is tied to the diameter of `s` itself: a null modification can enlarge the diameter
+closed ball of radius $`\operatorname{diam} s / 2`
+({forward}`MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_ae_eq`). The
+radius is tied to the diameter of $`s` itself: a null modification can enlarge the diameter
 without changing the measure.
 For a nonempty closed bounded set, in particular a convex body, equality holds exactly when the
-set is a closed ball of radius `diam s / 2`
-(`MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_eq`).
+set is a closed ball of radius $`\operatorname{diam} s / 2`
+({forward}`MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_eq`).
 
 ## References
 
-* R. J. Gardner, *The Brunn–Minkowski inequality*, Bull. Amer. Math. Soc. **39** (2002),
+* R. J. Gardner, _The Brunn–Minkowski inequality_, Bull. Amer. Math. Soc. *39* (2002),
   355–405, for the Brunn–Minkowski inequality.
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, Theorem 7.1.1, for the equality case of Brunn–Minkowski for convex bodies.
 -/
 
@@ -76,9 +80,9 @@ namespace MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Isodiametric inequality**: a bounded set has at most the measure of a closed ball whose
-radius is half its diameter, for any additive Haar measure `μ`. The set need not be measurable;
-its outer measure is bounded. -/
+/-- *Isodiametric inequality*: a bounded set has at most the measure of a closed ball whose radius
+is half its diameter, for any additive Haar measure {lean}`μ`. The set need not be measurable; its
+outer measure is bounded. -/
 theorem addHaar_le_addHaar_closedBall_diam_div_two {s : Set E} (hs : Bornology.IsBounded s)
     (x : E) : μ s ≤ μ (closedBall x (diam s / 2)) := by
   suffices volume s ≤ volume (closedBall x (diam s / 2)) from
@@ -113,16 +117,17 @@ theorem addHaar_le_addHaar_closedBall_diam_div_two {s : Set E} (hs : Bornology.I
       _ = _ := by rw [Measure.addHaar_closedBall_center volume x]
   exact (ENNReal.rpow_le_rpow_iff hp).1 hroot
 
-/-- **Isodiametric inequality** in normalized form: a bounded set `s` in dimension `n` has
-measure at most `(diam s / 2) ^ n * ω_n`, where `ω_n` is the measure of the unit ball. -/
+/-- *Isodiametric inequality* in normalized form: a bounded set {lean}`s` in dimension $`n` has
+measure at most $`(\operatorname{diam} s / 2)^n \cdot \omega_n`, where $`\omega_n` is the measure of
+the unit ball. -/
 theorem addHaar_le_ofReal_diam_div_two_pow_mul_addHaar_ball {s : Set E}
     (hs : Bornology.IsBounded s) :
     μ s ≤ ENNReal.ofReal ((diam s / 2) ^ Module.finrank ℝ E) * μ (ball (0 : E) 1) := by
   rw [← Measure.addHaar_closedBall μ 0 (by positivity)]
   exact addHaar_le_addHaar_closedBall_diam_div_two μ hs 0
 
-/-- **Isodiametric inequality** in extended form, without boundedness: a set `s` in
-dimension `n` has outer measure at most `(ediam s / 2) ^ n * ω_n`. For an unbounded set in
+/-- *Isodiametric inequality* in extended form, without boundedness: a set {lean}`s` in
+dimension $`n` has outer measure at most `(ediam s / 2) ^ n * ω_n`. For an unbounded set in
 positive dimension the right side is infinite. -/
 theorem addHaar_le_ediam_div_two_pow_mul_addHaar_ball (s : Set E) :
     μ s ≤ (ediam s / 2) ^ Module.finrank ℝ E * μ (ball (0 : E) 1) := by
@@ -141,9 +146,9 @@ theorem addHaar_le_ediam_div_two_pow_mul_addHaar_ball (s : Set E) :
     ENNReal.top_pow hn, ENNReal.top_mul (measure_ball_pos μ 0 one_pos).ne']
   exact le_top
 
-/-- Real-valued **isodiametric inequality**: a bounded set `s` in dimension `n` has measure at
-most `(diam s / 2) ^ n` times the measure of the unit ball. Bounded sets have finite measure,
-so no finiteness hypothesis is needed. -/
+/-- Real-valued *isodiametric inequality*: a bounded set {lean}`s` in dimension $`n` has measure at
+most $`(\operatorname{diam} s / 2)^n` times the measure of the unit ball. Bounded sets have finite
+measure, so no finiteness hypothesis is needed. -/
 theorem addHaar_real_le_diam_div_two_pow_mul_addHaar_real_ball {s : Set E}
     (hs : Bornology.IsBounded s) :
     μ.real s ≤ (diam s / 2) ^ Module.finrank ℝ E * μ.real (ball (0 : E) 1) := by
@@ -155,7 +160,7 @@ theorem addHaar_real_le_diam_div_two_pow_mul_addHaar_real_ball {s : Set E}
     ENNReal.toReal_mono hfin h
 
 /-- A null set with at least the volume of a closed ball of radius half its diameter has diameter
-zero, so it lies in a closed ball of radius `diam s / 2 = 0`. -/
+zero, so it lies in a closed ball of radius {lean}`diam s / 2 = 0`. -/
 private lemma exists_subset_closedBall_diam_div_two_of_volume_eq_zero {s : Set E}
     (hs : Bornology.IsBounded s) {x : E} (hvol : volume (closedBall x (diam s / 2)) ≤ volume s)
     (h0 : volume s = 0) : ∃ c, s ⊆ closedBall c (diam s / 2) := by
@@ -168,9 +173,10 @@ private lemma exists_subset_closedBall_diam_div_two_of_volume_eq_zero {s : Set E
   rw [mem_closedBall, hd, zero_div]
   exact hd ▸ dist_le_diam_of_mem hs hy ha
 
-/-- **Isodiametric equality forces a ball, containment form.** If a bounded set `s` has outer
-measure, for an additive Haar measure `μ`, at least that of a closed ball of radius `diam s / 2`,
-then `s` is contained in some closed ball of radius `diam s / 2`. No measurability is assumed. -/
+/-- *Isodiametric equality forces a ball, containment form.* If a bounded set {lean}`s` has outer
+measure, for an additive Haar measure {lean}`μ`, at least that of a closed ball of radius
+{lean}`diam s / 2`, then {lean}`s` is contained in some closed ball of radius {lean}`diam s / 2`. No
+measurability is assumed. -/
 theorem exists_subset_closedBall_diam_div_two_of_addHaar_ge {s : Set E}
     (hs : Bornology.IsBounded s) {x : E} (hvol : μ (closedBall x (diam s / 2)) ≤ μ s) :
     ∃ c, s ⊆ closedBall c (diam s / 2) := by
@@ -204,10 +210,10 @@ theorem exists_subset_closedBall_diam_div_two_of_addHaar_ge {s : Set E}
   -- Hence `H` is symmetric about `-(1 / 2) • v` and lies in the ball of radius `diam s / 2`.
   exact ⟨_, hsH.trans (hHd ▸ subset_closedBall_diam_div_two_of_neg_eq_vadd hHc.isBounded hv)⟩
 
-/-- **Equality in the isodiametric inequality, a.e. form.** A null-measurable set `s` has the
-`μ`-measure of a closed ball of radius `diam s / 2`, for an additive Haar measure `μ`, exactly when
-it agrees a.e. with such a ball. For an unbounded set `diam s = 0`, and both sides say that `s` is
-`μ`-null. -/
+/-- *Equality in the isodiametric inequality, a.e. form.* A null-measurable set {lean}`s` has the
+{lean}`μ`-measure of a closed ball of radius {lean}`diam s / 2`, for an additive Haar measure
+{lean}`μ`, exactly when it agrees a.e. with such a ball. For an unbounded set {lean}`diam s = 0`,
+and both sides say that {lean}`s` is {lean}`μ`-null. -/
 theorem addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_ae_eq {s : Set E}
     (hsm : NullMeasurableSet s μ) (x : E) :
     μ s = μ (closedBall x (diam s / 2)) ↔ ∃ c, s =ᵐ[μ] closedBall c (diam s / 2) := by
@@ -222,9 +228,9 @@ theorem addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_ae_eq {s : Set E}
     exact ⟨fun h0 ↦ ⟨x, (ae_eq_empty.2 h0).trans (ae_eq_empty.2 (measure_singleton x)).symm⟩,
       fun ⟨c, hc⟩ ↦ by rw [measure_congr hc, measure_singleton]⟩
 
-/-- **Equality in the isodiametric inequality for closed sets.** A nonempty closed bounded set `s`,
-for instance a convex body, has the `μ`-measure of a closed ball of radius `diam s / 2`, for an
-additive Haar measure `μ`, exactly when it is such a ball. -/
+/-- *Equality in the isodiametric inequality for closed sets.* A nonempty closed bounded set
+{lean}`s`, for instance a convex body, has the {lean}`μ`-measure of a closed ball of radius
+{lean}`diam s / 2`, for an additive Haar measure {lean}`μ`, exactly when it is such a ball. -/
 theorem addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_eq {s : Set E} (hsc : IsClosed s)
     (hs : Bornology.IsBounded s) (hne : s.Nonempty) (x : E) :
     μ s = μ (closedBall x (diam s / 2)) ↔ ∃ c, s = closedBall c (diam s / 2) := by

@@ -8,12 +8,14 @@ module
 public import TauCeti.MeasureTheory.Measure.IntegerValued.Selection
 public import TauCeti.MeasureTheory.Measure.Sub
 
+set_option doc.verso true
+
 /-!
 # Measurable enumeration of finite integer-valued measures
 
 A measurable family of finite integer-valued measures on a standard Borel space admits
 an enumeration of its occurrences. Each coordinate is measurable, repeated locations
-record multiplicity, and the sequence is `none` exactly after its total mass has been
+record multiplicity, and the sequence is {name}`none` exactly after its total mass has been
 exhausted. Summing the selected Dirac occurrences recovers the original measure.
 
 This finite-window enumeration permits attaching independent marks to occurrences,
@@ -22,7 +24,7 @@ optional occurrence selector, subtracting one Dirac measure at each step.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 6 (measurable enumeration and multiplicities).
 -/
 

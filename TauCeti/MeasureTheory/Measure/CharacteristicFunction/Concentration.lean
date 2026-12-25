@@ -12,43 +12,50 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.IntegralCharFun
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly concentrated families of laws and their characteristic functions
 
-Let `ν a i` be probability laws on a real inner product space, indexed by `a` along a filter `l`
-and by `i` in a row `ι a` of any type. The tails are *uniformly small*,
-`sup_i ν a i {‖x‖ > ε} → 0` for every `ε > 0`, iff the characteristic functions are *uniformly
-close to `1`*, `sup_i ‖1 - φ_{a i}(t)‖ → 0` for every `t`; the converse needs a finite-dimensional
-space and a countably generated filter. For a triangular array of real variables this is the
-characteristic-function form of infinitesimality (Kallenberg, Lemma 6.6).
+Let $`\nu a i` be probability laws on a real inner product space, indexed by $`a` along a filter
+$`l` and by $`i` in a row $`\iota a` of any type. The tails are _uniformly small_,
+$`\sup_i \nu a i \{\|x\| > \varepsilon\} \to 0` for every $`\varepsilon > 0`, iff the characteristic
+functions are *uniformly close to $`1`*, $`\sup_i \|1 - \varphi_{a i}(t)\| \to 0` for every $`t`;
+the converse needs a finite-dimensional space and a countably generated filter. For a triangular
+array of real variables this is the characteristic-function form of infinitesimality (Kallenberg,
+Lemma 6.6).
 
-The forward direction is the bound `‖1 - φ(t)‖ ≤ ε ‖t‖ + 2 ν {‖x‖ > ε}`, Tau Ceti's modulus of
-continuity `MeasureTheory.Measure.norm_charFun_sub_charFun_le` at the frequencies `0` and `t`.
-For the converse along a direction `u`, Mathlib's tail bound
-`MeasureTheory.measureReal_abs_inner_gt_le_integral_charFun`,
-`ν {|⟪u, x⟫| > ε} ≤ (ε / 2) ‖∫_{-2/ε}^{2/ε} (1 - φ(s u)) ds‖`, is applied to every `ν a i`, and the
-integrals of `sup_i ‖1 - φ_{a i}(s u)‖` tend to `0` by dominated convergence. In finite dimension,
-`‖x‖ > ε` forces a coordinate in an orthonormal basis of the separation quotient with `d`
-vectors to exceed `ε / (√d + 1)` in absolute value. A finite union bound combines the directions.
+The forward direction is the bound
+$`\|1 - \varphi(t)\| \le \varepsilon \|t\| + 2 \nu \{\|x\| > \varepsilon\}`, Tau Ceti's modulus of
+continuity {name}`MeasureTheory.Measure.norm_charFun_sub_charFun_le` at the frequencies $`0` and
+$`t`. For the converse along a direction $`u`, Mathlib's tail bound
+{name}`MeasureTheory.measureReal_abs_inner_gt_le_integral_charFun`,
+$`\nu \{|\langle u, x\rangle| > \varepsilon\} \le (\varepsilon / 2) \left\|\int_{-2/\varepsilon}^{2/\varepsilon} (1 - \varphi(s u)) \, ds\right\|`,
+is applied to every $`\nu a i`, and the integrals of $`\sup_i \|1 - \varphi_{a i}(s u)\|` tend to
+$`0` by dominated convergence. In finite dimension, $`\|x\| > \varepsilon` forces a coordinate in an
+orthonormal basis of the separation quotient with $`d` vectors to exceed
+$`\varepsilon / (\sqrt{d} + 1)` in absolute value. A finite union bound combines the directions.
 
 ## Main results
 
-* `TauCeti.tendsto_iSup_norm_one_sub_charFun_of_tendsto_iSup_measure_norm_gt`: uniformly small
-  tails give characteristic functions uniformly close to `1`, on any real inner product space,
-  along any filter.
-* `TauCeti.tendsto_iSup_measure_abs_inner_gt_of_tendsto_iSup_norm_one_sub_charFun`: if
-  `sup_i ‖1 - φ_{a i}(s u)‖ → 0` for every `s : ℝ` along a countably generated filter, then
-  `sup_i ν a i {|⟪u, x⟫| > ε} → 0` for every `ε > 0`.
-* `TauCeti.tendsto_iSup_measure_norm_gt_of_tendsto_iSup_norm_one_sub_charFun`: the converse of the
-  first result on a finite-dimensional real inner product space, along a countably generated
+* {forward}`TauCeti.tendsto_iSup_norm_one_sub_charFun_of_tendsto_iSup_measure_norm_gt`: uniformly
+  small tails give characteristic functions uniformly close to $`1`, on any real inner product
+  space, along any filter.
+* {forward}`TauCeti.tendsto_iSup_measure_abs_inner_gt_of_tendsto_iSup_norm_one_sub_charFun`: if
+  $`\sup_i \|1 - \varphi_{a i}(s u)\| \to 0` for every $`s : \mathbb{R}` along a countably generated
+  filter, then $`\sup_i \nu a i \{|\langle u, x\rangle| > \varepsilon\} \to 0` for every
+  $`\varepsilon > 0`.
+* {forward}`TauCeti.tendsto_iSup_measure_norm_gt_of_tendsto_iSup_norm_one_sub_charFun`: the converse
+  of the first result on a finite-dimensional real inner product space, along a countably generated
   filter.
 
 ## References
 
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Chapter IV, §1, (1.2),
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Chapter IV, §1, (1.2),
   p. 63.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Lemma 6.6, p. 130.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Lemma 6.6, p. 130.
 -/
 
 public section
@@ -62,9 +69,10 @@ namespace TauCeti
 
 variable {α : Type*} {l : Filter α} {ι : α → Type*}
 
-/-- If the probability laws `ν a i` on a real inner product space satisfy
-`sup_i ν a i {‖x‖ > ε} → 0` along a filter for every `ε > 0`, then their characteristic functions
-satisfy `sup_i ‖1 - φ_{a i}(t)‖ → 0` for every `t`. -/
+/-- If the probability laws $`\nu a i` on a real inner product space satisfy
+$`\sup_i \nu a i \{\|x\| > \varepsilon\} \to 0` along a filter for every $`\varepsilon > 0`, then
+their characteristic functions satisfy $`\sup_i \|1 - \varphi_{a i}(t)\| \to 0` for every {lean}`t`.
+-/
 theorem tendsto_iSup_norm_one_sub_charFun_of_tendsto_iSup_measure_norm_gt {E : Type*}
     [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
     [OpensMeasurableSpace E] {ν : ∀ a, ι a → Measure E} [∀ a i, IsProbabilityMeasure (ν a i)]
@@ -91,9 +99,10 @@ theorem tendsto_iSup_norm_one_sub_charFun_of_tendsto_iSup_measure_norm_gt {E : T
       ((le_iSup (fun i ↦ ν a i {x | ε < ‖x‖}) i).trans ha.le)
   linarith
 
-/-- If the characteristic functions of the probability laws `ν a i` on a real inner product space
-satisfy `sup_i ‖1 - φ_{a i}(s u)‖ → 0` along a countably generated filter for every `s : ℝ`, then
-`sup_i ν a i {|⟪u, x⟫| > ε} → 0` for every `ε > 0`. -/
+/-- If the characteristic functions of the probability laws $`\nu a i` on a real inner product space
+satisfy $`\sup_i \|1 - \varphi_{a i}(s u)\| \to 0` along a countably generated filter for every
+$`s : \mathbb{R}`, then $`\sup_i \nu a i \{|\langle u, x\rangle| > \varepsilon\} \to 0` for every
+$`\varepsilon > 0`. -/
 theorem tendsto_iSup_measure_abs_inner_gt_of_tendsto_iSup_norm_one_sub_charFun {E : Type*}
     [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
     [OpensMeasurableSpace E] {ν : ∀ a, ι a → Measure E} [∀ a i, IsProbabilityMeasure (ν a i)]
@@ -138,9 +147,10 @@ theorem tendsto_iSup_measure_abs_inner_gt_of_tendsto_iSup_norm_one_sub_charFun {
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
     (fun _ ↦ bot_le) fun a ↦ iSup_le (hbound a)
 
-/-- If the characteristic functions of the probability laws `ν a i` on a finite-dimensional real
-inner product space satisfy `sup_i ‖1 - φ_{a i}(t)‖ → 0` along a countably generated filter for
-every `t`, then `sup_i ν a i {‖x‖ > ε} → 0` for every `ε > 0`. -/
+/-- If the characteristic functions of the probability laws $`\nu a i` on a finite-dimensional real
+inner product space satisfy $`\sup_i \|1 - \varphi_{a i}(t)\| \to 0` along a countably generated
+filter for every $`t`, then $`\sup_i \nu a i \{\|x\| > \varepsilon\} \to 0` for every
+$`\varepsilon > 0`. -/
 theorem tendsto_iSup_measure_norm_gt_of_tendsto_iSup_norm_one_sub_charFun {E : Type*}
     [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [OpensMeasurableSpace E] {ν : ∀ a, ι a → Measure E} [∀ a i, IsProbabilityMeasure (ν a i)]

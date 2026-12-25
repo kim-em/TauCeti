@@ -1457,3 +1457,28 @@
 2026-12-25 09:47:59 pressure (avail 34 GB, load 339): P=6
 2026-12-25 09:51:43 batch 50784/52086 in 224s, avail 36 GB, load 264
 2026-12-25 09:51:43 pressure (avail 36 GB, load 264): P=4
+2026-12-25 09:57:18 batch 50832/52086 in 335s, avail 43 GB, load 321
+2026-12-25 09:57:18 pause (avail 43 GB, swap free 32 GB, disk free 55 GB, load 321)
+2026-12-25 09:58:19 pause (avail 45 GB, swap free 31 GB, disk free 55 GB, load 344)
+2026-12-25 09:59:19 pause (avail 43 GB, swap free 32 GB, disk free 56 GB, load 314)
+2026-12-25 10:00:19 pause (avail 40 GB, swap free 33 GB, disk free 57 GB, load 298)
+2026-12-25 10:01:19 pause (avail 41 GB, swap free 35 GB, disk free 57 GB, load 285)
+2026-12-25 10:02:19 pause (avail 40 GB, swap free 35 GB, disk free 57 GB, load 286)
+2026-12-25 10:05:24 batch 50880/52086 in 125s, avail 39 GB, load 286
+2026-12-25 10:08:10 batch 50928/52086 in 166s, avail 38 GB, load 349
+2026-12-25 10:11:21 batch 50976/52086 in 191s, avail 34 GB, load 339
+2026-12-25 10:11:21 pause (avail 34 GB, swap free 31 GB, disk free 59 GB, load 339)
+2026-12-25 10:12:21 pause (avail 38 GB, swap free 32 GB, disk free 59 GB, load 350)
+2026-12-25 10:13:21 pause (avail 40 GB, swap free 31 GB, disk free 58 GB, load 344)
+2026-12-25 10:14:21 pause (avail 40 GB, swap free 32 GB, disk free 57 GB, load 330)
+2026-12-25 10:15:21 pause (avail 42 GB, swap free 36 GB, disk free 57 GB, load 335)
+2026-12-25 10:16:22 pause (avail 44 GB, swap free 36 GB, disk free 57 GB, load 313)
+2026-12-25 10:17:22 pause (avail 44 GB, swap free 33 GB, disk free 57 GB, load 313)
+2026-12-25 10:18:22 pause (avail 46 GB, swap free 35 GB, disk free 57 GB, load 289)
+2026-12-25 10:19:22 pause (avail 45 GB, swap free 36 GB, disk free 57 GB, load 279)
+2026-12-25 10:20:22 pause (avail 44 GB, swap free 36 GB, disk free 57 GB, load 291)
+2026-12-25 10:21:22 pause (avail 52 GB, swap free 36 GB, disk free 57 GB, load 327)
+2026-12-25 10:22:22 pause (avail 52 GB, swap free 36 GB, disk free 57 GB, load 324)
+2026-12-25 10:23:22 pause (avail 53 GB, swap free 34 GB, disk free 57 GB, load 319)
+2026-12-25 10:24:22 pause (avail 53 GB, swap free 32 GB, disk free 56 GB, load 320)
+2026-12-25 10:25:22 pause (avail 56 GB, swap free 32 GB, disk free 56 GB, load 350)

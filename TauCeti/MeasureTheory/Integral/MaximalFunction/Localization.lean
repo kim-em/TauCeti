@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Integral.UncenteredMaximalFunction
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Localizing the maximal function to a ball
 
@@ -40,10 +42,10 @@ the maximal inequality (`TauCeti.measure_lt_maximalFunction_indicator_ball_le`).
 
 ## References
 
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310.
 -/
 
 public section
@@ -56,9 +58,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] [ENorm F]
 
-/-- **Localizing the maximal function to a ball.** Let `y` and `z` lie in the ball `B(x, r)` of a
-real normed space of dimension `n`, and let `M f (y) ≤ t`. If the integral of `‖f‖ₑ` over every
-ball `B(z, ρ)` with `ρ < r` is at most `c` times its measure, then `M f (z) ≤ 4ⁿ t + c`. -/
+/-- *Localizing the maximal function to a ball.* Let {lean}`y` and {lean}`z` lie in the ball
+$`B(x, r)` of a real normed space of dimension $`n`, and let $`M f (y) \le t`. If the integral of
+$`\|f\|_e` over every ball $`B(z, \rho)` with $`\rho < r` is at most {lean}`c` times its measure,
+then $`M f (z) \le 4^n t + c`. -/
 theorem maximalFunction_le_of_forall_setLIntegral_ball_le (μ : Measure E) [μ.IsAddHaarMeasure]
     {f : E → F} {x y z : E} {r : ℝ} {t c : ℝ≥0∞} (hy : y ∈ ball x r) (hz : z ∈ ball x r)
     (hf : maximalFunction μ f y ≤ t)
@@ -84,9 +87,10 @@ theorem maximalFunction_le_of_forall_setLIntegral_ball_le (μ : Measure E) [μ.I
         ring
     _ ≤ μ (ball z ρ) * (4 ^ finrank ℝ E * t + c) := by gcongr; exact le_self_add
 
-/-- **Averages from a bound on the maximal function.** Let `B(c, ρ) ⊆ s` contain `y`, and let the
-maximal function of `‖1_s f‖ᵏ`, `k ≥ 0`, be at most a finite `t` at `y`. Then the average of
-`‖f‖ᵏ` over `B(c, ρ)` is at most `2ⁿ t`, in dimension `n`. -/
+/-- *Averages from a bound on the maximal function.* Let $`B(c, \rho) \subseteq s` contain
+{lean}`y`, and let the maximal function of $`\|1_s f\|^k`, $`k \ge 0`, be at most a finite {lean}`t`
+at {lean}`y`. Then the average of $`\|f\|^k` over $`B(c, \rho)` is at most $`2^n t`, in dimension
+$`n`. -/
 theorem setAverage_norm_rpow_le_of_maximalFunction_le (μ : Measure E) [μ.IsAddHaarMeasure]
     {G : Type*} [NormedAddCommGroup G] {s : Set E} {f : E → G} {c y : E} {ρ k : ℝ} {t : ℝ≥0∞}
     (hk : 0 ≤ k) (hs : ball c ρ ⊆ s) (hy : y ∈ ball c ρ) (ht : t ≠ ∞)
@@ -100,10 +104,11 @@ theorem setAverage_norm_rpow_le_of_maximalFunction_le (μ : Measure E) [μ.IsAdd
   rwa [ENNReal.ofReal_le_iff_le_toReal (ENNReal.mul_ne_top (by simp) ht), ENNReal.toReal_mul,
     ENNReal.toReal_pow, ENNReal.toReal_ofNat] at h'
 
-/-- **Averages of a nearby function from a bound on the maximal function.** Let `B(c, ρ) ⊆ s`
-contain `y`, let `M(‖1_s f‖²)(y) ≤ t` with `t` finite, and let `f` and `g` be in `L²` on
-`B(c, ρ)` with `⨍_{B(c, ρ)} ‖f - g‖² ≤ η t`. Then the average of `‖g‖²` over `B(c, ρ)` is at most
-`2 (2ⁿ + η) t`, in dimension `n`. -/
+/-- *Averages of a nearby function from a bound on the maximal function.* Let
+$`B(c, \rho) \subseteq s` contain {lean}`y`, let $`M(\|1_s f\|^2)(y) \le t` with {lean}`t` finite,
+and let {lean}`f` and {lean}`g` be in $`L^2` on $`B(c, \rho)` with
+$`⨍_{B(c, \rho)} \|f - g\|^2 \le \eta t`. Then the average of $`\|g\|^2` over $`B(c, \rho)` is at
+most $`2 (2^n + \eta) t`, in dimension $`n`. -/
 theorem setAverage_norm_sq_le_of_maximalFunction_le (μ : Measure E) [μ.IsAddHaarMeasure]
     {G : Type*} [NormedAddCommGroup G] {s : Set E} {f g : E → G} {c y : E} {ρ η : ℝ} {t : ℝ≥0∞}
     (hs : ball c ρ ⊆ s) (hy : y ∈ ball c ρ) (ht : t ≠ ∞) (hf : MemLp f 2 (μ.restrict (ball c ρ)))
@@ -116,10 +121,10 @@ theorem setAverage_norm_sq_le_of_maximalFunction_le (μ : Measure E) [μ.IsAddHa
       setAverage_norm_rpow_le_of_maximalFunction_le μ zero_le_two hs hy ht hM
   linarith [setAverage_norm_sq_le_two_mul_add hf hg]
 
-/-- **The measure of a level set of a localized maximal function.** If the average of `‖g‖ᵏ`,
-`k ≥ 0`, over `B(x, 2r)` is at most `η t`, with `t` finite, then the set where the maximal function
-of `1_{B(x, 2r)} ‖g‖ᵏ` exceeds `t` has measure at most `8ⁿ η |B(x, r)|`, in dimension `n`, by the
-maximal inequality. -/
+/-- *The measure of a level set of a localized maximal function.* If the average of $`\|g\|^k`,
+$`k \ge 0`, over $`B(x, 2r)` is at most $`\eta t`, with {lean}`t` finite, then the set where the
+maximal function of $`1_{B(x, 2r)} \|g\|^k` exceeds {lean}`t` has measure at most
+$`8^n \eta |B(x, r)|`, in dimension $`n`, by the maximal inequality. -/
 theorem measure_lt_maximalFunction_indicator_ball_le (μ : Measure E) [μ.IsAddHaarMeasure]
     {G : Type*} [NormedAddCommGroup G] {g : E → G} {x : E} {r η k : ℝ} {t : ℝ≥0∞} (hk : 0 ≤ k)
     (ht : t ≠ ∞) (hg : IntegrableOn (fun z => ‖g z‖ ^ k) (ball x (2 * r)) μ)
@@ -147,13 +152,14 @@ theorem measure_lt_maximalFunction_indicator_ball_le (μ : Measure E) [μ.IsAddH
             rw [← mul_pow]; norm_num]
         ring
 
-/-- **Comparison with a better function on small balls.** Let `y` and `z` lie in the ball
-`B(x, r)` of a real normed space of dimension `n`, let `B(x, 2r) ⊆ s`, let `k ≥ 1`, and let
-`M(‖f‖ᵏ)(y) ≤ t`. If `‖g‖ᵏ`, with `g` almost everywhere strongly measurable on `s`, has integral
-at most `c` times the measure over every ball `B(z, ρ)` with `ρ < r`, and
-`M(‖f‖ᵏ)(z) > 4ⁿ t + 2^(k - 1) (t + c)`, then the maximal function of `1_s ‖f - g‖ᵏ` exceeds `t`
-at `z`. Splitting `f = (f - g) + g` handles the small balls about `z`, and the point `y` the large
-ones (`TauCeti.maximalFunction_le_of_forall_setLIntegral_ball_le`). -/
+/-- *Comparison with a better function on small balls.* Let {lean}`y` and $`z` lie in the ball
+$`B(x, r)` of a real normed space of dimension $`n`, let $`B(x, 2r) \subseteq s`, let $`k \ge 1`,
+and let $`M(\|f\|^k)(y) \le t`. If $`\|g\|^k`, with {lean}`g` almost everywhere strongly measurable
+on {lean}`s`, has integral at most {lean}`c` times the measure over every ball $`B(z, \rho)` with
+$`\rho < r`, and $`M(\|f\|^k)(z) > 4^n t + 2^{k - 1} (t + c)`, then the maximal function of
+$`1_s \|f - g\|^k` exceeds {lean}`t` at $`z`. Splitting $`f = (f - g) + g` handles the small balls
+about $`z`, and the point {lean}`y` the large ones
+({name}`TauCeti.maximalFunction_le_of_forall_setLIntegral_ball_le`). -/
 theorem setOf_lt_maximalFunction_inter_ball_subset (μ : Measure E) [μ.IsAddHaarMeasure]
     {G : Type*} [NormedAddCommGroup G] {f g : E → G} {s : Set E} {x y : E} {r k : ℝ}
     {t c : ℝ≥0∞} (hk : 1 ≤ k) (hs : ball x (2 * r) ⊆ s) (hg : AEStronglyMeasurable g (μ.restrict s))

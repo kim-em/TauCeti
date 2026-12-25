@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Basic.ENNReal.Real
 import TauCeti.MeasureTheory.Integral.LayerCake
 
+set_option doc.verso true
+
 /-!
 # Integration of a coboundary without a size bound
 

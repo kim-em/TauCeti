@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz–Markov–Kakutani theorem on a compact space
 
-On a compact Hausdorff space `X` every continuous function is compactly supported, so Mathlib's
-Riesz–Markov–Kakutani theorem (`RealRMK.integral_rieszMeasure`), stated for positive linear
-functionals on `C_c(X, ℝ)`, applies to a linear functional `L` on `C(X, ℝ)` that is nonnegative
-on nonnegative functions: such an `L` is integration against a regular measure `μ`. When
-`0 < L 1`, the measure `μ` is finite and nonzero, with `μ X = L 1`, so normalizing it gives a
-regular probability measure `ν` with `∫ h dν = L h / L 1`.
+On a compact Hausdorff space $`X` every continuous function is compactly supported, so Mathlib's
+Riesz–Markov–Kakutani theorem ({name}`RealRMK.integral_rieszMeasure`), stated for positive linear
+functionals on $`C_c(X, \mathbb{R})`, applies to a linear functional $`L` on $`C(X, \mathbb{R})`
+that is nonnegative on nonnegative functions: such an $`L` is integration against a regular measure
+$`\mu`. When $`0 < L(1)`, the measure $`\mu` is finite and nonzero, with $`\mu X = L 1`, so
+normalizing it gives a regular probability measure $`\nu` with $`\int h \, d\nu = L(h) / L(1)`.
 
 ## Main results
 
-* `LinearMap.exists_regular_integral_eq`: a positive linear functional on `C(X, ℝ)`, `X` compact
-  Hausdorff, is integration against a regular measure.
-* `LinearMap.exists_isProbabilityMeasure_integral_eq_div`: if moreover `0 < L 1`, then
-  `∫ h dν = L h / L 1` for a regular probability measure `ν`.
+* {forward}`LinearMap.exists_regular_integral_eq`: a positive linear functional on
+  $`C(X, \mathbb{R})`, $`X` compact Hausdorff, is integration against a regular measure.
+* {forward}`LinearMap.exists_isProbabilityMeasure_integral_eq_div`: if moreover $`0 < L(1)`, then
+  $`\int h \, d\nu = L(h) / L(1)` for a regular probability measure $`\nu`.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace LinearMap
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X] [MeasurableSpace X]
   [BorelSpace X]
 
-/-- **Riesz–Markov–Kakutani** on a compact Hausdorff space: a linear functional on `C(X, ℝ)`
+/-- *Riesz–Markov–Kakutani* on a compact Hausdorff space: a linear functional on $`C(X, \mathbb{R})`
 that is nonnegative on nonnegative functions is integration against a regular measure. -/
 theorem exists_regular_integral_eq (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL : ∀ h, 0 ≤ h → 0 ≤ L h) :
     ∃ μ : Measure X, μ.Regular ∧ ∀ h : C(X, ℝ), ∫ x, h x ∂μ = L h := by
@@ -51,9 +54,9 @@ theorem exists_regular_integral_eq (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL : ∀ h, 
   exact ⟨RealRMK.rieszMeasure Λ, inferInstance, fun h ↦
     RealRMK.integral_rieszMeasure Λ (CompactlySupportedContinuousMap.continuousMapEquiv h)⟩
 
-/-- On a compact Hausdorff space, a linear functional `L` on `C(X, ℝ)` that is positive at `1`
-and nonnegative on nonnegative functions satisfies `∫ h dν = L h / L 1` for a regular
-probability measure `ν`. -/
+/-- On a compact Hausdorff space, a linear functional {lean}`L` on $`C(X, \mathbb{R})` that is
+positive at $`1` and nonnegative on nonnegative functions satisfies $`\int h \, d\nu = L(h) / L(1)`
+for a regular probability measure $`\nu`. -/
 theorem exists_isProbabilityMeasure_integral_eq_div (L : C(X, ℝ) →ₗ[ℝ] ℝ) (hL1 : 0 < L 1)
     (hL : ∀ h, 0 ≤ h → 0 ≤ L h) :
     ∃ ν : Measure X, IsProbabilityMeasure ν ∧ ν.Regular ∧

@@ -8,19 +8,24 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import TauCeti.Analysis.SpecialFunctions.Exp.Negative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integral bounds for negative exponentials
 
-Because `ENNReal.expNeg` takes values in `[0, 1]`, integrating `(ENNReal.expNeg (f x) : ℝ≥0∞)`
-against an arbitrary measure `μ` is bounded by `μ Set.univ`, and against a zero or probability
-measure is bounded by `1`, with no measurability assumption on `f`.
+Because {name}`ENNReal.expNeg` takes values in $`[0, 1]`, integrating $`\operatorname{expNeg}(f(x))`
+against an arbitrary measure $`\mu` is bounded by $`\mu(\operatorname{univ})`, and against a zero or
+probability measure is bounded by $`1`, with no measurability assumption on $`f`.
 
 ## Main statements
 
-* `TauCeti.lintegral_coe_expNeg_le`: `∫⁻ x, (ENNReal.expNeg (f x) : ℝ≥0∞) ∂μ ≤ μ Set.univ`.
-* `TauCeti.lintegral_coe_expNeg_le_one`: `∫⁻ x, (ENNReal.expNeg (f x) : ℝ≥0∞) ∂μ ≤ 1` when `μ` is a
-  zero or probability measure.
+* {forward}`TauCeti.lintegral_coe_expNeg_le`:
+  $`\int^{-} \operatorname{expNeg}(f(x))\,d\mu \le \mu(\operatorname{univ})`.
+* {forward}`TauCeti.lintegral_coe_expNeg_le_one`:
+  {forward_lean (ns := TauCeti)}`∫⁻ x, (ENNReal.expNeg (f x) : ℝ≥0∞) ∂(μ : MeasureTheory.Measure α) ≤ 1`
+  when $`\mu` is a zero or probability measure.
 -/
 
 public section

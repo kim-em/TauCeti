@@ -7,14 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an additive Haar measure to the whole space
 
-Restricting a measure to the top open set `⊤ : Opens G` gives back the measure, but instance search
-does not see through the coercion of `⊤` to `Set.univ`. Function spaces on an open set `Ω`, such as
-test functions and Sobolev spaces, use the restricted measure `μ.restrict Ω`; the instance
-`TauCeti.instIsAddHaarMeasureRestrictTop` lets their whole-space versions use the Haar measure API.
+Restricting a measure to the top open set the top element $`\top` of {name}`TopologicalSpace.Opens`
+on $`G` gives back the measure, but instance search does not see through the coercion of $`\top` to
+{name}`Set.univ`. Function spaces on an open set $`\Omega`, such as test functions and Sobolev
+spaces, use the restricted measure $`\mu` restricted to $`\Omega`
+({name}`MeasureTheory.Measure.restrict`); the instance
+{forward}`TauCeti.instIsAddHaarMeasureRestrictTop` lets their whole-space versions use the Haar
+measure API.
 -/
 
 public section

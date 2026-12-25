@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a quotient measurable space
 
-For an equivalence relation `E` on a measurable space `X`, a singleton `{⟦x⟧}` of `Quotient E` is
-measurable for Mathlib's quotient σ-algebra exactly when its preimage, the class of `x`, is
-measurable in `X`. So if every class of `E` is measurable, the quotient has measurable singletons,
-and if there are moreover countably many classes, Mathlib's instance
-`MeasurableSingletonClass.toDiscreteMeasurableSpace` makes every subset of the quotient measurable.
+For an equivalence relation $`E` on a measurable space $`X`, a singleton $`\{[x]\}` of
+{forward_lean}`Quotient E` is measurable for Mathlib's quotient σ-algebra exactly when its preimage,
+the class of $`x`, is measurable in $`X`. So if every class of $`E` is measurable, the quotient has
+measurable singletons, and if there are moreover countably many classes, Mathlib's instance
+{name}`MeasurableSingletonClass.toDiscreteMeasurableSpace` makes every subset of the quotient
+measurable.
 
 ## Main results
 
-* `Setoid.measurableSingletonClass_quotient`: measurable classes give measurable singletons.
+* {forward}`Setoid.measurableSingletonClass_quotient`: measurable classes give measurable
+  singletons.
 -/
 
 public section
@@ -27,7 +32,7 @@ namespace Setoid
 
 variable {X : Type*} [MeasurableSpace X] {E : Setoid X}
 
-/-- If every class of `E` is measurable, then the quotient σ-algebra on `Quotient E` has
+/-- If every class of {lean}`E` is measurable, then the quotient σ-algebra on {lean}`Quotient E` has
 measurable singletons. -/
 theorem measurableSingletonClass_quotient (hE : ∀ x, MeasurableSet {y | E x y}) :
     MeasurableSingletonClass (Quotient E) := by

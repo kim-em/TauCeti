@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Probability.Kernel.Basic
 public import Mathlib.Topology.Compactness.SigmaCompact
 
+set_option doc.verso true
+
 /-!
 # Measurable enumeration beyond finite measures
 
@@ -20,13 +22,13 @@ repeated according to their multiplicity, and summing the optional Dirac occurre
 the measure exactly, even when its total mass is infinite.
 
 The construction enumerates the finite restrictions to the disjoint pieces of the cover and
-interleaves their enumerations. Consequently `none` can occur between actual occurrences;
+interleaves their enumerations. Consequently {name}`none` can occur between actual occurrences;
 it is not a signal that the enumeration has ended. This representation supplies the locations
 for attaching independent marks to an infinite locally finite configuration.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 5–6 (marking and measurable enumeration).
 -/
 

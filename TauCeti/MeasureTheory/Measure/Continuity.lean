@@ -11,43 +11,48 @@ public import TauCeti.Data.Set.BoolIndicator
 import Mathlib.Topology.Order.AtTopBotIxx
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Topology.Order.LeftRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of measures
 
-For a measure `μ` and a function `f` into a linear order `β` with the order topology, the map
-`s ↦ μ {y | s < f y}` is the distribution function of `f`. We assume that `β` is first countable
-and show that this map is right continuous at every point `t`, with no measurability, finiteness
-or integrability hypothesis on `μ` or `f`.
+For a measure $`\mu` and a function $`f` into a linear order $`\beta` with the order topology, the
+map $`s \mapsto \mu\{y \mid s < f(y)\}` is the distribution function of $`f`. We assume that
+$`\beta` is first countable and show that this map is right continuous at every point $`t`, with no
+measurability, finiteness or integrability hypothesis on $`\mu` or $`f`.
 
-The point `t` is right isolated if the right neighbourhood filter `𝓝[>] t` is trivial, which
-happens when `t` is maximal or has an immediate successor; right continuity is then automatic.
-Otherwise `t` is a right accumulation point, and right continuity is continuity from below of `μ`
-along the sets `{s < f}` for `s ↓ t`, which increase to `{t < f}`. In a densely ordered `β`, a
-point `t` with `c < μ {y | t < f y}` is not maximal, hence is a right accumulation point, which
-gives a strictly higher level `s > t` with `c < μ {y | s < f y}`. Dually, continuity from above
-shows that the part of a set of finite measure where `t < f y < r` has measure tending to `0` as
-`r ↓ t`, for null measurable sublevel sets.
+The point $`t` is right isolated if the right neighbourhood filter $`\mathcal{N}[>] t` is trivial,
+which happens when $`t` is maximal or has an immediate successor; right continuity is then
+automatic. Otherwise $`t` is a right accumulation point, and right continuity is continuity from
+below of $`\mu` along the sets $`\{s < f\}` for $`s \downarrow t`, which increase to $`\{t < f\}`.
+In a densely ordered $`\beta`, a point $`t` with $`c < \mu\{y \mid t < f(y)\}` is not maximal, hence
+is a right accumulation point, which gives a strictly higher level $`s > t` with
+$`c < \mu\{y \mid s < f(y)\}`. Dually, continuity from above shows that the part of a set of finite
+measure where $`t < f(y) < r` has measure tending to $`0` as $`r \downarrow t`, for null measurable
+sublevel sets.
 
 For a finite measure, the Boolean indicators of finite partial unions converge to the indicator
 of the countable union in measure. More generally, for an increasing family of measurable sets
 whose union has finite measure, the measure of the symmetric difference of each set with the union
-tends to zero. By continuity from below, if almost every point lies in `G n` for all large `n`,
-then most of any set `Y`, in measure, lies in `G n` for all `n` beyond some `N`.
+tends to zero. By continuity from below, if almost every point lies in $`G(n)` for all large $`n`,
+then most of any set $`Y`, in measure, lies in $`G(n)` for all $`n` beyond some $`N`.
 
 ## Main statements
 
-* `MeasureTheory.Measure.continuousWithinAt_Ici_measure_setOf_lt`: right continuity of
-  `s ↦ μ {y | s < f y}`.
-* `MeasureTheory.Measure.exists_lt_lt_measure_setOf_lt`: if `c < μ {y | t < f y}`, then
-  `c < μ {y | s < f y}` for some `s > t`, when the order is dense.
-* `MeasureTheory.Measure.tendsto_measure_inter_setOf_lt_nhdsGT`: if `t < f` on a set `s` of
-  finite measure, the measure of `s ∩ {y | f y < r}` tends to `0` as `r` decreases to `t`, when
-  these sets are null measurable.
-* `TauCeti.tendsto_measure_symmDiff_iUnion_of_monotone`: the sets of an increasing family whose
-  union has finite measure converge in measure to the union.
-* `TauCeti.exists_lt_measure_inter_setOf_forall_ge`: if almost every point is eventually in `G n`,
-  then the points of `Y` lying in `G n` for all `n ≥ N` have measure close to `μ Y` for large `N`.
+* {forward}`MeasureTheory.Measure.continuousWithinAt_Ici_measure_setOf_lt`: right continuity of
+  $`s \mapsto \mu\{y \mid s < f(y)\}`.
+* {forward}`MeasureTheory.Measure.exists_lt_lt_measure_setOf_lt`: if $`c < \mu\{y \mid t < f(y)\}`,
+  then $`c < \mu\{y \mid s < f(y)\}` for some $`s > t`, when the order is dense.
+* {forward}`MeasureTheory.Measure.tendsto_measure_inter_setOf_lt_nhdsGT`: if $`t < f` on a set $`s`
+  of finite measure, the measure of $`s \cap \{y \mid f(y) < r\}` tends to $`0` as $`r` decreases to
+  $`t`, when these sets are null measurable.
+* {forward}`TauCeti.tendsto_measure_symmDiff_iUnion_of_monotone`: the sets of an increasing family
+  whose union has finite measure converge in measure to the union.
+* {forward}`TauCeti.exists_lt_measure_inter_setOf_forall_ge`: if almost every point is eventually in
+  $`G(n)`, then the points of $`Y` lying in $`G(n)` for all $`n \ge N` have measure close to
+  $`\mu Y` for large $`N`.
 -/
 
 @[expose] public section
@@ -60,9 +65,10 @@ namespace MeasureTheory.Measure
 variable {α β : Type*} [MeasurableSpace α] [LinearOrder β] [TopologicalSpace β] [OrderTopology β]
   [FirstCountableTopology β] (μ : Measure α) {f : α → β} {t : β}
 
-/-- **Right continuity of the distribution function.** For every `t`, the map
-`s ↦ μ {y | s < f y}` is continuous within `Ici t` at `t`, for an arbitrary measure `μ` and an
-arbitrary function `f`, in a first countable linear order with the order topology. -/
+/-- *Right continuity of the distribution function.* For every {lean}`t`, the map
+$`s \mapsto \mu\{y \mid s < f(y)\}` is continuous within {lean}`Ici t` at {lean}`t`, for an
+arbitrary measure {lean}`μ` and an arbitrary function {lean}`f`, in a first countable linear order
+with the order topology. -/
 theorem continuousWithinAt_Ici_measure_setOf_lt :
     ContinuousWithinAt (fun s ↦ μ {y | s < f y}) (Ici t) t := by
   rw [← continuousWithinAt_Ioi_iff_Ici]
@@ -84,8 +90,8 @@ theorem continuousWithinAt_Ici_measure_setOf_lt :
     simp [ContinuousWithinAt, hb.nhdsGT]
 
 /-- In a densely ordered first countable linear order with the order topology, if
-`c < μ {y | t < f y}`, then `c < μ {y | s < f y}` for some `s > t`. No measurability or finiteness
-hypothesis on `μ` or `f` is needed. -/
+{lean}`c < μ {y | t < f y}`, then $`c < \mu\{y \mid s < f(y)\}` for some $`s > t`. No measurability
+or finiteness hypothesis on {lean}`μ` or {lean}`f` is needed. -/
 theorem exists_lt_lt_measure_setOf_lt [DenselyOrdered β] {c : ℝ≥0∞} (h : c < μ {y | t < f y}) :
     ∃ s, t < s ∧ c < μ {y | s < f y} := by
   obtain ⟨y, hy⟩ := nonempty_of_measure_ne_zero (zero_le.trans_lt h).ne'
@@ -94,9 +100,9 @@ theorem exists_lt_lt_measure_setOf_lt [DenselyOrdered β] {c : ℝ≥0∞} (h : 
     (t := t))).tendsto.eventually_const_lt h
   exact (hc.and self_mem_nhdsWithin).exists.imp fun s hs ↦ ⟨hs.2, hs.1⟩
 
-/-- **Continuity from above at a strict lower bound.** If `t < f` on a set `s` of finite measure
-and the sets `s ∩ {y | f y < r}`, `r > t`, are null measurable, then their measure tends to `0` as
-`r` decreases to `t`. -/
+/-- *Continuity from above at a strict lower bound.* If $`t < f` on a set {lean}`s` of finite
+measure and the sets $`s \cap \{y \mid f(y) < r\}`, $`r > t`, are null measurable, then their
+measure tends to $`0` as $`r` decreases to {lean}`t`. -/
 theorem tendsto_measure_inter_setOf_lt_nhdsGT {s : Set α}
     (hm : ∀ r > t, NullMeasurableSet (s ∩ {y | f y < r}) μ) (hs : μ s ≠ ∞)
     (hpos : ∀ y ∈ s, t < f y) :
@@ -172,8 +178,9 @@ theorem tendsto_measure_symmDiff_iUnion_of_monotone {ι : Type*} [Preorder ι]
     (.inl hμ)
   rwa [tsub_self] at this
 
-/-- If almost every point lies in `G n` for all large `n`, then for every `r < μ Y` there is an `N`
-such that more than `r` of `Y`, in measure, consists of points lying in `G n` for every `n ≥ N`. -/
+/-- If almost every point lies in $`G(n)` for all large $`n`, then for every {lean}`r < μ Y` there
+is an $`N` such that more than {lean}`r` of {lean}`Y`, in measure, consists of points lying in
+$`G(n)` for every $`n \ge N`. -/
 theorem exists_lt_measure_inter_setOf_forall_ge {G : ℕ → Set X}
     (hev : ∀ᵐ x ∂μ, ∀ᶠ n in atTop, x ∈ G n) {Y : Set X} {r : ℝ≥0∞} (hr : r < μ Y) :
     ∃ N, r < μ (Y ∩ {x | ∀ n ≥ N, x ∈ G n}) := by

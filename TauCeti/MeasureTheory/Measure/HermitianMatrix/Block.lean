@@ -12,34 +12,40 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a Hermitian matrix into blocks
 
-Let `e : Fin a ⊕ Fin b ≃ Fin c` split the indices of `c × c` matrices into two blocks. A complex
-Hermitian matrix `T` of size `c` is determined by its diagonal blocks `T₁₁` and `T₂₂`, Hermitian
-matrices of sizes `a` and `b`, and by its off-diagonal block `T₁₂`, an arbitrary complex `a × b`
-matrix; the other off-diagonal block is `T₁₂ᴴ`. `TauCeti.hermitianBlockEquiv e` is this splitting,
-as a continuous real linear equivalence. It carries `TauCeti.hermitianLebesgue c` to the product
-of `TauCeti.hermitianLebesgue a`, Lebesgue measure on complex `a × b` matrices and
-`TauCeti.hermitianLebesgue b` (`TauCeti.measurePreserving_hermitianBlockEquiv`). When `e` keeps
-the order of the indices, it only regroups the coordinates of `TauCeti.hermitianCoordinates`; a
-general `e` differs from that one by conjugation with a permutation matrix, which preserves
-`TauCeti.hermitianLebesgue`.
+Let {forward_lean}`e : Fin a ⊕ Fin b ≃ Fin c` split the indices of $`c \times c` matrices into two
+blocks. A complex Hermitian matrix $`T` of size $`c` is determined by its diagonal blocks $`T_{11}`
+and $`T_{22}`, Hermitian matrices of sizes $`a` and $`b`, and by its off-diagonal block $`T_{12}`,
+an arbitrary complex $`a \times b` matrix; the other off-diagonal block is $`T_{12}^H`.
+{forward_lean}`TauCeti.hermitianBlockEquiv e` is this splitting, as a continuous real linear
+equivalence. It carries {forward_lean}`TauCeti.hermitianLebesgue c` to the product of
+{forward_lean}`TauCeti.hermitianLebesgue a`, Lebesgue measure on complex $`a \times b` matrices and
+{forward_lean}`TauCeti.hermitianLebesgue b`
+({forward}`TauCeti.measurePreserving_hermitianBlockEquiv`). When $`e` keeps the order of the
+indices, it only regroups the coordinates of {name}`TauCeti.hermitianCoordinates`; a general $`e`
+differs from that one by conjugation with a permutation matrix, which preserves
+{name}`TauCeti.hermitianLebesgue`.
 
 This is the change of variables between the Gram matrix of a tuple of vectors and the Gram matrices
 of two subtuples together with their mutual products
-(`Matrix.IsHermitian.gram_submatrix_fromCols`).
+({forward}`Matrix.IsHermitian.gram_submatrix_fromCols`).
 
 ## Main declarations
 
-* `TauCeti.hermitianBlockEquiv`, with `TauCeti.coe_hermitianBlockEquiv_fst`,
-  `TauCeti.hermitianBlockEquiv_snd_fst`, `TauCeti.coe_hermitianBlockEquiv_snd_snd` for its
-  components and `TauCeti.coe_hermitianBlockEquiv_symm_apply` for its inverse.
-* `TauCeti.measurePreserving_hermitianBlockEquiv`,
-  `TauCeti.measurePreserving_hermitianBlockEquiv_symm`.
-* `Matrix.IsHermitian.gram_submatrix_fromCols`: the Gram matrix of the columns of two matrices is
-  assembled by `TauCeti.hermitianBlockEquiv` from their Gram matrices and mutual products.
+* {forward}`TauCeti.hermitianBlockEquiv`, with {forward}`TauCeti.coe_hermitianBlockEquiv_fst`,
+  {forward}`TauCeti.hermitianBlockEquiv_snd_fst`, {forward}`TauCeti.coe_hermitianBlockEquiv_snd_snd`
+  for its components and {forward}`TauCeti.coe_hermitianBlockEquiv_symm_apply` for its inverse.
+* {forward}`TauCeti.measurePreserving_hermitianBlockEquiv`,
+  {forward}`TauCeti.measurePreserving_hermitianBlockEquiv_symm`.
+* {forward}`Matrix.IsHermitian.gram_submatrix_fromCols`: the Gram matrix of the columns of two
+  matrices is assembled by {forward}`TauCeti.hermitianBlockEquiv` from their Gram matrices and
+  mutual products.
 -/
 
 public section
@@ -53,9 +59,10 @@ namespace TauCeti
 
 variable {a b c : ℕ}
 
-/-- The splitting of a complex Hermitian matrix `T` of size `c`, along `e : Fin a ⊕ Fin b ≃ Fin c`,
-into its diagonal blocks `T₁₁`, `T₂₂` and its off-diagonal block `T₁₂`. The inverse assembles
-`fromBlocks T₁₁ T₁₂ T₁₂ᴴ T₂₂` and reindexes it along `e`. -/
+/-- The splitting of a complex Hermitian matrix $`T` of size {lean}`c`, along
+{lean}`e : Fin a ⊕ Fin b ≃ Fin c`, into its diagonal blocks $`T_{11}`, $`T_{22}` and its
+off-diagonal block $`T_{12}`. The inverse assembles
+$`\operatorname{fromBlocks}(T_{11}, T_{12}, T_{12}^H, T_{22})` and reindexes it along {lean}`e`. -/
 def hermitianBlockEquiv (e : Fin a ⊕ Fin b ≃ Fin c) :
     selfAdjoint.submodule ℝ (Matrix (Fin c) (Fin c) ℂ) ≃L[ℝ]
       selfAdjoint.submodule ℝ (Matrix (Fin a) (Fin a) ℂ) × Matrix (Fin a) (Fin b) ℂ ×
@@ -83,26 +90,26 @@ def hermitianBlockEquiv (e : Fin a ⊕ Fin b ≃ Fin c) :
 
 variable (e : Fin a ⊕ Fin b ≃ Fin c) (T : selfAdjoint.submodule ℝ (Matrix (Fin c) (Fin c) ℂ))
 
-/-- The first component of `hermitianBlockEquiv e T` is the diagonal block of `T` on the indices
-`e (Sum.inl i)`. -/
+/-- The first component of {lean}`hermitianBlockEquiv e T` is the diagonal block of {lean}`T` on the
+indices $`e(\operatorname{inl}(i))`. -/
 @[simp] theorem coe_hermitianBlockEquiv_fst :
     ((hermitianBlockEquiv e T).1 : Matrix (Fin a) (Fin a) ℂ) =
       (T : Matrix (Fin c) (Fin c) ℂ).submatrix (e ∘ Sum.inl) (e ∘ Sum.inl) := (rfl)
 
-/-- The second component of `hermitianBlockEquiv e T` is the off-diagonal block of `T`, with rows
-`e (Sum.inl i)` and columns `e (Sum.inr j)`. -/
+/-- The second component of {lean}`hermitianBlockEquiv e T` is the off-diagonal block of {lean}`T`,
+with rows $`e(\operatorname{inl}(i))` and columns $`e(\operatorname{inr}(j))`. -/
 @[simp] theorem hermitianBlockEquiv_snd_fst :
     (hermitianBlockEquiv e T).2.1 =
       (T : Matrix (Fin c) (Fin c) ℂ).submatrix (e ∘ Sum.inl) (e ∘ Sum.inr) := (rfl)
 
-/-- The third component of `hermitianBlockEquiv e T` is the diagonal block of `T` on the indices
-`e (Sum.inr j)`. -/
+/-- The third component of {lean}`hermitianBlockEquiv e T` is the diagonal block of {lean}`T` on the
+indices $`e(\operatorname{inr}(j))`. -/
 @[simp] theorem coe_hermitianBlockEquiv_snd_snd :
     ((hermitianBlockEquiv e T).2.2 : Matrix (Fin b) (Fin b) ℂ) =
       (T : Matrix (Fin c) (Fin c) ℂ).submatrix (e ∘ Sum.inr) (e ∘ Sum.inr) := (rfl)
 
-/-- The inverse of `hermitianBlockEquiv e` assembles the block matrix with diagonal blocks `T₁` and
-`T₂` and off-diagonal blocks `X` and `Xᴴ`, reindexed along `e`. -/
+/-- The inverse of {lean}`hermitianBlockEquiv e` assembles the block matrix with diagonal blocks
+$`T_1` and $`T_2` and off-diagonal blocks $`X` and $`X^H`, reindexed along {lean}`e`. -/
 @[simp] theorem coe_hermitianBlockEquiv_symm_apply
     (p : selfAdjoint.submodule ℝ (Matrix (Fin a) (Fin a) ℂ) × Matrix (Fin a) (Fin b) ℂ ×
       selfAdjoint.submodule ℝ (Matrix (Fin b) (Fin b) ℂ)) :
@@ -113,10 +120,10 @@ variable (e : Fin a ⊕ Fin b ≃ Fin c) (T : selfAdjoint.submodule ℝ (Matrix 
 /-! ### Measure preservation -/
 
 variable (a b) in
-/-- The index set of the real coordinates of a Hermitian matrix of size `a + b`, sorted into
+/-- The index set of the real coordinates of a Hermitian matrix of size $`a + b`, sorted into
 those of the upper left block, those of the real and imaginary parts of the upper right block, and
-those of the lower right block. The pairs `(i, j)` of the imaginary parts index the entries
-`(j, i)` of the lower left block. -/
+those of the lower right block. The pairs $`(i, j)` of the imaginary parts index the entries
+$`(j, i)` of the lower left block. -/
 private def hermitianBlockIndex :
     (Fin a × Fin a) ⊕ (((Fin a × Fin b) ⊕ (Fin a × Fin b)) ⊕ (Fin b × Fin b)) ≃
       Fin (a + b) × Fin (a + b) :=
@@ -128,9 +135,9 @@ private def hermitianBlockIndex :
     finSumFinEquiv.prodCongr finSumFinEquiv
 
 variable (a b) in
-/-- The real coordinates of a Hermitian matrix of size `a + b`, in the convention of
-`TauCeti.hermitianCoordinates`, regrouped into the coordinates of the upper left block, the upper
-right block as a complex matrix, and the coordinates of the lower right block. -/
+/-- The real coordinates of a Hermitian matrix of size $`a + b`, in the convention of
+{name}`TauCeti.hermitianCoordinates`, regrouped into the coordinates of the upper left block, the
+upper right block as a complex matrix, and the coordinates of the lower right block. -/
 private def hermitianBlockCoordinates :
     (Fin (a + b) × Fin (a + b) → ℝ) ≃ᵐ
       (Fin a × Fin a → ℝ) × Matrix (Fin a) (Fin b) ℂ × (Fin b × Fin b → ℝ) :=
@@ -163,8 +170,8 @@ private theorem measurePreserving_hermitianBlockCoordinates :
     ((volume_measurePreserving_sumPiEquivProdPi _).trans <| (MeasurePreserving.id _).prod <|
       (volume_measurePreserving_sumPiEquivProdPi _).trans <| h_block.prod (MeasurePreserving.id _))
 
-/-- `hermitianBlockCoordinates` reads the coordinates of the diagonal blocks and the entries of the
-upper right block. -/
+/-- {name}`hermitianBlockCoordinates` reads the coordinates of the diagonal blocks and the entries
+of the upper right block. -/
 private theorem hermitianBlockCoordinates_apply (x : Fin (a + b) × Fin (a + b) → ℝ) :
     hermitianBlockCoordinates a b x = (fun ij ↦ x (Fin.castAdd b ij.1, Fin.castAdd b ij.2),
       Matrix.of fun i j ↦
@@ -175,7 +182,8 @@ private theorem hermitianBlockCoordinates_apply (x : Fin (a + b) × Fin (a + b) 
     MeasurableEquiv.coe_sumPiEquivProdPi, MeasurableEquiv.piCongrLeft, MeasurableEquiv.symm_mk,
     MeasurableEquiv.coe_mk, Equiv.piCongrLeft_symm_apply, Matrix.coe_ofMeasurableEquiv]
 
-/-- In coordinates, the splitting along `finSumFinEquiv` is `hermitianBlockCoordinates`. -/
+/-- In coordinates, the splitting along {name}`finSumFinEquiv` is {name}`hermitianBlockCoordinates`.
+-/
 private theorem hermitianBlockEquiv_finSumFinEquiv_eq :
     ⇑(hermitianBlockEquiv (finSumFinEquiv (m := a) (n := b))) =
       Prod.map (hermitianCoordinates a).symm (Prod.map id (hermitianCoordinates b).symm) ∘
@@ -194,7 +202,7 @@ private theorem hermitianBlockEquiv_finSumFinEquiv_eq :
       hermitianCoordinates_apply_of_le _ _ hij.le, hermitianCoordinates_apply_of_gt _ _ hij]
   · exact hermitianCoordinates_submatrix (Fin.strictMono_natAdd a) T ij
 
-/-- Splitting along `finSumFinEquiv` preserves the measures. -/
+/-- Splitting along {name}`finSumFinEquiv` preserves the measures. -/
 private theorem measurePreserving_hermitianBlockEquiv_finSumFinEquiv :
     MeasurePreserving (hermitianBlockEquiv (finSumFinEquiv (m := a) (n := b)))
       (hermitianLebesgue (a + b))
@@ -205,9 +213,10 @@ private theorem measurePreserving_hermitianBlockEquiv_finSumFinEquiv :
       ((measurePreserving_hermitianBlockCoordinates a b).comp
         (measurePreserving_hermitianCoordinates (a + b)))
 
-/-- **Splitting a Hermitian matrix into blocks preserves Lebesgue measure**: `hermitianBlockEquiv e`
-carries `hermitianLebesgue c` to the product of `hermitianLebesgue a`, Lebesgue measure on complex
-`a × b` matrices and `hermitianLebesgue b`. -/
+/-- *Splitting a Hermitian matrix into blocks preserves Lebesgue measure*:
+{lean}`hermitianBlockEquiv e` carries {lean}`hermitianLebesgue c` to the product of
+{lean}`hermitianLebesgue a`, Lebesgue measure on complex $`a \times b` matrices and
+{lean}`hermitianLebesgue b`. -/
 theorem measurePreserving_hermitianBlockEquiv :
     MeasurePreserving (hermitianBlockEquiv e) (hermitianLebesgue c)
       ((hermitianLebesgue a).prod (volume.prod (hermitianLebesgue b))) := by
@@ -244,9 +253,9 @@ end TauCeti
 
 namespace Matrix
 
-/-- The Gram matrix of the columns of `X₁` and `X₂`, in the order given by
-`e : Fin a ⊕ Fin b ≃ Fin c`, is assembled by `TauCeti.hermitianBlockEquiv e` from the Gram matrices
-of `X₁` and `X₂` and from the products `X₁ᴴ J X₂`. -/
+/-- The Gram matrix of the columns of {lean}`X₁` and {lean}`X₂`, in the order given by
+{lean}`e : Fin a ⊕ Fin b ≃ Fin c`, is assembled by {lean}`TauCeti.hermitianBlockEquiv e` from the
+Gram matrices of {lean}`X₁` and {lean}`X₂` and from the products {lean}`X₁ᴴ * J * X₂`. -/
 theorem IsHermitian.gram_submatrix_fromCols {n : Type*} [Fintype n] {J : Matrix n n ℂ}
     (hJ : J.IsHermitian) {a b c : ℕ} (e : Fin a ⊕ Fin b ≃ Fin c) (X₁ : Matrix n (Fin a) ℂ)
     (X₂ : Matrix n (Fin b) ℂ) :

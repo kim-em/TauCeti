@@ -9,14 +9,16 @@ public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel
 public import TauCeti.MeasureTheory.Measure.UnitIntervalMap
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 
+set_option doc.verso true
+
 /-!
 # Transport from atomless standard Borel spaces
 
-An atomless standard Borel probability space admits a measurable map with any prescribed
-standard Borel probability law. The source is measure-preservingly mapped to the unit interval
-by `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`, and the requested law is
-realized from that interval by `MeasureTheory.Measure.exists_measurePreserving_from_unitInterval`.
-The resulting map may collapse sets of positive measure when the target has atoms.
+An atomless standard Borel probability space admits a measurable map with any prescribed standard
+Borel probability law. The source is measure-preservingly mapped to the unit interval by
+{name}`MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`, and the requested law is realized
+from that interval by {name}`MeasureTheory.Measure.exists_measurePreserving_from_unitInterval`. The
+resulting map may collapse sets of positive measure when the target has atoms.
 
 Normalization extends this to finite measures of equal mass, including zero mass when the
 target is nonempty. On a countable measurable source partition, one measurable map can
@@ -25,7 +27,7 @@ simultaneously realize a prescribed law of matching mass on each cell.
 This is the nonatomic feasibility result for the Monge transport problem. It also supplies
 the map realization needed when approximating couplings by graph plans.
 
-See S. Janson, *Graphons, cut norm and distance, couplings and rearrangements*,
+See S. Janson, _Graphons, cut norm and distance, couplings and rearrangements_,
 Theorems A.7 and A.9, for the two standard Borel transport results being composed.
 -/
 
@@ -39,8 +41,8 @@ namespace MeasureTheory.Measure
 /-- Every probability law on a standard Borel target is the image of an atomless standard Borel
 probability law under a measurable map. The target may have atoms.
 
-Mathlib's `Measure.exists_measurable_map_eq` starts from the unit interval; the atomless source
-is mapped to that interval first. -/
+Mathlib's {name}`Measure.exists_measurable_map_eq` starts from the unit interval; the atomless
+source is mapped to that interval first. -/
 theorem exists_measurePreserving_of_nullSingleton
     {X Y : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     [MeasurableSpace Y] [StandardBorelSpace Y]

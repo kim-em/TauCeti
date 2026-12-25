@@ -15,62 +15,70 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's test and Young's inequality for integral operators
 
-Let `k : α → β → ℝ≥0∞` be an a.e. measurable kernel whose row integrals `∫⁻ y, k x y ∂ν` are
-at most `A` and whose column integrals `∫⁻ x, k x y ∂μ` are at most `B`. Then, for `1 ≤ p`, the
-integral operator `g ↦ (x ↦ ∫⁻ y, k x y * g y ∂ν)` satisfies
+Let $`k : \alpha \to \beta \to \mathbb{R}\ge0\infty` be an a.e. measurable kernel whose row
+integrals $`\int k(x, y) \, d\nu(y)` are at most $`A` and whose column integrals
+$`\int k(x, y) \, d\mu(x)` are at most $`B`. Then, for $`1 \le p`, the integral operator
+$`g \mapsto \left(x \mapsto \int k(x, y) g(y) \, d\nu(y)\right)` satisfies
 
-`∫⁻ x, (∫⁻ y, k x y * g y ∂ν) ^ p ∂μ ≤ A ^ (p - 1) * B * ∫⁻ y, g y ^ p ∂ν`.
+$`\int \left(\int k(x, y) g(y) \, d\nu(y)\right)^p d\mu(x) \le A^{p - 1} B \int g(y)^p \, d\nu(y)`.
 
-When `A` and `B` are finite, this says that it maps `Lᵖ(ν)` to `Lᵖ(μ)` with norm at most
-`A ^ (1 - 1/p) * B ^ (1/p)`; `TauCeti.eLpNorm_lintegral_mul_le` states this for `1 ≤ p ≤ ∞`,
-where for `p = ∞` only the row bound is used. For a translation-invariant kernel
-`k x y = K (x - y)` with `K` integrable this is Young's inequality for convolution with an `L¹`
-function; a typical use is for weakly singular kernels such as `‖x - y‖ ^ (1 - n)` restricted to
-a bounded set, which bound Riesz potentials in `Lᵖ`.
+When $`A` and $`B` are finite, this says that it maps $`L^p(\nu)` to $`L^p(\mu)` with norm at most
+$`A^{1 - 1/p} \cdot B^{1/p}`; {forward}`TauCeti.eLpNorm_lintegral_mul_le` states this for
+$`1 \le p \le \infty`, where for $`p = \infty` only the row bound is used. For a
+translation-invariant kernel $`k(x, y) = K(x - y)` with $`K` integrable this is Young's inequality
+for convolution with an $`L^1` function; a typical use is for weakly singular kernels such as
+$`\|x - y\|^{1 - n}` restricted to a bounded set, which bound Riesz potentials in $`L^p`.
 
-More generally, for `1 ≤ p ≤ q` and `1/p + 1/r = 1 + 1/q`, bounds `A` and `B` on the row and
-column integrals of `k ^ r` give
+More generally, for $`1 \le p \le q` and $`1/p + 1/r = 1 + 1/q`, bounds $`A` and $`B` on the row and
+column integrals of $`k^r` give
 
-`∫⁻ x, (∫⁻ y, k x y * g y ∂ν) ^ q ∂μ ≤ A ^ (q (1 - 1/p)) * B * (∫⁻ y, g y ^ p ∂ν) ^ (q / p)`,
+$`\int \left(\int k(x, y) g(y) \, d\nu(y)\right)^q d\mu(x) \le A^{q(1 - 1/p)} B \left(\int g(y)^p \, d\nu(y)\right)^{q/p}`,
 
-so that the operator maps `Lᵖ(ν)` to `L^q(μ)` with norm at most `A ^ (1 - 1/p) * B ^ (1/q)`. This
-is the form needed for operators which improve integrability, such as Riesz potentials on sets
-of finite measure. Schur's test is the case `p = q`, `r = 1`.
+so that the operator maps $`L^p(\nu)` to $`L^q(\mu)` with norm at most $`A^{1 - 1/p} \cdot B^{1/q}`.
+This is the form needed for operators which improve integrability, such as Riesz potentials on sets
+of finite measure. Schur's test is the case $`p = q`, $`r = 1`.
 
-The proof writes `k g = (k ^ r g ^ p) ^ (1/q) (k ^ r) ^ (1 - 1/p) (g ^ p) ^ (1/p - 1/q)`, applies
-Hölder's inequality with these three exponents for each fixed `x`
-(`TauCeti.lintegral_mul_le_of_inv_add_inv_eq`), and then exchanges the order of integration by
+The proof writes $`k g = (k^r g^p)^{1/q} (k^r)^{1 - 1/p} (g^p)^{1/p - 1/q}`, applies
+Hölder's inequality with these three exponents for each fixed $`x`
+({name}`TauCeti.lintegral_mul_le_of_inv_add_inv_eq`), and then exchanges the order of integration by
 Tonelli's theorem.
 
-The statements are in `ℝ≥0∞`, so they need no integrability hypotheses, and the bounds on the row
-and column integrals are only required almost everywhere.
+The statements are in $`\mathbb{R}\ge0\infty`, so they need no integrability hypotheses, and the
+bounds on the row and column integrals are only required almost everywhere.
 
 ## Main declarations
 
-* `TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq`: Young's inequality for integral
-  kernels.
-* `TauCeti.lintegral_rpow_lintegral_mul_le`: Schur's test.
-* `TauCeti.eLpNorm_lintegral_mul_le_of_le`, `TauCeti.memLp_lintegral_mul_of_le`: Young's
-  inequality as an `Lᵖ → L^q` bound and membership for `1 ≤ p ≤ q ≤ ∞` with `(p, q) ≠ (1, ∞)`.
-* `TauCeti.eLpNorm_lintegral_mul_le`: Schur's test as an `Lᵖ` bound, including `p = ∞`.
-* `TauCeti.rpow_one_sub_toReal_inv_mul_rpow_toReal_inv_lt_top`: finiteness of the constant
-  `A ^ (1 - 1/p) * B ^ (1/q)` for finite `A` and `B`.
-* `TauCeti.memLp_lintegral_mul`: hence the kernel maps `Lᵖ` to `Lᵖ` for finite `A` and `B`.
-* `TauCeti.lintegral_lintegral_mul_mul_le`: Schur's test for the bilinear form
-  `∫∫ f(x) k(x, y) g(y)`, bounded by `‖f‖_p ‖g‖_q` for Hölder conjugate `p` and `q`.
-* `TauCeti.lintegral_lintegral_mul_sub_mul_le`: the bilinear form of a symmetric convolution
-  kernel on `L²` of a group with a right-invariant measure.
-* `TauCeti.tsum_tsum_mul_mul_le`: the bilinear form of a convolution kernel on a countable group.
-* `TauCeti.lintegral_lintegral_mul_indicator_ball_mul_le`: the bilinear form for the kernel
-  `1_{|x - y| < R}` on the real line, whose rows and columns have length `2R`.
+* {forward}`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq`: Young's inequality for
+  integral kernels.
+* {forward}`TauCeti.lintegral_rpow_lintegral_mul_le`: Schur's test.
+* {forward}`TauCeti.eLpNorm_lintegral_mul_le_of_le`, {forward}`TauCeti.memLp_lintegral_mul_of_le`:
+  Young's inequality as an $`L^p \to L^q` bound and membership for $`1 \le p \le q \le \infty` with
+  $`(p, q) \ne (1, \infty)`.
+* {forward}`TauCeti.eLpNorm_lintegral_mul_le`: Schur's test as an $`L^p` bound, including
+  $`p = \infty`.
+* {forward}`TauCeti.rpow_one_sub_toReal_inv_mul_rpow_toReal_inv_lt_top`: finiteness of the constant
+  $`A^{1 - 1/p} \cdot B^{1/q}` for finite $`A` and $`B`.
+* {forward}`TauCeti.memLp_lintegral_mul`: hence the kernel maps $`L^p` to $`L^p` for finite $`A` and
+  $`B`.
+* {forward}`TauCeti.lintegral_lintegral_mul_mul_le`: Schur's test for the bilinear form
+  $`\iint f(x) k(x, y) g(y)`, bounded by $`\|f\|_p \|g\|_q` for Hölder conjugate $`p` and $`q`.
+* {forward}`TauCeti.lintegral_lintegral_mul_sub_mul_le`: the bilinear form of a symmetric
+  convolution kernel on $`L^2` of a group with a right-invariant measure.
+* {forward}`TauCeti.tsum_tsum_mul_mul_le`: the bilinear form of a convolution kernel on a countable
+  group.
+* {forward}`TauCeti.lintegral_lintegral_mul_indicator_ball_mul_le`: the bilinear form for the kernel
+  $`1_{|x - y| < R}` on the real line, whose rows and columns have length $`2R`.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.18 and Proposition 6.36.
 -/
 
@@ -85,7 +93,8 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure α} {ν : Measure β}
 
 /-- Young's inequality for integral kernels for a jointly measurable kernel; see
-`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq` for the a.e. measurable case. -/
+{forward}`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq` for the a.e. measurable case.
+-/
 private theorem lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq_of_measurable
     [SFinite μ] [SFinite ν]
     {k : α → β → ℝ≥0∞} (hk : Measurable (Function.uncurry k)) {g : β → ℝ≥0∞}
@@ -141,15 +150,16 @@ private theorem lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq_of_measurable
         ENNReal.rpow_add_of_nonneg _ _ (mul_nonneg hq0.le hc) zero_le_one, ENNReal.rpow_one]
       ring
 
-/-- **Young's inequality for integral kernels.** Let `1 ≤ p ≤ q` and let `r` be the exponent with
-`1/p + 1/r = 1 + 1/q`. If the `r`-th powers of the kernel `k` have row integrals
-`∫⁻ y, k x y ^ r ∂ν` at most `A` for almost every `x` and column integrals `∫⁻ x, k x y ^ r ∂μ`
-at most `B` for almost every `y`, then the integral operator with kernel `k` satisfies
-`∫⁻ x, (∫⁻ y, k x y * g y ∂ν) ^ q ∂μ ≤ A ^ (q (1 - 1/p)) * B * (∫⁻ y, g y ^ p ∂ν) ^ (q / p)`.
+/-- *Young's inequality for integral kernels.* Let $`1 \le p \le q` and let {lean}`r` be the
+exponent with $`1/p + 1/r = 1 + 1/q`. If the {lean}`r`-th powers of the kernel {lean}`k` have row
+integrals $`\int k(x, y)^r \, d\nu(y)` at most {lean}`A` for almost every $`x` and column integrals
+$`\int k(x, y)^r \, d\mu(x)` at most {lean}`B` for almost every $`y`, then the integral operator
+with kernel {lean}`k` satisfies
+$`\int \left(\int k(x, y) g(y) \, d\nu(y)\right)^q d\mu(x) \le A^{q(1 - 1/p)} B \left(\int g(y)^p \, d\nu(y)\right)^{q/p}`.
 
 The kernel need only be a.e. measurable: the proof applies the measurable case to a measurable
-modification of `k`, which agrees with `k` on almost every row and on almost every column.
-For `p = q` this is Schur's test, `TauCeti.lintegral_rpow_lintegral_mul_le`. -/
+modification of {lean}`k`, which agrees with {lean}`k` on almost every row and on almost every
+column. For $`p = q` this is Schur's test, {forward}`TauCeti.lintegral_rpow_lintegral_mul_le`. -/
 theorem lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq [SFinite μ] [SFinite ν]
     {k : α → β → ℝ≥0∞} (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {g : β → ℝ≥0∞}
     (hg : AEMeasurable g ν) {p q r : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q) (hr : p⁻¹ + r⁻¹ = 1 + q⁻¹)
@@ -173,10 +183,10 @@ theorem lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq [SFinite μ] [SFinite 
   filter_upwards [hrow] with x hx
   rw [lintegral_congr_ae (hx.mono fun y hy ↦ by rw [hy])]
 
-/-- **Schur's test.** If the kernel `k` has row integrals `∫⁻ y, k x y ∂ν` at most `A` for almost
-every `x` and column integrals `∫⁻ x, k x y ∂μ` at most `B` for almost every `y`, then for
-`1 ≤ p` the integral operator with kernel `k` satisfies
-`∫⁻ x, (∫⁻ y, k x y * g y ∂ν) ^ p ∂μ ≤ A ^ (p - 1) * B * ∫⁻ y, g y ^ p ∂ν`. -/
+/-- *Schur's test.* If the kernel {lean}`k` has row integrals $`\int k(x, y) \, d\nu(y)` at most
+{lean}`A` for almost every $`x` and column integrals $`\int k(x, y) \, d\mu(x)` at most {lean}`B`
+for almost every $`y`, then for $`1 \le p` the integral operator with kernel {lean}`k` satisfies
+{lean}`∫⁻ x, (∫⁻ y, k x y * g y ∂ν) ^ p ∂μ ≤ A ^ (p - 1) * B * ∫⁻ y, g y ^ p ∂ν`. -/
 theorem lintegral_rpow_lintegral_mul_le [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0∞}
     (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {g : β → ℝ≥0∞} (hg : AEMeasurable g ν)
     {p : ℝ} (hp : 1 ≤ p) {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, k x y ∂ν ≤ A)
@@ -187,8 +197,8 @@ theorem lintegral_rpow_lintegral_mul_le [SFinite μ] [SFinite ν] {k : α → β
     (by simpa only [ENNReal.rpow_one] using hB)
   rwa [mul_one_sub, mul_inv_cancel₀ (by linarith), div_self (by linarith), ENNReal.rpow_one] at h
 
-/-- For finite `A` and `B`, the constant `A ^ (1 - 1/p) * B ^ (1/q)` of Young's inequality is the
-coercion of the same expression in `ℝ≥0`. -/
+/-- For finite {lean}`A` and {lean}`B`, the constant $`A^{1 - 1/p} \cdot B^{1/q}` of Young's
+inequality is the coercion of the same expression in $`\mathbb{R}\ge0`. -/
 theorem coe_rpow_one_sub_toReal_inv_mul_rpow_toReal_inv {p q : ℝ≥0∞} (hp : 1 ≤ p) (A B : ℝ≥0) :
     ((A ^ (1 - p.toReal⁻¹) * B ^ q.toReal⁻¹ : ℝ≥0) : ℝ≥0∞) =
       (A : ℝ≥0∞) ^ (1 - p.toReal⁻¹) * (B : ℝ≥0∞) ^ q.toReal⁻¹ := by
@@ -197,18 +207,19 @@ theorem coe_rpow_one_sub_toReal_inv_mul_rpow_toReal_inv {p q : ℝ≥0∞} (hp :
   rw [ENNReal.coe_mul, ENNReal.coe_rpow_of_nonneg _ h₀,
     ENNReal.coe_rpow_of_nonneg _ (by positivity)]
 
-/-- The constant `A ^ (1 - 1/p) * B ^ (1/q)` of Young's inequality is finite for finite `A`
-and `B`. -/
+/-- The constant $`A^{1 - 1/p} \cdot B^{1/q}` of Young's inequality is finite for finite {lean}`A`
+and {lean}`B`. -/
 theorem rpow_one_sub_toReal_inv_mul_rpow_toReal_inv_lt_top {p q : ℝ≥0∞} (hp : 1 ≤ p)
     (A B : ℝ≥0) : (A : ℝ≥0∞) ^ (1 - p.toReal⁻¹) * (B : ℝ≥0∞) ^ q.toReal⁻¹ < ∞ :=
   coe_rpow_one_sub_toReal_inv_mul_rpow_toReal_inv hp A B ▸ ENNReal.coe_lt_top
 
-/-- **Young's inequality for integral kernels** as an `Lᵖ → L^q` bound: for `1 ≤ p ≤ q ≤ ∞` with
-`p.toReal⁻¹ - q.toReal⁻¹ < 1` (excluding only `(p, q) = (1, ∞)`) and
-`r = (1 - (p.toReal⁻¹ - q.toReal⁻¹))⁻¹`, if the `r`-th powers of `k` have row integrals at most `A`
-almost everywhere and column integrals at most `B` almost everywhere, then
-`‖x ↦ ∫⁻ y, k x y * g y ∂ν‖_q ≤ A ^ (1 - 1/p) * B ^ (1/q) * ‖g‖_p`.
-For `q = ∞` the exponent `1/q` is `0`, so only the row bound is used. -/
+/-- *Young's inequality for integral kernels* as an $`L^p \to L^q` bound: for
+$`1 \le p \le q \le \infty` with {lean}`p.toReal⁻¹ - q.toReal⁻¹ < 1` (excluding only
+$`(p, q) = (1, \infty)`) and $`r = (1 - (p^{-1} - q^{-1}))^{-1}`, if the $`r`-th powers of {lean}`k`
+have row integrals at most {lean}`A` almost everywhere and column integrals at most {lean}`B` almost
+everywhere, then
+$`\left\|x \mapsto \int k(x, y) g(y) \, d\nu(y)\right\|_q \le A^{1 - 1/p} B^{1/q} \|g\|_p`. For
+$`q = \infty` the exponent $`1/q` is $`0`, so only the row bound is used. -/
 theorem eLpNorm_lintegral_mul_le_of_le [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0∞}
     (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {g : β → ℝ≥0∞} (hg : AEMeasurable g ν)
     {p q : ℝ≥0∞} (hp : 1 ≤ p) (hpq : p ≤ q) (hδ : p.toReal⁻¹ - q.toReal⁻¹ < 1) {A B : ℝ≥0∞}
@@ -256,10 +267,11 @@ theorem eLpNorm_lintegral_mul_le_of_le [SFinite μ] [SFinite ν] {k : α → β 
           ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
           hexp₁, hexp₂, one_div q.toReal]
 
-/-- **Young's inequality for integral kernels** as `Lᵖ → L^q` membership: for `1 ≤ p ≤ q ≤ ∞` with
-`p.toReal⁻¹ - q.toReal⁻¹ < 1`, if the `(1 - (1/p - 1/q))⁻¹`-th powers of `k` have row integrals at
-most `A < ∞` almost everywhere and column integrals at most `B < ∞` almost everywhere, then
-`x ↦ ∫⁻ y, k x y * g y ∂ν` lies in `L^q(μ)` whenever `g ∈ Lᵖ(ν)`. -/
+/-- *Young's inequality for integral kernels* as $`L^p \to L^q` membership: for
+$`1 \le p \le q \le \infty` with {lean}`p.toReal⁻¹ - q.toReal⁻¹ < 1`, if the
+$`(1 - (1/p - 1/q))^{-1}`-th powers of {lean}`k` have row integrals at most $`A < \infty` almost
+everywhere and column integrals at most $`B < \infty` almost everywhere, then
+{lean}`fun x ↦ ∫⁻ y, k x y * g y ∂ν` lies in $`L^q(\mu)` whenever $`g \in L^p(\nu)`. -/
 theorem memLp_lintegral_mul_of_le [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0∞}
     (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {p q : ℝ≥0∞} {g : β → ℝ≥0∞}
     (hg : MemLp g p ν) (hp : 1 ≤ p) (hpq : p ≤ q) (hδ : p.toReal⁻¹ - q.toReal⁻¹ < 1) {A B : ℝ≥0}
@@ -271,11 +283,11 @@ theorem memLp_lintegral_mul_of_le [SFinite μ] [SFinite ν] {k : α → β → �
       hB).trans_lt (ENNReal.mul_lt_top (rpow_one_sub_toReal_inv_mul_rpow_toReal_inv_lt_top hp A B)
         hg.eLpNorm_lt_top)
 
-/-- **Schur's test** as an `Lᵖ` bound: if the kernel `k` has row integrals `∫⁻ y, k x y ∂ν` at
-most `A` for almost every `x` and column integrals `∫⁻ x, k x y ∂μ` at most `B` for almost every
-`y`, then for `1 ≤ p ≤ ∞`,
-`‖x ↦ ∫⁻ y, k x y * g y ∂ν‖_p ≤ A ^ (1 - 1/p) * B ^ (1/p) * ‖g‖_p`.
-For `p = ∞` the exponent `1/p` is `0`, so the bound is `A * ‖g‖_∞`. -/
+/-- *Schur's test* as an $`L^p` bound: if the kernel {lean}`k` has row integrals
+$`\int k(x, y) \, d\nu(y)` at most {lean}`A` for almost every $`x` and column integrals
+$`\int k(x, y) \, d\mu(x)` at most {lean}`B` for almost every $`y`, then for $`1 \le p \le \infty`,
+$`\left\|x \mapsto \int k(x, y) g(y) \, d\nu(y)\right\|_p \le A^{1 - 1/p} B^{1/p} \|g\|_p`. For
+$`p = \infty` the exponent $`1/p` is $`0`, so the bound is $`A \cdot \|g\|_{\infty}`. -/
 theorem eLpNorm_lintegral_mul_le [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0∞}
     (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {g : β → ℝ≥0∞} (hg : AEMeasurable g ν)
     {p : ℝ≥0∞} (hp : 1 ≤ p) {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, k x y ∂ν ≤ A)
@@ -286,10 +298,11 @@ theorem eLpNorm_lintegral_mul_le [SFinite μ] [SFinite ν] {k : α → β → �
     (by simpa only [sub_self, sub_zero, inv_one, ENNReal.rpow_one] using hA)
     (by simpa only [sub_self, sub_zero, inv_one, ENNReal.rpow_one] using hB)
 
-/-- **Schur's test** as `Lᵖ` membership: if the kernel `k` has row integrals `∫⁻ y, k x y ∂ν` at
-most `A < ∞` for almost every `x` and column integrals `∫⁻ x, k x y ∂μ` at most `B < ∞` for almost
-every `y`, then for `1 ≤ p ≤ ∞` and `g ∈ Lᵖ(ν)` the function `x ↦ ∫⁻ y, k x y * g y ∂ν` is in
-`Lᵖ(μ)`. -/
+/-- *Schur's test* as $`L^p` membership: if the kernel {lean}`k` has row integrals
+$`\int k(x, y) \, d\nu(y)` at most $`A < \infty` for almost every $`x` and column integrals
+$`\int k(x, y) \, d\mu(x)` at most $`B < \infty` for almost every $`y`, then for
+$`1 \le p \le \infty` and $`g \in L^p(\nu)` the function {lean}`fun x ↦ ∫⁻ y, k x y * g y ∂ν` is in
+$`L^p(\mu)`. -/
 theorem memLp_lintegral_mul [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0∞}
     (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {p : ℝ≥0∞} {g : β → ℝ≥0∞}
     (hg : MemLp g p ν) (hp : 1 ≤ p) {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, k x y ∂ν ≤ A)
@@ -300,10 +313,10 @@ theorem memLp_lintegral_mul [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0
       (ENNReal.mul_lt_top (rpow_one_sub_toReal_inv_mul_rpow_toReal_inv_lt_top hp A B)
         hg.eLpNorm_lt_top)
 
-/-- **Schur's test** for the bilinear form of a kernel: if `k` has row integrals
-`∫⁻ y, k x y ∂ν` at most `A` for almost every `x` and column integrals `∫⁻ x, k x y ∂μ` at most
-`B` for almost every `y`, then for Hölder conjugate `p` and `q`,
-`∫∫ f(x) k(x, y) g(y) ≤ A ^ (1 - 1/q) * B ^ (1/q) * ‖f‖_p * ‖g‖_q`. -/
+/-- *Schur's test* for the bilinear form of a kernel: if {lean}`k` has row integrals
+$`\int k(x, y) \, d\nu(y)` at most {lean}`A` for almost every $`x` and column integrals
+$`\int k(x, y) \, d\mu(x)` at most {lean}`B` for almost every $`y`, then for Hölder conjugate
+{lean}`p` and {lean}`q`, $`\iint f(x) k(x, y) g(y) \le A^{1 - 1/q} B^{1/q} \|f\|_p \|g\|_q`. -/
 theorem lintegral_lintegral_mul_mul_le [SFinite μ] [SFinite ν] {k : α → β → ℝ≥0∞}
     (hk : AEMeasurable (Function.uncurry k) (μ.prod ν)) {f : α → ℝ≥0∞} {g : β → ℝ≥0∞}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g ν) {p q : ℝ≥0∞} [ENNReal.HolderConjugate p q]
@@ -327,10 +340,10 @@ theorem lintegral_lintegral_mul_mul_le [SFinite μ] [SFinite ν] {k : α → β 
           hA hB
     _ = _ := by ring
 
-/-- **Schur's test for a symmetric translation-invariant kernel** on `L²`: on an additive group
-with an s-finite right-invariant measure, a measurable kernel `k` with `k (-z) = k z` satisfies
-`∫∫ g(x) k(x - y) g(y) ≤ (∫ k) * ∫ g²`, since all rows and columns of `(x, y) ↦ k (x - y)` have
-integral `∫ k`. -/
+/-- *Schur's test for a symmetric translation-invariant kernel* on $`L^2`: on an additive group with
+an s-finite right-invariant measure, a measurable kernel {lean}`k` with {lean}`∀ z, k (-z) = k z`
+satisfies $`\iint g(x) k(x - y) g(y) \le \left(\int k\right) \int g^2`, since all rows and columns
+of $`(x, y) \mapsto k (x - y)` have integral {lean}`∫⁻ z, k z ∂μ`. -/
 theorem lintegral_lintegral_mul_sub_mul_le {G : Type*} [AddGroup G] [MeasurableSpace G]
     [MeasurableAdd G] [MeasurableSub₂ G] {μ : Measure G} [SFinite μ] [μ.IsAddRightInvariant]
     {k : G → ℝ≥0∞} (hk : Measurable k) (hk_neg : ∀ z, k (-z) = k z) {g : G → ℝ≥0∞}
@@ -356,7 +369,7 @@ theorem lintegral_lintegral_mul_sub_mul_le {G : Type*} [AddGroup G] [MeasurableS
           ← ENNReal.rpow_add_of_nonneg 2⁻¹ 2⁻¹ (by norm_num) (by norm_num)]
         norm_num
 
-/-- The kernel `1_{dist x y < R}` is measurable. -/
+/-- The kernel $`1_{\operatorname{dist} x y < R}` is measurable. -/
 theorem measurable_uncurry_indicator_ball {γ : Type*} [PseudoMetricSpace γ] [MeasurableSpace γ]
     [OpensMeasurableSpace γ] [SecondCountableTopology γ] (R : ℝ) :
     Measurable (Function.uncurry fun x y : γ ↦ (Metric.ball x R).indicator (1 : γ → ℝ≥0∞) y) := by
@@ -368,10 +381,11 @@ theorem measurable_uncurry_indicator_ball {γ : Type*} [PseudoMetricSpace γ] [M
   exact measurable_one.indicator
     (measurableSet_lt (measurable_snd.dist measurable_fst) measurable_const)
 
-/-- **Schur's test for a convolution kernel on a countable group**: for `w, y, z : G → ℝ≥0∞`,
-`∑_{k, l} w(k - l) yₖ zₗ ≤ (∑ₘ w(m)) (∑ₖ yₖ²)^{1/2} (∑ₗ zₗ²)^{1/2}`. This is
-`TauCeti.lintegral_lintegral_mul_mul_le` for the counting measure, whose rows and columns all have
-sum `∑ₘ w(m)`. -/
+/-- *Schur's test for a convolution kernel on a countable group*: for
+$`w, y, z : G \to \mathbb{R}\ge0\infty`,
+$`\sum_{k, l} w(k - l) y_k z_l \le \left(\sum_m w(m)\right) \left(\sum_k y_k^2\right)^{1/2} \left(\sum_l z_l^2\right)^{1/2}`.
+This is {name}`TauCeti.lintegral_lintegral_mul_mul_le` for the counting measure, whose rows and
+columns all have sum $`\sum_m w(m)`. -/
 theorem tsum_tsum_mul_mul_le {G : Type*} [AddGroup G] [Countable G] (w y z : G → ℝ≥0∞) :
     ∑' k, ∑' l, w (k - l) * (y k * z l) ≤
       (∑' m, w m) * (∑' k, y k ^ 2) ^ (2⁻¹ : ℝ) * (∑' l, z l ^ 2) ^ (2⁻¹ : ℝ) := by
@@ -395,9 +409,9 @@ theorem tsum_tsum_mul_mul_le {G : Type*} [AddGroup G] [Countable G] (w y z : G �
   rw [hnorm y, hnorm z, ← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num)]
   norm_num
 
-/-- **Schur's test** for the kernel `1_{|x - y| < R}` on the real line: its rows and columns have
-length `2R`, so for Hölder conjugate `p` and `q`,
-`∫∫_{|x - y| < R} f(x) g(y) dx dy ≤ 2R ‖f‖_p ‖g‖_q`. -/
+/-- *Schur's test* for the kernel $`1_{|x - y| < R}` on the real line: its rows and columns have
+length $`2R`, so for Hölder conjugate {lean}`p` and {lean}`q`,
+$`\iint_{|x - y| < R} f(x) g(y) \, dx \, dy \le 2R \|f\|_p \|g\|_q`. -/
 theorem lintegral_lintegral_mul_indicator_ball_mul_le {f g : ℝ → ℝ≥0∞} (hf : AEMeasurable f)
     (hg : AEMeasurable g) {p q : ℝ≥0∞} [ENNReal.HolderConjugate p q] (R : ℝ) :
     ∫⁻ x, ∫⁻ y, f x * ((Metric.ball x R).indicator (1 : ℝ → ℝ≥0∞) y * g y) ≤

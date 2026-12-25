@@ -19,14 +19,18 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Real
 import TauCeti.MeasureTheory.Measure.AEMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Prékopa–Leindler inequality
 
-For a measure on a real module, `Measure.HasPrekopaLeindler θ` records the weighted
-Prékopa–Leindler inequality for measurable `ℝ≥0∞`-valued functions.  Its pointwise hypothesis
-is imposed on the chosen measurable representatives, rather than only almost everywhere, so it is
-stable under taking sections.
+For a measure μ on a real module,
+{forward_lean (ns := MeasureTheory)}`Measure.HasPrekopaLeindler μ θ` records the weighted
+Prékopa–Leindler inequality for measurable $`\mathbb{R}\ge0\infty`-valued functions. Its
+pointwise hypothesis is imposed on the chosen measurable representatives, rather than only almost
+everywhere, so it is stable under taking sections.
 
 The property tensorizes: if two measures have the Prékopa–Leindler property at the same
 weight, then their product measure has it as well.  Tonelli's theorem first applies the inequality
@@ -38,66 +42,76 @@ The property is also transported by measure-preserving maps which preserve the w
 combination.  This makes tensorization usable after changing linear coordinates or projecting to a
 marginal.
 
-Lebesgue measure on `ℝ` has the property for every weight `0 ≤ θ ≤ 1`; the endpoints are
-monotonicity of the integral.  The interior case rests on a version of the inequality for the
-minimum: if `f` and `g` have the same supremum and `min (f x) (g y) ≤ h (c * x + d * y)`, then
-each superlevel set of `h` contains the weighted Minkowski sum of those of `f` and `g`, which are
-nonempty below the common supremum, so one-dimensional Brunn–Minkowski and the layer-cake formula
-give `c ∫ f + d ∫ g ≤ ∫ h`.  Normalizing the suprema of bounded `f` and `g` to one and applying
-the weighted AM-GM inequality gives Prékopa–Leindler, and truncation removes the boundedness.
-Tensorization then gives the inequality for Lebesgue measure on `ι → ℝ`, and linear isometries
-transport it to every finite-dimensional real inner product space.
+Lebesgue measure on $`\mathbb{R}` has the property for every weight $`0 \le \theta \le 1`; the
+endpoints are monotonicity of the integral. The interior case rests on a version of the inequality
+for the minimum: if $`f` and $`g` have the same supremum and
+$`\min(f(x), g(y)) \le h(c \cdot x + d \cdot y)`, then each superlevel set of $`h` contains the
+weighted Minkowski sum of those of $`f` and $`g`, which are nonempty below the common supremum, so
+one-dimensional Brunn–Minkowski and the layer-cake formula give $`c \int f + d \int g \le \int h`.
+Normalizing the suprema of bounded $`f` and $`g` to one and applying the weighted AM-GM inequality
+gives Prékopa–Leindler, and truncation removes the boundedness. Tensorization then gives the
+inequality for Lebesgue measure on $`\iota \to \mathbb{R}`, and linear isometries transport it to
+every finite-dimensional real inner product space.
 
 Applied once in the second variable, the inequality says that a marginal
-`x ↦ ∫⁻ y, f (x, y) ∂ν` of a log-concave function `f` is log-concave. For the indicator of a
-convex set this is Brunn's principle in log-concave form: the measures of the parallel slices of
-a convex set form a log-concave function, so for a symmetric convex set the central slice is the
-largest. This is the form in which Vaaler's cube-slicing theorem uses the inequality.
+$`x \mapsto \int f(x, y) \, d\nu(y)` of a log-concave function $`f` is log-concave. For the
+indicator of a convex set this is Brunn's principle in log-concave form: the measures of the
+parallel slices of a convex set form a log-concave function, so for a symmetric convex set the
+central slice is the largest. This is the form in which Vaaler's cube-slicing theorem uses the
+inequality.
 
 ## Main results
 
-* `MeasureTheory.Measure.HasPrekopaLeindler`: the measurable extended-integral inequality.
-* `MeasureTheory.Measure.HasPrekopaLeindler.lintegral`: the lower-integral inequality with
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler`: the measurable extended-integral inequality.
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler.lintegral`: the lower-integral inequality with
   a.e. measurable majorant and arbitrary input functions, retaining the pointwise bound.
-* `MeasureTheory.Measure.HasPrekopaLeindler.prod`: tensorization over product measures.
-* `MeasureTheory.Measure.HasPrekopaLeindler.pi`: tensorization over finite products.
-* `MeasureTheory.Measure.HasPrekopaLeindler.map`: transport by a measure-preserving affine map.
-* `MeasureTheory.Measure.HasPrekopaLeindler.smul`: the property is stable under scaling the measure
-  at weights `0 ≤ θ ≤ 1`.
-* `MeasureTheory.Measure.HasPrekopaLeindler.withDensity`,
-  `MeasureTheory.Measure.HasPrekopaLeindler.restrict`: log-concave densities and restriction to
-  convex sets preserve the property.
-* `TauCeti.Real.mul_lintegral_add_mul_lintegral_le`: the inequality for the minimum on `ℝ`.
-* `TauCeti.Real.hasPrekopaLeindler_volume`: the **Prékopa–Leindler inequality** on `ℝ`.
-* `TauCeti.hasPrekopaLeindler_volume_pi`,
-  `MeasureTheory.Measure.hasPrekopaLeindler_of_isAddHaarMeasure`,
-  `TauCeti.hasPrekopaLeindler_volume`: the inequality on `ι → ℝ`, for every additive Haar measure
-  on a finite-dimensional real normed space, and for the volume of a finite-dimensional real inner
-  product space.
-* `TauCeti.LogConcave.lintegral_prod_right`, `TauCeti.LogConcave.setLIntegral_prod_right`:
-  marginals of log-concave functions are log-concave.
-* `Convex.logConcave_measure_preimage_prodMk`: the slice measures of a convex set are
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler.prod`: tensorization over product measures.
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler.pi`: tensorization over finite products.
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler.map`: transport by a measure-preserving affine
+  map.
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler.smul`: the property is stable under scaling the
+  measure at weights $`0 \le \theta \le 1`.
+* {forward}`MeasureTheory.Measure.HasPrekopaLeindler.withDensity`,
+  {forward}`MeasureTheory.Measure.HasPrekopaLeindler.restrict`: log-concave densities and
+  restriction to convex sets preserve the property.
+* {forward}`TauCeti.Real.mul_lintegral_add_mul_lintegral_le`: the inequality for the minimum on
+  $`\mathbb{R}`.
+* {forward}`TauCeti.Real.hasPrekopaLeindler_volume`: the *Prékopa–Leindler inequality* on
+  $`\mathbb{R}`.
+* {forward}`TauCeti.hasPrekopaLeindler_volume_pi`,
+  {forward}`MeasureTheory.Measure.hasPrekopaLeindler_of_isAddHaarMeasure`,
+  {forward}`TauCeti.hasPrekopaLeindler_volume`: the inequality on $`\iota \to \mathbb{R}`, for every
+  additive Haar measure on a finite-dimensional real normed space, and for the volume of a
+  finite-dimensional real inner product space.
+* {forward}`TauCeti.LogConcave.lintegral_prod_right`,
+  {forward}`TauCeti.LogConcave.setLIntegral_prod_right`: marginals of log-concave functions are
   log-concave.
-* `Convex.measure_preimage_prodMk_le_measure_preimage_prodMk_zero`: the central slice of a
+* {forward}`Convex.logConcave_measure_preimage_prodMk`: the slice measures of a convex set are
+  log-concave.
+* {forward}`Convex.measure_preimage_prodMk_le_measure_preimage_prodMk_zero`: the central slice of a
   symmetric convex set is the largest.
-* `Convex.measure_preimage_add_le`: a symmetric convex set has at least the measure of each
+* {forward}`Convex.measure_preimage_add_le`: a symmetric convex set has at least the measure of each
   of its translates (Anderson's inequality).
 
 ## References
 
-* A. Prékopa, *Logarithmic concave measures with application to stochastic programming*, Acta
-  Scientiarum Mathematicarum **32** (1971), 301–316.
-* L. Leindler, *On a certain converse of Hölder's inequality II*, Acta Scientiarum Mathematicarum
-  **33** (1972), 217–223.
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., AMS, 2001, Section 4.3.
-* R. J. Gardner, *The Brunn–Minkowski inequality*, Bull. Amer. Math. Soc. **39** (2002),
+* A. Prékopa, _Logarithmic concave measures with application to stochastic programming_, Acta
+  Scientiarum Mathematicarum *32* (1971), 301–316.
+* L. Leindler, _On a certain converse of Hölder's inequality II_, Acta Scientiarum Mathematicarum
+  *33* (1972), 217–223.
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., AMS, 2001, Section 4.3.
+* R. J. Gardner, _The Brunn–Minkowski inequality_, Bull. Amer. Math. Soc. *39* (2002),
   355–405, for the one-dimensional level-set argument.
-* Terence Tao, [The Brunn–Minkowski inequality for nilpotent groups]
+* Terence Tao, \[The Brunn–Minkowski inequality for nilpotent groups\]
   (https://terrytao.wordpress.com/2011/09/16/the-brunn-minkowski-inequality-for-nilpotent-groups/).
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Lemma C.3.4, for marginals of log-concave functions. The statements and proofs of the marginal
-  results are adapted from the Apache-2.0 formalization in `rwst/Subspace-Theorems` (files
-  `ArithmeticHeights/LogConcave.lean` and `ArithmeticHeights/CubeSlicing.lean`), by Ralf Stephan.
+  results are adapted from the Apache-2.0 formalization in
+  [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (files
+  [ArithmeticHeights/LogConcave.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/LogConcave.lean)
+  and
+  [ArithmeticHeights/CubeSlicing.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/CubeSlicing.lean)),
+  by Ralf Stephan.
 -/
 
 public section
@@ -110,7 +124,7 @@ namespace MeasureTheory.Measure
 variable {E F : Type*} [MeasurableSpace E] [MeasurableSpace F]
   [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
-/-- A measure has the **Prékopa–Leindler property** at weight `θ` if every three measurable
+/-- A measure has the *Prékopa–Leindler property* at weight $`\theta` if every three measurable
 nonnegative extended-valued functions satisfying the pointwise weighted geometric-mean bound also
 satisfy the corresponding bound on their integrals.
 
@@ -133,7 +147,7 @@ theorem hasPrekopaLeindler_def (mu : Measure E) (theta : ℝ) :
           ∫⁻ x, h x ∂mu :=
   Iff.rfl
 
-/-- **Prékopa–Leindler with an a.e. measurable majorant.** At a weight in `[0,1]`, the
+/-- *Prékopa–Leindler with an a.e. measurable majorant.* At a weight in $`[0,1]`, the
 lower-integral inequality holds for arbitrary input functions and an a.e. measurable upper
 function. The hypothesis still concerns the supplied representatives at every pair of points.
 Zero and infinite integrals use the extended nonnegative power and product conventions. -/
@@ -171,8 +185,8 @@ theorem HasPrekopaLeindler.map {mu : Measure E} {nu : Measure F} {theta : ℝ}
   simpa only [Function.comp_apply, he.lintegral_comp hf, he.lintegral_comp hg,
     he.lintegral_comp hh] using hbound
 
-/-- **Tensorization of Prékopa–Leindler.** If `mu` and `nu` satisfy the inequality at the same
-weight, then so does their product measure. -/
+/-- *Tensorization of Prékopa–Leindler.* If {lean}`mu` and {lean}`nu` satisfy the inequality at the
+same weight, then so does their product measure. -/
 theorem HasPrekopaLeindler.prod {mu : Measure E} {nu : Measure F} [SFinite nu]
     {theta : ℝ} (hmu : mu.HasPrekopaLeindler theta) (hnu : nu.HasPrekopaLeindler theta) :
     (mu.prod nu).HasPrekopaLeindler theta := by
@@ -205,7 +219,7 @@ theorem HasPrekopaLeindler.of_measurePreserving {mu : Measure E} {nu : Measure F
   hnu.map e.symm he.symm fun x y ↦ e.injective <| by
     simp only [haffine, MeasurableEquiv.apply_symm_apply]
 
-/-- **Tensorization of Prékopa–Leindler over finite products.** If σ-finite measures `μ i`
+/-- *Tensorization of Prékopa–Leindler over finite products.* If σ-finite measures $`\mu i`
 on finitely many real modules all satisfy the inequality at the same weight, then so does their
 product measure. -/
 theorem HasPrekopaLeindler.pi {ι : Type*} [Fintype ι] {α : ι → Type*}
@@ -241,9 +255,10 @@ theorem HasPrekopaLeindler.pi {ι : Type*} [Fintype ι] {α : ι → Type*}
   obtain ⟨j, rfl⟩ := e.symm.surjective i
   simp [MeasurableEquiv.piCongrLeft_apply_apply]
 
-/-- **A log-concave density preserves Prékopa–Leindler.** If `mu` has the Prékopa–Leindler
-property at a weight `0 ≤ θ ≤ 1` and `φ` is measurable and log-concave, then `mu.withDensity φ`
-has it as well. For instance, the Gaussian density `exp (-π ‖x‖ ^ 2)` is log-concave. -/
+/-- *A log-concave density preserves Prékopa–Leindler.* If {lean}`mu` has the Prékopa–Leindler
+property at a weight $`0 \le \theta \le 1` and {lean}`φ` is measurable and log-concave, then
+{lean}`mu.withDensity φ` has it as well. For instance, the Gaussian density $`\exp (-\pi \|x\|^2)`
+is log-concave. -/
 theorem HasPrekopaLeindler.withDensity {mu : Measure E} {theta : ℝ}
     (hmu : mu.HasPrekopaLeindler theta) (hθ₀ : 0 ≤ theta) (hθ₁ : theta ≤ 1) {φ : E → ℝ≥0∞}
     (hφ : Measurable φ) (hlc : TauCeti.LogConcave φ) :
@@ -259,7 +274,7 @@ theorem HasPrekopaLeindler.withDensity {mu : Measure E} {theta : ℝ}
       = φ x ^ (1 - theta) * φ y ^ theta * (f x ^ (1 - theta) * g y ^ theta) := by ring
     _ ≤ _ := mul_le_mul' (hlc.rpow_mul_rpow_le h1θ hθ₀ (by ring)) (hfg x y)
 
-/-- Scaling a measure preserves the Prékopa–Leindler property at a weight `0 ≤ θ ≤ 1`: the
+/-- Scaling a measure preserves the Prékopa–Leindler property at a weight $`0 \le \theta \le 1`: the
 inequality is homogeneous of degree one in the measure. -/
 theorem HasPrekopaLeindler.smul {mu : Measure E} {theta : ℝ}
     (hmu : mu.HasPrekopaLeindler theta) (hθ₀ : 0 ≤ theta) (hθ₁ : theta ≤ 1) (c : ℝ≥0∞) :
@@ -267,8 +282,8 @@ theorem HasPrekopaLeindler.smul {mu : Measure E} {theta : ℝ}
   rw [← withDensity_const c]
   exact hmu.withDensity hθ₀ hθ₁ measurable_const (TauCeti.logConcave_const c)
 
-/-- The restriction of a measure with the Prékopa–Leindler property at a weight `0 ≤ θ ≤ 1` to a
-measurable convex set has the Prékopa–Leindler property as well. -/
+/-- The restriction of a measure with the Prékopa–Leindler property at a weight
+$`0 \le \theta \le 1` to a measurable convex set has the Prékopa–Leindler property as well. -/
 theorem HasPrekopaLeindler.restrict {mu : Measure E} {theta : ℝ}
     (hmu : mu.HasPrekopaLeindler theta) (hθ₀ : 0 ≤ theta) (hθ₁ : theta ≤ 1) {s : Set E}
     (hs : MeasurableSet s) (hsc : Convex ℝ s) : (mu.restrict s).HasPrekopaLeindler theta := by
@@ -279,9 +294,9 @@ end MeasureTheory.Measure
 
 namespace TauCeti.Real
 
-/-- At each level `s`, the weighted volumes of the superlevel sets of `f` and `g` are bounded by
-the volume of the superlevel set of `h`: below the common supremum the two sets are nonempty and
-one-dimensional Brunn–Minkowski applies, and above it they are empty. -/
+/-- At each level {lean}`s`, the weighted volumes of the superlevel sets of {lean}`f` and {lean}`g`
+are bounded by the volume of the superlevel set of {lean}`h`: below the common supremum the two sets
+are nonempty and one-dimensional Brunn–Minkowski applies, and above it they are empty. -/
 private theorem mul_volume_add_mul_volume_lt_le {f g h : ℝ → ℝ≥0∞} (hg : AEMeasurable g)
     (hfg : ⨆ x, f x = ⨆ y, g y) {c d : ℝ}
     (hmin : ∀ x y, min (f x) (g y) ≤ h (c * x + d * y)) (s : ℝ≥0∞) :
@@ -300,10 +315,10 @@ private theorem mul_volume_add_mul_volume_lt_le {f g h : ℝ → ℝ≥0∞} (hg
       eq_empty_of_forall_notMem fun y hy ↦ hs (hfg ▸ hy.trans_le (le_iSup g y))
     simp [hf0, hg0]
 
-/-- **Prékopa–Leindler inequality for the minimum** on `ℝ`. If `f` and `g` have the same
-supremum and `h (c * x + d * y)` dominates `min (f x) (g y)` for all `x` and `y`, then
-`c ∫ f + d ∫ g ≤ ∫ h`. The coefficients may vanish or be negative (a negative coefficient
-contributes `0`), and the common supremum and the integrals may be infinite. -/
+/-- *Prékopa–Leindler inequality for the minimum* on $`\mathbb{R}`. If {lean}`f` and {lean}`g` have
+the same supremum and $`h(c \cdot x + d \cdot y)` dominates $`\min(f(x), g(y))` for all $`x` and
+$`y`, then $`c \int f + d \int g \le \int h`. The coefficients may vanish or be negative (a negative
+coefficient contributes $`0`), and the common supremum and the integrals may be infinite. -/
 theorem mul_lintegral_add_mul_lintegral_le {f g h : ℝ → ℝ≥0∞} (hf : AEMeasurable f)
     (hg : AEMeasurable g) (hh : AEMeasurable h) (hfg : ⨆ x, f x = ⨆ y, g y) {c d : ℝ}
     (hmin : ∀ x y, min (f x) (g y) ≤ h (c * x + d * y)) :
@@ -317,8 +332,8 @@ theorem mul_lintegral_add_mul_lintegral_le {f g h : ℝ → ℝ≥0∞} (hf : AE
   exact (le_lintegral_add _ _).trans <| lintegral_mono fun t ↦
     mul_volume_add_mul_volume_lt_le hg hfg hmin _
 
-/-- The one-dimensional Prékopa–Leindler inequality at an interior weight, for `f` and `g` with
-finite suprema. -/
+/-- The one-dimensional Prékopa–Leindler inequality at an interior weight, for {lean}`f` and
+{lean}`g` with finite suprema. -/
 private theorem rpow_mul_rpow_le_of_iSup_ne_top {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1)
     {f g h : ℝ → ℝ≥0∞} (hf : Measurable f) (hg : Measurable g) (hh : Measurable h)
     (hF : ⨆ x, f x ≠ ∞) (hG : ⨆ y, g y ≠ ∞)
@@ -354,8 +369,8 @@ private theorem rpow_mul_rpow_le_of_iSup_ne_top {θ : ℝ} (hθ₀ : 0 < θ) (h�
     ← hscale]
   exact (ENNReal.geom_mean_le_arith_mean2_weighted_ofReal hθ₀.le hθ₁.le _ _).trans key
 
-/-- The **Prékopa–Leindler inequality** on `ℝ`: Lebesgue measure has the Prékopa–Leindler
-property at every weight `0 ≤ θ ≤ 1`. -/
+/-- The *Prékopa–Leindler inequality* on $`\mathbb{R}`: Lebesgue measure has the Prékopa–Leindler
+property at every weight $`0 \le \theta \le 1`. -/
 theorem hasPrekopaLeindler_volume {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
     (volume : Measure ℝ).HasPrekopaLeindler θ := by
   intro f g h hf hg hh hfgh
@@ -388,8 +403,8 @@ end TauCeti.Real
 
 namespace TauCeti
 
-/-- The **Prékopa–Leindler inequality** on `ι → ℝ`: Lebesgue measure on a finite power of `ℝ` has
-the Prékopa–Leindler property at every weight `0 ≤ θ ≤ 1`. -/
+/-- The *Prékopa–Leindler inequality* on $`\iota \to \mathbb{R}`: Lebesgue measure on a finite power
+of $`\mathbb{R}` has the Prékopa–Leindler property at every weight $`0 \le \theta \le 1`. -/
 theorem hasPrekopaLeindler_volume_pi (ι : Type*) [Fintype ι] {θ : ℝ} (hθ₀ : 0 ≤ θ)
     (hθ₁ : θ ≤ 1) : (volume : Measure (ι → ℝ)).HasPrekopaLeindler θ :=
   Measure.HasPrekopaLeindler.pi fun _ ↦ Real.hasPrekopaLeindler_volume hθ₀ hθ₁
@@ -398,9 +413,9 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- The **Prékopa–Leindler inequality** for Haar measure: every additive Haar measure on a
+/-- The *Prékopa–Leindler inequality* for Haar measure: every additive Haar measure on a
 finite-dimensional real normed space has the Prékopa–Leindler property at every weight
-`0 ≤ θ ≤ 1`. -/
+$`0 \le \theta \le 1`. -/
 theorem hasPrekopaLeindler_of_isAddHaarMeasure {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
@@ -418,9 +433,9 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- The **Prékopa–Leindler inequality** on a finite-dimensional real inner product space, such as
-`EuclideanSpace ℝ (Fin n)`: its volume has the Prékopa–Leindler property at every weight
-`0 ≤ θ ≤ 1`. -/
+/-- The *Prékopa–Leindler inequality* on a finite-dimensional real inner product space, such as
+{forward_lean}`EuclideanSpace ℝ (Fin n)`: its volume has the Prékopa–Leindler property at every
+weight $`0 \le \theta \le 1`. -/
 theorem hasPrekopaLeindler_volume (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {θ : ℝ} (hθ₀ : 0 ≤ θ)
     (hθ₁ : θ ≤ 1) : (volume : Measure E).HasPrekopaLeindler θ :=
@@ -437,10 +452,10 @@ section AddCommMonoid
 variable {E F : Type*} [MeasurableSpace E] [AddCommMonoid E] [Module ℝ E]
   [MeasurableSpace F] [AddCommMonoid F] [Module ℝ F] {ν : Measure F}
 
-/-- **Marginals of log-concave functions are log-concave** (Prékopa; Bombieri–Gubler, Lemma
-C.3.4). If `f : E × F → ℝ≥0∞` is measurable and log-concave and `ν` has the Prékopa–Leindler
-property at every weight, then `x ↦ ∫⁻ y, f (x, y) ∂ν` is log-concave. No measure on `E` and no
-finiteness of the integrals is needed. -/
+/-- *Marginals of log-concave functions are log-concave* (Prékopa; Bombieri–Gubler, Lemma C.3.4). If
+$`f : E \times F \to \mathbb{R}\ge0\infty` is measurable and log-concave and {lean}`ν` has the
+Prékopa–Leindler property at every weight, then $`x \mapsto \int f(x, y) \, d\nu(y)` is log-concave.
+No measure on {lean}`E` and no finiteness of the integrals is needed. -/
 theorem LogConcave.lintegral_prod_right
     (hν : ∀ ⦃θ : ℝ⦄, 0 ≤ θ → θ ≤ 1 → ν.HasPrekopaLeindler θ) {f : E × F → ℝ≥0∞}
     (hf : Measurable f) (hlc : LogConcave f) :
@@ -453,10 +468,10 @@ theorem LogConcave.lintegral_prod_right
         hlc.rpow_mul_rpow_le (x := (x₁, y₁)) (y := (x₂, y₂)) ha hb hab
   simpa using hPL
 
-/-- **Marginals over a convex set of log-concave functions are log-concave** (Bombieri–Gubler,
-Lemma C.3.4). If `f : E × F → ℝ≥0∞` is measurable and log-concave, `s ⊆ F` is measurable and
-convex, and `ν` has the Prékopa–Leindler property at every weight, then
-`x ↦ ∫⁻ y in s, f (x, y) ∂ν` is log-concave. -/
+/-- *Marginals over a convex set of log-concave functions are log-concave* (Bombieri–Gubler, Lemma
+C.3.4). If $`f : E \times F \to \mathbb{R}\ge0\infty` is measurable and log-concave,
+$`s \subseteq F` is measurable and convex, and {lean}`ν` has the Prékopa–Leindler property at every
+weight, then {lean}`fun x ↦ ∫⁻ y in s, f (x, y) ∂ν` is log-concave. -/
 theorem LogConcave.setLIntegral_prod_right
     (hν : ∀ ⦃θ : ℝ⦄, 0 ≤ θ → θ ≤ 1 → ν.HasPrekopaLeindler θ) {f : E × F → ℝ≥0∞}
     (hf : Measurable f) (hlc : LogConcave f) {s : Set F} (hs : MeasurableSet s)
@@ -465,9 +480,9 @@ theorem LogConcave.setLIntegral_prod_right
   hlc.lintegral_prod_right
     (fun _ h0 h1 ↦ Measure.HasPrekopaLeindler.restrict (hν h0 h1) h0 h1 hs hsc) hf
 
-/-- **Brunn's principle, in log-concave form.** For a measurable convex set `s ⊆ E × F` and a
-measure `ν` with the Prékopa–Leindler property at every weight, the measure of the slices,
-`x ↦ ν (Prod.mk x ⁻¹' s)`, is log-concave. -/
+/-- *Brunn's principle, in log-concave form.* For a measurable convex set $`s \subseteq E \times F`
+and a measure {lean}`ν` with the Prékopa–Leindler property at every weight, the measure of the
+slices, {lean}`fun x ↦ ν (Prod.mk x ⁻¹' s)`, is log-concave. -/
 theorem _root_.Convex.logConcave_measure_preimage_prodMk
     (hν : ∀ ⦃θ : ℝ⦄, 0 ≤ θ → θ ≤ 1 → ν.HasPrekopaLeindler θ) {s : Set (E × F)}
     (hs : MeasurableSet s) (hsc : Convex ℝ s) :
@@ -482,10 +497,10 @@ end AddCommMonoid
 variable {E F : Type*} [MeasurableSpace E] [AddCommGroup E] [Module ℝ E]
   [MeasurableSpace F] [AddCommGroup F] [Module ℝ F] {ν : Measure F}
 
-/-- **The central slice of a symmetric convex set is the largest.** For a measurable convex set
-`s ⊆ E × F` with `-s = s` and a negation-invariant measure `ν` with the Prékopa–Leindler
-property at every weight, every slice `Prod.mk x ⁻¹' s` has measure at most that of the central
-slice `Prod.mk 0 ⁻¹' s`. -/
+/-- *The central slice of a symmetric convex set is the largest.* For a measurable convex set
+$`s \subseteq E \times F` with $`-s = s` and a negation-invariant measure {lean}`ν` with the
+Prékopa–Leindler property at every weight, every slice {lean}`Prod.mk x ⁻¹' s` has measure at most
+that of the central slice {lean}`Prod.mk 0 ⁻¹' s`. -/
 theorem _root_.Convex.measure_preimage_prodMk_le_measure_preimage_prodMk_zero
     [MeasurableNeg F] [ν.IsNegInvariant]
     (hν : ∀ ⦃θ : ℝ⦄, 0 ≤ θ → θ ≤ 1 → ν.HasPrekopaLeindler θ) {s : Set (E × F)}
@@ -499,9 +514,10 @@ theorem _root_.Convex.measure_preimage_prodMk_le_measure_preimage_prodMk_zero
   dsimp only
   rw [hslice, Measure.measure_neg]
 
-/-- **Anderson's inequality for Prékopa–Leindler measures.** For a measurable convex set
-`C ⊆ F` with `-C = C` and a negation-invariant measure `ν` with the Prékopa–Leindler property at
-every weight, no translate `(a + ·) ⁻¹' C` of `C` has larger measure than `C`. -/
+/-- *Anderson's inequality for Prékopa–Leindler measures.* For a measurable convex set
+$`C \subseteq F` with $`-C = C` and a negation-invariant measure {lean}`ν` with the Prékopa–Leindler
+property at every weight, no translate {lean}`(a + ·) ⁻¹' C` of {lean}`C` has larger measure than
+{lean}`C`. -/
 theorem _root_.Convex.measure_preimage_add_le [MeasurableAdd₂ F] [MeasurableNeg F]
     [ν.IsNegInvariant] (hν : ∀ ⦃θ : ℝ⦄, 0 ≤ θ → θ ≤ 1 → ν.HasPrekopaLeindler θ) {C : Set F}
     (hC : MeasurableSet C) (hCc : Convex ℝ C) (hneg : ∀ x ∈ C, -x ∈ C) (a : F) :

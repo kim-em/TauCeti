@@ -8,26 +8,32 @@ module
 public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities against a product of marginals
 
-Let `μ` and `ν` be σ-finite measures on `α` and `β`, and let `m` be an s-finite measure on
-`α × β`, absolutely continuous with respect to the product `μ.prod ν`. Integrating the density
-`dm/d(μ ⊗ ν)` in the second variable against `ν` gives, `μ`-almost everywhere, the density of the
-first marginal of `m` against `μ`; symmetrically, integrating it in the first variable against `μ`
-gives, `ν`-almost everywhere, the density of the second marginal of `m` against `ν`.
+Let $`\mu` and $`\nu` be σ-finite measures on $`\alpha` and $`\beta`, and let $`m` be an s-finite
+measure on $`\alpha \times \beta`, absolutely continuous with respect to the product
+$`\mu \otimes \nu`. Integrating the density $`dm/d(\mu \otimes \nu)` in the second variable against
+$`\nu` gives, $`\mu`-almost everywhere, the density of the first marginal of $`m` against $`\mu`;
+symmetrically, integrating it in the first variable against $`\mu` gives, $`\nu`-almost everywhere,
+the density of the second marginal of $`m` against $`\nu`.
 
-In particular, if the first marginal of `m` is `μ` (which forces `m` to be σ-finite), then for
-`μ`-almost every `x` the density `dm/d(μ ⊗ ν)` integrates to `1` in the second variable against
-`ν`: the section `y ↦ dm/d(μ ⊗ ν) (x, y)` is a probability density with respect to `ν`, the
-density of the conditional law of the second coordinate given the first. Symmetrically for the
-second marginal.
+In particular, if the first marginal of $`m` is $`\mu` (which forces $`m` to be σ-finite), then for
+$`\mu`-almost every $`x` the density $`dm/d(\mu \otimes \nu)` integrates to $`1` in the second
+variable against $`\nu`: the section $`y \mapsto dm/d(\mu \otimes \nu) (x, y)` is a probability
+density with respect to $`\nu`, the density of the conditional law of the second coordinate given
+the first. Symmetrically for the second marginal.
 
-These identities are used for the block approximation of a coupling in entropic optimal
-transport: if `π` couples `μ` and `ν` and `p`, `q` are measurable maps on the two factors, then
-reweighting `μ ⊗ ν` by the density of `π.map (Prod.map p q)` against `(μ.map p).prod (ν.map q)`,
-pulled back along `Prod.map p q`, gives a measure that still has marginals `μ` and `ν`.
+These identities are used for the block approximation of a coupling in entropic optimal transport:
+if $`\pi` couples $`\mu` and $`\nu` and $`p`, $`q` are measurable maps on the two factors, then
+reweighting $`\mu \otimes \nu` by the density of the pushforward $`(p \times q)_* \pi` against the
+{name}`MeasureTheory.Measure.prod` of the pushforwards ({name}`MeasureTheory.Measure.map`) of $`\mu`
+along $`p` and of $`\nu` along $`q`, pulled back along {forward_lean}`Prod.map p q`, gives a measure
+that still has marginals $`\mu` and $`\nu`.
 -/
 
 public section
@@ -40,9 +46,9 @@ namespace MeasureTheory.Measure
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
   {m : Measure (α × β)} [SigmaFinite μ] [SigmaFinite ν]
 
-/-- If `m` is s-finite and `m ≪ μ ⊗ ν`, then integrating the density of `m` against `μ ⊗ ν` in the
-second variable gives, `μ`-almost everywhere, the density of the first marginal of `m` against
-`μ`. -/
+/-- If {lean}`m` is s-finite and $`m \ll \mu \otimes \nu`, then integrating the density of {lean}`m`
+against $`\mu \otimes \nu` in the second variable gives, {lean}`μ`-almost everywhere, the density of
+the first marginal of {lean}`m` against {lean}`μ`. -/
 theorem lintegral_rnDeriv_prod_right_ae_eq_rnDeriv_fst [SFinite m] (hac : m ≪ μ.prod ν) :
     (fun x ↦ ∫⁻ y, m.rnDeriv (μ.prod ν) (x, y) ∂ν) =ᵐ[μ] m.fst.rnDeriv μ := by
   have hfst : m.fst ≪ μ :=
@@ -56,9 +62,9 @@ theorem lintegral_rnDeriv_prod_right_ae_eq_rnDeriv_fst [SFinite m] (hac : m ≪ 
     _ = ∫⁻ x in s, m.fst.rnDeriv μ x ∂μ := by
         rw [setLIntegral_rnDeriv hac, setLIntegral_rnDeriv hfst, fst_apply hs, prod_univ]
 
-/-- If `m` is s-finite and `m ≪ μ ⊗ ν`, then integrating the density of `m` against `μ ⊗ ν` in the
-first variable gives, `ν`-almost everywhere, the density of the second marginal of `m` against
-`ν`. -/
+/-- If {lean}`m` is s-finite and $`m \ll \mu \otimes \nu`, then integrating the density of {lean}`m`
+against $`\mu \otimes \nu` in the first variable gives, {lean}`ν`-almost everywhere, the density of
+the second marginal of {lean}`m` against {lean}`ν`. -/
 theorem lintegral_rnDeriv_prod_left_ae_eq_rnDeriv_snd [SFinite m] (hac : m ≪ μ.prod ν) :
     (fun y ↦ ∫⁻ x, m.rnDeriv (μ.prod ν) (x, y) ∂μ) =ᵐ[ν] m.snd.rnDeriv ν := by
   have hsnd : m.snd ≪ ν :=
@@ -72,8 +78,8 @@ theorem lintegral_rnDeriv_prod_left_ae_eq_rnDeriv_snd [SFinite m] (hac : m ≪ �
     _ = ∫⁻ y in t, m.snd.rnDeriv ν y ∂ν := by
         rw [setLIntegral_rnDeriv hac, setLIntegral_rnDeriv hsnd, snd_apply ht, univ_prod]
 
-/-- If `m ≪ μ ⊗ ν` has first marginal `μ`, then for `μ`-almost every `x` the density of `m` against
-`μ ⊗ ν` integrates to `1` in the second variable. -/
+/-- If $`m \ll \mu \otimes \nu` has first marginal {lean}`μ`, then for {lean}`μ`-almost every $`x`
+the density of {lean}`m` against $`\mu \otimes \nu` integrates to $`1` in the second variable. -/
 theorem ae_lintegral_rnDeriv_prod_right_eq_one (hm : m.fst = μ) (hac : m ≪ μ.prod ν) :
     ∀ᵐ x ∂μ, ∫⁻ y, m.rnDeriv (μ.prod ν) (x, y) ∂ν = 1 := by
   subst hm
@@ -81,8 +87,8 @@ theorem ae_lintegral_rnDeriv_prod_right_eq_one (hm : m.fst = μ) (hac : m ≪ μ
   filter_upwards [lintegral_rnDeriv_prod_right_ae_eq_rnDeriv_fst hac, m.fst.rnDeriv_self]
     with x h h1 using h.trans h1
 
-/-- If `m ≪ μ ⊗ ν` has second marginal `ν`, then for `ν`-almost every `y` the density of `m`
-against `μ ⊗ ν` integrates to `1` in the first variable. -/
+/-- If $`m \ll \mu \otimes \nu` has second marginal {lean}`ν`, then for {lean}`ν`-almost every $`y`
+the density of {lean}`m` against $`\mu \otimes \nu` integrates to $`1` in the first variable. -/
 theorem ae_lintegral_rnDeriv_prod_left_eq_one (hm : m.snd = ν) (hac : m ≪ μ.prod ν) :
     ∀ᵐ y ∂ν, ∫⁻ x, m.rnDeriv (μ.prod ν) (x, y) ∂μ = 1 := by
   subst hm

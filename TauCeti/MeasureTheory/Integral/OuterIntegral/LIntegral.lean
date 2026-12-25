@@ -10,41 +10,50 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import TauCeti.MeasureTheory.Measure.AEMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer Lebesgue integrals
 
-Given a measure `μ` on a measurable space `α` and an arbitrary (not necessarily measurable)
-extended nonnegative function `f : α → ℝ≥0∞`, the outer Lebesgue integral
-`TauCeti.outerLIntegral μ f` is the infimum of `∫⁻ ω, g ω ∂μ` over measurable majorants `g ≥ f`.
+Given a measure $`\mu` on a measurable space $`\alpha` and an arbitrary (not necessarily measurable)
+extended nonnegative function $`f : \alpha \to \mathbb{R}\ge0\infty`, the outer Lebesgue integral
+{forward_lean}`TauCeti.outerLIntegral μ f` is the infimum of $`\int^{-} g(\omega)\,d\mu(\omega)`
+over measurable majorants $`g \ge f`.
 
-Unlike the real-valued outer integral (`TauCeti.outerIntegral`), there is no integrability side
-condition, so `outerLIntegral μ f = ∞` whenever `f` admits no integrable measurable majorant.
+Unlike the real-valued outer integral
+({name (scope := "TauCeti.MeasureTheory.Integral.OuterIntegral.Basic")}`TauCeti.outerIntegral`),
+there is no integrability side condition, so $`\operatorname{outerLIntegral}(\mu, f) = \infty`
+whenever $`f` admits no integrable measurable majorant.
 
 ## Main definitions
 
-* `TauCeti.outerLIntegral`: extended-real outer Lebesgue integral.
+* {forward}`TauCeti.outerLIntegral`: extended-real outer Lebesgue integral.
 
 ## Main results
 
-* `TauCeti.meas_ge_le_outerLIntegral_div`: Markov's inequality for `outerLIntegral`, measuring
-  superlevel sets by Mathlib's outer measure `μ`.
-* `TauCeti.outerLIntegral_indicator_const` and `TauCeti.outerLIntegral_indicator_one`: the outer
-  Lebesgue integral of a constant indicator recovers the outer measure `c * μ s`.
-* `TauCeti.exists_measurable_ge_outerLIntegral_eq`: existence of an attaining measurable majorant
-  for any function `f`.
-* `TauCeti.exists_measurable_ge_outerLIntegral_eq_of_lt_top` and
-  `TauCeti.exists_measurable_ge_outerLIntegral_eq_of_sFinite`: existence of an attaining
-  measurable majorant that is minimal almost everywhere whenever the outer integral is finite or `μ`
-  is s-finite.
-* `TauCeti.outerLIntegral_iSup` and `TauCeti.outerLIntegral_liminf_le`: monotone convergence and
-  Fatou's lemma for `outerLIntegral`.
-* `TauCeti.outerLIntegral_add_le`, `TauCeti.outerLIntegral_tsum_le`, and
-  `TauCeti.outerLIntegral_const_mul`: subadditivity and homogeneity of `outerLIntegral`.
+* {forward}`TauCeti.meas_ge_le_outerLIntegral_div`: Markov's inequality for
+  {forward (full := TauCeti.outerLIntegral)}`outerLIntegral`, measuring superlevel sets by Mathlib's
+  outer measure $`\mu`.
+* {forward}`TauCeti.outerLIntegral_indicator_const` and
+  {forward}`TauCeti.outerLIntegral_indicator_one`: the outer Lebesgue integral of a constant
+  indicator recovers the outer measure $`c \cdot \mu(s)`.
+* {forward}`TauCeti.exists_measurable_ge_outerLIntegral_eq`: existence of an attaining measurable
+  majorant for any function $`f`.
+* {forward}`TauCeti.exists_measurable_ge_outerLIntegral_eq_of_lt_top` and
+  {forward}`TauCeti.exists_measurable_ge_outerLIntegral_eq_of_sFinite`: existence of an attaining
+  measurable majorant that is minimal almost everywhere whenever the outer integral is finite or
+  $`\mu` is s-finite.
+* {forward}`TauCeti.outerLIntegral_iSup` and {forward}`TauCeti.outerLIntegral_liminf_le`: monotone
+  convergence and Fatou's lemma for {forward (full := TauCeti.outerLIntegral)}`outerLIntegral`.
+* {forward}`TauCeti.outerLIntegral_add_le`, {forward}`TauCeti.outerLIntegral_tsum_le`, and
+  {forward}`TauCeti.outerLIntegral_const_mul`: subadditivity and homogeneity of
+  {forward (full := TauCeti.outerLIntegral)}`outerLIntegral`.
 
 ## References
 
-* A. W. van der Vaart and J. A. Wellner, *Weak Convergence and Empirical Processes*, 2nd edition,
+* A. W. van der Vaart and J. A. Wellner, _Weak Convergence and Empirical Processes_, 2nd edition,
   Springer, 2023, §1.2, Lemma 1.2.1, p. 6.
 -/
 
@@ -57,28 +66,31 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The outer Lebesgue integral of a nonnegative extended-real function `f : α → ℝ≥0∞` with respect
-to `μ`, defined as the infimum of `∫⁻ ω, g ω ∂μ` over measurable majorants `g ≥ f`.
+/-- The outer Lebesgue integral of a nonnegative extended-real function
+$`f : \alpha \to \mathbb{R}\ge0\infty` with respect to {lean}`μ`, defined as the infimum of
+$`\int^{-} g(\omega)\,d\mu(\omega)` over measurable majorants $`g \ge f`.
 
-Unlike `outerIntegral`, there is no integrability side condition, so `outerLIntegral μ f = ∞`
-whenever `f` admits no integrable measurable majorant. -/
+Unlike
+{name (scope := "TauCeti.MeasureTheory.Integral.OuterIntegral.Basic")}`TauCeti.outerIntegral`, there
+is no integrability side condition, so {lean}`outerLIntegral μ f = ∞` whenever {lean}`f` admits no
+integrable measurable majorant. -/
 noncomputable def outerLIntegral (μ : Measure α) (f : α → ℝ≥0∞) : ℝ≥0∞ :=
   ⨅ (g : α → ℝ≥0∞) (_ : Measurable g) (_ : f ≤ g), ∫⁻ ω, g ω ∂μ
 
-/-- Unfolding lemma for `outerLIntegral`. -/
+/-- Unfolding lemma for {name}`outerLIntegral`. -/
 theorem outerLIntegral_def (μ : Measure α) (f : α → ℝ≥0∞) :
     outerLIntegral μ f = ⨅ (g : α → ℝ≥0∞) (_ : Measurable g) (_ : f ≤ g), ∫⁻ ω, g ω ∂μ :=
   (rfl)
 
-/-- `outerLIntegral μ f` is bounded above by the lower Lebesgue integral of any measurable
-majorant `g ≥ f`. -/
+/-- {lean}`outerLIntegral μ f` is bounded above by the lower Lebesgue integral of any measurable
+majorant $`g \ge f`. -/
 theorem outerLIntegral_le_lintegral {μ : Measure α} {f g : α → ℝ≥0∞}
     (hg : Measurable g) (hfg : f ≤ g) :
     outerLIntegral μ f ≤ ∫⁻ ω, g ω ∂μ :=
   iInf_le_of_le g <| iInf_le_of_le hg <| iInf_le_of_le hfg le_rfl
 
-/-- `outerLIntegral μ f` is bounded above by the lower Lebesgue integral of any a.e.-measurable
-function `g` with `f ≤ᵐ[μ] g`. -/
+/-- {lean}`outerLIntegral μ f` is bounded above by the lower Lebesgue integral of any
+a.e.-measurable function {lean}`g` with {lean}`f ≤ᵐ[μ] g`. -/
 theorem outerLIntegral_le_lintegral_of_ae {μ : Measure α} {f g : α → ℝ≥0∞}
     (hg : AEMeasurable g μ) (hfg : f ≤ᵐ[μ] g) :
     outerLIntegral μ f ≤ ∫⁻ ω, g ω ∂μ := by
@@ -87,75 +99,75 @@ theorem outerLIntegral_le_lintegral_of_ae {μ : Measure α} {f g : α → ℝ≥
   calc outerLIntegral μ f ≤ ∫⁻ ω, h ω ∂μ := outerLIntegral_le_lintegral hh_meas hfh
     _ = ∫⁻ ω, g ω ∂μ := lintegral_congr_ae hh_ae.symm
 
-/-- Universal lower bound for `outerLIntegral`: if `c ≤ ∫⁻ g ∂μ` for every measurable `g ≥ f`,
-then `c ≤ outerLIntegral μ f`. -/
+/-- Universal lower bound for {name}`outerLIntegral`: if $`c \le \int^{-} g\,d\mu` for every
+measurable $`g \ge f`, then {lean}`c ≤ outerLIntegral μ f`. -/
 theorem le_outerLIntegral {μ : Measure α} {f : α → ℝ≥0∞} {c : ℝ≥0∞}
     (h : ∀ g, Measurable g → f ≤ g → c ≤ ∫⁻ ω, g ω ∂μ) :
     c ≤ outerLIntegral μ f :=
   le_iInf fun g ↦ le_iInf fun hg ↦ le_iInf fun hfg ↦ h g hg hfg
 
-/-- Universal lower-bound characterization for `outerLIntegral`. -/
+/-- Universal lower-bound characterization for {name}`outerLIntegral`. -/
 theorem le_outerLIntegral_iff {μ : Measure α} {f : α → ℝ≥0∞} {c : ℝ≥0∞} :
     c ≤ outerLIntegral μ f ↔ ∀ g, Measurable g → f ≤ g → c ≤ ∫⁻ ω, g ω ∂μ :=
   ⟨fun h _ hg hfg ↦ h.trans (outerLIntegral_le_lintegral hg hfg), le_outerLIntegral⟩
 
-/-- The lower Lebesgue integral is always bounded above by `outerLIntegral`. -/
+/-- The lower Lebesgue integral is always bounded above by {name}`outerLIntegral`. -/
 theorem lintegral_le_outerLIntegral (μ : Measure α) (f : α → ℝ≥0∞) :
     ∫⁻ ω, f ω ∂μ ≤ outerLIntegral μ f :=
   le_outerLIntegral fun _ _ hfg ↦ lintegral_mono hfg
 
-/-- For an a.e.-measurable function, `outerLIntegral` agrees with `lintegral`. -/
+/-- For an a.e.-measurable function, {name}`outerLIntegral` agrees with {name}`lintegral`. -/
 theorem outerLIntegral_eq_lintegral {μ : Measure α} {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     outerLIntegral μ f = ∫⁻ ω, f ω ∂μ :=
   le_antisymm (outerLIntegral_le_lintegral_of_ae hf EventuallyEq.rfl.le)
     (lintegral_le_outerLIntegral μ f)
 
-/-- `outerLIntegral` is monotone with respect to almost-everywhere inequality. -/
+/-- {name}`outerLIntegral` is monotone with respect to almost-everywhere inequality. -/
 theorem outerLIntegral_mono_ae {μ : Measure α} {f₁ f₂ : α → ℝ≥0∞} (h : f₁ ≤ᵐ[μ] f₂) :
     outerLIntegral μ f₁ ≤ outerLIntegral μ f₂ :=
   le_outerLIntegral fun _ hg h₂g ↦
     outerLIntegral_le_lintegral_of_ae hg.aemeasurable (h.trans (ae_of_all _ h₂g))
 
-/-- `outerLIntegral` is monotone. -/
+/-- {name}`outerLIntegral` is monotone. -/
 theorem outerLIntegral_mono {μ : Measure α} {f₁ f₂ : α → ℝ≥0∞} (h : f₁ ≤ f₂) :
     outerLIntegral μ f₁ ≤ outerLIntegral μ f₂ :=
   outerLIntegral_mono_ae (ae_of_all _ h)
 
-/-- Functions equal almost everywhere have equal `outerLIntegral`. -/
+/-- Functions equal almost everywhere have equal {name}`outerLIntegral`. -/
 theorem outerLIntegral_congr_ae {μ : Measure α} {f₁ f₂ : α → ℝ≥0∞} (h : f₁ =ᵐ[μ] f₂) :
     outerLIntegral μ f₁ = outerLIntegral μ f₂ :=
   le_antisymm (outerLIntegral_mono_ae h.le) (outerLIntegral_mono_ae h.symm.le)
 
-/-- `outerLIntegral` of the constant zero function is `0`. -/
+/-- {name}`outerLIntegral` of the constant zero function is $`0`. -/
 @[simp]
 theorem outerLIntegral_zero (μ : Measure α) : outerLIntegral μ (fun _ ↦ 0) = 0 := by
   rw [outerLIntegral_eq_lintegral aemeasurable_const, lintegral_zero]
 
-/-- `outerLIntegral` of the zero function is `0`. -/
+/-- {name}`outerLIntegral` of the zero function is $`0`. -/
 @[simp]
 theorem outerLIntegral_zero_fun (μ : Measure α) : outerLIntegral μ 0 = 0 := by
   rw [Pi.zero_def, outerLIntegral_zero]
 
-/-- `outerLIntegral` of a constant function `c` is `c * μ Set.univ`. -/
+/-- {name}`outerLIntegral` of a constant function {lean}`c` is {lean}`c * μ Set.univ`. -/
 @[simp]
 theorem outerLIntegral_const (μ : Measure α) (c : ℝ≥0∞) :
     outerLIntegral μ (fun _ ↦ c) = c * μ Set.univ := by
   rw [outerLIntegral_eq_lintegral aemeasurable_const, lintegral_const]
 
-/-- `outerLIntegral` with respect to the zero measure is `0`. -/
+/-- {name}`outerLIntegral` with respect to the zero measure is $`0`. -/
 @[simp]
 theorem outerLIntegral_zero_measure (f : α → ℝ≥0∞) :
     outerLIntegral (0 : Measure α) f = 0 := by
   rw [outerLIntegral_eq_lintegral aemeasurable_zero_measure, lintegral_zero_measure]
 
-/-- Multiplicative form of Markov's inequality for `outerLIntegral`. -/
+/-- Multiplicative form of Markov's inequality for {name}`outerLIntegral`. -/
 theorem mul_meas_ge_le_outerLIntegral (μ : Measure α) (f : α → ℝ≥0∞) (t : ℝ≥0∞) :
     t * μ {ω | t ≤ f ω} ≤ outerLIntegral μ f :=
   le_outerLIntegral fun g hg hfg ↦
     have hsub : {ω | t ≤ f ω} ⊆ {ω | t ≤ g ω} := fun _ hω ↦ le_trans hω (hfg _)
     (mul_le_mul_right (measure_mono hsub) t).trans (mul_meas_ge_le_lintegral hg t)
 
-/-- **Markov's inequality for outer Lebesgue integrals.** The measure of a possibly non-measurable
+/-- *Markov's inequality for outer Lebesgue integrals.* The measure of a possibly non-measurable
 superlevel set is Mathlib's outer measure. -/
 theorem meas_ge_le_outerLIntegral_div (μ : Measure α) (f : α → ℝ≥0∞)
     {t : ℝ≥0∞} (ht : t ≠ 0) (ht' : t ≠ ⊤) :
@@ -163,8 +175,8 @@ theorem meas_ge_le_outerLIntegral_div (μ : Measure α) (f : α → ℝ≥0∞)
   rw [ENNReal.le_div_iff_mul_le (Or.inl ht) (Or.inl ht'), mul_comm]
   exact mul_meas_ge_le_outerLIntegral μ f t
 
-/-- The outer Lebesgue integral of a constant indicator `s.indicator (fun _ ↦ c)` is `c * μ s`,
-for any (not necessarily measurable) set `s`. -/
+/-- The outer Lebesgue integral of a constant indicator {lean}`s.indicator (fun _ ↦ c)` is
+{lean}`c * μ s`, for any (not necessarily measurable) set {lean}`s`. -/
 @[simp]
 theorem outerLIntegral_indicator_const (μ : Measure α) (s : Set α) (c : ℝ≥0∞) :
     outerLIntegral μ (s.indicator fun _ ↦ c) = c * μ s := by
@@ -182,14 +194,15 @@ theorem outerLIntegral_indicator_const (μ : Measure α) (s : Set α) (c : ℝ�
     intro ω hω
     simp [hω]
 
-/-- The outer Lebesgue integral of `s.indicator 1` is the outer measure `μ s`. -/
+/-- The outer Lebesgue integral of {lean}`(s.indicator 1 : α → ℝ≥0∞)` is the outer measure
+{lean}`μ s`. -/
 @[simp]
 theorem outerLIntegral_indicator_one (μ : Measure α) (s : Set α) :
     outerLIntegral μ (s.indicator 1) = μ s := by
   simp [Pi.one_def]
 
-/-- Any a.e.-measurable majorant attaining a finite `outerLIntegral μ f` is minimal almost
-everywhere among all a.e.-measurable a.e. majorants of `f`. -/
+/-- Any a.e.-measurable majorant attaining a finite {lean}`outerLIntegral μ f` is minimal almost
+everywhere among all a.e.-measurable a.e. majorants of {lean}`f`. -/
 theorem ae_le_of_lintegral_eq_outerLIntegral {μ : Measure α} {f g h : α → ℝ≥0∞}
     (hg : AEMeasurable g μ) (hfg : f ≤ᵐ[μ] g) (hg_eq : ∫⁻ ω, g ω ∂μ = outerLIntegral μ f)
     (hfin : outerLIntegral μ f < ⊤) (hh : AEMeasurable h μ) (hfh : f ≤ᵐ[μ] h) :
@@ -206,8 +219,9 @@ theorem ae_le_of_lintegral_eq_outerLIntegral {μ : Measure α} {f g h : α → �
       (lt_of_le_of_lt hmin_le (hg_eq ▸ hfin)).ne hg hmin_ge
   exact heq.symm.le.trans (ae_of_all _ fun _ ↦ min_le_right _ _)
 
-/-- When `outerLIntegral μ f < ∞`, there exists a measurable majorant `g ≥ f` whose lower integral
-equals `outerLIntegral μ f` and which is minimal a.e. among all a.e.-measurable a.e. majorants. -/
+/-- When {lean}`outerLIntegral μ f < ∞`, there exists a measurable majorant $`g \ge f` whose lower
+integral equals {lean}`outerLIntegral μ f` and which is minimal a.e. among all a.e.-measurable a.e.
+majorants. -/
 theorem exists_measurable_ge_outerLIntegral_eq_of_lt_top {μ : Measure α} {f : α → ℝ≥0∞}
     (hfin : outerLIntegral μ f < ⊤) :
     ∃ g : α → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ ω, g ω ∂μ = outerLIntegral μ f ∧
@@ -236,8 +250,8 @@ theorem exists_measurable_ge_outerLIntegral_eq_of_lt_top {μ : Measure α} {f : 
   exact ⟨g, hg_meas, hfg, hg_eq, fun h hh hfh ↦
     ae_le_of_lintegral_eq_outerLIntegral hg_meas.aemeasurable (ae_of_all _ hfg) hg_eq hfin hh hfh⟩
 
-/-- `outerLIntegral μ f` is finite if and only if `f` admits a measurable pointwise majorant
-with finite lower Lebesgue integral. -/
+/-- {lean}`outerLIntegral μ f` is finite if and only if {lean}`f` admits a measurable pointwise
+majorant with finite lower Lebesgue integral. -/
 theorem outerLIntegral_lt_top_iff {μ : Measure α} {f : α → ℝ≥0∞} :
     outerLIntegral μ f < ⊤ ↔ ∃ g, Measurable g ∧ f ≤ g ∧ ∫⁻ ω, g ω ∂μ < ⊤ := by
   refine ⟨fun hfin ↦ ?_, fun ⟨g, hg, hfg, hg_fin⟩ ↦
@@ -245,8 +259,8 @@ theorem outerLIntegral_lt_top_iff {μ : Measure α} {f : α → ℝ≥0∞} :
   obtain ⟨g, hg, hfg, heq, _⟩ := exists_measurable_ge_outerLIntegral_eq_of_lt_top hfin
   exact ⟨g, hg, hfg, heq.symm ▸ hfin⟩
 
-/-- Every function `f : α → ℝ≥0∞` admits a measurable majorant `g ≥ f` whose lower integral equals
-`outerLIntegral μ f`. -/
+/-- Every function $`f : \alpha \to \mathbb{R}\ge0\infty` admits a measurable majorant $`g \ge f`
+whose lower integral equals {lean}`outerLIntegral μ f`. -/
 theorem exists_measurable_ge_outerLIntegral_eq (μ : Measure α) (f : α → ℝ≥0∞) :
     ∃ g : α → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ ω, g ω ∂μ = outerLIntegral μ f := by
   rcases lt_or_eq_of_le (le_top : outerLIntegral μ f ≤ ⊤) with hfin | htop
@@ -260,9 +274,9 @@ theorem exists_measurable_ge_outerLIntegral_eq (μ : Measure α) (f : α → ℝ
     refine ⟨fun _ ↦ ⊤, measurable_const, fun _ ↦ le_top, ?_⟩
     rw [lintegral_const, ENNReal.top_mul hμ, htop]
 
-/-- For an s-finite measure `μ`, every function `f : α → ℝ≥0∞` (even with infinite outer integral)
-admits a measurable majorant `g ≥ f` attaining `outerLIntegral μ f` that is minimal a.e. among all
-a.e.-measurable a.e. majorants. -/
+/-- For an s-finite measure {lean}`μ`, every function $`f : \alpha \to \mathbb{R}\ge0\infty` (even
+with infinite outer integral) admits a measurable majorant $`g \ge f` attaining
+{lean}`outerLIntegral μ f` that is minimal a.e. among all a.e.-measurable a.e. majorants. -/
 theorem exists_measurable_ge_outerLIntegral_eq_of_sFinite (μ : Measure α) [SFinite μ]
     (f : α → ℝ≥0∞) :
     ∃ g : α → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ ω, g ω ∂μ = outerLIntegral μ f ∧
@@ -307,7 +321,7 @@ theorem exists_measurable_ge_outerLIntegral_eq_of_sFinite (μ : Measure α) [SFi
   exact le_outerLIntegral fun h hh hfh ↦
     lintegral_mono_ae (hg_min h hh.aemeasurable (ae_of_all _ hfh))
 
-/-- `outerLIntegral μ f = 0` if and only if `f =ᵐ[μ] 0`. -/
+/-- {lean}`outerLIntegral μ f = 0` if and only if {lean}`f =ᵐ[μ] 0`. -/
 @[simp]
 theorem outerLIntegral_eq_zero_iff {μ : Measure α} {f : α → ℝ≥0∞} :
     outerLIntegral μ f = 0 ↔ f =ᵐ[μ] 0 := by
@@ -320,7 +334,7 @@ theorem outerLIntegral_eq_zero_iff {μ : Measure α} {f : α → ℝ≥0∞} :
   · intro h0
     rw [outerLIntegral_congr_ae h0, outerLIntegral_zero_fun]
 
-/-- Subadditivity of `outerLIntegral`. -/
+/-- Subadditivity of {name}`outerLIntegral`. -/
 theorem outerLIntegral_add_le (μ : Measure α) (f g : α → ℝ≥0∞) :
     outerLIntegral μ (f + g) ≤ outerLIntegral μ f + outerLIntegral μ g := by
   obtain ⟨f', hf'_meas, hff', hf'_eq⟩ := exists_measurable_ge_outerLIntegral_eq μ f
@@ -330,7 +344,7 @@ theorem outerLIntegral_add_le (μ : Measure α) (f g : α → ℝ≥0∞) :
     _ = ∫⁻ ω, f' ω ∂μ + ∫⁻ ω, g' ω ∂μ := lintegral_add_left hf'_meas g'
     _ = outerLIntegral μ f + outerLIntegral μ g := by rw [hf'_eq, hg'_eq]
 
-/-- Finite subadditivity of `outerLIntegral`. -/
+/-- Finite subadditivity of {name}`outerLIntegral`. -/
 theorem outerLIntegral_finsetSum_le {ι : Type*} (μ : Measure α) (s : Finset ι)
     (f : ι → α → ℝ≥0∞) :
     outerLIntegral μ (fun ω ↦ ∑ i ∈ s, f i ω) ≤ ∑ i ∈ s, outerLIntegral μ (f i) := by
@@ -343,7 +357,7 @@ theorem outerLIntegral_finsetSum_le {ι : Type*} (μ : Measure α) (s : Finset �
     _ = ∑ i ∈ s, ∫⁻ ω, g i ω ∂μ := lintegral_finsetSum s fun i _ ↦ hg_meas i
     _ = ∑ i ∈ s, outerLIntegral μ (f i) := by simp_rw [hg_eq]
 
-/-- Countable subadditivity of `outerLIntegral`. -/
+/-- Countable subadditivity of {name}`outerLIntegral`. -/
 theorem outerLIntegral_tsum_le {ι : Type*} [Countable ι] (μ : Measure α) (f : ι → α → ℝ≥0∞) :
     outerLIntegral μ (fun ω ↦ ∑' i, f i ω) ≤ ∑' i, outerLIntegral μ (f i) := by
   classical
@@ -355,7 +369,8 @@ theorem outerLIntegral_tsum_le {ι : Type*} [Countable ι] (μ : Measure α) (f 
     _ = ∑' i, ∫⁻ ω, g i ω ∂μ := lintegral_tsum fun i ↦ (hg_meas i).aemeasurable
     _ = ∑' i, outerLIntegral μ (f i) := by simp_rw [hg_eq]
 
-/-- Positive homogeneity of `outerLIntegral` for all extended nonnegative scalars `c : ℝ≥0∞`. -/
+/-- Positive homogeneity of {name}`outerLIntegral` for all extended nonnegative scalars
+$`c : \mathbb{R}\ge0\infty`. -/
 theorem outerLIntegral_const_mul (μ : Measure α) (c : ℝ≥0∞) (f : α → ℝ≥0∞) :
     outerLIntegral μ (fun ω ↦ c * f ω) = c * outerLIntegral μ f := by
   rcases eq_or_ne c 0 with rfl | hc0
@@ -399,7 +414,7 @@ theorem outerLIntegral_const_mul (μ : Measure α) (c : ℝ≥0∞) (f : α → 
         _ = outerLIntegral μ (fun ω ↦ c * f ω) := by
             rw [← mul_assoc, ENNReal.mul_inv_cancel hc0 hctop, one_mul]
 
-/-- **Monotone convergence theorem for `outerLIntegral`.** -/
+/-- *Monotone convergence theorem for {name}`outerLIntegral`.* -/
 theorem outerLIntegral_iSup (μ : Measure α) {f : ℕ → α → ℝ≥0∞} (hf : Monotone f) :
     outerLIntegral μ (fun ω ↦ ⨆ n, f n ω) = ⨆ n, outerLIntegral μ (f n) := by
   refine le_antisymm ?_ (iSup_le fun n ↦ outerLIntegral_mono fun ω ↦ le_iSup (fun k ↦ f k ω) n)
@@ -418,7 +433,7 @@ theorem outerLIntegral_iSup (μ : Measure α) {f : ℕ → α → ℝ≥0∞} (h
     _ = ⨆ n, ∫⁻ ω, g n ω ∂μ := lintegral_iSup_ae hg_meas hg_ae
     _ = ⨆ n, outerLIntegral μ (f n) := iSup_congr hg_eq
 
-/-- **Fatou's lemma for `outerLIntegral`.** -/
+/-- *Fatou's lemma for {name}`outerLIntegral`.* -/
 theorem outerLIntegral_liminf_le (μ : Measure α) (f : ℕ → α → ℝ≥0∞) :
     outerLIntegral μ (fun ω ↦ liminf (fun n ↦ f n ω) atTop) ≤
       liminf (fun n ↦ outerLIntegral μ (f n)) atTop := by

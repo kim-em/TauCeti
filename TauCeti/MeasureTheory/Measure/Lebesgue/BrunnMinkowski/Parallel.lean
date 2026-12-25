@@ -12,39 +12,41 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic
 -- Proof-only: the equality cases of Brunn–Minkowski for convex bodies.
 import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Homothety
 
+set_option doc.verso true
+
 /-!
 # Concavity of parallel volume and its extremal bodies
 
-For convex bodies `K` and `L` in a positive-dimensional Euclidean space of dimension `n`,
-the function `t ↦ volume.real (K + t • L) ^ (n : ℝ)⁻¹` is concave on `t ≥ 0`.
+For convex bodies $`K` and $`L` in a positive-dimensional Euclidean space of dimension $`n`,
+the function $`t \mapsto \operatorname{volume}(K + t \cdot L)^{(n)^{-1}}` is concave on $`t \ge 0`.
 Here a convex body is compact and nonempty, but may have empty interior or zero volume.
 All volumes in these real-valued statements are finite by compactness.
 
 Brunn–Minkowski also bounds this function below by the affine function with intercept
-`volume.real K ^ (n : ℝ)⁻¹` and slope `volume.real L ^ (n : ℝ)⁻¹`.
+$`\operatorname{volume}(K)^{(n)^{-1}}` and slope $`\operatorname{volume}(L)^{(n)^{-1}}`.
 Consequently, whenever the right derivative at zero exists, it is at least this slope.
 Equality holds exactly when the whole volume profile equals that affine function.
-For the closed unit ball `L`, this is the concave tangent argument that turns a sharp
+For the closed unit ball $`L`, this is the concave tangent argument that turns a sharp
 first-variation identity into equality in Brunn–Minkowski at every positive radius.
 The derivative is an explicit hypothesis; no perimeter or first-variation formula is asserted.
 
-When `K` and `L` both have positive volume, the equality case of Brunn–Minkowski for convex
-bodies identifies the extremal profiles: the right derivative at zero equals the volume root
-of `L` exactly when `L` is homothetic to `K`. For the closed unit ball `L`, the right derivative
-equals `volume (closedBall 0 1) ^ (1 / n)` exactly when `K` is a closed ball of positive radius.
-This is the step of the ball-rigidity argument for the sharp isoperimetric inequality that
-passes from a sharp first variation of parallel volume to the shape of `K`.
+When $`K` and $`L` both have positive volume, the equality case of Brunn–Minkowski for convex bodies
+identifies the extremal profiles: the right derivative at zero equals the volume root of $`L`
+exactly when $`L` is homothetic to $`K`. For the closed unit ball $`L`, the right derivative equals
+$`\operatorname{volume}(\operatorname{closedBall}(0, 1))^{1 / n}` exactly when $`K` is a closed ball
+of positive radius. This is the step of the ball-rigidity argument for the sharp isoperimetric
+inequality that passes from a sharp first variation of parallel volume to the shape of $`K`.
 
-The concavity proof combines `Convex.add_smul_interpolation` with
-`TauCeti.mul_volume_real_rpow_add_mul_volume_real_rpow_le`. The derivative comparison uses
-Mathlib's `ConcaveOn.slope_le_of_hasDerivWithinAt_Ioi`. The homothety characterization applies
-`Convex.volume_real_smul_add_smul_rpow_eq_iff` at a single positive parameter.
+The concavity proof combines {name}`Convex.add_smul_interpolation` with
+{name}`TauCeti.mul_volume_real_rpow_add_mul_volume_real_rpow_le`. The derivative comparison uses
+Mathlib's {name}`ConcaveOn.slope_le_of_hasDerivWithinAt_Ioi`. The homothety characterization applies
+{name}`Convex.volume_real_smul_add_smul_rpow_eq_iff` at a single positive parameter.
 
 ## References
 
-* R. J. Gardner, *The Brunn–Minkowski inequality*, Bull. Amer. Math. Soc. **39** (2002),
+* R. J. Gardner, _The Brunn–Minkowski inequality_, Bull. Amer. Math. Soc. *39* (2002),
   355–405, for concavity of volume roots and the first Minkowski inequality.
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, Section 7.2, for the equality case of the first Minkowski inequality.
 -/
 
@@ -140,9 +142,9 @@ theorem hasDerivWithinAt_volume_real_add_smul_rpow_iff (K L : ConvexBody E)
     simp only [one_mul] at hd
     exact hd.hasDerivWithinAt.congr (fun t ht ↦ h t ht.le) (h 0 le_rfl)
 
-/-- For convex bodies `K` and `L` of positive volume, the right derivative at zero of the
-dimension root of parallel volume attains its Brunn–Minkowski lower bound
-`volume L ^ (1 / n)` exactly when `L` is homothetic to `K`. -/
+/-- For convex bodies {lean}`K` and {lean}`L` of positive volume, the right derivative at zero of
+the dimension root of parallel volume attains its Brunn–Minkowski lower bound
+$`\operatorname{volume}(L)^{1 / n}` exactly when {lean}`L` is homothetic to {lean}`K`. -/
 theorem hasDerivWithinAt_volume_real_add_smul_rpow_iff_exists_eq_vadd_smul
     (K L : ConvexBody E) (hn : Module.finrank ℝ E ≠ 0) (hK : volume (K : Set E) ≠ 0)
     (hL : volume (L : Set E) ≠ 0) :
@@ -159,10 +161,11 @@ theorem hasDerivWithinAt_volume_real_add_smul_rpow_iff_exists_eq_vadd_smul
   · simp [zero_smul_set L.nonempty]
   · exact (heq htpos).2 h
 
-/-- **Ball rigidity from the sharp first variation of parallel volume.** A convex body `K` of
-positive volume has parallel-volume root `t ↦ volume (K + t • closedBall 0 1) ^ (1 / n)` with
-right derivative `volume (closedBall 0 1) ^ (1 / n)` at zero exactly when `K` is a closed ball
-of positive radius. -/
+/-- *Ball rigidity from the sharp first variation of parallel volume.* A convex body {lean}`K` of
+positive volume has parallel-volume root
+$`t \mapsto \operatorname{volume}(K + t \cdot \operatorname{closedBall}(0, 1))^{1 / n}` with right
+derivative $`\operatorname{volume}(\operatorname{closedBall}(0, 1))^{1 / n}` at zero exactly when
+{lean}`K` is a closed ball of positive radius. -/
 theorem hasDerivWithinAt_volume_real_add_smul_closedBall_rpow_iff_exists_eq_closedBall
     (K : ConvexBody E) (hn : Module.finrank ℝ E ≠ 0) (hK : volume (K : Set E) ≠ 0) :
     HasDerivWithinAt (fun t : ℝ ↦

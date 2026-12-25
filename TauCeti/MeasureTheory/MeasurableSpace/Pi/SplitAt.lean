@@ -9,21 +9,25 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import TauCeti.Data.Finset.SubtypeNe
 
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting coordinates of measurable products
 
-The measurable equivalence `MeasurableEquiv.piSplitAt` separates one coordinate of a
-dependent product from its remaining coordinates. For products indexed by `Fin`,
-`MeasurableEquiv.piFinPair` extracts two coordinates and retains the ordered remainder.
+The measurable equivalence {forward}`MeasurableEquiv.piSplitAt` separates one coordinate of a
+dependent product from its remaining coordinates. For products indexed by {name}`Fin`,
+{forward}`MeasurableEquiv.piFinPair` extracts two coordinates and retains the ordered remainder.
 Its inverse reinserts the selected coordinates.
 
-For a finset `s` and `i ∈ s`, `MeasurableEquiv.piFinsetSplitAt` separates the coordinate `i` of a
-dependent product indexed by `s` from its coordinates on `s.erase i`. It is
-`MeasurableEquiv.piSplitAt` at `⟨i, hi⟩`, with the remaining coordinates
-`{j : s // j ≠ ⟨i, hi⟩}` reindexed by `s.erase i` along `Finset.subtypeNeEquivErase`.
-`MeasurableEquiv.piFinsetSplitAt_symm_preimage_Icc` identifies the preimage of a box
-`∏_{j ∈ s} [aⱼ, bⱼ]` under its inverse with `[aᵢ, bᵢ] × ∏_{j ∈ s.erase i} [aⱼ, bⱼ]`.
+For a finset $`s` and $`i \in s`, {forward}`MeasurableEquiv.piFinsetSplitAt` separates the
+coordinate $`i` of a dependent product indexed by $`s` from its coordinates on $`s \setminus \{i\}`.
+It is {forward}`MeasurableEquiv.piSplitAt` at $`\langle i, hi\rangle`, with the remaining
+coordinates $`\{j : s \mid j \ne \langle i, hi\rangle\}` reindexed by $`s \setminus \{i\}` along
+{name}`Finset.subtypeNeEquivErase`. {forward}`MeasurableEquiv.piFinsetSplitAt_symm_preimage_Icc`
+identifies the preimage of a box $`\prod_{j \in s} [a_j, b_j]` under its inverse with
+$`[a_i, b_i] \times \prod_{j \in s \setminus \{i\}} [a_j, b_j]`.
 -/
 
 public section
@@ -45,7 +49,7 @@ def piSplitAt {ι : Type*} [DecidableEq ι] (i : ι) (α : ι → Type*)
     {α : ι → Type*} [∀ j, MeasurableSpace (α j)] (i : ι) (x : ∀ j, α j) :
     MeasurableEquiv.piSplitAt i α x = (x i, fun j : {j // j ≠ i} ↦ x j) := (rfl)
 
-/-- The underlying equivalence of the measurable coordinate split is `Equiv.piSplitAt`. -/
+/-- The underlying equivalence of the measurable coordinate split is {name}`Equiv.piSplitAt`. -/
 @[simp] theorem piSplitAt_toEquiv {ι : Type*} [DecidableEq ι] (i : ι) (α : ι → Type*)
     [∀ j, MeasurableSpace (α j)] : (piSplitAt i α).toEquiv = Equiv.piSplitAt i α := by
   apply Equiv.ext
@@ -82,8 +86,8 @@ section FinsetSplitAt
 variable {ι : Type*} [DecidableEq ι] {s : Finset ι} {i : ι} (hi : i ∈ s) (α : ι → Type*)
   [∀ j, MeasurableSpace (α j)]
 
-/-- Separate the coordinate `i ∈ s` of a dependent product indexed by the finset `s` from its
-coordinates on `s.erase i`, as a measurable equivalence. -/
+/-- Separate the coordinate $`i \in s` of a dependent product indexed by the finset {lean}`s` from
+its coordinates on {lean}`s.erase i`, as a measurable equivalence. -/
 def piFinsetSplitAt : (∀ j : s, α j) ≃ᵐ α i × (∀ j : s.erase i, α j) :=
   (piSplitAt ⟨i, hi⟩ fun j : s ↦ α j).trans
     ((MeasurableEquiv.refl _).prodCongr
@@ -91,8 +95,8 @@ def piFinsetSplitAt : (∀ j : s, α j) ≃ᵐ α i × (∀ j : s.erase i, α j)
 
 variable {α}
 
-/-- Splitting off the coordinate `i ∈ s` reads off the coordinate `i` and restricts to
-`s.erase i`. -/
+/-- Splitting off the coordinate $`i \in s` reads off the coordinate {lean}`i` and restricts to
+{lean}`s.erase i`. -/
 @[simp]
 theorem piFinsetSplitAt_apply (x : ∀ j : s, α j) :
     piFinsetSplitAt hi α x =
@@ -101,14 +105,14 @@ theorem piFinsetSplitAt_apply (x : ∀ j : s, α j) :
   -- `piCongrLeft` reads the coordinate `j` at its preimage, up to a cast along `e (e.symm j) = j`.
   simp [piFinsetSplitAt, coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
 
-/-- Reconstructing an assignment from its split recovers the coordinate `i`. -/
+/-- Reconstructing an assignment from its split recovers the coordinate {lean}`i`. -/
 @[simp]
 theorem piFinsetSplitAt_symm_apply_self (p : α i × (∀ j : s.erase i, α j)) :
     (piFinsetSplitAt hi α).symm p ⟨i, hi⟩ = p.1 := by
   simpa only [piFinsetSplitAt_apply] using
     congrArg Prod.fst ((piFinsetSplitAt hi α).apply_symm_apply p)
 
-/-- Reconstructing an assignment from its split recovers each coordinate of `s.erase i`. -/
+/-- Reconstructing an assignment from its split recovers each coordinate of {lean}`s.erase i`. -/
 @[simp]
 theorem piFinsetSplitAt_symm_apply_of_mem_erase (p : α i × (∀ j : s.erase i, α j))
     (j : s.erase i) :
@@ -116,8 +120,8 @@ theorem piFinsetSplitAt_symm_apply_of_mem_erase (p : α i × (∀ j : s.erase i,
   simpa only [piFinsetSplitAt_apply] using
     congrFun (congrArg Prod.snd ((piFinsetSplitAt hi α).apply_symm_apply p)) j
 
-/-- Splitting off the coordinate `i ∈ s` identifies the box `∏_{j ∈ s} [aⱼ, bⱼ]` with
-`[aᵢ, bᵢ] × ∏_{j ∈ s.erase i} [aⱼ, bⱼ]`. -/
+/-- Splitting off the coordinate $`i \in s` identifies the box $`\prod_{j \in s} [a_j, b_j]` with
+$`[a_i, b_i] \times \prod_{j \in s \setminus \{i\}} [a_j, b_j]`. -/
 theorem piFinsetSplitAt_symm_preimage_Icc [∀ j, Preorder (α j)] (a b : ∀ j : s, α j) :
     (piFinsetSplitAt hi α).symm ⁻¹' Set.Icc a b =
       Set.Icc (a ⟨i, hi⟩) (b ⟨i, hi⟩) ×ˢ

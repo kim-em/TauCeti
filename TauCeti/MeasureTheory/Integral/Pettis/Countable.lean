@@ -9,44 +9,49 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import TauCeti.MeasureTheory.Integral.Pettis.VectorMeasure
 import Mathlib.Analysis.PSeries
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pettis vector measures on countable spaces and an infinite total variation
 
 On a countable measurable space with measurable singletons every set is a countable disjoint union
-of points, so the vector measure `m = TauCeti.pettisVectorMeasure f μ hf` of Pettis set integrals
-of a Pettis integrable function `f` is determined by its values on points,
-`m {i} = μ {i} • f i` (`TauCeti.pettisVectorMeasure_apply_singleton`). Its variation is then the
-measure with density `‖f‖`, `|m| = μ.withDensity ‖f‖ₑ`, so `m` has finite total variation exactly
-when `f` is Bochner integrable.
+of points, so the vector measure $`m` = {name}`TauCeti.pettisVectorMeasure` applied to $`f`, $`\mu`
+and $`hf` of Pettis set integrals of a Pettis integrable function $`f` is determined by its values
+on points, $`m(\{i\}) = \mu(\{i\}) \cdot f(i)`
+({name}`TauCeti.pettisVectorMeasure_apply_singleton`). Its variation is then the measure with
+density $`\|f\|`, $`|m| = \operatorname{withDensity}(\mu, \|f\|_e)`, so $`m` has finite total
+variation exactly when $`f` is Bochner integrable.
 
-In infinite dimensions Pettis integrability is strictly weaker. An unconditionally summable
-function `f` with values in a Banach space is Pettis integrable for counting measure: its scalar
-tests are summable, hence absolutely summable, and its set integral over `A` is the subseries
-`∑_{i ∈ A} f i`. For an orthonormal family `(eᵢ)` in a Hilbert space and square-summable
-coefficients `(cᵢ)` the orthogonal series `∑ cᵢ eᵢ` is unconditionally summable, so
-`i ↦ cᵢ eᵢ` is Pettis integrable for counting measure. It is Bochner integrable only when
-`∑ |cᵢ| < ∞`. For `cₙ = (n + 1)⁻¹` on `ℕ`, the Pettis vector measure in `ℓ²(ℕ)` therefore has
-infinite total variation.
+In infinite dimensions Pettis integrability is strictly weaker. An unconditionally summable function
+$`f` with values in a Banach space is Pettis integrable for counting measure: its scalar tests are
+summable, hence absolutely summable, and its set integral over $`A` is the subseries
+$`\sum_{i \in A} f i`. For an orthonormal family $`(e_i)` in a Hilbert space and square-summable
+coefficients $`(c_i)` the orthogonal series $`\sum c_i e_i` is unconditionally summable, so
+$`i \mapsto c_i e_i` is Pettis integrable for counting measure. It is Bochner integrable only when
+$`\sum |c_i| < \infty`. For $`c_n = (n + 1)^{-1}` on $`\mathbb{N}`, the Pettis vector measure in
+$`\mathcal{l}^2(\mathbb{N})` therefore has infinite total variation.
 
 ## Main results
 
-* `TauCeti.variation_pettisVectorMeasure_eq_withDensity`: on a countable space the variation of
-  the Pettis vector measure is the measure with density `‖f‖ₑ`.
-* `TauCeti.variation_pettisVectorMeasure_univ_lt_top_iff`: on a countable space the Pettis vector
-  measure has finite total variation exactly when `f` is Bochner integrable.
-* `Summable.pettisIntegrable_count`: an unconditionally summable function with values in a Banach
-  space is Pettis integrable for counting measure.
-* `Orthonormal.pettisIntegrable_smul_count`: an orthonormal series with square-summable
+* {forward}`TauCeti.variation_pettisVectorMeasure_eq_withDensity`: on a countable space the
+  variation of the Pettis vector measure is the measure with density $`\|f\|_e`.
+* {forward}`TauCeti.variation_pettisVectorMeasure_univ_lt_top_iff`: on a countable space the Pettis
+  vector measure has finite total variation exactly when $`f` is Bochner integrable.
+* {forward}`Summable.pettisIntegrable_count`: an unconditionally summable function with values in a
+  Banach space is Pettis integrable for counting measure.
+* {forward}`Orthonormal.pettisIntegrable_smul_count`: an orthonormal series with square-summable
   coefficients is Pettis integrable for counting measure.
-* `TauCeti.exists_pettisIntegrable_variation_pettisVectorMeasure_univ_eq_top`: a Pettis integrable
-  function on `ℕ` with values in `ℓ²(ℕ)` whose Pettis vector measure has infinite total variation.
+* {forward}`TauCeti.exists_pettisIntegrable_variation_pettisVectorMeasure_univ_eq_top`: a Pettis
+  integrable function on $`\mathbb{N}` with values in $`\mathcal{l}^2(\mathbb{N})` whose Pettis
+  vector measure has infinite total variation.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter I, §1 (variation), and Chapter II, §3 (Pettis integrals).
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Definition 1.2.35.
 -/
 
@@ -66,15 +71,15 @@ variable {𝕜 ι X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace �
   {hf : PettisIntegrable 𝕜 f μ}
 
 /-- On a countable space with measurable singletons, the variation of the Pettis vector measure of
-`f` is the measure with density `‖f‖ₑ`. -/
+{lean}`f` is the measure with density $`\|f\|_e`. -/
 theorem variation_pettisVectorMeasure_eq_withDensity [Countable ι] :
     (pettisVectorMeasure f μ hf).variation = μ.withDensity fun i ↦ ‖f i‖ₑ :=
   Measure.ext_of_singleton fun i ↦ by
     rw [VectorMeasure.variation_apply_singleton, eNorm_pettisVectorMeasure_apply_singleton,
       withDensity_apply _ (measurableSet_singleton i), lintegral_singleton]
 
-/-- On a countable space with measurable singletons, the Pettis vector measure of `f` has finite
-total variation if and only if `f` is Bochner integrable. -/
+/-- On a countable space with measurable singletons, the Pettis vector measure of {lean}`f` has
+finite total variation if and only if {lean}`f` is Bochner integrable. -/
 theorem variation_pettisVectorMeasure_univ_lt_top_iff [Countable ι] :
     (pettisVectorMeasure f μ hf).variation univ < ∞ ↔ Integrable f μ := by
   rw [variation_pettisVectorMeasure_eq_withDensity, withDensity_apply _ MeasurableSet.univ,
@@ -92,7 +97,7 @@ variable {𝕜 ι X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace �
   [MeasurableSpace ι] [MeasurableSingletonClass ι] {f : ι → X}
 
 /-- An unconditionally summable function with values in a Banach space is Pettis integrable for
-counting measure: its scalar tests are summable in `𝕜`, hence absolutely summable. -/
+counting measure: its scalar tests are summable in {lean}`𝕜`, hence absolutely summable. -/
 theorem Summable.pettisIntegrable_count (hf : Summable f) :
     TauCeti.PettisIntegrable 𝕜 f Measure.count := by
   have hw : TauCeti.WeaklyIntegrable 𝕜 f Measure.count := TauCeti.weaklyIntegrable_iff.2 fun x' ↦
@@ -109,8 +114,8 @@ section Orthonormal
 variable {𝕜 ι E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] [MeasurableSpace ι] [MeasurableSingletonClass ι] {e : ι → E} {c : ι → 𝕜}
 
-/-- An orthonormal series `i ↦ cᵢ eᵢ` in a Hilbert space with square-summable coefficients is
-Pettis integrable for counting measure. -/
+/-- An orthonormal series $`i \mapsto c_i e_i` in a Hilbert space with square-summable coefficients
+is Pettis integrable for counting measure. -/
 theorem Orthonormal.pettisIntegrable_smul_count (he : Orthonormal 𝕜 e)
     (hc : Summable fun i ↦ ‖c i‖ ^ 2) :
     TauCeti.PettisIntegrable 𝕜 (fun i ↦ c i • e i) Measure.count := by
@@ -122,9 +127,11 @@ end Orthonormal
 namespace TauCeti
 
 /-- The total variation of a Pettis vector measure can be infinite: the function
-`n ↦ (n + 1)⁻¹ eₙ` from `ℕ` to `ℓ²(ℕ, 𝕜)`, with `eₙ` the standard orthonormal basis, is Pettis
-integrable for counting measure, but its Pettis vector measure has infinite total variation. By
-`TauCeti.variation_pettisVectorMeasure_univ_lt_top_iff` this function is not Bochner integrable. -/
+$`n \mapsto (n + 1)^{-1} e_n` from $`\mathbb{N}` to $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`, with
+$`e_n` the standard orthonormal basis, is Pettis integrable for counting measure, but its Pettis
+vector measure has infinite total variation. By
+{name}`TauCeti.variation_pettisVectorMeasure_univ_lt_top_iff` this function is not Bochner
+integrable. -/
 theorem exists_pettisIntegrable_variation_pettisVectorMeasure_univ_eq_top (𝕜 : Type*) [RCLike 𝕜] :
     ∃ (f : ℕ → ℓ²(ℕ, 𝕜)) (hf : PettisIntegrable 𝕜 f Measure.count),
       (pettisVectorMeasure f Measure.count hf).variation univ = ∞ := by

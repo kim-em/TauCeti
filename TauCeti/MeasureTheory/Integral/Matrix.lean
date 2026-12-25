@@ -11,6 +11,8 @@ public import TauCeti.Topology.Instances.Matrix.LocallyConstant
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.LinearAlgebra.Matrix.Defs
 
+set_option doc.verso true
+
 /-!
 # Integrals over compact open matrix slices
 

@@ -12,39 +12,42 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.Analysis.Calculus.DividedDifference.Leibniz
 import TauCeti.Order.Fin.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating truncated powers in the breakpoint
 
-For nodes in `[a, b]`, integrating the truncated power of degree `k` over breakpoints in
-`[a, b)` gives the shifted monomial `(· - a) ^ (k + 1) / (k + 1)`. This commutes with
-iterated derivatives and divided differences through order `k`, including at repeated nodes.
+For nodes in $`[a, b]`, integrating the truncated power of degree $`k` over breakpoints in
+$`[a, b)` gives the shifted monomial $`(\cdot - a)^{k + 1} / (k + 1)`. This commutes with
+iterated derivatives and divided differences through order $`k`, including at repeated nodes.
 The divided difference formula is used to compute B-spline integrals. It follows by
 taking the constant weight one in integration by parts. On a constant node list it
 gives the iterated derivative formula after cancelling the factorial.
 
-For interval-integrable weights, the integrals satisfy the divided difference recurrence
-at distinct outer nodes (`TauCeti.integral_dividedDifference_truncatedPower_mul_succ_of_ne`) and
-reduce to integrals up to the common node when the outer nodes agree in `[a, b]`
-and that node has measure zero (`TauCeti.integral_dividedDifference_truncatedPower_mul_of_last_eq`).
-`IntervalIntegrable.dividedDifference_truncatedPower_mul` gives integrability for any
-interval-integrable weight and any measure. For nodes in `[a, b]`, integration against
-the derivative of a continuous weight lowers the degree by one under the order and
-integrability hypotheses of `TauCeti.integral_dividedDifference_truncatedPower_mul_deriv`.
+For interval-integrable weights, the integrals satisfy the divided difference recurrence at distinct
+outer nodes ({forward}`TauCeti.integral_dividedDifference_truncatedPower_mul_succ_of_ne`) and reduce
+to integrals up to the common node when the outer nodes agree in $`[a, b]` and that node has measure
+zero ({forward}`TauCeti.integral_dividedDifference_truncatedPower_mul_of_last_eq`).
+{forward}`IntervalIntegrable.dividedDifference_truncatedPower_mul` gives integrability for any
+interval-integrable weight and any measure. For nodes in $`[a, b]`, integration against the
+derivative of a continuous weight lowers the degree by one under the order and integrability
+hypotheses of {forward}`TauCeti.integral_dividedDifference_truncatedPower_mul_deriv`.
 
-For nondecreasing nodes with distinct endpoints, the Peano kernel of a divided difference
-of order `n + 1` is the same divided difference of the truncated power of degree `n`,
-divided by `n!` (`Monotone.dividedDifference_eq_integral_dividedDifference_truncatedPower`).
-The interval may extend beyond the nodes. We require derivatives through order `n`
-on the closed interval, with the derivative of order `n` continuous there. Its derivative
-need only exist in the interior and be integrable. The order-`n` identity
-`Monotone.integral_dividedDifference_truncatedPower_mul_iteratedDeriv` retains a
-boundary term independent of the nodes, which cancels in the recurrence.
-The B-spline form is in `TauCeti.Analysis.Spline.BSpline.PeanoKernel`.
+For nondecreasing nodes with distinct endpoints, the Peano kernel of a divided difference of order
+$`n + 1` is the same divided difference of the truncated power of degree $`n`, divided by $`n!`
+({forward}`Monotone.dividedDifference_eq_integral_dividedDifference_truncatedPower`). The interval
+may extend beyond the nodes. We require derivatives through order $`n` on the closed interval, with
+the derivative of order $`n` continuous there. Its derivative need only exist in the interior and be
+integrable. The order-$`n` identity
+{forward}`Monotone.integral_dividedDifference_truncatedPower_mul_iteratedDeriv` retains a boundary
+term independent of the nodes, which cancels in the recurrence. The B-spline form is in
+{module -checked}`TauCeti.Analysis.Spline.BSpline.PeanoKernel`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993,
   Chapter 4, (7.16), p. 123 (Peano representation).
 -/
 
@@ -101,7 +104,7 @@ theorem integral_dividedDifference_truncatedPower_mul_succ_of_ne {μ : Measure �
   simp_rw [dividedDifference_succ_of_ne _ h, div_mul_eq_mul_div, sub_mul]
   rw [intervalIntegral.integral_div, intervalIntegral.integral_sub (hi _) (hi _)]
 
-/-- When the outer nodes agree in `[a, b]`, integrate the weighted monomial up to
+/-- When the outer nodes agree in $`[a, b]`, integrate the weighted monomial up to
 that node. The strict cutoff makes no difference if the node has measure zero. -/
 theorem integral_dividedDifference_truncatedPower_mul_of_last_eq {μ : Measure ℝ}
     (h : x (Fin.last m) = x 0) (hx : x 0 ∈ Icc a b) (hμ : μ {x 0} = 0) (n : ℕ) (g : ℝ → ℝ) :
@@ -146,11 +149,11 @@ private theorem integral_dividedDifference_truncatedPower_mul_deriv_of_last_eq
   linear_combination
     ((∫ t in a..x 0, (x 0 - t) ^ (n - m) * g t) / m.factorial) * hc
 
-/-- **Integration by parts for a divided difference of a truncated power.**
-For nodes in `[a, b]` in any order, integrating against the derivative of `g` lowers
-the degree from `n + 1` to `n` and contributes a boundary term at `a`. The order
-`m` may be at most `n`, or `n + 1` if the outer nodes differ. We assume that
-`g` is continuous on `[a, b]` with derivative `g'` on `(a, b)` and that `g'` is integrable. -/
+/-- *Integration by parts for a divided difference of a truncated power.* For nodes in $`[a, b]` in
+any order, integrating against the derivative of {lean}`g` lowers the degree from $`n + 1` to
+{lean}`n` and contributes a boundary term at {lean}`a`. The order {lean}`m` may be at most
+{lean}`n`, or $`n + 1` if the outer nodes differ. We assume that {lean}`g` is continuous on
+$`[a, b]` with derivative {lean}`g'` on $`(a, b)` and that {lean}`g'` is integrable. -/
 theorem integral_dividedDifference_truncatedPower_mul_deriv
     (hx : ∀ j, x j ∈ Icc a b) (hm : m ≤ n ∨ m = n + 1 ∧ x 0 ≠ x (Fin.last m))
     (hg : ContinuousOn g (Icc a b)) (hd : ∀ t ∈ Ioo a b, HasDerivAt g (g' t) t)
@@ -177,9 +180,9 @@ end
 
 /-! ## Unweighted integrals -/
 
-/-- For nodes in `[a, b]` and `n ≤ k`, the order-`n` divided difference of the truncated
-power is integrable in the breakpoint over `[a, b)`. Its integral is the corresponding
-divided difference of `(· - a) ^ (k + 1)` divided by `k + 1`. Nodes may repeat. -/
+/-- For nodes in $`[a, b]` and $`n \le k`, the order-{lean}`n` divided difference of the truncated
+power is integrable in the breakpoint over $`[a, b)`. Its integral is the corresponding
+divided difference of $`(\cdot - a)^{k + 1}` divided by $`k + 1`. Nodes may repeat. -/
 theorem integrableOn_and_integral_dividedDifference_truncatedPower {a b : ℝ} {n k : ℕ}
     (hn : n ≤ k) {τ : Fin (n + 1) → ℝ} (hτ : ∀ j, τ j ∈ Icc a b) :
     IntegrableOn (fun x => dividedDifference (truncatedPower x k) n τ) (Ico a b) ∧
@@ -197,9 +200,9 @@ theorem integrableOn_and_integral_dividedDifference_truncatedPower {a b : ℝ} {
       eq_div_iff (by positivity), mul_comm]
     exact sub_eq_zero.mp hp.symm
 
-/-- For `y ∈ [a, b]` and `n ≤ k`, the order-`n` derivative in `y` of the truncated
-power is integrable in the breakpoint over `[a, b)`. Its integral is the corresponding
-derivative of `(y - a) ^ (k + 1)` divided by `k + 1`. -/
+/-- For $`y \in [a, b]` and $`n \le k`, the order-{lean}`n` derivative in {lean}`y` of the truncated
+power is integrable in the breakpoint over $`[a, b)`. Its integral is the corresponding
+derivative of $`(y - a)^{k + 1}` divided by $`k + 1`. -/
 theorem integrableOn_and_integral_iteratedDeriv_truncatedPower {a b y : ℝ} (hy : y ∈ Icc a b)
     {n k : ℕ} (hn : n ≤ k) :
     IntegrableOn (fun x => iteratedDeriv n (truncatedPower x k) y) (Ico a b) ∧
@@ -232,11 +235,11 @@ private theorem integral_dividedDifference_truncatedPower_mul_sub_cancel {μ : M
     dividedDifference_succ_of_ne _ hne, ht, hi]
   ring
 
-/-- The divided difference of order `n` of the truncated power of degree `n`
-on nondecreasing nodes in `[a, b]`, integrated against the derivative of order `n + 1`
-of `f`, gives `n!` times the divided difference of `f` minus its derivative of order `n` at `a`.
-All nodes may coincide. Derivatives through order `n` must exist on `[a, b]`, with the
-last continuous there. Its derivative must exist on `(a, b)` and be integrable. -/
+/-- The divided difference of order {lean}`n` of the truncated power of degree {lean}`n` on
+nondecreasing nodes in $`[a, b]`, integrated against the derivative of order $`n + 1` of {lean}`f`,
+gives $`n!` times the divided difference of {lean}`f` minus its derivative of order {lean}`n` at
+{lean}`a`. All nodes may coincide. Derivatives through order {lean}`n` must exist on $`[a, b]`, with
+the last continuous there. Its derivative must exist on $`(a, b)` and be integrable. -/
 theorem _root_.Monotone.integral_dividedDifference_truncatedPower_mul_iteratedDeriv
     {x : Fin (n + 1) → ℝ} (hx : Monotone x) (hmem : ∀ j, x j ∈ Icc a b)
     (hf : ∀ k < n, ∀ t ∈ Icc a b, DifferentiableAt ℝ (iteratedDeriv k f) t)
@@ -275,9 +278,9 @@ theorem _root_.Monotone.integral_dividedDifference_truncatedPower_mul_iteratedDe
     push_cast
     ring
 
-/-- **Peano representation of a divided difference.** Nondecreasing nodes may repeat if
+/-- *Peano representation of a divided difference.* Nondecreasing nodes may repeat if
 the two outer nodes differ. One can integrate over any interval containing the nodes
-on which derivatives through order `n` exist and the last is continuous, provided its
+on which derivatives through order {lean}`n` exist and the last is continuous, provided its
 derivative exists in the interior and is integrable. -/
 theorem _root_.Monotone.dividedDifference_eq_integral_dividedDifference_truncatedPower
     {x : Fin (n + 2) → ℝ} (hx : Monotone x) (hne : x 0 ≠ x (Fin.last (n + 1)))

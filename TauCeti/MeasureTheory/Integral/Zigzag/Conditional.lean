@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Integral.Zigzag.Basic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
+set_option doc.verso true
+
 /-!
 # Conditional Jensen inequalities for simple zigzag increments
 
@@ -25,7 +27,7 @@ filtrations, including spaces of infinite measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 329–336.
 -/
 

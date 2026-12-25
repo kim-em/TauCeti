@@ -16,45 +16,54 @@ import TauCeti.Basic.ENNReal.Real
 import TauCeti.MeasureTheory.Integral.Bochner.Finset
 import TauCeti.MeasureTheory.Measure.AEMeasurable
 import TauCeti.Order.Filter.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-valued outer and inner integrals
 
-Given a measure `μ` on a measurable space `α` and an arbitrary (not necessarily measurable)
-real-valued function `f : α → ℝ`, the outer integral `TauCeti.outerIntegral μ f` is the infimum of
-`∫ ω, g ω ∂μ` over measurable integrable majorants `g ≥ f`, and the inner integral
-`TauCeti.innerIntegral μ f` is `-outerIntegral μ (-f)`.
+Given a measure $`\mu` on a measurable space $`\alpha` and an arbitrary (not necessarily measurable)
+real-valued function $`f : \alpha \to \mathbb{R}`, the outer integral
+$`\operatorname{outerIntegral}(\mu, f)` is the infimum of $`\int g(\omega)\, d\mu(\omega)` over
+measurable integrable majorants $`g \ge f`, and the inner integral
+$`\operatorname{innerIntegral}(\mu, f)` is $`-\operatorname{outerIntegral}(\mu, -f)`.
 
 ## Main definitions
 
-* `TauCeti.outerIntegral`: real-valued outer integral.
-* `TauCeti.innerIntegral`: real-valued inner integral.
+* {forward}`TauCeti.outerIntegral`: real-valued outer integral.
+* {forward}`TauCeti.innerIntegral`: real-valued inner integral.
 
 ## Main results
 
-* `TauCeti.exists_measurable_ge_outerIntegral_eq` and
-  `TauCeti.exists_measurable_le_innerIntegral_eq`: existence of minimal measurable integrable
-  majorants and maximal measurable integrable minorants (van der Vaart–Wellner, Lemma 1.2.1).
-* `TauCeti.outerLIntegral_ofReal_eq`: agreement of `outerLIntegral` and `outerIntegral` for
-  almost-everywhere nonnegative functions admitting an integrable measurable majorant.
-* `TauCeti.outerIntegral_eq_integral`, `TauCeti.innerIntegral_eq_integral`, and their
-  finite-measure variants `TauCeti.outerIntegral_eq_integral_of_aemeasurable` and
-  `TauCeti.innerIntegral_eq_integral_of_aemeasurable`: agreement with the Bochner integral.
-* `TauCeti.outerIntegral_indicator_const`, `TauCeti.outerIntegral_indicator_one`, and
-  `TauCeti.innerIntegral_indicator_one`: outer and inner integrals of indicators recover outer and
-  inner measure.
-* `TauCeti.outerIntegral_add_le`, `TauCeti.outerIntegral_const_mul`,
-  `TauCeti.innerIntegral_le_outerIntegral`, and `TauCeti.abs_outerIntegral_sub_le`: subadditivity,
-  positive homogeneity, inner-outer comparison, and the triangle inequality.
-* `TauCeti.outerIntegral_le_of_le_add_sum_indicator`: a step function `c + ∑ aⱼ 1_{Sⱼ}` above `f`
-  bounds its outer integral by `c μ(univ) + ∑ aⱼ μ(Sⱼ)`, with outer measures.
-* `TauCeti.abs_outerIntegral_sub_outerIntegral_le_of_lipschitzWith`: for a bounded `K`-Lipschitz
-  `f`, the outer integrals of `f ∘ Y` and `f ∘ X` differ by at most
-  `K η + 2 ‖f‖ μ(η ≤ dist Y X)`.
+* {forward}`TauCeti.exists_measurable_ge_outerIntegral_eq` and
+  {forward}`TauCeti.exists_measurable_le_innerIntegral_eq`: existence of minimal measurable
+  integrable majorants and maximal measurable integrable minorants (van der Vaart–Wellner, Lemma
+  1.2.1).
+* {forward}`TauCeti.outerLIntegral_ofReal_eq`: agreement of
+  {name (full := TauCeti.outerLIntegral)}`outerLIntegral` and
+  {forward (full := TauCeti.outerIntegral)}`outerIntegral` for almost-everywhere nonnegative
+  functions admitting an integrable measurable majorant.
+* {forward}`TauCeti.outerIntegral_eq_integral`, {forward}`TauCeti.innerIntegral_eq_integral`, and
+  their finite-measure variants {forward}`TauCeti.outerIntegral_eq_integral_of_aemeasurable` and
+  {forward}`TauCeti.innerIntegral_eq_integral_of_aemeasurable`: agreement with the Bochner integral.
+* {forward}`TauCeti.outerIntegral_indicator_const`, {forward}`TauCeti.outerIntegral_indicator_one`,
+  and {forward}`TauCeti.innerIntegral_indicator_one`: outer and inner integrals of indicators
+  recover outer and inner measure.
+* {forward}`TauCeti.outerIntegral_add_le`, {forward}`TauCeti.outerIntegral_const_mul`,
+  {forward}`TauCeti.innerIntegral_le_outerIntegral`, and
+  {forward}`TauCeti.abs_outerIntegral_sub_le`: subadditivity, positive homogeneity, inner-outer
+  comparison, and the triangle inequality.
+* {forward}`TauCeti.outerIntegral_le_of_le_add_sum_indicator`: a step function
+  $`c + \sum a_j 1_{S_j}` above $`f` bounds its outer integral by
+  $`c \mu(\operatorname{univ}) + \sum a_j \mu(S_j)`, with outer measures.
+* {forward}`TauCeti.abs_outerIntegral_sub_outerIntegral_le_of_lipschitzWith`: for a bounded
+  $`K`-Lipschitz $`f`, the outer integrals of $`f \circ Y` and $`f \circ X` differ by at most
+  $`K \eta + 2 \|f\| \mu(\eta \le \operatorname{dist} Y X)`.
 
 ## References
 
-* A. W. van der Vaart and J. A. Wellner, *Weak Convergence and Empirical Processes*, 2nd edition,
+* A. W. van der Vaart and J. A. Wellner, _Weak Convergence and Empirical Processes_, 2nd edition,
   Springer, 2023, §1.2, Lemma 1.2.1, p. 6.
 -/
 
@@ -69,33 +78,33 @@ variable {α : Type*} [MeasurableSpace α]
 
 /-! ### Definitions -/
 
-/-- The outer integral of a real-valued function `f` with respect to `μ`, defined as the infimum of
-`∫ ω, g ω ∂μ` over measurable integrable majorants `g ≥ f`.
+/-- The outer integral of a real-valued function {lean}`f` with respect to {lean}`μ`, defined as the
+infimum of $`\int g(\omega)\, d\mu(\omega)` over measurable integrable majorants $`g \ge f`.
 
-When `f` has no integrable measurable majorant or the majorant integrals are not bounded below,
-this takes the `sInf` default value `0`; for nonnegative possibly unbounded functions, use
-`outerLIntegral`. -/
+When {lean}`f` has no integrable measurable majorant or the majorant integrals are not bounded
+below, this takes the {name}`sInf` default value $`0`; for nonnegative possibly unbounded functions,
+use {name}`outerLIntegral`. -/
 noncomputable def outerIntegral (μ : Measure α) (f : α → ℝ) : ℝ :=
   ⨅ g : {g : α → ℝ // Measurable g ∧ Integrable g μ ∧ f ≤ g}, ∫ ω, (g : α → ℝ) ω ∂μ
 
-/-- The inner integral of a real-valued function `f` with respect to `μ`, defined as
-`-outerIntegral μ (-f)`. -/
+/-- The inner integral of a real-valued function {lean}`f` with respect to {lean}`μ`, defined as
+{lean}`-outerIntegral μ (-f)`. -/
 noncomputable def innerIntegral (μ : Measure α) (f : α → ℝ) : ℝ :=
   -outerIntegral μ (-f)
 
-/-- Unfolding lemma for `outerIntegral`. -/
+/-- Unfolding lemma for {name}`outerIntegral`. -/
 theorem outerIntegral_def (μ : Measure α) (f : α → ℝ) :
     outerIntegral μ f =
       ⨅ g : {g : α → ℝ // Measurable g ∧ Integrable g μ ∧ f ≤ g}, ∫ ω, (g : α → ℝ) ω ∂μ :=
   (rfl)
 
-/-- Unfolding lemma for `innerIntegral`. -/
+/-- Unfolding lemma for {name}`innerIntegral`. -/
 theorem innerIntegral_def (μ : Measure α) (f : α → ℝ) :
     innerIntegral μ f = -outerIntegral μ (-f) :=
   (rfl)
 
-/-- Characterization of `innerIntegral` as the supremum of integrals over measurable integrable
-minorants (including degenerate cases where both sides are `0`). -/
+/-- Characterization of {name}`innerIntegral` as the supremum of integrals over measurable
+integrable minorants (including degenerate cases where both sides are $`0`). -/
 theorem innerIntegral_eq_iSup (μ : Measure α) (f : α → ℝ) :
     innerIntegral μ f =
       ⨆ g : {g : α → ℝ // Measurable g ∧ Integrable g μ ∧ g ≤ f}, ∫ ω, (g : α → ℝ) ω ∂μ := by
@@ -110,7 +119,7 @@ theorem innerIntegral_eq_iSup (μ : Measure α) (f : α → ℝ) :
     exact ⟨⟨-g.val, g.property.1.neg, g.property.2.1.neg, neg_le_neg g.property.2.2⟩,
       by simp [integral_neg, hg]⟩
 
-/-- If `f` admits no measurable integrable majorant, then `outerIntegral μ f = 0`. -/
+/-- If {lean}`f` admits no measurable integrable majorant, then {lean}`outerIntegral μ f = 0`. -/
 theorem outerIntegral_eq_zero_of_not_exists {μ : Measure α} {f : α → ℝ}
     (hu : ¬ ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u) :
     outerIntegral μ f = 0 := by
@@ -118,8 +127,8 @@ theorem outerIntegral_eq_zero_of_not_exists {μ : Measure α} {f : α → ℝ}
     (isEmpty_subtype _).2 fun g ⟨hg_meas, hg_int, hfg⟩ ↦ hu ⟨g, hg_meas, hg_int, hfg⟩
   rw [outerIntegral_def, Real.iInf_of_isEmpty]
 
-/-- If the integrals of measurable integrable majorants of `f` are not bounded below, then
-`outerIntegral μ f = 0`. -/
+/-- If the integrals of measurable integrable majorants of {lean}`f` are not bounded below, then
+{lean}`outerIntegral μ f = 0`. -/
 theorem outerIntegral_eq_zero_of_not_bddBelow {μ : Measure α} {f : α → ℝ}
     (h : ¬ BddBelow (Set.range fun g :
       {g : α → ℝ // Measurable g ∧ Integrable g μ ∧ f ≤ g} ↦ ∫ ω, g.val ω ∂μ)) :
@@ -132,7 +141,7 @@ private theorem exists_measurable_integrable_ge_neg_iff {μ : Measure α} {f : �
   ⟨fun ⟨u, hu_meas, hu_int, hfu⟩ ↦ ⟨-u, hu_meas.neg, hu_int.neg, neg_le.mp hfu⟩,
    fun ⟨l, hl_meas, hl_int, hlf⟩ ↦ ⟨-l, hl_meas.neg, hl_int.neg, neg_le_neg hlf⟩⟩
 
-/-- If `f` admits no measurable integrable minorant, then `innerIntegral μ f = 0`. -/
+/-- If {lean}`f` admits no measurable integrable minorant, then {lean}`innerIntegral μ f = 0`. -/
 theorem innerIntegral_eq_zero_of_not_exists {μ : Measure α} {f : α → ℝ}
     (hl : ¬ ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f) :
     innerIntegral μ f = 0 := by
@@ -140,8 +149,8 @@ theorem innerIntegral_eq_zero_of_not_exists {μ : Measure α} {f : α → ℝ}
     outerIntegral_eq_zero_of_not_exists (exists_measurable_integrable_ge_neg_iff.not.mpr hl),
     neg_zero]
 
-/-- If the integrals of measurable integrable minorants of `f` are not bounded above, then
-`innerIntegral μ f = 0`. -/
+/-- If the integrals of measurable integrable minorants of {lean}`f` are not bounded above, then
+{lean}`innerIntegral μ f = 0`. -/
 theorem innerIntegral_eq_zero_of_not_bddAbove {μ : Measure α} {f : α → ℝ}
     (h : ¬ BddAbove (Set.range fun g :
       {g : α → ℝ // Measurable g ∧ Integrable g μ ∧ g ≤ f} ↦ ∫ ω, g.val ω ∂μ)) :
@@ -173,24 +182,27 @@ private theorem outerIntegral_le_integral_of_ae_of_bddBelow {μ : Measure α} {f
         ciInf_le hbdd ⟨g', hg'_meas, hg.congr hg'_ae, hfg'⟩
     _ = ∫ ω, g ω ∂μ := integral_congr_ae hg'_ae.symm
 
-/-- `outerIntegral μ f` is bounded above by `∫ g ∂μ` for any measurable integrable majorant
-`g ≥ f`, provided `f` admits an integrable minorant so that the infimum is bounded below. -/
+/-- {lean}`outerIntegral μ f` is bounded above by $`\int g\, d\mu` for any measurable integrable
+majorant $`g \ge f`, provided {lean}`f` admits an integrable minorant so that the infimum is bounded
+below.
+-/
 theorem outerIntegral_le_integral {μ : Measure α} {f g : α → ℝ}
     (hg_meas : Measurable g) (hg_int : Integrable g μ) (hfg : f ≤ g)
     (hl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f) :
     outerIntegral μ f ≤ ∫ ω, g ω ∂μ :=
   ciInf_le (bddBelow_range_integral_majorants hl) ⟨g, hg_meas, hg_int, hfg⟩
 
-/-- `outerIntegral μ f` is bounded above by `∫ g ∂μ` for any integrable `g` with `f ≤ᵐ[μ] g`,
-provided `f` admits a measurable majorant and an integrable minorant. -/
+/-- {lean}`outerIntegral μ f` is bounded above by $`\int g\, d\mu` for any integrable {lean}`g` with
+{lean}`f ≤ᵐ[μ] g`, provided {lean}`f` admits a measurable majorant and an integrable minorant. -/
 theorem outerIntegral_le_integral_of_ae {μ : Measure α} {f g : α → ℝ}
     (hg : Integrable g μ) (hfg : f ≤ᵐ[μ] g)
     (hu : ∃ u, Measurable u ∧ f ≤ u) (hl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f) :
     outerIntegral μ f ≤ ∫ ω, g ω ∂μ :=
   outerIntegral_le_integral_of_ae_of_bddBelow hg hfg hu (bddBelow_range_integral_majorants hl)
 
-/-- Universal lower bound for `outerIntegral`: if `f` has a measurable integrable majorant and
-`c ≤ ∫ g ∂μ` for every measurable integrable `g ≥ f`, then `c ≤ outerIntegral μ f`. -/
+/-- Universal lower bound for {name}`outerIntegral`: if {lean}`f` has a measurable integrable
+majorant and $`c \le \int g\, d\mu` for every measurable integrable $`g \ge f`, then
+{lean}`c ≤ outerIntegral μ f`. -/
 theorem le_outerIntegral {μ : Measure α} {f : α → ℝ} {c : ℝ}
     (hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (h : ∀ g, Measurable g → Integrable g μ → f ≤ g → c ≤ ∫ ω, g ω ∂μ) :
@@ -200,8 +212,8 @@ theorem le_outerIntegral {μ : Measure α} {f : α → ℝ} {c : ℝ}
     ⟨⟨u, hu_meas, hu_int, hfu⟩⟩
   exact le_ciInf fun ⟨g, hg_meas, hg_int, hfg⟩ ↦ h g hg_meas hg_int hfg
 
-/-- Universal lower-bound characterization for `outerIntegral` when `f` admits a measurable
-integrable majorant and an integrable minorant. -/
+/-- Universal lower-bound characterization for {name}`outerIntegral` when {lean}`f` admits a
+measurable integrable majorant and an integrable minorant. -/
 theorem le_outerIntegral_iff {μ : Measure α} {f : α → ℝ} {c : ℝ}
     (hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (hl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f) :
@@ -209,8 +221,8 @@ theorem le_outerIntegral_iff {μ : Measure α} {f : α → ℝ} {c : ℝ}
   ⟨fun h _ hg_meas hg_int hfg ↦ h.trans (outerIntegral_le_integral hg_meas hg_int hfg hl),
     le_outerIntegral hu⟩
 
-/-- The integral of any integrable minorant `l ≤ᵐ[μ] f` is bounded above by `outerIntegral μ f`,
-provided `f` admits a measurable integrable majorant. -/
+/-- The integral of any integrable minorant {lean}`l ≤ᵐ[μ] f` is bounded above by
+{lean}`outerIntegral μ f`, provided {lean}`f` admits a measurable integrable majorant. -/
 theorem integral_le_outerIntegral {μ : Measure α} {f l : α → ℝ}
     (hl : Integrable l μ) (hlf : l ≤ᵐ[μ] f)
     (hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u) :
@@ -218,8 +230,8 @@ theorem integral_le_outerIntegral {μ : Measure α} {f l : α → ℝ}
   le_outerIntegral hu fun _ _ hg_int hfg ↦
     integral_mono_ae hl hg_int (hlf.trans (ae_of_all _ hfg))
 
-/-- Any integrable a.e. majorant `g` attaining `outerIntegral μ f` is minimal almost everywhere
-among all a.e.-measurable a.e. majorants `h` of `f`. -/
+/-- Any integrable a.e. majorant {lean}`g` attaining {lean}`outerIntegral μ f` is minimal almost
+everywhere among all a.e.-measurable a.e. majorants {lean}`h` of {lean}`f`. -/
 theorem ae_le_of_integral_eq_outerIntegral {μ : Measure α} {f g h : α → ℝ}
     (hg : Integrable g μ) (hfg : f ≤ᵐ[μ] g)
     (hu : ∃ u, Measurable u ∧ f ≤ u) (hl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f)
@@ -241,10 +253,11 @@ theorem ae_le_of_integral_eq_outerIntegral {μ : Measure α} {f g h : α → ℝ
     (integral_eq_iff_of_ae_le hm_int hg (ae_of_all _ fun _ ↦ min_le_left _ _)).mp hm_eq
   exact heq.mono fun ω hω ↦ hω ▸ min_le_right (g ω) (h ω)
 
-/-- **Measurable cover for `outerIntegral` (van der Vaart–Wellner, Lemma 1.2.1).** If `f` admits a
-measurable integrable majorant and an integrable minorant, there exists a measurable integrable
-majorant `g ≥ f` whose integral equals `outerIntegral μ f` and which is minimal almost everywhere
-among all a.e.-measurable functions `h` with `f ≤ᵐ[μ] h`. -/
+/-- *Measurable cover for {name}`outerIntegral` (van der Vaart–Wellner, Lemma 1.2.1).* If {lean}`f`
+admits a measurable integrable majorant and an integrable minorant, there exists a measurable
+integrable majorant $`g \ge f` whose integral equals {lean}`outerIntegral μ f` and which is minimal
+almost everywhere among all a.e.-measurable functions $`h` with $`f \le h` $`\mu`-almost everywhere.
+-/
 theorem exists_measurable_ge_outerIntegral_eq {μ : Measure α} {f : α → ℝ}
     (hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (hl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f) :
@@ -294,8 +307,8 @@ theorem exists_measurable_ge_outerIntegral_eq {μ : Measure α} {f : α → ℝ}
     ae_le_of_integral_eq_outerIntegral hg_int (ae_of_all _ hfg) ⟨g, hg_meas, hfg⟩
       ⟨l₀, hl₀_int, hl₀f⟩ hg_eq hk hfk⟩
 
-/-- For an integrable function admitting a measurable majorant, `outerIntegral` agrees with the
-Bochner integral. -/
+/-- For an integrable function admitting a measurable majorant, {name}`outerIntegral` agrees with
+the Bochner integral. -/
 theorem outerIntegral_eq_integral {μ : Measure α} {f : α → ℝ}
     (hf : Integrable f μ) (hu : ∃ u, Measurable u ∧ f ≤ u) :
     outerIntegral μ f = ∫ ω, f ω ∂μ := by
@@ -308,7 +321,7 @@ theorem outerIntegral_eq_integral {μ : Measure α} {f : α → ℝ}
         outerIntegral_le_integral hg_meas (hf.congr hg_ae) hfg ⟨f, hf, EventuallyEq.rfl.le⟩
     _ = ∫ ω, f ω ∂μ := integral_congr_ae hg_ae.symm
 
-/-- For a measurable integrable function, `outerIntegral` agrees with the Bochner integral. -/
+/-- For a measurable integrable function, {name}`outerIntegral` agrees with the Bochner integral. -/
 theorem outerIntegral_eq_integral_of_measurable {μ : Measure α} {f : α → ℝ}
     (hm : Measurable f) (hf : Integrable f μ) :
     outerIntegral μ f = ∫ ω, f ω ∂μ :=
@@ -379,7 +392,7 @@ private theorem integrable_of_aemeasurable_of_bddBelow {μ : Measure α} [IsFini
     funext fun ω ↦ (max_zero_sub_eq_self (f₀ ω)).symm
   exact (hp_int.sub hneg_int).congr ((EventuallyEq.of_eq heq.symm).trans hf.ae_eq_mk.symm)
 
-/-- Under a finite measure, `outerIntegral` agrees with the Bochner integral for any
+/-- Under a finite measure, {name}`outerIntegral` agrees with the Bochner integral for any
 a.e.-measurable function admitting a measurable majorant (without assuming integrability). -/
 theorem outerIntegral_eq_integral_of_aemeasurable {μ : Measure α} [IsFiniteMeasure μ]
     {f : α → ℝ} (hf : AEMeasurable f μ) (hu : ∃ u, Measurable u ∧ f ≤ u) :
@@ -393,8 +406,8 @@ theorem outerIntegral_eq_integral_of_aemeasurable {μ : Measure α} [IsFiniteMea
       hf_int (integrable_of_aemeasurable_of_bddBelow hf hu_meas hu_int hfu hbdd)
   · exact outerIntegral_eq_zero_of_not_exists hu'
 
-/-- Under a finite measure, the outer integral of `f ∘ Y` for a bounded continuous `f` and an
-almost everywhere measurable `Y` is the integral. -/
+/-- Under a finite measure, the outer integral of $`f \circ Y` for a bounded continuous {lean}`f`
+and an almost everywhere measurable {lean}`Y` is the integral. -/
 theorem outerIntegral_comp_eq_integral {E : Type*} [TopologicalSpace E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {ν : Measure α} [IsFiniteMeasure ν] {Y : α → E}
     (hY : AEMeasurable Y ν) (f : E →ᵇ ℝ) :
@@ -402,15 +415,17 @@ theorem outerIntegral_comp_eq_integral {E : Type*} [TopologicalSpace E]
   outerIntegral_eq_integral_of_aemeasurable (f.continuous.measurable.comp_aemeasurable hY)
     ⟨fun _ ↦ ‖f‖, measurable_const, fun ω ↦ (le_abs_self _).trans (f.norm_coe_le_norm (Y ω))⟩
 
-/-- If `0 ≤ᵐ[μ] f`, then `0 ≤ outerIntegral μ f` (including when the majorant set is empty). -/
+/-- If {lean}`0 ≤ᵐ[μ] f`, then {lean}`0 ≤ outerIntegral μ f` (including when the majorant set is
+empty). -/
 theorem outerIntegral_nonneg {μ : Measure α} {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f) :
     0 ≤ outerIntegral μ f := by
   by_cases hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u
   · simpa using integral_le_outerIntegral (integrable_zero α ℝ μ) hf hu
   · exact (outerIntegral_eq_zero_of_not_exists hu).ge
 
-/-- Agreement of `outerLIntegral` and `outerIntegral`: for an a.e.-nonnegative function admitting
-an integrable measurable majorant, `outerLIntegral μ (ofReal ∘ f) = ofReal (outerIntegral μ f)`. -/
+/-- Agreement of {name}`outerLIntegral` and {name}`outerIntegral`: for an a.e.-nonnegative function
+admitting an integrable measurable majorant,
+{lean}`outerLIntegral μ (ENNReal.ofReal ∘ f) = ENNReal.ofReal (outerIntegral μ f)`. -/
 theorem outerLIntegral_ofReal_eq {μ : Measure α} {f : α → ℝ}
     (hf : 0 ≤ᵐ[μ] f) (hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u) :
     outerLIntegral μ (fun ω ↦ ENNReal.ofReal (f ω)) = ENNReal.ofReal (outerIntegral μ f) := by
@@ -454,32 +469,33 @@ theorem outerLIntegral_ofReal_eq {μ : Measure α} {f : α → ℝ}
       _ = ∫⁻ ω, h' ω ∂μ := lintegral_congr fun ω ↦ ENNReal.ofReal_toReal (hh'_lt_top ω).ne
       _ ≤ ∫⁻ ω, h ω ∂μ := lintegral_mono fun _ ↦ min_le_left _ _
 
-/-- `outerIntegral` of the constant zero function is `0`. -/
+/-- {name}`outerIntegral` of the constant zero function is $`0`. -/
 @[simp]
 theorem outerIntegral_zero (μ : Measure α) : outerIntegral μ (fun _ ↦ 0) = 0 := by
   have h := outerIntegral_eq_integral_of_measurable (f := fun _ : α ↦ (0 : ℝ))
     measurable_const (integrable_zero α ℝ μ)
   simpa using h
 
-/-- `outerIntegral` of the zero function is `0`. -/
+/-- {name}`outerIntegral` of the zero function is $`0`. -/
 @[simp]
 theorem outerIntegral_zero_fun (μ : Measure α) : outerIntegral μ 0 = 0 := by
   rw [Pi.zero_def, outerIntegral_zero]
 
-/-- `outerIntegral` with respect to the zero measure is `0`. -/
+/-- {name}`outerIntegral` with respect to the zero measure is $`0`. -/
 @[simp]
 theorem outerIntegral_zero_measure (f : α → ℝ) : outerIntegral (0 : Measure α) f = 0 := by
   simp only [outerIntegral_def, integral_zero_measure, Real.iInf_const_zero]
 
-/-- `outerIntegral` of a constant function under a finite measure is `c * μ.real Set.univ`. -/
+/-- {name}`outerIntegral` of a constant function under a finite measure is
+{lean}`c * μ.real Set.univ`. -/
 @[simp]
 theorem outerIntegral_const (μ : Measure α) [IsFiniteMeasure μ] (c : ℝ) :
     outerIntegral μ (fun _ ↦ c) = c * μ.real Set.univ := by
   rw [outerIntegral_eq_integral_of_measurable measurable_const (integrable_const c),
     integral_const, smul_eq_mul, mul_comm]
 
-/-- For `0 ≤ c` and any (not necessarily measurable) set `s`, the outer integral of
-`s.indicator (fun _ ↦ c)` equals `c * μ.real s`. -/
+/-- For $`0 \le c` and any (not necessarily measurable) set {lean}`s`, the outer integral of
+{lean}`s.indicator (fun _ ↦ c)` equals {lean}`c * μ.real s`. -/
 @[simp]
 theorem outerIntegral_indicator_const (μ : Measure α) (s : Set α) {c : ℝ} (hc : 0 ≤ c) :
     outerIntegral μ (s.indicator fun _ ↦ c) = c * μ.real s := by
@@ -513,13 +529,14 @@ theorem outerIntegral_indicator_const (μ : Measure α) (s : Set α) {c : ℝ} (
     exact ((ENNReal.ofReal_eq_ofReal_iff (mul_nonneg hc ENNReal.toReal_nonneg)
       (outerIntegral_nonneg hnn)).mp heq).symm
 
-/-- For any (not necessarily measurable) set `s`, `outerIntegral μ (s.indicator 1) = μ.real s`. -/
+/-- For any (not necessarily measurable) set {lean}`s`,
+{lean}`outerIntegral μ (s.indicator 1) = μ.real s`. -/
 @[simp]
 theorem outerIntegral_indicator_one (μ : Measure α) (s : Set α) :
     outerIntegral μ (s.indicator 1) = μ.real s := by
   simp [Pi.one_def]
 
-/-- Monotonicity of `outerIntegral` with respect to almost-everywhere inequality. -/
+/-- Monotonicity of {name}`outerIntegral` with respect to almost-everywhere inequality. -/
 theorem outerIntegral_mono_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ ≤ᵐ[μ] f₂)
     (hu₁ : ∃ u, Measurable u ∧ f₁ ≤ u)
     (hu₂ : ∃ u, Measurable u ∧ Integrable u μ ∧ f₂ ≤ u)
@@ -528,7 +545,7 @@ theorem outerIntegral_mono_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f�
   le_outerIntegral hu₂ fun _ _ hg_int h₂g ↦
     outerIntegral_le_integral_of_ae hg_int (h.trans (ae_of_all _ h₂g)) hu₁ hl₁
 
-/-- Monotonicity of `outerIntegral`. -/
+/-- Monotonicity of {name}`outerIntegral`. -/
 theorem outerIntegral_mono {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ ≤ f₂)
     (hu₂ : ∃ u, Measurable u ∧ Integrable u μ ∧ f₂ ≤ u)
     (hl₁ : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f₁) :
@@ -549,7 +566,7 @@ private theorem range_integral_majorants_subset_of_ae_le {μ : Measure α} {f₁
   exact ⟨⟨g', hg'_meas, hg_int.congr hg'_ae, hf₂g'⟩, integral_congr_ae hg'_ae.symm⟩
 
 /-- Functions equal almost everywhere that each admit a measurable majorant have equal
-`outerIntegral`. -/
+{name}`outerIntegral`. -/
 theorem outerIntegral_congr_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ =ᵐ[μ] f₂)
     (hu₁ : ∃ u, Measurable u ∧ f₁ ≤ u) (hu₂ : ∃ u, Measurable u ∧ f₂ ≤ u) :
     outerIntegral μ f₁ = outerIntegral μ f₂ := by
@@ -558,7 +575,7 @@ theorem outerIntegral_congr_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f
     (range_integral_majorants_subset_of_ae_le h.symm.le hu₂)
     (range_integral_majorants_subset_of_ae_le h.le hu₁))
 
-/-- Subadditivity of `outerIntegral`. -/
+/-- Subadditivity of {name}`outerIntegral`. -/
 theorem outerIntegral_add_le {μ : Measure α} {f g : α → ℝ}
     (hfu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (hgu : ∃ u, Measurable u ∧ Integrable u μ ∧ g ≤ u)
@@ -576,7 +593,7 @@ theorem outerIntegral_add_le {μ : Measure α} {f g : α → ℝ}
     _ = ∫ ω, f' ω ∂μ + ∫ ω, g' ω ∂μ := integral_add hf'_int hg'_int
     _ = outerIntegral μ f + outerIntegral μ g := by rw [hf'_eq, hg'_eq]
 
-/-- Adding a measurable integrable function shifts `outerIntegral` by its integral. -/
+/-- Adding a measurable integrable function shifts {name}`outerIntegral` by its integral. -/
 theorem outerIntegral_add_of_measurable {μ : Measure α} {f g : α → ℝ}
     (hg_meas : Measurable g) (hg_int : Integrable g μ)
     (hfu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
@@ -599,7 +616,8 @@ theorem outerIntegral_add_of_measurable {μ : Measure α} {f g : α → ℝ}
     simp only [Pi.neg_apply, integral_neg] at h1
     linarith
 
-/-- Adding a constant shifts `outerIntegral` under a finite measure by `c * μ.real Set.univ`. -/
+/-- Adding a constant shifts {name}`outerIntegral` under a finite measure by
+{lean}`c * μ.real Set.univ`. -/
 theorem outerIntegral_add_const {μ : Measure α} [IsFiniteMeasure μ] {f : α → ℝ} (c : ℝ)
     (hfu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (hfl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f) :
@@ -608,8 +626,8 @@ theorem outerIntegral_add_const {μ : Measure α} [IsFiniteMeasure μ] {f : α �
     hfu hfl
   simpa [Pi.add_def, integral_const, mul_comm] using h
 
-/-- Positive homogeneity of `outerIntegral` for all `0 ≤ c` (no majorant or finiteness hypotheses
-required). -/
+/-- Positive homogeneity of {name}`outerIntegral` for all $`0 \le c` (no majorant or finiteness
+hypotheses required). -/
 theorem outerIntegral_const_mul (μ : Measure α) {c : ℝ} (hc : 0 ≤ c) (f : α → ℝ) :
     outerIntegral μ (fun ω ↦ c * f ω) = c * outerIntegral μ f := by
   rcases eq_or_lt_of_le hc with rfl | hcpos
@@ -629,8 +647,9 @@ theorem outerIntegral_const_mul (μ : Measure α) {c : ℝ} (hc : 0 ≤ c) (f : 
   refine e.iInf_congr fun g ↦ ?_
   simp [e, integral_const_mul]
 
-/-- The absolute value of `outerIntegral μ f` is bounded by `outerIntegral μ (fun ω ↦ |f ω|)`
-whenever `f` admits a measurable integrable minorant. -/
+/-- The absolute value of {lean}`outerIntegral μ f` is bounded by
+{lean}`outerIntegral μ (fun ω ↦ |f ω|)` whenever {lean}`f` admits a measurable integrable minorant.
+-/
 theorem abs_outerIntegral_le_outerIntegral_abs {μ : Measure α} {f : α → ℝ}
     (hl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f) :
     |outerIntegral μ f| ≤ outerIntegral μ (fun ω ↦ |f ω|) := by
@@ -654,8 +673,8 @@ theorem abs_outerIntegral_le_outerIntegral_abs {μ : Measure α} {f : α → ℝ
   · rw [outerIntegral_eq_zero_of_not_exists hu, abs_zero]
     exact outerIntegral_nonneg (ae_of_all _ fun _ ↦ abs_nonneg _)
 
-/-- One-sided triangle inequality for `outerIntegral`: `outerIntegral μ f` is bounded by
-`outerIntegral μ g + outerIntegral μ (fun ω ↦ |f ω - g ω|)`. -/
+/-- One-sided triangle inequality for {name}`outerIntegral`: {lean}`outerIntegral μ f` is bounded by
+{lean}`outerIntegral μ g + outerIntegral μ (fun ω ↦ |f ω - g ω|)`. -/
 theorem outerIntegral_le_add_outerIntegral_abs_sub {μ : Measure α} {f g : α → ℝ}
     (hgu : ∃ u, Measurable u ∧ Integrable u μ ∧ g ≤ u)
     (hgl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] g)
@@ -676,8 +695,8 @@ theorem outerIntegral_le_add_outerIntegral_abs_sub {μ : Measure α} {f g : α �
         outerIntegral_add_le ⟨ug, hug_meas, hug_int, hug⟩ ⟨w, hw_meas, hw_int, hdw⟩
           ⟨lg, hlg_int, hlg⟩ ⟨0, integrable_zero α ℝ μ, ae_of_all _ fun _ ↦ abs_nonneg _⟩
 
-/-- Triangle inequality for `outerIntegral`: `|outerIntegral μ f - outerIntegral μ g|` is bounded
-by `outerIntegral μ (fun ω ↦ |f ω - g ω|)`. -/
+/-- Triangle inequality for {name}`outerIntegral`: {lean}`|outerIntegral μ f - outerIntegral μ g|`
+is bounded by {lean}`outerIntegral μ (fun ω ↦ |f ω - g ω|)`. -/
 theorem abs_outerIntegral_sub_le {μ : Measure α} {f g : α → ℝ}
     (hfu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (hfl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
@@ -704,10 +723,10 @@ theorem abs_outerIntegral_sub_le {μ : Measure α} {f g : α → ℝ}
   rw [abs_le]
   exact ⟨by linarith, by linarith⟩
 
-/-- **Step-function bound with outer measures.** If `f ≤ c + ∑ⱼ aⱼ 1_{Sⱼ}` pointwise, with
-nonnegative weights `aⱼ` and arbitrary (not necessarily measurable) sets `Sⱼ`, then under a finite
-measure the outer integral of `f` is at most `c μ(univ) + ∑ⱼ aⱼ μ(Sⱼ)`, where `μ(Sⱼ)` is the outer
-measure. -/
+/-- *Step-function bound with outer measures.* If $`f \le c + \sum_j a_j 1_{S_j}` pointwise, with
+nonnegative weights $`a_j` and arbitrary (not necessarily measurable) sets $`S_j`, then under a
+finite measure the outer integral of {lean}`f` is at most
+$`c \mu(\operatorname{univ}) + \sum_j a_j \mu(S_j)`, where $`\mu(S_j)` is the outer measure. -/
 theorem outerIntegral_le_of_le_add_sum_indicator {ι : Type*} {μ : Measure α} [IsFiniteMeasure μ]
     {f : α → ℝ} (hl : ∃ l, Integrable l μ ∧ l ≤ᵐ[μ] f) (c : ℝ) (s : Finset ι) {a : ι → ℝ}
     (ha : ∀ j ∈ s, 0 ≤ a j) (S : ι → Set α)
@@ -728,24 +747,27 @@ theorem outerIntegral_le_of_le_add_sum_indicator {ι : Type*} {μ : Measure α} 
         rw [integral_const_add_sum_mul_indicator μ c s a hS]
         simp only [measureReal_def, measure_toMeasurable]
 
-/-- Under a finite measure, the constant `‖f‖` is a measurable integrable upper envelope of
-`f ∘ Z` for a bounded continuous `f` and an arbitrary (not necessarily measurable) map `Z`. -/
+/-- Under a finite measure, the constant $`\|f\|` is a measurable integrable upper envelope of
+$`f \circ Z` for a bounded continuous {lean}`f` and an arbitrary (not necessarily measurable) map
+{lean}`Z`. -/
 theorem _root_.BoundedContinuousFunction.exists_comp_le {E : Type*} [TopologicalSpace E]
     (f : E →ᵇ ℝ) (μ : Measure α) [IsFiniteMeasure μ] (Z : α → E) :
     ∃ u, Measurable u ∧ Integrable u μ ∧ (fun ω ↦ f (Z ω)) ≤ u :=
   ⟨fun _ ↦ ‖f‖, measurable_const, integrable_const _, fun _ ↦ f.apply_le_norm _⟩
 
-/-- Under a finite measure, the constant `-‖f‖` is a measurable integrable lower envelope of
-`f ∘ Z` for a bounded continuous `f` and an arbitrary (not necessarily measurable) map `Z`. -/
+/-- Under a finite measure, the constant $`-\|f\|` is a measurable integrable lower envelope of
+$`f \circ Z` for a bounded continuous {lean}`f` and an arbitrary (not necessarily measurable) map
+{lean}`Z`. -/
 theorem _root_.BoundedContinuousFunction.exists_le_comp {E : Type*} [TopologicalSpace E]
     (f : E →ᵇ ℝ) (μ : Measure α) [IsFiniteMeasure μ] (Z : α → E) :
     ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ (fun ω ↦ f (Z ω)) :=
   ⟨fun _ ↦ -‖f‖, measurable_const, integrable_const _, fun _ ↦ f.neg_norm_le_apply _⟩
 
-/-- **Lipschitz coupling estimate for outer integrals.** For a bounded `K`-Lipschitz `f` and
-arbitrary (not necessarily measurable) maps `X Y` under a probability measure, the outer integrals
-of `f ∘ Y` and `f ∘ X` differ by at most `K η + 2 ‖f‖ μ(η ≤ dist Y X)` for every `η ≥ 0`, where
-`μ(η ≤ dist Y X)` is the outer probability. -/
+/-- *Lipschitz coupling estimate for outer integrals.* For a bounded {lean}`K`-Lipschitz {lean}`f`
+and arbitrary (not necessarily measurable) maps {lean}`X`, {lean}`Y` under a probability measure,
+the outer integrals of $`f \circ Y` and $`f \circ X` differ by at most
+$`K \eta + 2 \|f\| \mu(\eta \le \operatorname{dist} Y X)` for every $`\eta \ge 0`, where
+$`\mu(\eta \le \operatorname{dist} Y X)` is the outer probability. -/
 theorem abs_outerIntegral_sub_outerIntegral_le_of_lipschitzWith {E : Type*} [PseudoMetricSpace E]
     {μ : Measure α} [IsProbabilityMeasure μ] (f : E →ᵇ ℝ) {K : NNReal} (hf : LipschitzWith K f)
     (X Y : α → E) {η : ℝ} (hη : 0 ≤ η) :
@@ -787,36 +809,37 @@ private theorem exists_integrable_le_ae_neg {μ : Measure α} {f : α → ℝ}
   let ⟨u, hu_int, hfu⟩ := hu
   ⟨-u, hu_int.neg, hfu.neg⟩
 
-/-- `innerIntegral μ (-f) = -outerIntegral μ f`. -/
+/-- {lean}`innerIntegral μ (-f) = -outerIntegral μ f`. -/
 @[simp]
 theorem innerIntegral_neg (μ : Measure α) (f : α → ℝ) :
     innerIntegral μ (-f) = -outerIntegral μ f := by
   rw [innerIntegral_def, neg_neg]
 
-/-- `outerIntegral μ (-f) = -innerIntegral μ f`. -/
+/-- {lean}`outerIntegral μ (-f) = -innerIntegral μ f`. -/
 @[simp]
 theorem outerIntegral_neg (μ : Measure α) (f : α → ℝ) :
     outerIntegral μ (-f) = -innerIntegral μ f := by
   rw [innerIntegral_def, neg_neg]
 
-/-- `innerIntegral` of the constant zero function is `0`. -/
+/-- {name}`innerIntegral` of the constant zero function is $`0`. -/
 @[simp]
 theorem innerIntegral_zero (μ : Measure α) : innerIntegral μ (fun _ ↦ 0) = 0 := by
   rw [innerIntegral_def]
   have h : -(fun _ : α ↦ (0 : ℝ)) = fun _ ↦ 0 := by ext; simp
   rw [h, outerIntegral_zero, neg_zero]
 
-/-- `innerIntegral` of the zero function is `0`. -/
+/-- {name}`innerIntegral` of the zero function is $`0`. -/
 @[simp]
 theorem innerIntegral_zero_fun (μ : Measure α) : innerIntegral μ 0 = 0 := by
   rw [Pi.zero_def, innerIntegral_zero]
 
-/-- `innerIntegral` with respect to the zero measure is `0`. -/
+/-- {name}`innerIntegral` with respect to the zero measure is $`0`. -/
 @[simp]
 theorem innerIntegral_zero_measure (f : α → ℝ) : innerIntegral (0 : Measure α) f = 0 := by
   rw [innerIntegral_def, outerIntegral_zero_measure, neg_zero]
 
-/-- `innerIntegral` of a constant function under a finite measure is `c * μ.real Set.univ`. -/
+/-- {name}`innerIntegral` of a constant function under a finite measure is
+{lean}`c * μ.real Set.univ`. -/
 @[simp]
 theorem innerIntegral_const (μ : Measure α) [IsFiniteMeasure μ] (c : ℝ) :
     innerIntegral μ (fun _ ↦ c) = c * μ.real Set.univ := by
@@ -824,15 +847,16 @@ theorem innerIntegral_const (μ : Measure α) [IsFiniteMeasure μ] (c : ℝ) :
   have h : -(fun _ : α ↦ c) = fun _ ↦ -c := by ext; simp
   rw [h, outerIntegral_const, neg_mul, neg_neg]
 
-/-- Positive homogeneity of `innerIntegral` for all `0 ≤ c`. -/
+/-- Positive homogeneity of {name}`innerIntegral` for all $`0 \le c`. -/
 theorem innerIntegral_const_mul (μ : Measure α) {c : ℝ} (hc : 0 ≤ c) (f : α → ℝ) :
     innerIntegral μ (fun ω ↦ c * f ω) = c * innerIntegral μ f := by
   rw [innerIntegral_def, innerIntegral_def]
   have h : -(fun ω ↦ c * f ω) = fun ω ↦ c * (-f) ω := by ext ω; simp [mul_neg]
   rw [h, outerIntegral_const_mul μ hc (-f), mul_neg]
 
-/-- Universal upper bound for `innerIntegral`: if `f` has a measurable integrable minorant and
-`∫ g ∂μ ≤ c` for every measurable integrable `g ≤ f`, then `innerIntegral μ f ≤ c`. -/
+/-- Universal upper bound for {name}`innerIntegral`: if {lean}`f` has a measurable integrable
+minorant and $`\int g\, d\mu \le c` for every measurable integrable $`g \le f`, then
+{lean}`innerIntegral μ f ≤ c`. -/
 theorem innerIntegral_le {μ : Measure α} {f : α → ℝ} {c : ℝ}
     (hl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
     (h : ∀ g, Measurable g → Integrable g μ → g ≤ f → ∫ ω, g ω ∂μ ≤ c) :
@@ -844,8 +868,8 @@ theorem innerIntegral_le {μ : Measure α} {f : α → ℝ} {c : ℝ}
   simp only [Pi.neg_apply, integral_neg] at hneg
   linarith
 
-/-- The integral of any measurable integrable minorant `g ≤ f` is bounded above by
-`innerIntegral μ f`, provided `f` admits an integrable majorant. -/
+/-- The integral of any measurable integrable minorant $`g \le f` is bounded above by
+{lean}`innerIntegral μ f`, provided {lean}`f` admits an integrable majorant. -/
 theorem integral_le_innerIntegral {μ : Measure α} {f g : α → ℝ}
     (hg_meas : Measurable g) (hg_int : Integrable g μ) (hgf : g ≤ f)
     (hu : ∃ u, Integrable u μ ∧ f ≤ᵐ[μ] u) :
@@ -854,8 +878,8 @@ theorem integral_le_innerIntegral {μ : Measure α} {f g : α → ℝ}
   exact outerIntegral_le_integral hg_meas.neg hg_int.neg (neg_le_neg hgf)
     (exists_integrable_le_ae_neg hu)
 
-/-- Universal upper-bound characterization for `innerIntegral` when `f` admits a measurable
-integrable minorant and an integrable majorant. -/
+/-- Universal upper-bound characterization for {name}`innerIntegral` when {lean}`f` admits a
+measurable integrable minorant and an integrable majorant. -/
 theorem innerIntegral_le_iff {μ : Measure α} {f : α → ℝ} {c : ℝ}
     (hl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
     (hu : ∃ u, Integrable u μ ∧ f ≤ᵐ[μ] u) :
@@ -863,8 +887,9 @@ theorem innerIntegral_le_iff {μ : Measure α} {f : α → ℝ} {c : ℝ}
   ⟨fun h _ hg_meas hg_int hgf ↦ (integral_le_innerIntegral hg_meas hg_int hgf hu).trans h,
     innerIntegral_le hl⟩
 
-/-- The integral of any integrable minorant `g ≤ᵐ[μ] f` is bounded above by `innerIntegral μ f`,
-provided `f` admits a measurable minorant and an integrable majorant. -/
+/-- The integral of any integrable minorant {lean}`g ≤ᵐ[μ] f` is bounded above by
+{lean}`innerIntegral μ f`, provided {lean}`f` admits a measurable minorant and an integrable
+majorant. -/
 theorem integral_le_innerIntegral_of_ae {μ : Measure α} {f g : α → ℝ}
     (hg : Integrable g μ) (hgf : g ≤ᵐ[μ] f)
     (hl : ∃ l, Measurable l ∧ l ≤ f) (hu : ∃ u, Integrable u μ ∧ f ≤ᵐ[μ] u) :
@@ -873,8 +898,9 @@ theorem integral_le_innerIntegral_of_ae {μ : Measure α} {f g : α → ℝ}
   exact outerIntegral_le_integral_of_ae hg.neg hgf.neg
     (exists_measurable_ge_neg hl) (exists_integrable_le_ae_neg hu)
 
-/-- `innerIntegral μ f` is bounded above by the integral of any integrable majorant `u ≥ᵐ[μ] f`,
-provided `f` admits a measurable integrable minorant. -/
+/-- {lean}`innerIntegral μ f` is bounded above by the integral of any integrable majorant
+{lean}`f ≤ᵐ[μ] u` (that is, $`u \ge f` $`\mu`-almost everywhere), provided {lean}`f` admits a
+measurable integrable minorant. -/
 theorem innerIntegral_le_integral {μ : Measure α} {f u : α → ℝ}
     (hu : Integrable u μ) (hfu : f ≤ᵐ[μ] u)
     (hl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f) :
@@ -883,8 +909,8 @@ theorem innerIntegral_le_integral {μ : Measure α} {f u : α → ℝ}
   exact integral_le_outerIntegral hu.neg hfu.neg
     (exists_measurable_integrable_ge_neg_iff.mpr hl)
 
-/-- `innerIntegral μ f ≤ outerIntegral μ f` whenever `f` admits both a measurable integrable
-majorant and a measurable integrable minorant. -/
+/-- {lean}`innerIntegral μ f ≤ outerIntegral μ f` whenever {lean}`f` admits both a measurable
+integrable majorant and a measurable integrable minorant. -/
 theorem innerIntegral_le_outerIntegral {μ : Measure α} {f : α → ℝ}
     (hu : ∃ u, Measurable u ∧ Integrable u μ ∧ f ≤ u)
     (hl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f) :
@@ -898,7 +924,7 @@ theorem innerIntegral_le_outerIntegral {μ : Measure α} {f : α → ℝ}
     rwa [add_neg_cancel, outerIntegral_zero_fun] at hsum
   linarith
 
-/-- Monotonicity of `innerIntegral` with respect to almost-everywhere inequality. -/
+/-- Monotonicity of {name}`innerIntegral` with respect to almost-everywhere inequality. -/
 theorem innerIntegral_mono_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ ≤ᵐ[μ] f₂)
     (hl₁ : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f₁)
     (hl₂ : ∃ l, Measurable l ∧ l ≤ f₂)
@@ -909,7 +935,7 @@ theorem innerIntegral_mono_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f�
     (exists_measurable_ge_neg hl₂) (exists_measurable_integrable_ge_neg_iff.mpr hl₁)
     (exists_integrable_le_ae_neg hu₂)
 
-/-- Monotonicity of `innerIntegral`. -/
+/-- Monotonicity of {name}`innerIntegral`. -/
 theorem innerIntegral_mono {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ ≤ f₂)
     (hl₁ : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f₁)
     (hu₂ : ∃ u, Integrable u μ ∧ f₂ ≤ᵐ[μ] u) :
@@ -919,7 +945,7 @@ theorem innerIntegral_mono {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ 
     (exists_integrable_le_ae_neg hu₂)
 
 /-- Functions equal almost everywhere that each admit a measurable minorant have equal
-`innerIntegral`. -/
+{name}`innerIntegral`. -/
 theorem innerIntegral_congr_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f₁ =ᵐ[μ] f₂)
     (hl₁ : ∃ l, Measurable l ∧ l ≤ f₁) (hl₂ : ∃ l, Measurable l ∧ l ≤ f₂) :
     innerIntegral μ f₁ = innerIntegral μ f₂ := by
@@ -927,7 +953,7 @@ theorem innerIntegral_congr_ae {μ : Measure α} {f₁ f₂ : α → ℝ} (h : f
   rw [innerIntegral_def, innerIntegral_def,
     outerIntegral_congr_ae hneg (exists_measurable_ge_neg hl₁) (exists_measurable_ge_neg hl₂)]
 
-/-- Superadditivity of `innerIntegral`. -/
+/-- Superadditivity of {name}`innerIntegral`. -/
 theorem le_innerIntegral_add {μ : Measure α} {f g : α → ℝ}
     (hfl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
     (hgl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ g)
@@ -941,7 +967,7 @@ theorem le_innerIntegral_add {μ : Measure α} {f g : α → ℝ}
     (exists_measurable_integrable_ge_neg_iff.mpr hgl)
     (exists_integrable_le_ae_neg hfu) (exists_integrable_le_ae_neg hgu)
 
-/-- Adding a measurable integrable function shifts `innerIntegral` by its integral. -/
+/-- Adding a measurable integrable function shifts {name}`innerIntegral` by its integral. -/
 theorem innerIntegral_add_of_measurable {μ : Measure α} {f g : α → ℝ}
     (hg_meas : Measurable g) (hg_int : Integrable g μ)
     (hfl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
@@ -953,7 +979,8 @@ theorem innerIntegral_add_of_measurable {μ : Measure α} {f g : α → ℝ}
   simp only [Pi.neg_apply, integral_neg]
   ring
 
-/-- Adding a constant shifts `innerIntegral` under a finite measure by `c * μ.real Set.univ`. -/
+/-- Adding a constant shifts {name}`innerIntegral` under a finite measure by
+{lean}`c * μ.real Set.univ`. -/
 theorem innerIntegral_add_const {μ : Measure α} [IsFiniteMeasure μ] {f : α → ℝ} (c : ℝ)
     (hfl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
     (hfu : ∃ u, Integrable u μ ∧ f ≤ᵐ[μ] u) :
@@ -962,21 +989,21 @@ theorem innerIntegral_add_const {μ : Measure α} [IsFiniteMeasure μ] {f : α �
     hfl hfu
   simpa [Pi.add_def, integral_const, mul_comm] using h
 
-/-- For an integrable function admitting a measurable minorant, `innerIntegral` agrees with the
-Bochner integral. -/
+/-- For an integrable function admitting a measurable minorant, {name}`innerIntegral` agrees with
+the Bochner integral. -/
 theorem innerIntegral_eq_integral {μ : Measure α} {f : α → ℝ}
     (hf : Integrable f μ) (hl : ∃ l, Measurable l ∧ l ≤ f) :
     innerIntegral μ f = ∫ ω, f ω ∂μ := by
   rw [innerIntegral_def, outerIntegral_eq_integral hf.neg (exists_measurable_ge_neg hl)]
   simp [Pi.neg_apply, integral_neg]
 
-/-- For a measurable integrable function, `innerIntegral` agrees with the Bochner integral. -/
+/-- For a measurable integrable function, {name}`innerIntegral` agrees with the Bochner integral. -/
 theorem innerIntegral_eq_integral_of_measurable {μ : Measure α} {f : α → ℝ}
     (hm : Measurable f) (hf : Integrable f μ) :
     innerIntegral μ f = ∫ ω, f ω ∂μ :=
   innerIntegral_eq_integral hf ⟨f, hm, le_rfl⟩
 
-/-- Under a finite measure, `innerIntegral` agrees with the Bochner integral for any
+/-- Under a finite measure, {name}`innerIntegral` agrees with the Bochner integral for any
 a.e.-measurable function admitting a measurable minorant (without assuming integrability). -/
 theorem innerIntegral_eq_integral_of_aemeasurable {μ : Measure α} [IsFiniteMeasure μ]
     {f : α → ℝ} (hf : AEMeasurable f μ) (hl : ∃ l, Measurable l ∧ l ≤ f) :
@@ -985,8 +1012,8 @@ theorem innerIntegral_eq_integral_of_aemeasurable {μ : Measure α} [IsFiniteMea
     outerIntegral_eq_integral_of_aemeasurable hf.neg (exists_measurable_ge_neg hl)]
   simp [Pi.neg_apply, integral_neg]
 
-/-- Under a finite measure, the inner integral of `f ∘ Y` for a bounded continuous `f` and an
-almost everywhere measurable `Y` is the integral. -/
+/-- Under a finite measure, the inner integral of $`f \circ Y` for a bounded continuous {lean}`f`
+and an almost everywhere measurable {lean}`Y` is the integral. -/
 theorem innerIntegral_comp_eq_integral {E : Type*} [TopologicalSpace E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {ν : Measure α} [IsFiniteMeasure ν] {Y : α → E}
     (hY : AEMeasurable Y ν) (f : E →ᵇ ℝ) :
@@ -994,7 +1021,8 @@ theorem innerIntegral_comp_eq_integral {E : Type*} [TopologicalSpace E]
   innerIntegral_eq_integral_of_aemeasurable (f.continuous.measurable.comp_aemeasurable hY)
     ⟨fun _ ↦ -‖f‖, measurable_const, fun ω ↦ f.neg_norm_le_apply (Y ω)⟩
 
-/-- If `0 ≤ᵐ[μ] f`, then `0 ≤ innerIntegral μ f` (with no majorant or finiteness hypotheses). -/
+/-- If {lean}`0 ≤ᵐ[μ] f`, then {lean}`0 ≤ innerIntegral μ f` (with no majorant or finiteness
+hypotheses). -/
 theorem innerIntegral_nonneg {μ : Measure α} {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f) :
     0 ≤ innerIntegral μ f := by
   rw [innerIntegral_def, neg_nonneg]
@@ -1009,8 +1037,8 @@ theorem innerIntegral_nonneg {μ : Measure α} {f : α → ℝ} (hf : 0 ≤ᵐ[�
     · rw [outerIntegral_eq_zero_of_not_bddBelow hbdd]
   · rw [outerIntegral_eq_zero_of_not_exists hu]
 
-/-- Under a finite measure, `innerIntegral μ (s.indicator 1)` is the inner measure
-`μ.real Set.univ - μ.real sᶜ`. -/
+/-- Under a finite measure, {lean}`innerIntegral μ (s.indicator 1)` is the inner measure
+{lean}`μ.real Set.univ - μ.real sᶜ`. -/
 @[simp]
 theorem innerIntegral_indicator_one (μ : Measure α) [IsFiniteMeasure μ] (s : Set α) :
     innerIntegral μ (s.indicator 1) = μ.real Set.univ - μ.real sᶜ := by
@@ -1023,10 +1051,10 @@ theorem innerIntegral_indicator_one (μ : Measure α) [IsFiniteMeasure μ] (s : 
   rw [innerIntegral_def, heq, h1, outerIntegral_indicator_one]
   ring
 
-/-- **Measurable minorant for `innerIntegral`.** If `f` admits a measurable integrable minorant
-and an integrable majorant, there exists a measurable integrable minorant `g ≤ f` whose integral
-equals `innerIntegral μ f` and which is maximal almost everywhere among all a.e.-measurable
-functions `h` with `h ≤ᵐ[μ] f`. -/
+/-- *Measurable minorant for {name}`innerIntegral`.* If {lean}`f` admits a measurable integrable
+minorant and an integrable majorant, there exists a measurable integrable minorant $`g \le f` whose
+integral equals {lean}`innerIntegral μ f` and which is maximal almost everywhere among all
+a.e.-measurable functions $`h` with $`h \le f` $`\mu`-almost everywhere. -/
 theorem exists_measurable_le_innerIntegral_eq {μ : Measure α} {f : α → ℝ}
     (hl : ∃ l, Measurable l ∧ Integrable l μ ∧ l ≤ f)
     (hu : ∃ u, Integrable u μ ∧ f ≤ᵐ[μ] u) :

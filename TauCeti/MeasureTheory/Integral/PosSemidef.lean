@@ -12,6 +12,9 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of positive-semidefinite matrices
@@ -22,37 +25,44 @@ forms.  This is how positive semidefiniteness passes from a pointwise identity t
 moments, such as the connection matrices of a homomorphism density.  If moreover the family is
 positive definite on a set of positive measure, the entrywise integral is positive definite.
 
-A basic example is the Gram matrix `[∫ φᵢ conj φⱼ dμ]` of square-integrable functions. For a
-finite orthonormal family, the Gram matrices `[∫_B φᵢ conj φⱼ dμ]` over a set `B` and over its
-complement add up to the identity, so the eigenvalues of the former lie in `[0, 1]`.
+A basic example is the Gram matrix
+$`\left[\int \varphi_i \operatorname{conj}(\varphi_j) \, d\mu\right]` of square-integrable
+functions. For a finite orthonormal family, the Gram matrices
+$`\left[\int_B \varphi_i \operatorname{conj}(\varphi_j) \, d\mu\right]` over a set $`B` and over its
+complement add up to the identity, so the eigenvalues of the former lie in $`[0, 1]`.
 
 ## Main results
 
-* `TauCeti.sum_sum_mul_integral_nonneg` — nonnegativity of a finite matrix pairing passes to
-  the entrywise integral.
-* `TauCeti.dotProduct_mulVec_integral` — the bilinear form of an entrywise integral of matrices
-  with integrable entries is the integral of the pointwise bilinear forms.
-* `TauCeti.posSemidef_integral` — the entrywise integral of an a.e. positive-semidefinite family of
-  matrices over an `RCLike` field with integrable entries is positive semidefinite.
-* `TauCeti.posDef_integral` — if the family is moreover positive definite on a set of nonzero
-  measure, the entrywise integral is positive definite.
-* `TauCeti.isHermitian_integral_mul_star`, `TauCeti.posSemidef_integral_mul_star` — the matrix of
-  pairwise integrals `∫ φᵢ conj φⱼ` is Hermitian, and positive semidefinite for square-integrable
-  functions.
-* `TauCeti.one_sub_setIntegral_mul_star` — for an orthonormal family, the Gram matrices over a
-  set and over its complement add up to the identity.
-* `TauCeti.eigenvalues_setIntegral_mul_star_mem_unitInterval` — for a finite orthonormal family,
-  the eigenvalues of the Gram matrix over a set lie in `[0, 1]`.
+* {forward}`TauCeti.sum_sum_mul_integral_nonneg` — nonnegativity of a finite matrix pairing passes
+  to the entrywise integral.
+* {forward}`TauCeti.dotProduct_mulVec_integral` — the bilinear form of an entrywise integral of
+  matrices with integrable entries is the integral of the pointwise bilinear forms.
+* {forward}`TauCeti.posSemidef_integral` — the entrywise integral of an a.e. positive-semidefinite
+  family of matrices over an {name}`RCLike` field with integrable entries is positive semidefinite.
+* {forward}`TauCeti.posDef_integral` — if the family is moreover positive definite on a set of
+  nonzero measure, the entrywise integral is positive definite.
+* {forward}`TauCeti.isHermitian_integral_mul_star`, {forward}`TauCeti.posSemidef_integral_mul_star`
+  — the matrix of pairwise integrals $`\int \varphi_i \operatorname{conj}(\varphi_j)` is Hermitian,
+  and positive semidefinite for square-integrable functions.
+* {forward}`TauCeti.one_sub_setIntegral_mul_star` — for an orthonormal family, the Gram matrices
+  over a set and over its complement add up to the identity.
+* {forward}`TauCeti.eigenvalues_setIntegral_mul_star_mem_unitInterval` — for a finite orthonormal
+  family, the eigenvalues of the Gram matrix over a set lie in $`[0, 1]`.
 
 ## References
 
-The statement of `TauCeti.sum_sum_mul_integral_nonneg` is that of
-`New.Floors.sum_sum_mul_integral_nonneg` in the folder `grh` of
+The statement of {forward}`TauCeti.sum_sum_mul_integral_nonneg` is that of
+[New.Floors.sum_sum_mul_integral_nonneg][TopCorrelation-58] in the folder
+[grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
 https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 
-The strict-positivity argument is adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file
-`NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean`, `posDef_integral_Ioi`.
+The strict-positivity argument is adapted from B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean, the source's lemma on positive
+definiteness of integrals over an open half-line.
+
+[TopCorrelation-58]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/TopCorrelation.lean#L58
 -/
 
 public section
@@ -62,9 +72,10 @@ namespace TauCeti
 open Matrix MeasureTheory
 open scoped ComplexOrder unitInterval
 
-/-- **Nonnegativity of a matrix pairing passes to integrals.** For a finite matrix `R` over an
-`RCLike` field and integrable functions `f a b`, if `∑ a b, R a b * f a b x` is nonnegative (a
-nonnegative real) for almost every `x`, then so is `∑ a b, R a b * ∫ f a b`. -/
+/-- *Nonnegativity of a matrix pairing passes to integrals.* For a finite matrix {lean}`R` over an
+{name}`RCLike` field and integrable functions $`f(a, b)`, if $`\sum_{a, b} R(a, b) \cdot f(a, b, x)`
+is nonnegative (a nonnegative real) for almost every $`x`, then so is
+{lean}`∑ a, ∑ b, R a b * ∫ x, f a b x ∂μ`. -/
 theorem sum_sum_mul_integral_nonneg {α ι κ 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α}
     [Fintype ι] [Fintype κ] [RCLike 𝕜] (R : Matrix ι κ 𝕜) {f : ι → κ → α → 𝕜}
     (hf : ∀ a b, Integrable (f a b) μ) (h : ∀ᵐ x ∂μ, 0 ≤ ∑ a, ∑ b, R a b * f a b x) :
@@ -78,8 +89,8 @@ theorem sum_sum_mul_integral_nonneg {α ι κ 𝕜 : Type*} [MeasurableSpace α]
     simp only [integral_const_mul]
   exact hint ▸ integral_nonneg_of_ae h
 
-/-- The bilinear form `b ⬝ᵥ (M x *ᵥ c)` of a family of matrices with integrable entries is
-integrable. -/
+/-- The bilinear form {lean}`fun x => b ⬝ᵥ (M x *ᵥ c)` of a family of matrices with integrable
+entries is integrable. -/
 theorem integrable_dotProduct_mulVec {α ι κ 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α}
     [Fintype ι] [Fintype κ] [NormedRing 𝕜] {M : α → Matrix ι κ 𝕜}
     (hint : ∀ i j, Integrable (fun x => M x i j) μ) (b : ι → 𝕜) (c : κ → 𝕜) :
@@ -88,7 +99,7 @@ theorem integrable_dotProduct_mulVec {α ι κ 𝕜 : Type*} [MeasurableSpace α
   exact integrable_finsetSum _ fun i _ =>
     (integrable_finsetSum _ fun j _ => (hint i j).mul_const (c j)).const_mul _
 
-/-- The bilinear form of an **entrywise integral of matrices** with integrable entries is the
+/-- The bilinear form of an *entrywise integral of matrices* with integrable entries is the
 integral of the pointwise bilinear forms. -/
 theorem dotProduct_mulVec_integral {α ι κ 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α}
     [Fintype ι] [Fintype κ] [NormedRing 𝕜] [NormedSpace ℝ 𝕜] {M : α → Matrix ι κ 𝕜}
@@ -161,8 +172,8 @@ private theorem integral_positivity {α ι 𝕜 : Type*} [MeasurableSpace α] {�
   exact ne_zero_of_lt (lt_of_lt_of_le (pos_iff_ne_zero.mpr hpos)
     (measure_mono fun x hx => hx.submatrix Subtype.coe_injective))
 
-/-- The **entrywise integral of positive-semidefinite matrices** is positive semidefinite: if
-`M x` is positive semidefinite for almost every `x` and every entry of `M` is integrable, then the
+/-- The *entrywise integral of positive-semidefinite matrices* is positive semidefinite: if $`M(x)`
+is positive semidefinite for almost every $`x` and every entry of {lean}`M` is integrable, then the
 matrix of entrywise integrals is positive semidefinite. The index type may be infinite. -/
 theorem posSemidef_integral {α ι 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α}
     [RCLike 𝕜] {M : α → Matrix ι ι 𝕜} (hM : ∀ᵐ x ∂μ, (M x).PosSemidef)
@@ -170,9 +181,9 @@ theorem posSemidef_integral {α ι 𝕜 : Type*} [MeasurableSpace α] {μ : Meas
     (Matrix.of fun i j => ∫ x, M x i j ∂μ).PosSemidef :=
   (integral_positivity hM hint).1
 
-/-- The **entrywise integral of positive-definite matrices** is positive definite: if `M x` is
-positive semidefinite for almost every `x`, positive definite for `x` in a set of nonzero measure,
-and every entry of `M` is integrable, then the matrix of entrywise integrals is positive
+/-- The *entrywise integral of positive-definite matrices* is positive definite: if $`M(x)` is
+positive semidefinite for almost every $`x`, positive definite for $`x` in a set of nonzero measure,
+and every entry of {lean}`M` is integrable, then the matrix of entrywise integrals is positive
 definite. The index type may be infinite. -/
 theorem posDef_integral {α ι 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α}
     [RCLike 𝕜] {M : α → Matrix ι ι 𝕜} (hM : ∀ᵐ x ∂μ, (M x).PosSemidef)
@@ -184,8 +195,9 @@ section GramMatrix
 
 variable {ι E 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace E] {μ : Measure E} {φ : ι → E → 𝕜}
 
-/-- The matrix of pairwise integrals `∫ φᵢ conj φⱼ dμ` is Hermitian. No integrability is
-needed, since the integral commutes with conjugation also when it vanishes by convention. -/
+/-- The matrix of pairwise integrals $`\int \varphi_i \operatorname{conj}(\varphi_j) \, d\mu` is
+Hermitian. No integrability is needed, since the integral commutes with conjugation also when it
+vanishes by convention. -/
 theorem isHermitian_integral_mul_star (μ : Measure E) (φ : ι → E → 𝕜) :
     (of fun i j ↦ ∫ x, φ i x * star (φ j x) ∂μ).IsHermitian := by
   ext i j
@@ -194,8 +206,9 @@ theorem isHermitian_integral_mul_star (μ : Measure E) (φ : ι → E → 𝕜) 
   refine integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
   simp [mul_comm]
 
-/-- The matrix of pairwise integrals `∫ φᵢ conj φⱼ dμ` of square-integrable functions is positive
-semidefinite, as the entrywise integral of the rank-one matrices `φ(x) φ(x)*`. -/
+/-- The matrix of pairwise integrals $`\int \varphi_i \operatorname{conj}(\varphi_j) \, d\mu` of
+square-integrable functions is positive semidefinite, as the entrywise integral of the rank-one
+matrices $`\varphi(x) \varphi(x)^*`. -/
 theorem posSemidef_integral_mul_star (hφ : ∀ i, MemLp (φ i) 2 μ) :
     (of fun i j ↦ ∫ x, φ i x * star (φ j x) ∂μ).PosSemidef :=
   posSemidef_integral (M := fun x ↦ vecMulVec (fun i ↦ φ i x) (star fun i ↦ φ i x))
@@ -204,8 +217,9 @@ theorem posSemidef_integral_mul_star (hφ : ∀ i, MemLp (φ i) 2 μ) :
 
 variable [DecidableEq ι]
 
-/-- For an orthonormal family, the Gram matrices `[∫_B φᵢ conj φⱼ dμ]` over a set `B` and over its
-complement add up to the identity. -/
+/-- For an orthonormal family, the Gram matrices
+$`\left[\int_B \varphi_i \operatorname{conj}(\varphi_j) \, d\mu\right]` over a set {lean}`B` and
+over its complement add up to the identity. -/
 theorem one_sub_setIntegral_mul_star (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {B : Set E} (hB : NullMeasurableSet B μ) :
@@ -219,8 +233,9 @@ theorem one_sub_setIntegral_mul_star (hφ : ∀ i, MemLp (φ i) 2 μ)
 variable [Fintype ι]
 
 open scoped MatrixOrder in
-/-- For a finite orthonormal family, the eigenvalues of the Gram matrix `[∫_B φᵢ conj φⱼ dμ]` over
-a set `B` lie in `[0, 1]`. -/
+/-- For a finite orthonormal family, the eigenvalues of the Gram matrix
+$`\left[\int_B \varphi_i \operatorname{conj}(\varphi_j) \, d\mu\right]` over a set {lean}`B` lie in
+$`[0, 1]`. -/
 theorem eigenvalues_setIntegral_mul_star_mem_unitInterval (hφ : ∀ i, MemLp (φ i) 2 μ)
     (horth : ∀ i j, ∫ x, φ i x * star (φ j x) ∂μ = if i = j then 1 else 0)
     {B : Set E} (hB : NullMeasurableSet B μ) (k : ι) :

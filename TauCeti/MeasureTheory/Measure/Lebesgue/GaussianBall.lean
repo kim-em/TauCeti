@@ -13,60 +13,62 @@ import Mathlib.Order.UpperLower.Relative
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.MeasureTheory.Integral.Lebesgue.InitialSegment
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss measure of a star-shaped set and the ball of volume one
 
-Let `E` be a finite-dimensional real inner product space. The Gauss density
-`exp (-π ‖x‖ ^ 2)` and the indicator of the closed ball `B` of volume one both have total mass
-one. This file proves that the Gauss measure of a measurable set `A` that is star-shaped about
+Let $`E` be a finite-dimensional real inner product space. The Gauss density
+$`\exp (-\pi \|x\|^2)` and the indicator of the closed ball $`B` of volume one both have total mass
+one. This file proves that the Gauss measure of a measurable set $`A` that is star-shaped about
 the origin (for instance a convex set symmetric about the origin) is at most the volume of
-`A ∩ B`:
+$`A \cap B`:
 
-`∫⁻ x in A, exp (-π ‖x‖ ^ 2) ≤ volume (A ∩ B)`.
+$`\int^{-}_{x \in A} \exp(-\pi \|x\|^2) \le \operatorname{volume}(A \cap B)`.
 
 This is the case of a single block in Bombieri–Gubler's Lemma C.3.7, which bounds the Gauss
 measure of a convex symmetric set by its volume inside a product of balls of volume one. That
-lemma is the analytic input to Vaaler's cube-slicing theorem: every `k`-dimensional central slice
-of the cube `[-1, 1] ^ n` has `k`-dimensional volume at least `2 ^ k`.
+lemma is the analytic input to Vaaler's cube-slicing theorem: every $`k`-dimensional central slice
+of the cube $`[-1, 1]^n` has $`k`-dimensional volume at least $`2^k`.
 
-The comparison is made ray by ray, in polar coordinates. A set that is star-shaped about the
-origin meets each ray from the origin in an initial segment. Either that segment contains the
-segment of the ray inside `B`, or it is contained in it, and the two cases need only
-`exp (-π r ^ 2) ≤ 1` and comparison of the two radial integrals. This comparison follows from
-comparison of the two total masses, since the radial integrals do not depend on the direction of
-the ray. So the argument works for any radial density `φ (‖x‖)` with `φ r ≤ 1` for `r > 0`,
-against any closed ball of at least the same total mass, and for any additive Haar measure;
-the general statement is
-`TauCeti.setLIntegral_comp_norm_le_measure_inter_closedBall`.
+The comparison is made ray by ray, in polar coordinates. A set that is star-shaped about the origin
+meets each ray from the origin in an initial segment. Either that segment contains the segment of
+the ray inside $`B`, or it is contained in it, and the two cases need only $`\exp(-\pi(r)^2) \le 1`
+and comparison of the two radial integrals. This comparison follows from comparison of the two total
+masses, since the radial integrals do not depend on the direction of the ray. So the argument works
+for any radial density $`\varphi (\|x\|)` with $`\varphi r \le 1` for $`r > 0`, against any closed
+ball of at least the same total mass, and for any additive Haar measure; the general statement is
+{forward}`TauCeti.setLIntegral_comp_norm_le_measure_inter_closedBall`.
 
-With the factor `π` in the exponent the Gauss density has total mass one in every dimension, so
+With the factor $`\pi` in the exponent the Gauss density has total mass one in every dimension, so
 no Gamma function and no closed form for the radius of the ball of volume one is needed.
 
 ## Main results
 
-* `TauCeti.setLIntegral_comp_norm_le_measure_inter_closedBall`: for a radial density bounded by
-  one away from the origin whose total mass is at most the measure of a closed ball, its integral
-  over a measurable set star-shaped about the origin is at most the measure of the set inside
-  the ball.
-* `TauCeti.lintegral_ofReal_exp_neg_pi_mul_sq_norm`: the Gauss density `exp (-π ‖x‖ ^ 2)` has
-  total mass one.
-* `TauCeti.lintegral_ofReal_exp_neg_pi_mul_sum_sq_norm`: so does its product
-  `exp (-π ∑ i, ‖x i‖ ^ 2)` on a finite product `∀ i, α i`.
-* `TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`: the Gauss
-  measure of a measurable set star-shaped about the origin is at most its volume inside a closed
-  ball of volume at least one.
+* {forward}`TauCeti.setLIntegral_comp_norm_le_measure_inter_closedBall`: for a radial density
+  bounded by one away from the origin whose total mass is at most the measure of a closed ball, its
+  integral over a measurable set star-shaped about the origin is at most the measure of the set
+  inside the ball.
+* {forward}`TauCeti.lintegral_ofReal_exp_neg_pi_mul_sq_norm`: the Gauss density
+  $`\exp (-\pi \|x\|^2)` has total mass one.
+* {forward}`TauCeti.lintegral_ofReal_exp_neg_pi_mul_sum_sq_norm`: so does its product
+  $`\exp(-\pi \sum_i \|x(i)\|^2)` on a finite product $`\prod_i \alpha(i)`.
+* {forward}`TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`: the
+  Gauss measure of a measurable set star-shaped about the origin is at most its volume inside a
+  closed ball of volume at least one.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma C.3.7 and Remarks C.3.5, C.3.6.
-* J. D. Vaaler, *A geometric inequality with applications to linear forms*, Pacific J. Math. 83
+* J. D. Vaaler, _A geometric inequality with applications to linear forms_, Pacific J. Math. 83
   (1979), 543–553.
 
 The ray-by-ray argument and the normalization of the Gauss density are adapted from the
-Apache-2.0 formalization of Vaaler's theorem in `rwst/Subspace-Theorems` (files
-`ArithmeticHeights/GaussMeasure.lean` and `ArithmeticHeights/SliceBound.lean`), by Ralf Stephan.
+Apache-2.0 formalization of Vaaler's theorem in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (files
+[ArithmeticHeights/GaussMeasure.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/GaussMeasure.lean) and [ArithmeticHeights/SliceBound.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/SliceBound.lean)), by Ralf Stephan.
 -/
 
 public section
@@ -82,7 +84,8 @@ section Ray
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Along the ray in direction `u`, the closed ball `closedBall 0 ρ` is the radii `(0, ρ]`. -/
+/-- Along the ray in direction {lean}`u`, the closed ball $`\operatorname{closedBall}(0, \rho)` is
+the radii $`(0, \rho]`. -/
 private lemma indicator_closedBall_smul (u : sphere (0 : E) 1) {r ρ : ℝ} (hr : r ∈ Ioi 0) :
     (closedBall (0 : E) ρ).indicator 1 (r • (u : E)) = (Iic ρ).indicator (1 : ℝ → ℝ≥0∞) r := by
   classical
@@ -90,12 +93,13 @@ private lemma indicator_closedBall_smul (u : sphere (0 : E) 1) {r ρ : ℝ} (hr 
     norm_smul_of_mem_sphere (le_of_lt hr) u]
   simp only [mem_Iic, Pi.one_apply]
 
-/-- The comparison along the ray in direction `u`, for a set `A` star-shaped about the origin:
-if `φ ≤ 1` at positive radii and the `w`-weighted integral of `φ` over the positive radii is at
-most the `w`-weight of `(0, ρ]`, then the `w`-weighted integral of `φ ‖x‖` over the ray's part in
-`A` is at most the `w`-weight of the ray's part in `A ∩ closedBall 0 ρ`. This is
-`setLIntegral_indicator_le_setLIntegral_indicator_inter` for the radii of the ray in `A` and in
-`closedBall 0 ρ`. -/
+/-- The comparison along the ray in direction {lean}`u`, for a set {lean}`A` star-shaped about the
+origin: if $`\varphi \le 1` at positive radii and the {lean}`w`-weighted integral of {lean}`φ` over
+the positive radii is at most the {lean}`w`-weight of $`(0, \rho]`, then the {lean}`w`-weighted
+integral of $`\varphi \|x\|` over the ray's part in {lean}`A` is at most the {lean}`w`-weight of the
+ray's part in $`A \cap \operatorname{closedBall}(0, \rho)`. This is
+{name}`setLIntegral_indicator_le_setLIntegral_indicator_inter` for the radii of the ray in {lean}`A`
+and in $`\operatorname{closedBall}(0, \rho)`. -/
 private lemma lintegral_ray_le {w φ : ℝ → ℝ≥0∞} {ρ : ℝ}
     (hφ : ∀ r ∈ Ioi (0 : ℝ), φ r ≤ 1)
     (hmass : ∫⁻ r in Ioi (0 : ℝ), w r * φ r ≤ ∫⁻ r in Ioi (0 : ℝ), (Iic ρ).indicator w r)
@@ -134,15 +138,17 @@ section Radial
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The Gauss measure against a ball, for radial densities.** Let `μ` be an additive Haar
-measure on a finite-dimensional real normed space, and `φ : ℝ → ℝ≥0∞` a measurable function
-bounded by `1` at positive radii such that the radial density `φ ‖x‖` has total mass at most that
-of the closed ball `closedBall 0 ρ`. Then for every measurable set `A` that is star-shaped about
-the origin, the mass of `φ ‖x‖` on `A` is at most `μ (A ∩ closedBall 0 ρ)`.
+/-- *The Gauss measure against a ball, for radial densities.* Let {lean}`μ` be an additive Haar
+measure on a finite-dimensional real normed space, and
+$`\varphi : \mathbb{R} \to \mathbb{R}\ge0\infty` a measurable function bounded by $`1` at positive
+radii such that the radial density $`\varphi \|x\|` has total mass at most that of the closed ball
+$`\operatorname{closedBall}(0, \rho)`. Then for every measurable set {lean}`A` that is star-shaped
+about the origin, the mass of $`\varphi \|x\|` on {lean}`A` is at most
+$`\mu(A \cap \operatorname{closedBall}(0, \rho))`.
 
-With `φ r = exp (-π r ^ 2)` and `μ` the volume of an inner product space this is the case of a
+With $`\varphi(r) = \exp(-\pi r^2)` and {lean}`μ` the volume of an inner product space this is the case of a
 single block in Bombieri–Gubler's Lemma C.3.7; see
-`TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`. -/
+{forward}`TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`. -/
 theorem setLIntegral_comp_norm_le_measure_inter_closedBall {φ : ℝ → ℝ≥0∞} (hφm : Measurable φ)
     (hφ : ∀ r ∈ Ioi (0 : ℝ), φ r ≤ 1) {ρ : ℝ}
     (hmass : ∫⁻ x, φ ‖x‖ ∂μ ≤ μ (closedBall 0 ρ)) {A : Set E}
@@ -201,8 +207,8 @@ section Gauss
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The Gauss measure is a probability measure.** On a finite-dimensional real inner product
-space the density `exp (-π ‖x‖ ^ 2)` has total mass one. -/
+/-- *The Gauss measure is a probability measure.* On a finite-dimensional real inner product
+space the density $`\exp (-\pi \|x\|^2)` has total mass one. -/
 theorem lintegral_ofReal_exp_neg_pi_mul_sq_norm :
     ∫⁻ x : E, ENNReal.ofReal (Real.exp (-π * ‖x‖ ^ 2)) = 1 := by
   have h := GaussianFourier.integral_rexp_neg_mul_sq_norm (V := E) Real.pi_pos
@@ -211,15 +217,15 @@ theorem lintegral_ofReal_exp_neg_pi_mul_sq_norm :
       (Integrable.of_integral_ne_zero (h ▸ one_ne_zero))
       (ae_of_all _ fun _ ↦ (Real.exp_pos _).le), h, ENNReal.ofReal_one]
 
-/-- **The Gauss measure of a star-shaped set is at most its volume inside a ball of volume
-at least one** (Bombieri–Gubler, Lemma C.3.7, for a single ball of volume one). On a
-finite-dimensional real inner product space, let `closedBall 0 ρ` have volume at least one.
-Then for every measurable set `A` that is star-shaped about the origin, in particular for every
+/-- *The Gauss measure of a star-shaped set is at most its volume inside a ball of volume at least
+one* (Bombieri–Gubler, Lemma C.3.7, for a single ball of volume one). On a finite-dimensional real
+inner product space, let $`\operatorname{closedBall}(0, \rho)` have volume at least one. Then for
+every measurable set {lean}`A` that is star-shaped about the origin, in particular for every
 measurable convex set symmetric about the origin,
 
-`∫⁻ x in A, exp (-π ‖x‖ ^ 2) ≤ volume (A ∩ closedBall 0 ρ)`.
+$`\int^{-}_{x \in A} \exp(-\pi \|x\|^2) \le \operatorname{volume}(A \cap \operatorname{closedBall}(0, \rho))`.
 
-Such a radius `ρ` exists by `TauCeti.exists_volume_closedBall_eq_one`. -/
+Such a radius {lean}`ρ` exists by {name}`TauCeti.exists_volume_closedBall_eq_one`. -/
 theorem setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall {ρ : ℝ}
     (hρ : 1 ≤ volume (closedBall (0 : E) ρ)) {A : Set E} (hA : MeasurableSet A)
     (hA₀ : StarConvex ℝ 0 A) :
@@ -232,9 +238,9 @@ theorem setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall {�
 
 end Gauss
 
-/-- **The Gauss measure on a finite product is a probability measure.** For a finite family of
-finite-dimensional real inner product spaces `α i`, the density `exp (-π ∑ i, ‖x i‖ ^ 2)` has total
-mass one for the product of the Lebesgue measures. -/
+/-- *The Gauss measure on a finite product is a probability measure.* For a finite family of
+finite-dimensional real inner product spaces $`\alpha i`, the density $`\exp(-\pi \sum_i \|x(i)\|^2)` has
+total mass one for the product of the Lebesgue measures. -/
 theorem lintegral_ofReal_exp_neg_pi_mul_sum_sq_norm {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, NormedAddCommGroup (α i)] [∀ i, InnerProductSpace ℝ (α i)]
     [∀ i, FiniteDimensional ℝ (α i)] [∀ i, MeasurableSpace (α i)] [∀ i, BorelSpace (α i)] :
@@ -247,9 +253,9 @@ theorem lintegral_ofReal_exp_neg_pi_mul_sum_sq_norm {ι : Type*} [Fintype ι] {�
     (f := fun _ v ↦ ENNReal.ofReal (Real.exp (-π * ‖v‖ ^ 2))) fun _ ↦ by fun_prop).trans ?_
   simp only [lintegral_ofReal_exp_neg_pi_mul_sq_norm, Finset.prod_const_one]
 
-/-- **Product of two normalized Gauss densities.** If `exp (-π * f x)` and `exp (-π * g y)` each
-have total mass one with respect to `μ` and `ν`, then `exp (-π * (f p.1 + g p.2))` has total mass
-one with respect to `μ.prod ν`. -/
+/-- *Product of two normalized Gauss densities.* If $`\exp(-\pi \cdot f(x))` and
+$`\exp(-\pi \cdot g(y))` each have total mass one with respect to {lean}`μ` and {lean}`ν`, then
+$`\exp(-\pi \cdot (f(p_1) + g(p_2)))` has total mass one with respect to {lean}`μ.prod ν`. -/
 theorem lintegral_ofReal_exp_neg_pi_mul_add {E F : Type*} [MeasurableSpace E] [MeasurableSpace F]
     {μ : Measure E} {ν : Measure F} [SFinite ν] {f : E → ℝ} {g : F → ℝ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g ν)

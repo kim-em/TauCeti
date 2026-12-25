@@ -9,17 +9,19 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.Order.Setoid.Partition
 public import TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
 
+set_option doc.verso true
+
 /-!
 # Measurable atoms of finite σ-algebras
 
-The measurable atom `measurableAtom x` of a point is the intersection of all measurable sets
-containing it. The atoms of any σ-algebra partition the space. Mathlib proves that atoms are
-measurable in countable and in countably generated spaces. This file records the case of a
+The measurable atom $`\operatorname{measurableAtom}(x)` of a point is the intersection of all
+measurable sets containing it. The atoms of any σ-algebra partition the space. Mathlib proves that
+atoms are measurable in countable and in countably generated spaces. This file records the case of a
 σ-algebra with finitely many measurable sets: its atoms are measurable and there are only finitely
 many of them, so they form a finite measurable partition of the space. Atoms shrink when the
 σ-algebra grows, the atom of every point in the trivial σ-algebra is the whole space, and a
-measurable function into a space with measurable singletons, or a strongly measurable function
-into a metrizable space, is constant on every atom.
+measurable function into a space with measurable singletons, or a strongly measurable function into
+a metrizable space, is constant on every atom.
 
 These facts identify a level of a filtration by finite σ-algebras with the finite partition of
 its atoms.

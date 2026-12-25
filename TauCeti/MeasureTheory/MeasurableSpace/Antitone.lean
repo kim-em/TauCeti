@@ -9,13 +9,16 @@ public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import Mathlib.Order.Filter.AtTopBot.CompleteLattice
 
+set_option doc.verso true
+
 /-!
 # Pullbacks of decreasing σ-algebras
 
-Pullback commutes with the infimum of a decreasing family of σ-algebras indexed by a directed
-order whose `atTop` filter is countably generated, such as `ℕ`. This allows tail σ-algebras on a
-state space to be pulled back to the sample space of a process, without requiring the process map
-to be surjective or imposing any measurable structure on its domain.
+Pullback commutes with the infimum of a decreasing family of σ-algebras indexed by a directed order
+whose {name (full := Filter.atTop)}`atTop` filter is countably generated, such as $`\mathbb{N}`.
+This allows tail σ-algebras on a state space to be pulled back to the sample space of a process,
+without requiring the process map to be surjective or imposing any measurable structure on its
+domain.
 
 ## Implementation notes
 
@@ -31,8 +34,8 @@ open Filter MeasureTheory
 namespace TauCeti.MeasureTheory
 
 /-- Pullback commutes with the infimum of a decreasing family of σ-algebras indexed by a directed
-order with countably generated `atTop`, such as `ℕ`. No surjectivity or measurability
-assumption on the map is needed. -/
+order with countably generated {name}`atTop`, such as $`\mathbb{N}`. No surjectivity or
+measurability assumption on the map is needed. -/
 theorem comap_iInf_of_antitone {α β ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     [(atTop : Filter ι).IsCountablyGenerated] (f : α → β)
     {m : ι → MeasurableSpace β} (hm : Antitone m) :

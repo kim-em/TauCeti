@@ -15,63 +15,76 @@ import TauCeti.Analysis.Matrix.GramFactorization.Uniqueness
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex
 import TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The density of the Gram map near the identity, and the volume of `U(n)`
+# The density of the Gram map near the identity, and the volume of $`U(n)`
 
-The volume of the unitary group `U(n)` is
-`vol U(n) = ∏_{1 ≤ i ≤ n} 2 π ^ i / (i - 1)!` (`TauCeti.unitaryGroupVolume`), the product of
-the areas of the unit spheres of `ℂ, ℂ², …, ℂⁿ`. It is the constant in the image of Lebesgue
-measure under the Gram map `Y ↦ Yᴴ Y` (`Matrix.hermitianGram`) of complex `n × n` matrices: near
-the identity, this image is `vol U(n) / 2 ^ n` times Lebesgue measure `TauCeti.hermitianLebesgue n`
-on Hermitian matrices, in the coordinates `T_aa`, `Re T_ab`, `Im T_ab` (`a < b`)
-(`TauCeti.exists_lintegral_hermitianGram_eq`, and as an equality of measures
-`TauCeti.exists_restrict_map_hermitianGram_eq`).
+The volume of the unitary group $`U(n)` is
+$`\operatorname{vol} U(n) = \prod_{1 \le i \le n} 2 \pi^i / (i - 1)!`
+({forward}`TauCeti.unitaryGroupVolume`), the product of the areas of the unit spheres of
+$`\mathbb{C}, \mathbb{C}^2, \ldots, \mathbb{C}^n`. It is the constant in the image of Lebesgue
+measure under the Gram map $`Y \mapsto Y^H Y` ({name}`Matrix.hermitianGram`) of complex
+$`n \times n` matrices: near the identity, this image is $`\operatorname{vol} U(n) / 2^n` times
+Lebesgue measure {forward_lean}`TauCeti.hermitianLebesgue n` on Hermitian matrices, in the
+coordinates $`T_{aa}`, $`\operatorname{Re} T_{ab}`, $`\operatorname{Im} T_{ab}` ($`a < b`)
+({forward}`TauCeti.exists_lintegral_hermitianGram_eq`, and as an equality of measures
+{forward}`TauCeti.exists_restrict_map_hermitianGram_eq`).
 
-The proof is by induction on `n`, adding one column `v` at a time. A unitary matrix moves `v` to
-`√r` times the last basis vector, where `r = ∑ ‖v i‖²`
-(`TauCeti.exists_mem_unitaryGroup_mulVec_eq`). The other `n - 1` columns then consist of a square
-matrix `X` of size `n - 1` and a row `wᴴ`, and their Gram matrix is `Xᴴ X + w wᴴ`, so the case
-`n - 1` applies to `X` after a translation. Splitting a Hermitian matrix into its upper left
-block, last column and corner (`TauCeti.hermitianCornerEquiv`) matches the Gram matrix of all `n`
-columns with `(Xᴴ X + w wᴴ, √r w, r)`. The squared norm `r` of `v` has density
-`π ^ n r ^ (n - 1) / (n - 1)!` (`TauCeti.measurePreserving_sum_norm_sq`), whose power of `r`
-cancels the Jacobian `r ^ (n - 1)` of `w ↦ √r w`; this leaves the factor
-`π ^ n / (n - 1)! = (2 π ^ n / (n - 1)!) / 2` by which `vol U(n) / 2 ^ n` grows.
+The proof is by induction on $`n`, adding one column $`v` at a time. A unitary matrix moves $`v` to
+$`\sqrt{r}` times the last basis vector, where $`r = \sum_i \|v(i)\|^2`
+({name}`TauCeti.exists_mem_unitaryGroup_mulVec_eq`). The other $`n - 1` columns then consist of a
+square matrix $`X` of size $`n - 1` and a row $`w^H`, and their Gram matrix is $`X^H X + w w^H`, so
+the case $`n - 1` applies to $`X` after a translation. Splitting a Hermitian matrix into its upper
+left block, last column and corner ({name}`TauCeti.hermitianCornerEquiv`) matches the Gram matrix of
+all $`n` columns with $`(X^H X + w w^H, \sqrt{r} w, r)`. The squared norm $`r` of $`v` has density
+$`\pi^n r^{n - 1} / (n - 1)!` ({name}`TauCeti.measurePreserving_sum_norm_sq`), whose power of $`r`
+cancels the Jacobian $`r^{n - 1}` of $`w \mapsto \sqrt{r} w`; this leaves the factor
+$`\pi^n / (n - 1)! = (2 \pi^n / (n - 1)!) / 2` by which $`\operatorname{vol} U(n) / 2^n` grows.
 
 ## Main definitions
 
-* `TauCeti.unitaryGroupVolume n`: the number `vol U(n)`.
+* {forward_lean}`TauCeti.unitaryGroupVolume n`: the number $`\operatorname{vol} U(n)`.
 
 ## Main results
 
-* `TauCeti.unitaryGroupVolume_add`: the volume at rank `k + n` is the volume at rank `k`
-  times a shifted product of sphere areas, using `Finset.prod_range_add`.
-* `TauCeti.prod_sphereMass_mul_unitaryGroupVolume_div`: the scaled sphere factors over any
-  rank gap cancel against the unitary volume ratio, using `Real.rpow_sum_of_nonneg`.
-* `TauCeti.exists_lintegral_hermitianGram_eq`: there is an open set `W` of Hermitian matrices
-  containing `1` such that `∫ G (Yᴴ Y) dY = (vol U(n) / 2 ^ n) ∫ G(T) dT` for every measurable
-  `G ≥ 0` supported in `W`.
-* `TauCeti.exists_restrict_map_hermitianGram_eq`: the same statement for measures.
+* {forward}`TauCeti.unitaryGroupVolume_add`: the volume at rank $`k + n` is the volume at rank $`k`
+  times a shifted product of sphere areas, using {name}`Finset.prod_range_add`.
+* {forward}`TauCeti.prod_sphereMass_mul_unitaryGroupVolume_div`: the scaled sphere factors over any
+  rank gap cancel against the unitary volume ratio, using {name}`Real.rpow_sum_of_nonneg`.
+* {forward}`TauCeti.exists_lintegral_hermitianGram_eq`: there is an open set $`W` of Hermitian
+  matrices containing $`1` such that
+  $`\int G(Y^H Y) \, dY = (\operatorname{vol} U(n) / 2^n) \int G(T) \, dT` for every measurable
+  $`G \ge 0` supported in $`W`.
+* {forward}`TauCeti.exists_restrict_map_hermitianGram_eq`: the same statement for measures.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC, at commit `72fead1`): `New.volU` (`src/Lib/DiscreteSeries/Haar/CayleyChart.lean`)
-and `New.exists_hasGramDensity`, `New.HasGramDensity`, `New.HasGramDensity.succ` and
-`New.HasGramDensity.lintegral_conjTranspose_mulVec` (`src/Lib/DiscreteSeries/Haar/TotalMass.lean`).
-The law of the squared norm and the unitary rotation of vectors used here, adapted from the same
-grh-lean file, are credited where they live, in
-`TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius` and
-`TauCeti.Analysis.Matrix.GramFactorization.Uniqueness`. There the Hermitian matrices carry real
-coordinates of their own (`gramCoords`, `hermOfReal`) and the index type is arbitrary; here the
-statements use `TauCeti.hermitianLebesgue` on the Hermitian submodule and induct along `Fin`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC, at commit [72fead1][grhlean-72fead1]): the source's volume of the unitary group (New.volU)
+([src/Lib/DiscreteSeries/Haar/CayleyChart.lean][CayleyChart]) and the source's existence theorem for
+Gram densities, its Gram density predicate (New.HasGramDensity), its induction step
+(New.HasGramDensity.succ) and its integral formula for conjugate-transposed matrix-vector products
+(New.HasGramDensity.lintegral_conjTranspose_mulVec)
+([src/Lib/DiscreteSeries/Haar/TotalMass.lean][TotalMass]). The law of the squared norm and the
+unitary rotation of vectors used here, adapted from the same grh-lean file, are credited where they
+live, in {module}`TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius` and
+{module}`TauCeti.Analysis.Matrix.GramFactorization.Uniqueness`. There the Hermitian matrices carry
+real coordinates of their own (gramCoords, hermOfReal) and the index type is arbitrary; here the
+statements use {name}`TauCeti.hermitianLebesgue` on the Hermitian submodule and induct along
+{name}`Fin`.
 
 ## References
 
 * L. K. Hua, *Harmonic analysis of functions of several complex variables in the classical
   domains*, Translations of Mathematical Monographs 6, AMS (1963), Chapter III.
-* I. G. Macdonald, *The volume of a compact Lie group*, Invent. Math. 56 (1980), 93–95.
+* I. G. Macdonald, _The volume of a compact Lie group_, Invent. Math. 56 (1980), 93–95.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[CayleyChart]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/CayleyChart.lean
+[TotalMass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/TotalMass.lean
 -/
 
 public section
@@ -83,36 +96,36 @@ open scoped ENNReal Nat
 
 namespace TauCeti
 
-/-- The volume of the unitary group `U(n)`, `∏_{1 ≤ i ≤ n} 2 π ^ i / (i - 1)!`: the product of the
-areas of the unit spheres of `ℂ, ℂ², …, ℂⁿ`. -/
+/-- The volume of the unitary group $`U(n)`, $`\prod_{1 \le i \le n} 2 \pi^i / (i - 1)!`: the
+product of the areas of the unit spheres of $`\mathbb{C}, \mathbb{C}^2, \ldots, \mathbb{C}^n`. -/
 def unitaryGroupVolume (n : ℕ) : ℝ := ∏ i ∈ Finset.range n, 2 * π ^ (i + 1) / i !
 
-/-- The volume of `U(0)` is `1`. -/
+/-- The volume of $`U(0)` is $`1`. -/
 @[simp] theorem unitaryGroupVolume_zero : unitaryGroupVolume 0 = 1 := by
   simp [unitaryGroupVolume]
 
-/-- `vol U(n + 1)` is `vol U(n)` times the area `2 π ^ (n + 1) / n!` of the unit sphere of
-`ℂ ^ (n + 1)`. -/
+/-- $`\operatorname{vol} U(n + 1)` is $`\operatorname{vol} U(n)` times the area
+$`2 \pi^{n + 1} / n!` of the unit sphere of $`\mathbb{C}^{n + 1}`. -/
 theorem unitaryGroupVolume_succ (n : ℕ) :
     unitaryGroupVolume (n + 1) = unitaryGroupVolume n * (2 * π ^ (n + 1) / n !) :=
   Finset.prod_range_succ _ n
 
-/-- The volume of `U(k + n)` is the volume of `U(k)` times the unit sphere areas
-in complex dimensions `k + 1` through `k + n`. -/
+/-- The volume of $`U(k + n)` is the volume of $`U(k)` times the unit sphere areas
+in complex dimensions $`k + 1` through $`k + n`. -/
 theorem unitaryGroupVolume_add (k n : ℕ) :
     unitaryGroupVolume (k + n) = unitaryGroupVolume k *
       ∏ j ∈ Finset.range n, (2 * π ^ (k + j + 1) / (k + j)!) :=
   Finset.prod_range_add (fun j : ℕ ↦ (2 : ℝ) * π ^ (j + 1) / j !) k n
 
-/-- The volume of `U(n)` is positive. -/
+/-- The volume of $`U(n)` is positive. -/
 theorem unitaryGroupVolume_pos (n : ℕ) : 0 < unitaryGroupVolume n :=
   Finset.prod_pos fun i _ ↦ by positivity
 
 open Finset in
 open scoped NNReal in
-/-- For a nonnegative scale `d`, the scaled sphere factors in complex dimensions
-`k + 1` through `k + n` times the ratio `vol U(k) / vol U(k + n)` leave only powers
-of two and `d`. -/
+/-- For a nonnegative scale {lean}`d`, the scaled sphere factors in complex dimensions $`k + 1`
+through $`k + n` times the ratio $`\operatorname{vol} U(k) / \operatorname{vol} U(k + n)` leave only
+powers of two and {lean}`d`. -/
 theorem prod_sphereMass_mul_unitaryGroupVolume_div (k n : ℕ) (d : ℝ≥0) :
     (∏ j ∈ range n, (2 * π) ^ (k + j + 1) / (k + j)! /
       (d : ℝ) ^ ((↑(k + j) : ℝ) + 1 / 2)) *
@@ -148,7 +161,7 @@ open Matrix
 
 variable {k : ℕ}
 
-/-- The Hermitian matrix `w wᴴ`. -/
+/-- The Hermitian matrix $`w w^H`. -/
 private def outer (w : Fin k → ℂ) : selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ) :=
   hermitianGram (replicateRow (Fin 1) (star w))
 
@@ -160,14 +173,15 @@ private theorem coe_outer (w : Fin k → ℂ) :
 @[fun_prop] private theorem continuous_outer : Continuous (outer : (Fin k → ℂ) → _) :=
   continuous_hermitianGram.comp (by fun_prop)
 
-/-- The Gram map `Y ↦ Yᴴ Y` of square matrices of size `k` has density `c` on `W`: on `W` it
-carries Lebesgue measure to `c` times `hermitianLebesgue k`. -/
+/-- The Gram map $`Y \mapsto Y^H Y` of square matrices of size {lean}`k` has density {lean}`c` on
+{lean}`W`: on {lean}`W` it carries Lebesgue measure to {lean}`c` times {lean}`hermitianLebesgue k`.
+-/
 private def HasGramDensity (k : ℕ) (W : Set (selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ)))
     (c : ℝ≥0∞) : Prop :=
   ∀ G : selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ) → ℝ≥0∞, Measurable G → G.support ⊆ W →
     ∫⁻ Y : Matrix (Fin k) (Fin k) ℂ, G (hermitianGram Y) = c * ∫⁻ T, G T ∂hermitianLebesgue k
 
-/-- The matrix with the rows of `X` followed by the row `wᴴ`. -/
+/-- The matrix with the rows of {lean}`X` followed by the row $`w^H`. -/
 private def snocRow (X : Matrix (Fin k) (Fin k) ℂ) (w : Fin k → ℂ) :
     Matrix (Fin (k + 1)) (Fin k) ℂ :=
   of fun i j ↦ Fin.lastCases (star (w j)) (fun i ↦ X i j) i
@@ -217,11 +231,11 @@ private theorem inv_sq_smul_outer_smul {t : ℝ} (ht : t ≠ 0) (w : Fin k → �
   push_cast
   field_simp
 
-/-- The step from `k` columns to `k + 1` rows, for one fixed last column `v`: fix `v` with
-`r = ∑ ‖v i‖² > 0`, and suppose that the Gram map in size `k` has density `c` on `W`. The map
-sending a matrix `Y` with `k + 1` rows and `k` columns to its Gram matrix and to `Yᴴ v` carries
-Lebesgue measure to `c / r ^ k` times Lebesgue measure, on the set where the Gram matrix minus
-`r⁻¹ (Yᴴ v) (Yᴴ v)ᴴ` lies in `W`. -/
+/-- The step from {lean}`k` columns to $`k + 1` rows, for one fixed last column {lean}`v`: fix
+{lean}`v` with $`r = \sum_i \|v(i)\|^2 > 0`, and suppose that the Gram map in size {lean}`k` has
+density {lean}`c` on {lean}`W`. The map sending a matrix $`Y` with $`k + 1` rows and {lean}`k`
+columns to its Gram matrix and to $`Y^H v` carries Lebesgue measure to $`c / r^k` times Lebesgue
+measure, on the set where the Gram matrix minus $`r^{-1} (Y^H v) (Y^H v)^H` lies in {lean}`W`. -/
 private theorem HasGramDensity.lintegral_conjTranspose_mulVec
     {W : Set (selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ))} {c : ℝ≥0∞}
     (hW : HasGramDensity k W c) {v : Fin (k + 1) → ℂ} (hv : 0 < ∑ i, ‖v i‖ ^ 2)
@@ -271,7 +285,7 @@ private theorem HasGramDensity.lintegral_conjTranspose_mulVec
     _ = c * ∫⁻ p, F p ∂((hermitianLebesgue k).prod volume) := by
         rw [lintegral_prod_symm' _ hF, lintegral_const_mul c (by fun_prop)]
 
-/-- The square matrix with the columns of `Y` followed by the column `v`. -/
+/-- The square matrix with the columns of {lean}`Y` followed by the column {lean}`v`. -/
 private def snocCol (Y : Matrix (Fin (k + 1)) (Fin k) ℂ) (v : Fin (k + 1) → ℂ) :
     Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ :=
   of fun i j ↦ Fin.lastCases (v i) (fun j ↦ Y i j) j
@@ -293,8 +307,8 @@ private theorem measurePreserving_snocCol :
     simp [snocCol, Matrix.ofMeasurableEquiv_apply, MeasurableEquiv.arrowProdEquivProdArrow,
       Equiv.arrowProdEquivProdArrow, MeasurableEquiv.symm_mk, MeasurableEquiv.coe_mk]
 
-/-- The Gram matrix of `snocCol Y v`, split by `hermitianCornerEquiv`: the Gram matrix of `Y`, the
-products `Yᴴ v` and the squared norm of `v`. -/
+/-- The Gram matrix of {lean}`snocCol Y v`, split by {name}`hermitianCornerEquiv`: the Gram matrix
+of {lean}`Y`, the products $`Y^H v` and the squared norm of {lean}`v`. -/
 private theorem hermitianCornerEquiv_hermitianGram_snocCol (Y : Matrix (Fin (k + 1)) (Fin k) ℂ)
     (v : Fin (k + 1) → ℂ) :
     hermitianCornerEquiv k (hermitianGram (snocCol Y v)) =
@@ -309,7 +323,7 @@ private theorem hermitianCornerEquiv_hermitianGram_snocCol (Y : Matrix (Fin (k +
   · rw [hermitianCornerEquiv_snd_snd]
     simp [snocCol, Matrix.mul_apply, Complex.sq_norm, Complex.normSq_apply]
 
-/-- Lebesgue integrals over `M_{k+1}(ℂ)`, with the last column integrated last. -/
+/-- Lebesgue integrals over $`M_{k+1}(\mathbb{C})`, with the last column integrated last. -/
 private theorem lintegral_hermitianGram_eq_lintegral_snocCol
     {G : selfAdjoint.submodule ℝ (Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ) → ℝ≥0∞}
     (hG : Measurable G) :
@@ -322,7 +336,7 @@ private theorem lintegral_hermitianGram_eq_lintegral_snocCol
       G (hermitianGram (snocCol p.1 p.2)) from
         hG.comp (measurable_hermitianGram.comp measurePreserving_snocCol.measurable))]
 
-/-- Integrals for `hermitianLebesgue (k + 1)`, with the corner integrated last. -/
+/-- Integrals for {lean}`hermitianLebesgue (k + 1)`, with the corner integrated last. -/
 private theorem lintegral_hermitianLebesgue_succ
     {G : selfAdjoint.submodule ℝ (Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ) → ℝ≥0∞}
     (hG : Measurable G) :
@@ -338,11 +352,12 @@ private theorem lintegral_hermitianLebesgue_succ
       from hG.comp (e.symm.measurable.comp MeasurableEquiv.prodAssoc.measurable))]
   simp only [MeasurableEquiv.prodAssoc, MeasurableEquiv.coe_mk, Equiv.prodAssoc_apply]
 
-/-- The step from size `k` to size `k + 1`, for one fixed nonzero last column `v`, with
-`r = ∑ ‖v i‖²`. Suppose that the Gram map in size `k` has density `c` on `W`, and that `G` is
-supported on the set of `T` whose corner is positive and whose upper left block minus `r⁻¹ w wᴴ`
-lies in `W`, `w` the last column of `T`. Then integrating `G` of the Gram matrix over the other
-`k` columns gives `c / r ^ k` times the integral of `G` over the matrices with corner `r`. -/
+/-- The step from size {lean}`k` to size $`k + 1`, for one fixed nonzero last column {lean}`v`, with
+$`r = \sum_i \|v(i)\|^2`. Suppose that the Gram map in size {lean}`k` has density {lean}`c` on
+{lean}`W`, and that {lean}`G` is supported on the set of $`T` whose corner is positive and whose
+upper left block minus $`r^{-1} w w^H` lies in {lean}`W`, $`w` the last column of $`T`. Then
+integrating {lean}`G` of the Gram matrix over the other {lean}`k` columns gives $`c / r^k` times the
+integral of {lean}`G` over the matrices with corner $`r`. -/
 private theorem HasGramDensity.lintegral_hermitianGram_snocCol
     {W : Set (selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ))} {c : ℝ≥0∞}
     (hW : HasGramDensity k W c)
@@ -371,11 +386,12 @@ private theorem HasGramDensity.lintegral_hermitianGram_snocCol
   rw [← h, ← mul_assoc, ENNReal.ofReal_inv_of_pos (by positivity),
     ENNReal.inv_mul_cancel (by simp [hr]) ENNReal.ofReal_ne_top, one_mul]
 
-/-- The step from size `k` to size `k + 1`. If the Gram map in size `k` has density `c` on `W`,
-then in size `k + 1` it has density `π ^ (k + 1) / k! * c` on the set of `T` whose corner
-`r = T_{k k}` is positive and whose upper left block minus `r⁻¹ w wᴴ` lies in `W`, `w` the last
-column of `T`. One column `v` ranges over the sphere `∑ ‖v i‖² = r`, of mass
-`π ^ (k + 1) r ^ k / k!`, which cancels the power of `r` from the other `k` columns. -/
+/-- The step from size {lean}`k` to size $`k + 1`. If the Gram map in size {lean}`k` has density
+{lean}`c` on {lean}`W`, then in size $`k + 1` it has density $`\pi^{k + 1} / k! \cdot c` on the set
+of $`T` whose corner $`r = T_{k k}` is positive and whose upper left block minus $`r^{-1} w w^H`
+lies in {lean}`W`, $`w` the last column of $`T`. One column $`v` ranges over the sphere
+$`\sum_i \|v(i)\|^2 = r`, of mass $`\pi^{k + 1} r^k / k!`, which cancels the power of $`r` from the
+other {lean}`k` columns. -/
 private theorem HasGramDensity.succ
     {W : Set (selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ))} {c : ℝ≥0∞}
     (hW : HasGramDensity k W c) :
@@ -424,7 +440,8 @@ private theorem HasGramDensity.succ
     _ = ENNReal.ofReal (π ^ (k + 1) / k !) * c * ∫⁻ T, G T ∂hermitianLebesgue (k + 1) := by
         rw [lintegral_hermitianLebesgue_succ hG]
 
-/-- The set of `(B, w, r)` with `r > 0` and `B - r⁻¹ w wᴴ ∈ W` is open when `W` is. -/
+/-- The set of $`(B, w, r)` with $`r > 0` and $`B - r^{-1} w w^H \in W` is open when {lean}`W` is.
+-/
 private theorem isOpen_cornerSet {W : Set (selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ))}
     (hW : IsOpen W) :
     IsOpen {p : selfAdjoint.submodule ℝ (Matrix (Fin k) (Fin k) ℂ) × (Fin k → ℂ) × ℝ |
@@ -445,10 +462,11 @@ private theorem hermitianCornerEquiv_one :
   · rw [hermitianCornerEquiv_snd_snd]
     simp
 
-/-- **The density of the Gram map near the identity.** There is an open set `W` of Hermitian
-`n × n` matrices containing `1` such that, for every measurable `G ≥ 0` supported in `W`,
-`∫ G (Yᴴ Y) dY = (vol U(n) / 2 ^ n) ∫ G(T) dT`, where `dY` is Lebesgue measure on `M_n(ℂ)`,
-`dT` is `hermitianLebesgue n` and `vol U(n) = unitaryGroupVolume n`. -/
+/-- *The density of the Gram map near the identity.* There is an open set $`W` of Hermitian
+$`n \times n` matrices containing $`1` such that, for every measurable $`G \ge 0` supported in $`W`,
+$`\int G(Y^H Y) \, dY = (\operatorname{vol} U(n) / 2^n) \int G(T) \, dT`, where $`dY` is Lebesgue
+measure on $`M_n(\mathbb{C})`, $`dT` is {lean}`hermitianLebesgue n` and $`\operatorname{vol} U(n) =`
+{lean}`unitaryGroupVolume n`. -/
 theorem exists_lintegral_hermitianGram_eq (n : ℕ) :
     ∃ W : Set (selfAdjoint.submodule ℝ (Matrix (Fin n) (Fin n) ℂ)),
       IsOpen W ∧ ⟨1, IsSelfAdjoint.one _⟩ ∈ W ∧
@@ -479,9 +497,9 @@ theorem exists_lintegral_hermitianGram_eq (n : ℕ) :
     · rw [h_const]
       exact HasGramDensity.succ hW
 
-/-- **The density of the Gram map near the identity**, as an equality of measures: on an open
-neighbourhood `W` of `1`, the image of Lebesgue measure on `M_n(ℂ)` under `Y ↦ Yᴴ Y` is
-`vol U(n) / 2 ^ n` times `hermitianLebesgue n`. -/
+/-- *The density of the Gram map near the identity*, as an equality of measures: on an open
+neighbourhood $`W` of $`1`, the image of Lebesgue measure on $`M_n(\mathbb{C})` under
+$`Y \mapsto Y^H Y` is $`\operatorname{vol} U(n) / 2^n` times {lean}`hermitianLebesgue n`. -/
 theorem exists_restrict_map_hermitianGram_eq (n : ℕ) :
     ∃ W : Set (selfAdjoint.submodule ℝ (Matrix (Fin n) (Fin n) ℂ)),
       IsOpen W ∧ ⟨1, IsSelfAdjoint.one _⟩ ∈ W ∧

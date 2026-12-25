@@ -21,110 +21,118 @@ import TauCeti.Topology.MetricSpace.Pseudo.Prod
 import TauCeti.Topology.Order.Compact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubbling sets on countable unions of windows
 
 Compactness theorems for pseudoholomorphic curves and Floer solutions are first proved on a
 single window: a sequence of solutions with uniformly bounded energy has a subsequence that
-converges locally uniformly off a finite set `Z` of *bubbling points*, at each of which a fixed
-quantum `δ > 0` of energy concentrates. This file assembles such statements over a countable
-family of open windows `Uᵢ` into one statement on their union, which is how compactness on a
+converges locally uniformly off a finite set $`Z` of _bubbling points_, at each of which a fixed
+quantum $`\delta > 0` of energy concentrates. This file assembles such statements over a countable
+family of open windows $`U_i` into one statement on their union, which is how compactness on a
 noncompact domain, such as a surface with cylindrical ends, follows from compactness on compact
 pieces of it.
 
-Let `Fₙ : X → α` be a sequence of maps and `μₙ` a sequence of measures on `X` (the energy
-measures of the maps) with `μₙ (⋃ᵢ Uᵢ) ≤ E < ∞`. Suppose that for every window `Uᵢ`, every
-subsequence of `Fₙ` has a further subsequence and a set `Zᵢ` such that
+Let $`F_n : X \to \alpha` be a sequence of maps and $`\mu_n` a sequence of measures on $`X` (the
+energy measures of the maps) with $`\mu_n(\bigcup_i U_i) \le E < \infty`. Suppose that for every
+window $`U_i`, every subsequence of $`F_n` has a further subsequence and a set $`Z_i` such that
 
-* at every point `z ∈ Zᵢ` the energy `δ` concentrates: every neighbourhood `N` of `z` eventually
-  has `μ N ≥ δ` along the subsequence;
-* the subsequence converges locally uniformly on `Uᵢ \ Zᵢ`.
+* at every point $`z \in Z_i` the energy $`\delta` concentrates: every neighbourhood $`N` of $`z`
+  eventually has $`\mu N \ge \delta` along the subsequence;
+* the subsequence converges locally uniformly on $`U_i \setminus Z_i`.
 
-Then a single subsequence of `Fₙ` converges locally uniformly on `(⋃ᵢ Uᵢ) \ Z` for a finite set
-`Z` with `#Z * δ ≤ E`, and the energy `δ` concentrates at every point of `Z`
-(`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion`). If moreover functions
-`Gₙ`, such as the energy densities of the maps, are eventually bounded above near every point of
-`Uᵢ \ Zᵢ` along the subsequences of the windows, then they are eventually bounded above near
-every point of `(⋃ᵢ Uᵢ) \ Z` along the single subsequence
-(`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`).
+Then a single subsequence of $`F_n` converges locally uniformly on $`(\bigcup_i U_i) \setminus Z`
+for a finite set $`Z` with $`\#Z \cdot \delta \le E`, and the energy $`\delta` concentrates at every
+point of $`Z` ({forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion`). If
+moreover functions $`G_n`, such as the energy densities of the maps, are eventually bounded above
+near every point of $`U_i \setminus Z_i` along the subsequences of the windows, then they are
+eventually bounded above near every point of $`(\bigcup_i U_i) \setminus Z` along the single
+subsequence ({forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`).
 
-For energy densities `gₙ ≥ 0` on `S = ⋃ᵢ Uᵢ` with `∫_S gₙ ≤ E`, the measures are those of density
-`gₙ` on `S`, and energy concentrates at `z` when every ball about `z` eventually carries
-`∫ g ≥ δ` within the window
-(`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_setIntegral_le`). For maps
-`uₙ` into a compact space `M`, such as a closed manifold, read through a continuous injection
-`e : M → α`, the limit is read back in `M`
-(`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`).
+For energy densities $`g_n \ge 0` on $`S = \bigcup_i U_i` with $`\int_S g_n \le E`, the measures are
+those of density $`g_n` on $`S`, and energy concentrates at $`z` when every ball about $`z`
+eventually carries $`\int g \ge \delta` within the window
+({forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_setIntegral_le`).
+For maps $`u_n` into a compact space $`M`, such as a closed manifold, read through a continuous
+injection $`e : M \to \alpha`, the limit is read back in $`M`
+({forward}`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`).
 
 The subsequence is the diagonal of the subsequences chosen successively on the windows. Energy
 concentration and locally uniform convergence along a filter pass to finer filters, so the diagonal
-has the properties of every window (`TauCeti.extraction_forall_of_antitone`). The bubbling
-set `Z` is the union of the bubbling sets of the windows. Distinct bubbling points have disjoint
-neighbourhoods, each of which eventually carries energy at least `δ`, so every finite subset of
-`Z` has at most `E / δ` points (`TauCeti.card_mul_le_of_forall_eventually_le_measure`). Hence `Z`
-is finite with `#Z * δ ≤ E` (`Set.finite_of_forall_finset_card_mul_le`), even though the sets
-`Zᵢ` are not assumed to be finite. The limits on the windows glue to a limit on `(⋃ᵢ Uᵢ) \ Z`
-(`TauCeti.exists_tendstoLocallyUniformlyOn_iUnion_sdiff`). The uniform quantum `δ` is essential:
-the thresholds of infinitely many windows need not be bounded below otherwise.
+has the properties of every window ({name}`TauCeti.extraction_forall_of_antitone`). The bubbling set
+$`Z` is the union of the bubbling sets of the windows. Distinct bubbling points have disjoint
+neighbourhoods, each of which eventually carries energy at least $`\delta`, so every finite subset
+of $`Z` has at most $`E / \delta` points
+({name}`TauCeti.card_mul_le_of_forall_eventually_le_measure`). Hence $`Z` is finite with
+$`\#Z \cdot \delta \le E` ({name}`Set.finite_of_forall_finset_card_mul_le`), even though the sets
+$`Z_i` are not assumed to be finite. The limits on the windows glue to a limit on
+$`(\bigcup_i U_i) \setminus Z` ({name}`TauCeti.exists_tendstoLocallyUniformlyOn_iUnion_sdiff`). The
+uniform quantum $`\delta` is essential: the thresholds of infinitely many windows need not be
+bounded below otherwise.
 
-Without a uniform quantum, on open windows `Oⱼ` exhausting a set `Ω`, with finite bubbling sets
-`Zⱼ` and thresholds `δⱼ > 0` depending on the window, the points of `Ω` lying in no regular part
-`Oⱼ \ Zⱼ` still form a set meeting every compact subset of `Ω` in finitely many points, each
-carrying a positive amount of energy, and bounds on the compact subsets of the regular parts give
-bounds on the compact subsets of their union
-(`TauCeti.exists_bubblingSet_of_forall_window`).
+Without a uniform quantum, on open windows $`O_j` exhausting a set $`\Omega`, with finite bubbling
+sets $`Z_j` and thresholds $`\delta_j > 0` depending on the window, the points of $`\Omega` lying in
+no regular part $`O_j \setminus Z_j` still form a set meeting every compact subset of $`\Omega` in
+finitely many points, each carrying a positive amount of energy, and bounds on the compact subsets
+of the regular parts give bounds on the compact subsets of their union
+({forward}`TauCeti.exists_bubblingSet_of_forall_window`).
 
-On the cylinder `ℝ × ℝ / ℤ (0, 1)`, written as maps on `ℝ × ℝ` of period one in the second
-variable, the energy over the whole plane is infinite, but the energy over the strip
-`ℝ × [0, 1)` is finite. Take as windows the open unit discs about the integer points `(m, n)`,
-which cover the plane. If on each window every subsequence has a further subsequence converging
-off a finite set at whose points the energy `δ` concentrates, with some functions `gₖ` bounded on
-the compact subsets of the regular part, then a single subsequence converges off the translates
-`Z + (0, n)` of a finite set `Z` in the strip, with `#Z * δ ≤ 2E`, and the `gₖ` are bounded on
-every compact set disjoint from these translates
-(`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`). Here concentration is
-periodic in the second variable, so the bubbling points are determined by those in the strip.
-The factor `2` comes from counting the concentration points in the strip against the energy of
-the two adjacent periods about them
-(`TauCeti.card_mul_le_two_mul_of_forall_eventually_le_setIntegral_ball_of_periodic`).
+On the cylinder $`\mathbb{R} \times \mathbb{R} / \mathbb{Z} (0, 1)`, written as maps on
+$`\mathbb{R} \times \mathbb{R}` of period one in the second variable, the energy over the whole
+plane is infinite, but the energy over the strip $`\mathbb{R} \times [0, 1)` is finite. Take as
+windows the open unit discs about the integer points $`(m, n)`, which cover the plane. If on each
+window every subsequence has a further subsequence converging off a finite set at whose points the
+energy $`\delta` concentrates, with some functions $`g_k` bounded on the compact subsets of the
+regular part, then a single subsequence converges off the translates $`Z + (0, n)` of a finite set
+$`Z` in the strip, with $`\#Z \cdot \delta \le 2E`, and the $`g_k` are bounded on every compact set
+disjoint from these translates
+({forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`). Here
+concentration is periodic in the second variable, so the bubbling points are determined by those in
+the strip. The factor $`2` comes from counting the concentration points in the strip against the
+energy of the two adjacent periods about them
+({name}`TauCeti.card_mul_le_two_mul_of_forall_eventually_le_setIntegral_ball_of_periodic`).
 
-These translates lie in a band `|s| ≤ a` (`TauCeti.exists_forall_lt_abs_fst_notMem`), so two
-limits of the same maps off them agree on the vertical lines far out along either end
-(`TauCeti.eventually_forall_eq_of_forall_fract_snd_notMem`); a loop pinned by every limit of maps
-far out along an end is therefore the end loop of their limit off these translates
-(`TauCeti.eq_of_forall_fract_snd_notMem_tendsto` and
-`TauCeti.eq_comp_neg_of_forall_fract_snd_notMem_tendsto`). Their complement
-`{y | (y.1, fract y.2) ∉ Z}` is open (`TauCeti.isOpen_setOf_fract_snd_notMem`). If the
-densities `fₖ` converge locally uniformly on this complement to a function `f` of period one,
-then no energy is created in the limit: `f` is integrable over the strip, and along a subsequence
-every point `z ∈ Z` carries a mass `m z ≥ δ`, the limit of the integrals of `fₖ` over small discs
-about `z` minus the integral of `f` over the punctured disc, with `∫_{ℝ × [0, 1)} f + ∑ m z ≤ E`
-(`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_periodic`).
+These translates lie in a band $`|s| \le a` ({forward}`TauCeti.exists_forall_lt_abs_fst_notMem`), so
+two limits of the same maps off them agree on the vertical lines far out along either end
+({forward}`TauCeti.eventually_forall_eq_of_forall_fract_snd_notMem`); a loop pinned by every limit
+of maps far out along an end is therefore the end loop of their limit off these translates
+({forward}`TauCeti.eq_of_forall_fract_snd_notMem_tendsto` and
+{forward}`TauCeti.eq_comp_neg_of_forall_fract_snd_notMem_tendsto`). Their complement
+$`\{y \mid (y_1, \operatorname{fract}(y_2)) \notin Z\}` is open
+({forward}`TauCeti.isOpen_setOf_fract_snd_notMem`). If the densities $`f_k` converge locally
+uniformly on this complement to a function $`f` of period one, then no energy is created in the
+limit: $`f` is integrable over the strip, and along a subsequence every point $`z \in Z` carries a
+mass $`m z \ge \delta`, the limit of the integrals of $`f_k` over small discs about $`z` minus the
+integral of $`f` over the punctured disc, with
+$`\int_{\mathbb{R} \times [0, 1)} f + \sum m(z) \le E`
+({forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_periodic`).
 This is the energy accounting of
-`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`
-on the open band `ℝ × (a, a + 1)`, for an `a ∈ (-1, 0)` such that no point of `Z` has second
-coordinate `a + 1`: it contains exactly one translate of each point of `Z`, and carries the
-integrals of the strip.
+{name}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_concentration`
+on the open band $`\mathbb{R} \times (a, a + 1)`, for an $`a \in (-1, 0)` such that no point of $`Z`
+has second coordinate $`a + 1`: it contains exactly one translate of each point of $`Z`, and carries
+the integrals of the strip.
 
 ## Main results
 
-* `TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion`: convergence off finitely
-  many bubbling points on a countable union of windows.
-* `TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`: the same, with local
-  bounds off the bubbling points.
-* `TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`:
+* {forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion`: convergence off
+  finitely many bubbling points on a countable union of windows.
+* {forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`: the same, with
+  local bounds off the bubbling points.
+* {forward}`TauCeti.exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le`:
   the same for energy densities, with the limit read back in a compact space.
-* `TauCeti.exists_bubblingSet_of_forall_window`: the bubbling set of an exhaustion by windows with
-  thresholds depending on the window.
-* `TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: convergence off
+* {forward}`TauCeti.exists_bubblingSet_of_forall_window`: the bubbling set of an exhaustion by
+  windows with thresholds depending on the window.
+* {forward}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: convergence off
   finitely many bubbling points on the cylinder, from windows about the integer points.
-* `TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_periodic`:
+* {forward}`TauCeti.exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_periodic`:
   the energy of the limit and of the bubbling points on the cylinder.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6,
   on bubbling off finitely many points and the exhaustion of a noncompact domain by compact sets.
 -/
 
@@ -135,14 +143,16 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **The bubbling set of an exhaustion by windows.** Let open windows `Oⱼ`, directed under
-inclusion, cover `Ω`, and let `Zⱼ` be finite sets. Let the densities `fᵢ` be nonnegative and
-integrable on measurable sets `Uᵢ`, each window eventually lying in `Uᵢ` along `l`. Suppose that
-along `l`, every ball about a point of `Zⱼ` eventually carries `∫ fᵢ ≥ δⱼ > 0` within `Oⱼ`, and the
-functions `gᵢ` are eventually bounded above on every compact subset of `Oⱼ \ Zⱼ`. Then the set
-`Z ⊆ Ω` of points lying in no regular part `Oⱼ \ Zⱼ` meets every compact subset of `Ω` in a finite
-set, every ball about a point of `Z` eventually carries `∫ fᵢ ≥ δ` within `Uᵢ` for some `δ > 0`, and
-the `gᵢ` are eventually bounded above on every compact subset of `Ω \ Z = ⋃ⱼ (Oⱼ \ Zⱼ)`. -/
+/-- *The bubbling set of an exhaustion by windows.* Let open windows $`O_j`, directed under
+inclusion, cover {lean}`Ω`, and let $`Z_j` be finite sets. Let the densities $`f_i` be nonnegative
+and integrable on measurable sets $`U_i`, each window eventually lying in $`U_i` along {lean}`l`.
+Suppose that along {lean}`l`, every ball about a point of $`Z_j` eventually carries
+$`\int f_i \ge \delta_j > 0` within $`O_j`, and the functions $`g_i` are eventually bounded above on
+every compact subset of $`O_j \setminus Z_j`. Then the set $`Z \subseteq \Omega` of points lying in
+no regular part $`O_j \setminus Z_j` meets every compact subset of {lean}`Ω` in a finite set, every
+ball about a point of $`Z` eventually carries $`\int f_i \ge \delta` within $`U_i` for some
+$`\delta > 0`, and the $`g_i` are eventually bounded above on every compact subset of
+$`\Omega \setminus Z = \bigcup_j (O_j \setminus Z_j)`. -/
 theorem exists_bubblingSet_of_forall_window {X κ ι β : Type*} [MetricSpace X]
     [LocallyCompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X}
     [Preorder β] [IsDirected β (· ≤ ·)] [Nonempty β] {Ω : Set X} {O : κ → Set X}
@@ -184,17 +194,20 @@ section Windows
 
 variable {X α : Type*} [TopologicalSpace X] [UniformSpace α] [MeasurableSpace X]
 
-/-- **Convergence off finitely many bubbling points on a countable union of windows, with local
-bounds.** Let `Uᵢ` be countably many open sets, `Fₙ : X → α` maps, `Gₙ : X → ℝ` functions (the
-energy densities of the maps) and `μₙ` measures on `X` with `μₙ (⋃ᵢ Uᵢ) ≤ E < ∞`, and let `δ > 0`.
-Suppose that for every window `Uᵢ` and every subsequence `ψ`, there are a further subsequence
-`ψ ∘ φ`, a set `Zᵢ` and a map `vᵢ` such that every neighbourhood of a point of `Zᵢ` eventually
-carries `μ`-energy at least `δ` along `ψ ∘ φ`, the functions `G ∘ ψ ∘ φ` are eventually bounded
-above near every point of `Uᵢ \ Zᵢ`, and `F ∘ ψ ∘ φ → vᵢ` locally uniformly on `Uᵢ \ Zᵢ`. Then
-there are a subsequence `φ`, a finite set `Z ⊆ ⋃ᵢ Uᵢ` with `#Z * δ ≤ E` and a map `v` such that
-every neighbourhood of a point of `Z` eventually carries energy at least `δ` along `φ`, the
-functions `G ∘ φ` are eventually bounded above near every point of `(⋃ᵢ Uᵢ) \ Z`, and
-`F ∘ φ → v` locally uniformly on `(⋃ᵢ Uᵢ) \ Z`. -/
+/-- *Convergence off finitely many bubbling points on a countable union of windows, with local
+bounds.* Let $`U_i` be countably many open sets, $`F_n : X \to \alpha` maps,
+$`G_n : X \to \mathbb{R}` functions (the energy densities of the maps) and $`\mu_n` measures on
+{lean}`X` with $`\mu_n(\bigcup_i U_i) \le E < \infty`, and let $`\delta > 0`. Suppose that for every
+window $`U_i` and every subsequence $`\psi`, there are a further subsequence $`\psi \circ \varphi`,
+a set $`Z_i` and a map $`v_i` such that every neighbourhood of a point of $`Z_i` eventually carries
+{lean}`μ`-energy at least {lean}`δ` along $`\psi \circ \varphi`, the functions
+$`G \circ \psi \circ \varphi` are eventually bounded above near every point of $`U_i \setminus Z_i`,
+and $`F \circ \psi \circ \varphi \to v_i` locally uniformly on $`U_i \setminus Z_i`. Then there are
+a subsequence $`\varphi`, a finite set $`Z \subseteq \bigcup_i U_i` with $`\#Z \cdot \delta \le E`
+and a map $`v` such that every neighbourhood of a point of $`Z` eventually carries energy at least
+{lean}`δ` along $`\varphi`, the functions $`G \circ \varphi` are eventually bounded above near every
+point of $`(\bigcup_i U_i) \setminus Z`, and $`F \circ \varphi \to v` locally uniformly on
+$`(\bigcup_i U_i) \setminus Z`. -/
 theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le [T2Space X]
     [OpensMeasurableSpace X] [T2Space α] {ι : Type*} [Countable ι] {U : ι → Set X}
     (hU : ∀ i, IsOpen (U i)) {F : ℕ → X → α} {G : ℕ → X → ℝ} {μ : ℕ → Measure X}
@@ -257,16 +270,18 @@ theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le [T2Space
   obtain ⟨N, hN, A, hA⟩ := hbdD m y ⟨hi, fun hyZ ↦ hy.2 (mem_iUnion.2 ⟨m, hyZ, hi⟩)⟩
   exact ⟨N, hN, A, eventually_map.1 hA⟩
 
-/-- **Convergence off finitely many bubbling points on a countable union of windows.** Let
-`Uᵢ` be countably many open sets, `Fₙ : X → α` maps and `μₙ` measures on `X` with
-`μₙ (⋃ᵢ Uᵢ) ≤ E < ∞`, and let `δ > 0`. Suppose that for every window `Uᵢ` and every subsequence
-`ψ`, there are a further subsequence `ψ ∘ φ`, a set `Zᵢ` and a map `vᵢ` such that every
-neighbourhood of a point of `Zᵢ` eventually carries `μ`-energy at least `δ` along `ψ ∘ φ`, and
-`F ∘ ψ ∘ φ → vᵢ` locally uniformly on `Uᵢ \ Zᵢ`. Then there are a subsequence `φ`, a finite set
-`Z ⊆ ⋃ᵢ Uᵢ` with `#Z * δ ≤ E` and a map `v` such that every neighbourhood of a point of `Z`
-eventually carries energy at least `δ` along `φ`, and `F ∘ φ → v` locally uniformly on
-`(⋃ᵢ Uᵢ) \ Z`. This is the case `G = 0` of
-`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`. -/
+/-- *Convergence off finitely many bubbling points on a countable union of windows.* Let $`U_i` be
+countably many open sets, $`F_n : X \to \alpha` maps and $`\mu_n` measures on {lean}`X` with
+$`\mu_n(\bigcup_i U_i) \le E < \infty`, and let $`\delta > 0`. Suppose that for every window $`U_i`
+and every subsequence $`\psi`, there are a further subsequence $`\psi \circ \varphi`, a set $`Z_i`
+and a map $`v_i` such that every neighbourhood of a point of $`Z_i` eventually carries
+{lean}`μ`-energy at least {lean}`δ` along $`\psi \circ \varphi`, and
+$`F \circ \psi \circ \varphi \to v_i` locally uniformly on $`U_i \setminus Z_i`. Then there are a
+subsequence $`\varphi`, a finite set $`Z \subseteq \bigcup_i U_i` with $`\#Z \cdot \delta \le E` and
+a map $`v` such that every neighbourhood of a point of $`Z` eventually carries energy at least
+{lean}`δ` along $`\varphi`, and $`F \circ \varphi \to v` locally uniformly on
+$`(\bigcup_i U_i) \setminus Z`. This is the case $`G = 0` of
+{name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le`. -/
 theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion [T2Space X]
     [OpensMeasurableSpace X] [T2Space α] {ι : Type*} [Countable ι] {U : ι → Set X}
     (hU : ∀ i, IsOpen (U i)) {F : ℕ → X → α} {μ : ℕ → Measure X} {δ E : ℝ≥0∞} (hδ : δ ≠ 0)
@@ -292,18 +307,20 @@ open Metric
 variable {X α : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {μ : Measure X} [UniformSpace α] [T2Space α]
 
-/-- **Convergence off finitely many bubbling points on a countable union of windows, for energy
-densities.** Let `Uᵢ` be countably many open sets with union `S`, `Fₙ : X → α` maps and `gₙ ≥ 0`
-densities on `S` with `∫_S gₙ ≤ E`, and let `δ > 0`. Suppose that for every window `Uᵢ` and every
-subsequence `ψ`, there are a further subsequence `ψ ∘ φ`, a set `Zᵢ` and a map `vᵢ` such that
-along `ψ ∘ φ` every ball about a point of `Zᵢ` eventually carries `∫ g ≥ δ` within `Uᵢ`, the
-densities are eventually bounded above near every point of `Uᵢ \ Zᵢ`, and `F → vᵢ` locally
-uniformly on `Uᵢ \ Zᵢ`. Then there are a subsequence `φ`, a finite set `Z ⊆ S` with `#Z * δ ≤ E`
-and a map `v` such that along `φ` every ball about a point of `Z` eventually carries `∫ g ≥ δ`
-within `S`, the densities are eventually bounded above near every point of `S \ Z`, and `F → v`
-locally uniformly on `S \ Z`. This is
-`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le` for the measures of
-densities `gₙ` on `S`. -/
+/-- *Convergence off finitely many bubbling points on a countable union of windows, for energy
+densities.* Let $`U_i` be countably many open sets with union {lean}`S`, $`F_n : X \to \alpha` maps
+and $`g_n \ge 0` densities on {lean}`S` with $`\int_S g_n \le E`, and let $`\delta > 0`. Suppose
+that for every window $`U_i` and every subsequence $`\psi`, there are a further subsequence
+$`\psi \circ \varphi`, a set $`Z_i` and a map $`v_i` such that along $`\psi \circ \varphi` every
+ball about a point of $`Z_i` eventually carries $`\int g \ge \delta` within $`U_i`, the densities
+are eventually bounded above near every point of $`U_i \setminus Z_i`, and $`F \to v_i` locally
+uniformly on $`U_i \setminus Z_i`. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq S` with $`\#Z \cdot \delta \le E` and a map $`v` such that along $`\varphi` every ball
+about a point of $`Z` eventually carries $`\int g \ge \delta` within {lean}`S`, the densities are
+eventually bounded above near every point of $`S \setminus Z`, and $`F \to v` locally uniformly on
+$`S \setminus Z`. This is
+{name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le` for the measures of
+densities $`g_n` on {lean}`S`. -/
 theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_setIntegral_le
     {ι : Type*} [Countable ι] {U : ι → Set X} (hU : ∀ i, IsOpen (U i)) {S : Set X}
     (hUS : ⋃ i, U i = S) {F : ℕ → X → α} {g : ℕ → X → ℝ} {δ E : ℝ} (hδ : 0 < δ)
@@ -340,12 +357,13 @@ theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_setIntegral
   exact TauCeti.MeasureTheory.le_setIntegral_of_ofReal_le_withDensity measurableSet_ball hS
     ((hint _).mono_set inter_subset_right) (fun y hy ↦ hg0 _ y hy.2) hn
 
-/-- **Convergence off finitely many bubbling points on a countable union of windows, read back in
-a compact space.** As
-`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_setIntegral_le`, for maps
-`uₙ` continuous on `S` with values in a compact space `M`, read through a continuous injection
-`e : M → α` on the windows. The limit is read back in `M`: it is continuous on `S \ Z`, and the
-maps converge to it locally uniformly after applying `e` and pointwise in `M`. -/
+/-- *Convergence off finitely many bubbling points on a countable union of windows, read back in a
+compact space.* As
+{name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_setIntegral_le`, for
+maps $`u_n` continuous on {lean}`S` with values in a compact space {lean}`M`, read through a
+continuous injection $`e : M \to \alpha` on the windows. The limit is read back in {lean}`M`: it is
+continuous on $`S \setminus Z`, and the maps converge to it locally uniformly after applying
+{lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_finset_iUnion_of_setIntegral_le
     {M : Type*} [TopologicalSpace M] [CompactSpace M] {ι : Type*} [Countable ι]
     {U : ι → Set X} (hU : ∀ i, IsOpen (U i)) {S : Set X} (hUS : ⋃ i, U i = S)
@@ -378,10 +396,10 @@ open Metric
 
 variable {α : Type*} [UniformSpace α]
 
-/-- The diagonal step of `exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`: if on
-the unit disc about every integer point `c = (m, n)` every subsequence has a further subsequence
-with the conclusions of a window, then one subsequence `φ` has these conclusions eventually along
-`φ` on every such disc. -/
+/-- The diagonal step of {forward}`exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic`:
+if on the unit disc about every integer point $`c = (m, n)` every subsequence has a further
+subsequence with the conclusions of a window, then one subsequence $`\varphi` has these conclusions
+eventually along $`\varphi` on every such disc. -/
 private theorem exists_subseq_forall_ball_add_int {F : ℕ → ℝ × ℝ → α} {f g : ℕ → ℝ × ℝ → ℝ}
     {δ : ℝ}
     (hwin : ∀ (m : ℤ × ℤ) ⦃ψ : ℕ → ℕ⦄, StrictMono ψ → ∃ φ : ℕ → ℕ, StrictMono φ ∧
@@ -419,19 +437,21 @@ private theorem exists_subseq_forall_ball_add_int {F : ℕ → ℝ × ℝ → α
   refine ⟨φ, hφ, fun m ↦ ?_⟩
   simpa only [P, Equiv.apply_symm_apply] using hP (e.symm m)
 
-/-- **Convergence off finitely many bubbling points on the cylinder.** Let `Fₖ : ℝ × ℝ → α` and
-nonnegative densities `fₖ` be of period one in the second variable, with `fₖ` integrable over the
-strip `ℝ × [0, 1)` and `∫_{ℝ × [0, 1)} fₖ ≤ E`, and let `gₖ` be continuous. Let `δ > 0`, and
-suppose that for the unit disc about every integer point `c = (m, n)` and every subsequence `ψ`
-there are a further subsequence `ψ ∘ φ`, a finite set `Zc` in the unit disc and a map `vc` such
-that, along `ψ ∘ φ`, every disc about a point of `Zc + c` eventually carries `∫ f ≥ δ`, the
-`gₖ` are bounded on every compact subset of the disc off `Zc + c`, and `Fₖ → vc` locally
-uniformly on the disc off `Zc + c`.
+/-- *Convergence off finitely many bubbling points on the cylinder.* Let
+$`F_k : \mathbb{R} \times \mathbb{R} \to \alpha` and nonnegative densities $`f_k` be of period one
+in the second variable, with $`f_k` integrable over the strip $`\mathbb{R} \times [0, 1)` and
+$`\int_{\mathbb{R} \times [0, 1)} f_k \le E`, and let $`g_k` be continuous. Let $`\delta > 0`, and
+suppose that for the unit disc about every integer point $`c = (m, n)` and every subsequence $`\psi`
+there are a further subsequence $`\psi \circ \varphi`, a finite set $`Zc` in the unit disc and a map
+$`vc` such that, along $`\psi \circ \varphi`, every disc about a point of $`Zc + c` eventually
+carries $`\int f \ge \delta`, the $`g_k` are bounded on every compact subset of the disc off
+$`Zc + c`, and $`F_k \to vc` locally uniformly on the disc off $`Zc + c`.
 
-Then there are a subsequence `φ`, a finite set `Z` in the strip with `#Z * δ ≤ 2E`, and a map `v`
-of period one in the second variable such that, along `φ`, every disc about a point of `Z`
-eventually carries `∫ f ≥ δ`, the `gₖ` are bounded on every compact set disjoint from the
-translates `Z + (0, n)`, and `Fₖ → v` locally uniformly off these translates. -/
+Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip with
+$`\#Z \cdot \delta \le 2E`, and a map $`v` of period one in the second variable such that, along
+$`\varphi`, every disc about a point of $`Z` eventually carries $`\int f \ge \delta`, the $`g_k` are
+bounded on every compact set disjoint from the translates $`Z + (0, n)`, and $`F_k \to v` locally
+uniformly off these translates. -/
 theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic [T2Space α] [Nonempty α]
     {F : ℕ → ℝ × ℝ → α} {f g : ℕ → ℝ × ℝ → ℝ} {δ E : ℝ} (hδ : 0 < δ)
     (hf0 : ∀ k y, 0 ≤ f k y) (hf : ∀ k s t, f k (s, t + 1) = f k (s, t))
@@ -505,8 +525,8 @@ theorem exists_tendstoLocallyUniformlyOn_subseq_off_finset_of_periodic [T2Space 
     exact ((tendstoLocallyUniformlyOn_iUnion_limUnder hGopen hlim).mono fun y hy ↦
       mem_iUnion.2 (hcover y (hgood hy))).comp_tendsto tendsto_map
 
-/-- The complement `{y | (y.1, fract y.2) ∉ Z}` of the translates `Z + (0, n)` of a finite set `Z`
-is open. -/
+/-- The complement $`\{y \mid (y_1, \operatorname{fract}(y_2)) \notin Z\}` of the translates
+$`Z + (0, n)` of a finite set {lean}`Z` is open. -/
 theorem isOpen_setOf_fract_snd_notMem (Z : Finset (ℝ × ℝ)) :
     IsOpen {y : ℝ × ℝ | (y.1, Int.fract y.2) ∉ Z} := by
   -- The points with `(y.1, fract y.2) = z` lie on a vertical line and differ from `z` by integers
@@ -535,16 +555,18 @@ theorem isOpen_setOf_fract_snd_notMem (Z : Finset (ℝ × ℝ)) :
   rw [h]
   exact isOpen_biInter_finset fun z _ ↦ (hz z).isOpen_compl
 
-/-- The translates `Z + (0, n)` of a finite set `Z` lie in a band `|s| ≤ a` of the strip: off it,
-`y` is not a translate of a point of `Z`. -/
+/-- The translates $`Z + (0, n)` of a finite set {lean}`Z` lie in a band $`|s| \le a` of the strip:
+off it, $`y` is not a translate of a point of {lean}`Z`. -/
 theorem exists_forall_lt_abs_fst_notMem (Z : Finset (ℝ × ℝ)) :
     ∃ a, ∀ y : ℝ × ℝ, a < |y.1| → (y.1, Int.fract y.2) ∉ Z :=
   ⟨∑ z ∈ Z, |z.1|, fun y hy hyZ ↦ hy.not_ge (Finset.single_le_sum (f := fun z : ℝ × ℝ ↦ |z.1|)
     (a := (y.1, Int.fract y.2)) (fun _ _ ↦ abs_nonneg _) hyZ)⟩
 
-/-- The point reflection `y ↦ -y` carries the complement of the translates of the reflected set
-`Z' = {(-s, fract (-t)) | (s, t) ∈ Z}` into the complement of the translates `Z + (0, n)` of `Z`:
-the reflection maps translates of points of `Z'` to translates of points of `Z`. -/
+/-- The point reflection $`y \mapsto -y` carries the complement of the translates of the reflected
+set $`Z' = \{(-s, \operatorname{fract}(-t)) \mid (s, t) \in Z\}` into the complement of the
+translates $`Z + (0, n)` of {lean}`Z`: the reflection maps translates of points of $`Z'` to
+translates of points of {lean}`Z`.
+-/
 theorem neg_mem_setOf_fract_snd_notMem {Z : Finset (ℝ × ℝ)} {y : ℝ × ℝ}
     (hy : y ∈ {y : ℝ × ℝ | (y.1, Int.fract y.2) ∉ Z.image fun z ↦ (-z.1, Int.fract (-z.2))}) :
     -y ∈ {y : ℝ × ℝ | (y.1, Int.fract y.2) ∉ Z} := fun h ↦ hy <| Finset.mem_image.2
@@ -554,9 +576,9 @@ theorem neg_mem_setOf_fract_snd_notMem {Z : Finset (ℝ × ℝ)} {y : ℝ × ℝ
     rw [zero_sub, zero_sub, neg_neg] at ht
     simp only [Prod.fst_neg, Prod.snd_neg, neg_neg, ht]⟩
 
-/-- If maps `wₙ` converge to `v` at every point off the translates `Z + (0, n)` of a finite set
-`Z`, then eventually along any filter `l'` on `ℝ` that eventually avoids each point, such as `atTop`
-or `atBot`, they converge to `v` at `(s, 0)`. -/
+/-- If maps $`w_n` converge to {lean}`v` at every point off the translates $`Z + (0, n)` of a finite
+set {lean}`Z`, then eventually along any filter {lean}`l'` on $`\mathbb{R}` that eventually avoids
+each point, such as {name}`atTop` or {name}`atBot`, they converge to {lean}`v` at $`(s, 0)`. -/
 theorem eventually_tendsto_of_forall_fract_snd_notMem {X ι : Type*} [TopologicalSpace X]
     {l : Filter ι} {w : ι → ℝ × ℝ → X} {v : ℝ × ℝ → X} {Z : Finset (ℝ × ℝ)}
     (h : ∀ z ∈ {y : ℝ × ℝ | (y.1, Int.fract y.2) ∉ Z}, Tendsto (fun n ↦ w n z) l (𝓝 (v z)))
@@ -565,10 +587,10 @@ theorem eventually_tendsto_of_forall_fract_snd_notMem {X ι : Type*} [Topologica
   filter_upwards [(Finset.eventually_all Z).2 fun z _ ↦ hl' z.1] with s hs
   exact h _ fun hz ↦ hs _ hz rfl
 
-/-- Two limits `v` and `v'` in a Hausdorff space of the same maps `wₙ`, at every point off the
-translates `Z + (0, n)` and `Z' + (0, n)` of two finite sets, agree on every circle `{s} × ℝ`,
-eventually along any filter `l'` on `ℝ` that eventually avoids each point, such as `atTop` or
-`atBot`. -/
+/-- Two limits {lean}`v` and {lean}`v'` in a Hausdorff space of the same maps $`w_n`, at every point
+off the translates $`Z + (0, n)` and $`Z' + (0, n)` of two finite sets, agree on every circle
+$`\{s\} \times \mathbb{R}`, eventually along any filter {lean}`l'` on $`\mathbb{R}` that eventually
+avoids each point, such as {name}`atTop` or {name}`atBot`. -/
 theorem eventually_forall_eq_of_forall_fract_snd_notMem {X ι : Type*} [TopologicalSpace X]
     [T2Space X] {l : Filter ι} [l.NeBot] {w : ι → ℝ × ℝ → X} {v v' : ℝ × ℝ → X}
     {Z Z' : Finset (ℝ × ℝ)}
@@ -580,12 +602,13 @@ theorem eventually_forall_eq_of_forall_fract_snd_notMem {X ι : Type*} [Topologi
   exact tendsto_nhds_unique (h' _ fun hz ↦ hs _ (Finset.mem_union_right _ hz) rfl)
     (h _ fun hz ↦ hs _ (Finset.mem_union_left _ hz) rfl)
 
-/-- **A loop pinned by every limit far out along the end is the end loop of a limit.** Let a loop
-`γ₀` be pinned by every map `g` approximated by the `wₙ` at `t = 0` far out along `s → ∞`,
-measured through `e`: `γ₀ = x` whenever `x` satisfies `P` and the loops of `g` converge at `t = 0`
-to `x 0` through `e`. If the `wₙ` converge pointwise to `v` off the translates `Z + (0, n)` of a
-finite set `Z`, and the loops of `v` converge at `t = 0` to `y 0` as `s → ∞`, with `P y`, then
-`γ₀ = y`. -/
+/-- *A loop pinned by every limit far out along the end is the end loop of a limit.* Let a loop
+{lean}`γ₀` be pinned by every map $`g` approximated by the $`w_n` at $`t = 0` far out along
+$`s \to \infty`, measured through {lean}`e`: $`\gamma_0 = x` whenever $`x` satisfies {lean}`P` and
+the loops of $`g` converge at $`t = 0` to $`x(0)` through {lean}`e`. If the $`w_n` converge
+pointwise to {lean}`v` off the translates $`Z + (0, n)` of a finite set {lean}`Z`, and the loops of
+{lean}`v` converge at $`t = 0` to {lean}`y 0` as $`s \to \infty`, with {lean}`P y`, then
+$`\gamma_0 = y`. -/
 theorem eq_of_forall_fract_snd_notMem_tendsto {X F : Type*} [TopologicalSpace X]
     [TopologicalSpace F] {e : X → F} (he : Continuous e) {P : (ℝ → X) → Prop} {γ₀ y : ℝ → X}
     {w : ℕ → ℝ × ℝ → X} {Z : Finset (ℝ × ℝ)} {v : ℝ × ℝ → X}
@@ -597,11 +620,12 @@ theorem eq_of_forall_fract_snd_notMem_tendsto {X F : Type*} [TopologicalSpace X]
   hbase ((eventually_tendsto_of_forall_fract_snd_notMem hw fun _ ↦ eventually_ne_atTop _).mono
     fun _ h ↦ (he.tendsto _).comp h) hy ((he.tendsto _).comp hvy)
 
-/-- **A loop pinned by every limit far out along the reflected end is the reversed end loop of a
-limit.** The form of `eq_of_forall_fract_snd_notMem_tendsto` for the end `s → -∞` read in the
-reflected coordinates `w ↦ -w`: if `γ₀` is pinned by every map approximated by the reflected maps
-`w ↦ wₙ(-w)` far out along `s → ∞`, the loops of the limit `v` converge at `t = 0` to `y 0` as
-`s → -∞`, and the reversed loop `t ↦ y (-t)` satisfies `P`, then `γ₀ = fun t ↦ y (-t)`. -/
+/-- *A loop pinned by every limit far out along the reflected end is the reversed end loop of a
+limit.* The form of {name}`eq_of_forall_fract_snd_notMem_tendsto` for the end $`s \to -\infty` read
+in the reflected coordinates $`w \mapsto -w`: if {lean}`γ₀` is pinned by every map approximated by
+the reflected maps $`w \mapsto w_n(-w)` far out along $`s \to \infty`, the loops of the limit
+{lean}`v` converge at $`t = 0` to {lean}`y 0` as $`s \to -\infty`, and the reversed loop
+$`t \mapsto y (-t)` satisfies {lean}`P`, then {lean}`γ₀ = fun t ↦ y (-t)`. -/
 theorem eq_comp_neg_of_forall_fract_snd_notMem_tendsto {X F : Type*} [TopologicalSpace X]
     [TopologicalSpace F] {e : X → F} (he : Continuous e) {P : (ℝ → X) → Prop} {γ₀ y : ℝ → X}
     {w : ℕ → ℝ × ℝ → X} {Z : Finset (ℝ × ℝ)} {v : ℝ × ℝ → X}
@@ -619,9 +643,10 @@ theorem eq_comp_neg_of_forall_fract_snd_notMem_tendsto {X F : Type*} [Topologica
     (by simpa only [Prod.neg_mk, neg_zero, Function.comp_def] using
       (he.tendsto _).comp (hvy.comp tendsto_neg_atTop_atBot))
 
-/-- A band `ℝ × (a, a + 1)` with `a ∈ (-1, 0)`, and a translate `τ z = z + (0, n)` of every point
-`z` of a finite set `Z` in the strip `ℝ × [0, 1)` into it, such that the translates of `Z` in the
-band are the points `τ z`. -/
+/-- A band $`\mathbb{R} \times (a, a + 1)` with $`a \in (-1, 0)`, and a translate
+$`\tau z = z + (0, n)` of every point $`z` of a finite set {lean}`Z` in the strip
+$`\mathbb{R} \times [0, 1)` into it, such that the translates of {lean}`Z` in the band are the
+points $`\tau z`. -/
 private lemma exists_Ioo_translate_of_subset_strip {Z : Finset (ℝ × ℝ)}
     (hZ : (Z : Set (ℝ × ℝ)) ⊆ univ ×ˢ Ico 0 1) :
     ∃ a ∈ Ioo (-1 : ℝ) 0, ∃ τ : ℝ × ℝ → ℝ × ℝ,
@@ -660,8 +685,8 @@ private lemma exists_Ioo_translate_of_subset_strip {Z : Finset (ℝ × ℝ)}
         Int.fract_eq_iff.2 ⟨by linarith, by linarith, -1, by push_cast; ring⟩
       simp [hf, not_lt.2 hy₁.le]
 
-/-- A function of period one in the second variable has the same integral over balls about `z`
-and about `(z.1, z.2 + -1)`. -/
+/-- A function of period one in the second variable has the same integral over balls about {lean}`z`
+and about {lean}`(z.1, z.2 + -1)`. -/
 private lemma setIntegral_ball_eq_of_or {g : ℝ × ℝ → ℝ} (hg : ∀ s t, g (s, t + 1) = g (s, t))
     {z w : ℝ × ℝ} (hw : w = z ∨ w = (z.1, z.2 + -1)) (r : ℝ) :
     ∫ y in ball w r, g y = ∫ y in ball z r, g y := by
@@ -670,14 +695,16 @@ private lemma setIntegral_ball_eq_of_or {g : ℝ × ℝ → ℝ} (hg : ∀ s t, 
   · exact setIntegral_ball_add_of_periodic (μ := volume) (fun s t ↦ by
       simpa only [neg_add_cancel_right] using (hg s (t + -1)).symm) z.1 z.2 r
 
-/-- **The energy of the limit and of the bubbling points on the cylinder.** Let `eₖ ≥ 0` and `f`
-be of period one in the second variable, with `eₖ` integrable over the strip `ℝ × [0, 1)` and
-`∫_{ℝ × [0, 1)} eₖ ≤ E`. Let `Z` be a finite set in the strip, at whose points energy at least `δ`
-concentrates, and suppose that `eₖ → f` locally uniformly off the translates `Z + (0, n)`. Then `f`
-is integrable over the strip, and along a subsequence `ψ` every point `z ∈ Z` carries a mass
-`m z ≥ δ`: for every small `ε > 0` the integral of `e_{ψ n}` over the disc `B_ε(z)` converges to
-`m z` plus the integral of `f` over the punctured disc. The integral of `f` over the strip and the
-masses together are at most `E`, so nothing is created in the limit. -/
+/-- *The energy of the limit and of the bubbling points on the cylinder.* Let $`e_k \ge 0` and
+{lean}`f` be of period one in the second variable, with $`e_k` integrable over the strip
+$`\mathbb{R} \times [0, 1)` and $`\int_{\mathbb{R} \times [0, 1)} e_k \le E`. Let {lean}`Z` be a
+finite set in the strip, at whose points energy at least {lean}`δ` concentrates, and suppose that
+$`e_k \to f` locally uniformly off the translates $`Z + (0, n)`. Then {lean}`f` is integrable over
+the strip, and along a subsequence $`\psi` every point $`z \in Z` carries a mass $`m z \ge \delta`:
+for every small $`\varepsilon > 0` the integral of $`e_{\psi n}` over the disc $`B_{\varepsilon}(z)`
+converges to $`m(z)` plus the integral of {lean}`f` over the punctured disc. The integral of
+{lean}`f` over the strip and the masses together are at most {lean}`E`, so nothing is created in the
+limit. -/
 theorem exists_strictMono_tendsto_setIntegral_ball_and_setIntegral_add_sum_le_of_periodic
     {e : ℕ → ℝ × ℝ → ℝ} {f : ℝ × ℝ → ℝ} {Z : Finset (ℝ × ℝ)} {δ E : ℝ}
     (hZ : (Z : Set (ℝ × ℝ)) ⊆ univ ×ˢ Ico 0 1) (he0 : ∀ k y, 0 ≤ e k y)

@@ -7,34 +7,43 @@ module
 
 public import Mathlib.MeasureTheory.Group.Prod
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right invariant Haar measures
 
-On a second countable locally compact group whose left Haar measure `μ` is also right invariant,
-every s-finite right invariant measure is a multiple of `μ`
-(`MeasureTheory.Measure.exists_eq_smul_of_isMulRightInvariant`). On any measurable group, an
-s-finite measure that is left and right invariant, such as this `μ`, is invariant under inversion
-(`MeasureTheory.Measure.isInvInvariant_of_isMulRightInvariant`), and every s-finite left invariant
-measure `η` satisfies `η K • μ = μ K • η.inv` and `η K • μ = μ K • η` for each set `K`
-(`MeasureTheory.Measure.measure_smul_eq_smul_inv`,
-`MeasureTheory.Measure.measure_smul_eq_smul`), by the computation
-`MeasureTheory.measure_mul_lintegral_eq` of Halmos. Mathlib's uniqueness
-theorem for Haar measures on second countable groups (`MeasureTheory.Measure.haarMeasure_unique`)
-asks for a σ-finite left invariant measure; the first statement weakens σ-finiteness to
-s-finiteness and is about right invariant measures.
+On a second countable locally compact group whose left Haar measure $`\mu` is also right invariant,
+every s-finite right invariant measure is a multiple of $`\mu`
+({forward}`MeasureTheory.Measure.exists_eq_smul_of_isMulRightInvariant`). On any measurable group,
+an s-finite measure that is left and right invariant, such as this $`\mu`, is invariant under
+inversion ({forward}`MeasureTheory.Measure.isInvInvariant_of_isMulRightInvariant`), and every
+s-finite left invariant measure $`\eta` satisfies $`\eta K \cdot \mu = \mu K \cdot \eta^{-1}` and
+$`\eta K \cdot \mu = \mu K \cdot \eta` for each set $`K`
+({forward}`MeasureTheory.Measure.measure_smul_eq_smul_inv`,
+{forward}`MeasureTheory.Measure.measure_smul_eq_smul`), by the computation
+{name}`MeasureTheory.measure_mul_lintegral_eq` of Halmos. Mathlib's uniqueness theorem for Haar
+measures on second countable groups ({name}`MeasureTheory.Measure.haarMeasure_unique`) asks for a
+σ-finite left invariant measure; the first statement weakens σ-finiteness to s-finiteness and is
+about right invariant measures.
 
 ## References
 
-The first statement and its proof are adapted from grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-`src/Lib/Adelic/QuotientMeasure/Basic.lean` (`New.exists_eq_smul_haar`). The second statement
-generalises the instance there for `IsInvInvariant` of a right invariant Haar measure, with a
-different proof. The comparisons with `η` are adapted from
-`New.measure_smul_map_restrict_eq_smul_inv` in `src/Lib/General/Measure/HaarModulus.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), which states the first for a restricted
-pushforward.
+The first statement and its proof are adapted from grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic PBC), [src/Lib/Adelic/QuotientMeasure/Basic.lean][Basic]
+([New.exists\_eq\_smul\_haar][Basic-637]). The second statement generalises the instance there for
+{name}`MeasureTheory.Measure.IsInvInvariant` of a right invariant Haar measure, with a different
+proof. The comparisons with $`\eta` are adapted from the source's lemma comparing a restricted
+pushforward with the inverse measure in [src/Lib/General/Measure/HaarModulus.lean][HaarModulus] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), which states the first for a restricted pushforward.
+
+[Basic]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/QuotientMeasure/Basic.lean
+[Basic-637]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/QuotientMeasure/Basic.lean#L637
+[HaarModulus]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/General/Measure/HaarModulus.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -51,12 +60,13 @@ variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [Measura
   (η ν : Measure G) [SFinite η] [η.IsMulLeftInvariant] [SFinite ν] [ν.IsMulLeftInvariant]
   [ν.IsMulRightInvariant]
 
-/-- Let `η` be an s-finite left invariant measure and `ν` an s-finite left and right invariant
-measure on a group, and `K` any set. Then `η K • ν = ν K • η.inv`, where `η.inv` is the image of
-`η` under inversion. -/
-@[to_additive measure_smul_eq_smul_neg /-- Let `η` be an s-finite left invariant measure and `ν`
-an s-finite left and right invariant measure on an additive group, and `K` any set. Then
-`η K • ν = ν K • η.neg`, where `η.neg` is the image of `η` under negation. -/]
+/-- Let {lean}`η` be an s-finite left invariant measure and {lean}`ν` an s-finite left and right
+invariant measure on a group, and {lean}`K` any set. Then {lean}`η K • ν = ν K • η.inv`, where
+{lean}`η.inv` is the image of {lean}`η` under inversion. -/
+@[to_additive measure_smul_eq_smul_neg /-- Let {lean}`η` be an s-finite left invariant measure and
+{lean}`ν` an s-finite left and right invariant measure on an additive group, and {lean}`K` any set.
+Then {lean}`η K • ν = ν K • η.neg`, where {lean}`η.neg` is the image of {lean}`η` under negation.
+-/]
 theorem measure_smul_eq_smul_inv (K : Set G) : η K • ν = ν K • η.inv := by
   -- Pass to a measurable superset `T` of `K` with the same masses, then run Halmos'
   -- computation, in which right invariance of `ν` makes the weight constant.
@@ -92,11 +102,11 @@ theorem isInvInvariant_of_isMulRightInvariant : ν.IsInvInvariant := by
     exact h h'.symm
   · exact (ENNReal.mul_right_inj h0 htop).1 (key s)
 
-/-- Let `η` be an s-finite left invariant measure and `ν` an s-finite left and right invariant
-measure on a group, and `K` any set. Then `η K • ν = ν K • η`. -/
-@[to_additive addMeasure_smul_eq_smul /-- Let `η` be an s-finite left
-invariant measure and `ν` an s-finite left and right invariant measure on an additive group, and
-`K` any set. Then `η K • ν = ν K • η`. -/]
+/-- Let {lean}`η` be an s-finite left invariant measure and {lean}`ν` an s-finite left and right
+invariant measure on a group, and {lean}`K` any set. Then {lean}`η K • ν = ν K • η`. -/
+@[to_additive addMeasure_smul_eq_smul /-- Let {lean}`η` be an s-finite left invariant measure and
+{lean}`ν` an s-finite left and right invariant measure on an additive group, and {lean}`K` any set.
+Then {lean}`η K • ν = ν K • η`. -/]
 theorem measure_smul_eq_smul (K : Set G) : η K • ν = ν K • η := by
   -- `ν` is inversion invariant; evaluate `measure_smul_eq_smul_inv` on inverses.
   have h_eq := measure_smul_eq_smul_inv η ν K
@@ -110,8 +120,8 @@ end Comparison
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure]
 
-/-- On a group with a right invariant left Haar measure `μ`, every s-finite right invariant measure
-is `d • μ` for some `d ∈ [0, ∞]`. -/
+/-- On a group with a right invariant left Haar measure {lean}`μ`, every s-finite right invariant
+measure is $`d \cdot \mu` for some $`d \in [0, \infty]`. -/
 theorem exists_eq_smul_of_isMulRightInvariant [SecondCountableTopology G] [μ.IsMulRightInvariant]
     {ν : Measure G} [SFinite ν] [ν.IsMulRightInvariant] : ∃ d : ℝ≥0∞, ν = d • μ := by
   -- Compare `ν.inv` with `μ` on a set `V` of finite positive measure.

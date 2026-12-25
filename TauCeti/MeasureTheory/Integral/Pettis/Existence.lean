@@ -13,45 +13,49 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Function.Lp.ScalarEvaluation
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.AEScalarTests
 import TauCeti.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Pettis integrals
 
-Let `f : S → X` be weakly integrable (`TauCeti.WeaklyIntegrable`): `s ↦ x' (f s)` is integrable
-for every continuous linear functional `x'` on the real or complex normed space `X`. Then
-`x' ↦ ∫ x' ∘ f` is a bounded functional on the dual, an element of the bidual (bounded by the
-closed graph theorem, through `TauCeti.scalarEvalLp`). The function is Pettis integrable
-(`TauCeti.PettisIntegrable`) when, for every measurable set `A`, there is a vector `x ∈ X` with
-`x' x = ∫_A x' ∘ f` for every `x'`, that is, when these elements of the bidual lie in the
-canonical copy of `X`. In a reflexive space every element of the bidual comes from `X`, so weak
-integrability alone suffices; this criterion is in
-`TauCeti.MeasureTheory.Integral.Pettis.Reflexive`
-(`TauCeti.pettisIntegrable_of_surjective_inclusionInDoubleDual`).
+Let $`f : S \to X` be weakly integrable ({name}`TauCeti.WeaklyIntegrable`): $`s \mapsto x'(f(s))` is
+integrable for every continuous linear functional $`x'` on the real or complex normed space $`X`.
+Then $`x' \mapsto \int x' \circ f` is a bounded functional on the dual, an element of the bidual
+(bounded by the closed graph theorem, through {name}`TauCeti.scalarEvalLp`). The function is Pettis
+integrable ({name}`TauCeti.PettisIntegrable`) when, for every measurable set $`A`, there is a vector
+$`x \in X` with $`x' x = \int_A x' \circ f` for every $`x'`, that is, when these elements of the
+bidual lie in the canonical copy of $`X`. In a reflexive space every element of the bidual comes
+from $`X`, so weak integrability alone suffices; this criterion is in
+{module -checked}`TauCeti.MeasureTheory.Integral.Pettis.Reflexive`
+({name (scope := "TauCeti.MeasureTheory.Integral.Pettis.Reflexive")}`TauCeti.pettisIntegrable_of_surjective_inclusionInDoubleDual`).
 
-This file gives the criterion for spaces without `c₀`. Suppose every series in `X` whose finite
-subsums are uniformly bounded is summable. By the Bessaga–Pełczyński theorem this holds exactly
-for the Banach spaces containing no closed subspace isomorphic to `c₀`. Then an almost everywhere
+This file gives the criterion for spaces without $`c_0`. Suppose every series in $`X` whose finite
+subsums are uniformly bounded is summable. By the Bessaga–Pełczyński theorem this holds exactly for
+the Banach spaces containing no closed subspace isomorphic to $`c_0`. Then an almost everywhere
 strongly measurable weakly integrable function is Pettis integrable
-(`TauCeti.pettisIntegrable_of_forall_summable_of_bounded_subsums`). For a Banach space the
-hypothesis can be stated directly as the absence of `c₀`: no bounded-below continuous linear map
-`C₀(ℕ, 𝕜) →L[𝕜] X` (`TauCeti.pettisIntegrable_of_forall_not_antilipschitzWith`).
+({forward}`TauCeti.pettisIntegrable_of_forall_summable_of_bounded_subsums`). For a Banach space the
+hypothesis can be stated directly as the absence of $`c_0`: no bounded-below continuous linear map
+from $`C_0(\mathbb{N}, \Bbbk)` to $`X`
+({forward}`TauCeti.pettisIntegrable_of_forall_not_antilipschitzWith`).
 
-For this criterion, the scalar tests give `f` a measurable support on which the measure is
-σ-finite. Cutting this support into countably many disjoint pieces of finite measure on which `f`
-is bounded, `f` is Bochner integrable on each piece. The Bochner integrals `yₙ` over the pieces
-have finite subsums bounded by the norm of the scalar-evaluation operator `x' ↦ [x' ∘ f]` into
-`L¹`, so `∑ yₙ` converges, and by countable additivity of the scalar integrals its sum is the
-Pettis integral. The criterion does not assume completeness of `X`: a space in which every
+For this criterion, the scalar tests give $`f` a measurable support on which the measure is
+σ-finite. Cutting this support into countably many disjoint pieces of finite measure on which $`f`
+is bounded, $`f` is Bochner integrable on each piece. The Bochner integrals $`y_n` over the pieces
+have finite subsums bounded by the norm of the scalar-evaluation operator $`x' \mapsto [x' \circ f]`
+into $`L^1`, so $`\sum y_n` converges, and by countable additivity of the scalar integrals its sum
+is the Pettis integral. The criterion does not assume completeness of $`X`: a space in which every
 absolutely summable series is summable is complete.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §1.2.c, pp. 34–36.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter II, §3.
 * C. Bessaga and A. Pełczyński, On bases and unconditional convergence of series in Banach
-  spaces, *Studia Math.* 17 (1958), 151–164.
+  spaces, _Studia Math._ 17 (1958), 151–164.
 -/
 
 public section
@@ -66,9 +70,9 @@ variable {S 𝕜 X : Type*} [MeasurableSpace S] {μ : Measure S} [RCLike 𝕜]
 
 section Series
 
-/-- The whole-space step of the criterion for spaces without `c₀`: if every series in `X` whose
-finite subsums are uniformly bounded is summable, an almost everywhere strongly measurable weakly
-integrable `f` has a weak integral in `X`. -/
+/-- The whole-space step of the criterion for spaces without $`c_0`: if every series in {lean}`X`
+whose finite subsums are uniformly bounded is summable, an almost everywhere strongly measurable
+weakly integrable {lean}`f` has a weak integral in {lean}`X`. -/
 private theorem exists_forall_strongDual_apply_eq_integral_of_forall_summable_of_bounded_subsums
     (hX : ∀ x : ℕ → X, (∃ C, ∀ s : Finset ℕ, ‖∑ n ∈ s, x n‖ ≤ C) → Summable x)
     (hfm : AEStronglyMeasurable f μ) (hf : WeaklyIntegrable 𝕜 f μ) :
@@ -112,10 +116,10 @@ private theorem exists_forall_strongDual_apply_eq_integral_of_forall_summable_of
   filter_upwards [(ae_restrict_iff' (MeasurableSet.iUnion hDm).compl).1 hfD] with a ha haD
   rw [ha haD, Pi.zero_apply, map_zero]
 
-/-- **A criterion of Pettis for spaces without `c₀`.** Suppose every series in `X` whose finite
-subsums are uniformly bounded is summable; by the Bessaga–Pełczyński theorem these are the Banach
-spaces with no closed subspace isomorphic to `c₀`. Then every almost everywhere strongly
-measurable, weakly integrable `f : S → X` is Pettis integrable. -/
+/-- *A criterion of Pettis for spaces without $`c_0`.* Suppose every series in {lean}`X` whose
+finite subsums are uniformly bounded is summable; by the Bessaga–Pełczyński theorem these are the
+Banach spaces with no closed subspace isomorphic to $`c_0`. Then every almost everywhere strongly
+measurable, weakly integrable $`f : S \to X` is Pettis integrable. -/
 theorem pettisIntegrable_of_forall_summable_of_bounded_subsums
     (hX : ∀ x : ℕ → X, (∃ C, ∀ s : Finset ℕ, ‖∑ n ∈ s, x n‖ ≤ C) → Summable x)
     (hfm : AEStronglyMeasurable f μ) (hf : WeaklyIntegrable 𝕜 f μ) : PettisIntegrable 𝕜 f μ :=
@@ -123,10 +127,10 @@ theorem pettisIntegrable_of_forall_summable_of_bounded_subsums
     exists_forall_strongDual_apply_eq_integral_of_forall_summable_of_bounded_subsums hX
       hfm.restrict (hf.restrict A)⟩
 
-/-- **Pettis integrability in Banach spaces without `c₀`.** If a real or complex Banach space `X`
-contains no copy of `c₀`, that is admits no bounded-below continuous linear map from `C₀(ℕ, 𝕜)`,
-then every almost everywhere strongly measurable, weakly integrable `f : S → X` is Pettis
-integrable. -/
+/-- *Pettis integrability in Banach spaces without $`c_0`.* If a real or complex Banach space
+{lean}`X` contains no copy of $`c_0`, that is admits no bounded-below continuous linear map from
+$`C_0(\mathbb{N}, \mathbb{k})`, then every almost everywhere strongly measurable, weakly integrable
+$`f : S \to X` is Pettis integrable. -/
 theorem pettisIntegrable_of_forall_not_antilipschitzWith
     [CompleteSpace X] (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hfm : AEStronglyMeasurable f μ) (hf : WeaklyIntegrable 𝕜 f μ) : PettisIntegrable 𝕜 f μ :=

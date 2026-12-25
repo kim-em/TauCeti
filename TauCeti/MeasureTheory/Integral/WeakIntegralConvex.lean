@@ -13,42 +13,47 @@ import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.AEScalarTests
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak integrals in closed convex sets
 
-Let `f : α → X` be a function into a real or complex normed space whose scalar evaluations
-`a ↦ ℓ (f a)`, for continuous linear functionals `ℓ`, are integrable. A vector `x ∈ X` is a *weak
-integral* of `f` when `ℓ x = ∫ a, ℓ (f a) ∂μ` for every `ℓ`. This file proves the two convexity
-statements about weak integrals that need only scalar tests, so that both the Bochner integral
-(`TauCeti.MeasureTheory.Integral.Bochner.ConvexDetection`) and the Pettis integral
-(`TauCeti.MeasureTheory.Integral.Pettis.Convex`) can build on them.
+Let $`f : \alpha \to X` be a function into a real or complex normed space whose scalar evaluations
+$`a \mapsto \ell(f(a))`, for continuous linear functionals $`\mathcal{l}`, are integrable. A vector
+$`x \in X` is a *weak integral* of $`f` when $`\ell(x) = \int \ell(f(a)) \, d\mu(a)` for every
+$`\mathcal{l}`. This file proves the two convexity statements about weak integrals that need only
+scalar tests, so that both the Bochner integral
+({module -checked}`TauCeti.MeasureTheory.Integral.Bochner.ConvexDetection`) and the Pettis integral
+({module -checked}`TauCeti.MeasureTheory.Integral.Pettis.Convex`) can build on them.
 
-* If `μ` is a probability measure and `f` takes values almost everywhere in a closed convex set
-  `C`, every weak integral of `f` lies in `C`
-  (`Convex.mem_of_forall_strongDual_apply_eq_integral`), and similarly for weak averages over a
-  finite nonzero measure or over a set of finite positive measure. Neither measurability of `f`
-  nor completeness of `X` is needed.
-* **Convex detection:** on a semifinite measure space, an a.e. strongly measurable, weakly
-  integrable `f` takes values almost everywhere in a closed convex set `C` as soon as, on every
-  measurable set of finite positive measure, `f` has a weak average in `C`
-  (`TauCeti.ae_mem_of_weak_set_averages`). On an arbitrary measure space the same holds when
-  `0 ∈ C` (`TauCeti.ae_mem_of_weak_set_averages_of_zero_mem`): the scalar tests make `f` vanish
-  almost everywhere off a set on which the measure is σ-finite, hence semifinite.
+* If $`\mu` is a probability measure and $`f` takes values almost everywhere in a closed convex set
+  $`C`, every weak integral of $`f` lies in $`C`
+  ({forward}`Convex.mem_of_forall_strongDual_apply_eq_integral`), and similarly for weak averages
+  over a finite nonzero measure or over a set of finite positive measure. Neither measurability of
+  $`f` nor completeness of $`X` is needed.
+* *Convex detection:* on a semifinite measure space, an a.e. strongly measurable, weakly integrable
+  $`f` takes values almost everywhere in a closed convex set $`C` as soon as, on every measurable
+  set of finite positive measure, $`f` has a weak average in $`C`
+  ({forward}`TauCeti.ae_mem_of_weak_set_averages`). On an arbitrary measure space the same holds
+  when $`0 \in C` ({forward}`TauCeti.ae_mem_of_weak_set_averages_of_zero_mem`): the scalar tests
+  make $`f` vanish almost everywhere off a set on which the measure is σ-finite, hence semifinite.
 
-Convexity is over `ℝ`. Over `ℂ` the separation theorems test with real parts of complex
-functionals.
+Convexity is over $`\mathbb{R}`. Over $`\mathbb{C}` the separation theorems test with real parts of
+complex functionals.
 
-The convex-detection proof adapts the Bochner proof of HvNVW Proposition 1.2.13 originally
-written for `TauCeti.ae_mem_of_set_averages` in
-`TauCeti.MeasureTheory.Integral.Bochner.ConvexDetection`, which is deduced from the weak version:
-countably many half-spaces cut out `C` on the closed separable span of a strongly measurable
-representative, and scalar set-integral inequalities give a single exceptional null set. The weak
-average on each set lies in that span by the membership theorem.
+The convex-detection proof adapts the Bochner proof of HvNVW Proposition 1.2.13 originally written
+for
+{name (scope := "TauCeti.MeasureTheory.Integral.Bochner.ConvexDetection")}`TauCeti.ae_mem_of_set_averages`
+in {module -checked}`TauCeti.MeasureTheory.Integral.Bochner.ConvexDetection`, which is deduced from
+the weak version: countably many half-spaces cut out $`C` on the closed separable span of a strongly
+measurable representative, and scalar set-integral inequalities give a single exceptional null set.
+The weak average on each set lies in that span by the membership theorem.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Propositions 1.2.42–1.2.45, and Propositions 1.2.11–1.2.13 for the Bochner
   integral.
 -/
@@ -64,9 +69,9 @@ variable {𝕜 α X : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} [NormedAdd
 
 /-! ### Membership in closed convex sets -/
 
-/-- A weak integral, against a probability measure, of a function with values almost everywhere
-in a closed convex set `C` lies in `C`. Neither measurability of `f` nor completeness of `X` is
-needed. -/
+/-- A weak integral, against a probability measure, of a function with values almost everywhere in a
+closed convex set {lean}`C` lies in {lean}`C`. Neither measurability of {lean}`f` nor completeness
+of {lean}`X` is needed. -/
 theorem Convex.mem_of_forall_strongDual_apply_eq_integral [IsProbabilityMeasure μ]
     (hC : Convex ℝ C) (hCc : IsClosed C) (hfC : ∀ᵐ a ∂μ, f a ∈ C)
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun a ↦ ℓ (f a)) μ)
@@ -80,7 +85,7 @@ theorem Convex.mem_of_forall_strongDual_apply_eq_integral [IsProbabilityMeasure 
   linarith
 
 /-- A weak average, over a finite nonzero measure, of a function with values almost everywhere in
-a closed convex set `C` lies in `C`. -/
+a closed convex set {lean}`C` lies in {lean}`C`. -/
 theorem Convex.mem_of_forall_strongDual_apply_eq_average [IsFiniteMeasure μ] [NeZero μ]
     (hC : Convex ℝ C) (hCc : IsClosed C) (hfC : ∀ᵐ a ∂μ, f a ∈ C)
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun a ↦ ℓ (f a)) μ)
@@ -89,8 +94,8 @@ theorem Convex.mem_of_forall_strongDual_apply_eq_average [IsFiniteMeasure μ] [N
     (Measure.ae_mono' Measure.smul_absolutelyContinuous hfC) (fun ℓ ↦ (hf ℓ).to_average)
     fun ℓ ↦ (hx ℓ).trans (average_eq' _ _)
 
-/-- A weak average, over a set `t` of finite positive measure, of a function with values almost
-everywhere on `t` in a closed convex set `C` lies in `C`. -/
+/-- A weak average, over a set {lean}`t` of finite positive measure, of a function with values
+almost everywhere on {lean}`t` in a closed convex set {lean}`C` lies in {lean}`C`. -/
 theorem Convex.mem_of_forall_strongDual_apply_eq_setAverage {t : Set α} (hC : Convex ℝ C)
     (hCc : IsClosed C) (h0 : μ t ≠ 0) (ht : μ t ≠ ∞) (hfC : ∀ᵐ a ∂μ.restrict t, f a ∈ C)
     (hf : ∀ ℓ : StrongDual 𝕜 X, IntegrableOn (fun a ↦ ℓ (f a)) t μ)
@@ -150,11 +155,11 @@ private theorem ae_mem_of_weak_set_averages_finite [IsFiniteMeasure μ]
   rw [hrep] at hmem
   exact hmem
 
-/-- **Convex detection by weak set averages.** On a semifinite measure space, let `f` be a.e.
+/-- *Convex detection by weak set averages.* On a semifinite measure space, let {lean}`f` be a.e.
 strongly measurable with integrable scalar evaluations. If on every measurable set of finite
-positive measure `f` has a weak average lying in a closed convex set `C`, then `f` takes values
-almost everywhere in `C`. Semifiniteness is stated explicitly as the existence of a measurable
-subset of finite positive measure in every measurable nonnull set. -/
+positive measure {lean}`f` has a weak average lying in a closed convex set {lean}`C`, then {lean}`f`
+takes values almost everywhere in {lean}`C`. Semifiniteness is stated explicitly as the existence of
+a measurable subset of finite positive measure in every measurable nonnull set. -/
 theorem ae_mem_of_weak_set_averages
     (hμ : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ μ t < ∞)
     (hfm : AEStronglyMeasurable f μ) (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun a ↦ ℓ (f a)) μ)
@@ -185,12 +190,13 @@ theorem ae_mem_of_weak_set_averages
     exact htB hat (by rwa [hfa] at ha)
   exact ht0 (by simpa using hfalse)
 
-/-- **Convex detection by weak set averages on an arbitrary measure space.** Let `f` be a.e.
-strongly measurable with integrable scalar evaluations, and let `C` be a closed convex set
-containing `0`. If on every measurable set of finite positive measure `f` has a weak average lying
-in `C`, then `f` takes values almost everywhere in `C`. The condition `0 ∈ C` cannot be dropped:
-for the measure giving a single point infinite mass there are no sets of finite positive measure,
-so `f = 0` satisfies the hypotheses for every closed convex set `C`. -/
+/-- *Convex detection by weak set averages on an arbitrary measure space.* Let {lean}`f` be a.e.
+strongly measurable with integrable scalar evaluations, and let {lean}`C` be a closed convex set
+containing $`0`. If on every measurable set of finite positive measure {lean}`f` has a weak average
+lying in {lean}`C`, then {lean}`f` takes values almost everywhere in {lean}`C`. The condition
+$`0 \in C` cannot be dropped: for the measure giving a single point infinite mass there are no sets
+of finite positive measure, so $`f = 0` satisfies the hypotheses for every closed convex set
+{lean}`C`. -/
 theorem ae_mem_of_weak_set_averages_of_zero_mem
     (hfm : AEStronglyMeasurable f μ) (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun a ↦ ℓ (f a)) μ)
     (hC : Convex ℝ C) (hCc : IsClosed C) (hzero : (0 : X) ∈ C)

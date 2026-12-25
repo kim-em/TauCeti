@@ -8,22 +8,31 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic functions of projections and of sums of independent draws
 
-Let `P` be a measure on a real inner product space `E`. The law of the projection `⟪y, u⟫` has
-characteristic function `s ↦ charFun P (s • u)`, the restriction of that of `P` to the line `ℝ u`.
-For a σ-finite measure `Q`, the image of the product measure `Measure.pi fun _ : ι ↦ Q` under the
-sum map, which for a probability law `Q` is the law of the sum of independent draws from `Q`, has
-characteristic function `(charFun Q) ^ card ι`; Mathlib's `charFun_map_sum_pi_eq_prod` is the form
-for distinct probability laws, and `TauCeti.charFun_iidSumLaw` is the case `ι = Fin n`.
+Let $`P` be a measure on a real inner product space $`E`. The law of the projection
+$`\langle y, u \rangle` has characteristic function
+$`s \mapsto \operatorname{charFun}(P)(s \cdot u)`, the restriction of that of $`P` to the line
+$`\mathbb{R} u`. For a σ-finite measure $`Q`, the image of the product measure
+$`Q^{\otimes \iota}` ({name}`MeasureTheory.Measure.pi`) under the sum map, which for a
+probability law $`Q` is the law of the sum of independent draws from $`Q`, has characteristic
+function $`\operatorname{charFun}(Q)^{\operatorname{card}(\iota)}`; Mathlib's
+{name (scope := "Mathlib.Probability.Independence.CharacteristicFunction")}`ProbabilityTheory.charFun_map_sum_pi_eq_prod`
+is the form for distinct probability laws, and
+{name (scope := "TauCeti.Probability.InfinitelyDivisible.Basic")}`TauCeti.charFun_iidSumLaw` is the
+case {forward_lean}`ι = Fin n`.
 
 ## Main results
 
-* `MeasureTheory.charFun_map_inner`: `charFun (P.map ⟪·, u⟫) s = charFun P (s • u)`.
-* `MeasureTheory.charFun_map_sum_pi_eq_pow`: the characteristic function of the image of a product
-  measure under the sum map is a power of the characteristic function of the factor.
+* {forward}`MeasureTheory.charFun_map_inner`:
+  $`\operatorname{charFun}(\operatorname{map}(\langle \cdot, u \rangle, P))(s) = \operatorname{charFun}(P)(s \cdot u)`.
+* {forward}`MeasureTheory.charFun_map_sum_pi_eq_pow`: the characteristic function of the image of a
+  product measure under the sum map is a power of the characteristic function of the factor.
 -/
 
 public section
@@ -35,15 +44,17 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- The characteristic function of the law of `⟪y, u⟫` is that of `P` along the line `ℝ u`. -/
+/-- The characteristic function of the law of $`\langle y, u \rangle` is that of {lean}`P` along the
+line $`\mathbb{R} u`. -/
 theorem charFun_map_inner (P : Measure E) (u : E) (s : ℝ) :
     charFun (P.map fun y ↦ ⟪y, u⟫) s = charFun P (s • u) := by
   rw [charFun_apply_real, charFun_apply, integral_map (by fun_prop) (by fun_prop)]
   simp_rw [inner_smul_right, Complex.ofReal_mul]
 
-/-- For a σ-finite measure `Q`, the image of the product measure `Measure.pi fun _ : ι ↦ Q` under
-`p ↦ ∑ i, p i` (for a probability law `Q`, the law of the sum of independent draws from `Q`) has
-characteristic function `(charFun Q) ^ card ι`. -/
+/-- For a σ-finite measure {lean}`Q`, the image of the product measure
+{lean}`Measure.pi fun _ : ι ↦ Q` under {lean}`fun p : ι → E ↦ ∑ i, p i` (for a probability law
+{lean}`Q`, the law of the sum of independent draws from {lean}`Q`) has characteristic function
+$`\operatorname{charFun}(Q)^{\operatorname{card}(\iota)}`. -/
 theorem charFun_map_sum_pi_eq_pow [MeasurableAdd₂ E] (Q : Measure E) [SigmaFinite Q]
     {ι : Type*} [Fintype ι] (t : E) :
     charFun ((Measure.pi fun _ : ι ↦ Q).map fun p ↦ ∑ i, p i) t =

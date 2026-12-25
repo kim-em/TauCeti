@@ -16,30 +16,35 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rosenthal's lemma and Phillips' lemma
 
 The diagonal form of Phillips' lemma is used in the countable interpolation step of
-Kühn's theorem. Finitely additive set functions on `𝒫(ℕ)` are represented as
-`AddContent ℝ (univ : Set (Set ℕ))`.
+Kühn's theorem. Finitely additive set functions on $`\mathcal{P}(\mathbb{N})` are represented as
+{lean}`MeasureTheory.AddContent ℝ (Set.univ : Set (Set ℕ))`.
 
-* `rosenthal_lemma`: for uniformly bounded nonnegative finitely additive `μₙ` and `ε > 0`, every
-  infinite set (given as a strictly increasing sequence) contains an infinite `M` with
-  `μₙ(M \ {n}) < ε` for `n ∈ M`.
-* `phillips_diag`: if uniformly bounded finitely additive `νₘ` converge pointwise to zero,
-  then `νₘ({m}) → 0`.
+* {forward (full := TauCeti.rosenthal_lemma)}`rosenthal_lemma`: for uniformly bounded nonnegative
+  finitely additive $`\mu_n` and $`\varepsilon > 0`, every infinite set (given as a strictly
+  increasing sequence) contains an infinite $`M` with $`\mu_n(M \setminus \{n\}) < \varepsilon` for
+  $`n \in M`.
+* {forward (full := TauCeti.phillips_diag)}`phillips_diag`: if uniformly bounded finitely additive
+  $`\nu_m` converge pointwise to zero, then $`\nu_m(\{m\}) \to 0`.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Theorem 1.31 and the proof of Kühn's criterion.
 * H. P. Rosenthal, *On relatively disjoint families of measures, with some applications to Banach
-  space theory*, Studia Math. 37 (1970), 13–36. <https://doi.org/10.4064/sm-37-1-13-36>
-* R. S. Phillips, *On linear transformations*, Trans. Amer. Math. Soc. 48 (1940), Lemma 3.3.
-* P. van den Bosch, *GrothendieckMarcinkiewicz* (Apache-2.0), `rosenthal_lemma`
-  and `phillips_diag`.
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Phillips.lean>
+  space theory*, Studia Math. 37 (1970), 13–36. {url}`https://doi.org/10.4064/sm-37-1-13-36`
+* R. S. Phillips, _On linear transformations_, Trans. Amer. Math. Soc. 48 (1940), Lemma 3.3.
+* P. van den Bosch, _GrothendieckMarcinkiewicz_ (Apache-2.0),
+  {forward (full := TauCeti.rosenthal_lemma)}`rosenthal_lemma` and
+  {forward (full := TauCeti.phillips_diag)}`phillips_diag`.
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Phillips.lean`
 -/
 
 public section
@@ -169,8 +174,8 @@ private theorem range_sdiff_singleton_lt (n : ℕ → ℕ) (hmono : StrictMono n
   linarith
 
 /-- Rosenthal's lemma. A sequence of nonnegative contents bounded by a common constant at
-`univ` and an increasing sequence `N₀` admit a thinning `m` for which the content indexed by
-`m i` assigns mass less than `ε` to the range of `m` with `m i` removed. -/
+{lean}`univ` and an increasing sequence {lean}`N₀` admit a thinning $`m` for which the content
+indexed by $`m(i)` assigns mass less than {lean}`ε` to the range of $`m` with $`m(i)` removed. -/
 theorem rosenthal_lemma (N₀ : ℕ → ℕ) (hN₀ : StrictMono N₀) {ε : ℝ} (hε : 0 < ε) :
     ∃ m : ℕ → ℕ, StrictMono m ∧ range m ⊆ range N₀ ∧ ∀ i, μ (m i) (range m \ {m i}) < ε := by
   classical
@@ -216,8 +221,8 @@ theorem rosenthal_lemma (N₀ : ℕ → ℕ) (hN₀ : StrictMono N₀) {ε : ℝ
 
 end Rosenthal
 
-/-- **Phillips' lemma, diagonal form.** If uniformly bounded finitely additive `νₘ` on `𝒫(ℕ)`
-satisfy `νₘ(S) → 0` for every `S`, then `νₘ({m}) → 0`. -/
+/-- *Phillips' lemma, diagonal form.* If uniformly bounded finitely additive $`\nu_m` on
+$`\mathcal{P}(\mathbb{N})` satisfy $`\nu_m(S) \to 0` for every $`S`, then $`\nu_m(\{m\}) \to 0`. -/
 theorem phillips_diag (ν : ℕ → AddContent ℝ (univ : Set (Set ℕ))) {B : ℝ}
     (hB : ∀ m S, |ν m S| ≤ B) (hconv : ∀ S, Tendsto (fun m => ν m S) atTop (𝓝 0)) :
     Tendsto (fun m => ν m {m}) atTop (𝓝 0) := by

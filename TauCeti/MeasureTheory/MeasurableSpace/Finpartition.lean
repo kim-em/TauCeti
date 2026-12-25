@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import TauCeti.Order.Partition.Finpartition
 import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
+set_option doc.verso true
+
 /-!
 # Measurable finite partitions
 
@@ -16,7 +18,7 @@ This file records elementary ways to construct measurable finite partitions (spl
 common refinements, and the fibres of a measurable map to a finite type) and shows that
 measurability passes from a finer finite partition to a coarser one. It also makes the canonical
 map from a point to its finite-partition index measurable and packages the canonical finite
-partitions of a countably generated measurable space as `Finpartition`s.
+partitions of a countably generated measurable space as {name}`Finpartition`s.
 -/
 
 public section
@@ -64,10 +66,10 @@ theorem comap_indexedPartition_index_top (P : Finpartition (Set.univ : Set Ω)) 
     simpa only [Set.mem_preimage, Set.mem_singleton_iff] using
       (P.indexedPartition.mem_iff_index_eq (x := x) (i := ⟨p, hp⟩)).symm
 
-/-- The canonical finite partition at level `n` of a countably generated measurable space.
+/-- The canonical finite partition at level {lean}`n` of a countably generated measurable space.
 
-Its nonempty parts are Mathlib's `MeasurableSpace.countablePartition Ω n`; the empty member of
-that set-valued partition is discarded, as required by `Finpartition`. -/
+Its nonempty parts are Mathlib's {lean}`MeasurableSpace.countablePartition Ω n`; the empty member of
+that set-valued partition is discarded, as required by {name}`Finpartition`. -/
 noncomputable def countablePartition (Ω : Type*) [MeasurableSpace Ω]
     [MeasurableSpace.CountablyGenerated Ω]
     (n : ℕ) : Finpartition (Set.univ : Set Ω) :=
@@ -81,7 +83,7 @@ noncomputable def countablePartition (Ω : Type*) [MeasurableSpace Ω]
         MeasurableSpace.finite_countablePartition Ω n |>.coe_toFinset,
         MeasurableSpace.sUnion_countablePartition])
 
-/-- The parts of the canonical `Finpartition` are the nonempty members of Mathlib's canonical
+/-- The parts of the canonical {name}`Finpartition` are the nonempty members of Mathlib's canonical
 finite set-valued partition. -/
 @[simp]
 theorem parts_countablePartition (Ω : Type*) [MeasurableSpace Ω]

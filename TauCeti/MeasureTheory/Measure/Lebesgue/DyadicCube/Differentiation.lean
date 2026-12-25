@@ -9,26 +9,31 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Shifted
 import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Filtration
 import TauCeti.Probability.Martingale.Convergence.Relative
 import TauCeti.Probability.Process.Filtration.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue differentiation along shifted dyadic grids
 
-The averages of a locally integrable Banach-valued function over the cubes of a fixed shifted
-dyadic grid that shrink to a point converge to the function almost everywhere
-(`MeasureTheory.LocallyIntegrable.ae_tendsto_setAverage_shiftedDyadicCube`). This holds for every
-measure on `ℝⁿ` that is finite on compact sets.
+The averages of a locally integrable Banach-valued function over the cubes of a fixed shifted dyadic
+grid that shrink to a point converge to the function almost everywhere
+({forward}`MeasureTheory.LocallyIntegrable.ae_tendsto_setAverage_shiftedDyadicCube`). This holds for
+every measure on $`\mathbb{R}^n` that is finite on compact sets.
 
 The cube averages are relative conditional expectations for the shifted dyadic filtration
-(`TauCeti.isRelativeCondExp_shiftedDyadicFiltration`), whose levels generate the Borel σ-algebra
-(`TauCeti.iSup_shiftedDyadicFiltration`), so the statement is Lévy's upward theorem for relative
-conditional expectations (`TauCeti.SigmaIntegrable.tendsto_ae_of_isRelativeCondExp`). It is the
-Banach-valued counterpart, for shifted grids and general measures, of the differentiation theorem
-along the standard dyadic grid `TauCeti.ae_tendsto_setLAverage_dyadicCube`, and the `ℝⁿ`
-counterpart of `TauCeti.unitInterval.tendsto_ae_condExp_dyadicFiltration`.
+({name}`TauCeti.isRelativeCondExp_shiftedDyadicFiltration`), whose levels generate the Borel
+σ-algebra ({name}`TauCeti.iSup_shiftedDyadicFiltration`), so the statement is Lévy's upward theorem
+for relative conditional expectations
+({name}`TauCeti.SigmaIntegrable.tendsto_ae_of_isRelativeCondExp`). It is the Banach-valued
+counterpart, for shifted grids and general measures, of the differentiation theorem along the
+standard dyadic grid {name}`TauCeti.ae_tendsto_setLAverage_dyadicCube`, and the $`\mathbb{R}^n`
+counterpart of
+{name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic")}`TauCeti.unitInterval.tendsto_ae_condExp_dyadicFiltration`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Sections 3.2 and 3.3.
 -/
 
@@ -42,10 +47,10 @@ namespace TauCeti
 variable {ι E : Type*} [Finite ι] {μ : Measure (ι → ℝ)} [IsFiniteMeasureOnCompacts μ]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Lebesgue differentiation along a shifted dyadic grid.** For a measure finite on compact sets,
-the averages of a locally integrable Banach-valued function over the cubes of side `2⁻ⁿ` of a
+/-- *Lebesgue differentiation along a shifted dyadic grid.* For a measure finite on compact sets,
+the averages of a locally integrable Banach-valued function over the cubes of side $`2^{-n}` of a
 shifted dyadic grid containing the point converge to the function almost everywhere as
-`n → ∞`. -/
+$`n \to \infty`. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.ae_tendsto_setAverage_shiftedDyadicCube
     (a : ι → Fin 3) {f : (ι → ℝ) → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun n : ℤ =>

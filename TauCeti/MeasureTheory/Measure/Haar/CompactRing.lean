@@ -7,29 +7,33 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Haar.Unique
 public import TauCeti.RepresentationTheory.Compact.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measure on compact rings
 
-Let `A` be a compact Hausdorff topological ring and `μ` a finite additive Haar measure on it, such
-as its additive Haar probability measure. (A locally compact ring carrying a finite additive Haar
-measure is compact, so the statements below assume local compactness only.)
+Let $`A` be a compact Hausdorff topological ring and $`\mu` a finite additive Haar measure on it,
+such as its additive Haar probability measure. (A locally compact ring carrying a finite additive
+Haar measure is compact, so the statements below assume local compactness only.)
 
-* Multiplication by a unit, on either side, is a continuous additive automorphism of `A`, so it
-  preserves `μ` (`MeasureTheory.Measure.map_mul_left_eq_self_of_isUnit`,
-  `MeasureTheory.Measure.map_mul_right_eq_self_of_isUnit`, and their set-level forms
-  `MeasureTheory.Measure.measure_preimage_mul_left_of_isUnit`,
-  `MeasureTheory.Measure.measure_preimage_mul_right_of_isUnit`).
-* If a compact group `G` embeds continuously and multiplicatively into `A` with open image `U`
-  (for instance a compact open subgroup of `A^×`, or `GL_n(O)` inside `M_n(O)`), then the
-  normalized Haar measure `haarProb G` is the restriction of `μ` to `U`, pulled back to `G` and
-  divided by `μ U` (`MeasureTheory.Measure.haarProb_eq_smul_comap`). Indeed that measure is left
-  invariant, because left multiplication by the image of `g` preserves `μ`, and it is a Haar
-  probability measure.
+* Multiplication by a unit, on either side, is a continuous additive automorphism of $`A`, so it
+  preserves $`\mu` ({forward}`MeasureTheory.Measure.map_mul_left_eq_self_of_isUnit`,
+  {forward}`MeasureTheory.Measure.map_mul_right_eq_self_of_isUnit`, and their set-level forms
+  {forward}`MeasureTheory.Measure.measure_preimage_mul_left_of_isUnit`,
+  {forward}`MeasureTheory.Measure.measure_preimage_mul_right_of_isUnit`).
+* If a compact group $`G` embeds continuously and multiplicatively into $`A` with open image $`U`
+  (for instance a compact open subgroup of $`A^\times`, or $`\operatorname{GL}_n(O)` inside
+  $`M_n(O)`), then the normalized Haar measure $`\operatorname{haarProb}(G)` is the restriction of
+  $`\mu` to $`U`, pulled back to $`G` and divided by $`\mu U`
+  ({forward}`MeasureTheory.Measure.haarProb_eq_smul_comap`). Indeed that measure is left invariant,
+  because left multiplication by the image of $`g` preserves $`\mu`, and it is a Haar probability
+  measure.
 
 ## References
 
-* J.-P. Serre, *Quelques applications du théorème de densité de Chebotarev*, Publ. Math. IHÉS 54
+* J.-P. Serre, _Quelques applications du théorème de densité de Chebotarev_, Publ. Math. IHÉS 54
   (1981), §6.4, proof of Proposition 13.
 -/
 
@@ -45,13 +49,13 @@ variable {A : Type*} [Ring A] [TopologicalSpace A] [IsTopologicalRing A] [Locall
   [MeasurableSpace A] [BorelSpace A] (μ : Measure A) [μ.IsAddHaarMeasure]
   [IsFiniteMeasure μ]
 
-/-- **Left multiplication by a unit preserves a finite additive Haar measure.** -/
+/-- *Left multiplication by a unit preserves a finite additive Haar measure.* -/
 theorem map_mul_left_eq_self_of_isUnit {u : A} (hu : IsUnit u) : μ.map (u * ·) = μ := by
   rw [← AddMonoidHom.coe_mulLeft]
   exact (AddMonoidHom.mulLeft u).map_addHaar_eq_self (continuous_const.mul continuous_id)
     fun y => ⟨↑hu.unit⁻¹ * y, by simp [← mul_assoc]⟩
 
-/-- **Right multiplication by a unit preserves a finite additive Haar measure.** -/
+/-- *Right multiplication by a unit preserves a finite additive Haar measure.* -/
 theorem map_mul_right_eq_self_of_isUnit {u : A} (hu : IsUnit u) : μ.map (· * u) = μ := by
   rw [← AddMonoidHom.coe_mulRight]
   exact (AddMonoidHom.mulRight u).map_addHaar_eq_self (continuous_id.mul continuous_const)
@@ -74,11 +78,11 @@ theorem measure_preimage_mul_right_of_isUnit {u : A} (hu : IsUnit u) (s : Set A)
 variable [T2Space A] {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 
-/-- **Haar measure on a compact open group of units.** Let `f` be a continuous injective
-multiplicative map from a compact group `G` into a compact Hausdorff ring `A`, with open image.
-Then the normalized Haar measure of `G` is a finite additive Haar measure `μ` of `A` (for
-instance its Haar probability), restricted to the image of `f`, pulled back along `f` and divided
-by `μ` of the image. -/
+/-- *Haar measure on a compact open group of units.* Let {lean}`f` be a continuous injective
+multiplicative map from a compact group {lean}`G` into a compact Hausdorff ring {lean}`A`, with open
+image. Then the normalized Haar measure of {lean}`G` is a finite additive Haar measure {lean}`μ` of
+{lean}`A` (for instance its Haar probability), restricted to the image of {lean}`f`, pulled back
+along {lean}`f` and divided by {lean}`μ` of the image. -/
 theorem haarProb_eq_smul_comap (f : G →* A) (hf : Continuous f) (hinj : Function.Injective f)
     (hopen : IsOpen (range f)) : haarProb G = (μ (range f))⁻¹ • μ.comap f := by
   have hoe : IsOpenEmbedding f := .mk (hf.isClosedEmbedding hinj).toIsEmbedding hopen

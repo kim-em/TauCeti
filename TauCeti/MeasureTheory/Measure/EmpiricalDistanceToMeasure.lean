@@ -7,30 +7,34 @@ module
 
 public import TauCeti.MeasureTheory.Measure.DistanceToMeasure
 public import TauCeti.Topology.MetricSpace.KNNDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance to an empirical measure
 
-Let `X 0, …, X (n - 1)` be a sample of points of a pseudometric space and `x` a point, and let
-`TauCeti.kNNDist X x i` be the `i`-th smallest distance from `x` to the sample, counted from `i = 0`
-(`TauCeti.Topology.MetricSpace.KNNDist`).
+Let $`X 0, \ldots, X (n - 1)` be a sample of points of a pseudometric space and $`x` a point, and
+let {name}`TauCeti.kNNDist` applied to $`X`, $`x` and $`i` be the $`i`-th smallest distance from
+$`x` to the sample, counted from $`i = 0` ({module}`TauCeti.Topology.MetricSpace.KNNDist`).
 
-The mass radius of the sum of the Dirac masses of the sample is the `i`-th nearest-neighbour
-distance at every level in `(i, i + 1]`. So, for `k ≤ n`, the square of the distance to the
-empirical measure `n⁻¹ ∑ j, δ_{X j}` at mass `k / n` is the mean of the `k` smallest squared
-distances from `x` to the sample. Coinciding sample points and equal distances need no special
-treatment, since the balls in the definition of the mass radius are closed.
+The mass radius of the sum of the Dirac masses of the sample is the $`i`-th nearest-neighbour
+distance at every level in $`(i, i + 1]`. So, for $`k \le n`, the square of the distance to the
+empirical measure $`n^{-1} \sum_{j} \delta_{X(j)}` at mass $`k / n` is the mean of the $`k` smallest
+squared distances from $`x` to the sample. Coinciding sample points and equal distances need no
+special treatment, since the balls in the definition of the mass radius are closed.
 
 ## Main results
 
-* `MeasureTheory.Measure.massRadius_sum_dirac`: the mass radius of a sum of Dirac masses.
-* `MeasureTheory.Measure.dtm_sum_dirac_sq`, `MeasureTheory.Measure.dtm_empirical_sq`: the squared
-  distance to a sum of Dirac masses at mass `k`, and to the empirical measure at mass `k / n`, is
-  the mean of the `k` smallest squared distances.
+* {forward}`MeasureTheory.Measure.massRadius_sum_dirac`: the mass radius of a sum of Dirac masses.
+* {forward}`MeasureTheory.Measure.dtm_sum_dirac_sq`,
+  {forward}`MeasureTheory.Measure.dtm_empirical_sq`: the squared distance to a sum of Dirac masses
+  at mass $`k`, and to the empirical measure at mass $`k / n`, is the mean of the $`k` smallest
+  squared distances.
 
 ## References
 
-* S. Y. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS 2015,
+* S. Y. Oudot, _Persistence Theory: From Quiver Representations to Data Analysis_, AMS 2015,
   Chapter 5, §6, equation (5.13), p. 110.
 -/
 
@@ -47,9 +51,9 @@ open TauCeti
 
 variable {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] {n : ℕ}
 
-/-- The mass radius at `x` of the sum of the Dirac masses of a sample of size `n`, at a level in
-`(i, i + 1]` with `i < n`, is the `i`-th smallest distance from `x` to the sample, counted from
-`i = 0`. -/
+/-- The mass radius at {lean}`x` of the sum of the Dirac masses of a sample of size {lean}`n`, at a
+level in $`(i, i + 1]` with $`i < n`, is the {lean}`i`-th smallest distance from {lean}`x` to the
+sample, counted from $`i = 0`. -/
 theorem massRadius_sum_dirac (X : Fin n → E) (x : E) {i : ℕ} (hi : i < n) {u : ℝ≥0∞}
     (hiu : i < u) (hui : u ≤ i + 1) :
     massRadius (∑ j, dirac (X j)) x u = ENNReal.ofReal (kNNDist X x i) := by
@@ -65,8 +69,9 @@ theorem massRadius_sum_dirac (X : Fin n → E) (x : E) {i : ℕ} (hi : i < n) {u
     refine ⟨fun h ↦ by exact_mod_cast hiu.trans_le h, fun h ↦ hui.trans ?_⟩
     exact_mod_cast Nat.succ_le_of_lt h
 
-/-- The square of the mass radius of the sum of the Dirac masses of a sample of size `n ≥ k`
-integrates over the levels `u ∈ (0, k]` to the sum of the `k` smallest squared distances. -/
+/-- The square of the mass radius of the sum of the Dirac masses of a sample of size $`n \ge k`
+integrates over the levels $`u \in (0, k]` to the sum of the {lean}`k` smallest squared distances.
+-/
 private theorem lintegral_massRadius_sum_dirac_sq (X : Fin n → E) (x : E) {k : ℕ} (hkn : k ≤ n) :
     ∫⁻ u in Ioc (0 : ℝ) k, massRadius (∑ j, dirac (X j)) x (ENNReal.ofReal u) ^ 2 =
       ENNReal.ofReal (∑ i ∈ Finset.range k, kNNDist X x i ^ 2) := by
@@ -90,9 +95,9 @@ private theorem lintegral_massRadius_sum_dirac_sq (X : Fin n → E) (x : E) {k :
       ← ENNReal.ofReal_add (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) (sq_nonneg _),
       Finset.sum_range_succ]
 
-/-- The square of the distance to the sum of the Dirac masses of a sample of size `n`, at mass
-`k ≤ n`, is the mean of the `k` smallest squared distances from `x` to the sample. For `k = 0` both
-sides are `0`. -/
+/-- The square of the distance to the sum of the Dirac masses of a sample of size {lean}`n`, at mass
+$`k \le n`, is the mean of the {lean}`k` smallest squared distances from {lean}`x` to the sample.
+For $`k = 0` both sides are $`0`. -/
 theorem dtm_sum_dirac_sq (X : Fin n → E) (x : E) {k : ℕ} (hkn : k ≤ n) :
     dtm (∑ j, dirac (X j)) k x ^ 2 =
       ENNReal.ofReal (1 / k * ∑ i ∈ Finset.range k, kNNDist X x i ^ 2) := by
@@ -104,9 +109,10 @@ theorem dtm_sum_dirac_sq (X : Fin n → E) (x : E) {k : ℕ} (hkn : k ≤ n) :
     ENNReal.ofReal_mul (inv_nonneg.2 hk'.le), ENNReal.ofReal_inv_of_pos hk']
   norm_num
 
-/-- **The empirical distance to a measure.** The square of the distance to the empirical measure
-`n⁻¹ ∑ j, δ_{X j}` of a sample of size `n`, at mass `k / n` with `k ≤ n`, is the mean of the `k`
-smallest squared distances from `x` to the sample. For `k = 0` both sides are `0`. -/
+/-- *The empirical distance to a measure.* The square of the distance to the empirical measure
+$`n^{-1} \sum_{j} \delta_{X(j)}` of a sample of size {lean}`n`, at mass $`k / n` with $`k \le n`, is
+the mean of the {lean}`k` smallest squared distances from {lean}`x` to the sample. For $`k = 0` both
+sides are $`0`. -/
 theorem dtm_empirical_sq (X : Fin n → E) (x : E) {k : ℕ} (hkn : k ≤ n) :
     dtm ((n : ℝ≥0∞)⁻¹ • ∑ j, dirac (X j)) (k / n) x ^ 2 =
       ENNReal.ofReal (1 / k * ∑ i ∈ Finset.range k, kNNDist X x i ^ 2) := by

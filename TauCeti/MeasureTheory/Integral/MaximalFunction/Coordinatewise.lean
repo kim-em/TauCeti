@@ -13,38 +13,43 @@ import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 -- `TauCeti.MeasureTheory.Function.StronglyMeasurable.LpInfty` is imported privately: it supplies
 -- `TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt`, used only in a proof.
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.LpInfty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinatewise uncentred maximal functions of `ℓ^∞`-valued functions
+# Coordinatewise uncentred maximal functions of $`\mathcal{l}^{\infty}`-valued functions
 
-For `f : E → ℓ^∞(ι; G)` each coordinate `y ↦ f y i` has an uncentred maximal function
-`M_u (f · i)` (`TauCeti.uncenteredMaximalFunction`). This file shows that for `f ∈ Lᵖ`,
-`1 ≤ p < ∞`, on a finite-dimensional real normed space with an additive Haar measure, the
-coordinatewise maximal functions are the coordinates of an almost everywhere strongly measurable
-`ℓ^∞(ι; ℝ)`-valued function
-(`TauCeti.exists_aestronglyMeasurable_lp_uncenteredMaximalFunction`). For `1 < p < ∞` this
-function belongs to Bochner `Lᵖ`, with norm at most `3 ^ (n / p) p / (p - 1)` times that of `f`
-in dimension `n` (`TauCeti.exists_memLp_lp_uncenteredMaximalFunction`).
+For $`f : E \to \ell^\infty(\iota; G)` each coordinate $`y \mapsto f y i` has an uncentred maximal
+function $`M_u (f \cdot i)` ({name}`TauCeti.uncenteredMaximalFunction`). This file shows that for
+$`f \in L^p`, $`1 \le p < \infty`, on a finite-dimensional real normed space with an additive Haar
+measure, the coordinatewise maximal functions are the coordinates of an almost everywhere strongly
+measurable $`\ell^\infty(\iota; \mathbb{R})`-valued function
+({forward}`TauCeti.exists_aestronglyMeasurable_lp_uncenteredMaximalFunction`). For $`1 < p < \infty`
+this function belongs to Bochner $`L^p`, with norm at most $`3^{n / p} p / (p - 1)` times that of
+$`f` in dimension $`n` ({forward}`TauCeti.exists_memLp_lp_uncenteredMaximalFunction`).
 
-Measurability is the point: `ℓ^∞(ι; ℝ)` is not separable, and a map into it with measurable
-coordinates need not be strongly measurable. For a simple function `s` with values `c₁, …, cₘ`,
-the `i`-th coordinate maximal function at `x` is `Φₓ (‖c₁ i‖, …, ‖cₘ i‖)`, where `Φₓ` is the
-uncentred maximal function of the simple real function with the values `t₁, …, tₘ` on the level
-sets of `s`. Each `Φₓ` is `1`-Lipschitz for the sup norm on `ℝᵐ`, and the tuples of coordinates
-lie in a bounded, hence totally bounded, subset of `ℝᵐ`, so
-`TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt` applies. For general `f`, choose simple
-functions `sₙ` with `‖f - sₙ‖_p → 0`. Sublinearity bounds the distance between the coordinate
-maximal functions of `f` and `sₙ` uniformly in the coordinate by `M_u (f - sₙ)`, which tends to
-`0` almost everywhere along a subsequence
-(`TauCeti.exists_seq_tendsto_ae_uncenteredMaximalFunction`): the strong-type `(p, p)` bound for
-`p > 1` and the weak-type `(1, 1)` bound for `p = 1` give convergence in measure.
+Measurability is the point: $`\ell^\infty(\iota; \mathbb{R})` is not separable, and a map into it
+with measurable coordinates need not be strongly measurable. For a simple function $`s` with values
+$`c_1, \ldots, c_m`, the $`i`-th coordinate maximal function at $`x` is
+$`\Phi_x (\|c_1 i\|, \ldots, \|c_m i\|)`, where $`\Phi_x` is the uncentred maximal function of the
+simple real function with the values $`t_1, \ldots, t_m` on the level sets of $`s`. Each $`\Phi_x`
+is $`1`-Lipschitz for the sup norm on $`\mathbb{R}^m`, and the tuples of coordinates lie in a
+bounded, hence totally bounded, subset of $`\mathbb{R}^m`, so
+{name}`TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt` applies. For general $`f`, choose
+simple functions $`s_n` with $`\|f - s_n\|_p \to 0`. Sublinearity bounds the distance between the
+coordinate maximal functions of $`f` and $`s_n` uniformly in the coordinate by $`M_u (f - s_n)`,
+which tends to $`0` almost everywhere along a subsequence
+({name}`TauCeti.exists_seq_tendsto_ae_uncenteredMaximalFunction`): the strong-type $`(p, p)` bound
+for $`p > 1` and the weak-type $`(1, 1)` bound for $`p = 1` give convergence in measure.
 
-The cubes of `Fin d → ℝ` are the balls of its sup norm, so for `E = Fin d → ℝ` and Lebesgue
-measure the coordinatewise maximal functions are the uncentred cube maximal functions.
+The cubes of {forward_lean}`Fin d → ℝ` are the balls of its sup norm, so for
+{forward_lean}`E = Fin d → ℝ` and Lebesgue measure the coordinatewise maximal functions are the
+uncentred cube maximal functions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Section 3.2, pp. 193–196, and the errata to that volume.
 -/
 
@@ -60,8 +65,8 @@ section Coordinates
 variable {X ι G : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [NormedAddCommGroup G]
   {μ : Measure X}
 
-/-- The uncentred maximal function of a coordinate of an `ℓ^∞`-valued function is at most that of
-the function. -/
+/-- The uncentred maximal function of a coordinate of an $`\mathcal{l}^{\infty}`-valued function is
+at most that of the function. -/
 theorem uncenteredMaximalFunction_lp_apply_le (u : X → lp (fun _ : ι ↦ G) ∞) (i : ι) (x : X) :
     uncenteredMaximalFunction μ (fun y ↦ u y i) x ≤ uncenteredMaximalFunction μ u x :=
   uncenteredMaximalFunction_mono_ae (.of_forall fun y ↦ eNorm_le_iff_norm_le.2 <|
@@ -74,8 +79,8 @@ section Simple
 variable {X ι G : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [NormedAddCommGroup G]
 
-/-- The coordinatewise uncentred maximal functions of a simple `ℓ^∞`-valued function are the
-coordinates of a strongly measurable `ℓ^∞`-valued function. -/
+/-- The coordinatewise uncentred maximal functions of a simple $`\mathcal{l}^{\infty}`-valued
+function are the coordinates of a strongly measurable $`\mathcal{l}^{\infty}`-valued function. -/
 private theorem exists_stronglyMeasurable_uncenteredMaximalFunction_simpleFunc (μ : Measure X)
     (s : SimpleFunc X (lp (fun _ : ι ↦ G) ∞)) :
     ∃ g : X → lp (fun _ : ι ↦ ℝ) ∞, StronglyMeasurable g ∧
@@ -135,9 +140,9 @@ section Haar
 variable {E ι G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup G]
 
-/-- A function `g : E → ℓ^∞(ι; ℝ)` whose coordinates are almost everywhere the real coordinate
-maximal functions of some `f ∈ Lᵖ(E; ℓ^∞(ι; G))`, `1 ≤ p < ∞`, is almost everywhere strongly
-measurable. -/
+/-- A function $`g : E \to \ell^\infty(\iota; \mathbb{R})` whose coordinates are almost everywhere
+the real coordinate maximal functions of some $`f \in L^p(E; \ell^\infty(\iota; G))`,
+$`1 \le p < \infty`, is almost everywhere strongly measurable. -/
 private theorem aestronglyMeasurable_of_apply_eq_toReal_uncenteredMaximalFunction {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hp_top : p ≠ ∞) {f : E → lp (fun _ : ι ↦ G) ∞} (hf : MemLp f p μ)
     {g : E → lp (fun _ : ι ↦ ℝ) ∞}
@@ -179,10 +184,11 @@ private theorem aestronglyMeasurable_of_apply_eq_toReal_uncenteredMaximalFunctio
   filter_upwards [hx.eventually (gt_mem_nhds ENNReal.zero_lt_top)] with k hk
   exact hGg _ x hgx hfx hk
 
-/-- **Coordinatewise maximal functions of an `ℓ^∞`-valued `Lᵖ` function.** For `1 ≤ p < ∞` and
-`f ∈ Lᵖ(E; ℓ^∞(ι; G))`, the uncentred maximal functions of the coordinates of `f` are, almost
-everywhere, the coordinates of an almost everywhere strongly measurable function
-`g : E → ℓ^∞(ι; ℝ)` whose norm is at most the uncentred maximal function of `‖f‖`. -/
+/-- *Coordinatewise maximal functions of an $`\mathcal{l}^{\infty}`-valued $`L^p` function.* For
+$`1 \le p < \infty` and $`f \in L^p(E; \ell^\infty(\iota; G))`, the uncentred maximal functions of
+the coordinates of {lean}`f` are, almost everywhere, the coordinates of an almost everywhere
+strongly measurable function $`g : E \to \ell^\infty(\iota; \mathbb{R})` whose norm is at most the
+uncentred maximal function of $`\|f\|`. -/
 theorem exists_aestronglyMeasurable_lp_uncenteredMaximalFunction {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp_top : p ≠ ∞) {f : E → lp (fun _ : ι ↦ G) ∞} (hf : MemLp f p μ) :
     ∃ g : E → lp (fun _ : ι ↦ ℝ) ∞, AEStronglyMeasurable g μ ∧ ∀ᵐ x ∂μ,
@@ -214,11 +220,12 @@ theorem exists_aestronglyMeasurable_lp_uncenteredMaximalFunction {p : ℝ≥0∞
       ENNReal.ofReal_toReal ((uncenteredMaximalFunction_lp_apply_le f i x).trans_lt hx).ne]
     exact ⟨ENNReal.toReal_nonneg, rfl⟩
 
-/-- **The `ℓ^∞`-valued maximal inequality for coordinatewise uncentred maximal functions.** For
-`1 < p < ∞` and `f ∈ Lᵖ(E; ℓ^∞(ι; G))` on a real normed space of dimension `n` with an additive
-Haar measure, the uncentred maximal functions of the coordinates of `f` are, almost everywhere,
-the coordinates of a function `g ∈ Lᵖ(E; ℓ^∞(ι; ℝ))` with
-`‖g‖_p ≤ 3 ^ (n / p) p / (p - 1) ‖f‖_p`. -/
+/-- *The $`\mathcal{l}^{\infty}`-valued maximal inequality for coordinatewise uncentred maximal
+functions.* For $`1 < p < \infty` and $`f \in L^p(E; \ell^\infty(\iota; G))` on a real normed space
+of dimension $`n` with an additive Haar measure, the uncentred maximal functions of the coordinates
+of {lean}`f` are, almost everywhere, the coordinates of a function
+$`g \in L^p(E; \ell^\infty(\iota; \mathbb{R}))` with $`\|g\|_p \le 3^{n / p} p / (p - 1) \|f\|_p`.
+-/
 theorem exists_memLp_lp_uncenteredMaximalFunction {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞)
     {f : E → lp (fun _ : ι ↦ G) ∞} (hf : MemLp f p μ) :
     ∃ g : E → lp (fun _ : ι ↦ ℝ) ∞, MemLp g p μ ∧

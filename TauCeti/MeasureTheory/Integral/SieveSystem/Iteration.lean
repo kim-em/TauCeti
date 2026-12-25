@@ -11,6 +11,8 @@ public import Mathlib.Data.Finset.Update
 import TauCeti.Analysis.ODE.Gronwall.Discrete
 import TauCeti.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Iterating one-entry bounds over sampled prefixes
 
@@ -20,12 +22,16 @@ only equal samples are summed and the sample family may be different from the ea
 The result keeps the product of the sampling constants and the sum of the normalized errors.
 
 The statements only use the one-entry bounds and a bound for the bottom pairing, so they apply to
-any family of pairings `J`; for a sieve system (`TauCeti.SieveSystem`), the bottom bound follows
-from `TauCeti.SieveSystem.norm_bot_le` and `Complex.re_le_norm`. The iteration itself is
-`TauCeti.discrete_gronwall_prod_mul_add_sum_range`.
+any family of pairings $`J`; for a sieve system
+({name (scope := "TauCeti.MeasureTheory.Integral.SieveSystem")}`TauCeti.SieveSystem`), the bottom
+bound follows from
+{name (scope := "TauCeti.MeasureTheory.Integral.SieveSystem")}`TauCeti.SieveSystem.norm_bot_le` and
+{name}`Complex.re_le_norm`. The iteration itself is
+{name}`TauCeti.discrete_gronwall_prod_mul_add_sum_range`.
 
-The iteration follows the mathematical argument of `New.Filling.sieve` in
-`grh/src/New/Spanning/MainTerm/GlobalSieve.lean` of lsernau/grh-lean at `72fead1`.
+The iteration follows the mathematical argument of the source's filling sieve theorem in
+[grh/src/New/Spanning/MainTerm/GlobalSieve.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -38,8 +44,8 @@ namespace SieveSystem
 
 variable {A U : Type*}
 
-/-- A head whose first `i` entries are the samples selected by `p`, and whose remaining entries
-are taken from `tail`. The sampling map can vary with the position. -/
+/-- A head whose first {lean}`i` entries are the samples selected by {lean}`p`, and whose remaining
+entries are taken from {lean}`tail`. The sampling map can vary with the position. -/
 def sampledHead (a : ℕ → A → U) {i : ℕ} (p : Fin i → A) (tail : ℕ → U) : ℕ → U :=
   updateFinset tail (range i) fun k ↦ a k.val (p ⟨k.val, mem_range.mp k.property⟩)
 
@@ -75,8 +81,8 @@ def sampledHead (a : ℕ → A → U) {i : ℕ} (p : Fin i → A) (tail : ℕ �
 
 variable [Fintype A]
 
-/-- The `i`-th density sum: the real part of the sum of the stage `i` pairing over independently
-sampled prefixes of length `i` on the two sides, with fixed tails. -/
+/-- The {lean}`i`-th density sum: the real part of the sum of the stage {lean}`i` pairing over
+independently sampled prefixes of length {lean}`i` on the two sides, with fixed tails. -/
 noncomputable def densitySum (J : ℕ → (ℕ → U) → (ℕ → U) → ℂ) (a : ℕ → A → U)
     (i : ℕ) (p q : ℕ → U) : ℝ :=
   (∑ x : Fin i → A, ∑ y : Fin i → A, J i (sampledHead a x p) (sampledHead a y q)).re
@@ -105,8 +111,9 @@ theorem densitySum_succ (J : ℕ → (ℕ → U) → (ℕ → U) → ℂ) (a : �
   rw [sum_comm]
   exact congrArg _ (sum_congr rfl fun s _ ↦ (sum_congr rfl fun x _ ↦ sum_comm).trans sum_comm)
 
-/-- The real part of the sum of the stage `n + 1` pairing over pairs of heads sampled by `a` in
-the first `n` entries, with a common entry `b t` at position `n`, summed over `t`. -/
+/-- The real part of the sum of the stage $`n + 1` pairing over pairs of heads sampled by {lean}`a`
+in the first {lean}`n` entries, with a common entry $`b(t)` at position {lean}`n`, summed over $`t`.
+-/
 noncomputable def diagonalLastSum (J : ℕ → (ℕ → U) → (ℕ → U) → ℂ) (a : ℕ → A → U)
     {B : Type*} [Fintype B] (b : B → U) (n : ℕ) (p q : ℕ → U) : ℝ :=
   (∑ t : B, ∑ x : Fin n → A, ∑ y : Fin n → A,
@@ -120,9 +127,9 @@ theorem diagonalLastSum_def (J : ℕ → (ℕ → U) → (ℕ → U) → ℂ) (a
       J (n + 1) (update (sampledHead a x p) n (b t)) (update (sampledHead a y q) n (b t))).re :=
   (rfl)
 
-/-- Iterate ordinary entry bounds through a prefix of length `n`. The normalized error `ε i`
-contributes `ε i` times the product of all sampling constants through `i` to the new sum.
-Nonnegative sampling constants may vanish. -/
+/-- Iterate ordinary entry bounds through a prefix of length {lean}`n`. The normalized error
+$`\varepsilon i` contributes $`\varepsilon i` times the product of all sampling constants through
+$`i` to the new sum. Nonnegative sampling constants may vanish. -/
 theorem densitySum_le {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {a : ℕ → A → U} {p q : ℕ → U}
     {P ε : ℕ → ℝ} {En : ℝ} {n : ℕ} (hbot : (J 0 p q).re ≤ En) (hP : ∀ i < n, 0 ≤ P i)
     (hstep : ∀ i < n, densitySum J a (i + 1) p q ≤
@@ -134,7 +141,7 @@ theorem densitySum_le {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {a : ℕ
   gcongr
 
 /-- Iterate all entry bounds, taking only equal samples at the last position. The terminal
-sampling family `b` need not coincide with that used for the prefixes. -/
+sampling family {lean}`b` need not coincide with that used for the prefixes. -/
 theorem diagonalLastSum_le {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {a : ℕ → A → U} {p q : ℕ → U}
     {B : Type*} [Fintype B] {b : B → U} {P ε : ℕ → ℝ} {En : ℝ} {n : ℕ}
     (hbot : (J 0 p q).re ≤ En) (hP : ∀ i ≤ n, 0 ≤ P i)

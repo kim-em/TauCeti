@@ -10,46 +10,57 @@ public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Lattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice laws on the real line
 
-A measure `P` on `ℝ` is a *lattice law* when it is carried by a translated lattice `a + hℤ` for
-some `a` and some `h > 0`; such an `h` is a span of `P`. Point masses are lattice laws under this
-definition. This notion allows a shift `a` and arbitrary real atoms, unlike the unshifted lattices
-`a ℕ` of renewal theory (`MeasureTheory.Measure.IsLatticeSpan`).
+A measure $`P` on $`\mathbb{R}` is a _lattice law_ when it is carried by a translated lattice
+$`a + h\mathbb{Z}` for some $`a` and some $`h > 0`; such an $`h` is a span of $`P`. Point masses are
+lattice laws under this definition. This notion allows a shift $`a` and arbitrary real atoms, unlike
+the unshifted lattices $`a \mathbb{N}` of renewal theory
+({name (scope := "TauCeti.Probability.Renewal.Lattice.Basic")}`MeasureTheory.Measure.IsLatticeSpan`).
 
-For a probability law, a span `h ≠ 0` is detected by the characteristic function: `P` is carried by
-some `a + hℤ` exactly when `‖charFun P (2π/h)‖ = 1`. Hence `P` is lattice exactly when its
-characteristic function has modulus one at some nonzero frequency, and a nonlattice law has
-`‖charFun P t‖ < 1` for all `t ≠ 0`. By continuity and compactness, the characteristic function of
-a nonlattice law is then bounded away from modulus one on `δ ≤ |t| ≤ T` for every `δ > 0`. When the
-characteristic function moreover tends to `0` at infinity, for example by the Riemann-Lebesgue
+For a probability law, a span $`h \ne 0` is detected by the characteristic function: $`P` is carried
+by some $`a + h\mathbb{Z}` exactly when $`\|\operatorname{charFun}(P, 2\pi/h)\| = 1`. Hence $`P` is
+lattice exactly when its characteristic function has modulus one at some nonzero frequency, and a
+nonlattice law has {forward_lean (ns := MeasureTheory.Measure)}`‖charFun (P : Measure ℝ) t‖ < 1` for
+all $`t \ne 0`. By continuity and compactness, the characteristic function of a nonlattice law is
+then bounded away from modulus one on $`\delta \le |t| \le T` for every $`\delta > 0`. When the
+characteristic function moreover tends to $`0` at infinity, for example by the Riemann-Lebesgue
 lemma, the law is not a lattice law.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.IsLatticeLaw P`: `P` is carried by `a + hℤ` for some `a` and `h > 0`.
+* {forward_lean}`MeasureTheory.Measure.IsLatticeLaw P`: $`P` is carried by $`a + h\mathbb{Z}` for
+  some $`a` and $`h > 0`.
 
 ## Main results
 
-* `MeasureTheory.Measure.norm_charFun_two_pi_div_eq_one_iff`: for `h ≠ 0`, the characteristic
-  function has modulus one at `2π/h` iff `P` is carried by some `a + hℤ`.
-* `MeasureTheory.Measure.isLatticeLaw_iff_exists_norm_charFun_eq_one`: a probability law on `ℝ` is
-  lattice iff `‖charFun P t‖ = 1` for some `t ≠ 0`.
-* `MeasureTheory.Measure.norm_charFun_lt_one_of_not_isLatticeLaw`: a nonlattice law has
-  `‖charFun P t‖ < 1` for every `t ≠ 0`.
-* `MeasureTheory.Measure.exists_lt_one_norm_charFun_le_of_not_isLatticeLaw`: for a nonlattice law
-  and `δ > 0`, there is `c < 1` with `‖charFun P t‖ ≤ c` whenever `δ ≤ |t| ≤ T`; the compact form
-  is `MeasureTheory.Measure.exists_lt_one_forall_norm_charFun_le_of_not_isLatticeLaw`.
-* `MeasureTheory.Measure.not_isLatticeLaw_of_tendsto_cocompact`: a finite nonzero measure whose
-  characteristic function tends to `0` at infinity is not a lattice law.
-* `ProbabilityTheory.variance_pos_of_not_isLatticeLaw`: a square-integrable random variable
+* {forward}`MeasureTheory.Measure.norm_charFun_two_pi_div_eq_one_iff`: for $`h \ne 0`, the
+  characteristic function has modulus one at $`2\pi/h` iff $`P` is carried by some
+  $`a + h\mathbb{Z}`.
+* {forward}`MeasureTheory.Measure.isLatticeLaw_iff_exists_norm_charFun_eq_one`: a probability law on
+  $`\mathbb{R}` is lattice iff
+  {forward_lean (ns := MeasureTheory.Measure)}`‖charFun (P : Measure ℝ) t‖ = 1` for some $`t \ne 0`.
+* {forward}`MeasureTheory.Measure.norm_charFun_lt_one_of_not_isLatticeLaw`: a nonlattice law has
+  {forward_lean (ns := MeasureTheory.Measure)}`‖charFun (P : Measure ℝ) t‖ < 1` for every
+  $`t \ne 0`.
+* {forward}`MeasureTheory.Measure.exists_lt_one_norm_charFun_le_of_not_isLatticeLaw`: for a
+  nonlattice law and $`\delta > 0`, there is $`c < 1` with
+  {forward_lean (ns := MeasureTheory.Measure)}`‖charFun (P : Measure ℝ) t‖ ≤ (c : ℝ)` whenever
+  $`\delta \le |t| \le T`; the compact form is
+  {forward}`MeasureTheory.Measure.exists_lt_one_forall_norm_charFun_le_of_not_isLatticeLaw`.
+* {forward}`MeasureTheory.Measure.not_isLatticeLaw_of_tendsto_cocompact`: a finite nonzero measure
+  whose characteristic function tends to $`0` at infinity is not a lattice law.
+* {forward}`ProbabilityTheory.variance_pos_of_not_isLatticeLaw`: a square-integrable random variable
   whose law is not a lattice law has positive variance.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, §3.5, Theorem 3.5.2.
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, §3.5, Theorem 3.5.2.
 -/
 
 public section
@@ -59,12 +70,12 @@ open scoped Topology
 
 namespace MeasureTheory.Measure
 
-/-- A measure on `ℝ` is a lattice law when it is carried by a translated lattice `a + hℤ` for some
-`a` and some `h > 0`. Point masses are lattice laws. -/
+/-- A measure on $`\mathbb{R}` is a lattice law when it is carried by a translated lattice
+$`a + h\mathbb{Z}` for some $`a` and some $`h > 0`. Point masses are lattice laws. -/
 def IsLatticeLaw (P : Measure ℝ) : Prop :=
   ∃ a : ℝ, ∃ h > 0, P (range fun k : ℤ ↦ a + h * k)ᶜ = 0
 
-/-- Unfolding `IsLatticeLaw`. -/
+/-- Unfolding {name}`IsLatticeLaw`. -/
 theorem isLatticeLaw_def (P : Measure ℝ) :
     P.IsLatticeLaw ↔ ∃ a : ℝ, ∃ h > 0, P (range fun k : ℤ ↦ a + h * k)ᶜ = 0 :=
   Iff.rfl
@@ -78,8 +89,9 @@ theorem isLatticeLaw_dirac (b : ℝ) : (dirac b).IsLatticeLaw :=
 
 variable {P : Measure ℝ} [IsProbabilityMeasure P]
 
-/-- For `h ≠ 0`, the characteristic function of a probability law on `ℝ` has modulus one at the
-frequency `2π/h` exactly when the law is carried by a translated lattice `a + hℤ`. -/
+/-- For $`h \ne 0`, the characteristic function of a probability law on $`\mathbb{R}` has modulus
+one at the frequency $`2\pi/h` exactly when the law is carried by a translated lattice
+$`a + h\mathbb{Z}`. -/
 theorem norm_charFun_two_pi_div_eq_one_iff {h : ℝ} (hh : h ≠ 0) :
     ‖charFun P (2 * π / h)‖ = 1 ↔ ∃ a : ℝ, P (range fun k : ℤ ↦ a + h * k)ᶜ = 0 := by
   rw [norm_charFun_eq_one_iff]
@@ -99,8 +111,8 @@ theorem norm_charFun_two_pi_div_eq_one_iff {h : ℝ} (hh : h ≠ 0) :
     field_simp
 
 variable (P) in
-/-- A probability law on `ℝ` is lattice exactly when its characteristic function has modulus one
-at some nonzero frequency. -/
+/-- A probability law on $`\mathbb{R}` is lattice exactly when its characteristic function has
+modulus one at some nonzero frequency. -/
 theorem isLatticeLaw_iff_exists_norm_charFun_eq_one :
     P.IsLatticeLaw ↔ ∃ t ≠ 0, ‖charFun P t‖ = 1 := by
   constructor
@@ -114,15 +126,15 @@ theorem isLatticeLaw_iff_exists_norm_charFun_eq_one :
     obtain ⟨a, ha⟩ := (norm_charFun_two_pi_div_eq_one_iff (by positivity)).1 h1'
     exact ⟨a, 2 * π / |t|, by positivity, ha⟩
 
-/-- The characteristic function of a nonlattice probability law on `ℝ` has modulus less than one
-at every nonzero frequency. -/
+/-- The characteristic function of a nonlattice probability law on $`\mathbb{R}` has modulus less
+than one at every nonzero frequency. -/
 theorem norm_charFun_lt_one_of_not_isLatticeLaw (hP : ¬ P.IsLatticeLaw) {t : ℝ} (ht : t ≠ 0) :
     ‖charFun P t‖ < 1 :=
   (norm_charFun_le_one t).lt_of_ne fun h1 ↦
     hP ((isLatticeLaw_iff_exists_norm_charFun_eq_one P).2 ⟨t, ht, h1⟩)
 
-/-- The characteristic function of a nonlattice probability law on `ℝ` is bounded away from
-modulus one on every compact set of frequencies not containing `0`. -/
+/-- The characteristic function of a nonlattice probability law on $`\mathbb{R}` is bounded away
+from modulus one on every compact set of frequencies not containing $`0`. -/
 theorem exists_lt_one_forall_norm_charFun_le_of_not_isLatticeLaw (hP : ¬ P.IsLatticeLaw)
     {K : Set ℝ} (hK : IsCompact K) (hK₀ : (0 : ℝ) ∉ K) :
     ∃ c < 1, ∀ t ∈ K, ‖charFun P t‖ ≤ c := by
@@ -130,8 +142,8 @@ theorem exists_lt_one_forall_norm_charFun_le_of_not_isLatticeLaw (hP : ¬ P.IsLa
     fun t ht ↦ norm_charFun_lt_one_of_not_isLatticeLaw hP (ne_of_mem_of_not_mem ht hK₀)
 
 variable (P) in
-/-- The nonlattice bound: for a nonlattice probability law on `ℝ` and `δ > 0`, the characteristic
-function is bounded by some `c < 1` on `δ ≤ |t| ≤ T`. -/
+/-- The nonlattice bound: for a nonlattice probability law on $`\mathbb{R}` and $`\delta > 0`, the
+characteristic function is bounded by some $`c < 1` on $`\delta \le |t| \le T`. -/
 theorem exists_lt_one_norm_charFun_le_of_not_isLatticeLaw (hP : ¬ P.IsLatticeLaw) {δ : ℝ}
     (hδ : 0 < δ) (T : ℝ) :
     ∃ c < 1, ∀ t : ℝ, δ ≤ |t| → |t| ≤ T → ‖charFun P t‖ ≤ c := by
@@ -143,9 +155,10 @@ theorem exists_lt_one_norm_charFun_le_of_not_isLatticeLaw (hP : ¬ P.IsLatticeLa
     fun h ↦ by simp only [mem_ofPred_eq, abs_zero] at h; linarith [h.1]
   exact ⟨c, hc, fun t h₁ h₂ ↦ hle t ⟨h₁, h₂⟩⟩
 
-/-- A finite nonzero measure on `ℝ` whose characteristic function tends to `0` at infinity is not a
-lattice law: a law carried by `a + hℤ` is also carried by `a + (h / k)ℤ`, so the characteristic
-function of its normalization has modulus one at every frequency `2πk / h`. -/
+/-- A finite nonzero measure on $`\mathbb{R}` whose characteristic function tends to $`0` at
+infinity is not a lattice law: a law carried by $`a + h\mathbb{Z}` is also carried by
+$`a + (h / k)\mathbb{Z}`, so the characteristic function of its normalization has modulus one at
+every frequency $`2\pi k / h`. -/
 theorem not_isLatticeLaw_of_tendsto_cocompact {μ : Measure ℝ} [IsFiniteMeasure μ] [NeZero μ]
     (hdecay : Tendsto (charFun μ) (cocompact ℝ) (𝓝 0)) : ¬ μ.IsLatticeLaw := by
   intro hP
@@ -177,7 +190,7 @@ namespace ProbabilityTheory
 open MeasureTheory
 
 /-- A square-integrable real random variable whose law is not a lattice law has positive
-variance: a variance `0` would make it almost surely constant, and a point mass is a lattice
+variance: a variance $`0` would make it almost surely constant, and a point mass is a lattice
 law. -/
 theorem variance_pos_of_not_isLatticeLaw {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ) (h : ¬ (μ.map X).IsLatticeLaw) :

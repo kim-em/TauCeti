@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generated sigma algebras modulo a filter
@@ -15,14 +18,14 @@ Eventually equal maps generate the same sigma algebra modulo a countably complet
 For an almost-everywhere filter, this compares observation sigma algebras after adjoining
 ambient null sets, even when the observations themselves are not ambient measurable.
 
-This file also records the defining property of an `EventuallyMeasurableSet`
-(`TauCeti.eventuallyMeasurableSet_iff`) and its closure under countable unions
-(`EventuallyMeasurableSet.iUnion`), so that callers need not unfold the definition to the
-underlying `eventuallyMeasurableSpace`.
+This file also records the defining property of an {name}`EventuallyMeasurableSet`
+({forward}`TauCeti.eventuallyMeasurableSet_iff`) and its closure under countable unions
+({forward}`EventuallyMeasurableSet.iUnion`), so that callers need not unfold the definition to the
+underlying {name}`eventuallyMeasurableSpace`.
 
-Two sigma algebras agree modulo `l`, each set of one being eventually equal to a set of the
+Two sigma algebras agree modulo $`l`, each set of one being eventually equal to a set of the
 other, exactly when they determine the same sets up to eventual equality
-(`TauCeti.forall_exists_eventuallyEq_iff`).
+({forward}`TauCeti.forall_exists_eventuallyEq_iff`).
 -/
 
 public section
@@ -31,8 +34,8 @@ open MeasureTheory MeasurableSpace
 
 namespace TauCeti
 
-/-- A set is measurable modulo the filter `l` if and only if it is eventually equal along `l` to
-a measurable set. -/
+/-- A set is measurable modulo the filter {lean}`l` if and only if it is eventually equal along
+{lean}`l` to a measurable set. -/
 theorem eventuallyMeasurableSet_iff {α : Type*} {m : MeasurableSpace α} {l : Filter α}
     [CountableInterFilter l] {s : Set α} :
     EventuallyMeasurableSet m l s ↔ ∃ t, MeasurableSet[m] t ∧ s =ᶠ[l] t :=
@@ -51,8 +54,8 @@ theorem eventuallyMeasurableSpace_comap_congr {α β : Type*} [MeasurableSpace �
   · obtain ⟨u, hu, rfl⟩ := measurableSet_comap.mp ht
     exact ⟨X ⁻¹' u, measurableSet_comap.mpr ⟨u, hu, rfl⟩, hst.trans (hXY.symm.preimage u)⟩
 
-/-- Two sigma algebras agree modulo the filter `l`, in the sense that each set of one is
-eventually equal along `l` to a set of the other, exactly when a set is eventually equal to a
+/-- Two sigma algebras agree modulo the filter {lean}`l`, in the sense that each set of one is
+eventually equal along {lean}`l` to a set of the other, exactly when a set is eventually equal to a
 set of the first one if and only if it is eventually equal to a set of the second one. -/
 theorem forall_exists_eventuallyEq_iff {α : Type*} {m₁ m₂ : MeasurableSpace α}
     {l : Filter α} :
@@ -75,8 +78,8 @@ theorem forall_exists_eventuallyEq_iff {α : Type*} {m₁ m₂ : MeasurableSpace
 
 end TauCeti
 
-/-- A countable union of sets that are measurable modulo the filter `l` is measurable modulo
-`l`. -/
+/-- A countable union of sets that are measurable modulo the filter {lean}`l` is measurable modulo
+{lean}`l`. -/
 theorem EventuallyMeasurableSet.iUnion {α ι : Type*} [Countable ι] {m : MeasurableSpace α}
     {l : Filter α} [CountableInterFilter l] {s : ι → Set α}
     (hs : ∀ i, EventuallyMeasurableSet m l (s i)) : EventuallyMeasurableSet m l (⋃ i, s i) :=

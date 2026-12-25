@@ -7,25 +7,29 @@ module
 
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frequencies where a characteristic function equals one
 
 A probability law has characteristic function equal to one at a frequency precisely when
-its phase is almost surely an integer multiple of `2π`. This concerns equality to one,
+its phase is almost surely an integer multiple of $`2\pi`. This concerns equality to one,
 not merely modulus one: the latter also allows translated lattices.
 
-The inner-product-space statement identifies the frequencies `t` with `charFun μ t = 1`.
-On the real line, its phase condition describes an unshifted lattice. Modulus one at `t` is the
-same condition up to a translation: the phases `⟪x, t⟫` lie almost surely in a single coset
-`c + 2πℤ` (`MeasureTheory.norm_charFun_eq_one_iff`), and then the characteristic function at `t`
-is `exp(i c)` (`MeasureTheory.charFun_eq_exp_of_ae_inner_mem`).
-For a probability law on `ℝ≥0`, the characteristic function of its real pushforward equals
-one at `2π/a` exactly when the law is concentrated on `a ℕ`, for `a > 0`. Consequently,
-laws not concentrated on any such unshifted lattice are precisely those for which zero is
-the only such frequency. These criteria require no moment assumption and permit an atom at zero.
+The inner-product-space statement identifies the frequencies $`t` with
+$`\operatorname{charFun}(\mu, t) = 1`. On the real line, its phase condition describes an unshifted
+lattice. Modulus one at $`t` is the same condition up to a translation: the phases
+$`\langle x, t\rangle` lie almost surely in a single coset $`c + 2\pi\mathbb{Z}`
+({forward}`MeasureTheory.norm_charFun_eq_one_iff`), and then the characteristic function at $`t` is
+$`\exp(i c)` ({forward}`MeasureTheory.charFun_eq_exp_of_ae_inner_mem`). For a probability law on
+$`\mathbb{R}\ge0`, the characteristic function of its real pushforward equals one at $`2\pi/a`
+exactly when the law is concentrated on $`a \mathbb{N}`, for $`a > 0`. Consequently, laws not
+concentrated on any such unshifted lattice are precisely those for which zero is the only such
+frequency. These criteria require no moment assumption and permit an atom at zero.
 
-See W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+See W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
 second edition (1971), Chapter XI, for the renewal-theoretic use of the lattice obstruction.
 -/
 
@@ -59,8 +63,8 @@ theorem charFun_eq_one_iff (t : E) :
   · intro h
     exact integral_eq_const h
 
-/-- The frequencies `t` with `charFun μ t = 1` are those whose inner-product phases
-are almost surely integer multiples of `2π`. -/
+/-- The frequencies {lean}`t` with {lean}`charFun μ t = 1` are those whose inner-product phases
+are almost surely integer multiples of $`2\pi`. -/
 theorem charFun_eq_one_iff_ae_inner_mem_int_mul (t : E) :
     charFun μ t = 1 ↔ ∀ᵐ x ∂μ, ∃ n : ℤ, ⟪x, t⟫ = n * (2 * Real.pi) := by
   rw [charFun_eq_one_iff]
@@ -73,8 +77,8 @@ theorem charFun_eq_one_iff_ae_inner_mem_int_mul (t : E) :
     ring
 
 omit [OpensMeasurableSpace E] in
-/-- If the phases `⟪x, t⟫` lie almost surely in a single translated lattice `c + 2πℤ`, then the
-characteristic function at `t` is `exp(i c)`. -/
+/-- If the phases $`\langle x, t\rangle` lie almost surely in a single translated lattice
+$`c + 2\pi\mathbb{Z}`, then the characteristic function at {lean}`t` is $`\exp(i c)`. -/
 theorem charFun_eq_exp_of_ae_inner_mem {t : E} {c : ℝ}
     (h : ∀ᵐ x ∂μ, ∃ n : ℤ, ⟪x, t⟫ = c + n * (2 * Real.pi)) : charFun μ t = exp (c * I) := by
   rw [charFun_apply, integral_congr_ae (g := fun _ ↦ exp (c * I)) ?_]
@@ -83,8 +87,8 @@ theorem charFun_eq_exp_of_ae_inner_mem {t : E} {c : ℝ}
   simp only [hn, exp_eq_exp_iff_exists_int]
   exact ⟨n, by push_cast; ring⟩
 
-/-- A characteristic function has modulus one at a frequency `t` exactly when the phases
-`⟪x, t⟫` lie almost surely in a single translated lattice `c + 2πℤ`. -/
+/-- A characteristic function has modulus one at a frequency {lean}`t` exactly when the phases
+$`\langle x, t\rangle` lie almost surely in a single translated lattice $`c + 2\pi\mathbb{Z}`. -/
 theorem norm_charFun_eq_one_iff (t : E) :
     ‖charFun μ t‖ = 1 ↔ ∃ c : ℝ, ∀ᵐ x ∂μ, ∃ n : ℤ, ⟪x, t⟫ = c + n * (2 * Real.pi) := by
   constructor
@@ -170,8 +174,8 @@ theorem exists_ne_zero_charFun_map_coe_eq_one_iff :
     exact ⟨2 * Real.pi / a, ne_of_gt (by positivity),
       (charFun_map_coe_eq_one_iff μ a ha).mpr h⟩
 
-/-- No unshifted lattice `a ℕ` with `a > 0` carries the law if and only if the characteristic
-function differs from one at every nonzero frequency. -/
+/-- No unshifted lattice $`a \mathbb{N}` with $`a > 0` carries the law if and only if the
+characteristic function differs from one at every nonzero frequency. -/
 theorem forall_ne_zero_charFun_map_coe_ne_one_iff :
     (∀ t : ℝ, t ≠ 0 → charFun (μ.map NNReal.toReal) t ≠ 1) ↔
       ∀ a : ℝ≥0, 0 < a → μ (range (fun n : ℕ => (n : ℝ≥0) * a))ᶜ ≠ 0 := by

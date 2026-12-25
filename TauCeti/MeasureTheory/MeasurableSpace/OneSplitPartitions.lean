@@ -7,14 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import TauCeti.Order.Setoid.Partition.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable one-split partition chains
 
-`TauCeti.OneSplitPartitions` describes finite chains of measurable partitions of a set,
+{forward}`TauCeti.OneSplitPartitions` describes finite chains of measurable partitions of a set,
 each step splitting one part into two. Such chains can be transported along measurable
-embeddings by `TauCeti.OneSplitPartitions.image`. The constructor
-`TauCeti.oneSplitPartitions_univ` turns chains of single splits of measurable partitions
+embeddings by {forward}`TauCeti.OneSplitPartitions.image`. The constructor
+{forward}`TauCeti.oneSplitPartitions_univ` turns chains of single splits of measurable partitions
 of the whole space into this form, for use in successive atom refinements.
 -/
 
@@ -26,9 +29,9 @@ namespace TauCeti
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- `P 0, …, P N` are finite partitions of `s` into nonempty measurable sets, each refining the
-previous one and having exactly one more part. Thus each step splits one part into two and keeps
-the others. The values `P j` for `j > N` are not constrained. -/
+/-- $`P 0, \ldots, P N` are finite partitions of {lean}`s` into nonempty measurable sets, each
+refining the previous one and having exactly one more part. Thus each step splits one part into two
+and keeps the others. The values $`P(j)` for $`j > N` are not constrained. -/
 structure OneSplitPartitions (s : Set Ω) (N : ℕ) (P : ℕ → Finset (Set Ω)) : Prop where
   measurableSet_of_mem : ∀ j ≤ N, ∀ A ∈ P j, MeasurableSet A
   nonempty_of_mem : ∀ j ≤ N, ∀ A ∈ P j, A.Nonempty
@@ -37,8 +40,8 @@ structure OneSplitPartitions (s : Set Ω) (N : ℕ) (P : ℕ → Finset (Set Ω)
   card_succ : ∀ j < N, (P (j + 1)).card = (P j).card + 1
   exists_superset_of_mem : ∀ j < N, ∀ A ∈ P (j + 1), ∃ B ∈ P j, A ⊆ B
 
-/-- One-split partitions of `s` are carried by a measurable embedding `e` to one-split partitions
-of `e '' s`. -/
+/-- One-split partitions of {lean}`s` are carried by a measurable embedding {lean}`e` to one-split
+partitions of $`e '' s`. -/
 theorem OneSplitPartitions.image {Ω' : Type*} [MeasurableSpace Ω'] [DecidableEq (Set Ω)]
     {e : Ω' → Ω} (he : MeasurableEmbedding e) {s : Set Ω'} {N : ℕ} {P : ℕ → Finset (Set Ω')}
     (hP : OneSplitPartitions s N P) :
@@ -68,7 +71,7 @@ theorem OneSplitPartitions.image {Ω' : Type*} [MeasurableSpace Ω'] [DecidableE
     exact ⟨e '' B, Finset.mem_image_of_mem _ hB, image_mono hAB⟩
 
 /-- A chain of single splits of measurable partitions of the whole space is a
-`TauCeti.OneSplitPartitions` of `univ`. -/
+{name}`TauCeti.OneSplitPartitions` of {name}`univ`. -/
 theorem oneSplitPartitions_univ {N : ℕ} {R : ℕ → Finset (Set Ω)} {S : ℕ → Set Ω}
     (hR : ∀ i ≤ N, (∀ A ∈ R i, MeasurableSet A) ∧
       Setoid.IsPartition (R i : Set (Set Ω))) (hRs : ∀ i < N, IsSplit (R i) (R (i + 1)) (S i)) :

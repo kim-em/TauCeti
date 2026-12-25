@@ -10,6 +10,8 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.TypeStar
 
+set_option doc.verso true
+
 /-!
 # Dyadic ball masses at almost every center
 

@@ -11,27 +11,30 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A reciprocal-weighted convex integral comparison
 
-For a finite measure `ν` and an almost everywhere positive function `g`, Jensen's inequality
-with weight `1 / g` compares `∫ Φ(g) / g` with
-`m * Φ (ν.real univ / m)`, where `m = ∫ 1 / g`. Monotonicity of `Φ` and of its perspective
-then allow a lower bound on `ν.real univ` and an upper bound on `m` to be substituted.
-The resulting inequality applies to a level surface with `g` the gradient norm. Empty
-measures and zero denominators are included using the real division convention.
+For a finite measure $`\nu` and an almost everywhere positive function $`g`, Jensen's inequality
+with weight $`1 / g` compares $`\int \Phi(g) / g` with
+$`m \cdot \Phi(\nu(\operatorname{univ}) / m)`, where $`m = \int 1 / g`. Monotonicity of $`\Phi` and
+of its perspective then allow a lower bound on $`\nu(\operatorname{univ})` and an upper bound on
+$`m` to be substituted. The resulting inequality applies to a level surface with $`g` the gradient
+norm. Empty measures and zero denominators are included using the real division convention.
 
-`ConvexOn.setLIntegral_ofReal_mul_inv_le` is a version for extended integrals over two sets that
-needs no integrability or monotonicity: Jensen's inequality for a supporting line compares the
-integrals of `Φ(‖v‖) ‖v‖⁻¹` and `Φ(‖u‖) ‖u‖⁻¹` when `‖v‖` is constant on its set, that set has
-at most the measure of the other, and the integrals of the reciprocal weights compare the other
-way.
+{forward}`ConvexOn.setLIntegral_ofReal_mul_inv_le` is a version for extended integrals over two sets
+that needs no integrability or monotonicity: Jensen's inequality for a supporting line compares the
+integrals of $`\Phi(\|v\|)\,\|v\|^{-1}` and $`\Phi(\|u\|)\,\|u\|^{-1}` when $`\|v\|` is constant on
+its set, that set has at most the measure of the other, and the integrals of the reciprocal weights
+compare the other way.
 
 ## References
 
 * G. Bianchi, R. J. Gardner, P. Gronchi, M. Kiderlen,
-  *The Pólya–Szegő inequality for smoothing rearrangements*, Theorem 5.8.
+  _The Pólya–Szegő inequality for smoothing rearrangements_, Theorem 5.8.
 -/
 
 public section
@@ -41,10 +44,10 @@ open scoped ENNReal
 
 namespace ConvexOn
 
-/-- A reciprocal-weighted Jensen comparison. A lower bound `P` on the measure of a level
-surface and an upper bound `M` on its reciprocal-gradient integral yield a lower bound on
+/-- A reciprocal-weighted Jensen comparison. A lower bound {lean}`P` on the measure of a level
+surface and an upper bound {lean}`M` on its reciprocal-gradient integral yield a lower bound on
 the convex gradient integral. Positivity of the reciprocal integral is derived when the
-measure is nonzero, so the statement also includes empty levels and `M = 0`. -/
+measure is nonzero, so the statement also includes empty levels and $`M = 0`. -/
 theorem mul_map_div_le_integral_div {α : Type*} [MeasurableSpace α] {ν : Measure α}
     [IsFiniteMeasure ν] {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ)
     (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0) {g : α → ℝ}
@@ -102,12 +105,14 @@ theorem mul_map_div_le_integral_div {α : Type*} [MeasurableSpace α] {ν : Meas
         (div_le_div_of_nonneg_right hPν hm.le)) hm.le
     _ ≤ ∫ x, Φ (g x) / g x ∂ν := hJ'
 
-/-- **Jensen's inequality for a supporting line, with reciprocal weights.** This is the levelwise
-comparison behind the Pólya–Szegő inequality. Let `Φ` be convex on `[0, ∞)` with `Φ 0 ≤ 0`, and
-let `u` and `v` be nonvanishing on measurable sets `A` and `B`, with `‖v‖` constant on `B`. If `B`
-has at most the measure of `A`, and the integral of `‖v‖⁻¹` over `B` is finite and at least that
-of `‖u‖⁻¹` over `A`, then the integral of `Φ(‖v‖) ‖v‖⁻¹` over `B` is at most that of
-`Φ(‖u‖) ‖u‖⁻¹` over `A`. -/
+/-- *Jensen's inequality for a supporting line, with reciprocal weights.* This is the levelwise
+comparison behind the Pólya–Szegő inequality. Let {lean}`Φ` be convex on $`[0, \infty)` with
+{lean}`Φ 0 ≤ 0`, and let {lean}`u` and {lean}`v` be nonvanishing on measurable sets {lean}`A` and
+{lean}`B`, with $`\|v\|` constant on {lean}`B`. If {lean}`B` has at most the measure of {lean}`A`,
+and the integral of $`\|v\|^{-1}` over {lean}`B` is finite and at least that of $`\|u\|^{-1}` over
+{lean}`A`, then the integral of $`\Phi(\|v\|)\,\|v\|^{-1}` over {lean}`B` is at most that of
+$`\Phi(\|u\|)\,\|u\|^{-1}` over {lean}`A`.
+-/
 theorem setLIntegral_ofReal_mul_inv_le {X F G : Type*} [MeasurableSpace X]
     {ν : Measure X} [NormedAddCommGroup F] [MeasurableSpace F] [OpensMeasurableSpace F]
     [NormedAddCommGroup G] {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦ0 : Φ 0 ≤ 0)

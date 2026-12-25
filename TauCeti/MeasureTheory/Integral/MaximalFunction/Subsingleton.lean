@@ -6,41 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Integral.MaximalFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal function on a space with at most one point
 
-On a space with at most one point every ball of positive radius is the whole space, so every
-average of `‖f‖ₑ` defining the centred Hardy–Littlewood maximal function
-(`TauCeti.maximalFunction`) is the value of `‖f‖ₑ` at the point, provided the measure is nonzero
-and finite. Then `M f = ‖f‖ₑ` (`TauCeti.maximalFunction_of_subsingleton`).
+On a space with at most one point every ball of positive radius is the whole space, so every average
+of $`\|f\|_e` defining the centred Hardy–Littlewood maximal function
+({name}`TauCeti.maximalFunction`) is the value of $`\|f\|_e` at the point, provided the measure is
+nonzero and finite. Then $`M(f) = \|f\|_e` ({forward}`TauCeti.maximalFunction_of_subsingleton`).
 
-There the strong type `(p, p)` maximal inequality holds with equality for every `p`
-(`TauCeti.lintegral_rpow_maximalFunction_of_subsingleton`), and `1` is the least constant for
-which it holds (`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton`).
+There the strong type $`(p, p)` maximal inequality holds with equality for every $`p`
+({forward}`TauCeti.lintegral_rpow_maximalFunction_of_subsingleton`), and $`1` is the least constant
+for which it holds
+({forward}`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton`).
 
-This is the situation of the zero-dimensional real normed space, where an additive Haar measure
-is a nonzero finite measure on a single point (`Module.finrank_zero_iff`). So `M f = ‖f‖ₑ` there
-too, and the strong type inequality holds with equality and least constant `1`
-(`TauCeti.lintegral_rpow_maximalFunction_of_finrank_eq_zero`,
-`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero`). The constant
-`TauCeti.maximalFunctionConst n p` of the general inequality
-`TauCeti.lintegral_rpow_maximalFunction_le` is a bound and not the optimal constant: in dimension
-`n = 0` at `p = 2` it is `2 · 2 · 2 / 1 · 4⁰ = 8` (`TauCeti.maximalFunctionConst_zero_two`), eight
-times the optimal constant.
+This is the situation of the zero-dimensional real normed space, where an additive Haar measure is a
+nonzero finite measure on a single point ({name}`Module.finrank_zero_iff`). So $`M(f) = \|f\|_e`
+there too, and the strong type inequality holds with equality and least constant $`1`
+({forward}`TauCeti.lintegral_rpow_maximalFunction_of_finrank_eq_zero`,
+{forward}`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero`). The constant
+{forward_lean}`TauCeti.maximalFunctionConst n p` of the general inequality
+{name}`TauCeti.lintegral_rpow_maximalFunction_le` is a bound and not the optimal constant: in
+dimension $`n = 0` at $`p = 2` it is $`2 \cdot 2 \cdot 2 / 1 \cdot 4^0 = 8`
+({forward}`TauCeti.maximalFunctionConst_zero_two`), eight times the optimal constant.
 
 ## Main declarations
 
-* `TauCeti.maximalFunction_of_subsingleton`: `M f = ‖f‖ₑ` on a space with at most one point.
-* `TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton`: the optimal constant
-  of the strong type `(p, p)` inequality on such a space is `1`.
-* `TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero`: the same in
-  dimension `0`.
-* `TauCeti.maximalFunctionConst_zero_two`: the general constant at `n = 0`, `p = 2` is `8`.
+* {forward}`TauCeti.maximalFunction_of_subsingleton`: $`M(f) = \|f\|_e` on a space with at most one
+  point.
+* {forward}`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton`: the optimal
+  constant of the strong type $`(p, p)` inequality on such a space is $`1`.
+* {forward}`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero`: the same in
+  dimension $`0`.
+* {forward}`TauCeti.maximalFunctionConst_zero_two`: the general constant at $`n = 0`, $`p = 2` is
+  $`8`.
 
 ## References
 
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter I, §1.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter I, §1.
 -/
 
 public section
@@ -55,9 +61,9 @@ section Subsingleton
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [ENorm F] {μ : Measure X}
   [IsFiniteMeasure μ] [NeZero μ]
 
-/-- **The maximal function on a space with at most one point** is the extended norm of the
+/-- *The maximal function on a space with at most one point* is the extended norm of the
 function, for a nonzero finite measure: every ball of positive radius is the whole space, and the
-average of `‖f‖ₑ` over it is the value at the point. -/
+average of $`\|f\|_e` over it is the value at the point. -/
 @[simp]
 theorem maximalFunction_of_subsingleton [Subsingleton X] (f : X → F) (x : X) :
     maximalFunction μ f x = ‖f x‖ₑ := by
@@ -70,18 +76,18 @@ theorem maximalFunction_of_subsingleton [Subsingleton X] (f : X → F) (x : X) :
   exact le_antisymm (maximalFunction_le fun r hr => (havg r hr).le)
     ((havg 1 one_pos).ge.trans (setLAverage_le_maximalFunction μ f x one_pos))
 
-/-- **The strong type `(p, p)` maximal inequality on a space with at most one point holds with
-equality**, for every exponent `p` and a nonzero finite measure:
-`∫⁻ (M f) ^ p ∂μ = ∫⁻ ‖f‖ₑ ^ p ∂μ`. -/
+/-- *The strong type $`(p, p)` maximal inequality on a space with at most one point holds with
+equality*, for every exponent {lean}`p` and a nonzero finite measure:
+$`\int^{-} M(f)^p \, \partial\mu = \int^{-} \|f\|_e^p \, \partial\mu`. -/
 theorem lintegral_rpow_maximalFunction_of_subsingleton [Subsingleton X] (f : X → F) (p : ℝ) :
     ∫⁻ x, maximalFunction μ f x ^ p ∂μ = ∫⁻ x, ‖f x‖ₑ ^ p ∂μ := by
   simp only [maximalFunction_of_subsingleton]
 
-/-- **The optimal constant of the maximal inequality on a space with at most one point is `1`**,
-for a nonzero finite measure. For every exponent `p`, the least `C` with
-`∫⁻ (M f) ^ p ≤ C ∫⁻ ‖f‖ₑ ^ p` for every real function `f` is `1`. The constant is attained by
-equality, and the constant function `1`, whose integral is the finite nonzero mass of the space,
-shows that no smaller constant works. -/
+/-- *The optimal constant of the maximal inequality on a space with at most one point is $`1`*, for
+a nonzero finite measure. For every exponent {lean}`p`, the least $`C` with
+$`\int^{-} M(f)^p \le C \int^{-} \|f\|_e^p` for every real function $`f` is $`1`. The constant is
+attained by equality, and the constant function $`1`, whose integral is the finite nonzero mass of
+the space, shows that no smaller constant works. -/
 theorem isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton [Subsingleton X] (p : ℝ) :
     IsLeast {C : ℝ≥0∞ | ∀ f : X → ℝ, ∫⁻ x, maximalFunction μ f x ^ p ∂μ ≤
       C * ∫⁻ x, ‖f x‖ₑ ^ p ∂μ} 1 := by
@@ -100,21 +106,21 @@ section ZeroDimensional
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [FiniteDimensional ℝ E] [ENorm F] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The strong type `(p, p)` maximal inequality in dimension zero holds with equality**, for every
-exponent `p`: `∫⁻ (M f) ^ p ∂μ = ∫⁻ ‖f‖ₑ ^ p ∂μ`. The space is a single point, and an additive Haar
-measure on it is nonzero and finite, so this is
-`TauCeti.lintegral_rpow_maximalFunction_of_subsingleton`. -/
+/-- *The strong type $`(p, p)` maximal inequality in dimension zero holds with equality*, for every
+exponent {lean}`p`: $`\int^{-} M(f)^p \, \partial\mu = \int^{-} \|f\|_e^p \, \partial\mu`. The space
+is a single point, and an additive Haar measure on it is nonzero and finite, so this is
+{name}`TauCeti.lintegral_rpow_maximalFunction_of_subsingleton`. -/
 theorem lintegral_rpow_maximalFunction_of_finrank_eq_zero (hE : finrank ℝ E = 0) (f : E → F)
     (p : ℝ) : ∫⁻ x, maximalFunction μ f x ^ p ∂μ = ∫⁻ x, ‖f x‖ₑ ^ p ∂μ :=
   have : Subsingleton E := Module.finrank_zero_iff.1 hE
   lintegral_rpow_maximalFunction_of_subsingleton f p
 
-/-- **The optimal constant of the maximal inequality in dimension zero is `1`.** For every
-exponent `p`, the least `C` with `∫⁻ (M f) ^ p ≤ C ∫⁻ ‖f‖ₑ ^ p` for every real function `f` is `1`
-(`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton`). For `1 < p`, where
-`TauCeti.lintegral_rpow_maximalFunction_le` applies, its general constant
-`TauCeti.maximalFunctionConst 0 p` is a bound for it; at `p = 2` that constant is `8`
-(`TauCeti.maximalFunctionConst_zero_two`). -/
+/-- *The optimal constant of the maximal inequality in dimension zero is $`1`.* For every exponent
+{lean}`p`, the least $`C` with $`\int^{-} M(f)^p \le C \int^{-} \|f\|_e^p` for every real function
+$`f` is $`1` ({name}`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_subsingleton`). For
+$`1 < p`, where {name}`TauCeti.lintegral_rpow_maximalFunction_le` applies, its general constant
+{lean}`TauCeti.maximalFunctionConst 0 p` is a bound for it; at $`p = 2` that constant is $`8`
+({forward}`TauCeti.maximalFunctionConst_zero_two`). -/
 theorem isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero (hE : finrank ℝ E = 0)
     (p : ℝ) :
     IsLeast {C : ℝ≥0∞ | ∀ f : E → ℝ, ∫⁻ x, maximalFunction μ f x ^ p ∂μ ≤
@@ -124,10 +130,10 @@ theorem isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero (hE :
 
 end ZeroDimensional
 
-/-- **The constant of the strong type `(2, 2)` maximal inequality in dimension zero** is
-`2 · 2 · 2 ^ 1 / 1 · 4 ^ 0 = 8`. It bounds the optimal constant `1` of that dimension
-(`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero`) and is not equal to
-it. -/
+/-- *The constant of the strong type $`(2, 2)` maximal inequality in dimension zero* is
+$`2 \cdot 2 \cdot 2^1 / 1 \cdot 4^0 = 8`. It bounds the optimal constant $`1` of that dimension
+({name}`TauCeti.isLeast_setOf_lintegral_rpow_maximalFunction_le_of_finrank_eq_zero`) and is not
+equal to it. -/
 theorem maximalFunctionConst_zero_two : maximalFunctionConst 0 2 = 8 := by
   rw [maximalFunctionConst_def]
   norm_num

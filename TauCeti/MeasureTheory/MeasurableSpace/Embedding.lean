@@ -6,50 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable embeddings and equivalences
 
 A map out of a countable type into a type with measurable singletons is a measurable embedding if
-and only if it is measurable and injective (`TauCeti.measurableEmbedding_iff_measurable_injective`):
-every subset of the domain is countable, hence so is its image, hence measurable. When the domain
-also has measurable singletons, measurability is automatic, so measurable embeddings are exactly the
-injective maps (`TauCeti.measurableEmbedding_iff_injective`).
+and only if it is measurable and injective
+({forward}`TauCeti.measurableEmbedding_iff_measurable_injective`): every subset of the domain is
+countable, hence so is its image, hence measurable. When the domain also has measurable singletons,
+measurability is automatic, so measurable embeddings are exactly the injective maps
+({forward}`TauCeti.measurableEmbedding_iff_injective`).
 
 The two inclusions into a disjoint union are measurable embeddings, so pushing a measure forward
 along them preserves the measure of every set, measurable or not. A product of measurable
 embeddings, all but countably many of which are surjective, is likewise a measurable embedding
-(`MeasurableEmbedding.piMap`), because coordinatewise pullbacks generate the product σ-algebra
-and the product of the factor ranges then constrains only countably many coordinates.
+({forward}`MeasurableEmbedding.piMap`), because coordinatewise pullbacks generate the product
+σ-algebra and the product of the factor ranges then constrains only countably many coordinates.
 
-On measurable equivalences, function-coercion simp lemmas identify `MeasurableEquiv.refl`,
-`MeasurableEquiv.prodCongr`, and `MeasurableEquiv.prodComm` with `id`, `Prod.map`, and `Prod.swap`,
-`MeasurableEquiv.piCongrRight e` and its inverse with applying `e i` and `(e i).symm` in each
-coordinate `i`, and the coordinate relabelling
-`MeasurableEquiv.arrowCongr' σ.symm (MeasurableEquiv.refl β)` with precomposition by `σ`.
-`MeasurableEquiv.boolArrowEquivProd` lifts `Equiv.boolArrowEquivProd` to `(Bool → α) ≃ᵐ α × α`.
-Application lemmas unfold Mathlib's `MeasurableEquiv.arrowProdEquivProdArrow` and its inverse.
+On measurable equivalences, function-coercion simp lemmas identify {name}`MeasurableEquiv.refl`,
+{name}`MeasurableEquiv.prodCongr`, and {name}`MeasurableEquiv.prodComm` with {name}`id`,
+{name}`Prod.map`, and {name}`Prod.swap`, {name}`MeasurableEquiv.piCongrRight` applied to $`e` and
+its inverse with applying $`e(i)` and the inverse {name}`MeasurableEquiv.symm` of $`e(i)` in each
+coordinate $`i`, and the coordinate relabelling
+{name}`MeasurableEquiv.arrowCongr'` applied to the inverse of $`\sigma` and to
+{name}`MeasurableEquiv.refl` with precomposition by $`\sigma`.
+{forward}`MeasurableEquiv.boolArrowEquivProd` lifts {name}`Equiv.boolArrowEquivProd` to a measurable
+equivalence between $`\operatorname{Bool} \to \alpha` and $`\alpha \times \alpha`. Application
+lemmas unfold Mathlib's {name}`MeasurableEquiv.arrowProdEquivProdArrow` and its inverse.
 
 ## Main declarations
 
-* `TauCeti.measurableEmbedding_iff_measurable_injective` and
-  `TauCeti.measurableEmbedding_iff_injective`
-* `MeasurableEmbedding.inl` and `MeasurableEmbedding.inr`
-* `MeasurableSpace.comap_piMap` and `MeasurableEmbedding.piMap`
-* `MeasurableEquiv.coe_refl`, `MeasurableEquiv.coe_prodCongr`, and `MeasurableEquiv.coe_prodComm`
-* `MeasurableEquiv.coe_piCongrRight` and `MeasurableEquiv.coe_piCongrRight_symm`
-* `MeasurableEquiv.coe_arrowCongr'_symm_refl`
-* `MeasurableEquiv.boolArrowEquivProd`
-* `MeasurableEquiv.arrowProdEquivProdArrow_apply` and
-  `MeasurableEquiv.arrowProdEquivProdArrow_symm_apply`
+* {forward}`TauCeti.measurableEmbedding_iff_measurable_injective` and
+  {forward}`TauCeti.measurableEmbedding_iff_injective`
+* {forward}`MeasurableEmbedding.inl` and {forward}`MeasurableEmbedding.inr`
+* {forward}`MeasurableSpace.comap_piMap` and {forward}`MeasurableEmbedding.piMap`
+* {forward}`MeasurableEquiv.coe_refl`, {forward}`MeasurableEquiv.coe_prodCongr`, and
+  {forward}`MeasurableEquiv.coe_prodComm`
+* {forward}`MeasurableEquiv.coe_piCongrRight` and {forward}`MeasurableEquiv.coe_piCongrRight_symm`
+* {forward}`MeasurableEquiv.coe_arrowCongr'_symm_refl`
+* {forward}`MeasurableEquiv.boolArrowEquivProd`
+* {forward}`MeasurableEquiv.arrowProdEquivProdArrow_apply` and
+  {forward}`MeasurableEquiv.arrowProdEquivProdArrow_symm_apply`
 -/
 
 public section
 
 open MeasureTheory
 
-/-- Pulling back the product σ-algebra along `Pi.map f` gives the product of the coordinatewise
-pullback σ-algebras. -/
+/-- Pulling back the product σ-algebra along {lean}`Pi.map f` gives the product of the
+coordinatewise pullback σ-algebras. -/
 theorem MeasurableSpace.comap_piMap {ι : Type*} {α β : ι → Type*}
     [mβ : ∀ i, MeasurableSpace (β i)] (f : ∀ i, α i → β i) :
     MeasurableSpace.pi.comap (Pi.map f) =
@@ -120,42 +128,43 @@ theorem MeasurableEmbedding.inr {α β : Type*} [MeasurableSpace α] [Measurable
 
 namespace MeasurableEquiv
 
-/-- The coercion of `MeasurableEquiv.refl` to a function is `id`. -/
+/-- The coercion of {name}`MeasurableEquiv.refl` to a function is {name}`id`. -/
 @[simp]
 theorem coe_refl (α : Type*) [MeasurableSpace α] : ⇑(refl α) = id :=
   (rfl)
 
-/-- The coercion of `MeasurableEquiv.prodCongr` to a function is `Prod.map`. -/
+/-- The coercion of {name}`MeasurableEquiv.prodCongr` to a function is {name}`Prod.map`. -/
 @[simp]
 theorem coe_prodCongr {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β]
     [MeasurableSpace γ] [MeasurableSpace δ] (e₁ : α ≃ᵐ β) (e₂ : γ ≃ᵐ δ) :
     ⇑(e₁.prodCongr e₂) = Prod.map e₁ e₂ :=
   (rfl)
 
-/-- The coercion of `MeasurableEquiv.prodComm` to a function is `Prod.swap`. -/
+/-- The coercion of {name}`MeasurableEquiv.prodComm` to a function is {name}`Prod.swap`. -/
 @[simp]
 theorem coe_prodComm {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] :
     ⇑(prodComm : α × β ≃ᵐ β × α) = Prod.swap :=
   (rfl)
 
-/-- The coercion of `MeasurableEquiv.piCongrRight e` to a function applies `e i` in each
-coordinate `i`. -/
+/-- The coercion of {lean}`MeasurableEquiv.piCongrRight e` to a function applies $`e(i)` in each
+coordinate $`i`. -/
 @[simp]
 theorem coe_piCongrRight {ι : Type*} {α β : ι → Type*} [∀ i, MeasurableSpace (α i)]
     [∀ i, MeasurableSpace (β i)] (e : ∀ i, α i ≃ᵐ β i) :
     ⇑(piCongrRight e) = fun x i ↦ e i (x i) :=
   (rfl)
 
-/-- The coercion of the inverse of `MeasurableEquiv.piCongrRight e` to a function applies
-`(e i).symm` in each coordinate `i`. -/
+/-- The coercion of the inverse of {lean}`MeasurableEquiv.piCongrRight e` to a function applies
+the inverse {name}`MeasurableEquiv.symm` of $`e(i)` in each coordinate $`i`. -/
 @[simp]
 theorem coe_piCongrRight_symm {ι : Type*} {α β : ι → Type*} [∀ i, MeasurableSpace (α i)]
     [∀ i, MeasurableSpace (β i)] (e : ∀ i, α i ≃ᵐ β i) :
     ⇑(piCongrRight e).symm = fun x i ↦ (e i).symm (x i) :=
   (rfl)
 
-/-- Relabelling the coordinates along `σ`: the coercion of `MeasurableEquiv.arrowCongr' σ.symm`
-with the identity on values is precomposition `x ↦ x ∘ σ`. -/
+/-- Relabelling the coordinates along {lean}`σ`: the coercion of {name}`MeasurableEquiv.arrowCongr'`
+applied to {lean}`σ.symm` with the identity on values is precomposition $`x \mapsto x \circ \sigma`.
+-/
 @[simp]
 theorem coe_arrowCongr'_symm_refl {α₁ α₂ β : Type*} [MeasurableSpace β] (σ : α₁ ≃ α₂) :
     ⇑(arrowCongr' σ.symm (refl β)) = fun x ↦ x ∘ σ := by
@@ -163,35 +172,37 @@ theorem coe_arrowCongr'_symm_refl {α₁ α₂ β : Type*} [MeasurableSpace β] 
   rw [← coe_toEquiv]
   exact Equiv.arrowCongr'_apply σ.symm (Equiv.refl β) x i
 
-/-- The function type `Bool → α` is measurably equivalent to `α × α`, sending `f` to
-`(f false, f true)`. Measurable version of `Equiv.boolArrowEquivProd`. -/
+/-- The function type {lean}`Bool → α` is measurably equivalent to $`\alpha \times \alpha`, sending
+$`f` to $`(f(\mathrm{false}), f(\mathrm{true}))`. Measurable version of
+{name}`Equiv.boolArrowEquivProd`. -/
 def boolArrowEquivProd (α : Type*) [MeasurableSpace α] : (Bool → α) ≃ᵐ α × α where
   toEquiv := Equiv.boolArrowEquivProd α
   measurable_toFun := (measurable_pi_apply false).prodMk (measurable_pi_apply true)
   measurable_invFun := measurable_pi_iff.2 <| Bool.forall_bool.2 ⟨measurable_fst, measurable_snd⟩
 
-/-- Applying `MeasurableEquiv.boolArrowEquivProd` evaluates at `false` and `true`. -/
+/-- Applying {name}`MeasurableEquiv.boolArrowEquivProd` evaluates at {name}`false` and {name}`true`.
+-/
 @[simp]
 theorem boolArrowEquivProd_apply (α : Type*) [MeasurableSpace α] (f : Bool → α) :
     boolArrowEquivProd α f = (f false, f true) :=
   (rfl)
 
-/-- Applying `(MeasurableEquiv.boolArrowEquivProd α).symm` selects the second coordinate on `true`
-and the first coordinate on `false`. -/
+/-- Applying {lean}`(MeasurableEquiv.boolArrowEquivProd α).symm` selects the second coordinate on
+{name}`true` and the first coordinate on {name}`false`. -/
 @[simp]
 theorem boolArrowEquivProd_symm_apply (α : Type*) [MeasurableSpace α] (p : α × α) (b : Bool) :
     (boolArrowEquivProd α).symm p b = if b then p.2 else p.1 :=
   (rfl)
 
-/-- Applying `MeasurableEquiv.arrowProdEquivProdArrow` splits a function into a product into its
-two component functions. -/
+/-- Applying {name}`MeasurableEquiv.arrowProdEquivProdArrow` splits a function into a product into
+its two component functions. -/
 @[simp]
 theorem arrowProdEquivProdArrow_apply {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (f : γ → α × β) :
     arrowProdEquivProdArrow α β γ f = (fun c ↦ (f c).1, fun c ↦ (f c).2) :=
   (rfl)
 
-/-- Applying `(MeasurableEquiv.arrowProdEquivProdArrow α β γ).symm` pairs two functions
+/-- Applying {lean}`(MeasurableEquiv.arrowProdEquivProdArrow α β γ).symm` pairs two functions
 pointwise. -/
 @[simp]
 theorem arrowProdEquivProdArrow_symm_apply {α β γ : Type*} [MeasurableSpace α]

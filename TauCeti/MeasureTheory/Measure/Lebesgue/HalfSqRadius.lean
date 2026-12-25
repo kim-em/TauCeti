@@ -14,33 +14,37 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing Lebesgue measure forward by half the squared radius
 
-The map `(q, p) ↦ (q² + p²) / 2` sends planar Lebesgue measure to `2π` times Lebesgue measure on
-the half-line `[0, ∞)` (`TauCeti.map_volume_half_sq_add_sq`): in polar coordinates `(r, θ)` the
-area element is `r dr dθ = ds dθ` for `s = r² / 2`, and the angle ranges over an interval of
-length `2π`. Read on `ℂ`, half the squared modulus does the same
-(`TauCeti.map_volume_complex_half_sq_norm`). Taking products, the map
-`(q, p) ↦ ((q_i² + p_i²) / 2)_i` on `ℝ^ι × ℝ^ι` sends Lebesgue measure to `(2π)^|ι|` times
-Lebesgue measure on the closed positive orthant (`TauCeti.map_volume_pi_half_sq_add_sq`), and so
-does the same map on `EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`
-(`TauCeti.map_volume_euclideanSpace_half_sq_add_sq`).
+The map $`(q, p) \mapsto (q^2 + p^2) / 2` sends planar Lebesgue measure to $`2\pi` times Lebesgue
+measure on the half-line $`[0, \infty)` ({forward}`TauCeti.map_volume_half_sq_add_sq`): in polar
+coordinates $`(r, \theta)` the area element is `r dr dθ = ds dθ` for $`s = r^2 / 2`, and the angle
+ranges over an interval of length $`2\pi`. Read on $`\mathbb{C}`, half the squared modulus does the
+same ({forward}`TauCeti.map_volume_complex_half_sq_norm`). Taking products, the map
+$`(q, p) \mapsto ((q_i^2 + p_i^2) / 2)_i` on $`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}` sends
+Lebesgue measure to `(2π)^|ι|` times Lebesgue measure on the closed positive orthant
+({forward}`TauCeti.map_volume_pi_half_sq_add_sq`), and so does the same map on
+{forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`
+({forward}`TauCeti.map_volume_euclideanSpace_half_sq_add_sq`).
 
-Read on `ℂ^ι` with `z_i = q_i + i p_i`, these maps are the moment maps `|z_i|² / 2` of the reversed
-rotation actions `z_i ↦ exp(-i θ_i) z_i` of the circle and of the torus, and the statements
-compute their Duistermaat–Heckman measures.
+Read on $`\mathbb{C}^{\iota}` with $`z_i = q_i + i p_i`, these maps are the moment maps `|z_i|² / 2`
+of the reversed rotation actions $`z_i \mapsto \exp(-i \theta_i) z_i` of the circle and of the
+torus, and the statements compute their Duistermaat–Heckman measures.
 
-Pushing forward instead by the total squared radius `ω ↦ ∑ ‖ω i‖²` of `ℂ^ι`, `k = card ι ≥ 1`,
-gives the measure on `(0, ∞)` with density `π ^ k r ^ (k - 1) / (k - 1)!`
-(`TauCeti.measurePreserving_sum_norm_sq`), read off from the volume `a ^ k π ^ k / k!` of the
-ball `∑ ‖ω i‖² < a` (`TauCeti.volume_sum_norm_sq_lt`).
+Pushing forward instead by the total squared radius `ω ↦ ∑ ‖ω i‖²` of $`\mathbb{C}^{\iota}`,
+$`k = \operatorname{card} \iota \ge 1`, gives the measure on $`(0, \infty)` with density
+$`\pi^k r^{k - 1} / (k - 1)!` ({forward}`TauCeti.measurePreserving_sum_norm_sq`), read off from the
+volume $`a^k \pi^k / k!` of the ball `∑ ‖ω i‖² < a` ({forward}`TauCeti.volume_sum_norm_sq_lt`).
 
 ## Provenance
 
-`TauCeti.volume_sum_norm_sq_lt` and `TauCeti.measurePreserving_sum_norm_sq` are adapted from
-`New.volume_map_normSq_Iio` and `New.measurePreserving_normSq_sphereDensity` in
+{forward}`TauCeti.volume_sum_norm_sq_lt` and {forward}`TauCeti.measurePreserving_sum_norm_sq` are
+adapted from `New.volume_map_normSq_Iio` and `New.measurePreserving_normSq_sphereDensity` in
 `src/Lib/DiscreteSeries/Haar/TotalMass.lean` of grh-lean (https://github.com/lsernau/grh-lean,
 Apache 2.0, Copyright 2026 Anthropic, PBC).
 
@@ -59,8 +63,8 @@ namespace TauCeti
 open MeasureTheory Set
 open scoped ENNReal Real
 
-/-- **Half the squared radius pushes planar Lebesgue measure to `2π` times Lebesgue measure on
-`[0, ∞)`.** -/
+/-- *Half the squared radius pushes planar Lebesgue measure to $`2\pi` times Lebesgue measure on
+$`[0, \infty)`.* -/
 theorem map_volume_half_sq_add_sq :
     (volume : Measure (ℝ × ℝ)).map (fun x ↦ (x.1 ^ 2 + x.2 ^ 2) / 2) =
       ENNReal.ofReal (2 * π) • volume.restrict (Ici 0) := by
@@ -113,9 +117,9 @@ theorem map_volume_half_sq_add_sq :
     mul_comm]
   ring_nf
 
-/-- **Half the squared modulus pushes Lebesgue measure on `ℂ` to `2π` times Lebesgue measure on
-`[0, ∞)`**: the plane case `TauCeti.map_volume_half_sq_add_sq`, read in the coordinates
-`z = x + i y`. -/
+/-- *Half the squared modulus pushes Lebesgue measure on $`\mathbb{C}` to $`2\pi` times Lebesgue
+measure on $`[0, \infty)`*: the plane case {name}`TauCeti.map_volume_half_sq_add_sq`, read in the
+coordinates `z = x + i y`. -/
 theorem map_volume_complex_half_sq_norm :
     (volume : Measure ℂ).map (fun z ↦ ‖z‖ ^ 2 / 2) =
       ENNReal.ofReal (2 * π) • volume.restrict (Ici 0) := by
@@ -129,8 +133,8 @@ theorem map_volume_complex_half_sq_norm :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Half the squared radii push Lebesgue measure on `ℝ^ι × ℝ^ι` to `(2π)^|ι|` times Lebesgue
-measure on the closed positive orthant of `ℝ^ι`.** -/
+/-- *Half the squared radii push Lebesgue measure on $`\mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`
+to `(2π)^|ι|` times Lebesgue measure on the closed positive orthant of $`\mathbb{R}^{\iota}`.* -/
 theorem map_volume_pi_half_sq_add_sq :
     (volume : Measure ((ι → ℝ) × (ι → ℝ))).map (fun x i ↦ (x.1 i ^ 2 + x.2 i ^ 2) / 2) =
       ENNReal.ofReal (2 * π) ^ Fintype.card ι • volume.restrict (univ.pi fun _ ↦ Ici 0) := by
@@ -156,9 +160,9 @@ theorem map_volume_pi_half_sq_add_sq :
   rw [Measure.restrict_apply (MeasurableSet.univ_pi hs), ← pi_inter_distrib, volume_pi_pi,
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
 
-/-- **Half the squared radii push Lebesgue measure on `ℂ^ι` to `(2π)^|ι|` times Lebesgue measure
-on the closed positive orthant of `ℝ^ι`**, with `ℂ^ι` read as
-`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
+/-- *Half the squared radii push Lebesgue measure on $`\mathbb{C}^{\iota}` to `(2π)^|ι|` times
+Lebesgue measure on the closed positive orthant of $`\mathbb{R}^{\iota}`*, with
+$`\mathbb{C}^{\iota}` read as {lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
 theorem map_volume_euclideanSpace_half_sq_add_sq :
     (volume : Measure (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)).map
         (fun x i ↦ (x.1 i ^ 2 + x.2 i ^ 2) / 2) =
@@ -179,7 +183,8 @@ section SumNormSq
 
 open scoped Nat
 
-/-- The volume of the set `∑ ‖ω i‖² < a` in `ℂ ^ ι` is `a ^ k π ^ k / k!`, `k = card ι`. -/
+/-- The volume of the set `∑ ‖ω i‖² < a` in $`\mathbb{C}^{\iota}` is $`a^k \pi^k / k!`,
+$`k = \operatorname{card} \iota`. -/
 theorem volume_sum_norm_sq_lt [Nonempty ι] {a : ℝ} (ha : 0 ≤ a) :
     volume {ω : ι → ℂ | ∑ i, ‖ω i‖ ^ 2 < a} =
       ENNReal.ofReal (a ^ Fintype.card ι * (π ^ Fintype.card ι / (Fintype.card ι)!)) := by
@@ -194,9 +199,10 @@ theorem volume_sum_norm_sq_lt [Nonempty ι] {a : ℝ} (ha : 0 ≤ a) :
   have h2 : Real.Gamma (2 / 2 + 1) = 1 := by simpa using Real.Gamma_nat_eq_factorial 1
   rw [h2, mul_one, mul_div_cancel_left₀ _ two_ne_zero, Real.Gamma_nat_eq_factorial]
 
-/-- The map `ω ↦ ∑ ‖ω i‖²` carries Lebesgue measure on `ℂ ^ ι` to the measure on `(0, ∞)` with
-density `π ^ k r ^ (k - 1) / (k - 1)!`, where `k = card ι ≥ 1`: the sphere of radius `√r` has
-area `2 π ^ k r ^ (k - 1 / 2) / (k - 1)!`. -/
+/-- The map `ω ↦ ∑ ‖ω i‖²` carries Lebesgue measure on $`\mathbb{C}^{\iota}` to the measure on
+$`(0, \infty)` with density $`\pi^k r^{k - 1} / (k - 1)!`, where
+$`k = \operatorname{card} \iota \ge 1`: the sphere of radius $`\sqrt{r}` has area
+$`2 \pi^k r^{k - 1 / 2} / (k - 1)!`. -/
 theorem measurePreserving_sum_norm_sq [Nonempty ι] :
     MeasurePreserving (fun ω : ι → ℂ ↦ ∑ i, ‖ω i‖ ^ 2) volume
       ((volume.restrict (Ioi 0)).withDensity fun r ↦

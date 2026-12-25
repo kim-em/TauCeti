@@ -9,16 +9,18 @@ public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.WeakStar
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.SecondCountable
 import Mathlib.Analysis.Normed.Module.WeakDual
 
+set_option doc.verso true
+
 /-!
-# Sequential weak-* limits of bounded scalar measures
+# Sequential weak-\* limits of bounded scalar measures
 
 On a second-countable locally compact Hausdorff space, a variation-bounded sequence of scalar
-measures admits a common subsequence converging against every `C₀` function. The limiting
+measures admits a common subsequence converging against every $`C_0` function. The limiting
 measure has regular variation bounded by the same constant. This sequential form allows
-weak-* measure limits to be compared with almost-everywhere subsequences of strong `L¹` limits.
+weak-\* measure limits to be compared with almost-everywhere subsequences of strong $`L^1` limits.
 
 The proof uses Mathlib's sequential Banach–Alaoglu theorem and the scalar Riesz representation
-`StrongDual.exists_unique_vectorMeasure_zeroAtInfty`.
+{name}`StrongDual.exists_unique_vectorMeasure_zeroAtInfty`.
 -/
 
 public noncomputable section
@@ -54,8 +56,8 @@ theorem exists_subseq_tendsto_integralZeroAtInfty_of_variation_le
       WeakDual.toStrongDual_apply, integralZeroAtInfty_apply, htest f] using
       WeakDual.tendsto_iff_forall_eval_tendsto.mp hlim f
 
-/-- An `L¹`-bounded sequence of scalar densities admits a common subsequence converging on
-all `C₀` tests to a finite scalar measure of regular variation bounded by the same constant. -/
+/-- An $`L^1`-bounded sequence of scalar densities admits a common subsequence converging on
+all $`C_0` tests to a finite scalar measure of regular variation bounded by the same constant. -/
 theorem exists_subseq_tendsto_integral_mul_of_integral_norm_le
     {ρ : Measure X} (k : ℕ → X → 𝕜) (hk : ∀ n, Integrable (k n) ρ) {C : ℝ}
     (hC : ∀ n, ∫ x, ‖k n x‖ ∂ρ ≤ C) :

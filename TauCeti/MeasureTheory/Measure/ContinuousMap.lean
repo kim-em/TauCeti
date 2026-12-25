@@ -10,41 +10,45 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import TauCeti.Topology.CompactOpen
 import TauCeti.MeasureTheory.Constructions.Projective
 import TauCeti.MeasureTheory.Measure.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws on spaces of continuous maps
 
-A law on the path space `C(T, E)` whose time marginals at the times of a countable dense set are
-concentrated on a closed set `F` is concentrated on the paths with values in `F` at all times.
-When `F` is the range of a closed embedding `g : C(X, E)`, the law is therefore the image of a law
-on `C(T, X)` under postcomposition with `g`.
+A law on the path space $`C(T, E)` whose time marginals at the times of a countable dense set are
+concentrated on a closed set $`F` is concentrated on the paths with values in $`F` at all times.
+When $`F` is the range of a closed embedding $`g : C(X, E)`, the law is therefore the image of a law
+on $`C(T, X)` under postcomposition with $`g`.
 
-When `T` is second-countable and locally compact and `E` is second-countable and regular
-with its Borel measurable structure, finite Borel laws on `C(T, E)`, or on the fixed-basepoint
-subspace `BasedMap`, are uniquely determined by their finite-dimensional laws, and already by
-those at the times of any dense set.
+When $`T` is second-countable and locally compact and $`E` is second-countable and regular with its
+Borel measurable structure, finite Borel laws on $`C(T, E)`, or on the fixed-basepoint subspace
+{forward_lean (ns := TauCeti)}`BasedMap`, are uniquely determined by their finite-dimensional laws,
+and already by those at the times of any dense set.
 
 ## Main results
 
-* `TauCeti.ae_forall_apply_mem_of_dense`: a law on continuous paths whose time marginals at the
-  times of a countable dense set are concentrated on a closed set is concentrated on the paths
+* {forward}`TauCeti.ae_forall_apply_mem_of_dense`: a law on continuous paths whose time marginals at
+  the times of a countable dense set are concentrated on a closed set is concentrated on the paths
   with values in that set.
-* `TauCeti.ae_mem_range_postcomp_of_dense`: if the closed set is the range of a closed embedding
-  `g`, the law is concentrated on the range of postcomposition with `g`.
-* `TauCeti.map_comap_postcomp_of_dense`: such a law is the pushforward of its pullback along
-  postcomposition with `g`.
-* `TauCeti.isProbabilityMeasure_comap_postcomp_of_dense`: the pullback of such a probability law
-  is a probability law.
-* `TauCeti.continuousMap_measure_ext_of_dense`: finite-dimensional laws at the times of a dense
-  set determine a finite Borel law on continuous maps.
-* `TauCeti.continuousMap_measure_ext_of_forall_finset_map_restrict_eq`: finite-dimensional
+* {forward}`TauCeti.ae_mem_range_postcomp_of_dense`: if the closed set is the range of a closed
+  embedding $`g`, the law is concentrated on the range of postcomposition with $`g`.
+* {forward}`TauCeti.map_comap_postcomp_of_dense`: such a law is the pushforward of its pullback
+  along postcomposition with $`g`.
+* {forward}`TauCeti.isProbabilityMeasure_comap_postcomp_of_dense`: the pullback of such a
+  probability law is a probability law.
+* {forward}`TauCeti.continuousMap_measure_ext_of_dense`: finite-dimensional laws at the times of a
+  dense set determine a finite Borel law on continuous maps.
+* {forward}`TauCeti.continuousMap_measure_ext_of_forall_finset_map_restrict_eq`: finite-dimensional
   laws determine a finite Borel law on continuous maps.
-* `TauCeti.basedMap_measure_ext_of_forall_finset_map_restrict_eq`: the corresponding
+* {forward}`TauCeti.basedMap_measure_ext_of_forall_finset_map_restrict_eq`: the corresponding
   uniqueness criterion for based continuous maps.
 
 ## References
 
-* Mathlib's `IsProjectiveLimit.unique`: uniqueness of finite-dimensional projective limits.
+* Mathlib's {name (full := MeasureTheory.IsProjectiveLimit.unique)}`IsProjectiveLimit.unique`:
+  uniqueness of finite-dimensional projective limits.
 -/
 
 public section
@@ -56,17 +60,18 @@ namespace TauCeti
 variable {T X E : Type*} [TopologicalSpace T] [TopologicalSpace X] [TopologicalSpace E]
   {D : Set T}
 
-/-- A law on paths `C(T, E)` whose time marginals at the times of a countable dense set `D` are
-concentrated on a closed set `F` is concentrated on the paths with values in `F` at all times. -/
+/-- A law on paths $`C(T, E)` whose time marginals at the times of a countable dense set {lean}`D`
+are concentrated on a closed set {lean}`F` is concentrated on the paths with values in {lean}`F` at
+all times. -/
 theorem ae_forall_apply_mem_of_dense [MeasurableSpace C(T, E)] {η : Measure C(T, E)}
     (hDc : D.Countable) (hDd : Dense D) {F : Set E} (hF : IsClosed F)
     (h : ∀ t ∈ D, ∀ᵐ γ ∂η, γ t ∈ F) : ∀ᵐ γ ∂η, ∀ t, γ t ∈ F := by
   filter_upwards [(ae_ball_iff hDc).2 h] with γ hγ t
   exact hDd.denseRange_subtypeVal.induction_on t (hF.preimage γ.continuous) fun s ↦ hγ s s.property
 
-/-- A law on paths `C(T, E)` that is concentrated, at the times of a countable dense set `D`, on
-the range of a closed embedding `g : C(X, E)` is concentrated on the paths obtained by
-postcomposing a path in `X` with `g`. -/
+/-- A law on paths $`C(T, E)` that is concentrated, at the times of a countable dense set {lean}`D`,
+on the range of a closed embedding $`g : C(X, E)` is concentrated on the paths obtained by
+postcomposing a path in {lean}`X` with {lean}`g`. -/
 theorem ae_mem_range_postcomp_of_dense [MeasurableSpace C(T, E)] {η : Measure C(T, E)}
     {g : C(X, E)} (hg : IsClosedEmbedding g) (hDc : D.Countable) (hDd : Dense D)
     (hD : ∀ t ∈ D, ∀ᵐ γ ∂η, γ t ∈ range g) :
@@ -74,9 +79,9 @@ theorem ae_mem_range_postcomp_of_dense [MeasurableSpace C(T, E)] {η : Measure C
   rw [ContinuousMap.range_postcomp g hg.isInducing]
   exact ae_forall_apply_mem_of_dense hDc hDd hg.isClosed_range hD
 
-/-- A law on paths `C(T, E)` that is concentrated, at the times of a countable dense set `D`, on
-the range of a closed embedding `g : C(X, E)` is the pushforward of its pullback along
-postcomposition by `g`. -/
+/-- A law on paths $`C(T, E)` that is concentrated, at the times of a countable dense set {lean}`D`,
+on the range of a closed embedding $`g : C(X, E)` is the pushforward of its pullback along
+postcomposition by {lean}`g`. -/
 theorem map_comap_postcomp_of_dense {g : C(X, E)} (hg : IsClosedEmbedding g)
     (η : Measure C(T, E)) (hDc : D.Countable) (hDd : Dense D)
     (hD : ∀ t ∈ D, ∀ᵐ γ ∂η, γ t ∈ range g) :
@@ -84,9 +89,9 @@ theorem map_comap_postcomp_of_dense {g : C(X, E)} (hg : IsClosedEmbedding g)
   rw [(ContinuousMap.isClosedEmbedding_postcomp g hg).measurableEmbedding.map_comap,
     Measure.restrict_eq_self_of_ae_mem (ae_mem_range_postcomp_of_dense hg hDc hDd hD)]
 
-/-- Pulling a probability law on `C(T, E)` back along postcomposition by a closed embedding
-`g : C(X, E)` gives a probability law, provided the original law is concentrated on the range of
-`g` at the times of a countable dense set. -/
+/-- Pulling a probability law on $`C(T, E)` back along postcomposition by a closed embedding
+$`g : C(X, E)` gives a probability law, provided the original law is concentrated on the range of
+{lean}`g` at the times of a countable dense set. -/
 theorem isProbabilityMeasure_comap_postcomp_of_dense {g : C(X, E)} (hg : IsClosedEmbedding g)
     (η : Measure C(T, E)) [IsProbabilityMeasure η] (hDc : D.Countable) (hDd : Dense D)
     (hD : ∀ t ∈ D, ∀ᵐ γ ∂η, γ t ∈ range g) :
@@ -94,11 +99,11 @@ theorem isProbabilityMeasure_comap_postcomp_of_dense {g : C(X, E)} (hg : IsClose
   (ContinuousMap.isClosedEmbedding_postcomp g hg).measurableEmbedding.isProbabilityMeasure_comap
     (ae_mem_range_postcomp_of_dense hg hDc hDd hD)
 
-/-- A Borel law on continuous paths agrees with a finite law if their finite-dimensional
-laws at the finite sets of times inside a dense set `D` agree. The empty marginal already forces
-equality of total masses. The topology on the path space is compact-open, not the pointwise
-topology. Evaluations at the times of `D` generate the Borel σ-algebra, since the evaluation at
-any other time is a pointwise limit of evaluations at times of `D`. -/
+/-- A Borel law on continuous paths agrees with a finite law if their finite-dimensional laws at the
+finite sets of times inside a dense set {lean}`D` agree. The empty marginal already forces equality
+of total masses. The topology on the path space is compact-open, not the pointwise topology.
+Evaluations at the times of {lean}`D` generate the Borel σ-algebra, since the evaluation at any
+other time is a pointwise limit of evaluations at times of {lean}`D`. -/
 theorem continuousMap_measure_ext_of_dense
     [SecondCountableTopology T] [LocallyCompactSpace T]
     [SecondCountableTopology E] [RegularSpace E] [MeasurableSpace E] [BorelSpace E]

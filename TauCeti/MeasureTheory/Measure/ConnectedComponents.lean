@@ -7,13 +7,16 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of an open set is the sum over its components
 
-In a separable locally connected space, an open set `s` has countably many connected components,
-each open, so every Borel measure of `s` is the sum of the measures of its components
-(`IsOpen.measure_eq_tsum_carrierIn`).
+In a separable locally connected space, an open set $`s` has countably many connected components,
+each open, so every Borel measure of $`s` is the sum of the measures of its components
+({forward}`IsOpen.measure_eq_tsum_carrierIn`).
 -/
 
 public section

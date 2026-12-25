@@ -10,23 +10,28 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.MeasureTheory.Function.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures of integer slabs
 
 The measure of a null-measurable set is the sum of its measures in the integer slabs of
-a measurable real-valued function (`TauCeti.measure_eq_tsum_inter_preimage_Ico`).
+a measurable real-valued function ({forward}`TauCeti.measure_eq_tsum_inter_preimage_Ico`).
 A function constant on each integer unit interval has Lebesgue integral equal to the sum
-of its values at the integers (`TauCeti.lintegral_eq_tsum_intCast_of_constant_on_Ico`).
+of its values at the integers ({forward}`TauCeti.lintegral_eq_tsum_intCast_of_constant_on_Ico`).
 For any set function, this gives a sum over integer superlevel sets
-(`TauCeti.lintegral_setOf_lt_intCast_eq_tsum`).
+({forward}`TauCeti.lintegral_setOf_lt_intCast_eq_tsum`).
 
-On `(0, ∞)` the cells are `(m, m + 1]` for `m : ℕ`, the sets where `⌈x⌉₊ = m + 1`
-(`TauCeti.mem_Ioc_natCast_iff_ceil_eq`): an integral over `(0, ∞)` is the sum of the integrals
-over these cells (`TauCeti.setLIntegral_Ioi_eq_tsum_Ioc`), and also the sum of the integrals over
-the cells `[m, m + 1)` (`TauCeti.setLIntegral_Ioi_eq_tsum_Ico`). The step function
-`TauCeti.stepOfSeq a` of a sequence `a` equals `a m` on `(m, m + 1]` and `a 0` on `(-∞, 0]`, and
-`∫₀^∞ g (stepOfSeq a x) dx = ∑ₘ g (a m)` (`TauCeti.setLIntegral_Ioi_stepOfSeq`).
+On $`(0, \infty)` the cells are $`(m, m + 1]` for $`m : \mathbb{N}`, the sets where
+$`\lceil x\rceil_+ = m + 1` ({forward}`TauCeti.mem_Ioc_natCast_iff_ceil_eq`): an integral over
+$`(0, \infty)` is the sum of the integrals over these cells
+({forward}`TauCeti.setLIntegral_Ioi_eq_tsum_Ioc`), and also the sum of the integrals over the cells
+$`[m, m + 1)` ({forward}`TauCeti.setLIntegral_Ioi_eq_tsum_Ico`). The step function
+{forward_lean}`TauCeti.stepOfSeq a` of a sequence $`a` equals $`a(m)` on $`(m, m + 1]` and $`a(0)`
+on $`(-\infty, 0]`, and $`\int_0^\infty g(\operatorname{stepOfSeq}(a, x))\,dx = \sum_m g(a(m))`
+({forward}`TauCeti.setLIntegral_Ioi_stepOfSeq`).
 -/
 
 public section
@@ -36,8 +41,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The measure of `T` is the sum of the measures of its slices `m ≤ f x < m + 1`, for
-`m ∈ ℤ`. -/
+/-- The measure of {lean}`T` is the sum of the measures of its slices $`m \le f x < m + 1`, for
+$`m \in \mathbb{Z}`. -/
 theorem measure_eq_tsum_inter_preimage_Ico {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → ℝ} (hf : Measurable f) {T : Set α} (hT : NullMeasurableSet T μ) :
     μ T = ∑' m : ℤ, μ (T ∩ f ⁻¹' Ico (m : ℝ) (m + 1)) := by
@@ -60,7 +65,7 @@ theorem lintegral_eq_tsum_intCast_of_constant_on_Ico {f : ℝ → ℝ≥0∞}
   simp
 
 /-- For an integer-valued height and any set function, the Lebesgue integral over real
-superlevel sets equals the sum over integer superlevel sets `{x | n < m x}`. -/
+superlevel sets equals the sum over integer superlevel sets $`\{x \mid n < m(x)\}`. -/
 theorem lintegral_setOf_lt_intCast_eq_tsum {E : Type*} (m : E → ℤ)
     (F : Set E → ℝ≥0∞) :
     ∫⁻ t, F {x | t < (m x : ℝ)} = ∑' n : ℤ, F {x | n < m x} := by
@@ -74,21 +79,21 @@ theorem lintegral_setOf_lt_intCast_eq_tsum {E : Type*} (m : E → ℤ)
         simp only [Int.cast_lt]
     _ = _ := tsum_congr fun n ↦ by simp only [Int.cast_lt]
 
-/-- A constant has integral `c` over a half-open interval of length one. -/
+/-- A constant has integral {lean}`c` over a half-open interval of length one. -/
 theorem setLIntegral_Ioc_add_one_const (a : ℝ) (c : ℝ≥0∞) : ∫⁻ _ in Ioc a (a + 1), c = c := by
   rw [setLIntegral_const, Real.volume_Ioc, add_sub_cancel_left, ENNReal.ofReal_one, mul_one]
 
-/-- A constant has integral `c` over a half-open interval of length one. -/
+/-- A constant has integral {lean}`c` over a half-open interval of length one. -/
 theorem setLIntegral_Ico_add_one_const (a : ℝ) (c : ℝ≥0∞) : ∫⁻ _ in Ico a (a + 1), c = c := by
   rw [setLIntegral_const, Real.volume_Ico, add_sub_cancel_left, ENNReal.ofReal_one, mul_one]
 
-/-- The cell `(m, m + 1]` is the set where `⌈x⌉₊ = m + 1`. -/
+/-- The cell $`(m, m + 1]` is the set where $`\lceil x\rceil_+ = m + 1`. -/
 theorem mem_Ioc_natCast_iff_ceil_eq {x : ℝ} {m : ℕ} :
     x ∈ Ioc (m : ℝ) (m + 1) ↔ ⌈x⌉₊ = m + 1 := by
   rw [Nat.ceil_eq_iff (by omega : m + 1 ≠ 0)]
   simp only [Nat.add_sub_cancel, Nat.cast_add_one, mem_Ioc]
 
-/-- An integral over `(0, ∞)` is the sum of the integrals over the cells `(m, m + 1]`. -/
+/-- An integral over $`(0, \infty)` is the sum of the integrals over the cells $`(m, m + 1]`. -/
 theorem setLIntegral_Ioi_eq_tsum_Ioc (f : ℝ → ℝ≥0∞) :
     ∫⁻ x in Ioi 0, f x = ∑' m : ℕ, ∫⁻ x in Ioc (m : ℝ) (m + 1), f x := by
   have hU : ⋃ m : ℕ, Ioc (m : ℝ) (m + 1) = Ioi 0 := by
@@ -103,8 +108,8 @@ theorem setLIntegral_Ioi_eq_tsum_Ioc (f : ℝ → ℝ≥0∞) :
       omega
   rw [← hU, lintegral_iUnion (fun _ ↦ measurableSet_Ioc) hd]
 
-/-- An integral over `(0, ∞)` is the sum of the integrals over the cells `[m, m + 1)`: their
-union is `[0, ∞)`, which differs from `(0, ∞)` by a null set. -/
+/-- An integral over $`(0, \infty)` is the sum of the integrals over the cells $`[m, m + 1)`: their
+union is $`[0, \infty)`, which differs from $`(0, \infty)` by a null set. -/
 theorem setLIntegral_Ioi_eq_tsum_Ico (f : ℝ → ℝ≥0∞) :
     ∫⁻ x in Ioi 0, f x = ∑' m : ℕ, ∫⁻ x in Ico (m : ℝ) (m + 1), f x := by
   have hU : ⋃ m : ℕ, Ico (m : ℝ) (m + 1) = Ici 0 := by
@@ -120,27 +125,27 @@ theorem setLIntegral_Ioi_eq_tsum_Ico (f : ℝ → ℝ≥0∞) :
       omega
   rw [setLIntegral_congr Ioi_ae_eq_Ici, ← hU, lintegral_iUnion (fun _ ↦ measurableSet_Ico) hd]
 
-/-- The step function of a sequence `a`, equal to `a m` on the cell `(m, m + 1]`; its value on
-`(-∞, 0]` is `a 0`. -/
+/-- The step function of a sequence {lean}`a`, equal to $`a(m)` on the cell $`(m, m + 1]`; its value
+on $`(-\infty, 0]` is {lean}`a 0`. -/
 noncomputable def stepOfSeq {α : Type*} (a : ℕ → α) (x : ℝ) : α := a (⌈x⌉₊ - 1)
 
-/-- The defining formula of `TauCeti.stepOfSeq`. -/
+/-- The defining formula of {name}`TauCeti.stepOfSeq`. -/
 theorem stepOfSeq_def {α : Type*} (a : ℕ → α) (x : ℝ) : stepOfSeq a x = a (⌈x⌉₊ - 1) := (rfl)
 
-/-- The step function of `a` equals `a 0` on `(-∞, 0]`. -/
+/-- The step function of {lean}`a` equals {lean}`a 0` on $`(-\infty, 0]`. -/
 @[simp]
 theorem stepOfSeq_of_nonpos {α : Type*} (a : ℕ → α) {x : ℝ} (hx : x ≤ 0) :
     stepOfSeq a x = a 0 := by
   rw [stepOfSeq_def, Nat.ceil_eq_zero.2 hx, Nat.zero_sub]
 
-/-- The step function of `a` equals `a m` on the cell `(m, m + 1]`. -/
+/-- The step function of {lean}`a` equals {lean}`a m` on the cell $`(m, m + 1]`. -/
 theorem stepOfSeq_of_mem {α : Type*} {a : ℕ → α} {m : ℕ} {x : ℝ}
     (hx : x ∈ Ioc (m : ℝ) (m + 1)) : stepOfSeq a x = a m := by
   rw [stepOfSeq_def, mem_Ioc_natCast_iff_ceil_eq.1 hx, Nat.add_sub_cancel]
 
 grind_pattern stepOfSeq_of_mem => stepOfSeq a x, x ∈ Ioc (m : ℝ) (m + 1)
 
-/-- The step function of `a` takes the value `a m` at `m + 1`. -/
+/-- The step function of {lean}`a` takes the value {lean}`a m` at $`m + 1`. -/
 @[simp]
 theorem stepOfSeq_natCast_add_one {α : Type*} (a : ℕ → α) (m : ℕ) :
     stepOfSeq a (m + 1) = a m :=
@@ -164,8 +169,9 @@ theorem measurable_stepOfSeq {α : Type*} [MeasurableSpace α] (a : ℕ → α) 
     Measurable (stepOfSeq a) :=
   (measurable_from_nat (f := fun k ↦ a (k - 1))).comp Nat.measurable_ceil
 
-/-- The integral over `(0, ∞)` of a function of the step function of `a` is the sum of its
-values at the terms of `a`: `∫₀^∞ g (stepOfSeq a x) dx = ∑ₘ g (a m)`. -/
+/-- The integral over $`(0, \infty)` of a function of the step function of {lean}`a` is the sum of
+its values at the terms of {lean}`a`:
+$`\int_0^\infty g(\operatorname{stepOfSeq}(a, x))\,dx = \sum_m g(a(m))`. -/
 theorem setLIntegral_Ioi_stepOfSeq {α : Type*} (a : ℕ → α) (g : α → ℝ≥0∞) :
     ∫⁻ x in Ioi 0, g (stepOfSeq a x) = ∑' m, g (a m) := by
   rw [setLIntegral_Ioi_eq_tsum_Ioc]

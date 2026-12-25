@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Measurable singletons on the `Additive` and `Multiplicative` type tags
+# Measurable singletons on the {name}`Additive` and {name}`Multiplicative` type tags
 
-`Mathlib.MeasureTheory.MeasurableSpace.Constructions` equips the type tags `Additive α` and
-`Multiplicative α` with the σ-algebra of `α` (mapped along `Additive.ofMul` and
-`Multiplicative.ofAdd`), so every subset has the same measurability on the type tag as on `α`.
-However, Mathlib does not register `MeasurableSingletonClass` on either type tag, so typeclass
-search does not find `MeasurableSingletonClass (Additive α)` or
-`MeasurableSingletonClass (Multiplicative α)` from `[MeasurableSingletonClass α]`.
+{module}`Mathlib.MeasureTheory.MeasurableSpace.Constructions` equips the type tags
+{forward_lean}`Additive α` and {forward_lean}`Multiplicative α` with the σ-algebra of $`\alpha`
+(mapped along {name}`Additive.ofMul` and {name}`Multiplicative.ofAdd`), so every subset has the same
+measurability on the type tag as on $`\alpha`. However, Mathlib does not register
+{name}`MeasurableSingletonClass` on either type tag, so typeclass search does not find
+{lean}`∀ (α : Type*) [MeasurableSpace α], MeasurableSingletonClass (Additive α)` or
+{lean}`∀ (α : Type*) [MeasurableSpace α], MeasurableSingletonClass (Multiplicative α)` from an
+instance of {name}`MeasurableSingletonClass` on {forward_lean}`α`.
 
 This file supplies both definitional transport instances at the measurable-space level, depending
-only on `Mathlib.MeasureTheory.MeasurableSpace.Constructions` without pulling in group or
+only on {module}`Mathlib.MeasureTheory.MeasurableSpace.Constructions` without pulling in group or
 Haar-measure theory.
 
 ## Main definitions
 
-* `Additive.instMeasurableSingletonClass`: `Additive α` inherits measurable singletons from `α`.
-* `Multiplicative.instMeasurableSingletonClass`: `Multiplicative α` inherits measurable singletons
-  from `α`.
+* {forward}`Additive.instMeasurableSingletonClass`: {forward_lean}`Additive α` inherits measurable
+  singletons from $`\alpha`.
+* {forward}`Multiplicative.instMeasurableSingletonClass`: {forward_lean}`Multiplicative α` inherits
+  measurable singletons from $`\alpha`.
 -/
 
 public section
 
 namespace Additive
 
-/-- `Additive α` inherits measurable singletons from `α`. -/
+/-- {lean}`Additive α` inherits measurable singletons from {lean}`α`. -/
 instance instMeasurableSingletonClass {α : Type*} [MeasurableSpace α]
     [h : MeasurableSingletonClass α] : MeasurableSingletonClass (Additive α) := h
 
@@ -40,7 +46,7 @@ end Additive
 
 namespace Multiplicative
 
-/-- `Multiplicative α` inherits measurable singletons from `α`. -/
+/-- {lean}`Multiplicative α` inherits measurable singletons from {lean}`α`. -/
 instance instMeasurableSingletonClass {α : Type*} [MeasurableSpace α]
     [h : MeasurableSingletonClass α] : MeasurableSingletonClass (Multiplicative α) := h
 

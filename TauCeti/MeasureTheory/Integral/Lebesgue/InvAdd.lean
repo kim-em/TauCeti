@@ -9,31 +9,39 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reciprocal on an interval of length one
 
-By convexity of `t ↦ t⁻¹` on `(0, ∞)`, its integral over an interval of length one is at least
-its value at the midpoint:
+By convexity of $`t \mapsto t^{-1}` on $`(0, \infty)`, its integral over an interval of length one
+is at least its value at the midpoint:
 
-`(d + s + 2⁻¹)⁻¹ ≤ ∫⁻ y in (s, s + 1], (d + y)⁻¹`
+$`(d + s + 2^{-1})^{-1} \le \int^{-}_{y \in (s, s + 1]} (d + y)^{-1}`
 
-for all real `d` and `s`, in `ℝ≥0∞`, and by strict convexity the inequality is strict when
-`-2⁻¹ < d + s`. When `d + s ≤ 0` the right side is `∞`: the integrand
-`(ENNReal.ofReal (d + y))⁻¹` is at least `(y - s)⁻¹`, which is not integrable at `s`.
+for all real $`d` and $`s`, in $`\mathbb{R}\ge0\infty`, and by strict convexity the inequality is
+strict when $`-2^{-1} < d + s`. When $`d + s \le 0` the right side is $`\infty`: the integrand
+{forward_lean}`(ENNReal.ofReal (d + y))⁻¹` is at least $`(y - s)^{-1}`, which is not integrable at
+$`s`.
 
 ## Main results
 
-* `TauCeti.setLIntegral_Ioc_inv_ofReal_eq_top`: the right side is `∞` when `d + s ≤ 0`;
-* `TauCeti.inv_ofReal_lt_setLIntegral_Ioc`: the strict midpoint bound for `-2⁻¹ < d + s`;
-* `TauCeti.inv_ofReal_le_setLIntegral_Ioc`: the midpoint bound above, for all `d` and `s`.
+* {forward}`TauCeti.setLIntegral_Ioc_inv_ofReal_eq_top`: the right side is $`\infty` when
+  $`d + s \le 0`;
+* {forward}`TauCeti.inv_ofReal_lt_setLIntegral_Ioc`: the strict midpoint bound for
+  $`-2^{-1} < d + s`;
+* {forward}`TauCeti.inv_ofReal_le_setLIntegral_Ioc`: the midpoint bound above, for all $`d` and
+  $`s`.
 
 ## Implementation notes
 
-For `0 ≤ d + s` and `c = d + s + 2⁻¹`, the function
-`t ↦ (2 c - t) / c² + (c - t)² / (c² (c + 2⁻¹))`, the tangent line of `t ↦ t⁻¹` at `c` plus a
-quadratic correction, lies below `t ↦ t⁻¹` on `(0, c + 2⁻¹]`, and its integral over `(s, s + 1]` in
-the variable `t = d + y` is `c⁻¹ + (12 c² (c + 2⁻¹))⁻¹ > c⁻¹`.
+For $`0 \le d + s` and $`c = d + s + 2^{-1}`, the function
+$`t \mapsto (2 c - t) / c^2 + (c - t)^2 / (c^2 (c + 2^{-1}))`, the tangent line of
+$`t \mapsto t^{-1}` at $`c` plus a quadratic correction, lies below $`t \mapsto t^{-1}` on
+$`(0, c + 2^{-1}]`, and its integral over $`(s, s + 1]` in the variable $`t = d + y` is
+$`c^{-1} + (12 c^2 (c + 2^{-1}))^{-1} > c^{-1}`.
 -/
 
 public section
@@ -43,7 +51,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The reciprocal `(d + y)⁻¹` in `ℝ≥0∞` has integral `∞` over `(s, s + 1]` when `d + s ≤ 0`. -/
+/-- The reciprocal $`(d + y)^{-1}` in $`\mathbb{R}\ge0\infty` has integral $`\infty` over
+$`(s, s + 1]` when $`d + s \le 0`. -/
 theorem setLIntegral_Ioc_inv_ofReal_eq_top {d s : ℝ} (h : d + s ≤ 0) :
     ∫⁻ y in Ioc s (s + 1), (ENNReal.ofReal (d + y))⁻¹ = ⊤ := by
   have hni : ¬ IntervalIntegrable (fun y ↦ (y - s)⁻¹) volume s (s + 1) := by
@@ -59,8 +68,9 @@ theorem setLIntegral_Ioc_inv_ofReal_eq_top {d s : ℝ} (h : d + s ≤ 0) :
   rw [ENNReal.ofReal_inv_of_pos (by linarith [hy.1])]
   exact ENNReal.inv_le_inv.2 (ENNReal.ofReal_le_ofReal (by linarith))
 
-/-- **The strict midpoint bound for the reciprocal**: for real `d` and `s` with
-`-2⁻¹ < d + s`, `(d + s + 2⁻¹)⁻¹ < ∫⁻ y in (s, s + 1], (d + y)⁻¹` in `ℝ≥0∞`. -/
+/-- *The strict midpoint bound for the reciprocal*: for real {lean}`d` and {lean}`s` with
+$`-2^{-1} < d + s`, $`(d + s + 2^{-1})^{-1} < \int^{-}_{y \in (s, s + 1]} (d + y)^{-1}` in
+$`\mathbb{R}\ge0\infty`. -/
 theorem inv_ofReal_lt_setLIntegral_Ioc {d s : ℝ} (h : -2⁻¹ < d + s) :
     (ENNReal.ofReal (d + s + 2⁻¹))⁻¹ < ∫⁻ y in Ioc s (s + 1), (ENNReal.ofReal (d + y))⁻¹ := by
   rcases lt_or_ge (d + s) 0 with h' | h'
@@ -108,9 +118,10 @@ theorem inv_ofReal_lt_setLIntegral_Ioc {d s : ℝ} (h : -2⁻¹ < d + s) :
         rw [← ENNReal.ofReal_inv_of_pos hu]
         exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- **The midpoint bound for the reciprocal**: for all real `d` and `s`,
-`(d + s + 2⁻¹)⁻¹ ≤ ∫⁻ y in (s, s + 1], (d + y)⁻¹` in `ℝ≥0∞`. For `-2⁻¹ < d + s` this is the
-strict bound `TauCeti.inv_ofReal_lt_setLIntegral_Ioc`; otherwise the right side is `∞`. -/
+/-- *The midpoint bound for the reciprocal*: for all real {lean}`d` and {lean}`s`,
+$`(d + s + 2^{-1})^{-1} \le \int^{-}_{y \in (s, s + 1]} (d + y)^{-1}` in $`\mathbb{R}\ge0\infty`.
+For $`-2^{-1} < d + s` this is the strict bound {name}`TauCeti.inv_ofReal_lt_setLIntegral_Ioc`;
+otherwise the right side is $`\infty`. -/
 theorem inv_ofReal_le_setLIntegral_Ioc (d s : ℝ) :
     (ENNReal.ofReal (d + s + 2⁻¹))⁻¹ ≤ ∫⁻ y in Ioc s (s + 1), (ENNReal.ofReal (d + y))⁻¹ := by
   rcases lt_or_ge (-2⁻¹) (d + s) with h | h

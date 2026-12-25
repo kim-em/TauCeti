@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.MeasureTheory.Order.Lattice
 
+set_option doc.verso true
+
 /-!
 # Measurability of the sorting permutation
 

@@ -12,17 +12,19 @@ import TauCeti.Analysis.SpecialFunctions.SineIntegral
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Lévy inversion on intervals
 
 The truncated inversion integral of a finite measure's characteristic function recovers its
 mass on an open interval, with half of the mass at each endpoint. Symmetric integration
-expresses the inversion kernel using `Real.sineIntegral`, whose bounds and limits give
+expresses the inversion kernel using {name}`Real.sineIntegral`, whose bounds and limits give
 dominated convergence against the measure.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Theorem 3.3.11.
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Theorem 3.3.11.
 -/
 
 public section
@@ -31,7 +33,7 @@ open Complex Filter MeasureTheory Set Topology
 
 namespace TauCeti
 
-/-- The truncated Lévy inversion integral over `[-T, T]`. The integrand takes the value zero
+/-- The truncated Lévy inversion integral over $`[-T, T]`. The integrand takes the value zero
 at the origin, a Lebesgue null set. -/
 noncomputable def levyInversionIntegral (μ : Measure ℝ) (a b T : ℝ) : ℂ :=
   (2 * Real.pi : ℂ)⁻¹ *
@@ -146,7 +148,7 @@ private theorem tendsto_levyWeight (a b x : ℝ) :
   field_simp [Real.pi_ne_zero]
   ring
 
-/-- **Lévy's inversion formula** for finite measures on the line. The truncated inversion
+/-- *Lévy's inversion formula* for finite measures on the line. The truncated inversion
 integrals recover the mass of the open interval, together with half of each endpoint mass. -/
 theorem tendsto_levyInversionIntegral (μ : Measure ℝ) [IsFiniteMeasure μ] {a b : ℝ}
     (hab : a < b) :

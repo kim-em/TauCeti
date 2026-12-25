@@ -9,35 +9,39 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.MeasureTheory.Constructions.SimpleGraph
 public import TauCeti.MeasureTheory.MeasurableSpace.Relation
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of connectedness, of infinite components and of being a tree
 
-For simple graphs on a countable type `V`, with Mathlib's σ-algebra on `SimpleGraph V` (pulled
-back along adjacency), reachability, connectedness, having an infinite connected component and
-being a tree are measurable sets of graphs.
-Reachability is a countable union over finite paths, connectedness is a countable intersection of
-reachability conditions, and acyclicity says that every edge is a bridge, a reachability condition
-in the graph with that edge deleted. The connected component of `u` is infinite exactly when, for
-each of the countably many finite sets `t` of vertices, some vertex outside `t` is reachable from
-`u`; some component is infinite exactly when this holds for one of the countably many `u`. These
-are the events of percolation theory, where the open cluster of a point is its connected component
-in the random graph of open edges. A family of graphs `G : α → SimpleGraph V` with measurable
-adjacency is a measurable map (`SimpleGraph.measurable_iff_adj`), so these sets pull back along it.
+For simple graphs on a countable type $`V`, with Mathlib's σ-algebra on
+{forward_lean}`SimpleGraph V` (pulled back along adjacency), reachability, connectedness, having an
+infinite connected component and being a tree are measurable sets of graphs. Reachability is a
+countable union over finite paths, connectedness is a countable intersection of reachability
+conditions, and acyclicity says that every edge is a bridge, a reachability condition in the graph
+with that edge deleted. The connected component of $`u` is infinite exactly when, for each of the
+countably many finite sets $`t` of vertices, some vertex outside $`t` is reachable from $`u`; some
+component is infinite exactly when this holds for one of the countably many $`u`. These are the
+events of percolation theory, where the open cluster of a point is its connected component in the
+random graph of open edges. A family of graphs {forward_lean}`(G : α → SimpleGraph V)` with
+measurable adjacency is a measurable map ({name}`SimpleGraph.measurable_iff_adj`), so these sets
+pull back along it.
 
 ## Main results
 
-* `TauCeti.measurableSet_setOf_reachable`: reachability is measurable.
-* `TauCeti.measurableSet_setOf_connected`: connectedness is measurable.
-* `TauCeti.measurableSet_setOf_supp_infinite`: the connected component of a vertex being infinite
-  is measurable.
-* `TauCeti.measurableSet_setOf_exists_supp_infinite`: some connected component being infinite is
-  measurable.
-* `TauCeti.measurableSet_setOf_isTree`: being a tree is measurable.
+* {forward}`TauCeti.measurableSet_setOf_reachable`: reachability is measurable.
+* {forward}`TauCeti.measurableSet_setOf_connected`: connectedness is measurable.
+* {forward}`TauCeti.measurableSet_setOf_supp_infinite`: the connected component of a vertex being
+  infinite is measurable.
+* {forward}`TauCeti.measurableSet_setOf_exists_supp_infinite`: some connected component being
+  infinite is measurable.
+* {forward}`TauCeti.measurableSet_setOf_isTree`: being a tree is measurable.
 
 ## References
 
-* H. Duminil-Copin, *Introduction to Bernoulli percolation*, lecture notes, IHÉS, 2018, the two
+* H. Duminil-Copin, _Introduction to Bernoulli percolation_, lecture notes, IHÉS, 2018, the two
   displays on p. 2, for the infinite-component events.
 -/
 

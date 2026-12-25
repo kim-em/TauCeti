@@ -12,14 +12,16 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi.Sum
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 
+set_option doc.verso true
+
 /-!
 # Lebesgue integration in complex LDU coordinates
 
-For measurable functions on complex `n × n` matrices, this formula converts the Lebesgue integral
-into a weighted integral over the diagonal vector `c`, with weight
-`∏ i, ‖c i‖ₑ ^ (4 * i.rev.val)`, of integrals over independent strict-upper-triangular coordinates
-of the two unitriangular factors. Indicator functions can use it to compute or bound volumes of
-matrix sets.
+For measurable functions on complex $`n \times n` matrices, this formula converts the Lebesgue
+integral into a weighted integral over the diagonal vector $`c`, with weight
+$`\prod_i \|c(i)\|_e^{4 \cdot \operatorname{rev}(i)}`, of integrals over independent
+strict-upper-triangular coordinates of the two unitriangular factors. Indicator functions can use it
+to compute or bound volumes of matrix sets.
 
 Splitting off the first row and column reduces the formula to two vector scalings and
 translation of the trailing block. The diagonal ranges over the whole space; at each step
@@ -27,10 +29,13 @@ the zero pivot is discarded only almost everywhere.
 
 ## Provenance
 
-The pivot argument follows `lintegral_bruhat_coords` in grh-lean's
-`grh-compact/src/Lib/DiscreteSeries/Bessel/UnipotentCoords.lean` at revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (https://github.com/lsernau/grh-lean,
+The pivot argument follows the Bruhat-coordinate integration lemma in grh-lean's
+[grh-compact/src/Lib/DiscreteSeries/Bessel/UnipotentCoords.lean][UnipotentCoords] at revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (https://github.com/lsernau/grh-lean,
 Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[UnipotentCoords]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Bessel/UnipotentCoords.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 open Matrix MeasureTheory MeasureTheory.Measure

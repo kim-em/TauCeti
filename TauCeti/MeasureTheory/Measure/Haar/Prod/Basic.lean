@@ -7,20 +7,27 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical measure on a product of groups is a Haar measure
 
-The measure space structure on `G × H` takes `volume` to be `volume.prod volume`. Mathlib proves
-that a product of Haar measures is a Haar measure (`MeasureTheory.Measure.prod.instIsHaarMeasure`),
-but instance search does not see through `volume` to the product measure. This file records the
-instance for `volume` itself (`TauCeti.isHaarMeasure_volume_prod`, and its additive version
-`TauCeti.isAddHaarMeasure_volume_prod`), so that for instance Lebesgue measure on `ℝ × ℝ` is known
-to be translation invariant.
+The measure space structure on $`G \times H` takes
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` to be
+{lean}`fun (G H : Type) [MeasureTheory.MeasureSpace G] [MeasureTheory.MeasureSpace H] => (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure G).prod (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure H)`.
+Mathlib proves that a product of Haar measures is a Haar measure
+({name}`MeasureTheory.Measure.prod.instIsHaarMeasure`), but instance search does not see through
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` to the product measure. This file records
+the instance for {name (full := MeasureTheory.MeasureSpace.volume)}`volume` itself
+({forward}`TauCeti.isHaarMeasure_volume_prod`, and its additive version
+{forward}`TauCeti.isAddHaarMeasure_volume_prod`), so that for instance Lebesgue measure on
+$`\mathbb{R} \times \mathbb{R}` is known to be translation invariant.
 
 Invariance under inversion or negation passes to arbitrary product measures. The instances
-`TauCeti.isInvInvariant_volume_prod` and `TauCeti.isNegInvariant_volume_prod` specialize this
-to the canonical measure.
+{forward}`TauCeti.isInvInvariant_volume_prod` and {forward}`TauCeti.isNegInvariant_volume_prod`
+specialize this to the canonical measure.
 -/
 
 public section
@@ -45,8 +52,9 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- On a product of groups whose canonical measures are Haar measures, the canonical product
-measure `volume = volume.prod volume` is a Haar measure. -/
+/-- On a product of groups whose canonical measures are Haar measures, the canonical product measure
+{lean}`(volume : Measure (G × H)) = (volume : Measure G).prod (volume : Measure H)` is a Haar
+measure. -/
 @[to_additive isAddHaarMeasure_volume_prod /-- The canonical product measure is an additive
 Haar measure when both canonical measures are additive Haar measures and the second is
 s-finite. -/]

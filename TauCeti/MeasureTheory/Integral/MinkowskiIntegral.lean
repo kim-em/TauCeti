@@ -20,70 +20,77 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's integral inequality
 
-For `1 ≤ p` and a jointly a.e. measurable `f : α → β → ℝ≥0∞` on a product of two s-finite measure
-spaces,
+For $`1 \le p` and a jointly a.e. measurable $`f : \alpha \to \beta \to \mathbb{R}\ge0\infty` on a
+product of two s-finite measure spaces,
 
-`(∫⁻ x, (∫⁻ y, f x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤ ∫⁻ y, (∫⁻ x, f x y ^ p ∂μ) ^ (1 / p) ∂ν`:
+$`\left(\int \left(\int f(x, y)\,d\nu(y)\right)^p d\mu(x)\right)^{1/p} \le \int \left(\int f(x, y)^p\,d\mu(x)\right)^{1/p} d\nu(y)`:
 
-the `Lᵖ(μ)` seminorm of an integral over `ν` is at most the integral over `ν` of the `Lᵖ(μ)`
-seminorms. This is the continuous form of Minkowski's inequality
-`ENNReal.lintegral_Lp_add_le` for a sum of two functions. A typical use bounds the `Lᵖ` size of a
-quantity accumulated along a time interval, such as the length `∫ |γ'|(t) dt` of a random curve,
-by the time integral of the `Lᵖ` sizes of the integrand.
+the $`L^p(\mu)` seminorm of an integral over $`\nu` is at most the integral over $`\nu` of the
+$`L^p(\mu)` seminorms. This is the continuous form of Minkowski's inequality
+{name}`ENNReal.lintegral_Lp_add_le` for a sum of two functions. A typical use bounds the $`L^p` size
+of a quantity accumulated along a time interval, such as the length $`\int |\gamma'|(t)\,dt` of a
+random curve, by the time integral of the $`L^p` sizes of the integrand.
 
-The statement is in `ℝ≥0∞`, so it needs no integrability hypotheses.
+The statement is in $`\mathbb{R}\ge0\infty`, so it needs no integrability hypotheses.
 
-The proof is by duality. Write `G x = ∫⁻ y, f x y ∂ν` and let `R` be the right-hand side. Hölder's
-inequality in `x` for each `y`, followed by Tonelli's theorem, gives
-`∫⁻ x, G x * h x ∂μ ≤ R * (∫⁻ x, h x ^ q ∂μ) ^ (1 / q)` for every measurable `h`, where `q` is the
-conjugate exponent. When `μ` is finite, testing against `min G n ^ (p - 1)` bounds the integrals
-of the truncations `min G n ^ p`, which are finite, and monotone convergence removes the
-truncation. An s-finite `μ` is the supremum of finite measures below it, and both sides of the
-inequality are monotone in `μ`.
+The proof is by duality. Write $`G(x) = \int f(x, y)\,d\nu(y)` and let $`R` be the right-hand side.
+Hölder's inequality in $`x` for each $`y`, followed by Tonelli's theorem, gives
+$`\int G(x) h(x)\,d\mu(x) \le R \left(\int h(x)^q\,d\mu(x)\right)^{1/q}` for every measurable $`h`,
+where $`q` is the conjugate exponent. When $`\mu` is finite, testing against $`\min G n^{p - 1}`
+bounds the integrals of the truncations $`\min G n^p`, which are finite, and monotone convergence
+removes the truncation. An s-finite $`\mu` is the supremum of finite measures below it, and both
+sides of the inequality are monotone in $`\mu`.
 
-A typical consequence bounds a weighted `Lʳ` norm, over a parameter `t`, of the integrals of `g`
-over a family of sets `{x | R t x}`: pulling the power inside makes it an integral of `g` against
-the `Lʳ` norms in `t` of the truncated weights (`TauCeti.lintegral_mul_setLIntegral_rpow_le`).
-Off-diagonal Marcinkiewicz interpolation uses it with the sets cut out by a height `c * t ^ γ`.
+A typical consequence bounds a weighted $`L^r` norm, over a parameter $`t`, of the integrals of $`g`
+over a family of sets $`\{x \mid R(t, x)\}`: pulling the power inside makes it an integral of $`g`
+against the $`L^r` norms in $`t` of the truncated weights
+({forward}`TauCeti.lintegral_mul_setLIntegral_rpow_le`). Off-diagonal Marcinkiewicz interpolation
+uses it with the sets cut out by a height $`c \cdot t^{\gamma}`.
 
-Applied to the counting measure on a countable index type and to the normalised restriction of `μ`
-to a set `s`, it says that the `ℓʳ` norm of the averages over `s` of a countable family is at most
-the average over `s` of its pointwise `ℓʳ` norm (`TauCeti.tsum_setLAverage_rpow_le`).
+Applied to the counting measure on a countable index type and to the normalised restriction of
+$`\mu` to a set $`s`, it says that the $`\mathcal{l}^r` norm of the averages over $`s` of a
+countable family is at most the average over $`s` of its pointwise $`\mathcal{l}^r` norm
+({forward}`TauCeti.tsum_setLAverage_rpow_le`).
 
 ## Main declarations
 
-* `TauCeti.lintegral_Lp_lintegral_le`: Minkowski's integral inequality.
-* `TauCeti.lintegral_rpow_le_of_lintegral_rpow_eq_mul`: a moment comparison
-  `∫⁻ N ^ r ≤ K ^ r (∫⁻ N ^ s) ^ (r / s)` follows from the same comparison for a family of test
-  functions whose `r`-th powers average to a constant multiple of `N ^ r`.
-* `TauCeti.sum_Lp_lintegral_le`: Minkowski's integral inequality for a finite family, the case of
-  the counting measure on a finite set, for an arbitrary measure `μ`.
-* `TauCeti.lintegral_mul_setLIntegral_rpow_le`: Minkowski's integral inequality for weighted
-  truncations.
-* `TauCeti.lintegral_mul_setLIntegral_rpow_le_of_le`: its form for a power weight `t ^ s` on
-  `(0, ∞)`, given a bound on each truncation of the weight.
-* `TauCeti.lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le`,
-  `TauCeti.lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le`: the two endpoint estimates for the
-  truncations of `f` above and up to a height `c * t ^ γ`.
-* `TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`: Minkowski's integral inequality for
-  the `Lᵖ` seminorm of a Bochner integral, `1 ≤ p < ∞`.
-* `TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`: the same for `1 ≤ p ≤ ∞`, for integrands
-  continuous in the variable of the `Lᵖ` norm.
-* `TauCeti.eLpNorm_lintegral_mul_le_of_eLpNorm_le`: if almost every section `K · y` of a kernel has
-  `Lᵖ` norm at most `C`, then `‖x ↦ ∫⁻ y, f y * K x y ∂ν‖_p ≤ (∫⁻ f) * C`, for `1 ≤ p ≤ ∞`.
-* `TauCeti.tsum_setLAverage_rpow_le`: Minkowski's inequality for the averages of a countable
-  family.
+* {forward}`TauCeti.lintegral_Lp_lintegral_le`: Minkowski's integral inequality.
+* {forward}`TauCeti.lintegral_rpow_le_of_lintegral_rpow_eq_mul`: a moment comparison
+  $`\int N^r \le K^r \left(\int N^s\right)^{r/s}` follows from the same comparison for a family of
+  test functions whose $`r`-th powers average to a constant multiple of $`N^r`.
+* {forward}`TauCeti.sum_Lp_lintegral_le`: Minkowski's integral inequality for a finite family, the
+  case of the counting measure on a finite set, for an arbitrary measure $`\mu`.
+* {forward}`TauCeti.lintegral_mul_setLIntegral_rpow_le`: Minkowski's integral inequality for
+  weighted truncations.
+* {forward}`TauCeti.lintegral_mul_setLIntegral_rpow_le_of_le`: its form for a power weight $`t^s` on
+  $`(0, \infty)`, given a bound on each truncation of the weight.
+* {forward}`TauCeti.lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le`,
+  {forward}`TauCeti.lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le`: the two endpoint estimates
+  for the truncations of $`f` above and up to a height $`c \cdot t^{\gamma}`.
+* {forward}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`: Minkowski's integral
+  inequality for the $`L^p` seminorm of a Bochner integral, $`1 \le p < \infty`.
+* {forward}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`: the same for $`1 \le p \le \infty`, for
+  integrands continuous in the variable of the $`L^p` norm.
+* {forward}`TauCeti.eLpNorm_lintegral_mul_le_of_eLpNorm_le`: if almost every section $`K \cdot y` of
+  a kernel has $`L^p` norm at most $`C`, then
+  $`\left\| x \mapsto \int f(y) K(x, y)\,d\nu(y) \right\|_p \le \left(\int f\right) C`, for
+  $`1 \le p \le \infty`.
+* {forward}`TauCeti.tsum_setLAverage_rpow_le`: Minkowski's inequality for the averages of a
+  countable family.
 
-* `TauCeti.abs_integral_pair_rpow_le_of_ae_le`:
+* {forward}`TauCeti.abs_integral_pair_rpow_le_of_ae_le`:
   two-coordinate Minkowski for Bochner integrals.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.19.
 -/
 
@@ -96,9 +103,9 @@ open scoped ENNReal
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
 
-/-- The duality bound behind Minkowski's integral inequality: by Hölder's inequality in `x` for
-each `y` and Tonelli's theorem, pairing `x ↦ ∫⁻ y, f x y ∂ν` with `h` costs at most the right-hand
-side of Minkowski's inequality times the `L^q` seminorm of `h`. -/
+/-- The duality bound behind Minkowski's integral inequality: by Hölder's inequality in $`x` for
+each $`y` and Tonelli's theorem, pairing {lean}`fun x ↦ ∫⁻ y, f x y ∂ν` with {lean}`h` costs at most
+the right-hand side of Minkowski's inequality times the $`L^q` seminorm of {lean}`h`. -/
 private lemma lintegral_lintegral_mul_le [SFinite μ] [SFinite ν] {f : α → β → ℝ≥0∞}
     (hf : Measurable (uncurry f)) {h : α → ℝ≥0∞} (hh : Measurable h) {p q : ℝ}
     (hpq : p.HolderConjugate q) :
@@ -113,10 +120,10 @@ private lemma lintegral_lintegral_mul_le [SFinite μ] [SFinite ν] {f : α → �
           (hf.comp measurable_prodMk_right).aemeasurable hh.aemeasurable
     _ = _ := lintegral_mul_const _ (((hf.pow_const p).lintegral_prod_left' (μ := μ)).pow_const _)
 
-/-- Minkowski's integral inequality for a jointly measurable integrand, a finite measure `μ` and
-`1 < p`. Testing the duality bound against `min (∫⁻ y, f x y ∂ν) n ^ (p - 1)` bounds the integrals
-of the truncations `min (∫⁻ y, f x y ∂ν) n ^ p`, which are finite, and monotone convergence removes
-the truncation. -/
+/-- Minkowski's integral inequality for a jointly measurable integrand, a finite measure {lean}`μ`
+and $`1 < p`. Testing the duality bound against $`\min\left(\int f(x, y)\,d\nu(y), n\right)^{p - 1}`
+bounds the integrals of the truncations $`\min\left(\int f(x, y)\,d\nu(y), n\right)^{p}`, which are
+finite, and monotone convergence removes the truncation. -/
 private lemma lintegral_Lp_lintegral_le_of_isFiniteMeasure [IsFiniteMeasure μ] [SFinite ν]
     {f : α → β → ℝ≥0∞} (hf : Measurable (uncurry f)) {p : ℝ} (hp : 1 < p) :
     (∫⁻ x, (∫⁻ y, f x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤
@@ -159,8 +166,8 @@ private lemma lintegral_Lp_lintegral_le_of_isFiniteMeasure [IsFiniteMeasure μ] 
     lintegral_iSup (fun n ↦ (hT n).pow_const p) fun n m hnm x ↦ by dsimp only; gcongr]
   exact iSup_le hN
 
-/-- Minkowski's integral inequality for a jointly measurable integrand. An s-finite measure `μ` is
-the supremum of finite measures below it, so the bound follows from the finite case. -/
+/-- Minkowski's integral inequality for a jointly measurable integrand. An s-finite measure
+{lean}`μ` is the supremum of finite measures below it, so the bound follows from the finite case. -/
 private lemma lintegral_Lp_lintegral_le_of_measurable [SFinite μ] [SFinite ν]
     {f : α → β → ℝ≥0∞} (hf : Measurable (uncurry f)) {p : ℝ} (hp : 1 ≤ p) :
     (∫⁻ x, (∫⁻ y, f x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤
@@ -182,10 +189,11 @@ private lemma lintegral_Lp_lintegral_le_of_measurable [SFinite μ] [SFinite ν]
     (lintegral_mono fun y ↦ ENNReal.rpow_le_rpow (hm s _) (one_div_pos.2 hp0).le)
 
 
-/-- **Minkowski's integral inequality.** For `1 ≤ p` and a jointly a.e. measurable
-`f : α → β → ℝ≥0∞`, the `Lᵖ(μ)` seminorm of `x ↦ ∫⁻ y, f x y ∂ν` is at most the integral over `ν`
-of the `Lᵖ(μ)` seminorms of the functions `x ↦ f x y`:
-`(∫⁻ x, (∫⁻ y, f x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤ ∫⁻ y, (∫⁻ x, f x y ^ p ∂μ) ^ (1 / p) ∂ν`. -/
+/-- *Minkowski's integral inequality.* For $`1 \le p` and a jointly a.e. measurable
+$`f : \alpha \to \beta \to \mathbb{R}\ge0\infty`, the $`L^p(\mu)` seminorm of
+{lean}`fun x ↦ ∫⁻ y, f x y ∂ν` is at most the integral over {lean}`ν` of the $`L^p(\mu)` seminorms
+of the functions $`x \mapsto f x y`:
+{lean}`(∫⁻ x, (∫⁻ y, f x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤ ∫⁻ y, (∫⁻ x, f x y ^ p ∂μ) ^ (1 / p) ∂ν`. -/
 theorem lintegral_Lp_lintegral_le [SFinite μ] [SFinite ν] {f : α → β → ℝ≥0∞}
     (hf : AEMeasurable (uncurry f) (μ.prod ν)) {p : ℝ} (hp : 1 ≤ p) :
     (∫⁻ x, (∫⁻ y, f x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤
@@ -207,12 +215,13 @@ theorem lintegral_Lp_lintegral_le [SFinite μ] [SFinite ν] {f : α → β → �
     lintegral_congr_ae (hR.mono fun y hy ↦ by rw [hy])]
   exact lintegral_Lp_lintegral_le_of_measurable hg hp
 
-/-- **Averaging a moment comparison.** Let `F x : β → ℝ≥0∞`, for `x : α`, be a jointly measurable
-family of test functions whose `r`-th powers, averaged over `x` against `μ`, recover `N ^ r` up to a
-constant factor `c ∈ (0, ∞)`: `∫⁻ x, F x y ^ r ∂μ = N y ^ r * c`. If every `F x` satisfies the
-moment comparison `∫⁻ (F x) ^ r ∂ν ≤ K ^ r (∫⁻ (F x) ^ s ∂ν) ^ (r / s)` with `0 < s ≤ r`, then so
-does `N`. The proof is Tonelli's theorem followed by Minkowski's integral inequality at exponent
-`r / s ≥ 1`. -/
+/-- *Averaging a moment comparison.* Let $`F x : \beta \to \mathbb{R}\ge0\infty`, for $`x : \alpha`,
+be a jointly measurable family of test functions whose {lean}`r`-th powers, averaged over $`x`
+against {lean}`μ`, recover $`N^r` up to a constant factor $`c \in (0, \infty)`:
+{lean}`∀ y, ∫⁻ x, F x y ^ r ∂μ = N y ^ r * c`. If every $`F(x)` satisfies the moment comparison
+{lean}`∀ x, ∫⁻ y, F x y ^ r ∂ν ≤ K ^ r * (∫⁻ y, F x y ^ s ∂ν) ^ (r / s)` with $`0 < s \le r`, then
+so does {lean}`N`. The proof is Tonelli's theorem followed by Minkowski's integral inequality at
+exponent $`r / s \ge 1`. -/
 theorem lintegral_rpow_le_of_lintegral_rpow_eq_mul [SFinite μ] [SFinite ν] {F : α → β → ℝ≥0∞}
     (hF : Measurable (uncurry F)) {N : β → ℝ≥0∞} {r s : ℝ} {c K : ℝ≥0∞} (hs : 0 < s)
     (hsr : s ≤ r) (hc0 : c ≠ 0) (hctop : c ≠ ∞) (hiso : ∀ y, ∫⁻ x, F x y ^ r ∂μ = N y ^ r * c)
@@ -253,9 +262,11 @@ theorem lintegral_rpow_le_of_lintegral_rpow_eq_mul [SFinite μ] [SFinite ν] {F 
         rw [ENNReal.mul_rpow_of_nonneg _ _ ht.le, ← ENNReal.rpow_mul, hsrrs, ENNReal.rpow_one]
         ring
 
-/-- **Minkowski's integral inequality for a finite family.** For `1 ≤ p`, the `ℓᵖ` norm of the
-integrals of finitely many functions is at most the integral of their pointwise `ℓᵖ` norm:
-`(∑ᵢ (∫⁻ fᵢ) ^ p) ^ (1 / p) ≤ ∫⁻ (∑ᵢ fᵢ ^ p) ^ (1 / p)`. The measure need not be σ-finite. -/
+/-- *Minkowski's integral inequality for a finite family.* For $`1 \le p`, the $`\mathcal{l}^p` norm
+of the integrals of finitely many functions is at most the integral of their pointwise
+$`\mathcal{l}^p` norm:
+$`\left(\sum_i \left(\int f_i\right)^p\right)^{1/p} \le \int \left(\sum_i f_i^p\right)^{1/p}`. The
+measure need not be σ-finite. -/
 theorem sum_Lp_lintegral_le {ι : Type*} (s : Finset ι) {f : ι → α → ℝ≥0∞}
     (hf : ∀ i ∈ s, AEMeasurable (f i) μ) {p : ℝ} (hp : 1 ≤ p) :
     (∑ i ∈ s, (∫⁻ x, f i x ∂μ) ^ p) ^ (1 / p) ≤ ∫⁻ x, (∑ i ∈ s, f i x ^ p) ^ (1 / p) ∂μ := by
@@ -309,13 +320,13 @@ theorem sum_Lp_lintegral_le {ι : Type*} (s : Finset ι) {f : ι → α → ℝ�
   exact (ENNReal.mul_le_mul_iff_left (ENNReal.rpow_pos_of_nonneg (pos_iff_ne_zero.2 hV0)
     hq0.le).ne' (ENNReal.rpow_ne_top_of_nonneg hq0.le hVtop)).1 (hsplit.trans_le key)
 
-/-- **Minkowski's integral inequality for weighted truncations.** For `1 ≤ r`, a weight `w` and a
-measurable relation `R`, the weighted `Lʳ(ν)` norm in `t` of the truncated integrals
-`∫⁻ x in {x | R t x}, g x ∂μ` is at most the integral of `g` against the `Lʳ(ν)` norms in `t` of
-the truncations of the weight:
+/-- *Minkowski's integral inequality for weighted truncations.* For $`1 \le r`, a weight {lean}`w`
+and a measurable relation {lean}`R`, the weighted $`L^r(\nu)` norm in $`t` of the truncated
+integrals {lean}`fun t => ∫⁻ x in {x | R t x}, g x ∂μ` is at most the integral of {lean}`g` against
+the $`L^r(\nu)` norms in $`t` of the truncations of the weight:
 
-`∫⁻ t, w t * (∫⁻ x in {R t ·}, g ∂μ) ^ r ∂ν ≤
-  (∫⁻ x, g x * (∫⁻ t in {R · x}, w ∂ν) ^ r⁻¹ ∂μ) ^ r`. -/
+{lean}`∫⁻ t, w t * (∫⁻ x in {x | R t x}, g x ∂μ) ^ r ∂ν ≤ (∫⁻ x, g x * (∫⁻ t in {t | R t x}, w t ∂ν) ^ r⁻¹ ∂μ) ^ r`.
+-/
 theorem lintegral_mul_setLIntegral_rpow_le [SFinite ν] [SFinite μ] {R : β → α → Prop}
     (hR : MeasurableSet {z : β × α | R z.1 z.2}) {w : β → ℝ≥0∞} (hw : AEMeasurable w ν)
     {g : α → ℝ≥0∞} (hg : AEMeasurable g μ) {r : ℝ} (hr : 1 ≤ r) :
@@ -358,12 +369,12 @@ theorem lintegral_mul_setLIntegral_rpow_le [SFinite ν] [SFinite μ] {R : β →
         rw [hsec, ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hr0.le), ← ENNReal.rpow_mul,
           mul_inv_cancel₀ hr0.ne', ENNReal.rpow_one]
 
-/-- **Minkowski's integral inequality for power-weighted truncations.** If the truncation of the
-weight `t ^ s` at each point `x` is at most `K f(x) ^ (qᵢ (p - pᵢ) / pᵢ)`, then the `t ^ s`-weighted
-integral in `t` of the `(qᵢ / pᵢ)`-th powers of the truncated integrals of `f ^ pᵢ` is at most
-`K (∫⁻ f ^ p) ^ (qᵢ / pᵢ)`. This is the estimate for one endpoint in Marcinkiewicz interpolation
-and in the real interpolation of `Lᵖ` spaces, where the truncations cut `f` at a power `c t ^ γ` of
-the parameter. -/
+/-- *Minkowski's integral inequality for power-weighted truncations.* If the truncation of the
+weight $`t^s` at each point $`x` is at most $`K f(x)^{q_i (p - p_i) / p_i}`, then the
+$`t^s`-weighted integral in $`t` of the $`(q_i / p_i)`-th powers of the truncated integrals of
+$`f^p_i` is at most $`K \left(\int f^p\right)^{q_i / p_i}`. This is the estimate for one endpoint in
+Marcinkiewicz interpolation and in the real interpolation of $`L^p` spaces, where the truncations
+cut {lean}`f` at a power $`c t^{\gamma}` of the parameter. -/
 theorem lintegral_mul_setLIntegral_rpow_le_of_le [SFinite μ] {f : α → ℝ≥0∞} {p : ℝ}
     {R : ℝ → α → Prop} (hR : MeasurableSet {z : ℝ × α | R z.1 z.2}) (hf : AEMeasurable f μ)
     {pᵢ qᵢ s K : ℝ} (hpᵢ : 0 < pᵢ) (hpq : pᵢ ≤ qᵢ)
@@ -399,10 +410,11 @@ theorem lintegral_mul_setLIntegral_rpow_le_of_le [SFinite μ] {f : α → ℝ≥
           ENNReal.ofReal_ne_top), ENNReal.mul_rpow_of_nonneg _ _ hr0.le, ← ENNReal.rpow_mul,
           inv_mul_cancel₀ hr0.ne', ENNReal.rpow_one]
 
-/-- **The endpoint estimate above a height.** Truncate `f` above the height `c * t ^ γ`, where the
-exponents are tied by `(s + 1) / γ = qᵢ (p - pᵢ) / pᵢ` with `pᵢ < p`. Then the `t ^ s`-weighted
-integral in `t` of the `(qᵢ / pᵢ)`-th powers of the truncated integrals of `f ^ pᵢ` is at most
-`c ^ (qᵢ (pᵢ - p) / pᵢ) / |s + 1| (∫⁻ f ^ p) ^ (qᵢ / pᵢ)`. -/
+/-- *The endpoint estimate above a height.* Truncate {lean}`f` above the height
+$`c \cdot t^{\gamma}`, where the exponents are tied by $`(s + 1) / \gamma = q_i (p - p_i) / p_i`
+with $`p_i < p`. Then the $`t^s`-weighted integral in $`t` of the $`(q_i / p_i)`-th powers of the
+truncated integrals of $`f^p_i` is at most
+$`\frac{c^{q_i (p_i - p) / p_i}}{|s + 1|} \left(\int f^p\right)^{q_i / p_i}`. -/
 theorem lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le [SFinite μ] {f : α → ℝ≥0∞}
     (hf : Measurable f) {p pᵢ qᵢ s γ c : ℝ} (hc : 0 < c) (hpᵢ : 0 < pᵢ) (hpq : pᵢ ≤ qᵢ)
     (hlt : pᵢ < p) (hγ : (s + 1) / γ = qᵢ * (p - pᵢ) / pᵢ) :
@@ -415,10 +427,11 @@ theorem lintegral_mul_setLIntegral_ofReal_mul_rpow_lt_le [SFinite μ] {f : α �
     (hγ ▸ div_pos (mul_pos (hpᵢ.trans_le hpq) (sub_pos.2 hlt)) hpᵢ) (f x)
   rwa [hγ, ← neg_div, ← mul_neg, neg_sub] at hin
 
-/-- **The endpoint estimate up to a height.** Truncate `f` up to the height `c * t ^ γ`, where the
-exponents are tied by `(s + 1) / γ = qᵢ (p - pᵢ) / pᵢ` with `p < pᵢ`. Then the `t ^ s`-weighted
-integral in `t` of the `(qᵢ / pᵢ)`-th powers of the truncated integrals of `f ^ pᵢ` is at most
-`c ^ (qᵢ (pᵢ - p) / pᵢ) / |s + 1| (∫⁻ f ^ p) ^ (qᵢ / pᵢ)`. -/
+/-- *The endpoint estimate up to a height.* Truncate {lean}`f` up to the height
+$`c \cdot t^{\gamma}`, where the exponents are tied by $`(s + 1) / \gamma = q_i (p - p_i) / p_i`
+with $`p < p_i`. Then the $`t^s`-weighted integral in $`t` of the $`(q_i / p_i)`-th powers of the
+truncated integrals of $`f^p_i` is at most
+$`\frac{c^{q_i (p_i - p) / p_i}}{|s + 1|} \left(\int f^p\right)^{q_i / p_i}`. -/
 theorem lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le [SFinite μ] {f : α → ℝ≥0∞}
     (hf : Measurable f) {p pᵢ qᵢ s γ c : ℝ} (hc : 0 < c) (hpᵢ : 0 < pᵢ) (hpq : pᵢ ≤ qᵢ)
     (hlt : p < pᵢ) (hγ : (s + 1) / γ = qᵢ * (p - pᵢ) / pᵢ) :
@@ -432,10 +445,11 @@ theorem lintegral_mul_setLIntegral_le_ofReal_mul_rpow_le [SFinite μ] {f : α �
     (f x)
   rwa [hγ, ← neg_div, ← mul_neg, neg_sub] at hin
 
-/-- **Minkowski's integral inequality for Bochner integrals.** Let `1 ≤ p < ∞` and let
-`F : α → β → E` be jointly a.e. strongly measurable. Then the `Lᵖ(μ)` seminorm of
-`x ↦ ∫ y, F x y ∂ν` is at most the integral over `ν` of the `Lᵖ(μ)` seminorms of the functions
-`x ↦ F x y`. For `p = ∞` see `TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`. -/
+/-- *Minkowski's integral inequality for Bochner integrals.* Let $`1 \le p < \infty` and let
+$`F : \alpha \to \beta \to E` be jointly a.e. strongly measurable. Then the $`L^p(\mu)` seminorm of
+{lean}`fun x ↦ ∫ y, F x y ∂ν` is at most the integral over {lean}`ν` of the $`L^p(\mu)` seminorms of
+the functions $`x \mapsto F x y`. For $`p = \infty` see
+{forward}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`. -/
 theorem eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [SFinite μ] [SFinite ν] {F : α → β → E}
     (hF : AEStronglyMeasurable (uncurry F) (μ.prod ν)) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) :
@@ -457,13 +471,14 @@ theorem eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top {E : Type*} [NormedAddCo
         · rw [eLpNorm_of_not_aestronglyMeasurable hy]
           exact le_top
 
-/-- **Minkowski's integral inequality for Bochner integrals.** Let `1 ≤ p ≤ ∞` and let
-`F : α → β → E` be jointly a.e. strongly measurable, and continuous in `x` for every `y`, where `μ`
-is positive on nonempty open sets. Then the `Lᵖ(μ)` seminorm of `x ↦ ∫ y, F x y ∂ν` is at most the
-integral over `ν` of the `Lᵖ(μ)` seminorms of the functions `x ↦ F x y`. Continuity is used only
-for `p = ∞`, where it turns the almost-everywhere bound `‖F x y‖ ≤ ‖F · y‖_∞` into a bound at
-every `x`, uniformly in `y`; for `p < ∞` see
-`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`. -/
+/-- *Minkowski's integral inequality for Bochner integrals.* Let $`1 \le p \le \infty` and let
+$`F : \alpha \to \beta \to E` be jointly a.e. strongly measurable, and continuous in $`x` for every
+$`y`, where {lean}`μ` is positive on nonempty open sets. Then the $`L^p(\mu)` seminorm of
+{lean}`fun x ↦ ∫ y, F x y ∂ν` is at most the integral over {lean}`ν` of the $`L^p(\mu)` seminorms of
+the functions $`x \mapsto F x y`. Continuity is used only for $`p = \infty`, where it turns the
+almost-everywhere bound $`\|F x y\| \le \|F \cdot y\|_{\infty}` into a bound at every $`x`,
+uniformly in $`y`; for $`p < \infty` see
+{name}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`. -/
 theorem eLpNorm_integral_le_lintegral_eLpNorm {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace α] [μ.IsOpenPosMeasure] [SFinite μ] [SFinite ν]
     {F : α → β → E} (hF : AEStronglyMeasurable (uncurry F) (μ.prod ν))
@@ -484,10 +499,11 @@ theorem eLpNorm_integral_le_lintegral_eLpNorm {E : Type*} [NormedAddCommGroup E]
     rwa [hcl.closure_eq, Set.mem_ofPred_eq] at hx
   · exact eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top hF hp hp_top
 
-/-- **Minkowski's integral inequality with a weight.** Let `1 ≤ p ≤ ∞`, let `f` and `K` be a.e.
-measurable, and suppose that for almost every `y` the section `x ↦ K x y` has `Lᵖ(μ)` norm at most
-`C`. Then `‖x ↦ ∫⁻ y, f y * K x y ∂ν‖_p ≤ (∫⁻ f) * C`. For a convolution kernel this is Young's
-inequality `L¹ ⋆ Lᵖ ⊆ Lᵖ`. -/
+/-- *Minkowski's integral inequality with a weight.* Let $`1 \le p \le \infty`, let {lean}`f` and
+{lean}`K` be a.e. measurable, and suppose that for almost every $`y` the section $`x \mapsto K x y`
+has $`L^p(\mu)` norm at most {lean}`C`. Then
+$`\left\| x \mapsto \int f(y) K(x, y)\,d\nu(y) \right\|_p \le \left(\int f\right) C`. For a
+convolution kernel this is Young's inequality $`L^1 \star L^p \subseteq L^p`. -/
 theorem eLpNorm_lintegral_mul_le_of_eLpNorm_le [SFinite μ] [SFinite ν] {f : β → ℝ≥0∞}
     {K : α → β → ℝ≥0∞} {C : ℝ≥0∞} (hf : AEMeasurable f ν)
     (hK : AEMeasurable (uncurry K) (μ.prod ν)) {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -527,9 +543,11 @@ theorem eLpNorm_lintegral_mul_le_of_eLpNorm_le [SFinite μ] [SFinite ν] {f : β
     _ = f y * eLpNorm (K · y) p μ := eLpNorm_const_mul_ennreal hy
     _ ≤ f y * C := by gcongr
 
-/-- **Minkowski's inequality for averages.** The `ℓʳ` norm of the averages over `s` of a countable
-family of functions is at most the average over `s` of their pointwise `ℓʳ` norm:
-`∑' i, (⨍⁻_s gᵢ) ^ r ≤ (⨍⁻_s (∑' i, gᵢ ^ r) ^ r⁻¹) ^ r`. -/
+/-- *Minkowski's inequality for averages.* The $`\mathcal{l}^r` norm of the averages over {lean}`s`
+of a countable family of functions is at most the average over {lean}`s` of their pointwise
+$`\mathcal{l}^r` norm:
+$`\sum_i \left(-\!\!\!\!\!\!\int_s g_i\right)^r \le \left(-\!\!\!\!\!\!\int_s \left(\sum_i g_i^r\right)^{1/r}\right)^r`.
+-/
 theorem tsum_setLAverage_rpow_le {κ : Type*} [Countable κ] [SFinite μ] (s : Set α)
     {g : κ → α → ℝ≥0∞} (hg : ∀ i, Measurable (g i)) {r : ℝ} (hr : 1 ≤ r) :
     ∑' i, (⨍⁻ x in s, g i x ∂μ) ^ r ≤ (⨍⁻ x in s, (∑' i, g i x ^ r) ^ r⁻¹ ∂μ) ^ r := by
@@ -542,9 +560,10 @@ theorem tsum_setLAverage_rpow_le {κ : Type*} [Countable κ] [SFinite μ] (s : S
   rw [one_div] at key
   exact (ENNReal.rpow_inv_le_iff (by linarith)).1 key
 
-/-- If the pointwise `ℓʳ` norm of two real functions is bounded by an integrable function
-`w` a.e., then the `ℓʳ` norm of their integrals is at most the integral of `w`.
-Nonintegrable coordinates contribute zero by the convention for the Bochner integral. -/
+/-- If the pointwise $`\mathcal{l}^r` norm of two real functions is bounded by an integrable
+function {lean}`w` a.e., then the $`\mathcal{l}^r` norm of their integrals is at most the integral
+of {lean}`w`. Nonintegrable coordinates contribute zero by the convention for the Bochner integral.
+-/
 theorem abs_integral_pair_rpow_le_of_ae_le {r : ℝ} (hr : 1 ≤ r)
     {u v w : α → ℝ} (hw : Integrable w μ)
     (h : ∀ᵐ x ∂μ, (|u x| ^ r + |v x| ^ r) ^ r⁻¹ ≤ w x) :

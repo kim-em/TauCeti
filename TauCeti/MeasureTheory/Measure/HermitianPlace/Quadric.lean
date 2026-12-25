@@ -16,62 +16,75 @@ import TauCeti.MeasureTheory.Integral.CompactlySupported
 import TauCeti.MeasureTheory.Measure.Disintegration.Continuous
 import TauCeti.MeasureTheory.Measure.HermitianPlace.Disintegration
 import TauCeti.Topology.MetricSpace.Polish.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadric measures and disintegrations at a place
 
-Let `A` be a place (`TauCeti.HermitianPlace`) and `T` a matrix on `A^ι`. The form `h` of a
-hyperbolic plane `(e, e')` plus `T` lives on `A^{e ⊔ ι ⊔ e'}`, with Gram matrix
-`TauCeti.splitGram 1 T`, so `h(v, v) = star x * t + star t * x + w*Tw` for `v = xe + w + te'`.
-For a skew element `β`, the **quadric measure** of `h(v, v) = δ⁻¹β` is the image of
-`dt · dw · dν(a)` under the chart
+Let $`A` be a place ({name}`TauCeti.HermitianPlace`) and $`T` a matrix on $`A^{\iota}`. The form
+$`h` of a hyperbolic plane $`(e, e')` plus $`T` lives on $`A^{e \sqcup \iota \sqcup e'}`, with Gram
+matrix {name}`TauCeti.splitGram` applied to $`1` and $`T`, so
+$`h(v, v) = \operatorname{star}(x) t + \operatorname{star}(t) x + w^* T w` for
+$`v = x e + w + t e'`. For a skew element $`\beta`, the *quadric measure* of
+$`h(v, v) = \delta^{-1}\beta` is the image of $`dt \cdot dw \cdot d\nu(a)` under the chart
 
-`(t, w, a) ↦ ((star t)⁻¹ τ (δ⁻¹β - w*Tw) + t a) e + w + t e'`,
+$`(t, w, a) \mapsto ((\operatorname{star}(t))^{-1} \tau (\delta^{-1}\beta - w^* T w) + t a) e + w + t e'`,
 
-with `(star t)⁻¹ = 0` when `star t` is not a unit (`TauCeti.HermitianPlace.quadricMeasure`). For
-a hermitian `T` the chart lands on the quadric whenever `t` is a unit, so the quadric measure is
-carried by the quadric (`TauCeti.HermitianPlace.ae_quadricMeasure`).
+with $`(\operatorname{star}(t))^{-1} = 0` when $`\operatorname{star}(t)` is not a unit
+({forward}`TauCeti.HermitianPlace.quadricMeasure`). For a hermitian $`T` the chart lands on the
+quadric whenever $`t` is a unit, so the quadric measure is carried by the quadric
+({forward}`TauCeti.HermitianPlace.ae_quadricMeasure`).
 
-A family `(l_β)` of measures on `A^ι` indexed by the skew elements **disintegrates** a measure `μ`
-along a matrix `J` (`TauCeti.HermitianPlace.IsDisintegration`) if the integrals of compactly
-supported continuous `f ≥ 0` against `l_β` are finite and continuous in `β`, and
-`∫ f(x*Jx, x) dμ(x) = ∫∫ f(δ⁻¹β, x) dl_β(x) dν(β)` for measurable `f ≥ 0`. So `l_β` lives on the
-quadric `x*Jx = δ⁻¹β`, and the continuity makes the family unique at every `β`
-(`TauCeti.HermitianPlace.IsDisintegration.unique`).
+A family $`(l_{\beta})` of measures on $`A^{\iota}` indexed by the skew elements *disintegrates* a
+measure $`\mu` along a matrix $`J` ({forward}`TauCeti.HermitianPlace.IsDisintegration`) if the
+integrals of compactly supported continuous $`f \ge 0` against $`l_{\beta}` are finite and
+continuous in $`\beta`, and
+$`\int f(x^* J x, x)\, d\mu(x) = \int\int f(\delta^{-1}\beta, x)\, dl_{\beta}(x)\, d\nu(\beta)` for
+measurable $`f \ge 0`. So $`l_{\beta}` lives on the quadric $`x^* J x = \delta^{-1}\beta`, and the
+continuity makes the family unique at every $`\beta`
+({forward}`TauCeti.HermitianPlace.IsDisintegration.unique`).
 
 ## Main definitions
 
-* `TauCeti.HermitianPlace.quadricChart`, `TauCeti.HermitianPlace.quadricMeasure`: the chart of a
-  quadric of a hyperbolic plane plus `T`, and the quadric measure.
-* `TauCeti.HermitianPlace.IsDisintegration`: disintegration of a measure along a form.
+* {forward}`TauCeti.HermitianPlace.quadricChart`, {forward}`TauCeti.HermitianPlace.quadricMeasure`:
+  the chart of a quadric of a hyperbolic plane plus $`T`, and the quadric measure.
+* {forward}`TauCeti.HermitianPlace.IsDisintegration`: disintegration of a measure along a form.
 
 ## Main results
 
-* `TauCeti.HermitianPlace.star_quadricChart_dotProduct_splitGram_mulVec`: the chart lands on the
-  quadric over units.
-* `TauCeti.HermitianPlace.lintegral_quadricMeasure`, `TauCeti.HermitianPlace.ae_quadricMeasure`:
-  integration against the quadric measure, and its support.
-* `TauCeti.HermitianPlace.lintegral_splitGram_eq_lintegral_quadricMeasure`: for hermitian `T`,
-  the disintegration integral formula for `TauCeti.HermitianPlace.quadricMeasure` along
-  `TauCeti.splitGram 1 T`.
-* `TauCeti.HermitianPlace.isDisintegration_quadricMeasure`: for hermitian `T`, the quadric
-  measures disintegrate `volume` along `TauCeti.splitGram 1 T`.
-* `TauCeti.HermitianPlace.IsDisintegration.map`: pushing a disintegration forward along a
+* {forward}`TauCeti.HermitianPlace.star_quadricChart_dotProduct_splitGram_mulVec`: the chart lands
+  on the quadric over units.
+* {forward}`TauCeti.HermitianPlace.lintegral_quadricMeasure`,
+  {forward}`TauCeti.HermitianPlace.ae_quadricMeasure`: integration against the quadric measure, and
+  its support.
+* {forward}`TauCeti.HermitianPlace.lintegral_splitGram_eq_lintegral_quadricMeasure`: for hermitian
+  $`T`, the disintegration integral formula for {forward}`TauCeti.HermitianPlace.quadricMeasure`
+  along {name}`TauCeti.splitGram` applied to $`1` and $`T`.
+* {forward}`TauCeti.HermitianPlace.isDisintegration_quadricMeasure`: for hermitian $`T`, the quadric
+  measures disintegrate {name (full := MeasureTheory.MeasureSpace.volume)}`volume` along
+  {name}`TauCeti.splitGram` applied to $`1` and $`T`.
+* {forward}`TauCeti.HermitianPlace.IsDisintegration.map`: pushing a disintegration forward along a
   left-invertible matrix that pulls the form back.
-* `TauCeti.HermitianPlace.IsDisintegration.regular`: the fibres of a disintegration are regular.
-* `TauCeti.HermitianPlace.IsDisintegration.unique`: a measure has at most one disintegration
-  along a form.
+* {forward}`TauCeti.HermitianPlace.IsDisintegration.regular`: the fibres of a disintegration are
+  regular.
+* {forward}`TauCeti.HermitianPlace.IsDisintegration.unique`: a measure has at most one
+  disintegration along a form.
 
 ## References
 
-The definitions and disintegration results (`quadricMeasure`, `IsDisintegration`,
-`IsDisintegration.map`, `lintegral_splitGram_eq_lintegral_quadricMeasure`,
-`isDisintegration_quadricMeasure`) follow
-`New.Floors.Place.quadricMeasure`, `New.Floors.Place.IsDisintegration`,
-`New.Floors.Place.IsDisintegration.map`, `New.Floors.Place.lintegral_form_eq_lintegral_flatChart`,
-and `New.Floors.Place.isDisintegration_quadricMeasure` in the Lean project
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/Measure/QuadricDisintegration.lean`.
+The definitions and disintegration results
+({forward (full := TauCeti.HermitianPlace.quadricMeasure)}`quadricMeasure`,
+{forward (full := TauCeti.HermitianPlace.IsDisintegration)}`IsDisintegration`,
+{forward (full := TauCeti.HermitianPlace.IsDisintegration.map)}`IsDisintegration.map`,
+{forward (full := TauCeti.HermitianPlace.lintegral_splitGram_eq_lintegral_quadricMeasure)}`lintegral_splitGram_eq_lintegral_quadricMeasure`,
+{forward (full := TauCeti.HermitianPlace.isDisintegration_quadricMeasure)}`isDisintegration_quadricMeasure`)
+follow New.Floors.Place.quadricMeasure, New.Floors.Place.IsDisintegration,
+New.Floors.Place.IsDisintegration.map, New.Floors.Place.lintegral_form_eq_lintegral_flatChart, and
+the disintegration theorem for quadric measures in the Lean project grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+src/Lib/General/Measure/QuadricDisintegration.lean.
 -/
 
 public section
@@ -88,9 +101,10 @@ variable {A : Type*} [CommRing A] [StarRing A] {ι : Type*} [Fintype ι]
 variable [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A] [MeasureSpace A]
   (P : HermitianPlace A)
 
-/-- The chart `(t, w, a) ↦ ((star t)⁻¹ τ (δ⁻¹β - w*Tw) + t a) e + w + t e'` of the quadric
-`h(v, v) = δ⁻¹β` of a hyperbolic plane `(e, e')` plus `T`, with `(star t)⁻¹ = 0` when `star t`
-is not a unit. -/
+/-- The chart
+$`(t, w, a) \mapsto ((\operatorname{star}(t))^{-1} \tau (\delta^{-1}\beta - w^* T w) + t a) e + w + t e'`
+of the quadric $`h(v, v) = \delta^{-1}\beta` of a hyperbolic plane $`(e, e')` plus {lean}`T`, with
+$`(\operatorname{star}(t))^{-1} = 0` when $`\operatorname{star}(t)` is not a unit. -/
 noncomputable def quadricChart (T : Matrix ι ι A) (β : skewAdjoint A)
     (p : A × (ι → A) × skewAdjoint A) : SplitIndex 1 ι → A :=
   Sum.elim (fun _ ↦ Ring.inverse (star p.1) * P.τ * (↑P.δ⁻¹ * β - star p.2.1 ⬝ᵥ T *ᵥ p.2.1) +
@@ -109,7 +123,8 @@ theorem quadricChart_inr_inl (i : ι) : P.quadricChart T β p (.inr (.inl i)) = 
 @[simp]
 theorem quadricChart_inr_inr (a : Fin 1) : P.quadricChart T β p (.inr (.inr a)) = p.1 := (rfl)
 
-/-- The chart lands on the quadric `h(v, v) = δ⁻¹β` over the units `t`, for hermitian `T`. -/
+/-- The chart lands on the quadric $`h(v, v) = \delta^{-1}\beta` over the units $`t`, for hermitian
+{lean}`T`. -/
 theorem star_quadricChart_dotProduct_splitGram_mulVec {T : Matrix ι ι A} (hT : T.IsHermitian) {p}
     (hp : IsUnit p.1) :
     star (P.quadricChart T β p) ⬝ᵥ splitGram 1 T *ᵥ P.quadricChart T β p = ↑P.δ⁻¹ * β := by
@@ -125,12 +140,12 @@ theorem star_quadricChart_dotProduct_splitGram_mulVec {T : Matrix ι ι A} (hT :
   linear_combination (↑P.δ⁻¹ * (β : A) - star w ⬝ᵥ T *ᵥ w) *
     (P.τ_add_star + star P.τ * hr' + P.τ * hr)
 
-/-- The **quadric measure** of `h(v, v) = δ⁻¹β` for a hyperbolic plane plus `T`: the image of
-`dt · dw · dν(a)` under `TauCeti.HermitianPlace.quadricChart`. -/
+/-- The *quadric measure* of $`h(v, v) = \delta^{-1}\beta` for a hyperbolic plane plus {lean}`T`:
+the image of $`dt \cdot dw \cdot d\nu(a)` under {name}`TauCeti.HermitianPlace.quadricChart`. -/
 noncomputable def quadricMeasure : Measure (SplitIndex 1 ι → A) :=
   ((volume : Measure A).prod ((volume : Measure (ι → A)).prod P.ν)).map (P.quadricChart T β)
 
-/-- The quadric measure is the image of `dt · dw · dν(a)` under the chart. -/
+/-- The quadric measure is the image of $`dt \cdot dw \cdot d\nu(a)` under the chart. -/
 theorem quadricMeasure_def : P.quadricMeasure T β =
     ((volume : Measure A).prod ((volume : Measure (ι → A)).prod P.ν)).map (P.quadricChart T β) :=
   (rfl)
@@ -139,7 +154,7 @@ section Measurability
 
 variable [ContinuousStar A] [PolishSpace A] [BorelSpace A]
 
-/-- Joint measurability of `TauCeti.HermitianPlace.quadricChart` in the skew level and chart
+/-- Joint measurability of {name}`TauCeti.HermitianPlace.quadricChart` in the skew level and chart
 parameters. -/
 theorem measurable_quadricChart_uncurry :
     Measurable fun q : skewAdjoint A × A × (ι → A) × skewAdjoint A ↦
@@ -163,7 +178,8 @@ theorem measurable_quadricChart_uncurry :
 theorem measurable_quadricChart : Measurable (P.quadricChart T β) :=
   (P.measurable_quadricChart_uncurry T).comp (measurable_const.prodMk measurable_id)
 
-/-- For hermitian `T`, the quadric measure is carried by the quadric `h(v, v) = δ⁻¹β`. -/
+/-- For hermitian {lean}`T`, the quadric measure is carried by the quadric
+$`h(v, v) = \delta^{-1}\beta`. -/
 theorem ae_quadricMeasure {T : Matrix ι ι A} (hT : T.IsHermitian) :
     ∀ᵐ v ∂P.quadricMeasure T β, star v ⬝ᵥ splitGram 1 T *ᵥ v = ↑P.δ⁻¹ * β := by
   have hs : MeasurableSet {v : SplitIndex 1 ι → A | star v ⬝ᵥ splitGram 1 T *ᵥ v = ↑P.δ⁻¹ * β} :=
@@ -180,7 +196,8 @@ theorem quadricMeasure_apply {s : Set (SplitIndex 1 ι → A)} (hs : MeasurableS
 
 variable [(volume : Measure A).IsAddHaarMeasure]
 
-/-- Integration against the quadric measure: `∫ f dl = ∫∫∫ f(chart(t, w, a)) dν(a) dw dt`. -/
+/-- Integration against the quadric measure:
+$`\int f\, dl = \int\int\int f(\operatorname{chart}(t, w, a))\, d\nu(a)\, dw\, dt`. -/
 theorem lintegral_quadricMeasure {f : (SplitIndex 1 ι → A) → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ v, f v ∂P.quadricMeasure T β =
       ∫⁻ t, ∫⁻ w, ∫⁻ a, f (P.quadricChart T β (t, w, a)) ∂P.ν ∂volume ∂volume := by
@@ -194,10 +211,12 @@ end Measurability
 
 /-! ### Disintegrations along a form -/
 
-/-- A family `(l_β)` of measures on `A^ι`, indexed by the skew elements `β`, **disintegrates** `μ`
-along the matrix `J` if the integrals of every compactly supported continuous `f ≥ 0` against
-`l_β` are finite and continuous in `β`, and `∫ f(x*Jx, x) dμ(x) = ∫∫ f(δ⁻¹β, x) dl_β(x) dν(β)`
-for every measurable `f ≥ 0`. Then `l_β` lives on the quadric `x*Jx = δ⁻¹β`. -/
+/-- A family $`(l_{\beta})` of measures on $`A^{\iota}`, indexed by the skew elements $`\beta`,
+*disintegrates* {lean}`μ` along the matrix {name}`J` if the integrals of every compactly supported
+continuous $`f \ge 0` against $`l_{\beta}` are finite and continuous in $`\beta`, and
+$`\int f(x^* J x, x)\, d\mu(x) = \int\int f(\delta^{-1}\beta, x)\, dl_{\beta}(x)\, d\nu(\beta)` for
+every measurable $`f \ge 0`. Then $`l_{\beta}` lives on the quadric $`x^* J x = \delta^{-1}\beta`.
+-/
 structure IsDisintegration (J : Matrix ι ι A) (μ : Measure (ι → A))
     (l : skewAdjoint A → Measure (ι → A)) : Prop where
   lintegral_lt_top (f : C_c(ι → A, ℝ≥0)) (β : skewAdjoint A) : ∫⁻ x, f x ∂l β < ∞
@@ -213,7 +232,7 @@ theorem IsDisintegration.regular [PolishSpace A] [BorelSpace A] {J : Matrix ι �
   have := isFiniteMeasureOnCompacts_of_lintegral_lt_top fun f ↦ hl.lintegral_lt_top f β
   Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure _
 
-/-- **Disintegrations are unique**: two families that disintegrate the same measure along the
+/-- *Disintegrations are unique*: two families that disintegrate the same measure along the
 same form agree at every skew element. -/
 theorem IsDisintegration.unique [ContinuousStar A] [PolishSpace A] [BorelSpace A]
     {J : Matrix ι ι A} {μ : Measure (ι → A)} {l l' : skewAdjoint A → Measure (ι → A)}
@@ -224,8 +243,9 @@ theorem IsDisintegration.unique [ContinuousStar A] [PolishSpace A] [BorelSpace A
     hl'.continuous_lintegral (fun _ hF ↦ P.lintegral_quadricIndex hl.lintegral_eq hF)
     (fun _ hF ↦ P.lintegral_quadricIndex hl'.lintegral_eq hF)
 
-/-- If `M` has a left inverse `L` and pulls the form `J` back to `T`, then the pushforwards of a
-disintegration `(l_β)` of `μ` along `T` disintegrate `μ.map M.mulVec` along `J`. -/
+/-- If {lean}`M` has a left inverse {lean}`L` and pulls the form {name}`J` back to {lean}`T`, then
+the pushforwards of a disintegration $`(l_{\beta})` of {lean}`μ` along {lean}`T` disintegrate
+{lean}`μ.map M.mulVec` along {name}`J`. -/
 theorem IsDisintegration.map [T2Space A] [SecondCountableTopology A] [BorelSpace A] [DecidableEq ι]
     {κ : Type*} [Fintype κ] {T : Matrix ι ι A} {J : Matrix κ κ A} {M : Matrix κ ι A}
     {L : Matrix ι κ A} {μ : Measure (ι → A)} {l : skewAdjoint A → Measure (ι → A)}
@@ -279,9 +299,11 @@ private theorem lintegral_form_eq_lintegral_quadricChart {T : Matrix ι ι A} (h
   simp only [h_point,
     P.star_quadricChart_dotProduct_splitGram_mulVec β hT (p := (↑t, w, a)) t.isUnit]
 
-/-- For hermitian `T`, integrating `f (star x ⬝ᵥ splitGram 1 T *ᵥ x, x)` against `volume` on
-`SplitIndex 1 ι → A` equals integrating `f (P.δ⁻¹ * β, x)` against `P.quadricMeasure T β` and
-then `P.ν`. -/
+/-- For hermitian {lean}`T`, integrating
+{lean}`fun x : SplitIndex 1 ι → A => f (star x ⬝ᵥ splitGram 1 T *ᵥ x, x)` against {name}`volume` on
+{lean}`SplitIndex 1 ι → A` equals integrating
+{lean}`fun (β : skewAdjoint A) (x : SplitIndex 1 ι → A) => f (↑P.δ⁻¹ * β, x)` against
+{lean}`fun β : skewAdjoint A => P.quadricMeasure T β` and then {lean}`P.ν`. -/
 theorem lintegral_splitGram_eq_lintegral_quadricMeasure {T : Matrix ι ι A} (hT : T.IsHermitian)
     {f : A × (SplitIndex 1 ι → A) → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x : SplitIndex 1 ι → A, f (star x ⬝ᵥ splitGram 1 T *ᵥ x, x) =
@@ -453,8 +475,8 @@ private theorem lintegral_quadricChart_le_iSup (T : Matrix ι ι A)
         rw [setLIntegral_const]
         exact mul_le_mul_right (le_iSup (fun γ ↦ P.ν (S γ)) β) _
 
-/-- For hermitian `T`, the quadric measures `TauCeti.HermitianPlace.quadricMeasure` disintegrate
-`volume` on `SplitIndex 1 ι → A` along `TauCeti.splitGram 1 T`. -/
+/-- For hermitian {lean}`T`, the quadric measures {name}`TauCeti.HermitianPlace.quadricMeasure`
+disintegrate {name}`volume` on {lean}`SplitIndex 1 ι → A` along {lean}`TauCeti.splitGram 1 T`. -/
 theorem isDisintegration_quadricMeasure {T : Matrix ι ι A} (hT : T.IsHermitian) :
     P.IsDisintegration (splitGram 1 T) volume (P.quadricMeasure T) := by
   have := P.isAddHaarMeasure_volume

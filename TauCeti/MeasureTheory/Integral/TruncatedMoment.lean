@@ -8,16 +8,18 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
 
+set_option doc.verso true
+
 /-!
 # Truncated moments
 
-Multiplying a squared norm by `min (c * ‖f x‖) 1` gives an integrable weight when `f` has a
-finite second moment and `c ≥ 0`. Its integral tends to zero as `c` tends to zero from above.
+Multiplying a squared norm by $`\min(c \cdot \|f(x)\|, 1)` gives an integrable weight when $`f` has
+a finite second moment and $`c \ge 0`. Its integral tends to zero as $`c` tends to zero from above.
 
-For a real integrable function `g`, the excess `∫ (|g| - K)⁺` of `|g|` over a level `K` tends to
-zero as `K → ∞`. Since `|g| ≤ (|g| - K)⁺ + K`, it controls the integral of `|g ∘ φ|` over a set
-`B` by `∫ (|g| - K)⁺ + K P(B)` when `φ` carries `P` to the law of `g`: the integrals of a fixed
-law over sets of vanishing mass are uniformly small.
+For a real integrable function $`g`, the excess $`\int (|g| - K)^+` of $`|g|` over a level $`K`
+tends to zero as $`K \to \infty`. Since $`|g| \le (|g| - K)^+ + K`, it controls the integral of
+$`|g \circ \varphi|` over a set $`B` by $`\int (|g| - K)^+ + K P(B)` when $`\varphi` carries $`P` to
+the law of $`g`: the integrals of a fixed law over sets of vanishing mass are uniformly small.
 -/
 
 public section
@@ -67,8 +69,8 @@ end MeasureTheory.Integrable
 
 namespace MeasureTheory
 
-/-- **Excess over a level.** The excess `∫ (|g| - K)⁺` of an integrable real function `g` over
-the level `K` tends to zero as `K → ∞`. -/
+/-- *Excess over a level.* The excess $`\int (|g| - K)^+` of an integrable real function {lean}`g`
+over the level $`K` tends to zero as $`K \to \infty`. -/
 theorem Integrable.tendsto_integral_max_abs_sub {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {g : α → ℝ} (hg : Integrable g μ) :
     Tendsto (fun K : ℝ ↦ ∫ x, max (|g x| - K) 0 ∂μ) atTop (𝓝 0) := by
@@ -86,9 +88,10 @@ theorem Integrable.tendsto_integral_max_abs_sub {α : Type*} [MeasurableSpace α
   rw [ENNReal.ofReal_max, ENNReal.ofReal_zero, max_eq_left zero_le, ENNReal.ofReal_sub _ hK,
     ENNReal.ofNNReal_toNNReal]
 
-/-- **Integral over a set, bounded by the excess over a level.** If `φ` carries a finite measure
-`P` to `ν` and `g` is `ν`-integrable, then the integral of `|g ∘ φ|` over a set `B` is at most
-the excess `∫ (|g| - K)⁺ dν` of `|g|` over the level `K` plus `K` times the mass of `B`. -/
+/-- *Integral over a set, bounded by the excess over a level.* If {lean}`φ` carries a finite measure
+{lean}`P` to {lean}`ν` and {lean}`g` is {lean}`ν`-integrable, then the integral of
+$`|g \circ \varphi|` over a set {lean}`B` is at most the excess $`\int (|g| - K)^+ \, d\nu` of
+$`|g|` over the level {lean}`K` plus {lean}`K` times the mass of {lean}`B`. -/
 theorem MeasurePreserving.setIntegral_abs_comp_le {Ω α : Type*} [MeasurableSpace Ω]
     [MeasurableSpace α] {P : Measure Ω} [IsFiniteMeasure P] {ν : Measure α} {φ : Ω → α}
     (hφ : MeasurePreserving φ P ν) {g : α → ℝ} (hg : Integrable g ν) (B : Set Ω) (K : ℝ) :

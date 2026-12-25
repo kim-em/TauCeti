@@ -13,51 +13,59 @@ public import TauCeti.MeasureTheory.Integral.Pettis.Linfty
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import TauCeti.Analysis.Normed.Module.OrliczPettis
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak set integrals over σ-finite sets determine all weak set integrals
 
-Let `f : S → X` be a function into a real or complex normed space whose scalar evaluations
-`s ↦ ℓ (f s)`, for continuous linear functionals `ℓ`, are integrable. A *weak set integral* of `f`
-over a measurable set `A` is a vector `x ∈ X` with `ℓ x = ∫ s in A, ℓ (f s) ∂μ` for every `ℓ`;
-`f` is Pettis integrable when it has one over every measurable set.
+Let $`f : S \to X` be a function into a real or complex normed space whose scalar evaluations
+$`s \mapsto \mathcal{l}(f(s))`, for continuous linear functionals $`\mathcal{l}`, are integrable. A
+_weak set integral_ of $`f` over a measurable set $`A` is a vector $`x \in X` with
+$`\mathcal{l}(x) = \int_{A} \mathcal{l}(f(s)) \, d\mu(s)` for every $`\mathcal{l}`; $`f` is Pettis
+integrable when it has one over every measurable set.
 
 On an arbitrary measure space it suffices to find weak set integrals over the measurable sets on
-which `μ` is σ-finite (`TauCeti.exists_forall_strongDual_apply_eq_setIntegral_of_sigmaFinite`).
-Neither measurability of `f` nor completeness of `X` is needed. Consequently, `f` is Pettis
-integrable as soon as, for every scalar `g` in the support-restricted space
-`TauCeti.linftySigma 𝕜 𝕜 μ`, the functional `ℓ ↦ ∫ s, g s * ℓ (f s) ∂μ` on the dual is evaluation
-at a vector of `X` (`TauCeti.exists_forall_strongDual_apply_eq_setIntegral_of_linftySigma`): the
-indicators of the measurable sets on which `μ` is σ-finite belong to that space. For a Banach space
-`X` the converse holds as well, since a Pettis integrable `f` has such a vector for every `g` in
-the native `L∞(μ)`: `f` is Pettis integrable exactly when it is weakly integrable and passes these
-tests (`TauCeti.pettisIntegrable_iff_forall_linftySigma`). In the adjoint form of the Pettis
-condition, the support-restricted and native tests agree for every normed space `X`: the
-functionals `ℓ ↦ ∫ s, g s * ℓ (f s) ∂μ` with `g` in the support-restricted space lie in the
-canonical image of `X` in its bidual exactly when those with `g` in the native `L∞(μ)` do
-(`TauCeti.range_dunfordLinftyCLM_subset_iff_forall_linftySigma`). Indeed, under the
-support-restricted tests, all scalar evaluations of `f` vanish almost everywhere off one set on
-which `μ` is σ-finite. Testing with indicators of sets of finite measure alone is not enough: for
-the counting measure on `ℕ` and `f n = eₙ` in `c₀`, every scalar evaluation is summable and every
-finite set has a weak set integral, but `ℕ` itself does not.
+which $`\mu` is σ-finite
+({forward}`TauCeti.exists_forall_strongDual_apply_eq_setIntegral_of_sigmaFinite`). Neither
+measurability of $`f` nor completeness of $`X` is needed. Consequently, $`f` is Pettis integrable as
+soon as, for every scalar $`g` in the support-restricted space {name}`TauCeti.linftySigma` 𝕜 𝕜 μ,
+the functional $`\mathcal{l} \mapsto \int g(s) \, \mathcal{l}(f(s)) \, d\mu(s)` on the dual is
+evaluation at a vector of $`X`
+({forward}`TauCeti.exists_forall_strongDual_apply_eq_setIntegral_of_linftySigma`): the indicators of
+the measurable sets on which $`\mu` is σ-finite belong to that space. For a Banach space $`X` the
+converse holds as well, since a Pettis integrable $`f` has such a vector for every $`g` in the
+native $`L^\infty(\mu)`: $`f` is Pettis integrable exactly when it is weakly integrable and passes
+these tests ({forward}`TauCeti.pettisIntegrable_iff_forall_linftySigma`). In the adjoint form of the
+Pettis condition, the support-restricted and native tests agree for every normed space $`X`: the
+functionals $`\mathcal{l} \mapsto \int g(s) \, \mathcal{l}(f(s)) \, d\mu(s)` with $`g` in the
+support-restricted space lie in the canonical image of $`X` in its bidual exactly when those with
+$`g` in the native $`L^\infty(\mu)` do
+({forward}`TauCeti.range_dunfordLinftyCLM_subset_iff_forall_linftySigma`). Indeed, under the
+support-restricted tests, all scalar evaluations of $`f` vanish almost everywhere off one set on
+which $`\mu` is σ-finite. Testing with indicators of sets of finite measure alone is not enough: for
+the counting measure on $`\mathbb{N}` and $`f n = e_n` in $`c_0`, every scalar evaluation is
+summable and every finite set has a weak set integral, but $`\mathbb{N}` itself does not.
 
-The proof shows that the weak set integrals of `f` over subsets of a measurable set `A` all live on
-one σ-finite piece of `A`
-(`TauCeti.exists_sigmaFinite_forall_ae_restrict_strongDual_apply_eq_zero`). If `x_D` denotes the
-weak set integral over a set `D`, then for each `ε > 0` there is a set `C` of finite measure such
-that `‖x_B‖ < ε` for every set `B ⊆ A \ C` of finite measure. Otherwise there would be pairwise
-disjoint sets `Dₙ ⊆ A` of finite measure with `‖x_{Dₙ}‖ ≥ ε`. Every union of some of the `Dₙ` is a
-set on which `μ` is σ-finite, and countable additivity of the scalar integrals makes its weak set
-integral the weak sum of the corresponding `x_{Dₙ}`. So `∑ x_{Dₙ}` is weakly subseries summable, and
-by the Orlicz–Pettis theorem (`TauCeti.summable_of_forall_hasSum_strongDual_indicator`) its terms
-tend to zero in norm, a contradiction. The union of these sets `C` over `ε = 1 / (k + 1)` is a
-σ-finite set off which all the weak set integrals vanish.
+The proof shows that the weak set integrals of $`f` over subsets of a measurable set $`A` all live
+on one σ-finite piece of $`A`
+({forward}`TauCeti.exists_sigmaFinite_forall_ae_restrict_strongDual_apply_eq_zero`). If $`x_D`
+denotes the weak set integral over a set $`D`, then for each $`\varepsilon > 0` there is a set $`C`
+of finite measure such that $`\|x_B\| < \varepsilon` for every set $`B \subseteq A \setminus C` of
+finite measure. Otherwise there would be pairwise disjoint sets $`D_n \subseteq A` of finite measure
+with $`\|x_{D_n}\| \ge \varepsilon`. Every union of some of the $`D_n` is a set on which $`\mu` is
+σ-finite, and countable additivity of the scalar integrals makes its weak set integral the weak sum
+of the corresponding $`x_{D_n}`. So $`\sum_n x_{D_n}` is weakly subseries summable, and by the
+Orlicz–Pettis theorem ({name}`TauCeti.summable_of_forall_hasSum_strongDual_indicator`) its terms
+tend to zero in norm, a contradiction. The union of these sets $`C` over
+$`\varepsilon = 1 / (k + 1)` is a σ-finite set off which all the weak set integrals vanish.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Definition 1.2.35 and Proposition 1.2.36.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter II, §3.
 -/
 
@@ -71,10 +79,10 @@ namespace TauCeti
 variable {S 𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [MeasurableSpace S]
   {μ : Measure S} {f : S → X}
 
-/-- The weak set integrals of `f` over a pairwise disjoint sequence of measurable sets of finite
-measure tend to zero in norm, when `f` has weak set integrals over every measurable set on which
-`μ` is σ-finite: they form a weakly subseries summable series, so the Orlicz–Pettis theorem
-applies. -/
+/-- The weak set integrals of {lean}`f` over a pairwise disjoint sequence of measurable sets of
+finite measure tend to zero in norm, when {lean}`f` has weak set integrals over every measurable set
+on which {lean}`μ` is σ-finite: they form a weakly subseries summable series, so the Orlicz–Pettis
+theorem applies. -/
 private theorem tendsto_zero_of_pairwise_disjoint
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun s ↦ ℓ (f s)) μ)
     (hP : ∀ A, MeasurableSet A → SigmaFinite (μ.restrict A) →
@@ -94,9 +102,9 @@ private theorem tendsto_zero_of_pairwise_disjoint
   exact hasSum_integral_iUnion (fun n ↦ hDm n)
     (fun m n hmn ↦ hD (Subtype.coe_injective.ne hmn)) (hf ℓ).integrableOn
 
-/-- For every `ε > 0` there is a measurable set `C` of finite measure such that the weak set
-integrals of `f` over the measurable sets of finite measure contained in `A \ C` have norm less
-than `ε`. -/
+/-- For every $`\varepsilon > 0` there is a measurable set $`C` of finite measure such that the weak
+set integrals of {lean}`f` over the measurable sets of finite measure contained in $`A \setminus C`
+have norm less than {lean}`ε`. -/
 private theorem exists_forall_norm_lt
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun s ↦ ℓ (f s)) μ)
     (hP : ∀ A, MeasurableSet A → SigmaFinite (μ.restrict A) →
@@ -128,10 +136,11 @@ private theorem exists_forall_norm_lt
   obtain ⟨n, hn⟩ := (h0.eventually (Metric.ball_mem_nhds 0 hε)).exists
   exact (hxε _ (hE n).1 (hE n).2).not_gt (mem_ball_zero_iff.1 hn)
 
-/-- **σ-finite carrier of the weak set integrals.** Let `f` have integrable scalar evaluations and
-weak set integrals over every measurable set on which `μ` is σ-finite. Then every measurable set
-`A` contains a measurable set `C` on which `μ` is σ-finite such that, for every continuous linear
-functional `ℓ`, the scalar evaluation `ℓ ∘ f` vanishes almost everywhere on `A \ C`. -/
+/-- *σ-finite carrier of the weak set integrals.* Let {lean}`f` have integrable scalar evaluations
+and weak set integrals over every measurable set on which {lean}`μ` is σ-finite. Then every
+measurable set {lean}`A` contains a measurable set $`C` on which {lean}`μ` is σ-finite such that,
+for every continuous linear functional $`\mathcal{l}`, the scalar evaluation $`\mathcal{l} \circ f`
+vanishes almost everywhere on $`A \setminus C`. -/
 theorem exists_sigmaFinite_forall_ae_restrict_strongDual_apply_eq_zero
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun s ↦ ℓ (f s)) μ)
     (hP : ∀ A, MeasurableSet A → SigmaFinite (μ.restrict A) →
@@ -157,10 +166,11 @@ theorem exists_sigmaFinite_forall_ae_restrict_strongDual_apply_eq_zero
       (hC k _ hBm htμ (fun s hs ↦ ⟨hs.2.1, fun hsC ↦ hs.2.2 (mem_iUnion_of_mem k hsC)⟩) x hx).le
   rw [← hx ℓ, hx0, map_zero]
 
-/-- **Pettis integrability from σ-finite sets.** If `f` has integrable scalar evaluations and weak
-set integrals over every measurable set on which `μ` is σ-finite, then it has a weak set integral
-over every measurable set: there is `x ∈ X` with `ℓ x = ∫ s in A, ℓ (f s) ∂μ` for every continuous
-linear functional `ℓ`. Neither measurability of `f` nor completeness of `X` is assumed. -/
+/-- *Pettis integrability from σ-finite sets.* If {lean}`f` has integrable scalar evaluations and
+weak set integrals over every measurable set on which {lean}`μ` is σ-finite, then it has a weak set
+integral over every measurable set: there is $`x \in X` with
+$`\mathcal{l}(x) = \int_{A} \mathcal{l}(f(s)) \, d\mu(s)` for every continuous linear functional
+$`\mathcal{l}`. Neither measurability of {lean}`f` nor completeness of {lean}`X` is assumed. -/
 theorem exists_forall_strongDual_apply_eq_setIntegral_of_sigmaFinite
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun s ↦ ℓ (f s)) μ)
     (hP : ∀ A, MeasurableSet A → SigmaFinite (μ.restrict A) →
@@ -175,10 +185,11 @@ theorem exists_forall_strongDual_apply_eq_setIntegral_of_sigmaFinite
   rw [hx, ← integral_inter_add_sdiff (s := A) hCm (hf ℓ).integrableOn, inter_eq_right.2 hCA,
     integral_eq_zero_of_ae (hC ℓ), add_zero]
 
-/-- **Pettis integrability from `L∞_σ` tests.** If `f` has integrable scalar evaluations and, for
-every scalar `g` in the support-restricted space `TauCeti.linftySigma 𝕜 𝕜 μ`, the functional
-`ℓ ↦ ∫ s, g s * ℓ (f s) ∂μ` is evaluation at a vector of `X`, then `f` has a weak set integral
-over every measurable set. -/
+/-- *Pettis integrability from $`L^\infty_\sigma` tests.* If {lean}`f` has integrable scalar
+evaluations and, for every scalar $`g` in the support-restricted space
+{lean}`TauCeti.linftySigma 𝕜 𝕜 μ`, the functional
+$`\mathcal{l} \mapsto \int g(s) \, \mathcal{l}(f(s)) \, d\mu(s)` is evaluation at a vector of
+{lean}`X`, then {lean}`f` has a weak set integral over every measurable set. -/
 theorem exists_forall_strongDual_apply_eq_setIntegral_of_linftySigma
     (hf : ∀ ℓ : StrongDual 𝕜 X, Integrable (fun s ↦ ℓ (f s)) μ)
     (hg : ∀ g ∈ linftySigma 𝕜 𝕜 μ,
@@ -197,10 +208,11 @@ theorem exists_forall_strongDual_apply_eq_setIntegral_of_linftySigma
   filter_upwards [h1.coeFn_toLp] with s hs
   by_cases hsB : s ∈ B <;> simp [hs, hsB]
 
-/-- **Pettis integrability through `L∞_σ` tests.** A function `f` into a Banach space is Pettis
-integrable exactly when it is weakly integrable and, for every scalar `g` in the support-restricted
-space `TauCeti.linftySigma 𝕜 𝕜 μ`, the functional `ℓ ↦ ∫ s, g s * ℓ (f s) ∂μ` on the dual is
-evaluation at a vector of `X`. The measure is arbitrary. -/
+/-- *Pettis integrability through $`L^\infty_\sigma` tests.* A function {lean}`f` into a Banach
+space is Pettis integrable exactly when it is weakly integrable and, for every scalar $`g` in the
+support-restricted space {lean}`TauCeti.linftySigma 𝕜 𝕜 μ`, the functional
+$`\mathcal{l} \mapsto \int g(s) \, \mathcal{l}(f(s)) \, d\mu(s)` on the dual is evaluation at a
+vector of {lean}`X`. The measure is arbitrary. -/
 theorem pettisIntegrable_iff_forall_linftySigma [CompleteSpace X] :
     PettisIntegrable 𝕜 f μ ↔ WeaklyIntegrable 𝕜 f μ ∧ ∀ g ∈ linftySigma 𝕜 𝕜 μ,
       ∃ x : X, ∀ ℓ : StrongDual 𝕜 X, ℓ x = ∫ s, g s * ℓ (f s) ∂μ := by
@@ -210,10 +222,11 @@ theorem pettisIntegrable_iff_forall_linftySigma [CompleteSpace X] :
   -- a Pettis integrable function has a Pettis integral against every `g ∈ L∞(μ)`
   exact ⟨pettisLinftyCLM f h g, strongDual_apply_pettisLinftyCLM g⟩
 
-/-- **The support-restricted adjoint test.** Let `f` be weakly integrable. The
-bidual functionals `ℓ ↦ ∫ s, g s * ℓ (f s) ∂μ` all lie in the canonical image of `X` for `g` in
-the native `L∞(μ)` exactly when they do for `g` in the support-restricted space
-`TauCeti.linftySigma 𝕜 𝕜 μ`. The measure is arbitrary and `X` need not be complete. -/
+/-- *The support-restricted adjoint test.* Let {lean}`f` be weakly integrable. The bidual
+functionals $`\mathcal{l} \mapsto \int g(s) \, \mathcal{l}(f(s)) \, d\mu(s)` all lie in the
+canonical image of {lean}`X` for $`g` in the native $`L^\infty(\mu)` exactly when they do for $`g`
+in the support-restricted space {lean}`TauCeti.linftySigma 𝕜 𝕜 μ`. The measure is arbitrary and
+{lean}`X` need not be complete. -/
 theorem range_dunfordLinftyCLM_subset_iff_forall_linftySigma
     {hf : WeaklyIntegrable 𝕜 f μ} :
     range (dunfordLinftyCLM f hf) ⊆ range (inclusionInDoubleDual 𝕜 X) ↔

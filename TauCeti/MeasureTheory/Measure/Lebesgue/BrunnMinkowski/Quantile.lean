@@ -15,28 +15,32 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Convex.Measure
 import TauCeti.Probability.ConditionalProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height quantile of a convex set
 
-Let `s` be a set of positive finite volume in a finite-dimensional Euclidean space and `e` a
-unit vector. The height `⟪e, x⟫` of a point `x` drawn uniformly from `s` has the law
-`(volume[|s]).map fun x ↦ ⟪e, x⟫`. Its cumulative distribution function at `c` is the
-proportion of the volume of `s` lying below the hyperplane `⟪e, x⟫ = c`, and it is continuous
-because hyperplanes are null.
+Let $`s` be a set of positive finite volume in a finite-dimensional Euclidean space and $`e` a unit
+vector. The height $`\langle e, x \rangle` of a point $`x` drawn uniformly from $`s` has the law the
+image of $`\operatorname{volume}[|s]` under $`x \mapsto \langle e, x \rangle`. Its cumulative
+distribution function at $`c` is the proportion of the volume of $`s` lying below the hyperplane
+$`\langle e, x \rangle = c`, and it is continuous because hyperplanes are null.
 
-For a convex set the cumulative distribution function takes a value strictly between `0` and
-`1` exactly at the heights of interior points of `s`, and it is strictly increasing there.
-Hence the quantile function of the height law is a strictly increasing continuous
-parametrization of the open interval `⟪e, interior s⟫` by the levels in `Ioo 0 1`. If `s` is
-moreover bounded and Borel, the derivative of the volume below a hyperplane is the volume of the
-hyperplane section, which is positive at the height of an interior point. The inverse function
-theorem then shows that at every level `τ ∈ Ioo 0 1` the quantile `z` has derivative
-`volume s / volume {y ∈ (ℝ ∙ e)ᗮ | y + z τ • e ∈ s}`.
-For an arbitrary bounded set `s` of positive volume, measurable or not, inverse transform sampling
+For a convex set the cumulative distribution function takes a value strictly between $`0` and $`1`
+exactly at the heights of interior points of $`s`, and it is strictly increasing there. Hence the
+quantile function of the height law is a strictly increasing continuous parametrization of the open
+interval $`\langle e, \operatorname{interior}(s) \rangle` by the levels in
+{lean}`Set.Ioo (0 : ℝ) 1`. If $`s` is moreover bounded and Borel, the derivative of the volume below
+a hyperplane is the volume of the hyperplane section, which is positive at the height of an interior
+point. The inverse function theorem then shows that at every level $`\tau \in (0, 1)` the quantile
+$`z` has derivative
+$`\operatorname{volume}(s) / \operatorname{volume}\{y \in (\mathbb{R} \cdot e)^\perp \mid y + z(\tau) \cdot e \in s\}`.
+For an arbitrary bounded set $`s` of positive volume, measurable or not, inverse transform sampling
 shows that the average of the quantile over the levels is the mean height, that is, the height of
-the centroid of `s`; here `volume[|s]` is the conditional measure of `volume` on `s`, which
-is supported on a measurable hull of `s`.
+the centroid of $`s`; here $`\operatorname{volume}[|s]` is the conditional measure of
+{name}`MeasureTheory.MeasureSpace.volume` on $`s`, which is supported on a measurable hull of $`s`.
 
 This volume-fraction parametrization of heights is the change of variables in the
 Kneser–Süss proof of the equality case of the Brunn–Minkowski inequality for convex bodies:
@@ -45,28 +49,28 @@ volume fractions.
 
 ## Main results
 
-* `TauCeti.nullSingletonClass_map_inner_cond`: the height law has no atoms.
-* `TauCeti.cdf_map_inner_cond`: the cumulative distribution function of the height law.
-* `TauCeti.continuous_cdf_map_inner_cond`: it is continuous.
-* `Convex.cdf_map_inner_cond_mem_Ioo_iff`: for a convex set it lies strictly between `0` and `1`
-  exactly at the heights of interior points.
-* `Convex.strictMonoOn_cdf_map_inner_cond`: it is strictly increasing there.
-* `Convex.image_quantile_map_inner_cond_Ioo`: the quantile maps `Ioo 0 1` onto the heights of
-  interior points.
-* `Convex.quantile_map_inner_cond_mem_image_interior`: each interior level goes to the height of
-  an interior point.
-* `Convex.volume_real_hyperplaneSection_quantile_pos`,
-  `Convex.continuousOn_volume_real_hyperplaneSection_quantile`: the hyperplane section at the
-  quantile has positive volume, depending continuously on the level.
-* `Convex.hasDerivAt_quantile_map_inner_cond`: the derivative of the quantile.
-* `TauCeti.setIntegral_quantile_map_inner_cond`: the quantile averages to the height of the
+* {forward}`TauCeti.nullSingletonClass_map_inner_cond`: the height law has no atoms.
+* {forward}`TauCeti.cdf_map_inner_cond`: the cumulative distribution function of the height law.
+* {forward}`TauCeti.continuous_cdf_map_inner_cond`: it is continuous.
+* {forward}`Convex.cdf_map_inner_cond_mem_Ioo_iff`: for a convex set it lies strictly between $`0`
+  and $`1` exactly at the heights of interior points.
+* {forward}`Convex.strictMonoOn_cdf_map_inner_cond`: it is strictly increasing there.
+* {forward}`Convex.image_quantile_map_inner_cond_Ioo`: the quantile maps {lean}`Set.Ioo (0 : ℝ) 1`
+  onto the heights of interior points.
+* {forward}`Convex.quantile_map_inner_cond_mem_image_interior`: each interior level goes to the
+  height of an interior point.
+* {forward}`Convex.volume_real_hyperplaneSection_quantile_pos`,
+  {forward}`Convex.continuousOn_volume_real_hyperplaneSection_quantile`: the hyperplane section at
+  the quantile has positive volume, depending continuously on the level.
+* {forward}`Convex.hasDerivAt_quantile_map_inner_cond`: the derivative of the quantile.
+* {forward}`TauCeti.setIntegral_quantile_map_inner_cond`: the quantile averages to the height of the
   centroid.
 
 ## References
 
-* H. Kneser and W. Süss, *Die Volumina in linearen Scharen konvexer Körper*, Mat. Tidsskr. B
+* H. Kneser and W. Süss, _Die Volumina in linearen Scharen konvexer Körper_, Mat. Tidsskr. B
   (1932), 19–25, for the volume-fraction comparison of convex bodies.
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, Section 7.1, for an exposition of the Kneser–Süss argument.
 -/
 
@@ -80,7 +84,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e : E} {s : Set E}
   [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
 
-/-- The height law gives a Borel set of heights the proportion of the volume of `s` at those
+/-- The height law gives a Borel set of heights the proportion of the volume of {lean}`s` at those
 heights. -/
 private theorem map_inner_cond_apply (e : E) (s : Set E) {I : Set ℝ} (hI : MeasurableSet I) :
     (volume[|s]).map (fun x ↦ ⟪e, x⟫) I = (volume s)⁻¹ * volume {x ∈ s | ⟪e, x⟫ ∈ I} := by
@@ -107,8 +111,9 @@ theorem nullSingletonClass_map_inner_cond (he : ‖e‖ = 1) (s : Set E) :
     measure_mono_null (fun x (hx : x ∈ {x ∈ s | ⟪e, x⟫ ∈ ({c} : Set ℝ)}) ↦
       (⟨mem_univ x, hx.2⟩ : x ∈ {x ∈ (univ : Set E) | ⟪e, x⟫ ∈ ({c} : Set ℝ)})) h, mul_zero]
 
-/-- The cumulative distribution function of the height along `e` of a point drawn uniformly from
-`s` is the proportion of the volume of `s` below the hyperplane at height `c`. -/
+/-- The cumulative distribution function of the height along {lean}`e` of a point drawn uniformly
+from {lean}`s` is the proportion of the volume of {lean}`s` below the hyperplane at height
+{lean}`c`. -/
 theorem cdf_map_inner_cond (hs0 : volume s ≠ 0) (hsi : volume s ≠ ∞) (c : ℝ) :
     cdf ((volume[|s]).map fun x ↦ ⟪e, x⟫) c =
       volume.real {x ∈ s | ⟪e, x⟫ ≤ c} / volume.real s := by
@@ -126,8 +131,8 @@ theorem continuous_cdf_map_inner_cond (he : ‖e‖ = 1) (hs0 : volume s ≠ 0) 
   have := nullSingletonClass_map_inner_cond he s
   continuous_cdf_of_noAtoms _
 
-/-- The cumulative distribution function of the height law lies strictly between `0` and `1`
-exactly when `s` has positive volume both below and above the height `c`. -/
+/-- The cumulative distribution function of the height law lies strictly between $`0` and $`1`
+exactly when {lean}`s` has positive volume both below and above the height {lean}`c`. -/
 private theorem cdf_map_inner_cond_mem_Ioo_iff_volume (he : ‖e‖ = 1) (hs0 : volume s ≠ 0)
     (hsi : volume s ≠ ∞) (c : ℝ) :
     cdf ((volume[|s]).map fun x ↦ ⟪e, x⟫) c ∈ Ioo 0 1 ↔
@@ -146,7 +151,7 @@ private theorem cdf_map_inner_cond_mem_Ioo_iff_volume (he : ‖e‖ = 1) (hs0 : 
   rw [mem_Ioo, hlo, hhi]
 
 /-- For a convex set of positive finite volume, the cumulative distribution function of the
-height law lies strictly between `0` and `1` exactly at the heights of interior points. -/
+height law lies strictly between $`0` and $`1` exactly at the heights of interior points. -/
 theorem _root_.Convex.cdf_map_inner_cond_mem_Ioo_iff (hs : Convex ℝ s) (he : ‖e‖ = 1)
     (hs0 : volume s ≠ 0) (hsi : volume s ≠ ∞) {c : ℝ} :
     cdf ((volume[|s]).map fun x ↦ ⟪e, x⟫) c ∈ Ioo 0 1 ↔ c ∈ (fun x ↦ ⟪e, x⟫) '' interior s := by
@@ -168,7 +173,7 @@ theorem _root_.Convex.cdf_map_inner_cond_mem_Ioo_iff (hs : Convex ℝ s) (he : �
       (volume_sep_inner_mem_pos isOpen_Ioi ⟨y, hy, hcb⟩).ne'⟩
 
 /-- For a convex set of positive finite volume, the cumulative distribution function of the
-height law is strictly increasing where it lies strictly between `0` and `1`. -/
+height law is strictly increasing where it lies strictly between $`0` and $`1`. -/
 theorem _root_.Convex.strictMonoOn_cdf_map_inner_cond (hs : Convex ℝ s) (he : ‖e‖ = 1)
     (hs0 : volume s ≠ 0) (hsi : volume s ≠ ∞) :
     StrictMonoOn (cdf ((volume[|s]).map fun x ↦ ⟪e, x⟫))
@@ -194,7 +199,7 @@ theorem _root_.Convex.strictMonoOn_cdf_map_inner_cond (hs : Convex ℝ s) (he : 
   exact lt_add_of_pos_right _ (ENNReal.toReal_pos hpos.ne' (measure_ne_top ν _))
 
 /-- For a convex set of positive finite volume, the quantile function of the height law maps the
-levels in `Ioo 0 1` onto the heights of interior points. -/
+levels in {lean}`Ioo 0 1` onto the heights of interior points. -/
 theorem _root_.Convex.image_quantile_map_inner_cond_Ioo (hs : Convex ℝ s) (he : ‖e‖ = 1)
     (hs0 : volume s ≠ 0) (hsi : volume s ≠ ∞) :
     ((volume[|s]).map fun x ↦ ⟪e, x⟫).quantile '' Ioo 0 1 = (fun x ↦ ⟪e, x⟫) '' interior s := by
@@ -208,14 +213,14 @@ theorem _root_.Convex.image_quantile_map_inner_cond_Ioo (hs : Convex ℝ s) (he 
     exact ⟨cdf ν c, hc, quantile_cdf ν (hs.strictMonoOn_cdf_map_inner_cond he hs0 hsi) hc⟩
 
 /-- For a convex set of positive finite volume, the quantile function of the height law takes
-every level in `Ioo 0 1` to the height of an interior point. -/
+every level in {lean}`Ioo 0 1` to the height of an interior point. -/
 theorem _root_.Convex.quantile_map_inner_cond_mem_image_interior (hs : Convex ℝ s) (he : ‖e‖ = 1)
     (hs0 : volume s ≠ 0) (hsi : volume s ≠ ∞) {τ : ℝ} (hτ : τ ∈ Ioo 0 1) :
     ((volume[|s]).map fun x ↦ ⟪e, x⟫).quantile τ ∈ (fun x ↦ ⟪e, x⟫) '' interior s :=
   hs.image_quantile_map_inner_cond_Ioo he hs0 hsi ▸ mem_image_of_mem _ hτ
 
 /-- The hyperplane section of a bounded convex set of positive volume at its height quantile has
-positive finite volume at every level in `Ioo 0 1`. -/
+positive finite volume at every level in {lean}`Ioo 0 1`. -/
 theorem _root_.Convex.volume_real_hyperplaneSection_quantile_pos (hs : Convex ℝ s)
     (hsb : Bornology.IsBounded s) (hs0 : volume s ≠ 0) (he : ‖e‖ = 1) {τ : ℝ}
     (hτ : τ ∈ Ioo 0 1) :
@@ -226,7 +231,7 @@ theorem _root_.Convex.volume_real_hyperplaneSection_quantile_pos (hs : Convex �
     (hsb.volume_hyperplaneSection_lt_top e _).ne
 
 /-- The volume of the hyperplane section of a bounded convex set of positive volume at its height
-quantile is continuous on the levels in `Ioo 0 1`. -/
+quantile is continuous on the levels in {lean}`Ioo 0 1`. -/
 theorem _root_.Convex.continuousOn_volume_real_hyperplaneSection_quantile (hs : Convex ℝ s)
     (hsb : Bornology.IsBounded s) (hs0 : volume s ≠ 0) (he : ‖e‖ = 1) :
     ContinuousOn (fun τ ↦ volume.real {y : (ℝ ∙ e)ᗮ |
@@ -238,10 +243,10 @@ theorem _root_.Convex.continuousOn_volume_real_hyperplaneSection_quantile (hs : 
   exact interior_maximal (image_mono interior_subset) (isOpen_image_inner_interior he s)
     (hs.quantile_map_inner_cond_mem_image_interior he hs0 hsi hτ)
 
-/-- **Derivative of the height quantile.** For a bounded Borel convex set `s` of positive volume
-and a unit vector `e`, the quantile function `z` of the height law along `e` is differentiable at
-every level `τ ∈ Ioo 0 1`, with derivative the volume of `s` divided by the volume of the
-hyperplane section of `s` at height `z τ`. -/
+/-- *Derivative of the height quantile.* For a bounded Borel convex set {lean}`s` of positive volume
+and a unit vector {lean}`e`, the quantile function $`z` of the height law along {lean}`e` is
+differentiable at every level {lean}`τ ∈ Ioo 0 1`, with derivative the volume of {lean}`s` divided
+by the volume of the hyperplane section of {lean}`s` at height $`z \tau`. -/
 theorem _root_.Convex.hasDerivAt_quantile_map_inner_cond (hs : Convex ℝ s)
     (hsb : Bornology.IsBounded s) (hsm : MeasurableSet s) (hs0 : volume s ≠ 0) (he : ‖e‖ = 1)
     {τ : ℝ} (hτ : τ ∈ Ioo 0 1) :
@@ -272,7 +277,7 @@ theorem _root_.Convex.hasDerivAt_quantile_map_inner_cond (hs : Convex ℝ s)
       (isOpen_Ioo.mem_nhds hτ)) hcdf hne hloc
 
 /-- The quantile function of the height law of an arbitrary bounded set of positive volume
-(measurable or not) is integrable on the levels `Ioo 0 1`. -/
+(measurable or not) is integrable on the levels {lean}`Ioo 0 1`. -/
 theorem integrableOn_quantile_map_inner_cond (e : E) (hsb : Bornology.IsBounded s)
     (hs0 : volume s ≠ 0) :
     IntegrableOn ((volume[|s]).map fun x ↦ ⟪e, x⟫).quantile (Ioo 0 1) := by
@@ -285,10 +290,10 @@ theorem integrableOn_quantile_map_inner_cond (e : E) (hsb : Bornology.IsBounded 
       ((integrable_cond_of_norm_le aestronglyMeasurable_id hC).const_inner e)
   exact (integrableOn_quantile_iff ν).2 hν
 
-/-- **The mean height.** The average over the levels `Ioo 0 1` of the quantile function of the
-height `⟪e, x⟫` of a point `x` drawn from the conditional measure `volume[|s]` of an arbitrary
-bounded set `s` of positive volume (measurable or not) is the height of the centroid
-`∫ x, x ∂(volume[|s])`. -/
+/-- *The mean height.* The average over the levels {lean}`Ioo 0 1` of the quantile function of the
+height $`\langle e, x \rangle` of a point $`x` drawn from the conditional measure {lean}`volume[|s]`
+of an arbitrary bounded set {lean}`s` of positive volume (measurable or not) is the height of the
+centroid {lean}`∫ x, x ∂(volume[|s])`. -/
 theorem setIntegral_quantile_map_inner_cond (e : E) (hsb : Bornology.IsBounded s)
     (hs0 : volume s ≠ 0) :
     ∫ τ in Ioo 0 1, ((volume[|s]).map fun x ↦ ⟪e, x⟫).quantile τ =

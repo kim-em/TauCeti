@@ -11,69 +11,76 @@ public import TauCeti.Analysis.SpecialFunctions.Beta.LIntegral
 public import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 public import TauCeti.MeasureTheory.Function.Lorentz
 import TauCeti.Basic.ENNReal.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the two parts of a truncation
 
-Marcinkiewicz interpolation splits a function `g ≥ 0` at a height `l > 0` into the part above
-the height, `(g - l)₊`, and the part below it, `min(g, l)`. For a Banach-valued `f` the radial
-retraction `R_l` (`TauCeti.radialRetraction`) performs the same split without changing
-directions: `‖f - R_l f‖ = (‖f‖ - l)₊` and `‖R_l f‖ = min(‖f‖, l)`. This file computes the
-moments of the two parts with the coefficients
+Marcinkiewicz interpolation splits a function $`g \ge 0` at a height $`l > 0` into the part above
+the height, $`(g - l)_+`, and the part below it, $`\min(g, l)`. For a Banach-valued $`f` the radial
+retraction $`R_l` ({name}`TauCeti.radialRetraction`) performs the same split without changing
+directions: $`\|f - R_l f\| = (\|f\| - l)_+` and $`\|R_l f\| = \min(\|f\|, l)`. This file computes
+the moments of the two parts with the coefficients
 
-`a(s, p) = Γ(s + 1) Γ(p - s) / Γ(p)` for `0 < s < p`, and `b(r, p) = r / (r - p)` for `p < r`.
+$`a(s, p) = \Gamma(s + 1) \Gamma(p - s) / \Gamma(p)` for $`0 < s < p`, and $`b(r, p) = r / (r - p)`
+for $`p < r`.
 
-* **Weak-type input.** If `μ {g > t} ≤ t ^ (-p) W` at every height `t`, then
-  `∫ (g - l)₊ ^ s dμ ≤ a(s, p) l ^ (s - p) W` and `∫ min(g, l) ^ r dμ ≤ b(r, p) l ^ (r - p) W`.
-  For Banach-valued `f`, Chebyshev's inequality for the weak `Lᵖ` gauge
-  `TauCeti.eLorentzNorm f p ∞ μ`
-  (`TauCeti.measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top`) supplies this hypothesis
-  with `W = ‖f‖_{p, ∞} ^ p`.
-* **Strong-type input.** Integrating the two moments in the height against `p t ^ (p - s - 1)`
-  and `p t ^ (p - r - 1)` recovers `a(s, p) ∫ g ^ p dμ` and `b(r, p) ∫ g ^ p dμ` exactly, on an
-  arbitrary measure space.
+* *Weak-type input.* If $`\mu\{g > t\} \le t^{-p} W` at every height $`t`, then
+  $`\int (g - l)_+^s \, d\mu \le a(s, p) \, l^{s - p} W` and
+  $`\int \min(g, l)^r \, d\mu \le b(r, p) \, l^{r - p} W`. For Banach-valued $`f`, Chebyshev's
+  inequality for the weak $`L^p` gauge {name}`TauCeti.eLorentzNorm` of $`f` with exponents $`p` and
+  $`\infty` with respect to μ
+  ({name}`TauCeti.measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top`) supplies this
+  hypothesis with $`W = \|f\|_{p, \infty}^p`.
+* *Strong-type input.* Integrating the two moments in the height against $`p t^{p - s - 1}` and
+  $`p t^{p - r - 1}` recovers $`a(s, p) \int g^p \, d\mu` and $`b(r, p) \int g^p \, d\mu` exactly,
+  on an arbitrary measure space.
 
 In the strong-type identities the pointwise height integrals are beta integrals
-(`TauCeti.lintegral_ofReal_mul_tsub_rpow`, `TauCeti.lintegral_ofReal_mul_min_rpow`), and
-`TauCeti.lintegral_lintegral_comp_eq_mul_lintegral_rpow` exchanges the two integrals by Tonelli's
-theorem on the σ-finite part of `μ` carried by `{g > 0}`. In the weak-type bounds the layer cake
-formula reduces the remainder to Euler's second beta integral
-`∫₀^∞ (l + u) ^ (-p) u ^ (s - 1) du = Β(s, p - s) l ^ (s - p)`
-(`TauCeti.lintegral_ofReal_add_rpow_neg_mul_rpow`), and the truncated part to the integral of
-`t ^ (r - p - 1)` over `(0, l)`. The Banach-valued statements transfer the scalar ones through the
-extended-norm forms `TauCeti.enorm_sub_radialRetraction` and `TauCeti.enorm_radialRetraction` of
-the two parts of the radial retraction.
+({forward}`TauCeti.lintegral_ofReal_mul_tsub_rpow`,
+{forward}`TauCeti.lintegral_ofReal_mul_min_rpow`), and
+{name}`TauCeti.lintegral_lintegral_comp_eq_mul_lintegral_rpow` exchanges the two integrals by
+Tonelli's theorem on the σ-finite part of $`\mu` carried by $`\{g > 0\}`. In the weak-type bounds
+the layer cake formula reduces the remainder to Euler's second beta integral
+$`\int_0^\infty (l + u)^{-p} u^{s - 1} \, du = \mathrm{B}(s, p - s) \, l^{s - p}`
+({name}`TauCeti.lintegral_ofReal_add_rpow_neg_mul_rpow`), and the truncated part to the integral of
+$`t^{r - p - 1}` over $`(0, l)`. The Banach-valued statements transfer the scalar ones through the
+extended-norm forms {name}`TauCeti.enorm_sub_radialRetraction` and
+{name}`TauCeti.enorm_radialRetraction` of the two parts of the radial retraction.
 
 Together with a superlevel-set estimate for a sublinear operator, these moments give the
-Marcinkiewicz interpolation inequality with an explicit constant, for strong and weak `Lᵖ`
+Marcinkiewicz interpolation inequality with an explicit constant, for strong and weak $`L^p`
 input alike.
 
 ## Main statements
 
-* `TauCeti.lintegral_tsub_rpow_le_of_measure_lt_le`,
-  `TauCeti.lintegral_min_rpow_le_of_measure_lt_le`: the moments of the two parts for weak-type
-  input.
-* `TauCeti.lintegral_ofReal_mul_lintegral_tsub_rpow`,
-  `TauCeti.lintegral_ofReal_mul_lintegral_min_rpow`: the layer cake identities for strong-type
-  input.
-* `TauCeti.ofReal_mul_setLIntegral_lintegral_tsub_rpow_comp_mul`,
-  `TauCeti.ofReal_mul_setLIntegral_lintegral_min_rpow_comp_mul`: the same identities with the
-  height rescaled to `c t` by `TauCeti.ofReal_mul_setLIntegral_comp_mul_rpow`, and
-  `TauCeti.measurable_lintegral_tsub_rpow_comp_mul`,
-  `TauCeti.measurable_lintegral_min_rpow_comp_mul`: the measurability of the moments in `t`.
-* `TauCeti.lintegral_enorm_sub_radialRetraction_rpow_le`,
-  `TauCeti.lintegral_enorm_radialRetraction_rpow_le`,
-  `TauCeti.lintegral_ofReal_mul_lintegral_enorm_sub_radialRetraction_rpow`,
-  `TauCeti.lintegral_ofReal_mul_lintegral_enorm_radialRetraction_rpow`: the same statements for
-  the radial retraction of a Banach-valued function, with the weak `Lᵖ` gauge.
-* `TauCeti.MemLorentz.memLp_sub_radialRetraction`, `TauCeti.MemLorentz.memLp_radialRetraction`:
-  a weak `Lᵖ` function is the sum of a function in `Lˢ` and a function in `Lʳ`, for every
-  `s < p < r`.
+* {forward}`TauCeti.lintegral_tsub_rpow_le_of_measure_lt_le`,
+  {forward}`TauCeti.lintegral_min_rpow_le_of_measure_lt_le`: the moments of the two parts for
+  weak-type input.
+* {forward}`TauCeti.lintegral_ofReal_mul_lintegral_tsub_rpow`,
+  {forward}`TauCeti.lintegral_ofReal_mul_lintegral_min_rpow`: the layer cake identities for
+  strong-type input.
+* {forward}`TauCeti.ofReal_mul_setLIntegral_lintegral_tsub_rpow_comp_mul`,
+  {forward}`TauCeti.ofReal_mul_setLIntegral_lintegral_min_rpow_comp_mul`: the same identities with
+  the height rescaled to $`c t` by {forward}`TauCeti.ofReal_mul_setLIntegral_comp_mul_rpow`, and
+  {forward}`TauCeti.measurable_lintegral_tsub_rpow_comp_mul`,
+  {forward}`TauCeti.measurable_lintegral_min_rpow_comp_mul`: the measurability of the moments in
+  $`t`.
+* {forward}`TauCeti.lintegral_enorm_sub_radialRetraction_rpow_le`,
+  {forward}`TauCeti.lintegral_enorm_radialRetraction_rpow_le`,
+  {forward}`TauCeti.lintegral_ofReal_mul_lintegral_enorm_sub_radialRetraction_rpow`,
+  {forward}`TauCeti.lintegral_ofReal_mul_lintegral_enorm_radialRetraction_rpow`: the same statements
+  for the radial retraction of a Banach-valued function, with the weak $`L^p` gauge.
+* {forward}`TauCeti.MemLorentz.memLp_sub_radialRetraction`,
+  {forward}`TauCeti.MemLorentz.memLp_radialRetraction`: a weak $`L^p` function is the sum of a
+  function in $`L^s` and a function in $`L^r`, for every $`s < p < r`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., GTM 249, Springer, 2014, §1.3.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., GTM 249, Springer, 2014, §1.3.
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Chapter 2.
 -/
 
@@ -88,12 +95,12 @@ variable {s p r : ℝ}
 
 /-! ### The elementary integrals in the height variable -/
 
-/-- **The height integral of the part above the truncation.** For `0 < s < p` and every
-`y ∈ [0, ∞]`,
+/-- *The height integral of the part above the truncation.* For $`0 < s < p` and every
+$`y \in [0, \infty]`,
 
-`∫₀^∞ p t ^ (p - s - 1) (y - t)₊ ^ s dt = Γ(s + 1) Γ(p - s) / Γ(p) · y ^ p`.
+$`\int_0^\infty p t^{p - s - 1} (y - t)_+^s \, dt = \Gamma(s + 1) \Gamma(p - s) / \Gamma(p) \cdot y^p`.
 
-It is a beta integral over `(0, y)`. -/
+It is a beta integral over $`(0, y)`. -/
 theorem lintegral_ofReal_mul_tsub_rpow (hs : 0 < s) (hsp : s < p) (y : ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ (p - s - 1)) * (y - ENNReal.ofReal t) ^ s =
       ENNReal.ofReal (Real.Gamma (s + 1) * Real.Gamma (p - s) / Real.Gamma p) * y ^ p := by
@@ -147,10 +154,10 @@ theorem lintegral_ofReal_mul_tsub_rpow (hs : 0 < s) (hsp : s < p) (y : ℝ≥0�
       lintegral_union measurableSet_Ici ((Iio_disjoint_Ici le_rfl).mono_left Ioo_subset_Iio_self),
       hbeta, hzero, add_zero]
 
-/-- **The height integral of the part below the truncation.** For `0 < p < r` and every
-`y ∈ [0, ∞]`,
+/-- *The height integral of the part below the truncation.* For $`0 < p < r` and every
+$`y \in [0, \infty]`,
 
-`∫₀^∞ p t ^ (p - r - 1) min(y, t) ^ r dt = r / (r - p) · y ^ p`. -/
+$`\int_0^\infty p t^{p - r - 1} \min(y, t)^r \, dt = r / (r - p) \cdot y^p`. -/
 theorem lintegral_ofReal_mul_min_rpow (hp : 0 < p) (hpr : p < r) (y : ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ (p - r - 1)) * min y (ENNReal.ofReal t) ^ r =
       ENNReal.ofReal (r / (r - p)) * y ^ p := by
@@ -208,12 +215,12 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {g : α → ℝ≥0
 
 /-! ### Weak-type input -/
 
-/-- **The moment of the part above a truncation, for weak-type input.** If the superlevel sets
-of `g` above the height `l > 0` decay like `μ {g > t} ≤ t ^ (-p) W`, then for `0 < s < p`
+/-- *The moment of the part above a truncation, for weak-type input.* If the superlevel sets of
+{lean}`g` above the height $`l > 0` decay like $`\mu\{g > t\} \le t^{-p} W`, then for $`0 < s < p`
 
-`∫ (g - l)₊ ^ s dμ ≤ Γ(s + 1) Γ(p - s) / Γ(p) · l ^ (s - p) · W`.
+$`\int (g - l)_+^s \, d\mu \le \Gamma(s + 1) \Gamma(p - s) / \Gamma(p) \cdot l^{s - p} \cdot W`.
 
-No measurability of `g` is needed. -/
+No measurability of {lean}`g` is needed. -/
 theorem lintegral_tsub_rpow_le_of_measure_lt_le (hs : 0 < s) (hsp : s < p) (hl : 0 < l)
     (h : ∀ t, l < t → μ {x | ENNReal.ofReal t < g x} ≤ ENNReal.ofReal (t ^ (-p)) * W) :
     ∫⁻ x, (g x - ENNReal.ofReal l) ^ s ∂μ ≤
@@ -245,13 +252,14 @@ theorem lintegral_tsub_rpow_le_of_measure_lt_le (hs : 0 < s) (hsp : s < p) (hl :
         congr 2
         rw [← mul_assoc, mul_beta_sub p hs.ne']
 
-/-- **The moment of the part below a truncation, for weak-type input.** If the superlevel sets
-of `g` below the height `l ≥ 0` decay like `μ {g > t} ≤ t ^ (-p) W`, then for `p < r` with
-`0 < r`
+/-- *The moment of the part below a truncation, for weak-type input.* If the superlevel sets of
+{lean}`g` below the height $`l \ge 0` decay like $`\mu\{g > t\} \le t^{-p} W`, then for $`p < r`
+with $`0 < r`
 
-`∫ min(g, l) ^ r dμ ≤ r / (r - p) · l ^ (r - p) · W`.
+$`\int \min(g, l)^r \, d\mu \le r / (r - p) \cdot l^{r - p} \cdot W`.
 
-No measurability of `g` is needed, and the exponent `p` may be any real number below `r`. -/
+No measurability of {lean}`g` is needed, and the exponent {lean}`p` may be any real number below
+{lean}`r`. -/
 theorem lintegral_min_rpow_le_of_measure_lt_le (hr : 0 < r) (hpr : p < r) (hl : 0 ≤ l)
     (h : ∀ t, 0 < t → t < l → μ {x | ENNReal.ofReal t < g x} ≤ ENNReal.ofReal (t ^ (-p)) * W) :
     ∫⁻ x, min (g x) (ENNReal.ofReal l) ^ r ∂μ ≤ ENNReal.ofReal (r / (r - p) * l ^ (r - p)) * W := by
@@ -292,10 +300,11 @@ theorem lintegral_min_rpow_le_of_measure_lt_le (hr : 0 < r) (hpr : p < r) (hl : 
 
 /-! ### Strong-type input -/
 
-/-- **The layer cake identity for the part above a truncation.** For `0 < s < p` and an
-a.e.-measurable `g` on an arbitrary measure space,
+/-- *The layer cake identity for the part above a truncation.* For $`0 < s < p` and an
+a.e.-measurable {lean}`g` on an arbitrary measure space,
 
-`∫₀^∞ p t ^ (p - s - 1) ∫ (g - t)₊ ^ s dμ dt = Γ(s + 1) Γ(p - s) / Γ(p) · ∫ g ^ p dμ`. -/
+$`\int_0^\infty p t^{p - s - 1} \int (g - t)_+^s \, d\mu \, dt = \Gamma(s + 1) \Gamma(p - s) / \Gamma(p) \cdot \int g^p \, d\mu`.
+-/
 theorem lintegral_ofReal_mul_lintegral_tsub_rpow (hs : 0 < s) (hsp : s < p)
     (hg : AEMeasurable g μ) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ (p - s - 1)) *
@@ -312,10 +321,11 @@ theorem lintegral_ofReal_mul_lintegral_tsub_rpow (hs : 0 < s) (hsp : s < p)
   exact setLIntegral_congr_fun measurableSet_Ioi fun t _ =>
     (lintegral_const_mul' _ _ ENNReal.ofReal_ne_top).symm
 
-/-- **The layer cake identity for the part below a truncation.** For `0 < p < r` and an
-a.e.-measurable `g` on an arbitrary measure space,
+/-- *The layer cake identity for the part below a truncation.* For $`0 < p < r` and an
+a.e.-measurable {lean}`g` on an arbitrary measure space,
 
-`∫₀^∞ p t ^ (p - r - 1) ∫ min(g, t) ^ r dμ dt = r / (r - p) · ∫ g ^ p dμ`. -/
+$`\int_0^\infty p t^{p - r - 1} \int \min(g, t)^r \, d\mu \, dt = r / (r - p) \cdot \int g^p \, d\mu`.
+-/
 theorem lintegral_ofReal_mul_lintegral_min_rpow (hp : 0 < p) (hpr : p < r)
     (hg : AEMeasurable g μ) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ (p - r - 1)) *
@@ -330,8 +340,8 @@ theorem lintegral_ofReal_mul_lintegral_min_rpow (hp : 0 < p) (hpr : p < r)
   exact setLIntegral_congr_fun measurableSet_Ioi fun t _ =>
     (lintegral_const_mul' _ _ ENNReal.ofReal_ne_top).symm
 
-/-- The moment `∫ (g - c t) ^ s dμ` of the part above the height `c t` is antitone, hence
-measurable, in `t`. -/
+/-- The moment $`\int (g - c t)^s \, d\mu` of the part above the height $`c t` is antitone, hence
+measurable, in {lean}`t`. -/
 theorem measurable_lintegral_tsub_rpow_comp_mul (g : α → ℝ≥0∞) (hs : 0 ≤ s) {c : ℝ}
     (hc : 0 ≤ c) : Measurable fun t => ∫⁻ x, (g x - ENNReal.ofReal (c * t)) ^ s ∂μ :=
   (Antitone.comp_monotone (g := fun l => ∫⁻ x, (g x - ENNReal.ofReal l) ^ s ∂μ)
@@ -339,8 +349,8 @@ theorem measurable_lintegral_tsub_rpow_comp_mul (g : α → ℝ≥0∞) (hs : 0 
       ENNReal.rpow_le_rpow (tsub_le_tsub_left (ENNReal.ofReal_le_ofReal h) _) hs)
     (monotone_id.const_mul hc)).measurable
 
-/-- The moment `∫ min(g, c t) ^ r dμ` of the part below the height `c t` is monotone, hence
-measurable, in `t`. -/
+/-- The moment $`\int \min(g, c t)^r \, d\mu` of the part below the height $`c t` is monotone, hence
+measurable, in {lean}`t`. -/
 theorem measurable_lintegral_min_rpow_comp_mul (g : α → ℝ≥0∞) (hr : 0 ≤ r) {c : ℝ}
     (hc : 0 ≤ c) : Measurable fun t => ∫⁻ x, min (g x) (ENNReal.ofReal (c * t)) ^ r ∂μ :=
   (Monotone.comp (g := fun l => ∫⁻ x, min (g x) (ENNReal.ofReal l) ^ r ∂μ)
@@ -348,8 +358,9 @@ theorem measurable_lintegral_min_rpow_comp_mul (g : α → ℝ≥0∞) (hr : 0 �
       ENNReal.rpow_le_rpow (min_le_min_left _ (ENNReal.ofReal_le_ofReal h)) hr)
     (monotone_id.const_mul hc)).measurable
 
-/-- **Rescaling the height in a layer cake identity.** If `∫₀^∞ p t ^ q F(t) dt = C · I`, then
-`p ∫₀^∞ F(c t) t ^ q dt = C c ^ (-(q + 1)) · I` for every scale `c > 0`. -/
+/-- *Rescaling the height in a layer cake identity.* If
+$`\int_0^\infty p t^q F(t) \, dt = C \cdot I`, then
+$`p \int_0^\infty F(c t) t^q \, dt = C c^{-(q + 1)} \cdot I` for every scale $`c > 0`. -/
 theorem ofReal_mul_setLIntegral_comp_mul_rpow {F : ℝ → ℝ≥0∞} {q C : ℝ} {I : ℝ≥0∞} (hp : 0 ≤ p)
     (hC : 0 ≤ C) {c : ℝ} (hc : 0 < c)
     (hF : ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ q) * F t = ENNReal.ofReal C * I) :
@@ -370,9 +381,9 @@ theorem ofReal_mul_setLIntegral_comp_mul_rpow {F : ℝ → ℝ≥0∞} {q C : �
         rw [h, hF, ENNReal.ofReal_mul hC]
         ring
 
-/-- The layer cake identity for the part above the height `c t`, after rescaling the height:
-`p ∫₀^∞ t ^ (p - s - 1) ∫ (g - c t)₊ ^ s dμ dt = a(s, p) c ^ (s - p) ∫ g ^ p dμ` with
-`a(s, p) = Γ(s + 1) Γ(p - s) / Γ(p)`. -/
+/-- The layer cake identity for the part above the height $`c t`, after rescaling the height:
+$`p \int_0^\infty t^{p - s - 1} \int (g - c t)_+^s \, d\mu \, dt = a(s, p) \, c^{s - p} \int g^p \, d\mu`
+with $`a(s, p) = \Gamma(s + 1) \Gamma(p - s) / \Gamma(p)`. -/
 theorem ofReal_mul_setLIntegral_lintegral_tsub_rpow_comp_mul {g : α → ℝ≥0∞}
     (hg : AEMeasurable g μ) (hs : 0 < s) (hsp : s < p) {c : ℝ} (hc : 0 < c) :
     ENNReal.ofReal p * ∫⁻ t in Ioi (0 : ℝ),
@@ -384,8 +395,9 @@ theorem ofReal_mul_setLIntegral_lintegral_tsub_rpow_comp_mul {g : α → ℝ≥0
     (hs.trans hsp).le (gamma_add_one_mul_gamma_sub_div_gamma_pos hs hsp).le hc
     (lintegral_ofReal_mul_lintegral_tsub_rpow hs hsp hg)
 
-/-- The layer cake identity for the part below the height `c t`, after rescaling the height:
-`p ∫₀^∞ t ^ (p - r - 1) ∫ min(g, c t) ^ r dμ dt = r / (r - p) c ^ (r - p) ∫ g ^ p dμ`. -/
+/-- The layer cake identity for the part below the height $`c t`, after rescaling the height:
+$`p \int_0^\infty t^{p - r - 1} \int \min(g, c t)^r \, d\mu \, dt = r / (r - p) \, c^{r - p} \int g^p \, d\mu`.
+-/
 theorem ofReal_mul_setLIntegral_lintegral_min_rpow_comp_mul {g : α → ℝ≥0∞}
     (hg : AEMeasurable g μ) (hp : 0 < p) (hpr : p < r) {c : ℝ} (hc : 0 < c) :
     ENNReal.ofReal p * ∫⁻ t in Ioi (0 : ℝ),
@@ -403,10 +415,11 @@ section RadialRetraction
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The remainder of the radial retraction of a weak `Lᵖ` function.** For `0 < s < p` and a
-radius `l > 0`, the part of `f` that the radial retraction `R_l` removes satisfies
+/-- *The remainder of the radial retraction of a weak $`L^p` function.* For $`0 < s < p` and a
+radius $`l > 0`, the part of {lean}`f` that the radial retraction $`R_l` removes satisfies
 
-`∫ ‖f - R_l f‖ ^ s dμ ≤ Γ(s + 1) Γ(p - s) / Γ(p) · l ^ (s - p) · ‖f‖_{p, ∞} ^ p`. -/
+$`\int \|f - R_l f\|^s \, d\mu \le \Gamma(s + 1) \Gamma(p - s) / \Gamma(p) \cdot l^{s - p} \cdot \|f\|_{p, \infty}^p`.
+-/
 theorem lintegral_enorm_sub_radialRetraction_rpow_le (hs : 0 < s) (hsp : s < p) (hl : 0 < l)
     (f : α → E) :
     ∫⁻ x, ‖f x - radialRetraction l (f x)‖ₑ ^ s ∂μ ≤
@@ -416,10 +429,10 @@ theorem lintegral_enorm_sub_radialRetraction_rpow_le (hs : 0 < s) (hsp : s < p) 
   exact lintegral_tsub_rpow_le_of_measure_lt_le hs hsp hl fun t ht =>
     measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top (hs.trans hsp) (hl.trans ht)
 
-/-- **The radial retraction of a weak `Lᵖ` function.** For `0 < p < r` and a radius `l ≥ 0`,
-the radial retraction `R_l f` satisfies
+/-- *The radial retraction of a weak $`L^p` function.* For $`0 < p < r` and a radius $`l \ge 0`,
+the radial retraction $`R_l f` satisfies
 
-`∫ ‖R_l f‖ ^ r dμ ≤ r / (r - p) · l ^ (r - p) · ‖f‖_{p, ∞} ^ p`. -/
+$`\int \|R_l f\|^r \, d\mu \le r / (r - p) \cdot l^{r - p} \cdot \|f\|_{p, \infty}^p`. -/
 theorem lintegral_enorm_radialRetraction_rpow_le (hp : 0 < p) (hpr : p < r) (hl : 0 ≤ l)
     (f : α → E) :
     ∫⁻ x, ‖radialRetraction l (f x)‖ₑ ^ r ∂μ ≤
@@ -428,9 +441,9 @@ theorem lintegral_enorm_radialRetraction_rpow_le (hp : 0 < p) (hpr : p < r) (hl 
   exact lintegral_min_rpow_le_of_measure_lt_le (hp.trans hpr) hpr hl fun t ht _ =>
     measure_ofReal_lt_enorm_le_rpow_neg_mul_eLorentzNorm_top hp ht
 
-/-- **The remainder of the radial retraction of a weak `Lᵖ` function lies in `Lˢ`.** For
-`0 < s < p` and a radius `l > 0`, the part `f - R_l f` of `f ∈ L^{p, ∞}` that the radial
-retraction removes lies in `Lˢ`. -/
+/-- *The remainder of the radial retraction of a weak $`L^p` function lies in $`L^s`.* For
+$`0 < s < p` and a radius $`l > 0`, the part $`f - R_l f` of $`f \in L^{p, \infty}` that the radial
+retraction removes lies in $`L^s`. -/
 theorem MemLorentz.memLp_sub_radialRetraction {f : α → E}
     (hf : MemLorentz f (ENNReal.ofReal p) ∞ μ) (hs : 0 < s) (hsp : s < p) (hl : 0 < l) :
     MemLp (fun x => f x - radialRetraction l (f x)) (ENNReal.ofReal s) μ := by
@@ -444,8 +457,8 @@ theorem MemLorentz.memLp_sub_radialRetraction {f : α → E}
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (ENNReal.rpow_lt_top_of_nonneg (hs.trans hsp).le hf.eLorentzNorm_ne_top))
 
-/-- **The radial retraction of a weak `Lᵖ` function lies in `Lʳ`.** For `0 < p < r` and a
-radius `l ≥ 0`, the radial retraction `R_l f` of `f ∈ L^{p, ∞}` lies in `Lʳ`. -/
+/-- *The radial retraction of a weak $`L^p` function lies in $`L^r`.* For $`0 < p < r` and a
+radius $`l \ge 0`, the radial retraction $`R_l f` of $`f \in L^{p, \infty}` lies in $`L^r`. -/
 theorem MemLorentz.memLp_radialRetraction {f : α → E}
     (hf : MemLorentz f (ENNReal.ofReal p) ∞ μ) (hp : 0 < p) (hpr : p < r) (hl : 0 ≤ l) :
     MemLp (fun x => radialRetraction l (f x)) (ENNReal.ofReal r) μ := by
@@ -460,10 +473,11 @@ theorem MemLorentz.memLp_radialRetraction {f : α → E}
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (ENNReal.rpow_lt_top_of_nonneg hp.le hf.eLorentzNorm_ne_top))
 
-/-- **The layer cake identity for the remainder of the radial retraction.** For `0 < s < p` and
-an a.e. strongly measurable `f`,
+/-- *The layer cake identity for the remainder of the radial retraction.* For $`0 < s < p` and
+an a.e. strongly measurable {lean}`f`,
 
-`∫₀^∞ p t ^ (p - s - 1) ∫ ‖f - R_t f‖ ^ s dμ dt = Γ(s + 1) Γ(p - s) / Γ(p) · ∫ ‖f‖ ^ p dμ`. -/
+$`\int_0^\infty p t^{p - s - 1} \int \|f - R_t f\|^s \, d\mu \, dt = \Gamma(s + 1) \Gamma(p - s) / \Gamma(p) \cdot \int \|f\|^p \, d\mu`.
+-/
 theorem lintegral_ofReal_mul_lintegral_enorm_sub_radialRetraction_rpow (hs : 0 < s)
     (hsp : s < p) {f : α → E} (hf : AEStronglyMeasurable f μ) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ (p - s - 1)) *
@@ -474,10 +488,11 @@ theorem lintegral_ofReal_mul_lintegral_enorm_sub_radialRetraction_rpow (hs : 0 <
   refine setLIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
   simp_rw [enorm_sub_radialRetraction (le_of_lt ht)]
 
-/-- **The layer cake identity for the radial retraction.** For `0 < p < r` and an a.e. strongly
-measurable `f`,
+/-- *The layer cake identity for the radial retraction.* For $`0 < p < r` and an a.e. strongly
+measurable {lean}`f`,
 
-`∫₀^∞ p t ^ (p - r - 1) ∫ ‖R_t f‖ ^ r dμ dt = r / (r - p) · ∫ ‖f‖ ^ p dμ`. -/
+$`\int_0^\infty p t^{p - r - 1} \int \|R_t f\|^r \, d\mu \, dt = r / (r - p) \cdot \int \|f\|^p \, d\mu`.
+-/
 theorem lintegral_ofReal_mul_lintegral_enorm_radialRetraction_rpow (hp : 0 < p) (hpr : p < r)
     {f : α → E} (hf : AEStronglyMeasurable f μ) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (p * t ^ (p - r - 1)) *

@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing measures along a cover
@@ -19,11 +22,11 @@ locally, such as the Riemannian volume, which is given chart by chart.
 
 ## Main results
 
-* `TauCeti.existsUnique_restrict_eq`: compatible measures on a family of measurable
+* {forward}`TauCeti.existsUnique_restrict_eq`: compatible measures on a family of measurable
   sets with a countable subcover glue to a unique measure.
-* `TauCeti.measure_image_eq_of_locally_eq`: on a hereditarily Lindelöf space, if a map carries
-  `μ` to `ν` on the measurable subsets of a neighbourhood of each point of a measurable set `s`,
-  then it does so on `s`.
+* {forward}`TauCeti.measure_image_eq_of_locally_eq`: on a hereditarily Lindelöf space, if a map
+  carries $`\mu` to $`\nu` on the measurable subsets of a neighbourhood of each point of a
+  measurable set $`s`, then it does so on $`s`.
 -/
 
 public section
@@ -35,10 +38,10 @@ namespace TauCeti
 
 variable {α ι : Type*} [MeasurableSpace α]
 
-/-- Measures `μ i` prescribed on measurable sets `s i` are the restrictions of a unique measure,
-provided that the sets `s i` with `i` in a countable index set `t` cover the space, and that each
-such `μ i` agrees with every `μ j` on the overlap `s i ∩ s j`. The overlap condition is necessary,
-and every `s i` is matched, not only those of the countable subcover. -/
+/-- Measures $`\mu i` prescribed on measurable sets $`s i` are the restrictions of a unique measure,
+provided that the sets $`s i` with $`i` in a countable index set {lean}`t` cover the space, and that
+each such $`\mu i` agrees with every $`\mu j` on the overlap $`s i \cap s j`. The overlap condition
+is necessary, and every $`s i` is matched, not only those of the countable subcover. -/
 theorem existsUnique_restrict_eq {s : ι → Set α} {μ : ι → Measure α}
     (hs : ∀ i, MeasurableSet (s i)) {t : Set ι} (ht : t.Countable) (hcover : ⋃ i ∈ t, s i = univ)
     (h : ∀ i ∈ t, ∀ j, (μ i).restrict (s i ∩ s j) = (μ j).restrict (s i ∩ s j)) :
@@ -65,12 +68,13 @@ theorem existsUnique_restrict_eq {s : ι → Set α} {μ : ι → Measure α}
   rw [restrict_sum _ (hs j), funext hpiece, ← restrict_iUnion hdisj fun n ↦ (hs j).inter (hd n),
     ← inter_iUnion, hdcover, inter_univ]
 
-/-- **Image measures from local pieces.** Let `M` be a hereditarily Lindelöf space in which open
-sets are measurable, `s` a measurable subset of `M` and `Φ : M → Y` a map whose restriction to `s`
-is a measurable embedding. If each point `x` of `s` has a neighbourhood `U x` such that
-`ν (Φ '' u) = μ u` for every measurable `u ⊆ s` contained in `U x`, then `ν (Φ '' s) = μ s`.
-Countably many of the neighbourhoods cover `s`, so the measures `t ↦ ν (Φ '' t)` and `t ↦ μ t` on
-the subtype `s` agree. -/
+/-- *Image measures from local pieces.* Let {lean}`M` be a hereditarily Lindelöf space in which open
+sets are measurable, {lean}`s` a measurable subset of {lean}`M` and $`\Phi : M \to Y` a map whose
+restriction to {lean}`s` is a measurable embedding. If each point $`x` of {lean}`s` has a
+neighbourhood $`U x` such that $`\nu (\Phi '' u) = \mu u` for every measurable $`u \subseteq s`
+contained in $`U x`, then {lean}`ν (Φ '' s) = μ s`. Countably many of the neighbourhoods cover
+{lean}`s`, so the measures $`t \mapsto \nu (\Phi '' t)` and $`t \mapsto \mu t` on the subtype
+{lean}`s` agree. -/
 theorem measure_image_eq_of_locally_eq {M Y : Type*} [TopologicalSpace M]
     [HereditarilyLindelofSpace M] [MeasurableSpace M] [OpensMeasurableSpace M] [MeasurableSpace Y]
     {μ : Measure M} {ν : Measure Y} {Φ : M → Y} {s : Set M} (hs : MeasurableSet s)

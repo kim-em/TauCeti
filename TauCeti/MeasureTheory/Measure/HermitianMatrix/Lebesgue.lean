@@ -8,30 +8,37 @@ module
 public import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 public import TauCeti.MeasureTheory.Measure.HermitianMatrix.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue measure on the complex Hermitian subspace
 
-`TauCeti.hermitianLebesgue p` is the pushforward of product Lebesgue measure on `Fin p × Fin p → ℝ`
-along `(TauCeti.hermitianCoordinates p).symm`: product Lebesgue measure in `(A i i).re` and the
-`p * (p - 1)` off-diagonal coordinates `(A i j).re`, `(A i j).im` (`i < j`). Because each
-off-diagonal basis direction has Frobenius norm `√2`, trace-inner-product `volume` is
-`2 ^ (p * (p - 1) / 2)` times `hermitianLebesgue p`, and unitary conjugation preserves both.
+{forward_lean}`TauCeti.hermitianLebesgue p` is the pushforward of product Lebesgue measure on
+{forward_lean}`Fin p × Fin p → ℝ` along {forward_lean}`(TauCeti.hermitianCoordinates p).symm`:
+product Lebesgue measure in {forward_lean}`((A : Matrix (Fin p) (Fin p) ℂ) i i).re` and the
+$`p \cdot (p - 1)` off-diagonal coordinates {forward_lean}`((A : Matrix (Fin p) (Fin p) ℂ) i j).re`,
+{forward_lean}`((A : Matrix (Fin p) (Fin p) ℂ) i j).im` ($`i < j`). Because each off-diagonal basis
+direction has Frobenius norm $`\sqrt{2}`, trace-inner-product
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is $`2^{p \cdot (p - 1) / 2}` times
+{forward_lean (ns := TauCeti)}`hermitianLebesgue p`, and unitary conjugation preserves both.
 
 ## Main declarations
 
-* `TauCeti.hermitianLebesgue`, `TauCeti.hermitianLebesgueIsAddHaarMeasure`,
-  `TauCeti.measurePreserving_hermitianCoordinates_symm`,
-  `TauCeti.measurePreserving_hermitianCoordinates`.
-* `TauCeti.hermitianOrthonormalBasis`, `TauCeti.volume_hermitianMatrix_eq_smul_hermitianLebesgue`,
-  `TauCeti.hermitianLebesgue_eq_smul_volume`, `TauCeti.hermitianLebesgue_zero`,
-  `TauCeti.measurePreserving_hermitianFinOneEquiv`.
-* `Matrix.UnitaryGroup.measurePreserving_hermitianConj_volume`,
-  `Matrix.UnitaryGroup.measurePreserving_hermitianConj_hermitianLebesgue`.
+* {forward}`TauCeti.hermitianLebesgue`, {forward}`TauCeti.hermitianLebesgueIsAddHaarMeasure`,
+  {forward}`TauCeti.measurePreserving_hermitianCoordinates_symm`,
+  {forward}`TauCeti.measurePreserving_hermitianCoordinates`.
+* {forward}`TauCeti.hermitianOrthonormalBasis`,
+  {forward}`TauCeti.volume_hermitianMatrix_eq_smul_hermitianLebesgue`,
+  {forward}`TauCeti.hermitianLebesgue_eq_smul_volume`, {forward}`TauCeti.hermitianLebesgue_zero`,
+  {forward}`TauCeti.measurePreserving_hermitianFinOneEquiv`.
+* {forward}`Matrix.UnitaryGroup.measurePreserving_hermitianConj_volume`,
+  {forward}`Matrix.UnitaryGroup.measurePreserving_hermitianConj_hermitianLebesgue`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, §2.5.1.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, §2.5.1.
 -/
 
 public section
@@ -44,22 +51,23 @@ open scoped ComplexConjugate ENNReal RealInnerProductSpace
 namespace TauCeti
 
 /-- Coordinate Lebesgue measure on the complex Hermitian subspace: the pushforward of product
-Lebesgue measure along `(TauCeti.hermitianCoordinates p).symm`. -/
+Lebesgue measure along {lean}`(TauCeti.hermitianCoordinates p).symm`. -/
 def hermitianLebesgue (p : ℕ) :
     Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :=
   (volume : Measure (Fin p × Fin p → ℝ)).map (hermitianCoordinates p).symm
 
-/-- Defining formula for `TauCeti.hermitianLebesgue`. -/
+/-- Defining formula for {name}`TauCeti.hermitianLebesgue`. -/
 theorem hermitianLebesgue_def (p : ℕ) :
     hermitianLebesgue p =
       (volume : Measure (Fin p × Fin p → ℝ)).map (hermitianCoordinates p).symm := (rfl)
 
-/-- The coordinate reconstruction maps product Lebesgue measure to `hermitianLebesgue`. -/
+/-- The coordinate reconstruction maps product Lebesgue measure to {name}`hermitianLebesgue`. -/
 theorem measurePreserving_hermitianCoordinates_symm (p : ℕ) :
     MeasurePreserving (hermitianCoordinates p).symm volume (hermitianLebesgue p) :=
   ⟨(hermitianCoordinates p).symm.continuous.measurable, rfl⟩
 
-/-- `TauCeti.hermitianCoordinates` maps `hermitianLebesgue` to product Lebesgue measure. -/
+/-- {name}`TauCeti.hermitianCoordinates` maps {name}`hermitianLebesgue` to product Lebesgue measure.
+-/
 theorem measurePreserving_hermitianCoordinates (p : ℕ) :
     MeasurePreserving (hermitianCoordinates p) (hermitianLebesgue p) volume := by
   have h := measurePreserving_hermitianCoordinates_symm p
@@ -67,7 +75,7 @@ theorem measurePreserving_hermitianCoordinates (p : ℕ) :
   have h' := h.symm (hermitianCoordinatesMeasurableEquiv p).symm
   rwa [MeasurableEquiv.symm_symm, hermitianCoordinatesMeasurableEquiv_coe] at h'
 
-/-- `hermitianLebesgue` is an additive Haar measure. -/
+/-- {name}`hermitianLebesgue` is an additive Haar measure. -/
 instance hermitianLebesgueIsAddHaarMeasure (p : ℕ) : (hermitianLebesgue p).IsAddHaarMeasure :=
   ContinuousLinearEquiv.isAddHaarMeasure_map (hermitianCoordinates p).symm volume
 
@@ -80,7 +88,8 @@ private theorem hermitianLebesgue_eq_addHaar (p : ℕ) :
     Basis.eq_of_apply_eq fun ij ↦ by simp [hermitianBasis_apply]
   rw [hermitianLebesgue, ← Module.Basis.addHaar_basisFun, Basis.map_addHaar, hb]
 
-/-- Pairing `A` with `hermitianBasis p kl` gives its `kl` coordinate, doubled off the diagonal. -/
+/-- Pairing {lean}`A` with {lean}`hermitianBasis p kl` gives its {lean}`kl` coordinate, doubled off
+the diagonal. -/
 theorem inner_hermitianBasis (p : ℕ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) (kl : Fin p × Fin p) :
     ⟪A, hermitianBasis p kl⟫ =
@@ -120,20 +129,21 @@ private theorem orthonormal_hermScaled (p : ℕ) :
   · simp [h, Ne.symm h]
 
 /-- The orthonormal basis of the complex Hermitian subspace obtained by rescaling the off-diagonal
-vectors of `TauCeti.hermitianBasis` by `(√2)⁻¹`. -/
+vectors of {name}`TauCeti.hermitianBasis` by $`(\sqrt{2})^{-1}`. -/
 def hermitianOrthonormalBasis (p : ℕ) :
     OrthonormalBasis (Fin p × Fin p) ℝ (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :=
   ((hermitianBasis p).unitsSMul (hermScale p)).toOrthonormalBasis (orthonormal_hermScaled p)
 
-/-- Each vector of `TauCeti.hermitianOrthonormalBasis` rescales `TauCeti.hermitianBasis` by `1` on
-the diagonal and `(√2)⁻¹` off the diagonal. -/
+/-- Each vector of {name}`TauCeti.hermitianOrthonormalBasis` rescales {name}`TauCeti.hermitianBasis`
+by $`1` on the diagonal and $`(\sqrt{2})^{-1}` off the diagonal. -/
 theorem hermitianOrthonormalBasis_apply (p : ℕ) (ij : Fin p × Fin p) :
     hermitianOrthonormalBasis p ij =
       (if ij.1 = ij.2 then (1 : ℝ) else (Real.sqrt 2)⁻¹) • hermitianBasis p ij := by
   rw [hermitianOrthonormalBasis, Basis.coe_toOrthonormalBasis, Basis.unitsSMul_apply,
     Units.smul_def, hermScale_coe]
 
-/-- Coordinates in `TauCeti.hermitianOrthonormalBasis` rescale off-diagonal coordinates by `√2`. -/
+/-- Coordinates in {name}`TauCeti.hermitianOrthonormalBasis` rescale off-diagonal coordinates by
+$`\sqrt{2}`. -/
 @[simp] theorem hermitianOrthonormalBasis_repr (p : ℕ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) (ij : Fin p × Fin p) :
     (hermitianOrthonormalBasis p).repr A ij =
@@ -155,8 +165,8 @@ private theorem card_hermOffDiag (p : ℕ) :
 
 end comparison
 
-/-- The trace-inner-product `volume` on the complex Hermitian subspace is
-`2 ^ (p * (p - 1) / 2)` times `hermitianLebesgue p`. -/
+/-- The trace-inner-product {name}`volume` on the complex Hermitian subspace is
+$`2^{p \cdot (p - 1) / 2}` times {lean}`hermitianLebesgue p`. -/
 theorem volume_hermitianMatrix_eq_smul_hermitianLebesgue (p : ℕ) :
     (volume : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ))) =
       ENNReal.ofReal ((2 : ℝ) ^ (((p : ℝ) * ((p : ℝ) - 1)) / 2)) • hermitianLebesgue p := by
@@ -174,7 +184,8 @@ theorem volume_hermitianMatrix_eq_smul_hermitianLebesgue (p : ℕ) :
     Module.Basis.addHaar_eq_smul_of_basis (hermitianBasis p), Basis.det_unitsSMul_self, hprod,
     abs_of_nonneg (Real.rpow_nonneg (by norm_num) _)]
 
-/-- Conversely, `hermitianLebesgue p` is `2 ^ (-(p * (p - 1) / 2))` times `volume`. -/
+/-- Conversely, {lean}`hermitianLebesgue p` is $`2^{-(p \cdot (p - 1) / 2)}` times {name}`volume`.
+-/
 theorem hermitianLebesgue_eq_smul_volume (p : ℕ) :
     hermitianLebesgue p =
       ENNReal.ofReal ((2 : ℝ) ^ (-(((p : ℝ) * ((p : ℝ) - 1)) / 2))) •
@@ -183,11 +194,12 @@ theorem hermitianLebesgue_eq_smul_volume (p : ℕ) :
     ← ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _),
     ← Real.rpow_add two_pos, neg_add_cancel, Real.rpow_zero, ENNReal.ofReal_one, one_smul]
 
-/-- In dimension zero, `hermitianLebesgue` is the Dirac mass at zero. -/
+/-- In dimension zero, {name}`hermitianLebesgue` is the Dirac mass at zero. -/
 theorem hermitianLebesgue_zero : hermitianLebesgue 0 = Measure.dirac 0 := by
   rw [hermitianLebesgue_eq_addHaar, Module.Basis.addHaar_eq_dirac]
 
-/-- In dimension one, `hermitianFinOneEquiv` carries `hermitianLebesgue 1` to `volume` on `ℝ`. -/
+/-- In dimension one, {name}`hermitianFinOneEquiv` carries {lean}`hermitianLebesgue 1` to
+{name}`volume` on $`\mathbb{R}`. -/
 theorem measurePreserving_hermitianFinOneEquiv :
     MeasurePreserving hermitianFinOneEquiv (hermitianLebesgue 1) volume := by
   let : Unique (Fin 1 × Fin 1) := ⟨⟨(0, 0)⟩, fun _ ↦ Subsingleton.elim _ _⟩
@@ -204,11 +216,11 @@ end TauCeti
 namespace Matrix.UnitaryGroup
 open TauCeti
 
-/-- Unitary conjugation preserves `volume` on the complex Hermitian subspace. -/
+/-- Unitary conjugation preserves {name}`volume` on the complex Hermitian subspace. -/
 theorem measurePreserving_hermitianConj_volume {p : ℕ} (U : Matrix.unitaryGroup (Fin p) ℂ) :
     MeasurePreserving (hermitianConj U) volume volume := measurePreserving_selfAdjointConj_volume U
 
-/-- Unitary conjugation preserves coordinate Lebesgue measure `TauCeti.hermitianLebesgue`. -/
+/-- Unitary conjugation preserves coordinate Lebesgue measure {name}`TauCeti.hermitianLebesgue`. -/
 theorem measurePreserving_hermitianConj_hermitianLebesgue {p : ℕ}
     (U : Matrix.unitaryGroup (Fin p) ℂ) :
     MeasurePreserving (hermitianConj U) (hermitianLebesgue p) (hermitianLebesgue p) := by

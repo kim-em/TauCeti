@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable singletons in a disjoint union
 
-If both summands have measurable singletons, so does their disjoint union `α ⊕ β`: the singletons
-are images of singletons under the measurable embeddings `Sum.inl` and `Sum.inr`.
+If both summands have measurable singletons, so does their disjoint union $`\alpha \oplus \beta`:
+the singletons are images of singletons under the measurable embeddings {name}`Sum.inl` and
+{name}`Sum.inr`.
 
 ## Main results
 
-* `Sum.instMeasurableSingletonClass`: `MeasurableSingletonClass (α ⊕ β)` from
-  `MeasurableSingletonClass α` and `MeasurableSingletonClass β`.
+* {forward}`Sum.instMeasurableSingletonClass`: {name}`MeasurableSingletonClass` for
+  $`\alpha \oplus \beta` from {name}`MeasurableSingletonClass` for $`\alpha` and for $`\beta`.
 -/
 
 public section

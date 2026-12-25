@@ -14,20 +14,26 @@ public import TauCeti.MeasureTheory.Integral.OuterIntegral.Basic
 import TauCeti.Algebra.Order.BigOperators.Indicator
 import TauCeti.MeasureTheory.Integral.Bochner.Finset
 import TauCeti.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence of arbitrary maps
 
-Maps `X i : Ω i → E` into a topological space need not be measurable: the empirical process of a
-sample, viewed in the space of bounded functions with the supremum norm, is the standard example.
-For such maps the law `(μ i).map (X i)` is meaningless, and weak convergence is defined instead
-through outer integrals. Following Hoffmann-Jørgensen, `X i` converges weakly to a Borel measure
-`L` on `E`, written `TauCeti.TendstoInOuterDistribution X l L μ`, when for every bounded continuous
-`f : E → ℝ` the outer integrals `TauCeti.outerIntegral (μ i) (f ∘ X i)` tend to `∫ f dL`.
+Maps $`X i : \Omega i \to E` into a topological space need not be measurable: the empirical process
+of a sample, viewed in the space of bounded functions with the supremum norm, is the standard
+example. For such maps the law $`(\mu i) \circ (X i)^{-1}`, the image measure
+{name}`MeasureTheory.Measure.map`, is meaningless, and weak convergence is defined instead through
+outer integrals. Following Hoffmann-Jørgensen, $`X i` converges weakly along a filter $`l` to a
+Borel measure $`L` on $`E`, written {forward}`TauCeti.TendstoInOuterDistribution` (applied to
+$`X`, $`l`, $`L` and $`\mu`), when for every bounded continuous $`f : E \to \mathbb{R}` the outer
+integrals $`\int^* f \circ X i \, d(\mu i)` ({name}`TauCeti.outerIntegral`) tend
+to $`\int f \, dL`.
 
 For almost everywhere measurable maps under probability measures this is Mathlib's convergence
-in distribution `MeasureTheory.TendstoInDistribution X l id μ L`; the continuous mapping theorem
-holds without any measurability of the maps `X i`; and a continuous image that happens to be
+in distribution {name}`MeasureTheory.TendstoInDistribution`; the continuous mapping theorem
+holds without any measurability of the maps $`X i`; and a continuous image that happens to be
 measurable converges in distribution in Mathlib's sense. This is how a limit theorem for a
 non-measurable process yields the limit law of a measurable statistic of it.
 
@@ -38,45 +44,46 @@ probability does not change the weak limit.
 
 ## Main definitions
 
-* `TauCeti.TendstoInOuterDistribution X l L μ`: weak convergence in the sense of
+* {forward}`TauCeti.TendstoInOuterDistribution`: weak convergence in the sense of
   Hoffmann-Jørgensen.
-* `TauCeti.IsAsymptoticallyTight X l μ`: for every `ε > 0` a nonempty compact `K` such that,
-  for every `δ > 0`, eventually `X i` lies at distance at least `δ` from `K` with outer
-  probability at most `ε`.
+* {forward}`TauCeti.IsAsymptoticallyTight`: for every $`\varepsilon > 0` a nonempty compact $`K`
+  such that, for every $`\delta > 0`, eventually $`X i` lies at distance at least $`\delta` from
+  $`K` with outer probability at most $`\varepsilon`.
 
 ## Main results
 
-* `TauCeti.tendstoInOuterDistribution_iff_tendstoInDistribution`: for almost everywhere
+* {forward}`TauCeti.tendstoInOuterDistribution_iff_tendstoInDistribution`: for almost everywhere
   measurable maps, weak convergence is Mathlib's convergence in distribution.
-* `TauCeti.TendstoInOuterDistribution.comp`: the continuous mapping theorem.
-* `TauCeti.TendstoInOuterDistribution.tendstoInDistribution_comp`: a measurable continuous image
-  of a weakly convergent sequence converges in distribution.
-* `TauCeti.tendstoInOuterDistribution_unique`: weak limits are unique among finite measures.
-* `TauCeti.TendstoInOuterDistribution.tendsto_outerIntegral_sub_innerIntegral`: weakly
+* {forward}`TauCeti.TendstoInOuterDistribution.comp`: the continuous mapping theorem.
+* {forward}`TauCeti.TendstoInOuterDistribution.tendstoInDistribution_comp`: a measurable continuous
+  image of a weakly convergent sequence converges in distribution.
+* {forward}`TauCeti.tendstoInOuterDistribution_unique`: weak limits are unique among finite
+  measures.
+* {forward}`TauCeti.TendstoInOuterDistribution.tendsto_outerIntegral_sub_innerIntegral`: weakly
   convergent maps are asymptotically measurable.
-* `TauCeti.TendstoInOuterDistribution.limsup_measure_preimage_le`: the closed-set half of the
-  portmanteau theorem, with outer probabilities.
-* `TauCeti.tendstoInOuterDistribution_iff_limsup_le`,
-  `TauCeti.tendstoInOuterDistribution_iff_le_liminf` and
-  `TauCeti.tendstoInOuterDistribution_iff_forall_lipschitz`: the portmanteau theorem, by closed
-  sets with outer probabilities, by open sets with inner probabilities, and by bounded Lipschitz
-  functions.
-* `TauCeti.TendstoInOuterDistribution.of_tendstoInProbability_dist`: Slutsky's lemma.
-* `TauCeti.tendstoInOuterDistribution_dirac_iff` characterizes convergence to a point mass by
-  convergence in outer probability.
-* `TauCeti.TendstoInOuterDistribution.isAsymptoticallyTight`: a sequence converging weakly to a
-  tight limit is asymptotically tight.
-* `TauCeti.TendstoInOuterDistribution.isBoundedInProbabilityAlong`: a weakly convergent sequence
-  in a normed group is bounded in outer probability.
-* `TauCeti.TendstoInOuterDistribution.isProbabilityMeasure`: a weak limit of maps on probability
-  spaces is a probability measure.
+* {forward}`TauCeti.TendstoInOuterDistribution.limsup_measure_preimage_le`: the closed-set half of
+  the portmanteau theorem, with outer probabilities.
+* {forward}`TauCeti.tendstoInOuterDistribution_iff_limsup_le`,
+  {forward}`TauCeti.tendstoInOuterDistribution_iff_le_liminf` and
+  {forward}`TauCeti.tendstoInOuterDistribution_iff_forall_lipschitz`: the portmanteau theorem, by
+  closed sets with outer probabilities, by open sets with inner probabilities, and by bounded
+  Lipschitz functions.
+* {forward}`TauCeti.TendstoInOuterDistribution.of_tendstoInProbability_dist`: Slutsky's lemma.
+* {forward}`TauCeti.tendstoInOuterDistribution_dirac_iff` characterizes convergence to a point mass
+  by convergence in outer probability.
+* {forward}`TauCeti.TendstoInOuterDistribution.isAsymptoticallyTight`: a sequence converging weakly
+  to a tight limit is asymptotically tight.
+* {forward}`TauCeti.TendstoInOuterDistribution.isBoundedInProbabilityAlong`: a weakly convergent
+  sequence in a normed group is bounded in outer probability.
+* {forward}`TauCeti.TendstoInOuterDistribution.isProbabilityMeasure`: a weak limit of maps on
+  probability spaces is a probability measure.
 
 ## References
 
-* A. W. van der Vaart and J. A. Wellner, *Weak Convergence and Empirical Processes*, 2nd edition,
+* A. W. van der Vaart and J. A. Wellner, _Weak Convergence and Empirical Processes_, 2nd edition,
   Springer, 2023, §1.3: Definition 1.3.3, Theorems 1.3.4 and 1.3.6, Definition 1.3.7 and
   Lemma 1.3.8.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §18.2:
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §18.2:
   Lemma 18.9 and Theorem 18.10(iv).
 -/
 
@@ -89,22 +96,23 @@ namespace TauCeti
 
 variable {ι E : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
 
-/-- Weak convergence in the sense of Hoffmann-Jørgensen: for maps `X i : Ω i → E` that need not
-be measurable, the outer integrals of `f ∘ X i` under `μ i` tend along `l` to `∫ f dL`, for every
-bounded continuous `f : E → ℝ`. -/
+/-- Weak convergence in the sense of Hoffmann-Jørgensen: for maps $`X i : \Omega i \to E` that need
+not be measurable, the outer integrals of $`f \circ X i` under $`\mu i` tend along {lean}`l` to
+$`\int f \, dL`, for every bounded continuous $`f : E \to \mathbb{R}`. -/
 def TendstoInOuterDistribution [TopologicalSpace E] [MeasurableSpace E] (X : ∀ i, Ω i → E)
     (l : Filter ι) (L : Measure E) (μ : ∀ i, Measure (Ω i)) : Prop :=
   ∀ f : E →ᵇ ℝ, Tendsto (fun i ↦ outerIntegral (μ i) (fun ω ↦ f (X i ω))) l (𝓝 (∫ x, f x ∂L))
 
-/-- Asymptotic tightness: for every `ε > 0` there is a nonempty compact `K` such that, for every
-`δ > 0`, eventually the outer probability that `X i` lies at distance at least `δ` from `K` is at
-most `ε`. The compact set must be nonempty because `Metric.infDist x ∅ = 0`. -/
+/-- Asymptotic tightness: for every $`\varepsilon > 0` there is a nonempty compact $`K` such that,
+for every $`\delta > 0`, eventually the outer probability that $`X i` lies at distance at least
+$`\delta` from $`K` is at most $`\varepsilon`. The compact set must be nonempty because
+{lean}`∀ x : E, Metric.infDist x ∅ = 0`. -/
 def IsAsymptoticallyTight [PseudoMetricSpace E] (X : ∀ i, Ω i → E) (l : Filter ι)
     (μ : ∀ i, Measure (Ω i)) : Prop :=
   ∀ ε > 0, ∃ K : Set E, IsCompact K ∧ K.Nonempty ∧ ∀ δ > 0,
     ∀ᶠ i in l, (μ i).real {ω | δ ≤ Metric.infDist (X i ω) K} ≤ ε
 
-/-- Unfolding lemma for `TendstoInOuterDistribution`. -/
+/-- Unfolding lemma for {name}`TendstoInOuterDistribution`. -/
 theorem tendstoInOuterDistribution_iff [TopologicalSpace E] [MeasurableSpace E]
     {X : ∀ i, Ω i → E} {l : Filter ι} {L : Measure E} {μ : ∀ i, Measure (Ω i)} :
     TendstoInOuterDistribution X l L μ ↔
@@ -112,7 +120,7 @@ theorem tendstoInOuterDistribution_iff [TopologicalSpace E] [MeasurableSpace E]
         Tendsto (fun i ↦ outerIntegral (μ i) (fun ω ↦ f (X i ω))) l (𝓝 (∫ x, f x ∂L)) :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsAsymptoticallyTight`. -/
+/-- Unfolding lemma for {name}`IsAsymptoticallyTight`. -/
 theorem isAsymptoticallyTight_iff [PseudoMetricSpace E] {X : ∀ i, Ω i → E} {l : Filter ι}
     {μ : ∀ i, Measure (Ω i)} :
     IsAsymptoticallyTight X l μ ↔ ∀ ε > 0, ∃ K : Set E, IsCompact K ∧ K.Nonempty ∧ ∀ δ > 0,
@@ -145,9 +153,9 @@ theorem tendstoInOuterDistribution_iff_tendstoInDistribution [OpensMeasurableSpa
     fun f ↦ ?_
   simpa only [outerIntegral_comp_eq_integral (hX _) f, id] using h f
 
-/-- **Continuous mapping theorem** for weak convergence in the sense of Hoffmann-Jørgensen: if
-`X i` converges weakly to `L` and `g` is continuous, then `g ∘ X i` converges weakly to
-`L.map g`. No measurability of the maps `X i` is needed. -/
+/-- *Continuous mapping theorem* for weak convergence in the sense of Hoffmann-Jørgensen: if $`X i`
+converges weakly to {lean}`L` and {lean}`g` is continuous, then $`g \circ X i` converges weakly to
+{lean}`L.map g`. No measurability of the maps $`X i` is needed. -/
 theorem TendstoInOuterDistribution.comp {F : Type*} [OpensMeasurableSpace E] [TopologicalSpace F]
     [MeasurableSpace F] [BorelSpace F] (h : TendstoInOuterDistribution X l L μ) {g : E → F}
     (hg : Continuous g) : TendstoInOuterDistribution (fun i ω ↦ g (X i ω)) l (L.map g) μ := by
@@ -155,9 +163,9 @@ theorem TendstoInOuterDistribution.comp {F : Type*} [OpensMeasurableSpace E] [To
   rw [integral_map hg.aemeasurable f.continuous.aestronglyMeasurable]
   exact h (f.compContinuous ⟨g, hg⟩)
 
-/-- **The bridge to convergence in distribution**: if `X i` converges weakly to `L`, `g` is
-continuous and the maps `g ∘ X i` are almost everywhere measurable, then `g ∘ X i` converges in
-distribution to `L.map g` in Mathlib's sense. -/
+/-- *The bridge to convergence in distribution*: if $`X i` converges weakly to {lean}`L`, {lean}`g`
+is continuous and the maps $`g \circ X i` are almost everywhere measurable, then $`g \circ X i`
+converges in distribution to {lean}`L.map g` in Mathlib's sense. -/
 theorem TendstoInOuterDistribution.tendstoInDistribution_comp {F : Type*}
     [OpensMeasurableSpace E] [TopologicalSpace F] [MeasurableSpace F] [BorelSpace F]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L]
@@ -181,7 +189,7 @@ theorem TendstoInOuterDistribution.isProbabilityMeasure [∀ i, IsProbabilityMea
     integral_const, smul_eq_mul, mul_one] at h1
   exact ⟨(ENNReal.toReal_eq_one_iff _).1 (tendsto_nhds_unique h1 tendsto_const_nhds)⟩
 
-/-- Weak convergence gives convergence of the inner integrals of `f ∘ X i` too. -/
+/-- Weak convergence gives convergence of the inner integrals of $`f \circ X i` too. -/
 theorem TendstoInOuterDistribution.tendsto_innerIntegral (h : TendstoInOuterDistribution X l L μ)
     (f : E →ᵇ ℝ) :
     Tendsto (fun i ↦ innerIntegral (μ i) (fun ω ↦ f (X i ω))) l (𝓝 (∫ x, f x ∂L)) := by
@@ -189,17 +197,18 @@ theorem TendstoInOuterDistribution.tendsto_innerIntegral (h : TendstoInOuterDist
   simp only [FunLike.coe_neg, Pi.neg_apply, integral_neg, neg_neg] at this
   simpa only [← Pi.neg_def, outerIntegral_neg, neg_neg] using this
 
-/-- **Asymptotic measurability**: if `X i` converges weakly, then for every bounded continuous
-`f` the outer and inner integrals of `f ∘ X i` are asymptotically equal. -/
+/-- *Asymptotic measurability*: if $`X i` converges weakly, then for every bounded continuous
+{lean}`f` the outer and inner integrals of $`f \circ X i` are asymptotically equal. -/
 theorem TendstoInOuterDistribution.tendsto_outerIntegral_sub_innerIntegral
     (h : TendstoInOuterDistribution X l L μ) (f : E →ᵇ ℝ) :
     Tendsto (fun i ↦ outerIntegral (μ i) (fun ω ↦ f (X i ω)) -
       innerIntegral (μ i) (fun ω ↦ f (X i ω))) l (𝓝 0) := by
   simpa only [sub_self] using (h f).sub (h.tendsto_innerIntegral f)
 
-/-- Closed-set bound from approximating functions: if bounded continuous `gₙ` with
-`1_F ≤ gₙ ≤ 1` have `∫⁻ gₙ dL → L F`, and the outer integrals of each `gₙ ∘ X i` converge to
-`∫ gₙ dL`, then the limit superior of the outer probabilities of `X i ∈ F` is at most `L F`. -/
+/-- Closed-set bound from approximating functions: if bounded continuous $`g_n` with
+$`1_F \le g_n \le 1` have $`\int^{-} g_n \, dL \to L(F)`, and the outer integrals of each
+$`g_n \circ X i` converge to $`\int g_n \, dL`, then the limit superior of the outer probabilities
+of $`X i \in F` is at most {lean}`L F`. -/
 private theorem limsup_measure_preimage_le_of_tendsto_outerIntegral [OpensMeasurableSpace E]
     [∀ i, IsFiniteMeasure (μ i)] [IsFiniteMeasure L] {F : Set E} (g : ℕ → E →ᵇ NNReal)
     (hFg : ∀ n, F.indicator 1 ≤ ⇑(g n)) (hg1 : ∀ n x, g n x ≤ 1)
@@ -249,10 +258,11 @@ theorem TendstoInOuterDistribution.limsup_measure_eq_zero_of_not_isFiniteMeasure
         limsup_le_limsup (.of_forall fun i ↦ measure_mono (subset_univ _))
     _ = 0 := h2.limsup_eq
 
-/-- **Portmanteau theorem, closed sets**: if `X i` converges weakly to `L`, then the limit
-superior of the outer probabilities that `X i` lies in a closed set `F` is at most `L F`.
-The proof adapts Mathlib's `MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`,
-with outer integrals bounding the outer probabilities. -/
+/-- *Portmanteau theorem, closed sets*: if $`X i` converges weakly to {lean}`L`, then the limit
+superior of the outer probabilities that $`X i` lies in a closed set {lean}`F` is at most
+{lean}`L F`. The proof adapts Mathlib's
+{name}`MeasureTheory.FiniteMeasure.limsup_measure_closed_le_of_tendsto`, with outer integrals
+bounding the outer probabilities. -/
 theorem TendstoInOuterDistribution.limsup_measure_preimage_le [HasOuterApproxClosed E]
     [OpensMeasurableSpace E] [∀ i, IsFiniteMeasure (μ i)]
     (h : TendstoInOuterDistribution X l L μ) {F : Set E} (hF : IsClosed F) :
@@ -266,8 +276,8 @@ theorem TendstoInOuterDistribution.limsup_measure_preimage_le [HasOuterApproxClo
     fun n ↦ h ((hF.apprSeq n).comp _ NNReal.isometry_coe.lipschitzWith)
 
 /-- The upper half of the converse portmanteau theorem: if the outer probabilities of closed sets
-satisfy `limsup μ i (X i ⁻¹' F) ≤ L F`, then for every bounded continuous `f` the outer integrals of
-`f ∘ X i` are eventually below `∫ f dL + ε`. -/
+satisfy $`\limsup_i \mu(i)(X(i)^{-1}(F)) \le L(F)`, then for every bounded continuous {lean}`f` the
+outer integrals of $`f \circ X i` are eventually below $`\int f \, dL + \varepsilon`. -/
 private theorem eventually_outerIntegral_lt_of_forall_limsup_le [OpensMeasurableSpace E]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L]
     (hX : ∀ F : Set E, IsClosed F → limsup (fun i ↦ μ i (X i ⁻¹' F)) l ≤ L F) (f : E →ᵇ ℝ)
@@ -322,9 +332,9 @@ private theorem eventually_outerIntegral_lt_of_forall_limsup_le [OpensMeasurable
       _ = ε / 2 := by rw [hδ_def]; field_simp
   linarith
 
-/-- **Portmanteau theorem, converse**: if for every closed set `F` the limit superior of the outer
-probabilities that `X i` lies in `F` is at most `L F`, then `X i` converges weakly to `L`. No
-measurability of the maps `X i` is needed. -/
+/-- *Portmanteau theorem, converse*: if for every closed set $`F` the limit superior of the outer
+probabilities that $`X i` lies in $`F` is at most $`L(F)`, then $`X i` converges weakly to
+{lean}`L`. No measurability of the maps $`X i` is needed. -/
 theorem tendstoInOuterDistribution_of_forall_limsup_le [OpensMeasurableSpace E]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L]
     (hX : ∀ F : Set E, IsClosed F → limsup (fun i ↦ μ i (X i ⁻¹' F)) l ≤ L F) :
@@ -342,17 +352,18 @@ theorem tendstoInOuterDistribution_of_forall_limsup_le [OpensMeasurableSpace E]
       (f.exists_le_comp (μ i) (X i)))
   · simpa using eventually_outerIntegral_lt_of_forall_limsup_le hX f (sub_pos.2 hb)
 
-/-- **Portmanteau theorem, closed sets**: weak convergence in the sense of Hoffmann-Jørgensen is
-equivalent to `limsup μ i (X i ⁻¹' F) ≤ L F` for every closed set `F`, with outer probabilities. -/
+/-- *Portmanteau theorem, closed sets*: weak convergence in the sense of Hoffmann-Jørgensen is
+equivalent to $`\limsup_i \mu(i)(X(i)^{-1}(F)) \le L(F)` for every closed set $`F`, with outer
+probabilities. -/
 theorem tendstoInOuterDistribution_iff_limsup_le [HasOuterApproxClosed E] [OpensMeasurableSpace E]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L] :
     TendstoInOuterDistribution X l L μ ↔
       ∀ F : Set E, IsClosed F → limsup (fun i ↦ μ i (X i ⁻¹' F)) l ≤ L F :=
   ⟨fun h _ hF ↦ h.limsup_measure_preimage_le hF, tendstoInOuterDistribution_of_forall_limsup_le⟩
 
-/-- **Portmanteau theorem, open sets**: weak convergence in the sense of Hoffmann-Jørgensen is
-equivalent to `L G ≤ liminf (1 - μ i (X i ⁻¹' Gᶜ))` for every open set `G`, with the inner
-probabilities `1 - μ i (X i ⁻¹' Gᶜ)`. -/
+/-- *Portmanteau theorem, open sets*: weak convergence in the sense of Hoffmann-Jørgensen is
+equivalent to $`L(G) \le \liminf_i (1 - \mu(i)(X(i)^{-1}(G^c)))` for every open set $`G`, with the
+inner probabilities $`1 - \mu(i)(X(i)^{-1}(G^c))`. -/
 theorem tendstoInOuterDistribution_iff_le_liminf [HasOuterApproxClosed E] [OpensMeasurableSpace E]
     [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L] :
     TendstoInOuterDistribution X l L μ ↔
@@ -385,7 +396,7 @@ theorem tendstoInOuterDistribution_iff_le_liminf [HasOuterApproxClosed E] [Opens
 
 end Topological
 
-/-- **Weak convergence to a tight limit implies asymptotic tightness.** -/
+/-- *Weak convergence to a tight limit implies asymptotic tightness.* -/
 theorem TendstoInOuterDistribution.isAsymptoticallyTight [PseudoMetricSpace E] [Nonempty E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {X : ∀ i, Ω i → E} {l : Filter ι}
     {L : Measure E} {μ : ∀ i, Measure (Ω i)} [∀ i, IsFiniteMeasure (μ i)]
@@ -408,9 +419,9 @@ theorem TendstoInOuterDistribution.isAsymptoticallyTight [PseudoMetricSpace E] [
   filter_upwards [eventually_lt_of_limsup_lt hlt] with i hi
   exact ENNReal.toReal_le_of_le_ofReal hε.le hi.le
 
-/-- **Weak convergence implies boundedness in probability**: if `X i` converges weakly, then for
-every `ε > 0` there is `C > 0` such that eventually the outer probability of `C < ‖X i‖` is at
-most `ε`. -/
+/-- *Weak convergence implies boundedness in probability*: if $`X i` converges weakly, then for
+every $`\varepsilon > 0` there is $`C > 0` such that eventually the outer probability of
+$`C < \|X i\|` is at most {lean}`ε`. -/
 theorem TendstoInOuterDistribution.isBoundedInProbabilityAlong [SeminormedAddCommGroup E]
     [MeasurableSpace E] [OpensMeasurableSpace E] {X : ∀ i, Ω i → E} {l : Filter ι}
     {L : Measure E} {μ : ∀ i, Measure (Ω i)} [∀ i, IsFiniteMeasure (μ i)]
@@ -441,9 +452,9 @@ section PseudoEMetric
 variable [MeasurableSpace E] {X : ∀ i, Ω i → E} {l : Filter ι} {L : Measure E}
   {μ : ∀ i, Measure (Ω i)}
 
-/-- **Portmanteau theorem, Lipschitz functions**: weak convergence in the sense of
-Hoffmann-Jørgensen is equivalent to convergence of the outer integrals of `f ∘ X i` to `∫ f dL` for
-every bounded Lipschitz `f`. -/
+/-- *Portmanteau theorem, Lipschitz functions*: weak convergence in the sense of Hoffmann-Jørgensen
+is equivalent to convergence of the outer integrals of $`f \circ X i` to $`\int f \, dL` for every
+bounded Lipschitz $`f`. -/
 theorem tendstoInOuterDistribution_iff_forall_lipschitz [PseudoEMetricSpace E]
     [OpensMeasurableSpace E] [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L] :
     TendstoInOuterDistribution X l L μ ↔ ∀ f : E →ᵇ ℝ, (∃ K, LipschitzWith K f) →
@@ -461,9 +472,9 @@ theorem tendstoInOuterDistribution_iff_forall_lipschitz [PseudoEMetricSpace E]
   exact h ((thickenedIndicator (hδ n) F).comp _ NNReal.isometry_coe.lipschitzWith)
     ⟨_, NNReal.isometry_coe.lipschitzWith.comp (lipschitzWith_thickenedIndicator (hδ n) F)⟩
 
-/-- **Slutsky's lemma** for weak convergence in the sense of Hoffmann-Jørgensen: if `X i`
-converges weakly to `L` and `dist (Y i) (X i)` tends to `0` in outer probability, then `Y i`
-converges weakly to `L`. Neither the maps nor their distances need be measurable. -/
+/-- *Slutsky's lemma* for weak convergence in the sense of Hoffmann-Jørgensen: if $`X i` converges
+weakly to {lean}`L` and $`\operatorname{dist}(Y(i), X(i))` tends to $`0` in outer probability, then
+$`Y i` converges weakly to {lean}`L`. Neither the maps nor their distances need be measurable. -/
 theorem TendstoInOuterDistribution.of_tendstoInProbability_dist [PseudoMetricSpace E]
     [OpensMeasurableSpace E] [∀ i, IsProbabilityMeasure (μ i)] [IsProbabilityMeasure L]
     {Y : ∀ i, Ω i → E} (h : TendstoInOuterDistribution X l L μ)

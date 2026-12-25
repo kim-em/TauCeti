@@ -27,183 +27,204 @@ import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive Haar measures on real normed spaces
 
 In a finite-dimensional real normed space, the real measure of a positive-radius ball is its radius
 raised to the dimension times the real measure of the unit ball, independently of its centre;
-equivalently, `n / r` times the measure of the ball of radius `r` is `n rⁿ⁻¹` times the measure of
-the unit ball, where `n` is the dimension, and this is the derivative in `r` of the measure of the
-ball. It agrees with the measure of the closed ball, which
-therefore differs from the open ball by a null set. A set inside a closed ball with the measure of a
-ball of the same radius likewise agrees with it up to a null set. In a nontrivial space, concentric
-balls are ordered by measure as by radius, so the points `x` whose centered ball of radius `‖x‖` has
-measure below `m` form a set of measure `m`. The ratio of the measures of two closed balls is
-controlled by the ratio of their radii raised to the dimension, also for the restriction of the
-measure to a set of positive density in the balls, the closed and open shells between concentric
-balls have measure the difference of the powers of the radii, and the part of a ball outside a
-translate of itself is controlled by the distance between the centres. The measure of an affine
-image `y + r • S` relative to a ball of radius `r` is that of `S` relative to the unit ball, and a
-homothety of ratio `r ≠ 0` pushes the measure forward to its multiple by `|r|⁻ⁿ`, and an
-invertible affine map `x ↦ c + A x` pushes it to its multiple by `|det A|⁻¹`.
+equivalently, $`n / r` times the measure of the ball of radius $`r` is $`n r^{n-1}` times the
+measure of the unit ball, where $`n` is the dimension, and this is the derivative in $`r` of the
+measure of the ball. It agrees with the measure of the closed ball, which therefore differs from the
+open ball by a null set. A set inside a closed ball with the measure of a ball of the same radius
+likewise agrees with it up to a null set. In a nontrivial space, concentric balls are ordered by
+measure as by radius, so the points $`x` whose centered ball of radius $`\|x\|` has measure below
+$`m` form a set of measure $`m`. The ratio of the measures of two closed balls is controlled by the
+ratio of their radii raised to the dimension, also for the restriction of the measure to a set of
+positive density in the balls, the closed and open shells between concentric balls have measure the
+difference of the powers of the radii, and the part of a ball outside a translate of itself is
+controlled by the distance between the centres. The measure of an affine image $`y + r \cdot S`
+relative to a ball of radius $`r` is that of $`S` relative to the unit ball, and a homothety of
+ratio $`r \ne 0` pushes the measure forward to its multiple by $`|r|^{-n}`, and an invertible affine
+map $`x \mapsto c + A x` pushes it to its multiple by $`|\det A|^{-1}`.
 
-A function bounded by `K s ^ μ` on the closed ball of radius `s r` about the origin and vanishing
-off it has `∫ ‖f‖ ≤ K rⁿ |B(0, 1)| s ^ (μ + n)`, since that ball has measure `(s r)ⁿ |B(0, 1)|`.
-A bounded set closed under passing to vectors of smaller norm lies between the open and closed
-balls about `0` whose radius is the supremum of its norms, so it is almost everywhere that open
-ball.
+A function bounded by $`K s^{\mu}` on the closed ball of radius $`s r` about the origin and
+vanishing off it has $`\int \|f\| \le K r^n |B(0, 1)| s^{\mu + n}`, since that ball has measure
+$`(s r)^n |B(0, 1)|`. A bounded set closed under passing to vectors of smaller norm lies between the
+open and closed balls about $`0` whose radius is the supremum of its norms, so it is almost
+everywhere that open ball.
 
-For a continuous linear equivalence `L` and a scale `t`, the rescaled coordinate
-`t⁻¹ • L (y - x)` turns integrals of functions of it into integrals over the target scaled by
-`c |t|ⁿ`, when `L` carries the measure to `c` times a Haar measure of the target. In positive
-dimension `n`, rescaling a set of positive finite measure by the inverse `n`-th root of its measure
-gives a set of measure one.
+For a continuous linear equivalence $`L` and a scale $`t`, the rescaled coordinate
+$`t^{-1} \cdot L (y - x)` turns integrals of functions of it into integrals over the target scaled
+by $`c |t|^n`, when $`L` carries the measure to $`c` times a Haar measure of the target. In positive
+dimension $`n`, rescaling a set of positive finite measure by the inverse $`n`-th root of its
+measure gives a set of measure one.
 
 ## Main results
 
-* `MeasureTheory.Measure.addHaar_real_ball_of_pos`: the real measure of a positive-radius ball.
-* `MeasureTheory.Measure.addHaar_real_ball`: the real measure of a nonnegative-radius ball in a
-  nontrivial space.
-* `MeasureTheory.Measure.addHaar_real_ball_div_addHaar_real_ball`: the ratio of the real measures
-  of two balls is the ratio of their radii raised to the dimension.
-* `MeasureTheory.Measure.addHaar_ball_two_mul`: doubling the radius of a ball multiplies its
-  measure by `2ⁿ` in dimension `n`.
-* `MeasureTheory.Measure.setAverage_ball_le_div_pow_mul_setAverage_ball`,
-  `MeasureTheory.Measure.rpow_setAverage_ball_le_div_pow_rpow_mul`: the average of a function,
-  integrable and almost everywhere nonnegative on `B(y, s)`, over a ball `B(x, r) ⊆ B(y, s)` of
-  radius `r ≥ 0` is at most `(s / r)ⁿ` times its average over `B(y, s)`, and the same holds for
-  nonnegative powers of both sides.
-* `MeasureTheory.Measure.setAverage_ball_div_le_pow_mul_setAverage_ball`: the average of a
-  nonnegative function over `B(x, R / k)`, `k ≥ 1`, is at most `kⁿ` times its average over
-  `B(x, R)`.
-* `MeasureTheory.Measure.addHaar_real_ball_rpow`: `μ (ball x r) ^ e = r ^ (n e) μ (ball 0 1) ^ e` in
-  dimension `n`, and `MeasureTheory.Measure.addHaar_real_ball_rpow_of_finrank_mul_eq`, the same
-  with the exponent `s = n e` of `r` given.
-* `MeasureTheory.Measure.addHaar_real_ball_div_rpow_le` and
-  `MeasureTheory.Measure.addHaar_ball_div_rpow_le`: `μ (ball y (R / κ)) ^ e ≤ κⁿ μ (ball x R) ^ e`
-  for `κ ≥ 1` and `e ≥ -1` in dimension `n`.
-* `MeasureTheory.Measure.addHaar_real_ball_half_rpow_le`:
-  `μ (ball x (R / 2)) ^ e ≤ 2ⁿ μ (ball x R) ^ e` for `e ≥ -1` in dimension `n`.
-* `MeasureTheory.Measure.addHaar_ball_rpow_le_of_half_le`: its extended form
-  `μ (ball x ρ) ^ e ≤ 2ⁿ μ (ball x R) ^ e` for `R / 2 ≤ ρ` and `-1 ≤ e ≤ 0`.
-* `MeasureTheory.Measure.toReal_eLpNorm_const_ball`: the `L^q` norm of a constant `c` on a ball
-  of radius `r > 0` is `‖c‖ (rⁿ μ (ball 0 1))^{1/q}` in dimension `n`.
-* `MeasureTheory.Measure.eLpNorm_ball_eq_ofReal_rpow_mul_setAverage_rpow`: the `Lᵖ` norm, `p > 0`,
-  of a nonnegative function on a ball `B(z, r)` is `r^(n/p) μ (ball 0 1)^(1/p)` times its `Lᵖ`
-  mean `(⨍_{B(z, r)} f^p)^(1/p)` in dimension `n`.
-* `MeasureTheory.Measure.finrank_div_mul_addHaar_real_ball`:
-  `(n / r) μ (ball x r) = n rⁿ⁻¹ μ (ball 0 1)` in dimension `n`.
-* `MeasureTheory.Measure.hasDerivAt_measureReal_ball`: `ρ ↦ μ (ball x ρ)` has derivative
-  `n rⁿ⁻¹ μ (ball 0 1)` at every `r > 0`.
-* `MeasureTheory.Measure.addHaar_real_ball_mul_diam_ball_pow_div_le`:
-  `μ (ball 0 1) (diam (ball x r))ⁿ⁺¹ / μ (ball x r) ≤ 2ⁿ⁺¹ r` in dimension `n`.
-* `MeasureTheory.Measure.addHaar_real_ball_rpow_mul_diam_ball_pow_div_le`:
-  `μ (ball 0 1) ^ (1 - 1/n) (diam (ball x r))ⁿ / μ (ball x r) ≤ 2ⁿ μ (ball 0 1) ^ (-1/n)` in
-  dimension `n`.
-* `MeasureTheory.Measure.addHaar_closedBall_ae_eq_ball`: closed and open balls agree up to a null
-  set in a nontrivial space.
-* `MeasureTheory.Measure.addHaar_closedBall_ae_eq_ball_of_ne_zero`: the same agreement at nonzero
-  radius, including trivial spaces.
-* `MeasureTheory.Measure.addHaar_setOf_le_norm_sub_le_ae_eq_setOf_lt_norm_sub_lt`:
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_of_pos`: the real measure of a positive-radius
+  ball.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball`: the real measure of a nonnegative-radius ball
+  in a nontrivial space.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_div_addHaar_real_ball`: the ratio of the real
+  measures of two balls is the ratio of their radii raised to the dimension.
+* {forward}`MeasureTheory.Measure.addHaar_ball_two_mul`: doubling the radius of a ball multiplies
+  its measure by $`2^n` in dimension $`n`.
+* {forward}`MeasureTheory.Measure.setAverage_ball_le_div_pow_mul_setAverage_ball`,
+  {forward}`MeasureTheory.Measure.rpow_setAverage_ball_le_div_pow_rpow_mul`: the average of a
+  function, integrable and almost everywhere nonnegative on $`B(y, s)`, over a ball
+  $`B(x, r) \subseteq B(y, s)` of radius $`r \ge 0` is at most $`(s / r)^n` times its average over
+  $`B(y, s)`, and the same holds for nonnegative powers of both sides.
+* {forward}`MeasureTheory.Measure.setAverage_ball_div_le_pow_mul_setAverage_ball`: the average of a
+  nonnegative function over $`B(x, R / k)`, $`k \ge 1`, is at most $`k^n` times its average over
+  $`B(x, R)`.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_rpow`:
+  $`\mu(\operatorname{ball}(x, r))^e = r^{n e} \mu(\operatorname{ball}(0, 1))^e` in dimension $`n`,
+  and {forward}`MeasureTheory.Measure.addHaar_real_ball_rpow_of_finrank_mul_eq`, the same with the
+  exponent $`s = n e` of $`r` given.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_div_rpow_le` and
+  {forward}`MeasureTheory.Measure.addHaar_ball_div_rpow_le`:
+  $`\mu(\operatorname{ball}(y, R / \kappa))^e \le \kappa^n \mu(\operatorname{ball}(x, R))^e` for
+  $`\kappa \ge 1` and $`e \ge -1` in dimension $`n`.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_half_rpow_le`:
+  $`\mu(\operatorname{ball}(x, R / 2))^e \le 2^n \mu(\operatorname{ball}(x, R))^e` for $`e \ge -1`
+  in dimension $`n`.
+* {forward}`MeasureTheory.Measure.addHaar_ball_rpow_le_of_half_le`: its extended form
+  $`\mu(\operatorname{ball}(x, \rho))^e \le 2^n \mu(\operatorname{ball}(x, R))^e` for
+  $`R / 2 \le \rho` and $`-1 \le e \le 0`.
+* {forward}`MeasureTheory.Measure.toReal_eLpNorm_const_ball`: the $`L^q` norm of a constant $`c` on
+  a ball of radius $`r > 0` is $`\|c\| (r^n \mu(\operatorname{ball}(0, 1)))^{1/q}` in dimension
+  $`n`.
+* {forward}`MeasureTheory.Measure.eLpNorm_ball_eq_ofReal_rpow_mul_setAverage_rpow`: the $`L^p` norm,
+  $`p > 0`, of a nonnegative function on a ball $`B(z, r)` is
+  $`r^{n/p} \mu(\operatorname{ball}(0, 1))^{1/p}` times its $`L^p` mean
+  $`\left(\mathop{\rlap{\,-}\int}_{B(z, r)} f^p\right)^{1/p}` in dimension $`n`.
+* {forward}`MeasureTheory.Measure.finrank_div_mul_addHaar_real_ball`:
+  $`(n / r)(\mu, \operatorname{ball}(x, r)) = n(r^{n-1}, \mu, \operatorname{ball}(0, 1))` in
+  dimension $`n`.
+* {forward}`MeasureTheory.Measure.hasDerivAt_measureReal_ball`:
+  $`\rho \mapsto \mu(\operatorname{ball}(x, \rho))` has derivative
+  $`n(r^{n-1}, \mu, \operatorname{ball}(0, 1))` at every $`r > 0`.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_mul_diam_ball_pow_div_le`:
+  $`\mu(\operatorname{ball}(0, 1)) \operatorname{diam}(\operatorname{ball}(x, r))^{n+1} / \mu(\operatorname{ball}(x, r)) \le 2^{n+1} r`
+  in dimension $`n`.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_rpow_mul_diam_ball_pow_div_le`:
+  $`\mu(\operatorname{ball}(0, 1))^{1 - 1/n} \operatorname{diam}(\operatorname{ball}(x, r))^n / \mu(\operatorname{ball}(x, r)) \le 2^n \mu(\operatorname{ball}(0, 1))^{-1/n}`
+  in dimension $`n`.
+* {forward}`MeasureTheory.Measure.addHaar_closedBall_ae_eq_ball`: closed and open balls agree up to
+  a null set in a nontrivial space.
+* {forward}`MeasureTheory.Measure.addHaar_closedBall_ae_eq_ball_of_ne_zero`: the same agreement at
+  nonzero radius, including trivial spaces.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_le_norm_sub_le_ae_eq_setOf_lt_norm_sub_lt`:
   closed and open annuli agree up to a Haar-null set.
-* `MeasureTheory.Measure.addHaar_inter_closedBall_eq_addHaar_inter_ball`,
-  `MeasureTheory.Measure.addHaar_inter_closedBall_eq_addHaar_inter_ball_of_ne_zero`: the part of a
-  set in a closed ball has the measure of its part in the open ball.
-* `MeasureTheory.Measure.restrict_closedBall_eq_restrict_ball`,
-  `MeasureTheory.Measure.restrict_closedBall_eq_restrict_ball_of_ne_zero`: restricting to a closed
-  ball or to the open ball of the same radius gives the same measure.
-* `MeasureTheory.Measure.restrict_restrict_closedBall_eq_restrict_ball_inter`: for the
-  restriction to a set `Ω`, restricting further to a closed ball is restricting to the
-  intersection of `Ω` with the open ball.
-* `MeasureTheory.Measure.mul_measureReal_ball_le_measureReal_ball_inter_iff`: a lower density
-  bound for a set holds in an open ball exactly when it holds in the closed ball of the same
+* {forward}`MeasureTheory.Measure.addHaar_inter_closedBall_eq_addHaar_inter_ball`,
+  {forward}`MeasureTheory.Measure.addHaar_inter_closedBall_eq_addHaar_inter_ball_of_ne_zero`: the
+  part of a set in a closed ball has the measure of its part in the open ball.
+* {forward}`MeasureTheory.Measure.restrict_closedBall_eq_restrict_ball`,
+  {forward}`MeasureTheory.Measure.restrict_closedBall_eq_restrict_ball_of_ne_zero`: restricting to a
+  closed ball or to the open ball of the same radius gives the same measure.
+* {forward}`MeasureTheory.Measure.restrict_restrict_closedBall_eq_restrict_ball_inter`: for the
+  restriction to a set $`\Omega`, restricting further to a closed ball is restricting to the
+  intersection of $`\Omega` with the open ball.
+* {forward}`MeasureTheory.Measure.mul_measureReal_ball_le_measureReal_ball_inter_iff`: a lower
+  density bound for a set holds in an open ball exactly when it holds in the closed ball of the same
   radius.
-* `MeasureTheory.Measure.ae_eq_closedBall_iff_measure_eq`: a set inside a closed ball agrees with
-  it up to a null set exactly when it has the measure of a closed ball of the same radius.
-* `MeasureTheory.Measure.addHaar_ball_lt_addHaar_ball_iff`: concentric balls are ordered by
+* {forward}`MeasureTheory.Measure.ae_eq_closedBall_iff_measure_eq`: a set inside a closed ball
+  agrees with it up to a null set exactly when it has the measure of a closed ball of the same
+  radius.
+* {forward}`MeasureTheory.Measure.addHaar_ball_lt_addHaar_ball_iff`: concentric balls are ordered by
   measure as by radius.
-* `MeasureTheory.Measure.exists_nonneg_addHaar_ball_eq`: every finite nonnegative value is the
-  measure of a centered ball in a nontrivial space.
-* `MeasureTheory.Measure.setOf_addHaar_ball_norm_lt_addHaar_ball`: the points whose centered
-  norm-radius ball has measure below that of the radius-`r` ball form exactly the radius-`r` ball.
-* `MeasureTheory.Measure.addHaar_setOf_addHaar_ball_norm_lt`: in a nontrivial space, the set where
-  the centered ball has measure below `m` has measure `m`.
-* `MeasureTheory.Measure.addHaar_real_closedBall_div_le`: a closed ball of radius `R ≤ c r` has
-  at most `cⁿ` times the measure of a closed ball of radius `r`.
-* `MeasureTheory.Measure.addHaar_real_restrict_closedBall_div_le`,
-  `MeasureTheory.Measure.ofReal_mul_rpow_mul_le_addHaar_restrict_closedBall`: for the restriction
-  of the measure to a set `s` with density at least `c > 0` in a closed ball, the ratio of the
-  measures of nearby balls is at most `2ⁿ / c`, and the measure of a ball of radius `r` is at
-  least `c rⁿ` times that of the unit ball.
-* `MeasureTheory.Measure.addHaar_real_closedBall_mul_eq_pow_mul_addHaar_real_ball`: the closed ball
-  of radius `c r` has `cⁿ` times the measure of the open ball of radius `r`.
-* `MeasureTheory.Measure.addHaar_real_closedBall_sdiff_ball`: the shell between the open ball of
-  radius `r > 0` and the concentric closed ball of radius `s ≥ r` has measure `(sⁿ - rⁿ)` times
-  that of the unit ball.
-* `MeasureTheory.Measure.addHaar_real_ball_sdiff_closedBall`: the open annulus between the closed
-  ball of radius `r ≥ 0` and the concentric open ball of radius `s ≥ r` has measure `(sⁿ - rⁿ)`
-  times that of the unit ball.
-* `MeasureTheory.Measure.addHaar_real_ball_sdiff_ball_le`: the part of a ball outside a ball of the
-  same radius `s` whose centre is at distance `d` is no larger than a spherical shell of radii `s`
-  and `s + d`.
-* `MeasureTheory.Measure.addHaar_image_add_smul_div_addHaar_closedBall`: the measure of
-  `y + r • S` relative to a closed ball of radius `r > 0` is the measure of `S` relative to the
-  unit ball.
-* `MeasureTheory.Measure.map_addHaar_homothety`: a homothety of nonzero ratio `r` pushes an
-  additive Haar measure to its multiple by `|r ^ n|⁻¹`.
-* `MeasureTheory.Measure.map_affine_addHaar_eq_smul`: an invertible affine map `x ↦ c + A x` pushes
-  an additive Haar measure to its multiple by `|det A|⁻¹`.
-* `MeasureTheory.lintegral_comp_linearMap`: for an invertible real linear map `f : E →ₗ[ℝ] E`,
-  `∫⁻ x, g (f x) ∂μ = ENNReal.ofReal |(LinearMap.det f)⁻¹| * ∫⁻ x, g x ∂μ`.
-* `MeasureTheory.Measure.eLpNorm_ball_le_mul_rpow`: Hölder's inequality on a ball, with the volume
-  of a ball of radius `R > 0` written through that of the unit ball (for `R ≤ 0` the ball is
-  empty).
-* `MeasureTheory.Measure.rpow_neg_mul_toReal_eLpNorm_ball_le`: the same in scale-invariant form,
-  `R^(-n/p₀) ‖f‖_{L^{p₀}(B(x₀, R))} ≤ |B(0, 1)|^(1/p₀ - 1/p) R^(-n/p) ‖f‖_{L^p(B(x₀, R))}`.
-* `MeasureTheory.Measure.rpow_sub_mul_toReal_eLpNorm_ball_le_of_ae_norm_le`: a function bounded by
-  `B` almost everywhere on `B(x₀, R)` has `R^(s - n/p) ‖f‖_{L^p(B(x₀, R))} ≤ |B(0, 1)|^(1/p) R^s B`
-  for every exponent `s`; for `s = 0` this is the scale-invariant `L^p` norm.
-* `MeasureTheory.MemLp.setIntegral_ball_norm_sq_le_eLpNorm_sq_mul_rpow`: Hölder's inequality
-  bounding the integral of `‖g‖²` over a ball `B(x, r) ⊆ t` by
-  `‖g‖²_{L^q(t)} |B(0, 1)|^{1 - 2/q} r^{n (1 - 2/q)}` in dimension `n`, `2 ≤ q`.
-* `ContinuousAffineMap.measurePreserving_iff_abs_det_eq_one`: a continuous affine self-map
-  preserves an additive Haar measure exactly when its linear part has `|det| = 1`.
-* `ContinuousLinearEquiv.measurePreserving_map_symm`: a continuous linear equivalence `e` carries
-  `μ.map e.symm` to `μ`.
-* `ContinuousLinearEquiv.quasiMeasurePreserving_restrict`: a continuous linear automorphism mapping
-  `s` into `t` is quasi measure preserving between the restrictions of an additive Haar measure to
-  `s` and to `t`.
-* `LinearIsometryEquiv.measurePreserving_addHaar`, `LinearIsometryEquiv.map_addHaar`: a linear
-  isometry self-equivalence of a finite-dimensional real normed space preserves every additive Haar
-  measure.
-* `AffineIsometryEquiv.measurePreserving_addHaar`: so does an affine isometry self-equivalence.
-* `AffineIsometryEquiv.addHaar_image`: an affine isometry self-equivalence preserves the additive
-  Haar measure of the image of every set.
-* `AffineIsometryEquiv.addHaar_image_add_closedBall_zero`,
-  `AffineIsometryEquiv.addHaar_real_image_add_closedBall_zero`: it preserves the measure of every
-  outer parallel set `s + closedBall 0 r`.
-* `MeasureTheory.Measure.ae_prodMk_preimage_image_eq_zero_of_addHaar_eq_zero`,
-  `MeasureTheory.Measure.addHaar_eq_zero_iff_ae_prodMk_preimage_image_eq_zero`: for a continuous
-  linear equivalence `e` onto a product, almost every slice of the image under `e` of a null set
-  is null, and a null-measurable set is null exactly when almost every slice of its image is.
-* `MeasureTheory.Measure.finiteDimensional_of_isCompact_measure_ne_zero`: a compact set of
+* {forward}`MeasureTheory.Measure.exists_nonneg_addHaar_ball_eq`: every finite nonnegative value is
+  the measure of a centered ball in a nontrivial space.
+* {forward}`MeasureTheory.Measure.setOf_addHaar_ball_norm_lt_addHaar_ball`: the points whose
+  centered norm-radius ball has measure below that of the radius-$`r` ball form exactly the
+  radius-$`r` ball.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_addHaar_ball_norm_lt`: in a nontrivial space, the
+  set where the centered ball has measure below $`m` has measure $`m`.
+* {forward}`MeasureTheory.Measure.addHaar_real_closedBall_div_le`: a closed ball of radius
+  $`R \le c r` has at most $`c^n` times the measure of a closed ball of radius $`r`.
+* {forward}`MeasureTheory.Measure.addHaar_real_restrict_closedBall_div_le`,
+  {forward}`MeasureTheory.Measure.ofReal_mul_rpow_mul_le_addHaar_restrict_closedBall`: for the
+  restriction of the measure to a set $`s` with density at least $`c > 0` in a closed ball, the
+  ratio of the measures of nearby balls is at most $`2^n / c`, and the measure of a ball of radius
+  $`r` is at least $`c r^n` times that of the unit ball.
+* {forward}`MeasureTheory.Measure.addHaar_real_closedBall_mul_eq_pow_mul_addHaar_real_ball`: the
+  closed ball of radius $`c r` has $`c^n` times the measure of the open ball of radius $`r`.
+* {forward}`MeasureTheory.Measure.addHaar_real_closedBall_sdiff_ball`: the shell between the open
+  ball of radius $`r > 0` and the concentric closed ball of radius $`s \ge r` has measure
+  $`(s^n - r^n)` times that of the unit ball.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_sdiff_closedBall`: the open annulus between the
+  closed ball of radius $`r \ge 0` and the concentric open ball of radius $`s \ge r` has measure
+  $`(s^n - r^n)` times that of the unit ball.
+* {forward}`MeasureTheory.Measure.addHaar_real_ball_sdiff_ball_le`: the part of a ball outside a
+  ball of the same radius $`s` whose centre is at distance $`d` is no larger than a spherical shell
+  of radii $`s` and $`s + d`.
+* {forward}`MeasureTheory.Measure.addHaar_image_add_smul_div_addHaar_closedBall`: the measure of
+  $`y + r \cdot S` relative to a closed ball of radius $`r > 0` is the measure of $`S` relative to
+  the unit ball.
+* {forward}`MeasureTheory.Measure.map_addHaar_homothety`: a homothety of nonzero ratio $`r` pushes
+  an additive Haar measure to its multiple by $`|r^n|^{-1}`.
+* {forward}`MeasureTheory.Measure.map_affine_addHaar_eq_smul`: an invertible affine map
+  $`x \mapsto c + A x` pushes an additive Haar measure to its multiple by $`|\det A|^{-1}`.
+* {forward}`MeasureTheory.lintegral_comp_linearMap`: for an invertible real linear map $`f` from
+  $`E` to itself,
+  $`\int^{-} g(f(x)) \, d\mu = \operatorname{ofReal}(|\det(f)^{-1}|) \int^{-} g(x) \, d\mu`.
+* {forward}`MeasureTheory.Measure.eLpNorm_ball_le_mul_rpow`: Hölder's inequality on a ball, with the
+  volume of a ball of radius $`R > 0` written through that of the unit ball (for $`R \le 0` the ball
+  is empty).
+* {forward}`MeasureTheory.Measure.rpow_neg_mul_toReal_eLpNorm_ball_le`: the same in scale-invariant
+  form,
+  $`R^{-n/p_0} \|f\|_{L^{p_0}(B(x_0, R))} \le |B(0, 1)|^{1/p_0 - 1/p} R^{-n/p} \|f\|_{L^p(B(x_0, R))}`.
+* {forward}`MeasureTheory.Measure.rpow_sub_mul_toReal_eLpNorm_ball_le_of_ae_norm_le`: a function
+  bounded by $`B` almost everywhere on $`B(x_0, R)` has
+  $`R^{s - n/p} \|f\|_{L^p(B(x_0, R))} \le |B(0, 1)|^{1/p} R^s B` for every exponent $`s`; for
+  $`s = 0` this is the scale-invariant $`L^p` norm.
+* {forward}`MeasureTheory.MemLp.setIntegral_ball_norm_sq_le_eLpNorm_sq_mul_rpow`: Hölder's
+  inequality bounding the integral of $`\|g\|^2` over a ball $`B(x, r) \subseteq t` by
+  $`\|g\|^2_{L^q(t)} |B(0, 1)|^{1 - 2/q} r^{n (1 - 2/q)}` in dimension $`n`, $`2 \le q`.
+* {forward}`ContinuousAffineMap.measurePreserving_iff_abs_det_eq_one`: a continuous affine self-map
+  preserves an additive Haar measure exactly when its linear part has $`|\det| = 1`.
+* {forward}`ContinuousLinearEquiv.measurePreserving_map_symm`: a continuous linear equivalence $`e`
+  carries the pushforward of $`\mu` by $`e^{-1}` to $`\mu`.
+* {forward}`ContinuousLinearEquiv.quasiMeasurePreserving_restrict`: a continuous linear automorphism
+  mapping $`s` into $`t` is quasi measure preserving between the restrictions of an additive Haar
+  measure to $`s` and to $`t`.
+* {forward}`LinearIsometryEquiv.measurePreserving_addHaar`,
+  {forward}`LinearIsometryEquiv.map_addHaar`: a linear isometry self-equivalence of a
+  finite-dimensional real normed space preserves every additive Haar measure.
+* {forward}`AffineIsometryEquiv.measurePreserving_addHaar`: so does an affine isometry
+  self-equivalence.
+* {forward}`AffineIsometryEquiv.addHaar_image`: an affine isometry self-equivalence preserves the
+  additive Haar measure of the image of every set.
+* {forward}`AffineIsometryEquiv.addHaar_image_add_closedBall_zero`,
+  {forward}`AffineIsometryEquiv.addHaar_real_image_add_closedBall_zero`: it preserves the measure of
+  every outer parallel set $`s + \operatorname{closedBall}(0, r)`.
+* {forward}`MeasureTheory.Measure.ae_prodMk_preimage_image_eq_zero_of_addHaar_eq_zero`,
+  {forward}`MeasureTheory.Measure.addHaar_eq_zero_iff_ae_prodMk_preimage_image_eq_zero`: for a
+  continuous linear equivalence $`e` onto a product, almost every slice of the image under $`e` of a
+  null set is null, and a null-measurable set is null exactly when almost every slice of its image
+  is.
+* {forward}`MeasureTheory.Measure.finiteDimensional_of_isCompact_measure_ne_zero`: a compact set of
   nonzero measure for a left-invariant measure finite on compact sets forces a normed space over a
   complete nontrivially normed field to be finite-dimensional.
-* `TauCeti.integral_norm_le_mul_rpow_add_of_eq_zero_off_closedBall`: a function bounded by
-  `K s ^ μ` on the closed ball of radius `s r` about the origin and vanishing off it has
-  `∫ ‖f‖ ≤ K rⁿ |B(0, 1)| s ^ (μ + n)` in dimension `n`.
-* `TauCeti.mem_superlevel_of_norm_le`: the superlevel sets of a radially decreasing weight are
-  closed under passing to vectors of smaller norm.
-* `TauCeti.bddAbove_norm_image_of_measure_ne_top`: a set of finite measure closed under passing to
-  vectors of smaller norm is bounded.
-* `TauCeti.exists_ae_eq_ball_zero`: a bounded set closed under passing to vectors of smaller norm
-  is almost everywhere an open ball about `0`.
-* `TauCeti.integral_comp_rescale_eq`: integrals of functions of the rescaled coordinate are the
-  target integrals scaled by `c |t|ⁿ`, when the equivalence carries the measure to `c` times a
-  Haar measure of the target, and `TauCeti.integral_comp_apply_sub_eq`, its unscaled case `t = 1`.
-* `TauCeti.addHaar_inv_measureReal_rpow_smul_eq_one`: rescaling a set `s` of positive finite
-  measure by `(μ.real s ^ (n : ℝ)⁻¹)⁻¹` gives measure one in positive dimension `n`.
+* {forward}`TauCeti.integral_norm_le_mul_rpow_add_of_eq_zero_off_closedBall`: a function bounded by
+  $`K s^{\mu}` on the closed ball of radius $`s r` about the origin and vanishing off it has
+  $`\int \|f\| \le K r^n |B(0, 1)| s^{\mu + n}` in dimension $`n`.
+* {forward}`TauCeti.mem_superlevel_of_norm_le`: the superlevel sets of a radially decreasing weight
+  are closed under passing to vectors of smaller norm.
+* {forward}`TauCeti.bddAbove_norm_image_of_measure_ne_top`: a set of finite measure closed under
+  passing to vectors of smaller norm is bounded.
+* {forward}`TauCeti.exists_ae_eq_ball_zero`: a bounded set closed under passing to vectors of
+  smaller norm is almost everywhere an open ball about $`0`.
+* {forward}`TauCeti.integral_comp_rescale_eq`: integrals of functions of the rescaled coordinate are
+  the target integrals scaled by $`c |t|^n`, when the equivalence carries the measure to $`c` times
+  a Haar measure of the target, and {forward}`TauCeti.integral_comp_apply_sub_eq`, its unscaled case
+  $`t = 1`.
+* {forward}`TauCeti.addHaar_inv_measureReal_rpow_smul_eq_one`: rescaling a set $`s` of positive
+  finite measure by $`\left(\mu(s)^{1/n}\right)^{-1}` gives measure one in positive dimension $`n`.
 -/
 
 public section
@@ -242,8 +263,8 @@ theorem addHaar_real_ball_div_addHaar_real_ball
   rw [mu.addHaar_real_ball_of_pos y hs, mu.addHaar_real_ball_of_pos x hr,
     mul_div_mul_right _ _ (Metric.measureReal_ball_pos mu 0 one_pos).ne', div_pow]
 
-/-- Doubling the radius of a ball multiplies its measure by `2ⁿ`, in dimension `n`:
-`μ (B(x, 2r)) = 2ⁿ μ (B(x, r))`, for every radius `r`. -/
+/-- Doubling the radius of a ball multiplies its measure by $`2^n`, in dimension $`n`:
+$`\mu (B(x, 2r)) = 2^n \mu (B(x, r))`, for every radius {lean}`r`. -/
 theorem addHaar_ball_two_mul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure] (x : E) (r : ℝ) :
@@ -251,9 +272,9 @@ theorem addHaar_ball_two_mul
   rw [mu.addHaar_ball_mul_of_pos x two_pos, mu.addHaar_ball_center x,
     ENNReal.ofReal_pow zero_le_two, ENNReal.ofReal_ofNat]
 
-/-- The average of a function, integrable and almost everywhere nonnegative on a ball `B(y, s)`,
-over a ball `B(x, r)` of radius `r ≥ 0` contained in `B(y, s)` is at most `(s / r)ⁿ` times its
-average over `B(y, s)`, in dimension `n`. -/
+/-- The average of a function, integrable and almost everywhere nonnegative on a ball $`B(y, s)`,
+over a ball $`B(x, r)` of radius $`r \ge 0` contained in $`B(y, s)` is at most $`(s / r)^n` times
+its average over $`B(y, s)`, in dimension $`n`. -/
 theorem setAverage_ball_le_div_pow_mul_setAverage_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -277,8 +298,8 @@ theorem setAverage_ball_le_div_pow_mul_setAverage_ball
           ((mu.real (ball y s))⁻¹ * ∫ z in ball y s, f z ∂mu) := by
         field_simp
 
-/-- **Doubling on concentric balls.** The average of a nonnegative function over `B(x, R / k)`,
-`R > 0`, `k ≥ 1`, is at most `kⁿ` times its average over `B(x, R)`, in dimension `n`. -/
+/-- *Doubling on concentric balls.* The average of a nonnegative function over $`B(x, R / k)`,
+$`R > 0`, $`k \ge 1`, is at most $`k^n` times its average over $`B(x, R)`, in dimension $`n`. -/
 theorem setAverage_ball_div_le_pow_mul_setAverage_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -290,8 +311,8 @@ theorem setAverage_ball_div_le_pow_mul_setAverage_ball
   rwa [div_div_cancel₀ hR.ne'] at h
 
 /-- A nonnegative power of the average of a function, integrable and almost everywhere nonnegative
-on a ball `B(y, s)`, over a ball `B(x, r)` of radius `r ≥ 0` contained in `B(y, s)` is at most the
-same power of `(s / r)ⁿ` times that of its average over `B(y, s)`, in dimension `n`. -/
+on a ball $`B(y, s)`, over a ball $`B(x, r)` of radius $`r \ge 0` contained in $`B(y, s)` is at most
+the same power of $`(s / r)^n` times that of its average over $`B(y, s)`, in dimension $`n`. -/
 theorem rpow_setAverage_ball_le_div_pow_rpow_mul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -307,8 +328,8 @@ theorem rpow_setAverage_ball_le_div_pow_rpow_mul
   exact Real.rpow_le_rpow (average_nonneg_of_ae (ae_restrict_of_ae_restrict_of_subset hsub hf0))
     (mu.setAverage_ball_le_div_pow_mul_setAverage_ball hf0 hr hsub hf) he
 
-/-- The square root of the real measure of a ball of radius `R` is `R ^ (n / 2)` times that of the
-unit ball, where `n` is the dimension. -/
+/-- The square root of the real measure of a ball of radius {lean}`R` is $`R^{n / 2}` times that of
+the unit ball, where $`n` is the dimension. -/
 theorem _root_.MeasureTheory.Measure.sqrt_addHaar_real_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -318,8 +339,8 @@ theorem _root_.MeasureTheory.Measure.sqrt_addHaar_real_ball
     Real.sqrt_eq_rpow, ← Real.rpow_mul hR.le]
   ring_nf
 
-/-- A real power of the real measure of a ball of radius `r > 0` is `r ^ (n e)` times the same power
-of the real measure of the unit ball, where `n` is the dimension. -/
+/-- A real power of the real measure of a ball of radius $`r > 0` is $`r^{n e}` times the same power
+of the real measure of the unit ball, where $`n` is the dimension. -/
 theorem addHaar_real_ball_rpow
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -328,8 +349,8 @@ theorem addHaar_real_ball_rpow
   rw [addHaar_real_ball_of_pos _ _ hr, Real.mul_rpow (by positivity) measureReal_nonneg,
     ← Real.rpow_natCast, ← Real.rpow_mul hr.le]
 
-/-- A real power `e` of the real measure of a ball of radius `r > 0` is `r ^ s` times the same
-power of the real measure of the unit ball, for the exponent `s = n e`, where `n` is the
+/-- A real power {lean}`e` of the real measure of a ball of radius $`r > 0` is $`r^s` times the same
+power of the real measure of the unit ball, for the exponent $`s = n e`, where $`n` is the
 dimension. -/
 theorem addHaar_real_ball_rpow_of_finrank_mul_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -338,9 +359,10 @@ theorem addHaar_real_ball_rpow_of_finrank_mul_eq
     mu.real (ball x r) ^ e = r ^ s * mu.real (ball 0 1) ^ e := by
   rw [addHaar_real_ball_rpow _ _ hr, hs]
 
-/-- Shrinking the radius of a ball by a factor `κ ≥ 1` divides its real measure by `κⁿ`, where `n`
-is the dimension, so `μ (ball y (R / κ)) ^ e ≤ κⁿ μ (ball x R) ^ e` for every exponent `e ≥ -1`,
-whatever the centres `x` and `y`. -/
+/-- Shrinking the radius of a ball by a factor $`\kappa \ge 1` divides its real measure by
+$`\kappa^n`, where $`n` is the dimension, so
+$`\mu(\operatorname{ball}(y, R / \kappa))^e \le \kappa^n \mu(\operatorname{ball}(x, R))^e` for every
+exponent $`e \ge -1`, whatever the centres {lean}`x` and {lean}`y`. -/
 theorem addHaar_real_ball_div_rpow_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -357,8 +379,9 @@ theorem addHaar_real_ball_div_rpow_le
         Real.rpow_le_rpow_of_exponent_le (one_le_pow₀ hκ) (by linarith)
     _ = κ ^ finrank ℝ E := Real.rpow_one _
 
-/-- Halving the radius of a ball divides its real measure by `2ⁿ`, where `n` is the dimension, so
-`μ (ball x (R / 2)) ^ e ≤ 2ⁿ μ (ball x R) ^ e` for every exponent `e ≥ -1`. -/
+/-- Halving the radius of a ball divides its real measure by $`2^n`, where $`n` is the dimension, so
+$`\mu(\operatorname{ball}(x, R / 2))^e \le 2^n \mu(\operatorname{ball}(x, R))^e` for every exponent
+$`e \ge -1`. -/
 theorem addHaar_real_ball_half_rpow_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -366,9 +389,10 @@ theorem addHaar_real_ball_half_rpow_le
     mu.real (ball x (R / 2)) ^ e ≤ 2 ^ finrank ℝ E * mu.real (ball x R) ^ e :=
   mu.addHaar_real_ball_div_rpow_le x x hR one_le_two he
 
-/-- Shrinking the radius of a ball by a factor `κ ≥ 1` divides its measure by `κⁿ`, where `n` is
-the dimension, so `μ (ball y (R / κ)) ^ e ≤ κⁿ μ (ball x R) ^ e` for every exponent `e ≥ -1`,
-whatever the centres `x` and `y`. -/
+/-- Shrinking the radius of a ball by a factor $`\kappa \ge 1` divides its measure by $`\kappa^n`,
+where $`n` is the dimension, so
+$`\mu(\operatorname{ball}(y, R / \kappa))^e \le \kappa^n \mu(\operatorname{ball}(x, R))^e` for every
+exponent $`e \ge -1`, whatever the centres {lean}`x` and {lean}`y`. -/
 theorem addHaar_ball_div_rpow_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -384,8 +408,9 @@ theorem addHaar_ball_div_rpow_le
     ← ENNReal.ofReal_mul (by positivity)]
   exact ENNReal.ofReal_le_ofReal (mu.addHaar_real_ball_div_rpow_le x y hR hκ he)
 
-/-- For `R / 2 ≤ ρ` and a nonpositive exponent `e ≥ -1`, `μ (ball x ρ) ^ e ≤ 2ⁿ μ (ball x R) ^ e`,
-where `n` is the dimension. -/
+/-- For $`R / 2 \le \rho` and a nonpositive exponent $`e \ge -1`,
+$`\mu(\operatorname{ball}(x, \rho))^e \le 2^n \mu(\operatorname{ball}(x, R))^e`, where $`n` is the
+dimension. -/
 theorem addHaar_ball_rpow_le_of_half_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -394,10 +419,10 @@ theorem addHaar_ball_rpow_le_of_half_le
   (ENNReal.rpow_le_rpow_of_nonpos (measure_mono (ball_subset_ball hρ)) he0).trans
     (by simpa only [ENNReal.ofReal_ofNat] using mu.addHaar_ball_div_rpow_le x x hR one_le_two he)
 
-/-- Hölder's inequality on a ball: for `p₀ ≤ p`, the `L^{p₀}` norm on `B(x₀, R)` is at most the
-`L^p` norm times `(Rⁿ |B(0, 1)|)^{1/p₀ - 1/p}`, where `n` is the dimension. For `R > 0` this
-factor is `|B(x₀, R)|^{1/p₀ - 1/p}`; for `R ≤ 0` the ball is empty, so the inequality holds
-trivially and the factor need not be the volume. -/
+/-- Hölder's inequality on a ball: for $`p_0 \le p`, the $`L^{p_0}` norm on $`B(x_0, R)` is at most
+the $`L^p` norm times $`(R^n |B(0, 1)|)^{1/p_0 - 1/p}`, where $`n` is the dimension. For $`R > 0`
+this factor is $`|B(x_0, R)|^{1/p_0 - 1/p}`; for $`R \le 0` the ball is empty, so the inequality
+holds trivially and the factor need not be the volume. -/
 theorem eLpNorm_ball_le_mul_rpow
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -419,8 +444,9 @@ theorem eLpNorm_ball_le_mul_rpow
   rwa [hvol, ENNReal.toReal_ofReal hp₀0.le, ENNReal.toReal_ofReal (hp₀0.le.trans hp₀p),
     ENNReal.ofReal_rpow_of_nonneg (by positivity) he] at h
 
-/-- The `L^q` norm of a constant `c` on a ball of radius `r > 0` is `‖c‖ |B(x, r)|^{1/q}`, that is
-`‖c‖ (rⁿ |B(0, 1)|)^{1/q}`, where `n` is the dimension. For `q = ∞` the factor is `1`. -/
+/-- The $`L^q` norm of a constant {lean}`c` on a ball of radius $`r > 0` is
+$`\|c\| |B(x, r)|^{1/q}`, that is $`\|c\| (r^n |B(0, 1)|)^{1/q}`, where $`n` is the dimension. For
+$`q = \infty` the factor is $`1`. -/
 theorem toReal_eLpNorm_const_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -432,10 +458,12 @@ theorem toReal_eLpNorm_const_ball
     ENNReal.toReal_mul, Measure.restrict_apply_univ, ← ENNReal.toReal_rpow, ← measureReal_def,
     mu.addHaar_real_ball_of_pos x hr, toReal_eNorm]
 
-/-- On a ball `B(z, r)` of radius `r > 0`, the `Lᵖ` norm, `p > 0`, of an almost everywhere
-nonnegative function `f` with `f ^ p` integrable is
-`r^(n/p) |B(0, 1)|^(1/p) (⨍_{B(z, r)} f^p)^(1/p)`, where `n` is the dimension: the integral form
-`MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm`, with the measure of the ball scaled out. -/
+/-- On a ball $`B(z, r)` of radius $`r > 0`, the $`L^p` norm, $`p > 0`, of an almost everywhere
+nonnegative function {lean}`f` with $`f^p` integrable is
+$`r^{n/p} |B(0, 1)|^{1/p} \left(\mathop{\rlap{\,-}\int}_{B(z, r)} f^p\right)^{1/p}`, where $`n` is
+the dimension: the integral form {name}`MeasureTheory.MemLp.eLpNorm_eq_integral_rpow_norm`, with the
+measure of the ball scaled out.
+-/
 theorem eLpNorm_ball_eq_ofReal_rpow_mul_setAverage_rpow
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -467,9 +495,9 @@ theorem eLpNorm_ball_eq_ofReal_rpow_mul_setAverage_rpow
     Real.mul_rpow measureReal_nonneg havg,
     mu.addHaar_real_ball_rpow_of_finrank_mul_eq z hr (div_eq_mul_inv _ p).symm]
 
-/-- Hölder's inequality on a ball, in scale-invariant form: for `0 < p₀ ≤ p`, `R > 0` and `f` in
-`L^p` on `B = B(x₀, R)` in dimension `n`, `R^(-n/p₀) ‖f‖_{L^{p₀}(B)}` is at most
-`|B(0, 1)|^(1/p₀ - 1/p) R^(-n/p) ‖f‖_{L^p(B)}`. -/
+/-- Hölder's inequality on a ball, in scale-invariant form: for $`0 < p_0 \le p`, $`R > 0` and
+{lean}`f` in $`L^p` on $`B = B(x_0, R)` in dimension $`n`, $`R^{-n/p_0} \|f\|_{L^{p_0}(B)}` is at
+most $`|B(0, 1)|^{1/p_0 - 1/p} R^{-n/p} \|f\|_{L^p(B)}`. -/
 theorem rpow_neg_mul_toReal_eLpNorm_ball_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -503,11 +531,11 @@ theorem rpow_neg_mul_toReal_eLpNorm_ball_le
         gcongr
     _ = _ := by rw [mul_left_comm, hRpow]; ring
 
-/-- A function bounded by `B` almost everywhere on the ball `B(x₀, R)` of radius `R > 0`, in
-dimension `n`, has `L^p` norm there at most a constant times `R^(n/p) B`: for every exponent `s`,
-`R^(s - n/p) ‖f‖_{L^p(B(x₀, R))} ≤ |B(0, 1)|^(1/p) R^s B`. For `s = 0` the left side is the
-scale-invariant `L^p` norm; for `s = 2` and `p > n/2` it is the Morrey gain of a bounded
-right-hand side of a second-order equation. For `p ≤ 0` the `L^p` norm vanishes. -/
+/-- A function bounded by {lean}`B` almost everywhere on the ball $`B(x_0, R)` of radius $`R > 0`,
+in dimension $`n`, has $`L^p` norm there at most a constant times $`R^{n/p} B`: for every exponent
+{lean}`s`, $`R^{s - n/p} \|f\|_{L^p(B(x_0, R))} \le |B(0, 1)|^{1/p} R^s B`. For $`s = 0` the left
+side is the scale-invariant $`L^p` norm; for $`s = 2` and $`p > n/2` it is the Morrey gain of a
+bounded right-hand side of a second-order equation. For $`p \le 0` the $`L^p` norm vanishes. -/
 theorem rpow_sub_mul_toReal_eLpNorm_ball_le_of_ae_norm_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -548,9 +576,9 @@ theorem rpow_sub_mul_toReal_eLpNorm_ball_le_of_ae_norm_le
         congr 1
         rw [← div_eq_mul_inv, neg_add_cancel, Real.rpow_zero, one_mul]
 
-/-- Hölder's inequality for the `L²` mass on a ball: for `2 ≤ q` and a function `g` in `L^q(t)`,
-the integral of `‖g‖²` over a ball `B(x, r) ⊆ t` of radius `r > 0` is at most
-`‖g‖²_{L^q(t)} |B(0, 1)|^{1 - 2/q} r^{n (1 - 2/q)}`, where `n` is the dimension. -/
+/-- Hölder's inequality for the $`L^2` mass on a ball: for $`2 \le q` and a function {lean}`g` in
+$`L^q(t)`, the integral of $`\|g\|^2` over a ball $`B(x, r) \subseteq t` of radius $`r > 0` is at
+most $`\|g\|^2_{L^q(t)} |B(0, 1)|^{1 - 2/q} r^{n (1 - 2/q)}`, where $`n` is the dimension. -/
 theorem _root_.MeasureTheory.MemLp.setIntegral_ball_norm_sq_le_eLpNorm_sq_mul_rpow
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
@@ -565,8 +593,8 @@ theorem _root_.MeasureTheory.MemLp.setIntegral_ball_norm_sq_le_eLpNorm_sq_mul_rp
   rwa [addHaar_real_ball_of_pos mu x hr, Real.mul_rpow (by positivity) measureReal_nonneg,
     ← Real.rpow_natCast r, ← Real.rpow_mul hr.le, mul_comm (r ^ _)] at h
 
-/-- For a ball of radius `r > 0` in dimension `n`, `n / r` times its real measure is
-`n rⁿ⁻¹` times the real measure of the unit ball, the derivative in `r` of its measure. -/
+/-- For a ball of radius $`r > 0` in dimension $`n`, $`n / r` times its real measure is
+$`n r^{n-1}` times the real measure of the unit ball, the derivative in {lean}`r` of its measure. -/
 theorem finrank_div_mul_addHaar_real_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -584,8 +612,9 @@ theorem finrank_div_mul_addHaar_real_ball
     field_simp
     ring
 
-/-- The real measure of the ball of radius `ρ` about `x`, as a function of `ρ`, has derivative
-`n rⁿ⁻¹` times the real measure of the unit ball at every `r > 0`, where `n` is the dimension. -/
+/-- The real measure of the ball of radius $`\rho` about {lean}`x`, as a function of $`\rho`, has
+derivative $`n r^{n-1}` times the real measure of the unit ball at every $`r > 0`, where $`n` is the
+dimension. -/
 theorem hasDerivAt_measureReal_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -596,10 +625,10 @@ theorem hasDerivAt_measureReal_ball
   filter_upwards [Ioi_mem_nhds hr] with ρ hρ
   exact mu.addHaar_real_ball_of_pos x hρ
 
-/-- For a ball of radius `r > 0` in dimension `n`, the ratio
-`μ (ball 0 1) * (diam (ball x r)) ^ (n + 1) / μ (ball x r)` of real measures is at most
-`2 ^ (n + 1) * r`. This is the constant of the Poincaré–Wirtinger inequality on a convex domain,
-evaluated on a ball. -/
+/-- For a ball of radius $`r > 0` in dimension $`n`, the ratio
+$`\mu(\operatorname{ball}(0, 1)) \cdot \operatorname{diam}(\operatorname{ball}(x, r))^{n + 1} / \mu(\operatorname{ball}(x, r))`
+of real measures is at most $`2^{n + 1} \cdot r`. This is the constant of the Poincaré–Wirtinger
+inequality on a convex domain, evaluated on a ball. -/
 theorem addHaar_real_ball_mul_diam_ball_pow_div_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -615,10 +644,11 @@ theorem addHaar_real_ball_mul_diam_ball_pow_div_le
         exact diam_ball hr.le
     _ = 2 ^ (finrank ℝ E + 1) * r * (r ^ finrank ℝ E * mu.real (ball (0 : E) 1)) := by ring
 
-/-- For a ball of radius `r > 0` in dimension `n`, the ratio
-`μ (ball 0 1) ^ (1 - 1/n) * (diam (ball x r)) ^ n / μ (ball x r)` of real measures is at most
-`2 ^ n / μ (ball 0 1) ^ (1/n)`, whatever the radius. This is the constant of the localized
-Poincaré–Wirtinger inequality on a convex domain, evaluated on a ball. -/
+/-- For a ball of radius $`r > 0` in dimension $`n`, the ratio
+$`\mu(\operatorname{ball}(0, 1))^{1 - 1/n} \cdot \operatorname{diam}(\operatorname{ball}(x, r))^n / \mu(\operatorname{ball}(x, r))`
+of real measures is at most $`2^n / \mu(\operatorname{ball}(0, 1))^{1/n}`, whatever the radius. This
+is the constant of the localized Poincaré–Wirtinger inequality on a convex domain, evaluated on a
+ball. -/
 theorem addHaar_real_ball_rpow_mul_diam_ball_pow_div_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -695,7 +725,7 @@ theorem _root_.MeasureTheory.Measure.restrict_closedBall_eq_restrict_ball_of_ne_
     mu.restrict (closedBall x r) = mu.restrict (ball x r) :=
   Measure.restrict_congr_set (mu.addHaar_closedBall_ae_eq_ball_of_ne_zero x r hr)
 
-/-- In a nontrivial finite-dimensional space, the part of a set `s` in a closed ball has the
+/-- In a nontrivial finite-dimensional space, the part of a set {lean}`s` in a closed ball has the
 measure of its part in the open ball of the same radius, since spheres are null. -/
 theorem addHaar_inter_closedBall_eq_addHaar_inter_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -704,8 +734,8 @@ theorem addHaar_inter_closedBall_eq_addHaar_inter_ball
     mu (s ∩ closedBall x r) = mu (s ∩ ball x r) :=
   measure_congr (Filter.EventuallyEqSet.rfl.inter (mu.addHaar_closedBall_ae_eq_ball x r))
 
-/-- At nonzero radius, the part of a set `s` in a closed ball has the measure of its part in the
-open ball of the same radius, even in a trivial space. -/
+/-- At nonzero radius, the part of a set {lean}`s` in a closed ball has the measure of its part in
+the open ball of the same radius, even in a trivial space. -/
 theorem addHaar_inter_closedBall_eq_addHaar_inter_ball_of_ne_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
@@ -715,9 +745,9 @@ theorem addHaar_inter_closedBall_eq_addHaar_inter_ball_of_ne_zero
     (Filter.EventuallyEqSet.rfl.inter (mu.addHaar_closedBall_ae_eq_ball_of_ne_zero x r hr))
 
 /-- In a nontrivial finite-dimensional space, restricting the restriction of an additive Haar
-measure to a set `Ω` further to a closed ball is restricting it to the intersection of `Ω` with
-the open ball of the same radius, since spheres are null. So the averages over closed balls for
-`mu.restrict Ω` are the averages over `ball x r ∩ Ω`. -/
+measure to a set {lean}`Ω` further to a closed ball is restricting it to the intersection of
+{lean}`Ω` with the open ball of the same radius, since spheres are null. So the averages over closed
+balls for {lean}`mu.restrict Ω` are the averages over {lean}`ball x r ∩ Ω`. -/
 theorem _root_.MeasureTheory.Measure.restrict_restrict_closedBall_eq_restrict_ball_inter
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
@@ -727,9 +757,10 @@ theorem _root_.MeasureTheory.Measure.restrict_restrict_closedBall_eq_restrict_ba
   exact Measure.restrict_congr_set
     ((mu.addHaar_closedBall_ae_eq_ball x r).inter Filter.EventuallyEqSet.rfl)
 
-/-- A set `Ω` has density at least `c` in an open ball for an additive Haar measure, that is
-`c μ(ball x r) ≤ μ(ball x r ∩ Ω)`, if and only if it has density at least `c` in the closed ball
-of the same radius, since closed and open balls differ by a null set. -/
+/-- A set {lean}`Ω` has density at least {lean}`c` in an open ball for an additive Haar measure,
+that is $`c \mu(\operatorname{ball}(x, r)) \le \mu(\operatorname{ball}(x, r) \cap \Omega)`, if and
+only if it has density at least {lean}`c` in the closed ball of the same radius, since closed and
+open balls differ by a null set. -/
 theorem mul_measureReal_ball_le_measureReal_ball_inter_iff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
@@ -742,8 +773,8 @@ theorem mul_measureReal_ball_le_measureReal_ball_inter_iff
       measure_ball_inter_ne_top]
   simp [measureReal_def]
 
-/-- A null-measurable set inside a closed ball of radius `r` agrees up to a null set with this
-closed ball if and only if it has the measure of some closed ball of radius `r`. -/
+/-- A null-measurable set inside a closed ball of radius {lean}`r` agrees up to a null set with this
+closed ball if and only if it has the measure of some closed ball of radius {lean}`r`. -/
 theorem ae_eq_closedBall_iff_measure_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure] {s : Set E}
@@ -781,8 +812,8 @@ theorem exists_nonneg_addHaar_ball_eq
     ENNReal.div_mul_cancel hω0 measure_ball_lt_top.ne]
 
 /-- In a finite-dimensional real normed space, the points whose centered norm-radius
-ball has measure strictly below that of the centered radius-`r` ball form exactly that ball.
-No sign condition on `r` is needed. -/
+ball has measure strictly below that of the centered radius-{lean}`r` ball form exactly that ball.
+No sign condition on {lean}`r` is needed. -/
 theorem setOf_addHaar_ball_norm_lt_addHaar_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -797,9 +828,9 @@ theorem setOf_addHaar_ball_norm_lt_addHaar_ball
   rw [Set.mem_ofPred_eq, mu.addHaar_ball_lt_addHaar_ball_iff 0 (norm_nonneg x),
     mem_ball_zero_iff]
 
-/-- In a nontrivial finite-dimensional space, `{x | μ (ball 0 ‖x‖) < m}` is the centered open ball
-of `μ`-measure `m` when `m` is finite, and the whole space when `m = ∞`; in both cases its
-measure is `m`. -/
+/-- In a nontrivial finite-dimensional space, $`\{x \mid \mu(\operatorname{ball}(0, \|x\|)) < m\}`
+is the centered open ball of $`\mu`-measure {lean}`m` when {lean}`m` is finite, and the whole space
+when $`m = \infty`; in both cases its measure is {lean}`m`. -/
 theorem addHaar_setOf_addHaar_ball_norm_lt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -811,8 +842,8 @@ theorem addHaar_setOf_addHaar_ball_norm_lt
   obtain ⟨r, _, hr⟩ := mu.exists_nonneg_addHaar_ball_eq hm
   rw [← hr, mu.setOf_addHaar_ball_norm_lt_addHaar_ball]
 
-/-- A closed ball of radius `R ≤ c r` has at most `cⁿ` times the real measure of a closed ball of
-radius `r > 0`, whatever their centres, where `n` is the dimension. -/
+/-- A closed ball of radius $`R \le c r` has at most $`c^n` times the real measure of a closed ball
+of radius $`r > 0`, whatever their centres, where $`n` is the dimension. -/
 theorem addHaar_real_closedBall_div_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -824,10 +855,11 @@ theorem addHaar_real_closedBall_div_le
     mul_div_mul_right _ _ hball.ne', div_le_iff₀ (by positivity), ← mul_pow]
   exact pow_le_pow_left₀ hR hRr _
 
-/-- If a set `s` has density at least `c > 0` in `closedBall y ε`, in the sense that
-`c μ(closedBall y ε) ≤ μ(closedBall y ε ∩ s)`, then for `0 ≤ r ≤ 2 ε` a closed ball of radius `r`
-has at most `2ⁿ / c` times the `μ.restrict s`-measure of `closedBall y ε`, whatever its centre,
-where `n` is the dimension. -/
+/-- If a set {lean}`s` has density at least $`c > 0` in {lean}`closedBall y ε`, in the sense that
+$`c \mu(\operatorname{closedBall}(y, \varepsilon)) \le \mu(\operatorname{closedBall}(y, \varepsilon) \cap s)`,
+then for $`0 \le r \le 2 \varepsilon` a closed ball of radius {lean}`r` has at most $`2^n / c` times
+the $`\mu|_s`-measure of {lean}`closedBall y ε`, whatever its centre, where $`n` is the dimension.
+-/
 theorem addHaar_real_restrict_closedBall_div_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -852,9 +884,11 @@ theorem addHaar_real_restrict_closedBall_div_le
         gcongr
         exact mu.addHaar_real_closedBall_div_le x y hε hr hrε
 
-/-- If a set `s` has density at least `c` in `closedBall x r`, `r > 0`, in the sense that
-`c μ(closedBall x r) ≤ μ(closedBall x r ∩ s)`, then the `μ.restrict s`-measure of the ball is at
-least `c rⁿ μ(closedBall 0 1)`, where `n` is the dimension. -/
+/-- If a set {lean}`s` has density at least {lean}`c` in {lean}`closedBall x r`, $`r > 0`, in the
+sense that
+$`c \mu(\operatorname{closedBall}(x, r)) \le \mu(\operatorname{closedBall}(x, r) \cap s)`, then the
+$`\mu|_s`-measure of the ball is at least $`c r^n \mu(\operatorname{closedBall}(0, 1))`, where $`n`
+is the dimension. -/
 theorem ofReal_mul_rpow_mul_le_addHaar_restrict_closedBall
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -868,8 +902,8 @@ theorem ofReal_mul_rpow_mul_le_addHaar_restrict_closedBall
     ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_coe_nnreal, mul_assoc, measureReal_def,
     ENNReal.ofReal_toReal measure_closedBall_lt_top.ne]
 
-/-- The closed ball of radius `c r`, for `c ≥ 0` and `r > 0`, has `cⁿ` times the real measure of
-the open ball of radius `r` with the same centre, where `n` is the dimension. -/
+/-- The closed ball of radius $`c r`, for $`c \ge 0` and $`r > 0`, has $`c^n` times the real measure
+of the open ball of radius {lean}`r` with the same centre, where $`n` is the dimension. -/
 theorem addHaar_real_closedBall_mul_eq_pow_mul_addHaar_real_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -878,9 +912,9 @@ theorem addHaar_real_closedBall_mul_eq_pow_mul_addHaar_real_ball
   rw [mu.addHaar_real_closedBall x (by positivity), mu.addHaar_real_ball_of_pos x hr, mul_pow]
   ring
 
-/-- The shell between the open ball of radius `r > 0` and the concentric closed ball of radius
-`s ≥ r` has real measure `(sⁿ - rⁿ)` times the real measure of the unit ball, where `n` is the
-dimension. -/
+/-- The shell between the open ball of radius $`r > 0` and the concentric closed ball of radius
+$`s \ge r` has real measure $`(s^n - r^n)` times the real measure of the unit ball, where $`n` is
+the dimension. -/
 theorem addHaar_real_closedBall_sdiff_ball
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -891,9 +925,9 @@ theorem addHaar_real_closedBall_sdiff_ball
     measurableSet_ball measure_closedBall_lt_top.ne, mu.addHaar_real_closedBall x (hr.le.trans hrs),
     mu.addHaar_real_ball_of_pos x hr, sub_mul]
 
-/-- The open annulus between the closed ball of radius `r ≥ 0` and the concentric open ball of
-radius `s ≥ r` has real measure `(sⁿ - rⁿ)` times the real measure of the unit ball, where `n` is
-the dimension. -/
+/-- The open annulus between the closed ball of radius $`r \ge 0` and the concentric open ball of
+radius $`s \ge r` has real measure $`(s^n - r^n)` times the real measure of the unit ball, where
+$`n` is the dimension. -/
 theorem addHaar_real_ball_sdiff_closedBall
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -906,9 +940,10 @@ theorem addHaar_real_ball_sdiff_closedBall
     measure_ball_lt_top.ne, mu.addHaar_real_ball_of_pos x (hr.trans_lt hrs),
     mu.addHaar_real_closedBall x hr, sub_mul]
 
-/-- The part of the ball `ball y s` outside the ball `ball z s` of the same radius `s > 0` has
-measure at most `((s + dist y z)ⁿ - sⁿ)` times the measure of the unit ball, the measure of the
-shell between the spheres of radii `s` and `s + dist y z` about `z`. Here `n` is the dimension. -/
+/-- The part of the ball {lean}`ball y s` outside the ball {lean}`ball z s` of the same radius
+$`s > 0` has measure at most $`((s + \operatorname{dist} y z)^n - s^n)` times the measure of the
+unit ball, the measure of the shell between the spheres of radii {lean}`s` and {lean}`s + dist y z`
+about {lean}`z`. Here $`n` is the dimension. -/
 theorem addHaar_real_ball_sdiff_ball_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -929,8 +964,8 @@ theorem addHaar_real_ball_sdiff_ball_le
         ring
 
 open scoped Pointwise in
-/-- The measure of `y + r • S`, relative to that of a closed ball of radius `r > 0`, is the measure
-of `S` relative to that of the closed unit ball. -/
+/-- The measure of $`y + r \cdot S`, relative to that of a closed ball of radius $`r > 0`, is the
+measure of {lean}`S` relative to that of the closed unit ball. -/
 theorem addHaar_image_add_smul_div_addHaar_closedBall
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -943,8 +978,8 @@ theorem addHaar_image_add_smul_div_addHaar_closedBall
     abs_of_pos (pow_pos hr _)]
   exact ENNReal.mul_div_mul_left _ _ (by simpa using pow_pos hr _) ENNReal.ofReal_ne_top
 
-/-- A homothety of nonzero ratio `r` pushes an additive Haar measure to its multiple by
-`|r ^ n|⁻¹`, where `n` is the dimension. -/
+/-- A homothety of nonzero ratio {lean}`r` pushes an additive Haar measure to its multiple by
+$`|r^n|^{-1}`, where $`n` is the dimension. -/
 theorem map_addHaar_homothety
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (mu : Measure E) [mu.IsAddHaarMeasure]
@@ -958,8 +993,8 @@ theorem map_addHaar_homothety
     map_addHaar_smul mu hr, Measure.map_smul _ (measurable_const_add _).aemeasurable,
     map_add_left_eq_self]
 
-/-- **Image of an additive Haar measure under an invertible affine map.** The image of `μ` under
-`x ↦ c + A x` is `μ` scaled by the reciprocal absolute determinant `|det A|⁻¹`. -/
+/-- *Image of an additive Haar measure under an invertible affine map.* The image of {lean}`μ` under
+$`x \mapsto c + A x` is {lean}`μ` scaled by the reciprocal absolute determinant $`|\det A|^{-1}`. -/
 theorem map_affine_addHaar_eq_smul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -983,7 +1018,7 @@ end MeasureTheory.Measure
 namespace ContinuousAffineMap
 
 /-- A continuous affine self-map of a finite-dimensional real space preserves an additive Haar
-measure if and only if its linear part has determinant of absolute value `1`. -/
+measure if and only if its linear part has determinant of absolute value $`1`. -/
 theorem measurePreserving_iff_abs_det_eq_one
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (T : E →ᴬ[ℝ] E) :
@@ -1019,17 +1054,19 @@ end ContinuousAffineMap
 
 namespace ContinuousLinearEquiv
 
-/-- A continuous linear equivalence `e` carries the pushforward `μ.map e.symm` back to `μ`, so it
-transports integrals for `μ.map e.symm` to integrals for `μ` without a Jacobian. -/
+/-- A continuous linear equivalence {lean}`e` carries the pushforward {lean}`μ.map e.symm` back to
+{lean}`μ`, so it transports integrals for {lean}`μ.map e.symm` to integrals for {lean}`μ` without a
+Jacobian. -/
 theorem measurePreserving_map_symm {R E F : Type*} [Semiring R] [TopologicalSpace E]
     [AddCommMonoid E] [Module R E] [MeasurableSpace E] [BorelSpace E] [TopologicalSpace F]
     [AddCommMonoid F] [Module R F] [MeasurableSpace F] [BorelSpace F] (e : E ≃L[R] F)
     (μ : Measure F) : MeasurePreserving e (μ.map e.symm) μ := by
   simpa using e.symm.toHomeomorph.toMeasurableEquiv.measurePreserving_symm μ
 
-/-- A continuous linear automorphism `e` of a finite-dimensional real normed space that maps `s`
-into `t` is quasi measure preserving between the restrictions of an additive Haar measure to `s`
-and to `t`. In particular almost-everywhere statements on `t` pull back along `e` to `e ⁻¹' t`. -/
+/-- A continuous linear automorphism {lean}`e` of a finite-dimensional real normed space that maps
+{lean}`s` into {lean}`t` is quasi measure preserving between the restrictions of an additive Haar
+measure to {lean}`s` and to {lean}`t`. In particular almost-everywhere statements on {lean}`t` pull
+back along {lean}`e` to {lean}`e ⁻¹' t`. -/
 theorem quasiMeasurePreserving_restrict
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (e : E ≃L[ℝ] E) (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -1104,7 +1141,7 @@ theorem addHaar_image (f : E ≃ᵃⁱ[ℝ] E) (μ : Measure E) [μ.IsAddHaarMea
 
 open scoped Pointwise in
 /-- An affine isometry self-equivalence of a finite-dimensional real normed space preserves the
-additive Haar measure of every outer parallel set `s + closedBall 0 r`. -/
+additive Haar measure of every outer parallel set {lean}`s + closedBall 0 r`. -/
 @[simp]
 theorem addHaar_image_add_closedBall_zero (f : E ≃ᵃⁱ[ℝ] E) (μ : Measure E) [μ.IsAddHaarMeasure]
     (s : Set E) (r : ℝ) : μ (f '' s + closedBall 0 r) = μ (s + closedBall 0 r) := by
@@ -1112,7 +1149,7 @@ theorem addHaar_image_add_closedBall_zero (f : E ≃ᵃⁱ[ℝ] E) (μ : Measure
 
 open scoped Pointwise in
 /-- An affine isometry self-equivalence of a finite-dimensional real normed space preserves the
-real additive Haar measure of every outer parallel set `s + closedBall 0 r`. -/
+real additive Haar measure of every outer parallel set {lean}`s + closedBall 0 r`. -/
 @[simp]
 theorem addHaar_real_image_add_closedBall_zero (f : E ≃ᵃⁱ[ℝ] E) (μ : Measure E)
     [μ.IsAddHaarMeasure] (s : Set E) (r : ℝ) :
@@ -1135,10 +1172,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [MeasurableSpace G] [BorelSpace G]
 
 variable {ν} in
-/-- Fubini for a null set in a split space: for `e : F ≃L[ℝ] H × G`, if a set `S` is null for an
-additive Haar measure `ν` of `F`, then almost every slice `{y | (t, y) ∈ e S}` of its image is
-null for an additive Haar measure `μG` of `G`, for almost every `t` for an additive Haar measure
-`μH` of `H`. No measurability of `S` is needed. -/
+/-- Fubini for a null set in a split space: for {lean}`e : F ≃L[ℝ] H × G`, if a set {lean}`S` is
+null for an additive Haar measure {lean}`ν` of {lean}`F`, then almost every slice
+$`\{y \mid (t, y) \in e(S)\}` of its image is null for an additive Haar measure {lean}`μG` of
+{lean}`G`, for almost every $`t` for an additive Haar measure {lean}`μH` of {lean}`H`. No
+measurability of {lean}`S` is needed. -/
 theorem ae_prodMk_preimage_image_eq_zero_of_addHaar_eq_zero (μH : Measure H)
     [IsAddHaarMeasure μH] (μG : Measure G) [IsAddHaarMeasure μG] (e : F ≃L[ℝ] H × G) {S : Set F}
     (h : ν S = 0) : ∀ᵐ t ∂μH, μG (Prod.mk t ⁻¹' (e '' S)) = 0 := by
@@ -1149,11 +1187,12 @@ theorem ae_prodMk_preimage_image_eq_zero_of_addHaar_eq_zero (μH : Measure H)
       ν).preimage_null h
   simpa only [Filter.EventuallyEq, Pi.zero_apply] using measure_ae_null_of_prod_null hprod
 
-/-- Fubini for a null-measurable set in a split space: for `e : F ≃L[ℝ] H × G`, a set `S`,
-null-measurable for an additive Haar measure `ν` of `F`, is `ν`-null if and only if almost every
-slice `{y | (t, y) ∈ e S}` of its image is null for an additive Haar measure `μG` of `G`, for
-almost every `t` for an additive Haar measure `μH` of `H`. The forward implication,
-`MeasureTheory.Measure.ae_prodMk_preimage_image_eq_zero_of_addHaar_eq_zero`, holds for every
+/-- Fubini for a null-measurable set in a split space: for {lean}`e : F ≃L[ℝ] H × G`, a set
+{lean}`S`, null-measurable for an additive Haar measure {lean}`ν` of {lean}`F`, is {lean}`ν`-null if
+and only if almost every slice $`\{y \mid (t, y) \in e(S)\}` of its image is null for an additive
+Haar measure {lean}`μG` of {lean}`G`, for almost every $`t` for an additive Haar measure {lean}`μH`
+of {lean}`H`. The forward implication,
+{name}`MeasureTheory.Measure.ae_prodMk_preimage_image_eq_zero_of_addHaar_eq_zero`, holds for every
 set. -/
 theorem addHaar_eq_zero_iff_ae_prodMk_preimage_image_eq_zero (μH : Measure H)
     [IsAddHaarMeasure μH] (μG : Measure G) [IsAddHaarMeasure μG] (e : F ≃L[ℝ] H × G) {S : Set F}
@@ -1175,9 +1214,9 @@ theorem addHaar_eq_zero_iff_ae_prodMk_preimage_image_eq_zero (μH : Measure H)
 
 end Fubini
 
-/-- In a normed vector space over a complete nontrivially normed field `𝕜`, a compact set of
+/-- In a normed vector space over a complete nontrivially normed field {lean}`𝕜`, a compact set of
 nonzero measure for a left-invariant measure finite on compact sets forces the space to be
-finite-dimensional over `𝕜`. -/
+finite-dimensional over {lean}`𝕜`. -/
 theorem finiteDimensional_of_isCompact_measure_ne_zero
     {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
     [MeasurableAdd E] (μ : Measure E) [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ]
@@ -1192,7 +1231,7 @@ end MeasureTheory.Measure
 namespace MeasureTheory
 
 /-- Change of variables for an invertible real linear map on a finite-dimensional real normed space
-with an additive Haar measure `μ`. -/
+with an additive Haar measure {lean}`μ`. -/
 theorem lintegral_comp_linearMap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
     {f : E →ₗ[ℝ] E} (hf : LinearMap.det f ≠ 0) (g : E → ENNReal) :
@@ -1206,10 +1245,10 @@ end MeasureTheory
 
 namespace TauCeti
 
-/-- **Integrals at scale `s`.** A function on a finite-dimensional real space with an additive
-Haar measure, bounded by `K s ^ μ` on the closed ball of radius `s r` about the origin and
-vanishing off it, has `∫ ‖f‖ ≤ K rᵈ |B(0, 1)| s ^ (μ + d)` with `d` the dimension: the ball has
-measure `(s r)ᵈ |B(0, 1)|`. -/
+/-- *Integrals at scale {lean}`s`.* A function on a finite-dimensional real space with an additive
+Haar measure, bounded by $`K s^{\mu}` on the closed ball of radius $`s r` about the origin and
+vanishing off it, has $`\int \|f\| \le K r^d |B(0, 1)| s^{\mu + d}` with $`d` the dimension: the
+ball has measure $`(s r)^d |B(0, 1)|`. -/
 theorem integral_norm_le_mul_rpow_add_of_eq_zero_off_closedBall {X E : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [MeasurableSpace X]
     [BorelSpace X] {mu : Measure X} [mu.IsAddHaarMeasure] [SeminormedAddCommGroup E] {f : X → E}
@@ -1222,8 +1261,8 @@ theorem integral_norm_le_mul_rpow_add_of_eq_zero_off_closedBall {X E : Type*}
   ring
 
 open scoped ENNReal in
-/-- The superlevel sets `{y | t ≤ ρ ‖y‖}` of a radially decreasing weight are closed under passing
-to vectors of smaller norm. -/
+/-- The superlevel sets $`\{y \mid t \le \rho(\|y\|)\}` of a radially decreasing weight are closed
+under passing to vectors of smaller norm. -/
 theorem mem_superlevel_of_norm_le {E : Type*} [SeminormedAddGroup E] {ρ : ℝ → ℝ≥0∞}
     (hρ : AntitoneOn ρ (Set.Ici 0)) (t : ℝ) :
     ∀ y ∈ {y : E | ENNReal.ofReal t ≤ ρ ‖y‖}, ∀ z, ‖z‖ ≤ ‖y‖ →
@@ -1247,7 +1286,7 @@ theorem bddAbove_norm_image_of_measure_ne_top {E : Type*} [NormedAddCommGroup E]
   exact hμA (by rw [huniv, measure_univ_of_isAddLeftInvariant])
 
 /-- For an additive Haar measure, a set that is closed under passing to vectors of smaller norm
-and has bounded norms is almost everywhere equal to an open ball about `0`. -/
+and has bounded norms is almost everywhere equal to an open ball about $`0`. -/
 theorem exists_ae_eq_ball_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
     [μ.IsAddHaarMeasure] {A : Set E} (hA : ∀ y ∈ A, ∀ z, ‖z‖ ≤ ‖y‖ → z ∈ A)
@@ -1277,10 +1316,10 @@ section Rescale
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Integrals of functions of the rescaled coordinate `Ψ y = t⁻¹ • L (y - x)` are integrals over
-the target scaled by `c |t| ^ n`, when `L` carries the measure `μ` to `c` times a Haar measure `ν`
-of the target (here `n` is the dimension of the target). The integrand may take values in any
-real normed space. -/
+/-- Integrals of functions of the rescaled coordinate $`\Psi y = t^{-1} \cdot L (y - x)` are
+integrals over the target scaled by $`c |t|^n`, when {lean}`L` carries the measure {lean}`μ` to
+{lean}`c` times a Haar measure {lean}`ν` of the target (here $`n` is the dimension of the target).
+The integrand may take values in any real normed space. -/
 theorem integral_comp_rescale_eq [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace F] [BorelSpace F] {μ : Measure E} {ν : Measure F} [ν.IsAddHaarMeasure]
     {c : NNReal} {t : ℝ} (L : E ≃L[ℝ] F) (hmap : Measure.map L μ = c • ν) (x : E) {Ψ : E → F}
@@ -1298,9 +1337,9 @@ theorem integral_comp_rescale_eq [FiniteDimensional ℝ F] [MeasurableSpace E] [
     _ = ((c : ℝ) * |t| ^ finrank ℝ F) • ∫ z, k z ∂ν := by
         rw [Measure.integral_comp_inv_smul, smul_smul, abs_pow]
 
-/-- The unscaled case `t = 1` of `integral_comp_rescale_eq`: integrals of functions of the
-coordinate `L (y - x)` are integrals over the target scaled by `c`, when `L` carries the measure
-`μ` to `c` times a Haar measure `ν` of the target. -/
+/-- The unscaled case $`t = 1` of {name}`integral_comp_rescale_eq`: integrals of functions of the
+coordinate $`L(y - x)` are integrals over the target scaled by {lean}`c`, when {lean}`L` carries the
+measure {lean}`μ` to {lean}`c` times a Haar measure {lean}`ν` of the target. -/
 theorem integral_comp_apply_sub_eq [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace F] [BorelSpace F] {μ : Measure E} {ν : Measure F} [ν.IsAddHaarMeasure]
     {c : NNReal} (L : E ≃L[ℝ] F) (hmap : Measure.map L μ = c • ν) (x : E) (k : F → G) :
@@ -1308,8 +1347,8 @@ theorem integral_comp_apply_sub_eq [FiniteDimensional ℝ F] [MeasurableSpace E]
   simpa using integral_comp_rescale_eq (t := 1) L hmap x rfl k
 
 open scoped Pointwise in
-/-- Rescaling a set `s` of positive finite measure by the inverse of the `n`-th root of its
-measure, where `n ≠ 0` is the dimension, gives a set of measure one. -/
+/-- Rescaling a set {lean}`s` of positive finite measure by the inverse of the $`n`-th root of its
+measure, where $`n \ne 0` is the dimension, gives a set of measure one. -/
 theorem addHaar_inv_measureReal_rpow_smul_eq_one [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure] {s : Set E} (hn : finrank ℝ E ≠ 0)
     (hs : 0 < μ.real s) :

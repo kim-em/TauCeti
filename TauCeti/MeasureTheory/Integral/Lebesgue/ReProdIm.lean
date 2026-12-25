@@ -16,46 +16,54 @@ import TauCeti.Analysis.Complex.ReProdIm
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lebesgue integrals over horizontal bands in `ℂ`
+# Lebesgue integrals over horizontal bands in $`\mathbb{C}`
 
 On a punctured Riemann surface with cylindrical ends, a map on an end is read in the coordinate
-`z = s + i t` with `s` along the end and `t` the circle coordinate, so it is a function on `ℂ`
-that is periodic in the direction `I`. This file collects the facts about Lebesgue
-integrals over the sets `s ×ℂ t = {z | z.re ∈ s ∧ z.im ∈ t}` that are needed to work with such
-periodic functions on half-strips.
+$`z = s + i t` with $`s` along the end and $`t` the circle coordinate, so it is a function on
+$`\mathbb{C}` that is periodic in the direction $`I`. This file collects the facts about Lebesgue
+integrals over the sets {forward_lean}`s ×ℂ t = {z | z.re ∈ s ∧ z.im ∈ t}` that are needed to work
+with such periodic functions on half-strips.
 
-* For a function periodic under `z ↦ z + I`, translating the band `t` vertically by an integer
-  does not change the integral (`Function.Periodic.setLIntegral_reProdIm_preimage_add_intCast`),
-  so its integral over a band of `k` periods is `k` times its integral over one period
-  (`Function.Periodic.setLIntegral_reProdIm_Ico_intCast_add_natCast`). The same holds on
-  `ℝ × ℝ` for a function periodic under `z ↦ z + (0, 1)`
-  (`Function.Periodic.setLIntegral_prod_Ico_intCast_add_natCast`), so its integral over `s × t`
-  for `t` inside `k` periods is at most `k` times its integral over `s × [0, 1]`
-  (`Function.Periodic.setLIntegral_prod_le_natCast_mul_of_subset_Ico`). A disc of radius at most
-  `1/2` lies in two periods, so the integral over it is at most twice the integral over one period
-  of the vertical strip of the same width
-  (`Function.Periodic.setLIntegral_ball_le_two_mul_setLIntegral_reProdIm_Ioo`), and the same holds
-  for the Bochner integral of a nonnegative real function
-  (`Function.Periodic.setIntegral_ball_le_two_mul`).
-* If the integral over the half-strip `(a, ∞) ×ℂ t` is finite, then the integrals over the
-  half-strips `(R, ∞) ×ℂ t` tend to zero as `R → ∞`
-  (`TauCeti.tendsto_setLIntegral_reProdIm_Ioi_atTop`). This is the strip lemma
-  `TauCeti.tendsto_setLIntegral_of_eventually_subset` transported along `ℂ ≃ ℝ × ℝ`. For the
-  energy density of a map on a cylindrical end, it says that a finite-energy end carries less and
-  less energy far out.
-* Reading `w ∈ ℂ` as `(w.re + c, w.im) ∈ ℝ × ℝ` (`TauCeti.translateChart`) preserves Lebesgue
-  measure (`TauCeti.measurePreserving_translateChart`), so the integral over
-  `((· + c) ⁻¹' s) ×ℂ t` of `g (w.re + c, w.im)` is the integral of `g` over `s ×ˢ t`
-  (`TauCeti.setLIntegral_reProdIm_comp_add`). For the windows of the cylinder used by interior
-  estimates, the rectangle `[-1, 1] × [0, 1]` reads the window `[c - 1, c + 1] × [0, 1]`
-  (`TauCeti.setLIntegral_reProdIm_Icc_comp_add`), and for `g` of period one in `t` the integral
-  over the rectangle `(-2, 2) × (-1, 2)` is at most three times that over the window
-  `(c - 2, c + 2) × [0, 1]` (`TauCeti.setLIntegral_reProdIm_Ioo_comp_add_le`).
-* **Tonelli on a band.** If `∫_s f(x + iy) dx ≤ C` for every `y ∈ t`, then the integral of `f`
-  over `s ×ℂ t` is at most `volume t * C` (`TauCeti.setLIntegral_reProdIm_le`). No measurability
-  is assumed.
+* For a function periodic under $`z \mapsto z + I`, translating the band $`t` vertically by an
+  integer does not change the integral
+  ({forward}`Function.Periodic.setLIntegral_reProdIm_preimage_add_intCast`), so its integral over a
+  band of $`k` periods is $`k` times its integral over one period
+  ({forward}`Function.Periodic.setLIntegral_reProdIm_Ico_intCast_add_natCast`). The same holds on
+  $`\mathbb{R} \times \mathbb{R}` for a function periodic under $`z \mapsto z + (0, 1)`
+  ({forward}`Function.Periodic.setLIntegral_prod_Ico_intCast_add_natCast`), so its integral over
+  $`s \times t` for $`t` inside $`k` periods is at most $`k` times its integral over
+  $`s \times [0, 1]` ({forward}`Function.Periodic.setLIntegral_prod_le_natCast_mul_of_subset_Ico`).
+  A disc of radius at most $`1/2` lies in two periods, so the integral over it is at most twice the
+  integral over one period of the vertical strip of the same width
+  ({forward}`Function.Periodic.setLIntegral_ball_le_two_mul_setLIntegral_reProdIm_Ioo`), and the
+  same holds for the Bochner integral of a nonnegative real function
+  ({forward}`Function.Periodic.setIntegral_ball_le_two_mul`).
+* If the integral over the half-strip $`(a, \infty) \times\mathbb{C} t` is finite, then the
+  integrals over the half-strips $`(R, \infty) \times\mathbb{C} t` tend to zero as $`R \to \infty`
+  ({forward}`TauCeti.tendsto_setLIntegral_reProdIm_Ioi_atTop`). This is the strip lemma
+  {name}`TauCeti.tendsto_setLIntegral_of_eventually_subset` transported along
+  $`\mathbb{C} \simeq \mathbb{R} \times \mathbb{R}`. For the energy density of a map on a
+  cylindrical end, it says that a finite-energy end carries less and less energy far out.
+* Reading $`w \in \mathbb{C}` as
+  $`(\operatorname{re}(w) + c, \operatorname{im}(w)) \in \mathbb{R} \times \mathbb{R}`
+  ({name}`TauCeti.translateChart`) preserves Lebesgue measure
+  ({forward}`TauCeti.measurePreserving_translateChart`), so the integral over
+  {forward_lean}`((· + c) ⁻¹' s) ×ℂ t` of $`g(\operatorname{re}(w) + c, \operatorname{im}(w))` is
+  the integral of $`g` over {forward_lean}`s ×ˢ t`
+  ({forward}`TauCeti.setLIntegral_reProdIm_comp_add`). For the windows of the cylinder used by
+  interior estimates, the rectangle $`[-1, 1] \times [0, 1]` reads the window
+  $`[c - 1, c + 1] \times [0, 1]` ({forward}`TauCeti.setLIntegral_reProdIm_Icc_comp_add`), and for
+  $`g` of period one in $`t` the integral over the rectangle $`(-2, 2) \times (-1, 2)` is at most
+  three times that over the window $`(c - 2, c + 2) \times [0, 1]`
+  ({forward}`TauCeti.setLIntegral_reProdIm_Ioo_comp_add_le`).
+* *Tonelli on a band.* If $`\int_s f(x + iy) dx \le C` for every $`y \in t`, then the integral of
+  $`f` over $`s \times\mathbb{C} t` is at most $`\operatorname{volume}(t) \cdot C`
+  ({forward}`TauCeti.setLIntegral_reProdIm_le`). No measurability is assumed.
 -/
 
 public section
@@ -67,8 +75,8 @@ namespace Function.Periodic
 
 variable {f : ℂ → ℝ≥0∞}
 
-/-- For a function periodic under `z ↦ z + I`, translating the band `t` by an integer does not
-change its integral over `s ×ℂ t`. -/
+/-- For a function periodic under $`z \mapsto z + I`, translating the band {lean}`t` by an integer
+does not change its integral over $`s \times\mathbb{C} t`. -/
 theorem setLIntegral_reProdIm_preimage_add_intCast (hf : Periodic f I) (s t : Set ℝ) (n : ℤ) :
     ∫⁻ z in s ×ℂ ((· + (n : ℝ)) ⁻¹' t), f z = ∫⁻ z in s ×ℂ t, f z := by
   have hpre : (· + (n : ℂ) * I) ⁻¹' (s ×ℂ t) = s ×ℂ ((· + (n : ℝ)) ⁻¹' t) := by
@@ -78,8 +86,9 @@ theorem setLIntegral_reProdIm_preimage_add_intCast (hf : Periodic f I) (s t : Se
     (measurableEmbedding_addRight _) f (s ×ℂ t)]
   simp_rw [hf.int_mul n _]
 
-/-- For a function periodic under `z ↦ z + I`, its integral over `k` consecutive periods
-`s ×ℂ [n, n + k)` is `k` times its integral over the period `s ×ℂ [0, 1)`. -/
+/-- For a function periodic under $`z \mapsto z + I`, its integral over {lean}`k` consecutive
+periods $`s \times\mathbb{C} [n, n + k)` is {lean}`k` times its integral over the period
+$`s \times\mathbb{C} [0, 1)`. -/
 theorem setLIntegral_reProdIm_Ico_intCast_add_natCast (hf : Periodic f I) {s : Set ℝ}
     (hs : MeasurableSet s) (n : ℤ) (k : ℕ) :
     ∫⁻ z in s ×ℂ Ico (n : ℝ) (n + k), f z = k * ∫⁻ z in s ×ℂ Ico 0 1, f z := by
@@ -106,9 +115,11 @@ theorem setLIntegral_reProdIm_Ico_intCast_add_natCast (hf : Periodic f I) {s : S
     push_cast
     ring
 
-/-- For a function on `ℝ × ℝ` periodic under `z ↦ z + (0, 1)`, its integral over `k` consecutive
-periods `s × [n, n + k)` is `k` times its integral over the period `s × [0, 1)`. This is
-`Function.Periodic.setLIntegral_reProdIm_Ico_intCast_add_natCast` read through `ℂ ≃ ℝ × ℝ`. -/
+/-- For a function on $`\mathbb{R} \times \mathbb{R}` periodic under $`z \mapsto z + (0, 1)`, its
+integral over {lean}`k` consecutive periods $`s \times [n, n + k)` is {lean}`k` times its integral
+over the period $`s \times [0, 1)`. This is
+{name}`Function.Periodic.setLIntegral_reProdIm_Ico_intCast_add_natCast` read through
+$`\mathbb{C} \simeq \mathbb{R} \times \mathbb{R}`. -/
 theorem setLIntegral_prod_Ico_intCast_add_natCast {g : ℝ × ℝ → ℝ≥0∞}
     (hg : Periodic g ((0 : ℝ), (1 : ℝ))) {s : Set ℝ} (hs : MeasurableSet s) (n : ℤ) (k : ℕ) :
     ∫⁻ z in s ×ˢ Ico (n : ℝ) (n + k), g z = k * ∫⁻ z in s ×ˢ Ico 0 1, g z := by
@@ -122,9 +133,9 @@ theorem setLIntegral_prod_Ico_intCast_add_natCast {g : ℝ × ℝ → ℝ≥0∞
       hg (measurableEquivRealProd w)
   rw [h, h, hgI.setLIntegral_reProdIm_Ico_intCast_add_natCast hs]
 
-/-- For a function on `ℝ × ℝ` periodic under `z ↦ z + (0, 1)`, its integral over `s × t` for a
-set `t` inside `k` consecutive periods `[n, n + k)` is at most `k` times its integral over the
-period `s × [0, 1]`. -/
+/-- For a function on $`\mathbb{R} \times \mathbb{R}` periodic under $`z \mapsto z + (0, 1)`, its
+integral over $`s \times t` for a set {lean}`t` inside {lean}`k` consecutive periods $`[n, n + k)`
+is at most {lean}`k` times its integral over the period $`s \times [0, 1]`. -/
 theorem setLIntegral_prod_le_natCast_mul_of_subset_Ico {g : ℝ × ℝ → ℝ≥0∞}
     (hg : Periodic g ((0 : ℝ), (1 : ℝ))) {s t : Set ℝ} (hs : MeasurableSet s) {n : ℤ} {k : ℕ}
     (ht : t ⊆ Ico (n : ℝ) (n + k)) :
@@ -136,9 +147,10 @@ theorem setLIntegral_prod_le_natCast_mul_of_subset_Ico {g : ℝ × ℝ → ℝ�
         gcongr
         exact Ico_subset_Icc_self
 
-/-- For a function periodic under `z ↦ z + I`, its integral over a disc of radius `r ≤ 1/2` about
-`z₀` is at most twice its integral over one period `(z₀.re - r, z₀.re + r) ×ℂ [0, 1]` of the
-vertical strip of the same width as the disc. -/
+/-- For a function periodic under $`z \mapsto z + I`, its integral over a disc of radius
+$`r \le 1/2` about {lean}`z₀` is at most twice its integral over one period
+{lean}`Ioo (z₀.re - r) (z₀.re + r) ×ℂ Icc 0 1` of the vertical strip of the same width as the disc.
+-/
 theorem setLIntegral_ball_le_two_mul_setLIntegral_reProdIm_Ioo (hf : Periodic f I) (z₀ : ℂ)
     {r : ℝ} (hr : r ≤ 1 / 2) :
     ∫⁻ y in ball z₀ r, f y ≤ 2 * ∫⁻ y in Ioo (z₀.re - r) (z₀.re + r) ×ℂ Icc 0 1, f y := by
@@ -165,9 +177,10 @@ theorem setLIntegral_ball_le_two_mul_setLIntegral_reProdIm_Ioo (hf : Periodic f 
         gcongr
         exact reProdIm_subset_iff.2 (prod_mono le_rfl Ico_subset_Icc_self)
 
-/-- For a nonnegative real function periodic under `z ↦ z + I`, if its integral over one period
-`s ×ℂ [0, 1]` of a set `s` of real parts containing `(z₀.re - r, z₀.re + r)` is at most `ε`, then
-its integral over the disc of radius `r ≤ 1/2` about `z₀` is at most `2 ε`. -/
+/-- For a nonnegative real function periodic under $`z \mapsto z + I`, if its integral over one
+period $`s \times\mathbb{C} [0, 1]` of a set {lean}`s` of real parts containing
+{lean}`(z₀.re - r, z₀.re + r)` is at most {lean}`ε`, then its integral over the disc of radius
+$`r \le 1/2` about {lean}`z₀` is at most $`2 \varepsilon`. -/
 theorem setIntegral_ball_le_two_mul {g : ℂ → ℝ} (hg : Periodic g I) (hg0 : ∀ y, 0 ≤ g y)
     {z₀ : ℂ} {r ε : ℝ} {s : Set ℝ} (hr : r ≤ 1 / 2) (hs : Ioo (z₀.re - r) (z₀.re + r) ⊆ s)
     (hε : 0 ≤ ε) (hm : AEStronglyMeasurable g (volume.restrict (ball z₀ r)))
@@ -192,7 +205,7 @@ namespace TauCeti
 
 variable {f : ℂ → ℝ≥0∞}
 
-/-- The translated chart `w ↦ (w.re + c, w.im)` preserves Lebesgue measure. -/
+/-- The translated chart {lean}`fun w : ℂ => (w.re + c, w.im)` preserves Lebesgue measure. -/
 theorem measurePreserving_translateChart (c : ℝ) :
     MeasurePreserving (translateChart c) volume volume := by
   have hφ : (translateChart c : ℂ → ℝ × ℝ) = (· + ((c, 0) : ℝ × ℝ)) ∘ equivRealProdCLM :=
@@ -201,8 +214,10 @@ theorem measurePreserving_translateChart (c : ℝ) :
   exact (measurePreserving_add_right volume ((c, 0) : ℝ × ℝ)).comp
     Complex.measurePreserving_equivRealProdCLM
 
-/-- **Reading `ℂ` as `ℝ × ℝ` after a horizontal translation by `c`.** The integral over
-`((· + c) ⁻¹' s) ×ℂ t` of `g (w.re + c, w.im)` is the integral of `g` over `s ×ˢ t`. -/
+/-- *Reading $`\mathbb{C}` as $`\mathbb{R} \times \mathbb{R}` after a horizontal translation by
+{lean}`c`.* The integral over {lean}`((· + c) ⁻¹' s) ×ℂ t` of
+$`g(\operatorname{re}(w) + c, \operatorname{im}(w))` is the integral of {lean}`g` over
+{lean}`s ×ˢ t`. -/
 theorem setLIntegral_reProdIm_comp_add (g : ℝ × ℝ → ℝ≥0∞) (c : ℝ) (s t : Set ℝ) :
     ∫⁻ w in ((· + c) ⁻¹' s) ×ℂ t, g (w.re + c, w.im) = ∫⁻ z in s ×ˢ t, g z := by
   have hpre : translateChart c ⁻¹' (s ×ˢ t) = ((· + c) ⁻¹' s) ×ℂ t := by
@@ -212,17 +227,18 @@ theorem setLIntegral_reProdIm_comp_add (g : ℝ × ℝ → ℝ≥0∞) (c : ℝ)
     (translateChart c).measurableEmbedding g (s ×ˢ t)]
   simp only [translateChart_apply]
 
-/-- The integral over the rectangle `[-1, 1] × [0, 1]` of `ℂ` of `g (w.re + c, w.im)` is the
-integral of `g` over the window `[c - 1, c + 1] × [0, 1]` of the strip. -/
+/-- The integral over the rectangle $`[-1, 1] \times [0, 1]` of $`\mathbb{C}` of
+$`g(\operatorname{re}(w) + c, \operatorname{im}(w))` is the integral of {lean}`g` over the window
+$`[c - 1, c + 1] \times [0, 1]` of the strip. -/
 theorem setLIntegral_reProdIm_Icc_comp_add (g : ℝ × ℝ → ℝ≥0∞) (c : ℝ) :
     ∫⁻ w in Icc (-1) 1 ×ℂ Icc 0 1, g (w.re + c, w.im) =
       ∫⁻ z in Icc (c - 1) (c + 1) ×ˢ Icc 0 1, g z := by
   have h := setLIntegral_reProdIm_comp_add g c (Icc (c - 1) (c + 1)) (Icc 0 1)
   rwa [preimage_add_const_Icc, sub_sub_cancel_left, add_sub_cancel_left] at h
 
-/-- For `g` of period one in `t`, the integral over the rectangle `(-2, 2) × (-1, 2)` of `ℂ` of
-`g (w.re + c, w.im)` is at most three times the integral of `g` over the window
-`(c - 2, c + 2) × [0, 1]` of the strip. -/
+/-- For {lean}`g` of period one in $`t`, the integral over the rectangle $`(-2, 2) \times (-1, 2)`
+of $`\mathbb{C}` of $`g(\operatorname{re}(w) + c, \operatorname{im}(w))` is at most three times the
+integral of {lean}`g` over the window $`(c - 2, c + 2) \times [0, 1]` of the strip. -/
 theorem setLIntegral_reProdIm_Ioo_comp_add_le {g : ℝ × ℝ → ℝ≥0∞}
     (hg : ∀ s t, g (s, t + 1) = g (s, t)) (c : ℝ) :
     ∫⁻ w in Ioo (-2) 2 ×ℂ Ioo (-1) 2, g (w.re + c, w.im) ≤
@@ -239,9 +255,10 @@ theorem setLIntegral_reProdIm_Ioo_comp_add_le {g : ℝ × ℝ → ℝ≥0∞}
     hsub).trans_eq ?_)
   norm_num
 
-/-- **Integrals over far-out half-strips tend to zero.** If the integral of `f` over the
-half-strip `(a, ∞) ×ℂ t` is finite, then its integral over `(R, ∞) ×ℂ t` tends to zero as
-`R → ∞`. No measurability of `f` or `t` is assumed. -/
+/-- *Integrals over far-out half-strips tend to zero.* If the integral of {lean}`f` over the
+half-strip $`(a, \infty) \times\mathbb{C} t` is finite, then its integral over
+$`(R, \infty) \times\mathbb{C} t` tends to zero as $`R \to \infty`. No measurability of {lean}`f` or
+{lean}`t` is assumed. -/
 theorem tendsto_setLIntegral_reProdIm_Ioi_atTop {t : Set ℝ} {a : ℝ}
     (hf : ∫⁻ z in Ioi a ×ℂ t, f z ≠ ∞) :
     Tendsto (fun R ↦ ∫⁻ z in Ioi R ×ℂ t, f z) atTop (𝓝 0) := by
@@ -258,9 +275,9 @@ theorem tendsto_setLIntegral_reProdIm_Ioi_atTop {t : Set ℝ} {a : ℝ}
   exact ⟨⟨(le_max_left _ _).trans_lt h₁, hp.2⟩,
     ((le_max_right _ _).trans h₁.le).trans (le_abs_self _)⟩
 
-/-- **Tonelli on a band.** If `∫_s f(x + iy) dx ≤ C` for every `y ∈ t`, then the integral of `f`
-over the band `s ×ℂ t` is at most `volume t * C`. No measurability of `f`, `s` or `t` is
-assumed. -/
+/-- *Tonelli on a band.* If $`\int_s f(x + iy) dx \le C` for every $`y \in t`, then the integral of
+{lean}`f` over the band $`s \times\mathbb{C} t` is at most {lean}`volume t * C`. No measurability of
+{lean}`f`, {lean}`s` or {lean}`t` is assumed. -/
 theorem setLIntegral_reProdIm_le {s t : Set ℝ} {C : ℝ≥0∞}
     (hC : ∀ y ∈ t, ∫⁻ x in s, f (x + y * I) ≤ C) :
     ∫⁻ z in s ×ℂ t, f z ≤ volume t * C := by

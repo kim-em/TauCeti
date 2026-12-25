@@ -7,36 +7,41 @@ module
 
 public import TauCeti.MeasureTheory.Integral.MaximalFunction.Doubling.Basic
 import TauCeti.MeasureTheory.Integral.MaximalFunction.Uncentered.StrongType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong type bound of the maximal function for doubling measures
 
-Let `μ` be a doubling measure with constant `D` (`TauCeti.IsDoubling`) on a pseudometric space
-with measurable open sets. The
-uncentred maximal function `M_u f` (`TauCeti.uncenteredMaximalFunction`) is bounded on `Lᵖ` for
-`1 < p ≤ ∞`:
+Let $`\mu` be a doubling measure with constant $`D` ({name}`TauCeti.IsDoubling`) on a pseudometric
+space with measurable open sets. The uncentred maximal function $`M_u f`
+({name}`TauCeti.uncenteredMaximalFunction`) is bounded on $`L^p` for $`1 < p \le \infty`:
 
-`‖M_u f‖_p ≤ D ^ (2 / p) p / (p - 1) ‖f‖_p` for `1 < p < ∞`, and `‖M_u f‖_∞ ≤ ‖f‖_∞`.
+$`\|M_u f\|_p \le D^{2 / p} p / (p - 1) \|f\|_p` for $`1 < p < \infty`, and
+$`\|M_u f\|_{\infty} \le \|f\|_{\infty}`.
 
-If `D = 0`, then `M_u f = 0` everywhere. For `D > 0` and finite `p`, we interpolate using
-`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`, between the weak type `(1, 1)` bound
-`t μ({M_u f > t}) ≤ D² ‖f‖₁` (`TauCeti.mul_meas_lt_uncenteredMaximalFunction_le`) and the bound
-`M_u f ≤ ‖f‖_∞`. No hypothesis is needed on `f`, and none on `μ` beyond doubling.
+If $`D = 0`, then $`M_u f = 0` everywhere. For $`D > 0` and finite $`p`, we interpolate using
+{name}`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`, between the weak type $`(1, 1)`
+bound $`t \, \mu(\{M_u f > t\}) \le D^2 \|f\|_1`
+({name}`TauCeti.mul_meas_lt_uncenteredMaximalFunction_le`) and the bound
+$`M_u f \le \|f\|_{\infty}`. No hypothesis is needed on $`f`, and none on $`\mu` beyond doubling.
 
 ## Main results
 
-* `TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_isDoubling`: the strong type bound with the
-  explicit constant `D ^ (2 / p) p / (p - 1)`, for `1 < p < ∞`.
-* `TauCeti.exists_eLpNorm_uncenteredMaximalFunction_le`: for `1 < p ≤ ∞` and every `D`, a constant
-  `C(D, p)` bounding `M_u` on `Lᵖ` uniformly over all locally finite, open-positive doubling
-  measures with constant `D` on metric Borel spaces (in a fixed universe). For finite `p` the
-  previous theorem gives the same constant without local finiteness and open positivity.
+* {forward}`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_isDoubling`: the strong type bound with
+  the explicit constant $`D^{2 / p} p / (p - 1)`, for $`1 < p < \infty`.
+* {forward}`TauCeti.exists_eLpNorm_uncenteredMaximalFunction_le`: for $`1 < p \le \infty` and every
+  $`D`, a constant $`C(D, p)` bounding $`M_u` on $`L^p` uniformly over all locally finite,
+  open-positive doubling measures with constant $`D` on metric Borel spaces (in a fixed universe).
+  For finite $`p` the previous theorem gives the same constant without local finiteness and open
+  positivity.
 
 ## References
 
 * R. R. Coifman and G. Weiss, *Analyse harmonique non-commutative sur certains espaces
   homogènes*, Lecture Notes in Math. 242, Springer, 1971, Chapter III, Théorème 2.4.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Springer GTM 250, 2014, §1.4.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Springer GTM 250, 2014, §1.4.
 -/
 
 public section
@@ -52,13 +57,13 @@ variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X
 
 variable [TopologicalSpace F] [ContinuousENorm F] [OpensMeasurableSpace X]
 
-/-- **The strong type bound of the uncentred maximal function for doubling measures.** For a
-doubling measure `μ` with constant `D` on a pseudometric space with measurable open sets and
-for `1 < p < ∞`,
+/-- *The strong type bound of the uncentred maximal function for doubling measures.* For a doubling
+measure {lean}`μ` with constant {lean}`D` on a pseudometric space with measurable open sets and for
+$`1 < p < \infty`,
 
-`‖M_u f‖_p ≤ D ^ (2 / p) p / (p - 1) ‖f‖_p`.
+$`\|M_u f\|_p \le D^{2 / p} p / (p - 1) \|f\|_p`.
 
-No hypothesis is needed on `f`. -/
+No hypothesis is needed on {lean}`f`. -/
 theorem eLpNorm_uncenteredMaximalFunction_le_of_isDoubling (hD : IsDoubling μ D) (f : X → F)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     eLpNorm (uncenteredMaximalFunction μ f) p μ ≤
@@ -72,12 +77,13 @@ theorem eLpNorm_uncenteredMaximalFunction_le_of_isDoubling (hD : IsDoubling μ D
       mul_one_div]
   · simpa using mul_meas_lt_uncenteredMaximalFunction_le hD g c
 
-/-- **The strong type bound with a uniform constant**, for `1 < p ≤ ∞`: for every `D` there is a
-constant `C(D, p)` with `‖M_u f‖_p ≤ C(D, p) ‖f‖_p` for every locally finite, open-positive doubling
-measure with constant `D` on a metric Borel space (in a fixed universe) and every complex-valued
-`f ∈ Lᵖ`. For `p < ∞` see `TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_isDoubling`, which gives
-an explicit constant and needs neither local finiteness nor open positivity. For `p = ∞` the bound
-holds with constant `1`, by `TauCeti.eLpNorm_top_uncenteredMaximalFunction_le`. -/
+/-- *The strong type bound with a uniform constant*, for $`1 < p \le \infty`: for every {lean}`D`
+there is a constant $`C(D, p)` with $`\|M_u f\|_p \le C(D, p) \|f\|_p` for every locally finite,
+open-positive doubling measure with constant {lean}`D` on a metric Borel space (in a fixed universe)
+and every complex-valued $`f \in L^p`. For $`p < \infty` see
+{name}`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_isDoubling`, which gives an explicit constant
+and needs neither local finiteness nor open positivity. For $`p = \infty` the bound holds with
+constant $`1`, by {name}`TauCeti.eLpNorm_top_uncenteredMaximalFunction_le`. -/
 theorem exists_eLpNorm_uncenteredMaximalFunction_le (D : ℝ≥0) {p : ℝ≥0∞} (hp : 1 < p) :
     ∃ C : ℝ≥0, ∀ {X : Type u} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
       {μ : Measure X} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure],

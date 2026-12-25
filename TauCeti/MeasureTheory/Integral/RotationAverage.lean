@@ -13,37 +13,42 @@ import TauCeti.MeasureTheory.Function.Lp.UnitAddCircle
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.RiemannSums
 import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.Probability.Ergodic.BirkhoffLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotation averages on the circle
 
-We read the circle `ℝ / ℤ` in the chart `[0, 1)`, with Lebesgue measure restricted to `[0, 1)`.
-For `m : ℕ` the rotation average `TauCeti.rotationAverage m u` of a function `u : ℝ → E`
-averages the `m` translates of `u` by the multiples of `1 / m`, reduced modulo one:
-`t ↦ m⁻¹ • ∑_{j < m} u (fract (t + j / m))`. On `[0, 1)` this is the Birkhoff average of `u` of
-length `m` under the rotation `t ↦ fract (t + 1 / m)`
-(`TauCeti.rotationAverage_eq_birkhoffAverage`), and every point of `[0, 1)` has period `m` under
-this rotation (`TauCeti.isPeriodicPt_fract_add_inv`). Jessen's theorem states that these averages
-converge to the mean of `u`. This file proves the convergence in `Lᵖ` for finite `p`, which holds
-along every sequence of orders tending to infinity. Almost everywhere convergence along
-successively divisible orders, where the averages are conditional expectations onto the sets
-invariant under the corresponding rotations, is proved in
-`TauCeti.Probability.Martingale.Convergence.Jessen`.
+We read the circle $`\mathbb{R} / \mathbb{Z}` in the chart $`[0, 1)`, with Lebesgue measure
+restricted to $`[0, 1)`. For $`m : \mathbb{N}` the rotation average
+$`\operatorname{rotationAverage}(m, u)` of a function $`u : \mathbb{R} \to E` averages the $`m`
+translates of $`u` by the multiples of $`1 / m`, reduced modulo one:
+$`t \mapsto m^{-1} \sum_{j < m} u(\operatorname{fract}(t + j / m))`. On $`[0, 1)` this is the
+Birkhoff average of $`u` of length $`m` under the rotation
+$`t \mapsto \operatorname{fract}(t + 1 / m)`
+({forward}`TauCeti.rotationAverage_eq_birkhoffAverage`), and every point of $`[0, 1)` has period
+$`m` under this rotation ({forward}`TauCeti.isPeriodicPt_fract_add_inv`). Jessen's theorem states
+that these averages converge to the mean of $`u`. This file proves the convergence in $`L^p` for
+finite $`p`, which holds along every sequence of orders tending to infinity. Almost everywhere
+convergence along successively divisible orders, where the averages are conditional expectations
+onto the sets invariant under the corresponding rotations, is proved in
+{module -checked}`TauCeti.Probability.Martingale.Convergence.Jessen`.
 
 The main results are:
 
-* `TauCeti.eLpNorm_rotationAverage_le`: every rotation average is a contraction on `Lᵖ` for
-  `1 ≤ p ≤ ∞`, Banach-valued; `TauCeti.rotationAverage_const` shows the bound is attained by
-  every constant function when `m ≠ 0`.
-* `Function.Periodic.tendstoUniformly_rotationAverage`: for a continuous function of period
+* {forward}`TauCeti.eLpNorm_rotationAverage_le`: every rotation average is a contraction on $`L^p`
+  for $`1 \le p \le \infty`, Banach-valued; {forward}`TauCeti.rotationAverage_const` shows the bound
+  is attained by every constant function when $`m \ne 0`.
+* {forward}`Function.Periodic.tendstoUniformly_rotationAverage`: for a continuous function of period
   one the rotation averages are Riemann sums and converge uniformly to its integral over a period.
-* `TauCeti.tendsto_eLpNorm_rotationAverage_sub_integral`: for `1 ≤ p < ∞` and every
-  `u ∈ Lᵖ([0, 1); E)` the rotation averages converge to the mean of `u` in `Lᵖ` as the order
+* {forward}`TauCeti.tendsto_eLpNorm_rotationAverage_sub_integral`: for $`1 \le p < \infty` and every
+  $`u \in L^p([0, 1); E)` the rotation averages converge to the mean of $`u` in $`L^p` as the order
   tends to infinity, with no divisibility condition on the orders.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Example 3.3.6 (Jessen's theorem).
 -/
 
@@ -58,9 +63,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The **rotation average** of order `m` of `u : ℝ → E`, in the chart `[0, 1)` of the circle
-`ℝ / ℤ`: the average of the `m` translates of `u` by the multiples of `1 / m`, reduced modulo one,
-`t ↦ m⁻¹ • ∑_{j < m} u (fract (t + j / m))`. The empty average of order `0` is zero. -/
+/-- The *rotation average* of order {lean}`m` of $`u : \mathbb{R} \to E`, in the chart $`[0, 1)` of
+the circle $`\mathbb{R} / \mathbb{Z}`: the average of the {lean}`m` translates of {lean}`u` by the
+multiples of $`1 / m`, reduced modulo one,
+$`t \mapsto m^{-1} \sum_{j < m} u(\operatorname{fract}(t + j / m))`. The empty average of order $`0`
+is zero. -/
 def rotationAverage (m : ℕ) (u : ℝ → E) (t : ℝ) : E :=
   (m : ℝ)⁻¹ • ∑ j ∈ Finset.range m, u (Int.fract (t + j / (m : ℝ)))
 
@@ -74,16 +81,17 @@ theorem rotationAverage_def (m : ℕ) (u : ℝ → E) :
   ext t
   simp [rotationAverage_apply, Finset.sum_apply]
 
-/-- At a point of `[0, 1)`, the rotation average of order `m` is the Birkhoff average of length `m`
-under the rotation `t ↦ fract (t + m⁻¹)`; in general it is that Birkhoff average at `fract t`. -/
+/-- At a point of $`[0, 1)`, the rotation average of order {lean}`m` is the Birkhoff average of
+length {lean}`m` under the rotation $`t \mapsto \operatorname{fract}(t + m^{-1})`; in general it is
+that Birkhoff average at $`\operatorname{fract}(t)`. -/
 theorem rotationAverage_eq_birkhoffAverage (m : ℕ) (u : ℝ → E) (t : ℝ) :
     rotationAverage m u t =
       birkhoffAverage ℝ (fun x : ℝ ↦ Int.fract (x + (m : ℝ)⁻¹)) u m (Int.fract t) := by
   simp only [rotationAverage_apply, birkhoffAverage, birkhoffSum, Int.iterate_fract_add_apply_fract,
     div_eq_mul_inv]
 
-/-- Every point of `[0, 1)` has period `m` under the rotation `t ↦ fract (t + m⁻¹)` of the
-circle. -/
+/-- Every point of $`[0, 1)` has period {lean}`m` under the rotation
+$`t \mapsto \operatorname{fract}(t + m^{-1})` of the circle. -/
 theorem isPeriodicPt_fract_add_inv (m : ℕ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
     IsPeriodicPt (fun x : ℝ ↦ Int.fract (x + (m : ℝ)⁻¹)) m t := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -92,7 +100,7 @@ theorem isPeriodicPt_fract_add_inv (m : ℕ) {t : ℝ} (ht : t ∈ Ico (0 : ℝ)
   rwa [Int.fract_eq_self.2 ht, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hm), Int.fract_add_one,
     Int.fract_eq_self.2 ht] at h
 
-/-- The rotation average of order `0` is the empty average, zero. -/
+/-- The rotation average of order $`0` is the empty average, zero. -/
 @[simp]
 theorem rotationAverage_zero_left (u : ℝ → E) : rotationAverage 0 u = 0 := by
   ext t
@@ -140,7 +148,7 @@ theorem _root_.Function.Periodic.rotationAverage_eq {g : ℝ → E} (hg : Period
     (t : ℝ) : rotationAverage m g t = (m : ℝ)⁻¹ • ∑ j ∈ Finset.range m, g (t + j / (m : ℝ)) := by
   simp only [rotationAverage_apply, hg.apply_fract]
 
-/-- Rotation averages preserve `Lᵖ([0, 1))`. -/
+/-- Rotation averages preserve $`L^p([0, 1))`. -/
 theorem _root_.MeasureTheory.MemLp.rotationAverage {u : ℝ → E} {p : ℝ≥0∞}
     (hu : MemLp u p (volume.restrict (Ico (0 : ℝ) 1))) (m : ℕ) :
     MemLp (TauCeti.rotationAverage m u) p (volume.restrict (Ico (0 : ℝ) 1)) := by
@@ -148,9 +156,9 @@ theorem _root_.MeasureTheory.MemLp.rotationAverage {u : ℝ → E} {p : ℝ≥0�
   exact (memLp_finsetSum' _ fun j _ ↦
     hu.comp_measurePreserving (measurePreserving_fract_add_restrict_Ico _)).const_smul _
 
-/-- **Rotation averages are contractions** on `Lᵖ([0, 1); E)` for `1 ≤ p ≤ ∞`: each of the `m`
-rotations preserves the `Lᵖ` norm. (The bound is trivial when `u` is not a.e. strongly
-measurable, since then `eLpNorm u p = ∞`.) -/
+/-- *Rotation averages are contractions* on $`L^p([0, 1); E)` for $`1 \le p \le \infty`: each of the
+{lean}`m` rotations preserves the $`L^p` norm. (The bound is trivial when {lean}`u` is not a.e.
+strongly measurable, since then {lean}`eLpNorm u p = ∞`.) -/
 theorem eLpNorm_rotationAverage_le {u : ℝ → E} {p : ℝ≥0∞} (hp : 1 ≤ p) (m : ℕ) :
     eLpNorm (rotationAverage m u) p (volume.restrict (Ico (0 : ℝ) 1)) ≤
       eLpNorm u p (volume.restrict (Ico (0 : ℝ) 1)) := by
@@ -159,8 +167,9 @@ theorem eLpNorm_rotationAverage_le {u : ℝ → E} {p : ℝ≥0∞} (hp : 1 ≤ 
   filter_upwards [ae_restrict_mem measurableSet_Ico] with t ht
   rw [rotationAverage_eq_birkhoffAverage, Int.fract_eq_self.2 ht]
 
-/-- For a continuous function `g` of period one the rotation averages are Riemann sums of `g`
-over a period, and they **converge uniformly** to the integral of `g` over `[0, 1)`. -/
+/-- For a continuous function {lean}`g` of period one the rotation averages are Riemann sums of
+{lean}`g` over a period, and they *converge uniformly* to the integral of {lean}`g` over $`[0, 1)`.
+-/
 theorem _root_.Function.Periodic.tendstoUniformly_rotationAverage [CompleteSpace E] {g : ℝ → E}
     (hg : Periodic g 1) (hc : Continuous g) :
     TendstoUniformly (fun m ↦ rotationAverage m g) (fun _ ↦ ∫ x in Ico (0 : ℝ) 1, g x) atTop := by
@@ -200,10 +209,10 @@ theorem _root_.Function.Periodic.tendstoUniformly_rotationAverage [CompleteSpace
       add_zero, hg.intervalIntegral_add_eq t 0, zero_add, integral_Ico_eq_integral_Ioc,
       intervalIntegral.integral_of_le zero_le_one]
 
-/-- **Jessen's theorem in `Lᵖ`.** For `1 ≤ p < ∞` and `u ∈ Lᵖ([0, 1); E)` the rotation averages
-of `u` converge in `Lᵖ([0, 1); E)` to the mean of `u` over `[0, 1)` as the order tends to
-infinity. Composing with a sequence of orders tending to infinity gives the statement along that
-sequence. -/
+/-- *Jessen's theorem in $`L^p`.* For $`1 \le p < \infty` and $`u \in L^p([0, 1); E)` the rotation
+averages of {lean}`u` converge in $`L^p([0, 1); E)` to the mean of {lean}`u` over $`[0, 1)` as the
+order tends to infinity. Composing with a sequence of orders tending to infinity gives the statement
+along that sequence. -/
 theorem tendsto_eLpNorm_rotationAverage_sub_integral [CompleteSpace E] {u : ℝ → E}
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hu : MemLp u p (volume.restrict (Ico (0 : ℝ) 1))) :
     Tendsto (fun m : ℕ ↦ eLpNorm (fun t ↦ rotationAverage m u t - ∫ x in Ico (0 : ℝ) 1, u x) p

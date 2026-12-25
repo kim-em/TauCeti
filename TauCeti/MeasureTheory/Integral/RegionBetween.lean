@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tonelli's theorem on the region between two functions
 
-For `f g : α → ℝ` and `s : Set α`, Mathlib's `regionBetween f g s` is the set of pairs `(x, y)`
-with `x ∈ s` and `f x < y < g x`, and `volume_regionBetween_eq_lintegral` computes its product
-measure. This file integrates functions over it. For s-finite measures `μ` on `α` and `ν` on `ℝ`,
-and a function `F : α × ℝ → ℝ≥0∞` that is almost everywhere measurable on the region, the lower
-Lebesgue integral of `F` over the region is
+For $`f g : \alpha \to \mathbb{R}` and $`s : \operatorname{Set}(\alpha)`, Mathlib's
+{forward_lean}`regionBetween f g s` is the set of pairs $`(x, y)` with $`x \in s` and
+$`f(x) < y < g(x)`, and {name}`volume_regionBetween_eq_lintegral` computes its product measure. This
+file integrates functions over it. For s-finite measures $`\mu` on $`\alpha` and $`\nu` on
+$`\mathbb{R}`, and a function $`F : \alpha \times \mathbb{R} \to \mathbb{R}\ge0\infty` that is
+almost everywhere measurable on the region, the lower Lebesgue integral of $`F` over the region is
 
-* the integral over `x ∈ s` of the integrals of `F (x, ·)` over the vertical intervals
-  `Ioo (f x) (g x)` (`MeasureTheory.setLIntegral_regionBetween`), and
-* the integral over heights `y` of the integrals of `F (·, y)` over the horizontal slices
-  `{x | x ∈ s ∧ y ∈ Ioo (f x) (g x)}` (`MeasureTheory.setLIntegral_regionBetween_symm`).
+* the integral over $`x \in s` of the integrals of $`F (x, \cdot)` over the vertical intervals
+  $`\operatorname{Ioo}(f(x), g(x))` ({forward}`MeasureTheory.setLIntegral_regionBetween`), and
+* the integral over heights $`y` of the integrals of $`F (\cdot, y)` over the horizontal slices
+  $`\{x \mid x \in s \land y \in \operatorname{Ioo}(f(x), g(x))\}`
+  ({forward}`MeasureTheory.setLIntegral_regionBetween_symm`).
 
-Only the region itself and, for the first formula, `s` need to be measurable: neither `f` nor
-`g` is assumed measurable, and `F` is only constrained on the region.
+Only the region itself and, for the first formula, $`s` need to be measurable: neither $`f` nor
+$`g` is assumed measurable, and $`F` is only constrained on the region.
 -/
 
 public section
@@ -35,8 +40,8 @@ namespace MeasureTheory
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {ν : Measure ℝ} [SFinite ν]
   {f g : α → ℝ} {s : Set α} {F : α × ℝ → ℝ≥0∞}
 
-/-- **Tonelli's theorem on the region between two functions**, integrating first along the
-vertical intervals `Ioo (f x) (g x)`. -/
+/-- *Tonelli's theorem on the region between two functions*, integrating first along the
+vertical intervals $`\operatorname{Ioo}(f(x), g(x))`. -/
 theorem setLIntegral_regionBetween (hs : MeasurableSet s)
     (hR : MeasurableSet (regionBetween f g s))
     (hF : AEMeasurable F ((μ.prod ν).restrict (regionBetween f g s))) :
@@ -52,8 +57,8 @@ theorem setLIntegral_regionBetween (hs : MeasurableSet s)
   · rw [indicator_of_notMem hx]
     simp [indicator, regionBetween, hx]
 
-/-- **Tonelli's theorem on the region between two functions**, integrating first along the
-horizontal slices `{x | x ∈ s ∧ y ∈ Ioo (f x) (g x)}`. -/
+/-- *Tonelli's theorem on the region between two functions*, integrating first along the
+horizontal slices $`\{x \mid x \in s \land y \in \operatorname{Ioo}(f(x), g(x))\}`. -/
 theorem setLIntegral_regionBetween_symm [SFinite μ] (hR : MeasurableSet (regionBetween f g s))
     (hF : AEMeasurable F ((μ.prod ν).restrict (regionBetween f g s))) :
     ∫⁻ z in regionBetween f g s, F z ∂μ.prod ν =

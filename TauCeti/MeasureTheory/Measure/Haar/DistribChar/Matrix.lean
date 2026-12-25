@@ -15,56 +15,64 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.FiniteProduct
 import Mathlib.MeasureTheory.Integral.Marginal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar character of the general linear group
 
-Let `A` be a locally compact second countable topological ring. The group `GL ι A`
-acts on the column vectors `ι → A` by `Matrix.mulVec`, so it has a distributive Haar character
-`distribHaarChar (ι → A) : GL ι A →* ℝ≥0`, the factor by which `g` scales additive Haar measure
-on `ι → A`. This file computes it on diagonal matrices, on transvections over a commutative
-ring, on the matrices over a compact open subring, and on all invertible matrices over a field
-`K`:
+Let $`A` be a locally compact second countable topological ring. The group
+$`\operatorname{GL} \iota A` acts on the column vectors $`\iota \to A` by {name}`Matrix.mulVec`, so
+it has a distributive Haar character ({name}`MeasureTheory.distribHaarChar`), the monoid
+homomorphism
+$`\operatorname{distribHaarChar}(\iota \to A) : \operatorname{GL} \iota A \to^{*} \mathbb{R}_{\ge 0}`
+giving the factor by which $`g` scales additive Haar measure on $`\iota \to A`. This file computes
+it on diagonal matrices, on
+transvections over a commutative ring, on the matrices over a compact open subring, and on all
+invertible matrices over a field $`K`:
 
-`distribHaarChar (ι → K) g = distribHaarChar K (det g)`,
+$`\operatorname{distribHaarChar}(\iota \to K, g) = \operatorname{distribHaarChar}(K, \det g)`,
 
-that is, `g` scales Haar measure on `Kⁿ` by the factor by which multiplication by `det g` scales
-Haar measure on `K`. Over a nonarchimedean local field this factor is the normalized absolute
-value `|det g|_K` (`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det`). This is the
-local computation behind the scaling of Haar measure on `𝔸ⁿ` by `GL_n` over the adeles of a
-number field, through the module of the determinant.
+that is, $`g` scales Haar measure on $`K^n` by the factor by which multiplication by $`\det g`
+scales Haar measure on $`K`. Over a nonarchimedean local field this factor is the normalized
+absolute value $`|\det g|_K`
+({name (scope := "TauCeti.NumberTheory.LocalField.Haar.Character")}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det`).
+This is the local computation behind the scaling of Haar measure on $`\mathbb{A}^n` by
+$`\operatorname{GL}_n` over the adeles of a number field, through the module of the determinant.
 
-The proof follows Mathlib's computation for Lebesgue measure on `ι → ℝ`
-(`Real.volume_preserving_transvectionStruct`, `Real.map_matrix_volume_pi_eq_smul_volume_pi`): a
-transvection preserves every product of copies of an additively invariant measure, by applying
-Fubini's theorem along the sheared coordinate; a diagonal matrix acts coordinatewise, so its
-character is given by `MeasureTheory.distribHaarChar_pi`; and over a field every invertible matrix
-is a product of these
-(`Matrix.diagonal_transvection_induction_of_det_ne_zero`).
+The proof follows Mathlib's computation for Lebesgue measure on $`\iota \to \mathbb{R}`
+({name}`Real.volume_preserving_transvectionStruct`,
+{name}`Real.map_matrix_volume_pi_eq_smul_volume_pi`): a transvection preserves every product of
+copies of an additively invariant measure, by applying Fubini's theorem along the sheared
+coordinate; a diagonal matrix acts coordinatewise, so its character is given by
+{name}`MeasureTheory.distribHaarChar_pi`; and over a field every invertible matrix is a product of
+these ({name}`Matrix.diagonal_transvection_induction_of_det_ne_zero`).
 
 ## Main results
 
-* `MeasureTheory.measurePreserving_fromBlocks_mulVec`: a block diagonal matrix preserves the
-  product of copies of a σ-finite measure when its blocks do.
-* `MeasureTheory.measurePreserving_transvection_mulVec`: a transvection preserves the product
-  `Measure.pi fun _ ↦ μ` of copies of an additively invariant σ-finite measure `μ`.
-* `MeasureTheory.distribHaarChar_transvection`: a transvection has Haar character one.
-* `MeasureTheory.distribHaarChar_map_subtype`: a matrix in `GL_ι(R)`, for a compact open subring
-  `R`, has Haar character one.
-* `MeasureTheory.distribHaarChar_diagGL`: the diagonal matrix with unit entries `d i` scales Haar
-  measure by `∏ i, distribHaarChar A (d i)`.
-* `MeasureTheory.distribHaarChar_eq_distribHaarChar_det`: over a locally compact second countable
-  field, the Haar character of `g ∈ GL ι K` on `ι → K` is the Haar character of `det g` on `K`.
+* {forward}`MeasureTheory.measurePreserving_fromBlocks_mulVec`: a block diagonal matrix preserves
+  the product of copies of a σ-finite measure when its blocks do.
+* {forward}`MeasureTheory.measurePreserving_transvection_mulVec`: a transvection preserves the
+  product $`\prod_i \mu` of copies of an additively invariant σ-finite measure $`\mu`.
+* {forward}`MeasureTheory.distribHaarChar_transvection`: a transvection has Haar character one.
+* {forward}`MeasureTheory.distribHaarChar_map_subtype`: a matrix in $`\operatorname{GL}_{\iota}(R)`,
+  for a compact open subring $`R`, has Haar character one.
+* {forward}`MeasureTheory.distribHaarChar_diagGL`: the diagonal matrix with unit entries $`d(i)`
+  scales Haar measure by $`\prod_i \operatorname{distribHaarChar}(A, d(i))`.
+* {forward}`MeasureTheory.distribHaarChar_eq_distribHaarChar_det`: over a locally compact second
+  countable field, the Haar character of $`g \in \operatorname{GL} \iota K` on $`\iota \to K` is the
+  Haar character of $`\det g` on $`K`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter I, §2 (the module of an automorphism of a
+* A. Weil, _Basic Number Theory_, Chapter I, §2 (the module of an automorphism of a
   finite-dimensional vector space over a locally compact field is the module of its
   determinant).
-* grh-lean takes the same reduction to the determinant over the finite adeles in
-  `New.map_mulVec_haar_finAdele` (`src/Lib/Adelic/Adeles/IdeleModulus.lean`;
-  https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); no code of
-  that file is used here.
+* grh-lean takes the same reduction to the determinant over the finite adeles in its lemma on the
+  image of Haar measure on the finite adeles under multiplication by a matrix (the file
+  IdeleModulus.lean of its adelic library; https://github.com/lsernau/grh-lean, Apache 2.0,
+  Copyright 2026 Anthropic, PBC); no code of that file is used here.
 -/
 
 public section
@@ -78,9 +86,9 @@ variable {ι A : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Block diagonal matrices preserve product measures -/
 
-/-- **Block diagonal matrices preserve product measures.** If multiplication by `M` and by `N`
-preserves the product measures `Measure.pi fun _ ↦ μ`, then so does multiplication by the block
-diagonal matrix `fromBlocks M 0 0 N`. The blocks need not be square. -/
+/-- *Block diagonal matrices preserve product measures.* If multiplication by {lean}`M` and by
+{lean}`N` preserves the product measures $`\prod_i \mu`, then so does multiplication by the
+block diagonal matrix {lean}`fromBlocks M 0 0 N`. The blocks need not be square. -/
 theorem measurePreserving_fromBlocks_mulVec {m n p q A : Type*} [Fintype m] [Fintype n] [Fintype p]
     [Fintype q] [NonUnitalNonAssocSemiring A] [MeasurableSpace A] (μ : Measure A) [SigmaFinite μ]
     {M : Matrix m n A} {N : Matrix p q A}
@@ -101,10 +109,11 @@ section Transvection
 
 variable [CommRing A] [MeasurableSpace A] [MeasurableAdd₂ A] [MeasurableMul A]
 
-/-- **Transvections preserve product measures.** For an additively invariant σ-finite measure
-`μ` on a commutative ring `A`, the transvection adding `c` times the `j`-th coordinate to the
-`i`-th one preserves the product measure `Measure.pi fun _ ↦ μ` on `ι → A`. This generalizes
-Mathlib's `Real.volume_preserving_transvectionStruct`, whose proof it follows. -/
+/-- *Transvections preserve product measures.* For an additively invariant σ-finite measure
+{lean}`μ` on a commutative ring {lean}`A`, the transvection adding {lean}`c` times the {lean}`j`-th
+coordinate to the {lean}`i`-th one preserves the product measure $`\prod_i \mu` on
+$`\iota \to A`. This generalizes Mathlib's {name}`Real.volume_preserving_transvectionStruct`, whose
+proof it follows. -/
 theorem measurePreserving_transvection_mulVec (μ : Measure A) [μ.IsAddLeftInvariant]
     [SigmaFinite μ] {i j : ι} (hij : i ≠ j) (c : A) :
     MeasurePreserving (transvection i j c *ᵥ ·) (Measure.pi fun _ : ι ↦ μ)
@@ -139,8 +148,9 @@ section TransvectionCharacter
 variable [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
   [SecondCountableTopology A]
 
-/-- **Transvections have Haar character one.** The transvection adding `c` times the `j`-th
-coordinate to the `i`-th one preserves additive Haar measure on `ι → A`. -/
+/-- *Transvections have Haar character one.* The transvection adding {lean}`c` times the
+{lean}`j`-th coordinate to the {lean}`i`-th one preserves additive Haar measure on $`\iota \to A`.
+-/
 @[simp]
 theorem distribHaarChar_transvection {i j : ι} (hij : i ≠ j) (c : A) :
     distribHaarChar (ι → A) (GeneralLinearGroup.transvection i j hij c) = 1 := by
@@ -169,9 +179,9 @@ section Subring
 
 variable [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
 
-/-- **Matrices over a compact open subring have Haar character one.** If `R` is a compact open
-subring of `A`, every `V ∈ GL_ι(R)` preserves additive Haar measure on `ι → A`: it maps the
-lattice `R^ι`, of positive finite measure, onto itself. -/
+/-- *Matrices over a compact open subring have Haar character one.* If {lean}`R` is a compact open
+subring of {lean}`A`, every $`V \in \operatorname{GL}_{\iota}(R)` preserves additive Haar measure on
+$`\iota \to A`: it maps the lattice $`R^{\iota}`, of positive finite measure, onto itself. -/
 @[simp]
 theorem distribHaarChar_map_subtype {R : Subring A} (hR : IsCompact (R : Set A))
     (hRo : IsOpen (R : Set A)) (V : GL ι R) :
@@ -194,9 +204,9 @@ section Diagonal
 variable [Ring A] [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
   [SecondCountableTopology A]
 
-/-- **The Haar character of a diagonal matrix.** The diagonal matrix with unit entries `d i`
-scales additive Haar measure on `ι → A` by the product of the factors by which the `d i` scale
-additive Haar measure on `A`. -/
+/-- *The Haar character of a diagonal matrix.* The diagonal matrix with unit entries $`d(i)` scales
+additive Haar measure on $`\iota \to A` by the product of the factors by which the $`d(i)` scale
+additive Haar measure on {lean}`A`. -/
 @[simp]
 theorem distribHaarChar_diagGL (d : ι → Aˣ) :
     distribHaarChar (ι → A) (GeneralLinearGroup.diagonal d) = ∏ i, distribHaarChar A (d i) := by
@@ -238,9 +248,10 @@ section Field
 variable {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] [LocallyCompactSpace K]
   [SecondCountableTopology K]
 
-/-- **The Haar character of `GL_n` is that of the determinant.** Over a locally compact second
-countable field `K`, an invertible matrix `g` scales additive Haar measure on `ι → K` by the
-factor by which multiplication by `det g` scales additive Haar measure on `K`. -/
+/-- *The Haar character of $`\operatorname{GL}_n` is that of the determinant.* Over a locally
+compact second countable field {lean}`K`, an invertible matrix {lean}`g` scales additive Haar
+measure on $`\iota \to K` by the factor by which multiplication by $`\det g` scales additive Haar
+measure on {lean}`K`. -/
 theorem distribHaarChar_eq_distribHaarChar_det (g : GL ι K) :
     distribHaarChar (ι → K) g = distribHaarChar K (GeneralLinearGroup.det g) := by
   -- Every invertible matrix is a product of diagonal matrices and transvections.

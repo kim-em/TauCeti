@@ -12,55 +12,58 @@ public import TauCeti.MeasureTheory.Measure.Haar.CompactRing
 public import TauCeti.MeasureTheory.Measure.MvPolynomialZeroLocus
 public import TauCeti.RingTheory.MvPolynomial.FractionRing
 public import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar-null zero loci of polynomials on open matrix groups
 
-Let `R` be a locally compact, second countable, `T₁` topological domain without isolated
-points, with fraction field `E`, for instance the ring of integers `O_E` of a finite extension
-`E` of `ℚ_ℓ`. A nonzero polynomial in finitely many variables with coefficients in `E` vanishes
-only on a null set of `R`-points, for every σ-finite translation-invariant measure on the
-coordinate space, in particular for every additive Haar measure
-(`MvPolynomial.measure_setOf_eval_algebraMap_eq_zero`). Indeed such a measure is absolutely
-continuous with respect to the product of additive Haar measures of `R`
-(`MeasureTheory.Measure.absolutelyContinuous_isAddHaarMeasure`), for which the zero locus of a
-nonzero polynomial over `R` is null (`MvPolynomial.measure_pi_setOfPred_eval_eq_zero`), and
-clearing the denominators of the coefficients reduces the case of `E` to that of `R`
-(`MvPolynomial.exists_ne_zero_eval_algebraMap_eq_zero_iff_eval_eq_zero`).
+Let $`R` be a locally compact, second countable, $`T_1` topological domain without isolated points,
+with fraction field $`E`, for instance the ring of integers $`O_E` of a finite extension $`E` of
+$`\mathbb{Q}_{\mathcal{l}}`. A nonzero polynomial in finitely many variables with coefficients in
+$`E` vanishes only on a null set of $`R`-points, for every σ-finite translation-invariant measure on
+the coordinate space, in particular for every additive Haar measure
+({forward}`MvPolynomial.measure_setOf_eval_algebraMap_eq_zero`). Indeed such a measure is absolutely
+continuous with respect to the product of additive Haar measures of $`R`
+({name}`MeasureTheory.Measure.absolutelyContinuous_isAddHaarMeasure`), for which the zero locus of a
+nonzero polynomial over $`R` is null ({name}`MvPolynomial.measure_pi_setOfPred_eval_eq_zero`), and
+clearing the denominators of the coefficients reduces the case of $`E` to that of $`R`
+({name}`MvPolynomial.exists_ne_zero_eval_algebraMap_eq_zero_iff_eval_eq_zero`).
 
-For matrices this gives the "Null zero loci" statement of Serre's density argument: if `G` is a
-compact group embedded with open image in `M_n(R)`, for instance an open subgroup of `GL_n(O_E)`,
-then the zero set on `G` of a nonzero polynomial over `E` in the matrix entries is null for the
-normalized Haar measure of `G` (`Matrix.haarProb_setOf_eval_algebraMap_eq_zero`), so a polynomial
-vanishing on a subset of `G` of positive measure is zero
-(`Matrix.mvPolynomial_eq_zero_of_haarProb_ne_zero`). This combines the identification of
-`haarProb G` with normalized restricted additive Haar measure
-(`MeasureTheory.Measure.haarProb_eq_smul_comap`) with the nullity in `M_n(R)`.
+For matrices this gives the "Null zero loci" statement of Serre's density argument: if $`G` is a
+compact group embedded with open image in $`M_n(R)`, for instance an open subgroup of
+$`\operatorname{GL}_n(O_E)`, then the zero set on $`G` of a nonzero polynomial over $`E` in the
+matrix entries is null for the normalized Haar measure of $`G`
+({forward}`Matrix.haarProb_setOf_eval_algebraMap_eq_zero`), so a polynomial vanishing on a subset of
+$`G` of positive measure is zero ({forward}`Matrix.mvPolynomial_eq_zero_of_haarProb_ne_zero`). This
+combines the identification of $`\operatorname{haarProb}(G)` with normalized restricted additive
+Haar measure ({name}`MeasureTheory.Measure.haarProb_eq_smul_comap`) with the nullity in $`M_n(R)`.
 
-Over `ℝ`, the real zeros of a complex polynomial that does not vanish at some real point form a
-null set (`MvPolynomial.measure_setOf_eval_ofReal_eq_zero`): they are the zero set of the real
-polynomial `(Re P)² + (Im P)²`, whose coefficients are built from the real and imaginary parts of
-those of `P`. In coordinates this applies to determinants of affine families of complex matrices
-on a finite-dimensional real vector space: if `det (M + L S)` does not vanish identically, it
-vanishes only on an additive-Haar-null set of `S`
-(`MeasureTheory.Measure.addHaar_setOf_det_add_eq_zero`).
+Over $`\mathbb{R}`, the real zeros of a complex polynomial that does not vanish at some real point
+form a null set ({forward}`MvPolynomial.measure_setOf_eval_ofReal_eq_zero`): they are the zero set
+of the real polynomial $`(\operatorname{Re} P)^2 + (\operatorname{Im} P)^2`, whose coefficients are
+built from the real and imaginary parts of those of $`P`. In coordinates this applies to
+determinants of affine families of complex matrices on a finite-dimensional real vector space: if
+$`\det(M + L(S))` does not vanish identically, it vanishes only on an additive-Haar-null set of $`S`
+({forward}`MeasureTheory.Measure.addHaar_setOf_det_add_eq_zero`).
 
 ## Main results
 
-* `MvPolynomial.measure_setOf_eval_algebraMap_eq_zero`: the `R`-points of the zero locus of a
-  nonzero polynomial over `E` are null for every σ-finite translation-invariant measure.
-* `Matrix.measure_setOf_eval_algebraMap_eq_zero`: the same on `M_n(R)`.
-* `Matrix.haarProb_setOf_eval_algebraMap_eq_zero`: the zero set on a compact open matrix group of
-  a nonzero polynomial over `E` is Haar-null.
-* `MvPolynomial.measure_setOf_eval_ofReal_eq_zero`: the real zeros of a complex polynomial that
-  does not vanish at some real point are null for every σ-finite translation-invariant measure.
-* `MeasureTheory.Measure.addHaar_setOf_det_add_eq_zero`: the zero set of `S ↦ det (M + L S)`, for
-  `L` real linear on a finite-dimensional space, is additive-Haar-null unless
-  `det (M + L S)` vanishes identically.
+* {forward}`MvPolynomial.measure_setOf_eval_algebraMap_eq_zero`: the $`R`-points of the zero locus
+  of a nonzero polynomial over $`E` are null for every σ-finite translation-invariant measure.
+* {forward}`Matrix.measure_setOf_eval_algebraMap_eq_zero`: the same on $`M_n(R)`.
+* {forward}`Matrix.haarProb_setOf_eval_algebraMap_eq_zero`: the zero set on a compact open matrix
+  group of a nonzero polynomial over $`E` is Haar-null.
+* {forward}`MvPolynomial.measure_setOf_eval_ofReal_eq_zero`: the real zeros of a complex polynomial
+  that does not vanish at some real point are null for every σ-finite translation-invariant measure.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_det_add_eq_zero`: the zero set of
+  $`S \mapsto \det(M + L(S))`, for $`L` real linear on a finite-dimensional space, is
+  additive-Haar-null unless $`\det(M + L(S))` vanishes identically.
 
 ## References
 
-* J.-P. Serre, *Quelques applications du théorème de densité de Chebotarev*, Publ. Math. IHÉS 54
+* J.-P. Serre, _Quelques applications du théorème de densité de Chebotarev_, Publ. Math. IHÉS 54
   (1981), §6.4, proof of Proposition 13.
 -/
 
@@ -75,29 +78,29 @@ variable {R E ι : Type*} [CommRing R] [IsDomain R] [Field E] [Algebra R E] [IsF
   [SecondCountableTopology R] [T1Space R] [(𝓝[≠] (0 : R)).NeBot] [MeasurableSpace R]
   [BorelSpace R] [Finite ι]
 
-/-- **Null zero loci for invariant measures.** Let `R` be a locally compact, second countable,
-`T₁` topological domain without isolated points. The zero locus in `R^ι` of a nonzero
-polynomial over `R` is null for every σ-finite translation-invariant measure on `R^ι`, for
-instance every additive Haar measure. -/
+/-- *Null zero loci for invariant measures.* Let {lean}`R` be a locally compact, second countable,
+$`T_1` topological domain without isolated points. The zero locus in $`R^{\iota}` of a nonzero
+polynomial over {lean}`R` is null for every σ-finite translation-invariant measure on $`R^{\iota}`,
+for instance every additive Haar measure. -/
 theorem measure_setOf_eval_eq_zero (μ : Measure (ι → R)) [SigmaFinite μ] [μ.IsAddLeftInvariant]
     (Q : MvPolynomial ι R) (hQ : Q ≠ 0) : μ {x | eval x Q = 0} = 0 := by
   have := Fintype.ofFinite ι
   exact absolutelyContinuous_isAddHaarMeasure μ (Measure.pi fun _ : ι ↦ (addHaar : Measure R))
     (measure_pi_setOfPred_eval_eq_zero _ Q hQ)
 
-/-- **Null zero loci over the fraction field.** Let `R` be a locally compact, second countable,
-`T₁` topological domain without isolated points, with fraction field `E`. The `R`-points of
-the zero locus of a nonzero polynomial over `E` are null for every σ-finite translation-invariant
-measure on `R^ι`. -/
+/-- *Null zero loci over the fraction field.* Let {lean}`R` be a locally compact, second countable,
+$`T_1` topological domain without isolated points, with fraction field {lean}`E`. The
+{lean}`R`-points of the zero locus of a nonzero polynomial over {lean}`E` are null for every
+σ-finite translation-invariant measure on $`R^{\iota}`. -/
 theorem measure_setOf_eval_algebraMap_eq_zero (μ : Measure (ι → R)) [SigmaFinite μ]
     [μ.IsAddLeftInvariant] (P : MvPolynomial ι E) (hP : P ≠ 0) :
     μ {x | eval (algebraMap R E ∘ x) P = 0} = 0 := by
   obtain ⟨Q, hQ, hPQ⟩ := exists_ne_zero_eval_algebraMap_eq_zero_iff_eval_eq_zero R P hP
   simpa only [hPQ] using measure_setOf_eval_eq_zero μ Q hQ
 
-/-- **Null real zero loci of complex polynomials.** The real zeros of a complex polynomial in
+/-- *Null real zero loci of complex polynomials.* The real zeros of a complex polynomial in
 finitely many variables that does not vanish at some real point form a null set, for every
-σ-finite translation-invariant measure on `ℝ^ι`. -/
+σ-finite translation-invariant measure on $`\mathbb{R}^{\iota}`. -/
 theorem measure_setOf_eval_ofReal_eq_zero (μ : Measure (ι → ℝ)) [SigmaFinite μ]
     [μ.IsAddLeftInvariant] (P : MvPolynomial ι ℂ)
     (hP : ∃ x₀ : ι → ℝ, eval (fun i ↦ (x₀ i : ℂ)) P ≠ 0) :
@@ -132,10 +135,10 @@ section Measure
 
 variable [LocallyCompactSpace R] [T1Space R] {m n : Type*} [Finite m] [Finite n]
 
-/-- **Null zero loci on matrices.** Let `R` be a locally compact, second countable, `T₁`
-topological domain without isolated points, with fraction field `E`. The set of matrices in
-`M_{m × n}(R)` at which a nonzero polynomial over `E` in the entries vanishes is null for every
-σ-finite translation-invariant measure, for instance every additive Haar measure. -/
+/-- *Null zero loci on matrices.* Let {lean}`R` be a locally compact, second countable, $`T_1`
+topological domain without isolated points, with fraction field {lean}`E`. The set of matrices in
+$`M_{m \times n}(R)` at which a nonzero polynomial over {lean}`E` in the entries vanishes is null
+for every σ-finite translation-invariant measure, for instance every additive Haar measure. -/
 theorem measure_setOf_eval_algebraMap_eq_zero (μ : Measure (Matrix m n R)) [SigmaFinite μ]
     [μ.IsAddLeftInvariant] (P : MvPolynomial (m × n) E) (hP : P ≠ 0) :
     μ {M | MvPolynomial.eval (fun p ↦ algebraMap R E (M p.1 p.2)) P = 0} = 0 := by
@@ -161,11 +164,12 @@ variable [CompactSpace R] [T2Space R] {n : Type*} [Fintype n] [DecidableEq n] {G
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G]
   [BorelSpace G]
 
-/-- **Haar-null zero sets on compact open matrix groups.** Let `R` be a compact, second countable
-Hausdorff topological domain without isolated points, with fraction field `E`, and let `f` embed a
-compact group `G` continuously and multiplicatively into `M_n(R)` with open image, as for an open
-subgroup of `GL_n(R)`. The set of `g ∈ G` at which a nonzero polynomial over `E` in the matrix
-entries of `f g` vanishes is null for the normalized Haar measure of `G`. -/
+/-- *Haar-null zero sets on compact open matrix groups.* Let {lean}`R` be a compact, second
+countable Hausdorff topological domain without isolated points, with fraction field {lean}`E`, and
+let {lean}`f` embed a compact group {lean}`G` continuously and multiplicatively into $`M_n(R)` with
+open image, as for an open subgroup of $`\operatorname{GL}_n(R)`. The set of $`g \in G` at which a
+nonzero polynomial over {lean}`E` in the matrix entries of $`f(g)` vanishes is null for the
+normalized Haar measure of {lean}`G`. -/
 theorem haarProb_setOf_eval_algebraMap_eq_zero (f : G →* Matrix n n R) (hf : Continuous f)
     (hinj : Function.Injective f) (hopen : IsOpen (range f)) (P : MvPolynomial (n × n) E)
     (hP : P ≠ 0) :
@@ -179,10 +183,10 @@ theorem haarProb_setOf_eval_algebraMap_eq_zero (f : G →* Matrix n n R) (hf : C
   refine measure_mono_null ?_ (measure_setOf_eval_algebraMap_eq_zero μ P hP)
   exact image_subset_iff.2 fun _ hg ↦ hg
 
-/-- **Polynomials vanishing on a set of positive Haar measure.** With `R`, `E` and the compact
-open matrix group `f : G →* M_n(R)` as in `Matrix.haarProb_setOf_eval_algebraMap_eq_zero`, a
-polynomial over `E` in the matrix entries that vanishes on a subset of `G` of positive Haar
-measure is zero. -/
+/-- *Polynomials vanishing on a set of positive Haar measure.* With {lean}`R`, {lean}`E` and the
+compact open matrix group {lean}`f`, a monoid homomorphism from {lean}`G` to $`M_n(R)` as in
+{name}`Matrix.haarProb_setOf_eval_algebraMap_eq_zero`, a polynomial over {lean}`E` in the matrix
+entries that vanishes on a subset of {lean}`G` of positive Haar measure is zero. -/
 theorem mvPolynomial_eq_zero_of_haarProb_ne_zero (f : G →* Matrix n n R) (hf : Continuous f)
     (hinj : Function.Injective f) (hopen : IsOpen (range f)) {P : MvPolynomial (n × n) E}
     {S : Set G} (hS : haarProb G S ≠ 0)
@@ -201,10 +205,10 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [
   [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [T2Space E] [MeasurableSpace E] [BorelSpace E]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Null zero sets of determinants of affine matrix families.** Let `L` be a real linear map
-from a finite-dimensional real vector space `E` to the complex `n × n` matrices and `M` a matrix.
-If `det (M + L S)` does not vanish identically, its zero set is null for every additive Haar
-measure on `E`. -/
+/-- *Null zero sets of determinants of affine matrix families.* Let {lean}`L` be a real linear map
+from a finite-dimensional real vector space {lean}`E` to the complex $`n \times n` matrices and
+{lean}`M` a matrix. If $`\det(M + L(S))` does not vanish identically, its zero set is null for every
+additive Haar measure on {lean}`E`. -/
 theorem addHaar_setOf_det_add_eq_zero (μ : Measure E) [μ.IsAddHaarMeasure] (M : Matrix n n ℂ)
     (L : E →ₗ[ℝ] Matrix n n ℂ) (h : ∃ S₀, (M + L S₀).det ≠ 0) :
     μ {S | (M + L S).det = 0} = 0 := by

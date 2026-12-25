@@ -11,23 +11,26 @@ public import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.Matrix
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive Haar measure under linear automorphisms
 
-`LinearEquiv.map_addHaar_eq_smul` computes the pushforward of additive Haar measure under
-a linear automorphism of a finite-dimensional vector space over a locally compact second
-countable field, with the module topology and its Borel measurable structure: the scaling
-factor is the Haar character of the inverse determinant.
-`LinearEquiv.measurePreserving_addHaar_of_distribHaarChar_det_eq_one` gives invariance when the
-determinant has Haar character one, in particular when it squares to one by
-`LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`.
-The theorem `LinearMap.BilinForm.measurePreserving_isometryGroup`
-applies this to left-separating forms using `TauCeti.BilinForm.IsIsometry.det_sq_eq_one`.
+{forward}`LinearEquiv.map_addHaar_eq_smul` computes the pushforward of additive Haar measure under a
+linear automorphism of a finite-dimensional vector space over a locally compact second countable
+field, with the module topology and its Borel measurable structure: the scaling factor is the Haar
+character of the inverse determinant.
+{forward}`LinearEquiv.measurePreserving_addHaar_of_distribHaarChar_det_eq_one` gives invariance when
+the determinant has Haar character one, in particular when it squares to one by
+{forward}`LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`. The theorem
+{forward}`LinearMap.BilinForm.measurePreserving_isometryGroup` applies this to left-separating forms
+using {name}`TauCeti.BilinForm.IsIsometry.det_sq_eq_one`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter I, §2.
+* A. Weil, _Basic Number Theory_, Chapter I, §2.
 -/
 
 public section
@@ -44,7 +47,7 @@ namespace LinearEquiv
 /-- The pushforward of additive Haar measure under a linear automorphism of a finite-dimensional
 vector space over a locally compact second countable field, with the module topology and its
 Borel measurable structure, scales by the Haar character of its inverse determinant. See Weil,
-*Basic Number Theory*, Chapter I, §2. -/
+_Basic Number Theory_, Chapter I, §2. -/
 theorem map_addHaar_eq_smul (e : V ≃ₗ[K] V) (μ : Measure V) [μ.IsAddHaarMeasure] :
     μ.map e = distribHaarChar K e.det⁻¹ • μ := by
   classical

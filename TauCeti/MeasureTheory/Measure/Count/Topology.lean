@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.MeasureTheory.Group.Measure
 
+set_option doc.verso true
+
 /-!
 # Counting measure on discrete spaces
 

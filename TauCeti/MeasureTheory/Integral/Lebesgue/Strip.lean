@@ -16,70 +16,79 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.MeasureTheory.Integral.Lebesgue.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integrals over a strip by exhaustion
 
-The strip `ℝ × T` is exhausted by the increasing rectangles `[-n, n] × T`
-(`TauCeti.iUnion_Icc_neg_prod`), so the lower Lebesgue integrals of an `ℝ≥0∞`-valued function over
-these rectangles converge to its lower Lebesgue integral over the strip
-(`TauCeti.tendsto_setLIntegral_Icc_neg_prod`). If the lower Lebesgue
-integral of an `ℝ≥0∞`-valued function over `[-n, n] × T` is `ENNReal.ofReal (F(n) - F(-n))` for a
-real function `F` with limits `A₁` at `-∞` and `A₂` at `∞`, then its integral over the whole strip
-is `ENNReal.ofReal (A₂ - A₁)` (`TauCeti.setLIntegral_univ_prod_eq_ofReal_of_tendsto`). Since
-`ENNReal.ofReal` truncates at zero, this is `A₂ - A₁` when `A₁ ≤ A₂` and `0` otherwise.
-More generally, a correction term `G(n)` converging to `L` may be subtracted on each rectangle,
-giving `ENNReal.ofReal (A₂ - A₁ - L)` (`TauCeti.setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub`);
-the correction term is typically the integral over `[-n, n] × T` of a function `g` integrable on
-the strip, and then `L` is the integral of `g` over the strip
-(`TauCeti.tendsto_setIntegral_Icc_neg_prod`,
-`TauCeti.setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub_integral`).
-Likewise the half-strip `[b, ∞) × T` is exhausted by the rectangles `[b, b + n] × T`: if the
-integral over `[b, b + n] × T` is `ENNReal.ofReal (F(b + n) - F(b))` and `F` tends to `L` at `∞`,
-then the integral over the half-strip is `ENNReal.ofReal (L - F(b))`
-(`TauCeti.setLIntegral_Ici_prod_eq_ofReal_of_tendsto`), and symmetrically for the half-strip
-`(-∞, b] × T` and a limit of `F` at `-∞` (`TauCeti.setLIntegral_Iic_prod_eq_ofReal_of_tendsto`).
+The strip $`\mathbb{R} \times T` is exhausted by the increasing rectangles $`[-n, n] \times T`
+({forward}`TauCeti.iUnion_Icc_neg_prod`), so the lower Lebesgue integrals of an
+$`\mathbb{R}\ge0\infty`-valued function over these rectangles converge to its lower Lebesgue
+integral over the strip ({forward}`TauCeti.tendsto_setLIntegral_Icc_neg_prod`). If the lower
+Lebesgue integral of an $`\mathbb{R}\ge0\infty`-valued function over $`[-n, n] \times T` is
+{name}`ENNReal.ofReal` of $`F(n) - F(-n)` for a real function $`F` with limits $`A_1` at $`-\infty`
+and $`A_2` at $`\infty`, then its integral over the whole strip is
+{forward_lean}`ENNReal.ofReal (A₂ - A₁)`
+({forward}`TauCeti.setLIntegral_univ_prod_eq_ofReal_of_tendsto`). Since {name}`ENNReal.ofReal`
+truncates at zero, this is $`A_2 - A_1` when $`A_1 \le A_2` and $`0` otherwise. More generally, a
+correction term $`G(n)` converging to $`L` may be subtracted on each rectangle, giving
+{forward_lean}`ENNReal.ofReal (A₂ - A₁ - L)`
+({forward}`TauCeti.setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub`); the correction term is
+typically the integral over $`[-n, n] \times T` of a function $`g` integrable on the strip, and then
+$`L` is the integral of $`g` over the strip ({forward}`TauCeti.tendsto_setIntegral_Icc_neg_prod`,
+{forward}`TauCeti.setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub_integral`). Likewise the
+half-strip $`[b, \infty) \times T` is exhausted by the rectangles $`[b, b + n] \times T`: if the
+integral over $`[b, b + n] \times T` is {name}`ENNReal.ofReal` of $`F(b + n) - F(b)` and $`F` tends
+to $`L` at $`\infty`, then the integral over the half-strip is {name}`ENNReal.ofReal` of $`L - F(b)`
+({forward}`TauCeti.setLIntegral_Ici_prod_eq_ofReal_of_tendsto`), and symmetrically for the
+half-strip $`(-\infty, b] \times T` and a limit of $`F` at $`-\infty`
+({forward}`TauCeti.setLIntegral_Iic_prod_eq_ofReal_of_tendsto`).
 
 This is the passage from the energy identity on finite rectangles to the energy of a
 holomorphic strip or a Floer cylinder, whose energy is the difference of the limiting actions at
 its two ends, and of a Floer half-cylinder at either end.
 
-The strip is also the union of the disjoint translates of a period rectangle
-`(a, a + c] × T`. A function on the strip that is periodic in the first variable has the same
-integral over each translate, so if its integral over the strip is finite, then its integral over
-each period rectangle vanishes, and hence so does its integral over the whole strip
-(`TauCeti.setLIntegral_univ_prod_eq_zero_of_periodic`). For the energy density of a Floer cylinder
-this says that a finite-energy cylinder invariant under a nontrivial translation has zero
+The strip is also the union of the disjoint translates of a period rectangle $`(a, a + c] \times T`.
+A function on the strip that is periodic in the first variable has the same integral over each
+translate, so if its integral over the strip is finite, then its integral over each period rectangle
+vanishes, and hence so does its integral over the whole strip
+({forward}`TauCeti.setLIntegral_univ_prod_eq_zero_of_periodic`). For the energy density of a Floer
+cylinder this says that a finite-energy cylinder invariant under a nontrivial translation has zero
 energy.
 
-Finally, a function with finite integral over a set `E` has small integral over the parts of `E`
-far out along the strip: its integrals over sets that eventually lie in `E` and outside every band
-`|z.1| < R` tend to zero (`TauCeti.tendsto_setLIntegral_of_eventually_subset`). Applied to
-windows `[a + s_k, b + s_k] × T` with `|s_k| → ∞`, this says that a half-cylinder of finite energy
-carries less and less energy over its translated windows, since such windows eventually lie
-outside every band (`TauCeti.eventually_Icc_add_prod_subset_inter`). The translates
-`z + (s_k, 0)` of each point `z` of the strip then also eventually lie in `E`
-(`TauCeti.eventually_add_mem_of_eventually_Icc_prod_subset`).
+Finally, a function with finite integral over a set $`E` has small integral over the parts of $`E`
+far out along the strip: its integrals over sets that eventually lie in $`E` and outside every band
+$`|z_1| < R` tend to zero ({forward}`TauCeti.tendsto_setLIntegral_of_eventually_subset`). Applied to
+windows $`[a + s_k, b + s_k] \times T` with $`|s_k| \to \infty`, this says that a half-cylinder of
+finite energy carries less and less energy over its translated windows, since such windows
+eventually lie outside every band ({forward}`TauCeti.eventually_Icc_add_prod_subset_inter`). The
+translates $`z + (s_k, 0)` of each point $`z` of the strip then also eventually lie in $`E`
+({forward}`TauCeti.eventually_add_mem_of_eventually_Icc_prod_subset`).
 
-For a function on `α × ℝ` of period `c` in the second variable, as the energy density of a Floer
-cylinder is, the integrals over all horizontal strips `α × [τ, τ + c]` of width `c` agree
-(`TauCeti.setLIntegral_univ_prod_Icc_add_eq_of_periodic`). Over a part `S × T` of the strip on
-which the function is periodic, translating `T` by a period does not change the integral
-(`TauCeti.setLIntegral_prod_preimage_add_eq_of_periodic`); this moves the energy of a Floer
-half-cylinder between the strips `[-1, 0]` and `[0, 1]`.
+For a function on $`\alpha \times \mathbb{R}` of period $`c` in the second variable, as the energy
+density of a Floer cylinder is, the integrals over all horizontal strips
+$`\alpha \times [\tau, \tau + c]` of width $`c` agree
+({forward}`TauCeti.setLIntegral_univ_prod_Icc_add_eq_of_periodic`). Over a part $`S \times T` of the
+strip on which the function is periodic, translating $`T` by a period does not change the integral
+({forward}`TauCeti.setLIntegral_prod_preimage_add_eq_of_periodic`); this moves the energy of a Floer
+half-cylinder between the strips $`[-1, 0]` and $`[0, 1]`.
 
-Cutting the strip `ℝ × T` into the windows `(c - r, c + r) × T` for all centres `c ∈ ℝ` and
-integrating over `c` counts every point of the strip `2 r` times: the window integrals of a
-measurable function are measurable in `c`
-(`TauCeti.measurable_setLIntegral_Ioo_sub_add_prod`), and their integral over `c` is `2 r` times
-its integral over the strip (`TauCeti.lintegral_setLIntegral_Ioo_sub_add_prod`), by Tonelli. This
-reduces an estimate on the strip to estimates on windows with constants independent of `c`.
+Cutting the strip $`\mathbb{R} \times T` into the windows $`(c - r, c + r) \times T` for all centres
+$`c \in \mathbb{R}` and integrating over $`c` counts every point of the strip $`2 r` times: the
+window integrals of a measurable function are measurable in $`c`
+({forward}`TauCeti.measurable_setLIntegral_Ioo_sub_add_prod`), and their integral over $`c` is
+$`2 r` times its integral over the strip
+({forward}`TauCeti.lintegral_setLIntegral_Ioo_sub_add_prod`), by Tonelli. This reduces an estimate
+on the strip to estimates on windows with constants independent of $`c`.
 
-A bound that becomes small on the windows `(aₖ + ρ, bₖ - ρ) × T` of a sequence of functions for
-large `ρ`, as the energy lost between two levels of a broken Floer cylinder, passes to the windows
-`(a'ₖ + ρ, b'ₖ - ρ) × T` whose ends reach at most `C` beyond the original ones, `aₖ ≤ a'ₖ + C`
-and `b'ₖ ≤ bₖ + C`: these lie in the original windows once `ρ` is increased by `C`
-(`TauCeti.forall_exists_eventually_lintegral_Ioo_prod_lt_of_le`).
+A bound that becomes small on the windows $`(a_k + \rho, b_k - \rho) \times T` of a sequence of
+functions for large $`\rho`, as the energy lost between two levels of a broken Floer cylinder,
+passes to the windows $`(a'_k + \rho, b'_k - \rho) \times T` whose ends reach at most $`C` beyond
+the original ones, $`a_k \le a'_k + C` and $`b'_k \le b_k + C`: these lie in the original windows
+once $`\rho` is increased by $`C`
+({forward}`TauCeti.forall_exists_eventually_lintegral_Ioo_prod_lt_of_le`).
 -/
 
 public section
@@ -89,20 +98,21 @@ namespace TauCeti
 open Function MeasureTheory Set Filter Topology
 open scoped ENNReal
 
-/-- The rectangles `[-n, n] × T` increase with `n`. -/
+/-- The rectangles $`[-n, n] \times T` increase with $`n`. -/
 theorem monotone_Icc_neg_prod {β : Type*} (T : Set β) :
     Monotone fun n : ℕ ↦ Icc (-(n : ℝ)) n ×ˢ T := fun _ _ hmn ↦
   prod_mono (Icc_subset_Icc (neg_le_neg (Nat.cast_le.mpr hmn)) (Nat.cast_le.mpr hmn)) le_rfl
 
-/-- The rectangles `[-n, n] × T` exhaust the strip `ℝ × T`. -/
+/-- The rectangles $`[-n, n] \times T` exhaust the strip $`\mathbb{R} \times T`. -/
 theorem iUnion_Icc_neg_prod {β : Type*} (T : Set β) :
     ⋃ n : ℕ, Icc (-(n : ℝ)) n ×ˢ T = (univ : Set ℝ) ×ˢ T := by
   refine (iUnion_subset fun n ↦ prod_mono (subset_univ _) le_rfl).antisymm fun z hz ↦ ?_
   obtain ⟨n, hn⟩ := exists_nat_ge |z.1|
   exact mem_iUnion.mpr ⟨n, ⟨abs_le.mp hn, hz.2⟩⟩
 
-/-- The lower Lebesgue integrals of an `ℝ≥0∞`-valued function `f` over the rectangles
-`[-n, n] × T` converge to its lower Lebesgue integral over the strip `ℝ × T`. -/
+/-- The lower Lebesgue integrals of an $`\mathbb{R}\ge0\infty`-valued function {lean}`f` over the
+rectangles $`[-n, n] \times T` converge to its lower Lebesgue integral over the strip
+$`\mathbb{R} \times T`. -/
 theorem tendsto_setLIntegral_Icc_neg_prod {β : Type*} [MeasurableSpace β]
     (μ : Measure (ℝ × β)) (T : Set β) (f : ℝ × β → ℝ≥0∞) :
     Tendsto (fun n : ℕ ↦ ∫⁻ z in Icc (-(n : ℝ)) n ×ˢ T, f z ∂μ) atTop
@@ -110,8 +120,9 @@ theorem tendsto_setLIntegral_Icc_neg_prod {β : Type*} [MeasurableSpace β]
   rw [← iUnion_Icc_neg_prod]
   exact tendsto_setLIntegral_of_monotone (monotone_Icc_neg_prod T)
 
-/-- The integrals of a function `g` integrable on the strip `ℝ × T`, for measurable `T`, over the
-rectangles `[-n, n] × T` converge to its integral over the strip. -/
+/-- The integrals of a function {lean}`g` integrable on the strip $`\mathbb{R} \times T`, for
+measurable {lean}`T`, over the rectangles $`[-n, n] \times T` converge to its integral over the
+strip. -/
 theorem tendsto_setIntegral_Icc_neg_prod {β E : Type*} [MeasurableSpace β]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure (ℝ × β)} {T : Set β}
     (hT : MeasurableSet T) {g : ℝ × β → E} (hg : IntegrableOn g ((univ : Set ℝ) ×ˢ T) μ) :
@@ -122,10 +133,11 @@ theorem tendsto_setIntegral_Icc_neg_prod {β E : Type*} [MeasurableSpace β]
     (by rwa [iUnion_Icc_neg_prod])
   rwa [iUnion_Icc_neg_prod] at h
 
-/-- **Integrals over a strip by exhaustion, with a correction term.** If the integral of `f` over
-each rectangle `[-n, n] × T` is `ENNReal.ofReal (F(n) - F(-n) - G(n))`, where `F` tends to `A₁` at
-`-∞` and to `A₂` at `∞` and `G(n)` tends to `L`, then the integral of `f` over the strip `ℝ × T` is
-`ENNReal.ofReal (A₂ - A₁ - L)`. -/
+/-- *Integrals over a strip by exhaustion, with a correction term.* If the integral of {lean}`f`
+over each rectangle $`[-n, n] \times T` is {name}`ENNReal.ofReal` of $`F(n) - F(-n) - G(n)`, where
+{lean}`F` tends to {lean}`A₁` at $`-\infty` and to {lean}`A₂` at $`\infty` and $`G(n)` tends to
+{lean}`L`, then the integral of {lean}`f` over the strip $`\mathbb{R} \times T` is
+{lean}`ENNReal.ofReal (A₂ - A₁ - L)`. -/
 theorem setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} {f : ℝ × β → ℝ≥0∞} {F : ℝ → ℝ} {G : ℕ → ℝ} {A₁ A₂ L : ℝ}
     (hE : ∀ n : ℕ, ∫⁻ z in Icc (-(n : ℝ)) n ×ˢ T, f z ∂μ = ENNReal.ofReal (F n - F (-n) - G n))
@@ -138,10 +150,12 @@ theorem setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub {β : Type*} [Measurable
     (((htop.comp tendsto_natCast_atTop_atTop).sub
       (hbot.comp (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop))).sub hG)
 
-/-- **Integrals over a strip by exhaustion.** If the integral of `f` over each rectangle
-`[-n, n] × T` is `ENNReal.ofReal (F(n) - F(-n))`, where `F` tends to `A₁` at `-∞` and to `A₂` at
-`∞`, then the integral of `f` over the strip `ℝ × T` is `ENNReal.ofReal (A₂ - A₁)`, that is
-`A₂ - A₁` truncated at zero. -/
+/-- *Integrals over a strip by exhaustion.* If the integral of {lean}`f` over each rectangle
+$`[-n, n] \times T` is {name}`ENNReal.ofReal` of $`F(n) - F(-n)`, where {lean}`F` tends to
+{lean}`A₁` at $`-\infty` and to {lean}`A₂` at $`\infty`, then the integral of {lean}`f` over the
+strip $`\mathbb{R} \times T` is {lean}`ENNReal.ofReal (A₂ - A₁)`, that is $`A_2 - A_1` truncated at
+zero.
+-/
 theorem setLIntegral_univ_prod_eq_ofReal_of_tendsto {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} {f : ℝ × β → ℝ≥0∞} {F : ℝ → ℝ} {A₁ A₂ : ℝ}
     (hE : ∀ n : ℕ, ∫⁻ z in Icc (-(n : ℝ)) n ×ˢ T, f z ∂μ = ENNReal.ofReal (F n - F (-n)))
@@ -150,11 +164,12 @@ theorem setLIntegral_univ_prod_eq_ofReal_of_tendsto {β : Type*} [MeasurableSpac
   simpa using setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub (G := 0) (L := 0)
     (by simpa using hE) hbot htop tendsto_const_nhds
 
-/-- **Integrals over a strip by exhaustion, with an integral correction term.** Let `g` be
-integrable on the strip `ℝ × T`, for measurable `T`. If the integral of `f` over each rectangle
-`[-n, n] × T` is `ENNReal.ofReal (F(n) - F(-n) - ∫_{[-n, n] × T} g)`, where `F` tends to `A₁` at
-`-∞` and to `A₂` at `∞`, then the integral of `f` over the strip is
-`ENNReal.ofReal (A₂ - A₁ - ∫_{ℝ × T} g)`. -/
+/-- *Integrals over a strip by exhaustion, with an integral correction term.* Let {lean}`g` be
+integrable on the strip $`\mathbb{R} \times T`, for measurable {lean}`T`. If the integral of
+{lean}`f` over each rectangle $`[-n, n] \times T` is
+$`\operatorname{ofReal}\left(F(n) - F(-n) - \int_{[-n, n] \times T} g\right)`, where {lean}`F` tends
+to {lean}`A₁` at $`-\infty` and to {lean}`A₂` at $`\infty`, then the integral of {lean}`f` over the
+strip is $`\operatorname{ofReal}\left(A_2 - A_1 - \int_{\mathbb{R} \times T} g\right)`. -/
 theorem setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub_integral {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} (hT : MeasurableSet T) {f : ℝ × β → ℝ≥0∞} {g : ℝ × β → ℝ}
     {F : ℝ → ℝ} {A₁ A₂ : ℝ} (hg : IntegrableOn g ((univ : Set ℝ) ×ˢ T) μ)
@@ -166,10 +181,10 @@ theorem setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub_integral {β : Type*} [M
   setLIntegral_univ_prod_eq_ofReal_of_tendsto_sub hE hbot htop
     (tendsto_setIntegral_Icc_neg_prod hT hg)
 
-/-- **Integrals over a half-strip by exhaustion.** If the integral of `f` over each rectangle
-`[b, b + n] × T` is `ENNReal.ofReal (F(b + n) - F(b))`, where `F` tends to `L` at `∞`, then the
-integral of `f` over the half-strip `[b, ∞) × T` is `ENNReal.ofReal (L - F(b))`, that is
-`L - F(b)` truncated at zero. -/
+/-- *Integrals over a half-strip by exhaustion.* If the integral of {lean}`f` over each rectangle
+$`[b, b + n] \times T` is {name}`ENNReal.ofReal` of $`F(b + n) - F(b)`, where {lean}`F` tends to
+{lean}`L` at $`\infty`, then the integral of {lean}`f` over the half-strip $`[b, \infty) \times T`
+is {name}`ENNReal.ofReal` of $`L - F(b)`, that is $`L - F(b)` truncated at zero. -/
 theorem setLIntegral_Ici_prod_eq_ofReal_of_tendsto {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} {f : ℝ × β → ℝ≥0∞} {F : ℝ → ℝ} {b L : ℝ}
     (hE : ∀ n : ℕ, ∫⁻ z in Icc b (b + n) ×ˢ T, f z ∂μ = ENNReal.ofReal (F (b + n) - F b))
@@ -190,10 +205,11 @@ theorem setLIntegral_Ici_prod_eq_ofReal_of_tendsto {β : Type*} [MeasurableSpace
   exact (ENNReal.continuous_ofReal.tendsto _).comp
     ((htop.comp (tendsto_atTop_add_const_left _ b tendsto_natCast_atTop_atTop)).sub_const _)
 
-/-- **Integrals over a negative half-strip by exhaustion.** If the integral of `f` over each
-rectangle `[b - n, b] × T` is `ENNReal.ofReal (F(b) - F(b - n))`, where `F` tends to `L` at `-∞`,
-then the integral of `f` over the half-strip `(-∞, b] × T` is `ENNReal.ofReal (F(b) - L)`, that
-is `F(b) - L` truncated at zero. -/
+/-- *Integrals over a negative half-strip by exhaustion.* If the integral of {lean}`f` over each
+rectangle $`[b - n, b] \times T` is {name}`ENNReal.ofReal` of $`F(b) - F(b - n)`, where {lean}`F`
+tends to {lean}`L` at $`-\infty`, then the integral of {lean}`f` over the half-strip
+$`(-\infty, b] \times T` is {name}`ENNReal.ofReal` of $`F(b) - L`, that is $`F(b) - L` truncated at
+zero. -/
 theorem setLIntegral_Iic_prod_eq_ofReal_of_tendsto {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} {f : ℝ × β → ℝ≥0∞} {F : ℝ → ℝ} {b L : ℝ}
     (hE : ∀ n : ℕ, ∫⁻ z in Icc (b - n) b ×ˢ T, f z ∂μ = ENNReal.ofReal (F b - F (b - n)))
@@ -215,9 +231,10 @@ theorem setLIntegral_Iic_prod_eq_ofReal_of_tendsto {β : Type*} [MeasurableSpace
     ((hbot.comp (tendsto_atBot_add_const_left _ b
       (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop))).const_sub _)
 
-/-- A function on the strip `ℝ × T`, periodic in the first variable with period `c` and with
-finite integral over the strip, has zero integral over each period rectangle `(a, a + c] × T`:
-the disjoint translates of the rectangle inside the strip all have the same integral. -/
+/-- A function on the strip $`\mathbb{R} \times T`, periodic in the first variable with period
+{lean}`c` and with finite integral over the strip, has zero integral over each period rectangle
+$`(a, a + c] \times T`: the disjoint translates of the rectangle inside the strip all have the same
+integral. -/
 private theorem setLIntegral_Ioc_prod_eq_zero_of_periodic {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} (hT : MeasurableSet T) {f : ℝ × β → ℝ≥0∞} {c : ℝ}
     (hμ : MeasurePreserving (fun z : ℝ × β ↦ (z.1 + c, z.2)) μ μ)
@@ -257,10 +274,10 @@ private theorem setLIntegral_Ioc_prod_eq_zero_of_periodic {β : Type*} [Measurab
     exact hfin (top_le_iff.1 ((ENNReal.tsum_const_eq_top_of_ne_zero (α := ℕ) h) ▸ hle))
   simpa [S] using h0
 
-/-- **Periodic functions on a strip.** Let `μ` be a measure on `ℝ × β` invariant under the
-translation `(s, t) ↦ (s + c, t)` for some `c > 0`, and let `f` be periodic in `s` with period `c`
-on the strip `ℝ × T`. If the integral of `f` over the strip is finite, then it is zero. No
-measurability of `f` is assumed. -/
+/-- *Periodic functions on a strip.* Let {lean}`μ` be a measure on $`\mathbb{R} \times \beta`
+invariant under the translation $`(s, t) \mapsto (s + c, t)` for some $`c > 0`, and let {lean}`f` be
+periodic in $`s` with period {lean}`c` on the strip $`\mathbb{R} \times T`. If the integral of
+{lean}`f` over the strip is finite, then it is zero. No measurability of {lean}`f` is assumed. -/
 theorem setLIntegral_univ_prod_eq_zero_of_periodic {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {T : Set β} (hT : MeasurableSet T) {f : ℝ × β → ℝ≥0∞} {c : ℝ}
     (hc : 0 < c) (hμ : MeasurePreserving (fun z : ℝ × β ↦ (z.1 + c, z.2)) μ μ)
@@ -277,9 +294,10 @@ theorem setLIntegral_univ_prod_eq_zero_of_periodic {β : Type*} [MeasurableSpace
   refine (lintegral_iUnion_le _ _).trans (le_of_eq ?_)
   simp [setLIntegral_Ioc_prod_eq_zero_of_periodic hT hμ hf hfin]
 
-/-- **Functions periodic in the second variable.** If `g` is measurable on `α × ℝ` and of period
-`c > 0` in its second variable, its integrals over all the horizontal strips `α × [τ, τ + c]` of
-width `c` agree with its integral over `α × [0, c]`, for any s-finite measure `μ` on `α`. -/
+/-- *Functions periodic in the second variable.* If {lean}`g` is measurable on
+$`\alpha \times \mathbb{R}` and of period $`c > 0` in its second variable, its integrals over all
+the horizontal strips $`\alpha \times [\tau, \tau + c]` of width {lean}`c` agree with its integral
+over $`\alpha \times [0, c]`, for any s-finite measure {lean}`μ` on {lean}`α`. -/
 theorem setLIntegral_univ_prod_Icc_add_eq_of_periodic {α : Type*} [MeasurableSpace α]
     {μ : Measure α} [SFinite μ] {c : ℝ} (hc : 0 < c) {g : α × ℝ → ℝ≥0∞} (hg : Measurable g)
     (hper : ∀ s t, g (s, t + c) = g (s, t)) (τ : ℝ) :
@@ -297,10 +315,10 @@ theorem setLIntegral_univ_prod_Icc_add_eq_of_periodic {α : Type*} [MeasurableSp
     simp only [Periodic.lift_coe]
   simpa only [zero_add] using (key τ).trans (key 0).symm
 
-/-- **Translating by a period over part of the strip.** If `g` has period `c` in its second
-variable over a measurable set `S`, its integral over `S × (T - c)` is its integral over `S × T`,
-for every measurable `T ⊆ ℝ` and every s-finite measure `μ` on `α`. No measurability of `g` is
-needed. -/
+/-- *Translating by a period over part of the strip.* If {lean}`g` has period {lean}`c` in its
+second variable over a measurable set {lean}`S`, its integral over $`S \times (T - c)` is its
+integral over $`S \times T`, for every measurable $`T \subseteq \mathbb{R}` and every s-finite
+measure {lean}`μ` on {lean}`α`. No measurability of {lean}`g` is needed. -/
 theorem setLIntegral_prod_preimage_add_eq_of_periodic {α : Type*} [MeasurableSpace α]
     {μ : Measure α} [SFinite μ] {c : ℝ} {S : Set α} (hS : MeasurableSet S) {g : α × ℝ → ℝ≥0∞}
     (hper : ∀ s ∈ S, ∀ t, g (s, t + c) = g (s, t)) {T : Set ℝ} (hT : MeasurableSet T) :
@@ -317,15 +335,16 @@ theorem setLIntegral_prod_preimage_add_eq_of_periodic {α : Type*} [MeasurableSp
   exact setLIntegral_congr_fun (hS.prod (measurable_add_const c hT)) fun z hz ↦
     (hper z.1 hz.1 z.2).symm
 
-/-- The pairs `(c, z)` whose point `z` lies in the window `(c - r, c + r) × T` about `c`. -/
+/-- The pairs $`(c, z)` whose point $`z` lies in the window $`(c - r, c + r) \times T` about $`c`.
+-/
 private theorem measurableSet_fst_snd_mem_Ioo_sub_add {β : Type*} [MeasurableSpace β] (r : ℝ) :
     MeasurableSet {x : ℝ × (ℝ × β) | x.2.1 ∈ Ioo (x.1 - r) (x.1 + r)} := by
   simp only [mem_Ioo]
   exact (measurableSet_lt (by fun_prop) (by fun_prop)).inter
     (measurableSet_lt (by fun_prop) (by fun_prop))
 
-/-- The integral over the window `(c - r, c + r) × T` as an integral over the strip `ℝ × T` of a
-function of `(c, z)`. -/
+/-- The integral over the window $`(c - r, c + r) \times T` as an integral over the strip
+$`\mathbb{R} \times T` of a function of $`(c, z)`. -/
 private theorem setLIntegral_Ioo_sub_add_prod_eq_indicator {β : Type*} [MeasurableSpace β]
     (μ : Measure (ℝ × β)) (T : Set β) (g : ℝ × β → ℝ≥0∞) (r c : ℝ) :
     ∫⁻ z in Ioo (c - r) (c + r) ×ˢ T, g z ∂μ =
@@ -341,8 +360,8 @@ private theorem setLIntegral_Ioo_sub_add_prod_eq_indicator {β : Type*} [Measura
   refine lintegral_congr fun z ↦ ?_
   simp only [indicator, mem_prod, mem_univ, and_true, mem_ofPred_eq]
 
-/-- The integral of a measurable function over the window `(c - r, c + r) × T` is measurable in
-the centre `c`. -/
+/-- The integral of a measurable function over the window $`(c - r, c + r) \times T` is measurable
+in the centre $`c`. -/
 theorem measurable_setLIntegral_Ioo_sub_add_prod {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} [SFinite μ] {g : ℝ × β → ℝ≥0∞} (hg : Measurable g) (r : ℝ)
     (T : Set β) :
@@ -351,9 +370,9 @@ theorem measurable_setLIntegral_Ioo_sub_add_prod {β : Type*} [MeasurableSpace �
   exact ((hg.comp measurable_snd).indicator
     (measurableSet_fst_snd_mem_Ioo_sub_add r)).lintegral_prod_right'
 
-/-- **Averaging over windows.** The integrals of a measurable function over the windows
-`(c - r, c + r) × T` of the strip `ℝ × T`, integrated over the centre `c`, give `2 r` times its
-integral over the strip. -/
+/-- *Averaging over windows.* The integrals of a measurable function over the windows
+$`(c - r, c + r) \times T` of the strip $`\mathbb{R} \times T`, integrated over the centre $`c`,
+give $`2 r` times its integral over the strip. -/
 theorem lintegral_setLIntegral_Ioo_sub_add_prod {β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} [SFinite μ] {g : ℝ × β → ℝ≥0∞} (hg : Measurable g) (r : ℝ)
     (T : Set β) :
@@ -378,9 +397,10 @@ theorem lintegral_setLIntegral_Ioo_sub_add_prod {β : Type*} [MeasurableSpace β
   congr 2
   ring
 
-/-- If `|s_i| → ∞` and the translated window `[a + s_i, b + s_i] × T` eventually lies in `E`, then
-it eventually lies in `E` and outside the band `|z.1| < R`, for every `R`. These windows are thus
-sets to which `TauCeti.tendsto_setLIntegral_of_eventually_subset` applies. -/
+/-- If $`|s_i| \to \infty` and the translated window $`[a + s_i, b + s_i] \times T` eventually lies
+in {lean}`E`, then it eventually lies in {lean}`E` and outside the band $`|z_1| < R`, for every
+{lean}`R`. These windows are thus sets to which
+{forward}`TauCeti.tendsto_setLIntegral_of_eventually_subset` applies. -/
 theorem eventually_Icc_add_prod_subset_inter {ι β : Type*} {l : Filter ι} {s : ι → ℝ}
     {T : Set β} {E : Set (ℝ × β)} {a b : ℝ} (hs : Tendsto s l (cocompact ℝ))
     (hW : ∀ᶠ i in l, Icc (a + s i) (b + s i) ×ˢ T ⊆ E) (R : ℝ) :
@@ -399,19 +419,19 @@ theorem eventually_Icc_add_prod_subset_inter {ι β : Type*} {l : Filter ι} {s 
     simpa using abs_sub z.1 (z.1 - s i)
   exact (by linarith : R ≤ |z.1|)
 
-/-- If every translated window `[a + s_i, b + s_i] × T` eventually lies in `E`, then so does the
-translate `z + (s_i, 0)` of every point `z` of the strip `ℝ × T`. -/
+/-- If every translated window $`[a + s_i, b + s_i] \times T` eventually lies in {lean}`E`, then so
+does the translate $`z + (s_i, 0)` of every point {lean}`z` of the strip $`\mathbb{R} \times T`. -/
 theorem eventually_add_mem_of_eventually_Icc_prod_subset {ι β : Type*} [AddZeroClass β]
     {l : Filter ι} {s : ι → ℝ} {T : Set β} {E : Set (ℝ × β)}
     (hW : ∀ a b : ℝ, ∀ᶠ i in l, Icc (a + s i) (b + s i) ×ˢ T ⊆ E) :
     ∀ z ∈ (univ : Set ℝ) ×ˢ T, ∀ᶠ i in l, z + (s i, 0) ∈ E :=
   fun z hz ↦ (hW z.1 z.1).mono fun _ hi ↦ hi ⟨⟨by simp, by simp⟩, by simpa using hz.2⟩
 
-/-- **Integrals over sets escaping along the strip.** If `f` has finite integral over `E`, then its
-integrals over sets `A i` that eventually lie in `E` and outside every band `|z.1| < R` tend to
-zero. For the energy density of a half-cylinder of finite energy, this says that the energy over
-a window translated towards the end tends to zero. No measurability of `f`, `E` or `A i` is
-assumed. -/
+/-- *Integrals over sets escaping along the strip.* If {lean}`f` has finite integral over {lean}`E`,
+then its integrals over sets $`A(i)` that eventually lie in {lean}`E` and outside every band
+$`|z_1| < R` tend to zero. For the energy density of a half-cylinder of finite energy, this says
+that the energy over a window translated towards the end tends to zero. No measurability of
+{lean}`f`, {lean}`E` or $`A(i)` is assumed. -/
 theorem tendsto_setLIntegral_of_eventually_subset {ι β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {E : Set (ℝ × β)} {f : ℝ × β → ℝ≥0∞}
     (hE : ∫⁻ z in E, f z ∂μ ≠ ∞) {l : Filter ι} {A : ι → Set (ℝ × β)}
@@ -444,10 +464,11 @@ theorem tendsto_setLIntegral_of_eventually_subset {ι β : Type*} [MeasurableSpa
     _ = ν (C n) := (hν n).symm
     _ ≤ ε := hn n le_rfl
 
-/-- If the integrals of `fₖ` over the windows `(aₖ + ρ, bₖ - ρ) × T` are eventually small for large
-`ρ`, then so are its integrals over the windows `(a'ₖ + ρ, b'ₖ - ρ) × T` whose ends reach at most
-`C` beyond the original ones, `aₖ ≤ a'ₖ + C` and `b'ₖ ≤ bₖ + C`. These new windows may be wider
-at the same `ρ`, but they lie in the original windows once `ρ` is increased by `C`. -/
+/-- If the integrals of $`f_k` over the windows $`(a_k + \rho, b_k - \rho) \times T` are eventually
+small for large $`\rho`, then so are its integrals over the windows
+$`(a'_k + \rho, b'_k - \rho) \times T` whose ends reach at most {lean}`C` beyond the original ones,
+$`a_k \le a'_k + C` and $`b'_k \le b_k + C`. These new windows may be wider at the same $`\rho`, but
+they lie in the original windows once $`\rho` is increased by {lean}`C`. -/
 theorem forall_exists_eventually_lintegral_Ioo_prod_lt_of_le {ι β : Type*} [MeasurableSpace β]
     {μ : Measure (ℝ × β)} {l : Filter ι} {f : ι → ℝ × β → ℝ≥0∞} {T : Set β} {a b a' b' : ι → ℝ}
     {C : ℝ} (ha : ∀ k, a k ≤ a' k + C) (hb : ∀ k, b' k ≤ b k + C)

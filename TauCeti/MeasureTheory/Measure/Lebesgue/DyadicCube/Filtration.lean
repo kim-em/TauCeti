@@ -12,71 +12,81 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.Partition
 import TauCeti.MeasureTheory.MeasurableSpace.Comap
 import TauCeti.MeasureTheory.Measure.Trim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shifted dyadic filtrations of `ℝⁿ`
+# Shifted dyadic filtrations of $`\mathbb{R}^n`
 
-Each shifted dyadic grid of `ℝⁿ = ι → ℝ` (`TauCeti.shiftedDyadicCube`) is nested, so its levels
-form a filtration indexed by `ℤ`. Time `n` corresponds to the cubes of side `2⁻ⁿ`: the σ-algebra
-`TauCeti.shiftedDyadicFiltration a n` consists of the unions of the cubes of level `-n` of the
-grid with shift `a`, so time runs from coarse to fine. The past is unbounded and, in positive
-dimension, Lebesgue measure is infinite, but every cube has finite measure for every measure `μ`
-that is finite on compact sets, so each level is σ-finite for such `μ`.
+Each shifted dyadic grid of $`\mathbb{R}^n = \iota \to \mathbb{R}`
+({name}`TauCeti.shiftedDyadicCube`) is nested, so its levels form a filtration indexed by
+$`\mathbb{Z}`. Time $`n` corresponds to the cubes of side $`2^{-n}`: the σ-algebra
+{forward}`TauCeti.shiftedDyadicFiltration` applied to $`a` and $`n` consists of the unions of the
+cubes of level $`-n` of the grid with shift $`a`, so time runs from coarse to fine. The past is
+unbounded and, in positive dimension, Lebesgue measure is infinite, but every cube has finite
+measure for every measure $`\mu` that is finite on compact sets, so each level is σ-finite for such
+$`\mu`.
 
 Conditioning on a level replaces a function by its averages over the cubes of that level. Writing
-`Q(n, x)` for the cube of side `2⁻ⁿ` containing `x`:
+$`Q(n, x)` for the cube of side $`2^{-n}` containing $`x`:
 
-* for every `g` with values in `[0, ∞]`, the nonnegative conditional expectation
-  `MeasureTheory.condLExp` of `g` agrees almost everywhere with `x ↦ ⨍⁻_{Q(n, x)} g ∂μ`;
-* for every integrable Banach-valued `f`, Mathlib's conditional expectation of `f` agrees almost
-  everywhere with `x ↦ ⨍_{Q(n, x)} f ∂μ`;
-* for every locally integrable Banach-valued `f`, the cube-average function
-  `x ↦ ⨍_{Q(n, x)} f ∂μ` is a relative conditional expectation of `f`.
+* for every $`g` with values in $`[0, \infty]`, the nonnegative conditional expectation
+  {name}`MeasureTheory.condLExp` of $`g` agrees almost everywhere with
+  $`x \mapsto \frac{1}{\mu(Q(n, x))} \int^{-}_{Q(n, x)} g \, \partial\mu`;
+* for every integrable Banach-valued $`f`, Mathlib's conditional expectation of $`f` agrees almost
+  everywhere with $`x \mapsto \frac{1}{\mu(Q(n, x))} \int_{Q(n, x)} f \, \partial\mu`;
+* for every locally integrable Banach-valued $`f`, the cube-average function
+  $`x \mapsto \frac{1}{\mu(Q(n, x))} \int_{Q(n, x)} f \, \partial\mu` is a relative conditional
+  expectation of $`f`.
 
 In this way the dyadic maximal function of each grid, and the cube averages of a locally integrable
-function, become martingale objects, to which Doob's inequalities and the John–Nirenberg
-inequality for adapted sequences apply. The levels generate the Borel σ-algebra
-(`TauCeti.iSup_comap_shiftedDyadicIndex`), which gives Lebesgue differentiation along each shifted
-grid in `TauCeti/MeasureTheory/Measure/Lebesgue/DyadicCube/Differentiation.lean`.
+function, become martingale objects, to which Doob's inequalities and the John–Nirenberg inequality
+for adapted sequences apply. The levels generate the Borel σ-algebra
+({name}`TauCeti.iSup_comap_shiftedDyadicIndex`), which gives Lebesgue differentiation along each
+shifted grid in
+{module -checked}`TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Differentiation`.
 
-Writing `d` for the dimension (the cardinality of `ι`), every cube of level `k + 1` is the union
-of `2ᵈ` cubes of level `k`, so the filtration is *regular* for Lebesgue measure and every other
-additive Haar measure: a set `A` measurable at time `n` lies in the set `G` measurable at time
-`n - 1` formed by the parents of its cubes, and `μ G ≤ 2ᵈ μ A`. This is the hypothesis under
-which the John–Nirenberg inequality for adapted sequences compares conditional oscillations of
+Writing $`d` for the dimension (the cardinality of $`\iota`), every cube of level $`k + 1` is the
+union of $`2^d` cubes of level $`k`, so the filtration is _regular_ for Lebesgue measure and every
+other additive Haar measure: a set $`A` measurable at time $`n` lies in the set $`G` measurable at
+time $`n - 1` formed by the parents of its cubes, and $`\mu G \le 2^d \mu A`. This is the hypothesis
+under which the John–Nirenberg inequality for adapted sequences compares conditional oscillations of
 different orders.
 
-The filtration is the `ℝⁿ` counterpart of the dyadic filtration of the unit interval
-(`TauCeti.unitInterval.dyadicFiltration`), whose levels also generate the Borel σ-algebra
-(`TauCeti.unitInterval.iSup_dyadicFiltration`).
+The filtration is the $`\mathbb{R}^n` counterpart of the dyadic filtration of the unit interval
+({name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic")}`TauCeti.unitInterval.dyadicFiltration`),
+whose levels also generate the Borel σ-algebra
+({name (scope := "TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic")}`TauCeti.unitInterval.iSup_dyadicFiltration`).
 
 ## Main declarations
 
-* `TauCeti.shiftedDyadicFiltration a`: the filtration of the shifted dyadic grid with shift `a`.
-* `TauCeti.shiftedDyadicFiltration_eq_comap`, `TauCeti.shiftedDyadicFiltration_eq_generateFrom`:
-  its level `n` is generated by the shifted dyadic index of level `-n`, equivalently by the cubes
-  of level `-n`.
-* `TauCeti.measurableSet_shiftedDyadicFiltration_shiftedDyadicCube_iff`: in positive dimension, a
-  cube of level `k` is measurable at time `n` exactly when `-n ≤ k`.
-* `TauCeti.sigmaFiniteFiltration_shiftedDyadicFiltration`: a measure finite on compact sets is
-  σ-finite on every level.
-* `MeasureTheory.LocallyIntegrable.sigmaIntegrable_shiftedDyadicFiltration`: a locally integrable
-  function is σ-integrable at every level.
-* `TauCeti.condLExp_shiftedDyadicFiltration_ae_eq`,
-  `TauCeti.condExp_shiftedDyadicFiltration_ae_eq`,
-  `TauCeti.isRelativeCondExp_shiftedDyadicFiltration`: conditional expectations are cube
+* {forward}`TauCeti.shiftedDyadicFiltration` applied to $`a`: the filtration of the shifted dyadic
+  grid with shift $`a`.
+* {forward}`TauCeti.shiftedDyadicFiltration_eq_comap`,
+  {forward}`TauCeti.shiftedDyadicFiltration_eq_generateFrom`: its level $`n` is generated by the
+  shifted dyadic index of level $`-n`, equivalently by the cubes of level $`-n`.
+* {forward}`TauCeti.measurableSet_shiftedDyadicFiltration_shiftedDyadicCube_iff`: in positive
+  dimension, a cube of level $`k` is measurable at time $`n` exactly when $`-n \le k`.
+* {forward}`TauCeti.sigmaFiniteFiltration_shiftedDyadicFiltration`: a measure finite on compact sets
+  is σ-finite on every level.
+* {forward}`MeasureTheory.LocallyIntegrable.sigmaIntegrable_shiftedDyadicFiltration`: a locally
+  integrable function is σ-integrable at every level.
+* {forward}`TauCeti.condLExp_shiftedDyadicFiltration_ae_eq`,
+  {forward}`TauCeti.condExp_shiftedDyadicFiltration_ae_eq`,
+  {forward}`TauCeti.isRelativeCondExp_shiftedDyadicFiltration`: conditional expectations are cube
   averages.
-* `TauCeti.iSup_shiftedDyadicFiltration`: the levels generate the Borel σ-algebra.
-* `TauCeti.biUnion_shiftedDyadicCube_image_shiftedDyadicIndex`: a set measurable at time `n` is
-  the union of the cubes of level `-n` that it meets.
-* `TauCeti.exists_shiftedDyadicFiltration_sub_one_superset_measure_le`,
-  `TauCeti.exists_shiftedDyadicFiltration_sub_one_superset_addHaar_le`: regularity of the
-  filtration, for a measure under which each cube has at most `K` times the mass of each of its
-  children, and with `K = 2ᵈ` for additive Haar measures, `d` being the dimension.
+* {forward}`TauCeti.iSup_shiftedDyadicFiltration`: the levels generate the Borel σ-algebra.
+* {forward}`TauCeti.biUnion_shiftedDyadicCube_image_shiftedDyadicIndex`: a set measurable at time
+  $`n` is the union of the cubes of level $`-n` that it meets.
+* {forward}`TauCeti.exists_shiftedDyadicFiltration_sub_one_superset_measure_le`,
+  {forward}`TauCeti.exists_shiftedDyadicFiltration_sub_one_superset_addHaar_le`: regularity of the
+  filtration, for a measure under which each cube has at most $`K` times the mass of each of its
+  children, and with $`K = 2^d` for additive Haar measures, $`d` being the dimension.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Sections 3.2 and 3.3.
 -/
 
@@ -95,30 +105,32 @@ variable [Finite ι]
 
 /-! ### The filtration -/
 
-/-- The **shifted dyadic filtration** of `ℝⁿ = ι → ℝ` with shift `a`: at time `n` it is the
-σ-algebra of the unions of the cubes of side `2⁻ⁿ` of the shifted dyadic grid with shift `a`,
-that is, the σ-algebra generated by the shifted dyadic index of level `-n`. -/
+/-- The *shifted dyadic filtration* of $`\mathbb{R}^n = \iota \to \mathbb{R}` with shift {lean}`a`:
+at time $`n` it is the σ-algebra of the unions of the cubes of side $`2^{-n}` of the shifted dyadic
+grid with shift {lean}`a`, that is, the σ-algebra generated by the shifted dyadic index of level
+$`-n`. -/
 noncomputable def shiftedDyadicFiltration (a : ι → Fin 3) :
     Filtration ℤ (inferInstance : MeasurableSpace (ι → ℝ)) where
   seq n := .comap (shiftedDyadicIndex a (-n)) ⊤
   mono' _ _ hnn' := antitone_comap_shiftedDyadicIndex a (neg_le_neg hnn')
   le' n := comap_shiftedDyadicIndex_le a (-n)
 
-/-- The shifted dyadic filtration at time `n` is generated by the shifted dyadic index of level
-`-n`. -/
+/-- The shifted dyadic filtration at time {lean}`n` is generated by the shifted dyadic index of
+level $`-n`. -/
 theorem shiftedDyadicFiltration_eq_comap (a : ι → Fin 3) (n : ℤ) :
     shiftedDyadicFiltration a n = .comap (shiftedDyadicIndex a (-n)) ⊤ :=
   (rfl)
 
-/-- The shifted dyadic filtration at time `n` is generated by the cubes of level `-n`, so a
-σ-algebra contains it as soon as it contains those cubes (`MeasurableSpace.generateFrom_le`). -/
+/-- The shifted dyadic filtration at time {lean}`n` is generated by the cubes of level $`-n`, so a
+σ-algebra contains it as soon as it contains those cubes ({name}`MeasurableSpace.generateFrom_le`).
+-/
 theorem shiftedDyadicFiltration_eq_generateFrom (a : ι → Fin 3) (n : ℤ) :
     shiftedDyadicFiltration a n =
       MeasurableSpace.generateFrom (range (shiftedDyadicCube a (-n))) :=
   comap_shiftedDyadicIndex_eq_generateFrom a (-n)
 
-/-- A cube of level `k` of the grid is measurable for the shifted dyadic filtration at every time
-`n ≥ -k`. -/
+/-- A cube of level {lean}`k` of the grid is measurable for the shifted dyadic filtration at every
+time $`n \ge -k`. -/
 theorem measurableSet_shiftedDyadicFiltration_shiftedDyadicCube (a : ι → Fin 3) {n k : ℤ}
     (h : -n ≤ k) (m : ι → ℤ) :
     MeasurableSet[shiftedDyadicFiltration a n] (shiftedDyadicCube a k m) := by
@@ -126,9 +138,9 @@ theorem measurableSet_shiftedDyadicFiltration_shiftedDyadicCube (a : ι → Fin 
   exact antitone_comap_shiftedDyadicIndex a h _
     (MeasurableSpace.measurableSet_comap.2 ⟨{m}, trivial, preimage_shiftedDyadicIndex_singleton ..⟩)
 
-/-- In positive dimension, a cube of level `k` of the grid is measurable for the shifted dyadic
-filtration at time `n` exactly when `n ≥ -k`. A cube of a finer level is a proper subset of the
-cube of level `-n` containing it, so it is not a union of cubes of level `-n`. -/
+/-- In positive dimension, a cube of level {lean}`k` of the grid is measurable for the shifted
+dyadic filtration at time {lean}`n` exactly when $`n \ge -k`. A cube of a finer level is a proper
+subset of the cube of level $`-n` containing it, so it is not a union of cubes of level $`-n`. -/
 @[simp]
 theorem measurableSet_shiftedDyadicFiltration_shiftedDyadicCube_iff [Nonempty ι]
     {a : ι → Fin 3} {n k : ℤ} {m : ι → ℤ} :
@@ -147,8 +159,8 @@ theorem measurableSet_shiftedDyadicFiltration_shiftedDyadicCube_iff [Nonempty ι
     pow_le_pow_iff_left₀ (by positivity) (by positivity) Fintype.card_ne_zero,
     zpow_le_zpow_iff_right₀ one_lt_two] at hle
 
-/-- A function of the cube of level `-n` containing the point is strongly measurable for the
-shifted dyadic filtration at time `n`. -/
+/-- A function of the cube of level $`-n` containing the point is strongly measurable for the
+shifted dyadic filtration at time {lean}`n`. -/
 theorem stronglyMeasurable_comp_shiftedDyadicIndex {E : Type*}
     [TopologicalSpace E] (a : ι → Fin 3) (n : ℤ) (F : (ι → ℤ) → E) :
     StronglyMeasurable[shiftedDyadicFiltration a n] fun x => F (shiftedDyadicIndex a (-n) x) := by
@@ -156,8 +168,8 @@ theorem stronglyMeasurable_comp_shiftedDyadicIndex {E : Type*}
   exact (StronglyMeasurable.of_discrete (f := F)).comp_measurable
     ((comap_measurable _).mono le_rfl le_top)
 
-/-- The cubes of a shifted dyadic grid generate the Borel σ-algebra of `ℝⁿ`: the shifted dyadic
-filtration exhausts it. -/
+/-- The cubes of a shifted dyadic grid generate the Borel σ-algebra of $`\mathbb{R}^n`: the shifted
+dyadic filtration exhausts it. -/
 @[simp]
 theorem iSup_shiftedDyadicFiltration (a : ι → Fin 3) :
     ⨆ n, shiftedDyadicFiltration a n = (inferInstance : MeasurableSpace (ι → ℝ)) := by
@@ -167,8 +179,8 @@ theorem iSup_shiftedDyadicFiltration (a : ι → Fin 3) :
 
 /-! ### Unions of cubes and regularity -/
 
-/-- A set measurable for the shifted dyadic filtration at time `n` is the union of the cubes of
-level `-n` that it meets. -/
+/-- A set measurable for the shifted dyadic filtration at time {lean}`n` is the union of the cubes
+of level $`-n` that it meets. -/
 theorem biUnion_shiftedDyadicCube_image_shiftedDyadicIndex {a : ι → Fin 3} {n : ℤ}
     {A : Set (ι → ℝ)} (hA : MeasurableSet[shiftedDyadicFiltration a n] A) :
     ⋃ m ∈ shiftedDyadicIndex a (-n) '' A, shiftedDyadicCube a (-n) m = A := by
@@ -177,11 +189,11 @@ theorem biUnion_shiftedDyadicCube_image_shiftedDyadicIndex {a : ι → Fin 3} {n
   simp_rw [← preimage_shiftedDyadicIndex_singleton]
   rw [biUnion_preimage_singleton, preimage_image_preimage]
 
-/-- **Shifted dyadic filtrations are regular for dyadically doubling measures.** Suppose that the
-cube of each level `k + 1` containing a point has at most `K` times the `μ`-measure of the cube
-of level `k` containing it. Then every set `A` measurable at time `n` lies in a set `G` measurable
-at the previous time `n - 1` with `μ G ≤ K μ A`, namely the union of the parents of the cubes
-of `A`. -/
+/-- *Shifted dyadic filtrations are regular for dyadically doubling measures.* Suppose that the cube
+of each level $`k + 1` containing a point has at most {lean}`K` times the {lean}`μ`-measure of the
+cube of level $`k` containing it. Then every set {lean}`A` measurable at time {lean}`n` lies in a
+set $`G` measurable at the previous time $`n - 1` with $`\mu G \le K \mu A`, namely the union of the
+parents of the cubes of {lean}`A`. -/
 theorem exists_shiftedDyadicFiltration_sub_one_superset_measure_le {μ : Measure (ι → ℝ)}
     {K : ℝ≥0∞} {a : ι → Fin 3}
     (hμ : ∀ k x, μ (shiftedDyadicCube a (k + 1) (shiftedDyadicIndex a (k + 1) x)) ≤
@@ -224,9 +236,10 @@ theorem exists_shiftedDyadicFiltration_sub_one_superset_measure_le {μ : Measure
 
 end Finite
 
-/-- **Shifted dyadic filtrations are regular for Haar measures**, with constant `2ᵈ` in
-dimension `d`: for an additive Haar measure `μ`, such as Lebesgue measure, every set `A`
-measurable at time `n` lies in a set `G` measurable at time `n - 1` with `μ G ≤ 2ᵈ μ A`. -/
+/-- *Shifted dyadic filtrations are regular for Haar measures*, with constant $`2^d` in dimension
+$`d`: for an additive Haar measure {lean}`μ`, such as Lebesgue measure, every set {lean}`A`
+measurable at time {lean}`n` lies in a set $`G` measurable at time $`n - 1` with
+$`\mu G \le 2^d \mu A`. -/
 theorem exists_shiftedDyadicFiltration_sub_one_superset_addHaar_le [Fintype ι]
     (μ : Measure (ι → ℝ)) [μ.IsAddHaarMeasure] {a : ι → Fin 3} {n : ℤ} {A : Set (ι → ℝ)}
     (hA : MeasurableSet[shiftedDyadicFiltration a n] A) :
@@ -264,9 +277,10 @@ theorem _root_.MeasureTheory.LocallyIntegrable.sigmaIntegrable_shiftedDyadicFilt
 
 /-! ### Conditional expectations are cube averages -/
 
-/-- **Nonnegative conditional expectations on a shifted dyadic filtration are cube averages.**
-For any `g : ℝⁿ → [0, ∞]`, conditioning on the shifted dyadic filtration at time `n` gives almost
-everywhere the average of `g` over the cube of side `2⁻ⁿ` containing the point. -/
+/-- *Nonnegative conditional expectations on a shifted dyadic filtration are cube averages.* For any
+$`g : \mathbb{R}^n \to [0, \infty]`, conditioning on the shifted dyadic filtration at time {lean}`n`
+gives almost everywhere the average of {lean}`g` over the cube of side $`2^{-n}` containing the
+point. -/
 theorem condLExp_shiftedDyadicFiltration_ae_eq (a : ι → Fin 3) (g : (ι → ℝ) → ℝ≥0∞) (n : ℤ) :
     μ⁻[g | shiftedDyadicFiltration a n] =ᵐ[μ]
       fun x => ⨍⁻ y in shiftedDyadicCube a (-n) (shiftedDyadicIndex a (-n) x), g y ∂μ := by
@@ -276,10 +290,10 @@ theorem condLExp_shiftedDyadicFiltration_ae_eq (a : ι → Fin 3) (g : (ι → �
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Relative conditional expectations on a shifted dyadic filtration are cube averages.** For a
-locally integrable Banach-valued `f`, the average of `f` over the cube of side `2⁻ⁿ` containing
-the point is a relative conditional expectation of `f` for the shifted dyadic filtration at
-time `n`. -/
+/-- *Relative conditional expectations on a shifted dyadic filtration are cube averages.* For a
+locally integrable Banach-valued {lean}`f`, the average of {lean}`f` over the cube of side $`2^{-n}`
+containing the point is a relative conditional expectation of {lean}`f` for the shifted dyadic
+filtration at time {lean}`n`. -/
 theorem isRelativeCondExp_shiftedDyadicFiltration (a : ι → Fin 3) {f : (ι → ℝ) → E}
     (hf : LocallyIntegrable f μ) (n : ℤ) :
     IsRelativeCondExp ((shiftedDyadicFiltration a).le n) μ f
@@ -293,9 +307,9 @@ theorem isRelativeCondExp_shiftedDyadicFiltration (a : ι → Fin 3) {f : (ι �
   -- the statement depends on it.
   exact h
 
-/-- **Conditional expectations on a shifted dyadic filtration are cube averages.** Conditioning an
-integrable Banach-valued `f` on the shifted dyadic filtration at time `n` gives almost everywhere
-the average of `f` over the cube of side `2⁻ⁿ` containing the point. -/
+/-- *Conditional expectations on a shifted dyadic filtration are cube averages.* Conditioning an
+integrable Banach-valued {lean}`f` on the shifted dyadic filtration at time {lean}`n` gives almost
+everywhere the average of {lean}`f` over the cube of side $`2^{-n}` containing the point. -/
 theorem condExp_shiftedDyadicFiltration_ae_eq (a : ι → Fin 3) {f : (ι → ℝ) → E}
     (hf : Integrable f μ) (n : ℤ) :
     μ[f | shiftedDyadicFiltration a n] =ᵐ[μ]

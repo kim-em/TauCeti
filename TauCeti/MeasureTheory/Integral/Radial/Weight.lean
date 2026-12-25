@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals against a radial weight
 
-Let `μ` be a measure on a pseudo-metric space, `x` a point, `r` a radius, and
-write `d = dist(x, ·)`.
+Let $`\mu` be a measure on a pseudo-metric space, $`x` a point, $`r` a radius, and
+write $`d = \operatorname{dist}(x, \cdot)`.
 
-* If `μ` is s-finite and `f` is integrable on `ball x r`, the radial layer-cake identity
-  `∫_{B_r(x)} f (r - d)² / 2 dμ = ∫₀^r ∫₀^τ ∫_{B_ρ(x)} f dμ dρ dτ` holds. It follows from Fubini's
-  theorem, applied twice to the weights `1` and `τ - d`.
+* If $`\mu` is s-finite and $`f` is integrable on $`\operatorname{ball}(x, r)`, the radial
+  layer-cake identity
+  $`\int_{B_r(x)} f \frac{(r - d)^2}{2} \, d\mu = \int_0^r \int_0^\tau \int_{B_\rho(x)} f \, d\mu \, d\rho \, d\tau`
+  holds. It follows from Fubini's theorem, applied twice to the weights $`1` and $`\tau - d`.
 
-For the polar Jacobian equation `j'' = -Kj`, integrating twice and then in the radial
-variable gives the area defect as `-∫_{B_r(x)} K (r - d)² / 2 dμ`. The layer-cake identity
+For the polar Jacobian equation $`j'' = -Kj`, integrating twice and then in the radial variable
+gives the area defect as $`-\int_{B_r(x)} K \frac{(r - d)^2}{2} \, d\mu`. The layer-cake identity
 rewrites this as an iterated integral of curvature over concentric balls.
 
 ## Main statements
 
-* `TauCeti.intervalIntegral_setIntegral_ball_mul_eq`: Fubini for a radial weight.
-* `TauCeti.setIntegral_ball_mul_sq_sub_dist_div_two_eq`: the radial layer-cake identity.
+* {forward}`TauCeti.intervalIntegral_setIntegral_ball_mul_eq`: Fubini for a radial weight.
+* {forward}`TauCeti.setIntegral_ball_mul_sq_sub_dist_div_two_eq`: the radial layer-cake identity.
 -/
 
 public section
@@ -86,8 +90,10 @@ private theorem integrable_radialWeight_integrand (hr : 0 ≤ r)
   · simpa using
       mul_nonneg (norm_nonneg (f p.1)) ((norm_nonneg _).trans (hC 0 ⟨by linarith, hr⟩))
 
-/-- Fubini for a radial weight: for `f` integrable on `ball x r` and `g` continuous,
-`∫₀^{r} ∫_{B_τ(x)} f g(τ - d) dμ dτ = ∫_{B_r(x)} f (∫_{d}^{r} g(τ - d) dτ) dμ`. -/
+/-- Fubini for a radial weight: for {lean}`f` integrable on {lean}`ball x r` and {lean}`g`
+continuous,
+$`\int_0^{r} \int_{B_\tau(x)} f \, g(\tau - d) \, d\mu \, d\tau = \int_{B_r(x)} f \left(\int_{d}^{r} g(\tau - d) \, d\tau\right) d\mu`.
+-/
 theorem intervalIntegral_setIntegral_ball_mul_eq
     (hf : IntegrableOn f (ball x r) μ) {g : ℝ → ℝ} (hg : Continuous g) :
     ∫ τ in 0..r, ∫ y in ball x τ, f y * g (τ - dist x y) ∂μ =
@@ -117,8 +123,9 @@ theorem intervalIntegral_setIntegral_ball_mul_eq
           max_eq_right dist_nonneg, ← intervalIntegral.integral_of_le (mem_ball'.mp hy).le,
           intervalIntegral.integral_const_mul]
 
-/-- The radial layer-cake identity: for `f` integrable on `ball x r`,
-`∫_{B_r(x)} f (r - d)² / 2 dμ = ∫₀^{r} ∫₀^{τ} ∫_{B_ρ(x)} f dμ dρ dτ`. -/
+/-- The radial layer-cake identity: for {lean}`f` integrable on {lean}`ball x r`,
+$`\int_{B_r(x)} f \frac{(r - d)^2}{2} \, d\mu = \int_0^{r} \int_0^{\tau} \int_{B_\rho(x)} f \, d\mu \, d\rho \, d\tau`.
+-/
 theorem setIntegral_ball_mul_sq_sub_dist_div_two_eq
     (hf : IntegrableOn f (ball x r) μ) :
     ∫ y in ball x r, f y * (r - dist x y) ^ 2 / 2 ∂μ =

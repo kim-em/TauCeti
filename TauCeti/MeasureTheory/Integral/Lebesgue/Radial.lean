@@ -8,23 +8,26 @@ module
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and radial weights on metric balls
 
 For a locally finite measure on a seminormed additive group, a finite moment of any natural
-order forces finite measure (`TauCeti.measure_ne_top_of_lintegral_norm_pow_ne_top`).
-On a closed ball of radius `R` about zero, the moment of order `n` is bounded by `R ^ n` times
+order forces finite measure ({forward}`TauCeti.measure_ne_top_of_lintegral_norm_pow_ne_top`).
+On a closed ball of radius $`R` about zero, the moment of order $`n` is bounded by $`R^n` times
 the measure. To bound the increase from one set to another it suffices that the added part
-lies in the ball (`TauCeti.lintegral_norm_pow_le_add_of_sdiff_subset_closedBall`).
+lies in the ball ({forward}`TauCeti.lintegral_norm_pow_le_add_of_sdiff_subset_closedBall`).
 
-In a pseudometric space, a ball of finite measure minimizes the integral of any increasing
-radial weight among sets of at least that measure (`TauCeti.setLIntegral_ball_le`). For strictly
-increasing weights and measurable open sets, a null-measurable competitor of equal measure
-attains the minimum exactly when it agrees with the ball almost everywhere
-(`TauCeti.setLIntegral_ball_eq_iff`). For positive radius `r`, the boundary value `φ r` serves
-as the threshold in the bathtub principle of Lieb and Loss (*Analysis*, Theorem 1.14).
-Strict increase puts every point of the open ball strictly below that threshold, even when
+In a pseudometric space, a ball of finite measure minimizes the integral of any increasing radial
+weight among sets of at least that measure ({forward}`TauCeti.setLIntegral_ball_le`). For strictly
+increasing weights and measurable open sets, a null-measurable competitor of equal measure attains
+the minimum exactly when it agrees with the ball almost everywhere
+({forward}`TauCeti.setLIntegral_ball_eq_iff`). For positive radius $`r`, the boundary value
+$`\varphi r` serves as the threshold in the bathtub principle of Lieb and Loss (_Analysis_, Theorem
+1.14). Strict increase puts every point of the open ball strictly below that threshold, even when
 the boundary sphere has positive measure.
 -/
 
@@ -35,15 +38,15 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-! ### Moment bounds on normed groups -/
+/-! ## Moment bounds on normed groups -/
 
 section NormedGroup
 
 variable {E : Type*} [SeminormedAddGroup E] [MeasurableSpace E] {μ : Measure E}
 
-/-- A finite `n`-th moment forces finite measure for any locally finite measure on a seminormed
-additive group: outside a finite-measure ball around `0`, `‖x‖ ^ n` is bounded below by a positive
-constant. -/
+/-- A finite {lean}`n`-th moment forces finite measure for any locally finite measure on a
+seminormed additive group: outside a finite-measure ball around $`0`, $`\|x\|^n` is bounded below by
+a positive constant. -/
 theorem measure_ne_top_of_lintegral_norm_pow_ne_top [IsLocallyFiniteMeasure μ] {s : Set E} {n : ℕ}
     (hmoment : (∫⁻ x in s, ENNReal.ofReal (‖x‖ ^ n) ∂μ) ≠ ∞) :
     μ s ≠ ∞ := by
@@ -54,8 +57,8 @@ theorem measure_ne_top_of_lintegral_norm_pow_ne_top [IsLocallyFiniteMeasure μ] 
   have hle : r ≤ ‖x‖ := by simpa [Metric.mem_ball, dist_zero_right] using hx
   exact pow_le_pow_left₀ hr.le hle n
 
-/-- If `s \ t ⊆ closedBall 0 R`, then the `n`-th moment on `s` exceeds that on `t` by at most
-`R ^ n * μ (s \ t)`. -/
+/-- If {lean}`s \ t ⊆ Metric.closedBall 0 R`, then the {lean}`n`-th moment on {lean}`s` exceeds that
+on {lean}`t` by at most {lean}`ENNReal.ofReal (R ^ n) * μ (s \ t)`. -/
 theorem lintegral_norm_pow_le_add_of_sdiff_subset_closedBall {s : Set E} (t : Set E) {R : ℝ}
     {n : ℕ} (hs : s \ t ⊆ Metric.closedBall 0 R) :
     ∫⁻ x in s, ENNReal.ofReal (‖x‖ ^ n) ∂μ ≤
@@ -64,7 +67,8 @@ theorem lintegral_norm_pow_le_add_of_sdiff_subset_closedBall {s : Set E} (t : Se
     ENNReal.ofReal_le_ofReal <| pow_le_pow_left₀ (norm_nonneg x)
       (mem_closedBall_zero_iff.1 (hs hx)) n
 
-/-- On a subset of `closedBall 0 R`, the `n`-th moment is at most `R ^ n` times the measure. -/
+/-- On a subset of $`\operatorname{closedBall}(0, R)`, the {lean}`n`-th moment is at most $`R^n`
+times the measure. -/
 theorem lintegral_norm_pow_le_mul_of_subset_closedBall {s : Set E} {R : ℝ} {n : ℕ}
     (hs : s ⊆ Metric.closedBall 0 R) :
     ∫⁻ x in s, ENNReal.ofReal (‖x‖ ^ n) ∂μ ≤ ENNReal.ofReal (R ^ n) * μ s := by
@@ -79,8 +83,9 @@ section MetricBall
 
 variable {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E] {μ : Measure E}
 
-/-- A ball of finite measure minimizes the integral of `φ (dist x x₀)` among sets of at least
-that measure when `φ` is monotone on `[0, ∞)`. Neither `φ` nor `s` needs to be measurable. -/
+/-- A ball of finite measure minimizes the integral of $`\varphi(\operatorname{dist}(x, x_0))` among
+sets of at least that measure when {lean}`φ` is monotone on $`[0, \infty)`. Neither {lean}`φ` nor
+{lean}`s` needs to be measurable. -/
 theorem setLIntegral_ball_le {x₀ : E} {r : ℝ} {s : Set E}
     (hfin : μ (Metric.ball x₀ r) ≠ ∞) (hmass : μ (Metric.ball x₀ r) ≤ μ s)
     {φ : ℝ → ℝ≥0∞} (hφ : MonotoneOn φ (Ici 0)) :
@@ -92,8 +97,8 @@ theorem setLIntegral_ball_le {x₀ : E} {r : ℝ} {s : Set E}
       (Filter.Eventually.of_forall fun x hx ↦
         hφ hr.le dist_nonneg (not_lt.1 (Metric.mem_ball.not.1 hx)))
 
-/-- Equality in `setLIntegral_ball_le` for a strictly monotone radial weight on `[0, ∞)` and a
-null-measurable set of equal finite measure characterizes the ball up to null sets. -/
+/-- Equality in {name}`setLIntegral_ball_le` for a strictly monotone radial weight on $`[0, \infty)`
+and a null-measurable set of equal finite measure characterizes the ball up to null sets. -/
 theorem setLIntegral_ball_eq_iff [OpensMeasurableSpace E] {x₀ : E} {r : ℝ} {s : Set E}
     (hs : NullMeasurableSet s μ) (hfin : μ (Metric.ball x₀ r) ≠ ∞)
     (hmass : μ (Metric.ball x₀ r) = μ s)

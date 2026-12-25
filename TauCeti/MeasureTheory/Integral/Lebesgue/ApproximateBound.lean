@@ -17,9 +17,9 @@ set_option doc.verso true
 Let $`f i : \alpha \to \mathbb{R}\ge0\infty` have Lebesgue integrals tending to zero along a filter,
 and let $`g` be bounded by $`f i + \varepsilon` almost everywhere for eventually all $`i`, for each
 $`\varepsilon > 0`. On a finite measure space, $`g` then has zero integral: its integral is at most
-`∫⁻ f i + ε μ(α)` for each $`\varepsilon`.
+$`\int^{-} f(i) + \varepsilon \mu(\alpha)` for each $`\varepsilon`.
 
-This applies to a uniform limit $`g` of functions bounded by `f i`, for instance to the norm of a
+This applies to a uniform limit $`g` of functions bounded by $`f(i)`, for instance to the norm of a
 defect that is the uniform limit of defects controlled in $`L^1`.
 
 ## Main statements
@@ -38,8 +38,8 @@ open scoped ENNReal NNReal
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
 /-- *Approximate bounds by functions of vanishing integral.* On a finite measure space, if
-`∫⁻ f i → 0` along a nontrivial filter and, for every $`\varepsilon > 0`, eventually
-$`g \le f i + \varepsilon` almost everywhere, then `∫⁻ g = 0`. -/
+$`\int^{-} f(i) \to 0` along a nontrivial filter and, for every $`\varepsilon > 0`, eventually
+$`g \le f i + \varepsilon` almost everywhere, then {lean}`∫⁻ x, g x ∂μ = 0`. -/
 theorem lintegral_eq_zero_of_eventually_le_add [IsFiniteMeasure μ] {l : Filter ι} [l.NeBot]
     {g : α → ℝ≥0∞} {f : ι → α → ℝ≥0∞} (hf : Tendsto (fun i ↦ ∫⁻ x, f i x ∂μ) l (𝓝 0))
     (h : ∀ ε : ℝ≥0, 0 < ε → ∀ᶠ i in l, ∀ᵐ x ∂μ, g x ≤ f i x + ε) :

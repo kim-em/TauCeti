@@ -10,17 +10,22 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Orthant
 import Mathlib.Data.Nat.Choose.Bounds
 
+set_option doc.verso true
+
 /-!
 # Volume bounds for degree slabs
 
 A degree slab is a product of unit-width slices of nonnegative orthants. Its volume is a
-product of differences of simplex volumes. In dimension `k + 1` each factor is bounded by
-`(max 0 D)^k / k!`, where `D` is the upper degree endpoint. This power of degree `k`, rather
-than `k + 1`, lets one compare the volume with the count of homogeneous monomials.
+product of differences of simplex volumes. In dimension $`k + 1` each factor is bounded by
+$`(\max 0 D)^k / k!`, where $`D` is the upper degree endpoint. This power of degree $`k`, rather
+than $`k + 1`, lets one compare the volume with the count of homogeneous monomials.
 
-The comparison is used in `New.FrobeniusCycle.index_mul_finrank_defectConditions_le` in
-`grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+The comparison is used in the source's lemma bounding the index times the finrank of the defect
+conditions in [grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean][DefectCount] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[DefectCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,9 +96,10 @@ theorem volume_real_degreeSlab_le {T : Type*} [Fintype T] (k : ℕ) (D : T → �
       _ ≤ 1 * ↑(k + 1) * b ^ k := by gcongr
       _ = (b ^ k / (k.factorial : ℝ)) * (↑(k + 1) * ↑k.factorial) := by field_simp
 
-/-- If the upper degree in each block is at most `n + A`, the volume of the slab is at
-most `1 + θ` times the number of families of degree-`n` monomials in the blocks, provided
-`2 * (# letters) * k * A ≤ θ * n` and `θ ≤ 1`. -/
+/-- If the upper degree in each block is at most $`n + A`, the volume of the slab is at most
+$`1 + \theta` times the number of families of degree-{lean}`n` monomials in the blocks, provided
+{lean}`2 * (Fintype.card T : ℝ) * k * A ≤ θ * n` (with $`T` the set of letters) and $`\theta \le 1`.
+-/
 theorem volume_real_degreeSlab_le_choose_pow {T : Type*} [Fintype T] {k n : ℕ}
     {D : T → ℝ} {A θ : ℝ} (hn : 0 < n) (hA : 0 ≤ A) (hθ : θ ≤ 1)
     (hD : ∀ j, D j ≤ n + A)

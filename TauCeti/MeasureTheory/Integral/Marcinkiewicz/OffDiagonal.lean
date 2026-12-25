@@ -11,80 +11,86 @@ public import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
 public import TauCeti.MeasureTheory.Integral.Marcinkiewicz.Superlevel
 public import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 public import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The off-diagonal Marcinkiewicz interpolation theorem
 
-Let `T` be a subadditive operator of **weak type `(p₀, q₀)`** and of **weak type `(p₁, q₁)`**,
+Let $`T` be a subadditive operator of *weak type $`(p_0, q_0)`* and of *weak type $`(p_1, q_1)`*,
 
-`r ^ qᵢ * ν {T g > r} ≤ Aᵢ * (∫⁻ ‖g‖ ^ pᵢ ∂μ) ^ (qᵢ / pᵢ)`,
+$`r^{q_i} \, \nu(\{T g > r\}) \le A_i \left(\int \|g\|^{p_i} \, d\mu\right)^{q_i / p_i}`,
 
-with finite exponents `0 < pᵢ ≤ qᵢ`, `p₀ ≠ p₁` and `q₀ ≠ q₁`. For `0 < θ < 1` define `p` and `q`
-by `1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀ + θ / q₁`. Then `T` is of **strong
-type `(p, q)`**:
+with finite exponents $`0 < p_i \le q_i`, $`p_0 \ne p_1` and $`q_0 \ne q_1`. For $`0 < \theta < 1`
+define $`p` and $`q` by $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`. Then $`T` is of *strong type $`(p, q)`*:
 
-`∫⁻ (T v) ^ q ∂ν ≤ C * (∫⁻ ‖v‖ ^ p ∂μ) ^ (q / p)`,
+$`\int (T v)^q \, d\nu \le C \left(\int \|v\|^p \, d\mu\right)^{q / p}`,
 
-with `C = q / |q - q₀| * A₀ * d ^ (-q₀) + q / |q - q₁| * A₁ * e ^ (-q₁)` for any splitting
-parameters `d, e > 0` with `d + e ≤ 1` (`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`).
-The source and target exponents move along two different segments; when `p₀ = q₀` and `p₁ = q₁`
-they coincide, and that diagonal case is also
-`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le`, whose weak-type hypotheses carry no outer
-power. The hypothesis `pᵢ ≤ qᵢ` is what makes the exponent `qᵢ / pᵢ` at least `1` in the
-argument below. Typical applications are the Hardy–Littlewood–Sobolev inequality and other bounds
-`L^p → L^q` with `p < q` for operators that are only known to be of weak type at the endpoints.
+with $`C = q / |q - q_0| \cdot A_0 \cdot d^{-q_0} + q / |q - q_1| \cdot A_1 \cdot e^{-q_1}` for any
+splitting parameters $`d, e > 0` with $`d + e \le 1`
+({forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`). The source and target exponents
+move along two different segments; when $`p_0 = q_0` and $`p_1 = q_1` they coincide, and that
+diagonal case is also
+{name (scope := "TauCeti.MeasureTheory.Integral.Marcinkiewicz.General")}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le`,
+whose weak-type hypotheses carry no outer power. The hypothesis $`p_i \le q_i` is what makes the
+exponent $`q_i / p_i` at least $`1` in the argument below. Typical applications are the
+Hardy–Littlewood–Sobolev inequality and other bounds $`L^p \to L^q` with $`p < q` for operators that
+are only known to be of weak type at the endpoints.
 
 ## The argument
 
-Let `p₀ < p₁`. Split `v` at the height `c * t ^ γ`, where `γ` is fixed by
-`(q - q₀) / γ = q₀ (p - p₀) / p₀`; the interpolation relations then also give
-`(q - q₁) / γ = q₁ (p - p₁) / p₁`. Its part above the height lies in `L^{p₀}` and its part below
-lies in `L^{p₁}`, and the two weak-type bounds give, for every `t > 0`,
+Let $`p_0 < p_1`. Split $`v` at the height $`c \cdot t^{\gamma}`, where $`\gamma` is fixed by
+$`(q - q_0) / \gamma = q_0 (p - p_0) / p_0`; the interpolation relations then also give
+$`(q - q_1) / \gamma = q_1 (p - p_1) / p_1`. Its part above the height lies in $`L^{p_0}` and its
+part below lies in $`L^{p_1}`, and the two weak-type bounds give, for every $`t > 0`,
 
-`ν {T v > t} ≤ A₀ (d t) ^ (-q₀) (∫⁻_{‖v‖ > c t ^ γ} ‖v‖ ^ p₀) ^ (q₀ / p₀) +
-  A₁ (e t) ^ (-q₁) (∫⁻_{‖v‖ ≤ c t ^ γ} ‖v‖ ^ p₁) ^ (q₁ / p₁)`
+$`\nu(\{T v > t\}) \le A_0 (d t)^{-q_0} \left(\int_{\|v\| > c t^{\gamma}} \|v\|^{p_0}\right)^{q_0 / p_0} + A_1 (e t)^{-q_1} \left(\int_{\|v\| \le c t^{\gamma}} \|v\|^{p_1}\right)^{q_1 / p_1}`
 
-(`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow`). Integrating against `q t ^ (q - 1)` with the
-layer cake formula leaves the two integrals `∫ t ^ (q - qᵢ - 1) (∫⁻_{…} ‖v‖ ^ pᵢ) ^ (qᵢ / pᵢ) dt`.
-Since `qᵢ / pᵢ ≥ 1`, Minkowski's integral inequality, in the form
-`TauCeti.lintegral_mul_setLIntegral_rpow_le` for weighted truncations, moves the power `qᵢ / pᵢ`
-inside the integral over the space, and for a fixed point the integral in `t` is
-elementary (`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le` and
-`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le`). The choice of `γ` makes both terms
-integrals of `‖v‖ ^ p`, and the result is the distributional estimate
-`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`:
+({forward}`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow`). Integrating against $`q t^{q - 1}`
+with the layer cake formula leaves the two integrals
+$`\int t^{q - q_i - 1} \left(\int_{\dots} \|v\|^{p_i}\right)^{q_i / p_i} \, dt`. Since
+$`q_i / p_i \ge 1`, Minkowski's integral inequality, in the form
+{name}`TauCeti.lintegral_mul_setLIntegral_rpow_le` for weighted truncations, moves the power
+$`q_i / p_i` inside the integral over the space, and for a fixed point the integral in $`t` is
+elementary ({name}`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le` and
+{name}`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le`). The choice of $`\gamma` makes both terms
+integrals of $`\|v\|^p`, and the result is the distributional estimate
+{forward}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`:
 
-`∫⁻ (T v) ^ q ≤ q c ^ (q₀ (p₀ - p) / p₀) / |q - q₀| · A₀' (∫⁻ ‖v‖ ^ p) ^ (q₀ / p₀) +
-  q c ^ (q₁ (p₁ - p) / p₁) / |q - q₁| · A₁' (∫⁻ ‖v‖ ^ p) ^ (q₁ / p₁)`,
+$`\int (T v)^q \le \frac{q c^{q_0 (p_0 - p) / p_0}}{|q - q_0|} \cdot A_0' \left(\int \|v\|^p\right)^{q_0 / p_0} + \frac{q c^{q_1 (p_1 - p) / p_1}}{|q - q_1|} \cdot A_1' \left(\int \|v\|^p\right)^{q_1 / p_1}`,
 
-where `A₀' = A₀ d ^ (-q₀)` and `A₁' = A₁ e ^ (-q₁)`.
+where $`A_0' = A_0 d^{-q_0}` and $`A_1' = A_1 e^{-q_1}`.
 
-Both terms become multiples of `(∫⁻ ‖v‖ ^ p) ^ (q / p)` for `c = (∫⁻ ‖v‖ ^ p) ^ ((1 - γ) / p)`.
-The case `p₁ < p₀` follows by exchanging the endpoints.
+Both terms become multiples of $`\left(\int \|v\|^p\right)^{q / p}` for
+$`c = \left(\int \|v\|^p\right)^{(1 - \gamma) / p}`. The case $`p_1 < p_0` follows by exchanging the
+endpoints.
 
-With `qᵢ = pᵢ` and `γ = 1` the distributional estimate and the truncation argument specialise to
-their diagonal forms, and `TauCeti.MeasureTheory.Integral.Marcinkiewicz.General` derives the
-diagonal theorem from them. With `p₀ = q₀ = 1`, `γ = 1` and the second constant `A₁ = 0`, the
-distributional estimate is also the diagonal weak `(1,1)` and `L^∞` estimate
-`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le`, proved here with auxiliary second exponents
-`p₁ = q₁ = 2 p` that only serve to satisfy the exponent relations.
+With $`q_i = p_i` and $`\gamma = 1` the distributional estimate and the truncation argument
+specialise to their diagonal forms, and
+{module -checked}`TauCeti.MeasureTheory.Integral.Marcinkiewicz.General` derives the diagonal theorem
+from them. With $`p_0 = q_0 = 1`, $`\gamma = 1` and the second constant $`A_1 = 0`, the
+distributional estimate is also the diagonal weak $`(1,1)` and $`L^{\infty}` estimate
+{forward}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le`, proved here with auxiliary second
+exponents $`p_1 = q_1 = 2 p` that only serve to satisfy the exponent relations.
 
 ## Main declarations
 
-* `TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`: the distributional interpolation estimate
-  between two off-diagonal endpoints.
-* `TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le`: its diagonal case between weak type
-  `(1,1)` and `L^∞`.
-* `TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow`: the truncation argument from subadditivity
-  and two off-diagonal weak-type bounds.
-* `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`: the **off-diagonal Marcinkiewicz
-  interpolation theorem** for finite exponents.
+* {forward}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`: the distributional interpolation
+  estimate between two off-diagonal endpoints.
+* {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le`: its diagonal case between weak type
+  $`(1,1)` and $`L^{\infty}`.
+* {forward}`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow`: the truncation argument from
+  subadditivity and two off-diagonal weak-type bounds.
+* {forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`: the *off-diagonal Marcinkiewicz
+  interpolation theorem* for finite exponents.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 1.4.4.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter V, §2.
-* A. Zygmund, *Trigonometric Series*, Vol. II, Chapter XII, §4.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 1.4.4.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter V, §2.
+* A. Zygmund, _Trigonometric Series_, Vol. II, Chapter XII, §4.
 -/
 
 public section
@@ -97,8 +103,8 @@ open scoped ENNReal
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
   {f : α → ℝ≥0∞} {u : β → ℝ≥0∞} {p p₀ p₁ q q₀ q₁ γ c : ℝ} {A₀ A₁ : ℝ≥0∞}
 
-/-- The exponent relations of the interpolation force `γ ≠ 0`, and they place the target exponent
-`q` strictly between `q₀` and `q₁`, so that `0 < q`. -/
+/-- The exponent relations of the interpolation force $`\gamma \ne 0`, and they place the target
+exponent {lean}`q` strictly between {lean}`q₀` and {lean}`q₁`, so that $`0 < q`. -/
 private theorem ne_zero_and_pos_of_div_eq (hp₀ : 0 < p₀) (hlt₀ : p₀ < p) (hlt₁ : p < p₁)
     (hpq₀ : p₀ ≤ q₀) (hpq₁ : p₁ ≤ q₁) (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀)
     (hγ₁ : (q - q₁) / γ = q₁ * (p - p₁) / p₁) :
@@ -117,10 +123,11 @@ private theorem ne_zero_and_pos_of_div_eq (hp₀ : 0 < p₀) (hlt₀ : p₀ < p)
   · nlinarith [mul_pos_of_neg_of_neg hY hγ]
   · nlinarith [mul_pos hX hγ]
 
-/-- The off-diagonal interpolation estimate for a measurable `f` and an s-finite `μ`. Minkowski's
-integral inequality needs `μ` to be s-finite, and the measurability of `f` makes the truncation
-sets `{(t, x) | f x > c t ^ γ}` and `{(t, x) | f x ≤ c t ^ γ}` measurable in `ℝ × α`; both
-hypotheses are removed below. -/
+/-- The off-diagonal interpolation estimate for a measurable {lean}`f` and an s-finite {lean}`μ`.
+Minkowski's integral inequality needs {lean}`μ` to be s-finite, and the measurability of {lean}`f`
+makes the truncation sets $`\{(t, x) \mid f(x) > c t^{\gamma}\}` and
+$`\{(t, x) \mid f(x) \le c t^{\gamma}\}` measurable in $`\mathbb{R} \times \alpha`; both hypotheses
+are removed below. -/
 private theorem lintegral_rpow_le_of_meas_ofReal_lt_le_rpow_of_measurable_of_sFinite [SFinite μ]
     (hf : Measurable f) (hu : AEMeasurable u ν) (hp₀ : 0 < p₀) (hlt₀ : p₀ < p) (hlt₁ : p < p₁)
     (hpq₀ : p₀ ≤ q₀) (hpq₁ : p₁ ≤ q₁) (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀)
@@ -190,12 +197,14 @@ private theorem lintegral_rpow_le_of_meas_ofReal_lt_le_rpow_of_measurable_of_sFi
         rw [hsplit, hsplit]
         ring
 
-/-- The off-diagonal interpolation estimate for a measurable `f` and an arbitrary measure `μ`.
+/-- The off-diagonal interpolation estimate for a measurable {lean}`f` and an arbitrary measure
+{lean}`μ`.
 
-Only the part of `μ` carried by `{f > 0}` enters either side, and once `f` has finite `L^p` norm
-that part is σ-finite by `TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`. So the
-s-finite case applies to `μ` restricted to `{f > 0}`, after the two degenerate cases (two
-vanishing endpoint constants and an infinite right-hand side) are disposed of. -/
+Only the part of {lean}`μ` carried by $`\{f > 0\}` enters either side, and once {lean}`f` has finite
+$`L^p` norm that part is σ-finite by
+{name}`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`. So the s-finite case applies to
+{lean}`μ` restricted to $`\{f > 0\}`, after the two degenerate cases (two vanishing endpoint
+constants and an infinite right-hand side) are disposed of. -/
 private theorem lintegral_rpow_le_of_meas_ofReal_lt_le_rpow_of_measurable
     (hf : Measurable f) (hu : AEMeasurable u ν) (hp₀ : 0 < p₀) (hlt₀ : p₀ < p) (hlt₁ : p < p₁)
     (hpq₀ : p₀ ≤ q₀) (hpq₁ : p₁ ≤ q₁) (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀)
@@ -244,27 +253,27 @@ private theorem lintegral_rpow_le_of_meas_ofReal_lt_le_rpow_of_measurable
       exact h t ht
   rwa [lintegral_rpow_restrict_pos hf hp] at hmain
 
-/-- **Off-diagonal Marcinkiewicz interpolation**, in distributional form.
+/-- *Off-diagonal Marcinkiewicz interpolation*, in distributional form.
 
-Let `0 < p₀ < p < p₁`, `p₀ ≤ q₀` and `p₁ ≤ q₁`, and let `γ` and `q` satisfy
-`(q - q₀) / γ = q₀ (p - p₀) / p₀` and `(q - q₁) / γ = q₁ (p - p₁) / p₁`. Suppose that for every
-height `t > 0` the superlevel set `{u > t}` obeys the bound
+Let $`0 < p_0 < p < p_1`, $`p_0 \le q_0` and $`p_1 \le q_1`, and let {lean}`γ` and {lean}`q` satisfy
+$`(q - q_0) / \gamma = q_0 (p - p_0) / p_0` and $`(q - q_1) / \gamma = q_1 (p - p_1) / p_1`. Suppose
+that for every height $`t > 0` the superlevel set $`\{u > t\}` obeys the bound
 
-`ν {u > t} ≤ A₀ t ^ (-q₀) (∫⁻ x in {f > c t ^ γ}, f ^ p₀ ∂μ) ^ (q₀ / p₀) +
-  A₁ t ^ (-q₁) (∫⁻ x in {f ≤ c t ^ γ}, f ^ p₁ ∂μ) ^ (q₁ / p₁)`,
+$`\nu(\{u > t\}) \le A_0 t^{-q_0} \left(\int_{\{f > c t^{\gamma}\}} f^{p_0} \, d\mu\right)^{q_0 / p_0} + A_1 t^{-q_1} \left(\int_{\{f \le c t^{\gamma}\}} f^{p_1} \, d\mu\right)^{q_1 / p_1}`,
 
-in which the part of `f` above the height `c t ^ γ` is measured in `L^{p₀}` and the part below it
-in `L^{p₁}`. Then
+in which the part of {lean}`f` above the height $`c t^{\gamma}` is measured in $`L^{p_0}` and the
+part below it in $`L^{p_1}`. Then
 
-`∫⁻ u ^ q ∂ν ≤ q c ^ (q₀ (p₀ - p) / p₀) / |q - q₀| · A₀ (∫⁻ f ^ p ∂μ) ^ (q₀ / p₀) +
-  q c ^ (q₁ (p₁ - p) / p₁) / |q - q₁| · A₁ (∫⁻ f ^ p ∂μ) ^ (q₁ / p₁)`.
+$`\int u^q \, d\nu \le \frac{q c^{q_0 (p_0 - p) / p_0}}{|q - q_0|} \cdot A_0 \left(\int f^p \, d\mu\right)^{q_0 / p_0} + \frac{q c^{q_1 (p_1 - p) / p_1}}{|q - q_1|} \cdot A_1 \left(\int f^p \, d\mu\right)^{q_1 / p_1}`.
 
-The two relations for `γ` say that `1 / p` and `1 / q` divide the segments from `1 / p₀` to
-`1 / p₁` and from `1 / q₀` to `1 / q₁` in the same ratio; they force `γ ≠ 0` and put `q` strictly
-between `q₀` and `q₁`. Applied with `u = T f` for a subadditive `T`, the hypothesis is what two
-off-diagonal weak-type bounds give after splitting `f` at the height `c t ^ γ`
-(`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow`). The diagonal case `pᵢ = qᵢ`, `γ = 1` is
-`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`. -/
+The two relations for {lean}`γ` say that $`1 / p` and $`1 / q` divide the segments from $`1 / p_0`
+to $`1 / p_1` and from $`1 / q_0` to $`1 / q_1` in the same ratio; they force $`\gamma \ne 0` and
+put {lean}`q` strictly between {lean}`q₀` and {lean}`q₁`. Applied with $`u = T(f)` for a subadditive
+$`T`, the hypothesis is what two off-diagonal weak-type bounds give after splitting {lean}`f` at the
+height $`c t^{\gamma}` ({forward}`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow`). The diagonal
+case $`p_i = q_i`, $`\gamma = 1` is
+{name (scope := "TauCeti.MeasureTheory.Integral.Marcinkiewicz.General")}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`.
+-/
 theorem lintegral_rpow_le_of_meas_ofReal_lt_le_rpow
     (hf : AEMeasurable f μ) (hu : AEMeasurable u ν) (hp₀ : 0 < p₀) (hlt₀ : p₀ < p) (hlt₁ : p < p₁)
     (hpq₀ : p₀ ≤ q₀) (hpq₁ : p₁ ≤ q₁) (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀)
@@ -295,23 +304,25 @@ theorem lintegral_rpow_le_of_meas_ofReal_lt_le_rpow
   rw [← hset (ENNReal.ofReal (c * t ^ γ) < ·), ← hset (· ≤ ENNReal.ofReal (c * t ^ γ))]
   exact h t ht
 
-/-- **Marcinkiewicz interpolation**, the diagonal case `p₀ = 1`, `p₁ = ∞`, in distributional form.
+/-- *Marcinkiewicz interpolation*, the diagonal case $`p_0 = 1`, $`p_1 = \infty`, in distributional
+form.
 
-If for every height `t > 0` the superlevel set `{u > t}` obeys the weak-type bound
+If for every height $`t > 0` the superlevel set $`\{u > t\}` obeys the weak-type bound
 
-`t * ν {u > t} ≤ A * ∫⁻ x in {f > c * t}, f ∂μ`
+$`t \, \nu(\{u > t\}) \le A \int_{\{f > c t\}} f \, d\mu`
 
-against the part of `f` above `c * t`, then for every `1 < p < ∞`
+against the part of {lean}`f` above $`c \cdot t`, then for every $`1 < p < \infty`
 
-`∫⁻ u ^ p ∂ν ≤ (p * c ^ (1 - p) / (p - 1)) * A * ∫⁻ f ^ p ∂μ`.
+$`\int u^p \, d\nu \le \frac{p c^{1 - p}}{p - 1} \cdot A \int f^p \, d\mu`.
 
-Applied with `u = T f` for a sublinear `T`, the hypothesis is what the weak `(1,1)` and `L^∞`
-endpoint bounds for `T` give after splitting `f` at the height `c * t`, and the conclusion is the
-strong type `(p,p)` bound. The constant degenerates as `p → 1`, as it must.
+Applied with $`u = T(f)` for a sublinear $`T`, the hypothesis is what the weak $`(1,1)` and
+$`L^{\infty}` endpoint bounds for $`T` give after splitting {lean}`f` at the height $`c \cdot t`,
+and the conclusion is the strong type $`(p,p)` bound. The constant degenerates as $`p \to 1`, as it
+must.
 
-This is the case `p₀ = q₀ = 1`, `γ = 1`, `A₁ = 0` of
-`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow` above; its second exponents `(2 p, 2 p)`
-only serve to satisfy that estimate's exponent relations. -/
+This is the case $`p_0 = q_0 = 1`, $`\gamma = 1`, $`A_1 = 0` of
+{name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow` above; its second exponents
+$`(2 p, 2 p)` only serve to satisfy that estimate's exponent relations. -/
 theorem lintegral_rpow_le_of_mul_meas_ofReal_lt_le {A : ℝ≥0∞}
     (hf : AEMeasurable f μ) (hu : AEMeasurable u ν) (hp : 1 < p) (hc : 0 < c)
     (h : ∀ t : ℝ, 0 < t → ENNReal.ofReal t * ν {y | ENNReal.ofReal t < u y} ≤
@@ -340,16 +351,17 @@ variable {G : Type*} [MeasurableSpace G] [TopologicalSpace G] [OpensMeasurableSp
 
 /-- The operator-level truncation argument for off-diagonal Marcinkiewicz interpolation.
 
-Suppose `T` is subadditive, of weak type `(p₀, q₀)` with constant `A₀` and of weak type `(p₁, q₁)`
-with constant `A₁`. Split `v` according to whether its extended norm exceeds a level `a`. If
-`d + e ≤ 1`, then `T v > t` forces the image of the high part to exceed `d * t` or the image of
-the low part to exceed `e * t`, and applying the two weak-type bounds to the two pieces gives
+Suppose {lean}`T` is subadditive, of weak type $`(p_0, q_0)` with constant {lean}`A₀` and of weak
+type $`(p_1, q_1)` with constant {lean}`A₁`. Split {lean}`v` according to whether its extended norm
+exceeds a level {lean}`a`. If $`d + e \le 1`, then $`T(v) > t` forces the image of the high part to
+exceed $`d \cdot t` or the image of the low part to exceed $`e \cdot t`, and applying the two
+weak-type bounds to the two pieces gives
 
-`ν {T v > t} ≤ A₀ d ^ (-q₀) t ^ (-q₀) (∫⁻ x in {‖v‖ₑ > a}, ‖v x‖ₑ ^ p₀ ∂μ) ^ (q₀ / p₀) +
-  A₁ e ^ (-q₁) t ^ (-q₁) (∫⁻ x in {‖v‖ₑ ≤ a}, ‖v x‖ₑ ^ p₁ ∂μ) ^ (q₁ / p₁)`.
+$`\nu(\{T v > t\}) \le A_0 d^{-q_0} t^{-q_0} \left(\int_{\{\|v\|_e > a\}} \|v(x)\|_e^{p_0} \, d\mu\right)^{q_0 / p_0} + A_1 e^{-q_1} t^{-q_1} \left(\int_{\{\|v\|_e \le a\}} \|v(x)\|_e^{p_1} \, d\mu\right)^{q_1 / p_1}`.
 
-Off-diagonal interpolation takes the level `a = c t ^ γ`; the diagonal case is
-`TauCeti.meas_ofReal_lt_le_add_setLIntegral`. -/
+Off-diagonal interpolation takes the level $`a = c t^{\gamma}`; the diagonal case is
+{name (scope := "TauCeti.MeasureTheory.Integral.Marcinkiewicz.General")}`TauCeti.meas_ofReal_lt_le_add_setLIntegral`.
+-/
 theorem meas_ofReal_lt_le_add_setLIntegral_rpow (hv : AEMeasurable v μ) (ht : 0 < t)
     (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (hd : 0 < d) (he : 0 < e) (hde : d + e ≤ 1) (a : ℝ≥0∞)
     (hadd : ∀ (g h : α → G), AEMeasurable g μ → AEMeasurable h μ →
@@ -402,10 +414,10 @@ theorem meas_ofReal_lt_le_add_setLIntegral_rpow (hv : AEMeasurable v μ) (ht : 0
         rw [hS₀, hS₁, hsplit d q₀ hd, hsplit e q₁ he]
         ring
 
-/-- The exponents of off-diagonal interpolation with `p₀ < p₁`: `p` lies strictly between `p₀` and
-`p₁`, `q` is positive and different from `q₀`, and the height exponent
-`γ = (q - q₀) p₀ / (q₀ (p - p₀))` satisfies the two relations of
-`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`. -/
+/-- The exponents of off-diagonal interpolation with $`p_0 < p_1`: {lean}`p` lies strictly between
+{lean}`p₀` and {lean}`p₁`, {lean}`q` is positive and different from {lean}`q₀`, and the height
+exponent $`\gamma = (q - q_0) p_0 / (q_0 (p - p_0))` satisfies the two relations of
+{name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`. -/
 private theorem interpolation_exponents (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (hq₀ : 0 < q₀)
     (hq₁ : 0 < q₁) (hpp : p₀ < p₁) (hqq : q₀ ≠ q₁) {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1)
     (hp : p⁻¹ = (1 - θ) / p₀ + θ / p₁) (hq : q⁻¹ = (1 - θ) / q₀ + θ / q₁) :
@@ -438,8 +450,8 @@ private theorem interpolation_exponents (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (h
   field_simp at key ⊢
   linear_combination key
 
-/-- For the height constant `c = N ^ ((1 - γ) / p)` of a finite nonzero `N`, the power of `c` and
-the power `N ^ (qᵢ / pᵢ)` of one endpoint term combine to `N ^ (q / p)`. -/
+/-- For the height constant $`c = N^{(1 - \gamma) / p}` of a finite nonzero {lean}`N`, the power of
+$`c` and the power $`N^{q_i / p_i}` of one endpoint term combine to $`N^{q / p}`. -/
 theorem ofReal_mul_rpow_div_mul_rpow_eq {pᵢ qᵢ k : ℝ} (hp : 0 < p) (hpᵢ : 0 < pᵢ)
     (hγ : γ ≠ 0) (hq : 0 < q) (hk : 0 ≤ k) (A : ℝ≥0∞) (hγᵢ : (q - qᵢ) / γ = qᵢ * (p - pᵢ) / pᵢ)
     {N : ℝ≥0∞} (hN0 : N ≠ 0) (hNt : N ≠ ∞) :
@@ -456,7 +468,7 @@ theorem ofReal_mul_rpow_div_mul_rpow_eq {pᵢ qᵢ k : ℝ} (hp : 0 < p) (hpᵢ 
     ENNReal.rpow_add _ _ hN0 hNt]
   ring
 
-/-- Off-diagonal Marcinkiewicz interpolation with `p₀ < p₁`; the general case exchanges the
+/-- Off-diagonal Marcinkiewicz interpolation with $`p_0 < p_1`; the general case exchanges the
 endpoints. -/
 private theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_lt (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hpp : p₀ < p₁) (hp₀ : 0 < p₀) (hp₁ : 0 < p₁)
@@ -508,19 +520,20 @@ private theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_lt (hv : AEMeas
     ofReal_mul_rpow_div_mul_rpow_eq hp0 hp₁ hγ hq0 (abs_nonneg _) _ hγ₁ hN0 hNt]
   ring
 
-/-- **The off-diagonal Marcinkiewicz interpolation theorem.** Let `T` be a subadditive operator of
-weak type `(p₀, q₀)` with constant `A₀` and of weak type `(p₁, q₁)` with constant `A₁`:
+/-- *The off-diagonal Marcinkiewicz interpolation theorem.* Let {lean}`T` be a subadditive operator
+of weak type $`(p_0, q_0)` with constant {lean}`A₀` and of weak type $`(p_1, q_1)` with constant
+{lean}`A₁`:
 
-`r ^ qᵢ * ν {T g > r} ≤ Aᵢ * (∫⁻ ‖g‖ ^ pᵢ ∂μ) ^ (qᵢ / pᵢ)` for every `g` and every `r`,
+$`r^{q_i} \, \nu(\{T g > r\}) \le A_i \left(\int \|g\|^{p_i} \, d\mu\right)^{q_i / p_i}` for every
+$`g` and every $`r`,
 
-with `0 < pᵢ ≤ qᵢ < ∞`, `p₀ ≠ p₁` and `q₀ ≠ q₁`. For `0 < θ < 1` let
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀ + θ / q₁`. Then `T` is of strong
-type `(p, q)`:
+with $`0 < p_i \le q_i < \infty`, $`p_0 \ne p_1` and $`q_0 \ne q_1`. For $`0 < \theta < 1` let
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`1 / q = (1 - \theta) / q_0 + \theta / q_1`. Then
+{lean}`T` is of strong type $`(p, q)`:
 
-`∫⁻ (T v) ^ q ∂ν ≤ (q / |q - q₀| · A₀ d ^ (-q₀) + q / |q - q₁| · A₁ e ^ (-q₁)) *
-  (∫⁻ ‖v‖ ^ p ∂μ) ^ (q / p)`,
+$`\int (T v)^q \, d\nu \le \left(\frac{q}{|q - q_0|} \cdot A_0 d^{-q_0} + \frac{q}{|q - q_1|} \cdot A_1 e^{-q_1}\right) \left(\int \|v\|^p \, d\mu\right)^{q / p}`,
 
-for any splitting parameters `d, e > 0` with `d + e ≤ 1`. -/
+for any splitting parameters $`d, e > 0` with $`d + e \le 1`. -/
 theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hpp : p₀ ≠ p₁) (hp₀ : 0 < p₀) (hp₁ : 0 < p₁)
     (hpq₀ : p₀ ≤ q₀) (hpq₁ : p₁ ≤ q₁) (hqq : q₀ ≠ q₁)

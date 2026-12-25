@@ -12,52 +12,57 @@ public import TauCeti.Analysis.Convex.Prod
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic
 public import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brunn's concavity principle
 
-Let `s ⊆ P × F` be convex, where `F` is a finite-dimensional real inner product space of
-dimension `m`. A weighted sum of two fibers of `s` lies in the fiber over the weighted base
-point, so the Brunn–Minkowski inequality in `F` shows that the dimension root of the fiber
-volume, `p ↦ volume (Prod.mk p ⁻¹' s) ^ (1 / m)`, is concave on the projection `Prod.fst '' s`.
-This is **Brunn's concavity principle**. When the fibers have finite volume, a concave function
-on a finite-dimensional base is continuous on the interior of its domain, hence so is the fiber
-volume itself. No finiteness is needed for the continuity: if one fiber has infinite volume, then
-so does every fiber over the interior of the projection.
+Let $`s \subseteq P \times F` be convex, where $`F` is a finite-dimensional real inner product space
+of dimension $`m`. A weighted sum of two fibers of $`s` lies in the fiber over the weighted base
+point, so the Brunn–Minkowski inequality in $`F` shows that the dimension root of the fiber volume,
+$`p \mapsto \operatorname{vol}(\{x \mid (p, x) \in s\})^{1/m}`, is concave on the projection
+{forward_lean}`Prod.fst '' s`. This is *Brunn's concavity principle*. When the fibers have finite
+volume, a concave function on a finite-dimensional base is continuous on the interior of its domain,
+hence so is the fiber volume itself. No finiteness is needed for the continuity: if one fiber has
+infinite volume, then so does every fiber over the interior of the projection.
 
-The main specialization concerns the hyperplane sections `{y ∈ (ℝ ∙ e)ᗮ | y + t • e ∈ s}` of a
-convex set `s` in a Euclidean space of dimension `n`, along a unit vector `e`. Their volume,
-raised to the power `1 / (n - 1)`, is concave in `t` on the interval `⟪e, s⟫`. For a bounded
-Borel convex set, the volume of the part `{x ∈ s | ⟪e, x⟫ ≤ c}` below a hyperplane is the
-integral of the section volumes up to height `c`, and the continuity of the sections shows that
-it is differentiable, with derivative the section volume, at every interior height. These are
-the inputs for the classical analysis of equality cases in the Brunn–Minkowski inequality for
-convex bodies, which compares the volume distributions of two bodies along each direction.
+The main specialization concerns the hyperplane sections
+$`\{y \in (\mathbb{R} \cdot e)^{\perp} \mid y + t \cdot e \in s\}` of a convex set $`s` in a
+Euclidean space of dimension $`n`, along a unit vector $`e`. Their volume, raised to the power
+$`1 / (n - 1)`, is concave in $`t` on the interval $`\langle e, s \rangle`. For a bounded Borel
+convex set, the volume of the part $`\{x \in s \mid \langle e, x \rangle \le c\}` below a hyperplane
+is the integral of the section volumes up to height $`c`, and the continuity of the sections shows
+that it is differentiable, with derivative the section volume, at every interior height. These are
+the inputs for the classical analysis of equality cases in the Brunn–Minkowski inequality for convex
+bodies, which compares the volume distributions of two bodies along each direction.
 
 No dimension assumption is made. In a zero-dimensional fiber space every nonempty fiber is the
-whole space and the dimension root is the constant `1` on the projection, so concavity and
+whole space and the dimension root is the constant $`1` on the projection, so concavity and
 continuity hold trivially.
 
 ## Main results
 
-* `Convex.concaveOn_volume_real_preimage_prodMk_rpow`: Brunn's concavity principle for fibers.
-* `Convex.volume_preimage_prodMk_eq_top`: one fiber of infinite volume makes every fiber over
-  the interior of the projection infinite.
-* `Convex.continuousOn_volume_real_preimage_prodMk`: continuity of fiber volumes on the interior
-  of the projection.
-* `Convex.concaveOn_volume_real_hyperplaneSection_rpow`: concavity of hyperplane sections.
-* `Convex.continuousOn_volume_real_hyperplaneSection`: continuity of hyperplane sections.
-* `Convex.hasDerivAt_volume_real_sep_inner_le`: the volume below a hyperplane has the section
-  volume as derivative.
-* `TauCeti.volume_hyperplaneSection_rpow_mul_volume_hyperplaneSection_rpow_le`: multiplicative
-  Brunn–Minkowski for the hyperplane sections of two sets, at the weighted height.
+* {forward}`Convex.concaveOn_volume_real_preimage_prodMk_rpow`: Brunn's concavity principle for
+  fibers.
+* {forward}`Convex.volume_preimage_prodMk_eq_top`: one fiber of infinite volume makes every fiber
+  over the interior of the projection infinite.
+* {forward}`Convex.continuousOn_volume_real_preimage_prodMk`: continuity of fiber volumes on the
+  interior of the projection.
+* {forward}`Convex.concaveOn_volume_real_hyperplaneSection_rpow`: concavity of hyperplane sections.
+* {forward}`Convex.continuousOn_volume_real_hyperplaneSection`: continuity of hyperplane sections.
+* {forward}`Convex.hasDerivAt_volume_real_sep_inner_le`: the volume below a hyperplane has the
+  section volume as derivative.
+* {forward}`TauCeti.volume_hyperplaneSection_rpow_mul_volume_hyperplaneSection_rpow_le`:
+  multiplicative Brunn–Minkowski for the hyperplane sections of two sets, at the weighted height.
 
 ## References
 
-* R. J. Gardner, *The Brunn–Minkowski inequality*, Bull. Amer. Math. Soc. **39** (2002),
+* R. J. Gardner, _The Brunn–Minkowski inequality_, Bull. Amer. Math. Soc. *39* (2002),
   355–405, Section 4, for Brunn's concavity principle as a consequence of the Brunn–Minkowski
   inequality.
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, Section 7.1.
 -/
 
@@ -72,7 +77,7 @@ variable {P F : Type*} [AddCommGroup P] [Module ℝ P]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- **Brunn's concavity principle**, extended form: the dimension root of the fiber volume of
+/-- *Brunn's concavity principle*, extended form: the dimension root of the fiber volume of
 a convex set is concave along segments joining points with nonempty fibers. Fibers may have
 infinite volume, and no dimension assumption is needed. -/
 theorem Convex.mul_volume_preimage_prodMk_rpow_add_mul_volume_preimage_prodMk_rpow_le
@@ -89,7 +94,7 @@ theorem Convex.mul_volume_preimage_prodMk_rpow_add_mul_volume_preimage_prodMk_rp
       (Convex.nullMeasurableSet volume (hs.preimage_prodMk q)) ha hb).trans
       (ENNReal.rpow_le_rpow (measure_mono hsub) (by positivity))
 
-/-- **Brunn's concavity principle**: if every fiber of a convex set has finite volume, the
+/-- *Brunn's concavity principle*: if every fiber of a convex set has finite volume, the
 dimension root of the fiber volume is concave on the projection of the set. -/
 theorem Convex.concaveOn_volume_real_preimage_prodMk_rpow {s : Set (P × F)} (hs : Convex ℝ s)
     (hfin : ∀ p, volume (Prod.mk p ⁻¹' s) ≠ ∞) :
@@ -146,8 +151,9 @@ theorem Convex.volume_preimage_prodMk_eq_top {s : Set (P × F)} (hs : Convex ℝ
     top_le_iff] at key
   exact (ENNReal.rpow_eq_top_iff_of_pos hr).1 key
 
-/-- The fiber volume of a convex set is continuous on the interior of the projection of the set.
-The fibers need not have finite volume: `volume.real` reads an infinite fiber volume as `0`. -/
+/-- The fiber volume of a convex set is continuous on the interior of the projection of the set. The
+fibers need not have finite volume: {lean}`(volume : Measure F).real` reads an infinite fiber volume
+as $`0`. -/
 theorem Convex.continuousOn_volume_real_preimage_prodMk {s : Set (P × F)} (hs : Convex ℝ s) :
     ContinuousOn (fun p ↦ volume.real (Prod.mk p ⁻¹' s)) (interior (Prod.fst '' s)) := by
   set I := interior (Prod.fst '' s)
@@ -187,7 +193,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The hyperplane sections of `s` along `e`, as fibers of a subset of `ℝ × (ℝ ∙ e)ᗮ`. -/
+/-- The hyperplane sections of {lean}`s` along {lean}`e`, as fibers of a subset of
+{lean}`ℝ × (ℝ ∙ e)ᗮ`. -/
 private def hyperplaneFibers (e : E) (s : Set E) : Set (ℝ × (ℝ ∙ e)ᗮ) :=
   {z | (z.2 : E) + z.1 • e ∈ s}
 
@@ -226,9 +233,9 @@ variable [FiniteDimensional ℝ E]
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **Brunn's concavity principle** for hyperplane sections, extended form. Along a unit vector
-`e` in a space of dimension `n`, the `(n - 1)`-th root of the section volume of a convex set is
-concave on the heights at which the section is nonempty. -/
+/-- *Brunn's concavity principle* for hyperplane sections, extended form. Along a unit vector
+{lean}`e` in a space of dimension $`n`, the $`(n - 1)`-th root of the section volume of a convex set
+is concave on the heights at which the section is nonempty. -/
 theorem _root_.Convex.mul_volume_hyperplaneSection_rpow_add_mul_volume_hyperplaneSection_rpow_le
     {s : Set E} (hs : Convex ℝ s) {e : E} (he : ‖e‖ = 1) {t u : ℝ}
     (ht : t ∈ (fun x ↦ ⟪e, x⟫) '' s) (hu : u ∈ (fun x ↦ ⟪e, x⟫) '' s)
@@ -247,9 +254,9 @@ theorem _root_.Convex.mul_volume_hyperplaneSection_rpow_add_mul_volume_hyperplan
   exact Convex.mul_volume_preimage_prodMk_rpow_add_mul_volume_preimage_prodMk_rpow_le
     (convex_hyperplaneFibers e hs) ⟨y, hy⟩ ⟨z, hz⟩ ha hb hab
 
-/-- **Brunn's concavity principle** for hyperplane sections. If the hyperplane sections of a
-convex set along a unit vector `e` have finite volume, then in a space of dimension `n` the
-`(n - 1)`-th root of their volume is concave on the interval `⟪e, s⟫`. -/
+/-- *Brunn's concavity principle* for hyperplane sections. If the hyperplane sections of a
+convex set along a unit vector {lean}`e` have finite volume, then in a space of dimension $`n` the
+$`(n - 1)`-th root of their volume is concave on the interval $`\langle e, s \rangle`. -/
 theorem _root_.Convex.concaveOn_volume_real_hyperplaneSection_rpow {s : Set E} (hs : Convex ℝ s)
     {e : E} (he : ‖e‖ = 1) (hfin : ∀ t : ℝ, volume {y : (ℝ ∙ e)ᗮ | (y : E) + t • e ∈ s} ≠ ∞) :
     ConcaveOn ℝ ((fun x ↦ ⟪e, x⟫) '' s) (fun t : ℝ ↦
@@ -261,7 +268,7 @@ theorem _root_.Convex.concaveOn_volume_real_hyperplaneSection_rpow {s : Set E} (
   exact (convex_hyperplaneFibers e hs).concaveOn_volume_real_preimage_prodMk_rpow hfin
 
 /-- The volume of the hyperplane sections of a convex set along a unit vector is continuous on
-the interior of the interval `⟪e, s⟫`. -/
+the interior of the interval $`\langle e, s \rangle`. -/
 theorem _root_.Convex.continuousOn_volume_real_hyperplaneSection {s : Set E} (hs : Convex ℝ s)
     {e : E} (he : ‖e‖ = 1) :
     ContinuousOn (fun t : ℝ ↦ volume.real {y : (ℝ ∙ e)ᗮ | (y : E) + t • e ∈ s})
@@ -269,9 +276,10 @@ theorem _root_.Convex.continuousOn_volume_real_hyperplaneSection {s : Set E} (hs
   rw [← fst_image_hyperplaneFibers e he]
   exact (convex_hyperplaneFibers e hs).continuousOn_volume_real_preimage_prodMk
 
-/-- For a bounded Borel convex set, the volume of the part below the hyperplane `⟪e, x⟫ = c` is
-differentiable in `c` at every height interior to `⟪e, s⟫`, and its derivative is the volume of
-the hyperplane section at height `c`. -/
+/-- For a bounded Borel convex set, the volume of the part below the hyperplane
+$`\langle e, x \rangle = c` is differentiable in {lean}`c` at every height interior to
+$`\langle e, s \rangle`, and its derivative is the volume of the hyperplane section at height
+{lean}`c`. -/
 theorem _root_.Convex.hasDerivAt_volume_real_sep_inner_le {s : Set E} (hs : Convex ℝ s)
     (hsb : Bornology.IsBounded s) (hsm : MeasurableSet s) {e : E} (he : ‖e‖ = 1) {c : ℝ}
     (hc : c ∈ interior ((fun x ↦ ⟪e, x⟫) '' s)) :
@@ -298,10 +306,10 @@ theorem _root_.Convex.hasDerivAt_volume_real_sep_inner_le {s : Set E} (hs : Conv
   exact intervalIntegral.integral_hasDerivAt_right hφi.intervalIntegrable
     hm.ennreal_toReal.stronglyMeasurable.stronglyMeasurableAtFilter hcont
 
-/-- **Multiplicative Brunn–Minkowski for hyperplane sections.** The weighted geometric mean of the
-volumes of a section of `K` and a section of `L` is at most the volume of the section of
-`(1 - θ) • K + θ • L` at the weighted height. Only `L` needs to be measurable: the sections of `K`
-and of the sum have their outer volumes. -/
+/-- *Multiplicative Brunn–Minkowski for hyperplane sections.* The weighted geometric mean of the
+volumes of a section of {lean}`K` and a section of {lean}`L` is at most the volume of the section of
+$`(1 - \theta) \cdot K + \theta \cdot L` at the weighted height. Only {lean}`L` needs to be
+measurable: the sections of {lean}`K` and of the sum have their outer volumes. -/
 theorem volume_hyperplaneSection_rpow_mul_volume_hyperplaneSection_rpow_le (e : E) {K L : Set E}
     (hL : MeasurableSet L) {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1) (s t : ℝ) :
     volume {y : (ℝ ∙ e)ᗮ | (y : E) + s • e ∈ K} ^ (1 - θ) *

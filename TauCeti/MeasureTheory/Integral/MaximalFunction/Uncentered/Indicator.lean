@@ -16,35 +16,40 @@ import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.OuterMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uncentred maximal function of the indicator of an interval or a ball
 
-The uncentred maximal function `M_u f` (`TauCeti.uncenteredMaximalFunction`) is at most `2ⁿ` times
-the centred one `M f` (`TauCeti.maximalFunction`) for an additive Haar measure on a real normed
-space of dimension `n` (`TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction`). This
-file shows that the constant `2ⁿ` cannot be lowered, by testing indicators.
+The uncentred maximal function $`M_u f` ({name}`TauCeti.uncenteredMaximalFunction`) is at most
+$`2^n` times the centred one $`M f` ({name}`TauCeti.maximalFunction`) for an additive Haar measure
+on a real normed space of dimension $`n`
+({name}`TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction`). This file shows that the
+constant $`2^n` cannot be lowered, by testing indicators.
 
-* **Dimension one, exactly.** For `f = 1_{[a, b]}` on `ℝ` and `x ≥ b`, the intervals `(a, x + ε)`
-  contain `x` and give `M_u f x = (b - a) / (x - a)`
-  (`TauCeti.uncenteredMaximalFunction_indicator_Icc_of_right_le`), while the centred value is
-  `(b - a) / (2 (x - a))` (`TauCeti.maximalFunction_indicator_Icc_of_right_le`). So
-  `M_u f x = 2 · M f x` at every such `x`
-  (`TauCeti.uncenteredMaximalFunction_indicator_Icc_eq_two_mul_maximalFunction`): the constant
-  `2` is attained.
-* **Every dimension, asymptotically.** For `f = 1_{B(0, 1)}` and `‖x‖ = R > 1`, a centred ball
-  meets `B(0, 1)` only if its radius exceeds `R - 1`, so `M f x ≤ (R - 1)⁻ⁿ`
-  (`TauCeti.maximalFunction_indicator_ball_zero_one_le`); the ball of radius `R / 2 + 1` about
-  `x / 2`, of about half that radius, still contains `x` and all of `B(0, 1)`, so
-  `M_u f x ≥ (R / 2 + 1)⁻ⁿ`
-  (`TauCeti.ofReal_inv_pow_le_uncenteredMaximalFunction_indicator_ball_zero_one`). The ratio
-  `((R - 1) / (R / 2 + 1))ⁿ` tends to `2ⁿ`, so any `c` with `M_u f ≤ c · M f` satisfies `2ⁿ ≤ c`
-  (`TauCeti.two_pow_finrank_le_of_uncenteredMaximalFunction_le_mul_maximalFunction`).
+* *Dimension one, exactly.* For $`f = 1_{[a, b]}` on $`\mathbb{R}` and $`x \ge b`, the intervals
+  $`(a, x + \varepsilon)` contain $`x` and give $`M_u f x = (b - a) / (x - a)`
+  ({forward}`TauCeti.uncenteredMaximalFunction_indicator_Icc_of_right_le`), while the centred value
+  is $`(b - a) / (2 (x - a))` ({name}`TauCeti.maximalFunction_indicator_Icc_of_right_le`). So
+  $`M_u f x = 2 \cdot M f x` at every such $`x`
+  ({forward}`TauCeti.uncenteredMaximalFunction_indicator_Icc_eq_two_mul_maximalFunction`): the
+  constant $`2` is attained.
+* *Every dimension, asymptotically.* For $`f = 1_{B(0, 1)}` and $`\|x\| = R > 1`, a centred ball
+  meets $`B(0, 1)` only if its radius exceeds $`R - 1`, so $`M f x \le (R - 1)^{-n}`
+  ({forward}`TauCeti.maximalFunction_indicator_ball_zero_one_le`); the ball of radius $`R / 2 + 1`
+  about $`x / 2`, of about half that radius, still contains $`x` and all of $`B(0, 1)`, so
+  $`M_u f x \ge (R / 2 + 1)^{-n}`
+  ({forward}`TauCeti.ofReal_inv_pow_le_uncenteredMaximalFunction_indicator_ball_zero_one`). The
+  ratio $`((R - 1) / (R / 2 + 1))^n` tends to $`2^n`, so any $`c` with $`M_u f \le c \cdot M f`
+  satisfies $`2^n \le c`
+  ({forward}`TauCeti.two_pow_finrank_le_of_uncenteredMaximalFunction_le_mul_maximalFunction`).
 
 ## References
 
-* E. Stein, *Harmonic Analysis*, Chapter I.
-* L. Grafakos, *Classical Fourier Analysis*, Section 2.1.
+* E. Stein, _Harmonic Analysis_, Chapter I.
+* L. Grafakos, _Classical Fourier Analysis_, Section 2.1.
 -/
 
 public section
@@ -58,9 +63,9 @@ section Interval
 
 variable {a b x : ℝ}
 
-/-- An interval `(y - r, y + r)` containing a point `x` to the right of `[a, b]` meets `[a, b]`
-inside `[max a (y - r), b]`, so the average of the indicator over it is at most
-`(b - a) / (x - a)`. -/
+/-- An interval $`(y - r, y + r)` containing a point {lean}`x` to the right of $`[a, b]` meets
+$`[a, b]` inside {lean}`[max a (y - r), b]`, so the average of the indicator over it is at most
+$`(b - a) / (x - a)`. -/
 private theorem setLAverage_ball_indicator_Icc_le (hab : a < b) (hx : b ≤ x) {y r : ℝ}
     (hxr : x ∈ ball y r) :
     ⨍⁻ z in ball y r, ‖(Icc a b).indicator (1 : ℝ → ℝ) z‖ₑ ≤
@@ -79,9 +84,9 @@ private theorem setLAverage_ball_indicator_Icc_le (hab : a < b) (hx : b ≤ x) {
   · rw [max_eq_right h]
     nlinarith [mul_nonneg (sub_nonneg.2 h) (sub_nonneg.2 hx)]
 
-/-- To the right of `[a, b]`, the uncentred maximal function of its indicator is
-`(b - a) / (x - a)`. The supremum is approached by the intervals `(a, x + ε)`, which contain `x`
-and `(a, b)`. -/
+/-- To the right of $`[a, b]`, the uncentred maximal function of its indicator is
+$`(b - a) / (x - a)`. The supremum is approached by the intervals $`(a, x + \varepsilon)`, which
+contain {lean}`x` and $`(a, b)`. -/
 theorem uncenteredMaximalFunction_indicator_Icc_of_right_le (hab : a ≤ b) (hx : b ≤ x) :
     uncenteredMaximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x =
       ENNReal.ofReal ((b - a) / (x - a)) := by
@@ -119,9 +124,9 @@ theorem uncenteredMaximalFunction_indicator_Icc_of_right_le (hab : a ≤ b) (hx 
       _ ≤ volume (Icc a b ∩ Ioo a (x + ε)) / volume (Ioo a (x + ε)) :=
           ENNReal.div_le_div_right (measure_mono hsub) _
 
-/-- **The comparison constant `2` between the uncentred and centred maximal functions on `ℝ` is
-attained.** To the right of `[a, b]`, the uncentred maximal function of its indicator is exactly
-twice the centred one. -/
+/-- *The comparison constant $`2` between the uncentred and centred maximal functions on
+$`\mathbb{R}` is attained.* To the right of $`[a, b]`, the uncentred maximal function of its
+indicator is exactly twice the centred one. -/
 theorem uncenteredMaximalFunction_indicator_Icc_eq_two_mul_maximalFunction (hab : a ≤ b)
     (hx : b ≤ x) :
     uncenteredMaximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x =
@@ -137,7 +142,7 @@ section Ball
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- The unit ball fills the proportion `r⁻ⁿ` of the measure of any ball of radius `r > 0`. -/
+/-- The unit ball fills the proportion $`r^{-n}` of the measure of any ball of radius $`r > 0`. -/
 private theorem addHaar_ball_zero_one_div_addHaar_ball (y : E) {r : ℝ} (hr : 0 < r) :
     μ (ball (0 : E) 1) / μ (ball y r) = ENNReal.ofReal ((r ^ finrank ℝ E)⁻¹) := by
   rw [← ofReal_measureReal measure_ball_lt_top.ne, ← ofReal_measureReal measure_ball_lt_top.ne,
@@ -145,8 +150,8 @@ private theorem addHaar_ball_zero_one_div_addHaar_ball (y : E) {r : ℝ} (hr : 0
     μ.addHaar_real_ball_div_addHaar_real_ball y 0 hr one_pos, one_div_pow, one_div]
 
 /-- Away from the unit ball, the centred maximal function of its indicator is at most
-`(‖x‖ - 1)⁻ⁿ`: a ball about `x` meets the unit ball only if its radius `r` exceeds `‖x‖ - 1`, and
-then the unit ball fills at most the proportion `r⁻ⁿ` of it. -/
+$`(\|x\| - 1)^{-n}`: a ball about {lean}`x` meets the unit ball only if its radius $`r` exceeds
+$`\|x\| - 1`, and then the unit ball fills at most the proportion $`r^{-n}` of it. -/
 theorem maximalFunction_indicator_ball_zero_one_le {x : E} (hx : 1 < ‖x‖) :
     maximalFunction μ ((ball (0 : E) 1).indicator (1 : E → ℝ)) x ≤
       ENNReal.ofReal (((‖x‖ - 1) ^ finrank ℝ E)⁻¹) := by
@@ -170,8 +175,8 @@ theorem maximalFunction_indicator_ball_zero_one_le {x : E} (hx : 1 < ‖x‖) :
           gcongr
 
 /-- The uncentred maximal function of the indicator of the unit ball is at least
-`(‖x‖ / 2 + 1)⁻ⁿ`: the ball of radius `‖x‖ / 2 + 1` about `x / 2` contains both `x` and the unit
-ball. -/
+$`(\|x\| / 2 + 1)^{-n}`: the ball of radius $`\|x\| / 2 + 1` about $`x / 2` contains both {lean}`x`
+and the unit ball. -/
 theorem ofReal_inv_pow_le_uncenteredMaximalFunction_indicator_ball_zero_one (x : E) :
     ENNReal.ofReal (((‖x‖ / 2 + 1) ^ finrank ℝ E)⁻¹) ≤
       uncenteredMaximalFunction μ ((ball (0 : E) 1).indicator (1 : E → ℝ)) x := by
@@ -189,11 +194,11 @@ theorem ofReal_inv_pow_le_uncenteredMaximalFunction_indicator_ball_zero_one (x :
   rw [setLAverage_enorm_indicator_one measurableSet_ball, inter_eq_left.2 hsub,
     addHaar_ball_zero_one_div_addHaar_ball μ _ hr]
 
-/-- **The constant `2ⁿ` comparing the uncentred and centred maximal functions is sharp.** On a
-real normed space of dimension `n` with an additive Haar measure, if the uncentred maximal
-function of the indicator of the unit ball is at most `c` times its centred maximal function,
-then `2ⁿ ≤ c`; so `TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction` cannot hold
-with a smaller constant. -/
+/-- *The constant $`2^n` comparing the uncentred and centred maximal functions is sharp.* On a real
+normed space of dimension $`n` with an additive Haar measure, if the uncentred maximal function of
+the indicator of the unit ball is at most {lean}`c` times its centred maximal function, then
+$`2^n \le c`; so {name}`TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction` cannot
+hold with a smaller constant. -/
 theorem two_pow_finrank_le_of_uncenteredMaximalFunction_le_mul_maximalFunction {c : ℝ≥0∞}
     (h : ∀ x, uncenteredMaximalFunction μ ((ball (0 : E) 1).indicator (1 : E → ℝ)) x ≤
       c * maximalFunction μ ((ball (0 : E) 1).indicator (1 : E → ℝ)) x) :

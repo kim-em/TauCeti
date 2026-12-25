@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import Mathlib.MeasureTheory.Group.Prod
 
+set_option doc.verso true
+
 /-!
 # Difference and midpoint coordinates on the plane
 
@@ -52,7 +54,8 @@ theorem differenceMidpointEquiv_symm_apply (p : ℝ × ℝ) :
   rw [differenceMidpointEquiv]
   rfl
 
-/-- The difference-midpoint change of coordinates preserves Lebesgue measure on `ℝ × ℝ`. -/
+/-- The difference-midpoint change of coordinates preserves Lebesgue measure on
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem measurePreserving_differenceMidpointEquiv :
     MeasurePreserving differenceMidpointEquiv volume volume := by
   rw [Measure.volume_eq_prod]

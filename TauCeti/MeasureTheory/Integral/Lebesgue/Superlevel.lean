@@ -13,52 +13,61 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Basic.ENNReal.Real
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds from superlevel set integrals
+# $`L^p` bounds from superlevel set integrals
 
-Let `u, v : α → ℝ≥0∞` be almost everywhere measurable functions on a measure space `(α, μ)` such
-that every positive strict superlevel set `{ofReal t < u}` has finite measure and satisfies
+Let $`u, v : \alpha \to \mathbb{R}\ge0\infty` be almost everywhere measurable functions on a measure
+space $`(\alpha, \mu)` such that every positive strict superlevel set
+$`\{\operatorname{ofReal}(t) < u\}` has finite measure and satisfies
 
-`ofReal t * μ {ofReal t < u} ≤ A * ∫⁻ x in {ofReal t < u}, v x ∂μ`
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) < u\} \le A \cdot \int^{-}_{\{\operatorname{ofReal}(t) < u\}} v(x)\,d\mu`
 
-for all `t > 0`. Then for every `1 < p < ∞`,
+for all $`t > 0`. Then for every $`1 < p < \infty`,
 
-`∫⁻ u ^ p ∂μ ≤ (ofReal (p / (p - 1)) * A) ^ p * ∫⁻ v ^ p ∂μ`,
+$`\int^{-} u^p\,d\mu \le (\operatorname{ofReal}(p / (p - 1)) \cdot A)^p \cdot \int^{-} v^p\,d\mu`,
 
-and in seminorm form `‖u‖_p ≤ (p / (p - 1)) * A * ‖v‖_p`. This is the distributional layer-cake
-step behind Doob's `Lᵖ` maximal inequality and Hardy's inequality: unlike Marcinkiewicz
-interpolation, the right-hand integral is taken over the superlevel set of `u` itself rather than
-a superlevel set of `v`, yielding the sharp constant `p / (p - 1)`.
+and in seminorm form $`\|u\|_p \le (p / (p - 1)) \cdot A \cdot \|v\|_p`. This is the distributional
+layer-cake step behind Doob's $`L^p` maximal inequality and Hardy's inequality: unlike Marcinkiewicz
+interpolation, the right-hand integral is taken over the superlevel set of $`u` itself rather than a
+superlevel set of $`v`, yielding the sharp constant $`p / (p - 1)`.
 
 ## Sharpness of the hypotheses
 
-* The exponent range `1 < p` cannot be relaxed to `p = 1`, where `p / (p - 1)` diverges.
-* On an infinite measure space, finiteness of the superlevel measures `μ {ofReal t < u}` cannot
-  be dropped: for Lebesgue measure on `[1, ∞)` with `u = 1` and `v x = x ^ (-3 / 4)`, both sides
-  of `t * μ {t < u} ≤ ∫⁻_{t < u} v` are `∞` for `0 < t < 1` and `0` for `t ≥ 1`, whereas
-  `∫⁻ v ^ 2 < ∞` and `∫⁻ u ^ 2 = ∞`. No finiteness or σ-finiteness assumption on `μ` itself is
-  needed once the positive superlevel sets of `u` have finite measure.
+* The exponent range $`1 < p` cannot be relaxed to $`p = 1`, where $`p / (p - 1)` diverges.
+* On an infinite measure space, finiteness of the superlevel measures
+  $`\mu\{\operatorname{ofReal}(t) < u\}` cannot be dropped: for Lebesgue measure on $`[1, \infty)`
+  with $`u = 1` and $`v x = x^{-3 / 4}`, both sides of
+  $`t \cdot \mu\{t < u\} \le \int^{-}_{\{t < u\}} v` are $`\infty` for $`0 < t < 1` and $`0` for
+  $`t \ge 1`, whereas $`\int^{-} v^2 < \infty` and $`\int^{-} u^2 = \infty`. No finiteness or
+  σ-finiteness assumption on $`\mu` itself is needed once the positive superlevel sets of $`u` have
+  finite measure.
 
 ## Main statements
 
-* `TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral`: the `Lᵖ` lower-integral
-  bound with constant `A` from strict superlevel set integrals.
-* `TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le_setLIntegral`: the specialization `A = 1`.
-* `TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_le_le_mul_setLIntegral` and
-  `TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_le_le_setLIntegral`: closed-superlevel variants.
-* `TauCeti.eLpNorm_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral`,
-  `TauCeti.eLpNorm_le_of_mul_meas_ofReal_lt_le_setLIntegral`,
-  `TauCeti.eLpNorm_le_of_mul_meas_ofReal_le_le_mul_setLIntegral`, and
-  `TauCeti.eLpNorm_le_of_mul_meas_ofReal_le_le_setLIntegral`: `eLpNorm` forms for functions
-  valued in possibly distinct `ContinuousENorm` spaces, written with `p / (p - 1)` in `ℝ≥0∞` and
-  requiring no measurability assumption on the right-hand function `v`.
+* {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral`: the $`L^p`
+  lower-integral bound with constant $`A` from strict superlevel set integrals.
+* {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le_setLIntegral`: the specialization
+  $`A = 1`.
+* {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_le_le_mul_setLIntegral` and
+  {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_le_le_setLIntegral`: closed-superlevel
+  variants.
+* {forward}`TauCeti.eLpNorm_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral`,
+  {forward}`TauCeti.eLpNorm_le_of_mul_meas_ofReal_lt_le_setLIntegral`,
+  {forward}`TauCeti.eLpNorm_le_of_mul_meas_ofReal_le_le_mul_setLIntegral`, and
+  {forward}`TauCeti.eLpNorm_le_of_mul_meas_ofReal_le_le_setLIntegral`:
+  {name (full := MeasureTheory.eLpNorm)}`eLpNorm` forms for functions valued in possibly distinct
+  {name}`ContinuousENorm` spaces, written with $`p / (p - 1)` in $`\mathbb{R}\ge0\infty` and
+  requiring no measurability assumption on the right-hand function $`v`.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, third edition, McGraw-Hill, 1987, Theorem 8.16 (for the
+* W. Rudin, _Real and Complex Analysis_, third edition, McGraw-Hill, 1987, Theorem 8.16 (for the
   layer-cake formula).
-* D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, third edition, Springer, 1999,
+* D. Revuz, M. Yor, _Continuous Martingales and Brownian Motion_, third edition, Springer, 1999,
   Chapter II, Lemma 1.6.
 -/
 
@@ -71,8 +80,9 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- The layer-cake step: if `t * μ {t < w} ≤ A * (μ.withDensity v) {t < w}` for every `t > 0`,
-then `∫⁻ w ^ p ∂μ` is at most `p / (p - 1) * A` times `∫⁻ v * w ^ (p - 1) ∂μ`. -/
+/-- The layer-cake step: if $`t \cdot \mu\{t < w\} \le A \cdot` {lean}`μ.withDensity v` $`\{t < w\}`
+for every $`t > 0`, then {lean}`∫⁻ x, w x ^ p ∂μ` is at most $`p / (p - 1) \cdot A` times
+{lean}`∫⁻ x, v x * w x ^ (p - 1) ∂μ`. -/
 private theorem lintegral_rpow_le_mul_lintegral_mul_rpow_sub_one {p : ℝ} (hp : 1 < p)
     {w v : α → ℝ≥0∞} (hw : Measurable w) (hv : Measurable v) {A : ℝ≥0∞}
     (hw_le : ∀ t : ℝ, 0 < t →
@@ -126,8 +136,8 @@ private theorem lintegral_rpow_le_mul_lintegral_mul_rpow_sub_one {p : ℝ} (hp :
     _ = ENNReal.ofReal (p / (p - 1)) * A * ∫⁻ x, w x ^ (p - 1) ∂μ.withDensity v := by
         rw [← hlayer2]
 
-/-- Core layer-cake and Hölder step for measurable `w` and `v` when `∫⁻ x, w x ^ p ∂μ` is already
-finite. -/
+/-- Core layer-cake and Hölder step for measurable {lean}`w` and {lean}`v` when
+{lean}`∫⁻ x, w x ^ p ∂μ` is already finite. -/
 private theorem lintegral_rpow_le_of_measurable_of_ne_top {p : ℝ} (hp : 1 < p) {w v : α → ℝ≥0∞}
     (hw : Measurable w) (hv : Measurable v) (hwfin : ∫⁻ x, w x ^ p ∂μ ≠ ∞) {A : ℝ≥0∞}
     (hw_le : ∀ t : ℝ, 0 < t →
@@ -155,19 +165,20 @@ private theorem lintegral_rpow_le_of_measurable_of_ne_top {p : ℝ} (hp : 1 < p)
     ENNReal.rpow_inv_rpow hp0.ne'] at hrpow
 
 omit [MeasurableSpace α] in
-/-- The truncation of `u` at level `n`: `min (u x) (n + 1)` where `(n + 1)⁻¹ < u x`, and `0`
-elsewhere. -/
+/-- The truncation of {lean}`u` at level {lean}`n`: $`\min(u(x), n + 1)` where
+$`(n + 1)^{-1} < u x`, and $`0` elsewhere. -/
 private noncomputable def superlevelTrunc (u : α → ℝ≥0∞) (n : ℕ) : α → ℝ≥0∞ :=
   {x | ENNReal.ofReal ((n : ℝ) + 1)⁻¹ < u x}.indicator fun x ↦ min (u x) (n + 1)
 
 omit [MeasurableSpace α] in
-/-- The superlevel sets `{(n + 1)⁻¹ < u}` on which the truncations live increase with `n`. -/
+/-- The superlevel sets $`\{(n + 1)^{-1} < u\}` on which the truncations live increase with
+{lean}`n`. -/
 private theorem superlevel_subset_superlevel {u : α → ℝ≥0∞} {m n : ℕ} (hmn : m ≤ n) :
     {x | ENNReal.ofReal ((m : ℝ) + 1)⁻¹ < u x} ⊆ {x | ENNReal.ofReal ((n : ℝ) + 1)⁻¹ < u x} :=
   fun _ hy ↦ lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by gcongr)) hy
 
 omit [MeasurableSpace α] in
-/-- The truncations of `u` increase with the level. -/
+/-- The truncations of {lean}`u` increase with the level. -/
 private theorem monotone_superlevelTrunc (u : α → ℝ≥0∞) : Monotone (superlevelTrunc u) :=
   fun m n hmn x ↦ by
     by_cases hx : x ∈ {x | ENNReal.ofReal ((m : ℝ) + 1)⁻¹ < u x}
@@ -177,7 +188,7 @@ private theorem monotone_superlevelTrunc (u : α → ℝ≥0∞) : Monotone (sup
     · simp [superlevelTrunc, indicator_of_notMem hx]
 
 omit [MeasurableSpace α] in
-/-- The truncations of `u` increase to `u`. -/
+/-- The truncations of {lean}`u` increase to {lean}`u`. -/
 private theorem iSup_superlevelTrunc (u : α → ℝ≥0∞) (x : α) :
     ⨆ n, superlevelTrunc u n x = u x := by
   refine le_antisymm (iSup_le fun n ↦ indicator_le (fun _ _ ↦ min_le_left _ _) x)
@@ -196,8 +207,8 @@ private theorem iSup_superlevelTrunc (u : α → ℝ≥0∞) (x : α) :
   simp only [superlevelTrunc, indicator_of_mem hxEN]
   exact lt_min hc (hN₁.trans_le (le_add_right (Nat.cast_le.2 (le_max_left N₁ N₂))))
 
-/-- If the positive superlevel sets of `u` have finite measure, every truncation of `u` has
-finite `p`-th power integral. -/
+/-- If the positive superlevel sets of {lean}`u` have finite measure, every truncation of {lean}`u`
+has finite {lean}`p`-th power integral. -/
 private theorem lintegral_superlevelTrunc_rpow_ne_top {p : ℝ} (hp0 : 0 < p) {u : α → ℝ≥0∞}
     (hfin : ∀ t : ℝ, 0 < t → μ {x | ENNReal.ofReal t < u x} ≠ ∞) (n : ℕ) :
     ∫⁻ x, superlevelTrunc u n x ^ p ∂μ ≠ ∞ := by
@@ -211,10 +222,12 @@ private theorem lintegral_superlevelTrunc_rpow_ne_top {p : ℝ} (hp0 : 0 < p) {u
       exact ENNReal.rpow_le_rpow (min_le_right _ _) hp0.le
     · simp [superlevelTrunc, indicator_of_notMem hx, ENNReal.zero_rpow_of_pos hp0]
 
-/-- The truncations of `u` inherit the strict-superlevel inequality with the bound
-`A * (μ.withDensity v) S` on the right, `S` the superlevel set of the truncation. That set is empty
-or a superlevel set of `u`, and the set integral of `v` over it in `hle` is at most
-`(μ.withDensity v) S` (`withDensity_apply_le`); no measurability of `u` is needed. -/
+/-- The truncations of {lean}`u` inherit the strict-superlevel inequality with the bound $`A \cdot`
+{lean}`μ.withDensity v` $`(S)` on the right, $`S` the superlevel set of the truncation. That set is
+empty or a superlevel set of {lean}`u`, and the set integral of {lean}`v` over it in {lean}`hle` is
+at most {lean}`μ.withDensity v` $`(S)` ({name}`withDensity_apply_le`); no measurability of {lean}`u`
+is needed.
+-/
 private theorem mul_meas_superlevelTrunc_le {u v : α → ℝ≥0∞} {A : ℝ≥0∞}
     (hle : ∀ t : ℝ, 0 < t →
       ENNReal.ofReal t * μ {x | ENNReal.ofReal t < u x} ≤
@@ -262,8 +275,9 @@ private theorem mul_meas_superlevelTrunc_le {u v : α → ℝ≥0∞} {A : ℝ�
     exact (hle t ((by positivity : (0 : ℝ) < ((n : ℝ) + 1)⁻¹).trans hεt)).trans
       (mul_le_mul_of_nonneg_left (withDensity_apply_le _ _) zero_le)
 
-/-- Auxiliary case of `lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral` for genuinely
-measurable `u` and `v`, proved by monotone approximation with two-sided truncations. -/
+/-- Auxiliary case of {forward}`lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral` for
+genuinely measurable {lean}`u` and {lean}`v`, proved by monotone approximation with two-sided
+truncations. -/
 private theorem lintegral_rpow_le_of_measurable {p : ℝ} (hp : 1 < p) {u v : α → ℝ≥0∞}
     (hu : Measurable u) (hv : Measurable v) {A : ℝ≥0∞}
     (hfin : ∀ t : ℝ, 0 < t → μ {x | ENNReal.ofReal t < u x} ≠ ∞)
@@ -287,8 +301,9 @@ private theorem lintegral_rpow_le_of_measurable {p : ℝ} (hp : 1 < p) {u v : α
           (lintegral_superlevelTrunc_rpow_ne_top hp0 hfin n) fun t _ ↦
             mul_meas_superlevelTrunc_le hle n t
 
-/-- Exhausting `{ofReal t < u}` by `{ofReal (t + 1 / (n + 1)) ≤ u}` turns a closed-superlevel
-inequality into a strict-superlevel inequality. -/
+/-- Exhausting $`\{\operatorname{ofReal}(t) < u\}` by
+$`\{\operatorname{ofReal}(t + 1 / (n + 1)) \le u\}` turns a closed-superlevel inequality into a
+strict-superlevel inequality. -/
 private theorem mul_meas_ofReal_lt_le_mul_setLIntegral_of_le {u v : α → ℝ≥0∞} {A : ℝ≥0∞}
     (hle : ∀ t : ℝ, 0 < t →
       ENNReal.ofReal t * μ {x | ENNReal.ofReal t ≤ u x} ≤
@@ -327,10 +342,13 @@ private theorem mul_meas_ofReal_lt_le_mul_setLIntegral_of_le {u v : α → ℝ�
     _ ≤ A * ∫⁻ x in ⋃ k, B k, v x ∂μ :=
         mul_le_mul_of_nonneg_left (lintegral_mono_set (subset_iUnion B n)) zero_le
 
-/-- **`Lᵖ` lower-integral bound from superlevel set integrals.** If `u, v : α → ℝ≥0∞` are almost
-everywhere measurable, every positive strict superlevel set of `u` has finite measure, and
-`ofReal t * μ {ofReal t < u} ≤ A * ∫⁻_{ofReal t < u} v ∂μ` for all `t > 0`, then
-`∫⁻ u ^ p ∂μ ≤ (ofReal (p / (p - 1)) * A) ^ p * ∫⁻ v ^ p ∂μ` for every `p > 1`. -/
+/-- *$`L^p` lower-integral bound from superlevel set integrals.* If
+$`u, v : \alpha \to \mathbb{R}\ge0\infty` are almost everywhere measurable, every positive strict
+superlevel set of {lean}`u` has finite measure, and
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) < u\} \le A \cdot \int^{-}_{\{\operatorname{ofReal}(t) < u\}} v\,d\mu`
+for all $`t > 0`, then
+$`\int^{-} u^p\,d\mu \le (\operatorname{ofReal}(p / (p - 1)) \cdot A)^p \cdot \int^{-} v^p\,d\mu`
+for every $`p > 1`. -/
 theorem lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral
     {p : ℝ} (hp : 1 < p) {u v : α → ℝ≥0∞} (hu : AEMeasurable u μ) (hv : AEMeasurable v μ)
     {A : ℝ≥0∞} (hfin : ∀ t : ℝ, 0 < t → μ {x | ENNReal.ofReal t < u x} ≠ ∞)
@@ -355,9 +373,12 @@ theorem lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral
   exact (setLIntegral_congr (hset t).symm).trans
     (lintegral_congr_ae (ae_restrict_of_ae hv.ae_eq_mk))
 
-/-- **`Lᵖ` lower-integral bound from superlevel set integrals (`A = 1`).** If every positive strict
-superlevel set of `u` has finite measure and `ofReal t * μ {ofReal t < u} ≤ ∫⁻_{ofReal t < u} v ∂μ`
-for all `t > 0`, then `∫⁻ u ^ p ∂μ ≤ ofReal (p / (p - 1)) ^ p * ∫⁻ v ^ p ∂μ` for every `p > 1`. -/
+/-- *$`L^p` lower-integral bound from superlevel set integrals ($`A = 1`).* If every positive strict
+superlevel set of {lean}`u` has finite measure and
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) < u\} \le \int^{-}_{\{\operatorname{ofReal}(t) < u\}} v\,d\mu`
+for all $`t > 0`, then
+$`\int^{-} u^p\,d\mu \le \operatorname{ofReal}(p / (p - 1))^p \cdot \int^{-} v^p\,d\mu` for every
+$`p > 1`. -/
 theorem lintegral_rpow_le_of_mul_meas_ofReal_lt_le_setLIntegral
     {p : ℝ} (hp : 1 < p) {u v : α → ℝ≥0∞} (hu : AEMeasurable u μ) (hv : AEMeasurable v μ)
     (hfin : ∀ t : ℝ, 0 < t → μ {x | ENNReal.ofReal t < u x} ≠ ∞)
@@ -369,10 +390,13 @@ theorem lintegral_rpow_le_of_mul_meas_ofReal_lt_le_setLIntegral
     lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral hp hu hv hfin
       (A := 1) (fun t ht ↦ by simpa only [one_mul] using hle t ht)
 
-/-- **`Lᵖ` lower-integral bound from closed superlevel set integrals.** If `u, v : α → ℝ≥0∞` are
-almost everywhere measurable, every positive strict superlevel set `{ofReal t < u}` has finite
-measure, and `ofReal t * μ {ofReal t ≤ u} ≤ A * ∫⁻_{ofReal t ≤ u} v ∂μ` for all `t > 0`, then
-`∫⁻ u ^ p ∂μ ≤ (ofReal (p / (p - 1)) * A) ^ p * ∫⁻ v ^ p ∂μ` for every `p > 1`. -/
+/-- *$`L^p` lower-integral bound from closed superlevel set integrals.* If
+$`u, v : \alpha \to \mathbb{R}\ge0\infty` are almost everywhere measurable, every positive strict
+superlevel set $`\{\operatorname{ofReal}(t) < u\}` has finite measure, and
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) \le u\} \le A \cdot \int^{-}_{\{\operatorname{ofReal}(t) \le u\}} v\,d\mu`
+for all $`t > 0`, then
+$`\int^{-} u^p\,d\mu \le (\operatorname{ofReal}(p / (p - 1)) \cdot A)^p \cdot \int^{-} v^p\,d\mu`
+for every $`p > 1`. -/
 theorem lintegral_rpow_le_of_mul_meas_ofReal_le_le_mul_setLIntegral
     {p : ℝ} (hp : 1 < p) {u v : α → ℝ≥0∞} (hu : AEMeasurable u μ) (hv : AEMeasurable v μ)
     {A : ℝ≥0∞} (hfin : ∀ t : ℝ, 0 < t → μ {x | ENNReal.ofReal t < u x} ≠ ∞)
@@ -383,10 +407,13 @@ theorem lintegral_rpow_le_of_mul_meas_ofReal_le_le_mul_setLIntegral
   lintegral_rpow_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral hp hu hv hfin fun _ ht ↦
     mul_meas_ofReal_lt_le_mul_setLIntegral_of_le hle ht
 
-/-- **`Lᵖ` lower-integral bound from closed superlevel set integrals (`A = 1`).** If `u, v` are
-almost everywhere measurable, every positive strict superlevel set `{ofReal t < u}` has finite
-measure, and `ofReal t * μ {ofReal t ≤ u} ≤ ∫⁻_{ofReal t ≤ u} v ∂μ` for all `t > 0`, then
-`∫⁻ u ^ p ∂μ ≤ ofReal (p / (p - 1)) ^ p * ∫⁻ v ^ p ∂μ` for every `p > 1`. -/
+/-- *$`L^p` lower-integral bound from closed superlevel set integrals ($`A = 1`).* If $`u, v` are
+almost everywhere measurable, every positive strict superlevel set
+$`\{\operatorname{ofReal}(t) < u\}` has finite measure, and
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) \le u\} \le \int^{-}_{\{\operatorname{ofReal}(t) \le u\}} v\,d\mu`
+for all $`t > 0`, then
+$`\int^{-} u^p\,d\mu \le \operatorname{ofReal}(p / (p - 1))^p \cdot \int^{-} v^p\,d\mu` for every
+$`p > 1`. -/
 theorem lintegral_rpow_le_of_mul_meas_ofReal_le_le_setLIntegral
     {p : ℝ} (hp : 1 < p) {u v : α → ℝ≥0∞} (hu : AEMeasurable u μ) (hv : AEMeasurable v μ)
     (hfin : ∀ t : ℝ, 0 < t → μ {x | ENNReal.ofReal t < u x} ≠ ∞)
@@ -403,13 +430,15 @@ section ELpNorm
 variable {ε₁ ε₂ : Type*} [TopologicalSpace ε₁] [ContinuousENorm ε₁]
   [TopologicalSpace ε₂] [ContinuousENorm ε₂]
 
-/-- **`Lᵖ` seminorm bound from superlevel set integrals.** For `1 < p < ∞`, an almost everywhere
-strongly measurable function `u`, and any function `v` valued in a possibly distinct
-`ContinuousENorm` space, if every positive strict superlevel set of `‖u‖ₑ` has finite measure and
-satisfies `ofReal t * μ {ofReal t < ‖u‖ₑ} ≤ A * ∫⁻_{ofReal t < ‖u‖ₑ} ‖v‖ₑ ∂μ` for all `t > 0`,
-then `eLpNorm u p μ ≤ p / (p - 1) * A * eLpNorm v p μ`. Measurability is needed only for `u`
-(without it `eLpNorm u p μ = ∞` by convention); when `v` is not `AEStronglyMeasurable` and `A ≠ 0`,
-`eLpNorm v p μ = ∞` makes the right-hand side `∞`. -/
+/-- *$`L^p` seminorm bound from superlevel set integrals.* For $`1 < p < \infty`, an almost
+everywhere strongly measurable function {lean}`u`, and any function {lean}`v` valued in a possibly
+distinct {name}`ContinuousENorm` space, if every positive strict superlevel set of $`\|u\|_e` has
+finite measure and satisfies
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) < \|u\|_e\} \le A \cdot \int^{-}_{\{\operatorname{ofReal}(t) < \|u\|_e\}} \|v\|_e\,d\mu`
+for all $`t > 0`, then {lean}`eLpNorm u p μ ≤ p / (p - 1) * A * eLpNorm v p μ`. Measurability is
+needed only for {lean}`u` (without it {lean}`eLpNorm u p μ = ∞` by convention); when {lean}`v` is
+not {name}`AEStronglyMeasurable` and $`A \ne 0`, {lean}`eLpNorm v p μ = ∞` makes the right-hand side
+$`\infty`. -/
 theorem eLpNorm_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) {u : α → ε₁} {v : α → ε₂}
     (hu : AEStronglyMeasurable u μ) {A : ℝ≥0∞}
@@ -443,7 +472,7 @@ theorem eLpNorm_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral
     rw [ENNReal.mul_top (mul_ne_zero hc_ne0 hA0)]
     exact le_top
 
-/-- **`Lᵖ` seminorm bound from superlevel set integrals (`A = 1`).** -/
+/-- *$`L^p` seminorm bound from superlevel set integrals ($`A = 1`).* -/
 theorem eLpNorm_le_of_mul_meas_ofReal_lt_le_setLIntegral
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) {u : α → ε₁} {v : α → ε₂}
     (hu : AEStronglyMeasurable u μ)
@@ -456,10 +485,11 @@ theorem eLpNorm_le_of_mul_meas_ofReal_lt_le_setLIntegral
     eLpNorm_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral hp hp_top hu hfin
       (A := 1) (fun t ht ↦ by simpa only [one_mul] using hle t ht)
 
-/-- **`Lᵖ` seminorm bound from closed superlevel set integrals.** For `1 < p < ∞` and almost
-everywhere strongly measurable `u`, if every positive strict superlevel set `{ofReal t < ‖u‖ₑ}`
-has finite measure and `ofReal t * μ {ofReal t ≤ ‖u‖ₑ} ≤ A * ∫⁻_{ofReal t ≤ ‖u‖ₑ} ‖v‖ₑ ∂μ` for all
-`t > 0`, then `eLpNorm u p μ ≤ p / (p - 1) * A * eLpNorm v p μ`. -/
+/-- *$`L^p` seminorm bound from closed superlevel set integrals.* For $`1 < p < \infty` and almost
+everywhere strongly measurable {lean}`u`, if every positive strict superlevel set
+$`\{\operatorname{ofReal}(t) < \|u\|_e\}` has finite measure and
+$`\operatorname{ofReal}(t) \cdot \mu\{\operatorname{ofReal}(t) \le \|u\|_e\} \le A \cdot \int^{-}_{\{\operatorname{ofReal}(t) \le \|u\|_e\}} \|v\|_e\,d\mu`
+for all $`t > 0`, then {lean}`eLpNorm u p μ ≤ p / (p - 1) * A * eLpNorm v p μ`. -/
 theorem eLpNorm_le_of_mul_meas_ofReal_le_le_mul_setLIntegral
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) {u : α → ε₁} {v : α → ε₂}
     (hu : AEStronglyMeasurable u μ) {A : ℝ≥0∞}
@@ -471,7 +501,7 @@ theorem eLpNorm_le_of_mul_meas_ofReal_le_le_mul_setLIntegral
   eLpNorm_le_of_mul_meas_ofReal_lt_le_mul_setLIntegral hp hp_top hu hfin fun _ ht ↦
     mul_meas_ofReal_lt_le_mul_setLIntegral_of_le hle ht
 
-/-- **`Lᵖ` seminorm bound from closed superlevel set integrals (`A = 1`).** -/
+/-- *$`L^p` seminorm bound from closed superlevel set integrals ($`A = 1`).* -/
 theorem eLpNorm_le_of_mul_meas_ofReal_le_le_setLIntegral
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) {u : α → ε₁} {v : α → ε₂}
     (hu : AEStronglyMeasurable u μ)

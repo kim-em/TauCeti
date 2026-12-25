@@ -8,26 +8,29 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.DenseSpan
 public import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube
 import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Shifted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dyadic step functions are dense in Bochner `Lᵖ(ℝⁿ; E)`
+# Dyadic step functions are dense in Bochner $`L^p(\mathbb{R}^n; E)`
 
-For `1 ≤ p < ∞` and a normed space `E`, the indicator classes `𝟙_Q c` of the dyadic cubes `Q`
-of `ι → ℝ`, `ι` finite, with constants `c ∈ E`, span a dense subspace of the Bochner space
-`Lᵖ(ℝⁿ; E)` for Lebesgue measure
-(`TauCeti.topologicalClosure_span_indicatorConstLp_dyadicCube_eq_top`). Thus finite sums
-`∑ⱼ 𝟙_{Qⱼ} cⱼ` over dyadic cubes, and a fortiori over bounded axis-parallel cubes or boxes,
-approximate every function of `Lᵖ(ℝⁿ; E)`. The constants may be restricted to any subset of `E`
-with dense span.
+For $`1 \le p < \infty` and a normed space $`E`, the indicator classes $`𝟙_Q c` of the dyadic cubes
+$`Q` of $`\iota \to \mathbb{R}`, $`\iota` finite, with constants $`c \in E`, span a dense subspace
+of the Bochner space $`L^p(\mathbb{R}^n; E)` for Lebesgue measure
+({forward}`TauCeti.topologicalClosure_span_indicatorConstLp_dyadicCube_eq_top`). Thus finite sums
+$`\sum_j 𝟙_{Q_j} c_j` over dyadic cubes, and a fortiori over bounded axis-parallel cubes or boxes,
+approximate every function of $`L^p(\mathbb{R}^n; E)`. The constants may be restricted to any subset
+of $`E` with dense span.
 
 The dyadic cubes form a π-system generating the Borel σ-algebra (the zero shift of
-`TauCeti.generateFrom_shiftedDyadicCube`), and the cubes of level zero
+{name}`TauCeti.generateFrom_shiftedDyadicCube`), and the cubes of level zero
 cover the space by countably many sets of finite measure, so this is an instance of
-`IsPiSystem.topologicalClosure_span_indicatorConstLp_eq_top`.
+{name}`IsPiSystem.topologicalClosure_span_indicatorConstLp_eq_top`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Lemma 1.2.19.
 -/
 
@@ -41,9 +44,9 @@ namespace TauCeti
 variable {ι 𝕜 E : Type*} [Fintype ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] [NormedAddCommGroup E]
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- Let `1 ≤ p < ∞` and let `D ⊆ E` have dense span. The indicator classes `𝟙_Q c` of the dyadic
-cubes `Q` of `ι → ℝ`, `ι` finite, with `c ∈ D`, span a dense subspace of the Bochner space
-`Lᵖ(ℝⁿ; E)` for Lebesgue measure. -/
+/-- Let $`1 \le p < \infty` and let $`D \subseteq E` have dense span. The indicator classes $`𝟙_Q c`
+of the dyadic cubes $`Q` of $`\iota \to \mathbb{R}`, {lean}`ι` finite, with $`c \in D`, span a dense
+subspace of the Bochner space $`L^p(\mathbb{R}^n; E)` for Lebesgue measure. -/
 theorem topologicalClosure_span_indicatorConstLp_dyadicCube_eq_top (hp : p ≠ ∞) {D : Set E}
     (hD : (Submodule.span 𝕜 D).topologicalClosure = ⊤) :
     (Submodule.span 𝕜 {f : Lp E p (volume : Measure (ι → ℝ)) | ∃ (k : ℤ) (m : ι → ℤ), ∃ c ∈ D,

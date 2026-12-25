@@ -9,18 +9,22 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of a sum of squares
 
-If real random variables `Xₖ` satisfy moment bounds `𝔼 Xₖ ^ (2m) ≤ C Aₖ ^ m`, then
-`𝔼 (∑ k, Xₖ ^ 2) ^ m ≤ C (∑ k, Aₖ) ^ m`. This is Jensen's inequality for `t ↦ t ^ m` with
-weights `Aₖ / ∑ k, Aₖ`. It combines coordinatewise moment bounds into a bound for the norm of a
-vector, as in Khintchine's inequality for vectors of an inner product space.
+If real random variables $`X_k` satisfy moment bounds $`\mathbb{E} X_k^{2m} \le C A_k^m`, then
+$`\mathbb{E} \left(\sum_k X_k^2\right)^m \le C \left(\sum_k A_k\right)^m`. This is Jensen's
+inequality for $`t \mapsto t^m` with weights $`A_k / \sum_k A_k`. It combines coordinatewise moment
+bounds into a bound for the norm of a vector, as in Khintchine's inequality for vectors of an inner
+product space.
 
 ## Main declarations
 
-* `TauCeti.integral_sum_sq_pow_le`: the combined moment bound.
+* {forward}`TauCeti.integral_sum_sq_pow_le`: the combined moment bound.
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace TauCeti
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- Bounds `𝔼 Xₖ ^ (2m) ≤ C Aₖ ^ m` on real random variables combine into
-`𝔼 (∑ k, Xₖ ^ 2) ^ m ≤ C (∑ k, Aₖ) ^ m`. This is Jensen's inequality for `t ↦ t ^ m` with
-weights `Aₖ / ∑ k, Aₖ`. -/
+/-- Bounds $`\mathbb{E} X_k^{2m} \le C A_k^m` on real random variables combine into
+$`\mathbb{E} \left(\sum_k X_k^2\right)^m \le C \left(\sum_k A_k\right)^m`. This is Jensen's
+inequality for $`t \mapsto t^m` with weights $`A_k / \sum_k A_k`. -/
 theorem integral_sum_sq_pow_le {κ : Type*} [Fintype κ]
     {X : κ → Ω → ℝ} {A : κ → ℝ} {C : ℝ} {m : ℕ} (hm : m ≠ 0) (hA : ∀ k, 0 ≤ A k)
     (hint : ∀ k, Integrable (fun ω ↦ X k ω ^ (2 * m)) μ)

@@ -15,90 +15,99 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Integral.DyadicMaximalFunction
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp maximal function and the Fefferman–Stein inequality
 
-The **sharp maximal function** of a locally integrable `f` is
+The *sharp maximal function* of a locally integrable $`f` is
 
-`f^# x = sup_{B ∋ x} ⨍_B ‖f - f_B‖`, where `f_B = ⨍_B f`,
+$`f^\#(x) = \sup_{B \ni x} \frac{1}{|B|}\int_B \|f - f_B\|`, where $`f_B = \frac{1}{|B|}\int_B f`,
 
-the supremum of the mean oscillations of `f` over the open balls `B` containing `x`. It is bounded
-exactly when `f` has bounded mean oscillation, and it measures the local oscillation of `f`
-rather than its size: it vanishes for constant `f`. The **Fefferman–Stein inequality** says that
-nevertheless, for `1 < p < ∞`, the sharp maximal function controls the `Lᵖ` norm of `f` itself:
+the supremum of the mean oscillations of $`f` over the open balls $`B` containing $`x`. It is
+bounded exactly when $`f` has bounded mean oscillation, and it measures the local oscillation of
+$`f` rather than its size: it vanishes for constant $`f`. The *Fefferman–Stein inequality* says that
+nevertheless, for $`1 < p < \infty`, the sharp maximal function controls the $`L^p` norm of $`f`
+itself:
 
-`‖f‖_p ≤ C ‖f^#‖_p`
+$`\|f\|_p \le C \|f^\#\|_p`
 
-with `C` depending only on the dimension `n` and on `p`, for every `f ∈ L^p₀(ℝⁿ)` with
-`1 ≤ p₀ ≤ p`, on `ℝⁿ = ι → ℝ`, `n ≥ 1`, with balls taken in the sup distance
-(`TauCeti.eLpNorm_le_eLpNorm_sharpMaximalFunction`). This covers both integrable `f` (`p₀ = 1`)
-and `f ∈ Lᵖ` (`p₀ = p`), the case needed to bound operators on `Lᵖ` through their sharp maximal
-functions. Some a priori integrability is needed, since `f^#` does not see constants. The
-inequality fails in dimension `0`, where `f^#` vanishes identically. It is then transported to
-`EuclideanSpace ℝ ι`, with balls of the Euclidean distance and a constant depending only on `ι`
-and `p` (`TauCeti.exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow`).
+with $`C` depending only on the dimension $`n` and on $`p`, for every $`f \in L^p_0(\mathbb{R}^n)`
+with $`1 \le p_0 \le p`, on $`\mathbb{R}^n = \iota \to \mathbb{R}`, $`n \ge 1`, with balls taken in
+the sup distance ({forward}`TauCeti.eLpNorm_le_eLpNorm_sharpMaximalFunction`). This covers both
+integrable $`f` ($`p_0 = 1`) and $`f \in L^p` ($`p_0 = p`), the case needed to bound operators on
+$`L^p` through their sharp maximal functions. Some a priori integrability is needed, since $`f^\#`
+does not see constants. The inequality fails in dimension $`0`, where $`f^\#` vanishes identically.
+It is then transported to {forward_lean}`EuclideanSpace ℝ ι`, with balls of the Euclidean distance
+and a constant depending only on $`\iota` and $`p`
+({forward}`TauCeti.exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow`).
 
-This is the form in which mean oscillation estimates become `Lᵖ` estimates. In the `W^{2,p}`
+This is the form in which mean oscillation estimates become $`L^p` estimates. In the $`W^{2,p}`
 theory of elliptic equations with coefficients of vanishing mean oscillation, one bounds the mean
-oscillation of `D²u` on each small ball by comparison with a constant-coefficient equation; the
+oscillation of $`D^2u` on each small ball by comparison with a constant-coefficient equation; the
 Fefferman–Stein inequality, together with the Hardy–Littlewood maximal inequality, turns these
-pointwise bounds on `(D²u)^#` into the estimate of `‖D²u‖_p`.
+pointwise bounds on $`(D^2u)^\#` into the estimate of $`\|D^2u\|_p`.
 
 ## The argument
 
-The proof is the good-`λ` inequality of Fefferman and Stein, run on the Calderón–Zygmund cubes
-(`TauCeti.calderonZygmundCubes`) of `‖f‖`. Write `m(t)` for the measure of the union of the
-Calderón–Zygmund cubes at height `t`.
+The proof is the good-$`\lambda` inequality of Fefferman and Stein, run on the Calderón–Zygmund
+cubes ({name}`TauCeti.calderonZygmundCubes`) of $`\|f\|`. Write $`m(t)` for the measure of the union
+of the Calderón–Zygmund cubes at height $`t`.
 
-* The mean oscillation of `f` on a dyadic cube `Q` is at most `2ⁿ⁺¹ f^# x` at every `x ∈ Q`
-  (`TauCeti.setLAverage_enorm_sub_setAverage_dyadicCube_le`): `Q` lies in an open ball of `2ⁿ`
-  times its volume.
-* Let `Q` be a Calderón–Zygmund cube at height `t`, with parent `R`. The average of `‖f‖` over
-  `R` is at most `t`, so `‖f_R‖ ≤ t`, while every cube `P` at height `2t` meeting `Q` lies in `Q`
-  and has `⨍_P ‖f‖ > 2t`, hence `⨍_P ‖f - f_R‖ > t`. Summing over these disjoint `P`, the part
-  of the height-`2t` cubes inside `Q` has measure at most `t⁻¹ ∫_R ‖f - f_R‖`, which is at most
-  `2²ⁿ⁺¹ γ |Q|` if `f^# ≤ γ t` somewhere in `Q`. Otherwise `Q ⊆ {f^# > γ t}`. Summing over `Q`,
+* The mean oscillation of $`f` on a dyadic cube $`Q` is at most $`2^{n+1} f^\#(x)` at every
+  $`x \in Q` ({forward}`TauCeti.setLAverage_enorm_sub_setAverage_dyadicCube_le`): $`Q` lies in an
+  open ball of $`2^n` times its volume.
+* Let $`Q` be a Calderón–Zygmund cube at height $`t`, with parent $`R`. The average of $`\|f\|` over
+  $`R` is at most $`t`, so $`\|f_R\| \le t`, while every cube $`P` at height $`2t` meeting $`Q` lies
+  in $`Q` and has $`\frac{1}{|P|}\int_P \|f\| > 2t`, hence $`\frac{1}{|P|}\int_P \|f - f_R\| > t`.
+  Summing over these disjoint $`P`, the part of the height-$`2t` cubes inside $`Q` has measure at
+  most $`t^{-1} \int_R \|f - f_R\|`, which is at most $`2^{2n+1} \gamma |Q|` if $`f^\# \le \gamma t`
+  somewhere in $`Q`. Otherwise $`Q \subseteq \{f^\# > \gamma t\}`. Summing over $`Q`,
 
-  `m(2t) ≤ 2²ⁿ⁺¹ γ m(t) + |{f^# > γ t}|`.
+  $`m(2t) \le 2^{2n+1} \gamma m(t) + |\{f^\# > \gamma t\}|`.
 
-* Integrating against `p t^(p-1) dt` and substituting `t ↦ 2t` gives
-  `∫₀ᴺ p t^(p-1) m(t) dt ≤ 2^p 2²ⁿ⁺¹ γ ∫₀ᴺ p t^(p-1) m(t) dt + 2^p γ^(-p) ∫ (f^#)^p`. The integrals
-  on the left are finite: for integrable `f`, `m(t) ≤ ‖f‖₁ / t` and `p > 1`; for `f ∈ L^p₀` with
-  `1 < p₀ ≤ p`, the Calderón–Zygmund cubes at height `t` lie in `{2ⁿ M f > t}`, where `M` is the
-  Hardy–Littlewood maximal function, and `M f ∈ L^p₀` by the maximal theorem. The choice
-  `γ = 2^(-(p + 2n + 2))` lets the first term on the right be absorbed. As `‖f‖ ≤ t`
-  almost everywhere off the cubes at height `t`, the layer cake formula bounds `∫ ‖f‖^p` by the
-  limit of the left side as `N → ∞`.
+* Integrating against $`p t^{p-1} dt` and substituting $`t \mapsto 2t` gives
+  $`\int_0^N p t^{p-1} m(t)\,dt \le 2^p 2^{2n+1} \gamma \int_0^N p t^{p-1} m(t)\,dt + 2^p \gamma^{-p} \int (f^\#)^p`.
+  The integrals on the left are finite: for integrable $`f`, $`m(t) \le \|f\|_1 / t` and $`p > 1`;
+  for $`f \in L^p_0` with $`1 < p_0 \le p`, the Calderón–Zygmund cubes at height $`t` lie in
+  $`\{2^n M f > t\}`, where $`M` is the Hardy–Littlewood maximal function, and $`M f \in L^p_0` by
+  the maximal theorem. The choice $`\gamma = 2^{-(p + 2n + 2)}` lets the first term on the right be
+  absorbed. As $`\|f\| \le t` almost everywhere off the cubes at height $`t`, the layer cake formula
+  bounds $`\int \|f\|^p` by the limit of the left side as $`N \to \infty`.
 
 ## Main declarations
 
-* `TauCeti.sharpMaximalFunction`: the sharp maximal function, with
-  `TauCeti.setLAverage_enorm_sub_setAverage_le_sharpMaximalFunction`,
-  `TauCeti.sharpMaximalFunction_le` and `TauCeti.lt_sharpMaximalFunction_iff` as its interface,
-  `TauCeti.sharpMaximalFunction_const`, `TauCeti.sharpMaximalFunction_zero`,
-  `TauCeti.sharpMaximalFunction_congr_ae` and `TauCeti.lowerSemicontinuous_sharpMaximalFunction`.
-* `TauCeti.sharpMaximalFunction_add_const`, `TauCeti.sharpMaximalFunction_const_smul` and
-  `TauCeti.sharpMaximalFunction_add_le`: the sharp maximal function ignores constants, is
+* {forward}`TauCeti.sharpMaximalFunction`: the sharp maximal function, with
+  {forward}`TauCeti.setLAverage_enorm_sub_setAverage_le_sharpMaximalFunction`,
+  {forward}`TauCeti.sharpMaximalFunction_le` and {forward}`TauCeti.lt_sharpMaximalFunction_iff` as
+  its interface, {forward}`TauCeti.sharpMaximalFunction_const`,
+  {forward}`TauCeti.sharpMaximalFunction_zero`, {forward}`TauCeti.sharpMaximalFunction_congr_ae` and
+  {forward}`TauCeti.lowerSemicontinuous_sharpMaximalFunction`.
+* {forward}`TauCeti.sharpMaximalFunction_add_const`,
+  {forward}`TauCeti.sharpMaximalFunction_const_smul` and
+  {forward}`TauCeti.sharpMaximalFunction_add_le`: the sharp maximal function ignores constants, is
   homogeneous and is subadditive.
-* `TauCeti.setLAverage_enorm_sub_setAverage_dyadicCube_le`: dyadic mean oscillation is controlled
-  by the sharp maximal function.
-* `TauCeti.lintegral_enorm_rpow_le_lintegral_sharpMaximalFunction_rpow` and
-  `TauCeti.eLpNorm_le_eLpNorm_sharpMaximalFunction`: the **Fefferman–Stein inequality**.
-* `TauCeti.exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow` and
-  `TauCeti.exists_eLpNorm_le_mul_eLpNorm_sharpMaximalFunction`: the Fefferman–Stein inequality on
-  `EuclideanSpace ℝ ι`, for the sharp maximal function over Euclidean balls. The coordinate map to
-  `ι → ℝ` preserves volume and sends each sup-distance ball into a Euclidean ball of comparable
-  volume, so the oscillation over the former is controlled by the oscillation over the latter.
+* {forward}`TauCeti.setLAverage_enorm_sub_setAverage_dyadicCube_le`: dyadic mean oscillation is
+  controlled by the sharp maximal function.
+* {forward}`TauCeti.lintegral_enorm_rpow_le_lintegral_sharpMaximalFunction_rpow` and
+  {forward}`TauCeti.eLpNorm_le_eLpNorm_sharpMaximalFunction`: the *Fefferman–Stein inequality*.
+* {forward}`TauCeti.exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow` and
+  {forward}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_sharpMaximalFunction`: the Fefferman–Stein
+  inequality on {forward_lean}`EuclideanSpace ℝ ι`, for the sharp maximal function over Euclidean
+  balls. The coordinate map to $`\iota \to \mathbb{R}` preserves volume and sends each sup-distance
+  ball into a Euclidean ball of comparable volume, so the oscillation over the former is controlled
+  by the oscillation over the latter.
 
 ## References
 
-* C. Fefferman, E. M. Stein, *`H^p` spaces of several variables*, Acta Math. **129** (1972),
+* C. Fefferman, E. M. Stein, _$`H^p` spaces of several variables_, Acta Math. *129* (1972),
   137–193, Theorem 5.
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter IV, §2.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Section 3.4.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Chapter 3,
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Section 3.4.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Chapter 3,
   Section 2 (the sharp function theorem as the tool for coefficients of vanishing mean
   oscillation).
 -/
@@ -115,32 +124,34 @@ section PseudoMetricSpace
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The **sharp maximal function** of `f` with respect to `μ`: the supremum, over the open balls
-`B` containing `x`, of the mean oscillation `⨍_B ‖f - f_B‖ₑ` of `f` on `B` about its average
-`f_B = ⨍_B f`.
+/-- The *sharp maximal function* of {lean}`f` with respect to {lean}`μ`: the supremum, over the open
+balls $`B` containing {lean}`x`, of the mean oscillation $`\frac{1}{|B|}\int_B \|f - f_B\|_e` of
+{lean}`f` on $`B` about its average $`f_B = \frac{1}{|B|}\int_B f`.
 
-The supremum is over all balls containing `x`, not only those centred at `x`. The oscillations
-are taken in `ℝ≥0∞`, so this is defined for every `f`, taking the value `∞` at the points where
-they are unbounded. -/
+The supremum is over all balls containing {lean}`x`, not only those centred at {lean}`x`. The
+oscillations are taken in $`\mathbb{R}\ge0\infty`, so this is defined for every {lean}`f`, taking
+the value $`\infty` at the points where they are unbounded. -/
 noncomputable def sharpMaximalFunction (μ : Measure X) (f : X → F) (x : X) : ℝ≥0∞ :=
   ⨆ (c : X) (r : ℝ) (_ : x ∈ ball c r), ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ∂μ
 
 variable {μ : Measure X} {f : X → F} {x c : X} {r : ℝ} {a : ℝ≥0∞}
 
-/-- The mean oscillation of `f` on any open ball containing `x` is at most `f^# x`. -/
+/-- The mean oscillation of {lean}`f` on any open ball containing {lean}`x` is at most $`f^\#(x)`.
+-/
 theorem setLAverage_enorm_sub_setAverage_le_sharpMaximalFunction (μ : Measure X) (f : X → F)
     (hx : x ∈ ball c r) :
     ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ∂μ ≤ sharpMaximalFunction μ f x :=
   le_iSup₂_of_le c r (le_iSup_of_le hx le_rfl)
 
-/-- A bound on the mean oscillation of `f` on every open ball containing `x` bounds `f^# x`. -/
+/-- A bound on the mean oscillation of {lean}`f` on every open ball containing {lean}`x` bounds
+$`f^\#(x)`. -/
 theorem sharpMaximalFunction_le
     (h : ∀ c r, x ∈ ball c r → ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ∂μ ≤ a) :
     sharpMaximalFunction μ f x ≤ a :=
   iSup₂_le fun c r => iSup_le (h c r)
 
-/-- `f^# x` exceeds `a` exactly when the mean oscillation of `f` on some open ball containing `x`
-does. -/
+/-- $`f^\#(x)` exceeds {lean}`a` exactly when the mean oscillation of {lean}`f` on some open ball
+containing {lean}`x` does. -/
 theorem lt_sharpMaximalFunction_iff :
     a < sharpMaximalFunction μ f x ↔
       ∃ c r, x ∈ ball c r ∧ a < ⨍⁻ y in ball c r, ‖f y - ⨍ z in ball c r, f z ∂μ‖ₑ ∂μ := by
@@ -148,7 +159,7 @@ theorem lt_sharpMaximalFunction_iff :
 
 /-- The sharp maximal function of a constant with values in a Banach space vanishes, for every
 measure: on a ball of finite positive measure the constant is its own average, and otherwise the
-average of `‖·‖ₑ` over the ball is `0` by convention. -/
+average of $`\|\cdot\|_e` over the ball is $`0` by convention. -/
 @[simp]
 theorem sharpMaximalFunction_const [CompleteSpace F] (μ : Measure X) (b : F) :
     sharpMaximalFunction μ (fun _ => b) = 0 := by
@@ -167,21 +178,21 @@ theorem sharpMaximalFunction_zero (μ : Measure X) : sharpMaximalFunction μ (0 
   funext x
   simp [sharpMaximalFunction]
 
-/-- The sharp maximal function depends only on the a.e. class of `f`. -/
+/-- The sharp maximal function depends only on the a.e. class of {lean}`f`. -/
 theorem sharpMaximalFunction_congr_ae {g : X → F} (h : f =ᵐ[μ] g) :
     sharpMaximalFunction μ f = sharpMaximalFunction μ g := by
   funext x
   simp only [sharpMaximalFunction, setLAverage_enorm_sub_setAverage_congr_ae h]
 
 /-- The sharp maximal function does not see constants: adding a constant to an a.e. strongly
-measurable `f` leaves `f^#` unchanged. -/
+measurable {lean}`f` leaves $`f^\#` unchanged. -/
 @[simp]
 theorem sharpMaximalFunction_add_const [CompleteSpace F] (hf : AEStronglyMeasurable f μ) (b : F) :
     sharpMaximalFunction μ (fun y => f y + b) = sharpMaximalFunction μ f := by
   funext x
   simp only [sharpMaximalFunction, fun s => setLAverage_enorm_add_const_sub (s := s) hf.restrict]
 
-/-- The sharp maximal function is homogeneous: `(k • f)^# = ‖k‖ₑ f^#`. -/
+/-- The sharp maximal function is homogeneous: $`(k \cdot f)^\# = \|k\|_e f^\#`. -/
 @[simp]
 theorem sharpMaximalFunction_const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] [Module 𝕜 F]
     [NormSMulClass 𝕜 F] [SMulCommClass ℝ 𝕜 F] (k : 𝕜) (x : X) :
@@ -198,7 +209,7 @@ theorem sharpMaximalFunction_add_le {g : X → F} (hf : AEStronglyMeasurable f �
       (setLAverage_enorm_sub_setAverage_le_sharpMaximalFunction μ g hx))
 
 /-- The superlevel sets of the sharp maximal function are open: a ball witnessing
-`a < f^# x` contains a neighbourhood of `x`, at each point of which it witnesses the same
+$`a < f^\#(x)` contains a neighbourhood of {lean}`x`, at each point of which it witnesses the same
 inequality. -/
 theorem lowerSemicontinuous_sharpMaximalFunction (μ : Measure X) (f : X → F) :
     LowerSemicontinuous (sharpMaximalFunction μ f) := by
@@ -221,9 +232,9 @@ section DyadicOscillation
 
 variable [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Dyadic mean oscillation and the sharp maximal function.** The mean oscillation of a locally
-integrable `f` on a dyadic cube is at most `2ⁿ⁺¹` times its sharp maximal function at any point of
-the cube, where `n` is the dimension. -/
+/-- *Dyadic mean oscillation and the sharp maximal function.* The mean oscillation of a locally
+integrable {lean}`f` on a dyadic cube is at most $`2^{n+1}` times its sharp maximal function at any
+point of the cube, where $`n` is the dimension. -/
 theorem setLAverage_enorm_sub_setAverage_dyadicCube_le {f : (ι → ℝ) → F}
     (hf : LocallyIntegrable f) {k : ℤ} {m : ι → ℤ} {x : ι → ℝ} (hx : x ∈ dyadicCube k m) :
     ⨍⁻ y in dyadicCube k m, ‖f y - ⨍ z in dyadicCube k m, f z‖ₑ ∂volume ≤
@@ -258,17 +269,18 @@ end DyadicOscillation
 
 section GoodLambda
 
-/-- The union of the Calderón–Zygmund cubes of `‖f‖` at height `t`. -/
+/-- The union of the Calderón–Zygmund cubes of $`\|f\|` at height {lean}`t`. -/
 private def czUnion (f : (ι → ℝ) → F) (t : ℝ≥0∞) : Set (ι → ℝ) :=
   ⋃ q ∈ calderonZygmundCubes (fun x => ‖f x‖ₑ) t, dyadicCube q.1 q.2
 
-/-- **The Calderón–Zygmund measure estimate** for the union: `t m(t) ≤ ‖f‖₁`. -/
+/-- *The Calderón–Zygmund measure estimate* for the union: $`t\, m(t) \le \|f\|_1`. -/
 private theorem mul_volume_czUnion_le (f : (ι → ℝ) → F) (t : ℝ≥0∞) :
     t * volume (czUnion f t) ≤ ∫⁻ x, ‖f x‖ₑ :=
   mul_volume_biUnion_calderonZygmundCubes_le.trans (setLIntegral_le_lintegral _ _)
 
-/-- For `f` with `∫ ‖f‖ ^ p₀ < ∞`, `p₀ ≥ 1`, the superlevel set `{‖f‖ > t}` is, up to a null set,
-contained in the union of the Calderón–Zygmund cubes at height `t`. -/
+/-- For {lean}`f` with $`\int \|f\|^{p_0} < \infty`, $`p_0 \ge 1`, the superlevel set
+$`\{\|f\| > t\}` is, up to a null set, contained in the union of the Calderón–Zygmund cubes at
+height {lean}`t`. -/
 private theorem volume_lt_enorm_le_volume_czUnion [Nonempty ι] {f : (ι → ℝ) → F}
     (hf : AEStronglyMeasurable f) {p₀ : ℝ} (hp₀ : 1 ≤ p₀) (hfp₀ : ∫⁻ x, ‖f x‖ₑ ^ p₀ ≠ ∞)
     {t : ℝ≥0∞} (ht : t ≠ 0) :
@@ -280,8 +292,9 @@ private theorem volume_lt_enorm_le_volume_czUnion [Nonempty ι] {f : (ι → ℝ
   refine (hx fun q hq hxq => hxU ?_).not_gt hxt
   exact mem_biUnion hq hxq
 
-/-- On a Calderón–Zygmund cube `P` of `‖f‖` at height `2t`, for `t < ∞`, the function `f`
-deviates on average by more than `t` from any `a` with `‖a‖ₑ ≤ t`: `t |P| ≤ ∫_P ‖f - a‖ₑ`. -/
+/-- On a Calderón–Zygmund cube $`P` of $`\|f\|` at height $`2t`, for $`t < \infty`, the function
+{lean}`f` deviates on average by more than {lean}`t` from any {lean}`a` with {lean}`‖a‖ₑ ≤ t`:
+$`t |P| \le \int_P \|f - a\|_e`. -/
 private theorem mul_volume_le_setLIntegral_enorm_sub {f : (ι → ℝ) → F} {t : ℝ≥0∞} (ht' : t ≠ ∞)
     {p : ℤ × (ι → ℤ)} (hp : p ∈ calderonZygmundCubes (fun x => ‖f x‖ₑ) (2 * t)) {a : F}
     (ha : ‖a‖ₑ ≤ t) :
@@ -301,9 +314,9 @@ section LevelSets
 
 variable [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The good-`λ` estimate on one cube.** Let `Q` be a Calderón–Zygmund cube of `‖f‖` at a
-height `t < ∞`. The part of the Calderón–Zygmund cubes at height `2t` lying in `Q` has
-measure at most `t⁻¹ 2²ⁿ⁺¹ f^# x |Q|` for every `x ∈ Q`. -/
+/-- *The good-$`\lambda` estimate on one cube.* Let $`Q` be a Calderón–Zygmund cube of $`\|f\|` at a
+height $`t < \infty`. The part of the Calderón–Zygmund cubes at height $`2t` lying in $`Q` has
+measure at most $`t^{-1} 2^{2n+1} f^\#(x) |Q|` for every $`x \in Q`. -/
 private theorem mul_volume_czUnion_two_mul_inter_le {f : (ι → ℝ) → F} (hf : LocallyIntegrable f)
     {t : ℝ≥0∞} (ht' : t ≠ ∞) {q : ℤ × (ι → ℤ)}
     (hq : q ∈ calderonZygmundCubes (fun x => ‖f x‖ₑ) t) {x : ι → ℝ}
@@ -359,12 +372,13 @@ private theorem mul_volume_czUnion_two_mul_inter_le {f : (ι → ℝ) → F} (hf
         rw [volume_dyadicCube_add_one q.1 q.2]
         ring
 
-/-- **The good-`λ` inequality.** For locally integrable `f` with `∫ ‖f‖ ^ p₀ < ∞`, `p₀ ≥ 1`,
-`0 < t < ∞` and every `γ`,
+/-- *The good-$`\lambda` inequality.* For locally integrable {lean}`f` with
+$`\int \|f\|^{p_0} < \infty`, $`p_0 \ge 1`, $`0 < t < \infty` and every {lean}`γ`,
 
-`m(2t) ≤ 2²ⁿ⁺¹ γ m(t) + |{f^# > γ t}|`,
+$`m(2t) \le 2^{2n+1} \gamma m(t) + |\{f^\# > \gamma t\}|`,
 
-where `m(s)` is the measure of the union of the Calderón–Zygmund cubes of `‖f‖` at height `s`. -/
+where $`m(s)` is the measure of the union of the Calderón–Zygmund cubes of $`\|f\|` at height $`s`.
+-/
 private theorem volume_czUnion_two_mul_le {f : (ι → ℝ) → F}
     (hf : LocallyIntegrable f) {p₀ : ℝ} (hp₀ : 1 ≤ p₀) (hfp₀ : ∫⁻ x, ‖f x‖ₑ ^ p₀ ≠ ∞) {t : ℝ≥0∞}
     (ht : t ≠ 0) (ht' : t ≠ ∞) (γ : ℝ≥0∞) :
@@ -431,9 +445,9 @@ end GoodLambda
 
 section FeffermanStein
 
-/-- The union of the Calderón–Zygmund cubes of `‖f‖` at height `t` lies in `{2ⁿ M f > t}`: the
-average of `‖f‖` over a cube containing `x` is at most the dyadic maximal function at `x`, which is
-at most `2ⁿ M f x`. -/
+/-- The union of the Calderón–Zygmund cubes of $`\|f\|` at height {lean}`t` lies in
+$`\{2^n M f > t\}`: the average of $`\|f\|` over a cube containing $`x` is at most the dyadic
+maximal function at $`x`, which is at most $`2^n M f x`. -/
 private theorem czUnion_subset_setOf_lt_two_pow_mul_maximalFunction (f : (ι → ℝ) → F)
     (t : ℝ≥0∞) :
     czUnion f t ⊆ {x | t < 2 ^ Fintype.card ι * maximalFunction volume f x} := by
@@ -443,9 +457,9 @@ private theorem czUnion_subset_setOf_lt_two_pow_mul_maximalFunction (f : (ι →
     ((setLAverage_le_dyadicMaximalFunction f hx).trans
       (dyadicMaximalFunction_le_two_pow_mul_maximalFunction f x))
 
-/-- For `f` with `∫ ‖f‖ < ∞` and `1 < p`, the truncated layer cake integral
-`∫₀ᴺ m(t) t^(p-1) dt` of the measures `m(t)` of the Calderón–Zygmund unions is finite, since
-`m(t) ≤ ‖f‖₁ / t`. -/
+/-- For {lean}`f` with $`\int \|f\| < \infty` and $`1 < p`, the truncated layer cake integral
+$`\int_0^N m(t) t^{p-1}\,dt` of the measures $`m(t)` of the Calderón–Zygmund unions is finite, since
+$`m(t) \le \|f\|_1 / t`. -/
 private theorem setLIntegral_volume_czUnion_mul_rpow_ne_top_of_lintegral_enorm_ne_top
     {f : (ι → ℝ) → F} {p : ℝ} (hp : 1 < p) (hf : ∫⁻ x, ‖f x‖ₑ ≠ ∞) {N : ℝ} (hN : 0 ≤ N) :
     ∫⁻ t in Ioo 0 N, volume (czUnion f (ENNReal.ofReal t)) * ENNReal.ofReal (t ^ (p - 1)) ≠ ∞ := by
@@ -467,11 +481,11 @@ private theorem setLIntegral_volume_czUnion_mul_rpow_ne_top_of_lintegral_enorm_n
         exact mul_volume_czUnion_le f _
     _ = (∫⁻ x, ‖f x‖ₑ) * ENNReal.ofReal (t ^ (p - 2)) := mul_comm _ _
 
-/-- For `f` with `∫ ‖f‖ ^ p₀ < ∞`, where `1 < p₀ ≤ p`, the truncated layer cake integral
-`∫₀ᴺ m(t) t^(p-1) dt` of the measures `m(t)` of the Calderón–Zygmund unions is finite: `m(t)` is
-at most the measure of `{2ⁿ M f > t}` and `t^(p-1) ≤ N^(p-p₀) t^(p₀-1)` on `(0, N)`, so the
-integral is at most `N^(p-p₀)` times the layer cake integral of `∫ (2ⁿ M f)^p₀`, which is finite
-by the maximal theorem. -/
+/-- For {lean}`f` with $`\int \|f\|^{p_0} < \infty`, where $`1 < p_0 \le p`, the truncated layer
+cake integral $`\int_0^N m(t) t^{p-1}\,dt` of the measures $`m(t)` of the Calderón–Zygmund unions is
+finite: $`m(t)` is at most the measure of $`\{2^n M f > t\}` and $`t^{p-1} \le N^{p-p_0} t^{p_0-1}`
+on $`(0, N)`, so the integral is at most $`N^{p-p_0}` times the layer cake integral of
+$`\int (2^n M f)^{p_0}`, which is finite by the maximal theorem. -/
 private theorem setLIntegral_volume_czUnion_mul_rpow_ne_top_of_one_lt {f : (ι → ℝ) → F}
     (hf : AEStronglyMeasurable f) {p₀ p : ℝ} (hp₀ : 1 < p₀) (hp₀p : p₀ ≤ p)
     (hfp₀ : ∫⁻ x, ‖f x‖ₑ ^ p₀ ≠ ∞) {N : ℝ} (hN : 0 ≤ N) :
@@ -516,8 +530,9 @@ private theorem setLIntegral_volume_czUnion_mul_rpow_ne_top_of_one_lt {f : (ι �
           (volume {x | ENNReal.ofReal t < g x} * ENNReal.ofReal (t ^ (p₀ - 1))) := by
         ring
 
-/-- For `f` with `∫ ‖f‖ ^ p₀ < ∞`, where `1 ≤ p₀ ≤ p` and `1 < p`, the truncated layer cake
-integral `∫₀ᴺ m(t) t^(p-1) dt` of the measures `m(t)` of the Calderón–Zygmund unions is finite. -/
+/-- For {lean}`f` with $`\int \|f\|^{p_0} < \infty`, where $`1 \le p_0 \le p` and $`1 < p`, the
+truncated layer cake integral $`\int_0^N m(t) t^{p-1}\,dt` of the measures $`m(t)` of the
+Calderón–Zygmund unions is finite. -/
 private theorem setLIntegral_volume_czUnion_mul_rpow_ne_top {f : (ι → ℝ) → F}
     (hf : AEStronglyMeasurable f) {p₀ p : ℝ} (hp₀ : 1 ≤ p₀) (hp₀p : p₀ ≤ p) (hp : 1 < p)
     (hfp₀ : ∫⁻ x, ‖f x‖ₑ ^ p₀ ≠ ∞) {N : ℝ} (hN : 0 ≤ N) :
@@ -527,8 +542,8 @@ private theorem setLIntegral_volume_czUnion_mul_rpow_ne_top {f : (ι → ℝ) �
       (by simpa only [ENNReal.rpow_one] using hfp₀) hN
   · exact setLIntegral_volume_czUnion_mul_rpow_ne_top_of_one_lt hf hp₀' hp₀p hfp₀ hN
 
-/-- The choice `γ = 2^(-(p + 2n + 2))` of the good-`λ` parameter makes the constant
-`2^p 2²ⁿ⁺¹ γ` of the rescaled good-`λ` inequality equal to `1 / 2`. -/
+/-- The choice $`\gamma = 2^{-(p + 2n + 2)}` of the good-$`\lambda` parameter makes the constant
+$`2^p 2^{2n+1} \gamma` of the rescaled good-$`\lambda` inequality equal to $`1 / 2`. -/
 private theorem ofReal_two_rpow_mul_two_pow_mul_ofReal_two_rpow (n : ℕ) (p : ℝ) :
     ENNReal.ofReal (2 ^ p) * (2 ^ (2 * n + 1) * ENNReal.ofReal (2 ^ (-(p + 2 * n + 2)))) = 2⁻¹ := by
   have h2 : (2 : ℝ) ^ p * (2 ^ (2 * n + 1) * 2 ^ (-(p + 2 * n + 2))) = 2⁻¹ := by
@@ -544,14 +559,14 @@ private theorem ofReal_two_rpow_mul_two_pow_mul_ofReal_two_rpow (n : ℕ) (p : �
 
 variable [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The truncated Fefferman–Stein estimate.** For `f` with `∫ ‖f‖ ^ p₀ < ∞`, where
-`1 ≤ p₀ ≤ p` and `1 < p`, for `N ≥ 0` and `γ = 2^(-(p + 2n + 2))`,
+/-- *The truncated Fefferman–Stein estimate.* For {lean}`f` with $`\int \|f\|^{p_0} < \infty`, where
+$`1 \le p_0 \le p` and $`1 < p`, for $`N \ge 0` and $`\gamma = 2^{-(p + 2n + 2)}`,
 
-`∫₀ᴺ m(t) t^(p-1) dt ≤ 2^(p + 1) γ^(-p) ∫₀^∞ |{f^# > t}| t^(p-1) dt`,
+$`\int_0^N m(t) t^{p-1}\,dt \le 2^{p+1} \gamma^{-p} \int_0^\infty |\{f^\# > t\}| t^{p-1}\,dt`,
 
-where `m(t)` is the measure of the union of the Calderón–Zygmund cubes of `‖f‖` at height `t`.
-Substituting `t = 2s` and applying the good-`λ` inequality bounds the left side by half of itself
-plus the right side, and the left side is finite, so the first term is absorbed. -/
+where $`m(t)` is the measure of the union of the Calderón–Zygmund cubes of $`\|f\|` at height $`t`.
+Substituting $`t = 2s` and applying the good-$`\lambda` inequality bounds the left side by half of
+itself plus the right side, and the left side is finite, so the first term is absorbed. -/
 private theorem setLIntegral_volume_czUnion_mul_rpow_le {f : (ι → ℝ) → F}
     (hf : AEStronglyMeasurable f) {p₀ p : ℝ} (hp₀ : 1 ≤ p₀) (hp₀p : p₀ ≤ p) (hp : 1 < p)
     (hfp₀ : ∫⁻ x, ‖f x‖ₑ ^ p₀ ≠ ∞) {N : ℝ} (hN : 0 ≤ N) :
@@ -604,14 +619,15 @@ private theorem setLIntegral_volume_czUnion_mul_rpow_le {f : (ι → ℝ) → F}
     (setLIntegral_volume_czUnion_mul_rpow_ne_top hf hp₀ hp₀p hp hfp₀ hN) ?_
   rwa [add_comm, ENNReal.div_eq_inv_mul]
 
-/-- **The Fefferman–Stein inequality**, as an inequality between the integrals `∫⁻ ‖·‖ₑ ^ p`.
-For `1 < p < ∞` and an a.e. strongly measurable `f` on `ℝⁿ = ι → ℝ`, `n ≥ 1`, with
-`∫ ‖f‖ ^ p₀ < ∞` for some `1 ≤ p₀ ≤ p`,
+/-- *The Fefferman–Stein inequality*, as an inequality between the integrals $`\int \|\cdot\|_e^p`.
+For $`1 < p < \infty` and an a.e. strongly measurable {lean}`f` on
+$`\mathbb{R}^n = \iota \to \mathbb{R}`, $`n \ge 1`, with $`\int \|f\|^{p_0} < \infty` for some
+$`1 \le p_0 \le p`,
 
-`∫ ‖f‖^p ≤ 2^(p + 1) 2^((p + 2n + 2) p) ∫ (f^#)^p`,
+$`\int \|f\|^p \le 2^{p+1} 2^{(p + 2n + 2) p} \int (f^\#)^p`,
 
-where `f^#` is the sharp maximal function for balls in the sup distance. The case `p₀ = 1` is that
-of an integrable `f`, and `p₀ = p` that of `f ∈ Lᵖ`. -/
+where $`f^\#` is the sharp maximal function for balls in the sup distance. The case $`p_0 = 1` is
+that of an integrable {lean}`f`, and $`p_0 = p` that of $`f \in L^p`. -/
 theorem lintegral_enorm_rpow_le_lintegral_sharpMaximalFunction_rpow [Nonempty ι]
     {f : (ι → ℝ) → F} (hf : AEStronglyMeasurable f) {p₀ p : ℝ} (hp₀ : 1 ≤ p₀) (hp₀p : p₀ ≤ p)
     (hp : 1 < p) (hfp₀ : ∫⁻ x, ‖f x‖ₑ ^ p₀ ≠ ∞) :
@@ -657,16 +673,18 @@ theorem lintegral_enorm_rpow_le_lintegral_sharpMaximalFunction_rpow [Nonempty ι
           ENNReal.ofReal_ofNat]
         ring
 
-/-- **The Fefferman–Stein inequality.** For `1 < p < ∞` and `f ∈ L^p₀(ℝⁿ)`, `ℝⁿ = ι → ℝ`, `n ≥ 1`,
-for some `1 ≤ p₀ ≤ p`, the `Lᵖ` norm of `f` is controlled by that of its sharp maximal function
-`f^#`, with a constant depending only on `n` and `p`:
+/-- *The Fefferman–Stein inequality.* For $`1 < p < \infty` and $`f \in L^p_0(\mathbb{R}^n)`,
+$`\mathbb{R}^n = \iota \to \mathbb{R}`, $`n \ge 1`, for some $`1 \le p_0 \le p`, the $`L^p` norm of
+{lean}`f` is controlled by that of its sharp maximal function $`f^\#`, with a constant depending
+only on $`n` and {lean}`p`:
 
-`‖f‖_p ≤ (2^(p + 1) 2^((p + 2n + 2) p))^(1 / p) ‖f^#‖_p`.
+$`\|f\|_p \le (2^{p+1} 2^{(p + 2n + 2) p})^{1/p} \|f^\#\|_p`.
 
-The case `p₀ = 1` is that of an integrable `f`, and `p₀ = p` that of `f ∈ Lᵖ`. Balls are taken in
-the sup distance of `ι → ℝ`. The a priori integrability of `f` cannot be dropped altogether, since
-`f^#` vanishes for constant `f`; and positive dimension is needed, since in dimension `0` every
-ball is the whole space and `f^#` vanishes identically. -/
+The case $`p_0 = 1` is that of an integrable {lean}`f`, and $`p_0 = p` that of $`f \in L^p`. Balls
+are taken in the sup distance of $`\iota \to \mathbb{R}`. The a priori integrability of {lean}`f`
+cannot be dropped altogether, since $`f^\#` vanishes for constant {lean}`f`; and positive dimension
+is needed, since in dimension $`0` every ball is the whole space and $`f^\#` vanishes identically.
+-/
 theorem eLpNorm_le_eLpNorm_sharpMaximalFunction [Nonempty ι] {f : (ι → ℝ) → F} {p₀ p : ℝ≥0∞}
     (hf : MemLp f p₀) (hp₀ : 1 ≤ p₀) (hp₀p : p₀ ≤ p) (hp : 1 < p) (hp_top : p ≠ ∞) :
     eLpNorm f p volume ≤
@@ -698,8 +716,8 @@ open scoped NNReal
 
 variable {ι : Type*} [Fintype ι] [Nonempty ι]
 
-/-- The ratio of the volume of the Euclidean ball of radius `√n r` to that of the sup-distance ball
-of radius `r` does not depend on `r`. -/
+/-- The ratio of the volume of the Euclidean ball of radius $`\sqrt{n} r` to that of the
+sup-distance ball of radius {lean}`r` does not depend on {lean}`r`. -/
 private theorem volume_ball_sqrt_card_mul_div_volume_ball (c : ι → ℝ) (c' : EuclideanSpace ℝ ι)
     {r : ℝ} (hr : 0 < r) :
     volume (ball c' (√(Fintype.card ι) * r)) / volume (ball c r) =
@@ -711,8 +729,8 @@ private theorem volume_ball_sqrt_card_mul_div_volume_ball (c : ι → ℝ) (c' :
     ENNReal.mul_div_mul_left _ _ (ENNReal.ofReal_pos.2 (pow_pos hr _)).ne' ENNReal.ofReal_ne_top,
     mul_div_assoc]
 
-/-- The sharp maximal function of `f` read in coordinates, for sup-distance balls, is at most a
-fixed multiple of the sharp maximal function of `f` for Euclidean balls. -/
+/-- The sharp maximal function of {lean}`f` read in coordinates, for sup-distance balls, is at most
+a fixed multiple of the sharp maximal function of {lean}`f` for Euclidean balls. -/
 private theorem sharpMaximalFunction_comp_toLp_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {f : EuclideanSpace ℝ ι → F} (hf : LocallyIntegrable f)
     (y : ι → ℝ) :
@@ -746,14 +764,15 @@ private theorem sharpMaximalFunction_comp_toLp_le {F : Type*} [NormedAddCommGrou
 
 /- This transport from the sup-distance version is shared with
 https://github.com/TauCetiProject/TauCeti/pull/33788. -/
-/-- **The Fefferman–Stein inequality for Euclidean balls.** For `1 < p < ∞` there is a constant
-`C`, depending only on `ι` and `p`, such that every `f ∈ L^p₀(EuclideanSpace ℝ ι)` for some
-`1 ≤ p₀ ≤ p`, `ι` nonempty, with values in any real Banach space, satisfies
+/-- *The Fefferman–Stein inequality for Euclidean balls.* For $`1 < p < \infty` there is a constant
+$`C`, depending only on {lean}`ι` and {lean}`p`, such that every $`f \in L^{p_0}` on
+{lean}`EuclideanSpace ℝ ι` for some $`1 \le p_0 \le p`, {lean}`ι` nonempty, with values in any real
+Banach space, satisfies
 
-`∫ ‖f‖^p ≤ C ∫ (f^#)^p`,
+$`\int \|f\|^p \le C \int (f^\#)^p`,
 
-where `f^#` is the sharp maximal function for the balls of the Euclidean distance. The case
-`p₀ = 1` is that of an integrable `f`, and `p₀ = p` that of `f ∈ Lᵖ`. -/
+where $`f^\#` is the sharp maximal function for the balls of the Euclidean distance. The case
+$`p_0 = 1` is that of an integrable $`f`, and $`p_0 = p` that of $`f \in L^p`. -/
 theorem exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow {p : ℝ}
     (hp : 1 < p) :
     ∃ C : ℝ≥0, ∀ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -792,12 +811,12 @@ theorem exists_lintegral_enorm_rpow_le_mul_lintegral_sharpMaximalFunction_rpow {
         rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hp0 hK), mul_assoc,
           hT.lintegral_comp_emb hTe (fun x => sharpMaximalFunction volume f x ^ p)]
 
-/-- **The Fefferman–Stein inequality for Euclidean balls**, in terms of `Lᵖ` seminorms. For
-`1 < p < ∞` there is a constant `C`, depending only on `ι` and `p`, such that every
-`f ∈ L^p₀(EuclideanSpace ℝ ι)` for some `1 ≤ p₀ ≤ p`, `ι` nonempty, with values in any real
-Banach space, satisfies `‖f‖_p ≤ C ‖f^#‖_p`, where `f^#` is the sharp maximal function for the
-balls of the Euclidean distance. The case `p₀ = 1` is that of an integrable `f`, and `p₀ = p`
-that of `f ∈ Lᵖ`. -/
+/-- *The Fefferman–Stein inequality for Euclidean balls*, in terms of $`L^p` seminorms. For
+$`1 < p < \infty` there is a constant $`C`, depending only on {lean}`ι` and {lean}`p`, such that
+every $`f \in L^{p_0}` on {lean}`EuclideanSpace ℝ ι` for some $`1 \le p_0 \le p`, {lean}`ι`
+nonempty, with values in any real Banach space, satisfies $`\|f\|_p \le C \|f^\#\|_p`, where $`f^\#`
+is the sharp maximal function for the balls of the Euclidean distance. The case $`p_0 = 1` is that
+of an integrable $`f`, and $`p_0 = p` that of $`f \in L^p`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_sharpMaximalFunction {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]

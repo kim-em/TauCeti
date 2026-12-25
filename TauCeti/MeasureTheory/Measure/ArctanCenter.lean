@@ -9,51 +9,58 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arctan center of a finite measure on the line
 
-For a finite measure `μ` on `ℝ`, the *arctan balance*
+For a finite measure $`\mu` on $`\mathbb{R}`, the _arctan balance_
 
-`G_μ(m) = ∫ arctan (s - m) dμ(s)`
+$`G_\mu(m) = \int \operatorname{arctan}(s - m) \, d\mu(s)`
 
-(`MeasureTheory.Measure.arctanBalance`) is continuous and, when `μ ≠ 0`, strictly decreasing in
-`m`, from `π/2 · μ(ℝ)` at `-∞` to `-π/2 · μ(ℝ)` at `+∞`. It therefore has exactly one zero, the
-*arctan center* `MeasureTheory.Measure.arctanCenter μ`: the point balancing the mass of `μ` on
-its two sides, each point `s` pulling with weight `arctan (s - m)`. In statistics this is the
-M-estimator of location with the bounded monotone score function `arctan`.
+({forward}`MeasureTheory.Measure.arctanBalance`) is continuous and, when $`\mu \ne 0`, strictly
+decreasing in $`m`, from $`\pi/2 \cdot \mu(\mathbb{R})` at $`-\infty` to
+$`-\pi/2 \cdot \mu(\mathbb{R})` at $`+\infty`. It therefore has exactly one zero, the _arctan
+center_ {forward_lean}`MeasureTheory.Measure.arctanCenter μ`: the point balancing the mass of $`\mu`
+on its two sides, each point $`s` pulling with weight $`\operatorname{arctan}(s - m)`. In statistics
+this is the M-estimator of location with the bounded monotone score function {name}`Real.arctan`.
 
 Unlike the mean, the center exists for every finite measure, with no moment condition. Unlike a
-median, it is unique and depends continuously on the measure: if finite measures `μᵢ` converge
-weakly to `μ ≠ 0`, their centers converge to that of `μ`
-(`MeasureTheory.FiniteMeasure.tendsto_arctanCenter`). It is equivariant under translations,
-`arctanCenter (μ.map (· + c)) = arctanCenter μ + c` (`MeasureTheory.Measure.arctanCenter_map_add`),
-and invariant under positive rescaling of the measure
-(`MeasureTheory.Measure.arctanCenter_smul`).
+median, it is unique and depends continuously on the measure: if finite measures $`\mu_i` converge
+weakly to $`\mu \ne 0`, their centers converge to that of $`\mu`
+({forward}`MeasureTheory.FiniteMeasure.tendsto_arctanCenter`). It is equivariant under translations,
+{forward_lean (ns := MeasureTheory.Measure)}`arctanCenter ((μ : MeasureTheory.Measure ℝ).map (· + c)) = arctanCenter μ + c`
+({forward}`MeasureTheory.Measure.arctanCenter_map_add`), and invariant under positive rescaling of
+the measure ({forward}`MeasureTheory.Measure.arctanCenter_smul`).
 
-These are the properties making the center a slice for an action of `ℝ` by translations: a family
-of objects carrying finite nonzero measures on `ℝ`, which translate along with the objects, is
-trivialized by recentering each measure at `0`. Floer cylinders, which translate along the strip,
-are recentered in this way by the distribution of their energy.
+These are the properties making the center a slice for an action of $`\mathbb{R}` by translations: a
+family of objects carrying finite nonzero measures on $`\mathbb{R}`, which translate along with the
+objects, is trivialized by recentering each measure at $`0`. Floer cylinders, which translate along
+the strip, are recentered in this way by the distribution of their energy.
 
-Any strictly increasing bounded continuous score function, negative near `-∞` and positive near
-`+∞`, would serve; `arctan` is a fixed choice, so that the center is a well-defined function of
-the measure.
+Any strictly increasing bounded continuous score function, negative near $`-\infty` and positive
+near $`+\infty`, would serve; {name}`Real.arctan` is a fixed choice, so that the center is a
+well-defined function of the measure.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.arctanBalance μ m`: the balance `∫ arctan (s - m) dμ(s)`.
-* `MeasureTheory.Measure.arctanCenter μ`: its unique zero, for a finite nonzero measure.
+* {forward_lean}`MeasureTheory.Measure.arctanBalance μ m`: the balance
+  $`\int \operatorname{arctan}(s - m) \, d\mu(s)`.
+* {forward_lean}`MeasureTheory.Measure.arctanCenter μ`: its unique zero, for a finite nonzero
+  measure.
 
 ## Main results
 
-* `MeasureTheory.Measure.arctanBalance_eq_zero_iff`: the zeros of the balance are the center.
-* `MeasureTheory.Measure.arctanCenter_map_add`: translation equivariance.
-* `MeasureTheory.FiniteMeasure.tendsto_arctanCenter`: continuity in the weak topology.
+* {forward}`MeasureTheory.Measure.arctanBalance_eq_zero_iff`: the zeros of the balance are the
+  center.
+* {forward}`MeasureTheory.Measure.arctanCenter_map_add`: translation equivariance.
+* {forward}`MeasureTheory.FiniteMeasure.tendsto_arctanCenter`: continuity in the weak topology.
 
 ## References
 
-* P. J. Huber, *Robust estimation of a location parameter*, Ann. Math. Statist. **35** (1964),
+* P. J. Huber, _Robust estimation of a location parameter_, Ann. Math. Statist. *35* (1964),
   73–101, on M-estimators of location defined by a monotone score function.
 -/
 
@@ -69,9 +76,9 @@ namespace Measure
 
 variable (μ : Measure ℝ)
 
-/-- The *arctan balance* of a measure `μ` on `ℝ` at `m`: the integral `∫ arctan (s - m) dμ(s)`.
-For a finite nonzero measure its unique zero is the arctan center
-`MeasureTheory.Measure.arctanCenter μ`. -/
+/-- The _arctan balance_ of a measure {lean}`μ` on $`\mathbb{R}` at {lean}`m`: the integral
+$`\int \operatorname{arctan}(s - m) \, d\mu(s)`. For a finite nonzero measure its unique zero is the
+arctan center {lean}`MeasureTheory.Measure.arctanCenter μ`. -/
 def arctanBalance (m : ℝ) : ℝ :=
   ∫ s, arctan (s - m) ∂μ
 
@@ -104,7 +111,8 @@ theorem strictAnti_arctanBalance [IsFiniteMeasure μ] [NeZero μ] : StrictAnti �
   rw [hsupp, Measure.measure_univ_pos]
   exact NeZero.ne μ
 
-/-- As `m → -∞` the arctan balance of a finite measure tends to `π / 2` times its total mass. -/
+/-- As $`m \to -\infty` the arctan balance of a finite measure tends to $`\pi / 2` times its total
+mass. -/
 theorem tendsto_arctanBalance_atBot [IsFiniteMeasure μ] :
     Tendsto μ.arctanBalance atBot (𝓝 (π / 2 * μ.real univ)) := by
   have h := tendsto_integral_filter_of_dominated_convergence (μ := μ) (l := atBot)
@@ -119,7 +127,8 @@ theorem tendsto_arctanBalance_atBot [IsFiniteMeasure μ] :
   rw [tendsto_congr (arctanBalance_def μ)]
   simpa [integral_const, smul_eq_mul, mul_comm] using h
 
-/-- As `m → +∞` the arctan balance of a finite measure tends to `-π / 2` times its total mass. -/
+/-- As $`m \to +\infty` the arctan balance of a finite measure tends to $`-\pi / 2` times its total
+mass. -/
 theorem tendsto_arctanBalance_atTop [IsFiniteMeasure μ] :
     Tendsto μ.arctanBalance atTop (𝓝 (-(π / 2) * μ.real univ)) := by
   have h := tendsto_integral_filter_of_dominated_convergence (μ := μ) (l := atTop)
@@ -148,9 +157,10 @@ theorem existsUnique_arctanBalance_eq_zero [IsFiniteMeasure μ] [NeZero μ] :
     ⟨hb.le, ha.le⟩
   exact ⟨m, hm, fun m' hm' ↦ (strictAnti_arctanBalance μ).injective (hm'.trans hm.symm)⟩
 
-/-- The *arctan center* of a measure `μ` on `ℝ`: for a finite nonzero measure, the unique point
-`m` with `∫ arctan (s - m) dμ(s) = 0` (`MeasureTheory.Measure.arctanBalance_eq_zero_iff`). It is
-`0` when the balance does not have exactly one zero, for instance for the zero measure. -/
+/-- The _arctan center_ of a measure {lean}`μ` on $`\mathbb{R}`: for a finite nonzero measure, the
+unique point $`m` with $`\int \operatorname{arctan}(s - m) \, d\mu(s) = 0`
+({forward}`MeasureTheory.Measure.arctanBalance_eq_zero_iff`). It is $`0` when the balance does not
+have exactly one zero, for instance for the zero measure. -/
 def arctanCenter : ℝ :=
   open scoped Classical in
   if h : ∃! m, μ.arctanBalance m = 0 then h.exists.choose else 0
@@ -164,7 +174,7 @@ theorem arctanBalance_arctanCenter [IsFiniteMeasure μ] [NeZero μ] :
   split_ifs
   exact h.exists.choose_spec
 
-/-- The arctan center of the zero measure is `0`: its balance vanishes identically, so it does not
+/-- The arctan center of the zero measure is $`0`: its balance vanishes identically, so it does not
 have exactly one zero. -/
 @[simp]
 theorem arctanCenter_zero : (0 : Measure ℝ).arctanCenter = 0 := by
@@ -176,7 +186,7 @@ theorem arctanCenter_zero : (0 : Measure ℝ).arctanCenter = 0 := by
 
 variable {μ}
 
-/-- **Characterization of the arctan center.** For a finite nonzero measure, the arctan center is
+/-- *Characterization of the arctan center.* For a finite nonzero measure, the arctan center is
 the only zero of the arctan balance. -/
 theorem arctanBalance_eq_zero_iff [IsFiniteMeasure μ] [NeZero μ] {m : ℝ} :
     μ.arctanBalance m = 0 ↔ m = μ.arctanCenter :=
@@ -203,8 +213,8 @@ theorem arctanBalance_map_add (c m : ℝ) :
     (continuous_arctan.comp (continuous_sub_right (m + c))).aestronglyMeasurable]
   simp_rw [add_sub_add_right_eq_sub]
 
-/-- **Translation equivariance of the arctan center.** Translating a finite nonzero measure by
-`c` translates its arctan center by `c`. -/
+/-- *Translation equivariance of the arctan center.* Translating a finite nonzero measure by
+{lean}`c` translates its arctan center by {lean}`c`. -/
 theorem arctanCenter_map_add [IsFiniteMeasure μ] [NeZero μ] (c : ℝ) :
     (μ.map (· + c)).arctanCenter = μ.arctanCenter + c := by
   have : NeZero (μ.map (· + c)) :=
@@ -230,8 +240,8 @@ end Measure
 
 namespace FiniteMeasure
 
-/-- **Continuity of the arctan center.** If finite measures `μᵢ` converge weakly to a nonzero
-finite measure `μ`, their arctan centers converge to the arctan center of `μ`. -/
+/-- *Continuity of the arctan center.* If finite measures $`\mu_i` converge weakly to a nonzero
+finite measure {lean}`μ`, their arctan centers converge to the arctan center of {lean}`μ`. -/
 theorem tendsto_arctanCenter {γ : Type*} {F : Filter γ} {μs : γ → FiniteMeasure ℝ}
     {μ : FiniteMeasure ℝ} (hμ : μ ≠ 0) (h : Tendsto μs F (𝓝 μ)) :
     Tendsto (fun i ↦ (μs i : Measure ℝ).arctanCenter) F (𝓝 (μ : Measure ℝ).arctanCenter) := by

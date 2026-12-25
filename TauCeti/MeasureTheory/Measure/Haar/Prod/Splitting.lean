@@ -11,12 +11,14 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.LinearAlgebra.LinearMap.Coprod
 import TauCeti.MeasureTheory.Measure.AEMeasurable
 
+set_option doc.verso true
+
 /-!
 # Splitting coefficients for additive Haar measures
 
-Let `p` and `q` be subspaces of a finite-dimensional real vector space `E`, with a fixed
+Let $`p` and $`q` be subspaces of a finite-dimensional real vector space $`E`, with a fixed
 Haar measure on each of the three spaces. The splitting coefficient is the absolute
-determinant of addition from `p × q` to `E`, extended by zero when addition fails to be
+determinant of addition from $`p \times q` to $`E`, extended by zero when addition fails to be
 bijective. It measures the volume of the sum of two unit-volume sets in complementary
 subspaces. In particular the ambient measure enters in the numerator.
 
@@ -26,7 +28,7 @@ measures keeps track of all three normalizations, including on zero-dimensional 
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, pp. 97–101.
 -/
 
@@ -51,9 +53,9 @@ variable (μ : Measure E) (ν : Measure p) (ρ : Measure q)
   [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] [ρ.IsAddHaarMeasure]
 
 open scoped Classical in
-/-- The absolute determinant of addition from `p × q` to `E` with respect to the product
-measure `ν.prod ρ` and the ambient measure `μ`. It vanishes for noncomplementary subspaces,
-including when the dimensions do not add up. -/
+/-- The absolute determinant of addition from $`p \times q` to {lean}`E` with respect to the product
+measure {lean}`ν.prod ρ` and the ambient measure {lean}`μ`. It vanishes for noncomplementary
+subspaces, including when the dimensions do not add up. -/
 def addHaarSplittingCoeff : ℝ≥0 :=
   if h : IsCompl p q then
     μ.addHaarScalarFactor ((ν.prod ρ).map (p.prodEquivOfIsCompl q h).toContinuousLinearEquiv)

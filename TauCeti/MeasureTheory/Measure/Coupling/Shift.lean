@@ -8,33 +8,37 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 import TauCeti.Data.ENNReal.Weights
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift coupling of two weightings of a finite carrier
 
-Two measures of equal finite total mass on a finite carrier that differ by a transfer of weight
-onto one designated atom `k₀` -- so that `ν'` is dominated by `ν` everywhere else -- are coupled
-here by keeping the matched mass `min (ν {k}) (ν' {k})` at `(k, k)` and putting the excess
-`ν {k} - ν' {k}` at `(k, k₀)`.  The mass this places off the diagonal is then at most the
-transferred weight, which is what a cost estimate against the diagonal consumes.
+Two measures of equal finite total mass on a finite carrier that differ by a transfer of weight onto
+one designated atom $`k_0` -- so that $`\nu'` is dominated by $`\nu` everywhere else -- are coupled
+here by keeping the matched mass $`\min(\nu(\{k\}), \nu'(\{k\}))` at $`(k, k)` and putting the
+excess $`\nu(\{k\}) - \nu'(\{k\})` at $`(k, k_0)`. The mass this places off the diagonal is then at
+most the transferred weight, which is what a cost estimate against the diagonal consumes.
 
 Mathlib has no maximal-coupling construction, and the general one is not needed here: dominance away
 from a single atom already says where the unmatched mass can go.
 
 ## Main definitions
 
-* `TauCeti.MeasureTheory.shiftCoupling` -- the coupling described above.
+* {forward}`TauCeti.MeasureTheory.shiftCoupling` -- the coupling described above.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.shiftCoupling_apply` -- its value on an arbitrary set;
-* `TauCeti.MeasureTheory.shiftCoupling_compl_diagonal_le_sum_tsub` -- it puts at most the
+* {forward}`TauCeti.MeasureTheory.shiftCoupling_apply` -- its value on an arbitrary set;
+* {forward}`TauCeti.MeasureTheory.shiftCoupling_compl_diagonal_le_sum_tsub` -- it puts at most the
   transferred mass off the diagonal;
-* `TauCeti.MeasureTheory.isCoupling_shiftCoupling` -- it is a coupling of `ν` and `ν'`.
+* {forward}`TauCeti.MeasureTheory.isCoupling_shiftCoupling` -- it is a coupling of $`\nu` and
+  $`\nu'`.
 
 ## References
 
-* `TauCeti/Data/ENNReal/Weights.lean` -- the arithmetic of the two weightings the marginals are
+* {module}`TauCeti.Data.ENNReal.Weights` -- the arithmetic of the two weightings the marginals are
   computed from.
 -/
 
@@ -55,11 +59,12 @@ variable {κ : Type*} [Fintype κ] [MeasurableSpace κ] [MeasurableSingletonClas
 variable (ν ν' : Measure κ) (k₀ : κ)
 
 /-- The coupling of two weight vectors on a finite carrier that keeps as much mass as possible on
-the diagonal and transfers the excess of every other atom to the designated atom `k₀`.
+the diagonal and transfers the excess of every other atom to the designated atom {lean}`k₀`.
 
-It couples `ν` and `ν'` when their total singleton masses are equal and finite and `ν'` is dominated
-by `ν` away from `k₀` (`isCoupling_shiftCoupling`), and the mass it puts off the diagonal is then
-bounded by the total transferred weight (`shiftCoupling_compl_diagonal_le_sum_tsub`). -/
+It couples {lean}`ν` and {lean}`ν'` when their total singleton masses are equal and finite and
+{lean}`ν'` is dominated by {lean}`ν` away from {lean}`k₀` ({forward}`isCoupling_shiftCoupling`), and
+the mass it puts off the diagonal is then bounded by the total transferred weight
+({forward}`shiftCoupling_compl_diagonal_le_sum_tsub`). -/
 def shiftCoupling : Measure (κ × κ) :=
   ∑ k, min (ν {k}) (ν' {k}) • Measure.dirac (k, k) +
     ∑ k, (ν {k} - ν' {k}) • Measure.dirac (k, k₀)
@@ -73,9 +78,9 @@ theorem shiftCoupling_apply (S : Set (κ × κ)) :
   simp only [shiftCoupling, FunLike.coe_add, Pi.add_apply, _root_.sum_apply,
     _root_.smul_apply, smul_eq_mul, Measure.dirac_apply' _ MeasurableSet.of_discrete]
 
-/-- **The shift coupling puts at most the transferred mass off the diagonal.**  The matched mass
-sits on the diagonal by construction, and the excess of an atom `k` leaves the diagonal only when
-`k ≠ k₀`. -/
+/-- *The shift coupling puts at most the transferred mass off the diagonal.*  The matched mass
+sits on the diagonal by construction, and the excess of an atom $`k` leaves the diagonal only when
+$`k \ne k_0`. -/
 theorem shiftCoupling_compl_diagonal_le_sum_tsub :
     shiftCoupling ν ν' k₀ (Set.diagonal κ)ᶜ ≤ ∑ k, (ν {k} - ν' {k}) := by
   rw [shiftCoupling_apply]
@@ -91,9 +96,10 @@ theorem shiftCoupling_compl_diagonal_le_sum_tsub :
 
 variable {ν ν' k₀}
 
-/-- **The shift coupling is a coupling.**  For measures with equal finite total singleton mass, its
-first marginal is `ν` because the matched mass and the excess add up at every atom, and its second
-marginal is `ν'` because the designated atom `k₀` absorbs exactly the total excess. -/
+/-- *The shift coupling is a coupling.* For measures with equal finite total singleton mass, its
+first marginal is {lean}`ν` because the matched mass and the excess add up at every atom, and its
+second marginal is {lean}`ν'` because the designated atom {lean}`k₀` absorbs exactly the total
+excess. -/
 theorem isCoupling_shiftCoupling (hfg : ∑ k, ν {k} = ∑ k, ν' {k})
     (hne : ∑ k, ν {k} ≠ ⊤) (hdom : ∀ k, k ≠ k₀ → ν' {k} ≤ ν {k}) :
     IsCoupling (shiftCoupling ν ν' k₀) ν ν' := by

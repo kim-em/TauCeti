@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Additive Haar nullness from Hausdorff dimension
 
@@ -33,8 +35,8 @@ theorem addHaar_eq_zero_of_dimH_lt_finrank {E : Type*} [NormedAddCommGroup E]
   have hμ : μ ≪ μH[(Module.finrank ℝ E : ℝ)] := absolutelyContinuous_isAddHaarMeasure μ _
   exact measure_zero_of_dimH_lt (d := (Module.finrank ℝ E : NNReal)) hμ (mod_cast hs)
 
-/-- A set `s` satisfying `dimH s + 1 ≤ Module.finrank ℝ E` is null for every additive Haar measure
-on `E`. -/
+/-- A set {lean}`s` satisfying {lean}`dimH s + 1 ≤ Module.finrank ℝ E` is null for every additive
+Haar measure on {lean}`E`. -/
 theorem addHaar_eq_zero_of_dimH_add_one_le_finrank {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] {s : Set E}
@@ -44,8 +46,8 @@ theorem addHaar_eq_zero_of_dimH_add_one_le_finrank {E : Type*} [NormedAddCommGro
   exact μ.addHaar_eq_zero_of_dimH_lt_finrank
     ((ENNReal.lt_add_right hs_top one_ne_zero).trans_le hs)
 
-/-- On a nontrivial finite-dimensional real normed space `E`, a set of Hausdorff dimension at most
-`Module.finrank ℝ E - 1` is null for every additive Haar measure on `E`. -/
+/-- On a nontrivial finite-dimensional real normed space {lean}`E`, a set of Hausdorff dimension at
+most {lean}`Module.finrank ℝ E - 1` is null for every additive Haar measure on {lean}`E`. -/
 theorem addHaar_eq_zero_of_dimH_le_finrank_sub_one {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Nontrivial E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] {s : Set E}

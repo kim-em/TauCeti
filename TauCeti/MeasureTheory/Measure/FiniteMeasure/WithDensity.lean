@@ -8,23 +8,29 @@ module
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import TauCeti.MeasureTheory.Integral.Scheffe
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence of measures with converging densities
 
-Let `μ` be a measure on a topological space and let `f i`, `g` be nonnegative integrable real
-functions, the densities of the finite measures `μ.withDensity (ofReal ∘ f i)` and
-`μ.withDensity (ofReal ∘ g)`. If `f i → g` in `L¹(μ)`, these measures converge weakly
-(`MeasureTheory.FiniteMeasure.tendsto_of_tendsto_integral_norm_sub`): the integral of a bounded
-continuous function `φ` changes by at most `‖φ‖ ∫ ‖f i - g‖`. In fact they converge in total
-variation, but weak convergence is what is consumed by functionals continuous in the weak
-topology.
+Let $`\mu` be a measure on a topological space and let $`f_i`, $`g` be nonnegative integrable real
+functions, the densities of the finite measures $`\mu` with density
+$`\operatorname{ofReal} \circ f_i` ({name}`MeasureTheory.Measure.withDensity`) and $`\mu` with
+density $`\operatorname{ofReal} \circ g` ({name}`MeasureTheory.Measure.withDensity`). If
+$`f i \to g` in $`L^1(\mu)`, these measures converge weakly
+({forward}`MeasureTheory.FiniteMeasure.tendsto_of_tendsto_integral_norm_sub`): the integral of a
+bounded continuous function $`\varphi` changes by at most $`\|\varphi\| \int \|f_i - g\|`. In fact
+they converge in total variation, but weak convergence is what is consumed by functionals continuous
+in the weak topology.
 
-Combined with Scheffé's lemma (`MeasureTheory.tendsto_integral_norm_sub_of_tendsto_integral`),
+Combined with Scheffé's lemma ({name}`MeasureTheory.tendsto_integral_norm_sub_of_tendsto_integral`),
 nonnegative densities converging almost everywhere give weakly converging measures as soon as the
-total masses converge (`MeasureTheory.FiniteMeasure.tendsto_of_ae_tendsto_of_tendsto_integral`).
-The convergence of the masses cannot be dropped: the densities `𝟙_[i, i + 1]` on `ℝ` tend to zero
-pointwise while the measures keep mass one.
+total masses converge
+({forward}`MeasureTheory.FiniteMeasure.tendsto_of_ae_tendsto_of_tendsto_integral`). The convergence
+of the masses cannot be dropped: the densities $`\mathbb{1}_{[i, i + 1]}` on $`\mathbb{R}` tend to
+zero pointwise while the measures keep mass one.
 -/
 
 public section
@@ -39,9 +45,9 @@ variable {α : Type*} [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurabl
   {μ : Measure α} {ι : Type*} {l : Filter ι} {μs : ι → FiniteMeasure α} {ν : FiniteMeasure α}
   {f : ι → α → ℝ} {g : α → ℝ}
 
-/-- **Weak convergence from `L¹` convergence of densities.** If `μs i` and `ν` are the measures
-with nonnegative integrable densities `f i` and `g` with respect to `μ`, and `f i → g` in
-`L¹(μ)`, then `μs i → ν` weakly. -/
+/-- *Weak convergence from $`L^1` convergence of densities.* If $`\mu_s(i)` and {lean}`ν` are the
+measures with nonnegative integrable densities $`f_i` and {lean}`g` with respect to {lean}`μ`, and
+$`f i \to g` in $`L^1(\mu)`, then $`\mu_s(i) \to \nu` weakly. -/
 theorem tendsto_of_tendsto_integral_norm_sub (hf : ∀ i, Integrable (f i) μ) (hg : Integrable g μ)
     (hf₀ : ∀ i, 0 ≤ᵐ[μ] f i) (hg₀ : 0 ≤ᵐ[μ] g)
     (hμs : ∀ i, (μs i : Measure α) = μ.withDensity fun a ↦ ENNReal.ofReal (f i a))
@@ -67,9 +73,10 @@ theorem tendsto_of_tendsto_integral_norm_sub (hf : ∀ i, Integrable (f i) μ) (
   rw [← sub_mul, norm_mul]
   exact mul_le_mul_of_nonneg_left (φ.norm_coe_le_norm a) (norm_nonneg _)
 
-/-- **Weak convergence from pointwise convergence of densities and of masses.** If `μs i` and `ν`
-are the measures with densities the nonnegative integrable functions `f i` and the integrable
-function `g`, with `f i → g` almost everywhere and `∫ f i → ∫ g`, then `μs i → ν` weakly. -/
+/-- *Weak convergence from pointwise convergence of densities and of masses.* If $`\mu_s(i)` and
+{lean}`ν` are the measures with densities the nonnegative integrable functions $`f_i` and the
+integrable function {lean}`g`, with $`f i \to g` almost everywhere and $`\int f_i \to \int g`, then
+$`\mu_s(i) \to \nu` weakly. -/
 theorem tendsto_of_ae_tendsto_of_tendsto_integral [l.IsCountablyGenerated]
     (hf : ∀ i, Integrable (f i) μ) (hg : Integrable g μ) (hf₀ : ∀ i, 0 ≤ᵐ[μ] f i)
     (hμs : ∀ i, (μs i : Measure α) = μ.withDensity fun a ↦ ENNReal.ofReal (f i a))

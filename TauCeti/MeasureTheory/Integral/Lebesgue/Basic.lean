@@ -10,44 +10,54 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additional lemmas for the lower Lebesgue integral
 
 This file records null-measurable monotonicity and constant lower bounds for set Lebesgue integrals,
-extending Mathlib's `MeasureTheory.setLIntegral_mono_ae'` and `MeasureTheory.setLIntegral_mono'`
-from `MeasurableSet` to `NullMeasurableSet` (parallel to `MeasureTheory.setLIntegral_congr_fun_ae₀`
-and `MeasureTheory.setLIntegral_congr_fun₀`). It also records the matching upper bound: if
-`μ t ≤ m` and `f x · m ≤ w` on `t`, then `∫_t f dμ ≤ w`, with no measurability assumptions.
+extending Mathlib's {name}`MeasureTheory.setLIntegral_mono_ae'` and
+{name}`MeasureTheory.setLIntegral_mono'` from {name}`MeasurableSet` to
+{name}`MeasureTheory.NullMeasurableSet` (parallel to
+{name}`MeasureTheory.setLIntegral_congr_fun_ae₀` and {name}`MeasureTheory.setLIntegral_congr_fun₀`).
+It also records the matching upper bound: if $`\mu t \le m` and $`f x \cdot m \le w` on $`t`, then
+$`\int_t f \, d\mu \le w`, with no measurability assumptions.
 
 ## Main statements
 
-* `TauCeti.setLIntegral_mono_ae'₀`: monotonicity of the set Lebesgue integral over a
+* {forward}`TauCeti.setLIntegral_mono_ae'₀`: monotonicity of the set Lebesgue integral over a
   null-measurable set from an almost-everywhere bound on the set.
-* `TauCeti.setLIntegral_mono'₀`: monotonicity of the set Lebesgue integral over a null-measurable
-  set from a pointwise bound on the set.
-* `TauCeti.mul_measure_le_setLIntegral_ae₀`: if `c ≤ f x` for `μ`-almost every `x ∈ s` and `s` is
-  null-measurable, then `c * μ s ≤ ∫⁻ x in s, f x ∂μ`.
-* `TauCeti.mul_measure_le_setLIntegral₀`: pointwise form of
-  `TauCeti.mul_measure_le_setLIntegral_ae₀`.
-* `TauCeti.setLIntegral_le_of_measure_le_of_forall_mul_le`: if `μ t ≤ m` and `f x * m ≤ w` for
-  every `x ∈ t`, then `∫⁻ x in t, f x ∂μ ≤ w`.
-* `TauCeti.eq_of_forall_mul_eq_mul_of_lintegral_eq`: two proportional `ℝ≥0`-valued functions
-  with the same nonzero finite Lebesgue integral are equal.
-* `MeasureTheory.exists_measurable_le_lintegral_rpow_eq`: every `f : α → ℝ≥0∞` has a measurable
-  minorant `g ≤ f` with `∫⁻ g ^ p = ∫⁻ f ^ p`, for `p ≥ 0`.
-* `TauCeti.lintegral_div_const_rpow`: dividing by a constant `t ≠ 0` scales the integral of a
-  `p`-th power, `p ≥ 0`, by `t⁻ᵖ`: `∫⁻ (h / t) ^ p ∂μ = (t ^ p)⁻¹ ∫⁻ h ^ p ∂μ`.
-* `TauCeti.measure_ne_top_of_setLIntegral_ne_top`: if `f` is bounded below by a nonzero constant
-  outside a set of finite measure, then finite lower integral on `s` forces `μ s ≠ ∞`.
-* `TauCeti.setLIntegral_le_add_mul_measure_sdiff`: if `f ≤ c` almost everywhere on `s \ t`, then
-  `∫⁻ x in s, f x ∂μ ≤ (∫⁻ x in t, f x ∂μ) + c * μ (s \ t)`.
-* `TauCeti.setLIntegral_le_of_measure_le` and `TauCeti.setLIntegral_eq_iff_of_measure_eq`: the
-  bathtub inequality and its equality characterization for lower Lebesgue integrals.
+* {forward}`TauCeti.setLIntegral_mono'₀`: monotonicity of the set Lebesgue integral over a
+  null-measurable set from a pointwise bound on the set.
+* {forward}`TauCeti.mul_measure_le_setLIntegral_ae₀`: if $`c \le f x` for $`\mu`-almost every
+  $`x \in s` and $`s` is null-measurable, then $`c \cdot \mu(s) \le \int^-_{s} f(x) \, d\mu`.
+* {forward}`TauCeti.mul_measure_le_setLIntegral₀`: pointwise form of
+  {forward}`TauCeti.mul_measure_le_setLIntegral_ae₀`.
+* {forward}`TauCeti.setLIntegral_le_of_measure_le_of_forall_mul_le`: if $`\mu t \le m` and
+  $`f(x) \cdot m \le w` for every $`x \in t`, then $`\int^-_{t} f(x) \, d\mu \le w`.
+* {forward}`TauCeti.eq_of_forall_mul_eq_mul_of_lintegral_eq`: two proportional
+  $`\mathbb{R}\ge0`-valued functions with the same nonzero finite Lebesgue integral are equal.
+* {forward}`MeasureTheory.exists_measurable_le_lintegral_rpow_eq`: every
+  $`f : \alpha \to \mathbb{R}\ge0\infty` has a measurable minorant $`g \le f` with
+  $`\int^- g^p = \int^- f^p`, for $`p \ge 0`.
+* {forward}`TauCeti.lintegral_div_const_rpow`: dividing by a constant $`t \ne 0` scales the integral
+  of a $`p`-th power, $`p \ge 0`, by $`t^{-p}`:
+  $`\int^- (h / t)^p \, d\mu = (t^p)^{-1} \int^- h^p \, d\mu`.
+* {forward}`TauCeti.measure_ne_top_of_setLIntegral_ne_top`: if $`f` is bounded below by a nonzero
+  constant outside a set of finite measure, then finite lower integral on $`s` forces
+  $`\mu s \ne \infty`.
+* {forward}`TauCeti.setLIntegral_le_add_mul_measure_sdiff`: if $`f \le c` almost everywhere on
+  $`s \setminus t`, then
+  $`\int^-_{s} f(x) \, d\mu \le \left(\int^-_{t} f(x) \, d\mu\right) + c \cdot \mu(s \setminus t)`.
+* {forward}`TauCeti.setLIntegral_le_of_measure_le` and
+  {forward}`TauCeti.setLIntegral_eq_iff_of_measure_eq`: the bathtub inequality and its equality
+  characterization for lower Lebesgue integrals.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., AMS, 2001, Theorem 1.14 (bathtub principle).
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., AMS, 2001, Theorem 1.14 (bathtub principle).
   See also the [errata for p. 28](https://loss.math.gatech.edu/other/2ndedition/errata161118.pdf)
   on finiteness of the minimum in the uniqueness statement.
 -/
@@ -61,37 +71,37 @@ open scoped ENNReal NNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- Monotonicity of the set Lebesgue integral over a null-measurable set, under an
-almost-everywhere bound on the set. This extends Mathlib's `MeasureTheory.setLIntegral_mono_ae'`
-from `MeasurableSet` to `NullMeasurableSet`. -/
+/-- Monotonicity of the set Lebesgue integral over a null-measurable set, under an almost-everywhere
+bound on the set. This extends Mathlib's {name}`MeasureTheory.setLIntegral_mono_ae'` from
+{name}`MeasurableSet` to {name}`NullMeasurableSet`. -/
 theorem setLIntegral_mono_ae'₀ {s : Set α} {f g : α → ℝ≥0∞} (hs : NullMeasurableSet s μ)
     (hfg : ∀ᵐ x ∂μ, x ∈ s → f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
   lintegral_mono_ae <| (ae_restrict_iff'₀ hs).2 hfg
 
-/-- Monotonicity of the set Lebesgue integral over a null-measurable set, under a pointwise bound
-on the set. This extends Mathlib's `MeasureTheory.setLIntegral_mono'` from `MeasurableSet` to
-`NullMeasurableSet`. -/
+/-- Monotonicity of the set Lebesgue integral over a null-measurable set, under a pointwise bound on
+the set. This extends Mathlib's {name}`MeasureTheory.setLIntegral_mono'` from {name}`MeasurableSet`
+to {name}`NullMeasurableSet`. -/
 theorem setLIntegral_mono'₀ {s : Set α} {f g : α → ℝ≥0∞} (hs : NullMeasurableSet s μ)
     (hfg : ∀ x ∈ s, f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
   setLIntegral_mono_ae'₀ hs (ae_of_all _ hfg)
 
-/-- If `c ≤ f x` for `μ`-almost every `x ∈ s` and `s` is null-measurable, then
-`c * μ s ≤ ∫⁻ x in s, f x ∂μ`. -/
+/-- If $`c \le f x` for {lean}`μ`-almost every $`x \in s` and {lean}`s` is null-measurable, then
+{lean}`c * μ s ≤ ∫⁻ x in s, f x ∂μ`. -/
 theorem mul_measure_le_setLIntegral_ae₀ {s : Set α} {f : α → ℝ≥0∞} {c : ℝ≥0∞}
     (hs : NullMeasurableSet s μ) (hcf : ∀ᵐ x ∂μ, x ∈ s → c ≤ f x) :
     c * μ s ≤ ∫⁻ x in s, f x ∂μ := by
   rw [← setLIntegral_const]
   exact setLIntegral_mono_ae'₀ hs hcf
 
-/-- If `c ≤ f x` for every `x ∈ s` and `s` is null-measurable, then
-`c * μ s ≤ ∫⁻ x in s, f x ∂μ`. -/
+/-- If $`c \le f x` for every $`x \in s` and {lean}`s` is null-measurable, then
+{lean}`c * μ s ≤ ∫⁻ x in s, f x ∂μ`. -/
 theorem mul_measure_le_setLIntegral₀ {s : Set α} {f : α → ℝ≥0∞} {c : ℝ≥0∞}
     (hs : NullMeasurableSet s μ) (hcf : ∀ x ∈ s, c ≤ f x) :
     c * μ s ≤ ∫⁻ x in s, f x ∂μ :=
   mul_measure_le_setLIntegral_ae₀ hs (ae_of_all _ hcf)
 
-/-- If `μ t ≤ m` and `f x · m ≤ w` on `t`, then the integral of `f` over `t` is at most `w`.
-Neither `f` nor `t` needs to be measurable. -/
+/-- If {lean}`μ t ≤ m` and $`f x \cdot m \le w` on {lean}`t`, then the integral of {lean}`f` over
+{lean}`t` is at most {lean}`w`. Neither {lean}`f` nor {lean}`t` needs to be measurable. -/
 theorem setLIntegral_le_of_measure_le_of_forall_mul_le {f : α → ℝ≥0∞} {t : Set α} {m w : ℝ≥0∞}
     (hm : μ t ≤ m) (h : ∀ x ∈ t, f x * m ≤ w) : ∫⁻ x in t, f x ∂μ ≤ w := by
   rcases eq_or_ne m 0 with h0 | h0
@@ -106,9 +116,9 @@ theorem setLIntegral_le_of_measure_le_of_forall_mul_le {f : α → ℝ≥0∞} {
     _ ≤ m * (w / m) := by rw [mul_comm]; gcongr
     _ ≤ w := ENNReal.mul_div_le
 
-/-- Two functions `f g : α → ℝ≥0` with `g x * f y = f x * g y` for every `x`, where `f y ≠ 0`
-(so `g` is a constant multiple of `f`), and with the same nonzero finite Lebesgue integral, are
-equal. -/
+/-- Two functions $`f g : \alpha \to \mathbb{R}\ge0` with $`g(x) \cdot f(y) = f(x) \cdot g(y)` for
+every $`x`, where {lean}`f y ≠ 0` (so {lean}`g` is a constant multiple of {lean}`f`), and with the
+same nonzero finite Lebesgue integral, are equal. -/
 theorem eq_of_forall_mul_eq_mul_of_lintegral_eq {f g : α → ℝ≥0} {y : α}
     (hy : f y ≠ 0) (hprop : ∀ x, g x * f y = f x * g y)
     (hmass : ∫⁻ x, (f x : ℝ≥0∞) ∂μ = ∫⁻ x, (g x : ℝ≥0∞) ∂μ)
@@ -125,14 +135,15 @@ theorem eq_of_forall_mul_eq_mul_of_lintegral_eq {f g : α → ℝ≥0} {y : α}
   funext x
   rw [hc x, ENNReal.coe_eq_one.mp hc1, one_mul]
 
-/-- Dividing by a constant: `∫⁻ (h / t) ^ p ∂μ = (t ^ p)⁻¹ ∫⁻ h ^ p ∂μ` for `t ≠ 0` and `p ≥ 0`. -/
+/-- Dividing by a constant: $`\int^- (h / t)^p \, d\mu = (t^p)^{-1} \int^- h^p \, d\mu` for
+$`t \ne 0` and $`p \ge 0`. -/
 theorem lintegral_div_const_rpow (h : α → ℝ≥0∞) {t : ℝ≥0∞} (ht : t ≠ 0) {p : ℝ} (hp : 0 ≤ p) :
     ∫⁻ x, (h x / t) ^ p ∂μ = (t ^ p)⁻¹ * ∫⁻ x, h x ^ p ∂μ := by
   simp_rw [div_eq_mul_inv, ENNReal.mul_rpow_of_nonneg _ _ hp, ENNReal.inv_rpow]
   rw [lintegral_mul_const' _ _ (ENNReal.inv_ne_top.2 (by positivity)), mul_comm]
 
-/-- Every function `f : α → ℝ≥0∞` has a measurable minorant `g ≤ f` with the same integral
-`∫⁻ g ^ p = ∫⁻ f ^ p`, for every exponent `p ≥ 0`. -/
+/-- Every function $`f : \alpha \to \mathbb{R}\ge0\infty` has a measurable minorant $`g \le f` with
+the same integral $`\int^- g^p = \int^- f^p`, for every exponent $`p \ge 0`. -/
 theorem _root_.MeasureTheory.exists_measurable_le_lintegral_rpow_eq (f : α → ℝ≥0∞) {p : ℝ}
     (hp : 0 ≤ p) :
     ∃ g : α → ℝ≥0∞, Measurable g ∧ g ≤ f ∧ ∫⁻ a, f a ^ p ∂μ = ∫⁻ a, g a ^ p ∂μ := by
@@ -153,9 +164,9 @@ private theorem mul_measure_sdiff_toMeasurable_le_setLIntegral {s t : Set α} {f
   exact mul_measure_le_setLIntegral_ae₀ hm.nullMeasurableSet <|
     (ae_restrict_of_ae hcf).mono fun _ h hx ↦ h fun ht ↦ hx (subset_toMeasurable μ t ht)
 
-/-- If `f` is bounded below by a nonzero constant `c` almost everywhere outside a set `t` of finite
-measure, then any set `s` on which `f` has finite lower integral has finite measure. Neither `f`,
-`s`, nor `t` needs to be measurable. -/
+/-- If {lean}`f` is bounded below by a nonzero constant {lean}`c` almost everywhere outside a set
+{lean}`t` of finite measure, then any set {lean}`s` on which {lean}`f` has finite lower integral has
+finite measure. Neither {lean}`f`, {lean}`s`, nor {lean}`t` needs to be measurable. -/
 theorem measure_ne_top_of_setLIntegral_ne_top {s t : Set α} {f : α → ℝ≥0∞} {c : ℝ≥0∞}
     (ht : μ t ≠ ∞) (hc : c ≠ 0) (hcf : ∀ᵐ x ∂μ, x ∉ t → c ≤ f x)
     (hf : (∫⁻ x in s, f x ∂μ) ≠ ∞) : μ s ≠ ∞ := by
@@ -167,9 +178,10 @@ theorem measure_ne_top_of_setLIntegral_ne_top {s t : Set α} {f : α → ℝ≥0
     ⟨ne_top_of_le_ne_top (by rwa [measure_toMeasurable]) (measure_mono inter_subset_right),
       (ENNReal.lt_top_of_mul_ne_top_right htail hc).ne⟩
 
-/-- Bounding `∫⁻ x in s, f x ∂μ` by `∫⁻ x in t, f x ∂μ` plus an upper bound on `s \ t`: if `f ≤ c`
-almost everywhere on `s \ t`, then `∫⁻ x in s, f x ∂μ ≤ (∫⁻ x in t, f x ∂μ) + c * μ (s \ t)`.
-Neither `f`, `s`, nor `t` needs to be measurable. -/
+/-- Bounding {lean}`∫⁻ x in s, f x ∂μ` by {lean}`∫⁻ x in t, f x ∂μ` plus an upper bound on
+{lean}`s \ t`: if $`f \le c` almost everywhere on {lean}`s \ t`, then
+{lean}`∫⁻ x in s, f x ∂μ ≤ (∫⁻ x in t, f x ∂μ) + c * μ (s \ t)`. Neither {lean}`f`, {lean}`s`, nor
+{lean}`t` needs to be measurable. -/
 theorem setLIntegral_le_add_mul_measure_sdiff {f : α → ℝ≥0∞} {s : Set α} (t : Set α)
     {c : ℝ≥0∞} (hfc : ∀ᵐ x ∂μ, x ∈ s \ t → f x ≤ c) :
     ∫⁻ x in s, f x ∂μ ≤ (∫⁻ x in t, f x ∂μ) + c * μ (s \ t) := by
@@ -180,13 +192,14 @@ theorem setLIntegral_le_add_mul_measure_sdiff {f : α → ℝ≥0∞} {s : Set �
         gcongr
         exact (setLIntegral_mono_ae aemeasurable_const hfc).trans_eq (setLIntegral_const _ _)
 
-/-- **Bathtub inequality.** If `I` has finite measure `μ I ≤ μ s` and `f ≤ c` almost everywhere on
-`I` while `c ≤ f` almost everywhere outside `I`, then `∫⁻ x in I, f x ∂μ ≤ ∫⁻ x in s, f x ∂μ`.
-Neither `f`, `I`, nor `s` needs to be measurable, and `μ s` may be infinite.
+/-- *Bathtub inequality.* If {lean}`I` has finite measure {lean}`μ I ≤ μ s` and $`f \le c` almost
+everywhere on {lean}`I` while $`c \le f` almost everywhere outside {lean}`I`, then
+{lean}`∫⁻ x in I, f x ∂μ ≤ ∫⁻ x in s, f x ∂μ`. Neither {lean}`f`, {lean}`I`, nor {lean}`s` needs to
+be measurable, and {lean}`μ s` may be infinite.
 
-This set version of the bathtub principle (Lieb and Loss, *Analysis*, Theorem 1.14) compares
-the mass removed from `I` with the mass added outside it. The direct comparison avoids any
-σ-finiteness assumption on `μ`. -/
+This set version of the bathtub principle (Lieb and Loss, _Analysis_, Theorem 1.14) compares
+the mass removed from {lean}`I` with the mass added outside it. The direct comparison avoids any
+σ-finiteness assumption on {lean}`μ`. -/
 theorem setLIntegral_le_of_measure_le {I s : Set α} (hfin : μ I ≠ ∞) (hmass : μ I ≤ μ s)
     {f : α → ℝ≥0∞} {c : ℝ≥0∞}
     (hle : ∀ᵐ x ∂μ, x ∈ I → f x ≤ c) (hge : ∀ᵐ x ∂μ, x ∉ I → c ≤ f x) :
@@ -217,12 +230,13 @@ theorem setLIntegral_le_of_measure_le {I s : Set α} (hfin : μ I ≠ ∞) (hmas
   exact add_le_add le_rfl <| hupper.trans <| (mul_le_mul_right hdiff c).trans
     (mul_measure_sdiff_toMeasurable_le_setLIntegral hge)
 
-/-- **Equality in the bathtub inequality.** If `I` and `s` are null-measurable sets of the same
-finite measure, `∫⁻ x in I, f x ∂μ ≠ ∞`, `f < c` almost everywhere on `I`, and `c ≤ f` almost
-everywhere outside `I`, then `∫⁻ x in I, f x ∂μ = ∫⁻ x in s, f x ∂μ` if and only if
-`s =ᵐ[μ] I`. The function `f` need not be measurable and `c` may be `∞`.
+/-- *Equality in the bathtub inequality.* If {lean}`I` and {lean}`s` are null-measurable sets of the
+same finite measure, {lean}`∫⁻ x in I, f x ∂μ ≠ ∞`, $`f < c` almost everywhere on {lean}`I`, and
+$`c \le f` almost everywhere outside {lean}`I`, then {lean}`∫⁻ x in I, f x ∂μ = ∫⁻ x in s, f x ∂μ`
+if and only if {lean}`s =ᵐ[μ] I`. The function {lean}`f` need not be measurable and {lean}`c` may be
+$`\infty`.
 
-As in the uniqueness clause of Lieb and Loss, *Analysis*, Theorem 1.14 (with errata), the
+As in the uniqueness clause of Lieb and Loss, _Analysis_, Theorem 1.14 (with errata), the
 minimum must be finite. Otherwise every competitor of the same measure has infinite integral. -/
 theorem setLIntegral_eq_iff_of_measure_eq {I s : Set α} (hI : NullMeasurableSet I μ)
     (hs : NullMeasurableSet s μ) (hfin : μ I ≠ ∞) (hmass : μ I = μ s)

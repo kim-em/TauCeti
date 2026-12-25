@@ -7,25 +7,29 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.SetSemiring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of σ-algebras
 
 Measurable rectangles form a semiring of sets: the difference of two rectangles splits into two
-disjoint rectangles. This is the input to Mathlib's density theorems for set semirings
-generating a σ-algebra, such as `exists_measure_symmDiff_lt_of_generateFrom_isSetSemiring`.
+disjoint rectangles. This is the input to Mathlib's density theorems for set semirings generating a
+σ-algebra, such as
+{name (scope := "Mathlib.MeasureTheory.Measure.MeasuredSets")}`MeasureTheory.exists_measure_symmDiff_lt_of_generateFrom_isSetSemiring`.
 
 The product of the discrete σ-algebras on two types is again discrete as soon as the first type is
-countable. Countability is what makes this work: every subset `s` of the product is the countable
-union of the measurable rectangles `{a} ×ˢ (Prod.mk a ⁻¹' s)` over the points `a` of the first
-factor. No hypothesis on the second factor is needed.
+countable. Countability is what makes this work: every subset $`s` of the product is the countable
+union of the measurable rectangles {forward_lean}`{a} ×ˢ (Prod.mk a ⁻¹' s)` over the points $`a` of
+the first factor. No hypothesis on the second factor is needed.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.isSetSemiring_measurable_prod`: measurable rectangles form a semiring
-  of sets.
-* `TauCeti.MeasureTheory.prod_top_eq_top_of_countable`: the product of the discrete σ-algebras on
-  a countable type and an arbitrary type is discrete.
+* {forward}`TauCeti.MeasureTheory.isSetSemiring_measurable_prod`: measurable rectangles form a
+  semiring of sets.
+* {forward}`TauCeti.MeasureTheory.prod_top_eq_top_of_countable`: the product of the discrete
+  σ-algebras on a countable type and an arbitrary type is discrete.
 -/
 
 public section
@@ -71,8 +75,8 @@ theorem isSetSemiring_measurable_prod :
 
 end Rectangle
 
-/-- The product of the discrete σ-algebras on a countable type `α` and an arbitrary type `β` is
-discrete. -/
+/-- The product of the discrete σ-algebras on a countable type {lean}`α` and an arbitrary type
+{lean}`β` is discrete. -/
 theorem prod_top_eq_top_of_countable (α β : Type*) [Countable α] :
     (⊤ : MeasurableSpace α).prod (⊤ : MeasurableSpace β) = ⊤ := by
   let _ : MeasurableSpace α := ⊤

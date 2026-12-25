@@ -7,21 +7,25 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Powers of prefix integrals against `dr / r`
+# Powers of prefix integrals against $`dr / r`
 
-For a function `ψ ≥ 0` on the positive reals, almost everywhere measurable on `(0, s]` for the
-multiplicative Haar measure `dr / r` (`TauCeti.multHaar`), whose prefix integral
-`a(s) = ∫₀ˢ ψ(r) dr / r` is finite, and a real `q ≥ 0`, the fundamental theorem of calculus for
-the absolutely continuous function `a ^ (q + 1)` gives
-`a(s) ^ (q + 1) = (q + 1) ∫₀ˢ a(r) ^ q ψ(r) dr / r`
-(`TauCeti.setLIntegral_Ioc_multHaar_rpow_add_one`). The values are in `ℝ≥0∞`, and no
-integrability of `ψ` beyond the finiteness of `a(s)` is needed.
+For a function $`\psi \ge 0` on the positive reals, almost everywhere measurable on $`(0, s]` for
+the multiplicative Haar measure $`dr / r` ({name}`TauCeti.multHaar`), whose prefix integral
+$`a(s) = \int_0^s \psi(r) \, dr / r` is finite, and a real $`q \ge 0`, the fundamental theorem of
+calculus for the absolutely continuous function $`a^{q + 1}` gives
+$`a(s)^{q + 1} = (q + 1) \int_0^s a(r)^q \psi(r) \, dr / r`
+({forward}`TauCeti.setLIntegral_Ioc_multHaar_rpow_add_one`). The values are in
+$`\mathbb{R}\ge0\infty`, and no integrability of $`\psi` beyond the finiteness of $`a(s)` is needed.
 
 ## Main results
 
-* `TauCeti.setLIntegral_Ioc_multHaar_rpow_add_one`: `a(s) ^ (q + 1) = (q + 1) ∫₀ˢ a ^ q ψ dr / r`.
+* {forward}`TauCeti.setLIntegral_Ioc_multHaar_rpow_add_one`:
+  $`a(s)^{q + 1} = (q + 1) \int_0^s a^q \psi \, dr / r`.
 -/
 
 public section
@@ -31,9 +35,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Powers of a prefix integral.** For `q ≥ 0` and a function `ψ ≥ 0`, almost everywhere
-measurable on `(0, s]` for `dr / r`, whose prefix integral `a(s) = ∫₀ˢ ψ(r) dr / r` is finite,
-`a(s) ^ (q + 1) = (q + 1) ∫₀ˢ a(r) ^ q ψ(r) dr / r`. -/
+/-- *Powers of a prefix integral.* For $`q \ge 0` and a function $`\psi \ge 0`, almost everywhere
+measurable on $`(0, s]` for $`dr / r`, whose prefix integral $`a(s) = \int_0^s \psi(r) \, dr / r` is
+finite, $`a(s)^{q + 1} = (q + 1) \int_0^s a(r)^q \psi(r) \, dr / r`. -/
 theorem setLIntegral_Ioc_multHaar_rpow_add_one {ψ : ℝ → ℝ≥0∞} {q s : ℝ}
     (hψ : AEMeasurable ψ (multHaar.restrict (Ioc 0 s))) (hq : 0 ≤ q)
     (hs : ∫⁻ r in Ioc 0 s, ψ r ∂multHaar ≠ ∞) :

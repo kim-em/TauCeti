@@ -25,58 +25,64 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
 -- `TauCeti.Analysis.SpecialFunctions.ImproperIntegrals` is imported privately: it supplies
 -- `TauCeti.lintegral_Ioi_ofReal_rpow_of_lt`, used only inside the computation of the `Lᵖ` norms.
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal function of the indicator of an interval
 
-Let `f = 1_{[a, b]}` on `ℝ`, with `a < b`, and let `M f` be its centred Hardy–Littlewood maximal
-function for Lebesgue measure (`TauCeti.maximalFunction`). The maximal function of the indicator
-of any measurable set is at most `1` (`TauCeti.maximalFunction_indicator_one_le_one`), and this
-file computes `M f` exactly:
+Let $`f = 1_{[a, b]}` on $`\mathbb{R}`, with $`a < b`, and let $`M f` be its centred
+Hardy–Littlewood maximal function for Lebesgue measure ({name}`TauCeti.maximalFunction`). The
+maximal function of the indicator of any measurable set is at most $`1`
+({forward}`TauCeti.maximalFunction_indicator_one_le_one`), and this file computes $`M f` exactly:
 
-* `M f x = 1` for `a < x < b` (`TauCeti.maximalFunction_indicator_Icc_of_mem_Ioo`);
-* `M f x = (b - a) / (2 (x - a))` for `x ≥ b`
-  (`TauCeti.maximalFunction_indicator_Icc_of_right_le`), the supremum being attained at the
-  radius `x - a`, whose ball `(a, 2 x - a)` contains `(a, b]`;
-* `M f x = (b - a) / (2 (b - x))` for `x ≤ a` (`TauCeti.maximalFunction_indicator_Icc_of_le_left`),
-  by the symmetry `M f (a + b - x) = M f x` (`TauCeti.maximalFunction_indicator_Icc_add_sub`).
+* $`M f(x) = 1` for $`a < x < b` ({forward}`TauCeti.maximalFunction_indicator_Icc_of_mem_Ioo`);
+* $`M f(x) = \frac{b - a}{2 (x - a)}` for $`x \ge b`
+  ({forward}`TauCeti.maximalFunction_indicator_Icc_of_right_le`), the supremum being attained at the
+  radius $`x - a`, whose ball $`(a, 2 x - a)` contains $`(a, b]`;
+* $`M f(x) = \frac{b - a}{2 (b - x)}` for $`x \le a`
+  ({forward}`TauCeti.maximalFunction_indicator_Icc_of_le_left`), by the symmetry
+  $`M f(a + b - x) = M f(x)` ({forward}`TauCeti.maximalFunction_indicator_Icc_add_sub`).
 
-At the endpoints both formulas give `1 / 2`.
+At the endpoints both formulas give $`1 / 2`.
 
-The tails decay like `1 / |x|`, so `M f` is not integrable although `f` is
-(`TauCeti.lintegral_maximalFunction_indicator_Icc_eq_top`): **the maximal function is not
-bounded on `L¹`**, and the weak type `(1, 1)` bound `TauCeti.mul_measure_lt_maximalFunction_le`
-is the correct `L¹` statement. The superlevel sets are explicit: for `0 < t ≤ 1 / 2`,
-`{M f > t}` is the interval of half-length `(1 - t) (b - a) / (2 t)` about the midpoint of `[a, b]`
-(`TauCeti.setOf_lt_maximalFunction_indicator_Icc`), so
+The tails decay like $`1 / |x|`, so $`M f` is not integrable although $`f` is
+({forward}`TauCeti.lintegral_maximalFunction_indicator_Icc_eq_top`): *the maximal function is not
+bounded on $`L^1`*, and the weak type $`(1, 1)` bound
+{name}`TauCeti.mul_measure_lt_maximalFunction_le` is the correct $`L^1` statement. The superlevel
+sets are explicit: for $`0 < t \le 1 / 2`, $`\{M f > t\}` is the interval of half-length
+$`(1 - t) (b - a) / (2 t)` about the midpoint of $`[a, b]`
+({forward}`TauCeti.setOf_lt_maximalFunction_indicator_Icc`), so
 
-`t · |{M f > t}| = (1 - t) (b - a) = (1 - t) ‖f‖₁`
+$`t \cdot |\{M f > t\}| = (1 - t) (b - a) = (1 - t) \|f\|_1`
 
-(`TauCeti.ofReal_mul_volume_lt_maximalFunction_indicator_Icc`). The weak type `(1, 1)` quotient
-`t · |{M f > t}| / ‖f‖₁` therefore tends to `1` as `t → 0`, below the constant `4` of the general
-inequality in dimension one, while the integral `∫ M f = ∫₀^∞ |{M f > t}| dt` diverges at
-`t = 0`.
+({forward}`TauCeti.ofReal_mul_volume_lt_maximalFunction_indicator_Icc`). The weak type $`(1, 1)`
+quotient $`t \cdot |\{M f > t\}| / \|f\|_1` therefore tends to $`1` as $`t \to 0`, below the
+constant $`4` of the general inequality in dimension one, while the integral
+$`\int M f = \int_0^\infty |\{M f > t\}| \, dt` diverges at $`t = 0`.
 
-For `p > 1` the `Lᵖ` norm of `M f` is explicit:
+For $`p > 1` the $`L^p` norm of $`M f` is explicit:
 
-`∫ (M f)ᵖ = (1 + 2^{1 - p} / (p - 1)) (b - a) = (1 + 2^{1 - p} / (p - 1)) ∫ |f|ᵖ`
+$`\int (M f)^p = \left(1 + \frac{2^{1 - p}}{p - 1}\right) (b - a) = \left(1 + \frac{2^{1 - p}}{p - 1}\right) \int |f|^p`
 
-(`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc`, with `∫ |f|ᵖ = b - a` by
-`MeasureTheory.lintegral_enorm_rpow_indicator_one`), while for `p ≤ 1` the integral of
-`(M f)ᵖ` diverges (`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc_eq_top`). So `M f` lies in
-`Lᵖ` exactly for `p > 1` (`TauCeti.memLp_maximalFunction_indicator_Icc_iff`). The ratio
-`1 + 2^{1 - p} / (p - 1)` is therefore a lower bound for every constant `C` in the strong type
-`(p, p)` inequality `∫ (M g)ᵖ ≤ C ∫ |g|ᵖ` on `ℝ`
-(`TauCeti.ofReal_le_of_forall_lintegral_rpow_maximalFunction_le`), and it tends to infinity as
-`p → 1`: no such constant stays bounded as `p → 1`
-(`TauCeti.tendsto_nhds_top_of_forall_lintegral_rpow_maximalFunction_le`). The constant of the
-general strong type bound `TauCeti.lintegral_rpow_maximalFunction_le` is of order `(p - 1)⁻¹`, and
-this example shows that this order of growth is the true one.
+({forward}`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc`, with $`\int |f|^p = b - a` by
+{name}`MeasureTheory.lintegral_enorm_rpow_indicator_one`), while for $`p \le 1` the integral of
+$`(M f)^p` diverges ({forward}`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc_eq_top`). So
+$`M f` lies in $`L^p` exactly for $`p > 1`
+({forward}`TauCeti.memLp_maximalFunction_indicator_Icc_iff`). The ratio $`1 + 2^{1 - p} / (p - 1)`
+is therefore a lower bound for every constant $`C` in the strong type $`(p, p)` inequality
+$`\int (M g)^p \le C \int |g|^p` on $`\mathbb{R}`
+({forward}`TauCeti.ofReal_le_of_forall_lintegral_rpow_maximalFunction_le`), and it tends to infinity
+as $`p \to 1`: no such constant stays bounded as $`p \to 1`
+({forward}`TauCeti.tendsto_nhds_top_of_forall_lintegral_rpow_maximalFunction_le`). The constant of
+the general strong type bound {name}`TauCeti.lintegral_rpow_maximalFunction_le` is of order
+$`(p - 1)^{-1}`, and this example shows that this order of growth is the true one.
 
 ## References
 
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter I, §1.
-* L. Grafakos, *Classical Fourier Analysis*, Section 2.1.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter I, §1.
+* L. Grafakos, _Classical Fourier Analysis_, Section 2.1.
 -/
 
 public section
@@ -86,7 +92,7 @@ namespace TauCeti
 open Filter MeasureTheory Metric Set
 open scoped ENNReal Topology
 
-/-- The maximal function of the indicator of a measurable set is at most `1`: each of its
+/-- The maximal function of the indicator of a measurable set is at most $`1`: each of its
 averages is the proportion of a ball that the set covers. -/
 theorem maximalFunction_indicator_one_le_one {X G : Type*} [PseudoMetricSpace X]
     [MeasurableSpace X] [SeminormedAddCommGroup G] [One G] [NormOneClass G] {μ : Measure X}
@@ -98,8 +104,8 @@ theorem maximalFunction_indicator_one_le_one {X G : Type*} [PseudoMetricSpace X]
 
 variable {a b : ℝ}
 
-/-- Inside the interval, the maximal function of its indicator is `1`: small balls lie in the
-interval, and no average of the indicator exceeds `1`. -/
+/-- Inside the interval, the maximal function of its indicator is $`1`: small balls lie in the
+interval, and no average of the indicator exceeds $`1`. -/
 theorem maximalFunction_indicator_Icc_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo a b) :
     maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x = 1 := by
   refine le_antisymm (maximalFunction_indicator_one_le_one measurableSet_Icc x) ?_
@@ -119,8 +125,8 @@ theorem maximalFunction_indicator_Icc_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo a b) 
           (setLAverage_le_maximalFunction _ _ x hr)
 
 /-- To the right of the interval, the maximal function of its indicator is
-`(b - a) / (2 (x - a))`. The supremum is attained at the radius `x - a`, whose ball
-`(a, 2 x - a)` contains `(a, b]`. -/
+$`(b - a) / (2 (x - a))`. The supremum is attained at the radius $`x - a`, whose ball
+$`(a, 2 x - a)` contains $`(a, b]`. -/
 theorem maximalFunction_indicator_Icc_of_right_le (hab : a ≤ b) {x : ℝ} (hx : b ≤ x) :
     maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x =
       ENNReal.ofReal ((b - a) / (2 * (x - a))) := by
@@ -156,9 +162,9 @@ theorem maximalFunction_indicator_Icc_of_right_le (hab : a ≤ b) {x : ℝ} (hx 
           (by rw [setLAverage_enorm_indicator_one measurableSet_Icc, Real.volume_ball])
           (setLAverage_le_maximalFunction _ _ x hxa)
 
-/-- The maximal function of the indicator of `[a, b]` is symmetric about the midpoint of the
-interval. This is the invariance of the maximal function under the reflection `x ↦ a + b - x`,
-a dilation by `-1` followed by a translation. -/
+/-- The maximal function of the indicator of $`[a, b]` is symmetric about the midpoint of the
+interval. This is the invariance of the maximal function under the reflection
+$`x \mapsto a + b - x`, a dilation by $`-1` followed by a translation. -/
 theorem maximalFunction_indicator_Icc_add_sub (x : ℝ) :
     maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) (a + b - x) =
       maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x := by
@@ -174,7 +180,7 @@ theorem maximalFunction_indicator_Icc_add_sub (x : ℝ) :
   rw [h, neg_one_smul, neg_add_eq_sub]
 
 /-- To the left of the interval, the maximal function of its indicator is
-`(b - a) / (2 (b - x))`. -/
+$`(b - a) / (2 (b - x))`. -/
 theorem maximalFunction_indicator_Icc_of_le_left (hab : a ≤ b) {x : ℝ} (hx : x ≤ a) :
     maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x =
       ENNReal.ofReal ((b - a) / (2 * (b - x))) := by
@@ -182,8 +188,8 @@ theorem maximalFunction_indicator_Icc_of_le_left (hab : a ≤ b) {x : ℝ} (hx :
     maximalFunction_indicator_Icc_of_right_le hab (by linarith),
     show a + b - x - a = b - x by ring]
 
-/-- **The maximal function is not bounded on `L¹`.** The indicator of `[a, b]` is integrable, but
-its maximal function is not: its tail `(b - a) / (2 (x - a))` decays only like `1 / x`. -/
+/-- *The maximal function is not bounded on $`L^1`.* The indicator of $`[a, b]` is integrable, but
+its maximal function is not: its tail $`(b - a) / (2 (x - a))` decays only like $`1 / x`. -/
 theorem lintegral_maximalFunction_indicator_Icc_eq_top (hab : a < b) :
     ∫⁻ x, maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x = ∞ := by
   -- Beyond `c`, the maximal function dominates `k / x` with `k = (b - a) / 4`, which is not
@@ -214,9 +220,9 @@ theorem lintegral_maximalFunction_indicator_Icc_eq_top (hab : a < b) :
   exact not_integrableOn_Ioi_inv (a := c) (by
     simpa [IntegrableOn, inv_mul_cancel_left₀ hk.ne'] using hint.const_mul k⁻¹)
 
-/-- For `0 < t ≤ 1 / 2`, the set where the maximal function of the indicator of `[a, b]` exceeds
-`t` is the open interval of half-length `(1 - t) (b - a) / (2 t)` about the midpoint of
-`[a, b]`. -/
+/-- For $`0 < t \le 1 / 2`, the set where the maximal function of the indicator of $`[a, b]` exceeds
+{lean}`t` is the open interval of half-length $`(1 - t) (b - a) / (2 t)` about the midpoint of
+$`[a, b]`. -/
 theorem setOf_lt_maximalFunction_indicator_Icc (hab : a < b) {t : ℝ} (ht : 0 < t)
     (ht' : t ≤ 1 / 2) :
     {x | ENNReal.ofReal t < maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x} =
@@ -248,8 +254,8 @@ theorem setOf_lt_maximalFunction_indicator_Icc (hab : a < b) {t : ℝ} (ht : 0 <
       ENNReal.ofReal_lt_ofReal_iff one_pos]
     exact iff_of_true (by linarith) ⟨by linarith, by linarith⟩
 
-/-- The weak type `(1, 1)` quantity of the indicator of `[a, b]`: for `0 < t ≤ 1 / 2`,
-`t · |{M f > t}| = (1 - t) (b - a)`, which is `(1 - t) ‖f‖₁`. -/
+/-- The weak type $`(1, 1)` quantity of the indicator of $`[a, b]`: for $`0 < t \le 1 / 2`,
+$`t \cdot |\{M f > t\}| = (1 - t) (b - a)`, which is $`(1 - t) \|f\|_1`. -/
 theorem ofReal_mul_volume_lt_maximalFunction_indicator_Icc (hab : a < b) {t : ℝ} (ht : 0 < t)
     (ht' : t ≤ 1 / 2) :
     ENNReal.ofReal t *
@@ -262,9 +268,9 @@ theorem ofReal_mul_volume_lt_maximalFunction_indicator_Icc (hab : a < b) {t : �
   ring
 
 
-/-! ### The `Lᵖ` norms -/
+/-! ### The $`L^p` norms -/
 
-/-- The maximal function of the indicator of a degenerate interval `[a, b]`, `b ≤ a`, vanishes,
+/-- The maximal function of the indicator of a degenerate interval $`[a, b]`, $`b \le a`, vanishes,
 since the interval is a null set. -/
 theorem maximalFunction_indicator_Icc_eq_zero_of_le (hba : b ≤ a) (x : ℝ) :
     maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x = 0 := by
@@ -273,8 +279,8 @@ theorem maximalFunction_indicator_Icc_eq_zero_of_le (hba : b ≤ a) (x : ℝ) :
     rw [Real.volume_Icc, ENNReal.ofReal_of_nonpos (sub_nonpos.2 hba)])] with y hy
   simp [indicator_of_notMem hy]
 
-/-- The tail of `(M f)ᵖ` beyond `b`: for `p > 1`,
-`∫_{x ≥ b} ((b - a) / (2 (x - a)))ᵖ dx = 2⁻ᵖ (b - a) / (p - 1)`. -/
+/-- The tail of $`(M f)^p` beyond {lean}`b`: for $`p > 1`,
+$`\int_{x \ge b} ((b - a) / (2 (x - a)))^p dx = 2^{-p} (b - a) / (p - 1)`. -/
 private theorem setLIntegral_Ici_rpow_maximalFunction_indicator_Icc (hab : a < b) {p : ℝ}
     (hp : 1 < p) :
     ∫⁻ x in Ici b, maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x ^ p =
@@ -309,14 +315,14 @@ private theorem setLIntegral_Ici_rpow_maximalFunction_indicator_Icc (hab : a < b
         field_simp
         ring
 
-/-- **The `Lᵖ` norms of the maximal function of the indicator of an interval.** For `p > 1`,
+/-- *The $`L^p` norms of the maximal function of the indicator of an interval.* For $`p > 1`,
 
-`∫ (M f)ᵖ = (1 + 2^{1 - p} / (p - 1)) (b - a)`
+$`\int (M f)^p = \left(1 + \frac{2^{1 - p}}{p - 1}\right) (b - a)`
 
-for `f = 1_{[a, b]}`: the interval contributes `b - a`, and each of the two tails
-`(b - a) / (2 |x - c|)`, `c` the far endpoint, contributes `2⁻ᵖ (b - a) / (p - 1)`. Since
-`∫ |f|ᵖ = b - a` (`MeasureTheory.lintegral_enorm_rpow_indicator_one`), the ratio
-`1 + 2^{1 - p} / (p - 1)` does not depend on the interval. For `b ≤ a` both sides vanish. -/
+for $`f = 1_{[a, b]}`: the interval contributes $`b - a`, and each of the two tails
+$`(b - a) / (2 |x - c|)`, $`c` the far endpoint, contributes $`2^{-p} (b - a) / (p - 1)`. Since
+$`\int |f|^p = b - a` ({name}`MeasureTheory.lintegral_enorm_rpow_indicator_one`), the ratio
+$`1 + 2^{1 - p} / (p - 1)` does not depend on the interval. For $`b \le a` both sides vanish. -/
 theorem lintegral_rpow_maximalFunction_indicator_Icc {p : ℝ} (hp : 1 < p) :
     ∫⁻ x, maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x ^ p =
       ENNReal.ofReal ((1 + 2 ^ (1 - p) / (p - 1)) * (b - a)) := by
@@ -364,9 +370,9 @@ theorem lintegral_rpow_maximalFunction_indicator_Icc {p : ℝ} (hp : 1 < p) :
     rw [sub_eq_add_neg, Real.rpow_add two_pos, Real.rpow_one]]
   ring
 
-/-- For `p ≤ 1` the `p`-th power of the maximal function of the indicator of `[a, b]` is not
-integrable: the maximal function is at most `1`, so its `p`-th power dominates it, and it is not
-integrable (`TauCeti.lintegral_maximalFunction_indicator_Icc_eq_top`). -/
+/-- For $`p \le 1` the {lean}`p`-th power of the maximal function of the indicator of $`[a, b]` is
+not integrable: the maximal function is at most $`1`, so its {lean}`p`-th power dominates it, and it
+is not integrable ({name}`TauCeti.lintegral_maximalFunction_indicator_Icc_eq_top`). -/
 theorem lintegral_rpow_maximalFunction_indicator_Icc_eq_top (hab : a < b) {p : ℝ} (hp : p ≤ 1) :
     ∫⁻ x, maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)) x ^ p = ∞ :=
   top_le_iff.1 <| (lintegral_maximalFunction_indicator_Icc_eq_top hab).symm.le.trans <|
@@ -374,9 +380,10 @@ theorem lintegral_rpow_maximalFunction_indicator_Icc_eq_top (hab : a < b) {p : �
       simpa only [ENNReal.rpow_one] using ENNReal.rpow_le_rpow_of_exponent_ge
         (maximalFunction_indicator_one_le_one measurableSet_Icc x) hp
 
-/-- **The maximal function of `1_{[a, b]}` lies in `Lᵖ` exactly for `p > 1`.** For `1 < p < ∞`
-this is the exact formula `TauCeti.lintegral_rpow_maximalFunction_indicator_Icc`, and for
-`p = ∞` the bound `M f ≤ 1`; for `0 < p ≤ 1` the `p`-th power is not integrable. -/
+/-- *The maximal function of $`1_{[a, b]}` lies in $`L^p` exactly for $`p > 1`.* For
+$`1 < p < \infty` this is the exact formula
+{name}`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc`, and for $`p = \infty` the bound
+$`M f \le 1`; for $`0 < p \le 1` the {lean}`p`-th power is not integrable. -/
 theorem memLp_maximalFunction_indicator_Icc_iff (hab : a < b) {p : ℝ≥0∞} (hp : p ≠ 0) :
     MemLp (maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ))) p volume ↔ 1 < p := by
   have hmeas := (measurable_maximalFunction volume ((Icc a b).indicator (1 : ℝ → ℝ)))
@@ -398,10 +405,10 @@ theorem memLp_maximalFunction_indicator_Icc_iff (hab : a < b) {p : ℝ≥0∞} (
   · rw [lintegral_rpow_maximalFunction_indicator_Icc_eq_top hab h]
     exact iff_of_false (lt_irrefl ∞) (key.not.1 h.not_gt)
 
-/-- **The strong type `(p, p)` constant of the maximal function on `ℝ` is at least
-`1 + 2^{1 - p} / (p - 1)`.** If `∫ (M f)ᵖ ≤ C ∫ |f|ᵖ` for every measurable `f`, then testing with
-`f = 1_{[0, 1]}` (`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc`) gives this lower bound,
-which is of order `(p - 1)⁻¹` as `p → 1`. -/
+/-- *The strong type $`(p, p)` constant of the maximal function on $`\mathbb{R}` is at least
+$`1 + 2^{1 - p} / (p - 1)`.* If $`\int (M f)^p \le C \int |f|^p` for every measurable $`f`, then
+testing with $`f = 1_{[0, 1]}` ({name}`TauCeti.lintegral_rpow_maximalFunction_indicator_Icc`) gives
+this lower bound, which is of order $`(p - 1)^{-1}` as $`p \to 1`. -/
 theorem ofReal_le_of_forall_lintegral_rpow_maximalFunction_le {p : ℝ} (hp : 1 < p) {C : ℝ≥0∞}
     (hC : ∀ f : ℝ → ℝ, Measurable f →
       ∫⁻ x, maximalFunction volume f x ^ p ≤ C * ∫⁻ x, ‖f x‖ₑ ^ p) :
@@ -412,10 +419,10 @@ theorem ofReal_le_of_forall_lintegral_rpow_maximalFunction_le {p : ℝ} (hp : 1 
     Real.volume_Icc, lintegral_rpow_maximalFunction_indicator_Icc hp, sub_zero,
     ENNReal.ofReal_one, mul_one, mul_one] at h
 
-/-- **No strong type `(p, p)` bound for the maximal function is uniform as `p → 1`.** If `C p` is
-a constant in `∫ (M f)ᵖ ≤ C p ∫ |f|ᵖ` on `ℝ` for every `p > 1`, then `C p → ∞` as `p → 1`. This
-matches the blow-up of the constant of the strong type bound
-`TauCeti.lintegral_rpow_maximalFunction_le`, which is of order `(p - 1)⁻¹`. -/
+/-- *No strong type $`(p, p)` bound for the maximal function is uniform as $`p \to 1`.* If $`C p` is
+a constant in $`\int (M f)^p \le C p \int |f|^p` on $`\mathbb{R}` for every $`p > 1`, then
+$`C p \to \infty` as $`p \to 1`. This matches the blow-up of the constant of the strong type bound
+{name}`TauCeti.lintegral_rpow_maximalFunction_le`, which is of order $`(p - 1)^{-1}`. -/
 theorem tendsto_nhds_top_of_forall_lintegral_rpow_maximalFunction_le {C : ℝ → ℝ≥0∞}
     (hC : ∀ p, 1 < p → ∀ f : ℝ → ℝ, Measurable f →
       ∫⁻ x, maximalFunction volume f x ^ p ≤ C p * ∫⁻ x, ‖f x‖ₑ ^ p) :

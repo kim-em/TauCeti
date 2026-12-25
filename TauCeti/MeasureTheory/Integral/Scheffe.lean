@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheffé's lemma
 
-Let `f i` be nonnegative integrable functions converging almost everywhere to an integrable
-function `g`. Pointwise convergence alone does not give convergence in `L¹`: mass may escape to
+Let $`f(i)` be nonnegative integrable functions converging almost everywhere to an integrable
+function $`g`. Pointwise convergence alone does not give convergence in $`L^1`: mass may escape to
 infinity or concentrate on small sets. Scheffé's lemma says that this is the only obstruction:
-if moreover the integrals converge, `∫ f i → ∫ g`, then `∫ ‖f i - g‖ → 0`
-(`MeasureTheory.tendsto_integral_norm_sub_of_tendsto_integral`).
+if moreover the integrals converge, $`\int f(i) \to \int g`, then $`\int \|f(i) - g\| \to 0`
+({forward}`MeasureTheory.tendsto_integral_norm_sub_of_tendsto_integral`).
 
-The proof writes `‖x - y‖ = (x - y) + 2 max (y - x) 0`. The integral of the first term tends to
-zero by assumption. The second term tends to zero pointwise and, since `f i ≥ 0`, it is dominated
-by `‖g‖`, so its integral tends to zero by dominated convergence.
+The proof writes $`\|x - y\| = (x - y) + 2 \max (y - x) 0`. The integral of the first term tends to
+zero by assumption. The second term tends to zero pointwise and, since $`f i \ge 0`, it is dominated
+by $`\|g\|`, so its integral tends to zero by dominated convergence.
 
 Scheffé's lemma gives a form of dominated convergence in which the dominating functions move
-(`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`): along a countably
-generated filter, if eventually the `f i` are almost everywhere strongly measurable, the `g i`
-are integrable and `‖f i‖ ≤ g i` almost everywhere, if `f i → 0` and `g i → G` almost everywhere
-for an integrable `G`, and if `∫ g i → ∫ G`, then `∫ ‖f i‖ → 0`. Indeed
-`‖f i‖ ≤ min ‖f i‖ (max G 0) + ‖g i - G‖`; the first term is dominated by `‖G‖` and the second
-tends to zero in `L¹` by Scheffé's lemma.
+({forward}`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`): along a countably
+generated filter, if eventually the $`f(i)` are almost everywhere strongly measurable, the $`g(i)`
+are integrable and $`\|f i\| \le g i` almost everywhere, if $`f i \to 0` and $`g i \to G` almost
+everywhere for an integrable $`G`, and if $`\int g(i) \to \int G`, then $`\int \|f(i)\| \to 0`.
+Indeed $`\|f i\| \le \min \|f i\| (\max G 0) + \|g i - G\|`; the first term is dominated by $`\|G\|`
+and the second tends to zero in $`L^1` by Scheffé's lemma.
 
 ## References
 
-* H. Scheffé, *A useful convergence theorem for probability distributions*, Ann. Math. Statist.
-  **18** (1947), 434–438.
+* H. Scheffé, _A useful convergence theorem for probability distributions_, Ann. Math. Statist.
+  *18* (1947), 434–438.
 -/
 
 public section
@@ -42,9 +45,9 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- **Scheffé's lemma.** If nonnegative integrable functions `f i` converge almost everywhere to an
-integrable function `g` and their integrals converge to the integral of `g`, then `f i` converges
-to `g` in `L¹`: `∫ ‖f i - g‖ → 0`. -/
+/-- *Scheffé's lemma.* If nonnegative integrable functions $`f(i)` converge almost everywhere to an
+integrable function {lean}`g` and their integrals converge to the integral of {lean}`g`, then
+$`f(i)` converges to {lean}`g` in $`L^1`: $`\int \|f(i) - g\| \to 0`. -/
 theorem tendsto_integral_norm_sub_of_tendsto_integral {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {f : ι → α → ℝ} {g : α → ℝ} (hf : ∀ i, Integrable (f i) μ)
     (hg : Integrable g μ) (hf₀ : ∀ i, 0 ≤ᵐ[μ] f i)
@@ -116,11 +119,11 @@ private theorem tendsto_integral_norm_of_norm_le_of_tendsto_integral_of_forall {
   · rw [min_eq_right h, Real.norm_eq_abs]
     linarith [le_abs_self (g i a - G a), le_max_left (G a) 0]
 
-/-- **Dominated convergence with moving bounds.** Let `l` be a countably generated filter. Let
-`f i`, `g i` be functions such that eventually along `l` the `f i` are almost everywhere strongly
-measurable, the `g i` are integrable and `‖f i‖ ≤ g i` almost everywhere. If `f i → 0` almost
-everywhere, `g i` converges almost everywhere to an integrable function `G`, and `∫ g i → ∫ G`,
-then `∫ ‖f i‖ → 0`. -/
+/-- *Dominated convergence with moving bounds.* Let {lean}`l` be a countably generated filter. Let
+$`f(i)`, $`g(i)` be functions such that eventually along {lean}`l` the $`f(i)` are almost everywhere
+strongly measurable, the $`g(i)` are integrable and $`\|f i\| \le g i` almost everywhere. If
+$`f i \to 0` almost everywhere, $`g(i)` converges almost everywhere to an integrable function
+{lean}`G`, and $`\int g(i) \to \int G`, then $`\int \|f(i)\| \to 0`. -/
 theorem tendsto_integral_norm_of_norm_le_of_tendsto_integral {E ι : Type*}
     [NormedAddCommGroup E] {l : Filter ι} [l.IsCountablyGenerated] {f : ι → α → E}
     {g : ι → α → ℝ} {G : α → ℝ} (hf : ∀ᶠ i in l, AEStronglyMeasurable (f i) μ)

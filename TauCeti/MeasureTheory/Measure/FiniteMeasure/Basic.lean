@@ -10,44 +10,49 @@ import Mathlib.MeasureTheory.SetAlgebra
 import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite measures
 
 When the underlying σ-algebra is countably generated, singletons are measurable in
-`FiniteMeasure α` and in `ProbabilityMeasure α`.
+{name}`MeasureTheory.FiniteMeasure` α and in {name}`MeasureTheory.ProbabilityMeasure` α.
 
 On a finite measurable space, a probability measure is the sum of its singleton masses.
 
-Narrow convergence of finite measures `μs i → μ` tests against a fixed bounded continuous function.
-It also passes to integrands `fs i` converging uniformly to a bounded continuous `f`:
-`∫ fs i dμs i → ∫ f dμ`. This is what makes `t ↦ ∫ u (t, x) dμₜ(x)` continuous along a narrowly
-continuous curve of finite measures when `u` is bounded continuous and uniformly continuous in time.
+Narrow convergence of finite measures $`\mu s(i) \to \mu` tests against a fixed bounded continuous
+function. It also passes to integrands $`\operatorname{fs}(i)` converging uniformly to a bounded
+continuous $`f`: $`\int \operatorname{fs}(i) \, d\mu s(i) \to \int f \, d\mu`. This is what makes
+$`t \mapsto \int u(t, x) \, d\mu_t(x)` continuous along a narrowly continuous curve of finite
+measures when $`u` is bounded continuous and uniformly continuous in time.
 
 ## Main results
 
-* `MeasureTheory.FiniteMeasure.instMeasurableSingletonClass`
-* `MeasureTheory.ProbabilityMeasure.instMeasurableSingletonClass`
-* `MeasureTheory.Measure.sum_singleton_eq_one`
-* `MeasureTheory.Measure.measureReal_finset_eq_zero`
-* `MeasureTheory.FiniteMeasure.tendsto_integral_of_tendstoUniformly`: narrow convergence against
-  uniformly convergent `RCLike`-valued integrands.
-* `MeasureTheory.FiniteMeasure.tendsto_integral_of_tendstoUniformlyOn_closedBall`: the same for
-  measures carried by a closed ball of a proper normed space, against `RCLike`-valued integrands
-  that are only continuous, and converge uniformly, on the ball.
+* {forward}`MeasureTheory.FiniteMeasure.instMeasurableSingletonClass`
+* {forward}`MeasureTheory.ProbabilityMeasure.instMeasurableSingletonClass`
+* {forward}`MeasureTheory.Measure.sum_singleton_eq_one`
+* {forward}`MeasureTheory.Measure.measureReal_finset_eq_zero`
+* {forward}`MeasureTheory.FiniteMeasure.tendsto_integral_of_tendstoUniformly`: narrow convergence
+  against uniformly convergent {name}`RCLike`-valued integrands.
+* {forward}`MeasureTheory.FiniteMeasure.tendsto_integral_of_tendstoUniformlyOn_closedBall`: the same
+  for measures carried by a closed ball of a proper normed space, against {name}`RCLike`-valued
+  integrands that are only continuous, and converge uniformly, on the ball.
 
 ## Implementation
 
-The statement is really about *finite* measures; the probability-measure form is the subtype
-corollary. Countable generation is exactly what the proof consumes — `StandardBorelSpace α` implies
-it, but is stronger than needed.
+The statement is really about _finite_ measures; the probability-measure form is the subtype
+corollary. Countable generation is exactly what the proof consumes — {name}`StandardBorelSpace` α
+implies it, but is stronger than needed.
 
 A countable generating family need not be closed under intersection, so it is replaced by the set
-algebra it generates (`MeasureTheory.generateSetAlgebra`), which is still countable, is a π-system,
-and generates the same σ-algebra. A finite measure is then pinned down by its values there
-(`ext_of_generate_finite`, with `Set.univ` supplied by the algebra), so `{μ}` is the countable
-intersection of the equalizers `{ν | ν s = μ s}`. Each equalizer is measurable because evaluation at
-a fixed measurable set is.
+algebra it generates ({name}`MeasureTheory.generateSetAlgebra`), which is still countable, is a
+π-system, and generates the same σ-algebra. A finite measure is then pinned down by its values there
+({name (full := MeasureTheory.ext_of_generate_finite)}`ext_of_generate_finite`, with
+{name}`Set.univ` supplied by the algebra), so $`\{\mu\}` is the countable intersection of the
+equalizers $`\{\nu \mid \nu(s) = \mu(s)\}`. Each equalizer is measurable because evaluation at a
+fixed measurable set is.
 -/
 
 public section
@@ -60,13 +65,13 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- Evaluation at a fixed measurable set is measurable on `FiniteMeasure α`. Private: it exists
-only to prove the instance below. -/
+/-- Evaluation at a fixed measurable set is measurable on {lean}`FiniteMeasure α`. Private: it
+exists only to prove the instance below. -/
 private theorem FiniteMeasure.measurable_coe_toMeasure {s : Set α} (hs : MeasurableSet s) :
     Measurable fun ν : FiniteMeasure α => (ν : Measure α) s :=
   (Measure.measurable_coe hs).comp measurable_subtypeVal
 
-/-- **Singletons are measurable in the space of finite measures**, when the σ-algebra on `α` is
+/-- *Singletons are measurable in the space of finite measures*, when the σ-algebra on {lean}`α` is
 countably generated. -/
 instance FiniteMeasure.instMeasurableSingletonClass [CountablyGenerated α] :
     MeasurableSingletonClass (FiniteMeasure α) where
@@ -92,9 +97,9 @@ instance FiniteMeasure.instMeasurableSingletonClass [CountablyGenerated α] :
     exact MeasurableSet.biInter hcount fun s hs =>
       (FiniteMeasure.measurable_coe_toMeasure (hmeas s hs)) (measurableSet_singleton _)
 
-/-- **Singletons are measurable in the space of probability measures** whenever they are measurable
-in the space of finite measures, as they are when the σ-algebra on `α` is countably generated
-(`FiniteMeasure.instMeasurableSingletonClass`). -/
+/-- *Singletons are measurable in the space of probability measures* whenever they are measurable
+in the space of finite measures, as they are when the σ-algebra on {lean}`α` is countably generated
+({name}`FiniteMeasure.instMeasurableSingletonClass`). -/
 instance ProbabilityMeasure.instMeasurableSingletonClass
     [MeasurableSingletonClass (FiniteMeasure α)] :
     MeasurableSingletonClass (ProbabilityMeasure α) where
@@ -128,10 +133,11 @@ section NarrowConvergence
 open Filter Topology
 open scoped BoundedContinuousFunction
 
-/-- **Narrow convergence against uniformly convergent integrands.** If the finite measures `μs i`
-converge narrowly to `μ` and the `RCLike`-valued functions `fs i`, eventually almost everywhere
-strongly measurable, converge uniformly to a bounded continuous function `f`, then
-`∫ fs i dμs i` converges to `∫ f dμ`. -/
+/-- *Narrow convergence against uniformly convergent integrands.* If the finite measures $`\mu s(i)`
+converge narrowly to {lean}`μ` and the {name}`RCLike`-valued functions $`\operatorname{fs}(i)`,
+eventually almost everywhere strongly measurable, converge uniformly to a bounded continuous
+function {lean}`f`, then $`\int \operatorname{fs}(i) \, d\mu s(i)` converges to $`\int f \, d\mu`.
+-/
 theorem FiniteMeasure.tendsto_integral_of_tendstoUniformly [TopologicalSpace α]
     [OpensMeasurableSpace α] {ι 𝕜 : Type*} [RCLike 𝕜] {l : Filter ι} {μs : ι → FiniteMeasure α}
     {μ : FiniteMeasure α} (hμ : Tendsto μs l (𝓝 μ)) {fs : ι → α → 𝕜} {f : α →ᵇ 𝕜}
@@ -161,11 +167,12 @@ theorem FiniteMeasure.tendsto_integral_of_tendstoUniformly [TopologicalSpace α]
     div_lt_iff₀ hK]
   exact mul_lt_mul_of_pos_left hmi hε
 
-/-- **Narrow convergence of measures carried by a closed ball.** Let finite measures `μs i` on a
-proper real normed space converge narrowly to `μ`, all carried by the closed ball `closedBall 0 r`.
-If functions `fs i`, continuous on that ball, converge uniformly on it to a function `f` continuous
-on it, then `∫ fs i dμs i` converges to `∫ f dμ`. Nothing is assumed off the ball: there `fs i`
-and `f` may be unbounded or discontinuous. -/
+/-- *Narrow convergence of measures carried by a closed ball.* Let finite measures $`\mu s(i)` on a
+proper real normed space converge narrowly to {lean}`μ`, all carried by the closed ball
+$`\operatorname{closedBall}(0, r)`. If functions $`\operatorname{fs}(i)`, continuous on that ball,
+converge uniformly on it to a function {lean}`f` continuous on it, then
+$`\int \operatorname{fs}(i) \, d\mu s(i)` converges to $`\int f \, d\mu`. Nothing is assumed off the
+ball: there $`\operatorname{fs}(i)` and {lean}`f` may be unbounded or discontinuous. -/
 theorem FiniteMeasure.tendsto_integral_of_tendstoUniformlyOn_closedBall {E 𝕜 ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E]
     [RCLike 𝕜] {l : Filter ι} {μs : ι → FiniteMeasure E} {μ : FiniteMeasure E}

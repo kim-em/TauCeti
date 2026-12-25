@@ -8,37 +8,45 @@ module
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import TauCeti.Topology.ContinuousMap.Ascoli
 import Mathlib.Analysis.RCLike.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform narrow convergence over totally bounded and equicontinuous families
 
-Narrow convergence of finite measures `μs n → μ` tests against one bounded continuous function at a
-time. When a family `g : ι → α →ᵇ 𝕜` of `RCLike`-valued bounded continuous functions has totally
-bounded range in the supremum metric, a finite `ε`-net reduces the whole family to finitely many
-test functions, so the integrals `∫ g i d(μs n)` converge to `∫ g i dμ` uniformly in `i`.
+Narrow convergence of finite measures $`\mu_s(n) \to \mu` tests against one bounded continuous
+function at a time. When a family $`(g_i)_{i \in \iota}`, with $`g_i : \alpha \to \mathbb{k}`, of
+{name}`RCLike`-valued bounded continuous functions has totally bounded range in the supremum metric,
+a finite $`\varepsilon`-net reduces the whole family to finitely many test functions, so the
+integrals $`\int g(i) \, d(\mu_s(n))` converge to $`\int g(i) \, d\mu` uniformly in $`i`.
 
-On a compact space `α`, Arzelà–Ascoli (`EquicontinuousOn.exists_finite_approx_of_isCompact`) makes
-every equicontinuous, pointwise totally bounded family `g : ι → α → 𝕜` totally bounded in `α →ᵇ 𝕜`.
-Narrow convergence therefore upgrades automatically to uniform convergence of integrals over such
-families, for both `FiniteMeasure α` and `ProbabilityMeasure α`.
+On a compact space $`\alpha`, Arzelà–Ascoli
+({name}`EquicontinuousOn.exists_finite_approx_of_isCompact`) makes every equicontinuous, pointwise
+totally bounded family $`g : \iota \to \alpha \to \mathbb{k}` totally bounded in the space of
+bounded continuous functions $`\alpha \to \mathbb{k}`. Narrow convergence therefore upgrades
+automatically to uniform convergence of integrals over such families, for both finite measures on
+$`\alpha` ({name}`MeasureTheory.FiniteMeasure`) and probability measures on $`\alpha`
+({name}`MeasureTheory.ProbabilityMeasure`).
 
 ## Main statements
 
-* `MeasureTheory.FiniteMeasure.lipschitzWith_integral`: integration against a finite measure `ν` is
-  `ν.mass`-Lipschitz on `α →ᵇ E`.
-* `MeasureTheory.FiniteMeasure.tendstoUniformly_integral_of_totallyBounded`: narrow convergence of
-  finite measures implies uniform convergence of integrals over any family in `α →ᵇ 𝕜` with totally
-  bounded range.
-* `MeasureTheory.FiniteMeasure.tendstoUniformly_integral_of_equicontinuous`: on a compact space,
-  narrow convergence of finite measures implies uniform convergence of integrals over any
-  equicontinuous, pointwise totally bounded family `g : ι → α → 𝕜`.
-* `MeasureTheory.ProbabilityMeasure.tendstoUniformly_integral_of_totallyBounded` and
-  `MeasureTheory.ProbabilityMeasure.tendstoUniformly_integral_of_equicontinuous`: the
+* {forward}`MeasureTheory.FiniteMeasure.lipschitzWith_integral`: integration against a finite
+  measure $`\nu` is $`\operatorname{mass}(\nu)`-Lipschitz on the space of bounded continuous
+  functions $`\alpha \to E`.
+* {forward}`MeasureTheory.FiniteMeasure.tendstoUniformly_integral_of_totallyBounded`: narrow
+  convergence of finite measures implies uniform convergence of integrals over any family in
+  the space of bounded continuous functions $`\alpha \to \mathbb{k}` with totally bounded range.
+* {forward}`MeasureTheory.FiniteMeasure.tendstoUniformly_integral_of_equicontinuous`: on a compact
+  space, narrow convergence of finite measures implies uniform convergence of integrals over any
+  equicontinuous, pointwise totally bounded family $`g : \iota \to \alpha \to \mathbb{k}`.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendstoUniformly_integral_of_totallyBounded` and
+  {forward}`MeasureTheory.ProbabilityMeasure.tendstoUniformly_integral_of_equicontinuous`: the
   probability-measure specializations.
 
 ## References
 
-* R. Ranga Rao, *Relations between weak and uniform convergence of measures with applications*,
+* R. Ranga Rao, _Relations between weak and uniform convergence of measures with applications_,
   Ann. Math. Statist. 33 (1962), 659–680, Theorem 3.1.
 -/
 
@@ -54,8 +62,8 @@ namespace MeasureTheory
 variable {α 𝕜 ι γ : Type*} [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
   [RCLike 𝕜]
 
-/-- Integration against a finite measure is Lipschitz on `α →ᵇ E`, with Lipschitz constant the
-total mass `ν.mass`. -/
+/-- Integration against a finite measure is Lipschitz on {lean}`α →ᵇ E`, with Lipschitz constant the
+total mass {lean}`ν.mass`. -/
 theorem FiniteMeasure.lipschitzWith_integral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SecondCountableTopologyEither α E] (ν : FiniteMeasure α) :
     LipschitzWith ν.mass fun f : α →ᵇ E ↦ ∫ x, f x ∂(ν : Measure α) := by
@@ -66,9 +74,10 @@ theorem FiniteMeasure.lipschitzWith_integral {E : Type*} [NormedAddCommGroup E] 
   refine (norm_integral_le_of_norm_le_const (ae_of_all _ (f₁ - f₂).norm_coe_le_norm)).trans_eq ?_
   rw [measureReal_def, ← FiniteMeasure.ennreal_mass, ENNReal.coe_toReal, mul_comm, dist_eq_norm]
 
-/-- **Uniform narrow convergence over a totally bounded family.** If finite measures `μs n`
-converge narrowly to `μ`, then for every family `g : ι → α →ᵇ 𝕜` with totally bounded range in
-`α →ᵇ 𝕜`, the integrals `∫ g i d(μs n)` converge to `∫ g i dμ` uniformly in `i`. -/
+/-- *Uniform narrow convergence over a totally bounded family.* If finite measures $`\mu_s(n)`
+converge narrowly to {lean}`μ`, then for every family {lean}`g : ι → α →ᵇ 𝕜` with totally bounded
+range in {lean}`α →ᵇ 𝕜`, the integrals $`\int g(i) \, d(\mu_s(n))` converge to $`\int g(i) \, d\mu`
+uniformly in $`i`. -/
 theorem FiniteMeasure.tendstoUniformly_integral_of_totallyBounded {l : Filter γ}
     {μs : γ → FiniteMeasure α} {μ : FiniteMeasure α} (hμ : Tendsto μs l (𝓝 μ)) {g : ι → α →ᵇ 𝕜}
     (hg : TotallyBounded (range g)) :
@@ -104,10 +113,10 @@ theorem FiniteMeasure.tendstoUniformly_integral_of_totallyBounded {l : Filter γ
         (by rw [dist_comm]; exact hlip (μs n) hmn)
     _ = ε := by ring
 
-/-- **Ranga Rao's uniform narrow convergence theorem on a compact space.** If finite measures
-`μs n` on a compact space converge narrowly to `μ`, then for every equicontinuous and pointwise
-totally bounded family `g : ι → α → 𝕜`, the integrals `∫ g i d(μs n)` converge to `∫ g i dμ`
-uniformly in `i`. -/
+/-- *Ranga Rao's uniform narrow convergence theorem on a compact space.* If finite measures
+$`\mu_s(n)` on a compact space converge narrowly to {lean}`μ`, then for every equicontinuous and
+pointwise totally bounded family $`g : \iota \to \alpha \to \mathbb{k}`, the integrals
+$`\int g(i) \, d(\mu_s(n))` converge to $`\int g(i) \, d\mu` uniformly in $`i`. -/
 theorem FiniteMeasure.tendstoUniformly_integral_of_equicontinuous [CompactSpace α] {l : Filter γ}
     {μs : γ → FiniteMeasure α} {μ : FiniteMeasure α} (hμ : Tendsto μs l (𝓝 μ)) {g : ι → α → 𝕜}
     (hequi : Equicontinuous g) (hg : ∀ x, TotallyBounded (range fun i ↦ g i x)) :
@@ -117,9 +126,10 @@ theorem FiniteMeasure.tendstoUniformly_integral_of_equicontinuous [CompactSpace 
     (ArzelaAscoli.totallyBounded_range_mkOfCompact_of_equicontinuous hequi hg)
   simpa only [BoundedContinuousFunction.mkOfCompact_apply, ContinuousMap.coe_mk] using h
 
-/-- **Uniform weak convergence over a totally bounded family.** If probability measures `μs n`
-converge weakly to `μ`, then for every family `g : ι → α →ᵇ 𝕜` with totally bounded range in
-`α →ᵇ 𝕜`, the integrals `∫ g i d(μs n)` converge to `∫ g i dμ` uniformly in `i`. -/
+/-- *Uniform weak convergence over a totally bounded family.* If probability measures $`\mu_s(n)`
+converge weakly to {lean}`μ`, then for every family {lean}`g : ι → α →ᵇ 𝕜` with totally bounded
+range in {lean}`α →ᵇ 𝕜`, the integrals $`\int g(i) \, d(\mu_s(n))` converge to $`\int g(i) \, d\mu`
+uniformly in $`i`. -/
 theorem ProbabilityMeasure.tendstoUniformly_integral_of_totallyBounded {l : Filter γ}
     {μs : γ → ProbabilityMeasure α} {μ : ProbabilityMeasure α} (hμ : Tendsto μs l (𝓝 μ))
     {g : ι → α →ᵇ 𝕜} (hg : TotallyBounded (range g)) :
@@ -130,10 +140,10 @@ theorem ProbabilityMeasure.tendstoUniformly_integral_of_totallyBounded {l : Filt
   simpa only [Function.comp_apply,
     ProbabilityMeasure.toMeasure_comp_toFiniteMeasure_eq_toMeasure] using h
 
-/-- **Ranga Rao's uniform weak convergence theorem on a compact space.** If probability measures
-`μs n` on a compact space converge weakly to `μ`, then for every equicontinuous and pointwise
-totally bounded family `g : ι → α → 𝕜`, the integrals `∫ g i d(μs n)` converge to `∫ g i dμ`
-uniformly in `i`. -/
+/-- *Ranga Rao's uniform weak convergence theorem on a compact space.* If probability measures
+$`\mu_s(n)` on a compact space converge weakly to {lean}`μ`, then for every equicontinuous and
+pointwise totally bounded family $`g : \iota \to \alpha \to \mathbb{k}`, the integrals
+$`\int g(i) \, d(\mu_s(n))` converge to $`\int g(i) \, d\mu` uniformly in $`i`. -/
 theorem ProbabilityMeasure.tendstoUniformly_integral_of_equicontinuous [CompactSpace α]
     {l : Filter γ} {μs : γ → ProbabilityMeasure α} {μ : ProbabilityMeasure α}
     (hμ : Tendsto μs l (𝓝 μ)) {g : ι → α → 𝕜} (hequi : Equicontinuous g)

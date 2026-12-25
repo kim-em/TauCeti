@@ -10,52 +10,58 @@ public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Dual
 public import TauCeti.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extreme points of the dual unit ball of `C(X, 𝕜)`
+# Extreme points of the dual unit ball of $`C(X, \mathbb{k})`
 
-Let `X` be a nonempty compact Hausdorff space and let `𝕜` be `ℝ` or `ℂ`. The extreme points of the
-closed unit ball of the dual of `C(X, 𝕜)` are exactly the functionals `f ↦ c f(x)` with `x ∈ X`
-and `|c| = 1`, the unimodular multiples of the point evaluations (Arens–Kelley). When `X` is empty
-the dual is zero and its unit ball has the single extreme point `0`.
+Let $`X` be a nonempty compact Hausdorff space and let $`\mathbb{k}` be $`\mathbb{R}` or
+$`\mathbb{C}`. The extreme points of the closed unit ball of the dual of $`C(X, \mathbb{k})` are
+exactly the functionals $`f \mapsto c f(x)` with $`x \in X` and $`|c| = 1`, the unimodular multiples
+of the point evaluations (Arens–Kelley). When $`X` is empty the dual is zero and its unit ball has
+the single extreme point $`0`.
 
-The adjoint of a surjective linear isometry `C(X, 𝕜) → C(Y, 𝕜)` permutes these extreme points, and
-this is how the Banach–Stone theorem recovers a homeomorphism between `Y` and `X` from such an
-isometry.
+The adjoint of a surjective linear isometry $`C(X, \mathbb{k}) \to C(Y, \mathbb{k})` permutes these
+extreme points, and this is how the Banach–Stone theorem recovers a homeomorphism between $`Y` and
+$`X` from such an isometry.
 
 ## The argument
 
-By the Riesz representation theorem (`MeasureTheory.VectorMeasure.regularSubmodule.dualEquiv`) a
-functional `φ` is integration against a scalar measure `μ` of regular variation, and
-`‖φ‖ = |μ|(X)`.
+By the Riesz representation theorem ({name}`MeasureTheory.VectorMeasure.regularSubmodule.dualEquiv`)
+a functional $`\varphi` is integration against a scalar measure $`\mu` of regular variation, and
+$`\|\varphi\| = |\mu|(X)`.
 
-* Let `φ = c • δₓ` be a proper convex combination `a φ₁ + b φ₂` of two functionals of norm at most
-  one, represented by `μ₁` and `μ₂`. Evaluating at `{x}` gives `a μ₁{x} + b μ₂{x} = c`, so
-  `μ₁{x} = μ₂{x} = c`, since `c` is an extreme point of the unit ball of `𝕜`. Then
-  `|μᵢ|(X) ≤ 1 = |μᵢ{x}|` forces `|μᵢ|` to vanish off `x`, so `μᵢ = c • δₓ`.
-* Let `φ` be extreme, so that `‖φ‖ = 1`. No Borel set `A` splits `|μ|` into two nonzero parts:
-  otherwise `φ` is the proper convex combination `|μ|(A) φ_A + |μ|(Aᶜ) φ_{Aᶜ}` of the normalized
-  functionals of the restrictions of `μ` to `A` and `Aᶜ`, and these differ from `φ`. Two distinct
-  points of the support of `|μ|` have disjoint open neighbourhoods, which would split `|μ|`, so the
-  support is a single point `x`. By regularity `|μ|` vanishes off `x`, hence `μ = μ{x} • δₓ`, and
-  `|μ{x}| = ‖φ‖ = 1`.
+* Let $`\varphi = c \cdot \delta_x` be a proper convex combination $`a \varphi_1 + b \varphi_2` of
+  two functionals of norm at most one, represented by $`\mu_1` and $`\mu_2`. Evaluating at $`\{x\}`
+  gives $`a \mu_1\{x\} + b \mu_2\{x\} = c`, so $`\mu_1\{x\} = \mu_2\{x\} = c`, since $`c` is an
+  extreme point of the unit ball of $`\mathbb{k}`. Then $`|\mu_i|(X) \le 1 = |\mu_i\{x\}|` forces
+  $`|\mu_i|` to vanish off $`x`, so $`\mu_i = c \cdot \delta_x`.
+* Let $`\varphi` be extreme, so that $`\|\varphi\| = 1`. No Borel set $`A` splits $`|\mu|` into two
+  nonzero parts: otherwise $`\varphi` is the proper convex combination
+  $`|\mu|(A) \varphi_A + |\mu|(A^c) \varphi_{A^c}` of the normalized functionals of the restrictions
+  of $`\mu` to $`A` and $`A^c`, and these differ from $`\varphi`. Two distinct points of the support
+  of $`|\mu|` have disjoint open neighbourhoods, which would split $`|\mu|`, so the support is a
+  single point $`x`. By regularity $`|\mu|` vanishes off $`x`, hence
+  $`\mu = \mu\{x\} \cdot \delta_x`, and $`|\mu\{x\}| = \|\varphi\| = 1`.
 
 ## Main results
 
-* `StrongDual.smul_evalCLM_mem_extremePoints_closedBall`: `c • δₓ` with `‖c‖ = 1` is an extreme
-  point of the closed unit ball of the dual of `C(X, 𝕜)`.
-* `StrongDual.exists_smul_evalCLM_eq_of_mem_extremePoints_closedBall`: every extreme point of that
-  ball is of this form.
-* `StrongDual.extremePoints_closedBall_continuousMap`: for nonempty `X`, the extreme points of the
-  dual unit ball are exactly the functionals `c • δₓ` with `‖c‖ = 1`.
-* `StrongDual.extremePoints_closedBall_continuousMap_of_isEmpty`: for empty `X`, the only extreme
-  point is `0`.
+* {forward}`StrongDual.smul_evalCLM_mem_extremePoints_closedBall`: $`c \cdot \delta_x` with
+  $`\|c\| = 1` is an extreme point of the closed unit ball of the dual of $`C(X, \mathbb{k})`.
+* {forward}`StrongDual.exists_smul_evalCLM_eq_of_mem_extremePoints_closedBall`: every extreme point
+  of that ball is of this form.
+* {forward}`StrongDual.extremePoints_closedBall_continuousMap`: for nonempty $`X`, the extreme
+  points of the dual unit ball are exactly the functionals $`c \cdot \delta_x` with $`\|c\| = 1`.
+* {forward}`StrongDual.extremePoints_closedBall_continuousMap_of_isEmpty`: for empty $`X`, the only
+  extreme point is $`0`.
 
 ## References
 
 * R. F. Arens and J. L. Kelley, *Characterizations of the space of continuous functions over a
   compact Hausdorff space*, Trans. Amer. Math. Soc. 62 (1947), 499–508.
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), §V.8.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), §V.8.
 -/
 
 public section
@@ -68,8 +74,8 @@ namespace StrongDual
 
 variable {X 𝕜 : Type*} [TopologicalSpace X] [RCLike 𝕜]
 
-/-- When `X` is empty, `C(X, 𝕜)` and its dual are zero, so `0` is the only extreme point of the
-closed unit ball of the dual. -/
+/-- When {lean}`X` is empty, $`C(X, \mathbb{k})` and its dual are zero, so $`0` is the only extreme
+point of the closed unit ball of the dual. -/
 theorem extremePoints_closedBall_continuousMap_of_isEmpty [IsEmpty X] :
     extremePoints ℝ (closedBall (0 : StrongDual 𝕜 C(X, 𝕜)) 1) = {0} := by
   have h : closedBall (0 : StrongDual 𝕜 C(X, 𝕜)) 1 = {0} :=
@@ -82,16 +88,16 @@ section Borel
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-/-- A functional on `C(X, 𝕜)` whose representing measure `μ` has variation vanishing off a point
-`x` is `μ {x} • δₓ`. -/
+/-- A functional on $`C(X, \mathbb{k})` whose representing measure $`\mu` has variation vanishing
+off a point {lean}`x` is $`\mu\{x\} \cdot \delta_x`. -/
 private theorem eq_smul_evalCLM_of_variation_compl_singleton_eq_zero {φ : StrongDual 𝕜 C(X, 𝕜)}
     {x : X} (h : ((dualEquiv X 𝕜).symm φ : VectorMeasure X 𝕜).variation {x}ᶜ = 0) :
     φ = ((dualEquiv X 𝕜).symm φ : VectorMeasure X 𝕜) {x} • ContinuousMap.evalCLM 𝕜 x := by
   rw [← integralContinuousMap_dirac, ← variation_compl_singleton_eq_zero_iff.1 h,
     ← toDual_eq_integralContinuousMap, toDual_dualEquiv_symm_apply]
 
-/-- The variation of the measure representing an extreme point of the dual unit ball of `C(X, 𝕜)`
-is not split by any Borel set into two nonzero parts. -/
+/-- The variation of the measure representing an extreme point of the dual unit ball of
+$`C(X, \mathbb{k})` is not split by any Borel set into two nonzero parts. -/
 private theorem variation_eq_zero_or_variation_compl_eq_zero {φ : StrongDual 𝕜 C(X, 𝕜)}
     (hφ : φ ∈ extremePoints ℝ (closedBall (0 : StrongDual 𝕜 C(X, 𝕜)) 1)) (hφ1 : ‖φ‖ = 1)
     {A : Set X} (hA : MeasurableSet A) :
@@ -138,8 +144,8 @@ private theorem variation_eq_zero_or_variation_compl_eq_zero {φ : StrongDual �
 
 end Borel
 
-/-- A unimodular multiple `c • δₓ` of a point evaluation is an extreme point of the closed unit
-ball of the dual of `C(X, 𝕜)`. -/
+/-- A unimodular multiple $`c \cdot \delta_x` of a point evaluation is an extreme point of the
+closed unit ball of the dual of $`C(X, \mathbb{k})`. -/
 theorem smul_evalCLM_mem_extremePoints_closedBall {c : 𝕜} (hc : ‖c‖ = 1) (x : X) :
     c • ContinuousMap.evalCLM 𝕜 x ∈ extremePoints ℝ (closedBall (0 : StrongDual 𝕜 C(X, 𝕜)) 1) := by
   borelize X
@@ -178,8 +184,8 @@ theorem smul_evalCLM_mem_extremePoints_closedBall {c : 𝕜} (hc : ‖c‖ = 1) 
   exact key φ₁ hφ₁ <| (StrictConvexSpace.sphere_subset_extremePoints_closedBall (0 : 𝕜) 1
     (mem_sphere_zero_iff_norm.2 hc)).2 hu hv ⟨a, b, ha, hb, hab, huv⟩
 
-/-- An extreme point of the closed unit ball of the dual of `C(X, 𝕜)` is a unimodular multiple
-`c • δₓ` of a point evaluation. -/
+/-- An extreme point of the closed unit ball of the dual of $`C(X, \mathbb{k})` is a unimodular
+multiple $`c \cdot \delta_x` of a point evaluation. -/
 theorem exists_smul_evalCLM_eq_of_mem_extremePoints_closedBall [Nonempty X]
     {φ : StrongDual 𝕜 C(X, 𝕜)}
     (hφ : φ ∈ extremePoints ℝ (closedBall (0 : StrongDual 𝕜 C(X, 𝕜)) 1)) :
@@ -218,9 +224,9 @@ theorem exists_smul_evalCLM_eq_of_mem_extremePoints_closedBall [Nonempty X]
   rw [hφx, norm_smul, ContinuousMap.norm_evalCLM, mul_one] at hφ1
   exact hφ1
 
-/-- **Arens–Kelley.** For a nonempty compact Hausdorff space `X`, the extreme points of the closed
-unit ball of the dual of `C(X, 𝕜)` are exactly the unimodular multiples `c • δₓ` of the point
-evaluations. -/
+/-- *Arens–Kelley.* For a nonempty compact Hausdorff space {lean}`X`, the extreme points of the
+closed unit ball of the dual of $`C(X, \mathbb{k})` are exactly the unimodular multiples
+$`c \cdot \delta_x` of the point evaluations. -/
 theorem extremePoints_closedBall_continuousMap [Nonempty X] :
     extremePoints ℝ (closedBall (0 : StrongDual 𝕜 C(X, 𝕜)) 1) =
       {φ | ∃ x : X, ∃ c : 𝕜, ‖c‖ = 1 ∧ c • ContinuousMap.evalCLM 𝕜 x = φ} := by

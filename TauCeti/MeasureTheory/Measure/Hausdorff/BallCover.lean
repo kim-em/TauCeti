@@ -7,21 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite covers by small balls with `d`-dimensional sum below a bound
+# Finite covers by small balls with $`d`-dimensional sum below a bound
 
-In a metric space, a compact set `A` with `μH[d] A < c` is covered, for every `δ > 0`, by finitely
-many open balls of radii in `(0, δ]` whose radii have `d`-th powers summing to less than `c`
-(`TauCeti.exists_finset_ball_cover_sum_rpow_lt_of_isCompact`). No covering constant is lost
-in passing from the sets of small diameter in the definition of `μH[d]` to balls: a nonempty set
-of diameter below `δ` lies in a ball about any of its points whose radius `ρ ≤ δ` has `ρ ^ d`
-arbitrarily close to the `d`-th power of the diameter
-(`TauCeti.exists_ball_superset_rpow_le_ediam_rpow_add`).
+In a metric space, a compact set $`A` with $`\mu\mathrm{H}[d](A) < c` is covered, for every
+$`\delta > 0`, by finitely many open balls of radii in $`(0, \delta]` whose radii have $`d`-th
+powers summing to less than $`c`
+({forward}`TauCeti.exists_finset_ball_cover_sum_rpow_lt_of_isCompact`). No covering constant is lost
+in passing from the sets of small diameter in the definition of $`\mu\mathrm{H}[d]` to balls: a
+nonempty set of diameter below $`\delta` lies in a ball about any of its points whose radius
+$`\rho \le \delta` has $`\rho^d` arbitrarily close to the $`d`-th power of the diameter
+({forward}`TauCeti.exists_ball_superset_rpow_le_ediam_rpow_add`).
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 2.10.2.
+* H. Federer, _Geometric Measure Theory_, 2.10.2.
 -/
 
 public section
@@ -31,8 +35,9 @@ namespace TauCeti
 open MeasureTheory Measure Set Filter Metric
 open scoped ENNReal NNReal Topology
 
-/-- A nonempty set `s` of extended diameter below `ofReal δ` lies in an open ball about any of its
-points, with radius `ρ ∈ (0, δ]` satisfying `ofReal ρ ^ d ≤ ediam s ^ d + ε`. -/
+/-- A nonempty set {lean}`s` of extended diameter below {lean}`ENNReal.ofReal δ` lies in an open
+ball about any of its points, with radius $`\rho \in (0, \delta]` satisfying
+$`\operatorname{ofReal}(\rho)^d \le \operatorname{ediam}(s)^d + \varepsilon`. -/
 theorem exists_ball_superset_rpow_le_ediam_rpow_add {Y : Type*} [PseudoMetricSpace Y]
     {s : Set Y} {y : Y} (hy : y ∈ s) {δ : ℝ} (hsδ : ediam s < ENNReal.ofReal δ) {ε : ℝ≥0∞}
     (hε : ε ≠ 0) (d : ℝ) :
@@ -54,9 +59,10 @@ theorem exists_ball_superset_rpow_le_ediam_rpow_add {Y : Type*} [PseudoMetricSpa
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **Finite covers by small balls with `d`-dimensional sum below a bound.** A compact set `A`
-with `μH[d] A < c` is covered, for every `δ > 0`, by finitely many open balls `ball x ρ`, indexed
-by a finite set `T` of pairs `(x, ρ)`, with `0 < ρ ≤ δ` and `∑ ρ ^ d < c`. -/
+/-- *Finite covers by small balls with {lean}`d`-dimensional sum below a bound.* A compact set
+{lean}`A` with {lean}`μH[d] A < c` is covered, for every $`\delta > 0`, by finitely many open balls
+$`\operatorname{ball}(x, \rho)`, indexed by a finite set $`T` of pairs $`(x, \rho)`, with
+$`0 < \rho \le \delta` and $`\sum \rho^d < c`. -/
 theorem exists_finset_ball_cover_sum_rpow_lt_of_isCompact {A : Set X} (hA : IsCompact A)
     {d : ℝ} {c : ℝ≥0∞} (hAc : μH[d] A < c) {δ : ℝ} (hδ : 0 < δ) :
     ∃ T : Finset (X × ℝ), (∀ p ∈ T, 0 < p.2 ∧ p.2 ≤ δ) ∧

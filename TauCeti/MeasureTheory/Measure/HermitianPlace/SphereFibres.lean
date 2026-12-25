@@ -15,42 +15,56 @@ import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere-fibre disintegration at the complex hermitian place
 
-Reparametrizes the sphere-fibre disintegration kernel `Matrix.unitaryGroupOf.sphereKernel` on `ℂ^κ`
-by the skew-adjoint scalars `β ∈ iℝ` via `β ↦ 2 * Im β`, matching `TauCeti.HermitianPlace.complex`
-where `δ⁻¹ β = 2 * Im β`.
+Reparametrizes the sphere-fibre disintegration kernel {name}`Matrix.unitaryGroupOf.sphereKernel` on
+$`\mathbb{C}^{\kappa}` by the skew-adjoint scalars $`\beta \in i\mathbb{R}` via
+$`\beta \mapsto 2 \cdot \operatorname{Im} \beta`, matching {name}`TauCeti.HermitianPlace.complex`
+where $`\delta^{-1}(\beta) = 2 \cdot \operatorname{Im} \beta`.
 
-For `1 < Fintype.card κ` and a right-invariant probability measure `μ` on `U(κ)` equipped with an
-opens-measurable σ-algebra, the rescaled kernel `μ.complexSphereKernel k` satisfies
-`TauCeti.HermitianPlace.complex.IsDisintegration 1 volume` and gives every sup-norm closed ball
-centered at zero of radius `R` mass at most `2 π ^ #κ (#κ R²) ^ (#κ - 1) / (#κ - 1)! * μ univ`.
-Taking `μ` to be the Haar probability measure on `U(κ)` yields
-`TauCeti.HermitianPlace.exists_isDisintegration_complex_one`.
+For $`1 < \#\kappa` and a right-invariant probability measure $`\mu` on $`U(\kappa)` equipped with
+an opens-measurable σ-algebra, the rescaled kernel $`\operatorname{complexSphereKernel}(\mu, k)`
+satisfies {name}`TauCeti.HermitianPlace.IsDisintegration` for
+{name}`TauCeti.HermitianPlace.complex` along $`1` with respect to
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` and gives every sup-norm
+closed ball centered at zero of radius $`R` mass at most
+$`\frac{2 \pi^{\#\kappa} (\#\kappa R^2)^{\#\kappa - 1}}{(\#\kappa - 1)!} \cdot \mu(\operatorname{univ})`.
+Taking $`\mu` to be the Haar probability measure on $`U(\kappa)` yields
+{forward}`TauCeti.HermitianPlace.exists_isDisintegration_complex_one`.
 
 ## Main definitions and results
 
-* `MeasureTheory.Measure.complexSphereKernel`: reparametrization of `2 • sphereKernel μ k` by
-  `skewAdjoint ℂ` (`β ↦ 2 * Im β`).
-* `MeasureTheory.Measure.complexSphereKernel_closedBall_le`: upper bound on the mass of a sup-norm
-  closed ball centered at zero under `μ.complexSphereKernel k β`, proportional to `μ univ`.
-* `MeasureTheory.Measure.isDisintegration_complexSphereKernel`: for `1 < Fintype.card κ` and a
-  right-invariant probability measure `μ` on `U(κ)` equipped with an opens-measurable σ-algebra,
-  `μ.complexSphereKernel k` disintegrates Lebesgue measure on `ℂ^κ` along `1` at
-  `TauCeti.HermitianPlace.complex`.
-* `TauCeti.HermitianPlace.exists_isDisintegration_complex_one`: existence of an s-finite kernel
-  disintegrating Lebesgue measure on `ℂ^κ` (`#κ ≥ 2`) along `1` at `TauCeti.HermitianPlace.complex`
-  with the box mass bound `2 π ^ #κ (#κ R²) ^ (#κ - 1) / (#κ - 1)!`.
+* {forward}`MeasureTheory.Measure.complexSphereKernel`: reparametrization of
+  $`2 \cdot \operatorname{sphereKernel}(\mu, k)` by {lean}`skewAdjoint ℂ`
+  ($`\beta \mapsto 2 \cdot \operatorname{Im} \beta`).
+* {forward}`MeasureTheory.Measure.complexSphereKernel_closedBall_le`: upper bound on the mass of a
+  sup-norm closed ball centered at zero under $`\operatorname{complexSphereKernel}(\mu, k)(\beta)`,
+  proportional to $`\mu(\operatorname{univ})`.
+* {forward}`MeasureTheory.Measure.isDisintegration_complexSphereKernel`: for $`1 < \#\kappa`
+  and a right-invariant probability measure $`\mu` on $`U(\kappa)` equipped with an opens-measurable
+  σ-algebra, $`\operatorname{complexSphereKernel}(\mu, k)` disintegrates Lebesgue measure on
+  $`\mathbb{C}^{\kappa}` along $`1` at {name}`TauCeti.HermitianPlace.complex`.
+* {forward}`TauCeti.HermitianPlace.exists_isDisintegration_complex_one`: existence of an s-finite
+  kernel disintegrating Lebesgue measure on $`\mathbb{C}^{\kappa}` ($`\#\kappa \ge 2`) along $`1` at
+  {name}`TauCeti.HermitianPlace.complex` with the box mass bound
+  $`\frac{2 \pi^{\#\kappa} (\#\kappa R^2)^{\#\kappa - 1}}{(\#\kappa - 1)!}`.
 
 ## Provenance
 
-Adapted from `New.Floors.exists_isDisintegration_le_sphereDensity` in
-`src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), built directly on `Matrix.unitaryGroupOf.sphereKernel` and generalized to any right-invariant
-probability measure on `U(κ)` equipped with an opens-measurable σ-algebra.
+Adapted from the source's lemma bounding the disintegration by the sphere density in
+[src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean][SphereFibres] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), built directly on {name}`Matrix.unitaryGroupOf.sphereKernel` and generalized
+to any right-invariant probability measure on $`U(\kappa)` equipped with an opens-measurable
+σ-algebra.
+
+[SphereFibres]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,8 +76,10 @@ namespace MeasureTheory.Measure
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- Reparametrization of `2 • sphereKernel μ k` by the skew-adjoint scalars `β ∈ iℝ` via
-`β ↦ 2 * Im β`, matching `TauCeti.HermitianPlace.complex` where `δ⁻¹ β = 2 * Im β`. -/
+/-- Reparametrization of $`2 \cdot \operatorname{sphereKernel}(\mu, k)` by the skew-adjoint scalars
+$`\beta \in i\mathbb{R}` via $`\beta \mapsto 2 \cdot \operatorname{Im} \beta`, matching
+{name}`TauCeti.HermitianPlace.complex` where
+$`\delta^{-1}(\beta) = 2 \cdot \operatorname{Im} \beta`. -/
 noncomputable def complexSphereKernel [MeasurableSpace (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))]
     (μ : Measure (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ) :
     Kernel (skewAdjoint ℂ) (κ → ℂ) :=
@@ -76,8 +92,8 @@ instance isSFiniteKernel_complexSphereKernel
     IsSFiniteKernel (μ.complexSphereKernel k) :=
   Kernel.IsSFiniteKernel.withDensity _ fun _ _ ↦ ENNReal.ofNat_ne_top
 
-/-- Evaluation of `μ.complexSphereKernel k` at `β ∈ iℝ`: it is
-`2 • Matrix.unitaryGroupOf.sphereKernel μ k (2 * Im β)`. -/
+/-- Evaluation of {lean}`μ.complexSphereKernel k` at $`\beta \in i\mathbb{R}`: it is
+$`2 \cdot \operatorname{sphereKernel}(\mu, k)(2 \cdot \operatorname{Im} \beta)`. -/
 @[simp]
 theorem complexSphereKernel_apply [MeasurableSpace (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))]
     (μ : Measure (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ) (β : skewAdjoint ℂ) :
@@ -86,9 +102,11 @@ theorem complexSphereKernel_apply [MeasurableSpace (Matrix.unitaryGroupOf (1 : M
   rw [complexSphereKernel, Kernel.withDensity_apply _ measurable_const, withDensity_const,
     Kernel.comap_apply]
 
-/-- **Closed-ball mass bound for `complexSphereKernel`.** For any measure `μ` on `U(κ)`, every
-fibre `μ.complexSphereKernel k β` gives the sup-norm closed ball centered at zero of radius `R`
-mass at most `2 π ^ m (m R²) ^ (m - 1) / (m - 1)! * μ univ`, where `m = Fintype.card κ`. -/
+/-- *Closed-ball mass bound for {name}`complexSphereKernel`.* For any measure {lean}`μ` on
+$`U(\kappa)`, every fibre {lean}`μ.complexSphereKernel k β` gives the sup-norm closed ball centered
+at zero of radius {lean}`R` mass at most
+$`\frac{2 \pi^{m} (m R^2)^{m - 1}}{(m - 1)!} \cdot \mu(\operatorname{univ})`, where $`m` =
+{lean}`Fintype.card κ`. -/
 theorem complexSphereKernel_closedBall_le
     [MeasurableSpace (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))]
     (μ : Measure (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ) (β : skewAdjoint ℂ) (R : ℝ) :
@@ -100,10 +118,10 @@ theorem complexSphereKernel_closedBall_le
   gcongr
   exact Matrix.unitaryGroupOf.sphereKernel_closedBall_le μ k (2 * (β : ℂ).im) R
 
-/-- **Sphere-fibre disintegration at `TauCeti.HermitianPlace.complex`.** For `1 < Fintype.card κ`
-and a right-invariant probability measure `μ` on `U(κ)` equipped with an opens-measurable
-σ-algebra, `μ.complexSphereKernel k` disintegrates Lebesgue measure on `ℂ^κ` along the standard
-hermitian form `1` at the complex place. -/
+/-- *Sphere-fibre disintegration at {name}`TauCeti.HermitianPlace.complex`.* For
+{lean}`1 < Fintype.card κ` and a right-invariant probability measure {lean}`μ` on $`U(\kappa)`
+equipped with an opens-measurable σ-algebra, {lean}`μ.complexSphereKernel k` disintegrates Lebesgue
+measure on $`\mathbb{C}^{\kappa}` along the standard hermitian form $`1` at the complex place. -/
 theorem isDisintegration_complexSphereKernel
     [MeasurableSpace (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))]
     [OpensMeasurableSpace (Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ))]
@@ -156,10 +174,12 @@ end MeasureTheory.Measure
 
 namespace TauCeti.HermitianPlace
 
-/-- **Existence of the sphere-fibre disintegration with box bound over `ℂ`.** For `1 < #κ`,
-there exists an s-finite kernel `l : Kernel (skewAdjoint ℂ) (κ → ℂ)` disintegrating Lebesgue
-measure on `ℂ^κ` along `1` at `TauCeti.HermitianPlace.complex` such that every fibre `l β` assigns
-to the box `{y | ∀ i, ‖y i‖ ≤ R}` mass at most `2 π ^ #κ (#κ R²) ^ (#κ - 1) / (#κ - 1)!`. -/
+/-- *Existence of the sphere-fibre disintegration with box bound over $`\mathbb{C}`.* For
+$`1 < \#\kappa`, there exists an s-finite kernel $`l` of type {lean}`Kernel (skewAdjoint ℂ) (κ → ℂ)`
+disintegrating Lebesgue measure on $`\mathbb{C}^{\kappa}` along $`1` at
+{name}`TauCeti.HermitianPlace.complex` such that every fibre $`l \beta` assigns to the box
+$`\{y \mid \forall i,\ \|y(i)\| \le R\}` mass at most
+$`\frac{2 \pi^{\#\kappa} (\#\kappa R^2)^{\#\kappa - 1}}{(\#\kappa - 1)!}`. -/
 theorem exists_isDisintegration_complex_one {κ : Type*} [Fintype κ] [DecidableEq κ]
     (hκ : 1 < Fintype.card κ) :
     ∃ l : Kernel (skewAdjoint ℂ) (κ → ℂ), IsSFiniteKernel l ∧

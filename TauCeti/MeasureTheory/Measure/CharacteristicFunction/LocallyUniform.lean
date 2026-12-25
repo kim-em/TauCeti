@@ -11,6 +11,9 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.MeasureTheory.Measure.Portmanteau
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform convergence of characteristic functions
@@ -18,19 +21,20 @@ import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Continuity
 Weak convergence of probability measures on a real inner product space along any filter implies
 that their characteristic functions converge uniformly on a neighbourhood of every point, hence
 uniformly on compact sets. The proof uses the tail-controlled modulus of continuity
-`MeasureTheory.Measure.norm_charFun_sub_charFun_le` from
-`TauCeti.MeasureTheory.Measure.CharacteristicFunction.Continuity`.
+{name}`MeasureTheory.Measure.norm_charFun_sub_charFun_le` from
+{module}`TauCeti.MeasureTheory.Measure.CharacteristicFunction.Continuity`.
 
 ## Main results
 
-* `TauCeti.tendstoLocallyUniformly_charFun`: if `μ i → μ₀` weakly along any filter, then
-  `charFun (μ i) → charFun μ₀` locally uniformly; consequently
-  `TauCeti.tendsto_charFun_apply_of_tendsto`: `charFun (μ i) (s i) → charFun μ₀ s₀` when also
-  `s i → s₀`.
+* {forward}`TauCeti.tendstoLocallyUniformly_charFun`: if $`\mu i \to \mu_0` weakly along any filter,
+  then $`\operatorname{charFun}(\mu(i)) \to \operatorname{charFun}(\mu_0)` locally uniformly;
+  consequently {forward}`TauCeti.tendsto_charFun_apply_of_tendsto`:
+  $`\operatorname{charFun}(\mu(i), s(i)) \to \operatorname{charFun}(\mu_0, s_0)` when also
+  $`s i \to s_0`.
 
 ## References
 
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Theorem I.9, p. 15.
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Theorem I.9, p. 15.
 -/
 
 public section
@@ -43,10 +47,10 @@ namespace TauCeti
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- **Locally uniform convergence of characteristic functions.** If probability measures `μ i`
-on a real inner product space converge weakly to `μ₀` along a filter `l`, their characteristic
-functions converge to that of `μ₀` uniformly on a neighbourhood of every frequency, hence
-uniformly on compact sets. -/
+/-- *Locally uniform convergence of characteristic functions.* If probability measures $`\mu i` on a
+real inner product space converge weakly to {lean}`μ₀` along a filter {lean}`l`, their
+characteristic functions converge to that of {lean}`μ₀` uniformly on a neighbourhood of every
+frequency, hence uniformly on compact sets. -/
 theorem tendstoLocallyUniformly_charFun {ι : Type*} {l : Filter ι} {μ : ι → ProbabilityMeasure E}
     {μ₀ : ProbabilityMeasure E} (h : Tendsto μ l (𝓝 μ₀)) :
     TendstoLocallyUniformly (fun i t ↦ charFun (μ i : Measure E) t)
@@ -88,8 +92,9 @@ theorem tendstoLocallyUniformly_charFun {ι : Type*} {l : Filter ι} {μ : ι �
     _ < η + η + 3 * η := by linarith
     _ = ε := by rw [hη]; ring
 
-/-- If probability measures `μ i` converge weakly to `μ₀` and frequencies `s i` converge to `s₀`
-along a filter, then `charFun (μ i) (s i)` converges to `charFun μ₀ s₀`. -/
+/-- If probability measures $`\mu i` converge weakly to {lean}`μ₀` and frequencies $`s(i)` converge
+to {lean}`s₀` along a filter, then $`\operatorname{charFun}(\mu(i), s(i))` converges to
+{lean}`charFun μ₀ s₀`. -/
 theorem tendsto_charFun_apply_of_tendsto {ι : Type*} {l : Filter ι}
     {μ : ι → ProbabilityMeasure E} {μ₀ : ProbabilityMeasure E} (h : Tendsto μ l (𝓝 μ₀))
     {s : ι → E} {s₀ : E} (hs : Tendsto s l (𝓝 s₀)) :

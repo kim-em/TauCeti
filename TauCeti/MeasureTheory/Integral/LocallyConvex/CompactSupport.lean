@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Integral.LocallyConvex.Basic
 import TauCeti.MeasureTheory.Measure.Comap
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Integrating compactly supported locally convex-valued functions
 
@@ -17,9 +19,9 @@ Measurable compact supersets of the support give the same integral. Continuous l
 functionals characterize the integral by ordinary scalar Bochner integrals, and continuous
 seminorms satisfy the integral triangle inequality.
 
-This integrates compactly supported continuous test functions with values in a complete
-locally convex space, such as `y ↦ a y • π y v` for a compactly supported scalar function `a` and
-the orbit map `y ↦ π y v` of a representation `π` on such a space.
+This integrates compactly supported continuous test functions with values in a complete locally
+convex space, such as $`y \mapsto a y \cdot \pi y v` for a compactly supported scalar function $`a`
+and the orbit map $`y \mapsto \pi y v` of a representation $`\pi` on such a space.
 -/
 
 public section
@@ -54,8 +56,8 @@ theorem compactSupportIntegral_def (f : C(X, E)) (hf : HasCompactSupport f) :
   (rfl)
 
 omit [Module ℝ E] in
-/-- A map vanishing at zero, composed with `f`, has the same integral over any carrier
-containing the support of `f` as over the whole space. -/
+/-- A map vanishing at zero, composed with {lean}`f`, has the same integral over any carrier
+containing the support of {lean}`f` as over the whole space. -/
 private theorem setIntegral_comp_eq_integral {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : E → F} (hg : g 0 = 0) (f : C(X, E)) {K : Set X}
     (hs : tsupport f ⊆ K) : ∫ x in K, g (f x) ∂μ = ∫ x, g (f x) ∂μ :=

@@ -11,53 +11,60 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Wiener
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus of a characteristic function through the symmetrized law
 
-For a probability measure `μ` on `ℝ`, let `ρ` be the symmetrized law: the law of `x - y` under
-`μ ⊗ μ`. The squared modulus of the characteristic function of `μ` is the characteristic function
-of `ρ`, which is real: `‖charFun μ t‖ ^ 2 = ∫ w, cos (t * w) ∂ρ`
-(`TauCeti.norm_charFun_sq_eq_integral_cos_mul`). The same holds on every real inner product
-space, with `cos ⟪w, t⟫` in place of `cos (t * w)`
-(`TauCeti.norm_charFun_sq_eq_integral_cos_inner`).
+For a probability measure $`\mu` on $`\mathbb{R}`, let $`\rho` be the symmetrized law: the law of
+$`x - y` under $`\mu \otimes \mu`. The squared modulus of the characteristic function of $`\mu` is
+the characteristic function of $`\rho`, which is real:
+$`\|\operatorname{charFun}(\mu, t)\|^2 = \int \cos(t \cdot w) \, d\rho(w)`
+({forward}`TauCeti.norm_charFun_sq_eq_integral_cos_mul`). The same holds on every real inner product
+space, with $`\cos \langle w, t \rangle` in place of $`\cos (t \cdot w)`
+({forward}`TauCeti.norm_charFun_sq_eq_integral_cos_inner`).
 
-With the elementary inequality `x ≤ exp (-(1 - x ^ 2) / 2)` for `x ≥ 0`, this bounds a product
-of moduli `∏ k ∈ s, ‖charFun μ (c k)‖` by
-`exp (-(1 / 2) * ∫ w, ∑ k ∈ s, (1 - cos (c k * w)) ∂ρ)`. Restricting the integral to a set `A` and
-applying Jensen's inequality to the average over `A` gives the bound
-`Finset.prod_norm_charFun_le_setAverage_exp` by the `ρ`-average over `A` of
-`exp (-(ρ A / 2) * ∑ k ∈ s, (1 - cos (c k * w)))`. Take for `A` the set where `|w| ≥ 1`, which
-has `ρ`-mass at least `b` when every open ball of radius `1` has `μ`-mass at most `1 - b`
-(`TauCeti.le_measureReal_map_sub_prod_setOf_le_abs`). The integral of such a product over an
-interval of frequencies is then bounded through the integrals of
-`exp (-(ρ A / 2) * ∑ k ∈ s, (1 - cos (c k * w)))` at fixed `w` with `|w| ≥ 1`, which can be
-estimated through the arithmetic structure of the `c k`. This is the conditioning argument by
-which Rudelson and Vershynin bound the small-ball probabilities of weighted sums of independent
-identically distributed variables.
+With the elementary inequality $`x \le \exp (-(1 - x^2) / 2)` for $`x \ge 0`, this bounds a product
+of moduli $`\prod_{k \in s} \|\operatorname{charFun}(\mu, c(k))\|` by
+$`\exp\left(-\frac{1}{2} \int \sum_{k \in s} (1 - \cos(c(k) \cdot w)) \, d\rho(w)\right)`.
+Restricting the integral to a set $`A` and applying Jensen's inequality to the average over $`A`
+gives the bound {forward}`Finset.prod_norm_charFun_le_setAverage_exp` by the $`\rho`-average over
+$`A` of $`\exp\left(-\frac{\rho(A)}{2} \sum_{k \in s} (1 - \cos(c(k) \cdot w))\right)`. Take for
+$`A` the set where $`|w| \ge 1`, which has $`\rho`-mass at least $`b` when every open ball of radius
+$`1` has $`\mu`-mass at most $`1 - b` ({forward}`TauCeti.le_measureReal_map_sub_prod_setOf_le_abs`).
+The integral of such a product over an interval of frequencies is then bounded through the integrals
+of $`\exp\left(-\frac{\rho(A)}{2} \sum_{k \in s} (1 - \cos(c(k) \cdot w))\right)` at fixed $`w` with
+$`|w| \ge 1`, which can be estimated through the arithmetic structure of the $`c(k)`. This is the
+conditioning argument by which Rudelson and Vershynin bound the small-ball probabilities of weighted
+sums of independent identically distributed variables.
 
-For a probability measure, `1 - ‖charFun μ u‖ ^ 2 = ∫ w, (1 - cos (u * w)) ∂ρ`
-(`TauCeti.one_sub_norm_charFun_sq_eq_integral`). If `μ` has an infinite second moment, so has
-`ρ` (`TauCeti.lintegral_ofReal_sq_map_sub_prod_eq_top`), and since `1 - cos s ≥ 2 s² / π²` for
-`|s| ≤ π`, truncating `ρ` to `|w| ≤ R` gives `(1 - ‖charFun μ t‖ ^ 2) / t ^ 2 → ∞` as `t → 0`
-(`TauCeti.tendsto_one_sub_norm_charFun_sq_div_sq_atTop`), so that for every `M` the bound
-`M t² ≤ 1 - ‖charFun μ t‖²` holds near `0` (`TauCeti.exists_mul_sq_le_one_sub_norm_charFun_sq`).
-This bounds the powers of the characteristic function near `0` in local limit theorems for
-summands with an infinite second moment. The **doubling inequality**
-`1 - ‖charFun μ (2 * t)‖ ^ 2 ≤ 4 * (1 - ‖charFun μ t‖ ^ 2)` holds for every probability measure
-`μ` on `ℝ`
-(`MeasureTheory.Measure.one_sub_norm_charFun_two_mul_sq_le`).
-A translation does not change the modulus of the characteristic function
-(`MeasureTheory.Measure.norm_charFun_map_add_const`, and
-`MeasureTheory.Measure.norm_charFun_map_sub_const` for a random variable `X - m`).
+For a probability measure,
+$`1 - \|\operatorname{charFun}(\mu, u)\|^2 = \int (1 - \cos(u \cdot w)) \, d\rho(w)`
+({forward}`TauCeti.one_sub_norm_charFun_sq_eq_integral`). If $`\mu` has an infinite second moment,
+so has $`\rho` ({forward}`TauCeti.lintegral_ofReal_sq_map_sub_prod_eq_top`), and since
+$`1 - \cos s \ge 2 s^2 / \pi^2` for $`|s| \le \pi`, truncating $`\rho` to $`|w| \le R` gives
+$`(1 - \|\operatorname{charFun}(\mu, t)\|^2) / t^2 \to \infty` as $`t \to 0`
+({forward}`TauCeti.tendsto_one_sub_norm_charFun_sq_div_sq_atTop`), so that for every $`M` the bound
+$`M t^2 \le 1 - \|\operatorname{charFun}(\mu, t)\|^2` holds near $`0`
+({forward}`TauCeti.exists_mul_sq_le_one_sub_norm_charFun_sq`). This bounds the powers of the
+characteristic function near $`0` in local limit theorems for summands with an infinite second
+moment. The *doubling inequality*
+$`1 - \|\operatorname{charFun}(\mu, 2 t)\|^2 \le 4 (1 - \|\operatorname{charFun}(\mu, t)\|^2)` holds
+for every probability measure $`\mu` on $`\mathbb{R}`
+({forward}`MeasureTheory.Measure.one_sub_norm_charFun_two_mul_sq_le`). A translation does not change
+the modulus of the characteristic function
+({forward}`MeasureTheory.Measure.norm_charFun_map_add_const`, and
+{forward}`MeasureTheory.Measure.norm_charFun_map_sub_const` for a random variable $`X - m`).
 
 ## References
 
-* M. Rudelson and R. Vershynin, *Smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _Smallest singular value of a random rectangular matrix_,
   Comm. Pure Appl. Math. 62 (2009), §3.1, proof of Theorem 3.3, where the argument is credited
   to O. Friedland and S. Sodin; see also their *Bounds on the concentration function in terms of
   Diophantine approximation*, C. R. Math. Acad. Sci. Paris 345 (2007), 513–518.
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Lemma I.1, p. 10
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Lemma I.1, p. 10
   (the doubling inequality).
 -/
 
@@ -68,8 +75,10 @@ open scoped ComplexConjugate RealInnerProductSpace Topology Real
 
 namespace TauCeti
 
-/-- The squared modulus of the characteristic function of a finite measure `μ` on a real inner
-product space is the integral of `cos ⟪w, t⟫` against the law of `x - y` under `μ ⊗ μ`. -/
+/-- The squared modulus of the characteristic function of a finite measure {lean}`μ` on a real inner
+product space is the integral of $`\cos \langle w, t \rangle` against the law of $`x - y` under
+$`\mu \otimes \mu`.
+-/
 theorem norm_charFun_sq_eq_integral_cos_inner {E : Type*} [SeminormedAddCommGroup E]
     [InnerProductSpace ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
     {μ : Measure E} [IsFiniteMeasure μ] (t : E) :
@@ -104,32 +113,33 @@ theorem _root_.MeasureTheory.Measure.norm_charFun_map_sub_const {Ω E : Type*}
 
 variable {μ : Measure ℝ}
 
-/-- The squared modulus of the characteristic function of a finite measure `μ` on `ℝ` is the
-integral of `cos (t * w)` against the law of `x - y` under `μ ⊗ μ`. -/
+/-- The squared modulus of the characteristic function of a finite measure {lean}`μ` on
+$`\mathbb{R}` is the integral of $`\cos (t \cdot w)` against the law of $`x - y` under
+$`\mu \otimes \mu`. -/
 theorem norm_charFun_sq_eq_integral_cos_mul [IsFiniteMeasure μ] (t : ℝ) :
     ‖charFun μ t‖ ^ 2 = ∫ w, Real.cos (t * w) ∂((μ.prod μ).map fun p ↦ p.1 - p.2) := by
   simpa [mul_comm] using norm_charFun_sq_eq_integral_cos_inner (μ := μ) t
 
-/-- `w ↦ cos (u * w)` is integrable for every finite measure on `ℝ`. -/
+/-- $`w \mapsto \cos (u \cdot w)` is integrable for every finite measure on $`\mathbb{R}`. -/
 theorem integrable_cos_mul {ν : Measure ℝ} [IsFiniteMeasure ν] (u : ℝ) :
     Integrable (fun w ↦ Real.cos (u * w)) ν :=
   Integrable.of_bound (by fun_prop) 1
     (ae_of_all _ fun w ↦ (Real.norm_eq_abs _).trans_le (Real.abs_cos_le_one _))
 
-/-- `w ↦ 1 - cos (u * w)` is integrable for every finite measure on `ℝ`. -/
+/-- $`w \mapsto 1 - \cos (u \cdot w)` is integrable for every finite measure on $`\mathbb{R}`. -/
 theorem integrable_one_sub_cos_mul {ν : Measure ℝ} [IsFiniteMeasure ν] (u : ℝ) :
     Integrable (fun w ↦ 1 - Real.cos (u * w)) ν :=
   (integrable_const 1).sub (integrable_cos_mul u)
 
-/-- For a probability measure `μ` on `ℝ`, `1 - ‖charFun μ u‖ ^ 2` is the integral of
-`1 - cos (u * w)` against the law of `x - y` under `μ ⊗ μ`. -/
+/-- For a probability measure {lean}`μ` on $`\mathbb{R}`, {lean}`1 - ‖charFun μ u‖ ^ 2` is the
+integral of $`1 - \cos (u \cdot w)` against the law of $`x - y` under $`\mu \otimes \mu`. -/
 theorem one_sub_norm_charFun_sq_eq_integral [IsProbabilityMeasure μ] (u : ℝ) :
     1 - ‖charFun μ u‖ ^ 2 = ∫ w, (1 - Real.cos (u * w)) ∂((μ.prod μ).map fun p ↦ p.1 - p.2) := by
   rw [integral_sub (integrable_const 1) (integrable_cos_mul u), integral_const, probReal_univ,
     smul_eq_mul, mul_one, norm_charFun_sq_eq_integral_cos_mul]
 
-/-- If a finite measure `μ` on `ℝ` has an infinite second moment, then so has the law of `x - y`
-under `μ ⊗ μ`: `∫⁻ w, w ^ 2 = ∞` against it. -/
+/-- If a finite measure {lean}`μ` on $`\mathbb{R}` has an infinite second moment, then so has the
+law of $`x - y` under $`\mu \otimes \mu`: $`\int^{-} w^2 = \infty` against it. -/
 theorem lintegral_ofReal_sq_map_sub_prod_eq_top [IsFiniteMeasure μ] (hμ : ¬MemLp id 2 μ) :
     ∫⁻ w, ENNReal.ofReal (w ^ 2) ∂((μ.prod μ).map fun p ↦ p.1 - p.2) = ⊤ := by
   have : NeZero μ := ⟨by rintro rfl; exact hμ memLp_measure_zero⟩
@@ -153,9 +163,9 @@ theorem lintegral_ofReal_sq_map_sub_prod_eq_top [IsFiniteMeasure μ] (hμ : ¬Me
         ⟨ENNReal.mul_lt_top (by simp) hx,
           ENNReal.mul_lt_top ENNReal.ofReal_lt_top (measure_lt_top _ _)⟩
 
-/-- For `|t| R ≤ π`, `1 - ‖charFun μ t‖ ^ 2` is at least `(2 / π²) t²` times the second moment of
-the law of `x - y` under `μ ⊗ μ` truncated to `|w| ≤ R`, since `1 - cos s ≥ 2 s² / π²` for
-`|s| ≤ π`. -/
+/-- For $`|t| R \le \pi`, {lean}`1 - ‖charFun μ t‖ ^ 2` is at least $`(2 / \pi^2) t^2` times the
+second moment of the law of $`x - y` under $`\mu \otimes \mu` truncated to $`|w| \le R`, since
+$`1 - \cos s \ge 2 s^2 / \pi^2` for $`|s| \le \pi`. -/
 private theorem ofReal_mul_lintegral_indicator_le_one_sub_norm_charFun_sq
     [IsProbabilityMeasure μ] {t R : ℝ} (htR : |t| * R ≤ π) :
     ENNReal.ofReal (2 / π ^ 2 * t ^ 2) * ∫⁻ w, {w : ℝ | |w| ≤ R}.indicator
@@ -175,8 +185,8 @@ private theorem ofReal_mul_lintegral_indicator_le_one_sub_norm_charFun_sq
     nlinarith [Real.cos_le_one_sub_mul_cos_sq htw]
   · simp [Set.indicator_of_notMem (s := {w : ℝ | |w| ≤ R}) hw]
 
-/-- For a probability measure `μ` on `ℝ` with an infinite second moment,
-`(1 - ‖charFun μ t‖ ^ 2) / t ^ 2 → ∞` as `t → 0`, `t ≠ 0`. -/
+/-- For a probability measure {lean}`μ` on $`\mathbb{R}` with an infinite second moment,
+$`(1 - \|\operatorname{charFun}(\mu, t)\|^2) / t^2 \to \infty` as $`t \to 0`, $`t \ne 0`. -/
 theorem tendsto_one_sub_norm_charFun_sq_div_sq_atTop [IsProbabilityMeasure μ]
     (hμ : ¬MemLp id 2 μ) :
     Tendsto (fun t ↦ (1 - ‖charFun μ t‖ ^ 2) / t ^ 2) (𝓝[≠] 0) atTop := by
@@ -217,8 +227,9 @@ theorem tendsto_one_sub_norm_charFun_sq_div_sq_atTop [IsProbabilityMeasure μ]
     _ ≤ _ := ofReal_mul_lintegral_indicator_le_one_sub_norm_charFun_sq
         (by nlinarith [abs_nonneg t])
 
-/-- For a probability measure `μ` on `ℝ` with an infinite second moment and every `M`, there is
-`δ > 0` with `M t² ≤ 1 - ‖charFun μ t‖²` for `|t| < δ`. -/
+/-- For a probability measure {lean}`μ` on $`\mathbb{R}` with an infinite second moment and every
+{lean}`M`, there is $`\delta > 0` with $`M t^2 \le 1 - \|\operatorname{charFun}(\mu, t)\|^2` for
+$`|t| < \delta`. -/
 theorem exists_mul_sq_le_one_sub_norm_charFun_sq [IsProbabilityMeasure μ] (hμ : ¬MemLp id 2 μ)
     (M : ℝ) : ∃ δ > 0, ∀ t, |t| < δ → M * t ^ 2 ≤ 1 - ‖charFun μ t‖ ^ 2 := by
   obtain ⟨δ, hδ, h⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1
@@ -228,16 +239,16 @@ theorem exists_mul_sq_le_one_sub_norm_charFun_sq [IsProbabilityMeasure μ] (hμ 
   · simp
   · exact (le_div_iff₀ (by positivity)).1 (h (by simpa using ht) ht₀)
 
-/-- For `c ≥ 0`, `exp (-(c * ∑ k ∈ s, (1 - cos (x k))))` is at most `1`, as each `1 - cos (x k)` is
-nonnegative. This bounds the integrand of the conditioning bound
-`Finset.prod_norm_charFun_le_setAverage_exp`. -/
+/-- For $`c \ge 0`, {lean}`exp (-(c * ∑ k ∈ s, (1 - cos (x k))))` is at most $`1`, as each
+$`1 - \cos(x(k))` is nonnegative. This bounds the integrand of the conditioning bound
+{forward}`Finset.prod_norm_charFun_le_setAverage_exp`. -/
 theorem _root_.Finset.exp_neg_mul_sum_one_sub_cos_le_one {ι : Type*} (s : Finset ι) (x : ι → ℝ)
     {c : ℝ} (hc : 0 ≤ c) : Real.exp (-(c * ∑ k ∈ s, (1 - Real.cos (x k)))) ≤ 1 :=
   Real.exp_le_one_iff.2 <| neg_nonpos.2 <|
     mul_nonneg hc <| Finset.sum_nonneg fun _ _ ↦ sub_nonneg.2 (Real.cos_le_one _)
 
-/-- If every open ball of radius `r` has `μ`-mass at most `1 - b`, then the law of `x - y` under
-`μ ⊗ μ` gives mass at least `b` to the set where `r ≤ |w|`. -/
+/-- If every open ball of radius {lean}`r` has {lean}`μ`-mass at most $`1 - b`, then the law of
+$`x - y` under $`\mu \otimes \mu` gives mass at least {lean}`b` to the set where $`r \le |w|`. -/
 theorem le_measureReal_map_sub_prod_setOf_le_abs [IsProbabilityMeasure μ] {b r : ℝ}
     (hb : ∀ v, μ.real (Metric.ball v r) ≤ 1 - b) :
     b ≤ ((μ.prod μ).map fun p ↦ p.1 - p.2).real {w | r ≤ |w|} := by
@@ -258,10 +269,11 @@ theorem le_measureReal_map_sub_prod_setOf_le_abs [IsProbabilityMeasure μ] {b r 
   rw [probReal_compl_eq_one_sub hA] at hAc
   linarith
 
-/-- **The conditioning bound.** Let `ρ` be the law of `x - y` under `μ ⊗ μ` for a probability
-measure `μ` on `ℝ`. For real points `c k`, `k ∈ s`, and a set `A` of positive `ρ`-measure, the
-product of the moduli of the characteristic function of `μ` at the points `c k` is at most the
-`ρ`-average over `A` of `exp (-(ρ A / 2) * ∑ k ∈ s, (1 - cos (c k * w)))`. -/
+/-- *The conditioning bound.* Let $`\rho` be the law of $`x - y` under $`\mu \otimes \mu` for a
+probability measure {lean}`μ` on $`\mathbb{R}`. For real points $`c(k)`, $`k \in s`, and a set
+{lean}`A` of positive $`\rho`-measure, the product of the moduli of the characteristic function of
+{lean}`μ` at the points $`c(k)` is at most the $`\rho`-average over {lean}`A` of
+$`\exp\left(-\frac{\rho(A)}{2} \sum_{k \in s} (1 - \cos(c(k) \cdot w))\right)`. -/
 theorem _root_.Finset.prod_norm_charFun_le_setAverage_exp {ι : Type*} [IsProbabilityMeasure μ]
     (s : Finset ι) (c : ι → ℝ) {A : Set ℝ} (hρA : (μ.prod μ).map (fun p ↦ p.1 - p.2) A ≠ 0) :
     ∏ k ∈ s, ‖charFun μ (c k)‖ ≤ ⨍ w in A, Real.exp (-(((μ.prod μ).map fun p ↦ p.1 - p.2).real A
@@ -306,8 +318,8 @@ theorem _root_.Finset.prod_norm_charFun_le_setAverage_exp {ι : Type*} [IsProbab
             (Real.norm_of_nonneg (Real.exp_pos _).le).trans_le
               (s.exp_neg_mul_sum_one_sub_cos_le_one _ (by positivity)))).integrableOn
 
-/-- **The doubling inequality.** For a probability measure `μ` on `ℝ`,
-`1 - ‖charFun μ (2 * t)‖ ^ 2 ≤ 4 * (1 - ‖charFun μ t‖ ^ 2)`. -/
+/-- *The doubling inequality.* For a probability measure {lean}`μ` on $`\mathbb{R}`,
+{lean}`1 - ‖charFun μ (2 * t)‖ ^ 2 ≤ 4 * (1 - ‖charFun μ t‖ ^ 2)`. -/
 theorem _root_.MeasureTheory.Measure.one_sub_norm_charFun_two_mul_sq_le (μ : Measure ℝ)
     [IsProbabilityMeasure μ] (t : ℝ) :
     1 - ‖charFun μ (2 * t)‖ ^ 2 ≤ 4 * (1 - ‖charFun μ t‖ ^ 2) := by

@@ -15,50 +15,56 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Function.Monotone
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radially decreasing majorants and the uncentred maximal function
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E`, and let
-`M_u f` be the uncentred maximal function of `f` (`TauCeti.uncenteredMaximalFunction`). If a
-weight `y ↦ ρ ‖y‖` is radially decreasing, then at **every** point `x`
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E`, and let
+$`M_u f` be the uncentred maximal function of $`f` ({name}`TauCeti.uncenteredMaximalFunction`). If a
+weight $`y \mapsto \rho \|y\|` is radially decreasing, then at *every* point $`x`
 
-`∫⁻ y, ρ ‖y‖ * ‖f (x - y)‖ₑ ∂μ ≤ (∫⁻ y, ρ ‖y‖ ∂μ) * M_u f x`.
+$`\int \rho(\|y\|) \cdot \|f(x - y)\|_e \, d\mu(y) \le \left(\int \rho(\|y\|) \, d\mu(y)\right) \cdot M_u(f, x)`.
 
-The weight may take the value `∞`, for instance at the origin, and no integrability is assumed.
-Such a weight is a positive mixture of indicators of centred balls: by the layer cake formula it
-is the integral of the indicators of its superlevel sets `{y | t ≤ ρ ‖y‖}`, and these are closed
-under passing to vectors of smaller norm, hence almost everywhere open balls about `0` or the
-whole space. Against a ball `B(0, r)`, the integral of `y ↦ ‖f (x - y)‖ₑ` is the integral of
-`‖f‖ₑ` over the ball `B(x, r)`, which contains `x`, so it is at most `μ (B(0, r)) * M_u f x`.
+The weight may take the value $`\infty`, for instance at the origin, and no integrability is
+assumed. Such a weight is a positive mixture of indicators of centred balls: by the layer cake
+formula it is the integral of the indicators of its superlevel sets $`\{y \mid t \le \rho(\|y\|)\}`,
+and these are closed under passing to vectors of smaller norm, hence almost everywhere open balls
+about $`0` or the whole space. Against a ball $`B(0, r)`, the integral of
+$`y \mapsto \|f(x - y)\|_e` is the integral of $`\|f\|_e` over the ball $`B(x, r)`, which contains
+$`x`, so it is at most $`\mu(B(0, r)) \cdot M_u(f, x)`.
 
-Dilating a kernel `k` by `ε` to `y ↦ ε⁻ᵈ • k (ε⁻¹ • y)`, where `d` is the dimension of `E`, dilates
-a radially decreasing majorant of `k` without changing its integral. Hence the bound holds
-uniformly in `ε` for every kernel dominated a.e. by a radially decreasing integrable function.
-For a real or complex kernel this bounds the convolutions `k_ε ⋆ f` at `x` by the `L¹` norm of the
-majorant times `M_u f x`, and shows that these convolutions exist at every point where
-`M_u f x < ∞`. For an `Lᵖ` function, `1 ≤ p ≤ ∞`, this holds at every Lebesgue point
-(`TauCeti.uncenteredMaximalFunction_lt_top_of_tendsto_setAverage_norm_sub`). These are the
+Dilating a kernel $`k` by $`\varepsilon` to
+$`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)`, where $`d` is the dimension of
+$`E`, dilates a radially decreasing majorant of $`k` without changing its integral. Hence the bound
+holds uniformly in $`\varepsilon` for every kernel dominated a.e. by a radially decreasing
+integrable function. For a real or complex kernel this bounds the convolutions
+$`k_{\varepsilon} \star f` at $`x` by the $`L^1` norm of the majorant times $`M_u f x`, and shows
+that these convolutions exist at every point where $`M_u f x < \infty`. For an $`L^p` function,
+$`1 \le p \le \infty`, this holds at every Lebesgue point
+({name}`TauCeti.uncenteredMaximalFunction_lt_top_of_tendsto_setAverage_norm_sub`). These are the
 estimates behind the convergence of approximate identities with radially decreasing majorants at
 Lebesgue points.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_eNorm_sub_le_measure_mul_uncenteredMaximalFunction`: the bound for the
-  indicator of a set closed under passing to vectors of smaller norm.
-* `TauCeti.lintegral_mul_eNorm_sub_le_mul_uncenteredMaximalFunction`: the bound for a radially
-  decreasing weight.
-* `TauCeti.lintegral_eNorm_inv_pow_finrank_smul_comp_inv_smul_mul_le`: the bound for every
+* {forward}`TauCeti.setLIntegral_eNorm_sub_le_measure_mul_uncenteredMaximalFunction`: the bound for
+  the indicator of a set closed under passing to vectors of smaller norm.
+* {forward}`TauCeti.lintegral_mul_eNorm_sub_le_mul_uncenteredMaximalFunction`: the bound for a
+  radially decreasing weight.
+* {forward}`TauCeti.lintegral_eNorm_inv_pow_finrank_smul_comp_inv_smul_mul_le`: the bound for every
   dilation of a kernel dominated by a radially decreasing weight.
-* `TauCeti.eNorm_convolution_inv_pow_finrank_smul_comp_inv_smul_le` and
-  `TauCeti.convolutionExistsAt_inv_pow_finrank_smul_comp_inv_smul`: the consequences for the
-  convolutions `k_ε ⋆ f` with a real or complex kernel.
+* {forward}`TauCeti.eNorm_convolution_inv_pow_finrank_smul_comp_inv_smul_le` and
+  {forward}`TauCeti.convolutionExistsAt_inv_pow_finrank_smul_comp_inv_smul`: the consequences for
+  the convolutions $`k_{\varepsilon} \star f` with a real or complex kernel.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §2.2, Theorem 2.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Proposition 2.3.8.
 -/
 
@@ -72,8 +78,9 @@ open scoped ENNReal Convolution
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] [ENorm F]
 
-/-- Against the ball `B(0, r)`, the integral of `y ↦ ‖f (x - y)‖ₑ` is at most the measure of the
-ball times the uncentred maximal function at `x`: it is the integral of `‖f‖ₑ` over `B(x, r)`. -/
+/-- Against the ball $`B(0, r)`, the integral of $`y \mapsto \|f(x - y)\|_e` is at most the measure
+of the ball times the uncentred maximal function at {lean}`x`: it is the integral of $`\|f\|_e` over
+$`B(x, r)`. -/
 private theorem setLIntegral_ball_zero_eNorm_sub_le (f : E → F) (x : E) (r : ℝ) :
     ∫⁻ y in ball 0 r, ‖f (x - y)‖ₑ ∂μ ≤ μ (ball 0 r) * uncenteredMaximalFunction μ f x := by
   rcases le_or_gt r 0 with hr | hr
@@ -90,10 +97,11 @@ private theorem setLIntegral_ball_zero_eNorm_sub_le (f : E → F) (x : E) (r : �
           (mem_ball_self hr)
     _ = μ (ball 0 r) * uncenteredMaximalFunction μ f x := by rw [Measure.addHaar_ball_center]
 
-/-- **Maximal bound against a centred radial set.** Let `A` be closed under passing to vectors of
-smaller norm, for instance an open or closed ball about `0` or a superlevel set of a radially
-decreasing function. Then at every point `x`, the integral of `y ↦ ‖f (x - y)‖ₑ` over `A` is at
-most `μ A` times the uncentred maximal function of `f` at `x`. No measurability is needed. -/
+/-- *Maximal bound against a centred radial set.* Let {lean}`A` be closed under passing to vectors
+of smaller norm, for instance an open or closed ball about $`0` or a superlevel set of a radially
+decreasing function. Then at every point {lean}`x`, the integral of $`y \mapsto \|f(x - y)\|_e` over
+{lean}`A` is at most {lean}`μ A` times the uncentred maximal function of {lean}`f` at {lean}`x`. No
+measurability is needed. -/
 theorem setLIntegral_eNorm_sub_le_measure_mul_uncenteredMaximalFunction {A : Set E}
     (hA : ∀ y ∈ A, ∀ z, ‖z‖ ≤ ‖y‖ → z ∈ A) (f : E → F) (x : E) :
     ∫⁻ y in A, ‖f (x - y)‖ₑ ∂μ ≤ μ A * uncenteredMaximalFunction μ f x := by
@@ -117,12 +125,12 @@ theorem setLIntegral_eNorm_sub_le_measure_mul_uncenteredMaximalFunction {A : Set
     _ = μ A * uncenteredMaximalFunction μ f x := by
       rw [← ENNReal.iSup_mul, ← hmono.measure_iUnion, hunion]
 
-/-- **Maximal bound for a radially decreasing weight.** If `ρ` is antitone on `[0, ∞)`, then at
-every point `x`,
+/-- *Maximal bound for a radially decreasing weight.* If {lean}`ρ` is antitone on $`[0, \infty)`,
+then at every point {lean}`x`,
 
-`∫⁻ y, ρ ‖y‖ * ‖f (x - y)‖ₑ ∂μ ≤ (∫⁻ y, ρ ‖y‖ ∂μ) * M_u f x`,
+$`\int \rho(\|y\|) \cdot \|f(x - y)\|_e \, d\mu(y) \le \left(\int \rho(\|y\|) \, d\mu(y)\right) \cdot M_u(f, x)`,
 
-where `M_u f` is the uncentred maximal function. The weight may take the value `∞`. -/
+where $`M_u f` is the uncentred maximal function. The weight may take the value $`\infty`. -/
 theorem lintegral_mul_eNorm_sub_le_mul_uncenteredMaximalFunction {ρ : ℝ → ℝ≥0∞}
     (hρ : AntitoneOn ρ (Ici 0)) {f : E → F} (hf : AEMeasurable (fun y => ‖f y‖ₑ) μ) (x : E) :
     ∫⁻ y, ρ ‖y‖ * ‖f (x - y)‖ₑ ∂μ ≤
@@ -148,13 +156,14 @@ theorem lintegral_mul_eNorm_sub_le_mul_uncenteredMaximalFunction {ρ : ℝ → �
         rw [lintegral_mul_const _ hdist, lintegral_eq_lintegral_measure_ofReal_le μ
           hρm.aemeasurable]
 
-/-- **Maximal bound for dilated kernels.** Let `k` be dominated almost everywhere by `ρ ‖·‖`,
-where `ρ` is antitone on `[0, ∞)`. Then for every scale `ε` and every point `x`, the dilation
-`y ↦ ε⁻ᵈ • k (ε⁻¹ • y)` of `k`, where `d` is the dimension of `E`, satisfies
+/-- *Maximal bound for dilated kernels.* Let {lean}`k` be dominated almost everywhere by
+$`\rho \|\cdot\|`, where {lean}`ρ` is antitone on $`[0, \infty)`. Then for every scale {lean}`ε` and
+every point {lean}`x`, the dilation $`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)`
+of {lean}`k`, where $`d` is the dimension of {lean}`E`, satisfies
 
-`∫⁻ y, ‖ε⁻ᵈ • k (ε⁻¹ • y)‖ₑ * ‖f (x - y)‖ₑ ∂μ ≤ (∫⁻ y, ρ ‖y‖ ∂μ) * M_u f x`,
+$`\int \|\varepsilon^{-d} \cdot k(\varepsilon^{-1} \cdot y)\|_e \cdot \|f(x - y)\|_e \, d\mu(y) \le \left(\int \rho(\|y\|) \, d\mu(y)\right) \cdot M_u(f, x)`,
 
-where `M_u f` is the uncentred maximal function. -/
+where $`M_u f` is the uncentred maximal function. -/
 theorem lintegral_eNorm_inv_pow_finrank_smul_comp_inv_smul_mul_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {k : E → G} {ρ : ℝ → ℝ≥0∞} (hρ : AntitoneOn ρ (Ici 0))
     (hk : ∀ᵐ y ∂μ, ‖k y‖ₑ ≤ ρ ‖y‖) {f : E → F} (hf : AEMeasurable (fun y => ‖f y‖ₑ) μ) (x : E)
@@ -205,11 +214,12 @@ theorem lintegral_eNorm_inv_pow_finrank_smul_comp_inv_smul_mul_le {G : Type*} [N
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **Maximal bound for convolutions with dilated kernels.** Let the real or complex kernel `k`
-be dominated almost everywhere by `ρ ‖·‖`, where `ρ` is antitone on `[0, ∞)`. Then for every
-scale `ε`, the convolution of `f` with the dilation `k_ε(y) = ε⁻ᵈ • k (ε⁻¹ • y)` satisfies
-`‖(k_ε ⋆ f) x‖ₑ ≤ (∫⁻ y, ρ ‖y‖ ∂μ) * M_u f x` at every point `x`, where `M_u f` is the uncentred
-maximal function. -/
+/-- *Maximal bound for convolutions with dilated kernels.* Let the real or complex kernel {lean}`k`
+be dominated almost everywhere by $`\rho \|\cdot\|`, where {lean}`ρ` is antitone on $`[0, \infty)`.
+Then for every scale {lean}`ε`, the convolution of {lean}`f` with the dilation
+$`k_{\varepsilon}(y) = \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)` satisfies
+$`\|(k_{\varepsilon} \star f)(x)\|_e \le \left(\int \rho(\|y\|) \, d\mu(y)\right) \cdot M_u(f, x)`
+at every point {lean}`x`, where $`M_u f` is the uncentred maximal function. -/
 theorem eNorm_convolution_inv_pow_finrank_smul_comp_inv_smul_le [NormedSpace ℝ X] {k : E → 𝕜}
     {ρ : ℝ → ℝ≥0∞} (hρ : AntitoneOn ρ (Ici 0)) (hk : ∀ᵐ y ∂μ, ‖k y‖ₑ ≤ ρ ‖y‖) {f : E → X}
     (hf : AEStronglyMeasurable f μ) (x : E) (ε : ℝ) :
@@ -221,10 +231,11 @@ theorem eNorm_convolution_inv_pow_finrank_smul_comp_inv_smul_le [NormedSpace ℝ
       (lintegral_eNorm_inv_pow_finrank_smul_comp_inv_smul_mul_le hρ hk hf.eNorm x ε))
   rw [ContinuousLinearMap.lsmul_apply, eNorm_smul]
 
-/-- **Convolutions with dilated kernels exist where the maximal function is finite.** Let the
-real or complex kernel `k` be dominated almost everywhere by `ρ ‖·‖`, where `ρ` is antitone on
-`[0, ∞)` with `∫⁻ y, ρ ‖y‖ ∂μ < ∞`. Then at every point `x` where the uncentred maximal function
-of `f` is finite, the convolution of `f` with every dilation `y ↦ ε⁻ᵈ • k (ε⁻¹ • y)` exists. -/
+/-- *Convolutions with dilated kernels exist where the maximal function is finite.* Let the real or
+complex kernel {lean}`k` be dominated almost everywhere by $`\rho \|\cdot\|`, where {lean}`ρ` is
+antitone on $`[0, \infty)` with {lean}`∫⁻ y, ρ ‖y‖ ∂μ < ∞`. Then at every point {lean}`x` where the
+uncentred maximal function of {lean}`f` is finite, the convolution of {lean}`f` with every dilation
+$`y \mapsto \varepsilon^{-d} \cdot k (\varepsilon^{-1} \cdot y)` exists. -/
 theorem convolutionExistsAt_inv_pow_finrank_smul_comp_inv_smul {k : E → 𝕜}
     (hkm : AEStronglyMeasurable k μ) {ρ : ℝ → ℝ≥0∞} (hρ : AntitoneOn ρ (Ici 0))
     (hmass : ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞)

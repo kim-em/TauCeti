@@ -10,33 +10,41 @@ import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Fejer
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Esseen's concentration inequality
 
-For a finite measure `μ` on `ℝ`, every closed ball of radius `ε > 0` has mass at most
-`(24 / 23) ^ 2 * ε * ∫ t in -ε⁻¹..ε⁻¹, ‖charFun μ t‖`
-(`MeasureTheory.measureReal_closedBall_le_integral_norm_charFun`). The bound is uniform in the
-centre, so it bounds the Lévy concentration function `sup_v μ (closedBall v ε)`. The bound is
-`2 * (24 / 23) ^ 2` times the average of `‖charFun μ t‖` over `[-ε⁻¹, ε⁻¹]`, so it is small when
-that average modulus is small; then every interval of length `2 ε` has small mass. This is the
-analytic input of small-ball estimates for sums of independent random variables, whose
-characteristic function is a product.
+For a finite measure $`\mu` on $`\mathbb{R}`, every closed ball of radius $`\varepsilon > 0` has
+mass at most
+{forward_lean (ns := MeasureTheory)}`(24 / 23) ^ 2 * ε * ∫ t in -ε⁻¹..ε⁻¹, ‖charFun μ t‖`
+({forward}`MeasureTheory.measureReal_closedBall_le_integral_norm_charFun`). The bound is uniform in
+the centre, so it bounds the Lévy concentration function
+$`\sup_v(\mu, \operatorname{closedBall}(v, \varepsilon))`. The bound is $`2 \cdot (24 / 23)^2` times
+the average of $`\|\operatorname{charFun}(\mu, t)\|` over $`[-\varepsilon^{-1}, \varepsilon^{-1}]`,
+so it is small when that average modulus is small; then every interval of length $`2 \varepsilon`
+has small mass. This is the analytic input of small-ball estimates for sums of independent random
+variables, whose characteristic function is a product.
 
-The proof smooths `μ` with the Fejér kernel `T / 2 * sinc (T * (x - v) / 2) ^ 2`. Its integral
-against `μ` is the oriented interval integral from `0` to `T`, weighted by `1 - t / T`, of the
-real part of the characteristic function rotated by the phase `-t * v`
-(`MeasureTheory.integral_mul_sinc_sq_eq_integral_re_charFun`).
+The proof smooths $`\mu` with the Fejér kernel
+{forward_lean (ns := Real)}`T / 2 * sinc (T * (x - v) / 2) ^ 2`. Its integral against $`\mu` is the
+oriented interval integral from $`0` to $`T`, weighted by $`1 - t / T`, of the real part of the
+characteristic function rotated by the phase $`-t \cdot v`
+({forward}`MeasureTheory.integral_mul_sinc_sq_eq_integral_re_charFun`).
 
 ## References
 
-* C.-G. Esseen, *On the Kolmogorov–Rogozin inequality for the concentration function*,
+* C.-G. Esseen, _On the Kolmogorov–Rogozin inequality for the concentration function_,
   Z. Wahrscheinlichkeitstheorie verw. Gebiete 5 (1966), 210–216.
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), §4, where the inequality bounds the small-ball
   probability of a weighted sum through its arithmetic structure.
-* Mathlib's `MeasureTheory.integral_charFun_Icc`, whose interchange of an interval integral with
-  an integral against `μ` the Fubini step here adapts.
+* Mathlib's
+  {name (scope := "Mathlib.MeasureTheory.Measure.IntegralCharFun")}`MeasureTheory.integral_charFun_Icc`,
+  whose interchange of an interval integral with an integral against $`\mu` the Fubini step here
+  adapts.
 -/
 
 public section
@@ -47,10 +55,11 @@ namespace MeasureTheory
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
-/-- For all real `v` and `T`, the integral of the Fejér kernel `T / 2 * sinc (T * (x - v) / 2) ^ 2`
-against a finite measure `μ` on `ℝ` equals the oriented interval integral `∫ t in 0..T`, weighted
-by `1 - t / T`, of the real part of the characteristic function of `μ` at `t` after rotation by
-the phase `-t * v`. -/
+/-- For all real {lean}`v` and {lean}`T`, the integral of the Fejér kernel
+{forward_lean}`T / 2 * sinc (T * (x - v) / 2) ^ 2` against a finite measure {lean}`μ` on
+$`\mathbb{R}` equals the oriented interval integral $`\int_{0}^{T} \cdots \, dt`, weighted by
+$`1 - t / T`, of the real part of the characteristic function of {lean}`μ` at $`t` after rotation by
+the phase $`-t \cdot v`. -/
 theorem integral_mul_sinc_sq_eq_integral_re_charFun (v T : ℝ) :
     ∫ x, T / 2 * sinc (T * (x - v) / 2) ^ 2 ∂μ =
       ∫ t in 0..T, (1 - t / T) * (cexp (↑(-(t * v)) * I) * charFun μ t).re := by
@@ -74,9 +83,9 @@ theorem integral_mul_sinc_sq_eq_integral_re_charFun (v T : ℝ) :
         simp only [integral_const_mul, TauCeti.integral_cos_mul_sub_eq_re_exp_mul_charFun]
 
 omit [IsFiniteMeasure μ] in
-/-- For `T > 0`, the integral over `[0, T]`, weighted by `1 - t / T`, of the real part of the
-characteristic function of `μ` at `t` after rotation by the phase `-t * v` is at most the
-unweighted integral of `‖charFun μ t‖` over `[0, T]`. -/
+/-- For $`T > 0`, the integral over $`[0, T]`, weighted by $`1 - t / T`, of the real part of the
+characteristic function of {lean}`μ` at $`t` after rotation by the phase $`-t \cdot v` is at most
+the unweighted integral of $`\|\operatorname{charFun}(\mu, t)\|` over $`[0, T]`. -/
 private theorem integral_one_sub_div_mul_re_le {T : ℝ} (hT : 0 < T) (v : ℝ) :
     ∫ t in 0..T, (1 - t / T) * (cexp (↑(-(t * v)) * I) * charFun μ t).re ≤
       ∫ t in 0..T, ‖charFun μ t‖ := by
@@ -95,8 +104,9 @@ private theorem integral_one_sub_div_mul_re_le {T : ℝ} (hT : 0 < T) (v : ℝ) 
           (by rw [norm_mul, norm_exp_ofReal_mul_I, one_mul])) h₁
     _ ≤ ‖charFun μ t‖ := mul_le_of_le_one_left (norm_nonneg _) h₂
 
-/-- **Esseen's concentration inequality.** For a finite measure `μ` on `ℝ`, every closed ball of
-radius `ε > 0` has mass at most `(24 / 23) ^ 2 * ε * ∫ t in -ε⁻¹..ε⁻¹, ‖charFun μ t‖`. -/
+/-- *Esseen's concentration inequality.* For a finite measure {lean}`μ` on $`\mathbb{R}`, every
+closed ball of radius $`\varepsilon > 0` has mass at most
+{lean}`(24 / 23) ^ 2 * ε * ∫ t in -ε⁻¹..ε⁻¹, ‖charFun μ t‖`. -/
 theorem measureReal_closedBall_le_integral_norm_charFun (v : ℝ) {ε : ℝ} (hε : 0 < ε) :
     μ.real (closedBall v ε) ≤ (24 / 23) ^ 2 * ε * ∫ t in -ε⁻¹..ε⁻¹, ‖charFun μ t‖ := by
   set T := ε⁻¹ with hT

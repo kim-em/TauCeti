@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import TauCeti.Data.Set.BoolIndicator
 
+set_option doc.verso true
+
 /-!
 # Measurability of Boolean indicators
 -/

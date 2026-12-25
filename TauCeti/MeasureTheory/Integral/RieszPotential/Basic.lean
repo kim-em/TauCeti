@@ -14,116 +14,126 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.SchurTest
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz potentials
 
-Let `E` be a real normed space of finite dimension `n ≥ 1` with an additive Haar measure `μ`, and
-let `ω = μ(B(0, 1))`. The **Riesz kernel** of order `α ∈ (0, n)` is `‖x - y‖ ^ (α - n)`, and the
-Riesz potential of a function is its integral against this kernel. This file proves the two kinds
-of `Lᵖ`-`L^q` estimates for Riesz potentials: the non-sharp ones on a set of finite measure, and
-the Hardy–Littlewood–Sobolev inequality on the whole space, at the exponent `q` forced by scaling.
-The constant there is only shown to exist; its best value is not computed.
+Let $`E` be a real normed space of finite dimension $`n \ge 1` with an additive Haar measure $`\mu`,
+and let $`\omega = \mu(B(0, 1))`. The *Riesz kernel* of order $`\alpha \in (0, n)` is
+$`\|x - y\|^{\alpha - n}`, and the Riesz potential of a function is its integral against this
+kernel. This file proves the two kinds of $`L^p`-$`L^q` estimates for Riesz potentials: the
+non-sharp ones on a set of finite measure, and the Hardy–Littlewood–Sobolev inequality on the whole
+space, at the exponent $`q` forced by scaling. The constant there is only shown to exist; its best
+value is not computed.
 
 ## Riesz potentials on sets of finite measure
 
-Let `Ω ⊆ E` be measurable. For `0 < κ ≤ 1` consider the potential
+Let $`\Omega \subseteq E` be measurable. For $`0 < \kappa \le 1` consider the potential
 
-`V f (x) = ∫_Ω ‖x - y‖ ^ (n (κ - 1)) f(y) dy`,
+$`V f (x) = \int_{\Omega} \|x - y\|^{n (\kappa - 1)} f(y) dy`,
 
-whose kernel is the Riesz kernel of order `n κ`. Its two main estimates are those of
+whose kernel is the Riesz kernel of order $`n \kappa`. Its two main estimates are those of
 Gilbarg–Trudinger, Lemma 7.12, which drive the Sobolev embeddings in the potential-theoretic
 approach:
 
-* the kernel integral `∫_Ω ‖x - y‖ ^ (n (κ - 1)) dy` is at most `κ⁻¹ ω ^ (1 - κ) μ(Ω) ^ κ`,
-  uniformly in `x`;
-* for `1 ≤ p ≤ q < ∞` with `δ = 1/p - 1/q < κ`, the potential maps `Lᵖ(Ω)` to `L^q(Ω)`:
-  `‖V f‖_q ≤ ((1 - δ) / (κ - δ)) ^ (1 - δ) ω ^ (1 - κ) μ(Ω) ^ (κ - δ) ‖f‖_p`.
+* the kernel integral $`\int_{\Omega} \|x - y\|^{n (\kappa - 1)} dy` is at most
+  $`\kappa^{-1} \omega^{1 - \kappa} \mu(\Omega)^{\kappa}`, uniformly in $`x`;
+* for $`1 \le p \le q < \infty` with $`\delta = 1/p - 1/q < \kappa`, the potential maps
+  $`L^p(\Omega)` to $`L^q(\Omega)`:
+  $`\|V f\|_q \le ((1 - \delta) / (\kappa - \delta))^{1 - \delta} \omega^{1 - \kappa} \mu(\Omega)^{\kappa - \delta} \|f\|_p`.
 
 The kernel bound follows from a rearrangement inequality, valid in any metric measure space: a
-radially nonincreasing function of `dist x y` integrates over `Ω` to at most its integral over a
-closed ball about `x` of no smaller measure. The `Lᵖ`-`L^q` bound is then Young's inequality for
-integral kernels (`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq`), applied to the
-kernel raised to the power `r = 1 / (1 - δ)`, which is again a Riesz kernel, of order
-`n (κ - δ) / (1 - δ)`.
+radially nonincreasing function of $`\operatorname{dist}(x, y)` integrates over $`\Omega` to at most
+its integral over a closed ball about $`x` of no smaller measure. The $`L^p`-$`L^q` bound is then
+Young's inequality for integral kernels
+({name}`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq`), applied to the kernel raised to
+the power $`r = 1 / (1 - \delta)`, which is again a Riesz kernel, of order
+$`n (\kappa - \delta) / (1 - \delta)`.
 
-The case `κ = 1/n`, `p = n`, where the kernel is `‖x - y‖ ^ (1 - n)` and the bound holds for
-every finite `q ≥ n` with a constant of order `q ^ (1 - 1/n)`, is the input to the borderline
-Sobolev embedding of `W^{1,n}_0(Ω)`.
+The case $`\kappa = 1/n`, $`p = n`, where the kernel is $`\|x - y\|^{1 - n}` and the bound holds for
+every finite $`q \ge n` with a constant of order $`q^{1 - 1/n}`, is the input to the borderline
+Sobolev embedding of $`W^{1,n}_0(\Omega)`.
 
 ## The Hardy–Littlewood–Sobolev inequality
 
-On the whole space, the **Riesz potential** of order `α` of a function `f` is
+On the whole space, the *Riesz potential* of order $`\alpha` of a function $`f` is
 
-`I_α f (x) = ∫ ‖x - y‖ ^ (α - n) ‖f y‖ dμ(y)`,
+$`I_{\alpha} f(x) = \int \|x - y\|^{\alpha - n} \|f(y)\| \, d\mu(y)`,
 
-the convolution of `‖f‖` with the locally integrable kernel `‖·‖ ^ (α - n)`
-(`TauCeti.rieszPotential`). It is taken in `ℝ≥0∞`, so it is defined for every `f` without any
-integrability hypothesis, and it dominates the potential of `f` itself for vector-valued `f`.
-No normalising constant is included.
+the convolution of $`\|f\|` with the locally integrable kernel $`\|\cdot\|^{\alpha - n}`
+({forward}`TauCeti.rieszPotential`). It is taken in $`\mathbb{R}\ge0\infty`, so it is defined for
+every $`f` without any integrability hypothesis, and it dominates the potential of $`f` itself for
+vector-valued $`f`. No normalising constant is included.
 
-The **Hardy–Littlewood–Sobolev inequality** (`TauCeti.exists_eLpNorm_rieszPotential_le`) says that
-`I_α` is bounded from `Lᵖ` to `L^q` whenever `1 < p` and `1 / q = 1 / p - α / n`:
+The *Hardy–Littlewood–Sobolev inequality* ({forward}`TauCeti.exists_eLpNorm_rieszPotential_le`) says
+that $`I_{\alpha}` is bounded from $`L^p` to $`L^q` whenever $`1 < p` and
+$`1 / q = 1 / p - \alpha / n`:
 
-`‖I_α f‖_q ≤ C ‖f‖_p`,
+$`\|I_{\alpha} f\|_q \le C \|f\|_p`,
 
-with `C` depending only on `μ`, `α` and `p`. Since `q ∈ ℝ≥0` and `0⁻¹ = 0`, the relation also
-admits `q = 0`, the case `α p = n`, and there the bound is degenerate. The exponent-zero seminorm
-`eLpNorm g 0` vanishes when `g` is almost everywhere strongly measurable. If `‖f‖_p < ∞`, then `f`
-is almost everywhere strongly measurable, hence so is `I_α f`, and the left side vanishes. If
-`‖f‖_p = ∞`, the bound is trivial. It has content only for `q ≠ 0`, that is, `α p < n`.
+with $`C` depending only on $`\mu`, $`\alpha` and $`p`. Since $`q \in \mathbb{R}\ge0` and
+$`0^{-1} = 0`, the relation also admits $`q = 0`, the case $`\alpha p = n`, and there the bound is
+degenerate. The exponent-zero seminorm $`\operatorname{eLpNorm}(g, 0)` vanishes when $`g` is almost
+everywhere strongly measurable. If $`\|f\|_p < \infty`, then $`f` is almost everywhere strongly
+measurable, hence so is $`I_{\alpha} f`, and the left side vanishes. If $`\|f\|_p = \infty`, the
+bound is trivial. It has content only for $`q \ne 0`, that is, $`\alpha p < n`.
 
-This is the endpoint `δ = κ` excluded on sets of finite measure above, and the exponent `q` is
-forced by scaling. It is the fractional integration theorem behind the non-endpoint Strichartz
-estimates, where it is applied in the time variable, and behind the Sobolev embedding of the
-Bessel-potential spaces.
+This is the endpoint $`\delta = \kappa` excluded on sets of finite measure above, and the exponent
+$`q` is forced by scaling. It is the fractional integration theorem behind the non-endpoint
+Strichartz estimates, where it is applied in the time variable, and behind the Sobolev embedding of
+the Bessel-potential spaces.
 
-The proof is Hedberg's. Split the integral defining `I_α f (x)` into dyadic shells
-`r ≤ ‖x - y‖ < 2 r` with `r = R 2ᵏ`, `k ∈ ℤ`. On a shell the kernel is at most `r ^ (α - n)`
-and the shell lies in the ball `B(x, 2 r)`. For the shells inside `B(x, R)` the integral of `‖f‖`
-over that ball is at most `μ (B(x, 2 r)) M f (x)`, where `M` is the Hardy–Littlewood maximal
-function. Since `α > 0` these shells sum to at most a multiple of `R ^ α M f (x)`. For the shells
-outside `B(x, R)` Hölder's inequality bounds the same integral by
-`μ (B(x, 2 r)) ^ (1 - 1 / p) ‖f‖_p`. Since `α < n / p` these shells sum to at most a multiple of
-`R ^ (α - n / p) ‖f‖_p`. Choosing the radius `R` that balances the two terms gives **Hedberg's
-inequality** (`TauCeti.exists_rieszPotential_le_mul_maximalFunction_rpow_mul_eLpNorm_rpow`)
+The proof is Hedberg's. Split the integral defining $`I_{\alpha} f (x)` into dyadic shells
+$`r \le \|x - y\| < 2 r` with $`r = R 2^k`, $`k \in \mathbb{Z}`. On a shell the kernel is at most
+$`r^{\alpha - n}` and the shell lies in the ball $`B(x, 2 r)`. For the shells inside $`B(x, R)` the
+integral of $`\|f\|` over that ball is at most $`\mu (B(x, 2 r)) M f (x)`, where $`M` is the
+Hardy–Littlewood maximal function. Since $`\alpha > 0` these shells sum to at most a multiple of
+$`R^{\alpha} M f (x)`. For the shells outside $`B(x, R)` Hölder's inequality bounds the same
+integral by $`\mu (B(x, 2 r))^{1 - 1 / p} \|f\|_p`. Since $`\alpha < n / p` these shells sum to at
+most a multiple of $`R^{\alpha - n / p} \|f\|_p`. Choosing the radius $`R` that balances the two
+terms gives *Hedberg's inequality*
+({forward}`TauCeti.exists_rieszPotential_le_mul_maximalFunction_rpow_mul_eLpNorm_rpow`)
 
-`I_α f (x) ≤ C (M f (x)) ^ (1 - θ) ‖f‖_p ^ θ`, where `θ = α p / n`,
+$`I_{\alpha} f(x) \le C (M f(x))^{1 - \theta} \|f\|_p^{\theta}`, where $`\theta = \alpha p / n`,
 
-valid for `1 ≤ p < n / α`. Since `(1 - θ) q = p`, the strong-type `(p, p)` maximal inequality
-`TauCeti.eLpNorm_maximalFunction_le` turns this pointwise bound into the
-Hardy–Littlewood–Sobolev inequality when `p > 1`. The strong-type bound fails at `p = 1`.
+valid for $`1 \le p < n / \alpha`. Since $`(1 - \theta) q = p`, the strong-type $`(p, p)` maximal
+inequality {name}`TauCeti.eLpNorm_maximalFunction_le` turns this pointwise bound into the
+Hardy–Littlewood–Sobolev inequality when $`p > 1`. The strong-type bound fails at $`p = 1`.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_le_setLIntegral_closedBall_of_antitone`: balls maximise the integrals of
-  radially nonincreasing kernels among sets of no larger measure.
-* `TauCeti.setLIntegral_enorm_sub_rpow_le`: the kernel bound.
-* `TauCeti.setLIntegral_enorm_sub_rpow_le_finrank`: the same bound for the kernel of exponent
-  `1 - n`, in terms of the dimension `n`.
-* `TauCeti.eLpNorm_setLIntegral_enorm_sub_rpow_mul_le`: the `Lᵖ`-`L^q` bound for the potential on
-  a set of finite measure.
-* `TauCeti.rieszPotential`: the Riesz potential `I_α f` of order `α` on the whole space.
-* `TauCeti.rieszPotential_zero`, `TauCeti.rieszPotential_add_le`,
-  `TauCeti.rieszPotential_const_smul`: `I_α` is sublinear.
-* `TauCeti.exists_rieszPotential_le_mul_maximalFunction_rpow_mul_eLpNorm_rpow`: Hedberg's
+* {forward}`TauCeti.setLIntegral_le_setLIntegral_closedBall_of_antitone`: balls maximise the
+  integrals of radially nonincreasing kernels among sets of no larger measure.
+* {forward}`TauCeti.setLIntegral_enorm_sub_rpow_le`: the kernel bound.
+* {forward}`TauCeti.setLIntegral_enorm_sub_rpow_le_finrank`: the same bound for the kernel of
+  exponent $`1 - n`, in terms of the dimension $`n`.
+* {forward}`TauCeti.eLpNorm_setLIntegral_enorm_sub_rpow_mul_le`: the $`L^p`-$`L^q` bound for the
+  potential on a set of finite measure.
+* {forward}`TauCeti.rieszPotential`: the Riesz potential $`I_{\alpha} f` of order $`\alpha` on the
+  whole space.
+* {forward}`TauCeti.rieszPotential_zero`, {forward}`TauCeti.rieszPotential_add_le`,
+  {forward}`TauCeti.rieszPotential_const_smul`: $`I_{\alpha}` is sublinear.
+* {forward}`TauCeti.exists_rieszPotential_le_mul_maximalFunction_rpow_mul_eLpNorm_rpow`: Hedberg's
   inequality.
-* `TauCeti.exists_eLpNorm_rieszPotential_le`: the Hardy–Littlewood–Sobolev inequality.
-* `TauCeti.exists_lintegral_lintegral_mul_enorm_sub_rpow_mul_le`: its bilinear form,
-  `∫∫ a(x) ‖x - y‖ ^ (α - n) b(y) dμ(y) dμ(x) ≤ C ‖a‖_{q'} ‖b‖_p`.
-* `TauCeti.enorm_integral_norm_sub_rpow_smul_le_rieszPotential`,
-  `TauCeti.exists_eLpNorm_integral_norm_sub_rpow_smul_le`: the potential of a vector-valued `f`
-  is dominated by `I_α f`, so it satisfies the Hardy–Littlewood–Sobolev inequality too.
+* {forward}`TauCeti.exists_eLpNorm_rieszPotential_le`: the Hardy–Littlewood–Sobolev inequality.
+* {forward}`TauCeti.exists_lintegral_lintegral_mul_enorm_sub_rpow_mul_le`: its bilinear form,
+  $`\int\int a(x) \|x - y\|^{\alpha - n} b(y) \, d\mu(y) \, d\mu(x) \le C \|a\|_{q'} \|b\|_p`.
+* {forward}`TauCeti.enorm_integral_norm_sub_rpow_smul_le_rieszPotential`,
+  {forward}`TauCeti.exists_eLpNorm_integral_norm_sub_rpow_smul_le`: the potential of a vector-valued
+  $`f` is dominated by $`I_{\alpha} f`, so it satisfies the Hardy–Littlewood–Sobolev inequality too.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.12.
-* L. I. Hedberg, *On certain convolution inequalities*, Proc. Amer. Math. Soc. **36** (1972),
+* L. I. Hedberg, _On certain convolution inequalities_, Proc. Amer. Math. Soc. *36* (1972),
   505–510.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V,
   §1.2, Theorem 1.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Theorem 1.2.3.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Theorem 1.2.3.
 -/
 
 public section
@@ -140,9 +150,10 @@ section Rearrangement
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {μ : Measure X}
 
-/-- **Balls maximise integrals of radially nonincreasing kernels.** If `f` is antitone and the
-measurable set `Ω` has measure at most that of the closed ball `closedBall x R`, then
-`∫_Ω f (dist x y) dy ≤ ∫_{closedBall x R} f (dist x y) dy`. -/
+/-- *Balls maximise integrals of radially nonincreasing kernels.* If {lean}`f` is antitone and the
+measurable set {lean}`Ω` has measure at most that of the closed ball {lean}`closedBall x R`, then
+$`\int_{\Omega} f(\operatorname{dist}(x, y)) \, dy \le \int_{\operatorname{closedBall}(x, R)} f(\operatorname{dist}(x, y)) \, dy`.
+-/
 theorem setLIntegral_le_setLIntegral_closedBall_of_antitone {f : ℝ → ℝ≥0∞} (hf : Antitone f)
     {Ω : Set X} (hΩ : MeasurableSet Ω) (x : X) {R : ℝ}
     (hΩR : μ Ω ≤ μ (closedBall x R)) :
@@ -200,10 +211,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {Ω : Set E}
 
-/-- **The kernel bound for Riesz potentials.** For `0 < κ ≤ 1`, a measurable `Ω` and any pole
-`x`, `∫_Ω ‖x - y‖ ^ (n (κ - 1)) dy ≤ κ⁻¹ ω ^ (1 - κ) μ(Ω) ^ κ`, where `n` is the dimension and
-`ω = μ(B(0, 1))`. Equality holds when `Ω` is a ball about `x` in positive dimension, and
-in dimension zero when `κ = 1`. -/
+/-- *The kernel bound for Riesz potentials.* For $`0 < \kappa \le 1`, a measurable {lean}`Ω` and any
+pole {lean}`x`,
+$`\int_{\Omega} \|x - y\|^{n (\kappa - 1)} dy \le \kappa^{-1} \omega^{1 - \kappa} \mu(\Omega)^{\kappa}`,
+where $`n` is the dimension and $`\omega = \mu(B(0, 1))`. Equality holds when {lean}`Ω` is a ball
+about {lean}`x` in positive dimension, and in dimension zero when $`\kappa = 1`. -/
 theorem setLIntegral_enorm_sub_rpow_le {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ ≤ 1)
     (hΩ : MeasurableSet Ω) (x : E) :
     ∫⁻ y in Ω, ‖x - y‖ₑ ^ ((finrank ℝ E : ℝ) * (κ - 1)) ∂μ ≤
@@ -275,8 +287,9 @@ theorem setLIntegral_enorm_sub_rpow_le {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ ≤ 
       congr 1
       field_simp
 
-/-- Raising `(κ'⁻¹ ω ^ (1 - κ')) m ^ κ'`, `κ' = (κ - δ) / (1 - δ)`, to the power `1 - δ` gives
-`((1 - δ) / (κ - δ)) ^ (1 - δ) ω ^ (1 - κ) m ^ (κ - δ)`. -/
+/-- Raising $`(\kappa'^{-1} \omega^{1 - \kappa'}) m^{\kappa'}`,
+$`\kappa' = (\kappa - \delta) / (1 - \delta)`, to the power $`1 - \delta` gives
+$`((1 - \delta) / (\kappa - \delta))^{1 - \delta} \omega^{1 - \kappa} m^{\kappa - \delta}`. -/
 private theorem ofReal_mul_rpow_rpow_one_sub_eq {κ δ ω : ℝ} {m : ℝ≥0∞} (hω : 0 ≤ ω)
     (hκ : δ ≤ κ) (hδ1 : δ < 1) :
     (ENNReal.ofReal (((κ - δ) / (1 - δ))⁻¹ * ω ^ (1 - (κ - δ) / (1 - δ))) *
@@ -294,14 +307,14 @@ private theorem ofReal_mul_rpow_rpow_one_sub_eq {κ δ ω : ℝ} {m : ℝ≥0∞
       (by linarith),
     Real.mul_rpow (inv_nonneg.2 hq) (Real.rpow_nonneg hω _), ← Real.rpow_mul hω, hexp', inv_div]
 
-/-- **Riesz potentials on sets of finite measure map `Lᵖ` to `L^q`** (Gilbarg–Trudinger,
-Lemma 7.12). Let `1 ≤ p ≤ q < ∞`, let `δ = 1/p - 1/q` and let `δ < κ ≤ 1`. For a measurable
-`Ω` and `f` almost everywhere measurable on `Ω`, the potential
-`V f (x) = ∫_Ω ‖x - y‖ ^ (n (κ - 1)) f(y) dy` satisfies
+/-- *Riesz potentials on sets of finite measure map $`L^p` to $`L^q`* (Gilbarg–Trudinger, Lemma
+7.12). Let $`1 \le p \le q < \infty`, let $`\delta = 1/p - 1/q` and let $`\delta < \kappa \le 1`.
+For a measurable {lean}`Ω` and {lean}`f` almost everywhere measurable on {lean}`Ω`, the potential
+$`V f (x) = \int_{\Omega} \|x - y\|^{n (\kappa - 1)} f(y) dy` satisfies
 
-`‖V f‖_{L^q(Ω)} ≤ ((1 - δ) / (κ - δ)) ^ (1 - δ) ω ^ (1 - κ) μ(Ω) ^ (κ - δ) ‖f‖_{Lᵖ(Ω)}`,
+$`\|V f\|_{L^q(\Omega)} \le ((1 - \delta) / (\kappa - \delta))^{1 - \delta} \omega^{1 - \kappa} \mu(\Omega)^{\kappa - \delta} \|f\|_{L^p(\Omega)}`,
 
-where `n` is the dimension and `ω = μ(B(0, 1))`. -/
+where $`n` is the dimension and $`\omega = \mu(B(0, 1))`. -/
 theorem eLpNorm_setLIntegral_enorm_sub_rpow_mul_le {p q : ℝ≥0} {κ δ : ℝ} (hp : 1 ≤ p)
     (hpq : p ≤ q) (hδ : (p : ℝ)⁻¹ - (q : ℝ)⁻¹ = δ) (hκ : δ < κ) (hκ1 : κ ≤ 1)
     (hΩ : MeasurableSet Ω) {f : E → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict Ω)) :
@@ -362,9 +375,9 @@ theorem eLpNorm_setLIntegral_enorm_sub_rpow_mul_le {p q : ℝ≥0} {κ δ : ℝ}
     _ = _ := by
       rw [ofReal_mul_rpow_rpow_one_sub_eq hω.le hκ.le hδ1, mul_assoc]
 
-/-- The integral of the Riesz kernel `‖y - x‖ ^ (1 - n)` in `x` over a measurable set `A` is at
-most `n μ(B(0, 1)) ^ (1 - 1/n) μ(A) ^ (1/n)`, where `n` is the dimension. In dimension zero both
-sides vanish. -/
+/-- The integral of the Riesz kernel $`\|y - x\|^{1 - n}` in $`x` over a measurable set {lean}`A` is
+at most $`n \mu(B(0, 1))^{1 - 1/n} \mu(A)^{1/n}`, where $`n` is the dimension. In dimension zero
+both sides vanish. -/
 theorem setLIntegral_enorm_sub_rpow_le_finrank {A : Set E} (hA : MeasurableSet A) (y : E) :
     ∫⁻ x in A, ‖y - x‖ₑ ^ (1 - (finrank ℝ E : ℝ)) ∂μ ≤
       ENNReal.ofReal (finrank ℝ E * μ.real (ball 0 1) ^ (1 - (finrank ℝ E : ℝ)⁻¹)) *
@@ -390,12 +403,13 @@ section Definition
 
 variable [ENorm F]
 
-/-- The **Riesz potential** of order `α` of `f` with respect to `μ`, without normalising constant:
-`I_α f (x) = ∫⁻ ‖x - y‖ ^ (α - n) ‖f y‖ dμ(y)`, where `n` is the dimension of `E`.
+/-- The *Riesz potential* of order {lean}`α` of {lean}`f` with respect to {lean}`μ`, without
+normalising constant: $`I_{\alpha} f(x) = \int^{-} \|x - y\|^{\alpha - n} \|f(y)\| \, d\mu(y)`,
+where $`n` is the dimension of {lean}`E`.
 
-It is taken in `ℝ≥0∞`, so it is defined for every `f`, taking the value `∞` where the integral
-diverges. It is meant for `0 < α < n`, where the kernel `‖·‖ ^ (α - n)` is locally integrable
-for a Haar measure. -/
+It is taken in $`\mathbb{R}\ge0\infty`, so it is defined for every {lean}`f`, taking the value
+$`\infty` where the integral diverges. It is meant for $`0 < \alpha < n`, where the kernel
+$`\|\cdot\|^{\alpha - n}` is locally integrable for a Haar measure. -/
 noncomputable def rieszPotential (μ : Measure E) (α : ℝ) (f : E → F) (x : E) : ℝ≥0∞ :=
   ∫⁻ y, ‖x - y‖ₑ ^ (α - finrank ℝ E) * ‖f y‖ₑ ∂μ
 
@@ -404,7 +418,7 @@ variable {μ : Measure E} {α : ℝ} {f : E → F} {x : E}
 theorem rieszPotential_def (μ : Measure E) (α : ℝ) (f : E → F) (x : E) :
     rieszPotential μ α f x = ∫⁻ y, ‖x - y‖ₑ ^ (α - finrank ℝ E) * ‖f y‖ₑ ∂μ := (rfl)
 
-/-- If `‖f‖ₑ ≤ ‖g‖ₑ` almost everywhere, then `I_α f ≤ I_α g`. -/
+/-- If $`\|f\|_e \le \|g\|_e` almost everywhere, then $`I_{\alpha} f \le I_{\alpha} g`. -/
 theorem rieszPotential_mono_ae {F' : Type*} [ENorm F'] {g : E → F'}
     (h : ∀ᵐ y ∂μ, ‖f y‖ₑ ≤ ‖g y‖ₑ) : rieszPotential μ α f x ≤ rieszPotential μ α g x :=
   lintegral_mono_ae (h.mono fun _ hy => mul_le_mul_right hy _)
@@ -421,7 +435,8 @@ theorem rieszPotential_enorm (μ : Measure E) (α : ℝ) (f : E → F) :
     rieszPotential μ α (fun y => ‖f y‖ₑ) = rieszPotential μ α f :=
   funext fun _ => rieszPotential_congr_ae (.of_forall fun _ => by simp)
 
-/-- The Riesz potential is positively homogeneous: scaling `f` by `c` scales `I_α f` by `‖c‖ₑ`. -/
+/-- The Riesz potential is positively homogeneous: scaling {lean}`f` by {lean}`c` scales
+$`I_{\alpha} f` by {lean}`‖c‖ₑ`. -/
 @[simp]
 theorem rieszPotential_const_smul {𝕜 : Type*} [NNNorm 𝕜] [SMul 𝕜 F] [ENormSMulClass 𝕜 F]
     (μ : Measure E) (α : ℝ) (c : 𝕜) (f : E → F) (x : E) :
@@ -469,8 +484,8 @@ end Sublinear
 variable [BorelSpace E] [TopologicalSpace F] [ContinuousENorm F] {μ : Measure E} {α : ℝ}
   {f : E → F} {x : E}
 
-/-- On the dyadic shell `r ≤ ‖x - y‖ < 2 r` the kernel `‖x - y‖ ^ (α - n)` is at most
-`r ^ (α - n)`, and the shell lies in the ball `B(x, 2 r)`. -/
+/-- On the dyadic shell $`r \le \|x - y\| < 2 r` the kernel $`\|x - y\|^{\alpha - n}` is at most
+$`r^{\alpha - n}`, and the shell lies in the ball $`B(x, 2 r)`. -/
 private theorem setLIntegral_shell_le (hα : α ≤ finrank ℝ E) {r : ℝ} (hr : 0 < r) :
     ∫⁻ y in ball x (2 * r) \ ball x r, ‖x - y‖ₑ ^ (α - finrank ℝ E) * ‖f y‖ₑ ∂μ ≤
       ENNReal.ofReal (r ^ (α - finrank ℝ E)) * ∫⁻ y in ball x (2 * r), ‖f y‖ₑ ∂μ := by
@@ -499,9 +514,9 @@ theorem aemeasurable_rieszPotential [FiniteDimensional ℝ E] [SFinite μ]
   rw [funext (rieszPotential_def μ α f)]
   exact (hk.aemeasurable.mul hf.comp_snd).lintegral_prod_right'
 
-/-- **The dyadic shell decomposition** of the Riesz potential: for every radius `R > 0`,
-`I_α f (x)` is at most the sum over `k ∈ ℤ` of `(R 2ᵏ) ^ (α - n)` times the integral of `‖f‖`
-over the ball `B(x, 2 R 2ᵏ)`. -/
+/-- *The dyadic shell decomposition* of the Riesz potential: for every radius $`R > 0`,
+$`I_{\alpha} f (x)` is at most the sum over $`k \in \mathbb{Z}` of $`(R 2^k)^{\alpha - n}` times the
+integral of $`\|f\|` over the ball $`B(x, 2 R 2^k)`. -/
 private theorem rieszPotential_le_tsum [Nontrivial E] [FiniteDimensional ℝ E]
     [μ.IsAddHaarMeasure] (hα : α ≤ finrank ℝ E) {R : ℝ} (hR : 0 < R) :
     rieszPotential μ α f x ≤ ∑' k : ℤ, ENNReal.ofReal ((R * 2 ^ k) ^ (α - finrank ℝ E)) *
@@ -522,7 +537,7 @@ private theorem rieszPotential_le_tsum [Nontrivial E] [FiniteDimensional ℝ E]
         lintegral_iUnion_le _ _
     _ ≤ _ := tsum_le_tsum fun k => setLIntegral_shell_le hα (by positivity)
 
-/-- If every ball integral of `‖f‖` around `x` vanishes, so does `I_α f (x)`. -/
+/-- If every ball integral of $`\|f\|` around {lean}`x` vanishes, so does $`I_{\alpha} f (x)`. -/
 private theorem rieszPotential_eq_zero_of_forall_setLIntegral_ball [Nontrivial E]
     [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] (hα : α ≤ finrank ℝ E)
     (h : ∀ r > 0, ∫⁻ y in ball x r, ‖f y‖ₑ ∂μ = 0) : rieszPotential μ α f x = 0 := by
@@ -530,8 +545,8 @@ private theorem rieszPotential_eq_zero_of_forall_setLIntegral_ball [Nontrivial E
   refine (tsum_eq_zero_iff.2 fun k => ?_).le
   rw [h _ (by positivity), mul_zero]
 
-/-- The shells inside `B(x, R)`: a shell of radius `r` contributes at most a multiple of
-`r ^ α M f (x)`. -/
+/-- The shells inside $`B(x, R)`: a shell of radius {lean}`r` contributes at most a multiple of
+$`r^{\alpha} M f (x)`. -/
 private theorem ofReal_rpow_mul_setLIntegral_ball_le_maximalFunction [Nontrivial E]
     [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {r : ℝ} (hr : 0 < r) :
     ENNReal.ofReal (r ^ (α - finrank ℝ E)) * ∫⁻ y in ball x (2 * r), ‖f y‖ₑ ∂μ ≤
@@ -547,8 +562,8 @@ private theorem ofReal_rpow_mul_setLIntegral_ball_le_maximalFunction [Nontrivial
         congr 3
         field_simp
 
-/-- The shells outside `B(x, R)`: by Hölder's inequality a shell of radius `r` contributes at most
-a multiple of `r ^ (α - n / p) ‖f‖_p`. -/
+/-- The shells outside $`B(x, R)`: by Hölder's inequality a shell of radius {lean}`r` contributes at
+most a multiple of $`r^{\alpha - n / p} \|f\|_p`. -/
 private theorem ofReal_rpow_mul_setLIntegral_ball_le_eLpNorm [Nontrivial E]
     [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] (hf : AEStronglyMeasurable f μ) {p : ℝ≥0}
     (hp : 1 ≤ p) {r : ℝ} (hr : 0 < r) :
@@ -581,21 +596,21 @@ private theorem ofReal_rpow_mul_setLIntegral_ball_le_eLpNorm [Nontrivial E]
         rw [← hreal, ENNReal.ofReal_mul (by positivity)]
         ring
 
-/-- The constant in front of `R ^ α M f (x)` in Hedberg's splitting: the sum of the shells inside
-`B(x, R)`, a geometric series of ratio `2 ^ (-α)`. -/
+/-- The constant in front of $`R^{\alpha} M f (x)` in Hedberg's splitting: the sum of the shells
+inside $`B(x, R)`, a geometric series of ratio $`2^{-\alpha}`. -/
 private noncomputable def hedbergNearConst (μ : Measure E) (α : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (2 ^ finrank ℝ E) * μ (ball 0 1) *
     (ENNReal.ofReal (2 ^ α)⁻¹ * (1 - ENNReal.ofReal (2 ^ α)⁻¹)⁻¹)
 
-/-- The constant in front of `R ^ (α - n / p) ‖f‖_p` in Hedberg's splitting: the sum of the shells
-outside `B(x, R)`, a geometric series of ratio `2 ^ (α - n / p)`. -/
+/-- The constant in front of $`R^{\alpha - n / p} \|f\|_p` in Hedberg's splitting: the sum of the
+shells outside $`B(x, R)`, a geometric series of ratio $`2^{\alpha - n / p}`. -/
 private noncomputable def hedbergFarConst (μ : Measure E) (α : ℝ) (p : ℝ≥0) : ℝ≥0∞ :=
   ENNReal.ofReal (2 ^ ((finrank ℝ E : ℝ) * (1 - 1 / p))) * μ (ball 0 1) ^ (1 - 1 / (p : ℝ)) *
     (1 - ENNReal.ofReal (2 ^ (α - finrank ℝ E / p)))⁻¹
 
-/-- **Hedberg's splitting**: for every radius `R > 0`, the shells inside `B(x, R)` contribute at
-most a multiple of `R ^ α M f (x)` and those outside at most a multiple of
-`R ^ (α - n / p) ‖f‖_p`. -/
+/-- *Hedberg's splitting*: for every radius $`R > 0`, the shells inside $`B(x, R)` contribute at
+most a multiple of $`R^{\alpha} M f (x)` and those outside at most a multiple of
+$`R^{\alpha - n / p} \|f\|_p`. -/
 private theorem rieszPotential_le_add [Nontrivial E] [FiniteDimensional ℝ E]
     [μ.IsAddHaarMeasure] (hα : α ≤ finrank ℝ E) (hf : AEStronglyMeasurable f μ) {p : ℝ≥0}
     (hp : 1 ≤ p) {R : ℝ} (hR : 0 < R) :
@@ -764,12 +779,12 @@ private theorem rieszPotential_le_hedbergConst [FiniteDimensional ℝ E] [μ.IsA
           hedbergConst]
         ring
 
-/-- **Hedberg's inequality**: for `0 < α`, `1 ≤ p` and `α p < n`, the Riesz potential is controlled
-pointwise by the Hardy–Littlewood maximal function and the `Lᵖ` norm,
+/-- *Hedberg's inequality*: for $`0 < \alpha`, $`1 \le p` and $`\alpha p < n`, the Riesz potential
+is controlled pointwise by the Hardy–Littlewood maximal function and the $`L^p` norm,
 
-`I_α f (x) ≤ C (M f (x)) ^ (1 - θ) ‖f‖_p ^ θ`, where `θ = α p / n`,
+$`I_{\alpha} f(x) \le C (M f(x))^{1 - \theta} \|f\|_p^{\theta}`, where $`\theta = \alpha p / n`,
 
-with `C` depending only on `μ`, `α` and `p`. -/
+with $`C` depending only on {lean}`μ`, {lean}`α` and {lean}`p`. -/
 theorem exists_rieszPotential_le_mul_maximalFunction_rpow_mul_eLpNorm_rpow
     [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (hα : 0 < α) {p : ℝ≥0} (hp : 1 ≤ p)
     (hαp : α * p < finrank ℝ E) :
@@ -780,8 +795,8 @@ theorem exists_rieszPotential_le_mul_maximalFunction_rpow_mul_eLpNorm_rpow
   rw [ENNReal.coe_toNNReal (hedbergConst_ne_top hα hp hαp)]
   exact rieszPotential_le_hedbergConst hα hp hαp f x
 
-/-- The Hardy–Littlewood–Sobolev inequality at a single function `f`, for `n > 0`, given a
-constant `K` for the strong-type `(p, p)` maximal inequality at `f`. -/
+/-- The Hardy–Littlewood–Sobolev inequality at a single function {lean}`f`, for $`n > 0`, given a
+constant {lean}`K` for the strong-type $`(p, p)` maximal inequality at {lean}`f`. -/
 private theorem eLpNorm_rieszPotential_le_mul [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure]
     (hα : 0 < α) {p q : ℝ≥0} (hp : 1 ≤ p) (hαp : α * p < finrank ℝ E)
     (hqp : (q : ℝ≥0∞) * ENNReal.ofReal (1 - α * p / finrank ℝ E) = p) (hq : q ≠ 0) {f : E → F}
@@ -815,17 +830,17 @@ private theorem eLpNorm_rieszPotential_le_mul [FiniteDimensional ℝ E] [μ.IsAd
     _ = C₀ * K ^ (1 - θ) * N := by
         rw [ENNReal.rpow_mul_rpow_one_sub _ hθ₀.le (by linarith)]
 
-/-- **The Hardy–Littlewood–Sobolev inequality**: for `0 < α`, `1 < p` and
-`1 / q = 1 / p - α / n`, the Riesz potential is bounded from `Lᵖ` to `L^q`,
+/-- *The Hardy–Littlewood–Sobolev inequality*: for $`0 < \alpha`, $`1 < p` and
+$`1 / q = 1 / p - \alpha / n`, the Riesz potential is bounded from $`L^p` to $`L^q`,
 
-`‖I_α f‖_q ≤ C ‖f‖_p`,
+$`\|I_{\alpha} f\|_q \le C \|f\|_p`,
 
-with `C` depending only on `μ`, `α` and `p`.
+with $`C` depending only on {lean}`μ`, {lean}`α` and {lean}`p`.
 
-The bound has content only for `q ≠ 0`, equivalently `α p < n`. The hypothesis also admits
-`q = 0` (the case `α p = n`, since `0⁻¹ = 0`), where the bound is degenerate: it is trivial when
-`‖f‖_p = ∞`, and otherwise `f`, hence `I_α f`, is almost everywhere strongly measurable, so
-`eLpNorm (I_α f) 0 = 0`. -/
+The bound has content only for $`q \ne 0`, equivalently $`\alpha p < n`. The hypothesis also admits
+$`q = 0` (the case $`\alpha p = n`, since $`0^{-1} = 0`), where the bound is degenerate: it is
+trivial when $`\|f\|_p = \infty`, and otherwise $`f`, hence $`I_{\alpha} f`, is almost everywhere
+strongly measurable, so $`\operatorname{eLpNorm}(I_{\alpha}(f), 0) = 0`. -/
 theorem exists_eLpNorm_rieszPotential_le [FiniteDimensional ℝ E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (hα : 0 < α) {p q : ℝ≥0} (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - α / finrank ℝ E) :
@@ -886,14 +901,15 @@ theorem exists_eLpNorm_rieszPotential_le [FiniteDimensional ℝ E] (μ : Measure
   have hf := aestronglyMeasurable_of_eLpNorm_ne_top hN
   exact eLpNorm_rieszPotential_le_mul hα hp.le hαp hqp hq hf (hK₁ f hf.eNorm)
 
-/-- **The bilinear Hardy–Littlewood–Sobolev inequality.** For `0 < α`, `1 < p`,
-`1 / q = 1 / p - α / n` and `q'` the Hölder conjugate of `q`, there is `C`, depending only on `μ`,
-`α` and `p`, such that for almost everywhere measurable `a, b : E → ℝ≥0∞`,
+/-- *The bilinear Hardy–Littlewood–Sobolev inequality.* For $`0 < \alpha`, $`1 < p`,
+$`1 / q = 1 / p - \alpha / n` and {lean}`q'` the Hölder conjugate of {lean}`q`, there is $`C`,
+depending only on {lean}`μ`, {lean}`α` and {lean}`p`, such that for almost everywhere measurable
+$`a, b : E \to \mathbb{R}\ge0\infty`,
 
-`∫∫ a(x) ‖x - y‖ ^ (α - n) b(y) dμ(y) dμ(x) ≤ C ‖a‖_{q'} ‖b‖_p`.
+$`\int\int a(x) \|x - y\|^{\alpha - n} b(y) \, d\mu(y) \, d\mu(x) \le C \|a\|_{q'} \|b\|_p`.
 
-The integral over `y` is `a(x) I_α b (x)`, so this is Hölder's inequality followed by the
-Hardy–Littlewood–Sobolev inequality `TauCeti.exists_eLpNorm_rieszPotential_le`. -/
+The integral over $`y` is $`a(x) I_{\alpha} b (x)`, so this is Hölder's inequality followed by the
+Hardy–Littlewood–Sobolev inequality {name}`TauCeti.exists_eLpNorm_rieszPotential_le`. -/
 theorem exists_lintegral_lintegral_mul_enorm_sub_rpow_mul_le [FiniteDimensional ℝ E]
     (μ : Measure E) [μ.IsAddHaarMeasure] (hα : 0 < α) {p q q' : ℝ≥0} (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - α / finrank ℝ E) (hq : q'.HolderConjugate q) :
@@ -930,8 +946,8 @@ section VectorValued
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 omit [BorelSpace E] in
-/-- The Riesz potential of `f` dominates the Bochner integral of `f` against the Riesz kernel,
-for `f` with values in a real normed space. -/
+/-- The Riesz potential of {lean}`f` dominates the Bochner integral of {lean}`f` against the Riesz
+kernel, for {lean}`f` with values in a real normed space. -/
 theorem enorm_integral_norm_sub_rpow_smul_le_rieszPotential (μ : Measure E) (α : ℝ) (f : E → G)
     (x : E) : ‖∫ y, ‖x - y‖ ^ (α - finrank ℝ E) • f y ∂μ‖ₑ ≤ rieszPotential μ α f x := by
   rw [rieszPotential_def]
@@ -949,10 +965,11 @@ theorem enorm_integral_norm_sub_rpow_smul_le_rieszPotential (μ : Measure E) (α
         ENNReal.ofReal_rpow_of_pos h]
   · exact (Real.eNorm_rpow_of_nonneg (norm_nonneg _) hγ).le
 
-/-- **The Hardy–Littlewood–Sobolev inequality** for the Bochner integral
-`∫ ‖x - y‖ ^ (α - n) • f y dμ(y)` of a function with values in a real normed space: for `0 < α`,
-`1 < p` and `1 / q = 1 / p - α / n`, there is `C`, depending only on `μ`, `α` and `p`, with
-`‖∫ ‖· - y‖ ^ (α - n) • f y dμ(y)‖_q ≤ C ‖f‖_p`. -/
+/-- *The Hardy–Littlewood–Sobolev inequality* for the Bochner integral
+$`\int \|x - y\|^{\alpha - n} \cdot f(y) \, d\mu(y)` of a function with values in a real normed
+space: for $`0 < \alpha`, $`1 < p` and $`1 / q = 1 / p - \alpha / n`, there is $`C`, depending only
+on {lean}`μ`, {lean}`α` and {lean}`p`, with
+$`\left\| \int \|\cdot - y\|^{\alpha - n} \cdot f(y) \, d\mu(y) \right\|_q \le C \|f\|_p`. -/
 theorem exists_eLpNorm_integral_norm_sub_rpow_smul_le [FiniteDimensional ℝ E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (hα : 0 < α) {p q : ℝ≥0} (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - α / finrank ℝ E) :

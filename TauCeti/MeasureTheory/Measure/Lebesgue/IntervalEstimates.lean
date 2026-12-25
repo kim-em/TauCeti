@@ -8,18 +8,22 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Pseudo.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume estimates on real intervals
 
-A set of volume greater than `ENNReal.ofReal (2 * d * r)` contains `d + 1` points
-at pairwise distance at least `r`. Bisection extends a volume estimate from short
-subintervals to the starting interval. A positive lower bound on length at
-each point suffices for `volume_inter_Icc_le_of_local_bisection`.
-The lemma `exists_pos_le_sub_of_continuousAt_of_lt` gives this lower bound
-when a continuous function must reach a threshold on the interval.
-By `exists_le_of_volume_lt`, a subinterval
-of greater volume than the sublevel set contains a point at or above the threshold.
+A set of volume greater than {forward_lean}`ENNReal.ofReal (2 * d * r)` contains $`d + 1` points at
+pairwise distance at least $`r`. Bisection extends a volume estimate from short subintervals to the
+starting interval. A positive lower bound on length at each point suffices for
+{forward (full := TauCeti.volume_inter_Icc_le_of_local_bisection)}`volume_inter_Icc_le_of_local_bisection`.
+The lemma
+{forward (full := TauCeti.exists_pos_le_sub_of_continuousAt_of_lt)}`exists_pos_le_sub_of_continuousAt_of_lt`
+gives this lower bound when a continuous function must reach a threshold on the interval. By
+{forward (full := TauCeti.exists_le_of_volume_lt)}`exists_le_of_volume_lt`, a subinterval of greater
+volume than the sublevel set contains a point at or above the threshold.
 -/
 
 public section
@@ -66,8 +70,8 @@ private theorem separated_of_pos (hr : 0 < r)
     rw [abs_sub_comm]
     exact hdist y hy
 
-/-- If `volume s > d * (2 * r)`, then `s` contains `d + 1` points at pairwise distance
-at least `r`. -/
+/-- If $`\operatorname{volume}(s) > d \cdot (2 \cdot r)`, then {lean}`s` contains $`d + 1` points at
+pairwise distance at least {lean}`r`. -/
 theorem exists_separated_finset
     (h : ENNReal.ofReal (d * (2 * r)) < volume s) :
     ∃ S : Finset ℝ, S.card = d + 1 ∧ (∀ x ∈ S, x ∈ s) ∧
@@ -88,10 +92,10 @@ private theorem ofReal_mul_sub_add {a b c ε : ℝ} (hac : a ≤ c) (hcb : c ≤
     ← ENNReal.ofReal_add hl hr, sub_add_sub_cancel',
     ENNReal.ofReal_mul' (sub_nonneg.mpr (hac.trans hcb))]
 
-/-- A bisection argument for a set `K`. For each admissible interval, either
+/-- A bisection argument for a set {lean}`K`. For each admissible interval, either
 the estimate holds or both halves are admissible. Sufficiently short
-admissible intervals miss `K`. Then `P a b` implies
-`volume (K ∩ Icc a b) ≤ ENNReal.ofReal (ε * (b - a))`. -/
+admissible intervals miss {lean}`K`. Then {lean}`P a b` implies
+{lean}`volume (K ∩ Icc a b) ≤ ENNReal.ofReal (ε * (b - a))`. -/
 theorem volume_inter_Icc_le_of_bisection (K : Set ℝ) (P : ℝ → ℝ → Prop)
     {η : ℝ} (hη : 0 < η)
     (hshort : ∀ a b, a < b → P a b → b - a < η → K ∩ Icc a b = ∅)
@@ -133,8 +137,9 @@ theorem volume_inter_Icc_le_of_bisection (K : Set ℝ) (P : ℝ → ℝ → Prop
     apply ((measure_union_le _ _).trans (add_le_add h₁ h₂)).trans
     exact (ofReal_mul_sub_add hac.le hcb.le).le
 
-/-- If `f` is continuous at `t` and `f t < r`, every interval that contains `t`
-and a point where `f` reaches `r` has length at least some fixed `η > 0`. -/
+/-- If {lean}`f` is continuous at {lean}`t` and {lean}`f t < r`, every interval that contains
+{lean}`t` and a point where {lean}`f` reaches {lean}`r` has length at least some fixed $`\eta > 0`.
+-/
 theorem exists_pos_le_sub_of_continuousAt_of_lt {f : ℝ → ℝ} {t r : ℝ}
     (hc : ContinuousAt f t) (ht : f t < r) :
     ∃ η : ℝ, 0 < η ∧ ∀ c d : ℝ, t ∈ Icc c d → (∃ u ∈ Icc c d, r ≤ f u) → η ≤ d - c := by
@@ -144,9 +149,9 @@ theorem exists_pos_le_sub_of_continuousAt_of_lt {f : ℝ → ℝ} {t r : ℝ}
   by_contra! hlen
   exact hu'.not_gt (hball (Metric.mem_ball.mpr ((Real.dist_le_of_mem_Icc hu ht').trans_lt hlen)))
 
-/-- Suppose admissible intervals through each point of `K` have a positive local
-lower bound on length. If both halves of every admissible interval with excess
-volume are admissible, `K` occupies at most a fraction `ε` of each admissible interval. -/
+/-- Suppose admissible intervals through each point of {lean}`K` have a positive local lower bound
+on length. If both halves of every admissible interval with excess volume are admissible, {lean}`K`
+occupies at most a fraction {lean}`ε` of each admissible interval. -/
 theorem volume_inter_Icc_le_of_local_bisection (K : Set ℝ) (P : ℝ → ℝ → Prop)
     (hlocal : ∀ t ∈ K, ∃ η : ℝ, 0 < η ∧
       ∀ c d, c < d → P c d → t ∈ Icc c d → η ≤ d - c)
@@ -176,7 +181,7 @@ theorem volume_inter_Icc_le_of_local_bisection (K : Set ℝ) (P : ℝ → ℝ �
   intro c d hcd hP hv
   exact hstep c d hcd hP (hv.trans_le (measure_mono fun _ ht ↦ ⟨ht.1.1, ht.2⟩))
 
-/-- A function reaches `r` on each subinterval of greater volume than its sublevel set. -/
+/-- A function reaches {lean}`r` on each subinterval of greater volume than its sublevel set. -/
 theorem exists_le_of_volume_lt {f : ℝ → ℝ} {c d : ℝ}
     (hv : volume {t ∈ Icc a b | f t < r} < ENNReal.ofReal (d - c))
     (hsub : Icc c d ⊆ Icc a b) : ∃ t ∈ Icc c d, r ≤ f t := by

@@ -10,46 +10,56 @@ public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
 public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contiguity of families of measures
 
-For measures `P i`, `Q i` on measurable spaces `Ω i` indexed by `i : ι` and a filter `l` on
-`ι`, the family `Q` is *contiguous* with respect to `P` along `l` (Le Cam's `Q ◁ P`) when every
-family of measurable sets `A i` with `P i (A i) → 0` along `l` also has `Q i (A i) → 0`. The
-masses are compared through `Measure.real`, so the notion is meant for finite measures; the
-sample spaces may vary with `i`, as they do for the laws of samples of growing size.
+For measures $`P(i)`, $`Q(i)` on measurable spaces $`\Omega i` indexed by $`i : \iota` and a filter
+$`l` on $`\iota`, the family $`Q` is _contiguous_ with respect to $`P` along $`l` (Le Cam's
+$`Q \triangleleft P`) when every family of measurable sets $`A(i)` with $`P(i)(A(i)) \to 0` along
+$`l` also has $`Q(i)(A(i)) \to 0`. The masses are compared through
+{name (full := MeasureTheory.Measure.real)}`Measure.real`, so the notion is meant for finite
+measures; the sample spaces may vary with $`i`, as they do for the laws of samples of growing size.
 
 Contiguity is reflexive and transitive, and it holds in both directions when the total variation
-distance between `P i` and `Q i` tends to zero. Under contiguity, convergence in `P`-probability
-to a constant implies convergence in `Q`-probability; no measurability of the random elements is
-needed. Finally, if every `Q i` is absolutely continuous with respect to `P i` and the likelihood
-ratios `dQ i / dP i` are uniformly integrable, in the sense that the mass `Q i` puts where
-`dQ i / dP i > C` is small uniformly in `i` for large `C`, then `Q` is contiguous with respect to
-`P`. This is a sufficient condition for Le Cam's first lemma (cf. van der Vaart, Lemma 6.4):
-uniform integrability of the likelihood ratios gives its condition (iii), hence (i). The proof is
-the bound `Q i (A) ≤ C · P i (A) + Q i {dQ i / dP i > C}`.
+distance between $`P(i)` and $`Q(i)` tends to zero. Under contiguity, convergence in
+$`P`-probability to a constant implies convergence in $`Q`-probability; no measurability of the
+random elements is needed. Finally, if every $`Q(i)` is absolutely continuous with respect to
+$`P(i)` and the likelihood ratios $`\operatorname{dQ}(i) / \operatorname{dP}(i)` are uniformly
+integrable, in the sense that the mass $`Q(i)` puts where
+$`\operatorname{dQ}(i) / \operatorname{dP}(i) > C` is small uniformly in $`i` for large $`C`, then
+$`Q` is contiguous with respect to $`P`. This is a sufficient condition for Le Cam's first lemma
+(cf. van der Vaart, Lemma 6.4): uniform integrability of the likelihood ratios gives its condition
+(iii), hence (i). The proof is the bound
+$`Q(i)(A) \le C \cdot P(i)(A) + Q(i)\{\operatorname{dQ}(i) / \operatorname{dP}(i) > C\}`.
 
 ## Main definitions
 
-* `TauCeti.IsContiguous l P Q`: `Q` is contiguous with respect to `P` along `l`.
+* {forward (full := TauCeti.IsContiguous)}`TauCeti.IsContiguous` applied to $`l`, $`P` and $`Q`:
+  $`Q` is contiguous with respect to $`P` along $`l`.
 
 ## Main results
 
-* `TauCeti.IsContiguous.refl`, `TauCeti.IsContiguous.trans`: contiguity is a preorder.
-* `TauCeti.isContiguous_of_tendsto_tvDist`: `tvDist (P i) (Q i) → 0` gives contiguity.
-* `TauCeti.IsContiguous.tendstoInProbability`: contiguity transfers convergence in probability
-  to a constant from `P` to `Q`.
-* `TauCeti.isContiguous_of_absolutelyContinuous_of_uniformlyIntegrable`: absolute continuity
-  with uniformly integrable likelihood ratios gives contiguity.
+* {forward}`TauCeti.IsContiguous.refl`, {forward}`TauCeti.IsContiguous.trans`: contiguity is a
+  preorder.
+* {forward}`TauCeti.isContiguous_of_tendsto_tvDist`: $`\operatorname{tvDist}(P(i), Q(i)) \to 0`
+  gives contiguity.
+* {forward}`TauCeti.IsContiguous.tendstoInProbability`: contiguity transfers convergence in
+  probability to a constant from $`P` to $`Q`.
+* {forward}`TauCeti.isContiguous_of_absolutelyContinuous_of_uniformlyIntegrable`: absolute
+  continuity with uniformly integrable likelihood ratios gives contiguity.
 
-The definition adapts the fixed-space, sequential `IsContiguous` of B. Braams, `lean-CKSD`, file
-`CKSD/Asymptotics/Basic.lean`, <https://github.com/bjbraams/lean-CKSD>, to varying spaces and an
-arbitrary filter.
+The definition adapts the fixed-space, sequential
+{forward (full := TauCeti.IsContiguous)}`IsContiguous` of B. Braams,
+[bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD), file CKSD/Asymptotics/Basic.lean,
+{url}`https://github.com/bjbraams/lean-CKSD`, to varying spaces and an arbitrary filter.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §6.2,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §6.2,
   Definition 6.3 and Lemma 6.4, pp. 87–88.
 -/
 
@@ -60,9 +70,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- Contiguity of `Q` with respect to `P` along the filter `l`, on varying sample spaces: every
-family of measurable sets `A i` with `P i (A i) → 0` along `l` has `Q i (A i) → 0`. The masses
-are the real masses `Measure.real`. -/
+/-- Contiguity of {lean}`Q` with respect to {lean}`P` along the filter {lean}`l`, on varying sample
+spaces: every family of measurable sets $`A(i)` with $`P(i)(A(i)) \to 0` along {lean}`l` has
+$`Q(i)(A(i)) \to 0`. The masses are the real masses {name}`Measure.real`. -/
 def IsContiguous {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)] (l : Filter ι)
     (P Q : (i : ι) → Measure (Ω i)) : Prop :=
   ∀ A : (i : ι) → Set (Ω i), (∀ i, MeasurableSet (A i)) →
@@ -71,7 +81,7 @@ def IsContiguous {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)
 variable {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)] {l : Filter ι}
   {P Q R : (i : ι) → Measure (Ω i)}
 
-/-- The defining property of `IsContiguous`. -/
+/-- The defining property of {name}`IsContiguous`. -/
 theorem isContiguous_iff :
     IsContiguous l P Q ↔ ∀ A : (i : ι) → Set (Ω i), (∀ i, MeasurableSet (A i)) →
       Tendsto (fun i ↦ (P i).real (A i)) l (𝓝 0) →
@@ -84,14 +94,15 @@ variable (l P) in
 theorem IsContiguous.refl : IsContiguous l P P :=
   fun _ _ h ↦ h
 
-/-- Contiguity is transitive: `R ◁ Q` and `Q ◁ P` give `R ◁ P`. -/
+/-- Contiguity is transitive: {lean}`IsContiguous l Q R` (that is, $`R \triangleleft Q`) and
+$`Q \triangleleft P` give {lean}`IsContiguous l P R` (that is, $`R \triangleleft P`). -/
 theorem IsContiguous.trans (hPQ : IsContiguous l P Q) (hQR : IsContiguous l Q R) :
     IsContiguous l P R :=
   fun A hA h ↦ hQR A hA (hPQ A hA h)
 
-/-- If the total variation distance between finite measures `P i` and `Q i` tends to zero along
-`l`, then `Q` is contiguous with respect to `P` (and, by symmetry of the hypothesis, `P` with
-respect to `Q`). -/
+/-- If the total variation distance between finite measures $`P(i)` and $`Q(i)` tends to zero along
+{lean}`l`, then {lean}`Q` is contiguous with respect to {lean}`P` (and, by symmetry of the
+hypothesis, {lean}`P` with respect to {lean}`Q`). -/
 theorem isContiguous_of_tendsto_tvDist [∀ i, IsFiniteMeasure (P i)]
     [∀ i, IsFiniteMeasure (Q i)] (h : Tendsto (fun i ↦ tvDist (P i) (Q i)) l (𝓝 0)) :
     IsContiguous l P Q := by
@@ -102,9 +113,10 @@ theorem isContiguous_of_tendsto_tvDist [∀ i, IsFiniteMeasure (P i)]
       exact abs_measureReal_sub_le_tvDist (hA i)) h
   simpa using hdiff.add hP
 
-/-- **Contiguity transfers convergence in probability.** If `Q` is contiguous with respect to
-`P` along `l`, the measures `Q i` are finite, and `X i` converges to `c` in `P`-probability, then
-`X i` converges to `c` in `Q`-probability. The random elements need not be measurable. -/
+/-- *Contiguity transfers convergence in probability.* If {lean}`Q` is contiguous with respect to
+{lean}`P` along {lean}`l`, the measures $`Q(i)` are finite, and $`X(i)` converges to {lean}`c` in
+{lean}`P`-probability, then $`X(i)` converges to {lean}`c` in {lean}`Q`-probability. The random
+elements need not be measurable. -/
 theorem IsContiguous.tendstoInProbability [∀ i, IsFiniteMeasure (Q i)]
     (h : IsContiguous l P Q) {E : Type*} [Dist E] {X : ∀ i, Ω i → E} {c : E}
     (hX : TendstoInProbability P X l c) : TendstoInProbability Q X l c := by
@@ -122,11 +134,12 @@ theorem IsContiguous.tendstoInProbability [∀ i, IsFiniteMeasure (Q i)]
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hQ (fun _ ↦ bot_le)
     fun i ↦ measure_mono (subset_toMeasurable _ _)
 
-/-- **Contiguity from uniformly integrable likelihood ratios**, a sufficient condition from Le
-Cam's first lemma (cf. van der Vaart, Lemma 6.4): uniform integrability of the likelihood ratios
-gives its condition (iii), hence (i). Let `P i`, `Q i` be finite measures with `Q i ≪ P i`. If
-for every `ε > 0` there is a `C` such that `Q i` puts mass at most `ε` on `{dQ i / dP i > C}` for
-every `i`, then `Q` is contiguous with respect to `P` along every filter. -/
+/-- *Contiguity from uniformly integrable likelihood ratios*, a sufficient condition from Le Cam's
+first lemma (cf. van der Vaart, Lemma 6.4): uniform integrability of the likelihood ratios gives its
+condition (iii), hence (i). Let $`P(i)`, $`Q(i)` be finite measures with $`Q i \ll P i`. If for
+every $`\varepsilon > 0` there is a $`C` such that $`Q(i)` puts mass at most $`\varepsilon` on
+$`\{\operatorname{dQ}(i) / \operatorname{dP}(i) > C\}` for every $`i`, then {lean}`Q` is contiguous
+with respect to {lean}`P` along every filter. -/
 theorem isContiguous_of_absolutelyContinuous_of_uniformlyIntegrable {ι : Type*}
     {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)] (l : Filter ι) (P Q : (i : ι) → Measure (Ω i))
     [∀ i, IsFiniteMeasure (P i)] [∀ i, IsFiniteMeasure (Q i)] (hac : ∀ i, Q i ≪ P i)

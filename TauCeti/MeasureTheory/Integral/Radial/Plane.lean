@@ -11,14 +11,16 @@ import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
+set_option doc.verso true
+
 /-!
 # Radial integrals over discs in the plane
 
 In a two-dimensional real inner product space with its Lebesgue measure, the integral of a radial
-function `y ↦ V(‖y‖²)` over the closed disc of radius `r` about the origin is
-`π ∫₀^{r²} V`: polar coordinates give `2π ∫₀^r s V(s²) ds`, and the substitution `τ = s²` turns
-this into `π ∫₀^{r²} V`. The parametrization by `‖y‖²` is the one used for radial vorticities and
-circular flows.
+function $`y \mapsto V(\|y\|^2)` over the closed disc of radius $`r` about the origin is
+$`\pi \int_0^{r^2} V`: polar coordinates give $`2\pi \int_0^r s V(s^2)\, ds`, and the substitution
+$`\tau = s^2` turns this into $`\pi \int_0^{r^2} V`. The parametrization by $`\|y\|^2` is the one
+used for radial vorticities and circular flows.
 -/
 
 public section
@@ -30,8 +32,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Integration of a radial function over a disc.** In a two-dimensional real inner product
-space, `∫_{‖y‖ ≤ r} V(‖y‖²) dy = π ∫₀^{r²} V` for every continuous `V` and `r ≥ 0`. -/
+/-- *Integration of a radial function over a disc.* In a two-dimensional real inner product space,
+$`\int_{\|y\| \le r} V(\|y\|^2)\, dy = \pi \int_0^{r^2} V` for every continuous {lean}`V` and
+$`r \ge 0`. -/
 theorem setIntegral_closedBall_comp_norm_sq_of_finrank_eq_two (hE : finrank ℝ E = 2)
     {V : ℝ → ℝ} (hV : Continuous V) {r : ℝ} (hr : 0 ≤ r) :
     ∫ y in closedBall (0 : E) r, V (‖y‖ ^ 2) = π * ∫ τ in (0 : ℝ)..r ^ 2, V τ := by

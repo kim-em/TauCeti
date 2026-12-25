@@ -10,45 +10,50 @@ public import TauCeti.MeasureTheory.Measure.Doubling
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.MeasureTheory.Covering.Vitali
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal function for doubling measures: pointwise comparison and weak type `(1, 1)`
+# The maximal function for doubling measures: pointwise comparison and weak type $`(1, 1)`
 
-Let `μ` be a doubling measure with constant `D` on a pseudometric space (`TauCeti.IsDoubling`). The
-uncentred maximal function `M_u f` (`TauCeti.uncenteredMaximalFunction`) and the centred one `M_c f`
-(`TauCeti.maximalFunction`) are comparable at every point,
+Let $`\mu` be a doubling measure with constant $`D` on a pseudometric space
+({name}`TauCeti.IsDoubling`). The uncentred maximal function $`M_u f`
+({name}`TauCeti.uncenteredMaximalFunction`) and the centred one $`M_c f`
+({name}`TauCeti.maximalFunction`) are comparable at every point,
 
-`M_c f ≤ M_u f ≤ D² M_c f`,
+$`M_c f \le M_u f \le D^2 M_c f`,
 
 where the first inequality holds for every measure
-(`TauCeti.maximalFunction_le_uncenteredMaximalFunction`). For `D = 0` every ball is null and
-`M_u f = 0`. If open sets are measurable, `M_u` is of weak type `(1, 1)`:
+({name}`TauCeti.maximalFunction_le_uncenteredMaximalFunction`). For $`D = 0` every ball is null and
+$`M_u f = 0`. If open sets are measurable, $`M_u` is of weak type $`(1, 1)`:
 
-`t μ({M_u f > t}) ≤ D² ‖f‖₁`
+$`t \mu(\{M_u(f) > t\}) \le D^2 \|f\|_1`
 
-for every `t` and every `f`. No finiteness, positivity or separability of `μ` is assumed, and `f`
-need not be measurable.
+for every $`t` and every $`f`. No finiteness, positivity or separability of $`\mu` is assumed, and
+$`f` need not be measurable.
 
 ## Main results
 
-* `TauCeti.uncenteredMaximalFunction_le_mul_maximalFunction`: the comparison `M_u f ≤ D² M_c f`.
-* `TauCeti.uncenteredMaximalFunction_eq_zero_of_isDoubling_zero`: `M_u f = 0` if `D = 0`.
-* `TauCeti.mul_meas_lt_uncenteredMaximalFunction_le`: the weak type `(1, 1)` bound.
+* {forward}`TauCeti.uncenteredMaximalFunction_le_mul_maximalFunction`: the comparison
+  $`M_u f \le D^2 M_c f`.
+* {forward}`TauCeti.uncenteredMaximalFunction_eq_zero_of_isDoubling_zero`: $`M_u f = 0` if $`D = 0`.
+* {forward}`TauCeti.mul_meas_lt_uncenteredMaximalFunction_le`: the weak type $`(1, 1)` bound.
 
 ## Proof of the weak type bound
 
-The proof follows the covering argument for spaces of homogeneous type. A ball `B` on which the
-average of `‖f‖ₑ` exceeds `t` has `0 < μ(B) < ∞` and `t μ(B) ≤ ∫_B ‖f‖ₑ`. Among those of radius at
-most `R`, Vitali's lemma with enlargement factor `3 / 2` selects a disjoint subfamily such that
-each ball of the family lies in `4B'` for a selected ball `B'`. The selected balls have total
-measure at most `t⁻¹ ‖f‖₁`, so there are countably many, and
-`μ(4B') ≤ D² μ(B')`. Letting `R → ∞` gives the bound.
+The proof follows the covering argument for spaces of homogeneous type. A ball $`B` on which the
+average of $`\|f\|_e` exceeds $`t` has $`0 < \mu(B) < \infty` and $`t \mu(B) \le \int_B \|f\|_e`.
+Among those of radius at most $`R`, Vitali's lemma with enlargement factor $`3 / 2` selects a
+disjoint subfamily such that each ball of the family lies in $`4B'` for a selected ball $`B'`. The
+selected balls have total measure at most $`t^{-1} \|f\|_1`, so there are countably many, and
+$`\mu(4B') \le D^2 \mu(B')`. Letting $`R \to \infty` gives the bound.
 
 ## References
 
 * R. R. Coifman and G. Weiss, *Analyse harmonique non-commutative sur certains espaces
   homogènes*, Lecture Notes in Math. 242, Springer, 1971, Chapter III, Théorème 2.1.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Springer GTM 250, 2014, §1.4.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Springer GTM 250, 2014, §1.4.
 -/
 
 public section
@@ -61,10 +66,9 @@ open scoped ENNReal NNReal Topology
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [ENorm F] {μ : Measure X}
   {D : ℝ≥0} {f : X → F} {t : ℝ≥0∞}
 
-/-- **Centred and uncentred maximal functions** for a doubling measure:
-`M_u f ≤ D² M_c f`, with `M_c` the centred maximal function `TauCeti.maximalFunction`. A ball
-`B(y, r)` containing `x` lies in `B(x, 2r)`, which lies in `B(y, 4r)`, of measure at most
-`D² μ(B(y, r))`. -/
+/-- *Centred and uncentred maximal functions* for a doubling measure: $`M_u f \le D^2 M_c f`, with
+$`M_c` the centred maximal function {name}`TauCeti.maximalFunction`. A ball $`B(y, r)` containing
+{lean}`x` lies in $`B(x, 2r)`, which lies in $`B(y, 4r)`, of measure at most $`D^2 \mu(B(y, r))`. -/
 theorem uncenteredMaximalFunction_le_mul_maximalFunction (hD : IsDoubling μ D)
     (f : X → F) (x : X) :
     uncenteredMaximalFunction μ f x ≤ D ^ 2 * maximalFunction μ f x := by
@@ -89,7 +93,7 @@ theorem uncenteredMaximalFunction_le_mul_maximalFunction (hD : IsDoubling μ D)
   simpa only [ENNReal.rpow_one] using
     rpow_setLAverage_le_mul_rpow_setLAverage_of_subset (g := fun z ↦ ‖f z‖ₑ) zero_le_one hsub hmx hμ
 
-/-- For a doubling measure with constant `0` every ball is null, so the maximal function
+/-- For a doubling measure with constant $`0` every ball is null, so the maximal function
 vanishes. -/
 theorem uncenteredMaximalFunction_eq_zero_of_isDoubling_zero (hD : IsDoubling μ 0)
     (f : X → F) : uncenteredMaximalFunction μ f = 0 := by
@@ -97,8 +101,8 @@ theorem uncenteredMaximalFunction_eq_zero_of_isDoubling_zero (hD : IsDoubling μ
   exact le_antisymm (by simpa using uncenteredMaximalFunction_le_mul_maximalFunction hD f x)
     zero_le
 
-/-- Vitali selection: among the balls of radius at most `R` on which the average of `‖f‖ₑ`
-exceeds `t`, a disjoint subfamily whose quadruples cover all of them. -/
+/-- Vitali selection: among the balls of radius at most {lean}`R` on which the average of $`\|f\|_e`
+exceeds {lean}`t`, a disjoint subfamily whose quadruples cover all of them. -/
 private lemma exists_disjoint_subfamily_ball_four_mul (f : X → F) (t : ℝ≥0∞) (R : ℝ) :
     ∃ u : Set (X × ℝ), (∀ b ∈ u, t < ⨍⁻ z in ball b.1 b.2, ‖f z‖ₑ ∂μ) ∧
       u.PairwiseDisjoint (fun p ↦ ball p.1 p.2) ∧
@@ -119,7 +123,7 @@ private lemma exists_disjoint_subfamily_ball_four_mul (f : X → F) (t : ℝ≥0
   simp only [B, mem_ball] at hx hw₁ hw₂ hδ
   linarith [dist_triangle4 x y w b.1, dist_comm y w]
 
-/-- The weak type `(1, 1)` bound for the balls of radius at most `R`. -/
+/-- The weak type $`(1, 1)` bound for the balls of radius at most {lean}`R`. -/
 private lemma mul_measure_le_of_radius_le [OpensMeasurableSpace X] (hD : IsDoubling μ D)
     (f : X → F) (t : ℝ≥0∞) (R : ℝ) :
     t * μ {x | ∃ y r, r ≤ R ∧ x ∈ ball y r ∧ t < ⨍⁻ z in ball y r, ‖f z‖ₑ ∂μ} ≤
@@ -171,9 +175,9 @@ private lemma mul_measure_le_of_radius_le [OpensMeasurableSpace X] (hD : IsDoubl
     _ = D ^ 2 * (t * ∑' b : u, μ (B b)) := by rw [ENNReal.tsum_mul_left]; ring
     _ ≤ D ^ 2 * ∫⁻ x, ‖f x‖ₑ ∂μ := by gcongr
 
-/-- **The weak type `(1, 1)` bound of the uncentred maximal function.** For a doubling measure `μ`
-with constant `D` on a pseudometric space, every function `f` and every `t`,
-`t μ({M_u f > t}) ≤ D² ∫ ‖f‖`. -/
+/-- *The weak type $`(1, 1)` bound of the uncentred maximal function.* For a doubling measure
+{lean}`μ` with constant {lean}`D` on a pseudometric space, every function {lean}`f` and every
+{lean}`t`, $`t \mu(\{M_u(f) > t\}) \le D^2 \int \|f\|`. -/
 theorem mul_meas_lt_uncenteredMaximalFunction_le [OpensMeasurableSpace X] (hD : IsDoubling μ D)
     (f : X → F) (t : ℝ≥0∞) :
     t * μ {x | t < uncenteredMaximalFunction μ f x} ≤ D ^ 2 * ∫⁻ x, ‖f x‖ₑ ∂μ := by

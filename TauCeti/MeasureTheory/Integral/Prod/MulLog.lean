@@ -9,10 +9,12 @@ public import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import Mathlib.Analysis.Convex.Integral
 
-/-!
-# Integrability of marginal `x log x` transforms
+set_option doc.verso true
 
-For finite measures, integrability of a function and its `x log x` transform on the product
+/-!
+# Integrability of marginal $`x \log x` transforms
+
+For finite measures, integrability of a function and its $`x \log x` transform on the product
 implies integrability of both marginal transforms. The function may be signed.
 -/
 
@@ -22,8 +24,8 @@ open MeasureTheory Set
 
 namespace MeasureTheory.Measure
 
-/-- For an a.e. nonnegative function, integrability of `g` and `g log g` passes to the marginal
-and its `x log x` transform when both measures are finite. -/
+/-- For an a.e. nonnegative function, integrability of {lean}`g` and $`g \log g` passes to the
+marginal and its $`x \log x` transform when both measures are finite. -/
 private theorem integrable_marginal_mul_log_left_of_nonneg
     {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
@@ -67,7 +69,7 @@ private theorem integrable_marginal_mul_log_left_of_nonneg
   rw [abs_of_nonneg ha]
   exact hbound
 
-/-- Integrability of a function and its `x log x` transform passes to the marginal's `x log x`
+/-- Integrability of a function and its $`x \log x` transform passes to the marginal's $`x \log x`
 transform for finite measures, including signed functions. -/
 theorem integrable_marginal_mul_log_left {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
@@ -108,8 +110,8 @@ theorem integrable_marginal_mul_log_left {α β : Type*} [MeasurableSpace α] [M
     (hMlog.norm.add (integrable_const (1 : ℝ))).mono' hmeas hbound
   simpa [m] using hmarg
 
-/-- Integrability of a function and its `x log x` transform passes to the second marginal's
-`x log x` transform for finite measures, including signed functions. -/
+/-- Integrability of a function and its $`x \log x` transform passes to the second marginal's
+$`x \log x` transform for finite measures, including signed functions. -/
 theorem integrable_marginal_mul_log_right {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     {g : α × β → ℝ} (hg : Integrable g (μ.prod ν))

@@ -21,92 +21,108 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variants of Hölder's inequality
 
-For `1 ≤ p ≤ q` and `1/p + 1/r = 1 + 1/q`, and functions `k g : β → ℝ≥0∞`,
+For $`1 \le p \le q` and $`1/p + 1/r = 1 + 1/q`, and functions
+$`k g : \beta \to \mathbb{R}\ge0\infty`,
 
-`∫⁻ k g ≤ (∫⁻ k ^ r g ^ p) ^ (1/q) (∫⁻ k ^ r) ^ (1 - 1/p) (∫⁻ g ^ p) ^ (1/p - 1/q)`.
+$`\int^{-} k g \le \left(\int^{-} k^r g^p\right)^{1/q} \left(\int^{-} k^r\right)^{1 - 1/p} \left(\int^{-} g^p\right)^{1/p - 1/q}`.
 
 This is the pointwise step in the proof of Young's inequality for integral kernels,
-`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq`: integrating it in the remaining
-variable and applying Tonelli's theorem gives the `Lᵖ → L^q` bound for the integral operator.
+{name (scope := "TauCeti.MeasureTheory.Integral.SchurTest")}`TauCeti.lintegral_rpow_lintegral_mul_le_of_inv_add_inv_eq`:
+integrating it in the remaining variable and applying Tonelli's theorem gives the $`L^p \to L^q`
+bound for the integral operator.
 
-The statement is in `ℝ≥0∞`, so it needs no integrability hypotheses.
+The statement is in $`\mathbb{R}\ge0\infty`, so it needs no integrability hypotheses.
 
-For conjugate exponents `p'` and `p` and `(γ - 1) p' = q`, Hölder's inequality also bounds
-`∫⁻ w ^ (γ - 1) ‖g‖ₑ` by `(∫⁻ w ^ q) ^ (1/p') ‖g‖_{Lᵖ}`. This is the step of Maz'ya's truncation
-method that bounds the gradient of a power `w ^ γ` of a truncation through the `Lᵖ` norm of the
-gradient of the original function.
+For conjugate exponents $`p'` and $`p` and $`(\gamma - 1) p' = q`, Hölder's inequality also bounds
+$`\int^{-} w^{\gamma - 1} \|g\|_e` by $`\left(\int^{-} w^q\right)^{1/p'} \|g\|_{L^p}`. This is the
+step of Maz'ya's truncation method that bounds the gradient of a power $`w^{\gamma}` of a truncation
+through the $`L^p` norm of the gradient of the original function.
 
 The file also records the weighted Young inequality for a pairing,
-`∫ w ⟪G, η⟫ ≤ (δ / 2) ∫ w ‖η‖² + (2 δ)⁻¹ ∫ w ‖G‖²` for a nonnegative weight `w` and `δ > 0`,
-which absorbs a pairing into a coercive term in energy estimates. Absorbing it into a weighted
-coercivity estimate `δ ∫ w ‖η‖² ≤ ∫ w ⟪G, η⟫` bounds `∫ w ‖η‖²` by `δ⁻² ∫ w ‖G‖²`.
+$`\int w \langle G, \eta\rangle \le (\delta / 2) \int w \|\eta\|^2 + (2 \delta)^{-1} \int w \|G\|^2`
+for a nonnegative weight $`w` and $`\delta > 0`, which absorbs a pairing into a coercive term in
+energy estimates. Absorbing it into a weighted coercivity estimate
+$`\delta \int w \|\eta\|^2 \le \int w \langle G, \eta\rangle` bounds $`\int w \|\eta\|^2` by
+$`\delta^{-2} \int w \|G\|^2`.
 
-On a finite measure space, a weight `0 ≤ θ ≤ K` and a function with `‖g‖ ∈ L^{2q}` satisfy
+On a finite measure space, a weight $`0 \le \theta \le K` and a function with $`\|g\| \in L^{2q}`
+satisfy
 
-`∫ θ² ‖g‖² ≤ (K^(2q' - 1) ∫ θ)^(1/q') (∫ ‖g‖^(2q))^(1/q)`
+$`\int \theta^2 \|g\|^2 \le \left(K^{2q' - 1} \int \theta\right)^{1/q'} \left(\int \|g\|^{2q}\right)^{1/q}`
 
-for Hölder conjugate exponents `q, q'`, and the same with every exponent `γ ≥ 1` in place of `2`,
-so the weighted integral is small when the mean of `θ` is
-small. This is how the mean oscillation of the coefficients enters regularity estimates for
-divergence-form equations. Combined with a volume ratio `|t| = δ^N |s|`, it turns a decay estimate
-for integrals over `t ⊆ s` with such a weighted error into the same estimate for averages.
+for Hölder conjugate exponents $`q, q'`, and the same with every exponent $`\gamma \ge 1` in place
+of $`2`, so the weighted integral is small when the mean of $`\theta` is small. This is how the mean
+oscillation of the coefficients enters regularity estimates for divergence-form equations. Combined
+with a volume ratio $`|t| = \delta^N |s|`, it turns a decay estimate for integrals over
+$`t \subseteq s` with such a weighted error into the same estimate for averages.
 
-For a product of `k` functions, the norm of its integral is at most the average of their `k`th
+For a product of $`k` functions, the norm of its integral is at most the average of their $`k`th
 absolute moments. This form of the arithmetic-geometric mean inequality gives uniform bounds on
 expected products without any independence assumption.
 
 ## Main declarations
 
-* `TauCeti.lintegral_mul_le_of_inv_add_inv_eq`: the three-exponent Hölder inequality.
-* `TauCeti.lintegral_mul_le_rpow_mul_eLpNorm`: uniform `1 < p ≤ ∞` Hölder bound
-  `∫⁻ k g ≤ (∫⁻ k ^ (1 - 1/p)⁻¹) ^ (1 - 1/p) * ‖g‖_p`.
-* `TauCeti.lintegral_rpow_sub_one_mul_le`: Hölder's inequality
-  `∫⁻ h ^ (P - 1) φ ≤ ‖h‖_P ^ (P - 1) ‖φ‖_P` for `P ≥ 1`.
-* `TauCeti.integral_rpow_mul_rpow_le`: Hölder's inequality `∫ f ^ p g ^ q ≤ (∫ f) ^ p (∫ g) ^ q`
-  for nonnegative integrable real functions and exponents with `p + q = 1`.
-* `TauCeti.lintegral_rpow_le_rpow_mul_rpow`: log-convexity of moments,
-  `∫⁻ f ^ ((1 - t) r + t s) ≤ (∫⁻ f ^ r) ^ (1 - t) (∫⁻ f ^ s) ^ t` for `r, s ≥ 0` and
-  `0 ≤ t ≤ 1`.
-* `TauCeti.lintegral_ofReal_exp_mul_add_mul_le`: log-convexity of exponential moments,
-  `∫⁻ exp (a f + b g) ≤ (∫⁻ exp f) ^ a (∫⁻ exp g) ^ b` for `a, b ≥ 0` with `a + b = 1`.
-* `TauCeti.lintegral_rpow_mul_rpow_rpow_le`: Hölder's inequality for a geometric mean in `Lʳ`,
-  `‖Ψ ^ (1 / q) Φ ^ (1 - 1 / q)‖ᵣ ≤ ‖Ψ‖ᵣ ^ (1 / q) ‖Φ‖ᵣ ^ (1 - 1 / q)` for `1 ≤ q` and `0 < r`.
-* `TauCeti.lintegral_ofReal_rpow_mul_eNorm_le`: Hölder's inequality for `w ^ (γ - 1) ‖g‖ₑ`.
-* `TauCeti.lintegral_mul_sq_le_weighted`: Cauchy–Schwarz with reciprocal weights.
-* `TauCeti.integral_mul_inner_le`: the weighted Young inequality for a pairing.
-* `TauCeti.integral_mul_norm_sq_le_of_mul_le_integral_mul_inner` and
-  `TauCeti.integral_mul_norm_sq_le_of_mul_le_integral_mul_inner_of_le`: weighted coercivity
-  `δ ∫ w ‖η‖² ≤ ∫ w ⟪G, η⟫` bounds `∫ w ‖η‖²` by `δ⁻² ∫ w ‖G‖²`, also after changing to a
-  comparable weight (`TauCeti.integral_mul_norm_sq_le_mul_of_le`).
-* `TauCeti.integral_rpow_mul_norm_rpow_le_of_ae_le`: Hölder's inequality with a bounded weight,
-  at every exponent `γ ≥ 1`; `TauCeti.integral_sq_mul_norm_sq_le_of_ae_le` is the case `γ = 2`,
-  and `TauCeti.setAverage_rpow_mul_norm_rpow_le_of_ae_le` the form for averages.
-* `TauCeti.setAverage_le_of_setIntegral_le_add_sq_mul_norm_sq`: the averaged form of a decay
-  estimate whose error is controlled by Hölder's inequality with a bounded weight.
-* `MeasureTheory.norm_integral_prod_le_inv_card_mul_sum_integral_norm_pow`:
+* {forward}`TauCeti.lintegral_mul_le_of_inv_add_inv_eq`: the three-exponent Hölder inequality.
+* {forward}`TauCeti.lintegral_mul_le_rpow_mul_eLpNorm`: uniform $`1 < p \le \infty` Hölder bound
+  $`\int^{-} k g \le \left(\int^{-} k^{(1 - 1/p)^{-1}}\right)^{1 - 1/p} \cdot \|g\|_p`.
+* {forward}`TauCeti.lintegral_rpow_sub_one_mul_le`: Hölder's inequality
+  $`\int^{-} h^{P - 1} \varphi \le \|h\|_P^{P - 1} \|\varphi\|_P` for $`P \ge 1`.
+* {forward}`TauCeti.integral_rpow_mul_rpow_le`: Hölder's inequality
+  $`\int f^p g^q \le \left(\int f\right)^p \left(\int g\right)^q` for nonnegative integrable real
+  functions and exponents with $`p + q = 1`.
+* {forward}`TauCeti.lintegral_rpow_le_rpow_mul_rpow`: log-convexity of moments,
+  $`\int^{-} f^{(1 - t) r + t s} \le \left(\int^{-} f^r\right)^{1 - t} \left(\int^{-} f^s\right)^t`
+  for $`r, s \ge 0` and $`0 \le t \le 1`.
+* {forward}`TauCeti.lintegral_ofReal_exp_mul_add_mul_le`: log-convexity of exponential moments,
+  $`\int^{-} \exp(a f + b g) \le \left(\int^{-} \exp f\right)^a \left(\int^{-} \exp g\right)^b` for
+  $`a, b \ge 0` with $`a + b = 1`.
+* {forward}`TauCeti.lintegral_rpow_mul_rpow_rpow_le`: Hölder's inequality for a geometric mean in
+  $`L^r`, $`\|\Psi^{1 / q} \Phi^{1 - 1 / q}\|_r \le \|\Psi\|_r^{1 / q} \|\Phi\|_r^{1 - 1 / q}` for
+  $`1 \le q` and $`0 < r`.
+* {forward}`TauCeti.lintegral_ofReal_rpow_mul_eNorm_le`: Hölder's inequality for
+  $`w^{\gamma - 1} \|g\|_e`.
+* {forward}`TauCeti.lintegral_mul_sq_le_weighted`: Cauchy–Schwarz with reciprocal weights.
+* {forward}`TauCeti.integral_mul_inner_le`: the weighted Young inequality for a pairing.
+* {forward}`TauCeti.integral_mul_norm_sq_le_of_mul_le_integral_mul_inner` and
+  {forward}`TauCeti.integral_mul_norm_sq_le_of_mul_le_integral_mul_inner_of_le`: weighted coercivity
+  $`\delta \int w \|\eta\|^2 \le \int w \langle G, \eta\rangle` bounds $`\int w \|\eta\|^2` by
+  $`\delta^{-2} \int w \|G\|^2`, also after changing to a comparable weight
+  ({forward}`TauCeti.integral_mul_norm_sq_le_mul_of_le`).
+* {forward}`TauCeti.integral_rpow_mul_norm_rpow_le_of_ae_le`: Hölder's inequality with a bounded
+  weight, at every exponent $`\gamma \ge 1`; {forward}`TauCeti.integral_sq_mul_norm_sq_le_of_ae_le`
+  is the case $`\gamma = 2`, and {forward}`TauCeti.setAverage_rpow_mul_norm_rpow_le_of_ae_le` the
+  form for averages.
+* {forward}`TauCeti.setAverage_le_of_setIntegral_le_add_sq_mul_norm_sq`: the averaged form of a
+  decay estimate whose error is controlled by Hölder's inequality with a bounded weight.
+* {forward}`MeasureTheory.norm_integral_prod_le_inv_card_mul_sum_integral_norm_pow`:
   the absolute-moment bound for an integral of a finite product.
-* `MeasureTheory.sq_lintegral_le`: lower-integral Cauchy–Schwarz inequality; if `f` and `g` are
-  a.e. measurable and `h x ^ 2 ≤ f x * g x` almost everywhere with respect to `μ`, then
-  `(∫⁻ x, h x ∂μ) ^ 2 ≤ (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ)`.
-* `MeasureTheory.MemLp.sq_integral_eq_measureReal_univ_mul_integral_sq_iff`: for a finite measure
-  `μ` and a real function `f` in `L²(μ)`, equality `(∫ f) ^ 2 = μ(univ) ∫ f ^ 2` in the
-  Cauchy–Schwarz inequality against the constant function `1` holds exactly when `f` is a.e. equal
-  to its average.
+* {forward}`MeasureTheory.sq_lintegral_le`: lower-integral Cauchy–Schwarz inequality; if $`f` and
+  $`g` are a.e. measurable and $`h(x)^2 \le f(x) \cdot g(x)` almost everywhere with respect to
+  $`\mu`, then
+  $`\left(\int^{-} h(x) \, d\mu\right)^2 \le \left(\int^{-} f(x) \, d\mu\right) \cdot \left(\int^{-} g(x) \, d\mu\right)`.
+* {forward}`MeasureTheory.MemLp.sq_integral_eq_measureReal_univ_mul_integral_sq_iff`: for a finite
+  measure $`\mu` and a real function $`f` in $`L^2(\mu)`, equality
+  $`\left(\int f\right)^2 = \mu(\operatorname{univ}) \int f^2` in the Cauchy–Schwarz inequality
+  against the constant function $`1` holds exactly when $`f` is a.e. equal to its average.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   proof of Proposition 6.36.
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, 2nd ed., Cambridge University
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, 2nd ed., Cambridge University
   Press, 1952, Theorem 197, for the log-convexity of moments.
-* `MeasureTheory.sq_lintegral_le` is adapted from `New.sq_lintegral_le` in
-  `grh/src/Lib/General/Measure/IdempotentKernel.lean`
-  (https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Measure/IdempotentKernel.lean)
-  of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), weakened to an a.e. bound.
+* {forward}`MeasureTheory.sq_lintegral_le` is adapted from the source's lower-integral
+  Cauchy–Schwarz lemma in
+  [grh/src/Lib/General/Measure/IdempotentKernel.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Measure/IdempotentKernel.lean)
+  of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+  PBC), weakened to an a.e. bound.
 -/
 
 public section
@@ -145,9 +161,10 @@ theorem lintegral_mul_sq_le_weighted {α : Type*} [MeasurableSpace α] {μ : Mea
 
 variable {β : Type*} [MeasurableSpace β] {ν : Measure β}
 
-/-- **Hölder's inequality for Young's exponents.** Let `1 ≤ p ≤ q` and let `r` be the exponent with
-`1/p + 1/r = 1 + 1/q`. Then
-`∫⁻ k g ≤ (∫⁻ k ^ r g ^ p) ^ (1/q) (∫⁻ k ^ r) ^ (1 - 1/p) (∫⁻ g ^ p) ^ (1/p - 1/q)`. -/
+/-- *Hölder's inequality for Young's exponents.* Let $`1 \le p \le q` and let {lean}`r` be the
+exponent with $`1/p + 1/r = 1 + 1/q`. Then
+$`\int^{-} k g \le \left(\int^{-} k^r g^p\right)^{1/q} \left(\int^{-} k^r\right)^{1 - 1/p} \left(\int^{-} g^p\right)^{1/p - 1/q}`.
+-/
 theorem lintegral_mul_le_of_inv_add_inv_eq {k g : β → ℝ≥0∞} (hk : AEMeasurable k ν)
     (hg : AEMeasurable g ν) {p q r : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q) (hr : p⁻¹ + r⁻¹ = 1 + q⁻¹) :
     ∫⁻ y, k y * g y ∂ν ≤ (∫⁻ y, k y ^ r * g y ^ p ∂ν) ^ q⁻¹ * (∫⁻ y, k y ^ r ∂ν) ^ (1 - p⁻¹) *
@@ -188,8 +205,10 @@ theorem lintegral_mul_le_of_inv_add_inv_eq {k g : β → ℝ≥0∞} (hk : AEMea
           ENNReal.rpow_add_of_nonneg _ _ (mul_nonneg hp0.le ha) (mul_nonneg hp0.le hc)]
         ring
 
-/-- **Hölder's inequality against an `eLpNorm` factor.** For `1 < p ≤ ∞` (with `1/∞` read as `0`),
-`∫⁻ y, k y * g y ∂ν ≤ (∫⁻ y, k y ^ (1 - 1/p)⁻¹ ∂ν) ^ (1 - 1/p) * ‖g‖_p`. -/
+/-- *Hölder's inequality against an {name}`eLpNorm` factor.* For $`1 < p \le \infty` (with
+$`1/\infty` read as $`0`),
+$`\int^{-} k(y) g(y) \, d\nu \le \left(\int^{-} k(y)^{(1 - 1/p)^{-1}} \, d\nu\right)^{1 - 1/p} \cdot \|g\|_p`.
+-/
 theorem lintegral_mul_le_rpow_mul_eLpNorm {k g : β → ℝ≥0∞} (hk : AEMeasurable k ν)
     {p : ℝ≥0∞} (hp : 1 < p) :
     ∫⁻ y, k y * g y ∂ν ≤
@@ -214,9 +233,9 @@ theorem lintegral_mul_le_rpow_mul_eLpNorm {k g : β → ℝ≥0∞} (hk : AEMeas
           one_div, inv_inv]
         simp only [eNorm_eq_self]
 
-/-- **Hölder's inequality for a power of an `L^P` function.** For `P ≥ 1`,
-`∫⁻ h ^ (P - 1) φ ≤ ‖h‖_P ^ (P - 1) ‖φ‖_P`; for `P > 1` this is
-`ENNReal.lintegral_mul_rpow_le_lintegral_rpow_mul_lintegral_rpow` in `eLpNorm` form. -/
+/-- *Hölder's inequality for a power of an $`L^P` function.* For $`P \ge 1`,
+$`\int^{-} h^{P - 1} \varphi \le \|h\|_P^{P - 1} \|\varphi\|_P`; for $`P > 1` this is
+{name}`ENNReal.lintegral_mul_rpow_le_lintegral_rpow_mul_lintegral_rpow` in {name}`eLpNorm` form. -/
 theorem lintegral_rpow_sub_one_mul_le {h φ : β → ℝ≥0∞} (hh : AEMeasurable h ν)
     (hφ : AEMeasurable φ ν) {P : ℝ} (hP : 1 ≤ P) :
     ∫⁻ y, h y ^ (P - 1) * φ y ∂ν ≤
@@ -235,10 +254,10 @@ theorem lintegral_rpow_sub_one_mul_le {h φ : β → ℝ≥0∞} (hh : AEMeasura
   congr 2
   field_simp
 
-/-- **Hölder's inequality with weights summing to one.** For nonnegative integrable real functions
-`f` and `g` and exponents `p, q ≥ 0` with `p + q = 1`,
-`∫ f ^ p g ^ q ≤ (∫ f) ^ p (∫ g) ^ q`. This is the real form of
-`ENNReal.lintegral_mul_norm_pow_le`. -/
+/-- *Hölder's inequality with weights summing to one.* For nonnegative integrable real functions
+{lean}`f` and {lean}`g` and exponents $`p, q \ge 0` with $`p + q = 1`,
+$`\int f^p g^q \le \left(\int f\right)^p \left(\int g\right)^q`. This is the real form of
+{name}`ENNReal.lintegral_mul_norm_pow_le`. -/
 theorem integral_rpow_mul_rpow_le {f g : β → ℝ} (hf0 : 0 ≤ᵐ[ν] f) (hg0 : 0 ≤ᵐ[ν] g)
     (hf : Integrable f ν) (hg : Integrable g ν) {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hpq : p + q = 1) :
@@ -262,10 +281,10 @@ theorem integral_rpow_mul_rpow_le {f g : β → ℝ} (hf0 : 0 ≤ᵐ[ν] f) (hg0
   rw [ENNReal.ofReal_mul (Real.rpow_nonneg hfx p), ENNReal.ofReal_rpow_of_nonneg hfx hp,
     ENNReal.ofReal_rpow_of_nonneg hgx hq]
 
-/-- **Log-convexity of moments.** For an a.e.-measurable `f : β → ℝ≥0∞`, nonnegative exponents
-`r` and `s`, and `0 ≤ t ≤ 1`,
-`∫⁻ f ^ ((1 - t) r + t s) ≤ (∫⁻ f ^ r) ^ (1 - t) (∫⁻ f ^ s) ^ t`.
-No finiteness hypothesis is needed in `ℝ≥0∞`. -/
+/-- *Log-convexity of moments.* For an a.e.-measurable $`f : \beta \to \mathbb{R}\ge0\infty`,
+nonnegative exponents {lean}`r` and {lean}`s`, and $`0 \le t \le 1`,
+$`\int^{-} f^{(1 - t) r + t s} \le \left(\int^{-} f^r\right)^{1 - t} \left(\int^{-} f^s\right)^t`.
+No finiteness hypothesis is needed in $`\mathbb{R}\ge0\infty`. -/
 theorem lintegral_rpow_le_rpow_mul_rpow {f : β → ℝ≥0∞} (hf : AEMeasurable f ν) {r s t : ℝ}
     (hr : 0 ≤ r) (hs : 0 ≤ s) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     ∫⁻ x, f x ^ ((1 - t) * r + t * s) ∂ν ≤
@@ -278,10 +297,11 @@ theorem lintegral_rpow_le_rpow_mul_rpow {f : β → ℝ≥0∞} (hf : AEMeasurab
     _ ≤ _ := ENNReal.lintegral_mul_norm_pow_le (hf.pow_const r) (hf.pow_const s) ht₁' ht₀
           (sub_add_cancel 1 t)
 
-/-- **Log-convexity of exponential moments.** For a.e.-measurable real functions `f` and `g` and
-weights `a, b ≥ 0` with `a + b = 1`,
-`∫⁻ exp (a f + b g) ≤ (∫⁻ exp f) ^ a (∫⁻ exp g) ^ b`. This is Hölder's inequality for `exp f` and
-`exp g`; no finiteness hypothesis is needed in `ℝ≥0∞`. -/
+/-- *Log-convexity of exponential moments.* For a.e.-measurable real functions {lean}`f` and
+{lean}`g` and weights $`a, b \ge 0` with $`a + b = 1`,
+$`\int^{-} \exp(a f + b g) \le \left(\int^{-} \exp f\right)^a \left(\int^{-} \exp g\right)^b`. This
+is Hölder's inequality for $`\exp f` and $`\exp g`; no finiteness hypothesis is needed in
+$`\mathbb{R}\ge0\infty`. -/
 theorem lintegral_ofReal_exp_mul_add_mul_le {f g : β → ℝ} (hf : AEMeasurable f ν)
     (hg : AEMeasurable g ν) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (a * f x + b * g x)) ∂ν ≤
@@ -293,11 +313,11 @@ theorem lintegral_ofReal_exp_mul_add_mul_le {f g : β → ℝ} (hf : AEMeasurabl
     ENNReal.ofReal_rpow_of_nonneg (Real.exp_pos _).le hb, ← ENNReal.ofReal_mul (by positivity),
     ← Real.exp_mul, ← Real.exp_mul, ← Real.exp_add, mul_comm a, mul_comm b]
 
-/-- **Hölder's inequality for a geometric mean in `Lʳ`.** For `1 ≤ q` and `0 < r`, the geometric
-mean `Ψ ^ (1 / q) Φ ^ (1 - 1 / q)` of two a.e. measurable functions satisfies
-`‖Ψ ^ (1 / q) Φ ^ (1 - 1 / q)‖ᵣ ≤ ‖Ψ‖ᵣ ^ (1 / q) ‖Φ‖ᵣ ^ (1 - 1 / q)`, written with integrals.
-This is `ENNReal.lintegral_mul_norm_pow_le` for `Ψ ^ r` and `Φ ^ r` with the weights `1 / q` and
-`1 - 1 / q`. -/
+/-- *Hölder's inequality for a geometric mean in $`L^r`.* For $`1 \le q` and $`0 < r`, the geometric
+mean $`\Psi^{1 / q} \Phi^{1 - 1 / q}` of two a.e. measurable functions satisfies
+$`\|\Psi^{1 / q} \Phi^{1 - 1 / q}\|_r \le \|\Psi\|_r^{1 / q} \|\Phi\|_r^{1 - 1 / q}`, written with
+integrals. This is {name}`ENNReal.lintegral_mul_norm_pow_le` for $`\Psi^r` and $`\Phi^r` with the
+weights $`1 / q` and $`1 - 1 / q`. -/
 theorem lintegral_rpow_mul_rpow_rpow_le {Ψ Φ : β → ℝ≥0∞} (hΨ : AEMeasurable Ψ ν)
     (hΦ : AEMeasurable Φ ν) {q r : ℝ} (hq : 1 ≤ q) (hr : 0 < r) :
     (∫⁻ x, (Ψ x ^ q⁻¹ * Φ x ^ ((q - 1) / q)) ^ r ∂ν) ^ r⁻¹ ≤
@@ -313,8 +333,9 @@ theorem lintegral_rpow_mul_rpow_rpow_le {Ψ Φ : β → ℝ≥0∞} (hΨ : AEMea
         simp only [ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hr.le), ← ENNReal.rpow_mul]
         congr 2 <;> field_simp
 
-/-- **Hölder's inequality for a power times a norm.** If `p'` and `p` are conjugate exponents and
-`(γ - 1) p' = q`, then `∫⁻ w ^ (γ - 1) ‖g‖ₑ ≤ (∫⁻ w ^ q) ^ (1/p') ‖g‖_{Lᵖ}`. -/
+/-- *Hölder's inequality for a power times a norm.* If {lean}`p'` and {lean}`p` are conjugate
+exponents and $`(\gamma - 1) p' = q`, then
+$`\int^{-} w^{\gamma - 1} \|g\|_e \le \left(\int^{-} w^q\right)^{1/p'} \|g\|_{L^p}`. -/
 theorem lintegral_ofReal_rpow_mul_eNorm_le {F : Type*} [NormedAddCommGroup F] {w : β → ℝ}
     {g : β → F} (hw : AEMeasurable w ν) (hg : AEStronglyMeasurable g ν) {p : ℝ≥0∞} {γ p' q : ℝ}
     (hconj : p'.HolderConjugate p.toReal) (hγp' : (γ - 1) * p' = q) :
@@ -329,9 +350,9 @@ theorem lintegral_ofReal_rpow_mul_eNorm_le {F : Type*} [NormedAddCommGroup F] {w
   refine h.trans_eq ?_
   simp_rw [← ENNReal.rpow_mul, hγp', one_div]
 
-/-- **Weighted Young inequality for a pairing.** For a nonnegative weight `w` and `δ > 0`,
+/-- *Weighted Young inequality for a pairing.* For a nonnegative weight {lean}`w` and $`\delta > 0`,
 
-`∫ w ⟪G, η⟫ ≤ (δ / 2) ∫ w ‖η‖² + (2 δ)⁻¹ ∫ w ‖G‖²`,
+$`\int w \langle G, \eta\rangle \le (\delta / 2) \int w \|\eta\|^2 + (2 \delta)^{-1} \int w \|G\|^2`,
 
 provided the two integrals on the right exist. -/
 theorem integral_mul_inner_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -359,9 +380,9 @@ theorem integral_mul_inner_le {F : Type*} [NormedAddCommGroup F] [InnerProductSp
       have := hw z
       positivity
 
-/-- **Comparing weighted `L²` integrals.** A pointwise comparison `w ≤ E W` of the nonnegative
-weight `w` with `W` integrates against `‖g‖²`: `∫ w ‖g‖² ≤ E ∫ W ‖g‖²`, provided the integral on
-the right exists. -/
+/-- *Comparing weighted $`L^2` integrals.* A pointwise comparison $`w \le E W` of the nonnegative
+weight {lean}`w` with {lean}`W` integrates against $`\|g\|^2`:
+$`\int w \|g\|^2 \le E \int W \|g\|^2`, provided the integral on the right exists. -/
 theorem integral_mul_norm_sq_le_mul_of_le {F : Type*} [NormedAddCommGroup F] {w W : β → ℝ}
     {g : β → F} {E : ℝ} (hw : ∀ z, 0 ≤ w z) (hwW : ∀ z, w z ≤ E * W z)
     (hW : Integrable (fun z ↦ W z * ‖g z‖ ^ 2) ν) :
@@ -371,9 +392,10 @@ theorem integral_mul_norm_sq_le_mul_of_le {F : Type*} [NormedAddCommGroup F] {w 
     (hW.const_mul E) (ae_of_all _ fun z ↦ ?_)
   simpa only [mul_assoc] using mul_le_mul_of_nonneg_right (hwW z) (sq_nonneg ‖g z‖)
 
-/-- **Coercivity bounds a weighted norm.** For a nonnegative weight `w` and `δ > 0`, the weighted
-coercivity `δ ∫ w ‖η‖² ≤ ∫ w ⟪G, η⟫` gives `∫ w ‖η‖² ≤ δ⁻² ∫ w ‖G‖²`, provided the integrals of
-`w ‖η‖²` and `w ‖G‖²` exist. -/
+/-- *Coercivity bounds a weighted norm.* For a nonnegative weight {lean}`w` and $`\delta > 0`, the
+weighted coercivity $`\delta \int w \|\eta\|^2 \le \int w \langle G, \eta\rangle` gives
+$`\int w \|\eta\|^2 \le \delta^{-2} \int w \|G\|^2`, provided the integrals of $`w \|\eta\|^2` and
+$`w \|G\|^2` exist. -/
 theorem integral_mul_norm_sq_le_of_mul_le_integral_mul_inner {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {w : β → ℝ} {G η : β → F} (hw : ∀ z, 0 ≤ w z)
     (hη : Integrable (fun z ↦ w z * ‖η z‖ ^ 2) ν) (hG : Integrable (fun z ↦ w z * ‖G z‖ ^ 2) ν)
@@ -388,10 +410,11 @@ theorem integral_mul_norm_sq_le_of_mul_le_integral_mul_inner {F : Type*} [Normed
     _ ≤ 2 * δ * (1 / (2 * δ) * ∫ z, w z * ‖G z‖ ^ 2 ∂ν) := by gcongr
     _ = ∫ z, w z * ‖G z‖ ^ 2 ∂ν := by field_simp
 
-/-- **Coercivity with a comparable weight.** If the nonnegative weights satisfy `w ≤ E W` and
-`W ≤ E w`, then the weighted coercivity `δ ∫ W ‖η‖² ≤ ∫ W ⟪G, η⟫` with `δ > 0` gives
-`∫ w ‖η‖² ≤ E² / δ² ∫ w ‖G‖²`. This transfers an estimate proved with a convenient weight `W`,
-such as a smoothing of `w`, to the weight `w`. -/
+/-- *Coercivity with a comparable weight.* If the nonnegative weights satisfy $`w \le E W` and
+$`W \le E w`, then the weighted coercivity
+$`\delta \int W \|\eta\|^2 \le \int W \langle G, \eta\rangle` with $`\delta > 0` gives
+$`\int w \|\eta\|^2 \le E^2 / \delta^2 \int w \|G\|^2`. This transfers an estimate proved with a
+convenient weight {lean}`W`, such as a smoothing of {lean}`w`, to the weight {lean}`w`. -/
 theorem integral_mul_norm_sq_le_of_mul_le_integral_mul_inner_of_le {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] {w W : β → ℝ} {G η : β → F} {δ E : ℝ}
     (hδ : 0 < δ) (hE : 0 ≤ E) (hw : ∀ z, 0 ≤ w z) (hW : ∀ z, 0 ≤ W z)
@@ -408,10 +431,12 @@ theorem integral_mul_norm_sq_le_of_mul_le_integral_mul_inner_of_le {F : Type*}
         (by gcongr; exact integral_mul_norm_sq_le_mul_of_le hW hWw hwG)
     _ = E * E / δ ^ 2 * ∫ z, w z * ‖G z‖ ^ 2 ∂ν := by ring
 
-/-- **Hölder's inequality with a bounded weight, at exponent `γ`.** On a finite measure space, let
-`θ` be a measurable weight with `0 ≤ θ ≤ K` almost everywhere, let `γ ≥ 1`, and let
-`‖g‖ ∈ L^{γq}` for a pair of Hölder conjugate exponents `q, q'`. Then
-`∫ θ^γ ‖g‖^γ ≤ (K^(γq' - 1) ∫ θ)^(1/q') (∫ ‖g‖^(γq))^(1/q)`. -/
+/-- *Hölder's inequality with a bounded weight, at exponent {lean}`γ`.* On a finite measure space,
+let {lean}`θ` be a measurable weight with $`0 \le \theta \le K` almost everywhere, let
+$`\gamma \ge 1`, and let $`\|g\| \in L^{\gamma q}` for a pair of Hölder conjugate exponents
+$`q, q'`. Then
+$`\int \theta^\gamma \|g\|^\gamma \le \left(K^{\gamma q' - 1} \int \theta\right)^{1/q'} \left(\int \|g\|^{\gamma q}\right)^{1/q}`.
+-/
 theorem integral_rpow_mul_norm_rpow_le_of_ae_le {E : Type*} [NormedAddCommGroup E]
     [IsFiniteMeasure ν] {θ : β → ℝ} {g : β → E} {K γ q q' : ℝ} (hγ : 1 ≤ γ)
     (hq : q.HolderConjugate q') (hθm : AEStronglyMeasurable θ ν)
@@ -454,11 +479,11 @@ theorem integral_rpow_mul_norm_rpow_le_of_ae_le {E : Type*} [NormedAddCommGroup 
     (hθ.mono fun x hx => Real.rpow_nonneg (Real.rpow_nonneg hx.1 γ) q')) hθq hq.symm.inv_nonneg)
     (Real.rpow_nonneg (integral_nonneg fun x => by positivity) _)
 
-/-- **Hölder's inequality with a bounded weight, for averages.** Let `θ` be a measurable weight
-with `0 ≤ θ ≤ K` almost everywhere on a set `s`, let `γ ≥ 1`, and let `‖g‖ ∈ L^{γq}(s)` for a
-pair of Hölder conjugate exponents `q, q'`. Then
-`⨍_s θ^γ ‖g‖^γ ≤ (K^(γq' - 1) ⨍_s θ)^(1/q') (⨍_s ‖g‖^(γq))^(1/q)`: the normalization
-`|s|⁻¹ = |s|^(-1/q') |s|^(-1/q)` splits between the two factors. -/
+/-- *Hölder's inequality with a bounded weight, for averages.* Let {lean}`θ` be a measurable weight
+with $`0 \le \theta \le K` almost everywhere on a set {lean}`s`, let $`\gamma \ge 1`, and let
+$`\|g\| \in L^{\gamma q}(s)` for a pair of Hölder conjugate exponents $`q, q'`. Then
+$`⨍_s \theta^\gamma \|g\|^\gamma \le \left(K^{\gamma q' - 1} ⨍_s \theta\right)^{1/q'} \left(⨍_s \|g\|^{\gamma q}\right)^{1/q}`:
+the normalization $`|s|^{-1} = |s|^{-1/q'} |s|^{-1/q}` splits between the two factors. -/
 theorem setAverage_rpow_mul_norm_rpow_le_of_ae_le {E : Type*} [NormedAddCommGroup E] {s : Set β}
     {θ : β → ℝ} {g : β → E} {K γ q q' : ℝ} (hγ : 1 ≤ γ)
     (hq : q.HolderConjugate q') (hθm : AEStronglyMeasurable θ (ν.restrict s))
@@ -477,11 +502,11 @@ theorem setAverage_rpow_mul_norm_rpow_le_of_ae_le {E : Type*} [NormedAddCommGrou
   exact mul_le_mul_of_nonneg_left (integral_rpow_mul_norm_rpow_le_of_ae_le hγ hq hθm hθ hg)
     (inv_nonneg.2 measureReal_nonneg)
 
-/-- **Hölder's inequality with a bounded weight.** On a finite measure space, let `θ` be a
-measurable weight with `0 ≤ θ ≤ K` almost everywhere, and let `‖g‖ ∈ L^{2q}` for a pair of Hölder
-conjugate exponents `q, q'`. Then
-`∫ θ² ‖g‖² ≤ (K^(2q' - 1) ∫ θ)^(1/q') (∫ ‖g‖^(2q))^(1/q)`. This is the case `γ = 2` of
-`TauCeti.integral_rpow_mul_norm_rpow_le_of_ae_le`. -/
+/-- *Hölder's inequality with a bounded weight.* On a finite measure space, let {lean}`θ` be a
+measurable weight with $`0 \le \theta \le K` almost everywhere, and let $`\|g\| \in L^{2q}` for a
+pair of Hölder conjugate exponents $`q, q'`. Then
+$`\int \theta^2 \|g\|^2 \le \left(K^{2q' - 1} \int \theta\right)^{1/q'} \left(\int \|g\|^{2q}\right)^{1/q}`.
+This is the case $`\gamma = 2` of {name}`TauCeti.integral_rpow_mul_norm_rpow_le_of_ae_le`. -/
 theorem integral_sq_mul_norm_sq_le_of_ae_le {E : Type*} [NormedAddCommGroup E]
     [IsFiniteMeasure ν] {θ : β → ℝ} {g : β → E} {K q q' : ℝ} (hq : q.HolderConjugate q')
     (hθm : AEStronglyMeasurable θ ν) (hθ : ∀ᵐ x ∂ν, 0 ≤ θ x ∧ θ x ≤ K)
@@ -491,15 +516,16 @@ theorem integral_sq_mul_norm_sq_le_of_ae_le {E : Type*} [NormedAddCommGroup E]
   simpa only [Real.rpow_two] using
     integral_rpow_mul_norm_rpow_le_of_ae_le one_le_two hq hθm hθ hg
 
-/-- **Averaged form of a decay estimate with a Hölder-controlled error.** Let `|t| = δ^N |s|` with
-`δ > 0` and `0 < |s| < ∞`, let `θ` be measurable on `s` with `0 ≤ θ ≤ K` there, and let
-`‖g‖ ∈ L^{2q}(s)` for a pair of Hölder conjugate exponents `q, q'`. If
+/-- *Averaged form of a decay estimate with a Hölder-controlled error.* Let $`|t| = \delta^N |s|`
+with $`\delta > 0` and $`0 < |s| < \infty`, let {lean}`θ` be measurable on {lean}`s` with
+$`0 \le \theta \le K` there, and let $`\|g\| \in L^{2q}(s)` for a pair of Hölder conjugate exponents
+$`q, q'`. If
 
-`∫_t f ≤ C₁ δ^(N + 2) ∫_s F + C₂ (M ∫_s θ² ‖g‖² + ∫_s G)`
+$`\int_t f \le C_1 \delta^{N + 2} \int_s F + C_2 \left(M \int_s \theta^2 \|g\|^2 + \int_s G\right)`
 
-with `C₂, M ≥ 0`, then
+with $`C_2, M \ge 0`, then
 
-`⨍_t f ≤ C₁ δ² ⨍_s F + C₂ δ^(-N) (M (K^(2q' - 1) ⨍_s θ)^(1/q') (⨍_s ‖g‖^(2q))^(1/q) + ⨍_s G)`.
+$`⨍_t f \le C_1 \delta^2 ⨍_s F + C_2 \delta^{-N} \left(M \left(K^{2q' - 1} ⨍_s \theta\right)^{1/q'} \left(⨍_s \|g\|^{2q}\right)^{1/q} + ⨍_s G\right)`.
 
 This passes a Campanato-type decay estimate with a coefficient error to averages, which are
 invariant under dilations. -/
@@ -539,9 +565,9 @@ namespace MeasureTheory
 
 open scoped ENNReal
 
-/-- For a nonempty finite set `s` of cardinality `k`, the norm of the integral of the product
-over `s` is bounded by the average of the `k`th absolute moments. No independence or finiteness
-of the underlying measure is needed. -/
+/-- For a nonempty finite set {lean}`s` of cardinality $`k`, the norm of the integral of the product
+over {lean}`s` is bounded by the average of the $`k`th absolute moments. No independence or
+finiteness of the underlying measure is needed. -/
 theorem norm_integral_prod_le_inv_card_mul_sum_integral_norm_pow {Ω ι 𝕜 : Type*}
     [MeasurableSpace Ω] {μ : Measure Ω} [NormedCommRing 𝕜] [NormedSpace ℝ 𝕜]
     (f : ι → Ω → 𝕜) {s : Finset ι} (hs : s.Nonempty)
@@ -569,9 +595,9 @@ theorem norm_integral_prod_le_inv_card_mul_sum_integral_norm_pow {Ω ι 𝕜 : T
   simpa only [integral_finsetSum _ fun i hi ↦ (hf i hi).const_mul _, integral_const_mul,
     Finset.mul_sum] using hbound
 
-/-- **Cauchy–Schwarz inequality for lower Lebesgue integrals.** If `f` and `g` are a.e. measurable
-and `h x ^ 2 ≤ f x * g x` almost everywhere with respect to `μ`, then
-`(∫⁻ x, h x ∂μ) ^ 2 ≤ (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ)`. -/
+/-- *Cauchy–Schwarz inequality for lower Lebesgue integrals.* If {lean}`f` and {lean}`g` are a.e.
+measurable and $`h(x)^2 \le f(x) \cdot g(x)` almost everywhere with respect to {lean}`μ`, then
+{lean}`(∫⁻ x, h x ∂μ) ^ 2 ≤ (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ)`. -/
 theorem sq_lintegral_le {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} {f g h : Z → ℝ≥0∞}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) (h_sq : ∀ᵐ x ∂μ, h x ^ 2 ≤ f x * g x) :
     (∫⁻ x, h x ∂μ) ^ 2 ≤ (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ) := by
@@ -582,9 +608,10 @@ theorem sq_lintegral_le {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} {f g h 
     _ ≤ (∫⁻ x, f x ∂μ) ^ (2 : ℝ)⁻¹ * (∫⁻ x, g x ∂μ) ^ (2 : ℝ)⁻¹ :=
         ENNReal.lintegral_mul_norm_pow_le hf hg (by positivity) (by positivity) (by norm_num)
 
-/-- **The equality case of the Cauchy–Schwarz inequality against a constant.** For a finite
-measure `μ` and a real function `f` in `L²(μ)`, `(∫ f) ^ 2 = μ(univ) ∫ f ^ 2` if and only if `f` is
-almost everywhere equal to its average `⨍ x, f x ∂μ`. -/
+/-- *The equality case of the Cauchy–Schwarz inequality against a constant.* For a finite measure
+{lean}`μ` and a real function {lean}`f` in $`L^2(\mu)`,
+$`\left(\int f\right)^2 = \mu(\operatorname{univ}) \int f^2` if and only if {lean}`f` is almost
+everywhere equal to its average {lean}`⨍ x, f x ∂μ`. -/
 theorem MemLp.sq_integral_eq_measureReal_univ_mul_integral_sq_iff {Z : Type*}
     [MeasurableSpace Z] {μ : Measure Z} [IsFiniteMeasure μ] {f : Z → ℝ} (hf : MemLp f 2 μ) :
     (∫ x, f x ∂μ) ^ 2 = μ.real Set.univ * ∫ x, f x ^ 2 ∂μ ↔ f =ᵐ[μ] fun _ ↦ ⨍ x, f x ∂μ := by

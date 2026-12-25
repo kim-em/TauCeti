@@ -11,27 +11,30 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere convergence along a subsequence
 
-If the Lebesgue integrals of nonnegative functions `F n : α → ℝ≥0∞` tend to `0`, then along a
-subsequence the functions themselves tend to `0` almost everywhere. Choose the subsequence with
-integrals below `2⁻ʲ`: the sum `∑ⱼ F (φ j)` then has finite integral, so it is finite almost
-everywhere, and its terms tend to `0` there.
+If the Lebesgue integrals of nonnegative functions $`F n : \alpha \to \mathbb{R}\ge0\infty` tend to
+$`0`, then along a subsequence the functions themselves tend to $`0` almost everywhere. Choose the
+subsequence with integrals below $`2^{-j}`: the sum $`\sum_j F(\varphi(j))` then has finite
+integral, so it is finite almost everywhere, and its terms tend to $`0` there.
 
-Applied to the `p`-th powers of the errors of fields converging in `Lᵖ`, the same sum, plus the
-`p`-th power of the limit, dominates the `p`-th powers of the fields along the subsequence, since
-`‖x‖ᵖ ≤ 2ᵖ⁻¹ (‖a‖ᵖ + ‖x - a‖ᵖ)`.
+Applied to the $`p`-th powers of the errors of fields converging in $`L^p`, the same sum, plus the
+$`p`-th power of the limit, dominates the $`p`-th powers of the fields along the subsequence, since
+$`\|x\|^p \le 2^{p-1} (\|a\|^p + \|x - a\|^p)`.
 
 ## Main statements
 
-* `TauCeti.exists_strictMono_lintegral_tsum_ne_top_of_tendsto_lintegral`: a subsequence of
-  functions whose integrals tend to `0` has a sum with finite integral.
-* `TauCeti.exists_strictMono_ae_tendsto_zero_of_tendsto_lintegral`: a subsequence of functions
-  whose integrals tend to `0` tends to `0` almost everywhere.
-* `TauCeti.exists_strictMono_enorm_pow_le_and_ae_tendsto_of_tendsto_lintegral`: fields
-  converging in `Lᵖ` converge almost everywhere along a subsequence, along which their `p`-th
+* {forward}`TauCeti.exists_strictMono_lintegral_tsum_ne_top_of_tendsto_lintegral`: a subsequence of
+  functions whose integrals tend to $`0` has a sum with finite integral.
+* {forward}`TauCeti.exists_strictMono_ae_tendsto_zero_of_tendsto_lintegral`: a subsequence of
+  functions whose integrals tend to $`0` tends to $`0` almost everywhere.
+* {forward}`TauCeti.exists_strictMono_enorm_pow_le_and_ae_tendsto_of_tendsto_lintegral`: fields
+  converging in $`L^p` converge almost everywhere along a subsequence, along which their $`p`-th
   powers have a common integrable majorant.
 -/
 
@@ -53,10 +56,10 @@ theorem ae_tendsto_zero_of_tsum_lintegral_ne_top {F : ℕ → α → ℝ≥0∞}
   filter_upwards [ae_lt_top' (AEMeasurable.tsum hF) hfinite] with a ha
   exact ENNReal.tendsto_atTop_zero_of_tsum_ne_top ha.ne
 
-/-- **A subsequence with summable integrals.** If `F n : α → ℝ≥0∞` are almost everywhere
-measurable and `∫⁻ F n ∂μ → 0`, then along a subsequence the sum `∑ⱼ F (φ j)` has finite
-integral. It dominates every `F (φ j)`, which makes it a common integrable bound for a dominated
-convergence argument along the subsequence. -/
+/-- *A subsequence with summable integrals.* If $`F n : \alpha \to \mathbb{R}\ge0\infty` are almost
+everywhere measurable and $`\int^{-} F(n) \, d\mu \to 0`, then along a subsequence the sum
+$`\sum_j F(\varphi(j))` has finite integral. It dominates every $`F(\varphi(j))`, which makes it a
+common integrable bound for a dominated convergence argument along the subsequence. -/
 theorem exists_strictMono_lintegral_tsum_ne_top_of_tendsto_lintegral {F : ℕ → α → ℝ≥0∞}
     (hF : ∀ n, AEMeasurable (F n) μ) (h : Tendsto (fun n ↦ ∫⁻ a, F n a ∂μ) atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∫⁻ a, ∑' j, F (φ j) a ∂μ ≠ ∞ := by
@@ -67,8 +70,9 @@ theorem exists_strictMono_lintegral_tsum_ne_top_of_tendsto_lintegral {F : ℕ �
   rw [lintegral_tsum fun j ↦ hF (φ j)]
   exact ((_root_.tsum_le_tsum fun j ↦ (hlt j).le).trans_lt (by simp)).ne
 
-/-- **A subsequence converging almost everywhere.** If `F n : α → ℝ≥0∞` are almost everywhere
-measurable and `∫⁻ F n ∂μ → 0`, then along a subsequence `F (φ j) a → 0` for almost every `a`. -/
+/-- *A subsequence converging almost everywhere.* If $`F n : \alpha \to \mathbb{R}\ge0\infty` are
+almost everywhere measurable and $`\int^{-} F(n) \, d\mu \to 0`, then along a subsequence
+$`F(\varphi(j), a) \to 0` for almost every $`a`. -/
 theorem exists_strictMono_ae_tendsto_zero_of_tendsto_lintegral {F : ℕ → α → ℝ≥0∞}
     (hF : ∀ n, AEMeasurable (F n) μ) (h : Tendsto (fun n ↦ ∫⁻ a, F n a ∂μ) atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ᵐ a ∂μ, Tendsto (fun j ↦ F (φ j) a) atTop (𝓝 0) := by
@@ -78,10 +82,11 @@ theorem exists_strictMono_ae_tendsto_zero_of_tendsto_lintegral {F : ℕ → α �
   filter_upwards [ae_lt_top' (AEMeasurable.tsum fun j ↦ hF (φ j)) hsum] with a ha
   exact ENNReal.tendsto_atTop_zero_of_tsum_ne_top ha.ne
 
-/-- **A common majorant along a subsequence.** Let `F k` be fields converging to `H` in `Lᵖ`
-on measurable sets `U k ⊆ Ω`, `p ≠ 0` a natural number, with `‖H‖ ∈ Lᵖ(Ω)`, and let every point
-of `Ω` lie in `U k` for all large `k`. Then along a subsequence the powers `‖F (φ j)‖ᵖ` on
-`U (φ j)` have a common integrable majorant, and `F (φ j) → H` almost everywhere on `Ω`. -/
+/-- *A common majorant along a subsequence.* Let $`F(k)` be fields converging to {lean}`H` in $`L^p`
+on measurable sets $`U k \subseteq \Omega`, $`p \ne 0` a natural number, with
+$`\|H\| \in L^p(\Omega)`, and let every point of {lean}`Ω` lie in $`U(k)` for all large $`k`. Then
+along a subsequence the powers $`\|F(\varphi(j))\|^p` on $`U(\varphi(j))` have a common integrable
+majorant, and $`F(\varphi(j)) \to H` almost everywhere on {lean}`Ω`. -/
 theorem exists_strictMono_enorm_pow_le_and_ae_tendsto_of_tendsto_lintegral
     {E : Type*} [SeminormedAddCommGroup E] {p : ℕ} (hp : p ≠ 0) {Ω : Set α}
     (hΩ : MeasurableSet Ω) {U : ℕ → Set α} (hU : ∀ k, MeasurableSet (U k)) (hUΩ : ∀ k, U k ⊆ Ω)

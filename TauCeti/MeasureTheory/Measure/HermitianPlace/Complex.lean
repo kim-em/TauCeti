@@ -13,44 +13,54 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.RadialMoments
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex numbers as a place
 
-The field `ℂ` with complex conjugation is a place (`TauCeti.HermitianPlace.complex`), with
+The field $`\mathbb{C}` with complex conjugation is a place
+({forward}`TauCeti.HermitianPlace.complex`), with
 
-* `τ = 1/2` and `δ = i/2`;
-* `ν` the image of Lebesgue measure under `t ↦ it`, so that `(a, b) ↦ τδ⁻¹a + b = -ia + b`
-  carries `ν × ν` to Lebesgue measure on `ℂ`;
-* the modulus `mod u = |u|²` of a unit `u` (`MeasureTheory.distribHaarChar_complex_eq`): a complex
-  matrix `M` scales Lebesgue measure of `ℂⁿ` by `|det M|²`, the real determinant of `M`
-  (`TauCeti.map_mulVec_addHaar_eq_smul`);
-* the character `ψ(x) = exp(x - conj x) = exp(2i Im x)` (`TauCeti.HermitianPlace.complexChar`);
-* the Plancherel constant `c_ℂ = π²`, attained by the Gaussian `G(v) = exp(-|v|²)`, whose
-  transform `w ↦ ∫ G(v) ψ(conj v * w) dv` is `π exp(-|w|²)`
-  (`TauCeti.HermitianPlace.integral_gaussian_mul_complexChar`), of `L¹` norm `π²`;
-* every nonzero complex number a unit, and `|u|⁻² = g(u)²` for the locally integrable
-  `g(u) = |u|⁻¹`.
+* $`\tau = 1/2` and $`\delta = i/2`;
+* $`\nu` the image of Lebesgue measure under $`t \mapsto it`, so that
+  $`(a, b) \mapsto \tau\delta^{-1}a + b = -ia + b` carries $`\nu \times \nu` to Lebesgue measure on
+  $`\mathbb{C}`;
+* the modulus $`\operatorname{mod}(u) = |u|^2` of a unit $`u`
+  ({name}`MeasureTheory.distribHaarChar_complex_eq`): a complex matrix $`M` scales Lebesgue measure
+  of $`\mathbb{C}^n` by $`|\det M|^2`, the real determinant of $`M`
+  ({name}`TauCeti.map_mulVec_addHaar_eq_smul`);
+* the character $`\psi(x) = \exp(x - \operatorname{conj}(x)) = \exp(2i \operatorname{Im}(x))`
+  ({forward}`TauCeti.HermitianPlace.complexChar`);
+* the Plancherel constant $`c_{\mathbb{C}} = \pi^2`, attained by the Gaussian
+  $`G(v) = \exp(-|v|^2)`, whose transform
+  $`w \mapsto \int G(v) \psi(\operatorname{conj}(v) \cdot w)\, dv` is $`\pi \exp(-|w|^2)`
+  ({forward}`TauCeti.HermitianPlace.integral_gaussian_mul_complexChar`), of $`L^1` norm $`\pi^2`;
+* every nonzero complex number a unit, and $`|u|^{-2} = g(u)^2` for the locally integrable
+  $`g(u) = |u|^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.HermitianPlace.complexChar`: the character `x ↦ exp(x - conj x)` of `ℂ`.
-* `TauCeti.HermitianPlace.complex`: the place `ℂ`.
+* {forward}`TauCeti.HermitianPlace.complexChar`: the character
+  $`x \mapsto \exp(x - \operatorname{conj}(x))` of $`\mathbb{C}`.
+* {forward}`TauCeti.HermitianPlace.complex`: the place $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.HermitianPlace.integral_gaussian_mul_complexChar`,
-  `TauCeti.HermitianPlace.lintegral_enorm_integral_gaussian_mul_complexChar`: the transform of
-  the Gaussian under `ψ` and its `L¹` norm `π²`.
+* {forward}`TauCeti.HermitianPlace.integral_gaussian_mul_complexChar`,
+  {forward}`TauCeti.HermitianPlace.lintegral_enorm_integral_gaussian_mul_complexChar`: the transform
+  of the Gaussian under $`\psi` and its $`L^1` norm $`\pi^2`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis (1950), Chapter 2:
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, thesis (1950), Chapter 2:
   the archimedean places, their characters and self-dual measures.
 
-The data, and the Gaussian attaining `c_ℂ = π²`, are those of `New.Floors.complexPlace` in the Lean
-project grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean`.
+The data, and the Gaussian attaining $`c_{\mathbb{C}} = \pi^2`, are those of the source's complex
+place declaration (New.Floors.complexPlace) in the Lean project grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean.
 -/
 
 public section
@@ -60,21 +70,23 @@ open scoped ENNReal NNReal Real
 
 namespace TauCeti.HermitianPlace
 
-/-- The additive character `x ↦ exp(x - conj x) = exp(2i Im x)` of `ℂ`: the pullback of the
-character `Real.probChar` of `ℝ`, shifted by `2`, along the imaginary part. -/
+/-- The additive character
+$`x \mapsto \exp(x - \operatorname{conj}(x)) = \exp(2i \operatorname{Im}(x))` of $`\mathbb{C}`: the
+pullback of the character {name}`Real.probChar` of $`\mathbb{R}`, shifted by $`2`, along the
+imaginary part. -/
 noncomputable def complexChar : AddChar ℂ Circle :=
   (Real.probChar.mulShift 2).compAddMonoidHom imCLM.toLinearMap.toAddMonoidHom
 
-/-- `ψ(x) = exp(x - conj x)`. -/
+/-- $`\psi(x) = \exp(x - \operatorname{conj}(x))`. -/
 theorem complexChar_apply (x : ℂ) : (complexChar x : ℂ) = Complex.exp (x - conj x) := by
   simp [complexChar, Real.probChar_apply, sub_conj]
 
-/-- The character `x ↦ exp(x - conj x)` is continuous. -/
+/-- The character $`x \mapsto \exp(x - \operatorname{conj}(x))` is continuous. -/
 theorem continuous_complexChar : Continuous complexChar :=
   Real.continuous_probChar.comp (continuous_const.mul continuous_im)
 
-/-- The imaginary axis `t ↦ it`, as an isomorphism of topological groups from `ℝ` onto the skew
-elements of `ℂ`. -/
+/-- The imaginary axis $`t \mapsto it`, as an isomorphism of topological groups from $`\mathbb{R}`
+onto the skew elements of $`\mathbb{C}`. -/
 noncomputable def imaginaryAxisEquiv : ℝ ≃ₜ+ skewAdjoint ℂ where
   toFun t := ⟨t * I, by simp [skewAdjoint.mem_iff]⟩
   invFun z := (z : ℂ).im
@@ -91,19 +103,19 @@ noncomputable def imaginaryAxisEquiv : ℝ ≃ₜ+ skewAdjoint ℂ where
     simp [skewAdjoint.mem_iff]
   continuous_invFun := continuous_im.comp continuous_subtypeVal
 
-/-- The imaginary axis sends `t` to `it`. -/
+/-- The imaginary axis sends {lean}`t` to $`it`. -/
 @[simp]
 theorem coe_imaginaryAxisEquiv (t : ℝ) : (imaginaryAxisEquiv t : ℂ) = t * I := by
   simp [imaginaryAxisEquiv]
 
-/-- The inverse of the imaginary axis sends a skew element `z` to its imaginary part. -/
+/-- The inverse of the imaginary axis sends a skew element {lean}`z` to its imaginary part. -/
 @[simp]
 theorem imaginaryAxisEquiv_symm_apply (z : skewAdjoint ℂ) :
     imaginaryAxisEquiv.symm z = (z : ℂ).im :=
   (rfl)
 
-/-- `(a, b) ↦ -ia + b` carries the product of two copies of the image of Lebesgue measure under
-`t ↦ it` to Lebesgue measure on `ℂ`. -/
+/-- $`(a, b) \mapsto -ia + b` carries the product of two copies of the image of Lebesgue measure
+under $`t \mapsto it` to Lebesgue measure on $`\mathbb{C}`. -/
 theorem map_prod_imaginaryAxisEquiv :
     (((volume : Measure ℝ).map imaginaryAxisEquiv).prod
       ((volume : Measure ℝ).map imaginaryAxisEquiv)).map
@@ -115,8 +127,9 @@ theorem map_prod_imaginaryAxisEquiv :
   ext p : 1
   apply Complex.ext <;> simp
 
-/-- The transform `w ↦ ∫ G(v) ψ(conj v * w) dv` of the Gaussian `G(v) = exp(-|v|²)` under the
-character `ψ(x) = exp(x - conj x)` is `π exp(-|w|²)`. -/
+/-- The transform $`w \mapsto \int G(v) \psi(\operatorname{conj}(v) \cdot w)\, dv` of the Gaussian
+$`G(v) = \exp(-|v|^2)` under the character $`\psi(x) = \exp(x - \operatorname{conj}(x))` is
+$`\pi \exp(-|w|^2)`. -/
 theorem integral_gaussian_mul_complexChar (w : ℂ) :
     ∫ v : ℂ, (Real.exp (-‖v‖ ^ 2) : ℂ) * complexChar (conj v * w) =
       π * Complex.exp (-‖w‖ ^ 2) := by
@@ -138,7 +151,8 @@ theorem integral_gaussian_mul_complexChar (w : ℂ) :
     ring_nf
     simp [I_sq]
 
-/-- The transform of the Gaussian under `ψ(x) = exp(x - conj x)` has `L¹` norm `π²`. -/
+/-- The transform of the Gaussian under $`\psi(x) = \exp(x - \operatorname{conj}(x))` has $`L^1`
+norm $`\pi^2`. -/
 theorem lintegral_enorm_integral_gaussian_mul_complexChar :
     ∫⁻ w : ℂ, ‖∫ v : ℂ, (Real.exp (-‖v‖ ^ 2) : ℂ) * complexChar (conj v * w)‖ₑ =
       ENNReal.ofReal (π ^ 2) := by
@@ -155,9 +169,10 @@ theorem lintegral_enorm_integral_gaussian_mul_complexChar :
     (Filter.Eventually.of_forall fun w ↦ by positivity), integral_const_mul, hg]
   norm_num [sq]
 
-/-- The complex numbers with complex conjugation are a place, with `τ = 1/2`, `δ = i/2`, `ν` the
-image of Lebesgue measure under `t ↦ it`, the character `ψ(x) = exp(x - conj x)` and the
-Plancherel constant `c_ℂ = π²`; the modulus of a unit `u` is `distribHaarChar ℂ u = |u|²`. -/
+/-- The complex numbers with complex conjugation are a place, with $`\tau = 1/2`, $`\delta = i/2`,
+{name}`ν` the image of Lebesgue measure under $`t \mapsto it`, the character
+$`\psi(x) = \exp(x - \operatorname{conj}(x))` and the Plancherel constant $`c_{\mathbb{C}} = \pi^2`;
+the modulus of a unit $`u` is $`\operatorname{distribHaarChar}(\mathbb{C}, u) = |u|^2`. -/
 noncomputable def complex : HermitianPlace ℂ where
   τ := 2⁻¹
   τ_add_star := by simp [← two_mul]

@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
 public import Mathlib.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise uniqueness of continuous disintegrations
@@ -19,23 +22,23 @@ integrals against compactly supported continuous tests upgrades uniqueness to ev
 The fibres are represented as regular measures on a fixed locally compact Hausdorff space;
 their total mass need not be finite.
 
-`TauCeti.eq_of_continuous_lintegral_of_disintegration` applies to two families satisfying the
-same integration formula along an arbitrary map. No geometric structure on this map is needed
-for uniqueness. Regularity already ensures that the compactly supported test integrals are
-finite, so no separate finiteness assumption is required.
+{forward}`TauCeti.eq_of_continuous_lintegral_of_disintegration` applies to two families satisfying
+the same integration formula along an arbitrary map. No geometric structure on this map is needed
+for uniqueness. Regularity already ensures that the compactly supported test integrals are finite,
+so no separate finiteness assumption is required.
 
 ## Provenance
 
-`TauCeti.eq_of_continuous_lintegral_of_disintegration` is adapted from
-`New.Floors.Place.IsDisintegration.unique` (file
-`src/Lib/General/Measure/QuadricDisintegration.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The generalisation from Hermitian quadrics over a place to arbitrary maps and regular fibre
-measures is new here; the bespoke disintegration structure is replaced by explicit hypotheses.
+{forward}`TauCeti.eq_of_continuous_lintegral_of_disintegration` is adapted from the source's
+uniqueness lemma for disintegrations, New.Floors.Place.IsDisintegration.unique, (file
+[src/Lib/General/Measure/QuadricDisintegration.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Measure/QuadricDisintegration.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
+generalisation from Hermitian quadrics over a place to arbitrary maps and regular fibre measures is
+new here; the bespoke disintegration structure is replaced by explicit hypotheses.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill (1987), Theorem 2.14:
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill (1987), Theorem 2.14:
   uniqueness of a regular measure from its integrals against compactly supported continuous
   functions, used here through Mathlib's Riesz–Markov–Kakutani theorem.
 -/
@@ -48,11 +51,11 @@ open scoped ENNReal NNReal CompactlySupported
 namespace TauCeti
 
 /-- Two continuous families of regular measures satisfying the same disintegration formula
-along `π` agree at every parameter. Continuity means that the lower integrals of every
+along {lean}`π` agree at every parameter. Continuity means that the lower integrals of every
 nonnegative compactly supported continuous function depend continuously on the parameter.
 
 The base measure is sigma-finite and positive on nonempty open sets. The fibre measures may
-have infinite total mass. No measurability or continuity assumption on `π` is needed beyond
+have infinite total mass. No measurability or continuity assumption on {lean}`π` is needed beyond
 the two stated integration identities. -/
 theorem eq_of_continuous_lintegral_of_disintegration
     {X B : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]

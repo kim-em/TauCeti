@@ -9,21 +9,25 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.MeasureTheory.Function.JacobianOneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion on the positive half-line
 
-The substitution `x = y⁻¹` maps `(0, ∞)` onto itself with `|dx/dy| = y⁻²`, so for every
-`f : ℝ → ℝ≥0∞`, with no measurability hypothesis,
+The substitution $`x = y^{-1}` maps $`(0, \infty)` onto itself with $`|dx/dy| = y^{-2}`, so for
+every $`f : \mathbb{R} \to \mathbb{R}\ge0\infty`, with no measurability hypothesis,
 
-`∫⁻ y in (0, ∞), f (y⁻¹) = ∫⁻ x in (0, ∞), x⁻² f x`.
+$`\int^{-}_{y \in (0, \infty)} f(y^{-1}) = \int^{-}_{x \in (0, \infty)} x^{-2} f(x)`.
 
 The proof is the one-variable change of variables
-`MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul` for `y ↦ y⁻¹`.
+{name}`MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul` for $`y \mapsto y^{-1}`.
 
 ## Main results
 
-* `MeasureTheory.setLIntegral_Ioi_comp_inv`: `∫⁻ y in Ioi 0, f y⁻¹ = ∫⁻ x in Ioi 0, x⁻² f x`.
+* {forward}`MeasureTheory.setLIntegral_Ioi_comp_inv`:
+  $`\int^{-}_{y \in \operatorname{Ioi}(0)} f(y^{-1}) = \int^{-}_{x \in \operatorname{Ioi}(0)} x^{-2} f(x)`.
 -/
 
 public section
@@ -33,8 +37,8 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- **Inversion on the positive half-line.** For every `f : ℝ → ℝ≥0∞`,
-`∫⁻ y in (0, ∞), f (y⁻¹) = ∫⁻ x in (0, ∞), x⁻² f x`. -/
+/-- *Inversion on the positive half-line.* For every $`f : \mathbb{R} \to \mathbb{R}\ge0\infty`,
+$`\int^{-}_{y \in (0, \infty)} f(y^{-1}) = \int^{-}_{x \in (0, \infty)} x^{-2} f(x)`. -/
 theorem setLIntegral_Ioi_comp_inv (f : ℝ → ℝ≥0∞) :
     ∫⁻ y in Ioi 0, f y⁻¹ = ∫⁻ x in Ioi 0, ENNReal.ofReal (x ^ 2)⁻¹ * f x := by
   have himg : (fun x : ℝ ↦ x⁻¹) '' Ioi 0 = Ioi 0 := by

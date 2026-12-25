@@ -8,17 +8,21 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An exponential integral bound from a set and its complement
 
-For a nonpositive function `f` equal to a constant `z` outside a set `G`, the exponential
-moment is bounded by the outer measure of `G` plus `exp (z / ε)` times the total mass.
-No measurability of `f` or `G` and no finiteness of the measure are required.
+For a nonpositive function $`f` equal to a constant $`z` outside a set $`G`, the exponential
+moment is bounded by the outer measure of $`G` plus $`\exp (z / \varepsilon)` times the total mass.
+No measurability of $`f` or $`G` and no finiteness of the measure are required.
 
 ## Main results
 
-* `MeasureTheory.Measure.lintegral_ofReal_exp_div_le_measure_add`: the exponential moment bound.
+* {forward}`MeasureTheory.Measure.lintegral_ofReal_exp_div_le_measure_add`: the exponential moment
+  bound.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*}
 
-/-- The exponential moment of a nonpositive function `f` that equals `z` off a set `G` is at most
-`μ G + exp (z / ε) * μ univ`. -/
+/-- The exponential moment of a nonpositive function {lean}`f` that equals {lean}`z` off a set
+{lean}`G` is at most {lean}`μ G + ENNReal.ofReal (Real.exp (z / ε)) * μ Set.univ`. -/
 theorem lintegral_ofReal_exp_div_le_measure_add [MeasurableSpace X] (μ : Measure X)
     (ε : ℝ≥0) {G : Set X} {f : X → ℝ} {z : ℝ} (hf : ∀ y, f y ≤ 0) (hfG : ∀ y ∉ G, f y = z) :
     ∫⁻ y, ENNReal.ofReal (Real.exp (f y / ε)) ∂μ ≤

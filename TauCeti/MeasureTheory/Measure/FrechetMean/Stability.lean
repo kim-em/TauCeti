@@ -9,54 +9,60 @@ public import Mathlib.Topology.MetricSpace.Sequences
 public import TauCeti.MeasureTheory.Measure.FrechetMean.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 public import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of Fréchet barycenters under Wasserstein convergence
 
-Throughout, the exponent satisfies `1 ≤ p ≤ ∞`. The `p`-Fréchet radius
-`R_p(μ, x) = ‖d(x, ·)‖_{Lᵖ(μ)}` of a law `μ` on an extended pseudometric space `X` depends
-`1`-Lipschitz continuously on `μ` for the `p`-Wasserstein distance on laws on `X`:
+Throughout, the exponent satisfies $`1 \le p \le \infty`. The $`p`-Fréchet radius
+$`R_p(\mu, x) = \|d(x, \cdot)\|_{L^p(\mu)}` of a law $`\mu` on an extended pseudometric space $`X`
+depends $`1`-Lipschitz continuously on $`\mu` for the $`p`-Wasserstein distance on laws on $`X`:
 
-`R_p(μ, x) ≤ R_p(ν, x) + W_p(μ, ν)` and `R_p(ν, x) ≤ R_p(μ, x) + W_p(μ, ν)`.
+$`R_p(\mu, x) \le R_p(\nu, x) + W_p(\mu, \nu)` and $`R_p(\nu, x) \le R_p(\mu, x) + W_p(\mu, \nu)`.
 
-Indeed, along a coupling `π` of `μ` and `ν`, the triangle inequality `d(x, y) ≤ d(x, z) + d(z, y)`
-and Minkowski's inequality in `Lᵖ(π)` bound one radius by the other plus the `Lᵖ(π)` seminorm of
-the displacement. The same bound holds for the minimal radii `⨅ x, R_p(μ, x)`.
+Indeed, along a coupling $`\pi` of $`\mu` and $`\nu`, the triangle inequality
+$`d(x, y) \le d(x, z) + d(z, y)` and Minkowski's inequality in $`L^p(\pi)` bound one radius by the
+other plus the $`L^p(\pi)` seminorm of the displacement. The same bound holds for the minimal radii
+$`\inf_x R_p(\mu, x)`.
 
-This gives the consistency of Fréchet barycenters. Let laws `μᵢ` converge to a probability law `μ`
-in `W_p`, along any filter, and let `bᵢ` be a Fréchet barycenter of `μᵢ`. Then every cluster point
-of the barycenters `bᵢ` is a Fréchet barycenter of `μ`, and the minimal radii of the `μᵢ` converge
-to that of `μ`. If the `μᵢ` are probability laws as well, the barycenters stay eventually in every
-ball about a point `x₀` of radius larger than `2 R_p(μ, x₀)`.
+This gives the consistency of Fréchet barycenters. Let laws $`\mu_i` converge to a probability law
+$`\mu` in $`W_p`, along any filter, and let $`b_i` be a Fréchet barycenter of $`\mu_i`. Then every
+cluster point of the barycenters $`b_i` is a Fréchet barycenter of $`\mu`, and the minimal radii of
+the $`\mu_i` converge to that of $`\mu`. If the $`\mu_i` are probability laws as well, the
+barycenters stay eventually in every ball about a point $`x_0` of radius larger than
+$`2 R_p(\mu, x_0)`.
 
 On a proper metric space the barycenters therefore have a subsequence converging to a Fréchet
-barycenter of `μ`, and the whole family converges when `μ` has at most one barycenter, as in a
-CAT(0) space at exponent `2`.
+barycenter of $`\mu`, and the whole family converges when $`\mu` has at most one barycenter, as in a
+CAT(0) space at exponent $`2`.
 
-No topology on the space of laws enters: the hypothesis is only that `W_p(μᵢ, μ) → 0`. The carrier
-`X` may itself be a space of laws, so these statements apply to population laws `P ∈ P(P_p(Y))`
-on the Wasserstein space `P_p(Y)`, which is a Borel space for finite `p` over a Polish base; a
-Fréchet barycenter of `P` is then a Wasserstein barycenter. That space is not proper, and
-precompactness of Wasserstein barycenters needs an argument specific to it.
+No topology on the space of laws enters: the hypothesis is only that $`W_p(\mu_i, \mu) \to 0`. The
+carrier $`X` may itself be a space of laws, so these statements apply to population laws
+$`P \in P(P_p(Y))` on the Wasserstein space $`P_p(Y)`, which is a Borel space for finite $`p` over a
+Polish base; a Fréchet barycenter of $`P` is then a Wasserstein barycenter. That space is not
+proper, and precompactness of Wasserstein barycenters needs an argument specific to it.
 
 ## Main statements
 
-* `TauCeti.frechetRadius_le_add_wassersteinEDist` and
-  `TauCeti.frechetRadius_le_add_wassersteinEDist'`: the Fréchet radius is `1`-Lipschitz in the law
-  for the Wasserstein distance.
-* `TauCeti.tendsto_frechetRadius_of_tendsto_wassersteinEDist` and
-  `TauCeti.tendsto_iInf_frechetRadius_of_tendsto_wassersteinEDist`: Wasserstein convergence of
-  the laws gives convergence of the radii and of the minimal radii.
-* `TauCeti.isFrechetBarycenter_of_mapClusterPt`: every cluster point of Fréchet barycenters of
-  converging laws is a Fréchet barycenter of the limit law.
-* `TauCeti.eventually_edist_lt_of_isFrechetBarycenter`: such barycenters are eventually bounded.
-* `TauCeti.exists_isFrechetBarycenter_tendsto_comp` and
-  `TauCeti.tendsto_of_isFrechetBarycenter`: on a proper metric space, the barycenters converge
-  along a subsequence, and converge outright when the limit barycenter is unique.
+* {forward}`TauCeti.frechetRadius_le_add_wassersteinEDist` and
+  {forward}`TauCeti.frechetRadius_le_add_wassersteinEDist'`: the Fréchet radius is $`1`-Lipschitz in
+  the law for the Wasserstein distance.
+* {forward}`TauCeti.tendsto_frechetRadius_of_tendsto_wassersteinEDist` and
+  {forward}`TauCeti.tendsto_iInf_frechetRadius_of_tendsto_wassersteinEDist`: Wasserstein convergence
+  of the laws gives convergence of the radii and of the minimal radii.
+* {forward}`TauCeti.isFrechetBarycenter_of_mapClusterPt`: every cluster point of Fréchet barycenters
+  of converging laws is a Fréchet barycenter of the limit law.
+* {forward}`TauCeti.eventually_edist_lt_of_isFrechetBarycenter`: such barycenters are eventually
+  bounded.
+* {forward}`TauCeti.exists_isFrechetBarycenter_tendsto_comp` and
+  {forward}`TauCeti.tendsto_of_isFrechetBarycenter`: on a proper metric space, the barycenters
+  converge along a subsequence, and converge outright when the limit barycenter is unique.
 
 ## References
 
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Relat. Fields 168 (2017), 901--917.
 -/
 
@@ -79,8 +85,8 @@ section Lipschitz
 variable (hp : 1 ≤ p)
 include hp
 
-/-- Along a coupling `π` of `μ` and `ν`, the Fréchet radius of `μ` at `x` is at most that of `ν`
-plus the `Lᵖ(π)` seminorm of the displacement. -/
+/-- Along a coupling {lean}`π` of {lean}`μ` and {lean}`ν`, the Fréchet radius of {lean}`μ` at
+{lean}`x` is at most that of {lean}`ν` plus the $`L^p(\pi)` seminorm of the displacement. -/
 theorem IsCoupling.frechetRadius_le_add {π : Measure (X × X)} {μ ν : Measure X}
     (hπ : IsCoupling π μ ν) (x : X) :
     frechetRadius p μ x ≤
@@ -95,8 +101,8 @@ theorem IsCoupling.frechetRadius_le_add {π : Measure (X × X)} {μ ν : Measure
           simpa [edist_comm z.2 z.1] using edist_triangle x z.2 z.1
     _ ≤ _ := eLpNorm_add_le hp
 
-/-- Along a coupling `π` of `μ` and `ν`, the Fréchet radius of `ν` at `x` is at most that of `μ`
-plus the `Lᵖ(π)` seminorm of the displacement. -/
+/-- Along a coupling {lean}`π` of {lean}`μ` and {lean}`ν`, the Fréchet radius of {lean}`ν` at
+{lean}`x` is at most that of {lean}`μ` plus the $`L^p(\pi)` seminorm of the displacement. -/
 theorem IsCoupling.frechetRadius_le_add' {π : Measure (X × X)} {μ ν : Measure X}
     (hπ : IsCoupling π μ ν) (x : X) :
     frechetRadius p ν x ≤
@@ -111,28 +117,29 @@ theorem IsCoupling.frechetRadius_le_add' {π : Measure (X × X)} {μ ν : Measur
           simpa using edist_triangle x z.1 z.2
     _ ≤ _ := eLpNorm_add_le hp
 
-/-- **The Fréchet radius is `1`-Lipschitz in the law.** The Fréchet radius of `μ` at `x` is at
-most that of `ν` plus the `p`-Wasserstein distance from `μ` to `ν`. -/
+/-- *The Fréchet radius is $`1`-Lipschitz in the law.* The Fréchet radius of {lean}`μ` at {lean}`x`
+is at most that of {lean}`ν` plus the {lean}`p`-Wasserstein distance from {lean}`μ` to {lean}`ν`. -/
 theorem frechetRadius_le_add_wassersteinEDist (μ ν : Measure X) (x : X) :
     frechetRadius p μ x ≤ frechetRadius p ν x + wassersteinEDist p μ ν := by
   rw [← tsub_le_iff_left]
   exact le_wassersteinEDist fun π hπ ↦ tsub_le_iff_left.2 (hπ.frechetRadius_le_add hp x)
 
-/-- The mirror image of `TauCeti.frechetRadius_le_add_wassersteinEDist`: the Fréchet radius of `ν`
-at `x` is at most that of `μ` plus the `p`-Wasserstein distance from `μ` to `ν`. -/
+/-- The mirror image of {name}`TauCeti.frechetRadius_le_add_wassersteinEDist`: the Fréchet radius of
+{lean}`ν` at {lean}`x` is at most that of {lean}`μ` plus the {lean}`p`-Wasserstein distance from
+{lean}`μ` to {lean}`ν`. -/
 theorem frechetRadius_le_add_wassersteinEDist' (μ ν : Measure X) (x : X) :
     frechetRadius p ν x ≤ frechetRadius p μ x + wassersteinEDist p μ ν := by
   rw [← tsub_le_iff_left]
   exact le_wassersteinEDist fun π hπ ↦ tsub_le_iff_left.2 (hπ.frechetRadius_le_add' hp x)
 
-/-- The minimal Fréchet radius of `μ` is at most that of `ν` plus the `p`-Wasserstein distance
-from `μ` to `ν`. -/
+/-- The minimal Fréchet radius of {lean}`μ` is at most that of {lean}`ν` plus the
+{lean}`p`-Wasserstein distance from {lean}`μ` to {lean}`ν`. -/
 theorem iInf_frechetRadius_le_add_wassersteinEDist (μ ν : Measure X) :
     ⨅ x, frechetRadius p μ x ≤ (⨅ x, frechetRadius p ν x) + wassersteinEDist p μ ν := by
   rw [ENNReal.iInf_add]
   exact iInf_mono fun x ↦ frechetRadius_le_add_wassersteinEDist hp μ ν x
 
-/-- The mirror image of `TauCeti.iInf_frechetRadius_le_add_wassersteinEDist`. -/
+/-- The mirror image of {name}`TauCeti.iInf_frechetRadius_le_add_wassersteinEDist`. -/
 theorem iInf_frechetRadius_le_add_wassersteinEDist' (μ ν : Measure X) :
     ⨅ x, frechetRadius p ν x ≤ (⨅ x, frechetRadius p μ x) + wassersteinEDist p μ ν := by
   rw [ENNReal.iInf_add]
@@ -140,8 +147,8 @@ theorem iInf_frechetRadius_le_add_wassersteinEDist' (μ ν : Measure X) :
 
 variable {ι : Type v} {l : Filter ι} {μs : ι → Measure X} {μ : Measure X}
 
-/-- If laws `μᵢ` converge to `μ` in `W_p`, their Fréchet radii at every point converge to that of
-`μ`. -/
+/-- If laws $`\mu_i` converge to {lean}`μ` in $`W_p`, their Fréchet radii at every point converge to
+that of {lean}`μ`. -/
 theorem tendsto_frechetRadius_of_tendsto_wassersteinEDist
     (hμ : Tendsto (fun i ↦ wassersteinEDist p (μs i) μ) l (𝓝 0)) (x : X) :
     Tendsto (fun i ↦ frechetRadius p (μs i) x) l (𝓝 (frechetRadius p μ x)) :=
@@ -149,7 +156,8 @@ theorem tendsto_frechetRadius_of_tendsto_wassersteinEDist
     (.of_forall fun i ↦ frechetRadius_le_add_wassersteinEDist hp (μs i) μ x)
     (.of_forall fun i ↦ frechetRadius_le_add_wassersteinEDist' hp (μs i) μ x)
 
-/-- If laws `μᵢ` converge to `μ` in `W_p`, their minimal Fréchet radii converge to that of `μ`. -/
+/-- If laws $`\mu_i` converge to {lean}`μ` in $`W_p`, their minimal Fréchet radii converge to that
+of {lean}`μ`. -/
 theorem tendsto_iInf_frechetRadius_of_tendsto_wassersteinEDist
     (hμ : Tendsto (fun i ↦ wassersteinEDist p (μs i) μ) l (𝓝 0)) :
     Tendsto (fun i ↦ ⨅ x, frechetRadius p (μs i) x) l (𝓝 (⨅ x, frechetRadius p μ x)) :=
@@ -157,9 +165,10 @@ theorem tendsto_iInf_frechetRadius_of_tendsto_wassersteinEDist
     (.of_forall fun i ↦ iInf_frechetRadius_le_add_wassersteinEDist hp (μs i) μ)
     (.of_forall fun i ↦ iInf_frechetRadius_le_add_wassersteinEDist' hp (μs i) μ)
 
-/-- **Consistency of Fréchet barycenters.** If laws `μᵢ` converge in `W_p` to a probability law
-`μ` along a filter `l`, and `bᵢ` is eventually a Fréchet barycenter of `μᵢ`, then every cluster
-point of the barycenters `bᵢ` along `l` is a Fréchet barycenter of `μ`. -/
+/-- *Consistency of Fréchet barycenters.* If laws $`\mu_i` converge in $`W_p` to a probability law
+{lean}`μ` along a filter {lean}`l`, and $`b_i` is eventually a Fréchet barycenter of $`\mu_i`, then
+every cluster point of the barycenters $`b_i` along {lean}`l` is a Fréchet barycenter of {lean}`μ`.
+-/
 theorem isFrechetBarycenter_of_mapClusterPt [IsProbabilityMeasure μ] {b : ι → X} {c : X}
     (hμ : Tendsto (fun i ↦ wassersteinEDist p (μs i) μ) l (𝓝 0))
     (hb : ∀ᶠ i in l, IsFrechetBarycenter p (μs i) (b i)) (hc : MapClusterPt c l b) :
@@ -192,9 +201,10 @@ theorem isFrechetBarycenter_of_mapClusterPt [IsProbabilityMeasure μ] {b : ι �
     exact (isFrechetMinimizer_iff.1 (isFrechetBarycenter_iff.1 hi).2 y).trans
       (frechetRadius_le_add_wassersteinEDist hp (μs i) μ y)
 
-/-- **Boundedness of Fréchet barycenters.** If probability laws `μᵢ` converge in `W_p` to a
-probability law `μ`, and `bᵢ` is eventually a Fréchet barycenter of `μᵢ`, then for every point
-`x₀` the barycenters eventually lie within any distance `r > 2 R_p(μ, x₀)` of `x₀`. -/
+/-- *Boundedness of Fréchet barycenters.* If probability laws $`\mu_i` converge in $`W_p` to a
+probability law {lean}`μ`, and $`b_i` is eventually a Fréchet barycenter of $`\mu_i`, then for every
+point {lean}`x₀` the barycenters eventually lie within any distance $`r > 2 R_p(\mu, x_0)` of
+{lean}`x₀`. -/
 theorem eventually_edist_lt_of_isFrechetBarycenter [∀ i, IsProbabilityMeasure (μs i)]
     {b : ι → X} (hμ : Tendsto (fun i ↦ wassersteinEDist p (μs i) μ) l (𝓝 0))
     (hb : ∀ᶠ i in l, IsFrechetBarycenter p (μs i) (b i)) {x₀ : X} {r : ℝ≥0∞}
@@ -217,9 +227,9 @@ variable {Y : Type u} [PseudoMetricSpace Y] [MeasurableSpace Y] [OpensMeasurable
   [ProperSpace Y] {p : ℝ≥0∞} (hp : 1 ≤ p)
 include hp
 
-/-- On a proper metric space, if probability laws `μᵢ` converge in `W_p` to a probability law `μ`
-and `bᵢ` is eventually a Fréchet barycenter of `μᵢ`, then the barycenters eventually lie in a
-compact set. -/
+/-- On a proper metric space, if probability laws $`\mu_i` converge in $`W_p` to a probability law
+{lean}`μ` and $`b_i` is eventually a Fréchet barycenter of $`\mu_i`, then the barycenters eventually
+lie in a compact set. -/
 private theorem exists_isCompact_eventually_mem {ι : Type v} {l : Filter ι} [l.NeBot]
     {μs : ι → Measure Y} [∀ i, IsProbabilityMeasure (μs i)] {μ : Measure Y} {b : ι → Y}
     (hμ : Tendsto (fun i ↦ wassersteinEDist p (μs i) μ) l (𝓝 0))
@@ -240,10 +250,10 @@ private theorem exists_isCompact_eventually_mem {ι : Type v} {l : Filter ι} [l
   rw [Metric.mem_closedBall, dist_edist]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hj.le
 
-/-- **Fréchet barycenters converge along a subsequence.** On a proper metric space, if probability
-laws `μₙ` converge in `W_p` to a law `μ` (which is then a probability law) and `bₙ` is a Fréchet
-barycenter of `μₙ` for all large `n`, then some subsequence of the barycenters converges to a
-Fréchet barycenter of `μ`. -/
+/-- *Fréchet barycenters converge along a subsequence.* On a proper metric space, if probability
+laws $`\mu_n` converge in $`W_p` to a law {lean}`μ` (which is then a probability law) and $`b_n` is
+a Fréchet barycenter of $`\mu_n` for all large $`n`, then some subsequence of the barycenters
+converges to a Fréchet barycenter of {lean}`μ`. -/
 theorem exists_isFrechetBarycenter_tendsto_comp {μs : ℕ → Measure Y}
     [∀ n, IsProbabilityMeasure (μs n)] {μ : Measure Y} {b : ℕ → Y}
     (hμ : Tendsto (fun n ↦ wassersteinEDist p (μs n) μ) atTop (𝓝 0))
@@ -258,9 +268,10 @@ theorem exists_isFrechetBarycenter_tendsto_comp {μs : ℕ → Measure Y}
   exact ⟨c, isFrechetBarycenter_of_mapClusterPt hp hμ hb
     (hbφ.mapClusterPt.of_comp hφ.tendsto_atTop), φ, hφ, hbφ⟩
 
-/-- **Fréchet barycenters converge to a unique limit barycenter.** On a proper metric space, if
-probability laws `μᵢ` converge in `W_p` to a law `μ` (which is then a probability law) whose only
-Fréchet barycenter is `c`, and `bᵢ` is eventually a Fréchet barycenter of `μᵢ`, then `bᵢ → c`. -/
+/-- *Fréchet barycenters converge to a unique limit barycenter.* On a proper metric space, if
+probability laws $`\mu_i` converge in $`W_p` to a law {lean}`μ` (which is then a probability law)
+whose only Fréchet barycenter is {lean}`c`, and $`b_i` is eventually a Fréchet barycenter of
+$`\mu_i`, then $`b_i \to c`. -/
 theorem tendsto_of_isFrechetBarycenter {ι : Type v} {l : Filter ι} {μs : ι → Measure Y}
     [∀ i, IsProbabilityMeasure (μs i)] {μ : Measure Y} {b : ι → Y}
     {c : Y} (hμ : Tendsto (fun i ↦ wassersteinEDist p (μs i) μ) l (𝓝 0))

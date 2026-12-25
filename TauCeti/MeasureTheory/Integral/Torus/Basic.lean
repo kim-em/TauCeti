@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.TorusIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-! # Finite operations and monomials under torus integration
 
 Torus integration commutes with finite sums of integrable functions and with multiplying

@@ -10,21 +10,24 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly continuous families of densities
 
-Let `ρ t` be a family of real densities on a measure space `(E, μ)`, indexed by time. It is weakly
-continuous on a set `S` of times when `t ↦ ∫ ρ t g` is continuous on `S` for every test function
-`g` in some class. This file records two consequences.
+Let $`\rho t` be a family of real densities on a measure space $`(E, \mu)`, indexed by time. It is
+weakly continuous on a set $`S` of times when $`t \mapsto \int \rho t \, g` is continuous on $`S`
+for every test function $`g` in some class. This file records two consequences.
 
-* If `ρ t` is bounded in `L¹` on a compact set `S` and weakly continuous against continuous
-  compactly supported functions, then `t ↦ ∫ ρ t G t` is continuous on `S` for a test function
-  `G t` that moves continuously in time inside a fixed compact set
-  (`TauCeti.continuousOn_integral_mul`).
-* A bound on `|∫ ρ t g|` at almost every time of `(a, b)` passes to every time of `[a, b]` for a
-  family equal to `ρ` at almost every time whose pairing with `g` is continuous on `[a, b]`
-  (`TauCeti.abs_integral_mul_le_of_ae`).
+* If $`\rho t` is bounded in $`L^1` on a compact set $`S` and weakly continuous against continuous
+  compactly supported functions, then $`t \mapsto \int \rho t \, G t` is continuous on $`S` for a
+  test function $`G t` that moves continuously in time inside a fixed compact set
+  ({forward}`TauCeti.continuousOn_integral_mul`).
+* A bound on $`|\int \rho t \, g|` at almost every time of $`(a, b)` passes to every time of
+  $`[a, b]` for a family equal to $`\rho` at almost every time whose pairing with $`g` is continuous
+  on $`[a, b]` ({forward}`TauCeti.abs_integral_mul_le_of_ae`).
 -/
 
 public section
@@ -36,9 +39,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
 
-/-- **Time continuity of pairings.** Let `ρ t` be bounded in `L¹` on a compact set `S` of times and
-weakly continuous against continuous compactly supported functions. If `G` is continuous on
-`S × E` and vanishes off a fixed compact set, then `t ↦ ∫ ρ t G t` is continuous on `S`. -/
+/-- *Time continuity of pairings.* Let $`\rho t` be bounded in $`L^1` on a compact set {lean}`S` of
+times and weakly continuous against continuous compactly supported functions. If {lean}`G` is
+continuous on $`S \times E` and vanishes off a fixed compact set, then
+$`t \mapsto \int \rho t \, G t` is continuous on {lean}`S`. -/
 theorem continuousOn_integral_mul {ρ : ℝ → E → ℝ} {G : ℝ → E → ℝ} {S : Set ℝ} (hS : IsCompact S)
     {A : ℝ} (hρ : ∀ t ∈ S, Integrable (ρ t) μ) (hA : ∀ t ∈ S, ∫ x, ‖ρ t x‖ ∂μ ≤ A)
     (hρc : ∀ g : E → ℝ, Continuous g → HasCompactSupport g →
@@ -90,9 +94,9 @@ theorem continuousOn_integral_mul {ρ : ℝ → E → ℝ} {G : ℝ → E → �
     _ < ε := by linarith
 
 omit [NormedAddCommGroup E] [BorelSpace E] in
-/-- A bound on `|∫ ρ t g|` valid at almost every time of `(a, b)` passes to every time of
-`[a, b]` for a family `ρ'` equal to `ρ` at almost every time whose pairing `t ↦ ∫ ρ' t g` with `g`
-is continuous on `[a, b]`. -/
+/-- A bound on $`|\int \rho t \, g|` valid at almost every time of $`(a, b)` passes to every time of
+$`[a, b]` for a family {lean}`ρ'` equal to {lean}`ρ` at almost every time whose pairing
+$`t \mapsto \int \rho' t \, g` with {lean}`g` is continuous on $`[a, b]`. -/
 theorem abs_integral_mul_le_of_ae {ρ ρ' : ℝ → E → ℝ} {a b : ℝ} (hab : a < b)
     (hρ' : ∀ᵐ t ∂volume.restrict (Ioo a b), ρ' t =ᵐ[μ] ρ t)
     {g : E → ℝ} (hc : ContinuousOn (fun t ↦ ∫ x, ρ' t x * g x ∂μ) (Icc a b)) {C : ℝ}

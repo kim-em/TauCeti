@@ -11,48 +11,52 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.Haar.Disintegration
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.MeasureTheory.Measure.Haar.Differentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null preimages under submersions of finite-dimensional spaces
 
-Let `E₀` and `E` be finite-dimensional real normed spaces with additive Haar measures `μ₀` and
-`μ`. A map `θ : E₀ → E` that is a `C¹` submersion on a set `A`, in the chart normal form
-`Manifold.IsSubmersionAt`, pulls `μ`-null sets back to sets whose intersection with `A` is
-`μ₀`-null. The same holds on a set at each point of which `θ` is `C¹` with surjective derivative,
-since such a map has the normal form there by the inverse function theorem
-(`ContDiffAt.isSubmersionAt_of_surjective_fderiv`). Neither injectivity nor properness of `θ` is
-required, and the dimensions of `E₀` and `E` may differ.
+Let $`E_0` and $`E` be finite-dimensional real normed spaces with additive Haar measures $`\mu_0`
+and $`\mu`. A map $`\theta : E_0 \to E` that is a $`C^1` submersion on a set $`A`, in the chart
+normal form {name}`Manifold.IsSubmersionAt`, pulls $`\mu`-null sets back to sets whose intersection
+with $`A` is $`\mu_0`-null. The same holds on a set at each point of which $`\theta` is $`C^1` with
+surjective derivative, since such a map has the normal form there by the inverse function theorem
+({name}`ContDiffAt.isSubmersionAt_of_surjective_fderiv`). Neither injectivity nor properness of
+$`\theta` is required, and the dimensions of $`E_0` and $`E` may differ.
 
-In the normal form, `θ` reads as the linear surjection
-`Manifold.IsSubmersionAtOfComplement.projection` between charts which are `C¹` diffeomorphisms
-of open sets. Chart images of null sets are null (`DifferentiableOn.addHaar_image_eq_zero`), and
-the pushforward of a Haar measure under a linear surjection is a multiple of a Haar measure
-(`LinearMap.exists_map_addHaar_eq_smul_addHaar`), so it has the same null sets.
-Countably many normal-form charts cover `A`.
+In the normal form, $`\theta` reads as the linear surjection
+{name}`Manifold.IsSubmersionAtOfComplement.projection` between charts which are $`C^1`
+diffeomorphisms of open sets. Chart images of null sets are null
+({name}`DifferentiableOn.addHaar_image_eq_zero`), and the pushforward of a Haar measure under a
+linear surjection is a multiple of a Haar measure
+({name}`LinearMap.exists_map_addHaar_eq_smul_addHaar`), so it has the same null sets. Countably many
+normal-form charts cover $`A`.
 
-Consequently, when `θ` maps `A` into `Ω`, it is quasi-measure-preserving from `μ₀.restrict A` to
-`μ.restrict Ω`, so almost-everywhere statements on `Ω` pull back along `θ` to `A`, and composition
-with `θ` preserves almost-everywhere strong measurability. This is how local integrability classes
-pull back along submersions.
+Consequently, when $`\theta` maps $`A` into $`\Omega`, it is quasi-measure-preserving from
+$`\mu_0|_A` to $`\mu|_\Omega`, so almost-everywhere statements on $`\Omega` pull back along
+$`\theta` to $`A`, and composition with $`\theta` preserves almost-everywhere strong measurability.
+This is how local integrability classes pull back along submersions.
 
 ## Main results
 
-* `TauCeti.addHaar_preimage_inter_eq_zero_of_isSubmersionAt`: a submersion in normal form at
-  every point of `A` has `μ₀ (θ ⁻¹' s ∩ A) = 0` whenever `μ s = 0`.
-* `TauCeti.quasiMeasurePreserving_restrict_of_isSubmersionAt`: such a map from a set `A` into `Ω`
-  is quasi-measure-preserving from `μ₀.restrict A` to `μ.restrict Ω`.
-* `TauCeti.addHaar_preimage_inter_eq_zero_of_surjective_fderiv`,
-  `TauCeti.quasiMeasurePreserving_restrict_of_surjective_fderiv`: the same for a map that is `C¹`
-  with surjective derivative at every point of `A`.
-* `ContDiffOn.addHaar_preimage_inter_eq_zero_of_surjective_fderiv`,
-  `ContDiffOn.quasiMeasurePreserving_restrict_of_surjective_fderiv`: the same on an open set where
-  `θ` is `C¹` with surjective derivative.
-* `MeasureTheory.AEStronglyMeasurable.comp_contDiffOn_of_surjective_fderiv`: precomposition with
-  such a map preserves almost-everywhere strong measurability.
+* {forward}`TauCeti.addHaar_preimage_inter_eq_zero_of_isSubmersionAt`: a submersion in normal form
+  at every point of $`A` has $`\mu_0(\theta^{-1}(s) \cap A) = 0` whenever $`\mu s = 0`.
+* {forward}`TauCeti.quasiMeasurePreserving_restrict_of_isSubmersionAt`: such a map from a set $`A`
+  into $`\Omega` is quasi-measure-preserving from $`\mu_0|_A` to $`\mu|_\Omega`.
+* {forward}`TauCeti.addHaar_preimage_inter_eq_zero_of_surjective_fderiv`,
+  {forward}`TauCeti.quasiMeasurePreserving_restrict_of_surjective_fderiv`: the same for a map that
+  is $`C^1` with surjective derivative at every point of $`A`.
+* {forward}`ContDiffOn.addHaar_preimage_inter_eq_zero_of_surjective_fderiv`,
+  {forward}`ContDiffOn.quasiMeasurePreserving_restrict_of_surjective_fderiv`: the same on an open
+  set where $`\theta` is $`C^1` with surjective derivative.
+* {forward}`MeasureTheory.AEStronglyMeasurable.comp_contDiffOn_of_surjective_fderiv`: precomposition
+  with such a map preserves almost-everywhere strong measurability.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Theorem 4.12 (the rank theorem for submersions) and Chapter 6 (sets of measure zero).
 -/
 
@@ -103,8 +107,9 @@ private theorem addHaar_preimage_inter_domChart_source_eq_zero {F : Type*}
   simpa [OpenPartialHomeomorph.extend_coe, φ, ψ, P] using h.codChart_extend_apply hzφ
 
 variable (μ₀) in
-/-- **Submersions pull back null sets.** If `θ : E₀ → E` is a `C¹` submersion in normal form at
-every point of `A`, then the preimage of a `μ`-null set meets `A` in a `μ₀`-null set. -/
+/-- *Submersions pull back null sets.* If $`\theta : E_0 \to E` is a $`C^1` submersion in normal
+form at every point of {lean}`A`, then the preimage of a {lean}`μ`-null set meets {lean}`A` in a
+{lean}`μ₀`-null set. -/
 theorem addHaar_preimage_inter_eq_zero_of_isSubmersionAt
     (hθ : ∀ x ∈ A, IsSubmersionAt 𝓘(ℝ, E₀) 𝓘(ℝ, E) n θ x) (hn : 1 ≤ n) (hs : μ s = 0) :
     μ₀ (θ ⁻¹' s ∩ A) = 0 := by
@@ -117,8 +122,9 @@ theorem addHaar_preimage_inter_eq_zero_of_isSubmersionAt
     (fun y hy ↦ ⟨hy.1.1, hy.2⟩)
 
 variable (μ₀ μ) in
-/-- If `θ` is a `C¹` submersion in normal form at every point of a set `A` and maps
-`A` into `Ω`, then `θ` is quasi-measure-preserving from `μ₀.restrict A` to `μ.restrict Ω`. -/
+/-- If {lean}`θ` is a $`C^1` submersion in normal form at every point of a set {lean}`A` and maps
+{lean}`A` into {lean}`Ω`, then {lean}`θ` is quasi-measure-preserving from {lean}`μ₀.restrict A` to
+{lean}`μ.restrict Ω`. -/
 theorem quasiMeasurePreserving_restrict_of_isSubmersionAt
     (hθ : ∀ x ∈ A, IsSubmersionAt 𝓘(ℝ, E₀) 𝓘(ℝ, E) n θ x) (hn : 1 ≤ n)
     (hmaps : MapsTo θ A Ω) :
@@ -137,9 +143,9 @@ theorem quasiMeasurePreserving_restrict_of_isSubmersionAt
   exact measure_mono_null hsub (addHaar_preimage_inter_eq_zero_of_isSubmersionAt μ₀ hθ hn ht0)
 
 variable (μ₀) in
-/-- **`C¹` maps with surjective derivative pull back null sets.** If `θ` is `C¹` at every point of
-`A` with surjective derivative there, then the preimage of a `μ`-null set meets `A` in a
-`μ₀`-null set. -/
+/-- *$`C^1` maps with surjective derivative pull back null sets.* If {lean}`θ` is $`C^1` at every
+point of {lean}`A` with surjective derivative there, then the preimage of a {lean}`μ`-null set meets
+{lean}`A` in a {lean}`μ₀`-null set. -/
 theorem addHaar_preimage_inter_eq_zero_of_surjective_fderiv (hθ : ∀ x ∈ A, ContDiffAt ℝ 1 θ x)
     (hsurj : ∀ x ∈ A, Surjective (fderiv ℝ θ x)) (hs : μ s = 0) :
     μ₀ (θ ⁻¹' s ∩ A) = 0 :=
@@ -147,8 +153,9 @@ theorem addHaar_preimage_inter_eq_zero_of_surjective_fderiv (hθ : ∀ x ∈ A, 
     (fun x hx ↦ (hθ x hx).isSubmersionAt_of_surjective_fderiv (hsurj x hx)) le_rfl hs
 
 variable (μ₀ μ) in
-/-- If `θ` is `C¹` with surjective derivative at every point of a set `A` and maps
-`A` into `Ω`, then `θ` is quasi-measure-preserving from `μ₀.restrict A` to `μ.restrict Ω`. -/
+/-- If {lean}`θ` is $`C^1` with surjective derivative at every point of a set {lean}`A` and maps
+{lean}`A` into {lean}`Ω`, then {lean}`θ` is quasi-measure-preserving from {lean}`μ₀.restrict A` to
+{lean}`μ.restrict Ω`. -/
 theorem quasiMeasurePreserving_restrict_of_surjective_fderiv (hθ : ∀ x ∈ A, ContDiffAt ℝ 1 θ x)
     (hsurj : ∀ x ∈ A, Surjective (fderiv ℝ θ x))
     (hmaps : MapsTo θ A Ω) : QuasiMeasurePreserving θ (μ₀.restrict A) (μ.restrict Ω) :=
@@ -162,9 +169,9 @@ namespace ContDiffOn
 variable {U : Set E₀}
 
 variable (μ₀) in
-/-- **`C¹` maps with surjective derivative pull back null sets.** If `θ` is `C¹` on an open set
-`U` and its derivative is surjective at every point of `U`, then the preimage of a `μ`-null set
-meets `U` in a `μ₀`-null set. -/
+/-- *$`C^1` maps with surjective derivative pull back null sets.* If {lean}`θ` is $`C^1` on an open
+set {lean}`U` and its derivative is surjective at every point of {lean}`U`, then the preimage of a
+{lean}`μ`-null set meets {lean}`U` in a {lean}`μ₀`-null set. -/
 theorem addHaar_preimage_inter_eq_zero_of_surjective_fderiv (hθ : ContDiffOn ℝ 1 θ U)
     (hU : IsOpen U) (hsurj : ∀ x ∈ U, Surjective (fderiv ℝ θ x)) (hs : μ s = 0) :
     μ₀ (θ ⁻¹' s ∩ U) = 0 :=
@@ -172,8 +179,9 @@ theorem addHaar_preimage_inter_eq_zero_of_surjective_fderiv (hθ : ContDiffOn �
     (fun _ hx ↦ hθ.contDiffAt (hU.mem_nhds hx)) hsurj hs
 
 variable (μ₀ μ) in
-/-- If `θ` is `C¹` with surjective derivative on an open set `U` and maps `U` into `Ω`, then `θ` is
-quasi-measure-preserving from `μ₀.restrict U` to `μ.restrict Ω`. -/
+/-- If {lean}`θ` is $`C^1` with surjective derivative on an open set {lean}`U` and maps {lean}`U`
+into {lean}`Ω`, then {lean}`θ` is quasi-measure-preserving from {lean}`μ₀.restrict U` to
+{lean}`μ.restrict Ω`. -/
 theorem quasiMeasurePreserving_restrict_of_surjective_fderiv (hθ : ContDiffOn ℝ 1 θ U)
     (hU : IsOpen U) (hsurj : ∀ x ∈ U, Surjective (fderiv ℝ θ x)) (hmaps : MapsTo θ U Ω) :
     QuasiMeasurePreserving θ (μ₀.restrict U) (μ.restrict Ω) :=
@@ -187,9 +195,9 @@ namespace MeasureTheory.AEStronglyMeasurable
 variable {F : Type*} [TopologicalSpace F] {u : E → F} {U : Set E₀}
 
 variable (μ₀) in
-/-- Precomposition with a map that is `C¹` with surjective derivative on an open set `U` and maps
-`U` into `Ω` carries functions almost everywhere strongly measurable on `Ω` to functions almost
-everywhere strongly measurable on `U`. -/
+/-- Precomposition with a map that is $`C^1` with surjective derivative on an open set {lean}`U` and
+maps {lean}`U` into {lean}`Ω` carries functions almost everywhere strongly measurable on {lean}`Ω`
+to functions almost everywhere strongly measurable on {lean}`U`. -/
 theorem comp_contDiffOn_of_surjective_fderiv (hu : AEStronglyMeasurable u (μ.restrict Ω))
     (hθ : ContDiffOn ℝ 1 θ U) (hU : IsOpen U) (hsurj : ∀ x ∈ U, Surjective (fderiv ℝ θ x))
     (hmaps : MapsTo θ U Ω) :

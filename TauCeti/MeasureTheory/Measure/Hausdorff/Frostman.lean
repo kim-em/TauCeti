@@ -12,34 +12,39 @@ import Mathlib.Topology.MetricSpace.ThickenedIndicator
 import TauCeti.MeasureTheory.Measure.Hausdorff
 import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube
 import TauCeti.MeasureTheory.Measure.PowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frostman's lemma
 
-Let `K` be a compact subset of a finite-dimensional real normed space and `s ≥ 0` with
-`μH[s] K ≠ 0`. **Frostman's lemma** (`TauCeti.exists_frostman_measure`) provides a finite Borel
-measure `μ` carried by `K`, with `μ K ≠ 0`, such that `μ (closedBall x r) ≤ r ^ s` for every
-center `x` and every radius `r`. Such a measure is the input of the lower bounds for Hausdorff
-dimension by energies: a power bound on balls makes the `t`-energy of `μ` finite for every
-`0 ≤ t < s` (`TauCeti.lintegral_lintegral_edist_rpow_neg_ne_top`), the converse of the energy
-criterion for compact sets.
+Let $`K` be a compact subset of a finite-dimensional real normed space and $`s \ge 0` with
+$`\mu H[s](K) \ne 0`. *Frostman's lemma* ({forward}`TauCeti.exists_frostman_measure`) provides a
+finite Borel measure $`\mu` carried by $`K`, with $`\mu K \ne 0`, such that
+$`\mu(\operatorname{closedBall}(x, r)) \le r^s` for every center $`x` and every radius $`r`. Such a
+measure is the input of the lower bounds for Hausdorff dimension by energies: a power bound on balls
+makes the $`t`-energy of $`\mu` finite for every $`0 \le t < s`
+({name (scope := "TauCeti.MeasureTheory.Measure.Hausdorff.Energy")}`TauCeti.lintegral_lintegral_edist_rpow_neg_ne_top`),
+the converse of the energy criterion for compact sets.
 
-The construction takes place in `ι → ℝ` with the sup norm, through the dyadic cubes
-`TauCeti.dyadicCube`, and is transported to a general space by a linear isomorphism.
+The construction takes place in $`\iota \to \mathbb{R}` with the sup norm, through the dyadic cubes
+{name}`TauCeti.dyadicCube`, and is transported to a general space by a linear isomorphism.
 
-* *Finite levels.* Fix `m`, choose one point of `K` in each cube of level `-m` meeting `K`, and
-  consider weights on these points giving every dyadic cube of level `k ∈ [-m, 0]` total weight
-  at most `(2ᵏ) ^ s`. A weight of maximal total mass, which exists by compactness, saturates at
+* _Finite levels._ Fix $`m`, choose one point of $`K` in each cube of level $`-m` meeting $`K`, and
+  consider weights on these points giving every dyadic cube of level $`k \in [-m, 0]` total weight
+  at most $`(2^k)^s`. A weight of maximal total mass, which exists by compactness, saturates at
   every point the constraint of some cube containing it, since otherwise the weight of that point
-  could be raised. The maximal saturated cubes are disjoint and cover `K`, so the total mass is at
-  least the sum of `(2ᵏ) ^ s` over a cover of `K` by cubes. By the lower bound for covers of any
-  size (`TauCeti.exists_pos_forall_le_tsum_ediam_rpow`), this is at least a constant `c > 0`
-  independent of `m`.
-* *The limit.* The resulting measures are carried by `K` and have bounded mass, so by Prokhorov's
-  theorem they have a weak limit point `μ`, carried by `K`, of mass at least `c`. A closed ball of
-  radius `r` lies in an open ball meeting at most `2ⁿ` cubes of a level `k` with `2ᵏ ≤ 8 r`, so
-  testing against a continuous function between the indicators of the two balls bounds
-  `μ (closedBall x r)` by a constant times `r ^ s`. Rescaling `μ` removes the constant.
+  could be raised. The maximal saturated cubes are disjoint and cover $`K`, so the total mass is at
+  least the sum of $`(2^k)^s` over a cover of $`K` by cubes. By the lower bound for covers of any
+  size ({name}`TauCeti.exists_pos_forall_le_tsum_ediam_rpow`), this is at least a constant $`c > 0`
+  independent of $`m`.
+* _The limit._ The resulting measures are carried by $`K` and have bounded mass, so by Prokhorov's
+  theorem they have a weak limit point $`\mu`, carried by $`K`, of mass at least $`c`. A closed ball
+  of radius $`r` lies in an open ball meeting at most $`2^n` cubes of a level $`k` with
+  $`2^k \le 8 r`, so testing against a continuous function between the indicators of the two balls
+  bounds $`\mu(\operatorname{closedBall}(x, r))` by a constant times $`r^s`. Rescaling $`\mu`
+  removes the constant.
 
 The lemma is stated for compact sets; for Borel or analytic sets, Frostman measures need a
 further capacitability argument, which is not made here.
@@ -49,14 +54,14 @@ argument of Bishop and Peres, and of the explicit top-down construction of Matti
 
 ## Main results
 
-* `TauCeti.exists_frostman_measure`: Frostman's lemma for compact subsets of finite-dimensional
-  real normed spaces.
+* {forward}`TauCeti.exists_frostman_measure`: Frostman's lemma for compact subsets of
+  finite-dimensional real normed spaces.
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, draft of 1 December 2015,
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, draft of 1 December 2015,
   Lemma 3.1.1.
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 8.8.
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 8.8.
 -/
 
 public section
@@ -70,14 +75,14 @@ section Dyadic
 
 variable {ι : Type*} [Fintype ι] {Z : Type*} [Fintype Z]
 
-/-- The total weight `w` puts on the points `p z` in the dyadic cube of level `k` at
-position `y`. -/
+/-- The total weight {lean}`w` puts on the points $`p(z)` in the dyadic cube of level {lean}`k` at
+position {lean}`y`. -/
 private noncomputable def cubeWeight (p : Z → ι → ℝ) (w : Z → ℝ) (k : ℤ) (y : ι → ℤ) : ℝ :=
   ∑ z ∈ Finset.univ.filter (fun z => dyadicIndex k (p z) = y), w z
 
-/-- Among the nonnegative weights on finitely many points `p z` giving every dyadic cube of a
-level `k ∈ L` total weight at most `b k`, one of maximal total mass saturates, at every point,
-the constraint of some cube of a level of `L` containing it. -/
+/-- Among the nonnegative weights on finitely many points $`p(z)` giving every dyadic cube of a
+level $`k \in L` total weight at most $`b(k)`, one of maximal total mass saturates, at every point,
+the constraint of some cube of a level of {lean}`L` containing it. -/
 private lemma exists_weight_saturated (p : Z → ι → ℝ) {L : Finset ℤ} (hL : L.Nonempty)
     {b : ℤ → ℝ} (hb : ∀ k, 0 ≤ b k) :
     ∃ w : Z → ℝ, (∀ z, 0 ≤ w z) ∧ (∀ k ∈ L, ∀ y, cubeWeight p w k y ≤ b k) ∧
@@ -128,8 +133,8 @@ private lemma exists_weight_saturated (p : Z → ι → ℝ) {L : Finset ℤ} (h
   simp [Finset.sum_add_distrib] at this
   linarith
 
-/-- For a saturating weight, the maximal saturated cubes are disjoint and contain all the points,
-so finitely many cubes of levels in `L` contain all the points and have bounds `b k` adding up
+/-- For a saturating weight, the maximal saturated cubes are disjoint and contain all the points, so
+finitely many cubes of levels in {lean}`L` contain all the points and have bounds $`b(k)` adding up
 to at most the total weight. -/
 private lemma exists_finset_sum_le_of_saturated (p : Z → ι → ℝ) (L : Finset ℤ) (b : ℤ → ℝ)
     {w : Z → ℝ} (hw : ∀ z, 0 ≤ w z)
@@ -167,9 +172,10 @@ private lemma exists_finset_sum_le_of_saturated (p : Z → ι → ℝ) (L : Fins
           Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun z _ _ => hw z
 
 omit [Fintype ι] in
-/-- **Finite-level Frostman measures.** If every finite cover of a bounded set `K` by dyadic
-cubes has `∑ (2ᵏ) ^ s ≥ c`, then for every `m` there is a finite measure carried by `K`, of mass
-at least `c`, giving every dyadic cube of level `k ∈ [-m, 0]` measure at most `(2ᵏ) ^ s`. -/
+/-- *Finite-level Frostman measures.* If every finite cover of a bounded set {lean}`K` by dyadic
+cubes has $`\sum (2^k)^s \ge c`, then for every {lean}`m` there is a finite measure carried by
+{lean}`K`, of mass at least {lean}`c`, giving every dyadic cube of level $`k \in [-m, 0]` measure at
+most $`(2^k)^s`. -/
 private lemma exists_measure_dyadicCube_le [Finite ι] {K : Set (ι → ℝ)}
     (hK : Bornology.IsBounded K) {s : ℝ} {c : ℝ≥0}
     (hc : ∀ F : Finset (ℤ × (ι → ℤ)), K ⊆ ⋃ q ∈ F, dyadicCube q.1 q.2 →
@@ -215,9 +221,9 @@ private lemma exists_measure_dyadicCube_le [Finite ι] {K : Set (ι → ℝ)}
     exact ENNReal.ofReal_le_ofReal (by
       simpa [cubeWeight, mem_dyadicCube] using hwL k (Finset.mem_Icc.2 ⟨hmk, hk0⟩) y)
 
-/-- A weak limit, along a filter `L ≤ atTop`, of finite measures `μs m` giving every dyadic cube of
-level `k ∈ [-m, 0]` measure at most `(2ᵏ) ^ s` gives every closed ball of radius `r` with
-`0 < 4 r < 1` measure at most `2ⁿ (8 r) ^ s`. -/
+/-- A weak limit, along a filter {lean}`L ≤ atTop`, of finite measures $`\mu s(m)` giving every
+dyadic cube of level $`k \in [-m, 0]` measure at most $`(2^k)^s` gives every closed ball of radius
+{lean}`r` with {lean}`0 < 4 * r ∧ 4 * r < 1` measure at most $`2^n (8 r)^s`. -/
 private lemma measure_closedBall_le_of_tendsto {s : ℝ} (hs : 0 ≤ s) {L : Filter ℕ} [L.NeBot]
     (hL : L ≤ atTop) {μs : ℕ → FiniteMeasure (ι → ℝ)} {μ : FiniteMeasure (ι → ℝ)}
     (hlim : Tendsto μs L (𝓝 μ))
@@ -269,9 +275,9 @@ private lemma measure_closedBall_le_of_tendsto {s : ℝ} (hs : 0 ≤ s) {L : Fil
     _ ≤ 2 ^ Fintype.card ι * ENNReal.ofReal ((8 * r) ^ s) :=
         le_of_tendsto (FiniteMeasure.tendsto_iff_forall_lintegral_tendsto.1 hlim f) hbound
 
-/-- If `μH[s] K ≠ 0`, the sums `∑ (2ᵏ) ^ s` over the finite covers of `K` by dyadic cubes
-are bounded below by a positive constant, a dyadic cube of level `k` having diameter at most
-`2ᵏ`. -/
+/-- If {lean}`μH[s] K ≠ 0`, the sums $`\sum (2^k)^s` over the finite covers of {lean}`K` by dyadic
+cubes are bounded below by a positive constant, a dyadic cube of level $`k` having diameter at most
+$`2^k`. -/
 private lemma exists_pos_le_sum_of_subset_biUnion_dyadicCube {K : Set (ι → ℝ)} {s : ℝ}
     (hs : 0 ≤ s) (h : μH[s] K ≠ 0) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ F : Finset (ℤ × (ι → ℤ)), K ⊆ ⋃ q ∈ F, dyadicCube q.1 q.2 →
@@ -288,9 +294,10 @@ private lemma exists_pos_le_sum_of_subset_biUnion_dyadicCube {K : Set (ι → �
           (dist_lt_of_mem_dyadicCube hx hy).le) hs
 
 omit [Fintype ι] in
-/-- **The weak limit.** Finite measures carried by a compact set `K`, of mass at least `c`, giving
-every dyadic cube of level `0` measure at most `1`, have a weak limit point along the hyperfilter
-on `ℕ`, which is carried by `K` and has mass at least `c`. -/
+/-- *The weak limit.* Finite measures carried by a compact set {lean}`K`, of mass at least
+{lean}`c`, giving every dyadic cube of level $`0` measure at most $`1`, have a weak limit point
+along the hyperfilter on $`\mathbb{N}`, which is carried by {lean}`K` and has mass at least
+{lean}`c`. -/
 private lemma exists_tendsto_hyperfilter [Finite ι] {K : Set (ι → ℝ)} (hK : IsCompact K) {c : ℝ≥0}
     {ν : ℕ → FiniteMeasure (ι → ℝ)} (hK0 : ∀ m, (ν m : Measure (ι → ℝ)) Kᶜ = 0)
     (hmass : ∀ m, (c : ℝ≥0∞) ≤ (ν m : Measure (ι → ℝ)) univ)
@@ -326,7 +333,7 @@ private lemma exists_tendsto_hyperfilter [Finite ι] {K : Set (ι → ℝ)} (hK 
   rw [Function.comp_apply, ← ENNReal.coe_le_coe, FiniteMeasure.ennreal_mass]
   exact hmass m
 
-/-- **Frostman's lemma in `ι → ℝ`, up to a constant.** -/
+/-- *Frostman's lemma in $`\iota \to \mathbb{R}`, up to a constant.* -/
 private lemma exists_frostman_measure_pi {K : Set (ι → ℝ)} (hK : IsCompact K) {s : ℝ}
     (hs : 0 ≤ s) (h : μH[s] K ≠ 0) :
     ∃ μ : Measure (ι → ℝ), IsFiniteMeasure μ ∧ μ K ≠ 0 ∧ μ Kᶜ = 0 ∧
@@ -368,9 +375,10 @@ private lemma exists_frostman_measure_pi {K : Set (ι → ℝ)} (hK : IsCompact 
 
 end Dyadic
 
-/-- **Frostman's lemma.** Let `K` be a compact subset of a finite-dimensional real normed space and
-`s ≥ 0` with `μH[s] K ≠ 0`. Then there is a finite measure `μ` carried by `K`, with `μ K ≠ 0`,
-such that `μ (closedBall x r) ≤ r ^ s` for every center `x` and every radius `r`. -/
+/-- *Frostman's lemma.* Let {lean}`K` be a compact subset of a finite-dimensional real normed space
+and $`s \ge 0` with {lean}`μH[s] K ≠ 0`. Then there is a finite measure $`\mu` carried by {lean}`K`,
+with $`\mu K \ne 0`, such that $`\mu(\operatorname{closedBall}(x, r)) \le r^s` for every center $`x`
+and every radius $`r`. -/
 theorem exists_frostman_measure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {K : Set E} (hK : IsCompact K)
     {s : ℝ} (hs : 0 ≤ s) (h : μH[s] K ≠ 0) :

@@ -12,11 +12,13 @@ import TauCeti.Analysis.Normed.Operator.Extend
 import TauCeti.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 
+set_option doc.verso true
+
 /-!
 # Riesz representation for functions vanishing at infinity
 
-Every bounded real or complex linear functional on `C₀(X, 𝕜)`, for a locally compact Hausdorff
-space `X`, is integration against a unique scalar measure of regular variation. Its total
+Every bounded real or complex linear functional on $`C_0(X, \mathbb{k})`, for a locally compact
+Hausdorff space $`X`, is integration against a unique scalar measure of regular variation. Its total
 variation is exactly the norm of the functional. In particular this represents weak limits of
 uniformly bounded measures tested against functions vanishing at infinity.
 
@@ -26,9 +28,10 @@ which is invisible to these test functions, without increasing total variation.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 6.19.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 6.19.
 
-The compact-space representation used here is `StrongDual.exists_unique_vectorMeasure_regular`.
+The compact-space representation used here is
+{name}`StrongDual.exists_unique_vectorMeasure_regular`.
 -/
 
 public section
@@ -120,11 +123,11 @@ private theorem exists_vectorMeasure_zeroAtInfty_le (φ : StrongDual 𝕜 C₀(X
     rw [htest, hνL]
     exact congrArg (fun A : C₀(X, 𝕜) →ₗ[𝕜] 𝕜 ↦ A f) hL
 
-/-- **Riesz representation theorem for `C₀(X, 𝕜)*`.** On a locally compact Hausdorff space,
-every bounded real or complex linear functional on functions vanishing at infinity is
-integration against a unique scalar measure of regular variation. The total variation equals
-the operator norm, including on the empty space. Uniqueness requires only regular variation
-and the representation identity, with no norm assumption on the competing measure. -/
+/-- *Riesz representation theorem for $`C_0(X, \mathbb{k})^*`.* On a locally compact Hausdorff
+space, every bounded real or complex linear functional on functions vanishing at infinity is
+integration against a unique scalar measure of regular variation. The total variation equals the
+operator norm, including on the empty space. Uniqueness requires only regular variation and the
+representation identity, with no norm assumption on the competing measure. -/
 theorem exists_unique_vectorMeasure_zeroAtInfty (φ : StrongDual 𝕜 C₀(X, 𝕜)) :
     ∃ μ : VectorMeasure X 𝕜, (μ.variation.Regular ∧
       μ.variation.real univ = ‖φ‖ ∧
@@ -150,7 +153,7 @@ end StrongDual
 
 namespace MeasureTheory.VectorMeasure
 
-/-- On a locally compact Hausdorff space, the norm of integration on `C₀` is the total
+/-- On a locally compact Hausdorff space, the norm of integration on $`C_0` is the total
 variation whenever that variation is regular. -/
 theorem norm_integralZeroAtInfty (μ : VectorMeasure X 𝕜) [μ.variation.Regular] :
     ‖μ.integralZeroAtInfty‖ = μ.variation.real univ := by

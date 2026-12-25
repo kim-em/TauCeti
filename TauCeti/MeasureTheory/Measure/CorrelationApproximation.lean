@@ -11,29 +11,32 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.MeasureTheory.Measure.MeasuredSets
 import TauCeti.Analysis.Normed.Ring.ProdSubProd
 import TauCeti.MeasureTheory.OuterMeasure.SymmDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of multiple correlations from a generating ring of sets
 
-Mixing of higher order asks that multiple correlations `μ.real (⋂ i, f a i ⁻¹' A i)` of
-measurable sets `A i`, indexed by a finite type, along maps `f a i` preserving the measure of
-measurable sets, tend to `∏ i, μ.real (A i)` along a filter on the parameters `a`. For a finite
-measure it is enough to check this for sets from a ring of sets generating the σ-algebra and
-covering the space up to a null set
-(`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing`). Every measurable set is approximated
-in measure by members of the ring (Mathlib's
-`MeasureTheory.exists_measure_symmDiff_lt_of_generateFrom_isSetRing`), and both the correlation
-and the product move by at most `c ^ n` times the sum of the approximation errors, where `n` is the
-number of sets and `c ≥ 1` bounds the measures of all sets (Tau Ceti's
-`TauCeti.MeasureTheory.abs_toReal_iInter_sub_le_sum_toReal_symmDiff` bounds the change of the
+Mixing of higher order asks that multiple correlations
+$`\mu\left(\bigcap_i f(a, i)^{-1}(A(i))\right)` of measurable sets $`A(i)`, indexed by a finite
+type, along maps $`f(a, i)` preserving the measure of measurable sets, tend to $`\prod_i \mu(A(i))`
+along a filter on the parameters $`a`. For a finite measure it is enough to check this for sets from
+a ring of sets generating the σ-algebra and covering the space up to a null set
+({forward}`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing`). Every measurable set is
+approximated in measure by members of the ring (Mathlib's
+{name}`MeasureTheory.exists_measure_symmDiff_lt_of_generateFrom_isSetRing`), and both the
+correlation and the product move by at most $`c^n` times the sum of the approximation errors, where
+$`n` is the number of sets and $`c \ge 1` bounds the measures of all sets (Tau Ceti's
+{name}`TauCeti.MeasureTheory.abs_toReal_iInter_sub_le_sum_toReal_symmDiff` bounds the change of the
 correlation). The maps need not be measurable: only the measures of preimages of measurable sets
-enter, so the statement applies both to iterates of a measure-preserving map and to translations
-by an invariant group action.
+enter, so the statement applies both to iterates of a measure-preserving map and to translations by
+an invariant group action.
 
 ## Main results
 
-* `TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing`: a limit of multiple correlations
-  that holds on a generating ring of sets holds for all measurable sets.
+* {forward}`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing`: a limit of multiple
+  correlations that holds on a generating ring of sets holds for all measurable sets.
 -/
 
 public section
@@ -45,12 +48,12 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-/-- **Multiple correlations from a generating ring of sets.** Let `μ` be a finite measure, let
-`f a i : X → X` (for parameters `a` and indices `i` in a finite type `ι`) preserve the measure of
-measurable sets, and let `C` be a ring of sets generating the σ-algebra and covering the space up
-to a null set by countably many members. If `μ.real (⋂ i, f a i ⁻¹' A i) → ∏ i, μ.real (A i)`
-along a filter `l` whenever all `A i` lie in `C`, then the same limit holds for all measurable
-`A i`. -/
+/-- *Multiple correlations from a generating ring of sets.* Let {lean}`μ` be a finite measure, let
+$`f a i : X \to X` (for parameters $`a` and indices $`i` in a finite type {lean}`ι`) preserve the
+measure of measurable sets, and let {lean}`C` be a ring of sets generating the σ-algebra and
+covering the space up to a null set by countably many members. If
+$`\mu\left(\bigcap_i f(a, i)^{-1}(A(i))\right) \to \prod_i \mu(A(i))` along a filter {lean}`l`
+whenever all $`A(i)` lie in {lean}`C`, then the same limit holds for all measurable $`A(i)`. -/
 theorem tendsto_measureReal_iInter_preimage_of_isSetRing [IsFiniteMeasure μ] {α ι : Type*}
     [Fintype ι] {l : Filter α} {f : α → ι → X → X}
     (hf : ∀ a i ⦃s : Set X⦄, MeasurableSet s → μ (f a i ⁻¹' s) = μ s)

@@ -12,46 +12,54 @@ import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz–Thorin operator between Bochner spaces
 
-Let `X` and `Y` be complex normed spaces, and let `T₀ : L^{p₀}(μ; X) → L^{q₀}(ν; Y)` and
-`T₁ : L^{p₁}(μ; X) → L^{q₁}(ν; Y)` be bounded operators, `1 ≤ p₀, p₁, q₀, q₁ ≤ ∞`, that agree on
-common elements: `T₀ f₀ = T₁ f₁` almost everywhere whenever `f₀ = f₁` almost everywhere. For
-`0 < θ < 1` define the intermediate exponents by
+Let $`X` and $`Y` be complex normed spaces, and let
+$`T_0 \colon L^{p_0}(\mu; X) \to L^{q_0}(\nu; Y)` and
+$`T_1 \colon L^{p_1}(\mu; X) \to L^{q_1}(\nu; Y)` be bounded operators,
+$`1 \le p_0, p_1, q_0, q_1 \le \infty`, that agree on common elements: $`T_0 f_0 = T_1 f_1` almost
+everywhere whenever $`f_0 = f_1` almost everywhere. For $`0 < \theta < 1` define the intermediate
+exponents by
 
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀ + θ / q₁`.
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`1 / q = (1 - \theta) / q_0 + \theta / q_1`.
 
-Then `T (f₀ + f₁) = T₀ f₀ + T₁ f₁` is well defined on the sum `L^{p₀} + L^{p₁}`
-(`TauCeti.CompatibleCouple.lebesgue_coeFn_add_ae_eq_of_ae_eq_add`), which contains `Lᵖ`
-(`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc`), and
+Then $`T (f_0 + f_1) = T_0 f_0 + T_1 f_1` is well defined on the sum $`L^{p_0} + L^{p_1}`
+({name}`TauCeti.CompatibleCouple.lebesgue_coeFn_add_ae_eq_of_ae_eq_add`), which contains $`L^p`
+({name}`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc`), and
 
-`‖T₀ f₀ + T₁ f₁‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f₀ + f₁‖_p`
+$`\|T_0 f_0 + T_1 f_1\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f_0 + f_1\|_p`
 
-(`ContinuousLinearMap.eLpNorm_add_le_rpow_mul_rpow_mul_eLpNorm`), for all exponents, with `ν`
-σ-finite when `q = ∞`. The restriction of `T` to `Lᵖ` is therefore a bounded operator
-`ContinuousLinearMap.rieszThorin : Lᵖ(μ; X) → L^q(ν; Y)` of norm at most
-`‖T₀‖ ^ (1 - θ) ‖T₁‖ ^ θ` (`ContinuousLinearMap.opNorm_rieszThorin_le`), characterized by
-`ContinuousLinearMap.coeFn_rieszThorin_of_ae_eq_add`. The operators at two parameters agree where
-both are defined (`ContinuousLinearMap.coeFn_rieszThorin_ae_eq_rieszThorin`), and for `p < ∞` the
-operator is the only bounded one that agrees with `T₀` on `Lᵖ ∩ L^{p₀}`
-(`ContinuousLinearMap.eq_rieszThorin_of_fst`), or with `T₁` on `Lᵖ ∩ L^{p₁}`.
+({forward}`ContinuousLinearMap.eLpNorm_add_le_rpow_mul_rpow_mul_eLpNorm`), for all exponents, with
+$`\nu` σ-finite when $`q = \infty`. The restriction of $`T` to $`L^p` is therefore a bounded
+operator {forward}`ContinuousLinearMap.rieszThorin` $`L^p(\mu; X) \to L^q(\nu; Y)` of norm at most
+$`\|T_0\|^{1 - \theta} \|T_1\|^{\theta}` ({forward}`ContinuousLinearMap.opNorm_rieszThorin_le`),
+characterized by {forward}`ContinuousLinearMap.coeFn_rieszThorin_of_ae_eq_add`. The operators at two
+parameters agree where both are defined
+({forward}`ContinuousLinearMap.coeFn_rieszThorin_ae_eq_rieszThorin`), and for $`p < \infty` the
+operator is the only bounded one that agrees with $`T_0` on $`L^p \cap L^{p_0}`
+({forward}`ContinuousLinearMap.eq_rieszThorin_of_fst`), or with $`T_1` on $`L^p \cap L^{p_1}`.
 
 ## The proof
 
-For `p < ∞`, take simple `gₙ → f` in `Lᵖ` with `‖gₙ‖_p → ‖f‖_p`. Simple functions in `Lᵖ` lie in
-`L^{p₀} ∩ L^{p₁}`, and the Riesz–Thorin theorem on simple functions
-(`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`) applies to `T₀` restricted to the finite-measure
-support of `gₙ`. Splitting each error `gₙ - f` at its `Lᵖ` norm into parts in `L^{p₀}` and
-`L^{p₁}` of norms at most `‖gₙ - f‖_p` (`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc`) shows
-that `T₀ gₙ → T₀ f₀ + T₁ f₁` in measure, so almost everywhere along a subsequence, and Fatou's
-lemma gives the bound. For `p = ∞`, where `p₀ = p₁ = ∞`, the `L^q` norm of the common output
-`T₀ (f₀ + f₁) = T₁ (f₀ + f₁)` is at most the geometric mean of its `L^{q₀}` and `L^{q₁}` norms.
+For $`p < \infty`, take simple $`g_n \to f` in $`L^p` with $`\|g_n\|_p \to \|f\|_p`. Simple
+functions in $`L^p` lie in $`L^{p_0} \cap L^{p_1}`, and the Riesz–Thorin theorem on simple functions
+({name}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`) applies to $`T_0` restricted to the
+finite-measure support of $`g_n`. Splitting each error $`g_n - f` at its $`L^p` norm into parts in
+$`L^{p_0}` and $`L^{p_1}` of norms at most $`\|g_n - f\|_p`
+({name}`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc`) shows that $`T_0 g_n \to T_0 f_0 + T_1 f_1`
+in measure, so almost everywhere along a subsequence, and Fatou's lemma gives the bound. For
+$`p = \infty`, where $`p_0 = p_1 = \infty`, the $`L^q` norm of the common output
+$`T_0 (f_0 + f_1) = T_1 (f_0 + f_1)` is at most the geometric mean of its $`L^{q_0}` and $`L^{q_1}`
+norms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   §2.2.a, 2.2.1–2.2.2.
 -/
 
@@ -78,7 +86,7 @@ variable {α β X Y : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace �
 
 omit [NormedSpace ℂ X] [Fact (1 ≤ p)] in
 include hθ hp in
-/-- Every `f ∈ Lᵖ` is almost everywhere a sum `f₀ + f₁` with `fⱼ ∈ L^{pⱼ}`. -/
+/-- Every $`f \in L^p` is almost everywhere a sum $`f_0 + f_1` with $`f_j \in L^{p_j}`. -/
 private theorem exists_ae_eq_add (f : Lp X p μ) :
     ∃ (f₀ : Lp X p₀ μ) (f₁ : Lp X p₁ μ), ⇑f =ᵐ[μ] ⇑f₀ + ⇑f₁ :=
   let ⟨f₀, f₁, hf, _⟩ :=
@@ -88,8 +96,8 @@ private theorem exists_ae_eq_add (f : Lp X p μ) :
 
 omit [Fact (1 ≤ p)] in
 include h hθ hp hq hν in
-/-- The Riesz–Thorin bound for `T₀` on the simple functions in `Lᵖ`, `p < ∞`: these lie in every
-`Lʳ`. -/
+/-- The Riesz–Thorin bound for {lean}`T₀` on the simple functions in $`L^p`, $`p < \infty`: these
+lie in every $`L^r`. -/
 private theorem eLpNorm_apply_simpleFunc_toLp_le (hp_top : p ≠ ∞) {M₀ M₁ : ℝ≥0}
     (h₀ : ∀ f, eLpNorm (T₀ f) q₀ ν ≤ M₀ * eLpNorm f p₀ μ)
     (h₁ : ∀ f, eLpNorm (T₁ f) q₁ ν ≤ M₁ * eLpNorm f p₁ μ) (g : SimpleFunc α X)
@@ -147,9 +155,9 @@ private theorem eLpNorm_apply_simpleFunc_toLp_le (hp_top : p ≠ ∞) {M₀ M₁
   rwa [hUg] at key
 
 include h hθ hp hq in
-/-- The Riesz–Thorin bound on the sum space for `p = ∞`, where `p₀ = p₁ = ∞`: both operators act
-on `L^∞`, and the `L^q` norm of a common output is at most the geometric mean of its endpoint
-norms. -/
+/-- The Riesz–Thorin bound on the sum space for $`p = \infty`, where $`p_0 = p_1 = \infty`: both
+operators act on $`L^{\infty}`, and the $`L^q` norm of a common output is at most the geometric mean
+of its endpoint norms. -/
 private theorem eLpNorm_add_le_of_eq_top (hp_top : p = ∞) {M₀ M₁ : ℝ≥0}
     (h₀ : ∀ f, eLpNorm (T₀ f) q₀ ν ≤ M₀ * eLpNorm f p₀ μ)
     (h₁ : ∀ f, eLpNorm (T₁ f) q₁ ν ≤ M₁ * eLpNorm f p₁ μ) {f : Lp X p μ} {f₀ : Lp X p₀ μ}
@@ -181,7 +189,7 @@ private theorem eLpNorm_add_le_of_eq_top (hp_top : p = ∞) {M₀ M₁ : ℝ≥0
           ENNReal.coe_rpow_of_nonneg _ hθ₀, ENNReal.coe_rpow_of_nonneg _ hθ.1.le]
 
 include h in
-/-- If `g = (f₀ + f₁) + (a + b)`, then `T₀ g = (T₀ f₀ + T₁ f₁) + (T₀ a + T₁ b)`. -/
+/-- If $`g = (f_0 + f_1) + (a + b)`, then $`T_0 g = (T_0 f_0 + T_1 f_1) + (T_0 a + T_1 b)`. -/
 private theorem coeFn_apply_ae_eq_add_add {g f₀ a : Lp X p₀ μ} {f₁ b : Lp X p₁ μ}
     (hg : ⇑g =ᵐ[μ] (⇑f₀ + ⇑f₁) + (⇑a + ⇑b)) :
     ⇑(T₀ g) =ᵐ[ν] (⇑(T₀ f₀) + ⇑(T₁ f₁)) + (⇑(T₀ a) + ⇑(T₁ b)) := by
@@ -202,10 +210,10 @@ private theorem coeFn_apply_ae_eq_add_add {g f₀ a : Lp X p₀ μ} {f₁ b : Lp
 
 omit [Fact (1 ≤ p)] in
 include h hθ hp hq hν in
-/-- The Riesz–Thorin bound on the sum space for `p < ∞`. Simple `gₙ → f` in `Lᵖ` satisfy the bound
-for `T₀`. Splitting `gₙ - f` between `L^{p₀}` and `L^{p₁}` shows that `T₀ gₙ → T₀ f₀ + T₁ f₁` in
-measure, so almost everywhere along a subsequence, and Fatou's lemma passes the bound to the
-limit. -/
+/-- The Riesz–Thorin bound on the sum space for $`p < \infty`. Simple $`g_n \to f` in $`L^p` satisfy
+the bound for {lean}`T₀`. Splitting $`g_n - f` between $`L^{p_0}` and $`L^{p_1}` shows that
+$`T_0 g_n \to T_0 f_0 + T_1 f_1` in measure, so almost everywhere along a subsequence, and Fatou's
+lemma passes the bound to the limit. -/
 private theorem eLpNorm_add_le_of_ne_top (hp_top : p ≠ ∞) {M₀ M₁ : ℝ≥0}
     (h₀ : ∀ f, eLpNorm (T₀ f) q₀ ν ≤ M₀ * eLpNorm f p₀ μ)
     (h₁ : ∀ f, eLpNorm (T₁ f) q₁ ν ≤ M₁ * eLpNorm f p₁ μ) {f : Lp X p μ} {f₀ : Lp X p₀ μ}
@@ -262,14 +270,15 @@ private theorem eLpNorm_add_le_of_ne_top (hp_top : p ≠ ∞) {M₀ M₁ : ℝ�
 
 
 include h hθ hp hq hν in
-/-- **The Riesz–Thorin theorem for Bochner spaces**, on the sum `L^{p₀} + L^{p₁}`. Let
-`T₀ : L^{p₀}(μ; X) → L^{q₀}(ν; Y)` and `T₁ : L^{p₁}(μ; X) → L^{q₁}(ν; Y)` agree on functions that
-agree almost everywhere, with `‖T₀ f‖_{q₀} ≤ M₀ ‖f‖_{p₀}` and `‖T₁ f‖_{q₁} ≤ M₁ ‖f‖_{p₁}`. If
-`f ∈ Lᵖ` is almost everywhere `f₀ + f₁` with `fⱼ ∈ L^{pⱼ}`, then
+/-- *The Riesz–Thorin theorem for Bochner spaces*, on the sum $`L^{p_0} + L^{p_1}`. Let
+$`T_0 \colon L^{p_0}(\mu; X) \to L^{q_0}(\nu; Y)` and
+$`T_1 \colon L^{p_1}(\mu; X) \to L^{q_1}(\nu; Y)` agree on functions that agree almost everywhere,
+with $`\|T_0 f\|_{q_0} \le M_0 \|f\|_{p_0}` and $`\|T_1 f\|_{q_1} \le M_1 \|f\|_{p_1}`. If
+$`f \in L^p` is almost everywhere $`f_0 + f_1` with $`f_j \in L^{p_j}`, then
 
-`‖T₀ f₀ + T₁ f₁‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p`.
+$`\|T_0 f_0 + T_1 f_1\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p`.
 
-The measure `ν` is assumed σ-finite only when `q = ∞`. -/
+The measure {lean}`ν` is assumed σ-finite only when $`q = \infty`. -/
 theorem eLpNorm_add_le_rpow_mul_rpow_mul_eLpNorm {M₀ M₁ : ℝ≥0}
     (h₀ : ∀ f, eLpNorm (T₀ f) q₀ ν ≤ M₀ * eLpNorm f p₀ μ)
     (h₁ : ∀ f, eLpNorm (T₁ f) q₁ ν ≤ M₁ * eLpNorm f p₁ μ) {f : Lp X p μ} {f₀ : Lp X p₀ μ}
@@ -289,8 +298,8 @@ private theorem memLp_add {f : Lp X p μ} {f₀ : Lp X p₀ μ} {f₁ : Lp X p�
     (eLpNorm_apply_le_of_norm_le T₁ (coe_nnNorm T₁).ge) hf).trans_lt
     (ENNReal.mul_lt_top ENNReal.coe_lt_top (Lp.eLpNorm_lt_top f)))
 
-/-- `T₀ f₀ + T₁ f₁` in `L^q` for the decomposition `f = f₀ + f₁` chosen by
-`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc`. -/
+/-- $`T_0 f_0 + T_1 f_1` in $`L^q` for the decomposition $`f = f_0 + f_1` chosen by
+{name}`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc`. -/
 private noncomputable def rieszThorinFun (f : Lp X p μ) : Lp Y q ν :=
   (memLp_add T₀ T₁ h hθ hp hq hν (exists_ae_eq_add hθ hp f).choose_spec.choose_spec).toLp _
 
@@ -352,13 +361,15 @@ private theorem norm_rieszThorinFun_le {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (h
 
 variable [Fact (1 ≤ q)]
 
-/-- **The Riesz–Thorin operator.** Let `T₀ : L^{p₀}(μ; X) → L^{q₀}(ν; Y)` and
-`T₁ : L^{p₁}(μ; X) → L^{q₁}(ν; Y)` be bounded operators between Bochner spaces with complex normed
-fibres that agree almost everywhere on functions agreeing almost everywhere, and let `0 < θ < 1`,
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀ + θ / q₁`, with `ν` σ-finite if `q = ∞`.
-This is the bounded operator `Lᵖ → L^q` that sends `f = f₀ + f₁`, `fⱼ ∈ L^{pⱼ}`, to
-`T₀ f₀ + T₁ f₁` (`ContinuousLinearMap.coeFn_rieszThorin_of_ae_eq_add`). Its norm is at most
-`‖T₀‖ ^ (1 - θ) ‖T₁‖ ^ θ` (`ContinuousLinearMap.opNorm_rieszThorin_le`). -/
+/-- *The Riesz–Thorin operator.* Let $`T_0 \colon L^{p_0}(\mu; X) \to L^{q_0}(\nu; Y)` and
+$`T_1 \colon L^{p_1}(\mu; X) \to L^{q_1}(\nu; Y)` be bounded operators between Bochner spaces with
+complex normed fibres that agree almost everywhere on functions agreeing almost everywhere, and let
+$`0 < \theta < 1`, $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`, with {lean}`ν` σ-finite if $`q = \infty`. This is the
+bounded operator $`L^p \to L^q` that sends $`f = f_0 + f_1`, $`f_j \in L^{p_j}`, to
+$`T_0 f_0 + T_1 f_1` ({forward}`ContinuousLinearMap.coeFn_rieszThorin_of_ae_eq_add`). Its norm is at
+most $`\|T_0\|^{1 - \theta} \|T_1\|^{\theta}`
+({forward}`ContinuousLinearMap.opNorm_rieszThorin_le`). -/
 noncomputable def rieszThorin : Lp X p μ →L[ℂ] Lp Y q ν :=
   LinearMap.mkContinuous
     { toFun := rieszThorinFun T₀ T₁ h hθ hp hq hν
@@ -372,16 +383,16 @@ private theorem rieszThorin_apply (f : Lp X p μ) :
     rieszThorin T₀ T₁ h hθ hp hq hν f = rieszThorinFun T₀ T₁ h hθ hp hq hν f :=
   (rfl)
 
-/-- **The Riesz–Thorin operator is the restriction of `T₀ + T₁`.** If `f ∈ Lᵖ` agrees almost
-everywhere with `f₀ + f₁` for `f₀ ∈ L^{p₀}` and `f₁ ∈ L^{p₁}`, then `T f = T₀ f₀ + T₁ f₁` almost
-everywhere. -/
+/-- *The Riesz–Thorin operator is the restriction of $`T_0 + T_1`.* If $`f \in L^p` agrees almost
+everywhere with $`f_0 + f_1` for $`f_0 \in L^{p_0}` and $`f_1 \in L^{p_1}`, then
+$`T f = T_0 f_0 + T_1 f_1` almost everywhere. -/
 theorem coeFn_rieszThorin_of_ae_eq_add {f : Lp X p μ} {f₀ : Lp X p₀ μ} {f₁ : Lp X p₁ μ}
     (hf : ⇑f =ᵐ[μ] ⇑f₀ + ⇑f₁) :
     ⇑(rieszThorin T₀ T₁ h hθ hp hq hν f) =ᵐ[ν] ⇑(T₀ f₀) + ⇑(T₁ f₁) := by
   rw [rieszThorin_apply]
   exact coeFn_rieszThorinFun T₀ T₁ h hθ hp hq hν hf
 
-/-- The Riesz–Thorin operator agrees with `T₀` on `Lᵖ ∩ L^{p₀}`. -/
+/-- The Riesz–Thorin operator agrees with {lean}`T₀` on $`L^p \cap L^{p_0}`. -/
 theorem coeFn_rieszThorin_of_ae_eq_fst {f : Lp X p μ} {f₀ : Lp X p₀ μ} (hf : ⇑f =ᵐ[μ] ⇑f₀) :
     ⇑(rieszThorin T₀ T₁ h hθ hp hq hν f) =ᵐ[ν] ⇑(T₀ f₀) := by
   have hf' : ⇑f =ᵐ[μ] ⇑f₀ + ⇑(0 : Lp X p₁ μ) := by
@@ -391,7 +402,7 @@ theorem coeFn_rieszThorin_of_ae_eq_fst {f : Lp X p μ} {f₀ : Lp X p₀ μ} (hf
     Lp.coeFn_zero Y q₁ ν] with x hx h0
   rw [hx, Pi.add_apply, map_zero, h0, Pi.zero_apply, add_zero]
 
-/-- The Riesz–Thorin operator agrees with `T₁` on `Lᵖ ∩ L^{p₁}`. -/
+/-- The Riesz–Thorin operator agrees with {lean}`T₁` on $`L^p \cap L^{p_1}`. -/
 theorem coeFn_rieszThorin_of_ae_eq_snd {f : Lp X p μ} {f₁ : Lp X p₁ μ} (hf : ⇑f =ᵐ[μ] ⇑f₁) :
     ⇑(rieszThorin T₀ T₁ h hθ hp hq hν f) =ᵐ[ν] ⇑(T₁ f₁) := by
   have hf' : ⇑f =ᵐ[μ] ⇑(0 : Lp X p₀ μ) + ⇑f₁ := by
@@ -401,25 +412,26 @@ theorem coeFn_rieszThorin_of_ae_eq_snd {f : Lp X p μ} {f₁ : Lp X p₁ μ} (hf
     Lp.coeFn_zero Y q₀ ν] with x hx h0
   rw [hx, Pi.add_apply, map_zero, h0, Pi.zero_apply, zero_add]
 
-/-- **The Riesz–Thorin theorem.** If `‖T₀ f‖_{q₀} ≤ M₀ ‖f‖_{p₀}` and `‖T₁ f‖_{q₁} ≤ M₁ ‖f‖_{p₁}`,
-then `‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p` on `Lᵖ`. -/
+/-- *The Riesz–Thorin theorem.* If $`\|T_0 f\|_{q_0} \le M_0 \|f\|_{p_0}` and
+$`\|T_1 f\|_{q_1} \le M_1 \|f\|_{p_1}`, then $`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p`
+on $`L^p`. -/
 theorem norm_rieszThorin_apply_le {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ f, ‖T₀ f‖ ≤ M₀ * ‖f‖) (h₁ : ∀ f, ‖T₁ f‖ ≤ M₁ * ‖f‖) (f : Lp X p μ) :
     ‖rieszThorin T₀ T₁ h hθ hp hq hν f‖ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖f‖ := by
   rw [rieszThorin_apply]
   exact norm_rieszThorinFun_le T₀ T₁ h hθ hp hq hν hM₀ hM₁ h₀ h₁ f
 
-/-- **The Riesz–Thorin theorem**, in terms of operator norms:
-`‖T‖_{Lᵖ → L^q} ≤ ‖T₀‖ ^ (1 - θ) ‖T₁‖ ^ θ`. -/
+/-- *The Riesz–Thorin theorem*, in terms of operator norms:
+$`\|T\|_{L^p \to L^q} \le \|T_0\|^{1 - \theta} \|T_1\|^{\theta}`. -/
 theorem opNorm_rieszThorin_le :
     ‖rieszThorin T₀ T₁ h hθ hp hq hν‖ ≤ ‖T₀‖ ^ (1 - θ) * ‖T₁‖ ^ θ :=
   opNorm_le_bound _ (by positivity)
     (norm_rieszThorin_apply_le T₀ T₁ h hθ hp hq hν (norm_nonneg T₀) (norm_nonneg T₁)
       T₀.le_opNorm T₁.le_opNorm)
 
-/-- **Consistency of the Riesz–Thorin operators.** The operators obtained at two parameters `θ`
-and `θ'` agree on `L^{p_θ} ∩ L^{p_θ'}`: both send a function to `T₀ f₀ + T₁ f₁` for any
-decomposition `f₀ + f₁` of it. -/
+/-- *Consistency of the Riesz–Thorin operators.* The operators obtained at two parameters {lean}`θ`
+and {lean}`θ'` agree on $`L^{p_{\theta}} \cap L^{p_{\theta}'}`: both send a function to
+$`T_0 f_0 + T_1 f_1` for any decomposition $`f_0 + f_1` of it. -/
 theorem coeFn_rieszThorin_ae_eq_rieszThorin {p' q' : ℝ≥0∞} [Fact (1 ≤ p')] [Fact (1 ≤ q')]
     {θ' : ℝ} (hθ' : θ' ∈ Set.Ioo (0 : ℝ) 1)
     (hp' : p'⁻¹ = ENNReal.ofReal (1 - θ') * p₀⁻¹ + ENNReal.ofReal θ' * p₁⁻¹)
@@ -430,8 +442,9 @@ theorem coeFn_rieszThorin_ae_eq_rieszThorin {p' q' : ℝ≥0∞} [Fact (1 ≤ p'
   exact (coeFn_rieszThorin_of_ae_eq_add T₀ T₁ h hθ hp hq hν hf).trans
     (coeFn_rieszThorin_of_ae_eq_add T₀ T₁ h hθ' hp' hq' hν' (hfg.symm.trans hf)).symm
 
-/-- **Uniqueness of the Riesz–Thorin operator.** For `p < ∞`, a bounded operator `S : Lᵖ → L^q`
-that agrees with `T₀` on `Lᵖ ∩ L^{p₀}` is the Riesz–Thorin operator. -/
+/-- *Uniqueness of the Riesz–Thorin operator.* For $`p < \infty`, a bounded operator
+$`S : L^p \to L^q` that agrees with {lean}`T₀` on $`L^p \cap L^{p_0}` is the Riesz–Thorin operator.
+-/
 theorem eq_rieszThorin_of_fst (hp_top : p ≠ ∞) {S : Lp X p μ →L[ℂ] Lp Y q ν}
     (hS : ∀ (f : Lp X p μ) (f₀ : Lp X p₀ μ), ⇑f =ᵐ[μ] ⇑f₀ → ⇑(S f) =ᵐ[ν] ⇑(T₀ f₀)) :
     S = rieszThorin T₀ T₁ h hθ hp hq hν :=
@@ -439,8 +452,9 @@ theorem eq_rieszThorin_of_fst (hp_top : p ≠ ∞) {S : Lp X p μ →L[ℂ] Lp Y
     Lp.ext ((hS _ _ hf.coeFn_toLp.symm).trans
       (coeFn_rieszThorin_of_ae_eq_fst T₀ T₁ h hθ hp hq hν hf.coeFn_toLp.symm).symm)
 
-/-- **Uniqueness of the Riesz–Thorin operator.** For `p < ∞`, a bounded operator `S : Lᵖ → L^q`
-that agrees with `T₁` on `Lᵖ ∩ L^{p₁}` is the Riesz–Thorin operator. -/
+/-- *Uniqueness of the Riesz–Thorin operator.* For $`p < \infty`, a bounded operator
+$`S : L^p \to L^q` that agrees with {lean}`T₁` on $`L^p \cap L^{p_1}` is the Riesz–Thorin operator.
+-/
 theorem eq_rieszThorin_of_snd (hp_top : p ≠ ∞) {S : Lp X p μ →L[ℂ] Lp Y q ν}
     (hS : ∀ (f : Lp X p μ) (f₁ : Lp X p₁ μ), ⇑f =ᵐ[μ] ⇑f₁ → ⇑(S f) =ᵐ[ν] ⇑(T₁ f₁)) :
     S = rieszThorin T₀ T₁ h hθ hp hq hν :=

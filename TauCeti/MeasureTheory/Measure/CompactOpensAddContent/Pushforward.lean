@@ -7,46 +7,52 @@ module
 
 public import TauCeti.MeasureTheory.Measure.CompactOpensAddContent.Dual
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of distributions along proper maps
 
-Let `f : X → Y` be a cocompact map into a Hausdorff space, a continuous map along which preimages
+Let $`f : X \to Y` be a cocompact map into a Hausdorff space, a continuous map along which preimages
 of compact sets are compact; between locally compact Hausdorff spaces, such as locally profinite
-sets, these are the proper continuous maps. A finitely additive function `μ` on the compact open
-subsets of `X` pushes forward to the finitely additive function `K ↦ μ(f⁻¹(K))` on those of `Y`
-(`TauCeti.CompactOpensAddContent.pushforward`). This is covariantly functorial in `f`, additive and
-homogeneous in `μ`, and sends the Dirac function `δ_x` to `δ_{f(x)}`.
+sets, these are the proper continuous maps. A finitely additive function $`\mu` on the compact open
+subsets of $`X` pushes forward to the finitely additive function $`K \mapsto \mu(f^{-1}(K))` on
+those of $`Y` ({forward}`TauCeti.CompactOpensAddContent.pushforward`). This is covariantly
+functorial in $`f`, additive and homogeneous in $`\mu`, and sends the Dirac function $`\delta_x` to
+$`\delta_{f(x)}`.
 
-Integration against the pushforward is the **change of variables formula**
-`∫ g d(f_* μ) = ∫ (g ∘ f) dμ` for test functions `g` on `Y`
-(`TauCeti.CompactOpensAddContent.integral_pushforward`). Hence, under the identification of finitely
-additive functions with distributions (`TauCeti.CompactOpensAddContent.equivDual`), pushforward is
-the transpose `L ↦ (g ↦ L(g ∘ f))` of the pullback of test functions
-(`TauCeti.CompactOpensAddContent.equivDual_pushforward`): it is the map
-`Dist(X, R) → Dist(Y, R)` induced by a proper map of locally profinite sets.
+Integration against the pushforward is the *change of variables formula*
+$`\int g \, d(f_* \mu) = \int (g \circ f) \, d\mu` for test functions $`g` on $`Y`
+({forward}`TauCeti.CompactOpensAddContent.integral_pushforward`). Hence, under the identification of
+finitely additive functions with distributions ({name}`TauCeti.CompactOpensAddContent.equivDual`),
+pushforward is the transpose $`L \mapsto (g \mapsto L(g \circ f))` of the pullback of test functions
+({forward}`TauCeti.CompactOpensAddContent.equivDual_pushforward`): it is the map
+$`\operatorname{Dist}(X, R) \to \operatorname{Dist}(Y, R)` induced by a proper map of locally
+profinite sets.
 
-The `map` of `TauCeti.CompactOpensAddContent` changes the coefficients; the pushforward here moves
-the underlying space.
+The {name}`TauCeti.CompactOpensAddContent.map` of {name}`TauCeti.CompactOpensAddContent` changes the
+coefficients; the pushforward here moves the underlying space.
 
 ## Main definitions
 
-* `TauCeti.CompactOpensAddContent.pushforward f μ`: the pushforward `K ↦ μ(f⁻¹(K))` of `μ` along a
-  cocompact map `f`.
-* `TauCeti.CompactOpensAddContent.pushforwardₗ R f`: the pushforward as an `R`-linear map.
+* {forward}`TauCeti.CompactOpensAddContent.pushforward` applied to $`f` and $`\mu`: the pushforward
+  $`K \mapsto \mu(f^{-1}(K))` of $`\mu` along a cocompact map $`f`.
+* {forward}`TauCeti.CompactOpensAddContent.pushforwardₗ` applied to $`R` and $`f`: the pushforward
+  as an $`R`-linear map.
 
 ## Main results
 
-* `TauCeti.CompactOpensAddContent.pushforward_id`,
-  `TauCeti.CompactOpensAddContent.pushforward_comp`: functoriality.
-* `TauCeti.CompactOpensAddContent.pushforward_dirac`: `f_* δ_x = δ_{f(x)}`.
-* `TauCeti.CompactOpensAddContent.integral_pushforward`: the change of variables formula.
-* `TauCeti.CompactOpensAddContent.equivDual_pushforward`: on distributions, pushforward is the dual
-  of the pullback of test functions.
+* {forward}`TauCeti.CompactOpensAddContent.pushforward_id`,
+  {forward}`TauCeti.CompactOpensAddContent.pushforward_comp`: functoriality.
+* {forward}`TauCeti.CompactOpensAddContent.pushforward_dirac`: $`f_* \delta_x = \delta_{f(x)}`.
+* {forward}`TauCeti.CompactOpensAddContent.integral_pushforward`: the change of variables formula.
+* {forward}`TauCeti.CompactOpensAddContent.equivDual_pushforward`: on distributions, pushforward is
+  the dual of the pullback of test functions.
 
 ## References
 
-* D. Hansen, T. Kaletha and J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
+* D. Hansen, T. Kaletha and J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
   Forum Math. Pi 10 (2022), Example 4.2.1, p. 25.
 -/
 
@@ -63,8 +69,9 @@ section AddCommMonoid
 
 variable [AddCommMonoid A]
 
-/-- The **pushforward** `f_* μ : K ↦ μ(f⁻¹(K))` of a finitely additive function on compact open
-sets along a cocompact map `f`, for instance a proper continuous map, into a Hausdorff space. -/
+/-- The *pushforward* $`f_* \mu : K \mapsto \mu(f^{-1}(K))` of a finitely additive function on
+compact open sets along a cocompact map {lean}`f`, for instance a proper continuous map, into a
+Hausdorff space. -/
 def pushforward (f : CocompactMap X Y) (μ : CompactOpensAddContent A X) :
     CompactOpensAddContent A Y where
   toFun K := μ (CompactOpens.comap f K)
@@ -104,7 +111,7 @@ theorem pushforward_smul {R : Type*} [DistribSMul R A] (f : CocompactMap X Y) (c
   ext fun _ ↦ by simp
 
 variable (R : Type*) [Semiring R] [Module R A] in
-/-- The pushforward along a cocompact map `f`, as an `R`-linear map. -/
+/-- The pushforward along a cocompact map {lean}`f`, as an {lean}`R`-linear map. -/
 def pushforwardₗ (f : CocompactMap X Y) :
     CompactOpensAddContent A X →ₗ[R] CompactOpensAddContent A Y where
   toFun := pushforward f
@@ -118,7 +125,7 @@ theorem pushforwardₗ_apply (R : Type*) [Semiring R] [Module R A] (f : Cocompac
 
 end AddCommMonoid
 
-/-- The pushforward of the Dirac function `δ_x` is the Dirac function `δ_{f(x)}`. -/
+/-- The pushforward of the Dirac function $`\delta_x` is the Dirac function $`\delta_{f(x)}`. -/
 @[simp]
 theorem pushforward_dirac [AddCommMonoidWithOne A] (f : CocompactMap X Y) (x : X) :
     pushforward f (dirac A x) = dirac A (f x) := by
@@ -131,8 +138,9 @@ section CommSemiring
 
 variable [CommSemiring A] {M : Type*} [AddCommMonoid M] [Module A M]
 
-/-- **Change of variables.** Integrating a test function `g` on `Y` against the pushforward `f_* μ`
-is integrating the pullback `g ∘ f` against `μ`: `∫ g d(f_* μ) = ∫ (g ∘ f) dμ`. -/
+/-- *Change of variables.* Integrating a test function {lean}`g` on {lean}`Y` against the
+pushforward $`f_* \mu` is integrating the pullback $`g \circ f` against {lean}`μ`:
+$`\int g \, d(f_* \mu) = \int (g \circ f) \, d\mu`. -/
 theorem integral_pushforward (f : CocompactMap X Y) (μ : CompactOpensAddContent A X)
     (g : compactlySupported A Y M) :
     (pushforward f μ).integral g = μ.integral (compactlySupported.comapₗ A M f g) := by
@@ -149,9 +157,9 @@ theorem integral_pushforward (f : CocompactMap X Y) (μ : CompactOpensAddContent
       fun p hp ↦ ⟨hp.1, CompactOpens.mem_comap.2 hp.2⟩]
   simp only [pushforward_apply]
 
-/-- **Pushforward of distributions.** Under the identification of finitely additive functions with
-distributions, the pushforward along a cocompact map `f` is the transpose `L ↦ (g ↦ L(g ∘ f))` of
-the pullback of test functions along `f`. -/
+/-- *Pushforward of distributions.* Under the identification of finitely additive functions with
+distributions, the pushforward along a cocompact map {lean}`f` is the transpose
+$`L \mapsto (g \mapsto L(g \circ f))` of the pullback of test functions along {lean}`f`. -/
 theorem equivDual_pushforward [T2Space X] (f : CocompactMap X Y) (μ : CompactOpensAddContent A X) :
     equivDual A Y (pushforward f μ) =
       (compactlySupported.comapₗ A A f).dualMap (equivDual A X μ) :=

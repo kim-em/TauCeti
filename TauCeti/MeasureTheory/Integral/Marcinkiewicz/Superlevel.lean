@@ -7,19 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superlevel sets and weak-type bounds
 
-Two elementary facts about the superlevel sets `{y | ofReal t < T v y}` of an operator `T` that
-are used in Marcinkiewicz interpolation but need no interpolation theory.
+Two elementary facts about the superlevel sets $`\{y \mid \operatorname{ofReal}(t) < T(v, y)\}` of
+an operator $`T` that are used in Marcinkiewicz interpolation but need no interpolation theory.
 
 ## Main statements
 
-* `TauCeti.setOf_ofReal_lt_ae_le_union`: if `T v ≤ T g₁ + T g₂` almost everywhere and `d + e ≤ 1`,
-  the superlevel set of `T v` is almost everywhere covered by those of `T g₁` and `T g₂`.
-* `TauCeti.meas_ofReal_lt_le_of_weak`: a weak-type bound at the height `r` bounds the measure of
-  the superlevel set at that height.
+* {forward}`TauCeti.setOf_ofReal_lt_ae_le_union`: if $`T v \le T g_1 + T g_2` almost everywhere and
+  $`d + e \le 1`, the superlevel set of $`T v` is almost everywhere covered by those of $`T g_1` and
+  $`T g_2`.
+* {forward}`TauCeti.meas_ofReal_lt_le_of_weak`: a weak-type bound at the height $`r` bounds the
+  measure of the superlevel set at that height.
 -/
 
 public section
@@ -31,9 +35,9 @@ open scoped ENNReal
 
 variable {α β G : Type*} {T : (α → G) → β → ℝ≥0∞}
 
-/-- If `T v ≤ T g₁ + T g₂` almost everywhere and `d + e ≤ 1`, then the superlevel set of `T v` at
-the height `t` is almost everywhere covered by the superlevel set of `T g₁` at the height `d * t`
-and that of `T g₂` at the height `e * t`. -/
+/-- If {lean}`T v ≤ T g₁ + T g₂` almost everywhere and $`d + e \le 1`, then the superlevel set of
+{lean}`T v` at the height {lean}`t` is almost everywhere covered by the superlevel set of
+{lean}`T g₁` at the height $`d \cdot t` and that of {lean}`T g₂` at the height $`e \cdot t`. -/
 theorem setOf_ofReal_lt_ae_le_union [MeasurableSpace β] {ν : Measure β} {v g₁ g₂ : α → G}
     {d e t : ℝ} (ht : 0 ≤ t) (hd : 0 ≤ d) (he : 0 ≤ e)
     (hde : d + e ≤ 1) (hTv : T v ≤ᵐ[ν] T g₁ + T g₂) :
@@ -53,10 +57,10 @@ theorem setOf_ofReal_lt_ae_le_union [MeasurableSpace β] {ν : Measure β} {v g�
       _ ≤ ENNReal.ofReal t := ENNReal.ofReal_le_ofReal (by nlinarith)
   exact absurd (hy'.trans_le hle) (lt_irrefl _)
 
-/-- A weak-type bound at the height `r` bounds the measure of the superlevel set at that height:
-`r ^ q * ν {T w > r} ≤ B` gives `ν {T w > r} ≤ r ^ (-q) * B`. The right side `B` is arbitrary, so
-the same step serves weak-type bounds of any form, such as `A * ∫⁻ ‖w‖ₑ ^ p` or
-`A * (∫⁻ ‖w‖ₑ ^ p) ^ (q / p)`. -/
+/-- A weak-type bound at the height {lean}`r` bounds the measure of the superlevel set at that
+height: $`r^q \cdot \nu\{T w > r\} \le B` gives $`\nu\{T w > r\} \le r^{-q} \cdot B`. The right side
+{lean}`B` is arbitrary, so the same step serves weak-type bounds of any form, such as
+$`A \cdot \int^{-} \|w\|_e^{p}` or $`A \cdot \left(\int^{-} \|w\|_e^{p}\right)^{q / p}`. -/
 theorem meas_ofReal_lt_le_of_weak [MeasurableSpace β] {ν : Measure β} {w : α → G} {q r : ℝ}
     {B : ℝ≥0∞} (hr : 0 < r) (hweak : ENNReal.ofReal r ^ q * ν {y | ENNReal.ofReal r < T w y} ≤ B) :
     ν {y | ENNReal.ofReal r < T w y} ≤ ENNReal.ofReal (r ^ (-q)) * B := by

@@ -9,26 +9,30 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.MeasureTheory.Integral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the measure of a ball in its radius
 
-For a finite measure for which every sphere about `x` is null, the measure of the open ball
-`B(x, r)` is a continuous function of the radius `r`
-(`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`). This applies, for
-instance, to every finite measure absolutely continuous with respect to an additive Haar measure on
-a nontrivial finite-dimensional real normed space.
+For a finite measure for which every sphere about $`x` is null, the measure of the open ball
+$`B(x, r)` is a continuous function of the radius $`r`
+({forward}`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`). This applies,
+for instance, to every finite measure absolutely continuous with respect to an additive Haar measure
+on a nontrivial finite-dimensional real normed space.
 
 For extended metric spaces, continuity at a single real radius only needs a finite measure on
 one larger ball and a null sphere at the given radius.
 
 ## Main statements
 
-* `MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`: for a finite measure
-  with null spheres about `x`, the measure of `ball x r` is continuous in `r`.
-* `MeasureTheory.Measure.continuousAt_measure_eball_of_measure_sphere_eq_zero`: the local extended
-  metric version, with finiteness on one larger ball.
-* `MeasureTheory.Measure.continuousAt_measure_ball_of_measure_sphere_eq_zero`: the local
+* {forward}`MeasureTheory.Measure.continuous_measure_ball_of_measure_sphere_eq_zero`: for a finite
+  measure with null spheres about $`x`, the measure of $`\operatorname{ball}(x, r)` is continuous in
+  $`r`.
+* {forward}`MeasureTheory.Measure.continuousAt_measure_eball_of_measure_sphere_eq_zero`: the local
+  extended metric version, with finiteness on one larger ball.
+* {forward}`MeasureTheory.Measure.continuousAt_measure_ball_of_measure_sphere_eq_zero`: the local
   metric version, with finiteness on one larger ball.
 
 ## References
@@ -85,8 +89,8 @@ theorem continuousAt_measure_ball_of_measure_sphere_eq_zero
     rw [ContinuousAt, ball_eq_empty.mpr hr.le, measure_empty]
     exact tendsto_const_nhds.congr' heq.symm
 
-/-- For a finite measure with null spheres about `x`, the measure of the open ball
-`B(x, r)` is continuous in `r`. -/
+/-- For a finite measure with null spheres about {lean}`x`, the measure of the open ball
+$`B(x, r)` is continuous in $`r`. -/
 theorem continuous_measure_ball_of_measure_sphere_eq_zero
     {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     (μ : Measure X) [IsFiniteMeasure μ] (x : X) (h : ∀ r, μ (sphere x r) = 0) :

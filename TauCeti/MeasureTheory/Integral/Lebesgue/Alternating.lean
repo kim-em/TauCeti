@@ -45,7 +45,9 @@ variable {E F ι ι' κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Mea
 /-- A top-form coefficient integral over a product set whose integrand factors in the product basis,
 reindexed along any $`e : \iota \oplus \iota' \simeq \kappa`, is the product of the factor
 integrals. The Borel structure on $`E \times F` is arbitrary, so this applies to the chart
-measurable structure of `TauCeti.RoughForm.measure`. -/
+measurable structure of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure")}`TauCeti.RoughForm.measure`.
+-/
 theorem setLIntegral_ofReal_abs_apply_prod [MeasurableSpace F] [BorelSpace F]
     [mEF : MeasurableSpace (E × F)] [BorelSpace (E × F)] (e : ι ⊕ ι' ≃ κ)
     (b₀ : Basis κ ℝ (E × F)) (b₁ : Basis ι ℝ E) (b₂ : Basis ι' ℝ F)

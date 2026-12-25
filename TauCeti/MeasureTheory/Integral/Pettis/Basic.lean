@@ -8,47 +8,53 @@ module
 public import Mathlib.MeasureTheory.Integral.Average
 public import TauCeti.MeasureTheory.Integral.WeakIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pettis integrability and the Pettis integral
 
-Let `f : S → X` be a function into a normed space over `𝕜 = ℝ` or `ℂ`. It is *Pettis integrable*
-(`TauCeti.PettisIntegrable 𝕜 f μ`) if it is weakly integrable, that is, every scalar test
-`s ↦ x' (f s)` with `x' ∈ X⋆` is integrable, and if for every measurable set `A` the scalar set
-integrals `x' ↦ ∫ s in A, x' (f s) ∂μ` are represented by a vector of `X`. Equivalently, the
-Dunford set integral of `f` over every measurable set, an element of the bidual `X⋆⋆`, lies in the
-canonical image of `X` (`TauCeti.pettisIntegrable_iff_forall_dunfordSetIntegral_mem_range`).
-Representation over the whole space alone would not be enough: it is not inherited by measurable
-subsets.
+Let $`f : S \to X` be a function into a normed space over $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. It is _Pettis integrable_ ({forward}`TauCeti.PettisIntegrable` 𝕜 f μ) if it is weakly
+integrable, that is, every scalar test $`s \mapsto x'(f(s))` with $`x' \in X^\star` is integrable,
+and if for every measurable set $`A` the scalar set integrals
+$`x' \mapsto \int_{A} x'(f(s))\,d\mu(s)` are represented by a vector of $`X`. Equivalently, the
+Dunford set integral of $`f` over every measurable set, an element of the bidual $`X^{\star\star}`,
+lies in the canonical image of $`X`
+({forward}`TauCeti.pettisIntegrable_iff_forall_dunfordSetIntegral_mem_range`). Representation over
+the whole space alone would not be enough: it is not inherited by measurable subsets.
 
-The Pettis integral `TauCeti.pettisIntegral 𝕜 μ f` is the representing vector over the whole
-space, and `0` when `f` is not Pettis integrable, following the convention of the Bochner integral.
-The Pettis integral over a set `A` is `TauCeti.pettisIntegral 𝕜 (μ.restrict A) f`; for a Pettis
-integrable `f` and a null-measurable `A` its scalar tests are the set integrals
-`∫ s in A, x' (f s) ∂μ` (`TauCeti.PettisIntegrable.strongDual_apply_pettisIntegral_restrict`),
-and the scalar tests of the Pettis average `(μ.real A)⁻¹ • pettisIntegral 𝕜 (μ.restrict A) f` are
-the set averages `⨍ s in A, x' (f s) ∂μ`
-(`TauCeti.PettisIntegrable.strongDual_apply_inv_smul_pettisIntegral_restrict`).
-The representing vector is unique, since the dual of a normed space over `ℝ` or `ℂ` separates
-points (`TauCeti.PettisIntegrable.pettisIntegral_eq_iff`). No measurability of `f` is assumed, the
-measure is arbitrary, and `X` need not be complete.
+The Pettis integral {forward}`TauCeti.pettisIntegral` 𝕜 μ f is the representing vector over the
+whole space, and $`0` when $`f` is not Pettis integrable, following the convention of the Bochner
+integral. The Pettis integral over a set $`A` is {forward}`TauCeti.pettisIntegral` 𝕜 (μ.restrict A)
+f; for a Pettis integrable $`f` and a null-measurable $`A` its scalar tests are the set integrals
+$`\int_{A} x'(f(s))\,d\mu(s)`
+({forward}`TauCeti.PettisIntegrable.strongDual_apply_pettisIntegral_restrict`), and the scalar tests
+of the Pettis average $`\mu(A)^{-1} \cdot \operatorname{pettisIntegral}(\mathbb{k}, \mu|_A, f)` are
+the set averages $`\frac{1}{\mu(A)} \int_{A} x'(f(s))\,d\mu(s)`
+({forward}`TauCeti.PettisIntegrable.strongDual_apply_inv_smul_pettisIntegral_restrict`). The
+representing vector is unique, since the dual of a normed space over $`\mathbb{R}` or $`\mathbb{C}`
+separates points ({forward}`TauCeti.PettisIntegrable.pettisIntegral_eq_iff`). No measurability of
+$`f` is assumed, the measure is arbitrary, and $`X` need not be complete.
 
 The file develops the basic API:
 * invariance of Pettis integrability and of the Pettis integral under almost-everywhere equality;
 * linearity: sums, negatives, differences and scalar multiples;
 * restriction of the measure to null-measurable sets, and multiplication by the indicator of a
-  measurable set (`TauCeti.pettisIntegrable_indicator_iff`, `TauCeti.pettisIntegral_indicator`);
-* functoriality along bounded linear maps (`ContinuousLinearMap.pettisIntegral_comp_comm`);
+  measurable set ({forward}`TauCeti.pettisIntegrable_indicator_iff`,
+  {forward}`TauCeti.pettisIntegral_indicator`);
+* functoriality along bounded linear maps ({forward}`ContinuousLinearMap.pettisIntegral_comp_comm`);
 * agreement with the Bochner integral: a Bochner-integrable function into a Banach space is Pettis
   integrable, and its Pettis integral is its Bochner integral
-  (`MeasureTheory.Integrable.pettisIntegral_eq_integral`).
+  ({forward}`MeasureTheory.Integrable.pettisIntegral_eq_integral`).
 
 ## References
 
-* B. J. Pettis, *On integration in vector spaces*, Trans. Amer. Math. Soc. 44 (1938), 277–304.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* B. J. Pettis, _On integration in vector spaces_, Trans. Amer. Math. Soc. 44 (1938), 277–304.
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter II, §3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Definition 1.2.35.
 -/
 
@@ -65,22 +71,22 @@ variable {𝕜 S X W : Type*} [RCLike 𝕜]
   {mS : MeasurableSpace S} {μ : Measure S} {f g : S → X} {A B : Set S}
 
 variable (𝕜) in
-/-- A function `f : S → X` is Pettis integrable if it is weakly integrable and, for every
-measurable set `A`, there is a vector `x ∈ X` with `x' x = ∫ s in A, x' (f s) ∂μ` for every
-continuous linear functional `x'` on `X`. No measurability of `f` is required. -/
+/-- A function $`f : S \to X` is Pettis integrable if it is weakly integrable and, for every
+measurable set $`A`, there is a vector $`x \in X` with $`x'(x) = \int_{A} x'(f(s))\,d\mu(s)` for
+every continuous linear functional $`x'` on {lean}`X`. No measurability of {lean}`f` is required. -/
 def PettisIntegrable (f : S → X) (μ : Measure S) : Prop :=
   WeaklyIntegrable 𝕜 f μ ∧
     ∀ A, MeasurableSet A → ∃ x : X, ∀ x' : StrongDual 𝕜 X, x' x = ∫ s in A, x' (f s) ∂μ
 
 /-- Pettis integrability unfolds to weak integrability together with the representation of every
-measurable set integral by a vector of `X`. -/
+measurable set integral by a vector of {lean}`X`. -/
 theorem pettisIntegrable_iff :
     PettisIntegrable 𝕜 f μ ↔ WeaklyIntegrable 𝕜 f μ ∧
       ∀ A, MeasurableSet A → ∃ x : X, ∀ x' : StrongDual 𝕜 X, x' x = ∫ s in A, x' (f s) ∂μ :=
   Iff.rfl
 
 /-- A function is Pettis integrable if all its scalar tests are integrable and its set integral
-over every measurable set is represented by a vector of `X`. -/
+over every measurable set is represented by a vector of {lean}`X`. -/
 theorem PettisIntegrable.of_forall_integrable
     (hw : ∀ x' : StrongDual 𝕜 X, Integrable (fun s ↦ x' (f s)) μ)
     (hP : ∀ A, MeasurableSet A → ∃ x : X, ∀ x' : StrongDual 𝕜 X, x' x = ∫ s in A, x' (f s) ∂μ) :
@@ -93,15 +99,15 @@ theorem PettisIntegrable.weaklyIntegrable (hf : PettisIntegrable 𝕜 f μ) :
   hf.1
 
 /-- The set integral of a Pettis integrable function over a measurable set is represented by a
-vector of `X`. -/
+vector of {lean}`X`. -/
 theorem PettisIntegrable.exists_strongDual_apply_eq_setIntegral (hf : PettisIntegrable 𝕜 f μ)
     (hA : MeasurableSet A) :
     ∃ x : X, ∀ x' : StrongDual 𝕜 X, x' x = ∫ s in A, x' (f s) ∂μ :=
   hf.2 A hA
 
-/-- **Dunford-integral form.** A function is Pettis integrable exactly when it is weakly integrable
-and its Dunford set integral over every measurable set lies in the canonical image of `X` in its
-bidual. -/
+/-- *Dunford-integral form.* A function is Pettis integrable exactly when it is weakly integrable
+and its Dunford set integral over every measurable set lies in the canonical image of {lean}`X` in
+its bidual. -/
 theorem pettisIntegrable_iff_forall_dunfordSetIntegral_mem_range :
     PettisIntegrable 𝕜 f μ ↔ ∃ hf : WeaklyIntegrable 𝕜 f μ,
       ∀ A, MeasurableSet A → dunfordSetIntegral f hf A ∈ range (inclusionInDoubleDual 𝕜 X) := by
@@ -115,23 +121,24 @@ theorem pettisIntegrable_iff_forall_dunfordSetIntegral_mem_range :
 
 variable (𝕜) in
 open Classical in
-/-- The Pettis integral of `f` with respect to `μ`: the vector `x ∈ X` with
-`x' x = ∫ s, x' (f s) ∂μ` for every continuous linear functional `x'`, if `f` is Pettis integrable,
-and `0` otherwise. The Pettis integral over a set `A` is `pettisIntegral 𝕜 (μ.restrict A) f`. -/
+/-- The Pettis integral of {lean}`f` with respect to {lean}`μ`: the vector $`x \in X` with
+$`x'(x) = \int x'(f(s))\,d\mu(s)` for every continuous linear functional $`x'`, if {lean}`f` is
+Pettis integrable, and $`0` otherwise. The Pettis integral over a set $`A` is
+$`\operatorname{pettisIntegral}(\mathbb{k}, \mu|_A, f)`. -/
 def pettisIntegral (μ : Measure S) (f : S → X) : X :=
   if hf : PettisIntegrable 𝕜 f μ then (hf.2 univ MeasurableSet.univ).choose else 0
 
-/-- The Pettis integral of a function that is not Pettis integrable is `0`. -/
+/-- The Pettis integral of a function that is not Pettis integrable is $`0`. -/
 theorem pettisIntegral_undef (hf : ¬PettisIntegrable 𝕜 f μ) : pettisIntegral 𝕜 μ f = 0 := by
   simp [pettisIntegral, hf]
 
-/-- The scalar tests of the Pettis integral are the integrals of the scalar tests of `f`. -/
+/-- The scalar tests of the Pettis integral are the integrals of the scalar tests of {lean}`f`. -/
 theorem PettisIntegrable.strongDual_apply_pettisIntegral (hf : PettisIntegrable 𝕜 f μ)
     (x' : StrongDual 𝕜 X) : x' (pettisIntegral 𝕜 μ f) = ∫ s, x' (f s) ∂μ := by
   simpa [pettisIntegral, hf] using (hf.2 univ MeasurableSet.univ).choose_spec x'
 
-/-- **Uniqueness.** The Pettis integral of a Pettis integrable function is the only vector whose
-scalar tests are the integrals of the scalar tests of `f`. -/
+/-- *Uniqueness.* The Pettis integral of a Pettis integrable function is the only vector whose
+scalar tests are the integrals of the scalar tests of {lean}`f`. -/
 theorem PettisIntegrable.pettisIntegral_eq_iff (hf : PettisIntegrable 𝕜 f μ) {x : X} :
     pettisIntegral 𝕜 μ f = x ↔ ∀ x' : StrongDual 𝕜 X, x' x = ∫ s, x' (f s) ∂μ := by
   refine ⟨fun h x' ↦ h ▸ hf.strongDual_apply_pettisIntegral x', fun h ↦ ?_⟩
@@ -212,7 +219,7 @@ theorem PettisIntegrable.const_smul (hf : PettisIntegrable 𝕜 f μ) (c : 𝕜)
   obtain ⟨x, hx⟩ := hf.2 A hA
   exact ⟨c • x, fun x' ↦ by simp [hx, integral_const_mul]⟩
 
-/-- A nonzero scalar multiple of `f` is Pettis integrable exactly when `f` is. -/
+/-- A nonzero scalar multiple of {lean}`f` is Pettis integrable exactly when {lean}`f` is. -/
 theorem pettisIntegrable_const_smul_iff {c : 𝕜} (hc : c ≠ 0) :
     PettisIntegrable 𝕜 (c • f) μ ↔ PettisIntegrable 𝕜 f μ :=
   ⟨fun h ↦ by simpa [smul_smul, inv_mul_cancel₀ hc] using h.const_smul c⁻¹,
@@ -234,7 +241,7 @@ theorem pettisIntegral_smul (c : 𝕜) (f : S → X) :
 theorem PettisIntegrable.neg (hf : PettisIntegrable 𝕜 f μ) : PettisIntegrable 𝕜 (-f) μ := by
   simpa using hf.const_smul (-1 : 𝕜)
 
-/-- `-f` is Pettis integrable exactly when `f` is. -/
+/-- $`-f` is Pettis integrable exactly when {lean}`f` is. -/
 @[simp]
 theorem pettisIntegrable_neg_iff : PettisIntegrable 𝕜 (-f) μ ↔ PettisIntegrable 𝕜 f μ :=
   ⟨fun h ↦ by simpa using h.neg, PettisIntegrable.neg⟩
@@ -265,15 +272,15 @@ theorem PettisIntegrable.restrict (hf : PettisIntegrable 𝕜 f μ) (hB : NullMe
   simpa only [Measure.restrict_restrict hA] using
     hf.2 _ (hA.inter (measurableSet_toMeasurable μ B))
 
-/-- The scalar tests of the Pettis integral over a null-measurable set `A` are the set integrals of
-the scalar tests of `f`. -/
+/-- The scalar tests of the Pettis integral over a null-measurable set {lean}`A` are the set
+integrals of the scalar tests of {lean}`f`. -/
 theorem PettisIntegrable.strongDual_apply_pettisIntegral_restrict (hf : PettisIntegrable 𝕜 f μ)
     (hA : NullMeasurableSet A μ) (x' : StrongDual 𝕜 X) :
     x' (pettisIntegral 𝕜 (μ.restrict A) f) = ∫ s in A, x' (f s) ∂μ :=
   (hf.restrict hA).strongDual_apply_pettisIntegral x'
 
-/-- The canonical image in the bidual of the Pettis integral over a null-measurable set `A` is the
-Dunford set integral over `A`. -/
+/-- The canonical image in the bidual of the Pettis integral over a null-measurable set {lean}`A` is
+the Dunford set integral over {lean}`A`. -/
 theorem PettisIntegrable.inclusionInDoubleDual_pettisIntegral_restrict
     (hf : PettisIntegrable 𝕜 f μ) (hA : NullMeasurableSet A μ) :
     inclusionInDoubleDual 𝕜 X (pettisIntegral 𝕜 (μ.restrict A) f) =
@@ -281,15 +288,17 @@ theorem PettisIntegrable.inclusionInDoubleDual_pettisIntegral_restrict
   (eq_dunfordSetIntegral_iff hf.1).2 fun x' ↦ by
     rw [dual_def, hf.strongDual_apply_pettisIntegral_restrict hA]
 
-/-- The scalar tests of the Pettis average `(μ.real t)⁻¹ • pettisIntegral 𝕜 (μ.restrict t) f` of
-`f` over `t` are the set averages over `t` of the scalar tests of `f`. -/
+/-- The scalar tests of the Pettis average
+$`\mu(t)^{-1} \cdot \operatorname{pettisIntegral}(\mathbb{k}, \mu|_t, f)` of {lean}`f` over $`t` are
+the set averages over $`t` of the scalar tests of {lean}`f`. -/
 theorem PettisIntegrable.strongDual_apply_inv_smul_pettisIntegral_restrict [NormedSpace ℝ X]
     [IsScalarTower ℝ 𝕜 X] (hf : PettisIntegrable 𝕜 f (μ.restrict A)) (x' : StrongDual 𝕜 X) :
     x' ((μ.real A)⁻¹ • pettisIntegral 𝕜 (μ.restrict A) f) = ⨍ s in A, x' (f s) ∂μ := by
   rw [x'.map_smul_of_tower, hf.strongDual_apply_pettisIntegral, setAverage_eq]
 
-/-- Multiplying `f` by the indicator of a measurable set `B` gives a Pettis integrable function
-exactly when `f` is Pettis integrable for the restriction of the measure to `B`. -/
+/-- Multiplying {lean}`f` by the indicator of a measurable set {lean}`B` gives a Pettis integrable
+function exactly when {lean}`f` is Pettis integrable for the restriction of the measure to
+{lean}`B`. -/
 theorem pettisIntegrable_indicator_iff (hB : MeasurableSet B) :
     PettisIntegrable 𝕜 (B.indicator f) μ ↔ PettisIntegrable 𝕜 f (μ.restrict B) := by
   have htest (x' : StrongDual 𝕜 X) :
@@ -300,13 +309,14 @@ theorem pettisIntegrable_indicator_iff (hB : MeasurableSet B) :
   refine and_congr Iff.rfl (forall₂_congr fun A hA ↦ ?_)
   simp only [Measure.restrict_restrict hA]
 
-/-- Multiplying `f` by the indicator of a measurable set `B` preserves Pettis integrability. -/
+/-- Multiplying {lean}`f` by the indicator of a measurable set {lean}`B` preserves Pettis
+integrability. -/
 theorem PettisIntegrable.indicator (hf : PettisIntegrable 𝕜 f μ) (hB : MeasurableSet B) :
     PettisIntegrable 𝕜 (B.indicator f) μ :=
   (pettisIntegrable_indicator_iff hB).2 (hf.restrict hB.nullMeasurableSet)
 
-/-- The Pettis integral of `f` times the indicator of a measurable set `B` is the Pettis integral of
-`f` over `B`. No integrability hypothesis is needed. -/
+/-- The Pettis integral of {lean}`f` times the indicator of a measurable set {lean}`B` is the Pettis
+integral of {lean}`f` over {lean}`B`. No integrability hypothesis is needed. -/
 theorem pettisIntegral_indicator (hB : MeasurableSet B) :
     pettisIntegral 𝕜 μ (B.indicator f) = pettisIntegral 𝕜 (μ.restrict B) f := by
   by_cases hf : PettisIntegrable 𝕜 f (μ.restrict B)
@@ -325,7 +335,7 @@ theorem _root_.ContinuousLinearMap.pettisIntegrable_comp (T : X →L[𝕜] W)
   obtain ⟨x, hx⟩ := hf.2 A hA
   exact ⟨T x, fun w' ↦ by simpa using hx (w'.comp T)⟩
 
-/-- **Functoriality.** A bounded linear map commutes with the Pettis integral. -/
+/-- *Functoriality.* A bounded linear map commutes with the Pettis integral. -/
 theorem _root_.ContinuousLinearMap.pettisIntegral_comp_comm (T : X →L[𝕜] W)
     (hf : PettisIntegrable 𝕜 f μ) : pettisIntegral 𝕜 μ (T ∘ f) = T (pettisIntegral 𝕜 μ f) :=
   ((T.pettisIntegrable_comp hf).pettisIntegral_eq_iff).2 fun w' ↦ by

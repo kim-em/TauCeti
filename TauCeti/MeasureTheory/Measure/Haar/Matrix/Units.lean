@@ -13,31 +13,38 @@ public import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measure of the invertible matrices over a local ring
 
-Let `R` be a commutative local ring with finite residue field of `q` elements, whose maximal
-ideal is measurable (for instance the ring of integers of a nonarchimedean local field, with its
-Borel σ-algebra). For every left-invariant measure `μ` on `M_n(R)`, such as the additive Haar
-probability measure when `R` is compact,
-`μ(GL_n(R)) = #GL_n(F_q) / q^{n²} · μ(M_n(R)) = (q⁻¹; q⁻¹)_n · μ(M_n(R))`, where the q-Pochhammer
-product `(q⁻¹; q⁻¹)_n` is `∏_{i=1}^n (1 - q^{-i})`.
+Let $`R` be a commutative local ring with finite residue field of $`q` elements, whose maximal ideal
+is measurable (for instance the ring of integers of a nonarchimedean local field, with its Borel
+σ-algebra). For every left-invariant measure $`\mu` on $`M_n(R)`, such as the additive Haar
+probability measure when $`R` is compact,
+$`\mu(\operatorname{GL}_n(R)) = \#\operatorname{GL}_n(F_q) / q^{n^2} \cdot \mu(M_n(R)) = (q^{-1}; q^{-1})_n \cdot \mu(M_n(R))`,
+where the q-Pochhammer product $`(q^{-1}; q^{-1})_n` is $`\prod_{i=1}^n (1 - q^{-i})`.
 
 Indeed a matrix is invertible exactly when its reduction modulo the maximal ideal is
-(`Matrix.isUnit_map_iff`), so `GL_n(R)` is the preimage of `GL_n(F_q)` under reduction. The fibres
-of reduction are the cosets of its kernel, which all have the same measure by translation
-invariance (`MeasureTheory.measure_preimage_addMonoidHom`), and there are `q^{n²}` of them. The
-count `#GL_n(F_q) = ∏_{i=0}^{n-1} (q^n - q^i)` is Mathlib's `Matrix.card_GL_field`, and
-`TauCeti.prod_range_pow_sub_pow_div_pow` rewrites `#GL_n(F_q) / q^{n²}` as `(q⁻¹; q⁻¹)_n`.
+({name}`Matrix.isUnit_map_iff`), so $`\operatorname{GL}_n(R)` is the preimage of
+$`\operatorname{GL}_n(F_q)` under reduction. The fibres of reduction are the cosets of its kernel,
+which all have the same measure by translation invariance
+({name}`MeasureTheory.measure_preimage_addMonoidHom`), and there are $`q^{n^2}` of them. The count
+$`\#\operatorname{GL}_n(F_q) = \prod_{i=0}^{n-1} (q^n - q^i)` is Mathlib's
+{name}`Matrix.card_GL_field`, and {name}`TauCeti.prod_range_pow_sub_pow_div_pow` rewrites
+$`\#\operatorname{GL}_n(F_q) / q^{n^2}` as $`(q^{-1}; q^{-1})_n`.
 
 ## Main results
 
-* `Matrix.measure_setOf_isUnit`: `μ(GL_n(R)) = #GL_n(F_q) / q^{n²} · μ(M_n(R))`.
-* `Matrix.measureReal_setOf_isUnit`: for a probability measure,
-  `μ(GL_n(R)) = (q⁻¹; q⁻¹)_n = ∏_{i=1}^n (1 - q^{-i})`.
-* `IsLocalRing.measureReal_setOf_isUnit`: the case `n = 1`, transported along `R ≃ M_1(R)`: the
-  units of `R` have measure `1 - q⁻¹` for every left-invariant probability measure on `R`.
+* {forward}`Matrix.measure_setOf_isUnit`:
+  $`\mu(\operatorname{GL}_n(R)) = \#\operatorname{GL}_n(F_q) / q^{n^2} \cdot \mu(M_n(R))`.
+* {forward}`Matrix.measureReal_setOf_isUnit`: for a probability measure,
+  $`\mu(\operatorname{GL}_n(R)) = (q^{-1}; q^{-1})_n = \prod_{i=1}^n (1 - q^{-i})`.
+* {forward}`IsLocalRing.measureReal_setOf_isUnit`: the case $`n = 1`, transported along
+  $`R \simeq M_1(R)`: the units of $`R` have measure $`1 - q^{-1}` for every left-invariant
+  probability measure on $`R`.
 -/
 
 public section
@@ -50,10 +57,11 @@ namespace Matrix
 variable {R : Type*} [CommRing R] [IsLocalRing R] [MeasurableSpace R] [MeasurableAdd R]
   [Finite (ResidueField R)] (n : ℕ)
 
-/-- **Measure of the invertible matrices over a local ring.** If `R` is a commutative local ring
-with measurable maximal ideal and finite residue field of `q` elements, then every left-invariant
-measure `μ` on `M_n(R)` gives the invertible matrices measure
-`#GL_n(F_q) / q^{n²} · μ(M_n(R)) = ∏_{i=0}^{n-1} (q^n - q^i) / q^{n²} · μ(M_n(R))`. -/
+/-- *Measure of the invertible matrices over a local ring.* If {lean}`R` is a commutative local ring
+with measurable maximal ideal and finite residue field of $`q` elements, then every left-invariant
+measure {lean}`μ` on $`M_n(R)` gives the invertible matrices measure
+$`\#\operatorname{GL}_n(F_q) / q^{n^2} \cdot \mu(M_n(R)) = \prod_{i=0}^{n-1} (q^n - q^i) / q^{n^2} \cdot \mu(M_n(R))`.
+-/
 theorem measure_setOf_isUnit (hm : MeasurableSet (maximalIdeal R : Set R))
     (μ : Measure (Matrix (Fin n) (Fin n) R)) [μ.IsAddLeftInvariant] :
     μ {M | IsUnit M} = ((∏ i : Fin n, (Nat.card (ResidueField R) ^ n -
@@ -86,11 +94,11 @@ theorem measure_setOf_isUnit (hm : MeasurableSet (maximalIdeal R : Set R))
     rw [card_matrix, Nat.card_fin]
   rw [hset, measure_preimage_addMonoidHom μ φ hφ hker, hGL, hM]
 
-/-- **Haar probability of the invertible matrices over a local ring.** If `R` is a commutative
-local ring with measurable maximal ideal and finite residue field of `q` elements, then every
-left-invariant probability measure on `M_n(R)`, such as its additive Haar probability measure,
+/-- *Haar probability of the invertible matrices over a local ring.* If {lean}`R` is a commutative
+local ring with measurable maximal ideal and finite residue field of $`q` elements, then every
+left-invariant probability measure on $`M_n(R)`, such as its additive Haar probability measure,
 gives the invertible matrices measure the q-Pochhammer product
-`(q⁻¹; q⁻¹)_n = ∏_{i=1}^n (1 - q^{-i})`. -/
+$`(q^{-1}; q^{-1})_n = \prod_{i=1}^n (1 - q^{-i})`. -/
 theorem measureReal_setOf_isUnit (hm : MeasurableSet (maximalIdeal R : Set R))
     (μ : Measure (Matrix (Fin n) (Fin n) R)) [μ.IsAddLeftInvariant] [IsProbabilityMeasure μ] :
     μ.real {M | IsUnit M} = TauCeti.qPochhammer ((Nat.card (ResidueField R) : ℝ)⁻¹)
@@ -110,11 +118,11 @@ namespace IsLocalRing
 variable {R : Type*} [CommRing R] [IsLocalRing R] [MeasurableSpace R] [MeasurableAdd R]
   [Finite (ResidueField R)]
 
-/-- **Haar probability of the units of a local ring.** If `R` is a commutative local ring with
-measurable maximal ideal and finite residue field of `q` elements, then every left-invariant
-probability measure on `R`, such as its additive Haar probability measure, gives the units
-measure `1 - q⁻¹`. This is the case `n = 1` of `Matrix.measureReal_setOf_isUnit`, transported
-along `R ≃ M_1(R)`. -/
+/-- *Haar probability of the units of a local ring.* If {lean}`R` is a commutative local ring with
+measurable maximal ideal and finite residue field of $`q` elements, then every left-invariant
+probability measure on {lean}`R`, such as its additive Haar probability measure, gives the units
+measure $`1 - q^{-1}`. This is the case $`n = 1` of {name}`Matrix.measureReal_setOf_isUnit`,
+transported along $`R \simeq M_1(R)`. -/
 theorem measureReal_setOf_isUnit (hm : MeasurableSet (maximalIdeal R : Set R)) (μ : Measure R)
     [μ.IsAddLeftInvariant] [IsProbabilityMeasure μ] :
     μ.real {x | IsUnit x} = 1 - (Nat.card (ResidueField R) : ℝ)⁻¹ := by

@@ -12,6 +12,9 @@ public import Mathlib.Topology.Order.Cadlag
 import Mathlib.Topology.Order.IsLUB
 import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Measure.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity and one-sided continuity of cumulative lower integrals
@@ -22,13 +25,14 @@ or measurability of the integrand is needed. In particular, accumulated square e
 left-continuous extended-valued paths before any moment or local-integrability assumption.
 
 The increments of a cumulative lower integral are the integrals over half-open intervals:
-`∫_{(s, t]} f = ∫_{(-∞, t]} f - ∫_{(-∞, s]} f` whenever the subtracted integral is finite
-(`TauCeti.setLIntegral_Ioc_eq_sub`), and the lower integrals over adjacent half-open intervals add
-up to the lower integral over their union (`TauCeti.sum_setLIntegral_Ioc_adjacent_intervals`).
+$`\int_{(s, t]} f = \int_{(-\infty, t]} f - \int_{(-\infty, s]} f` whenever the subtracted integral
+is finite ({forward}`TauCeti.setLIntegral_Ioc_eq_sub`), and the lower integrals over adjacent
+half-open intervals add up to the lower integral over their union
+({forward}`TauCeti.sum_setLIntegral_Ioc_adjacent_intervals`).
 
-Lower integrals over `(a, s]` are monotone in `s` (`TauCeti.monotone_setLIntegral_Ioc`), and
-right-continuous in `s` wherever they are finite somewhere to the right of `s`
-(`TauCeti.tendsto_setLIntegral_Ioc_nhdsGT`).
+Lower integrals over $`(a, s]` are monotone in $`s` ({forward}`TauCeti.monotone_setLIntegral_Ioc`),
+and right-continuous in $`s` wherever they are finite somewhere to the right of $`s`
+({forward}`TauCeti.tendsto_setLIntegral_Ioc_nhdsGT`).
 -/
 
 public section
@@ -80,8 +84,9 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- The lower integral over `(s, t]` is the increment of the cumulative lower integral from `s` to
-`t`, provided the cumulative integral up to `s` is finite. For `t ≤ s` both sides vanish. -/
+/-- The lower integral over $`(s, t]` is the increment of the cumulative lower integral from
+{lean}`s` to {lean}`t`, provided the cumulative integral up to {lean}`s` is finite. For $`t \le s`
+both sides vanish. -/
 theorem setLIntegral_Ioc_eq_sub {ι : Type*} [LinearOrder ι] [TopologicalSpace ι]
     [OrderClosedTopology ι] [MeasurableSpace ι] [OpensMeasurableSpace ι] {μ : Measure ι}
     {f : ι → ℝ≥0∞} {s t : ι} (hs : ∫⁻ x in Iic s, f x ∂μ ≠ ∞) :
@@ -92,8 +97,8 @@ theorem setLIntegral_Ioc_eq_sub {ι : Type*} [LinearOrder ι] [TopologicalSpace 
   · rw [Ioc_eq_empty hts.not_gt, setLIntegral_empty,
       tsub_eq_zero_of_le (lintegral_mono_set (Iic_subset_Iic.2 hts))]
 
-/-- The lower integrals over the adjacent intervals `(a j, a (j + 1)]`, `j < n`, of a monotone
-sequence `a` add up to the lower integral over `(a 0, a n]`. -/
+/-- The lower integrals over the adjacent intervals $`(a(j), a(j + 1)]`, $`j < n`, of a monotone
+sequence {lean}`a` add up to the lower integral over {lean}`Ioc (a 0) (a n)`. -/
 theorem sum_setLIntegral_Ioc_adjacent_intervals {ι : Type*} [LinearOrder ι] [MeasurableSpace ι]
     [TopologicalSpace ι] [OrderClosedTopology ι] [OpensMeasurableSpace ι] {μ : Measure ι}
     {f : ι → ℝ≥0∞} {a : ℕ → ι} (ha : Monotone a) (n : ℕ) :
@@ -105,14 +110,14 @@ theorem sum_setLIntegral_Ioc_adjacent_intervals {ι : Type*} [LinearOrder ι] [M
     rw [Finset.sum_range_succ, ih, ← lintegral_union measurableSet_Ioc
       (Ioc_disjoint_Ioc_of_le le_rfl), Ioc_union_Ioc_eq_Ioc (ha n.zero_le) (ha n.le_succ)]
 
-/-- Lower integrals `s ↦ ∫⁻ r in Ioc a s, f r ∂μ` are monotone in the endpoint `s`. -/
+/-- Lower integrals {lean}`fun s ↦ ∫⁻ r in Ioc a s, f r ∂μ` are monotone in the endpoint $`s`. -/
 theorem monotone_setLIntegral_Ioc {α : Type*} [MeasurableSpace α] [Preorder α] {μ : Measure α}
     (f : α → ℝ≥0∞) (a : α) : Monotone fun s ↦ ∫⁻ r in Ioc a s, f r ∂μ :=
   fun _ _ hst ↦ lintegral_mono_set (Ioc_subset_Ioc_right hst)
 
-/-- The lower integral over `(a, x]` tends to the lower integral over `(a, s]` as `x → s⁺`,
-provided the lower integral over `(a, b]` is finite for some `b > s`. Neither measurability of
-the integrand nor finiteness beyond `b` is required. -/
+/-- The lower integral over $`(a, x]` tends to the lower integral over $`(a, s]` as $`x \to s^+`,
+provided the lower integral over $`(a, b]` is finite for some $`b > s`. Neither measurability of
+the integrand nor finiteness beyond $`b` is required. -/
 theorem tendsto_setLIntegral_Ioc_nhdsGT {ι : Type*} [LinearOrder ι] [TopologicalSpace ι]
     [OrderTopology ι] [FirstCountableTopology ι] [MeasurableSpace ι] [OpensMeasurableSpace ι]
     (μ : Measure ι) (f : ι → ℝ≥0∞) (a : ι) {s : ι}

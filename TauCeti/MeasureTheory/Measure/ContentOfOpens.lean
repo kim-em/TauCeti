@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Content
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The content of a set function on open sets
 
-Let `Ω` be an open set of a Hausdorff space `X` and let `m` assign a value in `[0, ∞]` to every
-open set of `X`. Suppose that `m` is monotone, subadditive and additive on disjoint pairs of open
-subsets of `Ω`, and finite on a neighbourhood of every compact subset of `Ω`. Then its outer
-approximation `K ↦ inf { m V | K ⊆ V ⊆ Ω, V open }` on the compact subsets of `Ω` is a
-`MeasureTheory.Content` (`TauCeti.contentOfOpens`). The value of the induced measure on an open
-set `U` is `m U` as soon as `m U` is approximated from inside by compact sets
-(`TauCeti.contentOfOpens_measure_preimage_coe`).
+Let $`\Omega` be an open set of a Hausdorff space $`X` and let $`m` assign a value in $`[0, \infty]`
+to every open set of $`X`. Suppose that $`m` is monotone, subadditive and additive on disjoint pairs
+of open subsets of $`\Omega`, and finite on a neighbourhood of every compact subset of $`\Omega`.
+Then its outer approximation
+$`K \mapsto \inf \{ m(V) \mid K \subseteq V \subseteq \Omega,\ V \text{ open} \}` on the compact
+subsets of $`\Omega` is a {name}`MeasureTheory.Content` ({forward}`TauCeti.contentOfOpens`). The
+value of the induced measure on an open set $`U` is $`m(U)` as soon as $`m(U)` is approximated from
+inside by compact sets ({forward}`TauCeti.contentOfOpens_measure_preimage_coe`).
 
 This is the De Giorgi–Letta criterion in the form of Mathlib's contents. It is the common step of
 the constructions of measures from functionals: the variation measure of a function of locally
@@ -24,10 +28,12 @@ bounded variation and the mass measure of a current of locally finite mass.
 
 ## Main declarations
 
-* `TauCeti.opensInf m Ω K`: the outer approximation of `m` on a set `K` of `Ω`.
-* `TauCeti.contentOfOpens`: the content on `Ω` given by the outer approximation of `m`.
-* `TauCeti.contentOfOpens_measure_preimage_coe`: its measure agrees with `m` on open sets which
-  are approximated from inside by compact sets.
+* {forward_lean}`TauCeti.opensInf m Ω K`: the outer approximation of $`m` on a set $`K`
+  of $`\Omega`.
+* {forward}`TauCeti.contentOfOpens`: the content on $`\Omega` given by the outer approximation of
+  $`m`.
+* {forward}`TauCeti.contentOfOpens_measure_preimage_coe`: its measure agrees with $`m` on open sets
+  which are approximated from inside by compact sets.
 
 ## References
 
@@ -46,8 +52,8 @@ open scoped ENNReal
 
 variable {X : Type*} [TopologicalSpace X] (m : Opens X → ℝ≥0∞) {Ω V : Opens X}
 
-/-- The outer approximation of a set function `m` on open sets at a set `K` of `Ω`: the infimum
-of `m V` over the open sets `V ⊆ Ω` containing `K`. -/
+/-- The outer approximation of a set function {lean}`m` on open sets at a set {lean}`K` of
+{lean}`Ω`: the infimum of $`m(V)` over the open sets $`V \subseteq \Omega` containing {lean}`K`. -/
 def opensInf (Ω : Opens X) (K : Set Ω) : ℝ≥0∞ :=
   ⨅ V : {V : Opens X // (↑) '' K ⊆ (V : Set X) ∧ V ≤ Ω}, m V
 
@@ -64,8 +70,8 @@ theorem le_opensInf {K : Set Ω} {c : ℝ≥0∞}
 theorem opensInf_mono {K₁ K₂ : Set Ω} (h : K₁ ⊆ K₂) : opensInf m Ω K₁ ≤ opensInf m Ω K₂ :=
   le_opensInf fun _ hV hVΩ => opensInf_le ((image_mono h).trans hV) hVΩ
 
-/-- The outer approximation of `m` is finite on compact sets if `m` is finite on a neighbourhood
-of every compact subset of `Ω`. -/
+/-- The outer approximation of {lean}`m` is finite on compact sets if {lean}`m` is finite on a
+neighbourhood of every compact subset of {lean}`Ω`. -/
 theorem opensInf_ne_top (hmono : Monotone m)
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens X, K ⊆ (U : Set X) ∧ m U ≠ ∞)
     {K : Set Ω} (hK : IsCompact K) : opensInf m Ω K ≠ ∞ := by
@@ -115,9 +121,10 @@ variable [T2Space X] (hmono : Monotone m)
   (hfin : ∀ K, IsCompact K → K ⊆ Ω → ∃ U : Opens X, K ⊆ (U : Set X) ∧ m U ≠ ∞)
 include hmono hsub hadd hfin
 
-/-- The content on the compact subsets of `Ω` given by the outer approximation `opensInf m Ω` of
-a monotone set function `m` on open sets which is subadditive, additive on disjoint pairs of open
-subsets of `Ω`, and finite on a neighbourhood of every compact subset of `Ω`. -/
+/-- The content on the compact subsets of {lean}`Ω` given by the outer approximation
+{lean}`opensInf m Ω` of a monotone set function {lean}`m` on open sets which is subadditive,
+additive on disjoint pairs of open subsets of {lean}`Ω`, and finite on a neighbourhood of every
+compact subset of {lean}`Ω`. -/
 def contentOfOpens : Content Ω where
   toFun K := (opensInf m Ω K).toNNReal
   mono' K₁ K₂ h := ENNReal.toNNReal_mono (opensInf_ne_top hmono hfin K₂.isCompact)
@@ -137,9 +144,9 @@ theorem contentOfOpens_apply (K : Compacts Ω) :
     contentOfOpens hmono hsub hadd hfin K = opensInf m Ω K := by
   simp [contentOfOpens, ENNReal.coe_toNNReal (opensInf_ne_top hmono hfin K.isCompact)]
 
-/-- **The measure of an open set.** The measure induced by `contentOfOpens` gives an open set `U`
-of `X` the value `m U`, provided `m U` is approximated from inside by the outer approximations of
-the compact subsets of `Ω ∩ U`. -/
+/-- *The measure of an open set.* The measure induced by {name}`contentOfOpens` gives an open set
+{lean}`U` of {lean}`X` the value {lean}`m U`, provided {lean}`m U` is approximated from inside by
+the outer approximations of the compact subsets of $`\Omega \cap U`. -/
 theorem contentOfOpens_measure_preimage_coe [MeasurableSpace X] [BorelSpace X] {U : Opens X}
     (hinner : m U ≤ ⨆ (K : Compacts Ω) (_ : (K : Set Ω) ⊆ (↑) ⁻¹' (U : Set X)), opensInf m Ω K) :
     (contentOfOpens hmono hsub hadd hfin).measure ((↑) ⁻¹' (U : Set X)) = m U := by

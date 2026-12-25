@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Integral.Pettis.VectorMeasure
 public import TauCeti.MeasureTheory.VectorMeasure.Exhaustion
 import TauCeti.MeasureTheory.Integral.Pettis.SigmaFinite
 
+set_option doc.verso true
+
 /-!
 # Finite-measure approximation of Pettis set integrals
 
@@ -19,7 +21,7 @@ to arbitrary reference measures and does not require Bochner integrability.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Chapter II, §3 (Pettis integration).
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Chapter II, §3 (Pettis integration).
 -/
 
 public section

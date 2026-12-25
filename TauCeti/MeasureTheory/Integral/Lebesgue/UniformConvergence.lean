@@ -11,20 +11,23 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.ENorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower Lebesgue integrals under uniform convergence
 
-On a set of finite measure, uniform convergence implies `L¹` convergence
-(`TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub`).
-Combined with `L¹` convergence of a second family, uniform convergence gives `L¹` convergence of
-pointwise compositions of operator families: if `Aᵢ → A` uniformly on `s` with `A` bounded there,
-and `Bᵢ → B` in `L¹(s)`, then `Aᵢ ∘L Bᵢ → A ∘L B` in `L¹(s)`
-(`TendstoUniformlyOn.tendsto_setLIntegral_enorm_clm_comp_sub`). This is how the weak chain rule
-passes from smooth approximations to the limit.
-Uniform convergence also controls `L¹` convergence by comparison: a family dominated pointwise by
-an `L¹`-null family plus a uniformly convergent one converges in `L¹(s)`
-(`TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub_of_le`).
+On a set of finite measure, uniform convergence implies $`L^1` convergence
+({name (scope := "TauCeti.MeasureTheory.Integral.Bochner.Convergence")}`TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub`).
+Combined with $`L^1` convergence of a second family, uniform convergence gives $`L^1` convergence of
+pointwise compositions of operator families: if $`A_i \to A` uniformly on $`s` with $`A` bounded
+there, and $`B_i \to B` in $`L^1(s)`, then $`A_i \circ_L B_i \to A \circ_L B` in $`L^1(s)`
+({forward}`TendstoUniformlyOn.tendsto_setLIntegral_enorm_clm_comp_sub`). This is how the weak chain
+rule passes from smooth approximations to the limit. Uniform convergence also controls $`L^1`
+convergence by comparison: a family dominated pointwise by an $`L^1`-null family plus a uniformly
+convergent one converges in $`L^1(s)`
+({forward}`TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub_of_le`).
 -/
 
 public section
@@ -38,8 +41,9 @@ variable {ι α : Type*} [MeasurableSpace α] {μ : Measure α} {l : Filter ι} 
   {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **`L¹` convergence of compositions.** If `Aᵢ → A` uniformly on `s`, with `‖A‖ ≤ C` on `s`, and
-`Bᵢ → B` in `L¹(s)` with `B` integrable on `s`, then `Aᵢ ∘L Bᵢ → A ∘L B` in `L¹(s)`. -/
+/-- *$`L^1` convergence of compositions.* If $`A_i \to A` uniformly on {lean}`s`, with
+$`\|A\| \le C` on {lean}`s`, and $`B_i \to B` in $`L^1(s)` with {lean}`B` integrable on {lean}`s`,
+then $`A_i \circ_L B_i \to A \circ_L B` in $`L^1(s)`. -/
 theorem _root_.TendstoUniformlyOn.tendsto_setLIntegral_enorm_clm_comp_sub
     {A' : ι → α → F →L[𝕜] G} {A : α → F →L[𝕜] G} {B' : ι → α → E →L[𝕜] F} {B : α → E →L[𝕜] F}
     (hA : TendstoUniformlyOn A' A l s)
@@ -75,10 +79,11 @@ theorem _root_.TendstoUniformlyOn.tendsto_setLIntegral_enorm_clm_comp_sub
         rw [lintegral_add_left' (hmeas.const_mul _), lintegral_const_mul'' _ hmeas,
           lintegral_const_mul'' _ hBm.eNorm]
 
-/-- **`L¹` convergence by comparison with a uniformly convergent family.** Let `s` be a measurable
-set of finite measure. If `‖Fᵢ x - f x‖ₑ ≤ ‖rᵢ x‖ₑ + ‖Gᵢ x - g x‖ₑ` on `s`, where `Gᵢ → g`
-uniformly on `s` and `rᵢ → 0` in `L¹(s)`, then `Fᵢ → f` in `L¹(s)`. No measurability of the
-functions is needed: the uniform part is bounded by a constant. -/
+/-- *$`L^1` convergence by comparison with a uniformly convergent family.* Let {lean}`s` be a
+measurable set of finite measure. If $`\|F_i(x) - f(x)\|_e \le \|r_i(x)\|_e + \|G_i(x) - g(x)\|_e`
+on {lean}`s`, where $`G_i \to g` uniformly on {lean}`s` and $`r_i \to 0` in $`L^1(s)`, then
+$`F_i \to f` in $`L^1(s)`. No measurability of the functions is needed: the uniform part is bounded
+by a constant. -/
 theorem _root_.TendstoUniformlyOn.tendsto_setLIntegral_enorm_sub_of_le {X Y Z : Type*}
     [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y] [ENorm Z]
     {F : ι → α → X} {f : α → X} {G : ι → α → Y} {g : α → Y} {r : ι → α → Z}

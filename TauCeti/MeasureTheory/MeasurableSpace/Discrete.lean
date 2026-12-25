@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # σ-algebras on a discrete measurable space
 
-On a discrete measurable space every set is measurable, so every σ-algebra on the underlying
-type is a sub-σ-algebra of the ambient one. This is the hypothesis `m ≤ mα` that conditional
-expectations with respect to `m` require.
+On a discrete measurable space every set is measurable, so every σ-algebra on the underlying type is
+a sub-σ-algebra of the ambient one. This is the hypothesis $`m \le m_\alpha` that conditional
+expectations with respect to $`m` require.
 
 ## Main results
 
-* `MeasurableSpace.le_of_discrete`: every σ-algebra on a discrete measurable space is a
+* {forward}`MeasurableSpace.le_of_discrete`: every σ-algebra on a discrete measurable space is a
   sub-σ-algebra.
 -/
 

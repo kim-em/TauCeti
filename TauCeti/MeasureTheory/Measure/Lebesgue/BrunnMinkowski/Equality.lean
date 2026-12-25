@@ -11,44 +11,49 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Quantile
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality in Brunn–Minkowski for convex sets: matching height quantiles
 
-Let `K` and `L` be bounded Borel convex sets of positive volume in a finite-dimensional Euclidean
-space, let `0 < θ < 1`, and let `e` be a unit vector. Write `z_K` and `z_L` for the quantile
-functions of the height `⟪e, x⟫` of a point drawn uniformly from `K` and from `L`. This file shows
-that if the multiplicative Brunn–Minkowski inequality
-`volume K ^ (1 - θ) * volume L ^ θ ≤ volume ((1 - θ) • K + θ • L)` is an equality, then
-`z_L - z_K` is constant on the levels `Ioo 0 1`. In other words, along each direction the heights
-at which `K` and `L` cut off equal volume fractions differ by a constant, which may depend on the
-direction.
+Let $`K` and $`L` be bounded Borel convex sets of positive volume in a finite-dimensional Euclidean
+space, let $`0 < \theta < 1`, and let $`e` be a unit vector. Write $`z_K` and $`z_L` for the
+quantile functions of the height $`\langle e, x \rangle` of a point drawn uniformly from $`K` and
+from $`L`. This file shows that if the multiplicative Brunn–Minkowski inequality
+$`\operatorname{volume}(K)^{1 - \theta} \cdot \operatorname{volume}(L)^{\theta} \le \operatorname{volume}((1 - \theta) \cdot K + \theta \cdot L)`
+is an equality, then $`z_L - z_K` is constant on the levels {lean}`Set.Ioo (0 : ℝ) 1`. In other
+words, along each direction the heights at which $`K` and $`L` cut off equal volume fractions differ
+by a constant, which may depend on the direction.
 
 This is the analytic core of the Kneser–Süss proof that equality in Brunn–Minkowski forces a
-homothety. Put `z = (1 - θ) z_K + θ z_L`. The weighted sum of the hyperplane sections of `K` at
-height `z_K τ` and of `L` at height `z_L τ` lies in the section of `(1 - θ) • K + θ • L` at height
-`z τ`, so Brunn–Minkowski in the hyperplane bounds the section of the sum from below. The change
-of variables `ζ = z τ` then gives
-`volume ((1 - θ) • K + θ • L) ≥ ∫ τ in Ioo 0 1, z' τ * volume (section at z τ)`,
+homothety. Put $`z = (1 - \theta) z_K + \theta z_L`. The weighted sum of the hyperplane sections of
+$`K` at height $`z_K \tau` and of $`L` at height $`z_L \tau` lies in the section of
+$`(1 - \theta) \cdot K + \theta \cdot L` at height $`z \tau`, so Brunn–Minkowski in the hyperplane
+bounds the section of the sum from below. The change of variables $`\zeta = z \tau` then gives
+$`\operatorname{volume}((1 - \theta) \cdot K + \theta \cdot L) \ge \int_{\tau \in (0, 1)} z'(\tau) \cdot \operatorname{volume}(\text{section at } z(\tau)) \, d\tau`,
 and by the derivative of the height quantile and weighted AM-GM the integrand is at least
-`volume K ^ (1 - θ) * volume L ^ θ`. It is strictly larger wherever
-`volume K / volume (K_{z_K τ}) ≠ volume L / volume (L_{z_L τ})`. These two ratios are `z_K'` and
-`z_L'`, so under equality they agree on all of `Ioo 0 1` by continuity, and `z_L - z_K` is constant.
+$`\operatorname{volume}(K)^{1 - \theta} \cdot \operatorname{volume}(L)^{\theta}`. It is strictly
+larger wherever
+$`\operatorname{volume}(K) / \operatorname{volume}(K_{z_K \tau}) \ne \operatorname{volume}(L) / \operatorname{volume}(L_{z_L \tau})`.
+These two ratios are $`z_K'` and $`z_L'`, so under equality they agree on all of
+{lean}`Set.Ioo (0 : ℝ) 1` by continuity, and $`z_L - z_K` is constant.
 
 The estimate on sections is
-`TauCeti.volume_hyperplaneSection_rpow_mul_volume_hyperplaneSection_rpow_le`.
+{name}`TauCeti.volume_hyperplaneSection_rpow_mul_volume_hyperplaneSection_rpow_le`.
 
 ## Main results
 
-* `Convex.exists_quantile_map_inner_cond_eq_add_of_volume_le`: under equality in the
-  multiplicative Brunn–Minkowski inequality, the height quantiles of `K` and `L` along any unit
-  vector differ by a constant on `Ioo 0 1`.
+* {forward}`Convex.exists_quantile_map_inner_cond_eq_add_of_volume_le`: under equality in the
+  multiplicative Brunn–Minkowski inequality, the height quantiles of $`K` and $`L` along any unit
+  vector differ by a constant on {lean}`Set.Ioo (0 : ℝ) 1`.
 
 ## References
 
-* H. Kneser and W. Süss, *Die Volumina in linearen Scharen konvexer Körper*, Mat. Tidsskr. B
+* H. Kneser and W. Süss, _Die Volumina in linearen Scharen konvexer Körper_, Mat. Tidsskr. B
   (1932), 19–25.
-* R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University
+* R. Schneider, _Convex Bodies: The Brunn–Minkowski Theory_, 2nd ed., Cambridge University
   Press, 2014, Theorem 7.1.1 and its proof.
 -/
 
@@ -64,10 +69,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {e : E} {K L : Set E}
 
-/-- **The Kneser–Süss integral inequality.** Along the weighted height quantile
-`z = (1 - θ) z_K + θ z_L`, the derivative `z'` times the weighted geometric mean of the section
-volumes of `K` at `z_K τ` and of `L` at `z_L τ`, integrated over `Ioo 0 1`, is at most the volume of
-`(1 - θ) • K + θ • L`. -/
+/-- *The Kneser–Süss integral inequality.* Along the weighted height quantile
+$`z = (1 - \theta) z_K + \theta z_L`, the derivative $`z'` times the weighted geometric mean of the
+section volumes of {lean}`K` at $`z_K \tau` and of {lean}`L` at $`z_L \tau`, integrated over
+{lean}`Ioo 0 1`, is at most the volume of $`(1 - \theta) \cdot K + \theta \cdot L`. -/
 private theorem setLIntegral_ofReal_le_volume_smul_add_smul (hK : Convex ℝ K)
     (hKb : Bornology.IsBounded K) (hKm : MeasurableSet K) (hK0 : volume K ≠ 0)
     (hL : Convex ℝ L) (hLb : Bornology.IsBounded L) (hLm : MeasurableSet L)
@@ -132,7 +137,8 @@ private theorem setLIntegral_ofReal_le_volume_smul_add_smul (hK : Convex ℝ K)
     (((hK.smul _).add (hL.smul _)).nullMeasurableSet (μ := volume))]
 
 /-- Under equality in multiplicative Brunn–Minkowski, the derivatives of the two height quantiles,
-`volume K / volume (K_{z_K τ})` and `volume L / volume (L_{z_L τ})`, agree at every level. -/
+$`\operatorname{volume}(K) / \operatorname{volume}(K_{z_K \tau})` and
+$`\operatorname{volume}(L) / \operatorname{volume}(L_{z_L \tau})`, agree at every level. -/
 private theorem div_volume_real_hyperplaneSection_quantile_eq (hK : Convex ℝ K)
     (hKb : Bornology.IsBounded K) (hKm : MeasurableSet K) (hK0 : volume K ≠ 0)
     (hL : Convex ℝ L) (hLb : Bornology.IsBounded L) (hLm : MeasurableSet L)
@@ -194,12 +200,12 @@ private theorem div_volume_real_hyperplaneSection_quantile_eq (hK : Convex ℝ K
   exact (Real.geom_mean_lt_arith_mean2_weighted_div_mul measureReal_nonneg measureReal_nonneg
     (ha τ hτ) (hb τ hτ) hθ₀ hθ₁ hne).ne' hgτ
 
-/-- **Matching height quantiles under Brunn–Minkowski equality.** Let `K` and `L` be bounded Borel
-convex sets of positive volume, `0 < θ < 1`, and `e` a unit vector. If the volume of
-`(1 - θ) • K + θ • L` is at most `volume K ^ (1 - θ) * volume L ^ θ`, that is, if the multiplicative
-Brunn–Minkowski inequality is an equality, then the quantile functions
-of the height `⟪e, x⟫` of a point drawn uniformly from `L` and from `K` differ by a constant on
-the levels `Ioo 0 1`. -/
+/-- *Matching height quantiles under Brunn–Minkowski equality.* Let {lean}`K` and {lean}`L` be
+bounded Borel convex sets of positive volume, $`0 < \theta < 1`, and {lean}`e` a unit vector. If the
+volume of $`(1 - \theta) \cdot K + \theta \cdot L` is at most
+{lean}`volume K ^ (1 - θ) * volume L ^ θ`, that is, if the multiplicative Brunn–Minkowski inequality
+is an equality, then the quantile functions of the height $`\langle e, x \rangle` of a point drawn
+uniformly from {lean}`L` and from {lean}`K` differ by a constant on the levels {lean}`Ioo 0 1`. -/
 theorem _root_.Convex.exists_quantile_map_inner_cond_eq_add_of_volume_le (hK : Convex ℝ K)
     (hKb : Bornology.IsBounded K) (hKm : MeasurableSet K) (hK0 : volume K ≠ 0)
     (hL : Convex ℝ L) (hLb : Bornology.IsBounded L) (hLm : MeasurableSet L)

@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere inclusion of sets through measures
 
-A set `a` is almost contained in `b` when `a \ b` is null (`MeasureTheory.ae_subset`). When `a` has
-finite measure and `b` is null measurable, this is a statement about measures alone: `a` is almost
-contained in `b` exactly when `a ∩ b` has the measure of `a`.
+A set $`a` is almost contained in $`b` when $`a \setminus b` is null
+({name}`MeasureTheory.ae_subset`). When $`a` has finite measure and $`b` is null measurable, this is
+a statement about measures alone: $`a` is almost contained in $`b` exactly when $`a \cap b` has the
+measure of $`a`.
 
 ## Main declarations
 
-* `TauCeti.ae_subset_iff_measure_inter_eq`: for `a` of finite measure and null measurable `b`,
-  `a ≤ᵐ[μ] b ↔ μ (a ∩ b) = μ a`.
+* {forward}`TauCeti.ae_subset_iff_measure_inter_eq`: for $`a` of finite measure and null measurable
+  $`b`,
+  {forward_lean (ns := TauCeti)}`∀ {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (a b : Set α), a ≤ᵐ[μ] b ↔ μ (a ∩ b) = μ a`.
 -/
 
 public section
@@ -27,8 +32,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A set `a` of finite measure is almost contained in a null measurable set `b` exactly when
-`a ∩ b` has the measure of `a`. -/
+/-- A set {lean}`a` of finite measure is almost contained in a null measurable set {lean}`b` exactly
+when $`a \cap b` has the measure of {lean}`a`. -/
 theorem ae_subset_iff_measure_inter_eq {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {a b : Set α} (hb : NullMeasurableSet b μ) (ha : μ a ≠ ∞) :
     a ≤ᵐ[μ] b ↔ μ (a ∩ b) = μ a := by

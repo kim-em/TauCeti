@@ -8,31 +8,37 @@ module
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.Probability.ProductMeasure
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measure instances for infinite product probability measures
 
-Given a family of probability measures `μ : ∀ i, Measure (G i)` on measurable spaces or topological
-groups `G i`, Kolmogorov's infinite product `MeasureTheory.Measure.infinitePi μ` on `Π i, G i`
-inherits left, right, and inversion invariance, positivity on nonempty open sets, and
-`IsHaarMeasure`, generalizing `MeasureTheory.Measure.pi.isHaarMeasure` beyond `[Fintype ι]`.
+Given a family of probability measures $`\mu : \forall i, \operatorname{Measure}(G(i))` on
+measurable spaces or topological groups $`G(i)`, Kolmogorov's infinite product
+{forward_lean}`MeasureTheory.Measure.infinitePi μ` on $`\Pi i, G i` inherits left, right, and
+inversion invariance, positivity on nonempty open sets, and
+{name (full := MeasureTheory.Measure.IsHaarMeasure)}`IsHaarMeasure`, generalizing
+{name}`MeasureTheory.Measure.pi.isHaarMeasure` beyond {forward_lean}`[Fintype ι]`.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.infinitePi.isMulLeftInvariant`,
-  `MeasureTheory.Measure.infinitePi.isMulRightInvariant`,
-  `MeasureTheory.Measure.infinitePi.isInvInvariant` (and additive counterparts): invariance of
-  `Measure.infinitePi μ`.
-* `MeasureTheory.Measure.infinitePi.isOpenPosMeasure`: positivity on nonempty open subsets of
-  `Π i, G i`, with no measurability assumption on open subsets of the factors (via the
-  unconditional cylinder formula `TauCeti.infinitePi_pi'`).
-* `MeasureTheory.Measure.infinitePi.isHaarMeasure`,
-  `MeasureTheory.Measure.infinitePi.isAddHaarMeasure`: Haar measure instances on `Π i, G i`.
+* {forward}`MeasureTheory.Measure.infinitePi.isMulLeftInvariant`,
+  {forward}`MeasureTheory.Measure.infinitePi.isMulRightInvariant`,
+  {forward}`MeasureTheory.Measure.infinitePi.isInvInvariant` (and additive counterparts): invariance
+  of {forward_lean (ns := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi μ`.
+* {forward}`MeasureTheory.Measure.infinitePi.isOpenPosMeasure`: positivity on nonempty open subsets
+  of $`\Pi i, G i`, with no measurability assumption on open subsets of the factors (via the
+  unconditional cylinder formula {name}`TauCeti.infinitePi_pi'`).
+* {forward}`MeasureTheory.Measure.infinitePi.isHaarMeasure`,
+  {forward}`MeasureTheory.Measure.infinitePi.isAddHaarMeasure`: Haar measure instances on
+  $`\Pi i, G i`.
 
 ## References
 
-* P. R. Halmos, *Measure Theory*, Van Nostrand (1950), §38 and §60.
-* A. Weil, *Basic Number Theory*, 3rd ed., Springer (1974), Chapter IV, §1.
+* P. R. Halmos, _Measure Theory_, Van Nostrand (1950), §38 and §60.
+* A. Weil, _Basic Number Theory_, 3rd ed., Springer (1974), Chapter IV, §1.
 -/
 
 public section

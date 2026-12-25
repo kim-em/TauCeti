@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Limits of Lebesgue integrals on countable spaces
 

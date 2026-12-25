@@ -7,20 +7,26 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integrals over an increasing family of sets
 
-The Lebesgue integrals of a function `f : α → ℝ≥0∞` over an increasing countable family of sets
-tend to its integral over their union. No measurability of `f` or of the sets is assumed. This is
-the `ℝ≥0∞`-valued counterpart of Mathlib's `MeasureTheory.tendsto_setIntegral_of_monotone`, and it
-computes integrals over unbounded domains by exhausting them with bounded pieces.
+The Lebesgue integrals of a function $`f : \alpha \to \mathbb{R}\ge0\infty` over an increasing
+countable family of sets tend to its integral over their union. No measurability of $`f` or of the
+sets is assumed. This is the $`\mathbb{R}\ge0\infty`-valued counterpart of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.Bochner.Set")}`MeasureTheory.tendsto_setIntegral_of_monotone`,
+and it computes integrals over unbounded domains by exhausting them with bounded pieces.
 
 ## Main statements
 
-* `TauCeti.tendsto_setLIntegral_of_monotone`: `∫⁻_{s i} f → ∫⁻_{⋃ i, s i} f` for monotone `s`.
-* `TauCeti.setLIntegral_le_of_forall_inter_le`: `∫_A g ≤ c` when the integrals over the pieces
-  `A ∩ V n` of an exhaustion `V` of `A` are eventually bounded by a family converging to `c`.
+* {forward}`TauCeti.tendsto_setLIntegral_of_monotone`:
+  $`\int^-_{s(i)} f \to \int^-_{\bigcup_i s(i)} f` for monotone $`s`.
+* {forward}`TauCeti.setLIntegral_le_of_forall_inter_le`: $`\int_A g \le c` when the integrals over
+  the pieces $`A \cap V n` of an exhaustion $`V` of $`A` are eventually bounded by a family
+  converging to $`c`.
 -/
 
 public section
@@ -30,8 +36,8 @@ namespace TauCeti
 open MeasureTheory Filter Topology
 open scoped ENNReal
 
-/-- **Integrals over an exhaustion.** The integrals of `f` over an increasing countable family of
-sets `s i` tend to its integral over their union. -/
+/-- *Integrals over an exhaustion.* The integrals of {lean}`f` over an increasing countable family
+of sets $`s(i)` tend to its integral over their union. -/
 theorem tendsto_setLIntegral_of_monotone {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
     [Countable ι] [Preorder ι] [IsDirectedOrder ι] {f : α → ℝ≥0∞} {s : ι → Set α}
     (hs : Monotone s) :
@@ -40,9 +46,9 @@ theorem tendsto_setLIntegral_of_monotone {α ι : Type*} [MeasurableSpace α] {�
   exact tendsto_atTop_iSup fun i j hij ↦ lintegral_mono' (Measure.restrict_mono (hs hij) le_rfl)
     le_rfl
 
-/-- If the integrals of `g` over `A ∩ V n`, for an increasing family of sets `V n` covering `A`,
-indexed by a countable directed order, are eventually bounded by a family converging to `c`, then
-the integral of `g` over `A` is at most `c`. -/
+/-- If the integrals of {lean}`g` over $`A \cap V n`, for an increasing family of sets $`V(n)`
+covering {lean}`A`, indexed by a countable directed order, are eventually bounded by a family
+converging to {lean}`c`, then the integral of {lean}`g` over {lean}`A` is at most {lean}`c`. -/
 theorem setLIntegral_le_of_forall_inter_le {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
     [Countable ι] [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {A : Set α} {V : ι → Set α} (hV : Monotone V)

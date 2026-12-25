@@ -8,57 +8,65 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem for functions supported on an s-finite rectangle
 
-Fubini's and Tonelli's theorems compare the two iterated integrals of a function `F` on `α × β`
-when both measures are s-finite. This file proves them for arbitrary measures `μ` on `α` and `ν`
-on `β`, for functions vanishing off a product `A ×ˢ B` of sets on which the measures are
-s-finite: `μ.restrict A` and `ν.restrict B` are s-finite, for instance because `A` and `B` are
-countable unions of sets of finite measure. The sets `A` and `B` need not be measurable.
+Fubini's and Tonelli's theorems compare the two iterated integrals of a function $`F` on
+$`\alpha \times \beta` when both measures are s-finite. This file proves them for arbitrary measures
+$`\mu` on $`\alpha` and $`\nu` on $`\beta`, for functions vanishing off a product
+{forward_lean}`A ×ˢ B` of sets on which the measures are s-finite: the restriction of $`\mu` to $`A`
+and the restriction of $`\nu` to $`B` are s-finite, for instance because $`A` and $`B` are countable
+unions of sets of finite measure. The sets $`A` and $`B` need not be measurable.
 
-Such a function does not see the rest of the space: every section `y ↦ F (x, y)` vanishes off
-`B`, and the integral of every such section vanishes for `x ∉ A`. So the iterated integrals
-against `μ` and `ν` are the iterated integrals against `μ.restrict A` and `ν.restrict B`, to
-which Mathlib's `MeasureTheory.lintegral_prod` and `MeasureTheory.integral_prod` apply, or
-`TauCeti.integral_integral_eq_integral_prod` when only `ν.restrict B` is s-finite. In
-particular, the product measure `(μ.restrict A).prod (ν.restrict B)` plays the part of the product
+Such a function does not see the rest of the space: every section $`y \mapsto F (x, y)` vanishes off
+$`B`, and the integral of every such section vanishes for $`x \notin A`. So the iterated integrals
+against $`\mu` and $`\nu` are the iterated integrals against the restriction of $`\mu` to $`A` and
+the restriction of $`\nu` to $`B`, to which Mathlib's {name}`MeasureTheory.lintegral_prod` and
+{name}`MeasureTheory.integral_prod` apply, or {name}`TauCeti.integral_integral_eq_integral_prod`
+when only the restriction of $`\nu` to $`B` is s-finite. In particular, the product measure the
+product of the restrictions of $`\mu` to $`A` and of $`\nu` to $`B` plays the part of the product
 measure. The same localization to a rectangle on which the measures are s-finite gives the
-mixed-norm interchange `TauCeti.eLpNorm_eLpNorm_swap_le_of_support_subset`.
+mixed-norm interchange
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange")}`TauCeti.eLpNorm_eLpNorm_swap_le_of_support_subset`.
 
-* **Tonelli.** For `g : α × β → ℝ≥0∞` that is almost everywhere measurable for the restricted
-  product measure, the iterated lower integral is the lower integral against the restricted
-  product measure (`TauCeti.lintegral_lintegral_eq_lintegral_prod_restrict`), and
-  the two iterated lower integrals agree (`TauCeti.lintegral_lintegral_swap_of_support_subset`).
-* **Integrability.** If `F` is almost everywhere strongly measurable for the restricted product
-  measure, then `F` is integrable for it exactly when either iterated integral of `‖F‖ₑ` is
-  finite (`TauCeti.integrable_prod_restrict_iff_of_support_subset` and
-  `TauCeti.integrable_prod_restrict_iff_of_support_subset'`). Almost every section is then
+* *Tonelli.* For $`g : \alpha \times \beta \to \mathbb{R}\ge0\infty` that is almost everywhere
+  measurable for the restricted product measure, the iterated lower integral is the lower integral
+  against the restricted product measure
+  ({forward}`TauCeti.lintegral_lintegral_eq_lintegral_prod_restrict`), and the two iterated lower
+  integrals agree ({forward}`TauCeti.lintegral_lintegral_swap_of_support_subset`).
+* *Integrability.* If $`F` is almost everywhere strongly measurable for the restricted product
+  measure, then $`F` is integrable for it exactly when either iterated integral of $`\|F\|_e` is
+  finite ({forward}`TauCeti.integrable_prod_restrict_iff_of_support_subset` and
+  {forward}`TauCeti.integrable_prod_restrict_iff_of_support_subset'`). Almost every section is then
   integrable and both partial integrals are integrable, for the original measures
-  (`MeasureTheory.Integrable.prod_right_ae_of_support_subset`,
-  `MeasureTheory.Integrable.prod_left_ae_of_support_subset`,
-  `MeasureTheory.Integrable.integral_prod_left_of_support_subset` and
-  `MeasureTheory.Integrable.integral_prod_right_of_support_subset`).
-* **Fubini.** If `F` is integrable for the restricted product measure, then the iterated Bochner
+  ({forward}`MeasureTheory.Integrable.prod_right_ae_of_support_subset`,
+  {forward}`MeasureTheory.Integrable.prod_left_ae_of_support_subset`,
+  {forward}`MeasureTheory.Integrable.integral_prod_left_of_support_subset` and
+  {forward}`MeasureTheory.Integrable.integral_prod_right_of_support_subset`).
+* *Fubini.* If $`F` is integrable for the restricted product measure, then the iterated Bochner
   integral is the integral against the restricted product measure
-  (`TauCeti.integral_integral_eq_integral_prod_restrict`), and the two iterated Bochner integrals
-  agree (`TauCeti.integral_integral_swap_of_support_subset`). For a function vanishing off a
-  countable union of rectangles whose sides have finite measure, and almost everywhere strongly
-  measurable for the product of the measures restricted to the unions of the sides, finiteness of
-  either iterated integral of `‖F‖ₑ` gives that almost every section is integrable, in either
-  order, that both partial integrals are integrable, and that the two iterated Bochner integrals
-  agree (`MeasureTheory.AEStronglyMeasurable.fubini_of_countable_rectangles`).
+  ({forward}`TauCeti.integral_integral_eq_integral_prod_restrict`), and the two iterated Bochner
+  integrals agree ({forward}`TauCeti.integral_integral_swap_of_support_subset`). For a function
+  vanishing off a countable union of rectangles whose sides have finite measure, and almost
+  everywhere strongly measurable for the product of the measures restricted to the unions of the
+  sides, finiteness of either iterated integral of $`\|F\|_e` gives that almost every section is
+  integrable, in either order, that both partial integrals are integrable, and that the two iterated
+  Bochner integrals agree
+  ({forward}`MeasureTheory.AEStronglyMeasurable.fubini_of_countable_rectangles`).
 
 Without a support condition the iterated integrals of a measurable function can differ: for
-Lebesgue measure and counting measure on `[0, 1]`, the indicator of the diagonal has iterated
-integrals `0` and `1`.
+Lebesgue measure and counting measure on $`[0, 1]`, the indicator of the diagonal has iterated
+integrals $`0` and $`1`.
 
 ## References
 
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter II, §2.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Remark 1.2.8 (the measure assumptions in Fubini's theorem).
 -/
 
@@ -78,23 +86,24 @@ omit [MeasurableSpace α] [MeasurableSpace β]
 
 variable {M : Type*} [Zero M] {F : α × β → M}
 
-/-- A function supported in `A ×ˢ B` vanishes at `(x, y)` for `x ∉ A`. -/
+/-- A function supported in {lean}`A ×ˢ B` vanishes at $`(x, y)` for $`x \notin A`. -/
 private theorem apply_eq_zero_of_notMem_left (hFAB : support F ⊆ A ×ˢ B) {x : α} (hx : x ∉ A)
     (y : β) : F (x, y) = 0 :=
   support_subset_iff'.1 hFAB (x, y) fun h ↦ hx h.1
 
-/-- A function supported in `A ×ˢ B` vanishes at `(x, y)` for `y ∉ B`. -/
+/-- A function supported in {lean}`A ×ˢ B` vanishes at $`(x, y)` for $`y \notin B`. -/
 private theorem apply_eq_zero_of_notMem_right (hFAB : support F ⊆ A ×ˢ B) {y : β} (hy : y ∉ B)
     (x : α) : F (x, y) = 0 :=
   support_subset_iff'.1 hFAB (x, y) fun h ↦ hy h.2
 
-/-- Every section `y ↦ F (x, y)` of a function supported in `A ×ˢ B` is supported in `B`. -/
+/-- Every section $`y \mapsto F (x, y)` of a function supported in {lean}`A ×ˢ B` is supported in
+{lean}`B`. -/
 private theorem support_section_subset (hFAB : support F ⊆ A ×ˢ B) (x : α) :
     support (fun y ↦ F (x, y)) ⊆ B :=
   fun _ hy ↦ (hFAB hy).2
 
-/-- Swapping the coordinates of a function supported in `A ×ˢ B` gives a function supported in
-`B ×ˢ A`. -/
+/-- Swapping the coordinates of a function supported in {lean}`A ×ˢ B` gives a function supported in
+{lean}`B ×ˢ A`. -/
 private theorem support_comp_swap_subset (hFAB : support F ⊆ A ×ˢ B) :
     support (F ∘ Prod.swap) ⊆ B ×ˢ A := by
   rw [support_comp_eq_preimage, ← preimage_swap_prod]
@@ -104,9 +113,9 @@ end Support
 
 /-! ### Tonelli's theorem -/
 
-/-- **Tonelli's theorem** for a function supported in `A ×ˢ B`, where `ν.restrict B` is
-s-finite and `μ` is arbitrary: for a function almost everywhere measurable for the product of the
-restricted measures, the iterated lower integral is the lower integral against that product. -/
+/-- *Tonelli's theorem* for a function supported in {lean}`A ×ˢ B`, where {lean}`ν.restrict B` is
+s-finite and {lean}`μ` is arbitrary: for a function almost everywhere measurable for the product of
+the restricted measures, the iterated lower integral is the lower integral against that product. -/
 theorem lintegral_lintegral_eq_lintegral_prod_restrict [SFinite (ν.restrict B)]
     {g : α × β → ℝ≥0∞} (hg : AEMeasurable g ((μ.restrict A).prod (ν.restrict B)))
     (hgAB : support g ⊆ A ×ˢ B) :
@@ -116,9 +125,10 @@ theorem lintegral_lintegral_eq_lintegral_prod_restrict [SFinite (ν.restrict B)]
   exact lintegral_congr fun x ↦ (setLIntegral_eq_of_support_subset
     (support_section_subset hgAB x)).symm
 
-/-- **Tonelli's theorem** for a function supported in `A ×ˢ B`, where `μ.restrict A` and
-`ν.restrict B` are s-finite and `μ` and `ν` are arbitrary: for a function almost everywhere
-measurable for the product of the restricted measures, the two iterated lower integrals agree. -/
+/-- *Tonelli's theorem* for a function supported in {lean}`A ×ˢ B`, where {lean}`μ.restrict A` and
+{lean}`ν.restrict B` are s-finite and {lean}`μ` and {lean}`ν` are arbitrary: for a function almost
+everywhere measurable for the product of the restricted measures, the two iterated lower integrals
+agree. -/
 theorem lintegral_lintegral_swap_of_support_subset [SFinite (μ.restrict A)]
     [SFinite (ν.restrict B)] {g : α × β → ℝ≥0∞}
     (hg : AEMeasurable g ((μ.restrict A).prod (ν.restrict B))) (hgAB : support g ⊆ A ×ˢ B) :
@@ -132,23 +142,23 @@ theorem lintegral_lintegral_swap_of_support_subset [SFinite (μ.restrict A)]
 variable [NormedAddCommGroup E] {F : α × β → E}
 
 omit [MeasurableSpace α] in
-/-- The integral of a section `y ↦ F (x, y)` of a function supported in `A ×ˢ B` vanishes for
-`x ∉ A`. -/
+/-- The integral of a section $`y \mapsto F (x, y)` of a function supported in {lean}`A ×ˢ B`
+vanishes for $`x \notin A`. -/
 private theorem integral_section_eq_zero [NormedSpace ℝ E] (hFAB : support F ⊆ A ×ˢ B) {x : α}
     (hx : x ∉ A) : ∫ y, F (x, y) ∂ν = 0 := by
   simp [apply_eq_zero_of_notMem_left hFAB hx]
 
 omit [MeasurableSpace α] in
-/-- The integral of a section `y ↦ F (x, y)` of a function supported in `A ×ˢ B` is its integral
-over `B`. -/
+/-- The integral of a section $`y \mapsto F (x, y)` of a function supported in {lean}`A ×ˢ B` is its
+integral over {lean}`B`. -/
 private theorem setIntegral_section_eq_integral [NormedSpace ℝ E] (hFAB : support F ⊆ A ×ˢ B)
     (x : α) : ∫ y in B, F (x, y) ∂ν = ∫ y, F (x, y) ∂ν :=
   setIntegral_eq_integral_of_forall_compl_eq_zero fun _ hy ↦
     apply_eq_zero_of_notMem_right hFAB hy x
 
-/-- A function supported in `A ×ˢ B`, where `ν.restrict B` is s-finite, and almost everywhere
-strongly measurable for the product of the restricted measures, is integrable for that product
-exactly when its iterated integral `∫⁻ x, ∫⁻ y, ‖F (x, y)‖ₑ` is finite. -/
+/-- A function supported in {lean}`A ×ˢ B`, where {lean}`ν.restrict B` is s-finite, and almost
+everywhere strongly measurable for the product of the restricted measures, is integrable for that
+product exactly when its iterated integral {lean}`∫⁻ x, ∫⁻ y, ‖F (x, y)‖ₑ ∂ν ∂μ` is finite. -/
 theorem integrable_prod_restrict_iff_of_support_subset [SFinite (ν.restrict B)]
     (hF : AEStronglyMeasurable F ((μ.restrict A).prod (ν.restrict B)))
     (hFAB : support F ⊆ A ×ˢ B) :
@@ -157,9 +167,11 @@ theorem integrable_prod_restrict_iff_of_support_subset [SFinite (ν.restrict B)]
     (Function.support_eNorm.subset.trans hFAB), ← hasFiniteIntegral_iff_eNorm]
   exact ⟨Integrable.hasFiniteIntegral, fun h ↦ ⟨hF, h⟩⟩
 
-/-- A function supported in `A ×ˢ B`, where `μ.restrict A` and `ν.restrict B` are s-finite, and
-almost everywhere strongly measurable for the product of the restricted measures, is integrable
-for that product exactly when its iterated integral `∫⁻ y, ∫⁻ x, ‖F (x, y)‖ₑ` is finite. -/
+/-- A function supported in {lean}`A ×ˢ B`, where {lean}`μ.restrict A` and {lean}`ν.restrict B` are
+s-finite, and almost everywhere strongly measurable for the product of the restricted measures, is
+integrable for that product exactly when its iterated integral {lean}`∫⁻ y, ∫⁻ x, ‖F (x, y)‖ₑ ∂μ ∂ν`
+is finite.
+-/
 theorem integrable_prod_restrict_iff_of_support_subset' [SFinite (μ.restrict A)]
     [SFinite (ν.restrict B)] (hF : AEStronglyMeasurable F ((μ.restrict A).prod (ν.restrict B)))
     (hFAB : support F ⊆ A ×ˢ B) :
@@ -173,9 +185,9 @@ namespace MeasureTheory.Integrable
 
 variable [NormedAddCommGroup E] {F : α × β → E}
 
-/-- If `F` is supported in `A ×ˢ B` and integrable for the product of the restricted measures,
-where `ν.restrict B` is s-finite, then the section `y ↦ F (x, y)` is `ν`-integrable for
-`μ`-almost every `x`. -/
+/-- If {lean}`F` is supported in {lean}`A ×ˢ B` and integrable for the product of the restricted
+measures, where {lean}`ν.restrict B` is s-finite, then the section $`y \mapsto F (x, y)` is
+{lean}`ν`-integrable for {lean}`μ`-almost every $`x`. -/
 theorem prod_right_ae_of_support_subset [SFinite (ν.restrict B)]
     (hF : Integrable F ((μ.restrict A).prod (ν.restrict B))) (hFAB : support F ⊆ A ×ˢ B) :
     ∀ᵐ x ∂μ, Integrable (fun y ↦ F (x, y)) ν := by
@@ -186,9 +198,9 @@ theorem prod_right_ae_of_support_subset [SFinite (ν.restrict B)]
       (TauCeti.support_section_subset hFAB x)).1 (hx hxA)
   · simp [TauCeti.apply_eq_zero_of_notMem_left hFAB hxA]
 
-/-- If `F` is supported in `A ×ˢ B` and integrable for the product of the restricted measures,
-where `μ.restrict A` and `ν.restrict B` are s-finite, then the section `x ↦ F (x, y)` is
-`μ`-integrable for `ν`-almost every `y`. -/
+/-- If {lean}`F` is supported in {lean}`A ×ˢ B` and integrable for the product of the restricted
+measures, where {lean}`μ.restrict A` and {lean}`ν.restrict B` are s-finite, then the section
+$`x \mapsto F (x, y)` is {lean}`μ`-integrable for {lean}`ν`-almost every $`y`. -/
 theorem prod_left_ae_of_support_subset [SFinite (μ.restrict A)] [SFinite (ν.restrict B)]
     (hF : Integrable F ((μ.restrict A).prod (ν.restrict B))) (hFAB : support F ⊆ A ×ˢ B) :
     ∀ᵐ y ∂ν, Integrable (fun x ↦ F (x, y)) μ :=
@@ -196,8 +208,9 @@ theorem prod_left_ae_of_support_subset [SFinite (μ.restrict A)] [SFinite (ν.re
 
 variable [NormedSpace ℝ E]
 
-/-- If `F` is supported in `A ×ˢ B` and integrable for the product of the restricted measures,
-where `ν.restrict B` is s-finite, then `x ↦ ∫ y, F (x, y) ∂ν` is `μ`-integrable. -/
+/-- If {lean}`F` is supported in {lean}`A ×ˢ B` and integrable for the product of the restricted
+measures, where {lean}`ν.restrict B` is s-finite, then {lean}`fun x ↦ ∫ y, F (x, y) ∂ν` is
+{lean}`μ`-integrable. -/
 theorem integral_prod_left_of_support_subset [SFinite (ν.restrict B)]
     (hF : Integrable F ((μ.restrict A).prod (ν.restrict B))) (hFAB : support F ⊆ A ×ˢ B) :
     Integrable (fun x ↦ ∫ y, F (x, y) ∂ν) μ := by
@@ -206,9 +219,9 @@ theorem integral_prod_left_of_support_subset [SFinite (ν.restrict B)]
   exact hF.integral_prod_left.congr
     (ae_of_all _ (TauCeti.setIntegral_section_eq_integral hFAB))
 
-/-- If `F` is supported in `A ×ˢ B` and integrable for the product of the restricted measures,
-where `μ.restrict A` and `ν.restrict B` are s-finite, then `y ↦ ∫ x, F (x, y) ∂μ` is
-`ν`-integrable. -/
+/-- If {lean}`F` is supported in {lean}`A ×ˢ B` and integrable for the product of the restricted
+measures, where {lean}`μ.restrict A` and {lean}`ν.restrict B` are s-finite, then
+{lean}`fun y ↦ ∫ x, F (x, y) ∂μ` is {lean}`ν`-integrable. -/
 theorem integral_prod_right_of_support_subset [SFinite (μ.restrict A)] [SFinite (ν.restrict B)]
     (hF : Integrable F ((μ.restrict A).prod (ν.restrict B))) (hFAB : support F ⊆ A ×ˢ B) :
     Integrable (fun y ↦ ∫ x, F (x, y) ∂μ) ν :=
@@ -222,11 +235,11 @@ namespace TauCeti
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] {F : α × β → E}
 
-/-- **Fubini's theorem** for a function supported in `A ×ˢ B`, where `ν.restrict B` is
-s-finite and `μ` is arbitrary: the iterated Bochner integral of a function integrable for the
+/-- *Fubini's theorem* for a function supported in {lean}`A ×ˢ B`, where {lean}`ν.restrict B` is
+s-finite and {lean}`μ` is arbitrary: the iterated Bochner integral of a function integrable for the
 product of the restricted measures is its integral against that product. Unlike
-`TauCeti.integral_integral_swap_of_support_subset`, this needs no s-finiteness of
-`μ.restrict A`. -/
+{forward}`TauCeti.integral_integral_swap_of_support_subset`, this needs no s-finiteness of
+{lean}`μ.restrict A`. -/
 theorem integral_integral_eq_integral_prod_restrict [SFinite (ν.restrict B)]
     (hF : Integrable F ((μ.restrict A).prod (ν.restrict B))) (hFAB : support F ⊆ A ×ˢ B) :
     ∫ x, ∫ y, F (x, y) ∂ν ∂μ = ∫ z, F z ∂(μ.restrict A).prod (ν.restrict B) := by
@@ -234,11 +247,11 @@ theorem integral_integral_eq_integral_prod_restrict [SFinite (ν.restrict B)]
     fun _ hx ↦ integral_section_eq_zero (ν := ν) hFAB hx]
   exact integral_congr_ae (ae_of_all _ fun x ↦ (setIntegral_section_eq_integral hFAB x).symm)
 
-/-- **Fubini's theorem** for a function supported in `A ×ˢ B`, where `μ.restrict A` and
-`ν.restrict B` are s-finite and `μ` and `ν` are arbitrary: for a function integrable for the
-product of the restricted measures, the two iterated Bochner integrals agree. Integrability can
-be checked on either iterated integral of `‖F‖ₑ`, by
-`TauCeti.integrable_prod_restrict_iff_of_support_subset` and its primed version. -/
+/-- *Fubini's theorem* for a function supported in {lean}`A ×ˢ B`, where {lean}`μ.restrict A` and
+{lean}`ν.restrict B` are s-finite and {lean}`μ` and {lean}`ν` are arbitrary: for a function
+integrable for the product of the restricted measures, the two iterated Bochner integrals agree.
+Integrability can be checked on either iterated integral of $`\|F\|_e`, by
+{name}`TauCeti.integrable_prod_restrict_iff_of_support_subset` and its primed version. -/
 theorem integral_integral_swap_of_support_subset [SFinite (μ.restrict A)]
     [SFinite (ν.restrict B)] (hF : Integrable F ((μ.restrict A).prod (ν.restrict B)))
     (hFAB : support F ⊆ A ×ˢ B) :
@@ -247,13 +260,14 @@ theorem integral_integral_swap_of_support_subset [SFinite (μ.restrict A)]
   exact (integral_integral_eq_integral_prod_restrict (F := F ∘ Prod.swap) hF.swap
     (support_comp_swap_subset hFAB)).symm
 
-/-- **Fubini's theorem** for arbitrary measures `μ` and `ν` and a function vanishing off a
-countable union of rectangles `A i ×ˢ B i` with `μ (A i) < ∞` and `ν (B i) < ∞`, almost
-everywhere strongly measurable for the product of `μ.restrict (⋃ i, A i)` and
-`ν.restrict (⋃ i, B i)`. The sets `A i` and `B i` need not be measurable. If either iterated
-integral of `‖F‖ₑ` is finite, then almost every section is integrable, both partial integrals are
-integrable, and the two iterated Bochner integrals agree. The extended norm integral condition
-ensures that divergent sections cannot be hidden by the default value of the Bochner integral. -/
+/-- *Fubini's theorem* for arbitrary measures {lean}`μ` and {lean}`ν` and a function vanishing off a
+countable union of rectangles $`A(i) \times B(i)` with $`\mu(A(i)) < \infty` and
+$`\nu(B(i)) < \infty`, almost everywhere strongly measurable for the product of
+{lean}`μ.restrict (⋃ i, A i)` and {lean}`ν.restrict (⋃ i, B i)`. The sets $`A(i)` and $`B(i)` need
+not be measurable. If either iterated integral of $`\|F\|_e` is finite, then almost every section is
+integrable, both partial integrals are integrable, and the two iterated Bochner integrals agree. The
+extended norm integral condition ensures that divergent sections cannot be hidden by the default
+value of the Bochner integral. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.fubini_of_countable_rectangles {ι : Type*}
     [Countable ι] {A : ι → Set α} {B : ι → Set β}
     (hF : AEStronglyMeasurable F ((μ.restrict (⋃ i, A i)).prod (ν.restrict (⋃ i, B i))))

@@ -8,16 +8,19 @@ module
 public import TauCeti.MeasureTheory.Measure.LevyConvergence
 import TauCeti.Analysis.Bochner.CharFun.Basic
 
+set_option doc.verso true
+
 /-!
 # A zero-free criterion for characteristic functions
 
 On a finite-dimensional real inner product space, a characteristic function has no zeros if
-all its norm powers with exponents `2 / (n + 1)` are characteristic functions of probability
+all its norm powers with exponents $`2 / (n + 1)` are characteristic functions of probability
 measures. Their limit is the indicator of the nonzero set; Lévy continuity and connectedness
 force that set to be the whole space.
 
-The argument follows `CKMA/Probability/InfinitelyDivisible/CharRoot.lean`
-(`charFun_ne_zero_of_isInfinitelyDivisible`) of https://github.com/bjbraams/lean-CKMA.
+The argument follows the proof, in the file CKMA/Probability/InfinitelyDivisible/CharRoot.lean
+of https://github.com/bjbraams/lean-CKMA, that the characteristic function of an infinitely
+divisible distribution has no zeros.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [FiniteDimensional ℝ E]
 
-/-- If for every `n` the function `‖charFun μ‖ ^ (2 / (n + 1))` is the characteristic function of
-a probability measure, then `charFun μ` has no zeros on a finite-dimensional real inner product
-space. -/
+/-- If for every $`n` the function $`\|\operatorname{charFun}(\mu)\|^{2/(n+1)}` is the
+characteristic function of a probability measure, then {lean}`charFun μ` has no zeros on a
+finite-dimensional real inner product space. -/
 theorem charFun_ne_zero_of_forall_exists_charFun_eq_norm_rpow {μ : Measure E}
     (h : ∀ n : ℕ, ∃ ρ : ProbabilityMeasure E,
       ∀ t, charFun (ρ : Measure E) t = ((‖charFun μ t‖ ^ (2 / (n + 1 : ℝ)) : ℝ) : ℂ)) (t : E) :

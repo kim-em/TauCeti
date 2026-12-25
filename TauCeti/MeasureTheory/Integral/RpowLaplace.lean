@@ -9,49 +9,55 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers as Gamma mixtures of exponentials
 
-For `-1 < α` and `0 < x`, Euler's integral gives
-`x ^ (-(α + 1)) = Γ(α + 1)⁻¹ * ∫ s in Ioi 0, s ^ α * exp (-(x * s))`.
+For $`-1 < \alpha` and $`0 < x`, Euler's integral gives
+$`x^{-(\alpha + 1)} = \Gamma(\alpha + 1)^{-1} \int_{(0, \infty)} s^{\alpha} \exp(-(x s)) \, ds`.
 Substituting this into a power-weighted half-line integral and exchanging the two integrals
 turns it into a power-weighted integral of the Laplace transform of the integrand:
 
-`∫ x in Ioi 0, x ^ (-(α + 1)) • g x =
-  Γ(α + 1)⁻¹ • ∫ s in Ioi 0, s ^ α • ∫ x in Ioi 0, exp (-(x * s)) • g x`.
+$`\int_{(0, \infty)} x^{-(\alpha + 1)} \cdot g(x) \, dx = \Gamma(\alpha + 1)^{-1} \cdot \int_{(0, \infty)} s^{\alpha} \cdot \int_{(0, \infty)} \exp(-(x s)) \cdot g(x) \, dx \, ds`.
 
 The only hypothesis is integrability of the left-hand integrand, which by Tonelli's theorem
 is exactly the absolute integrability needed for Fubini's theorem. This reduces singular
 power-law integrals, such as the compensated integrals against stable Lévy measures, to
 integrals of rational Laplace transforms. For the sine-compensated kernel
-`exp (i t x) - 1 - i t sin x` and its real counterpart `exp (-a * x) - 1 + a * sin x`,
+$`\exp(i t x) - 1 - i t \sin x` and its real counterpart $`\exp (-a \cdot x) - 1 + a \cdot \sin x`,
 these Laplace transforms are computed explicitly.
 
-The substitution `t ↦ 1 / t` turns Euler's integral into
-`∫ t in Ioi 0, t ^ (-(a + 1)) * exp (-(r / t)) = (1 / r) ^ a * Γ(a)` for `0 < a` and `0 < r`, the
-normalization of the inverse-gamma density; averaging Gaussians `exp (-π ‖z‖² / t)` in the scale
-`t` against such powers produces the kernels `‖z‖ ^ (-2a)` of the Riesz potentials and transforms.
+The substitution $`t \mapsto 1 / t` turns Euler's integral into
+$`\int_{(0, \infty)} t^{-(a + 1)} \exp(-(r / t)) \, dt = (1 / r)^{a} \Gamma(a)` for $`0 < a` and
+$`0 < r`, the normalization of the inverse-gamma density; averaging Gaussians
+$`\exp(-\pi \|z\|^2 / t)` in the scale $`t` against such powers produces the kernels $`\|z\|^{-2a}`
+of the Riesz potentials and transforms.
 
 ## Main results
 
-* `TauCeti.integrableOn_rpow_mul_exp_neg_mul_Ioi`: the integrand of Euler's integral
-  `∫ t in Ioi 0, t ^ (a - 1) * exp (-(r * t))` is integrable.
-* `TauCeti.integral_rpow_mul_exp_neg_div_Ioi`, `TauCeti.integrableOn_rpow_mul_exp_neg_div_Ioi`:
-  Euler's integral in the inverted variable.
-* `TauCeti.integrable_rpow_mul_exp_neg_mul_smul_prod`: the joint integrand of the Gamma-mixture
-  representation is integrable on the product of two half-lines, so Fubini's theorem applies.
-* `TauCeti.integrableOn_rpow_smul_integral_exp_neg_mul_smul`: the power-weighted Laplace
+* {forward}`TauCeti.integrableOn_rpow_mul_exp_neg_mul_Ioi`: the integrand of Euler's integral
+  $`\int_{(0, \infty)} t^{a - 1} \exp(-(r t)) \, dt` is integrable.
+* {forward}`TauCeti.integral_rpow_mul_exp_neg_div_Ioi`,
+  {forward}`TauCeti.integrableOn_rpow_mul_exp_neg_div_Ioi`: Euler's integral in the inverted
+  variable.
+* {forward}`TauCeti.integrable_rpow_mul_exp_neg_mul_smul_prod`: the joint integrand of the
+  Gamma-mixture representation is integrable on the product of two half-lines, so Fubini's theorem
+  applies.
+* {forward}`TauCeti.integrableOn_rpow_smul_integral_exp_neg_mul_smul`: the power-weighted Laplace
   transform is integrable on the positive half-line.
-* `TauCeti.integral_Ioi_rpow_neg_smul`: the exchange identity displayed above.
-* `TauCeti.integral_Ioi_exp_neg_mul_mul_sin`: the Laplace transform
-  `1 / (1 + s ^ 2)` of `sin` on the positive half-line.
-* `TauCeti.integral_Ioi_exp_neg_mul_smul_cexp_sub_one_sub_sin`: the Laplace transform
-  `(s - i t)⁻¹ - s⁻¹ - i t / (1 + s ^ 2)` of the sine-compensated kernel.
-* `TauCeti.integral_Ioi_exp_neg_mul_mul_exp_sub_one_add_sin`: the Laplace transform
-  `(s + a)⁻¹ - s⁻¹ + a / (1 + s ^ 2)` of the real sine-compensated kernel.
-* `TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le`: Euler's integral bounds the Laplace
-  integral over `(0, δ]` of a function with `‖G t‖ ≤ K t ^ (s - 1)` there by `K Γ(s) x ^ (-s)`.
+* {forward}`TauCeti.integral_Ioi_rpow_neg_smul`: the exchange identity displayed above.
+* {forward}`TauCeti.integral_Ioi_exp_neg_mul_mul_sin`: the Laplace transform
+  $`1 / (1 + s^2)` of $`\sin` on the positive half-line.
+* {forward}`TauCeti.integral_Ioi_exp_neg_mul_smul_cexp_sub_one_sub_sin`: the Laplace transform
+  $`(s - i t)^{-1} - s^{-1} - i t / (1 + s^2)` of the sine-compensated kernel.
+* {forward}`TauCeti.integral_Ioi_exp_neg_mul_mul_exp_sub_one_add_sin`: the Laplace transform
+  $`(s + a)^{-1} - s^{-1} + a / (1 + s^2)` of the real sine-compensated kernel.
+* {forward}`TauCeti.norm_setIntegral_Ioc_exp_neg_mul_smul_le`: Euler's integral bounds the Laplace
+  integral over $`(0, \delta]` of a function with $`\|G t\| \le K t^{s - 1}` there by
+  $`K \Gamma(s) x^{-s}`.
 -/
 
 public section
@@ -64,23 +70,23 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {α : ℝ} {g : ℝ → E}
 
-/-- Euler's integral in the form used to write `x ^ (-(α + 1))` as a Gamma mixture of
+/-- Euler's integral in the form used to write $`x^{-(\alpha + 1)}` as a Gamma mixture of
 exponentials. -/
 private lemma integral_rpow_mul_exp_neg_mul_Ioi_eq (hα : -1 < α) {x : ℝ} (hx : 0 < x) :
     ∫ s in Ioi (0 : ℝ), s ^ α * exp (-(x * s)) = x ^ (-(α + 1)) * Gamma (α + 1) := by
   have h := integral_rpow_mul_exp_neg_mul_Ioi (a := α + 1) (by linarith) hx
   rwa [add_sub_cancel_right, one_div, inv_rpow hx.le, ← rpow_neg hx.le] at h
 
-/-- The integrand `t ^ (a - 1) exp (-r t)` of Euler's integral is integrable on the positive
-half-line for `0 < a` and `0 < r`. -/
+/-- The integrand $`t^{a - 1} \exp(-r t)` of Euler's integral is integrable on the positive
+half-line for $`0 < a` and $`0 < r`. -/
 theorem integrableOn_rpow_mul_exp_neg_mul_Ioi {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     IntegrableOn (fun t : ℝ ↦ t ^ (a - 1) * exp (-(r * t))) (Ioi 0) := by
   refine (integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := a - 1) (by linarith)
     one_pos hr).congr_fun (fun t _ ↦ ?_) measurableSet_Ioi
   simp [neg_mul]
 
-/-- The substitution `t ↦ t⁻¹` turns the integrand `t ^ (a - 1) exp (-r t)` of Euler's integral,
-multiplied by the Jacobian `t⁻²`, into `t ^ (-(a + 1)) exp (-r / t)`. -/
+/-- The substitution $`t \mapsto t^{-1}` turns the integrand $`t^{a - 1} \exp(-r t)` of Euler's
+integral, multiplied by the Jacobian $`t^{-2}`, into $`t^{-(a + 1)} \exp (-r / t)`. -/
 private lemma abs_neg_mul_rpow_smul_rpow_mul_exp_neg_mul {a r t : ℝ} (ht : 0 < t) :
     (|-1| * t ^ (-1 - 1 : ℝ)) • ((t ^ (-1 : ℝ)) ^ (a - 1) * exp (-(r * t ^ (-1 : ℝ)))) =
       t ^ (-(a + 1)) * exp (-(r / t)) := by
@@ -88,9 +94,9 @@ private lemma abs_neg_mul_rpow_smul_rpow_mul_exp_neg_mul {a r t : ℝ} (ht : 0 <
   rw [inv_rpow ht.le, ← rpow_neg ht.le, div_eq_mul_inv, ← mul_assoc, ← rpow_add ht]
   ring_nf
 
-/-- **Euler's integral in the inverted variable**:
-`∫₀^∞ t ^ (-(a + 1)) exp (-r / t) dt = (1 / r) ^ a Γ(a)` for `0 < a` and `0 < r`, by the
-substitution `t ↦ 1 / t` in `Real.integral_rpow_mul_exp_neg_mul_Ioi`. -/
+/-- *Euler's integral in the inverted variable*:
+$`\int_0^\infty t^{-(a + 1)} \exp(-r / t) \, dt = (1 / r)^{a} \Gamma(a)` for $`0 < a` and $`0 < r`,
+by the substitution $`t \mapsto 1 / t` in {name}`Real.integral_rpow_mul_exp_neg_mul_Ioi`. -/
 theorem integral_rpow_mul_exp_neg_div_Ioi {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     ∫ t in Ioi (0 : ℝ), t ^ (-(a + 1)) * exp (-(r / t)) = (1 / r) ^ a * Gamma a := by
   rw [← integral_rpow_mul_exp_neg_mul_Ioi ha hr,
@@ -98,8 +104,8 @@ theorem integral_rpow_mul_exp_neg_div_Ioi {a r : ℝ} (ha : 0 < a) (hr : 0 < r) 
   exact setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) ↦
     (abs_neg_mul_rpow_smul_rpow_mul_exp_neg_mul ht).symm
 
-/-- The integrand `t ^ (-(a + 1)) exp (-r / t)` of Euler's integral in the inverted variable is
-integrable on the positive half-line for `0 < a` and `0 < r`. -/
+/-- The integrand $`t^{-(a + 1)} \exp (-r / t)` of Euler's integral in the inverted variable is
+integrable on the positive half-line for $`0 < a` and $`0 < r`. -/
 theorem integrableOn_rpow_mul_exp_neg_div_Ioi {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     IntegrableOn (fun t : ℝ ↦ t ^ (-(a + 1)) * exp (-(r / t))) (Ioi 0) := by
   have h := integrableOn_rpow_mul_exp_neg_mul_Ioi ha hr
@@ -107,9 +113,9 @@ theorem integrableOn_rpow_mul_exp_neg_div_Ioi {a r : ℝ} (ha : 0 < a) (hr : 0 <
   exact h.congr_fun (fun t (ht : 0 < t) ↦ abs_neg_mul_rpow_smul_rpow_mul_exp_neg_mul ht)
     measurableSet_Ioi
 
-/-- The joint integrand `(x, s) ↦ s ^ α exp (-x s) • g x` of the Gamma-mixture representation is
-integrable on the product of two positive half-lines whenever `x ↦ x ^ (-(α + 1)) • g x` is
-integrable on the positive half-line. -/
+/-- The joint integrand $`(x, s) \mapsto s^{\alpha} \exp(-x s) \cdot g(x)` of the Gamma-mixture
+representation is integrable on the product of two positive half-lines whenever
+$`x \mapsto x^{-(\alpha + 1)} \cdot g x` is integrable on the positive half-line. -/
 theorem integrable_rpow_mul_exp_neg_mul_smul_prod (hα : -1 < α)
     (hint : IntegrableOn (fun x ↦ x ^ (-(α + 1)) • g x) (Ioi 0)) :
     Integrable (Function.uncurry fun x s : ℝ ↦ (s ^ α * exp (-(x * s))) • g x)
@@ -142,8 +148,9 @@ theorem integrable_rpow_mul_exp_neg_mul_smul_prod (hα : -1 < α)
       integral_rpow_mul_exp_neg_mul_Ioi_eq hα hx, abs_of_nonneg (by positivity)]
     ring
 
-/-- The power-weighted Laplace transform `s ↦ s ^ α • ∫ x in Ioi 0, exp (-(x * s)) • g x` is
-integrable on the positive half-line whenever `x ↦ x ^ (-(α + 1)) • g x` is. -/
+/-- The power-weighted Laplace transform
+{lean}`fun s : ℝ ↦ s ^ α • ∫ x in Ioi (0 : ℝ), exp (-(x * s)) • g x` is integrable on the positive
+half-line whenever $`x \mapsto x^{-(\alpha + 1)} \cdot g x` is. -/
 theorem integrableOn_rpow_smul_integral_exp_neg_mul_smul (hα : -1 < α)
     (hint : IntegrableOn (fun x ↦ x ^ (-(α + 1)) • g x) (Ioi 0)) :
     IntegrableOn (fun s ↦ s ^ α • ∫ x in Ioi (0 : ℝ), exp (-(x * s)) • g x) (Ioi 0) := by
@@ -151,10 +158,10 @@ theorem integrableOn_rpow_smul_integral_exp_neg_mul_smul (hα : -1 < α)
   filter_upwards with s
   simp only [Function.uncurry_apply_pair, mul_smul, integral_smul]
 
-/-- **Negative powers as Gamma mixtures of exponentials.** For `-1 < α`, a power-weighted
+/-- *Negative powers as Gamma mixtures of exponentials.* For $`-1 < \alpha`, a power-weighted
 half-line integral is a power-weighted integral of Laplace transforms:
-`∫ x in Ioi 0, x ^ (-(α + 1)) • g x =
-  Γ(α + 1)⁻¹ • ∫ s in Ioi 0, s ^ α • ∫ x in Ioi 0, exp (-(x * s)) • g x`. -/
+$`\int_{(0, \infty)} x^{-(\alpha + 1)} \cdot g(x) \, dx = \Gamma(\alpha + 1)^{-1} \cdot \int_{(0, \infty)} s^{\alpha} \cdot \int_{(0, \infty)} \exp(-(x s)) \cdot g(x) \, dx \, ds`.
+-/
 theorem integral_Ioi_rpow_neg_smul (hα : -1 < α)
     (hint : IntegrableOn (fun x ↦ x ^ (-(α + 1)) • g x) (Ioi 0)) :
     ∫ x in Ioi (0 : ℝ), x ^ (-(α + 1)) • g x =
@@ -180,8 +187,8 @@ theorem integral_Ioi_rpow_neg_smul (hα : -1 < α)
       refine setIntegral_congr_fun measurableSet_Ioi fun s _ ↦ ?_
       simp only [mul_smul, integral_smul]
 
-/-- **The Laplace transform of sine.** For `0 < s`, the Laplace transform of `sin` on the
-positive half-line is `1 / (1 + s ^ 2)`. -/
+/-- *The Laplace transform of sine.* For $`0 < s`, the Laplace transform of {name}`sin` on the
+positive half-line is $`1 / (1 + s^2)`. -/
 theorem integral_Ioi_exp_neg_mul_mul_sin {s : ℝ} (hs : 0 < s) :
     ∫ x in Ioi (0 : ℝ), exp (-(x * s)) * sin x = 1 / (1 + s ^ 2) := by
   let a : ℂ := -s + Complex.I
@@ -204,10 +211,10 @@ theorem integral_Ioi_exp_neg_mul_mul_sin {s : ℝ} (hs : 0 < s) :
       field_simp [show s ^ 2 + 1 ≠ 0 by positivity]
       ring
 
-/-- **The Laplace transform of the sine-compensated kernel.** For `0 < s`, the kernel
-`x ↦ exp (i t x) - 1 - i t sin x` has Laplace transform
-`(s - i t)⁻¹ - s⁻¹ - i t / (1 + s ^ 2)` on the positive half-line, written here through its real
-and imaginary parts. -/
+/-- *The Laplace transform of the sine-compensated kernel.* For $`0 < s`, the kernel
+$`x \mapsto \exp(i t x) - 1 - i t \sin x` has Laplace transform
+$`(s - i t)^{-1} - s^{-1} - i t / (1 + s^2)` on the positive half-line, written here through its
+real and imaginary parts. -/
 theorem integral_Ioi_exp_neg_mul_smul_cexp_sub_one_sub_sin {s : ℝ} (hs : 0 < s) (t : ℝ) :
     ∫ x in Ioi (0 : ℝ), exp (-(x * s)) • (Complex.exp ((t * x : ℝ) * Complex.I) - 1 -
       (t * sin x : ℝ) * Complex.I) =
@@ -254,7 +261,7 @@ theorem integral_Ioi_exp_neg_mul_smul_cexp_sub_one_sub_sin {s : ℝ} (hs : 0 < s
       ring
 
 /-- The Laplace transform of the real sine-compensated exponential kernel, for
-`0 < s` and `0 < s + a`. -/
+$`0 < s` and $`0 < s + a`. -/
 theorem integral_Ioi_exp_neg_mul_mul_exp_sub_one_add_sin {s a : ℝ}
     (hs : 0 < s) (ha : 0 < s + a) :
     ∫ x in Ioi (0 : ℝ), exp (-(x * s)) * (exp (-a * x) - 1 + a * sin x) =
@@ -285,9 +292,9 @@ theorem integral_Ioi_exp_neg_mul_mul_exp_sub_one_add_sin {s a : ℝ}
   simp only [mul_zero, exp_zero, neg_div, div_neg, one_div, neg_neg]
   ring
 
-/-- The part of a Laplace integral near `0`: if `‖G t‖ ≤ K t^{s-1}` on `(0, δ]` with `s > 0` and
-`K ≥ 0`, then
-`‖∫₀^δ e^{-xt} G(t) dt‖ ≤ K Γ(s) x^{-s}` for every `x > 0`. -/
+/-- The part of a Laplace integral near $`0`: if $`\|G t\| \le K t^{s-1}` on $`(0, \delta]` with
+$`s > 0` and $`K \ge 0`, then
+$`\left\|\int_0^\delta e^{-xt} G(t) \, dt\right\| \le K \Gamma(s) x^{-s}` for every $`x > 0`. -/
 theorem norm_setIntegral_Ioc_exp_neg_mul_smul_le {G : ℝ → E} {s x K δ : ℝ} (hs : 0 < s)
     (hx : 0 < x) (hK : 0 ≤ K) (hGb : ∀ t ∈ Ioc 0 δ, ‖G t‖ ≤ K * t ^ (s - 1)) :
     ‖∫ t in Ioc 0 δ, Real.exp (-x * t) • G t‖ ≤ K * Real.Gamma s * x ^ (-s) := by

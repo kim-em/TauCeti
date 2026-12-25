@@ -11,13 +11,16 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+
 /-!
 # Lebesgue integrals of powers as the exponent increases to one
 
-For a finite measure `μ` and an almost everywhere measurable `f : X → ℝ≥0∞`, the integral of
-`f ^ p` tends to the integral of `f` as `p` increases to one, including when the latter is
-infinite. When `∫⁻ x, f x ∂μ` is finite, dominated convergence applies with the bound
-`f ^ p ≤ 1 + f` for `0 ≤ p ≤ 1`; otherwise Fatou's lemma forces the integrals to diverge.
+For a finite measure $`\mu` and an almost everywhere measurable $`f : X \to \mathbb{R}\ge0\infty`,
+the integral of $`f^p` tends to the integral of $`f` as $`p` increases to one, including when the
+latter is infinite. When $`\int^{-} f(x) \, \partial\mu(x)` is finite, dominated convergence applies
+with the bound $`f^p \le 1 + f` for $`0 \le p \le 1`; otherwise Fatou's lemma forces the integrals
+to diverge.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-/-- For a finite measure, the Lebesgue integral of `f ^ p` tends to that of `f` as the exponent
-`p` increases to one, including when the integral of `f` is infinite. -/
+/-- For a finite measure, the Lebesgue integral of $`f^p` tends to that of {lean}`f` as the exponent
+$`p` increases to one, including when the integral of {lean}`f` is infinite. -/
 theorem tendsto_lintegral_rpow_nhdsLT_one [IsFiniteMeasure μ] {f : X → ℝ≥0∞}
     (hf : AEMeasurable f μ) :
     Tendsto (fun p : ℝ ↦ ∫⁻ x, f x ^ p ∂μ) (𝓝[<] 1) (𝓝 (∫⁻ x, f x ∂μ)) := by

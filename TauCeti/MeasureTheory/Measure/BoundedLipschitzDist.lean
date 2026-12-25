@@ -8,53 +8,60 @@ module
 public import TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Integral
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.BoundedLipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded Lipschitz distance
 
-The bounded Lipschitz distance between two measures `μ` and `ν` on a pseudoemetric space is the
-largest discrepancy `|∫ f dμ - ∫ f dν|` over the test functions `f` that are `1`-Lipschitz and
-bounded by `1` in absolute value. It is taken in `ℝ≥0∞`, as Mathlib's `etvDist` and
-`levyProkhorovEDist` are; for finite measures it is finite.
+The bounded Lipschitz distance between two measures $`\mu` and $`\nu` on a pseudoemetric space is
+the largest discrepancy $`\left|\int f\,d\mu - \int f\,d\nu\right|` over the test functions $`f`
+that are $`1`-Lipschitz and bounded by $`1` in absolute value. It is taken in
+$`\mathbb{R}\ge0\infty`, as Mathlib's
+{forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`etvDist` and
+{name (full := MeasureTheory.levyProkhorovEDist)}`levyProkhorovEDist` are; for finite measures it is
+finite.
 
-For probability measures it is at most `2` and at most the total variation distance, it is
-symmetric, satisfies the triangle inequality, and vanishes exactly when the two measures agree.
-The last fact rests on an extensionality principle of independent interest: on a pseudoemetric
-space with its Borel σ-algebra, a finite measure is determined by the integrals of the `1`-Lipschitz
-functions bounded by `1`, since rescaled thickened indicators of a closed set are such functions
+For probability measures it is at most $`2` and at most the total variation distance, it is
+symmetric, satisfies the triangle inequality, and vanishes exactly when the two measures agree. The
+last fact rests on an extensionality principle of independent interest: on a pseudoemetric space
+with its Borel σ-algebra, a finite measure is determined by the integrals of the $`1`-Lipschitz
+functions bounded by $`1`, since rescaled thickened indicators of a closed set are such functions
 and decrease to its indicator. This principle is proved in
-`TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext`. On a Polish space the distance metrizes weak
-convergence of probability measures, by the bounded-Lipschitz form of Kantorovich--Rubinstein
+{module}`TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext`. On a Polish space the distance metrizes
+weak convergence of probability measures, by the bounded-Lipschitz form of Kantorovich--Rubinstein
 duality.
 
-Unlike the Kolmogorov distance on `ℝ`, the bounded Lipschitz distance sees the geometry of the
-space: the point masses at `0` and `1 / n` are at bounded Lipschitz distance `1 / n` but at
-Kolmogorov distance `1`.
+Unlike the Kolmogorov distance on $`\mathbb{R}`, the bounded Lipschitz distance sees the geometry of
+the space: the point masses at $`0` and $`1 / n` are at bounded Lipschitz distance $`1 / n` but at
+Kolmogorov distance $`1`.
 
 ## Main definitions
 
-* `MeasureTheory.boundedLipschitzDist μ ν`: the bounded Lipschitz distance.
+* {forward_lean}`MeasureTheory.boundedLipschitzDist μ ν`: the bounded Lipschitz distance.
 
 ## Main results
 
-* `MeasureTheory.boundedLipschitzDist_le_iff`: upper bounds on the distance are bounds on the
-  discrepancy of each test function;
-* `MeasureTheory.boundedLipschitzDist_comm`, `MeasureTheory.boundedLipschitzDist_triangle`:
-  symmetry and the triangle inequality;
-* `MeasureTheory.boundedLipschitzDist_le_add`, `MeasureTheory.boundedLipschitzDist_le_two`: the
-  distance is at most the sum of the total masses, hence at most `2` for probability measures;
-* `MeasureTheory.boundedLipschitzDist_le_etvDist`,
-  `MeasureTheory.toReal_boundedLipschitzDist_le_tvDist`: the distance is at most the total
+* {forward}`MeasureTheory.boundedLipschitzDist_le_iff`: upper bounds on the distance are bounds on
+  the discrepancy of each test function;
+* {forward}`MeasureTheory.boundedLipschitzDist_comm`,
+  {forward}`MeasureTheory.boundedLipschitzDist_triangle`: symmetry and the triangle inequality;
+* {forward}`MeasureTheory.boundedLipschitzDist_le_add`,
+  {forward}`MeasureTheory.boundedLipschitzDist_le_two`: the distance is at most the sum of the total
+  masses, hence at most $`2` for probability measures;
+* {forward}`MeasureTheory.boundedLipschitzDist_le_etvDist`,
+  {forward}`MeasureTheory.toReal_boundedLipschitzDist_le_tvDist`: the distance is at most the total
   variation distance;
-* `MeasureTheory.boundedLipschitzDist_eq_zero_iff`: for finite Borel measures the distance
+* {forward}`MeasureTheory.boundedLipschitzDist_eq_zero_iff`: for finite Borel measures the distance
   vanishes exactly when the measures agree;
-* `MeasureTheory.ProbabilityMeasure.tendsto_boundedLipschitzDist_iff_tendsto`: on a Polish space,
-  convergence in the bounded Lipschitz distance is weak convergence.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_boundedLipschitzDist_iff_tendsto`: on a Polish
+  space, convergence in the bounded Lipschitz distance is weak convergence.
 
 ## References
 
-* R. M. Dudley, *Real Analysis and Probability*, Cambridge University Press, 2002, Section 11.3.
-* A. W. van der Vaart, J. A. Wellner, *Weak Convergence and Empirical Processes*, Springer, 1996,
+* R. M. Dudley, _Real Analysis and Probability_, Cambridge University Press, 2002, Section 11.3.
+* A. W. van der Vaart, J. A. Wellner, _Weak Convergence and Empirical Processes_, Springer, 1996,
   Section 1.12.
 -/
 
@@ -71,9 +78,11 @@ section PseudoEMetricSpace
 
 variable [PseudoEMetricSpace X]
 
-/-- The **bounded Lipschitz distance** between two measures on a pseudoemetric space: the supremum,
-over the `1`-Lipschitz real functions `f` bounded by `1` in absolute value, of the discrepancy
-`|∫ f dμ - ∫ f dν|`. It takes values in `ℝ≥0∞`, and is finite for finite measures. -/
+/-- The *bounded Lipschitz distance* between two measures on a pseudoemetric space: the supremum,
+over the $`1`-Lipschitz real functions $`f` bounded by $`1` in absolute value, of the discrepancy
+$`\left|\int f\,d\mu - \int f\,d\nu\right|`. It takes values in $`\mathbb{R}\ge0\infty`, and is
+finite for finite measures.
+-/
 noncomputable def boundedLipschitzDist (μ ν : Measure X) : ℝ≥0∞ :=
   ⨆ (f : X → ℝ) (_ : LipschitzWith 1 f) (_ : ∀ x, ‖f x‖ ≤ 1),
     ENNReal.ofReal |∫ x, f x ∂μ - ∫ x, f x ∂ν|
@@ -94,7 +103,7 @@ theorem ofReal_abs_integral_sub_integral_le_boundedLipschitzDist {f : X → ℝ}
   le_iSup₂_of_le f hf <| le_iSup_of_le hb le_rfl
 
 /-- An upper bound on the bounded Lipschitz distance is a bound on the discrepancy of every
-`1`-Lipschitz function bounded by `1`. -/
+$`1`-Lipschitz function bounded by $`1`. -/
 theorem boundedLipschitzDist_le_iff {c : ℝ≥0∞} :
     boundedLipschitzDist μ ν ≤ c ↔ ∀ f : X → ℝ, LipschitzWith 1 f → (∀ x, ‖f x‖ ≤ 1) →
       ENNReal.ofReal |∫ x, f x ∂μ - ∫ x, f x ∂ν| ≤ c := by
@@ -133,7 +142,7 @@ theorem boundedLipschitzDist_le_add (μ ν : Measure X) :
     _ ≤ ENNReal.ofReal |∫ x, f x ∂μ| + ENNReal.ofReal |∫ x, f x ∂ν| := ENNReal.ofReal_add_le
     _ ≤ μ univ + ν univ := add_le_add (hle hb) (hle hb)
 
-/-- The bounded Lipschitz distance between probability measures is at most `2`. -/
+/-- The bounded Lipschitz distance between probability measures is at most $`2`. -/
 theorem boundedLipschitzDist_le_two [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     boundedLipschitzDist μ ν ≤ 2 := by
   simpa [one_add_one_eq_two] using boundedLipschitzDist_le_add μ ν

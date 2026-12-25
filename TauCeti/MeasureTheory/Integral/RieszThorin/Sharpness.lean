@@ -12,38 +12,44 @@ import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz–Thorin constant is sharp
 
-The Riesz–Thorin theorem (`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`) bounds a linear operator
-`T` with `‖T f‖_{q₀} ≤ M₀ ‖f‖_{p₀}` and `‖T f‖_{q₁} ≤ M₁ ‖f‖_{p₁}` on the intermediate exponents by
+The Riesz–Thorin theorem
+({name (scope := "TauCeti.MeasureTheory.Integral.RieszThorin")}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`)
+bounds a linear operator $`T` with $`\|T f\|_{q_0} \le M_0 \|f\|_{p_0}` and
+$`\|T f\|_{q_1} \le M_1 \|f\|_{p_1}` on the intermediate exponents by
 
-`‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p`, where `1 / p = (1 - θ) / p₀ + θ / p₁` and
-`1 / q = (1 - θ) / q₀ + θ / q₁`.
+$`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p`, where
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`1 / q = (1 - \theta) / q_0 + \theta / q_1`.
 
-This file shows that the constant `M₀ ^ (1 - θ) M₁ ^ θ` cannot be lowered: for every choice of
-the endpoint constants `M₀, M₁` and of two distinct pairs of exponents `(p₀, q₀) ≠ (p₁, q₁)` with
-`p₀, p₁ ≥ 1` and `q₀, q₁ ≠ 0`, there is an operator satisfying both endpoint bounds whose least
-constant from `Lᵖ` to `L^q` is exactly `M₀ ^ (1 - θ) M₁ ^ θ`, at every `0 < θ < 1` simultaneously
-(`TauCeti.exists_eLpNorm_le_and_isLeast_rpow_mul_rpow`). The measure spaces only need sets of
-every finite measure; additive Haar measures on nontrivial finite-dimensional real normed spaces,
-such as Lebesgue measure on `ℝⁿ`, have them
-(`TauCeti.exists_eLpNorm_le_and_isLeast_rpow_mul_rpow_of_isAddHaarMeasure`).
+This file shows that the constant $`M_0^{1 - \theta} M_1^{\theta}` cannot be lowered: for every
+choice of the endpoint constants $`M_0, M_1` and of two distinct pairs of exponents
+$`(p_0, q_0) \ne (p_1, q_1)` with $`p_0, p_1 \ge 1` and $`q_0, q_1 \ne 0`, there is an operator
+satisfying both endpoint bounds whose least constant from $`L^p` to $`L^q` is exactly
+$`M_0^{1 - \theta} M_1^{\theta}`, at every $`0 < \theta < 1` simultaneously
+({forward}`TauCeti.exists_eLpNorm_le_and_isLeast_rpow_mul_rpow`). The measure spaces only need sets
+of every finite measure; additive Haar measures on nontrivial finite-dimensional real normed spaces,
+such as Lebesgue measure on $`\mathbb{R}^n`, have them
+({forward}`TauCeti.exists_eLpNorm_le_and_isLeast_rpow_mul_rpow_of_isAddHaarMeasure`).
 
 By contrast, the constant of the Marcinkiewicz theorem is not sharp, even for the identity
-(`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_mul_rpow_one_sub_div_mul_inv`).
+({name (scope := "TauCeti.Examples.MeasureTheory.Integral.Marcinkiewicz.Identity")}`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_mul_rpow_one_sub_div_mul_inv`).
 
-The operators are of rank one, `T f = (c ∫_A f) 1_B` for sets `A`, `B` of finite positive measure.
-Hölder's inequality on `A`, with equality for `f = 1_A`, shows that the least constant of `T` from
-`Lᵖ` to `L^q` is `|c| μ(A) ^ (1 - 1 / p) ν(B) ^ (1 / q)` for `p ≥ 1`. Its logarithm is affine in
-`(1 / p, 1 / q)`, so along the interpolation segment it is exactly the geometric mean of its
-values at the endpoints, and the three parameters `|c|`, `μ(A)` and `ν(B)` fit any two endpoint
-constants as soon as the two pairs of exponents differ.
+The operators are of rank one, $`T f = (c \int_A f) 1_B` for sets $`A`, $`B` of finite positive
+measure. Hölder's inequality on $`A`, with equality for $`f = 1_A`, shows that the least constant of
+$`T` from $`L^p` to $`L^q` is $`|c| \mu(A)^{1 - 1 / p} \nu(B)^{1 / q}` for $`p \ge 1`. Its logarithm
+is affine in $`(1 / p, 1 / q)`, so along the interpolation segment it is exactly the geometric mean
+of its values at the endpoints, and the three parameters $`|c|`, $`\mu(A)` and $`\nu(B)` fit any two
+endpoint constants as soon as the two pairs of exponents differ.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 249, Springer,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 249, Springer,
   2014, Theorem 1.3.4.
 -/
 
@@ -59,7 +65,7 @@ variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
 
 namespace RieszThorinSharpness
 
-/-- The rank-one operator `f ↦ (c ∫_A f) 1_B` on simple functions, for `μ A < ∞`. -/
+/-- The rank-one operator $`f \mapsto (c \int_A f) 1_B` on simple functions, for {lean}`μ A < ∞`. -/
 private noncomputable def rankOne (μ : Measure α) (ν : Measure β) (hA : μ A ≠ ∞) (c : ℂ)
     (hB : MeasurableSet B) : SimpleFunc α ℂ →ₗ[ℂ] (β →ₘ[ν] ℂ) :=
   LinearMap.smulRight
@@ -83,9 +89,9 @@ private theorem eLpNorm_rankOne (hA : μ A ≠ ∞) (c : ℂ) (hB : MeasurableSe
     eLpNorm_indicator_const' hB.nullMeasurableSet hνB hq]
   simp [mul_assoc]
 
-/-- The least constant of the rank-one operator `f ↦ (c ∫_A f) 1_B` from `Lᵖ` to `L^q`, for
-`1 ≤ p`, is `|c| μ(A) ^ (1 - 1 / p) ν(B) ^ (1 / q)`: Hölder's inequality on `A` gives the bound,
-and `f = 1_A` attains it. -/
+/-- The least constant of the rank-one operator $`f \mapsto (c \int_A f) 1_B` from $`L^p` to $`L^q`,
+for $`1 \le p`, is $`|c| \mu(A)^{1 - 1 / p} \nu(B)^{1 / q}`: Hölder's inequality on {lean}`A` gives
+the bound, and $`f = 1_A` attains it. -/
 private theorem isLeast_rankOne {a b : ℝ≥0} (ha : 0 < a) (hb : 0 < b) (hAm : MeasurableSet A)
     (hμA : μ A = a) (hBm : MeasurableSet B) (hνB : ν B = b) (c : ℂ) {p q : ℝ≥0∞} (hp : 1 ≤ p)
     (hq : q ≠ 0) :
@@ -129,8 +135,8 @@ private theorem isLeast_rankOne {a b : ℝ≥0} (ha : 0 < a) (hb : 0 < b) (hAm :
         rw [← NNReal.rpow_add ha.ne', sub_add_cancel, NNReal.rpow_one]
     _ ≤ C * a ^ (1 / p.toReal) := hN
 
-/-- For two distinct pairs of exponents, `K a ^ (1 - 1 / pᵢ) b ^ (1 / qᵢ)` fits any two positive
-constants `Mᵢ`: `a` moves if `p₀ ≠ p₁`, and `b` otherwise. -/
+/-- For two distinct pairs of exponents, $`K a^{1 - 1 / p_i} b^{1 / q_i}` fits any two positive
+constants $`M_i`: $`a` moves if $`p_0 \ne p_1`, and $`b` otherwise. -/
 private theorem exists_mul_rpow_mul_rpow_eq {p₀ p₁ q₀ q₁ : ℝ≥0∞} (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0)
     (hq₀ : q₀ ≠ 0) (hq₁ : q₁ ≠ 0) (hpq : p₀ ≠ p₁ ∨ q₀ ≠ q₁) {M₀ M₁ : ℝ≥0} (hM₀ : M₀ ≠ 0)
     (hM₁ : M₁ ≠ 0) :
@@ -147,7 +153,7 @@ private theorem exists_mul_rpow_mul_rpow_eq {p₀ p₁ q₀ q₁ : ℝ≥0∞} (
     obtain ⟨a, K, ha, h₀, h₁⟩ := NNReal.exists_mul_rpow_eq hx hM₀ hM₁
     exact ⟨a, 1, K, ha, one_pos, by simpa using h₀, by simpa using h₁⟩
 
-/-- Along the interpolation segment, `K a ^ (1 - 1 / p) b ^ (1 / q)` is the geometric mean of its
+/-- Along the interpolation segment, $`K a^{1 - 1 / p} b^{1 / q}` is the geometric mean of its
 values at the endpoints. -/
 private theorem mul_rpow_mul_rpow_interpolate {θ : ℝ} {p₀ p₁ p q₀ q₁ q : ℝ≥0∞}
     (hp : p.toReal⁻¹ = (1 - θ) * p₀.toReal⁻¹ + θ * p₁.toReal⁻¹)
@@ -179,14 +185,17 @@ private theorem mul_rpow_mul_rpow_interpolate {θ : ℝ} {p₀ p₁ p q₀ q₁ 
 end RieszThorinSharpness
 
 open RieszThorinSharpness in
-/-- **The Riesz–Thorin constant is sharp.** Let `(α, μ)` and `(β, ν)` have measurable sets of
-every finite measure, let `p₀, p₁ ≥ 1` and `q₀, q₁ ≠ 0` with `(p₀, q₀) ≠ (p₁, q₁)`, and let
-`M₀, M₁ ≥ 0`. There is a complex-linear map `T` from simple functions on `α` to almost-everywhere
-classes on `β` with `‖T f‖_{q₀} ≤ M₀ ‖f‖_{p₀}` and `‖T f‖_{q₁} ≤ M₁ ‖f‖_{p₁}` for which, at every
-`0 < θ < 1` and the intermediate exponents `1 / p = (1 - θ) / p₀ + θ / p₁`,
-`1 / q = (1 - θ) / q₀ + θ / q₁`, the least constant `C` with `‖T f‖_q ≤ C ‖f‖_p` for all `f` is
-`M₀ ^ (1 - θ) M₁ ^ θ`. So the bound of the Riesz–Thorin theorem
-`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm` cannot be improved. -/
+/-- *The Riesz–Thorin constant is sharp.* Let $`(\alpha, \mu)` and $`(\beta, \nu)` have measurable
+sets of every finite measure, let $`p_0, p_1 \ge 1` and $`q_0, q_1 \ne 0` with
+$`(p_0, q_0) \ne (p_1, q_1)`, and let $`M_0, M_1 \ge 0`. There is a complex-linear map $`T` from
+simple functions on {lean}`α` to almost-everywhere classes on {lean}`β` with
+$`\|T f\|_{q_0} \le M_0 \|f\|_{p_0}` and $`\|T f\|_{q_1} \le M_1 \|f\|_{p_1}` for which, at every
+$`0 < \theta < 1` and the intermediate exponents $`1 / p = (1 - \theta) / p_0 + \theta / p_1`,
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`, the least constant $`C` with
+$`\|T f\|_q \le C \|f\|_p` for all $`f` is $`M_0^{1 - \theta} M_1^{\theta}`. So the bound of the
+Riesz–Thorin theorem
+{name (scope := "TauCeti.MeasureTheory.Integral.RieszThorin")}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`
+cannot be improved. -/
 theorem exists_eLpNorm_le_and_isLeast_rpow_mul_rpow
     (hμ : ∀ a : ℝ≥0, ∃ A, MeasurableSet A ∧ μ A = a)
     (hν : ∀ b : ℝ≥0, ∃ B, MeasurableSet B ∧ ν B = b) {p₀ p₁ q₀ q₁ : ℝ≥0∞} (hp₀ : 1 ≤ p₀)
@@ -238,12 +247,14 @@ theorem exists_eLpNorm_le_and_isLeast_rpow_mul_rpow
     (inv_toReal_eq_of_inv_eq hq₀ hq₁ hθ' hq) ha hb]
   exact key p q (one_le_of_inv_eq hp₀ hp₁ hθ' hp) hq0
 
-/-- **The Riesz–Thorin constant is sharp on Euclidean spaces.** For additive Haar measures `μ`
-and `ν` on nontrivial finite-dimensional real normed spaces, such as Lebesgue measure on `ℝⁿ`,
-exponents `p₀, p₁ ≥ 1` and `q₀, q₁ ≠ 0` with `(p₀, q₀) ≠ (p₁, q₁)`, and constants `M₀, M₁ ≥ 0`,
-there is a complex-linear map `T` from simple functions to almost-everywhere classes with
-`‖T f‖_{q₀} ≤ M₀ ‖f‖_{p₀}` and `‖T f‖_{q₁} ≤ M₁ ‖f‖_{p₁}` whose least constant from `Lᵖ` to `L^q` is
-`M₀ ^ (1 - θ) M₁ ^ θ` at every `0 < θ < 1` and the intermediate exponents `p`, `q`. -/
+/-- *The Riesz–Thorin constant is sharp on Euclidean spaces.* For additive Haar measures {lean}`μ`
+and {lean}`ν` on nontrivial finite-dimensional real normed spaces, such as Lebesgue measure on
+$`\mathbb{R}^n`, exponents $`p_0, p_1 \ge 1` and $`q_0, q_1 \ne 0` with
+$`(p_0, q_0) \ne (p_1, q_1)`, and constants $`M_0, M_1 \ge 0`, there is a complex-linear map $`T`
+from simple functions to almost-everywhere classes with $`\|T f\|_{q_0} \le M_0 \|f\|_{p_0}` and
+$`\|T f\|_{q_1} \le M_1 \|f\|_{p_1}` whose least constant from $`L^p` to $`L^q` is
+$`M_0^{1 - \theta} M_1^{\theta}` at every $`0 < \theta < 1` and the intermediate exponents $`p`,
+$`q`. -/
 theorem exists_eLpNorm_le_and_isLeast_rpow_mul_rpow_of_isAddHaarMeasure {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]

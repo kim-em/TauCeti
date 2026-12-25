@@ -7,10 +7,13 @@ module
 
 public import Mathlib.MeasureTheory.Integral.TorusIntegral
 public import Mathlib.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Torus integration on continuous boundary functions
 
-`TauCeti.torusIntegralCLM` integrates continuous functions on a product of circles. Its
+{forward}`TauCeti.torusIntegralCLM` integrates continuous functions on a product of circles. Its
 operator norm is bounded by the product of their circumferences. Thus uniform limits and
 parameter power series on the distinguished boundary of a polydisc can be integrated
 without choosing extensions of the boundary data to the ambient coordinate space.

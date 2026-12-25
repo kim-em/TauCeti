@@ -13,45 +13,52 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue Jacobians on complex and Hermitian matrices
 
 This file computes two Jacobians for Lebesgue measure on complex Hermitian matrices, part of the
-bookkeeping behind the polar formula for the Gram map `Y ↦ Yᴴ J Y`; the third, for two-sided
-multiplication `Y ↦ P * Y * Q` of complex matrices, is
-`MeasureTheory.lintegral_eq_enorm_det_pow_mul_enorm_det_pow_mul_lintegral_comp_matrix_mul_mul`
-in `TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex`. Complex matrices carry the product
-Lebesgue measure `dZ` of the real and imaginary parts of their entries, and the Hermitian
-matrices of size `p` carry `TauCeti.hermitianLebesgue p`, the product of the Lebesgue measures of
-the entries on and above the diagonal.
+bookkeeping behind the polar formula for the Gram map $`Y \mapsto Y^{H} J Y`; the third, for
+two-sided multiplication $`Y \mapsto P \cdot Y \cdot Q` of complex matrices, is
+{name (scope := "TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex")}`MeasureTheory.lintegral_eq_enorm_det_pow_mul_enorm_det_pow_mul_lintegral_comp_matrix_mul_mul`
+in {module -checked}`TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex`. Complex matrices carry the
+product Lebesgue measure $`dZ` of the real and imaginary parts of their entries, and the Hermitian
+matrices of size $`p` carry {forward_lean}`TauCeti.hermitianLebesgue p`, the product of the Lebesgue
+measures of the entries on and above the diagonal.
 
-* `MeasureTheory.lintegral_comp_selfAdjointConjugate`: for invertible `C`, the congruence
-  `T ↦ C * T * Cᴴ` of Hermitian `n × n` matrices has Jacobian `|det C| ^ (2 n)`, for every
-  additive Haar measure, and
-  `MeasureTheory.lintegral_eq_enorm_det_pow_mul_lintegral_comp_selfAdjointConjugate_conjTranspose`
-  states it in the form `∫⁻ T, g T = ‖C.det‖ₑ ^ (2 n) * ∫⁻ T, g (Cᴴ * T * C)`.
-* `TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_I_smul_add`: writing a square
-  complex matrix of size `p` as `Z = i S + T / 2`, with `S` and `T` Hermitian, so that `i S` is
-  its skew-Hermitian and `T / 2` its Hermitian part, Lebesgue measure is `dZ = 2 ^ (-p) dS dT`.
+* {forward}`MeasureTheory.lintegral_comp_selfAdjointConjugate`: for invertible $`C`, the congruence
+  $`T \mapsto C \cdot T \cdot C^{H}` of Hermitian $`n \times n` matrices has Jacobian
+  $`|\det C|^{2 n}`, for every additive Haar measure, and
+  {forward}`MeasureTheory.lintegral_eq_enorm_det_pow_mul_lintegral_comp_selfAdjointConjugate_conjTranspose`
+  states it in the form
+  $`\int^{-} g(T)\, dT = \|\det C\|_{e}^{2 n} \cdot \int^{-} g(C^{H} \cdot T \cdot C)\, dT`.
+* {forward}`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_I_smul_add`: writing a square
+  complex matrix of size $`p` as $`Z = i S + T / 2`, with $`S` and $`T` Hermitian, so that $`i S` is
+  its skew-Hermitian and $`T / 2` its Hermitian part, Lebesgue measure is $`dZ = 2^{-p}\, dS\, dT`.
 
 The first is a linear change of variables with the determinant
-`Matrix.det_selfAdjointConjugate_complex`. For the second, the real trace form
-`Re tr(Xᴴ Y)` is the dot product of the real coordinates of the entries, and for Hermitian `S`,
-`S'`, `T`, `T'` it gives `⟪i S + T, i S' + T'⟫ = ⟪S, S'⟫ + ⟪T, T'⟫`, since `tr(S T')` is real.
-So `(S, T) ↦ i S + T` carries a product of orthonormal bases of the Hermitian matrices to a
-family whose coordinate matrix is orthogonal, and it carries the product of the trace-form
-volumes to `dZ`. The comparison `TauCeti.volume_hermitianMatrix_eq_smul_hermitianLebesgue` of
-the trace-form volume with `hermitianLebesgue p` and the dilation `T ↦ T / 2` give the constant.
+{name}`Matrix.det_selfAdjointConjugate_complex`. For the second, the real trace form
+$`\operatorname{Re} \operatorname{tr}(X^{H} Y)` is the dot product of the real coordinates of the
+entries, and for Hermitian $`S`, $`S'`, $`T`, $`T'` it gives
+$`\langle i S + T, i S' + T' \rangle = \langle S, S' \rangle + \langle T, T' \rangle`, since
+$`\operatorname{tr}(S T')` is real. So $`(S, T) \mapsto i S + T` carries a product of orthonormal
+bases of the Hermitian matrices to a family whose coordinate matrix is orthogonal, and it carries
+the product of the trace-form volumes to $`dZ`. The comparison
+{name}`TauCeti.volume_hermitianMatrix_eq_smul_hermitianLebesgue` of the trace-form volume with
+{forward_lean (ns := TauCeti)}`hermitianLebesgue p` and the dilation $`T \mapsto T / 2` give the
+constant.
 
 ## Provenance
 
-The two statements are adapted from `New.lintegral_eq_det_mul_comp_congruence` and
-`New.lintegral_eq_skewOfReal_add_hermOfReal` in
-`src/Lib/DiscreteSeries/Haar/GramCoordinates.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There they are
-stated in real coordinates `hermOfReal`, `skewOfReal` of their own; here they use the Hermitian
-submodule with `TauCeti.hermitianLebesgue`, and the second is proved through orthonormal bases
+The two statements are adapted from the source's change-of-variables lemma for the congruence and
+its lemma splitting a lower Lebesgue integral into skew and Hermitian real coordinates, in
+[src/Lib/DiscreteSeries/Haar/GramCoordinates.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Haar/GramCoordinates.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There
+they are stated in real coordinates hermOfReal, skewOfReal of their own; here they use the Hermitian
+submodule with {name}`TauCeti.hermitianLebesgue`, and the second is proved through orthonormal bases
 rather than through the explicit scaling of entries used there.
 -/
 
@@ -64,9 +71,9 @@ open scoped Matrix ComplexConjugate ENNReal RealInnerProductSpace
 
 namespace MeasureTheory
 
-/-- **Change of variables for the congruence of Hermitian matrices**: for an invertible complex
-matrix `C` and an additive Haar measure `μ` on the Hermitian matrices of size `p`, the
-substitution `T ↦ C * T * Cᴴ` has the real Jacobian `|det C| ^ (2 p)`. -/
+/-- *Change of variables for the congruence of Hermitian matrices*: for an invertible complex matrix
+{lean}`C` and an additive Haar measure {lean}`μ` on the Hermitian matrices of size {lean}`p`, the
+substitution $`T \mapsto C \cdot T \cdot C^{H}` has the real Jacobian $`|\det C|^{2 p}`. -/
 theorem lintegral_comp_selfAdjointConjugate {p : ℕ}
     (μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ))) [μ.IsAddHaarMeasure]
     {C : Matrix (Fin p) (Fin p) ℂ} (hC : C.det ≠ 0)
@@ -80,9 +87,10 @@ theorem lintegral_comp_selfAdjointConjugate {p : ℕ}
   rw [lintegral_comp_linearMap μ (h_det.trans_ne h_pos.ne') g, h_det,
     abs_of_pos (inv_pos.2 h_pos)]
 
-/-- **Change of variables for the congruence of Hermitian matrices**, in the form
-`∫⁻ T, G T = |det C| ^ (2 p) * ∫⁻ T, G (Cᴴ * T * C)` for an invertible complex matrix `C` and
-an additive Haar measure on the Hermitian matrices of size `p`. -/
+/-- *Change of variables for the congruence of Hermitian matrices*, in the form
+$`\int^{-} G(T)\, dT = |\det C|^{2 p} \cdot \int^{-} G(C^{H} \cdot T \cdot C)\, dT` for an
+invertible complex matrix {lean}`C` and an additive Haar measure on the Hermitian matrices of size
+{lean}`p`. -/
 theorem lintegral_eq_enorm_det_pow_mul_lintegral_comp_selfAdjointConjugate_conjTranspose {p : ℕ}
     (μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ))) [μ.IsAddHaarMeasure]
     {C : Matrix (Fin p) (Fin p) ℂ} (hC : C.det ≠ 0)
@@ -106,7 +114,8 @@ section Decomposition
 
 variable {p : ℕ}
 
-/-- The real basis of `Fin p → Fin p → ℂ` given by the real and imaginary parts of the entries. -/
+/-- The real basis of {lean}`Fin p → Fin p → ℂ` given by the real and imaginary parts of the
+entries. -/
 private def entryBasis (p : ℕ) :
     Module.Basis (Σ _ : Fin p, Σ _ : Fin p, Fin 2) ℝ (Fin p → Fin p → ℂ) :=
   Pi.basis fun _ ↦ Pi.basis fun _ ↦ Complex.basisOneI
@@ -115,7 +124,7 @@ private theorem entryBasis_repr (Z : Fin p → Fin p → ℂ) (σ : Σ _ : Fin p
     (entryBasis p).repr Z σ = ![(Z σ.1 σ.2.1).re, (Z σ.1 σ.2.1).im] σ.2.2 := by
   simp [entryBasis]
 
-/-- The dot product of the coordinates of `entryBasis` is the real trace form. -/
+/-- The dot product of the coordinates of {name}`entryBasis` is the real trace form. -/
 private theorem sum_entryBasis_repr_mul (X Y : Fin p → Fin p → ℂ) :
     ∑ σ, (entryBasis p).repr X σ * (entryBasis p).repr Y σ =
       ∑ i, ∑ j, (conj (X i j) * Y i j).re := by
@@ -123,15 +132,16 @@ private theorem sum_entryBasis_repr_mul (X Y : Fin p → Fin p → ℂ) :
     Matrix.cons_val_one, Complex.mul_re, Complex.conj_re, Complex.conj_im]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- The product Lebesgue measure on `Fin p → Fin p → ℂ` is the Haar measure of `entryBasis`. -/
+/-- The product Lebesgue measure on {lean}`Fin p → Fin p → ℂ` is the Haar measure of
+{name}`entryBasis`. -/
 private theorem entryBasis_addHaar :
     (entryBasis p).addHaar = (volume : Measure (Fin p → Fin p → ℂ)) := by
   simp only [entryBasis, Module.Basis.addHaar_pi, Complex.addHaar_basisOneI, volume_pi]
 
 open scoped Matrix.Norms.Frobenius in
-/-- The real trace form of `i S + T` and `i S' + T'`, for Hermitian `S`, `T`, `S'`, `T'`, is
-`⟪S, S'⟫ + ⟪T, T'⟫`: the cross terms vanish because the trace of a product of Hermitian matrices
-is real. -/
+/-- The real trace form of $`i S + T` and $`i S' + T'`, for Hermitian {lean}`S`, {lean}`T`,
+{lean}`S'`, {lean}`T'`, is {lean}`⟪S, S'⟫ + ⟪T, T'⟫`: the cross terms vanish because the trace of a
+product of Hermitian matrices is real. -/
 private theorem sum_re_conj_mul_I_smul_add
     (S T S' T' : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
     ∑ i, ∑ j, (conj ((I • (S : Matrix (Fin p) (Fin p) ℂ) + T) i j) *
@@ -159,7 +169,8 @@ private theorem sum_re_conj_mul_I_smul_add
     Matrix.trace_mul_comm (T : Matrix (Fin p) (Fin p) ℂ)]
 
 variable (p) in
-/-- The real linear map `(S, T) ↦ i S + T` from pairs of Hermitian matrices to complex arrays. -/
+/-- The real linear map $`(S, T) \mapsto i S + T` from pairs of Hermitian matrices to complex
+arrays. -/
 private def iSMulAdd :
     (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ×
       selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) →ₗ[ℝ] (Fin p → Fin p → ℂ) where
@@ -184,7 +195,7 @@ private theorem iSMulAdd_apply
       Matrix.of.symm (I • (x.1 : Matrix (Fin p) (Fin p) ℂ) + (x.2 : Matrix (Fin p) (Fin p) ℂ)) :=
   rfl
 
-/-- `(S, T) ↦ i S + T` carries the sum of the trace forms to the real trace form. -/
+/-- $`(S, T) \mapsto i S + T` carries the sum of the trace forms to the real trace form. -/
 private theorem sum_entryBasis_repr_iSMulAdd
     (x y : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ×
       selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
@@ -211,7 +222,7 @@ private theorem finrank_prod_hermitianMatrix_eq :
   ring
 
 variable (p) in
-/-- `(S, T) ↦ i S + T` as a continuous real linear equivalence. -/
+/-- $`(S, T) \mapsto i S + T` as a continuous real linear equivalence. -/
 private def iSMulAddEquiv :
     (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ×
       selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) ≃L[ℝ] (Fin p → Fin p → ℂ) :=
@@ -225,7 +236,7 @@ private theorem iSMulAddEquiv_apply
   simp [iSMulAddEquiv, LinearMap.linearEquivOfInjective_apply]
 
 variable (p) in
-/-- The product of two copies of the orthonormal basis `hermitianOrthonormalBasis p`. -/
+/-- The product of two copies of the orthonormal basis {lean}`hermitianOrthonormalBasis p`. -/
 private def prodBasis :
     Module.Basis ((Fin p × Fin p) ⊕ (Fin p × Fin p)) ℝ
       (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ×
@@ -239,7 +250,8 @@ private theorem inner_prodBasis (a b : (Fin p × Fin p) ⊕ (Fin p × Fin p)) :
   rcases a with a | a <;> rcases b with b | b <;>
     simp [prodBasis, h]
 
-/-- The image of `prodBasis p` under `(S, T) ↦ i S + T` spans a parallelepiped of volume one. -/
+/-- The image of {lean}`prodBasis p` under $`(S, T) \mapsto i S + T` spans a parallelepiped of
+volume one. -/
 private theorem volume_parallelepiped_iSMulAdd :
     volume (parallelepiped ℝ fun a ↦ iSMulAdd p (prodBasis p a)) = 1 := by
   obtain ⟨ε⟩ : Nonempty ((Σ _ : Fin p, Σ _ : Fin p, Fin 2) ≃
@@ -264,8 +276,8 @@ private theorem volume_parallelepiped_iSMulAdd :
   rw [(mul_self_eq_one_iff.1 h_det).resolve_right (by linarith [abs_nonneg M.det]),
     ENNReal.ofReal_one]
 
-/-- `(S, T) ↦ i S + T` carries the product of the trace-form volumes of the Hermitian matrices
-to the product Lebesgue measure. -/
+/-- $`(S, T) \mapsto i S + T` carries the product of the trace-form volumes of the Hermitian
+matrices to the product Lebesgue measure. -/
 private theorem map_iSMulAddEquiv_volume :
     Measure.map (iSMulAddEquiv p) (volume : Measure (selfAdjoint.submodule ℝ
       (Matrix (Fin p) (Fin p) ℂ) × selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ))) =
@@ -278,8 +290,8 @@ private theorem map_iSMulAddEquiv_volume :
     Module.Basis.coe_map]
   exact volume_parallelepiped_iSMulAdd
 
-/-- The constant of the decomposition: `c ^ 2 / 2 ^ (p ^ 2) = 2 ^ (-p)`, where
-`c = 2 ^ (p (p - 1) / 2)` compares the trace-form volume with `hermitianLebesgue p`. -/
+/-- The constant of the decomposition: $`c^2 / 2^{p^2} = 2^{-p}`, where
+$`c = 2^{p (p - 1) / 2}` compares the trace-form volume with {lean}`hermitianLebesgue p`. -/
 private theorem decomposition_const :
     ENNReal.ofReal ((2 : ℝ) ^ (((p : ℝ) * ((p : ℝ) - 1)) / 2)) *
       (ENNReal.ofReal ((2 : ℝ) ^ (((p : ℝ) * ((p : ℝ) - 1)) / 2)) *
@@ -296,10 +308,10 @@ private theorem decomposition_const :
   push_cast
   ring
 
-/-- **Lebesgue measure on square matrices in skew-Hermitian and Hermitian coordinates.** Writing a
-complex matrix of size `p` as `Z = i S + T / 2`, with `S` and `T` Hermitian, so that `i S` is its
-skew-Hermitian and `T / 2` its Hermitian part,
-`dZ = 2 ^ (-p) dS dT` for the coordinate Lebesgue measures `hermitianLebesgue p` in `S` and `T`. -/
+/-- *Lebesgue measure on square matrices in skew-Hermitian and Hermitian coordinates.* Writing a
+complex matrix of size {lean}`p` as $`Z = i S + T / 2`, with $`S` and $`T` Hermitian, so that $`i S`
+is its skew-Hermitian and $`T / 2` its Hermitian part, $`dZ = 2^{-p}\, dS\, dT` for the coordinate
+Lebesgue measures {lean}`hermitianLebesgue p` in $`S` and $`T`. -/
 theorem lintegral_eq_inv_two_pow_mul_lintegral_lintegral_I_smul_add
     {g : Matrix (Fin p) (Fin p) ℂ → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ Z, g Z = (2 ^ p)⁻¹ * ∫⁻ T, ∫⁻ S, g (I • (S : Matrix (Fin p) (Fin p) ℂ) +

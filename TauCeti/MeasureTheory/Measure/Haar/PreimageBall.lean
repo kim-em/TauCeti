@@ -15,43 +15,49 @@ import TauCeti.Analysis.Normed.Group.RelativeApproximation
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Topology.Order.Squeeze
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volumes of small preimages of balls under a map with injective derivative
 
-Suppose `g : E → F` has injective derivative `A` at `z₀`, where `E` is an `n`-dimensional real
-normed space and `F` is a real normed space. Assume that on `B_δ(z₀)`, for `δ > 0`,
-`‖g z - g z₀ - A (z - z₀)‖ ≤ c ‖A (z - z₀)‖` for some `c < 1`.
-For every `ε ∈ (0, 1)` and sufficiently small `r > 0` (depending on `ε`), the localized set
-`S_r = B_δ(z₀) ∩ g⁻¹(B_r(g z₀))` lies between the preimages
-`z₀ + A⁻¹(B_{r/(1+ε)})` and `z₀ + A⁻¹(B_{r/(1-ε)})`.
-For any additive Haar measure `μ`, this gives `μ(S_r) / rⁿ → μ(A⁻¹(B_1))`.
-If `J` is Banach-valued, continuous at `z₀`, and almost everywhere strongly measurable on
-`B_δ(z₀)`, then `r⁻ⁿ • ∫_{S_r} J dμ → μ(A⁻¹(B_1)) • J z₀`. Measurability of `S_r` is not needed.
+Suppose $`g : E \to F` has injective derivative $`A` at $`z_0`, where $`E` is an $`n`-dimensional
+real normed space and $`F` is a real normed space. Assume that on $`B_{\delta}(z_0)`, for
+$`\delta > 0`, $`\|g z - g z_0 - A (z - z_0)\| \le c \|A (z - z_0)\|` for some $`c < 1`. For every
+$`\varepsilon \in (0, 1)` and sufficiently small $`r > 0` (depending on $`\varepsilon`), the
+localized set $`S_r = B_{\delta}(z_0) \cap g^{-1}(B_r(g z_0))` lies between the preimages
+$`z_0 + A^{-1}(B_{r/(1+\varepsilon)})` and $`z_0 + A^{-1}(B_{r/(1-\varepsilon)})`. For any additive
+Haar measure $`\mu`, this gives $`\mu(S_r) / r^n \to \mu(A^{-1}(B_1))`. If $`J` is Banach-valued,
+continuous at $`z_0`, and almost everywhere strongly measurable on $`B_{\delta}(z_0)`, then
+$`r^{-n} \cdot \int_{S_r} J \, d\mu \to \mu(A^{-1}(B_1)) \cdot J(z_0)`. Measurability of $`S_r` is
+not needed.
 
-For an inner product codomain, a basis `b` of `E`, and real-valued `J` whose value at `z₀` is
-the square root of the Gram determinant of `A ∘ b`, the normalized integral tends to the
-volume `ωₙ` of the unit ball of `ℝⁿ`. Read in a chart, this says that the part near a point of
-an immersed submanifold inside a small ambient ball of radius `r` has area `≈ ωₙ rⁿ`.
+For an inner product codomain, a basis $`b` of $`E`, and real-valued $`J` whose value at $`z_0` is
+the square root of the Gram determinant of $`A \circ b`, the normalized integral tends to the volume
+$`\omega_n` of the unit ball of $`\mathbb{R}^n`. Read in a chart, this says that the part near a
+point of an immersed submanifold inside a small ambient ball of radius $`r` has area
+$`\approx \omega_n r^n`.
 
 ## Main results
 
-* `MeasureTheory.Measure.tendsto_measureReal_ball_inter_preimage_ball_div_pow`: the localized
-  measure limit for any additive Haar measure.
-* `MeasureTheory.Measure.tendsto_setIntegral_ball_inter_preimage_ball_inv_pow_smul`: the
+* {forward}`MeasureTheory.Measure.tendsto_measureReal_ball_inter_preimage_ball_div_pow`: the
+  localized measure limit for any additive Haar measure.
+* {forward}`MeasureTheory.Measure.tendsto_setIntegral_ball_inter_preimage_ball_inv_pow_smul`: the
   corresponding limit for a continuous Banach-valued density.
-* `Module.Basis.tendsto_setIntegral_ball_inter_preimage_ball_div_pow`: the Gram-normalized
-  area limit `∫_{S_r} J dλ_b / rⁿ → ωₙ`.
+* {forward}`Module.Basis.tendsto_setIntegral_ball_inter_preimage_ball_div_pow`: the Gram-normalized
+  area limit $`\int_{S_r} J \, d\lambda_b / r^n \to \omega_n`.
 
-The linear volume identities are in `Haar.InnerProductSpace` and `Lebesgue.EqHaar`.
-The relative linearization estimate follows from Mathlib's `HasFDerivAt.isEquivalent_sub`
-and `Asymptotics.IsEquivalent.isLittleO`, since an injective linear map on a finite-dimensional
-space is antilipschitz (`LinearMap.injective_iff_antilipschitz`). The density step uses
-`ContinuousAt.integral_sub_linear_isLittleO_ae`.
+The linear volume identities are in {module}`Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace`
+and {module}`Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar`. The relative linearization estimate
+follows from Mathlib's {name}`HasFDerivAt.isEquivalent_sub` and
+{name}`Asymptotics.IsEquivalent.isLittleO`, since an injective linear map on a finite-dimensional
+space is antilipschitz ({name}`LinearMap.injective_iff_antilipschitz`). The density step uses
+{name}`ContinuousAt.integral_sub_linear_isLittleO_ae`.
 
 ## References
 
-* T. H. Colding and W. P. Minicozzi II, *A Course in Minimal Surfaces*, Graduate Studies in
+* T. H. Colding and W. P. Minicozzi II, _A Course in Minimal Surfaces_, Graduate Studies in
   Mathematics 121, American Mathematical Society (2011), Chapter 1, §3.
 -/
 
@@ -65,8 +71,9 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- For small `r`, the set `S_r = B_δ(z₀) ∩ g⁻¹(B_r(g z₀))` lies in `B_{δε}(z₀)` and between the
-linear preimages `z₀ + A⁻¹(B_{r/(1+ε)})` and `z₀ + A⁻¹(B_{r/(1-ε)})`. -/
+/-- For small {lean}`r`, the set $`S_r = B_{\delta}(z_0) \cap g^{-1}(B_r(g z_0))` lies in
+$`B_{\delta\varepsilon}(z_0)` and between the linear preimages
+$`z_0 + A^{-1}(B_{r/(1+\varepsilon)})` and $`z_0 + A^{-1}(B_{r/(1-\varepsilon)})`. -/
 private theorem preimage_ball_subset_and_subset {g : E → F} {z₀ : E} {A : E →L[ℝ] F}
     {K δ δε ε r c : ℝ} (hK : 0 ≤ K) (hc : c < 1) (hKA : ∀ w, ‖w‖ ≤ K * ‖A w‖)
     (hgδ : ∀ z ∈ ball z₀ δ, ‖g z - g z₀ - A (z - z₀)‖ ≤ c * ‖A (z - z₀)‖)
@@ -107,7 +114,7 @@ private theorem preimage_ball_subset_and_subset {g : E → F} {z₀ : E} {A : E 
     rw [mem_preimage, mem_ball_zero_iff, lt_div_iff₀ (by linarith)]
     nlinarith [(TauCeti.one_sub_mul_norm_le_and_norm_le_one_add_mul_norm (hest z hzδε)).1]
 
-/-- The localization error bound forces the localized preimages to shrink to `z₀`. -/
+/-- The localization error bound forces the localized preimages to shrink to {lean}`z₀`. -/
 private theorem tendsto_ball_inter_preimage_ball_smallSets {g : E → F} {z₀ : E}
     {A : E →L[ℝ] F} {K : ℝ≥0} (hK : AntilipschitzWith K A) {δ c : ℝ} (hc : c < 1)
     (hgδ : ∀ z ∈ ball z₀ δ, ‖g z - g z₀ - A (z - z₀)‖ ≤ c * ‖A (z - z₀)‖) :
@@ -140,7 +147,7 @@ namespace MeasureTheory.Measure
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The two-sided estimate for the localized measure, at a fixed relative error `ε`. -/
+/-- The two-sided estimate for the localized measure, at a fixed relative error {lean}`ε`. -/
 private theorem eventually_le_measureReal_div_pow_le (μ : Measure E) [μ.IsAddHaarMeasure]
     {g : E → F} {z₀ : E} {A : E →L[ℝ] F} (hg : HasFDerivAt g A z₀) (hA : Injective A)
     {δ c : ℝ} (hδ : 0 < δ) (hc : c < 1)
@@ -187,9 +194,9 @@ private theorem eventually_le_measureReal_div_pow_le (μ : Measure E) [μ.IsAddH
   · rw [div_le_iff₀ hrn]
     convert hμ2 using 1; ring
 
-/-- If `g` has injective derivative `A` and relative linearization error at most `c < 1` on
-`B_δ(z₀)`, with `δ > 0`, its localized preimages have normalized Haar measure tending to the
-measure of `A⁻¹(B_1)`. No measurability of the preimages is required. -/
+/-- If {lean}`g` has injective derivative {lean}`A` and relative linearization error at most
+$`c < 1` on $`B_{\delta}(z_0)`, with $`\delta > 0`, its localized preimages have normalized Haar
+measure tending to the measure of $`A^{-1}(B_1)`. No measurability of the preimages is required. -/
 theorem tendsto_measureReal_ball_inter_preimage_ball_div_pow (μ : Measure E) [μ.IsAddHaarMeasure]
     {g : E → F} {z₀ : E} {A : E →L[ℝ] F} (hg : HasFDerivAt g A z₀) (hA : Injective A)
     {δ c : ℝ} (hδ : 0 < δ) (hc : c < 1)
@@ -210,7 +217,7 @@ theorem tendsto_measureReal_ball_inter_preimage_ball_div_pow (μ : Measure E) [�
   exact eventually_le_measureReal_div_pow_le μ hg hA hδ hc hgδ hε.1 hε.2
 
 /-- A continuous Banach-valued density on localized small preimages has leading term equal to
-its value at the center times the Haar measure of `A⁻¹(B_1)`. The density need only be almost
+its value at the center times the Haar measure of $`A^{-1}(B_1)`. The density need only be almost
 everywhere strongly measurable on the localization ball; the preimages need not be measurable. -/
 theorem tendsto_setIntegral_ball_inter_preimage_ball_inv_pow_smul (μ : Measure E)
     [μ.IsAddHaarMeasure] {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
@@ -236,11 +243,13 @@ end MeasureTheory.Measure
 
 namespace Module.Basis
 
-/-- **Volumes of small preimages of balls.** Suppose `g` has injective derivative `A` at `z₀`,
-and relative linearization error at most `c < 1` on `B_δ(z₀)`, with `δ > 0`. A real density `J`
-continuous at `z₀` and almost everywhere strongly measurable on `B_δ(z₀)`, whose central value
-is the square root of the Gram determinant of `A ∘ b`, has normalized localized integral
-`∫_{B_δ(z₀) ∩ g⁻¹(B_r(g z₀))} J dλ_b / rⁿ → ωₙ` as `r → 0⁺`. -/
+/-- *Volumes of small preimages of balls.* Suppose {lean}`g` has injective derivative {lean}`A` at
+{lean}`z₀`, and relative linearization error at most $`c < 1` on $`B_{\delta}(z_0)`, with
+$`\delta > 0`. A real density {lean}`J` continuous at {lean}`z₀` and almost everywhere strongly
+measurable on $`B_{\delta}(z_0)`, whose central value is the square root of the Gram determinant of
+$`A \circ b`, has normalized localized integral
+$`\int_{B_{\delta}(z_0) \cap g^{-1}(B_r(g(z_0)))} J \, d\lambda_b / r^n \to \omega_n` as
+$`r \to 0^+`. -/
 theorem tendsto_setIntegral_ball_inter_preimage_ball_div_pow
     {E F ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fintype ι] [DecidableEq ι]

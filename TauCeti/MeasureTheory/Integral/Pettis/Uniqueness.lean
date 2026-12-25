@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Integral.Pettis.VectorMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Pettis set integrals
@@ -14,23 +17,24 @@ Suppose two functions into a real or complex normed space are Pettis integrable 
 member of a generating π-system containing a countable cover. Equality of their set integrals
 on this system is equivalent to almost everywhere equality after applying each continuous
 linear functional
-(`TauCeti.PettisIntegrable.forall_pettisIntegral_restrict_eq_iff_of_isPiSystem`).
+({forward}`TauCeti.PettisIntegrable.forall_pettisIntegral_restrict_eq_iff_of_isPiSystem`).
 For globally Pettis integrable functions this also characterizes equality of the induced
 vector measures
-(`TauCeti.PettisIntegrable.pettisVectorMeasure_eq_iff`). The measure is arbitrary.
+({forward}`TauCeti.PettisIntegrable.pettisVectorMeasure_eq_iff`). The measure is arbitrary.
 
-The exceptional null set may depend on the functional. If the difference of the functions
-is essentially separably valued, countably many tests suffice and the functions agree off
-a single null set by Mathlib's `MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable`.
-For two a.e. strongly measurable functions with proofs `hfm` and `hgm`, the hypothesis on
-the difference follows from `(hfm.sub hgm).isSeparable_ae_range`.
+The exceptional null set may depend on the functional. If the difference of the functions is
+essentially separably valued, countably many tests suffice and the functions agree off a single null
+set by Mathlib's {name}`MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable`. For two a.e.
+strongly measurable functions with proofs hfm and hgm, the hypothesis on the difference follows from
+{name}`MeasureTheory.AEStronglyMeasurable.isSeparable_ae_range` applied to
+{name}`MeasureTheory.AEStronglyMeasurable.sub` of hfm and hgm.
 
 The π-system results specialize the weak uniqueness theorems in
-`TauCeti.MeasureTheory.Integral.WeakIntegral`.
+{module}`TauCeti.MeasureTheory.Integral.WeakIntegral`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Propositions 1.2.42–1.2.45, and Proposition 1.2.14 for the Bochner integral.
 -/
 
@@ -43,7 +47,7 @@ namespace TauCeti
 variable {𝕜 α X κ : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} [NormedAddCommGroup X]
   [NormedSpace 𝕜 X] {μ : Measure α} {f g : α → X} {𝒞 : Set (Set α)}
 
-/-- **Scalar uniqueness of Pettis integrals.** Equality of Pettis integrals on a generating
+/-- *Scalar uniqueness of Pettis integrals.* Equality of Pettis integrals on a generating
 π-system containing a countable cover is equivalent to scalar a.e. equality. Neither function
 needs to be strongly measurable or essentially separably valued. -/
 theorem PettisIntegrable.forall_pettisIntegral_restrict_eq_iff_of_isPiSystem [Countable κ]
@@ -60,7 +64,7 @@ theorem PettisIntegrable.forall_pettisIntegral_restrict_eq_iff_of_isPiSystem [Co
   rw [(hf t ht).pettisIntegral_eq_iff]
   simp only [(hg t ht).strongDual_apply_pettisIntegral, eq_comm]
 
-/-- **Vector uniqueness of Pettis integrals.** For functions whose difference is essentially
+/-- *Vector uniqueness of Pettis integrals.* For functions whose difference is essentially
 separably valued, equality of Pettis integrals on a generating π-system containing a countable
 cover implies a.e. equality with a common exceptional set. -/
 theorem PettisIntegrable.ae_eq_of_forall_pettisIntegral_restrict_eq_of_isPiSystem [Countable κ]

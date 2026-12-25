@@ -8,26 +8,32 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Group.LIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Slicing Lebesgue measure on `ι → ℝ` along the diagonal lines
+# Slicing Lebesgue measure on $`\iota \to \mathbb{R}` along the diagonal lines
 
-On `ι → ℝ`, Lebesgue integrals split along the diagonal lines `u ↦ z - u·1`, weighted by the
-indicator of the slab `{z | z i₀ ∈ [0, 1]}`, which cuts out a parameter interval of Lebesgue
-measure one on each line. The proof transports the integral along the measure-preserving shear
-`(u, z) ↦ (u, z - u·1)` of `ℝ × (ι → ℝ)`. This decomposition reduces a risk comparison between
+On $`\iota \to \mathbb{R}`, Lebesgue integrals split along the diagonal lines
+$`u \mapsto z - u\cdot1`, weighted by the indicator of the slab $`\{z \mid z(i_0) \in [0, 1]\}`,
+which cuts out a parameter interval of Lebesgue measure one on each line. The proof transports the
+integral along the measure-preserving shear $`(u, z) \mapsto (u, z - u\cdot1)` of
+$`\mathbb{R} \times (\iota \to \mathbb{R})`. This decomposition reduces a risk comparison between
 location-equivariant estimators to a comparison on each line.
 
 ## Main results
 
-* `TauCeti.lintegral_eq_lintegral_indicator_mul_lintegral_sub_const`: the decomposition for
+* {forward}`TauCeti.lintegral_eq_lintegral_indicator_mul_lintegral_sub_const`: the decomposition for
   Lebesgue measure.
-* `TauCeti.lintegral_withDensity_eq_lintegral_indicator_mul_lintegral_sub_const`: the
+* {forward}`TauCeti.lintegral_withDensity_eq_lintegral_indicator_mul_lintegral_sub_const`: the
   decomposition for Lebesgue measure weighted by an a.e. measurable density.
 
-The decomposition is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Inference/Families.lean` (`lintegral_eq_lintegral_indicator_mul_lintegral_sub_const`,
-for `ι = Fin n` and measurable integrands).
+The decomposition is adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/Families.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Families.lean)
+({forward (full := TauCeti.lintegral_eq_lintegral_indicator_mul_lintegral_sub_const)}`lintegral_eq_lintegral_indicator_mul_lintegral_sub_const`,
+for {forward_lean}`ι = Fin n` and measurable integrands).
 -/
 
 public section
@@ -39,15 +45,17 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Decomposition of Lebesgue measure on `ι → ℝ` along the diagonal lines.** The lower
-integral of an a.e. measurable `H` over `ι → ℝ` is the integral, against the indicator of
-`z i₀ ∈ [0, 1]`, of the integrals of `H` along the lines `u ↦ z - u·1`, each taken with respect to
-Lebesgue measure in the parameter `u`. The condition `z i₀ - u ∈ [0, 1]` cuts out a parameter
-interval of Lebesgue measure one on each line (not a Euclidean segment of length one).
+/-- *Decomposition of Lebesgue measure on $`\iota \to \mathbb{R}` along the diagonal lines.* The
+lower integral of an a.e. measurable {lean}`H` over $`\iota \to \mathbb{R}` is the integral, against
+the indicator of $`z i_0 \in [0, 1]`, of the integrals of {lean}`H` along the lines
+$`u \mapsto z - u\cdot1`, each taken with respect to Lebesgue measure in the parameter $`u`. The
+condition $`z i_0 - u \in [0, 1]` cuts out a parameter interval of Lebesgue measure one on each line
+(not a Euclidean segment of length one).
 
-The proof is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Inference/Families.lean` (`lintegral_eq_lintegral_indicator_mul_lintegral_sub_const`, for
-`ι = Fin n` and measurable `H`). -/
+The proof is adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/Families.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Families.lean)
+({name}`lintegral_eq_lintegral_indicator_mul_lintegral_sub_const`, for {forward_lean}`ι = Fin n` and
+measurable {lean}`H`). -/
 theorem lintegral_eq_lintegral_indicator_mul_lintegral_sub_const (i₀ : ι)
     {H : (ι → ℝ) → ℝ≥0∞} (hH : AEMeasurable H) :
     ∫⁻ x, H x =
@@ -85,11 +93,11 @@ theorem lintegral_eq_lintegral_indicator_mul_lintegral_sub_const (i₀ : ι)
     _ = ∫⁻ z : ι → ℝ, k (z i₀) * ∫⁻ u : ℝ, H fun i ↦ z i - u :=
         lintegral_congr fun z ↦ lintegral_const_mul' _ _ (hktop _)
 
-/-- **Decomposition of a weighted Lebesgue measure on `ι → ℝ` along the diagonal lines.** For an
-a.e. measurable density `d` and an integrand `G` that is a.e. measurable for
-`volume.withDensity d`, the lower integral of `G` against `volume.withDensity d` is the integral,
-against the indicator of `z i₀ ∈ [0, 1]`, of the integrals of `d * G` along the lines
-`u ↦ z - u·1` in the parameter `u`. -/
+/-- *Decomposition of a weighted Lebesgue measure on $`\iota \to \mathbb{R}` along the diagonal
+lines.* For an a.e. measurable density {lean}`d` and an integrand {lean}`G` that is a.e. measurable
+for {lean}`volume.withDensity d`, the lower integral of {lean}`G` against
+{lean}`volume.withDensity d` is the integral, against the indicator of $`z i_0 \in [0, 1]`, of the
+integrals of $`d \cdot G` along the lines $`u \mapsto z - u\cdot1` in the parameter $`u`. -/
 theorem lintegral_withDensity_eq_lintegral_indicator_mul_lintegral_sub_const (i₀ : ι)
     {d : (ι → ℝ) → ℝ≥0∞} (hd : AEMeasurable d) {G : (ι → ℝ) → ℝ≥0∞}
     (hG : AEMeasurable G (volume.withDensity d)) :

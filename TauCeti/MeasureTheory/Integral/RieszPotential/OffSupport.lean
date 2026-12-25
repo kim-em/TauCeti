@@ -9,22 +9,25 @@ public import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 public import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz potentials off the support of a measure
 
-If the Riesz potential of a measure `μ` is bounded by `M` on the support of `μ`, it is bounded by
-`2 ^ (n - α) * M` everywhere, where `n` is the dimension and `α ≤ n`. For `y₀` a point of the
-support nearest to `x`, every `y` in the support satisfies
-`‖y - y₀‖ ≤ 2 * ‖y - x‖`, and the kernel `r ↦ r ^ (α - n)` is antitone.
+If the Riesz potential of a measure $`\mu` is bounded by $`M` on the support of $`\mu`, it is
+bounded by $`2^{n - \alpha} \cdot M` everywhere, where $`n` is the dimension and $`\alpha \le n`.
+For $`y_0` a point of the support nearest to $`x`, every $`y` in the support satisfies
+$`\|y - y_0\| \le 2 \cdot \|y - x\|`, and the kernel $`r \mapsto r^{\alpha - n}` is antitone.
 
 ## Main declarations
 
-* `TauCeti.rieszPotential_le_two_pow_mul`: the bound off the support.
+* {forward}`TauCeti.rieszPotential_le_two_pow_mul`: the bound off the support.
 
 ## References
 
-* N. S. Landkof, *Foundations of Modern Potential Theory*, Chapter I, §3, Theorem 1.5, p. 66.
+* N. S. Landkof, _Foundations of Modern Potential Theory_, Chapter I, §3, Theorem 1.5, p. 66.
 -/
 
 public section
@@ -38,10 +41,10 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E]
 
-/-- **Bound off the support** (Landkof, Theorem 1.5, p. 66). If the Riesz potential of `μ` is at
-most `M` on the support of `μ`, it is at most `2 ^ (n - α) * M` everywhere, where
-`n = finrank ℝ E` and `α ≤ n`. The potential of a measure is `rieszPotential` with the constant
-function `1`. -/
+/-- *Bound off the support* (Landkof, Theorem 1.5, p. 66). If the Riesz potential of {lean}`μ` is at
+most {lean}`M` on the support of {lean}`μ`, it is at most $`2^{n - \alpha} \cdot M` everywhere,
+where $`n = \operatorname{finrank}(\mathbb{R}, E)` and $`\alpha \le n`. The potential of a measure
+is {name}`rieszPotential` with the constant function $`1`. -/
 theorem rieszPotential_le_two_pow_mul {α : ℝ} (hαn : α ≤ Module.finrank ℝ E) (μ : Measure E)
     {M : ℝ≥0∞} (hM : ∀ y ∈ μ.support, rieszPotential μ α (fun _ : E ↦ (1 : ℝ)) y ≤ M) (x : E) :
     rieszPotential μ α (fun _ : E ↦ (1 : ℝ)) x ≤ 2 ^ ((Module.finrank ℝ E : ℝ) - α) * M := by

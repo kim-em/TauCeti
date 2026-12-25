@@ -10,41 +10,47 @@ public import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Signed
 public import TauCeti.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 public import TauCeti.MeasureTheory.VectorMeasure.RegularSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Riesz representation of the dual of `C(X, 𝕜)`
+# The Riesz representation of the dual of $`C(X, \mathbb{k})`
 
-Let `X` be a compact Hausdorff space with its Borel σ-algebra and let `𝕜` be `ℝ` or `ℂ`. Every
-continuous linear functional `φ` on `C(X, 𝕜)` is integration against a unique scalar measure `μ`
-of regular variation, `φ f = ∫ f dμ`, and `‖φ‖ = |μ|(X)`. In other words, the integration map
-`M(X) → C(X, 𝕜)*` from the scalar measures of regular variation normed by total variation
-(`MeasureTheory.VectorMeasure.regularSubmodule`) is an isometric isomorphism. In particular `M(X)`
-is a Banach space.
+Let $`X` be a compact Hausdorff space with its Borel σ-algebra and let $`\mathbb{k}` be
+$`\mathbb{R}` or $`\mathbb{C}`. Every continuous linear functional $`\varphi` on $`C(X, \mathbb{k})`
+is integration against a unique scalar measure $`\mu` of regular variation,
+$`\varphi(f) = \int f \, d\mu`, and $`\|\varphi\| = |\mu|(X)`. In other words, the integration map
+$`M(X) \to C(X, \mathbb{k})^*` from the scalar measures of regular variation normed by total
+variation ({name}`MeasureTheory.VectorMeasure.regularSubmodule`) is an isometric isomorphism. In
+particular $`M(X)` is a Banach space.
 
 ## The argument
 
-The measure is built from the real and imaginary parts of `φ` on real-valued functions. A bounded
-functional on `C(X, ℝ)` is order bounded, so by the signed Riesz–Markov–Kakutani theorem it is the
-difference of the integrals against two finite regular measures. For the norm, the polar
-decomposition `μ = h • |μ|` with `‖h‖ = 1` almost everywhere gives `|μ|(X) = ∫ conj h dμ`, and
-`conj h` is approximated in `L¹(|μ|)` by continuous functions bounded by one.
+The measure is built from the real and imaginary parts of $`\varphi` on real-valued functions. A
+bounded functional on $`C(X, \mathbb{R})` is order bounded, so by the signed Riesz–Markov–Kakutani
+theorem it is the difference of the integrals against two finite regular measures. For the norm, the
+polar decomposition $`\mu = h \cdot |\mu|` with $`\|h\| = 1` almost everywhere gives
+$`|\mu|(X) = \int \operatorname{conj}(h) \, d\mu`, and $`\operatorname{conj}(h)` is approximated in
+$`L^1(|\mu|)` by continuous functions bounded by one.
 
 ## Main results
 
-* `MeasureTheory.VectorMeasure.norm_integralContinuousMap`: the functional `f ↦ ∫ f dμ` has norm
-  `|μ|(X)` when `|μ|` is weakly regular and `X` is compact and normal.
-* `StrongDual.exists_unique_vectorMeasure_regular`: every `φ ∈ C(X, 𝕜)*` is
-  `f ↦ ∫ f dμ` for a unique scalar measure `μ` of regular variation.
-* `MeasureTheory.VectorMeasure.regularSubmodule.norm_toDual`: the integration map
-  `M(X) → C(X, 𝕜)*` is isometric.
-* `MeasureTheory.VectorMeasure.regularSubmodule.dualEquiv`: the linear isometric equivalence
-  `M(X) ≃ₗᵢ[𝕜] C(X, 𝕜)*`.
-* `MeasureTheory.VectorMeasure.regularSubmodule.instCompleteSpace`: `M(X)` is complete.
+* {forward}`MeasureTheory.VectorMeasure.norm_integralContinuousMap`: the functional
+  $`f \mapsto \int f \, d\mu` has norm $`|\mu|(X)` when $`|\mu|` is weakly regular and $`X` is
+  compact and normal.
+* {forward}`StrongDual.exists_unique_vectorMeasure_regular`: every $`\varphi \in C(X, \mathbb{k})^*`
+  is $`f \mapsto \int f \, d\mu` for a unique scalar measure $`\mu` of regular variation.
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule.norm_toDual`: the integration map
+  $`M(X) \to C(X, \mathbb{k})^*` is isometric.
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule.dualEquiv`: the linear isometric
+  equivalence $`M(X) \simeq_{\ell i}[\mathbb{k}] C(X, \mathbb{k})^*`.
+* {forward}`MeasureTheory.VectorMeasure.regularSubmodule.instCompleteSpace`: $`M(X)` is complete.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), Theorem 6.19.
-* J. van Neerven, *Functional Analysis*, Cambridge University Press (2022), Theorem 4.2.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), Theorem 6.19.
+* J. van Neerven, _Functional Analysis_, Cambridge University Press (2022), Theorem 4.2.
 -/
 
 public section
@@ -64,8 +70,8 @@ section Norm
 
 variable [NormalSpace X]
 
-/-- On a compact normal space, the functional `f ↦ ∫ f dμ` of a scalar measure `μ` with weakly
-regular variation has norm `|μ|(X)`. -/
+/-- On a compact normal space, the functional $`f \mapsto \int f \, d\mu` of a scalar measure
+{lean}`μ` with weakly regular variation has norm $`|\mu|(X)`. -/
 theorem norm_integralContinuousMap (μ : VectorMeasure X 𝕜) [μ.variation.WeaklyRegular] :
     ‖μ.integralContinuousMap‖ = μ.variation.real univ := by
   refine le_antisymm (norm_integralContinuousMap_le μ) (le_of_forall_pos_le_add fun ε hε ↦ ?_)
@@ -123,7 +129,7 @@ section Existence
 
 variable [T2Space X]
 
-/-- A continuous linear functional on `C(X, ℝ)` is integration against a signed measure of
+/-- A continuous linear functional on $`C(X, \mathbb{R})` is integration against a signed measure of
 regular variation. -/
 private theorem exists_signedMeasure_regular_integral_eq (Λ : StrongDual ℝ C(X, ℝ)) :
     ∃ σ : SignedMeasure X, σ.variation.Regular ∧
@@ -151,8 +157,8 @@ private theorem exists_signedMeasure_regular_integral_eq (Λ : StrongDual ℝ C(
   simpa [Λc, ← CompactlySupportedContinuousMap.continuousMapEquiv_symm_apply] using
     (hΛμν (CompactlySupportedContinuousMap.continuousMapEquiv g)).symm
 
-/-- On a compact Hausdorff space, every continuous linear functional on `C(X, 𝕜)` is integration
-against a scalar measure of regular variation. -/
+/-- On a compact Hausdorff space, every continuous linear functional on $`C(X, \mathbb{k})` is
+integration against a scalar measure of regular variation. -/
 private theorem exists_regular_integral_eq (φ : StrongDual 𝕜 C(X, 𝕜)) :
     ∃ μ : VectorMeasure X 𝕜, μ.variation.Regular ∧
       ∀ f : C(X, 𝕜), ∫ᵛ x, f x ∂[mul ℝ 𝕜; μ] = φ f := by
@@ -197,10 +203,10 @@ open MeasureTheory VectorMeasure
 variable {X 𝕜 : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X] [MeasurableSpace X]
   [BorelSpace X] [RCLike 𝕜]
 
-/-- **Riesz representation theorem** for `C(X, 𝕜)*`. On a compact Hausdorff space, every
-continuous linear functional on `C(X, 𝕜)` is integration against a unique scalar measure of
-regular variation. Its norm is the total variation of that measure
-(`MeasureTheory.VectorMeasure.norm_integralContinuousMap`). -/
+/-- *Riesz representation theorem* for $`C(X, \mathbb{k})^*`. On a compact Hausdorff space, every
+continuous linear functional on $`C(X, \mathbb{k})` is integration against a unique scalar measure
+of regular variation. Its norm is the total variation of that measure
+({name}`MeasureTheory.VectorMeasure.norm_integralContinuousMap`). -/
 theorem exists_unique_vectorMeasure_regular (φ : StrongDual 𝕜 C(X, 𝕜)) :
     ∃! μ : VectorMeasure X 𝕜, μ.variation.Regular ∧
       ∀ f : C(X, 𝕜), ∫ᵛ x, f x ∂[mul ℝ 𝕜; μ] = φ f := by
@@ -219,8 +225,8 @@ section Isometry
 
 variable [R1Space X]
 
-/-- The integration map `M(X) → C(X, 𝕜)*` preserves norms: the functional of a scalar measure of
-regular variation has norm its total variation. -/
+/-- The integration map $`M(X) \to C(X, \mathbb{k})^*` preserves norms: the functional of a scalar
+measure of regular variation has norm its total variation. -/
 @[simp]
 theorem norm_toDual (μ : regularSubmodule X 𝕜) : ‖toDual X 𝕜 μ‖ = ‖μ‖ := by
   rw [toDual_eq_integralContinuousMap, norm_def, norm_integralContinuousMap]
@@ -229,16 +235,16 @@ end Isometry
 
 variable [T2Space X]
 
-/-- Every continuous linear functional on `C(X, 𝕜)` is the functional of a scalar measure of
-regular variation. -/
+/-- Every continuous linear functional on $`C(X, \mathbb{k})` is the functional of a scalar measure
+of regular variation. -/
 theorem toDual_surjective : Function.Surjective (toDual X 𝕜) := fun φ ↦ by
   obtain ⟨μ, ⟨hμ, hφ⟩, -⟩ := StrongDual.exists_unique_vectorMeasure_regular φ
   exact ⟨⟨μ, mem_regularSubmodule.2 hμ⟩, ContinuousLinearMap.ext fun f ↦ by simpa using hφ f⟩
 
 variable (X 𝕜) in
-/-- **Riesz representation theorem.** On a compact Hausdorff space, integration is a linear
+/-- *Riesz representation theorem.* On a compact Hausdorff space, integration is a linear
 isometric equivalence between the scalar measures of regular variation, normed by total variation,
-and the dual of `C(X, 𝕜)`. -/
+and the dual of $`C(X, \mathbb{k})`. -/
 def dualEquiv : regularSubmodule X 𝕜 ≃ₗᵢ[𝕜] StrongDual 𝕜 C(X, 𝕜) :=
   LinearIsometryEquiv.ofSurjective
     { toLinearMap := (toDual X 𝕜).toLinearMap
@@ -250,28 +256,28 @@ def dualEquiv : regularSubmodule X 𝕜 ≃ₗᵢ[𝕜] StrongDual 𝕜 C(X, �
 theorem dualEquiv_apply (μ : regularSubmodule X 𝕜) : dualEquiv X 𝕜 μ = toDual X 𝕜 μ :=
   (rfl)
 
-/-- The measure representing a functional `φ` on `C(X, 𝕜)` has `φ` as its integration
-functional. -/
+/-- The measure representing a functional {lean}`φ` on $`C(X, \mathbb{k})` has {lean}`φ` as its
+integration functional. -/
 @[simp]
 theorem toDual_dualEquiv_symm_apply (φ : StrongDual 𝕜 C(X, 𝕜)) :
     toDual X 𝕜 ((dualEquiv X 𝕜).symm φ) = φ :=
   (dualEquiv X 𝕜).apply_symm_apply φ
 
-/-- The measure representing a functional `φ` on `C(X, 𝕜)` integrates each continuous function
-`f` to `φ f`. -/
+/-- The measure representing a functional {lean}`φ` on $`C(X, \mathbb{k})` integrates each
+continuous function {lean}`f` to {lean}`φ f`. -/
 @[simp]
 theorem integral_dualEquiv_symm (φ : StrongDual 𝕜 C(X, 𝕜)) (f : C(X, 𝕜)) :
     ∫ᵛ x, f x ∂[mul ℝ 𝕜; ((dualEquiv X 𝕜).symm φ : VectorMeasure X 𝕜)] = φ f := by
   rw [← toDual_apply, toDual_dualEquiv_symm_apply]
 
-/-- The measure representing evaluation at `x` is the Dirac measure `δₓ`. -/
+/-- The measure representing evaluation at {lean}`x` is the Dirac measure $`\delta_x`. -/
 @[simp]
 theorem dualEquiv_symm_evalCLM (x : X) :
     (dualEquiv X 𝕜).symm (ContinuousMap.evalCLM 𝕜 x) = dirac x :=
   (dualEquiv X 𝕜).symm_apply_eq.2 (toDual_dirac x).symm
 
 /-- The scalar measures of regular variation on a compact Hausdorff space form a Banach space for
-the total-variation norm, being isometric to the dual of `C(X, 𝕜)`. -/
+the total-variation norm, being isometric to the dual of $`C(X, \mathbb{k})`. -/
 instance instCompleteSpace : CompleteSpace (regularSubmodule X 𝕜) :=
   (dualEquiv X 𝕜).toIsometryEquiv.completeSpace
 

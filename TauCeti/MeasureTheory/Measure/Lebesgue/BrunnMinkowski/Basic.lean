@@ -11,6 +11,9 @@ import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Algebra.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brunn–Minkowski in finite-dimensional Euclidean spaces
@@ -20,12 +23,13 @@ by the sum of the dimension roots of the input volumes. Only the second set is r
 Lebesgue-measurable: the first set and the sum have their outer volumes. Nonemptiness is
 retained even when an input has zero volume.
 
-For two Lebesgue-measurable sets the multiplicative form follows from Prékopa–Leindler applied
-to indicators. For an arbitrary set `A` and a compact set `K`, outer regularity gives an open set
-`U ⊇ (1 - θ) • A + θ • K` of almost minimal volume; the open set of points `x` with
-`(1 - θ) • x + θ • K ⊆ U` contains `A`, so the measurable case applies to it. Inner regularity
-of a measurable subset with the same volume then extends this to a Lebesgue-measurable second set,
-as in the one-dimensional `TauCeti.Real.volume_add_volume_le_of_nullMeasurableSet`.
+For two Lebesgue-measurable sets the multiplicative form follows from Prékopa–Leindler applied to
+indicators. For an arbitrary set $`A` and a compact set $`K`, outer regularity gives an open set
+$`U \supseteq (1 - \theta) \cdot A + \theta \cdot K` of almost minimal volume; the open set of
+points $`x` with $`(1 - \theta) \cdot x + \theta \cdot K \subseteq U` contains $`A`, so the
+measurable case applies to it. Inner regularity of a measurable subset with the same volume then
+extends this to a Lebesgue-measurable second set, as in the one-dimensional
+{name (scope := "TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Real")}`TauCeti.Real.volume_add_volume_le_of_nullMeasurableSet`.
 
 The multiplicative formulation bounds the volume of a convex combination by a weighted
 geometric mean of volumes. The additive formulation bounds its dimension root by a
@@ -33,16 +37,17 @@ weighted sum of dimension roots, for arbitrary nonnegative coefficients. Real-va
 versions assume finite outer volume of the weighted sum. These inequalities support
 convex isoperimetric estimates and concavity of outer parallel volumes.
 
-If the `r`-neighbourhood of a set `G` lies in a set `F` of finite volume, Brunn–Minkowski
-bounds the volume of `F \ G` from below by `n |G|^(1 - 1/n) ω_n^(1/n) r`, where
-`ω_n = volume (ball 0 1)` (`TauCeti.finrank_mul_rpow_pow_mul_le_volume_real_sub`). This is the
-shell estimate behind the isoperimetric inequality. The isoperimetric constant
-`n^n ω_n |s|^(n-1)` is the `n`-th power of `n ω_n^(1/n) |s|^(1 - 1/n)`
-(`TauCeti.finrank_pow_mul_volume_ball_mul_volume_pow_eq_ofReal`).
+If the $`r`-neighbourhood of a set $`G` lies in a set $`F` of finite volume, Brunn–Minkowski bounds
+the volume of $`F \setminus G` from below by $`n |G|^{1 - 1/n} \omega_n^{1/n} r`, where
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))`
+({forward}`TauCeti.finrank_mul_rpow_pow_mul_le_volume_real_sub`). This is the shell estimate behind
+the isoperimetric inequality. The isoperimetric constant $`n^n \omega_n |s|^{n-1}` is the $`n`-th
+power of $`n \omega_n^{1/n} |s|^{1 - 1/n}`
+({forward}`TauCeti.finrank_pow_mul_volume_ball_mul_volume_pow_eq_ofReal`).
 
 ## References
 
-* R. J. Gardner, *The Brunn–Minkowski inequality*, Bull. Amer. Math. Soc. **39** (2002),
+* R. J. Gardner, _The Brunn–Minkowski inequality_, Bull. Amer. Math. Soc. *39* (2002),
   355–405, for the deduction from Prékopa–Leindler by indicators and rescaling.
 -/
 
@@ -85,9 +90,9 @@ private theorem volume_rpow_mul_volume_rpow_le_of_nullMeasurableSet {A B : Set E
     lintegral_indicator_const hS, one_mul, measure_congr hKv, measure_congr hLv,
     S, measure_toMeasurable] using key
 
-/-- The multiplicative Brunn–Minkowski inequality for an arbitrary set `A` and a
-Lebesgue-measurable set `B`, with outer volume for `A` and for the weighted sum. The weight is
-strictly between zero and one; input volumes may be zero or infinite. -/
+/-- The multiplicative Brunn–Minkowski inequality for an arbitrary set {lean}`A` and a
+Lebesgue-measurable set {lean}`B`, with outer volume for {lean}`A` and for the weighted sum. The
+weight is strictly between zero and one; input volumes may be zero or infinite. -/
 theorem volume_rpow_mul_volume_rpow_le {A B : Set E} (hB : NullMeasurableSet B volume)
     {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1) :
     volume A ^ (1 - θ) * volume B ^ θ ≤ volume ((1 - θ) • A + θ • B) := by
@@ -148,10 +153,10 @@ private theorem volume_pow_add_root_le {A B : Set E} (hB : NullMeasurableSet B v
     hleft, hright, one_smul, one_smul] at key
   exact key
 
-/-- Weighted **Brunn–Minkowski inequality** with arbitrary nonnegative coefficients, for a
-nonempty set `A` with its outer volume and a nonempty Lebesgue-measurable set `B`. It includes
-the convex-combination weights `1 - θ, θ` for every `θ ∈ [0,1]`. Zero coefficients
-and infinite input volumes use extended multiplication `0 * ∞ = 0`. -/
+/-- Weighted *Brunn–Minkowski inequality* with arbitrary nonnegative coefficients, for a nonempty
+set {lean}`A` with its outer volume and a nonempty Lebesgue-measurable set {lean}`B`. It includes
+the convex-combination weights $`1 - \theta, \theta` for every $`\theta \in [0,1]`. Zero
+coefficients and infinite input volumes use extended multiplication $`0 \cdot \infty = 0`. -/
 theorem mul_volume_rpow_add_mul_volume_rpow_le {A B : Set E}
     (hn : Module.finrank ℝ E ≠ 0) (hAn : A.Nonempty) (hBn : B.Nonempty)
     (hB : NullMeasurableSet B volume) {c d : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d) :
@@ -205,9 +210,9 @@ theorem mul_volume_rpow_add_mul_volume_rpow_le {A B : Set E}
   simpa only [a, b, ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg hp.le,
     ENNReal.ofReal_toReal hAfin, ENNReal.ofReal_toReal hBfin] using key
 
-/-- **Brunn–Minkowski inequality** for a nonempty set `A` and a nonempty Lebesgue-measurable set
-`B` in a positive-dimensional real inner product space. The set `A` and the sum have their outer
-volumes and need not be measurable or have finite volume. -/
+/-- *Brunn–Minkowski inequality* for a nonempty set {lean}`A` and a nonempty Lebesgue-measurable set
+{lean}`B` in a positive-dimensional real inner product space. The set {lean}`A` and the sum have
+their outer volumes and need not be measurable or have finite volume. -/
 theorem volume_rpow_add_volume_rpow_le {A B : Set E}
     (hn : Module.finrank ℝ E ≠ 0) (hAn : A.Nonempty) (hBn : B.Nonempty)
     (hB : NullMeasurableSet B volume) :
@@ -218,8 +223,8 @@ theorem volume_rpow_add_volume_rpow_le {A B : Set E}
     mul_volume_rpow_add_mul_volume_rpow_le hn hAn hBn hB
       (c := 1) (d := 1) zero_le_one zero_le_one
 
-/-- Real-valued weighted **Brunn–Minkowski inequality**, for a nonempty set `A` and a nonempty
-Lebesgue-measurable set `B`. Only the weighted sum is required to have finite outer volume: an
+/-- Real-valued weighted *Brunn–Minkowski inequality*, for a nonempty set {lean}`A` and a nonempty
+Lebesgue-measurable set {lean}`B`. Only the weighted sum is required to have finite outer volume: an
 input with zero coefficient may have infinite volume. -/
 theorem mul_volume_real_rpow_add_mul_volume_real_rpow_le {A B : Set E}
     (hn : Module.finrank ℝ E ≠ 0) (hAn : A.Nonempty) (hBn : B.Nonempty)
@@ -237,8 +242,8 @@ theorem mul_volume_real_rpow_add_mul_volume_real_rpow_le {A B : Set E}
     ENNReal.toReal_ofReal hc, ENNReal.toReal_ofReal hd, ← ENNReal.toReal_rpow,
     measureReal_def] using ENNReal.toReal_mono hsum h
 
-/-- Real-valued **Brunn–Minkowski inequality**, for a nonempty set `A` and a nonempty
-Lebesgue-measurable set `B`. The sum's outer volume must be finite; this implies finiteness of
+/-- Real-valued *Brunn–Minkowski inequality*, for a nonempty set {lean}`A` and a nonempty
+Lebesgue-measurable set {lean}`B`. The sum's outer volume must be finite; this implies finiteness of
 both input volumes. -/
 theorem volume_real_rpow_add_volume_real_rpow_le {A B : Set E}
     (hn : Module.finrank ℝ E ≠ 0) (hAn : A.Nonempty) (hBn : B.Nonempty)
@@ -254,9 +259,11 @@ section Shell
 
 open Metric Module
 
-/-- **Brunn–Minkowski for a shell.** If the `r`-neighbourhood `G + ball 0 r` of a nonempty
-set `G`, with its outer volume, lies in a set `F` of finite volume, then in dimension `n ≥ 1`
-`volume F - volume G ≥ n (volume G ^ (1 / n)) ^ (n - 1) r ω_n ^ (1 / n)`. -/
+/-- *Brunn–Minkowski for a shell.* If the {lean}`r`-neighbourhood {lean}`G + ball 0 r` of a nonempty
+set {lean}`G`, with its outer volume, lies in a set {lean}`F` of finite volume, then in dimension
+$`n \ge 1`
+$`\operatorname{volume}(F) - \operatorname{volume}(G) \ge n (\operatorname{volume}(G)^{1 / n})^{n - 1} r \omega_n^{1 / n}`.
+-/
 theorem finrank_mul_rpow_pow_mul_le_volume_real_sub (hn : finrank ℝ E ≠ 0) {G F : Set E}
     (hG0 : G.Nonempty) (hF : volume F ≠ ∞) {r : ℝ} (hr : 0 < r)
     (hsub : G + ball (0 : E) r ⊆ F) :
@@ -283,8 +290,9 @@ theorem finrank_mul_rpow_pow_mul_le_volume_real_sub (hn : finrank ℝ E ≠ 0) {
   have han : a ^ n = volume.real G := Real.rpow_inv_natCast_pow measureReal_nonneg hn
   linarith
 
-/-- The isoperimetric bound `n^n ω_n |s|^(n-1)` for a set `s` of finite volume is the `n`-th
-power of the real quantity `n ω_n^(1/n) |s|^(1 - 1/n)`, read in `ℝ≥0∞`. -/
+/-- The isoperimetric bound $`n^n \omega_n |s|^{n-1}` for a set {lean}`s` of finite volume is the
+$`n`-th power of the real quantity $`n \omega_n^{1/n} |s|^{1 - 1/n}`, read in
+$`\mathbb{R}\ge0\infty`. -/
 theorem finrank_pow_mul_volume_ball_mul_volume_pow_eq_ofReal {s : Set E}
     (hs : volume s ≠ ∞) (hn : finrank ℝ E ≠ 0) :
     (finrank ℝ E : ℝ≥0∞) ^ finrank ℝ E * volume (ball (0 : E) 1) * volume s ^ (finrank ℝ E - 1) =

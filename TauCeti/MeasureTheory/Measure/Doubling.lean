@@ -10,31 +10,37 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import TauCeti.MeasureTheory.Covering.Vitali
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubling measures
 
-A measure `μ` on a pseudometric space is **doubling** with constant `D` (`TauCeti.IsDoubling`) if
-`μ(B(x, 2r)) ≤ D μ(B(x, r))` for every open ball. Together with local finiteness and positivity on
-open sets, this is the defining property of a space of homogeneous type.
+A measure $`\mu` on a pseudometric space is *doubling* with constant $`D`
+({forward}`TauCeti.IsDoubling`) if $`\mu(B(x, 2r)) \le D \mu(B(x, r))` for every open ball. Together
+with local finiteness and positivity on open sets, this is the defining property of a space of
+homogeneous type.
 
 ## Main results
 
-* `TauCeti.IsDoubling.measure_ball_two_pow_mul_le`: `μ(B(x, 2ᵏ r)) ≤ Dᵏ μ(B(x, r))`.
-* `TauCeti.IsDoubling.measure_ball_ne_top`: a locally finite doubling measure is finite on balls.
-* `TauCeti.isUnifLocDoublingMeasure_of_isDoubling`: a doubling measure is uniformly locally
-  doubling in Mathlib's sense (`IsUnifLocDoublingMeasure`).
-* `TauCeti.secondCountableTopology_of_isDoubling`: a space of homogeneous type is second
-  countable, by `TauCeti.secondCountableTopology_of_measure_ball_ne_top`.
-* `TauCeti.measure_univ_lt_top_iff_isBounded`: on a space of homogeneous type, `μ(X) < ∞` exactly
-  when `X` is bounded. If `X` is unbounded, a point `y` far from `x` has a ball `B(y, d(x, y)/2)`
-  outside `B(x, R)` whose measure is at least `D⁻² μ(B(x, 1))`.
+* {forward}`TauCeti.IsDoubling.measure_ball_two_pow_mul_le`:
+  $`\mu(B(x, 2^k r)) \le D^k \mu(B(x, r))`.
+* {forward}`TauCeti.IsDoubling.measure_ball_ne_top`: a locally finite doubling measure is finite on
+  balls.
+* {forward}`TauCeti.isUnifLocDoublingMeasure_of_isDoubling`: a doubling measure is uniformly locally
+  doubling in Mathlib's sense ({name}`IsUnifLocDoublingMeasure`).
+* {forward}`TauCeti.secondCountableTopology_of_isDoubling`: a space of homogeneous type is second
+  countable, by {name}`TauCeti.secondCountableTopology_of_measure_ball_ne_top`.
+* {forward}`TauCeti.measure_univ_lt_top_iff_isBounded`: on a space of homogeneous type,
+  $`\mu(X) < \infty` exactly when $`X` is bounded. If $`X` is unbounded, a point $`y` far from $`x`
+  has a ball $`B(y, d(x, y)/2)` outside $`B(x, R)` whose measure is at least $`D^{-2} \mu(B(x, 1))`.
 
 ## References
 
 * R. R. Coifman and G. Weiss, *Analyse harmonique non-commutative sur certains espaces
   homogènes*, Lecture Notes in Math. 242, Springer, 1971, Chapter III.
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Springer GTM 250, 2014, §1.4.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Springer GTM 250, 2014, §1.4.
 -/
 
 public section
@@ -46,19 +52,19 @@ open scoped ENNReal NNReal Topology
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X} {D : ℝ≥0}
 
-/-- A measure `μ` is **doubling** with constant `D` if `μ(B(x, 2r)) ≤ D μ(B(x, r))` for every open
-ball `B(x, r)`. -/
+/-- A measure {lean}`μ` is *doubling* with constant {lean}`D` if $`\mu(B(x, 2r)) \le D \mu(B(x, r))`
+for every open ball $`B(x, r)`. -/
 def IsDoubling (μ : Measure X) (D : ℝ≥0) : Prop :=
   ∀ (x : X) (r : ℝ), μ (ball x (2 * r)) ≤ D * μ (ball x r)
 
-/-- The defining property of `TauCeti.IsDoubling`. -/
+/-- The defining property of {name}`TauCeti.IsDoubling`. -/
 theorem isDoubling_iff :
     IsDoubling μ D ↔ ∀ (x : X) (r : ℝ), μ (ball x (2 * r)) ≤ D * μ (ball x r) :=
   Iff.rfl
 
 namespace IsDoubling
 
-/-- The doubling inequality `μ(B(x, 2r)) ≤ D μ(B(x, r))`. -/
+/-- The doubling inequality $`\mu(B(x, 2r)) \le D \mu(B(x, r))`. -/
 theorem measure_ball_two_mul_le (hD : IsDoubling μ D) (x : X) (r : ℝ) :
     μ (ball x (2 * r)) ≤ D * μ (ball x r) :=
   hD x r
@@ -67,7 +73,7 @@ theorem measure_ball_two_mul_le (hD : IsDoubling μ D) (x : X) (r : ℝ) :
 theorem mono (hD : IsDoubling μ D) {D' : ℝ≥0} (h : D ≤ D') : IsDoubling μ D' := fun x r ↦
   (hD x r).trans (by gcongr)
 
-/-- Iterated doubling: `μ(B(x, 2ᵏ r)) ≤ Dᵏ μ(B(x, r))`. -/
+/-- Iterated doubling: $`\mu(B(x, 2^k r)) \le D^k \mu(B(x, r))`. -/
 theorem measure_ball_two_pow_mul_le (hD : IsDoubling μ D) (x : X) (r : ℝ) (k : ℕ) :
     μ (ball x (2 ^ k * r)) ≤ D ^ k * μ (ball x r) := by
   induction k with
@@ -91,8 +97,8 @@ theorem measure_ball_ne_top [IsLocallyFiniteMeasure μ] (hD : IsDoubling μ D) (
 
 end IsDoubling
 
-/-- **Local doubling.** A doubling measure is uniformly locally doubling
-(`IsUnifLocDoublingMeasure`). -/
+/-- *Local doubling.* A doubling measure is uniformly locally doubling
+({name}`IsUnifLocDoublingMeasure`). -/
 theorem isUnifLocDoublingMeasure_of_isDoubling (hD : IsDoubling μ D) :
     IsUnifLocDoublingMeasure μ := by
   refine ⟨⟨D ^ 2, eventually_nhdsWithin_of_forall fun ε (hε : 0 < ε) x ↦ ?_⟩⟩
@@ -102,13 +108,13 @@ theorem isUnifLocDoublingMeasure_of_isDoubling (hD : IsDoubling μ D) :
         simpa using hD.measure_ball_two_pow_mul_le x ε 2
     _ ≤ D ^ 2 * μ (closedBall x ε) := by gcongr; exact ball_subset_closedBall
 
-/-- **Separability.** A space of homogeneous type is second countable. -/
+/-- *Separability.* A space of homogeneous type is second countable. -/
 theorem secondCountableTopology_of_isDoubling [OpensMeasurableSpace X] (hD : IsDoubling μ D)
     [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] : SecondCountableTopology X :=
   secondCountableTopology_of_measure_ball_ne_top (μ := μ) hD.measure_ball_ne_top
 
-/-- **Bounded and unbounded spaces.** On a space of homogeneous type, `μ(X) < ∞` exactly when `X`
-is bounded. -/
+/-- *Bounded and unbounded spaces.* On a space of homogeneous type, $`\mu(X) < \infty` exactly when
+{lean}`X` is bounded. -/
 theorem measure_univ_lt_top_iff_isBounded [OpensMeasurableSpace X] (hD : IsDoubling μ D)
     [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] :
     μ univ < ⊤ ↔ Bornology.IsBounded (univ : Set X) := by

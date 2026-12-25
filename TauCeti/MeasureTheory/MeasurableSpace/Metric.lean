@@ -14,6 +14,9 @@ public import TauCeti.Topology.MetricSpace.SeparatedBalls
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Algebra.BigOperators.Group.Finset.Indicator
 import TauCeti.Topology.UniformSpace.UniformEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable discretization of pseudometric spaces
@@ -27,23 +30,26 @@ constant in the first variable.
 
 ## Main statements
 
-* `TauCeti.exists_measurable_edist_eq_infEDist` — a nonempty finite set carries a measurable
-  nearest-point projection, sending every point to a point of the set at minimal distance.
-* `TauCeti.exists_measurable_dist_lt` — a totally bounded pseudometric space admits a measurable map
-  to a finite type whose indexed approximation point is uniformly close to every point.
-* `TotallyBounded.exists_measurable_dist_lt` — a measurable totally bounded set is the union of
-  finitely many measurable cells of small diameter, labelled by a measurable map that gives its
-  complement a label of its own.
-* `TotallyBounded.exists_measurable_partition_ball` — a measurable totally bounded set is the
-  disjoint union of finitely many measurable pieces, each inside a small ball centred in the set.
-* `IsCompact.exists_enorm_sub_sum_indicator_le` — a function continuous on a product of compact
-  sets and zero outside it is uniformly close to a function that is piecewise constant in the
-  first variable on a finite measurable partition, with values the slices at the centres.
-* `TauCeti.measurable_ballIndex` — for points `θ i` with pairwise disjoint balls of radius `s`,
-  the index of the ball containing a point is measurable, for an arbitrary index type.
-* `TauCeti.measurable_nearestIndex` — for finitely many points `θ i` indexed by a nonempty linear
-  order, the least index of a nearest point (`TauCeti.nearestIndex`, in
-  `TauCeti.Topology.MetricSpace.NearestIndex`) is measurable.
+* {forward}`TauCeti.exists_measurable_edist_eq_infEDist` — a nonempty finite set carries a
+  measurable nearest-point projection, sending every point to a point of the set at minimal
+  distance.
+* {forward}`TauCeti.exists_measurable_dist_lt` — a totally bounded pseudometric space admits a
+  measurable map to a finite type whose indexed approximation point is uniformly close to every
+  point.
+* {forward}`TotallyBounded.exists_measurable_dist_lt` — a measurable totally bounded set is the
+  union of finitely many measurable cells of small diameter, labelled by a measurable map that gives
+  its complement a label of its own.
+* {forward}`TotallyBounded.exists_measurable_partition_ball` — a measurable totally bounded set is
+  the disjoint union of finitely many measurable pieces, each inside a small ball centred in the
+  set.
+* {forward}`IsCompact.exists_enorm_sub_sum_indicator_le` — a function continuous on a product of
+  compact sets and zero outside it is uniformly close to a function that is piecewise constant in
+  the first variable on a finite measurable partition, with values the slices at the centres.
+* {forward}`TauCeti.measurable_ballIndex` — for points $`\theta i` with pairwise disjoint balls of
+  radius $`s`, the index of the ball containing a point is measurable, for an arbitrary index type.
+* {forward}`TauCeti.measurable_nearestIndex` — for finitely many points $`\theta i` indexed by a
+  nonempty linear order, the least index of a nearest point ({name}`TauCeti.nearestIndex`, in
+  {module}`TauCeti.Topology.MetricSpace.NearestIndex`) is measurable.
 -/
 
 public section
@@ -57,9 +63,10 @@ namespace TauCeti
 
 universe u
 
-/-- **A measurable nearest-point projection onto a finite set.** In a pseudo-extended-metric space
-whose open sets are measurable, every nonempty finite set `s` is the target of a measurable map
-`T` that sends each point `x` to a point of `s` nearest to it: `edist x (T x) = infEDist x s`. -/
+/-- *A measurable nearest-point projection onto a finite set.* In a pseudo-extended-metric space
+whose open sets are measurable, every nonempty finite set {lean}`s` is the target of a measurable
+map $`T` that sends each point $`x` to a point of {lean}`s` nearest to it:
+$`\operatorname{edist}(x, T(x)) = \operatorname{infEDist}(x, s)`. -/
 theorem exists_measurable_edist_eq_infEDist {X : Type u} [PseudoEMetricSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {s : Finset X} (hs : s.Nonempty) :
     ∃ T : X → X, Measurable T ∧ (∀ x, T x ∈ s) ∧ ∀ x, edist x (T x) = infEDist x s := by
@@ -107,10 +114,11 @@ theorem exists_measurable_dist_lt (X : Type u) [PseudoMetricSpace X] [Measurable
   rw [← edist_lt_ofReal, edist_comm]
   exact hle.trans_lt (by simpa [hv, edist_comm, edist_lt_ofReal] using hi)
 
-/-- **A measurable partition of a totally bounded set into small cells.** In a pseudometric space
-whose open sets are measurable, a measurable totally bounded set `s` admits, for every `δ > 0`, a
-measurable map `q : X → Fin (n + 1)` that gives the complement of `s` the label `Fin.last n` and
-gives two points of `s` the same label only when they are at distance less than `δ`. -/
+/-- *A measurable partition of a totally bounded set into small cells.* In a pseudometric space
+whose open sets are measurable, a measurable totally bounded set {lean}`s` admits, for every
+$`\delta > 0`, a measurable map {forward_lean}`(q : X → Fin (n + 1))` that gives the complement of
+{lean}`s` the label {forward_lean}`Fin.last n` and gives two points of {lean}`s` the same label only
+when they are at distance less than {lean}`δ`. -/
 theorem _root_.TotallyBounded.exists_measurable_dist_lt {X : Type u} [PseudoMetricSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {s : Set X} (hs : TotallyBounded s)
     (hsm : MeasurableSet s) {δ : ℝ} (hδ : 0 < δ) :
@@ -131,10 +139,10 @@ theorem _root_.TotallyBounded.exists_measurable_dist_lt {X : Type u} [PseudoMetr
     rw [Subtype.dist_eq] at hx' hy'
     linarith [dist_triangle_right x y (v (r ⟨y, hy⟩) : X)]
 
-/-- **A measurable partition of a totally bounded set into pieces of small balls.** In a
-pseudometric space whose open sets are measurable, a measurable totally bounded set `s` is, for
-every `δ > 0`, the union of finitely many pairwise disjoint measurable pieces
-`P i ⊆ s ∩ ball (c i) δ` with centres `c i ∈ s`. -/
+/-- *A measurable partition of a totally bounded set into pieces of small balls.* In a pseudometric
+space whose open sets are measurable, a measurable totally bounded set {lean}`s` is, for every
+$`\delta > 0`, the union of finitely many pairwise disjoint measurable pieces
+$`P(i) \subseteq s \cap \operatorname{ball}(c(i), \delta)` with centres $`c i \in s`. -/
 theorem _root_.TotallyBounded.exists_measurable_partition_ball {X : Type u} [PseudoMetricSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {s : Set X} (hs : TotallyBounded s)
     (hsm : MeasurableSet s) {δ : ℝ} (hδ : 0 < δ) :
@@ -156,11 +164,11 @@ theorem _root_.TotallyBounded.exists_measurable_partition_ball {X : Type u} [Pse
     obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (hcover hx)
     exact mem_iUnion.2 ⟨e ⟨y, hy⟩, hx, by simpa [c] using hxy⟩
 
-/-- **Uniform approximation by functions piecewise constant in the first variable.** A function
-`K` continuous on a product `s ×ˢ t` of compact sets and zero outside it is within `ε` of a
-function that is piecewise constant in the first variable on a finite measurable partition of
-`s`, equal on the piece `P i` to the slice `K (c i)` at a point `c i ∈ s`: the difference is at
-most `ε` on `s ×ˢ t` and vanishes outside it. -/
+/-- *Uniform approximation by functions piecewise constant in the first variable.* A function
+{lean}`K` continuous on a product {lean}`s ×ˢ t` of compact sets and zero outside it is within
+{lean}`ε` of a function that is piecewise constant in the first variable on a finite measurable
+partition of {lean}`s`, equal on the piece $`P(i)` to the slice $`K(c(i))` at a point $`c i \in s`:
+the difference is at most {lean}`ε` on {lean}`s ×ˢ t` and vanishes outside it. -/
 theorem _root_.IsCompact.exists_enorm_sub_sum_indicator_le {α β E : Type*} [MetricSpace α]
     [MeasurableSpace α] [OpensMeasurableSpace α] [PseudoMetricSpace β]
     [SeminormedAddCommGroup E] {K : α → β → E} {s : Set α} {t : Set β} (hs : IsCompact s)
@@ -191,9 +199,9 @@ theorem _root_.IsCompact.exists_enorm_sub_sum_indicator_le {α β E : Type*} [Me
       hK0 x y fun h ↦ hx h.1]
 
 open Function in
-/-- When the balls of radius `s` around the `θ i` are pairwise disjoint, `ballIndex θ s i₀` is
-measurable, for every σ-algebra on the index set and with no countability assumption: every
-preimage is the union of an open set and a closed set. -/
+/-- When the balls of radius {lean}`s` around the $`\theta i` are pairwise disjoint,
+{lean}`ballIndex θ s i₀` is measurable, for every σ-algebra on the index set and with no
+countability assumption: every preimage is the union of an open set and a closed set. -/
 @[fun_prop]
 theorem measurable_ballIndex {ι Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y]
     [OpensMeasurableSpace Y] [MeasurableSpace ι] {θ : ι → Y} {s : ℝ}
@@ -208,8 +216,9 @@ section NearestIndex
 
 variable {ι Y : Type*} [PseudoMetricSpace Y] [Fintype ι] [Nonempty ι] [LinearOrder ι]
 
-/-- `nearestIndex θ` is measurable, for every σ-algebra on the index set: each fibre is a finite
-Boolean combination of the closed sets `{y | dist y (θ j) ≤ dist y (θ k)}`. -/
+/-- {lean}`nearestIndex θ` is measurable, for every σ-algebra on the index set: each fibre is a
+finite Boolean combination of the closed sets
+$`\{y \mid \operatorname{dist}(y, \theta(j)) \le \operatorname{dist}(y, \theta(k))\}`. -/
 @[fun_prop]
 theorem measurable_nearestIndex [MeasurableSpace Y] [OpensMeasurableSpace Y] [MeasurableSpace ι]
     (θ : ι → Y) : Measurable (nearestIndex θ) := by

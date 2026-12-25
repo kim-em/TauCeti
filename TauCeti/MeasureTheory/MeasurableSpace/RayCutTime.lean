@@ -7,21 +7,24 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import TauCeti.Topology.MetricSpace.RayCutTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of cut times of rays
 
-For a family of rays `Γ : P → ℝ → X` from a set `S`, the cut time
-`TauCeti.rayCutTime (Γ p) S (T p) R` is measurable in the parameter `p` as soon as the
-minimizing condition is measurable at every rational time. When the time domain is the set of
-times spent in a closed set and the rays depend continuously on the parameter, the cut time is
-upper semicontinuous, hence measurable.
+For a family of rays $`\Gamma : P \to \mathbb{R} \to X` from a set $`S`, the cut time
+$`\operatorname{rayCutTime}(\Gamma(p), S, T(p), R)` is measurable in the parameter $`p` as soon as
+the minimizing condition is measurable at every rational time. When the time domain is the set of
+times spent in a closed set and the rays depend continuously on the parameter, the cut time is upper
+semicontinuous, hence measurable.
 
 ## Main results
 
-* `TauCeti.measurable_rayCutTime`: measurability of the cut time of a family of rays.
-* `TauCeti.measurable_rayCutTime_preimage`: measurability of the cut time of a continuous family
-  of rays, with time domain the times spent in a closed set `D`.
+* {forward}`TauCeti.measurable_rayCutTime`: measurability of the cut time of a family of rays.
+* {forward}`TauCeti.measurable_rayCutTime_preimage`: measurability of the cut time of a continuous
+  family of rays, with time domain the times spent in a closed set $`D`.
 -/
 
 public section
@@ -58,7 +61,7 @@ theorem measurable_rayCutTime {P : Type*} [MeasurableSpace P] {Γ : P → ℝ �
   exact MeasurableSet.iUnion fun q ↦ hmin q
 
 /-- The cut time of a continuous family of rays, with time domain the times spent in a closed set
-`D`, is measurable in the parameter. -/
+{lean}`D`, is measurable in the parameter. -/
 theorem measurable_rayCutTime_preimage {P : Type*} [TopologicalSpace P] [MeasurableSpace P]
     [OpensMeasurableSpace P] {D : Set X} {Γ : P → ℝ → X} (hD : IsClosed D) (hR : 0 ≤ R)
     (hΓ : ∀ p, LipschitzOnWith 1 (Γ p) (Icc 0 R)) (h0S : ∀ p, Γ p 0 ∈ S)

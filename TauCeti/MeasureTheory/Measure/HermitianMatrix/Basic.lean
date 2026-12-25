@@ -9,23 +9,31 @@ public import TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The carrier of complex Hermitian-matrix distributions
 
-Complex Hermitian-matrix distributions live on `selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)`,
-equipped with the Frobenius norm and real trace inner product from `SelfAdjointMatrix`. Parallel to
-`SymmetricMatrix.Basic`, this file specializes the trace-pairing formulas to `ℂ`, defines the real
-coordinate map `TauCeti.hermitianCoordinates` (`(A i i).re` at `(i, i)`, `(A i j).re` for `i < j`,
-`(A j i).im` for `j < i`), and defines `Matrix.UnitaryGroup.hermitianConj`.
+Complex Hermitian-matrix distributions live on
+{forward_lean}`selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)`, equipped with the Frobenius norm
+and real trace inner product from {module}`TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic`.
+Parallel to the symmetric-matrix basic file, this file specializes the trace-pairing formulas to
+$`\mathbb{C}`, defines the real coordinate map {forward}`TauCeti.hermitianCoordinates`
+($`\operatorname{re}(A(i, i))` at $`(i, i)`, $`\operatorname{re}(A(i, j))` for $`i < j`,
+$`\operatorname{im}(A(j, i))` for $`j < i`), and defines
+{forward}`Matrix.UnitaryGroup.hermitianConj`.
 
 ## Main declarations
 
-* `selfAdjoint.im_coe_apply_self`, `selfAdjoint.inner_eq_re_trace_mul`,
-  `selfAdjoint.norm_sq_eq_re_trace_sq`, `selfAdjoint.im_trace_mul`.
-* `TauCeti.hermitianCoordinates`, `TauCeti.hermitianCoordinatesMeasurableEquiv`,
-  `TauCeti.finrank_hermitianMatrix`, `TauCeti.hermitianBasis`, `TauCeti.hermitianFinOneEquiv`.
-* `Matrix.UnitaryGroup.hermitianConj` — unitary conjugation `A ↦ U * A * Uᴴ`.
+* {forward}`selfAdjoint.im_coe_apply_self`, {forward}`selfAdjoint.inner_eq_re_trace_mul`,
+  {forward}`selfAdjoint.norm_sq_eq_re_trace_sq`, {forward}`selfAdjoint.im_trace_mul`.
+* {forward}`TauCeti.hermitianCoordinates`, {forward}`TauCeti.hermitianCoordinatesMeasurableEquiv`,
+  {forward}`TauCeti.finrank_hermitianMatrix`, {forward}`TauCeti.hermitianBasis`,
+  {forward}`TauCeti.hermitianFinOneEquiv`.
+* {forward}`Matrix.UnitaryGroup.hermitianConj` — unitary conjugation
+  $`A \mapsto U A U^{\mathsf{H}}`.
 -/
 
 public section
@@ -70,13 +78,15 @@ namespace selfAdjoint
     ((A : Matrix (Fin p) (Fin p) ℂ) i i).im = 0 :=
   Complex.conj_eq_iff_im.mp (conj_coe_apply A i i)
 
-/-- On the Hermitian subspace, the real Frobenius inner product is `Re tr(Θ * A)`. -/
+/-- On the Hermitian subspace, the real Frobenius inner product is
+$`\operatorname{Re} tr(\Theta \cdot A)`. -/
 theorem inner_eq_re_trace_mul {p : ℕ}
     (A Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
     ⟪A, Θ⟫ = ((Θ : Matrix (Fin p) (Fin p) ℂ) * (A : Matrix (Fin p) (Fin p) ℂ)).trace.re :=
   inner_eq_rclike_re_trace_mul A Θ
 
-/-- The squared Frobenius norm of an element of the Hermitian subspace is `Re tr(A ^ 2)`. -/
+/-- The squared Frobenius norm of an element of the Hermitian subspace is
+$`\operatorname{Re} tr(A^2)`. -/
 theorem norm_sq_eq_re_trace_sq {p : ℕ}
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
     ‖A‖ ^ 2 = ((A : Matrix (Fin p) (Fin p) ℂ) ^ 2).trace.re :=
@@ -106,7 +116,8 @@ section coordinates
 variable (p : ℕ)
 
 /-- The continuous real linear equivalence reading off the real coordinates of a complex Hermitian
-matrix: `(A i i).re` at `(i, i)`, `(A i j).re` for `i < j`, and `(A j i).im` for `j < i`. -/
+matrix: $`\operatorname{re}(A(i, i))` at $`(i, i)`, $`\operatorname{re}(A(i, j))` for $`i < j`, and
+$`\operatorname{im}(A(j, i))` for $`j < i`. -/
 def hermitianCoordinates :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ≃L[ℝ] (Fin p × Fin p → ℝ) :=
   LinearEquiv.toContinuousLinearEquiv
@@ -138,12 +149,14 @@ def hermitianCoordinates :
         · simp
         · simp [h, h.ne, not_le.2 h] }
 
-/-- On or above the diagonal (`i ≤ j`), `hermitianCoordinates` reads `(A i j).re`. -/
+/-- On or above the diagonal ($`i \le j`), {name}`hermitianCoordinates` reads
+$`\operatorname{re}(A(i, j))`. -/
 @[simp] theorem hermitianCoordinates_apply_of_le
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) {i j : Fin p} (h : i ≤ j) :
     hermitianCoordinates p A (i, j) = ((A : Matrix (Fin p) (Fin p) ℂ) i j).re := ite_eq_left h
 
-/-- Below the diagonal (`j < i`), `hermitianCoordinates` reads `(A j i).im`. -/
+/-- Below the diagonal ($`j < i`), {name}`hermitianCoordinates` reads $`\operatorname{im}(A(j, i))`.
+-/
 @[simp] theorem hermitianCoordinates_apply_of_gt
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) {i j : Fin p} (h : j < i) :
     hermitianCoordinates p A (i, j) = ((A : Matrix (Fin p) (Fin p) ℂ) j i).im :=
@@ -165,61 +178,64 @@ theorem hermitianCoordinates_submatrix {q : ℕ} {f : Fin p → Fin q} (hf : Str
   · rw [hermitianCoordinates_apply_of_gt _ _ h, hermitianCoordinates_apply_of_gt _ _ (hf h)]
     simp only [Matrix.submatrix_apply]
 
-/-- Reconstructing a Hermitian matrix from real coordinates places `x (i, i)` on the diagonal. -/
+/-- Reconstructing a Hermitian matrix from real coordinates places {lean}`x (i, i)` on the diagonal.
+-/
 @[simp] theorem coe_hermitianCoordinates_symm_apply_self (x : Fin p × Fin p → ℝ) (i : Fin p) :
     ((hermitianCoordinates p).symm x : Matrix (Fin p) (Fin p) ℂ) i i = x (i, i) := by
   simp [hermitianCoordinates]
 
-/-- Above the diagonal (`i < j`), `(hermitianCoordinates p).symm x` has entry
-`x (i, j) + I * x (j, i)`. -/
+/-- Above the diagonal ($`i < j`), {lean}`(hermitianCoordinates p).symm x` has entry
+$`x(i, j) + I \cdot x(j, i)`. -/
 @[simp] theorem coe_hermitianCoordinates_symm_apply_of_lt (x : Fin p × Fin p → ℝ) {i j : Fin p}
     (h : i < j) :
     ((hermitianCoordinates p).symm x : Matrix (Fin p) (Fin p) ℂ) i j =
       (x (i, j) : ℂ) + Complex.I * (x (j, i) : ℂ) := by simp [hermitianCoordinates, h.ne, h]
 
-/-- Below the diagonal (`j < i`), `(hermitianCoordinates p).symm x` has entry
-`x (j, i) - I * x (i, j)`. -/
+/-- Below the diagonal ($`j < i`), {lean}`(hermitianCoordinates p).symm x` has entry
+$`x(j, i) - I \cdot x(i, j)`. -/
 @[simp] theorem coe_hermitianCoordinates_symm_apply_of_gt (x : Fin p × Fin p → ℝ) {i j : Fin p}
     (h : j < i) :
     ((hermitianCoordinates p).symm x : Matrix (Fin p) (Fin p) ℂ) i j =
       (x (j, i) : ℂ) - Complex.I * (x (i, j) : ℂ) := by simp [hermitianCoordinates, h.ne', h.not_gt]
 
-/-- The measurable equivalence induced by `TauCeti.hermitianCoordinates`. -/
+/-- The measurable equivalence induced by {name}`TauCeti.hermitianCoordinates`. -/
 def hermitianCoordinatesMeasurableEquiv :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ≃ᵐ (Fin p × Fin p → ℝ) :=
   (hermitianCoordinates p).toHomeomorph.toMeasurableEquiv
 
-/-- Underlying function of `TauCeti.hermitianCoordinatesMeasurableEquiv`. -/
+/-- Underlying function of {name}`TauCeti.hermitianCoordinatesMeasurableEquiv`. -/
 @[simp] theorem hermitianCoordinatesMeasurableEquiv_coe :
     (hermitianCoordinatesMeasurableEquiv p : _ → Fin p × Fin p → ℝ) = hermitianCoordinates p :=
   (rfl)
 
-/-- Underlying inverse function of `TauCeti.hermitianCoordinatesMeasurableEquiv`. -/
+/-- Underlying inverse function of {name}`TauCeti.hermitianCoordinatesMeasurableEquiv`. -/
 @[simp] theorem hermitianCoordinatesMeasurableEquiv_symm_coe :
     ((hermitianCoordinatesMeasurableEquiv p).symm : (Fin p × Fin p → ℝ) → _) =
       (hermitianCoordinates p).symm := (rfl)
 
-/-- The real space of `p × p` complex Hermitian matrices has dimension `p ^ 2`. -/
+/-- The real space of $`p \times p` complex Hermitian matrices has dimension $`p^2`. -/
 theorem finrank_hermitianMatrix :
     Module.finrank ℝ (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) = p ^ 2 := by
   rw [(hermitianCoordinates p).toLinearEquiv.finrank_eq, Module.finrank_fintype_fun_eq_card,
     Fintype.card_prod, Fintype.card_fin, sq]
 
-/-- The real basis of the Hermitian subspace dual to `TauCeti.hermitianCoordinates`. -/
+/-- The real basis of the Hermitian subspace dual to {name}`TauCeti.hermitianCoordinates`. -/
 def hermitianBasis :
     Basis (Fin p × Fin p) ℝ (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :=
   (Pi.basisFun ℝ (Fin p × Fin p)).map (hermitianCoordinates p).symm.toLinearEquiv
 
-/-- `TauCeti.hermitianBasis` sends `ij` to the matrix with a single unit coordinate at `ij`. -/
+/-- {name}`TauCeti.hermitianBasis` sends {lean}`ij` to the matrix with a single unit coordinate at
+{lean}`ij`. -/
 theorem hermitianBasis_apply (ij : Fin p × Fin p) :
     hermitianBasis p ij = (hermitianCoordinates p).symm (Pi.single ij 1) := by simp [hermitianBasis]
 
-/-- Coordinates in `TauCeti.hermitianBasis` agree with `TauCeti.hermitianCoordinates`. -/
+/-- Coordinates in {name}`TauCeti.hermitianBasis` agree with {name}`TauCeti.hermitianCoordinates`.
+-/
 @[simp] theorem hermitianBasis_repr (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ))
     (ij : Fin p × Fin p) :
     (hermitianBasis p).repr A ij = hermitianCoordinates p A ij := by simp [hermitianBasis]
 
-/-- On the diagonal, the coordinate basis vector is a single real matrix unit `Eᵢᵢ`. -/
+/-- On the diagonal, the coordinate basis vector is a single real matrix unit $`E_{ii}`. -/
 theorem coe_hermitianBasis_diag (i : Fin p) :
     ((hermitianBasis p (i, i) : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
       Matrix (Fin p) (Fin p) ℂ) = Matrix.single i i 1 := by
@@ -229,7 +245,7 @@ theorem coe_hermitianBasis_diag (i : Fin p) :
       Matrix.single_apply] <;> split_ifs <;>
     first | (simp -failIfUnchanged only [Fin.lt_def, Fin.ext_iff] at *; omega) | (push_cast; ring)
 
-/-- For `i < j`, the coordinate basis vector at `(i, j)` is `Eᵢⱼ + Eⱼᵢ`. -/
+/-- For $`i < j`, the coordinate basis vector at $`(i, j)` is $`E_{ij} + E_{ji}`. -/
 theorem coe_hermitianBasis_of_lt {i j : Fin p} (hij : i < j) :
     ((hermitianBasis p (i, j) : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
       Matrix (Fin p) (Fin p) ℂ) = Matrix.single i j 1 + Matrix.single j i 1 := by
@@ -239,7 +255,7 @@ theorem coe_hermitianBasis_of_lt {i j : Fin p} (hij : i < j) :
       Matrix.add_apply, Matrix.single_apply] <;> split_ifs <;>
     first | (simp -failIfUnchanged only [Fin.lt_def, Fin.ext_iff] at *; omega) | (push_cast; ring)
 
-/-- For `j < i`, the coordinate basis vector at `(i, j)` is `I • Eⱼᵢ - I • Eᵢⱼ`. -/
+/-- For $`j < i`, the coordinate basis vector at $`(i, j)` is $`I \cdot E_{ji} - I \cdot E_{ij}`. -/
 theorem coe_hermitianBasis_of_gt {i j : Fin p} (hji : j < i) :
     ((hermitianBasis p (i, j) : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
       Matrix (Fin p) (Fin p) ℂ) = Matrix.single j i Complex.I - Matrix.single i j Complex.I := by
@@ -251,12 +267,12 @@ theorem coe_hermitianBasis_of_gt {i j : Fin p} (hji : j < i) :
 
 end coordinates
 
-/-- A `1 × 1` complex Hermitian matrix is determined by the real part of its single entry. -/
+/-- A $`1 \times 1` complex Hermitian matrix is determined by the real part of its single entry. -/
 def hermitianFinOneEquiv : selfAdjoint.submodule ℝ (Matrix (Fin 1) (Fin 1) ℂ) ≃L[ℝ] ℝ :=
   letI : Unique (Fin 1 × Fin 1) := ⟨⟨(0, 0)⟩, fun _ ↦ Subsingleton.elim _ _⟩
   (hermitianCoordinates 1).trans (ContinuousLinearEquiv.funUnique (Fin 1 × Fin 1) ℝ ℝ)
 
-/-- `TauCeti.hermitianFinOneEquiv` reads the real part of the `(0, 0)` entry. -/
+/-- {name}`TauCeti.hermitianFinOneEquiv` reads the real part of the $`(0, 0)` entry. -/
 @[simp] theorem hermitianFinOneEquiv_apply
     (A : selfAdjoint.submodule ℝ (Matrix (Fin 1) (Fin 1) ℂ)) :
     hermitianFinOneEquiv A = ((A : Matrix (Fin 1) (Fin 1) ℂ) 0 0).re := by
@@ -265,7 +281,8 @@ def hermitianFinOneEquiv : selfAdjoint.submodule ℝ (Matrix (Fin 1) (Fin 1) ℂ
     ContinuousLinearEquiv.coe_funUnique, Function.eval, Subsingleton.elim default (0, 0),
     hermitianCoordinates_apply_of_le 1 A le_rfl]
 
-/-- `TauCeti.hermitianFinOneEquiv.symm` embeds a real scalar as a `1 × 1` Hermitian matrix. -/
+/-- {lean}`TauCeti.hermitianFinOneEquiv.symm` embeds a real scalar as a $`1 \times 1` Hermitian
+matrix. -/
 @[simp] theorem coe_hermitianFinOneEquiv_symm_apply (x : ℝ) (i j : Fin 1) :
     ((hermitianFinOneEquiv.symm x : selfAdjoint.submodule ℝ (Matrix (Fin 1) (Fin 1) ℂ)) :
         Matrix (Fin 1) (Fin 1) ℂ) i j = x := by
@@ -278,26 +295,27 @@ end TauCeti
 
 namespace Matrix.UnitaryGroup
 
-/-- Unitary conjugation `A ↦ U * A * Uᴴ` on `p × p` complex Hermitian matrices. -/
+/-- Unitary conjugation $`A \mapsto U A U^{\mathsf{H}}` on $`p \times p` complex Hermitian matrices.
+-/
 abbrev hermitianConj {p : ℕ} (U : Matrix.unitaryGroup (Fin p) ℂ) :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) ≃ₗᵢ[ℝ]
       selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ) := selfAdjointConj U
 
-/-- Ambient matrix coercion of `Matrix.UnitaryGroup.hermitianConj`. -/
+/-- Ambient matrix coercion of {name}`Matrix.UnitaryGroup.hermitianConj`. -/
 theorem coe_hermitianConj_apply {p : ℕ} (U : Matrix.unitaryGroup (Fin p) ℂ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
     (hermitianConj U A : Matrix (Fin p) (Fin p) ℂ) =
       (U : Matrix (Fin p) (Fin p) ℂ) * A * (U : Matrix (Fin p) (Fin p) ℂ)ᴴ :=
   coe_selfAdjointConj_apply U A
 
-/-- Ambient matrix coercion of the inverse of `Matrix.UnitaryGroup.hermitianConj`. -/
+/-- Ambient matrix coercion of the inverse of {name}`Matrix.UnitaryGroup.hermitianConj`. -/
 theorem coe_hermitianConj_symm_apply {p : ℕ} (U : Matrix.unitaryGroup (Fin p) ℂ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℂ)) :
     ((hermitianConj U).symm A : Matrix (Fin p) (Fin p) ℂ) =
       (U : Matrix (Fin p) (Fin p) ℂ)ᴴ * A * (U : Matrix (Fin p) (Fin p) ℂ) :=
   coe_selfAdjointConj_symm_apply U A
 
-/-- Conjugating by `U⁻¹` is the inverse linear isometry equivalence. -/
+/-- Conjugating by $`U^{-1}` is the inverse linear isometry equivalence. -/
 theorem hermitianConj_inv {p : ℕ} (U : Matrix.unitaryGroup (Fin p) ℂ) :
     hermitianConj U⁻¹ = (hermitianConj U).symm := selfAdjointConj_inv U
 

@@ -13,81 +13,92 @@ import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Integral.SchurTest
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.FiniteProduct
 import TauCeti.Probability.Kernel.Composition.IntegralCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plancherel's inequality at a place
 
-Let `A` be a place (`TauCeti.HermitianPlace`), `ι` a finite type, and `v*w = ∑ i, star vᵢ * wᵢ` the
-standard hermitian pairing of `A^ι`, written `star v ⬝ᵥ w`. For a unit `η` and an integrable
-`f : A^ι → ℂ`, **Plancherel's inequality**
+Let $`A` be a place ({name}`TauCeti.HermitianPlace`), $`\iota` a finite type, and
+$`v{*}w = \sum_{i} \operatorname{star}(v_i) \cdot w_i` the standard hermitian pairing of
+$`A^{\iota}`, written in Lean with {name}`star` and {name}`dotProduct`. For a unit $`\eta`
+and an integrable $`f : A^{\iota} \to \mathbb{C}`, *Plancherel's inequality*
 
-`∫ |∫ ψ(η · v*w) f(w) dw|² dv ≤ (c_A / mod η) ^ |ι| · ∫ |f|²`
+$`\int \left|\int \psi(\eta \cdot v{*}w) f(w) \, dw\right|^2 dv \le (c_A / \operatorname{mod} \eta)^{|\iota|} \cdot \int |f|^2`
 
-holds (`TauCeti.HermitianPlace.lintegral_enorm_integral_sq_le`), where `c_A` is the Plancherel
-constant of the place and `mod η = MeasureTheory.distribHaarChar A η` is the modulus of `η`. No
-Fourier inversion is part of the axioms of a place: the inequality is derived from the damping
-kernel `G` alone.
+holds ({forward}`TauCeti.HermitianPlace.lintegral_enorm_integral_sq_le`), where $`c_A` is the
+Plancherel constant of the place and
+$`\operatorname{mod} \eta = \operatorname{distribHaarChar}_A(\eta)`
+({name}`MeasureTheory.distribHaarChar`) is the modulus of $`\eta`. No Fourier inversion is part
+of the axioms of a place: the inequality is derived from the damping kernel $`G` alone.
 
-The proof damps the integrand. For an integrable weight `W ≥ 0`, expanding the square and
-integrating in `v` first writes `∫ W(v) |F(v)|² dv` as `∫∫ f(w) conj f(w') K_W(w - w') dw dw'` with
-`K_W(z) = ∫ W(v) ψ(η · v*z) dv`, and Schur's test bounds this by `‖K_W‖₁ · ∫ |f|²`
-(`TauCeti.HermitianPlace.lintegral_ofReal_mul_enorm_integral_sq_le`). For the weight
-`W(v) = ∏ᵢ G(u vᵢ)`, with `G` the damping kernel of the place and `u` a unit, the change of
-variables `v ↦ u v` (`MeasureTheory.integral_comp_smul_eq_inv_distribHaarChar_smul` on `A^ι`,
-where `u` scales Haar measure by `(mod u) ^ |ι|`, `MeasureTheory.distribHaarChar_pi`) shows
-`‖K_W‖₁ ≤ (c_A / mod η) ^ |ι|` for every `u`. As `u` tends to `0` through units, `W` tends to `1`
-pointwise, and Fatou's lemma removes the damping.
+The proof damps the integrand. For an integrable weight $`W \ge 0`, expanding the square and
+integrating in $`v` first writes $`\int W(v) |F(v)|^2 \, dv` as
+$`\iint f(w) \operatorname{conj} f(w') K_W(w - w') \, dw \, dw'` with
+$`K_W(z) = \int W(v) \psi(\eta \cdot v{*}z) \, dv`, and Schur's test bounds this by
+$`\|K_W\|_1 \cdot \int |f|^2`
+({forward}`TauCeti.HermitianPlace.lintegral_ofReal_mul_enorm_integral_sq_le`). For the weight
+$`W(v) = \prod_i G(u v_i)`, with $`G` the damping kernel of the place and $`u` a unit, the change of
+variables $`v \mapsto u v` ({name}`MeasureTheory.integral_comp_smul_eq_inv_distribHaarChar_smul` on
+$`A^{\iota}`, where $`u` scales Haar measure by $`(\operatorname{mod} u)^{|\iota|}`,
+{name}`MeasureTheory.distribHaarChar_pi`) shows
+$`\|K_W\|_1 \le (c_A / \operatorname{mod} \eta)^{|\iota|}` for every $`u`. As $`u` tends to $`0`
+through units, $`W` tends to $`1` pointwise, and Fatou's lemma removes the damping.
 
-More generally, for a matrix `J`, measures `ρ`, `ρ'` and sets `S`, `S'`, the kernel `ψ(ξ · v*Jy)`
-*multiplies square norms by at most `C`* from `(S, ρ)` to `(S', ρ')`
-(`TauCeti.HermitianPlace.FourierSqNormLe`) if
-`∫_{S'} |∫ ψ(ξ · v*Jy) φ(y) dρ(y)|² dρ'(v) ≤ C ∫ |φ|² dρ` for measurable `ρ`-integrable `φ`
-vanishing off `S`. Plancherel's inequality is the case of the identity matrix and Haar measure
-(`TauCeti.HermitianPlace.fourierSqNormLe_one`).
+More generally, for a matrix $`J`, measures $`\rho`, $`\rho'` and sets $`S`, $`S'`, the kernel
+$`\psi(\xi \cdot v{*}Jy)` _multiplies square norms by at most $`C`_ from $`(S, \rho)` to
+$`(S', \rho')` ({forward}`TauCeti.HermitianPlace.FourierSqNormLe`) if
+$`\int_{S'} \left|\int \psi(\xi \cdot v{*}Jy) \varphi(y) \, d\rho(y)\right|^2 d\rho'(v) \le C \int |\varphi|^2 \, d\rho`
+for measurable $`\rho`-integrable $`\varphi` vanishing off $`S`. Plancherel's inequality is the case
+of the identity matrix and Haar measure ({forward}`TauCeti.HermitianPlace.fourierSqNormLe_one`).
 
 ## Main definitions
 
-* `TauCeti.HermitianPlace.FourierSqNormLe`: bounds for the kernel `ψ(ξ · v*Jy)` on `L²`.
+* {forward}`TauCeti.HermitianPlace.FourierSqNormLe`: bounds for the kernel $`\psi(\xi \cdot v{*}Jy)`
+  on $`L^2`.
 
 ## Main results
 
-* `TauCeti.HermitianPlace.continuous_integral_ψ_mul`: the transform of a function is continuous.
-* `TauCeti.HermitianPlace.lintegral_ofReal_mul_enorm_integral_sq_le`: the damped inequality.
-* `TauCeti.HermitianPlace.lintegral_enorm_integral_sq_le`: Plancherel's inequality.
-* `TauCeti.HermitianPlace.fourierSqNormLe_one`: Plancherel's inequality as a kernel bound.
-* `TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_sq_le`: Plancherel's inequality in
-  the second of two variables.
-* `TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_kernel_sq_le`: Plancherel's inequality
-  in `w` for the integral of `g(y, w, z)` over the fibre `z ∼ ζ(y, w)` of a kernel, after the
-  Cauchy–Schwarz inequality in `z`.
-* `TauCeti.HermitianPlace.measurable_lintegral_eNorm_integral_kernel`: measurability of the square
-  norm of these partial transforms in the frequency `w'` and a parameter, for a jointly measurable
-  integrand.
-* `TauCeti.HermitianPlace.eNorm_integral_sq_le_of_measurePreserving`: the Cauchy–Schwarz
-  inequality in the first variable of `(μ × dw) ⊗ ζ` for the kernel `ψ(ξ · v*Jy)`, when `v*Jy`
-  splits along a measure-preserving chart.
+* {forward}`TauCeti.HermitianPlace.continuous_integral_ψ_mul`: the transform of a function is
+  continuous.
+* {forward}`TauCeti.HermitianPlace.lintegral_ofReal_mul_enorm_integral_sq_le`: the damped
+  inequality.
+* {forward}`TauCeti.HermitianPlace.lintegral_enorm_integral_sq_le`: Plancherel's inequality.
+* {forward}`TauCeti.HermitianPlace.fourierSqNormLe_one`: Plancherel's inequality as a kernel bound.
+* {forward}`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_sq_le`: Plancherel's
+  inequality in the second of two variables.
+* {forward}`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_kernel_sq_le`: Plancherel's
+  inequality in $`w` for the integral of $`g(y, w, z)` over the fibre $`z \sim \zeta(y, w)` of a
+  kernel, after the Cauchy–Schwarz inequality in $`z`.
+* {forward}`TauCeti.HermitianPlace.measurable_lintegral_eNorm_integral_kernel`: measurability of the
+  square norm of these partial transforms in the frequency $`w'` and a parameter, for a jointly
+  measurable integrand.
+* {forward}`TauCeti.HermitianPlace.eNorm_integral_sq_le_of_measurePreserving`: the Cauchy–Schwarz
+  inequality in the first variable of $`(\mu \times dw) \otimes \zeta` for the kernel
+  $`\psi(\xi \cdot v{*}Jy)`, when $`v{*}Jy` splits along a measure-preserving chart.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups*, Interscience (1962), §1.6: Plancherel's theorem on
+* W. Rudin, _Fourier Analysis on Groups_, Interscience (1962), §1.6: Plancherel's theorem on
   locally compact abelian groups.
 
 The damping argument is that of the Lean project grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), declaration `New.Floors.Place.plancherel_inequality`
-in `src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean`; the kernel bounds follow
-`New.Floors.Place.FourierSqNormLe` in `src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean`.
-The partial transforms are adapted from grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207, folder `grh`, file
-`src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean`:
-`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_sq_le`,
-`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_kernel_sq_le`,
-`TauCeti.HermitianPlace.measurable_lintegral_eNorm_integral_kernel` and
-`TauCeti.HermitianPlace.eNorm_integral_sq_le_of_measurePreserving` are
-`New.Floors.Place.lintegral_lintegral_fourier_le`,
-`New.Floors.Place.lintegral_lintegral_fourier_integral_kernel_le`,
-`New.Floors.Place.measurable_lintegral_fourier_integral_kernel` and
-`New.Floors.Place.enorm_integral_fourier_sq_le`, with the constant `(c_A / mod η) ^ |ι|` of a place
-and types of any universe.
+Apache 2.0, Copyright 2026 Anthropic, PBC), declaration for the Plancherel inequality in
+[src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures]; the kernel bounds follow the
+source's FourierSqNormLe in [src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean][FourierKernels]. The
+partial transforms are adapted from grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+folder grh, file [src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean][FourierKernels]:
+{forward}`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_sq_le`,
+{forward}`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_kernel_sq_le`,
+{forward}`TauCeti.HermitianPlace.measurable_lintegral_eNorm_integral_kernel` and
+{forward}`TauCeti.HermitianPlace.eNorm_integral_sq_le_of_measurePreserving` are the source's partial
+Plancherel inequality, its partial Plancherel inequality for kernel integrals, its measurability
+lemma for these kernel transforms and its Cauchy–Schwarz lemma for the kernel, with the constant
+$`(c_A / \operatorname{mod} \eta)^{|\iota|}` of a place and types of any universe.
+
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
+[FourierKernels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean
 -/
 
 public section
@@ -100,7 +111,7 @@ namespace TauCeti.HermitianPlace
 variable {A : Type*} [CommRing A] [StarRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [LocallyCompactSpace A] [MeasureSpace A] (P : HermitianPlace A) {ι : Type*} [Fintype ι]
 
-/-- The kernel of a real weight is conjugated by `z ↦ -z`. -/
+/-- The kernel of a real weight is conjugated by $`z \mapsto -z`. -/
 private theorem integral_mul_ψ_neg (η : A) (W : (ι → A) → ℝ) (z : ι → A) :
     ∫ v, (W v : ℂ) * P.ψ (η * (star v ⬝ᵥ -z)) =
       conj (∫ v, (W v : ℂ) * P.ψ (η * (star v ⬝ᵥ z))) := by
@@ -109,18 +120,20 @@ private theorem integral_mul_ψ_neg (η : A) (W : (ι → A) → ℝ) (z : ι �
   simp only [dotProduct_neg, mul_neg, AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj, map_mul,
     Complex.conj_ofReal]
 
-/-- The kernel `ψ(ξ · v*Jy)` **multiplies square norms by at most `C`** from `(S, ρ)` to
-`(S', ρ')` if `∫_{S'} |∫ ψ(ξ · v*Jy) φ(y) dρ(y)|² dρ'(v) ≤ C · ∫ |φ|² dρ` for every measurable
-`ρ`-integrable `φ` vanishing off `S`. -/
+/-- The kernel $`\psi(\xi \cdot v{*}Jy)` *multiplies square norms by at most {lean}`C`* from
+$`(S, \rho)` to $`(S', \rho')` if
+$`\int_{S'} \left|\int \psi(\xi \cdot v{*}Jy) \varphi(y) \, d\rho(y)\right|^2 d\rho'(v) \le C \cdot \int |\varphi|^2 \, d\rho`
+for every measurable {lean}`ρ`-integrable $`\varphi` vanishing off {lean}`S`. -/
 def FourierSqNormLe (J : Matrix ι ι A) (ξ : A) (ρ ρ' : Measure (ι → A)) (S S' : Set (ι → A))
     (C : ℝ≥0∞) : Prop :=
   ∀ φ : (ι → A) → ℂ, Measurable φ → Integrable φ ρ → (∀ y ∉ S, φ y = 0) →
     ∫⁻ v in S', ‖∫ y, (P.ψ (ξ * (star v ⬝ᵥ J *ᵥ y)) : ℂ) * φ y ∂ρ‖ₑ ^ 2 ∂ρ' ≤
       C * ∫⁻ y, ‖φ y‖ₑ ^ 2 ∂ρ
 
-/-- Unfolding a kernel bound: the kernel `ψ(ξ · v*Jy)` multiplies square norms by at most `C` from
-`(S, ρ)` to `(S', ρ')` iff `∫_{S'} |∫ ψ(ξ · v*Jy) φ(y) dρ(y)|² dρ'(v) ≤ C · ∫ |φ|² dρ` for every
-measurable `ρ`-integrable `φ` vanishing off `S`. -/
+/-- Unfolding a kernel bound: the kernel $`\psi(\xi \cdot v{*}Jy)` multiplies square norms by at
+most {lean}`C` from $`(S, \rho)` to $`(S', \rho')` iff
+$`\int_{S'} \left|\int \psi(\xi \cdot v{*}Jy) \varphi(y) \, d\rho(y)\right|^2 d\rho'(v) \le C \cdot \int |\varphi|^2 \, d\rho`
+for every measurable {lean}`ρ`-integrable $`\varphi` vanishing off {lean}`S`. -/
 theorem fourierSqNormLe_iff {J : Matrix ι ι A} {ξ : A} {ρ ρ' : Measure (ι → A)}
     {S S' : Set (ι → A)} {C : ℝ≥0∞} :
     P.FourierSqNormLe J ξ ρ ρ' S S' C ↔
@@ -138,13 +151,15 @@ theorem FourierSqNormLe.mono {J : Matrix ι ι A} {ξ : A} {ρ ρ' : Measure (ι
 
 variable [ContinuousStar A] [SecondCountableTopology A] [BorelSpace A]
 
-/-- The transform `v ↦ ∫ ψ(η · v*w) f(w) dw` of a function `f` on `A^ι` is continuous. -/
+/-- The transform $`v \mapsto \int \psi(\eta \cdot v{*}w) f(w) \, dw` of a function {lean}`f` on
+$`A^{\iota}` is continuous.
+-/
 theorem continuous_integral_ψ_mul (η : A) (f : (ι → A) → ℂ) :
     Continuous fun v : ι → A ↦ ∫ w, (P.ψ (η * (star v ⬝ᵥ w)) : ℂ) * f w := by
   simpa only [mul_comm (f _)] using continuous_integral_mul_circle
     (k := fun v w ↦ P.ψ (η * (star v ⬝ᵥ w))) (P.continuous_ψ_mul_dotProduct η) f
 
-/-- The kernel `z ↦ ∫ W(v) ψ(η · v*z) dv` of a weight is continuous. -/
+/-- The kernel $`z \mapsto \int W(v) \psi(\eta \cdot v{*}z) \, dv` of a weight is continuous. -/
 private theorem continuous_integral_mul_ψ (η : A) (W : (ι → A) → ℝ) :
     Continuous fun z : ι → A ↦ ∫ v, (W v : ℂ) * P.ψ (η * (star v ⬝ᵥ z)) :=
   continuous_integral_mul_circle (k := fun z v ↦ P.ψ (η * (star v ⬝ᵥ z)))
@@ -152,8 +167,8 @@ private theorem continuous_integral_mul_ψ (η : A) (W : (ι → A) → ℝ) :
 
 variable [(volume : Measure A).IsAddHaarMeasure]
 
-/-- Expanding the square and integrating in `v` first: `∫ W(v) |F(v)|² dv` is
-`∫∫ f(w) conj f(w') K_W(w - w') dw dw'`. -/
+/-- Expanding the square and integrating in $`v` first: $`\int W(v) |F(v)|^2 \, dv` is
+$`\iint f(w) \operatorname{conj} f(w') K_W(w - w') \, dw \, dw'`. -/
 private theorem integral_mul_mul_conj_eq (η : A) {W : (ι → A) → ℝ} (hW : Integrable W)
     {f : (ι → A) → ℂ} (hf : Integrable f) :
     ∫ v, (W v : ℂ) * ((∫ w, (P.ψ (η * (star v ⬝ᵥ w)) : ℂ) * f w) *
@@ -199,9 +214,10 @@ private theorem integral_mul_mul_conj_eq (η : A) {W : (ι → A) → ℝ} (hW :
         rw [← P.ψ_mul_dotProduct_mul_conj, map_mul]
         ring
 
-/-- **Damped Plancherel inequality.** For an integrable weight `W ≥ 0` on `A^ι` and an
-integrable `f`, `∫ W(v) |∫ ψ(η · v*w) f(w) dw|² dv ≤ ‖K_W‖₁ ∫ |f|²`, where
-`K_W(z) = ∫ W(v) ψ(η · v*z) dv`. -/
+/-- *Damped Plancherel inequality.* For an integrable weight $`W \ge 0` on $`A^{\iota}` and an
+integrable {lean}`f`,
+$`\int W(v) \left|\int \psi(\eta \cdot v{*}w) f(w) \, dw\right|^2 dv \le \|K_W\|_1 \int |f|^2`,
+where $`K_W(z) = \int W(v) \psi(\eta \cdot v{*}z) \, dv`. -/
 theorem lintegral_ofReal_mul_enorm_integral_sq_le (η : A) {W : (ι → A) → ℝ}
     (hW0 : ∀ v, 0 ≤ W v) (hW : Integrable W) {f : (ι → A) → ℂ} (hf : Integrable f) :
     ∫⁻ v, ENNReal.ofReal (W v) * ‖∫ w, (P.ψ (η * (star v ⬝ᵥ w)) : ℂ) * f w‖ₑ ^ 2 ≤
@@ -247,8 +263,9 @@ theorem lintegral_ofReal_mul_enorm_integral_sq_le (η : A) {W : (ι → A) → �
         -- `K (-z) = conj (K z)`, so the two have the same norm
         simpa only [K, RCLike.eNorm_conj] using congrArg (‖·‖ₑ) (P.integral_mul_ψ_neg η W z)
 
-/-- The transform `z ↦ ∫ ∏ᵢ G(vᵢ) ψ(v*z) dv` of a product of damping kernels has `L¹` norm at most
-`c ^ |ι|` when the transform of `G` has `L¹` norm at most `c`. -/
+/-- The transform $`z \mapsto \int \prod_i G(v_i) \psi(v{*}z) \, dv` of a product of damping kernels
+has $`L^1` norm at most $`c^{|\iota|}` when the transform of {lean}`G` has $`L^1` norm at most
+{lean}`c`. -/
 private theorem lintegral_enorm_integral_prod_mul_ψ_le {G : A → ℝ} {c : ℝ≥0∞}
     (hG : ∫⁻ w, ‖∫ v, (G v : ℂ) * P.ψ (star v * w)‖ₑ ≤ c) :
     ∫⁻ z : ι → A, ‖∫ v, ((∏ i, G (v i) : ℝ) : ℂ) * P.ψ (star v ⬝ᵥ z)‖ₑ ≤ c ^ Fintype.card ι := by
@@ -273,8 +290,8 @@ private theorem lintegral_enorm_integral_prod_mul_ψ_le {G : A → ℝ} {c : ℝ
         rw [Finset.prod_const, Finset.card_univ]
         exact pow_le_pow_left hG _
 
-/-- Damping by `v ↦ u • v` for a unit `u` leaves the `L¹` norm of the transform unchanged, and a
-unit frequency `η` divides it by `mod η ^ |ι|`. -/
+/-- Damping by $`v \mapsto u \cdot v` for a unit {lean}`u` leaves the $`L^1` norm of the transform
+unchanged, and a unit frequency {lean}`η` divides it by $`(\operatorname{mod} \eta)^{|\iota|}`. -/
 private theorem lintegral_enorm_integral_comp_smul_mul_ψ (η u : Aˣ) (D : (ι → A) → ℂ) :
     ∫⁻ z, ‖∫ v, D ((u : A) • v) * P.ψ (η * (star v ⬝ᵥ z))‖ₑ =
       ((distribHaarChar A η)⁻¹ ^ Fintype.card ι : ℝ≥0) *
@@ -303,10 +320,11 @@ private theorem lintegral_enorm_integral_comp_smul_mul_ψ (η u : Aˣ) (D : (ι 
   simp_rw [hpt, NNReal.smul_def, eNorm_smul, NNReal.eNorm_eq, ← Units.smul_def a]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, ← hl, ← mul_assoc, ← ENNReal.coe_mul, hc]
 
-/-- **Plancherel's inequality** at a place: for a unit `η` and an integrable function `f` on
-`A^ι`, `∫ |∫ ψ(η · v*w) f(w) dw|² dv ≤ (c_A / mod η) ^ |ι| · ∫ |f|²`, where
-`v*w = ∑ᵢ star vᵢ * wᵢ` and
-`c_A` is the Plancherel constant of the place. -/
+/-- *Plancherel's inequality* at a place: for a unit {lean}`η` and an integrable function {lean}`f`
+on $`A^{\iota}`,
+$`\int \left|\int \psi(\eta \cdot v{*}w) f(w) \, dw\right|^2 dv \le (c_A / \operatorname{mod} \eta)^{|\iota|} \cdot \int |f|^2`,
+where $`v{*}w = \sum_i \operatorname{star}(v_i) \cdot w_i` and $`c_A` is the Plancherel constant of
+the place. -/
 theorem lintegral_enorm_integral_sq_le (η : Aˣ) {f : (ι → A) → ℂ} (hf : Integrable f) :
     ∫⁻ v, ‖∫ w, (P.ψ (η * (star v ⬝ᵥ w)) : ℂ) * f w‖ₑ ^ 2 ≤
       (P.plancherelConst / distribHaarChar A η) ^ Fintype.card ι * ∫⁻ w, ‖f w‖ₑ ^ 2 := by
@@ -349,16 +367,18 @@ theorem lintegral_enorm_integral_sq_le (η : Aˣ) {f : (ι → A) → ℂ} (hf :
         lintegral_liminf_le' hmeas
     _ ≤ _ := liminf_le_of_frequently_le' (Frequently.of_forall hbound)
 
-/-- Plancherel's inequality as a kernel bound: for a unit `η`, the kernel `ψ(η · v*y)` multiplies
-square norms on Haar measure of `A^ι` by at most `(c_A / mod η) ^ |ι|`. -/
+/-- Plancherel's inequality as a kernel bound: for a unit {lean}`η`, the kernel
+$`\psi(\eta \cdot v\cdot y)` multiplies square norms on Haar measure of $`A^{\iota}` by at most
+$`(c_A / \operatorname{mod} \eta)^{|\iota|}`. -/
 theorem fourierSqNormLe_one [DecidableEq ι] (η : Aˣ) :
     P.FourierSqNormLe (1 : Matrix ι ι A) η volume volume Set.univ Set.univ
       ((P.plancherelConst / distribHaarChar A η) ^ Fintype.card ι) :=
   fun _ _ hφ _ ↦ by simpa using P.lintegral_enorm_integral_sq_le η hφ
 
-/-- **Plancherel's inequality in the second of two variables**: for a unit `η` and a measurable
-`g` on `Y × A^ι`, the partial transform `(y, v) ↦ ∫ ψ(η · v*w) g(y, w) dw` has square norm at most
-`(c_A / mod η) ^ |ι|` times that of `g`. -/
+/-- *Plancherel's inequality in the second of two variables*: for a unit {lean}`η` and a measurable
+{lean}`g` on $`Y \times A^{\iota}`, the partial transform
+$`(y, v) \mapsto \int \psi(\eta \cdot v{*}w) g(y, w) \, dw` has square norm at most
+$`(c_A / \operatorname{mod} \eta)^{|\iota|}` times that of {lean}`g`. -/
 theorem lintegral_lintegral_eNorm_integral_sq_le (η : Aˣ) {Y : Type*} [MeasurableSpace Y]
     {μ : Measure Y} [SFinite μ] {g : Y × (ι → A) → ℂ} (hg : Measurable g) :
     ∫⁻ v, ∫⁻ y, ‖∫ w, (P.ψ (η * (star v ⬝ᵥ w)) : ℂ) * g (y, w)‖ₑ ^ 2 ∂μ ≤
@@ -390,11 +410,12 @@ theorem lintegral_lintegral_eNorm_integral_sq_le (η : Aˣ) {Y : Type*} [Measura
 
 omit [ContinuousStar A] [SecondCountableTopology A] [BorelSpace A]
   [(volume : Measure A).IsAddHaarMeasure] in
-/-- **Cauchy–Schwarz in the first of three variables** for the kernel `ψ(ξ · v*Jy)`. Let `x` carry
-`(μ × dw) ⊗ ζ` to `ρ`, let `φ(x(y, w, z))` vanish almost everywhere unless `y ∈ S`, and let
-`v*Jx(y, w, z) = b(y) + w'*w + a(y, w, z)`. The square of `|∫ ψ(ξ · v*Jy) φ(y) dρ(y)|` is at most
-`μ(S)` times the square norm in `y` of the partial transform at `w'` of the integral of
-`ψ(ξ a) φ(x)` over `z`. -/
+/-- *Cauchy–Schwarz in the first of three variables* for the kernel $`\psi(\xi \cdot v{*}Jy)`. Let
+{lean}`x` carry $`(\mu \times dw) \otimes \zeta` to {lean}`ρ`, let $`\varphi(x(y, w, z))` vanish
+almost everywhere unless $`y \in S`, and let $`v{*}Jx(y, w, z) = b(y) + w'{*}w + a(y, w, z)`. The
+square of $`\left|\int \psi(\xi \cdot v{*}Jy) \varphi(y) \, d\rho(y)\right|` is at most $`\mu(S)`
+times the square norm in $`y` of the partial transform at {lean}`w'` of the integral of
+$`\psi(\xi a) \varphi(x)` over $`z`. -/
 theorem eNorm_integral_sq_le_of_measurePreserving [SFinite (volume : Measure (ι → A))]
     {κ : Type*} [Fintype κ] {Y Z : Type*} [MeasurableSpace Y] [MeasurableSpace Z]
     {μ : Measure Y} [SFinite μ]
@@ -418,8 +439,8 @@ theorem eNorm_integral_sq_le_of_measurePreserving [SFinite (volume : Measure (ι
     integral_const_mul, eNorm_mul, Circle.eNorm_coe, one_mul, le_refl]
 
 omit [(volume : Measure A).IsAddHaarMeasure] in
-/-- If `(y', p) ↦ F y' p` is jointly measurable, the square norm in `y` of the partial transform at
-`w'` of the integral over `z` of `F y'` is measurable in `(y', w')`. -/
+/-- If $`(y', p) \mapsto F y' p` is jointly measurable, the square norm in $`y` of the partial
+transform at $`w'` of the integral over $`z` of $`F(y')` is measurable in $`(y', w')`. -/
 theorem measurable_lintegral_eNorm_integral_kernel [SFinite (volume : Measure (ι → A))]
     {Y Y' Z : Type*} [MeasurableSpace Y] [MeasurableSpace Y'] [MeasurableSpace Z]
     {μ : Measure Y} [SFinite μ]
@@ -440,10 +461,11 @@ theorem measurable_lintegral_eNorm_integral_kernel [SFinite (volume : Measure (�
     (hG.comp (f := fun r : ((Y' × (ι → A)) × Y) × (ι → A) ↦ (r.1.1.1, r.1.2, r.2))
       (by fun_prop))).stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
 
-/-- **Plancherel's inequality in `w` after Cauchy–Schwarz in `z`.** Let `g` be measurable, let
-almost every measure `ζ(y, w)` give mass at most `M` to `V`, and let `g(y, w, z)` vanish almost
-everywhere unless `z ∈ V`. The partial transform in `w` of the integral of `g` over `z` has
-square norm at most `(c_A / mod ξ)^|ι| · M` times that of `g`. -/
+/-- *Plancherel's inequality in $`w` after Cauchy–Schwarz in $`z`.* Let {lean}`g` be measurable, let
+almost every measure $`\zeta(y, w)` give mass at most {lean}`M` to {lean}`V`, and let $`g(y, w, z)`
+vanish almost everywhere unless $`z \in V`. The partial transform in $`w` of the integral of
+{lean}`g` over $`z` has square norm at most $`(c_A / \operatorname{mod} \xi)^{|\iota|} \cdot M`
+times that of {lean}`g`. -/
 theorem lintegral_lintegral_eNorm_integral_kernel_sq_le {Y Z : Type*}
     [MeasurableSpace Y] [MeasurableSpace Z] {μ : Measure Y} [SFinite μ]
     {ζ : Kernel (Y × (ι → A)) Z} [IsSFiniteKernel ζ] {V : Set Z} {M : ℝ≥0∞} (ξ : Aˣ)

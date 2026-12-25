@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Count
 public import TauCeti.SetTheory.Cardinal.Finite
 import Mathlib.Logic.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Matching countable enumerations of a counting measure
 

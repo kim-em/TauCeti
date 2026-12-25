@@ -10,40 +10,44 @@ public import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure point, absolutely continuous and singular continuous parts of a measure
 
-Let `X` be a space with measurable singletons, `ν` a reference measure with zero singleton masses,
-such as Lebesgue measure, and `μ` an s-finite measure with a Lebesgue decomposition relative to
-`ν` (for instance, `ν` σ-finite). Then `μ` splits as
-`μ = atomicPart μ + ν.withDensity (μ.rnDeriv ν) + singularContinuousPart μ ν`: a part carried by
-a countable set, the absolutely continuous part of the Lebesgue decomposition, and a part that is
-mutually singular to `ν` and gives zero mass to every singleton. This split is unique. On a
-countably separated space, such as `ℝ` with its Borel σ-algebra, the singular continuous part of a
-σ-finite measure has no atoms (in the sense of `MeasureTheory.Measure.IsAtom`). For the diagonal
-measures of a projection-valued measure on `ℝ` and `ν` Lebesgue measure, the three parts are the
-pure point, absolutely continuous and singular continuous spectral types.
+Let $`X` be a space with measurable singletons, $`\nu` a reference measure with zero singleton
+masses, such as Lebesgue measure, and $`\mu` an s-finite measure with a Lebesgue decomposition
+relative to $`\nu` (for instance, $`\nu` σ-finite). Then $`\mu` splits as
+{forward_lean (ns := MeasureTheory.Measure)}`∀ {X : Type*} [MeasurableSpace X] (μ ν : MeasureTheory.Measure X), μ = atomicPart μ + ν.withDensity (μ.rnDeriv ν) + singularContinuousPart μ ν`:
+a part carried by a countable set, the absolutely continuous part of the Lebesgue decomposition, and
+a part that is mutually singular to $`\nu` and gives zero mass to every singleton. This split is
+unique. On a countably separated space, such as $`\mathbb{R}` with its Borel σ-algebra, the singular
+continuous part of a σ-finite measure has no atoms (in the sense of
+{name}`MeasureTheory.Measure.IsAtom`). For the diagonal measures of a projection-valued measure on
+$`\mathbb{R}` and $`\nu` Lebesgue measure, the three parts are the pure point, absolutely continuous
+and singular continuous spectral types.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.singularContinuousPart μ ν`: the singular part, relative to `ν`, of the
-  diffuse part of `μ`.
+* {forward_lean}`MeasureTheory.Measure.singularContinuousPart μ ν`: the singular part, relative
+  to $`\nu`, of the diffuse part of $`\mu`.
 
 ## Main results
 
-* `MeasureTheory.Measure.not_isAtom_singularContinuousPart`: the singular continuous part of a
-  σ-finite measure on a countably separated space has no atoms.
-* `MeasureTheory.Measure.singularContinuousPart_eq_restrict_singularPart`: it is the restriction
-  of the singular part to the points of zero singleton mass.
-* `MeasureTheory.Measure.atomicPart_add_withDensity_rnDeriv_add_singularContinuousPart`: the
-  pure point, absolutely continuous and singular continuous split.
-* `eq_atomicPart_and_eq_withDensity_rnDeriv_and_eq_singularContinuousPart_of_eq_add` (in
-  `MeasureTheory.Measure`): its uniqueness.
+* {forward}`MeasureTheory.Measure.not_isAtom_singularContinuousPart`: the singular continuous part
+  of a σ-finite measure on a countably separated space has no atoms.
+* {forward}`MeasureTheory.Measure.singularContinuousPart_eq_restrict_singularPart`: it is the
+  restriction of the singular part to the points of zero singleton mass.
+* {forward}`MeasureTheory.Measure.atomicPart_add_withDensity_rnDeriv_add_singularContinuousPart`:
+  the pure point, absolutely continuous and singular continuous split.
+* {forward (full := MeasureTheory.Measure.eq_atomicPart_and_eq_withDensity_rnDeriv_and_eq_singularContinuousPart_of_eq_add)}`eq_atomicPart_and_eq_withDensity_rnDeriv_and_eq_singularContinuousPart_of_eq_add`
+  (in {name}`MeasureTheory.Measure`): its uniqueness.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99,
   AMS 2009, Section 3.3.
 -/
 
@@ -58,8 +62,8 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X] {μ ν : Measure X}
 
-/-- The **singular continuous part** of `μ` relative to `ν`: the part of the diffuse part of `μ`
-that is mutually singular to `ν`. -/
+/-- The *singular continuous part* of {lean}`μ` relative to {lean}`ν`: the part of the diffuse part
+of {lean}`μ` that is mutually singular to {lean}`ν`. -/
 def singularContinuousPart (μ ν : Measure X) : Measure X :=
   (diffusePart μ).singularPart ν
 
@@ -107,7 +111,8 @@ theorem singularContinuousPart_zero_right (μ : Measure X) :
 theorem singularContinuousPart_self (μ : Measure X) : singularContinuousPart μ μ = 0 :=
   singularContinuousPart_eq_zero_of_ac .rfl
 
-/-- A measure with a density relative to `ν` has zero singular continuous part relative to `ν`. -/
+/-- A measure with a density relative to {lean}`ν` has zero singular continuous part relative to
+{lean}`ν`. -/
 @[simp]
 theorem singularContinuousPart_withDensity (ν : Measure X) (f : X → ℝ≥0∞) :
     singularContinuousPart (ν.withDensity f) ν = 0 :=
@@ -168,10 +173,10 @@ theorem not_isAtom_singularContinuousPart [CountablySeparated X] (μ ν : Measur
   have := measurableSingletonClass_of_countablySeparated (α := X)
   not_isAtom_of_nullSingletonClass s
 
-/-- **Pure point, absolutely continuous and singular continuous decomposition.** On a space with
-measurable singletons, an s-finite measure `μ` having a Lebesgue decomposition relative to a
-measure `ν` with zero singleton masses is the sum of its atomic part, the absolutely continuous
-part of its Lebesgue decomposition, and its singular continuous part. -/
+/-- *Pure point, absolutely continuous and singular continuous decomposition.* On a space with
+measurable singletons, an s-finite measure {lean}`μ` having a Lebesgue decomposition relative to a
+measure {lean}`ν` with zero singleton masses is the sum of its atomic part, the absolutely
+continuous part of its Lebesgue decomposition, and its singular continuous part. -/
 theorem atomicPart_add_withDensity_rnDeriv_add_singularContinuousPart [MeasurableSingletonClass X]
     (μ ν : Measure X) [SFinite μ] [NullSingletonClass ν] [HaveLebesgueDecomposition μ ν] :
     atomicPart μ + ν.withDensity (μ.rnDeriv ν) + singularContinuousPart μ ν = μ := by
@@ -182,11 +187,11 @@ theorem atomicPart_add_withDensity_rnDeriv_add_singularContinuousPart [Measurabl
   rw [singularContinuousPart_eq_restrict_singularPart μ ν, hat, add_right_comm,
     restrict_add_restrict_compl hA, singularPart_add_rnDeriv]
 
-/-- **Uniqueness of the pure point, absolutely continuous and singular continuous split.**
-Relative to a measure `ν` with zero singleton masses, if `μ = a + ν.withDensity f + s`, where `a`
-is carried by a countable set, `f` is measurable, and `s` is mutually singular to `ν` and gives
-zero mass to every singleton, then `a`, `ν.withDensity f` and `s` are the atomic, absolutely
-continuous and singular continuous parts of `μ`. -/
+/-- *Uniqueness of the pure point, absolutely continuous and singular continuous split.* Relative to
+a measure {lean}`ν` with zero singleton masses, if {lean}`μ = a + ν.withDensity f + s`, where
+{lean}`a` is carried by a countable set, {lean}`f` is measurable, and {lean}`s` is mutually singular
+to {lean}`ν` and gives zero mass to every singleton, then {lean}`a`, {lean}`ν.withDensity f` and
+{lean}`s` are the atomic, absolutely continuous and singular continuous parts of {lean}`μ`. -/
 theorem eq_atomicPart_and_eq_withDensity_rnDeriv_and_eq_singularContinuousPart_of_eq_add
     [NullSingletonClass ν] {a s : Measure X} {f : X → ℝ≥0∞} {S : Set X} (hS : S.Countable)
     (ha : a Sᶜ = 0) (hf : Measurable f) (hs : s ⟂ₘ ν) [NullSingletonClass s]

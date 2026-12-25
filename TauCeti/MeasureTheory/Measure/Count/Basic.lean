@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting measure under bijections
 
 A bijection of countable types with measurable singletons preserves counting measure
-(`Equiv.measurePreserving_count`).
+({forward}`Equiv.measurePreserving_count`).
 
 ## References
 
 The statement is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
-2026 Anthropic PBC), `src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean`.
+2026 Anthropic PBC),
+[src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean).
 -/
 
 public section

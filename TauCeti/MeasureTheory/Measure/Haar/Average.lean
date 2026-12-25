@@ -9,31 +9,36 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averages over balls for an additive Haar measure
 
 For an additive Haar measure on a finite-dimensional real normed space, the measure of a ball of
-radius `R` is `(R / ρ) ^ dim E` times the measure of a ball of radius `ρ`. Consequently the average
-of a nonnegative function over a ball `B(x, ρ) ⊆ B(x₀, R)` is at most `(R / ρ) ^ dim E` times its
-average over `B(x₀, R)`: the integral can only grow on the larger ball, and the ratio of the
-volumes is explicit. This comparison is the basic step of stopping-time arguments with balls.
+radius $`R` is $`(R / \rho)^{\dim E}` times the measure of a ball of radius $`\rho`. Consequently
+the average of a nonnegative function over a ball $`B(x, \rho) \subseteq B(x_0, R)` is at most
+$`(R / \rho)^{\dim E}` times its average over $`B(x_0, R)`: the integral can only grow on the larger
+ball, and the ratio of the volumes is explicit. This comparison is the basic step of stopping-time
+arguments with balls.
 
 ## Main statements
 
-* `TauCeti.ofReal_rpow_neg_finrank_mul_addHaar_closedBall`: `r^(-dim E) μ(closedBall x r)` is the
-  measure of the closed unit ball.
-* `TauCeti.addHaar_closedBall_mul_eq_mul_addHaar_ball`: the closed ball of radius `s r` has
-  `s ^ dim E` times the measure of the open ball of radius `r`.
-* `TauCeti.setLAverage_ball_le`: the average over `B(x, ρ) ⊆ B(x₀, R)` is at most
-  `(R / ρ) ^ dim E` times the average over `B(x₀, R)`.
-* `TauCeti.setAverage_ball_le`: the same for the Bochner average of an a.e. nonnegative real
-  function.
-* `TauCeti.setIntegral_ball_le_of_setAverage_ball_le`: an averaged decay bound
-  `⨍_{B(x, ρ)} f ≤ K (ρ / R) ⨍_{B(x₀, R)} g` gives the integrated one
-  `∫_{B(x, ρ)} f ≤ K (ρ / R) ^ (dim E + 1) ∫_{B(x₀, R)} g`.
-* `TauCeti.mul_ofReal_div_pow_le_setLAverage_ball`: if `g ≥ δ` on `B(z, ρ) ⊆ B(c, r)`, the
-  average of `g` over `B(c, r)` is at least `δ (ρ / r) ^ dim E`.
+* {forward}`TauCeti.ofReal_rpow_neg_finrank_mul_addHaar_closedBall`:
+  $`r^{-\dim E} \mu(\operatorname{closedBall}(x, r))` is the measure of the closed unit ball.
+* {forward}`TauCeti.addHaar_closedBall_mul_eq_mul_addHaar_ball`: the closed ball of radius $`s r`
+  has $`s^{\dim E}` times the measure of the open ball of radius $`r`.
+* {forward}`TauCeti.setLAverage_ball_le`: the average over $`B(x, \rho) \subseteq B(x_0, R)` is at
+  most $`(R / \rho)^{\dim E}` times the average over $`B(x_0, R)`.
+* {forward}`TauCeti.setAverage_ball_le`: the same for the Bochner average of an a.e. nonnegative
+  real function.
+* {forward}`TauCeti.setIntegral_ball_le_of_setAverage_ball_le`: an averaged decay bound
+  $`⨍_{B(x, \rho)} f \le K (\rho / R) ⨍_{B(x_0, R)} g` gives the integrated one
+  $`\int_{B(x, \rho)} f \le K (\rho / R)^{\dim E + 1} \int_{B(x_0, R)} g`.
+* {forward}`TauCeti.mul_ofReal_div_pow_le_setLAverage_ball`: if $`g \ge \delta` on
+  $`B(z, \rho) \subseteq B(c, r)`, the average of $`g` over $`B(c, r)` is at least
+  $`\delta (\rho / r)^{\dim E}`.
 -/
 
 public section
@@ -46,22 +51,22 @@ open scoped ENNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The measure of a closed ball of radius `r > 0`, normalized by `r^(-n)` with `n` the dimension,
-is the measure of the closed unit ball. -/
+/-- The measure of a closed ball of radius $`r > 0`, normalized by $`r^{-n}` with $`n` the
+dimension, is the measure of the closed unit ball. -/
 theorem ofReal_rpow_neg_finrank_mul_addHaar_closedBall (x : E) {r : ℝ} (hr : 0 < r) :
     ENNReal.ofReal (r ^ (-(finrank ℝ E : ℝ))) * μ (closedBall x r) = μ (closedBall 0 1) := by
   rw [Measure.addHaar_closedBall' μ x hr.le, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
   simp [Real.rpow_neg hr.le, hr.ne']
 
-/-- Scaling the radius by `s ≥ 0` multiplies the measure of a ball by `s ^ dim E`, comparing the
-closed ball of radius `s r` with the open ball of radius `r > 0` about the same centre. -/
+/-- Scaling the radius by $`s \ge 0` multiplies the measure of a ball by $`s^{\dim E}`, comparing
+the closed ball of radius $`s r` with the open ball of radius $`r > 0` about the same centre. -/
 theorem addHaar_closedBall_mul_eq_mul_addHaar_ball (x : E) {s r : ℝ} (hs : 0 ≤ s) (hr : 0 < r) :
     μ (closedBall x (s * r)) = ENNReal.ofReal s ^ finrank ℝ E * μ (ball x r) := by
   rw [Measure.addHaar_closedBall μ x (mul_nonneg hs hr.le), Measure.addHaar_ball_of_pos μ x hr,
     mul_pow, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow hs, mul_assoc]
 
-/-- The average over a ball `B(x, ρ) ⊆ B(x₀, R)` is at most `(R / ρ) ^ dim E` times the average over
-`B(x₀, R)`. -/
+/-- The average over a ball $`B(x, \rho) \subseteq B(x_0, R)` is at most $`(R / \rho)^{\dim E}`
+times the average over $`B(x_0, R)`. -/
 theorem setLAverage_ball_le (g : E → ℝ≥0∞) {x x₀ : E} {ρ R : ℝ} (hρ : 0 < ρ)
     (hsub : ball x ρ ⊆ ball x₀ R) :
     ⨍⁻ y in ball x ρ, g y ∂μ ≤
@@ -76,9 +81,9 @@ theorem setLAverage_ball_le (g : E → ℝ≥0∞) {x x₀ : E} {ρ R : ℝ} (h�
     rw [Measure.addHaar_ball_mul_of_pos μ x₀ (div_pos hR hρ), Measure.addHaar_ball_center μ x]
   rw [hball, ENNReal.mul_div_cancel_right (measure_ball_pos μ x hρ).ne' measure_ball_lt_top.ne]
 
-/-- The real form of `TauCeti.setLAverage_ball_le`: the average of a function `g`, integrable and
-a.e. nonnegative on `B(x₀, R)`, over a ball `B(x, ρ) ⊆ B(x₀, R)` is at most `(R / ρ) ^ dim E`
-times its average over `B(x₀, R)`. -/
+/-- The real form of {name}`TauCeti.setLAverage_ball_le`: the average of a function {lean}`g`,
+integrable and a.e. nonnegative on $`B(x_0, R)`, over a ball $`B(x, \rho) \subseteq B(x_0, R)` is at
+most $`(R / \rho)^{\dim E}` times its average over $`B(x_0, R)`. -/
 theorem setAverage_ball_le {g : E → ℝ} {x x₀ : E} {ρ R : ℝ} (hρ : 0 < ρ)
     (hsub : ball x ρ ⊆ ball x₀ R) (hg : IntegrableOn g (ball x₀ R) μ)
     (h0 : 0 ≤ᵐ[μ.restrict (ball x₀ R)] g) :
@@ -90,10 +95,10 @@ theorem setAverage_ball_le {g : E → ℝ} {x x₀ : E} {ρ R : ℝ} (hρ : 0 < 
     ← ENNReal.ofReal_mul (by positivity)] at h
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by positivity) (average_nonneg_of_ae h0))).1 h
 
-/-- **Integrated decay from averaged decay.** An averaged decay bound on two balls gives the
-integrated one, one order faster: if `⨍_{B(x, ρ)} f ≤ K (ρ / R) ⨍_{B(x₀, R)} g` with `0 ≤ ρ`,
-then `∫_{B(x, ρ)} f ≤ K (ρ / R) ^ (dim E + 1) ∫_{B(x₀, R)} g`, since
-`μ(B(x, ρ)) = (ρ / R) ^ dim E μ(B(x₀, R))`. The balls need not be concentric. -/
+/-- *Integrated decay from averaged decay.* An averaged decay bound on two balls gives the
+integrated one, one order faster: if $`⨍_{B(x, \rho)} f \le K (\rho / R) ⨍_{B(x_0, R)} g` with
+$`0 \le \rho`, then $`\int_{B(x, \rho)} f \le K (\rho / R)^{\dim E + 1} \int_{B(x_0, R)} g`, since
+$`\mu(B(x, \rho)) = (\rho / R)^{\dim E} \mu(B(x_0, R))`. The balls need not be concentric. -/
 theorem setIntegral_ball_le_of_setAverage_ball_le {f g : E → ℝ} {x x₀ : E} {ρ R K : ℝ}
     (hρ : 0 ≤ ρ) (h : ⨍ y in ball x ρ, f y ∂μ ≤ K * (ρ / R) * ⨍ y in ball x₀ R, g y ∂μ) :
     ∫ y in ball x ρ, f y ∂μ ≤ K * (ρ / R) ^ (finrank ℝ E + 1) * ∫ y in ball x₀ R, g y ∂μ := by
@@ -111,9 +116,10 @@ theorem setIntegral_ball_le_of_setAverage_ball_le {f g : E → ℝ} {x x₀ : E}
   field_simp
   ring
 
-/-- **A lower bound from a sub-ball.** If `g ≥ δ` on a ball `B(z, ρ) ⊆ B(c, r)`, then the average
-of `g` over `B(c, r)` is at least `δ (ρ / r) ^ dim E`. With `g = ‖f - a‖ₑ` and `a` the average of
-`f` over `B(c, r)`, this bounds the mean oscillation of `f` on `B(c, r)` from below. -/
+/-- *A lower bound from a sub-ball.* If $`g \ge \delta` on a ball $`B(z, \rho) \subseteq B(c, r)`,
+then the average of {lean}`g` over $`B(c, r)` is at least $`\delta (\rho / r)^{\dim E}`. With
+$`g = \|f - a\|_e` and $`a` the average of $`f` over $`B(c, r)`, this bounds the mean oscillation of
+$`f` on $`B(c, r)` from below. -/
 theorem mul_ofReal_div_pow_le_setLAverage_ball {g : E → ℝ≥0∞} {c z : E} {r ρ : ℝ} {δ : ℝ≥0∞}
     (hρ : 0 < ρ) (hsub : ball z ρ ⊆ ball c r) (h : ∀ y ∈ ball z ρ, δ ≤ g y) :
     δ * ENNReal.ofReal ((ρ / r) ^ finrank ℝ E) ≤ ⨍⁻ y in ball c r, g y ∂μ := by

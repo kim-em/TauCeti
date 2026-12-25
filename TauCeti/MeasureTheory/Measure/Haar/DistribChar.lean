@@ -13,62 +13,70 @@ import Mathlib.RingTheory.Complex
 import Mathlib.RingTheory.Norm.Transitivity
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables along the distributive Haar character
 
-Let a group `G` act distributively and continuously on a locally compact additive group `A`.
-Mathlib's distributive Haar character `MeasureTheory.distribHaarChar A g` is the factor by which
-`g` scales additive Haar measure: `μ (g • s) = distribHaarChar A g * μ s`. This file states the
-same fact for pushforwards and integrals,
+Let a group $`G` act distributively and continuously on a locally compact additive group $`A`.
+Mathlib's distributive Haar character {name}`MeasureTheory.distribHaarChar` applied to $`A` and
+$`g`, written $`\operatorname{distribHaarChar}(A, g)`, is the factor by which $`g` scales additive
+Haar measure: $`\mu(g \cdot s) = \operatorname{distribHaarChar}(A, g) \cdot \mu(s)`. This file
+states the same fact for pushforwards and integrals,
 
-`μ.map (g • ·) = (distribHaarChar A g)⁻¹ • μ`,
+$`\operatorname{map}(g \cdot \cdot)\,\mu = \operatorname{distribHaarChar}(A, g)^{-1} \cdot \mu`,
 
-`∫ x, f (g • x) ∂μ = (distribHaarChar A g)⁻¹ • ∫ x, f x ∂μ`,
+$`\int f(g \cdot x) \, d\mu(x) = \operatorname{distribHaarChar}(A, g)^{-1} \cdot \int f(x) \, d\mu(x)`,
 
-which is the form in which the character enters Fourier analysis: for a field `F` acting on
-itself, `distribHaarChar F a` is the module `|a|_F` of `a ∈ Fˣ`, and the substitution `x ↦ a x`
-in an integral over `F` produces the factor `|a|_F⁻¹`.
+which is the form in which the character enters Fourier analysis: for a field $`F` acting on itself,
+$`\operatorname{distribHaarChar}(F, a)` is the module $`|a|_F` of $`a \in F^x`, and the substitution
+$`x \mapsto a x` in an integral over $`F` produces the factor $`|a|_F^{-1}`.
 
-The module of the archimedean fields is computed here: a nonzero real scalar `a` scales Haar
-measure on a finite-dimensional real space `E` by `|a| ^ dim_ℝ E`, and a nonzero complex scalar
-scales Haar measure on a finite-dimensional complex space by `|a| ^ dim_ℝ E` as well. In
-particular the module of `ℝ` is the usual absolute value and the module of `ℂ` is
-`|a| ^ 2 = a * conj a`. The module of a nonarchimedean local field is
-`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue`.
+The module of the archimedean fields is computed here: a nonzero real scalar $`a` scales Haar
+measure on a finite-dimensional real space $`E` by $`|a|^{\dim_{\mathbb{R}} E}`, and a nonzero
+complex scalar scales Haar measure on a finite-dimensional complex space by
+$`|a|^{\dim_{\mathbb{R}} E}` as well. In particular the module of $`\mathbb{R}` is the usual
+absolute value and the module of $`\mathbb{C}` is $`|a|^2 = a \cdot \operatorname{conj}(a)`. The
+module of a nonarchimedean local field is
+{name (scope := "TauCeti.NumberTheory.LocalField.Haar.Character")}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue`.
 
-Intertwining additive homeomorphisms preserve the character, and pulling an action back
-through a group homomorphism evaluates the original character at the image element. In
-particular a continuous involution of a commutative ring does not change the character of a unit
-(`MeasureTheory.distribHaarChar_star`). Neither does negation (`MeasureTheory.distribHaarChar_neg`):
-the character of `-1` is a positive square root of `1`.
+Intertwining additive homeomorphisms preserve the character, and pulling an action back through a
+group homomorphism evaluates the original character at the image element. In particular a continuous
+involution of a commutative ring does not change the character of a unit
+({forward}`MeasureTheory.distribHaarChar_star`). Neither does negation
+({forward}`MeasureTheory.distribHaarChar_neg`): the character of $`-1` is a positive square root of
+$`1`.
 
 ## Main results
 
-* `MeasureTheory.Measure.map_smul_eq_inv_distribHaarChar_smul`: pushing a Haar measure forward
-  along `g • ·` divides it by `distribHaarChar A g`.
-* `MeasureTheory.measure_setOf_units_mul_mem`: for a unit `u` of a locally compact ring, the set
-  of the `x` with `u * x ∈ s` has measure `(distribHaarChar A u)⁻¹ * μ s`.
-* `MeasureTheory.Measure.map_smul_withDensity`: a measure with density `f` with respect to a Haar
-  measure is invariant under `g • ·` when `distribHaarChar A g * f (g • x) = f x`.
-* `MeasureTheory.integral_comp_smul_eq_inv_distribHaarChar_smul`: the corresponding change of
-  variables for Bochner integrals.
-* `MeasureTheory.distribHaarChar_eq_nnnorm_det`: a group acting `ℝ`-linearly on a
+* {forward}`MeasureTheory.Measure.map_smul_eq_inv_distribHaarChar_smul`: pushing a Haar measure
+  forward along $`g \cdot \cdot` divides it by $`\operatorname{distribHaarChar}(A, g)`.
+* {forward}`MeasureTheory.measure_setOf_units_mul_mem`: for a unit $`u` of a locally compact ring,
+  the set of the $`x` with $`u \cdot x \in s` has measure
+  $`\operatorname{distribHaarChar}(A, u)^{-1} \cdot \mu(s)`.
+* {forward}`MeasureTheory.Measure.map_smul_withDensity`: a measure with density $`f` with respect to
+  a Haar measure is invariant under $`g \cdot \cdot` when
+  $`\operatorname{distribHaarChar}(A, g) \cdot f(g \cdot x) = f(x)`.
+* {forward}`MeasureTheory.integral_comp_smul_eq_inv_distribHaarChar_smul`: the corresponding change
+  of variables for Bochner integrals.
+* {forward}`MeasureTheory.distribHaarChar_eq_nnnorm_det`: a group acting $`\mathbb{R}`-linearly on a
   finite-dimensional real space scales Haar measure by the absolute value of the determinant.
-* `MeasureTheory.distribHaarChar_real_eq`, `MeasureTheory.distribHaarChar_complex_eq`: the
-  module of a nonzero real, resp. complex, scalar acting on a finite-dimensional space `E` is
-  `|a| ^ dim_ℝ E`.
+* {forward}`MeasureTheory.distribHaarChar_real_eq`,
+  {forward}`MeasureTheory.distribHaarChar_complex_eq`: the module of a nonzero real, resp. complex,
+  scalar acting on a finite-dimensional space $`E` is $`|a|^{\dim_{\mathbb{R}} E}`.
 
-* `MeasureTheory.Measure.map_smul_eq_self_iff_distribHaarChar_eq_one`: the character-one criterion
-  for preserving a regular additive Haar measure, and
-  `MeasureTheory.Measure.measurePreserving_smul_of_distribHaarChar_eq_one`, its sufficient half
-  for every additive Haar measure on a σ-compact group.
-* `MeasureTheory.distribHaarChar_eq_one_of_mem_unitary`: a unitary unit has character one.
+* {forward}`MeasureTheory.Measure.map_smul_eq_self_iff_distribHaarChar_eq_one`: the character-one
+  criterion for preserving a regular additive Haar measure, and
+  {forward}`MeasureTheory.Measure.measurePreserving_smul_of_distribHaarChar_eq_one`, its sufficient
+  half for every additive Haar measure on a σ-compact group.
+* {forward}`MeasureTheory.distribHaarChar_eq_one_of_mem_unitary`: a unitary unit has character one.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §2.2.
-* A. Weil, *Basic Number Theory*, Chapter I, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §2.2.
+* A. Weil, _Basic Number Theory_, Chapter I, §2.
 -/
 
 public section
@@ -139,7 +147,7 @@ theorem distribHaarChar_compHom {A G H : Type*}
 
 /-- In a locally compact commutative ring with a continuous involution, a unit and its conjugate
 scale additive Haar measure by the same factor: the involution is an additive homeomorphism that
-carries multiplication by `g` to multiplication by `star g`. -/
+carries multiplication by {lean}`g` to multiplication by {lean}`star g`. -/
 @[simp]
 theorem distribHaarChar_star {A : Type*} [CommRing A] [StarRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [ContinuousStar A] [LocallyCompactSpace A] (g : Aˣ) :
@@ -150,15 +158,15 @@ theorem distribHaarChar_star {A : Type*} [CommRing A] [StarRing A] [TopologicalS
     ).distribHaarChar_eq g (star g) (fun x ↦ star_mul' (g : A) x) |>.symm
 
 /-- In a locally compact ring, a unit and its negative scale additive Haar measure by the same
-factor: the character of `-1` is a positive real number whose square is `1`. -/
+factor: the character of $`-1` is a positive real number whose square is $`1`. -/
 @[simp]
 theorem distribHaarChar_neg {A : Type*} [Ring A] [TopologicalSpace A] [IsTopologicalRing A]
     [LocallyCompactSpace A] (u : Aˣ) : distribHaarChar A (-u) = distribHaarChar A u := by
   have h : distribHaarChar A (-1 : Aˣ) ^ 2 = 1 := by rw [← map_pow, neg_one_sq, map_one]
   rw [neg_eq_neg_one_mul, map_mul, (pow_eq_one_iff_of_nonneg zero_le two_ne_zero).1 h, one_mul]
 
-/-- For a unit `u` of a locally compact ring and a regular additive Haar measure `μ`, the set of
-the `x` with `u * x ∈ s` has measure `(distribHaarChar A u)⁻¹ * μ s`. -/
+/-- For a unit {lean}`u` of a locally compact ring and a regular additive Haar measure {lean}`μ`,
+the set of the $`x` with $`u \cdot x \in s` has measure {lean}`(distribHaarChar A u)⁻¹ * μ s`. -/
 theorem measure_setOf_units_mul_mem {A : Type*} [Ring A] [TopologicalSpace A]
     [IsTopologicalRing A] [LocallyCompactSpace A] [MeasurableSpace A] [BorelSpace A]
     (μ : Measure A) [μ.IsAddHaarMeasure] [μ.Regular] (u : Aˣ) (s : Set A) :
@@ -169,7 +177,8 @@ theorem measure_setOf_units_mul_mem {A : Type*} [Ring A] [TopologicalSpace A]
   rw [h, ← distribHaarChar_mul, map_inv, ENNReal.coe_inv distribHaarChar_pos.ne']
 
 /-- In a locally compact commutative ring with a continuous involution, a unitary unit
-(`star u * u = 1`) has Haar character one: it has the same character as its inverse `star u`. -/
+({lean}`star u * u = 1`) has Haar character one: it has the same character as its inverse
+{lean}`star u`. -/
 theorem distribHaarChar_eq_one_of_mem_unitary {A : Type*} [CommRing A] [StarRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [ContinuousStar A] [LocallyCompactSpace A] {u : Aˣ}
     (hu : (u : A) ∈ unitary A) : distribHaarChar A u = 1 := by
@@ -184,17 +193,17 @@ variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A] [Topolo
 
 namespace Measure
 
-/-- Pushing an additive Haar measure forward along `g • ·` divides it by the distributive Haar
-character of `g`. -/
+/-- Pushing an additive Haar measure forward along $`g \cdot \cdot` divides it by the distributive
+Haar character of {lean}`g`. -/
 theorem map_smul_eq_inv_distribHaarChar_smul (g : G) :
     μ.map (g • ·) = (distribHaarChar A g)⁻¹ • μ := by
   ext s hs
   rw [map_apply (continuous_const_smul g).measurable hs, preimage_smul, smul_apply,
     ← distribHaarChar_mul, map_inv, nnreal_smul_coe_apply]
 
-/-- A measure with density `f` with respect to an additive Haar measure `μ` is invariant under
-`g • ·` when `f` scales by the inverse of the distributive Haar character of `g`:
-`distribHaarChar A g * f (g • x) = f x`. -/
+/-- A measure with density {lean}`f` with respect to an additive Haar measure {lean}`μ` is invariant
+under $`g \cdot \cdot` when {lean}`f` scales by the inverse of the distributive Haar character of
+{lean}`g`: $`\operatorname{distribHaarChar}(A, g) \cdot f(g \cdot x) = f(x)`. -/
 theorem map_smul_withDensity {f : A → ℝ≥0∞} (g : G)
     (hfg : ∀ x, (distribHaarChar A g : ℝ≥0∞) * f (g • x) = f x) :
     (μ.withDensity f).map (g • ·) = μ.withDensity f := by
@@ -209,9 +218,9 @@ theorem map_smul_withDensity {f : A → ℝ≥0∞} (g : G)
 
 end Measure
 
-/-- **Change of variables along the distributive Haar character**: for an additive Haar measure
-`μ`, `∫ x, f (g • x) ∂μ = (distribHaarChar A g)⁻¹ • ∫ x, f x ∂μ`. No integrability hypothesis is
-needed. -/
+/-- *Change of variables along the distributive Haar character*: for an additive Haar measure
+{lean}`μ`, {lean}`∫ x, f (g • x) ∂μ = (distribHaarChar A g)⁻¹ • ∫ x, f x ∂μ`. No integrability
+hypothesis is needed. -/
 theorem integral_comp_smul_eq_inv_distribHaarChar_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (f : A → E) (g : G) :
     ∫ x, f (g • x) ∂μ = ((distribHaarChar A g : ℝ))⁻¹ • ∫ x, f x ∂μ := by
@@ -223,8 +232,9 @@ section Archimedean
 
 variable (E : Type*) [NormedAddCommGroup E]
 
-/-- A group `G` acting `ℝ`-linearly on a finite-dimensional real normed space `E` scales additive
-Haar measure by the absolute value of the determinant: `distribHaarChar E g = ‖det (g • ·)‖₊`. -/
+/-- A group {lean}`G` acting $`\mathbb{R}`-linearly on a finite-dimensional real normed space
+{lean}`E` scales additive Haar measure by the absolute value of the determinant:
+$`\operatorname{distribHaarChar}(E, g) = \|\det(g \cdot \cdot)\|_+`. -/
 theorem distribHaarChar_eq_nnnorm_det [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [DistribMulAction G E] [SMulCommClass G ℝ E] [ContinuousConstSMul G E] (g : G) :
     distribHaarChar E g = ‖LinearMap.det (DistribSMul.toLinearMap ℝ E g)‖₊ := by
@@ -235,15 +245,17 @@ theorem distribHaarChar_eq_nnnorm_det [NormedSpace ℝ E] [FiniteDimensional ℝ
   rw [← Set.image_smul, ← ENNReal.ofReal_coe_nnreal, coe_nnNorm, Real.norm_eq_abs]
   exact Measure.addHaar_image_linearMap μ (DistribSMul.toLinearMap ℝ E g) _
 
-/-- A nonzero real scalar `a` scales additive Haar measure on a finite-dimensional real normed
-space `E` by `|a| ^ dim_ℝ E`. For `E = ℝ` the module of `a` is its absolute value. -/
+/-- A nonzero real scalar {lean}`a` scales additive Haar measure on a finite-dimensional real normed
+space {lean}`E` by $`|a|^{\dim_{\mathbb{R}} E}`. For $`E = \mathbb{R}` the module of {lean}`a` is
+its absolute value. -/
 theorem distribHaarChar_real_eq [NormedSpace ℝ E] [FiniteDimensional ℝ E] (a : ℝˣ) :
     distribHaarChar E a = ‖(a : ℝ)‖₊ ^ finrank ℝ E := by
   have h : DistribSMul.toLinearMap ℝ E a = (a : ℝ) • LinearMap.id := by ext; rfl
   simp [distribHaarChar_eq_nnnorm_det, h]
 
-/-- A nonzero complex scalar `a` scales additive Haar measure on a finite-dimensional complex
-normed space `E` by `|a| ^ dim_ℝ E`. For `E = ℂ` the module of `a` is `|a| ^ 2 = a * conj a`. -/
+/-- A nonzero complex scalar {lean}`a` scales additive Haar measure on a finite-dimensional complex
+normed space {lean}`E` by $`|a|^{\dim_{\mathbb{R}} E}`. For $`E = \mathbb{C}` the module of
+{lean}`a` is $`|a|^2 = a \cdot \operatorname{conj}(a)`. -/
 theorem distribHaarChar_complex_eq [NormedSpace ℂ E] [FiniteDimensional ℂ E] (a : ℂˣ) :
     distribHaarChar E a = ‖(a : ℂ)‖₊ ^ finrank ℝ E := by
   have h : DistribSMul.toLinearMap ℝ E a =
@@ -257,8 +269,8 @@ theorem distribHaarChar_complex_eq [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 end Archimedean
 
 open Measure in
-/-- The action of `g` preserves a regular additive Haar measure exactly when the distributive Haar
-character of `g` is `1`. -/
+/-- The action of {lean}`g` preserves a regular additive Haar measure exactly when the distributive
+Haar character of {lean}`g` is $`1`. -/
 theorem Measure.map_smul_eq_self_iff_distribHaarChar_eq_one (g : G) :
     μ.map (g • ·) = μ ↔ distribHaarChar A g = 1 := by
   rw [map_smul_eq_inv_distribHaarChar_smul]
@@ -270,8 +282,8 @@ theorem Measure.map_smul_eq_self_iff_distribHaarChar_eq_one (g : G) :
 
 omit [μ.Regular] in
 open Measure in
-/-- An element of Haar character `1` preserves every additive Haar measure on a σ-compact group.
-No regularity of `μ` is assumed. -/
+/-- An element of Haar character $`1` preserves every additive Haar measure on a σ-compact group.
+No regularity of {lean}`μ` is assumed. -/
 theorem Measure.measurePreserving_smul_of_distribHaarChar_eq_one [SigmaCompactSpace A]
     {g : G} (hg : distribHaarChar A g = 1) : MeasurePreserving (g • · : A → A) μ μ := by
   have he : MeasurableEmbedding (g • · : A → A) := (Homeomorph.smul g).measurableEmbedding

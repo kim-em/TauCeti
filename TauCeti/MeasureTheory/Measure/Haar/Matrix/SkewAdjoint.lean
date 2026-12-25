@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import TauCeti.Analysis.Matrix.SkewAdjoint
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Haar measures on skew-Hermitian matrices
 

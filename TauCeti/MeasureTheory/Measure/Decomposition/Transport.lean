@@ -9,6 +9,9 @@ public import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
 public import Mathlib.Probability.HasLaw
 public import Mathlib.MeasureTheory.Measure.Sub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport from mixed atomic and diffuse measures
@@ -18,11 +21,13 @@ exactly when its point masses can be assigned to target points without exceeding
 measure. Different source atoms may be sent to the same target point, so the condition concerns
 the sum of their images, not just the individual point masses.
 
-`exists_measurePreserving_of_atomic_assignment` extends any such assignment to a measurable
-transport map. The complementary diffuse measure is transported to the remainder of the target
-using `MeasureTheory.Measure.exists_measurePreserving_of_nullSingleton_of_measure_univ_eq`.
-`exists_hasLaw_iff_exists_atomic_assignment` gives the corresponding feasibility criterion for
-a.e.-measurable maps. There is no topology or transport cost in these statements.
+{forward (full := TauCeti.exists_measurePreserving_of_atomic_assignment)}`exists_measurePreserving_of_atomic_assignment`
+extends any such assignment to a measurable transport map. The complementary diffuse measure is
+transported to the remainder of the target using
+{name}`MeasureTheory.Measure.exists_measurePreserving_of_nullSingleton_of_measure_univ_eq`.
+{forward (full := TauCeti.exists_hasLaw_iff_exists_atomic_assignment)}`exists_hasLaw_iff_exists_atomic_assignment`
+gives the corresponding feasibility criterion for a.e.-measurable maps. There is no topology or
+transport cost in these statements.
 -/
 
 public section

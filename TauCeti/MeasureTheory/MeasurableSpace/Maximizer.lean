@@ -8,20 +8,26 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Indicator
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A measurable choice of maximizer among finitely many functions
 
-Let `F i : Ω → β`, `i ∈ s`, be finitely many functions into a complete linear order, and rank the
-indices by a map `r : ι → ℕ` that is injective on `s`. At each point `ω` choose, among the indices
-at which `F i ω` attains `⨆ j ∈ s, F j ω`, the one of least rank. The set where `i` is chosen is
-`TauCeti.firstMaxSet s r F i`. These sets partition `Ω` (`TauCeti.existsUnique_mem_firstMaxSet`),
-and they are measurable when the `F i` are (`TauCeti.measurableSet_firstMaxSet`).
+Let $`F i : \Omega \to \beta`, $`i \in s`, be finitely many functions into a complete linear order,
+and rank the indices by a map $`r : \iota \to \mathbb{N}` that is injective on $`s`. At each point
+$`\omega` choose, among the indices at which $`F i \omega` attains $`\sup_{j \in s} F(j, \omega)`,
+the one of least rank. The set where $`i` is chosen is {forward}`TauCeti.firstMaxSet` applied to
+$`s`, $`r`, $`F` and $`i`. These sets partition $`\Omega`
+({forward}`TauCeti.existsUnique_mem_firstMaxSet`), and they are measurable when the $`F i` are
+({forward}`TauCeti.measurableSet_firstMaxSet`).
 
-Placing a function `φ` on these sets splits it into a family with sum `φ`
-(`TauCeti.sum_indicator_firstMaxSet`), whose `F`-weighted sum is `φ ⨆ i ∈ s, F i`
-(`TauCeti.sum_indicator_firstMaxSet_mul`). This is how a supremum over finitely many measurable
-functions is realized measurably by one of them, as in duality arguments for maximal inequalities.
+Placing a function $`\varphi` on these sets splits it into a family with sum $`\varphi`
+({forward}`TauCeti.sum_indicator_firstMaxSet`), whose $`F`-weighted sum is
+$`\varphi \cdot \sup_{i \in s} F i` ({forward}`TauCeti.sum_indicator_firstMaxSet_mul`). This is how
+a supremum over finitely many measurable functions is realized measurably by one of them, as in
+duality arguments for maximal inequalities.
 -/
 
 public section
@@ -32,14 +38,15 @@ namespace TauCeti
 
 variable {Ω ι β : Type*} [CompleteLinearOrder β]
 
-/-- The set where `i` is the maximizer of `F` over `s` of least rank `r`: here `i ∈ s`, `F i`
-attains `⨆ j ∈ s, F j` and no `j ∈ s` of smaller rank does. It is empty when `i ∉ s`. -/
+/-- The set where {lean}`i` is the maximizer of {lean}`F` over {lean}`s` of least rank {lean}`r`:
+here $`i \in s`, {lean}`F i` attains {lean}`⨆ j ∈ s, F j` and no $`j \in s` of smaller rank does. It
+is empty when $`i \notin s`. -/
 def firstMaxSet (s : Finset ι) (r : ι → ℕ) (F : ι → Ω → β) (i : ι) : Set Ω :=
   {_ω | i ∈ s} ∩ {ω | ⨆ j ∈ s, F j ω ≤ F i ω} ∩
     ⋂ j ∈ s.filter (r · < r i), {ω | F j ω < ⨆ k ∈ s, F k ω}
 
-/-- A point lies in `firstMaxSet s r F i` when `i ∈ s`, `F i` equals the maximum over `s` there
-and every `j ∈ s` of smaller rank falls short of it. -/
+/-- A point lies in {lean}`firstMaxSet s r F i` when $`i \in s`, {lean}`F i` equals the maximum over
+{lean}`s` there and every $`j \in s` of smaller rank falls short of it. -/
 @[simp] theorem mem_firstMaxSet {s : Finset ι} {r : ι → ℕ} {F : ι → Ω → β} {i : ι} {ω : Ω} :
     ω ∈ firstMaxSet s r F i ↔
       i ∈ s ∧ F i ω = ⨆ j ∈ s, F j ω ∧ ∀ j ∈ s, r j < r i → F j ω < ⨆ k ∈ s, F k ω := by
@@ -48,7 +55,7 @@ and every `j ∈ s` of smaller rank falls short of it. -/
   refine and_congr_right fun hi ↦ and_congr_left fun _ ↦ ⟨fun h ↦ ?_, fun h ↦ h.ge⟩
   exact le_antisymm (le_iSup₂ (f := fun j _ ↦ F j ω) i hi) h
 
-/-- The sets `firstMaxSet s r F i` are measurable when every `F i` is. -/
+/-- The sets {lean}`firstMaxSet s r F i` are measurable when every {lean}`F i` is. -/
 theorem measurableSet_firstMaxSet [TopologicalSpace β] [OrderTopology β]
     [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β] {m : MeasurableSpace Ω}
     (s : Finset ι) (r : ι → ℕ) {F : ι → Ω → β} (hF : ∀ i, Measurable (F i)) (i : ι) :
@@ -58,8 +65,8 @@ theorem measurableSet_firstMaxSet [TopologicalSpace β] [OrderTopology β]
   exact ((MeasurableSet.const _).inter (measurableSet_le hM (hF i))).inter
     (Finset.measurableSet_biInter _ fun j _ ↦ measurableSet_lt (hF j) hM)
 
-/-- If the rank `r` is injective on `s`, every point lies in exactly one of the sets
-`firstMaxSet s r F i`; its index lies in `s`. -/
+/-- If the rank {lean}`r` is injective on {lean}`s`, every point lies in exactly one of the sets
+{lean}`firstMaxSet s r F` applied to $`i`; its index lies in {lean}`s`. -/
 theorem existsUnique_mem_firstMaxSet {s : Finset ι} (hs : s.Nonempty) {r : ι → ℕ}
     (hr : InjOn r s) (F : ι → Ω → β) (ω : Ω) :
     ∃! i, ω ∈ firstMaxSet s r F i := by
@@ -80,8 +87,8 @@ theorem existsUnique_mem_firstMaxSet {s : Finset ι} (hs : s.Nonempty) {r : ι �
   · exact (hlt hj hji).ne hjM
   · exact (hjlt i hi hji).ne hiM'
 
-/-- Placing `φ` on the sets `firstMaxSet s r F i`, `i ∈ s`, splits it into a family with
-sum `φ`. -/
+/-- Placing {lean}`φ` on the sets {lean}`firstMaxSet s r F` applied to $`i`, $`i \in s`, splits it
+into a family with sum {lean}`φ`. -/
 theorem sum_indicator_firstMaxSet {M : Type*} [AddCommMonoid M] {s : Finset ι} (hs : s.Nonempty)
     {r : ι → ℕ} (hr : InjOn r s) (F : ι → Ω → β) (φ : Ω → M) (ω : Ω) :
     ∑ i ∈ s, (firstMaxSet s r F i).indicator φ ω = φ ω := by
@@ -91,8 +98,8 @@ theorem sum_indicator_firstMaxSet {M : Type*} [AddCommMonoid M] {s : Finset ι} 
   rw [Finset.sum_eq_single_of_mem i hi fun j _ hji ↦ indicator_of_notMem (hωj j hji) _,
     indicator_of_mem hωi]
 
-/-- Placing `φ` on the sets `firstMaxSet s r F i`, `i ∈ s`, gives a family whose `F`-weighted sum
-is `φ ⨆ i ∈ s, F i`. -/
+/-- Placing {lean}`φ` on the sets {lean}`firstMaxSet s r F` applied to $`i`, $`i \in s`, gives a
+family whose {lean}`F`-weighted sum is $`\varphi \cdot \sup_{i \in s} F i`. -/
 theorem sum_indicator_firstMaxSet_mul [NonUnitalNonAssocSemiring β] {s : Finset ι}
     (hs : s.Nonempty) {r : ι → ℕ} (hr : InjOn r s) (F : ι → Ω → β) (φ : Ω → β) (ω : Ω) :
     ∑ i ∈ s, (firstMaxSet s r F i).indicator φ ω * F i ω = φ ω * ⨆ i ∈ s, F i ω := by

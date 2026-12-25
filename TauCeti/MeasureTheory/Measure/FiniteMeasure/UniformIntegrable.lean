@@ -11,49 +11,58 @@ public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of unbounded functions along weakly convergent finite measures
 
-Weak convergence `μᵢ ⇀ μ` of finite measures is defined by convergence of the integrals of
-bounded continuous functions. For an *unbounded* continuous function `g : Ω → ℝ≥0` the integrals
-`∫⁻ g ∂μᵢ` need not converge to `∫⁻ g ∂μ`: mass escaping to the region where `g` is large can
-carry a non-vanishing share of the integral. This file proves that this is the only obstruction.
-The integrals converge exactly when the tails of `g` are *uniformly integrable along the family*:
-for every `ε > 0` there is a level `R` such that eventually `∫⁻ x in {x | R ≤ g x}, g x ∂μᵢ ≤ ε`.
+Weak convergence $`\mu_i \rightharpoonup \mu` of finite measures is defined by convergence of the
+integrals of bounded continuous functions. For an _unbounded_ continuous function
+$`g : \Omega \to \mathbb{R}\ge0` the integrals $`\int g \, d\mu_i` need not converge to
+$`\int g \, d\mu`: mass escaping to the region where $`g` is large can carry a non-vanishing share
+of the integral. This file proves that this is the only obstruction. The integrals converge exactly
+when the tails of $`g` are _uniformly integrable along the family_: for every $`\varepsilon > 0`
+there is a level $`R` such that eventually
+$`\int_{\{x \mid R \le g(x)\}} g(x) \, d\mu_i(x) \le \varepsilon`.
 
-This is the measure-theoretic core of the characterization of convergence in the `p`-Wasserstein
-distance by weak convergence together with convergence of `p`-moments, where `g` is the `p`-th
-power of the distance to a basepoint. Everything is stated for finite measures; probability
-measures are the special case reached through `MeasureTheory.ProbabilityMeasure.toFiniteMeasure`.
+This is the measure-theoretic core of the characterization of convergence in the $`p`-Wasserstein
+distance by weak convergence together with convergence of $`p`-moments, where $`g` is the $`p`-th
+power of the distance to a basepoint. Everything is stated for finite measures; probability measures
+are the special case reached through
+{name (scope := "Mathlib.MeasureTheory.Measure.ProbabilityMeasure")}`MeasureTheory.ProbabilityMeasure.toFiniteMeasure`.
 
-Both directions compare `g` with its truncations `min g R`, which are bounded continuous and hence
-have converging integrals, and use that `g - R` and the tail `g` on `{x | 2 R ≤ g x}` control
-each other. No metric structure on `Ω` and no finiteness of `∫⁻ g ∂μ` is needed for the
-sufficiency of the tail condition; the necessity needs `∫⁻ g ∂μ ≠ ∞`.
+Both directions compare $`g` with its truncations $`\min(g, R)`, which are bounded continuous and
+hence have converging integrals, and use that $`g - R` and the tail $`g` on
+$`\{x \mid 2R \le g(x)\}` control each other. No metric structure on $`\Omega` and no finiteness of
+$`\int g \, d\mu` is needed for the sufficiency of the tail condition; the necessity needs
+$`\int g \, d\mu \ne \infty`.
 
 ## Main statements
 
-* `TauCeti.tendsto_lintegral_of_forall_exists_setLIntegral_le` — uniformly integrable tails along a
-  weakly convergent family give convergence of the integrals;
-* `TauCeti.tendsto_lintegral_of_rpow_bound` — an eventual uniform bound on `∫⁻ g ^ p` for some
-  `p > 1`, such as a second-moment bound, gives convergence of the integrals;
-* `TauCeti.tendsto_eLpNorm_of_bound` — an eventual uniform bound on a moment of order `q > p`
-  of a continuous function gives convergence of its `Lᵖ` seminorms;
-* `TauCeti.tendsto_lintegral_ofReal_exp_mul_of_bound` — on `ℝ`, an eventual uniform bound on the
-  exponential moments `∫⁻ e^{2 t x}` gives convergence of the exponential moments `∫⁻ e^{t x}`;
-* `TauCeti.tendsto_integral_of_rpow_bound` — the same for the integrals of a continuous real
-  function `f` under an eventual uniform bound on `∫⁻ ‖f‖ₑ ^ p`;
-* `TauCeti.exists_setLIntegral_le_of_tendsto_lintegral` — conversely, convergence of the
+* {forward}`TauCeti.tendsto_lintegral_of_forall_exists_setLIntegral_le` — uniformly integrable tails
+  along a weakly convergent family give convergence of the integrals;
+* {forward}`TauCeti.tendsto_lintegral_of_rpow_bound` — an eventual uniform bound on $`\int g^p` for
+  some $`p > 1`, such as a second-moment bound, gives convergence of the integrals;
+* {forward}`TauCeti.tendsto_eLpNorm_of_bound` — an eventual uniform bound on a moment of order
+  $`q > p` of a continuous function gives convergence of its $`L^p` seminorms;
+* {forward}`TauCeti.tendsto_lintegral_ofReal_exp_mul_of_bound` — on $`\mathbb{R}`, an eventual
+  uniform bound on the exponential moments $`\int e^{2 t x}` gives convergence of the exponential
+  moments $`\int e^{t x}`;
+* {forward}`TauCeti.tendsto_integral_of_rpow_bound` — the same for the integrals of a continuous
+  real function $`f` under an eventual uniform bound on $`\int \|f\|^p`;
+* {forward}`TauCeti.exists_setLIntegral_le_of_tendsto_lintegral` — conversely, convergence of the
   integrals to a finite limit gives uniformly integrable tails;
-* `TauCeti.tendsto_lintegral_iff_forall_exists_setLIntegral_le` — the resulting equivalence.
+* {forward}`TauCeti.tendsto_lintegral_iff_forall_exists_setLIntegral_le` — the resulting
+  equivalence.
 
 ## References
 
-* P. Billingsley, *Convergence of Probability Measures*, 2nd edition, Wiley 1999, Theorems 3.5
+* P. Billingsley, _Convergence of Probability Measures_, 2nd edition, Wiley 1999, Theorems 3.5
   and 3.6, stated there for real random variables converging in distribution.
-* C. Villani, *Optimal Transport: Old and New*, Grundlehren 338, Springer 2009, Definition 6.8,
-  where this tail condition defines weak convergence in `P_p`.
+* C. Villani, _Optimal Transport: Old and New_, Grundlehren 338, Springer 2009, Definition 6.8,
+  where this tail condition defines weak convergence in $`P_p`.
 -/
 
 public section
@@ -66,8 +75,8 @@ namespace TauCeti
 variable {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
   {g : Ω → ℝ≥0} {γ : Type*} {L : Filter γ} {μs : γ → FiniteMeasure Ω} {μ : FiniteMeasure Ω}
 
-/-- The truncations `min g R` of a continuous function are bounded continuous, so their integrals
-converge along a weakly convergent family. -/
+/-- The truncations $`\min(g, R)` of a continuous function are bounded continuous, so their
+integrals converge along a weakly convergent family. -/
 private theorem tendsto_lintegral_min (hg : Continuous g) (h : Tendsto μs L (𝓝 μ)) (R : ℝ≥0) :
     Tendsto (fun i ↦ ∫⁻ x, min (g x : ℝ≥0∞) R ∂(μs i : Measure Ω)) L
       (𝓝 (∫⁻ x, min (g x : ℝ≥0∞) R ∂(μ : Measure Ω))) := by
@@ -87,10 +96,10 @@ private theorem eventually_lt_lintegral (hg : Continuous g) (h : Tendsto μs L (
   filter_upwards [(tendsto_lintegral_min hg h R).eventually (lt_mem_nhds hR)] with i hi
   exact hi.trans_le (lintegral_mono fun x ↦ min_le_left _ _)
 
-/-- **Uniformly integrable tails give convergence of integrals.** Along a weakly convergent family
-of finite measures, the integrals of a continuous function `g : Ω → ℝ≥0` converge as soon as
-its tails are uniformly small: for every `ε > 0` there is a level `R` beyond which eventually the
-integral of `g` is at most `ε`. -/
+/-- *Uniformly integrable tails give convergence of integrals.* Along a weakly convergent family of
+finite measures, the integrals of a continuous function $`g : \Omega \to \mathbb{R}\ge0` converge as
+soon as its tails are uniformly small: for every $`\varepsilon > 0` there is a level $`R` beyond
+which eventually the integral of {lean}`g` is at most $`\varepsilon`. -/
 theorem tendsto_lintegral_of_forall_exists_setLIntegral_le (hg : Continuous g)
     (h : Tendsto μs L (𝓝 μ))
     (htail : ∀ ε : ℝ≥0∞, 0 < ε → ∃ R : ℝ≥0,
@@ -118,10 +127,11 @@ theorem tendsto_lintegral_of_forall_exists_setLIntegral_le (hg : Continuous g)
         ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.coe_ne_top hRi) hi hRi
     _ < a := hbr
 
-/-- **Convergence of integrals gives uniformly integrable tails.** If a continuous function
-`g : Ω → ℝ≥0` has finite integral against the limit of a weakly convergent family of finite
-measures, and its integrals converge along the family, then its tails are uniformly small: for
-every `ε > 0` there is a level `R` beyond which eventually the integral of `g` is at most `ε`. -/
+/-- *Convergence of integrals gives uniformly integrable tails.* If a continuous function
+$`g : \Omega \to \mathbb{R}\ge0` has finite integral against the limit of a weakly convergent family
+of finite measures, and its integrals converge along the family, then its tails are uniformly small:
+for every $`\varepsilon > 0` there is a level $`R` beyond which eventually the integral of {lean}`g`
+is at most {lean}`ε`. -/
 theorem exists_setLIntegral_le_of_tendsto_lintegral (hg : Continuous g) (h : Tendsto μs L (𝓝 μ))
     (hμ : ∫⁻ x, g x ∂(μ : Measure Ω) ≠ ∞)
     (hlim : Tendsto (fun i ↦ ∫⁻ x, g x ∂(μs i : Measure Ω)) L (𝓝 (∫⁻ x, g x ∂(μ : Measure Ω))))
@@ -161,10 +171,10 @@ theorem exists_setLIntegral_le_of_tendsto_lintegral (hg : Continuous g) (h : Ten
     _ ≤ 2 * (ε / 2) := by gcongr
     _ = ε := ENNReal.mul_div_cancel two_ne_zero ENNReal.ofNat_ne_top
 
-/-- **Convergence of integrals of an unbounded function along weak convergence.** Along a weakly
-convergent family of finite measures, the integrals of a continuous function `g : Ω → ℝ≥0`
-with finite integral against the limit converge to that integral exactly when the tails of `g` are
-uniformly small along the family. -/
+/-- *Convergence of integrals of an unbounded function along weak convergence.* Along a weakly
+convergent family of finite measures, the integrals of a continuous function
+$`g : \Omega \to \mathbb{R}\ge0` with finite integral against the limit converge to that integral
+exactly when the tails of {lean}`g` are uniformly small along the family. -/
 theorem tendsto_lintegral_iff_forall_exists_setLIntegral_le (hg : Continuous g)
     (h : Tendsto μs L (𝓝 μ)) (hμ : ∫⁻ x, g x ∂(μ : Measure Ω) ≠ ∞) :
     Tendsto (fun i ↦ ∫⁻ x, g x ∂(μs i : Measure Ω)) L (𝓝 (∫⁻ x, g x ∂(μ : Measure Ω))) ↔
@@ -173,9 +183,10 @@ theorem tendsto_lintegral_iff_forall_exists_setLIntegral_le (hg : Continuous g)
   ⟨fun hlim _ hε ↦ exists_setLIntegral_le_of_tendsto_lintegral hg h hμ hlim hε,
     tendsto_lintegral_of_forall_exists_setLIntegral_le hg h⟩
 
-/-- A uniform bound on `∫⁻ g ^ p` for some `p > 1`, such as a second-moment bound, gives
-convergence of the integrals of a continuous nonnegative function `g` along weakly convergent
-finite measures: on `{x | R ≤ g x}` the integrand `g` is at most `g ^ p / R ^ (p - 1)`. -/
+/-- A uniform bound on $`\int g^p` for some $`p > 1`, such as a second-moment bound, gives
+convergence of the integrals of a continuous nonnegative function {lean}`g` along weakly convergent
+finite measures: on $`\{x \mid R \le g(x)\}` the integrand {lean}`g` is at most $`g^p / R^{p - 1}`.
+-/
 theorem tendsto_lintegral_of_rpow_bound (hg : Continuous g)
     (h : Tendsto μs L (𝓝 μ)) {p : ℝ} (hp : 1 < p) {C : ℝ≥0}
     (hC : ∀ᶠ i in L, ∫⁻ x, (g x : ℝ≥0∞) ^ p ∂(μs i : Measure Ω) ≤ C) :
@@ -219,8 +230,8 @@ theorem tendsto_lintegral_of_rpow_bound (hg : Continuous g)
       simpa only [ENNReal.coe_mul] using (ENNReal.coe_le_coe.mpr hCR)
     _ ≤ ε := hδε.le
 
-/-- Along weakly convergent finite measures, an eventual uniform bound on a moment of order `q > p`
-of a continuous function gives convergence of its `Lᵖ` seminorms, for `0 < p`. -/
+/-- Along weakly convergent finite measures, an eventual uniform bound on a moment of order $`q > p`
+of a continuous function gives convergence of its $`L^p` seminorms, for $`0 < p`. -/
 theorem tendsto_eLpNorm_of_bound {E : Type*} [SeminormedAddCommGroup E]
     [SecondCountableTopologyEither Ω E] {G : Ω → E}
     (hG : Continuous G) (h : Tendsto μs L (𝓝 μ)) {p q : ℝ} (hp : 0 < p) (hpq : p < q) {M : ℝ≥0}
@@ -249,10 +260,10 @@ theorem tendsto_eLpNorm_of_bound {E : Type*} [SeminormedAddCommGroup E]
   refine ((ENNReal.continuous_rpow_const (y := p⁻¹)).tendsto _ |>.comp hconv).congr fun i ↦ ?_
   exact ENNReal.rpow_rpow_inv hp.ne' _
 
-/-- **Convergence of exponential moments.** Along weakly convergent finite measures on `ℝ`, an
-eventual uniform bound on the exponential moments `∫⁻ e^{2 t x} dμᵢ` gives convergence of the
-exponential moments `∫⁻ e^{t x} dμᵢ → ∫⁻ e^{t x} dμ`. This is
-`TauCeti.tendsto_lintegral_of_rpow_bound` with exponent `2`. -/
+/-- *Convergence of exponential moments.* Along weakly convergent finite measures on $`\mathbb{R}`,
+an eventual uniform bound on the exponential moments $`\int e^{2 t x} \, d\mu_i` gives convergence
+of the exponential moments $`\int e^{t x} \, d\mu_i \to \int e^{t x} \, d\mu`. This is
+{name}`TauCeti.tendsto_lintegral_of_rpow_bound` with exponent $`2`. -/
 theorem tendsto_lintegral_ofReal_exp_mul_of_bound {ρs : γ → FiniteMeasure ℝ}
     {ρ : FiniteMeasure ℝ} (h : Tendsto ρs L (𝓝 ρ)) {t : ℝ} {C : ℝ≥0}
     (hC : ∀ᶠ i in L, ∫⁻ x, ENNReal.ofReal (Real.exp (2 * t * x)) ∂(ρs i : Measure ℝ) ≤ C) :
@@ -268,10 +279,11 @@ theorem tendsto_lintegral_ofReal_exp_mul_of_bound {ρs : γ → FiniteMeasure �
   exact tendsto_lintegral_of_rpow_bound (g := fun x ↦ (Real.exp (t * x)).toNNReal) (by fun_prop) h
     one_lt_two (by simpa only [hsq] using hC)
 
-/-- **Integrals of a real function under a uniform moment bound.** If a continuous
-`f : Ω → ℝ` satisfies an eventual uniform bound `∫⁻ ‖f‖ₑ ^ p ∂μᵢ ≤ C` for some `p > 1`, then
-its integrals converge along weakly convergent finite measures: `∫ f ∂μᵢ → ∫ f ∂μ`. This is
-`TauCeti.tendsto_lintegral_of_rpow_bound` applied to the positive and negative parts of `f`. -/
+/-- *Integrals of a real function under a uniform moment bound.* If a continuous
+$`f : \Omega \to \mathbb{R}` satisfies an eventual uniform bound $`\int \|f\|^p \, d\mu_i \le C` for
+some $`p > 1`, then its integrals converge along weakly convergent finite measures:
+$`\int f \, d\mu_i \to \int f \, d\mu`. This is {name}`TauCeti.tendsto_lintegral_of_rpow_bound`
+applied to the positive and negative parts of {lean}`f`. -/
 theorem tendsto_integral_of_rpow_bound {f : Ω → ℝ} (hf : Continuous f) (h : Tendsto μs L (𝓝 μ))
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0}
     (hC : ∀ᶠ i in L, ∫⁻ x, ‖f x‖ₑ ^ p ∂(μs i : Measure Ω) ≤ C) :

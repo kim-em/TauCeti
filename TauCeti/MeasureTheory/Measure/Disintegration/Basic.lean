@@ -8,19 +8,25 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a disintegration formula to subsets of the base
 
-Let `π : X → B`, `μ` a measure on `X`, `ν` a measure on `B` and `𝔪 : B → Measure X`. An
-integration formula `∫⁻ x, F (π x, x) ∂μ = ∫⁻ t, ∫⁻ x, F (t, x) ∂𝔪 t ∂ν` for measurable
-`F : B × X → ℝ≥0∞` restricts to `∫⁻ x in π ⁻¹' S, f x ∂μ = ∫⁻ t in S, ∫⁻ x, f x ∂𝔪 t ∂ν` for a
-measurable `S ⊆ B` whose preimage is null measurable and a measurable `f : X → ℝ≥0∞`: apply it to
-`F (t, x) = S.indicator 1 t * f x`.
+Let $`\pi : X \to B`, $`\mu` a measure on $`X`, $`\nu` a measure on $`B` and
+$`\mathfrak{m} : B \to \operatorname{Measure}(X)`. An integration formula
+$`\int^{-} F(\pi(x), x)\, d\mu(x) = \int^{-} \int^{-} F(t, x)\, d\mathfrak{m}(t)(x)\, d\nu(t)` for
+measurable $`F : B \times X \to \mathbb{R}\ge0\infty` restricts to
+$`\int^{-}_{\pi^{-1}(S)} f(x)\, d\mu(x) = \int^{-}_{S} \int^{-} f(x)\, d\mathfrak{m}(t)(x)\, d\nu(t)`
+for a measurable $`S \subseteq B` whose preimage is null measurable and a measurable
+$`f : X \to \mathbb{R}\ge0\infty`: apply it to
+$`F(t, x) = \operatorname{indicator}_S(1)(t) \cdot f(x)`.
 
 ## Main results
 
-* `TauCeti.setLIntegral_preimage_eq_of_disintegration`: the restricted identity.
+* {forward}`TauCeti.setLIntegral_preimage_eq_of_disintegration`: the restricted identity.
 -/
 
 public section
@@ -33,11 +39,13 @@ namespace TauCeti
 variable {X B : Type*} [MeasurableSpace X] [MeasurableSpace B] {μ : Measure X}
   {ν : Measure B} {π : X → B} {𝔪 : B → Measure X}
 
-/-- An integration formula `∫⁻ x, F (π x, x) ∂μ = ∫⁻ t, ∫⁻ x, F (t, x) ∂𝔪 t ∂ν` for measurable
-`F : B × X → ℝ≥0∞`, as in `TauCeti.eq_of_continuous_lintegral_of_disintegration`, gives the
-disintegration identity for every measurable `f : X → ℝ≥0∞` over every measurable subset `S` of
-the base whose preimage `π ⁻¹' S` is null measurable for `μ` (for instance, every measurable `S`
-when `π` is measurable). -/
+/-- An integration formula
+$`\int^{-} F(\pi(x), x)\, d\mu(x) = \int^{-} \int^{-} F(t, x)\, d\mathfrak{m}(t)(x)\, d\nu(t)` for
+measurable $`F : B \times X \to \mathbb{R}\ge0\infty`, as in
+{name (scope := "TauCeti.MeasureTheory.Measure.Disintegration.Continuous")}`TauCeti.eq_of_continuous_lintegral_of_disintegration`,
+gives the disintegration identity for every measurable $`f : X \to \mathbb{R}\ge0\infty` over every
+measurable subset {lean}`S` of the base whose preimage {lean}`π ⁻¹' S` is null measurable for
+{lean}`μ` (for instance, every measurable {lean}`S` when {lean}`π` is measurable). -/
 theorem setLIntegral_preimage_eq_of_disintegration
     (hμ : ∀ F : B × X → ℝ≥0∞, Measurable F →
       ∫⁻ x, F (π x, x) ∂μ = ∫⁻ t, ∫⁻ x, F (t, x) ∂𝔪 t ∂ν)

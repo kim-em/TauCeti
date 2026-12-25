@@ -53,50 +53,55 @@ difference into a mixture of one-sided integrals of the form above. The same mix
 $`d^p` for every $`d : \mathbb{R}\ge0\infty`, with truncated subtraction.
 
 Finally, it records the signed layer-cake representation of a real number,
-`a = ∫ (1_{t < a} - 1_{t < 0}) dt`, which applied pointwise to a real function $`u` writes it as
-the integral over all levels $`t` of the indicators of its superlevel sets `{u > t}`, corrected by
-$`1_{t < 0}` so that the integrand is integrable.
+$`a = \int (1_{t < a} - 1_{t < 0})\, dt`, which applied pointwise to a real function $`u` writes it
+as the integral over all levels $`t` of the indicators of its superlevel sets $`\{u > t\}`,
+corrected by $`1_{t < 0}` so that the integrand is integrable.
 
-The truncated power formula `∫ min(f, k) ^ p = p ∫_0^k m {f > t} t ^ (p - 1) dt` is recorded
-together with the measurability of the distribution function `t ↦ m {f > t}`. The truncation lets
-a layer-cake argument work with finite quantities; monotone convergence removes it again, and the
-truncated integrals `∫ g ^ q min(g, k) ^ δ` increase to `∫ g ^ (q + δ)` as $`k \to \infty`.
+The truncated power formula $`\int \min(f, k)^p = p \int_0^k m\{f > t\}\, t^{p - 1}\, dt` is
+recorded together with the measurability of the distribution function $`t \mapsto m\{f > t\}`. The
+truncation lets a layer-cake argument work with finite quantities; monotone convergence removes it
+again, and the truncated integrals $`\int g^q \min(g, k)^\delta` increase to $`\int g^{q + \delta}`
+as $`k \to \infty`.
 
-A dyadic discretization of the layer-cake formula bounds `∫ ((f - m)⁺) ^ s` by
-`∑_{k ∈ ℤ} 4 ^ s 2 ^ {k s} ν {f ≥ m + 2 ^ {k + 1}}`, the form in which Maz'ya's truncation method
-sums weak-type estimates over dyadic heights. A discretization at the integer heights bounds
-`∫ exp (-f)` for $`f \ge 0` by `exp (-N) ν(univ) + ∑_{j < N} exp (-j) ν {f < j + 1}`, which turns
-measure bounds for the sublevel sets of $`f` into bounds for exponential integrals. In the other
-direction, an exponential tail `ν {t < g} ≤ a exp (-c t)` of $`g \ge 0` bounds the exponential
-moments `∫ exp (σ g) ≤ ν(univ) + a σ / (c - σ)` for $`0 \le \sigma < c`, as in the John–Nirenberg
-inequality.
-For $`\mathbb{R}\ge0\infty`-valued functions, $`N > 1` and $`p > 0`, the dyadic layer-cake bounds
-`∫_S fᵖ ≤ μ S + Nᵖ ∑ₖ N^{kp} μ(S ∩ {Nᵏ < f})` and
-`∑ₖ N^{kp} μ(S ∩ {Nᵏ < g}) ≤ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ` compare the weighted sums of the measures of the
-level sets at the heights $`N^k` with the $`p`-th power integrals, as in the $`W^{2,p}` theory of
-Caffarelli and Cabré (_Fully Nonlinear Elliptic Equations_, Lemma 7.3).
+A dyadic discretization of the layer-cake formula bounds $`\int ((f - m)^+)^s` by
+$`\sum_{k \in \mathbb{Z}} 4^s 2^{k s} \nu\{f \ge m + 2^{k + 1}\}`, the form in which Maz'ya's
+truncation method sums weak-type estimates over dyadic heights. A discretization at the integer
+heights bounds $`\int \exp(-f)` for $`f \ge 0` by
+$`\exp(-N) \nu(\operatorname{univ}) + \sum_{j < N} \exp(-j) \nu\{f < j + 1\}`, which turns measure
+bounds for the sublevel sets of $`f` into bounds for exponential integrals. In the other direction,
+an exponential tail $`\nu\{t < g\} \le a \exp(-c t)` of $`g \ge 0` bounds the exponential moments
+$`\int \exp(\sigma g) \le \nu(\operatorname{univ}) + a \sigma / (c - \sigma)` for
+$`0 \le \sigma < c`, as in the John–Nirenberg inequality. For $`\mathbb{R}\ge0\infty`-valued
+functions, $`N > 1` and $`p > 0`, the dyadic layer-cake bounds
+$`\int_S f^p \le \mu(S) + N^p \sum_k N^{kp} \mu(S \cap \{N^k < f\})` and
+$`\sum_k N^{kp} \mu(S \cap \{N^k < g\}) \le (1 - N^{-p})^{-1} \int_S g^p` compare the weighted sums
+of the measures of the level sets at the heights $`N^k` with the $`p`-th power integrals, as in the
+$`W^{2,p}` theory of Caffarelli and Cabré (_Fully Nonlinear Elliptic Equations_, Lemma 7.3).
 
 For positive real powers on a finite measure space, it also characterizes integrability by the
-weighted strict tail `μ.real {x | t < f x} * t ^ (p - 1)`, either on $`(0, \infty)` or at infinity.
-The weighted tail is measurable without any measurability assumption on $`f`, and its contribution
-from bounded thresholds is integrable. For measures on the nonnegative half-line, the integral of
-the shifted tail is the extended integral of a truncated difference. A finite first moment therefore
-makes every shifted tail integrable. For measures on $`\mathbb{R}`, the stop-loss transform
-`∫ (x - t)⁺` equals the integral of the shifted tail; integrability of the positive part also gives
-integrability of that tail, without requiring the measure to be finite. For a finite measure, the
-increments of the reflected transform `z ↦ ∫ (-x - z)⁺` are bounded below and above by the measures
-of left half-lines.
+weighted strict tail $`\mu\{x \mid t < f(x)\} \cdot t^{p - 1}` (with the real-valued measure),
+either on $`(0, \infty)` or at infinity. The weighted tail is measurable without any measurability
+assumption on $`f`, and its contribution from bounded thresholds is integrable. For measures on the
+nonnegative half-line, the integral of the shifted tail is the extended integral of a truncated
+difference. A finite first moment therefore makes every shifted tail integrable. For measures on
+$`\mathbb{R}`, the stop-loss transform $`\int (x - t)^+` equals the integral of the shifted tail;
+integrability of the positive part also gives integrability of that tail, without requiring the
+measure to be finite. For a finite measure, the increments of the reflected transform
+$`z \mapsto \int (-x - z)^+` are bounded below and above by the measures of left half-lines.
 
 Finally, an affine domination $`\mu(s) \le c \cdot \nu(s) + \delta` of measures on all measurable
 sets extends to the integrals of functions with values in $`[0, 1]`, with the constant $`\delta`
-paid once. This follows the first stage of the proof of `CKSD.isDifferentiallyPrivate_compProd` in
-lean-CKSD ({url}`https://github.com/bjbraams/lean-CKSD`), file `CKSD/Learning/Privacy/Basic.lean`.
+paid once. This follows the first stage of the proof of the composition theorem for differential
+privacy of a kernel composition-product in lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Learning/Privacy/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Learning/Privacy/Basic.lean).
 
-A good-`λ` inequality `μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for all $`t > 0`, with $`0 \le p`,
-$`0 < \theta < \infty` and $`\eta \theta^p < 1`, integrates against $`p t^{p - 1} dt` to the bound
-`∫ M ^ p ≤ (1 - η θ ^ p)⁻¹ (θ / δ) ^ p ∫ B ^ p` whenever `∫ M ^ p` is finite. This is the
-step of the good-`λ` method of Burkholder and Gundy that turns distributional estimates for
-maximal operators, such as maximal martingale transforms, into $`L^p` bounds.
+A good-$`\lambda` inequality $`\mu\{M > \theta t, B \le \delta t\} \le \eta \mu\{M > t\}` for all
+$`t > 0`, with $`0 \le p`, $`0 < \theta < \infty` and $`\eta \theta^p < 1`, integrates against
+$`p t^{p - 1} dt` to the bound $`\int M^p \le (1 - \eta \theta^p)^{-1} (\theta / \delta)^p \int B^p`
+whenever $`\int M^p` is finite. This is the step of the good-$`\lambda` method of Burkholder and
+Gundy that turns distributional estimates for maximal operators, such as maximal martingale
+transforms, into $`L^p` bounds.
 
 ## Main statements
 
@@ -120,11 +125,11 @@ maximal operators, such as maximal martingale transforms, into $`L^p` bounds.
   every level;
 * {forward}`MeasureTheory.Measure.antitone_measure_ofReal_lt`,
   {forward}`MeasureTheory.Measure.measurable_measure_ofReal_lt` — the distribution function
-  `t ↦ m {f > t}` is antitone, hence measurable;
+  $`t \mapsto m\{f > t\}` is antitone, hence measurable;
 * {forward}`MeasureTheory.Measure.lintegral_min_rpow_eq` — the integral of a truncated power
   $`\min f k^p`, level by level up to the cap $`k`;
 * {forward}`MeasureTheory.Measure.tendsto_lintegral_mul_min_rpow` — the truncated integrals
-  `∫ g ^ q min(g, k) ^ δ` increase to `∫ g ^ (q + δ)` as $`k \to \infty`;
+  $`\int g^q \min(g, k)^\delta` increase to $`\int g^{q + \delta}` as $`k \to \infty`;
 * {forward}`TauCeti.lintegral_ofReal_sub_eq_lintegral_measure` — the integral of a positive part
   $`(g - f)^+`, level by level;
 * {forward}`TauCeti.lintegral_sub_eq_lintegral_measure_sdiff` — the integral of a truncated
@@ -142,35 +147,37 @@ maximal operators, such as maximal martingale transforms, into $`L^p` bounds.
   $`\int_S f^p` from above and from below through the level sets at the heights $`N^k`,
   $`k \in \mathbb{N}`;
 * {forward}`TauCeti.tsum_mul_measure_inter_eq_setLIntegral` — the weighted sum of the measures of
-  the level sets `S ∩ {Nᵏ < f}` as the integral over $`S` of the weighted indicator series of $`f`;
+  the level sets $`S \cap \{N^k < f\}` as the integral over $`S` of the weighted indicator series of
+  $`f`;
 * {forward}`Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf_lt` — a layer-cake
-  bound for `∫ exp (-f)` through the sublevel sets of $`f` at the integer heights $`j + 1`,
+  bound for $`\int \exp(-f)` through the sublevel sets of $`f` at the integer heights $`j + 1`,
   $`j < N`;
 * {forward}`Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le` — exponential moments of a
   nonnegative function with exponentially decaying tails;
 * {forward}`TauCeti.integral_indicator_Iio_sub_indicator_Iio_zero` — the signed layer-cake
-  representation `a = ∫ (1_{t < a} - 1_{t < 0}) dt` of a real number, with
+  representation $`a = \int (1_{t < a} - 1_{t < 0})\, dt` of a real number, with
   {forward}`TauCeti.integral_abs_indicator_Iio_sub_indicator_Iio_zero` computing the $`L^1` norm
   $`|a|` of its integrand;
 * {forward}`TauCeti.integrable_rpow_iff_integrableOn_weighted_tail` and
   {forward}`TauCeti.integrable_rpow_iff_integrableAtFilter_weighted_tail` — the weighted-tail
   integrability criteria for positive real-power moments.
 * {forward}`MeasureTheory.Integrable.integral_max_sub_zero_eq_integral_measureReal_Ioi` — the
-  stop-loss formula `∫ (x - t)⁺ dρ = ∫ s in Ioi 0, ρ.real (Ioi (t + s))` when $`(x - t)^+` is
-  integrable;
+  stop-loss formula $`\int (x - t)^+ \, d\rho = \int_{s > 0} \rho((t + s, \infty))\, ds` when
+  $`(x - t)^+` is integrable;
 * {forward}`MeasureTheory.integrable_max_neg_sub_iff`,
   {forward}`MeasureTheory.Integrable.mul_measureReal_Iic_le_integral_max_neg_sub_sub` and
   {forward}`MeasureTheory.Integrable.integral_max_neg_sub_sub_le_mul_measureReal_Iio` — for a finite
-  measure with integrable negative part, `∫ (-x - z')⁺ dμ - ∫ (-x - z)⁺ dμ` lies between
-  $`(z - z') \mu (-\infty, -z]` and $`(z - z') \mu (-\infty, -z')`;
+  measure with integrable negative part, $`\int (-x - z')^+ \, d\mu - \int (-x - z)^+ \, d\mu` lies
+  between $`(z - z') \mu (-\infty, -z]` and $`(z - z') \mu (-\infty, -z')`;
 * {forward}`TauCeti.lintegral_le_mul_lintegral_add_of_forall_measure_le` — affine domination of
   measures extends from sets to functions with values at most $`1`;
 * {forward}`TauCeti.lintegral_div_rpow_le_of_measure_lt_le` — a distributional domination
-  `μ {M > θ t} ≤ η μ {M > t} + μ {B > δ t}` integrates to
-  `∫ (M / θ) ^ p ≤ η ∫ M ^ p + ∫ (B / δ) ^ p`;
+  $`\mu\{M > \theta t\} \le \eta \mu\{M > t\} + \mu\{B > \delta t\}` integrates to
+  $`\int (M / \theta)^p \le \eta \int M^p + \int (B / \delta)^p`;
 * {forward}`TauCeti.lintegral_rpow_le_of_goodLambda` and {forward}`TauCeti.eLpNorm_le_of_goodLambda`
-  — a good-`λ` inequality `μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` with $`0 < \theta < \infty` and
-  $`\eta \theta^p < 1` bounds $`\|M\|_p` by a multiple of $`\|B\|_p` whenever $`\|M\|_p` is finite.
+  — a good-$`\lambda` inequality $`\mu\{M > \theta t, B \le \delta t\} \le \eta \mu\{M > t\}` with
+  $`0 < \theta < \infty` and $`\eta \theta^p < 1` bounds $`\|M\|_p` by a multiple of $`\|B\|_p`
+  whenever $`\|M\|_p` is finite.
 -/
 
 public section
@@ -187,7 +194,7 @@ variable {α : Type*} [MeasurableSpace α]
 /-- *Weighted layer cake.* The integral of {lean}`h` against a weight {lean}`Φ` is the integral,
 over the levels $`t > 0`, of the integrals of {lean}`h` over the superlevel sets of {lean}`Φ`:
 
-`∫⁻ x, Φ x * h x ∂m = ∫⁻ t > 0, ∫⁻ x in {x | ofReal t ≤ Φ x}, h x ∂m`.
+$`\int \Phi(x) h(x)\, dm(x) = \int_{t > 0} \int_{\{x \mid \operatorname{ofReal}(t) \le \Phi(x)\}} h(x)\, dm(x)\, dt`.
 
 This is the layer-cake formula for {lean}`Φ` against the measure with density {lean}`h`. -/
 theorem lintegral_mul_eq_lintegral_setLIntegral_ofReal_le (m : Measure α)
@@ -206,7 +213,7 @@ theorem lintegral_mul_eq_lintegral_setLIntegral_ofReal_le (m : Measure α)
 /-- *Two-function layer cake.* The integral of the product of two nonnegative functions is the
 double integral of the measures of the intersections of their strict superlevel sets:
 
-`∫⁻ x, f x * g x ∂m = ∫⁻ t > 0, ∫⁻ s > 0, m ({ofReal t < f} ∩ {ofReal s < g})`.
+$`\int f(x) g(x)\, dm(x) = \int_{t > 0} \int_{s > 0} m(\{\operatorname{ofReal}(t) < f\} \cap \{\operatorname{ofReal}(s) < g\})\, ds\, dt`.
 
 The formula allows infinite values and requires no finiteness or σ-finiteness assumption on the
 measure. -/
@@ -348,7 +355,7 @@ namespace MeasureTheory.Measure
 variable {α : Type*} [MeasurableSpace α]
 
 /-- *The layer cake formula for a truncation.* For $`p > 0` and a cap {lean}`k`, the integral of
-$`\min f k^p` is {lean}`p` times the integral of `m {t < f} t ^ (p - 1)` over the heights
+$`\min f k^p` is {lean}`p` times the integral of $`m\{t < f\}\, t^{p - 1}` over the heights
 $`0 < t < k`. -/
 theorem lintegral_min_rpow_eq (m : Measure α) {f : α → ℝ≥0∞} (hf : AEMeasurable f m) (k : ℝ≥0)
     {p : ℝ} (hp : 0 < p) :
@@ -373,12 +380,12 @@ theorem lintegral_min_rpow_eq (m : Measure α) {f : α → ℝ≥0∞} (hf : AEM
       eq_empty_iff_forall_notMem.2 fun x hx => not_lt.2 ((min_le_right _ _).trans hk) hx
     rw [indicator_of_notMem (by simpa using htk), hempty, measure_empty, zero_mul]
 
-/-- The distribution function `t ↦ m {f > t}` is antitone. -/
+/-- The distribution function $`t \mapsto m\{f > t\}` is antitone. -/
 theorem antitone_measure_ofReal_lt (m : Measure α) (f : α → ℝ≥0∞) :
     Antitone fun t : ℝ => m {x | ENNReal.ofReal t < f x} := fun _ _ htt' =>
   measure_mono fun _ hx => lt_of_le_of_lt (ENNReal.ofReal_le_ofReal htt') hx
 
-/-- The distribution function `t ↦ m {f > t}` is measurable, being antitone. -/
+/-- The distribution function $`t \mapsto m\{f > t\}` is measurable, being antitone. -/
 theorem measurable_measure_ofReal_lt (m : Measure α) (f : α → ℝ≥0∞) :
     Measurable fun t : ℝ => m {x | ENNReal.ofReal t < f x} :=
   (antitone_measure_ofReal_lt m f).measurable
@@ -456,10 +463,11 @@ theorem measurable_measure_symmDiff_setOf_lt (m : Measure α) [SFinite m] {f g :
     (measurableSet_lt measurable_snd (hg.measurable_mk.comp measurable_fst)))
 
 /-- *A superlevel set with small boundary.* Let {lean}`p` be an almost everywhere measurable real
-function and let `q i`, for $`i \in K`, be finitely many functions whose total $`L^1` distance to
+function and let $`q(i)`, for $`i \in K`, be finitely many functions whose total $`L^1` distance to
 {lean}`p` is less than {lean}`ε` times the extended nonnegative integral of the positive part of
-{lean}`p`. Then at some level $`t > 0` the superlevel set `{p > t}` has total boundary
-`∑ i ∈ K, m ({q i > t} ∆ {p > t})` less than {lean}`ε` times its measure. -/
+{lean}`p`. Then at some level $`t > 0` the superlevel set $`\{p > t\}` has total boundary
+$`\sum_{i \in K} m(\{q(i) > t\} \mathbin{\Delta} \{p > t\})` less than {lean}`ε` times its measure.
+-/
 theorem exists_pos_sum_measure_symmDiff_lt_mul_measure (m : Measure α) [SFinite m] {ι : Type*}
     (K : Finset ι) {p : α → ℝ} {q : ι → α → ℝ} (hp : AEMeasurable p m)
     (hq : ∀ i ∈ K, AEMeasurable (q i) m) {ε : ℝ≥0∞}
@@ -493,8 +501,8 @@ theorem exists_pos_sum_measure_symmDiff_lt_mul_measure (m : Measure α) [SFinite
 
 open Filter Topology in
 /-- *Superlevel sets along an $`L^1`-convergent sequence.* If $`f n \to g` in $`L^1(m)`, then along
-a subsequence the strict superlevel sets `{f n > s}` converge in measure to `{g > s}` at almost
-every level $`s`: `m ({f (ns j) > s} ∆ {g > s}) → 0`. -/
+a subsequence the strict superlevel sets $`\{f(n) > s\}` converge in measure to $`\{g > s\}` at
+almost every level $`s`: $`m(\{f(\operatorname{ns}(j)) > s\} \mathbin{\Delta} \{g > s\}) \to 0`. -/
 theorem exists_strictMono_ae_tendsto_measure_symmDiff_setOf_lt (m : Measure α) [SFinite m]
     {f : ℕ → α → ℝ} {g : α → ℝ} (hf : ∀ n, AEMeasurable (f n) m) (hg : AEMeasurable g m)
     (h : Tendsto (fun n ↦ ∫⁻ a, ‖f n a - g a‖ₑ ∂m) atTop (𝓝 0)) :
@@ -548,8 +556,8 @@ theorem lintegral_ofReal_sub_eq_lintegral_measure (m : Measure α) [SFinite m] {
       filter_upwards [hf.ae_eq_mk, hg.ae_eq_mk] with a hfa hga
       rw [hfa, hga]
 
-/-- Against Lebesgue measure on $`(0, \infty)`, the set of levels $`s` with `ofReal s < a` has
-measure {lean}`a`. -/
+/-- Against Lebesgue measure on $`(0, \infty)`, the set of levels $`s` with
+$`\operatorname{ofReal}(s) < a` has measure {lean}`a`. -/
 private theorem volume_restrict_Ioi_setOf_ofReal_lt (a : ℝ≥0∞) :
     volume.restrict (Ioi (0 : ℝ)) {s : ℝ | ENNReal.ofReal s < a} = a := by
   rw [Measure.restrict_apply (measurableSet_lt ENNReal.measurable_ofReal measurable_const)]
@@ -565,8 +573,8 @@ private theorem volume_restrict_Ioi_setOf_ofReal_lt (a : ℝ≥0∞) :
         exact ⟨(ENNReal.ofReal_lt_iff_lt_toReal h0.le ha).2 hs, h0⟩
     rw [hset, Real.volume_Ioo, sub_zero, ENNReal.ofReal_toReal ha]
 
-/-- Against Lebesgue measure on $`(0, \infty)`, the set of levels $`s` with `b ≤ ofReal s < a` has
-measure $`a - b`. -/
+/-- Against Lebesgue measure on $`(0, \infty)`, the set of levels $`s` with
+$`b \le \operatorname{ofReal}(s) < a` has measure $`a - b`. -/
 private theorem volume_restrict_Ioi_setOf_ofReal_lt_sdiff (a b : ℝ≥0∞) :
     volume.restrict (Ioi (0 : ℝ))
       ({s : ℝ | ENNReal.ofReal s < a} \ {s | ENNReal.ofReal s < b}) = a - b := by
@@ -602,8 +610,9 @@ private theorem lintegral_sub_eq_lintegral_measure_sdiff_of_measurable (m : Meas
 
 /-- *Truncated difference, level by level.* For two almost everywhere measurable functions
 $`f g : \alpha \to \mathbb{R}\ge0\infty`, the integral of the truncated difference $`f - g` is the
-integral, over the levels $`s > 0`, of the measure of the set where `g ≤ ofReal s < f`. Infinite
-values are allowed; in particular $`\infty - \infty = 0` is matched by the empty level sets. -/
+integral, over the levels $`s > 0`, of the measure of the set where
+$`g \le \operatorname{ofReal}(s) < f`. Infinite values are allowed; in particular
+$`\infty - \infty = 0` is matched by the empty level sets. -/
 theorem lintegral_sub_eq_lintegral_measure_sdiff (m : Measure α) [SFinite m] {f g : α → ℝ≥0∞}
     (hf : AEMeasurable f m) (hg : AEMeasurable g m) :
     ∫⁻ x, (f x - g x) ∂m =
@@ -624,7 +633,7 @@ theorem lintegral_sub_eq_lintegral_measure_sdiff (m : Measure α) [SFinite m] {f
       rw [hfx, hgx]
 
 /-- The expected hinge cost $`(y - x - r)^+` is the integral, over the levels $`a`, of the mass
-given to the quadrant `Iic a ×ˢ Ioi (a + r)`. -/
+given to the quadrant $`(-\infty, a] \times (a + r, \infty)`. -/
 theorem lintegral_ofReal_sub_sub_eq (m : Measure (ℝ × ℝ)) [SFinite m] (r : ℝ) :
     ∫⁻ z, ENNReal.ofReal (z.2 - z.1 - r) ∂m = ∫⁻ a, m (Iic a ×ˢ Ioi (a + r)) := by
   simp_rw [sub_right_comm _ _ r]
@@ -719,9 +728,10 @@ theorem lintegral_edist_rpow_eq {p : ℝ} (hp : 1 < p) (m : Measure (ℝ × ℝ)
 /-! ### Dyadic layer-cake bounds -/
 
 /-- *Dyadic domination of a positive part.* For $`s > 0`, the integral of $`((f - m)^+)^s` over
-{lean}`Ω` is at most `∑_{k ∈ ℤ} 4^s 2^{ks} ν(Ω ∩ {f ≥ m + 2^{k+1}})`: a point with $`f > m` lies in
-the superlevel set of height $`2^{k+1}` for which $`f - m \le 4 \cdot 2^k`. This is the discrete
-layer-cake bound behind Maz'ya's truncation method. -/
+{lean}`Ω` is at most $`\sum_{k \in \mathbb{Z}} 4^s 2^{ks} \nu(\Omega \cap \{f \ge m + 2^{k+1}\})`: a
+point with $`f > m` lies in the superlevel set of height $`2^{k+1}` for which
+$`f - m \le 4 \cdot 2^k`. This is the discrete layer-cake bound behind Maz'ya's truncation method.
+-/
 theorem setLIntegral_ofReal_max_sub_rpow_le_tsum {ν : Measure α} {Ω : Set α} {f : α → ℝ}
     (hΩ : MeasurableSet Ω) (hf : Measurable f) (m : ℝ) {s : ℝ} (hs0 : 0 < s) :
     ∫⁻ x in Ω, ENNReal.ofReal (max (f x - m) 0) ^ s ∂ν ≤
@@ -766,7 +776,8 @@ section DyadicPowers
 
 variable {μ : Measure α} {S : Set α} {N : ℝ≥0∞} {p : ℝ}
 
-/-- The weighted sum of the measures of the level sets `S ∩ {Nᵏ < f}` as an integral over {lean}`S`.
+/-- The weighted sum of the measures of the level sets $`S \cap \{N^k < f\}` as an integral over
+{lean}`S`.
 -/
 theorem tsum_mul_measure_inter_eq_setLIntegral {f : α → ℝ≥0∞}
     (hf : AEMeasurable f (μ.restrict S)) (M : ℝ≥0∞) :
@@ -783,7 +794,7 @@ theorem tsum_mul_measure_inter_eq_setLIntegral {f : α → ℝ≥0∞}
 
 /-- *The dyadic layer-cake bound from above.* For $`N > 1` and $`p > 0`,
 
-`∫_S fᵖ ≤ μ S + Nᵖ ∑ₖ Nᵏᵖ μ(S ∩ {Nᵏ < f})`. -/
+$`\int_S f^p \le \mu(S) + N^p \sum_k N^{kp} \mu(S \cap \{N^k < f\})`. -/
 theorem setLIntegral_rpow_le_add_mul_tsum {f : α → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict S))
     (hp : 0 < p) (hN : 1 < N) :
     ∫⁻ x in S, f x ^ p ∂μ ≤
@@ -797,7 +808,7 @@ theorem setLIntegral_rpow_le_add_mul_tsum {f : α → ℝ≥0∞} (hf : AEMeasur
 
 /-- *The dyadic layer-cake bound from below.* For $`N > 1` and $`p > 0`,
 
-`∑ₖ Nᵏᵖ μ(S ∩ {Nᵏ < g}) ≤ (1 - N⁻ᵖ)⁻¹ ∫_S gᵖ`. -/
+$`\sum_k N^{kp} \mu(S \cap \{N^k < g\}) \le (1 - N^{-p})^{-1} \int_S g^p`. -/
 theorem tsum_mul_measure_inter_le_setLIntegral_rpow {g : α → ℝ≥0∞}
     (hg : AEMeasurable g (μ.restrict S)) (hp : 0 < p) (hN : 1 < N) :
     ∑' k : ℕ, (N ^ p) ^ k * μ (S ∩ {x | N ^ k < g x}) ≤
@@ -811,7 +822,8 @@ end DyadicPowers
 
 /-- *A discrete layer-cake bound for $`\exp (-f)`.* For a finite measure {lean}`ν`, a function
 {lean}`f` with $`0 \le f` almost everywhere and $`N : \mathbb{N}`,
-`∫ x, exp (-f x) ∂ν ≤ exp (-N) ν(univ) + ∑_{j < N} exp (-j) ν {x | f x < j + 1}`. -/
+$`\int \exp(-f(x))\, d\nu(x) \le \exp(-N) \nu(\operatorname{univ}) + \sum_{j < N} \exp(-j) \nu\{x \mid f(x) < j + 1\}`.
+-/
 theorem _root_.Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf_lt
     {ν : Measure α} [IsFiniteMeasure ν] {f : α → ℝ} (hf0 : 0 ≤ᵐ[ν] f) (N : ℕ) :
     ∫ x, Real.exp (-f x) ∂ν ≤ Real.exp (-(N : ℝ)) * ν.real univ +
@@ -868,9 +880,9 @@ theorem _root_.Filter.EventuallyLE.integral_exp_neg_le_add_sum_measureReal_setOf
         rw [integral_indicator_const _ (hS j), smul_eq_mul, mul_comm]
 
 /-- *Exponential moments from exponential tails.* Let $`g \ge 0` almost everywhere, with tails
-`ν {t < g} ≤ a exp (-c t)` for all $`t > 0`. Then for every $`\sigma < c`,
+$`\nu\{t < g\} \le a \exp(-c t)` for all $`t > 0`. Then for every $`\sigma < c`,
 
-`∫ exp (σ g) dν ≤ ν(univ) + a σ / (c - σ)`,
+$`\int \exp(\sigma g)\, d\nu \le \nu(\operatorname{univ}) + a \sigma / (c - \sigma)`,
 
 where the last term is $`0` when $`\sigma \le 0`. -/
 theorem _root_.Filter.EventuallyLE.lintegral_exp_mul_le_of_measure_lt_le {ν : Measure α}
@@ -944,7 +956,7 @@ theorem integrable_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
   exact (integrable_indicator_Ico_one _ _).sub (integrable_indicator_Ico_one _ _)
 
 /-- *The signed layer-cake representation of a real number:*
-`∫ (1_{t < a} - 1_{t < 0}) dt = a`. -/
+$`\int (1_{t < a} - 1_{t < 0})\, dt = a`. -/
 @[simp]
 theorem integral_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
     ∫ t, ((Iio a).indicator (1 : ℝ → ℝ) t - (Iio 0).indicator 1 t) = a := by
@@ -953,8 +965,9 @@ theorem integral_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
   simp [integral_indicator_one measurableSet_Ico]
 
 /-- The $`L^1` norm of the signed indicator $`t \mapsto 1_{t < a} - 1_{t < 0}` is $`|a|`:
-`∫ |1_{t < a} - 1_{t < 0}| dt = |a|`. This is stated with `|·|`, the simp-normal form of the norm
-on $`\mathbb{R}`, so that {tactic}`simp` also evaluates the `‖·‖` form of the integral. -/
+$`\int |1_{t < a} - 1_{t < 0}|\, dt = |a|`. This is stated with $`|\cdot|`, the simp-normal form of
+the norm on $`\mathbb{R}`, so that {tactic}`simp` also evaluates the $`\|\cdot\|` form of the
+integral. -/
 @[simp]
 theorem integral_abs_indicator_Iio_sub_indicator_Iio_zero (a : ℝ) :
     ∫ t, |(Iio a).indicator (1 : ℝ → ℝ) t - (Iio 0).indicator 1 t| = |a| := by
@@ -1147,11 +1160,14 @@ end WeightedTail
 section AffineDomination
 
 /-- *Affine domination extends from sets to functions.* If $`\mu(s) \le c \cdot \nu(s) + \delta` for
-every measurable set $`s`, then `∫⁻ f ∂μ ≤ c * ∫⁻ f ∂ν + δ` for every function {lean}`f` with values
-at most $`1`: the additive constant {lean}`δ` is not multiplied.
+every measurable set $`s`, then $`\int f\, d\mu \le c \cdot \int f\, d\nu + \delta` for every
+function {lean}`f` with values at most $`1`: the additive constant {lean}`δ` is not multiplied.
 
-Adapted from the first stage of the proof of `CKSD.isDifferentiallyPrivate_compProd` in lean-CKSD
-({url}`https://github.com/bjbraams/lean-CKSD`), file `CKSD/Learning/Privacy/Basic.lean`. -/
+Adapted from the first stage of the proof of the composition theorem for differential privacy of a
+kernel composition-product in lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Learning/Privacy/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Learning/Privacy/Basic.lean).
+-/
 theorem lintegral_le_mul_lintegral_add_of_forall_measure_le {μ ν : Measure α} {c δ : ℝ≥0∞}
     (h : ∀ s, MeasurableSet s → μ s ≤ c * ν s + δ) {f : α → ℝ≥0∞} (hf : ∀ x, f x ≤ 1) :
     ∫⁻ x, f x ∂μ ≤ c * ∫⁻ x, f x ∂ν + δ := by
@@ -1195,10 +1211,10 @@ variable {μ : Measure α}
 /-- *Distributional domination integrates.* Let {lean}`M` and {lean}`B` be almost everywhere
 measurable $`\mathbb{R}\ge0\infty`-valued functions. If for every $`t > 0`
 
-`μ {M > θ t} ≤ η μ {M > t} + μ {B > δ t}`,
+$`\mu\{M > \theta t\} \le \eta \mu\{M > t\} + \mu\{B > \delta t\}`,
 
-then `∫ (M / θ) ^ p ≤ η ∫ M ^ p + ∫ (B / δ) ^ p` for every $`0 \le p`. No condition is placed on
-{lean}`θ`, {lean}`δ` or {lean}`η`. -/
+then $`\int (M / \theta)^p \le \eta \int M^p + \int (B / \delta)^p` for every $`0 \le p`. No
+condition is placed on {lean}`θ`, {lean}`δ` or {lean}`η`. -/
 theorem lintegral_div_rpow_le_of_measure_lt_le {M B : α → ℝ≥0∞} (hM : AEMeasurable M μ)
     (hB : AEMeasurable B μ) {p : ℝ} (hp : 0 ≤ p) {θ δ η : ℝ≥0∞}
     (h : ∀ t : ℝ≥0, 0 < t → μ {x | θ * t < M x} ≤
@@ -1237,27 +1253,27 @@ theorem lintegral_div_rpow_le_of_measure_lt_le {M B : α → ℝ≥0∞} (hM : A
         rw [lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul μ hM hp,
           lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul μ (hB.div_const δ) hp]
 
-/-- *Good-`λ` inequalities integrate to $`L^p` bounds.* Let {lean}`M` and {lean}`B` be almost
+/-- *Good-$`\lambda` inequalities integrate to $`L^p` bounds.* Let {lean}`M` and {lean}`B` be almost
 everywhere measurable $`\mathbb{R}\ge0\infty`-valued functions, $`0 \le p` and
 $`0 < \theta < \infty`. Suppose that {lean}`M` rarely exceeds $`\theta t` where {lean}`B` is at most
-$`\delta t`, compared with the size of `{M > t}`:
+$`\delta t`, compared with the size of $`\{M > t\}`:
 
-`μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for every $`t > 0`.
+$`\mu\{M > \theta t, B \le \delta t\} \le \eta \mu\{M > t\}` for every $`t > 0`.
 
-If $`\eta \theta^p < 1` and `∫ M ^ p < ∞`, then
+If $`\eta \theta^p < 1` and {lean}`∫⁻ x, M x ^ p ∂μ < ∞`, then
 
-`∫ M ^ p ≤ (1 - η θ ^ p)⁻¹ (θ / δ) ^ p ∫ B ^ p`.
+$`\int M^p \le (1 - \eta \theta^p)^{-1} (\theta / \delta)^p \int B^p`.
 
 No condition is placed on {lean}`δ`. For $`0 < p`, if $`\delta = 0` the right side is infinite
 unless $`B = 0` almost everywhere, and if $`\delta = \infty` it vanishes. For $`0 < p` the
-finiteness of `∫ M ^ p` cannot be dropped: for $`\theta > 1`, $`0 < \eta < \theta^{-p}` and
+finiteness of $`\int M^p` cannot be dropped: for $`\theta > 1`, $`0 < \eta < \theta^{-p}` and
 $`B = 0`, the constant function $`M = 1` on a space of infinite measure satisfies the hypothesis but
 not the conclusion. (For $`p = 0` both integrals equal {lean}`μ univ`, so the conclusion holds
 trivially.)
 
-This is the integration step of the good-`λ` method of Burkholder and Gundy (D. L. Burkholder and
-R. F. Gundy, _Extrapolation and interpolation of quasi-linear operators on martingales_, Acta Math.
-124 (1970), 249–304); see also T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in
+This is the integration step of the good-$`\lambda` method of Burkholder and Gundy (D. L. Burkholder
+and R. F. Gundy, _Extrapolation and interpolation of quasi-linear operators on martingales_, Acta
+Math. 124 (1970), 249–304); see also T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in
 Banach Spaces I*, Springer, 2016, §3.5. -/
 theorem lintegral_rpow_le_of_goodLambda {M B : α → ℝ≥0∞} (hM : AEMeasurable M μ)
     (hB : AEMeasurable B μ) {p : ℝ} (hp : 0 ≤ p) {θ δ η : ℝ≥0∞} (hθ₀ : θ ≠ 0) (hθ : θ ≠ ∞)
@@ -1296,11 +1312,11 @@ theorem lintegral_rpow_le_of_goodLambda {M B : α → ℝ≥0∞} (hM : AEMeasur
     (ENNReal.sub_ne_top ENNReal.one_ne_top), ENNReal.sub_mul fun _ _ ↦ hMp, one_mul]
   exact tsub_le_iff_right.2 (habs.trans_eq (add_comm _ _))
 
-/-- *Good-`λ` inequalities integrate to $`L^p` bounds*, in terms of {name}`eLpNorm`: for
+/-- *Good-$`\lambda` inequalities integrate to $`L^p` bounds*, in terms of {name}`eLpNorm`: for
 $`0 < p < \infty`, $`0 < \theta < \infty`, $`\eta \theta^p < 1` and $`\|M\|_p < \infty`, the
 hypothesis
 
-`μ {M > θ t, B ≤ δ t} ≤ η μ {M > t}` for every $`t > 0`
+$`\mu\{M > \theta t, B \le \delta t\} \le \eta \mu\{M > t\}` for every $`t > 0`
 
 gives $`\|M\|_p \le (1 - \eta \theta^p)^{-1 / p} (\theta / \delta) \|B\|_p`. When
 $`\eta \theta^p \le 1 / 2` this constant is at most $`2^{1 / p} \theta / \delta`. This is
@@ -1396,7 +1412,7 @@ theorem max_sub_zero {ρ : Measure ℝ} (hρ : Integrable id ρ) {t : ℝ}
   · rw [indicator_of_notMem hx, max_eq_right (sub_nonpos.2 (not_lt.1 hx)), norm_zero]
 
 /-- *Layer-cake formula for the stop-loss transform.* If $`(x - t)^+` is integrable, then
-`∫ (x - t)⁺ dρ = ∫ s in Ioi 0, ρ.real (Ioi (t + s))`. -/
+$`\int (x - t)^+ \, d\rho = \int_{s > 0} \rho((t + s, \infty))\, ds`. -/
 theorem integral_max_sub_zero_eq_integral_measureReal_Ioi {ρ : Measure ℝ} {t : ℝ}
     (hf : Integrable (fun x ↦ max (x - t) 0) ρ) :
     ∫ x, max (x - t) 0 ∂ρ = ∫ s in Ioi 0, ρ.real (Ioi (t + s)) := by
@@ -1441,9 +1457,9 @@ namespace Integrable
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
-/-- *Lower bound for an increment of `z ↦ ∫ (-x - z)⁺ dμ`.* For a finite measure on $`\mathbb{R}`
-with integrable negative part and all {lean}`z`, {lean}`z'`, the integral at {lean}`z'` exceeds the
-integral at {lean}`z` by at least $`(z - z') \mu (-\infty, -z]`. -/
+/-- *Lower bound for an increment of $`z \mapsto \int (-x - z)^+ \, d\mu`.* For a finite measure on
+$`\mathbb{R}` with integrable negative part and all {lean}`z`, {lean}`z'`, the integral at
+{lean}`z'` exceeds the integral at {lean}`z` by at least $`(z - z') \mu (-\infty, -z]`. -/
 theorem mul_measureReal_Iic_le_integral_max_neg_sub_sub
     (hμ : Integrable (fun x : ℝ ↦ max (-x) 0) μ) (z z' : ℝ) :
     (z - z') * μ.real (Iic (-z)) ≤
@@ -1460,9 +1476,9 @@ theorem mul_measureReal_Iic_le_integral_max_neg_sub_sub
   · rw [max_eq_right (by linarith : -x - z ≤ 0), sub_zero]
     exact le_max_right _ _
 
-/-- *Upper bound for an increment of `z ↦ ∫ (-x - z)⁺ dμ`.* For a finite measure on $`\mathbb{R}`
-with integrable negative part and all {lean}`z`, {lean}`z'`, the integral at {lean}`z'` exceeds the
-integral at {lean}`z` by at most $`(z - z') \mu (-\infty, -z')`. -/
+/-- *Upper bound for an increment of $`z \mapsto \int (-x - z)^+ \, d\mu`.* For a finite measure on
+$`\mathbb{R}` with integrable negative part and all {lean}`z`, {lean}`z'`, the integral at
+{lean}`z'` exceeds the integral at {lean}`z` by at most $`(z - z') \mu (-\infty, -z')`. -/
 theorem integral_max_neg_sub_sub_le_mul_measureReal_Iio
     (hμ : Integrable (fun x : ℝ ↦ max (-x) 0) μ) (z z' : ℝ) :
     ∫ x, max (-x - z') 0 ∂μ - ∫ x, max (-x - z) 0 ∂μ ≤ (z - z') * μ.real (Iio (-z')) := by

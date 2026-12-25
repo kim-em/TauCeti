@@ -9,13 +9,15 @@ public import TauCeti.MeasureTheory.Measure.Interval
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Analysis.Normed.Group.Defs
 
+set_option doc.verso true
+
 /-!
 # Continuous repaired accumulated integrals
 
-For a nonnegative extended-valued function `f`, turn it off at each point where its
-original accumulated integral is infinite. The accumulated integral of the resulting
-function is continuous, even if the original integral becomes infinite immediately
-to the right of a point. Values remain in `ℝ≥0∞`; continuity does not assert finiteness.
+For a nonnegative extended-valued function $`f`, turn it off at each point where its original
+accumulated integral is infinite. The accumulated integral of the resulting function is continuous,
+even if the original integral becomes infinite immediately to the right of a point. Values remain in
+$`\mathbb{R}\ge0\infty`; continuity does not assert finiteness.
 
 The square-energy specialization provides the pathwise clock used to localize
 stochastic integrals. The result requires neither local integrability nor a moment
@@ -23,7 +25,7 @@ assumption, and applies separately to every path.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -39,7 +41,7 @@ variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
 
 /-- The accumulated lower integral becomes continuous after turning the integrand off
 where its original accumulated integral is infinite. No measurability or finiteness
-assumption on `f` is needed. -/
+assumption on {lean}`f` is needed. -/
 theorem continuous_setLIntegral_indicator_cumulative_lt_top (μ : Measure α)
     [NullSingletonClass μ] (f : α → ℝ≥0∞) (a : α) :
     Continuous (fun t ↦ ∫⁻ s in Ioc a t,
@@ -59,7 +61,7 @@ theorem continuous_setLIntegral_indicator_cumulative_lt_top (μ : Measure α)
     simp only [Measure.restrict_restrict measurableSet_Iic, Iic_inter_Ioi, hν]
   simpa only [heq] using h
 
-/-- The square energy of the cutoff `H* = H 1_{A < ∞}`, where `A` is the original
+/-- The square energy of the cutoff $`H^* = H 1_{A < \infty}`, where $`A` is the original
 accumulated square energy, is continuous as an extended-valued function. In particular
 this holds pathwise on nonnegative real time, without any integrability hypothesis. -/
 theorem continuous_setLIntegral_enorm_sq_indicator_cumulative_lt_top (μ : Measure α)

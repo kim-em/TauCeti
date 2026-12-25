@@ -10,25 +10,29 @@ public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import TauCeti.Topology.Semicontinuity.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower integrals of lower semicontinuous functions through compactly supported tests
 
-On a locally compact, `σ`-compact, pseudometrizable space with measurable open sets, the lower
-integral of a lower semicontinuous `f : X → ℝ≥0∞` against any measure is the supremum of the
-integrals of the compactly supported continuous `ℝ≥0`-valued functions below `f`. No regularity
-of the measure is needed: `f` is the supremum of an increasing sequence of such functions, and
-the monotone convergence theorem applies.
+On a locally compact, $`\sigma`-compact, pseudometrizable space with measurable open sets, the lower
+integral of a lower semicontinuous $`f : X \to \mathbb{R}\ge0\infty` against any measure is the
+supremum of the integrals of the compactly supported continuous $`\mathbb{R}\ge0`-valued functions
+below $`f`. No regularity of the measure is needed: $`f` is the supremum of an increasing sequence
+of such functions, and the monotone convergence theorem applies.
 
-Consequently a measure `l` is at most an outer regular measure `m` as soon as
-`∫⁻ f ∂l ≤ ∫⁻ f ∂m` for every `f ∈ C_c(X, ℝ≥0)`; again `l` is arbitrary.
+Consequently a measure $`l` is at most an outer regular measure $`m` as soon as
+$`\int^{-} f \, \partial l \le \int^{-} f \, \partial m` for every $`f \in C_c(X, \mathbb{R}\ge0)`;
+again $`l` is arbitrary.
 
 ## Main results
 
-* `LowerSemicontinuous.lintegral_eq_iSup_lintegral_compactlySupported`: the integral of a lower
-  semicontinuous function is the supremum of the integrals of compactly supported continuous
+* {forward}`LowerSemicontinuous.lintegral_eq_iSup_lintegral_compactlySupported`: the integral of a
+  lower semicontinuous function is the supremum of the integrals of compactly supported continuous
   functions below it.
-* `TauCeti.measure_le_of_lintegral_le_on_compactlySupported`: comparison of measures
+* {forward}`TauCeti.measure_le_of_lintegral_le_on_compactlySupported`: comparison of measures
   through compactly supported continuous tests, for an outer regular larger measure.
 -/
 
@@ -40,9 +44,9 @@ open scoped ENNReal NNReal CompactlySupported
 variable {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
   [WeaklyLocallyCompactSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- On a locally compact, `σ`-compact, pseudometrizable space, the lower integral of a lower
-semicontinuous `f : X → ℝ≥0∞` against an arbitrary measure is the supremum of the integrals of
-the compactly supported continuous functions `g ≤ f`. -/
+/-- On a locally compact, $`\sigma`-compact, pseudometrizable space, the lower integral of a lower
+semicontinuous $`f : X \to \mathbb{R}\ge0\infty` against an arbitrary measure is the supremum of the
+integrals of the compactly supported continuous functions $`g \le f`. -/
 theorem LowerSemicontinuous.lintegral_eq_iSup_lintegral_compactlySupported {f : X → ℝ≥0∞}
     (hf : LowerSemicontinuous f) (μ : Measure X) :
     ∫⁻ x, f x ∂μ = ⨆ (g : C_c(X, ℝ≥0)) (_ : ∀ x, (g x : ℝ≥0∞) ≤ f x), ∫⁻ x, g x ∂μ := by
@@ -57,9 +61,10 @@ theorem LowerSemicontinuous.lintegral_eq_iSup_lintegral_compactlySupported {f : 
         fun m n hmn x ↦ ENNReal.coe_le_coe.2 (hg_mono hmn x)
     _ ≤ _ := iSup_le fun n ↦ le_iSup₂_of_le (g n) (hg_le n) le_rfl
 
-/-- On a locally compact, `σ`-compact, pseudometrizable space, if `∫⁻ f ∂l ≤ ∫⁻ f ∂m` for every
-compactly supported continuous `f : X → ℝ≥0` and `m` is outer regular, then `l ≤ m`. The
-measure `l` is arbitrary. -/
+/-- On a locally compact, $`\sigma`-compact, pseudometrizable space, if
+$`\int^{-} f \, \partial l \le \int^{-} f \, \partial m` for every compactly supported continuous
+$`f : X \to \mathbb{R}\ge0` and {lean}`m` is outer regular, then $`l \le m`. The measure {lean}`l`
+is arbitrary. -/
 theorem TauCeti.measure_le_of_lintegral_le_on_compactlySupported {l m : Measure X}
     [m.OuterRegular] (h : ∀ f : C_c(X, ℝ≥0), ∫⁻ x, f x ∂l ≤ ∫⁻ x, f x ∂m) : l ≤ m := by
   refine Measure.le_iff'.2 fun A ↦ ?_

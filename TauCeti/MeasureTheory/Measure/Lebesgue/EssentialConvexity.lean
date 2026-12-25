@@ -8,26 +8,30 @@ module
 public import TauCeti.MeasureTheory.Covering.Besicovitch
 public import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential convexity from interval sections
 
-Let `s` be a Lebesgue-measurable set in a finite-dimensional real inner product space. Suppose
-that in a unit direction `e`, almost every parallel line section `{t | y + t • e ∈ s}` agrees
-almost everywhere with an interval (a possibly empty or unbounded `OrdConnected` subset of
-`ℝ`). Then, along each line in direction `e`, the Lebesgue density points of `s` (the points at
-which the proportion of `s` in small closed balls tends to one) form an interval. Consequently,
-if `s` has interval sections in every unit direction, its density points form a convex set,
-and `s` agrees almost everywhere with a convex set.
+Let $`s` be a Lebesgue-measurable set in a finite-dimensional real inner product space. Suppose that
+in a unit direction $`e`, almost every parallel line section $`\{t \mid y + t \cdot e \in s\}`
+agrees almost everywhere with an interval (a possibly empty or unbounded
+{name (full := Set.OrdConnected)}`OrdConnected` subset of $`\mathbb{R}`). Then, along each line in
+direction $`e`, the Lebesgue density points of $`s` (the points at which the proportion of $`s` in
+small closed balls tends to one) form an interval. Consequently, if $`s` has interval sections in
+every unit direction, its density points form a convex set, and $`s` agrees almost everywhere with a
+convex set.
 
-The proof compares cylinders around the line through two density points `x` and `x + d • e`.
+The proof compares cylinders around the line through two density points $`x` and $`x + d \cdot e`.
 On almost every parallel line, either the section meets both end cylinders, and then by the
 interval property it covers the middle cylinder up to a null set, or it misses one end cylinder
 entirely, and then that cylinder loses at least as much as the middle one. Integrating over
 the transverse coordinates bounds the missing volume of the middle cylinder by the missing
 volumes of the end cylinders. These are negligible by Mathlib's
-`MeasureTheory.Measure.tendsto_addHaar_inter_smul_zero_of_density_zero_aux2`. Only the
-exceptional transverse null set of the direction `e` is used.
+{name}`MeasureTheory.Measure.tendsto_addHaar_inter_smul_zero_of_density_zero_aux2`. Only the
+exceptional transverse null set of the direction $`e` is used.
 
 Interval sections in every direction are the necessary condition for equality in Steiner's
 perimeter inequality found by Cagnetti, Colombo, De Philippis and Maggi, *Rigidity of equality
@@ -36,12 +40,13 @@ convexity reduces the equality analysis to convex representatives.
 
 ## Main results
 
-* `TauCeti.tendsto_volume_inter_closedBall_add_smul_div_of_ae_lineSection_ordConnected`: a point
-  between two density points on a line in a direction with interval sections is a density point.
-* `TauCeti.convex_setOf_tendsto_volume_inter_closedBall_div`: with interval sections in every
-  direction, the set of density points is convex.
-* `TauCeti.exists_convex_ae_eq_of_ae_lineSection_ordConnected`: with interval sections in every
-  direction, the set agrees almost everywhere with a convex set.
+* {forward}`TauCeti.tendsto_volume_inter_closedBall_add_smul_div_of_ae_lineSection_ordConnected`: a
+  point between two density points on a line in a direction with interval sections is a density
+  point.
+* {forward}`TauCeti.convex_setOf_tendsto_volume_inter_closedBall_div`: with interval sections in
+  every direction, the set of density points is convex.
+* {forward}`TauCeti.exists_convex_ae_eq_of_ae_lineSection_ordConnected`: with interval sections in
+  every direction, the set agrees almost everywhere with a convex set.
 -/
 
 public section
@@ -53,8 +58,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {e : E}
 
-/-- On a line where `S` agrees a.e. with an interval, the part of a middle window missed by `S`
-is at most the total missed in two windows of the same length on either side. -/
+/-- On a line where {lean}`S` agrees a.e. with an interval, the part of a middle window missed by
+{lean}`S` is at most the total missed in two windows of the same length on either side. -/
 private theorem volume_closedBall_diff_le {S I : Set ℝ} (hI : I.OrdConnected)
     (hSI : S =ᵐ[volume] I) {a b c r : ℝ} (hab : a + r ≤ b - r) (hbc : b + r ≤ c - r) :
     volume (closedBall b r \ S) ≤ volume (closedBall a r \ S) + volume (closedBall c r \ S) := by
@@ -80,7 +85,8 @@ private theorem volume_closedBall_diff_le {S I : Set ℝ} (hI : I.OrdConnected)
   rw [sdiff_eq_empty.2 hsub, measure_empty]
   exact zero_le
 
-/-- The closed unit cylinder around the line `ℝ ∙ e`, of unit radius and half-length one. -/
+/-- The closed unit cylinder around the line $`\mathbb{R} \cdot e`, of unit radius and half-length
+one. -/
 private def lineCylinder (e : E) : Set E :=
   {v | ‖v - ⟪e, v⟫ • e‖ ≤ 1 ∧ |⟪e, v⟫| ≤ 1}
 
@@ -127,7 +133,7 @@ private theorem closedBall_subset_singleton_add_smul_lineCylinder (he : ‖e‖ 
   rw [closedBall_eq_singleton_add_smul w hr]
   exact add_subset_add_left (smul_set_mono (closedBall_subset_lineCylinder he))
 
-/-- The parallel sections of the part of a cylinder around `x + c • e` missed by `s`. -/
+/-- The parallel sections of the part of a cylinder around $`x + c \cdot e` missed by {lean}`s`. -/
 private theorem lineSection_compl_inter_singleton_add_smul_lineCylinder (he : ‖e‖ = 1)
     (s : Set E) (x : E) (c : ℝ) {r : ℝ} (hr : 0 < r) (y : (ℝ ∙ e)ᗮ) :
     {t : ℝ | (y : E) + t • e ∈ sᶜ ∩ ({x + c • e} + r • lineCylinder e)} =
@@ -156,7 +162,8 @@ private theorem measurableSet_singleton_add_smul_lineCylinder (w : E) (r : ℝ) 
     (isClosed_lineCylinder.measurableSet.const_smul₀ r)
 
 /-- In a direction with interval sections, the volume of the part of a middle cylinder missed by
-`s` is at most the sum of the corresponding volumes for two cylinders further along the line. -/
+{lean}`s` is at most the sum of the corresponding volumes for two cylinders further along the line.
+-/
 private theorem volume_compl_inter_lineCylinder_le (he : ‖e‖ = 1) {s : Set E}
     (hs : NullMeasurableSet s volume)
     (h : ∀ᵐ y : (ℝ ∙ e)ᗮ ∂volume, ∃ I : Set ℝ, I.OrdConnected ∧
@@ -182,8 +189,9 @@ private theorem volume_compl_inter_lineCylinder_le (he : ‖e‖ = 1) {s : Set E
     exact volume_closedBall_diff_le hI hSI (by linarith) (by linarith)
   · simp [hy]
 
-/-- At a density point `x` of a null-measurable set `s`, the volume of the part of the cylinder
-`{x} + r • lineCylinder e` missed by `s` is small compared with the volume of `closedBall x r`. -/
+/-- At a density point {lean}`x` of a null-measurable set {lean}`s`, the volume of the part of the
+cylinder $`\{x\} + r \cdot \operatorname{lineCylinder}(e)` missed by {lean}`s` is small compared
+with the volume of $`\operatorname{closedBall}(x, r)`. -/
 private theorem tendsto_volume_compl_inter_lineCylinder_div (he : ‖e‖ = 1) {s : Set E}
     (hs : NullMeasurableSet s volume) {x : E}
     (hx : Tendsto (fun r => volume (s ∩ closedBall x r) / volume (closedBall x r)) (𝓝[>] 0)
@@ -201,10 +209,10 @@ private theorem tendsto_volume_compl_inter_lineCylinder_div (he : ‖e‖ = 1) {
   filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
   rw [← closedBall_eq_singleton_add_smul x hr]
 
-/-- **Density points along a line with interval sections.** Suppose that almost every line
-section of a Lebesgue-measurable set `s` in the unit direction `e` agrees a.e. with an interval.
-If `x` and `x + d • e` are Lebesgue density points of `s`, then so is every `x + c • e` with
-`0 ≤ c ≤ d`. -/
+/-- *Density points along a line with interval sections.* Suppose that almost every line section of
+a Lebesgue-measurable set {lean}`s` in the unit direction {lean}`e` agrees a.e. with an interval. If
+{lean}`x` and $`x + d \cdot e` are Lebesgue density points of {lean}`s`, then so is every
+$`x + c \cdot e` with $`0 \le c \le d`. -/
 theorem tendsto_volume_inter_closedBall_add_smul_div_of_ae_lineSection_ordConnected
     (he : ‖e‖ = 1) {s : Set E} (hs : NullMeasurableSet s volume)
     (h : ∀ᵐ y : (ℝ ∙ e)ᗮ ∂volume, ∃ I : Set ℝ, I.OrdConnected ∧
@@ -246,9 +254,9 @@ theorem tendsto_volume_inter_closedBall_add_smul_div_of_ae_lineSection_ordConnec
         exact closedBall_subset_singleton_add_smul_lineCylinder he _ hr
     _ ≤ _ := volume_compl_inter_lineCylinder_le he hs h x hr h₁ h₂
 
-/-- **Essential convexity.** If almost every line section of a Lebesgue-measurable set `s`, in
-every unit direction, agrees a.e. with an interval, then the Lebesgue density points of `s` form
-a convex set. -/
+/-- *Essential convexity.* If almost every line section of a Lebesgue-measurable set {lean}`s`, in
+every unit direction, agrees a.e. with an interval, then the Lebesgue density points of {lean}`s`
+form a convex set. -/
 theorem convex_setOf_tendsto_volume_inter_closedBall_div {s : Set E}
     (hs : NullMeasurableSet s volume)
     (h : ∀ e : E, ‖e‖ = 1 → ∀ᵐ y : (ℝ ∙ e)ᗮ ∂volume, ∃ I : Set ℝ, I.OrdConnected ∧
@@ -272,11 +280,11 @@ theorem convex_setOf_tendsto_volume_inter_closedBall_div {s : Set E}
   refine tendsto_volume_inter_closedBall_add_smul_div_of_ae_lineSection_ordConnected he hs
     (h e he) (by positivity) (mul_le_of_le_one_left hd.le (by linarith)) hx hz
 
-/-- **Essential convexity.** A Lebesgue-measurable set whose line sections, in every unit
+/-- *Essential convexity.* A Lebesgue-measurable set whose line sections, in every unit
 direction, almost all agree a.e. with intervals agrees almost everywhere with a convex set.
 A canonical such set is its set of Lebesgue density points, by
-`TauCeti.convex_setOf_tendsto_volume_inter_closedBall_div` and
-`MeasureTheory.NullMeasurableSet.ae_eq_setOf_tendsto_measure_inter_div`. -/
+{name}`TauCeti.convex_setOf_tendsto_volume_inter_closedBall_div` and
+{name}`MeasureTheory.NullMeasurableSet.ae_eq_setOf_tendsto_measure_inter_div`. -/
 theorem exists_convex_ae_eq_of_ae_lineSection_ordConnected {s : Set E}
     (hs : NullMeasurableSet s volume)
     (h : ∀ e : E, ‖e‖ = 1 → ∀ᵐ y : (ℝ ∙ e)ᗮ ∂volume, ∃ I : Set ℝ, I.OrdConnected ∧

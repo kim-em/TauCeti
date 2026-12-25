@@ -7,15 +7,18 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measurable structure on optional values
 
-The measurable structure on `Option X` is transported from `X ⊕ PUnit` through
-`Equiv.optionEquivSumPUnit`. Thus `none` is a measurable singleton and `some` is a measurable
-embedding. This permits measurable sequences that terminate, without requiring a
-default element of `X`. The last result partitions a space into countably many disjoint measurable
-sets together with the complement of their union, indexed by `Option`.
+The measurable structure on {forward_lean}`Option X` is transported from {forward_lean}`X ⊕ PUnit`
+through {name}`Equiv.optionEquivSumPUnit`. Thus {name}`none` is a measurable singleton and
+{name}`some` is a measurable embedding. This permits measurable sequences that terminate, without
+requiring a default element of $`X`. The last result partitions a space into countably many disjoint
+measurable sets together with the complement of their union, indexed by {name}`Option`.
 -/
 
 public section
@@ -88,8 +91,8 @@ namespace TauCeti
 
 open Function Set
 
-/-- Disjoint measurable sets `Z i`, together with the complement of their union as one more cell
-indexed by `none`, form a measurable partition of the space. -/
+/-- Disjoint measurable sets $`Z_i`, together with the complement of their union as one more cell
+indexed by {name}`none`, form a measurable partition of the space. -/
 theorem measurable_disjoint_iUnion_option {X κ : Type*} [MeasurableSpace X] [Countable κ]
     {Z : κ → Set X} (hZm : ∀ i, MeasurableSet (Z i)) (hZd : Pairwise (Disjoint on Z)) :
     (∀ o : Option κ, MeasurableSet (o.elim (⋃ i, Z i)ᶜ Z)) ∧

@@ -7,37 +7,45 @@ module
 
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Radon–Nikodym derivative on null sets and at atoms
 
-On a `μ`-null set `s`, the Radon–Nikodym derivative `μ.rnDeriv ν` vanishes `ν`-almost everywhere
-(`MeasureTheory.Measure.ae_rnDeriv_eq_zero_of_measure_eq_zero`): its integral over `s` is
-at most `μ s = 0`. Likewise, when `μ ≪ ν` and `ν` admits a Lebesgue decomposition with respect to
-`κ`, vanishing of `ν.rnDeriv κ` forces vanishing of `μ.rnDeriv κ` `κ`-almost everywhere
-(`MeasureTheory.Measure.ae_rnDeriv_eq_zero_imp`), and when `ν` is σ-finite the same holds for
-`.toReal` (`MeasureTheory.Measure.ae_toReal_rnDeriv_eq_zero_imp`). When `μ` and `ν` are both
-dominated by `ξ`, this vanishing condition characterizes `μ ≪ ν`
-(`MeasureTheory.Measure.absolutelyContinuous_iff_ae_rnDeriv_eq_zero_imp`), and `μ ⟂ₘ ν` holds
-exactly when one of `dμ/dξ` and `dν/dξ` vanishes `ξ`-almost everywhere
-(`MeasureTheory.Measure.mutuallySingular_iff_ae_rnDeriv_eq_zero_or`). For σ-finite `μ ≪ ν`, a
-measurable set `Z` and reals `ε`, `L`, it follows that `(ε * L)⁺ * μ Z` is the integral over `Z` of
-the positive part of `ε * L * μ.rnDeriv ν`
-(`MeasureTheory.Measure.toENNReal_mul_measure_eq_setLIntegral_ofReal_mul_rnDeriv`).
+On a $`\mu`-null set $`s`, the Radon–Nikodym derivative $`\frac{d\mu}{d\nu}` vanishes $`\nu`-almost
+everywhere ({forward}`MeasureTheory.Measure.ae_rnDeriv_eq_zero_of_measure_eq_zero`): its integral
+over $`s` is at most $`\mu s = 0`. Likewise, when $`\mu \ll \nu` and $`\nu` admits a Lebesgue
+decomposition with respect to $`\kappa`, vanishing of $`\frac{d\nu}{d\kappa}` forces vanishing of
+$`\frac{d\mu}{d\kappa}` $`\kappa`-almost everywhere
+({forward}`MeasureTheory.Measure.ae_rnDeriv_eq_zero_imp`), and when $`\nu` is σ-finite the same
+holds for {name}`ENNReal.toReal` ({forward}`MeasureTheory.Measure.ae_toReal_rnDeriv_eq_zero_imp`).
+When $`\mu` and $`\nu` are both dominated by $`\xi`, this vanishing condition characterizes
+$`\mu \ll \nu` ({forward}`MeasureTheory.Measure.absolutelyContinuous_iff_ae_rnDeriv_eq_zero_imp`),
+and $`\mu \perp \nu` holds exactly when one of $`d\mu/d\xi` and $`d\nu/d\xi` vanishes $`\xi`-almost
+everywhere ({forward}`MeasureTheory.Measure.mutuallySingular_iff_ae_rnDeriv_eq_zero_or`). For
+σ-finite $`\mu \ll \nu`, a measurable set $`Z` and reals $`\varepsilon`, $`L`, it follows that
+$`(\varepsilon L)^+ \cdot \mu(Z)` is the integral over $`Z` of the positive part of
+$`\varepsilon \cdot L \cdot \frac{d\mu}{d\nu}`
+({forward}`MeasureTheory.Measure.toENNReal_mul_measure_eq_setLIntegral_ofReal_mul_rnDeriv`).
 
-For a vector field `η` of norm one `μ`-almost everywhere and σ-finite `μ`, the first fact gives
-`‖(dμ/dν).toReal • η‖ₑ = dμ/dν` `ν`-almost everywhere
-(`MeasureTheory.Measure.ae_enorm_toReal_rnDeriv_smul_eq_rnDeriv`), so the Lebesgue decomposition
-reads `μ = ‖(dμ/dν).toReal • η‖ₑ ν + μ.singularPart ν`
-(`MeasureTheory.Measure.withDensity_enorm_toReal_rnDeriv_smul_add_singularPart`).
+For a vector field $`\eta` of norm one $`\mu`-almost everywhere and σ-finite $`\mu`, the first fact
+gives $`\|\operatorname{toReal}(d\mu/d\nu) \cdot \eta\|_e = d\mu/d\nu` $`\nu`-almost everywhere
+({forward}`MeasureTheory.Measure.ae_enorm_toReal_rnDeriv_smul_eq_rnDeriv`), so the Lebesgue
+decomposition reads
+$`\mu = \|\operatorname{toReal}(d\mu/d\nu) \cdot \eta\|_e \, \nu + \operatorname{singularPart}(\mu, \nu)`
+({forward}`MeasureTheory.Measure.withDensity_enorm_toReal_rnDeriv_smul_add_singularPart`).
 
-The Radon–Nikodym derivative `μ.rnDeriv ν` is a fixed representative of an almost-everywhere
-defined density, so in general its value at a single point carries no information. At a point
-`x` with `ν {x} ≠ 0`, it does: a measure with measurable density `f` gives `{x}` the mass
-`f x * ν {x}` (`MeasureTheory.withDensity_apply_singleton`), the singular part of `μ` with respect
-to `ν` cannot charge `{x}`, and so `μ.rnDeriv ν x * ν {x} = μ {x}`. None of this needs the
-singleton `{x}` to be measurable. On a countable space with measurable singletons every point of
-positive `ν`-mass is such an atom, and the derivative is the ratio of the masses there.
+The Radon–Nikodym derivative $`\frac{d\mu}{d\nu}` is a fixed representative of an almost-everywhere
+defined density, so in general its value at a single point carries no information. At a point $`x`
+with $`\nu(\{x\}) \ne 0`, it does: a measure with measurable density $`f` gives $`\{x\}` the mass
+$`f(x) \cdot \nu(\{x\})` ({forward}`MeasureTheory.withDensity_apply_singleton`), the singular part
+of $`\mu` with respect to $`\nu` cannot charge $`\{x\}`, and so
+$`\frac{d\mu}{d\nu}(x) \cdot \nu(\{x\}) = \mu(\{x\})`. None of this needs the singleton $`\{x\}`
+to be measurable.
+On a countable space with measurable singletons every point of positive $`\nu`-mass is such an atom,
+and the derivative is the ratio of the masses there.
 -/
 
 public section
@@ -48,8 +56,8 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α} {x : α}
 
-/-- A measure with a measurable density `f` with respect to `ν` gives a point `x` the mass
-`f x * ν {x}`, whether or not the singleton `{x}` is measurable. -/
+/-- A measure with a measurable density {lean}`f` with respect to {lean}`ν` gives a point {lean}`x`
+the mass {lean}`f x * ν {x}`, whether or not the singleton $`\{x\}` is measurable. -/
 theorem withDensity_apply_singleton {f : α → ℝ≥0∞} (hf : Measurable f) (x : α) :
     ν.withDensity f {x} = f x * ν {x} := by
   refine le_antisymm ?_ ((lintegral_singleton' hf x).symm.trans_le (withDensity_apply_le _ _))
@@ -68,16 +76,16 @@ theorem withDensity_apply_singleton {f : α → ℝ≥0∞} (hf : Measurable f) 
 
 namespace Measure
 
-/-- The Radon–Nikodym derivative of `μ` with respect to `ν` vanishes `ν`-almost everywhere on a
-`μ`-null set. -/
+/-- The Radon–Nikodym derivative of {lean}`μ` with respect to {lean}`ν` vanishes {lean}`ν`-almost
+everywhere on a {lean}`μ`-null set. -/
 theorem ae_rnDeriv_eq_zero_of_measure_eq_zero {s : Set α} (hs : μ s = 0) :
     ∀ᵐ x ∂ν, x ∈ s → μ.rnDeriv ν x = 0 :=
   (ae_restrict_iff (measurable_rnDeriv μ ν (measurableSet_singleton 0))).1 <|
     (lintegral_eq_zero_iff (measurable_rnDeriv μ ν)).1 <|
       le_antisymm ((setLIntegral_rnDeriv_le s).trans hs.le) zero_le
 
-/-- If `μ ≪ ν`, then `κ`-almost everywhere the vanishing of `dν/dκ` forces the vanishing of
-`dμ/dκ`. -/
+/-- If $`\mu \ll \nu`, then {lean}`κ`-almost everywhere the vanishing of $`d\nu/d\kappa` forces the
+vanishing of $`d\mu/d\kappa`. -/
 theorem ae_rnDeriv_eq_zero_imp {κ : Measure α} [ν.HaveLebesgueDecomposition κ] (h : μ ≪ ν) :
     ∀ᵐ x ∂κ, ν.rnDeriv κ x = 0 → μ.rnDeriv κ x = 0 := by
   obtain ⟨t, htm, hsing, hκt⟩ := mutuallySingular_singularPart ν κ
@@ -91,8 +99,9 @@ theorem ae_rnDeriv_eq_zero_imp {κ : Measure α} [ν.HaveLebesgueDecomposition �
     ae_iff.2 hκt] with x hxs hxt hν₀
   exact hxs ⟨hν₀, hxt⟩
 
-/-- If `μ ≪ ν` with `ν` σ-finite, then `κ`-almost everywhere the vanishing of `(dν/dκ).toReal`
-forces the vanishing of `(dμ/dκ).toReal`. -/
+/-- If $`\mu \ll \nu` with {lean}`ν` σ-finite, then {lean}`κ`-almost everywhere the vanishing of
+$`\operatorname{toReal}(d\nu/d\kappa)` forces the vanishing of
+$`\operatorname{toReal}(d\mu/d\kappa)`. -/
 theorem ae_toReal_rnDeriv_eq_zero_imp {κ : Measure α} [SigmaFinite ν]
     [ν.HaveLebesgueDecomposition κ] (h : μ ≪ ν) :
     ∀ᵐ x ∂κ, (ν.rnDeriv κ x).toReal = 0 → (μ.rnDeriv κ x).toReal = 0 := by
@@ -100,9 +109,10 @@ theorem ae_toReal_rnDeriv_eq_zero_imp {κ : Measure α} [SigmaFinite ν]
   have hν₀ : ν.rnDeriv κ x = 0 := (ENNReal.toReal_eq_zero_iff _).1 hv |>.resolve_right hfin.ne
   rw [himp hν₀, ENNReal.toReal_zero]
 
-/-- If a vector field `η` has norm one `μ`-almost everywhere and `μ` is σ-finite, then
-`‖(dμ/dν).toReal • η‖ₑ = dμ/dν` holds `ν`-almost everywhere: off the `μ`-null set where `|η| ≠ 1`
-the norm of `η` is one, and on it `dμ/dν` vanishes `ν`-almost everywhere. -/
+/-- If a vector field {lean}`η` has norm one {lean}`μ`-almost everywhere and {lean}`μ` is σ-finite,
+then $`\|\operatorname{toReal}(d\mu/d\nu) \cdot \eta\|_e = d\mu/d\nu` holds {lean}`ν`-almost
+everywhere: off the {lean}`μ`-null set where $`|\eta| \ne 1` the norm of {lean}`η` is one, and on it
+$`d\mu/d\nu` vanishes {lean}`ν`-almost everywhere. -/
 theorem ae_enorm_toReal_rnDeriv_smul_eq_rnDeriv {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [SigmaFinite μ] {η : α → F} (hη : ∀ᵐ x ∂μ, ‖η x‖ = 1) :
     (fun x ↦ ‖(μ.rnDeriv ν x).toReal • η x‖ₑ) =ᵐ[ν] μ.rnDeriv ν := by
@@ -113,8 +123,10 @@ theorem ae_enorm_toReal_rnDeriv_smul_eq_rnDeriv {F : Type*} [NormedAddCommGroup 
   · simp [← ofReal_norm, h1]
   · simp [hx h1]
 
-/-- **Lebesgue decomposition along a unit field.** If a vector field `η` has norm one
-`μ`-almost everywhere, then `μ = ‖(dμ/dν).toReal • η‖ₑ ν + μ.singularPart ν`. -/
+/-- *Lebesgue decomposition along a unit field.* If a vector field {lean}`η` has norm one
+{lean}`μ`-almost everywhere, then
+$`\mu = \|\operatorname{toReal}(d\mu/d\nu) \cdot \eta\|_e \, \nu + \operatorname{singularPart}(\mu, \nu)`.
+-/
 theorem withDensity_enorm_toReal_rnDeriv_smul_add_singularPart {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [SigmaFinite μ] [μ.HaveLebesgueDecomposition ν] {η : α → F}
     (hη : ∀ᵐ x ∂μ, ‖η x‖ = 1) :
@@ -126,8 +138,8 @@ section Dominated
 
 variable {ξ : Measure α}
 
-/-- For `μ` and `ν` absolutely continuous with respect to `ξ`, `μ ≪ ν` exactly when the density
-`dν/dξ` is nonzero `μ`-almost everywhere. -/
+/-- For {lean}`μ` and {lean}`ν` absolutely continuous with respect to {lean}`ξ`, $`\mu \ll \nu`
+exactly when the density $`d\nu/d\xi` is nonzero {lean}`μ`-almost everywhere. -/
 theorem absolutelyContinuous_iff_ae_rnDeriv_ne_zero [ν.HaveLebesgueDecomposition ξ] (hμ : μ ≪ ξ)
     (hν : ν ≪ ξ) : μ ≪ ν ↔ ∀ᵐ x ∂μ, ν.rnDeriv ξ x ≠ 0 := by
   refine ⟨fun h ↦ h.ae_le ((rnDeriv_pos hν).mono fun _ hx ↦ hx.ne'), fun h s hs ↦ ?_⟩
@@ -137,8 +149,9 @@ theorem absolutelyContinuous_iff_ae_rnDeriv_ne_zero [ν.HaveLebesgueDecompositio
   · exact Or.inr (by simpa using hx0)
   · exact Or.inl ⟨hx0, hx⟩
 
-/-- For `μ` and `ν` absolutely continuous with respect to `ξ`, `μ ≪ ν` exactly when, `ξ`-almost
-everywhere, the density `dμ/dξ` vanishes wherever `dν/dξ` does. -/
+/-- For {lean}`μ` and {lean}`ν` absolutely continuous with respect to {lean}`ξ`, $`\mu \ll \nu`
+exactly when, {lean}`ξ`-almost everywhere, the density $`d\mu/d\xi` vanishes wherever $`d\nu/d\xi`
+does. -/
 theorem absolutelyContinuous_iff_ae_rnDeriv_eq_zero_imp [μ.HaveLebesgueDecomposition ξ]
     [ν.HaveLebesgueDecomposition ξ] (hμ : μ ≪ ξ) (hν : ν ≪ ξ) :
     μ ≪ ν ↔ ∀ᵐ x ∂ξ, ν.rnDeriv ξ x = 0 → μ.rnDeriv ξ x = 0 := by
@@ -149,8 +162,9 @@ theorem absolutelyContinuous_iff_ae_rnDeriv_eq_zero_imp [μ.HaveLebesgueDecompos
   rw [withDensity_rnDeriv_eq μ ξ hμ] at h'
   exact h'.mpr (h.mono fun _ ↦ not_imp_not.mpr)
 
-/-- For `μ` and `ν` absolutely continuous with respect to `ξ`, `μ ⟂ₘ ν` exactly when,
-`ξ`-almost everywhere, one of the densities `dμ/dξ` and `dν/dξ` vanishes. -/
+/-- For {lean}`μ` and {lean}`ν` absolutely continuous with respect to {lean}`ξ`, {lean}`μ ⟂ₘ ν`
+exactly when, {lean}`ξ`-almost everywhere, one of the densities $`d\mu/d\xi` and $`d\nu/d\xi`
+vanishes. -/
 theorem mutuallySingular_iff_ae_rnDeriv_eq_zero_or [μ.HaveLebesgueDecomposition ξ]
     [ν.HaveLebesgueDecomposition ξ] (hμ : μ ≪ ξ) (hν : ν ≪ ξ) :
     μ ⟂ₘ ν ↔ ∀ᵐ x ∂ξ, μ.rnDeriv ξ x = 0 ∨ ν.rnDeriv ξ x = 0 := by
@@ -181,9 +195,9 @@ theorem mutuallySingular_iff_ae_rnDeriv_eq_zero_or [μ.HaveLebesgueDecomposition
 
 end Dominated
 
-/-- For `μ ≪ ν` with `μ` σ-finite, a measurable set `Z` and a real `L` which is the extended real
-`c` unless `μ Z = 0`, the term `(ε c)⁺ μ(Z)` is the integral over `Z` of the positive part of
-`ε L dμ/dν`. -/
+/-- For $`\mu \ll \nu` with {lean}`μ` σ-finite, a measurable set {lean}`Z` and a real {lean}`L`
+which is the extended real {lean}`c` unless {lean}`μ Z = 0`, the term $`(\varepsilon c)^+ \mu(Z)` is
+the integral over {lean}`Z` of the positive part of $`\varepsilon L \, d\mu/d\nu`. -/
 theorem toENNReal_mul_measure_eq_setLIntegral_ofReal_mul_rnDeriv [SigmaFinite μ]
     [μ.HaveLebesgueDecomposition ν] (hμ : μ ≪ ν) {Z : Set α} (hZ : MeasurableSet Z) {c : EReal}
     {L : ℝ} (hL : c = L ∨ μ Z = 0) (ε : ℝ) :
@@ -198,8 +212,9 @@ theorem toENNReal_mul_measure_eq_setLIntegral_ofReal_mul_rnDeriv [SigmaFinite μ
       (ae_rnDeriv_eq_zero_of_measure_eq_zero hL).mono fun x hx hxZ ↦ by rw [hx hxZ]]
     simp
 
-/-- At an atom `x` of `ν`, the Radon–Nikodym derivative of `μ` with respect to `ν`, weighted by the
-mass of the atom, is the `μ`-mass of `x`: the singular part of `μ` does not charge `{x}`. -/
+/-- At an atom {lean}`x` of {lean}`ν`, the Radon–Nikodym derivative of {lean}`μ` with respect to
+{lean}`ν`, weighted by the mass of the atom, is the {lean}`μ`-mass of {lean}`x`: the singular part
+of {lean}`μ` does not charge $`\{x\}`. -/
 theorem rnDeriv_mul_measure_singleton [μ.HaveLebesgueDecomposition ν] (hx : ν {x} ≠ 0) :
     μ.rnDeriv ν x * ν {x} = μ {x} := by
   have hsing : μ.singularPart ν {x} = 0 := by
@@ -211,8 +226,8 @@ theorem rnDeriv_mul_measure_singleton [μ.HaveLebesgueDecomposition ν] (hx : ν
   conv_rhs => rw [haveLebesgueDecomposition_add μ ν]
   rw [add_apply, hsing, zero_add, withDensity_apply_singleton (measurable_rnDeriv μ ν)]
 
-/-- At an atom `x` of finite positive `ν`-mass, the Radon–Nikodym derivative of `μ` with respect to
-`ν` is the ratio `μ {x} / ν {x}` of the masses. -/
+/-- At an atom {lean}`x` of finite positive {lean}`ν`-mass, the Radon–Nikodym derivative of
+{lean}`μ` with respect to {lean}`ν` is the ratio {lean}`μ {x} / ν {x}` of the masses. -/
 theorem rnDeriv_eq_measure_singleton_div [μ.HaveLebesgueDecomposition ν] (hx : ν {x} ≠ 0)
     (hx' : ν {x} ≠ ∞) : μ.rnDeriv ν x = μ {x} / ν {x} := by
   rw [ENNReal.eq_div_iff hx hx', mul_comm, rnDeriv_mul_measure_singleton hx]

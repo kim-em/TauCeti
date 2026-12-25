@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.LevyProkhorovMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration at atoms of weak limits of finite measures
@@ -19,16 +22,16 @@ any smaller threshold. Off the concentration set, a sufficiently small closed ba
 subthreshold mass.
 
 A small-energy estimate turns this eventual small mass into a local uniform upper bound for
-functions on varying source spaces mapped into the ambient space. Each function is assumed
-bounded above separately: the small-energy estimate controls a tail and the individual bounds
-control the finitely many earlier terms. The admissible radius may depend on the center.
-The local estimates below combine with
-`exists_strictMono_tendsto_and_finite_setOf_le_measure_singleton` to give uniform upper bounds
-away from the large atoms of a weak subsequential limit.
+functions on varying source spaces mapped into the ambient space. Each function is assumed bounded
+above separately: the small-energy estimate controls a tail and the individual bounds control the
+finitely many earlier terms. The admissible radius may depend on the center. The local estimates
+below combine with
+{forward (full := MeasureTheory.FiniteMeasure.exists_strictMono_tendsto_and_finite_setOf_le_measure_singleton)}`exists_strictMono_tendsto_and_finite_setOf_le_measure_singleton`
+to give uniform upper bounds away from the large atoms of a weak subsequential limit.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, Theorem 31.3.
+* O. Chodosh, _Introduction to minimal surfaces_, Theorem 31.3.
 -/
 
 public section
@@ -76,10 +79,10 @@ theorem eventually_lt_measure_ball_of_lt_measure_singleton_of_tendsto {X ι : Ty
     fun i hi ↦ hi.trans_le (hball _)
 
 /-- A sequence of finite measures of uniformly bounded mass on a compact metric space has a
-weakly convergent subsequence. At each atom of the limit of mass at least `ε`, every open ball
+weakly convergent subsequence. At each atom of the limit of mass at least {lean}`ε`, every open ball
 eventually has mass above any strictly smaller threshold. Off those atoms there is a closed ball
 of positive radius with eventually subthreshold mass. There are finitely many such atoms, and
-their number multiplied by `ε` is at most `C`. -/
+their number multiplied by {lean}`ε` is at most {lean}`C`. -/
 theorem exists_strictMono_tendsto_and_finite_setOf_le_measure_singleton {X : Type*}
     [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
     (μ : ℕ → FiniteMeasure X) {C ε : ℝ≥0} (hC : ∀ i, (μ i).mass ≤ C) (hε : 0 < ε) :
@@ -107,11 +110,11 @@ end MeasureTheory.FiniteMeasure
 namespace TauCeti
 
 /-- An eventual small-mass bound on a closed ball, together with a small-energy estimate for
-positive radii up to `r₀` at its center, gives a local uniform upper bound. The functions may
-have varying source spaces mapped into the ambient space by `f j`. Each `q j` is assumed
-bounded above, with no common bound required; these individual bounds control the finite
-prefix before the small-energy estimate applies. No finiteness or measurability of balls is
-required. -/
+positive radii up to {lean}`r₀` at its center, gives a local uniform upper bound. The functions may
+have varying source spaces mapped into the ambient space by {lean}`fun j => f j`. Each
+{lean}`fun j => q j` is assumed bounded above, with no common bound required; these individual
+bounds control the finite prefix before the small-energy estimate applies. No finiteness or
+measurability of balls is required. -/
 theorem exists_pos_forall_le_of_eventually_measure_closedBall_lt
     {X : ℕ → Type*} {N : Type*} [PseudoMetricSpace N] [MeasurableSpace N]
     (μ : ℕ → MeasureTheory.Measure N) {f : ∀ j, X j → N} {q : ∀ j, X j → ℝ}
@@ -139,11 +142,12 @@ end TauCeti
 namespace MeasureTheory.FiniteMeasure
 
 /-- Along a weakly convergent sequence of finite measures, a small-energy estimate for positive
-radii up to `r₀` at `x` gives a local uniform upper bound whenever the limiting singleton mass
-at `x` is below `ε`. Each function `q j` is assumed bounded above separately, with no common
-bound required, to control the finitely many terms before the small-energy estimate applies.
-Combined with `exists_strictMono_tendsto_and_finite_setOf_le_measure_singleton`, this gives local
-uniform upper bounds off the large atoms of a weak subsequential limit. -/
+radii up to {lean}`r₀` at {lean}`x` gives a local uniform upper bound whenever the limiting
+singleton mass at {lean}`x` is below {lean}`ε`. Each function {lean}`fun j => q j` is assumed
+bounded above separately, with no common bound required, to control the finitely many terms before
+the small-energy estimate applies. Combined with
+{name}`exists_strictMono_tendsto_and_finite_setOf_le_measure_singleton`, this gives local uniform
+upper bounds off the large atoms of a weak subsequential limit. -/
 theorem exists_pos_forall_le_of_measure_singleton_lt_of_tendsto
     {X : ℕ → Type*} {N : Type*} [PseudoMetricSpace N] [MeasurableSpace N] [BorelSpace N]
     {μ : ℕ → FiniteMeasure N} {ν : FiniteMeasure N} (h : Tendsto μ atTop (𝓝 ν))

@@ -21,94 +21,110 @@ import TauCeti.MeasureTheory.Group.Arithmetic
 import TauCeti.MeasureTheory.Group.ModularCharacter
 import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergent restricted products of local Haar measures
 
-Let `(G i)` be a countable family of second-countable locally compact topological groups equipped
-with open subgroups `B i`, together with left Haar measures `μ i` on `G i`. We construct left Haar
-measures on `Πʳ i, [G i, B i]` in two regimes:
+Let $`(G(i))` be a countable family of second-countable locally compact topological groups equipped
+with open subgroups $`B(i)`, together with left Haar measures $`\mu i` on $`G(i)`. We construct left
+Haar measures on $`\Pi^r i, [G i, B i]` in two regimes:
 
-1. **Normalized restricted Haar product** (`TauCeti.restrictedHaar`,
-   `TauCeti.exists_unique_restrictedHaar`): assuming `μ i (B i) = 1` cofinitely, there is a unique
-   left Haar measure `ν` with `ν (box C) = ∏ᶠ i, μ i (C i)` on measurable boxes agreeing cofinitely
-   with `B i` (extended to such boxes without measurability assumptions on their factors in
-   `TauCeti.restrictedHaar_box_eq_finprod` and `TauCeti.restrictedHaar_box`). No compactness of
-   `B i` is assumed: an open subgroup of finite Haar measure is compact
-   (`MeasureTheory.isCompact_of_isOpen_of_measure_ne_top_of_isMulLeftInvariant`), so
-   `Πʳ i, [G i, B i]` is locally compact
-   (`TauCeti.locallyCompactSpace_restrictedProduct_of_measure_ne_top_of_isMulLeftInvariant`). The
-   measure is determined among *all* measures by its values on open boxes
-   (`TauCeti.eq_restrictedHaar_of_box`), and on each principal piece (for any finite set `T` with
-   `μ i (B i) = 1` for every `i ∉ T`) it is the product `TauCeti.restrictedPrincipalPieceMeasure`
-   of a finite product Haar measure with Kolmogorov's infinite product of probability Haar measures.
-2. **Convergent restricted Haar product** (`TauCeti.convergentHaarProduct`,
-   `TauCeti.exists_unique_convergentHaarProduct`): assuming only
-   `Summable fun i : {i // i ∉ S} ↦ |(μ i.1 (B i.1)).toReal - 1|` outside a finite set `S`, there
-   is a unique left Haar measure `ν` assigning
-   `(∏ i ∈ T, μ i (C i)) * ENNReal.ofReal (∏' i : {i // i ∉ T}, (μ i.1 (B i.1)).toReal)`
-   to every measurable box `box C` agreeing with `B i` outside `T ⊇ S` (extended to such boxes
-   without measurability assumptions on their factors in `TauCeti.convergentHaarProduct_box`,
-   and expressed as a rescaled `restrictedHaar` in
-   `TauCeti.convergentHaarProduct_eq_smul_restrictedHaar`).
+1. *Normalized restricted Haar product* ({forward}`TauCeti.restrictedHaar`,
+   {forward}`TauCeti.exists_unique_restrictedHaar`): assuming $`\mu(i)(B(i)) = 1` cofinitely, there
+   is a unique left Haar measure $`\nu` with
+   $`\nu(\operatorname{box}(C)) = \prod\nolimits^{f}_{i} \mu(i)(C(i))` on measurable boxes agreeing
+   cofinitely with $`B(i)` (extended to such boxes without measurability assumptions on their
+   factors in {forward}`TauCeti.restrictedHaar_box_eq_finprod` and
+   {forward}`TauCeti.restrictedHaar_box`). No compactness of $`B(i)` is assumed: an open subgroup of
+   finite Haar measure is compact
+   ({name}`MeasureTheory.isCompact_of_isOpen_of_measure_ne_top_of_isMulLeftInvariant`), so
+   $`\Pi^r i, [G i, B i]` is locally compact
+   ({forward}`TauCeti.locallyCompactSpace_restrictedProduct_of_measure_ne_top_of_isMulLeftInvariant`).
+   The measure is determined among _all_ measures by its values on open boxes
+   ({forward}`TauCeti.eq_restrictedHaar_of_box`), and on each principal piece (for any finite set
+   $`T` with $`\mu(i)(B(i)) = 1` for every $`i \notin T`) it is the product
+   {forward}`TauCeti.restrictedPrincipalPieceMeasure` of a finite product Haar measure with
+   Kolmogorov's infinite product of probability Haar measures.
+2. *Convergent restricted Haar product* ({forward}`TauCeti.convergentHaarProduct`,
+   {forward}`TauCeti.exists_unique_convergentHaarProduct`): assuming only
+   $`\sum_{i \notin S} \lvert \mu(i)(B(i)) - 1 \rvert < \infty` outside a finite set $`S`, there
+   is a unique left Haar measure $`\nu` assigning
+   $`\left(\prod_{i \in T} \mu(i)(C(i))\right) \cdot \prod_{i \notin T} \mu(i)(B(i))` to every
+   measurable box {forward_lean (ns := RestrictedProduct)}`box C` agreeing with $`B(i)` outside
+   $`T \supseteq S` (extended to such boxes without measurability assumptions on their factors in
+   {forward}`TauCeti.convergentHaarProduct_box`, and expressed as a rescaled
+   {forward (full := TauCeti.restrictedHaar)}`restrictedHaar` in
+   {forward}`TauCeti.convergentHaarProduct_eq_smul_restrictedHaar`).
 
 Every definition and theorem about these measures has an additive counterpart
-(`TauCeti.restrictedAddHaar`, `TauCeti.convergentAddHaarProduct`, …) via `@[to_additive]`.
+({forward}`TauCeti.restrictedAddHaar`, {forward}`TauCeti.convergentAddHaarProduct`, …) via
+{attr}`@[to_additive]`.
 
-Isomorphisms of topological groups `φ i : G i ≃ₜ* H i` carrying `B i` onto `B' i` cofinitely
-induce `TauCeti.restrictedProductCongrRight`, which carries `∏ʳ μ i` to the restricted product
-`∏ʳ (φ i)_* μ i` of the pushforwards (`TauCeti.map_restrictedProductCongrRight_restrictedHaar`);
-its identity case is the independence of the integral model
-(`TauCeti.map_restrictedProductCongr_restrictedHaar`).
+Isomorphisms of topological groups $`\varphi(i) \colon G(i) \simeq_{\mathrm{t}*} H(i)` carrying
+$`B(i)` onto $`B'(i)` cofinitely induce {name}`TauCeti.restrictedProductCongrRight`, which carries
+$`\prod\nolimits^{r} \mu(i)` to the restricted product $`\prod\nolimits^{r} (\varphi(i))_* \mu(i)`
+of the pushforwards ({forward}`TauCeti.map_restrictedProductCongrRight_restrictedHaar`); its
+identity case is the independence of the integral model
+({forward}`TauCeti.map_restrictedProductCongr_restrictedHaar`).
 
-Right-translating boxes under `TauCeti.restrictedHaar` computes the modular character of a locally
-compact restricted product as the finitary product of the modular characters of its coordinates
-(`RestrictedProduct.modularCharacter_eq_finprod`); in particular a restricted product of unimodular
-groups is unimodular (`RestrictedProduct.modularCharacter_eq_one`).
+Right-translating boxes under {forward}`TauCeti.restrictedHaar` computes the modular character of a
+locally compact restricted product as the finitary product of the modular characters of its
+coordinates ({forward}`RestrictedProduct.modularCharacter_eq_finprod`); in particular a restricted
+product of unimodular groups is unimodular ({forward}`RestrictedProduct.modularCharacter_eq_one`).
 
 ## Main definitions and results
 
-* `TauCeti.restrictedPrincipalPieceMeasure`,
-  `TauCeti.isHaarMeasure_restrictedPrincipalPieceMeasure`: the product measure on the
-  principal-piece model `(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`.
-* `TauCeti.measurePreserving_comap_levelOpenSubgroupEquiv`: general measure-preserving level chart
-  for any ambient Borel measure on `Πʳ i, [G i, B i]`.
-* `TauCeti.locallyCompactSpace_restrictedProduct_of_measure_ne_top_of_isMulLeftInvariant`.
-* `TauCeti.exists_unique_restrictedHaar`, `TauCeti.restrictedHaar`, `TauCeti.restrictedHaar_unique`,
-  `TauCeti.eq_restrictedHaar_of_box`, `TauCeti.comap_levelMonoidHom_restrictedHaar`,
-  `TauCeti.measurePreserving_restrictedHaar_levelOpenSubgroupEquiv`,
-  `TauCeti.measurePreserving_restrictedHaar_levelMonoidHom`, `TauCeti.restrictedHaar_box`,
-  `TauCeti.restrictedHaar_box_eq_finprod`, `TauCeti.restrictedHaar_box_self`,
-  `TauCeti.restrictedHaar_eq_finprod_smul`,
-  `TauCeti.regular_restrictedHaar`, `TauCeti.isLocallyFiniteMeasure_restrictedHaar`,
-  `TauCeti.sigmaFinite_restrictedHaar`, `TauCeti.isMulRightInvariant_restrictedHaar`,
-  `TauCeti.isInvInvariant_restrictedHaar`.
-* `TauCeti.eventually_map_mulEquiv_apply_eq_one`,
-  `TauCeti.map_restrictedProductCongrRight_restrictedHaar`,
-  `TauCeti.map_restrictedProductCongr_restrictedHaar`: functoriality of `restrictedHaar` along
-  coordinatewise isomorphisms of topological groups.
-* `TauCeti.exists_unique_convergentHaarProduct`, `TauCeti.convergentHaarProduct`,
-  `TauCeti.convergentHaarProduct_unique`, `TauCeti.convergentHaarProduct_eq_smul_restrictedHaar`,
-  `TauCeti.convergentHaarProduct_box`, `TauCeti.convergentHaarProduct_eq_of_subset`,
-  `TauCeti.convergentHaarProduct_congr_finset`, `TauCeti.convergentHaarProduct_eq_smul_of_eq_smul`,
-  `TauCeti.convergentHaarProduct_eq_restrictedHaar`,
-  `TauCeti.comap_levelMonoidHom_convergentHaarProduct`,
-  `TauCeti.measurePreserving_convergentHaarProduct_levelOpenSubgroupEquiv`,
-  `TauCeti.isMulRightInvariant_convergentHaarProduct`,
-  `TauCeti.map_restrictedProductCongr_convergentHaarProduct`.
-* `RestrictedProduct.modularCharacter_eq_finprod`, `RestrictedProduct.modularCharacter_eq_one`:
-  the modular character of a restricted product, and unimodularity of restricted products of
-  unimodular groups.
+* {forward}`TauCeti.restrictedPrincipalPieceMeasure`,
+  {forward}`TauCeti.isHaarMeasure_restrictedPrincipalPieceMeasure`: the product measure on the
+  principal-piece model $`\left(\prod_{i \in T} G(i)\right) \times \prod_{i \notin T} B(i)`.
+* {forward}`TauCeti.measurePreserving_comap_levelOpenSubgroupEquiv`: general measure-preserving
+  level chart for any ambient Borel measure on $`\Pi^r i, [G i, B i]`.
+* {forward}`TauCeti.locallyCompactSpace_restrictedProduct_of_measure_ne_top_of_isMulLeftInvariant`.
+* {forward}`TauCeti.exists_unique_restrictedHaar`, {forward}`TauCeti.restrictedHaar`,
+  {forward}`TauCeti.restrictedHaar_unique`, {forward}`TauCeti.eq_restrictedHaar_of_box`,
+  {forward}`TauCeti.comap_levelMonoidHom_restrictedHaar`,
+  {forward}`TauCeti.measurePreserving_restrictedHaar_levelOpenSubgroupEquiv`,
+  {forward}`TauCeti.measurePreserving_restrictedHaar_levelMonoidHom`,
+  {forward}`TauCeti.restrictedHaar_box`, {forward}`TauCeti.restrictedHaar_box_eq_finprod`,
+  {forward}`TauCeti.restrictedHaar_box_self`, {forward}`TauCeti.restrictedHaar_eq_finprod_smul`,
+  {forward}`TauCeti.regular_restrictedHaar`,
+  {forward}`TauCeti.isLocallyFiniteMeasure_restrictedHaar`,
+  {forward}`TauCeti.sigmaFinite_restrictedHaar`,
+  {forward}`TauCeti.isMulRightInvariant_restrictedHaar`,
+  {forward}`TauCeti.isInvInvariant_restrictedHaar`.
+* {forward}`TauCeti.eventually_map_mulEquiv_apply_eq_one`,
+  {forward}`TauCeti.map_restrictedProductCongrRight_restrictedHaar`,
+  {forward}`TauCeti.map_restrictedProductCongr_restrictedHaar`: functoriality of
+  {forward (full := TauCeti.restrictedHaar)}`restrictedHaar` along coordinatewise isomorphisms of
+  topological groups.
+* {forward}`TauCeti.exists_unique_convergentHaarProduct`, {forward}`TauCeti.convergentHaarProduct`,
+  {forward}`TauCeti.convergentHaarProduct_unique`,
+  {forward}`TauCeti.convergentHaarProduct_eq_smul_restrictedHaar`,
+  {forward}`TauCeti.convergentHaarProduct_box`,
+  {forward}`TauCeti.convergentHaarProduct_eq_of_subset`,
+  {forward}`TauCeti.convergentHaarProduct_congr_finset`,
+  {forward}`TauCeti.convergentHaarProduct_eq_smul_of_eq_smul`,
+  {forward}`TauCeti.convergentHaarProduct_eq_restrictedHaar`,
+  {forward}`TauCeti.comap_levelMonoidHom_convergentHaarProduct`,
+  {forward}`TauCeti.measurePreserving_convergentHaarProduct_levelOpenSubgroupEquiv`,
+  {forward}`TauCeti.isMulRightInvariant_convergentHaarProduct`,
+  {forward}`TauCeti.map_restrictedProductCongr_convergentHaarProduct`.
+* {forward}`RestrictedProduct.modularCharacter_eq_finprod`,
+  {forward}`RestrictedProduct.modularCharacter_eq_one`: the modular character of a restricted
+  product, and unimodularity of restricted products of unimodular groups.
 
 ## References
 
-* D. Ramakrishnan and R. J. Valenza, *Fourier Analysis on Number Fields*, Chapter 5.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §3.3.
-* A. Weil, *Adeles and Algebraic Groups*, Progress in Mathematics 23, Birkhäuser (1982),
+* D. Ramakrishnan and R. J. Valenza, _Fourier Analysis on Number Fields_, Chapter 5.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §3.3.
+* A. Weil, _Adeles and Algebraic Groups_, Progress in Mathematics 23, Birkhäuser (1982),
   Chapter II, §§2.1–2.3.
-* V. Platonov, A. Rapinchuk, and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. 1,
+* V. Platonov, A. Rapinchuk, and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. 1,
   2nd ed., Cambridge University Press (2023), §3.5, pp. 188–195.
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), 5–30, §1, and §5.5 for the modular function of a restricted product.
 * Z. Rosengarten, *Tamagawa numbers and other invariants of pseudo-reductive groups over global
   function fields*, arXiv:1806.10723v3, Lemma 3.5, p. 26, for the functoriality of restricted
@@ -132,15 +148,15 @@ section PrincipalPieceMeasure
 variable {ι : Type*} {G : ι → Type*} {K : ι → Type*} [∀ i, MeasurableSpace (G i)]
   [∀ i, SetLike (K i) (G i)]
 
-/-- On the principal-piece model `(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`, the product of the
-finite product measure `Measure.pi fun i : T ↦ μ i` with the infinite product measure
-`Measure.infinitePi fun i : {i // i ∉ T} ↦ (μ i).comap (↑)`. -/
+/-- On the principal-piece model {lean}`(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`, the product of
+the finite product measure {lean}`Measure.pi fun i : T ↦ μ i` with the infinite product measure
+{lean}`Measure.infinitePi fun i : {i // i ∉ T} ↦ (μ i).comap ((↑) : B i → G i)`. -/
 def restrictedPrincipalPieceMeasure (B : ∀ i, K i) (T : Finset ι) (μ : ∀ i, Measure (G i)) :
     Measure ((Π i : T, G i) × (Π i : {i // i ∉ T}, B i)) :=
   (Measure.pi fun i : T ↦ μ i.val).prod
     (Measure.infinitePi fun i : {i // i ∉ T} ↦ (μ i.val).comap Subtype.val)
 
-/-- Unfolding `restrictedPrincipalPieceMeasure B T μ`. -/
+/-- Unfolding {lean}`restrictedPrincipalPieceMeasure B T μ`. -/
 theorem restrictedPrincipalPieceMeasure_def (B : ∀ i, K i) (T : Finset ι)
     (μ : ∀ i, Measure (G i)) :
     restrictedPrincipalPieceMeasure B T μ =
@@ -151,11 +167,12 @@ theorem restrictedPrincipalPieceMeasure_def (B : ∀ i, K i) (T : Finset ι)
 variable [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)] [∀ i, BorelSpace (G i)]
   [∀ i, MeasurableMul (G i)] [∀ i, SubgroupClass (K i) (G i)]
 
-/-- When `B i` is open of `μ i`-mass `1` for every `i ∉ T`, `restrictedPrincipalPieceMeasure B T μ`
-is a Haar measure on `(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`. -/
-@[to_additive /-- When `B i` is open of `μ i`-mass `1` for every `i ∉ T`,
-`restrictedPrincipalPieceMeasure B T μ` is an additive Haar measure on
-`(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`. -/]
+/-- When $`B(i)` is open of $`\mu i`-mass $`1` for every $`i \notin T`,
+{lean}`restrictedPrincipalPieceMeasure B T μ` is a Haar measure on
+{lean}`(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`. -/
+@[to_additive /-- When $`B(i)` is open of $`\mu i`-mass $`1` for every $`i \notin T`,
+{lean}`restrictedPrincipalPieceMeasure B T μ` is an additive Haar measure on
+{lean}`(Π i : T, G i) × (Π i : {i // i ∉ T}, B i)`. -/]
 theorem isHaarMeasure_restrictedPrincipalPieceMeasure {B : ∀ i, K i} {T : Finset ι}
     (μ : ∀ i, Measure (G i)) [∀ i, (μ i).IsHaarMeasure] [∀ i : T, SigmaFinite (μ i.val)]
     (hBopen : ∀ i ∉ T, IsOpen (B i : Set (G i))) (hμT : ∀ i ∉ T, μ i (B i) = 1) :
@@ -179,14 +196,14 @@ variable {ι : Type*} {G : ι → Type*} {K : ι → Type*}
   [∀ i, MeasurableSpace (G i)]
   [∀ i, SetLike (K i) (G i)] [∀ i, SubgroupClass (K i) (G i)]
 
-/-- For any ambient measure `ν` on `Πʳ i, [G i, B i]` and any finite set `T` outside which each
-`B i` is open, `levelOpenSubgroupEquiv B T hB` is measure-preserving from
-`ν.comap (levelMonoidHom B T)` onto the pullback `ν.comap Subtype.val` on
-`levelOpenSubgroup B T hB`. -/
-@[to_additive /-- For any ambient measure `ν` on `Πʳ i, [G i, B i]` and any finite set `T`
-outside which each `B i` is open, `levelOpenAddSubgroupEquiv B T hB` is measure-preserving from
-`ν.comap (levelAddMonoidHom B T)` onto the pullback `ν.comap Subtype.val` on
-`levelOpenAddSubgroup B T hB`. -/]
+/-- For any ambient measure {lean}`ν` on {lean}`Πʳ i, [G i, B i]` and any finite set {lean}`T`
+outside which each $`B(i)` is open, {lean}`levelOpenSubgroupEquiv B T hB` is measure-preserving from
+{lean}`ν.comap (levelMonoidHom B T)` onto the pullback {lean}`ν.comap Subtype.val` on
+{lean}`levelOpenSubgroup B T hB`. -/
+@[to_additive /-- For any ambient measure {lean}`ν` on {lean}`Πʳ i, [G i, B i]` and any finite set
+{lean}`T` outside which each $`B(i)` is open, {lean}`levelOpenAddSubgroupEquiv B T hB` is
+measure-preserving from {lean}`ν.comap (levelAddMonoidHom B T)` onto the pullback
+{lean}`ν.comap Subtype.val` on {lean}`levelOpenAddSubgroup B T hB`. -/]
 theorem measurePreserving_comap_levelOpenSubgroupEquiv (B : ∀ i, K i) (T : Finset ι)
     (hB : ∀ i ∉ T, IsOpen (B i : Set (G i)))
     [BorelSpace ((Π i : T, G i) × (Π j : {i // i ∉ T}, B j.val))]
@@ -212,12 +229,13 @@ theorem measurePreserving_comap_levelOpenSubgroupEquiv (B : ∀ i, K i) (T : Fin
 
 end LevelChart
 
-/-- If `B i ≤ G i` are open subgroups of weakly locally compact topological groups whose masses
-under left-invariant open-positive Borel measures are cofinitely finite, then `Πʳ i, [G i, B i]` is
-locally compact: cofinitely many `B i` are then compact. -/
-@[to_additive /-- If `B i ≤ G i` are open additive subgroups of weakly locally compact topological
-additive groups whose masses under left-invariant open-positive Borel measures are cofinitely
-finite, then `Πʳ i, [G i, B i]` is locally compact: cofinitely many `B i` are then compact. -/]
+/-- If $`B i \le G i` are open subgroups of weakly locally compact topological groups whose masses
+under left-invariant open-positive Borel measures are cofinitely finite, then
+{lean}`Πʳ i, [G i, B i]` is locally compact: cofinitely many $`B(i)` are then compact. -/
+@[to_additive /-- If $`B i \le G i` are open additive subgroups of weakly locally compact
+topological additive groups whose masses under left-invariant open-positive Borel measures are
+cofinitely finite, then {lean}`Πʳ i, [G i, B i]` is locally compact: cofinitely many $`B(i)` are
+then compact. -/]
 theorem locallyCompactSpace_restrictedProduct_of_measure_ne_top_of_isMulLeftInvariant
     {ι : Type*} {G : ι → Type*} {K : ι → Type*}
     [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)] [∀ i, IsTopologicalGroup (G i)]
@@ -241,12 +259,12 @@ variable {K : ι → Type*} [∀ i, SetLike (K i) (G i)] [∀ i, SubgroupClass (
 section Helpers
 
 omit [Countable ι] [∀ i, SecondCountableTopology (G i)] in
-/-- **A reference box.** For a finite set `T` of indices there are measurable sets `C i`, compact
-for `i ∈ T` and equal to `B i` for `i ∉ T`, each containing `1` in its interior, such that
-`∏ i ∈ T, μ i (C i)` is positive and finite. -/
-@[to_additive /-- **A reference box.** For a finite set `T` of indices there are measurable sets
-`C i`, compact for `i ∈ T` and equal to `B i` for `i ∉ T`, each containing `0` in its interior,
-such that `∏ i ∈ T, μ i (C i)` is positive and finite. -/]
+/-- *A reference box.* For a finite set {lean}`T` of indices there are measurable sets $`C(i)`,
+compact for $`i \in T` and equal to $`B(i)` for $`i \notin T`, each containing $`1` in its interior,
+such that $`\prod_{i \in T} \mu(i)(C(i))` is positive and finite. -/
+@[to_additive /-- *A reference box.* For a finite set {lean}`T` of indices there are measurable sets
+$`C(i)`, compact for $`i \in T` and equal to $`B(i)` for $`i \notin T`, each containing $`0` in its
+interior, such that $`\prod_{i \in T} \mu(i)(C(i))` is positive and finite. -/]
 theorem exists_compact_measurable_one_mem_interior (B : ∀ i, K i)
     [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))] (T : Finset ι)
     (μ : ∀ i, Measure (G i)) [∀ i, (μ i).IsHaarMeasure] :
@@ -271,9 +289,9 @@ theorem exists_compact_measurable_one_mem_interior (B : ∀ i, K i)
       (isOpen_interior.measure_pos (μ i) ⟨1, hCint i⟩).trans_le (measure_mono interior_subset),
     ENNReal.prod_lt_top fun i hi ↦ (hCcomp i hi).measure_lt_top⟩
 
-/-- Identify the pullback `ν.comap (levelMonoidHom B T)` of any left Haar measure `ν` on
-`Πʳ i, [G i, B i]` that agrees with `∏ i ∈ T, μ i (C i)` on a single box `box C` of positive finite
-product mass supported in `T`. -/
+/-- Identify the pullback {lean}`ν.comap (levelMonoidHom B T)` of any left Haar measure {lean}`ν` on
+{lean}`Πʳ i, [G i, B i]` that agrees with {lean}`∏ i ∈ T, μ i (C i)` on a single box {lean}`box C`
+of positive finite product mass supported in {lean}`T`. -/
 @[to_additive]
 private theorem comap_levelMonoidHom_eq (B : ∀ i, K i)
     [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
@@ -318,8 +336,9 @@ private theorem comap_levelMonoidHom_eq (B : ∀ i, K i)
     (hν_E.trans hprod_E.symm)
 
 omit [Countable ι] [∀ i, SecondCountableTopology (G i)] in
-/-- Construct a reference box `box Kref` and a normalized left Haar measure `ν` on
-`Πʳ i, [G i, B i]` assigning `∏ i ∈ S₀, μ i (Kref i)` to `box Kref`. -/
+/-- Construct a reference box $`\operatorname{box}(\mathrm{Kref})` and a normalized left Haar
+measure $`\nu` on {lean}`Πʳ i, [G i, B i]` assigning $`\prod_{i \in S_0} \mu(i)(\mathrm{Kref}(i))`
+to $`\operatorname{box}(\mathrm{Kref})`. -/
 @[to_additive exists_addHaarMeasure_box_eq_prod]
 private theorem exists_haarMeasure_box_eq_prod (B : ∀ i, K i)
     [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
@@ -357,8 +376,8 @@ private theorem exists_haarMeasure_box_eq_prod (B : ∀ i, K i)
   exact Finset.prod_congr rfl fun i _ ↦ ENNReal.coe_toNNReal (hKref_comp i).measure_lt_top.ne
 
 omit [Countable ι] [∀ i, SecondCountableTopology (G i)] in
-/-- Open subgroups `B i` of `μ i`-mass `1` are compact, so `μ i (B i) = 1` cofinitely forces
-cofinite compactness of `B i`. -/
+/-- Open subgroups $`B(i)` of $`\mu i`-mass $`1` are compact, so $`\mu(i)(B(i)) = 1` cofinitely
+forces cofinite compactness of $`B(i)`. -/
 @[to_additive]
 private theorem eventually_isCompact_of_eventually_measure_eq_one (B : ∀ i, K i)
     [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
@@ -380,13 +399,15 @@ variable (B : ∀ i, K i) [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
   (hμB : ∀ᶠ i in cofinite, μ i (B i) = 1)
 include hBopen hμ hμB
 
-/-- On a restricted product `Πʳ i, [G i, B i]` where `B i` is compact and `μ i (B i) = 1` at all
-but finitely many indices, there exists a unique left Haar measure `ν` assigning measure
-`∏ᶠ i, μ i (C i)` to every measurable coordinate box `box C` agreeing cofinitely with `B i`. -/
-@[to_additive /-- On a restricted product `Πʳ i, [G i, B i]` of locally compact additive groups
-where `B i` is compact and `μ i (B i) = 1` at all but finitely many indices, there exists a unique
-left-invariant additive Haar measure `ν` assigning measure `∏ᶠ i, μ i (C i)` to every measurable
-coordinate box `box C` agreeing cofinitely with `B i`. -/]
+/-- On a restricted product {lean}`Πʳ i, [G i, B i]` where $`B(i)` is compact and
+$`\mu(i)(B(i)) = 1` at all but finitely many indices, there exists a unique left Haar measure $`\nu`
+assigning measure $`\prod\nolimits^{f}_{i} \mu(i)(C(i))` to every measurable coordinate box
+{forward_lean}`box C` agreeing cofinitely with $`B(i)`. -/
+@[to_additive /-- On a restricted product {lean}`Πʳ i, [G i, B i]` of locally compact additive
+groups where $`B(i)` is compact and $`\mu(i)(B(i)) = 1` at all but finitely many indices, there
+exists a unique left-invariant additive Haar measure $`\nu` assigning measure
+$`\prod\nolimits^{f}_{i} \mu(i)(C(i))` to every measurable coordinate box {forward_lean}`box C`
+agreeing cofinitely with $`B(i)`. -/]
 theorem exists_unique_restrictedHaar :
     ∃! ν : Measure (Πʳ i, [G i, B i]),
       ν.IsHaarMeasure ∧
@@ -432,39 +453,40 @@ theorem exists_unique_restrictedHaar :
     isMulLeftInvariant_eq_of_apply_eq ν' ν (hν_Kref ▸ hprod_pos.ne') (hν_Kref ▸ hprod_lt_top.ne)
       ((hν'_box Kref hKref_meas hKref_cof).trans (hν_box Kref hKref_meas hKref_cof).symm)⟩
 
-/-- The canonical restricted Haar measure on `Πʳ i, [G i, B i]` attached to local Haar measures
-`μ i` normalized by `μ i (B i) = 1` at all but finitely many indices. -/
-@[to_additive /-- The canonical restricted additive Haar measure on `Πʳ i, [G i, B i]` attached to
-local additive Haar measures `μ i` normalized by `μ i (B i) = 1` at all but finitely many
-indices. -/]
+/-- The canonical restricted Haar measure on {lean}`Πʳ i, [G i, B i]` attached to local Haar
+measures $`\mu i` normalized by $`\mu(i)(B(i)) = 1` at all but finitely many indices. -/
+@[to_additive /-- The canonical restricted additive Haar measure on {lean}`Πʳ i, [G i, B i]`
+attached to local additive Haar measures $`\mu i` normalized by $`\mu(i)(B(i)) = 1` at all but
+finitely many indices. -/]
 def restrictedHaar : Measure (Πʳ i, [G i, B i]) :=
   (exists_unique_restrictedHaar B μ hμB).choose
 
-/-- `restrictedHaar` is a left Haar measure on `Πʳ i, [G i, B i]`. -/
-@[to_additive /-- `restrictedAddHaar` is a left-invariant additive Haar measure on
-`Πʳ i, [G i, B i]`. -/]
+/-- {name}`restrictedHaar` is a left Haar measure on {lean}`Πʳ i, [G i, B i]`. -/
+@[to_additive /-- {name}`restrictedAddHaar` is a left-invariant additive Haar measure on
+{lean}`Πʳ i, [G i, B i]`. -/]
 instance isHaarMeasure_restrictedHaar : (restrictedHaar B μ hμB).IsHaarMeasure :=
   (exists_unique_restrictedHaar B μ hμB).choose_spec.1.1
 
-/-- Uniqueness of `restrictedHaar`: any left Haar measure assigning `∏ᶠ i, μ i (C i)` to every
-measurable coordinate box `box C` agreeing cofinitely with `B i` coincides with
-`restrictedHaar`. -/
-@[to_additive /-- Uniqueness of `restrictedAddHaar`: any left-invariant additive Haar measure
-assigning `∏ᶠ i, μ i (C i)` to every measurable coordinate box `box C` agreeing cofinitely with
-`B i` coincides with `restrictedAddHaar`. -/]
+/-- Uniqueness of {name}`restrictedHaar`: any left Haar measure assigning
+$`\prod\nolimits^{f}_{i} \mu(i)(C(i))` to every measurable coordinate box {forward_lean}`box C`
+agreeing cofinitely with $`B(i)` coincides with {name}`restrictedHaar`. -/
+@[to_additive /-- Uniqueness of {name}`restrictedAddHaar`: any left-invariant additive Haar measure
+assigning $`\prod\nolimits^{f}_{i} \mu(i)(C(i))` to every measurable coordinate box
+{forward_lean}`box C` agreeing cofinitely with $`B(i)` coincides with {name}`restrictedAddHaar`. -/]
 theorem restrictedHaar_unique {ν : Measure (Πʳ i, [G i, B i])} [ν.IsHaarMeasure]
     (hν : ∀ C : ∀ i, Set (G i), (∀ i, MeasurableSet (C i)) → (∀ᶠ i in cofinite, C i = B i) →
       ν (box C) = ∏ᶠ i, μ i (C i)) :
     ν = restrictedHaar B μ hμB :=
   (exists_unique_restrictedHaar B μ hμB).choose_spec.2 ν ⟨inferInstance, hν⟩
 
-/-- Pulling `restrictedHaar` back along `levelMonoidHom B T` (for any finite set `T` outside which
-`μ i (B i) = 1`) recovers the product of the finite product Haar measure on `Π i : T, G i` with
-Kolmogorov's infinite product probability Haar measure on `Π i : {i // i ∉ T}, B i`. -/
-@[to_additive /-- Pulling `restrictedAddHaar` back along `levelAddMonoidHom B T` (for any finite set
-`T` outside which `μ i (B i) = 1`) recovers the product of the finite product additive Haar measure
-on `Π i : T, G i` with Kolmogorov's infinite product probability additive Haar measure on
-`Π i : {i // i ∉ T}, B i`. -/]
+/-- Pulling {name}`restrictedHaar` back along {lean}`levelMonoidHom B T` (for any finite set
+{lean}`T` outside which $`\mu(i)(B(i)) = 1`) recovers the product of the finite product Haar measure
+on {lean}`Π i : T, G i` with Kolmogorov's infinite product probability Haar measure on
+{lean}`Π i : {i // i ∉ T}, B i`. -/
+@[to_additive /-- Pulling {name}`restrictedAddHaar` back along {lean}`levelAddMonoidHom B T` (for
+any finite set {lean}`T` outside which $`\mu(i)(B(i)) = 1`) recovers the product of the finite
+product additive Haar measure on {lean}`Π i : T, G i` with Kolmogorov's infinite product probability
+additive Haar measure on {lean}`Π i : {i // i ∉ T}, B i`. -/]
 theorem comap_levelMonoidHom_restrictedHaar {T : Finset ι} (hT : ∀ i ∉ T, μ i (B i) = 1) :
     (restrictedHaar B μ hμB).comap (levelMonoidHom B T) =
       restrictedPrincipalPieceMeasure B T μ := by
@@ -479,13 +501,14 @@ theorem comap_levelMonoidHom_restrictedHaar {T : Finset ι} (hT : ∀ i ∉ T, �
   exact finprod_eq_prod_of_mulSupport_subset _ (s := T) fun i hi ↦
     Classical.byContradiction fun hiT ↦ hi (by dsimp only; rw [hCB i hiT, hT i hiT])
 
-/-- For any finite set `T` outside which `μ i (B i) = 1`, `levelOpenSubgroupEquiv B T _` is
-measure-preserving from `restrictedPrincipalPieceMeasure B T μ` onto the pullback of
-`restrictedHaar` along the subtype inclusion of `levelOpenSubgroup B T _`. -/
-@[to_additive /-- For any finite set `T` outside which `μ i (B i) = 1`,
-`levelOpenAddSubgroupEquiv B T _` is measure-preserving from `restrictedPrincipalPieceMeasure B T μ`
-onto the pullback of `restrictedAddHaar` along the subtype inclusion of
-`levelOpenAddSubgroup B T _`. -/]
+/-- For any finite set {lean}`T` outside which $`\mu(i)(B(i)) = 1`,
+{lean}`levelOpenSubgroupEquiv B T _` is measure-preserving from
+{lean}`restrictedPrincipalPieceMeasure B T μ` onto the pullback of {name}`restrictedHaar` along the
+subtype inclusion of {lean}`levelOpenSubgroup B T _`. -/
+@[to_additive /-- For any finite set {lean}`T` outside which $`\mu(i)(B(i)) = 1`,
+{lean}`levelOpenAddSubgroupEquiv B T _` is measure-preserving from
+{lean}`restrictedPrincipalPieceMeasure B T μ` onto the pullback of {name}`restrictedAddHaar` along
+the subtype inclusion of {lean}`levelOpenAddSubgroup B T _`. -/]
 theorem measurePreserving_restrictedHaar_levelOpenSubgroupEquiv {T : Finset ι}
     (hT : ∀ i ∉ T, μ i (B i) = 1) :
     MeasurePreserving (levelOpenSubgroupEquiv B T fun i _ ↦ hBopen.out i)
@@ -496,11 +519,12 @@ theorem measurePreserving_restrictedHaar_levelOpenSubgroupEquiv {T : Finset ι}
     measurePreserving_comap_levelOpenSubgroupEquiv B T (fun i _ ↦ hBopen.out i)
       (restrictedHaar B μ hμB)
 
-/-- Value of `restrictedHaar` on a coordinate box `box C` agreeing with `B i` outside a finite set
-`T` on whose complement `μ i (B i) = 1`. No measurability assumption on `C i` is needed. -/
-@[to_additive /-- Value of `restrictedAddHaar` on a coordinate box `box C` agreeing with `B i`
-outside a finite set `T` on whose complement `μ i (B i) = 1`. No measurability assumption on `C i`
-is needed. -/]
+/-- Value of {name}`restrictedHaar` on a coordinate box {lean}`box C` agreeing with $`B(i)` outside
+a finite set {lean}`T` on whose complement $`\mu(i)(B(i)) = 1`. No measurability assumption on
+$`C(i)` is needed. -/
+@[to_additive /-- Value of {name}`restrictedAddHaar` on a coordinate box {lean}`box C` agreeing with
+$`B(i)` outside a finite set {lean}`T` on whose complement $`\mu(i)(B(i)) = 1`. No measurability
+assumption on $`C(i)` is needed. -/]
 theorem restrictedHaar_box {T : Finset ι} (hT : ∀ i ∉ T, μ i (B i) = 1)
     {C : ∀ i, Set (G i)} (hCB : ∀ i ∉ T, C i = B i) :
     restrictedHaar B μ hμB (box C) = ∏ i ∈ T, μ i (C i) := by
@@ -514,8 +538,8 @@ theorem restrictedHaar_box {T : Finset ι} (hT : ∀ i ∉ T, μ i (B i) = 1)
     Measure.prod_prod, Measure.pi_pi, measure_univ, mul_one,
     Finset.prod_coe_sort T fun i ↦ μ i (C i)]
 
-/-- `restrictedHaar` evaluates on any coordinate box `box C` agreeing cofinitely with `B i` as the
-finitary product `∏ᶠ i, μ i (C i)`. -/
+/-- {name}`restrictedHaar` evaluates on any coordinate box {lean}`box C` agreeing cofinitely with
+$`B(i)` as the finitary product {lean}`∏ᶠ i, μ i (C i)`. -/
 @[to_additive restrictedAddHaar_box_eq_finprod
 /-- `restrictedAddHaar` evaluates on any coordinate box `box C` agreeing cofinitely with `B i` as
 the finitary product `∏ᶠ i, μ i (C i)`. -/]
@@ -529,19 +553,21 @@ theorem restrictedHaar_box_eq_finprod {C : ∀ i, Set (G i)} (hCB : ∀ᶠ i in 
   exact (finprod_eq_prod_of_mulSupport_subset _ (s := T) fun i hi ↦
     Classical.byContradiction fun hiT ↦ hi (by rw [(hT i hiT).2, (hT i hiT).1])).symm
 
-/-- The everywhere-integral box `box B` has `restrictedHaar` measure `∏ᶠ i, μ i (B i)`. -/
-@[to_additive (attr := simp) /-- The everywhere-integral box `box B` has `restrictedAddHaar`
-measure `∏ᶠ i, μ i (B i)`. -/]
+/-- The everywhere-integral box {forward_lean}`box B` has {name}`restrictedHaar` measure
+{lean}`∏ᶠ i, μ i (B i)`. -/
+@[to_additive (attr := simp) /-- The everywhere-integral box {forward_lean}`box B` has
+{name}`restrictedAddHaar` measure {lean}`∏ᶠ i, μ i (B i)`. -/]
 theorem restrictedHaar_box_self :
     restrictedHaar B μ hμB (box fun i ↦ (B i : Set (G i))) = ∏ᶠ i, μ i (B i) :=
   restrictedHaar_box_eq_finprod B μ hμB (.of_forall fun _ ↦ rfl)
 
-/-- **Change of local normalizations.** If `μ' i = c i • μ i` for scalars `c i : ℝ≥0`, where both
-families are normalized cofinitely, then `restrictedHaar` for `μ'` is `∏ᶠ i, c i` times
-`restrictedHaar` for `μ`. The scalars are nonzero because `μ' i` is a Haar measure, and equal to
-`1` cofinitely because both families are normalized on `B i` cofinitely. -/
+/-- *Change of local normalizations.* If $`\mu' i = c i \cdot \mu i` for scalars
+$`c i : \mathbb{R}\ge0`, where both families are normalized cofinitely, then {name}`restrictedHaar`
+for {lean}`μ'` is {lean}`∏ᶠ i, c i` times {name}`restrictedHaar` for {lean}`μ`. The scalars are
+nonzero because $`\mu' i` is a Haar measure, and equal to $`1` cofinitely because both families are
+normalized on $`B(i)` cofinitely. -/
 @[to_additive restrictedAddHaar_eq_finprod_smul
-/-- **Change of local normalizations.** If `μ' i = c i • μ i` for scalars `c i : ℝ≥0`, where both
+/-- *Change of local normalizations.* If `μ' i = c i • μ i` for scalars `c i : ℝ≥0`, where both
 families are normalized cofinitely, then `restrictedAddHaar` for `μ'` is `∏ᶠ i, c i` times
 `restrictedAddHaar` for `μ`. -/]
 theorem restrictedHaar_eq_finprod_smul (μ' : ∀ i, Measure (G i)) [∀ i, (μ' i).IsHaarMeasure]
@@ -564,35 +590,38 @@ theorem restrictedHaar_eq_finprod_smul (μ' : ∀ i, Measure (G i)) [∀ i, (μ'
       (hc.subset (Function.mulSupport_comp_subset ENNReal.coe_one c)) hfin]
   exact finprod_congr fun i ↦ by rw [hμ' i, coe_nnreal_smul_apply]
 
-/-- `restrictedHaar` is a regular measure on `Πʳ i, [G i, B i]`. -/
-@[to_additive /-- `restrictedAddHaar` is a regular measure on `Πʳ i, [G i, B i]`. -/]
+/-- {name}`restrictedHaar` is a regular measure on {lean}`Πʳ i, [G i, B i]`. -/
+@[to_additive /-- {name}`restrictedAddHaar` is a regular measure on {lean}`Πʳ i, [G i, B i]`. -/]
 instance regular_restrictedHaar : (restrictedHaar B μ hμB).Regular := by
   have _ : LocallyCompactSpace (Πʳ i, [G i, B i]) :=
     locallyCompactSpace_of_group G (eventually_isCompact_of_eventually_measure_eq_one B μ hμB)
   rw [isMulLeftInvariant_eq_smul (restrictedHaar B μ hμB) haar]
   infer_instance
 
-/-- `restrictedHaar` is a locally finite measure on `Πʳ i, [G i, B i]`. -/
-@[to_additive /-- `restrictedAddHaar` is a locally finite measure on `Πʳ i, [G i, B i]`. -/]
+/-- {name}`restrictedHaar` is a locally finite measure on {lean}`Πʳ i, [G i, B i]`. -/
+@[to_additive /-- {name}`restrictedAddHaar` is a locally finite measure on {lean}`Πʳ i, [G i, B i]`.
+-/]
 instance isLocallyFiniteMeasure_restrictedHaar :
     IsLocallyFiniteMeasure (restrictedHaar B μ hμB) := by
   have _ : LocallyCompactSpace (Πʳ i, [G i, B i]) :=
     locallyCompactSpace_of_group G (eventually_isCompact_of_eventually_measure_eq_one B μ hμB)
   infer_instance
 
-/-- `restrictedHaar` is a σ-finite measure on `Πʳ i, [G i, B i]`. -/
-@[to_additive /-- `restrictedAddHaar` is a σ-finite measure on `Πʳ i, [G i, B i]`. -/]
+/-- {name}`restrictedHaar` is a σ-finite measure on {lean}`Πʳ i, [G i, B i]`. -/
+@[to_additive /-- {name}`restrictedAddHaar` is a σ-finite measure on {lean}`Πʳ i, [G i, B i]`. -/]
 instance sigmaFinite_restrictedHaar : SigmaFinite (restrictedHaar B μ hμB) := by
   have _ : LocallyCompactSpace (Πʳ i, [G i, B i]) :=
     locallyCompactSpace_of_group G (eventually_isCompact_of_eventually_measure_eq_one B μ hμB)
   infer_instance
 
-/-- For any finite set `T` outside which `μ i (B i) = 1`, `levelMonoidHom B T` is
-measure-preserving from `restrictedPrincipalPieceMeasure B T μ` onto the restriction of
-`restrictedHaar` to the principal piece `{x | ∀ i ∉ T, x i ∈ B i}`. -/
-@[to_additive /-- For any finite set `T` outside which `μ i (B i) = 1`, `levelAddMonoidHom B T` is
-measure-preserving from `restrictedPrincipalPieceMeasure B T μ` onto the restriction of
-`restrictedAddHaar` to the principal piece `{x | ∀ i ∉ T, x i ∈ B i}`. -/]
+/-- For any finite set {lean}`T` outside which $`\mu(i)(B(i)) = 1`, {lean}`levelMonoidHom B T` is
+measure-preserving from {lean}`restrictedPrincipalPieceMeasure B T μ` onto the restriction of
+{name}`restrictedHaar` to the principal piece {lean}`{x : Πʳ i, [G i, B i] | ∀ i ∉ T, x i ∈ B i}`.
+-/
+@[to_additive /-- For any finite set {lean}`T` outside which $`\mu(i)(B(i)) = 1`,
+{lean}`levelAddMonoidHom B T` is measure-preserving from
+{lean}`restrictedPrincipalPieceMeasure B T μ` onto the restriction of {name}`restrictedAddHaar` to
+the principal piece {lean}`{x : Πʳ i, [G i, B i] | ∀ i ∉ T, x i ∈ B i}`. -/]
 theorem measurePreserving_restrictedHaar_levelMonoidHom {T : Finset ι}
     (hT : ∀ i ∉ T, μ i (B i) = 1) :
     MeasurePreserving (levelMonoidHom B T) (restrictedPrincipalPieceMeasure B T μ)
@@ -601,12 +630,14 @@ theorem measurePreserving_restrictedHaar_levelMonoidHom {T : Finset ι}
   refine ⟨hemb.measurable, ?_⟩
   rw [← comap_levelMonoidHom_restrictedHaar B μ hμB hT, hemb.map_comap, range_levelMonoidHom]
 
-/-- **Uniqueness of `restrictedHaar` among all measures.** Any measure on `Πʳ i, [G i, B i]` (not
-assumed left-invariant or finite on compacts) giving every open coordinate box `box C` with
-`C i = B i` cofinitely the mass `∏ᶠ i, μ i (C i)` equals `restrictedHaar`. -/
-@[to_additive /-- **Uniqueness of `restrictedAddHaar` among all measures.** Any measure on
-`Πʳ i, [G i, B i]` (not assumed left-invariant or finite on compacts) giving every open coordinate
-box `box C` with `C i = B i` cofinitely the mass `∏ᶠ i, μ i (C i)` equals `restrictedAddHaar`. -/]
+/-- *Uniqueness of {name}`restrictedHaar` among all measures.* Any measure on
+{lean}`Πʳ i, [G i, B i]` (not assumed left-invariant or finite on compacts) giving every open
+coordinate box {forward_lean}`box C` with $`C(i) = B(i)` cofinitely the mass
+$`\prod\nolimits^{f}_{i} \mu(i)(C(i))` equals {name}`restrictedHaar`. -/
+@[to_additive /-- *Uniqueness of {name}`restrictedAddHaar` among all measures.* Any measure on
+{lean}`Πʳ i, [G i, B i]` (not assumed left-invariant or finite on compacts) giving every open
+coordinate box {forward_lean}`box C` with $`C(i) = B(i)` cofinitely the mass
+$`\prod\nolimits^{f}_{i} \mu(i)(C(i))` equals {name}`restrictedAddHaar`. -/]
 theorem eq_restrictedHaar_of_box {ν : Measure (Πʳ i, [G i, B i])}
     (hν : ∀ C : ∀ i, Set (G i), (∀ i, IsOpen (C i)) → (∀ᶠ i in cofinite, C i = B i) →
       ν (box C) = ∏ᶠ i, μ i (C i)) :
@@ -657,10 +688,10 @@ theorem eq_restrictedHaar_of_box {ν : Measure (Πʳ i, [G i, B i])}
     isPiSystem_cofiniteOpenBoxes (hTsub.trans fun _ h ↦ (mem_sep_iff.mp h).1) hTc
     (hTU.trans hT₀_univ) (fun s hs ↦ (mem_sep_iff.mp (hTsub hs)).2) h_eq
 
-/-- If every local Haar measure `μ i` is inversion-invariant, then `restrictedHaar` is also
+/-- If every local Haar measure $`\mu i` is inversion-invariant, then {name}`restrictedHaar` is also
 inversion-invariant. -/
-@[to_additive /-- If every local additive Haar measure `μ i` is negation-invariant, then
-`restrictedAddHaar` is also negation-invariant. -/]
+@[to_additive /-- If every local additive Haar measure $`\mu i` is negation-invariant, then
+{name}`restrictedAddHaar` is also negation-invariant. -/]
 instance isInvInvariant_restrictedHaar [∀ i, (μ i).IsInvInvariant] :
     (restrictedHaar B μ hμB).IsInvInvariant where
   inv_eq_self := by
@@ -672,10 +703,10 @@ instance isInvInvariant_restrictedHaar [∀ i, (μ i).IsInvInvariant] :
     rw [Measure.inv_apply, inv_box, restrictedHaar_box_eq_finprod B μ hμB hCB']
     simp_rw [measure_inv]
 
-/-- If every local Haar measure `μ i` is right-invariant (i.e. each `G i` is unimodular), then
-`restrictedHaar` is also right-invariant. -/
-@[to_additive /-- If every local additive Haar measure `μ i` is right-translation-invariant, then
-`restrictedAddHaar` is also right-translation-invariant. -/]
+/-- If every local Haar measure $`\mu i` is right-invariant (i.e. each $`G(i)` is unimodular), then
+{name}`restrictedHaar` is also right-invariant. -/
+@[to_additive /-- If every local additive Haar measure $`\mu i` is right-translation-invariant, then
+{name}`restrictedAddHaar` is also right-translation-invariant. -/]
 instance isMulRightInvariant_restrictedHaar [∀ i, (μ i).IsMulRightInvariant] :
     (restrictedHaar B μ hμB).IsMulRightInvariant where
   map_mul_right_eq_self g := by
@@ -703,8 +734,8 @@ variable {H : ι → Type*} [∀ i, Group (H i)] [∀ i, TopologicalSpace (H i)]
 omit [Countable ι] [∀ i, IsTopologicalGroup (G i)] [∀ i, LocallyCompactSpace (G i)]
   [∀ i, SecondCountableTopology (G i)] [∀ i, IsTopologicalGroup (H i)]
   [∀ i, LocallyCompactSpace (H i)] [∀ i, SecondCountableTopology (H i)] in
-/-- If `μ i (U i) = 1` cofinitely and `φ i` carries `U i` onto `U' i` cofinitely, then the
-pushforwards satisfy `(φ i)_* μ i (U' i) = 1` cofinitely. -/
+/-- If $`\mu(i)(U(i)) = 1` cofinitely and $`\varphi i` carries $`U(i)` onto $`U'(i)` cofinitely,
+then the pushforwards satisfy $`(\varphi(i))_* \mu(i)(U'(i)) = 1` cofinitely. -/
 @[to_additive eventually_map_addEquiv_apply_eq_one
 /-- If `μ i (U i) = 1` cofinitely and `φ i` carries `U i` onto `U' i` cofinitely, then the
 pushforwards satisfy `(φ i)_* μ i (U' i) = 1` cofinitely. -/]
@@ -716,11 +747,12 @@ theorem eventually_map_mulEquiv_apply_eq_one (U : ∀ i, Subgroup (G i)) (U' : �
   rwa [MeasurableEmbedding.map_apply (f := φ i) (φ i).toHomeomorph.measurableEmbedding,
     hi.preimage_eq_of_injective (φ i).injective]
 
-/-- **Functoriality of restricted products of Haar measures.** Isomorphisms of topological groups
-`φ i : G i ≃ₜ* H i` carrying `U i` onto `U' i` cofinitely induce
-`Φ : Πʳ i, [G i, U i] ≃* Πʳ i, [H i, U' i]` with `Φ_*(∏ʳ μ i) = ∏ʳ (φ i)_* μ i`. -/
+/-- *Functoriality of restricted products of Haar measures.* Isomorphisms of topological groups
+$`\varphi(i) \colon G(i) \simeq_{\mathrm{t}*} H(i)` carrying $`U(i)` onto $`U'(i)` cofinitely induce
+$`\Phi : \Pi^r i, [G(i), U(i)] \simeq_{*} \Pi^r i, [H(i), U'(i)]` with
+$`\Phi_*\left(\prod\nolimits^{r} \mu(i)\right) = \prod\nolimits^{r} (\varphi(i))_* \mu(i)`. -/
 @[to_additive map_addRestrictedProductCongrRight_restrictedAddHaar
-/-- **Functoriality of restricted products of additive Haar measures.** Isomorphisms
+/-- *Functoriality of restricted products of additive Haar measures.* Isomorphisms
 of topological additive groups `φ i : G i ≃ₜ+ H i` carrying `U i` onto `U' i` cofinitely induce
 `Φ : Πʳ i, [G i, U i] ≃+ Πʳ i, [H i, U' i]` with `Φ_*(∏ʳ μ i) = ∏ʳ (φ i)_* μ i`. -/]
 theorem map_restrictedProductCongrRight_restrictedHaar (U : ∀ i, Subgroup (G i))
@@ -752,12 +784,13 @@ theorem map_restrictedProductCongrRight_restrictedHaar (U : ∀ i, Subgroup (G i
       exact h2.preimage_eq_of_injective (φ i).injective)]
   exact finprod_congr fun i ↦ ((φ i).toHomeomorph.measurableEmbedding.map_apply _ _).symm
 
-/-- **Independence of the integral model for `restrictedHaar`.** If two families of open subgroups
-`U` and `U'` agree cofinitely, then `restrictedProductCongr U U' h` pushes `restrictedHaar` for `U`
-directly to `restrictedHaar` for `U'` with no scalar factor. This is the identity case of
-`TauCeti.map_restrictedProductCongrRight_restrictedHaar`. -/
+/-- *Independence of the integral model for {name}`restrictedHaar`.* If two families of open
+subgroups {lean}`U` and {lean}`U'` agree cofinitely, then {lean}`restrictedProductCongr U U' h`
+pushes {name}`restrictedHaar` for {lean}`U` directly to {name}`restrictedHaar` for {lean}`U'` with
+no scalar factor. This is the identity case of
+{name}`TauCeti.map_restrictedProductCongrRight_restrictedHaar`. -/
 @[to_additive map_addRestrictedProductCongr_restrictedAddHaar
-/-- **Independence of the integral model for `restrictedAddHaar`.** If two families of open additive
+/-- *Independence of the integral model for `restrictedAddHaar`.* If two families of open additive
 subgroups `U` and `U'` agree cofinitely, then `addRestrictedProductCongr U U' h` pushes
 `restrictedAddHaar` for `U` directly to `restrictedAddHaar` for `U'` with no scalar factor. This is
 the identity case of `TauCeti.map_addRestrictedProductCongrRight_restrictedAddHaar`. -/]
@@ -795,8 +828,9 @@ variable (B : ∀ i, K i) [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
 include hBopen hBcompact hμ
 
 omit [Countable ι] [∀ i, LocallyCompactSpace (G i)] [∀ i, SecondCountableTopology (G i)] in
-/-- Rescale local Haar measures `μ i` outside `S` by `((μ i (B i)).toNNReal)⁻¹` so that `μ' i`
-has `μ' i (B i) = 1` outside `S`, agrees with `μ i` on `S`, and preserves right invariance. -/
+/-- Rescale local Haar measures $`\mu i` outside {lean}`S` by $`(\mu(i)(B(i)))^{-1}` so that
+$`\mu' i` has $`\mu'(i)(B(i)) = 1` outside {lean}`S`, agrees with $`\mu i` on {lean}`S`, and
+preserves right invariance. -/
 @[to_additive]
 private theorem exists_normalized_localHaar :
     ∃ (μ' : ∀ i, Measure (G i)) (_ : ∀ i, (μ' i).IsHaarMeasure),
@@ -832,8 +866,8 @@ section
 variable (hconv : Summable fun i : {i // i ∉ S} ↦ |(μ i.val (B i.val)).toReal - 1|)
 include hconv
 
-/-- Evaluate the rescaled `restrictedHaar` measure on any coordinate box `box C` agreeing with `B`
-outside `T ⊇ S`, without measurability assumptions on `C`. -/
+/-- Evaluate the rescaled {name}`restrictedHaar` measure on any coordinate box {lean}`box C`
+agreeing with {lean}`B` outside $`T \supseteq S`, without measurability assumptions on {lean}`C`. -/
 @[to_additive smul_restrictedAddHaar_box]
 private theorem smul_restrictedHaar_box (μ' : ∀ i, Measure (G i)) [∀ i, (μ' i).IsHaarMeasure]
     (hμ'_mem : ∀ i ∈ S, μ' i = μ i) (hμ'_notMem : ∀ i ∉ S, μ' i = ((μ i (B i)).toNNReal)⁻¹ • μ i)
@@ -888,16 +922,16 @@ private theorem smul_restrictedHaar_box (μ' : ∀ i, Measure (G i)) [∀ i, (μ
     _ = (∏ i ∈ T, μ i (C i)) *
           ENNReal.ofReal (∏' i : {i // i ∉ T}, (μ i.val (B i.val)).toReal) := by rw [hprod]
 
-/-- **Convergent restricted product of local Haar measures.**
-Given a finite exceptional set `S : Finset ι`, open subgroups `B i` that are compact outside `S`,
-and local Haar measures `μ i` whose integral masses satisfy
-`Summable fun i : {i // i ∉ S} ↦ |(μ i.1 (B i.1)).toReal - 1|`, there exists a unique left Haar
-measure `ν` on `Πʳ i, [G i, B i]` such that for every finite set `T ⊇ S` and every family of
-measurable sets `C i` agreeing with `B i` outside `T`,
-`ν (box C) = (∏ i ∈ T, μ i (C i)) * ENNReal.ofReal (∏' i : {i // i ∉ T}, (μ i.1 (B i.1)).toReal)`.
+/-- *Convergent restricted product of local Haar measures.* Given a finite exceptional set
+{lean}`S : Finset ι`, open subgroups $`B(i)` that are compact outside {lean}`S`, and local Haar
+measures $`\mu i` whose integral masses satisfy
+{lean}`Summable fun i : {i // i ∉ S} ↦ |(μ i.1 (B i.1)).toReal - 1|`, there exists a unique left
+Haar measure $`\nu` on {lean}`Πʳ i, [G i, B i]` such that for every finite set $`T \supseteq S` and
+every family of measurable sets $`C(i)` agreeing with $`B(i)` outside $`T`,
+$`\nu(\operatorname{box}(C)) = \left(\prod_{i \in T} \mu(i)(C(i))\right) \cdot \prod_{i \notin T} \mu(i)(B(i))`.
 -/
 @[to_additive
-/-- **Convergent restricted product of local additive Haar measures.**
+/-- *Convergent restricted product of local additive Haar measures.*
 Given a finite exceptional set `S : Finset ι`, open additive subgroups `B i` that are compact
 outside `S`, and local additive Haar measures `μ i` whose integral masses satisfy
 `Summable fun i : {i // i ∉ S} ↦ |(μ i.1 (B i.1)).toReal - 1|`, there exists a unique
@@ -938,25 +972,26 @@ theorem exists_unique_convergentHaarProduct :
     (hνC ▸ (ENNReal.mul_lt_top hlt ENNReal.ofReal_lt_top).ne)
     ((hν'_box S Finset.Subset.rfl C hCmeas hCB).trans hνC.symm)
 
-/-- The canonical convergent restricted Haar product measure on `Πʳ i, [G i, B i]` attached to local
-Haar measures `μ i` whose integral masses converge absolutely outside `S`. -/
+/-- The canonical convergent restricted Haar product measure on {lean}`Πʳ i, [G i, B i]` attached to
+local Haar measures $`\mu i` whose integral masses converge absolutely outside {lean}`S`. -/
 @[to_additive /-- The canonical convergent restricted additive Haar product measure on
-`Πʳ i, [G i, B i]` attached to local additive Haar measures `μ i` whose integral masses converge
-absolutely outside `S`. -/]
+{lean}`Πʳ i, [G i, B i]` attached to local additive Haar measures $`\mu i` whose integral masses
+converge absolutely outside {lean}`S`. -/]
 def convergentHaarProduct : Measure (Πʳ i, [G i, B i]) :=
   (exists_unique_convergentHaarProduct B S hBcompact μ hconv).choose
 
-/-- `convergentHaarProduct` is a left Haar measure on `Πʳ i, [G i, B i]`. -/
-@[to_additive /-- `convergentAddHaarProduct` is a left-invariant additive Haar measure on
-`Πʳ i, [G i, B i]`. -/]
+/-- {name}`convergentHaarProduct` is a left Haar measure on {lean}`Πʳ i, [G i, B i]`. -/
+@[to_additive /-- {name}`convergentAddHaarProduct` is a left-invariant additive Haar measure on
+{lean}`Πʳ i, [G i, B i]`. -/]
 instance isHaarMeasure_convergentHaarProduct :
     (convergentHaarProduct B S hBcompact μ hconv).IsHaarMeasure :=
   (exists_unique_convergentHaarProduct B S hBcompact μ hconv).choose_spec.1.1
 
-/-- Uniqueness of `convergentHaarProduct`: any left Haar measure satisfying the box formula above
-`S` coincides with `convergentHaarProduct`. -/
-@[to_additive /-- Uniqueness of `convergentAddHaarProduct`: any left-invariant additive Haar measure
-satisfying the box formula above `S` coincides with `convergentAddHaarProduct`. -/]
+/-- Uniqueness of {name}`convergentHaarProduct`: any left Haar measure satisfying the box formula
+above {lean}`S` coincides with {name}`convergentHaarProduct`. -/
+@[to_additive /-- Uniqueness of {name}`convergentAddHaarProduct`: any left-invariant additive Haar
+measure satisfying the box formula above {lean}`S` coincides with {name}`convergentAddHaarProduct`.
+-/]
 theorem convergentHaarProduct_unique {ν : Measure (Πʳ i, [G i, B i])} [ν.IsHaarMeasure]
     (hν : ∀ (T : Finset ι), S ⊆ T → ∀ C : ∀ i, Set (G i),
       (∀ i, MeasurableSet (C i)) → (∀ i ∉ T, C i = B i) →
@@ -965,9 +1000,9 @@ theorem convergentHaarProduct_unique {ν : Measure (Πʳ i, [G i, B i])} [ν.IsH
     ν = convergentHaarProduct B S hBcompact μ hconv :=
   (exists_unique_convergentHaarProduct B S hBcompact μ hconv).choose_spec.2 ν ⟨inferInstance, hν⟩
 
-/-- `convergentHaarProduct` equals `restrictedHaar` for local Haar measures `μ'` normalized by
-`((μ i (B i)).toNNReal)⁻¹ • μ i` outside `S`, scaled by the convergent Euler product
-`∏' i : {i // i ∉ S}, (μ i.1 (B i.1)).toReal`. -/
+/-- {name}`convergentHaarProduct` equals {name}`restrictedHaar` for local Haar measures {lean}`μ'`
+normalized by $`(\mu(i)(B(i)))^{-1} \cdot \mu(i)` outside {lean}`S`, scaled by the convergent Euler
+product {lean}`∏' i : {i // i ∉ S}, (μ i.1 (B i.1)).toReal`. -/
 @[to_additive convergentAddHaarProduct_eq_smul_restrictedAddHaar
 /-- `convergentAddHaarProduct` equals `restrictedAddHaar` for local additive Haar measures `μ'`
 normalized by `((μ i (B i)).toNNReal)⁻¹ • μ i` outside `S`, scaled by the convergent product
@@ -991,10 +1026,11 @@ theorem convergentHaarProduct_eq_smul_restrictedHaar
     smul_restrictedHaar_box B S hBcompact μ hconv μ' hμ'_mem hμ'_notMem hμ'B hST
       hCB).symm
 
-/-- Value of `convergentHaarProduct` on any coordinate box `box C` agreeing with `B i` outside a
-finite set `T ⊇ S`. No measurability assumption on `C i` is needed. -/
-@[to_additive /-- Value of `convergentAddHaarProduct` on any coordinate box `box C` agreeing with
-`B i` outside a finite set `T ⊇ S`. No measurability assumption on `C i` is needed. -/]
+/-- Value of {name}`convergentHaarProduct` on any coordinate box {lean}`box C` agreeing with $`B(i)`
+outside a finite set $`T \supseteq S`. No measurability assumption on $`C(i)` is needed. -/
+@[to_additive /-- Value of {name}`convergentAddHaarProduct` on any coordinate box {lean}`box C`
+agreeing with $`B(i)` outside a finite set $`T \supseteq S`. No measurability assumption on $`C(i)`
+is needed. -/]
 theorem convergentHaarProduct_box {T : Finset ι} (hST : S ⊆ T) {C : ∀ i, Set (G i)}
     (hCB : ∀ i ∉ T, C i = B i) :
     convergentHaarProduct B S hBcompact μ hconv (box C) =
@@ -1005,10 +1041,10 @@ theorem convergentHaarProduct_box {T : Finset ι} (hST : S ⊆ T) {C : ∀ i, Se
     hμ'_notMem hμ'B]
   exact smul_restrictedHaar_box B S hBcompact μ hconv μ' hμ'_mem hμ'_notMem hμ'B hST hCB
 
-/-- If every local Haar measure `μ i` is right-invariant, then `convergentHaarProduct` is also
-right-invariant. -/
-@[to_additive /-- If every local additive Haar measure `μ i` is right-translation-invariant, then
-`convergentAddHaarProduct` is also right-translation-invariant. -/]
+/-- If every local Haar measure $`\mu i` is right-invariant, then {name}`convergentHaarProduct` is
+also right-invariant. -/
+@[to_additive /-- If every local additive Haar measure $`\mu i` is right-translation-invariant, then
+{name}`convergentAddHaarProduct` is also right-translation-invariant. -/]
 instance isMulRightInvariant_convergentHaarProduct [∀ i, (μ i).IsMulRightInvariant] :
     (convergentHaarProduct B S hBcompact μ hconv).IsMulRightInvariant := by
   obtain ⟨μ', _, hμ'_right, hμ'_mem, hμ'_notMem, -, -, hμ'B⟩ :=
@@ -1021,10 +1057,10 @@ instance isMulRightInvariant_convergentHaarProduct [∀ i, (μ i).IsMulRightInva
 end
 end
 
-/-- Enlarging the finite exceptional set `S` to `S' ⊇ S` leaves `convergentHaarProduct`
-unchanged. -/
-@[to_additive /-- Enlarging the finite exceptional set `S` to `S' ⊇ S` leaves
-`convergentAddHaarProduct` unchanged. -/]
+/-- Enlarging the finite exceptional set {lean}`S` to $`S' \supseteq S` leaves
+{name}`convergentHaarProduct` unchanged. -/
+@[to_additive /-- Enlarging the finite exceptional set {lean}`S` to $`S' \supseteq S` leaves
+{name}`convergentAddHaarProduct` unchanged. -/]
 theorem convergentHaarProduct_eq_of_subset (B : ∀ i, K i) [Fact (∀ i, IsOpen (B i : Set (G i)))]
     {S S' : Finset ι} (hSS' : S ⊆ S')
     (hBcompact : ∀ i ∉ S, IsCompact (B i : Set (G i)))
@@ -1037,11 +1073,11 @@ theorem convergentHaarProduct_eq_of_subset (B : ∀ i, K i) [Fact (∀ i, IsOpen
   convergentHaarProduct_unique B S' hBcompact' μ hconv' fun _ hS'T _ _ hCB ↦
     convergentHaarProduct_box B S hBcompact μ hconv (hSS'.trans hS'T) hCB
 
-/-- **Independence of the finite exceptional set.** The convergent restricted Haar product depends
-only on `(B, μ)` and not on the choice of finite set `S` outside which compactness and convergence
-are witnessed. -/
-@[to_additive /-- **Independence of the finite exceptional set.** The convergent restricted additive
-Haar product depends only on `(B, μ)` and not on the choice of finite set `S` outside which
+/-- *Independence of the finite exceptional set.* The convergent restricted Haar product depends
+only on $`(B, \mu)` and not on the choice of finite set {lean}`S` outside which compactness and
+convergence are witnessed. -/
+@[to_additive /-- *Independence of the finite exceptional set.* The convergent restricted additive
+Haar product depends only on $`(B, \mu)` and not on the choice of finite set {lean}`S` outside which
 compactness and convergence are witnessed. -/]
 theorem convergentHaarProduct_congr_finset (B : ∀ i, K i) [Fact (∀ i, IsOpen (B i : Set (G i)))]
     (S S' : Finset ι)
@@ -1062,8 +1098,9 @@ theorem convergentHaarProduct_congr_finset (B : ∀ i, K i) [Fact (∀ i, IsOpen
     (convergentHaarProduct_eq_of_subset B Finset.subset_union_right hBcompact' hBcompactU μ
       hconv' hconvU).symm
 
-/-- Rescaling the local Haar measure at one index `j` by `c` rescales `convergentHaarProduct` by
-`c`, whether or not `j` lies in the exceptional set `S`. -/
+/-- Rescaling the local Haar measure at one index {lean}`j` by {lean}`c` rescales
+{name}`convergentHaarProduct` by {lean}`c`, whether or not {lean}`j` lies in the exceptional set
+{lean}`S`. -/
 @[to_additive convergentAddHaarProduct_eq_smul_of_eq_smul
 /-- Rescaling the local additive Haar measure at one index `j` by `c` rescales
 `convergentAddHaarProduct` by `c`, whether or not `j` lies in the exceptional set `S`. -/]
@@ -1106,9 +1143,10 @@ theorem convergentHaarProduct_eq_smul_of_eq_smul (B : ∀ i, K i)
   rw [coe_nnreal_smul_apply, convergentHaarProduct_box B _ hBcompact₀ μ hconv₀ hT hCB, htail,
     hprod, mul_assoc]
 
-/-- When `μ i (B i) = 1` cofinitely, `convergentHaarProduct` agrees with `restrictedHaar`. -/
-@[to_additive /-- When `μ i (B i) = 1` cofinitely, `convergentAddHaarProduct` agrees with
-`restrictedAddHaar`. -/]
+/-- When $`\mu(i)(B(i)) = 1` cofinitely, {name}`convergentHaarProduct` agrees with
+{name}`restrictedHaar`. -/
+@[to_additive /-- When $`\mu(i)(B(i)) = 1` cofinitely, {name}`convergentAddHaarProduct` agrees with
+{name}`restrictedAddHaar`. -/]
 theorem convergentHaarProduct_eq_restrictedHaar (B : ∀ i, K i)
     [Fact (∀ i, IsOpen (B i : Set (G i)))]
     (S : Finset ι) (hBcompact : ∀ i ∉ S, IsCompact (B i : Set (G i)))
@@ -1131,15 +1169,16 @@ theorem convergentHaarProduct_eq_restrictedHaar (B : ∀ i, K i)
     simp [fun i : {i // i ∉ T} ↦ hμB₁ i.val fun h ↦ i.property (hS₁T h)]
   simp [htail]
 
-/-- Pulling `convergentHaarProduct` back along `levelMonoidHom B T` for any finite set `T ⊇ S`
-yields the product of the finite product Haar measure on `Π i : T, G i` with Kolmogorov's infinite
-product of normalized probability Haar measures `(μ i.1 (B i.1))⁻¹ • (μ i.1).comap Subtype.val` on
-`Π i : {i // i ∉ T}, B i`, scaled by the convergent tail product outside `T`. -/
-@[to_additive /-- Pulling `convergentAddHaarProduct` back along `levelAddMonoidHom B T` for any
-finite set `T ⊇ S` yields the product of the finite product additive Haar measure on `Π i : T, G i`
-with Kolmogorov's infinite product of normalized probability additive Haar measures
-`(μ i.1 (B i.1))⁻¹ • (μ i.1).comap Subtype.val` on `Π i : {i // i ∉ T}, B i`, scaled by the
-convergent tail product outside `T`. -/]
+/-- Pulling {name}`convergentHaarProduct` back along {lean}`levelMonoidHom B T` for any finite set
+$`T \supseteq S` yields the product of the finite product Haar measure on {lean}`Π i : T, G i` with
+Kolmogorov's infinite product of normalized probability Haar measures $`(\mu(i)(B(i)))^{-1}` times
+the pullback of $`\mu(i)` to $`B(i)` on {lean}`Π i : {i // i ∉ T}, B i`, scaled by the convergent
+tail product outside {lean}`T`. -/
+@[to_additive /-- Pulling {name}`convergentAddHaarProduct` back along {lean}`levelAddMonoidHom B T`
+for any finite set $`T \supseteq S` yields the product of the finite product additive Haar measure
+on {lean}`Π i : T, G i` with Kolmogorov's infinite product of normalized probability additive Haar
+measures $`(\mu(i)(B(i)))^{-1}` times the pullback of $`\mu(i)` to $`B(i)` on
+{lean}`Π i : {i // i ∉ T}, B i`, scaled by the convergent tail product outside {lean}`T`. -/]
 theorem comap_levelMonoidHom_convergentHaarProduct (B : ∀ i, K i)
     [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
     (S : Finset ι) (hBcompact : ∀ i ∉ S, IsCompact (B i : Set (G i)))
@@ -1170,12 +1209,13 @@ theorem comap_levelMonoidHom_convergentHaarProduct (B : ∀ i, K i)
       ENNReal.coe_inv (ENNReal.toNNReal_pos hpos.ne' hlt.ne).ne',
       ENNReal.coe_toNNReal hlt.ne, Measure.comap_smul]
 
-/-- For any finite set `T ⊇ S`, `levelOpenSubgroupEquiv B T _` is measure-preserving from the
-scaled principal-piece product measure onto the pullback of `convergentHaarProduct` along the
-subtype inclusion of `levelOpenSubgroup B T _`. -/
-@[to_additive /-- For any finite set `T ⊇ S`, `levelOpenAddSubgroupEquiv B T _` is
+/-- For any finite set $`T \supseteq S`, {lean}`levelOpenSubgroupEquiv B T _` is measure-preserving
+from the scaled principal-piece product measure onto the pullback of {name}`convergentHaarProduct`
+along the subtype inclusion of {lean}`levelOpenSubgroup B T _`. -/
+@[to_additive /-- For any finite set $`T \supseteq S`, {lean}`levelOpenAddSubgroupEquiv B T _` is
 measure-preserving from the scaled principal-piece product measure onto the pullback of
-`convergentAddHaarProduct` along the subtype inclusion of `levelOpenAddSubgroup B T _`. -/]
+{name}`convergentAddHaarProduct` along the subtype inclusion of {lean}`levelOpenAddSubgroup B T _`.
+-/]
 theorem measurePreserving_convergentHaarProduct_levelOpenSubgroupEquiv (B : ∀ i, K i)
     [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
     (S : Finset ι) (hBcompact : ∀ i ∉ S, IsCompact (B i : Set (G i)))
@@ -1193,11 +1233,11 @@ theorem measurePreserving_convergentHaarProduct_levelOpenSubgroupEquiv (B : ∀ 
     measurePreserving_comap_levelOpenSubgroupEquiv B T (fun i _ ↦ hBopen.out i)
       (convergentHaarProduct B S hBcompact μ hconv)
 
-/-- **Independence of the integral model.** If two families of open subgroups `U` and `U'` agree
-cofinitely, then `restrictedProductCongr U U' h` pushes `convergentHaarProduct` for `U` directly to
-`convergentHaarProduct` for `U'` with no scalar factor. -/
+/-- *Independence of the integral model.* If two families of open subgroups {lean}`U` and {lean}`U'`
+agree cofinitely, then {lean}`restrictedProductCongr U U' h` pushes {name}`convergentHaarProduct`
+for {lean}`U` directly to {name}`convergentHaarProduct` for {lean}`U'` with no scalar factor. -/
 @[to_additive map_addRestrictedProductCongr_convergentAddHaarProduct
-/-- **Independence of the integral model.** If two families of open additive subgroups `U` and `U'`
+/-- *Independence of the integral model.* If two families of open additive subgroups `U` and `U'`
 agree cofinitely, then `addRestrictedProductCongr U U' h` pushes `convergentAddHaarProduct` for `U`
 directly to `convergentAddHaarProduct` for `U'` with no scalar factor. -/]
 theorem map_restrictedProductCongr_convergentHaarProduct (U U' : ∀ i, Subgroup (G i))
@@ -1248,9 +1288,10 @@ variable {B : ∀ i, K i} [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
   [LocallyCompactSpace (Πʳ i, [G i, B i])]
 
 omit [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)] in
-/-- **The modular character of a restricted product** is the finitary product of the modular
-characters of the coordinates: `Δ x = ∏ᶠ i, Δ (x i)`. Only finitely many factors differ from `1`,
-since `x i ∈ B i` and `B i` is compact for all but finitely many `i`. -/
+/-- *The modular character of a restricted product* is the finitary product of the modular
+characters of the coordinates: $`\Delta(x) = \prod\nolimits^{f}_{i} \Delta(x(i))`. Only finitely
+many factors differ from $`1`, since $`x i \in B i` and $`B(i)` is compact for all but finitely many
+$`i`. -/
 theorem _root_.RestrictedProduct.modularCharacter_eq_finprod (x : Πʳ i, [G i, B i]) :
     modularCharacter x = ∏ᶠ i, modularCharacter (x i) := by
   classical
@@ -1287,7 +1328,7 @@ theorem _root_.RestrictedProduct.modularCharacter_eq_finprod (x : Πʳ i, [G i, 
   exact (ENNReal.ofNNRealHom.toMonoidHom.map_finprod_of_injective ENNReal.coe_injective _).symm
 
 omit [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)] in
-/-- **A restricted product of unimodular groups is unimodular.** -/
+/-- *A restricted product of unimodular groups is unimodular.* -/
 theorem _root_.RestrictedProduct.modularCharacter_eq_one
     (h : ∀ i, (modularCharacter : G i →* ℝ≥0) = 1) :
     (modularCharacter : Πʳ i, [G i, B i] →* ℝ≥0) = 1 := by

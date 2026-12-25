@@ -10,55 +10,65 @@ public import TauCeti.Topology.LocallyConstant.CompactSupport.Eval
 public import TauCeti.Topology.LocallyConstant.CompactSupport.MapCoeff
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration against a finitely additive function on compact open sets
 
-Let `X` be a topological space, `A` a commutative semiring, `μ` an `A`-valued finitely additive
-function on the compact open subsets of `X` (`TauCeti.CompactOpensAddContent A X`) and `M` an
-`A`-module. A locally constant function `f : X → M` with compact support, an element of
-`C_c^∞(X, M)`, is a finite sum `f = ∑ 1_{K_i} • m_i` of indicators of compact open sets, and its
-integral is `∫ f dμ = ∑ μ(K_i) • m_i` (`TauCeti.CompactOpensAddContent.integral`). No topology or
-completeness is needed on `M`, and taking `M = A` gives the scalar integral on `C_c^∞(X, A)`.
-Integration against an `A`-valued Haar measure (`TauCeti.HaarMeasureWithValues`) is the special
-case of a left-invariant `μ`, and integration against the Dirac function `δ_x` is
-evaluation at `x` (`TauCeti.CompactOpensAddContent.integral_dirac`).
+Let $`X` be a topological space, $`A` a commutative semiring, $`\mu` an $`A`-valued finitely
+additive function on the compact open subsets of $`X`
+({name}`TauCeti.CompactOpensAddContent` $`A` $`X`) and $`M` an $`A`-module. A locally
+constant function $`f : X \to M` with compact support, an element of $`C_c^{\infty}(X, M)`, is a
+finite sum $`f = \sum_i 1_{K_i} \cdot m_i` of indicators of compact open sets, and its integral is
+$`\int f \, d\mu = \sum_i \mu(K_i) \cdot m_i`
+({forward}`TauCeti.CompactOpensAddContent.integral`). No topology or completeness is needed on $`M`,
+and taking $`M = A` gives the scalar integral on $`C_c^{\infty}(X, A)`. Integration against an
+$`A`-valued Haar measure
+({name (scope := "TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Basic")}`TauCeti.HaarMeasureWithValues`)
+is the special case of a left-invariant $`\mu`, and integration against the Dirac function
+$`\delta_x` is evaluation at $`x` ({forward}`TauCeti.CompactOpensAddContent.integral_dirac`).
 
-The integral is defined through the expansion of `f` by its nonzero fibres. The sum does not
-depend on the expansion: for any finite family of pairwise disjoint compact open sets `K i` on which
-`f` takes the values `v i`, and off whose union `f` vanishes, `∫ f dμ = ∑ μ(K i) • v i`
-(`TauCeti.CompactOpensAddContent.integral_eq_sum`). Two such families are compared through their
-common refinement `K i ∩ L j`, using finite additivity of `μ`; on the support of the first family
-`K i ∩ L j` is compact, so no separation hypothesis on `X` is needed. Linearity follows by applying
-this to the nonzero fibres of the pair `x ↦ (f x, g x)` of two test functions, and then the formula
-holds for every expansion by indicators, with overlaps allowed
-(`TauCeti.CompactOpensAddContent.integral_eq_sum_smul_of_eq_sum_compactOpenIndicator`).
+The integral is defined through the expansion of $`f` by its nonzero fibres. The sum does not depend
+on the expansion: for any finite family of pairwise disjoint compact open sets $`K(i)` on which $`f`
+takes the values $`v(i)`, and off whose union $`f` vanishes,
+$`\int f \, d\mu = \sum_i \mu(K(i)) \cdot v(i)`
+({forward}`TauCeti.CompactOpensAddContent.integral_eq_sum`). Two such families are compared through
+their common refinement $`K i \cap L j`, using finite additivity of $`\mu`; on the support of the
+first family $`K i \cap L j` is compact, so no separation hypothesis on $`X` is needed. Linearity
+follows by applying this to the nonzero fibres of the pair $`x \mapsto (f x, g x)` of two test
+functions, and then the formula holds for every expansion by indicators, with overlaps allowed
+({forward}`TauCeti.CompactOpensAddContent.integral_eq_sum_smul_of_eq_sum_compactOpenIndicator`).
 
 ## Main definitions
 
-* `TauCeti.CompactOpensAddContent.integral μ`: the `A`-linear map `C_c^∞(X, M) → M`,
-  `f ↦ ∫ f dμ`.
+* {forward}`TauCeti.CompactOpensAddContent.integral` $`\mu`: the $`A`-linear map
+  $`C_c^{\infty}(X, M) \to M`, $`f \mapsto \int f \, d\mu`.
 
 ## Main results
 
-* `TauCeti.CompactOpensAddContent.integral_eq_sum`: the integral computed from any finite family of
-  pairwise disjoint compact open sets adapted to `f`.
-* `TauCeti.CompactOpensAddContent.integral_compactOpenIndicator`: `∫ 1_K • m dμ = μ(K) • m`.
-* `TauCeti.CompactOpensAddContent.integral_eq_sum_smul_of_eq_sum_compactOpenIndicator`: the
-  integral of a finite sum of indicators `∑ 1_{K_i} • m_i`, with overlaps allowed, is
-  `∑ μ(K_i) • m_i`.
-* `TauCeti.CompactOpensAddContent.eq_integral_of_apply_compactOpenIndicator`: uniqueness; a linear
-  map with these values on indicators is the integral.
-* `TauCeti.CompactOpensAddContent.integral_add_measure`,
-  `TauCeti.CompactOpensAddContent.integral_smul_measure`: the integral is linear in `μ`.
-* `TauCeti.CompactOpensAddContent.integral_comp_commSL`: naturality under a semilinear map
-  `M → N` over a ring homomorphism `σ : A →+* B`, integrating against `σ ∘ μ`; in particular
-  `TauCeti.CompactOpensAddContent.integral_comp_comm`, naturality under `A`-linear maps.
-* `TauCeti.CompactOpensAddContent.integral_dirac`: integration against `δ_x` is evaluation at `x`.
+* {forward}`TauCeti.CompactOpensAddContent.integral_eq_sum`: the integral computed from any finite
+  family of pairwise disjoint compact open sets adapted to $`f`.
+* {forward}`TauCeti.CompactOpensAddContent.integral_compactOpenIndicator`:
+  $`\int 1_K \cdot m \, d\mu = \mu(K) \cdot m`.
+* {forward}`TauCeti.CompactOpensAddContent.integral_eq_sum_smul_of_eq_sum_compactOpenIndicator`: the
+  integral of a finite sum of indicators $`\sum_i 1_{K_i} \cdot m_i`, with overlaps allowed, is
+  $`\sum_i \mu(K_i) \cdot m_i`.
+* {forward}`TauCeti.CompactOpensAddContent.eq_integral_of_apply_compactOpenIndicator`: uniqueness; a
+  linear map with these values on indicators is the integral.
+* {forward}`TauCeti.CompactOpensAddContent.integral_add_measure`,
+  {forward}`TauCeti.CompactOpensAddContent.integral_smul_measure`: the integral is linear in $`\mu`.
+* {forward}`TauCeti.CompactOpensAddContent.integral_comp_commSL`: naturality under a semilinear map
+  $`M \to N` over a ring homomorphism $`\sigma` from $`A` to $`B`, integrating against
+  $`\sigma \circ \mu`; in particular {forward}`TauCeti.CompactOpensAddContent.integral_comp_comm`,
+  naturality under $`A`-linear maps.
+* {forward}`TauCeti.CompactOpensAddContent.integral_dirac`: integration against $`\delta_x` is
+  evaluation at $`x`.
 
 ## References
 
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §3.2, pp. 28–29.
 -/
 
@@ -75,7 +85,7 @@ section Semiring
 variable [Semiring A] [AddCommMonoid M] [Module A M] (μ : CompactOpensAddContent A X)
 
 open Classical in
-/-- The value of `μ` on a set that is compact and open, and `0` for any other set. -/
+/-- The value of {lean}`μ` on a set that is compact and open, and $`0` for any other set. -/
 private noncomputable def volume (S : Set X) : A :=
   if h : IsCompact S ∧ IsOpen S then μ ⟨⟨S, h.1⟩, h.2⟩ else 0
 
@@ -86,8 +96,9 @@ private theorem volume_coe (K : CompactOpens X) : volume μ (K : Set X) = μ K :
 private theorem volume_empty : volume μ (∅ : Set X) = 0 := by
   rw [← CompactOpens.coe_bot, volume_coe, apply_bot]
 
-/-- Refining an expansion: if `f` takes the value `v i` on `K i`, and the pairwise disjoint compact
-open sets `L j` cover the support of `f`, then `∑ μ(K i) • v i = ∑ μ(K i ∩ L j) • v i`. -/
+/-- Refining an expansion: if {lean}`f` takes the value $`v(i)` on $`K(i)`, and the pairwise
+disjoint compact open sets $`L(j)` cover the support of {lean}`f`, then
+$`\sum_i \mu(K(i)) \cdot v(i) = \sum_{i,j} \mu(K(i) \cap L(j)) \cdot v(i)`. -/
 private theorem sum_eq_sum_sum_inter {f : X → M} {ι κ : Type*} {s : Finset ι}
     {K : ι → CompactOpens X} {v : ι → M} (hv : ∀ i ∈ s, ∀ x ∈ K i, f x = v i) {t : Finset κ}
     {L : κ → CompactOpens X} (hL : (t : Set κ).PairwiseDisjoint fun j ↦ (L j : Set X))
@@ -133,7 +144,7 @@ private theorem sum_eq_sum_sum_inter {f : X → M} {ι κ : Type*} {s : Finset �
   rw [← Finset.sum_smul, hμ]
   exact congrArg (· • v i) (Finset.sum_congr rfl fun j hj ↦ by rw [← volume_coe, hP j hj])
 
-/-- **Independence of the expansion.** Two finite families of pairwise disjoint compact open sets
+/-- *Independence of the expansion.* Two finite families of pairwise disjoint compact open sets
 adapted to the same function, each covering its support, give the same sum. -/
 private theorem sum_eq_sum_of_adapted {f : X → M} {ι κ : Type*}
     {s : Finset ι} {K : ι → CompactOpens X} {v : ι → M}
@@ -154,7 +165,7 @@ private theorem sum_eq_sum_of_adapted {f : X → M} {ι κ : Type*}
     rw [hempty, volume_empty, zero_smul, zero_smul]
 
 /-- The integral of a test function through its expansion by nonzero fibres; see
-`TauCeti.CompactOpensAddContent.integralAux_eq_sum` for its value on any adapted family. -/
+{forward}`TauCeti.CompactOpensAddContent.integralAux_eq_sum` for its value on any adapted family. -/
 private noncomputable def integralAux (f : LocallyConstant X M) (hf : HasCompactSupport f) : M :=
   ∑ m ∈ (exists_pairwiseDisjoint_compactOpens_cover hf).choose,
     μ ((exists_pairwiseDisjoint_compactOpens_cover hf).choose_spec.choose m) • m
@@ -168,9 +179,10 @@ private theorem integralAux_eq_sum {f : LocallyConstant X M}
     (exists_pairwiseDisjoint_compactOpens_cover hf).choose_spec.choose_spec
   exact sum_eq_sum_of_adapted μ hdisj hv' hcov hK hv hKf
 
-/-- **Naturality of the auxiliary integral.** Let `σ : A →+* B` and let `ν` be the `B`-valued
-function `σ ∘ μ`. If `g = φ ∘ f` for a `σ`-semilinear map `φ`, then the integral of `g` against `ν`
-is `φ` applied to the integral of `f` against `μ`. -/
+/-- *Naturality of the auxiliary integral.* Let {lean}`σ : A →+* B` and let {lean}`ν` be the
+{lean}`B`-valued function $`\sigma \circ \mu`. If $`g = \varphi \circ f` for a {lean}`σ`-semilinear
+map {lean}`φ`, then the integral of {lean}`g` against {lean}`ν` is {lean}`φ` applied to the integral
+of {lean}`f` against {lean}`μ`. -/
 private theorem integralAux_comp_left {B N : Type*} [Semiring B] [AddCommMonoid N] [Module B N]
     {σ : A →+* B} (ν : CompactOpensAddContent B X) (hν : ∀ K, ν K = σ (μ K)) (φ : M →ₛₗ[σ] N)
     {f : LocallyConstant X M} (hf : HasCompactSupport f) {g : LocallyConstant X N}
@@ -215,19 +227,20 @@ private theorem integralAux_smul (c : A) {f : LocallyConstant X M} (hf : HasComp
     fun x ↦ by simp]
   simp
 
-/-- **The integral** `∫ f dμ` of a locally constant function `f : X → M` with compact support
-against an `A`-valued finitely additive function `μ` on compact open sets: the sum
-`∑ μ(K_i) • m_i` over any finite expansion `f = ∑ 1_{K_i} • m_i` by indicators of compact open sets
-(`TauCeti.CompactOpensAddContent.integral_eq_sum_smul_of_eq_sum_compactOpenIndicator`). For `M = A`
-this is the scalar integral on `C_c^∞(X, A)`. -/
+/-- *The integral* $`\int f \, d\mu` of a locally constant function $`f : X \to M` with compact
+support against an {lean}`A`-valued finitely additive function {lean}`μ` on compact open sets: the
+sum $`\sum_i \mu(K_i) \cdot m_i` over any finite expansion $`f = \sum_i 1_{K_i} \cdot m_i` by
+indicators of compact open sets
+({forward}`TauCeti.CompactOpensAddContent.integral_eq_sum_smul_of_eq_sum_compactOpenIndicator`). For
+$`M = A` this is the scalar integral on $`C_c^{\infty}(X, A)`. -/
 noncomputable def integral : compactlySupported A X M →ₗ[A] M where
   toFun f := integralAux μ f (mem_compactlySupported.1 f.property)
   map_add' _ _ := integralAux_add μ _ _
   map_smul' c _ := integralAux_smul μ c _
 
-/-- **Independence of the expansion.** For any finite family of pairwise disjoint compact open sets
-`K i` such that `f` takes the value `v i` on `K i` and vanishes off their union,
-`∫ f dμ = ∑ μ(K i) • v i`. -/
+/-- *Independence of the expansion.* For any finite family of pairwise disjoint compact open sets
+$`K(i)` such that {lean}`f` takes the value $`v(i)` on $`K(i)` and vanishes off their union,
+$`\int f \, d\mu = \sum_i \mu(K(i)) \cdot v(i)`. -/
 theorem integral_eq_sum (f : compactlySupported A X M) {ι : Type*} {s : Finset ι}
     {K : ι → CompactOpens X} {v : ι → M}
     (hK : (s : Set ι).PairwiseDisjoint fun i ↦ (K i : Set X))
@@ -245,7 +258,7 @@ theorem integral_zero_measure (f : compactlySupported A X M) :
   rw [integral_eq_sum _ f hd hv hcov]
   simp
 
-/-- The integral of the indicator `1_K • m` of a compact open set is `μ(K) • m`. -/
+/-- The integral of the indicator $`1_K \cdot m` of a compact open set is $`\mu(K) \cdot m`. -/
 @[simp]
 theorem integral_compactOpenIndicator [T2Space X] (K : CompactOpens X) (m : M) :
     μ.integral ⟨compactOpenIndicator K m, compactOpenIndicator_mem_compactlySupported K m⟩ =
@@ -256,9 +269,9 @@ theorem integral_compactOpenIndicator [T2Space X] (K : CompactOpens X) (m : M) :
       hx (compactOpenIndicator_of_notMem h m)⟩]
   simp
 
-/-- An `A`-linear map on `C_c^∞(X, M)` sending each indicator `1_K • m` of a compact open set to
-`μ(K) • m` sends any expansion `f = ∑ 1_{K_i} • m_i`, possibly overlapping, to
-`∑ μ(K_i) • m_i`. -/
+/-- An {lean}`A`-linear map on $`C_c^{\infty}(X, M)` sending each indicator $`1_K \cdot m` of a
+compact open set to $`\mu(K) \cdot m` sends any expansion $`f = \sum_i 1_{K_i} \cdot m_i`, possibly
+overlapping, to $`\sum_i \mu(K_i) \cdot m_i`. -/
 private theorem apply_eq_sum_smul_of_eq_sum_compactOpenIndicator [T2Space X]
     (L : compactlySupported A X M →ₗ[A] M)
     (hL : ∀ (K : CompactOpens X) (m : M),
@@ -272,8 +285,8 @@ private theorem apply_eq_sum_smul_of_eq_sum_compactOpenIndicator [T2Space X]
   rw [this, map_sum]
   exact Finset.sum_congr rfl fun i _ ↦ hL (K i) (m i)
 
-/-- **Expansions with overlaps.** If `f = ∑ 1_{K_i} • m_i` is a finite sum of indicators of compact
-open sets, possibly overlapping, then `∫ f dμ = ∑ μ(K_i) • m_i`. -/
+/-- *Expansions with overlaps.* If $`f = \sum_i 1_{K_i} \cdot m_i` is a finite sum of indicators of
+compact open sets, possibly overlapping, then $`\int f \, d\mu = \sum_i \mu(K_i) \cdot m_i`. -/
 theorem integral_eq_sum_smul_of_eq_sum_compactOpenIndicator [T2Space X]
     (f : compactlySupported A X M) {ι : Type*} (s : Finset ι) (K : ι → CompactOpens X)
     (m : ι → M) (hf : (f : LocallyConstant X M) = ∑ i ∈ s, compactOpenIndicator (K i) (m i)) :
@@ -281,8 +294,8 @@ theorem integral_eq_sum_smul_of_eq_sum_compactOpenIndicator [T2Space X]
   apply_eq_sum_smul_of_eq_sum_compactOpenIndicator μ μ.integral (integral_compactOpenIndicator μ)
     f s K m hf
 
-/-- **Uniqueness.** An `A`-linear map on `C_c^∞(X, M)` sending each indicator `1_K • m` of a
-compact open set to `μ(K) • m` is the integral against `μ`. -/
+/-- *Uniqueness.* An {lean}`A`-linear map on $`C_c^{\infty}(X, M)` sending each indicator
+$`1_K \cdot m` of a compact open set to $`\mu(K) \cdot m` is the integral against {lean}`μ`. -/
 theorem eq_integral_of_apply_compactOpenIndicator [T2Space X]
     (L : compactlySupported A X M →ₗ[A] M)
     (hL : ∀ (K : CompactOpens X) (m : M),
@@ -293,7 +306,7 @@ theorem eq_integral_of_apply_compactOpenIndicator [T2Space X]
   rw [apply_eq_sum_smul_of_eq_sum_compactOpenIndicator μ L hL f s K id hf,
     integral_eq_sum_smul_of_eq_sum_compactOpenIndicator μ f s K id hf]
 
-/-- **Additivity in the function**: `∫ f d(μ + ν) = ∫ f dμ + ∫ f dν`. -/
+/-- *Additivity in the function*: $`\int f \, d(\mu + \nu) = \int f \, d\mu + \int f \, d\nu`. -/
 @[simp]
 theorem integral_add_measure (ν : CompactOpensAddContent A X) (f : compactlySupported A X M) :
     (μ + ν).integral f = μ.integral f + ν.integral f := by
@@ -303,7 +316,7 @@ theorem integral_add_measure (ν : CompactOpensAddContent A X) (f : compactlySup
     integral_eq_sum ν f hd hv hcov, ← Finset.sum_add_distrib]
   simp only [add_apply, add_smul]
 
-/-- **Integrals against a rescaled function**: `∫ f d(cμ) = c ∫ f dμ`. -/
+/-- *Integrals against a rescaled function*: $`\int f \, d(c\mu) = c \int f \, d\mu`. -/
 @[simp]
 theorem integral_smul_measure (c : A) (f : compactlySupported A X M) :
     (c • μ).integral f = c • μ.integral f := by
@@ -312,8 +325,9 @@ theorem integral_smul_measure (c : A) (f : compactlySupported A X M) :
   rw [integral_eq_sum _ f hd hv hcov, integral_eq_sum μ f hd hv hcov, Finset.smul_sum]
   simp only [smul_apply, smul_assoc]
 
-/-- **Semilinear naturality.** For a ring homomorphism `σ : A →+* B` and a `σ`-semilinear map
-`φ : M → N`, integrating `φ ∘ f` against the `B`-valued function `σ ∘ μ` gives `φ (∫ f dμ)`. -/
+/-- *Semilinear naturality.* For a ring homomorphism {lean}`σ : A →+* B` and a {lean}`σ`-semilinear
+map $`\varphi : M \to N`, integrating $`\varphi \circ f` against the {lean}`B`-valued function
+$`\sigma \circ \mu` gives $`\varphi\left(\int f \, d\mu\right)`. -/
 @[simp]
 theorem integral_comp_commSL {B N : Type*} [CommSemiring B] [AddCommMonoid N] [Module B N]
     (σ : A →+* B) (φ : M →ₛₗ[σ] N) (f : compactlySupported A X M) :
@@ -322,7 +336,7 @@ theorem integral_comp_commSL {B N : Type*} [CommSemiring B] [AddCommMonoid N] [M
     (mem_compactlySupported.1 (compactlySupported.map φ f).property)
     (compactlySupported.map_apply φ f)
 
-/-- **Naturality.** Integration commutes with `A`-linear maps `φ : M → N`. -/
+/-- *Naturality.* Integration commutes with {lean}`A`-linear maps $`\varphi : M \to N`. -/
 @[simp]
 theorem integral_comp_comm {N : Type*} [AddCommMonoid N] [Module A N] (φ : M →ₗ[A] N)
     (f : compactlySupported A X M) :
@@ -331,7 +345,7 @@ theorem integral_comp_comm {N : Type*} [AddCommMonoid N] [Module A N] (φ : M �
     integral_comp_commSL μ (RingHom.id A) φ f
 
 variable (A M) in
-/-- **Integration against a Dirac function is evaluation**: `∫ f dδ_x = f(x)`. -/
+/-- *Integration against a Dirac function is evaluation*: $`\int f \, d\delta_x = f(x)`. -/
 @[simp]
 theorem integral_dirac (x : X) :
     (dirac A x).integral = compactlySupported.evalₗ A M x := by

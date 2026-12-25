@@ -7,49 +7,58 @@ module
 
 public import TauCeti.MeasureTheory.Constructions.Pi.SolvedMeasure
 public import TauCeti.MeasureTheory.Measure.HermitianPlace.Plancherel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier kernels between solved measures at a place
 
-Let `A` be a place (`TauCeti.HermitianPlace`), and let `ρ`, `ρ'` be measures on `A^κ` solved in
-blocks `blk : B → κ` and `blk' : B' → κ` with bounds `M`, `M'` on the boxes of `R`, `R'`
-(`TauCeti.IsSolvedIn`), where `R'` is measurable. Let `inner : ι → κ` be coordinates such that
-`inner`, `blk'` and `blk` together are injective, and let the rows of the matrix `J` at `inner` and
-at `blk'` be those of the identity. Then for a unit `ξ` the kernel `ψ(ξ · v*Jy)` multiplies square
-norms from the box of `R` with `ρ` to the box of `R'` with `ρ'` by at most
+Let $`A` be a place ({name}`TauCeti.HermitianPlace`), and let $`\rho`, $`\rho'` be measures on
+$`A^{\kappa}` solved in blocks $`\operatorname{blk} : B \to \kappa` and
+$`\operatorname{blk}' : B' \to \kappa` with bounds $`M`, $`M'` on the boxes of $`R`, $`R'`
+({name}`TauCeti.IsSolvedIn`), where $`R'` is measurable. Let
+$`\operatorname{inner} : \iota \to \kappa` be coordinates such that {name}`inner`,
+$`\operatorname{blk}'` and $`\operatorname{blk}` together are injective, and let the rows of the
+matrix $`J` at {name}`inner` and at $`\operatorname{blk}'` be those of the identity. Then for a unit
+$`\xi` the kernel $`\psi(\xi \cdot v^* J y)` multiplies square norms from the box of $`R` with
+$`\rho` to the box of $`R'` with $`\rho'` by at most
 
-`vol(R')^(|κ| - |ι| - |B'|) · M' · vol(R)^(|κ| - |ι| - |B|) · M · (c_A / mod ξ)^|ι|`
+$`\operatorname{vol}(R')^{|\kappa| - |\iota| - |B'|} \cdot M' \cdot \operatorname{vol}(R)^{|\kappa| - |\iota| - |B|} \cdot M \cdot (c_A / \operatorname{mod}(\xi))^{|\iota|}`
 
-(`TauCeti.IsSolvedIn.fourierSqNormLe`).
+({forward}`TauCeti.IsSolvedIn.fourierSqNormLe`).
 
-The coordinates of `v` and of `y` fall into three groups (`TauCeti.IsSolvedIn.exists_inner_chart`):
-the inner ones, those of the block, and the remaining outer ones. As the rows of `J` at `inner` and
-at `blk'` are those of the identity and the blocks are disjoint, `v*Jy` is the sum of a term in the
-block of `v` and the outer coordinates of `y`, the product of the inner coordinates, and a term in
-the outer coordinates of `v`. The Cauchy–Schwarz inequality in the outer coordinates of `y`
-(`TauCeti.HermitianPlace.eNorm_integral_sq_le_of_measurePreserving`) leaves the volume of a box;
-then Plancherel's inequality in the inner coordinates and the Cauchy–Schwarz inequality in the
-block of `y` (`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_kernel_sq_le`) bound the
-rest; the block of `v` contributes `M'`, and its outer coordinates the volume of a box.
+The coordinates of $`v` and of $`y` fall into three groups
+({name}`TauCeti.IsSolvedIn.exists_inner_chart`): the inner ones, those of the block, and the
+remaining outer ones. As the rows of $`J` at {name}`inner` and at $`\operatorname{blk}'` are those
+of the identity and the blocks are disjoint, $`v^* J y` is the sum of a term in the block of $`v`
+and the outer coordinates of $`y`, the product of the inner coordinates, and a term in the outer
+coordinates of $`v`. The Cauchy–Schwarz inequality in the outer coordinates of $`y`
+({name}`TauCeti.HermitianPlace.eNorm_integral_sq_le_of_measurePreserving`) leaves the volume of a
+box; then Plancherel's inequality in the inner coordinates and the Cauchy–Schwarz inequality in the
+block of $`y` ({name}`TauCeti.HermitianPlace.lintegral_lintegral_eNorm_integral_kernel_sq_le`) bound
+the rest; the block of $`v` contributes $`M'`, and its outer coordinates the volume of a box.
 
 ## Main results
 
-* `TauCeti.IsSolvedIn.fourierSqNormLe`: the kernel bound between two measures solved in disjoint
-  blocks.
+* {forward}`TauCeti.IsSolvedIn.fourierSqNormLe`: the kernel bound between two measures solved in
+  disjoint blocks.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), folder `grh`,
-file `src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean`:
-`New.Floors.Place.IsSolvedIn.fourierSqNormLe`, with its auxiliary lemmas
-`New.Floors.Place.star_blockChart_dotProduct_mulVec`,
-`New.Floors.Place.setLIntegral_le_of_le_comp_fst` and
-`New.Floors.Place.exists_inl_inl_eq_of_injective`, here private. The changes from grh-lean are:
-the statement is for `TauCeti.HermitianPlace.FourierSqNormLe`, whose measures are in the order
-source, target; the box is `Set.pi`; the rows of `J` at `inner` and `blk'` are given as rows; the
-charts come from `TauCeti.IsSolvedIn.exists_inner_chart`; and the bound over the box of `R'` goes
-through `TauCeti.setLIntegral_pi_le_of_inner_chart`.
+72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), folder grh,
+file [src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean][FourierKernels]: the source's theorem on
+Fourier kernels between solved measures, with its auxiliary lemmas the source's auxiliary lemma on
+the product with a block chart, the source's auxiliary lemma bounding a set integral through the
+first projection and the source's auxiliary lemma on injective sums, here private. The changes from
+grh-lean are: the statement is for {name}`TauCeti.HermitianPlace.FourierSqNormLe`, whose measures
+are in the order source, target; the box is {name}`Set.pi`; the rows of $`J` at {name}`inner` and
+$`\operatorname{blk}'` are given as rows; the charts come from
+{name}`TauCeti.IsSolvedIn.exists_inner_chart`; and the bound over the box of $`R'` goes through
+{name}`TauCeti.setLIntegral_pi_le_of_inner_chart`.
+
+[FourierKernels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean
 -/
 
 public section
@@ -63,23 +72,24 @@ namespace TauCeti
 
 variable {A : Type*} {κ : Type u} {ι B B' : Type*}
 
-/-- The vector with outer coordinates `p.1.1`, inner coordinates `p.1.2` and block coordinates
-`p.2`, joined along `e`. -/
+/-- The vector with outer coordinates {lean}`p.1.1`, inner coordinates {lean}`p.1.2` and block
+coordinates {lean}`p.2`, joined along {lean}`e`. -/
 private def join {η : Type*} (e : (η ⊕ ι) ⊕ B ≃ κ) (p : ((η → A) × (ι → A)) × (B → A)) :
     κ → A :=
   Sum.elim (Sum.elim p.1.1 p.1.2) p.2 ∘ e.symm
 
-/-- The map `join e`, written out as in `TauCeti.IsSolvedIn.exists_inner_chart`. -/
+/-- The map {lean}`join e`, written out as in {name}`TauCeti.IsSolvedIn.exists_inner_chart`. -/
 private theorem join_eq {η : Type*} (e : (η ⊕ ι) ⊕ B ≃ κ) :
     join (A := A) e = fun p ↦ Sum.elim (Sum.elim p.1.1 p.1.2) p.2 ∘ e.symm := by
   funext p
   rw [join]
 
-/-- The product `v*Jy` for `v = join e' p'` and `y = join e p`, two charts with the same inner
-coordinates, when the rows of `J` at the inner coordinates and at the block of `v` are those of the
-identity and `out` locates the block of `v` among the outer coordinates of `y`: it is the product
-of the block of `v` with outer coordinates of `y`, plus that of the inner coordinates, plus a term
-in the outer coordinates of `v`. -/
+/-- The product $`v^* J y` for $`v = \operatorname{join}(e', p')` and
+$`y = \operatorname{join}(e, p)`, two charts with the same inner coordinates, when the rows of
+{lean}`J` at the inner coordinates and at the block of $`v` are those of the identity and
+{lean}`out` locates the block of $`v` among the outer coordinates of $`y`: it is the product of the
+block of $`v` with outer coordinates of $`y`, plus that of the inner coordinates, plus a term in the
+outer coordinates of $`v`. -/
 private theorem star_join_dotProduct_mulVec [NonAssocSemiring A] [Star A] [Fintype κ]
     [DecidableEq κ] [Fintype ι] [Fintype B'] {η η' : Type*} [Fintype η']
     (e : (η ⊕ ι) ⊕ B ≃ κ) (e' : (η' ⊕ ι) ⊕ B' ≃ κ) {J : Matrix κ κ A} {out : B' → η}
@@ -113,7 +123,7 @@ private theorem star_join_dotProduct_mulVec [NonAssocSemiring A] [Star A] [Finty
   abel
 
 /-- If the inner coordinates and the blocks of two charts are together injective, each coordinate
-of the block of `e'` is an outer coordinate of `e`. -/
+of the block of {lean}`e'` is an outer coordinate of {lean}`e`. -/
 private theorem exists_outer_eq {η η' : Type*} (e : (η ⊕ ι) ⊕ B ≃ κ) (e' : (η' ⊕ ι) ⊕ B' ≃ κ)
     (h_inj : Function.Injective
       (Sum.elim (e ∘ Sum.inl ∘ Sum.inr) (Sum.elim (e' ∘ Sum.inr) (e ∘ Sum.inr)))) (i : B') :
@@ -123,11 +133,13 @@ private theorem exists_outer_eq {η η' : Type*} (e : (η ⊕ ι) ⊕ B ≃ κ) 
   · exact absurd (h_inj (a₁ := .inl k) (a₂ := .inr (.inl i)) hk) Sum.inl_ne_inr
   · exact absurd (h_inj (a₁ := .inr (.inr k)) (a₂ := .inr (.inl i)) hk) (by simp)
 
-/-- Let the measure of `A` be σ-finite. Let `ρ'` be the image under `join e'` of `(dy' × dw') ⊗ ζ'`,
-where `ζ'` is an s-finite kernel and `ζ'_q` has mass at most `M'` on the box of a measurable `R'`.
-Let `T` and `H` have values in `ℝ≥0∞`, with `H` measurable. If `T(join e' p') ≤ K · H(p'.1)` for all
-`p'` and `∫ H(y', w') dw' ≤ D` for all `y'`, then the integral of `T` over the box of `R'` is at
-most `K · M' · D · vol(R')^|η'|`. -/
+/-- Let the measure of {lean}`A` be σ-finite. Let {lean}`ρ'` be the image under {lean}`join e'` of
+$`(dy' \times dw') \otimes \zeta'`, where {lean}`ζ'` is an s-finite kernel and $`\zeta'_q` has mass
+at most {lean}`M'` on the box of a measurable {lean}`R'`. Let {lean}`T` and {lean}`H` have values in
+$`\mathbb{R}\ge0\infty`, with {lean}`H` measurable. If
+$`T(\operatorname{join}(e', p')) \le K \cdot H(p'_1)` for all $`p'` and
+$`\int H(y', w')\, dw' \le D` for all $`y'`, then the integral of {lean}`T` over the box of
+{lean}`R'` is at most $`K \cdot M' \cdot D \cdot \operatorname{vol}(R')^{|\eta'|}`. -/
 private theorem setLIntegral_le_of_join [MeasureSpace A] [SigmaFinite (volume : Measure A)]
     [Finite κ] [Fintype ι] {η' : Type*} [Fintype η'] (e' : (η' ⊕ ι) ⊕ B' ≃ κ)
     {ζ' : Kernel ((η' → A) × (ι → A)) (B' → A)} [IsSFiniteKernel ζ'] {ρ' : Measure (κ → A)}
@@ -159,7 +171,8 @@ variable [CommRing A] [StarRing A] [TopologicalSpace A] [IsTopologicalRing A]
 variable [ContinuousStar A] [SecondCountableTopology A] [BorelSpace A]
   [(volume : Measure A).IsAddHaarMeasure] [Fintype κ] [Fintype ι]
 
-/-- The kernel bound between two solved measures, in their charts `join e` and `join e'`. -/
+/-- The kernel bound between two solved measures, in their charts {lean}`join e` and
+{lean}`join e'`. -/
 private theorem fourierSqNormLe_of_join [DecidableEq κ] {η η' : Type*}
     [Fintype η] [Fintype η'] {e : (η ⊕ ι) ⊕ B ≃ κ} {e' : (η' ⊕ ι) ⊕ B' ≃ κ}
     {ζ : Kernel ((η → A) × (ι → A)) (B → A)} {ζ' : Kernel ((η' → A) × (ι → A)) (B' → A)}
@@ -211,12 +224,15 @@ private theorem fourierSqNormLe_of_join [DecidableEq κ] {η η' : Type*}
   · simp only [volume_pi_pi, Finset.prod_const, Finset.card_univ]
     ring
 
-/-- **Fourier kernels between solved measures.** Let `ρ` be solved in the block `blk` with bound
-`M` on the box of `R`, and `ρ'` in the block `blk'` with bound `M'` on the box of a measurable
-`R'`. Let `inner : ι → κ` be such that `inner`, `blk'` and `blk` together are injective, and let the
-rows of `J` at `inner` and at `blk'` be those of the identity. Then for a unit `ξ` the kernel
-`ψ(ξ · v*Jy)` multiplies square norms from the box of `R` with `ρ` to the box of `R'` with `ρ'` by
-at most `vol(R')^(|κ| - |ι| - |B'|) · M' · vol(R)^(|κ| - |ι| - |B|) · M · (c_A / mod ξ)^|ι|`. -/
+/-- *Fourier kernels between solved measures.* Let {lean}`ρ` be solved in the block {lean}`blk` with
+bound {lean}`M` on the box of {lean}`R`, and {lean}`ρ'` in the block {lean}`blk'` with bound
+{lean}`M'` on the box of a measurable {lean}`R'`. Let {lean}`inner : ι → κ` be such that
+{name}`inner`, {lean}`blk'` and {lean}`blk` together are injective, and let the rows of {lean}`J` at
+{name}`inner` and at {lean}`blk'` be those of the identity. Then for a unit {lean}`ξ` the kernel
+$`\psi(\xi \cdot v^* J y)` multiplies square norms from the box of {lean}`R` with {lean}`ρ` to the
+box of {lean}`R'` with {lean}`ρ'` by at most
+$`\operatorname{vol}(R')^{|\kappa| - |\iota| - |B'|} \cdot M' \cdot \operatorname{vol}(R)^{|\kappa| - |\iota| - |B|} \cdot M \cdot (c_A / \operatorname{mod}(\xi))^{|\iota|}`.
+-/
 theorem IsSolvedIn.fourierSqNormLe [DecidableEq κ] [Fintype B] [Fintype B'] {blk : B → κ}
     {blk' : B' → κ} {inner : ι → κ} {ρ ρ' : Measure (κ → A)} {R R' : Set A} {M M' : ℝ≥0∞}
     (h : IsSolvedIn blk ρ R M) (h' : IsSolvedIn blk' ρ' R' M') (hR' : MeasurableSet R')

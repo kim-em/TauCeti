@@ -9,38 +9,42 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.MeasureTheory.Integral.RieszThorin.Bochner
 import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.Lp.Complexify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Riesz–Thorin theorem for real operators on `ℝⁿ`-valued Lebesgue spaces
+# The Riesz–Thorin theorem for real operators on $`\mathbb{R}^n`-valued Lebesgue spaces
 
-Let `S₀ : L²(μ; ℝⁿ) → L²(ν; ℝᵐ)` and `S₁ : Lʳ(μ; ℝⁿ) → Lˢ(ν; ℝᵐ)` be bounded real-linear
-operators that agree on common elements, with norms at most `M₀` and `M₁`. For `0 < θ < 1` put
+Let $`S_0 : L^2(\mu; \mathbb{R}^n) \to L^2(\nu; \mathbb{R}^m)` and
+$`S_1 : L^r(\mu; \mathbb{R}^n) \to L^s(\nu; \mathbb{R}^m)` be bounded real-linear operators that
+agree on common elements, with norms at most $`M_0` and $`M_1`. For $`0 < \theta < 1` put
 
-`1 / p = (1 - θ) / 2 + θ / r` and `1 / q = (1 - θ) / 2 + θ / s`,
+$`1 / p = (1 - \theta) / 2 + \theta / r` and $`1 / q = (1 - \theta) / 2 + \theta / s`,
 
 which are finite exponents.
 
-This file proves that `‖S₀ f‖_q ≤ M₀ ^ (1 - θ) (2 M₁) ^ θ ‖f‖_p` for every `f ∈ L² ∩ Lᵖ`
-(`TauCeti.eLpNorm_apply_le_rpow_mul_two_mul_rpow_mul_eLpNorm`).
+This file proves that $`\|S_0 f\|_q \le M_0^{1 - \theta} (2 M_1)^{\theta} \|f\|_p` for every
+$`f \in L^2 \cap L^p` ({forward}`TauCeti.eLpNorm_apply_le_rpow_mul_two_mul_rpow_mul_eLpNorm`).
 
-The Riesz–Thorin theorem (`ContinuousLinearMap.rieszThorin`) is a statement about complex
-scalars; for real operators it holds in general only up to a factor `2`. The factor appears here
-only at the endpoint `(r, s)`, raised to the power `θ`: at the endpoint `(2, 2)` the passage to
-complex scalars loses nothing. So the constant tends to `M₀` as `θ → 0`, which is what perturbation
-arguments around a Hilbert space estimate need, such as Meyers' estimate for elliptic equations
-with exponents near `2`.
+The Riesz–Thorin theorem ({name}`ContinuousLinearMap.rieszThorin`) is a statement about complex
+scalars; for real operators it holds in general only up to a factor $`2`. The factor appears here
+only at the endpoint $`(r, s)`, raised to the power $`\theta`: at the endpoint $`(2, 2)` the passage
+to complex scalars loses nothing. So the constant tends to $`M_0` as $`\theta \to 0`, which is what
+perturbation arguments around a Hilbert space estimate need, such as Meyers' estimate for elliptic
+equations with exponents near $`2`.
 
 ## The argument
 
-A real operator `S` on `ℝⁿ`-valued functions extends to the complex-linear operator
-`S_ℂ (f + i g) = S f + i S g` on `ℂⁿ`-valued functions (`ContinuousLinearMap.complexifyLp`). The
-extension has norm at most `2 ‖S‖` on every Lebesgue space, and at most `‖S‖` on `L²`. The complex
-Riesz–Thorin theorem interpolates the two extensions, and on real functions the interpolated
-operator is `S₀`.
+A real operator $`S` on $`\mathbb{R}^n`-valued functions extends to the complex-linear operator
+$`S_{\mathbb{C}}(f + i g) = S(f) + i S(g)` on $`\mathbb{C}^n`-valued functions
+({name}`ContinuousLinearMap.complexifyLp`). The extension has norm at most $`2 \|S\|` on every
+Lebesgue space, and at most $`\|S\|` on $`L^2`. The complex Riesz–Thorin theorem interpolates the
+two extensions, and on real functions the interpolated operator is $`S_0`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 249, Springer,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 249, Springer,
   2014, Theorem 1.3.4 and the remarks following its proof on real scalars.
 -/
 
@@ -60,15 +64,18 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : Measure α}
   {ν : Measure β} {r s p q : ℝ≥0∞} [Fact (1 ≤ r)] [Fact (1 ≤ s)]
 
-/-- **The Riesz–Thorin theorem for real operators with an `L²` endpoint.** Let
-`S₀ : L²(μ; ℝⁿ) → L²(ν; ℝᵐ)` and `S₁ : Lʳ(μ; ℝⁿ) → Lˢ(ν; ℝᵐ)` be bounded real-linear operators
-with `‖S₀‖ ≤ M₀` and `‖S₁‖ ≤ M₁` that agree almost everywhere on functions agreeing almost
-everywhere. For `0 < θ < 1`, `1 / p = (1 - θ) / 2 + θ / r` and `1 / q = (1 - θ) / 2 + θ / s`,
-every `f ∈ L²(μ; ℝⁿ) ∩ Lᵖ(μ; ℝⁿ)` satisfies
+/-- *The Riesz–Thorin theorem for real operators with an $`L^2` endpoint.* Let
+$`S_0 : L^2(\mu; \mathbb{R}^n) \to L^2(\nu; \mathbb{R}^m)` and
+$`S_1 : L^r(\mu; \mathbb{R}^n) \to L^s(\nu; \mathbb{R}^m)` be bounded real-linear operators with
+$`\|S_0\| \le M_0` and $`\|S_1\| \le M_1` that agree almost everywhere on functions agreeing almost
+everywhere. For $`0 < \theta < 1`, $`1 / p = (1 - \theta) / 2 + \theta / r` and
+$`1 / q = (1 - \theta) / 2 + \theta / s`, every
+$`f \in L^2(\mu; \mathbb{R}^n) \cap L^p(\mu; \mathbb{R}^n)` satisfies
 
-`‖S₀ f‖_q ≤ M₀ ^ (1 - θ) (2 M₁) ^ θ ‖f‖_p`.
+$`\|S_0 f\|_q \le M_0^{1 - \theta} (2 M_1)^{\theta} \|f\|_p`.
 
-The factor `2` is the price of real scalars at the endpoint `(r, s)`; there is none at `(2, 2)`. -/
+The factor $`2` is the price of real scalars at the endpoint $`(r, s)`; there is none at $`(2, 2)`.
+-/
 theorem eLpNorm_apply_le_rpow_mul_two_mul_rpow_mul_eLpNorm
     (S₀ : Lp (EuclideanSpace ℝ ι) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ κ) 2 ν)
     (S₁ : Lp (EuclideanSpace ℝ ι) r μ →L[ℝ] Lp (EuclideanSpace ℝ κ) s ν)

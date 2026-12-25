@@ -37,8 +37,8 @@ step while preserving the oscillatory form {forward_lean}`TauCeti.HasOscillatory
   $`R \mapsto \int_x^R \operatorname{iteratedTailIntegral}(f, n)(t)\, dt` converges to
   $`\operatorname{iteratedTailIntegral}(f, n + 1)(x)` as $`R \to \infty`
   ({forward}`TauCeti.HasOscillatoryDecay.tendsto_intervalIntegral_iteratedTailIntegral`). When
-  `LocallyIntegrableOn (iteratedTailIntegral f n) (Ici x)` holds, this represents a genuine
-  convergent improper integral; where local integrability of
+  {forward_lean (ns := TauCeti)}`MeasureTheory.LocallyIntegrableOn (iteratedTailIntegral f n) (Set.Ici x)`
+  holds, this represents a genuine convergent improper integral; where local integrability of
   {forward_lean (ns := TauCeti.HasOscillatoryDecay)}`iteratedTailIntegral f n` on $`[x, \infty)`
   fails, truncated integrals vanish for large $`R` by Mathlib's
   {name}`intervalIntegral.integral_undef` convention (and positive-order iterates collapse to $`0`
@@ -276,9 +276,9 @@ private theorem tendsto_and_hasOscillatoryDecay_step {c p α₀ a : ℝ} {f : �
   exact ⟨(hB 0).1, HasOscillatoryDecay.of_forall fun B ↦ (hB B).2⟩
 
 /-- Single-step convergence (for every basepoint $`x : \mathbb{R}`, genuinely when
-`LocallyIntegrableOn f (Ici x)` holds and vacuously to $`0` by
-{name}`intervalIntegral.integral_undef` otherwise) and {name}`HasOscillatoryDecay` preservation
-($`0 < p`, $`0 < \alpha_0 + p - 1`). -/
+{forward_lean (ns := TauCeti)}`MeasureTheory.LocallyIntegrableOn f (Set.Ici x)` holds and vacuously
+to $`0` by {name}`intervalIntegral.integral_undef` otherwise) and {name}`HasOscillatoryDecay`
+preservation ($`0 < p`, $`0 < \alpha_0 + p - 1`). -/
 private theorem tendsto_and_hasOscillatoryDecay_one {c p α₀ : ℝ} {f : ℝ → ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hα : 0 < α₀ + p - 1) (hf : HasOscillatoryDecay c p α₀ f) :
     (∀ x : ℝ, Tendsto (fun R : ℝ ↦ ∫ t in x..R, f t) atTop
@@ -324,7 +324,8 @@ theorem iteratedTailIntegral_one {c p α₀ : ℝ} {f : ℝ → ℝ}
 {lean}`HasOscillatoryDecay c p α₀ f` ($`c \ne 0`, $`0 < p`, $`0 < \alpha_0 + p - 1`). For every
 $`x : \mathbb{R}`, {lean}`fun R ↦ ∫ t in x..R, f t` tends to
 $`\operatorname{iteratedTailIntegral}(f, 1)(x)` as $`R \to \infty`. This represents a genuine
-convergent improper integral whenever `LocallyIntegrableOn f (Ici x)` holds; where local
+convergent improper integral whenever
+{forward_lean (ns := TauCeti)}`MeasureTheory.LocallyIntegrableOn f (Set.Ici x)` holds; where local
 integrability on $`[x, \infty)` fails, truncated integrals vanish for large $`R` by Mathlib's
 {name}`intervalIntegral.integral_undef` convention and the limit holds vacuously with value $`0`. -/
 theorem tendsto_intervalIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
@@ -366,7 +367,8 @@ theorem iteratedTailIntegral {c p α₀ : ℝ} {f : ℝ → ℝ}
 $`n : \mathbb{N}` and $`x : \mathbb{R}`,
 $`R \mapsto \int_x^R \operatorname{iteratedTailIntegral}(f, n)(t)\, dt` tends to
 $`\operatorname{iteratedTailIntegral}(f, n + 1)(x)` as $`R \to \infty`. This represents a genuine
-convergent improper integral whenever `LocallyIntegrableOn (iteratedTailIntegral f n) (Ici x)`
+convergent improper integral whenever
+{forward_lean (ns := TauCeti)}`MeasureTheory.LocallyIntegrableOn (iteratedTailIntegral f n) (Set.Ici x)`
 holds; where local integrability of {forward_lean}`iteratedTailIntegral f n` on $`[x, \infty)`
 fails, truncated integrals vanish for large $`R` by Mathlib's
 {name}`intervalIntegral.integral_undef` convention and the limit holds vacuously with value $`0`. -/

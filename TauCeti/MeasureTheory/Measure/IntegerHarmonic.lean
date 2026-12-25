@@ -9,16 +9,18 @@ public import TauCeti.Analysis.SpecificLimits.HarmonicSequence
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
 # Finite harmonic measures on the integers
 
-A finite measure on `ℤ` cannot be the average of its translates by `1` and `-1`
+A finite measure on $`\mathbb{Z}` cannot be the average of its translates by $`1` and $`-1`
 unless it is zero. Indeed, its singleton masses satisfy the discrete midpoint
 identity, while their restrictions to every rightward ray tend to zero by
 summability. This is the obstruction to an invariant probability for symmetric
 nearest-neighbor random walk on the integers.
 
-See J. R. Norris, *Markov Chains* (1997), §1.6, for the symmetric-walk example.
+See J. R. Norris, _Markov Chains_ (1997), §1.6, for the symmetric-walk example.
 -/
 
 public section
@@ -28,8 +30,8 @@ open scoped ENNReal Topology
 
 namespace MeasureTheory.Measure
 
-/-- The only finite measure on `ℤ` equal to the average of its two unit translates is zero.
-Finiteness is essential: counting measure satisfies the same balance identity. -/
+/-- The only finite measure on $`\mathbb{Z}` equal to the average of its two unit translates is
+zero. Finiteness is essential: counting measure satisfies the same balance identity. -/
 theorem eq_zero_of_eq_average_int_translates (μ : Measure ℤ) [IsFiniteMeasure μ]
     (hμ : μ = (2 : ℝ≥0∞)⁻¹ • μ.map (fun z => z + 1) +
       (2 : ℝ≥0∞)⁻¹ • μ.map (fun z => z - 1)) : μ = 0 := by

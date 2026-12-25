@@ -7,15 +7,18 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds from integrals over sets of finite measure
 
-On a σ-finite measure space, bounds on integrals over all sets of finite measure give pointwise
-and `L¹` bounds. If `|∫_s f| ≤ M μ(s)` for every set `s` of finite measure, then `|f| ≤ M` almost
-everywhere (`TauCeti.ae_norm_le_of_abs_setIntegral_le`). If `∫_s |f| ≤ A` for every such `s`,
-then `f` is integrable (`TauCeti.integrable_of_setIntegral_norm_le`) with `∫ |f| ≤ A`
-(`TauCeti.integral_norm_le_of_setIntegral_norm_le`).
+On a σ-finite measure space, bounds on integrals over all sets of finite measure give pointwise and
+$`L^1` bounds. If $`|\int_s f| \le M \mu(s)` for every set $`s` of finite measure, then $`|f| \le M`
+almost everywhere ({forward}`TauCeti.ae_norm_le_of_abs_setIntegral_le`). If $`\int_s |f| \le A` for
+every such $`s`, then $`f` is integrable ({forward}`TauCeti.integrable_of_setIntegral_norm_le`) with
+$`\int |f| \le A` ({forward}`TauCeti.integral_norm_le_of_setIntegral_norm_le`).
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} [SigmaFinite μ]
 
-/-- A function whose integral over every set `s` of finite measure is at most `M μ(s)` in
-absolute value is bounded by `M` almost everywhere. -/
+/-- A function whose integral over every set $`s` of finite measure is at most $`M \mu(s)` in
+absolute value is bounded by {lean}`M` almost everywhere. -/
 theorem ae_norm_le_of_abs_setIntegral_le {f : α → ℝ} {M : ℝ}
     (hfs : ∀ s : Set α, μ s < ∞ → IntegrableOn f s μ)
     (hset : ∀ s, MeasurableSet s → μ s < ∞ → |∫ x in s, f x ∂μ| ≤ M * μ.real s) :
@@ -52,8 +55,8 @@ theorem ae_norm_le_of_abs_setIntegral_le {f : α → ℝ} {M : ℝ}
   constructor <;> linarith
 
 omit [SigmaFinite μ] in
-/-- The real bound `∫_s ‖f‖ ≤ A` on a set of finite measure, as a bound on the lower integral
-of `‖f‖ₑ`. -/
+/-- The real bound $`\int_s \|f\| \le A` on a set of finite measure, as a bound on the lower
+integral of {lean}`fun x => ‖f x‖ₑ`. -/
 private theorem setLIntegral_enorm_le_ofReal {f : α → ℝ} {A : ℝ}
     (hfs : ∀ s : Set α, μ s < ∞ → IntegrableOn f s μ)
     (hL : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, ‖f x‖ ∂μ ≤ A) (s : Set α)
@@ -61,15 +64,15 @@ private theorem setLIntegral_enorm_le_ofReal {f : α → ℝ} {A : ℝ}
   rw [← ofReal_integral_norm_eq_lintegral_eNorm (hfs s hμs.lt_top)]
   exact ENNReal.ofReal_le_ofReal (hL s hs hμs.lt_top)
 
-/-- A function whose integral of `‖f‖` over every set of finite measure is at most `A` is
+/-- A function whose integral of $`\|f\|` over every set of finite measure is at most {lean}`A` is
 integrable. -/
 theorem integrable_of_setIntegral_norm_le {f : α → ℝ} {A : ℝ} (hsm : AEStronglyMeasurable f μ)
     (hfs : ∀ s : Set α, μ s < ∞ → IntegrableOn f s μ)
     (hL : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, ‖f x‖ ∂μ ≤ A) : Integrable f μ :=
   integrable_of_forall_fin_meas_le _ ENNReal.ofReal_lt_top hsm (setLIntegral_enorm_le_ofReal hfs hL)
 
-/-- If the integral of `‖f‖` over every set of finite measure is at most `A`, then so is the
-integral of `‖f‖` over the whole space. -/
+/-- If the integral of $`\|f\|` over every set of finite measure is at most {lean}`A`, then so is
+the integral of $`\|f\|` over the whole space. -/
 theorem integral_norm_le_of_setIntegral_norm_le {f : α → ℝ} {A : ℝ}
     (hsm : AEStronglyMeasurable f μ) (hfs : ∀ s : Set α, μ s < ∞ → IntegrableOn f s μ)
     (hL : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, ‖f x‖ ∂μ ≤ A) : ∫ x, ‖f x‖ ∂μ ≤ A := by

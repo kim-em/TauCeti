@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Measure.IntegerValued.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of a finite configuration of points
 
-A configuration `(n, x)` of `n` points of a measurable space `X`, given as a tuple
-`x : Fin n → X`, has the measure `∑_{i < n} δ_{x i}`, `TauCeti.configurationMeasure ⟨n, x⟩`.
-A point repeated in the tuple keeps its multiplicity: `configurationMeasure ⟨2, ![a, a]⟩` is
-`2 δ_a`. On a measurable set `A` the mass is the number of indices `i` with `x i ∈ A`; in
-particular every value is a natural number and the total mass is `n`. The measure does not
-change when the tuple is reindexed by a bijection.
+A configuration $`(n, x)` of $`n` points of a measurable space $`X`, given as a tuple
+{forward_lean (ns := TauCeti)}`(x : Fin n → X)`, has the measure $`\sum_{i < n} \delta_{x i}`,
+{forward}`TauCeti.configurationMeasure` applied to $`(n, x)`. A point repeated in the tuple keeps
+its multiplicity: the measure {forward}`TauCeti.configurationMeasure` of the configuration
+$`(2, (a, a))` is $`2 \delta_a`. On a measurable set $`A` the mass is the number of indices $`i`
+with $`x i \in A`; in particular every value is a natural number and the total mass is $`n`. The
+measure does not change when the tuple is reindexed by a bijection.
 
 ## Main definitions
 
-* `TauCeti.configurationMeasure`: the measure `∑_{i < n} δ_{x i}` of a configuration `(n, x)`.
+* {forward}`TauCeti.configurationMeasure`: the measure $`\sum_{i < n} \delta_{x i}` of a
+  configuration $`(n, x)`.
 
 ## Main statements
 
-* `TauCeti.configurationMeasure_apply`: on a measurable set the mass is the number of entries of
-  the tuple in the set.
-* `TauCeti.configurationMeasure_univ`: the total mass is the number of points.
-* `TauCeti.isIntegerValued_configurationMeasure`: the measure is integer-valued.
-* `TauCeti.configurationMeasure_comp_equiv`: reindexing the tuple by a bijection does not change
-  the measure.
-* `TauCeti.configurationMeasure_apply_singleton`: for measurable singletons, the mass of `{a}` is
-  the number of indices `i` with `x i = a`.
+* {forward}`TauCeti.configurationMeasure_apply`: on a measurable set the mass is the number of
+  entries of the tuple in the set.
+* {forward}`TauCeti.configurationMeasure_univ`: the total mass is the number of points.
+* {forward}`TauCeti.isIntegerValued_configurationMeasure`: the measure is integer-valued.
+* {forward}`TauCeti.configurationMeasure_comp_equiv`: reindexing the tuple by a bijection does not
+  change the measure.
+* {forward}`TauCeti.configurationMeasure_apply_singleton`: for measurable singletons, the mass of
+  $`\{a\}` is the number of indices $`i` with $`x(i) = a`.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, (4.4), p. 28.
-* Olav Kallenberg, *Random Measures, Theory and Applications*, Springer, 2017, Lemma 1.12, p. 27.
+* Olav Kallenberg, _Random Measures, Theory and Applications_, Springer, 2017, Lemma 1.12, p. 27.
 -/
 
 public section
@@ -50,8 +55,8 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The measure `∑_{i < n} δ_{x i}` of a configuration `(n, x)` of `n` points of a measurable
-space, keeping a repeated point with its multiplicity. -/
+/-- The measure $`\sum_{i < n} \delta_{x i}` of a configuration $`(n, x)` of $`n` points of a
+measurable space, keeping a repeated point with its multiplicity. -/
 def configurationMeasure (p : Σ n : ℕ, Fin n → X) : Measure X :=
   ∑ i, Measure.dirac (p.2 i)
 
@@ -64,14 +69,14 @@ theorem configurationMeasure_def (p : Σ n : ℕ, Fin n → X) :
 theorem configurationMeasure_zero (x : Fin 0 → X) : configurationMeasure ⟨0, x⟩ = 0 := by
   simp [configurationMeasure_def]
 
-/-- Adding a point `a` in front of a configuration adds `δ_a` to its measure. -/
+/-- Adding a point {lean}`a` in front of a configuration adds $`\delta_a` to its measure. -/
 theorem configurationMeasure_cons {n : ℕ} (a : X) (x : Fin n → X) :
     configurationMeasure ⟨n + 1, Fin.cons a x⟩ =
       Measure.dirac a + configurationMeasure ⟨n, x⟩ := by
   simp [configurationMeasure_def, Fin.sum_univ_succ]
 
-/-- On a measurable set `A`, the measure of a configuration `(n, x)` is the number of indices
-`i` with `x i ∈ A`. -/
+/-- On a measurable set {lean}`A`, the measure of a configuration $`(n, x)` is the number of indices
+$`i` with $`x i \in A`. -/
 theorem configurationMeasure_apply {n : ℕ} (x : Fin n → X) {A : Set X} (hA : MeasurableSet A)
     [DecidablePred (· ∈ A)] :
     configurationMeasure ⟨n, x⟩ A = (Finset.univ.filter fun i ↦ x i ∈ A).card := by
@@ -99,8 +104,8 @@ theorem configurationMeasure_comp_equiv {m n : ℕ} (x : Fin n → X) (e : Fin m
     configurationMeasure ⟨m, x ∘ e⟩ = configurationMeasure ⟨n, x⟩ := by
   simpa [configurationMeasure_def] using e.sum_comp fun i ↦ Measure.dirac (x i)
 
-/-- For measurable singletons, the measure of a configuration `(n, x)` at a point `a` is the
-number of indices `i` with `x i = a`. -/
+/-- For measurable singletons, the measure of a configuration $`(n, x)` at a point {lean}`a` is the
+number of indices $`i` with $`x(i) = a`. -/
 theorem configurationMeasure_apply_singleton [MeasurableSingletonClass X] [DecidableEq X]
     {n : ℕ} (x : Fin n → X) (a : X) :
     configurationMeasure ⟨n, x⟩ {a} = (Finset.univ.filter fun i ↦ x i = a).card := by

@@ -10,31 +10,36 @@ public import Mathlib.MeasureTheory.Measure.Count
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import TauCeti.MeasureTheory.Measure.Sub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-valued measures
 
-`Measure.IsIntegerValued` says that every measurable set of finite mass has natural-number
-mass. Equivalently, measurable sets have mass in `ℕ ∪ {∞}`: this is the extended
-integer-valued condition of Kallenberg. It implies neither s-finiteness nor a representation
-as a countable sum of Dirac measures. In general it is weaker than the counting measures of
-Last–Penrose, Definition 2.1, which are countable sums of finite integer-valued measures.
-Neither local finiteness nor simplicity is part of this predicate.
+{forward (full := MeasureTheory.Measure.IsIntegerValued)}`Measure.IsIntegerValued` says that every
+measurable set of finite mass has natural-number mass. Equivalently, measurable sets have mass in
+$`\mathbb{N} \cup \{\infty\}`: this is the extended integer-valued condition of Kallenberg. It
+implies neither s-finiteness nor a representation as a countable sum of Dirac measures. In general
+it is weaker than the counting measures of Last–Penrose, Definition 2.1, which are countable sums of
+finite integer-valued measures. Neither local finiteness nor simplicity is part of this predicate.
 
-Integer-valued measures are closed under mapping, restriction and
-superposition. In particular, `IsIntegerValued.sum` applies to sums of Dirac occurrences,
-without requiring distinct locations or nonexplosion. Repeated locations retain their
-multiplicity. With measurable singletons, removing one Dirac occurrence also preserves
+Integer-valued measures are closed under mapping, restriction and superposition. In particular,
+{forward (full := MeasureTheory.Measure.IsIntegerValued.sum)}`IsIntegerValued.sum` applies to sums
+of Dirac occurrences, without requiring distinct locations or nonexplosion. Repeated locations
+retain their multiplicity. With measurable singletons, removing one Dirac occurrence also preserves
 integrality. Local finiteness can subsequently be checked separately on compact sets.
 
-The characterization `isIntegerValued_smul_dirac_iff` distinguishes an occurrence with natural
-multiplicity from an atom of fractional mass, and also records the allowed infinite-mass case.
+The characterization
+{forward (full := MeasureTheory.Measure.isIntegerValued_smul_dirac_iff)}`isIntegerValued_smul_dirac_iff`
+distinguishes an occurrence with natural multiplicity from an atom of fractional mass, and also
+records the allowed infinite-mass case.
 
 ## References
 
-* Olav Kallenberg, *Random Measures, Theory and Applications*, Springer, 2017
+* Olav Kallenberg, _Random Measures, Theory and Applications_, Springer, 2017
   (extended integer-valued measures).
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 2 (the stronger counting-measure notion motivating point processes).
 -/
 
@@ -239,8 +244,8 @@ theorem isIntegerValued_of_restrict {s : ℕ → Set X}
   exact ⟨n, by simpa only [restrict_apply_univ] using hn⟩
 
 /-- A measure on a second-countable ordered Borel space is integer-valued if its mass on every
-initial interval `Set.Iic a` is a natural number. No finite-total-mass or nonempty assumption is
-needed. -/
+initial interval $`\operatorname{Iic}(a)` is a natural number. No finite-total-mass or nonempty
+assumption is needed. -/
 theorem isIntegerValued_of_Iic {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α]
     {μ : Measure α} (hμ : ∀ a, ∃ n : ℕ, μ (Set.Iic a) = n) : μ.IsIntegerValued := by

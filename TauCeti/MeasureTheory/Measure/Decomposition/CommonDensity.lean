@@ -10,30 +10,35 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities against a common measure, and normalizing a density
 
-Let `λ` be a measure and let `ν₁ i`, `ν₂ i` be finitely many pairs of measures on a σ-compact
-topological space, all finite on compact sets. The sum `ρ = λ + ∑ i, (ν₁ i + ν₂ i)` is finite on
-compact sets and dominates all of them, so each signed difference `ν₁ i - ν₂ i` has a real density
-`dν₁ i/dρ - dν₂ i/dρ` with respect to `ρ`, integrable on compact sets
-(`MeasureTheory.Measure.exists_common_density_sub`).
+Let $`\lambda` be a measure and let $`\nu_1 i`, $`\nu_2 i` be finitely many pairs of measures on a
+σ-compact topological space, all finite on compact sets. The sum
+$`\rho = \lambda + \sum_i (\nu_1 i + \nu_2 i)` is finite on compact sets and dominates all of them,
+so each signed difference $`\nu_1 i - \nu_2 i` has a real density $`d\nu_1 i/d\rho - d\nu_2 i/d\rho`
+with respect to $`\rho`, integrable on compact sets
+({forward}`MeasureTheory.Measure.exists_common_density_sub`).
 
 This is how a vector-valued functional, given componentwise as differences of measures, is
-represented by a single vector-valued density against one measure `ρ` which also dominates a
-prescribed variation measure `λ`. Its pointwise norm is then compared with the density of `λ`
-with respect to `ρ`, as in a polar decomposition.
+represented by a single vector-valued density against one measure $`\rho` which also dominates a
+prescribed variation measure $`\lambda`. Its pointwise norm is then compared with the density of
+$`\lambda` with respect to $`\rho`, as in a polar decomposition.
 
 The file also contains the normalization step of a polar decomposition
-(`MeasureTheory.Measure.exists_norm_le_one_toReal_rnDeriv_smul_eq`): a measurable field `g`
-dominated by the density `dλ/dρ` of `λ` with respect to `ρ` agrees `ρ`-almost everywhere with
-`(dλ/dρ).toReal • σ`, where `σ` is a measurable field of norm at most one everywhere.
-This `σ` is the unit field of the polar decomposition.
+({forward}`MeasureTheory.Measure.exists_norm_le_one_toReal_rnDeriv_smul_eq`): a measurable field
+$`g` dominated by the density $`d\lambda/d\rho` of $`\lambda` with respect to $`\rho` agrees
+$`\rho`-almost everywhere with $`\operatorname{toReal}(d\lambda/d\rho) \cdot \sigma`, where
+$`\sigma` is a measurable field of norm at most one everywhere. This $`\sigma` is the unit field of
+the polar decomposition.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8 (the Riesz representation theorem for vector-valued functionals).
 -/
 
@@ -41,11 +46,12 @@ public section
 
 namespace MeasureTheory.Measure
 
-/-- **Common densities.** For a measure `λ` and finitely many pairs of measures `ν₁ i`, `ν₂ i`, all
-finite on compact sets of a σ-compact space, there is a measure `ρ`, finite on compact sets and
-dominating `λ`, with respect to which each signed difference `ν₁ i - ν₂ i` has a measurable density
-`f i`, integrable on compact sets: `∫ ψ dν₁ i - ∫ ψ dν₂ i = ∫ f i ψ dρ` for every `ψ` integrable
-for `ν₁ i` and `ν₂ i`. -/
+/-- *Common densities.* For a measure $`\lambda` and finitely many pairs of measures $`\nu_1 i`,
+$`\nu_2 i`, all finite on compact sets of a σ-compact space, there is a measure $`\rho`, finite on
+compact sets and dominating $`\lambda`, with respect to which each signed difference
+$`\nu_1 i - \nu_2 i` has a measurable density $`f i`, integrable on compact sets:
+$`\int \psi \, d\nu_1 i - \int \psi \, d\nu_2 i = \int f i \, \psi \, d\rho` for every $`\psi`
+integrable for $`\nu_1 i` and $`\nu_2 i`. -/
 theorem exists_common_density_sub {X ι : Type*} [TopologicalSpace X] [SigmaCompactSpace X]
     [MeasurableSpace X] [Finite ι] (lam : Measure X) [IsFiniteMeasureOnCompacts lam]
     (ν₁ ν₂ : ι → Measure X)
@@ -83,10 +89,11 @@ theorem exists_common_density_sub {X ι : Type*} [TopologicalSpace X] [SigmaComp
   rw [integral_sub h₁' h₂', integral_toReal_rnDeriv_mul (hac (Or.inl rfl)),
     integral_toReal_rnDeriv_mul (hac (Or.inr rfl))]
 
-/-- **Normalizing a density.** If a measurable field `g` has pointwise norm at most the density
-`dλ/dρ` of a measure `λ` with respect to `ρ` (up to a `ρ`-null set), then `g` agrees
-`ρ`-almost everywhere with `(dλ/dρ).toReal • σ` for a measurable field `σ` of norm at most one
-everywhere. -/
+/-- *Normalizing a density.* If a measurable field {lean}`g` has pointwise norm at most the density
+$`d\lambda/d\rho` of a measure $`\lambda` with respect to {lean}`ρ` (up to a {lean}`ρ`-null set),
+then {lean}`g` agrees {lean}`ρ`-almost everywhere with
+$`\operatorname{toReal}(d\lambda/d\rho) \cdot \sigma` for a measurable field $`\sigma` of norm at
+most one everywhere. -/
 theorem exists_norm_le_one_toReal_rnDeriv_smul_eq {X E : Type*} [MeasurableSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     {lam ρ : Measure X} [SigmaFinite lam]

@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier moments of a real measure wrapped onto the circle
 
-For a real measure `μ` wrapped onto `AddCircle T` and translated by `m`, the integer Fourier
-moments are `fourier n m` times the characteristic function of `μ` at the frequency
-`2 * π * n / T` (`integral_fourier_map_add_coe`). This computes the Fourier moments of the
-wrapped laws, such as the wrapped Cauchy and wrapped normal laws, from the characteristic
-function of the underlying real law.
+For a real measure $`\mu` wrapped onto {forward_lean}`AddCircle (T : ℝ)` and translated by $`m`,
+the integer Fourier moments are {forward_lean}`fourier n m` times the characteristic function of
+$`\mu` at the frequency $`2 \cdot \pi \cdot n / T`
+({forward (full := MeasureTheory.integral_fourier_map_add_coe)}`integral_fourier_map_add_coe`). This
+computes the Fourier moments of the wrapped laws, such as the wrapped Cauchy and wrapped normal
+laws, from the characteristic function of the underlying real law.
 -/
 
 public section
@@ -26,9 +30,9 @@ open Real
 
 namespace MeasureTheory
 
-/-- The integer Fourier moments of a real measure `μ`, read modulo `T` and translated by `m`, are
-the character `fourier n m` of the location `m` times the characteristic function of `μ` at the
-frequency `2 * π * n / T`. -/
+/-- The integer Fourier moments of a real measure {lean}`μ`, read modulo {lean}`T` and translated by
+{lean}`m`, are the character {lean}`AddCircle.fourier n m` of the location {lean}`m` times the
+characteristic function of {lean}`μ` at the frequency $`2 \cdot \pi \cdot n / T`. -/
 theorem integral_fourier_map_add_coe {T : ℝ} (μ : Measure ℝ) (m : AddCircle T) (n : ℤ) :
     ∫ θ, AddCircle.fourier n θ ∂μ.map (fun x : ℝ ↦ m + (x : AddCircle T)) =
       AddCircle.fourier n m * charFun μ (2 * π * n / T) := by

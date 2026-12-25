@@ -13,42 +13,48 @@ public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures below a fiber measure
 
-Let `π : X → B` be a map, `μ` a measure on `X`, and `ν` a measure on `B`. For a submersion of
-manifolds with smooth positive measures, the fiber measures `dμ / dν` on the fibers of `π` are
-determined by disintegration against `ν` and continuity of fiber integrals of compactly supported
-continuous functions. This file does not construct fiber measures; instead it defines the relation
-`TauCeti.IsLeFiberMeasure μ ν π b l` asserting that `l` is at most the fiber measure `dμ / dν` over
-`b`, and proves that this relation is preserved under coordinate parametrizations, monotonicity,
-a.e. congruence, finite scaling, base homeomorphisms, two-step fibrations, and fiber-preserving
-maps.
+Let $`\pi : X \to B` be a map, $`\mu` a measure on $`X`, and $`\nu` a measure on $`B`. For a
+submersion of manifolds with smooth positive measures, the fiber measures $`d\mu / d\nu` on the
+fibers of $`\pi` are determined by disintegration against $`\nu` and continuity of fiber integrals
+of compactly supported continuous functions. This file does not construct fiber measures;
+instead it defines the relation {forward_lean}`TauCeti.IsLeFiberMeasure μ ν π b l` asserting that
+$`l` is at most the fiber measure $`d\mu / d\nu` over $`b`, and proves that this relation is
+preserved under coordinate parametrizations, monotonicity, a.e. congruence, finite scaling, base
+homeomorphisms, two-step fibrations, and fiber-preserving maps.
 
 ## Main definitions and results
 
-* `TauCeti.IsLeFiberMeasure`: a measure `l` is at most the fiber measure `dμ / dν` of `π` over `b`,
-  with unfolding lemma `TauCeti.isLeFiberMeasure_iff`, `TauCeti.IsLeFiberMeasure.lintegral_le`, and
-  `MeasureTheory.Measure.isLeFiberMeasure_zero`.
-* `Measurable.isLeFiberMeasure_of_coordinates` and
-  `MeasureTheory.MeasurePreserving.isLeFiberMeasure`: local coordinates or a measure-preserving
-  product parametrization yield a measure below the fiber measure.
-* `TauCeti.IsLeFiberMeasure.mono`, `TauCeti.IsLeFiberMeasure.congr`,
-  `TauCeti.IsLeFiberMeasure.smul`, `TauCeti.IsLeFiberMeasure.comp_homeomorph`: basic closure
-  properties.
-* `TauCeti.IsLeFiberMeasure.trans`: two-step fibration rule for `(π, π₂)`.
-* `TauCeti.IsLeFiberMeasure.map_prod` and `TauCeti.IsLeFiberMeasure.map`: pushforward along
-  fiber-preserving families with almost everywhere continuous sections.
-* `TauCeti.IsLeFiberMeasure.prod_right`: adjoining an independent coordinate to the source.
+* {forward}`TauCeti.IsLeFiberMeasure`: a measure $`l` is at most the fiber measure $`d\mu / d\nu` of
+  $`\pi` over $`b`, with unfolding lemma {forward}`TauCeti.isLeFiberMeasure_iff`,
+  {forward}`TauCeti.IsLeFiberMeasure.lintegral_le`, and
+  {forward}`MeasureTheory.Measure.isLeFiberMeasure_zero`.
+* {forward}`Measurable.isLeFiberMeasure_of_coordinates` and
+  {forward}`MeasureTheory.MeasurePreserving.isLeFiberMeasure`: local coordinates or a
+  measure-preserving product parametrization yield a measure below the fiber measure.
+* {forward}`TauCeti.IsLeFiberMeasure.mono`, {forward}`TauCeti.IsLeFiberMeasure.congr`,
+  {forward}`TauCeti.IsLeFiberMeasure.smul`, {forward}`TauCeti.IsLeFiberMeasure.comp_homeomorph`:
+  basic closure properties.
+* {forward}`TauCeti.IsLeFiberMeasure.trans`: two-step fibration rule for $`(\pi, \pi_2)`.
+* {forward}`TauCeti.IsLeFiberMeasure.map_prod` and {forward}`TauCeti.IsLeFiberMeasure.map`:
+  pushforward along fiber-preserving families with almost everywhere continuous sections.
+* {forward}`TauCeti.IsLeFiberMeasure.prod_right`: adjoining an independent coordinate to the source.
 
 ## References
 
-* A. Weil, *Sur la formule de Siegel dans la théorie des groupes classiques*, Acta Math. 113
+* A. Weil, _Sur la formule de Siegel dans la théorie des groupes classiques_, Acta Math. 113
   (1965), 1–87, no. 6 (fiber measures).
-* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  `New.LeFibreMeasure` in `src/Lib/General/Measure/FibreMeasure.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
+* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions, the source's
+  definition New.LeFibreMeasure in [src/Lib/General/Measure/FibreMeasure.lean][FibreMeasure],
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+
+[FibreMeasure]: https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf78456fb1df3d46e7c73a1c0d009d6/src/Lib/General/Measure/FibreMeasure.lean
 -/
 
 public section
@@ -61,15 +67,16 @@ variable {X X' B B' P : Type*} [TopologicalSpace X] [MeasurableSpace X] [Topolog
   [MeasurableSpace X'] [TopologicalSpace B] [MeasurableSpace B] [TopologicalSpace B']
   [MeasurableSpace B'] [MeasurableSpace P]
 
-/-- The measure `l` is at most the fiber measure `dμ / dν` of the map `π : X → B` over the point
-`b`: for every lower semicontinuous `K : X → ℝ≥0∞`, a bound `∫⁻ x in π ⁻¹' S, K x ∂μ ≤ C * ν S`
-for all open sets `S` contained in some fixed neighborhood of `b` gives `∫⁻ x, K x ∂l ≤ C`. -/
+/-- The measure {lean}`l` is at most the fiber measure $`d\mu / d\nu` of the map $`\pi : X \to B`
+over the point {lean}`b`: for every lower semicontinuous $`K : X \to \mathbb{R}\ge0\infty`, a bound
+$`\int_{\pi^{-1}(S)} K(x)\,d\mu(x) \le C \cdot \nu(S)` for all open sets $`S` contained in some
+fixed neighborhood of {lean}`b` gives $`\int K(x)\,dl(x) \le C`. -/
 def IsLeFiberMeasure (μ : Measure X) (ν : Measure B) (π : X → B) (b : B) (l : Measure X) : Prop :=
   ∀ K : X → ℝ≥0∞, LowerSemicontinuous K → ∀ C : ℝ≥0∞,
     (∀ᶠ S : Set B in (𝓝 b).smallSets, IsOpen S → ∫⁻ x : X in π ⁻¹' S, K x ∂μ ≤ C * ν S) →
     ∫⁻ x : X, K x ∂l ≤ C
 
-/-- Unfolding lemma for `IsLeFiberMeasure`. -/
+/-- Unfolding lemma for {name}`IsLeFiberMeasure`. -/
 theorem isLeFiberMeasure_iff {μ l : Measure X} {ν : Measure B} {π : X → B} {b : B} :
     IsLeFiberMeasure μ ν π b l ↔
       ∀ K : X → ℝ≥0∞, LowerSemicontinuous K → ∀ C : ℝ≥0∞,
@@ -81,7 +88,8 @@ namespace IsLeFiberMeasure
 
 variable {μ μ' l l' : Measure X} {ν ν' : Measure B} {π π' : X → B} {b : B}
 
-/-- Applying `IsLeFiberMeasure` to a lower semicontinuous integrand `K : X → ℝ≥0∞`. -/
+/-- Applying {name}`IsLeFiberMeasure` to a lower semicontinuous integrand
+$`K : X \to \mathbb{R}\ge0\infty`. -/
 theorem lintegral_le (hl : IsLeFiberMeasure μ ν π b l) {K : X → ℝ≥0∞}
     (hK : LowerSemicontinuous K) {C : ℝ≥0∞}
     (hC : ∀ᶠ S : Set B in (𝓝 b).smallSets, IsOpen S → ∫⁻ x : X in π ⁻¹' S, K x ∂μ ≤ C * ν S) :
@@ -94,11 +102,12 @@ theorem _root_.MeasureTheory.Measure.isLeFiberMeasure_zero
     (μ : Measure X) (ν : Measure B) (π : X → B) (b : B) :
     IsLeFiberMeasure μ ν π b 0 := fun _ _ _ _ ↦ by simp
 
-/-- Let `(t, p) ↦ ψ t p`, for `t` in a neighborhood `V` of `b`, parametrize a part of `X` so that
-`π (ψ t p) = t` for almost every `p` with `w t p ≠ 0` and `μ` dominates `w t p dν(t) dρ(p)` there.
-Suppose `ν` is finite on some neighborhood of `b`. If `ψ` is continuous and `w` is lower
-semicontinuous in `t` at `b` for almost every `p`, then `(ρ.withDensity (w b)).map (ψ b)` is at
-most the fiber measure `dμ / dν` of `π` over `b`. -/
+/-- Let $`(t, p) \mapsto \psi t p`, for $`t` in a neighborhood {lean}`V` of {lean}`b`, parametrize a
+part of {lean}`X` so that $`\pi(\psi(t, p)) = t` for almost every $`p` with $`w t p \ne 0` and
+{lean}`μ` dominates $`w(t, p)\,d\nu(t)\,d\rho(p)` there. Suppose {lean}`ν` is finite on some
+neighborhood of {lean}`b`. If {lean}`ψ` is continuous and {lean}`w` is lower semicontinuous in $`t`
+at {lean}`b` for almost every $`p`, then {lean}`(ρ.withDensity (w b)).map (ψ b)` is at most the
+fiber measure $`d\mu / d\nu` of {lean}`π` over {lean}`b`. -/
 theorem _root_.Measurable.isLeFiberMeasure_of_coordinates
     [OpensMeasurableSpace X] [OpensMeasurableSpace B]
     [IsCountablyGenerated (𝓝 b)] [ν.IsOpenPosMeasure] {ρ : Measure P}
@@ -138,10 +147,11 @@ theorem _root_.Measurable.isLeFiberMeasure_of_coordinates
     _ ≤ ∫⁻ x, (π ⁻¹' S).indicator K x ∂μ := h_le _ (hK_meas.indicator hπS)
     _ ≤ C * ν S := (lintegral_indicator hπS K).trans_le (hS hS_open)
 
-/-- If `μ` is the image of `ν.prod ρ` under a map `φ` with `π (φ (t, p)) = t` for almost every `p`
-at each `t`, and `φ (·, p)` is continuous at `b` for almost every `p`, then
-`ρ.map (fun p ↦ φ (b, p))` is at most the fiber measure `dμ / dν` of `π` over `b`, provided `ν` is
-finite on some neighborhood of `b`. -/
+/-- If {lean}`μ` is the image of {lean}`ν.prod ρ` under a map {lean}`φ` with
+$`\pi (\varphi (t, p)) = t` for almost every $`p` at each $`t`, and $`\varphi (\cdot, p)` is
+continuous at {lean}`b` for almost every $`p`, then {lean}`ρ.map (fun p ↦ φ (b, p))` is at most the
+fiber measure $`d\mu / d\nu` of {lean}`π` over {lean}`b`, provided {lean}`ν` is finite on some
+neighborhood of {lean}`b`. -/
 theorem _root_.MeasureTheory.MeasurePreserving.isLeFiberMeasure
     [OpensMeasurableSpace X] [OpensMeasurableSpace B]
     [IsCountablyGenerated (𝓝 b)] [ν.IsOpenPosMeasure] {ρ : Measure P}
@@ -158,21 +168,23 @@ theorem _root_.MeasureTheory.MeasurePreserving.isLeFiberMeasure
       simpa [← hφ.lintegral_comp hK] using
         (lintegral_prod _ (hK.comp hφ.measurable).aemeasurable).ge
 
-/-- Monotonicity of `IsLeFiberMeasure`: if `l` is at most the fiber measure `dμ / dν`, then every
-smaller measure `l' ≤ l` is at most `dμ' / dν'` for `μ ≤ μ'` and `ν' ≤ ν`. -/
+/-- Monotonicity of {name}`IsLeFiberMeasure`: if {lean}`l` is at most the fiber measure
+$`d\mu / d\nu`, then every smaller measure $`l' \le l` is at most $`d\mu' / d\nu'` for
+$`\mu \le \mu'` and $`\nu' \le \nu`. -/
 theorem mono (hl : IsLeFiberMeasure μ ν π b l) (hμ_le : μ ≤ μ') (hν_le : ν' ≤ ν) (hl_le : l' ≤ l) :
     IsLeFiberMeasure μ' ν' π b l' := fun K hK C hC ↦
   (lintegral_mono' hl_le le_rfl).trans <| hl K hK C <| hC.mono fun S hS hS_open ↦
     (lintegral_mono' (restrict_mono subset_rfl hμ_le) le_rfl).trans <|
       (hS hS_open).trans (mul_le_mul_right (hν_le S) C)
 
-/-- `IsLeFiberMeasure` is invariant under changing `π` on a `μ`-null set. -/
+/-- {name}`IsLeFiberMeasure` is invariant under changing {lean}`π` on a {lean}`μ`-null set. -/
 theorem congr (hl : IsLeFiberMeasure μ ν π b l) (hπ : π =ᵐ[μ] π') :
     IsLeFiberMeasure μ ν π' b l :=
   fun K hK C hC ↦ hl K hK C <| hC.mono fun S hS hS_open ↦
     (setLIntegral_congr (hπ.preimage S)).trans_le (hS hS_open)
 
-/-- If `l` is at most `dμ / dν` and `c ≠ ∞`, then `c • l` is at most `d(c • μ) / dν`. -/
+/-- If {lean}`l` is at most $`d\mu / d\nu` and $`c \ne \infty`, then $`c \cdot l` is at most
+$`d(c \cdot \mu) / d\nu`. -/
 theorem smul (hl : IsLeFiberMeasure μ ν π b l) {c : ℝ≥0∞} (hc : c ≠ ∞) :
     IsLeFiberMeasure (c • μ) ν π b (c • l) := by
   intro K hK C hC
@@ -181,9 +193,9 @@ theorem smul (hl : IsLeFiberMeasure μ ν π b l) {c : ℝ≥0∞} (hc : c ≠ �
   simp only [restrict_smul, h_scale] at hC ⊢
   exact hl _ ((ENNReal.continuous_const_mul hc).comp_lowerSemicontinuous hK mul_right_mono) C hC
 
-/-- If `l` is at most the fiber measure `dμ / dν` of `π` over `b` and the homeomorphism `e` of the
-base carries `ν` to `ν''`, then `l` is at most the fiber measure `dμ / dν''` of `e ∘ π` over
-`e b`. -/
+/-- If {lean}`l` is at most the fiber measure $`d\mu / d\nu` of {lean}`π` over {lean}`b` and the
+homeomorphism {lean}`e` of the base carries {lean}`ν` to {lean}`ν''`, then {lean}`l` is at most the
+fiber measure $`d\mu / d\nu''` of $`e \circ \pi` over {lean}`e b`. -/
 theorem comp_homeomorph [OpensMeasurableSpace B'] {ν'' : Measure B'}
     (hl : IsLeFiberMeasure μ ν π b l) (e : B ≃ₜ B') (he : MeasurePreserving e ν ν'') :
     IsLeFiberMeasure μ ν'' (e ∘ π) (e b) l := by
@@ -195,9 +207,9 @@ theorem comp_homeomorph [OpensMeasurableSpace B'] {ν'' : Measure B'}
   rwa [← he.measure_preimage h_open.measurableSet.nullMeasurableSet, preimage_comp,
     preimage_image_eq S e.injective] at h_bound
 
-/-- Two-step fibration rule: if `l` is at most `dμ / dν` of `π` over `b`, and `l'` is at most
-`dl / dν''` of a continuous map `π₂` over `b'`, then `l'` is at most `dμ / d(ν.prod ν'')` of
-`fun x ↦ (π x, π₂ x)` over `(b, b')`. -/
+/-- Two-step fibration rule: if {lean}`l` is at most $`d\mu / d\nu` of {lean}`π` over {lean}`b`, and
+{lean}`l'` is at most $`dl / d\nu''` of a continuous map {lean}`π₂` over {lean}`b'`, then {lean}`l'`
+is at most $`d\mu / d(\nu \otimes \nu'')` of {lean}`fun x ↦ (π x, π₂ x)` over $`(b, b')`. -/
 theorem trans {ν'' : Measure B'} {π₂ : X → B'} {b' : B'} [SFinite ν''] [OpensMeasurableSpace X]
     (hl : IsLeFiberMeasure μ ν π b l) (hl' : IsLeFiberMeasure l ν'' π₂ b' l')
     (hπ₂ : Continuous π₂) :
@@ -222,9 +234,10 @@ theorem trans {ν'' : Measure B'} {π₂ : X → B'} {b' : B'} [SFinite ν''] [O
         h_sub _ (by grw [hS, hS', h_prod]) (hS_open.prod hS'_open)
     _ = C * ν'' S' * ν S := by rw [prod_prod, mul_comm (ν S), mul_assoc]
 
-/-- Let `φ` be measurable with `π₀ (φ (p, x)) = π x` and `x ↦ φ (p, x)` continuous for almost
-every `p`. If `l` is at most the fiber measure `dμ / dν` of `π` over `b`, then
-`(ρ.prod l).map φ` is at most the fiber measure of `π₀` for `(ρ.prod μ).map φ` over `b`. -/
+/-- Let {lean}`φ` be measurable with $`\pi_0 (\varphi (p, x)) = \pi x` and
+$`x \mapsto \varphi (p, x)` continuous for almost every $`p`. If {lean}`l` is at most the fiber
+measure $`d\mu / d\nu` of {lean}`π` over {lean}`b`, then {lean}`(ρ.prod l).map φ` is at most the
+fiber measure of {lean}`π₀` for {lean}`(ρ.prod μ).map φ` over {lean}`b`. -/
 theorem map_prod [OpensMeasurableSpace X'] [OpensMeasurableSpace B] [FirstCountableTopology X]
     [SFinite μ] [SFinite l] {ρ : Measure P} [SFinite ρ] {φ : P × X → X'} {π₀ : X' → B}
     (hl : IsLeFiberMeasure μ ν π b l) (hφ : Measurable φ)
@@ -258,8 +271,9 @@ theorem prod_right {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y]
     (hπ.comp measurable_fst) (fun _ _ ↦ rfl)
   simpa only [Measure.prod_swap] using h
 
-/-- If `l` is at most the fiber measure `dμ / dν` of `π₀ ∘ φ` over `b`, with `φ` continuous and
-measurable, then `l.map φ` is at most the fiber measure of `π₀` for `μ.map φ` over `b`. -/
+/-- If {lean}`l` is at most the fiber measure $`d\mu / d\nu` of $`\pi_0 \circ \varphi` over
+{lean}`b`, with {lean}`φ` continuous and measurable, then {lean}`l.map φ` is at most the fiber
+measure of {lean}`π₀` for {lean}`μ.map φ` over {lean}`b`. -/
 theorem map [OpensMeasurableSpace X'] [OpensMeasurableSpace B] {φ : X → X'} {π₀ : X' → B}
     (hl : IsLeFiberMeasure μ ν (π₀ ∘ φ) b l) (hφ : Measurable φ) (h_cont : Continuous φ)
     (hπ₀ : Measurable π₀) : IsLeFiberMeasure (μ.map φ) ν π₀ b (l.map φ) := by

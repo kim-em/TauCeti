@@ -7,31 +7,34 @@ module
 
 public import Mathlib.Data.List.GetD
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measurable structure on lists
 
-Mathlib equips no type of lists with a measurable structure. This file gives `List α` the structure
-transported from its length-indexed representation `Σ n, Fin n → α`. Thus each fixed-length stratum
-has the finite product structure, and the list space is their countable disjoint union.
-List length and reading a fixed coordinate with a default are measurable for any measurable state
-space.
+Mathlib equips no type of lists with a measurable structure. This file gives {forward_lean}`List α`
+the structure transported from its length-indexed representation {forward_lean}`Σ n, Fin n → α`.
+Thus each fixed-length stratum has the finite product structure, and the list space is their
+countable disjoint union. List length and reading a fixed coordinate with a default are measurable
+for any measurable state space.
 
-When `α` is countable with measurable singletons, this structure is discrete. In particular, a
+When $`\alpha` is countable with measurable singletons, this structure is discrete. In particular, a
 process whose values are finite words over a countable alphabet, such as the excursion process of a
 path, has a countable discrete value space.
 
 ## Main declarations
 
-* `TauCeti.instMeasurableSpaceList`: the measurable structure on `List α` induced by its
-  length-indexed representation.
-* `TauCeti.measurable_list_ofFn`: assembling a finite tuple into a list is measurable.
-* `TauCeti.measurable_from_list_iff`: a map out of lists is measurable if and only if it is
+* {forward}`TauCeti.instMeasurableSpaceList`: the measurable structure on {forward_lean}`List α`
+  induced by its length-indexed representation.
+* {forward}`TauCeti.measurable_list_ofFn`: assembling a finite tuple into a list is measurable.
+* {forward}`TauCeti.measurable_from_list_iff`: a map out of lists is measurable if and only if it is
   measurable on each fixed-length stratum.
-* `TauCeti.instDiscreteMeasurableSpaceList`: discreteness when `α` is countable with measurable
-  singletons.
-* `TauCeti.measurable_list_length`: list length is measurable.
-* `TauCeti.measurable_list_getD`: reading a coordinate with a fixed default is measurable.
+* {forward}`TauCeti.instDiscreteMeasurableSpaceList`: discreteness when $`\alpha` is countable with
+  measurable singletons.
+* {forward}`TauCeti.measurable_list_length`: list length is measurable.
+* {forward}`TauCeti.measurable_list_getD`: reading a coordinate with a fixed default is measurable.
 -/
 
 public section
@@ -41,7 +44,7 @@ namespace TauCeti
 variable {α : Type*} [MeasurableSpace α]
 
 /-- The measurable structure on lists induced through
-`List.equivSigmaTuple : List α ≃ Σ n, Fin n → α`. -/
+{lean}`List.equivSigmaTuple : List α ≃ Σ n, Fin n → α`. -/
 instance instMeasurableSpaceList : MeasurableSpace (List α) :=
   MeasurableSpace.comap List.equivSigmaTuple inferInstance
 
@@ -57,7 +60,7 @@ theorem measurable_list_ofFn {n : ℕ} :
   exact measurable_iff_le_map.2 (iInf_le _ n)
 
 /-- A map out of lists is measurable if and only if it is measurable on each fixed-length
-stratum, parametrized by `List.ofFn`. -/
+stratum, parametrized by {name}`List.ofFn`. -/
 theorem measurable_from_list_iff {β : Type*} [MeasurableSpace β] {f : List α → β} :
     Measurable f ↔ ∀ n, Measurable fun g : Fin n → α => f (List.ofFn g) := by
   refine ⟨fun hf n => hf.comp measurable_list_ofFn, fun h => ?_⟩

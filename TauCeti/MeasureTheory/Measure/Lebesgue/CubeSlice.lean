@@ -14,65 +14,75 @@ import TauCeti.MeasureTheory.Integral.SymmetricConvexComparison
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
 import TauCeti.MeasureTheory.Measure.PiWithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vaaler's cube-slicing theorem
 
-Every central slice of the cube `[-1, 1] ^ ι` by a linear subspace `V` of dimension `k` has
-`k`-dimensional volume at least `2 ^ k` (Vaaler 1979). Every central slice of the unit polydisc of
-`ℂ ^ ι` by a complex subspace of dimension `k` has real volume at least `π ^ k`. This file proves
-both along the route of Bombieri–Gubler, Appendix C.3.
+Every central slice of the cube $`[-1, 1]^{\iota}` by a linear subspace $`V` of dimension $`k` has
+$`k`-dimensional volume at least $`2^k` (Vaaler 1979). Every central slice of the unit polydisc of
+$`\mathbb{C}^{\iota}` by a complex subspace of dimension $`k` has real volume at least $`\pi^k`.
+This file proves both along the route of Bombieri–Gubler, Appendix C.3.
 
-1. **The Gauss measure against a product of balls** (Lemma C.3.7). Let `B = ∏ i, B i` be a product
-   of closed balls `B i ⊆ α i`, each of volume at least one, in finite-dimensional real inner
-   product spaces. Then the Gauss measure of every measurable convex set `A ⊆ ∀ i, α i` with
-   `-A = A` is at most `volume (A ∩ B)`. For a single ball this is
-   `TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`, and
-   `TauCeti.pi_apply_le_pi_apply_of_forall_convex` passes it to products, since the Gauss density
-   and the indicator of a ball are log-concave and even.
-2. **Central slices** (the slicing step of Theorem C.3.8). If `Q ⊆ E` is measurable, convex and
-   symmetric, and the Gauss measure of every measurable symmetric convex set `A` is at most
-   `volume (A ∩ Q)`, then every central slice `V ∩ Q` has volume at least one in `V`. Apply the
-   hypothesis to the slab `A` of points within distance `ε` of `V`. Its Gauss measure is at least
-   `exp (-π ε ^ 2) * volume (closedBall (0 : Vᗮ) ε)`, because the Gauss density factors along
-   `E = Vᗮ ⊕ V`. The parallel slices `V ∩ (Q - w)` of `Q` are at most as large as the central one
-   (Brunn's principle, `Convex.measure_preimage_prodMk_le_measure_preimage_prodMk_zero`), so
-   `volume (A ∩ Q) ≤ volume (V ∩ Q) * volume (closedBall (0 : Vᗮ) ε)`. Let `ε` tend to `0`.
-3. **Products of balls.** In the `L²` product `PiLp 2 α`, whose volume is the product of the
-   volumes of the factors, the first step supplies the hypothesis of the second for the product
-   `{x | ∀ i, ‖x i‖ ≤ ρ i}` of balls of volume at least one, so its central slices have volume at
-   least one.
-4. **The cube and the polydisc.** The cube `[-1/2, 1/2] ^ ι` is a product of intervals of length
-   one, and scaling by `2` gives `2 ^ k`. The polydisc of radius `1 / √π` is a product of discs of
-   area one, and scaling by `√π` in real dimension `2 * k` gives `π ^ k`.
+1. *The Gauss measure against a product of balls* (Lemma C.3.7). Let $`B = \prod_{i} B i` be a
+   product of closed balls $`B i \subseteq \alpha i`, each of volume at least one, in
+   finite-dimensional real inner product spaces. Then the Gauss measure of every measurable convex
+   set $`A \subseteq \prod_{i} \alpha i` with $`-A = A` is at most
+   $`\operatorname{volume}(A \cap B)`. For a single ball this is
+   {name}`TauCeti.setLIntegral_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_closedBall`, and
+   {name}`TauCeti.pi_apply_le_pi_apply_of_forall_convex` passes it to products, since the Gauss
+   density and the indicator of a ball are log-concave and even.
+2. *Central slices* (the slicing step of Theorem C.3.8). If $`Q \subseteq E` is measurable, convex
+   and symmetric, and the Gauss measure of every measurable symmetric convex set $`A` is at most
+   $`\operatorname{volume}(A \cap Q)`, then every central slice $`V \cap Q` has volume at least one
+   in $`V`. Apply the hypothesis to the slab $`A` of points within distance $`\varepsilon` of $`V`.
+   Its Gauss measure is at least
+   $`\exp(-\pi \varepsilon^2) \cdot \operatorname{volume}(\operatorname{closedBall}(0 : V^\perp, \varepsilon))`,
+   because the Gauss density factors along $`E = V^\perp \oplus V`. The parallel slices
+   $`V \cap (Q - w)` of $`Q` are at most as large as the central one (Brunn's principle,
+   {name}`Convex.measure_preimage_prodMk_le_measure_preimage_prodMk_zero`), so
+   $`\operatorname{volume}(A \cap Q) \le \operatorname{volume}(V \cap Q) \cdot \operatorname{volume}(\operatorname{closedBall}(0 : V^\perp, \varepsilon))`.
+   Let $`\varepsilon` tend to $`0`.
+3. *Products of balls.* In the $`L^2` product {forward_lean}`PiLp 2 α`, whose volume is the product
+   of the volumes of the factors, the first step supplies the hypothesis of the second for the
+   product $`\{x \mid \forall i,\ \|x(i)\| \le \rho(i)\}` of balls of volume at least one, so its
+   central slices have volume at least one.
+4. *The cube and the polydisc.* The cube $`[-1/2, 1/2]^{\iota}` is a product of intervals of length
+   one, and scaling by $`2` gives $`2^k`. The polydisc of radius $`1 / \sqrt{\pi}` is a product of
+   discs of area one, and scaling by $`\sqrt{\pi}` in real dimension $`2 \cdot k` gives $`\pi^k`.
 
 No dominated convergence is needed in the second step, because Brunn's principle bounds every
 parallel slice by the central one.
 
 ## Main results
 
-* `TauCeti.setLIntegral_prod_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_pi`: Bombieri–Gubler,
-  Lemma C.3.7, the Gauss measure of a symmetric convex set against a product of balls of volume at
-  least one.
-* `Submodule.one_le_volume_preimage_coe`: the slicing step of Bombieri–Gubler, Theorem C.3.8, every
-  central slice of a symmetric convex set that dominates the Gauss measure has volume at least one.
-* `Submodule.one_le_volume_setOf_forall_norm_le`: every central slice of a product of balls of
-  volume at least one has volume at least one.
-* `Submodule.two_pow_finrank_le_volume_setOf_forall_abs_le_one`: **Vaaler's cube-slicing
-  theorem**.
-* `Submodule.pi_pow_finrank_le_volume_setOf_forall_norm_le_one`: its complex counterpart, for the
-  unit polydisc.
+* {forward}`TauCeti.setLIntegral_prod_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_pi`:
+  Bombieri–Gubler, Lemma C.3.7, the Gauss measure of a symmetric convex set against a product of
+  balls of volume at least one.
+* {forward}`Submodule.one_le_volume_preimage_coe`: the slicing step of Bombieri–Gubler, Theorem
+  C.3.8, every central slice of a symmetric convex set that dominates the Gauss measure has volume
+  at least one.
+* {forward}`Submodule.one_le_volume_setOf_forall_norm_le`: every central slice of a product of balls
+  of volume at least one has volume at least one.
+* {forward}`Submodule.two_pow_finrank_le_volume_setOf_forall_abs_le_one`: *Vaaler's cube-slicing
+  theorem*.
+* {forward}`Submodule.pi_pow_finrank_le_volume_setOf_forall_norm_le_one`: its complex counterpart,
+  for the unit polydisc.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   Lemma C.3.7 and Theorem C.3.8.
-* J. D. Vaaler, *A geometric inequality with applications to linear forms*, Pacific J. Math. **83**
+* J. D. Vaaler, _A geometric inequality with applications to linear forms_, Pacific J. Math. *83*
   (1979), 543–553.
 
-The thickening argument that bounds the parallel slices by the central one follows the
-Apache-2.0 formalization of Vaaler's theorem in `rwst/Subspace-Theorems` (file
-`ArithmeticHeights/CubeSlicing.lean`), by Ralf Stephan.
+The thickening argument that bounds the parallel slices by the central one follows the Apache-2.0
+formalization of Vaaler's theorem in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (file
+[ArithmeticHeights/CubeSlicing.lean](https://github.com/rwst/Subspace-Theorems/blob/main/ArithmeticHeights/CubeSlicing.lean)),
+by Ralf Stephan.
 -/
 
 public section
@@ -105,15 +115,15 @@ variable {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, NormedAddCommGrou
   [∀ i, InnerProductSpace ℝ (α i)] [∀ i, FiniteDimensional ℝ (α i)] [∀ i, MeasurableSpace (α i)]
   [∀ i, BorelSpace (α i)]
 
-/-- **The Gauss measure against a product of balls** (Bombieri–Gubler, Lemma C.3.7, for balls of
-volume one). Let `closedBall (0 : α i) (ρ i)` have volume at least one in each of finitely many
-finite-dimensional real inner product spaces `α i`. Then for every measurable convex set
-`A ⊆ ∀ i, α i` with `-A = A`,
+/-- *The Gauss measure against a product of balls* (Bombieri–Gubler, Lemma C.3.7, for balls of
+volume one). Let $`\operatorname{closedBall}(0 : \alpha(i), \rho(i))` have volume at least one in
+each of finitely many finite-dimensional real inner product spaces $`\alpha i`. Then for every
+measurable convex set $`A \subseteq \prod_{i} \alpha i` with $`-A = A`,
 
-`∫⁻ x in A, ∏ i, exp (-π ‖x i‖ ^ 2) ≤ volume (A ∩ univ.pi fun i ↦ closedBall 0 (ρ i))`.
+{lean}`∫⁻ x in A, ∏ i, ENNReal.ofReal (Real.exp (-π * ‖x i‖ ^ 2)) ≤ volume (A ∩ univ.pi fun i ↦ closedBall 0 (ρ i))`.
 
-Radii with balls of volume exactly one exist by `TauCeti.exists_volume_closedBall_eq_one`. Unlike
-Bombieri–Gubler, `A` need not be closed. -/
+Radii with balls of volume exactly one exist by {name}`TauCeti.exists_volume_closedBall_eq_one`.
+Unlike Bombieri–Gubler, {lean}`A` need not be closed. -/
 theorem setLIntegral_prod_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_pi {ρ : ι → ℝ}
     (hρ : ∀ i, 1 ≤ volume (closedBall (0 : α i) (ρ i))) {A : Set (∀ i, α i)}
     (hA : MeasurableSet A) (hAc : Convex ℝ A) (hneg : ∀ x ∈ A, -x ∈ A) :
@@ -146,8 +156,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- In the decomposition `E = Vᗮ ⊕ V`, the point `w + v` lies within distance `ε` of `V` exactly
-when `‖w‖ ≤ ε`. -/
+/-- In the decomposition $`E = V^\perp \oplus V`, the point $`w + v` lies within distance {lean}`ε`
+of {lean}`V` exactly when $`\|w\| \le \varepsilon`. -/
 private lemma add_mem_preimage_starProjection_iff (V : Submodule ℝ E) (w : Vᗮ) (v : V)
     (ε : ℝ) :
     (w : E) + v ∈ Vᗮ.starProjection ⁻¹' closedBall 0 ε ↔ w ∈ closedBall (0 : Vᗮ) ε := by
@@ -157,9 +167,9 @@ private lemma add_mem_preimage_starProjection_iff (V : Submodule ℝ E) (w : V�
   simp only [mem_preimage, map_add, hv, add_zero, Submodule.starProjection_mem_subspace_eq_self,
     mem_closedBall_zero_iff, Submodule.norm_coe]
 
-/-- The Gauss density integrated over the `ε`-ball of `Vᗮ` equals its integral over the slab of the
-points within distance `ε` of `V`, written along `E = Vᗮ ⊕ V`: the density factors, and its
-integral over `V` is one. -/
+/-- The Gauss density integrated over the {lean}`ε`-ball of {lean}`Vᗮ` equals its integral over the
+slab of the points within distance {lean}`ε` of {lean}`V`, written along $`E = V^\perp \oplus V`:
+the density factors, and its integral over {lean}`V` is one. -/
 private lemma lintegral_closedBall_eq_lintegral_lintegral_indicator (V : Submodule ℝ E) (ε : ℝ) :
     ∫⁻ w in closedBall (0 : Vᗮ) ε, ENNReal.ofReal (Real.exp (-π * ‖(w : E)‖ ^ 2)) =
       ∫⁻ w : Vᗮ, ∫⁻ v : V, (Vᗮ.starProjection ⁻¹' closedBall 0 ε).indicator
@@ -182,9 +192,10 @@ private lemma lintegral_closedBall_eq_lintegral_lintegral_indicator (V : Submodu
     simp only [indicator_apply, add_mem_preimage_starProjection_iff, hw, ↓reduceIte,
       lintegral_zero]
 
-/-- The Gauss measure of the slab of points within distance `ε` of `V` is at least
-`exp (-π ε ^ 2)` times the volume of the `ε`-ball of `Vᗮ`: the Gauss density factors along
-`E = Vᗮ ⊕ V`, its integral over `V` is one, and it is at least `exp (-π ε ^ 2)` on the ball. -/
+/-- The Gauss measure of the slab of points within distance {lean}`ε` of {lean}`V` is at least
+$`\exp(-\pi(\varepsilon)^2)` times the volume of the {lean}`ε`-ball of {lean}`Vᗮ`: the Gauss density
+factors along $`E = V^\perp \oplus V`, its integral over {lean}`V` is one, and it is at least
+$`\exp(-\pi(\varepsilon)^2)` on the ball. -/
 private lemma mul_volume_closedBall_le_setLIntegral (V : Submodule ℝ E) (ε : ℝ) :
     ENNReal.ofReal (Real.exp (-π * ε ^ 2)) * volume (closedBall (0 : Vᗮ) ε) ≤
       ∫⁻ x in Vᗮ.starProjection ⁻¹' closedBall 0 ε, ENNReal.ofReal (Real.exp (-π * ‖x‖ ^ 2)) := by
@@ -208,8 +219,8 @@ private lemma mul_volume_closedBall_le_setLIntegral (V : Submodule ℝ E) (ε : 
         rw [← Submodule.lintegral_eq_lintegral_lintegral_add V (hg.indicator hA).aemeasurable,
           lintegral_indicator hA]
 
-/-- **Brunn's principle along `E = Vᗮ ⊕ V`.** Every slice `{v ∈ V | w + v ∈ Q}` of a symmetric
-convex set `Q` parallel to `V` is at most as large as the central one. -/
+/-- *Brunn's principle along $`E = V^\perp \oplus V`.* Every slice {lean}`{v ∈ V | w + v ∈ Q}` of a
+symmetric convex set {lean}`Q` parallel to {lean}`V` is at most as large as the central one. -/
 private lemma volume_preimage_prodMk_add_le {Q : Set E} (hQ : MeasurableSet Q)
     (hQc : Convex ℝ Q) (hQneg : ∀ x ∈ Q, -x ∈ Q) (V : Submodule ℝ E) (w : Vᗮ) :
     volume (Prod.mk w ⁻¹' ((fun p : Vᗮ × V ↦ (p.1 : E) + p.2) ⁻¹' Q)) ≤
@@ -227,9 +238,10 @@ private lemma volume_preimage_prodMk_add_le {Q : Set E} (hQ : MeasurableSet Q)
     simp [S]
   exact h0 ▸ h
 
-/-- The part of a symmetric convex set `Q` within distance `ε` of `V` has volume at most
-`volume (V ∩ Q)` times the volume of the `ε`-ball of `Vᗮ`: by Brunn's principle, every slice
-`{v ∈ V | w + v ∈ Q}` parallel to `V` is at most as large as the central one. -/
+/-- The part of a symmetric convex set {lean}`Q` within distance {lean}`ε` of {lean}`V` has volume
+at most {lean}`volume (V ∩ Q)` times the volume of the {lean}`ε`-ball of {lean}`Vᗮ`: by Brunn's
+principle, every slice $`\{v \in V \mid w + v \in Q\}` parallel to {lean}`V` is at most as large as
+the central one. -/
 private lemma volume_inter_le_mul_volume_closedBall {Q : Set E} (hQ : MeasurableSet Q)
     (hQc : Convex ℝ Q) (hQneg : ∀ x ∈ Q, -x ∈ Q) (V : Submodule ℝ E) (ε : ℝ) :
     volume (Vᗮ.starProjection ⁻¹' closedBall 0 ε ∩ Q) ≤
@@ -257,14 +269,14 @@ private lemma volume_inter_le_mul_volume_closedBall {Q : Set E} (hQ : Measurable
   · rw [indicator_of_notMem hw]
     simp only [indicator_apply, hmem, hw, false_and, ↓reduceIte, lintegral_zero, le_refl]
 
-/-- **Central slices of a set that dominates the Gauss measure** (the slicing step of
-Bombieri–Gubler, Theorem C.3.8). Let `Q ⊆ E` be measurable, convex and symmetric about the
-origin, and suppose that the Gauss measure `∫⁻ x in A, exp (-π ‖x‖ ^ 2)` of every measurable
-convex set `A` with `-A = A` is at most `volume (A ∩ Q)`. Then for every subspace `V`, the central
-slice `V ∩ Q` has volume at least one, computed in `V`.
+/-- *Central slices of a set that dominates the Gauss measure* (the slicing step of Bombieri–Gubler,
+Theorem C.3.8). Let $`Q \subseteq E` be measurable, convex and symmetric about the origin, and
+suppose that the Gauss measure $`\int_A \exp(-\pi \|x\|^2)\,dx` of every measurable convex set $`A`
+with $`-A = A` is at most $`\operatorname{volume}(A \cap Q)`. Then for every subspace {lean}`V`, the
+central slice $`V \cap Q` has volume at least one, computed in {lean}`V`.
 
 The hypothesis holds for a product of balls of volume at least one, by
-`TauCeti.setLIntegral_prod_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_pi`. -/
+{name}`TauCeti.setLIntegral_prod_ofReal_exp_neg_pi_mul_sq_norm_le_volume_inter_pi`. -/
 theorem _root_.Submodule.one_le_volume_preimage_coe (V : Submodule ℝ E) {Q : Set E}
     (hQ : MeasurableSet Q) (hQc : Convex ℝ Q) (hQneg : ∀ x ∈ Q, -x ∈ Q)
     (hgauss : ∀ A : Set E, MeasurableSet A → Convex ℝ A → (∀ x ∈ A, -x ∈ A) →
@@ -296,13 +308,14 @@ variable {ι : Type*} [Fintype ι] {α : ι → Type*} [∀ i, NormedAddCommGrou
   [∀ i, InnerProductSpace ℝ (α i)] [∀ i, FiniteDimensional ℝ (α i)] [∀ i, MeasurableSpace (α i)]
   [∀ i, BorelSpace (α i)]
 
-/-- **Central slices of a product of balls of volume at least one.** Let
-`closedBall (0 : α i) (ρ i)` have volume at least one in each of finitely many finite-dimensional
-real inner product spaces `α i`. Then every central slice of the product `{x | ∀ i, ‖x i‖ ≤ ρ i}`
-of these balls by a real subspace `V` of the `L²` product `PiLp 2 α` has volume at least one,
-computed in `V`.
+/-- *Central slices of a product of balls of volume at least one.* Let
+$`\operatorname{closedBall}(0 : \alpha(i), \rho(i))` have volume at least one in each of finitely
+many finite-dimensional real inner product spaces $`\alpha i`. Then every central slice of the
+product $`\{x \mid \forall i,\ \|x(i)\| \le \rho(i)\}` of these balls by a real subspace {lean}`V`
+of the $`L^2` product {lean}`PiLp 2 α` has volume at least one, computed in {lean}`V`.
 
-The cube `[-1, 1] ^ ι` and the unit polydisc of `ℂ ^ ι` are dilates of such products. -/
+The cube $`[-1, 1]^{\iota}` and the unit polydisc of $`\mathbb{C}^{\iota}` are dilates of such
+products. -/
 theorem _root_.Submodule.one_le_volume_setOf_forall_norm_le {ρ : ι → ℝ}
     (hρ : ∀ i, 1 ≤ volume (closedBall (0 : α i) (ρ i))) (V : Submodule ℝ (PiLp 2 α)) :
     1 ≤ volume {x : V | ∀ i, ‖(x : PiLp 2 α) i‖ ≤ ρ i} := by
@@ -341,8 +354,9 @@ section Cube
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Vaaler's cube-slicing theorem.** Every central slice of the cube `[-1, 1] ^ ι` by a
-subspace `V` of `EuclideanSpace ℝ ι` has volume at least `2 ^ finrank ℝ V`, computed in `V`. -/
+/-- *Vaaler's cube-slicing theorem.* Every central slice of the cube $`[-1, 1]^{\iota}` by a
+subspace {lean}`V` of {lean}`EuclideanSpace ℝ ι` has volume at least {lean}`2 ^ finrank ℝ V`,
+computed in {lean}`V`. -/
 theorem _root_.Submodule.two_pow_finrank_le_volume_setOf_forall_abs_le_one
     (V : Submodule ℝ (EuclideanSpace ℝ ι)) :
     2 ^ finrank ℝ V ≤ volume {x : V | ∀ i, |(x : EuclideanSpace ℝ ι) i| ≤ 1} := by
@@ -368,14 +382,15 @@ section Polydisc
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Central slices of the unit polydisc.** Every central slice of the unit polydisc
-`{x | ∀ i, ‖x i‖ ≤ 1}` of `ℂ ^ ι` by a complex subspace `V` of `EuclideanSpace ℂ ι` has real
-volume at least `π ^ finrank ℂ V`, computed in the real subspace `V.restrictScalars ℝ`.
+/-- *Central slices of the unit polydisc.* Every central slice of the unit polydisc
+{lean}`{x : EuclideanSpace ℂ ι | ∀ i, ‖x i‖ ≤ 1}` of $`\mathbb{C}^{\iota}` by a complex subspace
+{lean}`V` of {lean}`EuclideanSpace ℂ ι` has real volume at least {lean}`π ^ finrank ℂ V`, computed
+in the real subspace {lean}`V.restrictScalars ℝ`.
 
 This is the complex counterpart of Vaaler's cube-slicing theorem
-`Submodule.two_pow_finrank_le_volume_setOf_forall_abs_le_one`: the polydisc is the product of the
-discs of radius `1 / √π`, of area one, dilated by `√π`, and `V` has real dimension
-`2 * finrank ℂ V`. -/
+{name}`Submodule.two_pow_finrank_le_volume_setOf_forall_abs_le_one`: the polydisc is the product of
+the discs of radius $`1 / \sqrt{\pi}`, of area one, dilated by $`\sqrt{\pi}`, and {lean}`V` has real
+dimension {lean}`2 * finrank ℂ V`. -/
 theorem _root_.Submodule.pi_pow_finrank_le_volume_setOf_forall_norm_le_one
     (V : Submodule ℂ (EuclideanSpace ℂ ι)) :
     ENNReal.ofReal π ^ finrank ℂ V ≤

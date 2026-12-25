@@ -11,42 +11,51 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wiener's lemma on the line
 
-For a finite measure `σ` on `ℝ` with characteristic function `charFun σ t = ∫ exp(itξ) dσ(ξ)`,
-the time averages of `|charFun σ t|²` converge to the sum of the squared masses of the atoms of
-`σ` (`TauCeti.tendsto_average_norm_charFun_sq`, **Wiener's lemma**):
+For a finite measure $`\sigma` on $`\mathbb{R}` with characteristic function
+$`\operatorname{charFun}(\sigma, t) = \int e^{it\xi} \, d\sigma(\xi)`, the time averages of
+$`|\operatorname{charFun}(\sigma, t)|^2` converge to the sum of the squared masses of the atoms of
+$`\sigma` ({forward}`TauCeti.tendsto_average_norm_charFun_sq`, *Wiener's lemma*):
 
-`T⁻¹ ∫₀ᵀ |charFun σ t|² dt → ∑' ξ, σ({ξ})²` as `T → ∞`.
+$`T^{-1} \int_0^T |\operatorname{charFun}(\sigma, t)|^2 \, dt \to \sum_{\xi} \sigma(\{\xi\})^2` as
+$`T \to \infty`.
 
-More generally, for two finite measures `μ` and `ν` the averages of
-`charFun μ t * conj (charFun ν t)` converge to the common-atom sum `∑' ξ, μ({ξ}) ν({ξ})`
-(`TauCeti.tendsto_average_charFun_mul_conj`). In particular `σ` has no atoms exactly when the
-averages of `|charFun σ t|²` tend to `0` (`TauCeti.tendsto_average_norm_charFun_sq_zero_iff`).
-This is the criterion through which weak mixing of a measure-preserving flow is read off the
-spectral measures of its Koopman group.
+More generally, for two finite measures $`\mu` and $`\nu` the averages of
+$`\operatorname{charFun}(\mu, t) \cdot \operatorname{conj}(\operatorname{charFun}(\nu, t))` converge
+to the common-atom sum $`\sum_{\xi} \mu(\{\xi\}) \nu(\{\xi\})`
+({forward}`TauCeti.tendsto_average_charFun_mul_conj`). In particular $`\sigma` has no atoms exactly
+when the averages of $`|\operatorname{charFun}(\sigma, t)|^2` tend to $`0`
+({forward}`TauCeti.tendsto_average_norm_charFun_sq_zero_iff`). This is the criterion through which
+weak mixing of a measure-preserving flow is read off the spectral measures of its Koopman group.
 
 Two ingredients are of independent use.
 
 * The twisted averages of a characteristic function recover its atoms
-  (`TauCeti.tendsto_average_cexp_mul_charFun`): for every frequency `a`,
-  `T⁻¹ ∫₀ᵀ exp(-iat) charFun ρ t dt → ρ({a})`. By Fubini the average is the integral against
-  `ρ` of the kernel `T⁻¹ ∫₀ᵀ exp(it(ξ - a)) dt`, which is bounded by `1` and tends to the
-  indicator of `{a}`. Hence a bound `‖charFun ρ t‖ ≤ b` for all large `t` bounds every atom by `b`
-  (`TauCeti.measureReal_singleton_le_of_eventually_norm_charFun_le`).
-* The squared modulus `charFun σ t * conj (charFun σ t)` is the characteristic function of the
-  law of `ξ - η` under `σ ⊗ σ` (`TauCeti.charFun_map_sub_prod`), whose mass at `0` is the
-  mass `∑' ξ, σ({ξ})²` of the diagonal.
+  ({forward}`TauCeti.tendsto_average_cexp_mul_charFun`): for every frequency $`a`,
+  $`T^{-1} \int_0^T e^{-iat} \operatorname{charFun}(\rho, t) \, dt \to \rho(\{a\})`. By Fubini the
+  average is the integral against $`\rho` of the kernel $`T^{-1} \int_0^T e^{it(\xi - a)} \, dt`,
+  which is bounded by $`1` and tends to the indicator of $`\{a\}`. Hence a bound
+  $`\|\operatorname{charFun}(\rho, t)\| \le b` for all large $`t` bounds every atom by $`b`
+  ({forward}`TauCeti.measureReal_singleton_le_of_eventually_norm_charFun_le`).
+* The squared modulus
+  $`\operatorname{charFun}(\sigma, t) \cdot \operatorname{conj}(\operatorname{charFun}(\sigma, t))`
+  is the characteristic function of the law of $`\xi - \eta` under $`\sigma \otimes \sigma`
+  ({forward}`TauCeti.charFun_map_sub_prod`), whose mass at $`0` is the mass
+  $`\sum_{\xi} \sigma(\{\xi\})^2` of the diagonal.
 
 ## References
 
-* N. Wiener, *The Fourier Integral and Certain of Its Applications*, Cambridge University Press
+* N. Wiener, _The Fourier Integral and Certain of Its Applications_, Cambridge University Press
   (1933).
 
-* M. Hochman, *Notes on ergodic theory* (2012), Proposition 6.6.3, for the analogue on the circle.
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Cambridge University Press
+* M. Hochman, _Notes on ergodic theory_ (2012), Proposition 6.6.3, for the analogue on the circle.
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Cambridge University Press
   (2004), Chapter I, §7, for Wiener's theorem on the Fourier–Stieltjes coefficients of a measure
   on the circle.
 -/
@@ -58,9 +67,10 @@ open scoped RealInnerProductSpace ComplexConjugate
 
 namespace TauCeti
 
-/-- **Atoms from twisted averages of a characteristic function.** For a finite measure `ρ` on `ℝ`
-and a frequency `a`, the averages `T⁻¹ ∫₀ᵀ exp(-iat) charFun ρ t dt` converge to the mass
-`ρ({a})` as `T → ∞`. -/
+/-- *Atoms from twisted averages of a characteristic function.* For a finite measure {lean}`ρ` on
+$`\mathbb{R}` and a frequency {lean}`a`, the averages
+$`T^{-1} \int_0^T e^{-iat} \operatorname{charFun}(\rho, t) \, dt` converge to the mass
+$`\rho(\{a\})` as $`T \to \infty`. -/
 theorem tendsto_average_cexp_mul_charFun (ρ : Measure ℝ) [IsFiniteMeasure ρ] (a : ℝ) :
     Tendsto (fun T : ℝ ↦ (T : ℂ)⁻¹ * ∫ t in (0 : ℝ)..T, cexp (-(a * t) * I) * charFun ρ t)
       atTop (𝓝 (ρ.real {a} : ℂ)) := by
@@ -102,9 +112,10 @@ theorem tendsto_average_cexp_mul_charFun (ρ : Measure ℝ) [IsFiniteMeasure ρ]
     rw [norm_mul, norm_inv, norm_real, Real.norm_of_nonneg hT.le, inv_mul_le_one₀ hT]
     exact (norm_integral_cexp_le _ 0 T).trans_eq (by rw [sub_zero, abs_of_pos hT])
 
-/-- **An eventual bound on the characteristic function bounds the atoms.** If the characteristic
-function of a finite measure `ρ` on `ℝ` satisfies `‖charFun ρ t‖ ≤ b` for all large `t`, then every
-atom of `ρ` has mass at most `b`. -/
+/-- *An eventual bound on the characteristic function bounds the atoms.* If the characteristic
+function of a finite measure {lean}`ρ` on $`\mathbb{R}` satisfies
+$`\|\operatorname{charFun}(\rho, t)\| \le b` for all large $`t`, then every atom of {lean}`ρ` has
+mass at most {lean}`b`. -/
 theorem measureReal_singleton_le_of_eventually_norm_charFun_le (ρ : Measure ℝ) [IsFiniteMeasure ρ]
     {b : ℝ} (h : ∀ᶠ t in atTop, ‖charFun ρ t‖ ≤ b) (a : ℝ) : ρ.real {a} ≤ b := by
   obtain ⟨R, hR⟩ := eventually_atTop.1 (h.and (eventually_ge_atTop 0))
@@ -139,8 +150,9 @@ theorem measureReal_singleton_le_of_eventually_norm_charFun_le (ρ : Measure ℝ
   have hle := le_of_tendsto_of_tendsto (tendsto_average_cexp_mul_charFun ρ a).norm hlim hbound
   rwa [norm_real, Real.norm_of_nonneg measureReal_nonneg] at hle
 
-/-- The characteristic function of the law of `x - y` under `μ ⊗ ν` is
-`charFun μ t * conj (charFun ν t)`. For `ν = μ` it is the squared modulus of `charFun μ t`. -/
+/-- The characteristic function of the law of $`x - y` under $`\mu \otimes \nu` is
+{lean}`charFun μ t * conj (charFun ν t)`. For $`\nu = \mu` it is the squared modulus of
+{lean}`charFun μ t`. -/
 theorem charFun_map_sub_prod {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub₂ E]
     (μ ν : Measure E) [SFinite μ] [SFinite ν] (t : E) :
@@ -152,9 +164,10 @@ theorem charFun_map_sub_prod {E : Type*} [SeminormedAddCommGroup E] [InnerProduc
   push_cast
   ring_nf
 
-/-- **Bilinear Wiener lemma** on the line: for finite measures `μ` and `ν` on `ℝ`, the time
-averages `T⁻¹ ∫₀ᵀ charFun μ t * conj (charFun ν t) dt` converge, as `T → ∞`, to the common-atom
-sum `∑' ξ, μ({ξ}) ν({ξ})`. -/
+/-- *Bilinear Wiener lemma* on the line: for finite measures {lean}`μ` and {lean}`ν` on
+$`\mathbb{R}`, the time averages
+$`T^{-1} \int_0^T \operatorname{charFun}(\mu, t) \cdot \operatorname{conj}(\operatorname{charFun}(\nu, t)) \, dt`
+converge, as $`T \to \infty`, to the common-atom sum $`\sum_{\xi} \mu(\{\xi\}) \nu(\{\xi\})`. -/
 theorem tendsto_average_charFun_mul_conj (μ ν : Measure ℝ) [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] :
     Tendsto (fun T : ℝ ↦ (T : ℂ)⁻¹ * ∫ t in (0 : ℝ)..T, charFun μ t * conj (charFun ν t))
@@ -172,10 +185,10 @@ theorem tendsto_average_charFun_mul_conj (μ ν : Measure ℝ) [IsFiniteMeasure 
   simp only [ofReal_zero, zero_mul, neg_zero, exp_zero, one_mul]
   simp_rw [ρ, charFun_map_sub_prod]
 
-/-- **Wiener's lemma** on the line: for a finite measure `σ` on `ℝ`, the time averages
-`T⁻¹ ∫₀ᵀ |charFun σ t|² dt` of the squared modulus of its characteristic function converge, as
-`T → ∞`, to the sum `∑' ξ, σ({ξ})²` of the squared masses of its atoms. All but countably many
-terms of the sum vanish. -/
+/-- *Wiener's lemma* on the line: for a finite measure {lean}`σ` on $`\mathbb{R}`, the time averages
+$`T^{-1} \int_0^T |\operatorname{charFun}(\sigma, t)|^2 \, dt` of the squared modulus of its
+characteristic function converge, as $`T \to \infty`, to the sum $`\sum_{\xi} \sigma(\{\xi\})^2` of
+the squared masses of its atoms. All but countably many terms of the sum vanish. -/
 theorem tendsto_average_norm_charFun_sq (σ : Measure ℝ) [IsFiniteMeasure σ] :
     Tendsto (fun T : ℝ ↦ T⁻¹ * ∫ t in (0 : ℝ)..T, ‖charFun σ t‖ ^ 2)
       atTop (𝓝 (∑' ξ : ℝ, σ.real {ξ} ^ 2)) := by
@@ -185,8 +198,9 @@ theorem tendsto_average_norm_charFun_sq (σ : Measure ℝ) [IsFiniteMeasure σ] 
   simp_rw [Function.comp_apply, mul_conj', ← ofReal_pow, intervalIntegral.integral_ofReal,
     ← ofReal_inv, ← ofReal_mul, ofReal_re]
 
-/-- For a finite measure `σ` on `ℝ`, the time averages `T⁻¹ ∫₀ᵀ |charFun σ t|² dt` tend to `0` as
-`T → ∞` if and only if `σ` has no atoms. -/
+/-- For a finite measure {lean}`σ` on $`\mathbb{R}`, the time averages
+$`T^{-1} \int_0^T |\operatorname{charFun}(\sigma, t)|^2 \, dt` tend to $`0` as $`T \to \infty` if
+and only if {lean}`σ` has no atoms. -/
 theorem tendsto_average_norm_charFun_sq_zero_iff (σ : Measure ℝ) [IsFiniteMeasure σ] :
     Tendsto (fun T : ℝ ↦ T⁻¹ * ∫ t in (0 : ℝ)..T, ‖charFun σ t‖ ^ 2) atTop (𝓝 0) ↔
       ∀ ξ : ℝ, σ {ξ} = 0 := by

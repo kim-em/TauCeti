@@ -11,11 +11,13 @@ public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
 import TauCeti.Probability.Quantile
 
+set_option doc.verso true
+
 /-!
 # Measurable selection of an occurrence
 
 A measurable family of finite integer-valued measures on a standard Borel space
-admits a measurable selection of an occurrence, with `none` exactly for zero
+admits a measurable selection of an occurrence, with {name}`none` exactly for zero
 measures. Selected locations have mass at least one, so multiplicities are retained.
 This is the selection step for enumerating occurrences and subsequently attaching
 independent marks to them.
@@ -24,12 +26,12 @@ On the real line, a sufficiently low quantile of the normalized measure selects 
 first occurrence: the open ray below it has mass less than one, hence zero by
 integrality. A measurable embedding into the real line gives the standard Borel case.
 No topology on the parameter space is required. The construction uses
-`MeasureTheory.Measure.measurable_quantile_cdf_family` and Mathlib's
-`measurableEmbedding_embeddingReal`.
+{name}`MeasureTheory.Measure.measurable_quantile_cdf_family` and Mathlib's
+{name (full := MeasureTheory.measurableEmbedding_embeddingReal)}`measurableEmbedding_embeddingReal`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 6 (measurable enumeration and multiplicities).
 -/
 
@@ -154,7 +156,7 @@ theorem _root_.Measurable.exists_one_le_singleton {α X : Type*} [MeasurableSpac
     exact h
 
 /-- A measurable family of finite integer-valued measures admits an optional measurable
-occurrence selection. It returns `none` exactly for the zero measure, and each selected
+occurrence selection. It returns {name}`none` exactly for the zero measure, and each selected
 location has mass at least one. This includes empty state spaces and zero measures. -/
 theorem _root_.Measurable.exists_option_one_le_singleton {α X : Type*} [MeasurableSpace α]
     [MeasurableSpace X] [StandardBorelSpace X] {μ : α → Measure X} (hm : Measurable μ)

@@ -8,47 +8,52 @@ module
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of dominated convergence for Lebesgue integrals
 
-This file records a squeeze principle: if `f n ≤ g n + h n` and the integrals of `g n` and
-`h n` tend to `0`, so does the integral of `f n`; and the reverse Fatou lemma for integrals over
-sets: the integrals of a function of finite integral over measurable sets `s n` have limit
-superior at most its integral over `limsup s n`, the set of points lying in infinitely many
-`s n`.
+This file records a squeeze principle: if $`f n \le g n + h n` and the integrals of $`g(n)` and
+$`h(n)` tend to $`0`, so does the integral of $`f(n)`; and the reverse Fatou lemma for integrals
+over sets: the integrals of a function of finite integral over measurable sets $`s(n)` have limit
+superior at most its integral over $`\limsup(s, n)`, the set of points lying in infinitely many
+$`s(n)`.
 
 Bounded scalar coefficients, or bounded continuous linear maps composed on the left, converging
-almost everywhere preserve `L¹` convergence of vector-valued sequences. This lets products pass
-to the limit when the coefficient convergence is pointwise and the vector-valued factor converges
-only in `L¹`. Scalars converging almost everywhere with eventually bounded distance to their
-limit `χ₀` give `∫⁻ edist (χ n • u) (χ₀ • u) → 0` for a fixed `u` with `∫⁻ edist u 0 < ∞`,
-for any bounded scalar action on a pseudometric space, with no measurability assumed.
-Postcomposition with a Lipschitz map preserves `L¹` convergence as well.
+almost everywhere preserve $`L^1` convergence of vector-valued sequences. This lets products pass to
+the limit when the coefficient convergence is pointwise and the vector-valued factor converges only
+in $`L^1`. Scalars converging almost everywhere with eventually bounded distance to their limit
+$`\chi_0` give $`\int^- \operatorname{edist}(\chi(n) \cdot u, \chi_0 \cdot u) \to 0` for a fixed
+$`u` with $`\int^- \operatorname{edist}(u, 0) < \infty`, for any bounded scalar action on a
+pseudometric space, with no measurability assumed. Postcomposition with a Lipschitz map preserves
+$`L^1` convergence as well.
 
 ## Main statements
 
-* `TauCeti.tendsto_lintegral_zero_of_le_add`: the integral of a function bounded by the sum of
-  two functions with integrals tending to `0` tends to `0`.
-* `TauCeti.tendsto_setLIntegral_enorm_add_sub`: `L¹` convergence on a set is preserved by sums.
-* `TauCeti.tendsto_lintegral_zero_of_le_enorm_sub_mul_add`: errors bounded by
-  `‖c i - c₀‖ₑ ‖g₀‖ₑ + M ‖g i - g₀‖ₑ`, for bounded almost everywhere convergent `c i` and
-  `g i → g₀` in `L¹`, have integrals tending to `0`.
-* `TauCeti.tendsto_lintegral_enorm_smul_sub`: bounded, almost everywhere convergent scalar
-  coefficients preserve `L¹` convergence in any seminormed module.
-* `TauCeti.tendsto_lintegral_edist_smul_smul`: if `χ n → χ₀` almost everywhere and
-  `dist (χ n) χ₀` is eventually bounded almost everywhere, then
-  `∫⁻ edist (χ n • u) (χ₀ • u) → 0` for every `u` with `∫⁻ edist u 0 < ∞`; neither the scalars
-  nor `u` need be measurable.
-* `TauCeti.tendsto_lintegral_enorm_clm_comp_sub`: the same for compositions with bounded,
+* {forward}`TauCeti.tendsto_lintegral_zero_of_le_add`: the integral of a function bounded by the sum
+  of two functions with integrals tending to $`0` tends to $`0`.
+* {forward}`TauCeti.tendsto_setLIntegral_enorm_add_sub`: $`L^1` convergence on a set is preserved by
+  sums.
+* {forward}`TauCeti.tendsto_lintegral_zero_of_le_enorm_sub_mul_add`: errors bounded by
+  $`\|c(i) - c_0\|_e \|g_0\|_e + M \|g(i) - g_0\|_e`, for bounded almost everywhere convergent
+  $`c(i)` and $`g i \to g_0` in $`L^1`, have integrals tending to $`0`.
+* {forward}`TauCeti.tendsto_lintegral_enorm_smul_sub`: bounded, almost everywhere convergent scalar
+  coefficients preserve $`L^1` convergence in any seminormed module.
+* {forward}`TauCeti.tendsto_lintegral_edist_smul_smul`: if $`\chi n \to \chi_0` almost everywhere
+  and $`\operatorname{dist}(\chi(n), \chi_0)` is eventually bounded almost everywhere, then
+  $`\int^- \operatorname{edist}(\chi(n) \cdot u, \chi_0 \cdot u) \to 0` for every $`u` with
+  $`\int^- \operatorname{edist}(u, 0) < \infty`; neither the scalars nor $`u` need be measurable.
+* {forward}`TauCeti.tendsto_lintegral_enorm_clm_comp_sub`: the same for compositions with bounded,
   almost everywhere convergent continuous linear maps.
-* `LipschitzWith.tendsto_lintegral_enorm_comp_sub`: postcomposition with a Lipschitz map
-  preserves `L¹` convergence.
-* `TauCeti.limsup_setLIntegral_le`: `limsup ∫⁻_{s n} f ≤ ∫⁻_{limsup s n} f` when the `s n` lie
-  in a set over which `f` has finite integral.
-* `TauCeti.tendsto_lintegral_filter_limsup_of_dominated_convergence`: dominated convergence of
-  `∫⁻ x, F j x ∂μ` to `∫⁻ x, limsup (fun j ↦ F j x) l ∂μ` under almost-everywhere convergence to
-  some limit, without requiring a globally named limit function.
+* {forward}`LipschitzWith.tendsto_lintegral_enorm_comp_sub`: postcomposition with a Lipschitz map
+  preserves $`L^1` convergence.
+* {forward}`TauCeti.limsup_setLIntegral_le`: $`\limsup \int^-_{s(n)} f \le \int^-_{\limsup(s, n)} f`
+  when the $`s(n)` lie in a set over which $`f` has finite integral.
+* {forward}`TauCeti.tendsto_lintegral_filter_limsup_of_dominated_convergence`: dominated convergence
+  of $`\int^- F(j, x) \, d\mu(x)` to $`\int^- \limsup_{j \to l} F(j, x) \, d\mu(x)` under
+  almost-everywhere convergence to some limit, without requiring a globally named limit function.
 -/
 
 public section
@@ -60,8 +65,9 @@ open scoped ENNReal NNReal
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- If eventually `f i ≤ g i + h i` almost everywhere and `g i` is almost everywhere measurable,
-and the Lebesgue integrals of `g i` and `h i` tend to `0`, then so do those of `f i`. -/
+/-- If eventually $`f i \le g i + h i` almost everywhere and $`g(i)` is almost everywhere
+measurable, and the Lebesgue integrals of $`g(i)` and $`h(i)` tend to $`0`, then so do those of
+$`f(i)`. -/
 theorem tendsto_lintegral_zero_of_le_add {ι : Type*} {l : Filter ι} {f g h : ι → α → ℝ≥0∞}
     (hfgh : ∀ᶠ i in l, f i ≤ᵐ[μ] g i + h i) (hg : ∀ᶠ i in l, AEMeasurable (g i) μ)
     (hgt : Tendsto (fun i ↦ ∫⁻ x, g i x ∂μ) l (𝓝 0))
@@ -73,7 +79,7 @@ theorem tendsto_lintegral_zero_of_le_add {ι : Type*} {l : Filter ι} {f g h : �
   rw [← lintegral_add_left' hgi]
   exact lintegral_mono_ae hi
 
-/-- If two families converge in `L¹` on `W`, so does their sum. Only the errors of the first
+/-- If two families converge in $`L^1` on {lean}`W`, so does their sum. Only the errors of the first
 family need to be almost everywhere strongly measurable. -/
 theorem tendsto_setLIntegral_enorm_add_sub {H ι : Type*} [NormedAddCommGroup H] {W : Set α}
     {l : Filter ι} {a b : ι → α → H} {a₀ b₀ : α → H}
@@ -86,11 +92,11 @@ theorem tendsto_setLIntegral_enorm_add_sub {H ι : Type*} [NormedAddCommGroup H]
       simpa only [Pi.add_apply, add_sub_add_comm] using eNorm_add_le _ _)
     (.of_forall fun n ↦ (ha n).eNorm) h₁ h₂
 
-/-- **Errors of products with bounded, almost everywhere convergent coefficients.** Let the
-coefficients `c i` be bounded by `M` and converge almost everywhere to `c₀`, and let `g i → g₀` in
-`L¹`. If the errors `F i` are bounded by `‖c i - c₀‖ₑ ‖g₀‖ₑ + M ‖g i - g₀‖ₑ`, then their integrals
-tend to `0`. This is the common estimate behind products such as `c i • g i` and compositions of
-linear maps. -/
+/-- *Errors of products with bounded, almost everywhere convergent coefficients.* Let the
+coefficients $`c(i)` be bounded by {lean}`M` and converge almost everywhere to {lean}`c₀`, and let
+$`g i \to g_0` in $`L^1`. If the errors $`F(i)` are bounded by
+$`\|c(i) - c_0\|_e \|g_0\|_e + M \|g(i) - g_0\|_e`, then their integrals tend to $`0`. This is the
+common estimate behind products such as $`c i \cdot g i` and compositions of linear maps. -/
 theorem tendsto_lintegral_zero_of_le_enorm_sub_mul_add {X Y : Type*} [SeminormedAddCommGroup X]
     [SeminormedAddCommGroup Y] {ν : Measure α} {M : ℝ≥0} {c : ℕ → α → X} {c₀ : α → X}
     {g : ℕ → α → Y} {g₀ : α → Y} {F : ℕ → α → ℝ≥0∞}
@@ -120,10 +126,10 @@ theorem tendsto_lintegral_zero_of_le_enorm_sub_mul_add {X Y : Type*} [Seminormed
       (hlim.mono fun x hx => by
         simpa using ENNReal.Tendsto.mul_const (hx.sub_const (c₀ x)).eNorm (Or.inr eNorm_ne_top))
 
-/-- If bounded coefficients `c i` converge almost everywhere to `c₀` and `g i → g₀` in `L¹`,
-then `c i • g i → c₀ • g₀` in `L¹`. The coefficients lie in any seminormed ring `𝕜` and the
-functions take values in any seminormed `𝕜`-module with multiplicative norm of scalar
-multiplication. -/
+/-- If bounded coefficients $`c(i)` converge almost everywhere to {lean}`c₀` and $`g i \to g_0` in
+$`L^1`, then $`c i \cdot g i \to c_0 \cdot g_0` in $`L^1`. The coefficients lie in any seminormed
+ring {lean}`𝕜` and the functions take values in any seminormed {lean}`𝕜`-module with multiplicative
+norm of scalar multiplication. -/
 theorem tendsto_lintegral_enorm_smul_sub {𝕜 E : Type*} [SeminormedRing 𝕜]
     [SeminormedAddCommGroup E] [Module 𝕜 E] [NormSMulClass 𝕜 E]
     {ν : Measure α} {M : ℝ≥0} {c : ℕ → α → 𝕜} {c₀ : α → 𝕜} {g : ℕ → α → E} {g₀ : α → E}
@@ -148,14 +154,18 @@ theorem tendsto_lintegral_enorm_smul_sub {𝕜 E : Type*} [SeminormedRing 𝕜]
   gcongr
   exact eNorm_le_coe.2 hx
 
-/-- **Scalar multiples of a fixed function converge.** If the scalars `χ n x` converge to `χ₀ x`
-almost everywhere and are eventually within a constant distance `C` of `χ₀ x` almost everywhere,
-then `∫⁻ edist (χ n • u) (χ₀ • u)` tends to `0` for every `u` with `∫⁻ edist u 0 < ∞`, by
-dominated convergence. The scalars act boundedly on any pseudometric space with zero. Neither the
-scalars nor `u` need be measurable, in which case these integrals are lower integrals. In a
-seminormed additive group, `edist a b = ‖a - b‖ₑ` (`eDist_eq_eNorm_sub`), so the integrals are
-`∫⁻ ‖χ n • u - χ₀ • u‖ₑ`; if `χ n • u - χ₀ • u` is eventually a.e.-strongly measurable, then
-`eLpNorm (χ n • u - χ₀ • u) 1 μ → 0` (by `eLpNorm_one_eq_lintegral_eNorm`). -/
+/-- *Scalar multiples of a fixed function converge.* If the scalars $`\chi n x` converge to
+$`\chi_0 x` almost everywhere and are eventually within a constant distance {lean}`C` of $`\chi_0 x`
+almost everywhere, then $`\int^- \operatorname{edist}(\chi(n) \cdot u, \chi_0 \cdot u)` tends to
+$`0` for every {lean}`u` with {lean}`∫⁻ x, edist (u x) 0 ∂μ < ∞`, by dominated convergence. The
+scalars act boundedly on any pseudometric space with zero. Neither the scalars nor {lean}`u` need be
+measurable, in which case these integrals are lower integrals. In a seminormed additive group,
+$`\operatorname{edist}(a, b) = \|a - b\|_e` ({name}`eDist_eq_eNorm_sub`), so the integrals are
+$`\int^- \|\chi(n) \cdot u - \chi_0 \cdot u\|_e`; if $`\chi n \cdot u - \chi_0 \cdot u` is
+eventually a.e.-strongly measurable, then
+$`\operatorname{eLpNorm}(\chi(n) \cdot u - \chi_0 \cdot u, 1, \mu) \to 0` (by
+{name (scope := "Mathlib.MeasureTheory.Function.LpSeminorm.Defs")}`MeasureTheory.eLpNorm_one_eq_lintegral_eNorm`).
+-/
 theorem tendsto_lintegral_edist_smul_smul {𝕜 E ι : Type*} [PseudoMetricSpace 𝕜] [Zero 𝕜]
     [PseudoMetricSpace E] [Zero E] [SMul 𝕜 E] [IsBoundedSMul 𝕜 E]
     {l : Filter ι} [l.IsCountablyGenerated] {χ : ι → α → 𝕜} {χ₀ : α → 𝕜} {u : α → E} {C : ℝ}
@@ -189,8 +199,9 @@ theorem tendsto_lintegral_edist_smul_smul {𝕜 E ι : Type*} [PseudoMetricSpace
   simpa using tendsto_lintegral_filter_of_dominated_convergence (f := fun _ => 0) _
     (.of_forall hgm) hdom hfin hzero
 
-/-- If bounded continuous linear maps `c i` converge almost everywhere to `c₀` and `g i → g₀` in
-`L¹`, then the compositions `(c i).comp (g i)` converge to `c₀.comp g₀` in `L¹`. -/
+/-- If bounded continuous linear maps $`c(i)` converge almost everywhere to {lean}`c₀` and
+$`g i \to g_0` in $`L^1`, then the compositions $`c(i) \circ g(i)` converge to $`c_0 \circ g_0` in
+$`L^1`. -/
 theorem tendsto_lintegral_enorm_clm_comp_sub {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] {ν : Measure α} {M : ℝ≥0}
@@ -212,8 +223,9 @@ theorem tendsto_lintegral_enorm_clm_comp_sub {𝕜 E F G : Type*} [NontriviallyN
   exact (ContinuousLinearMap.opENorm_comp_le _ _).trans
     (mul_le_mul_left (eNorm_le_coe.2 hx) _)
 
-/-- A `K`-Lipschitz map preserves `L¹` convergence: if `f i → f₀` in `L¹`, then
-`g ∘ f i → g ∘ f₀` in `L¹`, since `‖g (f i) - g f₀‖ₑ ≤ K ‖f i - f₀‖ₑ` pointwise. -/
+/-- A {lean}`K`-Lipschitz map preserves $`L^1` convergence: if $`f i \to f_0` in $`L^1`, then
+$`g \circ f i \to g \circ f_0` in $`L^1`, since $`\|g(f(i)) - g(f_0)\|_e \le K \|f(i) - f_0\|_e`
+pointwise. -/
 theorem _root_.LipschitzWith.tendsto_lintegral_enorm_comp_sub {ι X Y : Type*}
     [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y] {l : Filter ι} {ν : Measure α}
     {K : ℝ≥0} {g : X → Y} (hg : LipschitzWith K g) {f : ι → α → X} {f₀ : α → X}
@@ -226,10 +238,11 @@ theorem _root_.LipschitzWith.tendsto_lintegral_enorm_comp_sub {ι X Y : Type*}
   exact lintegral_mono fun x => by
     simpa only [eDist_eq_eNorm_sub] using hg.edist_le_mul (f i x) (f₀ x)
 
-/-- **The reverse Fatou lemma for integrals over sets.** Let the sets `s n` be measurable and
-contained in a set `t` over which `f` is almost everywhere measurable with finite integral. Then
-the limit superior of the integrals of `f` over `s n` is at most the integral of `f` over
-`limsup s n`, the set of points that lie in `s n` for infinitely many `n`. -/
+/-- *The reverse Fatou lemma for integrals over sets.* Let the sets $`s(n)` be measurable and
+contained in a set {lean}`t` over which {lean}`f` is almost everywhere measurable with finite
+integral. Then the limit superior of the integrals of {lean}`f` over $`s(n)` is at most the integral
+of {lean}`f` over $`\limsup(s, n)`, the set of points that lie in $`s(n)` for infinitely many $`n`.
+-/
 theorem limsup_setLIntegral_le {f : α → ℝ≥0∞} {s : ℕ → Set α} {t : Set α}
     (hf : AEMeasurable f (μ.restrict t)) (hs : ∀ n, MeasurableSet (s n)) (hst : ∀ n, s n ⊆ t)
     (ht : ∫⁻ x in t, f x ∂μ ≠ ∞) :
@@ -255,8 +268,8 @@ theorem limsup_setLIntegral_le {f : α → ℝ≥0∞} {s : ℕ → Set α} {t :
     rw [limsup_congr (hx.mono fun n hn ↦ Set.indicator_of_notMem hn _)]
     simp
 
-/-- **Dominated convergence to the pointwise `limsup`**, requiring only almost-everywhere
-convergence to *some* limit rather than a globally named limit function. -/
+/-- *Dominated convergence to the pointwise {name}`limsup`*, requiring only almost-everywhere
+convergence to _some_ limit rather than a globally named limit function. -/
 theorem tendsto_lintegral_filter_limsup_of_dominated_convergence {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {F : ι → α → ℝ≥0∞} (bound : α → ℝ≥0∞)
     (hF_meas : ∀ᶠ j in l, AEMeasurable (F j) μ)

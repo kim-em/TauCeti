@@ -11,61 +11,75 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pushforward of Haar measure on `(ι → 𝕜)ˣ` under coordinatewise `log ‖·‖`
+# Pushforward of Haar measure on $`(\iota \to \mathbb{k})^x` under coordinatewise $`\log \|\cdot\|`
 
-For a proper normed division ring `𝕜` over `ℝ` (such as `ℝ` or `ℂ`) and an index type `ι`, the
-coordinatewise log-norm map `a ↦ fun x ↦ Real.log ‖a.val x‖` from `(ι → 𝕜)ˣ` to `ι → ℝ` is
-measurable (`Units.measurable_pi_log_norm`), pushes any left-invariant measure `μ` on `(ι → 𝕜)ˣ`
-forward to a left-translation-invariant measure on `ι → ℝ`
-(`MeasureTheory.Measure.isAddLeftInvariant_map_units_pi_log_norm`), and preserves finiteness on
-compact sets when `ι` is countable
-(`MeasureTheory.Measure.isFiniteMeasureOnCompacts_map_units_pi_log_norm`).
+For a proper normed division ring $`\mathbb{k}` over $`\mathbb{R}` (such as $`\mathbb{R}` or
+$`\mathbb{C}`) and an index type $`\iota`, the coordinatewise log-norm map
+$`a \mapsto (x \mapsto \log \|a(x)\|)` from $`(\iota \to \mathbb{k})^x` to $`\iota \to \mathbb{R}`
+is measurable ({forward}`Units.measurable_pi_log_norm`), pushes any left-invariant measure $`\mu` on
+$`(\iota \to \mathbb{k})^x` forward to a left-translation-invariant measure on
+$`\iota \to \mathbb{R}` ({forward}`MeasureTheory.Measure.isAddLeftInvariant_map_units_pi_log_norm`),
+and preserves finiteness on compact sets when $`\iota` is countable
+({forward}`MeasureTheory.Measure.isFiniteMeasureOnCompacts_map_units_pi_log_norm`).
 
-When `ι` is finite, uniqueness of additive Haar measure
-(`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`) identifies this pushforward with a scalar
-multiple of Lebesgue measure on `ι → ℝ`. Consequently, pulling back any Lebesgue-integrable
-function `f : (ι → ℝ) → E` along coordinatewise `log ‖·‖` yields a `μ`-integrable function
-(`MeasureTheory.Measure.integrable_comp_units_pi_log_norm`), and in particular the radial majorant
-`a ↦ ∏ x, (1 + Real.log ‖a.val x‖ ^ 2)⁻¹` is `μ`-integrable on `(ι → 𝕜)ˣ`
-(`MeasureTheory.Measure.integrable_prod_inv_one_add_log_norm_sq`), including for `Measure.haar` on
-`(ι → ℂ)ˣ`. For the exact integral `(4π²) ^ #Φ` on `ℂ^Φ` and `(ℂˣ)^Φ` against the normalized
-product measures `Measure.pi (fun _ ↦ complexMultHaar)` and
-`Measure.pi (fun _ ↦ complexUnitsMultHaar)`, see
-`TauCeti/MeasureTheory/Measure/Haar/ArchimedeanMultHaar/Radial.lean`.
+When $`\iota` is finite, uniqueness of additive Haar measure
+({name}`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`) identifies this pushforward with a scalar
+multiple of Lebesgue measure on $`\iota \to \mathbb{R}`. Consequently, pulling back any
+Lebesgue-integrable function $`f : (\iota \to \mathbb{R}) \to E` along coordinatewise
+$`\log \|\cdot\|` yields a $`\mu`-integrable function
+({forward}`MeasureTheory.Measure.integrable_comp_units_pi_log_norm`), and in particular the radial
+majorant $`a \mapsto \prod_x (1 + \log(\|a(x)\|)^2)^{-1}` is $`\mu`-integrable on
+$`(\iota \to \mathbb{k})^x`
+({forward}`MeasureTheory.Measure.integrable_prod_inv_one_add_log_norm_sq`), including for
+{name (full := MeasureTheory.Measure.haar)}`Measure.haar` on $`(\iota \to \mathbb{C})^x`. For the
+exact integral $`(4\pi^2)^{\#\Phi}` on $`\mathbb{C}^{\Phi}` and $`(\mathbb{C}^x)^{\Phi}` against the
+normalized product measures the product over $`\Phi` of copies of $`\operatorname{complexMultHaar}`
+and the product over $`\Phi` of copies of $`\operatorname{complexUnitsMultHaar}`, see
+{module -checked}`TauCeti.MeasureTheory.Measure.Haar.ArchimedeanMultHaar.Radial`.
 
 ## Main results
 
-* `Units.measurable_pi_log_norm`: coordinatewise `a ↦ fun x ↦ Real.log ‖a.val x‖` is measurable
-  from `(ι → 𝕜)ˣ` to `ι → ℝ`.
-* `MeasureTheory.Measure.isAddLeftInvariant_map_units_pi_log_norm`: `IsAddLeftInvariant` instance
-  for the coordinatewise log-norm pushforward of a left-invariant measure on `(ι → 𝕜)ˣ`.
-* `MeasureTheory.Measure.isFiniteMeasureOnCompacts_map_units_pi_log_norm`:
-  `IsFiniteMeasureOnCompacts` instance for the coordinatewise log-norm pushforward of a measure
-  finite on compacts on `(ι → 𝕜)ˣ`.
-* `MeasureTheory.Measure.integrable_comp_units_pi_log_norm`: pullback of a Lebesgue-integrable
-  function on `ι → ℝ` along coordinatewise `log ‖·‖` is integrable on `(ι → 𝕜)ˣ`.
-* `MeasureTheory.Measure.integrable_prod_inv_one_add_log_norm_sq`: the radial majorant
-  `a ↦ ∏ x, (1 + Real.log ‖a.val x‖ ^ 2)⁻¹` is integrable on `(ι → 𝕜)ˣ` for any left-invariant
-  measure finite on compacts (in particular, `Measure.haar` on `(ι → ℂ)ˣ`).
+* {forward}`Units.measurable_pi_log_norm`: coordinatewise $`a \mapsto (x \mapsto \log \|a(x)\|)` is
+  measurable from $`(\iota \to \mathbb{k})^x` to $`\iota \to \mathbb{R}`.
+* {forward}`MeasureTheory.Measure.isAddLeftInvariant_map_units_pi_log_norm`:
+  {name (full := MeasureTheory.Measure.IsAddLeftInvariant)}`IsAddLeftInvariant` instance for the
+  coordinatewise log-norm pushforward of a left-invariant measure on $`(\iota \to \mathbb{k})^x`.
+* {forward}`MeasureTheory.Measure.isFiniteMeasureOnCompacts_map_units_pi_log_norm`:
+  {name (full := MeasureTheory.IsFiniteMeasureOnCompacts)}`IsFiniteMeasureOnCompacts` instance for
+  the coordinatewise log-norm pushforward of a measure finite on compacts on
+  $`(\iota \to \mathbb{k})^x`.
+* {forward}`MeasureTheory.Measure.integrable_comp_units_pi_log_norm`: pullback of a
+  Lebesgue-integrable function on $`\iota \to \mathbb{R}` along coordinatewise $`\log \|\cdot\|` is
+  integrable on $`(\iota \to \mathbb{k})^x`.
+* {forward}`MeasureTheory.Measure.integrable_prod_inv_one_add_log_norm_sq`: the radial majorant
+  $`a \mapsto \prod_x (1 + \log(\|a(x)\|)^2)^{-1}` is integrable on $`(\iota \to \mathbb{k})^x` for
+  any left-invariant measure finite on compacts (in particular,
+  {name (full := MeasureTheory.Measure.haar)}`Measure.haar` on $`(\iota \to \mathbb{C})^x`).
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/Lib/SiegelWeil/Tower/PrincipalIdeles.lean`
-(`New.integrable_prod_inv_one_add_log_sq`), extracting and generalizing the coordinatewise
-log-norm pushforward mechanism from `(ι → ℂ)ˣ` with `Measure.haar` to any proper normed division
-ring `𝕜` over `ℝ`, any left-invariant measure `μ` finite on compacts, and arbitrary
-Lebesgue-integrable functions `f : (ι → ℝ) → E`.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC), its file grh/src/Lib/SiegelWeil/Tower/PrincipalIdeles.lean (the source's lemma on
+integrability of the product of inverses of one plus the squared log), extracting and generalizing
+the coordinatewise log-norm pushforward mechanism from $`(\iota \to \mathbb{C})^x` with
+{name (full := MeasureTheory.Measure.haar)}`Measure.haar` to any proper normed division ring
+$`\mathbb{k}` over $`\mathbb{R}`, any left-invariant measure $`\mu` finite on compacts, and
+arbitrary Lebesgue-integrable functions $`f : (\iota \to \mathbb{R}) \to E`.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
 
 open MeasureTheory
 
-/-- The coordinatewise log-norm map `a ↦ fun x ↦ Real.log ‖a.val x‖` from `(ι → 𝕜)ˣ` to `ι → ℝ`
-is measurable. -/
+/-- The coordinatewise log-norm map {lean}`fun (a : (ι → 𝕜)ˣ) (x : ι) ↦ Real.log ‖a.val x‖` from
+$`(\iota \to \mathbb{k})^x` to $`\iota \to \mathbb{R}` is measurable. -/
 theorem Units.measurable_pi_log_norm {ι 𝕜 : Type*} [NormedDivisionRing 𝕜]
     [MeasurableSpace (ι → 𝕜)ˣ] [OpensMeasurableSpace (ι → 𝕜)ˣ] :
     Measurable fun (a : (ι → 𝕜)ˣ) (x : ι) ↦ Real.log ‖a.val x‖ :=
@@ -118,8 +132,8 @@ private lemma log_norm_preimage_subset_image_polarUnits (K : Set (ι → ℝ)) :
 
 variable [MeasurableSpace (ι → 𝕜)ˣ] [OpensMeasurableSpace (ι → 𝕜)ˣ]
 
-/-- Pushing a left-invariant measure on `(ι → 𝕜)ˣ` forward along coordinatewise `log ‖·‖`
-yields a left-translation-invariant measure on `ι → ℝ`. -/
+/-- Pushing a left-invariant measure on $`(\iota \to \mathbb{k})^x` forward along coordinatewise
+$`\log \|\cdot\|` yields a left-translation-invariant measure on $`\iota \to \mathbb{R}`. -/
 instance isAddLeftInvariant_map_units_pi_log_norm {μ : Measure (ι → 𝕜)ˣ}
     [MeasurableMul (ι → 𝕜)ˣ] [μ.IsMulLeftInvariant] :
     (μ.map fun a x ↦ Real.log ‖a.val x‖).IsAddLeftInvariant := by
@@ -139,8 +153,9 @@ instance isAddLeftInvariant_map_units_pi_log_norm {μ : Measure (ι → 𝕜)ˣ}
   exact ((Units.measurable_pi_log_norm.measurePreserving μ).of_semiconj h_mul h_conj
     (measurable_const_add t)).map_eq
 
-/-- Pushing a measure finite on compacts on `(ι → 𝕜)ˣ` forward along coordinatewise `log ‖·‖`
-yields a measure finite on compacts on `ι → ℝ`, whenever `𝕜` is proper and `ι` is countable. -/
+/-- Pushing a measure finite on compacts on $`(\iota \to \mathbb{k})^x` forward along coordinatewise
+$`\log \|\cdot\|` yields a measure finite on compacts on $`\iota \to \mathbb{R}`, whenever {lean}`𝕜`
+is proper and {lean}`ι` is countable. -/
 instance isFiniteMeasureOnCompacts_map_units_pi_log_norm [ProperSpace 𝕜] [Countable ι]
     {μ : Measure (ι → 𝕜)ˣ} [IsFiniteMeasureOnCompacts μ] :
     IsFiniteMeasureOnCompacts (μ.map fun a x ↦ Real.log ‖a.val x‖) := by
@@ -158,9 +173,9 @@ section Fintype
 variable {ι 𝕜 : Type*} [Fintype ι] [NormedDivisionRing 𝕜] [NormedAlgebra ℝ 𝕜] [ProperSpace 𝕜]
   [MeasurableSpace (ι → 𝕜)ˣ] [OpensMeasurableSpace (ι → 𝕜)ˣ]
 
-/-- Pulling back a Lebesgue-integrable function `f : (ι → ℝ) → E` along coordinatewise `log ‖·‖`
-yields an integrable function on `(ι → 𝕜)ˣ` for any left-invariant measure `μ` finite on
-compacts. -/
+/-- Pulling back a Lebesgue-integrable function $`f : (\iota \to \mathbb{R}) \to E` along
+coordinatewise $`\log \|\cdot\|` yields an integrable function on $`(\iota \to \mathbb{k})^x` for
+any left-invariant measure {lean}`μ` finite on compacts. -/
 theorem integrable_comp_units_pi_log_norm (μ : Measure (ι → 𝕜)ˣ)
     [MeasurableMul (ι → 𝕜)ˣ] [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ]
     {E : Type*} [NormedAddCommGroup E] {f : (ι → ℝ) → E} (hf : Integrable f volume) :
@@ -170,9 +185,9 @@ theorem integrable_comp_units_pi_log_norm (μ : Measure (ι → 𝕜)ˣ)
     exact hf.smul_measure_nnreal
   exact h_int.comp_measurable Units.measurable_pi_log_norm
 
-/-- The radial majorant `a ↦ ∏ x, (1 + Real.log ‖a.val x‖ ^ 2)⁻¹` on `(ι → 𝕜)ˣ` is integrable for
-any left-invariant measure `μ` finite on compacts (in particular, `Measure.haar` on
-`(ι → ℂ)ˣ`). -/
+/-- The radial majorant {lean}`fun a : (ι → 𝕜)ˣ ↦ ∏ x : ι, (1 + Real.log ‖a.val x‖ ^ 2)⁻¹` on
+$`(\iota \to \mathbb{k})^x` is integrable for any left-invariant measure {lean}`μ` finite on
+compacts (in particular, {name}`Measure.haar` on $`(\iota \to \mathbb{C})^x`). -/
 theorem integrable_prod_inv_one_add_log_norm_sq (μ : Measure (ι → 𝕜)ˣ)
     [MeasurableMul (ι → 𝕜)ˣ] [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ] :
     Integrable (fun a : (ι → 𝕜)ˣ ↦ ∏ x : ι, (1 + Real.log ‖a.val x‖ ^ 2)⁻¹) μ :=

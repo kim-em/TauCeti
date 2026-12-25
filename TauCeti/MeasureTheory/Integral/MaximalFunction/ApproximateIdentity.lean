@@ -27,58 +27,64 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 -- `TauCeti.mem_superlevel_of_norm_le`, `TauCeti.bddAbove_norm_image_of_measure_ne_top` and
 -- `TauCeti.exists_ae_eq_ball_zero`.
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate identities with radially decreasing majorants
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension
-`n`, let `k` be a real or complex kernel with `‖k y‖ ≤ ρ ‖y‖` almost everywhere for a function
-`ρ` that is nonincreasing on `[0, ∞)` with `∫ ρ ‖y‖ dy < ∞`, and let `k_ε y = ε⁻ⁿ k (ε⁻¹ • y)`.
-For a Banach-valued function `f`, this file proves
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of dimension
+$`n`, let $`k` be a real or complex kernel with $`\|k y\| \le \rho \|y\|` almost everywhere for a
+function $`\rho` that is nonincreasing on $`[0, \infty)` with $`\int \rho \|y\| \, dy < \infty`, and
+let $`k_{\varepsilon} y = \varepsilon^{-n} k (\varepsilon^{-1} \cdot y)`. For a Banach-valued
+function $`f`, this file proves
 
-`(k_ε ⋆ f) x → (∫ k) • v` as `ε → 0⁺`
+$`(k_{\varepsilon} \star f)(x) \to \left(\int k\right) \cdot v` as $`\varepsilon \to 0^+`
 
-at every point `x` where the centred maximal function `M f x` (`TauCeti.maximalFunction`) is
-finite and the mean oscillation `⨍_{B(x, r)} ‖f - v‖` tends to zero as `r → 0⁺`. Since `M f` is
-at most the uncentred maximal function `TauCeti.uncenteredMaximalFunction`, the same holds where
-the latter is finite. For `f ∈ Lᵖ`, `1 ≤ p ≤ ∞`, the maximal function is finite at every such
-Lebesgue point, so the convergence holds there, and in particular almost everywhere, to
-`(∫ k) • f x`. The kernel need not be bounded or compactly supported: the Gauss–Weierstrass and
-Poisson kernels are examples.
+at every point $`x` where the centred maximal function $`M f(x)` ({name}`TauCeti.maximalFunction`)
+is finite and the mean oscillation $`⨍_{B(x, r)} \|f - v\|` tends to zero as $`r \to 0^+`. Since
+$`M f` is at most the uncentred maximal function
+{name (scope := "TauCeti.MeasureTheory.Integral.UncenteredMaximalFunction")}`TauCeti.uncenteredMaximalFunction`,
+the same holds where the latter is finite. For $`f \in L^p`, $`1 \le p \le \infty`, the maximal
+function is finite at every such Lebesgue point, so the convergence holds there, and in particular
+almost everywhere, to $`\left(\int k\right) \cdot f(x)`. The kernel need not be bounded or compactly
+supported: the Gauss–Weierstrass and Poisson kernels are examples.
 
-The convergence rests on a **weighted oscillation estimate** for a function `g ≥ 0`:
+The convergence rests on a *weighted oscillation estimate* for a function $`g \ge 0`:
 
-`∫⁻ y, ρ ‖y‖ * g (x - ε • y) ∂μ → 0` as `ε → 0⁺`
+$`\int^{-} \rho \|y\| \cdot g(x - \varepsilon \cdot y) \, d\mu(y) \to 0` as $`\varepsilon \to 0^+`
 
-whenever `M g x < ∞` and the averages of `g` over the balls `B(x, r)` tend to zero
-(`TauCeti.tendsto_lintegral_mul_comp_sub_smul_of_tendsto_setLAverage`). By the layer-cake formula
-the left side is the integral over `t > 0` of the integrals of `y ↦ g (x - ε • y)` over the
-superlevel sets `{y | t ≤ ρ ‖y‖}`. These sets are closed under passing to vectors of smaller norm,
-so the integral over such a set `A` is at most `μ A * M g x`, uniformly in `ε`, and the bounds
-`μ A` integrate to `∫ ρ ‖y‖ dy`. When `μ A` is finite, `A` is a ball `B(0, R)` up to a null set,
-and the integral over it is `μ (B(0, R))` times the average of `g` over `B(x, ε R)`, which tends to
-zero. Dominated convergence in `t` concludes. Applied to `g = ‖f - v‖`, with
-`M g ≤ M f + ‖v‖`, it bounds `‖(k_ε ⋆ f) x - (∫ k) • v‖`.
+whenever $`M g x < \infty` and the averages of $`g` over the balls $`B(x, r)` tend to zero
+({forward}`TauCeti.tendsto_lintegral_mul_comp_sub_smul_of_tendsto_setLAverage`). By the layer-cake
+formula the left side is the integral over $`t > 0` of the integrals of
+$`y \mapsto g (x - \varepsilon \cdot y)` over the superlevel sets $`\{y \mid t \le \rho \|y\|\}`.
+These sets are closed under passing to vectors of smaller norm, so the integral over such a set $`A`
+is at most $`\mu(A) \cdot M(g, x)`, uniformly in $`\varepsilon`, and the bounds $`\mu A` integrate
+to $`\int \rho \|y\| \, dy`. When $`\mu A` is finite, $`A` is a ball $`B(0, R)` up to a null set,
+and the integral over it is $`\mu (B(0, R))` times the average of $`g` over $`B(x, \varepsilon R)`,
+which tends to zero. Dominated convergence in $`t` concludes. Applied to $`g = \|f - v\|`, with
+$`M g \le M f + \|v\|`, it bounds $`\|(k_{\varepsilon} \star f)(x) - \left(\int k\right) \cdot v\|`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_lintegral_mul_comp_sub_smul_of_tendsto_setLAverage`: the weighted oscillation
-  estimate.
-* `TauCeti.tendsto_lintegral_mul_eNorm_comp_sub_smul_sub`: its application to `g = ‖f - v‖ₑ` at a
-  Lebesgue point where the maximal function is finite.
-* `TauCeti.tendsto_convolution_dilation_of_tendsto_average_norm_sub`: convergence of the dilated
-  convolutions at a Lebesgue point where the maximal function is finite.
-* `TauCeti.tendsto_convolution_dilation_of_memLp`: convergence at every Lebesgue point of an
-  `Lᵖ` function, `1 ≤ p ≤ ∞`.
-* `TauCeti.ae_tendsto_convolution_dilation_of_memLp`: convergence almost everywhere for an `Lᵖ`
-  function.
+* {forward}`TauCeti.tendsto_lintegral_mul_comp_sub_smul_of_tendsto_setLAverage`: the weighted
+  oscillation estimate.
+* {forward}`TauCeti.tendsto_lintegral_mul_eNorm_comp_sub_smul_sub`: its application to
+  $`g = \|f - v\|_{e}` at a Lebesgue point where the maximal function is finite.
+* {forward}`TauCeti.tendsto_convolution_dilation_of_tendsto_average_norm_sub`: convergence of the
+  dilated convolutions at a Lebesgue point where the maximal function is finite.
+* {forward}`TauCeti.tendsto_convolution_dilation_of_memLp`: convergence at every Lebesgue point of
+  an $`L^p` function, $`1 \le p \le \infty`.
+* {forward}`TauCeti.ae_tendsto_convolution_dilation_of_memLp`: convergence almost everywhere for an
+  $`L^p` function.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §2.2, Theorem 2.
-* L. Grafakos, *Classical Fourier Analysis*, Theorem 2.1.10 and Corollary 2.1.19.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* L. Grafakos, _Classical Fourier Analysis_, Theorem 2.1.10 and Corollary 2.1.19.
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 2.3.
 -/
 
@@ -92,9 +98,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] {ρ : ℝ → ℝ≥0∞}
 
-/-- **Uniform bound over a radial set.** If `A` is closed under passing to vectors of smaller
-norm, then for every `ε ≠ 0` the integral of `y ↦ g (x - ε • y)` over `A` is at most `μ A` times
-the maximal function of `g` at `x`. -/
+/-- *Uniform bound over a radial set.* If {lean}`A` is closed under passing to vectors of smaller
+norm, then for every $`\varepsilon \ne 0` the integral of $`y \mapsto g (x - \varepsilon \cdot y)`
+over {lean}`A` is at most {lean}`μ A` times the maximal function of {lean}`g` at {lean}`x`. -/
 private theorem setLIntegral_comp_sub_smul_le_measure_mul_maximalFunction {A : Set E}
     (hA : ∀ y ∈ A, ∀ z, ‖z‖ ≤ ‖y‖ → z ∈ A) (g : E → ℝ≥0∞) (x : E) {ε : ℝ} (hε : ε ≠ 0) :
     ∫⁻ y in A, g (x - ε • y) ∂μ ≤ μ A * maximalFunction μ g x := by
@@ -110,14 +116,14 @@ private theorem setLIntegral_comp_sub_smul_le_measure_mul_maximalFunction {A : S
   simpa only [eNorm_eq_self] using setLIntegral_le_measure_mul_maximalFunction_of_dist_le
     (μ := μ) (f := g) hS
 
-/-- **Weighted oscillation estimate.** Let `ρ` be nonincreasing on `[0, ∞)` with
-`∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let `g ≥ 0` have finite maximal function `M g x` at `x`, with averages
-over the balls `B(x, r)` tending to zero as `r → 0⁺`. Then
+/-- *Weighted oscillation estimate.* Let {lean}`ρ` be nonincreasing on $`[0, \infty)` with
+{lean}`∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let $`g \ge 0` have finite maximal function $`M g(x)` at {lean}`x`,
+with averages over the balls $`B(x, r)` tending to zero as $`r \to 0^+`. Then
 
-`∫⁻ y, ρ ‖y‖ * g (x - ε • y) ∂μ → 0` as `ε → 0⁺`.
+$`\int^{-} \rho \|y\| \cdot g(x - \varepsilon \cdot y) \, d\mu(y) \to 0` as $`\varepsilon \to 0^+`.
 
-Applied to `g = ‖f - v‖ₑ`, this is the convergence of the dilations of a kernel dominated by
-`ρ ‖·‖` against the oscillation of `f` about a Lebesgue value `v` at `x`. -/
+Applied to $`g = \|f - v\|_{e}`, this is the convergence of the dilations of a kernel dominated by
+$`\rho \|\cdot\|` against the oscillation of $`f` about a Lebesgue value $`v` at {lean}`x`. -/
 theorem tendsto_lintegral_mul_comp_sub_smul_of_tendsto_setLAverage (hρ : AntitoneOn ρ (Ici 0))
     (hmass : ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞) {g : E → ℝ≥0∞} (hg : AEMeasurable g μ) {x : E}
     (hM : maximalFunction μ g x ≠ ∞)
@@ -169,11 +175,12 @@ theorem tendsto_lintegral_mul_comp_sub_smul_of_tendsto_setLAverage (hρ : Antito
         g x hε.ne')
     (by rw [lintegral_mul_const _ hAmeas]; exact ENNReal.mul_ne_top hAint hM) hlim
 
-/-- **Weighted oscillation at a Lebesgue point.** Let `ρ` be nonincreasing on `[0, ∞)` with
-`∫⁻ y, ρ ‖y‖ ∂μ < ∞`. If the maximal function `M f x` is finite and the mean oscillation
-`⨍_{B(x, r)} ‖f - v‖` tends to zero as `r → 0⁺`, then
+/-- *Weighted oscillation at a Lebesgue point.* Let {lean}`ρ` be nonincreasing on $`[0, \infty)`
+with {lean}`∫⁻ y, ρ ‖y‖ ∂μ < ∞`. If the maximal function $`M f(x)` is finite and the mean
+oscillation $`⨍_{B(x, r)} \|f - v\|` tends to zero as $`r \to 0^+`, then
 
-`∫⁻ y, ρ ‖y‖ * ‖f (x - ε • y) - v‖ₑ ∂μ → 0` as `ε → 0⁺`. -/
+$`\int^{-} \rho \|y\| \cdot \|f(x - \varepsilon \cdot y) - v\|_{e} \, d\mu(y) \to 0` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_lintegral_mul_eNorm_comp_sub_smul_sub {F : Type*} [NormedAddCommGroup F]
     (hρ : AntitoneOn ρ (Ici 0)) (hmass : ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞) {f : E → F}
     (hf : AEStronglyMeasurable f μ) {x : E} (hMf : maximalFunction μ f x ≠ ∞) {v : F}
@@ -203,9 +210,11 @@ theorem tendsto_lintegral_mul_eNorm_comp_sub_smul_sub {F : Type*} [NormedAddComm
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedSpace ℝ V]
   [IsScalarTower ℝ 𝕜 V] [CompleteSpace V] {k : E → 𝕜} {f : E → V}
 
-/-- Let `ε > 0` and `‖k‖ₑ ≤ ρ ‖·‖` almost everywhere. If `∫⁻ y, ρ ‖y‖ * ‖f (x - ε • y) - v‖ₑ` is
-finite, then `‖(k_ε ⋆ f) x - (∫ k) • v‖` is at most this integral, where
-`k_ε y = ε⁻ⁿ • k (ε⁻¹ • y)` and `n` is the dimension. -/
+/-- Let $`\varepsilon > 0` and $`\|k\|_{e} \le \rho \|\cdot\|` almost everywhere. If
+{lean}`∫⁻ y, ρ ‖y‖ * ‖f (x - ε • y) - v‖ₑ ∂μ` is finite, then
+$`\|(k_{\varepsilon} \star f)(x) - \left(\int k\right) \cdot v\|` is at most this integral, where
+$`k_{\varepsilon} y = \varepsilon^{-n} \cdot k (\varepsilon^{-1} \cdot y)` and $`n` is the
+dimension. -/
 private theorem norm_convolution_dilation_sub_smul_le (hk_meas : AEStronglyMeasurable k μ)
     (hk_int : Integrable k μ) (hk : ∀ᵐ y ∂μ, ‖k y‖ₑ ≤ ρ ‖y‖) (hf : AEStronglyMeasurable f μ)
     {x : E} {v : V} {ε : ℝ} (hε : 0 < ε)
@@ -234,13 +243,15 @@ private theorem norm_convolution_dilation_sub_smul_le (hk_meas : AEStronglyMeasu
   rw [hconv, ← toReal_eNorm]
   exact ENNReal.toReal_mono hfin ((eNorm_integral_le_lintegral_eNorm φ).trans hφ_le)
 
-/-- **Approximate identities with radially decreasing majorants converge at Lebesgue points.**
-Let `ρ` be nonincreasing on `[0, ∞)` with `∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let the real or complex kernel
-`k` satisfy `‖k y‖ₑ ≤ ρ ‖y‖` almost everywhere. If the maximal function `M f x` is finite and the
-mean oscillation `⨍_{B(x, r)} ‖f - v‖` tends to zero as `r → 0⁺`, then the convolutions of `f`
-with the dilations `k_ε y = ε⁻ⁿ • k (ε⁻¹ • y)`, where `n` is the dimension, satisfy
+/-- *Approximate identities with radially decreasing majorants converge at Lebesgue points.* Let
+{lean}`ρ` be nonincreasing on $`[0, \infty)` with {lean}`∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let the real or
+complex kernel {lean}`k` satisfy $`\|k(y)\|_{e} \le \rho \|y\|` almost everywhere. If the maximal
+function $`M f(x)` is finite and the mean oscillation $`⨍_{B(x, r)} \|f - v\|` tends to zero as
+$`r \to 0^+`, then the convolutions of {lean}`f` with the dilations
+$`k_{\varepsilon} y = \varepsilon^{-n} \cdot k (\varepsilon^{-1} \cdot y)`, where $`n` is the
+dimension, satisfy
 
-`(k_ε ⋆ f) x → (∫ k) • v` as `ε → 0⁺`. -/
+$`(k_{\varepsilon} \star f)(x) \to \left(\int k\right) \cdot v` as $`\varepsilon \to 0^+`. -/
 theorem tendsto_convolution_dilation_of_tendsto_average_norm_sub (hρ : AntitoneOn ρ (Ici 0))
     (hmass : ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞) (hk_meas : AEStronglyMeasurable k μ)
     (hk : ∀ᵐ y ∂μ, ‖k y‖ₑ ≤ ρ ‖y‖) (hf : AEStronglyMeasurable f μ) {x : E}
@@ -263,11 +274,14 @@ theorem tendsto_convolution_dilation_of_tendsto_average_norm_sub (hρ : Antitone
   exact norm_convolution_dilation_sub_smul_le hk_meas hk_int hk hf hε
     (hlt.trans ENNReal.one_lt_top).ne
 
-/-- **Approximate identities converge at the Lebesgue points of `Lᵖ` functions**, `1 ≤ p ≤ ∞`.
-Let `ρ` be nonincreasing on `[0, ∞)` with `∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let the real or complex kernel
-`k` satisfy `‖k y‖ₑ ≤ ρ ‖y‖` almost everywhere. If `f ∈ Lᵖ` and the mean oscillation
-`⨍_{B(x, r)} ‖f - v‖` tends to zero as `r → 0⁺`, then `(k_ε ⋆ f) x → (∫ k) • v` as `ε → 0⁺`,
-where `k_ε y = ε⁻ⁿ • k (ε⁻¹ • y)` and `n` is the dimension. -/
+/-- *Approximate identities converge at the Lebesgue points of $`L^p` functions*,
+$`1 \le p \le \infty`. Let {lean}`ρ` be nonincreasing on $`[0, \infty)` with
+{lean}`∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let the real or complex kernel {lean}`k` satisfy
+$`\|k(y)\|_{e} \le \rho \|y\|` almost everywhere. If $`f \in L^p` and the mean oscillation
+$`⨍_{B(x, r)} \|f - v\|` tends to zero as $`r \to 0^+`, then
+$`(k_{\varepsilon} \star f)(x) \to \left(\int k\right) \cdot v` as $`\varepsilon \to 0^+`, where
+$`k_{\varepsilon} y = \varepsilon^{-n} \cdot k (\varepsilon^{-1} \cdot y)` and $`n` is the
+dimension. -/
 theorem tendsto_convolution_dilation_of_memLp (hρ : AntitoneOn ρ (Ici 0))
     (hmass : ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞) (hk_meas : AEStronglyMeasurable k μ)
     (hk : ∀ᵐ y ∂μ, ‖k y‖ₑ ≤ ρ ‖y‖) {p : ℝ≥0∞} (hp : 1 ≤ p) (hf : MemLp f p μ) {x : E} {v : V}
@@ -278,10 +292,12 @@ theorem tendsto_convolution_dilation_of_memLp (hρ : AntitoneOn ρ (Ici 0))
     hf.aestronglyMeasurable (maximalFunction_lt_top_of_tendsto_setAverage_norm_sub μ hp hf hv).ne
     hv
 
-/-- **Approximate identities converge almost everywhere on `Lᵖ`**, `1 ≤ p ≤ ∞`. Let `ρ` be
-nonincreasing on `[0, ∞)` with `∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let the real or complex kernel `k`
-satisfy `‖k y‖ₑ ≤ ρ ‖y‖` almost everywhere. If `f ∈ Lᵖ`, then for almost every `x`,
-`(k_ε ⋆ f) x → (∫ k) • f x` as `ε → 0⁺`, where `k_ε y = ε⁻ⁿ • k (ε⁻¹ • y)` and `n` is the
+/-- *Approximate identities converge almost everywhere on $`L^p`*, $`1 \le p \le \infty`. Let
+{lean}`ρ` be nonincreasing on $`[0, \infty)` with {lean}`∫⁻ y, ρ ‖y‖ ∂μ < ∞`, and let the real or
+complex kernel {lean}`k` satisfy $`\|k(y)\|_{e} \le \rho \|y\|` almost everywhere. If $`f \in L^p`,
+then for almost every $`x`, $`(k_{\varepsilon} \star f)(x) \to \left(\int k\right) \cdot f(x)` as
+$`\varepsilon \to 0^+`, where
+$`k_{\varepsilon} y = \varepsilon^{-n} \cdot k (\varepsilon^{-1} \cdot y)` and $`n` is the
 dimension. -/
 theorem ae_tendsto_convolution_dilation_of_memLp (hρ : AntitoneOn ρ (Ici 0))
     (hmass : ∫⁻ y, ρ ‖y‖ ∂μ ≠ ∞) (hk_meas : AEStronglyMeasurable k μ)

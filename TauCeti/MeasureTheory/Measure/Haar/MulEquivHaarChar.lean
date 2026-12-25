@@ -8,11 +8,14 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar
 import TauCeti.Algebra.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # Haar measure under iterated automorphisms
 
-For a regular Haar measure, preimages of any set under the `n`th inverse iterate
-of `D` scale its measure by `(mulEquivHaarChar D)^n`.
+For a regular Haar measure, preimages of any set under the $`n`th inverse iterate
+of $`D` scale its measure by the $`n`th power of
+{name (full := MeasureTheory.mulEquivHaarChar)}`mulEquivHaarChar` $`D`.
 -/
 
 public section

@@ -14,31 +14,39 @@ import TauCeti.Logic.Equiv.Sum
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.Probability.Kernel.Randomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solving quadric measures in an identity-row block
 
-Let `A` be a place (`TauCeti.HermitianPlace`) and `T` a hermitian matrix on `A^κ` whose rows at an
-injective block `blk : B → κ` agree with those of `1`. On a quadric `h(v, v) = δ⁻¹β` of a
-hyperbolic plane plus `T`, the measure integrates over all complementary vectors `w` against Haar
-measure (with possibly zero fiber measures) and places the block coordinates `z` on
-`z*z = δ⁻¹(β - q(w))`, where `q(w)` is `TauCeti.HermitianPlace.quadricIndex` of the complementary
-form at `w`. By `TauCeti.HermitianPlace.lintegral_lintegral_quadricIndex_comm`, any s-finite kernel
-disintegrating Haar measure of `A^B` along `z ↦ z*z` with mass `≤ M` on the box of `R` shows that
-`P.quadricMeasure T β` is solved in `Sum.inr ∘ Sum.inl ∘ blk` with bound `M` on the box of `R`.
+Let $`A` be a place ({name}`TauCeti.HermitianPlace`) and $`T` a hermitian matrix on $`A^{\kappa}`
+whose rows at an injective block $`\operatorname{blk} : B \to \kappa` agree with those of $`1`. On a
+quadric $`h(v, v) = \delta^{-1}\beta` of a hyperbolic plane plus $`T`, the measure integrates over
+all complementary vectors $`w` against Haar measure (with possibly zero fiber measures) and places
+the block coordinates $`z` on $`z\cdot z = \delta^{-1}(\beta - q(w))`, where $`q(w)` is
+{name}`TauCeti.HermitianPlace.quadricIndex` of the complementary form at $`w`. By
+{name}`TauCeti.HermitianPlace.lintegral_lintegral_quadricIndex_comm`, any s-finite kernel
+disintegrating Haar measure of $`A^B` along $`z \mapsto z\cdot z` with mass $`\le M` on the box of
+$`R` shows that the quadric measure of $`P` at $`T` and $`\beta` is solved in {name}`Sum.inr` ∘
+{name}`Sum.inl` ∘ $`\operatorname{blk}` with bound $`M` on the box of $`R`.
 
 ## Main results
 
-* `TauCeti.HermitianPlace.isSolvedIn_quadricMeasure`: a quadric measure for a hyperbolic plane plus
-  hermitian `T` is solved in any identity-row block admitting an s-finite disintegration kernel for
-  `z ↦ z*z`.
+* {forward}`TauCeti.HermitianPlace.isSolvedIn_quadricMeasure`: a quadric measure for a hyperbolic
+  plane plus hermitian $`T` is solved in any identity-row block admitting an s-finite disintegration
+  kernel for $`z \mapsto z\cdot z`.
 
 ## Provenance
 
-Adapted from `New.Floors.Place.IsDisintegration.isSolvedIn_quadricMeasure` in
-`grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on the solvedness of the quadric measure under a disintegration in
+[grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean][QuadricBlocks] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC).
+
+[QuadricBlocks]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -161,11 +169,13 @@ private theorem map_compProd_eq_quadricMeasure [ContinuousStar A] [PolishSpace A
           hcoords.lintegral_comp hmeas, quadricMeasure_def,
           lintegral_map hf (P.measurable_quadricChart T β)]
 
-/-- **Quadrics are solved in an identity-row block**: let `l` be an s-finite kernel disintegrating
-Haar measure of `A^B` along `z ↦ z*z` (in the sense of the disintegration integral identity) with
-`l_β (box of R) ≤ M` for all `β`. For a hermitian matrix `T` on `A^κ` and an injective block
-`blk : B → κ` whose rows of `T` agree with those of `1`, the quadric measure `P.quadricMeasure T β`
-is solved in the block `Sum.inr ∘ Sum.inl ∘ blk` with bound `M` on the box of `R`. -/
+/-- *Quadrics are solved in an identity-row block*: let {lean}`l` be an s-finite kernel
+disintegrating Haar measure of $`A^B` along $`z \mapsto z\cdot z` (in the sense of the
+disintegration integral identity) with $`l_{\beta}(\operatorname{box}(of, R)) \le M` for all
+{lean}`β`. For a hermitian matrix {lean}`T` on $`A^{\kappa}` and an injective block
+{lean}`blk : B → κ` whose rows of {lean}`T` agree with those of $`1`, the quadric measure
+{lean}`P.quadricMeasure T β` is solved in the block {lean}`Sum.inr ∘ Sum.inl ∘ blk` with bound
+{lean}`M` on the box of {lean}`R`. -/
 theorem isSolvedIn_quadricMeasure [ContinuousStar A] [PolishSpace A] [BorelSpace A]
     {B : Type*} {κ : Type u} [Fintype B] [Fintype κ] [DecidableEq κ]
     {R : Set A} {M : ℝ≥0∞} {l : Kernel (skewAdjoint A) (B → A)} [IsSFiniteKernel l]

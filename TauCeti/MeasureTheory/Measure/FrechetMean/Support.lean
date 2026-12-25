@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.FrechetMean.Basic
 public import TauCeti.MeasureTheory.Function.EssSup.Basic
 
+set_option doc.verso true
+
 /-!
 # Chebyshev radii and the support of a measure
 

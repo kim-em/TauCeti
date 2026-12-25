@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 import Mathlib.Tactic.TypeStar
 
+set_option doc.verso true
+
 /-!
 # Riesz potentials of finite measures
 
@@ -26,7 +28,7 @@ namespace MeasureTheory.Measure
 open TauCeti
 
 /-- The Riesz potential of a finite measure of positive order at most the dimension is finite
-at Haar-almost every point. It is the potential of the constant function `1` for that measure. -/
+at Haar-almost every point. It is the potential of the constant function $`1` for that measure. -/
 theorem ae_rieszPotential_const_lt_top {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] (ν μ : Measure E) [ν.IsAddHaarMeasure] [IsFiniteMeasure μ]
     {α : ℝ} (hα : 0 < α) (hαd : α ≤ finrank ℝ E) :

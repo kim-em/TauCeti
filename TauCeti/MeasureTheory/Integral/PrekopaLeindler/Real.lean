@@ -8,32 +8,35 @@ module
 public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-valued Prékopa–Leindler
 
-For nonnegative real functions `f` and `g` and an integrable real function `h`, the pointwise
+For nonnegative real functions $`f` and $`g` and an integrable real function $`h`, the pointwise
 bound
 
-`f x ^ (1 - θ) * g y ^ θ ≤ h ((1 - θ) • x + θ • y)`
+$`f(x)^{1 - \theta} \cdot g(y)^{\theta} \le h((1 - \theta) \cdot x + \theta \cdot y)`
 
-implies the same inequality between their integrals. The function `h` may be only a.e.
+implies the same inequality between their integrals. The function $`h` may be only a.e.
 measurable, but the bound is imposed on the supplied representatives at every pair of
 points. Measurable minorants and a majorant preserve this bound when applying the
 extended-valued theorem, without assuming that affine combinations avoid exceptional null sets.
 
-`MeasureTheory.Measure.HasPrekopaLeindler.integral` applies to any measure with the
-Prékopa–Leindler property. `MeasureTheory.Measure.integral_rpow_mul_integral_rpow_le_integral`
-specializes it to additive Haar measures on finite-dimensional real normed spaces, including
-Euclidean volume. Weights at the endpoints use `0 ^ 0 = 1`; no positivity of the input
-integrals is assumed. Neither `f` nor `g` needs to be integrable: a non-integrable input has
-integral `0`, and the inequality then holds because `h` is nonnegative and, at an endpoint
-weight, dominates the other input. Integrability of `h` prevents its infinite integral from being
-totalized to zero.
+{forward}`MeasureTheory.Measure.HasPrekopaLeindler.integral` applies to any measure with the
+Prékopa–Leindler property.
+{forward}`MeasureTheory.Measure.integral_rpow_mul_integral_rpow_le_integral` specializes it to
+additive Haar measures on finite-dimensional real normed spaces, including Euclidean volume. Weights
+at the endpoints use $`0^0 = 1`; no positivity of the input integrals is assumed. Neither $`f` nor
+$`g` needs to be integrable: a non-integrable input has integral $`0`, and the inequality then holds
+because $`h` is nonnegative and, at an endpoint weight, dominates the other input. Integrability of
+$`h` prevents its infinite integral from being totalized to zero.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., AMS, 2001, Section 4.3.
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., AMS, 2001, Section 4.3.
 -/
 
 public section
@@ -45,7 +48,7 @@ namespace MeasureTheory.Measure
 
 variable {E : Type*} [MeasurableSpace E] [AddCommMonoid E] [Module ℝ E]
 
-/-- **Real-valued Prékopa–Leindler.** Nonnegative inputs satisfying the pointwise
+/-- *Real-valued Prékopa–Leindler.* Nonnegative inputs satisfying the pointwise
 geometric-mean bound by an integrable function have the corresponding bound on their integrals.
 No measurability or integrability of the inputs is needed, while the bound concerns every pair
 of points of the given representatives. -/
@@ -78,7 +81,7 @@ end MeasureTheory.Measure
 
 namespace MeasureTheory.Measure
 
-/-- **Prékopa–Leindler for real functions on a finite-dimensional real space.**
+/-- *Prékopa–Leindler for real functions on a finite-dimensional real space.*
 Every additive Haar measure, in particular Euclidean volume, satisfies the weighted integral
 inequality for nonnegative functions with the pointwise geometric-mean bound by an integrable
 function. -/

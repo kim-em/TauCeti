@@ -8,48 +8,54 @@ module
 public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 -- Proof-only: the layer-cake formula in `ℝ≥0∞`.
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing measures on symmetric convex sets, and products
 
-Vaaler's cube-slicing theorem rests on a comparison between two measures on symmetric convex
-sets. If `γ` is the Gaussian measure `exp (-π ‖x‖ ^ 2) dx` on `ℝⁿ = ℝ^{n₁} × ⋯ × ℝ^{n_k}` and `B`
-is a product of balls `B₁ × ⋯ × B_k` of volume one, then `γ A ≤ volume (A ∩ B)` for every
-symmetric convex body `A` (Bombieri–Gubler, Lemma C.3.7). The case of a single ball is a
-comparison along rays. The general case follows from it by induction on the number of factors,
-and this file proves that induction step for arbitrary measures.
+Vaaler's cube-slicing theorem rests on a comparison between two measures on symmetric convex sets.
+If $`\gamma` is the Gaussian measure $`\exp (-\pi \|x\|^2) dx` on
+$`\mathbb{R}^n = \mathbb{R}^{n_1} \times \cdots \times \mathbb{R}^{n_k}` and $`B` is a product of
+balls $`B_1 \times \cdots \times B_k` of volume one, then
+$`\gamma(A) \le \operatorname{volume}(A \cap B)` for every symmetric convex body $`A`
+(Bombieri–Gubler, Lemma C.3.7). The case of a single ball is a comparison along rays. The general
+case follows from it by induction on the number of factors, and this file proves that induction step
+for arbitrary measures.
 
-Say that `μ` is dominated by `ν` on symmetric convex sets if `μ s ≤ ν s` for every measurable
-convex `s` with `-s = s`. By the layer-cake formula, `μ` is then dominated by `ν` on even
-log-concave functions as well, since their superlevel sets are symmetric and convex. The
-domination passes to products. For a symmetric convex `s ⊆ E × F`, integrate first over `F`: the
-slice measures `x ↦ μ₂ (Prod.mk x ⁻¹' s)` form an even log-concave function by the
-Prékopa–Leindler inequality for `μ₂`, so their `μ₁`-integral is at most their `ν₁`-integral.
-After exchanging the order of integration, the slices `y ↦ ν₁ ((·, y) ⁻¹' s)` are even and
-log-concave by the Prékopa–Leindler inequality for `ν₁`, and their `μ₂`-integral is at most their
-`ν₂`-integral. Iterating gives the statement for finite products.
+Say that $`\mu` is dominated by $`\nu` on symmetric convex sets if $`\mu s \le \nu s` for every
+measurable convex $`s` with $`-s = s`. By the layer-cake formula, $`\mu` is then dominated by $`\nu`
+on even log-concave functions as well, since their superlevel sets are symmetric and convex. The
+domination passes to products. For a symmetric convex $`s \subseteq E \times F`, integrate first
+over $`F`: the slice measures $`x \mapsto \mu_2(\{y \mid (x, y) \in s\})` form an even log-concave
+function by the Prékopa–Leindler inequality for $`\mu_2`, so their $`\mu_1`-integral is at most
+their $`\nu_1`-integral. After exchanging the order of integration, the slices
+$`y \mapsto \nu_1((\cdot, y)^{-1}(s))` are even and log-concave by the Prékopa–Leindler inequality
+for $`\nu_1`, and their $`\mu_2`-integral is at most their $`\nu_2`-integral. Iterating gives the
+statement for finite products.
 
 For the Gaussian-against-ball comparison, each factor measure is a log-concave density times
 Lebesgue measure. These have the Prékopa–Leindler property by
-`MeasureTheory.Measure.HasPrekopaLeindler.withDensity` and
-`MeasureTheory.Measure.HasPrekopaLeindler.restrict`.
+{name}`MeasureTheory.Measure.HasPrekopaLeindler.withDensity` and
+{name}`MeasureTheory.Measure.HasPrekopaLeindler.restrict`.
 
 ## Main results
 
-* `TauCeti.lintegral_le_lintegral_of_forall_convex`: domination on symmetric convex sets implies
-  domination on even log-concave functions.
-* `MeasureTheory.MeasurePreserving.measure_le_of_forall_convex`: domination transfers along a
-  linear map preserving both measures.
-* `TauCeti.prod_apply_le_prod_apply_of_forall_convex`: domination on symmetric convex sets passes
-  to product measures.
-* `TauCeti.pi_apply_le_pi_apply_of_forall_convex`: the same for finite products.
+* {forward}`TauCeti.lintegral_le_lintegral_of_forall_convex`: domination on symmetric convex sets
+  implies domination on even log-concave functions.
+* {forward}`MeasureTheory.MeasurePreserving.measure_le_of_forall_convex`: domination transfers along
+  a linear map preserving both measures.
+* {forward}`TauCeti.prod_apply_le_prod_apply_of_forall_convex`: domination on symmetric convex sets
+  passes to product measures.
+* {forward}`TauCeti.pi_apply_le_pi_apply_of_forall_convex`: the same for finite products.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Appendix C.3: Lemma C.3.4 (marginals of log-concave functions) and the proof of Lemma C.3.7.
-* J. D. Vaaler, *A geometric inequality with applications to linear forms*, Pacific J. Math.
-  **83** (1979), 543–553.
+* J. D. Vaaler, _A geometric inequality with applications to linear forms_, Pacific J. Math.
+  *83* (1979), 543–553.
 -/
 
 public section
@@ -62,11 +68,11 @@ namespace TauCeti
 variable {E F : Type*} [MeasurableSpace E] [AddCommGroup E] [Module ℝ E]
   [MeasurableSpace F] [AddCommGroup F] [Module ℝ F]
 
-/-- **Domination on symmetric convex sets gives domination on even log-concave functions.** If
-`μ s ≤ ν s` for every measurable convex set `s` with `-s = s`, then
-`∫⁻ x, f x ∂μ ≤ ∫⁻ x, f x ∂ν` for every measurable, even, log-concave `f : E → ℝ≥0∞`. Each
-superlevel set of `f` is symmetric and convex, and the layer-cake formula integrates their
-measures. -/
+/-- *Domination on symmetric convex sets gives domination on even log-concave functions.* If
+$`\mu s \le \nu s` for every measurable convex set $`s` with $`-s = s`, then
+{lean}`∫⁻ x, f x ∂μ ≤ ∫⁻ x, f x ∂ν` for every measurable, even, log-concave
+$`f : E \to \mathbb{R}\ge0\infty`. Each superlevel set of {lean}`f` is symmetric and convex, and the
+layer-cake formula integrates their measures. -/
 theorem lintegral_le_lintegral_of_forall_convex {μ ν : Measure E}
     (h : ∀ s : Set E, MeasurableSet s → Convex ℝ s → (∀ x ∈ s, -x ∈ s) → μ s ≤ ν s)
     {f : E → ℝ≥0∞} (hf : Measurable f) (hlc : LogConcave f) (hfe : f.Even) :
@@ -85,9 +91,10 @@ namespace MeasureTheory.MeasurePreserving
 variable {E F : Type*} [MeasurableSpace E] [AddCommGroup E] [Module ℝ E]
   [MeasurableSpace F] [AddCommGroup F] [Module ℝ F]
 
-/-- **Domination on symmetric convex sets transfers along linear maps.** If a linear map `L`
-sends `μ` to `μ'` and `ν` to `ν'`, and `μ` is dominated by `ν` on symmetric convex sets, then so
-is `μ'` by `ν'`: the preimage under `L` of a symmetric convex set is symmetric and convex. -/
+/-- *Domination on symmetric convex sets transfers along linear maps.* If a linear map {lean}`L`
+sends {lean}`μ` to {lean}`μ'` and {lean}`ν` to {lean}`ν'`, and {lean}`μ` is dominated by {lean}`ν`
+on symmetric convex sets, then so is {lean}`μ'` by {lean}`ν'`: the preimage under {lean}`L` of a
+symmetric convex set is symmetric and convex. -/
 theorem measure_le_of_forall_convex {μ ν : Measure E} {μ' ν' : Measure F} {L : E →ₗ[ℝ] F}
     (hμ : MeasurePreserving L μ μ') (hν : MeasurePreserving L ν ν')
     (h : ∀ s : Set E, MeasurableSet s → Convex ℝ s → (∀ x ∈ s, -x ∈ s) → μ s ≤ ν s)
@@ -104,11 +111,12 @@ namespace TauCeti
 variable {E F : Type*} [MeasurableSpace E] [AddCommGroup E] [Module ℝ E]
   [MeasurableSpace F] [AddCommGroup F] [Module ℝ F]
 
-/-- **Domination on symmetric convex sets passes to products** (the induction step of
-Bombieri–Gubler, Lemma C.3.7). Let `μ₁` be dominated by `ν₁` on symmetric convex subsets of `E`,
-and `μ₂` by `ν₂` on symmetric convex subsets of `F`. Suppose that `ν₁` and `μ₂` are
-negation-invariant and have the Prékopa–Leindler property at every weight. Then
-`μ₁.prod μ₂ s ≤ ν₁.prod ν₂ s` for every measurable convex set `s ⊆ E × F` with `-s = s`.
+/-- *Domination on symmetric convex sets passes to products* (the induction step of Bombieri–Gubler,
+Lemma C.3.7). Let {lean}`μ₁` be dominated by {lean}`ν₁` on symmetric convex subsets of {lean}`E`,
+and {lean}`μ₂` by {lean}`ν₂` on symmetric convex subsets of {lean}`F`. Suppose that {lean}`ν₁` and
+{lean}`μ₂` are negation-invariant and have the Prékopa–Leindler property at every weight. Then
+{lean}`μ₁.prod μ₂ s ≤ ν₁.prod ν₂ s` for every measurable convex set $`s \subseteq E \times F` with
+$`-s = s`.
 
 Applied to the Gaussian measure against the uniform measure on a ball of volume one in each
 factor, this reduces the comparison for a product of balls to the comparison for one ball. -/
@@ -146,8 +154,8 @@ theorem prod_apply_le_prod_apply_of_forall_convex [MeasurableNeg E] [MeasurableN
         (hswap.logConcave_measure_preimage_prodMk hν₁ (hs.preimage measurable_swap)) hevenE
     _ = ν₁.prod ν₂ s := (Measure.prod_apply_symm hs).symm
 
-/-- The `Fin n`-indexed case of `pi_apply_le_pi_apply_of_forall_convex`, by induction on `n`,
-splitting off the zeroth coordinate. -/
+/-- The {lean}`Fin n`-indexed case of {forward}`pi_apply_le_pi_apply_of_forall_convex`, by induction
+on {lean}`n`, splitting off the zeroth coordinate. -/
 private theorem pi_fin_apply_le_pi_fin_apply_of_forall_convex :
     ∀ (n : ℕ) (α : Fin n → Type _) [∀ i, MeasurableSpace (α i)]
     [∀ i, AddCommGroup (α i)] [∀ i, Module ℝ (α i)] [∀ i, MeasurableNeg (α i)]
@@ -183,11 +191,11 @@ private theorem pi_fin_apply_le_pi_fin_apply_of_forall_convex :
       (fun _ hθ₀ hθ₁ ↦ Measure.HasPrekopaLeindler.pi fun j ↦ hμ j.succ hθ₀ hθ₁) (h 0)
       (ih _ _ _ (fun j ↦ hμ j.succ) (fun j ↦ hν j.succ) fun j ↦ h j.succ) ht htc htneg
 
-/-- **Domination on symmetric convex sets passes to finite products** (Bombieri–Gubler, the
-induction in the proof of Lemma C.3.7). Let `μ i` be dominated by `ν i` on symmetric convex
-subsets of `α i` for each `i`, where all these measures are σ-finite, negation-invariant and have
-the Prékopa–Leindler property at every weight. Then `Measure.pi μ s ≤ Measure.pi ν s` for every
-measurable convex set `s ⊆ ∀ i, α i` with `-s = s`. -/
+/-- *Domination on symmetric convex sets passes to finite products* (Bombieri–Gubler, the induction
+in the proof of Lemma C.3.7). Let $`\mu i` be dominated by $`\nu i` on symmetric convex subsets of
+$`\alpha i` for each $`i`, where all these measures are σ-finite, negation-invariant and have the
+Prékopa–Leindler property at every weight. Then {lean}`Measure.pi μ s ≤ Measure.pi ν s` for every
+measurable convex set $`s` in {lean}`Set (∀ i, α i)` with $`-s = s`. -/
 theorem pi_apply_le_pi_apply_of_forall_convex {ι : Type*} [Fintype ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] [∀ i, AddCommGroup (α i)] [∀ i, Module ℝ (α i)]
     [∀ i, MeasurableNeg (α i)] {μ ν : ∀ i, Measure (α i)} [∀ i, SigmaFinite (μ i)]

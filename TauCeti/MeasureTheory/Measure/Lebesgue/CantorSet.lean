@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue measure of the Cantor set
 
-The `n`-th pre-Cantor set `preCantorSet n` is a union of `2ⁿ` closed intervals of length `3⁻ⁿ`,
-so its Lebesgue measure is `(2 / 3)ⁿ`. Letting `n → ∞` shows that the ternary Cantor set
-`cantorSet` is Lebesgue-null. This is the input for the Cantor function being differentiable
-with derivative zero almost everywhere.
+The $`n`-th pre-Cantor set {forward_lean}`preCantorSet n` is a union of $`2^n` closed intervals of
+length $`3^{-n}`, so its Lebesgue measure is $`(2 / 3)^n`. Letting $`n \to \infty` shows that the
+ternary Cantor set {name}`cantorSet` is Lebesgue-null. This is the input for the Cantor function
+being differentiable with derivative zero almost everywhere.
 
 ## Main results
 
-* `TauCeti.volume_preCantorSet`: `volume (preCantorSet n) = (2 / 3) ^ n`.
-* `TauCeti.volume_cantorSet`: `volume cantorSet = 0`.
+* {forward}`TauCeti.volume_preCantorSet`:
+  {forward_lean (ns := MeasureTheory)}`volume (preCantorSet n) = (2 / 3) ^ n`.
+* {forward}`TauCeti.volume_cantorSet`: {lean}`MeasureTheory.volume cantorSet = 0`.
 -/
 
 public section
@@ -29,7 +33,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The `n`-th pre-Cantor set has Lebesgue measure `(2 / 3) ^ n`. -/
+/-- The {lean}`n`-th pre-Cantor set has Lebesgue measure $`(2 / 3)^n`. -/
 theorem volume_preCantorSet (n : ℕ) : volume (preCantorSet n) = (2 / 3 : ℝ≥0∞) ^ n := by
   induction n with
   | zero => simp

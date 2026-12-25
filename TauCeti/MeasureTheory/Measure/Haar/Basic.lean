@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar probability measure of a compact group
 
-On a compact group `G`, the whole group is a positive compact set, and Mathlib's Haar measure
-`haarMeasure K₀` gives `K₀` measure `1`. Normalising on `K₀ = ⊤` therefore gives a probability
-measure, recorded here as an instance, with its additive version.
+On a compact group $`G`, the whole group is a positive compact set, and Mathlib's Haar measure
+$`\operatorname{haarMeasure}(K_0)` gives $`K_0` measure $`1`. Normalising on $`K_0 = \top` therefore
+gives a probability measure, recorded here as an instance, with its additive version.
 
 ## Main results
 
-* `MeasureTheory.Measure.isProbabilityMeasure_haarMeasure_top`: the Haar measure of a compact
-  group normalised on the whole group is a probability measure. The additive version is
-  `MeasureTheory.Measure.isProbabilityMeasure_addHaarMeasure_top`.
+* {forward}`MeasureTheory.Measure.isProbabilityMeasure_haarMeasure_top`: the Haar measure of a
+  compact group normalised on the whole group is a probability measure. The additive version is
+  {forward}`MeasureTheory.Measure.isProbabilityMeasure_addHaarMeasure_top`.
 -/
 
 public section

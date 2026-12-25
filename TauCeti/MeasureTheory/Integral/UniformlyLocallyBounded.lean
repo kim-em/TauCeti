@@ -11,23 +11,27 @@ public import TauCeti.MeasureTheory.Measure.Interval
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Integral.CompactlySupported
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals against uniformly locally bounded measures on `ℝ`
+# Integrals against uniformly locally bounded measures on $`\mathbb{R}`
 
-A measure `η` on `ℝ` is uniformly locally bounded if its unit windows `[a, a + 1]` all have mass
-at most some `C`. Integrals against such a measure are bounded in terms of the length of the
-window outside which the integrand vanishes. Consequently, for a compactly supported continuous
-`f`, the integrals `x ↦ ∫ y, f (y - x) ∂η` of the translates of `f` form a bounded, uniformly
-continuous function of `x`.
+A measure $`\eta` on $`\mathbb{R}` is uniformly locally bounded if its unit windows $`[a, a + 1]`
+all have mass at most some $`C`. Integrals against such a measure are bounded in terms of the length
+of the window outside which the integrand vanishes. Consequently, for a compactly supported
+continuous $`f`, the integrals $`x \mapsto \int f(y - x) \, d\eta(y)` of the translates of $`f` form
+a bounded, uniformly continuous function of $`x`.
 
 ## Main results
 
-* `MeasureTheory.Measure.abs_integral_le_of_measure_Icc_add_one_le`: a function bounded by `A`
-  and vanishing off `[a, a + n]` has integral at most `A * ((n + 1) * C)` in absolute value.
-* `MeasureTheory.Measure.exists_abs_integral_apply_sub_le`: the integrals of the translates of a
-  compactly supported continuous function are uniformly bounded.
-* `MeasureTheory.Measure.uniformContinuous_integral_apply_sub`: they depend uniformly
+* {forward}`MeasureTheory.Measure.abs_integral_le_of_measure_Icc_add_one_le`: a function bounded by
+  $`A` and vanishing off $`[a, a + n]` has integral at most $`A \cdot ((n + 1) \cdot C)` in absolute
+  value.
+* {forward}`MeasureTheory.Measure.exists_abs_integral_apply_sub_le`: the integrals of the translates
+  of a compactly supported continuous function are uniformly bounded.
+* {forward}`MeasureTheory.Measure.uniformContinuous_integral_apply_sub`: they depend uniformly
   continuously on the translation.
 -/
 
@@ -40,9 +44,9 @@ namespace MeasureTheory.Measure
 
 variable {η : Measure ℝ} {C : ℝ≥0}
 
-/-- A bounded function vanishing off a window `[a, a + n]` has integral at most
-`A * ((n + 1) * C)` in absolute value against a measure whose unit windows have mass at most
-`C`. -/
+/-- A bounded function vanishing off a window $`[a, a + n]` has integral at most
+$`A \cdot ((n + 1) \cdot C)` in absolute value against a measure whose unit windows have mass at
+most {lean}`C`. -/
 theorem abs_integral_le_of_measure_Icc_add_one_le (hC : ∀ a : ℝ, η (Icc a (a + 1)) ≤ C)
     {φ : ℝ → ℝ} {A : ℝ} (hφA : ∀ y, |φ y| ≤ A) (a : ℝ) (n : ℕ)
     (hφ : ∀ y, y ∉ Icc a (a + n) → φ y = 0) :
@@ -58,8 +62,8 @@ theorem abs_integral_le_of_measure_Icc_add_one_le (hC : ∀ a : ℝ, η (Icc a (
   rw [measureReal_def, ← hreal]
   exact ENNReal.toReal_mono (by finiteness) hmass
 
-/-- The integrals of the translates `y ↦ f (y - x)` of a compactly supported continuous function
-against a uniformly locally bounded measure are uniformly bounded. -/
+/-- The integrals of the translates $`y \mapsto f (y - x)` of a compactly supported continuous
+function against a uniformly locally bounded measure are uniformly bounded. -/
 theorem exists_abs_integral_apply_sub_le (hC : ∀ a : ℝ, η (Icc a (a + 1)) ≤ C)
     (f : C_c(ℝ, ℝ)) : ∃ B, ∀ x, |∫ y, f (y - x) ∂η| ≤ B := by
   obtain ⟨r, -, hr⟩ := f.hasCompactSupport.exists_pos_le_norm
@@ -76,8 +80,8 @@ theorem exists_abs_integral_apply_sub_le (hC : ∀ a : ℝ, η (Icc a (a + 1)) �
       exacts [Or.inr (by linarith [Nat.le_ceil r]), Or.inl (by linarith [Nat.le_ceil r])])
   simpa using this
 
-/-- The integrals of the translates `y ↦ f (y - x)` of a compactly supported continuous function
-against a uniformly locally bounded measure depend uniformly continuously on `x`. -/
+/-- The integrals of the translates $`y \mapsto f (y - x)` of a compactly supported continuous
+function against a uniformly locally bounded measure depend uniformly continuously on $`x`. -/
 theorem uniformContinuous_integral_apply_sub (hC : ∀ a : ℝ, η (Icc a (a + 1)) ≤ C)
     (f : C_c(ℝ, ℝ)) : UniformContinuous fun x ↦ ∫ y, f (y - x) ∂η := by
   have := isLocallyFiniteMeasure_of_measure_Icc_add_one_le hC

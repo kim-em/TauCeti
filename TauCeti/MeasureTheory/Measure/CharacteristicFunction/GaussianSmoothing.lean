@@ -9,37 +9,43 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import TauCeti.Analysis.SpecialFunctions.Gaussian.RadialMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian smoothing of a finite measure through its characteristic function
 
-On a finite-dimensional real inner product space `V`, the Gaussian `ξ ↦ exp (-π ‖ξ‖²)` is its own
-Fourier transform for the character `ξ ↦ exp (2 π i ⟪w, ξ⟫)`. Integrating this identity against
-a finite measure `ρ` expresses the Gaussian smoothing `∫ exp (-π ‖w - z‖²) dρ(w)` of `ρ` at `z`
-as the Gaussian average of the characteristic function of `ρ` at `2 π ξ`, twisted by the phase
-`exp (-2 π i ⟪z, ξ⟫)`. Bounding the phase by one gives the same bound at every centre `z`, and
-since `exp (-π ‖w - z‖²) ≥ exp (-π r²)` on the closed ball of radius `r` about `z`, the mass of
-every such ball is at most `exp (π r²) ∫ ‖charFun ρ (2 π ξ)‖ exp (-π ‖ξ‖²) dξ`.
+On a finite-dimensional real inner product space $`V`, the Gaussian
+$`\xi \mapsto \exp(-\pi \|\xi\|^2)` is its own Fourier transform for the character
+$`\xi \mapsto \exp(2 \pi i \langle w, \xi \rangle)`. Integrating this identity against a finite
+measure $`\rho` expresses the Gaussian smoothing $`\int \exp(-\pi \|w - z\|^2) \, d\rho(w)` of
+$`\rho` at $`z` as the Gaussian average of the characteristic function of $`\rho` at $`2 \pi \xi`,
+twisted by the phase $`\exp(-2 \pi i \langle z, \xi \rangle)`. Bounding the phase by one gives the
+same bound at every centre $`z`, and since $`\exp(-\pi \|w - z\|^2) \ge \exp(-\pi r^2)` on the
+closed ball of radius $`r` about $`z`, the mass of every such ball is at most
+$`\exp(\pi r^2) \int \|\operatorname{charFun}(\rho, 2 \pi \xi)\| \exp(-\pi \|\xi\|^2) \, d\xi`.
 
 This is a Gaussian analogue of Esseen's concentration inequality
-(`MeasureTheory.measureReal_closedBall_le_integral_norm_charFun`, on `ℝ`): it holds in every
-dimension and needs no smoothing kernel of compact Fourier support. For a sum of independent
-random variables the characteristic function is a product, so this bounds the small-ball
-probabilities of the sum by a Gaussian average of the product of the characteristic functions of
-the summands.
+({name (scope := "TauCeti.MeasureTheory.Measure.CharacteristicFunction.Esseen")}`MeasureTheory.measureReal_closedBall_le_integral_norm_charFun`,
+on $`\mathbb{R}`): it holds in every dimension and needs no smoothing kernel of compact Fourier
+support. For a sum of independent random variables the characteristic function is a product, so this
+bounds the small-ball probabilities of the sum by a Gaussian average of the product of the
+characteristic functions of the summands.
 
 ## Main results
 
-* `MeasureTheory.ofReal_integral_exp_neg_pi_mul_sq_norm_sub`: the Gaussian smoothing of `ρ` at
-  `z` as a Gaussian average of the twisted characteristic function.
-* `MeasureTheory.integral_exp_neg_pi_mul_sq_norm_sub_le`: the Gaussian smoothing of `ρ` at any
-  centre is at most `∫ ‖charFun ρ (2 π ξ)‖ exp (-π ‖ξ‖²) dξ`.
-* `MeasureTheory.measureReal_closedBall_le_exp_mul_integral_norm_charFun`: the mass of a closed
-  ball of radius `r` is at most `exp (π r²)` times that integral.
+* {forward}`MeasureTheory.ofReal_integral_exp_neg_pi_mul_sq_norm_sub`: the Gaussian smoothing of
+  $`\rho` at $`z` as a Gaussian average of the twisted characteristic function.
+* {forward}`MeasureTheory.integral_exp_neg_pi_mul_sq_norm_sub_le`: the Gaussian smoothing of $`\rho`
+  at any centre is at most
+  $`\int \|\operatorname{charFun}(\rho, 2 \pi \xi)\| \exp(-\pi \|\xi\|^2) \, d\xi`.
+* {forward}`MeasureTheory.measureReal_closedBall_le_exp_mul_integral_norm_charFun`: the mass of a
+  closed ball of radius $`r` is at most $`\exp(\pi(r^2))` times that integral.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, identity (9) and the proofs of Lemmas 4.2 and 4.3, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -53,10 +59,10 @@ namespace MeasureTheory
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- The Gaussian `ξ ↦ exp (-π ‖ξ‖²)` is its own Fourier transform:
-`∫ exp (2 π i ⟪w, ξ⟫) exp (-π ‖ξ‖²) dξ = exp (-π ‖w‖²)`. This is Mathlib's
-`GaussianFourier.integral_cexp_neg_mul_sq_norm_add` at `b = π` and `c = 2 π i`, in the form used
-below. -/
+/-- The Gaussian $`\xi \mapsto \exp(-\pi \|\xi\|^2)` is its own Fourier transform:
+$`\int \exp(2 \pi i \langle w, \xi \rangle) \exp(-\pi \|\xi\|^2) \, d\xi = \exp(-\pi \|w\|^2)`. This
+is Mathlib's {name}`GaussianFourier.integral_cexp_neg_mul_sq_norm_add` at $`b = \pi` and
+$`c = 2 \pi i`, in the form used below. -/
 private theorem integral_cexp_inner_mul_exp_neg_pi_mul_sq_norm (w : V) :
     ∫ ξ : V, cexp ((2 * π * ⟪w, ξ⟫ : ℝ) * I) * rexp (-π * ‖ξ‖ ^ 2) = rexp (-π * ‖w‖ ^ 2) := by
   have h := GaussianFourier.integral_cexp_neg_mul_sq_norm_add (V := V) (b := π)
@@ -75,10 +81,11 @@ private theorem integral_cexp_inner_mul_exp_neg_pi_mul_sq_norm (w : V) :
     push_cast
     linear_combination (-4 * π * ((‖w‖ : ℝ) : ℂ) ^ 2) * I_sq
 
-/-- **Gaussian smoothing through the characteristic function.** For a finite measure `ρ` on a
-finite-dimensional real inner product space and a point `z`, the Gaussian smoothing
-`∫ exp (-π ‖w - z‖²) dρ(w)` equals the average of `exp (-2 π i ⟪z, ξ⟫) charFun ρ (2 π ξ)` against
-the Gaussian weight `exp (-π ‖ξ‖²) dξ`. -/
+/-- *Gaussian smoothing through the characteristic function.* For a finite measure {lean}`ρ` on a
+finite-dimensional real inner product space and a point {lean}`z`, the Gaussian smoothing
+$`\int \exp(-\pi \|w - z\|^2) \, d\rho(w)` equals the average of
+$`\exp(-2 \pi i \langle z, \xi \rangle) \operatorname{charFun}(\rho, 2 \pi \xi)` against the
+Gaussian weight $`\exp(-\pi \|\xi\|^2) \, d\xi`. -/
 theorem ofReal_integral_exp_neg_pi_mul_sq_norm_sub (ρ : Measure V) [IsFiniteMeasure ρ] (z : V) :
     ((∫ w, rexp (-π * ‖w - z‖ ^ 2) ∂ρ : ℝ) : ℂ) =
       ∫ ξ, cexp ((-(2 * π * ⟪z, ξ⟫) : ℝ) * I) * charFun ρ ((2 * π) • ξ) *
@@ -108,9 +115,10 @@ theorem ofReal_integral_exp_neg_pi_mul_sq_norm_sub (ρ : Measure V) [IsFiniteMea
           ring_nf
         simp_rw [hw, integral_mul_const, integral_const_mul, charFun_apply]
 
-/-- For a finite measure `ρ` on a finite-dimensional real inner product space, the Gaussian
-smoothing `∫ exp (-π ‖w - z‖²) dρ(w)` at any centre `z` is at most the Gaussian average
-`∫ ‖charFun ρ (2 π ξ)‖ exp (-π ‖ξ‖²) dξ` of the modulus of the characteristic function. -/
+/-- For a finite measure {lean}`ρ` on a finite-dimensional real inner product space, the Gaussian
+smoothing $`\int \exp(-\pi \|w - z\|^2) \, d\rho(w)` at any centre {lean}`z` is at most the Gaussian
+average $`\int \|\operatorname{charFun}(\rho, 2 \pi \xi)\| \exp(-\pi \|\xi\|^2) \, d\xi` of the
+modulus of the characteristic function. -/
 theorem integral_exp_neg_pi_mul_sq_norm_sub_le (ρ : Measure V) [IsFiniteMeasure ρ] (z : V) :
     ∫ w, rexp (-π * ‖w - z‖ ^ 2) ∂ρ ≤
       ∫ ξ, ‖charFun ρ ((2 * π) • ξ)‖ * rexp (-π * ‖ξ‖ ^ 2) := by
@@ -122,9 +130,9 @@ theorem integral_exp_neg_pi_mul_sq_norm_sub_le (ρ : Measure V) [IsFiniteMeasure
   rw [norm_mul, norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_real,
     Real.norm_of_nonneg (exp_pos _).le]
 
-/-- **Gaussian concentration inequality.** For a finite measure `ρ` on a finite-dimensional real
-inner product space, every closed ball of radius `r` has mass at most
-`exp (π r²) ∫ ‖charFun ρ (2 π ξ)‖ exp (-π ‖ξ‖²) dξ`. -/
+/-- *Gaussian concentration inequality.* For a finite measure {lean}`ρ` on a finite-dimensional real
+inner product space, every closed ball of radius {lean}`r` has mass at most
+$`\exp(\pi r^2) \int \|\operatorname{charFun}(\rho, 2 \pi \xi)\| \exp(-\pi \|\xi\|^2) \, d\xi`. -/
 theorem measureReal_closedBall_le_exp_mul_integral_norm_charFun (ρ : Measure V)
     [IsFiniteMeasure ρ] (z : V) (r : ℝ) :
     ρ.real (closedBall z r) ≤

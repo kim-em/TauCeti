@@ -11,24 +11,27 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared triangle inequality for lower square energies
 
-The lower Lebesgue integral of `‖f - g‖ₑ ^ 2` is at most twice the sum of the lower integrals of
-`‖f - h‖ₑ ^ 2` and `‖g - h‖ₑ ^ 2`. Only the first of the two summands needs to be almost
+The lower Lebesgue integral of $`\|f - g\|_e^2` is at most twice the sum of the lower integrals of
+$`\|f - h\|_e^2` and $`\|g - h\|_e^2`. Only the first of the two summands needs to be almost
 everywhere measurable, and the integrals may be infinite.
 
 ## Main statements
 
-* `TauCeti.lintegral_enorm_sub_sq_le_two_mul`: the squared triangle inequality through an
+* {forward}`TauCeti.lintegral_enorm_sub_sq_le_two_mul`: the squared triangle inequality through an
   intermediate function, integrated against an arbitrary measure.
-* `TauCeti.lintegral_add_sq_le_of_le`: Minkowski's inequality for lower square energies, with only
-  one of the two summands almost everywhere measurable.
-* `TauCeti.ae_eq_iff_lintegral_enorm_sub_sq_eq_zero`: characterization of almost-everywhere
+* {forward}`TauCeti.lintegral_add_sq_le_of_le`: Minkowski's inequality for lower square energies,
+  with only one of the two summands almost everywhere measurable.
+* {forward}`TauCeti.ae_eq_iff_lintegral_enorm_sub_sq_eq_zero`: characterization of almost-everywhere
   equality by vanishing lower square energy.
-* `TauCeti.lintegral_ofReal_finsetSum_mul_norm_sq_le`: integrated Cauchy–Schwarz bound for the
-  squared finite sum `∑ l ∈ s, Λ * ‖h l x‖`.
+* {forward}`TauCeti.lintegral_ofReal_finsetSum_mul_norm_sq_le`: integrated Cauchy–Schwarz bound for
+  the squared finite sum $`\sum_{l \in s} \Lambda \|h(l, x)\|`.
 -/
 
 public section
@@ -40,8 +43,8 @@ open scoped ENNReal
 
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α} [SeminormedAddCommGroup E]
 
-/-- **Squared triangle inequality for lower square energies.** The lower square energy of
-`f - g` is at most twice the sum of those of `f - h` and `g - h`. -/
+/-- *Squared triangle inequality for lower square energies.* The lower square energy of
+$`f - g` is at most twice the sum of those of $`f - h` and $`g - h`. -/
 theorem lintegral_enorm_sub_sq_le_two_mul {f g h : α → E}
     (hfh : AEMeasurable (fun x ↦ ‖f x - h x‖ₑ ^ 2) μ) :
     ∫⁻ x, ‖f x - g x‖ₑ ^ 2 ∂μ ≤
@@ -53,8 +56,9 @@ theorem lintegral_enorm_sub_sq_le_two_mul {f g h : α → E}
     ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _), ENNReal.ofReal_pow (norm_nonneg _),
     ofReal_norm, ENNReal.ofReal_ofNat] using hx
 
-/-- **Minkowski's inequality for lower square energies.** If `∫⁻ f² ≤ r²` and `∫⁻ g² ≤ s²`, then
-`∫⁻ (f + g)² ≤ (r + s)²`. Only `g` needs to be almost everywhere measurable. -/
+/-- *Minkowski's inequality for lower square energies.* If $`\int^{-} f^2 \le r^2` and
+$`\int^{-} g^2 \le s^2`, then $`\int^{-} (f + g)^2 \le (r + s)^2`. Only {lean}`g` needs to be almost
+everywhere measurable. -/
 theorem lintegral_add_sq_le_of_le {f g : α → ℝ≥0∞} (hg : AEMeasurable g μ) {r s : ℝ≥0∞}
     (hf : ∫⁻ x, f x ^ 2 ∂μ ≤ r ^ 2) (hgs : ∫⁻ x, g x ^ 2 ∂μ ≤ s ^ 2) :
     ∫⁻ x, (f x + g x) ^ 2 ∂μ ≤ (r + s) ^ 2 := by
@@ -85,10 +89,10 @@ theorem ae_eq_iff_lintegral_enorm_sub_sq_eq_zero {E : Type*} [NormedAddCommGroup
   simp only [Filter.EventuallyEq, Pi.zero_apply,
     pow_eq_zero_iff (by norm_num : 2 ≠ 0), eNorm_eq_zero, sub_eq_zero]
 
-/-- **Integrated Cauchy–Schwarz bound for scaled norm sums.** For a finite family of functions
-`h l : α → E` with almost everywhere measurable squared extended norms, the lower Lebesgue
-integral of `(∑ l ∈ s, Λ * ‖h l x‖) ^ 2` is at most
-`s.card * Λ ^ 2 * ∑ l ∈ s, ∫⁻ x, ‖h l x‖ₑ ^ 2 ∂μ`. -/
+/-- *Integrated Cauchy–Schwarz bound for scaled norm sums.* For a finite family of functions
+$`h l : \alpha \to E` with almost everywhere measurable squared extended norms, the lower Lebesgue
+integral of $`\left(\sum_{l \in s} \Lambda \|h(l, x)\|\right)^2` is at most
+$`\operatorname{card}(s) \cdot \Lambda^2 \cdot \sum_{l \in s} \int^{-} \|h(l, x)\|_e^2 \, d\mu`. -/
 theorem lintegral_ofReal_finsetSum_mul_norm_sq_le {ι : Type*} {s : Finset ι}
     {h : ι → α → E} (hh : ∀ l ∈ s, AEMeasurable (fun x ↦ ‖h l x‖ₑ ^ 2) μ) (Λ : ℝ) :
     ∫⁻ x, ENNReal.ofReal ((∑ l ∈ s, Λ * ‖h l x‖) ^ 2) ∂μ ≤

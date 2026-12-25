@@ -20,45 +20,51 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.Complex.Isometry
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar area of coordinate lines, graphs and rectangles
 
-Mathlib's measurable equivalence `Complex.measurableEquivRealProd` is the map
-`Complex.equivRealProdCLM` (`Complex.coe_measurableEquivRealProd_eq_equivRealProdCLM`).
-The set `s ×ℂ t = {z | z.re ∈ s ∧ z.im ∈ t}` is measurable when `s` and `t` are
-(`MeasurableSet.reProdIm`).
-Coordinate lines and continuous graphs over compact intervals have zero planar Lebesgue measure,
-so a half-disc `Ω ∩ {0 ≤ im}` agrees almost everywhere with its interior
-(`TauCeti.inter_setOf_im_nonneg_ae_eq_interior`), and an integral over `ℂ` is the integral over
-the open upper half-plane of the function plus its composition with conjugation
-(`Complex.integral_eq_setIntegral_add_comp_conj`), and an almost-everywhere property on the upper
-part of a set containing the conjugates of its lower points holds at the conjugate points of its
-lower part (`TauCeti.ae_restrict_im_neg_of_ae_restrict_im_pos`).
-Interchanging the real and imaginary coordinates preserves planar area. On a rectangle
-`s ×ℂ t`, planar measure is the product of the restrictions to the sides
-(`Complex.volume_reProdIm`, `Complex.volume_real_reProdIm_Icc` for the area), so a function of the
-imaginary part integrable on a rectangle of positive width is integrable on the vertical side,
-and a function of the real or imaginary part integrates by Fubini as the length of the other
-side times its one-dimensional integral (`Complex.setLIntegral_reProdIm_comp_re`,
-`Complex.setLIntegral_reProdIm_comp_im`).
-Splitting complex vectors into real and imaginary blocks preserves product volume, using
-Mathlib's `Complex.volume_preserving_equiv_real_prod` coordinatewise and
-`PiLp.volume_preserving_toLp` for the Euclidean volume normalization.
-The coordinates `z ↦ (Re z, Im z)` of the plane and their inverse `(x, y) ↦ x + y i` preserve area
-(`Complex.measurePreserving_equivRealProdCLM`, `Complex.measurePreserving_equivRealProdCLM_symm`),
-so integrals over preimages under the real coordinates are integrals over the plane
-(`Complex.setIntegral_preimage_equivRealProdCLM_symm`). Since the disc `|w| ≤ r`, read in the
-real coordinates, lies in the square `‖z‖ ≤ r`, the integral of a nonnegative function over the
-disc is at most its integral over any square `‖z‖ ≤ s` with `r ≤ s`
-(`TauCeti.setIntegral_setOf_norm_equivRealProdCLM_symm_le_le`). Likewise a function integrable on
-the square `‖z - z₀‖ < R`, read in the complex coordinate, is integrable on the disc of radius `R`
-about the point with real coordinates `z₀` (`TauCeti.integrableOn_comp_equivRealProdCLM_ball`).
-If `a ≤ |w - w₀| - 2r` and `|w - w₀| + 2r ≤ b`, the integral of a nonnegative integrable function
-over the sup-norm ball of radius `r` about the real coordinates of `w` is at most its integral over
-the annulus `a ≤ |z - w₀| ≤ b` (`TauCeti.setIntegral_ball_le_setIntegral_setOf_le_norm_sub_le`).
+Mathlib's measurable equivalence {name}`Complex.measurableEquivRealProd` is the map
+{name}`Complex.equivRealProdCLM`
+({forward}`Complex.coe_measurableEquivRealProd_eq_equivRealProdCLM`). The set
+{forward_lean}`s ×ℂ t = {z | z.re ∈ s ∧ z.im ∈ t}` is measurable when $`s` and $`t` are
+({forward}`MeasurableSet.reProdIm`). Coordinate lines and continuous graphs over compact intervals
+have zero planar Lebesgue measure, so a half-disc $`\Omega \cap \{0 \le \operatorname{im}\}` agrees
+almost everywhere with its interior ({forward}`TauCeti.inter_setOf_im_nonneg_ae_eq_interior`), and
+an integral over $`\mathbb{C}` is the integral over the open upper half-plane of the function plus
+its composition with conjugation ({forward}`Complex.integral_eq_setIntegral_add_comp_conj`), and an
+almost-everywhere property on the upper part of a set containing the conjugates of its lower points
+holds at the conjugate points of its lower part
+({forward}`TauCeti.ae_restrict_im_neg_of_ae_restrict_im_pos`). Interchanging the real and imaginary
+coordinates preserves planar area. On a rectangle $`s \times\mathbb{C} t`, planar measure is the
+product of the restrictions to the sides ({forward}`Complex.volume_reProdIm`,
+{forward}`Complex.volume_real_reProdIm_Icc` for the area), so a function of the imaginary part
+integrable on a rectangle of positive width is integrable on the vertical side, and a function of
+the real or imaginary part integrates by Fubini as the length of the other side times its
+one-dimensional integral ({forward}`Complex.setLIntegral_reProdIm_comp_re`,
+{forward}`Complex.setLIntegral_reProdIm_comp_im`). Splitting complex vectors into real and imaginary
+blocks preserves product volume, using Mathlib's {name}`Complex.volume_preserving_equiv_real_prod`
+coordinatewise and {name}`PiLp.volume_preserving_toLp` for the Euclidean volume normalization. The
+coordinates $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` of the plane and their inverse
+$`(x, y) \mapsto x + y i` preserve area ({forward}`Complex.measurePreserving_equivRealProdCLM`,
+{forward}`Complex.measurePreserving_equivRealProdCLM_symm`), so integrals over preimages under the
+real coordinates are integrals over the plane
+({forward}`Complex.setIntegral_preimage_equivRealProdCLM_symm`). Since the disc $`|w| \le r`, read
+in the real coordinates, lies in the square $`\|z\| \le r`, the integral of a nonnegative function
+over the disc is at most its integral over any square $`\|z\| \le s` with $`r \le s`
+({forward}`TauCeti.setIntegral_setOf_norm_equivRealProdCLM_symm_le_le`). Likewise a function
+integrable on the square $`\|z - z_0\| < R`, read in the complex coordinate, is integrable on the
+disc of radius $`R` about the point with real coordinates $`z_0`
+({forward}`TauCeti.integrableOn_comp_equivRealProdCLM_ball`). If $`a \le |w - w_0| - 2r` and
+$`|w - w_0| + 2r \le b`, the integral of a nonnegative integrable function over the sup-norm ball of
+radius $`r` about the real coordinates of $`w` is at most its integral over the annulus
+$`a \le |z - w_0| \le b` ({forward}`TauCeti.setIntegral_ball_le_setIntegral_setOf_le_norm_sub_le`).
 Reflection across the imaginary axis transports integrability and integrals along preimages
-(`Complex.integrableOn_comp_negConj_preimage`, `Complex.setIntegral_preimage_negConj`).
+({forward}`Complex.integrableOn_comp_negConj_preimage`,
+{forward}`Complex.setIntegral_preimage_negConj`).
 -/
 
 public section
@@ -66,7 +72,7 @@ public section
 open MeasureTheory Set
 open scoped ENNReal
 
-/-- The set `s ×ℂ t` is measurable when `s` and `t` are. -/
+/-- The set $`s \times\mathbb{C} t` is measurable when {lean}`s` and {lean}`t` are. -/
 theorem MeasurableSet.reProdIm {s t : Set ℝ} (hs : MeasurableSet s) (ht : MeasurableSet t) :
     MeasurableSet (s ×ℂ t) := by
   rw [Complex.reProdIm]
@@ -91,8 +97,8 @@ theorem setIntegral_preimage_negConj {E : Type*} [NormedAddCommGroup E] [NormedS
     negConjLIE.measurePreserving.setIntegral_preimage_emb
       negConjLIE.toHomeomorph.measurableEmbedding g s
 
-/-- Mathlib's measurable equivalence `ℂ ≃ᵐ ℝ × ℝ`, along which `volume` is preserved, is the map
-`equivRealProdCLM`. -/
+/-- Mathlib's measurable equivalence {lean}`ℂ ≃ᵐ ℝ × ℝ`, along which {name}`volume` is preserved, is
+the map {name}`equivRealProdCLM`. -/
 theorem coe_measurableEquivRealProd_eq_equivRealProdCLM :
     (measurableEquivRealProd : ℂ → ℝ × ℝ) = equivRealProdCLM :=
   funext fun w ↦ by rw [measurableEquivRealProd_apply, equivRealProdCLM_apply]
@@ -153,8 +159,10 @@ theorem setOf_le_im_ae_eq (c : ℝ) : {z : ℂ | c ≤ z.im} =ᵐ[volume] {z : �
 theorem ae_im_ne_zero : ∀ᵐ z : ℂ, z.im ≠ 0 :=
   measure_eq_zero_iff_ae_notMem.1 (volume_setOf_im_eq 0)
 
-/-- An integral over `ℂ` is the integral over the open upper half-plane of the function plus its
-composition with conjugation: the real axis is null and `z ↦ conj z` preserves the measure. -/
+/-- An integral over $`\mathbb{C}` is the integral over the open upper half-plane of the function
+plus its composition with conjugation: the real axis is null and $`z \mapsto \operatorname{conj}(z)`
+preserves the measure.
+-/
 theorem integral_eq_setIntegral_add_comp_conj {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℂ → E} (hf : Integrable f) :
     ∫ z, f z = ∫ z in {z : ℂ | 0 < z.im}, (f z + f (starRingEnd ℂ z)) := by
@@ -180,14 +188,15 @@ theorem measurePreserving_measurableEquivRealProd_reProdIm {s t : Set ℝ} (hs :
   rw [Measure.volume_eq_prod, ← Measure.prod_restrict] at h
   exact h
 
-/-- The planar measure of a rectangle `s ×ℂ t` is the product of the lengths of its sides. -/
+/-- The planar measure of a rectangle $`s \times\mathbb{C} t` is the product of the lengths of its
+sides. -/
 @[simp]
 theorem volume_reProdIm (s t : Set ℝ) : volume (s ×ℂ t) = volume s * volume t := by
   have h := volume_preserving_equiv_real_prod.measure_preimage_equiv (s ×ˢ t)
   rw [Measure.volume_eq_prod, Measure.prod_prod] at h
   rwa [← preimage_equivRealProd_prod]
 
-/-- The planar measure of a closed rectangle `[a, b] × [c, d]`, as a real number. -/
+/-- The planar measure of a closed rectangle $`[a, b] \times [c, d]`, as a real number. -/
 theorem volume_real_reProdIm_Icc {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d) :
     volume.real (Icc a b ×ℂ Icc c d) = (b - a) * (d - c) := by
   rw [measureReal_def, volume_reProdIm, Real.volume_Icc, Real.volume_Icc, ENNReal.toReal_mul,
@@ -215,16 +224,16 @@ theorem measurePreserving_coordinateSwapCLE :
   exact Complex.volume_preserving_equiv_real_prod.symm.comp
     (Measure.measurePreserving_swap.comp Complex.volume_preserving_equiv_real_prod)
 
-/-- The coordinates `z ↦ (Re z, Im z)` of the plane preserve area: as a map, the continuous linear
-equivalence `Complex.equivRealProdCLM` is the measurable equivalence
-`Complex.measurableEquivRealProd`. -/
+/-- The coordinates $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` of the plane preserve
+area: as a map, the continuous linear equivalence {name}`Complex.equivRealProdCLM` is the measurable
+equivalence {name}`Complex.measurableEquivRealProd`. -/
 theorem measurePreserving_equivRealProdCLM :
     MeasurePreserving (equivRealProdCLM : ℂ → ℝ × ℝ) volume volume :=
   coe_measurableEquivRealProd_eq_equivRealProdCLM ▸ volume_preserving_equiv_real_prod
 
-/-- The real coordinates `(x, y) ↦ x + y i` of the plane preserve area: as a map, the inverse of
-the continuous linear equivalence `Complex.equivRealProdCLM` is the inverse of the measurable
-equivalence `Complex.measurableEquivRealProd`. -/
+/-- The real coordinates $`(x, y) \mapsto x + y i` of the plane preserve area: as a map, the inverse
+of the continuous linear equivalence {name}`Complex.equivRealProdCLM` is the inverse of the
+measurable equivalence {name}`Complex.measurableEquivRealProd`. -/
 theorem measurePreserving_equivRealProdCLM_symm :
     MeasurePreserving equivRealProdCLM.symm (volume : Measure (ℝ × ℝ)) volume := by
   have heq : (equivRealProdCLM.symm : ℝ × ℝ → ℂ) = measurableEquivRealProd.symm := by
@@ -233,8 +242,9 @@ theorem measurePreserving_equivRealProdCLM_symm :
   rw [heq]
   exact volume_preserving_equiv_real_prod.symm
 
-/-- An integral over the preimage of a set `s` of the plane under the real coordinates
-`(x, y) ↦ x + y i` is the integral over `s` itself, read through `Complex.equivRealProdCLM`. -/
+/-- An integral over the preimage of a set {lean}`s` of the plane under the real coordinates
+$`(x, y) \mapsto x + y i` is the integral over {lean}`s` itself, read through
+{name}`Complex.equivRealProdCLM`. -/
 theorem setIntegral_preimage_equivRealProdCLM_symm {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (f : ℝ × ℝ → E) (s : Set ℂ) :
     ∫ z in equivRealProdCLM.symm ⁻¹' s, f z = ∫ w in s, f (equivRealProdCLM w) := by
@@ -242,8 +252,8 @@ theorem setIntegral_preimage_equivRealProdCLM_symm {E : Type*} [NormedAddCommGro
     measurePreserving_equivRealProdCLM_symm.setIntegral_preimage_emb
       equivRealProdCLM.symm.toHomeomorph.measurableEmbedding (fun w ↦ f (equivRealProdCLM w)) s
 
-/-- On a rectangle `s ×ℂ t`, a function of the real part integrates as `volume t` times its
-integral over `s`. -/
+/-- On a rectangle $`s \times\mathbb{C} t`, a function of the real part integrates as
+{lean}`volume t` times its integral over {lean}`s`. -/
 theorem setLIntegral_reProdIm_comp_re (s t : Set ℝ) {F : ℝ → ℝ≥0∞} (hF : Measurable F) :
     ∫⁻ z in s ×ℂ t, F z.re = volume t * ∫⁻ x in s, F x := by
   have h := Complex.volume_preserving_equiv_real_prod.setLIntegral_comp_preimage_emb
@@ -255,8 +265,8 @@ theorem setLIntegral_reProdIm_comp_re (s t : Set ℝ) {F : ℝ → ℝ≥0∞} (
   rw [mul_comm, ← h2, ← h]
   rfl
 
-/-- On a rectangle `s ×ℂ t`, a function of the imaginary part integrates as `volume s` times its
-integral over `t`. -/
+/-- On a rectangle $`s \times\mathbb{C} t`, a function of the imaginary part integrates as
+{lean}`volume s` times its integral over {lean}`t`. -/
 theorem setLIntegral_reProdIm_comp_im (s t : Set ℝ) {F : ℝ → ℝ≥0∞} (hF : Measurable F) :
     ∫⁻ z in s ×ℂ t, F z.im = volume s * ∫⁻ y in t, F y := by
   have h := Complex.volume_preserving_equiv_real_prod.setLIntegral_comp_preimage_emb
@@ -274,8 +284,8 @@ namespace TauCeti
 
 open TopologicalSpace
 
-/-- The integral of a nonnegative function over the disc `|w| ≤ r`, read in the real coordinates,
-is at most its integral over the square `‖z‖ ≤ s` of any side `s ≥ r`. -/
+/-- The integral of a nonnegative function over the disc $`|w| \le r`, read in the real coordinates,
+is at most its integral over the square $`\|z\| \le s` of any side $`s \ge r`. -/
 theorem setIntegral_setOf_norm_equivRealProdCLM_symm_le_le {μ : Measure (ℝ × ℝ)}
     {f : ℝ × ℝ → ℝ} {r s : ℝ} (hf : IntegrableOn f (Metric.closedBall 0 s) μ)
     (hf0 : 0 ≤ᵐ[μ.restrict (Metric.closedBall 0 s)] f) (hrs : r ≤ s) :
@@ -285,9 +295,9 @@ theorem setIntegral_setOf_norm_equivRealProdCLM_symm_le_le {μ : Measure (ℝ ×
     Metric.closedBall_subset_closedBall hrs
       (setOf_norm_equivRealProdCLM_symm_le_subset_closedBall r hz))
 
-/-- A function integrable on the sup-norm ball `B_R(z₀)` of `ℝ × ℝ`, read in the complex
-coordinate, is integrable on the disc of radius `R` about the complex coordinate of `z₀`, which
-lies in that ball. -/
+/-- A function integrable on the sup-norm ball $`B_R(z_0)` of $`\mathbb{R} \times \mathbb{R}`, read
+in the complex coordinate, is integrable on the disc of radius {lean}`R` about the complex
+coordinate of {lean}`z₀`, which lies in that ball. -/
 theorem integrableOn_comp_equivRealProdCLM_ball {E : Type*} [NormedAddCommGroup E]
     {ρ : ℝ × ℝ → E} {z₀ : ℝ × ℝ} {R : ℝ} (hρ : IntegrableOn ρ (Metric.ball z₀ R)) :
     IntegrableOn (fun w ↦ ρ (Complex.equivRealProdCLM w))
@@ -296,10 +306,10 @@ theorem integrableOn_comp_equivRealProdCLM_ball {E : Type*} [NormedAddCommGroup 
     Complex.measurableEquivRealProd.measurableEmbedding).2 hρ).mono_set
       (mapsTo_equivRealProdCLM_ball z₀ R)
 
-/-- If `a ≤ |w - w₀| - 2r` and `|w - w₀| + 2r ≤ b`, the integral of a function `f`, integrable and
-nonnegative on the annulus `A : a ≤ |z - w₀| ≤ b` read in the real coordinates, over the sup-norm
-ball of radius `r` about the real coordinates of `w` is at most its integral over `A`: the ball lies
-in `A`. -/
+/-- If $`a \le |w - w_0| - 2r` and $`|w - w_0| + 2r \le b`, the integral of a function {lean}`f`,
+integrable and nonnegative on the annulus $`A : a \le |z - w_0| \le b` read in the real coordinates,
+over the sup-norm ball of radius {lean}`r` about the real coordinates of {lean}`w` is at most its
+integral over $`A`: the ball lies in $`A`. -/
 theorem setIntegral_ball_le_setIntegral_setOf_le_norm_sub_le {f : ℝ × ℝ → ℝ} {w₀ w : ℂ}
     {r a b : ℝ} (ha : a ≤ ‖w - w₀‖ - 2 * r) (hb : ‖w - w₀‖ + 2 * r ≤ b)
     (hf : IntegrableOn f
@@ -319,17 +329,17 @@ theorem setIntegral_ball_le_setIntegral_setOf_le_norm_sub_le {f : ℝ × ℝ →
         (Metric.ball_subset_closedBall hz)
       exact ⟨ha.trans h₁, h₂.trans hb⟩)
 
-/-- The half-disc `Ω ∩ {0 ≤ im}` and its interior `Ω ∩ {0 < im}` agree up to a null set: they
-differ by a subset of the real axis. So the half-disc and its interior carry the same restricted
-Lebesgue measure. -/
+/-- The half-disc $`\Omega \cap \{0 \le \operatorname{im}\}` and its interior
+$`\Omega \cap \{0 < \operatorname{im}\}` agree up to a null set: they differ by a subset of the real
+axis. So the half-disc and its interior carry the same restricted Lebesgue measure. -/
 theorem inter_setOf_im_nonneg_ae_eq_interior (Ω : Opens ℂ) :
     ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im} : Set ℂ) =ᵐ[volume]
       (Opens.interior ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) : Set ℂ) := by
   rw [Opens.coe_interior, interior_inter_setOf_im_nonneg Ω.isOpen]
   exact ae_eq_set_inter (by rfl) (Complex.setOf_le_im_ae_eq 0)
 
-/-- Almost every point, indeed every point, of the interior `Ω ∩ {0 < im}` of the half-disc
-`Ω ∩ {0 ≤ im}` lies in the open upper half-plane. -/
+/-- Almost every point, indeed every point, of the interior $`\Omega \cap \{0 < \operatorname{im}\}`
+of the half-disc $`\Omega \cap \{0 \le \operatorname{im}\}` lies in the open upper half-plane. -/
 theorem ae_restrict_interior_inter_setOf_im_nonneg_im_pos (Ω : Opens ℂ) :
     ∀ᵐ z ∂volume.restrict (Opens.interior ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) : Set ℂ),
       0 < z.im := by
@@ -337,9 +347,10 @@ theorem ae_restrict_interior_inter_setOf_im_nonneg_im_pos (Ω : Opens ℂ) :
   rw [Opens.coe_interior, interior_inter_setOf_im_nonneg Ω.isOpen] at hz
   exact hz.2
 
-/-- An almost-everywhere property on the upper part `Ω ∩ {0 < im}` of a set containing the
-conjugates of its lower points, read at the conjugate point, holds almost everywhere on the lower
-part `Ω ∩ {im < 0}`: conjugation preserves the measure and exchanges the two parts. -/
+/-- An almost-everywhere property on the upper part $`\Omega \cap \{0 < \operatorname{im}\}` of a
+set containing the conjugates of its lower points, read at the conjugate point, holds almost
+everywhere on the lower part $`\Omega \cap \{\operatorname{im} < 0\}`: conjugation preserves the
+measure and exchanges the two parts. -/
 theorem ae_restrict_im_neg_of_ae_restrict_im_pos {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → starRingEnd ℂ z ∈ Ω) {P : ℂ → Prop}
     (h : ∀ᵐ z ∂volume.restrict (Ω ∩ {z | 0 < z.im}), P z) :
@@ -372,8 +383,8 @@ theorem volume_preserving_complexToRealPi {ι : Type*} [Fintype ι] :
   ext z k
   simp
 
-/-- The real coordinates `(x, y) ↦ (xᵢ + yᵢ i)ᵢ` of `ℂⁿ`, from the product of two real Euclidean
-spaces. -/
+/-- The real coordinates $`(x, y) \mapsto (x_i + y_i i)_i` of $`\mathbb{C}^n`, from the product of
+two real Euclidean spaces. -/
 noncomputable def euclideanReImEquiv (n : ℕ) :
     (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) ≃L[ℝ] (Fin n → ℂ) :=
   ((EuclideanSpace.equiv (Fin n) ℝ).prodCongr (EuclideanSpace.equiv (Fin n) ℝ)).trans
@@ -396,7 +407,7 @@ theorem euclideanReImEquiv_symm_apply_fst (n : ℕ) (z : Fin n → ℂ) (i : Fin
 theorem euclideanReImEquiv_symm_apply_snd (n : ℕ) (z : Fin n → ℂ) (i : Fin n) :
     ((euclideanReImEquiv n).symm z).2 i = (z i).im := (rfl)
 
-/-- The real coordinates `TauCeti.euclideanReImEquiv` preserve volume. -/
+/-- The real coordinates {name}`TauCeti.euclideanReImEquiv` preserve volume. -/
 theorem measurePreserving_euclideanReImEquiv (n : ℕ) :
     MeasurePreserving (euclideanReImEquiv n) volume volume := by
   have h₁ := (PiLp.volume_preserving_ofLp (Fin n)).prod (PiLp.volume_preserving_ofLp (Fin n))

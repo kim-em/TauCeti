@@ -8,10 +8,12 @@ module
 public import TauCeti.MeasureTheory.Integral.Average.Ball
 import TauCeti.Topology.Order.BoundaryBlowUp
 
+set_option doc.verso true
+
 /-!
 # Minimum principles for extended ball means
 
-For a lower semicontinuous function, a minimum strictly above `⊥` propagates across every
+For a lower semicontinuous function, a minimum strictly above $`\bot` propagates across every
 ball of finite measure on which the mean does not exceed the value at the centre. Such balls
 at arbitrarily small scales suffice. This allows comparison with functions satisfying a local
 sub-mean-value inequality, even when the latter is only known along a sequence of radii.
@@ -30,7 +32,7 @@ variable {E : Type*} [MetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E
   {μ : Measure E} [μ.IsOpenPosMeasure]
   {Ω : Set E} {s : E → EReal} {a : E}
 
-/-- At a minimum above `⊥`, the super-mean-value inequality for a single radius forces
+/-- At a minimum above $`\bot`, the super-mean-value inequality for a single radius forces
 constancy throughout the open ball if it has finite measure. -/
 theorem eqOn_const_of_ballMean_le {r : ℝ} (hfin : μ (ball a r) ≠ ⊤)
     (hs : LowerSemicontinuousOn s (ball a r))
@@ -61,7 +63,7 @@ private theorem isOpen_minimum_set [IsLocallyFiniteMeasure μ]
   exact mem_of_superset (ball_mem_nhds x hpos) fun y hy ↦
     ⟨hsub (ball_subset_closedBall hy), (hconst hy).le.trans heq.le⟩
 
-/-- **Strong minimum principle** for the super-mean-value inequality along arbitrarily
+/-- *Strong minimum principle* for the super-mean-value inequality along arbitrarily
 small positive radii on a preconnected open set. -/
 theorem eqOn_const_of_ballMean_le_of_isMinOn [IsLocallyFiniteMeasure μ]
     (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω) (hs : LowerSemicontinuousOn s Ω)
@@ -78,7 +80,7 @@ theorem eqOn_const_of_ballMean_le_of_isMinOn [IsLocallyFiniteMeasure μ]
 
 variable [ProperSpace E] [IsFiniteMeasureOnCompacts μ]
 
-/-- **Weak minimum principle** for extended ball means. A common lower bound on the
+/-- *Weak minimum principle* for extended ball means. A common lower bound on the
 boundary lower limits, including at infinity, holds throughout the open set. -/
 theorem le_of_ballMean_le_of_le_liminf [PreconnectedSpace E] [NoncompactSpace E]
     (hΩ : IsOpen Ω) (hs : LowerSemicontinuousOn s Ω) (hbot : ∀ x ∈ Ω, s x ≠ ⊥)

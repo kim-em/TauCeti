@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 
+set_option doc.verso true
+
 /-!
 # The Souslin operation on families of sets
 
@@ -28,7 +30,7 @@ every set in the generated sigma algebra is also Souslin over it.
 
 ## References
 
-* S. Theodorakopoulos, *New proofs to measurable, predictable and optional section theorems*,
+* S. Theodorakopoulos, _New proofs to measurable, predictable and optional section theorems_,
   arXiv:2310.13086v2, §2.
 -/
 

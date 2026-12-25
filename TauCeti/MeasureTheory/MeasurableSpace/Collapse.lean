@@ -6,30 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing a set to an atom of a σ-algebra
 
-Given a σ-algebra `m` on `Ω` and a set `s`, the sets of `m` that either contain `s` or are
-disjoint from it form a sub-σ-algebra `m.collapse s` of `m`. It keeps every `m`-measurable subset
-of `sᶜ`, while it sees `s` only as a whole: when `s` is nonempty and `m`-measurable, `s` is an atom
-of `m.collapse s`. Consequently every function that is strongly measurable for `m.collapse s`
-is constant on `s`.
+Given a σ-algebra $`m` on $`\Omega` and a set $`s`, the sets of $`m` that either contain $`s` or are
+disjoint from it form a sub-σ-algebra
+{forward_lean (ns := MeasurableSpace)}`MeasurableSpace.collapse m s` of $`m`. It keeps every
+$`m`-measurable subset of $`s^c`, while it sees $`s` only as a whole: when $`s` is nonempty and
+$`m`-measurable, $`s` is an atom of
+{forward_lean (ns := MeasurableSpace)}`MeasurableSpace.collapse m s`. Consequently every function
+that is strongly measurable for {forward_lean (ns := MeasurableSpace)}`MeasurableSpace.collapse m s`
+is constant on $`s`.
 
 Such σ-algebras give simple filtrations: for an antitone family of sets the collapsed σ-algebras
-increase, and the conditional expectation with respect to `m.collapse s` averages over `s`.
+increase, and the conditional expectation with respect to
+{forward_lean (ns := MeasurableSpace)}`MeasurableSpace.collapse m s` averages over $`s`.
 
 ## Main declarations
 
-* `MeasurableSpace.collapse`: the sub-σ-algebra of `m` of sets containing or disjoint from `s`.
-* `MeasurableSpace.measurableSet_collapse_iff`: its measurable sets.
-* `MeasurableSpace.collapse_le`, `MeasurableSpace.collapse_anti`, `MeasurableSpace.collapse_empty`:
-  it is a sub-σ-algebra of `m`, antitone in `s`, and equal to `m` for `s = ∅`.
-* `MeasurableSpace.iInf_collapse`: for a nonempty directed family of sets, the infimum of the
-  collapsed σ-algebras collapses the union, which identifies the tail of a filtration built from
+* {forward}`MeasurableSpace.collapse`: the sub-σ-algebra of $`m` of sets containing or disjoint from
+  $`s`.
+* {forward}`MeasurableSpace.measurableSet_collapse_iff`: its measurable sets.
+* {forward}`MeasurableSpace.collapse_le`, {forward}`MeasurableSpace.collapse_anti`,
+  {forward}`MeasurableSpace.collapse_empty`: it is a sub-σ-algebra of $`m`, antitone in $`s`, and
+  equal to $`m` for $`s = \emptyset`.
+* {forward}`MeasurableSpace.iInf_collapse`: for a nonempty directed family of sets, the infimum of
+  the collapsed σ-algebras collapses the union, which identifies the tail of a filtration built from
   them.
-* `MeasureTheory.StronglyMeasurable.apply_eq_of_collapse`: a function strongly measurable for
-  `m.collapse s` takes a single value on `s`.
+* {forward}`MeasureTheory.StronglyMeasurable.apply_eq_of_collapse`: a function strongly measurable
+  for {forward_lean (ns := MeasurableSpace)}`MeasurableSpace.collapse m s` takes a single value on
+  $`s`.
 -/
 
 public section
@@ -40,8 +50,9 @@ namespace MeasurableSpace
 
 variable {Ω : Type*}
 
-/-- The sub-σ-algebra of `m` whose measurable sets are the `m`-measurable sets that either contain
-`s` or are disjoint from `s`. On `sᶜ` it keeps every `m`-measurable set, while `s` is not split. -/
+/-- The sub-σ-algebra of {lean}`m` whose measurable sets are the {lean}`m`-measurable sets that
+either contain {lean}`s` or are disjoint from {lean}`s`. On $`s^c` it keeps every
+{lean}`m`-measurable set, while {lean}`s` is not split. -/
 @[instance_reducible]
 protected def collapse (m : MeasurableSpace Ω) (s : Set Ω) : MeasurableSpace Ω where
   MeasurableSet' A := MeasurableSet[m] A ∧ (s ⊆ A ∨ Disjoint A s)
@@ -60,19 +71,19 @@ protected def collapse (m : MeasurableSpace Ω) (s : Set Ω) : MeasurableSpace �
 
 variable {m : MeasurableSpace Ω} {s t A : Set Ω}
 
-/-- The measurable sets of `m.collapse s` are the `m`-measurable sets that contain `s` or are
-disjoint from it. -/
+/-- The measurable sets of {lean}`m.collapse s` are the {lean}`m`-measurable sets that contain
+{lean}`s` or are disjoint from it. -/
 @[simp]
 theorem measurableSet_collapse_iff :
     MeasurableSet[m.collapse s] A ↔ MeasurableSet[m] A ∧ (s ⊆ A ∨ Disjoint A s) :=
   Iff.rfl
 
-/-- An `m`-measurable set containing `s` is measurable for `m.collapse s`. -/
+/-- An {lean}`m`-measurable set containing {lean}`s` is measurable for {lean}`m.collapse s`. -/
 theorem measurableSet_collapse_of_subset (hA : MeasurableSet[m] A) (h : s ⊆ A) :
     MeasurableSet[m.collapse s] A :=
   ⟨hA, Or.inl h⟩
 
-/-- An `m`-measurable set disjoint from `s` is measurable for `m.collapse s`. -/
+/-- An {lean}`m`-measurable set disjoint from {lean}`s` is measurable for {lean}`m.collapse s`. -/
 theorem measurableSet_collapse_of_disjoint (hA : MeasurableSet[m] A) (h : Disjoint A s) :
     MeasurableSet[m.collapse s] A :=
   ⟨hA, Or.inr h⟩
@@ -118,8 +129,8 @@ namespace MeasureTheory.StronglyMeasurable
 variable {Ω β : Type*} [TopologicalSpace β] [T2Space β] {m : MeasurableSpace Ω} {s : Set Ω}
   {g : Ω → β}
 
-/-- A function that is strongly measurable for the σ-algebra collapsing `s` takes a single value
-on `s`. -/
+/-- A function that is strongly measurable for the σ-algebra collapsing {lean}`s` takes a single
+value on {lean}`s`. -/
 theorem apply_eq_of_collapse (hg : StronglyMeasurable[m.collapse s] g) {x y : Ω} (hx : x ∈ s)
     (hy : y ∈ s) : g x = g y := by
   -- Each simple approximant is constant on `s`: its fibre through `x` meets `s`, so contains it.

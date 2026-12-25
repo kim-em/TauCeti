@@ -11,19 +11,24 @@ public import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotations of a finite-dimensional complex space preserve Haar measure
 
-On a finite-dimensional complex normed space `E`, multiplication by a complex number `c` with
-`‖c‖ = 1` is a real linear isometry of `E`, so it preserves every additive Haar measure on `E`
-(`LinearIsometryEquiv.measurePreserving_addHaar`) and does not change integrals. On `ι → ℂ` this
-is the diagonal rotation `z ↦ (c z_i)_i`.
+On a finite-dimensional complex normed space $`E`, multiplication by a complex number $`c` with
+$`\|c\| = 1` is a real linear isometry of $`E`, so it preserves every additive Haar measure on $`E`
+({name}`LinearIsometryEquiv.measurePreserving_addHaar`) and does not change integrals. On
+$`\iota \to \mathbb{C}` this is the diagonal rotation $`z \mapsto (c z_i)_i`.
 
 ## Main results
 
-* `MeasureTheory.Measure.measurePreserving_smul_of_norm_eq_one`: `z ↦ c • z` preserves `μ`.
-* `MeasureTheory.Measure.integral_comp_smul_of_norm_eq_one`: `∫ g (c • z) dμ = ∫ g z dμ`.
+* {forward}`MeasureTheory.Measure.measurePreserving_smul_of_norm_eq_one`: $`z \mapsto c \cdot z`
+  preserves $`\mu`.
+* {forward}`MeasureTheory.Measure.integral_comp_smul_of_norm_eq_one`:
+  $`\int g(c \cdot z)\, d\mu = \int g(z)\, d\mu`.
 -/
 
 public section

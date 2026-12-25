@@ -13,81 +13,94 @@ public import TauCeti.MeasureTheory.Integral.Pettis.Basic
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.Pettis.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector measure of Pettis set integrals
 
-Let `f : S → X` be a Pettis integrable function (`TauCeti.PettisIntegrable`) into a real or
-complex normed space: it is *weakly integrable*, meaning every scalar test `s ↦ x' (f s)`,
-`x' ∈ X⋆`, is integrable, and every set integral is represented in `X`: for each measurable set
-`A` there is a vector `x_A ∈ X` with `x' x_A = ∫_A x' ∘ f dμ` for every `x' ∈ X⋆`. The vector
-`x_A` is the Pettis set integral `(P)∫_A f dμ`; it is unique by the Hahn–Banach theorem.
+Let $`f : S \to X` be a Pettis integrable function ({name}`TauCeti.PettisIntegrable`) into a real or
+complex normed space: it is _weakly integrable_, meaning every scalar test $`s \mapsto x'(f(s))`,
+$`x' \in X^\star`, is integrable, and every set integral is represented in $`X`: for each measurable
+set $`A` there is a vector $`x_A \in X` with $`x'(x_A) = \int_A x' \circ f \, d\mu` for every
+$`x' \in X^\star`. The vector $`x_A` is the Pettis set integral $`(P)\int_A f \, d\mu`; it is unique
+by the Hahn–Banach theorem.
 
-The set function `A ↦ x_A` is then countably additive *in norm*, not only against each
+The set function $`A \mapsto x_A` is then countably additive _in norm_, not only against each
 functional. Against a fixed functional it is the countably additive set function
-`A ↦ ∫_A x' ∘ f dμ`, and the same holds for every subfamily of a disjoint sequence of sets, so the
-values on a disjoint sequence form a weakly subseries summable series. The Orlicz–Pettis theorem
-`TauCeti.hasSum_of_forall_hasSum_strongDual_indicator` upgrades this to norm convergence. The
-result is a vector measure, `TauCeti.pettisVectorMeasure f μ hf : VectorMeasure S X`, with
-`x' (m A) = ∫_A x' ∘ f dμ` for every measurable set `A`
-(`MeasurableSet.strongDual_pettisVectorMeasure_apply`), so that `m A` is the Pettis integral
-`TauCeti.pettisIntegral 𝕜 (μ.restrict A) f` (`MeasurableSet.pettisVectorMeasure_apply`).
-Completeness of `X` is not needed. The
-measure vanishes on `μ`-null sets (`TauCeti.pettisVectorMeasure_absolutelyContinuous`), and for a
-Bochner-integrable function it is the vector measure `μ.withDensityᵥ f`
-(`MeasureTheory.Integrable.pettisVectorMeasure_eq_withDensityᵥ`).
+$`A \mapsto \int_A x' \circ f \, d\mu`, and the same holds for every subfamily of a disjoint
+sequence of sets, so the values on a disjoint sequence form a weakly subseries summable series. The
+Orlicz–Pettis theorem {name}`TauCeti.hasSum_of_forall_hasSum_strongDual_indicator` upgrades this to
+norm convergence. The result is a vector measure {forward}`TauCeti.pettisVectorMeasure` of f, μ
+and hf, an {name}`MeasureTheory.VectorMeasure` on S with values in X, with
+$`x'(m(A)) = \int_A x' \circ f \, d\mu` for every measurable set $`A`
+({forward}`MeasurableSet.strongDual_pettisVectorMeasure_apply`), so that $`m(A)` is the Pettis
+integral {name}`TauCeti.pettisIntegral` over 𝕜 of f with respect to μ.restrict A
+({forward}`MeasurableSet.pettisVectorMeasure_apply`). Completeness of $`X` is not needed. The
+measure vanishes on $`\mu`-null sets ({forward}`TauCeti.pettisVectorMeasure_absolutelyContinuous`),
+and for a Bochner-integrable function it is the vector measure
+{name}`MeasureTheory.Measure.withDensityᵥ` of μ and f
+({forward}`MeasureTheory.Integrable.pettisVectorMeasure_eq_withDensityᵥ`).
 
 The total variation of this vector measure can be infinite. Its semivariation
-(`MeasureTheory.VectorMeasure.semivariation`) is a pointwise supremum: for each set `A`,
-`m.semivariation A` is the supremum, over real functionals `ℓ` of norm at most one, of the
-variations at `A` of its real images `B ↦ ℓ (m B)`. Each of these images is the signed measure
-with density `ℓ ∘ f` (`StrongDual.mapRange_pettisVectorMeasure`), so its variation is the measure
-with density `|ℓ ∘ f|`, `A ↦ ∫_A |ℓ ∘ f| dμ` (`StrongDual.variation_mapRange_pettisVectorMeasure`).
-Over `ℂ` the real functionals are the real parts of the complex ones, so the real tests of `f` are
-integrable as well (`TauCeti.integrable_strongDual_real_apply`).
+({name}`MeasureTheory.VectorMeasure.semivariation`) is a pointwise supremum: for each set $`A`,
+{name}`MeasureTheory.VectorMeasure.semivariation` of m at A (m.semivariation A) is the supremum,
+over real functionals $`\mathcal{l}` of norm at most one, of the variations at $`A` of its real
+images $`B \mapsto \ell(m(B))`. Each of these images is the signed measure with density
+$`\mathcal{l} \circ f` ({forward}`StrongDual.mapRange_pettisVectorMeasure`), so its variation is the
+measure with density $`|\mathcal{l} \circ f|`, $`A \mapsto \int_A |\ell \circ f| \, d\mu`
+({forward}`StrongDual.variation_mapRange_pettisVectorMeasure`). Over $`\mathbb{C}` the real
+functionals are the real parts of the complex ones, so the real tests of $`f` are integrable as well
+({name}`TauCeti.integrable_strongDual_real_apply`).
 
-The semivariation on a measurable set `A` is therefore comparable with the scalar integrals of
-`f` over `A`. With `σ(A)` the supremum of `∫_A |x' ∘ f| dμ` over the functionals `x'` of norm at
-most one, `m.semivariation A ≤ 2 σ(A)` and `σ(A) ≤ 4 m.semivariation A`, over `ℝ` or `ℂ`. The
-quantity `σ(A)` is the norm of the scalar-evaluation operator `x' ↦ [x' ∘ f]` from `X⋆` to
-`L¹(μ|_A)` (`TauCeti.eNorm_scalarEvalLp_one`), so the semivariation on `A` is equivalent to the norm
-of this operator. The constants come from comparing the semivariation with the norms of the values
-of the measure on measurable subsets of `A`, and, over `ℂ`, from splitting a functional into its
-real and imaginary parts.
+The semivariation on a measurable set $`A` is therefore comparable with the scalar integrals of $`f`
+over $`A`. With $`\sigma(A)` the supremum of $`\int_A |x' \circ f| \, d\mu` over the functionals
+$`x'` of norm at most one, $`\operatorname{semivariation}(m)(A) \le 2\,\sigma(A)` and
+$`\sigma(A) \le 4\operatorname{semivariation}(m)(A)`, over $`\mathbb{R}` or $`\mathbb{C}`. The
+quantity $`\sigma(A)` is the norm of the scalar-evaluation operator $`x' \mapsto [x' \circ f]` from
+$`X^\star` to $`L^1(\mu|_A)` ({name}`TauCeti.eNorm_scalarEvalLp_one`), so the semivariation on $`A`
+is equivalent to the norm of this operator. The constants come from comparing the semivariation with
+the norms of the values of the measure on measurable subsets of $`A`, and, over $`\mathbb{C}`, from
+splitting a functional into its real and imaginary parts.
 
 ## Main definitions
 
-* `TauCeti.pettisVectorMeasure f μ hf`: the vector measure of Pettis set integrals of `f`.
+* {forward}`TauCeti.pettisVectorMeasure` applied to f, μ and hf: the vector measure of Pettis set
+  integrals of $`f`.
 
 ## Main results
 
-* `MeasurableSet.strongDual_pettisVectorMeasure_apply` and
-  `MeasurableSet.pettisVectorMeasure_apply_eq_iff`: the scalar tests of its values on measurable
-  sets, which characterize them.
-* `MeasurableSet.pettisVectorMeasure_apply`: its values on measurable sets are the Pettis set
-  integrals `TauCeti.pettisIntegral 𝕜 (μ.restrict A) f`.
-* `TauCeti.pettisVectorMeasure_apply_singleton` and
-  `TauCeti.eNorm_pettisVectorMeasure_apply_singleton`: its value on a point `s` is `μ {s} • f s`,
-  of norm `‖f s‖ μ {s}`.
-* `TauCeti.eq_pettisVectorMeasure_iff`: a vector measure is the Pettis vector measure of `f`
-  exactly when its scalar tests are the set integrals of the scalar tests of `f`.
-* `TauCeti.pettisVectorMeasure_absolutelyContinuous`: it is absolutely continuous with respect
-  to `μ`.
-* `MeasureTheory.Integrable.pettisVectorMeasure_eq_withDensityᵥ`: for Bochner-integrable `f` it
-  is the vector measure with density `f`.
-* `StrongDual.mapRange_pettisVectorMeasure` and `StrongDual.variation_mapRange_pettisVectorMeasure`:
-  its images under real functionals and their variations, the terms of its semivariation.
-* `TauCeti.eNorm_pettisVectorMeasure_apply_le_iSup`: the norm of a Pettis set integral over `A` is
-  at most the supremum of `∫_A |x' ∘ f| dμ` over the functionals `x'` of norm at most one.
-* `TauCeti.semivariation_pettisVectorMeasure_le_two_mul_eNorm_scalarEvalLp` and
-  `TauCeti.eNorm_scalarEvalLp_le_four_mul_semivariation_pettisVectorMeasure`: the semivariation on
-  `A` is equivalent to the norm of the scalar-evaluation operator from `X⋆` to `L¹(μ|_A)`.
+* {forward}`MeasurableSet.strongDual_pettisVectorMeasure_apply` and
+  {forward}`MeasurableSet.pettisVectorMeasure_apply_eq_iff`: the scalar tests of its values on
+  measurable sets, which characterize them.
+* {forward}`MeasurableSet.pettisVectorMeasure_apply`: its values on measurable sets are the Pettis
+  set integrals {name}`TauCeti.pettisIntegral` over 𝕜 of f with respect to μ.restrict A.
+* {forward}`TauCeti.pettisVectorMeasure_apply_singleton` and
+  {forward}`TauCeti.eNorm_pettisVectorMeasure_apply_singleton`: its value on a point $`s` is
+  $`\mu(\{s\}) \cdot f(s)`, of norm $`\|f(s)\| \, \mu(\{s\})`.
+* {forward}`TauCeti.eq_pettisVectorMeasure_iff`: a vector measure is the Pettis vector measure of
+  $`f` exactly when its scalar tests are the set integrals of the scalar tests of $`f`.
+* {forward}`TauCeti.pettisVectorMeasure_absolutelyContinuous`: it is absolutely continuous with
+  respect to $`\mu`.
+* {forward}`MeasureTheory.Integrable.pettisVectorMeasure_eq_withDensityᵥ`: for Bochner-integrable
+  $`f` it is the vector measure with density $`f`.
+* {forward}`StrongDual.mapRange_pettisVectorMeasure` and
+  {forward}`StrongDual.variation_mapRange_pettisVectorMeasure`: its images under real functionals
+  and their variations, the terms of its semivariation.
+* {forward}`TauCeti.eNorm_pettisVectorMeasure_apply_le_iSup`: the norm of a Pettis set integral over
+  $`A` is at most the supremum of $`\int_A |x' \circ f| \, d\mu` over the functionals $`x'` of norm
+  at most one.
+* {forward}`TauCeti.semivariation_pettisVectorMeasure_le_two_mul_eNorm_scalarEvalLp` and
+  {forward}`TauCeti.eNorm_scalarEvalLp_le_four_mul_semivariation_pettisVectorMeasure`: the
+  semivariation on $`A` is equivalent to the norm of the scalar-evaluation operator from $`X^\star`
+  to $`L^1(\mu|_A)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Definition 1.2.35 and Proposition 1.2.36.
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter I, §1 (semivariation), Chapter I, §4,
   Corollary 4, and Chapter II, §3.
 -/
@@ -125,10 +138,12 @@ private theorem hasSum_iUnion_of_forall_strongDual_apply_eq_setIntegral
   simpa using key univ x'
 
 open Classical in
-/-- The vector measure `A ↦ (P)∫_A f dμ` of Pettis set integrals of a Pettis integrable function
-`f`. The value on a measurable set `A` is the Pettis integral `pettisIntegral 𝕜 (μ.restrict A) f`
-(`MeasurableSet.pettisVectorMeasure_apply`), the unique `x ∈ X` with `x' x = ∫_A x' ∘ f dμ` for
-every `x' ∈ X⋆` (`MeasurableSet.strongDual_pettisVectorMeasure_apply`). -/
+/-- The vector measure $`A \mapsto (P)\int_A f \, d\mu` of Pettis set integrals of a Pettis
+integrable function {lean}`f`. The value on a measurable set $`A` is the Pettis integral
+{lean}`fun A : Set S => pettisIntegral 𝕜 (μ.restrict A) f`
+({forward}`MeasurableSet.pettisVectorMeasure_apply`), the unique $`x \in X` with
+$`x'(x) = \int_A x' \circ f \, d\mu` for every $`x' \in X^\star`
+({forward}`MeasurableSet.strongDual_pettisVectorMeasure_apply`). -/
 def pettisVectorMeasure (f : S → X) (μ : Measure S) (hf : PettisIntegrable 𝕜 f μ) :
     VectorMeasure S X :=
   have hv (B : Set S) (hB : MeasurableSet B) (x' : StrongDual 𝕜 X) :
@@ -144,14 +159,14 @@ def pettisVectorMeasure (f : S → X) (μ : Measure S) (hf : PettisIntegrable �
 
 variable {hf : PettisIntegrable 𝕜 f μ} {A : Set S}
 
-/-- The value of the Pettis vector measure on a measurable set `A` is the Pettis integral of `f`
-over `A`. -/
+/-- The value of the Pettis vector measure on a measurable set {lean}`A` is the Pettis integral of
+{lean}`f` over {lean}`A`. -/
 theorem _root_.MeasurableSet.pettisVectorMeasure_apply (hA : MeasurableSet A) :
     pettisVectorMeasure f μ hf A = pettisIntegral 𝕜 (μ.restrict A) f :=
   ite_eq_left hA
 
-/-- The scalar tests of a Pettis set integral over a measurable set `A` are the set integrals of the
-scalar tests over `A`. -/
+/-- The scalar tests of a Pettis set integral over a measurable set {lean}`A` are the set integrals
+of the scalar tests over {lean}`A`. -/
 @[simp]
 theorem _root_.MeasurableSet.strongDual_pettisVectorMeasure_apply (hA : MeasurableSet A)
     (x' : StrongDual 𝕜 X) :
@@ -159,23 +174,25 @@ theorem _root_.MeasurableSet.strongDual_pettisVectorMeasure_apply (hA : Measurab
   rw [hA.pettisVectorMeasure_apply,
     hf.strongDual_apply_pettisIntegral_restrict hA.nullMeasurableSet]
 
-/-- A vector is the Pettis set integral of `f` over a measurable set `A` exactly when its scalar
-tests are the set integrals of the scalar tests of `f` over `A`. -/
+/-- A vector is the Pettis set integral of {lean}`f` over a measurable set {lean}`A` exactly when
+its scalar tests are the set integrals of the scalar tests of {lean}`f` over {lean}`A`. -/
 theorem _root_.MeasurableSet.pettisVectorMeasure_apply_eq_iff (hA : MeasurableSet A) {x : X} :
     pettisVectorMeasure f μ hf A = x ↔
       ∀ x' : StrongDual 𝕜 X, x' x = ∫ s in A, x' (f s) ∂μ := by
   rw [hA.pettisVectorMeasure_apply]
   exact (hf.restrict hA.nullMeasurableSet).pettisIntegral_eq_iff
 
-/-- The value of the Pettis vector measure on a point `s` is `μ {s} • f s`. -/
+/-- The value of the Pettis vector measure on a point {lean}`s` is $`\mu(\{s\}) \cdot f(s)`. -/
 @[simp]
 theorem pettisVectorMeasure_apply_singleton [MeasurableSingletonClass S] (s : S) :
     pettisVectorMeasure f μ hf {s} = (μ.real {s} : 𝕜) • f s :=
   (measurableSet_singleton s).pettisVectorMeasure_apply_eq_iff.2 fun x' ↦ by
     rw [integral_singleton, map_smul, RCLike.real_smul_eq_coe_mul, smul_eq_mul]
 
-/-- The norm of the value of the Pettis vector measure on a point `s` is `‖f s‖ μ {s}`. If
-`μ {s} = ∞` then `f s = 0`, since every scalar test of `f` is integrable on `{s}`. -/
+/-- The norm of the value of the Pettis vector measure on a point {lean}`s` is
+$`\|f(s)\| \, \mu(\{s\})`. If {lean}`μ {s} = ∞` then {lean}`f s = 0`, since every scalar test of
+{lean}`f` is integrable on {lean}`({s} : Set S)`.
+-/
 theorem eNorm_pettisVectorMeasure_apply_singleton [MeasurableSingletonClass S] (s : S) :
     ‖pettisVectorMeasure f μ hf {s}‖ₑ = ‖f s‖ₑ * μ {s} := by
   by_cases hμ : μ {s} = ∞
@@ -187,8 +204,8 @@ theorem eNorm_pettisVectorMeasure_apply_singleton [MeasurableSingletonClass S] (
     congr 1
     rw [← ofReal_norm, RCLike.norm_ofReal, abs_of_nonneg measureReal_nonneg, ofReal_measureReal hμ]
 
-/-- A vector measure is the Pettis vector measure of `f` exactly when its scalar tests on every
-measurable set are the set integrals of the scalar tests of `f`. -/
+/-- A vector measure is the Pettis vector measure of {lean}`f` exactly when its scalar tests on
+every measurable set are the set integrals of the scalar tests of {lean}`f`. -/
 theorem eq_pettisVectorMeasure_iff {m : VectorMeasure S X} :
     m = pettisVectorMeasure f μ hf ↔
       ∀ A, MeasurableSet A → ∀ x' : StrongDual 𝕜 X, x' (m A) = ∫ s in A, x' (f s) ∂μ := by
@@ -196,7 +213,7 @@ theorem eq_pettisVectorMeasure_iff {m : VectorMeasure S X} :
   ext A hA
   exact (hA.pettisVectorMeasure_apply_eq_iff.2 (h A hA)).symm
 
-/-- The Pettis vector measure vanishes on `μ`-null sets. -/
+/-- The Pettis vector measure vanishes on {lean}`μ`-null sets. -/
 theorem pettisVectorMeasure_absolutelyContinuous :
     pettisVectorMeasure f μ hf ≪ᵥ μ.toENNRealVectorMeasure := by
   refine VectorMeasure.AbsolutelyContinuous.mk fun A hA hμA ↦ ?_
@@ -205,14 +222,14 @@ theorem pettisVectorMeasure_absolutelyContinuous :
     simp [Measure.restrict_eq_zero.2 hμA]
 
 /-- For a Bochner-integrable function the Pettis set integrals are the Bochner set integrals, so the
-Pettis vector measure is the vector measure with density `f`. -/
+Pettis vector measure is the vector measure with density {lean}`f`. -/
 theorem _root_.MeasureTheory.Integrable.pettisVectorMeasure_eq_withDensityᵥ [NormedSpace ℝ X]
     [CompleteSpace X] (hfi : Integrable f μ) : pettisVectorMeasure f μ hf = μ.withDensityᵥ f := by
   refine (eq_pettisVectorMeasure_iff.2 fun A hA x' ↦ ?_).symm
   rw [withDensityᵥ_apply hfi hA, x'.integral_comp_comm hfi.integrableOn]
 
-/-- The norm of the Pettis set integral over a set `A` is at most the supremum, over the
-functionals `x'` of norm at most one, of the integrals of `|x' ∘ f|` over `A`. -/
+/-- The norm of the Pettis set integral over a set {lean}`A` is at most the supremum, over the
+functionals $`x'` of norm at most one, of the integrals of $`|x' \circ f|` over {lean}`A`. -/
 theorem eNorm_pettisVectorMeasure_apply_le_iSup :
     ‖pettisVectorMeasure f μ hf A‖ₑ ≤
       ⨆ x' : StrongDual 𝕜 X, ⨆ (_ : ‖x'‖ ≤ 1), ∫⁻ s in A, ‖x' (f s)‖ₑ ∂μ := by
@@ -229,10 +246,11 @@ section Semivariation
 
 variable [NormedSpace ℝ X]
 
-/-- The semivariation of the Pettis vector measure on a measurable set `A` is at most twice the
-supremum, over the functionals `x'` of norm at most one, of the integrals of `|x' ∘ f|` over `A`.
-It is controlled by the norms of the Pettis set integrals over the measurable subsets of `A`, up to
-a factor two (`MeasureTheory.VectorMeasure.exists_subset_lt_eNorm_apply_of_lt_semivariation`). -/
+/-- The semivariation of the Pettis vector measure on a measurable set {lean}`A` is at most twice
+the supremum, over the functionals $`x'` of norm at most one, of the integrals of $`|x' \circ f|`
+over {lean}`A`. It is controlled by the norms of the Pettis set integrals over the measurable
+subsets of {lean}`A`, up to a factor two
+({name}`MeasureTheory.VectorMeasure.exists_subset_lt_eNorm_apply_of_lt_semivariation`). -/
 theorem semivariation_pettisVectorMeasure_le_two_mul_iSup (hA : MeasurableSet A) :
     (pettisVectorMeasure f μ hf).semivariation A ≤
       2 * ⨆ x' : StrongDual 𝕜 X, ⨆ (_ : ‖x'‖ ≤ 1), ∫⁻ s in A, ‖x' (f s)‖ₑ ∂μ := by
@@ -243,8 +261,10 @@ theorem semivariation_pettisVectorMeasure_le_two_mul_iSup (hA : MeasurableSet A)
   exact eNorm_pettisVectorMeasure_apply_le_iSup.trans
     (iSup₂_mono fun x' _ ↦ lintegral_mono_set htA)
 
-/-- The semivariation of the Pettis vector measure on a measurable set `A` is at most twice the
-norm of the scalar-evaluation operator `x' ↦ [x' ∘ f]` from `X⋆` to `L¹(μ|_A)`. -/
+/-- The semivariation of the Pettis vector measure on a measurable set {lean}`A` is at most twice
+the norm of the scalar-evaluation operator $`x' \mapsto [x' \circ f]` from $`X^\star` to
+$`L^1(\mu|_A)`.
+-/
 theorem semivariation_pettisVectorMeasure_le_two_mul_eNorm_scalarEvalLp (hA : MeasurableSet A)
     (hfA : ∀ x' : StrongDual 𝕜 X, MemLp (fun s ↦ x' (f s)) 1 (μ.restrict A)) :
     (pettisVectorMeasure f μ hf).semivariation A ≤
@@ -258,8 +278,8 @@ section Real
 
 variable [NormedSpace ℝ X] [IsScalarTower ℝ 𝕜 X]
 
-/-- The real scalar tests of a Pettis set integral over a measurable set `A` are the set integrals
-of the real scalar tests over `A`. -/
+/-- The real scalar tests of a Pettis set integral over a measurable set {lean}`A` are the set
+integrals of the real scalar tests over {lean}`A`. -/
 @[simp]
 theorem _root_.MeasurableSet.strongDual_real_pettisVectorMeasure_apply (hA : MeasurableSet A)
     (ℓ : StrongDual ℝ X) :
@@ -268,8 +288,8 @@ theorem _root_.MeasurableSet.strongDual_real_pettisVectorMeasure_apply (hA : Mea
     (fun x' ↦ (hf.weaklyIntegrable.integrable_apply x').integrableOn)
     (hA.strongDual_pettisVectorMeasure_apply (hf := hf)) ℓ
 
-/-- The image of the Pettis vector measure under a real functional `ℓ` is the signed measure with
-density `ℓ ∘ f`. -/
+/-- The image of the Pettis vector measure under a real functional {lean}`ℓ` is the signed measure
+with density $`\mathcal{l} \circ f`. -/
 @[simp]
 theorem _root_.StrongDual.mapRange_pettisVectorMeasure (ℓ : StrongDual ℝ X) :
     (pettisVectorMeasure f μ hf).mapRange (ℓ : X →+ ℝ) ℓ.continuous =
@@ -280,10 +300,10 @@ theorem _root_.StrongDual.mapRange_pettisVectorMeasure (ℓ : StrongDual ℝ X) 
       (integrable_strongDual_real_apply hf.weaklyIntegrable.integrable_apply ℓ) hA]
   exact hA.strongDual_real_pettisVectorMeasure_apply ℓ
 
-/-- The variation of the image of the Pettis vector measure under a real functional `ℓ` is the
-measure with density `|ℓ ∘ f|`. The semivariation of the Pettis vector measure is the pointwise
-supremum of these variations over the functionals of norm at most one: its value at each set `A` is
-the supremum of their values at `A`. -/
+/-- The variation of the image of the Pettis vector measure under a real functional {lean}`ℓ` is the
+measure with density $`|\mathcal{l} \circ f|`. The semivariation of the Pettis vector measure is the
+pointwise supremum of these variations over the functionals of norm at most one: its value at each
+set $`A` is the supremum of their values at $`A`. -/
 theorem _root_.StrongDual.variation_mapRange_pettisVectorMeasure (ℓ : StrongDual ℝ X) :
     ((pettisVectorMeasure f μ hf).mapRange (ℓ : X →+ ℝ) ℓ.continuous).variation =
       μ.withDensity fun s ↦ ‖ℓ (f s)‖ₑ := by
@@ -291,10 +311,10 @@ theorem _root_.StrongDual.variation_mapRange_pettisVectorMeasure (ℓ : StrongDu
     Measure.variation_withDensityᵥ
       (integrable_strongDual_real_apply hf.weaklyIntegrable.integrable_apply ℓ)]
 
-/-- For a real functional `ℓ` of norm at most one, the integral of `|ℓ ∘ f|` over a measurable set
-`A` is at most twice the semivariation of the Pettis vector measure on `A`. It is `ℓ x_B - ℓ x_C`
-for the Pettis set integrals `x_B`, `x_C` over the parts of `A` where `ℓ ∘ f` is nonnegative and
-nonpositive. -/
+/-- For a real functional {lean}`ℓ` of norm at most one, the integral of $`|\mathcal{l} \circ f|`
+over a measurable set {lean}`A` is at most twice the semivariation of the Pettis vector measure on
+{lean}`A`. It is $`\mathcal{l} x_B - \mathcal{l} x_C` for the Pettis set integrals $`x_B`, $`x_C`
+over the parts of {lean}`A` where $`\mathcal{l} \circ f` is nonnegative and nonpositive. -/
 theorem setLIntegral_eNorm_le_two_mul_semivariation_pettisVectorMeasure (hA : MeasurableSet A)
     {ℓ : StrongDual ℝ X} (hℓ : ‖ℓ‖ ≤ 1) :
     ∫⁻ s in A, ‖ℓ (f s)‖ₑ ∂μ ≤ 2 * (pettisVectorMeasure f μ hf).semivariation A := by
@@ -329,10 +349,11 @@ theorem setLIntegral_eNorm_le_two_mul_semivariation_pettisVectorMeasure (hA : Me
         rw [two_mul]
         gcongr <;> exact VectorMeasure.eNorm_apply_le_semivariation_of_subset inter_subset_right
 
-/-- For a `𝕜`-linear functional `x'` of norm at most one, the integral of `|x' ∘ f|` over a
-measurable set `A` is at most four times the semivariation of the Pettis vector measure on `A`:
-`|x' ∘ f|` is at most `|Re x' ∘ f| + |Im x' ∘ f|`, and the real and imaginary parts of `x'` are
-real functionals of norm at most one. -/
+/-- For a {lean}`𝕜`-linear functional {lean}`x'` of norm at most one, the integral of
+$`|x' \circ f|` over a measurable set {lean}`A` is at most four times the semivariation of the
+Pettis vector measure on {lean}`A`: $`|x' \circ f|` is at most
+$`|\operatorname{Re} x' \circ f| + |\operatorname{Im} x' \circ f|`, and the real and imaginary parts
+of {lean}`x'` are real functionals of norm at most one. -/
 theorem setLIntegral_eNorm_le_four_mul_semivariation_pettisVectorMeasure (hA : MeasurableSet A)
     {x' : StrongDual 𝕜 X} (hx' : ‖x'‖ ≤ 1) :
     ∫⁻ s in A, ‖x' (f s)‖ₑ ∂μ ≤ 4 * (pettisVectorMeasure f μ hf).semivariation A := by
@@ -363,10 +384,11 @@ theorem setLIntegral_eNorm_le_four_mul_semivariation_pettisVectorMeasure (hA : M
     _ = 4 * (pettisVectorMeasure f μ hf).semivariation A := by
         rw [← add_mul]; norm_num
 
-/-- The norm of the scalar-evaluation operator `x' ↦ [x' ∘ f]` from `X⋆` to `L¹(μ|_A)` is at most
-four times the semivariation of the Pettis vector measure on the measurable set `A`. Together with
-`TauCeti.semivariation_pettisVectorMeasure_le_two_mul_eNorm_scalarEvalLp`, the semivariation on
-`A` is equivalent to this operator norm. -/
+/-- The norm of the scalar-evaluation operator $`x' \mapsto [x' \circ f]` from $`X^\star` to
+$`L^1(\mu|_A)` is at most four times the semivariation of the Pettis vector measure on the
+measurable set {lean}`A`. Together with
+{name}`TauCeti.semivariation_pettisVectorMeasure_le_two_mul_eNorm_scalarEvalLp`, the semivariation
+on {lean}`A` is equivalent to this operator norm. -/
 theorem eNorm_scalarEvalLp_le_four_mul_semivariation_pettisVectorMeasure (hA : MeasurableSet A)
     (hfA : ∀ x' : StrongDual 𝕜 X, MemLp (fun s ↦ x' (f s)) 1 (μ.restrict A)) :
     ‖scalarEvalLp f (ContinuousLinearMap.id 𝕜 (StrongDual 𝕜 X)) hfA‖ₑ ≤

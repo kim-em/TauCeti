@@ -7,33 +7,46 @@ module
 
 public import Mathlib.MeasureTheory.Group.LIntegral
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fiber-convolution symmetry and sum disintegration
 
-Suppose `μ` on `X` and `μ'` on `Y` are disintegrated along maps `π : X → G` and `π' : Y → G` into
-a measurable additive group `G` by s-finite kernels `l : Kernel G X` and `l' : Kernel G Y` against
-an invariant base measure `ν` on `G`. On the fiber `{(x, y) | π x + π' y = β}` (for abelian `G`),
-one may let `x` vary with `μ` and solve for `y` using `l' (β - π x)`, or symmetrically let `y`
-vary with `μ'` and solve for `x` using `l (β - π' y)`:
+Suppose $`\mu` on $`X` and $`\mu'` on $`Y` are disintegrated along maps $`\pi : X \to G` and
+$`\pi' : Y \to G` into a measurable additive group $`G` by s-finite kernels
+$`l : \operatorname{Kernel}(G, X)` and $`l' : \operatorname{Kernel}(G, Y)` against an invariant base
+measure $`\nu` on $`G`. On the fiber $`\{(x, y) \mid \pi(x) + \pi'(y) = \beta\}` (for abelian $`G`),
+one may let $`x` vary with $`\mu` and solve for $`y` using $`l'(\beta - \pi(x))`, or symmetrically
+let $`y` vary with $`\mu'` and solve for $`x` using $`l (\beta - \pi' y)`:
 
-* `TauCeti.lintegral_lintegral_sub_comm`: equality of the two iterated lower integrals against
-  `l' (β - π x)` / `μ` and `l (β - π' y)` / `μ'` for any measurable `f : X × Y → ℝ≥0∞` (requiring
-  no measurability of `π`, `π'` and no s-finiteness of `μ`, `μ'`).
-* `Measurable.compProd_comap_sub_eq_map_swap`: measure-level equality
-  `μ ⊗ₘ l'.comap (β - π ·) = (μ' ⊗ₘ l.comap (β - π' ·)).map Prod.swap`.
-* `Measurable.lintegral_prod_add_eq`: for any measurable additive group `G` (not necessarily
-  abelian), the family `β ↦ μ ⊗ₘ l'.comap (β - π ·)` disintegrates `μ.prod μ'` along
-  `(x, y) ↦ π' y + π x` against a right-invariant s-finite measure `ν`.
+* {forward}`TauCeti.lintegral_lintegral_sub_comm`: equality of the two iterated lower integrals
+  against $`l'(\beta - \pi(x))` / $`\mu` and $`l (\beta - \pi' y)` / $`\mu'` for any measurable
+  $`f : X \times Y \to \mathbb{R}\ge0\infty` (requiring no measurability of $`\pi`, $`\pi'` and no
+  s-finiteness of $`\mu`, $`\mu'`).
+* {forward}`Measurable.compProd_comap_sub_eq_map_swap`: measure-level equality
+  $`\mu \otimes_m \operatorname{comap}(l', \beta - \pi(\cdot)) = \operatorname{map}(
+  \operatorname{Prod.swap}, \mu' \otimes_m \operatorname{comap}(l, \beta - \pi'(\cdot)))`.
+* {forward}`Measurable.lintegral_prod_add_eq`: for any measurable additive group $`G` (not
+  necessarily abelian), the family
+  $`\beta \mapsto \mu \otimes_m \operatorname{comap}(l', \beta - \pi(\cdot))` disintegrates
+  $`\operatorname{prod}(\mu, \mu')` along $`(x, y) \mapsto \pi' y + \pi x` against a right-invariant
+  s-finite measure $`\nu`.
 
 ## References
 
-* Adapted and generalized from `New.Floors.Place.IsDisintegration.lintegral_lintegral_comm` and
-  the block-solving disintegration in `grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean` of
-  grh-lean (`https://github.com/lsernau/grh-lean`, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  generalized from Hermitian quadrics over a place to arbitrary measurable additive groups and
+* Adapted and generalized from the source's lemma on commuting the iterated integrals of a
+  disintegration and the block-solving disintegration in
+  [grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean][QuadricBlocks] of grh-lean
+  ([https://github.com/lsernau/grh-lean][grhlean], commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), generalized from Hermitian quadrics over a place to arbitrary measurable additive groups and
   s-finite disintegration kernels.
+
+[QuadricBlocks]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,10 +56,12 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Symmetry of fiber-convolution integrals: if s-finite kernels `l` and `l'` disintegrate `μ` and
-`μ'` along `π : X → G` and `π' : Y → G` with respect to a left- and negation-invariant measure `ν`
-on a measurable abelian group `G`, then for every `β : G` and measurable `f : X × Y → ℝ≥0∞`,
-integrating `l' (β - π x)` against `μ` equals integrating `l (β - π' y)` against `μ'`. -/
+/-- Symmetry of fiber-convolution integrals: if s-finite kernels {lean}`l` and {lean}`l'`
+disintegrate {lean}`μ` and {lean}`μ'` along $`\pi : X \to G` and $`\pi' : Y \to G` with respect to a
+left- and negation-invariant measure {lean}`ν` on a measurable abelian group {lean}`G`, then for
+every $`\beta : G` and measurable $`f : X \times Y \to \mathbb{R}\ge0\infty`, integrating
+$`l'(\beta - \pi(x))` against {lean}`μ` equals integrating $`l (\beta - \pi' y)` against {lean}`μ'`.
+-/
 theorem lintegral_lintegral_sub_comm
     {G X Y : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G] [MeasurableNeg G]
     [MeasurableSpace X] [MeasurableSpace Y]
@@ -85,9 +100,10 @@ end TauCeti
 namespace Measurable
 
 /-- Measure-level fiber-convolution symmetry: under the hypotheses of
-`TauCeti.lintegral_lintegral_sub_comm` with `[SFinite μ]`, `[SFinite μ']`, and measurable `π`,
-`π'`, the composition-product `μ ⊗ₘ l'.comap (β - π ·)` equals the swap pushforward of
-`μ' ⊗ₘ l.comap (β - π' ·)`. -/
+{name}`TauCeti.lintegral_lintegral_sub_comm` with {lean}`[SFinite μ]`, {lean}`[SFinite μ']`, and
+measurable {lean}`π`, {lean}`π'`, the composition-product
+$`\mu \otimes_m \operatorname{comap}(l', \beta - \pi(\cdot))` equals the swap pushforward of
+$`\mu' \otimes_m \operatorname{comap}(l, \beta - \pi'(\cdot))`. -/
 theorem compProd_comap_sub_eq_map_swap
     {G X Y : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G] [MeasurableNeg G]
     [MeasurableSpace X] [MeasurableSpace Y]
@@ -108,11 +124,12 @@ theorem compProd_comap_sub_eq_map_swap
   simpa only [Kernel.comap_apply, Prod.swap_prod_mk] using
     TauCeti.lintegral_lintegral_sub_comm hl hl' β hf
 
-/-- Disintegration of a product measure along a sum: if an s-finite kernel `l'` disintegrates an
-s-finite measure `μ'` along a `μ'`-a.e. measurable `π' : Y → G` with respect to an s-finite
-right-invariant measure `ν` on a measurable additive group `G`, then for any s-finite `μ` on `X`
-and measurable `π : X → G`, the family `β ↦ μ ⊗ₘ l'.comap (β - π ·)` disintegrates `μ.prod μ'`
-along `(x, y) ↦ π' y + π x` against `ν`. -/
+/-- Disintegration of a product measure along a sum: if an s-finite kernel {lean}`l'` disintegrates
+an s-finite measure {lean}`μ'` along a {lean}`μ'`-a.e. measurable $`\pi' : Y \to G` with respect to
+an s-finite right-invariant measure {lean}`ν` on a measurable additive group {lean}`G`, then for any
+s-finite {lean}`μ` on {lean}`X` and measurable $`\pi : X \to G`, the family
+$`\beta \mapsto \mu \otimes_m \operatorname{comap}(l', \beta - \pi(\cdot))` disintegrates
+{lean}`μ.prod μ'` along $`(x, y) \mapsto \pi' y + \pi x` against {lean}`ν`. -/
 theorem lintegral_prod_add_eq
     {G X Y : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G]
     [MeasurableSpace X] [MeasurableSpace Y]

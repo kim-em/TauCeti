@@ -12,70 +12,79 @@ public import TauCeti.MeasureTheory.Integral.ContinuousMap
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Analysis.Convex.Combination
 import Mathlib.Order.Disjointed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating continuous maps from a compact space into a locally convex space
 
-Let `K` be a compact space whose open sets are measurable, `μ` a finite measure on `K`, and `E` a
-complete Hausdorff locally convex real topological vector space. This file constructs the integral
-`ContinuousMap.compactIntegral μ f : E` of a continuous map `f : C(K, E)`. No norm on `E` is
-assumed: the integral serves spaces such as `ℂ^ℕ` with its product topology, or the Fréchet space
-of smooth vectors of a Banach representation, where Mathlib's Bochner integral does not apply.
+Let $`K` be a compact space whose open sets are measurable, $`\mu` a finite measure on $`K`, and
+$`E` a complete Hausdorff locally convex real topological vector space. This file constructs the
+integral {forward_lean (ns := ContinuousMap)}`ContinuousMap.compactIntegral μ f : E` of a continuous
+map $`f : C(K, E)`. No norm on $`E` is assumed: the integral serves spaces such as
+$`\mathbb{C}^{\mathbb{N}}` with its product topology, or the Fréchet space of smooth vectors of a
+Banach representation, where Mathlib's Bochner integral does not apply.
 
-The integral is the limit of the Riemann sums `∑ i, μ (A i) • f (x i)` over finite measurable
-partitions `(A i)` of `K` with tags `x i`, ordered by fineness. A partition is fine for a gauge
-`U`, an assignment of a neighbourhood `U x` to every point `x`, when each piece `A i` lies in
-`U (x i)`. Compactness gives fine partitions for every gauge. If, on every piece of two
-partitions, each value of `f` differs from the value of `f` at the piece's tag by an element of a
-convex neighbourhood `C` of `0`, the two Riemann sums differ by an element of `μ univ • (C - C)`.
-Indeed, their difference is a combination, with weights the measures of the common refinement, of
-differences `f (x i) - f (y j)` of tag values over nonempty common pieces; comparing both tag
-values with the value of `f` at a point of the common piece puts each difference in `C - C`. So the
-Riemann sums of a continuous map form a Cauchy net, whose limit in the complete space `E` is the
-integral.
+The integral is the limit of the Riemann sums $`\sum_i \mu(A_i) \cdot f(x_i)` over finite measurable
+partitions $`(A_i)` of $`K` with tags $`x_i`, ordered by fineness. A partition is fine for a gauge
+$`U`, an assignment of a neighbourhood $`U(x)` to every point $`x`, when each piece $`A_i` lies in
+$`U(x_i)`. Compactness gives fine partitions for every gauge. If, on every piece of two partitions,
+each value of $`f` differs from the value of $`f` at the piece's tag by an element of a convex
+neighbourhood $`C` of $`0`, the two Riemann sums differ by an element of
+$`\mu(\operatorname{univ}) \cdot (C - C)`. Indeed, their difference is a combination, with weights
+the measures of the common refinement, of differences $`f(x_i) - f(y_j)` of tag values over nonempty
+common pieces; comparing both tag values with the value of $`f` at a point of the common piece puts
+each difference in $`C - C`. So the Riemann sums of a continuous map form a Cauchy net, whose limit
+in the complete space $`E` is the integral.
 
 Every identity between Riemann sums passes to the limit. This gives linearity, commutation with
-continuous linear maps into any Hausdorff topological module, the bound `p (∫ f) ≤ ∫ x, p (f x) ∂μ`
-for every continuous seminorm `p`, and the value of a constant map. Likewise, when the values of `f`
-lie in a convex neighbourhood `C` of `0` inside a closed set `D`, the Riemann sums scaled by
-`(μ univ + 1)⁻¹` lie in `C`, so the scaled integral lies in `D`; hence the integral is continuous
-for uniform convergence. When `E` is a Banach space the integral is Mathlib's Bochner integral,
-since the Bochner integral is also the limit of the Riemann sums. Continuous linear functionals
-separate the points of a Hausdorff locally convex space, so the integral is characterised as the
-unique vector `v` with `ℓ v = ∫ x, ℓ (f x) ∂μ` for every continuous linear functional `ℓ`. This
+continuous linear maps into any Hausdorff topological module, the bound
+$`p\left(\int f\right) \le \int p(f(x)) \, d\mu` for every continuous seminorm $`p`, and the value
+of a constant map. Likewise, when the values of $`f` lie in a convex neighbourhood $`C` of $`0`
+inside a closed set $`D`, the Riemann sums scaled by $`(\mu(\operatorname{univ}) + 1)^{-1}` lie in
+$`C`, so the scaled integral lies in $`D`; hence the integral is continuous for uniform convergence.
+When $`E` is a Banach space the integral is Mathlib's Bochner integral, since the Bochner integral
+is also the limit of the Riemann sums. Continuous linear functionals separate the points of a
+Hausdorff locally convex space, so the integral is characterised as the unique vector $`v` with
+$`\ell(v) = \int \ell(f(x)) \, d\mu` for every continuous linear functional $`\mathcal{l}`. This
 transfers change of variables along measure-preserving maps from the scalar case, and with it
 invariance of the integral against an invariant measure under translation and inversion, for
 instance on a compact group.
 
 ## Main definitions
 
-* `ContinuousMap.compactIntegral μ f`: the integral of `f : C(K, E)` against `μ`.
-* `ContinuousMap.compactIntegralₗ μ R`: the integral as an `R`-linear map on `C(K, E)`.
+* {forward_lean (ns := ContinuousMap)}`ContinuousMap.compactIntegral μ f`: the integral of
+  $`f : C(K, E)` against $`\mu`.
+* {forward}`ContinuousMap.compactIntegralₗ`, applied to $`\mu` and $`R`: the integral as an
+  $`R`-linear map on $`C(K, E)`.
 
 ## Main statements
 
-* `ContinuousMap.compactIntegral_eq_integral`: in a Banach space, the integral is the Bochner
+* {forward}`ContinuousMap.compactIntegral_eq_integral`: in a Banach space, the integral is the
+  Bochner integral.
+* {forward}`ContinuousMap.continuous_compactIntegral`: the integral is continuous for the topology
+  of uniform convergence.
+* {forward}`ContinuousLinearMap.compactIntegral_comp_comm`: continuous linear maps commute with the
   integral.
-* `ContinuousMap.continuous_compactIntegral`: the integral is continuous for the topology of
-  uniform convergence.
-* `ContinuousLinearMap.compactIntegral_comp_comm`: continuous linear maps commute with the
-  integral.
-* `ContinuousMap.eq_compactIntegral_iff`: the integral is the unique vector whose image under every
-  continuous linear functional is the integral of the functional applied to `f`.
-* `Seminorm.apply_compactIntegral_le`: `p (∫ f) ≤ ∫ x, p (f x) ∂μ` for a continuous seminorm `p`.
-* `ContinuousMap.compactIntegral_smul_const`: `∫ x, u x • v = (∫ u) • v` for a scalar function
-  `u`.
-* `MeasureTheory.MeasurePreserving.compactIntegral_comp`: change of variables along a continuous
-  measure-preserving map.
-* `ContinuousMap.compactIntegral_comp_mulLeft`, `ContinuousMap.compactIntegral_comp_mulRight`,
-  `ContinuousMap.compactIntegral_comp_inv`: invariance under translation and inversion, for
+* {forward}`ContinuousMap.eq_compactIntegral_iff`: the integral is the unique vector whose image
+  under every continuous linear functional is the integral of the functional applied to $`f`.
+* {forward}`Seminorm.apply_compactIntegral_le`: $`p\left(\int f\right) \le \int p(f(x)) \, d\mu` for
+  a continuous seminorm $`p`.
+* {forward}`ContinuousMap.compactIntegral_smul_const`:
+  $`\int u(x) \cdot v \, d\mu = \left(\int u \, d\mu\right) \cdot v` for a scalar function $`u`.
+* {forward}`MeasureTheory.MeasurePreserving.compactIntegral_comp`: change of variables along a
+  continuous measure-preserving map.
+* {forward}`ContinuousMap.compactIntegral_comp_mulLeft`,
+  {forward}`ContinuousMap.compactIntegral_comp_mulRight`,
+  {forward}`ContinuousMap.compactIntegral_comp_inv`: invariance under translation and inversion, for
   instance on a compact group.
 
 ## References
 
 * R. Beuzart-Plessis, P.-H. Chaudouard, M. Zydor, *The global Gan–Gross–Prasad conjecture for
   unitary groups: the endoscopic case*, Publ. Math. IHÉS 135 (2022), Appendix A.
-* N. Bourbaki, *Integration I*, Springer (2004), Chapter III, §3.
+* N. Bourbaki, _Integration I_, Springer (2004), Chapter III, §3.
 -/
 
 public section
@@ -88,8 +97,8 @@ section Definition
 
 variable {K : Type*} [MeasurableSpace K]
 
-/-- A finite measurable partition of `K` into the pieces `piece i`, with a tag `tag i` attached to
-each piece. The tag need not lie in its piece. -/
+/-- A finite measurable partition of {lean}`K` into the pieces $`\operatorname{piece}(i)`, with a
+tag $`\operatorname{tag}(i)` attached to each piece. The tag need not lie in its piece. -/
 private structure TaggedPartition (K : Type*) [MeasurableSpace K] where
   /-- The number of pieces. -/
   n : ℕ
@@ -101,8 +110,8 @@ private structure TaggedPartition (K : Type*) [MeasurableSpace K] where
   pairwise_disjoint : Pairwise (Disjoint on piece)
   iUnion_piece : ⋃ i, piece i = univ
 
-/-- A tagged partition is fine for a gauge `U` when each piece lies in the value of `U` at its
-tag. -/
+/-- A tagged partition is fine for a gauge {lean}`U` when each piece lies in the value of {lean}`U`
+at its tag. -/
 private def TaggedPartition.IsFine (P : TaggedPartition K) (U : K → Set K) : Prop :=
   ∀ i, P.piece i ⊆ U (P.tag i)
 
@@ -127,7 +136,7 @@ private theorem isFine_mem_fineFilter {U : K → Set K} (hU : ∀ x, U x ∈ �
     {P : TaggedPartition K | P.IsFine U} ∈ fineFilter K :=
   hasBasis_fineFilter.mem_of_mem hU
 
-/-- Compactness gives a fine tagged partition for every gauge: cover `K` by finitely many
+/-- Compactness gives a fine tagged partition for every gauge: cover {lean}`K` by finitely many
 interiors of the gauge's neighbourhoods and make the cover disjoint. -/
 private theorem exists_isFine [CompactSpace K] [OpensMeasurableSpace K] {U : K → Set K}
     (hU : ∀ x, U x ∈ 𝓝 x) : ∃ P : TaggedPartition K, P.IsFine U := by
@@ -152,7 +161,8 @@ end Fineness
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- The Riemann sum `∑ i, μ (P.piece i) • f (P.tag i)` of `f` over a tagged partition `P`. -/
+/-- The Riemann sum $`\sum_i \mu(P.\mathrm{piece}_i) \cdot f(P.\mathrm{tag}_i)` of {lean}`f` over a
+tagged partition {lean}`P`. -/
 private noncomputable def riemannSum (μ : Measure K) (f : K → E) (P : TaggedPartition K) : E :=
   ∑ i, μ.real (P.piece i) • f (P.tag i)
 
@@ -185,11 +195,11 @@ private theorem measureReal_piece_eq_sum (P Q : TaggedPartition K) (i : Fin P.n)
       fun j ↦ (P.measurableSet_piece i).inter (Q.measurableSet_piece j),
     ← inter_iUnion, Q.iUnion_piece, inter_univ]
 
-/-- Two Riemann sums over partitions in which every value `f z` on a piece satisfies
-`f z - f x ∈ V` for the piece's tag `x` differ by an element of `(μ univ + 1) • C`, for a convex
-`C ∋ 0` containing `V - V`. Both sums are rewritten over the common refinement; a nonempty common
-piece carries a point `z`, and the difference of the two tag values `x` and `y` is
-`f x - f y = (f z - f y) - (f z - f x)`. -/
+/-- Two Riemann sums over partitions in which every value $`f(z)` on a piece satisfies
+$`f z - f x \in V` for the piece's tag $`x` differ by an element of {lean}`(μ.real univ + 1) • C`,
+for a convex $`C \ni 0` containing $`V - V`. Both sums are rewritten over the common refinement; a
+nonempty common piece carries a point $`z`, and the difference of the two tag values $`x` and $`y`
+is $`f(x) - f(y) = (f(z) - f(y)) - (f(z) - f(x))`. -/
 private theorem riemannSum_sub_riemannSum_mem {f : K → E} {V C : Set E} (hC : Convex ℝ C)
     (h0 : (0 : E) ∈ C) (hVC : ∀ a ∈ V, ∀ b ∈ V, a - b ∈ C) {P Q : TaggedPartition K}
     (hP : P.IsFine fun x ↦ {z | f z - f x ∈ V}) (hQ : Q.IsFine fun x ↦ {z | f z - f x ∈ V}) :
@@ -230,16 +240,16 @@ end Riemann
 
 variable [TopologicalSpace K] [TopologicalSpace E]
 
-/-- The integral of a continuous map `f` from a compact space into a complete Hausdorff locally
-convex real space, against a finite measure `μ`: the limit of the Riemann sums
-`∑ i, μ (A i) • f (x i)` over finite measurable partitions `(A i)` of `K` with tags `x i`, as the
-partitions become finer.
+/-- The integral of a continuous map {lean}`f` from a compact space into a complete Hausdorff
+locally convex real space, against a finite measure {lean}`μ`: the limit of the Riemann sums
+$`\sum_i \mu(A_i) \cdot f(x_i)` over finite measurable partitions $`(A_i)` of {lean}`K` with tags
+$`x_i`, as the partitions become finer.
 
-The value is meaningful when `K` is compact with measurable open sets, `μ` is finite, and `E` is a
-complete Hausdorff locally convex space: then the Riemann sums converge, and the integral is the
-unique vector `v` with `ℓ v = ∫ x, ℓ (f x) ∂μ` for every continuous linear functional `ℓ`
-(`ContinuousMap.eq_compactIntegral_iff`). In a Banach space it is the Bochner integral
-(`ContinuousMap.compactIntegral_eq_integral`). -/
+The value is meaningful when {lean}`K` is compact with measurable open sets, {lean}`μ` is finite,
+and {lean}`E` is a complete Hausdorff locally convex space: then the Riemann sums converge, and the
+integral is the unique vector $`v` with $`\ell(v) = \int \ell(f(x)) \, d\mu` for every continuous
+linear functional $`\mathcal{l}` ({forward}`ContinuousMap.eq_compactIntegral_iff`). In a Banach
+space it is the Bochner integral ({forward}`ContinuousMap.compactIntegral_eq_integral`). -/
 noncomputable def compactIntegral (μ : Measure K) (f : C(K, E)) : E :=
   limUnder (fineFilter K) (riemannSum μ f)
 
@@ -263,8 +273,8 @@ section Normed
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- The Bochner integral differs from a Riemann sum by at most `ε * μ univ` when every value of
-`f` on a piece lies within `ε` of the value of `f` at the piece's tag. -/
+/-- The Bochner integral differs from a Riemann sum by at most {lean}`ε * μ.real univ` when every
+value of {lean}`f` on a piece lies within {lean}`ε` of the value of {lean}`f` at the piece's tag. -/
 private theorem norm_integral_sub_riemannSum_le (f : C(K, F)) {ε : ℝ} {P : TaggedPartition K}
     (hP : P.IsFine fun x ↦ {z | f z - f x ∈ Metric.ball 0 ε}) :
     ‖∫ x, f x ∂μ - riemannSum μ f P‖ ≤ ε * μ.real univ := by
@@ -335,9 +345,9 @@ private theorem tendsto_riemannSum (f : C(K, E)) :
     Tendsto (riemannSum μ f) (fineFilter K) (𝓝 (f.compactIntegral μ)) :=
   tendsto_nhds_limUnder (CompleteSpace.complete (cauchy_map_riemannSum f))
 
-/-- Continuous linear maps into any Hausdorff topological module commute with the integral. The
-maps may be linear over any scalar ring `𝕜` whose action is compatible with the real one, such as
-`ℂ`. -/
+/-- Continuous linear maps into any Hausdorff topological module commute with the integral. The maps
+may be linear over any scalar ring {lean}`𝕜` whose action is compatible with the real one, such as
+$`\mathbb{C}`. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.compactIntegral_comp_comm {𝕜 F : Type*} [Semiring 𝕜]
     [Module 𝕜 E] [AddCommGroup F] [Module ℝ F] [Module 𝕜 F] [LinearMap.CompatibleSMul E F ℝ 𝕜]
@@ -347,8 +357,8 @@ theorem _root_.ContinuousLinearMap.compactIntegral_comp_comm {𝕜 F : Type*} [S
     fun P ↦ by simpa using map_riemannSum ((T : E →ₗ[𝕜] F).restrictScalars ℝ) μ f P
 
 /-- A continuous linear map into a Banach space takes the integral to the Bochner integral of the
-composite. The map may be linear over any scalar ring `𝕜` whose action is compatible with the real
-one, such as `ℂ`. -/
+composite. The map may be linear over any scalar ring {lean}`𝕜` whose action is compatible with the
+real one, such as $`\mathbb{C}`. -/
 theorem _root_.ContinuousLinearMap.apply_compactIntegral {𝕜 F : Type*} [Semiring 𝕜] [Module 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Module 𝕜 F] [LinearMap.CompatibleSMul E F ℝ 𝕜]
     [CompleteSpace F] (T : E →L[𝕜] F) (f : C(K, E)) :
@@ -383,7 +393,7 @@ theorem compactIntegral_smul {R : Type*} [Monoid R] [DistribMulAction R E] [SMul
     fun P ↦ by rw [FunLike.coe_smul, riemannSum_smul]
 
 variable (μ) in
-/-- The integral against `μ`, as an `R`-linear map on continuous maps `K → E`. -/
+/-- The integral against {lean}`μ`, as an {lean}`R`-linear map on continuous maps $`K \to E`. -/
 noncomputable def compactIntegralₗ (R : Type*) [Semiring R] [Module R E] [SMulCommClass ℝ R E]
     [ContinuousConstSMul R E] : C(K, E) →ₗ[R] E where
   toFun f := f.compactIntegral μ
@@ -408,8 +418,8 @@ theorem compactIntegral_sub (f g : C(K, E)) :
     (f - g).compactIntegral μ = f.compactIntegral μ - g.compactIntegral μ :=
   (compactIntegralₗ μ ℝ).map_sub f g
 
-/-- The integral is continuous on `C(K, E)` with its compact-open topology, the topology of uniform
-convergence on the compact space `K`. -/
+/-- The integral is continuous on $`C(K, E)` with its compact-open topology, the topology of uniform
+convergence on the compact space {lean}`K`. -/
 theorem continuous_compactIntegral : Continuous fun f : C(K, E) ↦ f.compactIntegral μ := by
   -- By linearity it suffices to prove continuity at `0`. If every value of `f` lies in a convex
   -- neighbourhood `C` of `0` contained in a closed set `D`, every Riemann sum lies in
@@ -436,9 +446,9 @@ theorem continuous_compactIntegral : Continuous fun f : C(K, E) ↦ f.compactInt
   have hd := hDW hfD
   rwa [mem_preimage, smul_inv_smul₀ hm.ne'] at hd
 
-/-- The integral is the unique vector whose value under every continuous linear functional `ℓ` is
-the integral of `ℓ ∘ f`. Continuous linear functionals separate the points of a Hausdorff locally
-convex space. -/
+/-- The integral is the unique vector whose value under every continuous linear functional
+$`\mathcal{l}` is the integral of $`\mathcal{l} \circ f`. Continuous linear functionals separate the
+points of a Hausdorff locally convex space. -/
 theorem eq_compactIntegral_iff {f : C(K, E)} {v : E} :
     v = f.compactIntegral μ ↔ ∀ ℓ : StrongDual ℝ E, ℓ v = ∫ x, ℓ (f x) ∂μ := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -447,7 +457,7 @@ theorem eq_compactIntegral_iff {f : C(K, E)} {v : E} :
   · refine (SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)).2 fun ℓ ↦ ?_
     rw [h, ℓ.apply_compactIntegral]
 
-/-- **Change of variables**: precomposing with a continuous measure-preserving map does not
+/-- *Change of variables*: precomposing with a continuous measure-preserving map does not
 change the integral. -/
 theorem _root_.MeasureTheory.MeasurePreserving.compactIntegral_comp {K' : Type*}
     [TopologicalSpace K'] [MeasurableSpace K'] [CompactSpace K'] [OpensMeasurableSpace K']
@@ -490,8 +500,8 @@ end Group
 
 end LocallyConvex
 
-/-- The integral of `x ↦ u x • v`, for a scalar function `u` and a fixed vector `v`, is
-`(∫ x, u x ∂μ) • v`: the map `c ↦ c • v` is continuous and linear. -/
+/-- The integral of $`x \mapsto u x \cdot v`, for a scalar function {lean}`u` and a fixed vector
+{lean}`v`, is {lean}`(∫ x, u x ∂μ) • v`: the map $`c \mapsto c \cdot v` is continuous and linear. -/
 theorem compactIntegral_smul_const {K : Type*} [TopologicalSpace K] [MeasurableSpace K]
     [CompactSpace K] [OpensMeasurableSpace K] {μ : Measure K} [IsFiniteMeasure μ] {𝕜 E : Type*}
     [RCLike 𝕜] [AddCommGroup E] [Module ℝ E] [Module 𝕜 E] [IsScalarTower ℝ 𝕜 E]

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere equalities under rescaling
 
-For an additive Haar measure `μ` on a finite-dimensional real normed space, a rescaling
-`x ↦ c • x` with `c ≠ 0` is quasi-measure-preserving (Mathlib's
-`MeasureTheory.Measure.quasiMeasurePreserving_smul`), so it transports `μ`-almost everywhere
-equalities. With the factor `c` in front, `x ↦ c • f (c • x)` depends on `f` only up to `μ`-null
-sets for every `c`, the zero scale included, where both sides vanish. On the real line, with
-`c = h⁻¹`, this is the bandwidth rescaling `t ↦ h⁻¹ f(t / h)` of a density `f`; in dimension
-`d > 1` the rescaling of a density by `c` carries the factor `|c| ^ d` instead, which this file
-does not treat.
+For an additive Haar measure $`\mu` on a finite-dimensional real normed space, a rescaling
+$`x \mapsto c \cdot x` with $`c \ne 0` is quasi-measure-preserving (Mathlib's
+{name}`MeasureTheory.Measure.quasiMeasurePreserving_smul`), so it transports $`\mu`-almost
+everywhere equalities. With the factor $`c` in front, $`x \mapsto c \cdot f (c \cdot x)` depends on
+$`f` only up to $`\mu`-null sets for every $`c`, the zero scale included, where both sides vanish.
+On the real line, with $`c = h^{-1}`, this is the bandwidth rescaling $`t \mapsto h^{-1} f(t / h)`
+of a density $`f`; in dimension $`d > 1` the rescaling of a density by $`c` carries the factor
+$`|c|^d` instead, which this file does not treat.
 
 ## Main results
 
-* `MeasureTheory.Measure.smul_comp_smul_ae_eq`: if `f =ᵐ[μ] g`, then
-  `(fun x ↦ c • f (c • x)) =ᵐ[μ] fun x ↦ c • g (c • x)` for every real `c`.
-* `Filter.EventuallyEq.inv_mul_comp_div`: the real-line form for the rescaling
-  `t ↦ h⁻¹ f(t / h)` of a density by a bandwidth `h`.
+* {forward}`MeasureTheory.Measure.smul_comp_smul_ae_eq`: if $`f =_{\mu\text{-a.e.}} g`, then
+  $`(x \mapsto c \cdot f(c \cdot x)) =_{\mu\text{-a.e.}} (x \mapsto c \cdot g(c \cdot x))` for every
+  real $`c`.
+* {forward}`Filter.EventuallyEq.inv_mul_comp_div`: the real-line form for the rescaling
+  $`t \mapsto h^{-1} f(t / h)` of a density by a bandwidth $`h`.
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace MeasureTheory.Measure
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [Zero F] [SMulWithZero ℝ F]
 
-/-- If `f` and `g` agree almost everywhere for an additive Haar measure `μ`, then so do their
-rescalings `x ↦ c • f (c • x)` and `x ↦ c • g (c • x)`, for every real `c`. For `c = 0` both
-rescalings are zero. -/
+/-- If {lean}`f` and {lean}`g` agree almost everywhere for an additive Haar measure {lean}`μ`, then
+so do their rescalings $`x \mapsto c \cdot f (c \cdot x)` and $`x \mapsto c \cdot g (c \cdot x)`,
+for every real {lean}`c`. For $`c = 0` both rescalings are zero. -/
 theorem smul_comp_smul_ae_eq (μ : Measure E) [μ.IsAddHaarMeasure] {f g : E → F}
     (hfg : f =ᵐ[μ] g) (c : ℝ) : (fun x ↦ c • f (c • x)) =ᵐ[μ] fun x ↦ c • g (c • x) := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -52,7 +56,7 @@ end MeasureTheory.Measure
 namespace Filter.EventuallyEq
 
 /-- If two real functions agree Lebesgue-almost everywhere, so do their rescalings
-`t ↦ h⁻¹ f(t / h)`, for every real `h`. For `h = 0` both rescalings are zero. -/
+$`t \mapsto h^{-1} f(t / h)`, for every real {lean}`h`. For $`h = 0` both rescalings are zero. -/
 theorem inv_mul_comp_div {f g : ℝ → ℝ} (hfg : f =ᵐ[volume] g) (h : ℝ) :
     (fun t ↦ h⁻¹ * f (t / h)) =ᵐ[volume] fun t ↦ h⁻¹ * g (t / h) := by
   filter_upwards [volume.smul_comp_smul_ae_eq hfg h⁻¹] with t ht

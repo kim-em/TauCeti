@@ -11,34 +11,39 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measures under surjective linear maps
 
 The image of an additive Haar measure under a surjective linear map between finite-dimensional
 spaces is a positive (possibly infinite) multiple of any additive Haar measure on the target
-(`LinearMap.exists_map_addHaar_eq_smul_addHaar`). Hence such a map is quasi-measure-preserving:
-preimages of null sets are null. This is the linear model of the fact that submersions pull null
-sets back to null sets.
+({name}`LinearMap.exists_map_addHaar_eq_smul_addHaar`). Hence such a map is
+quasi-measure-preserving: preimages of null sets are null. This is the linear model of the fact that
+submersions pull null sets back to null sets.
 
-For a surjective linear map `A` between finite-dimensional real spaces, the linear coordinates
-`x ↦ (A x, P x)` of `ContinuousLinearMap.linearCoord`, with `P` a projection onto `ker A`, carry an
-additive Haar measure on the source to a positive multiple of the product of Haar measures on the
-target and on `ker A`, so integrals of products factor in these coordinates.
+For a surjective linear map $`A` between finite-dimensional real spaces, the linear coordinates
+$`x \mapsto (A x, P x)` of {name}`ContinuousLinearMap.linearCoord`, with $`P` a projection onto
+$`\ker A`, carry an additive Haar measure on the source to a positive multiple of the product of
+Haar measures on the target and on $`\ker A`, so integrals of products factor in these coordinates.
 
 ## Main results
 
-* `LinearMap.quasiMeasurePreserving_of_surjective`: a surjective linear map is quasi-measure
-  preserving for additive Haar measures on its source and target.
-* `ContinuousLinearMap.map_linearCoord`: in the linear coordinates
-  `ContinuousLinearMap.linearCoord` `x ↦ (A x, P x)` of a surjective linear map `A`, an additive
-  Haar measure on the source is a positive multiple `ContinuousLinearMap.linearScale` of the
-  product of Haar measures on the target and on `ker A`.
-* `ContinuousLinearMap.integral_mul_linearCoord`: Fubini's theorem in these coordinates.
-* `MeasureTheory.LocallyIntegrableOn.comp_surjective`: local integrability on an open set pulls
-  back along a surjective linear map.
-* `MeasureTheory.IntegrableOn.exists_mem_nhds_integrableOn_of_comp_surjective`: if `g ∘ A` is
-  integrable on a neighbourhood of `x`, then `g` is integrable on a neighbourhood of `A x`.
+* {forward}`LinearMap.quasiMeasurePreserving_of_surjective`: a surjective linear map is
+  quasi-measure preserving for additive Haar measures on its source and target.
+* {forward}`ContinuousLinearMap.map_linearCoord`: in the linear coordinates
+  {name}`ContinuousLinearMap.linearCoord` $`x \mapsto (A x, P x)` of a surjective linear map $`A`,
+  an additive Haar measure on the source is a positive multiple
+  {forward}`ContinuousLinearMap.linearScale` of the product of Haar measures on the target and on
+  $`\ker A`.
+* {forward}`ContinuousLinearMap.integral_mul_linearCoord`: Fubini's theorem in these coordinates.
+* {forward}`MeasureTheory.LocallyIntegrableOn.comp_surjective`: local integrability on an open set
+  pulls back along a surjective linear map.
+* {forward}`MeasureTheory.IntegrableOn.exists_mem_nhds_integrableOn_of_comp_surjective`: if
+  $`g \circ A` is integrable on a neighbourhood of $`x`, then $`g` is integrable on a neighbourhood
+  of $`A x`.
 -/
 
 public section
@@ -55,7 +60,7 @@ variable {𝕜 E F : Type*}
 
 /-- A surjective linear map out of a locally compact space is quasi-measure-preserving for
 additive Haar measures on its source and target: the preimage of a null set is null. Unlike
-`LinearMap.quasiMeasurePreserving`, the source and target may have different dimensions. -/
+{name}`LinearMap.quasiMeasurePreserving`, the source and target may have different dimensions. -/
 theorem LinearMap.quasiMeasurePreserving_of_surjective (L : E →ₗ[𝕜] F)
     (hL : Function.Surjective L) (μ : Measure E) [μ.IsAddHaarMeasure] (ν : Measure F)
     [ν.IsAddHaarMeasure] : QuasiMeasurePreserving L μ ν := by
@@ -75,23 +80,23 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   (A : E →L[ℝ] E') (hA : Function.Surjective A)
   (μ : Measure E) [μ.IsAddHaarMeasure] (ν : Measure E') [ν.IsAddHaarMeasure]
 
-/-- The constant comparing `μ` with the product of `ν` and a Haar measure on `ker A`, through
-`linearCoord`. -/
+/-- The constant comparing {lean}`μ` with the product of {lean}`ν` and a Haar measure on $`\ker A`,
+through {name}`linearCoord`. -/
 noncomputable def linearScale : NNReal :=
   addHaarScalarFactor (μ.map (A.linearCoord hA)) (ν.prod addHaar)
 
-/-- The constant `linearScale` is positive. -/
+/-- The constant {name}`linearScale` is positive. -/
 theorem linearScale_pos : 0 < A.linearScale hA μ ν :=
   addHaarScalarFactor_pos_of_isAddHaarMeasure _ _
 
-/-- The image of `μ` under `linearCoord` is `linearScale` times the product of `ν` and a Haar
-measure on `ker A`. -/
+/-- The image of {lean}`μ` under {name}`linearCoord` is {name}`linearScale` times the product of
+{lean}`ν` and a Haar measure on $`\ker A`. -/
 theorem map_linearCoord :
     μ.map (A.linearCoord hA) = A.linearScale hA μ ν • ν.prod addHaar :=
   isAddLeftInvariant_eq_smul _ _
 
-/-- **Fubini in the linear coordinates.** Integrating a product `u (A x) v (P x)` against `μ`
-gives `linearScale` times the product of the integrals. -/
+/-- *Fubini in the linear coordinates.* Integrating a product $`u(A x) \, v(P x)` against {lean}`μ`
+gives {name}`linearScale` times the product of the integrals. -/
 theorem integral_mul_linearCoord {𝕜 : Type*} [RCLike 𝕜] (u : E' → 𝕜)
     (v : (A : E →ₗ[ℝ] E').ker → 𝕜) :
     ∫ x, u (A.linearCoord hA x).1 * v (A.linearCoord hA x).2 ∂μ =
@@ -116,8 +121,8 @@ variable {E E' G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   {A : E →L[ℝ] E'}
 
 omit [μ.IsAddHaarMeasure] in
-/-- Integrability of a function of the first coordinate against the image of `μ` under
-`ContinuousLinearMap.linearCoord` is integrability of its pullback along `A`. -/
+/-- Integrability of a function of the first coordinate against the image of {lean}`μ` under
+{name}`ContinuousLinearMap.linearCoord` is integrability of its pullback along {lean}`A`. -/
 private theorem integrableOn_map_linearCoord_iff (hA : Function.Surjective A) {g : E' → G}
     {s : Set (E' × (A : E →ₗ[ℝ] E').ker)} :
     IntegrableOn (fun z : E' × (A : E →ₗ[ℝ] E').ker => g z.1) s (μ.map (A.linearCoord hA)) ↔
@@ -128,8 +133,8 @@ private theorem integrableOn_map_linearCoord_iff (hA : Function.Surjective A) {g
   refine (A.linearCoord hA).toHomeomorph.measurableEmbedding.integrableOn_map_iff.trans ?_
   rw [hgL, ContinuousLinearEquiv.coe_toHomeomorph]
 
-/-- Local integrability on an open set `V` pulls back along a surjective linear map `A` to
-`A⁻¹ V`. -/
+/-- Local integrability on an open set {lean}`V` pulls back along a surjective linear map {lean}`A`
+to $`A^{-1} V`. -/
 theorem LocallyIntegrableOn.comp_surjective {g : E' → G} {V : Set E'} (hV : IsOpen V)
     (hg : LocallyIntegrableOn g V ν) (hA : Function.Surjective A) :
     LocallyIntegrableOn (g ∘ A) (A ⁻¹' V) μ := by
@@ -143,8 +148,8 @@ theorem LocallyIntegrableOn.comp_surjective {g : E' → G} {V : Set E'} (hV : Is
   refine ⟨L ⁻¹' t, L.continuous.continuousWithinAt.tendsto_nhdsWithin
     (fun y hy => by simpa [L] using hy) ht, (integrableOn_map_linearCoord_iff hA).1 hgt⟩
 
-/-- If `g ∘ A` is integrable on a neighbourhood of `x`, for a surjective linear map `A`, then `g`
-is integrable on a neighbourhood of `A x`. -/
+/-- If $`g \circ A` is integrable on a neighbourhood of {lean}`x`, for a surjective linear map
+{lean}`A`, then {lean}`g` is integrable on a neighbourhood of {lean}`A x`. -/
 theorem IntegrableOn.exists_mem_nhds_integrableOn_of_comp_surjective {g : E' → G} {s : Set E}
     {x : E} (hs : s ∈ 𝓝 x) (hg : IntegrableOn (g ∘ A) s μ) (hA : Function.Surjective A) :
     ∃ t ∈ 𝓝 (A x), IntegrableOn g t ν := by

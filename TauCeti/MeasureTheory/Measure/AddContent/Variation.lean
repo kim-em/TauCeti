@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.AddContent.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Variations of bounded real additive contents
 
@@ -19,10 +21,11 @@ These estimates let the Phillips proof apply Rosenthal's lemma to a nonnegative 
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Theorem 1.31.
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, `posVar` (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Phillips.lean>
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's positive variation definition
+  (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Phillips.lean`
 -/
 
 public section

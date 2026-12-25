@@ -9,18 +9,22 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of truncated logarithms
 
-If `f` is positive almost everywhere and `log f` is integrable, then truncating `f` below at
-`ρ > 0` changes the integral of its logarithm by an amount tending to `0` as `ρ ↓ 0`:
-`∫ log (max (f y) ρ) dμ(y) → ∫ log (f y) dμ(y)`. For the logarithmic kernel `f y = |x - y|` of
-a measure on `ℝ` this is the truncation of the kernel at a non-atomic point `x`.
+If $`f` is positive almost everywhere and $`\log f` is integrable, then truncating $`f` below at
+$`\rho > 0` changes the integral of its logarithm by an amount tending to $`0` as
+$`\rho \downarrow 0`: $`\int \log(\max(f(y), \rho))\, d\mu(y) \to \int \log(f(y))\, d\mu(y)`. For
+the logarithmic kernel $`f(y) = |x - y|` of a measure on $`\mathbb{R}` this is the truncation of the
+kernel at a non-atomic point $`x`.
 
 ## Main results
 
-* `MeasureTheory.Measure.tendsto_integral_log_max`: the integral of the truncated logarithm
+* {forward}`MeasureTheory.Measure.tendsto_integral_log_max`: the integral of the truncated logarithm
   converges to the integral of the logarithm.
 -/
 
@@ -31,11 +35,12 @@ open scoped Topology
 
 namespace MeasureTheory.Measure
 
-/-- **Truncated logarithms.** If `f` is positive almost everywhere and `log f` is integrable,
-truncating `f` below at `ρ` changes the integral of its logarithm by an amount tending to `0`:
-`∫ log (max (f y) ρ) dμ(y) → ∫ log (f y) dμ(y)` as `ρ ↓ 0`. For `0 < ρ ≤ 1` the truncated
-logarithm is dominated by `|log f|`. For the logarithmic kernel `f y = |x - y|` this is the
-truncation of the kernel at a non-atomic point `x`. -/
+/-- *Truncated logarithms.* If {lean}`f` is positive almost everywhere and $`\log f` is integrable,
+truncating {lean}`f` below at $`\rho` changes the integral of its logarithm by an amount tending to
+$`0`: $`\int \log(\max(f(y), \rho))\, d\mu(y) \to \int \log(f(y))\, d\mu(y)` as
+$`\rho \downarrow 0`. For $`0 < \rho \le 1` the truncated logarithm is dominated by $`|\log f|`. For
+the logarithmic kernel $`f(y) = |x - y|` this is the truncation of the kernel at a non-atomic point
+$`x`. -/
 theorem tendsto_integral_log_max {α : Type*} [MeasurableSpace α] (μ : Measure α) {f : α → ℝ}
     (hf : ∀ᵐ y ∂μ, 0 < f y) (hint : Integrable (fun y ↦ Real.log (f y)) μ) :
     Tendsto (fun ρ : ℝ ↦ ∫ y, Real.log (max (f y) ρ) ∂μ) (𝓝[>] 0)

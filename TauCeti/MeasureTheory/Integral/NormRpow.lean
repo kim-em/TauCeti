@@ -15,117 +15,125 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of a weakly singular norm power
 
-Let `E` be a finite-dimensional real normed space of dimension `d`.  This file
-computes the integral of the kernel `x ↦ ‖x‖ ^ s` on a ball centred at the origin, for every
-exponent `s > -d`.  The singularity is locally integrable because the radial Jacobian is
-`r ^ (d - 1)`.  For an additive Haar measure `μ` and `R ≥ 0`,
+Let $`E` be a finite-dimensional real normed space of dimension $`d`.  This file
+computes the integral of the kernel $`x \mapsto \|x\|^s` on a ball centred at the origin, for every
+exponent $`s > -d`.  The singularity is locally integrable because the radial Jacobian is
+$`r^{d - 1}`.  For an additive Haar measure $`\mu` and $`R \ge 0`,
 
-`\int x in ball 0 R, ‖x‖ ^ s ∂μ = d * μ.real (ball 0 1) * (R ^ (d + s) / (d + s))`.
+$`\int_{\operatorname{ball}(0, R)} \|x\|^s \, d\mu = d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \frac{R^{d + s}}{d + s}`.
 
-Outside a ball of radius `R > 0` the kernel is integrable exactly when `s < -d`, with
-`\int x in (closedBall 0 R)ᶜ, ‖x‖ ^ s ∂μ = d * μ.real (ball 0 1) * (R ^ (d + s) / -(d + s))`.
-At the borderline exponent `s = -d` the integral over an annulus `a < ‖x‖ < b` is logarithmic,
-`d * μ.real (ball 0 1) * log (b / a)`.
+Outside a ball of radius $`R > 0` the kernel is integrable exactly when $`s < -d`, with
+$`\int_{\operatorname{closedBall}(0, R)^c} \|x\|^s \, d\mu = d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \frac{R^{d + s}}{-(d + s)}`.
+At the borderline exponent $`s = -d` the integral over an annulus $`a < \|x\| < b` is logarithmic,
+$`d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \log(b / a)`.
 
-The weakly singular exponent `s = 1 - d` gives the value `d * μ.real (ball 0 1) * R`; this is
-the kernel bound used when the straight-segment estimate is averaged over a ball in the proof of
-the Poincaré--Wirtinger inequality.  When `d > 1`, the exponents `s = (1 - d) q` with
-`q < d / (d - 1)` are the ones met in Hölder's inequality against the Riesz potential in Morrey's
-inequality.  When `d = 1`, the kernel is constant and imposes no upper bound on `q`.
-For `s > 1 - d` the integral over `ball x r` is `o(r)`, so a function `f` dominated by
-`C ‖x - y‖ ^ s` near `x` has `∫_{B(x, r)} ‖f‖ = o(r)`, i.e. `r⁻¹ ∫_{B(x, r)} ‖f‖` tends to `0`: the
-smallness at a point under which the point is removable for weak derivatives.
+The weakly singular exponent $`s = 1 - d` gives the value
+$`d \cdot \mu(\operatorname{ball}(0, 1)) \cdot R`; this is the kernel bound used when the
+straight-segment estimate is averaged over a ball in the proof of the Poincaré--Wirtinger
+inequality. When $`d > 1`, the exponents $`s = (1 - d) q` with $`q < d / (d - 1)` are the ones met
+in Hölder's inequality against the Riesz potential in Morrey's inequality. When $`d = 1`, the kernel
+is constant and imposes no upper bound on $`q`. For $`s > 1 - d` the integral over
+$`\operatorname{ball}(x, r)` is $`o(r)`, so a function $`f` dominated by $`C \|x - y\|^s` near $`x`
+has $`\int_{B(x, r)} \|f\| = o(r)`, i.e. $`r^{-1} \int_{B(x, r)} \|f\|` tends to $`0`: the smallness
+at a point under which the point is removable for weak derivatives.
 
-The truncated kernel `min (K ‖h‖, 2 M) ^ q / ‖h‖ ^ (d + s q)` has finite Haar integral over `E` for
-`0 < s < 1` and `q > 0`. This is the kernel estimate behind the bound on the Gagliardo–Slobodeckij
-energy of a product with a bounded Lipschitz multiplier.
+The truncated kernel $`\min (K \|h\|, 2 M)^q / \|h\|^{d + s q}` has finite Haar integral over $`E`
+for $`0 < s < 1` and $`q > 0`. This is the kernel estimate behind the bound on the
+Gagliardo–Slobodeckij energy of a product with a bounded Lipschitz multiplier.
 
-On the real line, a pole may also sit off the line: for `e ∈ ℂ` and `s > -1`, the kernel
-`x ↦ |x - e| ^ s` has finite lower integral over every closed interval, since for `s ≤ 0` it is
-at most `|x - Re e| ^ s`.
+On the real line, a pole may also sit off the line: for $`e \in \mathbb{C}` and $`s > -1`, the
+kernel $`x \mapsto |x - e|^s` has finite lower integral over every closed interval, since for
+$`s \le 0` it is at most $`|x - \operatorname{Re} e|^s`.
 
 ## Main declarations
 
-* `TauCeti.integrableOn_norm_rpow_ball`: integrability on a centred ball, and
-  `TauCeti.integrableOn_norm_rpow_ball_iff`: its converse on a nontrivial space.
-* `TauCeti.integrable_norm_rpow_mul_of_support_subset_ball`: the kernel times a bounded cutoff
-  supported in a centred ball is integrable on the whole space.
-* `TauCeti.integral_norm_rpow_ball`: the exact radial integral.
-* `TauCeti.tendsto_inv_mul_setIntegral_norm_ball_of_ae_norm_le_mul_norm_sub_rpow`: a function
-  dominated by `C ‖x - y‖ ^ s`, `s > 1 - d`, has `∫_{B(x, r)} ‖f‖ = o(r)`, i.e.
-  `r⁻¹ ∫_{B(x, r)} ‖f‖ → 0`.
-* `TauCeti.integrableOn_norm_rpow_compl_closedBall_iff`,
-  `TauCeti.memLp_norm_rpow_compl_closedBall_iff`: integrability and `Lᵖ` membership outside a
-  ball, `TauCeti.integrableAtFilter_norm_rpow_cobounded`: integrability at infinity for
-  `s < -d`, and `TauCeti.integral_norm_rpow_compl_closedBall`: the exact integral there for
-  `s < -d`.
-* `TauCeti.lintegral_min_rpow_div_lt_top`: for `0 < s < 1` and `q > 0`, the truncated kernel
-  `min (K ‖h‖, L) ^ q / ‖h‖ ^ (d + s q)` has finite Haar integral.
-* `MeasureTheory.Measure.not_integrable_norm_sub_rpow`: a power of the distance to a point is
-  never integrable over the whole space, for an additive Haar measure on a nontrivial space.
-* `TauCeti.integrableOn_norm_sub_rpow_ball_iff_integrableOn_norm_rpow_ball`,
-  `TauCeti.integrableOn_norm_sub_rpow_ball`: translation equivalence and integrability after
-  translation.
-* `TauCeti.integral_norm_sub_rpow_ball`: the exact integral with any centre.
-* `TauCeti.integral_norm_sub_inv_ball`: the exact integral of `‖x - y‖⁻¹` over a ball centred
-  at `x`, in dimension at least two.
-* `TauCeti.integrable_norm_sub_rpow_mul_norm_and_integral_le`: for `-d < s ≤ 0`, the potential
-  `∫ ‖x - t‖ ^ s ‖κ t‖ dt` of a bounded integrable function `κ` is bounded uniformly in the pole
-  `x`.
-* `TauCeti.integrableOn_annulus_norm_sub_rpow`: every power of the distance to the centre is
-  integrable on an annulus.
-* `TauCeti.integral_annulus_norm_rpow_neg_finrank`,
-  `TauCeti.integral_annulus_norm_sub_rpow_neg_finrank`: at the critical exponent `s = -d`, the
-  integral over the annulus `a < ‖x‖ < b` is `d * μ.real (ball 0 1) * log (b / a)`, with any
-  centre.
-* `TauCeti.locallyIntegrable_norm_sub_rpow`: local integrability after translation.
-* `ContinuousOn.locallyIntegrable_of_isBoundedUnder_norm_rpow_mul_norm`: local integrability
-  from a power bound near zero and continuity away from zero.
-* `TauCeti.integrable_norm_rpow_smul`: for `s > -d`, `‖x‖ ^ s ψ(x)` is integrable for every
-  continuous compactly supported `ψ`.
-* `TauCeti.setLIntegral_closedBall_enorm_sub_rpow`: the lower integral with any centre, over a
-  closed ball.
-* `TauCeti.lintegral_setLIntegral_enorm_sub_rpow_le`: an upper bound
-  `n μ(B(0, 1)) D ^ (n + s) / (n + s) · ν A` for the integral over a set of centres `p` of the
-  potential `∫ x in A, ‖x - p‖ ^ s dν` of an s-finite measure `ν`.
-* `TauCeti.ae_enorm_le_ofReal_mul_enorm_sub_rpow_of_norm_le`: off-diagonal real-norm domination
-  `‖f y‖ ≤ C * ‖x - y‖ ^ s` on a measurable set implies `∀ᵐ y, ‖f y‖ₑ ≤ ofReal C * ‖x - y‖ₑ ^ s`
-  under any null-singleton measure.
-* `TauCeti.setLIntegral_enorm_sub_rpow_le_of_mem_closure`,
-  `TauCeti.setIntegral_norm_sub_rpow_le_of_mem_closure`: diameter bounds on any bounded set for
-  poles in its closure and exponents `s > -d`, together with divergence `= ∞` at interior poles for
-  `s ≤ -d` (`TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior`).
-* `TauCeti.setLAverage_ball_enorm_sub_rpow_lt_top`,
-  `TauCeti.setLAverage_ball_enorm_sub_rpow_eq_top`: the average over a ball about the pole is
-  finite for `s > -d` and infinite for `s ≤ -d`.
-* `TauCeti.integral_norm_sub_rpow_one_sub_finrank_le`: the translated-ball bound, for `s = 1 - d`.
-* `TauCeti.memLp_div_pow_compl_closedBall_iff` and
-  `TauCeti.memLp_div_sub_pow_compl_closedBall_iff`: `a / (z - c) ^ m` is in `Lᵖ` off a disc
-  centred at `c` exactly when `2 < m p`.
-* `Bornology.IsBounded.memLp_of_ae_norm_le_mul_norm_sub_rpow`: on a bounded set, a function
-  dominated almost everywhere by `C ‖x - y‖ ^ s` is `Lʳ` for every finite `r` with `-d < s r`.
-* `Bornology.IsBounded.memLp_norm_inv_restrict`, `TauCeti.not_memLp_norm_inv_closedBall`:
-  `‖x‖⁻¹` is `Lʳ` on bounded sets for `r < dim E`, and not near the origin for `r ≥ dim E`.
-* `TauCeti.not_memLp_norm_rpow_neg_smul`: if `‖χ‖ = 1` near the origin, `‖x‖ ^ (-b) χ(x)` is not
-  `L^q` when `dim E ≤ b q`.
-* `Bornology.IsBounded.memLp_norm_rpow_restrict`,
-  `Bornology.IsBounded.memLp_norm_rpow_restrict_iff`: `‖x‖ ^ s` is `Lᵖ` on a bounded
-  neighbourhood of the origin exactly when `-d < s p`.
-* `TauCeti.not_memLp_id`: on a nontrivial finite-dimensional space with an additive Haar measure,
-  the identity map does not belong to global `Lᵖ` for any nonzero exponent `p`.
-* `Complex.setLIntegral_closedBall_enorm_ofReal_sub_rpow_lt_top`: for `e ∈ ℂ` and `s > -1`,
-  `∫⁻ x in closedBall c R, ‖(x : ℂ) - e‖ₑ ^ s < ∞` over the real line.
+* {forward}`TauCeti.integrableOn_norm_rpow_ball`: integrability on a centred ball, and
+  {forward}`TauCeti.integrableOn_norm_rpow_ball_iff`: its converse on a nontrivial space.
+* {forward}`TauCeti.integrable_norm_rpow_mul_of_support_subset_ball`: the kernel times a bounded
+  cutoff supported in a centred ball is integrable on the whole space.
+* {forward}`TauCeti.integral_norm_rpow_ball`: the exact radial integral.
+* {forward}`TauCeti.tendsto_inv_mul_setIntegral_norm_ball_of_ae_norm_le_mul_norm_sub_rpow`: a
+  function dominated by $`C \|x - y\|^s`, $`s > 1 - d`, has $`\int_{B(x, r)} \|f\| = o(r)`, i.e.
+  $`r^{-1} \int_{B(x, r)} \|f\| \to 0`.
+* {forward}`TauCeti.integrableOn_norm_rpow_compl_closedBall_iff`,
+  {forward}`TauCeti.memLp_norm_rpow_compl_closedBall_iff`: integrability and $`L^p` membership
+  outside a ball, {forward}`TauCeti.integrableAtFilter_norm_rpow_cobounded`: integrability at
+  infinity for $`s < -d`, and {forward}`TauCeti.integral_norm_rpow_compl_closedBall`: the exact
+  integral there for $`s < -d`.
+* {forward}`TauCeti.lintegral_min_rpow_div_lt_top`: for $`0 < s < 1` and $`q > 0`, the truncated
+  kernel $`\min (K \|h\|, L)^q / \|h\|^{d + s q}` has finite Haar integral.
+* {forward}`MeasureTheory.Measure.not_integrable_norm_sub_rpow`: a power of the distance to a point
+  is never integrable over the whole space, for an additive Haar measure on a nontrivial space.
+* {forward}`TauCeti.integrableOn_norm_sub_rpow_ball_iff_integrableOn_norm_rpow_ball`,
+  {forward}`TauCeti.integrableOn_norm_sub_rpow_ball`: translation equivalence and integrability
+  after translation.
+* {forward}`TauCeti.integral_norm_sub_rpow_ball`: the exact integral with any centre.
+* {forward}`TauCeti.integral_norm_sub_inv_ball`: the exact integral of $`\|x - y\|^{-1}` over a ball
+  centred at $`x`, in dimension at least two.
+* {forward}`TauCeti.integrable_norm_sub_rpow_mul_norm_and_integral_le`: for $`-d < s \le 0`, the
+  potential $`\int \|x - t\|^s \|\kappa(t)\| \, dt` of a bounded integrable function $`\kappa` is
+  bounded uniformly in the pole $`x`.
+* {forward}`TauCeti.integrableOn_annulus_norm_sub_rpow`: every power of the distance to the centre
+  is integrable on an annulus.
+* {forward}`TauCeti.integral_annulus_norm_rpow_neg_finrank`,
+  {forward}`TauCeti.integral_annulus_norm_sub_rpow_neg_finrank`: at the critical exponent $`s = -d`,
+  the integral over the annulus $`a < \|x\| < b` is
+  $`d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \log(b / a)`, with any centre.
+* {forward}`TauCeti.locallyIntegrable_norm_sub_rpow`: local integrability after translation.
+* {forward}`ContinuousOn.locallyIntegrable_of_isBoundedUnder_norm_rpow_mul_norm`: local
+  integrability from a power bound near zero and continuity away from zero.
+* {forward}`TauCeti.integrable_norm_rpow_smul`: for $`s > -d`, $`\|x\|^s \psi(x)` is integrable for
+  every continuous compactly supported $`\psi`.
+* {forward}`TauCeti.setLIntegral_closedBall_enorm_sub_rpow`: the lower integral with any centre,
+  over a closed ball.
+* {forward}`TauCeti.lintegral_setLIntegral_enorm_sub_rpow_le`: an upper bound
+  $`n \mu(B(0, 1)) D^{n + s} / (n + s) \cdot \nu A` for the integral over a set of centres $`p` of
+  the potential $`\int_A \|x - p\|^s \, d\nu` of an s-finite measure $`\nu`.
+* {forward}`TauCeti.ae_enorm_le_ofReal_mul_enorm_sub_rpow_of_norm_le`: off-diagonal real-norm
+  domination $`\|f(y)\| \le C \cdot \|x - y\|^s` on a measurable set implies
+  $`\forall^{\mathrm{ae}} y,\ \|f(y)\|_e \le \operatorname{ofReal}(C) \cdot \|x - y\|_e^s` under any
+  null-singleton measure.
+* {forward}`TauCeti.setLIntegral_enorm_sub_rpow_le_of_mem_closure`,
+  {forward}`TauCeti.setIntegral_norm_sub_rpow_le_of_mem_closure`: diameter bounds on any bounded set
+  for poles in its closure and exponents $`s > -d`, together with divergence $`= \infty` at interior
+  poles for $`s \le -d` ({forward}`TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior`).
+* {forward}`TauCeti.setLAverage_ball_enorm_sub_rpow_lt_top`,
+  {forward}`TauCeti.setLAverage_ball_enorm_sub_rpow_eq_top`: the average over a ball about the pole
+  is finite for $`s > -d` and infinite for $`s \le -d`.
+* {forward}`TauCeti.integral_norm_sub_rpow_one_sub_finrank_le`: the translated-ball bound, for
+  $`s = 1 - d`.
+* {forward}`TauCeti.memLp_div_pow_compl_closedBall_iff` and
+  {forward}`TauCeti.memLp_div_sub_pow_compl_closedBall_iff`: $`a / (z - c)^m` is in $`L^p` off a
+  disc centred at $`c` exactly when $`2 < m p`.
+* {forward}`Bornology.IsBounded.memLp_of_ae_norm_le_mul_norm_sub_rpow`: on a bounded set, a function
+  dominated almost everywhere by $`C \|x - y\|^s` is $`L^r` for every finite $`r` with $`-d < s r`.
+* {forward}`Bornology.IsBounded.memLp_norm_inv_restrict`,
+  {forward}`TauCeti.not_memLp_norm_inv_closedBall`: $`\|x\|^{-1}` is $`L^r` on bounded sets for
+  $`r < \dim E`, and not near the origin for $`r \ge \dim E`.
+* {forward}`TauCeti.not_memLp_norm_rpow_neg_smul`: if $`\|\chi\| = 1` near the origin,
+  $`\|x\|^{-b} \chi(x)` is not $`L^q` when $`\dim E \le b q`.
+* {forward}`Bornology.IsBounded.memLp_norm_rpow_restrict`,
+  {forward}`Bornology.IsBounded.memLp_norm_rpow_restrict_iff`: $`\|x\|^s` is $`L^p` on a bounded
+  neighbourhood of the origin exactly when $`-d < s p`.
+* {forward}`TauCeti.not_memLp_id`: on a nontrivial finite-dimensional space with an additive Haar
+  measure, the identity map does not belong to global $`L^p` for any nonzero exponent $`p`.
+* {forward}`Complex.setLIntegral_closedBall_enorm_ofReal_sub_rpow_lt_top`: for $`e \in \mathbb{C}`
+  and $`s > -1`, $`\int^{-}_{\operatorname{closedBall}(c, R)} \|(x : \mathbb{C}) - e\|_e^s < \infty`
+  over the real line.
 
 ## References
 
 The statements and radial proof are adapted from Scott Armstrong and Julia Kempe's Apache-2.0
-`scottnarmstrong/DeGiorgi/DeGiorgi/Poincare.lean`, commit
-`4c1b3077d3782b24065184df4ba59501b2e56fc7`, lines 750--870.  The formulation here uses an
-arbitrary additive Haar measure and Mathlib's `MeasureTheory.integral_fun_norm_addHaar`.
+[scottnarmstrong/DeGiorgi/DeGiorgi/Poincare.lean](https://github.com/scottnarmstrong/DeGiorgi/blob/4c1b3077d3782b24065184df4ba59501b2e56fc7/DeGiorgi/Poincare.lean),
+commit 4c1b3077d3782b24065184df4ba59501b2e56fc7, lines 750--870. The formulation here uses an
+arbitrary additive Haar measure and Mathlib's {name}`MeasureTheory.integral_fun_norm_addHaar`.
 -/
 
 public section
@@ -137,9 +145,10 @@ namespace TauCeti
 open MeasureTheory Metric Set
 open scoped ENNReal
 
-/-- Off-diagonal real-norm domination `‖f y‖ ≤ C * ‖x - y‖ ^ s` on a measurable set `Ω` implies
-almost-everywhere extended-norm domination `‖f y‖ₑ ≤ ENNReal.ofReal C * ‖x - y‖ₑ ^ s` under
-`μ.restrict Ω` whenever singletons have `μ`-measure zero. -/
+/-- Off-diagonal real-norm domination $`\|f(y)\| \le C \cdot \|x - y\|^s` on a measurable set
+{lean}`Ω` implies almost-everywhere extended-norm domination
+$`\|f(y)\|_e \le \operatorname{ofReal}(C) \cdot \|x - y\|_e^s` under {lean}`μ.restrict Ω`
+whenever singletons have {lean}`μ`-measure zero. -/
 theorem ae_enorm_le_ofReal_mul_enorm_sub_rpow_of_norm_le {E F : Type*} [SeminormedAddGroup E]
     [MeasurableSpace E] {μ : Measure E} [NullSingletonClass μ] [SeminormedAddGroup F]
     {Ω : Set E} (hΩ : MeasurableSet Ω) {f : E → F} {x : E} {s C : ℝ} (hC : 0 ≤ C)
@@ -154,8 +163,8 @@ theorem ae_enorm_le_ofReal_mul_enorm_sub_rpow_of_norm_le {E F : Type*} [Seminorm
         mul_le_mul_right (ENNReal.ofReal_rpow_le (norm_nonneg _)) _
     _ = ENNReal.ofReal C * ‖x - y‖ₑ ^ s := by rw [ofReal_norm]
 
-/-- Translation invariance reducing integrability of `y ↦ ‖x - y‖ ^ s` on `ball x R` to
-integrability of `z ↦ ‖z‖ ^ s` on `ball 0 R`. -/
+/-- Translation invariance reducing integrability of $`y \mapsto \|x - y\|^s` on {lean}`ball x R` to
+integrability of $`z \mapsto \|z\|^s` on {lean}`ball 0 R`. -/
 theorem integrableOn_norm_sub_rpow_ball_iff_integrableOn_norm_rpow_ball {E : Type*}
     [SeminormedAddCommGroup E] [MeasurableSpace E] [MeasurableAdd E] {μ : Measure E}
     [μ.IsAddLeftInvariant] {s R : ℝ} (x : E) :
@@ -170,8 +179,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {mu : Measure E} [mu.IsAddHaarMeasure]
 
-/-- The kernel `x ↦ ‖x‖ ^ s` is integrable on every ball centred at the origin when
-`-dim E < s`. -/
+/-- The kernel $`x \mapsto \|x\|^s` is integrable on every ball centred at the origin when
+$`-\dim E < s`. -/
 theorem integrableOn_norm_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s) {R : ℝ} :
     IntegrableOn (fun x : E => ‖x‖ ^ s) (ball 0 R) mu := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -184,8 +193,8 @@ theorem integrableOn_norm_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ
     rw [neg_neg, one_mul, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg x) _)]
   · exact (by fun_prop : Measurable fun x : E => ‖x‖ ^ s).aestronglyMeasurable
 
-/-- When `-dim E < s`, the kernel `x ↦ ‖x‖ ^ s` times an almost everywhere bounded cutoff `c`
-supported in a centred ball is integrable on the whole space. -/
+/-- When $`-\dim E < s`, the kernel $`x \mapsto \|x\|^s` times an almost everywhere bounded cutoff
+{lean}`c` supported in a centred ball is integrable on the whole space. -/
 theorem integrable_norm_rpow_mul_of_support_subset_ball {s : ℝ}
     (hs : -(Module.finrank ℝ E : ℝ) < s) {R C : ℝ} {c : E → ℝ} (hc : AEStronglyMeasurable c mu)
     (hcC : ∀ᵐ x ∂mu, ‖c x‖ ≤ C) (hcR : Function.support c ⊆ ball 0 R) :
@@ -193,8 +202,8 @@ theorem integrable_norm_rpow_mul_of_support_subset_ball {s : ℝ}
   (integrableOn_iff_integrable_of_support_subset ((Function.support_mul_subset_right _ _).trans
     hcR)).1 ((integrableOn_norm_rpow_ball hs).mul_bdd hc.restrict (ae_restrict_of_ae hcC))
 
-/-- On a nontrivial space, the kernel `x ↦ ‖x‖ ^ s` is integrable on a ball of positive radius
-centred at the origin exactly when `-dim E < s`. -/
+/-- On a nontrivial space, the kernel $`x \mapsto \|x\|^s` is integrable on a ball of positive
+radius centred at the origin exactly when $`-\dim E < s`. -/
 theorem integrableOn_norm_rpow_ball_iff [Nontrivial E] {s R : ℝ} (hR : 0 < R) :
     IntegrableOn (fun x : E => ‖x‖ ^ s) (ball 0 R) mu ↔ -(Module.finrank ℝ E : ℝ) < s := by
   have hd : 1 ≤ Module.finrank ℝ E := Module.finrank_pos
@@ -207,8 +216,8 @@ theorem integrableOn_norm_rpow_ball_iff [Nontrivial E] {s R : ℝ} (hR : 0 < R) 
     intervalIntegral.integrableOn_Ioo_rpow_iff hR]
   constructor <;> intro h <;> linarith
 
-/-- The radial profile of `‖x‖ ^ s` outside the closed ball of radius `R`, multiplied by the
-polar Jacobian `r ^ (d - 1)`, is the single power `r ^ (d - 1 + s)` for `r > R`. -/
+/-- The radial profile of $`\|x\|^s` outside the closed ball of radius {lean}`R`, multiplied by the
+polar Jacobian $`r^{d - 1}`, is the single power $`r^{d - 1 + s}` for $`r > R`. -/
 private theorem radial_indicator_rpow_eqOn {d : ℕ} (hd : 1 ≤ d) (s R : ℝ) :
     EqOn (fun r : ℝ => r ^ (d - 1) • (Ioi R).indicator (fun r => r ^ s) r)
       ((Ioi R).indicator fun r => r ^ ((d : ℝ) - 1 + s)) (Ioi 0) := by
@@ -244,8 +253,8 @@ theorem integrableOn_norm_rpow_compl_closedBall_iff [Nontrivial E] {s R : ℝ} (
 
 open Module in
 open scoped NNReal in
-/-- On a space `E` of dimension `d`, the kernel
-`min (K ‖h‖, L) ^ q / ‖h‖ ^ (d + s q)` has finite Haar integral for `0 < s < 1` and `q > 0`. -/
+/-- On a space {lean}`E` of dimension $`d`, the kernel
+$`\min (K \|h\|, L)^q / \|h\|^{d + s q}` has finite Haar integral for $`0 < s < 1` and $`q > 0`. -/
 theorem lintegral_min_rpow_div_lt_top {s q : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
     (hq : 0 < q) (K L : ℝ≥0) :
     ∫⁻ h, min ((K : ℝ≥0∞) * ‖h‖ₑ) L ^ q / ‖h‖ₑ ^ ((finrank ℝ E : ℝ) + s * q) ∂mu < ∞ := by
@@ -299,8 +308,8 @@ theorem integrableAtFilter_norm_rpow_cobounded {s : ℝ} (hs : s < -(Module.finr
     exact integrableOn_empty.mono_set fun x hx => hx (by simp [Subsingleton.elim x 0])
   · exact (integrableOn_norm_rpow_compl_closedBall_iff one_pos).2 hs
 
-/-- For a finite nonzero exponent `p`, a norm power lies in `Lᵖ` outside a positive-radius closed
-ball exactly when `s p < -dim E`. -/
+/-- For a finite nonzero exponent {lean}`p`, a norm power lies in $`L^p` outside a positive-radius
+closed ball exactly when $`s p < -\dim E`. -/
 theorem memLp_norm_rpow_compl_closedBall_iff [Nontrivial E] {s R : ℝ} (hR : 0 < R)
     {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) :
     MemLp (fun x : E => ‖x‖ ^ s) p (mu.restrict (closedBall 0 R)ᶜ) ↔
@@ -312,8 +321,8 @@ theorem memLp_norm_rpow_compl_closedBall_iff [Nontrivial E] {s R : ℝ} (hR : 0 
   rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg x) s),
     ← Real.rpow_mul (norm_nonneg x)]
 
-/-- The exact integral of the kernel `x ↦ ‖x‖ ^ s` outside a closed ball of positive radius
-centred at the origin, for `s < -dim E`. -/
+/-- The exact integral of the kernel $`x \mapsto \|x\|^s` outside a closed ball of positive radius
+centred at the origin, for $`s < -\dim E`. -/
 theorem integral_norm_rpow_compl_closedBall {s : ℝ} (hs : s < -(Module.finrank ℝ E : ℝ))
     {R : ℝ} (hR : 0 < R) :
     ∫ x in (closedBall (0 : E) R)ᶜ, ‖x‖ ^ s ∂mu =
@@ -344,8 +353,8 @@ theorem integral_norm_rpow_compl_closedBall {s : ℝ} (hs : s < -(Module.finrank
     neg_div]
   ring
 
-/-- The exact integral of the kernel `x ↦ ‖x‖ ^ s` on a ball centred at the origin, for
-`-dim E < s`. The coefficient is stated using the chosen additive Haar measure, so the result
+/-- The exact integral of the kernel $`x \mapsto \|x\|^s` on a ball centred at the origin, for
+$`-\dim E < s`. The coefficient is stated using the chosen additive Haar measure, so the result
 applies to both Lebesgue volume and its scalar multiples. -/
 theorem integral_norm_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s) {R : ℝ}
     (hR : 0 ≤ R) :
@@ -394,14 +403,14 @@ theorem integral_norm_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < 
   simp only [nsmul_eq_mul, smul_eq_mul]
   simp [d, mul_assoc]
 
-/-- The kernel with pole `x` and exponent `s > -dim E` is integrable on every ball centred
-at `x`. -/
+/-- The kernel with pole {lean}`x` and exponent $`s > -\dim E` is integrable on every ball centred
+at {lean}`x`. -/
 theorem integrableOn_norm_sub_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s) (x : E)
     {R : ℝ} : IntegrableOn (fun y : E => ‖x - y‖ ^ s) (ball x R) mu :=
   (integrableOn_norm_sub_rpow_ball_iff_integrableOn_norm_rpow_ball x).2
     (integrableOn_norm_rpow_ball hs)
 
-/-- The kernel with pole `x` and exponent `s > -dim E` is locally integrable. -/
+/-- The kernel with pole {lean}`x` and exponent $`s > -\dim E` is locally integrable. -/
 theorem locallyIntegrable_norm_sub_rpow {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s) (x : E) :
     LocallyIntegrable (fun y : E => ‖x - y‖ ^ s) mu := by
   rw [locallyIntegrable_iff]
@@ -410,8 +419,8 @@ theorem locallyIntegrable_norm_sub_rpow {s : ℝ} (hs : -(Module.finrank ℝ E :
   exact (integrableOn_norm_sub_rpow_ball (mu := mu) hs x).mono_set hKR
 
 open Filter Topology in
-/-- If `f` is continuous away from zero and `‖x‖^s ‖f x‖` is bounded near zero, with `s` less
-than the dimension, then `f` is locally integrable against Haar measure. -/
+/-- If {lean}`f` is continuous away from zero and $`\|x\|^s \|f x\|` is bounded near zero, with
+{lean}`s` less than the dimension, then {lean}`f` is locally integrable against Haar measure. -/
 theorem _root_.ContinuousOn.locallyIntegrable_of_isBoundedUnder_norm_rpow_mul_norm {F : Type*}
     [NormedAddCommGroup F] {μ : Measure E} [μ.IsAddHaarMeasure]
     {f : E → F} (hf : ContinuousOn f {0}ᶜ) {s : ℝ} (hs : s < Module.finrank ℝ E)
@@ -437,8 +446,8 @@ theorem _root_.ContinuousOn.locallyIntegrable_of_isBoundedUnder_norm_rpow_mul_no
     · simpa only [nhdsWithin_eq_nhds.mpr (isOpen_compl_singleton.mem_nhds hx)] using
         hf.locallyIntegrableOn (μ := μ) (measurableSet_singleton 0).compl x hx
 
-/-- For `s > -dim E` and a continuous compactly supported `ψ`, the cut-off power
-`x ↦ ‖x‖ ^ s ψ(x)` is integrable. -/
+/-- For $`s > -\dim E` and a continuous compactly supported {lean}`ψ`, the cut-off power
+$`x \mapsto \|x\|^s \psi(x)` is integrable. -/
 theorem integrable_norm_rpow_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {s : ℝ}
     (hs : -(Module.finrank ℝ E : ℝ) < s) {ψ : E → F} (hψ : Continuous ψ)
     (hψc : HasCompactSupport ψ) : Integrable (fun x : E ↦ ‖x‖ ^ s • ψ x) mu := by
@@ -446,16 +455,17 @@ theorem integrable_norm_rpow_smul {F : Type*} [NormedAddCommGroup F] [NormedSpac
   simp only [zero_sub, norm_neg] at this
   exact this.integrable_smul_right_of_hasCompactSupport hψ hψc
 
-/-- The kernel with pole `x` and exponent `s > -dim E` is integrable on every bounded set. -/
+/-- The kernel with pole {lean}`x` and exponent $`s > -\dim E` is integrable on every bounded set.
+-/
 theorem integrableOn_norm_sub_rpow_of_isBounded {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s)
     {Ω : Set E} (hb : Bornology.IsBounded Ω) (x : E) :
     IntegrableOn (fun y : E => ‖x - y‖ ^ s) Ω mu := by
   obtain ⟨R, hΩR⟩ := hb.subset_ball x
   exact (integrableOn_norm_sub_rpow_ball (mu := mu) hs x).mono_set hΩR
 
-/-- The integral of the kernel with pole `x` and exponent `s > -dim E` over a ball centred at `x`
-does not depend on the centre and has the same exact value as the radial integral at the
-origin. -/
+/-- The integral of the kernel with pole {lean}`x` and exponent $`s > -\dim E` over a ball centred
+at {lean}`x` does not depend on the centre and has the same exact value as the radial integral at
+the origin. -/
 theorem integral_norm_sub_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s) {R : ℝ}
     (hR : 0 ≤ R) (x : E) :
     ∫ y in ball x R, ‖x - y‖ ^ s ∂mu =
@@ -472,8 +482,8 @@ theorem integral_norm_sub_rpow_ball {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ
     simp [norm_neg]
   rw [hfun, integral_norm_rpow_ball hs hR]
 
-/-- In dimension `d ≥ 2`, the integral of `‖x - y‖⁻¹` over the ball of radius `R` centred at `x`
-is `d * μ.real (ball 0 1) * (R ^ (d - 1) / (d - 1))`. -/
+/-- In dimension $`d \ge 2`, the integral of $`\|x - y\|^{-1}` over the ball of radius {lean}`R`
+centred at {lean}`x` is $`d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \frac{R^{d - 1}}{d - 1}`. -/
 theorem integral_norm_sub_inv_ball (hd : 1 < Module.finrank ℝ E) {R : ℝ} (hR : 0 ≤ R) (x : E) :
     ∫ y in ball x R, ‖x - y‖⁻¹ ∂mu =
       (Module.finrank ℝ E : ℝ) * mu.real (ball (0 : E) 1) *
@@ -484,10 +494,11 @@ theorem integral_norm_sub_inv_ball (hd : 1 < Module.finrank ℝ E) {R : ℝ} (hR
   rw [h, ← Real.rpow_natCast, Nat.cast_sub hd.le, Nat.cast_one]
 
 open Filter Topology in
-/-- **Integral decay at a mild pole.** If `‖f y‖ ≤ C ‖x - y‖ ^ s` almost everywhere on a ball about
-`x`, with `1 - dim E < s`, then `∫_{B(x, r)} ‖f‖ = o(r)`: the quotient `r⁻¹ ∫_{B(x, r)} ‖f‖`
-tends to `0` as `r → 0⁺`, being at most a multiple of `r ^ (dim E + s - 1)`. This is the smallness
-under which a point is removable for weak derivatives (`TauCeti.HasWeakFDerivOn.of_diff_singleton`).
+/-- *Integral decay at a mild pole.* If $`\|f y\| \le C \|x - y\|^s` almost everywhere on a ball
+about {lean}`x`, with $`1 - \dim E < s`, then $`\int_{B(x, r)} \|f\| = o(r)`: the quotient
+$`r^{-1} \int_{B(x, r)} \|f\|` tends to $`0` as $`r \to 0^+`, being at most a multiple of
+$`r^{\dim E + s - 1}`. This is the smallness under which a point is removable for weak derivatives
+({name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Removable")}`TauCeti.HasWeakFDerivOn.of_diff_singleton`).
 -/
 theorem tendsto_inv_mul_setIntegral_norm_ball_of_ae_norm_le_mul_norm_sub_rpow {F : Type*}
     [NormedAddCommGroup F] {f : E → F} {s C ρ : ℝ} (hs : 1 - (Module.finrank ℝ E : ℝ) < s)
@@ -522,8 +533,8 @@ theorem tendsto_inv_mul_setIntegral_norm_ball_of_ae_norm_le_mul_norm_sub_rpow {F
   · filter_upwards [Ioc_mem_nhdsGT hρ] with r hr using hbound r hr
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Where `‖κ t‖ ≤ A` and `s ≤ 0`, the integrand `‖x - t‖ ^ s * ‖κ t‖` is at most `A` times the
-kernel cut off to the unit ball about `x`, plus `‖κ t‖`. -/
+/-- Where {lean}`‖κ t‖ ≤ A` and $`s \le 0`, the integrand {lean}`‖x - t‖ ^ s * ‖κ t‖` is at most
+{lean}`A` times the kernel cut off to the unit ball about {lean}`x`, plus {lean}`‖κ t‖`. -/
 private theorem norm_sub_rpow_mul_norm_le_indicator_add {F : Type*} [NormedAddCommGroup F]
     {κ : E → F} {A s : ℝ} (hs₀ : s ≤ 0) (x t : E) (hκ : ‖κ t‖ ≤ A) :
     ‖x - t‖ ^ s * ‖κ t‖ ≤ A * (ball x 1).indicator (fun y ↦ ‖x - y‖ ^ s) t + ‖κ t‖ := by
@@ -534,11 +545,11 @@ private theorem norm_sub_rpow_mul_norm_le_indicator_add {F : Type*} [NormedAddCo
     rw [mem_ball, dist_eq_norm, not_lt, norm_sub_rev] at ht
     exact mul_le_of_le_one_left (norm_nonneg _) (Real.rpow_le_one_of_one_le_of_nonpos ht hs₀)
 
-/-- **The potential of a bounded integrable function against a singular power.** If `κ` is
-integrable and bounded by `A` almost everywhere, and `-dim E < s ≤ 0`, then for every pole `x` the
-function `t ↦ ‖x - t‖ ^ s * ‖κ t‖` is integrable, with integral at most
-`A * (d * μ.real (ball 0 1) / (d + s)) + ∫ ‖κ‖` in dimension `d`. The bound does not depend on
-the pole. -/
+/-- *The potential of a bounded integrable function against a singular power.* If {lean}`κ` is
+integrable and bounded by {lean}`A` almost everywhere, and $`-\dim E < s \le 0`, then for every pole
+{lean}`x` the function {lean}`fun t ↦ ‖x - t‖ ^ s * ‖κ t‖` is integrable, with integral at most
+$`A \cdot \frac{d \cdot \mu(\operatorname{ball}(0, 1))}{d + s} + \int \|\kappa\|` in dimension $`d`.
+The bound does not depend on the pole. -/
 theorem integrable_norm_sub_rpow_mul_norm_and_integral_le {F : Type*} [NormedAddCommGroup F]
     {κ : E → F} (hκ : Integrable κ mu) {A : ℝ} (hA : ∀ᵐ t ∂mu, ‖κ t‖ ≤ A) {s : ℝ}
     (hs₀ : s ≤ 0) (hs : -(Module.finrank ℝ E : ℝ) < s) (x : E) :
@@ -564,8 +575,8 @@ theorem integrable_norm_sub_rpow_mul_norm_and_integral_le {F : Type*} [NormedAdd
     Real.one_rpow]
   ring
 
-/-- Every real power of the distance to `x` is integrable on the open annulus `a < ‖x - y‖ < b`
-around `x` with inner radius `a > 0`. -/
+/-- Every real power of the distance to {lean}`x` is integrable on the open annulus
+$`a < \|x - y\| < b` around {lean}`x` with inner radius $`a > 0`. -/
 theorem integrableOn_annulus_norm_sub_rpow (s : ℝ) (x : E) {a : ℝ} (ha : 0 < a) (b : ℝ) :
     IntegrableOn (fun y : E => ‖x - y‖ ^ s) (ball x b \ closedBall x a) mu := by
   have hcont : ContinuousOn (fun y : E => ‖x - y‖ ^ s) (closedBall x b \ ball x a) := by
@@ -576,9 +587,10 @@ theorem integrableOn_annulus_norm_sub_rpow (s : ℝ) (x : E) {a : ℝ} (ha : 0 <
   exact (hcont.integrableOn_compact ((isCompact_closedBall x b).diff isOpen_ball)).mono_set
     (sdiff_subset_sdiff ball_subset_closedBall ball_subset_closedBall)
 
-/-- The integral of the critical kernel `x ↦ ‖x‖ ^ (-dim E)` over the open annulus
-`a < ‖x‖ < b` is logarithmic in the ratio of the radii:
-`∫ x in ball 0 b \ closedBall 0 a, ‖x‖ ^ (-d) ∂μ = d * μ.real (ball 0 1) * log (b / a)`. -/
+/-- The integral of the critical kernel $`x \mapsto \|x\|^{-\dim E}` over the open annulus
+$`a < \|x\| < b` is logarithmic in the ratio of the radii:
+$`\int_{\operatorname{ball}(0, b) \setminus \operatorname{closedBall}(0, a)} \|x\|^{-d} \, d\mu = d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \log(b / a)`.
+-/
 theorem integral_annulus_norm_rpow_neg_finrank {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∫ x in ball (0 : E) b \ closedBall 0 a, ‖x‖ ^ (-(Module.finrank ℝ E : ℝ)) ∂mu =
       (Module.finrank ℝ E : ℝ) * mu.real (ball (0 : E) 1) * Real.log (b / a) := by
@@ -612,9 +624,10 @@ theorem integral_annulus_norm_rpow_neg_finrank {a b : ℝ} (ha : 0 < a) (hab : a
       integral_inv_of_pos ha (ha.trans_le hab)]
   rw [hconv, integral_fun_norm_addHaar mu f, hradial, nsmul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- The integral of the critical kernel with pole `x` over the open annulus
-`a < ‖x - y‖ < b` around `x` does not depend on the centre:
-`∫ y in ball x b \ closedBall x a, ‖x - y‖ ^ (-d) ∂μ = d * μ.real (ball 0 1) * log (b / a)`. -/
+/-- The integral of the critical kernel with pole {lean}`x` over the open annulus
+$`a < \|x - y\| < b` around {lean}`x` does not depend on the centre:
+$`\int_{\operatorname{ball}(x, b) \setminus \operatorname{closedBall}(x, a)} \|x - y\|^{-d} \, d\mu(y) = d \cdot \mu(\operatorname{ball}(0, 1)) \cdot \log(b / a)`.
+-/
 theorem integral_annulus_norm_sub_rpow_neg_finrank (x : E) {a b : ℝ} (ha : 0 < a)
     (hab : a ≤ b) :
     ∫ y in ball x b \ closedBall x a, ‖x - y‖ ^ (-(Module.finrank ℝ E : ℝ)) ∂mu =
@@ -632,8 +645,8 @@ theorem integral_annulus_norm_sub_rpow_neg_finrank (x : E) {a b : ℝ} (ha : 0 <
     simp [norm_neg]
   rw [hfun, integral_annulus_norm_rpow_neg_finrank ha hab]
 
-/-- The integral of `‖x - x₀‖ ^ 2` over the ball of radius `R` about `x₀` in dimension `n` is
-`n / (n + 2) * R ^ 2` times the measure of the ball. -/
+/-- The integral of $`\|x - x_0\|^2` over the ball of radius {lean}`R` about {lean}`x₀` in dimension
+$`n` is $`n / (n + 2) \cdot R^2` times the measure of the ball. -/
 theorem integral_norm_sub_sq_ball {R : ℝ} (x₀ : E) :
     ∫ x in ball x₀ R, ‖x - x₀‖ ^ 2 ∂mu =
       Module.finrank ℝ E / (Module.finrank ℝ E + 2) * R ^ 2 * mu.real (ball x₀ R) := by
@@ -646,8 +659,8 @@ theorem integral_norm_sub_sq_ball {R : ℝ} (x₀ : E) :
   rw [h, hball, Real.rpow_add hR, Real.rpow_two, Real.rpow_natCast]
   field_simp
 
-/-- If `x` lies in `closedBall z R`, then the integral over `ball z R` of the kernel with pole
-`x` is bounded by the exact integral on `ball 0 (2R)`. -/
+/-- If {lean}`x` lies in {lean}`closedBall z R`, then the integral over {lean}`ball z R` of the
+kernel with pole {lean}`x` is bounded by the exact integral on $`\operatorname{ball}(0, 2R)`. -/
 theorem integral_norm_sub_rpow_one_sub_finrank_le {R : ℝ} (x : E) {z : E}
     (hx : x ∈ closedBall z R) :
     ∫ y in ball z R, ‖x - y‖ ^ (1 - (Module.finrank ℝ E : ℝ)) ∂mu ≤
@@ -676,10 +689,10 @@ theorem integral_norm_sub_rpow_one_sub_finrank_le {R : ℝ} (x : E) {z : E}
       by rw [integral_norm_sub_rpow_ball (by linarith) htwoR, add_sub_cancel, Real.rpow_one,
         div_one]
 
-/-- The lower integral of the kernel with pole `x` and exponent `s > -dim E` over the closed
-ball of radius `R` about `x`. Unlike its Bochner counterpart `TauCeti.integral_norm_sub_rpow_ball`,
-the kernel takes the value `∞` at the pole when `s < 0`; this does not change the integral, since
-the pole is a null set. -/
+/-- The lower integral of the kernel with pole {lean}`x` and exponent $`s > -\dim E` over the closed
+ball of radius {lean}`R` about {lean}`x`. Unlike its Bochner counterpart
+{name}`TauCeti.integral_norm_sub_rpow_ball`, the kernel takes the value $`\infty` at the pole when
+$`s < 0`; this does not change the integral, since the pole is a null set. -/
 theorem setLIntegral_closedBall_enorm_sub_rpow {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s)
     {R : ℝ} (hR : 0 ≤ R) (x : E) :
     ∫⁻ y in closedBall x R, ‖x - y‖ₑ ^ s ∂mu =
@@ -700,9 +713,10 @@ theorem setLIntegral_closedBall_enorm_sub_rpow {s : ℝ} (hs : -(Module.finrank 
   have hxy : 0 < ‖x - y‖ := norm_pos_iff.mpr (sub_ne_zero.mpr fun h => hy (h ▸ rfl))
   rw [← ENNReal.ofReal_rpow_of_pos hxy, ofReal_norm]
 
-/-- On a bounded set `Ω` with `x ∈ closure Ω`, the lower integral over `Ω` of `y ↦ ‖x - y‖ₑ ^ s`
-with `s > -dim E` is at most its exact integral over `closedBall x (diam Ω)`, namely
-`n μ(B(0, 1)) (diam Ω) ^ (n + s) / (n + s)`. -/
+/-- On a bounded set {lean}`Ω` with {lean}`x ∈ closure Ω`, the lower integral over {lean}`Ω` of
+{lean}`fun y ↦ ‖x - y‖ₑ ^ s` with $`s > -\dim E` is at most its exact integral over
+{lean}`closedBall x (diam Ω)`, namely
+$`n \mu(B(0, 1)) (\operatorname{diam} \Omega)^{n + s} / (n + s)`. -/
 theorem setLIntegral_enorm_sub_rpow_le_of_mem_closure {s : ℝ}
     (hs : -(Module.finrank ℝ E : ℝ) < s) {Ω : Set E} {x : E}
     (hb : Bornology.IsBounded Ω) (hx : x ∈ closure Ω) :
@@ -715,7 +729,7 @@ theorem setLIntegral_enorm_sub_rpow_le_of_mem_closure {s : ℝ}
         ((dist_le_diam_of_mem hb.closure (subset_closure hy) hx).trans_eq (diam_closure Ω))
     _ = _ := setLIntegral_closedBall_enorm_sub_rpow hs diam_nonneg x
 
-/-- Bochner integral form of `TauCeti.setLIntegral_enorm_sub_rpow_le_of_mem_closure`. -/
+/-- Bochner integral form of {name}`TauCeti.setLIntegral_enorm_sub_rpow_le_of_mem_closure`. -/
 theorem setIntegral_norm_sub_rpow_le_of_mem_closure {s : ℝ}
     (hs : -(Module.finrank ℝ E : ℝ) < s) {Ω : Set E} {x : E}
     (hb : Bornology.IsBounded Ω) (hx : x ∈ closure Ω) :
@@ -734,8 +748,8 @@ theorem setIntegral_norm_sub_rpow_le_of_mem_closure {s : ℝ}
     rw [← ofReal_norm]; exact ENNReal.ofReal_rpow_le (norm_nonneg _)).trans
     (setLIntegral_enorm_sub_rpow_le_of_mem_closure hs hb hx)
 
-/-- On a nontrivial space, if `s ≤ -dim E` and `x ∈ interior Ω`, the lower integral of
-`y ↦ ‖x - y‖ₑ ^ s` over `Ω` is infinite. -/
+/-- On a nontrivial space, if $`s \le -\dim E` and {lean}`x ∈ interior Ω`, the lower integral of
+{lean}`fun y ↦ ‖x - y‖ₑ ^ s` over {lean}`Ω` is infinite. -/
 theorem setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior [Nontrivial E] {s : ℝ}
     (hs : s ≤ -(Module.finrank ℝ E : ℝ)) {Ω : Set E} {x : E} (hx : x ∈ interior Ω) :
     ∫⁻ y in Ω, ‖x - y‖ₑ ^ s ∂mu = ⊤ := by
@@ -753,7 +767,8 @@ theorem setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior [Nontrivial E] {s : �
   exact (((integrableOn_norm_sub_rpow_ball_iff_integrableOn_norm_rpow_ball x).trans
     (integrableOn_norm_rpow_ball_iff hr)).1 hint).not_ge hs
 
-/-- If `-dim E < s`, the average of `y ↦ ‖x - y‖ₑ ^ s` over a ball about `x` is finite. -/
+/-- If $`-\dim E < s`, the average of {lean}`fun y ↦ ‖x - y‖ₑ ^ s` over a ball about {lean}`x` is
+finite. -/
 theorem setLAverage_ball_enorm_sub_rpow_lt_top {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s)
     (x : E) (r : ℝ) : ⨍⁻ y in ball x r, ‖x - y‖ₑ ^ s ∂mu < ⊤ := by
   rcases le_or_gt r 0 with hr | hr
@@ -762,8 +777,8 @@ theorem setLAverage_ball_enorm_sub_rpow_lt_top {s : ℝ} (hs : -(Module.finrank 
   rw [setLIntegral_closedBall_enorm_sub_rpow hs hr.le x]
   exact ENNReal.ofReal_ne_top
 
-/-- On a nontrivial space, if `s ≤ -dim E`, the average of `y ↦ ‖x - y‖ₑ ^ s` over a ball of
-positive radius about `x` is infinite. -/
+/-- On a nontrivial space, if $`s \le -\dim E`, the average of {lean}`fun y ↦ ‖x - y‖ₑ ^ s` over a
+ball of positive radius about {lean}`x` is infinite. -/
 theorem setLAverage_ball_enorm_sub_rpow_eq_top [Nontrivial E] {s : ℝ}
     (hs : s ≤ -(Module.finrank ℝ E : ℝ)) (x : E) {r : ℝ} (hr : 0 < r) :
     ⨍⁻ y in ball x r, ‖x - y‖ₑ ^ s ∂mu = ⊤ := by
@@ -771,9 +786,9 @@ theorem setLAverage_ball_enorm_sub_rpow_eq_top [Nontrivial E] {s : ℝ}
     (by rw [isOpen_ball.interior_eq]; exact mem_ball_self hr),
     ENNReal.top_div_of_ne_top measure_ball_lt_top.ne]
 
-/-- On a bounded set `Ω` containing `x`, the Riesz kernel `‖x - y‖ ^ (1 - n)` has integral over
-`Ω` at most `n μ(B(0, 1)) diam Ω`, since `Ω` lies in the closed ball of radius `diam Ω` about
-`x`. -/
+/-- On a bounded set {lean}`Ω` containing {lean}`x`, the Riesz kernel $`\|x - y\|^{1 - n}` has
+integral over {lean}`Ω` at most $`n \mu(B(0, 1)) \operatorname{diam} \Omega`, since {lean}`Ω` lies
+in the closed ball of radius {lean}`diam Ω` about {lean}`x`. -/
 theorem lintegral_enorm_sub_rpow_le_of_mem {Ω : Set E} {x : E}
     (hb : Bornology.IsBounded Ω) (hx : x ∈ Ω) :
     ∫⁻ y in Ω, ‖x - y‖ₑ ^ (1 - (Module.finrank ℝ E : ℝ)) ∂mu ≤
@@ -782,13 +797,14 @@ theorem lintegral_enorm_sub_rpow_le_of_mem {Ω : Set E} {x : E}
     setLIntegral_enorm_sub_rpow_le_of_mem_closure
       (s := 1 - (Module.finrank ℝ E : ℝ)) (by linarith) hb (subset_closure hx)
 
-/-- **Averaging the potential of a measure.** Let `ν` be an s-finite measure and suppose that
-every point of `A` lies within distance `D` of every point of `P`. For `s > -dim E`, the potential
-`p ↦ ∫ x in A, ‖x - p‖ ^ s dν` of `ν` restricted to `A` has integral over `P` at most
-`n μ(B(0, 1)) D ^ (n + s) / (n + s)` times `ν A`. For `s = -k` with `k < n`, the kernel
-`‖x - p‖ ^ (-k)` is, up to a constant, the `k`-th power of the local Lipschitz constant at `x` of a
-radial projection from `p` (`TauCeti.lipschitzOnWith_frontierRadialProjection_ball`), so this
-averages that power over the centre. -/
+/-- *Averaging the potential of a measure.* Let {lean}`ν` be an s-finite measure and suppose that
+every point of {lean}`A` lies within distance {lean}`D` of every point of {lean}`P`. For
+$`s > -\dim E`, the potential $`p \mapsto \int_A \|x - p\|^s \, d\nu` of {lean}`ν` restricted to
+{lean}`A` has integral over {lean}`P` at most $`n \mu(B(0, 1)) D^{n + s} / (n + s)` times
+{lean}`ν A`. For $`s = -k` with $`k < n`, the kernel $`\|x - p\|^{-k}` is, up to a constant, the
+$`k`-th power of the local Lipschitz constant at $`x` of a radial projection from $`p`
+({name (scope := "TauCeti.Analysis.Convex.Radial.Projection")}`TauCeti.lipschitzOnWith_frontierRadialProjection_ball`),
+so this averages that power over the centre. -/
 theorem lintegral_setLIntegral_enorm_sub_rpow_le {s : ℝ}
     (hs : -(Module.finrank ℝ E : ℝ) < s) (ν : Measure E) [SFinite ν] {A P : Set E} {D : ℝ}
     (hAP : ∀ x ∈ A, P ⊆ closedBall x D) :
@@ -806,13 +822,15 @@ section Inverse
 open scoped ENNReal Topology
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- `‖‖x‖ ^ s‖ ^ r = ‖x‖ ^ (s r)`: the `r`-th power of the norm of a norm power. -/
+/-- $`\|\|x\|^s\|^r = \|x\|^{s r}`: the {lean}`r`-th power of the norm of a norm power. -/
 private theorem norm_norm_rpow_rpow (s r : ℝ) :
     (fun x : E => ‖‖x‖ ^ s‖ ^ r) = fun x => ‖x‖ ^ (s * r) := by
   funext x
   rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg x) _), ← Real.rpow_mul (norm_nonneg x)]
 
-/-- On a bounded set, `‖x‖ ^ s` is `Lʳ` for every finite exponent `r` with `-dim E < s r`. -/
+/-- On a bounded set, $`\|x\|^s` is $`L^r` for every finite exponent {lean}`r` with
+$`-\dim E < s r`.
+-/
 theorem _root_.Bornology.IsBounded.memLp_norm_rpow_restrict {K : Set E}
     (hK : Bornology.IsBounded K) {s : ℝ} {r : ℝ≥0∞} (hr : r ≠ ∞)
     (hs : -(Module.finrank ℝ E : ℝ) < s * r.toReal) :
@@ -826,8 +844,9 @@ theorem _root_.Bornology.IsBounded.memLp_norm_rpow_restrict {K : Set E}
   rw [← integrable_norm_rpow_iff hm.aestronglyMeasurable hr0 hr, norm_norm_rpow_rpow]
   exact integrableOn_norm_rpow_ball hs
 
-/-- **`Lᵖ` membership of a norm power.** On a nontrivial space, for `p < ∞` and a bounded
-neighbourhood `U` of the origin, `x ↦ ‖x‖ ^ s` is `Lᵖ` on `U` exactly when `-dim E < s p`. -/
+/-- *$`L^p` membership of a norm power.* On a nontrivial space, for $`p < \infty` and a bounded
+neighbourhood {lean}`U` of the origin, $`x \mapsto \|x\|^s` is $`L^p` on {lean}`U` exactly when
+$`-\dim E < s p`. -/
 theorem _root_.Bornology.IsBounded.memLp_norm_rpow_restrict_iff [Nontrivial E] {U : Set E}
     (hb : Bornology.IsBounded U) (hU : U ∈ 𝓝 (0 : E)) {p : ℝ≥0∞} (hp : p ≠ ∞) {s : ℝ} :
     MemLp (fun x : E => ‖x‖ ^ s) p (mu.restrict U) ↔
@@ -842,9 +861,9 @@ theorem _root_.Bornology.IsBounded.memLp_norm_rpow_restrict_iff [Nontrivial E] {
     norm_norm_rpow_rpow] at h'
   exact (integrableOn_norm_rpow_ball_iff hr).1 h'
 
-/-- On a bounded set `K`, a function dominated almost everywhere on `K` by `C ‖x - y‖ ^ s`, a
-power of the distance to a pole `x`, is `Lʳ` on `K` for every finite exponent `r` with
-`-dim E < s r`. -/
+/-- On a bounded set {lean}`K`, a function dominated almost everywhere on {lean}`K` by
+$`C \|x - y\|^s`, a power of the distance to a pole {lean}`x`, is $`L^r` on {lean}`K` for every
+finite exponent {lean}`r` with $`-\dim E < s r`. -/
 theorem _root_.Bornology.IsBounded.memLp_of_ae_norm_le_mul_norm_sub_rpow {F : Type*}
     [NormedAddCommGroup F] {K : Set E} (hK : Bornology.IsBounded K) {f : E → F} {s C : ℝ}
     {r : ℝ≥0∞} (hr : r ≠ ∞) (hs : -(Module.finrank ℝ E : ℝ) < s * r.toReal) (x : E)
@@ -863,8 +882,8 @@ theorem _root_.Bornology.IsBounded.memLp_of_ae_norm_le_mul_norm_sub_rpow {F : Ty
   simp only [Real.norm_eq_abs, abs_mul, abs_of_nonneg hy, Real.mul_rpow (abs_nonneg C) hy,
     ← Real.rpow_mul (norm_nonneg (x - y))]
 
-/-- On a bounded set, a function dominated by `C ‖x‖ ^ s` is `Lʳ` for every finite exponent `r`
-with `-dim E < s r`. -/
+/-- On a bounded set, a function dominated by $`C \|x\|^s` is $`L^r` for every finite exponent
+{lean}`r` with $`-\dim E < s r`. -/
 theorem _root_.Bornology.IsBounded.memLp_of_norm_le_mul_norm_rpow {F : Type*}
     [NormedAddCommGroup F] {K : Set E} (hK : Bornology.IsBounded K) {f : E → F} {s C : ℝ}
     {r : ℝ≥0∞} (hr : r ≠ ∞) (hs : -(Module.finrank ℝ E : ℝ) < s * r.toReal)
@@ -873,7 +892,7 @@ theorem _root_.Bornology.IsBounded.memLp_of_norm_le_mul_norm_rpow {F : Type*}
   hK.memLp_of_ae_norm_le_mul_norm_sub_rpow hr hs 0 hf <|
     Filter.Eventually.of_forall fun y => by simpa using hle y
 
-/-- On a bounded set, `‖x‖⁻¹` is `Lʳ` for every exponent `r < dim E`. -/
+/-- On a bounded set, $`\|x\|^{-1}` is $`L^r` for every exponent $`r < \dim E`. -/
 theorem _root_.Bornology.IsBounded.memLp_norm_inv_restrict {K : Set E}
     (hK : Bornology.IsBounded K) {r : ℝ≥0∞}
     (hr : r < Module.finrank ℝ E) : MemLp (fun x : E => ‖x‖⁻¹) r (mu.restrict K) := by
@@ -883,8 +902,8 @@ theorem _root_.Bornology.IsBounded.memLp_norm_inv_restrict {K : Set E}
   simpa only [Real.rpow_neg_one] using
     hK.memLp_norm_rpow_restrict (mu := mu) (s := -1) hrtop (by linarith)
 
-/-- On a nontrivial space, `‖x‖⁻¹` is not `Lʳ` on a closed ball of positive radius about the
-origin when `dim E ≤ r`. -/
+/-- On a nontrivial space, $`\|x\|^{-1}` is not $`L^r` on a closed ball of positive radius about the
+origin when $`\dim E \le r`. -/
 theorem not_memLp_norm_inv_closedBall [Nontrivial E] {ε : ℝ} (hε : 0 < ε) {r : ℝ≥0∞}
     (hr : Module.finrank ℝ E ≤ r) :
     ¬ MemLp (fun x : E => ‖x‖⁻¹) r (mu.restrict (closedBall 0 ε)) := by
@@ -897,8 +916,8 @@ theorem not_memLp_norm_inv_closedBall [Nontrivial E] {ε : ℝ} (hε : 0 < ε) {
   exact lt_irrefl _ (((isBounded_closedBall.memLp_norm_rpow_restrict_iff
     (closedBall_mem_nhds 0 hε) (by simp)).1 h2).trans_eq (by simp))
 
-/-- A power singularity `‖x‖ ^ (-b)` with `b q ≥ dim E` is not in `L^q` near the origin: if
-`‖χ‖ = 1` near `0`, the function `‖x‖ ^ (-b) χ(x)` is not in `L^q`. -/
+/-- A power singularity $`\|x\|^{-b}` with $`b q \ge \dim E` is not in $`L^q` near the origin: if
+$`\|\chi\| = 1` near $`0`, the function $`\|x\|^{-b} \chi(x)` is not in $`L^q`. -/
 theorem not_memLp_norm_rpow_neg_smul [Nontrivial E] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {b : ℝ} {q : ℝ≥0∞} (hbq : Module.finrank ℝ E ≤ b * q.toReal) {χ : E → F}
     (hχ : ∀ᶠ x in 𝓝 0, ‖χ x‖ = 1) :
@@ -928,9 +947,10 @@ namespace Complex
 
 open MeasureTheory
 
-/-- For a complex point `e` and an exponent `s > -1`, the kernel `x ↦ |x - e| ^ s` on the real line
-has finite lower integral over every closed interval. For `s ≤ 0` it is at most `|x - Re e| ^ s`,
-whose pole is integrable; for `s ≥ 0` it is bounded on the interval. -/
+/-- For a complex point {lean}`e` and an exponent $`s > -1`, the kernel $`x \mapsto |x - e|^s` on
+the real line has finite lower integral over every closed interval. For $`s \le 0` it is at most
+$`|x - \operatorname{Re} e|^s`, whose pole is integrable; for $`s \ge 0` it is bounded on the
+interval. -/
 theorem setLIntegral_closedBall_enorm_ofReal_sub_rpow_lt_top (e : ℂ) {s : ℝ} (hs : -1 < s)
     (c R : ℝ) : ∫⁻ x in Metric.closedBall c R, ‖(x : ℂ) - e‖ₑ ^ s < ⊤ := by
   rcases lt_or_ge R 0 with hR | hR
@@ -969,7 +989,7 @@ namespace MeasureTheory.Measure
 
 open MeasureTheory Metric
 
-/-- The quadratic radial profile `(1 - ‖x‖²) / 2` integrates over the unit ball to
+/-- The quadratic radial profile $`(1 - \|x\|^2) / 2` integrates over the unit ball to
 the ball measure divided by dimension plus two. -/
 theorem integral_one_sub_norm_sq_div_two_unitBall {A : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
@@ -1006,7 +1026,7 @@ namespace TauCeti
 open MeasureTheory Metric Set
 open scoped ENNReal
 
-/-- A nonzero multiple of an inverse power has a finite positive `Lp` tail precisely when
+/-- A nonzero multiple of an inverse power has a finite positive $`L^p` tail precisely when
 its decay order times the exponent exceeds the real dimension two. -/
 theorem memLp_div_pow_compl_closedBall_iff {a : ℂ} (ha : a ≠ 0) {R : ℝ} (hR : 0 < R)
     (m : ℕ) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_top : p ≠ ∞) :
@@ -1027,7 +1047,7 @@ theorem memLp_div_pow_compl_closedBall_iff {a : ℂ} (ha : a ≠ 0) {R : ℝ} (h
     memLp_norm_rpow_compl_closedBall_iff hR hp0 hp_top, Complex.finrank_real_complex,
     Nat.cast_ofNat, neg_mul, neg_lt_neg_iff]
 
-/-- The translate of `memLp_div_pow_compl_closedBall_iff` to an arbitrary centre `c`. -/
+/-- The translate of {name}`memLp_div_pow_compl_closedBall_iff` to an arbitrary centre {lean}`c`. -/
 theorem memLp_div_sub_pow_compl_closedBall_iff {a : ℂ} (ha : a ≠ 0) (c : ℂ) {R : ℝ}
     (hR : 0 < R) (m : ℕ) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_top : p ≠ ∞) :
     MemLp (fun z : ℂ => a/(z - c)^m) p (volume.restrict (closedBall c R)ᶜ) ↔
@@ -1052,7 +1072,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A power of the distance to a point is not integrable for an additive Haar measure on a
 nontrivial finite-dimensional space, for every real exponent: integrability near the point needs
-`-finrank < p` and integrability away from it needs `p < -finrank`. -/
+$`-\operatorname{finrank} < p` and integrability away from it needs $`p < -\operatorname{finrank}`.
+-/
 theorem not_integrable_norm_sub_rpow [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure]
     (p : ℝ) (b : E) : ¬ Integrable (fun x ↦ ‖x - b‖ ^ p) μ := fun hint ↦ by
   have h0 : Integrable (fun x : E ↦ ‖x‖ ^ p) μ :=
@@ -1072,7 +1093,7 @@ open MeasureTheory
 open scoped ENNReal
 
 /-- On a nontrivial finite-dimensional real normed space with an additive Haar measure, the
-identity map does not belong to global `Lᵖ` for any nonzero exponent `p`. -/
+identity map does not belong to global $`L^p` for any nonzero exponent {lean}`p`. -/
 theorem not_memLp_id {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
     {mu : Measure E} [mu.IsAddHaarMeasure] {p : ℝ≥0∞} (hp : p ≠ 0) :

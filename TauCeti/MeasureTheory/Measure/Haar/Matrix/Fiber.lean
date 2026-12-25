@@ -8,19 +8,24 @@ module
 public import TauCeti.MeasureTheory.Measure.FiberMeasure
 public import TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex
 
+set_option doc.verso true
+
 /-!
 # Fiber measures of orthogonal projections on complex matrices
 
 Fixing the coordinates along one part of an orthonormal basis leaves the other coordinates
 free. Their Lebesgue measure gives a lower bound on the fiber measure. For Gram constraints
-with a hermitian involution `J` and a frame `E`, use `D = J * E` to prescribe the products
-`Eᴴ * J * Y` of the new columns `Y` with the frame.
+with a hermitian involution $`J` and a frame $`E`, use $`D = J \cdot E` to prescribe the products
+$`E^{H} \cdot J \cdot Y` of the new columns $`Y` with the frame.
 
 ## Provenance
 
-Adapted from `New.leFibreMeasure_conjTranspose_mul_mul` in [ShortProof], grh-lean
-(https://github.com/lsernau/grh-lean, commit 72fead1),
-`grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean`. We take the orthonormal columns directly.
+Adapted from the source's lemma on fibre measures of conjugate-transpose products in \[ShortProof\],
+grh-lean (https://github.com/lsernau/grh-lean, commit 72fead1),
+[grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean][GramFibre]. We take the orthonormal columns
+directly.
+
+[GramFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean
 -/
 
 @[expose] public section
@@ -29,8 +34,9 @@ open MeasureTheory Fintype TauCeti
 
 namespace Matrix
 
-/-- For complementary orthonormal frames `D` and `R`, varying the coordinates along `R` with
-Lebesgue measure gives a measure below the fiber measure of `Y ↦ Dᴴ * Y` at `M`. -/
+/-- For complementary orthonormal frames {lean}`D` and {lean}`R`, varying the coordinates along
+{lean}`R` with Lebesgue measure gives a measure below the fiber measure of
+{lean}`fun Y : Matrix ι n ℂ ↦ Dᴴ * Y` at {lean}`M`. -/
 theorem isLeFiberMeasure_conjTranspose_mul {ι a b n : Type*} [Fintype ι] [Fintype a] [Fintype b]
     [Fintype n] [DecidableEq a] [DecidableEq b] {D : Matrix ι a ℂ} {R : Matrix ι b ℂ}
     (hD : Dᴴ * D = 1) (hR : Rᴴ * R = 1) (hDR : Dᴴ * R = 0)

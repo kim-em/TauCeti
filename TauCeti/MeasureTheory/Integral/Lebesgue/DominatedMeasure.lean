@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
+set_option doc.verso true
+
 /-!
 # Small integrals against dominated measures
 
@@ -29,8 +31,8 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {f : X → ℝ≥0∞}
 
 /-- A finite nonnegative integral admits a uniform bound against every dominated measure:
-for each positive error `η`, the integral is at most `C` times the total mass plus `η`.
-Neither finiteness of the reference measure nor measurability of `f` is needed. -/
+for each positive error {lean}`η`, the integral is at most $`C` times the total mass plus {lean}`η`.
+Neither finiteness of the reference measure nor measurability of {lean}`f` is needed. -/
 theorem exists_lintegral_le_mul_measure_add_of_ne_top
     (hf : ∫⁻ x, f x ∂μ ≠ ∞) {η : ℝ≥0∞} (hη : 0 < η) :
     ∃ C : ℝ≥0, ∀ ν ≤ μ, ∫⁻ x, f x ∂ν ≤ C * ν univ + η := by

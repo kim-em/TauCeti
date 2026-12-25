@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Integrals.Osekowski
 public import TauCeti.MeasureTheory.Integral.Prod.Lp
 
+set_option doc.verso true
+
 /-!
 # Fubini for Osękowski's kernels at random radii
 
-The Mellin kernels evaluated at the norms of two `Lᵖ` functions are integrable jointly
+The Mellin kernels evaluated at the norms of two $`L^p` functions are integrable jointly
 in the underlying variable and the positive scale parameter. Their iterated integrals
 therefore equal the integrals of the explicit scalar Mellin formulas. These identities
 allow one to integrate scale-by-scale martingale estimates without assuming second
@@ -23,9 +25,9 @@ is excluded because the Mellin representations are singular there.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 349–353.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {Ω E F : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {f : Ω → E} {g : Ω → F} {p : ℝ}
 
 /-- Below exponent two the weighted radial kernel is integrable jointly in the base
-variable and the positive scale, provided both radii have finite `p`th moments. -/
+variable and the positive scale, provided both radii have finite {lean}`p`th moments. -/
 theorem integrable_osekowski_prod_of_lt_two (hp : 1 < p) (h₂ : p < 2)
     (hf : MemLp f (.ofReal p) μ) (hg : MemLp g (.ofReal p) μ) :
     Integrable (fun z : Ω × ℝ ↦ z.2 ^ (p - 1) *
@@ -54,7 +56,7 @@ theorem integrable_osekowski_prod_of_lt_two (hp : 1 < p) (h₂ : p < 2)
     exact integrableOn_osekowski_lt_two hp h₂ (add_nonneg hx hy)
 
 /-- Above exponent two the weighted radial kernel is integrable jointly in the base
-variable and the positive scale, provided both radii have finite `p`th moments. -/
+variable and the positive scale, provided both radii have finite {lean}`p`th moments. -/
 theorem integrable_osekowski_prod_of_gt_two (hp : 2 < p)
     (hf : MemLp f (.ofReal p) μ) (hg : MemLp g (.ofReal p) μ) :
     Integrable (fun z : Ω × ℝ ↦ z.2 ^ (p - 1) *

@@ -12,34 +12,39 @@ public import Mathlib.MeasureTheory.Measure.Prod
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of a cone
 
-Let `E` be a finite-dimensional real normed space of dimension `m` with an additive Haar measure
-`μ`, and give `ℝ × E` the product of Lebesgue measure and `μ`. The cone with apex `p` over a
-measurable set `S` lying in the affine hyperplane `{a} × E` is the union of the segments from `p`
-to the points of `{a} × S`, Mathlib's `convexJoin ℝ {p} ({a} ×ˢ S)`. Its volume is the height
-`|a - p.1|` of the apex over the hyperplane times the volume of the base, divided by `m + 1`:
+Let $`E` be a finite-dimensional real normed space of dimension $`m` with an additive Haar measure
+$`\mu`, and give $`\mathbb{R} \times E` the product of Lebesgue measure and $`\mu`. The cone with
+apex $`p` over a measurable set $`S` lying in the affine hyperplane $`\{a\} \times E` is the union
+of the segments from $`p` to the points of $`\{a\} \times S`, Mathlib's {name}`convexJoin` over
+$`\mathbb{R}` of $`\{p\}` and $`\{a\} \times S`. Its volume is the height $`|a - p_1|` of the apex
+over the hyperplane times the volume of the base, divided by $`m + 1`:
 
-`vol (convexJoin ℝ {p} ({a} ×ˢ S)) = |a - p.1| μ(S) / (m + 1)`
+$`\operatorname{vol}(\operatorname{convexJoin}(\mathbb{R}, \{p\}, \{a\} \times S)) = |a - p_1| \, \mu(S) / (m + 1)`
 
-(`MeasureTheory.Measure.volume_prod_convexJoin_singleton_singleton_prod`). The base may have
-infinite measure, in which case both sides are infinite unless the apex lies on the hyperplane.
+({forward}`MeasureTheory.Measure.volume_prod_convexJoin_singleton_singleton_prod`). The base may
+have infinite measure, in which case both sides are infinite unless the apex lies on the hyperplane.
 
-The slice of the cone over a coordinate `x` strictly between `p.1` and `a` is the image of `S`
-under the homothety with centre `p.2` and ratio `τ = (x - p.1) / (a - p.1)`, of measure
-`|τ|ᵐ μ(S)`, and integrating `|x - p.1|ᵐ / |a - p.1|ᵐ` over the interval between `p.1` and `a`
-gives the factor `|a - p.1| / (m + 1)`. The slices over `p.1` and `a` themselves, the apex and
-the base, lie over a null set of coordinates.
+The slice of the cone over a coordinate $`x` strictly between $`p_1` and $`a` is the image of $`S`
+under the homothety with centre $`p_2` and ratio $`\tau = (x - p_1) / (a - p_1)`, of measure
+$`|\tau|^m \mu(S)`, and integrating $`|x - p_1|^m / |a - p_1|^m` over the interval between $`p_1`
+and $`a` gives the factor $`|a - p_1| / (m + 1)`. The slices over $`p_1` and $`a` themselves, the
+apex and the base, lie over a null set of coordinates.
 
 This is the volume formula for the pyramids into which a polytope decomposes, one over each facet
 with a common apex inside.
 
 ## Main results
 
-* `MeasureTheory.Measure.volume_prod_convexJoin_singleton_singleton_prod`: the volume of the cone
-  with apex `p` over a measurable set `S` in the hyperplane `{a} × E` is `|a - p.1| μ(S) / (m + 1)`.
+* {forward}`MeasureTheory.Measure.volume_prod_convexJoin_singleton_singleton_prod`: the volume of
+  the cone with apex $`p` over a measurable set $`S` in the hyperplane $`\{a\} \times E` is
+  $`|a - p_1| \, \mu(S) / (m + 1)`.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- On the interval between `p₁` and `a ≠ p₁`, the parameter `(x - p₁) / (a - p₁)` of the
-segment from `p₁` to `a` lies in `[0, 1]`. -/
+/-- On the interval between {lean}`p₁` and $`a \ne p_1`, the parameter $`(x - p_1) / (a - p_1)` of
+the segment from {lean}`p₁` to {lean}`a` lies in $`[0, 1]`. -/
 private theorem div_mem_Icc_of_mem_uIoc {p₁ a x : ℝ} (ha : a ≠ p₁) (hx : x ∈ Ι p₁ a) :
     (x - p₁) / (a - p₁) ∈ Icc (0 : ℝ) 1 := by
   rcases lt_or_gt_of_ne ha with ha | ha
@@ -67,9 +72,9 @@ private theorem div_mem_Icc_of_mem_uIoc {p₁ a x : ℝ} (ha : a ≠ p₁) (hx :
     exact ⟨div_nonneg (by linarith [hx.1]) (by linarith),
       (div_le_one (by linarith)).2 (by linarith [hx.2])⟩
 
-/-- The integral `∫⁻ x in Ι p₁ a, |x - p₁|ᵐ / |a - p₁|ᵐ = |a - p₁| / (m + 1)` of the scale
-factor of the slices of a cone: the integrand is continuous and nonnegative, so the lower
-integral is the Bochner integral, computed by `integral_pow_abs_sub_uIoc`. -/
+/-- The integral $`\int_{\mathrm{I}(p_1, a)} |x - p_1|^m / |a - p_1|^m \, dx = |a - p_1| / (m + 1)`
+of the scale factor of the slices of a cone: the integrand is continuous and nonnegative, so the
+lower integral is the Bochner integral, computed by {name}`integral_pow_abs_sub_uIoc`. -/
 private theorem lintegral_uIoc_abs_sub_pow_div (p₁ a : ℝ) (ha : a ≠ p₁) (m : ℕ) :
     ∫⁻ x in Ι p₁ a, ENNReal.ofReal (|x - p₁| ^ m / |a - p₁| ^ m) =
       ENNReal.ofReal (|a - p₁| / (m + 1)) := by
@@ -81,9 +86,10 @@ private theorem lintegral_uIoc_abs_sub_pow_div (p₁ a : ℝ) (ha : a ≠ p₁) 
   field_simp
   ring
 
-/-- The part of the cone with apex `p` over `{a} × S` lying off the hyperplanes through the apex
-and the base: the points `z` over the interval between `p.1` and `a` such that `z.2` is the image
-under the homothety with centre `p.2` and ratio `τ z.1 = (z.1 - p.1) / (a - p.1)` of a point of `S`.
+/-- The part of the cone with apex {lean}`p` over $`\{a\} \times S` lying off the hyperplanes
+through the apex and the base: the points $`z` over the interval between {lean}`p.1` and {lean}`a`
+such that $`z_2` is the image under the homothety with centre {lean}`p.2` and ratio
+$`\tau(z_1) = (z_1 - p_1) / (a - p_1)` of a point of {lean}`S`.
 -/
 private def coneCore (p : ℝ × E) (a : ℝ) (S : Set E) : Set (ℝ × E) :=
   {z | z.1 ∈ Ι p.1 a ∧ (z.1 - p.1) / (a - p.1) ≠ 0 ∧
@@ -99,8 +105,8 @@ private theorem measurableSet_coneCore (p : ℝ × E) (a : ℝ) {S : Set E} (hS 
         p.2 + ((z.1 - p.1) / (a - p.1))⁻¹ • (z.2 - p.2)) hS
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The cone contains `coneCore` and lies in its union with the hyperplanes through the apex and
-the base. -/
+/-- The cone contains {name}`coneCore` and lies in its union with the hyperplanes through the apex
+and the base. -/
 private theorem coneCore_subset_convexJoin_subset {p : ℝ × E} {a : ℝ} (ha : a ≠ p.1)
     (S : Set E) : coneCore p a S ⊆ convexJoin ℝ {p} ({a} ×ˢ S) ∧
       convexJoin ℝ {p} ({a} ×ˢ S) ⊆ coneCore p a S ∪ ({p.1, a} ×ˢ univ) := by
@@ -136,8 +142,9 @@ private theorem coneCore_subset_convexJoin_subset {p : ℝ × E} {a : ℝ} (ha :
   · simpa only [hτθ, Prod.snd_add, Prod.smul_snd, add_sub_cancel_left, smul_smul,
       inv_mul_cancel₀ hθ0.ne', one_smul, Prod.snd_sub, add_sub_cancel] using hw₂
 
-/-- The slice of `coneCore` over `x ≠ p.1` is the image of `S` under the homothety of ratio
-`(x - p.1) / (a - p.1)` inside the interval between `p.1` and `a`, and empty outside it. -/
+/-- The slice of {name}`coneCore` over $`x \ne p_1` is the image of {lean}`S` under the homothety of
+ratio $`(x - p_1) / (a - p_1)` inside the interval between {lean}`p.1` and {lean}`a`, and empty
+outside it. -/
 private theorem ae_measure_preimage_mk_coneCore {p : ℝ × E} {a : ℝ} (ha : a ≠ p.1) (S : Set E) :
     ∀ᵐ x ∂(volume : Measure ℝ), μ (Prod.mk x ⁻¹' coneCore p a S) =
       (Ι p.1 a).indicator (fun x ↦ ENNReal.ofReal (|x - p.1| ^ finrank ℝ E /
@@ -160,10 +167,11 @@ private theorem ae_measure_preimage_mk_coneCore {p : ℝ × E} {a : ℝ} (ha : a
     convert measure_empty (μ := μ)
     exact eq_empty_of_forall_notMem fun y hy ↦ hxI hy.1
 
-/-- **The volume of a cone.** In `ℝ × E`, with Lebesgue measure on `ℝ` and an additive Haar
-measure `μ` on a space `E` of dimension `m`, the cone with apex `p` over a measurable set `S` in
-the affine hyperplane `{a} × E` has volume `|a - p.1| μ(S) / (m + 1)`: the height of the apex over
-the hyperplane times the volume of the base, divided by `m + 1`. -/
+/-- *The volume of a cone.* In $`\mathbb{R} \times E`, with Lebesgue measure on $`\mathbb{R}` and an
+additive Haar measure {lean}`μ` on a space {lean}`E` of dimension $`m`, the cone with apex {lean}`p`
+over a measurable set {lean}`S` in the affine hyperplane $`\{a\} \times E` has volume
+$`|a - p_1| \, \mu(S) / (m + 1)`: the height of the apex over the hyperplane times the volume of the
+base, divided by $`m + 1`. -/
 theorem volume_prod_convexJoin_singleton_singleton_prod (p : ℝ × E) (a : ℝ) {S : Set E}
     (hS : MeasurableSet S) :
     (volume.prod μ) (convexJoin ℝ {p} ({a} ×ˢ S)) =

@@ -11,43 +11,53 @@ public import TauCeti.Topology.Algebra.RestrictedProduct.Finprod
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini for restricted products of Haar measures
 
-Let `(G i)` be a countable family of second-countable locally compact groups with open subgroups
-`B i` and left Haar measures `μ i` with `μ i (B i) = 1` for all but finitely many `i`, and let
-`restrictedHaar B μ hμB` be the restricted product of the `μ i` on `Πʳ i, [G i, B i]`.
+Let $`(G(i))` be a countable family of second-countable locally compact groups with open subgroups
+$`B(i)` and left Haar measures $`\mu i` with $`\mu(i)(B(i)) = 1` for all but finitely many $`i`, and
+let {name}`TauCeti.restrictedHaar` applied to B, μ and hμB be the restricted product of the $`\mu i`
+on $`\Pi^r i, [G i, B i]`.
 
-For a finite set `T` of indices, `restrictedProductSplit B T`
-(`TauCeti/Topology/Algebra/RestrictedProduct/Away/Split.lean`) splits `Πʳ i, [G i, B i]` as the
-product of the finite product `Π i : T, G i` with the restricted product over the complement of
-`T`. It carries `restrictedHaar B μ hμB` to the product of `Measure.pi fun i : T ↦ μ i` with the
-restricted Haar product over the complement (`measurePreserving_restrictedProductSplit`), so an
-integral over the restricted product is an iterated integral over the two factors
-(`integral_restrictedHaar_eq_integral_integral`). No condition on `T` is needed.
+For a finite set $`T` of indices, $`\operatorname{restrictedProductSplit}(B, T)`
+({module}`TauCeti.Topology.Algebra.RestrictedProduct.Away.Split`) splits $`\Pi^r i, [G i, B i]` as
+the product of the finite product $`\Pi i : T, G i` with the restricted product over the complement
+of $`T`. It carries $`\operatorname{restrictedHaar}(B, \mu, h\mu B)` to the product of
+the product measure $`\prod_{i \in T} \mu(i)` ({name}`MeasureTheory.Measure.pi`) with the
+restricted Haar product over the complement
+({forward (full := TauCeti.measurePreserving_restrictedProductSplit)}`measurePreserving_restrictedProductSplit`),
+so an integral over the restricted product is an iterated integral over the two factors
+({forward (full := TauCeti.integral_restrictedHaar_eq_integral_integral)}`integral_restrictedHaar_eq_integral_integral`).
+No condition on $`T` is needed.
 
-When `f i` is the indicator of `B i` for all but finitely many `i`, the product
-`∏ᶠ i, f i (x i)` has only finitely many factors different from `1` at every point `x`
-(`RestrictedProduct.hasFiniteMulSupport_apply_of_eventually_eq_indicator`, in
-`TauCeti/Topology/Algebra/RestrictedProduct/Finprod.lean`). Splitting off the
-finitely many indices at which `f i` is not the indicator of `B i`, the integral
-of a factorizable function `x ↦ ∏ᶠ i, f i (x i)` is the finitary product `∏ᶠ i, ∫ f i ∂μ i` of
-the local integrals (`integral_restrictedHaar_finprod`), and such a function is integrable when
-every `f i` is (`integrable_restrictedHaar_finprod`).
+When $`f(i)` is the indicator of $`B(i)` for all but finitely many $`i`, the product
+$`\prod^{f}_{i} f(i)(x(i))` has only finitely many factors different from $`1` at every point $`x`
+({name}`RestrictedProduct.hasFiniteMulSupport_apply_of_eventually_eq_indicator`, in
+{module}`TauCeti.Topology.Algebra.RestrictedProduct.Finprod`). Splitting off the finitely many
+indices at which $`f(i)` is not the indicator of $`B(i)`, the integral of a factorizable function
+$`x \mapsto \prod^{f}_{i} f(i)(x(i))` is the finitary product $`\prod^{f}_{i} \int f(i) \, d\mu(i)`
+of the local integrals
+({forward (full := TauCeti.integral_restrictedHaar_finprod)}`integral_restrictedHaar_finprod`), and
+such a function is integrable when every $`f(i)` is
+({forward (full := TauCeti.integrable_restrictedHaar_finprod)}`integrable_restrictedHaar_finprod`).
 
 ## Main definitions and results
 
-* `TauCeti.measurePreserving_restrictedProductSplit`,
-  `TauCeti.integral_restrictedHaar_eq_integral_integral`: Fubini for `restrictedHaar`.
-* `TauCeti.integral_restrictedHaar_finprod`, `TauCeti.integrable_restrictedHaar_finprod`:
-  integrals of factorizable functions.
+* {forward}`TauCeti.measurePreserving_restrictedProductSplit`,
+  {forward}`TauCeti.integral_restrictedHaar_eq_integral_integral`: Fubini for
+  {name}`TauCeti.restrictedHaar`.
+* {forward}`TauCeti.integral_restrictedHaar_finprod`,
+  {forward}`TauCeti.integrable_restrictedHaar_finprod`: integrals of factorizable functions.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), 5–30, §5.5.
-* V. Platonov, A. Rapinchuk, and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. 1,
+* V. Platonov, A. Rapinchuk, and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. 1,
   2nd ed., Cambridge University Press (2023), Lemma 3.63 and pp. 188–189.
 * Z. Rosengarten, *Tamagawa numbers and other invariants of pseudoreductive groups over global
   function fields*, Lemma 3.5.
@@ -69,9 +79,9 @@ variable {ι : Type*} {G : ι → Type*} {K : ι → Type*} [∀ i, Group (G i)]
 
 variable (B : ∀ i, K i) (T : Finset ι)
 
-/-- After splitting at a finite set `T` outside which every `f i` is the indicator of `B i`, the
-function `x ↦ ∏ᶠ i, f i (x i)` is the product of a function of the coordinates in `T` with the
-indicator of the box `Π i ∉ T, B i`. -/
+/-- After splitting at a finite set {lean}`T` outside which every $`f(i)` is the indicator of
+$`B(i)`, the function $`x \mapsto \prod^{f}_{i} f(i)(x(i))` is the product of a function of the
+coordinates in {lean}`T` with the indicator of the box {lean}`Π i ∉ T, B i`. -/
 @[to_additive (dont_translate := M₀)]
 private theorem finprod_restrictedProductSplit_symm {M₀ : Type*} [CommMonoidWithZero M₀]
     {f : ∀ i, G i → M₀}
@@ -118,12 +128,12 @@ section Fubini
 
 variable (T : Finset ι)
 
-/-- **Fubini splitting of `restrictedHaar`.** For every finite set `T` of indices,
-`restrictedProductSplit B T` carries `restrictedHaar B μ hμB` to the product of the finite
-product measure `Measure.pi fun i : T ↦ μ i` with the restricted Haar product over the complement
-of `T`. -/
+/-- *Fubini splitting of {name}`restrictedHaar`.* For every finite set {lean}`T` of indices,
+{lean}`restrictedProductSplit B T` carries {lean}`restrictedHaar B μ hμB` to the product of the
+finite product measure {lean}`Measure.pi fun i : T ↦ μ i` with the restricted Haar product over the
+complement of {lean}`T`. -/
 @[to_additive measurePreserving_addRestrictedProductSplit
-/-- **Fubini splitting of `restrictedAddHaar`.** For every finite set `T` of indices,
+/-- *Fubini splitting of `restrictedAddHaar`.* For every finite set `T` of indices,
 `addRestrictedProductSplit B T` carries `restrictedAddHaar B μ hμB` to the product of the finite
 product measure `Measure.pi fun i : T ↦ μ i` with the restricted additive Haar product over the
 complement of `T`. -/]
@@ -148,8 +158,8 @@ theorem measurePreserving_restrictedProductSplit :
   refine ⟨hΦ, ?_⟩
   rw [← key, map_map hΦ hΨ, MulEquiv.self_comp_symm, Measure.map_id]
 
-/-- `measurePreserving_restrictedProductSplit` for the inverse of the measurable equivalence
-`restrictedProductSplitMeasurableEquiv B T`, the form used to transfer integrals and
+/-- {name}`measurePreserving_restrictedProductSplit` for the inverse of the measurable equivalence
+{lean}`restrictedProductSplitMeasurableEquiv B T`, the form used to transfer integrals and
 integrability. -/
 @[to_additive measurePreserving_addRestrictedProductSplitMeasurableEquiv_symm
 /-- `measurePreserving_addRestrictedProductSplit` for the inverse of the measurable equivalence
@@ -163,13 +173,14 @@ private theorem measurePreserving_restrictedProductSplitMeasurableEquiv_symm :
   rw [← coe_restrictedProductSplitMeasurableEquiv] at h
   exact h.symm
 
-/-- **Fubini's theorem for `restrictedHaar`.** For every finite set `T` of indices, the integral
-of an integrable function over `Πʳ i, [G i, B i]` is the iterated integral over the finite product
-`Π i : T, G i` of the integral over the restricted product over the complement of `T`. -/
-@[to_additive /-- **Fubini's theorem for `restrictedAddHaar`.** For every finite set `T` of
-indices, the integral of an integrable function over `Πʳ i, [G i, B i]` is the iterated integral
-over the finite product `Π i : T, G i` of the integral over the restricted product over the
-complement of `T`. -/]
+/-- *Fubini's theorem for {name}`restrictedHaar`.* For every finite set {lean}`T` of indices, the
+integral of an integrable function over {lean}`Πʳ i, [G i, B i]` is the iterated integral over the
+finite product {lean}`Π i : T, G i` of the integral over the restricted product over the complement
+of {lean}`T`. -/
+@[to_additive /-- *Fubini's theorem for {name}`restrictedAddHaar`.* For every finite set {lean}`T`
+of indices, the integral of an integrable function over {lean}`Πʳ i, [G i, B i]` is the iterated
+integral over the finite product {lean}`Π i : T, G i` of the integral over the restricted product
+over the complement of {lean}`T`. -/]
 theorem integral_restrictedHaar_eq_integral_integral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : Πʳ i, [G i, B i] → E} (hf : Integrable f (restrictedHaar B μ hμB)) :
     ∫ x, f x ∂restrictedHaar B μ hμB =
@@ -191,18 +202,20 @@ omit [Countable ι] [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
   [∀ i, IsTopologicalGroup (G i)] [∀ i, LocallyCompactSpace (G i)]
   [∀ i, SecondCountableTopology (G i)] [∀ i, BorelSpace (G i)] [∀ i, SubgroupClass (K i) (G i)]
   hBopen [∀ i, (μ i).IsHaarMeasure] in
-/-- A finite set of indices outside which `f i` is the indicator of `B i` and `μ i (B i) = 1`. -/
+/-- A finite set of indices outside which $`f(i)` is the indicator of $`B(i)` and
+$`\mu(i)(B(i)) = 1`. -/
 private theorem exists_finset_eq_indicator_and_measure_eq_one {𝕜 : Type*} [One 𝕜] [Zero 𝕜]
     {f : ∀ i, G i → 𝕜} (hfB : ∀ᶠ i in cofinite, f i = (B i : Set (G i)).indicator 1) :
     ∃ T : Finset ι, ∀ i ∉ T, f i = (B i : Set (G i)).indicator 1 ∧ μ i (B i) = 1 :=
   ⟨(mem_cofinite.mp (hfB.and hμB)).toFinset, fun _ hi ↦
     Classical.byContradiction fun hnot ↦ hi ((Set.Finite.mem_toFinset _).mpr hnot)⟩
 
-/-- **Integral of a factorizable function.** Let `f i : G i → 𝕜` be functions with `f i` the
-indicator of `B i` for all but finitely many `i`. The integral of `x ↦ ∏ᶠ i, f i (x i)` over
-`Πʳ i, [G i, B i]` for `restrictedHaar` is the finitary product of the integrals of the `f i`. -/
+/-- *Integral of a factorizable function.* Let $`f i : G i \to \mathbb{k}` be functions with $`f(i)`
+the indicator of $`B(i)` for all but finitely many $`i`. The integral of
+$`x \mapsto \prod^{f}_{i} f(i)(x(i))` over {lean}`Πʳ i, [G i, B i]` for {name}`restrictedHaar` is
+the finitary product of the integrals of the $`f(i)`. -/
 @[to_additive (dont_translate := 𝕜) integral_restrictedAddHaar_finprod
-/-- **Integral of a factorizable function.** Let
+/-- *Integral of a factorizable function.* Let
 `f i : G i → 𝕜` be functions with `f i` the indicator of `B i` for all but finitely many `i`. The
 integral of `x ↦ ∏ᶠ i, f i (x i)` over `Πʳ i, [G i, B i]` for `restrictedAddHaar` is the finitary
 product of the integrals of the `f i`. -/]
@@ -234,8 +247,9 @@ theorem integral_restrictedHaar_finprod {𝕜 : Type*} [RCLike 𝕜] {f : ∀ i,
       ((box fun i : {i // i ∉ T} ↦ (B i.val : Set (G i.val))).indicator 1),
     integral_fintype_prod_eq_prod, hbox, mul_one, hloc]
 
-/-- A factorizable function `x ↦ ∏ᶠ i, f i (x i)`, with `f i` integrable for every `i` and equal to
-the indicator of `B i` for all but finitely many `i`, is integrable for `restrictedHaar`. -/
+/-- A factorizable function $`x \mapsto \prod^{f}_{i} f(i)(x(i))`, with $`f(i)` integrable for every
+$`i` and equal to the indicator of $`B(i)` for all but finitely many $`i`, is integrable for
+{name}`restrictedHaar`. -/
 @[to_additive (dont_translate := 𝕜) integrable_restrictedAddHaar_finprod
 /-- A factorizable function `x ↦ ∏ᶠ i, f i (x i)`, with `f i` integrable for every `i` and
 equal to the indicator of `B i` for all but finitely many `i`, is integrable for

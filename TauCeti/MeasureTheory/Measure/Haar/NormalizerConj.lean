@@ -8,54 +8,61 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar
 public import TauCeti.Topology.Algebra.Group.Conjugacy
 public import TauCeti.Topology.Instances.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugations preserving the Haar measure of a closed subgroup
 
-Let `U` be a closed locally compact subgroup of a topological group `G` and `μ` a regular Haar
-measure on `U`.
-Conjugation `u ↦ t u t⁻¹` by an element `t` of the normaliser of `U` is a continuous automorphism
-of `U` (`Subgroup.normalizerConj`), so it scales `μ` by a positive factor `χ(t)`
-(`MeasureTheory.mulEquivHaarChar`), and `t ↦ χ(t)` is multiplicative on the normaliser
-(`MeasureTheory.Measure.mulEquivHaarChar_normalizerConj_mul`).
+Let $`U` be a closed locally compact subgroup of a topological group $`G` and $`\mu` a regular Haar
+measure on $`U`. Conjugation $`u \mapsto t u t^{-1}` by an element $`t` of the normaliser of $`U` is
+a continuous automorphism of $`U` ({name}`Subgroup.normalizerConj`), so it scales $`\mu` by a
+positive factor $`\chi(t)` ({name}`MeasureTheory.mulEquivHaarChar`), and $`t \mapsto \chi(t)` is
+multiplicative on the normaliser
+({forward}`MeasureTheory.Measure.mulEquivHaarChar_normalizerConj_mul`).
 
-Let `T` be a subgroup of the normaliser and `S ⊆ G` a compact set, and suppose that every `t ∈ T`
-is conjugate, by an element of the normaliser, into `S`. As `χ` takes values in a commutative
-group, `χ(t) = χ(d⁻¹ t d)`, and the factors `χ(s)` for `s ∈ S` are bounded, since conjugation by
-`s ∈ S` maps a compact neighbourhood of `1` in `U` into one fixed compact set. A bounded subgroup
-of the positive reals is trivial, so `χ = 1` on `T`: conjugation by every `t ∈ T` preserves `μ`
-(`MeasureTheory.Measure.measurePreserving_normalizerConj_of_forall_exists_conj_mem`). For
-`T = U` this says that `μ` is right invariant
-(`MeasureTheory.Measure.isMulRightInvariant_of_forall_exists_conj_mem`).
+Let $`T` be a subgroup of the normaliser and $`S \subseteq G` a compact set, and suppose that every
+$`t \in T` is conjugate, by an element of the normaliser, into $`S`. As $`\chi` takes values in a
+commutative group, $`\chi(t) = \chi(d^{-1} t d)`, and the factors $`\chi(s)` for $`s \in S` are
+bounded, since conjugation by $`s \in S` maps a compact neighbourhood of $`1` in $`U` into one fixed
+compact set. A bounded subgroup of the positive reals is trivial, so $`\chi = 1` on $`T`:
+conjugation by every $`t \in T` preserves $`\mu`
+({forward}`MeasureTheory.Measure.measurePreserving_normalizerConj_of_forall_exists_conj_mem`). For
+$`T = U` this says that $`\mu` is right invariant
+({forward}`MeasureTheory.Measure.isMulRightInvariant_of_forall_exists_conj_mem`).
 
 Typical applications are to unipotent groups, which are conjugated into a compact set by
-dilations, and to compact groups normalising `U`.
+dilations, and to compact groups normalising $`U`.
 
 ## Main results
 
-* `MeasureTheory.Measure.measure_preimage_mul_normalizerConj` computes the measure of a
+* {forward}`MeasureTheory.Measure.measure_preimage_mul_normalizerConj` computes the measure of a
   preimage under a conjugation followed by a left translation.
 
-* `MeasureTheory.Measure.mulEquivHaarChar_normalizerConj_mul`: the factor of a conjugation is
-  multiplicative in the conjugating element.
-* `MeasureTheory.Measure.exists_forall_mulEquivHaarChar_normalizerConj_le`: the factors by which
-  conjugations by the elements of a compact set scale Haar measures of `U` are bounded.
-* `MeasureTheory.Measure.measurePreserving_normalizerConj_of_forall_exists_conj_mem`: conjugation
-  by the elements of `T` preserves every regular Haar measure of `U`.
-* `MeasureTheory.Measure.isMulRightInvariant_of_forall_exists_conj_mem`: if every element of `U`
-  is conjugate into a compact set by an element of the normaliser, every regular Haar measure of
-  `U` is right invariant.
+* {forward}`MeasureTheory.Measure.mulEquivHaarChar_normalizerConj_mul`: the factor of a conjugation
+  is multiplicative in the conjugating element.
+* {forward}`MeasureTheory.Measure.exists_forall_mulEquivHaarChar_normalizerConj_le`: the factors by
+  which conjugations by the elements of a compact set scale Haar measures of $`U` are bounded.
+* {forward}`MeasureTheory.Measure.measurePreserving_normalizerConj_of_forall_exists_conj_mem`:
+  conjugation by the elements of $`T` preserves every regular Haar measure of $`U`.
+* {forward}`MeasureTheory.Measure.isMulRightInvariant_of_forall_exists_conj_mem`: if every element
+  of $`U` is conjugate into a compact set by an element of the normaliser, every regular Haar
+  measure of $`U` is right invariant.
 
 ## References
 
 * The argument is adapted from the Lean project grh-lean, in the community repository
   https://github.com/leanprover-community/riemann-hypothesis (Apache 2.0, descended from
-  https://github.com/lsernau/grh-lean) at revision `bc0e48a9c6`, file
-  `src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean`, declarations
-  `New.RealPlace.exists_normalizer_norm_le_and_map_eq` and
-  `New.RealPlace.measurePreserving_conj_bessel`. There it is stated for the Bessel subgroup of a
-  real unitary group, with the norm of matrices bounding the conjugates; here `G`, `U` and `T`
-  are arbitrary and the bound is a compact set.
+  https://github.com/lsernau/grh-lean) at revision [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean][UnipotentHaarMeasure], declarations the
+  source's lemma giving a normalizer element of bounded norm with a prescribed conjugation map and
+  the source's lemma that conjugation preserves the Haar measure of the Bessel subgroup. There it is
+  stated for the Bessel subgroup of a real unitary group, with the norm of matrices bounding the
+  conjugates; here $`G`, $`U` and $`T` are arbitrary and the bound is a compact set.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[UnipotentHaarMeasure]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean
 -/
 
 public section
@@ -82,16 +89,18 @@ theorem measure_preimage_mul_normalizerConj (μ : Measure U) [μ.IsHaarMeasure] 
     (by exact_mod_cast (mulEquivHaarChar_pos (U.normalizerConj g)).ne') ENNReal.coe_ne_top]
 
 omit [IsClosed (U : Set G)] in
-/-- **Conjugation factors are multiplicative.** The factor by which conjugation by `a * b` scales
-Haar measures of `U` is the product of the factors of the conjugations by `a` and by `b`. -/
+/-- *Conjugation factors are multiplicative.* The factor by which conjugation by $`a \cdot b` scales
+Haar measures of {lean}`U` is the product of the factors of the conjugations by {lean}`a` and by
+{lean}`b`. -/
 theorem mulEquivHaarChar_normalizerConj_mul (a b : normalizer (U : Set G)) :
     mulEquivHaarChar (U.normalizerConj (a * b)) =
       mulEquivHaarChar (U.normalizerConj a) * mulEquivHaarChar (U.normalizerConj b) := by
   rw [normalizerConj_mul, mulEquivHaarChar_trans, mul_comm]
 
-/-- **Conjugation factors are bounded on compact sets.** Let `U` be a closed locally compact
-subgroup of a topological group `G` and `S ⊆ G` a compact set. The factors by which conjugations by
-the elements of `S` normalising `U` scale Haar measures of `U` are bounded. -/
+/-- *Conjugation factors are bounded on compact sets.* Let {lean}`U` be a closed locally compact
+subgroup of a topological group {lean}`G` and $`S \subseteq G` a compact set. The factors by which
+conjugations by the elements of {lean}`S` normalising {lean}`U` scale Haar measures of {lean}`U` are
+bounded. -/
 theorem exists_forall_mulEquivHaarChar_normalizerConj_le {S : Set G} (hS : IsCompact S) :
     ∃ M : ℝ≥0, ∀ s : normalizer (U : Set G), (s : G) ∈ S →
       mulEquivHaarChar (U.normalizerConj s) ≤ M := by
@@ -117,10 +126,11 @@ theorem exists_forall_mulEquivHaarChar_normalizerConj_le {S : Set G} (hS : IsCom
     ← ENNReal.coe_mul, ENNReal.coe_le_coe] at h_le
   exact (le_div_iff₀ hμK).2 h_le
 
-/-- **Conjugations that move into a compact set preserve Haar measure.** Let `U` be a closed locally
-compact subgroup of a topological group `G`, `T` a subgroup of `G` normalising `U` and `S ⊆ G` a
-compact set such that every `t ∈ T` has a conjugate `d⁻¹ t d ∈ S` by some `d` normalising `U`. Then
-conjugation by every `t ∈ T` preserves every regular Haar measure `μ` of `U`. -/
+/-- *Conjugations that move into a compact set preserve Haar measure.* Let {lean}`U` be a closed
+locally compact subgroup of a topological group {lean}`G`, {lean}`T` a subgroup of {lean}`G`
+normalising {lean}`U` and $`S \subseteq G` a compact set such that every $`t \in T` has a conjugate
+$`d^{-1} t d \in S` by some $`d` normalising {lean}`U`. Then conjugation by every $`t \in T`
+preserves every regular Haar measure {lean}`μ` of {lean}`U`. -/
 theorem measurePreserving_normalizerConj_of_forall_exists_conj_mem (μ : Measure U)
     [μ.IsHaarMeasure] [μ.Regular] {T : Subgroup G} (hT : T ≤ normalizer (U : Set G)) {S : Set G}
     (hS : IsCompact S) (hTS : ∀ t ∈ T, ∃ d ∈ normalizer (U : Set G), d⁻¹ * t * d ∈ S) {t : G}
@@ -142,10 +152,10 @@ theorem measurePreserving_normalizerConj_of_forall_exists_conj_mem (μ : Measure
   refine ⟨by fun_prop, ?_⟩
   simpa [h_one] using mulEquivHaarChar_smul_map μ (U.normalizerConj ⟨t, hT ht⟩)
 
-/-- **A subgroup conjugated into a compact set is unimodular.** Let `U` be a closed locally compact
-subgroup of a topological group `G` and `S ⊆ G` a compact set such that every `u ∈ U` has a
-conjugate `d⁻¹ u d ∈ S` by some `d` normalising `U`. Then every regular Haar measure of `U` is right
-invariant. -/
+/-- *A subgroup conjugated into a compact set is unimodular.* Let {lean}`U` be a closed locally
+compact subgroup of a topological group {lean}`G` and $`S \subseteq G` a compact set such that every
+$`u \in U` has a conjugate $`d^{-1} u d \in S` by some $`d` normalising {lean}`U`. Then every
+regular Haar measure of {lean}`U` is right invariant. -/
 theorem isMulRightInvariant_of_forall_exists_conj_mem (μ : Measure U) [μ.IsHaarMeasure]
     [μ.Regular] {S : Set G} (hS : IsCompact S)
     (hUS : ∀ u ∈ U, ∃ d ∈ normalizer (U : Set G), d⁻¹ * u * d ∈ S) : μ.IsMulRightInvariant := by

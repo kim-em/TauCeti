@@ -9,21 +9,24 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.BiUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential moments of bounded functions by slabs of the range
 
-Let `f : X → ℝ` satisfy `m ≤ f ≤ M`, and let `δ > 0`. Splitting the range `[m, M]` of `f` into
-finitely many superlevel slabs `{c k ≤ f}` with lower edges `c k = m + k δ` bounds the
-exponential moment `∫⁻ exp (f / e) dν` by a finite sum of `exp ((c k + δ) / e) ν {c k ≤ f}`.
-No measurability of `f` is needed: `ν` of a set is its outer measure. This is the step of the
-upper bound of Varadhan's lemma that reduces an exponential moment to measures of closed sets.
-The slabs form a weighted cover of `X`, so the bound is an instance of
-`TauCeti.setLIntegral_le_tsum_of_ae_exists_mul_measure_le`.
+Let $`f : X \to \mathbb{R}` satisfy $`m \le f \le M`, and let $`\delta > 0`. Splitting the range
+$`[m, M]` of $`f` into finitely many superlevel slabs $`\{c k \le f\}` with lower edges
+$`c k = m + k \delta` bounds the exponential moment $`\int^- \exp(f / e) \, d\nu` by a finite sum of
+$`\exp((c k + \delta) / e) \, \nu\{c k \le f\}`. No measurability of $`f` is needed: $`\nu` of a set
+is its outer measure. This is the step of the upper bound of Varadhan's lemma that reduces an
+exponential moment to measures of closed sets. The slabs form a weighted cover of $`X`, so the bound
+is an instance of {name}`TauCeti.setLIntegral_le_tsum_of_ae_exists_mul_measure_le`.
 
 ## Main results
 
-* `TauCeti.lintegral_ofReal_exp_div_le_sum_slabs`: the slab bound.
+* {forward}`TauCeti.lintegral_ofReal_exp_div_le_sum_slabs`: the slab bound.
 -/
 
 public section
@@ -35,11 +38,12 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- **Slab bound.** Let `m ≤ f ≤ M` and `δ > 0`, and split the range `[m, M]` of `f` into the
-slabs `{c k ≤ f}` with lower edges `c k = m + k δ`, `k < ⌊(M - m) / δ⌋₊ + 1`. Then the
-exponential moment `∫⁻ exp (f / e) dν` is at most the sum over the slabs of
-`exp ((c k + δ) / e) ν {c k ≤ f}`. No measurability is needed: `ν` of a set is its outer
-measure. -/
+/-- *Slab bound.* Let $`m \le f \le M` and $`\delta > 0`, and split the range $`[m, M]` of {lean}`f`
+into the slabs $`\{c k \le f\}` with lower edges $`c k = m + k \delta`,
+$`k < \lfloor(M - m) / \delta\rfloor_+ + 1`. Then the exponential moment
+$`\int^- \exp(f / e) \, d\nu` is at most the sum over the slabs of
+$`\exp((c k + \delta) / e) \, \nu\{c k \le f\}`. No measurability is needed: {lean}`ν` of a set is
+its outer measure. -/
 theorem lintegral_ofReal_exp_div_le_sum_slabs {f : X → ℝ} {m M : ℝ} (hfm : ∀ x, m ≤ f x)
     (hfM : ∀ x, f x ≤ M) {δ : ℝ} (hδ : 0 < δ) (e : ℝ≥0) (ν : Measure X) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (f x / e)) ∂ν ≤

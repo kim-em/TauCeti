@@ -23,10 +23,11 @@ $`(0, \infty)`. Then $`\int_{(0, \infty)} w \varphi \le \int_{(0, \infty)} w \ps
 ({forward}`TauCeti.setLIntegral_Ioi_mul_le_of_antitoneOn`). Neither $`\varphi` nor $`\psi` needs to
 be monotone.
 
-This is how comparisons of integrated decreasing rearrangements `∫₀ᵗ f*` pass to weighted
-integrals of $`f^*`. For instance, the subadditivity `∫₀ᵗ (f + g)* ≤ ∫₀ᵗ f* + ∫₀ᵗ g*` together with
-the antitone weight $`t^{1 / p - 1}`, $`p \ge 1`, gives the triangle inequality for the Lorentz
-gauge $`\|\cdot\|_{p, 1}`.
+This is how comparisons of integrated decreasing rearrangements $`\int_0^t f^*` pass to weighted
+integrals of $`f^*`. For instance, the subadditivity
+$`\int_0^t (f + g)^* \le \int_0^t f^* + \int_0^t g^*` together with the antitone weight
+$`t^{1 / p - 1}`, $`p \ge 1`, gives the triangle inequality for the Lorentz gauge
+$`\|\cdot\|_{p, 1}`.
 
 The proof writes $`w` as the integral of its superlevel sets (the layer-cake formula). Each
 superlevel set of $`w` in $`(0, \infty)` is an initial segment of $`(0, \infty)`, which agrees

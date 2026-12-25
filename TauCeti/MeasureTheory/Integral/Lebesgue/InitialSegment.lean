@@ -7,27 +7,30 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Order.UpperLower.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral comparison on initial segments
 
-Let `μ` be a measure on a linear order, `S` a null-measurable set and `f ≤ w` almost everywhere on
-`S`. Let `R` and `T` be initial segments of `S`, relative to `S`: `R ∩ S` and `T ∩ S` are lower
-sets relative to `S` (`IsRelLowerSet`). If the integral of `f` over `S` is at most the integral
-over `S` of `T.indicator w`, then the integral over `S` of `R.indicator f` is at most the integral
-over `S` of `(R ∩ T).indicator w`.
+Let $`\mu` be a measure on a linear order, $`S` a null-measurable set and $`f \le w` almost
+everywhere on $`S`. Let $`R` and $`T` be initial segments of $`S`, relative to $`S`: $`R \cap S` and
+$`T \cap S` are lower sets relative to $`S` ({name}`IsRelLowerSet`). If the integral of $`f` over
+$`S` is at most the integral over $`S` of $`\mathbf{1}_T \cdot w`, then the integral over $`S` of
+$`\mathbf{1}_R \cdot f` is at most the integral over $`S` of $`\mathbf{1}_{R \cap T} \cdot w`.
 
-`TauCeti.setLIntegral_indicator_le_setLIntegral_indicator_inter` supplies this comparison
-without measurability assumptions on `f`, `w`, `R` or `T`. Applied along each ray, with `S` the
-positive radii and `T` the radii inside a ball, it compares a radial density with the indicator
+{forward}`TauCeti.setLIntegral_indicator_le_setLIntegral_indicator_inter` supplies this comparison
+without measurability assumptions on $`f`, $`w`, $`R` or $`T`. Applied along each ray, with $`S` the
+positive radii and $`T` the radii inside a ball, it compares a radial density with the indicator
 of the ball on sets star-shaped about the origin.
 
 ## References
 
-The comparison argument comes from the proof of Bombieri–Gubler, *Heights in Diophantine
-Geometry* (2006), Lemma C.3.7. It is adapted from the Apache-2.0 formalization of Vaaler's
-theorem in `rwst/Subspace-Theorems` (files `ArithmeticHeights/GaussMeasure.lean` and
-`ArithmeticHeights/SliceBound.lean`), by Ralf Stephan.
+The comparison argument comes from the proof of Bombieri–Gubler, *Heights in Diophantine Geometry*
+(2006), Lemma C.3.7. It is adapted from the Apache-2.0 formalization of Vaaler's theorem in
+[rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) (files
+ArithmeticHeights/GaussMeasure.lean and ArithmeticHeights/SliceBound.lean), by Ralf Stephan.
 -/
 
 public section
@@ -37,12 +40,14 @@ namespace TauCeti
 open MeasureTheory Set
 open scoped ENNReal
 
-/-- Let `R` and `T` be initial segments of a null-measurable set `S` in a linear order, relative
-to `S`: `R ∩ S` and `T ∩ S` are lower sets relative to `S`, so whenever `y ≤ x` are points of `S`
-and `x` lies in the segment, so does `y`. Let `f ≤ w` almost everywhere on `S`. If the integral
-of `f` over `S` is at most the integral over `S` of `T.indicator w`, then the integral over `S` of
-`R.indicator f` is at most the integral over `S` of `(R ∩ T).indicator w`. The measure is
-arbitrary, and no measurability assumptions on `f`, `w`, `R` or `T` are needed. -/
+/-- Let {lean}`R` and {lean}`T` be initial segments of a null-measurable set {lean}`S` in a linear
+order, relative to {lean}`S`: $`R \cap S` and $`T \cap S` are lower sets relative to {lean}`S`, so
+whenever $`y \le x` are points of {lean}`S` and $`x` lies in the segment, so does $`y`. Let
+$`f \le w` almost everywhere on {lean}`S`. If the integral of {lean}`f` over {lean}`S` is at most
+the integral over {lean}`S` of {lean}`T.indicator w`, then the integral over {lean}`S` of
+{lean}`R.indicator f` is at most the integral over {lean}`S` of {lean}`(R ∩ T).indicator w`. The
+measure is arbitrary, and no measurability assumptions on {lean}`f`, {lean}`w`, {lean}`R` or
+{lean}`T` are needed. -/
 theorem setLIntegral_indicator_le_setLIntegral_indicator_inter
     {α : Type*} [LinearOrder α] [MeasurableSpace α] {μ : Measure α} {S R T : Set α}
     {f w : α → ℝ≥0∞} (hS : NullMeasurableSet S μ) (hf : ∀ᵐ x ∂μ.restrict S, f x ≤ w x)

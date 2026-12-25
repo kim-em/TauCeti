@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import TauCeti.Probability.Kernel.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating against measurable families of measures
@@ -23,19 +26,20 @@ exceptional slices may have infinite mass. In particular, no uniform mass bound 
 of the total mass is required. These results apply to spatial integrals of measure-valued curves
 without requiring a continuity equation.
 
-For parameter-independent integrands `g : β → ℝ≥0∞` or `g : β → F`, neither Giry measurability of
-`κ` nor almost-everywhere finiteness of `κ y` is required: if `y ↦ κ y t` is `ν`-almost everywhere
-measurable on every measurable set `t`, then `y ↦ ∫⁻ x, g x ∂κ y` is `ν`-almost everywhere
-measurable and `y ↦ ∫ x, g x ∂κ y` is `ν`-almost everywhere strongly measurable.
+For parameter-independent integrands $`g : \beta \to \mathbb{R}\ge0\infty` or $`g : \beta \to F`,
+neither Giry measurability of $`\kappa` nor almost-everywhere finiteness of $`\kappa y` is required:
+if $`y \mapsto \kappa y t` is $`\nu`-almost everywhere measurable on every measurable set $`t`, then
+$`y \mapsto \int^{-} g(x) \, \partial \kappa y` is $`\nu`-almost everywhere measurable and
+$`y \mapsto \int g(x) \, \partial \kappa y` is $`\nu`-almost everywhere strongly measurable.
 
 ## Main results
 
-* `Measurable.aemeasurable_lintegral_measure`: measurability of nonnegative integrals against a
-  measurable family with almost everywhere finite slices.
-* `MeasureTheory.StronglyMeasurable.aestronglyMeasurable_integral_measure`: strong measurability
-  of Bochner integrals against such a family.
-* `Measurable.aemeasurable_lintegral_of_aemeasurable_measure`,
-  `MeasureTheory.StronglyMeasurable.aestronglyMeasurable_integral_of_aemeasurable_measure`:
+* {forward}`Measurable.aemeasurable_lintegral_measure`: measurability of nonnegative integrals
+  against a measurable family with almost everywhere finite slices.
+* {forward}`MeasureTheory.StronglyMeasurable.aestronglyMeasurable_integral_measure`: strong
+  measurability of Bochner integrals against such a family.
+* {forward}`Measurable.aemeasurable_lintegral_of_aemeasurable_measure`,
+  {forward}`MeasureTheory.StronglyMeasurable.aestronglyMeasurable_integral_of_aemeasurable_measure`:
   almost-everywhere (strong) measurability of integrals of fixed integrands against families of
   measures with almost-everywhere measurable set evaluations, without finiteness or σ-finiteness
   hypotheses.
@@ -78,8 +82,9 @@ theorem MeasureTheory.StronglyMeasurable.aestronglyMeasurable_integral_measure
   simpa only [Pi.smul_apply', Kernel.coe_mk] using
     ((Kernel.mk μ hμ).integral_eq_smul_normalize ha (f a)).symm
 
-/-- Borel-measurable nonnegative integrands have `ν`-almost everywhere measurable integrals
-against any family of measures `κ` with `ν`-almost everywhere measurable values on Borel sets. -/
+/-- Borel-measurable nonnegative integrands have {lean}`ν`-almost everywhere measurable integrals
+against any family of measures {lean}`κ` with {lean}`ν`-almost everywhere measurable values on Borel
+sets. -/
 theorem Measurable.aemeasurable_lintegral_of_aemeasurable_measure {α β : Type*} [MeasurableSpace α]
     [MeasurableSpace β] {κ : α → Measure β} {ν : Measure α} {g : β → ℝ≥0∞} (hg : Measurable g)
     (hκ : ∀ t, MeasurableSet t → AEMeasurable (fun y ↦ κ y t) ν) :
@@ -97,11 +102,13 @@ theorem Measurable.aemeasurable_lintegral_of_aemeasurable_measure {α β : Type*
     simp_rw [heq]
     exact AEMeasurable.iSup ih
 
-/-- Adapting `MeasureTheory.StronglyMeasurable.integral_kernel` in
-`Mathlib.Probability.Kernel.MeasurableIntegral` from measurable kernels to families of measures
-with `ν`-almost everywhere measurable evaluations on Borel sets: if `g : β → F` is strongly
-measurable, then `y ↦ ∫ x, g x ∂κ y` is `ν`-almost everywhere strongly measurable. Neither
-completeness of `F` nor σ-finiteness of `κ y` is assumed. -/
+/-- Adapting {name}`MeasureTheory.StronglyMeasurable.integral_kernel` in
+{module}`Mathlib.Probability.Kernel.MeasurableIntegral` from measurable kernels to families of
+measures with {lean}`ν`-almost everywhere measurable evaluations on Borel sets: if
+$`g : \beta \to F` is strongly measurable, then $`y \mapsto \int g(x) \, \partial \kappa y` is
+{lean}`ν`-almost everywhere strongly measurable. Neither completeness of {lean}`F` nor σ-finiteness
+of $`\kappa y` is assumed.
+-/
 theorem MeasureTheory.StronglyMeasurable.aestronglyMeasurable_integral_of_aemeasurable_measure
     {α β F : Type*} [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {κ : α → Measure β} {ν : Measure α} {g : β → F} (hg : StronglyMeasurable g)

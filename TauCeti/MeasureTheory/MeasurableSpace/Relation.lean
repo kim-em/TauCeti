@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Data.List.Chain
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of reachability in a family of relations
 
-Let `R : α → V → V → Prop` be a family of relations on `V`, parametrised by a measurable space
-`α`, such that each instance `{x | R x a b}` is measurable. Being a chain along a fixed finite
-list is then measurable, and, when `V` is countable, so is reachability along `R x`: it is a
-countable union over the finite paths.
+Let $`R : \alpha \to V \to V \to \mathrm{Prop}` be a family of relations on $`V`, parametrised by a
+measurable space $`\alpha`, such that each instance $`\{x \mid R(x, a, b)\}` is measurable. Being a
+chain along a fixed finite list is then measurable, and, when $`V` is countable, so is reachability
+along $`R(x)`: it is a countable union over the finite paths.
 
 ## Main results
 
-* `TauCeti.measurableSet_setOf_isChain`: being a chain along a fixed list is measurable.
-* `TauCeti.measurableSet_setOf_reflTransGen`: reachability along a measurable family of relations
-  on a countable type is measurable.
+* {forward}`TauCeti.measurableSet_setOf_isChain`: being a chain along a fixed list is measurable.
+* {forward}`TauCeti.measurableSet_setOf_reflTransGen`: reachability along a measurable family of
+  relations on a countable type is measurable.
 -/
 
 public section
@@ -40,7 +43,7 @@ theorem measurableSet_setOf_isChain (hR : ∀ a b, MeasurableSet {x | R x a b}) 
     simp only [List.isChain_cons_cons, ofPred_and]
     exact (hR a b).inter (measurableSet_setOf_isChain hR (b :: l))
 
-/-- **Reachability is measurable.** For a family of relations on a countable type, each of whose
+/-- *Reachability is measurable.* For a family of relations on a countable type, each of whose
 instances is a measurable condition, reachability along the relation is measurable: it is a
 countable union over the finite paths. -/
 theorem measurableSet_setOf_reflTransGen [Countable V] (hR : ∀ a b, MeasurableSet {x | R x a b})

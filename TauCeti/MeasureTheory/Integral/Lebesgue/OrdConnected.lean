@@ -8,25 +8,30 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integrals over intervals of the real line
 
-The Lebesgue integral over an interval `J ⊆ ℝ`, that is, an order-connected set, is the supremum
-of the integrals over the closed subintervals of `J`: `J` is the directed union of the countably
-many closed intervals whose endpoints lie in `J` and are rational or endpoints of `J`. In
-particular, a common bound for the integrals over the closed subintervals bounds the integral over
-`J`, for any measure and without any measurability assumption on `J` or on the integrand.
+The Lebesgue integral over an interval $`J \subseteq \mathbb{R}`, that is, an order-connected set,
+is the supremum of the integrals over the closed subintervals of $`J`: $`J` is the directed union of
+the countably many closed intervals whose endpoints lie in $`J` and are rational or endpoints of
+$`J`. In particular, a common bound for the integrals over the closed subintervals bounds the
+integral over $`J`, for any measure and without any measurability assumption on $`J` or on the
+integrand.
 
 The integrals over two adjacent closed intervals add up to the integral over their union if the
 common endpoint is not an atom.
 
 ## Main statements
 
-* `Set.OrdConnected.setLIntegral_le`: `∫_J h ≤ c` when `∫_{[s, t]} h ≤ c` for all
-  `s ≤ t` in `J`.
-* `TauCeti.setLIntegral_Icc_add_setLIntegral_Icc`: `∫_{[a, b]} g + ∫_{[b, c]} g = ∫_{[a, c]} g`
-  for `a ≤ b ≤ c` in a linear order, if `μ {b} = 0`.
+* {forward}`Set.OrdConnected.setLIntegral_le`: $`\int_J h \le c` when $`\int_{[s, t]} h \le c` for
+  all $`s \le t` in $`J`.
+* {forward}`TauCeti.setLIntegral_Icc_add_setLIntegral_Icc`:
+  $`\int_{[a, b]} g + \int_{[b, c]} g = \int_{[a, c]} g` for $`a \le b \le c` in a linear order, if
+  {lean}`∀ (α : Type) [MeasurableSpace α] (μ : MeasureTheory.Measure α) (b : α), μ {b} = 0`.
 -/
 
 public section
@@ -37,8 +42,8 @@ open scoped ENNReal
 
 namespace Set.OrdConnected
 
-/-- The integral of `h` over an interval `J ⊆ ℝ` is at most any common bound for its integrals over
-the closed subintervals of `J`. -/
+/-- The integral of {lean}`h` over an interval $`J \subseteq \mathbb{R}` is at most any common bound
+for its integrals over the closed subintervals of {lean}`J`. -/
 theorem setLIntegral_le {μ : Measure ℝ} {h : ℝ → ℝ≥0∞} {J : Set ℝ}
     (hJ : J.OrdConnected) {c : ℝ≥0∞}
     (hc : ∀ s ∈ J, ∀ t ∈ J, s ≤ t → ∫⁻ x in Icc s t, h x ∂μ ≤ c) :
@@ -93,8 +98,8 @@ end Set.OrdConnected
 
 namespace TauCeti
 
-/-- Lower integrals over adjacent closed intervals `[a, b]` and `[b, c]` add up, if the common
-endpoint `b` is not an atom of `μ`. -/
+/-- Lower integrals over adjacent closed intervals $`[a, b]` and $`[b, c]` add up, if the common
+endpoint {lean}`b` is not an atom of {lean}`μ`. -/
 theorem setLIntegral_Icc_add_setLIntegral_Icc {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [ClosedIicTopology α] [MeasurableSpace α] [OpensMeasurableSpace α] {μ : Measure α}
     {g : α → ℝ≥0∞} {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) (hb : μ {b} = 0) :

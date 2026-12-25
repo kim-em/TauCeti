@@ -10,53 +10,57 @@ public import TauCeti.Probability.Quantile
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Pushforward
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Rearrangement
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance to a measure
 
-For a measure `μ` on a pseudometric space, the *mass radius* `μ.massRadius x u` is the infimum
-of the radii `r ≥ 0` of closed balls about `x` of mass at least `u`, in `[0, ∞]`, and `∞` if
-there is none. The *distance to the measure* at mass `m` is the root mean square of the mass
-radii over the levels `u ∈ (0, m]`,
-`μ.dtm m x = (m⁻¹ ∫₀^m (μ.massRadius x u) ^ 2 du) ^ (1 / 2)`.
+For a measure $`\mu` on a pseudometric space, the _mass radius_
+$`\operatorname{massRadius}(\mu, x, u)` is the infimum of the radii $`r \ge 0` of closed balls about
+$`x` of mass at least $`u`, in $`[0, \infty]`, and $`\infty` if there is none. The _distance to the
+measure_ at mass $`m` is the root mean square of the mass radii over the levels $`u \in (0, m]`,
+$`\operatorname{dtm}(\mu, m, x) = \left(m^{-1} \int_0^m \operatorname{massRadius}(\mu, x, u)^2 \, du\right)^{1/2}`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.massRadius`: the mass radius.
-* `MeasureTheory.Measure.dtm`: the distance to a measure.
+* {forward}`MeasureTheory.Measure.massRadius`: the mass radius.
+* {forward}`MeasureTheory.Measure.dtm`: the distance to a measure.
 
 ## Main results
 
-* `MeasureTheory.Measure.massRadius_ofReal_eq_ofReal_quantile`: for a probability measure and a
-  level `u < 1`, the mass radius at `x` is the quantile at `u` of the law of `y ↦ d(x, y)`.
-* `MeasureTheory.Measure.dtm_eq_eLpNorm`: the distance to a measure is an `L²` norm of the mass
-  radius for the normalized Lebesgue measure on `(0, m]`.
-* `MeasureTheory.Measure.dtm_le_add_edist`: the distance to a measure is `1`-Lipschitz, for every
-  measure and every mass.
-* `MeasureTheory.Measure.dtm_le_add_wassersteinEDist`: stability in the quadratic Wasserstein
-  distance, `d_{μ,m}(x) ≤ d_{ν,m}(x) + m^{-1/2} W₂(μ, ν)` for a finite measure `μ` and every
-  measure `ν`, with no moment hypothesis.
+* {forward}`MeasureTheory.Measure.massRadius_ofReal_eq_ofReal_quantile`: for a probability measure
+  and a level $`u < 1`, the mass radius at $`x` is the quantile at $`u` of the law of
+  $`y \mapsto d(x, y)`.
+* {forward}`MeasureTheory.Measure.dtm_eq_eLpNorm`: the distance to a measure is an $`L^2` norm of
+  the mass radius for the normalized Lebesgue measure on $`(0, m]`.
+* {forward}`MeasureTheory.Measure.dtm_le_add_edist`: the distance to a measure is $`1`-Lipschitz,
+  for every measure and every mass.
+* {forward}`MeasureTheory.Measure.dtm_le_add_wassersteinEDist`: stability in the quadratic
+  Wasserstein distance, $`d_{\mu,m}(x) \le d_{\nu,m}(x) + m^{-1/2} W_2(\mu, \nu)` for a finite
+  measure $`\mu` and every measure $`\nu`, with no moment hypothesis.
 
 ## Implementation notes
 
-For a probability measure the mass radius is a quantile function, so the distance to the measure
-is an `L²(0, m)` norm of a quantile function. Stability then follows from Minkowski's inequality,
-the one-dimensional quantile formula for `W₂` (`TauCeti.wassersteinEDist_eq_eLpNorm_quantile_sub`)
-and the contraction of `W₂` under the `1`-Lipschitz map `y ↦ d(x, y)`
-(`TauCeti.wassersteinEDist_map_le_mul`). A finite measure of positive mass `c` reduces to this
-case by scaling (`MeasureTheory.Measure.dtm_smul`, `TauCeti.wassersteinEDist_smul`). The
-definitions and the stability proof are adapted from `CKSD/Geometry/Basic.lean` (`massRadius`,
-`distanceToMeasure`) and
-`CKSD/Geometry/Persistence/CechRips.lean` (`massRadius_eq_quantile_map_dist`,
-`abs_distanceToMeasure_sub_le_wasserstein`) of lean-CKSD,
-<https://github.com/bjbraams/lean-CKSD>, where they are real-valued and assume finite second
-moments on a Euclidean space.
+For a probability measure the mass radius is a quantile function, so the distance to the measure is
+an $`L^2(0, m)` norm of a quantile function. Stability then follows from Minkowski's inequality, the
+one-dimensional quantile formula for $`W_2`
+({name}`TauCeti.wassersteinEDist_eq_eLpNorm_quantile_sub`) and the contraction of $`W_2` under the
+$`1`-Lipschitz map $`y \mapsto d(x, y)` ({name}`TauCeti.wassersteinEDist_map_le_mul`). A finite
+measure of positive mass $`c` reduces to this case by scaling
+({forward}`MeasureTheory.Measure.dtm_smul`, {name}`TauCeti.wassersteinEDist_smul`). The definitions
+and the stability proof are adapted from CKSD/Geometry/Basic.lean
+({forward (full := MeasureTheory.Measure.massRadius)}`massRadius`, the source's distance to the
+measure) and CKSD/Geometry/Persistence/CechRips.lean (the source's Wasserstein stability lemma
+for the distance to the measure) of lean-CKSD, {url}`https://github.com/bjbraams/lean-CKSD`, where
+they are real-valued and assume finite second moments on a Euclidean space.
 
 ## References
 
-* S. Y. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS 2015,
+* S. Y. Oudot, _Persistence Theory: From Quiver Representations to Data Analysis_, AMS 2015,
   Chapter 5, §6, p. 110.
-* F. Chazal, D. Cohen-Steiner and Q. Mérigot, *Geometric inference for probability measures*,
+* F. Chazal, D. Cohen-Steiner and Q. Mérigot, _Geometric inference for probability measures_,
   Found. Comput. Math. 11 (2011), 733–751.
 -/
 
@@ -71,14 +75,15 @@ namespace MeasureTheory.Measure
 
 variable {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E]
 
-/-- The **mass radius** of `μ` at `x` and level `u`: the infimum of the radii `r ≥ 0` of closed
-balls about `x` of mass at least `u`, in `[0, ∞]`, and `∞` if no such closed ball exists. -/
+/-- The *mass radius* of {lean}`μ` at {lean}`x` and level {lean}`u`: the infimum of the radii
+$`r \ge 0` of closed balls about {lean}`x` of mass at least {lean}`u`, in $`[0, \infty]`, and
+$`\infty` if no such closed ball exists. -/
 def massRadius (μ : Measure E) (x : E) (u : ℝ≥0∞) : ℝ≥0∞ :=
   ⨅ (r : ℝ≥0) (_ : u ≤ μ (closedBall x r)), (r : ℝ≥0∞)
 
-/-- The **distance to a measure** `μ` at mass `m`: the root mean square of the mass radii of `μ`
-at `x` over the levels `u ∈ (0, m]`. For `m ≤ 0` it takes the junk value `0`
-(`MeasureTheory.Measure.dtm_of_nonpos`). -/
+/-- The *distance to a measure* {lean}`μ` at mass {lean}`m`: the root mean square of the mass radii
+of {lean}`μ` at {lean}`x` over the levels $`u \in (0, m]`. For $`m \le 0` it takes the junk value
+$`0` ({forward}`MeasureTheory.Measure.dtm_of_nonpos`). -/
 def dtm (μ : Measure E) (m : ℝ) (x : E) : ℝ≥0∞ :=
   ((ENNReal.ofReal m)⁻¹ * ∫⁻ u in Ioc (0 : ℝ) m, massRadius μ x (ENNReal.ofReal u) ^ 2)
     ^ (1 / 2 : ℝ)
@@ -94,12 +99,13 @@ theorem dtm_def (μ : Measure E) (m : ℝ) (x : E) :
     dtm μ m x = ((ENNReal.ofReal m)⁻¹ *
       ∫⁻ u in Ioc (0 : ℝ) m, massRadius μ x (ENNReal.ofReal u) ^ 2) ^ (1 / 2 : ℝ) := (rfl)
 
-/-- The mass radius is at most the radius of every closed ball about `x` of mass at least `u`. -/
+/-- The mass radius is at most the radius of every closed ball about {lean}`x` of mass at least
+{lean}`u`. -/
 theorem massRadius_le {r : ℝ≥0} (h : u ≤ μ (closedBall x r)) : massRadius μ x u ≤ r :=
   iInf₂_le r h
 
-/-- For a finite measure with measurable open sets, the mass radius is at most `r` exactly
-when the closed ball of radius `r` has mass at least the level. -/
+/-- For a finite measure with measurable open sets, the mass radius is at most {lean}`r` exactly
+when the closed ball of radius {lean}`r` has mass at least the level. -/
 @[simp]
 theorem massRadius_le_iff [OpensMeasurableSpace E] [IsFiniteMeasure μ] {r : ℝ≥0} :
     massRadius μ x u ≤ r ↔ u ≤ μ (closedBall x r) := by
@@ -120,12 +126,12 @@ theorem massRadius_le_iff [OpensMeasurableSpace E] [IsFiniteMeasure μ] {r : ℝ
   exact ht.trans (measure_mono (closedBall_subset_closedBall (by exact_mod_cast hts.le)))
 
 /-- A lower bound for the mass radius is a lower bound for the radius of every closed ball about
-`x` of mass at least `u`. -/
+{lean}`x` of mass at least {lean}`u`. -/
 theorem le_massRadius_iff {a : ℝ≥0∞} :
     a ≤ massRadius μ x u ↔ ∀ r : ℝ≥0, u ≤ μ (closedBall x r) → a ≤ r :=
   le_iInf₂_iff
 
-/-- At level `0` the mass radius is `0`. -/
+/-- At level $`0` the mass radius is $`0`. -/
 @[simp]
 theorem massRadius_zero_right : massRadius μ x 0 = 0 :=
   nonpos_iff_eq_zero.1 <| (massRadius_le (r := 0) zero_le).trans_eq ENNReal.coe_zero
@@ -145,16 +151,16 @@ theorem measurable_massRadius_ofReal (μ : Measure E) (x : E) :
     Measurable fun u : ℝ ↦ massRadius μ x (ENNReal.ofReal u) :=
   (measurable_massRadius μ x).comp ENNReal.measurable_ofReal
 
-/-- Above the total mass the mass radius is `∞`. -/
+/-- Above the total mass the mass radius is $`\infty`. -/
 theorem massRadius_eq_top (h : μ univ < u) : massRadius μ x u = ∞ :=
   iInf₂_eq_top.2 fun _ hr ↦ absurd (hr.trans (measure_mono (subset_univ _))) (not_le.2 h)
 
-/-- Scaling the measure by a nonzero finite factor `c` divides the level by `c`. -/
+/-- Scaling the measure by a nonzero finite factor {lean}`c` divides the level by {lean}`c`. -/
 theorem massRadius_smul {c : ℝ≥0∞} (hc₀ : c ≠ 0) (hc : c ≠ ∞) (μ : Measure E) (x : E)
     (u : ℝ≥0∞) : massRadius (c • μ) x u = massRadius μ x (u / c) := by
   simp only [massRadius_def, smul_apply, smul_eq_mul, ENNReal.div_le_iff' hc₀ hc]
 
-/-- **The mass radius is `1`-Lipschitz in the centre.** -/
+/-- *The mass radius is $`1`-Lipschitz in the centre.* -/
 theorem massRadius_le_add_edist (μ : Measure E) (x y : E) (u : ℝ≥0∞) :
     massRadius μ x u ≤ massRadius μ y u + edist x y := by
   refine tsub_le_iff_right.1 (le_iInf₂ fun r hr ↦ tsub_le_iff_right.2 ?_)
@@ -165,8 +171,9 @@ theorem massRadius_le_add_edist (μ : Measure E) (x y : E) (u : ℝ≥0∞) :
   calc massRadius μ x u ≤ ↑(r + nnDist x y) := massRadius_le (hr.trans (measure_mono hsub))
     _ = r + edist x y := by rw [ENNReal.coe_add, eDist_nnDist]
 
-/-- For a probability measure and a level `u < 1`, the mass radius at `x` is the quantile at level
-`u` of the law of the distance `y ↦ d(x, y)`. At levels `u ≤ 0` both sides are `0`. -/
+/-- For a probability measure and a level $`u < 1`, the mass radius at {lean}`x` is the quantile at
+level {lean}`u` of the law of the distance $`y \mapsto d(x, y)`. At levels $`u \le 0` both sides are
+$`0`. -/
 theorem massRadius_ofReal_eq_ofReal_quantile [OpensMeasurableSpace E] [IsProbabilityMeasure μ]
     (x : E) {u : ℝ} (hu1 : u < 1) :
     massRadius μ x (ENNReal.ofReal u) = ENNReal.ofReal ((μ.map (dist x)).quantile u) := by
@@ -185,14 +192,14 @@ theorem massRadius_ofReal_eq_ofReal_quantile [OpensMeasurableSpace E] [IsProbabi
   exact le_massRadius_iff.2 fun r hr ↦
     ENNReal.ofReal_le_of_le_toReal (by simpa using (key r).1 hr)
 
-/-- The distance to a measure at a nonpositive mass takes the junk value `0`. -/
+/-- The distance to a measure at a nonpositive mass takes the junk value $`0`. -/
 @[simp]
 theorem dtm_of_nonpos (μ : Measure E) (x : E) (hm : m ≤ 0) : dtm μ m x = 0 := by
   simp [dtm_def, Ioc_eq_empty (not_lt.2 hm)]
 
-/-- **The distance to a measure as an `L²` norm.** The distance to `μ` at mass `m` is the `L²`
-norm of the mass radius `u ↦ μ.massRadius x u` for the Lebesgue measure on `(0, m]` normalized by
-`m⁻¹`. -/
+/-- *The distance to a measure as an $`L^2` norm.* The distance to {lean}`μ` at mass {lean}`m` is
+the $`L^2` norm of the mass radius {lean}`fun u ↦ μ.massRadius x u` for the Lebesgue measure on
+$`(0, m]` normalized by $`m^{-1}`. -/
 theorem dtm_eq_eLpNorm (μ : Measure E) (m : ℝ) (x : E) :
     dtm μ m x = eLpNorm (fun u : ℝ ↦ massRadius μ x (ENNReal.ofReal u)) 2
       ((ENNReal.ofReal m)⁻¹ • volume.restrict (Ioc (0 : ℝ) m)) := by
@@ -201,7 +208,8 @@ theorem dtm_eq_eLpNorm (μ : Measure E) (m : ℝ) (x : E) :
     lintegral_smul_measure]
   simp only [eNorm_eq_self, ENNReal.toReal_ofNat, ENNReal.rpow_two, smul_eq_mul]
 
-/-- If the mass `m` exceeds the total mass of `μ`, the distance to `μ` at mass `m` is `∞`. -/
+/-- If the mass {lean}`m` exceeds the total mass of {lean}`μ`, the distance to {lean}`μ` at mass
+{lean}`m` is $`\infty`. -/
 theorem dtm_eq_top (μ : Measure E) (x : E) (h : μ univ < ENNReal.ofReal m) : dtm μ m x = ∞ := by
   have hμ : μ univ ≠ ∞ := (h.trans ENNReal.ofReal_lt_top).ne
   have hm : 0 < m := ENNReal.ofReal_pos.1 (zero_le.trans_lt h)
@@ -219,7 +227,7 @@ theorem dtm_eq_top (μ : Measure E) (x : E) (h : μ univ < ENNReal.ofReal m) : d
   rw [dtm_def, hint, ENNReal.mul_top (ENNReal.inv_ne_zero.2 ENNReal.ofReal_ne_top),
     ENNReal.top_rpow_of_pos (by norm_num)]
 
-/-- Scaling the measure by a nonzero finite factor `c` divides the mass by `c`. -/
+/-- Scaling the measure by a nonzero finite factor {lean}`c` divides the mass by {lean}`c`. -/
 theorem dtm_smul {c : ℝ≥0∞} (hc₀ : c ≠ 0) (hc : c ≠ ∞) (μ : Measure E) (m : ℝ) (x : E) :
     dtm (c • μ) m x = dtm μ (m / c.toReal) x := by
   set M := c.toReal
@@ -244,7 +252,7 @@ theorem dtm_smul {c : ℝ≥0∞} (hc₀ : c ≠ 0) (hc : c ≠ ∞) (μ : Measu
     ENNReal.mul_inv (Or.inl (ENNReal.ofReal_pos.2 hm).ne')
       (Or.inl ENNReal.ofReal_ne_top), inv_inv]
 
-/-- **The distance to a measure is `1`-Lipschitz**, for every measure and every mass. -/
+/-- *The distance to a measure is $`1`-Lipschitz*, for every measure and every mass. -/
 theorem dtm_le_add_edist (μ : Measure E) (m : ℝ) (x y : E) :
     dtm μ m x ≤ dtm μ m y + edist x y := by
   rcases le_or_gt m 0 with hm | hm
@@ -261,9 +269,10 @@ theorem dtm_le_add_edist (μ : Measure E) (m : ℝ) (x y : E) :
           eLpNorm (fun _ : ℝ ↦ edist x y) 2 ρ := eLpNorm_add_le one_le_two
     _ = _ := by simp [eLpNorm_const' _ two_ne_zero ENNReal.ofNat_ne_top, hρ]
 
-/-- For a probability measure and a mass `m ≤ 1`, the distance to the measure is the `L²` norm of
-`u ↦ ENNReal.ofReal (q u)`, where `q` is the quantile function of the law of `y ↦ d(x, y)`, for
-the Lebesgue measure on `(0, m]` normalized by `m⁻¹`. -/
+/-- For a probability measure and a mass $`m \le 1`, the distance to the measure is the $`L^2` norm
+of the function sending $`u` to {name}`ENNReal.ofReal` of $`q(u)`, where $`q` is the quantile
+function of the law of $`y \mapsto d(x, y)`, for the Lebesgue measure on $`(0, m]` normalized
+by $`m^{-1}`. -/
 theorem dtm_eq_eLpNorm_ofReal_quantile [OpensMeasurableSpace E] (μ : Measure E)
     [IsProbabilityMeasure μ] (x : E) (hm1 : m ≤ 1) :
     dtm μ m x = eLpNorm (fun u ↦ ENNReal.ofReal ((μ.map (dist x)).quantile u)) 2
@@ -276,8 +285,8 @@ theorem dtm_eq_eLpNorm_ofReal_quantile [OpensMeasurableSpace E] (μ : Measure E)
   filter_upwards [hae] with u hu
   exact massRadius_ofReal_eq_ofReal_quantile x (hu.2.trans_le hm1)
 
-/-- Stability of the distance to a measure in `W₂` for probability measures: the case of
-`MeasureTheory.Measure.dtm_le_add_wassersteinEDist` to which the general one is reduced by
+/-- Stability of the distance to a measure in $`W_2` for probability measures: the case of
+{forward}`MeasureTheory.Measure.dtm_le_add_wassersteinEDist` to which the general one is reduced by
 scaling. -/
 private theorem dtm_le_add_wassersteinEDist_of_isProbabilityMeasure [OpensMeasurableSpace E]
     (μ ν : Measure E) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (m : ℝ) (x : E) :
@@ -323,10 +332,11 @@ private theorem dtm_le_add_wassersteinEDist_of_isProbabilityMeasure [OpensMeasur
         convert mul_le_mul_right hW _ using 3
         norm_num
 
-/-- **Stability of the distance to a measure in `W₂`.** For a finite measure `μ`, every measure
-`ν` and every mass `m`, `d_{μ,m}(x) ≤ d_{ν,m}(x) + m^{-1/2} W₂(μ, ν)`. No moment hypothesis is
-needed: the bound is trivial when `W₂(μ, ν) = ∞`, in particular when `ν` has a different total
-mass. For `m ≤ 0` the left side is the junk value `0`. -/
+/-- *Stability of the distance to a measure in $`W_2`.* For a finite measure {lean}`μ`, every
+measure {lean}`ν` and every mass {lean}`m`,
+$`d_{\mu,m}(x) \le d_{\nu,m}(x) + m^{-1/2} W_2(\mu, \nu)`. No moment hypothesis is needed: the bound
+is trivial when $`W_2(\mu, \nu) = \infty`, in particular when {lean}`ν` has a different total mass.
+For $`m \le 0` the left side is the junk value $`0`. -/
 theorem dtm_le_add_wassersteinEDist [OpensMeasurableSpace E] (μ ν : Measure E) [IsFiniteMeasure μ]
     (m : ℝ) (x : E) :
     dtm μ m x ≤

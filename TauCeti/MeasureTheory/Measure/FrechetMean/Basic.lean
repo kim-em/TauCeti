@@ -10,41 +10,44 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fréchet radii and barycenters
 
-The `p`-Fréchet radius of a point `x` with respect to a measure `μ` is the `Lᵖ(μ)` seminorm
+The $`p`-Fréchet radius of a point $`x` with respect to a measure $`\mu` is the $`L^p(\mu)` seminorm
 of its distance from a random point:
 
-`R_p(x) = ‖d(x, ·)‖_{Lᵖ(μ)}`.
+$`R_p(x) = \|d(x, \cdot)\|_{L^p(\mu)}`.
 
 This file defines the radius and its power functional at the measurable pseudometric level. A
 Fréchet barycenter is required to have finite radius and to minimize it globally; the finiteness
 clause prevents an identically infinite functional from making every point a barycenter. For a
-finite positive exponent, minimizing the radius is equivalent to minimizing its `p`-th power.
+finite positive exponent, minimizing the radius is equivalent to minimizing its $`p`-th power.
 For a finite weighted family of points, given as a finite weighted sum of Dirac masses, the power
 functional is the weighted sum of the powers of the distances to those points. A pointwise
 inequality between powers of distances integrates to the same inequality between power functionals
-(`TauCeti.mul_frechetPower_add_le_of_forall`).
+({forward}`TauCeti.mul_frechetPower_add_le_of_forall`).
 
-For `1 ≤ p`, on a proper metric space, a probability law whose radius is finite somewhere has a
+For $`1 \le p`, on a proper metric space, a probability law whose radius is finite somewhere has a
 nonempty compact set of Fréchet barycenters. The proof uses the reverse triangle inequality for
 radii: the sublevel through one finite-radius point is closed and bounded, hence compact, and
 contains every global minimizer.
 
-For a finite measure and a finite exponent `1 ≤ p`, a power functional that is finite at one point
-is finite everywhere, and its real value is continuous; this is what minimization arguments on
+For a finite measure and a finite exponent $`1 \le p`, a power functional that is finite at one
+point is finite everywhere, and its real value is continuous; this is what minimization arguments on
 spaces that are not proper use in place of compactness.
 
-At exponent `∞`, `TauCeti.chebyshevRadius` exposes the same functional as an essential supremum
-and `TauCeti.IsChebyshevCenter` gives its finite minimizers.
+At exponent $`\infty`, {forward}`TauCeti.chebyshevRadius` exposes the same functional as an
+essential supremum and {forward}`TauCeti.IsChebyshevCenter` gives its finite minimizers.
 
 ## References
 
-* M. Agueh and G. Carlier, *Barycenters in the Wasserstein space*, SIAM J. Math. Anal. 43
+* M. Agueh and G. Carlier, _Barycenters in the Wasserstein space_, SIAM J. Math. Anal. 43
   (2011), 904--924.
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Relat. Fields 168 (2017), 901--917.
 -/
 
@@ -61,27 +64,29 @@ universe u
 
 variable {X : Type u} [PseudoEMetricSpace X] [MeasurableSpace X]
 
-/-- The `p`-Fréchet radius of `x` with respect to `μ`: the `Lᵖ(μ)` seminorm of
-`y ↦ edist x y`. It is extended-valued, so it is defined without a moment assumption. -/
+/-- The {lean}`p`-Fréchet radius of {lean}`x` with respect to {lean}`μ`: the $`L^p(\mu)` seminorm of
+{lean}`fun y ↦ edist x y`. It is extended-valued, so it is defined without a moment assumption. -/
 def frechetRadius (p : ℝ≥0∞) (μ : Measure X) (x : X) : ℝ≥0∞ :=
   eLpNorm (fun y ↦ edist x y) p μ
 
-/-- The Fréchet radius is the `Lᵖ(μ)` seminorm of the distance from the center. -/
+/-- The Fréchet radius is the $`L^p(\mu)` seminorm of the distance from the center. -/
 theorem frechetRadius_def (p : ℝ≥0∞) (μ : Measure X) (x : X) :
     frechetRadius p μ x = eLpNorm (fun y ↦ edist x y) p μ :=
   by rw [frechetRadius]
 
-/-- The power functional associated to the `p`-Fréchet radius. For finite positive `p`, it is
-the `p`-th power of `TauCeti.frechetRadius`; see `TauCeti.frechetRadius_rpow_eq_frechetPower`. -/
+/-- The power functional associated to the {lean}`p`-Fréchet radius. For finite positive {lean}`p`,
+it is the {lean}`p`-th power of {name}`TauCeti.frechetRadius`; see
+{forward}`TauCeti.frechetRadius_rpow_eq_frechetPower`. -/
 def frechetPower (p : ℝ≥0∞) (μ : Measure X) (x : X) : ℝ≥0∞ :=
   ∫⁻ y, edist x y ^ p.toReal ∂μ
 
-/-- The Fréchet power functional is the integral of the `p.toReal`-th power of the distance. -/
+/-- The Fréchet power functional is the integral of the {lean}`p.toReal`-th power of the distance.
+-/
 theorem frechetPower_def (p : ℝ≥0∞) (μ : Measure X) (x : X) :
     frechetPower p μ x = ∫⁻ y, edist x y ^ p.toReal ∂μ :=
   by rw [frechetPower]
 
-/-- For a finite positive exponent, the `p`-th power of the Fréchet radius is the Fréchet
+/-- For a finite positive exponent, the {lean}`p`-th power of the Fréchet radius is the Fréchet
 power functional. -/
 theorem frechetRadius_rpow_eq_frechetPower {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp_top : p ≠ ⊤)
     {x : X} {μ : Measure X} (hx : AEMeasurable (fun y ↦ edist x y) μ) :
@@ -113,8 +118,8 @@ theorem frechetPower_zero_measure (p : ℝ≥0∞) (x : X) :
     frechetPower p (0 : Measure X) x = 0 := by
   simp [frechetPower_def]
 
-/-- A pointwise inequality between powers of distances, integrated against `μ`: it becomes the same
-inequality between Fréchet power functionals, the constant term picking up the total mass. -/
+/-- A pointwise inequality between powers of distances, integrated against {lean}`μ`: it becomes the
+same inequality between Fréchet power functionals, the constant term picking up the total mass. -/
 theorem mul_frechetPower_add_le_of_forall [OpensMeasurableSpace X] {p : ℝ≥0∞} {μ : Measure X}
     {a c α β : ℝ≥0∞} {m x y : X}
     (h : ∀ w, a * edist m w ^ p.toReal + c ≤ α * edist x w ^ p.toReal + β * edist y w ^ p.toReal) :
@@ -140,7 +145,8 @@ theorem frechetPower_eq_top_iff {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp_top : p �
     ENNReal.rpow_eq_top_iff_of_pos (ENNReal.toReal_pos hp₀ hp_top)]
 
 /-- A raw minimizer of the extended-valued Fréchet radius. If the radius is identically infinite,
-every point satisfies this predicate; use `TauCeti.IsFrechetBarycenter` when finiteness matters. -/
+every point satisfies this predicate; use {forward}`TauCeti.IsFrechetBarycenter` when finiteness
+matters. -/
 def IsFrechetMinimizer (p : ℝ≥0∞) (μ : Measure X) (x : X) : Prop :=
   ∀ y, frechetRadius p μ x ≤ frechetRadius p μ y
 
@@ -197,9 +203,9 @@ theorem isFrechetBarycenter_iff_frechetPower_ne_top_and_forall_le [OpensMeasurab
 
 /-! ### The essential-supremum endpoint -/
 
-/-- The Chebyshev radius of `x` relative to `μ`, before minimizing in `x`: the extended-valued
-essential supremum of the distance from `x`. Finiteness is imposed only in
-`TauCeti.IsChebyshevCenter`. -/
+/-- The Chebyshev radius of {lean}`x` relative to {lean}`μ`, before minimizing in {lean}`x`: the
+extended-valued essential supremum of the distance from {lean}`x`. Finiteness is imposed only in
+{forward}`TauCeti.IsChebyshevCenter`. -/
 def chebyshevRadius (μ : Measure X) (x : X) : ℝ≥0∞ :=
   eLpNormEssSup (fun y ↦ edist x y) μ
 
@@ -208,7 +214,7 @@ theorem chebyshevRadius_def (μ : Measure X) (x : X) :
     chebyshevRadius μ x = eLpNormEssSup (fun y ↦ edist x y) μ :=
   by rw [chebyshevRadius]
 
-/-- At exponent `∞`, the Fréchet radius is the essential-supremum Chebyshev radius. -/
+/-- At exponent $`\infty`, the Fréchet radius is the essential-supremum Chebyshev radius. -/
 theorem frechetRadius_top {x : X} {μ : Measure X}
     (hx : AEStronglyMeasurable (fun y ↦ edist x y) μ) :
     frechetRadius ⊤ μ x = chebyshevRadius μ x := by
@@ -224,7 +230,7 @@ theorem isChebyshevCenter_iff {μ : Measure X} {x : X} :
       chebyshevRadius μ x ≠ ⊤ ∧ ∀ y, chebyshevRadius μ x ≤ chebyshevRadius μ y :=
   Iff.rfl
 
-/-- The Fréchet and Chebyshev center predicates agree at exponent `∞`. -/
+/-- The Fréchet and Chebyshev center predicates agree at exponent $`\infty`. -/
 theorem isFrechetBarycenter_top_iff_isChebyshevCenter {μ : Measure X} {x : X}
     (hm : ∀ z, AEStronglyMeasurable (fun y ↦ edist z y) μ) :
     IsFrechetBarycenter ⊤ μ x ↔ IsChebyshevCenter μ x := by
@@ -303,7 +309,7 @@ theorem frechetRadius_ne_top_of_ne_top
   ne_top_of_le_ne_top ((ENNReal.add_ne_top).2 ⟨edist_ne_top _ _, h₀⟩)
     (frechetRadius_le_add hp μ x₀ x)
 
-/-- When it is finite somewhere, the real-valued Fréchet radius is `1`-Lipschitz. -/
+/-- When it is finite somewhere, the real-valued Fréchet radius is $`1`-Lipschitz. -/
 theorem lipschitzWith_one_toReal_frechetRadius {x₀ : Y}
     (h₀ : frechetRadius p μ x₀ ≠ ⊤) :
     LipschitzWith 1 (fun x ↦ (frechetRadius p μ x).toReal) := by
@@ -340,7 +346,7 @@ theorem isCompact_frechetRadius_sublevel [ProperSpace Y] {x₀ : Y}
     rw [ENNReal.toReal_add hx_ne h₀, ← dist_edist] at hdist
     linarith
 
-/-- On a proper metric space, a probability law with finite `p`-Fréchet radius somewhere has a
+/-- On a proper metric space, a probability law with finite {lean}`p`-Fréchet radius somewhere has a
 Fréchet barycenter. -/
 theorem exists_isFrechetBarycenter [ProperSpace Y] {x₀ : Y}
     (h₀ : frechetRadius p μ x₀ ≠ ⊤) : ∃ x, IsFrechetBarycenter p μ x := by
@@ -356,7 +362,7 @@ theorem exists_isFrechetBarycenter [ProperSpace Y] {x₀ : Y}
   · exact hxmin (mem_ofPred.2 hy)
   · exact (hxmin hx₀K).trans (not_le.1 hy).le
 
-/-- On a proper metric space, the set of `p`-Fréchet barycenters of a probability law with
+/-- On a proper metric space, the set of {lean}`p`-Fréchet barycenters of a probability law with
 finite radius somewhere is compact. -/
 theorem isCompact_frechetBarycenters [ProperSpace Y] {x₀ : Y}
     (h₀ : frechetRadius p μ x₀ ≠ ⊤) : IsCompact (frechetBarycenters p μ) := by
@@ -399,7 +405,7 @@ private theorem frechetPower_ne_top_iff_frechetRadius_ne_top [NeZero μ] (x : Y)
     ENNReal.rpow_eq_top_iff_of_pos hpos]
   simp [NeZero.ne (μ univ), measure_ne_top μ univ]
 
-/-- For a finite measure and a finite exponent `1 ≤ p`, if the Fréchet power functional is finite
+/-- For a finite measure and a finite exponent $`1 \le p`, if the Fréchet power functional is finite
 at one point, it is finite everywhere. -/
 theorem frechetPower_ne_top_of_ne_top {x₀ : Y} (h₀ : frechetPower p μ x₀ ≠ ⊤) (x : Y) :
     frechetPower p μ x ≠ ⊤ := by
@@ -408,7 +414,7 @@ theorem frechetPower_ne_top_of_ne_top {x₀ : Y} (h₀ : frechetPower p μ x₀ 
   rw [frechetPower_ne_top_iff_frechetRadius_ne_top hp hp_top μ] at h₀ ⊢
   exact frechetRadius_ne_top_of_ne_top hp _ h₀ x
 
-/-- For a finite measure and a finite exponent `1 ≤ p`, if the Fréchet power functional is finite
+/-- For a finite measure and a finite exponent $`1 \le p`, if the Fréchet power functional is finite
 at one point, its real value is continuous. -/
 theorem continuous_toReal_frechetPower {x₀ : Y} (h₀ : frechetPower p μ x₀ ≠ ⊤) :
     Continuous fun x ↦ (frechetPower p μ x).toReal := by

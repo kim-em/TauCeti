@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
+set_option doc.verso true
+
 /-!
 # Measurable sets of strictly increasing families
 
@@ -37,7 +39,7 @@ theorem measurableSet_setOf_strictMono :
   simp only [StrictMono, ofPred_forall]
   exact .iInter fun i => .iInter fun j => .iInter fun _ => hlt i j
 
-/-- Strictly increasing families with every entry in a measurable set `s` form a measurable
+/-- Strictly increasing families with every entry in a measurable set {lean}`s` form a measurable
 set. -/
 theorem measurableSet_setOf_strictMono_and_forall_mem {s : Set α} (hs : MeasurableSet s) :
     MeasurableSet {y : ι → α | StrictMono y ∧ ∀ i, y i ∈ s} := by

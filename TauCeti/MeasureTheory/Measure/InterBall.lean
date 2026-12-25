@@ -18,78 +18,89 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.MetricSpace.ProperSpace
 import TauCeti.Topology.Algebra.Order.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of a set in concentric balls
 
-Let `μ` be a measure finite on compact sets on a proper metric space, and write
-`m(ρ) = μ(s ∩ ball x₀ ρ)` for the measure of a set `s` in the balls about `x₀`. The function `m`
-is monotone in the radius (`TauCeti.monotone_measureReal_inter_ball`); for closed balls it is
-continuous at every radius at which `μ(closedBall x₀ ρ)` is
-(`TauCeti.continuousAt_measureReal_inter_closedBall`), for every set `s`. Two concentric balls of
-the same measure agree up to a null set (`TauCeti.ball_ae_eq_ball_of_measure_eq`); more generally,
-the measure of their symmetric difference is at most that of any two sets with the same measures
-(`TauCeti.measure_ball_symmDiff_ball_le`). Monotonicity
-makes `m` differentiable at almost every radius. Where `m` has a right derivative at `r`, the
-measures `μ(s ∩ (ball x₀ (r + h) \ ball x₀ r)) / h` of `s` in thin shells tend to it as `h → 0⁺`
-(`TauCeti.tendsto_measure_inter_ball_sdiff_ball_div_of_hasDerivWithinAt`). These are the
+Let $`\mu` be a measure finite on compact sets on a proper metric space, and write
+$`m(\rho) = \mu(s \cap \operatorname{ball}(x_0, \rho))` for the measure of a set $`s` in the balls
+about $`x_0`. The function $`m` is monotone in the radius
+({forward}`TauCeti.monotone_measureReal_inter_ball`); for closed balls it is continuous at every
+radius at which $`\mu(\operatorname{closedBall}(x_0, \rho))` is
+({forward}`TauCeti.continuousAt_measureReal_inter_closedBall`), for every set $`s`. Two concentric
+balls of the same measure agree up to a null set ({forward}`TauCeti.ball_ae_eq_ball_of_measure_eq`);
+more generally, the measure of their symmetric difference is at most that of any two sets with the
+same measures ({forward}`TauCeti.measure_ball_symmDiff_ball_le`). Monotonicity makes $`m`
+differentiable at almost every radius. Where $`m` has a right derivative at $`r`, the measures
+$`\mu(s \cap (\operatorname{ball}(x_0, r + h) \setminus \operatorname{ball}(x_0, r))) / h` of $`s`
+in thin shells tend to it as $`h \to 0^+`
+({forward}`TauCeti.tendsto_measure_inter_ball_sdiff_ball_div_of_hasDerivWithinAt`). These are the
 difference quotients produced by cutting a set by balls with radial cutoffs.
 
-For an arbitrary measure, a bound `μ (closedBall x r) ≤ f r` on concentric closed balls holding
-for radii arbitrarily close to `ρ` from the right holds at `ρ` when `f` is right-continuous there
-(`MeasureTheory.Measure.measure_closedBall_le_of_frequently_le`). On an extended metric space, the
-measure of the open ball `B_r(x)` is the supremum of the measures of the concentric balls of
-smaller radius (`MeasureTheory.Measure.measure_eball_eq_iSup_lt`), and it is a lower
-semicontinuous function of its centre `x`
-(`MeasureTheory.Measure.lowerSemicontinuous_measure_eball`).
+For an arbitrary measure, a bound $`\mu(\operatorname{closedBall}(x, r)) \le f(r)` on concentric
+closed balls holding for radii arbitrarily close to $`\rho` from the right holds at $`\rho` when
+$`f` is right-continuous there
+({forward}`MeasureTheory.Measure.measure_closedBall_le_of_frequently_le`). On an extended metric
+space, the measure of the open ball $`B_r(x)` is the supremum of the measures of the concentric
+balls of smaller radius ({forward}`MeasureTheory.Measure.measure_eball_eq_iSup_lt`), and it is a
+lower semicontinuous function of its centre $`x`
+({forward}`MeasureTheory.Measure.lowerSemicontinuous_measure_eball`).
 
-The balls about a point `z` have measures tending to `μ {z}` as the radius decreases to `0`,
-once one of them has finite measure (`TauCeti.tendsto_measure_ball_nhdsGT_zero`). Dually, the
-integrals of a function integrable on a ball over the concentric balls of smaller radius tend to
-its integral over the ball (`MeasureTheory.IntegrableOn.tendsto_integral_ball_nhdsLT`). For every
-measure and every `ℝ≥0∞`-valued function, the lower integrals over the concentric closed balls of
-smaller radius tend to the lower integral over the open ball
-(`MeasureTheory.tendsto_setLIntegral_closedBall_nhdsLT`), and so do the averages when the ball has
-finite measure or the function has finite integral over it
-(`MeasureTheory.tendsto_setLAverage_closedBall_nhdsLT`). For a locally finite measure vanishing on
-points, the integrals of a function integrable on a set `S` over the parts of `S` in the balls
-about a point tend to `0` with the radius
-(`MeasureTheory.IntegrableOn.tendsto_setIntegral_ball_nhds_zero`).
+The balls about a point $`z` have measures tending to $`\mu(\{z\})` as the radius decreases to $`0`,
+once one of them has finite measure ({forward}`TauCeti.tendsto_measure_ball_nhdsGT_zero`). Dually,
+the integrals of a function integrable on a ball over the concentric balls of smaller radius tend to
+its integral over the ball ({forward}`MeasureTheory.IntegrableOn.tendsto_integral_ball_nhdsLT`). For
+every measure and every $`\mathbb{R}\ge0\infty`-valued function, the lower integrals over the
+concentric closed balls of smaller radius tend to the lower integral over the open ball
+({forward}`MeasureTheory.tendsto_setLIntegral_closedBall_nhdsLT`), and so do the averages when the
+ball has finite measure or the function has finite integral over it
+({forward}`MeasureTheory.tendsto_setLAverage_closedBall_nhdsLT`). For a locally finite measure
+vanishing on points, the integrals of a function integrable on a set $`S` over the parts of $`S` in
+the balls about a point tend to $`0` with the radius
+({forward}`MeasureTheory.IntegrableOn.tendsto_setIntegral_ball_nhds_zero`).
 
 ## Main results
 
-* `TauCeti.measure_ball_inter_ne_top`: the intersection of a ball with any set has finite
+* {forward}`TauCeti.measure_ball_inter_ne_top`: the intersection of a ball with any set has finite
   measure.
-* `TauCeti.isFiniteMeasure_restrict_ball_inter`: the restriction to the intersection of a ball
-  with any set is a finite measure.
-* `TauCeti.monotone_measureReal_inter_ball`: `ρ ↦ μ(s ∩ ball x₀ ρ)` is monotone.
-* `TauCeti.continuousAt_measureReal_inter_closedBall`: `ρ ↦ μ(s ∩ closedBall x₀ ρ)` is
-  continuous wherever `ρ ↦ μ(closedBall x₀ ρ)` is.
-* `TauCeti.ball_ae_eq_ball_of_measure_eq`: concentric balls of equal measure agree a.e.
-* `TauCeti.measure_ball_symmDiff_ball_le`: concentric balls are no farther apart in measure than
-  any two sets with the same measures.
-* `TauCeti.tendsto_measure_inter_ball_sdiff_ball_div_of_hasDerivWithinAt`: the lower difference
-  quotient of `m` is its right derivative, where that exists.
-* `MeasureTheory.Measure.measure_closedBall_le_of_frequently_le`: a closed-ball bound for radii
-  arbitrarily close to `ρ` from the right extends to `ρ` for a right-continuous gauge.
-* `MeasureTheory.Measure.measure_ball_le_of_forall_lt`: a bound on the measures of the open balls
-  of radius less than `ρ` bounds the open ball of radius `ρ`.
-* `TauCeti.isClosed_setOf_forall_measure_inter_ball_le`: the points around which a set fills at
-  most `K r` of every open ball of radius `r < ρ` form a closed set.
-* `MeasureTheory.Measure.measure_eball_eq_iSup_lt`: the measure of an open ball is the supremum of
-  the measures of the concentric balls of smaller radius.
-* `MeasureTheory.Measure.lowerSemicontinuous_measure_eball`: for every measure on an extended
-  metric space, the measure of an open ball is a lower semicontinuous function of its centre.
-* `TauCeti.tendsto_measure_ball_nhdsGT_zero`: shrinking balls about `z` have measures tending to
-  `μ {z}`.
-* `MeasureTheory.IntegrableOn.tendsto_integral_ball_nhdsLT`: as `r → R⁻`, the integral over
-  `ball x r` tends to the integral over `ball x R`.
-* `MeasureTheory.tendsto_setLIntegral_closedBall_nhdsLT`: as `s → r⁻`, the lower integral over
-  `closedBall x s` tends to the lower integral over `ball x r`.
-* `MeasureTheory.tendsto_setLAverage_closedBall_nhdsLT`: as `s → r⁻`, the average over
-  `closedBall x s` tends to the average over `ball x r`.
-* `MeasureTheory.IntegrableOn.tendsto_setIntegral_ball_nhds_zero`: as `ρ → 0`, the integral over
-  `S ∩ ball x ρ` of a function integrable on `S` tends to `0`.
+* {forward}`TauCeti.isFiniteMeasure_restrict_ball_inter`: the restriction to the intersection of a
+  ball with any set is a finite measure.
+* {forward}`TauCeti.monotone_measureReal_inter_ball`:
+  $`\rho \mapsto \mu(s \cap \operatorname{ball}(x_0, \rho))` is monotone.
+* {forward}`TauCeti.continuousAt_measureReal_inter_closedBall`:
+  $`\rho \mapsto \mu(s \cap \operatorname{closedBall}(x_0, \rho))` is continuous wherever
+  $`\rho \mapsto \mu(\operatorname{closedBall}(x_0, \rho))` is.
+* {forward}`TauCeti.ball_ae_eq_ball_of_measure_eq`: concentric balls of equal measure agree a.e.
+* {forward}`TauCeti.measure_ball_symmDiff_ball_le`: concentric balls are no farther apart in measure
+  than any two sets with the same measures.
+* {forward}`TauCeti.tendsto_measure_inter_ball_sdiff_ball_div_of_hasDerivWithinAt`: the lower
+  difference quotient of $`m` is its right derivative, where that exists.
+* {forward}`MeasureTheory.Measure.measure_closedBall_le_of_frequently_le`: a closed-ball bound for
+  radii arbitrarily close to $`\rho` from the right extends to $`\rho` for a right-continuous gauge.
+* {forward}`MeasureTheory.Measure.measure_ball_le_of_forall_lt`: a bound on the measures of the open
+  balls of radius less than $`\rho` bounds the open ball of radius $`\rho`.
+* {forward}`TauCeti.isClosed_setOf_forall_measure_inter_ball_le`: the points around which a set
+  fills at most $`K(r)` of every open ball of radius $`r < \rho` form a closed set.
+* {forward}`MeasureTheory.Measure.measure_eball_eq_iSup_lt`: the measure of an open ball is the
+  supremum of the measures of the concentric balls of smaller radius.
+* {forward}`MeasureTheory.Measure.lowerSemicontinuous_measure_eball`: for every measure on an
+  extended metric space, the measure of an open ball is a lower semicontinuous function of its
+  centre.
+* {forward}`TauCeti.tendsto_measure_ball_nhdsGT_zero`: shrinking balls about $`z` have measures
+  tending to $`\mu(\{z\})`.
+* {forward}`MeasureTheory.IntegrableOn.tendsto_integral_ball_nhdsLT`: as $`r \to R^-`, the integral
+  over $`\operatorname{ball}(x, r)` tends to the integral over $`\operatorname{ball}(x, R)`.
+* {forward}`MeasureTheory.tendsto_setLIntegral_closedBall_nhdsLT`: as $`s \to r^-`, the lower
+  integral over $`\operatorname{closedBall}(x, s)` tends to the lower integral over
+  $`\operatorname{ball}(x, r)`.
+* {forward}`MeasureTheory.tendsto_setLAverage_closedBall_nhdsLT`: as $`s \to r^-`, the average over
+  $`\operatorname{closedBall}(x, s)` tends to the average over $`\operatorname{ball}(x, r)`.
+* {forward}`MeasureTheory.IntegrableOn.tendsto_setIntegral_ball_nhds_zero`: as $`\rho \to 0`, the
+  integral over $`S \cap \operatorname{ball}(x, \rho)` of a function integrable on $`S` tends to
+  $`0`.
 -/
 
 public section
@@ -113,17 +124,19 @@ theorem isFiniteMeasure_restrict_ball_inter (μ : Measure E) [IsFiniteMeasureOnC
     (r : ℝ) (s : Set E) : IsFiniteMeasure (μ.restrict (ball x r ∩ s)) :=
   isFiniteMeasure_restrict.2 measure_ball_inter_ne_top
 
-/-- For a measure finite on compact sets, the measure `m(ρ) = μ(s ∩ ball x₀ ρ)` of `s` in the
-balls about `x₀` is monotone in the radius. -/
+/-- For a measure finite on compact sets, the measure
+$`m(\rho) = \mu(s \cap \operatorname{ball}(x_0, \rho))` of {lean}`s` in the balls about {lean}`x₀`
+is monotone in the radius. -/
 theorem monotone_measureReal_inter_ball (μ : Measure E) [IsFiniteMeasureOnCompacts μ] (s : Set E)
     (x₀ : E) : Monotone fun ρ => μ.real (s ∩ ball x₀ ρ) := fun _ _ h =>
   measureReal_mono (inter_subset_inter_right _ (ball_subset_ball h))
     (measure_ne_top_of_subset inter_subset_right measure_ball_lt_top.ne)
 
-/-- For a measure finite on compact sets, if the measures of the closed balls about `x` depend
-continuously on the radius at `r₀`, then so do the measures `μ(s ∩ closedBall x r)` of the parts
-of any set `s` in these balls, measurable or not: enlarging the radius adds at most the measure of
-the shell between the two balls. -/
+/-- For a measure finite on compact sets, if the measures of the closed balls about {lean}`x` depend
+continuously on the radius at {lean}`r₀`, then so do the measures
+$`\mu(s \cap \operatorname{closedBall}(x, r))` of the parts of any set {lean}`s` in these balls,
+measurable or not: enlarging the radius adds at most the measure of the shell between the two balls.
+-/
 theorem continuousAt_measureReal_inter_closedBall (μ : Measure E) [OpensMeasurableSpace E]
     [IsFiniteMeasureOnCompacts μ] (s : Set E) {x : E} {r₀ : ℝ}
     (h : ContinuousAt (fun r => μ.real (closedBall x r)) r₀) :
@@ -181,9 +194,10 @@ theorem measure_ball_symmDiff_ball_le [OpensMeasurableSpace E] {μ : Measure E}
     measurableSet_ball.nullMeasurableSet measure_ball_lt_top.ne, hs, ht, symmDiff_comm]
   exact le_measure_symmDiff
 
-/-- The difference quotients `μ(s ∩ (ball x₀ (r + h) \ ball x₀ r)) / h` of
-`m(ρ) = μ(s ∩ ball x₀ ρ)` tend, as `h → 0⁺`, to the right derivative of `m` at `r`, when it
-exists. Only finiteness of `μ` on balls is used. -/
+/-- The difference quotients
+$`\mu(s \cap (\operatorname{ball}(x_0, r + h) \setminus \operatorname{ball}(x_0, r))) / h` of
+$`m(\rho) = \mu(s \cap \operatorname{ball}(x_0, \rho))` tend, as $`h \to 0^+`, to the right
+derivative of $`m` at {lean}`r`, when it exists. Only finiteness of {lean}`μ` on balls is used. -/
 theorem tendsto_measure_inter_ball_sdiff_ball_div_of_hasDerivWithinAt [OpensMeasurableSpace E]
     {μ : Measure E}
     [IsFiniteMeasureOnCompacts μ] {s : Set E} {x₀ : E} {r : ℝ} (hs : NullMeasurableSet s μ)
@@ -232,8 +246,8 @@ theorem measure_eball_eq_iSup_lt (μ : Measure X) (x : X) (r : ℝ≥0∞) :
   rw [hunion, hmono.measure_iUnion]
   exact iSup_le fun n ↦ le_iSup₂_of_le (u n) (hu_mem n).2 le_rfl
 
-/-- For every measure on an extended metric space, the measure of the open ball `B_r(x)` is a
-lower semicontinuous function of its centre `x`. -/
+/-- For every measure on an extended metric space, the measure of the open ball $`B_r(x)` is a
+lower semicontinuous function of its centre {lean}`x`. -/
 theorem lowerSemicontinuous_measure_eball (μ : Measure X) (r : ℝ≥0∞) :
     LowerSemicontinuous fun x ↦ μ (eball x r) := by
   intro x a ha
@@ -258,9 +272,11 @@ open scoped ENNReal Topology
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
 
-/-- A bound `μ (closedBall x r) ≤ f r` holding for radii `r` arbitrarily close to `ρ` from the
-right extends to the radius `ρ` itself when the gauge `f` is right-continuous at `ρ`, since
-`closedBall x ρ ⊆ closedBall x r` for `ρ ≤ r`. -/
+/-- A bound $`\mu(\operatorname{closedBall}(x, r)) \le f(r)` holding for radii $`r` arbitrarily
+close to {lean}`ρ` from the right extends to the radius {lean}`ρ` itself when the gauge {lean}`f` is
+right-continuous at {lean}`ρ`, since
+$`\operatorname{closedBall}(x, \rho) \subseteq \operatorname{closedBall}(x, r)` for $`\rho \le r`.
+-/
 theorem measure_closedBall_le_of_frequently_le (μ : Measure X) {f : ℝ → ℝ≥0∞} {x : X} {ρ : ℝ}
     (hf : ContinuousWithinAt f (Ioi ρ) ρ) (h : ∃ᶠ r in 𝓝[>] ρ, μ (closedBall x r) ≤ f r) :
     μ (closedBall x ρ) ≤ f ρ :=
@@ -286,8 +302,8 @@ open scoped Topology
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X}
 
-/-- The balls about a point `z`, one of which has finite measure, have measures tending to the
-measure of `{z}` as the radius decreases to `0`. -/
+/-- The balls about a point {lean}`z`, one of which has finite measure, have measures tending to the
+measure of {lean}`({z} : Set X)` as the radius decreases to $`0`. -/
 theorem tendsto_measure_ball_nhdsGT_zero {z : X} (hfin : ∃ R > 0, μ (ball z R) ≠ ⊤) :
     Tendsto (fun r ↦ μ (ball z r)) (𝓝[>] 0) (𝓝 (μ {z})) := by
   simpa [thickening_singleton] using
@@ -341,8 +357,8 @@ open scoped ENNReal Topology
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
 
-/-- The closed balls `closedBall x s` exhaust the open ball `ball x r` as `s → r⁻`, so the
-integrals of `f` over them tend to its integral over `ball x r`. -/
+/-- The closed balls $`\operatorname{closedBall}(x, s)` exhaust the open ball {lean}`ball x r` as
+$`s \to r^-`, so the integrals of {lean}`f` over them tend to its integral over {lean}`ball x r`. -/
 theorem tendsto_setLIntegral_closedBall_nhdsLT (μ : Measure X) (f : X → ℝ≥0∞) (x : X) (r : ℝ) :
     Tendsto (fun s => ∫⁻ y in closedBall x s, f y ∂μ) (𝓝[<] r)
       (𝓝 (∫⁻ y in ball x r, f y ∂μ)) := by
@@ -362,9 +378,9 @@ theorem tendsto_setLIntegral_closedBall_nhdsLT (μ : Measure X) (f : X → ℝ�
   filter_upwards [Ioo_mem_nhdsLT (hu_lt n)] with s hs
   exact hn.trans_le (lintegral_mono_set (closedBall_subset_closedBall hs.1.le))
 
-/-- If the open ball `ball x r` has finite measure or `f` has finite integral over it, the
-averages of `f` over the closed balls `closedBall x s` tend to its average over `ball x r` as
-`s → r⁻`. -/
+/-- If the open ball {lean}`ball x r` has finite measure or {lean}`f` has finite integral over it,
+the averages of {lean}`f` over the closed balls $`\operatorname{closedBall}(x, s)` tend to its
+average over {lean}`ball x r` as $`s \to r^-`. -/
 theorem tendsto_setLAverage_closedBall_nhdsLT {μ : Measure X} {f : X → ℝ≥0∞} {x : X} {r : ℝ}
     (hfin : μ (ball x r) ≠ ∞ ∨ ∫⁻ y in ball x r, f y ∂μ ≠ ∞) :
     Tendsto (fun s => ⨍⁻ y in closedBall x s, f y ∂μ) (𝓝[<] r)
@@ -393,8 +409,9 @@ open scoped Topology
 variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure X}
 
-/-- For a locally finite measure vanishing on points, the integrals of a function integrable on `S`
-over the parts of `S` in the balls about `x` tend to `0` as the radius tends to `0`. -/
+/-- For a locally finite measure vanishing on points, the integrals of a function integrable on
+{lean}`S` over the parts of {lean}`S` in the balls about {lean}`x` tend to $`0` as the radius tends
+to $`0`. -/
 theorem tendsto_setIntegral_ball_nhds_zero [IsLocallyFiniteMeasure μ] [NullSingletonClass μ]
     {f : X → F} {S : Set X} (hf : IntegrableOn f S μ) (x : X) :
     Tendsto (fun ρ ↦ ∫ z in ball x ρ, f z ∂μ.restrict S) (𝓝 0) (𝓝 0) := by
@@ -422,8 +439,8 @@ open scoped ENNReal
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- The points around which a set fills at most a prescribed amount `K r` of every open ball of
-radius `r < ρ` form a closed set. -/
+/-- The points around which a set fills at most a prescribed amount $`K(r)` of every open ball of
+radius $`r < \rho` form a closed set. -/
 theorem isClosed_setOf_forall_measure_inter_ball_le (μ : Measure X) (A : Set X) (ρ : ℝ)
     (K : ℝ → ℝ≥0∞) : IsClosed {x | ∀ r ∈ Ioo 0 ρ, μ (A ∩ ball x r) ≤ K r} := by
   refine closure_subset_iff_isClosed.1 fun x hx r hr => ?_

@@ -7,19 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower Lebesgue integral of a function vanishing on a set of full measure
 
-On a finite measure space, a function into `ℝ≥0∞` that vanishes on a set having the measure of the
-whole space has zero lower Lebesgue integral. The set need not be measurable, nor the function
-(a.e.-)measurable: the lower integral is the supremum over measurable minorants, each of which
-vanishes almost everywhere.
+On a finite measure space, a function into $`\mathbb{R}\ge0\infty` that vanishes on a set having the
+measure of the whole space has zero lower Lebesgue integral. The set need not be measurable, nor the
+function (a.e.-)measurable: the lower integral is the supremum over measurable minorants, each of
+which vanishes almost everywhere.
 
 ## Main statements
 
-* `TauCeti.lintegral_eq_zero_of_measure_setOf_eq_zero_eq_measure_univ`: the lower integral of a
-  function vanishing on a set of full measure is zero.
+* {forward}`TauCeti.lintegral_eq_zero_of_measure_setOf_eq_zero_eq_measure_univ`: the lower integral
+  of a function vanishing on a set of full measure is zero.
 -/
 
 public section
@@ -31,8 +34,9 @@ open scoped ENNReal
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- For a finite measure, if a function into `ℝ≥0∞` vanishes on a set (not necessarily measurable)
-whose measure equals that of the whole space, then its lower Lebesgue integral is zero. -/
+/-- For a finite measure, if a function into $`\mathbb{R}\ge0\infty` vanishes on a set (not
+necessarily measurable) whose measure equals that of the whole space, then its lower Lebesgue
+integral is zero. -/
 theorem lintegral_eq_zero_of_measure_setOf_eq_zero_eq_measure_univ [IsFiniteMeasure μ]
     {f : Ω → ℝ≥0∞} (h : μ {ω | f ω = 0} = μ univ) : ∫⁻ ω, f ω ∂μ = 0 := by
   obtain ⟨g, hg, hgle, hge⟩ := exists_measurable_le_lintegral_eq μ f

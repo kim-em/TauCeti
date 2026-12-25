@@ -11,43 +11,47 @@ public import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 public import TauCeti.MeasureTheory.Constructions.PiLp
 import TauCeti.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.MeasureTheory.Function.Lp.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivative energy on `L^p` products
+# Derivative energy on $`L^p` products
 
-Identities for the derivative energy `∫ ‖Df‖²` of maps into or on the `L^p` products
-`WithLp p (F × E)` and `PiLp p E = WithLp p (∀ i, E i)`.
+Identities for the derivative energy $`\int \|Df\|^2` of maps into or on the $`L^p` products
+{forward_lean}`WithLp p (F × E)` and {forward_lean}`PiLp p E = WithLp p (∀ i, E i)`.
 
-For maps `f` and `g`, the derivative of `w ↦ (f w, g w)` into the Euclidean product
-`WithLp 2 (F × E)` in a direction `v` has squared length `‖df v‖² + ‖dg v‖²`
-(`TauCeti.norm_fderiv_toLp_prodMk_apply_sq`). Integrating over a set, the energy of the pair in
-the direction `v` is the sum of the energies of `f` and `g`
-(`TauCeti.setIntegral_norm_fderiv_toLp_prodMk_apply_sq`). For the graph `w ↦ (w, u w)` of a map
-`u` and a unit vector `v`, this says that the energy of the graph is the measure of the set plus
-the energy of `u`, the energy identity of Gromov's graph construction.
+For maps $`f` and $`g`, the derivative of $`w \mapsto (f w, g w)` into the Euclidean product
+{forward_lean}`WithLp 2 (F × E)` in a direction $`v` has squared length $`\|df(v)\|^2 + \|dg(v)\|^2`
+({name}`TauCeti.norm_fderiv_toLp_prodMk_apply_sq`). Integrating over a set, the energy of the pair
+in the direction $`v` is the sum of the energies of $`f` and $`g`
+({forward}`TauCeti.setIntegral_norm_fderiv_toLp_prodMk_apply_sq`). For the graph
+$`w \mapsto (w, u w)` of a map $`u` and a unit vector $`v`, this says that the energy of the graph
+is the measure of the set plus the energy of $`u`, the energy identity of Gromov's graph
+construction.
 
-A function `f` on a factor `E i`, lifted to `PiLp p E` through the coordinate projection, has a
-derivative of the same norm (`PiLp.norm_fderiv_comp_proj`). Under the product measure
-transported to `PiLp p E`, the lift therefore keeps the integrability of the derivative of `f`
-when the other factors are finite, and keeps its energy when all factors are probability
-measures, since the projection then pushes the product law to the factor law.
+A function $`f` on a factor $`E(i)`, lifted to {forward_lean}`PiLp p E` through the coordinate
+projection, has a derivative of the same norm ({name}`PiLp.norm_fderiv_comp_proj`). Under the
+product measure transported to {forward_lean}`PiLp p E`, the lift therefore keeps the integrability
+of the derivative of $`f` when the other factors are finite, and keeps its energy when all factors
+are probability measures, since the projection then pushes the product law to the factor law.
 
-On the Hilbert product `PiLp 2 E`, the squared norm of the gradient of a scalar function is the
-sum of the squared norms of its coordinates. Integrating, the derivative energy of `f` under any
-measure is the sum over the coordinates of the energies of the coordinates of its gradient, and
-each coordinate inherits the integrability of the derivative norm.
+On the Hilbert product {forward_lean}`PiLp 2 E`, the squared norm of the gradient of a scalar
+function is the sum of the squared norms of its coordinates. Integrating, the derivative energy of
+$`f` under any measure is the sum over the coordinates of the energies of the coordinates of its
+gradient, and each coordinate inherits the integrability of the derivative norm.
 
 ## Main results
 
-* `TauCeti.setIntegral_norm_fderiv_toLp_prodMk_apply_sq`: the energy of a pair into
-  `WithLp 2 (F × E)` is the sum of the energies of its components.
-* `PiLp.memLp_norm_fderiv_comp_proj` and `PiLp.integral_norm_fderiv_comp_proj_sq`: lifting a
-  function on a factor through the coordinate projection preserves the `Lᵠ` integrability and the
-  energy of its derivative.
-* `PiLp.memLp_norm_gradient_apply`: each coordinate of the gradient inherits the `Lᵠ`
+* {forward}`TauCeti.setIntegral_norm_fderiv_toLp_prodMk_apply_sq`: the energy of a pair into
+  {forward_lean}`WithLp 2 (F × E)` is the sum of the energies of its components.
+* {forward}`PiLp.memLp_norm_fderiv_comp_proj` and {forward}`PiLp.integral_norm_fderiv_comp_proj_sq`:
+  lifting a function on a factor through the coordinate projection preserves the $`L^q`
+  integrability and the energy of its derivative.
+* {forward}`PiLp.memLp_norm_gradient_apply`: each coordinate of the gradient inherits the $`L^q`
   integrability of the derivative norm.
-* `PiLp.sum_lintegral_eNorm_gradient_apply_sq`: the derivative energy is the sum of the energies
-  of the coordinates of the gradient.
+* {forward}`PiLp.sum_lintegral_eNorm_gradient_apply_sq`: the derivative energy is the sum of the
+  energies of the coordinates of the gradient.
 -/
 
 public section
@@ -61,8 +65,9 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [MeasurableSpace G] {μ : Measure G}
 
-/-- On a measurable set where `f` and `g` are differentiable, the energy in the direction `v` of
-the map `w ↦ (f w, g w)` into the Euclidean product is the sum of the energies of `f` and `g`. -/
+/-- On a measurable set where {lean}`f` and {lean}`g` are differentiable, the energy in the
+direction {lean}`v` of the map $`w \mapsto (f w, g w)` into the Euclidean product is the sum of the
+energies of {lean}`f` and {lean}`g`. -/
 theorem setIntegral_norm_fderiv_toLp_prodMk_apply_sq {f : G → F} {g : G → E} {S : Set G}
     (hS : MeasurableSet S) (hf : ∀ y ∈ S, DifferentiableAt 𝕜 f y)
     (hg : ∀ y ∈ S, DifferentiableAt 𝕜 g y) (v : G)
@@ -84,9 +89,10 @@ variable {𝕜 ι F : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] {E : ι
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   (μ : ∀ i, Measure (E i)) (i : ι) {f : E i → F}
 
-/-- If the derivative norm of a function `f` on a factor `E i` is in `Lᵠ (μ i)` and the other
-factors are finite, then the derivative norm of its lift `f ∘ PiLp.proj p E i` is in `Lᵠ` of the
-product measure transported to `PiLp p E`. -/
+/-- If the derivative norm of a function {lean}`f` on a factor {lean}`E i` is in $`L^q(\mu(i))` and
+the other factors are finite, then the derivative norm of its lift $`f` composed with
+{name}`PiLp.proj` at $`p`, $`E`, $`i` is in $`L^q` of the product measure transported to
+{lean}`PiLp p E`. -/
 theorem memLp_norm_fderiv_comp_proj [∀ j, SigmaFinite (μ j)]
     (hfin : ∀ j, j ≠ i → IsFiniteMeasure (μ j)) {q : ℝ≥0∞}
     (hf : MemLp (fun y ↦ ‖fderiv 𝕜 f y‖) q (μ i)) :
@@ -99,8 +105,9 @@ theorem memLp_norm_fderiv_comp_proj [∀ j, SigmaFinite (μ j)]
     (MeasurableEquiv.toLp p (∀ i, E i)).measurableEmbedding.memLp_map_measure_iff]
   exact TauCeti.memLp_comp_eval μ hfin hf
 
-/-- The derivative energy of the lift `f ∘ PiLp.proj p E i` of a function `f` on a factor `E i`,
-under the product law transported to `PiLp p E`, is the derivative energy of `f` under `μ i`. -/
+/-- The derivative energy of the lift $`f` composed with {name}`PiLp.proj` at $`p`, $`E`, $`i` of a
+function {lean}`f` on a factor {lean}`E i`, under the product law transported to {lean}`PiLp p E`,
+is the derivative energy of {lean}`f` under {lean}`μ i`. -/
 theorem integral_norm_fderiv_comp_proj_sq [∀ i, IsProbabilityMeasure (μ i)]
     (hf : AEStronglyMeasurable (fun y ↦ ‖fderiv 𝕜 f y‖) (μ i)) :
     ∫ x : PiLp p E, ‖fderiv 𝕜 (fun y ↦ f ((PiLp.proj p E i : PiLp p E →L[𝕜] E i) y)) x‖ ^ 2
@@ -120,7 +127,7 @@ variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] {E : ι → Type*}
   [∀ i, NormedAddCommGroup (E i)] [∀ i, InnerProductSpace 𝕜 (E i)] [∀ i, CompleteSpace (E i)]
   [∀ i, MeasurableSpace (E i)] [∀ i, BorelSpace (E i)] [∀ i, SecondCountableTopology (E i)]
 
-/-- Each coordinate of the gradient of a scalar function on `PiLp 2 E` inherits the `Lᵠ`
+/-- Each coordinate of the gradient of a scalar function on {lean}`PiLp 2 E` inherits the $`L^q`
 integrability of the norm of its derivative. -/
 theorem memLp_norm_gradient_apply {ν : Measure (PiLp 2 E)} {f : PiLp 2 E → 𝕜} {q : ℝ≥0∞}
     (hf : MemLp (fun z ↦ ‖fderiv 𝕜 f z‖) q ν) (i : ι) :
@@ -129,7 +136,7 @@ theorem memLp_norm_gradient_apply {ν : Measure (PiLp 2 E)} {f : PiLp 2 E → �
     simpa only [Real.norm_of_nonneg (norm_nonneg _), TauCeti.norm_gradient_eq_norm_fderiv] using
       norm_apply_le (gradient f z) i)
 
-/-- The derivative energy of a scalar function on `PiLp 2 E` under any measure is the sum over
+/-- The derivative energy of a scalar function on {lean}`PiLp 2 E` under any measure is the sum over
 the coordinates of the energies of the coordinates of its gradient. -/
 theorem sum_lintegral_eNorm_gradient_apply_sq (ν : Measure (PiLp 2 E)) (f : PiLp 2 E → 𝕜) :
     ∑ i, ∫⁻ z, ‖gradient f z i‖ₑ ^ 2 ∂ν = ∫⁻ z, ‖fderiv 𝕜 f z‖ₑ ^ 2 ∂ν := by

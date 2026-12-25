@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 
+set_option doc.verso true
+
 /-!
 # Haar characters on finite products
 

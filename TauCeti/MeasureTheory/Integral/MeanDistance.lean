@@ -7,19 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean distance to a finite measure
 
 For a finite measure with a finite first moment on a seminormed additive commutative group,
-`TauCeti.integral_norm_sub_le` bounds the mean distance to a point by the first moment plus
+{forward}`TauCeti.integral_norm_sub_le` bounds the mean distance to a point by the first moment plus
 the mass times the norm of the point. If the identity is almost everywhere strongly measurable,
-`TauCeti.integrable_norm_sub` gives integrability of the distance to a point,
-`TauCeti.lipschitzWith_integral_norm_sub` shows that the mean distance is Lipschitz with constant
-the total mass, and `TauCeti.continuous_integral_norm_sub` gives continuity.
+{forward}`TauCeti.integrable_norm_sub` gives integrability of the distance to a point,
+{forward}`TauCeti.lipschitzWith_integral_norm_sub` shows that the mean distance is Lipschitz with
+constant the total mass, and {forward}`TauCeti.continuous_integral_norm_sub` gives continuity.
 
-The first-moment estimate is adapted from B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), `CKSD/Geometry/Kernels/EnergyDistance.lean`.
+The first-moment estimate is adapted from B. Braams,
+[lean-CKSD](https://github.com/bjbraams/lean-CKSD) ({url}`https://github.com/bjbraams/lean-CKSD`),
+file CKSD/Geometry/Kernels/EnergyDistance.lean.
 -/
 
 public section
@@ -44,7 +48,8 @@ theorem integrable_norm_sub (hμ : Integrable (fun x ↦ ‖x‖) μ)
   rw [Real.norm_of_nonneg (norm_nonneg _)]
   exact (norm_sub_le y x).trans_eq (add_comm _ _)
 
-/-- The mean distance to `y` is at most the first moment plus the total mass times `‖y‖`. -/
+/-- The mean distance to {lean}`y` is at most the first moment plus the total mass times $`\|y\|`.
+-/
 theorem integral_norm_sub_le (hμ : Integrable (fun x ↦ ‖x‖) μ) (y : E) :
     ∫ x, ‖y - x‖ ∂μ ≤ ∫ x, ‖x‖ ∂μ + μ.real Set.univ * ‖y‖ := by
   have hadd : Integrable (fun x ↦ ‖x‖ + ‖y‖) μ := hμ.add (integrable_const _)

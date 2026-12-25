@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Swapping the factors of a product integral of a difference
 
-Swapping the coordinates of a pair turns `x - y` into its negative. So, for an even function `f`
-on an additive group, the integral of `f (x - y)` against `ν ⊗ μ` equals the one against `μ ⊗ ν`
-(`MeasureTheory.integral_prod_swap_comp_sub`). This is Mathlib's
-`MeasureTheory.integral_prod_swap` for a kernel depending only on the difference, such as the
-logarithmic kernel `log |x - y|` or the Gaussian kernel `exp (-s (x - y)²)`.
+Swapping the coordinates of a pair turns $`x - y` into its negative. So, for an even function $`f`
+on an additive group, the integral of $`f(x - y)` against $`\nu \otimes \mu` equals the one against
+$`\mu \otimes \nu` ({forward}`MeasureTheory.integral_prod_swap_comp_sub`). This is Mathlib's
+{name}`MeasureTheory.integral_prod_swap` for a kernel depending only on the difference, such as the
+logarithmic kernel $`\log |x - y|` or the Gaussian kernel $`\exp (-s (x - y)^2)`.
 -/
 
 public section
 
 namespace MeasureTheory
 
-/-- For an even function `f` on an additive group, the integral of `f (x - y)` against `ν ⊗ μ`
-equals the one against `μ ⊗ ν`. -/
+/-- For an even function {lean}`f` on an additive group, the integral of $`f(x - y)` against
+$`\nu \otimes \mu` equals the one against $`\mu \otimes \nu`. -/
 theorem integral_prod_swap_comp_sub {G E : Type*} [AddGroup G] [MeasurableSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : G → E} (hf : ∀ t, f (-t) = f t)
     (μ ν : Measure G) [SFinite μ] [SFinite ν] :

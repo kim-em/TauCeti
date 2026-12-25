@@ -9,47 +9,55 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforwards and measurable majorants
 
 Restricting a measure before pushing it forward along an almost everywhere measurable map can only
 decrease the pushforward. This complements Mathlib's
-`MeasureTheory.Measure.map_mono_of_aemeasurable`. Pushing a measure forward along a measurable
-embedding `f` and then along any function `g` is pushing it forward along `g ∘ f`, even for a
-function `g` that is not almost everywhere measurable. In that case Mathlib's pushforward of a
-nonzero measure is a fallback Dirac measure, the same for `g` and for `g ∘ f`, and for the zero
-measure both pushforwards are zero.
+{name}`MeasureTheory.Measure.map_mono_of_aemeasurable`. Pushing a measure forward along a measurable
+embedding $`f` and then along any function $`g` is pushing it forward along $`g \circ f`, even for a
+function $`g` that is not almost everywhere measurable. In that case Mathlib's pushforward of a
+nonzero measure is a fallback Dirac measure, the same for $`g` and for $`g \circ f`, and for the
+zero measure both pushforwards are zero.
 
-For an ordered target, if a function `f` is bounded almost everywhere by an a.e. measurable
-function `g` and pointwise by a measurable majorant `u`, then `g` has a measurable representative
-that still bounds `f` everywhere.
+For an ordered target, if a function $`f` is bounded almost everywhere by an a.e. measurable
+function $`g` and pointwise by a measurable majorant $`u`, then $`g` has a measurable representative
+that still bounds $`f` everywhere.
 
 A function whose values almost everywhere lie in a nonempty set has a measurable representative
 valued in that subtype. The set need not be measurable.
 
-An almost everywhere reciprocal `w'` of a function `w` (that is, `w' w = 1` almost everywhere)
-inherits a.e. measurability and a.e. positivity from `w`.
+An almost everywhere reciprocal $`w'` of a function $`w` (that is, $`w' w = 1` almost everywhere)
+inherits a.e. measurability and a.e. positivity from $`w`.
 
 ## Main results
 
-* `MeasureTheory.Measure.aemeasurable_of_map_eq_self` — a self-map `f` with `μ.map f = μ` on a
-  `MeasurableSingletonClass` is `μ`-almost everywhere measurable.
-* `MeasureTheory.Measure.map_restrict_le_map` — `(μ.restrict s).map f ≤ μ.map f` for an
-  almost everywhere measurable `f`, with no hypothesis on `s`.
-* `MeasurableEmbedding.map_map_measure` — `(μ.map f).map g = μ.map (g ∘ f)` for a measurable
-  embedding `f`, with no measurability assumption on `g`.
-* `MeasurableEmbedding.map_apply_image` — `μ.map f (f '' s) = μ s` for a measurable embedding `f`.
-* `AEMeasurable.exists_measurable_ge_ae_eq_of_ae_le`: a measurable representative of an a.e.
-  measurable a.e. majorant that still dominates pointwise.
-* `AEMeasurable.eval_selector_of_countable`: evaluating a countable family along an a.e.
+* {forward}`MeasureTheory.Measure.aemeasurable_of_map_eq_self` — a self-map $`f` with
+  $`\operatorname{map}(f, \mu) = \mu` on a {name}`MeasurableSingletonClass` is $`\mu`-almost
+  everywhere measurable.
+* {forward}`MeasureTheory.Measure.map_restrict_le_map` —
+  $`\operatorname{map}(f, \operatorname{restrict}(\mu, s)) \le \operatorname{map}(f, \mu)` for an
+  almost everywhere measurable $`f`, with no hypothesis on $`s`.
+* {forward}`MeasurableEmbedding.map_map_measure` —
+  $`\operatorname{map}(g, \operatorname{map}(f, \mu)) = \operatorname{map}(g \circ f, \mu)` for a
+  measurable embedding $`f`, with no measurability assumption on $`g`.
+* {forward}`MeasurableEmbedding.map_apply_image` — $`\operatorname{map}(f, \mu)(f(s)) = \mu(s)` for
+  a measurable embedding $`f`.
+* {forward}`AEMeasurable.exists_measurable_ge_ae_eq_of_ae_le`: a measurable representative of an
+  a.e. measurable a.e. majorant that still dominates pointwise.
+* {forward}`AEMeasurable.eval_selector_of_countable`: evaluating a countable family along an a.e.
   measurable selector is a.e. measurable when every nonnull fibre is a.e. measurable.
-* `AEMeasurable.of_ae_eventually_eq`: an almost everywhere eventual value of a sequence of almost
-  everywhere measurable maps is almost everywhere measurable. No topology on the target is needed.
-* `AEMeasurable.of_ae_mul_eq_one`: an a.e. reciprocal of an a.e. measurable function is a.e.
-  measurable.
-* `MeasureTheory.ae_pos_of_ae_mul_eq_one`: an a.e. reciprocal of an a.e. positive function is
-  a.e. positive.
+* {forward}`AEMeasurable.of_ae_eventually_eq`: an almost everywhere eventual value of a sequence of
+  almost everywhere measurable maps is almost everywhere measurable. No topology on the target is
+  needed.
+* {forward}`AEMeasurable.of_ae_mul_eq_one`: an a.e. reciprocal of an a.e. measurable function is
+  a.e. measurable.
+* {forward}`MeasureTheory.ae_pos_of_ae_mul_eq_one`: an a.e. reciprocal of an a.e. positive function
+  is a.e. positive.
 -/
 
 public section
@@ -67,9 +75,9 @@ theorem exists_measurable_subtype {α β : Type*} [MeasurableSpace α] [Measurab
   obtain ⟨g, hg, hgs, hfg⟩ := hf.exists_ae_eq_range_subset hs hne
   exact ⟨fun x ↦ ⟨g x, hgs (Set.mem_range_self x)⟩, hg.subtype_mk, hfg⟩
 
-/-- Given a function `f` bounded almost everywhere by an a.e. measurable function `g` and
-pointwise by a measurable majorant `u`, there is a measurable representative `g'` of `g` that
-bounds `f` everywhere. -/
+/-- Given a function {lean}`f` bounded almost everywhere by an a.e. measurable function {lean}`g`
+and pointwise by a measurable majorant {lean}`u`, there is a measurable representative $`g'` of
+{lean}`g` that bounds {lean}`f` everywhere. -/
 theorem exists_measurable_ge_ae_eq_of_ae_le {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     [LE β] {μ : Measure α} {f g u : α → β} (hg : AEMeasurable g μ) (hfg : f ≤ᵐ[μ] g)
     (hu : Measurable u) (hfu : f ≤ u) :
@@ -131,16 +139,16 @@ theorem eval_selector_of_countable {Ω I B : Type*} [MeasurableSpace Ω] [Counta
   exact (hg.comp_aemeasurable (hZ.prodMk aemeasurable_id)).congr <| by
     filter_upwards [hpos, hYg] with ω hω hω' using (hω' (Z ω) hω).symm
 
-/-- If `w' w = 1` almost everywhere, then `w'` is almost everywhere measurable whenever `w` is,
-since `w' = w⁻¹` almost everywhere. -/
+/-- If $`w' w = 1` almost everywhere, then {lean}`w'` is almost everywhere measurable whenever
+{lean}`w` is, since $`w' = w^{-1}` almost everywhere. -/
 theorem of_ae_mul_eq_one {α G : Type*} [MeasurableSpace α] [DivisionMonoid G]
     [MeasurableSpace G] [MeasurableInv G] {μ : Measure α} {w w' : α → G}
     (hwm : AEMeasurable w μ) (hww' : ∀ᵐ x ∂μ, w' x * w x = 1) : AEMeasurable w' μ :=
   hwm.inv.congr (hww'.mono fun _ hx => inv_eq_of_mul_eq_one_left hx)
 
-/-- **An almost everywhere eventual value is almost everywhere measurable.** If each `F n` is
-almost everywhere measurable and for almost every `a` the sequence `F n a` is eventually equal to
-`g a`, then `g` is almost everywhere measurable. -/
+/-- *An almost everywhere eventual value is almost everywhere measurable.* If each $`F(n)` is almost
+everywhere measurable and for almost every $`a` the sequence $`F(n, a)` is eventually equal to
+$`g(a)`, then {lean}`g` is almost everywhere measurable. -/
 theorem of_ae_eventually_eq {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {μ : Measure α} {F : ℕ → α → β} {g : α → β} (hF : ∀ n, AEMeasurable (F n) μ)
     (h : ∀ᵐ a ∂μ, ∀ᶠ n in Filter.atTop, F n a = g a) : AEMeasurable g μ := by
@@ -171,7 +179,7 @@ end AEMeasurable
 
 namespace MeasureTheory
 
-/-- If `w > 0` and `w' w = 1` almost everywhere, then also `w' > 0` almost everywhere. -/
+/-- If $`w > 0` and $`w' w = 1` almost everywhere, then also $`w' > 0` almost everywhere. -/
 theorem ae_pos_of_ae_mul_eq_one {α R : Type*} [MeasurableSpace α] [MulZeroOneClass R]
     [PartialOrder R] [ZeroLEOneClass R] [NeZero (1 : R)] [MulPosReflectLT R] {μ : Measure α}
     {w w' : α → R} (hwpos : ∀ᵐ x ∂μ, 0 < w x) (hww' : ∀ᵐ x ∂μ, w' x * w x = 1) :
@@ -185,14 +193,14 @@ namespace MeasureTheory.Measure
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {f : α → β}
 
-/-- Pushing forward the part of `μ` carried by `s` gives a measure below the pushforward of `μ`.
-No hypothesis on `s` is needed. -/
+/-- Pushing forward the part of {lean}`μ` carried by {lean}`s` gives a measure below the pushforward
+of {lean}`μ`. No hypothesis on {lean}`s` is needed. -/
 theorem map_restrict_le_map (hf : AEMeasurable f μ) (s : Set α) :
     (μ.restrict s).map f ≤ μ.map f :=
   map_mono_of_aemeasurable restrict_le_self hf
 
-/-- A self-map `f : α → α` preserving a measure `μ` (`μ.map f = μ`) on a
-`MeasurableSingletonClass` is `μ`-almost everywhere measurable. -/
+/-- A self-map $`f : \alpha \to \alpha` preserving a measure {lean}`μ` ({lean}`μ.map f = μ`) on a
+{name}`MeasurableSingletonClass` is {lean}`μ`-almost everywhere measurable. -/
 theorem aemeasurable_of_map_eq_self [MeasurableSingletonClass α] {f : α → α} (hf : μ.map f = μ) :
     AEMeasurable f μ := by
   by_cases hα : Nonempty α
@@ -212,8 +220,9 @@ open MeasureTheory
 
 variable {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {f : α → β}
 
-/-- Pushing a measure forward along a measurable embedding `f` and then along any function `g`
-is pushing it forward along `g ∘ f`, with no measurability assumption on `g`. -/
+/-- Pushing a measure forward along a measurable embedding {lean}`f` and then along any function
+{lean}`g` is pushing it forward along $`g \circ f`, with no measurability assumption on {lean}`g`.
+-/
 theorem map_map_measure (hf : MeasurableEmbedding f) (μ : Measure α) (g : β → γ) :
     (μ.map f).map g = μ.map (g ∘ f) := by
   by_cases hg : AEMeasurable g (μ.map f)
@@ -225,8 +234,8 @@ theorem map_map_measure (hf : MeasurableEmbedding f) (μ : Measure α) (g : β �
       rw [Measure.map_of_not_aemeasurable_of_ne_zero hg hμ',
         Measure.map_of_not_aemeasurable_of_ne_zero (hf.aemeasurable_map_iff.not.1 hg) hμ]
 
-/-- For a measurable embedding `f`, pushing a measure forward and evaluating on `f '' s` recovers
-the measure of `s`, with no measurability assumption on `s`. -/
+/-- For a measurable embedding {lean}`f`, pushing a measure forward and evaluating on $`f '' s`
+recovers the measure of {lean}`s`, with no measurability assumption on {lean}`s`. -/
 theorem map_apply_image (hf : MeasurableEmbedding f) (μ : Measure α) (s : Set α) :
     μ.map f (f '' s) = μ s := by
   rw [hf.map_apply, Set.preimage_image_eq _ hf.injective]

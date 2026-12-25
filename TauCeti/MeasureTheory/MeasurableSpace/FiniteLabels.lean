@@ -9,13 +9,17 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite labels in a countably generated measurable space
 
-The finite partitions of a countably generated space have finite index labels. The σ-algebras
-of these labels increase to the ambient σ-algebra. Finite prefixes of `mapNatBool`
-also give finite labels. Their atoms decrease to singletons if the space separates points.
+The finite partitions of a countably generated space have finite index labels. The σ-algebras of
+these labels increase to the ambient σ-algebra. Finite prefixes of
+{forward_lean (ns := MeasurableSpace)}`mapNatBool` also give finite labels. Their atoms decrease to
+singletons if the space separates points.
 -/
 
 public section
@@ -32,7 +36,7 @@ private noncomputable def finitePartitionEquiv (n : ℕ) :
   let := Fintype.ofFinite (countablePartition X n)
   exact Fintype.equivFinOfCardEq Nat.card_eq_fintype_card.symm
 
-/-- The finite index of the atom containing a point in the `n`th countable generating
+/-- The finite index of the atom containing a point in the {lean}`n`th countable generating
 partition. -/
 noncomputable def finiteGeneratingLabel (n : ℕ) (x : X) :
     Fin (Nat.card (countablePartition X n)) :=
@@ -92,7 +96,7 @@ theorem iSup_comap_finiteGeneratingLabel :
   exact le_iSup (fun n ↦ MeasurableSpace.comap (finiteGeneratingLabel X n) inferInstance) n s
     ((comap_finiteGeneratingLabel X n).symm ▸ measurableSet_generateFrom hn)
 
-/-- The first `n` coordinates of the code `mapNatBool`. -/
+/-- The first {lean}`n` coordinates of the code {name}`mapNatBool`. -/
 noncomputable def mapNatBoolPrefix (n : ℕ) (x : X) (i : Fin n) : Bool := mapNatBool X x i
 
 @[simp] theorem mapNatBoolPrefix_apply (n : ℕ) (x : X) (i : Fin n) :

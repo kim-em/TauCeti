@@ -19,62 +19,71 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.Integral.DualPairing
 import TauCeti.Topology.ContinuousMap.CompactlySupported
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz representation theorem for vector fields
 
-Let `Ω` be an open set of a finite-dimensional real normed space `E` and `F` a finite-dimensional
-real normed space. A linear functional `L` on the compactly supported continuous vector fields
-`C_c(Ω, F)` that is bounded on each compact set,
+Let $`\Omega` be an open set of a finite-dimensional real normed space $`E` and $`F` a
+finite-dimensional real normed space. A linear functional $`L` on the compactly supported continuous
+vector fields $`C_c(\Omega, F)` that is bounded on each compact set,
 
-`sup { L f | ‖f x‖ ≤ 1 for all x, tsupport f ⊆ K } < ∞` for every compact `K ⊆ Ω`,
+$`\sup \{ L(f) \mid \|f(x)\| \le 1 \text{ for all } x,\ \operatorname{tsupport}(f) \subseteq K \} < \infty`
+for every compact $`K \subseteq \Omega`,
 
-is integration against a Radon measure with a density of dual norm one:
-there are a regular measure `‖L‖` on `Ω` and a measurable field `τ : Ω → StrongDual ℝ F` with
-`‖τ x‖ = 1` for `‖L‖`-almost every `x`, such that
+is integration against a Radon measure with a density of dual norm one: there are a regular measure
+$`\|L\|` on $`\Omega` and a measurable field
+$`\tau : \Omega \to \operatorname{StrongDual}(\mathbb{R}, F)` with $`\|\tau x\| = 1` for
+$`\|L\|`-almost every $`x`, such that
 
-`L f = ∫ τ(x) (f x) d‖L‖(x)` for every `f ∈ C_c(Ω, F)`,
+$`L(f) = \int \tau(x)(f(x)) \, d\|L\|(x)` for every $`f \in C_c(\Omega, F)`,
 
-and `‖L‖ (U) = sup { L f | ‖f x‖ ≤ 1 for all x, tsupport f ⊆ U }` for every open `U ⊆ Ω`
-(`TauCeti.RealRMK.exists_apply_eq_integral_dual`). Conversely, a functional represented by a
-measure finite on compact sets and a density of dual norm at most one satisfies the bound
-(`TauCeti.RealRMK.exists_le_of_apply_eq_integral`). The measure and the density are unique: any two
-representing pairs with measures finite on compact sets and densities of dual norm one almost
-everywhere have the same measure
-(`TauCeti.RealRMK.measure_eq_of_apply_eq_integral_dual`) and densities that agree almost everywhere
-(`TauCeti.RealRMK.ae_eq_of_apply_eq_integral_dual`).
-When `F` is an inner product space the density is a unit vector field `η : Ω → F`, with
-`L f = ∫ ⟪η x, f x⟫ d‖L‖(x)` (`TauCeti.RealRMK.exists_apply_eq_integral_inner`, with uniqueness
-`TauCeti.RealRMK.measure_eq_of_apply_eq_integral_inner` and
-`TauCeti.RealRMK.ae_eq_of_apply_eq_integral_inner`).
+and
+$`\|L\|(U) = \sup \{ L(f) \mid \|f(x)\| \le 1 \text{ for all } x,\ \operatorname{tsupport}(f) \subseteq U \}`
+for every open $`U \subseteq \Omega` ({forward}`TauCeti.RealRMK.exists_apply_eq_integral_dual`).
+Conversely, a functional represented by a measure finite on compact sets and a density of dual norm
+at most one satisfies the bound ({forward}`TauCeti.RealRMK.exists_le_of_apply_eq_integral`). The
+measure and the density are unique: any two representing pairs with measures finite on compact sets
+and densities of dual norm one almost everywhere have the same measure
+({forward}`TauCeti.RealRMK.measure_eq_of_apply_eq_integral_dual`) and densities that agree almost
+everywhere ({forward}`TauCeti.RealRMK.ae_eq_of_apply_eq_integral_dual`). When $`F` is an inner
+product space the density is a unit vector field $`\eta : \Omega \to F`, with
+$`L(f) = \int \langle \eta(x), f(x) \rangle \, d\|L\|(x)`
+({forward}`TauCeti.RealRMK.exists_apply_eq_integral_inner`, with uniqueness
+{forward}`TauCeti.RealRMK.measure_eq_of_apply_eq_integral_inner` and
+{forward}`TauCeti.RealRMK.ae_eq_of_apply_eq_integral_inner`).
 
 This is the form in which the first variation of a varifold of locally bounded first variation
-becomes a vector-valued Radon measure, and in which its total variation `‖δV‖` is defined.
+becomes a vector-valued Radon measure, and in which its total variation $`\|\delta V\|` is defined.
 
 ## The argument
 
-The restriction of `L` to the test vector fields `𝓓(Ω, F)` has locally finite mass, so it has a
-mass measure `‖L‖ = Distribution.massMeasure` and a polar density
-`τ = Distribution.polarDensity` representing it on test fields. A compactly supported continuous
-field is a uniform limit of test fields supported in a fixed compact subset of `Ω`
-(`CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le`), along
-which both `L` and the integral against `τ` converge, so the representation extends to
-`C_c(Ω, F)`. Every test field restricts to a continuous field, and the representation bounds
-`L f` by `‖L‖ (U)` for `f` supported in `U` with `‖f‖ ≤ 1`, which gives the formula on open
-sets.
+The restriction of $`L` to the test vector fields $`\mathcal{D}(\Omega, F)` has locally finite mass,
+so it has a mass measure $`\|L\|`, given by {name}`Distribution.massMeasure` and a polar density
+$`\tau`, given by {name}`Distribution.polarDensity` representing it on test fields. A compactly
+supported continuous field is a uniform limit of test fields supported in a fixed compact subset of
+$`\Omega`
+({name}`CompactlySupportedContinuousMap.exists_isCompact_forall_exists_testFunction_dist_le`), along
+which both $`L` and the integral against $`\tau` converge, so the representation extends to
+$`C_c(\Omega, F)`. Every test field restricts to a continuous field, and the representation bounds
+$`L(f)` by $`\|L\| (U)` for $`f` supported in $`U` with $`\|f\| \le 1`, which gives the formula on
+open sets.
 
-For uniqueness, every representing pair `(μ, τ')` also represents the restriction of `L` to test
-fields, so `μ` is its mass measure (`Distribution.massMeasure_eq_of_apply_eq_integral`) and `τ'`
-is its polar density almost everywhere (`Distribution.ae_eq_polarDensity_of_apply_eq_integral`).
-In the inner product form the restriction is taken to the test fields of class `C^0`, whose mass
-measure and polar vector field are unique (`Distribution.massMeasure_eq_of_apply_eq_integral_inner`,
-`Distribution.ae_eq_polarVector`).
+For uniqueness, every representing pair $`(\mu, \tau')` also represents the restriction of $`L` to
+test fields, so $`\mu` is its mass measure
+({name}`Distribution.massMeasure_eq_of_apply_eq_integral`) and $`\tau'` is its polar density almost
+everywhere ({name}`Distribution.ae_eq_polarDensity_of_apply_eq_integral`). In the inner product form
+the restriction is taken to the test fields of class $`C^0`, whose mass measure and polar vector
+field are unique ({name}`Distribution.massMeasure_eq_of_apply_eq_integral_inner`,
+{name}`Distribution.ae_eq_polarVector`).
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Theorems 4.1 and 4.2 (the Riesz
+* L. Simon, _Lectures on Geometric Measure Theory_, Theorems 4.1 and 4.2 (the Riesz
   representation theorem for vector-valued functionals).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §1.8.
 -/
 
@@ -95,9 +104,9 @@ section Pairing
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **The converse of the Riesz representation theorem for vector fields.** A representation of `L`
-against a measure finite on compact sets, with a density of dual norm at most one, bounds `L` on
-the fields of norm at most one supported in each compact set. -/
+/-- *The converse of the Riesz representation theorem for vector fields.* A representation of
+{lean}`L` against a measure finite on compact sets, with a density of dual norm at most one, bounds
+{lean}`L` on the fields of norm at most one supported in each compact set. -/
 theorem exists_le_of_apply_eq_integral {μ : Measure Ω} [IsFiniteMeasureOnCompacts μ]
     {τ : Ω → StrongDual ℝ F} (hτ : ∀ᵐ x ∂μ, ‖τ x‖ ≤ 1)
     (h : ∀ f : C_c(Ω, F), L f = ∫ x, τ x (f x) ∂μ) (K : Set Ω) (hK : IsCompact K) :
@@ -115,7 +124,7 @@ variable [NormedSpace ℝ E]
   (hL : ∀ K : Set Ω, IsCompact K → ∃ C : ℝ, ∀ f : C_c(Ω, F), tsupport f ⊆ K →
     (∀ x, ‖f x‖ ≤ 1) → L f ≤ C)
 
-/-- The restriction of `L` to test vector fields of class `C^n`. -/
+/-- The restriction of {lean}`L` to test vector fields of class $`C^n`. -/
 private def restrictTest (n : ℕ∞) (L : C_c(Ω, F) →ₗ[ℝ] ℝ) : 𝓓^{n}(Ω, F) →ₗ[ℝ] ℝ where
   toFun φ := L φ.toCompactlySupportedContinuousMap
   map_add' φ ψ := by simp
@@ -123,7 +132,7 @@ private def restrictTest (n : ℕ∞) (L : C_c(Ω, F) →ₗ[ℝ] ℝ) : 𝓓^{n
 
 include hL
 
-/-- The restriction of `L` to test vector fields has locally finite mass. -/
+/-- The restriction of {lean}`L` to test vector fields has locally finite mass. -/
 private lemma hasLocallyFiniteMass_restrictTest : HasLocallyFiniteMass (restrictTest ⊤ L) := by
   refine hasLocallyFiniteMass_def.2 fun K hK hKΩ => ?_
   obtain ⟨C, hC⟩ := hL (((↑) : Ω → E) ⁻¹' K)
@@ -136,7 +145,7 @@ private lemma hasLocallyFiniteMass_restrictTest : HasLocallyFiniteMass (restrict
       rw [TestFunction.toCompactlySupportedContinuousMap_apply]
       exact φ.toBoundedContinuousFunction.norm_coe_le_norm x
 
-/-- The restriction of `L` to test vector fields, a distribution of order zero. -/
+/-- The restriction of {lean}`L` to test vector fields, a distribution of order zero. -/
 private def testCLM : 𝓓(Ω, F) →L[ℝ] ℝ :=
   ⟨restrictTest ⊤ L, (hasLocallyFiniteMass_restrictTest hL).continuous⟩
 
@@ -149,8 +158,8 @@ private lemma hasLocallyFiniteMass_testCLM : HasLocallyFiniteMass (testCLM hL) :
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E]
 
-/-- The polar density of the restriction of `L` to test fields represents `L` on all of
-`C_c(Ω, F)`. -/
+/-- The polar density of the restriction of {lean}`L` to test fields represents {lean}`L` on all of
+$`C_c(\Omega, F)`. -/
 private lemma apply_eq_integral_testCLM (f : C_c(Ω, F)) :
     L f = ∫ x, polarDensity (testCLM hL) x (f x) ∂massMeasure (testCLM hL) := by
   have hT := hasLocallyFiniteMass_testCLM hL
@@ -202,8 +211,8 @@ private lemma apply_eq_integral_testCLM (f : C_c(Ω, F)) :
   have h0 := ge_of_tendsto hlim (eventually_nhdsWithin_of_forall key)
   exact sub_eq_zero.1 (abs_nonpos_iff.1 h0)
 
-/-- The mass measure of the restriction of `L` to test fields is the supremum of `L` over the unit
-fields supported in each open set. -/
+/-- The mass measure of the restriction of {lean}`L` to test fields is the supremum of {lean}`L`
+over the unit fields supported in each open set. -/
 private lemma massMeasure_testCLM_eq_iSup {U : Set Ω} (hU : IsOpen U) :
     massMeasure (testCLM hL) U =
       ⨆ (f : C_c(Ω, F)) (_ : tsupport f ⊆ U) (_ : ∀ x, ‖f x‖ ≤ 1), ENNReal.ofReal (L f) := by
@@ -229,14 +238,14 @@ private lemma massMeasure_testCLM_eq_iSup {U : Set Ω} (hU : IsOpen U) :
       ((ae_norm_polarDensity_eq_one hT).mono fun _ hx => hx.le) hU.measurableSet
       ((subset_tsupport f).trans hfU) hf)
 
-/-- **The Riesz representation theorem for vector fields.** A linear functional `L` on the
-compactly supported continuous fields `C_c(Ω, F)` that is bounded above on the fields of norm at
-most one supported in each compact set is integration against a regular measure `μ` with a
-measurable density `τ` of dual norm one `μ`-almost everywhere: `L f = ∫ τ(x) (f x) dμ(x)`. The
-measure is the total variation of `L`: on an open set `U` it is the supremum of `L f` over the
-fields `f` with `‖f x‖ ≤ 1` supported in `U`. The pair is unique
-(`TauCeti.RealRMK.measure_eq_of_apply_eq_integral_dual`,
-`TauCeti.RealRMK.ae_eq_of_apply_eq_integral_dual`). -/
+/-- *The Riesz representation theorem for vector fields.* A linear functional {lean}`L` on the
+compactly supported continuous fields $`C_c(\Omega, F)` that is bounded above on the fields of norm
+at most one supported in each compact set is integration against a regular measure $`\mu` with a
+measurable density $`\tau` of dual norm one $`\mu`-almost everywhere:
+$`L(f) = \int \tau(x)(f(x)) \, d\mu(x)`. The measure is the total variation of {lean}`L`: on an open
+set $`U` it is the supremum of $`L(f)` over the fields $`f` with $`\|f x\| \le 1` supported in $`U`.
+The pair is unique ({forward}`TauCeti.RealRMK.measure_eq_of_apply_eq_integral_dual`,
+{forward}`TauCeti.RealRMK.ae_eq_of_apply_eq_integral_dual`). -/
 theorem exists_apply_eq_integral_dual :
     ∃ (μ : Measure Ω) (τ : Ω → StrongDual ℝ F), μ.Regular ∧ Measurable τ ∧
       (∀ᵐ x ∂μ, ‖τ x‖ = 1) ∧ (∀ f : C_c(Ω, F), L f = ∫ x, τ x (f x) ∂μ) ∧
@@ -255,7 +264,7 @@ variable [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimension
   [IsFiniteMeasureOnCompacts μ₂] {τ₁ τ₂ : Ω → StrongDual ℝ F}
 
 omit [BorelSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- A representation of `L` on `C_c(Ω, F)` represents its restriction to test fields. -/
+/-- A representation of {lean}`L` on $`C_c(\Omega, F)` represents its restriction to test fields. -/
 private lemma testCLM_apply_eq_integral
     (hL : ∀ K : Set Ω, IsCompact K → ∃ C : ℝ, ∀ f : C_c(Ω, F), tsupport f ⊆ K →
       (∀ x, ‖f x‖ ≤ 1) → L f ≤ C)
@@ -264,8 +273,9 @@ private lemma testCLM_apply_eq_integral
   rw [testCLM_apply, h]
   simp only [TestFunction.toCompactlySupportedContinuousMap_apply]
 
-/-- **Uniqueness of the measure in the Riesz representation.** Two measures finite on compact sets
-that represent the same functional on `C_c(Ω, F)` with densities of dual norm one are equal. -/
+/-- *Uniqueness of the measure in the Riesz representation.* Two measures finite on compact sets
+that represent the same functional on $`C_c(\Omega, F)` with densities of dual norm one are equal.
+-/
 theorem measure_eq_of_apply_eq_integral_dual (hτ₁m : AEStronglyMeasurable τ₁ μ₁)
     (hτ₂m : AEStronglyMeasurable τ₂ μ₂) (hτ₁ : ∀ᵐ x ∂μ₁, ‖τ₁ x‖ = 1)
     (hτ₂ : ∀ᵐ x ∂μ₂, ‖τ₂ x‖ = 1) (h₁ : ∀ f : C_c(Ω, F), L f = ∫ x, τ₁ x (f x) ∂μ₁)
@@ -274,9 +284,9 @@ theorem measure_eq_of_apply_eq_integral_dual (hτ₁m : AEStronglyMeasurable τ�
   exact (massMeasure_eq_of_apply_eq_integral hτ₁m hτ₁ (testCLM_apply_eq_integral hL h₁)).symm.trans
     (massMeasure_eq_of_apply_eq_integral hτ₂m hτ₂ (testCLM_apply_eq_integral hL h₂))
 
-/-- **Uniqueness of the density in the Riesz representation.** Densities of dual norm one that
-represent the same functional on `C_c(Ω, F)` against measures finite on compact sets agree almost
-everywhere. -/
+/-- *Uniqueness of the density in the Riesz representation.* Densities of dual norm one that
+represent the same functional on $`C_c(\Omega, F)` against measures finite on compact sets agree
+almost everywhere. -/
 theorem ae_eq_of_apply_eq_integral_dual (hτ₁m : AEStronglyMeasurable τ₁ μ₁)
     (hτ₂m : AEStronglyMeasurable τ₂ μ₂) (hτ₁ : ∀ᵐ x ∂μ₁, ‖τ₁ x‖ = 1)
     (hτ₂ : ∀ᵐ x ∂μ₂, ‖τ₂ x‖ = 1) (h₁ : ∀ f : C_c(Ω, F), L f = ∫ x, τ₁ x (f x) ∂μ₁)
@@ -295,12 +305,13 @@ variable [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimension
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
   {L : C_c(Ω, G) →ₗ[ℝ] ℝ}
 
-/-- **The Riesz representation theorem for vector fields, inner product form.** A linear
-functional `L` on the compactly supported continuous vector fields `C_c(Ω, G)` that is bounded
+/-- *The Riesz representation theorem for vector fields, inner product form.* A linear functional
+{lean}`L` on the compactly supported continuous vector fields $`C_c(\Omega, G)` that is bounded
 above on the fields of norm at most one supported in each compact set is
-`L f = ∫ ⟪η x, f x⟫ dμ(x)` for a regular measure `μ` and a measurable unit vector field `η`
-(`‖η‖ = 1` `μ`-almost everywhere). On an open set `U`, `μ U` is the supremum of `L f` over the
-fields `f` with `‖f x‖ ≤ 1` supported in `U`. -/
+$`L(f) = \int \langle \eta(x), f(x) \rangle \, d\mu(x)` for a regular measure $`\mu` and a
+measurable unit vector field $`\eta` ($`\|\eta\| = 1` $`\mu`-almost everywhere). On an open set
+$`U`, $`\mu U` is the supremum of $`L(f)` over the fields $`f` with $`\|f x\| \le 1` supported in
+$`U`. -/
 theorem exists_apply_eq_integral_inner [MeasurableSpace G] [BorelSpace G]
     (hL : ∀ K : Set Ω, IsCompact K → ∃ C : ℝ, ∀ f : C_c(Ω, G), tsupport f ⊆ K →
       (∀ x, ‖f x‖ ≤ 1) → L f ≤ C) :
@@ -318,16 +329,16 @@ variable {μ₁ μ₂ : Measure Ω} [IsFiniteMeasureOnCompacts μ₁] [IsFiniteM
   {η₁ η₂ : Ω → G}
 
 omit [BorelSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ G] in
-/-- A representation of `L` on `C_c(Ω, G)` by a vector field represents its restriction to
-test fields of class `C^0`. -/
+/-- A representation of {lean}`L` on $`C_c(\Omega, G)` by a vector field represents its restriction
+to test fields of class $`C^0`. -/
 private lemma restrictTest_apply_eq_integral_inner {μ : Measure Ω} {η : Ω → G}
     (h : ∀ f : C_c(Ω, G), L f = ∫ x, ⟪η x, f x⟫ ∂μ) (φ : 𝓓^{0}(Ω, G)) :
     restrictTest 0 L φ = ∫ x, ⟪η x, φ x⟫ ∂μ := by
   simp [restrictTest, h]
 
-/-- **Uniqueness of the measure in the Riesz representation, inner product form.** Two measures
-finite on compact sets that represent the same functional on `C_c(Ω, G)` with unit vector fields
-are equal. -/
+/-- *Uniqueness of the measure in the Riesz representation, inner product form.* Two measures finite
+on compact sets that represent the same functional on $`C_c(\Omega, G)` with unit vector fields are
+equal. -/
 theorem measure_eq_of_apply_eq_integral_inner (hη₁m : AEStronglyMeasurable η₁ μ₁)
     (hη₂m : AEStronglyMeasurable η₂ μ₂) (hη₁ : ∀ᵐ x ∂μ₁, ‖η₁ x‖ = 1)
     (hη₂ : ∀ᵐ x ∂μ₂, ‖η₂ x‖ = 1) (h₁ : ∀ f : C_c(Ω, G), L f = ∫ x, ⟪η₁ x, f x⟫ ∂μ₁)
@@ -336,8 +347,8 @@ theorem measure_eq_of_apply_eq_integral_inner (hη₁m : AEStronglyMeasurable η
     (restrictTest_apply_eq_integral_inner h₁)).symm.trans
     (massMeasure_eq_of_apply_eq_integral_inner hη₂m hη₂ (restrictTest_apply_eq_integral_inner h₂))
 
-/-- **Uniqueness of the vector field in the Riesz representation, inner product form.** Unit
-vector fields that represent the same functional on `C_c(Ω, G)` against measures finite on compact
+/-- *Uniqueness of the vector field in the Riesz representation, inner product form.* Unit vector
+fields that represent the same functional on $`C_c(\Omega, G)` against measures finite on compact
 sets agree almost everywhere. -/
 theorem ae_eq_of_apply_eq_integral_inner (hη₁m : AEStronglyMeasurable η₁ μ₁)
     (hη₂m : AEStronglyMeasurable η₂ μ₂) (hη₁ : ∀ᵐ x ∂μ₁, ‖η₁ x‖ = 1)

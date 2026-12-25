@@ -10,32 +10,36 @@ import TauCeti.Data.ENNReal.NatCastDiv
 import TauCeti.Data.Fin.Tuple.PrefixCode
 import TauCeti.Data.Fintype.BigOperators
 import TauCeti.MeasureTheory.Measure.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary codes for refining dyadic partitions
 
-Let `D j` be a partition of a measure space into `2 ^ k j` measurable cells of mass `2⁻¹ ^ k j`,
-as for the levels of a dyadic filtration (`TauCeti.DyadicLevel`), such that every cell of `D i` is
-almost everywhere a union of cells of `D j` for `i ≤ j`. Then each cell of `D j` lies almost
-everywhere in a unique cell of `D i`, its ancestor, and the cells of the finest level `D n` can be
-coded by binary words of length `k n` whose first `k i` letters determine the ancestor in `D i`
-(`TauCeti.exists_ancestor_binaryCode`).
+Let $`D(j)` be a partition of a measure space into $`2^k j` measurable cells of mass
+$`{2^{-1}}^k j`, as for the levels of a dyadic filtration
+({name (scope := "TauCeti.MeasureTheory.Measure.DyadicLevel")}`TauCeti.DyadicLevel`), such that
+every cell of $`D(i)` is almost everywhere a union of cells of $`D(j)` for $`i \le j`. Then each
+cell of $`D(j)` lies almost everywhere in a unique cell of $`D(i)`, its ancestor, and the cells of
+the finest level $`D(n)` can be coded by binary words of length $`k(n)` whose first $`k(i)` letters
+determine the ancestor in $`D(i)` ({forward}`TauCeti.exists_ancestor_binaryCode`).
 
-For a partition into `2 ^ K` cells of mass `2⁻¹ ^ K` coded by binary words of length `K`, the
-letters of the code of the cell containing a point are measurable bits. For `j ≤ K`, the points
-whose first `j` bits are prescribed form a prefix cell of mass `2⁻¹ ^ j`
-(`TauCeti.exists_bit_of_equiv`), so the first `K` bits behave like `K` fair coin tosses.
+For a partition into $`2^K` cells of mass $`{2^{-1}}^K` coded by binary words of length $`K`, the
+letters of the code of the cell containing a point are measurable bits. For $`j \le K`, the points
+whose first $`j` bits are prescribed form a prefix cell of mass $`{2^{-1}}^j`
+({forward}`TauCeti.exists_bit_of_equiv`), so the first $`K` bits behave like $`K` fair coin tosses.
 
 ## Main results
 
-* `TauCeti.exists_ancestor_binaryCode`: ancestors of the cells of refining dyadic partitions and a
-  binary code of the finest cells compatible with them.
-* `TauCeti.exists_bit_of_equiv`: measurable bits coding a partition into `2 ^ K` cells of mass
-  `2⁻¹ ^ K`, with prefix cells of mass `2⁻¹ ^ j`.
+* {forward}`TauCeti.exists_ancestor_binaryCode`: ancestors of the cells of refining dyadic
+  partitions and a binary code of the finest cells compatible with them.
+* {forward}`TauCeti.exists_bit_of_equiv`: measurable bits coding a partition into $`2^K` cells of
+  mass $`{2^{-1}}^K`, with prefix cells of mass $`{2^{-1}}^j`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.6.
 -/
 
@@ -48,11 +52,12 @@ namespace TauCeti
 
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Ancestors and binary codes for a refining sequence of dyadic partitions.** Let `D j` be a
-partition of the space into `2 ^ k j` measurable cells of mass `2⁻¹ ^ k j`, such that each cell of
-`D i` is almost everywhere a union of cells of `D j` for `i ≤ j`. Then `k` is monotone, each cell of
-`D j` lies almost everywhere in a cell `anc i j a` of `D i`, and the cells of `D n` are coded by
-binary words of length `k n` whose first `k i` letters determine the ancestor in `D i`. -/
+/-- *Ancestors and binary codes for a refining sequence of dyadic partitions.* Let $`D(j)` be a
+partition of the space into $`2^k j` measurable cells of mass $`{2^{-1}}^k j`, such that each cell
+of $`D(i)` is almost everywhere a union of cells of $`D(j)` for $`i \le j`. Then {lean}`k` is
+monotone, each cell of $`D(j)` lies almost everywhere in a cell $`\operatorname{anc}(i, j, a)` of
+$`D(i)`, and the cells of {lean}`D n` are coded by binary words of length {lean}`k n` whose first
+$`k(i)` letters determine the ancestor in $`D(i)`. -/
 theorem exists_ancestor_binaryCode {k : ℕ → ℕ} {D : ∀ j, Fin (2 ^ k j) → Set Ω}
     (hDm : ∀ j i, MeasurableSet (D j i)) (hμ : ∀ j i, μ (D j i) = 2⁻¹ ^ k j)
     (hdisj : ∀ j, Pairwise (Function.onFun Disjoint (D j))) (hcover : ∀ j, ⋃ i, D j i = univ)
@@ -96,11 +101,12 @@ theorem exists_ancestor_binaryCode {k : ℕ → ℕ} {D : ∀ j, Fin (2 ^ k j) �
         ((hanc j (j + 1) a j.le_succ).trans (hanc i j _ hij)))
       (fun j _ b => (hcard j.le_succ b).2)⟩
 
-/-- **Bits from a binary code of a finite partition.** Let `idx` send each point to the cell of a
-partition into `2 ^ K` cells of mass `2⁻¹ ^ K`, and let `c` code the cells by binary words of
-length `K`. The letters of the code of the cell of a point are measurable bits; the points whose
-first `j ≤ K` bits agree with those of `ω` are the points whose cell codes agree with that of `ω`
-in the first `j` letters, and each prefix cell of length `j` has mass `2⁻¹ ^ j`. -/
+/-- *Bits from a binary code of a finite partition.* Let {lean}`idx` send each point to the cell of
+a partition into $`2^K` cells of mass $`{2^{-1}}^K`, and let {lean}`c` code the cells by binary
+words of length {lean}`K`. The letters of the code of the cell of a point are measurable bits; the
+points whose first $`j \le K` bits agree with those of $`\omega` are the points whose cell codes
+agree with that of $`\omega` in the first $`j` letters, and each prefix cell of length $`j` has mass
+$`{2^{-1}}^j`. -/
 theorem exists_bit_of_equiv {K : ℕ} {idx : Ω → Fin (2 ^ K)} (hidxm : Measurable idx)
     (hμ : ∀ a, μ (idx ⁻¹' {a}) = 2⁻¹ ^ K) (c : Fin (2 ^ K) ≃ (Fin K → Bool)) :
     ∃ bit : ℕ → Ω → Bool, (∀ t, Measurable (bit t)) ∧

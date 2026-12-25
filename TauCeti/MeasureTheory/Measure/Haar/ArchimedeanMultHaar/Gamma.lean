@@ -11,67 +11,83 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gamma integrals on a product of copies of `ℂˣ`
+# Gamma integrals on a product of copies of $`\mathbb{C}^x`
 
-Let `Φ` be a finite type, and give `(ℂˣ)^Φ` the product of the multiplicative Haar measures
-`2 dx dy / (x² + y²)` of its factors (`TauCeti.complexUnitsMultHaar`). For `m : Φ → ℕ`, the *gamma
-weight* is the Gaussian times a character of weight `m`,
-`complexUnitsGammaWeight m a = exp (-∑_τ |a_τ|²) · ∏_τ |a_τ|^{2 m_τ}`, and the *gamma integral* at a
-real `x` is `complexUnitsGammaIntegral m x = ∫ complexUnitsGammaWeight m a · |a| ^ x da`, where
-`|a| = ∏_τ |a_τ|²`. These are the archimedean zeta integrals of the Gaussian test function at a CM
-field, with `Φ` its set of infinite places.
+Let $`\Phi` be a finite type, and give $`(\mathbb{C}^x)^{\Phi}` the product of the multiplicative
+Haar measures $`2 dx dy / (x^2 + y^2)` of its factors ({name}`TauCeti.complexUnitsMultHaar`). For
+$`m : \Phi \to \mathbb{N}`, the *gamma weight* is the Gaussian times a character of weight $`m`,
+$`\operatorname{complexUnitsGammaWeight}(m, a) = \exp(-\sum_{\tau} |a_{\tau}|^2) \cdot \prod_{\tau} |a_{\tau}|^{2 m_{\tau}}`,
+and the _gamma integral_ at a real $`x` is
+$`\operatorname{complexUnitsGammaIntegral}(m, x) = \int \operatorname{complexUnitsGammaWeight}(m, a) \cdot |a|^x \, da`,
+where $`|a| = \prod_{\tau} |a_{\tau}|^2`. These are the archimedean zeta integrals of the Gaussian
+test function at a CM field, with $`\Phi` its set of infinite places.
 
-The integral factors over `Φ`, and each factor is a classical Gamma integral. So for `x` with
-`0 < m_τ + x` for every `τ`, `complexUnitsGammaIntegral m x = ∏_τ 2π · Γ(m_τ + x)`
-(`TauCeti.complexUnitsGammaIntegral_eq_prod`). In particular the integrand is integrable there, the
-gamma integral is positive, and it is real-analytic in `x`.
+The integral factors over $`\Phi`, and each factor is a classical Gamma integral. So for $`x` with
+$`0 < m_{\tau} + x` for every $`\tau`,
+$`\operatorname{complexUnitsGammaIntegral}(m, x) = \prod_{\tau} 2\pi \cdot \Gamma(m_{\tau} + x)`
+({forward}`TauCeti.complexUnitsGammaIntegral_eq_prod`). In particular the integrand is integrable
+there, the gamma integral is positive, and it is real-analytic in $`x`.
 
 ## Main definitions
 
-* `TauCeti.complexUnitsGammaWeight m a`: the Gaussian `exp (-∑_τ |a_τ|²)` times `∏_τ |a_τ|^{2 m_τ}`.
-* `TauCeti.complexUnitsGammaIntegral m x`: the integral of `complexUnitsGammaWeight m a · |a| ^ x`
-  over `(ℂˣ)^Φ`.
+* $`\operatorname{complexUnitsGammaWeight}(m, a)`: the Gaussian $`\exp(-\sum_{\tau} |a_{\tau}|^2)`
+  times $`\prod_{\tau} |a_{\tau}|^{2 m_{\tau}}`.
+* $`\operatorname{complexUnitsGammaIntegral}(m, x)`: the integral of
+  $`\operatorname{complexUnitsGammaWeight}(m, a) \cdot |a|^x` over $`(\mathbb{C}^x)^{\Phi}`.
 
 ## Main results
 
-* `TauCeti.integral_exp_neg_sq_mul_rpow_complexUnitsMultHaar`: the one-variable integral
-  `∫ exp (-|z|²) (|z|²) ^ c d×z` over `ℂˣ` is `2π · Γ(c)` for `0 < c`.
-* `TauCeti.complexUnitsGammaIntegral_eq_prod`:
-  `complexUnitsGammaIntegral m x = ∏_τ 2π · Γ(m_τ + x)`.
-* `TauCeti.complexUnitsGammaIntegral_pos`, `TauCeti.integrable_complexUnitsGammaWeight_mul_rpow`,
-  `TauCeti.analyticOnNhd_complexUnitsGammaIntegral` and
-  `TauCeti.analyticOnNhd_ofReal_complexUnitsGammaIntegral`: when `0 < m_τ + x` for every `τ`, the
-  gamma integral is positive, its integrand is integrable, and it is real-analytic in `x`, as a
-  real-valued and as a complex-valued function.
-* `TauCeti.complexUnitsGammaIntegral_pos_of_le`,
-  `TauCeti.integrable_complexUnitsGammaWeight_mul_rpow_of_le` and
-  `TauCeti.analyticOnNhd_ofReal_complexUnitsGammaIntegral_of_le`: the same for `x > -k`, where
-  `k ≤ m_τ` for every `τ`; the analyticity statement is the complex-valued one.
-* `TauCeti.integral_complexUnitsGammaWeight_piUnits_mul_rpow` and
-  `TauCeti.integrable_complexUnitsGammaWeight_piUnits_mul_rpow`: on the units of `Φ → ℂ`
-  (through `MulEquiv.piUnits`), the gamma integral against any left-invariant measure `μ` finite
-  on compacts is `Measure.haarScalarFactor μ (unitsPiMultHaar Φ)` times
-  `complexUnitsGammaIntegral m x` (for `μ = unitsPiMultHaar Φ` the factor is `1`, by
-  `Measure.haarScalarFactor_self`), and the integrand is integrable when `0 < m_τ + x` for every
-  `τ`.
+* {forward}`TauCeti.integral_exp_neg_sq_mul_rpow_complexUnitsMultHaar`: the one-variable integral
+  $`\int \exp(-|z|^2) (|z|^2)^c \, d^{\times}z` over $`\mathbb{C}^x` is $`2\pi \cdot \Gamma(c)` for
+  $`0 < c`.
+* {forward}`TauCeti.complexUnitsGammaIntegral_eq_prod`:
+  $`\operatorname{complexUnitsGammaIntegral}(m, x) = \prod_{\tau} 2\pi \cdot \Gamma(m_{\tau} + x)`.
+* {forward}`TauCeti.complexUnitsGammaIntegral_pos`,
+  {forward}`TauCeti.integrable_complexUnitsGammaWeight_mul_rpow`,
+  {forward}`TauCeti.analyticOnNhd_complexUnitsGammaIntegral` and
+  {forward}`TauCeti.analyticOnNhd_ofReal_complexUnitsGammaIntegral`: when $`0 < m_{\tau} + x` for
+  every $`\tau`, the gamma integral is positive, its integrand is integrable, and it is
+  real-analytic in $`x`, as a real-valued and as a complex-valued function.
+* {forward}`TauCeti.complexUnitsGammaIntegral_pos_of_le`,
+  {forward}`TauCeti.integrable_complexUnitsGammaWeight_mul_rpow_of_le` and
+  {forward}`TauCeti.analyticOnNhd_ofReal_complexUnitsGammaIntegral_of_le`: the same for $`x > -k`,
+  where $`k \le m_{\tau}` for every $`\tau`; the analyticity statement is the complex-valued one.
+* {forward}`TauCeti.integral_complexUnitsGammaWeight_piUnits_mul_rpow` and
+  {forward}`TauCeti.integrable_complexUnitsGammaWeight_piUnits_mul_rpow`: on the units of
+  $`\Phi \to \mathbb{C}` (through {name}`MulEquiv.piUnits`), the gamma integral against any
+  left-invariant measure $`\mu` finite on compacts is
+  $`\operatorname{haarScalarFactor}(\mu, \operatorname{unitsPiMultHaar}(\Phi))` times
+  $`\operatorname{complexUnitsGammaIntegral}(m, x)` (for
+  $`\mu = \operatorname{unitsPiMultHaar}(\Phi)` the factor is $`1`, by
+  {name (full := MeasureTheory.Measure.haarScalarFactor_self)}`Measure.haarScalarFactor_self`), and
+  the integrand is integrable when $`0 < m_{\tau} + x` for every $`\tau`.
 
 ## Provenance
 
-The definitions and the positivity, integrability and analyticity statements follow
-`New.Exchange.gammaWeight`, `New.Exchange.gammaIntegral`,
-`New.Exchange.integrable_gammaWeight_mul_rpow`, `New.Exchange.gammaWeight_pos`,
-`New.Exchange.gammaIntegral_pos` and `New.Exchange.analyticOnNhd_gammaIntegral` in
-`src/Lib/SiegelWeil/Tower/FunctionalEquation.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC). There
-they are stated on the units of `InfinitePlace E → ℂ` for a CM field `E`, with the Haar measure of
-that group, and proved by a domination bound and a general Mellin-analyticity lemma; the closed form
-is only a remark there. Here they are stated for any finite `Φ` with the product of the Haar
-measures of `ℂˣ`, and all of them are derived from the closed form
-`complexUnitsGammaIntegral_eq_prod`, which is new. The statements on the units of `Φ → ℂ` are in
-the form of `New.Exchange.gammaIntegral` there, an integral against a Haar measure of that group;
-their comparison with the product measure is new.
+The definitions and the positivity, integrability and analyticity statements follow the source's
+gamma weight, the source's gamma integral, the source's integrability lemma for the gamma weight
+times a power, the source's positivity lemma for the gamma weight, the source's positivity lemma for
+the gamma integral and the source's analyticity lemma for the gamma integral in
+[src/Lib/SiegelWeil/Tower/FunctionalEquation.lean][FunctionalEquation] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). There they are stated on the units of $`\operatorname{InfinitePlace}(E) \to \mathbb{C}` for a
+CM field $`E`, with the Haar measure of that group, and proved by a domination bound and a general
+Mellin-analyticity lemma; the closed form is only a remark there. Here they are stated for any
+finite $`\Phi` with the product of the Haar measures of $`\mathbb{C}^x`, and all of them are derived
+from the closed form
+{forward (full := TauCeti.complexUnitsGammaIntegral_eq_prod)}`complexUnitsGammaIntegral_eq_prod`,
+which is new. The statements on the units of $`\Phi \to \mathbb{C}` are in the form of the source's
+gamma integral there, an integral against a Haar measure of that group; their comparison with the
+product measure is new.
+
+[FunctionalEquation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Tower/FunctionalEquation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -82,15 +98,16 @@ namespace TauCeti
 
 variable {Φ : Type*} [Fintype Φ]
 
-/-- The **gamma weight** on `(ℂˣ)^Φ` for a weight `m : Φ → ℕ`: the Gaussian
-`exp (-∑_τ |a_τ|²)` times `∏_τ |a_τ|^{2 m_τ}`. -/
+/-- The *gamma weight* on $`(\mathbb{C}^x)^{\Phi}` for a weight $`m : \Phi \to \mathbb{N}`: the
+Gaussian $`\exp(-\sum_{\tau} |a_{\tau}|^2)` times $`\prod_{\tau} |a_{\tau}|^{2 m_{\tau}}`. -/
 noncomputable def complexUnitsGammaWeight (m : Φ → ℕ) (a : Φ → ℂˣ) : ℝ :=
   rexp (-∑ τ, ‖(a τ : ℂ)‖ ^ 2) * ∏ τ, (‖(a τ : ℂ)‖ ^ 2) ^ m τ
 
-/-- The **gamma integral** `∫ complexUnitsGammaWeight m a · |a| ^ x da` over `(ℂˣ)^Φ`, for the
-product of the Haar measures `2 dx dy / (x² + y²)` of the factors, where `|a| = ∏_τ |a_τ|²`. By
-`TauCeti.complexUnitsGammaIntegral_eq_prod` it is `∏_τ 2π · Γ(m_τ + x)` when every `m_τ + x` is
-positive. -/
+/-- The *gamma integral* $`\int \operatorname{complexUnitsGammaWeight}(m, a) \cdot |a|^x \, da` over
+$`(\mathbb{C}^x)^{\Phi}`, for the product of the Haar measures $`2 dx dy / (x^2 + y^2)` of the
+factors, where $`|a| = \prod_{\tau} |a_{\tau}|^2`. By
+{forward}`TauCeti.complexUnitsGammaIntegral_eq_prod` it is
+$`\prod_{\tau} 2\pi \cdot \Gamma(m_{\tau} + x)` when every $`m_{\tau} + x` is positive. -/
 noncomputable def complexUnitsGammaIntegral (m : Φ → ℕ) (x : ℝ) : ℝ :=
   ∫ a, complexUnitsGammaWeight m a * (∏ τ, ‖(a τ : ℂ)‖ ^ 2) ^ x
     ∂Measure.pi fun _ : Φ ↦ complexUnitsMultHaar
@@ -104,8 +121,9 @@ theorem complexUnitsGammaIntegral_def (m : Φ → ℕ) (x : ℝ) :
       (∏ τ, ‖(a τ : ℂ)‖ ^ 2) ^ x ∂Measure.pi fun _ : Φ ↦ complexUnitsMultHaar :=
   (rfl)
 
-/-- **The Gamma integral on `ℂˣ`.** For `0 < c`, `∫ exp (-|z|²) (|z|²) ^ c d×z = 2π · Γ(c)` for
-the Haar measure `2 dx dy / (x² + y²)`. -/
+/-- *The Gamma integral on $`\mathbb{C}^x`.* For $`0 < c`,
+$`\int \exp(-|z|^2) (|z|^2)^c \, d^{\times}z = 2\pi \cdot \Gamma(c)` for the Haar measure
+$`2 dx dy / (x^2 + y^2)`. -/
 theorem integral_exp_neg_sq_mul_rpow_complexUnitsMultHaar {c : ℝ} (hc : 0 < c) :
     ∫ z : ℂˣ, rexp (-‖(z : ℂ)‖ ^ 2) * (‖(z : ℂ)‖ ^ 2) ^ c ∂complexUnitsMultHaar =
       2 * π * Gamma c := by
@@ -121,8 +139,8 @@ theorem integral_exp_neg_sq_mul_rpow_complexUnitsMultHaar {c : ℝ} (hc : 0 < c)
   rw [h, integral_rpow_mul_exp_neg_rpow two_pos (by linarith), smul_eq_mul]
   ring_nf
 
-/-- The integrand of the gamma integral is the product over `Φ` of the one-variable integrands
-`exp (-|z|²) (|z|²) ^ (m_τ + x)`. -/
+/-- The integrand of the gamma integral is the product over {lean}`Φ` of the one-variable integrands
+$`\exp(-|z|^2) (|z|^2)^{m_{\tau} + x}`. -/
 theorem complexUnitsGammaWeight_mul_rpow_eq_prod (m : Φ → ℕ) (x : ℝ) (a : Φ → ℂˣ) :
     complexUnitsGammaWeight m a * (∏ τ, ‖(a τ : ℂ)‖ ^ 2) ^ x =
       ∏ τ, rexp (-‖(a τ : ℂ)‖ ^ 2) * (‖(a τ : ℂ)‖ ^ 2) ^ ((m τ : ℝ) + x) := by
@@ -135,8 +153,8 @@ theorem complexUnitsGammaWeight_mul_rpow_eq_prod (m : Φ → ℕ) (x : ℝ) (a :
 
 variable {m : Φ → ℕ}
 
-/-- **The gamma integral in closed form.** If `0 < m_τ + x` for every `τ`, then
-`complexUnitsGammaIntegral m x = ∏_τ 2π · Γ(m_τ + x)`. -/
+/-- *The gamma integral in closed form.* If $`0 < m_{\tau} + x` for every $`\tau`, then
+$`\operatorname{complexUnitsGammaIntegral}(m, x) = \prod_{\tau} 2\pi \cdot \Gamma(m_{\tau} + x)`. -/
 theorem complexUnitsGammaIntegral_eq_prod {x : ℝ} (hx : ∀ τ, 0 < (m τ : ℝ) + x) :
     complexUnitsGammaIntegral m x = ∏ τ, 2 * π * Gamma ((m τ : ℝ) + x) := by
   simp_rw [complexUnitsGammaIntegral_def, complexUnitsGammaWeight_mul_rpow_eq_prod]
@@ -144,7 +162,7 @@ theorem complexUnitsGammaIntegral_eq_prod {x : ℝ} (hx : ∀ τ, 0 < (m τ : �
     rexp (-‖(z : ℂ)‖ ^ 2) * (‖(z : ℂ)‖ ^ 2) ^ ((m τ : ℝ) + x))]
   exact Finset.prod_congr rfl fun τ _ ↦ integral_exp_neg_sq_mul_rpow_complexUnitsMultHaar (hx τ)
 
-/-- The gamma integral is positive when `0 < m_τ + x` for every `τ`. -/
+/-- The gamma integral is positive when $`0 < m_{\tau} + x` for every $`\tau`. -/
 theorem complexUnitsGammaIntegral_pos {x : ℝ} (hx : ∀ τ, 0 < (m τ : ℝ) + x) :
     0 < complexUnitsGammaIntegral m x := by
   rw [complexUnitsGammaIntegral_eq_prod hx]
@@ -155,15 +173,15 @@ theorem complexUnitsGammaWeight_pos (a : Φ → ℂˣ) : 0 < complexUnitsGammaWe
   mul_pos (exp_pos _) <| Finset.prod_pos fun τ _ ↦
     pow_pos (pow_pos (norm_pos_iff.2 (a τ).ne_zero) 2) (m τ)
 
-/-- The integrand `complexUnitsGammaWeight m a · |a| ^ x` of the gamma integral is integrable
-when `0 < m_τ + x` for every `τ`. -/
+/-- The integrand $`\operatorname{complexUnitsGammaWeight}(m, a) \cdot |a|^x` of the gamma integral
+is integrable when $`0 < m_{\tau} + x` for every $`\tau`. -/
 theorem integrable_complexUnitsGammaWeight_mul_rpow {x : ℝ} (hx : ∀ τ, 0 < (m τ : ℝ) + x) :
     Integrable (fun a : Φ → ℂˣ ↦ complexUnitsGammaWeight m a * (∏ τ, ‖(a τ : ℂ)‖ ^ 2) ^ x)
       (Measure.pi fun _ : Φ ↦ complexUnitsMultHaar) :=
   Integrable.of_integral_ne_zero (complexUnitsGammaIntegral_pos hx).ne'
 
-/-- The gamma integral is real-analytic on the open half-line of the `x` with `0 < m_τ + x` for
-every `τ`. -/
+/-- The gamma integral is real-analytic on the open half-line of the {lean}`x` with
+$`0 < m_{\tau} + x` for every $`\tau`. -/
 theorem analyticOnNhd_complexUnitsGammaIntegral :
     AnalyticOnNhd ℝ (complexUnitsGammaIntegral m) {x | ∀ τ, 0 < (m τ : ℝ) + x} := by
   intro x hx
@@ -182,12 +200,12 @@ theorem analyticOnNhd_complexUnitsGammaIntegral :
       linarith [hx τ, (n.cast_nonneg : (0 : ℝ) ≤ n)]).comp (analyticAt_const.add analyticAt_id)
 
 /-- The gamma integral, as a complex-valued function, is real-analytic on the open half-line of
-the `x` with `0 < m_τ + x` for every `τ`. -/
+the {lean}`x` with $`0 < m_{\tau} + x` for every $`\tau`. -/
 theorem analyticOnNhd_ofReal_complexUnitsGammaIntegral :
     AnalyticOnNhd ℝ (fun x ↦ (complexUnitsGammaIntegral m x : ℂ)) {x | ∀ τ, 0 < (m τ : ℝ) + x} :=
   fun x hx ↦ (Complex.ofRealCLM.analyticAt _).comp (analyticOnNhd_complexUnitsGammaIntegral x hx)
 
-/-! ### The forms with a lower bound `k ≤ m_τ` -/
+/-! ### The forms with a lower bound $`k \le m_{\tau}` -/
 
 variable {k : ℕ}
 
@@ -196,35 +214,36 @@ private theorem pos_add_of_le (hk : ∀ τ, k ≤ m τ) {x : ℝ} (hx : -(k : �
     0 < (m τ : ℝ) + x := by
   linarith [(Nat.cast_le (α := ℝ)).2 (hk τ)]
 
-/-- The gamma integral is positive for `x > -k`, where `k ≤ m_τ` for every `τ`. -/
+/-- The gamma integral is positive for $`x > -k`, where $`k \le m_{\tau}` for every $`\tau`. -/
 theorem complexUnitsGammaIntegral_pos_of_le (hk : ∀ τ, k ≤ m τ) {x : ℝ} (hx : -(k : ℝ) < x) :
     0 < complexUnitsGammaIntegral m x :=
   complexUnitsGammaIntegral_pos (pos_add_of_le hk hx)
 
-/-- The integrand of the gamma integral is integrable for `x > -k`, where `k ≤ m_τ` for every
-`τ`. -/
+/-- The integrand of the gamma integral is integrable for $`x > -k`, where $`k \le m_{\tau}` for
+every $`\tau`. -/
 theorem integrable_complexUnitsGammaWeight_mul_rpow_of_le (hk : ∀ τ, k ≤ m τ) {x : ℝ}
     (hx : -(k : ℝ) < x) :
     Integrable (fun a : Φ → ℂˣ ↦ complexUnitsGammaWeight m a * (∏ τ, ‖(a τ : ℂ)‖ ^ 2) ^ x)
       (Measure.pi fun _ : Φ ↦ complexUnitsMultHaar) :=
   integrable_complexUnitsGammaWeight_mul_rpow (pos_add_of_le hk hx)
 
-/-- The gamma integral, as a complex-valued function, is real-analytic in `x > -k`, where
-`k ≤ m_τ` for every `τ`. -/
+/-- The gamma integral, as a complex-valued function, is real-analytic in $`x > -k`, where
+$`k \le m_{\tau}` for every $`\tau`. -/
 theorem analyticOnNhd_ofReal_complexUnitsGammaIntegral_of_le (hk : ∀ τ, k ≤ m τ) :
     AnalyticOnNhd ℝ (fun x ↦ (complexUnitsGammaIntegral m x : ℂ)) (Ioi (-(k : ℝ))) :=
   analyticOnNhd_ofReal_complexUnitsGammaIntegral.mono fun _ hx ↦ pos_add_of_le hk hx
 
 section PiUnits
 
-/-! ### The gamma integral on `(Φ → ℂ)ˣ` -/
+/-! ### The gamma integral on $`(\Phi \to \mathbb{C})^x` -/
 
 variable (Φ) (m : Φ → ℕ)
 
-/-- **The gamma integral on `(Φ → ℂ)ˣ`.** For a left-invariant measure `μ` on `(Φ → ℂ)ˣ` that is
-finite on compacts, the integral of the gamma integrand, read through `MulEquiv.piUnits`, is
-`complexUnitsGammaIntegral m x` times `Measure.haarScalarFactor μ (unitsPiMultHaar Φ)`, which
-depends only on `μ` (and is positive when `μ` is a Haar measure). -/
+/-- *The gamma integral on $`(\Phi \to \mathbb{C})^x`.* For a left-invariant measure {lean}`μ` on
+$`(\Phi \to \mathbb{C})^x` that is finite on compacts, the integral of the gamma integrand, read
+through {name}`MulEquiv.piUnits`, is {lean}`complexUnitsGammaIntegral m x` times
+{lean}`Measure.haarScalarFactor μ (unitsPiMultHaar Φ)`, which depends only on {lean}`μ` (and is
+positive when {lean}`μ` is a Haar measure). -/
 theorem integral_complexUnitsGammaWeight_piUnits_mul_rpow (μ : Measure (Φ → ℂ)ˣ)
     [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] (x : ℝ) :
     ∫ a : (Φ → ℂ)ˣ, complexUnitsGammaWeight m (MulEquiv.piUnits a) *
@@ -236,8 +255,8 @@ theorem integral_complexUnitsGammaWeight_piUnits_mul_rpow (μ : Measure (Φ → 
       (fun b ↦ complexUnitsGammaWeight m b * (∏ τ, ‖(b τ : ℂ)‖ ^ 2) ^ x),
     MeasurableEquiv.coe_piUnits]
 
-/-- The gamma integrand on `(Φ → ℂ)ˣ` is integrable against every left-invariant measure that is
-finite on compacts, when `0 < m_τ + x` for every `τ`. -/
+/-- The gamma integrand on $`(\Phi \to \mathbb{C})^x` is integrable against every left-invariant
+measure that is finite on compacts, when $`0 < m_{\tau} + x` for every $`\tau`. -/
 theorem integrable_complexUnitsGammaWeight_piUnits_mul_rpow (μ : Measure (Φ → ℂ)ˣ)
     [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] {x : ℝ} (hx : ∀ τ, 0 < (m τ : ℝ) + x) :
     Integrable (fun a : (Φ → ℂ)ˣ ↦ complexUnitsGammaWeight m (MulEquiv.piUnits a) *

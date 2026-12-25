@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
+set_option doc.verso true
+
 /-!
 # Boolean partitions of measurable families
 

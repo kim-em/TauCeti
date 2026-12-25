@@ -10,19 +10,28 @@ public import Mathlib.Algebra.Ring.Subring.Basic
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 
+set_option doc.verso true
+
 /-!
 # The distributive Haar character and relative indices
 
-In a locally compact additive group with a compact open subgroup `K`, an automorphism sends
-`K` to another compact open subgroup. Its inverse Haar scaling factor is the ratio of the
-indices of their intersection in `K` and in its image. This computes the finite-place modulus
+In a locally compact additive group with a compact open subgroup $`K`, an automorphism sends
+$`K` to another compact open subgroup. Its inverse Haar scaling factor is the ratio of the
+indices of their intersection in $`K` and in its image. This computes the finite-place modulus
 without choosing a Haar normalization. For an integral scalar whose inverse is not integral,
-the image of the compact open subring is proper, so the modulus is at most `1/2`.
+the image of the compact open subring is proper, so the modulus is at most $`1/2`.
 
-The finite-place calculation corresponds to `IntegralPlace.inv_modulus_eq_sqrt_genIndex_sq`
-in `New/Spanning/Frames/BesselVector.lean` and `IsLargeLatticeData.modulus_le_half` in
-`New/Spanning/Frames/FiniteShells.lean` of grh-lean (https://github.com/lsernau/grh-lean, at
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The finite-place calculation corresponds to the source's lemma expressing the inverse modulus of an
+integral place as the square root of the squared generator index in
+[New/Spanning/Frames/BesselVector.lean][BesselVector] and the source's lemma bounding the modulus by
+one half for large lattice data in [New/Spanning/Frames/FiniteShells.lean][FiniteShells] of grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[BesselVector]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/BesselVector.lean
+[FiniteShells]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FiniteShells.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -34,8 +43,8 @@ namespace MeasureTheory
 variable {A G : Type*} [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
   [LocallyCompactSpace A] [Group G] [DistribMulAction G A] [ContinuousConstSMul G A]
 
-/-- The inverse Haar scaling factor is `[K : K ∩ gK] / [gK : K ∩ gK]` for any compact open
-additive subgroup `K`. Neither subgroup has to contain the other. -/
+/-- The inverse Haar scaling factor is $`[K : K \cap gK] / [gK : K \cap gK]` for any compact open
+additive subgroup {lean}`K`. Neither subgroup has to contain the other. -/
 theorem distribHaarChar_inv_eq_relIndex_div (g : G) (K : AddSubgroup A)
     (hc : IsCompact (K : Set A)) (ho : IsOpen (K : Set A)) :
     (distribHaarChar A g)⁻¹ = ((g • K).relIndex K : ℝ≥0) / (K.relIndex (g • K) : ℝ≥0) := by
@@ -83,7 +92,7 @@ theorem distribHaarChar_inv_eq_relIndex_of_smul_le (g : G) (K : AddSubgroup A)
     Nat.cast_one, div_one]
 
 /-- An automorphism sending a compact open additive subgroup strictly into itself has Haar
-scaling factor at most `1/2`. -/
+scaling factor at most $`1/2`. -/
 theorem distribHaarChar_le_inv_two_of_smul_lt (g : G) (K : AddSubgroup A)
     (hc : IsCompact (K : Set A)) (ho : IsOpen (K : Set A)) (hlt : g • K < K) :
     distribHaarChar A g ≤ (2 : ℝ≥0)⁻¹ := by
@@ -103,7 +112,7 @@ end MeasureTheory
 namespace Subring
 
 /-- Multiplication by an integral scalar with nonintegral inverse shrinks the Haar measure
-of a compact open subring by a factor at most `1/2`. The scalar is a unit of the ambient ring,
+of a compact open subring by a factor at most $`1/2`. The scalar is a unit of the ambient ring,
 not of the subring. -/
 theorem distribHaarChar_le_inv_two_of_inv_notMem {R : Type*} [Ring R] [TopologicalSpace R]
     [IsTopologicalAddGroup R] [SeparatelyContinuousMul R] [LocallyCompactSpace R]

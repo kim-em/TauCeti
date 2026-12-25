@@ -16,28 +16,35 @@ import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.Matrix
 import TauCeti.MeasureTheory.Measure.Haar.ResidueClass
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Content indices and their integrals by the ideal zeta sum
 
-Let `R` be a subring of a commutative ring `A` with a measure `μ`. For a vector `p : κ → A` and
-an index `i`, the *content index* `R.contentIndex μ i p` is the measure of the set of the
-`c : A` for which `c * p` has all its entries in `R`, when the entry `p i` is a unit, and `∞`
-otherwise. When `R` is a valuation pair in `A` (`Subring.IsValuationPair`), the `R`-span of the
-entries of `p` is `R ∙ t` for a unit `t` (`Subring.IsValuationPair.exists_unit_forall_mul_mem_iff`),
-the *content* of `p`, and for a Haar measure the content index is `Δ(t)⁻¹ μ(R)`, where
-`Δ = distribHaarChar A` is the modulus.
+Let $`R` be a subring of a commutative ring $`A` with a measure $`\mu`. For a vector
+$`p : \kappa \to A` and an index $`i`, the _content index_
+$`\operatorname{contentIndex}_R(\mu, i, p)` is the measure of the set of the $`c : A` for which
+$`c \cdot p` has all its entries in $`R`, when the entry $`p(i)` is a unit, and $`\infty` otherwise.
+When $`R` is a valuation pair in $`A` ({name}`Subring.IsValuationPair`), the $`R`-span of the
+entries of $`p` is $`R \cdot t` for a unit $`t`
+({name}`Subring.IsValuationPair.exists_unit_forall_mul_mem_iff`), the _content_ of $`p`, and for a
+Haar measure the content index is $`\Delta(t)^{-1} \mu(R)`, where
+$`\Delta = \operatorname{distribHaarChar}(A)` is the modulus.
 
-The main result bounds the integral of a power of the content index of a block of coordinates
-by the ideal zeta sum `ζ_R(m) = ∑_I [R : I]^(-m)` of `R` (`Module.submoduleZeta`). Let `A` be a
-locally compact second countable Hausdorff ring, `R` a compact subring that is a valuation pair
-in `A`, `μ` a Haar measure with `μ R = 1` for which almost every element of `A` is a unit, and let
-`ι` be split into two parts `n` and `κ` by `σ : n ⊕ κ ≃ ι`, with `#κ = s + k` and `m ≤ k`. For
-`V ∈ GL_ι(R)`, a unit `β` and `i ∈ κ`, the integral of `c_i((V w)|_κ)^s` over the vectors `w`
-with `β w` integral is at most `ζ_R(m) Δ(β)^-(#n + k)`
-(`Subring.setLIntegral_contentIndex_pow_le`). The integrand is sorted by the ideal `t β R` of `R`,
-`t` the content of `(V w)|_κ`: the vectors `w` of one ideal lie in a box whose volume cancels
-the content index, and the index `[R : t β R] = Δ(t β)⁻¹` is counted by the ideal zeta sum.
+The main result bounds the integral of a power of the content index of a block of coordinates by the
+ideal zeta sum $`\zeta_R(m) = \sum_I [R : I]^{-m}` of $`R` ({name}`Module.submoduleZeta`). Let $`A`
+be a locally compact second countable Hausdorff ring, $`R` a compact subring that is a valuation
+pair in $`A`, $`\mu` a Haar measure with $`\mu R = 1` for which almost every element of $`A` is a
+unit, and let $`\iota` be split into two parts $`n` and $`\kappa` by
+$`\sigma : n \oplus \kappa \simeq \iota`, with $`\#\kappa = s + k` and $`m \le k`. For
+$`V \in \operatorname{GL}_{\iota}(R)`, a unit $`\beta` and $`i \in \kappa`, the integral of
+$`c_i((V w)|_{\kappa})^s` over the vectors $`w` with $`\beta w` integral is at most
+$`\zeta_R(m) \Delta(\beta)^{-(\#n + k)}` ({forward}`Subring.setLIntegral_contentIndex_pow_le`). The
+integrand is sorted by the ideal $`t \beta R` of $`R`, $`t` the content of $`(V w)|_{\kappa}`: the
+vectors $`w` of one ideal lie in a box whose volume cancels the content index, and the index
+$`[R : t \beta R] = \Delta(t \beta)^{-1}` is counted by the ideal zeta sum.
 
 Bounds of this kind enter the estimates, uniform in the norm, for the masses of the classes of
 vectors with a prescribed hermitian norm at a product of finitely many completions of a number
@@ -45,23 +52,27 @@ field.
 
 ## Main definitions and results
 
-* `Subring.contentIndex`: the content index of a vector at an index.
-* `Subring.contentIndex_eq_inv_distribHaarChar_mul`: for a content `t`, the content index is
-  `Δ(t)⁻¹ μ(R)`.
-* `Subring.setLIntegral_contentIndex_pow_le`: the ideal zeta bound for the integral of a power of
-  the content index of a block of coordinates.
+* {forward}`Subring.contentIndex`: the content index of a vector at an index.
+* {forward}`Subring.contentIndex_eq_inv_distribHaarChar_mul`: for a content $`t`, the content index
+  is $`\Delta(t)^{-1} \mu(R)`.
+* {forward}`Subring.setLIntegral_contentIndex_pow_le`: the ideal zeta bound for the integral of a
+  power of the content index of a block of coordinates.
 
 ## References
 
 The content index, the content of a vector and the ideal zeta bound follow
-`New.Floors.IntegralPlace.contentIndex`, `New.Floors.IntegralPlace.exists_content` and
-`New.Floors.IntegralPlace.lintegral_contentIndex_pow_le` in
-`grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean` of
+the source's content index definition, the source's lemma on the existence of the content and
+the source's ideal zeta bound for the integral of a power of the content index in
+[grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean][FinitePlaceDensity] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC). There the
-content comes from the Hermite form of the vector; here it comes from the principality of the
-finitely generated `R`-submodules of `A` (`Subring.IsValuationPair.isPrincipal_of_fg`), and the
-change of variables `w ↦ V w` is the statement that `V` has Haar character one.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC). There the content comes from the Hermite form of the vector; here it comes from the
+principality of the finitely generated $`R`-submodules of $`A`
+({name}`Subring.IsValuationPair.isPrincipal_of_fg`), and the change of variables $`w \mapsto V w` is
+the statement that $`V` has Haar character one.
+
+[FinitePlaceDensity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -77,8 +88,9 @@ section ContentIndex
 
 variable {κ : Type*}
 
-/-- The content index at `i` of a vector `p : κ → A`: the measure of the set of the `c : A` such
-that `c * p j ∈ R` for every `j`, when `p i` is a unit, and `∞` otherwise. -/
+/-- The content index at {lean}`i` of a vector $`p : \kappa \to A`: the measure of the set of the
+$`c : A` such that $`c \cdot p(j) \in R` for every $`j`, when {lean}`p i` is a unit, and $`\infty`
+otherwise. -/
 noncomputable def contentIndex (i : κ) (p : κ → A) : ℝ≥0∞ :=
   ⨅ _ : IsUnit (p i), μ {c | ∀ j, c * p j ∈ R}
 
@@ -96,9 +108,10 @@ theorem contentIndex_of_not_isUnit (h : ¬IsUnit (p i)) : R.contentIndex μ i p 
 variable [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A] [BorelSpace A]
   [μ.IsAddHaarMeasure] [μ.Regular]
 
-/-- **The content index of a vector with a given content.** If `p i` is a unit and `t` is a
-content of `p`, that is `c * p j ∈ R` for every `j` exactly when `t * c ∈ R`, then the content
-index of `p` at `i` is `Δ(t)⁻¹ μ(R)`, where `Δ = distribHaarChar A`. -/
+/-- *The content index of a vector with a given content.* If {lean}`p i` is a unit and {lean}`t` is
+a content of {lean}`p`, that is $`c \cdot p(j) \in R` for every $`j` exactly when
+$`t \cdot c \in R`, then the content index of {lean}`p` at {lean}`i` is $`\Delta(t)^{-1} \mu(R)`,
+where $`\Delta = \operatorname{distribHaarChar}(A)`. -/
 theorem contentIndex_eq_inv_distribHaarChar_mul (h : IsUnit (p i)) {t : Aˣ}
     (ht : ∀ c, (∀ j, c * p j ∈ R) ↔ (t : A) * c ∈ R) :
     R.contentIndex μ i p = (distribHaarChar A t : ℝ≥0∞)⁻¹ * μ R := by
@@ -112,9 +125,10 @@ section ZetaBound
 variable {R μ} [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A]
   [SecondCountableTopology A] [BorelSpace A] [μ.IsAddHaarMeasure]
 
-/-- The arithmetic of the ideal zeta bound: with `a = Δ(t)`, `b = Δ(β)` and `a b ≤ 1`, the index
-`(a b)⁻¹` of the ideal `t β R`, raised to the power `m ≤ k`, times the `s`-th power of the content
-index `a⁻¹`, times the volume `b⁻¹^#n a^(s + k)` of the box, is at most `b⁻¹^(#n + k)`. -/
+/-- The arithmetic of the ideal zeta bound: with $`a = \Delta(t)`, $`b = \Delta(\beta)` and
+$`a b \le 1`, the index $`(a b)^{-1}` of the ideal $`t \beta R`, raised to the power $`m \le k`,
+times the {lean}`s`-th power of the content index $`a^{-1}`, times the volume
+$`(b^{-1})^{\#n} a^{s + k}` of the box, is at most $`(b^{-1})^{\#n + k}`. -/
 private theorem inv_mul_pow_mul_le {a b : ℝ≥0} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a * b ≤ 1)
     {m k s d : ℕ} (hm : m ≤ k) :
     (a * b)⁻¹ ^ m * a⁻¹ ^ s * (b⁻¹ ^ d * a ^ (s + k)) ≤ b⁻¹ ^ (d + k) := by
@@ -128,15 +142,15 @@ private theorem inv_mul_pow_mul_le {a b : ℝ≥0} (ha : a ≠ 0) (hb : b ≠ 0)
     _ = b⁻¹ ^ (d + k) := by rw [mul_inv_cancel₀ ha, one_pow, mul_one]
 
 variable (R) in
-/-- The box of the vectors `y` with `β y_j ∈ R` for `j` in the first part `n` and `β y_j ∈ I`
-for `j` in the second part `κ`, for an ideal `I` of `R`. -/
+/-- The box of the vectors $`y` with $`\beta y_j \in R` for $`j` in the first part {lean}`n` and
+$`\beta y_j \in I` for $`j` in the second part {lean}`κ`, for an ideal {lean}`I` of {lean}`R`. -/
 private abbrev box {ι n κ : Type*} (σ : n ⊕ κ ≃ ι) (β : Aˣ) (I : Ideal R) : Set (ι → A) :=
   Set.univ.pi fun j ↦ Sum.elim (fun _ ↦ {x : A | (β : A) * x ∈ R})
     (fun _ ↦ {x : A | (β : A) * x ∈ Subtype.val '' (I : Set R)}) (σ.symm j)
 
-/-- The bound for the vectors whose content `t` gives the ideal `I = t β R`: the index of `I` to
-the power `m`, times the content index `Δ(t)⁻¹` to the power `s`, times the volume of the box of
-`I`, is at most `Δ(β)^-(#n + k)`. -/
+/-- The bound for the vectors whose content {lean}`t` gives the ideal $`I = t \beta R`: the index of
+$`I` to the power {lean}`m`, times the content index $`\Delta(t)^{-1}` to the power {lean}`s`, times
+the volume of the box of $`I`, is at most $`\Delta(\beta)^{-(\#n + k)}`. -/
 private theorem cardQuot_pow_mul_mul_measure_box_le (hR : IsCompact (R : Set A))
     (hRo : IsOpen (R : Set A)) (hμ : μ R = 1) {ι n κ : Type*} [Fintype ι] [Fintype n]
     [Fintype κ] (σ : n ⊕ κ ≃ ι) {t β : Aˣ} (htβ : ((t * β : Aˣ) : A) ∈ R) {s k m : ℕ}
@@ -178,14 +192,16 @@ private theorem cardQuot_pow_mul_mul_measure_box_le (hR : IsCompact (R : Set A))
   simp only [← ENNReal.coe_pow, ← ENNReal.coe_mul]
   exact ENNReal.coe_le_coe.2 (inv_mul_pow_mul_le hΔt hΔβ hab hm)
 
-/-- **The ideal zeta bound for the integral of a content index.** Let `R` be a compact subring of
-a locally compact second countable Hausdorff commutative ring `A`, a valuation pair in `A`, and let
-`μ` be a Haar measure with `μ R = 1` for which almost every element of `A` is a unit. Split `ι`
-into two parts by `σ : n ⊕ κ ≃ ι`, and let `#κ = s + k` with `m ≤ k`. For `V ∈ GL_ι(R)`, a unit
-`β` and `i ∈ κ`, the integral over the vectors `w` with `β w` integral of the `s`-th power of the
-content index at `i` of the coordinates of `V w` indexed by `κ` is at most
-`ζ_R(m) Δ(β)^-(#n + k)`, where `ζ_R(m) = Module.submoduleZeta R R m` is the ideal zeta sum of `R`
-and `Δ = distribHaarChar A`. -/
+/-- *The ideal zeta bound for the integral of a content index.* Let {lean}`R` be a compact subring
+of a locally compact second countable Hausdorff commutative ring {lean}`A`, a valuation pair in
+{lean}`A`, and let {lean}`μ` be a Haar measure with {lean}`μ R = 1` for which almost every element
+of {lean}`A` is a unit. Split {lean}`ι` into two parts by $`\sigma : n \oplus \kappa \simeq \iota`,
+and let $`\#\kappa = s + k` with $`m \le k`. For $`V \in \operatorname{GL}_{\iota}(R)`, a unit
+{lean}`β` and $`i \in \kappa`, the integral over the vectors $`w` with $`\beta w` integral of the
+{lean}`s`-th power of the content index at {lean}`i` of the coordinates of $`V w` indexed by
+{lean}`κ` is at most $`\zeta_R(m) \Delta(\beta)^{-(\#n + k)}`, where $`\zeta_R(m) =`
+{lean}`Module.submoduleZeta R R m` is the ideal zeta sum of {lean}`R` and
+$`\Delta = \operatorname{distribHaarChar}(A)`. -/
 theorem setLIntegral_contentIndex_pow_le (hRv : R.IsValuationPair) (hR : IsCompact (R : Set A))
     (hμ : μ R = 1) (hunit : ∀ᵐ a ∂μ, IsUnit a) {ι n κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype n] [Fintype κ] (σ : n ⊕ κ ≃ ι) (i : κ) (V : GL ι R) (β : Aˣ) {s k m : ℕ}

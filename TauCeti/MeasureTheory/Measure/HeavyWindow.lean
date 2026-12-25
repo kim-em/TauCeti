@@ -9,60 +9,65 @@ public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.MeasureTheory.Covering.PackingNumber
 import TauCeti.Order.Filter.AtTopBot.Cluster
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heavy windows of finite measures on the line
 
-Let `ν` be a finite measure on `ℝ`, `δ > 0` and `ℓ > 0`. Call a window `(s, s + ℓ)` *heavy* if
-`δ ≤ ν (s, s + ℓ)`. Windows starting at heights more than `ℓ` apart are disjoint, so at most
-`ν ℝ / δ` of them are heavy at once. This file shows that the heavy windows are therefore
-gathered around finitely many heights, and that along a sequence of such measures with a common
-bound on their masses these heights can be taken to drift apart.
+Let $`\nu` be a finite measure on $`\mathbb{R}`, $`\delta > 0` and $`\mathcal{l} > 0`. Call a window
+$`(s, s + \mathcal{l})` _heavy_ if $`\delta \le \nu (s, s + \mathcal{l})`. Windows starting at
+heights more than $`\mathcal{l}` apart are disjoint, so at most $`\nu \mathbb{R} / \delta` of them
+are heavy at once. This file shows that the heavy windows are therefore gathered around finitely
+many heights, and that along a sequence of such measures with a common bound on their masses these
+heights can be taken to drift apart.
 
-* **One measure.** There is a finite set `T` of starting points of heavy windows with
-  `#T * δ ≤ ν ℝ` such that every heavy window starts within `ℓ` of a point of `T`
-  (`MeasureTheory.Measure.exists_finset_forall_le_measure_Ioo_imp_exists_abs_sub_le`). Its
-  points are the starts of the windows centred at an `ℓ`-net of centres of heavy windows whose
-  closed balls of radius `ℓ / 2`, each containing a heavy window, are pairwise disjoint
-  (`TauCeti.exists_finset_isCover_pairwiseDisjoint_closedBall`).
-* **Sequences of measures.** Combining this with the clustering of finite sets of reals of
-  bounded cardinality around drifting heights
-  (`TauCeti.exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le`), for measures `ν k` on
-  `ℝ` of masses at most `E < ∞`, along a subsequence there are finitely many heights `σ i n`
-  drifting apart, each the start of a heavy window of `ν (φ n)`, such that every heavy window of
-  `ν (φ n)` starts within a fixed distance `D` of one of them
-  (`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le`).
-* **Measures on a half-line.** If moreover every `ν k` vanishes on `(-∞, a]`, the heights can be
-  taken to escape to `∞`, all of them above `a`, at the price of covering only the heavy windows
-  starting at least a fixed distance above `a`
-  (`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`).
-  A lowest height staying bounded along a subsequence is dropped: its heavy windows start a
-  bounded distance above `a`. The mirror statement for measures vanishing on `[a, ∞)` has heights
-  escaping to `-∞`
-  (`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Ici_eq_zero`).
-* **Measures on a band.** If every `ν k` vanishes on `(-∞, a]` and on `[b k, ∞)`, the heights can
-  be taken to escape from both ends of the band, `σ i n - a → ∞` and `b (φ n) - σ i n → ∞`, at the
-  price of covering only the heavy windows starting a fixed distance inside the band (in the
-  namespace `TauCeti`,
-  `exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_Ici_eq_zero`).
-  A highest height staying a bounded distance below `b (φ n)` along a subsequence is dropped as
-  well.
+* *One measure.* There is a finite set $`T` of starting points of heavy windows with
+  $`\#T \cdot \delta \le \nu(\mathbb{R})` such that every heavy window starts within $`\mathcal{l}`
+  of a point of $`T`
+  ({forward}`MeasureTheory.Measure.exists_finset_forall_le_measure_Ioo_imp_exists_abs_sub_le`). Its
+  points are the starts of the windows centred at an $`\mathcal{l}`-net of centres of heavy windows
+  whose closed balls of radius $`\mathcal{l} / 2`, each containing a heavy window, are pairwise
+  disjoint ({name}`TauCeti.exists_finset_isCover_pairwiseDisjoint_closedBall`).
+* *Sequences of measures.* Combining this with the clustering of finite sets of reals of bounded
+  cardinality around drifting heights
+  ({name}`TauCeti.exists_strictMono_forall_mem_exists_abs_sub_le_of_card_le`), for measures $`\nu k`
+  on $`\mathbb{R}` of masses at most $`E < \infty`, along a subsequence there are finitely many
+  heights $`\sigma i n` drifting apart, each the start of a heavy window of $`\nu(\varphi(n))`, such
+  that every heavy window of $`\nu(\varphi(n))` starts within a fixed distance $`D` of one of them
+  ({forward}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le`).
+* *Measures on a half-line.* If moreover every $`\nu k` vanishes on $`(-\infty, a]`, the heights can
+  be taken to escape to $`\infty`, all of them above $`a`, at the price of covering only the heavy
+  windows starting at least a fixed distance above $`a`
+  ({forward}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`).
+  A lowest height staying bounded along a subsequence is dropped: its heavy windows start a bounded
+  distance above $`a`. The mirror statement for measures vanishing on $`[a, \infty)` has heights
+  escaping to $`-\infty`
+  ({forward}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Ici_eq_zero`).
+* *Measures on a band.* If every $`\nu k` vanishes on $`(-\infty, a]` and on $`[b k, \infty)`, the
+  heights can be taken to escape from both ends of the band, $`\sigma i n - a \to \infty` and
+  $`b(\varphi(n)) - \sigma i n \to \infty`, at the price of covering only the heavy windows starting
+  a fixed distance inside the band (in the namespace TauCeti,
+  {forward (full := TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_Ici_eq_zero)}`exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_Ici_eq_zero`).
+  A highest height staying a bounded distance below $`b(\varphi(n))` along a subsequence is dropped
+  as well.
 
-For the energy distributions of a sequence of Floer cylinders of bounded energy along the
-`s`-axis (`TauCeti.stripMeasure`), these heights are where the levels of a breaking limit are read
-off: away from them, every window of length `ℓ` carries energy less than `δ`. For Floer solutions
-on a half-cylinder, as on an end of a punctured surface read in an end chart, the heights on a
-half-line are where the levels breaking off along the end are read, while the energy at bounded
-heights stays with the limit on the surface. For Floer solutions on the long necks of a family of
-punctured surfaces, the heights on a band are where the levels breaking off along the necks are
-read, while the energy a bounded distance from either end of a neck stays with the limits on the
-pieces at its ends.
+For the energy distributions of a sequence of Floer cylinders of bounded energy along the $`s`-axis
+({name (scope := "TauCeti.MeasureTheory.Measure.Strip")}`TauCeti.stripMeasure`), these heights are
+where the levels of a breaking limit are read off: away from them, every window of length
+$`\mathcal{l}` carries energy less than $`\delta`. For Floer solutions on a half-cylinder, as on an
+end of a punctured surface read in an end chart, the heights on a half-line are where the levels
+breaking off along the end are read, while the energy at bounded heights stays with the limit on the
+surface. For Floer solutions on the long necks of a family of punctured surfaces, the heights on a
+band are where the levels breaking off along the necks are read, while the energy a bounded distance
+from either end of a neck stays with the limits on the pieces at its ends.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories up to breaking.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on choosing the levels of a breaking sequence.
 -/
 
@@ -73,10 +78,11 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.Measure
 
-/-- **The heavy windows of a finite measure start near finitely many heights.** Let `ν` be a
-measure on `ℝ` of finite total mass, `δ ≠ 0` and `ℓ > 0`. There is a finite set `T` of starting
-points of windows `(τ, τ + ℓ)` of measure at least `δ`, with `#T * δ ≤ ν ℝ`, such that every
-window `(s, s + ℓ)` of measure at least `δ` starts within `ℓ` of a point of `T`. -/
+/-- *The heavy windows of a finite measure start near finitely many heights.* Let {lean}`ν` be a
+measure on $`\mathbb{R}` of finite total mass, $`\delta \ne 0` and $`\mathcal{l} > 0`. There is a
+finite set $`T` of starting points of windows $`(\tau, \tau + \mathcal{l})` of measure at least
+{lean}`δ`, with $`\#T \cdot \delta \le \nu(\mathbb{R})`, such that every window
+$`(s, s + \mathcal{l})` of measure at least {lean}`δ` starts within {lean}`ℓ` of a point of $`T`. -/
 theorem exists_finset_forall_le_measure_Ioo_imp_exists_abs_sub_le (ν : Measure ℝ)
     (hν : ν univ ≠ ∞) {δ : ℝ≥0∞} (hδ : δ ≠ 0) {ℓ : ℝ} (hℓ : 0 < ℓ) :
     ∃ T : Finset ℝ, (T.card : ℝ≥0∞) * δ ≤ ν univ ∧ (∀ τ ∈ T, δ ≤ ν (Ioo τ (τ + ℓ))) ∧
@@ -108,12 +114,14 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- **The heavy windows of a sequence of measures cluster around drifting heights.** Let `ν k` be
-measures on `ℝ` of total masses at most `E < ∞`, and let `δ ≠ 0` and `ℓ > 0`. Then there are a
-subsequence `φ`, a number `m` of heights `σ i n` (`i < m`) and a distance `D`, such that the
-heights drift apart, `σ j n - σ i n → ∞` for `i < j < m`, each height starts a window
-`(σ i n, σ i n + ℓ)` of `ν (φ n)`-measure at least `δ`, and every window `(s, s + ℓ)` of
-`ν (φ n)`-measure at least `δ` starts within `D` of one of the heights. -/
+/-- *The heavy windows of a sequence of measures cluster around drifting heights.* Let $`\nu k` be
+measures on $`\mathbb{R}` of total masses at most $`E < \infty`, and let $`\delta \ne 0` and
+$`\mathcal{l} > 0`. Then there are a subsequence $`\varphi`, a number $`m` of heights $`\sigma i n`
+($`i < m`) and a distance $`D`, such that the heights drift apart,
+$`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, each height starts a window
+$`(\sigma i n, \sigma i n + \mathcal{l})` of $`\nu(\varphi(n))`-measure at least {lean}`δ`, and
+every window $`(s, s + \mathcal{l})` of $`\nu(\varphi(n))`-measure at least {lean}`δ` starts within
+$`D` of one of the heights. -/
 theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {δ : ℝ≥0∞} (hδ : δ ≠ 0) {ℓ : ℝ} (hℓ : 0 < ℓ) :
@@ -138,10 +146,10 @@ theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le
   refine ⟨i, hi, ?_⟩
   exact (abs_sub_le s τ (σ i n)).trans (by linarith)
 
-/-- The heights of `TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le` for
-measures vanishing on `(-∞, a]`, with the lowest height dropped when it stays bounded along a
-subsequence: the remaining heights tend to `∞`, and every heavy window starting far enough above
-`a` starts near one of them. -/
+/-- The heights of {name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le` for
+measures vanishing on $`(-\infty, a]`, with the lowest height dropped when it stays bounded along a
+subsequence: the remaining heights tend to $`\infty`, and every heavy window starting far enough
+above {lean}`a` starts near one of them. -/
 private theorem exists_strictMono_forall_tendsto_atTop_of_measure_Iic_eq_zero
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {a : ℝ} (ha : ∀ k, ν k (Iic a) = 0) {δ : ℝ≥0∞} (hδ : δ ≠ 0) {ℓ : ℝ} (hℓ : 0 < ℓ) :
@@ -180,18 +188,20 @@ private theorem exists_strictMono_forall_tendsto_atTop_of_measure_Iic_eq_zero
       exact tendsto_atTop.2 fun C ↦ (hb hi C).mono fun _ h ↦ h.le
     · exact hup i hi0 hi
 
-/-- **The heavy windows of measures on a half-line cluster around heights escaping to `∞`.** Let
-`ν k` be measures on `ℝ` vanishing on `(-∞, a]`, of total masses at most `E < ∞`, and let `δ ≠ 0`
-and `ℓ > 0`. Then there are a subsequence `φ`, a number `m` of heights `σ i n` (`i < m`) and a
-distance `D`, such that the heights drift apart, `σ j n - σ i n → ∞` for `i < j < m`, and escape
-to `∞`, `σ i n → ∞`, all of them above `a`; each height starts a window `(σ i n, σ i n + ℓ)` of
-`ν (φ n)`-measure at least `δ`; and every window `(s, s + ℓ)` of `ν (φ n)`-measure at least `δ`
-starting at `s ≥ a + D` starts within `D` of one of the heights.
+/-- *The heavy windows of measures on a half-line cluster around heights escaping to $`\infty`.* Let
+$`\nu k` be measures on $`\mathbb{R}` vanishing on $`(-\infty, a]`, of total masses at most
+$`E < \infty`, and let $`\delta \ne 0` and $`\mathcal{l} > 0`. Then there are a subsequence
+$`\varphi`, a number $`m` of heights $`\sigma i n` ($`i < m`) and a distance $`D`, such that the
+heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, and escape to
+$`\infty`, $`\sigma i n \to \infty`, all of them above {lean}`a`; each height starts a window
+$`(\sigma i n, \sigma i n + \mathcal{l})` of $`\nu(\varphi(n))`-measure at least {lean}`δ`; and
+every window $`(s, s + \mathcal{l})` of $`\nu(\varphi(n))`-measure at least {lean}`δ` starting at
+$`s \ge a + D` starts within $`D` of one of the heights.
 
-Heavy windows near `a` are not represented by a height: for the energy distributions of Floer
-solutions on the half-cylinder `(a, ∞) × ℝ`, as on an end of a punctured surface, they belong to
-the limit on the surface itself, and the heights are where the levels breaking off along the end
-are read. -/
+Heavy windows near {lean}`a` are not represented by a height: for the energy distributions of Floer
+solutions on the half-cylinder $`(a, \infty) \times \mathbb{R}`, as on an end of a punctured
+surface, they belong to the limit on the surface itself, and the heights are where the levels
+breaking off along the end are read. -/
 theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {a : ℝ} (ha : ∀ k, ν k (Iic a) = 0) {δ : ℝ≥0∞} (hδ : δ ≠ 0) {ℓ : ℝ} (hℓ : 0 < ℓ) :
@@ -212,10 +222,10 @@ theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure
     fun i hi n ↦ hheavy i hi (n + N), fun n s hs h ↦ hcov (n + N) s hs h⟩
 
 
-/-- The heights of `TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le` for
-measures vanishing on `[a, ∞)`, with the highest height dropped when it stays bounded along a
-subsequence: the remaining heights tend to `-∞`, and every heavy window starting far enough below
-`a` starts near one of them. -/
+/-- The heights of {name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le` for
+measures vanishing on $`[a, \infty)`, with the highest height dropped when it stays bounded along a
+subsequence: the remaining heights tend to $`-\infty`, and every heavy window starting far enough
+below {lean}`a` starts near one of them. -/
 private theorem exists_strictMono_forall_tendsto_atBot_of_measure_Ici_eq_zero
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {a : ℝ} (ha : ∀ k, ν k (Ici a) = 0) {δ : ℝ≥0∞} (hδ : δ ≠ 0) {ℓ : ℝ} (hℓ : 0 < ℓ) :
@@ -257,15 +267,17 @@ private theorem exists_strictMono_forall_tendsto_atBot_of_measure_Ici_eq_zero
     · simp only [not_and, not_exists, not_frequently, not_le] at hb
       exact tendsto_atBot.2 fun C ↦ (hb (by omega) C).mono fun _ h ↦ h.le
 
-/-- **The heavy windows of measures on a half-line cluster around heights escaping to `-∞`.** Let
-`ν k` be measures on `ℝ` vanishing on `[a, ∞)`, of total masses at most `E < ∞`, and let `δ ≠ 0`
-and `ℓ > 0`. Then there are a subsequence `φ`, a number `m` of heights `σ i n` (`i < m`) and a
-distance `D`, such that the heights drift apart, `σ j n - σ i n → ∞` for `i < j < m`, and escape
-to `-∞`, `σ i n → -∞`, the windows `(σ i n, σ i n + ℓ)` all lying below `a`; each of these windows
-has `ν (φ n)`-measure at least `δ`; and every window `(s, s + ℓ)` of `ν (φ n)`-measure at least
-`δ` with `s + D ≤ a` starts within `D` of one of the heights. This is the mirror image of
-`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`,
-for the negative end of a half-cylinder `(-∞, a) × ℝ`. -/
+/-- *The heavy windows of measures on a half-line cluster around heights escaping to $`-\infty`.*
+Let $`\nu k` be measures on $`\mathbb{R}` vanishing on $`[a, \infty)`, of total masses at most
+$`E < \infty`, and let $`\delta \ne 0` and $`\mathcal{l} > 0`. Then there are a subsequence
+$`\varphi`, a number $`m` of heights $`\sigma i n` ($`i < m`) and a distance $`D`, such that the
+heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, and escape to
+$`-\infty`, $`\sigma i n \to -\infty`, the windows $`(\sigma i n, \sigma i n + \mathcal{l})` all
+lying below {lean}`a`; each of these windows has $`\nu(\varphi(n))`-measure at least {lean}`δ`; and
+every window $`(s, s + \mathcal{l})` of $`\nu(\varphi(n))`-measure at least {lean}`δ` with
+$`s + D \le a` starts within $`D` of one of the heights. This is the mirror image of
+{name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`,
+for the negative end of a half-cylinder $`(-\infty, a) \times \mathbb{R}`. -/
 theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Ici_eq_zero
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {a : ℝ} (ha : ∀ k, ν k (Ici a) = 0) {δ : ℝ≥0∞} (hδ : δ ≠ 0) {ℓ : ℝ} (hℓ : 0 < ℓ) :
@@ -286,11 +298,12 @@ theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure
     fun i hi n ↦ hheavy i hi (n + N), fun n s hs h ↦ hcov (n + N) s hs h⟩
 
 /-- The heights of
-`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`
-for measures `ν k` vanishing on `(-∞, a]` and on `[b k, ∞)`, with the highest height dropped when
-it stays a bounded distance below `b (φ n)` along a subsequence: the remaining heights also escape
-from the top of the band, `b (φ n) - σ i n → ∞`, and every heavy window starting far enough above
-`a` and below `b (φ n)` starts near one of them. -/
+{name}`TauCeti.exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_eq_zero`
+for measures $`\nu k` vanishing on $`(-\infty, a]` and on $`[b k, \infty)`, with the highest height
+dropped when it stays a bounded distance below $`b(\varphi(n))` along a subsequence: the remaining
+heights also escape from the top of the band, $`b(\varphi(n)) - \sigma i n \to \infty`, and every
+heavy window starting far enough above {lean}`a` and below $`b(\varphi(n))` starts near one of them.
+-/
 private theorem exists_strictMono_forall_tendsto_sub_atTop_of_measure_Iic_Ici_eq_zero
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {a : ℝ} (ha : ∀ k, ν k (Iic a) = 0) {b : ℕ → ℝ} (hb : ∀ k, ν k (Ici (b k)) = 0)
@@ -341,19 +354,21 @@ private theorem exists_strictMono_forall_tendsto_sub_atTop_of_measure_Iic_Ici_eq
     · simp only [not_and, not_exists, not_frequently, not_le] at hc
       exact tendsto_atTop.2 fun C ↦ (hc (by omega) C).mono fun _ h ↦ h.le
 
-/-- **The heavy windows of measures on a band cluster around heights escaping from both ends.**
-Let `ν k` be measures on `ℝ` vanishing on `(-∞, a]` and on `[b k, ∞)`, of total masses at most
-`E < ∞`, and let `δ ≠ 0` and `ℓ > 0`. Then there are a subsequence `φ`, a number `m` of heights
-`σ i n` (`i < m`) and a distance `D`, such that the heights drift apart, `σ j n - σ i n → ∞` for
-`i < j < m`, and escape from both ends of the band, `σ i n - a → ∞` and `b (φ n) - σ i n → ∞`, the
-windows `(σ i n, σ i n + ℓ)` all lying in `(a, b (φ n))`; each of these windows has
-`ν (φ n)`-measure at least `δ`; and every window `(s, s + ℓ)` of `ν (φ n)`-measure at least `δ`
-with `a + D ≤ s` and `s + D ≤ b (φ n)` starts within `D` of one of the heights.
+/-- *The heavy windows of measures on a band cluster around heights escaping from both ends.* Let
+$`\nu k` be measures on $`\mathbb{R}` vanishing on $`(-\infty, a]` and on $`[b k, \infty)`, of total
+masses at most $`E < \infty`, and let $`\delta \ne 0` and $`\mathcal{l} > 0`. Then there are a
+subsequence $`\varphi`, a number $`m` of heights $`\sigma i n` ($`i < m`) and a distance $`D`, such
+that the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j < m`, and escape
+from both ends of the band, $`\sigma i n - a \to \infty` and
+$`b(\varphi(n)) - \sigma i n \to \infty`, the windows $`(\sigma i n, \sigma i n + \mathcal{l})` all
+lying in $`(a, b(\varphi(n)))`; each of these windows has $`\nu(\varphi(n))`-measure at least
+{lean}`δ`; and every window $`(s, s + \mathcal{l})` of $`\nu(\varphi(n))`-measure at least {lean}`δ`
+with $`a + D \le s` and $`s + D \le b(\varphi(n))` starts within $`D` of one of the heights.
 
 Heavy windows a bounded distance from either end of the band are not represented by a height: for
-the energy distributions of Floer solutions on the long necks `(a, b k) × ℝ` of a family of
-punctured surfaces, they belong to the limits on the pieces at the two ends of the necks, and the
-heights are where the levels breaking off along the necks are read. -/
+the energy distributions of Floer solutions on the long necks $`(a, b k) \times \mathbb{R}` of a
+family of punctured surfaces, they belong to the limits on the pieces at the two ends of the necks,
+and the heights are where the levels breaking off along the necks are read. -/
 theorem exists_strictMono_forall_le_measure_Ioo_imp_exists_abs_sub_le_of_measure_Iic_Ici_eq_zero
     (ν : ℕ → MeasureTheory.Measure ℝ) {E : ℝ≥0∞} (hE : E ≠ ∞) (hν : ∀ k, ν k univ ≤ E)
     {a : ℝ} (ha : ∀ k, ν k (Iic a) = 0) {b : ℕ → ℝ} (hb : ∀ k, ν k (Ici (b k)) = 0)

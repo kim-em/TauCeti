@@ -7,20 +7,24 @@ module
 
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic functions of negation-invariant measures
 
-The characteristic function of the reflected measure `μ.neg`, the image of `μ` under `x ↦ -x`,
-is the complex conjugate of the characteristic function of `μ`
-(`MeasureTheory.charFun_neg_measure`). Since a finite measure on a complete second-countable real
-inner product space is determined by its characteristic function, such a measure is invariant
-under negation exactly when its characteristic function is real-valued
-(`MeasureTheory.isNegInvariant_iff_forall_charFun_im_eq_zero`).
+The characteristic function of the reflected measure $`-\mu`, the image of $`\mu` under
+$`x \mapsto -x`, is the complex conjugate of the characteristic function of $`\mu`
+({forward}`MeasureTheory.charFun_neg_measure`). Since a finite measure on a complete
+second-countable real inner product space is determined by its characteristic function, such a
+measure is invariant under negation exactly when its characteristic function is real-valued
+({forward}`MeasureTheory.isNegInvariant_iff_forall_charFun_im_eq_zero`).
 
-On the real line, `charFun μ (-t) = conj (charFun μ t)` makes the real part of a characteristic
-function even, so its integral is twice the real part of the integral over `t > 0`
-(`MeasureTheory.integral_re_charFun_eq_two_mul_re_setIntegral_Ioi`).
+On the real line,
+$`\operatorname{charFun}(\mu, -t) = \operatorname{conj}(\operatorname{charFun}(\mu, t))` makes the
+real part of a characteristic function even, so its integral is twice the real part of the integral
+over $`t > 0` ({forward}`MeasureTheory.integral_re_charFun_eq_two_mul_re_setIntegral_Ioi`).
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] {μ : Measure E}
 
-/-- The characteristic function of the reflected measure `μ.neg` is the complex conjugate of the
-characteristic function of `μ`. -/
+/-- The characteristic function of the reflected measure {lean}`μ.neg` is the complex conjugate of
+the characteristic function of {lean}`μ`. -/
 theorem charFun_neg_measure (t : E) : charFun μ.neg t = conj (charFun μ t) := by
   rw [Measure.neg, ← charFun_neg, charFun_apply, charFun_apply,
     integral_map (by fun_prop) (by fun_prop)]
@@ -51,9 +55,9 @@ end MeasureTheory
 
 namespace MeasureTheory
 
-/-- The real part of the characteristic function of a measure on `ℝ` is even, so if the
-characteristic function is integrable on `t > 0`, the integral of its real part over `ℝ` is twice
-the real part of its integral over `t > 0`. -/
+/-- The real part of the characteristic function of a measure on $`\mathbb{R}` is even, so if the
+characteristic function is integrable on $`t > 0`, the integral of its real part over $`\mathbb{R}`
+is twice the real part of its integral over $`t > 0`. -/
 theorem integral_re_charFun_eq_two_mul_re_setIntegral_Ioi {μ : Measure ℝ}
     (hμ : IntegrableOn (charFun μ) (Set.Ioi 0)) :
     ∫ t, (charFun μ t).re = 2 * (∫ t in Set.Ioi (0 : ℝ), charFun μ t).re := by

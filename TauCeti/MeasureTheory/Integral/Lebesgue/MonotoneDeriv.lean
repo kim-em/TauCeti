@@ -10,22 +10,25 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integrals of the derivative of a monotone function
 
-A monotone function `f : ℝ → ℝ` is differentiable almost everywhere, and Mathlib bounds the
-integral of its derivative over an interval by the increment of `f`
-(`MonotoneOn.intervalIntegral_deriv_mem_uIcc`). This file records two consequences on unbounded
-domains, for `f` bounded below by `c`:
+A monotone function $`f : \mathbb{R} \to \mathbb{R}` is differentiable almost everywhere, and
+Mathlib bounds the integral of its derivative over an interval by the increment of $`f`
+({name}`MonotoneOn.intervalIntegral_deriv_mem_uIcc`). This file records two consequences on
+unbounded domains, for $`f` bounded below by $`c`:
 
-* `Monotone.setLIntegral_Iic_deriv_le`: `∫_{(-∞, v]} f' ≤ f(v) - c`;
-* `Monotone.lintegral_exp_mul_deriv_le`: for `η > 0`,
-  `∫ e ^ (-η u) f'(u) du ≤ η ∫ e ^ (-η u) (f(u) - c) du`.
+* {forward}`Monotone.setLIntegral_Iic_deriv_le`: $`\int_{(-\infty, v]} f' \le f(v) - c`;
+* {forward}`Monotone.lintegral_exp_mul_deriv_le`: for $`\eta > 0`,
+  $`\int e^{-\eta u} f'(u) \, du \le \eta \int e^{-\eta u} (f(u) - c) \, du`.
 
 The second one is an integration by parts in which the boundary terms and any singular part of
 the distributional derivative only help. It follows from the first by writing
-`e ^ (-η u) = η ∫_u^∞ e ^ (-η v) dv` and exchanging the order of integration.
+$`e^{-\eta u} = \eta \int_u^{\infty} e^{-\eta v} dv` and exchanging the order of integration.
 -/
 
 public section
@@ -35,8 +38,8 @@ open scoped ENNReal
 
 variable {f : ℝ → ℝ} {c : ℝ}
 
-/-- For a monotone `f` bounded below by `c`, the integral of `f'` over `(-∞, v]` is at most
-`f(v) - c`. -/
+/-- For a monotone {lean}`f` bounded below by {lean}`c`, the integral of $`f'` over $`(-\infty, v]`
+is at most $`f(v) - c`. -/
 theorem Monotone.setLIntegral_Iic_deriv_le (hf : Monotone f) (hc : ∀ u, c ≤ f u) (v : ℝ) :
     ∫⁻ u in Iic v, ENNReal.ofReal (deriv f u) ≤ ENNReal.ofReal (f v - c) := by
   have hU : Iic v = ⋃ n : ℕ, Ioc (v - n) v := by
@@ -57,8 +60,9 @@ theorem Monotone.setLIntegral_Iic_deriv_le (hf : Monotone f) (hc : ∀ u, c ≤ 
   rw [uIcc_of_le (sub_nonneg.2 (hf hle))] at this
   linarith [this.2, hc (v - n)]
 
-/-- **Exponentially weighted integrals of the derivative of a monotone function.** For a monotone
-`f` bounded below by `c` and `η > 0`, `∫ e ^ (-η u) f'(u) du ≤ η ∫ e ^ (-η u) (f(u) - c) du`. -/
+/-- *Exponentially weighted integrals of the derivative of a monotone function.* For a monotone
+{lean}`f` bounded below by {lean}`c` and $`\eta > 0`,
+$`\int e^{-\eta u} f'(u) \, du \le \eta \int e^{-\eta u} (f(u) - c) \, du`. -/
 theorem Monotone.lintegral_exp_mul_deriv_le (hf : Monotone f) (hc : ∀ u, c ≤ f u) {η : ℝ}
     (hη : 0 < η) :
     ∫⁻ u, ENNReal.ofReal (Real.exp (-η * u) * deriv f u) ≤

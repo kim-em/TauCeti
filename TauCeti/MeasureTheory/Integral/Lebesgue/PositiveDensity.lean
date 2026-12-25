@@ -8,13 +8,18 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite measure from a finite integral of a positive continuous density
 
-A continuous real density `ρ` has a positive minimum on a nonempty compact set `K` on which it is
-positive. So if `∫⁻ x in A ∩ S, ofReal (ρ x) ∂ν` is finite and `K ⊆ S`, then `ν (A ∩ K)` is finite
-(`TauCeti.measure_inter_ne_top_of_setLIntegral_ne_top`), for every set `A` and every measure `ν`.
+A continuous real density $`\rho` has a positive minimum on a nonempty compact set $`K` on which it
+is positive. So if $`\int^{-}_{A \cap S} \operatorname{ofReal}(\rho(x)) \, d\nu(x)` is finite and
+$`K \subseteq S`, then $`\nu (A \cap K)` is finite
+({forward}`TauCeti.measure_inter_ne_top_of_setLIntegral_ne_top`), for every set $`A` and every
+measure $`\nu`.
 -/
 
 public section
@@ -27,8 +32,9 @@ open scoped ENNReal
 variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
   {ν : Measure α} {ρ : α → ℝ} {A S K : Set α}
 
-/-- If a continuous density `ρ`, positive on a compact set `K ⊆ S`, has finite set integral
-`∫⁻ x in A ∩ S, ofReal (ρ x) ∂ν`, then `ν (A ∩ K)` is finite. -/
+/-- If a continuous density {lean}`ρ`, positive on a compact set $`K \subseteq S`, has finite set
+integral $`\int^{-}_{A \cap S} \operatorname{ofReal}(\rho(x)) \, d\nu(x)`, then {lean}`ν (A ∩ K)` is
+finite. -/
 theorem measure_inter_ne_top_of_setLIntegral_ne_top (hρ : Continuous ρ) (hK : IsCompact K)
     (hpos : ∀ x ∈ K, 0 < ρ x) (hKS : K ⊆ S)
     (h : ∫⁻ x in A ∩ S, ENNReal.ofReal (ρ x) ∂ν ≠ ∞) : ν (A ∩ K) ≠ ∞ := by

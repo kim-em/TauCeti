@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 public import TauCeti.MeasureTheory.Measure.IntegerValued.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic decomposition of integer-valued measures
@@ -20,27 +23,27 @@ Dirac occurrences. The indexing counts occurrences, not distinct locations: a po
 mass three contributes three Dirac measures. This is the measure-theoretic reconstruction
 underlying enumeration and independent marking of point configurations.
 
-The argument first identifies the support of an outer regular integer-valued measure
-with its positive-mass singletons. Finite restrictions then show that a σ-finite
-integer-valued measure has no diffuse remainder. We use the existing atomic/diffuse
-measure decomposition and expand each finite natural singleton mass into occurrences.
-No topology or local finiteness is required in the standard Borel reconstruction theorem.
-On a nonempty space the occurrences can be numbered by an initial segment `{n | n < κ}` of `ℕ`,
-for some `κ : ℕ∞` (`MeasureTheory.Measure.IsIntegerValued.exists_eq_sum_ite_dirac`).
-They can also be indexed by the naturals below the total mass
-(`MeasureTheory.Measure.IsIntegerValued.exists_eq_sum_dirac_lt_floor`), so that a finite one is
-the sum `∑ᵢ δ_{xᵢ}` over a finite tuple `x : Fin k → X`
-(`MeasureTheory.Measure.IsIntegerValued.exists_eq_sum_fin_dirac`).
-An integer-valued measure has finitely many atoms in a set of finite mass
-(`MeasureTheory.Measure.IsIntegerValued.finite_inter_positiveSingletons`). On a standard Borel
-space a σ-finite one has finite mass in every set with finitely many atoms
-(`MeasureTheory.Measure.IsIntegerValued.finite_inter_positiveSingletons_iff`), and it vanishes
-on a set exactly when the set contains none of its atoms
-(`MeasureTheory.Measure.IsIntegerValued.measure_eq_zero_iff_disjoint_positiveSingletons`).
+The argument first identifies the support of an outer regular integer-valued measure with its
+positive-mass singletons. Finite restrictions then show that a σ-finite integer-valued measure has
+no diffuse remainder. We use the existing atomic/diffuse measure decomposition and expand each
+finite natural singleton mass into occurrences. No topology or local finiteness is required in the
+standard Borel reconstruction theorem. On a nonempty space the occurrences can be numbered by an
+initial segment $`\{n \mid n < \kappa\}` of $`\mathbb{N}`, for some $`\kappa` of type {lean}`ℕ∞`
+({forward}`MeasureTheory.Measure.IsIntegerValued.exists_eq_sum_ite_dirac`). They can also be indexed
+by the naturals below the total mass
+({forward}`MeasureTheory.Measure.IsIntegerValued.exists_eq_sum_dirac_lt_floor`), so that a finite
+one is the sum $`\sum_i \delta_{x_i}` over a finite tuple $`x \colon \operatorname{Fin}(k) \to X`
+({forward}`MeasureTheory.Measure.IsIntegerValued.exists_eq_sum_fin_dirac`). An integer-valued
+measure has finitely many atoms in a set of finite mass
+({forward}`MeasureTheory.Measure.IsIntegerValued.finite_inter_positiveSingletons`). On a standard
+Borel space a σ-finite one has finite mass in every set with finitely many atoms
+({forward}`MeasureTheory.Measure.IsIntegerValued.finite_inter_positiveSingletons_iff`), and it
+vanishes on a set exactly when the set contains none of its atoms
+({forward}`MeasureTheory.Measure.IsIntegerValued.measure_eq_zero_iff_disjoint_positiveSingletons`).
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 6 (point measures and their atomic representations).
 -/
 
@@ -96,8 +99,8 @@ theorem IsIntegerValued.eq_zero_of_nullSingletonClass [StandardBorelSpace X]
 /-- The diffuse remainder of a σ-finite integer-valued measure on a standard Borel
 space vanishes.
 
-The hypothesis `hμ` precedes the instance arguments so that `simp` checks it before searching for a
-`StandardBorelSpace X` instance. -/
+The hypothesis {lean}`hμ` precedes the instance arguments so that {tactic}`simp` checks it before
+searching for a {lean}`StandardBorelSpace X` instance. -/
 @[simp]
 theorem IsIntegerValued.diffusePart_eq_zero (hμ : μ.IsIntegerValued) [StandardBorelSpace X]
     [SigmaFinite μ] : μ.diffusePart = 0 := by
@@ -109,8 +112,8 @@ theorem IsIntegerValued.diffusePart_eq_zero (hμ : μ.IsIntegerValued) [Standard
 
 /-- A σ-finite integer-valued measure on a standard Borel space equals its atomic part.
 
-The hypothesis `hμ` precedes the instance arguments so that `simp` checks it before searching for a
-`StandardBorelSpace X` instance. -/
+The hypothesis {lean}`hμ` precedes the instance arguments so that {tactic}`simp` checks it before
+searching for a {lean}`StandardBorelSpace X` instance. -/
 @[simp]
 theorem IsIntegerValued.atomicPart_eq_self (hμ : μ.IsIntegerValued) [StandardBorelSpace X]
     [SigmaFinite μ] : μ.atomicPart = μ := by
@@ -142,8 +145,8 @@ theorem IsIntegerValued.eq_sum_dirac [StandardBorelSpace X] [SigmaFinite μ]
         measure_singleton_lt_top
       simp [hn, smul_apply, smul_eq_mul]
 
-/-- Number the individual occurrences of a σ-finite integer-valued measure injectively by
-natural numbers: the measure is the sum over `ℕ` of the Dirac occurrences, extended by zero at
+/-- Number the individual occurrences of a σ-finite integer-valued measure injectively by natural
+numbers: the measure is the sum over $`\mathbb{N}` of the Dirac occurrences, extended by zero at
 indices that number no occurrence. -/
 private theorem IsIntegerValued.eq_sum_extend_dirac [StandardBorelSpace X] [SigmaFinite μ]
     (hμ : μ.IsIntegerValued)
@@ -209,10 +212,10 @@ theorem IsIntegerValued.exists_eq_sum_dirac [StandardBorelSpace X] [SigmaFinite 
       simpa using not_congr Encodable.decode₂_ne_none_iff |>.mpr hn
     simp [Function.extend_apply' _ _ _ hn, hnone]
 
-/-- A σ-finite integer-valued measure on a nonempty standard Borel space is the sum of the
-Dirac measures at the first `κ` terms of a sequence, for some `κ : ℕ∞`; terms with index at least
-`κ` are ignored. Repeated locations retain multiplicities. This is an existence result, not a
-measurable choice of the sequence. -/
+/-- A σ-finite integer-valued measure on a nonempty standard Borel space is the sum of the Dirac
+measures at the first $`\kappa` terms of a sequence, for some $`\kappa` of type {lean}`ℕ∞`; terms
+with index at least $`\kappa` are ignored. Repeated locations retain multiplicities. This is an
+existence result, not a measurable choice of the sequence. -/
 theorem IsIntegerValued.exists_eq_sum_ite_dirac [StandardBorelSpace X] [SigmaFinite μ]
     [Nonempty X] (hμ : μ.IsIntegerValued) :
     ∃ (κ : ℕ∞) (x : ℕ → X),

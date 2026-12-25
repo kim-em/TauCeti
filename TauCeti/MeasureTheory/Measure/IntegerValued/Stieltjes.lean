@@ -10,22 +10,24 @@ public import TauCeti.MeasureTheory.Measure.IntegerValued.Basic
 public import TauCeti.MeasureTheory.Measure.Stieltjes
 public import TauCeti.Topology.Order.Cadlag
 
+set_option doc.verso true
+
 /-!
 # Counting measures from Stieltjes functions
 
 A Stieltjes function on the half-line whose increments from zero are natural numbers defines,
-through Mathlib's `StieltjesFunction.measure`, an integer-valued measure. Integrality follows
+through Mathlib's {name}`StieltjesFunction.measure`, an integer-valued measure. Integrality follows
 from the generating π-system of initial intervals. The counting measure of a natural-valued path
-itself is `countingPathMeasure`, which is measurable in the path.
+itself is {forward}`MeasureTheory.Measure.countingPathMeasure`, which is measurable in the path.
 
-Conversely, the natural-valued cumulative count `t ↦ ⌊μ (0,t]⌋` of a locally finite
-integer-valued measure is a counting path: it starts at zero, is nondecreasing and
-right-continuous, and at a positive time some earlier count is at most the mass of that time
-below. In particular a simple measure has a count path with jumps of size at most one.
+Conversely, the natural-valued cumulative count $`t \mapsto \lfloor\mu (0,t]\rfloor` of a locally
+finite integer-valued measure is a counting path: it starts at zero, is nondecreasing and
+right-continuous, and at a positive time some earlier count is at most the mass of that time below.
+In particular a simple measure has a count path with jumps of size at most one.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapters 2 and 7, for counting measures and their temporal count paths.
 -/
 

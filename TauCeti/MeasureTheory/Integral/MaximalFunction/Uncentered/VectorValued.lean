@@ -7,53 +7,58 @@ module
 
 public import TauCeti.MeasureTheory.Integral.MaximalFunction.VectorValued
 public import TauCeti.MeasureTheory.Integral.UncenteredMaximalFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector-valued maximal inequality for the uncentred maximal function
 
-Let `μ` be an additive Haar measure on a real normed space `E` of dimension `n`, and let `M_u` be
-the uncentred Hardy–Littlewood maximal function (`TauCeti.uncenteredMaximalFunction`): at `x` it is
-the supremum of the averages of `‖f‖` over all open balls containing `x`. For `E = Fin d → ℝ` with
-its sup norm these balls are the open cubes, so `M_u` is then the uncentred cube maximal function.
+Let $`\mu` be an additive Haar measure on a real normed space $`E` of dimension $`n`, and let $`M_u`
+be the uncentred Hardy–Littlewood maximal function ({name}`TauCeti.uncenteredMaximalFunction`): at
+$`x` it is the supremum of the averages of $`\|f\|` over all open balls containing $`x`. For
+{forward_lean}`E = Fin d → ℝ` with its sup norm these balls are the open cubes, so $`M_u` is then
+the uncentred cube maximal function.
 
-This file proves the vector-valued maximal inequality of Fefferman and Stein for `M_u`. For
-`1 < r < ∞` and a countable family `fᵢ`, the `ℓʳ`-valued maximal function
-`x ↦ (∑' i, (M_u fᵢ x) ^ r) ^ (1 / r)` is of weak type `(1, 1)` and bounded on `Lᵖ(ℓʳ)` for every
-`1 < p < ∞`.
+This file proves the vector-valued maximal inequality of Fefferman and Stein for $`M_u`. For
+$`1 < r < \infty` and a countable family $`f_i`, the $`\mathcal{l}^r`-valued maximal function
+$`x \mapsto \left(\sum_i (M_u f_i(x))^r\right)^{1/r}` is of weak type $`(1, 1)` and bounded on
+$`L^p(\mathcal{l}^r)` for every $`1 < p < \infty`.
 
 Each bound follows from the same bound for the centred maximal function
-`TauCeti.maximalFunction` and the pointwise comparison `M_u f ≤ 2ⁿ M f`
-(`TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction`). Applied in each coordinate it
-gives `∑' i, (M_u fᵢ) ^ r ≤ (2ⁿ) ^ r ∑' i, (M fᵢ) ^ r`
-(`TauCeti.tsum_uncenteredMaximalFunction_rpow_le`), so the `ℓʳ`-valued uncentred maximal function is
-at most `2ⁿ` times the centred one. The constants are therefore those of the centred inequalities,
-multiplied by `2ⁿ` in the weak-type bound and by `(2ⁿ) ^ p` in the bounds for the `p`-th power of
-the `Lᵖ(ℓʳ)` norm.
+{name}`TauCeti.maximalFunction` and the pointwise comparison $`M_u f \le 2^n M f`
+({name}`TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction`). Applied in each
+coordinate it gives $`\sum_i (M_u f_i)^r \le (2^n)^r \sum_i (M f_i)^r`
+({forward}`TauCeti.tsum_uncenteredMaximalFunction_rpow_le`), so the $`\mathcal{l}^r`-valued
+uncentred maximal function is at most $`2^n` times the centred one. The constants are therefore
+those of the centred inequalities, multiplied by $`2^n` in the weak-type bound and by $`(2^n)^p` in
+the bounds for the $`p`-th power of the $`L^p(\mathcal{l}^r)` norm.
 
-At the endpoint `r = ∞`, the coordinatewise uncentred maximal functions of an `ℓ^∞`-valued function
-are treated in `TauCeti.exists_memLp_lp_uncenteredMaximalFunction`.
+At the endpoint $`r = \infty`, the coordinatewise uncentred maximal functions of an
+$`\mathcal{l}^{\infty}`-valued function are treated in
+{name (scope := "TauCeti.MeasureTheory.Integral.MaximalFunction.Coordinatewise")}`TauCeti.exists_memLp_lp_uncenteredMaximalFunction`.
 
 ## Main declarations
 
-* `TauCeti.tsum_uncenteredMaximalFunction_rpow_le`,
-  `TauCeti.tsum_uncenteredMaximalFunction_rpow_rpow_le`: the pointwise comparison
-  `∑' i, (M_u fᵢ) ^ r ≤ (2ⁿ) ^ r ∑' i, (M fᵢ) ^ r`, and its `s / r`-th power.
-* `TauCeti.lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_mul_lintegral`: the integrated
-  comparison, from which each `Lᵖ(ℓʳ)` bound follows.
-* `TauCeti.mul_measure_lt_tsum_uncenteredMaximalFunction_rpow_rpow_inv_le`: the weak type `(1, 1)`
-  bound.
-* `TauCeti.lintegral_tsum_uncenteredMaximalFunction_rpow_le`: the `Lᵖ(ℓᵖ)` bound on the diagonal
-  `p = r`.
-* `TauCeti.lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_of_lt_exponent`: the `Lᵖ(ℓʳ)`
-  bound for `1 < p < r`.
-* `TauCeti.lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_of_exponent_lt`: the `Lᵖ(ℓʳ)`
-  bound for `1 < r < p`.
+* {forward}`TauCeti.tsum_uncenteredMaximalFunction_rpow_le`,
+  {forward}`TauCeti.tsum_uncenteredMaximalFunction_rpow_rpow_le`: the pointwise comparison
+  $`\sum_i (M_u f_i)^r \le (2^n)^r \sum_i (M f_i)^r`, and its $`s / r`-th power.
+* {forward}`TauCeti.lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_mul_lintegral`: the
+  integrated comparison, from which each $`L^p(\mathcal{l}^r)` bound follows.
+* {forward}`TauCeti.mul_measure_lt_tsum_uncenteredMaximalFunction_rpow_rpow_inv_le`: the weak type
+  $`(1, 1)` bound.
+* {forward}`TauCeti.lintegral_tsum_uncenteredMaximalFunction_rpow_le`: the $`L^p(\mathcal{l}^p)`
+  bound on the diagonal $`p = r`.
+* {forward}`TauCeti.lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_of_lt_exponent`: the
+  $`L^p(\mathcal{l}^r)` bound for $`1 < p < r`.
+* {forward}`TauCeti.lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_of_exponent_lt`: the
+  $`L^p(\mathcal{l}^r)` bound for $`1 < r < p`.
 
 ## References
 
-* C. Fefferman and E. M. Stein, *Some maximal inequalities*, Amer. J. Math. 93 (1971), 107–115,
+* C. Fefferman and E. M. Stein, _Some maximal inequalities_, Amer. J. Math. 93 (1971), 107–115,
   Theorem 1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Section 3.2, pp. 193–196.
 -/
 
@@ -72,12 +77,13 @@ section FiniteDimensional
 variable [FiniteDimensional ℝ E]
 
 variable (μ) in
-/-- **Uncentred against centred maximal functions of a family**: for an additive Haar measure on a
-real normed space of dimension `n` and `0 ≤ r`,
+/-- *Uncentred against centred maximal functions of a family*: for an additive Haar measure on a
+real normed space of dimension $`n` and $`0 \le r`,
 
-`∑' i, (M_u fᵢ x) ^ r ≤ (2ⁿ) ^ r ∑' i, (M fᵢ x) ^ r`.
+$`\sum_i (M_u f_i(x))^r \le (2^n)^r \sum_i (M f_i(x))^r`.
 
-This is `TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction` in each coordinate. -/
+This is {name}`TauCeti.uncenteredMaximalFunction_le_two_pow_mul_maximalFunction` in each coordinate.
+-/
 theorem tsum_uncenteredMaximalFunction_rpow_le (f : κ → E → F) {r : ℝ} (hr : 0 ≤ r) (x : E) :
     ∑' i, uncenteredMaximalFunction μ (f i) x ^ r ≤
       (2 ^ finrank ℝ E) ^ r * ∑' i, maximalFunction μ (f i) x ^ r := by
@@ -87,13 +93,13 @@ theorem tsum_uncenteredMaximalFunction_rpow_le (f : κ → E → F) {r : ℝ} (h
   exact ENNReal.rpow_le_rpow (uncenteredMaximalFunction_le_two_pow_mul_maximalFunction μ _ x) hr
 
 variable (μ) in
-/-- The comparison `TauCeti.tsum_uncenteredMaximalFunction_rpow_le` raised to the power `s / r`, for
-`0 < r` and `0 ≤ s`:
+/-- The comparison {name}`TauCeti.tsum_uncenteredMaximalFunction_rpow_le` raised to the power
+$`s / r`, for $`0 < r` and $`0 \le s`:
 
-`(∑' i, (M_u fᵢ x) ^ r) ^ (s / r) ≤ (2ⁿ) ^ s (∑' i, (M fᵢ x) ^ r) ^ (s / r)`.
+$`\left(\sum_i (M_u f_i(x))^r\right)^{s/r} \le (2^n)^s \left(\sum_i (M f_i(x))^r\right)^{s/r}`.
 
-For `s = 1` it bounds the `ℓʳ` norm of the uncentred maximal functions by `2ⁿ` times that of the
-centred ones. -/
+For $`s = 1` it bounds the $`\mathcal{l}^r` norm of the uncentred maximal functions by $`2^n` times
+that of the centred ones. -/
 theorem tsum_uncenteredMaximalFunction_rpow_rpow_le (f : κ → E → F) {r s : ℝ} (hr : 0 < r)
     (hs : 0 ≤ s) (x : E) :
     (∑' i, uncenteredMaximalFunction μ (f i) x ^ r) ^ (s / r) ≤
@@ -103,12 +109,13 @@ theorem tsum_uncenteredMaximalFunction_rpow_rpow_le (f : κ → E → F) {r s : 
   rw [ENNReal.mul_rpow_of_nonneg _ _ hsr, ← ENNReal.rpow_mul, mul_div_cancel₀ s hr.ne']
 
 variable (μ) in
-/-- The comparison `TauCeti.tsum_uncenteredMaximalFunction_rpow_rpow_le` integrated, for `0 < r`
-and `0 ≤ s`:
+/-- The comparison {name}`TauCeti.tsum_uncenteredMaximalFunction_rpow_rpow_le` integrated, for
+$`0 < r` and $`0 \le s`:
 
-`∫⁻ (∑' i, (M_u fᵢ) ^ r) ^ (s / r) ∂μ ≤ (2ⁿ) ^ s ∫⁻ (∑' i, (M fᵢ) ^ r) ^ (s / r) ∂μ`.
+$`\int^{-} \left(\sum_i (M_u f_i)^r\right)^{s/r} \, \partial\mu \le (2^n)^s \int^{-} \left(\sum_i (M f_i)^r\right)^{s/r} \, \partial\mu`.
 
-Each `Lˢ(ℓʳ)` bound for the uncentred maximal function follows from it and the centred bound. -/
+Each $`L^s(\mathcal{l}^r)` bound for the uncentred maximal function follows from it and the centred
+bound. -/
 theorem lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_mul_lintegral (f : κ → E → F)
     {r s : ℝ} (hr : 0 < r) (hs : 0 ≤ s) :
     ∫⁻ x, (∑' i, uncenteredMaximalFunction μ (f i) x ^ r) ^ (s / r) ∂μ ≤
@@ -119,14 +126,14 @@ theorem lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_mul_lintegral (f :
 variable [Countable κ]
 
 variable (μ) in
-/-- **The vector-valued maximal inequality for the uncentred maximal function on the diagonal**:
-for `1 < p < ∞` and a countable family `fᵢ`, on a real normed space of dimension `n` with an
+/-- *The vector-valued maximal inequality for the uncentred maximal function on the diagonal*: for
+$`1 < p < \infty` and a countable family $`f_i`, on a real normed space of dimension $`n` with an
 additive Haar measure,
 
-`∫⁻ ∑' i, (M_u fᵢ) ^ p ∂μ ≤ (2ⁿ) ^ p c(n, p) ∫⁻ ∑' i, ‖fᵢ‖ₑ ^ p ∂μ`,
+$`\int^{-} \sum_i (M_u f_i)^p \, \partial\mu \le (2^n)^p \, c(n, p) \int^{-} \sum_i \|f_i\|_e^p \, \partial\mu`,
 
-where `c(n, p)` is the constant `TauCeti.maximalFunctionConst n p` of the centred inequality
-`TauCeti.lintegral_tsum_maximalFunction_rpow_le`. -/
+where $`c(n, p)` is the constant {forward_lean}`TauCeti.maximalFunctionConst n p` of the centred
+inequality {name}`TauCeti.lintegral_tsum_maximalFunction_rpow_le`. -/
 theorem lintegral_tsum_uncenteredMaximalFunction_rpow_le {f : κ → E → F}
     (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) {p : ℝ} (hp : 1 < p) :
     ∫⁻ x, ∑' i, uncenteredMaximalFunction μ (f i) x ^ p ∂μ ≤
@@ -139,14 +146,15 @@ theorem lintegral_tsum_uncenteredMaximalFunction_rpow_le {f : κ → E → F}
   exact h.trans (by gcongr; exact lintegral_tsum_maximalFunction_rpow_le μ hf hp)
 
 variable (μ) in
-/-- **The vector-valued maximal inequality for the uncentred maximal function above the exponent of
-the sum**: for `1 < r < p` and a countable family `fᵢ`, on a real normed space of dimension `n` with
-an additive Haar measure, the `ℓʳ`-valued uncentred maximal function is bounded on `Lᵖ(ℓʳ)`:
+/-- *The vector-valued maximal inequality for the uncentred maximal function above the exponent of
+the sum*: for $`1 < r < p` and a countable family $`f_i`, on a real normed space of dimension $`n`
+with an additive Haar measure, the $`\mathcal{l}^r`-valued uncentred maximal function is bounded on
+$`L^p(\mathcal{l}^r)`:
 
-`∫⁻ (∑' i, (M_u fᵢ) ^ r) ^ (p / r) ∂μ ≤ (2ⁿ) ^ p C ∫⁻ (∑' i, ‖fᵢ‖ₑ ^ r) ^ (p / r) ∂μ`,
+$`\int^{-} \left(\sum_i (M_u f_i)^r\right)^{p/r} \, \partial\mu \le (2^n)^p \, C \int^{-} \left(\sum_i \|f_i\|_e^r\right)^{p/r} \, \partial\mu`,
 
-where `C` is the constant of the centred inequality
-`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt`. -/
+where $`C` is the constant of the centred inequality
+{name}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt`. -/
 theorem lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_of_exponent_lt {f : κ → E → F}
     (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) {r p : ℝ} (hr : 1 < r) (hrp : r < p) :
     ∫⁻ x, (∑' i, uncenteredMaximalFunction μ (f i) x ^ r) ^ (p / r) ∂μ ≤
@@ -168,16 +176,16 @@ section Transfer
 variable {ι : Type*} [Fintype ι] [Nonempty ι] [Countable κ] {r : ℝ}
 
 variable (μ) in
-/-- **The weak type `(1, 1)` vector-valued maximal inequality for the uncentred maximal function.**
-Let `μ` be an additive Haar measure on a real normed space `E` of positive dimension `n`, let
-`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let `1 < r`. For every countable
-family `fᵢ` and every `t`,
+/-- *The weak type $`(1, 1)` vector-valued maximal inequality for the uncentred maximal function.*
+Let {lean}`μ` be an additive Haar measure on a real normed space {lean}`E` of positive dimension
+$`n`, let {lean}`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let $`1 < r`. For
+every countable family $`f_i` and every {lean}`t`,
 
-`t μ {(∑' i, (M_u fᵢ) ^ r) ^ (1 / r) > t} ≤ 2ⁿ C ∫⁻ (∑' i, ‖fᵢ‖ₑ ^ r) ^ (1 / r) ∂μ`,
+$`t \, \mu\left\{\left(\sum_i (M_u f_i)^r\right)^{1/r} > t\right\} \le 2^n \, C \int^{-} \left(\sum_i \|f_i\|_e^r\right)^{1/r} \, \partial\mu`,
 
-where `C = (‖e‖ ‖e⁻¹‖)ⁿ A` is the constant of the centred inequality
-`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`, with
-`A = TauCeti.vectorMaximalFunctionWeakConst n r`. -/
+where $`C = (\|e\| \|e^{-1}\|)^n A` is the constant of the centred inequality
+{name}`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`, with
+{forward_lean}`A = TauCeti.vectorMaximalFunctionWeakConst n r`. -/
 theorem mul_measure_lt_tsum_uncenteredMaximalFunction_rpow_rpow_inv_le (e : E ≃L[ℝ] (ι → ℝ))
     {f : κ → E → F} (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) (hr : 1 < r) (t : ℝ≥0∞) :
     t * μ {x | t < (∑' i, uncenteredMaximalFunction μ (f i) x ^ r) ^ r⁻¹} ≤
@@ -209,15 +217,16 @@ theorem mul_measure_lt_tsum_uncenteredMaximalFunction_rpow_rpow_inv_le (e : E �
         exact mul_le_mul_right (mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le μ e hf hr _) c
 
 variable (μ) in
-/-- **The vector-valued maximal inequality for the uncentred maximal function below the exponent of
-the sum.** Let `μ` be an additive Haar measure on a real normed space `E` of positive dimension `n`,
-let `e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let `1 < p < r`. For every
-countable family `fᵢ`, the `ℓʳ`-valued uncentred maximal function is bounded on `Lᵖ(ℓʳ)`:
+/-- *The vector-valued maximal inequality for the uncentred maximal function below the exponent of
+the sum.* Let {lean}`μ` be an additive Haar measure on a real normed space {lean}`E` of positive
+dimension $`n`, let {lean}`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let
+$`1 < p < r`. For every countable family $`f_i`, the $`\mathcal{l}^r`-valued uncentred maximal
+function is bounded on $`L^p(\mathcal{l}^r)`:
 
-`∫⁻ (∑' i, (M_u fᵢ) ^ r) ^ (p / r) ∂μ ≤ (2ⁿ) ^ p C ∫⁻ (∑' i, ‖fᵢ‖ₑ ^ r) ^ (p / r) ∂μ`,
+$`\int^{-} \left(\sum_i (M_u f_i)^r\right)^{p/r} \, \partial\mu \le (2^n)^p \, C \int^{-} \left(\sum_i \|f_i\|_e^r\right)^{p/r} \, \partial\mu`,
 
-where `C` is the constant of the centred inequality
-`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent`. -/
+where $`C` is the constant of the centred inequality
+{name}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent`. -/
 theorem lintegral_rpow_tsum_uncenteredMaximalFunction_rpow_le_of_lt_exponent
     (e : E ≃L[ℝ] (ι → ℝ)) {f : κ → E → F} (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) {p : ℝ}
     (hp : 1 < p) (hpr : p < r) :

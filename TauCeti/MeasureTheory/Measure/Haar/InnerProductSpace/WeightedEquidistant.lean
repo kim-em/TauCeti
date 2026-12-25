@@ -8,29 +8,33 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Geometry.Euclidean.PerpBisector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted equidistant sets are null
 
-Let `V` be a nontrivial finite-dimensional real inner product space, let `u` and `v` be points
-of `V`, and let `a` and `b` be real numbers with `a ≠ b`, or with `a = b ≠ 0` and `u ≠ v`. The set
-`{y | b * dist y u ^ 2 = a * dist y v ^ 2}` is null for every additive Haar measure on `V`. In the
-other cases the set is all of `V`.
+Let $`V` be a nontrivial finite-dimensional real inner product space, let $`u` and $`v` be points of
+$`V`, and let $`a` and $`b` be real numbers with $`a \ne b`, or with $`a = b \ne 0` and $`u \ne v`.
+The set $`\{y \mid b \cdot \operatorname{dist}(y, u)^2 = a \cdot \operatorname{dist}(y, v)^2\}` is
+null for every additive Haar measure on $`V`. In the other cases the set is all of $`V`.
 
-* If `a = b`, then `a ≠ 0` and `u ≠ v`, and the set is the perpendicular bisector of `u` and `v`,
-  a proper affine subspace.
-* If `a ≠ b`, then the set is contained in a sphere about the point
-  `m = (b - a)⁻¹ • (b • u - a • v)`: for each point `y` of the set, `dist y m ^ 2` is the constant
-  `(a * ‖m - v‖ ^ 2 - b * ‖m - u‖ ^ 2) / (b - a)`. The sphere can have radius zero.
+* If $`a = b`, then $`a \ne 0` and $`u \ne v`, and the set is the perpendicular bisector of $`u` and
+  $`v`, a proper affine subspace.
+* If $`a \ne b`, then the set is contained in a sphere about the point
+  $`m = (b - a)^{-1} \cdot (b \cdot u - a \cdot v)`: for each point $`y` of the set,
+  $`\operatorname{dist} y m^2` is the constant
+  $`(a \cdot \|m - v\|^2 - b \cdot \|m - u\|^2) / (b - a)`. The sphere can have radius zero.
 
 In the upper half-space model of hyperbolic space, the set of points at equal hyperbolic distance
 from two points has this form, with the two heights as weights.
 
 ## Main statements
 
-* `MeasureTheory.Measure.addHaar_setOfPred_mul_dist_sq_eq_mul_dist_sq`: the set
-  `{y | b * dist y u ^ 2 = a * dist y v ^ 2}` is null for every additive Haar measure on a
-  nontrivial space, when `a ≠ b ∨ a ≠ 0 ∧ u ≠ v`.
+* {forward}`MeasureTheory.Measure.addHaar_setOfPred_mul_dist_sq_eq_mul_dist_sq`: the set
+  $`\{y \mid b \cdot \operatorname{dist}(y, u)^2 = a \cdot \operatorname{dist}(y, v)^2\}` is null
+  for every additive Haar measure on a nontrivial space, when $`a \ne b \lor a \ne 0 \land u \ne v`.
 -/
 
 public section
@@ -43,10 +47,11 @@ namespace MeasureTheory.Measure
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- **Weighted equidistant sets are null.** For points `u` and `v` of a nontrivial
-finite-dimensional real inner product space and real weights `a` and `b` with `a ≠ b`, or with
-`a ≠ 0` and `u ≠ v`, the set `{y | b * dist y u ^ 2 = a * dist y v ^ 2}` is null for every additive
-Haar measure. It is a hyperplane if `a = b`, and it is contained in a sphere if `a ≠ b`. -/
+/-- *Weighted equidistant sets are null.* For points {lean}`u` and {lean}`v` of a nontrivial
+finite-dimensional real inner product space and real weights {lean}`a` and {lean}`b` with
+$`a \ne b`, or with $`a \ne 0` and $`u \ne v`, the set
+{lean}`{y | b * dist y u ^ 2 = a * dist y v ^ 2}` is null for every additive Haar measure. It is a
+hyperplane if $`a = b`, and it is contained in a sphere if $`a \ne b`. -/
 theorem addHaar_setOfPred_mul_dist_sq_eq_mul_dist_sq [Nontrivial V] (μ : Measure V)
     [μ.IsAddHaarMeasure] {u v : V} {a b : ℝ} (h : a ≠ b ∨ a ≠ 0 ∧ u ≠ v) :
     μ {y | b * dist y u ^ 2 = a * dist y v ^ 2} = 0 := by

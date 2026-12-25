@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
+set_option doc.verso true
+
 /-!
 # Measure domination on a generating algebra
 

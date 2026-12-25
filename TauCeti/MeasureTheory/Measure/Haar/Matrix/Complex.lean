@@ -19,54 +19,67 @@ import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables for complex matrix actions on Lebesgue measure
 
 Derives lower Lebesgue integral change-of-variables formulas for invertible complex matrices acting
-on `κ → ℂ` by `mulVec` and on `ι → κ → ℂ` by two-sided and by affine left matrix multiplication from
-`MeasureTheory.lintegral_comp_linearMap`. No measurability assumption on the integrand is needed.
+on $`\kappa \to \mathbb{C}` by {name}`Matrix.mulVec` and on $`\iota \to \kappa \to \mathbb{C}` by
+two-sided and by affine left matrix multiplication from
+{name}`MeasureTheory.lintegral_comp_linearMap`. No measurability assumption on the integrand is
+needed.
 
 ## Main results
 
-* `MeasureTheory.lintegral_comp_mulVec`: for an invertible complex matrix `u`,
-  `∫⁻ y : κ → ℂ, g (u *ᵥ y) = ENNReal.ofReal (‖u.det‖⁻¹ ^ 2) * ∫⁻ y : κ → ℂ, g y`.
-* `MeasureTheory.lintegral_eq_enorm_pow_mul_lintegral_comp_smul`: for nonzero `a : ℂ`,
-  `∫⁻ u : κ → ℂ, g u = ‖a‖ₑ ^ (2 |κ|) * ∫⁻ u, g (a • u)`.
-* `MeasureTheory.lintegral_comp_matrix_mul_add`: for an invertible complex matrix `S` and offset
-  `c : Matrix ι κ ℂ`,
-  `∫⁻ A : ι → κ → ℂ, g (of.symm (S * of A + c)) =`
-  `ENNReal.ofReal (‖S.det‖⁻¹ ^ (2 * Fintype.card κ)) * ∫⁻ A : ι → κ → ℂ, g A`.
-* `MeasureTheory.lintegral_comp_matrix_mul_mul`: for invertible complex matrices `P` and `Q`,
-  the substitution `A ↦ P * A * Q` has the real Jacobian
-  `‖P.det‖ ^ (2 * Fintype.card κ) * ‖Q.det‖ ^ (2 * Fintype.card ι)`.
-* `MeasureTheory.lintegral_eq_enorm_det_pow_mul_enorm_det_pow_mul_lintegral_comp_matrix_mul_mul`:
-  the same substitution `Y ↦ P * Y * Q` on `Matrix ι κ ℂ` with its product Lebesgue measure, in
-  the form `∫⁻ Y, g Y = ‖P.det‖ₑ ^ (2 |κ|) * ‖Q.det‖ₑ ^ (2 |ι|) * ∫⁻ Y, g (P * Y * Q)`.
-* `MeasureTheory.isAddHaarMeasure_volume_matrix_complex`: the product Lebesgue measure on
-  `Matrix ι κ ℂ` is an additive Haar measure.
-* `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul_matrix`: the change of variables
-  formula on `Matrix ι κ ℂ` for its product Lebesgue measure, with derivatives taken for the
-  Frobenius norm.
-* `MeasureTheory.measurePreserving_mul_left_of_norm_det_eq_one`: left multiplication by a complex
-  matrix whose determinant has norm `1`, for instance a unitary matrix or an element of the
-  unitary group `Matrix.unitaryGroupOf A` of an invertible form, preserves Lebesgue measure on
-  `Matrix ι κ ℂ`.
+* {forward}`MeasureTheory.lintegral_comp_mulVec`: for an invertible complex matrix $`u`,
+  $`\int^{-} g(u y)\,dy = \operatorname{ofReal}\left((\lVert \det u \rVert^{-1})^{2}\right) \int^{-} g(y)\,dy`
+  over $`y \in \kappa \to \mathbb{C}`.
+* {forward}`MeasureTheory.lintegral_eq_enorm_pow_mul_lintegral_comp_smul`: for nonzero
+  $`a : \mathbb{C}`, $`\int^{-} g(u)\,du = \lVert a \rVert_e^{2|\kappa|} \int^{-} g(a \cdot u)\,du`
+  over $`u \in \kappa \to \mathbb{C}`.
+* {forward}`MeasureTheory.lintegral_comp_matrix_mul_add`: for an invertible complex matrix $`S` and
+  offset {forward_lean (ns := MeasureTheory)}`(c : Matrix ι κ ℂ)`,
+  $`\int^{-} g(\operatorname{of}^{-1}(S A + c))\,dA` over $`A \in \iota \to \kappa \to \mathbb{C}`
+  equals
+  $`\operatorname{ofReal}\left((\lVert \det S \rVert^{-1})^{2 \operatorname{card}(\kappa)}\right) \int^{-} g(A)\,dA`.
+* {forward}`MeasureTheory.lintegral_comp_matrix_mul_mul`: for invertible complex matrices $`P` and
+  $`Q`, the substitution $`A \mapsto P \cdot A \cdot Q` has the real Jacobian
+  $`\lVert \det P \rVert^{2 \operatorname{card}(\kappa)} \cdot \lVert \det Q \rVert^{2 \operatorname{card}(\iota)}`.
+* {forward}`MeasureTheory.lintegral_eq_enorm_det_pow_mul_enorm_det_pow_mul_lintegral_comp_matrix_mul_mul`:
+  the same substitution $`Y \mapsto P \cdot Y \cdot Q` on {forward_lean}`Matrix ι κ ℂ` with its
+  product Lebesgue measure, in the form
+  $`\int^{-} g(Y)\,dY = \lVert \det P \rVert_e^{2|\kappa|} \lVert \det Q \rVert_e^{2|\iota|} \int^{-} g(P Y Q)\,dY`.
+* {forward}`MeasureTheory.isAddHaarMeasure_volume_matrix_complex`: the product Lebesgue measure on
+  {forward_lean}`Matrix ι κ ℂ` is an additive Haar measure.
+* {forward}`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul_matrix`: the change of
+  variables formula on {forward_lean}`Matrix ι κ ℂ` for its product Lebesgue measure, with
+  derivatives taken for the Frobenius norm.
+* {forward}`MeasureTheory.measurePreserving_mul_left_of_norm_det_eq_one`: left multiplication by a
+  complex matrix whose determinant has norm $`1`, for instance a unitary matrix or an element of the
+  unitary group $`\operatorname{unitaryGroupOf}(A)` of an invertible form, preserves Lebesgue
+  measure on {forward_lean}`Matrix ι κ ℂ`.
 
-* `MeasureTheory.measurePreserving_mul_add_mul`: assembling two blocks of coordinates in
+* {forward}`MeasureTheory.measurePreserving_mul_add_mul`: assembling two blocks of coordinates in
   complementary orthonormal frames preserves volume.
 
 ## Provenance
 
-The orthonormal block formula follows `New.measurePreserving_mul_add_mul` in [ShortProof],
-grh-lean (https://github.com/lsernau/grh-lean, commit 72fead1),
-`grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean`. Here we use the determinant of a unitary matrix.
+The orthonormal block formula follows the source's measure-preservation lemma for matrix
+multiplication with translation in \[ShortProof\], grh-lean (https://github.com/lsernau/grh-lean,
+commit 72fead1), [grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean][GramFibre]. Here we use the
+determinant of a unitary matrix.
 
-The two-sided multiplication formula is adapted from `New.lintegral_eq_det_mul_comp_mul_mul` in
-`src/Lib/DiscreteSeries/Haar/GramCoordinates.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There the
-integrand is assumed measurable; here it is arbitrary, and the determinant comes from the
-Kronecker product on arrays of entries.
+The two-sided multiplication formula is adapted from the source's two-sided multiplication
+change-of-variables lemma in [src/Lib/DiscreteSeries/Haar/GramCoordinates.lean][GramCoordinates] of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There the
+integrand is assumed measurable; here it is arbitrary, and the determinant comes from the Kronecker
+product on arrays of entries.
+
+[GramFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean
+[GramCoordinates]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramCoordinates.lean
 -/
 
 public section
@@ -76,8 +89,9 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- The product Lebesgue measure on `ι → κ → ℂ` is an additive Haar measure. Typeclass search
-does not chain `Measure.pi.isAddHaarMeasure` across the nested `Pi` type on its own. -/
+/-- The product Lebesgue measure on $`\iota \to \kappa \to \mathbb{C}` is an additive Haar measure.
+Typeclass search does not chain {name}`Measure.pi.isAddHaarMeasure` across the nested pi type on
+its own. -/
 instance isAddHaarMeasure_volume_pi_pi_complex {ι κ : Type*} [Fintype ι] [Fintype κ] :
     (volume : Measure (ι → κ → ℂ)).IsAddHaarMeasure :=
   Measure.pi.isAddHaarMeasure _
@@ -90,7 +104,7 @@ instance isAddHaarMeasure_volume_matrix_complex {ι κ : Type*} [Fintype ι] [Fi
   exact e.isAddHaarMeasure_map _
 
 open scoped Matrix.Norms.Frobenius in
-/-- **The change of variables formula on complex matrices**, for the product Lebesgue measure and
+/-- *The change of variables formula on complex matrices*, for the product Lebesgue measure and
 derivatives for the Frobenius norm, whose topology is the topology of entries. -/
 theorem lintegral_image_eq_lintegral_abs_det_fderiv_mul_matrix {ι κ : Type*} [Fintype ι]
     [Fintype κ] {s : Set (Matrix ι κ ℂ)} {f : Matrix ι κ ℂ → Matrix ι κ ℂ}
@@ -108,7 +122,7 @@ theorem lintegral_image_eq_lintegral_abs_det_fderiv_mul_matrix {ι κ : Type*} [
     exact isAddHaarMeasure_volume_matrix_complex
   exact lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hs hf' hf g
 
-/-- Change of variables on `κ → ℂ` for an invertible complex matrix `u`. -/
+/-- Change of variables on $`\kappa \to \mathbb{C}` for an invertible complex matrix {lean}`u`. -/
 theorem lintegral_comp_mulVec {κ : Type*} [Fintype κ] [DecidableEq κ]
     {u : Matrix κ κ ℂ} (hu : u.det ≠ 0) (g : (κ → ℂ) → ENNReal) :
     ∫⁻ y : κ → ℂ, g (u *ᵥ y) = ENNReal.ofReal (‖u.det‖⁻¹ ^ 2) * ∫⁻ y : κ → ℂ, g y := by
@@ -121,8 +135,8 @@ theorem lintegral_comp_mulVec {κ : Type*} [Fintype κ] [DecidableEq κ]
     lintegral_comp_linearMap (volume : Measure (κ → ℂ)) (h_det.trans_ne h_pos.ne') g,
     h_det, abs_of_pos (inv_pos.2 h_pos), inv_pow]
 
-/-- Scaling every coordinate of `κ → ℂ` by a nonzero complex number contributes its real Jacobian
-`‖a‖ₑ ^ (2 |κ|)` to the lower Lebesgue integral. -/
+/-- Scaling every coordinate of $`\kappa \to \mathbb{C}` by a nonzero complex number contributes its
+real Jacobian $`\lVert a \rVert_e^{2|\kappa|}` to the lower Lebesgue integral. -/
 theorem lintegral_eq_enorm_pow_mul_lintegral_comp_smul {κ : Type*} [Fintype κ] {a : ℂ}
     (ha : a ≠ 0) (g : (κ → ℂ) → ℝ≥0∞) :
     ∫⁻ u, g u = ‖a‖ₑ ^ (2 * Fintype.card κ) * ∫⁻ u : κ → ℂ, g (a • u) := by
@@ -140,9 +154,9 @@ theorem lintegral_eq_enorm_pow_mul_lintegral_comp_smul {κ : Type*} [Fintype κ]
   simpa only [hvec, smul_inv_smul₀ ha, hJac] using
     lintegral_comp_mulVec hD (fun u ↦ g (a • u))
 
-/-- **Change of variables for two-sided multiplication** on `ι → κ → ℂ`: for invertible complex
-matrices `P` and `Q`, the substitution `A ↦ P * A * Q` has the real Jacobian
-`|det P| ^ (2 |κ|) * |det Q| ^ (2 |ι|)`. -/
+/-- *Change of variables for two-sided multiplication* on $`\iota \to \kappa \to \mathbb{C}`: for
+invertible complex matrices {lean}`P` and {lean}`Q`, the substitution $`A \mapsto P \cdot A \cdot Q`
+has the real Jacobian $`|\det P|^{2 |\kappa|} \cdot |\det Q|^{2 |\iota|}`. -/
 theorem lintegral_comp_matrix_mul_mul {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] {P : Matrix ι ι ℂ} {Q : Matrix κ κ ℂ} (hP : P.det ≠ 0)
     (hQ : Q.det ≠ 0) (g : (ι → κ → ℂ) → ENNReal) :
@@ -178,8 +192,8 @@ theorem lintegral_comp_matrix_mul_mul {ι κ : Type*} [Fintype ι] [DecidableEq 
     (h_det.trans_ne h_pos.ne') g).trans ?_
   rw [h_det, abs_of_pos (inv_pos.2 h_pos)]
 
-/-- Change of variables on `ι → κ → ℂ` for the affine matrix substitution `A ↦ S * A + c` with
-invertible `S : Matrix ι ι ℂ`. -/
+/-- Change of variables on $`\iota \to \kappa \to \mathbb{C}` for the affine matrix substitution
+$`A \mapsto S \cdot A + c` with invertible {lean}`S : Matrix ι ι ℂ`. -/
 theorem lintegral_comp_matrix_mul_add {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     {S : Matrix ι ι ℂ} (hS : S.det ≠ 0) (c : Matrix ι κ ℂ) (g : (ι → κ → ℂ) → ENNReal) :
     ∫⁻ A : ι → κ → ℂ, g (of.symm (S * of A + c)) =
@@ -195,9 +209,10 @@ theorem lintegral_comp_matrix_mul_add {ι κ : Type*} [Fintype ι] [DecidableEq 
     simp only [of_symm_apply, Matrix.add_apply, Pi.add_apply]
   simp only [h_arg, h, inv_pow]
 
-/-- **Change of variables for two-sided multiplication** on `Matrix ι κ ℂ` with its product
-Lebesgue measure: for invertible `P` and `Q`,
-`∫⁻ Y, g Y = |det P| ^ (2 |κ|) * |det Q| ^ (2 |ι|) * ∫⁻ Y, g (P * Y * Q)`. -/
+/-- *Change of variables for two-sided multiplication* on {lean}`Matrix ι κ ℂ` with its product
+Lebesgue measure: for invertible {lean}`P` and {lean}`Q`,
+$`\int^{-} g(Y)\,dY = \lvert \det P \rvert^{2|\kappa|} \lvert \det Q \rvert^{2|\iota|} \int^{-} g(P Y Q)\,dY`.
+-/
 theorem lintegral_eq_enorm_det_pow_mul_enorm_det_pow_mul_lintegral_comp_matrix_mul_mul
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {P : Matrix ι ι ℂ} {Q : Matrix κ κ ℂ} (hP : P.det ≠ 0) (hQ : Q.det ≠ 0)
@@ -217,10 +232,11 @@ theorem lintegral_eq_enorm_det_pow_mul_enorm_det_pow_mul_lintegral_comp_matrix_m
     ENNReal.ofReal_pow hP'.le, ENNReal.ofReal_pow hQ'.le, ofReal_norm, ofReal_norm,
     ENNReal.mul_inv_cancel (by simp [hP, hQ]) (ENNReal.mul_ne_top (by simp) (by simp)), one_mul]
 
-/-- **Left multiplication by a matrix with determinant of norm one preserves Lebesgue measure** on
-`Matrix ι κ ℂ`. This applies to unitary matrices (`det_of_mem_unitary`) and to the unitary group
-of an invertible form (`Matrix.det_mem_unitary_of_mem_unitaryGroupOf`), through
-`CStarRing.norm_of_mem_unitary`. -/
+/-- *Left multiplication by a matrix with determinant of norm one preserves Lebesgue measure* on
+{lean}`Matrix ι κ ℂ`. This applies to unitary matrices ({name}`det_of_mem_unitary`) and to the
+unitary group of an invertible form
+({name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup")}`Matrix.det_mem_unitary_of_mem_unitaryGroupOf`),
+through {name}`CStarRing.norm_of_mem_unitary`. -/
 theorem measurePreserving_mul_left_of_norm_det_eq_one {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype κ] {P : Matrix ι ι ℂ} (hP : ‖P.det‖ = 1) :
     MeasurePreserving (fun Y : Matrix ι κ ℂ ↦ P * Y) := by
@@ -233,8 +249,8 @@ theorem measurePreserving_mul_left_of_norm_det_eq_one {ι κ : Type*} [Fintype �
       (norm_ne_zero_iff.1 (hP ▸ one_ne_zero)) (Q := (1 : Matrix κ κ ℂ)) (by simp) g]
   simp [← ofReal_norm, hP]
 
-/-- If the columns of `D` and `R` form an orthonormal basis together, assembling the two blocks
-of coordinates in this basis preserves Lebesgue measure. -/
+/-- If the columns of {lean}`D` and {lean}`R` form an orthonormal basis together, assembling the two
+blocks of coordinates in this basis preserves Lebesgue measure. -/
 theorem measurePreserving_mul_add_mul {ι a b n : Type*} [Fintype ι] [Fintype a] [Fintype b]
     [Fintype n] [DecidableEq a] [DecidableEq b] {D : Matrix ι a ℂ} {R : Matrix ι b ℂ}
     (hD : Dᴴ * D = 1) (hR : Rᴴ * R = 1) (hDR : Dᴴ * R = 0)

@@ -8,35 +8,46 @@ module
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Measure.Prod
 public import TauCeti.Topology.Algebra.Group.SemidirectGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measures on semidirect graph subgroups
 
-Given topological groups `G` and `H`, a continuous group homomorphism `ι : H →* G`, and a subgroup
-`U : Subgroup G` normalized by the image of `ι`, pushing a product measure `μU.prod μH` forward
-along `Subgroup.semidirectGraphHomeomorph` yields:
+Given topological groups $`G` and $`H`, a continuous group homomorphism $`\iota` from $`H` to $`G`,
+and a subgroup $`U \le G` normalized by the image of $`\iota`, pushing a product measure
+$`\mu_U \times \mu_H` forward along {name}`Subgroup.semidirectGraphHomeomorph` yields:
 
-* a right-invariant measure when `μU` and `μH` are right-invariant and the conjugation action
-  `U.semidirectGraphAction ι hU h` preserves `μU`
-  (`TauCeti.isMulRightInvariant_map_semidirectGraphHomeomorph`), with no s-finiteness assumption on
-  `μU` or `μH`;
-* a left-invariant measure when `μU` and `μH` are left-invariant, `μU` is s-finite, and the skewed
-  left action is measurable (`TauCeti.isMulLeftInvariant_map_semidirectGraphHomeomorph`);
-* a (left) Haar measure when `μU` and `μH` are s-finite Haar measures
-  (`TauCeti.isHaarMeasure_map_semidirectGraphHomeomorph`; s-finiteness of `μH` is required because
-  `μU.prod μH` is zero by definition when `μH` is not s-finite). Bi-invariance follows when the
-  additional hypotheses of `TauCeti.isMulRightInvariant_map_semidirectGraphHomeomorph` hold.
+* a right-invariant measure when $`\mu_U` and $`\mu_H` are right-invariant and the conjugation
+  action $`\operatorname{semidirectGraphAction}_U(\iota, hU, h)` preserves $`\mu_U`
+  ({forward}`TauCeti.isMulRightInvariant_map_semidirectGraphHomeomorph`), with no s-finiteness
+  assumption on $`\mu_U` or $`\mu_H`;
+* a left-invariant measure when $`\mu_U` and $`\mu_H` are left-invariant, $`\mu_U` is s-finite, and
+  the skewed left action is measurable
+  ({forward}`TauCeti.isMulLeftInvariant_map_semidirectGraphHomeomorph`);
+* a (left) Haar measure when $`\mu_U` and $`\mu_H` are s-finite Haar measures
+  ({forward}`TauCeti.isHaarMeasure_map_semidirectGraphHomeomorph`; s-finiteness of $`\mu_H` is
+  required because $`\mu_U \times \mu_H` is zero by definition when $`\mu_H` is not s-finite).
+  Bi-invariance follows when the additional hypotheses of
+  {forward}`TauCeti.isMulRightInvariant_map_semidirectGraphHomeomorph` hold.
 
-Additive counterparts (`isAddRightInvariant_*`, `isAddLeftInvariant_*`, `isAddHaarMeasure_*`) are
-provided via `@[to_additive]`.
+Additive counterparts ({forward}`TauCeti.isAddRightInvariant_map_semidirectGraphHomeomorph`,
+{forward}`TauCeti.isAddLeftInvariant_map_semidirectGraphHomeomorph` and
+{forward}`TauCeti.isAddHaarMeasure_map_semidirectGraphHomeomorph`) are provided via
+{attr}`@[to_additive]`.
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/New/Spanning/Bessel/Average.lean` (`New.Shape.besselGraphMeasure`),
-generalized here from `besselU ⋊ U(κ)` to an arbitrary subgroup `U : Subgroup G` normalized by a
-continuous homomorphism `ι : H →* G` between topological groups, with arbitrary factor measures
-`μU` and `μH`.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC),
+[grh/src/New/Spanning/Bessel/Average.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/New/Spanning/Bessel/Average.lean)
+(the source's Bessel graph measure definition), generalized here from
+$`\operatorname{besselU} \rtimes U(\kappa)` to an arbitrary subgroup $`U \le G` normalized by
+a continuous homomorphism $`\iota` from $`H` to $`G` between topological groups, with arbitrary
+factor measures $`\mu_U` and $`\mu_H`.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -51,9 +62,9 @@ variable {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [IsTopologicalGr
   [MeasurableSpace U] [MeasurableSpace H] [MeasurableSpace (U.semidirectGraph ι hU)]
   [BorelSpace (U.semidirectGraph ι hU)]
 
-/-- Pushing forward `μU.prod μH` along `U.semidirectGraphHomeomorph ι hU hι` gives a
-right-invariant measure when `μU` and `μH` are right-invariant and conjugation
-`U.semidirectGraphAction ι hU h` preserves `μU` for every `h : H`. -/
+/-- Pushing forward {lean}`μU.prod μH` along {lean}`U.semidirectGraphHomeomorph ι hU hι` gives a
+right-invariant measure when {lean}`μU` and {lean}`μH` are right-invariant and conjugation
+$`\operatorname{semidirectGraphAction}_U(\iota, hU, h)` preserves {lean}`μU` for every $`h : H`. -/
 @[to_additive
 /-- Pushing forward `μU.prod μH` along `U.semidirectGraphHomeomorph ι hU hι` gives a
 right-translation-invariant measure when `μU` and `μH` are right-translation-invariant and
@@ -88,9 +99,11 @@ theorem isMulRightInvariant_map_semidirectGraphHomeomorph [OpensMeasurableSpace 
   exact ((e.measurable.measurePreserving _).of_semiconj h_prod h_semiconj
     (measurable_mul_const _)).map_eq
 
-/-- Pushing forward `μU.prod μH` along `U.semidirectGraphHomeomorph ι hU hι` gives a
-left-invariant measure when `μU` and `μH` are left-invariant, `μU` is s-finite, and the skewed
-left action `(h, u) ↦ U.semidirectGraphAction ι hU h⁻¹ u' * u` is measurable for every `u' : U`. -/
+/-- Pushing forward {lean}`μU.prod μH` along {lean}`U.semidirectGraphHomeomorph ι hU hι` gives a
+left-invariant measure when {lean}`μU` and {lean}`μH` are left-invariant, {lean}`μU` is s-finite,
+and the skewed left action
+$`(h, u) \mapsto \operatorname{semidirectGraphAction}_U(\iota, hU, h^{-1})(u') \cdot u` is
+measurable for every $`u' : U`. -/
 @[to_additive
 /-- Pushing forward `μU.prod μH` along `U.semidirectGraphHomeomorph ι hU hι` gives a
 left-translation-invariant measure when `μU` and `μH` are left-translation-invariant, `μU` is
@@ -141,9 +154,10 @@ private theorem measurableMul_of_semidirectGraph [BorelSpace (U × H)]
         simp [e] }
 
 include hι in
-/-- For a Borel product `U × H` and measurable multiplication on `U.semidirectGraph ι hU`, the
-skewed left action `(h, u) ↦ U.semidirectGraphAction ι hU h⁻¹ u' * u` is measurable for every
-`u' : U`. -/
+/-- For a Borel product $`U \times H` and measurable multiplication on
+{lean}`U.semidirectGraph ι hU`, the skewed left action
+$`(h, u) \mapsto \operatorname{semidirectGraphAction}_U(\iota, hU, h^{-1})(u') \cdot u` is
+measurable for every $`u' : U`. -/
 @[to_additive
 /-- For a Borel product `U × H` and measurable addition on `U.semidirectGraph ι hU`, the skewed
 left action `(h, u) ↦ U.semidirectGraphAction ι hU (-h) u' + u` is measurable for every
@@ -161,9 +175,9 @@ theorem _root_.Subgroup.measurable_semidirectGraphAction_inv_apply_mul [BorelSpa
     (e.measurable.comp measurable_swap)))
 
 /-- Pushing forward a product of s-finite Haar measures along
-`U.semidirectGraphHomeomorph ι hU hι` gives a Haar measure on `U.semidirectGraph ι hU`.
-S-finiteness of `μH` is required because `μU.prod μH` is zero by definition when `μH` is not
-s-finite. -/
+{lean}`U.semidirectGraphHomeomorph ι hU hι` gives a Haar measure on {lean}`U.semidirectGraph ι hU`.
+S-finiteness of {lean}`μH` is required because {lean}`μU.prod μH` is zero by definition when
+{lean}`μH` is not s-finite. -/
 @[to_additive
 /-- Pushing forward a product of s-finite additive Haar measures along
 `U.semidirectGraphHomeomorph ι hU hι` gives an additive Haar measure on `U.semidirectGraph ι hU`.

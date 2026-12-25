@@ -9,16 +9,21 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unit cube of `ℂ^ι`
+# The unit cube of $`\mathbb{C}^{\iota}`
 
-The real basis of `ℂ^ι` formed by the vectors `eᵢ` and `i eᵢ` is `Pi.basis fun _ ↦ basisOneI`.
-Its fundamental domain is the unit cube `{z | 0 ≤ Re zᵢ < 1, 0 ≤ Im zᵢ < 1}`, of Lebesgue measure
-one (`Complex.volume_fundamentalDomain_pi_basisOneI`). This is the normalization through which
-the covolume of a lattice in `ℂ^ι` can be computed from the determinant of a real basis, as
-Mathlib's `NumberField.mixedEmbedding.volume_fundamentalDomain_stdBasis` does for the mixed space
-of a number field.
+The real basis of $`\mathbb{C}^{\iota}` formed by the vectors $`e_i` and $`i e_i` is
+{lean}`Pi.basis fun _ ↦ Complex.basisOneI`. Its fundamental domain is the unit cube
+$`\{z \mid 0 \le \operatorname{Re} z_i < 1,\ 0 \le \operatorname{Im} z_i < 1\}`, of Lebesgue measure
+one ({forward}`Complex.volume_fundamentalDomain_pi_basisOneI`). This is the normalization through
+which the covolume of a lattice in $`\mathbb{C}^{\iota}` can be computed from the determinant of a
+real basis, as Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic")}`NumberField.mixedEmbedding.volume_fundamentalDomain_stdBasis`
+does for the mixed space of a number field.
 -/
 
 public section
@@ -27,8 +32,8 @@ open MeasureTheory
 
 namespace Complex
 
-/-- The fundamental domain of the real basis `(eᵢ, i eᵢ)` of `ℂ^ι`, the unit cube, has Lebesgue
-measure one. -/
+/-- The fundamental domain of the real basis $`(e_i, i e_i)` of $`\mathbb{C}^{\iota}`, the unit
+cube, has Lebesgue measure one. -/
 theorem volume_fundamentalDomain_pi_basisOneI {ι : Type*} [Fintype ι] :
     volume (ZSpan.fundamentalDomain (Pi.basis fun _ : ι ↦ basisOneI)) = 1 := by
   -- `volume` on `ι → ℂ` is the Haar measure of this basis, which gives its cell measure one.

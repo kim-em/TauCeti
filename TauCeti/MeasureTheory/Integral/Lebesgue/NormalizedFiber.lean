@@ -8,13 +8,15 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 
+set_option doc.verso true
+
 /-!
 # Recovering a finite measure from normalized restrictions to fibers
 
-Suppose that the sampling measure `ρ` and a finite measure `ν` give
-a label the same law. If the fiber has positive `ν`-mass at almost
-every point sampled under `ρ`, the integral of the normalized restrictions
-of `ν` to the fibers recovers `ν`.
+Suppose that the sampling measure $`\rho` and a finite measure $`\nu` give
+a label the same law. If the fiber has positive $`\nu`-mass at almost
+every point sampled under $`\rho`, the integral of the normalized restrictions
+of $`\nu` to the fibers recovers $`\nu`.
 -/
 
 public section
@@ -27,9 +29,9 @@ namespace MeasureTheory
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSingletonClass Y]
   {ρ ν : Measure X} [IsFiniteMeasure ν] {a : X → Y}
 
-/-- If the label laws agree and the fibers have positive `ν`-mass almost
-everywhere under `ρ`, averaging the normalized restrictions of the finite
-measure `ν` to those fibers recovers `ν` on any set. -/
+/-- If the label laws agree and the fibers have positive {lean}`ν`-mass almost
+everywhere under {lean}`ρ`, averaging the normalized restrictions of the finite
+measure {lean}`ν` to those fibers recovers {lean}`ν` on any set. -/
 theorem lintegral_measure_inter_fiber_div_eq_of_map_eq (ha : Measurable a)
     (he : ρ.map a = ν.map a) (hne : ∀ᵐ x ∂ρ, ν (a ⁻¹' {a x}) ≠ 0) (s : Set X) :
     ∫⁻ x, ν (s ∩ a ⁻¹' {a x}) / ν (a ⁻¹' {a x}) ∂ρ = ν s := by

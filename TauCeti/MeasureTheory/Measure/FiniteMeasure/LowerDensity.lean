@@ -12,31 +12,35 @@ import Mathlib.MeasureTheory.Measure.Portmanteau
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
 import TauCeti.MeasureTheory.Measure.LowerDensity
 import TauCeti.Topology.MetricSpace.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower density bounds in weak limits of finite measures
 
-Let finite measures `μ i` converge weakly to `ν`, and let closed sets `Z i` converge to `Z₀` in
-the Hausdorff distance. Suppose that, uniformly in `i`, the measure `μ i` of each closed ball
-centred at a point of `Z i` with radius `ρ ∈ [h i, ρ₀]` is at least `c ρ ^ d`, where the
-smallest admissible radius `h i` tends to zero. Then the limit measure satisfies the same bound
-at every point of `Z₀` and every radius `ρ ∈ (0, ρ₀]`
-(`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`). Indeed, a point `x ∈ Z₀` is
-eventually within `ρ - ρ'` of some point `y ∈ Z i`, so `closedBall y ρ' ⊆ closedBall x ρ`, and the
-portmanteau theorem bounds the limit superior of the masses of the closed set `closedBall x ρ` by
-its mass for `ν`; finally `ρ' → ρ`. This argument, with the limit superior bound on the ball as a
-hypothesis and only the points of `Z i` near `x` used, is
-`MeasureTheory.Measure.le_measure_closedBall_of_limsup_le` in
-`TauCeti.MeasureTheory.Measure.LowerDensity`; it also serves for vague limits of locally finite
-measures.
+Let finite measures $`\mu i` converge weakly to $`\nu`, and let closed sets $`Z i` converge to
+$`Z_0` in the Hausdorff distance. Suppose that, uniformly in $`i`, the measure $`\mu i` of each
+closed ball centred at a point of $`Z i` with radius $`\rho \in [h i, \rho_0]` is at least
+$`c \rho^d`, where the smallest admissible radius $`h i` tends to zero. Then the limit measure
+satisfies the same bound at every point of $`Z_0` and every radius $`\rho \in (0, \rho_0]`
+({forward}`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`). Indeed, a point
+$`x \in Z_0` is eventually within $`\rho - \rho'` of some point $`y \in Z i`, so
+$`\operatorname{closedBall}(y, \rho') \subseteq \operatorname{closedBall}(x, \rho)`, and the
+portmanteau theorem bounds the limit superior of the masses of the closed set
+$`\operatorname{closedBall}(x, \rho)` by its mass for $`\nu`; finally $`\rho' \to \rho`. This
+argument, with the limit superior bound on the ball as a hypothesis and only the points of $`Z i`
+near $`x` used, is {name}`MeasureTheory.Measure.le_measure_closedBall_of_limsup_le` in
+{module}`TauCeti.MeasureTheory.Measure.LowerDensity`; it also serves for vague limits of locally
+finite measures.
 
 Combined with the density comparison for Hausdorff measure
-(`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure_of_isOpen`), this bounds the
-`d`-dimensional Hausdorff measure of the limit set by the limit measure:
-`(c / 2 ^ d) μH[d] Z₀ ≤ ν U` for every open `U ⊇ Z₀`
-(`MeasureTheory.FiniteMeasure.mul_hausdorffMeasure_le_measure_of_tendsto`). In particular `Z₀` has
-finite `d`-dimensional Hausdorff measure when `c > 0`
-(`MeasureTheory.FiniteMeasure.hausdorffMeasure_lt_top_of_tendsto`).
+({name}`MeasureTheory.Measure.mul_hausdorffMeasure_le_measure_of_isOpen`), this bounds the
+$`d`-dimensional Hausdorff measure of the limit set by the limit measure:
+$`(c / 2^d) \, \mu_H[d](Z_0) \le \nu(U)` for every open $`U \supseteq Z_0`
+({forward}`MeasureTheory.FiniteMeasure.mul_hausdorffMeasure_le_measure_of_tendsto`). In particular
+$`Z_0` has finite $`d`-dimensional Hausdorff measure when $`c > 0`
+({forward}`MeasureTheory.FiniteMeasure.hausdorffMeasure_lt_top_of_tendsto`).
 
 This is how a monotonicity estimate valid down to a vanishing scale, such as Taubes's lower bound
 for the defect energy of balls about the zeros of large-parameter Seiberg–Witten solutions, yields
@@ -44,8 +48,8 @@ a lower density bound for the limit measure and finite Hausdorff measure of the 
 
 ## References
 
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 6.9.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 6.9.
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -60,11 +64,12 @@ variable {X ι : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpac
   {l : Filter ι} {μ : ι → FiniteMeasure X} {ν : FiniteMeasure X} {Z : ι → Closeds X}
   {Z₀ : Closeds X} {h : ι → ℝ} {c ρ₀ : ℝ} {d : ℕ}
 
-/-- **Lower density bounds pass to weak limits.** Let finite measures `μ i` converge weakly to
-`ν` and closed sets `Z i` converge to `Z₀` in the Hausdorff distance along a nontrivial filter, and
-let `h i → 0`. If eventually `c ρ ^ d ≤ μ i (closedBall y ρ)` for every `y ∈ Z i` and every
-radius `h i ≤ ρ ≤ ρ₀`, then `c ρ ^ d ≤ ν (closedBall x ρ)` for every `x ∈ Z₀` and every radius
-`0 < ρ ≤ ρ₀`. -/
+/-- *Lower density bounds pass to weak limits.* Let finite measures $`\mu i` converge weakly to
+{lean}`ν` and closed sets $`Z i` converge to {lean}`Z₀` in the Hausdorff distance along a nontrivial
+filter, and let $`h i \to 0`. If eventually
+$`c(\rho)^d \le \mu(i, \operatorname{closedBall}(y, \rho))` for every $`y \in Z i` and every radius
+$`h i \le \rho \le \rho_0`, then $`c(\rho)^d \le \nu(\operatorname{closedBall}(x, \rho))` for every
+$`x \in Z_0` and every radius $`0 < \rho \le \rho_0`. -/
 theorem le_measure_closedBall_of_tendsto [l.NeBot] (hμ : Tendsto μ l (𝓝 ν))
     (hZ : Tendsto Z l (𝓝 Z₀)) (hh : Tendsto h l (𝓝 0))
     (hdens : ∀ᶠ i in l, ∀ y ∈ Z i, ∀ ρ, h i ≤ ρ → ρ ≤ ρ₀ →
@@ -79,10 +84,10 @@ theorem le_measure_closedBall_of_tendsto [l.NeBot] (hμ : Tendsto μ l (𝓝 ν)
 
 variable [BorelSpace X]
 
-/-- **Hausdorff measure of a limit set.** Under the hypotheses of
-`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`, with `ρ₀ > 0`, the limit measure
-dominates `c / 2 ^ d` times the `d`-dimensional Hausdorff measure of the limit set:
-`(c / 2 ^ d) μH[d] Z₀ ≤ ν U` for every open set `U` containing `Z₀`. -/
+/-- *Hausdorff measure of a limit set.* Under the hypotheses of
+{name}`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`, with $`\rho_0 > 0`, the limit
+measure dominates $`c / 2^d` times the {lean}`d`-dimensional Hausdorff measure of the limit set:
+$`(c / 2^d) \, \mu_H[d](Z_0) \le \nu(U)` for every open set {lean}`U` containing {lean}`Z₀`. -/
 theorem mul_hausdorffMeasure_le_measure_of_tendsto [l.NeBot] (hμ : Tendsto μ l (𝓝 ν))
     (hZ : Tendsto Z l (𝓝 Z₀)) (hh : Tendsto h l (𝓝 0)) (hρ₀ : 0 < ρ₀)
     (hdens : ∀ᶠ i in l, ∀ y ∈ Z i, ∀ ρ, h i ≤ ρ → ρ ≤ ρ₀ →
@@ -94,9 +99,9 @@ theorem mul_hausdorffMeasure_le_measure_of_tendsto [l.NeBot] (hμ : Tendsto μ l
       eventually_of_mem (Ioc_mem_nhdsGT hρ₀) fun _ hρ ↦
         le_measure_closedBall_of_tendsto hμ hZ hh hdens hx hρ.1 hρ.2
 
-/-- **The limit set has finite Hausdorff measure.** Under the hypotheses of
-`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`, with `c > 0` and `ρ₀ > 0`, the
-limit set `Z₀` has finite `d`-dimensional Hausdorff measure. -/
+/-- *The limit set has finite Hausdorff measure.* Under the hypotheses of
+{name}`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`, with $`c > 0` and
+$`\rho_0 > 0`, the limit set {lean}`Z₀` has finite {lean}`d`-dimensional Hausdorff measure. -/
 theorem hausdorffMeasure_lt_top_of_tendsto [l.NeBot] (hμ : Tendsto μ l (𝓝 ν))
     (hZ : Tendsto Z l (𝓝 Z₀)) (hh : Tendsto h l (𝓝 0)) (hc : 0 < c) (hρ₀ : 0 < ρ₀)
     (hdens : ∀ᶠ i in l, ∀ y ∈ Z i, ∀ ρ, h i ≤ ρ → ρ ≤ ρ₀ →

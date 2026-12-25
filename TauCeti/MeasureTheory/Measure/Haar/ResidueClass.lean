@@ -12,31 +12,38 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar volume of residue classes over a subring
 
-For a subring `R` of a locally compact ring `A` and a unit `g`, the product Haar measure
-of the class `R.residueClass g x₀ = x₀ + g R^ι` is `Δ(g)^|ι| μ(R)^|ι|`, where `Δ` is
-Mathlib's distributive Haar character. In particular, when `μ(R) = 1`, its volume is
-`Δ(g)^|ι|`.
+For a subring $`R` of a locally compact ring $`A` and a unit $`g`, the product Haar measure of the
+class $`\operatorname{residueClass}_R(g, x_0) = x_0 + g R^{\iota}` is
+$`\Delta(g)^{|\iota|} \mu(R)^{|\iota|}`, where $`\Delta` is Mathlib's distributive Haar character.
+In particular, when $`\mu(R) = 1`, its volume is $`\Delta(g)^{|\iota|}`.
 
-For a compact open subring `R` of a locally compact commutative ring and a unit `w` of the ring
-lying in `R`, the same scaling counts cosets: the ideal `w R` of `R` has index `Δ(w)⁻¹`
-(`Subring.cardQuot_span_singleton_eq_inv_distribHaarChar`), since its cosets in `R` all have the
-measure `Δ(w) μ(R)` of `w R` and partition `R` (`Subring.cardQuot_mul_measure_image_ideal`).
-This is how an index of an ideal enters bounds by ideal zeta sums.
+For a compact open subring $`R` of a locally compact commutative ring and a unit $`w` of the ring
+lying in $`R`, the same scaling counts cosets: the ideal $`w R` of $`R` has index $`\Delta(w)^{-1}`
+({forward}`Subring.cardQuot_span_singleton_eq_inv_distribHaarChar`), since its cosets in $`R` all
+have the measure $`\Delta(w) \mu(R)` of $`w R` and partition $`R`
+({forward}`Subring.cardQuot_mul_measure_image_ideal`). This is how an index of an ideal enters
+bounds by ideal zeta sums.
 
 ## References
 
-The normalized finite-place volume formula is
-`New.Floors.IntegralPlace.volume_residueClass` in
-`grh/src/Lib/SiegelWeil/OneVector/ResidueClasses.lean` of
+The normalized finite-place volume formula is the source's residue-class volume lemma in
+[grh/src/Lib/SiegelWeil/OneVector/ResidueClasses.lean][ResidueClasses] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC). The index
-of the ideal `w R` is `New.Floors.IntegralPlace.exists_ideal_cardQuot_eq` in
-`grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean` of the same commit; here it is proved
-from the coset decomposition of `R` under a Haar measure.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC). The index of the ideal $`w R` is the source's ideal index lemma in
+[grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean][FinitePlaceDensity] of the same commit;
+here it is proved from the coset decomposition of $`R` under a Haar measure.
+
+[ResidueClasses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/ResidueClasses.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FinitePlaceDensity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean
 -/
 
 public section
@@ -54,7 +61,7 @@ variable [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
   [MeasurableSpace A] [BorelSpace A] [Fintype ι]
   (μ : Measure A) [SigmaFinite μ] [μ.IsAddHaarMeasure] [μ.Regular]
 
-/-- The volume of a class for the product Haar measure, without normalizing `μ R`. -/
+/-- The volume of a class for the product Haar measure, without normalizing {lean}`μ R`. -/
 theorem measure_residueClass (g : Aˣ) (x₀ : ι → A) :
     Measure.pi (fun _ : ι ↦ μ) (R.residueClass g x₀) =
       (distribHaarChar A g : ℝ≥0∞) ^ Fintype.card ι * μ R ^ Fintype.card ι := by
@@ -69,7 +76,7 @@ theorem measure_residueClass (g : Aˣ) (x₀ : ι → A) :
   simp_rw [hcoord]
   simp [mul_pow]
 
-/-- For a Haar measure giving the subring volume one, a class has volume `Δ(g)^|ι|`. -/
+/-- For a Haar measure giving the subring volume one, a class has volume $`\Delta(g)^{|\iota|}`. -/
 theorem measure_residueClass_of_measure_eq_one (hμ : μ R = 1) (g : Aˣ) (x₀ : ι → A) :
     Measure.pi (fun _ : ι ↦ μ) (R.residueClass g x₀) =
       (distribHaarChar A g : ℝ≥0∞) ^ Fintype.card ι := by
@@ -85,10 +92,12 @@ section Index
 
 variable {A : Type*} [CommRing A] (R : Subring A)
 
-/-- **The measure of a finite-index ideal of a subring.** Let `R` be a measurable subring of a
-commutative ring `A`. Any measurable ideal `I` of `R` with finite index (`I.cardQuot ≠ 0`)
-satisfies `I.cardQuot * μ (↑ '' I) = μ R` for every additively left-invariant measure `μ` on `A`:
-the cosets of `I` in `R` all have the measure of `I` and partition `R`. -/
+/-- *The measure of a finite-index ideal of a subring.* Let {lean}`R` be a measurable subring of a
+commutative ring {lean}`A`. Any measurable ideal {lean}`I` of {lean}`R` with finite index
+({lean}`I.cardQuot ≠ 0`) satisfies
+{lean}`(I.cardQuot : ℝ≥0∞) * μ (Subtype.val '' (I : Set R)) = μ R` for every additively
+left-invariant measure {lean}`μ` on {lean}`A`: the cosets of {lean}`I` in {lean}`R` all have the
+measure of {lean}`I` and partition {lean}`R`. -/
 theorem cardQuot_mul_measure_image_ideal [MeasurableSpace A] [MeasurableAdd A]
     (hR : MeasurableSet (R : Set A)) (μ : Measure A) [μ.IsAddLeftInvariant] {I : Ideal R}
     (hI_meas : MeasurableSet (I : Set R)) (hI : I.cardQuot ≠ 0) :
@@ -108,10 +117,11 @@ theorem cardQuot_mul_measure_image_ideal [MeasurableSpace A] [MeasurableAdd A]
 
 variable [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
 
-/-- **The index of a principal ideal is the inverse modulus of its generator.** Let `R` be a
-compact open subring of a locally compact commutative ring `A`, and let `w` be a unit of `A` lying
-in `R`. The ideal of `R` generated by `w` has index `Δ(w)⁻¹`, where `Δ = distribHaarChar A` is the
-factor by which `w` scales additive Haar measure. -/
+/-- *The index of a principal ideal is the inverse modulus of its generator.* Let {lean}`R` be a
+compact open subring of a locally compact commutative ring {lean}`A`, and let {lean}`w` be a unit of
+{lean}`A` lying in {lean}`R`. The ideal of {lean}`R` generated by {lean}`w` has index
+$`\Delta(w)^{-1}`, where $`\Delta = \operatorname{distribHaarChar}(A)` is the factor by which
+{lean}`w` scales additive Haar measure. -/
 theorem cardQuot_span_singleton_eq_inv_distribHaarChar (hR : IsCompact (R : Set A))
     (hRo : IsOpen (R : Set A)) {w : Aˣ} (hw : (w : A) ∈ R) :
     ((Ideal.span {⟨w, hw⟩} : Ideal R).cardQuot : ℝ≥0∞) = (distribHaarChar A w : ℝ≥0∞)⁻¹ := by

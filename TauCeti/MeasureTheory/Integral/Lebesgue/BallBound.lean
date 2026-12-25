@@ -11,32 +11,36 @@ public import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import TauCeti.Analysis.SpecialFunctions.Gaussian.RadialMoments
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted integrals controlled by the integrals over balls
 
-If every closed ball of radius `r` carries `f`-mass at most `M`, then the integral of `f` against
-a weight `φ` is at most `C M ∫⁻ ψ`, as soon as `φ x` is at most `C` times the `ψ`-mass of the
-closed ball of radius `r` about `x`, for every `x`. This is Tonelli's theorem applied to
-`(x, y) ↦ f x ψ y 1_{dist x y ≤ r}`.
+If every closed ball of radius $`r` carries $`f`-mass at most $`M`, then the integral of $`f`
+against a weight $`\varphi` is at most $`C M \int^- \psi`, as soon as $`\varphi x` is at most $`C`
+times the $`\psi`-mass of the closed ball of radius $`r` about $`x`, for every $`x`. This is
+Tonelli's theorem applied to $`(x, y) \mapsto f x \psi y 1_{\operatorname{dist} x y \le r}`.
 
-On `ℂ`, the Gaussian `exp (-π |z|²)` is dominated in this way by `exp (-π |z|² / 2)`, whose
-integral is `2`. Hence a Gaussian average of a function is at most `2 e^π / π` times the largest
-integral of the function over a closed unit disc. Tao and Vu use this to reduce Gaussian averages
-in their forward Littlewood–Offord theorem to integrals over unit discs.
+On $`\mathbb{C}`, the Gaussian $`\exp(-\pi |z|^2)` is dominated in this way by
+$`\exp(-\pi |z|^2 / 2)`, whose integral is $`2`. Hence a Gaussian average of a function is at most
+$`2 e^{\pi} / \pi` times the largest integral of the function over a closed unit disc. Tao and Vu
+use this to reduce Gaussian averages in their forward Littlewood–Offord theorem to integrals over
+unit discs.
 
 ## Main results
 
-* `MeasureTheory.lintegral_mul_le_of_le_setLIntegral_closedBall`: the local-to-global bound
-  `∫⁻ f φ ≤ C M ∫⁻ ψ`.
-* `Complex.lintegral_mul_ofReal_exp_neg_pi_mul_sq_norm_le`: on `ℂ`,
-  `∫⁻ f(z) e^{-π |z|²} dz ≤ (2 e^π / π) M` when every closed unit disc carries `f`-mass at most
-  `M`.
+* {forward}`MeasureTheory.lintegral_mul_le_of_le_setLIntegral_closedBall`: the local-to-global bound
+  $`\int^- f \varphi \le C M \int^- \psi`.
+* {forward}`Complex.lintegral_mul_ofReal_exp_neg_pi_mul_sq_norm_le`: on $`\mathbb{C}`,
+  $`\int^- f(z) e^{-\pi |z|^2} \, dz \le (2 e^{\pi} / \pi) M` when every closed unit disc carries
+  $`f`-mass at most $`M`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
-  261–307, proof of Theorem 6.6 (covering `ℂ` by unit balls), https://arxiv.org/abs/0708.2895.
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008), 261–307,
+  proof of Theorem 6.6 (covering $`\mathbb{C}` by unit balls), https://arxiv.org/abs/0708.2895.
 -/
 
 public section
@@ -49,9 +53,10 @@ namespace MeasureTheory
 variable {α : Type*} [PseudoMetricSpace α] [SecondCountableTopology α] [MeasurableSpace α]
   [OpensMeasurableSpace α]
 
-/-- **Local-to-global bound for weighted integrals.** If every closed ball of radius `r` carries
-`f`-mass at most `M`, and the weight `φ` is dominated at every point `x` by `C` times the
-`ψ`-mass of the closed ball of radius `r` about `x`, then `∫⁻ f φ ≤ C M ∫⁻ ψ`. -/
+/-- *Local-to-global bound for weighted integrals.* If every closed ball of radius {lean}`r` carries
+{lean}`f`-mass at most {lean}`M`, and the weight {lean}`φ` is dominated at every point $`x` by
+{lean}`C` times the {lean}`ψ`-mass of the closed ball of radius {lean}`r` about $`x`, then
+$`\int^- f \varphi \le C M \int^- \psi`. -/
 theorem lintegral_mul_le_of_le_setLIntegral_closedBall (μ : Measure α) [SFinite μ]
     {f φ ψ : α → ℝ≥0∞} (hf : Measurable f) (hψ : Measurable ψ) {r : ℝ} {C M : ℝ≥0∞}
     (hφ : ∀ x, φ x ≤ C * ∫⁻ y in closedBall x r, ψ y ∂μ)
@@ -87,8 +92,9 @@ namespace Complex
 
 open MeasureTheory
 
-/-- **Gaussian averages on `ℂ` are controlled by integrals over unit discs.** If every closed unit
-disc carries `f`-mass at most `M`, then `∫⁻ f(z) e^{-π |z|²} dz ≤ (2 e^π / π) M`. -/
+/-- *Gaussian averages on $`\mathbb{C}` are controlled by integrals over unit discs.* If every
+closed unit disc carries {lean}`f`-mass at most {lean}`M`, then
+$`\int^- f(z) e^{-\pi |z|^2} \, dz \le (2 e^{\pi} / \pi) M`. -/
 theorem lintegral_mul_ofReal_exp_neg_pi_mul_sq_norm_le {f : ℂ → ℝ≥0∞} (hf : Measurable f)
     {M : ℝ≥0∞} (hM : ∀ z, ∫⁻ w in closedBall z 1, f w ≤ M) :
     ∫⁻ z, f z * ENNReal.ofReal (rexp (-π * ‖z‖ ^ 2)) ≤ ENNReal.ofReal (2 * rexp π / π) * M := by

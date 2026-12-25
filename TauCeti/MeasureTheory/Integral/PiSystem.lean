@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 
+set_option doc.verso true
+
 /-!
 # A Dynkin (π-λ) step for Bochner integrals
 
@@ -16,11 +18,12 @@ If a function's integral vanishes on the whole space and on every member of a π
 a sub-σ-algebra, then it vanishes on every set measurable for that sub-σ-algebra; in particular,
 for a π-system generating the ambient σ-algebra, it vanishes on every measurable set.
 
-This is the Bochner counterpart of Mathlib's `ℝ≥0∞`-valued
-`MeasureTheory.lintegral_eq_lintegral_of_isPiSystem`. Stating it for an arbitrary π-system rather
-than for a specific one (rectangles, boxes) lets a single theorem serve every product-measure
-arity. A countable cover by members of the π-system gives an almost-everywhere uniqueness
-criterion for functions integrable on the covering sets, without global integrability.
+This is the Bochner counterpart of Mathlib's $`\mathbb{R}\ge0\infty`-valued
+{name (scope := "Mathlib.MeasureTheory.Function.AEEqOfLIntegral")}`MeasureTheory.lintegral_eq_lintegral_of_isPiSystem`.
+Stating it for an arbitrary π-system rather than for a specific one (rectangles, boxes) lets a
+single theorem serve every product-measure arity. A countable cover by members of the π-system gives
+an almost-everywhere uniqueness criterion for functions integrable on the covering sets, without
+global integrability.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 open MeasureTheory
 open scoped ENNReal
 
-/-- **The Dynkin (π-λ) step for Bochner integrals.** A function whose integral vanishes on the
-whole space and on every member of a π-system generating a sub-σ-algebra `m` has vanishing
-integral on every `m`-measurable set. Taking `m = m0` gives vanishing on every measurable set. -/
+/-- *The Dynkin (π-λ) step for Bochner integrals.* A function whose integral vanishes on the whole
+space and on every member of a π-system generating a sub-σ-algebra {lean}`m` has vanishing integral
+on every {lean}`m`-measurable set. Taking $`m = m_0` gives vanishing on every measurable set. -/
 theorem setIntegral_eq_zero_of_isPiSystem {X E : Type*} {m m0 : MeasurableSpace X}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {ρ : Measure X} {S : Set (Set X)} (hm : m ≤ m0)
     (hgen : m = MeasurableSpace.generateFrom S) (hpi : IsPiSystem S) {f : X → E}

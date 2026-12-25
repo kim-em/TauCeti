@@ -15,41 +15,49 @@ import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Lattice.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.LocallyUniform
 import TauCeti.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of types
 
-A measure is *degenerate* (`TauCeti.IsDegenerate`) when it is a point mass. The affine image
-`TauCeti.affineMap μ a b` of a probability law `μ` on `ℝ` is its image under `x ↦ a * x + b`.
+A measure is _degenerate_ ({name}`TauCeti.IsDegenerate`) when it is a point mass. The affine image
+{forward_lean}`TauCeti.affineMap μ a b` of a probability law $`\mu` on $`\mathbb{R}` is its image
+under $`x \mapsto a \cdot x + b`.
 
-The **convergence of types theorem** (Khintchine) says that a weak limit determines the affine
-normalization that produces it: if `μ n → μ₀` and the affine images
-`affineMap (μ n) (a n) (b n)` with `a n ≥ 0` converge to `ν₀`, where `μ₀` and `ν₀` are not
-degenerate, then `a n → a₀ > 0`, `b n → b₀` and `ν₀ = affineMap μ₀ a₀ b₀`.
+The *convergence of types theorem* (Khintchine) says that a weak limit determines the affine
+normalization that produces it: if $`\mu n \to \mu_0` and the affine images
+$`\operatorname{affineMap}(\mu(n), a(n), b(n))` with $`a n \ge 0` converge to $`\nu_0`, where
+$`\mu_0` and $`\nu_0` are not degenerate, then $`a n \to a_0 > 0`, $`b n \to b_0` and
+{forward_lean (ns := TauCeti.IsDegenerate)}`ν₀ = affineMap μ₀ a₀ b₀`.
 
 ## Main definitions
 
-* `TauCeti.affineMap μ a b`: the image of a probability law on `ℝ` under `x ↦ a * x + b`.
+* {forward_lean}`TauCeti.affineMap μ a b`: the image of a probability law on $`\mathbb{R}` under
+  $`x \mapsto a \cdot x + b`.
 
 ## Main results
 
-* `TauCeti.isDegenerate_of_norm_charFun_eq_one`: a probability law on `ℝ` whose characteristic
-  function has modulus one at two frequencies with irrational ratio is degenerate.
-* `TauCeti.IsDegenerate.norm_charFun_eq_one`: the characteristic function of a degenerate measure
-  has modulus one.
-* `TauCeti.isDegenerate_of_norm_charFun_mul_eq`: if `‖charFun μ (c * t)‖ = ‖charFun μ t‖` for all
-  `t` and some `0 ≤ c < 1`, then `μ` is degenerate.
-* `TauCeti.isDegenerate_affineMap_iff`: a nonzero affine image of a law is degenerate exactly
-  when the law is.
-* `TauCeti.tendsto_affineMap`: affine images depend continuously on the law and the coefficients.
-* `TauCeti.eq_and_eq_of_affineMap_eq`: a nondegenerate law determines the coefficients `a ≥ 0`
-  and `b` of its affine images.
-* `TauCeti.convergence_of_types`: the convergence of types theorem.
+* {forward}`TauCeti.isDegenerate_of_norm_charFun_eq_one`: a probability law on $`\mathbb{R}` whose
+  characteristic function has modulus one at two frequencies with irrational ratio is degenerate.
+* {forward}`TauCeti.IsDegenerate.norm_charFun_eq_one`: the characteristic function of a degenerate
+  measure has modulus one.
+* {forward}`TauCeti.isDegenerate_of_norm_charFun_mul_eq`: if
+  $`\|\operatorname{charFun}(\mu, c t)\| = \|\operatorname{charFun}(\mu, t)\|` for all $`t` and some
+  $`0 \le c < 1`, then $`\mu` is degenerate.
+* {forward}`TauCeti.isDegenerate_affineMap_iff`: a nonzero affine image of a law is degenerate
+  exactly when the law is.
+* {forward}`TauCeti.tendsto_affineMap`: affine images depend continuously on the law and the
+  coefficients.
+* {forward}`TauCeti.eq_and_eq_of_affineMap_eq`: a nondegenerate law determines the coefficients
+  $`a \ge 0` and $`b` of its affine images.
+* {forward}`TauCeti.convergence_of_types`: the convergence of types theorem.
 
 ## References
 
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Theorem I.13, p. 17.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Theorem 3.8.9.
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Theorem I.13, p. 17.
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Theorem 3.8.9.
 -/
 
 public section
@@ -63,9 +71,10 @@ namespace TauCeti
 
 /-! ### Degenerate laws -/
 
-/-- **Degeneracy from the modulus of the characteristic function.** A probability law on `ℝ` whose
-characteristic function has modulus one at two frequencies `s`, `t` with irrational ratio `s / t`
-is degenerate: almost every point lies on two translated lattices of incommensurable spans. -/
+/-- *Degeneracy from the modulus of the characteristic function.* A probability law on $`\mathbb{R}`
+whose characteristic function has modulus one at two frequencies {lean}`s`, {lean}`t` with
+irrational ratio $`s / t` is degenerate: almost every point lies on two translated lattices of
+incommensurable spans. -/
 theorem isDegenerate_of_norm_charFun_eq_one (μ : Measure ℝ) [IsProbabilityMeasure μ] {s t : ℝ}
     (hs : ‖charFun μ s‖ = 1) (ht : ‖charFun μ t‖ = 1) (hst : Irrational (s / t)) :
     IsDegenerate μ := by
@@ -97,8 +106,8 @@ theorem isDegenerate_of_norm_charFun_eq_one (μ : Measure ℝ) [IsProbabilityMea
   have h1 : ∀ᵐ x ∂μ, x ∈ ({x₀} : Set ℝ) := hS.mono fun x hx ↦ hsub hx hx₀
   exact (prob_compl_eq_zero_iff (measurableSet_singleton x₀)).1 (mem_ae_iff.1 h1)
 
-/-- A measure on `ℝ` whose characteristic function has modulus one everywhere is degenerate. Its
-total mass is then `‖charFun μ 0‖ = 1`. -/
+/-- A measure on $`\mathbb{R}` whose characteristic function has modulus one everywhere is
+degenerate. Its total mass is then {lean}`‖charFun μ 0‖ = 1`. -/
 theorem isDegenerate_of_forall_norm_charFun_eq_one (μ : Measure ℝ)
     (h : ∀ t, ‖charFun μ t‖ = 1) : IsDegenerate μ := by
   have h0 := h 0
@@ -106,8 +115,8 @@ theorem isDegenerate_of_forall_norm_charFun_eq_one (μ : Measure ℝ)
   have : IsProbabilityMeasure μ := ⟨(ENNReal.toReal_eq_one_iff _).1 h0⟩
   exact isDegenerate_of_norm_charFun_eq_one μ (h √2) (h 1) (by simpa using irrational_sqrt_two)
 
-/-- If the modulus of the characteristic function of a probability law on `ℝ` is invariant under
-the contraction `t ↦ c * t` for some `0 ≤ c < 1`, then the law is degenerate. -/
+/-- If the modulus of the characteristic function of a probability law on $`\mathbb{R}` is invariant
+under the contraction $`t \mapsto c \cdot t` for some $`0 \le c < 1`, then the law is degenerate. -/
 theorem isDegenerate_of_norm_charFun_mul_eq (μ : Measure ℝ) [IsProbabilityMeasure μ] {c : ℝ}
     (hc0 : 0 ≤ c) (hc1 : c < 1) (h : ∀ t, ‖charFun μ (c * t)‖ = ‖charFun μ t‖) :
     IsDegenerate μ := by
@@ -132,24 +141,25 @@ theorem IsDegenerate.norm_charFun_eq_one {E : Type*} [NormedAddCommGroup E]
 
 /-! ### Affine images -/
 
-/-- The image of a probability law on `ℝ` under the affine map `x ↦ a * x + b`. -/
+/-- The image of a probability law on $`\mathbb{R}` under the affine map $`x \mapsto a \cdot x + b`.
+-/
 def affineMap (μ : ProbabilityMeasure ℝ) (a b : ℝ) : ProbabilityMeasure ℝ :=
   μ.map fun x ↦ a * x + b
 
-/-- The affine image of a law is the image measure under `x ↦ a * x + b`. -/
+/-- The affine image of a law is the image measure under $`x \mapsto a \cdot x + b`. -/
 @[simp]
 theorem toMeasure_affineMap (μ : ProbabilityMeasure ℝ) (a b : ℝ) :
     (affineMap μ a b : Measure ℝ) = (μ : Measure ℝ).map fun x ↦ a * x + b :=
   ProbabilityMeasure.toMeasure_map μ
 
-/-- The affine map `x ↦ 1 * x + 0` leaves a law unchanged. -/
+/-- The affine map $`x \mapsto 1 \cdot x + 0` leaves a law unchanged. -/
 @[simp]
 theorem affineMap_one_zero (μ : ProbabilityMeasure ℝ) : affineMap μ 1 0 = μ := by
   refine ProbabilityMeasure.toMeasure_injective ?_
   simp [Measure.map_id']
 
-/-- Affine images compose: the image of `affineMap μ a b` under `y ↦ c * y + d` is the image of
-`μ` under `x ↦ (c * a) * x + (c * b + d)`. -/
+/-- Affine images compose: the image of {lean}`affineMap μ a b` under $`y \mapsto c \cdot y + d` is
+the image of {lean}`μ` under $`x \mapsto (c \cdot a) \cdot x + (c \cdot b + d)`. -/
 @[simp]
 theorem affineMap_affineMap (μ : ProbabilityMeasure ℝ) (a b c d : ℝ) :
     affineMap (affineMap μ a b) c d = affineMap μ (c * a) (c * b + d) := by
@@ -161,8 +171,8 @@ theorem affineMap_affineMap (μ : ProbabilityMeasure ℝ) (a b c d : ℝ) :
   simp only [Function.comp_apply]
   ring
 
-/-- For a nonzero scale `a`, the affine image `affineMap μ a b` is degenerate exactly when `μ`
-is. -/
+/-- For a nonzero scale {lean}`a`, the affine image {lean}`affineMap μ a b` is degenerate exactly
+when {lean}`μ` is. -/
 theorem isDegenerate_affineMap_iff (μ : ProbabilityMeasure ℝ) {a : ℝ} (ha : a ≠ 0) (b : ℝ) :
     IsDegenerate (affineMap μ a b : Measure ℝ) ↔ IsDegenerate (μ : Measure ℝ) := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simpa using h.map (f := fun x ↦ a * x + b) (by fun_prop)⟩
@@ -171,13 +181,14 @@ theorem isDegenerate_affineMap_iff (μ : ProbabilityMeasure ℝ) {a : ℝ} (ha :
   rwa [← toMeasure_affineMap, affineMap_affineMap, inv_mul_cancel₀ ha, add_neg_cancel,
     affineMap_one_zero] at this
 
-/-- The image of a law under a constant map `x ↦ 0 * x + b` is degenerate. -/
+/-- The image of a law under a constant map $`x \mapsto 0 \cdot x + b` is degenerate. -/
 theorem isDegenerate_affineMap_zero (μ : ProbabilityMeasure ℝ) (b : ℝ) :
     IsDegenerate (affineMap μ 0 b : Measure ℝ) :=
   isDegenerate_iff.2 ⟨b, by simp [Measure.map_const]⟩
 
 /-- The characteristic function of an affine image:
-`charFun (affineMap μ a b) t = charFun μ (a * t) * exp (i b t)`. -/
+$`\operatorname{charFun}(\operatorname{affineMap}(\mu, a, b), t) = \operatorname{charFun}(\mu, a \cdot t) \cdot \exp(i(b, t))`.
+-/
 theorem charFun_affineMap (μ : ProbabilityMeasure ℝ) (a b t : ℝ) :
     charFun (affineMap μ a b : Measure ℝ) t =
       charFun (μ : Measure ℝ) (a * t) * cexp (↑(b * t) * I) := by
@@ -191,8 +202,8 @@ theorem norm_charFun_affineMap (μ : ProbabilityMeasure ℝ) (a b t : ℝ) :
     ‖charFun (affineMap μ a b : Measure ℝ) t‖ = ‖charFun (μ : Measure ℝ) (a * t)‖ := by
   rw [charFun_affineMap, norm_mul, norm_exp_ofReal_mul_I, mul_one]
 
-/-- **Continuity of affine images.** If `μ n → μ₀`, `a n → a₀` and `b n → b₀`, then
-`affineMap (μ n) (a n) (b n) → affineMap μ₀ a₀ b₀`. -/
+/-- *Continuity of affine images.* If $`\mu n \to \mu_0`, $`a n \to a_0` and $`b n \to b_0`, then
+{lean}`Tendsto (fun n ↦ affineMap (μ n) (a n) (b n)) atTop (𝓝 (affineMap μ₀ a₀ b₀))`. -/
 theorem tendsto_affineMap {μ : ℕ → ProbabilityMeasure ℝ} {μ₀ : ProbabilityMeasure ℝ}
     {a b : ℕ → ℝ} {a₀ b₀ : ℝ} (hμ : Tendsto μ atTop (𝓝 μ₀)) (ha : Tendsto a atTop (𝓝 a₀))
     (hb : Tendsto b atTop (𝓝 b₀)) :
@@ -202,9 +213,9 @@ theorem tendsto_affineMap {μ : ℕ → ProbabilityMeasure ℝ} {μ₀ : Probabi
   exact (tendsto_charFun_apply_of_tendsto hμ (ha.mul_const t)).mul
     ((continuous_ofReal.tendsto _).comp (hb.mul_const t) |>.mul_const I |>.cexp)
 
-/-- **Uniqueness of the normalization.** A nondegenerate law `μ` determines the coefficients
-`a, b` with `a ≥ 0` of its affine images: `affineMap μ a b = affineMap μ a' b'` forces `a = a'`
-and `b = b'`. -/
+/-- *Uniqueness of the normalization.* A nondegenerate law {lean}`μ` determines the coefficients
+$`a, b` with $`a \ge 0` of its affine images: {lean}`affineMap μ a b = affineMap μ a' b'` forces
+$`a = a'` and $`b = b'`. -/
 theorem eq_and_eq_of_affineMap_eq {μ : ProbabilityMeasure ℝ} (hμ : ¬ IsDegenerate (μ : Measure ℝ))
     {a b a' b' : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a') (h : affineMap μ a b = affineMap μ a' b') :
     a = a' ∧ b = b' := by
@@ -237,7 +248,7 @@ section Types
 
 variable {μ : ℕ → ProbabilityMeasure ℝ} {μ₀ ν₀ : ProbabilityMeasure ℝ} {a b : ℕ → ℝ}
 
-/-- Nondegeneracy of the limit `μ₀` bounds the scales from above. -/
+/-- Nondegeneracy of the limit {lean}`μ₀` bounds the scales from above. -/
 private theorem exists_eventually_le_of_tendsto_affineMap (hμ : Tendsto μ atTop (𝓝 μ₀))
     (hν : Tendsto (fun n ↦ affineMap (μ n) (a n) (b n)) atTop (𝓝 ν₀))
     (hμ₀ : ¬ IsDegenerate (μ₀ : Measure ℝ)) : ∃ A, ∀ᶠ n in atTop, a n ≤ A := by
@@ -259,7 +270,7 @@ private theorem exists_eventually_le_of_tendsto_affineMap (hμ : Tendsto μ atTo
     charFun_zero, probReal_univ, ofReal_one, norm_one] at h1 h2
   exact tendsto_nhds_unique h1 h2
 
-/-- Given bounded scales, the shifts stay bounded, by tightness of `μ n` and of their images. -/
+/-- Given bounded scales, the shifts stay bounded, by tightness of $`\mu n` and of their images. -/
 private theorem exists_eventually_abs_le_of_tendsto_affineMap (ha : ∀ n, 0 ≤ a n) {A : ℝ}
     (hA : ∀ᶠ n in atTop, a n ≤ A) (hμ : Tendsto μ atTop (𝓝 μ₀))
     (hν : Tendsto (fun n ↦ affineMap (μ n) (a n) (b n)) atTop (𝓝 ν₀)) :
@@ -299,7 +310,7 @@ private theorem exists_eventually_abs_le_of_tendsto_affineMap (ha : ∀ n, 0 ≤
   exact (lt_irrefl (1 : ℝ≥0∞)) ((this.symm.le.trans (add_le_add hRn hcompl)).trans_lt hεε)
 
 /-- Along a subsequence, the scales and shifts converge, the limit scale is positive and the limit
-law is the corresponding affine image of `μ₀`. -/
+law is the corresponding affine image of {lean}`μ₀`. -/
 private theorem exists_subseq_tendsto_of_tendsto_affineMap (ha : ∀ n, 0 ≤ a n)
     (hμ : Tendsto μ atTop (𝓝 μ₀))
     (hν : Tendsto (fun n ↦ affineMap (μ n) (a n) (b n)) atTop (𝓝 ν₀))
@@ -323,9 +334,10 @@ private theorem exists_subseq_tendsto_of_tendsto_affineMap (ha : ∀ n, 0 ≤ a 
   rw [hν₀eq, h'] at hν₀
   exact hν₀ (isDegenerate_affineMap_zero μ₀ b₀)
 
-/-- **Convergence of types** (Khintchine). If `μ n → μ₀` and the affine images
-`affineMap (μ n) (a n) (b n)` with `a n ≥ 0` converge to `ν₀`, and `μ₀` and `ν₀` are not
-degenerate, then `a n → a₀` for some `a₀ > 0`, `b n → b₀`, and `ν₀ = affineMap μ₀ a₀ b₀`. -/
+/-- *Convergence of types* (Khintchine). If $`\mu n \to \mu_0` and the affine images
+$`\operatorname{affineMap}(\mu(n), a(n), b(n))` with $`a n \ge 0` converge to {lean}`ν₀`, and
+{lean}`μ₀` and {lean}`ν₀` are not degenerate, then $`a n \to a_0` for some $`a_0 > 0`,
+$`b n \to b_0`, and {forward_lean}`ν₀ = affineMap μ₀ a₀ b₀`. -/
 theorem convergence_of_types (ha : ∀ n, 0 ≤ a n) (hμ : Tendsto μ atTop (𝓝 μ₀))
     (hν : Tendsto (fun n ↦ affineMap (μ n) (a n) (b n)) atTop (𝓝 ν₀))
     (hμ₀ : ¬ IsDegenerate (μ₀ : Measure ℝ)) (hν₀ : ¬ IsDegenerate (ν₀ : Measure ℝ)) :

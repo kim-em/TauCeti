@@ -17,23 +17,28 @@ import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets stable under a half-space of translations
 
-Let `ν` be a vector of a real inner product space `E`. A set `S ⊆ E` with `S + h ⊆ S` for every
-`h` with `⟪h, ν⟫ ≤ 0` is determined by the values of `⟪·, ν⟫` on it, and these form a lower set of
-`ℝ`. Hence `S` is empty, the whole space, an open half-space `{y | ⟪y, ν⟫ < c}` or a closed
-half-space `{y | ⟪y, ν⟫ ≤ c}` (`TauCeti.eq_setOf_inner_lt_or_le_of_forall_inner_nonpos`).
+Let $`\nu` be a vector of a real inner product space $`E`. A set $`S \subseteq E` with
+$`S + h \subseteq S` for every $`h` with $`\langle h, \nu \rangle \le 0` is determined by the values
+of $`\langle \cdot, \nu \rangle` on it, and these form a lower set of $`\mathbb{R}`. Hence $`S` is
+empty, the whole space, an open half-space $`\{y \mid \langle y, \nu \rangle < c\}` or a closed
+half-space $`\{y \mid \langle y, \nu \rangle \le c\}`
+({forward}`TauCeti.eq_setOf_inner_lt_or_le_of_forall_inner_nonpos`).
 
-The measure-theoretic form holds against an additive Haar measure `μ` on a finite-dimensional
-space. If a null-measurable set `s` satisfies `x + h ∈ s` for `μ`-almost every `x ∈ s`, for each
-such `h` separately, then `s` agrees almost everywhere with `∅`, with `univ` or with an open
-half-space `{y | ⟪y, ν⟫ < c}` (`TauCeti.ae_eq_setOf_inner_lt_of_forall_inner_nonpos`). The
-exceptional null sets may depend on `h`. The proof replaces `s` by its essential interior, which is
-a.e. equal to `s` by Lebesgue's density theorem and commutes with translations, so it is stable
-under the translations exactly. A hyperplane is null, so the open and closed half-spaces agree
-almost everywhere.
+The measure-theoretic form holds against an additive Haar measure $`\mu` on a finite-dimensional
+space. If a null-measurable set $`s` satisfies $`x + h \in s` for $`\mu`-almost every $`x \in s`,
+for each such $`h` separately, then $`s` agrees almost everywhere with $`\emptyset`, with
+{name}`Set.univ` or with an open half-space $`\{y \mid \langle y, \nu \rangle < c\}`
+({forward}`TauCeti.ae_eq_setOf_inner_lt_of_forall_inner_nonpos`). The exceptional null sets may
+depend on $`h`. The proof replaces $`s` by its essential interior, which is a.e. equal to $`s` by
+Lebesgue's density theorem and commutes with translations, so it is stable under the translations
+exactly. A hyperplane is null, so the open and closed half-spaces agree almost everywhere.
 
 This is how a set of locally finite perimeter with a constant outer normal is identified with a
 half-space, the rigidity step in the blow-up of sets of finite perimeter at points of the
@@ -46,32 +51,34 @@ almost-everywhere representative of a half-space.
 
 ## Main declarations
 
-* `TauCeti.eq_setOf_inner_lt_or_le_of_forall_inner_nonpos`: the exact classification.
-* `TauCeti.ae_eq_setOf_inner_lt_of_forall_inner_nonpos`: the almost-everywhere classification.
-* `MeasureTheory.Measure.addHaar_setOf_inner_lt_inter_closedBall`,
-  `MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_closedBall`,
-  `MeasureTheory.Measure.addHaar_setOf_inner_lt_inter_ball`,
-  `MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_ball`: the exact half-ball measures.
-* `MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_pos`,
-  `MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_eq_div_pow_mul`: the open
+* {forward}`TauCeti.eq_setOf_inner_lt_or_le_of_forall_inner_nonpos`: the exact classification.
+* {forward}`TauCeti.ae_eq_setOf_inner_lt_of_forall_inner_nonpos`: the almost-everywhere
+  classification.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_inner_lt_inter_closedBall`,
+  {forward}`MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_closedBall`,
+  {forward}`MeasureTheory.Measure.addHaar_setOf_inner_lt_inter_ball`,
+  {forward}`MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_ball`: the exact half-ball measures.
+* {forward}`MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_pos`,
+  {forward}`MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_eq_div_pow_mul`: the open
   half-balls have positive measure and scale like the balls.
-* `MeasureTheory.Measure.inv_two_mul_addHaar_closedBall_le_addHaar_closedBall_inter_setOf_lt_inner`:
+* {forward}`MeasureTheory.Measure.inv_two_mul_addHaar_closedBall_le_addHaar_closedBall_inter_setOf_lt_inner`:
   density at least one half in the closed balls centred in the closed half-space.
-* `TauCeti.setAverage_ball_comp_hyperplaneReflection`: the reflection in the hyperplane carries
-  averages over balls to averages over the mirror balls.
-* `TauCeti.setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball`: a reflection-invariant
+* {forward}`TauCeti.setAverage_ball_comp_hyperplaneReflection`: the reflection in the hyperplane
+  carries averages over balls to averages over the mirror balls.
+* {forward}`TauCeti.setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball`: a reflection-invariant
   function has the same average over a ball centred on the hyperplane as over its upper half.
-* `TauCeti.setAverage_ball_norm_indicator_sub_indicator_rpow_eq`: the odd reflection of a function
-  given on the upper half-ball has the same `L^γ` average over the ball as the function over the
-  half-ball.
-* `TauCeti.setAverage_ball_inter_setOf_lt_inner_le_two_mul`: averages of nonnegative functions
-  over half-balls centred in the closed half-space are at most twice the averages over the balls.
-* `TauCeti.hasDensityAt_setOf_inner_lt`: density one half on the boundary hyperplane.
-* `TauCeti.essentialBoundary_setOf_inner_lt`: the essential boundary is the hyperplane.
+* {forward}`TauCeti.setAverage_ball_norm_indicator_sub_indicator_rpow_eq`: the odd reflection of a
+  function given on the upper half-ball has the same $`L^{\gamma}` average over the ball as the
+  function over the half-ball.
+* {forward}`TauCeti.setAverage_ball_inter_setOf_lt_inner_le_two_mul`: averages of nonnegative
+  functions over half-balls centred in the closed half-space are at most twice the averages over the
+  balls.
+* {forward}`TauCeti.hasDensityAt_setOf_inner_lt`: density one half on the boundary hyperplane.
+* {forward}`TauCeti.essentialBoundary_setOf_inner_lt`: the essential boundary is the hyperplane.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §5.7.2.
 -/
 
@@ -84,9 +91,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ν : E}
 
-/-- **Sets stable under a half-space of translations.** If `x + h ∈ S` whenever `x ∈ S` and
-`⟪h, ν⟫ ≤ 0`, then `S` is empty, the whole space, or a half-space `{y | ⟪y, ν⟫ < c}` or
-`{y | ⟪y, ν⟫ ≤ c}`. -/
+/-- *Sets stable under a half-space of translations.* If $`x + h \in S` whenever $`x \in S` and
+$`\langle h, \nu \rangle \le 0`, then {lean}`S` is empty, the whole space, or a half-space
+$`\{y \mid \langle y, \nu \rangle < c\}` or $`\{y \mid \langle y, \nu \rangle \le c\}`. -/
 theorem eq_setOf_inner_lt_or_le_of_forall_inner_nonpos {S : Set E}
     (hS : ∀ h, ⟪h, ν⟫ ≤ 0 → ∀ x ∈ S, x + h ∈ S) :
     S = ∅ ∨ S = univ ∨ ∃ c, S = {y | ⟪y, ν⟫ < c} ∨ S = {y | ⟪y, ν⟫ ≤ c} := by
@@ -126,9 +133,9 @@ theorem eq_setOf_inner_lt_or_le_of_forall_inner_nonpos {S : Set E}
     obtain ⟨t, ht, hlt⟩ := not_bddAbove_iff.1 hbdd ⟪y, ν⟫
     exact hlow hlt.le ht
 
-/-- **A half-space through the origin determines its unit normal.** For unit vectors `ν` and
-`ν'` and a measure charging every nonempty open set, the half-spaces `{y | ⟪y, ν⟫ < 0}` and
-`{y | ⟪y, ν'⟫ < 0}` agree almost everywhere exactly when `ν = ν'`. -/
+/-- *A half-space through the origin determines its unit normal.* For unit vectors {lean}`ν` and
+{lean}`ν'` and a measure charging every nonempty open set, the half-spaces {lean}`{y | ⟪y, ν⟫ < 0}`
+and {lean}`{y | ⟪y, ν'⟫ < 0}` agree almost everywhere exactly when $`\nu = \nu'`. -/
 theorem setOf_inner_lt_zero_ae_eq_iff [MeasurableSpace E] {μ : Measure E} [μ.IsOpenPosMeasure]
     {ν' : E} (hν : ‖ν‖ = 1) (hν' : ‖ν'‖ = 1) :
     {y : E | ⟪y, ν⟫ < 0} =ᵐ[μ] {y | ⟪y, ν'⟫ < 0} ↔ ν = ν' := by
@@ -150,8 +157,8 @@ theorem setOf_inner_lt_zero_ae_eq_iff [MeasurableSpace E] {μ : Measure E} [μ.I
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- For `ν ≠ 0`, a closed half-space agrees almost everywhere with the open one, since the
-hyperplane `{y | ⟪y, ν⟫ = c}` is null for an additive Haar measure. -/
+/-- For $`\nu \ne 0`, a closed half-space agrees almost everywhere with the open one, since the
+hyperplane {lean}`{y | ⟪y, ν⟫ = c}` is null for an additive Haar measure. -/
 theorem setOf_inner_le_ae_eq_setOf_inner_lt (hν : ν ≠ 0) (c : ℝ) :
     {y : E | ⟪y, ν⟫ ≤ c} =ᵐ[μ] {y | ⟪y, ν⟫ < c} := by
   refine ae_eq_set.2 ⟨measure_mono_null (fun y hy => ?_) (Measure.addHaar_setOf_inner_eq μ hν c),
@@ -160,10 +167,11 @@ theorem setOf_inner_le_ae_eq_setOf_inner_lt (hν : ν ≠ 0) (c : ℝ) :
   · simp only [mem_sdiff, mem_ofPred_eq, not_le] at hy
     linarith [hy.1, hy.2]
 
-/-- **Sets almost stable under a half-space of translations.** Let `μ` be an additive Haar
-measure and `s` a null-measurable set such that, for every `h` with `⟪h, ν⟫ ≤ 0`, almost every
-`x ∈ s` has `x + h ∈ s`. Then `s` agrees almost everywhere with `∅`, with `univ` or with an open
-half-space `{y | ⟪y, ν⟫ < c}`. -/
+/-- *Sets almost stable under a half-space of translations.* Let {lean}`μ` be an additive Haar
+measure and {lean}`s` a null-measurable set such that, for every $`h` with
+$`\langle h, \nu \rangle \le 0`, almost every $`x \in s` has $`x + h \in s`. Then {lean}`s` agrees
+almost everywhere with $`\emptyset`, with {name}`univ` or with an open half-space
+$`\{y \mid \langle y, \nu \rangle < c\}`. -/
 theorem ae_eq_setOf_inner_lt_of_forall_inner_nonpos {s : Set E} (hs : NullMeasurableSet s μ)
     (H : ∀ h, ⟪h, ν⟫ ≤ 0 → ∀ᵐ x ∂μ, x ∈ s → x + h ∈ s) :
     s =ᵐ[μ] (∅ : Set E) ∨ s =ᵐ[μ] (univ : Set E) ∨ ∃ c : ℝ, s =ᵐ[μ] {y | ⟪y, ν⟫ < c} := by
@@ -237,8 +245,8 @@ theorem _root_.MeasureTheory.Measure.addHaar_setOf_inner_lt_inter_closedBall
   exact (ENNReal.eq_div_iff (by norm_num) (by norm_num)).2 (by
     simpa only [two_mul] using hsum)
 
-/-- The upper half-space `{y | c < ⟪y, ν⟫}` also cuts every closed ball centred on its boundary
-hyperplane into two equal parts, for any additive Haar measure. -/
+/-- The upper half-space {lean}`{y | c < ⟪y, ν⟫}` also cuts every closed ball centred on its
+boundary hyperplane into two equal parts, for any additive Haar measure. -/
 theorem _root_.MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_closedBall
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c r : ℝ} (hν : ν ≠ 0)
     (hx : ⟪x, ν⟫ = c) :
@@ -258,7 +266,7 @@ theorem _root_.MeasureTheory.Measure.addHaar_setOf_inner_lt_inter_ball
   rw [← μ.addHaar_inter_closedBall_eq_addHaar_inter_ball,
     μ.addHaar_setOf_inner_lt_inter_closedBall hν hx, μ.addHaar_closedBall_eq_addHaar_ball]
 
-/-- The upper half-space `{y | c < ⟪y, ν⟫}` cuts every open ball centred on its boundary
+/-- The upper half-space {lean}`{y | c < ⟪y, ν⟫}` cuts every open ball centred on its boundary
 hyperplane into two equal parts, for any additive Haar measure. -/
 theorem _root_.MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_ball
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c r : ℝ} (hν : ν ≠ 0)
@@ -268,7 +276,7 @@ theorem _root_.MeasureTheory.Measure.addHaar_setOf_lt_inner_inter_ball
   rw [← μ.addHaar_inter_closedBall_eq_addHaar_inter_ball,
     μ.addHaar_setOf_lt_inner_inter_closedBall hν hx, μ.addHaar_closedBall_eq_addHaar_ball]
 
-/-- The upper half-space `{y | c < ⟪y, ν⟫}` cuts every open ball centred on its boundary
+/-- The upper half-space {lean}`{y | c < ⟪y, ν⟫}` cuts every open ball centred on its boundary
 hyperplane into two parts of equal real measure, for any additive Haar measure. -/
 theorem _root_.MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c r : ℝ} (hν : ν ≠ 0)
@@ -278,7 +286,7 @@ theorem _root_.MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball
     ← measureReal_def, ENNReal.toReal_ofNat]
 
 /-- An open half-ball centred on the boundary hyperplane of the upper half-space
-`{y | c < ⟪y, ν⟫}` has positive measure, for any additive Haar measure. -/
+{lean}`{y | c < ⟪y, ν⟫}` has positive measure, for any additive Haar measure. -/
 theorem _root_.MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_pos
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c r : ℝ} (hν : ν ≠ 0)
     (hx : ⟪x, ν⟫ = c) (hr : 0 < r) :
@@ -288,9 +296,9 @@ theorem _root_.MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_pos
     (ENNReal.div_lt_top measure_ball_lt_top.ne two_ne_zero).ne
 
 /-- The open half-balls centred on the boundary hyperplane of the upper half-space
-`{y | c < ⟪y, ν⟫}` scale like the balls: for `0 ≤ ρ` and `0 < r`, their measures satisfy
-`μ (H ∩ B(x, ρ)) = (ρ / r)^d μ (H ∩ B(x, r))` with `d` the dimension, for any additive Haar
-measure. -/
+{lean}`{y | c < ⟪y, ν⟫}` scale like the balls: for $`0 \le \rho` and $`0 < r`, their measures
+satisfy $`\mu (H \cap B(x, \rho)) = (\rho / r)^d \mu (H \cap B(x, r))` with $`d` the dimension, for
+any additive Haar measure. -/
 theorem _root_.MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_eq_div_pow_mul
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c ρ r : ℝ} (hν : ν ≠ 0)
     (hx : ⟪x, ν⟫ = c) (hρ : 0 ≤ ρ) (hr : 0 < r) :
@@ -304,8 +312,9 @@ theorem _root_.MeasureTheory.Measure.addHaar_real_setOf_lt_inner_inter_ball_eq_d
     μ.addHaar_real_closedBall x hr.le, div_pow]
   field_simp
 
-/-- The upper half-space `{y | c < ⟪y, ν⟫}` contains at least half of every open ball centred in
-its closure `{c ≤ ⟪·, ν⟫}`, for any additive Haar measure, in real measure. -/
+/-- The upper half-space {lean}`{y | c < ⟪y, ν⟫}` contains at least half of every open ball centred
+in its closure $`\{c \le \langle \cdot, \nu \rangle\}`, for any additive Haar measure, in real
+measure. -/
 theorem
     _root_.MeasureTheory.Measure.addHaar_real_ball_le_two_mul_addHaar_real_ball_inter_setOf_lt_inner
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c r : ℝ} (hν : ν ≠ 0) (hx : c ≤ ⟪x, ν⟫) :
@@ -317,9 +326,9 @@ theorem
   rw [μ.addHaar_real_setOf_lt_inner_inter_ball hν rfl] at h
   linarith
 
-/-- Averages over balls are carried by the reflection `ρ` in the hyperplane `{y | ⟪y, ν⟫ = c}`:
-for any additive Haar measure, the average of `f ∘ ρ` over `B(ρ x, r)` is the average of `f` over
-`B(x, r)`. -/
+/-- Averages over balls are carried by the reflection $`\rho` in the hyperplane
+{lean}`{y | ⟪y, ν⟫ = c}`: for any additive Haar measure, the average of $`f \circ \rho` over
+$`B(\rho x, r)` is the average of {lean}`f` over $`B(x, r)`. -/
 theorem setAverage_ball_comp_hyperplaneReflection {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (ν : E) (c : ℝ) (f : E → G) (x : E) (r : ℝ) :
     ⨍ y in Metric.ball (hyperplaneReflection ν c x) r, f (hyperplaneReflection ν c y) ∂μ =
@@ -334,10 +343,10 @@ theorem setAverage_ball_comp_hyperplaneReflection {G : Type*} [NormedAddCommGrou
     (Metric.ball x r)
   rwa [Homeomorph.toMeasurableEquiv_coe, AffineIsometryEquiv.coe_toHomeomorph, hpre] at h
 
-/-- A function invariant under the reflection `ρ` in the hyperplane `{y | ⟪y, ν⟫ = c}` has the
-same average over a ball centred on the hyperplane as over its upper half
-`{y | c < ⟪y, ν⟫} ∩ B(x, r)`, for any additive Haar measure: `ρ` carries the upper half-ball onto
-the lower one, and the two halves have equal measure. -/
+/-- A function invariant under the reflection $`\rho` in the hyperplane {lean}`{y | ⟪y, ν⟫ = c}` has
+the same average over a ball centred on the hyperplane as over its upper half
+$`\{y \mid c < \langle y, \nu \rangle\} \cap B(x, r)`, for any additive Haar measure: $`\rho`
+carries the upper half-ball onto the lower one, and the two halves have equal measure. -/
 theorem setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball (hν : ν ≠ 0) {c : ℝ} {x : E}
     (hx : ⟪x, ν⟫ = c) {f : E → ℝ} (hf : ∀ y, f (hyperplaneReflection ν c y) = f y) {r : ℝ}
     (hfi : IntegrableOn f (Metric.ball x r) μ) :
@@ -376,10 +385,11 @@ theorem setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball (hν : ν ≠ 0)
   · field_simp
     ring
 
-/-- **The odd reflection on average.** Let `H = {y | c < ⟪y, ν⟫}` and let `B(x, r)` be a ball
-centred on the hyperplane `{y | ⟪y, ν⟫ = c}`. For `0 < γ` and `g ∈ L^γ(B(x, r) ∩ H)`, the odd
-reflection `1_H g - (1_H g) ∘ ρ` of `g` across the hyperplane has the same average of `‖·‖^γ` over
-the ball as `g` over the half-ball, for any additive Haar measure. -/
+/-- *The odd reflection on average.* Let {lean}`H = {y | c < ⟪y, ν⟫}` and let $`B(x, r)` be a ball
+centred on the hyperplane {lean}`{y | ⟪y, ν⟫ = c}`. For $`0 < \gamma` and
+$`g \in L^{\gamma}(B(x, r) \cap H)`, the odd reflection $`1_H g - (1_H g) \circ \rho` of {lean}`g`
+across the hyperplane has the same average of $`\|\cdot\|^{\gamma}` over the ball as {lean}`g` over
+the half-ball, for any additive Haar measure. -/
 theorem setAverage_ball_norm_indicator_sub_indicator_rpow_eq (hν : ν ≠ 0) {c : ℝ} {H : Set E}
     (hH : ∀ y, y ∈ H ↔ c < ⟪y, ν⟫) {x : E} (hx : ⟪x, ν⟫ = c) {r γ : ℝ} (hγ : 0 < γ)
     {G : Type*} [NormedAddCommGroup G] {g : E → G}
@@ -401,10 +411,11 @@ theorem setAverage_ball_norm_indicator_sub_indicator_rpow_eq (hν : ν ≠ 0) {c
     (ae_of_all _ fun y hy => by
       simp [indicator_of_mem hy.2, indicator_of_notMem (hyperplaneReflection_notMem hν hH hy.2)])
 
-/-- Averages over half-balls are at most twice averages over balls: for a ball `B(x, r)` centred in
-the closed half-space `{c ≤ ⟪·, ν⟫}` and a function `f` integrable and almost everywhere
-nonnegative on it, `⨍_{B(x, r) ∩ {c < ⟪·, ν⟫}} f ≤ 2 ⨍_{B(x, r)} f`, for any additive Haar
-measure. -/
+/-- Averages over half-balls are at most twice averages over balls: for a ball $`B(x, r)` centred in
+the closed half-space $`\{c \le \langle \cdot, \nu \rangle\}` and a function {lean}`f` integrable
+and almost everywhere nonnegative on it,
+$`{-}\!\!\!\!\!\!\int_{B(x, r) \cap \{c < \langle \cdot, \nu \rangle\}} f \le 2 \, {-}\!\!\!\!\!\!\int_{B(x, r)} f`,
+for any additive Haar measure. -/
 theorem setAverage_ball_inter_setOf_lt_inner_le_two_mul (hν : ν ≠ 0) {c : ℝ} {x : E}
     (hx : c ≤ ⟪x, ν⟫) {r : ℝ} {f : E → ℝ} (hf0 : ∀ᵐ y ∂μ.restrict (Metric.ball x r), 0 ≤ f y)
     (hfi : IntegrableOn f (Metric.ball x r) μ) :
@@ -490,10 +501,11 @@ open Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The upper half-space `{y | c < ⟪y, ν⟫}` contains at least half of every closed ball centred
-in its closure `{c ≤ ⟪·, ν⟫}`, for any additive Haar measure: it contains the upper half-space
-whose boundary hyperplane passes through the centre. This is the measure density property with
-constant `1 / 2`, in the form used by Campanato's theorem on a domain. -/
+/-- The upper half-space {lean}`{y | c < ⟪y, ν⟫}` contains at least half of every closed ball
+centred in its closure $`\{c \le \langle \cdot, \nu \rangle\}`, for any additive Haar measure: it
+contains the upper half-space whose boundary hyperplane passes through the centre. This is the
+measure density property with constant $`1 / 2`, in the form used by Campanato's theorem on a
+domain. -/
 theorem inv_two_mul_addHaar_closedBall_le_addHaar_closedBall_inter_setOf_lt_inner
     (μ : Measure E) [μ.IsAddHaarMeasure] {ν x : E} {c r : ℝ} (hν : ν ≠ 0) (hx : c ≤ ⟪x, ν⟫) :
     ((2⁻¹ : NNReal) : ENNReal) * μ (closedBall x r) ≤ μ (closedBall x r ∩ {y | c < ⟪y, ν⟫}) := by

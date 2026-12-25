@@ -8,45 +8,51 @@ module
 public import TauCeti.MeasureTheory.Function.Lorentz
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.MeasureTheory.Integral.Marcinkiewicz.TruncationMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds from shifted superlevel estimates between two measures
+# $`L^p` bounds from shifted superlevel estimates between two measures
 
-Let `ν₁` and `ν₂` be measures on `α` and let `U, g : α → ℝ≥0∞`. This file integrates the
-*shifted superlevel estimate*: for all heights `t` and shifts `c`,
+Let $`\nu_1` and $`\nu_2` be measures on $`\alpha` and let
+$`U, g : \alpha \to \mathbb{R}\ge0\infty`. This file integrates the _shifted superlevel estimate_:
+for all heights $`t` and shifts $`c`,
 
-`(t - c) * ν₁ {t < U} ≤ ∫⁻ (g - c) ∂ν₂`,
+$`(t - c)\, \nu_1\{t < U\} \le \int^{-} (g - c)\, d\nu_2`,
 
-with truncated subtraction on `ℝ≥0∞`. Doob's maximal inequality takes this form with weights:
-for a nonnegative submartingale, `U` is the running maximum and `g` the terminal value, the
-output measure `ν₁` carries a weight `w` and the input measure `ν₂` the supremum of its
-conditional expectations. Choosing the shift `c = (1 - 1 / p) t` at each height gives, for
-`1 < p < ∞`, the estimates with Doob's constant `p' = p / (p - 1)`:
+with truncated subtraction on $`\mathbb{R}\ge0\infty`. Doob's maximal inequality takes this form
+with weights: for a nonnegative submartingale, $`U` is the running maximum and $`g` the terminal
+value, the output measure $`\nu_1` carries a weight $`w` and the input measure $`\nu_2` the supremum
+of its conditional expectations. Choosing the shift $`c = (1 - 1 / p)\, t` at each height gives, for
+$`1 < p < \infty`, the estimates with Doob's constant $`p' = p / (p - 1)`:
 
-* `‖U‖_{Lᵖ(ν₁)} ≤ p' ‖g‖_{Lᵖ(ν₂)}`;
-* `‖U‖_{L^{p,∞}(ν₁)} ≤ ‖g‖_{Lᵖ(ν₂)}`, which also holds for `p = 1`;
-* `‖U‖_{L^{p,∞}(ν₁)} ≤ p' ‖g‖_{L^{p,∞}(ν₂)}`.
+* $`\|U\|_{L^p(\nu_1)} \le p' \|g\|_{L^p(\nu_2)}`;
+* $`\|U\|_{L^{p,\infty}(\nu_1)} \le \|g\|_{L^p(\nu_2)}`, which also holds for $`p = 1`;
+* $`\|U\|_{L^{p,\infty}(\nu_1)} \le p' \|g\|_{L^{p,\infty}(\nu_2)}`.
 
-Taking for the shift the essential bound of `g` gives `‖U‖_{L∞(ν₁)} ≤ ‖g‖_{L∞(ν₂)}`.
+Taking for the shift the essential bound of $`g` gives
+$`\|U\|_{L^\infty(\nu_1)} \le \|g\|_{L^\infty(\nu_2)}`.
 
-The superlevel estimate `t ν {t < U} ≤ ∫_{t < U} g dν` of
-`TauCeti.MeasureTheory.Integral.Lebesgue.Superlevel` integrates `g` over the superlevel set of
-`U` against the same measure, and Hölder's inequality absorbs the resulting moment of `U`. With
-two different measures this absorption is not available. The shift replaces it: the right-hand
-side no longer involves `U`, and the moments of `g` come from the moments of the truncations
-`g - r` (`TauCeti.ofReal_mul_setLIntegral_lintegral_tsub_rpow_comp_mul` and
-`TauCeti.lintegral_tsub_rpow_le_of_measure_lt_le`).
+The superlevel estimate $`t\, \nu\{t < U\} \le \int_{t < U} g\, d\nu` of
+{module -checked}`TauCeti.MeasureTheory.Integral.Lebesgue.Superlevel` integrates $`g` over the
+superlevel set of $`U` against the same measure, and Hölder's inequality absorbs the resulting
+moment of $`U`. With two different measures this absorption is not available. The shift replaces it:
+the right-hand side no longer involves $`U`, and the moments of $`g` come from the moments of the
+truncations $`g - r` ({name}`TauCeti.ofReal_mul_setLIntegral_lintegral_tsub_rpow_comp_mul` and
+{name}`TauCeti.lintegral_tsub_rpow_le_of_measure_lt_le`).
 
 ## Main statements
 
-* `TauCeti.lintegral_rpow_le_of_forall_tsub_mul_measure_lt_le` and
-  `TauCeti.eLpNorm_le_of_forall_tsub_mul_measure_lt_le`: the strong `Lᵖ` bound with constant
-  `p / (p - 1)`.
-* `TauCeti.eLorentzNorm_top_le_eLpNorm_of_forall_tsub_mul_measure_lt_le`: the weak-type bound
-  with constant one, `1 ≤ p < ∞`.
-* `TauCeti.eLorentzNorm_top_le_of_forall_tsub_mul_measure_lt_le`: the bound from weak `Lᵖ` to
-  weak `Lᵖ` with constant `p / (p - 1)`.
-* `TauCeti.eLpNorm_top_le_of_forall_tsub_mul_measure_lt_le`: the `L∞` bound with constant one.
+* {forward}`TauCeti.lintegral_rpow_le_of_forall_tsub_mul_measure_lt_le` and
+  {forward}`TauCeti.eLpNorm_le_of_forall_tsub_mul_measure_lt_le`: the strong $`L^p` bound with
+  constant $`p / (p - 1)`.
+* {forward}`TauCeti.eLorentzNorm_top_le_eLpNorm_of_forall_tsub_mul_measure_lt_le`: the weak-type
+  bound with constant one, $`1 \le p < \infty`.
+* {forward}`TauCeti.eLorentzNorm_top_le_of_forall_tsub_mul_measure_lt_le`: the bound from weak
+  $`L^p` to weak $`L^p` with constant $`p / (p - 1)`.
+* {forward}`TauCeti.eLpNorm_top_le_of_forall_tsub_mul_measure_lt_le`: the $`L^\infty` bound with
+  constant one.
 
 ## References
 
@@ -63,7 +69,7 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {ν₁ ν₂ : Measure α} {U g : α → ℝ≥0∞} {p : ℝ}
 
-/-- The estimate at one height, with the shift `(1 - 1 / p) t`. -/
+/-- The estimate at one height, with the shift $`(1 - 1 / p)\, t`. -/
 private theorem ofReal_div_mul_measure_lt_le (hp : 1 ≤ p)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) {t : ℝ}
     (ht : 0 < t) :
@@ -80,7 +86,8 @@ private theorem ofReal_div_mul_measure_lt_le (hp : 1 ≤ p)
     ring
   simpa only [hsub] using h (ENNReal.ofReal t) (ENNReal.ofReal ((p - 1) / p * t))
 
-/-- Splitting `t ^ q` as `p t ^ (q - 1)` times `t / p`, to integrate the estimate at height `t`. -/
+/-- Splitting $`t^q` as $`p t^{q - 1}` times $`t / p`, to integrate the estimate at height
+{lean}`t`. -/
 private theorem ofReal_rpow_eq_ofReal_mul_mul_ofReal_div (hp0 : 0 < p) {t : ℝ} (ht : 0 < t)
     (q : ℝ) :
     ENNReal.ofReal (t ^ q) = ENNReal.ofReal (p * t ^ (q - 1)) * ENNReal.ofReal (t / p) := by
@@ -88,8 +95,8 @@ private theorem ofReal_rpow_eq_ofReal_mul_mul_ofReal_div (hp0 : 0 < p) {t : ℝ}
   congr 1
   field_simp
 
-/-- Cancelling the powers of `t` between the weight `p t ^ (p - 1)` of the height `t` and a bound
-carrying the factor `t ^ (1 - p)`. -/
+/-- Cancelling the powers of {lean}`t` between the weight $`p t^{p - 1}` of the height {lean}`t` and
+a bound carrying the factor $`t^{1 - p}`. -/
 private theorem ofReal_mul_rpow_sub_one_mul_ofReal_rpow_one_sub_mul (hp0 : 0 < p) {t : ℝ}
     (ht : 0 < t) (a : ℝ) :
     ENNReal.ofReal (p * t ^ (p - 1)) * ENNReal.ofReal (t ^ (1 - p) * a) =
@@ -97,8 +104,8 @@ private theorem ofReal_mul_rpow_sub_one_mul_ofReal_rpow_one_sub_mul (hp0 : 0 < p
   rw [← ENNReal.ofReal_mul (by positivity), mul_assoc, ← mul_assoc (t ^ (p - 1)),
     ← Real.rpow_add ht, show p - 1 + (1 - p) = 0 by ring, Real.rpow_zero, one_mul]
 
-/-- The weak-type estimate at one height: a bound `t ^ (1 - p) a X` on the truncated integral at
-the shift `(1 - 1 / p) t` gives the bound `p a X` on `t ^ p ν₁ {t < U}`. -/
+/-- The weak-type estimate at one height: a bound $`t^{1 - p} a X` on the truncated integral at
+the shift $`(1 - 1 / p)\, t` gives the bound $`p a X` on $`t^p \nu_1\{t < U\}`. -/
 private theorem ofReal_rpow_mul_measure_lt_le (hp : 1 ≤ p)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) {t : ℝ}
     (ht : 0 < t) {a : ℝ} {X : ℝ≥0∞}
@@ -116,8 +123,8 @@ private theorem ofReal_rpow_mul_measure_lt_le (hp : 1 ≤ p)
     _ = ENNReal.ofReal (p * a) * X := by
         rw [← mul_assoc, ofReal_mul_rpow_sub_one_mul_ofReal_rpow_one_sub_mul hp0 ht]
 
-/-- The real constant of the strong and weak bounds: `p' (1 - 1 / p) ^ (1 - p) = p' ^ p` for
-`p' = p / (p - 1)`. -/
+/-- The real constant of the strong and weak bounds: $`p' (1 - 1 / p)^{1 - p} = p'^p` for
+$`p' = p / (p - 1)`. -/
 private theorem div_mul_rpow_one_sub_eq (hp : 1 < p) :
     p / (p - 1) * ((p - 1) / p) ^ (1 - p) = (p / (p - 1)) ^ p := by
   have hq : 0 < p / (p - 1) := div_pos (by linarith) (by linarith)
@@ -126,8 +133,8 @@ private theorem div_mul_rpow_one_sub_eq (hp : 1 < p) :
     Real.rpow_sub_one hq.ne']
   field_simp
 
-/-- Truncation below `(1 - 1 / p) t` costs at most `t ^ (1 - p) / p` times the `p`-th power,
-for `1 ≤ p`. This is Bernoulli's inequality `1 + p (z - 1) ≤ z ^ p` at `z = y / t`. -/
+/-- Truncation below $`(1 - 1 / p)\, t` costs at most $`t^{1 - p} / p` times the {lean}`p`-th power,
+for $`1 \le p`. This is Bernoulli's inequality $`1 + p (z - 1) \le z^p` at $`z = y / t`. -/
 private theorem tsub_ofReal_le_ofReal_mul_rpow (hp : 1 ≤ p) {t : ℝ} (ht : 0 < t) (y : ℝ≥0∞) :
     y - ENNReal.ofReal ((p - 1) / p * t) ≤ ENNReal.ofReal (t ^ (1 - p) / p) * y ^ p := by
   have hp0 : 0 < p := zero_lt_one.trans_le hp
@@ -154,9 +161,10 @@ private theorem tsub_ofReal_le_ofReal_mul_rpow (hp : 1 ≤ p) {t : ℝ} (ht : 0 
     calc t * z - (p - 1) / p * t = t / p * (1 + p * (z - 1)) := by field_simp; ring
       _ ≤ t / p * z ^ p := by gcongr
 
-/-- **Weak-type bound from a shifted superlevel estimate.** If
-`(t - c) * ν₁ {t < U} ≤ ∫⁻ (g - c) ∂ν₂` for all `t` and `c`, then the weak `Lᵖ` norm of `U` for
-`ν₁` is at most the `Lᵖ` norm of `g` for `ν₂`, for every `1 ≤ p < ∞`. -/
+/-- *Weak-type bound from a shifted superlevel estimate.* If
+$`(t - c)\, \nu_1\{t < U\} \le \int^{-} (g - c)\, d\nu_2` for all $`t` and $`c`, then the weak
+$`L^p` norm of {lean}`U` for {lean}`ν₁` is at most the $`L^p` norm of {lean}`g` for {lean}`ν₂`, for
+every $`1 \le p < \infty`. -/
 theorem eLorentzNorm_top_le_eLpNorm_of_forall_tsub_mul_measure_lt_le (hp : 1 ≤ p)
     (hU : AEMeasurable U ν₁)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) :
@@ -182,9 +190,9 @@ theorem eLorentzNorm_top_le_eLpNorm_of_forall_tsub_mul_measure_lt_le (hp : 1 ≤
     ENNReal.rpow_one]
   exact hpow
 
-/-- **Strong `Lᵖ` bound from a shifted superlevel estimate**, in lower-integral form. If
-`(t - c) * ν₁ {t < U} ≤ ∫⁻ (g - c) ∂ν₂` for all `t` and `c`, then for `1 < p`
-`∫⁻ U ^ p ∂ν₁ ≤ (p / (p - 1)) ^ p * ∫⁻ g ^ p ∂ν₂`. -/
+/-- *Strong $`L^p` bound from a shifted superlevel estimate*, in lower-integral form. If
+$`(t - c)\, \nu_1\{t < U\} \le \int^{-} (g - c)\, d\nu_2` for all $`t` and $`c`, then for $`1 < p`
+$`\int^{-} U^p\, d\nu_1 \le (p / (p - 1))^p \int^{-} g^p\, d\nu_2`. -/
 theorem lintegral_rpow_le_of_forall_tsub_mul_measure_lt_le (hp : 1 < p)
     (hU : AEMeasurable U ν₁) (hg : AEMeasurable g ν₂)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) :
@@ -218,9 +226,10 @@ theorem lintegral_rpow_le_of_forall_tsub_mul_measure_lt_le (hp : 1 < p)
         congr 2
         ring
 
-/-- **Strong `Lᵖ` bound from a shifted superlevel estimate.** If
-`(t - c) * ν₁ {t < U} ≤ ∫⁻ (g - c) ∂ν₂` for all `t` and `c`, then for `1 < p < ∞`, the `Lᵖ`
-norm of `U` for `ν₁` is at most `p / (p - 1)` times the `Lᵖ` norm of `g` for `ν₂`. -/
+/-- *Strong $`L^p` bound from a shifted superlevel estimate.* If
+$`(t - c)\, \nu_1\{t < U\} \le \int^{-} (g - c)\, d\nu_2` for all $`t` and $`c`, then for
+$`1 < p < \infty`, the $`L^p` norm of {lean}`U` for {lean}`ν₁` is at most $`p / (p - 1)` times the
+$`L^p` norm of {lean}`g` for {lean}`ν₂`. -/
 theorem eLpNorm_le_of_forall_tsub_mul_measure_lt_le (hp : 1 < p) (hU : AEMeasurable U ν₁)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) :
     eLpNorm U (ENNReal.ofReal p) ν₁ ≤
@@ -244,9 +253,10 @@ theorem eLpNorm_le_of_forall_tsub_mul_measure_lt_le (hp : 1 < p) (hU : AEMeasura
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul,
           mul_one_div_cancel hp0.ne', ENNReal.rpow_one]
 
-/-- **Weak `Lᵖ` to weak `Lᵖ` bound from a shifted superlevel estimate.** If
-`(t - c) * ν₁ {t < U} ≤ ∫⁻ (g - c) ∂ν₂` for all `t` and `c`, then for `1 < p < ∞` the weak `Lᵖ`
-norm of `U` for `ν₁` is at most `p / (p - 1)` times the weak `Lᵖ` norm of `g` for `ν₂`. -/
+/-- *Weak $`L^p` to weak $`L^p` bound from a shifted superlevel estimate.* If
+$`(t - c)\, \nu_1\{t < U\} \le \int^{-} (g - c)\, d\nu_2` for all $`t` and $`c`, then for
+$`1 < p < \infty` the weak $`L^p` norm of {lean}`U` for {lean}`ν₁` is at most $`p / (p - 1)` times
+the weak $`L^p` norm of {lean}`g` for {lean}`ν₂`. -/
 theorem eLorentzNorm_top_le_of_forall_tsub_mul_measure_lt_le (hp : 1 < p)
     (hU : AEMeasurable U ν₁)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) :
@@ -283,9 +293,9 @@ theorem eLorentzNorm_top_le_of_forall_tsub_mul_measure_lt_le (hp : 1 < p)
     ring
   exact (ENNReal.rpow_le_rpow_iff hp0).1 hpow
 
-/-- **`L∞` bound from a shifted superlevel estimate.** If
-`(t - c) * ν₁ {t < U} ≤ ∫⁻ (g - c) ∂ν₂` for all `t` and `c`, then the essential bound of `U` for
-`ν₁` is at most the essential bound of `g` for `ν₂`. -/
+/-- *$`L^\infty` bound from a shifted superlevel estimate.* If
+$`(t - c)\, \nu_1\{t < U\} \le \int^{-} (g - c)\, d\nu_2` for all $`t` and $`c`, then the essential
+bound of {lean}`U` for {lean}`ν₁` is at most the essential bound of {lean}`g` for {lean}`ν₂`. -/
 theorem eLpNorm_top_le_of_forall_tsub_mul_measure_lt_le (hU : AEMeasurable U ν₁)
     (h : ∀ t c : ℝ≥0∞, (t - c) * ν₁ {x | t < U x} ≤ ∫⁻ x, (g x - c) ∂ν₂) :
     eLpNorm U ∞ ν₁ ≤ eLpNorm g ∞ ν₂ := by

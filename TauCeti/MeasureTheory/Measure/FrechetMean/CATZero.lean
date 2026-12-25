@@ -8,25 +8,28 @@ module
 public import TauCeti.MeasureTheory.Measure.FrechetMean.Basic
 public import TauCeti.Topology.MetricSpace.CATZero
 public import TauCeti.Topology.MetricSpace.Length.Minimizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Fréchet barycenters in CAT(0) spaces
 
-In a CAT(0) space the squared distance from a fixed point is strongly convex along geodesic
-segments (`TauCeti.IsGeodesicSegment.dist_sq_le`). Integrating this against a measure `μ` shows
-that the quadratic Fréchet functional `x ↦ ∫ d(x, y)² dμ(y)` is strongly convex along geodesic
-segments as well, with modulus proportional to the total mass of `μ`. Two quadratic barycenters
-would therefore have a midpoint with strictly smaller Fréchet functional, unless they are at
-distance zero: a nonzero measure on a CAT(0) metric space has at most one quadratic Fréchet
+In a CAT(0) space the squared distance from a fixed point is strongly convex along geodesic segments
+({name}`TauCeti.IsGeodesicSegment.dist_sq_le`). Integrating this against a measure $`\mu` shows that
+the quadratic Fréchet functional $`x \mapsto \int d(x, y)^2 \, d\mu(y)` is strongly convex along
+geodesic segments as well, with modulus proportional to the total mass of $`\mu`. Two quadratic
+barycenters would therefore have a midpoint with strictly smaller Fréchet functional, unless they
+are at distance zero: a nonzero measure on a CAT(0) metric space has at most one quadratic Fréchet
 barycenter.
 
 The same holds at every metric midpoint, by integrating the CN inequality. So for a finite measure
 whose functional is finite at one point, the real-valued functional is lower semicontinuous and
 midpoint strongly convex, and the general minimizer theorem
-`TauCeti.exists_isMinOn_of_midpoint` produces a quadratic barycenter in every complete CAT(0)
+{name}`TauCeti.exists_isMinOn_of_midpoint` produces a quadratic barycenter in every complete CAT(0)
 space, with no local compactness: the space need not be proper, unlike in
-`TauCeti.exists_isFrechetBarycenter`. Every quadratic barycenter `b` satisfies the variance
-inequality `F(b) + μ(X) d(z, b)² ≤ F(z)`.
+{name}`TauCeti.exists_isFrechetBarycenter`. Every quadratic barycenter $`b` satisfies the variance
+inequality $`F(b) + \mu(X) d(z, b)^2 \le F(z)`.
 
 Uniqueness needs nonpositive curvature. In a general geodesic space, even a proper one, a
 probability measure can have several quadratic barycenters: the uniform law on two antipodal
@@ -34,22 +37,22 @@ points of a circle has two.
 
 ## Main results
 
-* `TauCeti.IsGeodesicSegment.frechetPower_two_add_le` — strong convexity of the quadratic Fréchet
-  functional along a geodesic segment of a CAT(0) space.
-* `TauCeti.frechetPower_two_add_le_of_dist_eq_half` — midpoint strong convexity of the quadratic
-  Fréchet functional, at every metric midpoint.
-* `TauCeti.IsFrechetBarycenter.frechetPower_two_add_mul_edist_sq_le` — the variance inequality at
-  a quadratic barycenter of a finite measure.
-* `TauCeti.exists_isFrechetBarycenter_two` — a finite measure with finite second moment on a
-  complete CAT(0) space has a quadratic Fréchet barycenter.
-* `TauCeti.IsFrechetBarycenter.dist_eq_zero` — two quadratic Fréchet barycenters of a nonzero
-  measure on a CAT(0) space are at distance zero.
-* `TauCeti.subsingleton_frechetBarycenters_two` — on a CAT(0) metric space, a nonzero measure has
-  at most one quadratic Fréchet barycenter.
+* {forward}`TauCeti.IsGeodesicSegment.frechetPower_two_add_le` — strong convexity of the quadratic
+  Fréchet functional along a geodesic segment of a CAT(0) space.
+* {forward}`TauCeti.frechetPower_two_add_le_of_dist_eq_half` — midpoint strong convexity of the
+  quadratic Fréchet functional, at every metric midpoint.
+* {forward}`TauCeti.IsFrechetBarycenter.frechetPower_two_add_mul_edist_sq_le` — the variance
+  inequality at a quadratic barycenter of a finite measure.
+* {forward}`TauCeti.exists_isFrechetBarycenter_two` — a finite measure with finite second moment on
+  a complete CAT(0) space has a quadratic Fréchet barycenter.
+* {forward}`TauCeti.IsFrechetBarycenter.dist_eq_zero` — two quadratic Fréchet barycenters of a
+  nonzero measure on a CAT(0) space are at distance zero.
+* {forward}`TauCeti.subsingleton_frechetBarycenters_two` — on a CAT(0) metric space, a nonzero
+  measure has at most one quadratic Fréchet barycenter.
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat
   Kernels and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003),
   357--390, Section 4 (Prop 4.3 and Prop 4.4) and Prop 1.7.
 -/
@@ -64,9 +67,10 @@ namespace TauCeti
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X]
 
-/-- **Strong convexity of the quadratic Fréchet functional in a CAT(0) space.** Along a geodesic
-segment `γ` from `x` to `y`, the functional `F(z) = ∫ d(z, w)² dμ(w)` satisfies
-`F(γ t) + t (1 - t) d(x, y)² μ(X) ≤ (1 - t) F(x) + t F(y)` for every `t ∈ [0, 1]`. -/
+/-- *Strong convexity of the quadratic Fréchet functional in a CAT(0) space.* Along a geodesic
+segment {lean}`γ` from {lean}`x` to {lean}`y`, the functional $`F(z) = \int d(z, w)^2 \, d\mu(w)`
+satisfies $`F(\gamma t) + t (1 - t) d(x, y)^2 \mu(X) \le (1 - t) F(x) + t F(y)` for every
+$`t \in [0, 1]`. -/
 theorem IsGeodesicSegment.frechetPower_two_add_le {γ : ℝ → X} {x y : X}
     (hγ : IsGeodesicSegment γ x y) (μ : Measure X) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     frechetPower 2 μ (γ t) + ENNReal.ofReal (t * (1 - t)) * edist x y ^ 2 * μ univ ≤
@@ -87,9 +91,10 @@ theorem IsGeodesicSegment.frechetPower_two_add_le {γ : ℝ → X} {x y : X}
   simpa only [one_mul] using mul_frechetPower_add_le_of_forall (p := 2) (μ := μ) (a := 1) fun w ↦ by
     simpa only [one_mul, ENNReal.toReal_ofNat, ENNReal.rpow_ofNat] using hpt w
 
-/-- **Midpoint strong convexity of the quadratic Fréchet functional in a CAT(0) space.** At every
-metric midpoint `m` of `x` and `y`, the functional `F(z) = ∫ d(z, w)² dμ(w)` satisfies
-`4 F(m) + d(x, y)² μ(X) ≤ 2 F(x) + 2 F(y)`. This is the CN inequality, integrated against `μ`. -/
+/-- *Midpoint strong convexity of the quadratic Fréchet functional in a CAT(0) space.* At every
+metric midpoint {lean}`m` of {lean}`x` and {lean}`y`, the functional
+$`F(z) = \int d(z, w)^2 \, d\mu(w)` satisfies $`4 F(m) + d(x, y)^2 \mu(X) \le 2 F(x) + 2 F(y)`. This
+is the CN inequality, integrated against {lean}`μ`. -/
 theorem frechetPower_two_add_le_of_dist_eq_half {x y m : X} (hx : dist x m = dist x y / 2)
     (hy : dist m y = dist x y / 2) (μ : Measure X) :
     4 * frechetPower 2 μ m + edist x y ^ 2 * μ univ ≤
@@ -105,9 +110,9 @@ theorem frechetPower_two_add_le_of_dist_eq_half {x y m : X} (hx : dist x m = dis
   push_cast
   linarith
 
-/-- For a finite measure whose quadratic Fréchet functional `F` is finite everywhere, the real
-function `F.toReal` is midpoint `μ(X)`-strongly convex, in the form used by
-`TauCeti.exists_isMinOn_of_midpoint`. -/
+/-- For a finite measure whose quadratic Fréchet functional $`F` is finite everywhere, the real
+function $`F` composed with {name}`ENNReal.toReal` is midpoint $`\mu(X)`-strongly convex, in the
+form used by {name}`TauCeti.exists_isMinOn_of_midpoint`. -/
 private theorem toReal_frechetPower_two_le_of_dist_eq_half {μ : Measure X} [IsFiniteMeasure μ]
     (hfin : ∀ z, frechetPower 2 μ z ≠ ⊤) {q q' m : X} (h₁ : dist q m = dist q q' / 2)
     (h₂ : dist m q' = dist q q' / 2) :
@@ -121,9 +126,9 @@ private theorem toReal_frechetPower_two_le_of_dist_eq_half {μ : Measure X} [IsF
     ENNReal.toReal_ofReal dist_nonneg] at h
   linarith
 
-/-- **The variance inequality for quadratic barycenters in a CAT(0) space.** If `b` is a quadratic
-Fréchet barycenter of a finite measure `μ`, then `F(b) + μ(X) d(z, b)² ≤ F(z)` for every `z`, where
-`F(z) = ∫ d(z, w)² dμ(w)`. No completeness is assumed. -/
+/-- *The variance inequality for quadratic barycenters in a CAT(0) space.* If {lean}`b` is a
+quadratic Fréchet barycenter of a finite measure {lean}`μ`, then $`F(b) + \mu(X) d(z, b)^2 \le F(z)`
+for every {lean}`z`, where $`F(z) = \int d(z, w)^2 \, d\mu(w)`. No completeness is assumed. -/
 theorem IsFrechetBarycenter.frechetPower_two_add_mul_edist_sq_le {μ : Measure X}
     [IsFiniteMeasure μ] {b : X} (hb : IsFrechetBarycenter 2 μ b) (z : X) :
     frechetPower 2 μ b + μ univ * edist z b ^ 2 ≤ frechetPower 2 μ z := by
@@ -140,10 +145,10 @@ theorem IsFrechetBarycenter.frechetPower_two_add_mul_edist_sq_le {μ : Measure X
     edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   exact h
 
-/-- **Existence of quadratic barycenters in complete CAT(0) spaces.** On a complete CAT(0)
-pseudometric space whose open sets are measurable, a finite measure `μ` with finite second moment
-`∫ d(x₀, w)² dμ(w)` about one point `x₀` has a quadratic Fréchet barycenter. The space need not be
-proper or separable. -/
+/-- *Existence of quadratic barycenters in complete CAT(0) spaces.* On a complete CAT(0)
+pseudometric space whose open sets are measurable, a finite measure {lean}`μ` with finite second
+moment $`\int d(x_0, w)^2 \, d\mu(w)` about one point {lean}`x₀` has a quadratic Fréchet barycenter.
+The space need not be proper or separable. -/
 theorem exists_isFrechetBarycenter_two [CompleteSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {x₀ : X} (h₀ : frechetPower 2 μ x₀ ≠ ⊤) : ∃ b, IsFrechetBarycenter 2 μ b := by
   simp only [isFrechetBarycenter_iff_frechetPower_ne_top_and_forall_le two_ne_zero
@@ -161,7 +166,7 @@ theorem exists_isFrechetBarycenter_two [CompleteSpace X] (μ : Measure X) [IsFin
   exact ⟨b, hfin b, fun z ↦ (ENNReal.toReal_le_toReal (hfin b) (hfin z)).1
     (isMinOn_univ_iff.1 hb z)⟩
 
-/-- **Two quadratic barycenters are at distance zero.** On a CAT(0) space, two quadratic
+/-- *Two quadratic barycenters are at distance zero.* On a CAT(0) space, two quadratic
 Fréchet barycenters of a nonzero measure are at distance zero. -/
 theorem IsFrechetBarycenter.dist_eq_zero {μ : Measure X} [NeZero μ] {x y : X}
     (hx : IsFrechetBarycenter 2 μ x) (hy : IsFrechetBarycenter 2 μ y) : dist x y = 0 := by
@@ -191,7 +196,7 @@ theorem IsFrechetBarycenter.dist_eq_zero {μ : Measure X} [NeZero μ] {x y : X}
   norm_num [Measure.measure_univ_eq_zero, NeZero.ne μ, ENNReal.ofReal_eq_zero, edist_dist] at hzero
   exact le_antisymm hzero dist_nonneg
 
-/-- **Uniqueness of quadratic barycenters in CAT(0) spaces.** On a CAT(0) metric space, a nonzero
+/-- *Uniqueness of quadratic barycenters in CAT(0) spaces.* On a CAT(0) metric space, a nonzero
 measure has at most one quadratic Fréchet barycenter. -/
 theorem subsingleton_frechetBarycenters_two {X : Type*} [MetricSpace X] [IsCATZeroSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) [NeZero μ] :

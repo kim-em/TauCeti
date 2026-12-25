@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
+set_option doc.verso true
+
 /-!
 # Measurable dependent sums
 

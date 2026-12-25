@@ -8,20 +8,23 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals along shrinking affine images of a compact set
 
-Let `K` be a compact subset of a topological space `X`, `L : X → E` a continuous map into a
-topological vector space and `c` a point of `E`. As `t → 0`, the affine images `y ↦ c + t • L y`
-of `K` eventually lie in any given neighbourhood of `c`
-(`IsCompact.eventually_forall_add_smul_mem`), and so do the affine images `v ↦ z + t • v` of a
-compact `K ⊆ E` when the centre `z` and a further parameter vary too
-(`IsCompact.eventually_forall_prodMk_add_smul_mem`), in particular along convergent centres and
-scales (`IsCompact.eventually_forall_add_smul_mem_of_tendsto`). Consequently, for a measure which
-is finite on compact sets and a function `Φ` continuous near `c`, the integral over `K` of
-`Φ (c + t • L y)` tends to `μ K • Φ c` (`IsCompact.tendsto_setIntegral_add_smul`), by dominated
-convergence with a constant bound.
+Let $`K` be a compact subset of a topological space $`X`, $`L : X \to E` a continuous map into a
+topological vector space and $`c` a point of $`E`. As $`t \to 0`, the affine images
+$`y \mapsto c + t \cdot L y` of $`K` eventually lie in any given neighbourhood of $`c`
+({forward}`IsCompact.eventually_forall_add_smul_mem`), and so do the affine images
+$`v \mapsto z + t \cdot v` of a compact $`K \subseteq E` when the centre $`z` and a further
+parameter vary too ({forward}`IsCompact.eventually_forall_prodMk_add_smul_mem`), in particular along
+convergent centres and scales ({forward}`IsCompact.eventually_forall_add_smul_mem_of_tendsto`).
+Consequently, for a measure which is finite on compact sets and a function $`\Phi` continuous near
+$`c`, the integral over $`K` of $`\Phi(c + t \cdot L(y))` tends to $`\mu K \cdot \Phi c`
+({forward}`IsCompact.tendsto_setIntegral_add_smul`), by dominated convergence with a constant bound.
 
 This is how a pointwise value of a continuous integrand is recovered from its integrals over small
 affine simplices, as in the proof that a continuous form with integer integrals over all smooth
@@ -37,8 +40,8 @@ namespace TauCeti
 variable {X E : Type*} [TopologicalSpace X] [AddCommGroup E] [TopologicalSpace E]
   [ContinuousAdd E] {K : Set X} {L : X → E} {c : E}
 
-/-- For `t` near `0`, the affine map `y ↦ c + t • L y` sends a compact set `K` into a given
-neighbourhood of `c`. -/
+/-- For $`t` near $`0`, the affine map $`y \mapsto c + t \cdot L y` sends a compact set {lean}`K`
+into a given neighbourhood of {lean}`c`. -/
 theorem _root_.IsCompact.eventually_forall_add_smul_mem {𝕜 : Type*} [Semiring 𝕜]
     [TopologicalSpace 𝕜] [Module 𝕜 E] [ContinuousSMul 𝕜 E] (hK : IsCompact K)
     (hL : Continuous L) {U : Set E} (hU : U ∈ 𝓝 c) :
@@ -49,9 +52,10 @@ theorem _root_.IsCompact.eventually_forall_add_smul_mem {𝕜 : Type*} [Semiring
     simpa using hcont.tendsto (0, y)
   exact hlim.eventually hU
 
-/-- **Rescaled compact sets shrink to their centres, with moving centres and parameters.** For a
-compact set `K ⊆ E`, a further parameter space `P` and a neighbourhood `T` of `(p₀, z₀)`, every
-`((p, z), t)` near `((p₀, z₀), 0)` has `(p, z + t • v) ∈ T` for all `v ∈ K`. -/
+/-- *Rescaled compact sets shrink to their centres, with moving centres and parameters.* For a
+compact set $`K \subseteq E`, a further parameter space {lean}`P` and a neighbourhood {lean}`T` of
+$`(p_0, z_0)`, every $`((p, z), t)` near $`((p_0, z_0), 0)` has $`(p, z + t \cdot v) \in T` for all
+$`v \in K`. -/
 theorem _root_.IsCompact.eventually_forall_prodMk_add_smul_mem {𝕜 P : Type*} [Semiring 𝕜]
     [TopologicalSpace 𝕜] [Module 𝕜 E] [ContinuousSMul 𝕜 E] [TopologicalSpace P] {K : Set E}
     (hK : IsCompact K) {p₀ : P} {z₀ : E} {T : Set (P × E)} (hT : T ∈ 𝓝 (p₀, z₀)) :
@@ -60,9 +64,10 @@ theorem _root_.IsCompact.eventually_forall_prodMk_add_smul_mem {𝕜 P : Type*} 
     (by fun_prop : Continuous fun q : ((P × E) × 𝕜) × E ↦ (q.1.1.1, q.1.1.2 + q.1.2 • q.2))
       |>.continuousAt (x := (((p₀, z₀), 0), v)) |>.eventually_mem (by simpa using hT)
 
-/-- **Rescaled compact sets shrink to their centres, along convergent centres and scales.** For a
-compact set `K ⊆ E`, centres `z i → z₀` and scales `t i → 0` along a filter `l`, and a
-neighbourhood `U` of `z₀`, eventually `z i + t i • v ∈ U` for all `v ∈ K`. -/
+/-- *Rescaled compact sets shrink to their centres, along convergent centres and scales.* For a
+compact set $`K \subseteq E`, centres $`z i \to z_0` and scales $`t i \to 0` along a filter
+{lean}`l`, and a neighbourhood {lean}`U` of {lean}`z₀`, eventually $`z i + t i \cdot v \in U` for
+all $`v \in K`. -/
 theorem _root_.IsCompact.eventually_forall_add_smul_mem_of_tendsto {𝕜 ι : Type*} [Semiring 𝕜]
     [TopologicalSpace 𝕜] [Module 𝕜 E] [ContinuousSMul 𝕜 E] {K : Set E} (hK : IsCompact K)
     {l : Filter ι} {z : ι → E} {t : ι → 𝕜} {z₀ : E} (hz : Tendsto z l (𝓝 z₀))
@@ -73,9 +78,10 @@ theorem _root_.IsCompact.eventually_forall_add_smul_mem_of_tendsto {𝕜 ι : Ty
     (by fun_prop : Continuous fun q : (E × 𝕜) × E ↦ q.1.1 + q.1.2 • q.2)
       |>.continuousAt (x := ((z₀, 0), v)) |>.eventually_mem (by simpa using hU)
 
-/-- **Integrals over shrinking affine images.** If `Φ` is continuous at every point near `c`, the
-integral over a compact set `K` of `Φ` along the affine map `y ↦ c + t • L y` tends to
-`μ K • Φ c` as `t → 0`, for any measure finite on compact sets. -/
+/-- *Integrals over shrinking affine images.* If {lean}`Φ` is continuous at every point near
+{lean}`c`, the integral over a compact set {lean}`K` of {lean}`Φ` along the affine map
+$`y \mapsto c + t \cdot L y` tends to $`\mu K \cdot \Phi c` as $`t \to 0`, for any measure finite on
+compact sets. -/
 theorem _root_.IsCompact.tendsto_setIntegral_add_smul [Module ℝ E] [ContinuousSMul ℝ E]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] [MeasurableSpace X]
     [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] (hK : IsCompact K)

@@ -17,64 +17,72 @@ import TauCeti.MeasureTheory.Integral.Average
 -- supplies the interpolation step `TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`, used
 -- only in a proof.
 import TauCeti.MeasureTheory.Integral.MaximalFunction.Uncentered.StrongType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted estimates for the uncentred maximal function
 
 This file proves the weighted maximal inequality of Fefferman and Stein for the uncentred
-Hardy–Littlewood maximal function `M_u` (`TauCeti.uncenteredMaximalFunction`), with explicit
-constants. A weight is any function `w` with values in `ℝ≥0∞`, and the weighted measure of a set
-`S` is `∫⁻ x in S, w x ∂μ`, that is, `(μ.withDensity w) S`. Besides the two endpoint estimates
-below, it proves the weighted strong-type `(p, p)` bounds for `1 < p < ∞`, by Marcinkiewicz
-interpolation.
+Hardy–Littlewood maximal function $`M_u` ({name}`TauCeti.uncenteredMaximalFunction`), with explicit
+constants. A weight is any function $`w` with values in $`\mathbb{R}\ge0\infty`, and the weighted
+measure of a set $`S` is $`\int_S w(x)\,d\mu(x)`, that is, the measure of $`S` with density $`w`
+with respect to $`\mu` ({name}`MeasureTheory.Measure.withDensity`). Besides the two endpoint
+estimates below, it proves the weighted strong-type $`(p, p)` bounds for $`1 < p < \infty`, by
+Marcinkiewicz interpolation.
 
-* **Weak type `(1, 1)`** (`TauCeti.mul_setLIntegral_lt_uncenteredMaximalFunction_le`): for an
-  additive Haar measure `μ` on a real normed space of dimension `n`, every weight `w`, every `f`
-  and every `t`,
+* *Weak type $`(1, 1)`* ({forward}`TauCeti.mul_setLIntegral_lt_uncenteredMaximalFunction_le`): for
+  an additive Haar measure $`\mu` on a real normed space of dimension $`n`, every weight $`w`, every
+  $`f` and every $`t`,
 
-  `t * ∫⁻ x in {x | t < M_u f x}, w x ∂μ ≤ 3 ^ n * ∫⁻ x, ‖f x‖ₑ * M_u w x ∂μ`.
+  $`t \cdot \int_{\{x \mid t < M_u f(x)\}} w(x)\,d\mu(x) \le 3^n \cdot \int \|f(x)\|_e \cdot M_u w(x)\,d\mu(x)`.
 
-  The weight `w = 1` gives the unweighted bound `t * μ {t < M_u f} ≤ 3 ^ n * ∫⁻ ‖f‖ₑ`
-  (`TauCeti.mul_measure_lt_uncenteredMaximalFunction_le`).
-* **Type `(∞, ∞)`** (`TauCeti.eLpNormEssSup_uncenteredMaximalFunction_withDensity_le`): for a
-  measure `μ` on a proper metric space that is finite on compact sets, the essential supremum of
-  `M_u f` for `μ.withDensity w` is at most that of `f` for `μ.withDensity (M_u w)`, with
-  constant `1`.
-* **Strong type `(p, p)`** (`TauCeti.eLpNorm_uncenteredMaximalFunction_withDensity_le`): for an
-  additive Haar measure `μ` in dimension `n`, `1 < p < ∞`, every weight `w` and every `f`,
+  The weight $`w = 1` gives the unweighted bound
+  $`t \cdot \mu\{t < M_u f\} \le 3^n \cdot \int \|f\|_e`
+  ({forward}`TauCeti.mul_measure_lt_uncenteredMaximalFunction_le`).
+* *Type $`(\infty, \infty)`*
+  ({forward}`TauCeti.eLpNormEssSup_uncenteredMaximalFunction_withDensity_le`): for a measure $`\mu`
+  on a proper metric space that is finite on compact sets, the essential supremum of $`M_u f` for
+  the measure with density $`w` with respect to $`\mu` ({name}`MeasureTheory.Measure.withDensity`)
+  is at most that of $`f` for $`(M_u w) \cdot \mu`, with constant $`1`.
+* *Strong type $`(p, p)`* ({forward}`TauCeti.eLpNorm_uncenteredMaximalFunction_withDensity_le`): for
+  an additive Haar measure $`\mu` in dimension $`n`, $`1 < p < \infty`, every weight $`w` and every
+  $`f`,
 
-  `‖M_u f‖_{Lᵖ(w)} ≤ 3 ^ (n / p) p' ‖f‖_{Lᵖ(M_u w)}`, where `p' = p / (p - 1)`.
+  $`\|M_u f\|_{L^p(w)} \le 3^{n / p} p' \|f\|_{L^p(M_u w)}`, where $`p' = p / (p - 1)`.
 
-  The weight `w = 1` gives the unweighted bound `‖M_u f‖_p ≤ 3 ^ (n / p) p' ‖f‖_p`
-  (`TauCeti.eLpNorm_uncenteredMaximalFunction_le`).
-* **Convergence** (`TauCeti.tendstoInMeasure_toReal_uncenteredMaximalFunction`,
-  `TauCeti.exists_seq_tendsto_ae_uncenteredMaximalFunction`): if `h n → 0` in `Lᵖ`, `1 ≤ p < ∞`,
-  then `M_u (h n) → 0` in measure, and almost everywhere along a subsequence.
+  The weight $`w = 1` gives the unweighted bound $`\|M_u f\|_p \le 3^{n / p} p' \|f\|_p`
+  ({forward}`TauCeti.eLpNorm_uncenteredMaximalFunction_le`).
+* *Convergence* ({forward}`TauCeti.tendstoInMeasure_toReal_uncenteredMaximalFunction`,
+  {forward}`TauCeti.exists_seq_tendsto_ae_uncenteredMaximalFunction`): if $`h n \to 0` in $`L^p`,
+  $`1 \le p < \infty`, then $`M_u(h(n)) \to 0` in measure, and almost everywhere along a
+  subsequence.
 
-The weak-type constant `3 ^ n` comes from the exact Vitali selection for finite families of balls
-(`TauCeti.exists_disjoint_subfamily_covering_enlargement_ball_finset`). The superlevel set
-`{t < M_u f}` is open, and every compact subset of it is covered by finitely many balls on which
-the average of `‖f‖ₑ` exceeds `t`. Choose a disjoint subfamily whose triples cover the compact set.
-On a chosen ball `B`, the `w`-mass of its triple `3B` is `3 ^ n μ(B)` times the average of `w`
-over `3B`, which is at most `M_u w` at every point of `B`. The centred estimate
-`TauCeti.mul_setLIntegral_lt_maximalFunction_le` uses the Vitali selection for arbitrary families
-instead, at the cost of the constant `5 ^ n`.
+The weak-type constant $`3^n` comes from the exact Vitali selection for finite families of balls
+({name}`TauCeti.exists_disjoint_subfamily_covering_enlargement_ball_finset`). The superlevel set
+$`\{t < M_u f\}` is open, and every compact subset of it is covered by finitely many balls on which
+the average of $`\|f\|_e` exceeds $`t`. Choose a disjoint subfamily whose triples cover the compact
+set. On a chosen ball $`B`, the $`w`-mass of its triple $`3B` is $`3^n \mu(B)` times the average of
+$`w` over $`3B`, which is at most $`M_u w` at every point of $`B`. The centred estimate
+{name}`TauCeti.mul_setLIntegral_lt_maximalFunction_le` uses the Vitali selection for arbitrary
+families instead, at the cost of the constant $`5^n`.
 
-The `L^∞` bound rests on the dichotomy that `M_u w` either vanishes nowhere or `w` has integral
-zero (`TauCeti.lintegral_enorm_eq_zero_of_uncenteredMaximalFunction_eq_zero`). In the first case
-`μ.withDensity (M_u w)` has the same null sets as `μ`; in the second the weighted measure vanishes.
+The $`L^{\infty}` bound rests on the dichotomy that $`M_u w` either vanishes nowhere or $`w` has
+integral zero ({name}`TauCeti.lintegral_enorm_eq_zero_of_uncenteredMaximalFunction_eq_zero`). In the
+first case the measure with density $`M_u w` with respect to $`\mu` has the same null sets as
+$`\mu`; in the second the weighted measure vanishes.
 
-If `μ.withDensity w = 0`, the strong-type bound is immediate. Otherwise
-`μ ≪ μ.withDensity (M_u w)`, so the weak-type bound with constant `3 ^ n` gives the strong-type
-bound by Marcinkiewicz
-interpolation with the `L^∞` bound
-(`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`). The `p`-th power of its constant is
-`3 ^ n (p / (p - 1)) ^ p`.
+If $`w \cdot \mu = 0`, the strong-type bound is immediate. Otherwise $`\mu` is absolutely
+continuous with respect to the measure with density $`M_u w`, so the weak-type bound with constant
+$`3^n` gives the strong-type bound by Marcinkiewicz interpolation with the $`L^{\infty}` bound
+({name}`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`). The $`p`-th power of its
+constant is $`3^n (p / (p - 1))^p`.
 
 ## References
 
-* C. Fefferman and E. M. Stein, *Some maximal inequalities*, Amer. J. Math. 93 (1971), Lemma 1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* C. Fefferman and E. M. Stein, _Some maximal inequalities_, Amer. J. Math. 93 (1971), Lemma 1.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Theorem 2.3.2.
 -/
 
@@ -89,9 +97,10 @@ section PseudoMetricSpace
 
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [ENorm F] {μ : Measure X}
 
-/-- The dichotomy behind the weighted estimates: either `M_u w` vanishes at some point, and then the
-weighted measure `μ.withDensity w` vanishes, or `M_u w` vanishes nowhere, and then `μ` is absolutely
-continuous with respect to `μ.withDensity (M_u w)`. -/
+/-- The dichotomy behind the weighted estimates: either $`M_u w` vanishes at some point, and then
+the weighted measure {lean}`μ.withDensity w` vanishes, or $`M_u w` vanishes nowhere, and then
+{lean}`μ` is absolutely continuous with respect to
+{lean}`μ.withDensity (uncenteredMaximalFunction μ w)`. -/
 private theorem withDensity_eq_zero_or_absolutelyContinuous [OpensMeasurableSpace X]
     [ProperSpace X] [IsFiniteMeasureOnCompacts μ] (w : X → ℝ≥0∞) :
     μ.withDensity w = 0 ∨ μ ≪ μ.withDensity (uncenteredMaximalFunction μ w) := by
@@ -109,9 +118,10 @@ private theorem withDensity_eq_zero_or_absolutelyContinuous [OpensMeasurableSpac
     exact withDensity_absolutelyContinuous' (measurable_uncenteredMaximalFunction μ w).aemeasurable
       (.of_forall hzero)
 
-/-- **The weighted `L^∞` bound for the uncentred maximal function**, with constant `1`: for every
-weight `w`, the essential supremum of `M_u f` with respect to `μ.withDensity w` is at most that of
-`f` with respect to `μ.withDensity (M_u w)`. No hypothesis is needed on `f` or on `w`. -/
+/-- *The weighted $`L^{\infty}` bound for the uncentred maximal function*, with constant $`1`: for
+every weight {lean}`w`, the essential supremum of $`M_u f` with respect to {lean}`μ.withDensity w`
+is at most that of {lean}`f` with respect to {lean}`μ.withDensity (uncenteredMaximalFunction μ w)`.
+No hypothesis is needed on {lean}`f` or on {lean}`w`. -/
 theorem eLpNormEssSup_uncenteredMaximalFunction_withDensity_le [OpensMeasurableSpace X]
     [ProperSpace X] [IsFiniteMeasureOnCompacts μ] (f : X → F) (w : X → ℝ≥0∞) :
     eLpNormEssSup (uncenteredMaximalFunction μ f) (μ.withDensity w) ≤
@@ -136,9 +146,10 @@ section Haar
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] [ENorm F] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- On a ball `B = B(y, r)` over which the average of `‖f‖ₑ` exceeds `t`, `t` times the `w`-mass
-of the threefold enlargement `3B` is at most `3 ^ n` times the integral of `‖f‖ₑ * M_u w` over
-`B`: the average of `w` over `3B` is at most `M_u w` at every point of `B`. -/
+/-- On a ball $`B = B(y, r)` over which the average of $`\|f\|_e` exceeds {lean}`t`, {lean}`t` times
+the {lean}`w`-mass of the threefold enlargement $`3B` is at most $`3^n` times the integral of
+$`\|f\|_e \cdot M_u w` over $`B`: the average of {lean}`w` over $`3B` is at most $`M_u w` at every
+point of $`B`. -/
 private theorem mul_setLIntegral_ball_three_mul_le (f : E → F) (w : E → ℝ≥0∞) {t : ℝ≥0∞} {y : E}
     {r : ℝ} (hr : 0 < r) (ht : t < ⨍⁻ z in ball y r, ‖f z‖ₑ ∂μ) :
     t * ∫⁻ z in ball y (3 * r), w z ∂μ ≤
@@ -163,9 +174,9 @@ private theorem mul_setLIntegral_ball_three_mul_le (f : E → F) (w : E → ℝ�
         simpa only [eNorm_eq_self, a] using setLAverage_le_uncenteredMaximalFunction μ w
           (ball_subset_ball (by linarith) hz)
 
-/-- The weighted weak-type estimate on a compact subset `K` of the superlevel set
-`{t < M_u f}`: finitely many balls with average of `‖f‖ₑ` above `t` cover `K`, and a disjoint
-subfamily of them has threefold enlargements covering `K`. -/
+/-- The weighted weak-type estimate on a compact subset {lean}`K` of the superlevel set
+$`\{t < M_u f\}`: finitely many balls with average of $`\|f\|_e` above {lean}`t` cover {lean}`K`,
+and a disjoint subfamily of them has threefold enlargements covering {lean}`K`. -/
 private theorem mul_setLIntegral_le_of_isCompact (f : E → F) (w : E → ℝ≥0∞) {t : ℝ≥0∞}
     {K : Set E} (hK : IsCompact K) (hKt : K ⊆ {x | t < uncenteredMaximalFunction μ f x}) :
     t * ∫⁻ x in K, w x ∂μ ≤
@@ -207,14 +218,15 @@ private theorem mul_setLIntegral_le_of_isCompact (f : E → F) (w : E → ℝ≥
         exact setLIntegral_le_lintegral _ _
 
 variable (μ) in
-/-- **The weighted weak-type `(1, 1)` inequality for the uncentred maximal function**, with the
-constant `3 ^ n` of the finite Vitali selection: for every weight `w`, the `w`-mass of the set
-where the uncentred maximal function of `f` exceeds `t`, multiplied by `t`, is at most `3 ^ n`
-times the integral of `‖f‖` against the uncentred maximal function of `w`:
+/-- *The weighted weak-type $`(1, 1)` inequality for the uncentred maximal function*, with the
+constant $`3^n` of the finite Vitali selection: for every weight {lean}`w`, the {lean}`w`-mass of
+the set where the uncentred maximal function of {lean}`f` exceeds {lean}`t`, multiplied by
+{lean}`t`, is at most $`3^n` times the integral of $`\|f\|` against the uncentred maximal function
+of {lean}`w`:
 
-`t * ∫⁻ x in {x | t < M_u f x}, w x ∂μ ≤ 3 ^ n * ∫⁻ x, ‖f x‖ₑ * M_u w x ∂μ`.
+$`t \cdot \int_{\{x \mid t < M_u f(x)\}} w(x)\,d\mu(x) \le 3^n \cdot \int \|f(x)\|_e \cdot M_u w(x)\,d\mu(x)`.
 
-No hypothesis is needed on `f` or on `w`. -/
+No hypothesis is needed on {lean}`f` or on {lean}`w`. -/
 theorem mul_setLIntegral_lt_uncenteredMaximalFunction_le (f : E → F) (w : E → ℝ≥0∞)
     (t : ℝ≥0∞) :
     t * ∫⁻ x in {x | t < uncenteredMaximalFunction μ f x}, w x ∂μ ≤
@@ -241,11 +253,11 @@ theorem mul_setLIntegral_lt_uncenteredMaximalFunction_le (f : E → F) (w : E �
     ((inter_subset_left.trans (hCU n)))
 
 variable (μ) in
-/-- **The weak-type `(1, 1)` inequality for the uncentred maximal function**, with constant
-`3 ^ n` in dimension `n`: the measure of the set where the uncentred maximal function of `f`
-exceeds `t`, multiplied by `t`, is at most `3 ^ n` times the integral of `‖f‖`. This is the
-weight `w = 1` in `TauCeti.mul_setLIntegral_lt_uncenteredMaximalFunction_le`, whose maximal
-function is at most `1`. -/
+/-- *The weak-type $`(1, 1)` inequality for the uncentred maximal function*, with constant $`3^n` in
+dimension $`n`: the measure of the set where the uncentred maximal function of {lean}`f` exceeds
+{lean}`t`, multiplied by {lean}`t`, is at most $`3^n` times the integral of $`\|f\|`. This is the
+weight $`w = 1` in {name}`TauCeti.mul_setLIntegral_lt_uncenteredMaximalFunction_le`, whose maximal
+function is at most $`1`. -/
 theorem mul_measure_lt_uncenteredMaximalFunction_le (f : E → F) (t : ℝ≥0∞) :
     t * μ {x | t < uncenteredMaximalFunction μ f x} ≤ 3 ^ finrank ℝ E * ∫⁻ x, ‖f x‖ₑ ∂μ := by
   calc t * μ {x | t < uncenteredMaximalFunction μ f x}
@@ -261,7 +273,7 @@ theorem mul_measure_lt_uncenteredMaximalFunction_le (f : E → F) (t : ℝ≥0�
 
 end Haar
 
-/-! ### The weighted strong-type `(p, p)` bound -/
+/-! ### The weighted strong-type $`(p, p)` bound -/
 
 section StrongType
 
@@ -270,12 +282,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [μ.IsAddHaarMeasure]
 
 variable (μ) in
-/-- **The weighted strong-type `(p, p)` inequality for the uncentred maximal function**, with
-constant `3 ^ (n / p) p'` in dimension `n`: for `1 < p < ∞` and every weight `w`,
+/-- *The weighted strong-type $`(p, p)` inequality for the uncentred maximal function*, with
+constant $`3^{n / p} p'` in dimension $`n`: for $`1 < p < \infty` and every weight {lean}`w`,
 
-`‖M_u f‖_{Lᵖ(w)} ≤ 3 ^ (n / p) p / (p - 1) ‖f‖_{Lᵖ(M_u w)}`.
+$`\|M_u f\|_{L^p(w)} \le 3^{n / p} p / (p - 1) \|f\|_{L^p(M_u w)}`.
 
-No hypothesis is needed on `f` or on `w`. -/
+No hypothesis is needed on {lean}`f` or on {lean}`w`. -/
 theorem eLpNorm_uncenteredMaximalFunction_withDensity_le (f : E → F) (w : E → ℝ≥0∞)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     eLpNorm (uncenteredMaximalFunction μ f) p (μ.withDensity w) ≤
@@ -293,13 +305,13 @@ theorem eLpNorm_uncenteredMaximalFunction_withDensity_le (f : E → F) (w : E �
     simpa [mul_comm] using mul_setLIntegral_lt_uncenteredMaximalFunction_le μ g w c
 
 variable (μ) in
-/-- **The strong-type `(p, p)` inequality for the uncentred maximal function**, with constant
-`3 ^ (n / p) p'` in dimension `n`: for `1 < p < ∞`,
+/-- *The strong-type $`(p, p)` inequality for the uncentred maximal function*, with constant
+$`3^{n / p} p'` in dimension $`n`: for $`1 < p < \infty`,
 
-`‖M_u f‖_p ≤ 3 ^ (n / p) p / (p - 1) ‖f‖_p`.
+$`\|M_u f\|_p \le 3^{n / p} p / (p - 1) \|f\|_p`.
 
-This is the weight `w = 1` in `TauCeti.eLpNorm_uncenteredMaximalFunction_withDensity_le`, whose
-maximal function is at most `1`. -/
+This is the weight $`w = 1` in {name}`TauCeti.eLpNorm_uncenteredMaximalFunction_withDensity_le`,
+whose maximal function is at most $`1`. -/
 theorem eLpNorm_uncenteredMaximalFunction_le (f : E → F) {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     eLpNorm (uncenteredMaximalFunction μ f) p μ ≤
@@ -312,11 +324,11 @@ theorem eLpNorm_uncenteredMaximalFunction_le (f : E → F) {p : ℝ≥0∞} (hp 
   refine (withDensity_mono (.of_forall fun x => ?_)).trans_eq withDensity_one
   exact (uncenteredMaximalFunction_const_le μ (1 : ℝ≥0∞) x).trans_eq (eNorm_eq_self 1)
 
-/-! ### Maximal functions of `Lᵖ`-convergent sequences -/
+/-! ### Maximal functions of $`L^p`-convergent sequences -/
 
-/-- If `h n → 0` in `Lᵖ` for some `1 ≤ p < ∞`, then the uncentred maximal functions of `h n`,
-as real functions, tend to `0` in measure. This uses the strong-type `(p, p)` bound for `p > 1` and
-the weak-type `(1, 1)` bound for `p = 1`. -/
+/-- If $`h n \to 0` in $`L^p` for some $`1 \le p < \infty`, then the uncentred maximal functions of
+$`h(n)`, as real functions, tend to $`0` in measure. This uses the strong-type $`(p, p)` bound for
+$`p > 1` and the weak-type $`(1, 1)` bound for $`p = 1`. -/
 theorem tendstoInMeasure_toReal_uncenteredMaximalFunction {h : ℕ → E → F} {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp_top : p ≠ ∞) (hh : Tendsto (fun n ↦ eLpNorm (h n) p μ) atTop (𝓝 0)) :
     TendstoInMeasure μ (fun n x ↦ (uncenteredMaximalFunction μ (h n) x).toReal) atTop 0 := by
@@ -357,8 +369,8 @@ theorem tendstoInMeasure_toReal_uncenteredMaximalFunction {h : ℕ → E → F} 
       fun x ↦ (hle n x).trans_eq (eNorm_eq_self _).symm).trans
       (eLpNorm_uncenteredMaximalFunction_le μ (h n) hp₁ hp_top)
 
-/-- If `h n → 0` in `Lᵖ` for some `1 ≤ p < ∞`, then along a subsequence the uncentred maximal
-functions of `h n` tend to `0` almost everywhere. -/
+/-- If $`h n \to 0` in $`L^p` for some $`1 \le p < \infty`, then along a subsequence the uncentred
+maximal functions of $`h(n)` tend to $`0` almost everywhere. -/
 theorem exists_seq_tendsto_ae_uncenteredMaximalFunction {h : ℕ → E → F} {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp_top : p ≠ ∞) (hh : Tendsto (fun n ↦ eLpNorm (h n) p μ) atTop (𝓝 0)) :
     ∃ ns : ℕ → ℕ, StrictMono ns ∧

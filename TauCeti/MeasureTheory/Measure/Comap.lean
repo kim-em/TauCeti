@@ -9,28 +9,33 @@ public import Mathlib.MeasureTheory.Measure.Comap
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of measures and injectivity of pushforwards
 
-Pulling a measure back along a measurable embedding `g` and then along an arbitrary map `f` is the
-same as pulling it back along `g ∘ f`. Mathlib's `MeasureTheory.Measure.comap_comap` needs a
-measurable-image hypothesis on `f`; strengthening `g` to a measurable embedding removes every
-hypothesis on `f`, which allows iterated pullbacks along maps such as arbitrary subtype inclusions.
+Pulling a measure back along a measurable embedding $`g` and then along an arbitrary map $`f` is the
+same as pulling it back along $`g \circ f`. Mathlib's {name}`MeasureTheory.Measure.comap_comap`
+needs a measurable-image hypothesis on $`f`; strengthening $`g` to a measurable embedding removes
+every hypothesis on $`f`, which allows iterated pullbacks along maps such as arbitrary subtype
+inclusions.
 
 A measure that is finite on compact sets restricts to a finite measure on every compact subspace,
 such as a closed ball of a proper space.
 
 Pushforward along a map that induces the domain measurable space is injective on measures
-(`MeasureTheory.Measure.map_injective_of_comap`). This lets equalities of laws be pulled back
-along maps such as the underlying-measure map of point measures.
+({forward}`MeasureTheory.Measure.map_injective_of_comap`). This lets equalities of laws be pulled
+back along maps such as the underlying-measure map of point measures.
 
 ## Main declarations
 
-* `MeasurableEmbedding.comap_comap`: `(μ.comap g).comap f = μ.comap (g ∘ f)` for a measurable
-  embedding `g` and any `f`.
-* `MeasureTheory.Measure.isFiniteMeasure_comap_subtypeVal`: the pullback of a measure finite on
-  compact sets to a compact subspace is finite.
+* {forward}`MeasurableEmbedding.comap_comap`:
+  {lean}`∀ {α β γ : Type} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] (f : α → β) (g : β → γ) (μ : MeasureTheory.Measure γ), (μ.comap g).comap f = μ.comap (g ∘ f)`
+  for a measurable embedding $`g` and any $`f`.
+* {forward}`MeasureTheory.Measure.isFiniteMeasure_comap_subtypeVal`: the pullback of a measure
+  finite on compact sets to a compact subspace is finite.
 -/
 
 public section
@@ -41,9 +46,9 @@ namespace MeasurableEmbedding
 
 variable {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {g : β → γ}
 
-/-- Pulling a measure back along a measurable embedding `g` and then along an arbitrary map `f`
-agrees with pulling it back along `g ∘ f`, with no injectivity or measurable-image assumption on
-`f` (unlike `MeasureTheory.Measure.comap_comap`). -/
+/-- Pulling a measure back along a measurable embedding {lean}`g` and then along an arbitrary map
+{lean}`f` agrees with pulling it back along $`g \circ f`, with no injectivity or measurable-image
+assumption on {lean}`f` (unlike {name}`MeasureTheory.Measure.comap_comap`). -/
 theorem comap_comap (hg : MeasurableEmbedding g) (f : α → β) (μ : Measure γ) :
     (μ.comap g).comap f = μ.comap (g ∘ f) := by
   have himg : ∀ A : Set β, MeasurableSet A → NullMeasurableSet (g '' A) μ :=

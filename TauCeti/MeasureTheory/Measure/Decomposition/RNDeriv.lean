@@ -15,63 +15,76 @@ import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radon–Nikodym derivatives: real conversion, square roots and bounds
 
-For a σ-finite measure `μ`, embedding the real-valued Radon–Nikodym derivative
-`(μ.rnDeriv ν ·).toReal` back into `ℝ≥0∞` recovers `μ.rnDeriv ν` `ν`-almost everywhere
-(`MeasureTheory.Measure.ofReal_toReal_rnDeriv`), and when `μ ≪ ν` the real derivative is positive
-`μ`-almost everywhere (`MeasureTheory.Measure.toReal_rnDeriv_pos`).
+For a σ-finite measure $`\mu`, embedding the real-valued Radon–Nikodym derivative
+$`\operatorname{toReal}(\operatorname{rnDeriv}(\mu, \nu)(\cdot))` back into $`\mathbb{R}\ge0\infty`
+recovers $`\operatorname{rnDeriv}(\mu, \nu)` $`\nu`-almost everywhere
+({forward}`MeasureTheory.Measure.ofReal_toReal_rnDeriv`), and when $`\mu \ll \nu` the real
+derivative is positive $`\mu`-almost everywhere
+({forward}`MeasureTheory.Measure.toReal_rnDeriv_pos`).
 
-The square root `√(dμ/dν)` of the density of a finite measure `μ` is square-integrable with
-respect to any reference measure `ν`
-(`MeasureTheory.Measure.memLp_two_sqrt_toReal_rnDeriv`), since its square integrates to at most
-the mass of `μ`. Square roots of densities are the objects compared in `L²(ν)` by the Hellinger
-distance. For `ν ≪ κ`, multiplication by `√(dν/dκ)` is an isometry from `L²(ν)` into `L²(κ)`
-(`MeasureTheory.Measure.eLpNorm_sqrt_toReal_rnDeriv_mul`), which is how square-root densities
-are compared across reference measures.
+The square root $`\sqrt{d\mu/d\nu}` of the density of a finite measure $`\mu` is square-integrable
+with respect to any reference measure $`\nu`
+({forward}`MeasureTheory.Measure.memLp_two_sqrt_toReal_rnDeriv`), since its square integrates to at
+most the mass of $`\mu`. Square roots of densities are the objects compared in $`L^2(\nu)` by the
+Hellinger distance. For $`\nu \ll \kappa`, multiplication by $`\sqrt{d\nu/d\kappa}` is an isometry
+from $`L^2(\nu)` into $`L^2(\kappa)`
+({forward}`MeasureTheory.Measure.eLpNorm_sqrt_toReal_rnDeriv_mul`), which is how square-root
+densities are compared across reference measures.
 
-For finite `μ` and `ν` and any reference measure `κ`, the geometric mean `√(dμ/dκ · dν/dκ)` of
-the two densities is integrable, being dominated by their arithmetic mean, and so is the squared
-difference `(√(dμ/dκ) - √(dν/dκ))²` of their square roots.
+For finite $`\mu` and $`\nu` and any reference measure $`\kappa`, the geometric mean
+$`\sqrt{d\mu/d\kappa \cdot d\nu/d\kappa}` of the two densities is integrable, being dominated by
+their arithmetic mean, and so is the squared difference
+$`(\sqrt{d\mu/d\kappa} - \sqrt{d\nu/d\kappa})^2` of their square roots.
 
-A measure dominated by a multiple of a σ-finite measure, `μ ≤ c • ν`, has density at most `c`:
-`dμ/dν ≤ c` holds `ν`-almost everywhere. For `c = ENNReal.ofReal M` this gives a measurable
-real density `f` with `0 ≤ f ≤ M` everywhere and `μ = f ν`.
+A measure dominated by a multiple of a σ-finite measure, $`\mu \le c \cdot \nu`, has density at most
+$`c`: $`d\mu/d\nu \le c` holds $`\nu`-almost everywhere. For {forward_lean}`c = ENNReal.ofReal M`
+this gives a measurable real density $`f` with $`0 \le f \le M` everywhere and $`\mu = f \nu`.
 
-A measure `μ` is absolutely continuous with respect to `ν` exactly when the reverse density
-`dν/dμ` is positive `μ`-almost everywhere.
+A measure $`\mu` is absolutely continuous with respect to $`\nu` exactly when the reverse density
+$`d\nu/d\mu` is positive $`\mu`-almost everywhere.
 
-For `μ ≪ ν` and a threshold `C`, splitting a set at the level `C` of `dμ/dν` bounds its
-`μ`-mass by `C` times its `ν`-mass plus the `μ`-mass of `{dμ/dν > C}`.
+For $`\mu \ll \nu` and a threshold $`C`, splitting a set at the level $`C` of $`d\mu/d\nu` bounds
+its $`\mu`-mass by $`C` times its $`\nu`-mass plus the $`\mu`-mass of $`\{d\mu/d\nu > C\}`.
 
 ## Main results
 
-* `MeasureTheory.Measure.ofReal_toReal_rnDeriv`: `ENNReal.ofReal ∘ (μ.rnDeriv ν ·).toReal`
-  agrees `ν`-almost everywhere with `μ.rnDeriv ν` for σ-finite `μ`.
-* `MeasureTheory.Measure.toReal_rnDeriv_pos`: `0 < (μ.rnDeriv ν ·).toReal` holds `μ`-almost
-  everywhere when `μ ≪ ν`.
-* `MeasureTheory.Measure.memLp_two_sqrt_toReal_rnDeriv`: `√(dμ/dν) ∈ L²(ν)` for finite `μ`.
-* `MeasureTheory.Measure.eLpNorm_sqrt_toReal_rnDeriv_mul`: `‖√(dν/dκ) f‖_{L²(κ)} = ‖f‖_{L²(ν)}`
-  for `ν ≪ κ`; `MeasureTheory.Measure.aestronglyMeasurable_sqrt_toReal_rnDeriv_mul_iff` is the
+* {forward}`MeasureTheory.Measure.ofReal_toReal_rnDeriv`:
+  $`\operatorname{ofReal} \circ \operatorname{toReal}(\operatorname{rnDeriv}(\mu, \nu)(\cdot))`
+  agrees $`\nu`-almost everywhere with $`\operatorname{rnDeriv}(\mu, \nu)` for σ-finite $`\mu`.
+* {forward}`MeasureTheory.Measure.toReal_rnDeriv_pos`:
+  $`0 < \operatorname{toReal}(\operatorname{rnDeriv}(\mu, \nu)(\cdot))` holds $`\mu`-almost
+  everywhere when $`\mu \ll \nu`.
+* {forward}`MeasureTheory.Measure.memLp_two_sqrt_toReal_rnDeriv`: $`\sqrt{d\mu/d\nu} \in L^2(\nu)`
+  for finite $`\mu`.
+* {forward}`MeasureTheory.Measure.eLpNorm_sqrt_toReal_rnDeriv_mul`:
+  $`\|\sqrt{d\nu/d\kappa}\, f\|_{L^2(\kappa)} = \|f\|_{L^2(\nu)}` for $`\nu \ll \kappa`;
+  {forward}`MeasureTheory.Measure.aestronglyMeasurable_sqrt_toReal_rnDeriv_mul_iff` is the
   corresponding statement for measurability.
-* `MeasureTheory.Measure.integrable_sqrt_toReal_rnDeriv_mul`: `√(dμ/dκ · dν/dκ)` is
-  `κ`-integrable for finite `μ` and `ν`.
-* `MeasureTheory.Measure.integrable_sq_sqrt_toReal_rnDeriv_sub`: `(√(dμ/dκ) - √(dν/dκ))²` is
-  `κ`-integrable for finite `μ` and `ν`.
-* `MeasureTheory.Measure.rnDeriv_le_of_le_smul`: `dμ/dν ≤ c` almost everywhere if `μ ≤ c • ν`.
-* `MeasureTheory.Measure.rnDeriv_le_rnDeriv_of_le`: `dμ₁/dν ≤ dμ₂/dν` almost everywhere if
-  `μ₁ ≤ μ₂`.
-* `MeasureTheory.Measure.rnDeriv_le_inv_of_smul_le`: `dμ/dν ≤ c⁻¹` almost everywhere if
-  `c • μ ≤ ν`.
-* `MeasureTheory.Measure.exists_eq_withDensity_of_le_smul`: `μ ≤ M • ν` is `f ν` for a measurable
-  `f` with values in `[0, M]`.
-* `MeasureTheory.Measure.absolutelyContinuous_iff_ae_rnDeriv_pos`: `μ ≪ ν` if and only if
-  `0 < dν/dμ` holds `μ`-almost everywhere.
-* `MeasureTheory.Measure.measure_le_mul_add_measure_lt_rnDeriv`,
-  `MeasureTheory.Measure.measureReal_le_mul_add_measureReal_lt_rnDeriv`: for `μ ≪ ν`,
-  `μ(A) ≤ C ν(A) + μ{dμ/dν > C}`.
+* {forward}`MeasureTheory.Measure.integrable_sqrt_toReal_rnDeriv_mul`:
+  $`\sqrt{d\mu/d\kappa \cdot d\nu/d\kappa}` is $`\kappa`-integrable for finite $`\mu` and $`\nu`.
+* {forward}`MeasureTheory.Measure.integrable_sq_sqrt_toReal_rnDeriv_sub`:
+  $`(\sqrt{d\mu/d\kappa} - \sqrt{d\nu/d\kappa})^2` is $`\kappa`-integrable for finite $`\mu` and
+  $`\nu`.
+* {forward}`MeasureTheory.Measure.rnDeriv_le_of_le_smul`: $`d\mu/d\nu \le c` almost everywhere if
+  $`\mu \le c \cdot \nu`.
+* {forward}`MeasureTheory.Measure.rnDeriv_le_rnDeriv_of_le`: $`d\mu_1/d\nu \le d\mu_2/d\nu` almost
+  everywhere if $`\mu_1 \le \mu_2`.
+* {forward}`MeasureTheory.Measure.rnDeriv_le_inv_of_smul_le`: $`d\mu/d\nu \le c^{-1}` almost
+  everywhere if $`c \cdot \mu \le \nu`.
+* {forward}`MeasureTheory.Measure.exists_eq_withDensity_of_le_smul`: $`\mu \le M \cdot \nu` is
+  $`f \nu` for a measurable $`f` with values in $`[0, M]`.
+* {forward}`MeasureTheory.Measure.absolutelyContinuous_iff_ae_rnDeriv_pos`: $`\mu \ll \nu` if and
+  only if $`0 < d\nu/d\mu` holds $`\mu`-almost everywhere.
+* {forward}`MeasureTheory.Measure.measure_le_mul_add_measure_lt_rnDeriv`,
+  {forward}`MeasureTheory.Measure.measureReal_le_mul_add_measureReal_lt_rnDeriv`: for
+  $`\mu \ll \nu`, $`\mu(A) \le C \nu(A) + \mu\{d\mu/d\nu > C\}`.
 -/
 
 public section
@@ -83,14 +96,15 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- For a σ-finite measure `μ`, embedding the real-valued Radon–Nikodym derivative
-`(μ.rnDeriv ν ·).toReal` back into `ℝ≥0∞` recovers `μ.rnDeriv ν` `ν`-almost everywhere. -/
+/-- For a σ-finite measure {lean}`μ`, embedding the real-valued Radon–Nikodym derivative
+{lean}`fun x ↦ (μ.rnDeriv ν x).toReal` back into $`\mathbb{R}\ge0\infty` recovers
+{lean}`μ.rnDeriv ν` {lean}`ν`-almost everywhere. -/
 theorem ofReal_toReal_rnDeriv (μ ν : Measure α) [SigmaFinite μ] :
     (fun x ↦ ENNReal.ofReal (μ.rnDeriv ν x).toReal) =ᵐ[ν] μ.rnDeriv ν :=
   (μ.rnDeriv_lt_top ν).mono fun _ hx ↦ ENNReal.ofReal_toReal hx.ne
 
-/-- For `μ ≪ ν` with `μ` σ-finite, the real Radon–Nikodym derivative `(μ.rnDeriv ν ·).toReal`
-is positive `μ`-almost everywhere. -/
+/-- For $`\mu \ll \nu` with {lean}`μ` σ-finite, the real Radon–Nikodym derivative
+{lean}`fun x ↦ (μ.rnDeriv ν x).toReal` is positive {lean}`μ`-almost everywhere. -/
 theorem toReal_rnDeriv_pos {μ ν : Measure α} [HaveLebesgueDecomposition μ ν] [SigmaFinite μ]
     (hμν : μ ≪ ν) : ∀ᵐ x ∂μ, 0 < (μ.rnDeriv ν x).toReal := by
   filter_upwards [rnDeriv_pos hμν, hμν.ae_le (rnDeriv_lt_top μ ν)] with x h0 htop
@@ -107,16 +121,17 @@ theorem aestronglyMeasurable_sqrt_toReal_rnDeriv (μ ν : Measure α) :
     AEStronglyMeasurable (fun x ↦ √(μ.rnDeriv ν x).toReal) ν :=
   (μ.measurable_sqrt_toReal_rnDeriv ν).aestronglyMeasurable
 
-/-- The square root `√(dμ/dν)` of the density of a finite measure `μ` is square-integrable,
-whatever the reference measure `ν`: its square integrates to at most the mass of `μ`. -/
+/-- The square root $`\sqrt{d\mu/d\nu}` of the density of a finite measure {lean}`μ` is
+square-integrable, whatever the reference measure {lean}`ν`: its square integrates to at most the
+mass of {lean}`μ`. -/
 theorem memLp_two_sqrt_toReal_rnDeriv (μ ν : Measure α) [IsFiniteMeasure μ] :
     MemLp (fun x ↦ √(μ.rnDeriv ν x).toReal) 2 ν := by
   refine (memLp_two_iff_integrable_sq
     (μ.aestronglyMeasurable_sqrt_toReal_rnDeriv ν)).mpr ?_
   simpa only [Real.sq_sqrt ENNReal.toReal_nonneg] using integrable_toReal_rnDeriv
 
-/-- The geometric mean `√(dμ/dκ · dν/dκ)` of the densities of finite measures `μ` and `ν` is
-integrable, whatever the reference measure `κ`. -/
+/-- The geometric mean $`\sqrt{d\mu/d\kappa \cdot d\nu/d\kappa}` of the densities of finite measures
+{lean}`μ` and {lean}`ν` is integrable, whatever the reference measure {lean}`κ`. -/
 theorem integrable_sqrt_toReal_rnDeriv_mul (μ ν κ : Measure α) [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] :
     Integrable (fun x ↦ √((μ.rnDeriv κ x).toReal * (ν.rnDeriv κ x).toReal)) κ := by
@@ -128,8 +143,9 @@ theorem integrable_sqrt_toReal_rnDeriv_mul (μ ν κ : Measure α) [IsFiniteMeas
   · rw [Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.norm_of_nonneg (by positivity)]
     exact Real.sqrt_mul_le_half_add (by positivity)
 
-/-- The squared difference `(√(dμ/dκ) - √(dν/dκ))²` of the square roots of the densities of
-finite measures `μ` and `ν` is integrable, whatever the reference measure `κ`. -/
+/-- The squared difference $`(\sqrt{d\mu/d\kappa} - \sqrt{d\nu/d\kappa})^2` of the square roots of
+the densities of finite measures {lean}`μ` and {lean}`ν` is integrable, whatever the reference
+measure {lean}`κ`. -/
 theorem integrable_sq_sqrt_toReal_rnDeriv_sub (μ ν κ : Measure α) [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] :
     Integrable (fun x ↦ (√(μ.rnDeriv κ x).toReal - √(ν.rnDeriv κ x).toReal) ^ 2) κ := by
@@ -137,17 +153,17 @@ theorem integrable_sq_sqrt_toReal_rnDeriv_sub (μ ν κ : Measure α) [IsFiniteM
   exact (integrable_toReal_rnDeriv.add integrable_toReal_rnDeriv).sub
     ((integrable_sqrt_toReal_rnDeriv_mul μ ν κ).const_mul 2)
 
-/-- If `μ ≤ c • ν` for a σ-finite `ν`, the Radon–Nikodym derivative `dμ/dν` is at most `c`
-`ν`-almost everywhere. This generalises `MeasureTheory.Measure.rnDeriv_le_one_of_le` (the case
-`c = 1`), whose proof it follows. -/
+/-- If $`\mu \le c \cdot \nu` for a σ-finite {lean}`ν`, the Radon–Nikodym derivative $`d\mu/d\nu` is
+at most {lean}`c` {lean}`ν`-almost everywhere. This generalises
+{name}`MeasureTheory.Measure.rnDeriv_le_one_of_le` (the case $`c = 1`), whose proof it follows. -/
 theorem rnDeriv_le_of_le_smul {μ ν : Measure α} [SigmaFinite ν] {c : ℝ≥0∞} (h : μ ≤ c • ν) :
     μ.rnDeriv ν ≤ᵐ[ν] fun _ ↦ c := by
   refine ae_le_of_forall_setLIntegral_le_of_sigmaFinite (μ.measurable_rnDeriv ν) fun s _ _ ↦ ?_
   rw [setLIntegral_const, ← smul_eq_mul, ← smul_apply]
   exact (setLIntegral_rnDeriv_le s).trans (h s)
 
-/-- The Radon-Nikodym derivative is monotone in the measure: if `μ₁ ≤ μ₂` for σ-finite `μ₂`
-and `ν`, then `dμ₁/dν ≤ dμ₂/dν` holds `ν`-almost everywhere. -/
+/-- The Radon-Nikodym derivative is monotone in the measure: if $`\mu_1 \le \mu_2` for σ-finite
+{lean}`μ₂` and {lean}`ν`, then $`d\mu_1/d\nu \le d\mu_2/d\nu` holds {lean}`ν`-almost everywhere. -/
 theorem rnDeriv_le_rnDeriv_of_le {μ₁ μ₂ ν : Measure α} [SigmaFinite μ₂] [SigmaFinite ν]
     (h : μ₁ ≤ μ₂) : μ₁.rnDeriv ν ≤ᵐ[ν] μ₂.rnDeriv ν := by
   have := sigmaFinite_of_le μ₂ h
@@ -163,8 +179,9 @@ theorem rnDeriv_le_rnDeriv_of_le {μ₁ μ₂ ν : Measure α} [SigmaFinite μ�
   rw [hx₁, hx₂]
   gcongr
 
-/-- If a σ-finite measure `ν` dominates `c • μ` for a finite nonnegative coefficient `c`,
-then `dμ/dν` is bounded by the extended reciprocal of `c` almost everywhere for `ν`. -/
+/-- If a σ-finite measure {lean}`ν` dominates $`c \cdot \mu` for a finite nonnegative coefficient
+{lean}`c`, then $`d\mu/d\nu` is bounded by the extended reciprocal of {lean}`c` almost everywhere
+for {lean}`ν`. -/
 theorem rnDeriv_le_inv_of_smul_le {μ ν : Measure α} [SigmaFinite ν] {c : ℝ≥0}
     (h : (c : ℝ≥0∞) • μ ≤ ν) : μ.rnDeriv ν ≤ᵐ[ν] fun _ ↦ (c : ℝ≥0∞)⁻¹ := by
   by_cases hc : (c : ℝ≥0∞) = 0
@@ -174,8 +191,8 @@ theorem rnDeriv_le_inv_of_smul_le {μ ν : Measure α} [SigmaFinite ν] {c : ℝ
   simpa only [smul_smul, ENNReal.inv_mul_cancel hc ENNReal.coe_ne_top, one_smul] using
     smul_le_smul_left (c : ℝ≥0∞)⁻¹ h
 
-/-- A measure with `μ ≤ M • ν`, for a σ-finite `ν` and `0 ≤ M`, is `f ν` for a measurable density
-`f` with `0 ≤ f ≤ M` everywhere. -/
+/-- A measure with $`\mu \le M \cdot \nu`, for a σ-finite {lean}`ν` and $`0 \le M`, is $`f \nu` for
+a measurable density $`f` with $`0 \le f \le M` everywhere. -/
 theorem exists_eq_withDensity_of_le_smul {μ ν : Measure α} [SigmaFinite ν] {M : ℝ} (hM : 0 ≤ M)
     (h : μ ≤ ENNReal.ofReal M • ν) :
     ∃ f : α → ℝ, Measurable f ∧ (∀ x, 0 ≤ f x) ∧ (∀ x, f x ≤ M) ∧
@@ -190,10 +207,10 @@ theorem exists_eq_withDensity_of_le_smul {μ ν : Measure α} [SigmaFinite ν] {
   rw [min_eq_left (ENNReal.toReal_le_of_le_ofReal hM hx),
     ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hx)]
 
-/-- A measure `μ` is absolutely continuous with respect to `ν` exactly when the reverse density
-`dν/dμ` is positive `μ`-almost everywhere. The forward direction is
-`MeasureTheory.Measure.rnDeriv_pos'`; the converse holds for arbitrary measures, since
-`μ ≪ μ.withDensity (dν/dμ) ≤ ν`. -/
+/-- A measure {lean}`μ` is absolutely continuous with respect to {lean}`ν` exactly when the reverse
+density $`d\nu/d\mu` is positive {lean}`μ`-almost everywhere. The forward direction is
+{name}`MeasureTheory.Measure.rnDeriv_pos'`; the converse holds for arbitrary measures, since
+$`\mu \ll \operatorname{withDensity}(\mu, d\nu/d\mu) \le \nu`. -/
 theorem absolutelyContinuous_iff_ae_rnDeriv_pos {μ ν : Measure α} [HaveLebesgueDecomposition ν μ]
     [SigmaFinite μ] : μ ≪ ν ↔ ∀ᵐ x ∂μ, 0 < ν.rnDeriv μ x := by
   refine ⟨rnDeriv_pos', fun h ↦ ?_⟩
@@ -201,8 +218,8 @@ theorem absolutelyContinuous_iff_ae_rnDeriv_pos {μ ν : Measure α} [HaveLebesg
     (withDensity_rnDeriv_le ν μ).absolutelyContinuous
   filter_upwards [h] with x hx using hx.ne'
 
-/-- For `ν ≪ κ`, a function `f` is `ν`-almost everywhere strongly measurable exactly when
-`√(dν/dκ) f` is `κ`-almost everywhere strongly measurable. -/
+/-- For $`\nu \ll \kappa`, a function {lean}`f` is {lean}`ν`-almost everywhere strongly measurable
+exactly when $`\sqrt{d\nu/d\kappa}\, f` is {lean}`κ`-almost everywhere strongly measurable. -/
 theorem aestronglyMeasurable_sqrt_toReal_rnDeriv_mul_iff {ν κ : Measure α} [SigmaFinite ν]
     [SigmaFinite κ] (hνκ : ν ≪ κ) {f : α → ℝ} :
     AEStronglyMeasurable (fun x ↦ √(ν.rnDeriv κ x).toReal * f x) κ ↔
@@ -229,9 +246,10 @@ theorem aestronglyMeasurable_sqrt_toReal_rnDeriv_mul_iff {ν κ : Measure α} [S
       field_simp
       linear_combination -f x * Real.mul_self_sqrt (ENNReal.toReal_nonneg (a := ν.rnDeriv κ x))
 
-/-- **Change of reference measure in `L²`.** For `ν ≪ κ`, multiplication by the square-root density
-`√(dν/dκ)` is an isometry from `L²(ν)` into `L²(κ)`: `‖√(dν/dκ) f‖_{L²(κ)} = ‖f‖_{L²(ν)}` for every
-`f`, both sides being `∞` when `f` is not `ν`-almost everywhere strongly measurable. -/
+/-- *Change of reference measure in $`L^2`.* For $`\nu \ll \kappa`, multiplication by the
+square-root density $`\sqrt{d\nu/d\kappa}` is an isometry from $`L^2(\nu)` into $`L^2(\kappa)`:
+$`\|\sqrt{d\nu/d\kappa}\, f\|_{L^2(\kappa)} = \|f\|_{L^2(\nu)}` for every {lean}`f`, both sides
+being $`\infty` when {lean}`f` is not {lean}`ν`-almost everywhere strongly measurable. -/
 theorem eLpNorm_sqrt_toReal_rnDeriv_mul {ν κ : Measure α} [SigmaFinite ν] [SigmaFinite κ]
     (hνκ : ν ≪ κ) (f : α → ℝ) :
     eLpNorm (fun x ↦ √(ν.rnDeriv κ x).toReal * f x) 2 κ = eLpNorm f 2 ν := by
@@ -252,8 +270,8 @@ theorem eLpNorm_sqrt_toReal_rnDeriv_mul {ν κ : Measure α} [SigmaFinite ν] [S
       (mt (aestronglyMeasurable_sqrt_toReal_rnDeriv_mul_iff hνκ).mp hf)]
 
 
-/-- For `μ ≪ ν`, the `μ`-mass of a measurable set `A` is at most `C ν(A)` plus the `μ`-mass of
-the set where `dμ/dν > C`. -/
+/-- For $`\mu \ll \nu`, the {lean}`μ`-mass of a measurable set {lean}`A` is at most $`C \nu(A)` plus
+the {lean}`μ`-mass of the set where $`d\mu/d\nu > C`. -/
 theorem measure_le_mul_add_measure_lt_rnDeriv {μ ν : Measure α} [HaveLebesgueDecomposition μ ν]
     (hμν : μ ≪ ν) {A : Set α} (hA : MeasurableSet A) (C : ℝ≥0) :
     μ A ≤ C * ν A + μ {x | (C : ℝ≥0∞) < μ.rnDeriv ν x} := by
@@ -272,8 +290,8 @@ theorem measure_le_mul_add_measure_lt_rnDeriv {μ ν : Measure α} [HaveLebesgue
         gcongr
         exact Set.sdiff_subset
 
-/-- For finite measures `μ ≪ ν`, the real `μ`-mass of a measurable set `A` is at most `C ν(A)`
-plus the real `μ`-mass of the set where `dμ/dν > C`. -/
+/-- For finite measures $`\mu \ll \nu`, the real {lean}`μ`-mass of a measurable set {lean}`A` is at
+most $`C \nu(A)` plus the real {lean}`μ`-mass of the set where $`d\mu/d\nu > C`. -/
 theorem measureReal_le_mul_add_measureReal_lt_rnDeriv {μ ν : Measure α} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (hμν : μ ≪ ν) {A : Set α} (hA : MeasurableSet A) (C : ℝ≥0) :
     μ.real A ≤ C * ν.real A + μ.real {x | (C : ℝ≥0∞) < μ.rnDeriv ν x} := by

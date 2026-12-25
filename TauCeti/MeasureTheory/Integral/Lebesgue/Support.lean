@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower integrals of functions controlled on their support
@@ -22,17 +25,20 @@ can carry all the mass. No measurability assumption on the function is needed.
 
 ## Norm-bounded functions supported in a set
 
-A function supported in a measurable set `s` and bounded in norm by `ε` has lower integral of its
-norm at most `ε μ(s)` (`MeasureTheory.lintegral_enorm_le_ofReal_mul_measure`).
+A function supported in a measurable set $`s` and bounded in norm by $`\varepsilon` has lower
+integral of its norm at most $`\varepsilon \mu(s)`
+({forward}`MeasureTheory.lintegral_enorm_le_ofReal_mul_measure`).
 
 ## Cut-off functions
 
-Multiplying a function `u` by a scalar cutoff `χ` with `‖χ‖ ≤ M` almost everywhere on a set `s`
-and `‖χ‖ = 0` almost everywhere outside `s` gives `∫⁻ ‖χ • u‖ₑ ≤ M ∫⁻_s ‖u‖ₑ`
-(`TauCeti.lintegral_enorm_smul_le_mul_setLIntegral`). Neither `s`, `χ` nor `u` need be
-measurable: for a nonmeasurable function the Lebesgue integral `∫⁻` of its extended norm is the
-lower integral (the supremum over measurable minorants), and the statement is about these lower
-integrals. For an a.e.-strongly measurable `f`, `∫⁻ ‖f‖ₑ` is the `L¹` seminorm `eLpNorm f 1 μ`.
+Multiplying a function $`u` by a scalar cutoff $`\chi` with $`\|\chi\| \le M` almost everywhere on a
+set $`s` and $`\|\chi\| = 0` almost everywhere outside $`s` gives
+$`\int^{-} \|\chi \cdot u\|_e \le M \int^{-}_s \|u\|_e`
+({forward}`TauCeti.lintegral_enorm_smul_le_mul_setLIntegral`). Neither $`s`, $`\chi` nor $`u` need
+be measurable: for a nonmeasurable function the Lebesgue integral $`\int^{-}` of its extended norm
+is the lower integral (the supremum over measurable minorants), and the statement is about these
+lower integrals. For an a.e.-strongly measurable $`f`, $`\int^{-} \|f\|_e` is the $`L^1` seminorm
+$`\operatorname{eLpNorm}(f, 1, \mu)`.
 -/
 
 public section
@@ -67,8 +73,8 @@ end MeasureTheory.Measure
 
 namespace MeasureTheory
 
-/-- A function supported in a measurable set `s` and bounded in norm by `ε` has
-`∫⁻ ‖f‖ₑ ∂μ ≤ ε μ(s)`. -/
+/-- A function supported in a measurable set {lean}`s` and bounded in norm by {lean}`ε` has
+{lean}`∫⁻ x, ‖f x‖ₑ ∂μ ≤ ENNReal.ofReal ε * μ s`. -/
 theorem lintegral_enorm_le_ofReal_mul_measure {α G : Type*} [MeasurableSpace α]
     [NormedAddCommGroup G] (μ : Measure α) {f : α → G} {s : Set α} (hs : MeasurableSet s)
     (hfs : Function.support f ⊆ s) {ε : ℝ} (hf : ∀ x, ‖f x‖ ≤ ε) :
@@ -89,10 +95,11 @@ namespace TauCeti
 open MeasureTheory Set
 open scoped NNReal
 
-/-- Multiplying by a cutoff `χ` whose seminorm is almost everywhere at most `M` on `s` and zero
-outside `s` bounds the Lebesgue integral of the extended norm by `M` times that over `s`:
-`∫⁻ ‖χ • u‖ₑ ≤ M ∫⁻_s ‖u‖ₑ`. Neither `s` nor the functions need be measurable; for nonmeasurable
-functions both integrals are lower integrals. -/
+/-- Multiplying by a cutoff {lean}`χ` whose seminorm is almost everywhere at most {lean}`M` on
+{lean}`s` and zero outside {lean}`s` bounds the Lebesgue integral of the extended norm by {lean}`M`
+times that over {lean}`s`: $`\int^{-} \|\chi \cdot u\|_e \le M \int^{-}_s \|u\|_e`. Neither
+{lean}`s` nor the functions need be measurable; for nonmeasurable functions both integrals are lower
+integrals. -/
 theorem lintegral_enorm_smul_le_mul_setLIntegral {α 𝕜 E : Type*} [MeasurableSpace α]
     {μ : Measure α} {s : Set α} [SeminormedAddGroup 𝕜] [SeminormedAddGroup E]
     [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E] {χ : α → 𝕜} {M : ℝ≥0}

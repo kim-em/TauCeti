@@ -11,12 +11,14 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Mixtures with one atom
 
-This file defines `MeasureTheory.Measure.atomMixture μ c w`, the convex mixture of a measure
-`μ` with a point mass at `c`. The weight `w` belongs to the unit interval and is the weight of
-the added Dirac component.
+This file defines {forward_lean}`MeasureTheory.Measure.atomMixture μ c w`, the convex mixture of
+a measure $`\mu` with a point mass at $`c`. The weight $`w` belongs to the unit interval and is the
+weight of the added Dirac component.
 
 The main results give the characteristic measure identities: evaluation on measurable sets,
 singleton masses, probability preservation, measurability in all three parameters, decomposition
@@ -35,7 +37,8 @@ open scoped ENNReal unitInterval
 
 namespace MeasureTheory.Measure
 
-/-- The mixture assigning weight `w` to the atom at `c` and weight `1 - w` to `μ`. -/
+/-- The mixture assigning weight {lean}`w` to the atom at {lean}`c` and weight $`1 - w` to
+{lean}`μ`. -/
 def atomMixture {α : Type*} [MeasurableSpace α]
     (μ : Measure α) (c : α) (w : unitInterval) : Measure α :=
   ENNReal.ofReal (w : ℝ) • Measure.dirac c +
@@ -124,8 +127,8 @@ theorem measurable_atomMixture {β α : Type*} [MeasurableSpace β] [MeasurableS
   have hμs : Measurable fun b => μ b s := (Measure.measurable_coe hs).comp hμ
   fun_prop
 
-/-- If the base component has density `f`, the same component in the mixture has density
-`(1 - w) f`. The atom remains separate. -/
+/-- If the base component has density {lean}`f`, the same component in the mixture has density
+$`(1 - w) f`. The atom remains separate. -/
 theorem atomMixture_withDensity {α : Type*} [MeasurableSpace α]
     (μ : Measure α) (f : α → ℝ≥0∞) (c : α) (w : unitInterval) :
     atomMixture (μ.withDensity f) c w =
@@ -207,9 +210,10 @@ theorem integral_atomMixture {α E : Type*} [MeasurableSpace α] [MeasurableSing
   · exact (integrable_dirac (by simp)).smul_measure (by simp)
   · exact hf.smul_measure (by simp)
 
-/-- Integrating a function that vanishes at the atom against an atom mixture gives `1 - w` times
-its integral against the base component. This is an identity of Bochner integrals: when `f` is not
-integrable for `μ`, both sides are `0` (at `w = 1` because the mixture is the point mass at `c`). -/
+/-- Integrating a function that vanishes at the atom against an atom mixture gives $`1 - w` times
+its integral against the base component. This is an identity of Bochner integrals: when {lean}`f` is
+not integrable for {lean}`μ`, both sides are $`0` (at $`w = 1` because the mixture is the point mass
+at {lean}`c`). -/
 theorem integral_atomMixture_of_eq_zero {α E : Type*} [MeasurableSpace α]
     [MeasurableSingletonClass α] [NormedAddCommGroup E] [NormedSpace ℝ E] (μ : Measure α) (c : α)
     (w : unitInterval) {f : α → E} (hf : f c = 0) :

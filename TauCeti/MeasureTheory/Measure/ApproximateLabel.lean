@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
+set_option doc.verso true
+
 /-!
 # Reconstructing finite labels from approximations to their fibers
 
@@ -22,8 +24,8 @@ open scoped ENNReal symmDiff
 namespace TauCeti
 
 /-- Suppose a family of predicates on observations approximates the fibers of a finite label,
-each with error in measure at most `ε`. Then a function of the observations approximates the
-label with error at most `card κ * ε`. -/
+each with error in measure at most {lean}`ε`. Then a function of the observations approximates the
+label with error at most $`\operatorname{card} \kappa \cdot \varepsilon`. -/
 theorem exists_measure_ne_comp_le_of_fiberApprox {X β κ : Type*} [MeasurableSpace X] [Fintype κ]
     (μ : Measure X) (v : X → β) (η : X → κ) (p : κ → β → Prop) (fallback : κ)
     {ε : ℝ≥0∞} (h : ∀ i, μ ({x | p i (v x)} ∆ (η ⁻¹' {i})) ≤ ε) :

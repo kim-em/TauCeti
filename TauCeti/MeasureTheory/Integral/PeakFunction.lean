@@ -11,59 +11,68 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals against `L¹` peak functions concentrating at a point
+# Integrals against $`L^1` peak functions concentrating at a point
 
-Let `f i` be a net of `L¹` classes of unit integral, `∫ f i = 1`, with uniformly bounded `L¹` norms,
-which concentrate at a point `x₀`: for every neighbourhood `U` of `x₀`, eventually each `f i`
-vanishes almost everywhere outside `U`. Then `∫ x, f i x • φ x ∂μ` tends to `a` for every `φ`
-with limit `a` at `x₀` whose products `f i • φ` with the weights are almost everywhere strongly
-measurable. This is the approximate-identity argument in its pointwise form: since `∫ f i = 1`,
-the difference is `∫ x, f i x • (φ x - a) ∂μ`, and `φ x` stays close to `a` on the set where
-`f i` lives.
+Let $`f(i)` be a net of $`L^1` classes of unit integral, $`\int f(i) = 1`, with uniformly bounded
+$`L^1` norms, which concentrate at a point $`x_0`: for every neighbourhood $`U` of $`x_0`,
+eventually each $`f(i)` vanishes almost everywhere outside $`U`. Then
+$`\int f(i)(x) \cdot \varphi(x) \, d\mu(x)` tends to $`a` for every $`\varphi` with limit $`a` at
+$`x_0` whose products $`f i \cdot \varphi` with the weights are almost everywhere strongly
+measurable. This is the approximate-identity argument in its pointwise form: since $`\int f(i) = 1`,
+the difference is $`\int f(i)(x) \cdot (\varphi(x) - a) \, d\mu(x)`, and $`\varphi x` stays close to
+$`a` on the set where $`f(i)` lives.
 
-Only the integrands `f i • φ` are asked to be almost everywhere strongly measurable, not `φ`
-itself. This holds when `φ` is, but also for a continuous `φ` and a measure that is inner regular
-for compact sets but not σ-finite, such as the Haar measure `MeasureTheory.Measure.addHaar` of a
+Only the integrands $`f i \cdot \varphi` are asked to be almost everywhere strongly measurable, not
+$`\varphi` itself. This holds when $`\varphi` is, but also for a continuous $`\varphi` and a measure
+that is inner regular for compact sets but not σ-finite, such as the Haar measure
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.OfBasis")}`MeasureTheory.Measure.addHaar` of a
 locally compact group that is not σ-compact
-(`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`).
+({name (scope := "TauCeti.MeasureTheory.Function.StronglyMeasurable.InnerRegular")}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`).
 
 On a measure that charges every open set and is finite on some neighbourhood of each point, such
 peak functions exist inside every neighbourhood of every point (normalized indicators), so the
 statement is never vacuous.
 
-The weights here are `L¹` classes with values in an `RCLike` field, as consumed by integrated forms
-of representations. Mathlib's peak-function results
-(`tendsto_integral_peak_smul_of_integrable_of_tendsto` in
-`Mathlib/MeasureTheory/Integral/PeakFunction.lean`) do not apply in that situation: they ask for
-nonnegative real weights, defined pointwise, and for `φ` to be integrable. The latter fails for the
-orbits `g ↦ π g v` of a unitary representation of a non-compact group, which have constant norm.
-Similarly, `tendsto_integral_smul_of_tendsto_average_norm_sub` asks for pointwise bounds
-`|g i| ≤ K / μ (a i)` on the weights. Here, instead, `φ` only has to be bounded near `x₀`, which
-its limit at `x₀` provides.
+The weights here are $`L^1` classes with values in an {name}`RCLike` field, as consumed by
+integrated forms of representations. Mathlib's peak-function results
+({name (scope := "Mathlib.MeasureTheory.Integral.PeakFunction")}`tendsto_integral_peak_smul_of_integrable_of_tendsto`
+in {module -checked}`Mathlib.MeasureTheory.Integral.PeakFunction`) do not apply in that situation:
+they ask for nonnegative real weights, defined pointwise, and for $`\varphi` to be integrable. The
+latter fails for the orbits $`g \mapsto \pi g v` of a unitary representation of a non-compact group,
+which have constant norm. Similarly,
+{name (scope := "Mathlib.MeasureTheory.Integral.Average")}`tendsto_integral_smul_of_tendsto_average_norm_sub`
+asks for pointwise bounds $`|g i| \le K / \mu (a i)` on the weights. Here, instead, $`\varphi` only
+has to be bounded near $`x_0`, which its limit at $`x_0` provides.
 
 ## Main statements
 
-* `TauCeti.norm_integral_smul_sub_le`: the approximate-identity estimate
-  `‖∫ x, f x • φ x ∂μ - y‖ ≤ ε * ‖f‖` when `∫ f = 1`, `f` vanishes off `U`, and `φ` stays within `ε`
-  of `y` almost everywhere on `U`.
-* `TauCeti.exists_mem_nhds_forall_norm_integral_smul_sub_lt`: quantitative neighbourhood form of
-  the peak-function estimate for a function tending to `a` at `x₀`.
-* `TauCeti.tendsto_integral_smul_of_tendsto`: a net of `L¹` peak functions concentrating at
-  `x₀` integrates `φ` to its limit at `x₀`.
-* `TauCeti.exists_nonneg_integral_eq_one_norm_eq_one`,
-  `TauCeti.exists_integral_eq_one_norm_eq_one`: nonnegative real and `RCLike`-valued peak functions
-  of unit integral and unit `L¹` norm exist inside every neighbourhood of a point.
-* `TauCeti.exists_nonneg_tsupport_subset_integral_eq_one`: on a locally compact space, they can
-  be taken continuous, compactly supported and nonnegative.
-* `CompactlySupportedContinuousMap.norm_integral_smul_sub_le`: the direct continuous peak-function
-  estimate `‖∫ x, φ x • ψ x ∂μ - y‖ ≤ ε` for a nonnegative `φ : C_c(α, ℝ)` of unit integral and
-  continuous `ψ` within `ε` of `y` on `tsupport φ`.
+* {forward}`TauCeti.norm_integral_smul_sub_le`: the approximate-identity estimate
+  $`\left\|\int f(x) \cdot \varphi(x) \, d\mu(x) - y\right\| \le \varepsilon \cdot \|f\|` when
+  $`\int f = 1`, $`f` vanishes off $`U`, and $`\varphi` stays within $`\varepsilon` of $`y` almost
+  everywhere on $`U`.
+* {forward}`TauCeti.exists_mem_nhds_forall_norm_integral_smul_sub_lt`: quantitative neighbourhood
+  form of the peak-function estimate for a function tending to $`a` at $`x_0`.
+* {forward}`TauCeti.tendsto_integral_smul_of_tendsto`: a net of $`L^1` peak functions concentrating
+  at $`x_0` integrates $`\varphi` to its limit at $`x_0`.
+* {forward}`TauCeti.exists_nonneg_integral_eq_one_norm_eq_one`,
+  {forward}`TauCeti.exists_integral_eq_one_norm_eq_one`: nonnegative real and {name}`RCLike`-valued
+  peak functions of unit integral and unit $`L^1` norm exist inside every neighbourhood of a point.
+* {forward}`TauCeti.exists_nonneg_tsupport_subset_integral_eq_one`: on a locally compact space, they
+  can be taken continuous, compactly supported and nonnegative.
+* {forward}`CompactlySupportedContinuousMap.norm_integral_smul_sub_le`: the direct continuous
+  peak-function estimate
+  $`\left\|\int \varphi(x) \cdot \psi(x) \, d\mu(x) - y\right\| \le \varepsilon` for a nonnegative
+  $`\varphi : C_c(\alpha, \mathbb{R})` of unit integral and continuous $`\psi` within $`\varepsilon`
+  of $`y` on $`\operatorname{tsupport}(\varphi)`.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §2.5.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §2.5.
 -/
 
 public section
@@ -76,9 +85,10 @@ namespace TauCeti
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] [CompleteSpace E] {μ : Measure α}
 
-/-- **The approximate-identity estimate.** If an `L¹` class `f` has unit integral and vanishes
-almost everywhere outside `U`, and `φ` stays within `ε` of `y` almost everywhere on `U`, then the
-integral of `φ` against `f` is within `ε * ‖f‖` of `y`. The integrand `f • φ` is assumed almost
+/-- *The approximate-identity estimate.* If an $`L^1` class {lean}`f` has unit integral and vanishes
+almost everywhere outside {lean}`U`, and {lean}`φ` stays within {lean}`ε` of {lean}`y` almost
+everywhere on {lean}`U`, then the integral of {lean}`φ` against {lean}`f` is within
+$`\varepsilon \cdot \|f\|` of {lean}`y`. The integrand $`f \cdot \varphi` is assumed almost
 everywhere strongly measurable. -/
 theorem norm_integral_smul_sub_le {f : α →₁[μ] 𝕜} (hf : ∫ x, f x ∂μ = 1) {U : Set α}
     (hfU : ∀ᵐ x ∂μ, x ∉ U → f x = 0) {φ : α → E}
@@ -105,10 +115,12 @@ theorem norm_integral_smul_sub_le {f : α →₁[μ] 𝕜} (hf : ∫ x, f x ∂�
     mul_comm, ← integral_mul_const]
   exact norm_integral_le_of_norm_le (hfi.norm.mul_const ε) hbound
 
-/-- **Quantitative peak-function neighbourhood estimate.** If `φ : α → E` tends to `a` at `x₀`,
-then for every bound `C : ℝ` and `ε > 0`, there is a neighbourhood `U` of `x₀` such that for any
-`L¹` weight `f` of unit integral and norm at most `C` vanishing almost everywhere outside `U`
-whose product `f • φ` is almost everywhere strongly measurable, `‖(∫ x, f x • φ x ∂μ) - a‖ < ε`. -/
+/-- *Quantitative peak-function neighbourhood estimate.* If $`\varphi : \alpha \to E` tends to
+{lean}`a` at {lean}`x₀`, then for every bound $`C : \mathbb{R}` and $`\varepsilon > 0`, there is a
+neighbourhood $`U` of {lean}`x₀` such that for any $`L^1` weight $`f` of unit integral and norm at
+most {lean}`C` vanishing almost everywhere outside $`U` whose product $`f \cdot \varphi` is almost
+everywhere strongly measurable,
+$`\left\|\int f(x) \cdot \varphi(x) \, d\mu(x) - a\right\| < \varepsilon`. -/
 theorem exists_mem_nhds_forall_norm_integral_smul_sub_lt [TopologicalSpace α]
     {φ : α → E} {x₀ : α} {a : E} (hφa : Tendsto φ (𝓝 x₀) (𝓝 a)) (C : ℝ) {ε : ℝ}
     (hε : 0 < ε) :
@@ -124,11 +136,12 @@ theorem exists_mem_nhds_forall_norm_integral_smul_sub_lt [TopologicalSpace α]
     _ ≤ C * δ := (mul_le_mul_of_nonneg_left hfC hδpos.le).trans_eq (mul_comm _ _)
     _ < ε := hδC
 
-/-- **`L¹` peak functions integrate a function to its limit at the peak.** Let `f i` be `L¹`
-classes which eventually have unit integral and `L¹` norm at most `C`, and which concentrate at
-`x₀`: for every neighbourhood `U` of `x₀`, eventually `f i` vanishes almost everywhere outside `U`.
-Then `∫ x, f i x • φ x ∂μ` tends to `a` for every `φ` tending to `a` at `x₀` whose products
-`f i • φ` are eventually almost everywhere strongly measurable. -/
+/-- *$`L^1` peak functions integrate a function to its limit at the peak.* Let $`f(i)` be $`L^1`
+classes which eventually have unit integral and $`L^1` norm at most {lean}`C`, and which concentrate
+at {lean}`x₀`: for every neighbourhood {lean}`U` of {lean}`x₀`, eventually $`f(i)` vanishes almost
+everywhere outside {lean}`U`. Then $`\int f(i)(x) \cdot \varphi(x) \, d\mu(x)` tends to {lean}`a`
+for every {lean}`φ` tending to {lean}`a` at {lean}`x₀` whose products $`f i \cdot \varphi` are
+eventually almost everywhere strongly measurable. -/
 theorem tendsto_integral_smul_of_tendsto {ι : Type*} {l : Filter ι} {f : ι → α →₁[μ] 𝕜}
     {C : ℝ} {x₀ : α} [TopologicalSpace α] (hf : ∀ᶠ i in l, ∫ x, f i x ∂μ = 1)
     (hfC : ∀ᶠ i in l, ‖f i‖ ≤ C) (hfx₀ : ∀ U ∈ 𝓝 x₀, ∀ᶠ i in l, ∀ᵐ x ∂μ, x ∉ U → f i x = 0)
@@ -143,11 +156,11 @@ theorem tendsto_integral_smul_of_tendsto {ι : Type*} {l : Filter ι} {f : ι �
   exact hbound (f i) hiC hi hiU hiφ
 
 variable (μ) in
-/-- **Nonnegative `L¹` peak functions exist.** For a measure positive on nonempty open sets and
-finite on some neighbourhood of each point, every neighbourhood `U` of a point carries a
-nonnegative real `L¹` class of unit integral and unit `L¹` norm vanishing almost everywhere
-outside `U`: the indicator of a neighbourhood of finite measure inside `U`, normalized by that
-measure. -/
+/-- *Nonnegative $`L^1` peak functions exist.* For a measure positive on nonempty open sets and
+finite on some neighbourhood of each point, every neighbourhood {lean}`U` of a point carries a
+nonnegative real $`L^1` class of unit integral and unit $`L^1` norm vanishing almost everywhere
+outside {lean}`U`: the indicator of a neighbourhood of finite measure inside {lean}`U`, normalized
+by that measure. -/
 theorem exists_nonneg_integral_eq_one_norm_eq_one [TopologicalSpace α] [OpensMeasurableSpace α]
     [μ.IsOpenPosMeasure] [IsLocallyFiniteMeasure μ] {x₀ : α} {U : Set α} (hU : U ∈ 𝓝 x₀) :
     ∃ f : α →₁[μ] ℝ, 0 ≤ f ∧ ∫ x, f x ∂μ = 1 ∧ ‖f‖ = 1 ∧ ∀ᵐ x ∂μ, x ∉ U → f x = 0 := by
@@ -172,10 +185,10 @@ theorem exists_nonneg_integral_eq_one_norm_eq_one [TopologicalSpace α] [OpensMe
     exact hx fun hxV ↦ hxU (interior_subset hxV).1
 
 variable (𝕜 μ) in
-/-- **`L¹` peak functions exist.** For a measure positive on nonempty open sets and finite on some
-neighbourhood of each point, every neighbourhood `U` of a point carries an `L¹` class of unit
-integral and unit `L¹` norm vanishing almost everywhere outside `U`: the indicator of a
-neighbourhood of finite measure inside `U`, normalized by that measure. -/
+/-- *$`L^1` peak functions exist.* For a measure positive on nonempty open sets and finite on some
+neighbourhood of each point, every neighbourhood {lean}`U` of a point carries an $`L^1` class of
+unit integral and unit $`L^1` norm vanishing almost everywhere outside {lean}`U`: the indicator of a
+neighbourhood of finite measure inside {lean}`U`, normalized by that measure. -/
 theorem exists_integral_eq_one_norm_eq_one [TopologicalSpace α] [OpensMeasurableSpace α]
     [μ.IsOpenPosMeasure] [IsLocallyFiniteMeasure μ] {x₀ : α} {U : Set α} (hU : U ∈ 𝓝 x₀) :
     ∃ f : α →₁[μ] 𝕜, ∫ x, f x ∂μ = 1 ∧ ‖f‖ = 1 ∧ ∀ᵐ x ∂μ, x ∉ U → f x = 0 := by
@@ -191,10 +204,10 @@ theorem exists_integral_eq_one_norm_eq_one [TopologicalSpace α] [OpensMeasurabl
     simp [hx, hxU hnotU]
 
 variable (μ) in
-/-- **Continuous peak functions exist.** On a locally compact space with a measure positive on
-nonempty open sets and finite on compact sets, every neighbourhood `U` of a point carries a
+/-- *Continuous peak functions exist.* On a locally compact space with a measure positive on
+nonempty open sets and finite on compact sets, every neighbourhood {lean}`U` of a point carries a
 nonnegative compactly supported continuous function of unit integral whose support closure lies
-in `U`: a Urysohn function, normalized by its integral. -/
+in {lean}`U`: a Urysohn function, normalized by its integral. -/
 theorem exists_nonneg_tsupport_subset_integral_eq_one [TopologicalSpace α] [R1Space α]
     [LocallyCompactSpace α] [OpensMeasurableSpace α] [μ.IsOpenPosMeasure]
     [IsFiniteMeasureOnCompacts μ] {x₀ : α} {U : Set α} (hU : U ∈ 𝓝 x₀) :
@@ -215,9 +228,9 @@ theorem exists_nonneg_tsupport_subset_integral_eq_one [TopologicalSpace α] [R1S
 
 end TauCeti
 
-/-- **Continuous peak-function estimate.** If a nonnegative `φ : C_c(α, ℝ)` has unit integral and
-a continuous map `ψ : α → E` into a Banach space stays within `ε` of `y` on `tsupport φ`, then
-`‖(∫ x, φ x • ψ x ∂μ) - y‖ ≤ ε`. -/
+/-- *Continuous peak-function estimate.* If a nonnegative $`\varphi : C_c(\alpha, \mathbb{R})` has
+unit integral and a continuous map $`\psi : \alpha \to E` into a Banach space stays within {lean}`ε`
+of {lean}`y` on {lean}`tsupport φ`, then {lean}`‖(∫ x, φ x • ψ x ∂μ) - y‖ ≤ ε`. -/
 theorem CompactlySupportedContinuousMap.norm_integral_smul_sub_le {α E : Type*}
     [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

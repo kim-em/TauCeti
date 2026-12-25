@@ -10,87 +10,93 @@ public import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
 public import TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal
 public import TauCeti.MeasureTheory.Integral.Marcinkiewicz.Superlevel
 public import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marcinkiewicz interpolation between two finite exponents
 
-A **sublinear** operator `T` that is simultaneously of **weak type `(p₀, p₀)`** and of **weak type
-`(p₁, p₁)`**, for `0 < p₀ < p₁ < ∞`, is bounded on `L^p` for every `p₀ < p < p₁`. This is the
-Marcinkiewicz interpolation theorem in the case of two finite endpoints; the case `p₀ = 1`,
-`p₁ = ∞`, where the second endpoint is an `L^∞` bound rather than a weak-type bound, is
-`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` in
-`TauCeti.MeasureTheory.Integral.Marcinkiewicz.InfiniteEndpoint`.
+A *sublinear* operator $`T` that is simultaneously of *weak type $`(p_0, p_0)`* and of *weak type
+$`(p_1, p_1)`*, for $`0 < p_0 < p_1 < \infty`, is bounded on $`L^p` for every $`p_0 < p < p_1`. This
+is the Marcinkiewicz interpolation theorem in the case of two finite endpoints; the case $`p_0 = 1`,
+$`p_1 = \infty`, where the second endpoint is an $`L^{\infty}` bound rather than a weak-type bound,
+is
+{name (scope := "TauCeti.MeasureTheory.Integral.Marcinkiewicz.InfiniteEndpoint")}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`
+in {module -checked}`TauCeti.MeasureTheory.Integral.Marcinkiewicz.InfiniteEndpoint`.
 
-Source and target exponents agree at both endpoints here: the hypotheses are weak type
-`(p₀, p₀)` and `(p₁, p₁)`, and the conclusion is strong type `(p, p)`. The off-diagonal theorem,
-which interpolates weak type `(p₀, q₀)` and `(p₁, q₁)` with `pᵢ ≤ qᵢ` into strong type `(p, q)`
-along the line `1 / q = (1 - θ) / q₀ + θ / q₁`, is
-`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow` in
-`TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal`.
+Source and target exponents agree at both endpoints here: the hypotheses are weak type $`(p_0, p_0)`
+and $`(p_1, p_1)`, and the conclusion is strong type $`(p, p)`. The off-diagonal theorem, which
+interpolates weak type $`(p_0, q_0)` and $`(p_1, q_1)` with $`p_i \le q_i` into strong type
+$`(p, q)` along the line $`1 / q = (1 - \theta) / q_0 + \theta / q_1`, is
+{name}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow` in
+{module}`TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal`.
 
 ## The statements proved here
 
-As in the diagonal case, the analytic engine is stated in terms of the **distribution functions**
-of `T f` and of `f`. For each height `t`, splitting `f` at the height `c * t` and applying the two
-endpoint bounds to the two pieces produces the single inequality
+As in the diagonal case, the analytic engine is stated in terms of the *distribution functions* of
+$`T f` and of $`f`. For each height $`t`, splitting $`f` at the height $`c \cdot t` and applying the
+two endpoint bounds to the two pieces produces the single inequality
 
-`ν {T f > t} ≤ A₀ t ^ (-p₀) * ∫⁻ x in {‖f‖ > c * t}, ‖f‖ ^ p₀ ∂μ +
-  A₁ t ^ (-p₁) * ∫⁻ x in {‖f‖ ≤ c * t}, ‖f‖ ^ p₁ ∂μ`,
+$`\nu\{T f > t\} \le A_0 t^{-p_0} \int_{\{\|f\| > c t\}} \|f\|^{p_0} \, d\mu + A_1 t^{-p_1} \int_{\{\|f\| \le c t\}} \|f\|^{p_1} \, d\mu`,
 
-which says that the part of `f` above the height `c * t` can only push `T f` above `t` through the
-first endpoint, and the part below it only through the second. That inequality is the hypothesis
-of `TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`, and its conclusion is the `L^p` bound
+which says that the part of $`f` above the height $`c \cdot t` can only push $`T f` above $`t`
+through the first endpoint, and the part below it only through the second. That inequality is the
+hypothesis of {forward}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`, and its conclusion is the
+$`L^p` bound
 
-`∫⁻ (T f) ^ p ∂ν ≤ (p c ^ (p₀ - p) / (p - p₀) * A₀ + p c ^ (p₁ - p) / (p₁ - p) * A₁) *
-  ∫⁻ ‖f‖ ^ p ∂μ`.
+$`\int (T f)^p \, d\nu \le \left(\frac{p c^{p_0 - p}}{p - p_0} A_0 + \frac{p c^{p_1 - p}}{p_1 - p} A_1\right) \int \|f\|^p \, d\mu`.
 
-Both constants degenerate as `p` approaches an endpoint, exactly as they must: an operator of
-weak type `(p₀, p₀)` need not be bounded on `L^{p₀}`. Keeping the two endpoint constants separate
-records which endpoint each half of the bound comes from, and makes the splitting parameter `c`
+Both constants degenerate as $`p` approaches an endpoint, exactly as they must: an operator of weak
+type $`(p_0, p_0)` need not be bounded on $`L^{p_0}`. Keeping the two endpoint constants separate
+records which endpoint each half of the bound comes from, and makes the splitting parameter $`c`
 available for optimizing the total constant.
 
 ## The proof
 
-Both statements are the diagonal case `qᵢ = pᵢ`, `γ = 1` of their off-diagonal counterparts in
-`TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal`: the distributional estimate is
-`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow` and the truncation argument is
-`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow` at the level `c * t`. With these exponents the
-outer powers `qᵢ / pᵢ` are `1`, the height `c * t ^ γ` is `c * t`, and the constants
-`q c ^ (qᵢ (pᵢ - p) / pᵢ) / |q - qᵢ|` become `p c ^ (pᵢ - p) / |p - pᵢ|`.
+Both statements are the diagonal case $`q_i = p_i`, $`\gamma = 1` of their off-diagonal counterparts
+in {module}`TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal`: the distributional estimate
+is {name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow` and the truncation argument is
+{name}`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow` at the level $`c \cdot t`. With these
+exponents the outer powers $`q_i / p_i` are $`1`, the height $`c \cdot t^{\gamma}` is $`c \cdot t`,
+and the constants $`q c^{q_i (p_i - p) / p_i} / |q - q_i|` become $`p c^{p_i - p} / |p - p_i|`.
 
 The layer cake formula, Minkowski's integral inequality and the elementary integrals in the height
-variable `t` all enter through the off-diagonal estimate. For a fixed `x`, the integral in `t` over
-the region where `c * t` stays below `‖f x‖` converges because `p₀ < p`, and the integral over its
-complement converges because `p < p₁`. The two weighted truncated double integrals of the diagonal
-case are also available on their own: `TauCeti.lintegral_mul_setLIntegral_lt` evaluates the upper
-one and `TauCeti.lintegral_mul_setLIntegral_le_le` bounds the lower one.
+variable $`t` all enter through the off-diagonal estimate. For a fixed $`x`, the integral in $`t`
+over the region where $`c \cdot t` stays below $`\|f x\|` converges because $`p_0 < p`, and the
+integral over its complement converges because $`p < p_1`. The two weighted truncated double
+integrals of the diagonal case are also available on their own:
+{forward}`TauCeti.lintegral_mul_setLIntegral_lt` evaluates the upper one and
+{forward}`TauCeti.lintegral_mul_setLIntegral_le_le` bounds the lower one.
 
 ## Bounded linear operators
 
-The operator-level theorem above asks for `T` on all measurable functions. A bounded linear
-operator `T` on `L^{p₁}` is defined only there, but splitting `f ∈ L^{p₁}` at a height keeps both
-pieces in `L^{p₁}`, and the `L^{p₁}` bound implies weak type `(p₁, p₁)` by Chebyshev's inequality.
-So if `T` is of weak type `(p₀, p₀)` on `L^{p₁}`, then `‖T f‖_p ≤ C ‖f‖_p` for every `f ∈ L^{p₁}`
-and every `p₀ < p < p₁` (`ContinuousLinearMap.eLpNorm_le_of_rpow_mul_meas_lt_le`). This is the
-form in which the weak type `(1, 1)` bound for a singular integral operator on `L²` becomes an
-`Lᵖ` bound for `1 < p < 2`.
+The operator-level theorem above asks for $`T` on all measurable functions. A bounded linear
+operator $`T` on $`L^{p_1}` is defined only there, but splitting $`f \in L^{p_1}` at a height keeps
+both pieces in $`L^{p_1}`, and the $`L^{p_1}` bound implies weak type $`(p_1, p_1)` by Chebyshev's
+inequality. So if $`T` is of weak type $`(p_0, p_0)` on $`L^{p_1}`, then $`\|T f\|_p \le C \|f\|_p`
+for every $`f \in L^{p_1}` and every $`p_0 < p < p_1`
+({forward}`ContinuousLinearMap.eLpNorm_le_of_rpow_mul_meas_lt_le`). This is the form in which the
+weak type $`(1, 1)` bound for a singular integral operator on $`L^2` becomes an $`L^p` bound for
+$`1 < p < 2`.
 
 ## Main declarations
 
-* `TauCeti.lintegral_mul_setLIntegral_lt`, `TauCeti.lintegral_mul_setLIntegral_le_le`: the
-  weighted masses of the parts of `f` above and below the height `c * t`.
-* `TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`: the interpolation estimate.
-* `TauCeti.meas_ofReal_lt_le_add_setLIntegral`: the reusable truncation argument from
+* {forward}`TauCeti.lintegral_mul_setLIntegral_lt`,
+  {forward}`TauCeti.lintegral_mul_setLIntegral_le_le`: the weighted masses of the parts of $`f`
+  above and below the height $`c \cdot t`.
+* {forward}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`: the interpolation estimate.
+* {forward}`TauCeti.meas_ofReal_lt_le_add_setLIntegral`: the reusable truncation argument from
   subadditivity and the two weak-type endpoint bounds.
-* `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le`: operator-level Marcinkiewicz interpolation
-  between two finite exponents.
-* `ContinuousLinearMap.eLpNorm_le_of_rpow_mul_meas_lt_le`: a bounded linear operator on `L^{p₁}`
-  of weak type `(p₀, p₀)` is of strong type `(p, p)` for `p₀ < p < p₁`.
+* {forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le`: operator-level Marcinkiewicz
+  interpolation between two finite exponents.
+* {forward}`ContinuousLinearMap.eLpNorm_le_of_rpow_mul_meas_lt_le`: a bounded linear operator on
+  $`L^{p_1}` of weak type $`(p_0, p_0)` is of strong type $`(p, p)` for $`p_0 < p < p_1`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, Theorems 1.3.1 and 1.3.2.
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter I, §4.
+* L. Grafakos, _Classical Fourier Analysis_, Theorems 1.3.1 and 1.3.2.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter I, §4.
 -/
 
 public section
@@ -103,7 +109,7 @@ open scoped ENNReal
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
   {f : α → ℝ≥0∞} {u : β → ℝ≥0∞} {p p₀ p₁ q s c : ℝ} {A₀ A₁ : ℝ≥0∞}
 
-/-- `TauCeti.lintegral_mul_setLIntegral_lt` for a measurable `f`. -/
+/-- {forward}`TauCeti.lintegral_mul_setLIntegral_lt` for a measurable {lean}`f`. -/
 private theorem lintegral_mul_setLIntegral_lt_of_measurable [SFinite μ] (hf : Measurable f)
     (hq : 0 ≤ q) (hs : -1 < s) (hc : 0 < c) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ s) *
@@ -121,9 +127,9 @@ private theorem lintegral_mul_setLIntegral_lt_of_measurable [SFinite μ] (hf : M
   rw [lintegral_indicator_ofReal_rpow_Ioi hs hc (f x), ENNReal.rpow_add_of_nonneg q (s + 1) hq hs1]
   ring
 
-/-- **The weighted mass of the part of `f` above the height `c * t`.** For `-1 < s` the weight
-`t ^ s` is integrable at the origin, and the double integral of the upper truncations of `f ^ q`
-against it is exactly a multiple of `∫⁻ f ^ (q + (s + 1))`. -/
+/-- *The weighted mass of the part of {lean}`f` above the height $`c \cdot t`.* For $`-1 < s` the
+weight $`t^s` is integrable at the origin, and the double integral of the upper truncations of
+$`f^q` against it is exactly a multiple of {lean}`∫⁻ x, f x ^ (q + (s + 1)) ∂μ`. -/
 theorem lintegral_mul_setLIntegral_lt [SFinite μ] (hf : AEMeasurable f μ) (hq : 0 ≤ q)
     (hs : -1 < s) (hc : 0 < c) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ s) *
@@ -154,13 +160,13 @@ theorem lintegral_mul_setLIntegral_lt [SFinite μ] (hf : AEMeasurable f μ) (hq 
       exact congrArg (ENNReal.ofReal (c ^ (-(s + 1)) / (s + 1)) * ·)
         (lintegral_congr_ae (hfg.fun_comp fun z => z ^ (q + (s + 1)))).symm
 
-/-- **The weighted mass of the part of `f` below the height `c * t`.** For `s < -1` the weight
-`t ^ s` is integrable at infinity, and the double integral of the lower truncations of `f ^ q`
-against it is at most a multiple of `∫⁻ f ^ (q + (s + 1))`.
+/-- *The weighted mass of the part of {lean}`f` below the height $`c \cdot t`.* For $`s < -1` the
+weight $`t^s` is integrable at infinity, and the double integral of the lower truncations of $`f^q`
+against it is at most a multiple of {lean}`∫⁻ x, f x ^ (q + (s + 1)) ∂μ`.
 
-The bound is not an equality: where `f` is infinite the left-hand side sees nothing, because no
-finite height `c * t` reaches it, while the right-hand side is infinite as soon as
-`0 < q + (s + 1)`. -/
+The bound is not an equality: where {lean}`f` is infinite the left-hand side sees nothing, because
+no finite height $`c \cdot t` reaches it, while the right-hand side is infinite as soon as
+$`0 < q + (s + 1)`. -/
 private theorem lintegral_mul_setLIntegral_le_le_of_measurable [SFinite μ] (hf : Measurable f)
     (hs : s < -1) (hc : 0 < c) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ s) *
@@ -177,13 +183,13 @@ private theorem lintegral_mul_setLIntegral_le_le_of_measurable [SFinite μ] (hf 
   rw [lintegral_indicator_le_ofReal_rpow_Ioi hs hc (f x), mul_assoc]
   exact mul_le_mul_right ((ENNReal.le_rpow_add (f x) (s + 1) q).trans_eq (by rw [add_comm])) _
 
-/-- **The weighted mass of the part of `f` below the height `c * t`.** For `s < -1` the weight
-`t ^ s` is integrable at infinity, and the double integral of the lower truncations of `f ^ q`
-against it is at most a multiple of `∫⁻ f ^ (q + (s + 1))`.
+/-- *The weighted mass of the part of {lean}`f` below the height $`c \cdot t`.* For $`s < -1` the
+weight $`t^s` is integrable at infinity, and the double integral of the lower truncations of $`f^q`
+against it is at most a multiple of {lean}`∫⁻ x, f x ^ (q + (s + 1)) ∂μ`.
 
-The bound is not an equality: where `f` is infinite the left-hand side sees nothing, because no
-finite height `c * t` reaches it, while the right-hand side is infinite as soon as
-`0 < q + (s + 1)`. -/
+The bound is not an equality: where {lean}`f` is infinite the left-hand side sees nothing, because
+no finite height $`c \cdot t` reaches it, while the right-hand side is infinite as soon as
+$`0 < q + (s + 1)`. -/
 theorem lintegral_mul_setLIntegral_le_le [SFinite μ] (hf : AEMeasurable f μ) (hs : s < -1)
     (hc : 0 < c) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ s) *
@@ -215,22 +221,21 @@ theorem lintegral_mul_setLIntegral_le_le [SFinite μ] (hf : AEMeasurable f μ) (
       exact congrArg (ENNReal.ofReal (c ^ (-(s + 1)) / (-(s + 1))) * ·)
         (lintegral_congr_ae (hfg.fun_comp fun z => z ^ (q + (s + 1)))).symm
 
-/-- **Marcinkiewicz interpolation between two finite exponents**, in distributional form.
+/-- *Marcinkiewicz interpolation between two finite exponents*, in distributional form.
 
-Suppose that for every height `t > 0` the superlevel set `{u > t}` obeys the two-sided bound
+Suppose that for every height $`t > 0` the superlevel set $`\{u > t\}` obeys the two-sided bound
 
-`ν {u > t} ≤ A₀ t ^ (-p₀) * ∫⁻ x in {f > c * t}, f ^ p₀ ∂μ +
-  A₁ t ^ (-p₁) * ∫⁻ x in {f ≤ c * t}, f ^ p₁ ∂μ`,
+$`\nu\{u > t\} \le A_0 t^{-p_0} \int_{\{f > c t\}} f^{p_0} \, d\mu + A_1 t^{-p_1} \int_{\{f \le c t\}} f^{p_1} \, d\mu`,
 
-in which the part of `f` above the height `c * t` is measured in `L^{p₀}` and the part below it
-in `L^{p₁}`. Then for every `p₀ < p < p₁`
+in which the part of {lean}`f` above the height $`c \cdot t` is measured in $`L^{p_0}` and the part
+below it in $`L^{p_1}`. Then for every $`p_0 < p < p_1`
 
-`∫⁻ u ^ p ∂ν ≤ (p c ^ (p₀ - p) / (p - p₀) * A₀ + p c ^ (p₁ - p) / (p₁ - p) * A₁) * ∫⁻ f ^ p ∂μ`.
+$`\int u^p \, d\nu \le \left(\frac{p c^{p_0 - p}}{p - p_0} A_0 + \frac{p c^{p_1 - p}}{p_1 - p} A_1\right) \int f^p \, d\mu`.
 
-Applied with `u = T f` for a sublinear `T`, the hypothesis is what the weak `(p₀, p₀)` and weak
-`(p₁, p₁)` endpoint bounds for `T` give after splitting `f` at the height `c * t`, and the
-conclusion is the strong type `(p, p)` bound. Each constant degenerates as `p` approaches its own
-endpoint, as it must. -/
+Applied with $`u = T f` for a sublinear $`T`, the hypothesis is what the weak $`(p_0, p_0)` and weak
+$`(p_1, p_1)` endpoint bounds for $`T` give after splitting {lean}`f` at the height $`c \cdot t`,
+and the conclusion is the strong type $`(p, p)` bound. Each constant degenerates as {lean}`p`
+approaches its own endpoint, as it must. -/
 theorem lintegral_rpow_le_of_meas_ofReal_lt_le
     (hf : AEMeasurable f μ) (hu : AEMeasurable u ν) (hp₀ : 0 < p₀) (hlt₀ : p₀ < p)
     (hlt₁ : p < p₁) (hc : 0 < c)
@@ -259,16 +264,16 @@ variable {G : Type*} [MeasurableSpace G] [TopologicalSpace G] [OpensMeasurableSp
 /-- The reusable operator-level truncation argument for Marcinkiewicz interpolation between two
 finite exponents.
 
-Suppose `T` is subadditive and of weak type `(p₀, p₀)` with constant `A₀` and of weak type
-`(p₁, p₁)` with constant `A₁`. Split `v` according to whether its extended norm exceeds `c * t`.
-If `d + e ≤ 1`, then `T v > t` forces the image of the high part to exceed `d * t` or the image of
-the low part to exceed `e * t`, and applying the two weak-type bounds to the two pieces gives
+Suppose {lean}`T` is subadditive and of weak type $`(p_0, p_0)` with constant {lean}`A₀` and of weak
+type $`(p_1, p_1)` with constant {lean}`A₁`. Split {lean}`v` according to whether its extended norm
+exceeds $`c \cdot t`. If $`d + e \le 1`, then $`T v > t` forces the image of the high part to exceed
+$`d \cdot t` or the image of the low part to exceed $`e \cdot t`, and applying the two weak-type
+bounds to the two pieces gives
 
-`ν {T v > t} ≤ A₀ d ^ (-p₀) t ^ (-p₀) * ∫⁻ x in {‖v‖ₑ > c * t}, ‖v x‖ₑ ^ p₀ ∂μ +
-  A₁ e ^ (-p₁) t ^ (-p₁) * ∫⁻ x in {‖v‖ₑ ≤ c * t}, ‖v x‖ₑ ^ p₁ ∂μ`.
+$`\nu\{T v > t\} \le A_0 d^{-p_0} t^{-p_0} \int_{\{\|v\|_e > c t\}} \|v(x)\|_e^{p_0} \, d\mu + A_1 e^{-p_1} t^{-p_1} \int_{\{\|v\|_e \le c t\}} \|v(x)\|_e^{p_1} \, d\mu`.
 
-The parameters `c`, `d` and `e` expose the choice of truncation rather than fixing the customary
-`c = 1`, `d = e = 1 / 2`. -/
+The parameters {lean}`c`, {lean}`d` and {lean}`e` expose the choice of truncation rather than fixing
+the customary $`c = 1`, $`d = e = 1 / 2`. -/
 theorem meas_ofReal_lt_le_add_setLIntegral (hv : AEMeasurable v μ) (ht : 0 < t) (hp₀ : 0 < p₀)
     (hp₁ : 0 < p₁) (hd : 0 < d) (he : 0 < e) (hde : d + e ≤ 1)
     (hadd : ∀ (g h : α → G), AEMeasurable g μ → AEMeasurable h μ →
@@ -288,11 +293,12 @@ theorem meas_ofReal_lt_le_add_setLIntegral (hv : AEMeasurable v μ) (ht : 0 < t)
       (fun g hg r => by simpa only [div_self hp₀.ne', ENNReal.rpow_one] using hweak₀ g hg r)
       (fun g hg r => by simpa only [div_self hp₁.ne', ENNReal.rpow_one] using hweak₁ g hg r)
 
-/-- **Marcinkiewicz interpolation at operator level**, between two finite exponents.
+/-- *Marcinkiewicz interpolation at operator level*, between two finite exponents.
 
-A subadditive operator of weak type `(p₀, p₀)` with constant `A₀` and of weak type `(p₁, p₁)`
-with constant `A₁` is of strong type `(p, p)` for every `p₀ < p < p₁`. The positive splitting
-parameters `c`, `d`, `e` may be chosen arbitrarily subject to `d + e ≤ 1`. -/
+A subadditive operator of weak type $`(p_0, p_0)` with constant {lean}`A₀` and of weak type
+$`(p_1, p_1)` with constant {lean}`A₁` is of strong type $`(p, p)` for every $`p_0 < p < p_1`. The
+positive splitting parameters {lean}`c`, {lean}`d`, {lean}`e` may be chosen arbitrarily subject to
+$`d + e \le 1`. -/
 theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hp₀ : 0 < p₀) (hlt₀ : p₀ < p) (hlt₁ : p < p₁)
     (hc : 0 < c) (hd : 0 < d) (he : 0 < e) (hde : d + e ≤ 1)
@@ -325,10 +331,10 @@ variable {α β 𝕜 E F : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ 
   {ν : Measure β} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p₀ p p₁ : ℝ≥0∞} [Fact (1 ≤ p₁)]
 
-/-- The distributional estimate behind the interpolation theorem. Split `f` at the height `s`
-into the part where `‖f‖ > s` and the part where `‖f‖ ≤ s`. Where `‖T f‖ > s`, the image of one of
-the two parts exceeds `s / 2`: the weak-type bound controls the first, Chebyshev's inequality and
-the `L^{p₁}` bound the second. -/
+/-- The distributional estimate behind the interpolation theorem. Split {lean}`f` at the height
+{lean}`s` into the part where $`\|f\| > s` and the part where $`\|f\| \le s`. Where $`\|T f\| > s`,
+the image of one of the two parts exceeds $`s / 2`: the weak-type bound controls the first,
+Chebyshev's inequality and the $`L^{p_1}` bound the second. -/
 private theorem meas_lt_enorm_le_add_setLIntegral (T : Lp E p₁ μ →L[𝕜] Lp F p₁ ν)
     (hp₀ : 0 < p₀) (hp₀' : p₀ ≠ ∞) (hp₁ : p₁ ≠ ∞) {A : ℝ≥0∞}
     (hweak : ∀ (g : Lp E p₁ μ) (s : ℝ≥0∞),
@@ -390,17 +396,18 @@ private theorem meas_lt_enorm_le_add_setLIntegral (T : Lp E p₁ μ →L[𝕜] L
         rw [← hSc]
         ring
 
-/-- **Marcinkiewicz interpolation for a bounded linear operator on `L^{p₁}`.** Let `T` be a
-bounded linear operator on `L^{p₁}`, `1 ≤ p₁ < ∞`, that is also of weak type `(p₀, p₀)` with
-constant `A` on `L^{p₁}`, `0 < p₀ < p₁`: for every `g ∈ L^{p₁}` and every height `s`,
+/-- *Marcinkiewicz interpolation for a bounded linear operator on $`L^{p_1}`.* Let {lean}`T` be a
+bounded linear operator on $`L^{p_1}`, $`1 \le p_1 < \infty`, that is also of weak type
+$`(p_0, p_0)` with constant {lean}`A` on $`L^{p_1}`, $`0 < p_0 < p_1`: for every $`g \in L^{p_1}`
+and every height $`s`,
 
-`s ^ p₀ · ν {‖T g‖ > s} ≤ A ∫ ‖g‖ ^ p₀`.
+$`s^{p_0} \cdot \nu\{\|T g\| > s\} \le A \int \|g\|^{p_0}`.
 
-Then for every `p₀ < p < p₁` and every `f ∈ L^{p₁}`,
+Then for every $`p_0 < p < p_1` and every $`f \in L^{p_1}`,
 
-`‖T f‖_p ≤ (p / (p - p₀) · 2 ^ p₀ A + p / (p₁ - p) · 2 ^ p₁ ‖T‖ ^ p₁) ^ (1 / p) ‖f‖_p`.
+$`\|T f\|_p \le \left(\frac{p}{p - p_0} \cdot 2^{p_0} A + \frac{p}{p_1 - p} \cdot 2^{p_1} \|T\|^{p_1}\right)^{1/p} \|f\|_p`.
 
-The bound is vacuous unless `f` also lies in `L^p`. -/
+The bound is vacuous unless {lean}`f` also lies in $`L^p`. -/
 theorem eLpNorm_le_of_rpow_mul_meas_lt_le (T : Lp E p₁ μ →L[𝕜] Lp F p₁ ν) (hp₀ : 0 < p₀)
     (hlt₀ : p₀ < p) (hlt₁ : p < p₁) (hp₁ : p₁ ≠ ∞) {A : ℝ≥0∞}
     (hweak : ∀ (g : Lp E p₁ μ) (s : ℝ≥0∞),

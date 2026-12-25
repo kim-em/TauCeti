@@ -10,34 +10,41 @@ public import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.MetricSpace.ThickenedIndicator
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper density bounds in weak limits of finite measures
 
-Let finite measures `μ i` converge weakly to `ν`. Suppose that, at a point `x`, the measure
-`μ i` of each closed ball centred at `x` with radius `ρ ∈ [h i, ρ₀]` is at most `c ρ ^ d`, where
-the smallest admissible radius `h i` tends to zero. Then the limit measure satisfies the same
-bound at every radius `ρ ∈ [0, ρ₀)`
-(`MeasureTheory.FiniteMeasure.measure_closedBall_le_of_tendsto`).
-Indeed, for `ρ < ρ' ≤ ρ₀` a bounded continuous function `φ` with `1` on `closedBall x ρ` and
-`0` outside `closedBall x ρ'` gives `ν (closedBall x ρ) ≤ ∫ φ dν = lim ∫ φ dμ i ≤ c ρ' ^ d`;
-finally `ρ' → ρ`. When `0 < d`, the bound at `ρ = 0` says that `ν` has no atom at `x`.
+Let finite measures $`\mu i` converge weakly to $`\nu`. Suppose that, at a point $`x`, the measure
+$`\mu i` of each closed ball centred at $`x` with radius $`\rho \in [h i, \rho_0]` is at most
+$`c \rho^d`, where the smallest admissible radius $`h(i)` tends to zero. Then the limit measure
+satisfies the same bound at every radius $`\rho \in [0, \rho_0)`
+({forward}`MeasureTheory.FiniteMeasure.measure_closedBall_le_of_tendsto`). Indeed, for
+$`\rho < \rho' \le \rho_0` a bounded continuous function $`\varphi` with $`1` on
+$`\operatorname{closedBall}(x, \rho)` and $`0` outside $`\operatorname{closedBall}(x, \rho')` gives
+$`\nu(\operatorname{closedBall}(x, \rho)) \le \int \varphi \, d\nu = \lim \int \varphi \, d\mu i \le c \rho'^d`;
+finally $`\rho' \to \rho`. When $`0 < d`, the bound at $`\rho = 0` says that $`\nu` has no atom at
+$`x`.
 
 Combined with the comparison of upper densities with Hausdorff measure
-(`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`), a uniform upper bound at every point of
-a set `A` bounds the limit measure of `A` by `c` times its `d`-dimensional Hausdorff measure:
-`ν A ≤ c μH[d] A` (`MeasureTheory.FiniteMeasure.measure_le_mul_hausdorffMeasure_of_tendsto`).
+({name}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`), a uniform upper bound at every
+point of a set $`A` bounds the limit measure of $`A` by $`c` times its $`d`-dimensional Hausdorff
+measure: $`\nu(A) \le c \, \mu_H[d](A)`
+({forward}`MeasureTheory.FiniteMeasure.measure_le_mul_hausdorffMeasure_of_tendsto`).
 
-This is the counterpart of `TauCeti.MeasureTheory.Measure.FiniteMeasure.LowerDensity`. A
-monotonicity estimate valid down to a vanishing scale, such as Taubes's quadratic upper bound for
-the defect energy of balls for large-parameter Seiberg–Witten solutions, thus yields an upper
-density bound for the limit measure, and together with the lower bound it makes the limit measure
-comparable with the Hausdorff measure of the limit set.
+This is the counterpart of
+{module -checked}`TauCeti.MeasureTheory.Measure.FiniteMeasure.LowerDensity`. A monotonicity estimate
+valid down to a vanishing scale, such as Taubes's quadratic upper bound for the defect energy of
+balls for large-parameter Seiberg–Witten solutions, thus yields an upper density bound for the limit
+measure, and together with the lower bound it makes the limit measure comparable with the Hausdorff
+measure of the limit set.
 
 ## References
 
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 6.9.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 6.9.
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -55,9 +62,9 @@ section PseudoMetricSpace
 variable [PseudoMetricSpace X] [OpensMeasurableSpace X] {μ : ι → FiniteMeasure X}
   {ν : FiniteMeasure X}
 
-/-- **Closed balls in a weak limit.** Let finite measures `μ i` converge weakly to `ν` along a
-nontrivial filter, and let `ρ < ρ'`. If eventually `μ i (closedBall x ρ') ≤ b`, then
-`ν (closedBall x ρ) ≤ b`. -/
+/-- *Closed balls in a weak limit.* Let finite measures $`\mu i` converge weakly to {lean}`ν` along
+a nontrivial filter, and let $`\rho < \rho'`. If eventually
+$`\mu(i, \operatorname{closedBall}(x, \rho')) \le b`, then {lean}`ν (closedBall x ρ) ≤ b`. -/
 theorem measure_closedBall_le_of_tendsto_of_lt [l.NeBot] (hμ : Tendsto μ l (𝓝 ν)) {x : X}
     {ρ ρ' : ℝ} (hρρ' : ρ < ρ') {b : ℝ≥0∞}
     (hb : ∀ᶠ i in l, (μ i : Measure X) (closedBall x ρ') ≤ b) :
@@ -82,10 +89,11 @@ theorem measure_closedBall_le_of_tendsto_of_lt [l.NeBot] (hμ : Tendsto μ l (�
         measure_le_lintegral_thickenedIndicator _ measurableSet_closedBall hδ
     _ ≤ b := le_of_tendsto hlim (hb.mono fun i hi ↦ (hφ _).trans hi)
 
-/-- **Upper density bounds pass to weak limits.** Let finite measures `μ i` converge weakly to
-`ν` along a nontrivial filter, and let `h i → 0`. If eventually
-`μ i (closedBall x ρ) ≤ c ρ ^ d` for every radius `h i ≤ ρ ≤ ρ₀`, then
-`ν (closedBall x ρ) ≤ c ρ ^ d` for every radius `0 ≤ ρ < ρ₀`. -/
+/-- *Upper density bounds pass to weak limits.* Let finite measures $`\mu i` converge weakly to
+{lean}`ν` along a nontrivial filter, and let $`h i \to 0`. If eventually
+$`\mu(i, \operatorname{closedBall}(x, \rho)) \le c(\rho)^d` for every radius
+$`h i \le \rho \le \rho_0`, then $`\nu(\operatorname{closedBall}(x, \rho)) \le c(\rho)^d` for every
+radius $`0 \le \rho < \rho_0`. -/
 theorem measure_closedBall_le_of_tendsto [l.NeBot] (hμ : Tendsto μ l (𝓝 ν))
     (hh : Tendsto h l (𝓝 0)) {x : X}
     (hdens : ∀ᶠ i in l, ∀ ρ, h i ≤ ρ → ρ ≤ ρ₀ →
@@ -107,10 +115,10 @@ end PseudoMetricSpace
 
 variable [MetricSpace X] [BorelSpace X] {μ : ι → FiniteMeasure X} {ν : FiniteMeasure X}
 
-/-- **Hausdorff measure bounds a limit measure.** Under the hypotheses of
-`MeasureTheory.FiniteMeasure.measure_closedBall_le_of_tendsto` at every point of a set `A`, with
-`c > 0` and `ρ₀ > 0`, the limit measure of `A` is at most `c` times its `d`-dimensional Hausdorff
-measure: `ν A ≤ c μH[d] A`. -/
+/-- *Hausdorff measure bounds a limit measure.* Under the hypotheses of
+{name}`MeasureTheory.FiniteMeasure.measure_closedBall_le_of_tendsto` at every point of a set
+{lean}`A`, with $`c > 0` and $`\rho_0 > 0`, the limit measure of {lean}`A` is at most {lean}`c`
+times its {lean}`d`-dimensional Hausdorff measure: $`\nu(A) \le c \, \mu_H[d](A)`. -/
 theorem measure_le_mul_hausdorffMeasure_of_tendsto [l.NeBot] (hμ : Tendsto μ l (𝓝 ν))
     (hh : Tendsto h l (𝓝 0)) (hc : 0 < c) (hρ₀ : 0 < ρ₀) {A : Set X}
     (hdens : ∀ x ∈ A, ∀ᶠ i in l, ∀ ρ, h i ≤ ρ → ρ ≤ ρ₀ →

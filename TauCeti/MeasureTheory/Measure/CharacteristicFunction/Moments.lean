@@ -13,41 +13,48 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even moments from the smoothness of a characteristic function
 
-Mathlib's `MeasureTheory.contDiff_charFun` says that a finite measure `μ` on `ℝ` with a moment of
-order `n` has a characteristic function of class `C^n`. This file proves the converse for even
-orders: if `charFun μ` is `C^(2k)` near `0`, then `μ` has a moment of order `2k`.
+Mathlib's {name}`MeasureTheory.contDiff_charFun` says that a finite measure $`\mu` on $`\mathbb{R}`
+with a moment of order $`n` has a characteristic function of class $`C^n`. This file proves the
+converse for even orders: if $`\operatorname{charFun}(\mu)` is $`C^{2k}` near $`0`, then $`\mu` has
+a moment of order $`2k`.
 
-The second moment is controlled by the real part of the characteristic function: for `h ≠ 0`,
-`2 (μ(ℝ) - Re (charFun μ h)) / h² = ∫ x² sinc (h x / 2)² dμ`, and the integrand tends to `x²` as
-`h → 0`. Fatou's lemma bounds `∫ x² dμ` by the `liminf` of the left side as `h → 0` with `h ≠ 0`
-(`TauCeti.lintegral_ofReal_sq_le_liminf_charFun`). Hence `μ` has a second moment exactly when
-`μ(ℝ) - Re (charFun μ t) = O(t²)` as `t → 0` (`TauCeti.memLp_two_iff_isBigO_sub_re_charFun`). If
-`charFun μ` is `C²` at `0`, this holds: the real part of `charFun μ` is maximal at `0`, so its
-first derivative vanishes there, and Taylor's theorem gives the bound.
+The second moment is controlled by the real part of the characteristic function: for $`h \ne 0`,
+$`2(\mu(\mathbb{R}) - \operatorname{Re}(\operatorname{charFun}(\mu, h))) / h^2 = \int x^2 \operatorname{sinc}(h x / 2)^2 \, d\mu`,
+and the integrand tends to $`x^2` as $`h \to 0`. Fatou's lemma bounds $`\int x^2 \, d\mu` by the
+$`\liminf` of the left side as $`h \to 0` with $`h \ne 0`
+({forward}`TauCeti.lintegral_ofReal_sq_le_liminf_charFun`). Hence $`\mu` has a second moment exactly
+when $`\mu(\mathbb{R}) - \operatorname{Re}(\operatorname{charFun}(\mu, t)) = O(t^2)` as $`t \to 0`
+({forward}`TauCeti.memLp_two_iff_isBigO_sub_re_charFun`). If $`\operatorname{charFun}(\mu)` is
+$`C^2` at $`0`, this holds: the real part of $`\operatorname{charFun}(\mu)` is maximal at $`0`, so
+its first derivative vanishes there, and Taylor's theorem gives the bound.
 
-For higher orders, if `μ` has a moment of order `2k`, the finite measure `x ^ (2k) • μ` has the
-characteristic function `(-1) ^ k iteratedDeriv (2k) (charFun μ)`, the `2k`-th derivative of
-`charFun μ` up to sign (`MeasureTheory.iteratedDeriv_charFun`), which is `C²` at `0` when
-`charFun μ` is `C^(2k+2)` there. Its second moment is the moment of order `2k + 2` of `μ`, and
-induction on `k` gives `ContDiffAt.memLp_id_of_charFun`.
+For higher orders, if $`\mu` has a moment of order $`2k`, the finite measure $`x^{2k} \cdot \mu` has
+the characteristic function $`(-1)^k \operatorname{iteratedDeriv}(2k, \operatorname{charFun}(\mu))`,
+the $`2k`-th derivative of $`\operatorname{charFun}(\mu)` up to sign
+({name}`MeasureTheory.iteratedDeriv_charFun`), which is $`C^2` at $`0` when
+$`\operatorname{charFun}(\mu)` is $`C^{2k+2}` there. Its second moment is the moment of order
+$`2k + 2` of $`\mu`, and induction on $`k` gives {forward}`ContDiffAt.memLp_id_of_charFun`.
 
 ## Main statements
 
-* `TauCeti.lintegral_ofReal_sq_le_liminf_charFun`: Fatou's bound for the second moment.
-* `TauCeti.memLp_two_iff_isBigO_sub_re_charFun`: `μ` has a second moment if and only if
-  `μ(ℝ) - Re (charFun μ t) = O(t²)` as `t → 0`.
-* `ContDiffAt.memLp_id_of_charFun`: if `charFun μ` is `C^(2k)` at `0`, then `μ` has a
-  moment of order `2k`.
+* {forward}`TauCeti.lintegral_ofReal_sq_le_liminf_charFun`: Fatou's bound for the second moment.
+* {forward}`TauCeti.memLp_two_iff_isBigO_sub_re_charFun`: $`\mu` has a second moment if and only if
+  $`\mu(\mathbb{R}) - \operatorname{Re}(\operatorname{charFun}(\mu, t)) = O(t^2)` as $`t \to 0`.
+* {forward}`ContDiffAt.memLp_id_of_charFun`: if $`\operatorname{charFun}(\mu)` is $`C^{2k}` at $`0`,
+  then $`\mu` has a moment of order $`2k`.
 
 ## References
 
-* W. Bryc, *The Normal Distribution: Characterizations with Applications*, Lecture Notes in
+* W. Bryc, _The Normal Distribution: Characterizations with Applications_, Lecture Notes in
   Statistics 100, Springer, 1995; revised online version of 29 October 2008 from the author's
-  page (homepages.uc.edu/~brycwz), Thm 1.5.1(iii), p. 12, which assumes `2k` derivatives at `0`.
+  page (homepages.uc.edu/~brycwz), Thm 1.5.1(iii), p. 12, which assumes $`2k` derivatives at $`0`.
 -/
 
 public section
@@ -59,8 +66,10 @@ namespace TauCeti
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ]
 
-/-- **Fatou's bound for the second moment.** For a finite measure `μ` on `ℝ`, the second moment
-of `μ` is at most the `liminf` of `2 (μ(ℝ) - Re (charFun μ t)) / t²` as `t → 0` with `t ≠ 0`. -/
+/-- *Fatou's bound for the second moment.* For a finite measure {lean}`μ` on $`\mathbb{R}`, the
+second moment of {lean}`μ` is at most the {name}`liminf` of
+$`2 (\mu(\mathbb{R}) - \operatorname{Re}(\operatorname{charFun}(\mu, t))) / t^2` as $`t \to 0` with
+$`t \ne 0`. -/
 theorem lintegral_ofReal_sq_le_liminf_charFun :
     ∫⁻ x, ENNReal.ofReal (x ^ 2) ∂μ ≤
       liminf (fun t ↦ ENNReal.ofReal (2 * (μ.real univ - (charFun μ t).re) / t ^ 2)) (𝓝[≠] 0) := by
@@ -89,8 +98,8 @@ theorem lintegral_ofReal_sq_le_liminf_charFun :
     _ = _ := liminf_congr hF
 
 omit [IsFiniteMeasure μ] in
-/-- If the characteristic function of a measure `μ` on `ℝ` is `C²` at `0`, then
-`μ(ℝ) - Re (charFun μ t) = O(t²)` as `t → 0`. -/
+/-- If the characteristic function of a measure {lean}`μ` on $`\mathbb{R}` is $`C^2` at $`0`, then
+$`\mu(\mathbb{R}) - \operatorname{Re}(\operatorname{charFun}(\mu, t)) = O(t^2)` as $`t \to 0`. -/
 private theorem _root_.ContDiffAt.isBigO_sub_re_charFun (h : ContDiffAt ℝ 2 (charFun μ) 0) :
     (fun t ↦ μ.real univ - (charFun μ t).re) =O[𝓝 0] fun t ↦ t ^ 2 := by
   let g : ℝ → ℝ := fun t ↦ (charFun μ t).re
@@ -108,8 +117,8 @@ private theorem _root_.ContDiffAt.isBigO_sub_re_charFun (h : ContDiffAt ℝ 2 (c
   refine hO.neg_left.congr_left fun t ↦ ?_
   rw [hg0, neg_sub]
 
-/-- A finite measure `μ` on `ℝ` has a second moment if and only if
-`μ(ℝ) - Re (charFun μ t) = O(t²)` as `t → 0`. -/
+/-- A finite measure {lean}`μ` on $`\mathbb{R}` has a second moment if and only if
+$`\mu(\mathbb{R}) - \operatorname{Re}(\operatorname{charFun}(\mu, t)) = O(t^2)` as $`t \to 0`. -/
 theorem memLp_two_iff_isBigO_sub_re_charFun :
     MemLp id 2 μ ↔ (fun t ↦ μ.real univ - (charFun μ t).re) =O[𝓝 0] fun t ↦ t ^ 2 := by
   refine ⟨fun h ↦ (contDiff_charFun (n := 2) (by simpa using h)).contDiffAt.isBigO_sub_re_charFun,
@@ -126,9 +135,9 @@ theorem memLp_two_iff_isBigO_sub_re_charFun :
   exact aemeasurable_id.memLp_two_iff_lintegral_ofReal_sq_ne_top.2
     (hle.trans_lt ENNReal.ofReal_lt_top).ne
 
-/-- **Even moments from the smoothness of the characteristic function.** If the characteristic
-function of a finite measure `μ` on `ℝ` is `C^(2k)` at `0`, then `μ` has a moment of order
-`2k`. -/
+/-- *Even moments from the smoothness of the characteristic function.* If the characteristic
+function of a finite measure {lean}`μ` on $`\mathbb{R}` is $`C^{2k}` at $`0`, then {lean}`μ` has a
+moment of order $`2k`. -/
 theorem _root_.ContDiffAt.memLp_id_of_charFun {k : ℕ}
     (h : ContDiffAt ℝ (2 * k : ℕ) (charFun μ) 0) :
     MemLp id (2 * k : ℕ) μ := by

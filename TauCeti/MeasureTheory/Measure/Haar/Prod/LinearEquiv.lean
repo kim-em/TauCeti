@@ -8,16 +8,20 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Shear
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive Haar measure under shears and reflections of a product
 
-On a product `E × F` of finite-dimensional real normed spaces, every additive Haar measure is
-invariant under the shear `(x, y) ↦ (x + f y, y)` along a continuous linear map `f : F →L[ℝ] E`
-(`MeasureTheory.Measure.addHaar_image_shearEquiv`) and under the reflection `(x, y) ↦ (x, -y)` of
-the second factor (`MeasureTheory.Measure.addHaar_image_prodMap_id_neg`). Both are continuous
-linear automorphisms of determinant `±1`, so they preserve the measure of every set, measurable
-or not (`MeasureTheory.Measure.addHaar_image_continuousLinearEquiv`).
+On a product $`E \times F` of finite-dimensional real normed spaces, every additive Haar measure is
+invariant under the shear $`(x, y) \mapsto (x + f y, y)` along a continuous linear map $`f` from
+$`F` to $`E` (over $`\mathbb{R}`) ({forward}`MeasureTheory.Measure.addHaar_image_shearEquiv`) and
+under the reflection $`(x, y) \mapsto (x, -y)` of the second factor
+({forward}`MeasureTheory.Measure.addHaar_image_prodMap_id_neg`). Both are continuous linear
+automorphisms of determinant $`\pm1`, so they preserve the measure of every set, measurable or not
+({name}`MeasureTheory.Measure.addHaar_image_continuousLinearEquiv`).
 -/
 
 public section
@@ -31,14 +35,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
   (μ : Measure (E × F)) [μ.IsAddHaarMeasure]
 
-/-- The shear `(x, y) ↦ (x + f y, y)` of `E × F` preserves the measure of every set. -/
+/-- The shear $`(x, y) \mapsto (x + f y, y)` of $`E \times F` preserves the measure of every set. -/
 theorem addHaar_image_shearEquiv (f : F →L[ℝ] E) (X : Set (E × F)) :
     μ (f.shearEquiv '' X) = μ X := by
   rw [addHaar_image_continuousLinearEquiv, ContinuousLinearMap.det_shearEquiv, abs_one,
     ENNReal.ofReal_one, one_mul]
 
-/-- The reflection `(x, y) ↦ (x, -y)` of the second factor of `E × F` preserves the measure of
-every set. -/
+/-- The reflection $`(x, y) \mapsto (x, -y)` of the second factor of $`E \times F` preserves the
+measure of every set. -/
 theorem addHaar_image_prodMap_id_neg (X : Set (E × F)) :
     μ (Prod.map id Neg.neg '' X) = μ X := by
   let R : (E × F) ≃L[ℝ] (E × F) :=

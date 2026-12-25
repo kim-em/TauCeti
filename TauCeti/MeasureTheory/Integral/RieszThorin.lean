@@ -15,90 +15,99 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.PowSign
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz–Thorin interpolation theorem
 
-Let `X` and `Y` be complex normed spaces, and let `T` be a complex-linear operator from
-`X`-valued simple functions on `(α, μ)` to almost everywhere classes of `Y`-valued functions on
-`(β, ν)`, bounded from `L^{p₀}` to `L^{q₀}` with norm `M₀` and from `L^{p₁}` to `L^{q₁}` with
-norm `M₁`. For `0 < θ < 1` define the intermediate exponents by
+Let $`X` and $`Y` be complex normed spaces, and let $`T` be a complex-linear operator from
+$`X`-valued simple functions on $`(\alpha, \mu)` to almost everywhere classes of $`Y`-valued
+functions on $`(\beta, \nu)`, bounded from $`L^{p_0}` to $`L^{q_0}` with norm $`M_0` and from
+$`L^{p_1}` to $`L^{q_1}` with norm $`M_1`. For $`0 < \theta < 1` define the intermediate exponents
+by
 
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀ + θ / q₁`.
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`1 / q = (1 - \theta) / q_0 + \theta / q_1`.
 
-Then `‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p` for every simple `f`
-(`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`). The exponents are arbitrary in `(0, ∞]` on
-the source side (an exponent `0` makes the statement trivial) and in `[1, ∞]` on the target
-side, and the constant is the weighted geometric mean of the two endpoint norms. The scalars
-are complex: for real scalars the bound holds in general only up to a factor `2`. The target
-measure is σ-finite, an assumption only needed for an infinite target exponent `q`; for `q < ∞`
-the theorem holds on an arbitrary measure space
-(`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_ne_top`).
+Then $`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p` for every simple $`f`
+({forward}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`). The exponents are arbitrary in
+$`(0, \infty]` on the source side (an exponent $`0` makes the statement trivial) and in
+$`[1, \infty]` on the target side, and the constant is the weighted geometric mean of the two
+endpoint norms. The scalars are complex: for real scalars the bound holds in general only up to a
+factor $`2`. The target measure is σ-finite, an assumption only needed for an infinite target
+exponent $`q`; for $`q < \infty` the theorem holds on an arbitrary measure space
+({forward}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_ne_top`).
 
-Between the endpoints `(p, q) = (1, ∞)` and `(2, 2)`, the shape of the Hausdorff–Young
-inequalities, the intermediate exponents are conjugate, `θ = 2 / q`, and the bound reads
-`‖T f‖_q ≤ M₀ ^ (1 - 2 / q) M₁ ^ (2 / q) ‖f‖_p` for conjugate `p, q` with `2 ≤ q ≤ ∞`
-(`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`).
+Between the endpoints $`(p, q) = (1, \infty)` and $`(2, 2)`, the shape of the Hausdorff–Young
+inequalities, the intermediate exponents are conjugate, $`\theta = 2 / q`, and the bound reads
+$`\|T f\|_q \le M_0^{1 - 2 / q} M_1^{2 / q} \|f\|_p` for conjugate $`p, q` with
+$`2 \le q \le \infty` ({forward}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`).
 
 Compared with Marcinkiewicz interpolation, the theorem asks for strong-type bounds at both
 endpoints, but it loses nothing in the constant and lets the source and target exponents move
 independently. Its standard consequences, the Hausdorff–Young inequality and Young's convolution
-inequality, both use an endpoint `∞`, which is why the exponents are not restricted to be finite.
+inequality, both use an endpoint $`\infty`, which is why the exponents are not restricted to be
+finite.
 
 ## Operators between Bochner spaces
 
 The bound passes from simple functions to bounded operators between Bochner spaces that agree on
-common elements: see `ContinuousLinearMap.rieszThorin` in
-`TauCeti.MeasureTheory.Integral.RieszThorin.Bochner`.
+common elements: see
+{name (scope := "TauCeti.MeasureTheory.Integral.RieszThorin.Bochner")}`ContinuousLinearMap.rieszThorin`
+in {module -checked}`TauCeti.MeasureTheory.Integral.RieszThorin.Bochner`.
 
-## Operators on `L²`
+## Operators on $`L^2`
 
-A bounded operator `T` on `L²` with `‖T‖ ≤ M₁` that also satisfies `‖T f‖_∞ ≤ M₀ ‖f‖₁` for
-integrable `f ∈ L²`, such as a unitary group with a dispersive estimate, satisfies
-`‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p`
-for conjugate exponents `p, q` with `2 ≤ q ≤ ∞`, `θ = 2 / q`, and every `f ∈ L²`
-(`ContinuousLinearMap.eLpNorm_apply_le_rpow_mul_rpow_mul_eLpNorm`). On simple functions this is
-`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`, applied to a linear extension of `T`
-from the simple functions in `L²` to all simple functions; it passes to `L²` by approximating
-`f` in `L²` with simple functions whose `Lᵖ` norms converge to `‖f‖_p` and applying Fatou's
-lemma.
+A bounded operator $`T` on $`L^2` with $`\|T\| \le M_1` that also satisfies
+$`\|T f\|_\infty \le M_0 \|f\|_1` for integrable $`f \in L^2`, such as a unitary group with a
+dispersive estimate, satisfies $`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p` for conjugate
+exponents $`p, q` with $`2 \le q \le \infty`, $`\theta = 2 / q`, and every $`f \in L^2`
+({forward}`ContinuousLinearMap.eLpNorm_apply_le_rpow_mul_rpow_mul_eLpNorm`). On simple functions
+this is {forward}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`, applied to a linear
+extension of $`T` from the simple functions in $`L^2` to all simple functions; it passes to $`L^2`
+by approximating $`f` in $`L^2` with simple functions whose $`L^p` norms converge to $`\|f\|_p` and
+applying Fatou's lemma.
 
 ## The proof
 
 This is Thorin's complex method. By duality against simple functions
-(`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`), it suffices to bound
-`|∫ T f · g|` for simple `f` with `‖f‖_p ≤ 1` and simple `g` with `‖g‖_{q'} ≤ 1`, where `q'` is
-the conjugate exponent. Embed `f` and `g` in the analytic families
+({name}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`), it suffices to bound
+$`|\int T f \cdot g|` for simple $`f` with $`\|f\|_p \le 1` and simple $`g` with
+$`\|g\|_{q'} \le 1`, where $`q'` is the conjugate exponent. Embed $`f` and $`g` in the analytic
+families
 
-`f_z = sgn(f) |f| ^ {P(z)}`, `g_z = sgn(g) |g| ^ {Q(z)}`,
+$`f_z = \operatorname{sgn}(f) |f|^{P(z)}`, $`g_z = \operatorname{sgn}(g) |g|^{Q(z)}`,
 
-with affine exponents `P`, `Q` normalized so that `P(θ) = Q(θ) = 1`. Because `f` and `g` take
-finitely many values and `T` is linear, `Φ(z) = ∫ T f_z · g_z` is a finite sum of exponentials in
-`z`; it is entire and bounded on the strip `0 ≤ Re z ≤ 1`. On the line `Re z = 0` the functions
-`f_z` and `g_z` have norm at most one in `L^{p₀}` and `L^{q₀'}`, so `|Φ| ≤ M₀` there by Hölder's
-inequality, and likewise `|Φ| ≤ M₁` on `Re z = 1`. Hadamard's three-lines theorem
-(`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`) gives
-`|∫ T f · g| = |Φ(θ)| ≤ M₀ ^ (1 - θ) M₁ ^ θ`.
+with affine exponents $`P`, $`Q` normalized so that $`P(\theta) = Q(\theta) = 1`. Because $`f` and
+$`g` take finitely many values and $`T` is linear, $`\Phi(z) = \int T f_z \cdot g_z` is a finite sum
+of exponentials in $`z`; it is entire and bounded on the strip $`0 \le \operatorname{Re} z \le 1`.
+On the line $`\operatorname{Re} z = 0` the functions $`f_z` and $`g_z` have norm at most one in
+$`L^{p_0}` and $`L^{q_0'}`, so $`|\Phi| \le M_0` there by Hölder's inequality, and likewise
+$`|\Phi| \le M_1` on $`\operatorname{Re} z = 1`. Hadamard's three-lines theorem
+({name}`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`) gives
+$`|\int T f \cdot g| = |\Phi(\theta)| \le M_0^{1 - \theta} M_1^{\theta}`.
 
-The vector-valued theorem reduces to the scalar one for each fixed simple `f`. Multiplication by
-the direction `f / ‖f‖` is a linear map from scalar simple functions that does not increase
-pointwise norms and sends `‖f‖` to `f` (`MeasureTheory.SimpleFunc.exists_linearMap_norm_apply_le`).
-For `c < 1`, a strongly measurable field of functionals of norm at most one that reads `c ‖T f‖`
-almost everywhere turns `Y`-valued functions into scalar ones without increasing any `Lʳ` norm
-(`MeasureTheory.AEEqFun.exists_linearMap_eLpNorm_le`). Composing `T`
-with these two maps gives a scalar operator with the endpoint bounds of `T`, whose value at `‖f‖`
-has `L^q` norm at least `c ‖T f‖_q`.
+The vector-valued theorem reduces to the scalar one for each fixed simple $`f`. Multiplication by
+the direction $`f / \|f\|` is a linear map from scalar simple functions that does not increase
+pointwise norms and sends $`\|f\|` to $`f`
+({name}`MeasureTheory.SimpleFunc.exists_linearMap_norm_apply_le`). For $`c < 1`, a strongly
+measurable field of functionals of norm at most one that reads $`c \|T f\|` almost everywhere turns
+$`Y`-valued functions into scalar ones without increasing any $`L^r` norm
+({name}`MeasureTheory.AEEqFun.exists_linearMap_eLpNorm_le`). Composing $`T` with these two maps
+gives a scalar operator with the endpoint bounds of $`T`, whose value at $`\|f\|` has $`L^q` norm at
+least $`c \|T f\|_q`.
 
 ## References
 
-* M. Riesz, *Sur les maxima des formes bilinéaires et sur les fonctionnelles linéaires*,
+* M. Riesz, _Sur les maxima des formes bilinéaires et sur les fonctionnelles linéaires_,
   Acta Math. 49 (1927).
-* G. O. Thorin, *An extension of a convexity theorem due to M. Riesz*, Kungl. Fysiogr. Sällsk.
+* G. O. Thorin, _An extension of a convexity theorem due to M. Riesz_, Kungl. Fysiogr. Sällsk.
   i Lund Förh. 8 (1939).
-* L. Grafakos, *Classical Fourier Analysis*, Theorem 1.3.4.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter V,
+* L. Grafakos, _Classical Fourier Analysis_, Theorem 1.3.4.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter V,
   Theorem 1.3.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   §2.2.a, 2.2.1–2.2.2, for vector-valued operators.
 -/
 
@@ -114,9 +123,10 @@ variable {α β γ ι : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace
 
 namespace RieszThorin
 
-/-- The exponent of the analytic family, `1 + (z - θ) κ`. It equals `1` at `z = θ`; for the slope
-`κ` of `TauCeti.exists_slope_of_inv_eq`, its real part moves the interpolated exponent to the
-endpoint exponents on the lines `Re z = 0` and `Re z = 1`. -/
+/-- The exponent of the analytic family, $`1 + (z - \theta) \kappa`. It equals $`1` at
+$`z = \theta`; for the slope {lean}`κ` of {name}`TauCeti.exists_slope_of_inv_eq`, its real part
+moves the interpolated exponent to the endpoint exponents on the lines $`\operatorname{Re} z = 0`
+and $`\operatorname{Re} z = 1`. -/
 private noncomputable def expo (θ κ : ℝ) (z : ℂ) : ℂ := 1 + (z - θ) * (κ : ℂ)
 
 private theorem re_expo (θ κ : ℝ) (z : ℂ) : (expo θ κ z).re = 1 + (z.re - θ) * κ := by
@@ -134,15 +144,15 @@ private theorem abs_re_expo_le {θ κ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1) 
         rw [abs_one, abs_mul]; gcongr
     _ = _ := by ring
 
-/-- On the closed strip `0 ≤ Re z ≤ 1` the members of the analytic family are bounded uniformly
-in `z`. -/
+/-- On the closed strip $`0 \le \operatorname{Re} z \le 1` the members of the analytic family are
+bounded uniformly in {lean}`z`. -/
 private theorem norm_powSign_expo_le {θ κ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1) {z : ℂ}
     (hz : z.re ∈ Set.Icc (0 : ℝ) 1) (c : ℂ) :
     ‖powSign (expo θ κ z) c‖ ≤ Real.exp ((1 + |κ|) * |Real.log ‖c‖|) :=
   (norm_powSign_le_exp _ _).trans (Real.exp_le_exp.2
     (mul_le_mul_of_nonneg_right (abs_re_expo_le hθ hz) (abs_nonneg _)))
 
-/-- The indicator of the fibre `u ⁻¹' {c}` of a simple function. -/
+/-- The indicator of the fibre {lean}`u ⁻¹' {c}` of a simple function. -/
 private noncomputable def fiberInd (u : SimpleFunc γ ℂ) (c : ℂ) : SimpleFunc γ ℂ :=
   (SimpleFunc.const γ (1 : ℂ)).restrict (u ⁻¹' {c})
 
@@ -205,8 +215,8 @@ private theorem integral_map_powSign_eq_sum (T : SimpleFunc α ℂ →ₗ[ℂ] (
         rw [integral_finsetSum _ fun d hd => hterm c hc d hd]
         exact Finset.sum_congr rfl fun d _ => integral_const_mul _ _
 
-/-- A fibre indicator of a simple function is in `Lᵗ` as soon as some member `u_w` of the
-analytic family through `u` is. -/
+/-- A fibre indicator of a simple function is in $`L^t` as soon as some member $`u_w` of the
+analytic family through {lean}`u` is. -/
 private theorem memLp_fiberInd (u : SimpleFunc γ ℂ) {t : ℝ≥0∞} {w c : ℂ} (hc : c ≠ 0)
     (hu : MemLp (u.map (powSign w)) t ρ) : MemLp (fiberInd u c) t ρ := by
   have hne : powSign w c ≠ 0 := powSign_ne_zero w hc
@@ -218,8 +228,8 @@ private theorem memLp_fiberInd (u : SimpleFunc γ ℂ) {t : ℝ≥0∞} {w c : �
   · simp only [norm_zero]
     positivity
 
-/-- On the line `Re z = 0` the analytic family through `u` lies in the unit ball of `L^{s₀}`,
-for a slope `κ` as in `TauCeti.exists_slope_of_inv_eq`. -/
+/-- On the line $`\operatorname{Re} z = 0` the analytic family through {lean}`u` lies in the unit
+ball of $`L^{s_0}`, for a slope {lean}`κ` as in {name}`TauCeti.exists_slope_of_inv_eq`. -/
 private theorem eLpNorm_map_powSign_expo_le_one_of_re_eq_zero (u : SimpleFunc γ ℂ)
     {s₀ s₁ s : ℝ≥0∞} {θ κ : ℝ}
     (hκ : ∀ t ∈ Set.Icc (0 : ℝ) 1, 0 ≤ 1 + (t - θ) * κ ∧
@@ -232,8 +242,8 @@ private theorem eLpNorm_map_powSign_expo_le_one_of_re_eq_zero (u : SimpleFunc γ
   rw [re_expo, hz, hs]
   simp
 
-/-- On the line `Re z = 1` the analytic family through `u` lies in the unit ball of `L^{s₁}`,
-for a slope `κ` as in `TauCeti.exists_slope_of_inv_eq`. -/
+/-- On the line $`\operatorname{Re} z = 1` the analytic family through {lean}`u` lies in the unit
+ball of $`L^{s_1}`, for a slope {lean}`κ` as in {name}`TauCeti.exists_slope_of_inv_eq`. -/
 private theorem eLpNorm_map_powSign_expo_le_one_of_re_eq_one (u : SimpleFunc γ ℂ)
     {s₀ s₁ s : ℝ≥0∞} {θ κ : ℝ}
     (hκ : ∀ t ∈ Set.Icc (0 : ℝ) 1, 0 ≤ 1 + (t - θ) * κ ∧
@@ -249,9 +259,9 @@ private theorem eLpNorm_map_powSign_expo_le_one_of_re_eq_one (u : SimpleFunc γ 
 private theorem map_powSign_one (u : SimpleFunc γ ℂ) : u.map (powSign 1) = u :=
   SimpleFunc.ext fun x => powSign_one (u x)
 
-/-- One boundary line of the strip: if `T` is bounded from `L^{s}` to `L^{t}` with norm `M`, and
-`u`, `v` have norm at most one in `L^{s}` and in the dual exponent `L^{t'}`, the pairing
-`∫ T u · v` is at most `M`. -/
+/-- One boundary line of the strip: if {lean}`T` is bounded from $`L^s` to $`L^t` with norm
+{lean}`M`, and {lean}`u`, {lean}`v` have norm at most one in $`L^s` and in the dual exponent
+$`L^{t'}`, the pairing {lean}`∫ y, T u y * v y ∂ν` is at most {lean}`M`. -/
 private theorem norm_integral_mul_le_of_eLpNorm_le_one (T : SimpleFunc α ℂ →ₗ[ℂ] (β →ₘ[ν] ℂ))
     {s t t' : ℝ≥0∞} [t.HolderConjugate t'] {M : ℝ≥0}
     (hT : ∀ f, eLpNorm (T f) t ν ≤ M * eLpNorm f s μ) {u : SimpleFunc α ℂ}
@@ -265,8 +275,8 @@ private theorem norm_integral_mul_le_of_eLpNorm_le_one (T : SimpleFunc α ℂ �
       _ = M := by simp
   exact_mod_cast eNorm_le_coe.1 h
 
-/-- The pairing of the image of a fibre indicator of `f` with a fibre indicator of `g` is
-integrable, when `f` and `g` have norm at most one in the interpolation spaces. -/
+/-- The pairing of the image of a fibre indicator of {lean}`f` with a fibre indicator of {lean}`g`
+is integrable, when {lean}`f` and {lean}`g` have norm at most one in the interpolation spaces. -/
 private theorem integrable_mul_fiberInd (T : SimpleFunc α ℂ →ₗ[ℂ] (β →ₘ[ν] ℂ))
     {p₀ p₁ p q₀ q₀' q₁' q' : ℝ≥0∞} [q₀.HolderConjugate q₀'] (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0)
     {θ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1)
@@ -293,8 +303,9 @@ private theorem integrable_mul_fiberInd (T : SimpleFunc α ℂ →ₗ[ℂ] (β �
         ENNReal.one_lt_top
   exact hTχ.integrable_mul hχ'
 
-/-- **The three-lines estimate.** For simple `f`, `g` of norm at most one in `Lᵖ` and in the dual
-exponent `L^{q'}`, the pairing `∫ T f · g` is at most `M₀ ^ (1 - θ) M₁ ^ θ`. -/
+/-- *The three-lines estimate.* For simple {lean}`f`, {lean}`g` of norm at most one in $`L^p` and in
+the dual exponent $`L^{q'}`, the pairing {lean}`∫ y, T f y * g y ∂ν` is at most
+$`M_0^{1 - \theta} M_1^{\theta}`. -/
 private theorem norm_integral_mul_le_of_le_one (T : SimpleFunc α ℂ →ₗ[ℂ] (β →ₘ[ν] ℂ))
     {p₀ p₁ p q₀ q₁ q₀' q₁' q' : ℝ≥0∞} [hq₀ : q₀.HolderConjugate q₀']
     [hq₁ : q₁.HolderConjugate q₁'] (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0) {θ : ℝ}
@@ -413,16 +424,16 @@ private theorem enorm_integral_mul_le_mul (T : SimpleFunc α ℂ →ₗ[ℂ] (β
         congr
         rw [← NNReal.coe_rpow, ← NNReal.coe_rpow, ← NNReal.coe_mul, ENNReal.ofReal_coe_nnreal]
 
-/-- An endpoint bound whose right side vanishes forces `g = 0` almost everywhere, so every
-bound on any `eLpNorm` of `g` holds. -/
+/-- An endpoint bound whose right side vanishes forces $`g = 0` almost everywhere, so every
+bound on any {name}`eLpNorm` of {lean}`g` holds. -/
 private theorem eLpNorm_le_of_le_mul_eq_zero {g : β →ₘ[ν] ℂ} {f : SimpleFunc α ℂ}
     {r q p' : ℝ≥0∞} (hr : r ≠ 0) {M : ℝ≥0} (h : eLpNorm g r ν ≤ M * eLpNorm f p' μ)
     (h0 : (M : ℝ≥0∞) * eLpNorm f p' μ = 0) (C : ℝ≥0∞) : eLpNorm g q ν ≤ C := by
   rw [eLpNorm_congr_ae ((eLpNorm_eq_zero_iff hr).1 (nonpos_iff_eq_zero.1 (h.trans_eq h0)))]
   simp
 
-/-- The Riesz–Thorin bound, assuming `ν` σ-finite only when the target exponent `q` is infinite,
-which is where the duality against simple functions needs it. -/
+/-- The Riesz–Thorin bound, assuming {lean}`ν` σ-finite only when the target exponent {lean}`q` is
+infinite, which is where the duality against simple functions needs it. -/
 private theorem eLpNorm_le_of_ne_top_or_sigmaFinite
     {T : SimpleFunc α ℂ →ₗ[ℂ] (β →ₘ[ν] ℂ)} {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} (hq₀ : 1 ≤ q₀)
     (hq₁ : 1 ≤ q₁) {θ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1)
@@ -491,20 +502,20 @@ private theorem eLpNorm_le_of_ne_top_or_sigmaFinite
 
 /-! ### Vector-valued operators
 
-The vector-valued theorem reduces to the scalar one for each fixed simple `f`. On the source side,
-multiplication by the direction `f / ‖f‖` is a linear map from scalar simple functions that does not
-increase pointwise norms and sends `‖f‖` to `f`. On the target side, pairing with a measurable field
-of functionals of norm at most one that almost norms `T f` is a linear contraction to scalar
-functions. Composing `T` with these two maps gives a scalar operator with the same endpoint
-bounds. -/
+The vector-valued theorem reduces to the scalar one for each fixed simple $`f`. On the source side,
+multiplication by the direction $`f / \|f\|` is a linear map from scalar simple functions that does
+not increase pointwise norms and sends $`\|f\|` to $`f`. On the target side, pairing with a
+measurable field of functionals of norm at most one that almost norms $`T f` is a linear contraction
+to scalar functions. Composing $`T` with these two maps gives a scalar operator with the same
+endpoint bounds. -/
 
 section Vector
 
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [NormedAddCommGroup Y]
   [NormedSpace ℂ Y]
 
-/-- The Riesz–Thorin bound for vector-valued operators, assuming `ν` σ-finite only when the target
-exponent `q` is infinite. -/
+/-- The Riesz–Thorin bound for vector-valued operators, assuming {lean}`ν` σ-finite only when the
+target exponent {lean}`q` is infinite. -/
 private theorem eLpNorm_le_of_ne_top_or_sigmaFinite_of_normedSpace
     {T : SimpleFunc α X →ₗ[ℂ] (β →ₘ[ν] Y)} {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} (hq₀ : 1 ≤ q₀)
     (hq₁ : 1 ≤ q₁) {θ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1)
@@ -547,17 +558,18 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [NormedAddComm
   [NormedSpace ℂ Y]
 
 open RieszThorin in
-/-- **The Riesz–Thorin interpolation theorem.** Let `T` be a complex-linear map from `X`-valued
-simple functions on `(α, μ)` to almost-everywhere classes of `Y`-valued functions on a σ-finite
-`(β, ν)`, for complex normed spaces `X` and `Y`, with
-`‖T f‖_{q₀} ≤ M₀ ‖f‖_{p₀}` and `‖T f‖_{q₁} ≤ M₁ ‖f‖_{p₁}` for all simple `f`, where
-`p₀, p₁ ∈ [0, ∞]` and `1 ≤ q₀, q₁ ≤ ∞`. For `0 < θ < 1` and the intermediate exponents
-`1 / p = (1 - θ) / p₀ + θ / p₁`, `1 / q = (1 - θ) / q₀ + θ / q₁`,
+/-- *The Riesz–Thorin interpolation theorem.* Let {lean}`T` be a complex-linear map from
+{lean}`X`-valued simple functions on $`(\alpha, \mu)` to almost-everywhere classes of
+{lean}`Y`-valued functions on a σ-finite $`(\beta, \nu)`, for complex normed spaces {lean}`X` and
+{lean}`Y`, with $`\|T f\|_{q_0} \le M_0 \|f\|_{p_0}` and $`\|T f\|_{q_1} \le M_1 \|f\|_{p_1}` for
+all simple {lean}`f`, where $`p_0, p_1 \in [0, \infty]` and $`1 \le q_0, q_1 \le \infty`. For
+$`0 < \theta < 1` and the intermediate exponents $`1 / p = (1 - \theta) / p_0 + \theta / p_1`,
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`,
 
-`‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p`
+$`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p`
 
-for every simple `f`. σ-finiteness of `ν` is only used when `q = ∞`; for `q < ∞` see
-`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_ne_top`. -/
+for every simple {lean}`f`. σ-finiteness of {lean}`ν` is only used when $`q = \infty`; for
+$`q < \infty` see {forward}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_ne_top`. -/
 theorem eLpNorm_le_rpow_mul_rpow_mul_eLpNorm [SigmaFinite ν]
     {T : SimpleFunc α X →ₗ[ℂ] (β →ₘ[ν] Y)} {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} (hq₀ : 1 ≤ q₀)
     (hq₁ : 1 ≤ q₁) {θ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1)
@@ -569,10 +581,11 @@ theorem eLpNorm_le_rpow_mul_rpow_mul_eLpNorm [SigmaFinite ν]
   eLpNorm_le_of_ne_top_or_sigmaFinite_of_normedSpace hq₀ hq₁ hθ hp hq (Or.inr ‹_›) h₀ h₁ f
 
 open RieszThorin in
-/-- **The Riesz–Thorin interpolation theorem** for a finite target exponent, on an arbitrary
-measure space `(β, ν)`: under the hypotheses of `TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`,
-if the intermediate exponent `q` is finite then `‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p` for every
-simple `f`, without assuming `ν` σ-finite. -/
+/-- *The Riesz–Thorin interpolation theorem* for a finite target exponent, on an arbitrary measure
+space $`(\beta, \nu)`: under the hypotheses of {name}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm`,
+if the intermediate exponent {lean}`q` is finite then
+$`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p` for every simple {lean}`f`, without assuming
+{lean}`ν` σ-finite. -/
 theorem eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_ne_top
     {T : SimpleFunc α X →ₗ[ℂ] (β →ₘ[ν] Y)} {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} (hq₀ : 1 ≤ q₀)
     (hq₁ : 1 ≤ q₁) {θ : ℝ} (hθ : θ ∈ Set.Ioo (0 : ℝ) 1)
@@ -583,15 +596,15 @@ theorem eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_ne_top
     eLpNorm (T f) q ν ≤ ↑(M₀ ^ (1 - θ) * M₁ ^ θ) * eLpNorm f p μ :=
   eLpNorm_le_of_ne_top_or_sigmaFinite_of_normedSpace hq₀ hq₁ hθ hp hq (Or.inl hqtop) h₀ h₁ f
 
-/-- **Interpolation between the `L¹ → L^∞` and `L² → L²` bounds** for a linear map on simple
-functions with values in complex normed spaces. Let `T` satisfy `‖T f‖_∞ ≤ M₀ ‖f‖₁` and
-`‖T f‖₂ ≤ M₁ ‖f‖₂` for every simple `f`. For conjugate exponents `p` and `q` with `2 ≤ q ≤ ∞`,
-and `θ = 2 / q`,
+/-- *Interpolation between the $`L^1 \to L^{\infty}` and $`L^2 \to L^2` bounds* for a linear map on
+simple functions with values in complex normed spaces. Let {lean}`T` satisfy
+$`\|T f\|_\infty \le M_0 \|f\|_1` and $`\|T f\|_2 \le M_1 \|f\|_2` for every simple {lean}`f`. For
+conjugate exponents {lean}`p` and {lean}`q` with $`2 \le q \le \infty`, and $`\theta = 2 / q`,
 
-`‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p`
+$`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p`
 
-for every simple `f`. This is the Riesz–Thorin theorem between the endpoints `(p, q) = (1, ∞)`
-and `(2, 2)`, the shape of the Hausdorff–Young inequalities. -/
+for every simple {lean}`f`. This is the Riesz–Thorin theorem between the endpoints
+$`(p, q) = (1, \infty)` and $`(2, 2)`, the shape of the Hausdorff–Young inequalities. -/
 theorem eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le {T : SimpleFunc α X →ₗ[ℂ] (β →ₘ[ν] Y)}
     {M₀ M₁ : ℝ≥0} (h₀ : ∀ f, eLpNorm (T f) ∞ ν ≤ M₀ * eLpNorm f 1 μ)
     (h₁ : ∀ f, eLpNorm (T f) 2 ν ≤ M₁ * eLpNorm f 2 μ) {p q : ℝ≥0∞} [p.HolderConjugate q]
@@ -632,7 +645,7 @@ theorem eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le {T : SimpleFunc α X →�
 
 end TauCeti
 
-/-! ### Operators on `L²` bounded from `L¹` to `L^∞` -/
+/-! ### Operators on $`L^2` bounded from $`L^1` to $`L^{\infty}` -/
 
 namespace ContinuousLinearMap
 
@@ -641,8 +654,8 @@ open TauCeti
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : Measure α}
   {ν : Measure β}
 
-/-- The restriction of `T` to the simple functions in `L²` extends to a linear map on all simple
-functions, as the Riesz–Thorin theorem requires. -/
+/-- The restriction of {lean}`T` to the simple functions in $`L^2` extends to a linear map on all
+simple functions, as the Riesz–Thorin theorem requires. -/
 private theorem exists_linearMap_eq_toLp (T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 ν) :
     ∃ U : SimpleFunc α ℂ →ₗ[ℂ] (β →ₘ[ν] ℂ),
       ∀ (s : SimpleFunc α ℂ) (hs : MemLp s 2 μ), U s = T (hs.toLp s) := by
@@ -668,7 +681,7 @@ private theorem exists_linearMap_eq_toLp (T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 ν)
   obtain ⟨U, hU⟩ := LinearMap.exists_extend T₀
   exact ⟨U, fun s hs ↦ LinearMap.congr_fun hU ⟨s, hs⟩⟩
 
-/-- The interpolated bound on simple functions in `L²`, by the Riesz–Thorin theorem. -/
+/-- The interpolated bound on simple functions in $`L^2`, by the Riesz–Thorin theorem. -/
 private theorem eLpNorm_apply_toLp_le (T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 ν) {M₀ M₁ : ℝ≥0}
     (h₀ : ∀ f : Lp ℂ 2 μ, Integrable f μ → eLpNorm (T f) ∞ ν ≤ M₀ * eLpNorm f 1 μ)
     (h₁ : ‖T‖ ≤ M₁) {p q : ℝ≥0∞} [p.HolderConjugate q] (hq : 2 ≤ q) (s : SimpleFunc α ℂ)
@@ -709,15 +722,16 @@ private theorem eLpNorm_apply_toLp_le (T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 ν) {M
         ENNReal.mul_top (by exact_mod_cast hM₁)]
       exact le_top
 
-/-- **Interpolation between the `L¹ → L^∞` and `L² → L²` bounds.** Let `T` be a bounded operator
-on `L²` with `‖T‖ ≤ M₁`, such that `‖T f‖_∞ ≤ M₀ ‖f‖₁` for every integrable `f ∈ L²`. For
-conjugate exponents `p` and `q` with `2 ≤ q ≤ ∞`, and `θ = 2 / q`,
+/-- *Interpolation between the $`L^1 \to L^{\infty}` and $`L^2 \to L^2` bounds.* Let {lean}`T` be a
+bounded operator on $`L^2` with $`\|T\| \le M_1`, such that $`\|T f\|_\infty \le M_0 \|f\|_1` for
+every integrable $`f \in L^2`. For conjugate exponents {lean}`p` and {lean}`q` with
+$`2 \le q \le \infty`, and $`\theta = 2 / q`,
 
-`‖T f‖_q ≤ M₀ ^ (1 - θ) M₁ ^ θ ‖f‖_p`
+$`\|T f\|_q \le M_0^{1 - \theta} M_1^{\theta} \|f\|_p`
 
-for every `f ∈ L²`; the bound is informative for `f ∈ Lᵖ`. This is the Riesz–Thorin theorem
-between the endpoints `(p, q) = (1, ∞)` and `(2, 2)`. It turns the dispersive estimate of a
-unitary group into its `Lᵖ → L^q` decay estimates. -/
+for every $`f \in L^2`; the bound is informative for $`f \in L^p`. This is the Riesz–Thorin theorem
+between the endpoints $`(p, q) = (1, \infty)` and $`(2, 2)`. It turns the dispersive estimate of a
+unitary group into its $`L^p \to L^q` decay estimates. -/
 theorem eLpNorm_apply_le_rpow_mul_rpow_mul_eLpNorm (T : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 ν)
     {M₀ M₁ : ℝ≥0}
     (h₀ : ∀ f : Lp ℂ 2 μ, Integrable f μ → eLpNorm (T f) ∞ ν ≤ M₀ * eLpNorm f 1 μ)

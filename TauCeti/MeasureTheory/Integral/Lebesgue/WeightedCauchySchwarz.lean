@@ -9,6 +9,8 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 
+set_option doc.verso true
+
 /-!
 # Weighted Cauchy–Schwarz with a change of variables
 
@@ -18,8 +20,11 @@ equivalence puts the second energy in the coordinates of the second cutoff, wher
 the reciprocal weight.
 
 The change-of-variables formulation follows the weighted estimate in
-`New.Filling.amplitudeMajorant_sq_le` of `grh/src/New/Spanning/RemainingTerms/SchurTest.lean` in
+the source's amplitude-majorant square estimate of
+[grh/src/New/Spanning/RemainingTerms/SchurTest.lean][SchurTest] in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[SchurTest]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SchurTest.lean
 -/
 
 public section
@@ -29,9 +34,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Weighted Cauchy–Schwarz for an overlap along a measure-preserving equivalence.
-All three integrals use the common density `d`. The second energy is over the reversed overlap,
-with both the density and the reciprocal weight transported by the inverse equivalence. -/
+/-- Weighted Cauchy–Schwarz for an overlap along a measure-preserving equivalence. All three
+integrals use the common density {lean}`d`. The second energy is over the reversed overlap, with
+both the density and the reciprocal weight transported by the inverse equivalence. -/
 theorem _root_.MeasureTheory.MeasurePreserving.setLIntegral_mul_comp_sq_le_weighted
     {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
     {e : α ≃ᵐ β} (he : MeasurePreserving e μ ν) {s : Set α} {t : Set β}

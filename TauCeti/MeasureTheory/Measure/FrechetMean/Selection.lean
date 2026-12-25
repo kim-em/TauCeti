@@ -10,49 +10,53 @@ public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.MeasurableSpace.Selection
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable choice of Fréchet barycenters of weighted points
 
-Fix finitely many weights `w j ≥ 0` summing to `1`. For a family `y : J → X` of points in a
-metric space, the `p`-Fréchet barycenters of the weighted law `∑ j, w j • δ_{y j}` are the
-minimizers of
+Fix finitely many weights $`w j \ge 0` summing to $`1`. For a family $`y : J \to X` of points in a
+metric space, the $`p`-Fréchet barycenters of the weighted law $`\sum_{j} w(j) \cdot \delta_{y(j)}`
+are the minimizers of
 
-`x ↦ ∑ j, w j * d(x, y j) ^ p`.
+$`x \mapsto \sum_{j} w(j) \, d(x, y(j))^p`.
 
-On a proper metric space and for `1 ≤ p < ∞`, such a barycenter exists for every family, and this
-file shows that it can be chosen Borel measurably in the family: there is a measurable
-*barycenter application* `T : (J → X) → X` with `T y` a barycenter of `∑ j, w j • δ_{y j}` for
-every `y`. The objective depends jointly continuously on the family and the candidate point, so
-this is an instance of the measurable selection of minimizers,
-`Continuous.exists_measurable_isMinOn`.
+On a proper metric space and for $`1 \le p < \infty`, such a barycenter exists for every family, and
+this file shows that it can be chosen Borel measurably in the family: there is a measurable
+_barycenter application_ $`T : (J \to X) \to X` with $`T(y)` a barycenter of
+$`\sum_{j} w(j) \cdot \delta_{y(j)}` for every $`y`. The objective depends jointly continuously on
+the family and the candidate point, so this is an instance of the measurable selection of
+minimizers, {name}`Continuous.exists_measurable_isMinOn`.
 
 A measurable barycenter application turns a multi-marginal transport plan of finitely many laws
 into a candidate barycenter law by pushforward. This is how Le Gouic and Loubes prove that a law
 on Wasserstein space with finitely many atoms has a Wasserstein barycenter. The multi-marginal
-cost of that argument is the least value `inf_x ∑ j, w j * d(x, y j) ^ p` of the power
-functional. For `1 ≤ p` its `p`-th root is `1`-Lipschitz in the family `y`, for the supremum
+cost of that argument is the least value $`\inf_x \sum_{j} w(j) \, d(x, y(j))^p` of the power
+functional. For $`1 \le p` its $`p`-th root is $`1`-Lipschitz in the family $`y`, for the supremum
 distance on families, by Minkowski's inequality for the weights; so the cost is continuous on any
 pseudo-extended-metric space.
 
 ## Main statements
 
-* `TauCeti.continuous_frechetPower_sum_smul_dirac` — the power functional of a weighted family of
-  points depends jointly continuously on the points and the center;
-* `TauCeti.IsFrechetBarycenter.sum_mul_edist_rpow_eq_iInf` and
-  `TauCeti.isFrechetBarycenter_sum_smul_dirac_iff` — a barycenter of a weighted family of points
-  attains the least value of the power functional, and in a pseudometric space every point
+* {forward}`TauCeti.continuous_frechetPower_sum_smul_dirac` — the power functional of a weighted
+  family of points depends jointly continuously on the points and the center;
+* {forward}`TauCeti.IsFrechetBarycenter.sum_mul_edist_rpow_eq_iInf` and
+  {forward}`TauCeti.isFrechetBarycenter_sum_smul_dirac_iff` — a barycenter of a weighted family of
+  points attains the least value of the power functional, and in a pseudometric space every point
   attaining it is a barycenter;
-* `TauCeti.frechetRadius_sum_smul_dirac_le_add` and
-  `TauCeti.continuous_iInf_frechetPower_sum_smul_dirac` — the Fréchet radius is `1`-Lipschitz in
-  the family of points, and the least value of the power functional is continuous in it;
-* `TauCeti.exists_measurable_isFrechetBarycenter_sum_smul_dirac` — on a proper metric space there
-  is a measurable map sending each finite family of points to a Fréchet barycenter of its weighted
-  law.
+* {forward}`TauCeti.frechetRadius_sum_smul_dirac_le_add` and
+  {forward}`TauCeti.continuous_iInf_frechetPower_sum_smul_dirac` — the Fréchet radius is
+  $`1`-Lipschitz in the family of points, and the least value of the power functional is continuous
+  in it;
+* {forward}`TauCeti.exists_measurable_isFrechetBarycenter_sum_smul_dirac` — on a proper metric space
+  there is a measurable map sending each finite family of points to a Fréchet barycenter of its
+  weighted law.
 
 ## References
 
-* T. Le Gouic and J.-M. Loubes, *Existence and consistency of Wasserstein barycenters*,
+* T. Le Gouic and J.-M. Loubes, _Existence and consistency of Wasserstein barycenters_,
   Probab. Theory Relat. Fields 168 (2017), 901--917, Lemma 7.
 -/
 
@@ -67,8 +71,8 @@ namespace TauCeti
 
 variable {X J : Type*} [Fintype J]
 
-/-- The `p`-Fréchet power functional of the weighted law `∑ j, w j • δ_{y j}` depends jointly
-continuously on the family of points `y` and the center `x`. -/
+/-- The {lean}`p`-Fréchet power functional of the weighted law $`\sum_{j} w(j) \cdot \delta_{y(j)}`
+depends jointly continuously on the family of points $`y` and the center $`x`. -/
 theorem continuous_frechetPower_sum_smul_dirac [PseudoEMetricSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (w : J → ℝ≥0) (p : ℝ≥0∞) :
     Continuous fun q : (J → X) × X ↦
@@ -83,9 +87,10 @@ section WeightedPoints
 variable [PseudoEMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {p : ℝ≥0∞}
   {w : J → ℝ≥0}
 
-/-- At a `p`-Fréchet barycenter `b` of the weighted law `∑ j, w j • δ_{x j}`, the weighted sum
-`∑ j, w j * d(b, x j) ^ p` is its least value over all centers. For `p = 0` and `p = ⊤` the
-exponent `p.toReal` is `0` and the sum is constant. -/
+/-- At a {lean}`p`-Fréchet barycenter {lean}`b` of the weighted law
+$`\sum_{j} w(j) \cdot \delta_{x(j)}`, the weighted sum $`\sum_{j} w(j) \, d(b, x(j))^p` is its least
+value over all centers. For $`p = 0` and $`p = \top` the exponent {lean}`p.toReal` is $`0` and the
+sum is constant. -/
 theorem IsFrechetBarycenter.sum_mul_edist_rpow_eq_iInf {x : J → X}
     {b : X} (hb : IsFrechetBarycenter p (∑ j, w j • Measure.dirac (x j)) b) :
     ∑ j, (w j : ℝ≥0∞) * edist b (x j) ^ p.toReal =
@@ -101,9 +106,9 @@ theorem IsFrechetBarycenter.sum_mul_edist_rpow_eq_iInf {x : J → X}
   simp only [frechetPower_sum_smul_dirac, ENNReal.smul_def, smul_eq_mul] at hb'
   exact le_antisymm (le_iInf hb') (iInf_le _ b)
 
-/-- For weights summing to `1` and `1 ≤ p`, moving the points of a weighted family changes the
-`p`-Fréchet radius of its weighted law at any center by at most the largest displacement
-`edist y y'`, by Minkowski's inequality for the weights. -/
+/-- For weights summing to $`1` and $`1 \le p`, moving the points of a weighted family changes the
+{lean}`p`-Fréchet radius of its weighted law at any center by at most the largest displacement
+{lean}`edist y y'`, by Minkowski's inequality for the weights. -/
 theorem frechetRadius_sum_smul_dirac_le_add (hp : 1 ≤ p) (hw : ∑ j, w j = 1) (y y' : J → X)
     (x : X) :
     frechetRadius p (∑ j, w j • Measure.dirac (y j)) x ≤
@@ -135,11 +140,11 @@ theorem frechetRadius_sum_smul_dirac_le_add (hp : 1 ≤ p) (hw : ∑ j, w j = 1)
         simpa using (edist_triangle x (y' j) (y j)).trans (add_le_add_right h _)
     _ ≤ _ := eLpNorm_add_le hp
 
-/-- For weights summing to `1` and `1 ≤ p`, the minimal value
-`inf_x ∑ j, w j * d(x, y j) ^ p` of the `p`-Fréchet power functional of the weighted law
-`∑ j, w j • δ_{y j}` depends continuously on the family of points `y`. Its `p`-th root is
-`1`-Lipschitz by `TauCeti.frechetRadius_sum_smul_dirac_le_add`. At `p = ⊤` the exponent
-`p.toReal` is `0` and the minimal value is constant. -/
+/-- For weights summing to $`1` and $`1 \le p`, the minimal value
+$`\inf_x \sum_{j} w(j) \, d(x, y(j))^p` of the {lean}`p`-Fréchet power functional of the weighted
+law $`\sum_{j} w(j) \cdot \delta_{y(j)}` depends continuously on the family of points $`y`. Its
+{lean}`p`-th root is $`1`-Lipschitz by {name}`TauCeti.frechetRadius_sum_smul_dirac_le_add`. At
+$`p = \top` the exponent {lean}`p.toReal` is $`0` and the minimal value is constant. -/
 theorem continuous_iInf_frechetPower_sum_smul_dirac (hp : 1 ≤ p) (hw : ∑ j, w j = 1) :
     Continuous fun y : J → X ↦ ⨅ x, frechetPower p (∑ j, w j • Measure.dirac (y j)) x := by
   rcases eq_or_ne p ⊤ with rfl | hp_top
@@ -167,8 +172,8 @@ section PseudoMetric
 
 variable [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- In a pseudometric space, the `p`-Fréchet radius of a weighted law of finitely many points is
-finite at every center, for every exponent `p`. -/
+/-- In a pseudometric space, the {lean}`p`-Fréchet radius of a weighted law of finitely many points
+is finite at every center, for every exponent {lean}`p`. -/
 theorem frechetRadius_sum_smul_dirac_ne_top {p : ℝ≥0∞}
     (w : J → ℝ≥0) (y : J → X) (x : X) :
     frechetRadius p (∑ j, w j • Measure.dirac (y j)) x ≠ ⊤ := by
@@ -198,9 +203,10 @@ theorem frechetRadius_sum_smul_dirac_ne_top {p : ℝ≥0∞}
   rw [smul_eq_mul]
   exact ENNReal.mul_ne_top hC (ENNReal.rpow_ne_top_of_nonneg (by positivity) hμ)
 
-/-- In a pseudometric space and for a finite exponent, a point is a `p`-Fréchet barycenter
-of the weighted law `∑ j, w j • δ_{y j}` exactly when it attains the least value
-`inf_z ∑ j, w j * d(z, y j) ^ p` of the power functional. At `p = 0` both sides always hold. -/
+/-- In a pseudometric space and for a finite exponent, a point is a {lean}`p`-Fréchet barycenter of
+the weighted law $`\sum_{j} w(j) \cdot \delta_{y(j)}` exactly when it attains the least value
+$`\inf_z \sum_{j} w(j) \, d(z, y(j))^p` of the power functional. At $`p = 0` both sides always hold.
+-/
 theorem isFrechetBarycenter_sum_smul_dirac_iff {p : ℝ≥0∞} (hp_top : p ≠ ⊤)
     {w : J → ℝ≥0} {y : J → X} {x : X} :
     IsFrechetBarycenter p (∑ j, w j • Measure.dirac (y j)) x ↔
@@ -224,9 +230,10 @@ end PseudoMetric
 
 variable [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **Measurable barycenter application** (Le Gouic–Loubes). On a proper metric space, for
-`1 ≤ p < ∞` and finitely many weights summing to `1`, a `p`-Fréchet barycenter of the weighted
-law `∑ j, w j • δ_{y j}` can be chosen measurably in the family of points `y`. -/
+/-- *Measurable barycenter application* (Le Gouic–Loubes). On a proper metric space, for
+$`1 \le p < \infty` and finitely many weights summing to $`1`, a {lean}`p`-Fréchet barycenter of the
+weighted law $`\sum_{j} w(j) \cdot \delta_{y(j)}` can be chosen measurably in the family of points
+$`y`. -/
 theorem exists_measurable_isFrechetBarycenter_sum_smul_dirac [ProperSpace X] {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hp_top : p ≠ ⊤) {w : J → ℝ≥0} (hw : ∑ j, w j = 1) :
     ∃ T : (J → X) → X, Measurable T ∧

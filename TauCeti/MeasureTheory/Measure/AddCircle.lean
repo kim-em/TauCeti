@@ -11,45 +11,51 @@ public import TauCeti.Topology.Algebra.InfiniteSum.Automorphize
 public import TauCeti.Topology.Instances.AddCircle.Flow
 
 import TauCeti.Algebra.Group.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities on the additive circle
 
-For a map of circles induced by a measurable lift, `AddCircle.map_volume_eq_of_lift` computes
-the pushforward of circle volume by applying the lift on any fundamental interval and projecting
-to the target circle.
+For a map of circles induced by a measurable lift, {forward}`AddCircle.map_volume_eq_of_lift`
+computes the pushforward of circle volume by applying the lift on any fundamental interval and
+projecting to the target circle.
 
-Reading an additive-circle point in the chart `[a, a + T)` sends circle volume to
-restricted Lebesgue measure. For a law with density relative to normalized Haar measure,
-the real chart density is the lifted density divided by the period `T`. Composing the covering
-map with the chart `[b, b + T)` shows that reduction modulo `T` into `[b, b + T)` sends Lebesgue
-measure on any interval `(a, a + T]` to Lebesgue measure on `[b, b + T)`
-(`TauCeti.measurePreserving_toIcoMod_restrict_Ioc`); for `T = 1` and `b = 0` this is the
-fractional part (`TauCeti.measurePreserving_fract_restrict_Ioc`). In particular rotation of the
-circle `ℝ / ℤ`, read in the chart `[0, 1)`, preserves Lebesgue measure on `[0, 1)`
-(`TauCeti.measurePreserving_fract_add_restrict_Ico`).
+Reading an additive-circle point in the chart $`[a, a + T)` sends circle volume to restricted
+Lebesgue measure. For a law with density relative to normalized Haar measure, the real chart density
+is the lifted density divided by the period $`T`. Composing the covering map with the chart
+$`[b, b + T)` shows that reduction modulo $`T` into $`[b, b + T)` sends Lebesgue measure on any
+interval $`(a, a + T]` to Lebesgue measure on $`[b, b + T)`
+({forward}`TauCeti.measurePreserving_toIcoMod_restrict_Ioc`); for $`T = 1` and $`b = 0` this is the
+fractional part ({forward}`TauCeti.measurePreserving_fract_restrict_Ioc`). In particular rotation of
+the circle $`\mathbb{R} / \mathbb{Z}`, read in the chart $`[0, 1)`, preserves Lebesgue measure on
+$`[0, 1)` ({forward}`TauCeti.measurePreserving_fract_add_restrict_Ico`).
 
-These identities allow cdfs and quantiles of circular laws to be computed in a fixed
-angle chart, with an explicit choice at the seam. Covering `ℝ` by translates of one chart also
-shows that a set of the circle is null exactly when its preimage in `ℝ` is null
-(`AddCircle.volume_preimage_coe_eq_zero_iff`).
+These identities allow cdfs and quantiles of circular laws to be computed in a fixed angle chart,
+with an explicit choice at the seam. Covering $`\mathbb{R}` by translates of one chart also shows
+that a set of the circle is null exactly when its preimage in $`\mathbb{R}` is null
+({forward}`AddCircle.volume_preimage_coe_eq_zero_iff`).
 
-In the other direction, reducing a real law with density `f` modulo `T` gives the circle law
-whose density relative to circle volume is the periodization
-`QuotientAddGroup.automorphize f`, which at a real point `x` is `∑ k : ℤ, f (x + k • T)`.
-This is how wrapped laws on the circle obtain their densities.
+In the other direction, reducing a real law with density $`f` modulo $`T` gives the circle law whose
+density relative to circle volume is the periodization {name}`QuotientAddGroup.automorphize` of
+$`f`, which at a real point $`x` is $`\sum_{k \in \mathbb{Z}} f(x + k \cdot T)`. This is how wrapped
+laws on the circle obtain their densities.
 
-Reading the circle in the symmetric chart `(-T/2, T/2]`, on which the distance to `0` is `|x|`,
-also bounds the integral of a radial function `h ↦ g ‖h‖` by twice the integral of `g` over the
-half line (`AddCircle.lintegral_comp_norm_le`).
+Reading the circle in the symmetric chart $`(-T/2, T/2]`, on which the distance to $`0` is $`|x|`,
+also bounds the integral of a radial function $`h \mapsto g \|h\|` by twice the integral of $`g`
+over the half line ({forward}`AddCircle.lintegral_comp_norm_le`).
 
-Mathlib's translation action of `ℝ` on `AddCircle T`, `t +ᵥ x = t + x` (`AddCircle.vadd_eq_add`),
-is jointly measurable and preserves every additively left-invariant measure, such as circle
-volume and the normalized Haar measure (`AddCircle.instVAddInvariantMeasureReal`). Likewise every
-time-`t` map of the translation flow `x ↦ x + [t]` preserves every additively right-invariant
-measure (`AddCircle.measurePreserving_translationFlow`). For the
-normalized Haar measure, the Fourier mode `fourier n` has integral `1` for `n = 0` and `0`
-otherwise (`AddCircle.integral_fourier_haarAddCircle`).
+Mathlib's translation action of $`\mathbb{R}` on
+{forward_lean (ns := AddCircle)}`AddCircle (T : ℝ)`,
+{forward_lean (ns := AddCircle)}`∀ (t : ℝ) (x : AddCircle (T : ℝ)), t +ᵥ x = t + x`
+({forward}`AddCircle.vadd_eq_add`), is jointly measurable and preserves every additively
+left-invariant measure, such as circle volume and the normalized Haar measure
+({forward}`AddCircle.instVAddInvariantMeasureReal`). Likewise every time-$`t` map of the translation
+flow $`x \mapsto x + [t]` preserves every additively right-invariant measure
+({forward}`AddCircle.measurePreserving_translationFlow`). For the normalized Haar measure, the
+Fourier mode {forward_lean}`fourier n` has integral $`1` for $`n = 0` and $`0` otherwise
+({forward}`AddCircle.integral_fourier_haarAddCircle`).
 -/
 
 public section
@@ -61,26 +67,27 @@ open scoped ENNReal
 
 namespace AddCircle
 
-/-- Mathlib's translation action of `ℝ` on `AddCircle T` adds the image of `t` in the circle. -/
+/-- Mathlib's translation action of $`\mathbb{R}` on {lean}`AddCircle T` adds the image of {lean}`t`
+in the circle. -/
 @[simp]
 protected theorem vadd_eq_add {T : ℝ} (t : ℝ) (x : AddCircle T) :
     t +ᵥ x = (t : AddCircle T) + x :=
   QuotientAddGroup.induction_on x fun y ↦ by
     rw [AddAction.Quotient.vadd_coe, vadd_eq_add, QuotientAddGroup.mk_add]
 
-/-- The translation action of `ℝ` on `AddCircle T` is jointly measurable. -/
+/-- The translation action of $`\mathbb{R}` on {lean}`AddCircle T` is jointly measurable. -/
 instance instMeasurableVAdd₂Real {T : ℝ} : MeasurableVAdd₂ ℝ (AddCircle T) :=
   ⟨continuous_vadd.measurable⟩
 
-/-- The translation action of `ℝ` on `AddCircle T` preserves every additively left-invariant
-measure. -/
+/-- The translation action of $`\mathbb{R}` on {lean}`AddCircle T` preserves every additively
+left-invariant measure. -/
 instance instVAddInvariantMeasureReal {T : ℝ} {μ : Measure (AddCircle T)}
     [μ.IsAddLeftInvariant] : VAddInvariantMeasure ℝ (AddCircle T) μ :=
   ⟨fun t s _ ↦ by
     simpa only [AddCircle.vadd_eq_add] using measure_preimage_add μ (t : AddCircle T) s⟩
 
-/-- Every time-`t` map of the translation flow of `AddCircle T` preserves every additively
-right-invariant measure, such as circle volume and the normalized Haar measure. -/
+/-- Every time-{lean}`t` map of the translation flow of {lean}`AddCircle T` preserves every
+additively right-invariant measure, such as circle volume and the normalized Haar measure. -/
 theorem measurePreserving_translationFlow {T : ℝ} (μ : Measure (AddCircle T))
     [μ.IsAddRightInvariant] (t : ℝ) : MeasurePreserving (translationFlow T t) μ μ := by
   rw [translationFlow_eq_add_right]
@@ -88,8 +95,8 @@ theorem measurePreserving_translationFlow {T : ℝ} (μ : Measure (AddCircle T))
 
 variable {T : ℝ} [hT : Fact (0 < T)]
 
-/-- Compute the pushforward of circle volume along a map with a measurable lift `F` by
-pushing Lebesgue measure on `(a, a + T]` along `F` and projecting to the target circle.
+/-- Compute the pushforward of circle volume along a map with a measurable lift {lean}`F` by
+pushing Lebesgue measure on $`(a, a + T]` along {lean}`F` and projecting to the target circle.
 The target period can be arbitrary. -/
 theorem map_volume_eq_of_lift {q : ℝ} {φ : AddCircle T → AddCircle q} {F : ℝ → ℝ}
     (hF : Measurable F) (hφ : ∀ x : ℝ, φ x = F x) (a : ℝ) :
@@ -101,14 +108,14 @@ theorem map_volume_eq_of_lift {q : ℝ} {φ : AddCircle T → AddCircle q} {F : 
   rw [← (AddCircle.measurePreserving_mk T a).map_eq, Measure.map_map hm AddCircle.measurable_mk',
     Measure.map_map AddCircle.measurable_mk' hF, he]
 
-/-- The integral of the Fourier mode `fourier n` for the normalized Haar measure is `1` for
-`n = 0` and `0` otherwise. -/
+/-- The integral of the Fourier mode {lean}`fourier n` for the normalized Haar measure is $`1` for
+$`n = 0` and $`0` otherwise. -/
 theorem integral_fourier_haarAddCircle (n : ℤ) :
     ∫ x, fourier n x ∂(haarAddCircle (T := T)) = if n = 0 then 1 else 0 := by
   simpa [fourierCoeff, fourier_zero, Pi.single_apply, eq_comm] using
     congrFun (fourierCoeff_fourier (T := T) n) 0
 
-/-- Reading a circle point in `[a, a + T)` sends circle volume to Lebesgue measure
+/-- Reading a circle point in $`[a, a + T)` sends circle volume to Lebesgue measure
 restricted to that interval. -/
 theorem map_coe_equivIco_volume (a : ℝ) :
     (volume : Measure (AddCircle T)).map (fun θ ↦ (equivIco T a θ : ℝ)) =
@@ -124,10 +131,10 @@ theorem map_coe_equivIco_volume (a : ℝ) :
   filter_upwards [ae_restrict_mem measurableSet_Ico] with x hx
   exact equivIco_coe_of_mem hx
 
-/-- **Reduction modulo `T` is measure preserving** from any half-open interval `(a, a + T]` of
-length `T`, with Lebesgue measure, onto `[b, b + T)`: it factors through the covering map
-`ℝ → AddCircle T`, which sends `(a, a + T]` to circle volume, followed by the chart
-`[b, b + T)`. -/
+/-- *Reduction modulo {lean}`T` is measure preserving* from any half-open interval $`(a, a + T]` of
+length {lean}`T`, with Lebesgue measure, onto $`[b, b + T)`: it factors through the covering map
+{lean}`ℝ → AddCircle T`, which sends $`(a, a + T]` to circle volume, followed by the chart
+$`[b, b + T)`. -/
 theorem _root_.TauCeti.measurePreserving_toIcoMod_restrict_Ioc (a b : ℝ) :
     MeasurePreserving (toIcoMod hT.out b) (volume.restrict (Ioc a (a + T)))
       (volume.restrict (Ico b (b + T))) := by
@@ -140,17 +147,18 @@ theorem _root_.TauCeti.measurePreserving_toIcoMod_restrict_Ioc (a b : ℝ) :
   rw [hmod, ← Measure.map_map hg AddCircle.measurable_mk',
     (AddCircle.measurePreserving_mk T a).map_eq, map_coe_equivIco_volume]
 
-/-- **The fractional part is measure preserving** from any half-open interval `(a, a + 1]` of
-length one, with Lebesgue measure, onto `[0, 1)`: the case `T = 1`, `b = 0` of
-`TauCeti.measurePreserving_toIcoMod_restrict_Ioc`. -/
+/-- *The fractional part is measure preserving* from any half-open interval $`(a, a + 1]` of
+length one, with Lebesgue measure, onto $`[0, 1)`: the case $`T = 1`, $`b = 0` of
+{name}`TauCeti.measurePreserving_toIcoMod_restrict_Ioc`. -/
 theorem _root_.TauCeti.measurePreserving_fract_restrict_Ioc (a : ℝ) :
     MeasurePreserving Int.fract (volume.restrict (Ioc a (a + 1))) (volume.restrict (Ico 0 1)) := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
   have h := TauCeti.measurePreserving_toIcoMod_restrict_Ioc (T := 1) a 0
   rwa [zero_add, funext (toIcoMod_zero_one (α := ℝ))] at h
 
-/-- **Rotation of `[0, 1)` is measure preserving**: rotation of the circle `ℝ / ℤ`, read in the
-chart `[0, 1)`, by any real `s`, `t ↦ fract (t + s)`, preserves Lebesgue measure on `[0, 1)`. -/
+/-- *Rotation of $`[0, 1)` is measure preserving*: rotation of the circle
+$`\mathbb{R} / \mathbb{Z}`, read in the chart $`[0, 1)`, by any real {lean}`s`,
+{lean}`fun t ↦ Int.fract (t + s)`, preserves Lebesgue measure on $`[0, 1)`. -/
 theorem _root_.TauCeti.measurePreserving_fract_add_restrict_Ico (s : ℝ) :
     MeasurePreserving (fun t ↦ Int.fract (t + s)) (volume.restrict (Ico (0 : ℝ) 1))
       (volume.restrict (Ico (0 : ℝ) 1)) := by
@@ -160,7 +168,7 @@ theorem _root_.TauCeti.measurePreserving_fract_add_restrict_Ico (s : ℝ) :
     ← Measure.restrict_congr_set Ico_ae_eq_Ioc] at h
   exact (TauCeti.measurePreserving_fract_restrict_Ioc s).comp h
 
-/-- A set of the additive circle is null exactly when its preimage in `ℝ` is null. -/
+/-- A set of the additive circle is null exactly when its preimage in $`\mathbb{R}` is null. -/
 theorem volume_preimage_coe_eq_zero_iff {s : Set (AddCircle T)} :
     volume (((↑) : ℝ → AddCircle T) ⁻¹' s) = 0 ↔ volume s = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -186,8 +194,8 @@ theorem volume_preimage_coe_eq_zero_iff {s : Set (AddCircle T)} :
     · rw [← Measure.restrict_apply' measurableSet_Ioc,
         (AddCircle.measurePreserving_mk T (k • T)).measure_preimage hs.nullMeasurableSet, ht]
 
-/-- The real density in `[a, a + T)` of a Haar-weighted circle law is its lifted Haar
-density divided by `T`. -/
+/-- The real density in $`[a, a + T)` of a Haar-weighted circle law is its lifted Haar
+density divided by {lean}`T`. -/
 theorem map_coe_equivIco_withDensity_haarAddCircle (a : ℝ) {f : AddCircle T → ℝ≥0∞} :
     (haarAddCircle.withDensity f).map (fun θ ↦ (equivIco T a θ : ℝ)) =
       (volume.restrict (Ico a (a + T))).withDensity
@@ -213,7 +221,7 @@ section Periodization
 
 variable {M : Type*} [TopologicalSpace M] [AddCommMonoid M]
 
-/-- The periodization of a function on `ℝ`, evaluated at a real point, is the sum of the
+/-- The periodization of a function on $`\mathbb{R}`, evaluated at a real point, is the sum of the
 function over the translates of that point by multiples of the period. -/
 theorem automorphize_coe (f : ℝ → M) (x : ℝ) :
     QuotientAddGroup.automorphize f (x : AddCircle T) = ∑' k : ℤ, f (x + k • T) := by
@@ -221,12 +229,12 @@ theorem automorphize_coe (f : ℝ → M) (x : ℝ) :
     (not_isOfFinAddOrder_of_isAddTorsionFree hT.out.ne')).tsum_eq]
   simp
 
-/-- Reducing a real law with density `f` modulo `T` gives the circle law whose density
-relative to circle volume is the periodization of `f`.
+/-- Reducing a real law with density {lean}`f` modulo {lean}`T` gives the circle law whose density
+relative to circle volume is the periodization of {lean}`f`.
 
-The proof is the unfolding argument of `QuotientAddGroup.integral_eq_integral_automorphize`,
-carried out for lower integrals of `ℝ≥0∞`-valued functions so that no integrability hypothesis
-is needed. -/
+The proof is the unfolding argument of {name}`QuotientAddGroup.integral_eq_integral_automorphize`,
+carried out for lower integrals of $`\mathbb{R}\ge0\infty`-valued functions so that no integrability
+hypothesis is needed. -/
 theorem map_coe_withDensity {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
     (volume.withDensity f).map ((↑) : ℝ → AddCircle T) =
       volume.withDensity (QuotientAddGroup.automorphize f) := by
@@ -251,7 +259,7 @@ theorem map_coe_withDensity {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
 end Periodization
 
 /-- A radial function on the circle integrates to at most twice its integral over the half line:
-`∫⁻ h, g ‖h‖ ≤ 2 ∫⁻ t in (0, ∞), g t`. -/
+{lean}`∫⁻ h : AddCircle T, g ‖h‖ ≤ 2 * ∫⁻ t in Ioi 0, g t`. -/
 theorem lintegral_comp_norm_le {g : ℝ → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ h : AddCircle T, g ‖h‖ ≤ 2 * ∫⁻ t in Ioi 0, g t := by
   have hT0 := hT.out

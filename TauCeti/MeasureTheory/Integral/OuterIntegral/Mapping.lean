@@ -7,6 +7,9 @@ module
 
 public import TauCeti.MeasureTheory.Integral.OuterIntegral.WeakConvergence
 public import TauCeti.Topology.Sets.OuterInnerLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended continuous mapping for outer weak convergence
@@ -15,20 +18,20 @@ The transformation applied to a statistic often varies with the sample size. For
 functional delta method requires convergence of difference quotients along directions
 approaching the tangent set. The statistic and the transformations need not be measurable.
 
-* `TauCeti.TendstoInOuterDistribution.limsup_measure_preimage_le_outerLimit` bounds the limsup
-  of the outer measures of the preimages `X i ⁻¹' A i` by the mass of the Kuratowski outer
-  limit of the sets `A i`.
-* `TauCeti.TendstoInOuterDistribution.ae_mem_innerLimit` shows that the inner limit of domains
-  carrying the statistics carries their separable weak limit.
-* `TauCeti.TendstoInOuterDistribution.aemeasurable_of_tendsto` gives almost everywhere
+* {forward}`TauCeti.TendstoInOuterDistribution.limsup_measure_preimage_le_outerLimit` bounds the
+  limsup of the outer measures of the preimages $`X(i)^{-1}(A(i))` by the mass of the Kuratowski
+  outer limit of the sets $`A(i)`.
+* {forward}`TauCeti.TendstoInOuterDistribution.ae_mem_innerLimit` shows that the inner limit of
+  domains carrying the statistics carries their separable weak limit.
+* {forward}`TauCeti.TendstoInOuterDistribution.aemeasurable_of_tendsto` gives almost everywhere
   measurability of the limit map.
-* `TauCeti.TendstoInOuterDistribution.comp_of_tendsto` gives the extended
+* {forward}`TauCeti.TendstoInOuterDistribution.comp_of_tendsto` gives the extended
   continuous mapping theorem. The condition on the maps uses full sequences in the domains.
   The inner limit supplies the missing terms when testing a subsequence.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, 1998, Theorem 18.11(i), p. 259.
+* A. W. van der Vaart, _Asymptotic Statistics_, 1998, Theorem 18.11(i), p. 259.
 -/
 
 public section
@@ -42,8 +45,9 @@ section Portmanteau
 variable {ι E : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
   [MeasurableSpace E] {X : ∀ i, Ω i → E} {l : Filter ι} {L : Measure E} {μ : ∀ i, Measure (Ω i)}
 
-/-- The moving-set portmanteau bound. For arbitrary sets `A i`, the limsup of the outer
-measures of `X i ⁻¹' A i` is at most the `L`-measure of the Kuratowski outer limit of `A`. -/
+/-- The moving-set portmanteau bound. For arbitrary sets $`A(i)`, the limsup of the outer measures
+of $`X(i)^{-1}(A(i))` is at most the {lean}`L`-measure of the Kuratowski outer limit of {lean}`A`.
+-/
 theorem TendstoInOuterDistribution.limsup_measure_preimage_le_outerLimit
     [TopologicalSpace E] [HasOuterApproxClosed E] [OpensMeasurableSpace E]
     [∀ i, IsFiniteMeasure (μ i)] [l.IsCountablyGenerated]
@@ -124,9 +128,9 @@ theorem aemeasurable_of_tendsto : AEMeasurable f L := by
     (MeasurableSet.univ.nullMeasurableSet.congr (ae_eq_univ.2 (mem_ae_iff.1 hD)).symm)
   rwa [Measure.restrict_eq_self_of_ae_mem hD] at hm
 
-/-- **Extended continuous mapping theorem.** Suppose the limit is concentrated on a separable
-set `S`. If `g n (u n)` tends to `f x` whenever `u n ∈ A n` tends to `x ∈ S`, then the transformed
-statistics converge weakly to the image under `f`. -/
+/-- *Extended continuous mapping theorem.* Suppose the limit is concentrated on a separable set
+{lean}`S`. If $`g(n, u(n))` tends to $`f(x)` whenever $`u n \in A n` tends to $`x \in S`, then the
+transformed statistics converge weakly to the image under {lean}`f`. -/
 theorem comp_of_tendsto :
     TendstoInOuterDistribution (fun n ω ↦ g n (X n ω)) atTop (L.map f) μ := by
   have hf := h.aemeasurable_of_tendsto hA hS hL hg

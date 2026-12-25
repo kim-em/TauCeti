@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import TauCeti.MeasureTheory.Measure.Decomposition.Atomic
 
+set_option doc.verso true
+
 /-!
 # Ratios of fiber masses
 
@@ -31,8 +33,8 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSingle
   {a : X → Y}
 
 /-- The integral of the fiber mass ratio with respect to the observed measure
-`μ` is at most the total comparison mass. One may also integrate with respect
-to any `ρ` that gives the label the same law as `μ`. -/
+{lean}`μ` is at most the total comparison mass. One may also integrate with respect
+to any {lean}`ρ` that gives the label the same law as {lean}`μ`. -/
 theorem lintegral_measure_fiber_div_le (μ ν : Measure X) (ha : Measurable a)
     {ρ : Measure X} (he : ρ.map a = μ.map a) :
     ∫⁻ x, ν (a ⁻¹' {a x}) / μ (a ⁻¹' {a x}) ∂ρ ≤ ν univ := by
@@ -63,7 +65,7 @@ theorem lintegral_measure_fiber_div_le (μ ν : Measure X) (ha : Measurable a)
         (by rw [Measure.map_apply ha MeasurableSet.univ, preimage_univ])
 
 /-- Two finite measures of equal total mass have equal label laws if their
-fiber masses agree and are positive at almost every point observed under `μ`. -/
+fiber masses agree and are positive at almost every point observed under {lean}`μ`. -/
 theorem Measure.map_eq_of_measure_fiber_eq {μ ν : Measure X} [IsFiniteMeasure ν]
     (hvol : μ univ = ν univ)
     (ha : Measurable a) (hne : ∀ᵐ x ∂μ, ν (a ⁻¹' {a x}) ≠ 0)

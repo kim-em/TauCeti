@@ -7,32 +7,40 @@ module
 
 public import TauCeti.MeasureTheory.Group.Arithmetic
 public import TauCeti.MeasureTheory.Measure.Haar.ArchimedeanMultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Haar measures on `(Φ → ℂ)ˣ` and on `(ℂˣ)^Φ`
+# Haar measures on $`(\Phi \to \mathbb{C})^x` and on $`(\mathbb{C}^x)^{\Phi}`
 
-For a finite type `Φ`, the units of `Φ → ℂ` and the family `Φ → ℂˣ` are isomorphic topological
-groups (`ContinuousMulEquiv.piUnits`). The product `Measure.pi (fun _ ↦ complexUnitsMultHaar)` of
-the multiplicative Haar measures of the factors, carried to `(Φ → ℂ)ˣ`, is a Haar measure
-`TauCeti.unitsPiMultHaar Φ` there, and `ContinuousMulEquiv.piUnits` is measure preserving from it to
-the product measure. Every left-invariant measure on `(Φ → ℂ)ˣ` that is finite on compacts is the
-multiple `Measure.haarScalarFactor μ (unitsPiMultHaar Φ) • unitsPiMultHaar Φ`
-(Mathlib's `Measure.isMulLeftInvariant_eq_smul`).
+For a finite type $`\Phi`, the units of $`\Phi \to \mathbb{C}` and the family
+$`\Phi \to \mathbb{C}^x` are isomorphic topological groups ({name}`ContinuousMulEquiv.piUnits`). The
+product ({name (full := MeasureTheory.Measure.pi)}`Measure.pi`) of the multiplicative Haar measures
+{name}`TauCeti.complexUnitsMultHaar` of the factors, carried to $`(\Phi \to \mathbb{C})^x`, is a
+Haar measure {forward}`TauCeti.unitsPiMultHaar` $`\Phi` there, and
+{name}`ContinuousMulEquiv.piUnits` is measure preserving from it to the product measure. Every
+left-invariant measure $`\mu` on $`(\Phi \to \mathbb{C})^x` that is finite on compacts is the
+multiple of {forward}`TauCeti.unitsPiMultHaar` $`\Phi` by the scalar
+{name (full := MeasureTheory.Measure.haarScalarFactor)}`Measure.haarScalarFactor` (Mathlib's
+{name (full := MeasureTheory.Measure.isMulLeftInvariant_eq_smul)}`Measure.isMulLeftInvariant_eq_smul`).
 
 ## Main definitions
 
-* `TauCeti.unitsPiMultHaar Φ`: the product of the Haar measures of the factors, carried to
-  `(Φ → ℂ)ˣ`. It is a Haar measure (`TauCeti.isHaarMeasure_unitsPiMultHaar`).
+* {forward}`TauCeti.unitsPiMultHaar` $`\Phi`: the product of the Haar measures of the factors,
+  carried to $`(\Phi \to \mathbb{C})^x`. It is a Haar measure
+  ({forward}`TauCeti.isHaarMeasure_unitsPiMultHaar`).
 
 ## Main results
 
-* `TauCeti.measurePreserving_piUnits`: the measurable equivalence `MeasurableEquiv.piUnits`
-  (from `TauCeti.MeasureTheory.Group.Arithmetic`) is measure preserving from
-  `unitsPiMultHaar Φ` to the product measure, so integrals, integrability and almost-everywhere
-  statements transfer along it with Mathlib's `MeasurePreserving` API.
+* {forward}`TauCeti.measurePreserving_piUnits`: the measurable equivalence
+  {name}`MeasurableEquiv.piUnits` (from {module}`TauCeti.MeasureTheory.Group.Arithmetic`) is measure
+  preserving from {forward}`TauCeti.unitsPiMultHaar` $`\Phi` to the product measure, so integrals,
+  integrability and almost-everywhere statements transfer along it with Mathlib's
+  {name (full := MeasureTheory.MeasurePreserving)}`MeasurePreserving` API.
 
-The gamma integral over `(Φ → ℂ)ˣ` is computed from this in
-`TauCeti.MeasureTheory.Measure.Haar.ArchimedeanMultHaar.Gamma`.
+The gamma integral over $`(\Phi \to \mathbb{C})^x` is computed from this in
+{module -checked}`TauCeti.MeasureTheory.Measure.Haar.ArchimedeanMultHaar.Gamma`.
 -/
 
 public section
@@ -43,8 +51,8 @@ namespace TauCeti
 
 variable (Φ : Type*) [Fintype Φ]
 
-/-- The product of the multiplicative Haar measures of the factors of `(ℂˣ)^Φ`, carried to the
-units of `Φ → ℂ` along `ContinuousMulEquiv.piUnits`. -/
+/-- The product of the multiplicative Haar measures of the factors of $`(\mathbb{C}^x)^{\Phi}`,
+carried to the units of $`\Phi \to \mathbb{C}` along {name}`ContinuousMulEquiv.piUnits`. -/
 noncomputable def unitsPiMultHaar : Measure (Φ → ℂ)ˣ :=
   (Measure.pi fun _ : Φ ↦ complexUnitsMultHaar).map
     (ContinuousMulEquiv.piUnits (M := fun _ : Φ ↦ ℂ)).symm
@@ -56,10 +64,11 @@ theorem unitsPiMultHaar_def : unitsPiMultHaar Φ = (Measure.pi fun _ : Φ ↦ co
 instance isHaarMeasure_unitsPiMultHaar : (unitsPiMultHaar Φ).IsHaarMeasure :=
   ContinuousMulEquiv.isHaarMeasure_map _ _
 
-/-- The measurable equivalence `MeasurableEquiv.piUnits : (Φ → ℂ)ˣ ≃ᵐ (Φ → ℂˣ)` carries
-`unitsPiMultHaar Φ` to the product of the multiplicative Haar measures of the factors. Integrals
-and integrability transfer along it with Mathlib's `MeasurePreserving.integral_comp'` and
-`MeasurePreserving.integrable_comp_of_integrable`. -/
+/-- The measurable equivalence {lean}`MeasurableEquiv.piUnits : (Φ → ℂ)ˣ ≃ᵐ (Φ → ℂˣ)` carries
+{lean}`unitsPiMultHaar Φ` to the product of the multiplicative Haar measures of the factors.
+Integrals and integrability transfer along it with Mathlib's
+{name}`MeasurePreserving.integral_comp'` and
+{name}`MeasurePreserving.integrable_comp_of_integrable`. -/
 theorem measurePreserving_piUnits :
     MeasurePreserving (MeasurableEquiv.piUnits (M := fun _ : Φ ↦ ℂ)) (unitsPiMultHaar Φ)
       (Measure.pi fun _ : Φ ↦ complexUnitsMultHaar) := by

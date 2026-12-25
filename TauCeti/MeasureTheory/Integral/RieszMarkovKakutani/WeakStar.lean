@@ -9,27 +9,29 @@ public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.ZeroAtInfty
 public import TauCeti.MeasureTheory.VectorMeasure.WithDensity
 public import TauCeti.Analysis.Normed.Module.Dual.ClusterPt
 
+set_option doc.verso true
+
 /-!
-# Weak-* limits of uniformly bounded scalar measures
+# Weak-\* limits of uniformly bounded scalar measures
 
 A family of real or complex measures with eventually bounded total variation has a limit
-against all `C₀` tests along one nontrivial refinement of the original filter. The limit has
+against all $`C_0` tests along one nontrivial refinement of the original filter. The limit has
 regular variation and retains the same bound. No tightness assumption is needed: mass may
 escape to infinity, since the tests vanish there.
 
-In particular, eventually integrable, uniformly `L¹`-bounded kernels have such a limiting scalar
-measure. This is the compactness step in representing translation-invariant `L¹` operators by
+In particular, eventually integrable, uniformly $`L^1`-bounded kernels have such a limiting scalar
+measure. This is the compactness step in representing translation-invariant $`L^1` operators by
 measures:
 one applies the operator to a contractive approximate identity and extracts a common limit
 for all continuous tests vanishing at infinity.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 
-The proof combines `Ultrafilter.exists_tendsto_toWeakDual` with
-`StrongDual.exists_unique_vectorMeasure_zeroAtInfty`.
+The proof combines {name}`Ultrafilter.exists_tendsto_toWeakDual` with
+{name}`StrongDual.exists_unique_vectorMeasure_zeroAtInfty`.
 -/
 
 public noncomputable section
@@ -42,7 +44,7 @@ namespace MeasureTheory.VectorMeasure
 variable {X 𝕜 ι : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
   [MeasurableSpace X] [BorelSpace X] [RCLike 𝕜]
 
-/-- An eventually variation-bounded family of scalar measures has a common `C₀` limit
+/-- An eventually variation-bounded family of scalar measures has a common $`C_0` limit
 along a nontrivial finer filter, with regular variation bounded by the same constant.
 The input measures need not be regular. -/
 theorem exists_tendsto_integralZeroAtInfty_of_variation_le
@@ -62,9 +64,9 @@ theorem exists_tendsto_integralZeroAtInfty_of_variation_le
   · simpa only [StrongDual.toWeakDual_apply, integralZeroAtInfty_apply, htest f] using
       (WeakDual.tendsto_iff_forall_eval_tendsto.mp hlim f)
 
-/-- Eventually integrable, uniformly `L¹`-bounded scalar kernels have a common limiting finite
-measure on all `C₀` tests. The same nontrivial refinement works for every test function, and the
-total variation of the limiting measure is at most the eventual `L¹` bound. -/
+/-- Eventually integrable, uniformly $`L^1`-bounded scalar kernels have a common limiting finite
+measure on all $`C_0` tests. The same nontrivial refinement works for every test function, and the
+total variation of the limiting measure is at most the eventual $`L^1` bound. -/
 theorem exists_tendsto_integral_mul_of_integral_norm_le
     {ρ : Measure X} (k : ι → X → 𝕜) (l : Filter ι) [NeBot l]
     (hk : ∀ᶠ i in l, Integrable (k i) ρ) {C : ℝ}

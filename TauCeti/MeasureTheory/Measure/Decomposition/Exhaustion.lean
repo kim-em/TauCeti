@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.Measure.WithDensityFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhaustion arguments
@@ -14,36 +17,39 @@ public import Mathlib.MeasureTheory.Measure.WithDensityFinite
 This file contains two exhaustion arguments that reduce statements about an s-finite or σ-finite
 measure space to statements about pieces of finite measure.
 
-The first is an induction principle for measurable sets. Let `P` be a property of sets that holds
+The first is an induction principle for measurable sets. Let $`P` be a property of sets that holds
 for every null set, is stable under countable disjoint unions of measurable sets, and is such that
-every measurable set of positive measure contains a measurable subset of positive measure with
-`P`. Then `P` holds for every measurable set (`MeasureTheory.Measure.induction_exhaustion`). On a
-finite measure space, choose greedily disjoint measurable subsets of a given set `s` with `P`, each
-of at least half the largest measure still available. Their measures are summable, so what remains
-of `s` contains no subset of positive measure with `P` and is therefore null. For an s-finite
-measure apply this to the equivalent finite measure `μ.toFinite`. The hypotheses mention only
-null sets and positive sets, and these do not change.
+every measurable set of positive measure contains a measurable subset of positive measure with $`P`.
+Then $`P` holds for every measurable set ({forward}`MeasureTheory.Measure.induction_exhaustion`). On
+a finite measure space, choose greedily disjoint measurable subsets of a given set $`s` with $`P`,
+each of at least half the largest measure still available. Their measures are summable, so what
+remains of $`s` contains no subset of positive measure with $`P` and is therefore null. For an
+s-finite measure apply this to the equivalent finite measure $`\mu`'s finite version
+{name}`MeasureTheory.Measure.toFinite`. The hypotheses mention only null sets and positive sets, and
+these do not change.
 
-The second exhausts a σ-finite space by sets on which a σ-finite measure `ν ≪ μ` is dominated by a
-multiple of `μ` (`MeasureTheory.Measure.exists_monotone_restrict_le_smul_restrict`): there are
-increasing measurable sets `S n` covering the space, of finite `μ`- and `ν`-measure, with
-`ν ≤ n • μ` on `S n`. They are cut out by the sublevel sets of the Radon–Nikodym derivative
-`dν/dμ`, which is finite almost everywhere.
+The second exhausts a σ-finite space by sets on which a σ-finite measure $`\nu \ll \mu` is dominated
+by a multiple of $`\mu`
+({forward}`MeasureTheory.Measure.exists_monotone_restrict_le_smul_restrict`): there are increasing
+measurable sets $`S(n)` covering the space, of finite $`\mu`- and $`\nu`-measure, with
+$`\nu \le n \cdot \mu` on $`S(n)`. They are cut out by the sublevel sets of the Radon–Nikodym
+derivative $`d\nu/d\mu`, which is finite almost everywhere.
 
 Such exhaustions localize the Radon–Nikodým property and the representation of bounded operators
-on `L¹` by vector-valued densities from finite to σ-finite measure spaces.
+on $`L^1` by vector-valued densities from finite to σ-finite measure spaces.
 
 ## Main results
 
-* `MeasureTheory.Measure.induction_exhaustion`: a property of sets holding on null sets, stable
-  under countable disjoint unions and found inside every set of positive measure holds for all
-  measurable sets, for an s-finite measure.
-* `MeasureTheory.Measure.exists_monotone_restrict_le_smul_restrict`: for σ-finite `ν ≪ μ`, an
-  increasing measurable cover by sets `S n` of finite measure with `ν ≤ n • μ` on `S n`.
+* {forward}`MeasureTheory.Measure.induction_exhaustion`: a property of sets holding on null sets,
+  stable under countable disjoint unions and found inside every set of positive measure holds for
+  all measurable sets, for an s-finite measure.
+* {forward}`MeasureTheory.Measure.exists_monotone_restrict_le_smul_restrict`: for σ-finite
+  $`\nu \ll \mu`, an increasing measurable cover by sets $`S(n)` of finite measure with
+  $`\nu \le n \cdot \mu` on $`S(n)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, §1.3: Lemmas 1.3.6–1.3.12 and the proof of Theorem 1.3.10.
 -/
 
@@ -56,8 +62,9 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α] {P : Set α → Prop}
 
-/-- On a finite measure space, every set `C` contains a measurable subset with `P` whose measure
-is at least half the supremum of the measures of such subsets, provided the empty set has `P`. -/
+/-- On a finite measure space, every set {lean}`C` contains a measurable subset with {lean}`P` whose
+measure is at least half the supremum of the measures of such subsets, provided the empty set has
+{lean}`P`. -/
 private theorem exists_subset_two_mul_measure_ge (μ : Measure α) [IsFiniteMeasure μ] (hP : P ∅)
     (C : Set α) : ∃ t ⊆ C, MeasurableSet t ∧ P t ∧
       ⨆ (u : Set α) (_ : u ⊆ C ∧ MeasurableSet u ∧ P u), μ u ≤ 2 * μ t := by
@@ -74,9 +81,10 @@ private theorem exists_subset_two_mul_measure_ge (μ : Measure α) [IsFiniteMeas
   rw [ENNReal.div_lt_iff (Or.inl two_ne_zero) (Or.inl ENNReal.ofNat_ne_top), mul_comm] at hlt
   exact hlt.le
 
-/-- On a finite measure space, a measurable set `s` contains pairwise disjoint measurable sets
-`A n` with `P` that exhaust it up to a null set, if `P` holds for the empty set and every
-measurable set of positive measure contains a measurable subset of positive measure with `P`. -/
+/-- On a finite measure space, a measurable set {lean}`s` contains pairwise disjoint measurable sets
+$`A(n)` with {lean}`P` that exhaust it up to a null set, if {lean}`P` holds for the empty set and
+every measurable set of positive measure contains a measurable subset of positive measure with
+{lean}`P`. -/
 private theorem exists_disjoint_subsets_measure_diff_eq_zero (μ : Measure α) [IsFiniteMeasure μ]
     (hP : P ∅) (hpos : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ P t)
     {s : Set α} (hs : MeasurableSet s) :
@@ -121,7 +129,7 @@ private theorem exists_disjoint_subsets_measure_diff_eq_zero (μ : Measure α) [
       ⟨hts.trans (sdiff_subset_sdiff_right (hUA n)), ht, hPt⟩).trans (hcδ _)
   exact hμt (le_antisymm (ge_of_tendsto' hA_tendsto hle) bot_le)
 
-/-- The finite measure case of `MeasureTheory.Measure.induction_exhaustion`. -/
+/-- The finite measure case of {forward}`MeasureTheory.Measure.induction_exhaustion`. -/
 private theorem induction_exhaustion_of_isFiniteMeasure (μ : Measure α) [IsFiniteMeasure μ]
     (hnull : ∀ s, MeasurableSet s → μ s = 0 → P s)
     (hpos : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ P t)
@@ -147,10 +155,10 @@ private theorem induction_exhaustion_of_isFiniteMeasure (μ : Measure α) [IsFin
   · cases n
     exacts [hnull _ (hs.diff (.iUnion hA_meas)) hnull_rest, hPA _]
 
-/-- **Exhaustion principle.** Let `μ` be an s-finite measure and `P` a property of sets that
-holds for every measurable null set, holds for countable disjoint unions of measurable sets with
-`P`, and such that every measurable set of positive measure contains a measurable subset of
-positive measure with `P`. Then every measurable set has `P`. -/
+/-- *Exhaustion principle.* Let {lean}`μ` be an s-finite measure and {lean}`P` a property of sets
+that holds for every measurable null set, holds for countable disjoint unions of measurable sets
+with {lean}`P`, and such that every measurable set of positive measure contains a measurable subset
+of positive measure with {lean}`P`. Then every measurable set has {lean}`P`. -/
 theorem induction_exhaustion (μ : Measure α) [SFinite μ]
     (hnull : ∀ s, MeasurableSet s → μ s = 0 → P s)
     (hpos : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ P t)
@@ -162,9 +170,9 @@ theorem induction_exhaustion (μ : Measure α) [SFinite μ]
   obtain ⟨t, hts, ht, hμt, hPt⟩ := hpos s hs (mt toFinite_apply_eq_zero_iff.2 h)
   exact ⟨t, hts, ht, mt toFinite_apply_eq_zero_iff.1 hμt, hPt⟩
 
-/-- **Exhaustion by sets of bounded density.** For σ-finite measures `ν ≪ μ` there are increasing
-measurable sets `S n` covering the space, of finite `μ`- and `ν`-measure, on which `ν` is at most
-`n • μ`. -/
+/-- *Exhaustion by sets of bounded density.* For σ-finite measures $`\nu \ll \mu` there are
+increasing measurable sets $`S(n)` covering the space, of finite {lean}`μ`- and {lean}`ν`-measure,
+on which {lean}`ν` is at most $`n \cdot \mu`. -/
 theorem exists_monotone_restrict_le_smul_restrict {μ ν : Measure α} [SigmaFinite μ]
     [SigmaFinite ν] (hνμ : ν ≪ μ) :
     ∃ S : ℕ → Set α, Monotone S ∧ (∀ n, MeasurableSet (S n)) ∧ ⋃ n, S n = univ ∧

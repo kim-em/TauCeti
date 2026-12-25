@@ -15,30 +15,37 @@ import Mathlib.Probability.Kernel.Composition.Lemmas
 import Mathlib.Probability.Kernel.Composition.WithDensity
 import Mathlib.Probability.Kernel.WithDensity
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coding measures that are finite on a countable partition
 
-The Giry measurable space `Measure X` of all measures on a standard Borel space `X` is not known
-to be standard Borel, so Mathlib's disintegration theorem does not apply to measures on
-`α × Measure X` directly. This file codes the measures that are finite on each piece of a fixed
-countable measurable partition `(C n)` of `X` by points of a standard Borel space.
+The Giry measurable space $`\operatorname{Measure}(X)` of all measures on a standard Borel space
+$`X` is not known to be standard Borel, so Mathlib's disintegration theorem does not apply to
+measures on $`\alpha \times \operatorname{Measure}(X)` directly. This file codes the measures that
+are finite on each piece of a fixed countable measurable partition $`(C(n))` of $`X` by points of a
+standard Borel space.
 
-The code of `μ` records, for every `n`, the mass `μ (C n)` and the normalized image of
-`μ.restrict (C n)` under a measurable embedding of `X` into the unit interval, a probability
+The code of $`\mu` records, for every $`n`, the mass $`\mu(C(n))` and the normalized image of
+$`\mu|_{C(n)}` under a measurable embedding of $`X` into the unit interval, a probability
 measure on a compact metrizable space. The decoding is an s-finite kernel.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.exists_standardBorelSpace_code`: there are a nonempty standard Borel
-  space `Y`, a measurable code `enc : Measure X → Y` and an s-finite kernel `D` from `Y` to `X`
-  with `D (enc μ) = μ` for every `μ` finite on each `C n`.
-* `ProbabilityTheory.Kernel.ae_eq_of_compProd_eq_of_ae_ne_top`: two finite kernels into
-  `Measure X` that give the same joint measure with a σ-finite measure, and that are carried by
-  measures finite on each `C n`, agree almost everywhere.
+* {forward}`TauCeti.MeasureTheory.exists_standardBorelSpace_code`: there are a nonempty standard
+  Borel space $`Y`, a measurable code $`\operatorname{enc} : \operatorname{Measure}(X) \to Y` and an
+  s-finite kernel $`D` from $`Y` to $`X` with $`D(\operatorname{enc}(\mu)) = \mu` for every $`\mu`
+  finite on each $`C(n)`.
+* {forward}`ProbabilityTheory.Kernel.ae_eq_of_compProd_eq_of_ae_ne_top`: two finite kernels into
+  $`\operatorname{Measure}(X)` that give the same joint measure with a σ-finite measure, and that
+  are carried by measures finite on each $`C(n)`, agree almost everywhere.
 
-The coding is adapted from the file `MSSS/PointProcesses/Palm.lean` of
-`https://github.com/bjbraams/lean-MSSS`, where it is used for Palm kernels.
+The coding is adapted from the file MSSS/PointProcesses/Palm.lean of
+[https://github.com/bjbraams/lean-MSSS][leanMSSS], where it is used for Palm kernels.
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -52,8 +59,8 @@ namespace TauCeti.MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The normalized image under `e` of the restriction of `μ` to `A`, as a measure; it is a Dirac
-mass when `μ A` is `0` or `∞`. -/
+/-- The normalized image under {lean}`e` of the restriction of {lean}`μ` to {lean}`A`, as a measure;
+it is a Dirac mass when {lean}`μ A` is $`0` or $`\infty`. -/
 private def normalizedPiece (e : X → unitInterval) (A : Set X) (μ : Measure X) :
     Measure unitInterval :=
   if μ A = 0 ∨ μ A = ∞ then Measure.dirac 0 else (μ A)⁻¹ • (μ.restrict A).map e
@@ -77,10 +84,11 @@ private lemma measurable_normalizedPiece {e : X → unitInterval} (he : Measurab
     Measure.restrict_apply (he hs)]
   exact hm.inv.mul (Measure.measurable_coe ((he hs).inter hA))
 
-/-- **Coding measures finite on a countable partition.** For a countable measurable partition
-`(C n)` of a standard Borel space `X` there are a nonempty standard Borel space `Y`, a measurable
-map `enc : Measure X → Y` and an s-finite kernel `D` from `Y` to `X` such that `D (enc μ) = μ` for
-every measure `μ` with `μ (C n) < ∞` for all `n`. -/
+/-- *Coding measures finite on a countable partition.* For a countable measurable partition
+$`(C(n))` of a standard Borel space {lean}`X` there are a nonempty standard Borel space $`Y`, a
+measurable map $`\operatorname{enc} : \operatorname{Measure}(X) \to Y` and an s-finite kernel $`D`
+from $`Y` to {lean}`X` such that $`D(\operatorname{enc}(\mu)) = \mu` for every measure $`\mu` with
+$`\mu(C(n)) < \infty` for all $`n`. -/
 theorem exists_standardBorelSpace_code [StandardBorelSpace X] {C : ℕ → Set X}
     (hC : ∀ n, MeasurableSet (C n)) (hd : Pairwise (Disjoint on C)) (hcover : ⋃ n, C n = univ) :
     ∃ (Y : Type) (_ : MeasurableSpace Y) (_ : StandardBorelSpace Y) (_ : Nonempty Y)
@@ -130,10 +138,11 @@ namespace ProbabilityTheory.Kernel
 
 variable {α X : Type*} [MeasurableSpace α] [MeasurableSpace X]
 
-/-- Two finite kernels `κ`, `κ'` from `α` into the measures on a standard Borel space `X` with
-`μ ⊗ₘ κ = μ ⊗ₘ κ'` for a σ-finite `μ` agree `μ`-almost everywhere, provided that for `μ`-almost
-every `a`, both `κ a` and `κ' a` are carried by the measures finite on each piece of a countable
-measurable partition `(C n)` of `X`. -/
+/-- Two finite kernels {lean}`κ`, {lean}`κ'` from {lean}`α` into the measures on a standard Borel
+space {lean}`X` with {lean}`μ ⊗ₘ κ = μ ⊗ₘ κ'` for a σ-finite {lean}`μ` agree {lean}`μ`-almost
+everywhere, provided that for {lean}`μ`-almost every $`a`, both $`\kappa a` and $`\kappa' a` are
+carried by the measures finite on each piece of a countable measurable partition $`(C(n))` of
+{lean}`X`. -/
 theorem ae_eq_of_compProd_eq_of_ae_ne_top [StandardBorelSpace X] {C : ℕ → Set X}
     (hC : ∀ n, MeasurableSet (C n)) (hd : Pairwise (Disjoint on C)) (hcover : ⋃ n, C n = univ)
     {μ : Measure α} [SigmaFinite μ] {κ κ' : Kernel α (Measure X)} [IsFiniteKernel κ]

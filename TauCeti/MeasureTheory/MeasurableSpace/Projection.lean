@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.MeasurableSpace.Analytic
 public import TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 
+set_option doc.verso true
+
 /-!
 # Measurable projection on an arbitrary measure space
 
@@ -17,7 +19,7 @@ for every s-finite measure on the other factor. The other factor need not have a
 be countably generated, or separate points. For a complete s-finite measure the projection
 is measurable.
 
-The proof uses `Measurable.exists_eq_measurable_comp_prodMap` to encode the measurable set
+The proof uses {name}`Measurable.exists_eq_measurable_comp_prodMap` to encode the measurable set
 by countably many Boolean coordinates. Only the target coordinate is replaced:
 the standard Borel factor remains available for the analytic projection theorem.
 Universal measurability on the Boolean coding space then pulls back along its measurable code.
@@ -25,7 +27,7 @@ This is the measurable-projection input for debut arguments, not a measurable se
 
 ## References
 
-* D. L. Cohn, *Measure Theory*, second edition, Birkhäuser, 2013,
+* D. L. Cohn, _Measure Theory_, second edition, Birkhäuser, 2013,
   Proposition 8.4.4 (measurable projection).
 -/
 
@@ -39,7 +41,7 @@ variable {X Ω : Type*} [MeasurableSpace X] [StandardBorelSpace X]
   [MeasurableSpace Ω] {s : Set (X × Ω)} {μ : Measure Ω} [SFinite μ]
 
 /-- Projection along a standard Borel factor is null-measurable for every s-finite
-measure `μ` on the target, even when the target is an arbitrary measurable space. -/
+measure {lean}`μ` on the target, even when the target is an arbitrary measurable space. -/
 theorem nullMeasurableSet_image_snd (hs : MeasurableSet s) :
     NullMeasurableSet (Prod.snd '' s) μ := by
   classical

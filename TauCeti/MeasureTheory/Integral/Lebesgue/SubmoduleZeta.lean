@@ -8,32 +8,39 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import TauCeti.LinearAlgebra.Submodule.Zeta
 import TauCeti.MeasureTheory.Integral.Lebesgue.BiUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integrals bounded by the submodule zeta function
 
-Let `f ≥ 0` be a function on a measure space `(X, ρ)`, and sort the points of a set `s` by the
-submodules of finite index of a module `N` over a ring `R`: almost every `x ∈ s` lies in some set
-`S M` with `[N : M]^μ · f x · ρ (S M) ≤ V`. The weights `[N : M]^(-μ) V` are those of the submodule
-zeta function `ζ_N(μ) = ∑_M [N : M]^(-μ)` (`Module.submoduleZeta`), so the bound by a weighted
-countable cover (`TauCeti.setLIntegral_le_tsum_of_ae_exists_mul_measure_le`) becomes
-`∫_s f dρ ≤ ζ_N(μ) V` once the submodules of finite index are countable, for instance when
-`ζ_N(μ)` is finite (`Module.countable_of_submoduleZeta_ne_top`). This is how an integral over the
-frequencies of Gauss sums is bounded, the frequencies being sorted by a conductor ideal.
+Let $`f \ge 0` be a function on a measure space $`(X, \rho)`, and sort the points of a set $`s` by
+the submodules of finite index of a module $`N` over a ring $`R`: almost every $`x \in s` lies in
+some set $`S(M)` with $`[N : M]^{\mu} \cdot f x \cdot \rho (S M) \le V`. The weights
+$`[N : M]^{-\mu} V` are those of the submodule zeta function $`\zeta_N(\mu) = \sum_M [N : M]^{-\mu}`
+({name}`Module.submoduleZeta`), so the bound by a weighted countable cover
+({name}`TauCeti.setLIntegral_le_tsum_of_ae_exists_mul_measure_le`) becomes
+$`\int_s f \, d\rho \le \zeta_N(\mu) V` once the submodules of finite index are countable, for
+instance when $`\zeta_N(\mu)` is finite ({name}`Module.countable_of_submoduleZeta_ne_top`). This is
+how an integral over the frequencies of Gauss sums is bounded, the frequencies being sorted by a
+conductor ideal.
 
 ## Main results
 
-* `Module.setLIntegral_le_submoduleZeta_mul`: the bound `∫_s f dρ ≤ ζ_N(μ) V` when almost every
-  `x ∈ s` lies in some `S M`, with `M` of finite index and `[N : M]^μ f x ρ (S M) ≤ V`.
+* {forward}`Module.setLIntegral_le_submoduleZeta_mul`: the bound
+  $`\int_s f \, d\rho \le \zeta_N(\mu) V` when almost every $`x \in s` lies in some $`S(M)`, with
+  $`M` of finite index and $`[N : M]^{\mu} f x \rho (S M) \le V`.
 
 ## Attribution
 
-`Module.setLIntegral_le_submoduleZeta_mul` and its proof plan (cut the domain into the pieces
-where the bound holds for one ideal, and use the countability of the ideals of finite index) follow
-`New.lintegral_le_idealZeta_mul` in the file `src/Lib/SiegelWeil/Mass.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here it is
-stated for the submodules of a module over any ring, assuming only that the submodules of finite
-index are countable, and derived from the bound for an arbitrary weighted countable cover.
+{forward}`Module.setLIntegral_le_submoduleZeta_mul` and its proof plan (cut the domain into the
+pieces where the bound holds for one ideal, and use the countability of the ideals of finite index)
+follow the source's lemma bounding a lower Lebesgue integral by the ideal zeta function in the file
+[src/Lib/SiegelWeil/Mass.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/SiegelWeil/Mass.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here
+it is stated for the submodules of a module over any ring, assuming only that the submodules of
+finite index are countable, and derived from the bound for an arbitrary weighted countable cover.
 -/
 
 public section
@@ -46,12 +53,13 @@ namespace Module
 variable {R N X : Type*} [Ring R] [AddCommGroup N] [Module R N] [MeasurableSpace X]
   {ρ : Measure X} {f : X → ℝ≥0∞}
 
-/-- **Integrals bounded by the submodule zeta function.** Let the submodules of finite index of
-`N` be countable, and let `S M` be sets indexed by the submodules `M` of `N`. If almost every
-`x ∈ s` lies in some `S M` with `M` of finite index and `[N : M]^μ · f x · ρ (S M) ≤ V`, then
-`∫_s f dρ ≤ ζ_N(μ) · V`. For `N = R` this is the bound by the ideal zeta sum
-`ζ_R(μ) = ∑_I [R : I]^(-μ)` over the left ideals of finite index. The countability holds when
-`ζ_N(μ)` is finite (`Module.countable_of_submoduleZeta_ne_top`). -/
+/-- *Integrals bounded by the submodule zeta function.* Let the submodules of finite index of
+{lean}`N` be countable, and let $`S(M)` be sets indexed by the submodules $`M` of {lean}`N`. If
+almost every $`x \in s` lies in some $`S(M)` with $`M` of finite index and
+$`[N : M]^{\mu} \cdot f x \cdot \rho (S M) \le V`, then
+$`\int_s f \, d\rho \le \zeta_N(\mu) \cdot V`. For $`N = R` this is the bound by the ideal zeta sum
+$`\zeta_R(\mu) = \sum_I [R : I]^{-\mu}` over the left ideals of finite index. The countability holds
+when $`\zeta_N(\mu)` is finite ({name}`Module.countable_of_submoduleZeta_ne_top`). -/
 theorem setLIntegral_le_submoduleZeta_mul [Countable {M : Submodule R N // M.cardQuot ≠ 0}]
     {s : Set X} {S : Submodule R N → Set X} {μ : ℕ} {V : ℝ≥0∞}
     (h : ∀ᵐ x ∂ρ, x ∈ s → ∃ M : Submodule R N, M.cardQuot ≠ 0 ∧ x ∈ S M ∧

@@ -7,27 +7,31 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Haar.RestrictedProduct.Integral
 public import TauCeti.Topology.Algebra.RestrictedProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite powers of restricted products of Haar measures
 
-Let `Πʳ i, [G i, B i]` be the restricted product of locally compact second countable groups with
-respect to open subgroups `B i`, with the restricted product `restrictedHaar B μ` of local Haar
-measures `μ i` normalized by `μ i (B i) = 1` for all but finitely many `i`. For a finite type `n`,
-the swap of coordinates `(n → Πʳ i, [G i, B i]) ≃ Πʳ i, [n → G i, B iⁿ]`
-(`TauCeti.piRestrictedProductContinuousMulEquiv`) carries the product measure
-`Measure.pi fun _ ↦ restrictedHaar B μ` to the restricted product of the local product measures
-`Measure.pi fun _ ↦ μ i` with respect to `B iⁿ`
-(`TauCeti.measurePreserving_piRestrictedProductContinuousMulEquiv`). Consequently the integral of a
-product `x ↦ ∏ᶠ i, f i (x_i)` over `(Πʳ i, [G i, B i])ⁿ`, with `f i : G iⁿ → 𝕜` the indicator of
-`B iⁿ` for all but finitely many `i`, is the product of the local integrals
-(`TauCeti.integral_pi_restrictedHaar_finprod`).
+Let $`\Pi^r i, [G i, B i]` be the restricted product of locally compact second countable groups with
+respect to open subgroups $`B i`, with the restricted product
+$`\operatorname{restrictedHaar}(B, \mu)` of local Haar measures $`\mu i` normalized by
+$`\mu i (B i) = 1` for all but finitely many $`i`. For a finite type $`n`, the swap of coordinates
+$`(n \to \Pi^r i, [G i, B i]) \simeq \Pi^r i, [n \to G i, B i^n]`
+({name}`TauCeti.piRestrictedProductContinuousMulEquiv`) carries the product measure
+$`\operatorname{restrictedHaar}(B, \mu)^{\otimes n}` to the restricted product of the local
+product measures $`(\mu i)^{\otimes n}` with respect to $`B i^n`
+({forward}`TauCeti.measurePreserving_piRestrictedProductContinuousMulEquiv`). Consequently the
+integral of a product $`x \mapsto \prod^{\mathrm{f}}_{i} f i (x_i)` over $`(\Pi^r i, [G i, B i])^n`,
+with $`f i : G i^n \to \mathbb{k}` the indicator of $`B i^n` for all but finitely many $`i`, is the
+product of the local integrals ({forward}`TauCeti.integral_pi_restrictedHaar_finprod`).
 
-Everything is also stated for additive groups (`restrictedAddHaar`).
+Everything is also stated for additive groups ({name}`TauCeti.restrictedAddHaar`).
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter II, §3 and Chapter IV, §1.
+* A. Weil, _Basic Number Theory_, Chapter II, §3 and Chapter IV, §1.
 -/
 
 public section
@@ -50,8 +54,8 @@ variable (B : ∀ i, K i) [hBopen : Fact (∀ i, IsOpen (B i : Set (G i)))]
 
 omit [Countable ι] [∀ i, BorelSpace (G i)] hBopen in
 include hμB in
-/-- If `μ i (B i) = 1` for all but finitely many `i`, then the product measure of `B iⁿ` is `1` for
-all but finitely many `i`. -/
+/-- If $`\mu i (B i) = 1` for all but finitely many $`i`, then the product measure of $`B i^n` is
+$`1` for all but finitely many $`i`. -/
 @[to_additive eventually_pi_addSubgroupPi_eq_one
 /-- If `μ i (B i) = 1` for all but finitely many `i`, then the product measure of
 `B iⁿ` is `1` for all but finitely many `i`. -/]
@@ -63,12 +67,12 @@ theorem eventually_pi_subgroupPi_eq_one :
     rw [Subgroup.coe_pi, Measure.pi_pi]
     simp only [Subgroup.coe_ofClass, hi, Finset.prod_const_one]
 
-/-- **The power of a restricted product of Haar measures.** For a finite type `n`, the swap
-`(n → Πʳ i, [G i, B i]) ≃ Πʳ i, [n → G i, B iⁿ]` carries the product of `n` copies of
-`restrictedHaar B μ` to the restricted product of the local product measures
-`Measure.pi fun _ ↦ μ i` with respect to `B iⁿ`. -/
+/-- *The power of a restricted product of Haar measures.* For a finite type {lean}`n`, the swap
+$`(n \to \Pi^r i, [G i, B i]) \simeq \Pi^r i, [n \to G i, B i^n]` carries the product of {lean}`n`
+copies of {lean}`restrictedHaar B μ` to the restricted product of the local product measures
+$`(\mu i)^{\otimes n}` with respect to $`B i^n`. -/
 @[to_additive measurePreserving_addPiRestrictedProductContinuousAddEquiv
-/-- **The power of a restricted product of additive Haar measures.** For a finite
+/-- *The power of a restricted product of additive Haar measures.* For a finite
 type `n`, the swap `(n → Πʳ i, [G i, B i]) ≃ Πʳ i, [n → G i, B iⁿ]` carries the product of `n`
 copies of `restrictedAddHaar B μ` to the restricted product of the local product measures
 `Measure.pi fun _ ↦ μ i` with respect to `B iⁿ`. -/]
@@ -126,13 +130,13 @@ theorem measurePreserving_piRestrictedProductContinuousMulEquiv :
   rw [hval, map_apply (map_continuous Φ).measurable hmeas, hpre, Measure.pi_pi,
     restrictedHaar_box_eq_finprod _ _ _ hDB, Finset.prod_const, Finset.card_univ]
 
-/-- **Integral of a product over the indices on a power of a restricted product.** Let
-`f i : G iⁿ → 𝕜` be functions with `f i` the indicator of `B iⁿ` for all but finitely many `i`.
-The integral of `x ↦ ∏ᶠ i, f i ((x j i)_j)` over `(Πʳ i, [G i, B i])ⁿ` for the product of `n`
-copies of `restrictedHaar B μ` is the product of the integrals of the `f i` for the local product
-measures. -/
+/-- *Integral of a product over the indices on a power of a restricted product.* Let
+$`f i : G i^n \to \mathbb{k}` be functions with $`f i` the indicator of $`B i^n` for all but
+finitely many $`i`. The integral of $`x \mapsto \prod^{\mathrm{f}}_{i} f i ((x j i)_j)` over
+$`(\Pi^r i, [G i, B i])^n` for the product of {lean}`n` copies of {lean}`restrictedHaar B μ` is the
+product of the integrals of the $`f i` for the local product measures. -/
 @[to_additive (dont_translate := 𝕜) integral_pi_restrictedAddHaar_finprod
-/-- **Integral of a product over the indices on a power of a restricted product.** Let
+/-- *Integral of a product over the indices on a power of a restricted product.* Let
 `f i : G iⁿ → 𝕜` be functions with `f i` the indicator of `B iⁿ` for all but finitely many `i`.
 The integral of `x ↦ ∏ᶠ i, f i ((x j i)_j)` over `(Πʳ i, [G i, B i])ⁿ` for the product of `n`
 copies of `restrictedAddHaar B μ` is the product of the integrals of the `f i` for the local

@@ -45,7 +45,8 @@ provides is enough for the iterated integrals.
 For a family $`\varphi` with an arbitrary index type and a finite set $`J` of indices,
 {forward_lean}`TauCeti.projectionKernel φ J` is the Gram kernel of the functions $`\varphi k`,
 $`k \in J`. For an orthonormal family ({forward_lean}`TauCeti.IsOrthonormalOn φ J μ`) it is the
-kernel of the orthogonal projection onto their span, and its integrated diagonal is {name}`Finset.card` of $`J`.
+kernel of the orthogonal projection onto their span, and its integrated diagonal is
+{name}`Finset.card` of $`J`.
 
 These identities apply in particular to orthogonal polynomial ensembles, where the
 functions are orthonormal polynomials multiplied by the square root of the weight.

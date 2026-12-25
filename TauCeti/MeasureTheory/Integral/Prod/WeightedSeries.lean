@@ -9,19 +9,24 @@ public import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Series of weighted product integrals
 
 For a series of separated products times a bounded weight, the error after removing a
 distinguished term is bounded by the weight bound, the integrated norms of the second factors and a
 summable majorant of the integrated norms of the first factors. Each term is bounded by
-`MeasureTheory.Integrable.integral_norm_mul_mul_prod_le`.
+{name}`MeasureTheory.Integrable.integral_norm_mul_mul_prod_le`.
 
 The motivating use is the product-integration and summation step in
-`New.Exchange.norm_poincare_period_sub_le` in
-`grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). The code is adapted from TauCetiProject/TauCeti#50485 by sqrt-of-2.
+the source's lemma bounding the norm of the difference of Poincaré periods in
+[grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][DeepLevelPoincarePeriod] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The code is adapted from TauCetiProject/TauCeti#50485 by sqrt-of-2.
+
+[DeepLevelPoincarePeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,11 +36,13 @@ namespace TauCeti
 open MeasureTheory Set
 open scoped ENNReal NNReal
 
-/-- The norm of the integral of a series of weighted separated products `F z * (k i z.1 * g i z.2)`,
-minus the integral of the `i₀` term, is at most `B * V * ∑' i, a i`. Only the other terms need
-second factors of integrated norm at most `V` and first factors of integrated norm bounded by the
-summable majorant `a`. The weight, bounded by `B`, need not factor. The motivating case is
-`g i = (A i).indicator 1` for slices `A i` of volume at most `V`. -/
+/-- The norm of the integral of a series of weighted separated products
+{lean}`fun (i : ι) (z : X × Y) => F z * (k i z.1 * g i z.2)`, minus the integral of the {lean}`i₀`
+term, is at most {lean}`B * V * ∑' i, a i`. Only the other terms need second factors of integrated
+norm at most {lean}`V` and first factors of integrated norm bounded by the summable majorant
+{lean}`a`. The weight, bounded by {lean}`B`, need not factor. The motivating case is
+$`g(i) = \mathbf{1}_{A(i)}` (the {name}`Set.indicator` of $`A(i)` with value $`1`) for slices
+$`A(i)` of volume at most {lean}`V`. -/
 theorem norm_integral_tsum_mul_mul_sub_integral_le {𝕜 X Y ι : Type*}
     [NonUnitalNormedRing 𝕜] [NormedSpace ℝ 𝕜]
     [Countable ι] [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}

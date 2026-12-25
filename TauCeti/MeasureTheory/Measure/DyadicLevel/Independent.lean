@@ -15,6 +15,8 @@ import TauCeti.Order.Disjoint
 import TauCeti.Probability.Independence.Completion
 import TauCeti.Probability.Independence.Halving
 
+set_option doc.verso true
+
 /-!
 # Independent refinements of dyadic levels
 
@@ -24,12 +26,12 @@ uniform labels of any prescribed binary length. Joining their algebra to any ear
 dyadic level inserts additional fair splits without revealing information about the
 original terminal algebra. This permits idle generations in a binary martingale.
 The independent information is supplied by
-`ProbabilityTheory.exists_indep_comap_forall_noAtoms_trim`; Sierpiński's partition
+{name}`ProbabilityTheory.exists_indep_comap_forall_noAtoms_trim`; Sierpiński's partition
 theorem then gives any prescribed finite number of equal-mass labels.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §3.6.
 -/
 
@@ -121,8 +123,8 @@ theorem DyadicLevel.exists_indep_uniform [NoAtoms μ] (ha : DyadicLevel μ a)
   exact ⟨ξ, hξm.mono hHm le_rfl, hξμ, hξi, ha.sup (dyadicLevel_comap (by simp) hξμ) hξi⟩
 
 /-- An atomless space allows a genuinely larger dyadic algebra to be obtained by
-adjoining independent information. Conditioning observables of `a` on an earlier
-algebra enlarged by `H` therefore leaves their conditional means unchanged. -/
+adjoining independent information. Conditioning observables of {lean}`a` on an earlier
+algebra enlarged by $`H` therefore leaves their conditional means unchanged. -/
 theorem DyadicLevel.exists_strict_indep_refinement [NoAtoms μ] (ha : DyadicLevel μ a)
     (ham : a ≤ m) :
     ∃ H : MeasurableSpace Ω, H ≤ m ∧ Indep a H μ ∧ a < a ⊔ H ∧

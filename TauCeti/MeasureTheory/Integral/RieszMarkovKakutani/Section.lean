@@ -27,54 +27,63 @@ import TauCeti.Topology.OpenPartialHomeomorph.Basic
 import TauCeti.Topology.PartitionOfUnity.Basic
 import TauCeti.Topology.VectorBundle.OrthonormalTrivialization
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz representation theorem for sections of a Riemannian vector bundle
 
-Let `E → B` be a continuous Riemannian vector bundle with finite-dimensional model fibre `F` over a
-Hausdorff, second-countable topological manifold `B` modelled on a finite-dimensional real normed
-space `H`, for instance the tangent bundle of a Riemannian manifold. Its compactly supported
-continuous sections form the submodule `TauCeti.compactlySupportedSections F E`. A linear functional
-`L` on them that is bounded on each compact set,
+Let $`E \to B` be a continuous Riemannian vector bundle with finite-dimensional model fibre $`F`
+over a Hausdorff, second-countable topological manifold $`B` modelled on a finite-dimensional real
+normed space $`H`, for instance the tangent bundle of a Riemannian manifold. Its compactly supported
+continuous sections form the submodule {name}`TauCeti.compactlySupportedSections` of $`F` and $`E`.
+A linear functional $`L` on them that is bounded on each compact set,
 
-`sup { L X | ‖X x‖ ≤ 1 for all x, tsupport ‖X‖ ⊆ K } < ∞` for every compact `K ⊆ B`,
+$`\sup \{ L(X) \mid \|X(x)\| \le 1 \text{ for all } x,\ \operatorname{tsupport} \|X\| \subseteq K \} < \infty`
+for every compact $`K \subseteq B`,
 
-is integration against a measure with a unit section: there are a measure `‖L‖` on `B`, finite on
-compact sets, and an a.e.-strongly measurable section `η` (`TauCeti.AEStronglyMeasurableSection`)
-with `‖η x‖ = 1` for `‖L‖`-almost every `x`, such that
+is integration against a measure with a unit section: there are a measure $`\|L\|` on $`B`, finite
+on compact sets, and an a.e.-strongly measurable section $`\eta`
+({name}`TauCeti.AEStronglyMeasurableSection`) with $`\|\eta x\| = 1` for $`\|L\|`-almost every $`x`,
+such that
 
-`L X = ∫ ⟪η x, X x⟫ d‖L‖(x)` for every compactly supported continuous section `X`,
+$`L(X) = \int \langle \eta(x), X(x) \rangle \, d\|L\|(x)` for every compactly supported continuous
+section $`X`,
 
-and `‖L‖ (W) = sup { L X | ‖X x‖ ≤ 1 for all x, tsupport ‖X‖ ⊆ W }` for every open `W ⊆ B`
-(`TauCeti.exists_apply_eq_integral_inner_section`). The measure is unique and the section is unique
-almost everywhere (`TauCeti.measure_eq_and_ae_eq_of_apply_eq_integral_inner_section`), and
-conversely every such representation bounds `L` on compact sets
-(`TauCeti.exists_le_of_apply_eq_integral_inner_section`). This is the form of the Riesz
+and
+$`\|L\|(W) = \sup \{ L(X) \mid \|X(x)\| \le 1 \text{ for all } x,\ \operatorname{tsupport} \|X\| \subseteq W \}`
+for every open $`W \subseteq B` ({forward}`TauCeti.exists_apply_eq_integral_inner_section`). The
+measure is unique and the section is unique almost everywhere
+({forward}`TauCeti.measure_eq_and_ae_eq_of_apply_eq_integral_inner_section`), and conversely every
+such representation bounds $`L` on compact sets
+({forward}`TauCeti.exists_le_of_apply_eq_integral_inner_section`). This is the form of the Riesz
 representation theorem in which the first variation of a varifold on a Riemannian manifold with
 locally bounded first variation is a vector-valued Radon measure.
 
 ## The argument
 
-Near each point, a chart of `B` and a linear trivialization of `E` with isometric fibre maps
-(`OrthonormalBasis.exists_orthonormal_trivialization`) identify the sections supported in their
-common domain with the compactly supported continuous vector fields on an open set of `H`, fibre
-norms with Euclidean norms (`Bundle.Trivialization.localSectionₗ`). The Riesz representation
-theorem for vector fields, `TauCeti.RealRMK.exists_apply_eq_integral_inner`, then gives the local
-measure and unit section (`Bundle.Trivialization.exists_local_apply_eq_integral_inner`), and its
-uniqueness gives uniqueness on each open subset of the domain
-(`Bundle.Trivialization.restrict_eq_and_ae_eq_of_local_apply_eq_integral_inner`). Countably many
-such domains cover `B`; the local pairs agree on overlaps, so they glue
-(`TauCeti.existsUnique_restrict_eq`,
-`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`). A partition of unity
+Near each point, a chart of $`B` and a linear trivialization of $`E` with isometric fibre maps
+({name}`OrthonormalBasis.exists_orthonormal_trivialization`) identify the sections supported in
+their common domain with the compactly supported continuous vector fields on an open set of $`H`,
+fibre norms with Euclidean norms ({name}`Bundle.Trivialization.localSectionₗ`). The Riesz
+representation theorem for vector fields, {name}`TauCeti.RealRMK.exists_apply_eq_integral_inner`,
+then gives the local measure and unit section
+({forward}`Bundle.Trivialization.exists_local_apply_eq_integral_inner`), and its uniqueness gives
+uniqueness on each open subset of the domain
+({forward}`Bundle.Trivialization.restrict_eq_and_ae_eq_of_local_apply_eq_integral_inner`). Countably
+many such domains cover $`B`; the local pairs agree on overlaps, so they glue
+({name}`TauCeti.existsUnique_restrict_eq`,
+{name}`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`). A partition of unity
 subordinate to the cover splits each section into finitely many local ones, which gives the
-representation. For the formula on an open set `W`, a cutoff of a compact `K ⊆ W` is split by the
-partition of unity, and on each piece a nearly optimal local section exists by the local formula;
-their weighted sum is a section of norm at most one supported in `W` with `L` at least
-`‖L‖ (K) - ε`.
+representation. For the formula on an open set $`W`, a cutoff of a compact $`K \subseteq W` is split
+by the partition of unity, and on each piece a nearly optimal local section exists by the local
+formula; their weighted sum is a section of norm at most one supported in $`W` with $`L` at least
+$`\|L\| (K) - \varepsilon`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Theorems 4.1 and 4.2 (the Riesz
+* L. Simon, _Lectures on Geometric Measure Theory_, Theorems 4.1 and 4.2 (the Riesz
   representation theorem for vector-valued functionals).
 -/
 
@@ -100,14 +109,15 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimension
   [VectorBundle ℝ F E] (e : Trivialization F (π F E)) [e.IsLinear ℝ] {Ω : Opens H} {ι : Ω → B}
   {L : compactlySupportedSections F E →ₗ[ℝ] ℝ}
 
-/-- **The Riesz representation theorem for sections, local form.** Let `e` be a linear
-trivialization with isometric fibre maps and `ι` an open embedding of an open set of a
-finite-dimensional space into its base set. A linear functional `L` on the compactly supported
+/-- *The Riesz representation theorem for sections, local form.* Let {lean}`e` be a linear
+trivialization with isometric fibre maps and {lean}`ι` an open embedding of an open set of a
+finite-dimensional space into its base set. A linear functional {lean}`L` on the compactly supported
 continuous sections that is bounded above on the sections of norm at most one supported in each
-compact set is, on the sections supported in the range of `ι`, integration against a measure `μ`
-carried by the range of `ι` with a unit section `η`: `L X = ∫ ⟪η x, X x⟫ dμ(x)`. On each open set
-`W` in the range of `ι`, `μ W` is the supremum of `L X` over the sections of norm at most one
-supported in `W`. -/
+compact set is, on the sections supported in the range of {lean}`ι`, integration against a measure
+$`\mu` carried by the range of {lean}`ι` with a unit section $`\eta`:
+$`L(X) = \int \langle \eta(x), X(x) \rangle \, d\mu(x)`. On each open set $`W` in the range of
+{lean}`ι`, $`\mu W` is the supremum of $`L(X)` over the sections of norm at most one supported in
+$`W`. -/
 theorem exists_local_apply_eq_integral_inner
     (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩).2‖ = ‖v‖) (hι : IsOpenEmbedding ι)
     (hιe : range ι ⊆ e.baseSet)
@@ -172,9 +182,9 @@ theorem exists_local_apply_eq_integral_inner
 
 omit [NormedSpace ℝ H] [FiniteDimensional ℝ H] [FiniteDimensional ℝ F] [MeasurableSpace F]
   [BorelSpace F] in
-/-- A representation of `L` on the sections supported in the range of `ι`, read in the coordinates
-of `e` through `ι`, represents `L ∘ e.localSectionₗ ι` on `C_c(Ω, F)` against the pulled-back
-measure. -/
+/-- A representation of {lean}`L` on the sections supported in the range of {lean}`ι`, read in the
+coordinates of {lean}`e` through {lean}`ι`, represents the composite of {lean}`L` with
+{lean}`e.localSectionₗ ι` on $`C_c(\Omega, F)` against the pulled-back measure. -/
 private theorem apply_localSectionₗ_eq_integral_comap [SecondCountableTopology B]
     (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩).2‖ = ‖v‖) (hι : IsOpenEmbedding ι)
     (hιe : range ι ⊆ e.baseSet) {μ : Measure B} {η : ∀ x, E x}
@@ -213,10 +223,11 @@ private theorem apply_localSectionₗ_eq_integral_comap [SecondCountableTopology
     rw [hS, e.inner_localSection_apply_right he hι.injective hιe]
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- **Uniqueness in the local Riesz representation for sections.** Over a second-countable base,
-two measures that are finite on the compact subsets of the range of `ι`, with a.e.-strongly
-measurable sections of norm one almost everywhere, that represent `L` on the sections supported in
-the range of `ι` agree on the range of `ι`, and so do the sections, almost everywhere. -/
+/-- *Uniqueness in the local Riesz representation for sections.* Over a second-countable base, two
+measures that are finite on the compact subsets of the range of {lean}`ι`, with a.e.-strongly
+measurable sections of norm one almost everywhere, that represent {lean}`L` on the sections
+supported in the range of {lean}`ι` agree on the range of {lean}`ι`, and so do the sections, almost
+everywhere. -/
 theorem restrict_eq_and_ae_eq_of_local_apply_eq_integral_inner [SecondCountableTopology B]
     (he : ∀ b ∈ e.baseSet, ∀ v : E b, ‖(e ⟨b, v⟩).2‖ = ‖v‖) (hι : IsOpenEmbedding ι)
     (hιe : range ι ⊆ e.baseSet) {μ₁ μ₂ : Measure B} {η₁ η₂ : ∀ x, E x}
@@ -261,13 +272,13 @@ variable {B F : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [InnerProduct
   {L : compactlySupportedSections F E →ₗ[ℝ] ℝ}
 
 variable (L) in
-/-- The supremum of `L X` over the sections `X` of norm at most one supported in `W`. -/
+/-- The supremum of $`L(X)` over the sections $`X` of norm at most one supported in {lean}`W`. -/
 private def supOn (W : Set B) : ℝ≥0∞ :=
   ⨆ (X : compactlySupportedSections F E) (_ : tsupport (fun x ↦ ‖(X : ∀ x, E x) x‖) ⊆ W)
     (_ : ∀ x, ‖(X : ∀ x, E x) x‖ ≤ 1), ENNReal.ofReal (L X)
 
 variable (L) in
-/-- A pair `(μ, η)` represents `L` on the sections supported in `W`. -/
+/-- A pair $`(\mu, \eta)` represents {lean}`L` on the sections supported in {lean}`W`. -/
 private structure IsRepOn (W : Set B) (μ : Measure B) (η : ∀ x, E x) : Prop where
   finite : ∀ K, IsCompact K → K ⊆ W → μ K < ∞
   meas : AEStronglyMeasurableSection ℝ F μ η
@@ -282,7 +293,7 @@ private theorem IsRepOn.mono {W W' : Set B} {μ : Measure B} {η : ∀ x, E x}
     fun X hX ↦ h.rep X (hX.trans hW)⟩
 
 include H in
-/-- Every point has an open neighbourhood `U` on which `L` has a representation, with the
+/-- Every point has an open neighbourhood $`U` on which {lean}`L` has a representation, with the
 open-set formula, and on whose open subsets representations are unique. -/
 private theorem exists_nhds_isRepOn [SecondCountableTopology B]
     (hL : ∀ K : Set B, IsCompact K → ∃ C : ℝ, ∀ X : compactlySupportedSections F E,
@@ -312,8 +323,8 @@ private theorem exists_nhds_isRepOn [SecondCountableTopology B]
       h₁.meas h₂.meas h₁.norm h₂.norm h₁.rep h₂.rep
 
 include H in
-/-- The local representations glue along a countable cover to a pair `(μ, η)` that represents `L`
-on each set of the cover, with the open-set formula on its open subsets. -/
+/-- The local representations glue along a countable cover to a pair $`(\mu, \eta)` that represents
+{lean}`L` on each set of the cover, with the open-set formula on its open subsets. -/
 private theorem exists_glued [SecondCountableTopology B]
     [Nonempty B]
     (hL : ∀ K : Set B, IsCompact K → ∃ C : ℝ, ∀ X : compactlySupportedSections F E,
@@ -359,7 +370,7 @@ private theorem exists_glued [SecondCountableTopology B]
 omit [IsContinuousRiemannianBundle F E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H]
   [ChartedSpace H B] [T2Space B] [BorelSpace B] in
 /-- On a set of finite measure with the open-set formula, some section of norm at most one
-supported there has `L X` within `δ` of the measure. -/
+supported there has $`L(X)` within {lean}`δ` of the measure. -/
 private theorem exists_le_apply_add {μ : Measure B} {W : Set B} (hW : μ W = supOn L W)
     (hfin : μ W < ∞) {δ : ℝ} (hδ : 0 < δ) :
     ∃ X : compactlySupportedSections F E, tsupport (fun x ↦ ‖(X : ∀ x, E x) x‖) ⊆ W ∧
@@ -380,9 +391,9 @@ private theorem exists_le_apply_add {μ : Measure B} {W : Set B} (hW : μ W = su
 variable [SecondCountableTopology B] {μ : Measure B} {η : ∀ x, E x} {V : ℕ → Set B}
 
 omit [FiniteDimensional ℝ H] [ChartedSpace H B] [FiniteDimensional ℝ F] in
-/-- A pair that represents `L` on each set of an open cover represents `L`: a partition of unity
-subordinate to the cover splits each section into finitely many sections supported in the sets of
-the cover. -/
+/-- A pair that represents {lean}`L` on each set of an open cover represents {lean}`L`: a partition
+of unity subordinate to the cover splits each section into finitely many sections supported in the
+sets of the cover. -/
 private theorem apply_eq_integral_of_isRepOn [LocallyCompactSpace B] [IsFiniteMeasureOnCompacts μ]
     (hVo : ∀ n, IsOpen (V n)) (hVu : ⋃ n, V n = univ) (hrep : ∀ n, IsRepOn L (V n) μ η)
     (X : compactlySupportedSections F E) : L X = ∫ x, ⟪η x, (X : ∀ x, E x) x⟫ ∂μ := by
@@ -412,8 +423,8 @@ private theorem apply_eq_integral_of_isRepOn [LocallyCompactSpace B] [IsFiniteMe
 
 omit [FiniteDimensional ℝ H] [ChartedSpace H B] [IsContinuousRiemannianBundle F E]
   [FiniteDimensional ℝ F] [SecondCountableTopology B] [T2Space B] [BorelSpace B] in
-/-- A representing pair bounds `L` on the sections of norm at most one supported in `W` by
-`μ W`. -/
+/-- A representing pair bounds {lean}`L` on the sections of norm at most one supported in {lean}`W`
+by {lean}`μ W`. -/
 private theorem supOn_le_of_apply_eq_integral (hη : ∀ᵐ x ∂μ, ‖η x‖ = 1)
     (hrep : ∀ X : compactlySupportedSections F E, L X = ∫ x, ⟪η x, (X : ∀ x, E x) x⟫ ∂μ)
     (W : Set B) : supOn L W ≤ μ W :=
@@ -422,8 +433,9 @@ private theorem supOn_le_of_apply_eq_integral (hη : ∀ᵐ x ∂μ, ‖η x‖ 
       (eNorm_integral_inner_le_measure (hη.mono fun _ h ↦ h.le) hX hXW)
 
 omit [FiniteDimensional ℝ H] [ChartedSpace H B] [T2Space B] [FiniteDimensional ℝ F] in
-/-- The loss in replacing the unit section `η` by a section `X` of norm at most one, weighted by a
-cutoff `a ≤ 1` vanishing off `S`, is at most the loss `μ S - L X` on all of `S`. -/
+/-- The loss in replacing the unit section {lean}`η` by a section {lean}`X` of norm at most one,
+weighted by a cutoff $`a \le 1` vanishing off {lean}`S`, is at most the loss $`\mu S - L X` on all
+of {lean}`S`. -/
 private theorem integral_sub_apply_smul_le [IsFiniteMeasureOnCompacts μ]
     (hηm : AEStronglyMeasurableSection ℝ F μ η) (hη : ∀ᵐ x ∂μ, ‖η x‖ = 1)
     (hrep : ∀ X : compactlySupportedSections F E, L X = ∫ x, ⟪η x, (X : ∀ x, E x) x⟫ ∂μ)
@@ -451,8 +463,8 @@ private theorem integral_sub_apply_smul_le [IsFiniteMeasureOnCompacts μ]
 omit [FiniteDimensional ℝ H] [ChartedSpace H B] [IsContinuousRiemannianBundle F E]
   [FiniteDimensional ℝ F] [SecondCountableTopology B] [T2Space B] [MeasurableSpace B]
   [BorelSpace B] in
-/-- A sum `∑ aᵢ • Xᵢ` of sections of norm at most one, with nonnegative weights of sum at most one,
-has norm at most one, and is supported in the union of the supports of the `Xᵢ`. -/
+/-- A sum $`\sum_i a_i \bullet X_i` of sections of norm at most one, with nonnegative weights of sum
+at most one, has norm at most one, and is supported in the union of the supports of the $`X_i`. -/
 private theorem norm_le_one_and_tsupport_subset_of_sum (t : Finset ℕ) {a : ℕ → B → ℝ}
     (ha0 : ∀ i x, 0 ≤ a i x) (ha1 : ∀ x, ∑ i ∈ t, a i x ≤ 1)
     (X : ℕ → compactlySupportedSections F E) (hX : ∀ i x, ‖(X i : ∀ x, E x) x‖ ≤ 1)
@@ -472,10 +484,11 @@ private theorem norm_le_one_and_tsupport_subset_of_sum (t : Finset ℕ) {a : ℕ
     exact right_ne_zero_of_smul hix
 
 omit [FiniteDimensional ℝ H] [ChartedSpace H B] [FiniteDimensional ℝ F] in
-/-- A cutoff `χ` with values in `[0, 1]` and compact support in an open set `W'` of compact
-closure is split by a partition of unity into finitely many pieces supported in sets of the cover;
-on each piece a nearly optimal section exists by the local formula, and their weighted sum is a
-section `Y` of norm at most one supported in `W'` with `∫ χ dμ - ε ≤ L Y`. -/
+/-- A cutoff {lean}`χ` with values in $`[0, 1]` and compact support in an open set {lean}`W'` of
+compact closure is split by a partition of unity into finitely many pieces supported in sets of the
+cover; on each piece a nearly optimal section exists by the local formula, and their weighted sum is
+a section $`Y` of norm at most one supported in {lean}`W'` with
+$`\int \chi \, d\mu - \varepsilon \le L(Y)`. -/
 private theorem exists_integral_sub_le_apply [LocallyCompactSpace B] [IsFiniteMeasureOnCompacts μ]
     (hVo : ∀ n, IsOpen (V n)) (hVu : ⋃ n, V n = univ) (hrep : ∀ n, IsRepOn L (V n) μ η)
     (hsup : ∀ n W, IsOpen W → W ⊆ V n → μ W = supOn L W)
@@ -523,9 +536,9 @@ private theorem exists_integral_sub_le_apply [LocallyCompactSpace B] [IsFiniteMe
   linarith
 
 omit [FiniteDimensional ℝ H] [ChartedSpace H B] [FiniteDimensional ℝ F] in
-/-- The open-set formula, inequality `μ K ≤ sup`: a cutoff `χ` of `K` supported in `W` has
-integral at least `μ K`, and nearly optimal sections for it exist by
-`exists_integral_sub_le_apply`. -/
+/-- The open-set formula, inequality $`\mu K \le \sup`: a cutoff $`\chi` of {lean}`K` supported in
+{lean}`W` has integral at least {lean}`μ K`, and nearly optimal sections for it exist by
+{name}`exists_integral_sub_le_apply`. -/
 private theorem measure_le_supOn [LocallyCompactSpace B] [IsFiniteMeasureOnCompacts μ]
     (hVo : ∀ n, IsOpen (V n)) (hVu : ⋃ n, V n = univ) (hrep : ∀ n, IsRepOn L (V n) μ η)
     (hsup : ∀ n W, IsOpen W → W ⊆ V n → μ W = supOn L W)
@@ -549,14 +562,14 @@ private theorem measure_le_supOn [LocallyCompactSpace B] [IsFiniteMeasureOnCompa
       exact le_iSup₂_of_le Y (hYW.trans (subset_closure.trans hW'W)) (le_iSup_of_le hY1 le_rfl)
 
 include H in
-/-- **The Riesz representation theorem for sections of a Riemannian vector bundle.** Let `E` be a
-continuous Riemannian vector bundle of finite rank over a Hausdorff, second-countable manifold `B`
-modelled on a finite-dimensional space. A linear functional `L` on the compactly supported
-continuous sections of `E` that is bounded above on the sections of norm at most one supported in
-each compact set is integration against a measure `μ`, finite on compact sets, with an
-a.e.-strongly measurable section `η` of norm one `μ`-almost everywhere:
-`L X = ∫ ⟪η x, X x⟫ dμ(x)`. On each open set `W`, `μ W` is the supremum of `L X` over the sections
-`X` of norm at most one supported in `W`. -/
+/-- *The Riesz representation theorem for sections of a Riemannian vector bundle.* Let {lean}`E` be
+a continuous Riemannian vector bundle of finite rank over a Hausdorff, second-countable manifold
+{lean}`B` modelled on a finite-dimensional space. A linear functional {lean}`L` on the compactly
+supported continuous sections of {lean}`E` that is bounded above on the sections of norm at most one
+supported in each compact set is integration against a measure $`\mu`, finite on compact sets, with
+an a.e.-strongly measurable section $`\eta` of norm one $`\mu`-almost everywhere:
+$`L(X) = \int \langle \eta(x), X(x) \rangle \, d\mu(x)`. On each open set $`W`, $`\mu W` is the
+supremum of $`L(X)` over the sections $`X` of norm at most one supported in $`W`. -/
 theorem exists_apply_eq_integral_inner_section
     (hL : ∀ K : Set B, IsCompact K → ∃ C : ℝ, ∀ X : compactlySupportedSections F E,
       tsupport (fun x ↦ ‖(X : ∀ x, E x) x‖) ⊆ K → (∀ x, ‖(X : ∀ x, E x) x‖ ≤ 1) → L X ≤ C) :
@@ -598,7 +611,7 @@ theorem exists_le_of_apply_eq_integral_inner_section {μ : Measure B} [IsFiniteM
   exact ENNReal.toReal_mono hK.measure_lt_top.ne (eNorm_integral_inner_le_measure hη hX hXK)
 
 include H in
-/-- **Uniqueness in the Riesz representation theorem for sections.** Two measures finite on
+/-- *Uniqueness in the Riesz representation theorem for sections.* Two measures finite on
 compact sets, with a.e.-strongly measurable sections of norm one almost everywhere, that represent
 the same functional on the compactly supported continuous sections are equal, and the sections
 agree almost everywhere. -/

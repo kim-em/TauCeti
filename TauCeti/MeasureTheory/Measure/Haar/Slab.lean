@@ -11,22 +11,30 @@ public import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of a slab inside a ball
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space of dimension
-`d`, and let `ν` be a unit vector. The part of a ball `B(x, ρ)` lying in the slab
-`{z | a < ⟪z - x, ν⟫ < b}` of width `b - a` has measure at most `2^{d+1} (b - a) / ρ` times that of
-the ball (`MeasureTheory.Measure.addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le`).
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space of dimension
+$`d`, and let $`\nu` be a unit vector. The part of a ball $`B(x, \rho)` lying in the slab
+$`\{z \mid a < \langle z - x, \nu\rangle < b\}` of width $`b - a` has measure at most
+$`2^{d+1} (b - a) / \rho` times that of the ball
+({forward}`MeasureTheory.Measure.addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le`).
 
-The half-spaces `{z | ⟪z - x, ν⟫ < b}` and the slabs `{z | a < ⟪z - x, ν⟫ < b}` are measurable
-(`TauCeti.measurableSet_setOf_inner_sub_lt`, `TauCeti.measurableSet_setOf_inner_sub_mem_Ioo`).
+The half-spaces $`\{z \mid \langle z - x, \nu\rangle < b\}` and the slabs
+$`\{z \mid a < \langle z - x, \nu\rangle < b\}` are measurable
+({forward}`TauCeti.measurableSet_setOf_inner_sub_lt`,
+{forward}`TauCeti.measurableSet_setOf_inner_sub_mem_Ioo`).
 
-The proof uses only the translation invariance of `μ` and the doubling of balls: for
-`N = ⌊ρ / (b - a)⌋` the translates of the set by `k (b - a) ν`, `0 ≤ k < N`, are pairwise
-disjoint, since they lie in the disjoint slabs `{a + k (b - a) < ⟪z - x, ν⟫ < b + k (b - a)}`, and
-they all lie in `B(x, 2ρ)`, so `N μ(B(x, ρ) ∩ slab) ≤ μ(B(x, 2ρ)) = 2^d μ(B(x, ρ))`.
+The proof uses only the translation invariance of $`\mu` and the doubling of balls: for
+$`N = \lfloor\rho / (b - a)\rfloor` the translates of the set by $`k (b - a) \nu`, $`0 \le k < N`,
+are pairwise disjoint, since they lie in the disjoint slabs
+$`\{a + k (b - a) < \langle z - x, \nu\rangle < b + k (b - a)\}`, and they all lie in
+$`B(x, 2\rho)`, so
+$`N \mu(B(x, \rho) \cap \mathrm{slab}) \le \mu(B(x, 2\rho)) = 2^d \mu(B(x, \rho))`.
 
 A thin slab is the region between two parallel hyperplanes. Bounds of this kind measure how much
 of a ball a flat boundary layer occupies, for instance near the boundary of a Reifenberg-flat
@@ -43,12 +51,14 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- The half-space `{z | ⟪z - x, ν⟫ < b}` below a level of `z ↦ ⟪z - x, ν⟫` is measurable. -/
+/-- The half-space $`\{z \mid \langle z - x, \nu\rangle < b\}` below a level of
+{lean}`fun z : E => ⟪z - x, ν⟫_ℝ` is measurable. -/
 theorem measurableSet_setOf_inner_sub_lt (x ν : E) (b : ℝ) :
     MeasurableSet {z : E | ⟪z - x, ν⟫_ℝ < b} :=
   (isOpen_setOf_inner_sub_lt x ν b).measurableSet
 
-/-- The slab `{z | a < ⟪z - x, ν⟫ < b}` between two levels of `z ↦ ⟪z - x, ν⟫` is measurable. -/
+/-- The slab $`\{z \mid a < \langle z - x, \nu\rangle < b\}` between two levels of
+{lean}`fun z : E => ⟪z - x, ν⟫_ℝ` is measurable. -/
 theorem measurableSet_setOf_inner_sub_mem_Ioo (x ν : E) (a b : ℝ) :
     MeasurableSet {z : E | ⟪z - x, ν⟫_ℝ ∈ Ioo a b} :=
   measurableSet_Ioo.preimage (by fun_prop : Continuous fun z : E => ⟪z - x, ν⟫_ℝ).measurable
@@ -60,9 +70,10 @@ namespace MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- `N` translates of the part of `B(x, ρ)` in the slab `{a < ⟪z - x, ν⟫ < b}` by multiples of
-`(b - a) ν` are pairwise disjoint and, when `N (b - a) ≤ ρ`, lie in `B(x, 2ρ)`. Hence `N` times
-its measure is at most `μ(B(x, 2ρ)) = 2^d μ(B(x, ρ))`. -/
+/-- {lean}`N` translates of the part of $`B(x, \rho)` in the slab
+$`\{a < \langle z - x, \nu\rangle < b\}` by multiples of $`(b - a) \nu` are pairwise disjoint and,
+when $`N (b - a) \le \rho`, lie in $`B(x, 2\rho)`. Hence {lean}`N` times its measure is at most
+$`\mu(B(x, 2\rho)) = 2^d \mu(B(x, \rho))`. -/
 private theorem natCast_mul_addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le {ν : E} (hν : ‖ν‖ = 1)
     (x : E) {ρ a b : ℝ} (hab : a < b) {N : ℕ} (hN : N * (b - a) ≤ ρ) :
     (N : ℝ≥0∞) * μ (ball x ρ ∩ {z | ⟪z - x, ν⟫_ℝ ∈ Ioo a b}) ≤
@@ -112,10 +123,10 @@ private theorem natCast_mul_addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le {ν : 
         (measure_biUnion_finset hdisj fun k _ => hSm.preimage (measurable_id.add_const _)).symm
     _ ≤ μ (ball x (2 * ρ)) := measure_mono (iUnion₂_subset hsub)
 
-/-- **The measure of a slab inside a ball.** For an additive Haar measure `μ` on a
-finite-dimensional real inner product space of dimension `d` and a unit vector `ν`, the part of
-the ball `B(x, ρ)` in the slab `{z | a < ⟪z - x, ν⟫ < b}` has measure at most
-`2^{d+1} (b - a) / ρ` times the measure of the ball. -/
+/-- *The measure of a slab inside a ball.* For an additive Haar measure {lean}`μ` on a
+finite-dimensional real inner product space of dimension $`d` and a unit vector {lean}`ν`, the part
+of the ball $`B(x, \rho)` in the slab $`\{z \mid a < \langle z - x, \nu\rangle < b\}` has measure at
+most $`2^{d+1} (b - a) / \rho` times the measure of the ball. -/
 theorem addHaar_ball_inter_setOf_inner_sub_mem_Ioo_le {ν : E} (hν : ‖ν‖ = 1) (x : E)
     (ρ a b : ℝ) :
     μ (ball x ρ ∩ {z | ⟪z - x, ν⟫_ℝ ∈ Ioo a b}) ≤

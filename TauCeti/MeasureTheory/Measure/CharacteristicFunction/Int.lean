@@ -9,30 +9,35 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic function of a measure on the integers
 
-A finite measure `μ` on `ℤ` is read on the line through its image `μ.map (Int.cast : ℤ → ℝ)`.
-The characteristic function `φ(t) = ∫ exp(i t k) dμ(k)` of that image is a Fourier series in `t`:
-it has period `2π`, and the masses of `μ` are its Fourier coefficients,
+A finite measure $`\mu` on $`\mathbb{Z}` is read on the line through its image
+{forward_lean}`(μ : MeasureTheory.Measure ℤ).map (Int.cast : ℤ → ℝ)`. The characteristic function
+$`\varphi(t) = \int \exp(i t k) \, d\mu(k)` of that image is a Fourier series in $`t`: it has period
+$`2\pi`, and the masses of $`\mu` are its Fourier coefficients,
 
-`μ {k} = (2π)⁻¹ ∫_{-π}^{π} exp(-i t k) φ(t) dt`.
+$`\mu\{k\} = (2\pi)^{-1} \int_{-\pi}^{\pi} \exp(-i t k) \, \varphi(t) \, dt`.
 
-This inversion formula on the integers expresses the local probabilities `P(S = k)` of an
-integer-valued random variable `S` through its characteristic function. Its forms for sums of
-independent integer random variables are in `TauCeti.Probability.Independence.IntInversion`.
+This inversion formula on the integers expresses the local probabilities $`P(S = k)` of an
+integer-valued random variable $`S` through its characteristic function. Its forms for sums of
+independent integer random variables are in
+{module -checked}`TauCeti.Probability.Independence.IntInversion`.
 
 ## Main results
 
-* `MeasureTheory.periodic_charFun_map_intCast`: the characteristic function of an integer law has
-  period `2π`.
-* `MeasureTheory.measureReal_singleton_eq_integral_charFun_map_intCast`: inversion on the
+* {forward}`MeasureTheory.periodic_charFun_map_intCast`: the characteristic function of an integer
+  law has period $`2\pi`.
+* {forward}`MeasureTheory.measureReal_singleton_eq_integral_charFun_map_intCast`: inversion on the
   integers.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Exercise 3.3.2 (ii).
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Exercise 3.3.2 (ii).
 -/
 
 public section
@@ -43,15 +48,16 @@ namespace MeasureTheory
 
 variable (μ : Measure ℤ)
 
-/-- The characteristic function of the image on the line of a measure `μ` on `ℤ`, as an integral
-over `ℤ`. -/
+/-- The characteristic function of the image on the line of a measure {lean}`μ` on $`\mathbb{Z}`, as
+an integral over $`\mathbb{Z}`. -/
 theorem charFun_map_intCast_apply (t : ℝ) :
     charFun (μ.map (Int.cast : ℤ → ℝ)) t = ∫ k, cexp (t * k * I) ∂μ := by
   rw [charFun_apply_real, integral_map (measurable_of_countable _).aemeasurable
     (Continuous.aestronglyMeasurable (by fun_prop))]
   simp only [ofReal_intCast]
 
-/-- The characteristic function of a measure on `ℤ`, read on the line, has period `2π`. -/
+/-- The characteristic function of a measure on $`\mathbb{Z}`, read on the line, has period $`2\pi`.
+-/
 theorem periodic_charFun_map_intCast :
     Function.Periodic (charFun (μ.map (Int.cast : ℤ → ℝ))) (2 * π) := by
   intro t
@@ -60,9 +66,9 @@ theorem periodic_charFun_map_intCast :
   rw [exp_eq_exp_iff_exists_int]
   exact ⟨k, by push_cast; ring⟩
 
-/-- **Inversion on the integers.** The mass of a finite measure `μ` on `ℤ` at `k` is the `k`-th
-Fourier coefficient of the characteristic function `φ` of its image on the line:
-`μ {k} = (2π)⁻¹ ∫_{-π}^{π} exp(-i t k) φ(t) dt`. -/
+/-- *Inversion on the integers.* The mass of a finite measure {lean}`μ` on $`\mathbb{Z}` at
+{lean}`k` is the {lean}`k`-th Fourier coefficient of the characteristic function $`\varphi` of its
+image on the line: $`\mu\{k\} = (2\pi)^{-1} \int_{-\pi}^{\pi} \exp(-i t k) \, \varphi(t) \, dt`. -/
 theorem measureReal_singleton_eq_integral_charFun_map_intCast [IsFiniteMeasure μ] (k : ℤ) :
     (μ.real {k} : ℂ) = (2 * π : ℂ)⁻¹ *
       ∫ t in -π..π, cexp (-(t * k * I)) * charFun (μ.map (Int.cast : ℤ → ℝ)) t := by

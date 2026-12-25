@@ -9,23 +9,26 @@ public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
 import Mathlib.MeasureTheory.Integral.Indicator
 import TauCeti.MeasureTheory.Measure.Typeclasses.NoAtoms
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Allocating disjoint sets of prescribed mass in a laminar family
 
-Let `μ` be an atomless measure on a standard Borel space. The main result is a Hall-type
-theorem for a graded laminar family of sets of finite measure. Each member `A i` has a
-level `lvl i`. Distinct members of one level are disjoint, and a member of a deeper level lies
-inside or is disjoint from each member of a shallower level. If every member `A i` has room for
-its own demand `m i` together with the demands of all members strictly below it, then there are
-pairwise disjoint measurable sets `Z i ⊆ A i` with `μ (Z i) = m i`. This holds although the
-family may be infinitely deep.
+Let $`\mu` be an atomless measure on a standard Borel space. The main result is a Hall-type theorem
+for a graded laminar family of sets of finite measure. Each member $`A(i)` has a level
+$`\operatorname{lvl}(i)`. Distinct members of one level are disjoint, and a member of a deeper level
+lies inside or is disjoint from each member of a shallower level. If every member $`A(i)` has room
+for its own demand $`m(i)` together with the demands of all members strictly below it, then there
+are pairwise disjoint measurable sets $`Z i \subseteq A i` with $`\mu(Z(i)) = m(i)`. This holds
+although the family may be infinitely deep.
 
-The proof follows Pratelli. For each `n` the demands of levels below `n` are allocated. To pass
-to `n + 1`, the members of level `n` take any sets of the right mass; then, from level `n - 1`
-up to level `0`, each member gives up what the members below it now occupy and takes the same
+The proof follows Pratelli. For each $`n` the demands of levels below $`n` are allocated. To pass
+to $`n + 1`, the members of level $`n` take any sets of the right mass; then, from level $`n - 1`
+up to level $`0`, each member gives up what the members below it now occupy and takes the same
 mass from free room in its own set, chosen by Sierpiński's theorem
-`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton`. A member loses at most the
+{name}`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton`. A member loses at most the
 mass newly demanded below it, so each allocated set changes by summable amounts, and the
 Borel--Cantelli lemma lets the allocations converge.
 
@@ -36,7 +39,7 @@ transport plan puts on its rectangle.
 
 ## Main statements
 
-* `MeasureTheory.Measure.exists_disjoint_subset_measure_eq_of_laminar`: the laminar
+* {forward}`MeasureTheory.Measure.exists_disjoint_subset_measure_eq_of_laminar`: the laminar
   allocation theorem.
 
 ## References
@@ -57,7 +60,7 @@ section Combinatorics
 
 variable {X ι : Type*} {A : ι → Set X} {lvl : ι → ℕ} {m : ι → ℝ≥0∞}
 
-/-- The indices of the members of the family strictly below the member `i`. -/
+/-- The indices of the members of the family strictly below the member {lean}`i`. -/
 private def below (A : ι → Set X) (lvl : ι → ℕ) (i : ι) : Set ι :=
   {j | lvl i < lvl j ∧ A j ⊆ A i}
 
@@ -69,7 +72,8 @@ private theorem below_inter_subset {n ℓ : ℕ} {i : ι} (hi : lvl i = ℓ) :
     below A lvl i ∩ {j | lvl j ≤ n} ⊆ {j | ℓ + 1 ≤ lvl j ∧ lvl j ≤ n} :=
   fun _ hj ↦ ⟨hi ▸ hj.1.1, hj.2⟩
 
-/-- Replacing the part `s ∩ t` of `s` by `u` moves `s` by at most `u ∪ (s ∩ t)`. -/
+/-- Replacing the part $`s \cap t` of {lean}`s` by {lean}`u` moves {lean}`s` by at most
+$`u \cup (s \cap t)`. -/
 private theorem symmDiff_sdiff_union_subset (s t u : Set X) : ((s \ t) ∪ u) ∆ s ⊆ u ∪ (s ∩ t) := by
   intro x hx
   simp only [mem_symmDiff, mem_union, Set.mem_sdiff, mem_inter_iff] at hx ⊢
@@ -79,7 +83,8 @@ end Combinatorics
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- Replacing the part `s ∩ t` of `s` by a disjoint set `u` of the same mass keeps the mass. -/
+/-- Replacing the part $`s \cap t` of {lean}`s` by a disjoint set {lean}`u` of the same mass keeps
+the mass. -/
 private theorem measure_sdiff_union_eq {μ : Measure X} {s t u : Set X} (ht : MeasurableSet t)
     (hu : MeasurableSet u) (hus : Disjoint u s) (hμu : μ u = μ (s ∩ t)) :
     μ ((s \ t) ∪ u) = μ s := by
@@ -90,8 +95,8 @@ section Laminar
 variable {ι : Type*} [Countable ι] {μ : Measure X} {A : ι → Set X} {lvl : ι → ℕ}
   {m : ι → ℝ≥0∞}
 
-/-- `Z` allocates the demands of the members indexed by `S`: on `S`, the sets `Z i` are
-measurable, pairwise disjoint, contained in `A i`, and of measure `m i`. -/
+/-- {lean}`Z` allocates the demands of the members indexed by {lean}`S`: on {lean}`S`, the sets
+$`Z(i)` are measurable, pairwise disjoint, contained in $`A(i)`, and of measure $`m(i)`. -/
 private structure IsAlloc (μ : Measure X) (A : ι → Set X) (m : ι → ℝ≥0∞) (S : Set ι)
     (Z : ι → Set X) : Prop where
   measurableSet : ∀ i ∈ S, MeasurableSet (Z i)
@@ -115,14 +120,15 @@ private theorem IsAlloc.measurableSet_biUnion {S T : Set ι} {Z : ι → Set X}
     (h : IsAlloc μ A m S Z) (hT : T ⊆ S) : MeasurableSet (⋃ j ∈ T, Z j) :=
   .biUnion T.to_countable fun j hj ↦ h.measurableSet j (hT hj)
 
-/-- The part of `A i` that `W` assigns to the members strictly below `i`, up to level `n`. -/
+/-- The part of {lean}`A i` that {lean}`W` assigns to the members strictly below {lean}`i`, up to
+level {lean}`n`. -/
 private def occupied (A : ι → Set X) (lvl : ι → ℕ) (n : ℕ) (W : ι → Set X) (i : ι) : Set X :=
   ⋃ j ∈ below A lvl i ∩ {j | lvl j ≤ n}, W j
 
-/-- `Reallocated μ A lvl m n Z ℓ`: starting from an allocation `Z` of the levels below `n`, the
-levels from `ℓ` to `n` have been reallocated by some `W`. The old set of a reallocated member
-below level `n` is covered by its new set together with the new sets below it, and it moved by
-at most twice the demand at level `n` below it. -/
+/-- {lean}`Reallocated μ A lvl m n Z ℓ`: starting from an allocation {lean}`Z` of the levels below
+{lean}`n`, the levels from {lean}`ℓ` to {lean}`n` have been reallocated by some $`W`. The old set of
+a reallocated member below level {lean}`n` is covered by its new set together with the new sets
+below it, and it moved by at most twice the demand at level {lean}`n` below it. -/
 private def Reallocated (μ : Measure X) (A : ι → Set X) (lvl : ι → ℕ) (m : ι → ℝ≥0∞) (n : ℕ)
     (Z : ι → Set X) (ℓ : ℕ) : Prop :=
   ∃ W : ι → Set X, IsAlloc μ A m {i | ℓ ≤ lvl i ∧ lvl i ≤ n} W ∧
@@ -143,7 +149,7 @@ private theorem occupied_subset (hW : IsAlloc μ A m {i | ℓ + 1 ≤ lvl i ∧ 
     (hi : lvl i = ℓ) : occupied A lvl n W i ⊆ A i :=
   iUnion₂_subset fun j hj ↦ (hW.subset j (below_inter_subset hi hj)).trans hj.1.2
 
-/-- A member loses at most the demand newly added at level `n` below it: its old set is
+/-- A member loses at most the demand newly added at level {lean}`n` below it: its old set is
 disjoint from the old sets below it, which the new sets below it still cover. -/
 private theorem measure_inter_occupied_le (hZ : IsAlloc μ A m {j | lvl j < n} Z)
     (hW : IsAlloc μ A m {j | ℓ + 1 ≤ lvl j ∧ lvl j ≤ n} W) (hi : lvl i = ℓ) (hℓn : ℓ < n)
@@ -177,7 +183,8 @@ private theorem measure_inter_occupied_le (hZ : IsAlloc μ A m {j | lvl j < n} Z
           · simp [hj, not_le.2 h, not_lt.2 h.le, h.ne']
         · simp [hj]
 
-/-- The free room in `A i`, outside its old set and the new sets below it, holds what it lost. -/
+/-- The free room in {lean}`A i`, outside its old set and the new sets below it, holds what it lost.
+-/
 private theorem measure_inter_occupied_le_sdiff (hZ : IsAlloc μ A m {j | lvl j < n} Z)
     (hW : IsAlloc μ A m {j | ℓ + 1 ≤ lvl j ∧ lvl j ≤ n} W) (hi : lvl i = ℓ) (hℓn : ℓ < n)
     (hAi : μ (A i) ≠ ∞) (hm : ∀ i, m i + ∑' j, (below A lvl i).indicator m j ≤ μ (A i)) :
@@ -193,8 +200,8 @@ private theorem measure_inter_occupied_le_sdiff (hZ : IsAlloc μ A m {j | lvl j 
   exact (add_le_add le_rfl (_root_.tsum_le_tsum fun j ↦
     indicator_le_indicator_of_subset inter_subset_left (fun _ ↦ zero_le) j)).trans (hm i)
 
-/-- A member of level `ℓ` whose old set loses its part occupied below it, and gains a set `G` of
-the same mass, moves by at most twice the demand at level `n` below it. -/
+/-- A member of level {lean}`ℓ` whose old set loses its part occupied below it, and gains a set
+{lean}`G` of the same mass, moves by at most twice the demand at level {lean}`n` below it. -/
 private theorem measure_symmDiff_sdiff_union_le (hZ : IsAlloc μ A m {j | lvl j < n} Z)
     (hW : IsAlloc μ A m {j | ℓ + 1 ≤ lvl j ∧ lvl j ≤ n} W) (hi : lvl i = ℓ) (hℓn : ℓ < n)
     (hAi : μ (A i) ≠ ∞) (hcov : ∀ j, ℓ + 1 ≤ lvl j → lvl j < n → Z j ⊆ W j ∪ occupied A lvl n W j)
@@ -212,8 +219,8 @@ private theorem measure_symmDiff_sdiff_union_le (hZ : IsAlloc μ A m {j | lvl j 
 end Reallocation
 
 omit [Countable ι] in
-/-- From the first stage allocating `i` on, the stages of `i` move by at most twice the demand
-below `i` in total, which is at most `2 * μ (A i)`. -/
+/-- From the first stage allocating {lean}`i` on, the stages of {lean}`i` move by at most twice the
+demand below {lean}`i` in total, which is at most {lean}`2 * μ (A i)`. -/
 private theorem tsum_measure_symmDiff_stages_le
     (hm : ∀ i, m i + ∑' j, (below A lvl i).indicator m j ≤ μ (A i)) {Zs : ℕ → ι → Set X}
     (hZs : ∀ n i, lvl i < n →
@@ -245,9 +252,9 @@ variable [StandardBorelSpace X] [NullSingletonClass μ]
 include hA hAfin hlvl hlam
 
 omit [StandardBorelSpace X] [NullSingletonClass μ] hA hAfin in
-/-- Replacing the old sets of the members of level `ℓ` by `(Z i \ occupied) ∪ G i`, with `G i` a
-measurable set of the right mass in the free room of `A i`, keeps an allocation of the levels from
-`ℓ` to `n`. -/
+/-- Replacing the old sets of the members of level {lean}`ℓ` by
+$`(Z(i) \setminus \operatorname{occupied}) \cup G(i)`, with $`G(i)` a measurable set of the right
+mass in the free room of $`A(i)`, keeps an allocation of the levels from {lean}`ℓ` to {lean}`n`. -/
 private theorem isAlloc_reallocate {G W' : ι → Set X}
     (hZ : IsAlloc μ A m {i | lvl i < n} Z) (hW : IsAlloc μ A m {i | ℓ + 1 ≤ lvl i ∧ lvl i ≤ n} W)
     (hℓn : ℓ < n) (hGsub : ∀ i, lvl i = ℓ → G i ⊆ A i \ (Z i ∪ occupied A lvl n W i))
@@ -294,8 +301,8 @@ private theorem isAlloc_reallocate {G W' : ι → Set X}
     · rw [Function.onFun, hW'gt h, hW'gt h']
       exact hW.disjoint ⟨h, hi.2⟩ ⟨h', hj.2⟩ hij
 
-/-- Reallocating one more level. Each member `i` of level `ℓ` gives up the part of its old set
-now occupied below it and takes the same mass from the free room of `A i`. -/
+/-- Reallocating one more level. Each member $`i` of level {lean}`ℓ` gives up the part of its old
+set now occupied below it and takes the same mass from the free room of $`A(i)`. -/
 private theorem reallocated_of_succ
     (hm : ∀ i, m i + ∑' j, (below A lvl i).indicator m j ≤ μ (A i)) {n ℓ : ℕ} {Z : ι → Set X}
     (hZ : IsAlloc μ A m {i | lvl i < n} Z) (hℓn : ℓ < n)
@@ -330,9 +337,10 @@ private theorem reallocated_of_succ
       exact measure_symmDiff_sdiff_union_le hZ hW h.symm hℓn (hAfin i) hcov (hGμ i h.symm)
     · exact hW'gt h ▸ hchg i h hin
 
-/-- One pass of the reallocation. Given an allocation `Z` of the levels below `n`, the members
-of level `n` take sets of the right mass, and then the levels from `n - 1` down to `0` are
-reallocated. A member `i` changes by at most twice the demand at level `n` below it. -/
+/-- One pass of the reallocation. Given an allocation {lean}`Z` of the levels below {lean}`n`, the
+members of level {lean}`n` take sets of the right mass, and then the levels from $`n - 1` down to
+$`0` are reallocated. A member $`i` changes by at most twice the demand at level {lean}`n` below it.
+-/
 private theorem exists_isAlloc_succ
     (hm : ∀ i, m i + ∑' j, (below A lvl i).indicator m j ≤ μ (A i)) {n : ℕ} {Z : ι → Set X}
     (hZ : IsAlloc μ A m {i | lvl i < n} Z) :
@@ -351,8 +359,9 @@ private theorem exists_isAlloc_succ
   exact ⟨W, hW.mono fun i hi ↦ ⟨Nat.zero_le _, Nat.lt_succ_iff.1 hi⟩,
     fun i hi ↦ hchg i (Nat.zero_le _) hi⟩
 
-/-- The stages of the reallocation: `Zs n` allocates the levels below `n`, and from stage `n` to
-stage `n + 1` each allocated set moves by at most twice the demand at level `n` below it. -/
+/-- The stages of the reallocation: $`\mathrm{Zs}(n)` allocates the levels below $`n`, and from
+stage $`n` to stage $`n + 1` each allocated set moves by at most twice the demand at level $`n`
+below it. -/
 private theorem exists_isAlloc_seq
     (hm : ∀ i, m i + ∑' j, (below A lvl i).indicator m j ≤ μ (A i)) :
     ∃ Zs : ℕ → ι → Set X, ∀ n, IsAlloc μ A m {i | lvl i < n} (Zs n) ∧ ∀ i, lvl i < n →
@@ -376,12 +385,12 @@ private theorem exists_isAlloc_seq
 
 end Laminar
 
-/-- **Allocation in a graded laminar family.** Let `μ` be an atomless measure on a standard
-Borel space, and let `A i` be measurable sets of finite measure carrying levels `lvl i`, such
-that distinct members of one level are disjoint and a member of a deeper level lies inside or is
-disjoint from each member of a shallower level. If each `A i` has room for the demand `m i`
-together with the demands of all members strictly below it, then there are pairwise disjoint
-measurable sets `Z i ⊆ A i` with `μ (Z i) = m i`.
+/-- *Allocation in a graded laminar family.* Let {lean}`μ` be an atomless measure on a standard
+Borel space, and let $`A(i)` be measurable sets of finite measure carrying levels
+$`\operatorname{lvl}(i)`, such that distinct members of one level are disjoint and a member of a
+deeper level lies inside or is disjoint from each member of a shallower level. If each $`A(i)` has
+room for the demand $`m(i)` together with the demands of all members strictly below it, then there
+are pairwise disjoint measurable sets $`Z i \subseteq A i` with $`\mu(Z(i)) = m(i)`.
 
 The family may be infinitely deep. This is the allocation of source sets in Pratelli's proof that
 Monge's infimum equals Kantorovich's minimum for continuous costs. -/

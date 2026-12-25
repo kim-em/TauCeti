@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous geometric bands of positive functions
 
-For `r > 1`, every positive element of an archimedean ordered semifield lies in exactly one
-geometric band `(r ^ n, r ^ (n + 1)]` with `n : ℤ` (Mathlib's `exists_mem_Ioc_zpow`). Since there
-are only countably many pairs of bands, two functions that are positive on a set of positive
-measure lie simultaneously in a fixed pair of bands on a subset of positive measure
-(`TauCeti.MeasureTheory.exists_measure_inter_preimage_Ioc_zpow_ne_zero`). No measurability is
-needed, since the bands cover the set and null sets are closed under countable unions.
+For $`r > 1`, every positive element of an archimedean ordered semifield lies in exactly one
+geometric band $`(r^n, r^{n + 1}]` with $`n : \mathbb{Z}` (Mathlib's {name}`exists_mem_Ioc_zpow`).
+Since there are only countably many pairs of bands, two functions that are positive on a set of
+positive measure lie simultaneously in a fixed pair of bands on a subset of positive measure
+({forward}`TauCeti.MeasureTheory.exists_measure_inter_preimage_Ioc_zpow_ne_zero`). No measurability
+is needed, since the bands cover the set and null sets are closed under countable unions.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Simultaneous geometric bands.** If `f` and `g` are positive on a set `U` of positive measure
-and `r > 1`, then for some integers `n` and `l` the points `x ∈ U` with
-`f x ∈ (r ^ n, r ^ (n + 1)]` and `g x ∈ (r ^ l, r ^ (l + 1)]` form a set of positive measure. -/
+/-- *Simultaneous geometric bands.* If {lean}`f` and {lean}`g` are positive on a set {lean}`U` of
+positive measure and $`r > 1`, then for some integers $`n` and $`l` the points $`x \in U` with
+$`f x \in (r^n, r^{n + 1}]` and $`g x \in (r^l, r^{l + 1}]` form a set of positive measure. -/
 theorem exists_measure_inter_preimage_Ioc_zpow_ne_zero {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] [Archimedean K] [ExistsAddOfLE K] {U : Set Ω} {f g : Ω → K}
     (hU : μ U ≠ 0) (hf : ∀ x ∈ U, 0 < f x) (hg : ∀ x ∈ U, 0 < g x) {r : K} (hr : 1 < r) :

@@ -8,32 +8,35 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Lebesgue
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz–Thorin interpolation into a common normed space
 
-Compatible bounded complex-linear maps `T₀ : L^{p₀}(μ; E) → F` and
-`T₁ : L^{p₁}(μ; E) → F` induce a bounded map `Lᵖ(μ; E) → F`, with norm at most
-`‖T₀‖ ^ (1 - θ) * ‖T₁‖ ^ θ`, where `1 / p = (1 - θ) / p₀ + θ / p₁`.
+Compatible bounded complex-linear maps $`T_0 : L^{p_0}(\mu; E) \to F` and
+$`T_1 : L^{p_1}(\mu; E) \to F` induce a bounded map $`L^p(\mu; E) \to F`, with norm at most
+$`\|T_0\|^{1 - \theta} \cdot \|T_1\|^{\theta}`, where $`1 / p = (1 - \theta) / p_0 + \theta / p_1`.
 All three exponents may be infinite. Neither the source measure nor the target normed space
-needs a finiteness assumption; in particular, `F` need not be complete.
+needs a finiteness assumption; in particular, $`F` need not be complete.
 
-Taking `F = Lp Y ∞ ν` gives the infinite-output endpoint of Riesz–Thorin on an arbitrary
-measure `ν`. The theorem `ContinuousLinearMap.ae_norm_add_le_rpow_mul_rpow_mul_norm`
-expresses this as an almost everywhere bound, without a σ-finiteness assumption on `ν`.
+Taking $`F = L^\infty(\nu; Y)` gives the infinite-output endpoint of Riesz–Thorin on an arbitrary
+measure $`\nu`. The theorem {forward}`ContinuousLinearMap.ae_norm_add_le_rpow_mul_rpow_mul_norm`
+expresses this as an almost everywhere bound, without a σ-finiteness assumption on $`\nu`.
 
-The operator `ContinuousLinearMap.rieszThorinToNormed` agrees with `T₀ + T₁` on every
-decomposition `f = f₀ + f₁` and is uniquely characterized by that property. This also covers
+The operator {forward}`ContinuousLinearMap.rieszThorinToNormed` agrees with $`T_0 + T_1` on every
+decomposition $`f = f_0 + f_1` and is uniquely characterized by that property. This also covers
 the infinite source exponent, where finite-measure simple functions need not be dense.
 
-The argument uses the contractive inclusion of `Lᵖ` into the complex interpolation space
-of its endpoint Lebesgue couple, followed by functoriality into the constant couple `(F, F)`.
-The central formal ingredients are `TauCeti.CompatibleCouple.ComplexMethodSpace.map` and
-`TauCeti.CompatibleCouple.exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le_of_mem_Ioo`.
+The argument uses the contractive inclusion of $`L^p` into the complex interpolation space
+of its endpoint Lebesgue couple, followed by functoriality into the constant couple $`(F, F)`.
+The central formal ingredients are {name}`TauCeti.CompatibleCouple.ComplexMethodSpace.map` and
+{name}`TauCeti.CompatibleCouple.exists_sumSpaceEmbed_toSum_eq_ofLp_and_norm_le_of_mem_Ioo`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Springer, 1976,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Springer, 1976,
   Theorems 4.1.2 and 5.1.1 (exact interpolation and interpolation of Lebesgue spaces).
 -/
 
@@ -54,8 +57,8 @@ variable {α E F : Type*} [MeasurableSpace α] {μ : Measure α}
   (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
 
 include h hθ hp in
-/-- **Riesz–Thorin for a common target.** The sum of the compatible endpoint operators obeys
-the interpolated norm bound on every decomposition of an `Lᵖ` function. The target is any
+/-- *Riesz–Thorin for a common target.* The sum of the compatible endpoint operators obeys
+the interpolated norm bound on every decomposition of an $`L^p` function. The target is any
 complex normed space, and the exponents and the measure are arbitrary. -/
 theorem norm_add_le_rpow_mul_rpow_mul_norm {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀) (hM₁ : 0 ≤ M₁)
     (h₀ : ∀ f, ‖T₀ f‖ ≤ M₀ * ‖f‖) (h₁ : ∀ f, ‖T₁ f‖ ≤ M₁ * ‖f‖)
@@ -90,7 +93,7 @@ theorem norm_add_le_rpow_mul_rpow_mul_norm {M₀ M₁ : ℝ} (hM₀ : 0 ≤ M₀
     _ ≤ M₀ ^ (1 - θ) * M₁ ^ θ * ‖f‖ := mul_le_mul_of_nonneg_left hnorm (by positivity)
 
 /-- The Riesz–Thorin interpolant of compatible maps into one normed space. It sends every
-decomposition `f = f₀ + f₁` to `T₀ f₀ + T₁ f₁`, including when `p = ∞`. -/
+decomposition $`f = f_0 + f_1` to $`T_0 f_0 + T_1 f_1`, including when $`p = \infty`. -/
 def rieszThorinToNormed : Lp E p μ →L[ℂ] F :=
   let C := lebesgue ℂ E μ p₀ p₁
   (C.sumLift T₀ T₁ (fun x ↦ h _ _ (by
@@ -156,10 +159,10 @@ theorem eq_rieszThorinToNormed (T : Lp E p μ →L[ℂ] F)
 variable {β Y : Type*} [MeasurableSpace β] {ν : Measure β}
   [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
-/-- **The infinite-output Riesz–Thorin bound on arbitrary measures.** If the two endpoint
-maps take values in `L∞(ν; Y)` and agree on common inputs, their sum on any decomposition of
-an `Lᵖ` input is almost everywhere bounded by the interpolated endpoint bound. No σ-finiteness
-or semifiniteness of `ν` is required. -/
+/-- *The infinite-output Riesz–Thorin bound on arbitrary measures.* If the two endpoint maps take
+values in $`L^\infty(\nu; Y)` and agree on common inputs, their sum on any decomposition of an
+$`L^p` input is almost everywhere bounded by the interpolated endpoint bound. No σ-finiteness or
+semifiniteness of {lean}`ν` is required. -/
 theorem ae_norm_add_le_rpow_mul_rpow_mul_norm
     (S₀ : Lp E p₀ μ →L[ℂ] Lp Y ∞ ν) (S₁ : Lp E p₁ μ →L[ℂ] Lp Y ∞ ν)
     (hS : ∀ (f₀ : Lp E p₀ μ) (f₁ : Lp E p₁ μ),

@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Integral.MaximalFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal inequalities on a set
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E` of dimension `n`.
-This file records three consequences of the maximal inequalities for the centred maximal function
-`TauCeti.maximalFunction`, in the forms used by the covering arguments of Caffarelli–Peral and
-Byun–Wang, where the functions are extended by zero outside a measurable set `S`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E` of dimension
+$`n`. This file records three consequences of the maximal inequalities for the centred maximal
+function {name}`TauCeti.maximalFunction`, in the forms used by the covering arguments of
+Caffarelli–Peral and Byun–Wang, where the functions are extended by zero outside a measurable set
+$`S`.
 
-* **Smallness of a superlevel set** (`TauCeti.measure_setOf_lt_maximalFunction_div_lt`). If
-  `4ⁿ ∫ h ≤ s K` with `s`, `K` finite and nonzero, then `μ {M h / s > N} < K` for `N > 1`, by the
-  maximal inequality of weak type `(1, 1)`.
-* **Domination** (`TauCeti.setLIntegral_enorm_rpow_le_setLIntegral_maximalFunction_rpow`).
-  `∫_S ‖F‖^{rq} ≤ ∫_S M(‖1_S F‖^r)^q` for `q ≥ 0`, since `‖1_S F‖^r ≤ M(‖1_S F‖^r)` almost
-  everywhere by Lebesgue's differentiation theorem.
-* **The strong-type bound on `S`**
-  (`TauCeti.setLIntegral_maximalFunction_rpow_le_mul_setLIntegral_enorm_rpow`).
-  `∫_S M(‖1_S G‖^r)^q ≤ C ∫_S ‖G‖^{rq}` for `r > 0` and `q > 1`, with the constant
-  `C = TauCeti.maximalFunctionConst n q` of the strong-type maximal inequality.
+* *Smallness of a superlevel set* ({forward}`TauCeti.measure_setOf_lt_maximalFunction_div_lt`). If
+  $`4^n \int h \le s K` with $`s`, $`K` finite and nonzero, then $`\mu\{M h / s > N\} < K` for
+  $`N > 1`, by the maximal inequality of weak type $`(1, 1)`.
+* *Domination* ({forward}`TauCeti.setLIntegral_enorm_rpow_le_setLIntegral_maximalFunction_rpow`).
+  $`\int_S \|F\|^{rq} \le \int_S M(\|1_S F\|^r)^q` for $`q \ge 0`, since
+  $`\|1_S F\|^r \le M(\|1_S F\|^r)` almost everywhere by Lebesgue's differentiation theorem.
+* *The strong-type bound on $`S`*
+  ({forward}`TauCeti.setLIntegral_maximalFunction_rpow_le_mul_setLIntegral_enorm_rpow`).
+  $`\int_S M(\|1_S G\|^r)^q \le C \int_S \|G\|^{rq}` for $`r > 0` and $`q > 1`, with the constant
+  {forward_lean}`C = TauCeti.maximalFunctionConst n q` of the strong-type maximal inequality.
 
 ## References
 
-* L. A. Caffarelli, I. Peral, *On `W^{1,p}` estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310, proof of Theorem 1.5.
+* L. A. Caffarelli, I. Peral, _On $`W^{1,p}` estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310, proof of Theorem 1.5.
 -/
 
 public section
@@ -45,10 +49,10 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [TopologicalSpace V]
   [ESeminormedAddMonoid V]
 
-/-- **Smallness of a superlevel set of the maximal function.** If `4ⁿ ∫ h ≤ s K`, `n` the
-dimension, for `s` and `K` finite and nonzero, then the set where the maximal function `M h`
-exceeds `N s`, `N > 1`, has measure less than `K`, by the maximal inequality of weak type
-`(1, 1)`. -/
+/-- *Smallness of a superlevel set of the maximal function.* If $`4^n \int h \le s K`, $`n` the
+dimension, for {lean}`s` and {lean}`K` finite and nonzero, then the set where the maximal function
+$`M h` exceeds $`N s`, $`N > 1`, has measure less than {lean}`K`, by the maximal inequality of weak
+type $`(1, 1)`. -/
 theorem measure_setOf_lt_maximalFunction_div_lt {h : E → ℝ≥0∞} {N s K : ℝ≥0∞} (hN : 1 < N)
     (hNt : N ≠ ∞) (hs : s ≠ 0) (hs' : s ≠ ∞) (hK : K ≠ 0) (hK' : K ≠ ∞)
     (hI : 4 ^ finrank ℝ E * ∫⁻ z, h z ∂μ ≤ s * K) :
@@ -67,10 +71,10 @@ theorem measure_setOf_lt_maximalFunction_div_lt {h : E → ℝ≥0∞} {N s K : 
               (ENNReal.mul_ne_top hs' hK') hN
           _ = K * (N * s) := by ring
 
-/-- **The maximal function dominates the function on a set.** For `F` a.e. strongly measurable on
-a measurable set `S`, every exponent `r` and `q ≥ 0`, `∫_S ‖F‖^{rq} ≤ ∫_S M(‖1_S F‖^r)^q`, since
-`‖1_S F‖^r ≤ M(‖1_S F‖^r)` almost everywhere by Lebesgue's differentiation theorem
-(`TauCeti.ae_enorm_le_maximalFunction`). -/
+/-- *The maximal function dominates the function on a set.* For {lean}`F` a.e. strongly measurable
+on a measurable set {lean}`S`, every exponent {lean}`r` and $`q \ge 0`,
+$`\int_S \|F\|^{rq} \le \int_S M(\|1_S F\|^r)^q`, since $`\|1_S F\|^r \le M(\|1_S F\|^r)` almost
+everywhere by Lebesgue's differentiation theorem ({name}`TauCeti.ae_enorm_le_maximalFunction`). -/
 theorem setLIntegral_enorm_rpow_le_setLIntegral_maximalFunction_rpow {S : Set E}
     (hS : MeasurableSet S) {F : E → V} (hF : AEStronglyMeasurable F (μ.restrict S)) {r q : ℝ}
     (hq : 0 ≤ q) :
@@ -86,10 +90,10 @@ theorem setLIntegral_enorm_rpow_le_setLIntegral_maximalFunction_rpow {S : Set E}
   rw [ENNReal.rpow_mul]
   exact ENNReal.rpow_le_rpow hle hq
 
-/-- **The strong-type maximal inequality on a set.** For `G` a.e. strongly measurable on a
-measurable set `S`, `r > 0` and `q > 1`, `∫_S M(‖1_S G‖^r)^q ≤ C ∫_S ‖G‖^{rq}` with the constant
-`C = TauCeti.maximalFunctionConst n q` of the strong-type maximal inequality
-(`TauCeti.lintegral_rpow_maximalFunction_le`), `n` the dimension. -/
+/-- *The strong-type maximal inequality on a set.* For {lean}`G` a.e. strongly measurable on a
+measurable set {lean}`S`, $`r > 0` and $`q > 1`, $`\int_S M(\|1_S G\|^r)^q \le C \int_S \|G\|^{rq}`
+with the constant {forward_lean}`C = TauCeti.maximalFunctionConst n q` of the strong-type maximal
+inequality ({name}`TauCeti.lintegral_rpow_maximalFunction_le`), $`n` the dimension. -/
 theorem setLIntegral_maximalFunction_rpow_le_mul_setLIntegral_enorm_rpow {S : Set E}
     (hS : MeasurableSet S) {G : E → V} (hG : AEStronglyMeasurable G (μ.restrict S)) {r q : ℝ}
     (hr : 0 < r) (hq : 1 < q) :

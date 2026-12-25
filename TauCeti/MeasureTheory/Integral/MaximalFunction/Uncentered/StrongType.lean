@@ -9,33 +9,38 @@ public import TauCeti.MeasureTheory.Integral.UncenteredMaximalFunction
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Marcinkiewicz.Quantitative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# From weak type `(1, 1)` to strong type `(p, p)` for the uncentred maximal function
+# From weak type $`(1, 1)` to strong type $`(p, p)` for the uncentred maximal function
 
-Let `M_u` be the uncentred maximal function (`TauCeti.uncenteredMaximalFunction`) of a measure `μ`
-on a pseudometric space with measurable open sets. Let `ν` and `μ'` be measures with `μ ≪ μ'`.
-If `M_u` is of weak type `(1, 1)` from `μ'` to `ν` with a positive finite constant `A`, then for
-`1 < p < ∞`
+Let $`M_u` be the uncentred maximal function ({name}`TauCeti.uncenteredMaximalFunction`) of a
+measure $`\mu` on a pseudometric space with measurable open sets. Let $`\nu` and $`\mu'` be measures
+with $`\mu \ll \mu'`. If $`M_u` is of weak type $`(1, 1)` from $`\mu'` to $`\nu` with a positive
+finite constant $`A`, then for $`1 < p < \infty`
 
-`‖M_u f‖_{Lᵖ(ν)} ≤ A ^ (1 / p) p / (p - 1) ‖f‖_{Lᵖ(μ')}`.
+$`\|M_u f\|_{L^p(\nu)} \le A^{1 / p} p / (p - 1) \|f\|_{L^p(\mu')}`.
 
-We apply the Marcinkiewicz theorem `TauCeti.lintegral_rpow_le_mul_of_le_eLpNormEssSup_of_memLp`
-using `M_u (g + h) ≤ M_u g + M_u h` for `g ∈ L¹(μ')` and `h ∈ L^∞(μ')`. The other endpoint bound
-`M_u f ≤ ‖f‖_{L^∞(μ')}` holds at every point because `μ ≪ μ'`.
+We apply the Marcinkiewicz theorem
+{name}`TauCeti.lintegral_rpow_le_mul_of_le_eLpNormEssSup_of_memLp` using
+$`M_u (g + h) \le M_u g + M_u h` for $`g \in L^1(\mu')` and $`h \in L^{\infty}(\mu')`. The other
+endpoint bound $`M_u f \le \|f\|_{L^{\infty}(\mu')}` holds at every point because $`\mu \ll \mu'`.
 
-For `ν = μ' = μ` this gives the bound for doubling measures with positive doubling constant.
-For the Fefferman–Stein weighted bound, take `ν = μ.withDensity w` and
-`μ' = μ.withDensity (M_u w)`. If `ν = 0` the bound is immediate. Otherwise `μ ≪ μ'` and
-interpolation applies.
+For $`\nu = \mu' = \mu` this gives the bound for doubling measures with positive doubling constant.
+For the Fefferman–Stein weighted bound, take $`\nu = \mu` with density $`w`
+({name}`MeasureTheory.Measure.withDensity`) and $`\mu' = \mu` with density $`M_u w`
+({name}`MeasureTheory.Measure.withDensity`). If $`\nu = 0` the bound is immediate. Otherwise
+$`\mu \ll \mu'` and interpolation applies.
 
 ## Main results
 
-* `TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`: the strong type bound.
+* {forward}`TauCeti.eLpNorm_uncenteredMaximalFunction_le_of_weakType`: the strong type bound.
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Springer GTM 250, 2014, §1.4.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Springer GTM 250, 2014, §1.4.
 -/
 
 public section
@@ -48,8 +53,9 @@ open scoped ENNReal NNReal
 variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [TopologicalSpace F]
   [ContinuousENorm F] {μ ν μ' : Measure X} {A : ℝ≥0}
 
-/-- The strong type bound for `q`-th powers,
-`∫⁻ (M_u f) ^ q dν ≤ A (q / (q - 1)) ^ q ∫⁻ ‖f‖ₑ ^ q dμ'`, for `f ∈ L^q(μ')`. -/
+/-- The strong type bound for {lean}`q`-th powers,
+$`\int^{-} (M_u f)^q \, d\nu \le A \left(\frac{q}{q - 1}\right)^q \int^{-} \|f\|_e^q \, d\mu'`, for
+$`f \in L^q(\mu')`. -/
 private theorem lintegral_rpow_uncenteredMaximalFunction_le_of_weakType (hac : μ ≪ μ')
     (hweak : ∀ g : X → ℝ, MemLp g 1 μ' → ∀ c : ℝ≥0∞,
       c * ν {y | c < uncenteredMaximalFunction μ g y} ≤ A * ∫⁻ x, ‖g x‖ₑ ∂μ')
@@ -75,17 +81,17 @@ private theorem lintegral_rpow_uncenteredMaximalFunction_le_of_weakType (hac : �
       (eLpNormEssSup_mono_measure g hac)) hv hq
   rwa [hT, lintegral_congr_ae (hfv.mono fun x hx => by rw [hx])] at key
 
-/-- **The strong type bound of the uncentred maximal function from its weak type bound.** Let
-`M_u` be the uncentred maximal function of `μ` on a pseudometric space with measurable open sets.
-Assume `μ ≪ μ'` and suppose that for real-valued `g`
+/-- *The strong type bound of the uncentred maximal function from its weak type bound.* Let $`M_u`
+be the uncentred maximal function of {lean}`μ` on a pseudometric space with measurable open sets.
+Assume $`\mu \ll \mu'` and suppose that for real-valued $`g`
 
-`c ν {M_u g > c} ≤ A ∫ ‖g‖ dμ'` for `g ∈ L¹(μ')`,
+$`c \, \nu(\{M_u g > c\}) \le A \int \|g\| \, d\mu'` for $`g \in L^1(\mu')`,
 
-with a constant `A > 0`. Then for `1 < p < ∞`
+with a constant $`A > 0`. Then for $`1 < p < \infty`
 
-`‖M_u f‖_{Lᵖ(ν)} ≤ A ^ (1 / p) p / (p - 1) ‖f‖_{Lᵖ(μ')}`.
+$`\|M_u f\|_{L^p(\nu)} \le A^{1 / p} p / (p - 1) \|f\|_{L^p(\mu')}`.
 
-No hypothesis is needed on `f`. -/
+No hypothesis is needed on {lean}`f`. -/
 theorem eLpNorm_uncenteredMaximalFunction_le_of_weakType [OpensMeasurableSpace X] (hac : μ ≪ μ')
     (hA : A ≠ 0)
     (hweak : ∀ g : X → ℝ, MemLp g 1 μ' → ∀ c : ℝ≥0∞,

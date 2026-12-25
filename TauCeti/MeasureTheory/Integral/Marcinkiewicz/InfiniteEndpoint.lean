@@ -7,73 +7,83 @@ module
 
 public import TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Off-diagonal Marcinkiewicz interpolation with an infinite target exponent
 
-Let `T` be a subadditive operator of **weak type `(p₀, q₀)`**,
+Let $`T` be a subadditive operator of *weak type $`(p_0, q_0)`*,
 
-`r ^ q₀ * ν {T g > r} ≤ A₀ * (∫⁻ ‖g‖ ^ p₀ ∂μ) ^ (q₀ / p₀)`,
+$`r^{q_0} \nu\{T g > r\} \le A_0 \left(\int \|g\|^{p_0} \, d\mu\right)^{q_0 / p_0}`,
 
-with finite exponents `0 < p₀ ≤ q₀`, and suppose that at the second endpoint the target exponent is
-`q₁ = ∞`. A weak-type bound into `L^∞` is a strong one, so the second hypothesis is a bound
-`‖T g‖_∞ ≤ b ‖g‖_{p₁}` for some `0 < p₁ ≤ ∞`, `p₁ ≠ p₀`. For `0 < θ < 1` define `p` and `q` by
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀`. Then `T` is of **strong type
-`(p, q)`**, with the explicit bound
+with finite exponents $`0 < p_0 \le q_0`, and suppose that at the second endpoint the target
+exponent is $`q_1 = \infty`. A weak-type bound into $`L^{\infty}` is a strong one, so the second
+hypothesis is a bound $`\|T g\|_{\infty} \le b \|g\|_{p_1}` for some $`0 < p_1 \le \infty`,
+$`p_1 \ne p_0`. For $`0 < \theta < 1` define $`p` and $`q` by
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`1 / q = (1 - \theta) / q_0`. Then $`T` is of
+*strong type $`(p, q)`*, with the explicit bound
 
-`∫⁻ (T v) ^ q ∂ν ≤ q / (q - q₀) · A₀ d ^ (-q₀) · (b / e) ^ (q - q₀) · (∫⁻ ‖v‖ ^ p ∂μ) ^ (q / p)`
+$`\int (T v)^q \, d\nu \le \frac{q}{q - q_0} \cdot A_0 d^{-q_0} \cdot (b / e)^{q - q_0} \cdot \left(\int \|v\|^p \, d\mu\right)^{q / p}`
 
-for any splitting parameters `d, e > 0` with `d + e ≤ 1`:
+for any splitting parameters $`d, e > 0` with $`d + e \le 1`:
 
-* for `p₁ = ∞`, an `L^∞` bound `T g ≤ b ‖g‖_∞`, this is
-  `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup`. In the diagonal case
-  `p₀ = q₀` it gives strong type `(p, p)` for every `p₀ < p < ∞`; the case `p₀ = 1` is
-  `TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`, derived from it here;
-* for finite `p₁`, a bound `T g ≤ b (∫⁻ ‖g‖ ^ p₁ ∂μ) ^ (1 / p₁)`, this is
-  `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_lintegral_rpow`. Here `p₁` may lie
-  on either side of `p₀`.
+* for $`p_1 = \infty`, an $`L^{\infty}` bound $`T g \le b \|g\|_{\infty}`, this is
+  {forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup`. In the
+  diagonal case $`p_0 = q_0` it gives strong type $`(p, p)` for every $`p_0 < p < \infty`; the case
+  $`p_0 = 1` is {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`, derived
+  from it here;
+* for finite $`p_1`, a bound $`T g \le b \left(\int \|g\|^{p_1} \, d\mu\right)^{1 / p_1}`, this is
+  {forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_lintegral_rpow`. Here $`p_1`
+  may lie on either side of $`p_0`.
 
 Together with the theorem for finite exponents,
-`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`, these are the cases of the off-diagonal
-Marcinkiewicz theorem of Grafakos (Theorem 1.4.19) in which the two target exponents differ: if
-both were infinite they would agree, and if one of them is infinite it may be called `q₁`.
+{name}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`, these are the cases of the
+off-diagonal Marcinkiewicz theorem of Grafakos (Theorem 1.4.19) in which the two target exponents
+differ: if both were infinite they would agree, and if one of them is infinite it may be called
+$`q_1`.
 
 ## The argument
 
-Split `v` at a height `a`: the part where `‖v‖` is on the side of `a` that `L^{p₀}` controls goes
-to the weak-type endpoint, the rest to the `L^∞` endpoint. The height is chosen so that the `L^∞`
-bound puts the image of the second part below `e t`; then `T v > t` forces the image of the first
-part above `d t`, and the weak-type bound applies to it alone
-(`TauCeti.meas_ofReal_lt_le_setLIntegral_rpow_of_ae_le`).
+Split $`v` at a height $`a`: the part where $`\|v\|` is on the side of $`a` that $`L^{p_0}` controls
+goes to the weak-type endpoint, the rest to the $`L^{\infty}` endpoint. The height is chosen so that
+the $`L^{\infty}` bound puts the image of the second part below $`e t`; then $`T v > t` forces the
+image of the first part above $`d t`, and the weak-type bound applies to it alone
+({forward}`TauCeti.meas_ofReal_lt_le_setLIntegral_rpow_of_ae_le`).
 
-* For `p₁ = ∞` the part of `v` below the height `a = (e / b) t` has `L^∞` norm at most `a`, so its
-  image is at most `b a = e t`.
-* For finite `p₁ > p`, the part below the height `a` has `∫⁻ ‖v‖ ^ p₁ ≤ a ^ (p₁ - p) ∫⁻ ‖v‖ ^ p`,
-  and for `p₁ < p` the same holds for the part above the height. With `N = ∫⁻ ‖v‖ ^ p` the height
-  `a = (e / b) ^ γ N ^ ((1 - γ) / p) t ^ γ`, `γ = p₁ / (p₁ - p)`, puts the image below `e t`.
+* For $`p_1 = \infty` the part of $`v` below the height $`a = (e / b) t` has $`L^{\infty}` norm at
+  most $`a`, so its image is at most $`b a = e t`.
+* For finite $`p_1 > p`, the part below the height $`a` has
+  $`\int \|v\|^{p_1} \le a^{p_1 - p} \int \|v\|^p`, and for $`p_1 < p` the same holds for the part
+  above the height. With $`N = \int \|v\|^p` the height
+  $`a = (e / b)^{\gamma} N^{(1 - \gamma) / p} t^{\gamma}`, $`\gamma = p_1 / (p_1 - p)`, puts the
+  image below $`e t`.
 
-Each case is the distributional estimate of `TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`
-at the height `c t ^ γ`, with only one endpoint term: the other one carries the constant `0`, and
-its exponents `(2 γ p / (2 γ - 1), 2 q)` serve only to satisfy the relations of that estimate.
-The relation `(q - q₀) / γ = q₀ (p - p₀) / p₀` between the height exponent and the interpolation
-exponents is exactly what makes the powers of `N` and of `b / e` in the result combine to
-`(b / e) ^ (q - q₀) N ^ (q / p)`.
+Each case is the distributional estimate of
+{name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow` at the height $`c t^{\gamma}`, with only
+one endpoint term: the other one carries the constant $`0`, and its exponents
+$`(2 \gamma p / (2 \gamma - 1), 2 q)` serve only to satisfy the relations of that estimate. The
+relation $`(q - q_0) / \gamma = q_0 (p - p_0) / p_0` between the height exponent and the
+interpolation exponents is exactly what makes the powers of $`N` and of $`b / e` in the result
+combine to $`(b / e)^{q - q_0} N^{q / p}`.
 
 ## Main declarations
 
-* `TauCeti.meas_ofReal_lt_le_setLIntegral_rpow_of_ae_le`: the truncation argument with one
+* {forward}`TauCeti.meas_ofReal_lt_le_setLIntegral_rpow_of_ae_le`: the truncation argument with one
   weak-type endpoint.
-* `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup`: weak type
-  `(p₀, q₀)` and an `L^∞` bound give strong type `(p, q)`.
-* `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_lintegral_rpow`: weak type
-  `(p₀, q₀)` and strong type `(p₁, ∞)` give strong type `(p, q)`.
-* `TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`: the diagonal case, weak type
-  `(1, 1)` and an `L^∞` bound give strong type `(p, p)` for every `1 < p < ∞`.
+* {forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup`: weak type
+  $`(p_0, q_0)` and an $`L^{\infty}` bound give strong type $`(p, q)`.
+* {forward}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_lintegral_rpow`: weak type
+  $`(p_0, q_0)` and strong type $`(p_1, \infty)` give strong type $`(p, q)`.
+* {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`: the diagonal case,
+  weak type $`(1, 1)` and an $`L^{\infty}` bound give strong type $`(p, p)` for every
+  $`1 < p < \infty`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Theorem 1.4.19.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter V, §2.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Theorem 1.4.19.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter V, §2.
 -/
 
 public section
@@ -88,8 +98,8 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure
   [ESeminormedAddMonoid G] {T : (α → G) → β → ℝ≥0∞} {v : α → G}
   {p p₀ p₁ q q₀ b c d e t γ : ℝ} {A₀ : ℝ≥0∞}
 
-/-- If an `L^∞`-type bound with constant `b = 0` holds for `u`, then `u` vanishes almost
-everywhere, so every positive power of it has integral `0`. -/
+/-- If an $`L^{\infty}`-type bound with constant $`b = 0` holds for {lean}`u`, then {lean}`u`
+vanishes almost everywhere, so every positive power of it has integral $`0`. -/
 private theorem lintegral_rpow_eq_zero_of_ae_le_ofReal_zero_mul {u : β → ℝ≥0∞} {X : ℝ≥0∞}
     (hq : 0 < q) (h : u ≤ᵐ[ν] fun _ => ENNReal.ofReal 0 * X) : ∫⁻ y, u y ^ q ∂ν = 0 := by
   refine (lintegral_congr_ae ?_).trans lintegral_zero
@@ -98,15 +108,16 @@ private theorem lintegral_rpow_eq_zero_of_ae_le_ofReal_zero_mul {u : β → ℝ�
   rw [hy, ENNReal.zero_rpow_of_pos hq]
 
 omit [OpensMeasurableSpace G] in
-/-- **The truncation argument with one weak-type endpoint.** Split `v` along a null-measurable set
-`S`, and suppose that `T` maps the part of `v` off `S` below the height `e t`. If `T` is
-subadditive and of weak type `(p₀, q₀)` with constant `A₀`, and `d + e ≤ 1`, then `T v > t` forces
-the image of the part of `v` on `S` above `d t`, so
+/-- *The truncation argument with one weak-type endpoint.* Split {lean}`v` along a null-measurable
+set {lean}`S`, and suppose that {lean}`T` maps the part of {lean}`v` off {lean}`S` below the height
+$`e t`. If {lean}`T` is subadditive and of weak type $`(p_0, q_0)` with constant {lean}`A₀`, and
+$`d + e \le 1`, then $`T v > t` forces the image of the part of {lean}`v` on {lean}`S` above $`d t`,
+so
 
-`ν {T v > t} ≤ A₀ d ^ (-q₀) t ^ (-q₀) (∫⁻ x in S, ‖v x‖ₑ ^ p₀ ∂μ) ^ (q₀ / p₀)`.
+$`\nu\{T v > t\} \le A_0 d^{-q_0} t^{-q_0} \left(\int_S \|v(x)\|_e^{p_0} \, d\mu\right)^{q_0 / p_0}`.
 
-This is the form of `TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow` when the second endpoint is
-an `L^∞` bound, which leaves no second term. -/
+This is the form of {name}`TauCeti.meas_ofReal_lt_le_add_setLIntegral_rpow` when the second endpoint
+is an $`L^{\infty}` bound, which leaves no second term. -/
 theorem meas_ofReal_lt_le_setLIntegral_rpow_of_ae_le (hv : AEMeasurable v μ) (ht : 0 < t)
     (hp₀ : 0 < p₀) (hd : 0 < d) (he : 0 ≤ e) (hde : d + e ≤ 1) {S : Set α}
     (hS : NullMeasurableSet S μ)
@@ -141,9 +152,10 @@ theorem meas_ofReal_lt_le_setLIntegral_rpow_of_ae_le (hv : AEMeasurable v μ) (h
         rw [hS₀, Real.mul_rpow hd.le ht.le, ENNReal.ofReal_mul (Real.rpow_nonneg hd.le _)]
         ring
 
-/-- The auxiliary exponents `(2 γ p / (2 γ - 1), 2 q)` satisfy the relation of a second endpoint
-in the distributional estimate `TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow` at the height
-exponent `γ`. For `γ ≥ 1` the first one exceeds `p`, and for `γ < 0` it lies in `(0, p)`. -/
+/-- The auxiliary exponents $`(2 \gamma p / (2 \gamma - 1), 2 q)` satisfy the relation of a second
+endpoint in the distributional estimate {name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le_rpow`
+at the height exponent {lean}`γ`. For $`\gamma \ge 1` the first one exceeds {lean}`p`, and for
+$`\gamma < 0` it lies in $`(0, p)`. -/
 private theorem auxiliary_exponents (hp : 0 < p) (hpq : p ≤ q) (hγ : 1 ≤ γ ∨ γ < 0) :
     (q - 2 * q) / γ = 2 * q * (p - 2 * γ * p / (2 * γ - 1)) / (2 * γ * p / (2 * γ - 1)) ∧
       2 * γ * p / (2 * γ - 1) ≤ 2 * q ∧
@@ -159,8 +171,10 @@ private theorem auxiliary_exponents (hp : 0 < p) (hpq : p ≤ q) (hγ : 1 ≤ γ
   · exact div_pos_of_neg_of_neg (by nlinarith) (by linarith)
   · rw [div_lt_iff_of_neg (by linarith)]; nlinarith
 
-/-- Interpolation from a weak-type bound on the part of `v` above the height `c t ^ γ` alone, when
-`T` maps the part below it under `e t`; this needs `p₀ < p` and `1 ≤ γ`. -/
+/-- Interpolation from a weak-type bound on the part of {lean}`v` above the height $`c t^{\gamma}`
+alone, when {lean}`T` maps the part below it under $`e t`; this needs $`p_0 < p` and
+$`1 \le \gamma`.
+-/
 private theorem lintegral_rpow_le_of_ae_le_lower (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hp₀ : 0 < p₀) (hlt₀ : p₀ < p) (hpq₀ : p₀ ≤ q₀) (hpq : p ≤ q)
     (hγ : 1 ≤ γ) (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀) (hc : 0 < c) (hd : 0 < d)
@@ -191,8 +205,9 @@ private theorem lintegral_rpow_le_of_ae_le_lower (hv : AEMeasurable v μ)
         (hSc ▸ hsmall t ht)
   simpa only [mul_zero, zero_mul, add_zero] using h
 
-/-- Interpolation from a weak-type bound on the part of `v` up to the height `c t ^ γ` alone, when
-`T` maps the part above it under `e t`; this needs `p < p₀` and `γ < 0`. -/
+/-- Interpolation from a weak-type bound on the part of {lean}`v` up to the height $`c t^{\gamma}`
+alone, when {lean}`T` maps the part above it under $`e t`; this needs $`p < p_0` and $`\gamma < 0`.
+-/
 private theorem lintegral_rpow_le_of_ae_le_upper (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hp : 0 < p) (hlt₀ : p < p₀) (hpq₀ : p₀ ≤ q₀) (hpq : p ≤ q)
     (hγ : γ < 0) (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀) (hc : 0 < c) (hd : 0 < d)
@@ -225,8 +240,8 @@ private theorem lintegral_rpow_le_of_ae_le_upper (hv : AEMeasurable v μ)
   simpa only [mul_zero, zero_mul, zero_add] using h
 
 omit [OpensMeasurableSpace G] in
-/-- If the weak-type bound of `T` at `v` vanishes, then `T v` vanishes almost everywhere, so every
-power of it has integral `0`. -/
+/-- If the weak-type bound of {lean}`T` at {lean}`v` vanishes, then {lean}`T v` vanishes almost
+everywhere, so every power of it has integral $`0`. -/
 private theorem lintegral_rpow_eq_zero_of_mul_eq_zero (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hq : 0 < q)
     (hweak₀ : ∀ (g : α → G), AEMeasurable g μ → ∀ r : ℝ≥0∞,
@@ -240,10 +255,10 @@ private theorem lintegral_rpow_eq_zero_of_mul_eq_zero (hv : AEMeasurable v μ)
   rw [h0, mul_zero, nonpos_iff_eq_zero] at hnull
   rw [hnull, zero_mul]
 
-/-! ### An `L^∞` bound at the second endpoint -/
+/-! ### An $`L^{\infty}` bound at the second endpoint -/
 
-/-- The exponents of interpolation between weak type `(p₀, q₀)` and an `L^∞` bound: `p₀ < p`,
-`q₀ < q`, `p ≤ q`, and the relations of the height exponent `γ = 1`. -/
+/-- The exponents of interpolation between weak type $`(p_0, q_0)` and an $`L^{\infty}` bound:
+$`p_0 < p`, $`q_0 < q`, $`p \le q`, and the relations of the height exponent $`\gamma = 1`. -/
 private theorem exponents_top (hp₀ : 0 < p₀) (hpq₀ : p₀ ≤ q₀) {θ : ℝ} (hθ₀ : 0 < θ)
     (hθ₁ : θ < 1) (hp : p⁻¹ = (1 - θ) / p₀) (hq : q⁻¹ = (1 - θ) / q₀) :
     p₀ < p ∧ q₀ < q ∧ p ≤ q ∧ (q - q₀) / 1 = q₀ * (p - p₀) / p₀ ∧
@@ -256,19 +271,21 @@ private theorem exponents_top (hp₀ : 0 < p₀) (hpq₀ : p₀ ≤ q₀) {θ : 
   refine ⟨(lt_div_iff₀ hθ).2 (by nlinarith), (lt_div_iff₀ hθ).2 (by nlinarith),
     div_le_div_of_nonneg_right hpq₀ hθ.le, ?_, ?_, ?_⟩ <;> field_simp
 
-/-- **Off-diagonal Marcinkiewicz interpolation with an `L^∞` endpoint.** Let `T` be a subadditive
-operator of weak type `(p₀, q₀)` with constant `A₀`,
+/-- *Off-diagonal Marcinkiewicz interpolation with an $`L^{\infty}` endpoint.* Let {lean}`T` be a
+subadditive operator of weak type $`(p_0, q_0)` with constant {lean}`A₀`,
 
-`r ^ q₀ * ν {T g > r} ≤ A₀ * (∫⁻ ‖g‖ ^ p₀ ∂μ) ^ (q₀ / p₀)` for every `g` and every `r`,
+$`r^{q_0} \nu\{T g > r\} \le A_0 \left(\int \|g\|^{p_0} \, d\mu\right)^{q_0 / p_0}` for every $`g`
+and every $`r`,
 
-with `0 < p₀ ≤ q₀`, and bounded on `L^∞`, `T g ≤ b ‖g‖_∞`. For `0 < θ < 1` let
-`1 / p = (1 - θ) / p₀` and `1 / q = (1 - θ) / q₀`. Then `T` is of strong type `(p, q)`:
+with $`0 < p_0 \le q_0`, and bounded on $`L^{\infty}`, $`T g \le b \|g\|_{\infty}`. For
+$`0 < \theta < 1` let $`1 / p = (1 - \theta) / p_0` and $`1 / q = (1 - \theta) / q_0`. Then
+{lean}`T` is of strong type $`(p, q)`:
 
-`∫⁻ (T v) ^ q ∂ν ≤ q / (q - q₀) · A₀ d ^ (-q₀) · (b / e) ^ (q - q₀) · (∫⁻ ‖v‖ ^ p ∂μ) ^ (q / p)`,
+$`\int (T v)^q \, d\nu \le \frac{q}{q - q_0} \cdot A_0 d^{-q_0} \cdot (b / e)^{q - q_0} \cdot \left(\int \|v\|^p \, d\mu\right)^{q / p}`,
 
-for any splitting parameters `d, e > 0` with `d + e ≤ 1`. For `p₀ = q₀ = 1` this is the diagonal
-theorem `TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` at its height parameter
-`c = e / b`, with the same constant. -/
+for any splitting parameters $`d, e > 0` with $`d + e \le 1`. For $`p_0 = q_0 = 1` this is the
+diagonal theorem {forward}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` at its
+height parameter $`c = e / b`, with the same constant. -/
 theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup (hv : AEMeasurable v μ)
     (hTv : AEMeasurable (T v) ν) (hp₀ : 0 < p₀) (hpq₀ : p₀ ≤ q₀) {θ : ℝ} (hθ₀ : 0 < θ)
     (hθ₁ : θ < 1) (hp : p⁻¹ = (1 - θ) / p₀) (hq : q⁻¹ = (1 - θ) / q₀) (hb : 0 ≤ b)
@@ -311,11 +328,11 @@ theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup (hv : 
       mul_div_right_comm, ENNReal.ofReal_mul (div_pos hq (sub_pos.2 hqq)).le]
     ring
 
-/-! ### A strong `(p₁, ∞)` bound at the second endpoint -/
+/-! ### A strong $`(p_1, \infty)` bound at the second endpoint -/
 
-/-- The exponents of interpolation between weak type `(p₀, q₀)` and strong type `(p₁, ∞)`: `p`
-lies strictly between `p₀` and `p₁`, `q₀ < q`, `p ≤ q`, and the height exponent
-`γ = p₁ / (p₁ - p)` satisfies `(q - q₀) / γ = q₀ (p - p₀) / p₀`. -/
+/-- The exponents of interpolation between weak type $`(p_0, q_0)` and strong type $`(p_1, \infty)`:
+{lean}`p` lies strictly between {lean}`p₀` and {lean}`p₁`, $`q_0 < q`, $`p \le q`, and the height
+exponent $`\gamma = p_1 / (p_1 - p)` satisfies $`(q - q_0) / \gamma = q_0 (p - p_0) / p_0`. -/
 private theorem exponents_finite (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (hpq₀ : p₀ ≤ q₀) {θ : ℝ}
     (hθ₀ : 0 < θ) (hθ₁ : θ < 1) (hp : p⁻¹ = (1 - θ) / p₀ + θ / p₁) (hq : q⁻¹ = (1 - θ) / q₀) :
     0 < p ∧ q₀ < q ∧ p ≤ q ∧ (p₀ < p₁ → p₀ < p ∧ p < p₁) ∧ (p₁ < p₀ → p₁ < p ∧ p < p₀) ∧
@@ -344,9 +361,9 @@ private theorem exponents_finite (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (hpq₀ :
   · rw [div_div_eq_mul_div, div_eq_div_iff hp₁.ne' hp₀.ne']
     linear_combination q * hp2 + ((p₁ - p) * p₀ + (p - p₀) * p₁) * hq2
 
-/-- The strong-type bound maps the part of `v` on `R` under `e t`, if on `R` the `p₁`-th power of
-`‖v‖ₑ` is at most `a ^ (p₁ - p)` times its `p`-th power and `a ^ (p₁ - p) N = ((e / b) t) ^ p₁` for
-`N = ∫⁻ ‖v‖ₑ ^ p`. -/
+/-- The strong-type bound maps the part of {lean}`v` on {lean}`R` under $`e t`, if on {lean}`R` the
+{lean}`p₁`-th power of $`\|v\|_e` is at most $`a^{p_1 - p}` times its {lean}`p`-th power and
+$`a^{p_1 - p} N = ((e / b) t)^p_1` for $`N = \int \|v\|_e^p`. -/
 private theorem indicator_ae_le_ofReal_mul (hv : AEMeasurable v μ) (hb : 0 < b) (he : 0 < e)
     (ht : 0 < t) (hp₁ : 0 < p₁) {a : ℝ} (ha : 0 < a) (hNt : ∫⁻ x, ‖v x‖ₑ ^ p ∂μ ≠ ∞)
     {R : Set α} (hR : NullMeasurableSet R μ)
@@ -381,8 +398,9 @@ private theorem indicator_ae_le_ofReal_mul (hv : AEMeasurable v μ) (hb : 0 < b)
         congr 1
         field_simp
 
-/-- At the height `c t ^ γ`, `c = (e / b) ^ γ N ^ ((1 - γ) / p)` with `γ (p₁ - p) = p₁`, the power
-bound `(c t ^ γ) ^ (p₁ - p) N` of the strong-type part is exactly `((e / b) t) ^ p₁`. -/
+/-- At the height $`c t^{\gamma}`, $`c = (e / b)^{\gamma} N^{(1 - \gamma) / p}` with
+$`\gamma (p_1 - p) = p_1`, the power bound $`(c t^{\gamma})^{p_1 - p} N` of the strong-type part is
+exactly $`((e / b) t)^p_1`. -/
 private theorem height_rpow_sub_mul_eq (hp : 0 < p) (hb : 0 < b) (he : 0 < e) (ht : 0 < t)
     {N : ℝ} (hN : 0 < N) (hγ : γ * (p₁ - p) = p₁) :
     ((e / b) ^ γ * N ^ ((1 - γ) / p) * t ^ γ) ^ (p₁ - p) * N = (e / b * t) ^ p₁ := by
@@ -400,10 +418,11 @@ private theorem height_rpow_sub_mul_eq (hp : 0 < p) (hb : 0 < b) (he : 0 < e) (h
     heb, hN', htγ, Real.mul_rpow (div_pos he hb).le ht.le]
   field_simp
 
-/-- At the height constant `c = (e / b) ^ γ N ^ ((1 - γ) / p)`, the constant of the distributional
-estimate becomes `q / (q - q₀) · (b / e) ^ (q - q₀)` and the power of `N` becomes `q / p`: the
-factor `N ^ ((1 - γ) / p)` is handled by `TauCeti.ofReal_mul_rpow_div_mul_rpow_eq`, and the factor
-`(e / b) ^ γ` contributes `(e / b) ^ (q₀ - q)`. -/
+/-- At the height constant $`c = (e / b)^{\gamma} N^{(1 - \gamma) / p}`, the constant of the
+distributional estimate becomes $`q / (q - q_0) \cdot (b / e)^{q - q_0}` and the power of {lean}`N`
+becomes $`q / p`: the factor $`N^{(1 - \gamma) / p}` is handled by
+{name}`TauCeti.ofReal_mul_rpow_div_mul_rpow_eq`, and the factor $`(e / b)^{\gamma}` contributes
+$`(e / b)^{q_0 - q}`. -/
 private theorem ofReal_mul_rpow_div_mul_rpow_eq_div_rpow (hp : 0 < p) (hp₀ : 0 < p₀)
     (hq : 0 < q) (hb : 0 < b) (he : 0 < e) (hqq : q₀ < q) (hγ : γ ≠ 0)
     (hγ₀ : (q - q₀) / γ = q₀ * (p - p₀) / p₀) {N : ℝ≥0∞} (hN0 : N ≠ 0) (hNt : N ≠ ∞)
@@ -427,9 +446,10 @@ private theorem ofReal_mul_rpow_div_mul_rpow_eq_div_rpow (hp : 0 < p) (hp₀ : 0
     ofReal_mul_rpow_div_mul_rpow_eq hp hp₀ hγ hq (sub_pos.2 hqq).le A hγ₀ hN0 hNt]
   ring
 
-/-- Off-diagonal Marcinkiewicz interpolation with target exponent `q₁ = ∞`, when `b > 0` and
-`∫⁻ ‖v‖ₑ ^ p` is finite and nonzero: `v` is split at the height `c t ^ γ` with `γ = p₁ / (p₁ - p)`
-and `c = (e / b) ^ γ N ^ ((1 - γ) / p)`, `N = ∫⁻ ‖v‖ₑ ^ p`. -/
+/-- Off-diagonal Marcinkiewicz interpolation with target exponent $`q_1 = \infty`, when $`b > 0` and
+$`\int \|v\|_e^p` is finite and nonzero: {lean}`v` is split at the height $`c t^{\gamma}` with
+$`\gamma = p_1 / (p_1 - p)` and $`c = (e / b)^{\gamma} N^{(1 - \gamma) / p}`, $`N = \int \|v\|_e^p`.
+-/
 private theorem lintegral_rpow_le_of_le_lintegral_rpow_of_ne_zero_of_ne_top
     (hv : AEMeasurable v μ) (hTv : AEMeasurable (T v) ν) (hpp : p₀ ≠ p₁) (hp₀ : 0 < p₀)
     (hp₁ : 0 < p₁) (hpq₀ : p₀ ≤ q₀) {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1)
@@ -485,19 +505,21 @@ private theorem lintegral_rpow_le_of_le_lintegral_rpow_of_ne_zero_of_ne_top
     · exact ENNReal.rpow_le_rpow_sub_mul_rpow hp₁ hxt
         (ENNReal.rpow_le_rpow_of_nonpos hx.le (sub_nonpos.2 hlt.le))
 
-/-- **Off-diagonal Marcinkiewicz interpolation with target exponent `q₁ = ∞`.** Let `T` be a
-subadditive operator of weak type `(p₀, q₀)` with constant `A₀`,
+/-- *Off-diagonal Marcinkiewicz interpolation with target exponent $`q_1 = \infty`.* Let {lean}`T`
+be a subadditive operator of weak type $`(p_0, q_0)` with constant {lean}`A₀`,
 
-`r ^ q₀ * ν {T g > r} ≤ A₀ * (∫⁻ ‖g‖ ^ p₀ ∂μ) ^ (q₀ / p₀)` for every `g` and every `r`,
+$`r^{q_0} \nu\{T g > r\} \le A_0 \left(\int \|g\|^{p_0} \, d\mu\right)^{q_0 / p_0}` for every $`g`
+and every $`r`,
 
-with `0 < p₀ ≤ q₀`, and of strong type `(p₁, ∞)`, `T g ≤ b (∫⁻ ‖g‖ ^ p₁ ∂μ) ^ (1 / p₁)`, with
-`0 < p₁` and `p₁ ≠ p₀`. For `0 < θ < 1` let `1 / p = (1 - θ) / p₀ + θ / p₁` and
-`1 / q = (1 - θ) / q₀`. Then `T` is of strong type `(p, q)`:
+with $`0 < p_0 \le q_0`, and of strong type $`(p_1, \infty)`,
+$`T g \le b \left(\int \|g\|^{p_1} \, d\mu\right)^{1 / p_1}`, with $`0 < p_1` and $`p_1 \ne p_0`.
+For $`0 < \theta < 1` let $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`1 / q = (1 - \theta) / q_0`. Then {lean}`T` is of strong type $`(p, q)`:
 
-`∫⁻ (T v) ^ q ∂ν ≤ q / (q - q₀) · A₀ d ^ (-q₀) · (b / e) ^ (q - q₀) · (∫⁻ ‖v‖ ^ p ∂μ) ^ (q / p)`,
+$`\int (T v)^q \, d\nu \le \frac{q}{q - q_0} \cdot A_0 d^{-q_0} \cdot (b / e)^{q - q_0} \cdot \left(\int \|v\|^p \, d\mu\right)^{q / p}`,
 
-for any splitting parameters `d, e > 0` with `d + e ≤ 1`. The case `p₁ = ∞` is
-`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup`. -/
+for any splitting parameters $`d, e > 0` with $`d + e \le 1`. The case $`p_1 = \infty` is
+{name}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup`. -/
 theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_lintegral_rpow
     (hv : AEMeasurable v μ) (hTv : AEMeasurable (T v) ν) (hpp : p₀ ≠ p₁) (hp₀ : 0 < p₀)
     (hp₁ : 0 < p₁) (hpq₀ : p₀ ≤ q₀) {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1)
@@ -539,17 +561,18 @@ theorem lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_lintegral_rpow
   exact lintegral_rpow_le_of_le_lintegral_rpow_of_ne_zero_of_ne_top hv hTv hpp hp₀ hp₁ hpq₀ hθ₀
     hθ₁ hp hq hb hd he hde hadd hweak₀ hstrong hN0 hNt
 
-/-! ### The diagonal case `p₀ = q₀ = 1` -/
+/-! ### The diagonal case $`p_0 = q_0 = 1` -/
 
-/-- **Marcinkiewicz interpolation between weak type `(1, 1)` and `L^∞`.** Let `T` be a subadditive
-operator of weak type `(1, 1)` with constant `A`, `s * ν {T g > s} ≤ A * ∫⁻ ‖g‖ ∂μ`, and bounded on
-`L^∞`, `T g ≤ b ‖g‖_∞`. Then `T` is of strong type `(p, p)` for every `1 < p < ∞`:
+/-- *Marcinkiewicz interpolation between weak type $`(1, 1)` and $`L^{\infty}`.* Let {lean}`T` be a
+subadditive operator of weak type $`(1, 1)` with constant {lean}`A`,
+$`s \, \nu\{T g > s\} \le A \int \|g\| \, d\mu`, and bounded on $`L^{\infty}`,
+$`T g \le b \|g\|_{\infty}`. Then {lean}`T` is of strong type $`(p, p)` for every $`1 < p < \infty`:
 
-`∫⁻ (T v) ^ p ∂ν ≤ p c ^ (1 - p) / (p - 1) · d⁻¹ A · ∫⁻ ‖v‖ ^ p ∂μ`,
+$`\int (T v)^p \, d\nu \le \frac{p c^{1 - p}}{p - 1} \cdot d^{-1} A \cdot \int \|v\|^p \, d\mu`,
 
-for any splitting parameters `c, d > 0` with `b c + d ≤ 1`. This is the case `p₀ = q₀ = 1` of
-`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup` with `e = b c`; its
-distributional form is `TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le`. -/
+for any splitting parameters $`c, d > 0` with $`b c + d \le 1`. This is the case $`p_0 = q_0 = 1` of
+{name}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow_of_le_eLpNormEssSup` with $`e = b c`;
+its distributional form is {name}`TauCeti.lintegral_rpow_le_of_mul_meas_ofReal_lt_le`. -/
 theorem lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup {A : ℝ≥0∞}
     (hv : AEMeasurable v μ) (hTv : AEMeasurable (T v) ν) (hp : 1 < p)
     (hb : 0 ≤ b) (hc : 0 < c) (hd : 0 < d) (hbcd : b * c + d ≤ 1)

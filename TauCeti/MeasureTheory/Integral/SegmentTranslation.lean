@@ -10,33 +10,36 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration along translated unit segments
 
-Let `E` be a finite-dimensional real vector space with an additive Haar measure `μ`, and fix a
-direction `h : E`. This file studies the map `(x, r) ↦ x + r • h` from `E × (0, 1]`, which moves
-a point along the unit segment `x + [0, 1] h`, with the product of `μ` and Lebesgue measure on
-`(0, 1]`.
+Let $`E` be a finite-dimensional real vector space with an additive Haar measure $`\mu`, and fix a
+direction $`h : E`. This file studies the map $`(x, r) \mapsto x + r \cdot h` from
+$`E \times (0, 1]`, which moves a point along the unit segment $`x + [0, 1] h`, with the product of
+$`\mu` and Lebesgue measure on $`(0, 1]`.
 
 These are the measure-theoretic ingredients of the fundamental theorem of calculus along lines
 for weak derivatives: the map does not charge null sets, it preserves integrability of
 translates, and Fubini's theorem with translation invariance moves a segment average from a
-scalar function `φ` onto `g`.
+scalar function $`\varphi` onto $`g`.
 
 ## Main declarations
 
-* `TauCeti.quasiMeasurePreserving_add_smul_prod`: the map lands in `t` without charging null sets
-  when the segments starting in `s` lie in `t`.
-* `MeasureTheory.Integrable.comp_add_smul_prod`: integrability along the unit segment.
-* `MeasureTheory.AEStronglyMeasurable.integrable_smul_comp_add_smul_prod`,
-  `Continuous.integrable_comp_sub_smul_smul_prod`: joint integrability of
-  `ψ x • g (x + r • h)` and `φ (y - r • h) • g y` for `g` locally integrable on a set containing
-  the swept-out segments.
-* `IsLocallyClosed.locallyIntegrableOn_setIntegral_comp_add_smul`: the integral of `g` along the
-  segments is locally integrable.
-* `Continuous.integral_intervalIntegral_comp_sub_smul_smul`: the Fubini identity
-  `∫ (∫ r in 0..1, φ (y - r • h)) • g y dy = ∫ φ x • (∫ r in (0, 1], g (x + r • h)) dx`.
+* {forward}`TauCeti.quasiMeasurePreserving_add_smul_prod`: the map lands in $`t` without charging
+  null sets when the segments starting in $`s` lie in $`t`.
+* {forward}`MeasureTheory.Integrable.comp_add_smul_prod`: integrability along the unit segment.
+* {forward}`MeasureTheory.AEStronglyMeasurable.integrable_smul_comp_add_smul_prod`,
+  {forward}`Continuous.integrable_comp_sub_smul_smul_prod`: joint integrability of
+  $`\psi x \cdot g (x + r \cdot h)` and $`\varphi (y - r \cdot h) \cdot g y` for $`g` locally
+  integrable on a set containing the swept-out segments.
+* {forward}`IsLocallyClosed.locallyIntegrableOn_setIntegral_comp_add_smul`: the integral of $`g`
+  along the segments is locally integrable.
+* {forward}`Continuous.integral_intervalIntegral_comp_sub_smul_smul`: the Fubini identity
+  $`\int \left(\int_0^1 \varphi(y - r \cdot h)\, dr\right) \cdot g(y)\, dy = \int \varphi(x) \cdot \left(\int_{(0, 1]} g(x + r \cdot h)\, dr\right) dx`.
 -/
 
 public section
@@ -51,8 +54,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- Moving the points of `s` along the segment `[0, 1] h` lands in `t` without charging null
-sets, as a map from the product of `μ` on `s` and Lebesgue measure on `(0, 1]`. -/
+/-- Moving the points of {lean}`s` along the segment $`[0, 1] h` lands in {lean}`t` without charging
+null sets, as a map from the product of {lean}`μ` on {lean}`s` and Lebesgue measure on $`(0, 1]`. -/
 theorem quasiMeasurePreserving_add_smul_prod {s t : Set E}
     (hst : ∀ r ∈ Icc (0 : ℝ) 1, MapsTo (· + r • h) s t) :
     QuasiMeasurePreserving (fun z : E × ℝ => z.1 + z.2 • h)
@@ -67,7 +70,7 @@ theorem quasiMeasurePreserving_add_smul_prod {s t : Set E}
 end TauCeti
 
 omit [NormedSpace ℝ F] in
-/-- An integrable function stays integrable along the segment `[0, 1] h`, jointly in the point and
+/-- An integrable function stays integrable along the segment $`[0, 1] h`, jointly in the point and
 the parameter. -/
 theorem MeasureTheory.Integrable.comp_add_smul_prod {k : E → F} (hk : Integrable k μ) (h : E) :
     Integrable (fun z : E × ℝ => k (z.1 + z.2 • h))
@@ -83,8 +86,9 @@ theorem MeasureTheory.Integrable.comp_add_smul_prod {k : E → F} (hk : Integrab
   exact integrable_const _
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] [NormedSpace ℝ F] in
-/-- The restriction of `g` to the compact set swept out by `K` along the segment `[0, 1] h` is
-integrable when that set lies in a set `t` on which `g` is locally integrable. -/
+/-- The restriction of {lean}`g` to the compact set swept out by {lean}`K` along the segment
+$`[0, 1] h` is integrable when that set lies in a set {lean}`t` on which {lean}`g` is locally
+integrable. -/
 theorem IsCompact.integrable_indicator_image_add_smul {t K : Set E} (hK : IsCompact K)
     (hKt : ∀ x ∈ K, ∀ r ∈ Icc (0 : ℝ) 1, x + r • h ∈ t) (hg : LocallyIntegrableOn g t μ) :
     Integrable (((fun z : E × ℝ => z.1 + z.2 • h) '' (K ×ˢ Icc 0 1)).indicator g) μ :=
@@ -93,8 +97,9 @@ theorem IsCompact.integrable_indicator_image_add_smul {t K : Set E} (hK : IsComp
   (integrable_indicator_iff hK'.measurableSet).2 (hg.integrableOn_compact_subset
     (by rintro _ ⟨⟨x, r⟩, ⟨hx, hr⟩, rfl⟩; exact hKt x hx r hr) hK')
 
-/-- Let `ψ` be bounded and vanish outside a compact set `K` whose segments `K + [0, 1] h` lie in
-`t`. Then `(x, r) ↦ ψ x • g (x + r • h)` is integrable for every `g` locally integrable on `t`. -/
+/-- Let {lean}`ψ` be bounded and vanish outside a compact set {lean}`K` whose segments
+$`K + [0, 1] h` lie in {lean}`t`. Then $`(x, r) \mapsto \psi x \cdot g (x + r \cdot h)` is
+integrable for every {lean}`g` locally integrable on {lean}`t`. -/
 theorem MeasureTheory.AEStronglyMeasurable.integrable_smul_comp_add_smul_prod {ψ : E → ℝ}
     (hψ : AEStronglyMeasurable ψ μ) {C : ℝ} (hψC : ∀ x, ‖ψ x‖ ≤ C) {t K : Set E} (hK : IsCompact K)
     (hψK : ∀ x ∉ K, ψ x = 0)
@@ -114,8 +119,10 @@ theorem MeasureTheory.AEStronglyMeasurable.integrable_smul_comp_add_smul_prod {�
   · simp [hψK _ hz1]
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- Let `φ` be continuous with compact support whose segments `tsupport φ + [0, 1] h` lie in `t`.
-Then `(y, r) ↦ φ (y - r • h) • g y` is integrable for every `g` locally integrable on `t`. -/
+/-- Let {lean}`φ` be continuous with compact support whose segments
+$`\operatorname{tsupport}(\varphi) + [0, 1] h` lie in {lean}`t`. Then
+$`(y, r) \mapsto \varphi (y - r \cdot h) \cdot g y` is integrable for every {lean}`g` locally
+integrable on {lean}`t`. -/
 theorem Continuous.integrable_comp_sub_smul_smul_prod {φ : E → ℝ} (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) {t : Set E}
     (hKt : ∀ x ∈ tsupport φ, ∀ r ∈ Icc (0 : ℝ) 1, x + r • h ∈ t)
@@ -137,8 +144,9 @@ theorem Continuous.integrable_comp_sub_smul_smul_prod {φ : E → ℝ} (hφ : Co
       sub_add_cancel _ _⟩ : z.1 ∈ K')]
   · simp [image_eq_zero_of_notMem_tsupport hz1]
 
-/-- The integral of `g` along the segments `x + [0, 1] h` is locally integrable on a locally
-closed set `s` whose segments lie in a set `t` on which `g` is locally integrable. -/
+/-- The integral of {lean}`g` along the segments $`x + [0, 1] h` is locally integrable on a locally
+closed set {lean}`s` whose segments lie in a set {lean}`t` on which {lean}`g` is locally integrable.
+-/
 theorem IsLocallyClosed.locallyIntegrableOn_setIntegral_comp_add_smul {s t : Set E}
     (hs : IsLocallyClosed s)
     (hst : ∀ r ∈ Icc (0 : ℝ) 1, MapsTo (· + r • h) s t) (hg : LocallyIntegrableOn g t μ) :
@@ -152,8 +160,10 @@ theorem IsLocallyClosed.locallyIntegrableOn_setIntegral_comp_add_smul {s t : Set
   refine (integrable_indicator_iff hK.measurableSet).1 (hint.congr (.of_forall fun x => ?_))
   by_cases hx : x ∈ K <;> simp [hx]
 
-/-- Fubini's theorem and translation invariance move the segment average of `φ` onto `g`:
-`∫ (∫ r in 0..1, φ (y - r • h)) • g y dy = ∫ φ x • (∫ r in (0, 1], g (x + r • h)) dx`. -/
+/-- Fubini's theorem and translation invariance move the segment average of {lean}`φ` onto
+{lean}`g`:
+$`\int \left(\int_0^1 \varphi(y - r \cdot h)\, dr\right) \cdot g(y)\, dy = \int \varphi(x) \cdot \left(\int_{(0, 1]} g(x + r \cdot h)\, dr\right) dx`.
+-/
 theorem Continuous.integral_intervalIntegral_comp_sub_smul_smul [CompleteSpace F] {φ : E → ℝ}
     (hφ : Continuous φ) (hφc : HasCompactSupport φ) {t : Set E}
     (hKt : ∀ x ∈ tsupport φ, ∀ r ∈ Icc (0 : ℝ) 1, x + r • h ∈ t)

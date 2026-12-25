@@ -14,43 +14,50 @@ public import TauCeti.Analysis.InnerProductSpace.Cube
 -- `TauCeti.addHaar_closedBall_mul_eq_mul_addHaar_ball`, used only in proofs.
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar measure of oriented cubes
 
-For an orthonormal basis `b` of a finite-dimensional real inner product space `E` of dimension
-`d`, the open cubes `b.cube c r` (`OrthonormalBasis.cube`) are measurable, and cubes of positive
-half-side have finite positive measure (`OrthonormalBasis.measure_cube_lt_top`,
-`OrthonormalBasis.measure_cube_pos`). An additive Haar measure scales cubes like balls,
-`μ (b.cube c r) = r ^ d μ (b.cube 0 1)` for `r > 0` (`OrthonormalBasis.addHaar_cube`).
+For an orthonormal basis $`b` of a finite-dimensional real inner product space $`E` of dimension
+$`d`, the open cubes $`\operatorname{cube}_b(c, r)` ({name}`OrthonormalBasis.cube`) are measurable,
+and cubes of positive half-side have finite positive measure
+({forward}`OrthonormalBasis.measure_cube_lt_top`, {forward}`OrthonormalBasis.measure_cube_pos`). An
+additive Haar measure scales cubes like balls,
+$`\mu(\operatorname{cube}_b(c, r)) = r^d \mu(\operatorname{cube}_b(0, 1))` for $`r > 0`
+({forward}`OrthonormalBasis.addHaar_cube`).
 
-Since a cube of half-side `r` contains the open ball of radius `r` about its centre and lies in the
-concentric closed ball of radius `√d r`, whose measure is `√d ^ d` times that of the open ball of
-radius `r`, the measure of the cube is at most `√d ^ d` times that of its inscribed ball. The
-averages over a cube and over a concentric ball therefore bound each other, up to the factor
-`√d ^ d`. In positive dimension the cube lies in the open ball of radius `√d r`, which is the ball
-used for the average bounding the average over the cube.
+Since a cube of half-side $`r` contains the open ball of radius $`r` about its centre and lies in
+the concentric closed ball of radius $`\sqrt{d} r`, whose measure is $`\sqrt{d}^d` times that of the
+open ball of radius $`r`, the measure of the cube is at most $`\sqrt{d}^d` times that of its
+inscribed ball. The averages over a cube and over a concentric ball therefore bound each other, up
+to the factor $`\sqrt{d}^d`. In positive dimension the cube lies in the open ball of radius
+$`\sqrt{d} r`, which is the ball used for the average bounding the average over the cube.
 
-The closed cube `{z | ∀ i, |⟪b i, z - c⟫| ≤ r}` of half-side `r ≥ 0` has volume `(2 r) ^ d`, since
-`b` identifies volume on `E` with Lebesgue measure on coordinates; in dimension zero it is the
-whole space, of volume one, even for `r = 0`. The closed cube of half-side `r / √d` lies in the
-concentric closed ball of radius `r`, so that ball has volume at least `(2 r / √d) ^ d`. This
-elementary lower bound for the volume of a ball, with no Gamma function, is the one used in
-counting lattice points by volume (Couveignes, *Enumerating number fields*, Ann. of Math. 192
-(2020), §3).
+The closed cube $`\{z \mid \forall i, |\langle b(i), z - c\rangle| \le r\}` of half-side $`r \ge 0`
+has volume $`(2 r)^d`, since $`b` identifies volume on $`E` with Lebesgue measure on coordinates; in
+dimension zero it is the whole space, of volume one, even for $`r = 0`. The closed cube of half-side
+$`r / \sqrt{d}` lies in the concentric closed ball of radius $`r`, so that ball has volume at least
+$`(2 r / \sqrt{d})^d`. This elementary lower bound for the volume of a ball, with no Gamma function,
+is the one used in counting lattice points by volume (Couveignes, _Enumerating number fields_, Ann.
+of Math. 192 (2020), §3).
 
 ## Main declarations
 
-* `OrthonormalBasis.addHaar_cube`: the scaling of the measure of a cube.
-* `OrthonormalBasis.addHaar_cube_le_mul_addHaar_ball`: `μ (b.cube c r) ≤ √d ^ d μ (ball c r)`.
-* `OrthonormalBasis.volume_setOf_forall_abs_inner_sub_le`: the volume `(2 r) ^ d` of a closed cube.
-* `TauCeti.ofReal_two_mul_div_sqrt_finrank_pow_le_volume_closedBall`: the lower bound
-  `(2 r / √d) ^ d ≤ vol (closedBall x r)`.
-* `EuclideanSpace.two_mul_div_sqrt_card_pow_le_volume_real_ball`: its form for the real volume
-  of an open ball in `ℝⁿ`, `n > 0`.
-* `TauCeti.setLAverage_cube_le_mul_setLAverage_ball`,
-  `TauCeti.setLAverage_ball_le_mul_setLAverage_cube`: an average over a cube and an average over a
-  concentric ball bound each other, up to the factor `√d ^ d`.
+* {forward}`OrthonormalBasis.addHaar_cube`: the scaling of the measure of a cube.
+* {forward}`OrthonormalBasis.addHaar_cube_le_mul_addHaar_ball`:
+  $`\mu(\operatorname{cube}_b(c, r)) \le \sqrt{d}^d \mu(\operatorname{ball}(c, r))`.
+* {forward}`OrthonormalBasis.volume_setOf_forall_abs_inner_sub_le`: the volume $`(2 r)^d` of a
+  closed cube.
+* {forward}`TauCeti.ofReal_two_mul_div_sqrt_finrank_pow_le_volume_closedBall`: the lower bound
+  $`(2 r / \sqrt{d})^d \le \operatorname{vol}(\operatorname{closedBall}(x, r))`.
+* {forward}`EuclideanSpace.two_mul_div_sqrt_card_pow_le_volume_real_ball`: its form for the real
+  volume of an open ball in $`\mathbb{R}^n`, $`n > 0`.
+* {forward}`TauCeti.setLAverage_cube_le_mul_setLAverage_ball`,
+  {forward}`TauCeti.setLAverage_ball_le_mul_setLAverage_cube`: an average over a cube and an average
+  over a concentric ball bound each other, up to the factor $`\sqrt{d}^d`.
 -/
 
 public section
@@ -84,7 +91,7 @@ section Haar
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- An additive Haar measure scales cubes like balls: a cube of half-side `r > 0` has `r ^ d`
+/-- An additive Haar measure scales cubes like balls: a cube of half-side $`r > 0` has $`r^d`
 times the measure of the cube of half-side one with the same orientation. -/
 theorem addHaar_cube (c : E) (hr : 0 < r) :
     μ (b.cube c r) = ENNReal.ofReal (r ^ finrank ℝ E) * μ (b.cube 0 1) := by
@@ -92,8 +99,8 @@ theorem addHaar_cube (c : E) (hr : 0 < r) :
   rw [← measure_preimage_add μ c, preimage_add_cube, b.cube_zero_eq_smul hr, Measure.addHaar_smul,
     abs_of_pos (pow_pos hr _)]
 
-/-- The measure of a cube of half-side `r` is at most `√d ^ d` times the measure of its inscribed
-ball of radius `r`, where `d` is the dimension. -/
+/-- The measure of a cube of half-side {lean}`r` is at most $`\sqrt{d}^d` times the measure of its
+inscribed ball of radius {lean}`r`, where $`d` is the dimension. -/
 theorem addHaar_cube_le_mul_addHaar_ball (c : E) (r : ℝ) :
     μ (b.cube c r) ≤ ENNReal.ofReal (√(finrank ℝ E)) ^ finrank ℝ E * μ (ball c r) := by
   rcases le_or_gt r 0 with hr | hr
@@ -105,9 +112,10 @@ theorem addHaar_cube_le_mul_addHaar_ball (c : E) (r : ℝ) :
 
 end Haar
 
-/-- The closed cube of half-side `r ≥ 0` centred at `c` with edges parallel to `b`, the points `z`
-with `|⟪b i, z - c⟫| ≤ r` for every `i`, has volume `(2 r) ^ d`, where `d` is the dimension. In
-dimension zero it is the whole space, of volume one, also for `r = 0`. -/
+/-- The closed cube of half-side $`r \ge 0` centred at {lean}`c` with edges parallel to {lean}`b`,
+the points $`z` with {lean}`fun (z : E) (i : ι) => |⟪b i, z - c⟫| ≤ r` for every $`i`, has volume
+$`(2 r)^d`, where $`d` is the dimension. In dimension zero it is the whole space, of volume one,
+also for $`r = 0`. -/
 theorem volume_setOf_forall_abs_inner_sub_le [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] (c : E) (hr : 0 ≤ r) :
     volume {z | ∀ i, |⟪b i, z - c⟫| ≤ r} = ENNReal.ofReal ((2 * r) ^ finrank ℝ E) := by
@@ -126,10 +134,10 @@ end OrthonormalBasis
 
 namespace TauCeti
 
-/-- A closed ball of radius `r ≥ 0` in a real inner product space of dimension `d` has volume at
-least `(2 r / √d) ^ d`: it contains every closed cube of half-side `r / √d` with the same centre.
-In dimension zero both sides are one. For the unit ball the bound is
-`(2 / √d) ^ d = 2 ^ d d ^ (-d/2)`, which is `2` in dimension one and `1` in dimension four. -/
+/-- A closed ball of radius $`r \ge 0` in a real inner product space of dimension $`d` has volume at
+least $`(2 r / \sqrt{d})^d`: it contains every closed cube of half-side $`r / \sqrt{d}` with the
+same centre. In dimension zero both sides are one. For the unit ball the bound is
+$`(2 / \sqrt{d})^d = 2^d d^{-d/2}`, which is $`2` in dimension one and $`1` in dimension four. -/
 theorem ofReal_two_mul_div_sqrt_finrank_pow_le_volume_closedBall {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] (x : E) {r : ℝ} (hr : 0 ≤ r) :
@@ -145,10 +153,10 @@ theorem ofReal_two_mul_div_sqrt_finrank_pow_le_volume_closedBall {E : Type*}
 
 end TauCeti
 
-/-- In a nonempty finite-dimensional `EuclideanSpace ℝ ι`, the Euclidean ball of radius `r ≥ 0`
-has real volume at least `(2 * r / √(#ι)) ^ #ι`: this is
-`TauCeti.ofReal_two_mul_div_sqrt_finrank_pow_le_volume_closedBall`, since in positive dimension
-the open and closed balls have the same volume. -/
+/-- In a nonempty finite-dimensional {lean}`EuclideanSpace ℝ ι`, the Euclidean ball of radius
+$`r \ge 0` has real volume at least {lean}`(2 * r / √(Fintype.card ι : ℝ)) ^ Fintype.card ι`: this
+is {name}`TauCeti.ofReal_two_mul_div_sqrt_finrank_pow_le_volume_closedBall`, since in positive
+dimension the open and closed balls have the same volume. -/
 theorem EuclideanSpace.two_mul_div_sqrt_card_pow_le_volume_real_ball {ι : Type*} [Fintype ι]
     [Nonempty ι] (x : EuclideanSpace ℝ ι) {r : ℝ} (hr : 0 ≤ r) :
     (2 * r / √(Fintype.card ι : ℝ)) ^ Fintype.card ι ≤ volume.real (ball x r) := by
@@ -161,9 +169,9 @@ namespace TauCeti
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **An average over a cube is at most `√d ^ d` times the average over the concentric ball of
-radius `√d` times its half-side**, for an additive Haar measure on a space of positive dimension
-`d`. -/
+/-- *An average over a cube is at most $`\sqrt{d}^d` times the average over the concentric ball of
+radius $`\sqrt{d}` times its half-side*, for an additive Haar measure on a space of positive
+dimension $`d`. -/
 theorem setLAverage_cube_le_mul_setLAverage_ball [Nontrivial E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (b : OrthonormalBasis ι ℝ E) (g : E → ℝ≥0∞) (c : E) (r : ℝ) :
     ⨍⁻ z in b.cube c r, g z ∂μ ≤ ENNReal.ofReal (√(finrank ℝ E)) ^ finrank ℝ E *
@@ -185,9 +193,9 @@ theorem setLAverage_cube_le_mul_setLAverage_ball [Nontrivial E] (μ : Measure E)
         rw [addHaar_closedBall_mul_eq_mul_addHaar_ball c (Real.sqrt_nonneg _) hr,
           ENNReal.mul_div_cancel_right (measure_ball_pos μ c hr).ne' measure_ball_lt_top.ne]
 
-/-- **An average over a ball is at most `√d ^ d` times the average over a concentric cube of
-half-side equal to its radius**, in any orientation, for an additive Haar measure on a space of
-dimension `d`. -/
+/-- *An average over a ball is at most $`\sqrt{d}^d` times the average over a concentric cube of
+half-side equal to its radius*, in any orientation, for an additive Haar measure on a space of
+dimension $`d`. -/
 theorem setLAverage_ball_le_mul_setLAverage_cube (μ : Measure E) [μ.IsAddHaarMeasure]
     (b : OrthonormalBasis ι ℝ E) (g : E → ℝ≥0∞) (c : E) (r : ℝ) :
     ⨍⁻ z in ball c r, g z ∂μ ≤

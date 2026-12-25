@@ -12,66 +12,70 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
 import TauCeti.MeasureTheory.Integral.Marcinkiewicz.General
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector-valued maximal inequality below the diagonal
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E`, let `M` be the
-centred Hardy–Littlewood maximal function (`TauCeti.maximalFunction`) and let `1 < r < ∞`. The
-**vector-valued maximal inequality** of Fefferman and Stein says that the `ℓʳ`-valued maximal
-function `x ↦ (∑' i, (M fᵢ x) ^ r) ^ (1 / r)` of a countable family is bounded on `Lᵖ(ℓʳ)` for
-every `1 < p < ∞`. For `r = 2` this bounds the maximal functions of the pieces of a square function,
-the form Littlewood–Paley theory uses. The range `r ≤ p` is
-`TauCeti.lintegral_tsum_maximalFunction_rpow_le` and
-`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt`, proved from the weighted
-inequality by duality. This file proves the weak type `(1, 1)` endpoint
-(`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`) and the remaining range
-`1 < p < r` (`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent`), which for
-`r = 2` is the square-function form for `1 < p < 2`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E`, let $`M` be
+the centred Hardy–Littlewood maximal function ({name}`TauCeti.maximalFunction`) and let
+$`1 < r < \infty`. The *vector-valued maximal inequality* of Fefferman and Stein says that the
+$`\mathcal{l}^r`-valued maximal function $`x \mapsto (\sum'_i (M f_i(x))^r)^{1 / r}` of a countable
+family is bounded on $`L^p(\mathcal{l}^r)` for every $`1 < p < \infty`. For $`r = 2` this bounds the
+maximal functions of the pieces of a square function, the form Littlewood–Paley theory uses. The
+range $`r \le p` is {name}`TauCeti.lintegral_tsum_maximalFunction_rpow_le` and
+{name}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt`, proved from the weighted
+inequality by duality. This file proves the weak type $`(1, 1)` endpoint
+({forward}`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`) and the remaining range
+$`1 < p < r` ({forward}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent`), which
+for $`r = 2` is the square-function form for $`1 < p < 2`.
 
 ## The argument
 
-The weak type `(1, 1)` bound is proved on `ι → ℝ` with the sup norm, whose balls are cubes, by the
-Calderón–Zygmund decomposition at height `t` of the pointwise `ℓʳ` norm
-`F = (∑' i, ‖fᵢ‖ₑ ^ r) ^ (1 / r)` (`TauCeti.calderonZygmundCubes`).
+The weak type $`(1, 1)` bound is proved on $`\iota \to \mathbb{R}` with the sup norm, whose balls
+are cubes, by the Calderón–Zygmund decomposition at height $`t` of the pointwise $`\mathcal{l}^r`
+norm $`F = (\sum'_i \|f_i\|_e^r)^{1 / r}` ({name}`TauCeti.calderonZygmundCubes`).
 
-* **The good part.** Off the cubes `F ≤ t` almost everywhere, so the family restricted off the
-  cubes has `∫⁻ ∑' i, ‖gᵢ‖ₑ ^ r ≤ t ^ (r - 1) ∫⁻ F`, and the diagonal `Lʳ(ℓʳ)` bound with
-  Chebyshev's inequality controls it.
-* **The bad part.** Replace each `fᵢ` on a cube `Q` by its average over `Q`. By Minkowski's
-  inequality the averages have `ℓʳ` norm at most the average of `F`, which is at most `2ⁿ t`, so
-  the averaged family is again controlled in `Lʳ(ℓʳ)`. A ball about a point outside the concentric
-  cubes `3Q` that meets `Q` contains `Q` once its radius is doubled, so there the maximal function
-  of `fᵢ` restricted to the cubes is at most `2ⁿ` times that of the averaged family.
-* **The exceptional set.** The cubes `3Q` have total measure at most `3ⁿ ∫⁻ F / t`.
+* *The good part.* Off the cubes $`F \le t` almost everywhere, so the family restricted off the
+  cubes has $`\int^- \sum'_i \|g_i\|_e^r \le t^{r - 1} \int^- F`, and the diagonal
+  $`L^r(\mathcal{l}^r)` bound with Chebyshev's inequality controls it.
+* *The bad part.* Replace each $`f_i` on a cube $`Q` by its average over $`Q`. By Minkowski's
+  inequality the averages have $`\mathcal{l}^r` norm at most the average of $`F`, which is at most
+  $`2^n t`, so the averaged family is again controlled in $`L^r(\mathcal{l}^r)`. A ball about a
+  point outside the concentric cubes $`3Q` that meets $`Q` contains $`Q` once its radius is doubled,
+  so there the maximal function of $`f_i` restricted to the cubes is at most $`2^n` times that of
+  the averaged family.
+* *The exceptional set.* The cubes $`3Q` have total measure at most $`3^n \int^- F / t`.
 
-The strong bound for `1 < p < r` then follows by Marcinkiewicz interpolation between the weak type
-`(1, 1)` bound and the diagonal `Lʳ(ℓʳ)` bound
-(`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`), splitting the family according to whether `F`
-exceeds the height. A continuous linear equivalence `e : E ≃L[ℝ] (ι → ℝ)` transports both bounds
-to `E`, at the cost of the factor `(‖e‖ ‖e⁻¹‖)ⁿ` comparing the balls of the two norms
-(`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_map`).
+The strong bound for $`1 < p < r` then follows by Marcinkiewicz interpolation between the weak type
+$`(1, 1)` bound and the diagonal $`L^r(\mathcal{l}^r)` bound
+({name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`), splitting the family according to whether
+$`F` exceeds the height. A continuous linear equivalence $`e` from $`E` to $`\iota \to \mathbb{R}`
+transports both bounds to $`E`, at the cost of the factor $`(\|e\| \|e^{-1}\|)^n` comparing the
+balls of the two norms ({name}`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_map`).
 
 ## Main declarations
 
-* `TauCeti.vectorMaximalFunctionWeakConst`: the constant of the weak type `(1, 1)` bound on
-  `ι → ℝ`.
-* `TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`: the weak type `(1, 1)` bound
-  for the `ℓʳ`-valued maximal function.
-* `TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent`: its `Lᵖ(ℓʳ)` bound for
-  `1 < p < r`, below the exponent `r` of the sum.
-* `TauCeti.lintegral_rpow_maximalFunction_le_of_forall_lintegral_rpow_tsum_le`: a constant of the
-  vector-valued inequality is a constant of the scalar one, by the family with a single nonzero
-  member.
-* `TauCeti.lintegral_rpow_maximalFunction_indicator_le_of_forall_lintegral_rpow_tsum_le`: on the
-  pieces of a function on pairwise disjoint sets it bounds the maximal function of each piece by
-  the function on their union.
+* {forward}`TauCeti.vectorMaximalFunctionWeakConst`: the constant of the weak type $`(1, 1)` bound
+  on $`\iota \to \mathbb{R}`.
+* {forward}`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`: the weak type $`(1, 1)`
+  bound for the $`\mathcal{l}^r`-valued maximal function.
+* {forward}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent`: its
+  $`L^p(\mathcal{l}^r)` bound for $`1 < p < r`, below the exponent $`r` of the sum.
+* {forward}`TauCeti.lintegral_rpow_maximalFunction_le_of_forall_lintegral_rpow_tsum_le`: a constant
+  of the vector-valued inequality is a constant of the scalar one, by the family with a single
+  nonzero member.
+* {forward}`TauCeti.lintegral_rpow_maximalFunction_indicator_le_of_forall_lintegral_rpow_tsum_le`:
+  on the pieces of a function on pairwise disjoint sets it bounds the maximal function of each piece
+  by the function on their union.
 
 ## References
 
-* C. Fefferman, E. M. Stein, *Some maximal inequalities*, Amer. J. Math. **93** (1971), 107–115,
+* C. Fefferman, E. M. Stein, _Some maximal inequalities_, Amer. J. Math. *93* (1971), 107–115,
   Theorem 1.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.6.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.6.
 -/
 
 public section
@@ -83,10 +87,10 @@ open scoped ENNReal
 
 variable {ι κ : Type*} [Fintype ι]
 
-/-! ### Elementary estimates: powers in `ℝ≥0∞` and Chebyshev -/
+/-! ### Elementary estimates: powers in $`\mathbb{R}\ge0\infty` and Chebyshev -/
 
-/-- If `s ^ r < ∑' i, (a i + b i) ^ r` with `1 ≤ r`, then `(s / 2) ^ r` lies below one of
-`∑' i, a i ^ r` and `∑' i, b i ^ r`. -/
+/-- If {lean}`s ^ r < ∑' i, (a i + b i) ^ r` with $`1 \le r`, then $`(s / 2)^r` lies below one of
+{lean}`∑' i, a i ^ r` and {lean}`∑' i, b i ^ r`. -/
 private theorem rpow_div_two_lt_or_of_rpow_lt_tsum_add {r : ℝ} (hr : 1 ≤ r) {a b : κ → ℝ≥0∞}
     {s : ℝ≥0∞} (h : s ^ r < ∑' i, (a i + b i) ^ r) :
     (s / 2) ^ r < ∑' i, a i ^ r ∨ (s / 2) ^ r < ∑' i, b i ^ r := by
@@ -104,8 +108,8 @@ private theorem rpow_div_two_lt_or_of_rpow_lt_tsum_add {r : ℝ} (hr : 1 ≤ r) 
         rw [← two_mul, ← mul_assoc, h2, ← ENNReal.mul_rpow_of_nonneg _ _ (by linarith),
           ENNReal.mul_div_cancel two_ne_zero ENNReal.ofNat_ne_top]
 
-/-- Chebyshev's inequality at the level `(s / 2) ^ r`:
-`μ {(s / 2) ^ r < Ψ} ≤ 2 ^ r (s ^ r)⁻¹ ∫⁻ Ψ`. -/
+/-- Chebyshev's inequality at the level $`(s / 2)^r`:
+$`\mu\{(s / 2)^r < \Psi\} \le 2^r (s^r)^{-1} \int^- \Psi`. -/
 private theorem measure_rpow_div_two_lt_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {Ψ : X → ℝ≥0∞} (hΨ : AEMeasurable Ψ μ) {r : ℝ} (hr : 0 < r) {s : ℝ≥0∞} (hs : s ≠ 0)
     (hs' : s ≠ ∞) :
@@ -125,9 +129,9 @@ private theorem measure_rpow_div_two_lt_le {X : Type*} [MeasurableSpace X] {μ :
           div_eq_mul_inv]
         ring
 
-/-- Chebyshev's inequality for `Ψ` with `∫⁻ Ψ ≤ K t ^ (r - 1) I`:
-`t μ {(t / 2) ^ r < Ψ} ≤ 2 ^ r K I`. This is how the `Lʳ` bounds of the good and the bad part
-become weak type `(1, 1)` bounds. -/
+/-- Chebyshev's inequality for {lean}`Ψ` with $`\int^- \Psi \le K t^{r - 1} I`:
+$`t \mu\{(t / 2)^r < \Psi\} \le 2^r K I`. This is how the $`L^r` bounds of the good and the bad part
+become weak type $`(1, 1)` bounds. -/
 private theorem mul_measure_rpow_div_two_lt_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {Ψ : X → ℝ≥0∞} (hΨ : AEMeasurable Ψ μ) {r : ℝ} (hr : 0 < r) {t K I : ℝ≥0∞} (ht : t ≠ 0)
     (ht' : t ≠ ∞) (h : ∫⁻ x, Ψ x ∂μ ≤ K * t ^ (r - 1) * I) :
@@ -145,8 +149,8 @@ private theorem mul_measure_rpow_div_two_lt_le {X : Type*} [MeasurableSpace X] {
 
 /-! ### Averages over a family of dyadic cubes -/
 
-/-- The function equal to `0` off the dyadic cubes of `T` and, when they are pairwise disjoint, to
-the average of `g` over the cube of `T` containing the point. -/
+/-- The function equal to $`0` off the dyadic cubes of {lean}`T` and, when they are pairwise
+disjoint, to the average of {lean}`g` over the cube of {lean}`T` containing the point. -/
 private noncomputable def cubeAverage (T : Set (ℤ × (ι → ℤ))) (g : (ι → ℝ) → ℝ≥0∞)
     (y : ι → ℝ) : ℝ≥0∞ :=
   ∑' q : T,
@@ -169,7 +173,7 @@ private theorem cubeAverage_of_forall_notMem {y : ι → ℝ}
     (hy : ∀ q ∈ T, y ∉ dyadicCube q.1 q.2) : cubeAverage T g y = 0 :=
   tsum_eq_zero_iff.2 fun q => indicator_of_notMem (hy q.val q.property) _
 
-/-- The integral of `cubeAverage T g` over a set `A`. -/
+/-- The integral of {lean}`cubeAverage T g` over a set {lean}`A`. -/
 private theorem setLIntegral_cubeAverage (A : Set (ι → ℝ)) :
     ∫⁻ y in A, cubeAverage T g y =
       ∑' q : T, (⨍⁻ z in dyadicCube q.val.1 q.val.2, g z) *
@@ -181,10 +185,10 @@ private theorem setLIntegral_cubeAverage (A : Set (ι → ℝ)) :
   rw [lintegral_indicator_const (measurableSet_dyadicCube _ _),
     Measure.restrict_apply (measurableSet_dyadicCube _ _), inter_comm]
 
-/-- **The bad part.** Let `x` lie outside the threefold enlargements of the dyadic cubes of `T`.
-Then the maximal function at `x` of the restriction of `g` to the cubes is at most `2ⁿ` times
-that of the cube averages of `g`: a ball about `x` that meets one of the cubes contains it once
-its radius is doubled. -/
+/-- *The bad part.* Let {lean}`x` lie outside the threefold enlargements of the dyadic cubes of
+{lean}`T`. Then the maximal function at {lean}`x` of the restriction of {lean}`g` to the cubes is at
+most $`2^n` times that of the cube averages of {lean}`g`: a ball about {lean}`x` that meets one of
+the cubes contains it once its radius is doubled. -/
 private theorem maximalFunction_indicator_biUnion_le {x : ι → ℝ}
     (hx : ∀ q ∈ T, x ∉ ball (fun i => ((q.2 i : ℝ) + 2⁻¹) * 2 ^ q.1) (3 * (2 ^ q.1 / 2))) :
     maximalFunction volume ((⋃ q ∈ T, dyadicCube q.1 q.2).indicator g) x ≤
@@ -221,12 +225,12 @@ private theorem maximalFunction_indicator_biUnion_le {x : ι → ℝ}
         rw [h2B]
         ring
 
-/-! ### The Calderón–Zygmund cubes of the pointwise `ℓʳ` norm -/
+/-! ### The Calderón–Zygmund cubes of the pointwise $`\mathcal{l}^r` norm -/
 
-/-- The constant `3ⁿ + 2 ^ r (1 + (2ⁿ) ^ (2 r - 1)) c(n, r)` of the weak type `(1, 1)` bound for the
-`ℓʳ`-valued maximal function on `ι → ℝ` in dimension `n`
-(`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`), where `c(n, r)` is the constant
-`TauCeti.maximalFunctionConst n r` of the scalar maximal inequality. -/
+/-- The constant $`3^n + 2^r (1 + (2^n)^{2 r - 1}) c(n, r)` of the weak type $`(1, 1)` bound for the
+$`\mathcal{l}^r`-valued maximal function on $`\iota \to \mathbb{R}` in dimension {lean}`n`
+({forward}`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le`), where $`c(n, r)` is the
+constant {lean}`TauCeti.maximalFunctionConst n r` of the scalar maximal inequality. -/
 noncomputable def vectorMaximalFunctionWeakConst (n : ℕ) (r : ℝ) : ℝ≥0∞ :=
   3 ^ n + 2 ^ r * (1 + (2 ^ n) ^ (2 * r - 1)) * maximalFunctionConst n r
 
@@ -238,9 +242,10 @@ section Cubes
 
 variable [Countable κ] {g : κ → (ι → ℝ) → ℝ≥0∞} {r : ℝ} {t : ℝ≥0∞}
 
-/-- On the Calderón–Zygmund cubes at height `t` of the pointwise `ℓʳ` norm
-`F = (∑' i, gᵢ ^ r) ^ r⁻¹`, the cube averages of the `gᵢ` have `ℓʳ` norm at most `2ⁿ t`, and so
-`∑' i, (cube average of gᵢ) ^ r ≤ (2ⁿ t) ^ (r - 1) · (cube average of F)`. -/
+/-- On the Calderón–Zygmund cubes at height {lean}`t` of the pointwise $`\mathcal{l}^r` norm
+$`F = (\sum'_i g_i^r)^{r^{-1}}`, the cube averages of the $`g_i` have $`\mathcal{l}^r` norm at most
+$`2^n t`, and so
+$`\sum'_i (\text{cube average of } g_i)^r \le (2^n t)^{r - 1} \cdot (\text{cube average of } F)`. -/
 private theorem tsum_cubeAverage_rpow_le (hg : ∀ i, Measurable (g i)) (hr : 1 ≤ r)
     (y : ι → ℝ) :
     ∑' i, cubeAverage (calderonZygmundCubes (fun x => (∑' i, g i x ^ r) ^ r⁻¹) t) (g i) y ^ r ≤
@@ -257,8 +262,8 @@ private theorem tsum_cubeAverage_rpow_le (hg : ∀ i, Measurable (g i)) (hr : 1 
     simp only [cubeAverage_of_forall_notMem hy, ENNReal.zero_rpow_of_pos (by linarith : 0 < r),
       tsum_zero, mul_zero, le_refl]
 
-/-- The integral form of `tsum_cubeAverage_rpow_le`:
-`∫⁻ ∑' i, (cube average of gᵢ) ^ r ≤ (2ⁿ t) ^ (r - 1) ∫⁻ F`. -/
+/-- The integral form of {name}`tsum_cubeAverage_rpow_le`:
+$`\int^- \sum'_i (\text{cube average of } g_i)^r \le (2^n t)^{r - 1} \int^- F`. -/
 private theorem lintegral_tsum_cubeAverage_rpow_le (hg : ∀ i, Measurable (g i)) (hr : 1 ≤ r) :
     ∫⁻ y, ∑' i,
         cubeAverage (calderonZygmundCubes (fun x => (∑' i, g i x ^ r) ^ r⁻¹) t) (g i) y ^ r ≤
@@ -280,9 +285,9 @@ private theorem lintegral_tsum_cubeAverage_rpow_le (hg : ∀ i, Measurable (g i)
           pairwiseDisjoint_calderonZygmundCubes]
         exact setLIntegral_le_lintegral _ _
 
-/-- **The good part.** Off its Calderón–Zygmund cubes at a positive height `t`, the pointwise `ℓʳ`
-norm `F` is at most `t` almost everywhere, so that
-`∑' i, (gᵢ restricted off the cubes) ^ r ≤ t ^ (r - 1) F` almost everywhere. -/
+/-- *The good part.* Off its Calderón–Zygmund cubes at a positive height {lean}`t`, the pointwise
+$`\mathcal{l}^r` norm $`F` is at most {lean}`t` almost everywhere, so that
+$`\sum'_i (g_i \text{ restricted off the cubes})^r \le t^{r - 1} F` almost everywhere. -/
 private theorem ae_tsum_indicator_compl_rpow_le [Nonempty ι] (hg : ∀ i, Measurable (g i))
     (hr : 1 ≤ r) (hF : ∫⁻ x, (∑' i, g i x ^ r) ^ r⁻¹ ≠ ∞) (ht : t ≠ 0) :
     ∀ᵐ y, ∑' i, (⋃ q ∈ calderonZygmundCubes (fun x => (∑' i, g i x ^ r) ^ r⁻¹) t,
@@ -303,10 +308,11 @@ private theorem ae_tsum_indicator_compl_rpow_le [Nonempty ι] (hg : ∀ i, Measu
       _ ≤ t ^ (r - 1) * (∑' i, g i y ^ r) ^ r⁻¹ := ENNReal.rpow_le_rpow_sub_one_mul hle hr
 
 omit [Countable κ] in
-/-- **The splitting.** Let `T` be a family of dyadic cubes. A point where the `ℓʳ` norm of the
-maximal functions of the `gᵢ` exceeds `t` lies in the concentric cube of three times the side of a
-cube of `T`, or there the `ℓʳ` norm of the maximal functions of the `gᵢ` restricted off the cubes,
-or `2ⁿ` times that of the maximal functions of their cube averages, exceeds `t / 2`. -/
+/-- *The splitting.* Let {lean}`T` be a family of dyadic cubes. A point where the $`\mathcal{l}^r`
+norm of the maximal functions of the $`g_i` exceeds {lean}`t` lies in the concentric cube of three
+times the side of a cube of {lean}`T`, or there the $`\mathcal{l}^r` norm of the maximal functions
+of the $`g_i` restricted off the cubes, or $`2^n` times that of the maximal functions of their cube
+averages, exceeds $`t / 2`. -/
 private theorem setOf_rpow_lt_tsum_maximalFunction_subset (hg : ∀ i, Measurable (g i))
     (hr : 1 ≤ r) (T : Set (ℤ × (ι → ℤ))) (t : ℝ≥0∞) :
     {x | t ^ r < ∑' i, maximalFunction volume (g i) x ^ r} ⊆
@@ -342,9 +348,9 @@ private theorem setOf_rpow_lt_tsum_maximalFunction_subset (hg : ∀ i, Measurabl
   · exact .inl (.inr h1)
   · exact .inr h1
 
-/-- **The good part, in measure.** Restricted off the Calderón–Zygmund cubes of the pointwise
-`ℓʳ` norm `F` at height `t`, the family has `ℓʳ` norm of its maximal functions above `t / 2` on a
-set of measure at most `2 ^ r c(n, r) ∫⁻ F / t`. -/
+/-- *The good part, in measure.* Restricted off the Calderón–Zygmund cubes of the pointwise
+$`\mathcal{l}^r` norm $`F` at height {lean}`t`, the family has $`\mathcal{l}^r` norm of its maximal
+functions above $`t / 2` on a set of measure at most $`2^r c(n, r) \int^- F / t`. -/
 private theorem mul_volume_lt_tsum_maximalFunction_indicator_compl_le [Nonempty ι]
     (hg : ∀ i, Measurable (g i)) (hr : 1 < r) (hF : ∫⁻ x, (∑' i, g i x ^ r) ^ r⁻¹ ≠ ∞)
     (ht : t ≠ 0) (ht' : t ≠ ∞) :
@@ -370,9 +376,11 @@ private theorem mul_volume_lt_tsum_maximalFunction_indicator_compl_le [Nonempty 
     _ = _ := by
         rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg (by linarith) ht'), mul_assoc]
 
-/-- **The bad part, in measure.** The cube averages of the family over the Calderón–Zygmund
-cubes of the pointwise `ℓʳ` norm `F` at height `t` have `2ⁿ` times the `ℓʳ` norm of their maximal
-functions above `t / 2` on a set of measure at most a multiple of `∫⁻ F / t`. -/
+/-- *The bad part, in measure.* The cube averages of the family over the Calderón–Zygmund cubes of
+the pointwise $`\mathcal{l}^r` norm $`F` at height {lean}`t` have $`2^n` times the $`\mathcal{l}^r`
+norm of their maximal functions above $`t / 2` on a set of measure at most a multiple of
+$`\int^- F / t`.
+-/
 private theorem mul_volume_lt_tsum_maximalFunction_cubeAverage_le (hg : ∀ i, Measurable (g i))
     (hr : 1 < r) (ht : t ≠ 0) (ht' : t ≠ ∞) :
     t * volume {x | (t / 2) ^ r < ∑' i, (2 ^ Fintype.card ι * maximalFunction volume
@@ -401,7 +409,8 @@ private theorem mul_volume_lt_tsum_maximalFunction_cubeAverage_le (hg : ∀ i, M
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by linarith)]
         ring
 
-/-- The weak type `(1, 1)` bound for measurable `ℝ≥0∞`-valued families on `ι → ℝ`. -/
+/-- The weak type $`(1, 1)` bound for measurable $`\mathbb{R}\ge0\infty`-valued families on
+$`\iota \to \mathbb{R}`. -/
 private theorem mul_volume_lt_tsum_maximalFunction_rpow_rpow_inv_le_of_measurable [Nonempty ι]
     (hg : ∀ i, Measurable (g i)) (hr : 1 < r) (t : ℝ≥0∞) :
     t * volume {x | t < (∑' i, maximalFunction volume (g i) x ^ r) ^ r⁻¹} ≤
@@ -452,9 +461,9 @@ private theorem mul_volume_lt_tsum_maximalFunction_rpow_rpow_inv_le_of_measurabl
         ring
 
 omit [Countable κ] in
-/-- **Splitting at a height.** Restricting the family to a measurable set `A` and to its
-complement splits the superlevel set of the `ℓʳ` norm of the maximal functions at `s` into two
-superlevel sets at `s / 2`. -/
+/-- *Splitting at a height.* Restricting the family to a measurable set {lean}`A` and to its
+complement splits the superlevel set of the $`\mathcal{l}^r` norm of the maximal functions at
+{lean}`s` into two superlevel sets at $`s / 2`. -/
 private theorem setOf_lt_tsum_maximalFunction_rpow_rpow_inv_subset (hg : ∀ i, Measurable (g i))
     (hr : 1 < r) {A : Set (ι → ℝ)} (hA : MeasurableSet A) (s : ℝ≥0∞) :
     {x | s < (∑' i, maximalFunction volume (g i) x ^ r) ^ r⁻¹} ⊆
@@ -476,9 +485,9 @@ private theorem setOf_lt_tsum_maximalFunction_rpow_rpow_inv_subset (hg : ∀ i, 
   · exact .inl (by rwa [mem_ofPred_eq, ENNReal.lt_rpow_inv_iff hr0])
   · exact .inr h1
 
-/-- **The distributional estimate behind the interpolation.** Splitting the family according to
-whether its pointwise `ℓʳ` norm `F` exceeds `s`, the weak type `(1, 1)` bound controls the part
-above `s` and the diagonal `Lʳ(ℓʳ)` bound the part below. -/
+/-- *The distributional estimate behind the interpolation.* Splitting the family according to
+whether its pointwise $`\mathcal{l}^r` norm $`F` exceeds {lean}`s`, the weak type $`(1, 1)` bound
+controls the part above {lean}`s` and the diagonal $`L^r(\mathcal{l}^r)` bound the part below. -/
 private theorem volume_lt_tsum_maximalFunction_rpow_rpow_inv_le [Nonempty ι]
     (hg : ∀ i, Measurable (g i)) (hr : 1 < r) {s : ℝ≥0∞} (hs : s ≠ 0) (hs' : s ≠ ∞) :
     volume {x | s < (∑' i, maximalFunction volume (g i) x ^ r) ^ r⁻¹} ≤
@@ -528,8 +537,9 @@ private theorem volume_lt_tsum_maximalFunction_rpow_rpow_inv_le [Nonempty ι]
             (maximalFunctionConst (Fintype.card ι) r * ∫⁻ x in Aᶜ, F x ^ r) := by gcongr
       _ = _ := by ring
 
-/-- The strong type `(p, p)` bound below the diagonal for measurable `ℝ≥0∞`-valued families on
-`ι → ℝ`, by Marcinkiewicz interpolation of `volume_lt_tsum_maximalFunction_rpow_rpow_inv_le`. -/
+/-- The strong type $`(p, p)` bound below the diagonal for measurable $`\mathbb{R}\ge0\infty`-valued
+families on $`\iota \to \mathbb{R}`, by Marcinkiewicz interpolation of
+{name}`volume_lt_tsum_maximalFunction_rpow_rpow_inv_le`. -/
 private theorem lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent_of_measurable
     [Nonempty ι] (hg : ∀ i, Measurable (g i)) {p : ℝ} (hp : 1 < p) (hpr : p < r) :
     ∫⁻ x, (∑' i, maximalFunction volume (g i) x ^ r) ^ (p / r) ≤
@@ -559,8 +569,8 @@ end Cubes
 
 /-! ### Transfer to a finite-dimensional real normed space -/
 
-/-- Replacing each `‖fᵢ‖ₑ` by a measurable modification changes neither the maximal functions nor
-the integrals of the pointwise `ℓʳ` norm. -/
+/-- Replacing each $`\|f_i\|_e` by a measurable modification changes neither the maximal functions
+nor the integrals of the pointwise $`\mathcal{l}^r` norm. -/
 private theorem exists_measurable_maximalFunction_eq [Countable κ] {X F : Type*}
     [PseudoMetricSpace X] [MeasurableSpace X] [ENorm F] (μ : Measure X) {f : κ → X → F}
     (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) :
@@ -578,11 +588,13 @@ section Transfer
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [ENorm F] [Countable κ] [Nonempty ι] {r : ℝ}
 
-/-- **Transport to `ι → ℝ`.** Let `Gᵢ = gᵢ ∘ e⁻¹` for measurable modifications `gᵢ` of `‖fᵢ‖ₑ`.
-Then `e_* μ = c • volume` for some `c`, the pointwise `ℓʳ` norm of the maximal functions of the
-`fᵢ` for `μ` at `x` is at most `(‖e‖ ‖e⁻¹‖)ⁿ` times that of the `Gᵢ` for `volume` at `e x`, and
-integrals against `μ` of functions of the pointwise sum `∑' i, ‖fᵢ‖ₑ ^ r` are `c` times the
-corresponding integrals of `∑' i, Gᵢ ^ r` against `volume`. -/
+/-- *Transport to $`\iota \to \mathbb{R}`.* Let $`G_i = g_i \circ e^{-1}` for measurable
+modifications $`g_i` of $`\|f_i\|_e`. Then $`e_* \mu = c \cdot \operatorname{volume}` for some $`c`,
+the pointwise $`\mathcal{l}^r` norm of the maximal functions of the $`f_i` for {lean}`μ` at $`x` is
+at most $`(\|e\| \|e^{-1}\|)^n` times that of the $`G_i` for
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` at $`e(x)`, and integrals against
+{lean}`μ` of functions of the pointwise sum $`\sum'_i \|f_i\|_e^r` are $`c` times the corresponding
+integrals of $`\sum'_i G_i^r` against {name (full := MeasureTheory.MeasureSpace.volume)}`volume`. -/
 private theorem exists_map_eq_smul_volume_and_tsum_maximalFunction_rpow_rpow_inv_le
     (μ : Measure E) [μ.IsAddHaarMeasure] (e : E ≃L[ℝ] (ι → ℝ)) {f : κ → E → F}
     (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) (hr : 0 < r) :
@@ -626,23 +638,26 @@ private theorem exists_map_eq_smul_volume_and_tsum_maximalFunction_rpow_rpow_inv
     filter_upwards [hae] with x hx
     simp only [hx, e.symm_apply_apply]
 
-/-- **The vector-valued maximal inequality of Fefferman and Stein, weak type `(1, 1)`.** Let `μ` be
-an additive Haar measure on a real normed space `E` of positive dimension `n`, let
-`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let `1 < r`. For every countable
-family `fᵢ`, the `ℓʳ`-valued maximal function satisfies
+/-- *The vector-valued maximal inequality of Fefferman and Stein, weak type $`(1, 1)`.* Let
+{lean}`μ` be an additive Haar measure on a real normed space {lean}`E` of positive dimension $`n`,
+let {lean}`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let $`1 < r`. For every
+countable family $`f_i`, the $`\mathcal{l}^r`-valued maximal function satisfies
 
-`t μ {(∑' i, (M fᵢ) ^ r) ^ (1 / r) > t} ≤ C ∫⁻ (∑' i, ‖fᵢ‖ₑ ^ r) ^ (1 / r) ∂μ`
+$`t \mu\{(\sum'_i (M f_i)^r)^{1 / r} > t\} \le C \int^- (\sum'_i \|f_i\|_e^r)^{1 / r} \, d\mu`
 
-with `C = (‖e‖ ‖e⁻¹‖)ⁿ A`, where `A = 3ⁿ + 2 ^ r (1 + (2ⁿ) ^ (2 r - 1)) c(n, r)` is
-`TauCeti.vectorMaximalFunctionWeakConst n r` and `c(n, r)` is the constant
-`TauCeti.maximalFunctionConst n r` of the scalar maximal inequality. The constant depends on `E`
-only through `‖e‖ ‖e⁻¹‖`; on `ι → ℝ`, with the identity, it depends only on `n` and `r`.
+with $`C = (\|e\| \|e^{-1}\|)^n A`, where $`A = 3^n + 2^r (1 + (2^n)^{2 r - 1}) c(n, r)` is
+{forward_lean}`TauCeti.vectorMaximalFunctionWeakConst n r` and $`c(n, r)` is the constant
+{forward_lean}`TauCeti.maximalFunctionConst n r` of the scalar maximal inequality. The constant
+depends on {lean}`E` only through $`\|e\| \|e^{-1}\|`; on $`\iota \to \mathbb{R}`, with the
+identity, it depends only on $`n` and {lean}`r`.
 
-The proof is on `ι → ℝ` with the sup norm, where balls are cubes: the Calderón–Zygmund cubes of
-the pointwise `ℓʳ` norm split the family into a part bounded by `t`, handled by the `Lʳ(ℓʳ)`
-bound `TauCeti.lintegral_tsum_maximalFunction_rpow_le`, and a part carried by the cubes, whose
+The proof is on $`\iota \to \mathbb{R}` with the sup norm, where balls are cubes: the
+Calderón–Zygmund cubes of the pointwise $`\mathcal{l}^r` norm split the family into a part bounded
+by {lean}`t`, handled by the $`L^r(\mathcal{l}^r)` bound
+{name}`TauCeti.lintegral_tsum_maximalFunction_rpow_le`, and a part carried by the cubes, whose
 maximal functions away from the threefold cubes are controlled by those of the cube averages.
-`e` transports the bound to `E` (`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_map`). -/
+{lean}`e` transports the bound to {lean}`E`
+({name}`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_map`). -/
 theorem mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le (μ : Measure E)
     [μ.IsAddHaarMeasure] (e : E ≃L[ℝ] (ι → ℝ)) {f : κ → E → F}
     (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) (hr : 1 < r) (t : ℝ≥0∞) :
@@ -684,26 +699,27 @@ theorem mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le (μ : Measure E)
         rw [hI']
         ring
 
-/-- **The vector-valued maximal inequality of Fefferman and Stein below the exponent of the sum.**
-Let `μ` be an additive Haar measure on a real normed space `E` of positive dimension `n`, let
-`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let `1 < p < r`. For every countable
-family `fᵢ`, the `ℓʳ`-valued maximal function is bounded on `Lᵖ(ℓʳ)`:
+/-- *The vector-valued maximal inequality of Fefferman and Stein below the exponent of the sum.* Let
+{lean}`μ` be an additive Haar measure on a real normed space {lean}`E` of positive dimension $`n`,
+let {lean}`e : E ≃L[ℝ] (ι → ℝ)` be a continuous linear equivalence, and let $`1 < p < r`. For every
+countable family $`f_i`, the $`\mathcal{l}^r`-valued maximal function is bounded on
+$`L^p(\mathcal{l}^r)`:
 
-`∫⁻ (∑' i, (M fᵢ) ^ r) ^ (p / r) ∂μ ≤ C ∫⁻ (∑' i, ‖fᵢ‖ₑ ^ r) ^ (p / r) ∂μ`,
+$`\int^- (\sum'_i (M f_i)^r)^{p / r} \, d\mu \le C \int^- (\sum'_i \|f_i\|_e^r)^{p / r} \, d\mu`,
 
-with `C = (‖e‖ ‖e⁻¹‖) ^ (n p) (p / (p - 1) · 2 A + p / (r - p) · 2 ^ r c(n, r))`, where `A` is the
-constant `TauCeti.vectorMaximalFunctionWeakConst n r` of the weak type `(1, 1)` bound
-`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le` and `c(n, r)` is the constant
-`TauCeti.maximalFunctionConst n r` of the scalar maximal inequality. Together with
-`TauCeti.lintegral_tsum_maximalFunction_rpow_le` for `p = r` and
-`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt` for `r < p`, this covers every
-`1 < p, r < ∞`; for `r = 2` it is the square-function form
-`‖(∑' i, (M fᵢ) ^ 2) ^ (1 / 2)‖_p ≤ C' ‖(∑' i, ‖fᵢ‖ ^ 2) ^ (1 / 2)‖_p` for `1 < p < 2`. The suffix
-`_of_lt_exponent` records that `p` lies below the exponent `r` of the sum.
+with $`C = (\|e\| \|e^{-1}\|)^{n p} (p / (p - 1) \cdot 2 A + p / (r - p) \cdot 2^r c(n, r))`, where
+$`A` is the constant {forward_lean}`TauCeti.vectorMaximalFunctionWeakConst n r` of the weak type
+$`(1, 1)` bound {name}`TauCeti.mul_measure_lt_tsum_maximalFunction_rpow_rpow_inv_le` and $`c(n, r)`
+is the constant {forward_lean}`TauCeti.maximalFunctionConst n r` of the scalar maximal inequality.
+Together with {name}`TauCeti.lintegral_tsum_maximalFunction_rpow_le` for $`p = r` and
+{name}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt` for $`r < p`, this covers
+every $`1 < p, r < \infty`; for $`r = 2` it is the square-function form
+$`\|(\sum'_i (M f_i)^2)^{1 / 2}\|_p \le C' \|(\sum'_i \|f_i\|^2)^{1 / 2}\|_p` for $`1 < p < 2`. The
+suffix {lit}`_of_lt_exponent` records that {lean}`p` lies below the exponent {lean}`r` of the sum.
 
 The proof interpolates, by Marcinkiewicz's theorem
-(`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`), between the weak type `(1, 1)` bound and the
-diagonal `Lʳ(ℓʳ)` bound. -/
+({name}`TauCeti.lintegral_rpow_le_of_meas_ofReal_lt_le`), between the weak type $`(1, 1)` bound and
+the diagonal $`L^r(\mathcal{l}^r)` bound. -/
 theorem lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent (μ : Measure E)
     [μ.IsAddHaarMeasure] (e : E ≃L[ℝ] (ι → ℝ)) {f : κ → E → F}
     (hf : ∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) {p : ℝ} (hp : 1 < p) (hpr : p < r) :
@@ -744,10 +760,10 @@ end Transfer
 
 /-! ### Two families that test the inequality
 
-A family with a single nonzero member reduces the vector-valued inequality to the scalar one, so
-its constant is at least that of the scalar inequality. The pieces of one function on pairwise
-disjoint sets have `ℓʳ` norm the norm of the function on their union, and the `ℓʳ` norm of their
-maximal functions is at least the maximal function of each piece. -/
+A family with a single nonzero member reduces the vector-valued inequality to the scalar one, so its
+constant is at least that of the scalar inequality. The pieces of one function on pairwise disjoint
+sets have $`\mathcal{l}^r` norm the norm of the function on their union, and the $`\mathcal{l}^r`
+norm of their maximal functions is at least the maximal function of each piece. -/
 
 section Families
 
@@ -756,12 +772,14 @@ open Function
 variable {X G : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [TopologicalSpace G]
   [ESeminormedAddMonoid G] {μ : Measure X} {r : ℝ}
 
-/-- **The constant of the vector-valued inequality is at least the scalar one.** If `C` bounds the
-`Lᵖ(ℓʳ)` norm of the `ℓʳ`-valued maximal function for every family indexed by a nonempty type, in
-the form of `TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent` and
-`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt`, then `C` bounds the scalar
-strong type `(p, p)` inequality. For the family whose only nonzero member is `f`, the `ℓʳ` norm of
-the maximal functions is `M f` and that of the family is `‖f‖ₑ`, so the two inequalities agree. -/
+/-- *The constant of the vector-valued inequality is at least the scalar one.* If {lean}`C` bounds
+the $`L^p(\mathcal{l}^r)` norm of the $`\mathcal{l}^r`-valued maximal function for every family
+indexed by a nonempty type, in the form of
+{name}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_lt_exponent` and
+{name}`TauCeti.lintegral_rpow_tsum_maximalFunction_rpow_le_of_exponent_lt`, then {lean}`C` bounds
+the scalar strong type $`(p, p)` inequality. For the family whose only nonzero member is {lean}`f`,
+the $`\mathcal{l}^r` norm of the maximal functions is $`M f` and that of the family is $`\|f\|_e`,
+so the two inequalities agree. -/
 theorem lintegral_rpow_maximalFunction_le_of_forall_lintegral_rpow_tsum_le [Nonempty κ]
     {C : ℝ≥0∞} {p : ℝ} (hr : 0 < r)
     (h : ∀ f : κ → X → G, (∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) →
@@ -787,13 +805,14 @@ theorem lintegral_rpow_maximalFunction_le_of_forall_lintegral_rpow_tsum_le [None
     lintegral_congr fun x => hsingle (fun i => ‖F i x‖ₑ) fun i hi => by
       simp [F, Pi.single_eq_of_ne hi], hFi] at hF
 
-/-- **The vector-valued inequality on the pieces of a function on disjoint sets.** If `C` bounds
+/-- *The vector-valued inequality on the pieces of a function on disjoint sets.* If {lean}`C` bounds
 the vector-valued inequality as in
-`TauCeti.lintegral_rpow_maximalFunction_le_of_forall_lintegral_rpow_tsum_le`, and the measurable
-sets `s i` are pairwise disjoint, then for the pieces `1_{s i} f` the right side is the integral of
-`‖f‖ₑ ^ p` over the union of the `s i`, since the pointwise `ℓʳ` norm of the pieces is `‖f‖ₑ` there
-and `0` elsewhere, while the left side is at least the integral of `(M (1_{s j} f)) ^ p` for each
-`j`. So `C` bounds the maximal function of every piece by `f` on the union. -/
+{name}`TauCeti.lintegral_rpow_maximalFunction_le_of_forall_lintegral_rpow_tsum_le`, and the
+measurable sets $`s_i` are pairwise disjoint, then for the pieces $`1_{s i} f` the right side is the
+integral of $`\|f\|_e^p` over the union of the $`s_i`, since the pointwise $`\mathcal{l}^r` norm of
+the pieces is $`\|f\|_e` there and $`0` elsewhere, while the left side is at least the integral of
+$`(M(1_{s j} f))^p` for each {lean}`j`. So {lean}`C` bounds the maximal function of every piece by
+{lean}`f` on the union. -/
 theorem lintegral_rpow_maximalFunction_indicator_le_of_forall_lintegral_rpow_tsum_le
     [Countable κ] {C : ℝ≥0∞} {p : ℝ} (hp : 0 < p) (hr : 0 < r)
     (h : ∀ f : κ → X → G, (∀ i, AEMeasurable (fun x => ‖f i x‖ₑ) μ) →

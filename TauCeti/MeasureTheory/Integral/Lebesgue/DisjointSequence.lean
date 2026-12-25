@@ -7,24 +7,28 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint subsets of sets of small measure
 
-If `μ (s n) → 0`, a subsequence of the measurable sets `s n` can be shrunk to pairwise disjoint
-measurable sets while losing at most `η` from the lower integrals of given functions of finite
-lower integral: remove from each chosen set all later chosen sets, choosing the subsequence so that
-the later sets carry lower integral at most `η * 2⁻¹ ^ l` for all earlier functions. Such disjoint
-sets feed the gliding hump arguments behind the Dunford–Pettis weak compactness criterion in `L¹`.
+If $`\mu(s(n)) \to 0`, a subsequence of the measurable sets $`s(n)` can be shrunk to pairwise
+disjoint measurable sets while losing at most $`\eta` from the lower integrals of given functions of
+finite lower integral: remove from each chosen set all later chosen sets, choosing the subsequence
+so that the later sets carry lower integral at most $`\eta \cdot {2^{-1}}^l` for all earlier
+functions. Such disjoint sets feed the gliding hump arguments behind the Dunford–Pettis weak
+compactness criterion in $`L^1`.
 
 ## Main statements
 
-* `MeasureTheory.exists_strictMono_pairwise_disjoint_lintegral_le`: shrinking a subsequence of
-  sets of measure tending to zero to pairwise disjoint sets.
+* {forward}`MeasureTheory.exists_strictMono_pairwise_disjoint_lintegral_le`: shrinking a subsequence
+  of sets of measure tending to zero to pairwise disjoint sets.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §5.2, for the role of this
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §5.2, for the role of this
   statement in the Dunford–Pettis theorem.
 -/
 
@@ -37,10 +41,10 @@ namespace MeasureTheory
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
-/-- If `μ (s n) → 0`, a subsequence of the measurable sets `s n` can be shrunk to pairwise
-disjoint measurable sets `B j ⊆ s (σ j)` such that the lower integral of `f (σ j)` over `B j`
-falls short of its lower integral over `s (σ j)` by at most `η`, for given functions `f n` of
-finite lower integral. -/
+/-- If $`\mu(s(n)) \to 0`, a subsequence of the measurable sets $`s(n)` can be shrunk to pairwise
+disjoint measurable sets $`B(j) \subseteq s(\sigma(j))` such that the lower integral of
+$`f(\sigma(j))` over $`B(j)` falls short of its lower integral over $`s(\sigma(j))` by at most
+{lean}`η`, for given functions $`f(n)` of finite lower integral. -/
 theorem exists_strictMono_pairwise_disjoint_lintegral_le {f : ℕ → α → ℝ≥0∞}
     (hf : ∀ n, ∫⁻ x, f n x ∂μ ≠ ∞) {s : ℕ → Set α} (hsm : ∀ n, MeasurableSet (s n))
     (hs : Tendsto (fun n ↦ μ (s n)) atTop (𝓝 0)) {η : ℝ≥0∞} (hη : η ≠ 0) :

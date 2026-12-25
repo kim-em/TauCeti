@@ -10,41 +10,47 @@ public import TauCeti.MeasureTheory.Measure.Haar.RestrictedProduct.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Matrix
 public import TauCeti.Topology.Instances.Matrix
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar character of the general linear group over a restricted product
 
-Let `𝔸 = Πʳ v, [R v, O v]` be the restricted product of a countable family of commutative locally
-compact second countable topological rings `R v` with respect to compact open subrings `O v`, for
-instance the finite adele ring of the ring of integers of a number field. The group `GL ι 𝔸` acts
-on the column vectors `ι → 𝔸`, and this file computes its distributive Haar character factorwise:
+Let $`\mathbb{A} = \Pi^r v, [R v, O v]` be the restricted product of a countable family of
+commutative locally compact second countable topological rings $`R(v)` with respect to compact open
+subrings $`O(v)`, for instance the finite adele ring of the ring of integers of a number field. The
+group $`\operatorname{GL} \iota \mathbb{A}` acts on the column vectors $`\iota \to \mathbb{A}`, and
+this file computes its distributive Haar character factorwise:
 
-`distribHaarChar (ι → 𝔸) g = ∏ᶠ v, distribHaarChar (ι → R v) g_v`,
+$`\operatorname{distribHaarChar}(\iota \to \mathbb{A})(g) = \prod^{\mathrm{f}}_{v} \operatorname{distribHaarChar}(\iota \to R(v))(g_v)`,
 
-where `g_v` is the image of `g` in `GL ι (R v)` under the evaluation `𝔸 →+* R v`. The product is
-finitary because `g_v` has entries, and inverse entries, in `O v` at all but finitely many `v`,
-and then it preserves `O vᶥ`
-(`Matrix.GeneralLinearGroup.eventually_map_evalRingHom_smul_univ_pi_eq_self`).
+where $`g_v` is the image of $`g` in $`\operatorname{GL}(\iota, R(v))` under the evaluation ring
+homomorphism from $`\mathbb{A}` to $`R(v)`. The product is finitary because $`g_v` has entries, and
+inverse entries, in $`O(v)` at all but finitely many $`v`, and then it preserves $`O(v)^\iota`
+({name}`Matrix.GeneralLinearGroup.eventually_map_evalRingHom_smul_univ_pi_eq_self`).
 
-The proof identifies `ι → 𝔸` with the restricted product `Πʳ v, [ι → R v, O vᶥ]`
-(`TauCeti.addPiRestrictedProductContinuousAddEquiv`), on which the restricted product of the local
-Haar measures giving `O vᶥ` mass one is a Haar measure (`TauCeti.restrictedAddHaar`). Under this
-identification the translate of the integral vectors `Ôᶥ` by `g` is the coordinate box with factors
-`g_v • O vᶥ`, whose measure is the finitary product of the local Haar characters.
+The proof identifies $`\iota \to \mathbb{A}` with the restricted product
+$`\Pi^r v, [\iota \to R(v), O(v)^\iota]` ({name}`TauCeti.addPiRestrictedProductContinuousAddEquiv`),
+on which the restricted product of the local Haar measures giving $`O(v)^\iota` mass one is a Haar
+measure ({name}`TauCeti.restrictedAddHaar`). Under this identification the translate of the integral
+vectors $`\hat{O}^\iota` by $`g` is the coordinate box with factors $`g_v \cdot O(v)^\iota`, whose
+measure is the finitary product of the local Haar characters.
 
 ## Main results
 
-* `ContinuousAddEquiv.distribHaarChar_eq_finprod_of_restrictedProduct`: the common factorwise
-  formula for coordinatewise actions, including scalar and matrix multiplication.
-* `Matrix.GeneralLinearGroup.hasFiniteMulSupport_distribHaarChar_pi_restrictedProduct`: the local
-  factors have finite multiplicative support, allowing the finitary product to be split or
+* {forward}`ContinuousAddEquiv.distribHaarChar_eq_finprod_of_restrictedProduct`: the common
+  factorwise formula for coordinatewise actions, including scalar and matrix multiplication.
+* {forward}`Matrix.GeneralLinearGroup.hasFiniteMulSupport_distribHaarChar_pi_restrictedProduct`: the
+  local factors have finite multiplicative support, allowing the finitary product to be split or
   evaluated as a finite product.
-* `Matrix.GeneralLinearGroup.distribHaarChar_pi_restrictedProduct_eq_finprod`: the Haar character
-  of `GL ι 𝔸` on `ι → 𝔸` is the finitary product of the Haar characters of its factors.
+* {forward}`Matrix.GeneralLinearGroup.distribHaarChar_pi_restrictedProduct_eq_finprod`: the Haar
+  character of $`\operatorname{GL} \iota \mathbb{A}` on $`\iota \to \mathbb{A}` is the finitary
+  product of the Haar characters of its factors.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter I, §2 (the module of an automorphism) and Chapter IV, §1
+* A. Weil, _Basic Number Theory_, Chapter I, §2 (the module of an automorphism) and Chapter IV, §1
   (restricted products of locally compact groups and their Haar measures).
 -/
 
@@ -174,9 +180,9 @@ theorem hasFiniteMulSupport_distribHaarChar_pi_restrictedProduct
       isCompact_iff_compactSpace.2 (inferInstance : CompactSpace (O v)))
   exact g.eventually_map_evalRingHom_smul_univ_pi_eq_self
 
-/-- **The Haar character of `GL_n` over a restricted product.** For compact open reference
-subrings, the image-set scaling factor on column vectors equals the finitary product of the
-local image-set scaling factors. -/
+/-- *The Haar character of $`\operatorname{GL}_n` over a restricted product.* For compact open
+reference subrings, the image-set scaling factor on column vectors equals the finitary product of
+the local image-set scaling factors. -/
 theorem distribHaarChar_pi_restrictedProduct_eq_finprod (g : GL ι (Πʳ v, [R v, O v])) :
     distribHaarChar (ι → Πʳ v, [R v, O v]) g =
       ∏ᶠ v, distribHaarChar (ι → R v) (GeneralLinearGroup.map (evalRingHom R v) g) := by

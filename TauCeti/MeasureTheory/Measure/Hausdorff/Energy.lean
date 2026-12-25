@@ -14,44 +14,54 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
 import TauCeti.MeasureTheory.Integral.DistRpow
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy of a measure and Hausdorff measure
 
-For a measure `μ` on an extended metric space and a real `s`, the `s`-energy of `μ` is
-`∫⁻ x, ∫⁻ y, edist x y ^ (-s) ∂μ ∂μ`, and `x ↦ ∫⁻ y, edist x y ^ (-s) ∂μ` is its potential. The
-power is `ENNReal.rpow`, so for `s > 0` the kernel is `∞` on the diagonal. This file relates the
-finiteness of energies to the growth of `μ` on balls, and hence to Hausdorff measure and dimension.
+For a measure $`\mu` on an extended metric space and a real $`s`, the $`s`-energy of $`\mu` is
+$`\int \int \operatorname{edist}(x, y)^{-s} \, d\mu(y) \, d\mu(x)`, and
+$`x \mapsto \int \operatorname{edist}(x, y)^{-s} \, d\mu(y)` is its potential. The power is
+{name}`ENNReal.rpow`, so for $`s > 0` the kernel is $`\infty` on the diagonal. This file relates the
+finiteness of energies to the growth of $`\mu` on balls, and hence to Hausdorff measure and
+dimension.
 
-* *The energy criterion.* If `s > 0`, the `s`-energy of `μ` is finite and `μ A ≠ 0`, then
-  `μH[s] A = ∞`, so `ENNReal.ofReal s ≤ dimH A`. Neither finiteness of `μ` nor measurability of
-  `A` is assumed.
-  At a point of finite potential, the part of the potential coming from small balls tends to `0`;
-  where it is at most `η`, small sets `t` have `μ t ≤ η * ediam t ^ s`, and the mass distribution
-  principle bounds `μ` by `η • μH[s]` there. Letting `η` tend to `0` gives the criterion.
-* *The converse estimate.* If `μ (closedBall x r) ≤ C * r ^ s` for `0 < r ≤ 1` and `0 ≤ t`, then
-  the `t`-potential of `μ` at `x` is at most `μ univ + C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹`, which is
-  finite when `t < s`. Beyond distance `1` the kernel is at most `1`; on `ball x 1` the
-  near-pole estimate `TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`, which sums over the
-  dyadic shells `2 ^ (-(k + 1)) < dist x y ≤ 2 ^ (-k)`, applies off the null set of points at
-  distance `0` from `x`. Frostman's lemma supplies such a finite measure,
-  with `C = 1`, on every compact subset of a finite-dimensional real normed space of positive
-  `s`-dimensional Hausdorff measure; this estimate turns it into a measure of finite `t`-energy for
-  every `0 ≤ t < s`, the converse of the energy criterion for compact sets.
+* _The energy criterion._ If $`s > 0`, the $`s`-energy of $`\mu` is finite and $`\mu A \ne 0`, then
+  $`\mu_H[s](A) = \infty`, so {forward_lean (ns := TauCeti)}`ENNReal.ofReal s ≤ dimH (A : Set ℝ)`.
+  Neither finiteness of $`\mu` nor measurability of $`A` is assumed. At a point of finite potential,
+  the part of the potential coming from small balls tends to $`0`; where it is at most $`\eta`,
+  small sets $`t` have $`\mu(t) \le \eta \cdot \operatorname{ediam}(t)^s`, and the mass distribution
+  principle bounds $`\mu` by $`\eta \cdot \mu_H[s]` there. Letting $`\eta` tend to $`0` gives the
+  criterion.
+* _The converse estimate._ If $`\mu(\operatorname{closedBall}(x, r)) \le C \cdot r^s` for
+  $`0 < r \le 1` and $`0 \le t`, then the $`t`-potential of $`\mu` at $`x` is at most
+  $`\mu(\operatorname{univ}) + C \cdot 2^t \cdot (1 - 2^{t - s})^{-1}`, which is finite when
+  $`t < s`. Beyond distance $`1` the kernel is at most $`1`; on $`\operatorname{ball}(x, 1)` the
+  near-pole estimate {name}`TauCeti.setLIntegral_ball_ofReal_dist_rpow_neg_mul_le`, which sums over
+  the dyadic shells $`2^{-(k + 1)} < \operatorname{dist} x y \le 2^{-k}`, applies off the null set
+  of points at distance $`0` from $`x`. Frostman's lemma supplies such a finite measure, with
+  $`C = 1`, on every compact subset of a finite-dimensional real normed space of positive
+  $`s`-dimensional Hausdorff measure; this estimate turns it into a measure of finite $`t`-energy
+  for every $`0 \le t < s`, the converse of the energy criterion for compact sets.
 
 ## Main results
 
-* `TauCeti.lowerSemicontinuous_lintegral_edist_rpow_neg`: the potential is lower semicontinuous.
-* `TauCeti.hausdorffMeasure_eq_top_of_energy_ne_top`: the energy criterion.
-* `TauCeti.le_dimH_of_energy_ne_top`: its consequence `ENNReal.ofReal s ≤ dimH A`.
-* `TauCeti.lintegral_edist_rpow_neg_le`: the potential bound from a power bound on small balls.
-* `TauCeti.lintegral_lintegral_edist_rpow_neg_le` and
-  `TauCeti.lintegral_lintegral_edist_rpow_neg_ne_top`: the corresponding bound on the energy, and
-  its finiteness for a finite measure and `t < s`.
+* {forward}`TauCeti.lowerSemicontinuous_lintegral_edist_rpow_neg`: the potential is lower
+  semicontinuous.
+* {forward}`TauCeti.hausdorffMeasure_eq_top_of_energy_ne_top`: the energy criterion.
+* {forward}`TauCeti.le_dimH_of_energy_ne_top`: its consequence
+  {forward_lean (ns := TauCeti)}`ENNReal.ofReal s ≤ dimH (A : Set ℝ)`.
+* {forward}`TauCeti.lintegral_edist_rpow_neg_le`: the potential bound from a power bound on small
+  balls.
+* {forward}`TauCeti.lintegral_lintegral_edist_rpow_neg_le` and
+  {forward}`TauCeti.lintegral_lintegral_edist_rpow_neg_ne_top`: the corresponding bound on the
+  energy, and its finiteness for a finite measure and $`t < s`.
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, draft of 1 December 2015,
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, draft of 1 December 2015,
   Theorem 3.4.2.
 -/
 
@@ -66,13 +76,15 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X]
 
-/-- The kernel `y ↦ edist x y ^ (-s)` is continuous. -/
+/-- The kernel {lean}`fun y ↦ edist x y ^ (-s)` is continuous. -/
 private lemma continuous_edist_rpow_neg (x : X) (s : ℝ) : Continuous fun y => edist x y ^ (-s) :=
   ENNReal.continuous_rpow_const.comp (continuous_const.edist continuous_id)
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- The `s`-potential `x ↦ ∫⁻ y, edist x y ^ (-s) ∂μ` of any measure is lower semicontinuous. -/
+/-- The {lean}`s`-potential $`x \mapsto \int \operatorname{edist}(x, y)^{-s} \, d\mu(y)` of any
+measure is lower semicontinuous.
+-/
 theorem lowerSemicontinuous_lintegral_edist_rpow_neg {μ : Measure X} {s : ℝ} :
     LowerSemicontinuous fun x => ∫⁻ y, edist x y ^ (-s) ∂μ := fun _ =>
   lowerSemicontinuousAt_lintegral (fun x => (continuous_edist_rpow_neg x s).measurable.aemeasurable)
@@ -86,9 +98,9 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X] [MeasurableSpace X] {μ : Measure X}
 
-/-- If the part of the `s`-potential of `μ` at `x` coming from `closedEBall x ρ` is at
-most a finite `η`, then every set `t` containing `x` with `ediam t < ρ` has
-`μ t ≤ η * ediam t ^ s`. -/
+/-- If the part of the {lean}`s`-potential of {lean}`μ` at {lean}`x` coming from
+{lean}`closedEBall x ρ` is at most a finite {lean}`η`, then every set {lean}`t` containing {lean}`x`
+with {lean}`ediam t < ρ` has {lean}`μ t ≤ η * ediam t ^ s`. -/
 private lemma measure_le_mul_ediam_rpow_of_setLIntegral_le [OpensMeasurableSpace X] {s : ℝ}
     (hs : 0 < s) {x : X} {ρ η : ℝ≥0∞} (hη : η ≠ ∞)
     (hρ : ∫⁻ y in closedEBall x ρ, edist x y ^ (-s) ∂μ ≤ η) {t : Set X} (hxt : x ∈ t)
@@ -118,8 +130,8 @@ private lemma measure_le_mul_ediam_rpow_of_setLIntegral_le [OpensMeasurableSpace
         (ENNReal.rpow_ne_top_of_nonneg hs.le hdtop)] at hmass
     exact hball.trans hmass
 
-/-- At a point where the `s`-potential of `μ` is finite, `s > 0`, the part of the potential
-coming from small closed balls is arbitrarily small. -/
+/-- At a point where the {lean}`s`-potential of {lean}`μ` is finite, $`s > 0`, the part of the
+potential coming from small closed balls is arbitrarily small. -/
 private lemma exists_setLIntegral_closedBall_lt [OpensMeasurableSpace X] {s : ℝ} (hs : 0 < s)
     {x : X} (hx : ∫⁻ y, edist x y ^ (-s) ∂μ ≠ ∞) {η : ℝ≥0∞} (hη : 0 < η) :
     ∃ n : ℕ, ∫⁻ y in closedEBall x ((n : ℝ≥0∞) + 1)⁻¹, edist x y ^ (-s) ∂μ < η := by
@@ -155,9 +167,9 @@ private lemma exists_setLIntegral_closedBall_lt [OpensMeasurableSpace X] {s : �
 
 variable [BorelSpace X]
 
-/-- **The energy criterion.** If `s > 0`, the measure `μ` has finite `s`-energy and `μ A ≠ 0`,
-then `A` has infinite `s`-dimensional Hausdorff measure. Neither finiteness of `μ` nor
-measurability of `A` is assumed. -/
+/-- *The energy criterion.* If $`s > 0`, the measure {lean}`μ` has finite {lean}`s`-energy and
+{lean}`μ A ≠ 0`, then {lean}`A` has infinite {lean}`s`-dimensional Hausdorff measure. Neither
+finiteness of {lean}`μ` nor measurability of {lean}`A` is assumed. -/
 theorem hausdorffMeasure_eq_top_of_energy_ne_top {A : Set X} (hA : μ A ≠ 0) {s : ℝ} (hs : 0 < s)
     (h : ∫⁻ x, ∫⁻ y, edist x y ^ (-s) ∂μ ∂μ ≠ ∞) : μH[s] A = ∞ := by
   -- for every finite `η > 0`, `μ A ≤ η * μH[s] A`
@@ -190,8 +202,8 @@ theorem hausdorffMeasure_eq_top_of_energy_ne_top {A : Set X} (hA : μ A ≠ 0) {
   filter_upwards [eventually_ge_atTop 1] with n hn
   exact key _ (by simp) (by simpa using (Nat.one_le_iff_ne_zero.1 hn))
 
-/-- A set charged by a measure of finite `s`-energy, `s > 0`, has Hausdorff dimension at least
-`s`. -/
+/-- A set charged by a measure of finite {lean}`s`-energy, $`s > 0`, has Hausdorff dimension at
+least {lean}`s`. -/
 theorem le_dimH_of_energy_ne_top {A : Set X} (hA : μ A ≠ 0) {s : ℝ} (hs : 0 < s)
     (h : ∫⁻ x, ∫⁻ y, edist x y ^ (-s) ∂μ ∂μ ≠ ∞) : ENNReal.ofReal s ≤ dimH A :=
   le_dimH_of_hausdorffMeasure_eq_top (by
@@ -206,9 +218,9 @@ variable {X : Type*} [PseudoMetricSpace X]
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X}
 
-/-- If `μ (closedBall x r) ≤ C * r ^ s` for `0 < r ≤ 1`, where `C ≠ ∞` and `0 ≤ t < s`, then the
-part of the `t`-potential of `μ` at `x` coming from `ball x 1` is at most
-`C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹`. -/
+/-- If $`\mu(\operatorname{closedBall}(x, r)) \le C \cdot r^s` for $`0 < r \le 1`, where
+$`C \ne \infty` and $`0 \le t < s`, then the part of the {lean}`t`-potential of {lean}`μ` at
+{lean}`x` coming from {lean}`ball x 1` is at most $`C \cdot 2^t \cdot (1 - 2^{t - s})^{-1}`. -/
 private lemma setLIntegral_ball_edist_rpow_neg_le {x : X} {C : ℝ≥0∞} (hC : C ≠ ∞) {s t : ℝ}
     (ht : 0 ≤ t) (hts : t < s)
     (h : ∀ r : ℝ, 0 < r → r ≤ 1 → μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ s) :
@@ -244,10 +256,11 @@ private lemma setLIntegral_ball_edist_rpow_neg_le {x : X} {C : ℝ≥0∞} (hC :
           ENNReal.ofReal_inv_of_pos hpos,
           ENNReal.ofReal_sub _ (by positivity : (0 : ℝ) ≤ 2 ^ (t - s)), h2, mul_assoc]
 
-/-- **Potential bound from a power bound on small balls.** If `t ≥ 0` and
-`μ (closedBall x r) ≤ C * r ^ s` for `0 < r ≤ 1`, then the `t`-potential of `μ` at `x` is at most
-`μ univ + C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹`, a finite bound when `μ` is finite, `C ≠ ∞` and
-`t < s`. -/
+/-- *Potential bound from a power bound on small balls.* If $`t \ge 0` and
+$`\mu(\operatorname{closedBall}(x, r)) \le C \cdot r^s` for $`0 < r \le 1`, then the
+{lean}`t`-potential of {lean}`μ` at {lean}`x` is at most
+{lean}`μ univ + C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹`, a finite bound when {lean}`μ` is finite,
+$`C \ne \infty` and $`t < s`. -/
 theorem lintegral_edist_rpow_neg_le {x : X} {C : ℝ≥0∞} {s t : ℝ} (ht : 0 ≤ t)
     (h : ∀ r : ℝ, 0 < r → r ≤ 1 → μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ s) :
     ∫⁻ y, edist x y ^ (-t) ∂μ ≤ μ univ + C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹ := by
@@ -277,9 +290,10 @@ theorem lintegral_edist_rpow_neg_le {x : X} {C : ℝ≥0∞} {s t : ℝ} (ht : 0
       (ENNReal.rpow_le_rpow one_le_two (sub_nonneg.2 hst)))
     simp [h1, hC0, (ENNReal.rpow_pos two_pos ENNReal.ofNat_ne_top).ne']
 
-/-- **Energy bound from a power bound on small balls.** If `t ≥ 0` and, at almost every `x`,
-`μ (closedBall x r) ≤ C * r ^ s` for `0 < r ≤ 1`, then the `t`-energy of `μ` is at most
-`μ univ * (μ univ + C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹)`. -/
+/-- *Energy bound from a power bound on small balls.* If $`t \ge 0` and, at almost every $`x`,
+$`\mu(\operatorname{closedBall}(x, r)) \le C \cdot r^s` for $`0 < r \le 1`, then the
+{lean}`t`-energy of {lean}`μ` is at most
+{lean}`μ univ * (μ univ + C * 2 ^ t * (1 - 2 ^ (t - s))⁻¹)`. -/
 theorem lintegral_lintegral_edist_rpow_neg_le {C : ℝ≥0∞} {s t : ℝ} (ht : 0 ≤ t)
     (h : ∀ᵐ x ∂μ, ∀ r : ℝ, 0 < r → r ≤ 1 → μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ s) :
     ∫⁻ x, ∫⁻ y, edist x y ^ (-t) ∂μ ∂μ ≤
@@ -287,8 +301,9 @@ theorem lintegral_lintegral_edist_rpow_neg_le {C : ℝ≥0∞} {s t : ℝ} (ht :
   rw [mul_comm, ← lintegral_const]
   exact lintegral_mono_ae (h.mono fun x hx => lintegral_edist_rpow_neg_le ht hx)
 
-/-- A finite measure with `μ (closedBall x r) ≤ C * r ^ s` for `0 < r ≤ 1` at almost every `x`,
-where `C ≠ ∞`, has finite `t`-energy for every `0 ≤ t < s`. -/
+/-- A finite measure with $`\mu(\operatorname{closedBall}(x, r)) \le C \cdot r^s` for $`0 < r \le 1`
+at almost every $`x`, where $`C \ne \infty`, has finite {lean}`t`-energy for every $`0 \le t < s`.
+-/
 theorem lintegral_lintegral_edist_rpow_neg_ne_top [IsFiniteMeasure μ] {C : ℝ≥0∞} (hC : C ≠ ∞)
     {s t : ℝ} (ht : 0 ≤ t) (hts : t < s)
     (h : ∀ᵐ x ∂μ, ∀ r : ℝ, 0 < r → r ≤ 1 → μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ s) :

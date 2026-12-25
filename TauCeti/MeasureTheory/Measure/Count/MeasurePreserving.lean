@@ -8,12 +8,14 @@ module
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Count
 
+set_option doc.verso true
+
 /-!
 # Bijections preserve counting measure
 
-A measurable bijection `f : α → β` maps counting measure on `α` to counting measure on `β`: the
-preimage of a measurable set under a bijection has the same cardinality as the set. In particular
-every permutation of a discrete measurable space preserves counting measure.
+A measurable bijection $`f : \alpha \to \beta` maps counting measure on $`\alpha` to counting
+measure on $`\beta`: the preimage of a measurable set under a bijection has the same cardinality as
+the set. In particular every permutation of a discrete measurable space preserves counting measure.
 -/
 
 public section

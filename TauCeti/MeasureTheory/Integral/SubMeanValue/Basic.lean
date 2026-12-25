@@ -9,40 +9,44 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum principle for the sub-mean-value property
 
-Let `E` be a nontrivial real normed space with a measure `μ` that is positive on nonempty open
-sets and finite on compact sets.
-This file proves that a function `u`, continuous on a compact set `K`, with
-`u x ≤ ⨍ y in ball x r, u y ∂μ` for arbitrarily small `r > 0` at every interior point `x` of `K`,
-attains its maximum over `K` on `frontier K`. No differentiability is assumed, so this applies to
-continuous subharmonic functions in their mean-value formulation, and to differences of a
-continuous function with the mean-value property and a harmonic function.
+Let $`E` be a nontrivial real normed space with a measure $`\mu` that is positive on nonempty open
+sets and finite on compact sets. This file proves that a function $`u`, continuous on a compact set
+$`K`, with
+$`u(x) \le \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(y) \, d\mu(y)`
+for arbitrarily small $`r > 0` at every interior point $`x` of $`K`, attains its maximum over $`K`
+on $`\operatorname{frontier}(K)`. No differentiability is assumed, so this applies to continuous
+subharmonic functions in their mean-value formulation, and to differences of a continuous function
+with the mean-value property and a harmonic function.
 
 ## The argument
 
-Among the points where the maximum `M` is attained, take one, `z`, farthest from a fixed maximum
-point. If `z` were interior, then on a small ball about `z` contained in `K` the continuous
-function `u ≤ M` would have average at least `M`. Equality in monotonicity of the integral
-(`MeasureTheory.integral_eq_iff_of_ae_le`) implies that it equals `M` almost everywhere on the
-ball, hence everywhere by continuity and positivity of the measure on open sets. The ball
-contains maximum points farther away than `z`.
+Among the points where the maximum $`M` is attained, take one, $`z`, farthest from a fixed maximum
+point. If $`z` were interior, then on a small ball about $`z` contained in $`K` the continuous
+function $`u \le M` would have average at least $`M`. Equality in monotonicity of the integral
+({name}`MeasureTheory.integral_eq_iff_of_ae_le`) implies that it equals $`M` almost everywhere on
+the ball, hence everywhere by continuity and positivity of the measure on open sets. The ball
+contains maximum points farther away than $`z`.
 
 ## Main declarations
 
-* `IsCompact.exists_mem_frontier_isMaxOn_of_le_setAverage_ball`: a continuous function with the
-  sub-mean-value property on balls at the interior points of a compact set attains its maximum
+* {forward}`IsCompact.exists_mem_frontier_isMaxOn_of_le_setAverage_ball`: a continuous function with
+  the sub-mean-value property on balls at the interior points of a compact set attains its maximum
   on the frontier.
-* `IsCompact.le_of_le_setAverage_ball_le_frontier`,
-  `IsCompact.ge_of_setAverage_ball_le_ge_frontier`: the weak maximum and minimum principles for
-  the sub- and super-mean-value properties.
+* {forward}`IsCompact.le_of_le_setAverage_ball_le_frontier`,
+  {forward}`IsCompact.ge_of_setAverage_ball_le_ge_frontier`: the weak maximum and minimum principles
+  for the sub- and super-mean-value properties.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3, Theorem 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3, Theorem 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8.
 -/
 
@@ -57,10 +61,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ]
   {u : E → ℝ}
 
-/-- **Maximum principle for the sub-mean-value property.** Let `K` be a nonempty compact set
-and let `u` be continuous on `K`. If at every interior point `x` of `K` the value `u x` is at
-most the average of `u` over `ball x r` for arbitrarily small radii `r > 0`, then `u` attains its
-maximum over `K` at a point of `frontier K`. -/
+/-- *Maximum principle for the sub-mean-value property.* Let {lean}`K` be a nonempty compact set and
+let {lean}`u` be continuous on {lean}`K`. If at every interior point $`x` of {lean}`K` the value
+$`u(x)` is at most the average of {lean}`u` over $`\operatorname{ball}(x, r)` for arbitrarily small
+radii $`r > 0`, then {lean}`u` attains its maximum over {lean}`K` at a point of {lean}`frontier K`.
+-/
 theorem exists_mem_frontier_isMaxOn_of_le_setAverage_ball {K : Set E} (hK : IsCompact K)
     (hne : K.Nonempty) (hu : ContinuousOn u K)
     (hsub : ∀ x ∈ interior K, ∃ᶠ r in 𝓝[>] 0, u x ≤ ⨍ y in ball x r, u y ∂μ) :
@@ -105,10 +110,11 @@ theorem exists_mem_frontier_isMaxOn_of_le_setAverage_ball {K : Set E} (hK : IsCo
   have hyM : u y = u z₀ := (hball hyr).trans hzM
   exact hy (mem_closedBall.2 (hzfar ⟨hballK hyr, hyM⟩))
 
-/-- **Weak maximum principle for the sub-mean-value property.** Let `K` be compact and let `u` be
-continuous on `K`. If at every interior point `x` of `K` the value `u x` is at most the average of
-`u` over `ball x r` for arbitrarily small radii `r > 0`, then any bound `m` that `u` respects on
-`frontier K` bounds `u` on all of `K`. -/
+/-- *Weak maximum principle for the sub-mean-value property.* Let {lean}`K` be compact and let
+{lean}`u` be continuous on {lean}`K`. If at every interior point {lean}`x` of {lean}`K` the value
+{lean}`u x` is at most the average of {lean}`u` over $`\operatorname{ball}(x, r)` for arbitrarily
+small radii $`r > 0`, then any bound {lean}`m` that {lean}`u` respects on {lean}`frontier K` bounds
+{lean}`u` on all of {lean}`K`. -/
 theorem le_of_le_setAverage_ball_le_frontier {K : Set E} (hK : IsCompact K) {m : ℝ}
     (hu : ContinuousOn u K)
     (hsub : ∀ x ∈ interior K, ∃ᶠ r in 𝓝[>] 0, u x ≤ ⨍ y in ball x r, u y ∂μ)
@@ -117,10 +123,11 @@ theorem le_of_le_setAverage_ball_le_frontier {K : Set E} (hK : IsCompact K) {m :
   obtain ⟨z, hz, hzmax⟩ := exists_mem_frontier_isMaxOn_of_le_setAverage_ball hK ⟨x, hx⟩ hu hsub
   exact (hzmax hx).trans (hbdry hz)
 
-/-- **Weak minimum principle for the super-mean-value property.** Let `K` be compact and let `u`
-be continuous on `K`. If at every interior point `x` of `K` the value `u x` is at least the average
-of `u` over `ball x r` for arbitrarily small radii `r > 0`, then any lower bound `m` that `u`
-respects on `frontier K` bounds `u` from below on all of `K`. -/
+/-- *Weak minimum principle for the super-mean-value property.* Let {lean}`K` be compact and let
+{lean}`u` be continuous on {lean}`K`. If at every interior point {lean}`x` of {lean}`K` the value
+{lean}`u x` is at least the average of {lean}`u` over $`\operatorname{ball}(x, r)` for arbitrarily
+small radii $`r > 0`, then any lower bound {lean}`m` that {lean}`u` respects on {lean}`frontier K`
+bounds {lean}`u` from below on all of {lean}`K`. -/
 theorem ge_of_setAverage_ball_le_ge_frontier {K : Set E} (hK : IsCompact K) {m : ℝ}
     (hu : ContinuousOn u K)
     (hsup : ∀ x ∈ interior K, ∃ᶠ r in 𝓝[>] 0, ⨍ y in ball x r, u y ∂μ ≤ u x)

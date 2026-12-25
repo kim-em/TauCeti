@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Topology.Algebra.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional Brunn–Minkowski inequality
@@ -22,20 +25,20 @@ The compact-set and Borel-set arguments are adapted from Weiyi Wang and Jonathan
 in [Jonathan Ho's isoperimetric formalization](https://github.com/hojonathanho/isoperimetric).
 The proof translates the compact sets so that their extreme points meet at zero; the two
 translates have null intersection and their union lies in their Minkowski sum. Inner
-regularity then gives the Borel-set inequality. For an arbitrary set `A` and a compact set `K`,
-outer regularity gives an open set `U ⊇ A + K` of almost minimal volume; the open set of
-translations carrying `K` into `U` contains `A`, so the Borel-set inequality bounds the volume
-of `A` plus that of `K` by that of `U`. Inner regularity of a measurable subset with the same
+regularity then gives the Borel-set inequality. For an arbitrary set $`A` and a compact set $`K`,
+outer regularity gives an open set $`U \supseteq A + K` of almost minimal volume; the open set of
+translations carrying $`K` into $`U` contains $`A`, so the Borel-set inequality bounds the volume
+of $`A` plus that of $`K` by that of $`U`. Inner regularity of a measurable subset with the same
 volume then extends this to a Lebesgue-measurable second set. The weighted form uses Mathlib's
-`Measure.addHaar_smul`.
+{name (full := MeasureTheory.Measure.addHaar_smul)}`Measure.addHaar_smul`.
 
 This is the one-dimensional set inequality used in the Prékopa–Leindler argument.
-Adding an open interval shows that the open `ρ`-neighbourhood of any nonempty set of reals is
-longer than the set by at least `2 ρ` (`TauCeti.Real.volume_add_le_volume_thickening`).
+Adding an open interval shows that the open $`\rho`-neighbourhood of any nonempty set of reals is
+longer than the set by at least $`2 \rho` ({forward}`TauCeti.Real.volume_add_le_volume_thickening`).
 
 ## References
 
-* Terence Tao, [The Brunn–Minkowski inequality for nilpotent groups]
+* Terence Tao, \[The Brunn–Minkowski inequality for nilpotent groups\]
   (https://terrytao.wordpress.com/2011/09/16/the-brunn-minkowski-inequality-for-nilpotent-groups/),
   for the one-dimensional set argument and its role in the functional inequality.
 -/
@@ -47,7 +50,7 @@ open scoped Pointwise ENNReal
 
 namespace TauCeti.Real
 
-/-- One-dimensional **Brunn–Minkowski theorem** for compact sets. -/
+/-- One-dimensional *Brunn–Minkowski theorem* for compact sets. -/
 theorem volume_add_volume_le_of_isCompact {A B : Set ℝ} (hAn : A.Nonempty) (hAc : IsCompact A)
     (hBn : B.Nonempty) (hBc : IsCompact B) : volume A + volume B ≤ volume (A + B) :=
   calc
@@ -70,7 +73,7 @@ theorem volume_add_volume_le_of_isCompact {A B : Set ℝ} (hAn : A.Nonempty) (hA
       rw [add_add_add_comm]
       simp
 
-/-- One-dimensional **Brunn–Minkowski theorem** for Borel sets, with outer volume on the
+/-- One-dimensional *Brunn–Minkowski theorem* for Borel sets, with outer volume on the
 right. The sum need not be Borel, and the input sets may have infinite volume. -/
 theorem volume_add_volume_le {A B : Set ℝ} (hAn : A.Nonempty) (hAm : MeasurableSet A)
     (hBn : B.Nonempty) (hBm : MeasurableSet B) : volume A + volume B ≤ volume (A + B) := by
@@ -103,9 +106,9 @@ theorem volume_add_volume_le {A B : Set ℝ} (hAn : A.Nonempty) (hAm : Measurabl
         (by simp) (hL.union isCompact_singleton), Set.union_subset hKA (by simpa using ha),
         Set.union_subset hLB (by simpa using hb)]
 
-/-- One-dimensional **Brunn–Minkowski theorem** for a Lebesgue-measurable set `B` and an
-arbitrary set `A`, with outer volume for `A` and for the sum. No finiteness or measurability of
-the sum is assumed. -/
+/-- One-dimensional *Brunn–Minkowski theorem* for a Lebesgue-measurable set {lean}`B` and an
+arbitrary set {lean}`A`, with outer volume for {lean}`A` and for the sum. No finiteness or
+measurability of the sum is assumed. -/
 theorem volume_add_volume_le_of_nullMeasurableSet {A B : Set ℝ} (hAn : A.Nonempty)
     (hBn : B.Nonempty) (hBm : NullMeasurableSet B volume) :
     volume A + volume B ≤ volume (A + B) := by
@@ -132,10 +135,11 @@ theorem volume_add_volume_le_of_nullMeasurableSet {A B : Set ℝ} (hAn : A.Nonem
     _ ≤ volume (A + (K ∪ {b})) := hcpt (by simp) (hKc.union isCompact_singleton)
     _ ≤ volume (A + B) := by grw [union_subset (hKL.trans hLB) (singleton_subset_iff.2 hb)]
 
-/-- Weighted one-dimensional **Brunn–Minkowski theorem** for a Lebesgue-measurable set `B` and
-an arbitrary set `A`, with outer volumes. The coefficients may vanish or be negative (a negative
-coefficient contributes `0`); extended multiplication uses `0 * ∞ = 0`. Taking `c = 1 - θ` and
-`d = θ` gives the convex-combination form for every `θ ∈ [0,1]`. -/
+/-- Weighted one-dimensional *Brunn–Minkowski theorem* for a Lebesgue-measurable set {lean}`B` and
+an arbitrary set {lean}`A`, with outer volumes. The coefficients may vanish or be negative (a
+negative coefficient contributes $`0`); extended multiplication uses $`0 \cdot \infty = 0`. Taking
+$`c = 1 - \theta` and $`d = \theta` gives the convex-combination form for every $`\theta \in [0,1]`.
+-/
 theorem mul_volume_add_mul_volume_le {A B : Set ℝ} (hAn : A.Nonempty) (hBn : B.Nonempty)
     (hBm : NullMeasurableSet B volume) {c d : ℝ} :
     ENNReal.ofReal c * volume A + ENNReal.ofReal d * volume B ≤
@@ -147,8 +151,8 @@ theorem mul_volume_add_mul_volume_le {A B : Set ℝ} (hAn : A.Nonempty) (hBn : B
     (mul_le_mul_left (ENNReal.ofReal_le_ofReal (le_abs_self c)) _)
     (mul_le_mul_left (ENNReal.ofReal_le_ofReal (le_abs_self d)) _)) h
 
-/-- Real-valued one-dimensional Brunn–Minkowski inequality for a Lebesgue-measurable set `B`
-and an arbitrary set `A`. Finiteness of the outer volume of the sum implies finiteness of both
+/-- Real-valued one-dimensional Brunn–Minkowski inequality for a Lebesgue-measurable set {lean}`B`
+and an arbitrary set {lean}`A`. Finiteness of the outer volume of the sum implies finiteness of both
 input volumes. -/
 theorem volume_real_add_volume_real_le {A B : Set ℝ} (hAn : A.Nonempty) (hBn : B.Nonempty)
     (hBm : NullMeasurableSet B volume) (hfin : volume (A + B) ≠ ∞) :
@@ -158,9 +162,9 @@ theorem volume_real_add_volume_real_le {A B : Set ℝ} (hAn : A.Nonempty) (hBn :
   have hB : volume B ≠ ∞ := ne_top_of_le_ne_top hfin ((le_add_self).trans h)
   simpa [measureReal_def, ENNReal.toReal_add hA hB] using ENNReal.toReal_mono hfin h
 
-/-- Real-valued weighted one-dimensional Brunn–Minkowski inequality for a Lebesgue-measurable
-set `B` and an arbitrary set `A`. The outer volume of the weighted sum must be finite; a zero
-coefficient still permits an infinite input volume. -/
+/-- Real-valued weighted one-dimensional Brunn–Minkowski inequality for a Lebesgue-measurable set
+{lean}`B` and an arbitrary set {lean}`A`. The outer volume of the weighted sum must be finite; a
+zero coefficient still permits an infinite input volume. -/
 theorem mul_volume_real_add_mul_volume_real_le {A B : Set ℝ} (hAn : A.Nonempty)
     (hBn : B.Nonempty) (hBm : NullMeasurableSet B volume) {c d : ℝ}
     (hfin : volume (c • A + d • B) ≠ ∞) :
@@ -177,8 +181,8 @@ theorem mul_volume_real_add_mul_volume_real_le {A B : Set ℝ} (hAn : A.Nonempty
   simp only [measureReal_def]
   gcongr <;> exact le_max_left _ _
 
-/-- The open `ρ`-neighbourhood of a nonempty subset of the real line has volume at least that
-of the set plus `2 ρ`. No measurability of the set is required: the volume on the left is its
+/-- The open {lean}`ρ`-neighbourhood of a nonempty subset of the real line has volume at least that
+of the set plus $`2 \rho`. No measurability of the set is required: the volume on the left is its
 outer volume. -/
 theorem volume_add_le_volume_thickening {A : Set ℝ} (hA : A.Nonempty) {ρ : ℝ} (hρ : 0 < ρ) :
     volume A + ENNReal.ofReal (2 * ρ) ≤ volume (Metric.thickening ρ A) := by

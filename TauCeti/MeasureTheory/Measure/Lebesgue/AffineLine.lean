@@ -7,18 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.Order.Interval.Set.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue measure on the line as a sum over translated cells
 
-The translates `[a + q L, a + (q + 1) L)`, `q : ℤ`, of a half-open cell of length `L > 0`
-partition the line, so Lebesgue measure is the sum of its restrictions to them. This lets an
-integral over the line be computed cell by cell, for instance over the top cells of a dyadic grid.
+The translates $`[a + q L, a + (q + 1) L)`, $`q : \mathbb{Z}`, of a half-open cell of length
+$`L > 0` partition the line, so Lebesgue measure is the sum of its restrictions to them. This lets
+an integral over the line be computed cell by cell, for instance over the top cells of a dyadic
+grid.
 
 ## Main results
 
-* `TauCeti.volume_eq_sum_restrict_Ico_add_zsmul`: Lebesgue measure on the line is the sum of
-  its restrictions to the translated cells.
+* {forward}`TauCeti.volume_eq_sum_restrict_Ico_add_zsmul`: Lebesgue measure on the line is the sum
+  of its restrictions to the translated cells.
 -/
 
 public section

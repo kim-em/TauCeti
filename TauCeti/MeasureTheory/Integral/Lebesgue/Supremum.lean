@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue integrals of suprema of real families
 
-For real families `X i` and `Y i` with `X i ≤ C Y i` pointwise on the indices satisfying `p`, with
-`C ≥ 0`, a finite Lebesgue integral of `sup_{p i} (Y i)⁺` gives a finite Lebesgue integral of
-`sup_{p i} (X i)⁺`. With `p i = (i ≤ T)` this transfers integrability of a running maximum along a
-pointwise domination, as for a process dominated by a constant multiple of a martingale.
+For real families $`X i` and $`Y i` with $`X i \le C Y i` pointwise on the indices satisfying $`p`,
+with $`C \ge 0`, a finite Lebesgue integral of $`\sup_{p i} (Y i)^+` gives a finite Lebesgue
+integral of $`\sup_{p i} (X i)^+`. With $`p i = (i \le T)` this transfers integrability of a running
+maximum along a pointwise domination, as for a process dominated by a constant multiple of a
+martingale.
 
 ## Main declarations
 
-* `MeasureTheory.lintegral_iSup_ofReal_lt_top_of_le_mul`: domination of finite Lebesgue integrals
-  of suprema.
+* {forward}`MeasureTheory.lintegral_iSup_ofReal_lt_top_of_le_mul`: domination of finite Lebesgue
+  integrals of suprema.
 -/
 
 public section
@@ -29,8 +33,10 @@ namespace MeasureTheory
 
 variable {α ι : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
-/-- If `X i ≤ C Y i` for all indices `i` with `p i`, and `C ≥ 0`, then the Lebesgue integral of
-`sup_{p i} ENNReal.ofReal (X i)` is finite whenever that of `sup_{p i} ENNReal.ofReal (Y i)` is. -/
+/-- If $`X i \le C Y i` for all indices $`i` with $`p i`, and $`C \ge 0`, then the Lebesgue integral
+of $`\sup_{p i} \operatorname{ofReal}(X i)` is finite whenever that of
+$`\sup_{p i} \operatorname{ofReal}(Y i)` is.
+-/
 theorem lintegral_iSup_ofReal_lt_top_of_le_mul {p : ι → Prop} {X Y : ι → α → ℝ} {C : ℝ}
     (hC : 0 ≤ C) (hXY : ∀ x i, p i → X i x ≤ C * Y i x)
     (hY : ∫⁻ x, ⨆ (i) (_ : p i), ENNReal.ofReal (Y i x) ∂μ < ∞) :

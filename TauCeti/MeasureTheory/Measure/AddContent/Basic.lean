@@ -8,50 +8,57 @@ module
 public import Mathlib.GroupTheory.GroupAction.Pointwise
 public import Mathlib.MeasureTheory.Measure.AddContent
 public import Mathlib.MeasureTheory.OuterMeasure.AE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-valued contents, contents on all subsets, and pushforward
 
-This file complements Mathlib's `MeasureTheory.AddContent` with the material needed to treat a
-finitely additive probability on *all* subsets of a type, given as an
-`AddContent ℝ≥0∞ (Set.univ : Set (Set α))` of total mass one, as an ordinary real-valued
-nonnegative finitely additive set function, and to move such set functions along maps and group
-actions. Finitely additive probabilities on all subsets of a type are the set-theoretic form of
-means on bounded functions, and on a group the invariant ones correspond to invariant means;
-unlike measures, they cannot be replaced by countably additive set functions on a σ-algebra.
+This file complements Mathlib's {name}`MeasureTheory.AddContent` with the material needed to treat a
+finitely additive probability on _all_ subsets of a type, given as an
+{forward_lean (ns := MeasureTheory)}`AddContent ENNReal (Set.univ : Set (Set α))` of total mass
+one, as an ordinary real-valued nonnegative finitely additive set function, and to move such set
+functions along maps and group actions. Finitely additive probabilities on all subsets of a type
+are the set-theoretic form of means on bounded functions, and on a group the invariant ones
+correspond to invariant means; unlike measures, they cannot be replaced by countably additive set
+functions on a σ-algebra.
 
-* For a ring of sets `C`, every content satisfies inclusion–exclusion, a content with values in an
-  additive group satisfies the difference formula `m (t \ s) = m t - m s` for `s ⊆ t`, and a
-  nonnegative content with values in an ordered additive monoid is monotone and finitely
-  subadditive. Mathlib proves the last facts only for canonically ordered values such as `ℝ≥0∞`,
-  which excludes real-valued contents. A content vanishing on the null sets of an outer measure
-  takes the same value at sets that agree almost everywhere (`MeasureTheory.addContent_congr_ae`).
-* `MeasureTheory.AddContent.toReal` turns a content with finite values on `C` into a real-valued
-  one, and `MeasureTheory.AddContent.ofReal` turns a nonnegative real-valued content into an
-  `ℝ≥0∞`-valued one. They are inverse on `C`, hence inverse when `C` is the set of all subsets.
-* `MeasureTheory.isSetRing_univ`: all subsets form a ring of sets, so a set function on all subsets
-  that vanishes at `∅` and is additive on disjoint pairs is a content
-  (`MeasureTheory.IsSetRing.addContent_of_union`). A content on all subsets with canonically
-  ordered values is bounded by its total mass, so an `ℝ≥0∞`-valued one is finite when its total
-  mass is. A content on all subsets takes complements to differences with the total mass, for
-  values in an additive group, or for `ℝ≥0∞` values at sets of finite content.
-* `MeasureTheory.addContent_eq_natCard_div_natCard`: on a finite type with a transitive scalar
-  action, for instance a finite group acting on itself by left multiplication, an invariant content
-  of total mass one on all subsets is normalized counting, `m s = |s| / |α|`.
-* `MeasureTheory.AddContent.map` pushes a content forward along a map, with identity and
-  composition laws; `MeasureTheory.AddContent.mapNonneg` is the pushforward of a nonnegative
-  real content on all subsets, as a nonnegative content. Pushforward along an equivariant map
-  preserves invariance under a group action, and invariance of a content on all subsets is
-  invariance under pushforward by every group element.
+* For a ring of sets $`C`, every content satisfies inclusion–exclusion, a content with values in an
+  additive group satisfies the difference formula $`m(t \setminus s) = m(t) - m(s)` for
+  $`s \subseteq t`, and a nonnegative content with values in an ordered additive monoid is monotone
+  and finitely subadditive. Mathlib proves the last facts only for canonically ordered values such
+  as $`\mathbb{R}\ge0\infty`, which excludes real-valued contents. A content vanishing on the null
+  sets of an outer measure takes the same value at sets that agree almost everywhere
+  ({forward}`MeasureTheory.addContent_congr_ae`).
+* {forward}`MeasureTheory.AddContent.toReal` turns a content with finite values on $`C` into a
+  real-valued one, and {forward}`MeasureTheory.AddContent.ofReal` turns a nonnegative real-valued
+  content into an $`\mathbb{R}\ge0\infty`-valued one. They are inverse on $`C`, hence inverse when
+  $`C` is the set of all subsets.
+* {forward}`MeasureTheory.isSetRing_univ`: all subsets form a ring of sets, so a set function on all
+  subsets that vanishes at $`\emptyset` and is additive on disjoint pairs is a content
+  ({name}`MeasureTheory.IsSetRing.addContent_of_union`). A content on all subsets with canonically
+  ordered values is bounded by its total mass, so an $`\mathbb{R}\ge0\infty`-valued one is finite
+  when its total mass is. A content on all subsets takes complements to differences with the total
+  mass, for values in an additive group, or for $`\mathbb{R}\ge0\infty` values at sets of finite
+  content.
+* {forward}`MeasureTheory.addContent_eq_natCard_div_natCard`: on a finite type with a transitive
+  scalar action, for instance a finite group acting on itself by left multiplication, an invariant
+  content of total mass one on all subsets is normalized counting, $`m s = |s| / |\alpha|`.
+* {forward}`MeasureTheory.AddContent.map` pushes a content forward along a map, with identity and
+  composition laws; {forward}`MeasureTheory.AddContent.mapNonneg` is the pushforward of a
+  nonnegative real content on all subsets, as a nonnegative content. Pushforward along an
+  equivariant map preserves invariance under a group action, and invariance of a content on all
+  subsets is invariance under pushforward by every group element.
 
 * The zero, addition, negation, subtraction and scalar multiplication of additive contents
   are pointwise. The commutative monoid, group and module instances use those operations.
-* `MeasureTheory.AddContent.exists_lt_of_apply_lt_card_mul` finds a small member of a large
+* {forward}`MeasureTheory.AddContent.exists_lt_of_apply_lt_card_mul` finds a small member of a large
   disjoint family under a nonnegative real additive content on a ring of sets.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Definitions 1.12–1.13.
+* A. Garrido, _An introduction to amenable groups_, Definitions 1.12–1.13.
 -/
 
 public section
@@ -95,8 +102,8 @@ theorem addContent_sdiff_of_subset [AddCommGroup G] {m : AddContent G C} (hC : I
   rw [eq_sub_iff_add_eq, ← addContent_union hC (hC.sdiff_mem ht hs) hs disjoint_sdiff_left,
     sdiff_union_of_subset hst]
 
-/-- A content on a ring of sets which vanishes on the null sets of `C` takes the same value at
-two sets of `C` that agree almost everywhere. -/
+/-- A content on a ring of sets which vanishes on the null sets of {lean}`C` takes the same value at
+two sets of {lean}`C` that agree almost everywhere. -/
 theorem addContent_congr_ae {F : Type*} [FunLike F (Set α) ℝ≥0∞] [OuterMeasureClass F α] {ν : F}
     [AddCommMonoid G] {m : AddContent G C} (hC : IsSetRing C) (hm : ∀ u ∈ C, ν u = 0 → m u = 0)
     (hs : s ∈ C) (ht : t ∈ C) (hst : s =ᵐ[ν] t) : m s = m t := by
@@ -109,8 +116,9 @@ theorem addContent_congr_ae {F : Type*} [FunLike F (Set α) ℝ≥0∞] [OuterMe
 
 variable [AddCommMonoid G] [PartialOrder G] [IsOrderedAddMonoid G] {m : AddContent G C}
 
-/-- A nonnegative content on a ring of sets is monotone. Unlike `MeasureTheory.addContent_mono`,
-the values need not be canonically ordered, so this applies to real-valued contents. -/
+/-- A nonnegative content on a ring of sets is monotone. Unlike
+{name}`MeasureTheory.addContent_mono`, the values need not be canonically ordered, so this applies
+to real-valued contents. -/
 theorem addContent_mono_of_nonneg (hC : IsSetRing C) (hm : ∀ u ∈ C, 0 ≤ m u) (hs : s ∈ C)
     (ht : t ∈ C) (hst : s ⊆ t) : m s ≤ m t := by
   rw [← union_sdiff_cancel hst, addContent_union hC hs (hC.sdiff_mem ht hs)
@@ -159,16 +167,16 @@ variable {m : AddContent ℝ≥0∞ (univ : Set (Set α))}
 theorem addContent_ne_top_of_univ_ne_top (hm : m univ ≠ ∞) (s : Set α) : m s ≠ ∞ :=
   ne_top_of_le_ne_top hm (addContent_le_univ m s)
 
-/-- An `ℝ≥0∞`-valued content on all subsets takes the complement of a set of finite content to the
-difference with the total mass. -/
+/-- An $`\mathbb{R}\ge0\infty`-valued content on all subsets takes the complement of a set of finite
+content to the difference with the total mass. -/
 theorem addContent_compl_of_ne_top (hs : m s ≠ ∞) : m sᶜ = m univ - m s := by
   rw [← union_compl_self s,
     addContent_union isSetRing_univ (mem_univ _) (mem_univ _) disjoint_compl_right,
     ENNReal.add_sub_cancel_left hs]
 
 /-- On a finite type with a transitive scalar action, the only invariant finitely additive
-probability on all subsets is normalized counting, `m s = |s| / |α|`. No group or action laws are
-needed. In particular this applies to the left regular action of a finite group on itself. -/
+probability on all subsets is normalized counting, $`m s = |s| / |\alpha|`. No group or action laws
+are needed. In particular this applies to the left regular action of a finite group on itself. -/
 theorem addContent_eq_natCard_div_natCard {Γ : Type*} [SMul Γ α]
     [MulAction.IsPretransitive Γ α] [Finite α] (h₁ : m univ = 1)
     (hm : ∀ (c : Γ) (s : Set α), m (c • s) = m s) (s : Set α) :
@@ -201,7 +209,8 @@ namespace AddContent
 
 section Real
 
-/-- The real-valued content obtained from an `ℝ≥0∞`-valued content which is finite on `C`. -/
+/-- The real-valued content obtained from an $`\mathbb{R}\ge0\infty`-valued content which is finite
+on {lean}`C`. -/
 def toReal (m : AddContent ℝ≥0∞ C) (hm : ∀ u ∈ C, m u ≠ ∞) : AddContent ℝ C where
   toFun u := (m u).toReal
   empty' := by simp
@@ -213,7 +222,8 @@ theorem toReal_apply (m : AddContent ℝ≥0∞ C) (hm : ∀ u ∈ C, m u ≠ �
     m.toReal hm u = (m u).toReal :=
   (rfl)
 
-/-- The `ℝ≥0∞`-valued content obtained from a real-valued content which is nonnegative on `C`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued content obtained from a real-valued content which is
+nonnegative on {lean}`C`. -/
 def ofReal (m : AddContent ℝ C) (hm : ∀ u ∈ C, 0 ≤ m u) : AddContent ℝ≥0∞ C where
   toFun u := ENNReal.ofReal (m u)
   empty' := by simp
@@ -241,13 +251,13 @@ theorem toReal_ofReal_apply (m : AddContent ℝ C) (hm : ∀ u ∈ C, 0 ≤ m u)
     (m.ofReal hm).toReal (fun u _ ↦ ofReal_ne_top m hm u) s = m s := by
   simp [ENNReal.toReal_ofReal (hm s hs)]
 
-/-- On all subsets, `ofReal` is a left inverse of `toReal`. -/
+/-- On all subsets, {name}`ofReal` is a left inverse of {name}`toReal`. -/
 @[simp]
 theorem ofReal_toReal (m : AddContent ℝ≥0∞ (univ : Set (Set α))) (hm : ∀ u ∈ univ, m u ≠ ∞) :
     (m.toReal hm).ofReal (fun u _ ↦ toReal_nonneg m hm u) = m :=
   AddContent.ext fun _ ↦ ofReal_toReal_apply m hm (mem_univ _)
 
-/-- On all subsets, `toReal` is a left inverse of `ofReal`. -/
+/-- On all subsets, {name}`toReal` is a left inverse of {name}`ofReal`. -/
 @[simp]
 theorem toReal_ofReal (m : AddContent ℝ (univ : Set (Set α))) (hm : ∀ u ∈ univ, 0 ≤ m u) :
     (m.ofReal hm).toReal (fun u _ ↦ ofReal_ne_top m hm u) = m :=
@@ -259,8 +269,8 @@ section Map
 
 variable {G : Type*} [AddCommMonoid G] {D : Set (Set β)} {E : Set (Set γ)}
 
-/-- The pushforward of a content along a map `f`, defined on a family `D` of sets whose preimages
-under `f` lie in `C`. -/
+/-- The pushforward of a content along a map {lean}`f`, defined on a family {lean}`D` of sets whose
+preimages under {lean}`f` lie in {lean}`C`. -/
 def map (m : AddContent G C) (f : α → β) (hf : ∀ u ∈ D, f ⁻¹' u ∈ C) : AddContent G D where
   toFun u := m (f ⁻¹' u)
   empty' := by simp
@@ -284,7 +294,7 @@ theorem map_map (m : AddContent G C) {f : α → β} {g : β → γ} (hf : ∀ u
     (m.map f hf).map g hg = m.map (g ∘ f) (fun u hu ↦ hf _ (hg u hu)) :=
   AddContent.ext fun _ ↦ (rfl)
 
-/-- The pushforward of a nonnegative real content on all subsets along `r`, as a nonnegative
+/-- The pushforward of a nonnegative real content on all subsets along {lean}`r`, as a nonnegative
 content. -/
 def mapNonneg (r : α → β) (ν : {ν : AddContent ℝ (univ : Set (Set α)) // ∀ s, 0 ≤ ν s}) :
     {ν : AddContent ℝ (univ : Set (Set β)) // ∀ s, 0 ≤ ν s} :=
@@ -306,8 +316,8 @@ theorem map_apply_smul_set {F : Type*} [FunLike F α β] [MulActionHomClass F Γ
     m.map f hf (c • u) = m.map f hf u := by
   rw [map_apply, map_apply, Group.preimage_smul_set, hm c _ (hf u hu)]
 
-/-- Pushing a content on all subsets forward along the action of `c` evaluates it on translates
-by `c⁻¹`. -/
+/-- Pushing a content on all subsets forward along the action of {lean}`c` evaluates it on
+translates by $`c^{-1}`. -/
 theorem map_smul_apply (m : AddContent G (univ : Set (Set α))) (c : Γ) (u : Set α) :
     m.map (D := univ) (c • ·) (fun _ _ ↦ mem_univ _) u = m (c⁻¹ • u) := by
   rw [map_apply, preimage_smul]

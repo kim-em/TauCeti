@@ -12,23 +12,26 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 -- `Mathlib.Tactic.Positivity.Finset` lets `positivity` see that `#ι` is positive.
 import Mathlib.Tactic.Positivity.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centred maximal function for Euclidean and sup-distance balls
 
-Lebesgue measure on `ℝⁿ` and the centred Hardy–Littlewood maximal function
-`TauCeti.maximalFunction` on `EuclideanSpace ℝ ι` use balls of the Euclidean distance, while on
-`ι → ℝ` they use balls of the sup distance. This file compares the two: in positive dimension
-`n = #ι`, the maximal function for Euclidean balls is at most `√nⁿ` times the one for balls of the
-sup distance read in coordinates
-(`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_comp_toLp`). The Euclidean ball of radius
-`r` lies between the cubes of half-sides `r / √n` and `r` about its centre, whose volumes differ
-by that factor.
+Lebesgue measure on $`\mathbb{R}^n` and the centred Hardy–Littlewood maximal function
+{name}`TauCeti.maximalFunction` on {forward_lean}`EuclideanSpace ℝ ι` use balls of the Euclidean
+distance, while on $`\iota \to \mathbb{R}` they use balls of the sup distance. This file compares
+the two: in positive dimension $`n = \# \iota`, the maximal function for Euclidean balls is at most
+$`\sqrt{n}^n` times the one for balls of the sup distance read in coordinates
+({forward}`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_comp_toLp`). The Euclidean ball of
+radius $`r` lies between the cubes of half-sides $`r / \sqrt{n}` and $`r` about its centre, whose
+volumes differ by that factor.
 
 ## References
 
-* E. Stein, *Harmonic Analysis*, Chapter I.
-* L. Grafakos, *Classical Fourier Analysis*, Section 2.1.
+* E. Stein, _Harmonic Analysis_, Chapter I.
+* L. Grafakos, _Classical Fourier Analysis_, Section 2.1.
 -/
 
 public section
@@ -39,12 +42,13 @@ open MeasureTheory Module
 
 variable {ι : Type*} [Fintype ι] {F : Type*} [ENorm F]
 
-/-- **The centred maximal function for Euclidean balls is controlled by the one for balls of the
-sup distance**: on `EuclideanSpace ℝ ι` of positive dimension `n = #ι`,
-`M f x ≤ √nⁿ M (f ∘ toLp) (ofLp x)`, where the right-hand maximal function is taken on `ι → ℝ`
-with balls of the sup distance. The coordinate map `WithLp.ofLp` is `1`-Lipschitz and preserves
-volume, and its inverse is `√n`-Lipschitz, so this is
-`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_map`. -/
+/-- *The centred maximal function for Euclidean balls is controlled by the one for balls of the sup
+distance*: on {lean}`EuclideanSpace ℝ ι` of positive dimension $`n = \# \iota`,
+$`M f(x) \le \sqrt{n}^n \, M(f \circ \operatorname{toLp})(\operatorname{ofLp}(x))`, where the
+right-hand maximal function is taken on $`\iota \to \mathbb{R}` with balls of the sup distance. The
+coordinate map {name}`WithLp.ofLp` is $`1`-Lipschitz and preserves volume, and its inverse is
+$`\sqrt{n}`-Lipschitz, so this is {name}`TauCeti.maximalFunction_le_ofReal_mul_maximalFunction_map`.
+-/
 theorem maximalFunction_le_ofReal_mul_maximalFunction_comp_toLp [Nonempty ι]
     (f : EuclideanSpace ℝ ι → F) (x : EuclideanSpace ℝ ι) :
     maximalFunction volume f x ≤ ENNReal.ofReal (√(Fintype.card ι) ^ Fintype.card ι) *

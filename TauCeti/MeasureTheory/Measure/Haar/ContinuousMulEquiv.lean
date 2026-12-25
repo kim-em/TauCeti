@@ -9,35 +9,42 @@ public import Mathlib.MeasureTheory.Group.Prod
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 -- Proof-only: a product measure is right invariant iff both factors are.
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measures and isomorphisms of topological groups
 
-Let `e : G ≃ₜ* H` be an isomorphism of topological groups, with `H` second countable and locally
-compact. The pushforward along `e` of a Haar measure on `G` is a Haar measure on `H`, so by
-uniqueness of Haar measure `e` carries any Haar measure `ν` on `G` to a positive multiple of any
-Haar measure `μ` on `H`.
+Let $`e : G \simeq_{t*} H` be an isomorphism of topological groups, with $`H` second countable and
+locally compact. The pushforward along $`e` of a Haar measure on $`G` is a Haar measure on $`H`, so
+by uniqueness of Haar measure $`e` carries any Haar measure $`\nu` on $`G` to a positive multiple of
+any Haar measure $`\mu` on $`H`.
 
-If `G = G₁ × G₂` with both factors second countable and locally compact, and every Haar measure
-on `H` is right invariant (`H` is unimodular), then so is every Haar measure on `G₁` and on `G₂`:
-the product `ν₁ × ν₂` is right invariant, as its pushforward is, and the factors of a right
-invariant product are right invariant.
+If $`G = G_1 \times G_2` with both factors second countable and locally compact, and every Haar
+measure on $`H` is right invariant ($`H` is unimodular), then so is every Haar measure on $`G_1` and
+on $`G_2`: the product $`\nu_1 \times \nu_2` is right invariant, as its pushforward is, and the
+factors of a right invariant product are right invariant.
 
 ## Main results
 
-* `ContinuousMulEquiv.exists_measurePreserving_smul`: `e` carries `ν` to `c • μ` for some
-  `c > 0`. The additive version is `ContinuousAddEquiv.exists_measurePreserving_smul`.
-* `ContinuousMulEquiv.isMulRightInvariant_of_prod`: the factors of a group isomorphic to a
+* {forward}`ContinuousMulEquiv.exists_measurePreserving_smul`: $`e` carries $`\nu` to $`c \cdot \mu`
+  for some $`c > 0`. The additive version is
+  {forward}`ContinuousAddEquiv.exists_measurePreserving_smul`.
+* {forward}`ContinuousMulEquiv.isMulRightInvariant_of_prod`: the factors of a group isomorphic to a
   unimodular group are unimodular. The additive version is
-  `ContinuousAddEquiv.isAddRightInvariant_of_prod`.
+  {forward}`ContinuousAddEquiv.isAddRightInvariant_of_prod`.
 
 ## Attribution
 
-Extracted from `New.Grading.exists_measurePreserving_besselProdEquiv` and
-`New.Grading.isMulRightInvariant_haar_besselReal` in
-`src/Lib/Weil/Periods/RealAndFinitePoints.lean` of leanprover-community/riemann-hypothesis at
-commit `bc0e48a9c6` (Apache 2.0, Copyright 2026 Anthropic, PBC), which descends from
-https://github.com/lsernau/grh-lean, where they are stated for the adelic Bessel group only.
+Extracted from
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedBessel.RealAndFinitePoints")}`New.Grading.exists_measurePreserving_besselProdEquiv`
+and the source's theorem that Haar measure on the real Bessel group is right invariant in
+[src/Lib/Weil/Periods/RealAndFinitePoints.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Periods/RealAndFinitePoints.lean)
+of leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6) (Apache
+2.0, Copyright 2026 Anthropic, PBC), which descends from https://github.com/lsernau/grh-lean, where
+they are stated for the adelic Bessel group only.
 -/
 
 public section
@@ -49,11 +56,11 @@ namespace ContinuousMulEquiv
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H]
   [BorelSpace H]
 
-/-- An isomorphism of topological groups `e : G ≃ₜ* H` carries a Haar measure `ν` on `G` to
-`c • μ` for a Haar measure `μ` on `H` and some `c > 0`. -/
-@[to_additive /-- An isomorphism of topological additive groups `e : G ≃ₜ+ H` carries an
-additive Haar measure `ν` on `G` to `c • μ` for an additive Haar measure `μ` on `H` and some
-`c > 0`. -/]
+/-- An isomorphism of topological groups {lean}`e : G ≃ₜ* H` carries a Haar measure {lean}`ν` on
+{lean}`G` to $`c \cdot \mu` for a Haar measure {lean}`μ` on {lean}`H` and some $`c > 0`. -/
+@[to_additive /-- An isomorphism of topological additive groups {lean}`e : G ≃ₜ+ H` carries an
+additive Haar measure {lean}`ν` on {lean}`G` to $`c \cdot \mu` for an additive Haar measure
+{lean}`μ` on {lean}`H` and some $`c > 0`. -/]
 theorem exists_measurePreserving_smul [LocallyCompactSpace H] [SecondCountableTopology H]
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
     [BorelSpace G] (e : G ≃ₜ* H) (ν : Measure G) (μ : Measure H) [ν.IsHaarMeasure]
@@ -63,10 +70,10 @@ theorem exists_measurePreserving_smul [LocallyCompactSpace H] [SecondCountableTo
   ⟨haarScalarFactor (ν.map e) μ, haarScalarFactor_pos_of_isHaarMeasure _ _,
     e.continuous.measurable, isMulLeftInvariant_eq_smul _ μ⟩
 
-/-- If `G₁ × G₂ ≃ₜ* H` and every Haar measure on `H` is right invariant, then so is every Haar
-measure on `G₁` and on `G₂`. -/
-@[to_additive /-- If `G₁ × G₂ ≃ₜ+ H` and every additive Haar measure on `H` is right invariant,
-then so is every additive Haar measure on `G₁` and on `G₂`. -/]
+/-- If {lean}`G₁ × G₂ ≃ₜ* H` and every Haar measure on {lean}`H` is right invariant, then so is
+every Haar measure on {lean}`G₁` and on {lean}`G₂`. -/
+@[to_additive /-- If {lean}`G₁ × G₂ ≃ₜ+ H` and every additive Haar measure on {lean}`H` is right
+invariant, then so is every additive Haar measure on {lean}`G₁` and on {lean}`G₂`. -/]
 theorem isMulRightInvariant_of_prod {G₁ G₂ : Type*} [Group G₁] [TopologicalSpace G₁]
     [IsTopologicalGroup G₁] [LocallyCompactSpace G₁] [SecondCountableTopology G₁]
     [MeasurableSpace G₁] [BorelSpace G₁] [Group G₂] [TopologicalSpace G₂]

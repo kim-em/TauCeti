@@ -11,26 +11,34 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Integral.Lebesgue.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean square bounds for Lipschitz images
 
-For a `K`-Lipschitz map `φ` and functions `X`, `Y` on a measure space, this file bounds the second
-moment and the mean of `φ ∘ X - φ ∘ Y` by the second moment of `X - Y`. Second moments are lower
-Lebesgue integrals of squared extended norms, so no integrability hypothesis is needed.
+For a $`K`-Lipschitz map $`\varphi` and functions $`X`, $`Y` on a measure space, this file bounds
+the second moment and the mean of $`\varphi \circ X - \varphi \circ Y` by the second moment of
+$`X - Y`. Second moments are lower Lebesgue integrals of squared extended norms, so no integrability
+hypothesis is needed.
 
 ## Main results
 
-* `LipschitzWith.lintegral_eNorm_sub_sq_le`: `∫⁻ ‖φ X - φ Y‖ₑ² ≤ K² ∫⁻ ‖X - Y‖ₑ²`.
-* `LipschitzWith.lintegral_eNorm_sub_sq_le_mul_sq`: if `∫⁻ ‖X - Y‖ₑ² ≤ r²`, then
-  `∫⁻ ‖φ X - φ Y‖ₑ² ≤ (K r)²`.
-* `LipschitzWith.lintegral_eNorm_sub_sq_le_of_le`: if `X` and `Y` approximate a common `S` with
-  mean square errors at most `r²` and `s²`, then `∫⁻ ‖φ X - φ Y‖ₑ² ≤ (K (r + s))²`.
-* `LipschitzWith.eNorm_integral_sub_le`: `‖∫ (φ X - φ Y)‖ₑ ≤ K r μ(univ)^(1/2)` if
-  `∫⁻ ‖X - Y‖ₑ² ≤ r²`.
-* `LipschitzWith.abs_integral_sub_le`, `LipschitzWith.integral_sub_sq_le`: the forms for a real
-  function `φ` and real bounds, `|∫ (φ X - φ S)| ≤ K √a` on a probability space and
-  `∫ (φ X - φ Y)² ≤ K² (√a + √b)²`.
+* {forward}`LipschitzWith.lintegral_eNorm_sub_sq_le`:
+  $`\int^{-} \|\varphi(X) - \varphi(Y)\|_e^2 \le K^2 \int^{-} \|X - Y\|_e^2`.
+* {forward}`LipschitzWith.lintegral_eNorm_sub_sq_le_mul_sq`: if $`\int^{-} \|X - Y\|_e^2 \le r^2`,
+  then $`\int^{-} \|\varphi(X) - \varphi(Y)\|_e^2 \le (K r)^2`.
+* {forward}`LipschitzWith.lintegral_eNorm_sub_sq_le_of_le`: if $`X` and $`Y` approximate a common
+  $`S` with mean square errors at most $`r^2` and $`s^2`, then
+  $`\int^{-} \|\varphi(X) - \varphi(Y)\|_e^2 \le (K (r + s))^2`.
+* {forward}`LipschitzWith.eNorm_integral_sub_le`:
+  $`\left\|\int (\varphi(X) - \varphi(Y))\right\|_e \le K r \mu(\operatorname{univ})^{1/2}` if
+  $`\int^{-} \|X - Y\|_e^2 \le r^2`.
+* {forward}`LipschitzWith.abs_integral_sub_le`, {forward}`LipschitzWith.integral_sub_sq_le`: the
+  forms for a real function $`\varphi` and real bounds,
+  $`\left|\int (\varphi(X) - \varphi(S))\right| \le K \sqrt{a}` on a probability space and
+  $`\int (\varphi(X) - \varphi(Y))^2 \le K^2 (\sqrt{a} + \sqrt{b})^2`.
 -/
 
 public section
@@ -47,8 +55,9 @@ section Seminormed
 
 variable [SeminormedAddCommGroup F] {φ : E → F}
 
-/-- A `K`-Lipschitz map contracts mean square distances by the factor `K²`:
-`∫⁻ ‖φ X - φ Y‖ₑ² ≤ K² ∫⁻ ‖X - Y‖ₑ²`, for arbitrary functions `X` and `Y`. -/
+/-- A {lean}`K`-Lipschitz map contracts mean square distances by the factor $`K^2`:
+$`\int^{-} \|\varphi(X) - \varphi(Y)\|_e^2 \le K^2 \int^{-} \|X - Y\|_e^2`, for arbitrary functions
+{lean}`X` and {lean}`Y`. -/
 theorem lintegral_eNorm_sub_sq_le (hφ : LipschitzWith K φ) (X Y : Ω → E) :
     ∫⁻ ω, ‖φ (X ω) - φ (Y ω)‖ₑ ^ 2 ∂μ ≤ (K : ℝ≥0∞) ^ 2 * ∫⁻ ω, ‖X ω - Y ω‖ₑ ^ 2 ∂μ := by
   rw [← lintegral_const_mul' _ _ (by simp)]
@@ -56,18 +65,20 @@ theorem lintegral_eNorm_sub_sq_le (hφ : LipschitzWith K φ) (X Y : Ω → E) :
   rw [← mul_pow, ← eDist_eq_eNorm_sub, ← eDist_eq_eNorm_sub]
   exact pow_le_pow_left (hφ (X ω) (Y ω)) 2
 
-/-- A `K`-Lipschitz map sends a mean square distance bound `∫⁻ ‖X - Y‖ₑ² ≤ r²` to
-`∫⁻ ‖φ X - φ Y‖ₑ² ≤ (K r)²`, for arbitrary functions `X` and `Y`. -/
+/-- A {lean}`K`-Lipschitz map sends a mean square distance bound $`\int^{-} \|X - Y\|_e^2 \le r^2`
+to $`\int^{-} \|\varphi(X) - \varphi(Y)\|_e^2 \le (K r)^2`, for arbitrary functions {lean}`X` and
+{lean}`Y`. -/
 theorem lintegral_eNorm_sub_sq_le_mul_sq (hφ : LipschitzWith K φ) {X Y : Ω → E} {r : ℝ≥0∞}
     (hr : ∫⁻ ω, ‖X ω - Y ω‖ₑ ^ 2 ∂μ ≤ r ^ 2) :
     ∫⁻ ω, ‖φ (X ω) - φ (Y ω)‖ₑ ^ 2 ∂μ ≤ ((K : ℝ≥0∞) * r) ^ 2 := by
   rw [mul_pow]
   exact (hφ.lintegral_eNorm_sub_sq_le X Y).trans (mul_le_mul_right hr _)
 
-/-- Coupled second moments of a Lipschitz image. If `X` and `Y` approximate a common `S` in mean
-square, `∫⁻ ‖S - X‖ₑ² ≤ r²` and `∫⁻ ‖S - Y‖ₑ² ≤ s²`, then `∫⁻ ‖φ X - φ Y‖ₑ² ≤ (K (r + s))²` for a
-`K`-Lipschitz map `φ`. Only the extended norm of the difference
-`φ S - φ Y` needs to be almost everywhere measurable. -/
+/-- Coupled second moments of a Lipschitz image. If {lean}`X` and {lean}`Y` approximate a common
+{lean}`S` in mean square, $`\int^{-} \|S - X\|_e^2 \le r^2` and $`\int^{-} \|S - Y\|_e^2 \le s^2`,
+then $`\int^{-} \|\varphi(X) - \varphi(Y)\|_e^2 \le (K (r + s))^2` for a {lean}`K`-Lipschitz map
+{lean}`φ`. Only the extended norm of the difference $`\varphi S - \varphi Y` needs to be almost
+everywhere measurable. -/
 theorem lintegral_eNorm_sub_sq_le_of_le (hφ : LipschitzWith K φ) {S X Y : Ω → E}
     (hY : AEMeasurable (fun ω ↦ ‖φ (S ω) - φ (Y ω)‖ₑ) μ) {r s : ℝ≥0∞}
     (hr : ∫⁻ ω, ‖S ω - X ω‖ₑ ^ 2 ∂μ ≤ r ^ 2) (hs : ∫⁻ ω, ‖S ω - Y ω‖ₑ ^ 2 ∂μ ≤ s ^ 2) :
@@ -81,9 +92,9 @@ theorem lintegral_eNorm_sub_sq_le_of_le (hφ : LipschitzWith K φ) {S X Y : Ω �
 
 end Seminormed
 
-/-- The mean of the difference of two Lipschitz images: if `∫⁻ ‖X - Y‖ₑ² ≤ r²`, then
-`‖∫ (φ X - φ Y)‖ₑ ≤ K r μ(univ)^(1/2)` for a `K`-Lipschitz map `φ`. No measurability is
-assumed. -/
+/-- The mean of the difference of two Lipschitz images: if $`\int^{-} \|X - Y\|_e^2 \le r^2`, then
+$`\left\|\int (\varphi(X) - \varphi(Y))\right\|_e \le K r \mu(\operatorname{univ})^{1/2}` for a
+{lean}`K`-Lipschitz map {lean}`φ`. No measurability is assumed. -/
 theorem eNorm_integral_sub_le [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : E → F}
     (hφ : LipschitzWith K φ) {X Y : Ω → E} {r : ℝ≥0∞}
     (hr : ∫⁻ ω, ‖X ω - Y ω‖ₑ ^ 2 ∂μ ≤ r ^ 2) :
@@ -106,8 +117,10 @@ section Real
 
 variable {φ : E → ℝ}
 
-/-- The bias of a Lipschitz functional: on a probability space, if `∫⁻ ‖S - X‖ₑ² ≤ a`, then
-`|∫ (φ X - φ S)| ≤ K √a` for a `K`-Lipschitz function `φ`. No measurability is assumed. -/
+/-- The bias of a Lipschitz functional: on a probability space, if $`\int^{-} \|S - X\|_e^2 \le a`,
+then $`\left|\int (\varphi(X) - \varphi(S))\right| \le K \sqrt{a}` for a {lean}`K`-Lipschitz
+function {lean}`φ`. No measurability is assumed.
+-/
 theorem abs_integral_sub_le [IsProbabilityMeasure μ] (hφ : LipschitzWith K φ) {S X : Ω → E}
     {a : ℝ} (ha : ∫⁻ ω, ‖S ω - X ω‖ₑ ^ 2 ∂μ ≤ ENNReal.ofReal a) :
     |∫ ω, (φ (X ω) - φ (S ω)) ∂μ| ≤ K * √a := by
@@ -120,9 +133,10 @@ theorem abs_integral_sub_le [IsProbabilityMeasure μ] (hφ : LipschitzWith K φ)
   rw [← Real.norm_eq_abs, ← toReal_eNorm]
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hb
 
-/-- Coupled second moments of a Lipschitz functional: if `∫⁻ ‖S - X‖ₑ² ≤ a` and
-`∫⁻ ‖S - Y‖ₑ² ≤ b`, then `∫ (φ X - φ Y)² ≤ K² (√a + √b)²` for a `K`-Lipschitz function `φ`, provided
-`‖φ S - φ Y‖ₑ` is almost everywhere measurable. -/
+/-- Coupled second moments of a Lipschitz functional: if $`\int^{-} \|S - X\|_e^2 \le a` and
+$`\int^{-} \|S - Y\|_e^2 \le b`, then
+$`\int (\varphi(X) - \varphi(Y))^2 \le K^2 (\sqrt{a} + \sqrt{b})^2` for a {lean}`K`-Lipschitz
+function {lean}`φ`, provided $`\|\varphi(S) - \varphi(Y)\|_e` is almost everywhere measurable. -/
 theorem integral_sub_sq_le (hφ : LipschitzWith K φ) {S X Y : Ω → E}
     (hY : AEMeasurable (fun ω ↦ ‖φ (S ω) - φ (Y ω)‖ₑ) μ) {a b : ℝ}
     (ha : ∫⁻ ω, ‖S ω - X ω‖ₑ ^ 2 ∂μ ≤ ENNReal.ofReal a)

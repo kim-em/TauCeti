@@ -9,57 +9,64 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube
 import TauCeti.MeasureTheory.Constructions.Polish.SeparatesPoints
 import TauCeti.MeasureTheory.MeasurableSpace.Comap
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifted dyadic grids
 
 A single dyadic grid is badly placed for some cubes: a small cube straddling the hyperplane
-`x₁ = 0` lies in no dyadic cube of comparable size. The remedy, the *one-third trick*, uses
-`3ⁿ` translates of the dyadic grid instead of one. For a shift parameter `a : ι → Fin 3` the
-cubes of level `k` are the half-open boxes
+$`x_1 = 0` lies in no dyadic cube of comparable size. The remedy, the _one-third trick_, uses $`3^n`
+translates of the dyadic grid instead of one. For a shift parameter
+$`a : \iota \to \operatorname{Fin} 3` the cubes of level $`k` are the half-open boxes
 
-`Qᵃ(k, m) = ∏ᵢ [(mᵢ + (-1)ᵏ aᵢ / 3) 2ᵏ, (mᵢ + 1 + (-1)ᵏ aᵢ / 3) 2ᵏ)`
+$`Q^a(k, m) = \prod_i [(m_i + (-1)^k a_i / 3) 2^k, (m_i + 1 + (-1)^k a_i / 3) 2^k)`
 
-(`TauCeti.shiftedDyadicCube`), so the grid of level `k` is the standard one translated by
-`(-1)ᵏ a 2ᵏ / 3`. The shift `a = 0` gives the standard dyadic cubes. Because three times each
+({forward}`TauCeti.shiftedDyadicCube`), so the grid of level $`k` is the standard one translated by
+$`(-1)^k a 2^k / 3`. The shift $`a = 0` gives the standard dyadic cubes. Because three times each
 shift is an integer, the alternating sign makes the levels of each shifted grid nested, exactly
-as for the standard grid (`TauCeti.shiftedDyadicIndex_add_one`,
-`TauCeti.shiftedDyadicCube_subset_or_disjoint`).
+as for the standard grid ({forward}`TauCeti.shiftedDyadicIndex_add_one`,
+{forward}`TauCeti.shiftedDyadicCube_subset_or_disjoint`).
 
-The point of the construction is `TauCeti.exists_Icc_subset_shiftedDyadicCube_of_le`: every box
-whose sides are at most `r > 0` lies in a cube of one of these grids whose side `2ᵏ` satisfies
-`3r/2 < 2ᵏ ≤ 3r`. This is what lets averages over arbitrary cubes be compared with averages
-over the cubes of the `3ⁿ` shifted dyadic grids, each of which is nested like the standard one.
+The point of the construction is {forward}`TauCeti.exists_Icc_subset_shiftedDyadicCube_of_le`: every
+box whose sides are at most $`r > 0` lies in a cube of one of these grids whose side $`2^k`
+satisfies $`3r/2 < 2^k \le 3r`. This is what lets averages over arbitrary cubes be compared with
+averages over the cubes of the $`3^n` shifted dyadic grids, each of which is nested like the
+standard one.
 
 ## Main declarations
 
-* `TauCeti.shiftedDyadicIndex`, `TauCeti.shiftedDyadicCube`,
-  `TauCeti.shiftedDyadicCube_eq_pi`: the shifted dyadic cubes and the position of the cube of
-  a given level containing a point.
-* `TauCeti.shiftedDyadicCube_eq_preimage_dyadicCube`, `TauCeti.shiftedDyadicCube_zero`: a
-  shifted dyadic cube is a translate of a standard one, and the zero shift gives the standard
-  dyadic cubes.
-* `TauCeti.shiftedDyadicIndex_add_one`, `TauCeti.shiftedDyadicCube_subset_shiftedDyadicCube`,
-  `TauCeti.shiftedDyadicCube_subset_or_disjoint`: the levels of a shifted grid are nested.
-* `TauCeti.volume_shiftedDyadicCube`: a shifted dyadic cube of level `k` has volume `(2ᵏ)ⁿ`, and
-  `TauCeti.shiftedDyadicCube_subset_closedBall` places it in the closed sup-norm ball of the same
-  volume around its centre. It contains the open ball (`TauCeti.ball_subset_shiftedDyadicCube`),
-  so it agrees with it up to a null set for every additive Haar measure
-  (`TauCeti.shiftedDyadicCube_ae_eq_ball`).
-* `TauCeti.comap_shiftedDyadicIndex_eq_generateFrom`, `TauCeti.antitone_comap_shiftedDyadicIndex`:
-  the σ-algebra of the cubes of level `k` of a grid, which decreases as `k` grows.
-* `TauCeti.iSup_comap_shiftedDyadicIndex`, `TauCeti.generateFrom_shiftedDyadicCube`: the cubes of
-  a shifted dyadic grid generate the Borel σ-algebra.
-* `TauCeti.exists_Icc_subset_shiftedDyadicCube`: a box whose sides are at most `2 · 2ᵏ / 3` lies
-  in a shifted dyadic cube of level `k`.
-* `TauCeti.exists_Icc_subset_shiftedDyadicCube_of_le`,
-  `TauCeti.exists_closedBall_subset_shiftedDyadicCube`: a box of sides at most `r`, or a closed
-  sup-norm ball of radius `ρ`, lies in a shifted dyadic cube of side at most `3r`, respectively
-  `6ρ`.
+* {forward}`TauCeti.shiftedDyadicIndex`, {forward}`TauCeti.shiftedDyadicCube`,
+  {forward}`TauCeti.shiftedDyadicCube_eq_pi`: the shifted dyadic cubes and the position of the cube
+  of a given level containing a point.
+* {forward}`TauCeti.shiftedDyadicCube_eq_preimage_dyadicCube`,
+  {forward}`TauCeti.shiftedDyadicCube_zero`: a shifted dyadic cube is a translate of a standard one,
+  and the zero shift gives the standard dyadic cubes.
+* {forward}`TauCeti.shiftedDyadicIndex_add_one`,
+  {forward}`TauCeti.shiftedDyadicCube_subset_shiftedDyadicCube`,
+  {forward}`TauCeti.shiftedDyadicCube_subset_or_disjoint`: the levels of a shifted grid are nested.
+* {forward}`TauCeti.volume_shiftedDyadicCube`: a shifted dyadic cube of level $`k` has volume
+  $`(2^k)^n`, and {forward}`TauCeti.shiftedDyadicCube_subset_closedBall` places it in the closed
+  sup-norm ball of the same volume around its centre. It contains the open ball
+  ({forward}`TauCeti.ball_subset_shiftedDyadicCube`), so it agrees with it up to a null set for
+  every additive Haar measure ({forward}`TauCeti.shiftedDyadicCube_ae_eq_ball`).
+* {forward}`TauCeti.comap_shiftedDyadicIndex_eq_generateFrom`,
+  {forward}`TauCeti.antitone_comap_shiftedDyadicIndex`: the σ-algebra of the cubes of level $`k` of
+  a grid, which decreases as $`k` grows.
+* {forward}`TauCeti.iSup_comap_shiftedDyadicIndex`,
+  {forward}`TauCeti.generateFrom_shiftedDyadicCube`: the cubes of a shifted dyadic grid generate the
+  Borel σ-algebra.
+* {forward}`TauCeti.exists_Icc_subset_shiftedDyadicCube`: a box whose sides are at most
+  $`2 \cdot 2^k / 3` lies in a shifted dyadic cube of level $`k`.
+* {forward}`TauCeti.exists_Icc_subset_shiftedDyadicCube_of_le`,
+  {forward}`TauCeti.exists_closedBall_subset_shiftedDyadicCube`: a box of sides at most $`r`, or a
+  closed sup-norm ball of radius $`\rho`, lies in a shifted dyadic cube of side at most $`3r`,
+  respectively $`6\rho`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.2, pp. 193–196.
 -/
 
@@ -72,8 +79,8 @@ open scoped ENNReal
 
 variable {ι : Type*}
 
-/-- The position of the cube of level `k` of the shifted dyadic grid with shift `a` containing
-`x`: its `i`-th coordinate is `⌊xᵢ / 2ᵏ - (-1)ᵏ aᵢ / 3⌋`. -/
+/-- The position of the cube of level {lean}`k` of the shifted dyadic grid with shift {lean}`a`
+containing {lean}`x`: its $`i`-th coordinate is $`\lfloor x_i / 2^k - (-1)^k a_i / 3\rfloor`. -/
 noncomputable def shiftedDyadicIndex (a : ι → Fin 3) (k : ℤ) (x : ι → ℝ) : ι → ℤ :=
   fun i => ⌊x i / 2 ^ k - (-1) ^ k * (a i : ℕ) / 3⌋
 
@@ -82,9 +89,10 @@ theorem shiftedDyadicIndex_apply (a : ι → Fin 3) (k : ℤ) (x : ι → ℝ) (
     shiftedDyadicIndex a k x i = ⌊x i / 2 ^ k - (-1) ^ k * (a i : ℕ) / 3⌋ :=
   (rfl)
 
-/-- The **shifted dyadic cube** of level `k` at position `m` in the grid with shift `a`: the
-points whose shifted dyadic index of level `k` is `m`, that is, the half-open box
-`∏ᵢ [(mᵢ + (-1)ᵏ aᵢ / 3) 2ᵏ, (mᵢ + 1 + (-1)ᵏ aᵢ / 3) 2ᵏ)` (`TauCeti.shiftedDyadicCube_eq_pi`). -/
+/-- The *shifted dyadic cube* of level {lean}`k` at position {lean}`m` in the grid with shift
+{lean}`a`: the points whose shifted dyadic index of level {lean}`k` is {lean}`m`, that is, the
+half-open box $`\prod_i [(m_i + (-1)^k a_i / 3) 2^k, (m_i + 1 + (-1)^k a_i / 3) 2^k)`
+({forward}`TauCeti.shiftedDyadicCube_eq_pi`). -/
 def shiftedDyadicCube (a : ι → Fin 3) (k : ℤ) (m : ι → ℤ) : Set (ι → ℝ) :=
   {x | shiftedDyadicIndex a k x = m}
 
@@ -100,8 +108,8 @@ theorem mem_shiftedDyadicCube_shiftedDyadicIndex (a : ι → Fin 3) (k : ℤ) (x
     x ∈ shiftedDyadicCube a k (shiftedDyadicIndex a k x) :=
   mem_shiftedDyadicCube.2 rfl
 
-/-- The shifted dyadic cubes of level `k` are the fibres of the shifted dyadic index of
-level `k`. -/
+/-- The shifted dyadic cubes of level {lean}`k` are the fibres of the shifted dyadic index of
+level {lean}`k`. -/
 @[simp]
 theorem preimage_shiftedDyadicIndex_singleton (a : ι → Fin 3) (k : ℤ) (m : ι → ℤ) :
     shiftedDyadicIndex a k ⁻¹' {m} = shiftedDyadicCube a k m := by
@@ -122,8 +130,8 @@ theorem shiftedDyadicCube_zero (k : ℤ) (m : ι → ℤ) :
   ext x
   simp
 
-/-- The shifted dyadic index of level `k` is the dyadic index of level `k` of the point translated
-by `-(-1)ᵏ a 2ᵏ / 3`. -/
+/-- The shifted dyadic index of level {lean}`k` is the dyadic index of level {lean}`k` of the point
+translated by $`-(-1)^k a 2^k / 3`. -/
 theorem shiftedDyadicIndex_eq_dyadicIndex_sub (a : ι → Fin 3) (k : ℤ) (x : ι → ℝ) :
     shiftedDyadicIndex a k x =
       dyadicIndex k (x - fun i => (-1 : ℝ) ^ k * (a i : ℕ) / 3 * 2 ^ k) := by
@@ -131,8 +139,8 @@ theorem shiftedDyadicIndex_eq_dyadicIndex_sub (a : ι → Fin 3) (k : ℤ) (x : 
   rw [shiftedDyadicIndex_apply, dyadicIndex_apply, Pi.sub_apply, sub_div,
     mul_div_cancel_right₀ _ (zpow_ne_zero k two_ne_zero)]
 
-/-- The shifted dyadic grid of level `k` is the standard dyadic grid of level `k` translated by
-`(-1)ᵏ a 2ᵏ / 3`. -/
+/-- The shifted dyadic grid of level {lean}`k` is the standard dyadic grid of level {lean}`k`
+translated by $`(-1)^k a 2^k / 3`. -/
 theorem shiftedDyadicCube_eq_preimage_dyadicCube (a : ι → Fin 3) (k : ℤ) (m : ι → ℤ) :
     shiftedDyadicCube a k m =
       (· - fun i => (-1 : ℝ) ^ k * (a i : ℕ) / 3 * 2 ^ k) ⁻¹' dyadicCube k m := by
@@ -146,7 +154,7 @@ theorem shiftedDyadicCube_eq_univ [IsEmpty ι] (a : ι → Fin 3) (k : ℤ) (m :
   eq_univ_of_forall fun _ => mem_shiftedDyadicCube.2 (Subsingleton.elim _ _)
 
 /-- A shifted dyadic cube is the half-open box
-`∏ᵢ [(mᵢ + (-1)ᵏ aᵢ / 3) 2ᵏ, (mᵢ + 1 + (-1)ᵏ aᵢ / 3) 2ᵏ)`. -/
+$`\prod_i [(m_i + (-1)^k a_i / 3) 2^k, (m_i + 1 + (-1)^k a_i / 3) 2^k)`. -/
 theorem shiftedDyadicCube_eq_pi (a : ι → Fin 3) (k : ℤ) (m : ι → ℤ) :
     shiftedDyadicCube a k m = univ.pi fun i =>
       Ico (((m i : ℝ) + (-1) ^ k * (a i : ℕ) / 3) * 2 ^ k)
@@ -187,7 +195,7 @@ theorem _root_.MeasureTheory.LocallyIntegrable.integrableOn_shiftedDyadicCube [F
   exact hf.integrableOn_isCompact (isBounded_shiftedDyadicCube a k m).isCompact_closure
     |>.mono_set subset_closure
 
-/-- A shifted dyadic cube of level `k` has volume `(2ᵏ)ⁿ`. -/
+/-- A shifted dyadic cube of level {lean}`k` has volume $`(2^k)^n`. -/
 theorem volume_shiftedDyadicCube [Fintype ι] (a : ι → Fin 3) (k : ℤ) (m : ι → ℤ) :
     volume (shiftedDyadicCube a k m) = ENNReal.ofReal ((2 ^ k) ^ Fintype.card ι) := by
   have h : ∀ i, (m i + 1 + (-1) ^ k * (a i : ℕ) / 3 : ℝ) * 2 ^ k -
@@ -226,7 +234,7 @@ theorem shiftedDyadicCube_ae_eq_ball [Fintype ι] (μ : Measure (ι → ℝ)) [�
       (by positivity : (0 : ℝ) < 2 ^ k / 2).ne')).antisymm
     (ball_subset_shiftedDyadicCube a k m).eventuallySubset
 
-/-- Shifted dyadic cubes are nonempty: the cube `Qᵃ(k, m)` contains its corner. -/
+/-- Shifted dyadic cubes are nonempty: the cube $`Q^a(k, m)` contains its corner. -/
 theorem shiftedDyadicCube_nonempty (a : ι → Fin 3) (k : ℤ) (m : ι → ℤ) :
     (shiftedDyadicCube a k m).Nonempty := by
   refine ⟨fun i => ((m i : ℝ) + (-1) ^ k * (a i : ℕ) / 3) * 2 ^ k, ?_⟩
@@ -246,8 +254,8 @@ theorem disjoint_shiftedDyadicCube :
 
 /-! ### Nesting of the levels -/
 
-/-- The shifted dyadic index of level `k + 1` is obtained from the one of level `k` by adding
-`(-1)ᵏ aᵢ`, halving and rounding down: the parent of a shifted dyadic cube. -/
+/-- The shifted dyadic index of level $`k + 1` is obtained from the one of level {lean}`k` by adding
+$`(-1)^k a_i`, halving and rounding down: the parent of a shifted dyadic cube. -/
 theorem shiftedDyadicIndex_add_one (a : ι → Fin 3) (k : ℤ) (x : ι → ℝ) :
     shiftedDyadicIndex a (k + 1) x =
       fun i => (shiftedDyadicIndex a k x i + k.negOnePow * (a i : ℕ)) / 2 := by
@@ -261,8 +269,8 @@ theorem shiftedDyadicIndex_add_one (a : ι → Fin 3) (k : ℤ) (x : ι → ℝ)
   rw [shiftedDyadicIndex_apply, shiftedDyadicIndex_apply, h, Int.floor_div_natCast,
     Int.floor_add_intCast, Nat.cast_ofNat]
 
-/-- Points in the same shifted dyadic cube of level `j` are in the same shifted dyadic cube of
-every level `k ≥ j` of the same grid. -/
+/-- Points in the same shifted dyadic cube of level {lean}`j` are in the same shifted dyadic cube of
+every level $`k \ge j` of the same grid. -/
 theorem shiftedDyadicIndex_eq_of_le (hjk : j ≤ k)
     (h : shiftedDyadicIndex a j x = shiftedDyadicIndex a j y) :
     shiftedDyadicIndex a k x = shiftedDyadicIndex a k y := by
@@ -270,8 +278,8 @@ theorem shiftedDyadicIndex_eq_of_le (hjk : j ≤ k)
   | base => exact h
   | succ k _ ih => rw [shiftedDyadicIndex_add_one, shiftedDyadicIndex_add_one, ih]
 
-/-- A shifted dyadic cube of level `j` is contained in the cube of the same grid of each level
-`k ≥ j` that meets it. -/
+/-- A shifted dyadic cube of level {lean}`j` is contained in the cube of the same grid of each level
+$`k \ge j` that meets it. -/
 theorem shiftedDyadicCube_subset_shiftedDyadicCube (hjk : j ≤ k)
     (hx : x ∈ shiftedDyadicCube a j m) :
     shiftedDyadicCube a j m ⊆ shiftedDyadicCube a k (shiftedDyadicIndex a k x) :=
@@ -289,7 +297,7 @@ theorem shiftedDyadicCube_subset_or_disjoint (hjk : j ≤ k) (m m' : ι → ℤ)
 
 /-! ### The σ-algebras of the levels -/
 
-/-- The σ-algebra generated by the shifted dyadic index of level `k` decreases as `k` grows: every
+/-- The σ-algebra generated by the shifted dyadic index of level $`k` decreases as $`k` grows: every
 cube of a coarser level is a union of cubes of a finer level. -/
 theorem antitone_comap_shiftedDyadicIndex (a : ι → Fin 3) :
     Antitone fun k => MeasurableSpace.comap (shiftedDyadicIndex a k) ⊤ := by
@@ -317,8 +325,8 @@ theorem comap_shiftedDyadicIndex_le (a : ι → Fin 3) (k : ℤ) :
   (@measurable_to_countable' (ι → ℤ) _ ⊤ _ _ _ fun m => by
     simpa using measurableSet_shiftedDyadicCube a k m).comap_le
 
-/-- The σ-algebra generated by the shifted dyadic index of level `k` is the σ-algebra generated by
-the cubes of level `k`. -/
+/-- The σ-algebra generated by the shifted dyadic index of level {lean}`k` is the σ-algebra
+generated by the cubes of level {lean}`k`. -/
 theorem comap_shiftedDyadicIndex_eq_generateFrom (a : ι → Fin 3) (k : ℤ) :
     MeasurableSpace.comap (shiftedDyadicIndex a k) ⊤ =
       MeasurableSpace.generateFrom (range (shiftedDyadicCube a k)) := by
@@ -331,10 +339,10 @@ theorem comap_shiftedDyadicIndex_eq_generateFrom (a : ι → Fin 3) (k : ℤ) :
     exact MeasurableSpace.measurableSet_comap.2
       ⟨{m}, trivial, preimage_shiftedDyadicIndex_singleton ..⟩
 
-/-- **The levels of a shifted dyadic grid generate the Borel σ-algebra.** The shifted dyadic
-indices of all levels separate points, since two points in the same cube of level `k` are within
-`2ᵏ` of each other, so they generate the σ-algebra of the standard Borel space `ι → ℝ`
-(`TauCeti.measurableSpace_eq_iSup_comap_of_separatesPoints`). -/
+/-- *The levels of a shifted dyadic grid generate the Borel σ-algebra.* The shifted dyadic indices
+of all levels separate points, since two points in the same cube of level $`k` are within $`2^k` of
+each other, so they generate the σ-algebra of the standard Borel space $`\iota \to \mathbb{R}`
+({name}`TauCeti.measurableSpace_eq_iSup_comap_of_separatesPoints`). -/
 theorem iSup_comap_shiftedDyadicIndex (a : ι → Fin 3) :
     ⨆ k, MeasurableSpace.comap (shiftedDyadicIndex a k) ⊤ =
       (inferInstance : MeasurableSpace (ι → ℝ)) := by
@@ -355,7 +363,8 @@ theorem iSup_comap_shiftedDyadicIndex (a : ι → Fin 3) :
   linarith
 
 /-- In finite dimension, the cubes of a shifted dyadic grid generate the Borel σ-algebra of
-`ι → ℝ`. The zero shift gives the standard dyadic cubes (`TauCeti.shiftedDyadicCube_zero`). -/
+$`\iota \to \mathbb{R}`. The zero shift gives the standard dyadic cubes
+({name}`TauCeti.shiftedDyadicCube_zero`). -/
 theorem generateFrom_shiftedDyadicCube (a : ι → Fin 3) :
     MeasurableSpace.generateFrom {s : Set (ι → ℝ) | ∃ k m, shiftedDyadicCube a k m = s} =
       MeasurableSpace.pi := by
@@ -382,8 +391,9 @@ theorem Icc_subset_shiftedDyadicCube (h : shiftedDyadicIndex a k x = shiftedDyad
     Icc x y ⊆ shiftedDyadicCube a k (shiftedDyadicIndex a k x) := fun _ hz =>
   le_antisymm (h ▸ monotone_shiftedDyadicIndex a k hz.2) (monotone_shiftedDyadicIndex a k hz.1)
 
-/-- The one-dimensional one-third trick: if `U ≤ V ≤ U + 2/3`, one of the three shifts
-`ε b / 3`, `b ∈ {0, 1, 2}`, puts no integer translate in `(U, V]`, for either sign `ε`. -/
+/-- The one-dimensional one-third trick: if $`U \le V \le U + 2/3`, one of the three shifts
+$`\varepsilon b / 3`, $`b \in \{0, 1, 2\}`, puts no integer translate in $`(U, V]`, for either sign
+{lean}`ε`. -/
 private theorem exists_floor_sub_eq_floor_sub {U V : ℝ} (hUV : U ≤ V) (hV : V ≤ U + 2 / 3)
     {ε : ℤ} (hε : ε * ε = 1) :
     ∃ b : Fin 3, ⌊U - ε * (b : ℕ) / 3⌋ = ⌊V - ε * (b : ℕ) / 3⌋ := by
@@ -408,8 +418,8 @@ private theorem exists_floor_sub_eq_floor_sub {U V : ℝ} (hUV : U ≤ V) (hV : 
     constructor <;> linarith
   exact (key U le_rfl (by linarith)).trans (key V hUV hV).symm
 
-/-- **The one-third trick.** A box whose sides are all at most `2 · 2ᵏ / 3` lies in a cube of
-level `k` of one of the `3ⁿ` shifted dyadic grids. -/
+/-- *The one-third trick.* A box whose sides are all at most $`2 \cdot 2^k / 3` lies in a cube of
+level {lean}`k` of one of the $`3^n` shifted dyadic grids. -/
 theorem exists_Icc_subset_shiftedDyadicCube (k : ℤ) (h : ∀ i, y i - x i ≤ 2 / 3 * 2 ^ k) :
     ∃ (a : ι → Fin 3) (m : ι → ℤ), Icc x y ⊆ shiftedDyadicCube a k m := by
   by_cases hxy : x ≤ y
@@ -426,8 +436,8 @@ theorem exists_Icc_subset_shiftedDyadicCube (k : ℤ) (h : ∀ i, y i - x i ≤ 
     simpa only [shiftedDyadicIndex_apply, hε] using ha i
   · exact ⟨0, 0, fun z hz => absurd (hz.1.trans hz.2) hxy⟩
 
-/-- **The one-third trick at a fixed scale.** A box whose sides are at most `r > 0` lies in a
-shifted dyadic cube whose side `2ᵏ` satisfies `3r / 2 < 2ᵏ ≤ 3r`. -/
+/-- *The one-third trick at a fixed scale.* A box whose sides are at most $`r > 0` lies in a
+shifted dyadic cube whose side $`2^k` satisfies $`3r / 2 < 2^k \le 3r`. -/
 theorem exists_Icc_subset_shiftedDyadicCube_of_le {r : ℝ} (hr : 0 < r) (h : ∀ i, y i - x i ≤ r) :
     ∃ (k : ℤ) (a : ι → Fin 3) (m : ι → ℤ), 3 * r / 2 < 2 ^ k ∧ (2 : ℝ) ^ k ≤ 3 * r ∧
       Icc x y ⊆ shiftedDyadicCube a k m := by
@@ -437,8 +447,8 @@ theorem exists_Icc_subset_shiftedDyadicCube_of_le {r : ℝ} (hr : 0 < r) (h : �
     fun i => by linarith [h i]
   exact ⟨k, a, m, by linarith, hk, hsub⟩
 
-/-- A closed sup-norm ball of radius `ρ > 0` lies in a shifted dyadic cube whose side `2ᵏ`
-satisfies `3ρ < 2ᵏ ≤ 6ρ`. -/
+/-- A closed sup-norm ball of radius $`\rho > 0` lies in a shifted dyadic cube whose side $`2^k`
+satisfies $`3\rho < 2^k \le 6\rho`. -/
 theorem exists_closedBall_subset_shiftedDyadicCube [Fintype ι] (c : ι → ℝ) {ρ : ℝ}
     (hρ : 0 < ρ) :
     ∃ (k : ℤ) (a : ι → Fin 3) (m : ι → ℤ), 3 * ρ < 2 ^ k ∧ (2 : ℝ) ^ k ≤ 6 * ρ ∧

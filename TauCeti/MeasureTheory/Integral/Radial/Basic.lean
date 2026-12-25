@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Moments
 public import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.Analysis.Normed.MulAction
 
+set_option doc.verso true
+
 /-!
 # Quadratic forms against radial weights
 
@@ -19,7 +21,7 @@ No symmetry or sign condition on the form is needed.
 This is useful for integrating quadratic Taylor terms against radial test functions.
 
 The spherical calculation uses the mixed second moments of the uniform sphere law, and the
-ball calculation uses `TauCeti.setIntegral_ball_zero_eq_integral_Ioo`.
+ball calculation uses {name}`TauCeti.setIntegral_ball_zero_eq_integral_Ioo`.
 -/
 
 public section

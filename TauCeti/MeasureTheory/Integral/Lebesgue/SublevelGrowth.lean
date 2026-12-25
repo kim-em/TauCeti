@@ -8,50 +8,55 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers of a function whose sublevel sets grow polynomially
 
-Let `u` be a real function with `u ≥ 1` almost everywhere on a measure space. Suppose its
+Let $`u` be a real function with $`u \ge 1` almost everywhere on a measure space. Suppose its
 sublevel sets grow at most polynomially:
 
-`ν {u ≤ R} ≤ R ^ ε * C` for every `R ≥ 1`.
+$`\nu\{u \le R\} \le R^{\varepsilon} \cdot C` for every $`R \ge 1`.
 
-Then for every exponent `A > ε`, `A > 0`, the negative power `u ^ (-A)` has lower integral at most
-`A / (A - ε) * C`. If `u` is almost everywhere measurable and `C` is finite, this power is
-integrable. The growth exponent `ε` controls the measure at infinity, and the bound `u ≥ 1`
-controls the behaviour near `u = 0`.
+Then for every exponent $`A > \varepsilon`, $`A > 0`, the negative power $`u^{-A}` has lower
+integral at most $`A / (A - \varepsilon) \cdot C`. If $`u` is almost everywhere measurable and $`C`
+is finite, this power is integrable. The growth exponent $`\varepsilon` controls the measure at
+infinity, and the bound $`u \ge 1` controls the behaviour near $`u = 0`.
 
 A measurable minorant attaining the lower integral gives the one-sided layer-cake bound. For
-`u⁻¹ ≤ 1`, the superlevel set `{t < u⁻¹}` lies in
-`{u ≤ t⁻¹}` for `0 < t < 1` and is null for `t ≥ 1`, so
+$`u^{-1} \le 1`, the superlevel set $`\{t < u^{-1}\}` lies in
+$`\{u \le t^{-1}\}` for $`0 < t < 1` and is null for $`t \ge 1`, so
 
-`∫⁻ u ^ (-A) ≤ A ∫_0^∞ ν {t < u⁻¹} t ^ (A - 1) dt ≤ A C ∫_0^1 t ^ (A - 1 - ε) dt = A C / (A - ε)`.
+$`\int^{-} u^{-A} \le A \int_0^\infty \nu\{t < u^{-1}\}\, t^{A - 1}\,dt \le A C \int_0^1 t^{A - 1 - \varepsilon}\,dt = A C / (A - \varepsilon)`.
 
-Typical sublevel sets are the norm balls `{g | ‖g‖ ≤ R}` of a group of matrices under a Haar
-measure, whose polynomial growth makes negative powers of the norm integrable.
+Typical sublevel sets are the norm balls $`\{g \mid \|g\| \le R\}` of a group of matrices under a
+Haar measure, whose polynomial growth makes negative powers of the norm integrable.
 
 ## Main results
 
-* `TauCeti.lintegral_ofReal_rpow_neg_le_of_measure_le_rpow`: the bound
-  `∫⁻ u ^ (-A) ≤ A / (A - ε) * C`.
-* `TauCeti.integrable_rpow_neg_of_measure_le_rpow`: integrability of `u ^ (-A)` for finite `C`.
+* {forward}`TauCeti.lintegral_ofReal_rpow_neg_le_of_measure_le_rpow`: the bound
+  $`\int^{-} u^{-A} \le A / (A - \varepsilon) \cdot C`.
+* {forward}`TauCeti.integrable_rpow_neg_of_measure_le_rpow`: integrability of $`u^{-A}` for finite
+  $`C`.
 
 ## Provenance
 
-`TauCeti.lintegral_ofReal_rpow_neg_le_of_measure_le_rpow` and
-`TauCeti.integrable_rpow_neg_of_measure_le_rpow` are adapted from
-`New.lintegral_rpow_neg_le_of_measure_sublevel_le` and
-`New.integrable_rpow_neg_of_measure_sublevel_le` (file
-`src/Lib/General/Measure/IntegralOperators.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The source
-assumes `u ≥ 1` everywhere and a growth bound of the form `(K R ^ e) ^ d V` with natural exponents
-and an auxiliary constant `c ≥ A / (A - e d)`; here `u ≥ 1` almost everywhere, the growth
-exponent `ε` is real, and the constant is the exact value `A / (A - ε)` of the layer-cake integral.
+{forward}`TauCeti.lintegral_ofReal_rpow_neg_le_of_measure_le_rpow` and
+{forward}`TauCeti.integrable_rpow_neg_of_measure_le_rpow` are adapted from the source's lemma
+bounding the lower integral of negative powers under a sublevel measure bound and the source's
+corresponding integrability lemma (file
+[src/Lib/General/Measure/IntegralOperators.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Measure/IntegralOperators.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
+source assumes $`u \ge 1` everywhere and a growth bound of the form $`(K R^e)^d V` with natural
+exponents and an auxiliary constant $`c \ge A / (A - e d)`; here $`u \ge 1` almost everywhere, the
+growth exponent $`\varepsilon` is real, and the constant is the exact value $`A / (A - \varepsilon)`
+of the layer-cake integral.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd edition, AMS (2001), Theorem 1.13 (the layer-cake
+* E. H. Lieb and M. Loss, _Analysis_, 2nd edition, AMS (2001), Theorem 1.13 (the layer-cake
   representation).
 -/
 
@@ -64,9 +69,9 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {ν : Measure α} {u : α → ℝ} {ε A : ℝ} {C : ℝ≥0∞}
 
-/-- **Negative powers under polynomial sublevel growth.** If `u ≥ 1` almost everywhere and
-`ν {u ≤ R} ≤ R ^ ε * C` for every `R ≥ 1`, then for `0 < A` and `ε < A`,
-`∫⁻ u ^ (-A) ∂ν ≤ A / (A - ε) * C`. -/
+/-- *Negative powers under polynomial sublevel growth.* If $`u \ge 1` almost everywhere and
+$`\nu\{u \le R\} \le R^{\varepsilon} \cdot C` for every $`R \ge 1`, then for $`0 < A` and
+$`\varepsilon < A`, $`\int^{-} u^{-A}\,d\nu \le A / (A - \varepsilon) \cdot C`. -/
 theorem lintegral_ofReal_rpow_neg_le_of_measure_le_rpow
     (hu₁ : ∀ᵐ x ∂ν, 1 ≤ u x) (hA : 0 < A) (hεA : ε < A)
     (h : ∀ R, 1 ≤ R → ν {x | u x ≤ R} ≤ ENNReal.ofReal (R ^ ε) * C) :
@@ -113,9 +118,10 @@ theorem lintegral_ofReal_rpow_neg_le_of_measure_le_rpow
         simp only [Real.one_rpow]
         congr 1; ring
 
-/-- **Integrability of negative powers under polynomial sublevel growth.** Suppose `u` is almost
-everywhere measurable, `u ≥ 1` almost everywhere, and `ν {u ≤ R} ≤ R ^ ε * C` for every `R ≥ 1`.
-If `C` is finite, then `u ^ (-A)` is integrable for `0 < A` and `ε < A`. -/
+/-- *Integrability of negative powers under polynomial sublevel growth.* Suppose {lean}`u` is almost
+everywhere measurable, $`u \ge 1` almost everywhere, and
+$`\nu\{u \le R\} \le R^{\varepsilon} \cdot C` for every $`R \ge 1`. If {lean}`C` is finite, then
+$`u^{-A}` is integrable for $`0 < A` and $`\varepsilon < A`. -/
 theorem integrable_rpow_neg_of_measure_le_rpow (hu : AEMeasurable u ν)
     (hu₁ : ∀ᵐ x ∂ν, 1 ≤ u x) (hA : 0 < A) (hεA : ε < A) (hC : C ≠ ∞)
     (h : ∀ R, 1 ≤ R → ν {x | u x ≤ R} ≤ ENNReal.ofReal (R ^ ε) * C) :

@@ -8,48 +8,54 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Means of `log⁺` and of the log-Lipschitz modulus
+# Means of $`\log^+` and of the log-Lipschitz modulus
 
-For a nonnegative integrable function `H` and a probability measure `μ`,
-`∫ log⁺ H dμ ≤ log⁺ (∫ H dμ) + exp (-1)`.
+For a nonnegative integrable function $`H` and a probability measure $`\mu`,
+$`\int \log^+ H \, d\mu \le \log^+ \left(\int H \, d\mu\right) + \exp(-1)`.
 
-Jensen's inequality does not apply directly since `log⁺` is not concave; the additive constant
-`exp (-1)` is the price of the region where `H < 1`, and it is sharp: if `H` equals `1 / p` on a
-set of measure `p` and vanishes elsewhere, the left side is `p * log (1 / p)`, which equals
-`exp (-1)` at `p = exp (-1)`, while the right side is `exp (-1)` for every `p`.
+Jensen's inequality does not apply directly since $`\log^+` is not concave; the additive constant
+$`\exp (-1)` is the price of the region where $`H < 1`, and it is sharp: if $`H` equals $`1 / p` on
+a set of measure $`p` and vanishes elsewhere, the left side is $`p \cdot \log (1 / p)`, which equals
+$`\exp (-1)` at $`p = \exp (-1)`, while the right side is $`\exp (-1)` for every $`p`.
 
-The circle-average form `CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add` is the
-entropy estimate used to bound the proximity function `m(r, f) = circleAverage (log⁺ ‖f‖) 0 r`
-of a logarithmic derivative by the logarithm of its circle mean.
+The circle-average form {forward}`CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add`
+is the entropy estimate used to bound the proximity function
+$`m(r, f) = \operatorname{circleAverage}(\log^+ \|f\|, 0, r)` of a logarithmic derivative by the
+logarithm of its circle mean.
 
-The log-Lipschitz modulus `ℓ(r) = r (1 + log⁺ r⁻¹)` is not concave either. Integrating the affine
-bound `ℓ(r) ≤ (1 - log ε) (r + ε)` (`Real.mul_one_add_posLog_inv_le`) against a weight `|w|` and
-choosing `ε = min D 1` for the mean `D` of `r` gives the substitute `(A + 1) ℓ(D)` for Jensen's
-bound, where `A ≥ ∫ |w|`. This is the form needed in Osgood-type uniqueness arguments for
-averaged distances.
+The log-Lipschitz modulus $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})` is not concave either.
+Integrating the affine bound $`\mathcal{l}(r) \le (1 - \log \varepsilon) (r + \varepsilon)`
+({name}`Real.mul_one_add_posLog_inv_le`) against a weight $`|w|` and choosing
+$`\varepsilon = \min D 1` for the mean $`D` of $`r` gives the substitute $`(A + 1) \mathcal{l}(D)`
+for Jensen's bound, where $`A \ge \int |w|`. This is the form needed in Osgood-type uniqueness
+arguments for averaged distances.
 
 ## Main results
 
-* `MeasureTheory.Integrable.integral_posLog_le_posLog_integral_add`: the estimate for
+* {forward}`MeasureTheory.Integrable.integral_posLog_le_posLog_integral_add`: the estimate for
   probability measures.
-* `CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add`: the estimate for circle
-  averages.
-* `MeasureTheory.Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le`: the mean of
-  the log-Lipschitz modulus `ℓ(r) = r (1 + log⁺ r⁻¹)` of a nonnegative function `δ` against a
-  weight `|w|` is at most `(A + 1) ℓ(D)`, where `D` is the mean of `δ` and `A ≥ ∫ |w|`.
+* {forward}`CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add`: the estimate for
+  circle averages.
+* {forward}`MeasureTheory.Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le`: the mean
+  of the log-Lipschitz modulus $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})` of a nonnegative function
+  $`\delta` against a weight $`|w|` is at most $`(A + 1) \mathcal{l}(D)`, where $`D` is the mean of
+  $`\delta` and $`A \ge \int |w|`.
 
 ## Implementation notes
 
 The estimate follows by integrating the pointwise bound
-`log⁺ x ≤ log⁺ M + exp (-1) * (x / max 1 M)` with `M = ∫ H dμ`, a consequence of
-`log⁺ (s * y) ≤ log⁺ s + log⁺ y` and of `Real.posLog_le_exp_neg_one_mul`.
+$`\log^+ x \le \log^+ M + \exp(-1) \cdot (x / \max(1, M))` with $`M = \int H \, d\mu`, a consequence
+of $`\log^+ (s \cdot y) \le \log^+ s + \log^+ y` and of {name}`Real.posLog_le_exp_neg_one_mul`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
-  J. Amer. Math. Soc. **38** (2025), 627–702, proof of Lemma 6.1.7.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
+  J. Amer. Math. Soc. *38* (2025), 627–702, proof of Lemma 6.1.7.
 -/
 
 public section
@@ -60,8 +66,8 @@ namespace MeasureTheory
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α}
 
-/-- For a nonnegative integrable function `H` and a probability measure `μ`, the mean of
-`log⁺ H` is at most `log⁺` of the mean of `H`, plus `exp (-1)`. -/
+/-- For a nonnegative integrable function {lean}`H` and a probability measure {lean}`μ`, the mean of
+$`\log^+ H` is at most $`\log^+` of the mean of {lean}`H`, plus {lean}`exp (-1)`. -/
 theorem Integrable.integral_posLog_le_posLog_integral_add [IsProbabilityMeasure μ] {H : α → ℝ}
     (hH : Integrable H μ) (h0 : 0 ≤ᵐ[μ] H) :
     ∫ x, log⁺ (H x) ∂μ ≤ log⁺ (∫ x, H x ∂μ) + exp (-1) := by
@@ -92,10 +98,11 @@ theorem Integrable.integral_posLog_le_posLog_integral_add [IsProbabilityMeasure 
         exact mul_le_of_le_one_right (exp_pos _).le
           ((div_le_one hs).2 (le_max_right 1 M))
 
-/-- The affine bound `ℓ(r) ≤ (1 - log ε) (r + ε)` of the log-Lipschitz modulus
-`ℓ(r) = r (1 + log⁺ r⁻¹)`, integrated against the weight `|w|`: if the mean of `δ ≥ 0` against
-`|w|` is `D` and `A ≥ ∫ |w|`, then the mean of `ℓ ∘ δ` against `|w|` is at most
-`(1 - log ε) (D + A ε)` for every `ε ∈ (0, 1]`. -/
+/-- The affine bound $`\mathcal{l}(r) \le (1 - \log \varepsilon) (r + \varepsilon)` of the
+log-Lipschitz modulus $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`, integrated against the weight
+$`|w|`: if the mean of $`\delta \ge 0` against $`|w|` is {lean}`D` and $`A \ge \int |w|`, then the
+mean of $`\mathcal{l} \circ \delta` against $`|w|` is at most
+$`(1 - \log \varepsilon) (D + A \varepsilon)` for every $`\varepsilon \in (0, 1]`. -/
 theorem Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le_mul_add {w δ : α → ℝ}
     {A D ε : ℝ} (hw : Integrable w μ) (hA : ∫ x, ‖w x‖ ∂μ ≤ A) (hδ₀ : ∀ x, 0 ≤ δ x) (hD₀ : 0 ≤ D)
     (hD : ∫⁻ x, ‖w x‖ₑ * ENNReal.ofReal (δ x) ∂μ = ENNReal.ofReal D) (hε : 0 < ε) (hε₁ : ε ≤ 1) :
@@ -129,10 +136,11 @@ theorem Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le_mul_add 
         rw [← ENNReal.ofReal_mul hε.le, ← ENNReal.ofReal_add hD₀ (by positivity),
           ← ENNReal.ofReal_mul hl, mul_comm ε A]
 
-/-- **A substitute for Jensen's inequality for the log-Lipschitz modulus.** If the mean of
-`δ ≥ 0` against the weight `|w|` is `D`, then the mean of `ℓ ∘ δ` against `|w|`, with
-`ℓ(r) = r (1 + log⁺ r⁻¹)`, is at most `(A + 1) ℓ(D)`, where `A ≥ ∫ |w|`. The modulus `ℓ` is not
-concave, so Jensen's inequality does not apply directly. -/
+/-- *A substitute for Jensen's inequality for the log-Lipschitz modulus.* If the mean of
+$`\delta \ge 0` against the weight $`|w|` is {lean}`D`, then the mean of $`\mathcal{l} \circ \delta`
+against $`|w|`, with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`, is at most
+$`(A + 1) \mathcal{l}(D)`, where $`A \ge \int |w|`. The modulus $`\mathcal{l}` is not concave, so
+Jensen's inequality does not apply directly. -/
 theorem Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le {w δ : α → ℝ} {A D : ℝ}
     (hw : Integrable w μ) (hA : ∫ x, ‖w x‖ ∂μ ≤ A) (hδ : AEMeasurable δ μ) (hδ₀ : ∀ x, 0 ≤ δ x)
     (hD₀ : 0 ≤ D) (hD : ∫⁻ x, ‖w x‖ₑ * ENNReal.ofReal (δ x) ∂μ = ENNReal.ofReal D) :
@@ -165,8 +173,8 @@ theorem Integrable.lintegral_enorm_mul_ofReal_mul_one_add_posLog_inv_le {w δ : 
 
 end MeasureTheory
 
-/-- For a circle-integrable function `H` that is nonnegative on the circle, the circle average of
-`log⁺ H` is at most `log⁺` of the circle average of `H`, plus `exp (-1)`. -/
+/-- For a circle-integrable function {lean}`H` that is nonnegative on the circle, the circle average
+of $`\log^+ H` is at most $`\log^+` of the circle average of {lean}`H`, plus {lean}`exp (-1)`. -/
 theorem CircleIntegrable.circleAverage_posLog_le_posLog_circleAverage_add
     {H : ℂ → ℝ} {c : ℂ} {R : ℝ} (hH : CircleIntegrable H c R) (h0 : ∀ z ∈ sphere c |R|, 0 ≤ H z) :
     circleAverage (fun z ↦ log⁺ (H z)) c R ≤ log⁺ (circleAverage H c R) + exp (-1) := by

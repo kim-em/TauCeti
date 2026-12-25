@@ -8,17 +8,20 @@ module
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A tail bound for the modulus of continuity of a characteristic function
 
-`MeasureTheory.Measure.norm_charFun_sub_charFun_le` bounds the difference at two frequencies
-by their distance and the mass outside a ball. It is used both for locally uniform convergence
-under weak convergence and for concentration of arrays of laws.
+{forward}`MeasureTheory.Measure.norm_charFun_sub_charFun_le` bounds the difference at two
+frequencies by their distance and the mass outside a ball. It is used both for locally uniform
+convergence under weak convergence and for concentration of arrays of laws.
 
 ## References
 
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975, Theorem I.9, p. 15.
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975, Theorem I.9, p. 15.
 -/
 
 public section
@@ -29,11 +32,11 @@ open scoped Topology RealInnerProductSpace
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- **Modulus of continuity of a characteristic function.** For a measure `μ`, a radius
-`R ≥ 0` and frequencies `s`, `t`,
-`‖charFun μ s - charFun μ t‖ ≤ R * ‖s - t‖ * μ.real univ + 2 * μ.real {x | R < ‖x‖}`: on the
-ball of radius `R` the integrands differ by at most `R * ‖s - t‖`, and outside it by at most `2`.
-For a measure that is not finite both characteristic functions are `0`. -/
+/-- *Modulus of continuity of a characteristic function.* For a measure {lean}`μ`, a radius
+$`R \ge 0` and frequencies {lean}`s`, {lean}`t`,
+{lean}`‖charFun μ s - charFun μ t‖ ≤ R * ‖s - t‖ * μ.real univ + 2 * μ.real {x | R < ‖x‖}`: on the
+ball of radius {lean}`R` the integrands differ by at most $`R \cdot \|s - t\|`, and outside it by at
+most $`2`. For a measure that is not finite both characteristic functions are $`0`. -/
 theorem MeasureTheory.Measure.norm_charFun_sub_charFun_le (μ : Measure E) {R : ℝ}
     (hR : 0 ≤ R) (s t : E) :
     ‖charFun μ s - charFun μ t‖ ≤

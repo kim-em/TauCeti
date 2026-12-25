@@ -20,68 +20,79 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over closed rectangles in the plane
 
-Over a closed rectangle `[a₁, b₁] × [a₂, b₂]` in `ℝ × ℝ`, the fundamental theorem of calculus in one
-coordinate computes the integral of a partial derivative from the values on two opposite sides;
-in particular, a partial derivative of a function which takes the same values on the two
-opposite sides of the rectangle integrates to zero. Together with the vanishing of a continuous
-nonnegative function with zero integral, this is how energy identities on a fundamental domain of
-a doubly (twisted) periodic map are used.
+Over a closed rectangle $`[a_1, b_1] \times [a_2, b_2]` in $`\mathbb{R} \times \mathbb{R}`, the
+fundamental theorem of calculus in one coordinate computes the integral of a partial derivative from
+the values on two opposite sides; in particular, a partial derivative of a function which takes the
+same values on the two opposite sides of the rectangle integrates to zero. Together with the
+vanishing of a continuous nonnegative function with zero integral, this is how energy identities on
+a fundamental domain of a doubly (twisted) periodic map are used.
 
 ## Main declarations
 
-* `TauCeti.setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_fst`,
-  `TauCeti.setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_snd`: the integral of a partial
-  derivative is the integral of the difference of the values on the two opposite sides.
-* `TauCeti.setIntegral_rect_eq_zero_of_hasDerivAt_fst`,
-  `TauCeti.setIntegral_rect_eq_zero_of_hasDerivAt_snd`: a partial derivative of a function with
-  equal values on the two opposite sides integrates to zero over the rectangle.
-* `TauCeti.eqOn_zero_of_setIntegral_rect_eq_zero`: a function continuous and nonnegative on a
-  nondegenerate rectangle, with zero integral over it, vanishes on it.
-* `Continuous.integrableOn_Icc_prod_Icc`: a continuous function is integrable over every closed
+* {forward}`TauCeti.setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_fst`,
+  {forward}`TauCeti.setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_snd`: the integral of a
+  partial derivative is the integral of the difference of the values on the two opposite sides.
+* {forward}`TauCeti.setIntegral_rect_eq_zero_of_hasDerivAt_fst`,
+  {forward}`TauCeti.setIntegral_rect_eq_zero_of_hasDerivAt_snd`: a partial derivative of a function
+  with equal values on the two opposite sides integrates to zero over the rectangle.
+* {forward}`TauCeti.eqOn_zero_of_setIntegral_rect_eq_zero`: a function continuous and nonnegative on
+  a nondegenerate rectangle, with zero integral over it, vanishes on it.
+* {forward}`Continuous.integrableOn_Icc_prod_Icc`: a continuous function is integrable over every
+  closed rectangle.
+* {forward}`TauCeti.setIntegral_Icc_prod_comp_fst`: a function of the first coordinate integrates
+  over $`[a_1, b_1] \times [a_2, b_2]` to $`b_2 - a_2` times its integral over $`[a_1, b_1]`.
+* {forward}`TauCeti.setIntegral_Icc_prod_eq_of_forall_fst_notMem_eq_zero`: a function vanishing
+  outside the strip $`[a_1, b_1] \times I` has the same integral over every wider strip
+  $`[c, d] \times I`.
+* {forward}`TauCeti.setIntegral_Icc_add_prod_eq`: the integral over a translated strip
+  $`[c + L, d + L] \times I` is the integral of the translate $`z \mapsto f (z + (L, 0))` over
+  $`[c, d] \times I`.
+* {forward}`TauCeti.preimage_prodMap_neg_id_Icc`: the reflection $`(s, t) \mapsto (-s, t)` of a
   rectangle.
-* `TauCeti.setIntegral_Icc_prod_comp_fst`: a function of the first coordinate integrates over
-  `[a₁, b₁] × [a₂, b₂]` to `b₂ - a₂` times its integral over `[a₁, b₁]`.
-* `TauCeti.setIntegral_Icc_prod_eq_of_forall_fst_notMem_eq_zero`: a function vanishing outside
-  the strip `[a₁, b₁] × I` has the same integral over every wider strip `[c, d] × I`.
-* `TauCeti.setIntegral_Icc_add_prod_eq`: the integral over a translated strip
-  `[c + L, d + L] × I` is the integral of the translate `z ↦ f (z + (L, 0))` over `[c, d] × I`.
-* `TauCeti.preimage_prodMap_neg_id_Icc`: the reflection `(s, t) ↦ (-s, t)` of a rectangle.
-* `TauCeti.setIntegral_preimage_prodMap_neg_id`: the reflection `(s, t) ↦ (-s, t)` preserves
-  integrals over arbitrary sets.
-* `TauCeti.setIntegral_Icc_neg_prod_eq`: the integral over a reflected strip `[-d, -c] × I` is
-  the integral of the reflection `z ↦ f (-z.1, z.2)` over `[c, d] × I`.
-* `TauCeti.setIntegral_Icc_mul_prod_Icc_mul_eq`: the integral over a dilated rectangle
-  `[p a₁, p b₁] × [q a₂, q b₂]` is `p q` times the integral of the dilation
-  `z ↦ f (p z₁, q z₂)` over `[a₁, b₁] × [a₂, b₂]`.
-* `TauCeti.setIntegral_Icc_prod_le_of_comp_add_le`: comparison of the integrals of `f` and `M` over
-  a translated strip `[c + L, d + L] × I` and the original one, when `f (z + (L, 0)) ≤ M z`.
-* `TauCeti.integrableOn_setIntegral_slice`,
-  `TauCeti.setIntegral_setIntegral_slice_eq_setIntegral_rect`: Fubini's theorem over the vertical
-  slices `{r} × t` of a product set `s × t`, in particular of a rectangle.
-* `TauCeti.exists_mem_Icc_mul_setIntegral_slice_le_setIntegral_rect`: some vertical segment
+* {forward}`TauCeti.setIntegral_preimage_prodMap_neg_id`: the reflection $`(s, t) \mapsto (-s, t)`
+  preserves integrals over arbitrary sets.
+* {forward}`TauCeti.setIntegral_Icc_neg_prod_eq`: the integral over a reflected strip
+  $`[-d, -c] \times I` is the integral of the reflection $`z \mapsto f(-z_1, z_2)` over
+  $`[c, d] \times I`.
+* {forward}`TauCeti.setIntegral_Icc_mul_prod_Icc_mul_eq`: the integral over a dilated rectangle
+  $`[p a_1, p b_1] \times [q a_2, q b_2]` is $`p q` times the integral of the dilation
+  $`z \mapsto f(p z_1, q z_2)` over $`[a_1, b_1] \times [a_2, b_2]`.
+* {forward}`TauCeti.setIntegral_Icc_prod_le_of_comp_add_le`: comparison of the integrals of $`f` and
+  $`M` over a translated strip $`[c + L, d + L] \times I` and the original one, when
+  $`f (z + (L, 0)) \le M z`.
+* {forward}`TauCeti.integrableOn_setIntegral_slice`,
+  {forward}`TauCeti.setIntegral_setIntegral_slice_eq_setIntegral_rect`: Fubini's theorem over the
+  vertical slices $`\{r\} \times t` of a product set $`s \times t`, in particular of a rectangle.
+* {forward}`TauCeti.exists_mem_Icc_mul_setIntegral_slice_le_setIntegral_rect`: some vertical segment
   carries at most the average integral.
-* `TauCeti.setIntegral_rect_le_mul_of_forall_setIntegral_le`: an inequality between the integrals
-  over the vertical segments `{s} × [a₂, b₂]` integrates to the same inequality over the rectangle.
-* `TauCeti.setIntegral_rect_le_mul_of_forall_setIntegral_le_symm`: the same for the horizontal
-  segments `[a₁, b₁] × {t}`.
-* `TauCeti.neg_mul_setIntegral_le_setIntegral_deriv_mul`: for a monotone `C¹` profile `β` and
-  `-B(t) ≤ f`, the lower bound `-(β(b₁) - β(a₁)) ∫ B ≤ ∫∫ β'(s) f`.
-* `TauCeti.setLIntegral_univ_prod_Icc_add_one_eq`,
-  `TauCeti.setLIntegral_univ_prod_Icc_add_one_eq_of_periodic`,
-  `TauCeti.setLIntegral_univ_prod_Icc_neg_one_two_le`,
-  `TauCeti.eLpNorm_restrict_univ_prod_Icc_neg_one_two_le`: for a function of period one in the
-  second coordinate, integrals over the horizontal strips `ℝ × [c, c + 1]` agree, and those over
-  `ℝ × [-1, 2]` are controlled by those over the fundamental strip `ℝ × [0, 1]`.
-* `TauCeti.eq_zero_of_forall_setIntegral_rect_norm_sq_eq_zero`: a continuous function of period
-  one in the second coordinate whose `L²` norm vanishes on every rectangle `[-R, R] × [0, 1]` is
-  zero.
+* {forward}`TauCeti.setIntegral_rect_le_mul_of_forall_setIntegral_le`: an inequality between the
+  integrals over the vertical segments $`\{s\} \times [a_2, b_2]` integrates to the same inequality
+  over the rectangle.
+* {forward}`TauCeti.setIntegral_rect_le_mul_of_forall_setIntegral_le_symm`: the same for the
+  horizontal segments $`[a_1, b_1] \times \{t\}`.
+* {forward}`TauCeti.neg_mul_setIntegral_le_setIntegral_deriv_mul`: for a monotone $`C^1` profile
+  $`\beta` and $`-B(t) \le f`, the lower bound
+  $`-(\beta(b_1) - \beta(a_1)) \int B \le \iint \beta'(s) f`.
+* {forward}`TauCeti.setLIntegral_univ_prod_Icc_add_one_eq`,
+  {forward}`TauCeti.setLIntegral_univ_prod_Icc_add_one_eq_of_periodic`,
+  {forward}`TauCeti.setLIntegral_univ_prod_Icc_neg_one_two_le`,
+  {forward}`TauCeti.eLpNorm_restrict_univ_prod_Icc_neg_one_two_le`: for a function of period one in
+  the second coordinate, integrals over the horizontal strips $`\mathbb{R} \times [c, c + 1]` agree,
+  and those over $`\mathbb{R} \times [-1, 2]` are controlled by those over the fundamental strip
+  $`\mathbb{R} \times [0, 1]`.
+* {forward}`TauCeti.eq_zero_of_forall_setIntegral_rect_norm_sq_eq_zero`: a continuous function of
+  period one in the second coordinate whose $`L^2` norm vanishes on every rectangle
+  $`[-R, R] \times [0, 1]` is zero.
 
-Translation invariance of Lebesgue measure on `ℝ × ℝ` comes from
-`TauCeti.isAddHaarMeasure_volume_prod`.
+Translation invariance of Lebesgue measure on $`\mathbb{R} \times \mathbb{R}` comes from
+{name}`TauCeti.isAddHaarMeasure_volume_prod`.
 -/
 
 public section
@@ -94,9 +105,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {a₁ b₁ a₂ b₂ : ℝ}
 
-/-- **The fundamental theorem of calculus in the first coordinate.** The integral of a continuous
-partial derivative `φ = ∂₁ Φ` over the rectangle `[a₁, b₁] × [a₂, b₂]` is the integral over
-`[a₂, b₂]` of the difference of the values of `Φ` on the two vertical sides. -/
+/-- *The fundamental theorem of calculus in the first coordinate.* The integral of a continuous
+partial derivative $`\varphi = \partial_1 \Phi` over the rectangle $`[a_1, b_1] \times [a_2, b_2]`
+is the integral over $`[a_2, b_2]` of the difference of the values of {lean}`Φ` on the two vertical
+sides. -/
 theorem setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_fst {Φ φ : ℝ × ℝ → E}
     (hφ : Continuous φ) (hΦ : ∀ s t, HasDerivAt (fun s ↦ Φ (s, t)) (φ (s, t)) s)
     (hab : a₁ ≤ b₁) :
@@ -115,7 +127,8 @@ theorem setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_fst {Φ φ : ℝ × �
       ((hφ.comp (Continuous.prodMk_left t)).intervalIntegrable _ _)]
 
 /-- A derivative in the first coordinate of a function with equal values on the vertical sides
-`{a₁} × ℝ` and `{b₁} × ℝ` integrates to zero over the rectangle `[a₁, b₁] × [a₂, b₂]`. -/
+$`\{a_1\} \times \mathbb{R}` and $`\{b_1\} \times \mathbb{R}` integrates to zero over the rectangle
+$`[a_1, b_1] \times [a_2, b_2]`. -/
 theorem setIntegral_rect_eq_zero_of_hasDerivAt_fst {Φ φ : ℝ × ℝ → E}
     (hφ : Continuous φ) (hΦ : ∀ s t, HasDerivAt (fun s ↦ Φ (s, t)) (φ (s, t)) s)
     (hper : ∀ t, Φ (b₁, t) = Φ (a₁, t)) : ∫ z in Icc a₁ b₁ ×ˢ Icc a₂ b₂, φ z = 0 := by
@@ -124,9 +137,10 @@ theorem setIntegral_rect_eq_zero_of_hasDerivAt_fst {Φ φ : ℝ × ℝ → E}
   rw [setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_fst hφ hΦ hab]
   simp [hper]
 
-/-- **The fundamental theorem of calculus in the second coordinate.** The integral of a
-continuous partial derivative `φ = ∂₂ Φ` over the rectangle `[a₁, b₁] × [a₂, b₂]` is the integral
-over `[a₁, b₁]` of the difference of the values of `Φ` on the two horizontal sides. -/
+/-- *The fundamental theorem of calculus in the second coordinate.* The integral of a continuous
+partial derivative $`\varphi = \partial_2 \Phi` over the rectangle $`[a_1, b_1] \times [a_2, b_2]`
+is the integral over $`[a_1, b_1]` of the difference of the values of {lean}`Φ` on the two
+horizontal sides. -/
 theorem setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_snd {Φ φ : ℝ × ℝ → E}
     (hφ : Continuous φ) (hΦ : ∀ s t, HasDerivAt (fun t ↦ Φ (s, t)) (φ (s, t)) t)
     (hab : a₂ ≤ b₂) :
@@ -144,8 +158,9 @@ theorem setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_snd {Φ φ : ℝ × �
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ ↦ hΦ s t)
       ((hφ.comp (Continuous.prodMk_right s)).intervalIntegrable _ _)]
 
-/-- A derivative in the second coordinate of a function with equal values on the horizontal
-sides `ℝ × {a₂}` and `ℝ × {b₂}` integrates to zero over the rectangle `[a₁, b₁] × [a₂, b₂]`. -/
+/-- A derivative in the second coordinate of a function with equal values on the horizontal sides
+$`\mathbb{R} \times \{a_2\}` and $`\mathbb{R} \times \{b_2\}` integrates to zero over the rectangle
+$`[a_1, b_1] \times [a_2, b_2]`. -/
 theorem setIntegral_rect_eq_zero_of_hasDerivAt_snd {Φ φ : ℝ × ℝ → E}
     (hφ : Continuous φ) (hΦ : ∀ s t, HasDerivAt (fun t ↦ Φ (s, t)) (φ (s, t)) t)
     (hper : ∀ s, Φ (s, b₂) = Φ (s, a₂)) : ∫ z in Icc a₁ b₁ ×ˢ Icc a₂ b₂, φ z = 0 := by
@@ -154,8 +169,8 @@ theorem setIntegral_rect_eq_zero_of_hasDerivAt_snd {Φ φ : ℝ × ℝ → E}
   rw [setIntegral_rect_eq_setIntegral_sub_of_hasDerivAt_snd hφ hΦ hab]
   simp [hper]
 
-/-- A function continuous and nonnegative on a nondegenerate rectangle `[a₁, b₁] × [a₂, b₂]`,
-with zero integral over it, vanishes on it. -/
+/-- A function continuous and nonnegative on a nondegenerate rectangle
+$`[a_1, b_1] \times [a_2, b_2]`, with zero integral over it, vanishes on it. -/
 theorem eqOn_zero_of_setIntegral_rect_eq_zero {f : ℝ × ℝ → ℝ} (h₁ : a₁ < b₁) (h₂ : a₂ < b₂)
     (hf : ContinuousOn f (Icc a₁ b₁ ×ˢ Icc a₂ b₂)) (hf0 : ∀ z ∈ Icc a₁ b₁ ×ˢ Icc a₂ b₂, 0 ≤ f z)
     (hint : ∫ z in Icc a₁ b₁ ×ˢ Icc a₂ b₂, f z = 0) : EqOn f 0 (Icc a₁ b₁ ×ˢ Icc a₂ b₂) := by
@@ -172,21 +187,22 @@ theorem eqOn_zero_of_setIntegral_rect_eq_zero {f : ℝ × ℝ → ℝ} (h₁ : a
     rw [closure_prod_eq, closure_Ioo h₁.ne, closure_Ioo h₂.ne])
 
 omit [NormedSpace ℝ E] in
-/-- A continuous function is integrable over every closed rectangle `[a₁, b₁] × [a₂, b₂]`. -/
+/-- A continuous function is integrable over every closed rectangle $`[a_1, b_1] \times [a_2, b_2]`.
+-/
 theorem _root_.Continuous.integrableOn_Icc_prod_Icc {f : ℝ × ℝ → E} (hf : Continuous f) :
     IntegrableOn f (Icc a₁ b₁ ×ˢ Icc a₂ b₂) :=
   hf.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
 
-/-- A function of the first coordinate integrates over the rectangle `[a₁, b₁] × [a₂, b₂]` to
-`b₂ - a₂` times its integral over `[a₁, b₁]`. -/
+/-- A function of the first coordinate integrates over the rectangle $`[a_1, b_1] \times [a_2, b_2]`
+to $`b_2 - a_2` times its integral over $`[a_1, b_1]`. -/
 theorem setIntegral_Icc_prod_comp_fst (f : ℝ → E) (h₂ : a₂ ≤ b₂) :
     ∫ z in Icc a₁ b₁ ×ˢ Icc a₂ b₂, f z.1 = (b₂ - a₂) • ∫ s in Icc a₁ b₁, f s := by
   rw [Measure.volume_eq_prod, ← Measure.prod_restrict, integral_fun_fst]
   simp [h₂]
 
-/-- **Enlarging a strip.** If `f` vanishes at every point whose first coordinate lies outside
-`[a₁, b₁]`, then its integrals over a wider strip `[c, d] × I ⊇ [a₁, b₁] × I` and over
-`[a₁, b₁] × I` agree. -/
+/-- *Enlarging a strip.* If {lean}`f` vanishes at every point whose first coordinate lies outside
+$`[a_1, b_1]`, then its integrals over a wider strip
+$`[c, d] \times I \supseteq [a_1, b_1] \times I` and over $`[a_1, b_1] \times I` agree. -/
 theorem setIntegral_Icc_prod_eq_of_forall_fst_notMem_eq_zero {X : Type*} [MeasurableSpace X]
     {μ : Measure (ℝ × X)} {f : ℝ × X → E} {c d : ℝ} {I : Set X} (hI : MeasurableSet I)
     (hc : c ≤ a₁) (hd : b₁ ≤ d) (hf : ∀ z : ℝ × X, z.1 ∉ Icc a₁ b₁ → f z = 0) :
@@ -194,56 +210,58 @@ theorem setIntegral_Icc_prod_eq_of_forall_fst_notMem_eq_zero {X : Type*} [Measur
   setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (measurableSet_Icc.prod hI)
     (prod_mono (Icc_subset_Icc hc hd) subset_rfl) fun z hz ↦ hf z fun h ↦ hz.2 ⟨h, hz.1.2⟩
 
-/-- The translate by `(L, 0)` of a point lies in the strip `[c + L, d + L] × I` exactly when the
-point lies in `[c, d] × I`. -/
+/-- The translate by $`(L, 0)` of a point lies in the strip $`[c + L, d + L] \times I` exactly when
+the point lies in $`[c, d] \times I`. -/
 theorem preimage_add_fst_Icc_prod (c d L : ℝ) (I : Set ℝ) :
     (· + (L, 0) : ℝ × ℝ → ℝ × ℝ) ⁻¹' (Icc (c + L) (d + L) ×ˢ I) = Icc c d ×ˢ I := by
   ext z
   simp only [mem_preimage, mem_prod, mem_Icc, Prod.fst_add, Prod.snd_add, add_zero]
   constructor <;> rintro ⟨⟨h, h'⟩, h''⟩ <;> exact ⟨⟨by linarith, by linarith⟩, h''⟩
 
-/-- **Integrals over a translated strip.** The integral of `f` over the strip `[c + L, d + L] × I`
-is the integral of its translate `z ↦ f (z + (L, 0))` over the strip `[c, d] × I`. -/
+/-- *Integrals over a translated strip.* The integral of {lean}`f` over the strip
+$`[c + L, d + L] \times I` is the integral of its translate $`z \mapsto f (z + (L, 0))` over the
+strip $`[c, d] \times I`. -/
 theorem setIntegral_Icc_add_prod_eq (f : ℝ × ℝ → E) (c d L : ℝ) (I : Set ℝ) :
     ∫ z in Icc (c + L) (d + L) ×ˢ I, f z = ∫ z in Icc c d ×ˢ I, f (z + (L, 0)) := by
   rw [← (measurePreserving_add_right volume (L, 0)).setIntegral_preimage_emb
     (measurableEmbedding_addRight _) f, preimage_add_fst_Icc_prod]
 
-/-- The reflection `(s, t) ↦ (-s, t)` of a point lies in the strip `[-d, -c] × I` exactly when
-the point lies in `[c, d] × I`. -/
+/-- The reflection $`(s, t) \mapsto (-s, t)` of a point lies in the strip $`[-d, -c] \times I`
+exactly when the point lies in $`[c, d] \times I`. -/
 private theorem preimage_neg_fst_Icc_prod (c d : ℝ) (I : Set ℝ) :
     Prod.map Neg.neg id ⁻¹' (Icc (-d) (-c) ×ˢ I) = Icc c d ×ˢ I := by
   ext z
   simp only [mem_preimage, mem_prod, mem_Icc, Prod.map_fst, Prod.map_snd, id_eq]
   constructor <;> rintro ⟨⟨h, h'⟩, h''⟩ <;> exact ⟨⟨by linarith, by linarith⟩, h''⟩
 
-/-- The reflection `(s, t) ↦ (-s, t)` carries the rectangle with corners `(-b.1, a.2)` and
-`(-a.1, b.2)` onto the rectangle with corners `a` and `b`. -/
+/-- The reflection $`(s, t) \mapsto (-s, t)` carries the rectangle with corners {lean}`(-b.1, a.2)`
+and {lean}`(-a.1, b.2)` onto the rectangle with corners {lean}`a` and {lean}`b`. -/
 theorem preimage_prodMap_neg_id_Icc (a b : ℝ × ℝ) :
     Prod.map Neg.neg id ⁻¹' Icc a b = Icc (-b.1, a.2) (-a.1, b.2) := by
   ext z
   simp only [mem_preimage, mem_Icc, Prod.le_def, Prod.map_fst, Prod.map_snd, id_eq]
   constructor <;> rintro ⟨⟨h₁, h₂⟩, h₃, h₄⟩ <;> exact ⟨⟨by linarith, h₂⟩, by linarith, h₄⟩
 
-/-- **Integrals under the reflection.** The reflection `(s, t) ↦ (-s, t)` preserves integrals:
-the integral of `f` over a set `K` is the integral of `f` composed with the reflection over the
-preimage of `K`. -/
+/-- *Integrals under the reflection.* The reflection $`(s, t) \mapsto (-s, t)` preserves integrals:
+the integral of {lean}`f` over a set {lean}`K` is the integral of {lean}`f` composed with the
+reflection over the preimage of {lean}`K`. -/
 theorem setIntegral_preimage_prodMap_neg_id (f : ℝ × ℝ → E) (K : Set (ℝ × ℝ)) :
     ∫ z in Prod.map Neg.neg id ⁻¹' K, f (Prod.map Neg.neg id z) = ∫ z in K, f z := by
   rw [← LinearIsometryEquiv.coe_negFst ℝ]
   exact (LinearIsometryEquiv.measurePreserving_negFst volume volume).setIntegral_preimage_emb
     (LinearIsometryEquiv.negFst ℝ ℝ ℝ).toHomeomorph.measurableEmbedding f K
 
-/-- **Integrals over a reflected strip.** The integral of `f` over the strip `[-d, -c] × I` is
-the integral of its reflection `z ↦ f (-z.1, z.2)` over the strip `[c, d] × I`. -/
+/-- *Integrals over a reflected strip.* The integral of {lean}`f` over the strip
+$`[-d, -c] \times I` is the integral of its reflection $`z \mapsto f(-z_1, z_2)` over the strip
+$`[c, d] \times I`. -/
 theorem setIntegral_Icc_neg_prod_eq (f : ℝ × ℝ → E) (c d : ℝ) (I : Set ℝ) :
     ∫ z in Icc (-d) (-c) ×ˢ I, f z = ∫ z in Icc c d ×ˢ I, f (-z.1, z.2) := by
   rw [← setIntegral_preimage_prodMap_neg_id f, preimage_neg_fst_Icc_prod]
   simp [Prod.map]
 
-/-- **Integrals over a dilated rectangle.** For `p, q > 0`, the integral of `f` over the rectangle
-`[p a₁, p b₁] × [q a₂, q b₂]` is `p q` times the integral of its dilation `z ↦ f (p z₁, q z₂)`
-over the rectangle `[a₁, b₁] × [a₂, b₂]`. -/
+/-- *Integrals over a dilated rectangle.* For $`p, q > 0`, the integral of {lean}`f` over the
+rectangle $`[p a_1, p b_1] \times [q a_2, q b_2]` is $`p q` times the integral of its dilation
+$`z \mapsto f(p z_1, q z_2)` over the rectangle $`[a_1, b_1] \times [a_2, b_2]`. -/
 theorem setIntegral_Icc_mul_prod_Icc_mul_eq (f : ℝ × ℝ → E) {p q : ℝ} (hp : 0 < p)
     (hq : 0 < q) :
     ∫ z in Icc (p * a₁) (p * b₁) ×ˢ Icc (q * a₂) (q * b₂), f z =
@@ -265,10 +283,11 @@ theorem setIntegral_Icc_mul_prod_Icc_mul_eq (f : ℝ × ℝ → E) {p q : ℝ} (
     hdet, integral_smul, hL]
   simp only [Prod.map]
 
-/-- **Comparison of integrals over a translated strip.** If `f` at the translate `z + (L, 0)` is
-pointwise bounded by `M z` on the strip `[c, d] × I`, with `M` integrable on that strip and `f`
-integrable on the translated strip `[c + L, d + L] × I`, then the integral of `f` over the
-translated strip is at most the integral of `M` over the original one. -/
+/-- *Comparison of integrals over a translated strip.* If {lean}`f` at the translate $`z + (L, 0)`
+is pointwise bounded by $`M(z)` on the strip $`[c, d] \times I`, with {lean}`M` integrable on that
+strip and {lean}`f` integrable on the translated strip $`[c + L, d + L] \times I`, then the integral
+of {lean}`f` over the translated strip is at most the integral of {lean}`M` over the original one.
+-/
 theorem setIntegral_Icc_prod_le_of_comp_add_le {f M : ℝ × ℝ → ℝ} {c d L : ℝ} {I : Set ℝ}
     (hI : MeasurableSet I) (hfi : IntegrableOn f (Icc (c + L) (d + L) ×ˢ I))
     (hMi : IntegrableOn M (Icc c d ×ˢ I))
@@ -279,9 +298,9 @@ theorem setIntegral_Icc_prod_le_of_comp_add_le {f M : ℝ × ℝ → ℝ} {c d L
     (measurableEmbedding_addRight _), preimage_add_fst_Icc_prod] at hfi
   exact setIntegral_mono_on hfi hMi (measurableSet_Icc.prod hI) hfM
 
-/-- **Fubini on a product set: the slices are integrable.** If `f` is integrable over the product
-`s × t` of two subsets of `ℝ`, then its integrals over the vertical slices `{r} × t` are integrable
-in `r` over `s`. -/
+/-- *Fubini on a product set: the slices are integrable.* If {lean}`f` is integrable over the
+product $`s \times t` of two subsets of $`\mathbb{R}`, then its integrals over the vertical slices
+$`\{r\} \times t` are integrable in $`r` over {lean}`s`. -/
 theorem integrableOn_setIntegral_slice {f : ℝ × ℝ → E} {s t : Set ℝ}
     (hf : IntegrableOn f (s ×ˢ t)) :
     IntegrableOn (fun r ↦ ∫ τ in t, f (r, τ)) s := by
@@ -290,19 +309,19 @@ theorem integrableOn_setIntegral_slice {f : ℝ × ℝ → E} {s t : Set ℝ}
     exact hf
   exact h.integral_prod_left
 
-/-- **Fubini on a product set.** If `f` is integrable over the product `s × t` of two subsets of
-`ℝ`, then the integral over `s` of its integrals over the vertical slices `{r} × t` is its integral
-over `s × t`. -/
+/-- *Fubini on a product set.* If {lean}`f` is integrable over the product $`s \times t` of two
+subsets of $`\mathbb{R}`, then the integral over {lean}`s` of its integrals over the vertical slices
+$`\{r\} \times t` is its integral over $`s \times t`. -/
 theorem setIntegral_setIntegral_slice_eq_setIntegral_rect {f : ℝ × ℝ → E} {s t : Set ℝ}
     (hf : IntegrableOn f (s ×ˢ t)) :
     ∫ r in s, ∫ τ in t, f (r, τ) = ∫ z in s ×ˢ t, f z := by
   rw [Measure.volume_eq_prod] at hf ⊢
   exact (setIntegral_prod f hf).symm
 
-/-- **A slice of at most average integral.** If `f` is integrable over the rectangle
-`[a₁, b₁] × [a₂, b₂]` with `a₁ < b₁`, then some vertical segment `{s} × [a₂, b₂]` with
-`s ∈ [a₁, b₁]` carries at most the average:
-`(b₁ - a₁) ∫_{[a₂, b₂]} f(s, t) dt ≤ ∫_{[a₁, b₁] × [a₂, b₂]} f`. -/
+/-- *A slice of at most average integral.* If {lean}`f` is integrable over the rectangle
+$`[a_1, b_1] \times [a_2, b_2]` with $`a_1 < b_1`, then some vertical segment
+$`\{s\} \times [a_2, b_2]` with $`s \in [a_1, b_1]` carries at most the average:
+$`(b_1 - a_1) \int_{[a_2, b_2]} f(s, t) dt \le \int_{[a_1, b_1] \times [a_2, b_2]} f`. -/
 theorem exists_mem_Icc_mul_setIntegral_slice_le_setIntegral_rect {f : ℝ × ℝ → ℝ} (h₁ : a₁ < b₁)
     (hf : IntegrableOn f (Icc a₁ b₁ ×ˢ Icc a₂ b₂)) :
     ∃ s ∈ Icc a₁ b₁, (b₁ - a₁) * ∫ t in Icc a₂ b₂, f (s, t) ≤
@@ -313,10 +332,10 @@ theorem exists_mem_Icc_mul_setIntegral_slice_le_setIntegral_rect {f : ℝ × ℝ
     setIntegral_setIntegral_slice_eq_setIntegral_rect hf] at hle
   exact ⟨s, hs, (le_inv_mul_iff₀ (sub_pos.2 h₁)).1 hle⟩
 
-/-- **Integrating a slicewise inequality.** If `f` and `g` are integrable over the rectangle
-`[a₁, b₁] × [a₂, b₂]` and, for every `s ∈ [a₁, b₁]`, the integral of `f (s, ·)` over `[a₂, b₂]` is
-at most `c` times that of `g (s, ·)`, then the integral of `f` over the rectangle is at most `c`
-times that of `g`. -/
+/-- *Integrating a slicewise inequality.* If {lean}`f` and {lean}`g` are integrable over the
+rectangle $`[a_1, b_1] \times [a_2, b_2]` and, for every $`s \in [a_1, b_1]`, the integral of
+$`f (s, \cdot)` over $`[a_2, b_2]` is at most {lean}`c` times that of $`g (s, \cdot)`, then the
+integral of {lean}`f` over the rectangle is at most {lean}`c` times that of {lean}`g`. -/
 theorem setIntegral_rect_le_mul_of_forall_setIntegral_le {f g : ℝ × ℝ → ℝ} {c : ℝ}
     (hf : IntegrableOn f (Icc a₁ b₁ ×ˢ Icc a₂ b₂)) (hg : IntegrableOn g (Icc a₁ b₁ ×ˢ Icc a₂ b₂))
     (h : ∀ s ∈ Icc a₁ b₁, ∫ t in Icc a₂ b₂, f (s, t) ≤ c * ∫ t in Icc a₂ b₂, g (s, t)) :
@@ -326,10 +345,11 @@ theorem setIntegral_rect_le_mul_of_forall_setIntegral_le {f g : ℝ × ℝ → �
   exact setIntegral_mono_on (integrableOn_setIntegral_slice hf)
     ((integrableOn_setIntegral_slice hg).const_mul c) measurableSet_Icc h
 
-/-- **Integrating a slicewise inequality, horizontal slices.** If `f` and `g` are integrable over
-the rectangle `[a₁, b₁] × [a₂, b₂]` and, for every `t ∈ [a₂, b₂]`, the integral of `f (·, t)` over
-`[a₁, b₁]` is at most `c` times that of `g (·, t)`, then the integral of `f` over the rectangle is
-at most `c` times that of `g`. -/
+/-- *Integrating a slicewise inequality, horizontal slices.* If {lean}`f` and {lean}`g` are
+integrable over the rectangle $`[a_1, b_1] \times [a_2, b_2]` and, for every $`t \in [a_2, b_2]`,
+the integral of $`f (\cdot, t)` over $`[a_1, b_1]` is at most {lean}`c` times that of
+$`g (\cdot, t)`, then the integral of {lean}`f` over the rectangle is at most {lean}`c` times that
+of {lean}`g`. -/
 theorem setIntegral_rect_le_mul_of_forall_setIntegral_le_symm {f g : ℝ × ℝ → ℝ} {c : ℝ}
     (hf : IntegrableOn f (Icc a₁ b₁ ×ˢ Icc a₂ b₂)) (hg : IntegrableOn g (Icc a₁ b₁ ×ˢ Icc a₂ b₂))
     (h : ∀ t ∈ Icc a₂ b₂, ∫ s in Icc a₁ b₁, f (s, t) ≤ c * ∫ s in Icc a₁ b₁, g (s, t)) :
@@ -344,11 +364,12 @@ theorem setIntegral_rect_le_mul_of_forall_setIntegral_le_symm {f g : ℝ × ℝ 
   exact setIntegral_mono_on (hprod hf).integral_prod_right
     ((hprod hg).integral_prod_right.const_mul c) measurableSet_Icc h
 
-/-- **The integrated curvature bound of a monotone profile.** Let `β` be a monotone `C¹` profile
-and `f` a function continuous on `[a₁, b₁] × [a₂, b₂]` with `-B(t) ≤ f` there, for a function `B`
-integrable on `[a₂, b₂]`. Then `-(β(b₁) - β(a₁)) ∫ B ≤ ∫∫ β'(s) f(s, t)`. Applied to
-`f = (H₁ - H₀)(t, u)` with `H₀ - H₁ ≤ B`, this bounds the curvature term `-∫∫ ∂_s H` of a linear
-homotopy `H = H₀ + β(s) (H₁ - H₀)` along a map `u`. -/
+/-- *The integrated curvature bound of a monotone profile.* Let {lean}`β` be a monotone $`C^1`
+profile and {lean}`f` a function continuous on $`[a_1, b_1] \times [a_2, b_2]` with $`-B(t) \le f`
+there, for a function {lean}`B` integrable on $`[a_2, b_2]`. Then
+$`-(\beta(b_1) - \beta(a_1)) \int B \le \iint \beta'(s) f(s, t)`. Applied to
+$`f = (H_1 - H_0)(t, u)` with $`H_0 - H_1 \le B`, this bounds the curvature term
+$`-\iint \partial_s H` of a linear homotopy $`H = H_0 + \beta(s) (H_1 - H_0)` along a map $`u`. -/
 theorem neg_mul_setIntegral_le_setIntegral_deriv_mul {β : ℝ → ℝ} (hβ : ContDiff ℝ 1 β)
     (hβm : Monotone β) (hab : a₁ ≤ b₁) {f : ℝ × ℝ → ℝ}
     (hf : ContinuousOn f (Icc a₁ b₁ ×ˢ Icc a₂ b₂)) {B : ℝ → ℝ} (hB : IntegrableOn B (Icc a₂ b₂))
@@ -375,8 +396,8 @@ theorem neg_mul_setIntegral_le_setIntegral_deriv_mul {β : ℝ → ℝ} (hβ : C
 
 /-! ### Periodicity in the second coordinate -/
 
-/-- For a function invariant under translation by `(0, k)`, the integrals over the strips
-`ℝ × [k, k + 1]` and `ℝ × [0, 1]` agree. -/
+/-- For a function invariant under translation by $`(0, k)`, the integrals over the strips
+$`\mathbb{R} \times [k, k + 1]` and $`\mathbb{R} \times [0, 1]` agree. -/
 theorem setLIntegral_univ_prod_Icc_add_one_eq {g : ℝ × ℝ → ℝ≥0∞} (k : ℝ)
     (hg : ∀ z, g (z + ((0 : ℝ), k)) = g z) :
     ∫⁻ z in univ ×ˢ Icc k (k + 1), g z = ∫⁻ z in univ ×ˢ Icc 0 1, g z := by
@@ -388,8 +409,8 @@ theorem setLIntegral_univ_prod_Icc_add_one_eq {g : ℝ × ℝ → ℝ≥0∞} (k
   rw [← hφ.setLIntegral_comp_preimage_emb (measurableEmbedding_addRight _) g, hpre]
   simp only [hg]
 
-/-- For a measurable function of period one in `t`, the integrals over the strips
-`ℝ × [c, c + 1]` and `ℝ × [0, 1]` agree, for every real `c`. -/
+/-- For a measurable function of period one in $`t`, the integrals over the strips
+$`\mathbb{R} \times [c, c + 1]` and $`\mathbb{R} \times [0, 1]` agree, for every real {lean}`c`. -/
 theorem setLIntegral_univ_prod_Icc_add_one_eq_of_periodic {g : ℝ × ℝ → ℝ≥0∞} (hgm : Measurable g)
     (hg : ∀ s t, g (s, t + 1) = g (s, t)) (c : ℝ) :
     ∫⁻ z in univ ×ˢ Icc c (c + 1), g z = ∫⁻ z in univ ×ˢ Icc 0 1, g z := by
@@ -406,8 +427,8 @@ theorem setLIntegral_univ_prod_Icc_add_one_eq_of_periodic {g : ℝ × ℝ → �
   rw [key c]
   simpa using (key 0).symm
 
-/-- For a function of period one in `t`, the integral over `ℝ × [-1, 2]` is at most three times
-the integral over the strip `ℝ × [0, 1]`. -/
+/-- For a function of period one in $`t`, the integral over $`\mathbb{R} \times [-1, 2]` is at most
+three times the integral over the strip $`\mathbb{R} \times [0, 1]`. -/
 theorem setLIntegral_univ_prod_Icc_neg_one_two_le {g : ℝ × ℝ → ℝ≥0∞}
     (hg : ∀ s t, g (s, t + 1) = g (s, t)) :
     ∫⁻ z in univ ×ˢ Icc (-1) 2, g z ≤ 3 * ∫⁻ z in univ ×ˢ Icc 0 1, g z := by
@@ -434,8 +455,9 @@ theorem setLIntegral_univ_prod_Icc_neg_one_two_le {g : ℝ × ℝ → ℝ≥0∞
         rw [setLIntegral_univ_prod_Icc_add_one_eq _ hm₁, setLIntegral_univ_prod_Icc_add_one_eq _ h₁]
         ring
 
-/-- For a function of period one in `t` and `1 ≤ p < ∞`, the `Lᵖ` norm over `ℝ × [-1, 2]` is at
-most three times the `Lᵖ` norm over the strip `ℝ × [0, 1]`. -/
+/-- For a function of period one in $`t` and $`1 \le p < \infty`, the $`L^p` norm over
+$`\mathbb{R} \times [-1, 2]` is at most three times the $`L^p` norm over the strip
+$`\mathbb{R} \times [0, 1]`. -/
 theorem eLpNorm_restrict_univ_prod_Icc_neg_one_two_le {F : Type*} [NormedAddCommGroup F]
     {f : ℝ × ℝ → F} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hfm : AEStronglyMeasurable f volume) (hf : ∀ s t, f (s, t + 1) = f (s, t)) :
@@ -461,8 +483,8 @@ theorem eLpNorm_restrict_univ_prod_Icc_neg_one_two_le {F : Type*} [NormedAddComm
           _ = 3 := ENNReal.rpow_one 3
 
 omit [NormedSpace ℝ E] in
-/-- A continuous function `ξ : ℝ × ℝ → E` of period one in the second coordinate whose `L²` norm
-vanishes on every rectangle `[-R, R] × [0, 1]` is zero. -/
+/-- A continuous function $`\xi : \mathbb{R} \times \mathbb{R} \to E` of period one in the second
+coordinate whose $`L^2` norm vanishes on every rectangle $`[-R, R] \times [0, 1]` is zero. -/
 theorem eq_zero_of_forall_setIntegral_rect_norm_sq_eq_zero {ξ : ℝ × ℝ → E} (hξ : Continuous ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t))
     (h : ∀ R, 0 < R → ∫ z in Icc (-R) R ×ˢ Icc (0 : ℝ) 1, ‖ξ z‖ ^ 2 = 0) : ξ = 0 := by

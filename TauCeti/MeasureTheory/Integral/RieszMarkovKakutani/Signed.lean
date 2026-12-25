@@ -8,46 +8,55 @@ module
 import TauCeti.Algebra.Order.Group.PositivePartHom
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import TauCeti.Topology.ContinuousMap.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz–Markov–Kakutani theorem for order-bounded functionals
 
-Mathlib's Riesz–Markov–Kakutani theorem (`RealRMK.integral_rieszMeasure`) represents a *positive*
-linear functional on `C_c(X, ℝ)` by a regular measure. A linear functional
-`Λ : C_c(X, ℝ) →ₗ[ℝ] ℝ` which is only *order bounded*, meaning that `Λ` is bounded above on every
-order interval `[0, f]`, is represented by the difference of two regular measures, which need
-not be finite. For instance, a functional bounded in the sup norm on the functions supported in
-each compact set is order bounded, since `0 ≤ g ≤ f` forces `tsupport g ⊆ tsupport f` and
-`g ≤ f`; distributional derivatives of locally finite total variation, tested against continuous
-functions, are of this kind.
+Mathlib's Riesz–Markov–Kakutani theorem ({name}`RealRMK.integral_rieszMeasure`) represents a
+_positive_ linear functional on $`C_c(X, \mathbb{R})` by a regular measure. A linear functional
+$`\Lambda` from $`C_c(X, \mathbb{R})` to $`\mathbb{R}` which is only _order bounded_, meaning that
+$`\Lambda` is bounded above on every order interval $`[0, f]`, is represented by the difference of
+two regular measures, which need not be finite. For instance, a functional bounded in the sup norm
+on the functions supported in each compact set is order bounded, since $`0 \le g \le f` forces
+$`\operatorname{tsupport}(g) \subseteq \operatorname{tsupport}(f)` and $`g \le f`; distributional
+derivatives of locally finite total variation, tested against continuous functions, are of this
+kind.
 
-The proof is the Jordan decomposition of `Λ`. Its **positive part** `Λ⁺` is defined on
-nonnegative functions by
-`Λ⁺ f = ⨆ { Λ g | 0 ≤ g ≤ f }`,
-which is additive by the Riesz decomposition property of `C_c(X, ℝ≥0)`: a function below
-`f₁ + f₂` is a sum of a function below `f₁` and one below `f₂`. It extends to a positive linear
-functional on `C_c(X, ℝ)` (`CompactlySupportedContinuousMap.toRealPositiveLinear`), and so does
-the **negative part** `Λ⁻ = Λ⁺ - Λ`. The two parts are the least positive functionals dominating
-`Λ` and `-Λ`, and the Riesz measures of `Λ⁺` and `Λ⁻` represent `Λ`.
+The proof is the Jordan decomposition of $`\Lambda`. Its *positive part* $`\Lambda^+` is defined on
+nonnegative functions by $`\Lambda^+(f) = \sup \{ \Lambda(g) \mid 0 \le g \le f \}`, which is
+additive by the Riesz decomposition property of $`C_c(X, \mathbb{R}\ge0)`: a function below
+$`f_1 + f_2` is a sum of a function below $`f_1` and one below $`f_2`. It extends to a positive
+linear functional on $`C_c(X, \mathbb{R})`
+({name}`CompactlySupportedContinuousMap.toRealPositiveLinear`), and so does the *negative part*
+$`\Lambda^- = \Lambda^+ - \Lambda`. The two parts are the least positive functionals dominating
+$`\Lambda` and $`-\Lambda`, and the Riesz measures of $`\Lambda^+` and $`\Lambda^-` represent
+$`\Lambda`.
 
 ## Main declarations
 
-* `TauCeti.RealRMK.posPart Λ hΛ`, `TauCeti.RealRMK.negPart Λ hΛ`: the positive and negative parts
-  of an order-bounded linear functional `Λ`, positive linear functionals with
-  `Λ = posPart Λ hΛ - negPart Λ hΛ` (`TauCeti.RealRMK.posPart_sub_negPart_apply`).
-* `TauCeti.RealRMK.posPart_apply_of_nonneg`, `TauCeti.RealRMK.negPart_apply_of_nonneg`: on a
-  nonnegative `f` they are the suprema of `Λ` and of `-Λ` over `[0, f]`.
-* `TauCeti.RealRMK.posPart_apply_le_of_le`, `TauCeti.RealRMK.negPart_apply_le_of_le`: minimality
-  among positive functionals dominating `Λ` and `-Λ`.
-* `TauCeti.RealRMK.integral_rieszMeasure_posPart_sub_integral_rieszMeasure_negPart`: the
+* {forward}`TauCeti.RealRMK.posPart` of Λ and hΛ, {forward}`TauCeti.RealRMK.negPart` of Λ and hΛ:
+  the positive and negative parts of an order-bounded linear functional $`\Lambda`, positive linear
+  functionals with
+  $`\Lambda = \operatorname{posPart}(\Lambda, h\Lambda) - \operatorname{negPart}(\Lambda, h\Lambda)`
+  ({forward}`TauCeti.RealRMK.posPart_sub_negPart_apply`).
+* {forward}`TauCeti.RealRMK.posPart_apply_of_nonneg`,
+  {forward}`TauCeti.RealRMK.negPart_apply_of_nonneg`: on a nonnegative $`f` they are the suprema of
+  $`\Lambda` and of $`-\Lambda` over $`[0, f]`.
+* {forward}`TauCeti.RealRMK.posPart_apply_le_of_le`,
+  {forward}`TauCeti.RealRMK.negPart_apply_le_of_le`: minimality among positive functionals
+  dominating $`\Lambda` and $`-\Lambda`.
+* {forward}`TauCeti.RealRMK.integral_rieszMeasure_posPart_sub_integral_rieszMeasure_negPart`: the
   Riesz–Markov–Kakutani representation of an order-bounded functional.
-* `TauCeti.RealRMK.forall_bddAbove_image_Icc_iff_exists_regular`: a linear functional on
-  `C_c(X, ℝ)` is a difference of integrals against two regular measures if and only if it is
-  order bounded.
+* {forward}`TauCeti.RealRMK.forall_bddAbove_image_Icc_iff_exists_regular`: a linear functional on
+  $`C_c(X, \mathbb{R})` is a difference of integrals against two regular measures if and only if it
+  is order bounded.
 
 ## References
 
-* G. B. Folland, *Real Analysis*, §7.3: the decomposition of a real functional into positive
+* G. B. Folland, _Real Analysis_, §7.3: the decomposition of a real functional into positive
   parts.
 -/
 
@@ -64,8 +73,8 @@ variable {X : Type*} [TopologicalSpace X] {Λ : C_c(X, ℝ) →ₗ[ℝ] ℝ}
 
 section Construction
 
-/-- The positive part of `Λ` on a nonnegative function `f`, the supremum of `Λ` over the
-functions between `0` and `f`. -/
+/-- The positive part of {lean}`Λ` on a nonnegative function {lean}`f`, the supremum of {lean}`Λ`
+over the functions between $`0` and {lean}`f`. -/
 private def posPartAux (Λ : C_c(X, ℝ) →ₗ[ℝ] ℝ) (f : C_c(X, ℝ≥0)) : ℝ :=
   Λ.toAddMonoidHom.posPartSupOn ⊤ f.toReal
 
@@ -121,7 +130,8 @@ private lemma posPartAux_smul (c : ℝ≥0) (f : C_c(X, ℝ≥0)) :
     refine apply_le_posPartAux hΛ (le_def.2 fun x => ?_)
     simpa using mul_le_mul_of_nonneg_left (le_def.1 hg x) c.val_nonneg
 
-/-- The positive part of `Λ` as an `ℝ≥0`-linear functional on `C_c(X, ℝ≥0)`. -/
+/-- The positive part of {lean}`Λ` as an $`\mathbb{R}\ge0`-linear functional on
+$`C_c(X, \mathbb{R}\ge0)`. -/
 private def posPartNNReal : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0 where
   toFun f := ⟨posPartAux Λ f, posPartAux_nonneg hΛ f⟩
   map_add' f₁ f₂ := NNReal.eq (posPartAux_add hΛ f₁ f₂)
@@ -135,10 +145,11 @@ end Construction
 
 variable (Λ) (hΛ : ∀ f : C_c(X, ℝ), BddAbove (Λ '' Icc 0 f))
 
-/-- The **positive part** of an order-bounded linear functional `Λ` on `C_c(X, ℝ)`: the positive
-linear functional which on a nonnegative `f` is the supremum of `Λ g` over `0 ≤ g ≤ f`
-(`TauCeti.RealRMK.posPart_apply_of_nonneg`). It is the least positive functional dominating `Λ`
-on nonnegative functions (`TauCeti.RealRMK.posPart_apply_le_of_le`). -/
+/-- The *positive part* of an order-bounded linear functional {lean}`Λ` on $`C_c(X, \mathbb{R})`:
+the positive linear functional which on a nonnegative $`f` is the supremum of $`\Lambda g` over
+$`0 \le g \le f` ({forward}`TauCeti.RealRMK.posPart_apply_of_nonneg`). It is the least positive
+functional dominating {lean}`Λ` on nonnegative functions
+({forward}`TauCeti.RealRMK.posPart_apply_le_of_le`). -/
 def posPart : C_c(X, ℝ) →ₚ[ℝ] ℝ :=
   toRealPositiveLinear (posPartNNReal hΛ)
 
@@ -149,7 +160,8 @@ private lemma posPart_apply_eq_posPartAux {f : C_c(X, ℝ)} (hf : 0 ≤ f) :
   simp [posPart, toRealPositiveLinear_apply, nnrealPart_neg_eq_zero_of_nonneg hf,
     coe_posPartNNReal_apply]
 
-/-- Every `Λ g` with `0 ≤ g ≤ f` is bounded by the positive part of `Λ` at `f`. -/
+/-- Every {lean}`Λ g` with $`0 \le g \le f` is bounded by the positive part of {lean}`Λ` at
+{lean}`f`. -/
 theorem apply_le_posPart_apply {f g : C_c(X, ℝ)} (hg : 0 ≤ g) (hgf : g ≤ f) :
     Λ g ≤ posPart Λ hΛ f := by
   rw [posPart_apply_eq_posPartAux hΛ (hg.trans hgf)]
@@ -158,15 +170,16 @@ theorem apply_le_posPart_apply {f g : C_c(X, ℝ)} (hg : 0 ≤ g) (hgf : g ≤ f
       rwa [toReal_nnrealPart_of_nonneg hg, toReal_nnrealPart_of_nonneg (hg.trans hgf)]
   rwa [toReal_nnrealPart_of_nonneg hg] at h
 
-/-- On a nonnegative `f`, the positive part of `Λ` is at most every upper bound of `Λ` on
-`[0, f]`. -/
+/-- On a nonnegative {lean}`f`, the positive part of {lean}`Λ` is at most every upper bound of
+{lean}`Λ` on $`[0, f]`. -/
 theorem posPart_apply_le {f : C_c(X, ℝ)} (hf : 0 ≤ f) {c : ℝ}
     (h : ∀ g : C_c(X, ℝ), 0 ≤ g → g ≤ f → Λ g ≤ c) : posPart Λ hΛ f ≤ c := by
   rw [posPart_apply_eq_posPartAux hΛ hf]
   exact posPartAux_le fun g hg => h _ toReal_nonneg
     ((toReal_le_toReal_iff.2 hg).trans_eq (toReal_nnrealPart_of_nonneg hf))
 
-/-- On a nonnegative `f`, the positive part of `Λ` is the supremum of `Λ` over `[0, f]`. -/
+/-- On a nonnegative {lean}`f`, the positive part of {lean}`Λ` is the supremum of {lean}`Λ` over
+$`[0, f]`. -/
 theorem posPart_apply_of_nonneg {f : C_c(X, ℝ)} (hf : 0 ≤ f) :
     posPart Λ hΛ f = ⨆ g : Icc 0 f, Λ g := by
   have : Nonempty (Icc 0 f) := ⟨⟨0, le_rfl, hf⟩⟩
@@ -174,31 +187,32 @@ theorem posPart_apply_of_nonneg {f : C_c(X, ℝ)} (hf : 0 ≤ f) :
     (ciSup_le fun g => apply_le_posPart_apply hΛ g.property.1 g.property.2)
   exact le_ciSup (f := fun g : Icc 0 f => Λ g) (by simpa [image_eq_range] using hΛ f) ⟨g, hg, hgf⟩
 
-/-- **Minimality of the positive part**: a positive functional dominating `Λ` on nonnegative
-functions dominates the positive part of `Λ` there. -/
+/-- *Minimality of the positive part*: a positive functional dominating {lean}`Λ` on nonnegative
+functions dominates the positive part of {lean}`Λ` there. -/
 theorem posPart_apply_le_of_le (P : C_c(X, ℝ) →ₚ[ℝ] ℝ) (hP : ∀ f, 0 ≤ f → Λ f ≤ P f)
     {f : C_c(X, ℝ)} (hf : 0 ≤ f) : posPart Λ hΛ f ≤ P f :=
   posPart_apply_le hΛ hf fun g hg hgf => (hP g hg).trans (OrderHomClass.mono P hgf)
 
 variable (Λ) in
-/-- The **negative part** `posPart Λ hΛ - Λ` of an order-bounded linear functional `Λ` on
-`C_c(X, ℝ)`, a positive linear functional. On a nonnegative `f` it is the supremum of `-Λ g`
-over `0 ≤ g ≤ f` (`TauCeti.RealRMK.negPart_apply_of_nonneg`). -/
+/-- The *negative part* {lean}`posPart Λ hΛ - Λ` of an order-bounded linear functional {lean}`Λ` on
+$`C_c(X, \mathbb{R})`, a positive linear functional. On a nonnegative $`f` it is the supremum of
+$`-\Lambda g` over $`0 \le g \le f` ({forward}`TauCeti.RealRMK.negPart_apply_of_nonneg`). -/
 def negPart : C_c(X, ℝ) →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀ ((posPart Λ hΛ).toLinearMap - Λ) fun f hf => by
     simpa using apply_le_posPart_apply hΛ hf le_rfl
 
-/-- The negative part of `Λ` is its positive part minus `Λ`. -/
+/-- The negative part of {lean}`Λ` is its positive part minus {lean}`Λ`. -/
 @[simp]
 theorem negPart_apply (f : C_c(X, ℝ)) : negPart Λ hΛ f = posPart Λ hΛ f - Λ f :=
   (rfl)
 
-/-- The **Jordan decomposition** `Λ = posPart Λ hΛ - negPart Λ hΛ`. -/
+/-- The *Jordan decomposition* {lean}`Λ = posPart Λ hΛ - negPart Λ hΛ`. -/
 theorem posPart_sub_negPart_apply (f : C_c(X, ℝ)) :
     posPart Λ hΛ f - negPart Λ hΛ f = Λ f := by
   simp
 
-/-- Every `-Λ g` with `0 ≤ g ≤ f` is bounded by the negative part of `Λ` at `f`. -/
+/-- Every $`-\Lambda g` with $`0 \le g \le f` is bounded by the negative part of {lean}`Λ` at
+{lean}`f`. -/
 theorem neg_apply_le_negPart_apply {f g : C_c(X, ℝ)} (hg : 0 ≤ g) (hgf : g ≤ f) :
     -Λ g ≤ negPart Λ hΛ f := by
   have := apply_le_posPart_apply hΛ (sub_nonneg.2 hgf) (sub_le_self f hg)
@@ -206,8 +220,8 @@ theorem neg_apply_le_negPart_apply {f g : C_c(X, ℝ)} (hg : 0 ≤ g) (hgf : g �
   rw [negPart_apply]
   linarith
 
-/-- On a nonnegative `f`, the negative part of `Λ` is at most every upper bound of `-Λ` on
-`[0, f]`. -/
+/-- On a nonnegative {lean}`f`, the negative part of {lean}`Λ` is at most every upper bound of
+$`-\Lambda` on $`[0, f]`. -/
 theorem negPart_apply_le {f : C_c(X, ℝ)} (hf : 0 ≤ f) {c : ℝ}
     (h : ∀ g : C_c(X, ℝ), 0 ≤ g → g ≤ f → -Λ g ≤ c) : negPart Λ hΛ f ≤ c := by
   rw [negPart_apply, sub_le_iff_le_add]
@@ -216,7 +230,8 @@ theorem negPart_apply_le {f : C_c(X, ℝ)} (hf : 0 ≤ f) {c : ℝ}
   rw [map_sub] at this
   linarith
 
-/-- On a nonnegative `f`, the negative part of `Λ` is the supremum of `-Λ` over `[0, f]`. -/
+/-- On a nonnegative {lean}`f`, the negative part of {lean}`Λ` is the supremum of $`-\Lambda` over
+$`[0, f]`. -/
 theorem negPart_apply_of_nonneg {f : C_c(X, ℝ)} (hf : 0 ≤ f) :
     negPart Λ hΛ f = ⨆ g : Icc 0 f, -Λ g := by
   have : Nonempty (Icc 0 f) := ⟨⟨0, le_rfl, hf⟩⟩
@@ -228,8 +243,8 @@ theorem negPart_apply_of_nonneg {f : C_c(X, ℝ)} (hf : 0 ≤ f) :
       le_ciSup (f := fun g : Icc 0 f => -Λ g) hbdd ⟨g, hg, hgf⟩)
     (ciSup_le fun g => neg_apply_le_negPart_apply hΛ g.property.1 g.property.2)
 
-/-- **Minimality of the negative part**: a positive functional dominating `-Λ` on nonnegative
-functions dominates the negative part of `Λ` there. -/
+/-- *Minimality of the negative part*: a positive functional dominating $`-\Lambda` on nonnegative
+functions dominates the negative part of {lean}`Λ` there. -/
 theorem negPart_apply_le_of_le (P : C_c(X, ℝ) →ₚ[ℝ] ℝ) (hP : ∀ f, 0 ≤ f → -Λ f ≤ P f)
     {f : C_c(X, ℝ)} (hf : 0 ≤ f) : negPart Λ hΛ f ≤ P f :=
   negPart_apply_le hΛ hf fun g hg hgf => (hP g hg).trans (OrderHomClass.mono P hgf)
@@ -238,9 +253,9 @@ section Measure
 
 variable [T2Space X] [LocallyCompactSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- The **Riesz–Markov–Kakutani representation theorem** for an order-bounded linear functional
-`Λ` on `C_c(X, ℝ)`: `Λ` is integration against the Riesz measure of its positive part minus
-integration against the Riesz measure of its negative part. -/
+/-- The *Riesz–Markov–Kakutani representation theorem* for an order-bounded linear functional
+{lean}`Λ` on $`C_c(X, \mathbb{R})`: {lean}`Λ` is integration against the Riesz measure of its
+positive part minus integration against the Riesz measure of its negative part. -/
 theorem integral_rieszMeasure_posPart_sub_integral_rieszMeasure_negPart (f : C_c(X, ℝ)) :
     ∫ x, f x ∂(_root_.RealRMK.rieszMeasure (posPart Λ hΛ)) -
       ∫ x, f x ∂(_root_.RealRMK.rieszMeasure (negPart Λ hΛ)) = Λ f := by
@@ -248,9 +263,9 @@ theorem integral_rieszMeasure_posPart_sub_integral_rieszMeasure_negPart (f : C_c
     posPart_sub_negPart_apply]
 
 variable (Λ) in
-/-- A linear functional on `C_c(X, ℝ)` is the difference of the integrals against two regular
-measures if and only if it is order bounded, that is, bounded above on every order interval
-`[0, f]`. The two measures need not be finite. -/
+/-- A linear functional on $`C_c(X, \mathbb{R})` is the difference of the integrals against two
+regular measures if and only if it is order bounded, that is, bounded above on every order interval
+$`[0, f]`. The two measures need not be finite. -/
 theorem forall_bddAbove_image_Icc_iff_exists_regular :
     (∀ f : C_c(X, ℝ), BddAbove (Λ '' Icc 0 f)) ↔
       ∃ μ ν : Measure X, μ.Regular ∧ ν.Regular ∧

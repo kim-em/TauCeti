@@ -9,11 +9,13 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrating finite sums over sliding windows
 
-For each frequency `f n`, the centres of windows containing it form an interval of
-length `2r`. This gives the Bochner integral of a finite sliding sum, as well as an
+For each frequency $`f(n)`, the centres of windows containing it form an interval of
+length $`2r`. This gives the Bochner integral of a finite sliding sum, as well as an
 integrated energy bound from a pointwise estimate on each short sum.
 -/
 
@@ -24,8 +26,8 @@ open scoped ENNReal
 
 namespace Finset
 
-/-- A short sum over frequencies in `[x - r, x + r)` is the sum of the coefficient
-indicators of the corresponding centre intervals `(f n - r, f n + r]`, evaluated at `x`. -/
+/-- A short sum over frequencies in $`[x - r, x + r)` is the sum of the coefficient
+indicators of the corresponding centre intervals $`(f(n) - r, f(n) + r]`, evaluated at {lean}`x`. -/
 theorem sum_filter_mem_Ico_eq_sum_indicator {ι E : Type*} [AddCommMonoid E]
     (S : Finset ι) (a : ι → E) (f : ι → ℝ) (r x : ℝ) :
     (∑ n ∈ S with f n ∈ Set.Ico (x - r) (x + r), a n) =
@@ -47,7 +49,7 @@ theorem memLp_sum_filter_mem_Ico {ι E : Type*} [NormedAddCommGroup E]
     (ae_of_all _ fun x ↦ (sum_filter_mem_Ico_eq_sum_indicator S a f r x).symm)
 
 /-- Integrating the short sums of a sequence against Lebesgue measure on the centres
-counts every coefficient with weight `2r`. -/
+counts every coefficient with weight $`2r`. -/
 theorem integral_sum_filter_mem_Ico {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (S : Finset ι) (a : ι → E) (f : ι → ℝ) {r : ℝ} (hr : 0 ≤ r) :
     (∫ x : ℝ, ∑ n ∈ S with f n ∈ Set.Ico (x - r) (x + r), a n) = (2 * r) • ∑ n ∈ S, a n := by
@@ -67,8 +69,8 @@ theorem integral_sum_filter_mem_Ico {ι E : Type*} [NormedAddCommGroup E] [Norme
       rw [integral_indicator_const _ measurableSet_Ioc, Real.volume_real_Ioc, hlen,
         max_eq_left (by positivity)]
 
-/-- A pointwise short-sum energy bound with constant `C` integrates to a bound with
-constant `2r C`. This applies in particular to the local large sieve on a logarithmic
+/-- A pointwise short-sum energy bound with constant {lean}`C` integrates to a bound with
+constant {lean}`2 * r * C`. This applies in particular to the local large sieve on a logarithmic
 frequency window. -/
 theorem integral_sum_mul_norm_sum_filter_mem_Ico_sq_le {ι κ E : Type*} [NormedAddCommGroup E]
     (P : Finset ι) (S : Finset κ) (w : ι → ℝ) (b : ι → κ → E) (a f : κ → ℝ) {r C : ℝ}

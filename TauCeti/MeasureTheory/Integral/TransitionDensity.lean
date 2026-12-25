@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterating successive-difference density integrals
 
-The deterministic zero and successor formulas peel coordinates from a density integral,
-without any probability-space hypotheses. `TauCeti.transitionRectangleLIntegral` records the
-resulting iterated integral on a rectangle, starting at a deterministic initial value.
+The deterministic zero and successor formulas peel coordinates from a density integral, without any
+probability-space hypotheses. {forward}`TauCeti.transitionRectangleLIntegral` records the resulting
+iterated integral on a rectangle, starting at a deterministic initial value.
 -/
 
 public section
@@ -105,9 +108,9 @@ theorem setLIntegral_prod_sub_cons_succ {n : ℕ} {p : Fin (n + 1) → ℝ → �
   simpa only [one_mul] using
     setLIntegral_mul_prod_sub_cons_succ hp a (F := fun _ ↦ 1) measurable_const B
 
-/-- The iterated transition-density lower integral over the coordinate sets `B`, starting at `a`.
-The functions `p` are increment densities: the first step uses `p 0 (x - a)`, then each step
-uses the difference from the preceding coordinate. There is no time-zero density. -/
+/-- The iterated transition-density lower integral over the coordinate sets {lean}`B`, starting at
+{lean}`a`. The functions {lean}`p` are increment densities: the first step uses $`p(0, x - a)`, then
+each step uses the difference from the preceding coordinate. There is no time-zero density. -/
 noncomputable def transitionRectangleLIntegral : {n : ℕ} →
     (p : Fin n → ℝ → ℝ≥0∞) → (a : ℝ) → (B : Fin n → Set ℝ) → ℝ≥0∞
   | 0, _, _, _ => 1
@@ -143,7 +146,7 @@ theorem measurable_transitionRectangleLIntegral {n : ℕ} {p : Fin n → ℝ →
     exact hf.lintegral_prod_right' (ν := volume.restrict (B 0))
 
 /-- The joint successive-difference integral on a rectangle equals its fully iterated
-transition integral, including the zero-coordinate (`n = 0`) case. -/
+transition integral, including the zero-coordinate ($`n = 0`) case. -/
 theorem setLIntegral_prod_sub_cons_eq_transitionRectangleLIntegral {n : ℕ}
     {p : Fin n → ℝ → ℝ≥0∞} (hp : ∀ i, Measurable (p i)) (a : ℝ)
     (B : Fin n → Set ℝ) :

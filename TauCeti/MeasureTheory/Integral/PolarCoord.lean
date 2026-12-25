@@ -18,36 +18,41 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Topology.MetricSpace.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar integration over a closed annulus
 
 The polar-coordinate change of variables for a translated closed annulus is the integral on
-`[a, b] × [-π, π]` with radial Jacobian `r`, when `a ≥ 0`; for its closed upper half
-`{z | z₀.im ≤ z.im}` it is the integral on `[a, b] × [0, π]`
-(`Complex.integral_comp_polarCoord_symm_Icc_zero_pi`). The two angular endpoints have
-measure zero, so the closed polar rectangle gives the same integral as the slit-plane chart.
-This form of Mathlib's `Complex.integral_comp_polarCoord_symm` is suitable for combining polar
-integration with Green's formula on a rectangle, without extending a map across the inner disc.
-For a density in a real normed space that is integrable on the closed annulus,
-`TauCeti.integral_annulus_eq_integral_circleMap` expresses the same integral as an iterated
+$`[a, b] \times [-\pi, \pi]` with radial Jacobian $`r`, when $`a \ge 0`; for its closed upper half
+{forward_lean (ns := TauCeti)}`{z : ℂ | (z₀ : ℂ).im ≤ z.im}` it is the integral on
+$`[a, b] \times [0, \pi]` ({forward}`Complex.integral_comp_polarCoord_symm_Icc_zero_pi`). The two
+angular endpoints have measure zero, so the closed polar rectangle gives the same integral as the
+slit-plane chart. This form of Mathlib's {name}`Complex.integral_comp_polarCoord_symm` is suitable
+for combining polar integration with Green's formula on a rectangle, without extending a map across
+the inner disc. For a density in a real normed space that is integrable on the closed annulus,
+{forward}`TauCeti.integral_annulus_eq_integral_circleMap` expresses the same integral as an iterated
 integral with the radial variable outermost, and
-`TauCeti.integral_upperHalfAnnulus_eq_integral_circleMap` does the same on its closed upper half,
-with the angular variable running over `[0, π]`. The complex polar pullback with radial Jacobian is
-integrable on the polar chart exactly when the planar function is integrable
-(`TauCeti.integrableOn_comp_complexPolarCoord_symm_iff`). For a radial function,
-`TauCeti.integral_fun_norm_complex` reduces the integral over `ℂ` to `2π` times its radial
-integral against `r`; for instance, the integral of `(1 + |w|²)⁻¹` over the closed disc of
-radius `a` is `π log (1 + a²)` (`TauCeti.setIntegral_closedBall_inv_one_add_sq_norm`).
-For a function of `|w|²` times a monomial `w ^ a * conj w ^ b`,
-`TauCeti.integral_fun_sq_norm_mul_pow_mul_conj_pow` separates the angle from the radius: the
-integral vanishes unless `a = b`, and is then `π` times an integral in `t = |w|²`;
-`TauCeti.setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow` is the same on a disc about `0`.
+{forward}`TauCeti.integral_upperHalfAnnulus_eq_integral_circleMap` does the same on its closed upper
+half, with the angular variable running over $`[0, \pi]`. The complex polar pullback with radial
+Jacobian is integrable on the polar chart exactly when the planar function is integrable
+({forward}`TauCeti.integrableOn_comp_complexPolarCoord_symm_iff`). For a radial function,
+{forward}`TauCeti.integral_fun_norm_complex` reduces the integral over $`\mathbb{C}` to $`2\pi`
+times its radial integral against $`r`; for instance, the integral of $`(1 + |w|^2)^{-1}` over the
+closed disc of radius $`a` is $`\pi \log (1 + a^2)`
+({forward}`TauCeti.setIntegral_closedBall_inv_one_add_sq_norm`). For a function of $`|w|^2` times a
+monomial $`w^a \cdot \operatorname{conj}(w)^b`,
+{forward}`TauCeti.integral_fun_sq_norm_mul_pow_mul_conj_pow` separates the angle from the radius:
+the integral vanishes unless $`a = b`, and is then $`\pi` times an integral in $`t = |w|^2`;
+{forward}`TauCeti.setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow` is the same on a disc about
+$`0`.
 
-The identity `LinearMap.apply_exp_circleMap_sub_swap` evaluates the alternating part of a
-bilinear pairing on the radial and angular vectors as its value on `1` and `Complex.I`,
+The identity {forward}`LinearMap.apply_exp_circleMap_sub_swap` evaluates the alternating part of a
+bilinear pairing on the radial and angular vectors as its value on $`1` and {name}`Complex.I`,
 multiplied by the radial Jacobian. The vector formulas live in
-`TauCeti.Analysis.SpecialFunctions.Complex.PolarCoord`.
+{module}`TauCeti.Analysis.SpecialFunctions.Complex.PolarCoord`.
 -/
 
 public section
@@ -71,16 +76,16 @@ theorem add_polarCoord_symm_mem_annulus (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a)
   rw [add_polarCoord_symm_eq_circleMap]
   exact circleMap_mem_setOf_le_norm_sub_le ha hp p.2
 
-/-- A polar point of the rectangle `[a, b] × [0, π]`, with `0 ≤ a`, maps into the closed upper
-half of the annulus. -/
+/-- A polar point of the rectangle $`[a, b] \times [0, \pi]`, with $`0 \le a`, maps into the closed
+upper half of the annulus. -/
 theorem add_polarCoord_symm_mem_upperHalfAnnulus (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a)
     {p : ℝ × ℝ} (hp : p ∈ Icc (a, 0) (b, π)) :
     z₀ + Complex.polarCoord.symm p ∈ {z : ℂ | z₀.im ≤ z.im ∧ a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b} := by
   rw [add_polarCoord_symm_eq_circleMap]
   exact circleMap_mem_upperHalfAnnulus ha ⟨hp.1.1, hp.2.1⟩ ⟨hp.1.2, hp.2.2⟩
 
-/-- A polar point of the open rectangle `(a, b) × (0, π)`, with `0 ≤ a`, maps into the open
-upper half-annulus of radii `a` and `b` about `z₀`. -/
+/-- A polar point of the open rectangle $`(a, b) \times (0, \pi)`, with $`0 \le a`, maps into the
+open upper half-annulus of radii {lean}`a` and {lean}`b` about {lean}`z₀`. -/
 theorem add_polarCoord_symm_mem_openUpperHalfAnnulus (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a)
     {p : ℝ × ℝ} (hp : p ∈ Ioo a b ×ˢ Ioo 0 π) :
     z₀ + Complex.polarCoord.symm p ∈ {z : ℂ | z₀.im < z.im ∧ a < ‖z - z₀‖ ∧ ‖z - z₀‖ < b} := by
@@ -90,9 +95,9 @@ theorem add_polarCoord_symm_mem_openUpperHalfAnnulus (z₀ : ℂ) {a b : ℝ} (h
     add_polarCoord_symm_eq_circleMap, circleMap_im, lt_add_iff_pos_right]
   exact ⟨mul_pos hr (Real.sin_pos_of_pos_of_lt_pi hθ₁ hθ₂), hr₁, hr₂⟩
 
-/-- The alternating part of a bilinear map, after a real-linear map `L`, evaluated
-on the radial and angular polar-coordinate vectors is the radius times its value on `1` and `I`.
-The identity holds for every real radius, including zero and negative radii. -/
+/-- The alternating part of a bilinear map, after a real-linear map {lean}`L`, evaluated on the
+radial and angular polar-coordinate vectors is the radius times its value on $`1` and {name}`I`. The
+identity holds for every real radius, including zero and negative radii. -/
 theorem _root_.LinearMap.apply_exp_circleMap_sub_swap
     {V W : Type*} [AddCommMonoid V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
     (B : V →ₗ[ℝ] V →ₗ[ℝ] W) (L : ℂ →ₗ[ℝ] V) (r θ : ℝ) :
@@ -144,9 +149,9 @@ theorem _root_.MeasureTheory.Integrable.integral_eq_integral_circleMap {f : ℂ 
     ← integral_Ioc_eq_integral_Ioo,
     intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -π ≤ π)]
 
-/-- Polar integration over a region `S` whose polar points in the slit-plane chart are exactly
-those of `[a, b] × T`, for an angular set `T` that agrees almost everywhere with its part in
-`(-π, π)`. -/
+/-- Polar integration over a region {lean}`S` whose polar points in the slit-plane chart are exactly
+those of $`[a, b] \times T`, for an angular set {lean}`T` that agrees almost everywhere with its
+part in $`(-\pi, \pi)`. -/
 private theorem integral_comp_polarCoord_symm_prod (f : ℂ → W) (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a)
     {T : Set ℝ} (hT : MeasurableSet T) (hTae : Ioo (-π) π ∩ T =ᵐ[volume] T) {S : Set ℂ}
     (hS : MeasurableSet S)
@@ -176,9 +181,9 @@ private theorem integral_comp_polarCoord_symm_prod (f : ℂ → W) (z₀ : ℂ) 
   rw [he, Measure.volume_eq_prod]
   exact setIntegral_congr_set (Measure.set_prod_ae_eq hrad hTae).symm
 
-/-- Polar integration over the closed annulus of radii `a` and `b` about `z₀`, with radial
-Jacobian `p.1`, including the disc case `a = 0`. The angular interval includes both endpoints,
-whose contribution is null. -/
+/-- Polar integration over the closed annulus of radii {lean}`a` and {lean}`b` about {lean}`z₀`,
+with radial Jacobian $`p_1`, including the disc case $`a = 0`. The angular interval includes both
+endpoints, whose contribution is null. -/
 theorem integral_comp_polarCoord_symm_Icc (f : ℂ → W) (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a) :
     (∫ p in Icc (a, -π) (b, π), p.1 • f (z₀ + Complex.polarCoord.symm p)) =
       ∫ z in {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, f z := by
@@ -192,9 +197,9 @@ theorem integral_comp_polarCoord_symm_Icc (f : ℂ → W) (z₀ : ℂ) {a b : �
   · simp only [mem_ofPred_eq, add_sub_cancel_left, Complex.norm_polarCoord_symm, abs_of_pos hr]
     exact ⟨fun h ↦ ⟨h, Ioo_subset_Icc_self hθ⟩, And.left⟩
 
-/-- Polar integration over the closed upper half of the annulus of radii `a` and `b` about `z₀`,
-with radial Jacobian `p.1`, including the half-disc case `a = 0`. The angular interval `[0, π]`
-includes both endpoints, whose contribution is null. -/
+/-- Polar integration over the closed upper half of the annulus of radii {lean}`a` and {lean}`b`
+about {lean}`z₀`, with radial Jacobian $`p_1`, including the half-disc case $`a = 0`. The angular
+interval $`[0, \pi]` includes both endpoints, whose contribution is null. -/
 theorem integral_comp_polarCoord_symm_Icc_zero_pi (f : ℂ → W) (z₀ : ℂ) {a b : ℝ} (ha : 0 ≤ a) :
     (∫ p in Icc (a, 0) (b, π), p.1 • f (z₀ + Complex.polarCoord.symm p)) =
       ∫ z in {z : ℂ | z₀.im ≤ z.im ∧ a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, f z := by
@@ -229,10 +234,10 @@ open Complex
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The radial step of polar Fubini over a region `S` meeting each circle of radius `r > 0` only
-when `r ∈ [a, b]`: if, for such radii, the angular integral of `S.indicator f` over the whole
-circle is a quantity `G r`, then the integral of `f` over `S` is the radial integral of `r • G r`
-over `[a, b]`. -/
+/-- The radial step of polar Fubini over a region {lean}`S` meeting each circle of radius $`r > 0`
+only when $`r \in [a, b]`: if, for such radii, the angular integral of {lean}`S.indicator f` over
+the whole circle is a quantity $`G(r)`, then the integral of {lean}`f` over {lean}`S` is the radial
+integral of $`r \cdot G r` over $`[a, b]`. -/
 private theorem integral_eq_intervalIntegral_of_eqOn_indicator {f : ℂ → F} {z₀ : ℂ} {a b : ℝ}
     {S : Set ℂ} {G : ℝ → F} (ha : 0 ≤ a) (hab : a ≤ b) (hS : MeasurableSet S)
     (hf : IntegrableOn f S)
@@ -247,7 +252,7 @@ private theorem integral_eq_intervalIntegral_of_eqOn_indicator {f : ℂ → F} {
   rw [integral_Icc_eq_integral_Ioc, intervalIntegral.integral_of_le hab]
 
 /-- Polar Fubini for a density integrable on a closed annulus in a real normed space, including
-the disc case `a = 0`, with the radial integral outermost and the angular variable running once
+the disc case $`a = 0`, with the radial integral outermost and the angular variable running once
 around the circle. Angular slices are understood almost everywhere in the radius. -/
 theorem integral_annulus_eq_integral_circleMap {f : ℂ → F} {z₀ : ℂ} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
@@ -265,8 +270,8 @@ theorem integral_annulus_eq_integral_circleMap {f : ℂ → F} {z₀ : ℂ} {a b
   · simp [indicator_of_notMem h, indicator_of_notMem (mt (hmem _).1 h)]
 
 /-- Polar Fubini for a density integrable on the closed upper half of an annulus in a real normed
-space, including the half-disc case `a = 0`, with the radial integral outermost and the angular
-variable running over the half-circle `[0, π]`. Angular slices are understood almost everywhere
+space, including the half-disc case $`a = 0`, with the radial integral outermost and the angular
+variable running over the half-circle $`[0, \pi]`. Angular slices are understood almost everywhere
 in the radius. -/
 theorem integral_upperHalfAnnulus_eq_integral_circleMap {f : ℂ → F} {z₀ : ℂ} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
@@ -302,16 +307,17 @@ theorem integral_upperHalfAnnulus_eq_integral_circleMap {f : ℂ → F} {z₀ : 
     refine (smul_eq_zero_of_right _ (setIntegral_eq_zero_of_forall_eq_zero fun θ hθ ↦ ?_))
     exact indicator_of_notMem (fun h' ↦ h ((hmem θ hθ).1 h').1) _
 
-/-- Polar coordinates on `ℂ` for a radial function: the integral of a function of `‖z‖` is `2π`,
-the length of the unit circle, times its radial integral against `r`. No integrability is
-assumed: when one side is not integrable, neither is the other and both are `0`. -/
+/-- Polar coordinates on $`\mathbb{C}` for a radial function: the integral of a function of $`\|z\|`
+is $`2\pi`, the length of the unit circle, times its radial integral against $`r`. No integrability
+is assumed: when one side is not integrable, neither is the other and both are $`0`. -/
 theorem integral_fun_norm_complex (f : ℝ → F) :
     ∫ z : ℂ, f ‖z‖ = (2 * π) • ∫ r in Ioi (0 : ℝ), r • f r := by
   rw [integral_fun_norm_addHaar volume f, Complex.finrank_real_complex,
     Complex.volume_real_ball 0 zero_le_one, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
   norm_num
 
-/-- The integral of `(1 + |w|²)⁻¹` over the closed disc `|w| ≤ a` of `ℂ` is `π log (1 + a²)`. -/
+/-- The integral of $`(1 + |w|^2)^{-1}` over the closed disc $`|w| \le a` of $`\mathbb{C}` is
+$`\pi \log (1 + a^2)`. -/
 theorem setIntegral_closedBall_inv_one_add_sq_norm {a : ℝ} (ha : 0 ≤ a) :
     ∫ w in Metric.closedBall (0 : ℂ) a, (1 + ‖w‖ ^ 2)⁻¹ = π * Real.log (1 + a ^ 2) := by
   set f : ℝ → ℝ := (Iic a).indicator fun r ↦ (1 + r ^ 2)⁻¹
@@ -345,11 +351,11 @@ theorem setIntegral_closedBall_inv_one_add_sq_norm {a : ℝ} (ha : 0 ≤ a) :
 
 open scoped ComplexConjugate
 
-/-- Polar coordinates on `ℂ` for a function of `|w|²` times a monomial `w ^ a * conj w ^ b`: the
-integral vanishes unless `a = b`, and for `a = b` it is `π` times the integral of `g t * t ^ a`
-over `t > 0`. No integrability is assumed. When `a = b`, nonintegrability on one side implies
-nonintegrability on the other, so both integrals are `0`. For `a ≠ b`, the integral vanishes
-without any integrability assumption. -/
+/-- Polar coordinates on $`\mathbb{C}` for a function of $`|w|^2` times a monomial
+$`w^a \cdot \operatorname{conj}(w)^b`: the integral vanishes unless $`a = b`, and for $`a = b` it is
+$`\pi` times the integral of $`g(t) \cdot t^a` over $`t > 0`. No integrability is assumed. When
+$`a = b`, nonintegrability on one side implies nonintegrability on the other, so both integrals are
+$`0`. For $`a \ne b`, the integral vanishes without any integrability assumption. -/
 theorem integral_fun_sq_norm_mul_pow_mul_conj_pow (g : ℝ → ℂ) (a b : ℕ) :
     ∫ w : ℂ, g (‖w‖ ^ 2) * w ^ a * conj w ^ b =
       if a = b then π * ∫ t in Ioi (0 : ℝ), g t * t ^ a else 0 := by
@@ -401,9 +407,9 @@ theorem integral_fun_sq_norm_mul_pow_mul_conj_pow (g : ℝ → ℂ) (a b : ℕ) 
     ring
   · rw [mul_zero]
 
-/-- The integral over the disc `|w| < R` of a function of `|w|²` times a monomial
-`w ^ a * conj w ^ b` vanishes unless `a = b`, and for `a = b` it is `π` times the integral of
-`g t * t ^ a` over `0 < t < R ^ 2`. No integrability is assumed. -/
+/-- The integral over the disc $`|w| < R` of a function of $`|w|^2` times a monomial
+$`w^a \cdot \operatorname{conj}(w)^b` vanishes unless $`a = b`, and for $`a = b` it is $`\pi` times
+the integral of $`g(t) \cdot t^a` over $`0 < t < R^2`. No integrability is assumed. -/
 theorem setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow (g : ℝ → ℂ) (a b : ℕ) {R : ℝ}
     (hR : 0 ≤ R) :
     ∫ w in Metric.ball (0 : ℂ) R, g (‖w‖ ^ 2) * w ^ a * conj w ^ b =

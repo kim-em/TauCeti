@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.MeasureTheory.Function.L1Space.Integrable
 
-/-!
-# Product integrability of kernels at `Lᵖ` radii
+set_option doc.verso true
 
-A measurable scalar kernel evaluated at the norms of two `Lᵖ` functions is jointly integrable
+/-!
+# Product integrability of kernels at $`L^p` radii
+
+A measurable scalar kernel evaluated at the norms of two $`L^p` functions is jointly integrable
 if its positive-scale fibres are integrable and their absolute integrals are bounded by
-`C * (x ^ p + y ^ p)`. This criterion permits Fubini arguments for radial kernels without
+$`C \cdot (x^p + y^p)`. This criterion permits Fubini arguments for radial kernels without
 assuming second moments of the functions.
 -/
 
@@ -29,7 +31,7 @@ variable {Ω E F : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {f : Ω → E} {g : Ω → F} {p : ℝ}
 
 /-- A measurable kernel with integrable positive-scale fibres and an absolute-integral bound
-by `C * (x ^ p + y ^ p)` is jointly integrable when its radii are norms of `Lᵖ` functions.
+by $`C \cdot (x^p + y^p)` is jointly integrable when its radii are norms of $`L^p` functions.
 The base measure can be arbitrary. -/
 theorem integrable_prod_norm_comp_of_integral_abs_le {K : ℝ → ℝ → ℝ → ℝ} {C : ℝ}
     (hp : 0 < p) (hK : Measurable (fun z : ℝ × ℝ × ℝ ↦ K z.1 z.2.1 z.2.2))

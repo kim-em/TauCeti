@@ -7,19 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import TauCeti.Data.ENat.LeastBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the least natural number satisfying a predicate
 
-For a family of predicates `P n : α → Prop`, the map `a ↦ leastENatBound (P · a)` sends `a` to
-the least `n` with `P n a`, and to `⊤` when there is none. It is measurable when each set
-`{a | P n a}` is measurable. A random time defined as the first time at which an event occurs
-has this form.
+For a family of predicates $`P(n) : \alpha \to \mathrm{Prop}`, the map
+$`a \mapsto \operatorname{leastENatBound}(P(\cdot, a))` sends $`a` to the least $`n` with
+$`P(n, a)`, and to $`\top` when there is none. It is measurable when each set $`\{a \mid P(n, a)\}`
+is measurable. A random time defined as the first time at which an event occurs has this form.
 
 ## Main statements
 
-* `TauCeti.measurable_leastENatBound`: the least bound of a family of measurable predicates is a
-  measurable map into `ℕ∞`.
+* {forward}`TauCeti.measurable_leastENatBound`: the least bound of a family of measurable predicates
+  is a measurable map into {lean}`ℕ∞`.
 -/
 
 public section

@@ -13,61 +13,73 @@ import Mathlib.MeasureTheory.Integral.Marginal
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of a parallelepiped and the Gram determinant
 
 In a finite-dimensional real inner product space, the volume measure gives measure one to the
-parallelepiped spanned by an orthonormal basis (`OrthonormalBasis.volume_parallelepiped`). For an
-arbitrary family `v` of as many vectors as the dimension, the parallelepiped it spans has volume
-`√(det G)`, where `G` is the Gram matrix `⟪vᵢ, vⱼ⟫` of `v`; both sides vanish when `v` is linearly
-dependent. For a basis `b` this says that the volume measure is `√(det G)` times the additive Haar
-measure `b.addHaar` normalized by `b`.
+parallelepiped spanned by an orthonormal basis ({name}`OrthonormalBasis.volume_parallelepiped`). For
+an arbitrary family $`v` of as many vectors as the dimension, the parallelepiped it spans has volume
+$`\sqrt{\det G}`, where $`G` is the Gram matrix $`\langle v_i, v_j \rangle` of $`v`; both sides
+vanish when $`v` is linearly dependent. For a basis $`b` this says that the volume measure is
+$`\sqrt{\det G}` times the additive Haar measure
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.OfBasis")}`Module.Basis.addHaar` of $`b`
+normalized by $`b`.
 
 This converts integrals against a basis-normalized Haar measure, such as the coordinate measure
 in which a Riemannian volume density is expressed, into integrals against the volume measure.
 
-The volume of an `L²` product `PiLp 2 F` of finitely many finite-dimensional real inner product
-spaces is the product of the volumes of the factors. Mathlib proves this for real factors, that is
-for `EuclideanSpace ℝ ι`. The general form covers `EuclideanSpace ℂ ι`, whose volume is thereby
-the product of the Lebesgue measures of its complex coordinates; this is how sets cut out by
-conditions on single coordinates, such as polydiscs, are measured.
+The volume of an $`L^2` product {forward_lean}`PiLp 2 F` of finitely many finite-dimensional real
+inner product spaces is the product of the volumes of the factors. Mathlib proves this for real
+factors, that is for {forward_lean}`EuclideanSpace ℝ ι`. The general form covers
+{forward_lean}`EuclideanSpace ℂ ι`, whose volume is thereby the product of the Lebesgue measures of
+its complex coordinates; this is how sets cut out by conditions on single coordinates, such as
+polydiscs, are measured.
 
 ## Main results
 
-* `TauCeti.volume_parallelepiped`: the parallelepiped spanned by `v` has volume `√(det G)`.
-* `TauCeti.volume_eq_one_of_subsingleton`: in a zero-dimensional space every nonempty set has
-  volume one.
-* `TauCeti.volume_setOf_apply_mem_eq_zero`: in `EuclideanSpace ℝ ι`, the points whose `i`-th
-  coordinate lies in a null set of `ℝ` form a null set.
-* `TauCeti.lintegral_le_lintegral_of_forall_lintegral_update_le`: in `EuclideanSpace ℝ ι`, with any
-  additive Haar measure, integrals compare as their integrals along the lines of one coordinate do.
-* `TauCeti.volume_ball_eq_of_finrank_eq`, `TauCeti.volume_closedBall_eq_of_finrank_eq`: in
-  finite-dimensional real inner product spaces of the same dimension, open (respectively closed)
-  balls of the same radius have equal volume.
-* `Module.Basis.ofReal_sqrt_det_gram_mul_addHaar_preimage_ball`: the Gram density times the
+* {forward}`TauCeti.volume_parallelepiped`: the parallelepiped spanned by $`v` has volume
+  $`\sqrt{\det G}`.
+* {forward}`TauCeti.volume_eq_one_of_subsingleton`: in a zero-dimensional space every nonempty set
+  has volume one.
+* {forward}`TauCeti.volume_setOf_apply_mem_eq_zero`: in {forward_lean}`EuclideanSpace ℝ ι`, the
+  points whose $`i`-th coordinate lies in a null set of $`\mathbb{R}` form a null set.
+* {forward}`TauCeti.lintegral_le_lintegral_of_forall_lintegral_update_le`: in
+  {forward_lean}`EuclideanSpace ℝ ι`, with any additive Haar measure, integrals compare as their
+  integrals along the lines of one coordinate do.
+* {forward}`TauCeti.volume_ball_eq_of_finrank_eq`,
+  {forward}`TauCeti.volume_closedBall_eq_of_finrank_eq`: in finite-dimensional real inner product
+  spaces of the same dimension, open (respectively closed) balls of the same radius have equal
+  volume.
+* {forward}`Module.Basis.ofReal_sqrt_det_gram_mul_addHaar_preimage_ball`: the Gram density times the
   measure of a linear preimage of a ball is its Euclidean volume.
-* `Module.Basis.volume_eq_smul_addHaar`: the volume measure is `√(det G) • b.addHaar`.
-* `TauCeti.measurePreserving_transvectionL`: a transvection `x ↦ x + ⟪ν, x⟫ s` with
-  `⟪ν, s⟫ = 0` preserves every additive Haar measure.
-* `TauCeti.measurableEmbedding_transvectionL`: such a transvection is a measurable embedding.
-* `AffineIsometryEquiv.measurePreserving`: affine isometries preserve the volume measure, extending
-  Mathlib's `LinearIsometryEquiv.measurePreserving` by a translation.
-* `AffineIsometryEquiv.isFiniteMeasure_volume_restrict_preimage`: an affine-isometric preimage of
-  a bounded set has finite volume.
-* `Submodule.ae_of_ae_orthogonalProjectionOnto_prod`: a property of almost every point of a
-  space linearly isomorphic to `K × Kᗮ` holds, for almost every `a`, at the image of the
-  components of `a` along `K` and `Kᗮ`.
-* `MeasureTheory.Measure.addHaar_setOf_fst_eq`: a hyperplane `{a} × E` of the Euclidean product
-  `ℝ × E` is null for every additive Haar measure.
-* `MeasureTheory.Measure.addHaar_setOf_inner_eq`: so is a hyperplane `{y | ⟪y, ν⟫ = c}` with
-  `ν ≠ 0`.
-* `PiLp.volume_preserving_symm_measurableEquiv_toLp`: the volume of `PiLp 2 F` is the product of
-  the volumes of the factors.
+* {forward}`Module.Basis.volume_eq_smul_addHaar`: the volume measure is $`\sqrt{\det G}` times
+  {name (scope := "Mathlib.MeasureTheory.Measure.Haar.OfBasis")}`Module.Basis.addHaar` of $`b`.
+* {forward}`TauCeti.measurePreserving_transvectionL`: a transvection
+  $`x \mapsto x + \langle \nu, x \rangle s` with $`\langle \nu, s \rangle = 0` preserves every
+  additive Haar measure.
+* {forward}`TauCeti.measurableEmbedding_transvectionL`: such a transvection is a measurable
+  embedding.
+* {forward}`AffineIsometryEquiv.measurePreserving`: affine isometries preserve the volume measure,
+  extending Mathlib's {name}`LinearIsometryEquiv.measurePreserving` by a translation.
+* {forward}`AffineIsometryEquiv.isFiniteMeasure_volume_restrict_preimage`: an affine-isometric
+  preimage of a bounded set has finite volume.
+* {forward}`Submodule.ae_of_ae_orthogonalProjectionOnto_prod`: a property of almost every point of a
+  space linearly isomorphic to $`K \times K^\perp` holds, for almost every $`a`, at the image of the
+  components of $`a` along $`K` and $`K^\perp`.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_fst_eq`: a hyperplane $`\{a\} \times E` of the
+  Euclidean product $`\mathbb{R} \times E` is null for every additive Haar measure.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_inner_eq`: so is a hyperplane
+  $`\{y \mid \langle y, \nu \rangle = c\}` with $`\nu \ne 0`.
+* {forward}`PiLp.volume_preserving_symm_measurableEquiv_toLp`: the volume of
+  {forward_lean}`PiLp 2 F` is the product of the volumes of the factors.
 
 ## References
 
-* F. R. Gantmacher, *The Theory of Matrices*, Vol. 1, Chelsea, 1959, Chapter IX, §5 (the Gram
+* F. R. Gantmacher, _The Theory of Matrices_, Vol. 1, Chelsea, 1959, Chapter IX, §5 (the Gram
   determinant as the squared volume of a parallelepiped).
 -/
 
@@ -129,8 +141,8 @@ theorem volume_parallelepiped (v : ι → E) (hv : Fintype.card ι = finrank ℝ
     mul_one, ← f.normDet_eq_abs_det, hf, ← hsq, Real.sqrt_sq f.normDet_nonneg]
 
 open scoped RealInnerProductSpace in
-/-- For `⟪ν, s⟫ = 0`, the transvection `x ↦ x + ⟪ν, x⟫ s` has determinant one, so it preserves
-every additive Haar measure. -/
+/-- For {lean}`⟪ν, s⟫ = 0`, the transvection $`x \mapsto x + \langle \nu, x \rangle s` has
+determinant one, so it preserves every additive Haar measure. -/
 theorem measurePreserving_transvectionL (μ : Measure E) [μ.IsAddHaarMeasure] {ν s : E}
     (h : ⟪ν, s⟫ = 0) : MeasurePreserving (transvectionL ν s) μ μ := by
   simpa using (ContinuousAffineMap.measurePreserving_iff_abs_det_eq_one μ
@@ -138,8 +150,9 @@ theorem measurePreserving_transvectionL (μ : Measure E) [μ.IsAddHaarMeasure] {
 
 omit [FiniteDimensional ℝ E] in
 open scoped RealInnerProductSpace in
-/-- For `⟪ν, s⟫ = 0`, the transvection `x ↦ x + ⟪ν, x⟫ s` is a measurable embedding, being a
-homeomorphism with inverse `x ↦ x - ⟪ν, x⟫ s`. -/
+/-- For {lean}`⟪ν, s⟫ = 0`, the transvection $`x \mapsto x + \langle \nu, x \rangle s` is a
+measurable embedding, being a homeomorphism with inverse $`x \mapsto x - \langle \nu, x \rangle s`.
+-/
 theorem measurableEmbedding_transvectionL {ν s : E} (h : ⟪ν, s⟫ = 0) :
     MeasurableEmbedding (transvectionL ν s) := by
   have he : ⇑(transvectionEquivL h) = ⇑(transvectionL ν s) := funext (transvectionEquivL_apply h)
@@ -147,8 +160,8 @@ theorem measurableEmbedding_transvectionL {ν s : E} (h : ⟪ν, s⟫ = 0) :
   exact (transvectionEquivL h).toHomeomorph.measurableEmbedding
 
 omit [DecidableEq ι] in
-/-- In `EuclideanSpace ℝ ι`, the set of points whose `i`-th coordinate lies in a null set of `ℝ`
-is null. -/
+/-- In {lean}`EuclideanSpace ℝ ι`, the set of points whose {lean}`i`-th coordinate lies in a null
+set of $`\mathbb{R}` is null. -/
 theorem volume_setOf_apply_mem_eq_zero {s : Set ℝ} (hs : volume s = 0) (i : ι) :
     volume {x : EuclideanSpace ℝ ι | x i ∈ s} = 0 := by
   have hpi := Measure.pi_eval_preimage_null (μ := fun _ : ι ↦ (volume : Measure ℝ)) (i := i) hs
@@ -156,10 +169,10 @@ theorem volume_setOf_apply_mem_eq_zero {s : Set ℝ} (hs : volume s = 0) (i : ι
   exact (PiLp.volume_preserving_ofLp ι).quasiMeasurePreserving.preimage_null hpi
 
 omit [Fintype ι] in
-/-- **Comparison of integrals along the lines of one coordinate.** On `EuclideanSpace ℝ ι` with an
-additive Haar measure `μ`, if the integral of `f` along every line parallel to the `i`-th
-coordinate axis is at most that of `g`, then `∫⁻ f ∂μ ≤ ∫⁻ g ∂μ`. This is Tonelli's theorem,
-integrating first in the `i`-th coordinate. -/
+/-- *Comparison of integrals along the lines of one coordinate.* On {lean}`EuclideanSpace ℝ ι` with
+an additive Haar measure {lean}`μ`, if the integral of {lean}`f` along every line parallel to the
+{lean}`i`-th coordinate axis is at most that of {lean}`g`, then {lean}`∫⁻ x, f x ∂μ ≤ ∫⁻ x, g x ∂μ`.
+This is Tonelli's theorem, integrating first in the {lean}`i`-th coordinate. -/
 theorem lintegral_le_lintegral_of_forall_lintegral_update_le [Finite ι]
     (μ : Measure (EuclideanSpace ℝ ι)) [μ.IsAddHaarMeasure] {f g : EuclideanSpace ℝ ι → ENNReal}
     (hf : Measurable f) (hg : Measurable g) (i : ι)
@@ -183,15 +196,17 @@ end TauCeti
 
 namespace Module.Basis
 
-/-- The volume measure of a finite-dimensional real inner product space is the additive Haar
-measure normalized by a basis `b`, scaled by the square root of the Gram determinant of `b`. -/
+/-- The volume measure of a finite-dimensional real inner product space is the additive Haar measure
+normalized by a basis {lean}`b`, scaled by the square root of the Gram determinant of {lean}`b`. -/
 theorem volume_eq_smul_addHaar (b : Basis ι ℝ E) :
     (volume : Measure E) = ENNReal.ofReal √(Matrix.gram ℝ b).det • b.addHaar := by
   rw [← TauCeti.volume_parallelepiped b (finrank_eq_card_basis b).symm, addHaar_def]
   exact Measure.addHaarMeasure_unique volume b.parallelepiped
 
-/-- **The ellipsoid of an injective linear map.** For an injective linear map `A : D → F` and a
-basis `b` of `D`, `√ det ⟪A (b i), A (b j)⟫ · λ_b(A⁻¹(B_r(0))) = vol(B_r(0) ⊆ ℝⁿ)`. -/
+/-- *The ellipsoid of an injective linear map.* For an injective linear map $`A : D \to F` and a
+basis {lean}`b` of {lean}`D`,
+$`\sqrt{\det \langle A(b_i), A(b_j) \rangle} \cdot \lambda_b(A^{-1}(B_r(0))) = \operatorname{vol}(B_r(0) \subseteq \mathbb{R}^n)`.
+-/
 theorem ofReal_sqrt_det_gram_mul_addHaar_preimage_ball {D F : Type*}
     [NormedAddCommGroup D] [NormedSpace ℝ D]
     [MeasurableSpace D] [BorelSpace D] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -237,8 +252,8 @@ theorem measurePreserving (f : E ≃ᵃⁱ[ℝ] F) : MeasurePreserving f := by
   exact (measurePreserving_add_right volume (f 0)).comp f.linearIsometryEquiv.measurePreserving
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
-/-- **A rigid copy of a bounded set has finite volume.** For an affine isometric equivalence `g`
-and a bounded set `t`, the restriction of the volume to `g⁻¹(t)` is a finite measure. -/
+/-- *A rigid copy of a bounded set has finite volume.* For an affine isometric equivalence {lean}`g`
+and a bounded set {lean}`t`, the restriction of the volume to $`g^{-1}(t)` is a finite measure. -/
 theorem isFiniteMeasure_volume_restrict_preimage (g : E ≃ᵃⁱ[ℝ] F) {t : Set F}
     (ht : Bornology.IsBounded t) : IsFiniteMeasure (volume.restrict (g ⁻¹' t)) :=
   isFiniteMeasure_restrict.2 (g.isometry.antilipschitzWith.isBounded_preimage ht).measure_lt_top.ne
@@ -247,10 +262,11 @@ end AffineIsometryEquiv
 
 namespace Submodule
 
-/-- Null sets pass through the orthogonal splitting `E ≃ K × Kᗮ`, for any additive Haar measures.
-If a property holds for almost every point of a finite-dimensional space `W`, and `T` is a linear
-isomorphism from `K × Kᗮ` to `W`, then for almost every `a ∈ E` the property holds at the image
-under `T` of the components of `a` along `K` and `Kᗮ`. -/
+/-- Null sets pass through the orthogonal splitting {lean}`E ≃ K × Kᗮ`, for any additive Haar
+measures. If a property holds for almost every point of a finite-dimensional space {lean}`W`, and
+{lean}`T` is a linear isomorphism from {lean}`K × Kᗮ` to {lean}`W`, then for almost every $`a \in E`
+the property holds at the image under {lean}`T` of the components of $`a` along {lean}`K` and
+{lean}`Kᗮ`. -/
 theorem ae_of_ae_orthogonalProjectionOnto_prod {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [MeasurableSpace W] [BorelSpace W]
     (μ : Measure E) [μ.IsAddHaarMeasure] (K : Submodule ℝ E) (T : (K × Kᗮ) ≃L[ℝ] W)
@@ -272,8 +288,8 @@ end Submodule
 
 namespace MeasureTheory.Measure
 
-/-- The hyperplane `{a} × E` of the Euclidean product `ℝ × E` is a null set for every additive
-Haar measure. -/
+/-- The hyperplane $`\{a\} \times E` of the Euclidean product $`\mathbb{R} \times E` is a null set
+for every additive Haar measure. -/
 theorem addHaar_setOf_fst_eq (μ : Measure (WithLp 2 (ℝ × E))) [μ.IsAddHaarMeasure] (a : ℝ) :
     μ {x | x.fst = a} = 0 := by
   let s : AffineSubspace ℝ (WithLp 2 (ℝ × E)) :=
@@ -290,7 +306,8 @@ theorem addHaar_setOf_fst_eq (μ : Measure (WithLp 2 (ℝ × E))) [μ.IsAddHaarM
   exact addHaar_affineSubspace μ s hne
 
 open scoped RealInnerProductSpace in
-/-- A hyperplane `{y | ⟪y, ν⟫ = c}` with `ν ≠ 0` is a null set for every additive Haar measure. -/
+/-- A hyperplane {lean}`{y | ⟪y, ν⟫ = c}` with $`\nu \ne 0` is a null set for every additive Haar
+measure. -/
 theorem addHaar_setOf_inner_eq (μ : Measure E) [μ.IsAddHaarMeasure] {ν : E} (hν : ν ≠ 0)
     (c : ℝ) : μ {y | ⟪y, ν⟫ = c} = 0 := by
   have hν2 : ⟪ν, ν⟫ ≠ 0 := inner_self_ne_zero.2 hν
@@ -313,15 +330,16 @@ variable {η : Type*} [Fintype η] (F : η → Type*) [∀ i, NormedAddCommGroup
   [∀ i, InnerProductSpace ℝ (F i)] [∀ i, FiniteDimensional ℝ (F i)] [∀ i, MeasurableSpace (F i)]
   [∀ i, BorelSpace (F i)]
 
-/-- **The volume of a Euclidean product is the product of the volumes.** For finitely many
-finite-dimensional real inner product spaces `F i`, the measurable equivalence `ofLp` from the
-`L²` product `PiLp 2 F` to the product `∀ i, F i` carries the volume of the inner product space
-`PiLp 2 F` to the product of the volumes of the factors.
+/-- *The volume of a Euclidean product is the product of the volumes.* For finitely many
+finite-dimensional real inner product spaces $`F_i`, the measurable equivalence {name}`WithLp.ofLp`
+from the $`L^2` product {lean}`PiLp 2 F` to the product {lean}`∀ i, F i` carries the volume of the
+inner product space {lean}`PiLp 2 F` to the product of the volumes of the factors.
 
-Mathlib's `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` is the case of real factors.
-For complex factors this identifies the volume of `EuclideanSpace ℂ ι`, as a real inner product
-space, with the product of the Lebesgue measures of the coordinates. Since the map is a measurable
-equivalence, `MeasurePreserving.symm` gives the direction of `toLp`. -/
+Mathlib's {name}`EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` is the case of real
+factors. For complex factors this identifies the volume of {forward_lean}`EuclideanSpace ℂ ι`, as a
+real inner product space, with the product of the Lebesgue measures of the coordinates. Since the
+map is a measurable equivalence, {name}`MeasurePreserving.symm` gives the direction of
+{name}`WithLp.toLp`. -/
 theorem volume_preserving_symm_measurableEquiv_toLp :
     MeasurePreserving (MeasurableEquiv.toLp 2 (∀ i, F i)).symm := by
   let B i := stdOrthonormalBasis ℝ (F i)

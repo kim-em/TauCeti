@@ -11,20 +11,23 @@ import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import Mathlib.MeasureTheory.Measure.Tight
 import TauCeti.Topology.ContinuousMap.Separation
 import TauCeti.Topology.MetricSpace.ThickenedIndicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite measures are determined by separating test functions
 
 Two finite Borel measures on a Polish space are equal once their integrals agree on a family of
-real bounded continuous functions that separates points, contains the constant `1` and is closed
+real bounded continuous functions that separates points, contains the constant $`1` and is closed
 under multiplication.
 
 This criterion applies when the known integrals are moments of a multiplicative family, such as
-coordinate monomials or graph homomorphism densities. The constant `1` ensures that the measures
+coordinate monomials or graph homomorphism densities. The constant $`1` ensures that the measures
 have the same total mass.
 
 Without metrizability, a point-separating star subalgebra of bounded continuous functions still
-determines the integrals of all bounded continuous functions against *tight* finite measures. Such
+determines the integrals of all bounded continuous functions against _tight_ finite measures. Such
 an algebra makes the space Hausdorff, so no separation hypothesis is needed. On a locally compact
 space it therefore determines finite inner regular (Radon) measures. Some regularity is needed
 there: a non-regular Borel measure on a non-metrizable compact space can integrate every continuous
@@ -32,36 +35,38 @@ function like a point mass. This is the form needed
 on the Pontryagin dual of a locally compact abelian group that is not second countable.
 
 On a pseudoemetric Borel space, finite measures are also determined by the integrals of the
-`1`-Lipschitz real functions bounded by `1`. The proof follows Mathlib's
-`MeasureTheory.ext_of_forall_lintegral_eq_of_IsFiniteMeasure`, rescaling its thickened indicators
-to be `1`-Lipschitz.
+$`1`-Lipschitz real functions bounded by $`1`. The proof follows Mathlib's
+{name}`MeasureTheory.ext_of_forall_lintegral_eq_of_IsFiniteMeasure`, rescaling its thickened
+indicators to be $`1`-Lipschitz.
 
 ## Main results
 
-* `MeasureTheory.ext_of_forall_integral_eq_of_lipschitzWith` — finite Borel measures on a
-  pseudoemetric space with the same integrals of all `1`-Lipschitz functions bounded by `1`
+* {forward}`MeasureTheory.ext_of_forall_integral_eq_of_lipschitzWith` — finite Borel measures on a
+  pseudoemetric space with the same integrals of all $`1`-Lipschitz functions bounded by $`1`
   are equal.
-* `TauCeti.MeasureTheory.ext_of_forall_mem_submonoid_integral_eq_of_polish` — two finite Borel
-  measures on a Polish space with the same integrals on a point-separating submonoid of
-  `E →ᵇ ℝ` are equal.
-* `TauCeti.MeasureTheory.abs_integral_mulExpNegMulSq_comp_sub_le_of_isTightMeasureSet` — the `6 √ε`
-  comparison estimate behind the tight case.
-* `TauCeti.MeasureTheory.integral_eq_of_forall_mem_subalgebra_integral_eq_of_isTightMeasureSet` —
-  two tight finite measures with the same integrals on a
-  point-separating star subalgebra of `E →ᵇ 𝕜` give the same integral to every real bounded
-  continuous function.
-* `TauCeti.MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_innerRegular` — on a locally
-  compact space, two finite inner regular measures with the same integrals on such a
+* {forward}`TauCeti.MeasureTheory.ext_of_forall_mem_submonoid_integral_eq_of_polish` — two finite
+  Borel measures on a Polish space with the same integrals on a point-separating submonoid of the
+  bounded continuous functions ({name}`BoundedContinuousFunction`) from $`E` to $`\mathbb{R}` are
+  equal.
+* {forward}`TauCeti.MeasureTheory.abs_integral_mulExpNegMulSq_comp_sub_le_of_isTightMeasureSet` —
+  the $`6 \sqrt{\varepsilon}` comparison estimate behind the tight case.
+* {forward}`TauCeti.MeasureTheory.integral_eq_of_forall_mem_subalgebra_integral_eq_of_isTightMeasureSet`
+  — two tight finite measures with the same integrals on a point-separating star subalgebra of the
+  bounded continuous functions ({name}`BoundedContinuousFunction`) from $`E` to $`\mathbb{k}` give
+  the same integral to every real bounded continuous function.
+* {forward}`TauCeti.MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_innerRegular` — on a
+  locally compact space, two finite inner regular measures with the same integrals on such a
   subalgebra are equal.
 
 ## Implementation notes
 
-The tight case adapts the proofs of Jakob Stiefel's `dist_integral_mulExpNegMulSq_comp_le` and
-`ext_of_forall_mem_subalgebra_integral_eq_of_pseudoEMetric_complete_countable` in Mathlib, which
-get their compact sets of almost full measure from complete separable metrizability. Here the
-compact sets come from tightness instead, and Hausdorffness makes them measurable. The passage to
-measures is Mathlib's uniqueness theorem `Measure.ext_of_integral_eq_on_compactlySupported` for
-regular measures.
+The tight case adapts the proofs of Jakob Stiefel's {name}`dist_integral_mulExpNegMulSq_comp_le` and
+{name (full := MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_pseudoEMetric_complete_countable)}`ext_of_forall_mem_subalgebra_integral_eq_of_pseudoEMetric_complete_countable`
+in Mathlib, which get their compact sets of almost full measure from complete separable
+metrizability. Here the compact sets come from tightness instead, and Hausdorffness makes them
+measurable. The passage to measures is Mathlib's uniqueness theorem
+{name (full := MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported)}`Measure.ext_of_integral_eq_on_compactlySupported`
+for regular measures.
 -/
 
 public section
@@ -78,9 +83,10 @@ namespace MeasureTheory
 
 variable {E : Type*} [TopologicalSpace E] [MeasurableSpace E]
 
-/-- **A separating submonoid of test functions determines a finite measure.** Two finite Borel
-measures on a Polish space that give the same integral to every member of a submonoid `S` of the
-real bounded continuous functions are equal, provided the members of `S` separate points. -/
+/-- *A separating submonoid of test functions determines a finite measure.* Two finite Borel
+measures on a Polish space that give the same integral to every member of a submonoid {lean}`S` of
+the real bounded continuous functions are equal, provided the members of {lean}`S` separate points.
+-/
 theorem ext_of_forall_mem_submonoid_integral_eq_of_polish [PolishSpace E] [BorelSpace E]
     {P P' : Measure E} [IsFiniteMeasure P] [IsFiniteMeasure P'] {S : Submonoid (E →ᵇ ℝ)}
     (hS : ∀ ⦃x y : E⦄, x ≠ y → ∃ g ∈ S, g x ≠ g y)
@@ -161,10 +167,11 @@ private theorem abs_integral_mulExpNegMulSq_comp_sub_le_of_isTightMeasureSet_of_
   rw [abs_le] at hPkey hP'key ⊢
   constructor <;> linarith
 
-/-- If two tight finite measures integrate every member of a point-separating
-real subalgebra `A` of `E →ᵇ ℝ` equally, then their integrals of `mulExpNegMulSq ε ∘ f` differ by
-at most `6 √ε`. This is the tight form of Mathlib's `dist_integral_mulExpNegMulSq_comp_le`, which
-assumes a complete second-countable pseudo-metric space instead. -/
+/-- If two tight finite measures integrate every member of a point-separating real subalgebra
+{lean}`A` of {lean}`E →ᵇ ℝ` equally, then their integrals of {lean}`mulExpNegMulSq ε ∘ f` differ by
+at most $`6 \sqrt{\varepsilon}`. This is the tight form of Mathlib's
+{name}`dist_integral_mulExpNegMulSq_comp_le`, which assumes a complete second-countable
+pseudo-metric space instead. -/
 theorem abs_integral_mulExpNegMulSq_comp_sub_le_of_isTightMeasureSet
     (hP : IsTightMeasureSet {P}) (hP' : IsTightMeasureSet {P'}) (f : E →ᵇ ℝ)
     {A : Subalgebra ℝ (E →ᵇ ℝ)} (hA : (A.map (toContinuousMapₐ ℝ)).SeparatesPoints)
@@ -214,10 +221,9 @@ private theorem tendsto_integral_mulExpNegMulSq_comp_of_opens (f : E →ᵇ ℝ)
   rw [hfun, integral_trim hm f.continuous.stronglyMeasurable]
   exact h
 
-/-- **A separating subalgebra determines the integrals of tight measures.** Two tight finite
-measures that integrate every member of a point-separating star
-subalgebra `A` of `E →ᵇ 𝕜` equally give the same integral to every real bounded continuous
-function. -/
+/-- *A separating subalgebra determines the integrals of tight measures.* Two tight finite measures
+that integrate every member of a point-separating star subalgebra {lean}`A` of {lean}`E →ᵇ 𝕜`
+equally give the same integral to every real bounded continuous function. -/
 theorem integral_eq_of_forall_mem_subalgebra_integral_eq_of_isTightMeasureSet {𝕜 : Type*} [RCLike 𝕜]
     (hP : IsTightMeasureSet {P}) (hP' : IsTightMeasureSet {P'})
     {A : StarSubalgebra 𝕜 (E →ᵇ 𝕜)} (hA : (A.map (toContinuousMapStarₐ 𝕜)).SeparatesPoints)
@@ -266,12 +272,11 @@ theorem integral_eq_of_forall_mem_subalgebra_integral_eq_of_isTightMeasureSet {�
   exact eq_of_abs_sub_eq_zero (tendsto_nhds_unique hlim hlim0)
 
 omit [OpensMeasurableSpace E] in
-/-- **A separating subalgebra determines a finite inner regular measure.** On a locally compact
-space, two finite inner regular (equivalently, for finite Borel measures there, regular)
-measures that integrate every member of a point-separating star subalgebra `A` of `E →ᵇ 𝕜`
-equally are equal. Unlike
-`MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_polish`, no metrizability or
-countability is assumed. -/
+/-- *A separating subalgebra determines a finite inner regular measure.* On a locally compact space,
+two finite inner regular (equivalently, for finite Borel measures there, regular) measures that
+integrate every member of a point-separating star subalgebra {lean}`A` of {lean}`E →ᵇ 𝕜` equally are
+equal. Unlike {name}`MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_polish`, no
+metrizability or countability is assumed. -/
 theorem ext_of_forall_mem_subalgebra_integral_eq_of_innerRegular {𝕜 : Type*} [RCLike 𝕜]
     [BorelSpace E] [LocallyCompactSpace E] [P.InnerRegular] [P'.InnerRegular]
     {A : StarSubalgebra 𝕜 (E →ᵇ 𝕜)} (hA : (A.map (toContinuousMapStarₐ 𝕜)).SeparatesPoints)
@@ -299,7 +304,7 @@ section Ext
 variable [BorelSpace X]
 
 /-- On a pseudoemetric space with its Borel σ-algebra, two finite measures are equal if they give
-the same integral to every `1`-Lipschitz real function bounded by `1` in absolute value. -/
+the same integral to every $`1`-Lipschitz real function bounded by $`1` in absolute value. -/
 theorem ext_of_forall_integral_eq_of_lipschitzWith {μ ν : Measure X} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν]
     (h : ∀ f : X → ℝ, LipschitzWith 1 f → (∀ x, ‖f x‖ ≤ 1) → ∫ x, f x ∂μ = ∫ x, f x ∂ν) :

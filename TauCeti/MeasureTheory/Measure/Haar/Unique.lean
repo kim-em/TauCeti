@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of the uniqueness of Haar measure
@@ -15,11 +18,11 @@ any Haar measures chosen on its source and target. Thus null sets can be transpo
 groups independently of the normalizations of their measures. Both multiplicative and additive
 versions are provided.
 
-This uses `MeasureTheory.Measure.absolutelyContinuous_isHaarMeasure` for the pushforward,
+This uses {name}`MeasureTheory.Measure.absolutelyContinuous_isHaarMeasure` for the pushforward,
 which is again a Haar measure.
 
 A finite Haar measure lives on a compact group, where every finite left-invariant measure is a
-multiple of it (`MeasureTheory.Measure.isMulInvariant_eq_smul_of_compactSpace`). Hence it is
+multiple of it ({name}`MeasureTheory.Measure.isMulInvariant_eq_smul_of_compactSpace`). Hence it is
 determined by its total mass among left-invariant measures, and it is also right-invariant and
 inversion-invariant. More generally, on any locally compact group, two regular (or inner regular,
 with the first finite on compacts) left-invariant measures—the second a Haar measure—that agree on
@@ -27,31 +30,33 @@ a single set of positive finite measure are equal.
 
 ## Main results
 
-* `ContinuousMulEquiv.quasiMeasurePreserving_haar`: a continuous group isomorphism
+* {forward}`ContinuousMulEquiv.quasiMeasurePreserving_haar`: a continuous group isomorphism
   is quasi measure preserving for Haar measures on its source and target.
-* `ContinuousAddEquiv.quasiMeasurePreserving_addHaar`: the additive version.
-* `MeasureTheory.Measure.haar_apply_le_haar_apply_iff`: two Haar measures on a second-countable
-  locally compact group compare sets the same way, since they differ by a positive finite factor.
-  The additive version is `MeasureTheory.Measure.addHaar_apply_le_addHaar_apply_iff`.
-* `MeasureTheory.Measure.isMulLeftInvariant_eq_of_measure_univ_eq`: a left-invariant measure
-  with the same total mass as a finite Haar measure coincides with it.
-* `MeasureTheory.Measure.isMulLeftInvariant_eq_of_apply_eq`: a left-invariant measure that is
-  finite on compacts and agrees with a Haar measure on a set of positive finite Haar measure
+* {forward}`ContinuousAddEquiv.quasiMeasurePreserving_addHaar`: the additive version.
+* {forward}`MeasureTheory.Measure.haar_apply_le_haar_apply_iff`: two Haar measures on a
+  second-countable locally compact group compare sets the same way, since they differ by a positive
+  finite factor. The additive version is
+  {forward}`MeasureTheory.Measure.addHaar_apply_le_addHaar_apply_iff`.
+* {forward}`MeasureTheory.Measure.isMulLeftInvariant_eq_of_measure_univ_eq`: a left-invariant
+  measure with the same total mass as a finite Haar measure coincides with it.
+* {forward}`MeasureTheory.Measure.isMulLeftInvariant_eq_of_apply_eq`: a left-invariant measure that
+  is finite on compacts and agrees with a Haar measure on a set of positive finite Haar measure
   coincides with it.
-* `MeasureTheory.Measure.isMulLeftInvariant_eq_of_measure_eq_of_regular` and
-  `MeasureTheory.Measure.isMulLeftInvariant_eq_of_measure_eq_of_innerRegular`: two regular (or
-  inner regular) left-invariant measures—the second a Haar measure—that agree on a set of positive
-  finite measure coincide.
-* `MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure` and
-  `MeasureTheory.Measure.isInvInvariant_of_isHaarMeasure_of_isFiniteMeasure`: a finite Haar
+* {forward}`MeasureTheory.Measure.isMulLeftInvariant_eq_of_measure_eq_of_regular` and
+  {forward}`MeasureTheory.Measure.isMulLeftInvariant_eq_of_measure_eq_of_innerRegular`: two regular
+  (or inner regular) left-invariant measures—the second a Haar measure—that agree on a set of
+  positive finite measure coincide.
+* {forward}`MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure` and
+  {forward}`MeasureTheory.Measure.isInvInvariant_of_isHaarMeasure_of_isFiniteMeasure`: a finite Haar
   measure is right-invariant and inversion-invariant.
-* `MonoidHom.map_haar_eq_self`: a continuous surjective endomorphism of a locally compact group
-  preserves every finite Haar measure. The additive version is `AddMonoidHom.map_addHaar_eq_self`.
-* `MeasureTheory.Measure.coe_haarScalarFactor_ne_zero`: the scalar factor between two Haar
+* {forward}`MonoidHom.map_haar_eq_self`: a continuous surjective endomorphism of a locally compact
+  group preserves every finite Haar measure. The additive version is
+  {forward}`AddMonoidHom.map_addHaar_eq_self`.
+* {forward}`MeasureTheory.Measure.coe_haarScalarFactor_ne_zero`: the scalar factor between two Haar
   measures is nonzero as a real number. The additive version is
-  `MeasureTheory.Measure.coe_addHaarScalarFactor_ne_zero`.
+  {forward}`MeasureTheory.Measure.coe_addHaarScalarFactor_ne_zero`.
 
-All of the `MeasureTheory.Measure` results above have additive versions.
+All of the {name}`MeasureTheory.Measure` results above have additive versions.
 -/
 
 public section

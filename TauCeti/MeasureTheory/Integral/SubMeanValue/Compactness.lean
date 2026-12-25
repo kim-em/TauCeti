@@ -12,61 +12,69 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Subsequence
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Topology.MetricSpace.ThickenedIndicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of functions with the sub-mean-value property
 
-Let `E` be a proper normed additive group, such as a finite-dimensional real normed space, with
-an additive Haar measure `μ`, and let `U ⊆ E` be open. Consider functions `u`, locally integrable
-on `U`, with the **sub-mean-value property** at almost every point of `U`:
+Let $`E` be a proper normed additive group, such as a finite-dimensional real normed space, with an
+additive Haar measure $`\mu`, and let $`U \subseteq E` be open. Consider functions $`u`, locally
+integrable on $`U`, with the *sub-mean-value property* at almost every point of $`U`:
 
-`u x ≤ ⨍ z in ball x r, u z ∂μ` whenever `closedBall x r ⊆ U`.
+$`u(x) \le \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(z) \, d\mu(z)`
+whenever $`\operatorname{closedBall}(x, r) \subseteq U`.
 
-Subharmonic functions with values in `[-∞, ∞)` have it once they are known to be locally
+Subharmonic functions with values in $`[-\infty, \infty)` have it once they are known to be locally
 integrable, after replacing them by their real parts. This file proves that a family of such
-functions that is bounded in `L¹_loc(U)` is relatively compact in `L¹_loc(U)`
-(`TauCeti.totallyBounded_of_ae_le_setAverage_ball`): a sequence bounded in `L¹` on every compact
-subset of `U` has a subsequence converging in `L¹(K)` for every compact `K ⊆ U`
-(`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_ae_le_setAverage_ball`). This is the
-compactness half of Hartogs' lemma on sequences of subharmonic functions.
+functions that is bounded in $`L^1_{\mathrm{loc}}(U)` is relatively compact in
+$`L^1_{\mathrm{loc}}(U)` ({forward}`TauCeti.totallyBounded_of_ae_le_setAverage_ball`): a sequence
+bounded in $`L^1` on every compact subset of $`U` has a subsequence converging in $`L^1(K)` for
+every compact $`K \subseteq U`
+({forward}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_ae_le_setAverage_ball`). This is
+the compactness half of Hartogs' lemma on sequences of subharmonic functions.
 
 ## The argument
 
-Write `A_r u` for the ball average of `u` at scale `r` (`TauCeti.ballAverage`). The sub-mean-value
-property says `A_r u - u ≥ 0`, so its `L¹` norm against a nonnegative weight `ψ` is the pairing
-`∫ ψ (A_r u - u)`. For a bounded `L`-Lipschitz `ψ` this pairing is at most `L r ∫ |u|`
-(`TauCeti.abs_integral_mul_ballAverage_sub_integral_mul_le`), so `u` lies within `O(r)` of its
-ball averages in `L¹`, uniformly over a family bounded in `L¹`
-(`TauCeti.integral_mul_abs_ballAverage_sub_le`). The ball averages themselves have a translation
-modulus in `L¹` that depends only on how much the ball moves
-(`TauCeti.lintegral_enorm_ballAverage_add_sub_ballAverage_le`). Together they make the
-translation increments of `χ u`, for a Lipschitz cutoff `χ`, uniformly small in `L¹`, and the
-Fréchet–Kolmogorov criterion
-(`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`) gives total
-boundedness. A diagonal argument over a compact exhaustion of `U`
-(`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`) turns this into
-sequential compactness in `L¹_loc(U)`.
+Write $`A_r u` for the ball average of $`u` at scale $`r` ({name}`TauCeti.ballAverage`). The
+sub-mean-value property says $`A_r u - u \ge 0`, so its $`L^1` norm against a nonnegative weight
+$`\psi` is the pairing $`\int \psi (A_r u - u)`. For a bounded $`L`-Lipschitz $`\psi` this pairing
+is at most $`L r \int |u|` ({name}`TauCeti.abs_integral_mul_ballAverage_sub_integral_mul_le`), so
+$`u` lies within $`O(r)` of its ball averages in $`L^1`, uniformly over a family bounded in $`L^1`
+({forward}`TauCeti.integral_mul_abs_ballAverage_sub_le`). The ball averages themselves have a
+translation modulus in $`L^1` that depends only on how much the ball moves
+({name}`TauCeti.lintegral_enorm_ballAverage_add_sub_ballAverage_le`). Together they make the
+translation increments of $`\chi u`, for a Lipschitz cutoff $`\chi`, uniformly small in $`L^1`, and
+the Fréchet–Kolmogorov criterion
+({name}`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`) gives total
+boundedness. A diagonal argument over a compact exhaustion of $`U`
+({name}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`) turns this into
+sequential compactness in $`L^1_{\mathrm{loc}}(U)`.
 
-No upper bound on the functions is needed: the `L¹_loc` bound alone gives compactness. In Hartogs'
-lemma the bound comes from the dichotomy for sequences locally uniformly bounded above: unless they
-tend to `-∞` locally uniformly, a subsequence has locally bounded ball means
-(`TauCeti.forall_eventually_lt_or_exists_strictMono_ballMean_le`, in the sign of superharmonic
-functions), and bounded means together with the upper bound bound the `L¹` norms.
+No upper bound on the functions is needed: the $`L^1_{\mathrm{loc}}` bound alone gives compactness.
+In Hartogs' lemma the bound comes from the dichotomy for sequences locally uniformly bounded above:
+unless they tend to $`-\infty` locally uniformly, a subsequence has locally bounded ball means
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.Hartogs")}`TauCeti.forall_eventually_lt_or_exists_strictMono_ballMean_le`,
+in the sign of superharmonic functions), and bounded means together with the upper bound bound the
+$`L^1` norms.
 
 ## Main declarations
 
-* `TauCeti.integral_mul_abs_ballAverage_sub_le`: a function with the sub-mean-value property is
-  within `O(r)` of its ball averages at scale `r`, in `L¹` against a Lipschitz weight.
-* `TauCeti.totallyBounded_of_ae_le_setAverage_ball`: a family with the sub-mean-value property,
-  bounded in `L¹_loc(U)`, is totally bounded in `L¹(K)` for every compact `K ⊆ U`.
-* `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_ae_le_setAverage_ball`: a sequence with
-  the sub-mean-value property, bounded in `L¹_loc(U)`, has a subsequence converging in
-  `L¹_loc(U)`.
+* {forward}`TauCeti.integral_mul_abs_ballAverage_sub_le`: a function with the sub-mean-value
+  property is within $`O(r)` of its ball averages at scale $`r`, in $`L^1` against a Lipschitz
+  weight.
+* {forward}`TauCeti.totallyBounded_of_ae_le_setAverage_ball`: a family with the sub-mean-value
+  property, bounded in $`L^1_{\mathrm{loc}}(U)`, is totally bounded in $`L^1(K)` for every compact
+  $`K \subseteq U`.
+* {forward}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_ae_le_setAverage_ball`: a
+  sequence with the sub-mean-value property, bounded in $`L^1_{\mathrm{loc}}(U)`, has a subsequence
+  converging in $`L^1_{\mathrm{loc}}(U)`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 4.1.9.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, Proposition 4.21.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 4.1.9.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, Proposition 4.21.
 -/
 
 public section
@@ -81,11 +89,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **A function with the sub-mean-value property is close to its ball averages.** Let `g` be
-integrable with `g x ≤ A_r g x` at almost every point of the topological support `tsupport ψ` of a
-bounded `L`-Lipschitz weight `ψ`, where `A_r g` is the ball average of `g` at scale `r > 0`. Then
-`∫ ψ |A_r g - g| ≤ L r ∫ |g|`. For a nonnegative `ψ` this bounds the `L¹` distance from `g` to its
-ball averages, weighted by `ψ`. -/
+/-- *A function with the sub-mean-value property is close to its ball averages.* Let {lean}`g` be
+integrable with $`g x \le A_r g x` at almost every point of the topological support
+{lean}`tsupport ψ` of a bounded {lean}`L`-Lipschitz weight {lean}`ψ`, where $`A_r g` is the ball
+average of {lean}`g` at scale $`r > 0`. Then $`\int \psi |A_r g - g| \le L r \int |g|`. For a
+nonnegative {lean}`ψ` this bounds the $`L^1` distance from {lean}`g` to its ball averages, weighted
+by {lean}`ψ`. -/
 theorem integral_mul_abs_ballAverage_sub_le {ψ g : E → ℝ} {L : ℝ≥0} {C r : ℝ}
     (hψ : LipschitzWith L ψ) (hC : ∀ x, ‖ψ x‖ ≤ C) (hg : Integrable g μ) (hr : 0 < r)
     (hsub : ∀ᵐ x ∂μ, x ∈ tsupport ψ → g x ≤ ballAverage μ r g x) :
@@ -106,9 +115,9 @@ theorem integral_mul_abs_ballAverage_sub_le {ψ g : E → ℝ} {L : ℝ≥0} {C 
   rw [heq]
   exact (le_abs_self _).trans (abs_integral_mul_ballAverage_sub_integral_mul_le hψ hC hg hr)
 
-/-- The `L¹` distance from `g` to its ball averages against a weight `ψ ≥ 0`, as a lower integral:
-the form in which `TauCeti.integral_mul_abs_ballAverage_sub_le` enters the translation
-estimate. -/
+/-- The $`L^1` distance from {lean}`g` to its ball averages against a weight $`\psi \ge 0`, as a
+lower integral: the form in which {name}`TauCeti.integral_mul_abs_ballAverage_sub_le` enters the
+translation estimate. -/
 private theorem lintegral_ofReal_mul_abs_ballAverage_sub_le {ψ g : E → ℝ} {L : ℝ≥0} {C r : ℝ}
     (hψ : LipschitzWith L ψ) (hC : ∀ x, ‖ψ x‖ ≤ C) (hψ0 : ∀ x, 0 ≤ ψ x)
     (hg : Integrable g μ) (hr : 0 < r)
@@ -122,10 +131,10 @@ private theorem lintegral_ofReal_mul_abs_ballAverage_sub_le {ψ g : E → ℝ} {
     (ae_of_all _ fun x ↦ mul_nonneg (hψ0 x) (abs_nonneg _))]
   exact ENNReal.ofReal_le_ofReal (integral_mul_abs_ballAverage_sub_le hψ hC hg hr hsub)
 
-/-- The pointwise splitting behind the translation estimate: with `a = χ (x + h)`, `b = χ x`,
-`g' = g (x + h)` and `A`, `A'` the ball averages at `x` and `x + h`, the increment of `χ g` is
-controlled by the two distances from `g` to its ball averages, the increment of the ball averages
-and the increment of `χ`. -/
+/-- The pointwise splitting behind the translation estimate: with $`a = \chi (x + h)`,
+$`b = \chi x`, $`g' = g(x + h)` and {lean}`A`, {lean}`A'` the ball averages at $`x` and $`x + h`,
+the increment of $`\chi g` is controlled by the two distances from {lean}`g` to its ball averages,
+the increment of the ball averages and the increment of $`\chi`. -/
 private theorem enorm_mul_sub_mul_le {a b g g' A A' c : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
     (hab : |a - b| ≤ c) :
     ‖a * g' - b * g‖ₑ ≤ (ENNReal.ofReal (a * |A' - g'|) + ENNReal.ofReal (a * |A - g|)) +
@@ -156,11 +165,13 @@ private theorem enorm_mul_sub_mul_le {a b g g' A A' c : ℝ} (ha : a ∈ Icc (0 
     _ = _ := by
       simp only [ENNReal.ofReal_add, add_nonneg, h0, hc, abs_nonneg, Real.eNorm_eq_ofReal_abs]
 
-/-- The translation estimate behind the compactness theorem: for a cutoff `χ` with values in
-`[0, 1]` and an integrable `g` with the sub-mean-value property at scale `r` on the supports of
-`χ` and of its translate by `h`, the `L¹` norm of the increment of `χ g` is at most
-`2 L r ∫ |g|` (the distance from `g` to its ball averages, at both ends), plus the translation
-modulus of the ball averages, plus `L ‖h‖ ∫ |g|` (the increment of `χ`). -/
+/-- The translation estimate behind the compactness theorem: for a cutoff {lean}`χ` with values in
+$`[0, 1]` and an integrable {lean}`g` with the sub-mean-value property at scale {lean}`r` on the
+supports of {lean}`χ` and of its translate by {lean}`h`, the $`L^1` norm of the increment of
+$`\chi g` is at most $`2 L r \int |g|` (the distance from {lean}`g` to its ball averages, at both
+ends), plus the translation modulus of the ball averages, plus $`L \|h\| \int |g|` (the increment of
+{lean}`χ`).
+-/
 private theorem lintegral_enorm_mul_comp_add_sub_le {χ g : E → ℝ} {L : ℝ≥0} {r : ℝ}
     (hχ : LipschitzWith L χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     (hg : Integrable g μ) (hr : 0 < r) (h : E)
@@ -220,10 +231,11 @@ private theorem lintegral_enorm_mul_comp_add_sub_le {χ g : E → ℝ} {L : ℝ�
     _ = _ := by
       rw [← ENNReal.ofReal_add (by positivity) (by positivity), two_mul]
 
-/-- **Uniformly small translation increments.** Let `χ` be an `L`-Lipschitz cutoff with values in
-`[0, 1]`, and let `G` be a family of integrable functions with `∫ |g| ≤ M`, each with the
-sub-mean-value property at every scale `r ≤ η` near the support of `χ`. Then the translation
-increments of the functions `χ g`, `g ∈ G`, are uniformly small in `L¹`. -/
+/-- *Uniformly small translation increments.* Let {lean}`χ` be an {lean}`L`-Lipschitz cutoff with
+values in $`[0, 1]`, and let {lean}`G` be a family of integrable functions with $`\int |g| \le M`,
+each with the sub-mean-value property at every scale $`r \le \eta` near the support of {lean}`χ`.
+Then the translation increments of the functions $`\chi g`, $`g \in G`, are uniformly small in
+$`L^1`. -/
 private theorem exists_forall_lintegral_enorm_mul_comp_add_sub_le {χ : E → ℝ} {L : ℝ≥0}
     (hχ : LipschitzWith L χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     {η M : ℝ} (hη : 0 < η) (hM : 0 ≤ M) {G : Set (E → ℝ)} (hG : ∀ g ∈ G, Integrable g μ)
@@ -282,9 +294,9 @@ private theorem exists_forall_lintegral_enorm_mul_comp_add_sub_le {χ : E → �
           ENNReal.ofReal_toReal hε1]
     _ ≤ ε := min_le_left _ _
 
-/-- **The Fréchet–Kolmogorov step.** Under the hypotheses of
-`exists_forall_lintegral_enorm_mul_comp_add_sub_le`, the functions `χ g`, `g ∈ G`, form a
-totally bounded subset of `L¹(μ)`. -/
+/-- *The Fréchet–Kolmogorov step.* Under the hypotheses of
+{name}`exists_forall_lintegral_enorm_mul_comp_add_sub_le`, the functions $`\chi g`, $`g \in G`, form
+a totally bounded subset of $`L^1(\mu)`. -/
 private theorem totallyBounded_setOf_ae_eq_mul {χ : E → ℝ} {L : ℝ≥0}
     (hχ : LipschitzWith L χ) (hχc : HasCompactSupport χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     {η M : ℝ} (hη : 0 < η) (hM : 0 ≤ M) {G : Set (E → ℝ)} (hG : ∀ g ∈ G, Integrable g μ)
@@ -317,12 +329,13 @@ private theorem totallyBounded_setOf_ae_eq_mul {χ : E → ℝ} {L : ℝ≥0}
   rw [eLpNorm_congr_ae hfh, eLpNorm_one_eq_lintegral_eNorm hmh]
   exact hδε g hg h hh
 
-/-- **Compactness of functions with the sub-mean-value property.** Let `S` be a family of
-functions, locally integrable on the open set `U`, each with the sub-mean-value property
-`u x ≤ ⨍ z in ball x r, u z ∂μ` at almost every `x ∈ U` for every ball with `closedBall x r ⊆ U`.
-If `S` is bounded in `L¹_loc(U)`, that is `∫_L |u|` is bounded over `S` for every compact
-`L ⊆ U`, then for every compact `K ⊆ U` the restrictions to `K` of the members of `S` form a
-totally bounded subset of `L¹(K)`. -/
+/-- *Compactness of functions with the sub-mean-value property.* Let {lean}`S` be a family of
+functions, locally integrable on the open set {lean}`U`, each with the sub-mean-value property
+$`u(x) \le \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} u(z) \, d\mu(z)`
+at almost every $`x \in U` for every ball with $`\operatorname{closedBall}(x, r) \subseteq U`. If
+{lean}`S` is bounded in $`L^1_{\mathrm{loc}}(U)`, that is $`\int_L |u|` is bounded over {lean}`S`
+for every compact $`L \subseteq U`, then for every compact $`K \subseteq U` the restrictions to
+{lean}`K` of the members of {lean}`S` form a totally bounded subset of $`L^1(K)`. -/
 theorem totallyBounded_of_ae_le_setAverage_ball {U K : Set E} (hU : IsOpen U) {S : Set (E → ℝ)}
     (hu : ∀ u ∈ S, LocallyIntegrableOn u U μ)
     (hsub : ∀ u ∈ S, ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U →
@@ -378,15 +391,16 @@ theorem totallyBounded_of_ae_le_setAverage_ball {U K : Set E} (hU : IsOpen U) {S
     exact (hχ01 x).2
   · simp [hχK x hx, indicator_of_mem (hKW hx)]
 
-/-- **Sequential compactness of functions with the sub-mean-value property in `L¹_loc`.** Let
-`u n` be functions, locally integrable on the open set `U`, each with the sub-mean-value property
-`u n x ≤ ⨍ z in ball x r, u n z ∂μ` at almost every `x ∈ U` for every ball with
-`closedBall x r ⊆ U`, and bounded in `L¹_loc(U)`: `∫_K |u n|` is bounded in `n` for every compact
-`K ⊆ U`. Then a subsequence converges in `L¹_loc(U)` to a locally integrable function `v`: for
-every compact `K ⊆ U`, `∫_K |u (φ j) - v| → 0`.
+/-- *Sequential compactness of functions with the sub-mean-value property in $`L^1_{\mathrm{loc}}`.*
+Let $`u(n)` be functions, locally integrable on the open set {lean}`U`, each with the sub-mean-value
+property {lean}`∀ n x r, u n x ≤ ⨍ z in ball x r, u n z ∂μ` at almost every $`x \in U` for every
+ball with $`\operatorname{closedBall}(x, r) \subseteq U`, and bounded in $`L^1_{\mathrm{loc}}(U)`:
+$`\int_K |u n|` is bounded in $`n` for every compact $`K \subseteq U`. Then a subsequence converges
+in $`L^1_{\mathrm{loc}}(U)` to a locally integrable function $`v`: for every compact
+$`K \subseteq U`, $`\int_K |u(\varphi(j)) - v| \to 0`.
 
 This is the compactness half of Hartogs' lemma (Hörmander, Theorem 4.1.9): no upper bound on the
-`u n` is needed beyond the `L¹_loc` bound. -/
+$`u(n)` is needed beyond the $`L^1_{\mathrm{loc}}` bound. -/
 theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_ae_le_setAverage_ball {U : Set E}
     (hU : IsOpen U) {u : ℕ → E → ℝ} (hu : ∀ n, LocallyIntegrableOn (u n) U μ)
     (hsub : ∀ n, ∀ᵐ x ∂μ, x ∈ U → ∀ r, 0 < r → closedBall x r ⊆ U →

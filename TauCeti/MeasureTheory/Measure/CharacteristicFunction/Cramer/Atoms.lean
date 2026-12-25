@@ -9,36 +9,41 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Cramer.Basic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Map
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Wiener
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atoms of sums of independent draws under Cramér's condition
 
-Let `P` be a probability law, or any finite measure, on a real inner product space that satisfies
-Cramér's condition `‖charFun P t‖ ≤ c < 1` for `‖t‖ ≥ R`. The sum of `n` independent draws from `P`
-then charges every affine hyperplane `{y | ⟪y, u⟫ = a}`, `u ≠ 0`, with mass at most `cⁿ`, so the
-largest atom of the sample mean is exponentially small in `n`, unless the space is zero.
+Let $`P` be a probability law, or any finite measure, on a real inner product space that satisfies
+Cramér's condition $`\|\operatorname{charFun}(P, t)\| \le c < 1` for $`\|t\| \ge R`. The sum of $`n`
+independent draws from $`P` then charges every affine hyperplane
+$`\{y \mid \langle y, u \rangle = a\}`, $`u \ne 0`, with mass at most $`c^n`, so the largest atom of
+the sample mean is exponentially small in $`n`, unless the space is zero.
 
-The proof projects on the direction `u`. The law of `⟪y, u⟫` has characteristic function
-`s ↦ charFun P (s • u)`, that of the sum of `n` independent copies is its `n`-th power, which is at
-most `cⁿ` in modulus for all large `s`, and a bound on the characteristic function near infinity
-bounds the atoms, because the averages `T⁻¹ ∫₀ᵀ exp(-ias) φ(s) ds` converge to the mass of `{a}`
-(`TauCeti.measureReal_singleton_le_of_eventually_norm_charFun_le`). No smoothing and no Fourier
-inversion are needed.
+The proof projects on the direction $`u`. The law of $`\langle y, u \rangle` has characteristic
+function $`s \mapsto \operatorname{charFun}(P, s \cdot u)`, that of the sum of $`n` independent
+copies is its $`n`-th power, which is at most $`c^n` in modulus for all large $`s`, and a bound on
+the characteristic function near infinity bounds the atoms, because the averages
+$`T^{-1} \int_0^T \exp(-ias)\, \varphi(s)\, ds` converge to the mass of $`\{a\}`
+({name}`TauCeti.measureReal_singleton_le_of_eventually_norm_charFun_le`). No smoothing and no
+Fourier inversion are needed.
 
 ## Main results
 
-* `MeasureTheory.Measure.measureReal_inner_eq_le_of_eventually_norm_charFun_le`: a bound on the
-  characteristic function along a ray bounds the mass of the orthogonal affine hyperplanes.
-* `MeasureTheory.Measure.measureReal_pi_inner_sum_eq_le_pow`: the mass that the sum of `n`
-  independent draws gives to such a hyperplane is at most the `n`-th power of that bound.
-* `MeasureTheory.Measure.SatisfiesCramerCondition.exists_pos_measureReal_pi_inner_sum_eq_le`:
+* {forward}`MeasureTheory.Measure.measureReal_inner_eq_le_of_eventually_norm_charFun_le`: a bound on
+  the characteristic function along a ray bounds the mass of the orthogonal affine hyperplanes.
+* {forward}`MeasureTheory.Measure.measureReal_pi_inner_sum_eq_le_pow`: the mass that the sum of $`n`
+  independent draws gives to such a hyperplane is at most the $`n`-th power of that bound.
+* {forward}`MeasureTheory.Measure.SatisfiesCramerCondition.exists_pos_measureReal_pi_inner_sum_eq_le`:
   under Cramér's condition this mass is exponentially small, uniformly over the hyperplanes.
-* `MeasureTheory.Measure.SatisfiesCramerCondition.exists_pos_iSup_measureReal_pi_mean_eq_le`:
+* {forward}`MeasureTheory.Measure.SatisfiesCramerCondition.exists_pos_iSup_measureReal_pi_mean_eq_le`:
   under Cramér's condition the largest atom of the sample mean is exponentially small.
 
 ## References
 
-* P. Hall, *The Bootstrap and Edgeworth Expansion*, Springer, 1992, Theorem 2.3, p. 57 (proved on
+* P. Hall, _The Bootstrap and Edgeworth Expansion_, Springer, 1992, Theorem 2.3, p. 57 (proved on
   pp. 67–68 by smoothing and Fourier inversion).
 -/
 
@@ -52,8 +57,8 @@ namespace MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E] {P : Measure E} {u : E} {c : ℝ}
 
-/-- If `‖charFun P (s • u)‖ ≤ c` for all large real `s`, then the finite measure `P` gives each of
-the hyperplanes `{y | ⟪y, u⟫ = a}` mass at most `c`. -/
+/-- If $`\|\operatorname{charFun}(P, s \cdot u)\| \le c` for all large real $`s`, then the finite
+measure {lean}`P` gives each of the hyperplanes {lean}`{y | ⟪y, u⟫ = a}` mass at most {lean}`c`. -/
 theorem measureReal_inner_eq_le_of_eventually_norm_charFun_le [IsFiniteMeasure P]
     (h : ∀ᶠ s : ℝ in atTop, ‖charFun P (s • u)‖ ≤ c) (a : ℝ) :
     P.real {y | ⟪y, u⟫ = a} ≤ c := by
@@ -62,9 +67,10 @@ theorem measureReal_inner_eq_le_of_eventually_norm_charFun_le [IsFiniteMeasure P
     (P.map fun y ↦ ⟪y, u⟫) (by simpa only [charFun_map_inner] using h) a
   rwa [map_measureReal_apply hm (measurableSet_singleton a)] at hle
 
-/-- If `‖charFun P (s • u)‖ ≤ c` for all large real `s`, then the sum of independent draws
-`x i`, `i ∈ ι`, from `P` satisfies `⟪∑ i, x i, u⟫ = a` with probability at most `c ^ card ι`.
-The total mass of `P` need not be `1`. -/
+/-- If $`\|\operatorname{charFun}(P, s \cdot u)\| \le c` for all large real $`s`, then the sum of
+independent draws $`x(i)`, $`i \in \iota`, from {lean}`P` satisfies
+$`\langle \sum_i x(i), u \rangle = a` with probability at most $`c^{\operatorname{card}(\iota)}`.
+The total mass of {lean}`P` need not be $`1`. -/
 theorem measureReal_pi_inner_sum_eq_le_pow [IsFiniteMeasure P]
     (h : ∀ᶠ s : ℝ in atTop, ‖charFun P (s • u)‖ ≤ c) {ι : Type*} [Fintype ι] (a : ℝ) :
     (Measure.pi fun _ : ι ↦ P).real {x | ⟪∑ i, x i, u⟫ = a} ≤ c ^ Fintype.card ι := by
@@ -82,9 +88,10 @@ theorem measureReal_pi_inner_sum_eq_le_pow [IsFiniteMeasure P]
   rw [charFun_map_sum_pi_eq_pow, norm_pow, charFun_map_inner]
   gcongr
 
-/-- **Hyperplanes under Cramér's condition.** If the finite measure `P` satisfies Cramér's
-condition, then for some `ε > 0` the sum of `n` independent draws from `P` lies in any given affine
-hyperplane `{y | ⟪y, u⟫ = a}`, `u ≠ 0`, with probability at most `exp (-ε n)`. -/
+/-- *Hyperplanes under Cramér's condition.* If the finite measure {lean}`P` satisfies Cramér's
+condition, then for some $`\varepsilon > 0` the sum of $`n` independent draws from {lean}`P` lies in
+any given affine hyperplane $`\{y \mid \langle y, u \rangle = a\}`, $`u \ne 0`, with probability at
+most $`\exp(-\varepsilon(n))`. -/
 theorem SatisfiesCramerCondition.exists_pos_measureReal_pi_inner_sum_eq_le
     [IsFiniteMeasure P] (hP : P.SatisfiesCramerCondition) :
     ∃ ε > 0, ∀ u : E, u ≠ 0 → ∀ (a : ℝ) (n : ℕ),
@@ -103,9 +110,10 @@ theorem SatisfiesCramerCondition.exists_pos_measureReal_pi_inner_sum_eq_le
   refine (measureReal_pi_inner_sum_eq_le_pow h a).trans_eq ?_
   rw [Fintype.card_fin, neg_neg, mul_comm, Real.exp_natCast_mul, Real.exp_log hc0]
 
-/-- **Atoms under Cramér's condition** (Hall, Theorem 2.3). If a finite measure `P` on a nonzero
-real inner product space satisfies Cramér's condition, then for some `ε > 0` the largest atom of
-the mean of `n` independent draws from `P` is at most `exp (-ε n)`, for every `n`. -/
+/-- *Atoms under Cramér's condition* (Hall, Theorem 2.3). If a finite measure {lean}`P` on a nonzero
+real inner product space satisfies Cramér's condition, then for some $`\varepsilon > 0` the largest
+atom of the mean of $`n` independent draws from {lean}`P` is at most $`\exp(-\varepsilon(n))`, for
+every $`n`. -/
 theorem SatisfiesCramerCondition.exists_pos_iSup_measureReal_pi_mean_eq_le [Nontrivial E]
     [IsFiniteMeasure P] (hP : P.SatisfiesCramerCondition) :
     ∃ ε > 0, ∀ n : ℕ,

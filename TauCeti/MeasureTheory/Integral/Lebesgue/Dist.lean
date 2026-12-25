@@ -7,21 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov's inequality for a monotone function of the distance
 
-For a measure `μ` on a pseudometric space, a point `θ`, a real `s` and a monotone
-`ℓ : ℝ≥0∞ → ℝ≥0∞`, `ℓ (ofReal s) · μ {y | s ≤ dist y θ} ≤ ∫⁻ y, ℓ (edist y θ) ∂μ`. No
-measurability of `ℓ` is needed: the set is closed and the lower integral is monotone.
+For a measure $`\mu` on a pseudometric space, a point $`\theta`, a real $`s` and a monotone
+$`\mathcal{l} : \mathbb{R}\ge0\infty \to \mathbb{R}\ge0\infty`,
+$`\ell(\operatorname{ofReal}(s)) \cdot \mu\{y \mid s \le \operatorname{dist}(y, \theta)\} \le \int^{-} \ell(\operatorname{edist}(y, \theta)) \, \partial\mu(y)`.
+No measurability of $`\mathcal{l}` is needed: the set is closed and the lower integral is monotone.
 
 ## Main result
 
-* `TauCeti.mul_measure_le_lintegral_edist`
+* {forward}`TauCeti.mul_measure_le_lintegral_edist`
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer (2009), (2.5), p. 79.
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer (2009), (2.5), p. 79.
 -/
 
 public section
@@ -34,9 +38,10 @@ namespace TauCeti
 
 variable {Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
 
-/-- **Markov's inequality for a monotone loss of the distance.** For every measure `μ`, point
-`θ`, real `s` and monotone `ℓ`, `ℓ s · μ {y | s ≤ dist y θ} ≤ ∫⁻ y, ℓ (edist y θ) ∂μ`. The loss
-need not be measurable. -/
+/-- *Markov's inequality for a monotone loss of the distance.* For every measure {lean}`μ`, point
+{lean}`θ`, real {lean}`s` and monotone {lean}`ℓ`,
+{lean}`ℓ (ENNReal.ofReal s) * μ {y | s ≤ dist y θ} ≤ ∫⁻ y, ℓ (edist y θ) ∂μ`. The loss need not be
+measurable. -/
 theorem mul_measure_le_lintegral_edist {μ : Measure Y} (θ : Y) (s : ℝ) {ℓ : ℝ≥0∞ → ℝ≥0∞}
     (hℓ : Monotone ℓ) :
     ℓ (ENNReal.ofReal s) * μ {y | s ≤ dist y θ} ≤ ∫⁻ y, ℓ (edist y θ) ∂μ := by
