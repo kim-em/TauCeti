@@ -11,26 +11,31 @@ public import TauCeti.Order.Northcott.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transform of the summatory function of a Dirichlet series
 
 At a point of absolute convergence with positive real part, the upper-tail Mellin integral of
-`x ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n` converges absolutely and equals `LSeries a s / s`. This
-version of the partial-summation formula needs no convergence at a smaller real part and no
-pointwise growth estimate for partial sums. Its absolute-integral estimate controls the
-summatory function in applications of Landau's theorem to signed coefficients. With `x = exp u`,
-the same formula gives the one-sided Laplace transform of the summatory function in the log
-variable. The function `TauCeti.logSummatory` uses the finite cutoff from `TauCeti.summatory`.
-For complex coefficients, `TauCeti.hasLaplace_logSummatory` expresses its transform in terms of
-`LSeriesHasSum`. For real coefficients whose Dirichlet series sums to `z` at `s` with
-positive real part, `TauCeti.hasLaplace_logSummatory_ofReal` gives the ordinary Laplace
-transform `z / s`. For Tauberian arguments, `TauCeti.logSummatory_nonneg` and
-`TauCeti.logSummatory_mono` provide the order hypotheses from nonnegativity at positive indices,
-and `TauCeti.logSummatory_apply_zero` gives the initial value `c 1`.
+$`x \mapsto \sum_{n=1}^{\lfloor x \rfloor} a(n)` converges absolutely and equals
+{forward_lean}`LSeries a s / s`. This version of the partial-summation formula needs no convergence
+at a smaller real part and no pointwise growth estimate for partial sums. Its absolute-integral
+estimate controls the summatory function in applications of Landau's theorem to signed coefficients.
+With $`x = \exp u`, the same formula gives the one-sided Laplace transform of the summatory function
+in the log variable. The function {forward}`TauCeti.logSummatory` uses the finite cutoff from
+{name}`TauCeti.summatory`. For complex coefficients, {forward}`TauCeti.hasLaplace_logSummatory`
+expresses its transform in terms of {name}`LSeriesHasSum`. For real coefficients whose Dirichlet
+series sums to $`z` at $`s` with positive real part,
+{forward}`TauCeti.hasLaplace_logSummatory_ofReal` gives the ordinary Laplace transform $`z / s`. For
+Tauberian arguments, {forward}`TauCeti.logSummatory_nonneg` and {forward}`TauCeti.logSummatory_mono`
+provide the order hypotheses from nonnegativity at positive indices, and
+{forward}`TauCeti.logSummatory_apply_zero` gives the initial value $`c(1)`.
 
-Unlike Mathlib's `LSeries_eq_mul_integral`, which uses a partial-sum growth bound, the proof here
-integrates the contribution of each index on its own ray and sums the resulting integrals.
+Unlike Mathlib's {name (scope := "Mathlib.NumberTheory.LSeries.SumCoeff")}`LSeries_eq_mul_integral`,
+which uses a partial-sum growth bound, the proof here integrates the contribution of each index on
+its own ray and sums the resulting integrals.
 -/
 
 public section
@@ -162,7 +167,7 @@ private theorem lintegral_eNorm_summatory_le (a : ℕ → ℂ) {s : ℂ} (hs : 0
 /-- For nonnegative real coefficients at a positive real parameter, the absolute Mellin integral
 of the summatory function is the absolute Dirichlet series divided by the parameter, whether or
 not either is finite: the summands are nonnegative reals, so the norm estimate behind
-`LSeriesSummable.integral_norm_summatory_mul_cpow_le` is an equality. -/
+{forward}`LSeriesSummable.integral_norm_summatory_mul_cpow_le` is an equality. -/
 theorem lintegral_eNorm_summatory_mul_cpow_of_nonneg {c : ℕ → ℝ} (hc : 0 ≤ c) {σ : ℝ}
     (hσ : 0 < σ) :
     (∫⁻ x in Ioi (1 : ℝ),
@@ -176,8 +181,8 @@ theorem lintegral_eNorm_summatory_mul_cpow_of_nonneg {c : ℕ → ℝ} (hc : 0 �
   rw [← ofReal_integral_norm_eq_lintegral_eNorm (integrableOn_summatoryMellinTerm _ hσ' n),
     integral_norm_summatoryMellinTerm _ hσ' n, ofReal_re]
 
-/-- Absolute convergence of a Dirichlet series at `s` with `0 < Re s` implies absolute
-convergence of the upper Mellin tail of its summatory function at the same parameter. -/
+/-- Absolute convergence of a Dirichlet series at {lean}`s` with $`0 < \operatorname{Re} s` implies
+absolute convergence of the upper Mellin tail of its summatory function at the same parameter. -/
 theorem _root_.LSeriesSummable.integrableOn_summatory_mul_cpow {a : ℕ → ℂ} {s : ℂ}
     (ha : LSeriesSummable a s) (hs : 0 < s.re) :
     IntegrableOn (fun x : ℝ ↦ (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n) * (x : ℂ) ^ (-(s + 1)))
@@ -189,7 +194,7 @@ theorem _root_.LSeriesSummable.integrableOn_summatory_mul_cpow {a : ℕ → ℂ}
   exact (Measurable.tsum fun n ↦ measurable_summatoryMellinTerm a s n).aestronglyMeasurable
 
 /-- The absolute Mellin integral of the summatory function is at most the absolute Dirichlet
-series divided by `Re s`. -/
+series divided by $`\operatorname{Re} s`. -/
 theorem _root_.LSeriesSummable.integral_norm_summatory_mul_cpow_le {a : ℕ → ℂ} {s : ℂ}
     (ha : LSeriesSummable a s) (hs : 0 < s.re) :
     (∫ x in Ioi (1 : ℝ), ‖(∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n) * (x : ℂ) ^ (-(s + 1))‖) ≤
@@ -216,7 +221,7 @@ theorem _root_.LSeriesSummable.integral_summatory_mul_cpow {a : ℕ → ℂ} {s 
     exact ha.norm.div_const _)]
   simp_rw [integral_summatoryMellinTerm a hs, tsum_div_const, LSeries]
 
-/-- The Laplace transform of the summatory function in the variable `x = exp u` is the
+/-- The Laplace transform of the summatory function in the variable $`x = \exp u` is the
 Dirichlet series divided by its parameter. -/
 theorem _root_.LSeriesSummable.hasLaplace_summatory_comp_exp {a : ℕ → ℂ} {s : ℂ}
     (ha : LSeriesSummable a s) (hs : 0 < s.re) :
@@ -238,20 +243,20 @@ end TauCeti.LSeries
 
 namespace TauCeti
 
-/-- The logarithmic summatory function is the sum of the coefficients `c n` over
-positive integers `n ≤ Real.exp t`. -/
+/-- The logarithmic summatory function is the sum of the coefficients $`c(n)` over
+positive integers {forward_lean}`n ≤ Real.exp t`. -/
 noncomputable def logSummatory {M : Type*} [AddCommMonoid M] (c : ℕ → M) (t : ℝ) : M :=
   summatory (fun n : ℕ ↦ n) (Function.update c 0 0) (Real.exp t)
 
-/-- The logarithmic summatory function is the ordinary summatory function at `Real.exp t`.
+/-- The logarithmic summatory function is the ordinary summatory function at {lean}`Real.exp t`.
 The coefficient at index zero is ignored. -/
 theorem logSummatory_eq_summatory_exp {M : Type*} [AddCommMonoid M] (c : ℕ → M) (t : ℝ) :
     logSummatory c t =
       summatory (fun n : ℕ ↦ n) (Function.update c 0 0) (Real.exp t) := by
   rw [logSummatory]
 
-/-- At positive `X`, the logarithmic summatory function at `Real.log X` is the
-ordinary summatory function at `X`. -/
+/-- At positive {lean}`X`, the logarithmic summatory function at {lean}`Real.log X` is the
+ordinary summatory function at {lean}`X`. -/
 @[simp]
 theorem logSummatory_log {M : Type*} [AddCommMonoid M] {c : ℕ → M} {X : ℝ}
     (hX : 0 < X) :
@@ -259,7 +264,7 @@ theorem logSummatory_log {M : Type*} [AddCommMonoid M] {c : ℕ → M} {X : ℝ}
   rw [logSummatory_eq_summatory_exp, Real.exp_log hX]
 
 /-- The logarithmic summatory function is the inclusive sum up to the natural floor
-of `Real.exp t`, starting at index one. -/
+of {lean}`Real.exp t`, starting at index one. -/
 theorem logSummatory_eq_sum_Icc {M : Type*} [AddCommMonoid M] (c : ℕ → M) (t : ℝ) :
     logSummatory c t = ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, c n := by
   rw [logSummatory_eq_summatory_exp, summatory_id_eq_sum_Icc (Function.update_self 0 0 c)]
@@ -267,7 +272,7 @@ theorem logSummatory_eq_sum_Icc {M : Type*} [AddCommMonoid M] (c : ℕ → M) (t
   have hn₀ : n ≠ 0 := Nat.ne_of_gt (Finset.mem_Icc.mp hn).1
   exact Function.update_of_ne hn₀ 0 c
 
-/-- At zero, the logarithmic summatory function equals the coefficient at index one, `c 1`. -/
+/-- At zero, the logarithmic summatory function equals the coefficient at index one, {lean}`c 1`. -/
 @[simp]
 theorem logSummatory_apply_zero {M : Type*} [AddCommMonoid M] (c : ℕ → M) :
     logSummatory c 0 = c 1 := by
@@ -282,7 +287,7 @@ theorem logSummatory_nonneg {M : Type*} [AddCommMonoid M] [Preorder M] [AddLeftM
   exact Finset.sum_nonneg fun n hn ↦ hc n (Finset.mem_Icc.mp hn).1
 
 /-- Nonnegative coefficients at positive indices give a monotone logarithmic
-summatory function on all of `ℝ`. -/
+summatory function on all of $`\mathbb{R}`. -/
 theorem logSummatory_mono {M : Type*} [AddCommMonoid M] [Preorder M] [AddLeftMono M]
     {c : ℕ → M} (hc : ∀ n > 0, 0 ≤ c n) : Monotone (logSummatory c) := by
   intro t u htu
@@ -291,8 +296,8 @@ theorem logSummatory_mono {M : Type*} [AddCommMonoid M] [Preorder M] [AddLeftMon
     (Finset.Icc_subset_Icc_right (Nat.floor_mono (Real.exp_monotone htu))) ?_
   exact fun n hn _ ↦ hc n (Finset.mem_Icc.mp hn).1
 
-/-- At a point `s` of absolute convergence with positive real part, the Laplace
-transform of `logSummatory a` is the Dirichlet series sum divided by `s`. -/
+/-- At a point {lean}`s` of absolute convergence with positive real part, the Laplace
+transform of {lean}`logSummatory a` is the Dirichlet series sum divided by {lean}`s`. -/
 theorem hasLaplace_logSummatory {a : ℕ → ℂ} {s F : ℂ}
     (hs : 0 < s.re) (hF : LSeriesHasSum a s F) :
     HasLaplace (logSummatory a) s (F / s) := by
@@ -301,9 +306,9 @@ theorem hasLaplace_logSummatory {a : ℕ → ℂ} {s F : ℂ}
   rw [h, ← hF.LSeries_eq]
   exact hF.LSeriesSummable.hasLaplace_summatory_comp_exp hs
 
-/-- If the Dirichlet series of the real coefficients `c` sums to `F` at `s` with `0 < s.re`,
-the ordinary Laplace transform of the complex-valued coercion of `logSummatory c` at `s`
-is `F / s`. -/
+/-- If the Dirichlet series of the real coefficients {lean}`c` sums to {lean}`F` at {lean}`s` with
+{lean}`0 < s.re`, the ordinary Laplace transform of the complex-valued coercion of
+{lean}`logSummatory c` at {lean}`s` is $`F / s`. -/
 theorem hasLaplace_logSummatory_ofReal {c : ℕ → ℝ} {s F : ℂ}
     (hs : 0 < s.re) (hF : LSeriesHasSum (fun n ↦ (c n : ℂ)) s F) :
     HasLaplace (fun t ↦ Complex.ofReal (logSummatory c t)) s (F / s) := by

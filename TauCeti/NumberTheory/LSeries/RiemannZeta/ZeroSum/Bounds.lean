@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Multiplicity
 import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Dirichlet
 
+set_option doc.verso true
+
 /-!
 # Splitting the sharp Perron zero sum for zeta
 
@@ -16,9 +18,9 @@ of the cutoff times a logarithmic square. For the other zeros we keep the indivi
 of the cutoff, so they can be summed using zero-density bounds for a family of L-functions.
 All sums count zeros with multiplicity, including zeros on the height boundary.
 
-For the sharp Perron kernel see Davenport, *Multiplicative Number Theory*, 3rd ed., §17.
+For the sharp Perron kernel see Davenport, _Multiplicative Number Theory_, 3rd ed., §17.
 For estimating the terms to the right of the critical line by density in progression
-estimates see Gallagher, *A large sieve density estimate near σ = 1*, §4.
+estimates see Gallagher, _A large sieve density estimate near σ = 1_, §4.
 -/
 
 public section
@@ -28,8 +30,8 @@ open scoped Real
 
 namespace TauCeti.LFunctions
 
-/-- The sum of reciprocal norms of nontrivial zeta zeros up to absolute height `T`,
-counted with multiplicity, is bounded by an absolute constant times `log (T + 2)^2`.
+/-- The sum of reciprocal norms of nontrivial zeta zeros up to absolute height $`T`,
+counted with multiplicity, is bounded by an absolute constant times $`\log (T + 2)^2`.
 The weight is not capped near the origin. -/
 theorem exists_sum_zetaZeroMult_mul_inv_norm_le :
     ∃ C > (0 : ℝ), ∀ T : ℝ,
@@ -73,9 +75,10 @@ theorem exists_sum_zetaZeroMult_mul_inv_norm_le :
       rw [← mul_sum, mul_assoc]
       exact mul_le_mul_of_nonneg_left hcap (by positivity)
 
-/-- Split the sharp Perron zero sum at `Re ρ = 1/2`. The left part costs at most
-`C √x log (T + 2)^2`; the right part retains the individual powers `x ^ Re ρ` with
-coefficient at most two, retaining the zero multiplicities in both bounds. -/
+/-- Split the sharp Perron zero sum at $`\operatorname{Re} \rho = 1/2`. The left part costs at most
+$`C \sqrt{x} \log (T + 2)^2`; the right part retains the individual powers
+$`x^{\operatorname{Re} \rho}` with coefficient at most two, retaining the zero multiplicities in
+both bounds. -/
 theorem exists_norm_sum_zetaZeroMult_mul_cpow_div_le :
     ∃ C > (0 : ℝ), ∀ {x : ℝ}, 1 ≤ x → ∀ T : ℝ,
       ‖∑ ρ ∈ zetaZerosWithinHeight T, (zetaZeroMult ρ : ℂ) * ((x : ℂ) ^ ρ / ρ)‖ ≤

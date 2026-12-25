@@ -6,13 +6,16 @@ Authors: OpenAI Codex
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Gamma.SectorialDigamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the Riemann zeta gamma factor
 
-`Complex.re_digamma_div_two_add_one_le` bounds the real part of the shifted digamma term
-in the Riemann zeta explicit formula. It rescales `Complex.abs_re_digamma_sub_le_of_re_nonneg`
-and includes `s = -2` under Lean's totalized conventions.
+{forward}`Complex.re_digamma_div_two_add_one_le` bounds the real part of the shifted digamma term
+in the Riemann zeta explicit formula. It rescales {name}`Complex.abs_re_digamma_sub_le_of_re_nonneg`
+and includes $`s = -2` under Lean's totalized conventions.
 -/
 
 public section
@@ -21,8 +24,8 @@ open Real
 
 namespace Complex
 
-/-- An explicit upper bound on the real part of the digamma term at `s / 2 + 1` in the
-Riemann zeta explicit formula when `-2 ≤ s.re`. The case `s = -2` uses Lean's totalized
+/-- An explicit upper bound on the real part of the digamma term at $`s / 2 + 1` in the
+Riemann zeta explicit formula when {lean}`-2 ≤ s.re`. The case $`s = -2` uses Lean's totalized
 values at the pole. -/
 theorem re_digamma_div_two_add_one_le {s : ℂ} (hs : -2 ≤ s.re) :
     (digamma (s / 2 + 1)).re ≤

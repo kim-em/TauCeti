@@ -11,23 +11,25 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.PrimeCount
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.ClassOfOne
 
+set_option doc.verso true
+
 /-!
 # Jacobi sums over primes with an exceptional main term
 
-To estimate `∑ J(p | s)` over primes in a residue class modulo `m`, split the sum across
-reduced classes modulo `m * s` and compare the finer prime counts with a model
-`A / φ(m s) - B / φ(m s) * χ` for a real character `χ`. For odd squarefree `s > 1` coprime to
-`m`, the lifted Jacobi character does not factor through `m`, so the constant part of the model
-cancels. The part proportional to `χ` cancels unless the product of `χ` and the lifted Jacobi
-character factors through `m`, equivalently unless the two characters agree on the kernel of
-reduction. The sum of the absolute errors in the finer residue classes bounds the remaining
-error. This is the case `ψ = J(· | s)` of
-`DirichletCharacter.abs_sum_primesLE_sdiff_filter_add_ite_le`.
+To estimate $`\sum J(p \mid s)` over primes in a residue class modulo $`m`, split the sum across
+reduced classes modulo $`m \cdot s` and compare the finer prime counts with a model
+$`A / \varphi(m(s)) - B / \varphi(m(s)) \cdot \chi` for a real character $`\chi`. For odd squarefree
+$`s > 1` coprime to $`m`, the lifted Jacobi character does not factor through $`m`, so the constant
+part of the model cancels. The part proportional to $`\chi` cancels unless the product of $`\chi`
+and the lifted Jacobi character factors through $`m`, equivalently unless the two characters agree
+on the kernel of reduction. The sum of the absolute errors in the finer residue classes bounds the
+remaining error. This is the case $`\psi = J(\cdot | s)` of
+{name}`DirichletCharacter.abs_sum_primesLE_sdiff_filter_add_ite_le`.
 
 The exceptional main term has the form of Gallagher's prime number theorem in progressions
-(P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970),
+(P. X. Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970),
 329–339). The Jacobi-sum application is from L. Alpöge's formalization of the Riemann hypothesis
-for Dirichlet L-functions, <https://github.com/leanprover-community/riemann-hypothesis>.
+for Dirichlet L-functions, {url}`https://github.com/leanprover-community/riemann-hypothesis`.
 -/
 
 public section
@@ -37,12 +39,12 @@ open Finset
 namespace TauCeti
 
 open scoped Classical in
-/-- The Jacobi sum over the primes of `(y, x]` in a reduced class is within the sum of the
-absolute finer-class count errors of its exceptional main term. Here `A` and `B` are the
-principal and exceptional coefficients for the window before dividing by the totient, and the
-added `if` term is the exceptional main term, which survives only when the product of `χ` and
-the lifted Jacobi character factors through `m`. The theorem also applies to a window containing
-primes dividing `s`, since their Jacobi symbols vanish. -/
+/-- The Jacobi sum over the primes of $`(y, x]` in a reduced class is within the sum of the absolute
+finer-class count errors of its exceptional main term. Here {lean}`A` and {lean}`B` are the
+principal and exceptional coefficients for the window before dividing by the totient, and the added
+{tactic}`if` term is the exceptional main term, which survives only when the product of {lean}`χ`
+and the lifted Jacobi character factors through {lean}`m`. The theorem also applies to a window
+containing primes dividing {lean}`s`, since their Jacobi symbols vanish. -/
 theorem abs_sum_primesLE_sdiff_filter_jacobiSym_add_ite_le {m s : ℕ}
     [NeZero m] [NeZero s] (hs : Odd s) (hs₁ : s ≠ 1) (hsq : Squarefree s) (hsm : s.Coprime m)
     (χ : DirichletCharacter ℝ (m * s)) (u : (ZMod (m * s))ˣ) (A B : ℝ) {y x : ℝ}

@@ -7,16 +7,22 @@ module
 
 public import TauCeti.NumberTheory.LSeries.HigherPole.Smoothed.Integrable
 import TauCeti.Analysis.Fourier.RiemannLebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delange’s smoothed limit
 
-For a function with a Laplace transform satisfying `PoleBoundary F a k A`, and which is
-nonnegative almost everywhere on the positive half-line, `delangeSmoothedLimit` proves that its
-`delangeWeight`-weighted squared-sinc smoothing, with exponential weight determined by `a`, is
-integrable at every center and converges to `A / k!` as the center tends to infinity, for every
-positive bandwidth. This is a smoothed Tauberian conclusion: it recovers the leading pole
-coefficient from boundary behavior of the Laplace transform, as used in Delange’s argument.
+For a function with a Laplace transform satisfying
+{forward_lean (ns := TauCeti.HigherPoleTauberian)}`PoleBoundary F a k A`, and which is nonnegative
+almost everywhere on the positive half-line,
+{forward (full := TauCeti.delangeSmoothedLimit)}`delangeSmoothedLimit` proves that its
+{name (full := TauCeti.HigherPoleTauberian.delangeWeight)}`delangeWeight`-weighted squared-sinc
+smoothing, with exponential weight determined by $`a`, is integrable at every center and converges
+to $`A / k!` as the center tends to infinity, for every positive bandwidth. This is a smoothed
+Tauberian conclusion: it recovers the leading pole coefficient from boundary behavior of the Laplace
+transform, as used in Delange’s argument.
 -/
 
 public section
@@ -29,9 +35,9 @@ namespace TauCeti
 open HigherPoleTauberian
 
 /-- If the Laplace transform of an almost everywhere nonnegative function satisfies
-`PoleBoundary F a k A`, its `delangeWeight`-weighted squared-sinc smoothing at `a` is
-integrable at every center and tends to `A / k!` at infinity for every positive bandwidth.
-See Delange, *Généralisation du théorème de Ikehara* (1954), §3.3.5. -/
+{lean}`PoleBoundary F a k A`, its {name}`delangeWeight`-weighted squared-sinc smoothing at {lean}`a`
+is integrable at every center and tends to $`A / k!` at infinity for every positive bandwidth. See
+Delange, _Généralisation du théorème de Ikehara_ (1954), §3.3.5. -/
 theorem delangeSmoothedLimit {α : ℝ → ℝ} {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s))
     (h : PoleBoundary F a k A) (hα : 0 ≤ᵐ[volume.restrict (Ioi 0)] α) {ell : ℝ}

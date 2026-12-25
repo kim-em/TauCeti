@@ -15,55 +15,63 @@ import TauCeti.NumberTheory.GaussSum.HasseDavenport
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.GaussSum
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic exponential sums and quadratic Gauss sums
 
-The quadratic exponential sum of an additive character `ψ` is `S(a) = ∑_x ψ(a x²)`
-(`TauCeti.quadraticExpSum`, in `TauCeti.NumberTheory.ExponentialSum.Quadratic`).
+The quadratic exponential sum of an additive character $`\psi` is $`S(a) = \sum_x \psi(a x^2)`
+({name}`TauCeti.quadraticExpSum`, in {module}`TauCeti.NumberTheory.ExponentialSum.Quadratic`).
 
-Let `F` be a finite field of odd characteristic, `χ` its quadratic character, read in `R` through
-`ℤ → R`, and `ψ` a nontrivial additive character of `F` with values in an integral domain `R`.
-Grouping the terms of `S(c)` by `a = c x²`, which has `1 + χ(c a)` preimages `x`, turns the sum
-into `∑_a χ(c a) ψ(a)`, since `ψ` sums to zero. For `c ≠ 0`, multiplicativity of `χ` then gives
-`S(c) = χ(c) g(χ, ψ)` with the Gauss sum `g(χ, ψ)`. Thus `S(1) = g(χ, ψ)`, `S(c) = χ(c) S(1)`, and
-`S(1)² = χ(-1) q` with `q = #F`. The file also records `∑_a χ(a) ψ(a b) = χ(b) S(1)` for every `b`,
-that `g(χ, 1) = 0`, and the quadratic Gauss period: since twice the indicator of `χ(s) = 1` is
-`1 + χ(s) - [s = 0]`, twice the sum of `ψ` over the nonzero squares is `g(χ, ψ) - 1`, in every
-characteristic.
+Let $`F` be a finite field of odd characteristic, $`\chi` its quadratic character, read in $`R`
+through $`\mathbb{Z} \to R`, and $`\psi` a nontrivial additive character of $`F` with values in an
+integral domain $`R`. Grouping the terms of $`S(c)` by $`a = c x^2`, which has $`1 + \chi(c a)`
+preimages $`x`, turns the sum into $`\sum_a \chi(c a) \psi(a)`, since $`\psi` sums to zero. For
+$`c \ne 0`, multiplicativity of $`\chi` then gives $`S(c) = \chi(c) g(\chi, \psi)` with the Gauss
+sum $`g(\chi, \psi)`. Thus $`S(1) = g(\chi, \psi)`, $`S(c) = \chi(c) S(1)`, and
+$`S(1)^2 = \chi(-1) q` with $`q = \#F`. The file also records
+$`\sum_a \chi(a) \psi(a b) = \chi(b) S(1)` for every $`b`, that $`g(\chi, 1) = 0`, and the quadratic
+Gauss period: since twice the indicator of $`\chi(s) = 1` is $`1 + \chi(s) - [s = 0]`, twice the sum
+of $`\psi` over the nonzero squares is $`g(\chi, \psi) - 1`, in every characteristic.
 
-These identities, together with `∑_x χ(c - x²) = -χ(-1)` for `c ≠ 0`
-(`TauCeti.sum_quadraticChar_sub_sq`), are the inputs of Ghosh and Sarnak's point counts on
-Markoff surfaces over `𝔽_p`.
+These identities, together with $`\sum_x \chi(c - x^2) = -\chi(-1)` for $`c \ne 0`
+({name}`TauCeti.sum_quadraticChar_sub_sq`), are the inputs of Ghosh and Sarnak's point counts on
+Markoff surfaces over $`\mathbb{F}_p`.
 
-For canonical quadratic Gauss sums over `ℂ`, `TauCeti.gauss_quadraticChar_zmod` evaluates
-`g(η_{ZMod p})` for every odd prime `p` as `ε_p √p`, where `ε_p = 1` for `p ≡ 1 (mod 4)` and
-`ε_p = i` for `p ≡ 3 (mod 4)`. Over an arbitrary finite field `F` of odd characteristic with
-`#F = p ^ f`, `TauCeti.gauss_quadraticChar` evaluates `g(η_F)` as `(-1) ^ (f - 1) · (ε_p √p) ^ f`.
+For canonical quadratic Gauss sums over $`\mathbb{C}`, {forward}`TauCeti.gauss_quadraticChar_zmod`
+evaluates $`g(\eta_{\operatorname{ZMod}(p)})` for every odd prime $`p` as $`\varepsilon_p \sqrt{p}`,
+where $`\varepsilon_p = 1` for $`p \equiv 1 (\operatorname{mod}(4))` and $`\varepsilon_p = i` for
+$`p \equiv 3 (\operatorname{mod}(4))`. Over an arbitrary finite field $`F` of odd characteristic
+with $`\#F = p^f`, {forward}`TauCeti.gauss_quadraticChar` evaluates $`g(\eta_F)` as
+$`(-1)^{f - 1} \cdot (\varepsilon_p \sqrt{p})^f`.
 
 ## Main results
 
-* `TauCeti.quadraticExpSum_eq_quadraticChar_mul_gaussSum`: `S(c) = χ(c) g(χ, ψ)` for `c ≠ 0`.
-* `TauCeti.quadraticExpSum_one_eq_gaussSum`: `S(1) = g(χ, ψ)`.
-* `TauCeti.quadraticExpSum_eq_quadraticChar_mul`: `S(c) = χ(c) S(1)` for `c ≠ 0`, in every
-  characteristic.
-* `TauCeti.quadraticExpSum_one_sq`: `S(1)² = χ(-1) q`.
-* `TauCeti.sum_quadraticChar_mul_addChar_mul`: `∑_a χ(a) ψ(a b) = χ(b) S(1)`.
-* `TauCeti.gaussSum_quadraticChar_one_right`: `g(χ, 1) = 0`, with values in any commutative ring.
-* `TauCeti.two_mul_sum_filter_quadraticChar_eq_one_addChar`: twice the sum of `ψ` over the
-  elements `s` with `χ(s) = 1` is `g(χ, ψ) - 1`.
-* `TauCeti.gauss_quadraticChar_zmod`: evaluation of the canonical quadratic Gauss sum over `ZMod p`
-  for an odd prime `p`.
-* `TauCeti.gauss_quadraticChar`: evaluation of the canonical quadratic Gauss sum over any finite
-  field of odd characteristic.
+* {forward}`TauCeti.quadraticExpSum_eq_quadraticChar_mul_gaussSum`: $`S(c) = \chi(c) g(\chi, \psi)`
+  for $`c \ne 0`.
+* {forward}`TauCeti.quadraticExpSum_one_eq_gaussSum`: $`S(1) = g(\chi, \psi)`.
+* {forward}`TauCeti.quadraticExpSum_eq_quadraticChar_mul`: $`S(c) = \chi(c) S(1)` for $`c \ne 0`, in
+  every characteristic.
+* {forward}`TauCeti.quadraticExpSum_one_sq`: $`S(1)^2 = \chi(-1) q`.
+* {forward}`TauCeti.sum_quadraticChar_mul_addChar_mul`: $`\sum_a \chi(a) \psi(a b) = \chi(b) S(1)`.
+* {forward}`TauCeti.gaussSum_quadraticChar_one_right`: $`g(\chi, 1) = 0`, with values in any
+  commutative ring.
+* {forward}`TauCeti.two_mul_sum_filter_quadraticChar_eq_one_addChar`: twice the sum of $`\psi` over
+  the elements $`s` with $`\chi(s) = 1` is $`g(\chi, \psi) - 1`.
+* {forward}`TauCeti.gauss_quadraticChar_zmod`: evaluation of the canonical quadratic Gauss sum over
+  {forward_lean}`ZMod p` for an odd prime $`p`.
+* {forward}`TauCeti.gauss_quadraticChar`: evaluation of the canonical quadratic Gauss sum over any
+  finite field of odd characteristic.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 6 and
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 6 and
   Chapter 11, §4.
-* A. Ghosh and P. Sarnak, *Integral points on Markoff type cubic surfaces*, §6, proof of
+* A. Ghosh and P. Sarnak, _Integral points on Markoff type cubic surfaces_, §6, proof of
   Lemma 6.4.
-* R. Lidl and H. Niederreiter, *Finite Fields*, Chapter 5, §5.2.
+* R. Lidl and H. Niederreiter, _Finite Fields_, Chapter 5, §5.2.
 -/
 
 public section
@@ -76,9 +84,10 @@ section QuadraticExpSum
 
 variable {F R : Type*} [Field F] [Fintype F] [DecidableEq F] [CommRing R] [IsDomain R]
 
-/-- **The quadratic exponential sum is a twisted Gauss sum**: for a nontrivial additive character
-`ψ` of a finite field of odd characteristic with values in an integral domain `R` and `c ≠ 0`,
-`S(c) = χ(c) g(χ, ψ)`, with the quadratic character `χ` read in `R`. -/
+/-- *The quadratic exponential sum is a twisted Gauss sum*: for a nontrivial additive character
+{lean}`ψ` of a finite field of odd characteristic with values in an integral domain {lean}`R` and
+$`c \ne 0`, $`S(c) = \chi(c) g(\chi, \psi)`, with the quadratic character $`\chi` read in {lean}`R`.
+-/
 theorem quadraticExpSum_eq_quadraticChar_mul_gaussSum (hF : ringChar F ≠ 2) {ψ : AddChar F R}
     (hψ : ψ ≠ 1) {c : F} (hc : c ≠ 0) :
     quadraticExpSum ψ c =
@@ -89,17 +98,17 @@ theorem quadraticExpSum_eq_quadraticChar_mul_gaussSum (hF : ringChar F ≠ 2) {�
     AddChar.sum_eq_zero_of_ne_one hψ, zero_add, map_mul, Int.cast_mul, mul_assoc,
     MulChar.ringHomComp_apply, eq_intCast]
 
-/-- **The quadratic exponential sum is a Gauss sum**: for a nontrivial additive character `ψ` of a
-finite field of odd characteristic with values in an integral domain `R`, `S(1) = g(χ, ψ)`, with
-the quadratic character `χ` read in `R`. -/
+/-- *The quadratic exponential sum is a Gauss sum*: for a nontrivial additive character {lean}`ψ` of
+a finite field of odd characteristic with values in an integral domain {lean}`R`,
+$`S(1) = g(\chi, \psi)`, with the quadratic character $`\chi` read in {lean}`R`. -/
 theorem quadraticExpSum_one_eq_gaussSum (hF : ringChar F ≠ 2) {ψ : AddChar F R} (hψ : ψ ≠ 1) :
     quadraticExpSum ψ 1 = gaussSum ((quadraticChar F).ringHomComp (Int.castRingHom R)) ψ := by
   rw [quadraticExpSum_eq_quadraticChar_mul_gaussSum hF hψ one_ne_zero, map_one, Int.cast_one,
     one_mul]
 
-/-- **Twisting a quadratic exponential sum by the quadratic character**: for a nontrivial
-additive character `ψ` of a finite field with values in an integral domain and `c ≠ 0`,
-`S(c) = χ(c) S(1)`. -/
+/-- *Twisting a quadratic exponential sum by the quadratic character*: for a nontrivial
+additive character {lean}`ψ` of a finite field with values in an integral domain and $`c \ne 0`,
+$`S(c) = \chi(c) S(1)`. -/
 theorem quadraticExpSum_eq_quadraticChar_mul {ψ : AddChar F R} (hψ : ψ ≠ 1) {c : F}
     (hc : c ≠ 0) : quadraticExpSum ψ c = quadraticChar F c * quadraticExpSum ψ 1 := by
   rcases eq_or_ne (ringChar F) 2 with hF | hF
@@ -115,9 +124,9 @@ theorem quadraticExpSum_eq_quadraticChar_mul {ψ : AddChar F R} (hψ : ψ ≠ 1)
   rw [quadraticExpSum_eq_quadraticChar_mul_gaussSum hF hψ hc,
     quadraticExpSum_one_eq_gaussSum hF hψ]
 
-/-- **The square of the quadratic Gauss sum**: for a nontrivial additive character `ψ` of a
-finite field of odd characteristic with `q` elements, with values in an integral domain `R`,
-`S(1)² = χ(-1) q`, with `χ(-1)` and `q` read in `R`. -/
+/-- *The square of the quadratic Gauss sum*: for a nontrivial additive character {lean}`ψ` of a
+finite field of odd characteristic with $`q` elements, with values in an integral domain {lean}`R`,
+$`S(1)^2 = \chi(-1) q`, with $`\chi(-1)` and $`q` read in {lean}`R`. -/
 theorem quadraticExpSum_one_sq (hF : ringChar F ≠ 2) {ψ : AddChar F R} (hψ : ψ ≠ 1) :
     quadraticExpSum ψ 1 ^ 2 = quadraticChar F (-1) * Fintype.card F := by
   have hχ := (quadraticChar_isQuadratic F).comp (Int.castRingHom R)
@@ -134,9 +143,10 @@ theorem quadraticExpSum_one_sq (hF : ringChar F ≠ 2) {ψ : AddChar F R} (hψ :
   rw [gaussSum_sq (quadraticChar_ringHomComp_ne_one hF hR) hχ (AddChar.IsPrimitive.of_ne_one hψ),
     MulChar.ringHomComp_apply, eq_intCast]
 
-/-- For a nontrivial additive character `ψ` of a finite field of odd characteristic with values in
-an integral domain `R` and every `b`, `∑_a χ(a) ψ(a b) = χ(b) S(1)`, with the quadratic character
-`χ` read in `R`. -/
+/-- For a nontrivial additive character {lean}`ψ` of a finite field of odd characteristic with
+values in an integral domain {lean}`R` and every {lean}`b`,
+$`\sum_a \chi(a) \psi(a b) = \chi(b) S(1)`, with the quadratic character $`\chi` read in {lean}`R`.
+-/
 theorem sum_quadraticChar_mul_addChar_mul (hF : ringChar F ≠ 2) {ψ : AddChar F R} (hψ : ψ ≠ 1)
     (b : F) :
     ∑ a, (quadraticChar F a : R) * ψ (a * b) = quadraticChar F b * quadraticExpSum ψ 1 := by
@@ -156,15 +166,16 @@ theorem sum_quadraticChar_mul_addChar_mul (hF : ringChar F ≠ 2) {ψ : AddChar 
 
 omit [IsDomain R] in
 /-- Over a finite field of odd characteristic, the Gauss sum of the quadratic character, read in
-any commutative ring `R`, with the trivial additive character vanishes. -/
+any commutative ring {lean}`R`, with the trivial additive character vanishes. -/
 theorem gaussSum_quadraticChar_one_right (hF : ringChar F ≠ 2) :
     gaussSum ((quadraticChar F).ringHomComp (Int.castRingHom R)) (1 : AddChar F R) = 0 := by
   simp only [gaussSum, one_apply, mul_one, MulChar.ringHomComp_apply, eq_intCast]
   rw [← Int.cast_sum, quadraticChar_sum_zero hF, Int.cast_zero]
 
-/-- **The quadratic Gauss period.** For a nontrivial additive character `ψ` of a finite field with
-values in an integral domain `R`, twice the sum of `ψ` over the elements `s` with `χ(s) = 1`, the
-nonzero squares, is `g(χ, ψ) - 1`, with the quadratic character `χ` read in `R`. -/
+/-- *The quadratic Gauss period.* For a nontrivial additive character {lean}`ψ` of a finite field
+with values in an integral domain {lean}`R`, twice the sum of {lean}`ψ` over the elements $`s` with
+$`\chi(s) = 1`, the nonzero squares, is $`g(\chi, \psi) - 1`, with the quadratic character $`\chi`
+read in {lean}`R`. -/
 theorem two_mul_sum_filter_quadraticChar_eq_one_addChar {ψ : AddChar F R} (hψ : ψ ≠ 1) :
     2 * ∑ s with quadraticChar F s = 1, ψ s =
       gaussSum ((quadraticChar F).ringHomComp (Int.castRingHom R)) ψ - 1 := by
@@ -181,9 +192,10 @@ theorem two_mul_sum_filter_quadraticChar_eq_one_addChar {ψ : AddChar F R} (hψ 
 
 end QuadraticExpSum
 
-/-- **The canonical quadratic Gauss sum over `ZMod p`.** For an odd prime `p`, the canonical Gauss
-sum of the quadratic character of `ZMod p` equals `√p` when `p ≡ 1 (mod 4)` and `i √p` when
-`p ≡ 3 (mod 4)`. -/
+/-- *The canonical quadratic Gauss sum over {lean}`ZMod p`.* For an odd prime {lean}`p`, the
+canonical Gauss sum of the quadratic character of {lean}`ZMod p` equals $`\sqrt{p}` when
+$`p \equiv 1 (\operatorname{mod}(4))` and $`i \sqrt{p}` when $`p \equiv 3 (\operatorname{mod}(4))`.
+-/
 theorem gauss_quadraticChar_zmod (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
     ((quadraticChar (ZMod p)).ringHomComp (Int.castRingHom ℂ)).gauss =
       (if p % 4 = 1 then (1 : ℂ) else Complex.I) * √p := by
@@ -198,10 +210,11 @@ theorem gauss_quadraticChar_zmod (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
   rw [hgauss, ZMod.sum_stdAddChar_sq, sum_range_cexp_two_pi_I_sq_div p,
     Complex.one_add_I_div_two_mul_one_add_neg_I_pow_of_odd ((Fact.out : p.Prime).odd_of_ne_two hp)]
 
-/-- **The sign of the quadratic Gauss sum over a finite field.** For a finite field `F` of odd
-characteristic with `#F = p ^ f` (`p` prime), the canonical Gauss sum of the quadratic character
-of `F` equals `(-1) ^ (f - 1) * (ε_p * √p) ^ f`, where `ε_p = 1` if `p ≡ 1 (mod 4)` and
-`ε_p = i` if `p ≡ 3 (mod 4)`. -/
+/-- *The sign of the quadratic Gauss sum over a finite field.* For a finite field {lean}`F` of odd
+characteristic with {forward_lean}`#F = p ^ f` ({lean}`p` prime), the canonical Gauss sum of the
+quadratic character of {lean}`F` equals $`(-1)^{f - 1} \cdot (\varepsilon_p \cdot \sqrt{p})^f`,
+where $`\varepsilon_p = 1` if $`p \equiv 1 (\operatorname{mod}(4))` and $`\varepsilon_p = i` if
+$`p \equiv 3 (\operatorname{mod}(4))`. -/
 theorem gauss_quadraticChar {F : Type*} [Field F] [Fintype F] [DecidableEq F]
     (hF : ringChar F ≠ 2) {p f : ℕ} [Fact p.Prime] (hq : Nat.card F = p ^ f) :
     ((quadraticChar F).ringHomComp (Int.castRingHom ℂ)).gauss =

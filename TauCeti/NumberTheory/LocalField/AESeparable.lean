@@ -15,39 +15,43 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.Analysis.Polynomial.GCD
 import TauCeti.MeasureTheory.Group.BoundedLineSections
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost every monic polynomial over a local field is separable
 
-Let `K` be a nonarchimedean local field. A monic polynomial of degree `n` over `K` is its
-coefficient vector `a : Fin n → K`, through `TauCeti.Polynomial.monicOfCoeff`. This file proves
-that `monicOfCoeff a` is separable for almost every `a`, for every translation-invariant measure on
-`Fin n → K` that is finite on compact sets, in particular for Haar measure.
+Let $`K` be a nonarchimedean local field. A monic polynomial of degree $`n` over $`K` is its
+coefficient vector {forward_lean}`(a : Fin n → K)`, through {name}`TauCeti.Polynomial.monicOfCoeff`.
+This file proves that $`\operatorname{monicOfCoeff}(a)` is separable for almost every $`a`, for
+every translation-invariant measure on {forward_lean}`Fin n → K` that is finite on compact sets, in
+particular for Haar measure.
 
 In characteristic zero this is the statement that the discriminant locus is null. Its point is
-equal characteristic `p`, where inseparable polynomials exist in every degree divisible by `p`
-(for instance `X ^ p - π`): they still form a null set. In Serre's proof of his mass formula for
+equal characteristic $`p`, where inseparable polynomials exist in every degree divisible by $`p`
+(for instance $`X^p - \pi`): they still form a null set. In Serre's proof of his mass formula for
 totally ramified extensions, polynomials are integrated over the Eisenstein region, and this is
 what allows the inseparable Eisenstein polynomials, which have no root in a separable closure, to
 be discarded.
 
 The proof shows that the inseparable locus is contained in two null sets. The first is the
-hyperplane on which the coefficient of `X` vanishes. The second is the zero locus of the resultant
-of `f` and `f'` off that hyperplane. It meets each line in the direction of the constant term in
-at most `n` points: moving the constant term does not change `f'`, which is nonzero there, and an
-inseparable `f + C t` shares a root `β` with `f'` in an algebraic closure, which determines `t` as
-`-f(β)`. Sets with boundedly many points on each line in a fixed direction are null by
-`MeasureTheory.Measure.measure_eq_zero_of_encard_setOf_add_smul_mem_le`.
+hyperplane on which the coefficient of $`X` vanishes. The second is the zero locus of the resultant
+of $`f` and $`f'` off that hyperplane. It meets each line in the direction of the constant term in
+at most $`n` points: moving the constant term does not change $`f'`, which is nonzero there, and an
+inseparable $`f + C(t)` shares a root $`\beta` with $`f'` in an algebraic closure, which determines
+$`t` as $`-f(\beta)`. Sets with boundedly many points on each line in a fixed direction are null by
+{name}`MeasureTheory.Measure.measure_eq_zero_of_encard_setOf_add_smul_mem_le`.
 
 ## Main results
 
-* `MeasureTheory.Measure.ae_separable_monicOfCoeff`: almost every monic polynomial over `K` is
-  separable.
+* {forward}`MeasureTheory.Measure.ae_separable_monicOfCoeff`: almost every monic polynomial over
+  $`K` is separable.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §2, eq. (3).
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §2, eq. (3).
 -/
 
 public section
@@ -63,7 +67,7 @@ section Field
 variable {K : Type*} [Field K] {n : ℕ}
 
 /-- On a line in the direction of the constant coefficient through a coefficient vector whose
-coefficient of `X` is nonzero, at most `n + 2` monic polynomials of degree `n + 2` are not
+coefficient of {name}`X` is nonzero, at most $`n + 2` monic polynomials of degree $`n + 2` are not
 separable. -/
 private theorem encard_setOf_not_separable_le (x : Fin (n + 2) → K) (hx : x 1 ≠ 0) :
     {t : K | ¬ (monicOfCoeff (x + t • Pi.single 0 1)).Separable}.encard ≤ n + 2 := by
@@ -105,10 +109,10 @@ namespace MeasureTheory.Measure
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {n : ℕ} [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
 
-/-- **Almost every monic polynomial over a local field is separable.** For every
-translation-invariant measure `μ` on the coefficient space `Fin n → K` that is finite on compact
-sets, such as Haar measure, the monic polynomial `monicOfCoeff a` with coefficient vector `a` is
-separable for `μ`-almost every `a`. This holds in every characteristic. -/
+/-- *Almost every monic polynomial over a local field is separable.* For every translation-invariant
+measure {lean}`μ` on the coefficient space {lean}`Fin n → K` that is finite on compact sets, such as
+Haar measure, the monic polynomial $`\operatorname{monicOfCoeff}(a)` with coefficient vector $`a` is
+separable for {lean}`μ`-almost every $`a`. This holds in every characteristic. -/
 theorem ae_separable_monicOfCoeff (μ : Measure (Fin n → K)) [μ.IsAddLeftInvariant]
     [IsFiniteMeasureOnCompacts μ] : ∀ᵐ a ∂μ, (monicOfCoeff a).Separable := by
   -- In degree at most one every monic polynomial is separable.

@@ -7,19 +7,24 @@ module
 
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pole-cleared tails of von Mangoldt series in progressions
 
-Removing a finite set of terms from the Dirichlet series does not change its residue at `1`.
-After shifting by `1` and multiplying by the shifted variable, the tail is holomorphic on discs
+Removing a finite set of terms from the Dirichlet series does not change its residue at $`1`.
+After shifting by $`1` and multiplying by the shifted variable, the tail is holomorphic on discs
 where the pole-cleared Dirichlet L-functions are nonvanishing. This gives the holomorphic
 numerator and its central value for a maximum-modulus argument in logarithmic prime windows.
 
-The normalization is the one in `New.hasSum_residueClass_one` and
-`New.analyticOnNhd_sub_mul_sum_term` of `grh/src/Lib/Analytic/Primes.lean` in the shorter GRH
-formalization (lsernau/grh-lean, `72fead1`). Here we use Mathlib's `LFunctionResidueClassAux`
-for the regular part, with any invertible residue class and any finite set of removed terms.
+The normalization is the one in the source's lemma on the sum over the residue class of one and the
+source's analyticity lemma for the regular part of
+[grh/src/Lib/Analytic/Primes.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Analytic/Primes.lean)
+in the shorter GRH formalization (lsernau/grh-lean, commit 72fead1). Here we use Mathlib's
+{forward_lean (ns := ArithmeticFunction.vonMangoldt)}`LFunctionResidueClassAux` for the regular
+part, with any invertible residue class and any finite set of removed terms.
 -/
 
 public section
@@ -70,8 +75,8 @@ theorem norm_LFunctionResidueClassAux_le (a : ZMod q) {s : ℂ} {M : ℝ}
       (Fintype.sum_eq_add_sum_compl (1 : DirichletCharacter ℂ q) fun _ ↦ M).symm
     _ = (q.totient : ℝ) * M := by simp [hcard]
 
-/-- At `1 + z`, the von Mangoldt series on the invertible class `a`, omitting the terms in `S`,
-multiplied by `z` and continued across `z = 0`. -/
+/-- At $`1 + z`, the von Mangoldt series on the invertible class {lean}`a`, omitting the terms in
+{lean}`S`, multiplied by {lean}`z` and continued across $`z = 0`. -/
 noncomputable def residueClassTailNumerator (a : (ZMod q)ˣ) (S : Finset ℕ) (z : ℂ) : ℂ :=
   (q.totient : ℂ)⁻¹ + z * (LFunctionResidueClassAux (a : ZMod q) (1 + z) -
     ∑ n ∈ S, LSeries.term (fun m ↦ (residueClass (a : ZMod q) m : ℂ)) (1 + z) n)
@@ -90,12 +95,12 @@ theorem residueClassTailNumerator_eq_empty_sub (a : (ZMod q)ˣ) (S : Finset ℕ)
       z * ∑ n ∈ S, LSeries.term (fun m ↦ (residueClass (a : ZMod q) m : ℂ)) (1 + z) n := by
   simp only [residueClassTailNumerator_def, Finset.sum_empty, sub_zero, mul_sub, add_sub_assoc]
 
-/-- The central value is independent of the cutoff: it is the residue of the full series at `1`. -/
+/-- The central value is independent of the cutoff: it is the residue of the full series at $`1`. -/
 @[simp] theorem residueClassTailNumerator_zero (a : (ZMod q)ˣ) (S : Finset ℕ) :
     residueClassTailNumerator a S 0 = (q.totient : ℂ)⁻¹ := by
   simp [residueClassTailNumerator_def]
 
-/-- The numerator divided by `z` sums the tail on the half-plane of absolute convergence. -/
+/-- The numerator divided by {lean}`z` sums the tail on the half-plane of absolute convergence. -/
 theorem hasSum_residueClassTailNumerator_div (a : (ZMod q)ˣ) (S : Finset ℕ) {z : ℂ}
     (hz : 0 < z.re) :
     HasSum (fun n : {n : ℕ // n ∉ S} ↦
@@ -128,9 +133,9 @@ theorem analyticAt_residueClassTailNumerator (a : (ZMod q)ˣ) (S : Finset ℕ) {
     fun s ↦ (LSeries.hasDerivAt_term _ n s).differentiableAt
   exact (hdiff.analyticAt (1 + z)).comp hshift
 
-/-- The uncut numerator grows at most linearly in the distance from `z = 0`, with slope bounded
-by a common bound for the logarithmic derivatives. In particular, on `‖z‖ ≤ 1 / M` its norm is
-at most `2` if all the logarithmic derivatives have norm at most `M > 0`. -/
+/-- The uncut numerator grows at most linearly in the distance from $`z = 0`, with slope bounded
+by a common bound for the logarithmic derivatives. In particular, on $`\|z\| \le 1 / M` its norm is
+at most $`2` if all the logarithmic derivatives have norm at most $`M > 0`. -/
 theorem norm_residueClassTailNumerator_empty_le (a : (ZMod q)ˣ) {z : ℂ} {M : ℝ}
     (h₀ : ‖logDeriv (LFunctionTrivChar₁ q) (1 + z)‖ ≤ M)
     (h : ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 → ‖logDeriv χ.LFunction (1 + z)‖ ≤ M) :
@@ -141,8 +146,8 @@ theorem norm_residueClassTailNumerator_empty_le (a : (ZMod q)ˣ) {z : ℂ} {M : 
     gcongr
     exact norm_LFunctionResidueClassAux_le (a : ZMod q) h₀ h)
 
-/-- Bound the weighted continued tail by the weighted residue `‖G‖ * (q.totient : ℝ)⁻¹`
-plus `‖z‖` times the contributions from the weighted logarithmic derivative bound and the
+/-- Bound the weighted continued tail by the weighted residue {lean}`‖G‖ * (q.totient : ℝ)⁻¹`
+plus $`\|z\|` times the contributions from the weighted logarithmic derivative bound and the
 weighted Dirichlet polynomial over the removed indices. -/
 theorem norm_mul_residueClassTailNumerator_le (a : (ZMod q)ˣ) (S : Finset ℕ) (G : ℂ)
     {z : ℂ} {M : ℝ} (h₀ : ‖logDeriv (LFunctionTrivChar₁ q) (1 + z)‖ ≤ M)

@@ -11,6 +11,8 @@ import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
+set_option doc.verso true
+
 /-!
 # Poisson summation for positive-index theta series
 
@@ -21,9 +23,14 @@ mean coefficient vanish. For a nonprincipal Dirichlet character they both vanish
 large-scale Gaussian bound gives exponential decay at zero without assuming primitivity.
 This decay controls the lower endpoint of the Mellin integral.
 
-The normalization is that of `New.gaussianTheta_poisson_summation` in lsernau/grh-lean,
-`grh/src/Lib/Analytic/DirichletTheta.lean` at revision `72fead1`. We use
-`ZMod.tsum_periodic_gaussian_eq_invDFT`, the bilateral identity from the Hurwitz theta kernels.
+The normalization is that of the source's Poisson summation lemma for the Gaussian theta function
+(New.gaussianTheta_poisson_summation) in lsernau/grh-lean,
+[grh/src/Lib/Analytic/DirichletTheta.lean][DirichletTheta-361] at revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). We use
+{name}`ZMod.tsum_periodic_gaussian_eq_invDFT`, the bilateral identity from the Hurwitz theta
+kernels.
+
+[DirichletTheta-361]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean#L361
 -/
 
 public section
@@ -94,7 +101,7 @@ theorem gaussianTheta_eq_invDFT (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
     ZMod.gaussianTheta_eq_invDFT χ j (fun a ↦ by rw [← neg_one_mul, map_mul, hj]) ht
 
 /-- At positive scales the unnormalized theta sum of a nonprincipal Dirichlet character is
-bounded by `3 N exp(-1 / (N t))`. In particular it decays exponentially as `1/t` tends to
+bounded by $`3 N \exp(-1 / (N t))`. In particular it decays exponentially as $`1/t` tends to
 infinity, with no primitivity requirement. -/
 theorem norm_gaussianTheta_le_exp_inv (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (j : Fin 2)
     (hj : χ (-1) = (-1 : ℂ) ^ j.val) {t : ℝ} (ht : 0 < t) :

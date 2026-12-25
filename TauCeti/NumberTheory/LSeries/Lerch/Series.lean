@@ -23,54 +23,63 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lerch transcendent: power series, compact convergence, and boundary summability
 
-The Lerch transcendent is defined on `‖z‖ < 1` by the principal-logarithm power series
-`lerchSeries z s c = ∑' n : ℕ, z ^ n * Complex.exp (-s * Complex.log (n + c))`, with additive-phase
-companion `lerchZeta s a c = lerchSeries (exp (2πia)) s c`. Using `exp (-s * log (n + c))` agrees
-with `(n + c) ^ (-s)` whenever every `n + c ≠ 0`, while keeping each term entire in `s` and monomial
-in `z`. On compact subsets with `‖z‖ < 1` and `c ∈ Complex.slitPlane`, all mixed partial derivatives
-in `(z, s, c)` admit uniform summable bounds, giving joint analyticity, the lowering relation
-`(z ∂_z + c) Φ(z, s, c) = Φ(z, s - 1, c)`, and the raising relation
-`∂_c Φ(z, s, c) = -s * Φ(z, s + 1, c)`.
+The Lerch transcendent is defined on $`\|z\| < 1` by the principal-logarithm power series
+{forward_lean (ns := TauCeti)}`lerchSeries z s c = ∑' n : ℕ, z ^ n * Complex.exp (-s * Complex.log (n + c))`,
+with additive-phase companion
+$`\operatorname{lerchZeta}(s, a, c) = \operatorname{lerchSeries}(\exp(2\pi i a), s, c)`. Using
+$`\exp (-s \cdot \log (n + c))` agrees with $`(n + c)^{-s}` whenever every $`n + c \ne 0`, while
+keeping each term entire in $`s` and monomial in $`z`. On compact subsets with $`\|z\| < 1` and
+{forward_lean}`c ∈ Complex.slitPlane`, all mixed partial derivatives in $`(z, s, c)` admit uniform
+summable bounds, giving joint analyticity, the lowering relation
+$`(z \partial_z + c) \Phi(z, s, c) = \Phi(z, s - 1, c)`, and the raising relation
+$`\partial_c \Phi(z, s, c) = -s \cdot \Phi(z, s + 1, c)`.
 
 ## Main definitions and results
 
-* `TauCeti.lerchSeries`, `TauCeti.lerchZeta`, `TauCeti.lerchSeriesDomain`,
-  `TauCeti.lerchZetaDomain`: power-series and additive-phase Lerch series and their joint
-  analyticity domains.
-* `TauCeti.summable_norm_lerchSeries_term`, `TauCeti.hasSum_lerchSeries`,
-  `IsCompact.exists_summable_norm_lerchSeries_term_le`,
-  `IsCompact.exists_summable_norm_iteratedDeriv_lerchSeries_term_le`,
-  `IsCompact.tendstoUniformlyOn_iteratedDeriv_lerchSeries`: absolute convergence and compact uniform
-  convergence of all mixed partial derivatives.
-* `TauCeti.lerchSeries_zero_left`, `TauCeti.lerchSeries_zero_middle`,
-  `TauCeti.lerchSeries_eq_sum_range_add_pow_mul_add_natCast_right`,
-  `TauCeti.lerchSeries_eq_exp_add_mul_add_one_right`, `TauCeti.mul_lerchSeries_add_one_right`:
-  initial values and `c`-shift identities.
-* `TauCeti.lerchZeta_add_intCast_middle`, `TauCeti.lerchZeta_add_one_middle`,
-  `TauCeti.hasSum_lerchZeta`, `TauCeti.lerchZeta_zero_left`,
-  `TauCeti.lerchZeta_eq_exp_add_mul_add_one_right`, `TauCeti.analyticOnNhd_lerchZeta`,
-  `TauCeti.differentiableOn_lerchZeta`, `TauCeti.hasSum_lerchZeta_of_im_nonneg`: characteristic API
-  for `lerchZeta`.
-* `TauCeti.isOpen_lerchSeriesDomain`, `TauCeti.isOpen_lerchZetaDomain`,
-  `TauCeti.hasDerivAt_lerchSeries_left`, `TauCeti.mul_deriv_lerchSeries_left_add_mul`,
-  `TauCeti.hasDerivAt_lerchSeries_middle`, `TauCeti.hasDerivAt_lerchSeries_right`,
-  `TauCeti.analyticOnNhd_lerchSeries`, `TauCeti.differentiableOn_lerchSeries`: domain openness,
-  termwise derivatives, lowering relation, and joint analyticity in `(s, z, c)`.
-* `TauCeti.summable_norm_lerchSeries_term_of_norm_le_one`,
-  `TauCeti.summable_lerchSeries_term_of_norm_le_one`,
-  `TauCeti.hasSum_lerchSeries_of_norm_le_one`, `TauCeti.summable_lerchZeta_term_of_im_nonneg`,
-  `TauCeti.hasSum_lerchZeta_of_im_nonneg`: boundary convergence on `‖z‖ ≤ 1, 1 < s.re`.
+* {forward}`TauCeti.lerchSeries`, {forward}`TauCeti.lerchZeta`,
+  {forward}`TauCeti.lerchSeriesDomain`, {forward}`TauCeti.lerchZetaDomain`: power-series and
+  additive-phase Lerch series and their joint analyticity domains.
+* {forward}`TauCeti.summable_norm_lerchSeries_term`, {forward}`TauCeti.hasSum_lerchSeries`,
+  {forward}`IsCompact.exists_summable_norm_lerchSeries_term_le`,
+  {forward}`IsCompact.exists_summable_norm_iteratedDeriv_lerchSeries_term_le`,
+  {forward}`IsCompact.tendstoUniformlyOn_iteratedDeriv_lerchSeries`: absolute convergence and
+  compact uniform convergence of all mixed partial derivatives.
+* {forward}`TauCeti.lerchSeries_zero_left`, {forward}`TauCeti.lerchSeries_zero_middle`,
+  {forward}`TauCeti.lerchSeries_eq_sum_range_add_pow_mul_add_natCast_right`,
+  {forward}`TauCeti.lerchSeries_eq_exp_add_mul_add_one_right`,
+  {forward}`TauCeti.mul_lerchSeries_add_one_right`: initial values and $`c`-shift identities.
+* {forward}`TauCeti.lerchZeta_add_intCast_middle`, {forward}`TauCeti.lerchZeta_add_one_middle`,
+  {forward}`TauCeti.hasSum_lerchZeta`, {forward}`TauCeti.lerchZeta_zero_left`,
+  {forward}`TauCeti.lerchZeta_eq_exp_add_mul_add_one_right`,
+  {forward}`TauCeti.analyticOnNhd_lerchZeta`, {forward}`TauCeti.differentiableOn_lerchZeta`,
+  {forward}`TauCeti.hasSum_lerchZeta_of_im_nonneg`: characteristic API for
+  {forward (full := TauCeti.lerchZeta)}`lerchZeta`.
+* {forward}`TauCeti.isOpen_lerchSeriesDomain`, {forward}`TauCeti.isOpen_lerchZetaDomain`,
+  {forward}`TauCeti.hasDerivAt_lerchSeries_left`,
+  {forward}`TauCeti.mul_deriv_lerchSeries_left_add_mul`,
+  {forward}`TauCeti.hasDerivAt_lerchSeries_middle`, {forward}`TauCeti.hasDerivAt_lerchSeries_right`,
+  {forward}`TauCeti.analyticOnNhd_lerchSeries`, {forward}`TauCeti.differentiableOn_lerchSeries`:
+  domain openness, termwise derivatives, lowering relation, and joint analyticity in $`(s, z, c)`.
+* {forward}`TauCeti.summable_norm_lerchSeries_term_of_norm_le_one`,
+  {forward}`TauCeti.summable_lerchSeries_term_of_norm_le_one`,
+  {forward}`TauCeti.hasSum_lerchSeries_of_norm_le_one`,
+  {forward}`TauCeti.summable_lerchZeta_term_of_im_nonneg`,
+  {forward}`TauCeti.hasSum_lerchZeta_of_im_nonneg`: boundary convergence on
+  $`\|z\| \le 1, 1 < \operatorname{Re}(s)`.
 
 ## References
 
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function I–II*, Forum Math. 24 (2012), 1–84.
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function III. Polylogarithms and special values*,
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function I–II_, Forum Math. 24 (2012), 1–84.
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function III. Polylogarithms and special values_,
   arXiv:1506.06161, (1.1), Theorem 2.3 (2.4), §4 Theorem 4.1, §5 Theorem 5.1 (5.3), §6 Theorem 6.1.
-* NIST Digital Library of Mathematical Functions, Chapter 25.14 (*Lerch's Transcendent*).
+* NIST Digital Library of Mathematical Functions, Chapter 25.14 (_Lerch's Transcendent_).
 -/
 
 public section
@@ -80,26 +89,26 @@ open scoped Topology Real
 
 namespace TauCeti
 
-/-- The Lerch transcendent on the open unit disc `‖z‖ < 1`, defined with Mathlib's principal
-complex logarithm by `∑' n : ℕ, z ^ n * exp (-s * log (n + c))`. Outside the convergence domain the
-value is totalized by `tsum` and carries no regularity assertion. -/
+/-- The Lerch transcendent on the open unit disc $`\|z\| < 1`, defined with Mathlib's principal
+complex logarithm by {lean}`∑' n : ℕ, z ^ n * exp (-s * log (n + c))`. Outside the convergence
+domain the value is totalized by {name}`tsum` and carries no regularity assertion. -/
 noncomputable def lerchSeries (z s c : ℂ) : ℂ :=
   ∑' n : ℕ, z ^ n * Complex.exp (-s * Complex.log (n + c))
 
-/-- Defining series expansion of `lerchSeries`. -/
+/-- Defining series expansion of {name}`lerchSeries`. -/
 theorem lerchSeries_def (z s c : ℂ) :
     lerchSeries z s c = ∑' n : ℕ, z ^ n * Complex.exp (-s * Complex.log (n + c)) := by rfl
 
-/-- Additive-phase Lerch series `L(s, a, c) = Φ(exp(2πia), s, c)`. -/
+/-- Additive-phase Lerch series $`L(s, a, c) = \Phi(\exp(2\pi i a), s, c)`. -/
 noncomputable def lerchZeta (s a c : ℂ) : ℂ :=
   lerchSeries (Complex.exp (2 * Real.pi * I * a)) s c
 
-/-- Defining identity of `lerchZeta` in terms of `lerchSeries`. -/
+/-- Defining identity of {name}`lerchZeta` in terms of {name}`lerchSeries`. -/
 theorem lerchZeta_def (s a c : ℂ) :
     lerchZeta s a c = lerchSeries (Complex.exp (2 * Real.pi * I * a)) s c := by rfl
 
-/-- When no shift `n + c` vanishes, each `exp (-s * log (n + c))` coincides with the principal
-complex power `(n + c) ^ (-s)`. -/
+/-- When no shift $`n + c` vanishes, each $`\exp (-s \cdot \log (n + c))` coincides with the
+principal complex power $`(n + c)^{-s}`. -/
 theorem lerchSeries_eq_tsum_cpow (z s : ℂ) {c : ℂ} (hc : ∀ n : ℕ, (n : ℂ) + c ≠ 0) :
     lerchSeries z s c = ∑' n : ℕ, z ^ n * ((n : ℂ) + c) ^ (-s) := by
   rw [lerchSeries_def]
@@ -175,8 +184,9 @@ private theorem exists_summable_norm_log_pow_lerchSeries_term_le {K : Set (ℂ �
     fun n p hp => norm_log_pow_lerchTerm_le_aux (hmax_z hp) (hS p.1 ⟨p, hp, rfl⟩)
       (hC p.2.2 ⟨p, hp, rfl⟩) hδ0 (hδK p.2.2 ⟨p, hp, rfl⟩ n)⟩
 
-/-- On any compact subset `K ⊆ ℂ × ℂ × ℂ` (in coordinates `(s, z, c)`) with `‖z‖ < 1` and
-`n + c ≠ 0` for all `n : ℕ`, the Lerch series terms are dominated by a single summable sequence. -/
+/-- On any compact subset $`K \subseteq \mathbb{C} \times \mathbb{C} \times \mathbb{C}` (in
+coordinates $`(s, z, c)`) with $`\|z\| < 1` and $`n + c \ne 0` for all $`n : \mathbb{N}`, the Lerch
+series terms are dominated by a single summable sequence. -/
 theorem _root_.IsCompact.exists_summable_norm_lerchSeries_term_le {K : Set (ℂ × ℂ × ℂ)}
     (hK : IsCompact K) (hKz : ∀ p ∈ K, ‖p.2.1‖ < 1)
     (hKc : ∀ p ∈ K, ∀ n : ℕ, (n : ℂ) + p.2.2 ≠ 0) :
@@ -226,7 +236,8 @@ private theorem exists_summable_norm_log_pow_lerchSeries_term_le_fixed_right
     exact (mul_le_mul_of_nonneg_right hpow (norm_nonneg _)).trans
       (by simpa [emb, norm_mul] using hle₁ (n - N) (emb q) ⟨q, hq, rfl⟩)
 
-/-- On the open unit disc `‖z‖ < 1`, the Lerch series converges absolutely for all `s, c : ℂ`. -/
+/-- On the open unit disc $`\|z\| < 1`, the Lerch series converges absolutely for all
+$`s, c : \mathbb{C}`. -/
 theorem summable_norm_lerchSeries_term {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     Summable (fun n : ℕ => ‖z ^ n * Complex.exp (-s * Complex.log (n + c))‖) := by
   obtain ⟨u, hu, hle⟩ := exists_summable_norm_log_pow_lerchSeries_term_le_fixed_right
@@ -234,12 +245,13 @@ theorem summable_norm_lerchSeries_term {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) 
   exact Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
     (fun n => by simpa using hle n (s, z) rfl) hu
 
-/-- On the open unit disc `‖z‖ < 1`, the Lerch series is summable for all `s, c : ℂ`. -/
+/-- On the open unit disc $`\|z\| < 1`, the Lerch series is summable for all $`s, c : \mathbb{C}`.
+-/
 theorem summable_lerchSeries_term {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     Summable (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c))) :=
   (summable_norm_lerchSeries_term hz s c).of_norm
 
-/-- `HasSum` form of `lerchSeries` on `‖z‖ < 1`. -/
+/-- {name}`HasSum` form of {name}`lerchSeries` on $`\|z\| < 1`. -/
 theorem hasSum_lerchSeries {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     HasSum (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c))) (lerchSeries z s c) := by
   rw [lerchSeries_def]
@@ -247,7 +259,7 @@ theorem hasSum_lerchSeries {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
 
 /-! ### Initial evaluations and parameter shifts -/
 
-/-- At `z = 0`, only the `n = 0` term survives: `Φ(0, s, c) = exp (-s * log c)`. -/
+/-- At $`z = 0`, only the $`n = 0` term survives: $`\Phi(0, s, c) = \exp(-s \cdot \log c)`. -/
 @[simp]
 theorem lerchSeries_zero_left (s c : ℂ) :
     lerchSeries 0 s c = Complex.exp (-s * Complex.log c) := by
@@ -258,13 +270,14 @@ theorem lerchSeries_zero_left (s c : ℂ) :
 -- Normalization check `Φ(0, 2, 1) = 1`, distinguishing `Φ(z, s, c)` from `z * Φ(z, s, c)`.
 example : lerchSeries 0 2 1 = 1 := by simp
 
-/-- At `s = 0` and `‖z‖ < 1`, the Lerch series reduces to the geometric sum `(1 - z)⁻¹`. -/
+/-- At $`s = 0` and $`\|z\| < 1`, the Lerch series reduces to the geometric sum $`(1 - z)^{-1}`. -/
 @[simp]
 theorem lerchSeries_zero_middle {z : ℂ} (hz : ‖z‖ < 1) (c : ℂ) :
     lerchSeries z 0 c = (1 - z)⁻¹ := by
   simpa [lerchSeries_def] using tsum_geometric_of_norm_lt_one hz
 
-/-- `N`-step shift identity in `c`, peeling off the first `N` terms of any summable Lerch series. -/
+/-- {lean}`N`-step shift identity in {lean}`c`, peeling off the first {lean}`N` terms of any
+summable Lerch series. -/
 theorem lerchSeries_eq_sum_range_add_pow_mul_add_natCast_right {z s c : ℂ}
     (hs : Summable (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c)))) (N : ℕ) :
     lerchSeries z s c =
@@ -276,33 +289,35 @@ theorem lerchSeries_eq_sum_range_add_pow_mul_add_natCast_right {z s c : ℂ}
   have hcast : ((n + N : ℕ) : ℂ) + c = (n : ℂ) + (c + N) := by push_cast; ring
   rw [pow_add, mul_comm (z ^ n) (z ^ N), mul_assoc, hcast]
 
-/-- One-step shift identity in `c`: `Φ(z, s, c) = exp (-s * log c) + z * Φ(z, s, c + 1)`
-whenever the Lerch series is summable. -/
+/-- One-step shift identity in {lean}`c`:
+$`\Phi(z, s, c) = \exp(-s \cdot \log c) + z \cdot \Phi(z, s, c + 1)` whenever the Lerch series is
+summable. -/
 theorem lerchSeries_eq_exp_add_mul_add_one_right {z s c : ℂ}
     (hs : Summable (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c)))) :
     lerchSeries z s c = Complex.exp (-s * Complex.log c) + z * lerchSeries z s (c + 1) := by
   simpa using lerchSeries_eq_sum_range_add_pow_mul_add_natCast_right hs 1
 
-/-- Rearranged shift identity `z * Φ(z, s, c + 1) = Φ(z, s, c) - exp (-s * log c)` whenever
-the Lerch series is summable. -/
+/-- Rearranged shift identity $`z \cdot \Phi(z, s, c + 1) = \Phi(z, s, c) - \exp(-s \cdot \log c)`
+whenever the Lerch series is summable. -/
 theorem mul_lerchSeries_add_one_right {z s c : ℂ}
     (hs : Summable (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c)))) :
     z * lerchSeries z s (c + 1) = lerchSeries z s c - Complex.exp (-s * Complex.log c) := by
   rw [lerchSeries_eq_exp_add_mul_add_one_right hs, add_sub_cancel_left]
 
-/-- Periodicity of `lerchZeta` in the phase `a`: adding an integer leaves `lerchZeta s a c`
-unchanged. -/
+/-- Periodicity of {name}`lerchZeta` in the phase {lean}`a`: adding an integer leaves
+{lean}`lerchZeta s a c` unchanged. -/
 @[simp]
 theorem lerchZeta_add_intCast_middle (s a c : ℂ) (k : ℤ) :
     lerchZeta s (a + k) c = lerchZeta s a c := by
   simp only [lerchZeta_def, Complex.exp_two_pi_mul_I_mul_add_intCast]
 
-/-- Unit periodicity of `lerchZeta` in the phase `a`: `L(s, a + 1, c) = L(s, a, c)`. -/
+/-- Unit periodicity of {name}`lerchZeta` in the phase {lean}`a`: $`L(s, a + 1, c) = L(s, a, c)`. -/
 @[simp]
 theorem lerchZeta_add_one_middle (s a c : ℂ) : lerchZeta s (a + 1) c = lerchZeta s a c := by
   simpa using lerchZeta_add_intCast_middle s a c 1
 
-/-- On the upper half-plane `0 < a.im`, the `lerchZeta` series is summable for all `s, c : ℂ`. -/
+/-- On the upper half-plane {lean}`0 < a.im`, the {name}`lerchZeta` series is summable for all
+$`s, c : \mathbb{C}`. -/
 theorem summable_lerchZeta_term (s : ℂ) {a : ℂ} (ha : 0 < a.im) (c : ℂ) :
     Summable (fun n : ℕ =>
       Complex.exp (2 * Real.pi * I * n * a) * Complex.exp (-s * Complex.log (n + c))) :=
@@ -310,7 +325,7 @@ theorem summable_lerchZeta_term (s : ℂ) {a : ℂ} (ha : 0 < a.im) (c : ℂ) :
     (TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.mpr ha) s c).congr
     fun n => by rw [Complex.exp_two_pi_mul_I_mul_pow]
 
-/-- `HasSum` form of `lerchZeta` on the upper half-plane `0 < a.im`. -/
+/-- {name}`HasSum` form of {name}`lerchZeta` on the upper half-plane {lean}`0 < a.im`. -/
 theorem hasSum_lerchZeta (s : ℂ) {a : ℂ} (ha : 0 < a.im) (c : ℂ) :
     HasSum (fun n : ℕ =>
       Complex.exp (2 * Real.pi * I * n * a) * Complex.exp (-s * Complex.log (n + c)))
@@ -318,15 +333,17 @@ theorem hasSum_lerchZeta (s : ℂ) {a : ℂ} (ha : 0 < a.im) (c : ℂ) :
   simpa only [lerchZeta_def, Complex.exp_two_pi_mul_I_mul_pow] using
     hasSum_lerchSeries (TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.mpr ha) s c
 
-/-- At `s = 0` on the upper half-plane `0 < a.im`, `L(0, a, c) = (1 - exp (2πia))⁻¹`. -/
+/-- At $`s = 0` on the upper half-plane {lean}`0 < a.im`, $`L(0, a, c) = (1 - \exp(2\pi i a))^{-1}`.
+-/
 @[simp]
 theorem lerchZeta_zero_left {a : ℂ} (ha : 0 < a.im) (c : ℂ) :
     lerchZeta 0 a c = (1 - Complex.exp (2 * Real.pi * I * a))⁻¹ := by
   rw [lerchZeta_def]
   exact lerchSeries_zero_middle (TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.mpr ha) c
 
-/-- One-step shift identity in `c` for `lerchZeta`:
-`L(s, a, c) = exp (-s * log c) + exp (2πia) * L(s, a, c + 1)` whenever the series is summable. -/
+/-- One-step shift identity in {lean}`c` for {name}`lerchZeta`:
+$`L(s, a, c) = \exp(-s \cdot \log c) + \exp(2\pi i a) \cdot L(s, a, c + 1)` whenever the series is
+summable. -/
 theorem lerchZeta_eq_exp_add_mul_add_one_right {s a c : ℂ}
     (hs : Summable (fun n : ℕ =>
       Complex.exp (2 * Real.pi * I * n * a) * Complex.exp (-s * Complex.log (n + c)))) :
@@ -339,50 +356,50 @@ theorem lerchZeta_eq_exp_add_mul_add_one_right {s a c : ℂ}
 
 /-! ### Termwise derivatives, compact mixed-derivative bounds, and joint analyticity -/
 
-/-- The joint analyticity domain `{p : ℂ × ℂ × ℂ | ‖p.2.1‖ < 1 ∧ p.2.2 ∈ Complex.slitPlane}`
-of `lerchSeries` in coordinates `(s, z, c)`. -/
+/-- The joint analyticity domain {lean}`{p : ℂ × ℂ × ℂ | ‖p.2.1‖ < 1 ∧ p.2.2 ∈ Complex.slitPlane}`
+of {name}`lerchSeries` in coordinates $`(s, z, c)`. -/
 def lerchSeriesDomain : Set (ℂ × ℂ × ℂ) :=
   {p : ℂ × ℂ × ℂ | ‖p.2.1‖ < 1 ∧ p.2.2 ∈ Complex.slitPlane}
 
-/-- Defining set expression for `lerchSeriesDomain`. -/
+/-- Defining set expression for {name}`lerchSeriesDomain`. -/
 theorem lerchSeriesDomain_def :
     lerchSeriesDomain = {p : ℂ × ℂ × ℂ | ‖p.2.1‖ < 1 ∧ p.2.2 ∈ Complex.slitPlane} := by rfl
 
-/-- Membership characterization for `lerchSeriesDomain`. -/
+/-- Membership characterization for {name}`lerchSeriesDomain`. -/
 @[simp]
 theorem mem_lerchSeriesDomain {p : ℂ × ℂ × ℂ} :
     p ∈ lerchSeriesDomain ↔ ‖p.2.1‖ < 1 ∧ p.2.2 ∈ Complex.slitPlane := by rfl
 
-/-- The joint analyticity domain `{p : ℂ × ℂ × ℂ | 0 < p.2.1.im ∧ p.2.2 ∈ Complex.slitPlane}`
-of `lerchZeta` in coordinates `(s, a, c)`. -/
+/-- The joint analyticity domain {lean}`{p : ℂ × ℂ × ℂ | 0 < p.2.1.im ∧ p.2.2 ∈ Complex.slitPlane}`
+of {name}`lerchZeta` in coordinates $`(s, a, c)`. -/
 def lerchZetaDomain : Set (ℂ × ℂ × ℂ) :=
   {p : ℂ × ℂ × ℂ | 0 < p.2.1.im ∧ p.2.2 ∈ Complex.slitPlane}
 
-/-- Defining set expression for `lerchZetaDomain`. -/
+/-- Defining set expression for {name}`lerchZetaDomain`. -/
 theorem lerchZetaDomain_def :
     lerchZetaDomain = {p : ℂ × ℂ × ℂ | 0 < p.2.1.im ∧ p.2.2 ∈ Complex.slitPlane} := by rfl
 
-/-- Membership characterization for `lerchZetaDomain`. -/
+/-- Membership characterization for {name}`lerchZetaDomain`. -/
 @[simp]
 theorem mem_lerchZetaDomain {p : ℂ × ℂ × ℂ} :
     p ∈ lerchZetaDomain ↔ 0 < p.2.1.im ∧ p.2.2 ∈ Complex.slitPlane := by rfl
 
-/-- The joint analyticity domain `lerchSeriesDomain` of `lerchSeries` is open. -/
+/-- The joint analyticity domain {name}`lerchSeriesDomain` of {name}`lerchSeries` is open. -/
 theorem isOpen_lerchSeriesDomain : IsOpen lerchSeriesDomain := by
   rw [lerchSeriesDomain_def]
   exact (isOpen_lt (continuous_norm.comp (continuous_fst.comp continuous_snd))
       continuous_const).inter
     (Complex.isOpen_slitPlane.preimage (continuous_snd.comp continuous_snd))
 
-/-- The joint analyticity domain `lerchZetaDomain` of `lerchZeta` is open. -/
+/-- The joint analyticity domain {name}`lerchZetaDomain` of {name}`lerchZeta` is open. -/
 theorem isOpen_lerchZetaDomain : IsOpen lerchZetaDomain := by
   rw [lerchZetaDomain_def]
   exact (isOpen_lt continuous_const
       (Complex.continuous_im.comp (continuous_fst.comp continuous_snd))).inter
     (Complex.isOpen_slitPlane.preimage (continuous_snd.comp continuous_snd))
 
-/-- On `‖z‖ < 1`, `w ↦ lerchSeries w s c` has term-by-term complex derivative at `z` for all
-`s, c : ℂ`. -/
+/-- On $`\|z\| < 1`, {lean}`fun w ↦ lerchSeries w s c` has term-by-term complex derivative at
+{lean}`z` for all $`s, c : \mathbb{C}`. -/
 theorem hasDerivAt_lerchSeries_left {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     HasDerivAt (fun w => lerchSeries w s c)
       (∑' n : ℕ, (n : ℂ) * z ^ (n - 1) * Complex.exp (-s * Complex.log (n + c))) z := by
@@ -403,20 +420,21 @@ theorem hasDerivAt_lerchSeries_left {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
   rw [hterm] at hd
   exact hd.congr_of_eventuallyEq (Eventually.of_forall fun w => (lerchSeries_def w s c).symm)
 
-/-- Term-by-term formula for `deriv (fun w => lerchSeries w s c) z` on `‖z‖ < 1`. -/
+/-- Term-by-term formula for {lean}`deriv (fun w => lerchSeries w s c) z` on $`\|z\| < 1`. -/
 theorem deriv_lerchSeries_left {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     deriv (fun w => lerchSeries w s c) z =
       ∑' n : ℕ, (n : ℂ) * z ^ (n - 1) * Complex.exp (-s * Complex.log (n + c)) :=
   (hasDerivAt_lerchSeries_left hz s c).deriv
 
-/-- For all `s, c : ℂ`, `w ↦ lerchSeries w s c` is holomorphic on the open unit disc. -/
+/-- For all $`s, c : \mathbb{C}`, {lean}`fun w ↦ lerchSeries w s c` is holomorphic on the open unit
+disc. -/
 theorem differentiableOn_lerchSeries_left (s c : ℂ) :
     DifferentiableOn ℂ (fun w => lerchSeries w s c) (ball 0 1) := fun _ hz =>
   (hasDerivAt_lerchSeries_left (mem_ball_zero_iff.mp hz) s c).differentiableAt
     |>.differentiableWithinAt
 
-/-- Lowering differential relation `(z ∂_z + c) Φ(z, s, c) = Φ(z, s - 1, c)` on `‖z‖ < 1` whenever
-`(n : ℂ) + c ≠ 0` for every `n : ℕ`. -/
+/-- Lowering differential relation $`(z \partial_z + c) \Phi(z, s, c) = \Phi(z, s - 1, c)` on
+$`\|z\| < 1` whenever $`(n : \mathbb{C}) + c \ne 0` for every $`n : \mathbb{N}`. -/
 theorem mul_deriv_lerchSeries_left_add_mul {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) {c : ℂ}
     (hc : ∀ n : ℕ, (n : ℂ) + c ≠ 0) :
     z * deriv (fun w => lerchSeries w s c) z + c * lerchSeries z s c =
@@ -450,8 +468,8 @@ private theorem iteratedDeriv_middle_lerchSeries_term (n ds : ℕ) (z s₀ c : �
   rw [iteratedDeriv_const_mul_field, hfun, congrFun (iteratedDeriv_cexp_const_mul ds _) s₀]
   simp [mul_comm s₀]
 
-/-- On `‖z‖ < 1`, `w ↦ lerchSeries z w c` is entire and may be differentiated term-by-term in `s`
-for all `c : ℂ`. -/
+/-- On $`\|z\| < 1`, {lean}`fun w ↦ lerchSeries z w c` is entire and may be differentiated
+term-by-term in {lean}`s` for all $`c : \mathbb{C}`. -/
 theorem hasDerivAt_lerchSeries_middle {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     HasDerivAt (fun w => lerchSeries z w c)
       (∑' n : ℕ, -Complex.log (n + c) * z ^ n * Complex.exp (-s * Complex.log (n + c))) s := by
@@ -473,13 +491,15 @@ theorem hasDerivAt_lerchSeries_middle {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
   rw [hterm] at hd
   exact hd.congr_of_eventuallyEq (Eventually.of_forall fun w => (lerchSeries_def z w c).symm)
 
-/-- Termwise `s`-derivative of `lerchSeries` on `‖z‖ < 1`. -/
+/-- Termwise {lean}`s`-derivative of {name}`lerchSeries` on $`\|z\| < 1`. -/
 theorem deriv_lerchSeries_middle {z : ℂ} (hz : ‖z‖ < 1) (s c : ℂ) :
     deriv (fun w => lerchSeries z w c) s =
       ∑' n : ℕ, -Complex.log (n + c) * z ^ n * Complex.exp (-s * Complex.log (n + c)) :=
   (hasDerivAt_lerchSeries_middle hz s c).deriv
 
-/-- For `‖z‖ < 1` and any `c : ℂ`, `s ↦ lerchSeries z s c` is entire on `ℂ`. -/
+/-- For $`\|z\| < 1` and any $`c : \mathbb{C}`, {lean}`fun s ↦ lerchSeries z s c` is entire on
+$`\mathbb{C}`.
+-/
 theorem differentiable_lerchSeries_middle {z : ℂ} (hz : ‖z‖ < 1) (c : ℂ) :
     Differentiable ℂ (fun s => lerchSeries z s c) := fun s =>
   (hasDerivAt_lerchSeries_middle hz s c).differentiableAt
@@ -493,8 +513,8 @@ private theorem differentiableAt_log_pow_lerchSeries_term_right (n ds : ℕ) (s 
     (differentiableAt_id.const_add (n : ℂ)).clog (forall_natCast_add_mem_slitPlane_iff.mpr hc n)
   exact (hlog.neg.pow ds).mul (hlog.const_mul (-s)).cexp
 
-/-- Raising relation in `c`: for `‖z‖ < 1` and `c ∈ Complex.slitPlane`,
-`∂_c Φ(z, s, c) = -s * Φ(z, s + 1, c)`. -/
+/-- Raising relation in {lean}`c`: for $`\|z\| < 1` and {lean}`c ∈ Complex.slitPlane`,
+$`\partial_c \Phi(z, s, c) = -s \cdot \Phi(z, s + 1, c)`. -/
 theorem hasDerivAt_lerchSeries_right {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) {c : ℂ}
     (hc : c ∈ Complex.slitPlane) :
     HasDerivAt (fun w => lerchSeries z s w) (-s * lerchSeries z (s + 1) c) c := by
@@ -527,18 +547,20 @@ theorem hasDerivAt_lerchSeries_right {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) {c :
   rw [hterm, tsum_mul_left, ← lerchSeries_def] at hd
   exact hd.congr_of_eventuallyEq (Eventually.of_forall fun w => (lerchSeries_def z s w).symm)
 
-/-- Derivative form of the raising relation `∂_c Φ(z, s, c) = -s * Φ(z, s + 1, c)`. -/
+/-- Derivative form of the raising relation
+$`\partial_c \Phi(z, s, c) = -s \cdot \Phi(z, s + 1, c)`. -/
 theorem deriv_lerchSeries_right {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) {c : ℂ}
     (hc : c ∈ Complex.slitPlane) :
     deriv (fun w => lerchSeries z s w) c = -s * lerchSeries z (s + 1) c :=
   (hasDerivAt_lerchSeries_right hz s hc).deriv
 
-/-- For `‖z‖ < 1` and any `s : ℂ`, `c ↦ lerchSeries z s c` is holomorphic on `Complex.slitPlane`. -/
+/-- For $`\|z\| < 1` and any $`s : \mathbb{C}`, {lean}`fun c ↦ lerchSeries z s c` is holomorphic on
+{name}`Complex.slitPlane`. -/
 theorem differentiableOn_lerchSeries_right {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) :
     DifferentiableOn ℂ (fun w => lerchSeries z s w) Complex.slitPlane := fun _ hc =>
   (hasDerivAt_lerchSeries_right hz s hc).differentiableAt.differentiableWithinAt
 
-/-- `lerchSeries` is jointly analytic in `(s, z, c)` on `lerchSeriesDomain`. -/
+/-- {name}`lerchSeries` is jointly analytic in $`(s, z, c)` on {name}`lerchSeriesDomain`. -/
 theorem analyticOnNhd_lerchSeries :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ => lerchSeries p.2.1 p.1 p.2.2) lerchSeriesDomain := by
   intro p₀ hp₀
@@ -568,12 +590,13 @@ theorem analyticOnNhd_lerchSeries :
   have hdiff := hunif.differentiableOn (Eventually.of_forall hdiff_sum) isOpen_ball
   exact hdiff.analyticOnNhd_of_finiteDimensional isOpen_ball p₀ (mem_ball_self hδ)
 
-/-- `lerchSeries` is jointly complex differentiable in `(s, z, c)` on `lerchSeriesDomain`. -/
+/-- {name}`lerchSeries` is jointly complex differentiable in $`(s, z, c)` on
+{name}`lerchSeriesDomain`. -/
 theorem differentiableOn_lerchSeries :
     DifferentiableOn ℂ (fun p : ℂ × ℂ × ℂ => lerchSeries p.2.1 p.1 p.2.2) lerchSeriesDomain :=
   analyticOnNhd_lerchSeries.differentiableOn
 
-/-- `lerchZeta` is jointly analytic in `(s, a, c)` on `lerchZetaDomain`. -/
+/-- {name}`lerchZeta` is jointly analytic in $`(s, a, c)` on {name}`lerchZetaDomain`. -/
 theorem analyticOnNhd_lerchZeta :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ => lerchZeta p.1 p.2.1 p.2.2) lerchZetaDomain := by
   intro p hp
@@ -587,7 +610,8 @@ theorem analyticOnNhd_lerchZeta :
   exact ((analyticOnNhd_lerchSeries (φ p) hmem).comp hφ).congr
     (Eventually.of_forall fun q => (lerchZeta_def q.1 q.2.1 q.2.2).symm)
 
-/-- `lerchZeta` is jointly complex differentiable in `(s, a, c)` on `lerchZetaDomain`. -/
+/-- {name}`lerchZeta` is jointly complex differentiable in $`(s, a, c)` on {name}`lerchZetaDomain`.
+-/
 theorem differentiableOn_lerchZeta :
     DifferentiableOn ℂ (fun p : ℂ × ℂ × ℂ => lerchZeta p.1 p.2.1 p.2.2) lerchZetaDomain :=
   analyticOnNhd_lerchZeta.differentiableOn
@@ -620,9 +644,9 @@ private theorem norm_mul_iteratedDeriv_right_lerchSeries_term_le (n ds dc : ℕ)
     ⟨hg_diff.mono ball_subset_closedBall, hg_diff.continuousOn.mono closure_ball_subset_closedBall⟩
     hB
 
-/-- On any compact subset `K` of `lerchSeriesDomain` (in coordinates `(s, z, c)`), every fixed mixed
-iterated partial derivative of order `(dz, ds, dc)` of the Lerch series terms has a single summable
-norm bound uniformly on `K`. -/
+/-- On any compact subset {lean}`K` of {name}`lerchSeriesDomain` (in coordinates $`(s, z, c)`),
+every fixed mixed iterated partial derivative of order {lean}`(dz, ds, dc)` of the Lerch series
+terms has a single summable norm bound uniformly on {lean}`K`. -/
 theorem _root_.IsCompact.exists_summable_norm_iteratedDeriv_lerchSeries_term_le
     {K : Set (ℂ × ℂ × ℂ)} (hK : IsCompact K) (hKU : K ⊆ lerchSeriesDomain)
     (dz ds dc : ℕ) :
@@ -695,8 +719,9 @@ private theorem iteratedDeriv_lerchSeries_middle_left_eq_tsum {s₀ z₀ : ℂ} 
   · rw [iteratedDeriv_middle_lerchSeries_term]
     exact hle n (s₀, z') ⟨rfl, ball_subset_closedBall hz'⟩
 
-/-- At every `p` with `‖p.2.1‖ < 1` and `p.2.2 ∈ Complex.slitPlane`, the mixed `(dz, ds, dc)`
-iterated derivative of `lerchSeries` equals the term-by-term sum of the mixed derivatives. -/
+/-- At every {lean}`p` with {lean}`‖p.2.1‖ < 1` and {lean}`p.2.2 ∈ Complex.slitPlane`, the mixed
+{lean}`(dz, ds, dc)` iterated derivative of {name}`lerchSeries` equals the term-by-term sum of the
+mixed derivatives. -/
 theorem iteratedDeriv_lerchSeries_eq_tsum {p : ℂ × ℂ × ℂ} (hz : ‖p.2.1‖ < 1)
     (hc : p.2.2 ∈ Complex.slitPlane) (dz ds dc : ℕ) :
     iteratedDeriv dc (fun c =>
@@ -721,8 +746,8 @@ theorem iteratedDeriv_lerchSeries_eq_tsum {p : ℂ × ℂ × ℂ} (hz : ‖p.2.1
       (hcb (ball_subset_closedBall hc'))).const_mul _).differentiableWithinAt
   · simpa using hle n (p.1, p.2.1, c') ⟨rfl, rfl, ball_subset_closedBall hc'⟩
 
-/-- Partial sums of every mixed `(dz, ds, dc)` partial derivative of `lerchSeries` converge
-uniformly on every compact subset of `lerchSeriesDomain`. -/
+/-- Partial sums of every mixed {lean}`(dz, ds, dc)` partial derivative of {name}`lerchSeries`
+converge uniformly on every compact subset of {name}`lerchSeriesDomain`. -/
 theorem _root_.IsCompact.tendstoUniformlyOn_iteratedDeriv_lerchSeries {K : Set (ℂ × ℂ × ℂ)}
     (hK : IsCompact K) (hKU : K ⊆ lerchSeriesDomain) (dz ds dc : ℕ) :
     TendstoUniformlyOn
@@ -740,10 +765,10 @@ theorem _root_.IsCompact.tendstoUniformlyOn_iteratedDeriv_lerchSeries {K : Set (
     (iteratedDeriv_lerchSeries_eq_tsum (mem_lerchSeriesDomain.mp (hKU hp)).1
       (mem_lerchSeriesDomain.mp (hKU hp)).2 dz ds dc).symm
 
-/-! ### Boundary convergence on `‖z‖ ≤ 1, 1 < s.re` -/
+/-! ### Boundary convergence on $`\|z\| \le 1, 1 < \operatorname{Re}(s)` -/
 
-/-- On the closed unit disc `‖z‖ ≤ 1` with `1 < s.re`, the Lerch series converges absolutely for
-every `c : ℂ`. -/
+/-- On the closed unit disc $`\|z\| \le 1` with {lean}`1 < s.re`, the Lerch series converges
+absolutely for every $`c : \mathbb{C}`. -/
 theorem summable_norm_lerchSeries_term_of_norm_le_one {z s : ℂ} (hz : ‖z‖ ≤ 1) (hs : 1 < s.re)
     (c : ℂ) :
     Summable (fun n : ℕ => ‖z ^ n * Complex.exp (-s * Complex.log (n + c))‖) := by
@@ -772,19 +797,21 @@ theorem summable_norm_lerchSeries_term_of_norm_le_one {z s : ℂ} (hz : ‖z‖ 
   exact (mul_le_mul_of_nonneg_right (pow_le_one₀ (norm_nonneg _) hz) (norm_nonneg _)).trans
     (by simpa [one_mul] using hcpow)
 
-/-- Summability of the Lerch series on `‖z‖ ≤ 1` when `1 < s.re`. -/
+/-- Summability of the Lerch series on $`\|z\| \le 1` when {lean}`1 < s.re`. -/
 theorem summable_lerchSeries_term_of_norm_le_one {z s : ℂ} (hz : ‖z‖ ≤ 1) (hs : 1 < s.re)
     (c : ℂ) :
     Summable (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c))) :=
   (summable_norm_lerchSeries_term_of_norm_le_one hz hs c).of_norm
 
-/-- `HasSum` form of `lerchSeries` on the closed unit disc `‖z‖ ≤ 1` when `1 < s.re`. -/
+/-- {name}`HasSum` form of {name}`lerchSeries` on the closed unit disc $`\|z\| \le 1` when
+{lean}`1 < s.re`. -/
 theorem hasSum_lerchSeries_of_norm_le_one {z s : ℂ} (hz : ‖z‖ ≤ 1) (hs : 1 < s.re) (c : ℂ) :
     HasSum (fun n : ℕ => z ^ n * Complex.exp (-s * Complex.log (n + c))) (lerchSeries z s c) := by
   rw [lerchSeries_def]
   exact (summable_lerchSeries_term_of_norm_le_one hz hs c).hasSum
 
-/-- Summability of the `lerchZeta` series on `0 ≤ a.im` (including real `a`) when `1 < s.re`. -/
+/-- Summability of the {name}`lerchZeta` series on {lean}`0 ≤ a.im` (including real {lean}`a`) when
+{lean}`1 < s.re`. -/
 theorem summable_lerchZeta_term_of_im_nonneg {s a : ℂ} (hs : 1 < s.re) (ha : 0 ≤ a.im) (c : ℂ) :
     Summable (fun n : ℕ =>
       Complex.exp (2 * Real.pi * I * n * a) * Complex.exp (-s * Complex.log (n + c))) :=
@@ -792,7 +819,8 @@ theorem summable_lerchZeta_term_of_im_nonneg {s a : ℂ} (hs : 1 < s.re) (ha : 0
     ((TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_le_iff.mpr ha).trans_eq (by simp)) hs c).congr
     fun n => by rw [Complex.exp_two_pi_mul_I_mul_pow]
 
-/-- `HasSum` form of `lerchZeta` on `0 ≤ a.im` (including real `a`) when `1 < s.re`. -/
+/-- {name}`HasSum` form of {name}`lerchZeta` on {lean}`0 ≤ a.im` (including real {lean}`a`) when
+{lean}`1 < s.re`. -/
 theorem hasSum_lerchZeta_of_im_nonneg {s a : ℂ} (hs : 1 < s.re) (ha : 0 ≤ a.im) (c : ℂ) :
     HasSum (fun n : ℕ =>
       Complex.exp (2 * Real.pi * I * n * a) * Complex.exp (-s * Complex.log (n + c)))

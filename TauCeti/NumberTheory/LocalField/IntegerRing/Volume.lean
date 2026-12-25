@@ -8,55 +8,62 @@ module
 public import TauCeti.MeasureTheory.Group.LocalFieldScaling
 public import TauCeti.NumberTheory.LocalField.Monogenic
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Volumes of balls of `𝒪[L]` in uniformizer coordinates
+# Volumes of balls of $`\mathcal{O}[L]` in uniformizer coordinates
 
-Let `L/K` be an extension of nonarchimedean local fields with ramification index `n = e(L/K)`, let
-`ϖ` be a uniformizer of `L`, and write `q = Nat.card 𝓀[K]`. A coefficient vector
-`c : Fin n → 𝒪[K]` represents the element `∑ i, c i * ϖ ^ i` of `𝒪[L]`. Equip the coefficient
-space `Fin n → K` with a left-invariant measure normalized on the integer box. This file computes
-the volume of the coefficient vectors representing the elements of a valuation ball of `𝒪[L]`:
-the ball of radius `r` has volume `q ^ (-r)`.
+Let $`L/K` be an extension of nonarchimedean local fields with ramification index $`n = e(L/K)`, let
+$`\varpi` be a uniformizer of $`L`, and write $`q` the cardinality of the residue field of $`K`. A
+coefficient vector $`c : \operatorname{Fin}(n) \to \mathcal{O}[K]` represents the element
+$`\sum_i c(i) \cdot \varpi^i` of $`\mathcal{O}[L]`. Equip the coefficient space
+{forward_lean}`Fin n → K` with a left-invariant measure normalized on the integer box. This file
+computes the volume of the coefficient vectors representing the elements of a valuation ball of
+$`\mathcal{O}[L]`: the ball of radius $`r` has volume $`q^{-r}`.
 
-The ball is a box: by orthogonality of the terms `c i * ϖ ^ i`, whose valuations are distinct
-modulo `n`, the coefficient vectors with `r ≤ v_L(∑ i, c i * ϖ ^ i)` are those with
-`c i ∈ 𝓂[K] ^ ((r - i) ⌈/⌉ n)` (`TauCeti.le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible`).
-That box has volume `q ^ (-∑ i, (r - i) ⌈/⌉ n)`
-(`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow`), and the exponent is `r` by
-Hermite's identity (`Nat.sum_range_sub_ceilDiv`).
+The ball is a box: by orthogonality of the terms $`c(i) \cdot \varpi^i`, whose valuations are
+distinct modulo $`n`, the coefficient vectors with
+$`r \le v_L\left(\sum_i c(i) \cdot \varpi^i\right)` are those with
+$`c i \in \mathcal{m}[K]^{(r - i) \lceil/\rceil n}`
+({name}`TauCeti.le_addVal_sum_algebraMap_mul_pow_iff_of_irreducible`). That box has volume
+$`q^{-\sum_i (r - i) \lceil/\rceil n}`
+({name}`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow`), and the exponent is $`r` by
+Hermite's identity ({name}`Nat.sum_range_sub_ceilDiv`).
 
-When `L/K` is totally ramified, the powers `1, ϖ, …, ϖ ^ (n - 1)` form a basis of `𝒪[L]` over
-`𝒪[K]`, so every ball `y + 𝓂[L] ^ r` of `𝒪[L]` is a translate of the ball around `0` in these
-coordinates and has the same volume. Two consequences are recorded: the sphere
-`v_L(x - y) = r` has volume `q ^ (-r) (1 - q⁻¹)`, and so, at `y = 0` and `r = 1`, the
-uniformizers of `L` have volume `q⁻¹ (1 - q⁻¹)`; and, for monic polynomials `g` of degree `n` over
-`𝒪[K]` identified with their lower coefficients through `TauCeti.Polynomial.monicOfCoeff`, the
-condition `r ≤ v_L(g(ϖ))` cuts out a set of volume `q ^ (-r)`, since `g(ϖ) - ϖ ^ n` is the
-element with coordinates the lower coefficients of `g`.
+When $`L/K` is totally ramified, the powers $`1, \varpi, \ldots, \varpi^{n - 1}` form a basis of
+$`\mathcal{O}[L]` over $`\mathcal{O}[K]`, so every ball $`y + \mathcal{m}[L]^r` of $`\mathcal{O}[L]`
+is a translate of the ball around $`0` in these coordinates and has the same volume. Two
+consequences are recorded: the sphere $`v_L(x - y) = r` has volume $`q^{-r} (1 - q^{-1})`, and so,
+at $`y = 0` and $`r = 1`, the uniformizers of $`L` have volume $`q^{-1} (1 - q^{-1})`; and, for
+monic polynomials $`g` of degree $`n` over $`\mathcal{O}[K]` identified with their lower
+coefficients through {name}`TauCeti.Polynomial.monicOfCoeff`, the condition $`r \le v_L(g(\varpi))`
+cuts out a set of volume $`q^{-r}`, since $`g(\varpi) - \varpi^n` is the element with coordinates
+the lower coefficients of $`g`.
 
 These volumes are the measure computations in Serre's proof of his mass formula: in the local fibre
 count, the monic polynomials with a root close to a given uniformizer form a set of the second
-kind, and the uniformizers of `L` are partitioned into balls of the first kind.
+kind, and the uniformizers of $`L` are partitioned into balls of the first kind.
 
 ## Main results
 
-* `TauCeti.image_setOf_le_addVal_sum_algebraMap_mul_pow_eq_pi`: the ball of radius `r` in
-  uniformizer coordinates is the box with factors `𝓂[K] ^ ((r - i) ⌈/⌉ e(L/K))`, for any number
-  `n ≤ e(L/K)` of coordinates.
-* `MeasureTheory.Measure.measure_image_setOf_le_addVal_sum_algebraMap_mul_pow`: the ball has
-  volume `q ^ (-r)`.
-* `MeasureTheory.Measure.measure_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub`: so does the
-  ball of radius `r` around any `y ∈ 𝒪[L]`, in a totally ramified extension.
-* `MeasureTheory.Measure.measure_image_setOf_addVal_sum_algebraMap_mul_pow_sub_eq`: the sphere of
-  radius `r` around `y` has volume `q ^ (-r) (1 - q⁻¹)`.
-* `MeasureTheory.Measure.measure_image_setOf_le_addVal_aeval_monicOfCoeff`: the monic polynomials
-  `g` of degree `n` with `r ≤ v_L(g(ϖ))` have volume `q ^ (-r)`.
+* {forward}`TauCeti.image_setOf_le_addVal_sum_algebraMap_mul_pow_eq_pi`: the ball of radius $`r` in
+  uniformizer coordinates is the box with factors $`\mathcal{m}[K]^{(r - i) \lceil/\rceil e(L/K)}`,
+  for any number $`n \le e(L/K)` of coordinates.
+* {forward}`MeasureTheory.Measure.measure_image_setOf_le_addVal_sum_algebraMap_mul_pow`: the ball
+  has volume $`q^{-r}`.
+* {forward}`MeasureTheory.Measure.measure_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub`: so does
+  the ball of radius $`r` around any $`y \in \mathcal{O}[L]`, in a totally ramified extension.
+* {forward}`MeasureTheory.Measure.measure_image_setOf_addVal_sum_algebraMap_mul_pow_sub_eq`: the
+  sphere of radius $`r` around $`y` has volume $`q^{-r} (1 - q^{-1})`.
+* {forward}`MeasureTheory.Measure.measure_image_setOf_le_addVal_aeval_monicOfCoeff`: the monic
+  polynomials $`g` of degree $`n` with $`r \le v_L(g(\varpi))` have volume $`q^{-r}`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section
@@ -71,9 +78,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] {ϖ : 𝒪[L]} {n : ℕ}
 
-/-- **Balls in uniformizer coordinates are boxes.** For a uniformizer `ϖ` of `L` and
-`n ≤ e(L/K)`, the coefficient vectors `c : Fin n → 𝒪[K]` with `r ≤ v_L(∑ i, c i * ϖ ^ i)` form,
-in `Fin n → K`, the box whose `i`-th factor is `𝓂[K] ^ ((r - i) ⌈/⌉ e(L/K))`. -/
+/-- *Balls in uniformizer coordinates are boxes.* For a uniformizer {lean}`ϖ` of {lean}`L` and
+$`n \le e(L/K)`, the coefficient vectors $`c : \operatorname{Fin}(n) \to \mathcal{O}[K]` with
+$`r \le v_L\left(\sum_i c(i) \cdot \varpi^i\right)` form, in {lean}`Fin n → K`, the box whose
+$`i`-th factor is $`\mathcal{m}[K]^{(r - i) \lceil/\rceil e(L/K)}`. -/
 theorem image_setOf_le_addVal_sum_algebraMap_mul_pow_eq_pi (hϖ : Irreducible ϖ)
     (hn : n ≤ ramificationIndex K L) (r : ℕ) :
     (fun c : Fin n → 𝒪[K] ↦ fun i ↦ (c i : K)) ''
@@ -89,8 +97,9 @@ theorem image_setOf_le_addVal_sum_algebraMap_mul_pow_eq_pi (hϖ : Irreducible ϖ
   exact piMap_image_univ_pi (fun _ ↦ ((↑) : 𝒪[K] → K)) _
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
-/-- At `ϖ ∈ 𝒪[L]`, the value of the monic polynomial with lower coefficients `c : Fin n → 𝒪[K]`
-is the element with coordinates `c` in the powers of `ϖ`, minus `-ϖ ^ n`. -/
+/-- At $`\varpi \in \mathcal{O}[L]`, the value of the monic polynomial with lower coefficients
+$`c : \operatorname{Fin}(n) \to \mathcal{O}[K]` is the element with coordinates $`c` in the powers
+of {lean}`ϖ`, minus $`-\varpi^n`. -/
 private theorem setOf_le_addVal_aeval_monicOfCoeff_eq (r : ℕ) :
     {c : Fin n → 𝒪[K] | (r : ℕ∞) ≤ addVal 𝒪[L] (aeval ϖ (monicOfCoeff c))} =
       {c : Fin n → 𝒪[K] |
@@ -101,8 +110,8 @@ private theorem setOf_le_addVal_aeval_monicOfCoeff_eq (r : ℕ) :
 
 namespace IsTotallyRamified
 
-/-- In a totally ramified extension, the ball of radius `r` around `y ∈ 𝒪[L]` is, in uniformizer
-coordinates, a translate of the ball of radius `r` around `0`. -/
+/-- In a totally ramified extension, the ball of radius {lean}`r` around $`y \in \mathcal{O}[L]` is,
+in uniformizer coordinates, a translate of the ball of radius {lean}`r` around $`0`. -/
 private theorem exists_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub_eq_vadd
     (h : IsTotallyRamified K L) (hϖ : Irreducible ϖ) (hn : ramificationIndex K L = n)
     (y : 𝒪[L]) (r : ℕ) :
@@ -128,8 +137,8 @@ private theorem exists_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub_eq_vadd
 
 variable [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
 
-/-- In a totally ramified extension, the ball of radius `r` around `y ∈ 𝒪[L]`, in uniformizer
-coordinates, is a measurable subset of `Fin n → K`, where `n = e(L/K)`. -/
+/-- In a totally ramified extension, the ball of radius {lean}`r` around $`y \in \mathcal{O}[L]`, in
+uniformizer coordinates, is a measurable subset of {lean}`Fin n → K`, where $`n = e(L/K)`. -/
 theorem measurableSet_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub
     (h : IsTotallyRamified K L) (hϖ : Irreducible ϖ) (hn : ramificationIndex K L = n)
     (y : 𝒪[L]) (r : ℕ) :
@@ -139,9 +148,9 @@ theorem measurableSet_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub
   rw [hx, image_setOf_le_addVal_sum_algebraMap_mul_pow_eq_pi hϖ hn.ge]
   exact ((isClosed_univ_pi_image_maximalIdeal_pow _).vadd x).measurableSet
 
-/-- In a totally ramified extension, with `n = e(L/K)`, the monic polynomials `g` of degree `n`
-over `𝒪[K]` with `r ≤ v_L(g(ϖ))`, identified with their lower coefficients, form a measurable
-subset of `Fin n → K`. -/
+/-- In a totally ramified extension, with $`n = e(L/K)`, the monic polynomials $`g` of degree
+{lean}`n` over $`\mathcal{O}[K]` with $`r \le v_L(g(\varpi))`, identified with their lower
+coefficients, form a measurable subset of {lean}`Fin n → K`. -/
 theorem measurableSet_image_setOf_le_addVal_aeval_monicOfCoeff (h : IsTotallyRamified K L)
     (hϖ : Irreducible ϖ) (hn : ramificationIndex K L = n) (r : ℕ) :
     MeasurableSet ((fun c : Fin n → 𝒪[K] ↦ fun i ↦ (c i : K)) ''
@@ -163,10 +172,11 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)] (μ : Measure (Fin n → K))
   [μ.IsAddLeftInvariant]
 
-/-- **The volume of a ball in uniformizer coordinates.** For a uniformizer `ϖ` of `L` and
-`n = e(L/K)`, and a left-invariant measure on `Fin n → K` normalized on the integer box, the
-coefficient vectors `c : Fin n → 𝒪[K]` with `r ≤ v_L(∑ i, c i * ϖ ^ i)` have volume `q ^ (-r)`,
-where `q = Nat.card 𝓀[K]`. -/
+/-- *The volume of a ball in uniformizer coordinates.* For a uniformizer {lean}`ϖ` of {lean}`L` and
+$`n = e(L/K)`, and a left-invariant measure on {lean}`Fin n → K` normalized on the integer box, the
+coefficient vectors $`c : \operatorname{Fin}(n) \to \mathcal{O}[K]` with
+$`r \le v_L\left(\sum_i c(i) \cdot \varpi^i\right)` have volume $`q^{-r}`, where $`q` the
+cardinality of the residue field of $`K`. -/
 theorem measure_image_setOf_le_addVal_sum_algebraMap_mul_pow
     (hμ : μ (integerBox K (Fin n)) = 1) (hϖ : Irreducible ϖ) (hn : ramificationIndex K L = n)
     (r : ℕ) :
@@ -178,10 +188,12 @@ theorem measure_image_setOf_le_addVal_sum_algebraMap_mul_pow
     Fin.sum_univ_eq_sum_range (fun i ↦ (r - i) ⌈/⌉ ramificationIndex K L), hn,
     Nat.sum_range_sub_ceilDiv r (hn ▸ ramificationIndex_pos)]
 
-/-- **The volume of a ball of `𝒪[L]`.** In a totally ramified extension `L/K` with uniformizer
-`ϖ` and `n = e(L/K) = [L : K]`, and for a left-invariant measure on `Fin n → K` normalized on the
-integer box, the coefficient vectors `c : Fin n → 𝒪[K]` with `r ≤ v_L(∑ i, c i * ϖ ^ i - y)` have
-volume `q ^ (-r)`, where `q = Nat.card 𝓀[K]`, for every center `y ∈ 𝒪[L]`. -/
+/-- *The volume of a ball of $`\mathcal{O}[L]`.* In a totally ramified extension $`L/K` with
+uniformizer {lean}`ϖ` and $`n = e(L/K) = [L : K]`, and for a left-invariant measure on
+{lean}`Fin n → K` normalized on the integer box, the coefficient vectors
+$`c : \operatorname{Fin}(n) \to \mathcal{O}[K]` with
+$`r \le v_L\left(\sum_i c(i) \cdot \varpi^i - y\right)` have volume $`q^{-r}`, where $`q` the
+cardinality of the residue field of $`K`, for every center $`y \in \mathcal{O}[L]`. -/
 theorem measure_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub
     (h : IsTotallyRamified K L) (hμ : μ (integerBox K (Fin n)) = 1) (hϖ : Irreducible ϖ)
     (hn : ramificationIndex K L = n) (y : 𝒪[L]) (r : ℕ) :
@@ -191,11 +203,13 @@ theorem measure_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub
   obtain ⟨x, hx⟩ := h.exists_image_setOf_le_addVal_sum_algebraMap_mul_pow_sub_eq_vadd hϖ hn y r
   rw [hx, measure_vadd, measure_image_setOf_le_addVal_sum_algebraMap_mul_pow μ hμ hϖ hn]
 
-/-- **The volume of a sphere of `𝒪[L]`.** In a totally ramified extension `L/K` with uniformizer
-`ϖ` and `n = e(L/K) = [L : K]`, and for a left-invariant measure on `Fin n → K` normalized on the
-integer box, the coefficient vectors `c : Fin n → 𝒪[K]` with `v_L(∑ i, c i * ϖ ^ i - y) = r` have
-volume `q ^ (-r) (1 - q⁻¹)`, where `q = Nat.card 𝓀[K]`, for every center `y ∈ 𝒪[L]`. At `y = 0`
-and `r = 1` these are the coordinates of the uniformizers of `L`. -/
+/-- *The volume of a sphere of $`\mathcal{O}[L]`.* In a totally ramified extension $`L/K` with
+uniformizer {lean}`ϖ` and $`n = e(L/K) = [L : K]`, and for a left-invariant measure on
+{lean}`Fin n → K` normalized on the integer box, the coefficient vectors
+$`c : \operatorname{Fin}(n) \to \mathcal{O}[K]` with
+$`v_L\left(\sum_i c(i) \cdot \varpi^i - y\right) = r` have volume $`q^{-r} (1 - q^{-1})`, where $`q`
+the cardinality of the residue field of $`K`, for every center $`y \in \mathcal{O}[L]`. At $`y = 0`
+and $`r = 1` these are the coordinates of the uniformizers of {lean}`L`. -/
 theorem measure_image_setOf_addVal_sum_algebraMap_mul_pow_sub_eq
     (h : IsTotallyRamified K L) (hμ : μ (integerBox K (Fin n)) = 1) (hϖ : Irreducible ϖ)
     (hn : ramificationIndex K L = n) (y : 𝒪[L]) (r : ℕ) :
@@ -226,11 +240,11 @@ theorem measure_image_setOf_addVal_sum_algebraMap_mul_pow_sub_eq
     ENNReal.mul_inv (.inl (pow_ne_zero _ hq))
       (.inl (ENNReal.pow_ne_top (ENNReal.natCast_ne_top _)))]
 
-/-- **The volume of the monic polynomials with a small value at a uniformizer.** In a totally
-ramified extension `L/K` with uniformizer `ϖ` and `n = e(L/K) = [L : K]`, and for a left-invariant
-measure on `Fin n → K` normalized on the integer box, the monic polynomials `g` of degree `n` over
-`𝒪[K]` with `r ≤ v_L(g(ϖ))`, identified with their lower coefficients, have volume `q ^ (-r)`,
-where `q = Nat.card 𝓀[K]`. -/
+/-- *The volume of the monic polynomials with a small value at a uniformizer.* In a totally ramified
+extension $`L/K` with uniformizer {lean}`ϖ` and $`n = e(L/K) = [L : K]`, and for a left-invariant
+measure on {lean}`Fin n → K` normalized on the integer box, the monic polynomials $`g` of degree
+{lean}`n` over $`\mathcal{O}[K]` with $`r \le v_L(g(\varpi))`, identified with their lower
+coefficients, have volume $`q^{-r}`, where $`q` the cardinality of the residue field of $`K`. -/
 theorem measure_image_setOf_le_addVal_aeval_monicOfCoeff (h : IsTotallyRamified K L)
     (hμ : μ (integerBox K (Fin n)) = 1) (hϖ : Irreducible ϖ) (hn : ramificationIndex K L = n)
     (r : ℕ) :

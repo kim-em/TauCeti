@@ -178,7 +178,8 @@ theorem zero_lt_divisor_completedRiemannZeta_iff {s : ℂ} :
       | zero => simp at hs0
       | succ m => exact absurd ⟨m, by push_cast; ring⟩ htriv
 
-/-- Every zero of {name}`completedRiemannZeta` lies in the open critical strip $`0 < \operatorname{re} s < 1`. -/
+/-- Every zero of {name}`completedRiemannZeta` lies in the open critical strip
+$`0 < \operatorname{re} s < 1`. -/
 theorem re_mem_Ioo_of_zero_lt_divisor_completedRiemannZeta {s : ℂ}
     (hs : 0 < MeromorphicOn.divisor completedRiemannZeta univ s) : s.re ∈ Ioo 0 1 := by
   obtain ⟨hζ, htriv, -⟩ := zero_lt_divisor_completedRiemannZeta_iff.1 hs

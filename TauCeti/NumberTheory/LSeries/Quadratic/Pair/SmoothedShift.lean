@@ -18,56 +18,63 @@ import TauCeti.NumberTheory.LSeries.Quadratic.Pair.Bounds
 import TauCeti.NumberTheory.LSeries.Quadratic.Pair.Residue
 import TauCeti.NumberTheory.LSeries.SmoothedSum.Basic
 import TauCeti.NumberTheory.LSeries.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothed Mellin contour shift and error bound for the four-factor L-function product
 
-In Goldfeld's proof of Siegel's theorem, the Dirichlet coefficients `a(n)` of the four-factor
-product `F(s) = ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` (`DirichletCharacter.zetaMulPairCoeffs`) are
-twisted by `n^{-β}` (`1 / 2 < β < 3 / 2`, `β ≠ 1`) and exponentially smoothed by `e^{-n x}`
-(`x > 0`). On any vertical line `Re w = σ > 0` with `σ + β > 1`, Mellin inversion of `Γ` identifies
-this smoothed sum with the vertical integral `mellinInv σ (fun w ↦ Γ(w) F(w + β)) x`.
+In Goldfeld's proof of Siegel's theorem, the Dirichlet coefficients $`a(n)` of the four-factor
+product $`F(s) = \zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)`
+({name}`DirichletCharacter.zetaMulPairCoeffs`) are twisted by $`n^{-\beta}`
+($`1 / 2 < \beta < 3 / 2`, $`\beta \ne 1`) and exponentially smoothed by $`e^{-n x}` ($`x > 0`). On
+any vertical line $`\operatorname{Re} w = \sigma > 0` with $`\sigma + \beta > 1`, Mellin inversion
+of $`\Gamma` identifies this smoothed sum with the vertical integral
+$`\operatorname{mellinInv}(\sigma, w \mapsto \Gamma(w) F(w + \beta), x)`.
 
-Shifting the line of integration left from `σ₁ = 2 - β` to `σ₀ = 1 / 2 - β` (`Re(w + β) = 1 / 2`)
-crosses two distinct possible poles in the open strip `1 / 2 - β < Re w < 2 - β`:
+Shifting the line of integration left from $`\sigma_1 = 2 - \beta` to $`\sigma_0 = 1 / 2 - \beta`
+($`\operatorname{Re}(w + \beta) = 1 / 2`) crosses two distinct possible poles in the open strip
+$`1 / 2 - \beta < \operatorname{Re} w < 2 - \beta`:
 
-* `w = 0`, where `Γ` has a simple pole of residue `1` while `w ↦ x^{-w} F(w + β)` is analytic
-  (since `β ≠ 1`), contributing `F(β)`;
-* `w = 1 - β`, where `s = w + β` crosses `1`, contributing
-  `Res_{s = 1} (F(s) Γ(s - β) x^{β - s})`.
+* $`w = 0`, where $`\Gamma` has a simple pole of residue $`1` while $`w \mapsto x^{-w} F(w + \beta)`
+  is analytic (since $`\beta \ne 1`), contributing $`F(\beta)`;
+* $`w = 1 - \beta`, where $`s = w + \beta` crosses $`1`, contributing
+  $`\operatorname{Res}_{s = 1} (F(s) \Gamma(s - \beta) x^{\beta - s})`.
 
-Evaluating the `s = 1` residue with `DirichletCharacter.residue_pair_mul_of_mul_ne_one` and
-`DirichletCharacter.residue_pair_mul_of_mul_eq_one` produces both the simple-pole (`χ.mul ψ ≠ 1`)
-and double-pole (`χ.mul ψ = 1`) shifted formulas. On the shifted line `Re w = 1 / 2 - β`,
-combining `‖F(1 / 2 + i t)‖ ≤ 625 (M N)² (1 + t²)²` with
-`‖Γ((1 / 2 - β) + i t)‖ ≤ 120 / ((β - 1 / 2) (3 / 2 - β) (1 + t²)³)` yields an integrable
-`(1 + t²)⁻¹` majorant and the explicit error estimate
-`‖mellinInv (1 / 2 - β) (fun w ↦ Γ(w) F(w + β)) x‖ ≤
-  37500 (M N)² / ((β - 1 / 2) (3 / 2 - β)) · x^{β - 1 / 2}`.
-For quadratic characters, `a(n) ≥ 0` and `a(1) = 1` bound the smoothed sum below by `e^{-x}`,
+Evaluating the $`s = 1` residue with {name}`DirichletCharacter.residue_pair_mul_of_mul_ne_one` and
+{name}`DirichletCharacter.residue_pair_mul_of_mul_eq_one` produces both the simple-pole
+($`\chi\psi \ne 1`) and double-pole ($`\chi\psi = 1`) shifted formulas. On the shifted line
+$`\operatorname{Re} w = 1 / 2 - \beta`, combining $`\|F(1 / 2 + i t)\| \le 625 (M N)^2 (1 + t^2)^2`
+with $`\|\Gamma((1 / 2 - \beta) + i t)\| \le 120 / ((\beta - 1 / 2) (3 / 2 - \beta) (1 + t^2)^3)`
+yields an integrable $`(1 + t^2)^{-1}` majorant and the explicit error estimate
+$`\|\operatorname{mellinInv}(1 / 2 - \beta, w \mapsto \Gamma(w) F(w + \beta), x)\| \le 37500 (M N)^2 / ((\beta - 1 / 2) (3 / 2 - \beta)) \cdot x^{\beta - 1 / 2}`.
+For quadratic characters, $`a(n) \ge 0` and $`a(1) = 1` bound the smoothed sum below by $`e^{-x}`,
 producing Goldfeld's real-part inequality in general and in the simple- and double-pole regimes.
 
 ## Main results
 
-* `DirichletCharacter.hasSum_zetaMulPairCoeffs_div_cpow_mul_exp`: Mellin integral representation of
-  `∑ a(n) n^{-β} e^{-n x}` on `Re w = σ > 0` with `σ + β > 1`.
-* `DirichletCharacter.tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq`,
-  `DirichletCharacter.tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_ne_one`,
-  `DirichletCharacter.tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_eq_one`: Goldfeld's shifted
-  contour formula in general and specialized to the simple-pole and double-pole cases.
-* `DirichletCharacter.norm_mellinInv_Gamma_mul_pair_le`: explicit `O((M N)² x^{β - 1 / 2})` bound
-  on the shifted vertical integral across `1 / 2 < β < 3 / 2`.
-* `DirichletCharacter.exp_neg_le_tsum_zetaMulPairCoeffs_div_cpow_mul_exp`,
-  `DirichletCharacter.exp_neg_le_re_pair_add`,
-  `DirichletCharacter.exp_neg_le_re_pair_add_of_mul_ne_one`,
-  `DirichletCharacter.exp_neg_le_re_pair_add_of_mul_eq_one`: quadratic positivity lower bound
-  `e^{-x}` and Goldfeld's resulting real-part inequalities.
+* {forward}`DirichletCharacter.hasSum_zetaMulPairCoeffs_div_cpow_mul_exp`: Mellin integral
+  representation of $`\sum a(n) n^{-\beta} e^{-n x}` on $`\operatorname{Re} w = \sigma > 0` with
+  $`\sigma + \beta > 1`.
+* {forward}`DirichletCharacter.tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq`,
+  {forward}`DirichletCharacter.tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_ne_one`,
+  {forward}`DirichletCharacter.tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_eq_one`: Goldfeld's
+  shifted contour formula in general and specialized to the simple-pole and double-pole cases.
+* {forward}`DirichletCharacter.norm_mellinInv_Gamma_mul_pair_le`: explicit
+  $`O((M N)^2 x^{\beta - 1 / 2})` bound on the shifted vertical integral across
+  $`1 / 2 < \beta < 3 / 2`.
+* {forward}`DirichletCharacter.exp_neg_le_tsum_zetaMulPairCoeffs_div_cpow_mul_exp`,
+  {forward}`DirichletCharacter.exp_neg_le_re_pair_add`,
+  {forward}`DirichletCharacter.exp_neg_le_re_pair_add_of_mul_ne_one`,
+  {forward}`DirichletCharacter.exp_neg_le_re_pair_add_of_mul_eq_one`: quadratic positivity lower
+  bound $`e^{-x}` and Goldfeld's resulting real-part inequalities.
 
 ## References
 
-* D. Goldfeld, *A simple proof of Siegel's theorem*, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
-* H. Iwaniec, E. Kowalski, *Analytic Number Theory*, §5.9.
-* H. Davenport, *Multiplicative Number Theory*, Ch. 21.
+* D. Goldfeld, _A simple proof of Siegel's theorem_, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
+* H. Iwaniec, E. Kowalski, _Analytic Number Theory_, §5.9.
+* H. Davenport, _Multiplicative Number Theory_, Ch. 21.
 -/
 
 public section
@@ -84,9 +91,10 @@ variable (χ : DirichletCharacter ℂ M) (ψ : DirichletCharacter ℂ N)
 private noncomputable abbrev pairLFunction (s : ℂ) : ℂ :=
   riemannZeta s * χ.LFunction s * ψ.LFunction s * (χ.mul ψ).LFunction s
 
-/-- **Mellin integral representation of the twisted smoothed four-factor sum.** On any vertical line
-`Re w = σ > 0` with `σ + β > 1` and `x > 0`, the exponentially smoothed twisted Dirichlet series
-`∑ n, a(n) n^{-β} e^{-n x}` sums to `mellinInv σ (fun w ↦ Γ(w) F(w + β)) x`. -/
+/-- *Mellin integral representation of the twisted smoothed four-factor sum.* On any vertical line
+$`\operatorname{Re} w = \sigma > 0` with $`\sigma + \beta > 1` and $`x > 0`, the exponentially
+smoothed twisted Dirichlet series $`\sum_n a(n) n^{-\beta} e^{-n x}` sums to
+$`\operatorname{mellinInv}(\sigma, w \mapsto \Gamma(w) F(w + \beta), x)`. -/
 theorem hasSum_zetaMulPairCoeffs_div_cpow_mul_exp {σ β x : ℝ} (hσ : 0 < σ) (hσβ : 1 < σ + β)
     (hx : 0 < x) :
     HasSum (fun n : ℕ ↦ χ.zetaMulPairCoeffs ψ n / (n : ℂ) ^ (β : ℂ) * Real.exp (-n * x))
@@ -109,8 +117,8 @@ theorem hasSum_zetaMulPairCoeffs_div_cpow_mul_exp {σ β x : ℝ} (hσ : 0 < σ)
   convert hsum using 1
   simp_rw [mellinInv, hline]
 
-/-- On `1 / 2 - β ≤ u ≤ 2 - β` at height `±T` with `T ≥ 1`, the shifted integrand
-`w ↦ Γ(w) F(w + β)` decays uniformly as `O(1 / T)`. -/
+/-- On $`1 / 2 - \beta \le u \le 2 - \beta` at height $`\pm T` with $`T \ge 1`, the shifted
+integrand $`w \mapsto \Gamma(w) F(w + \beta)` decays uniformly as $`O(1 / T)`. -/
 private theorem exists_norm_Gamma_mul_pair_horiz_le (β : ℝ) :
     ∃ B : ℝ → ℝ, Tendsto B atTop (𝓝 0) ∧
       ∀ᶠ (T : ℝ) in atTop, ∀ u ∈ Icc (1 / 2 - β) (2 - β),
@@ -181,11 +189,12 @@ private theorem analyticAt_Gamma_mul_pair {β : ℝ} {z : ℂ}
     (AnalyticAt.comp (g := pairLFunction χ ψ) (f := fun w : ℂ ↦ w + β)
       (analyticAt_pair χ ψ hz_1) (by fun_prop))
 
-/-- **Goldfeld's shifted contour formula (general residue form).** For `1 / 2 < β < 3 / 2` with
-`β ≠ 1` and `x > 0`, shifting the Mellin inversion contour of `w ↦ Γ(w) F(w + β)` from `2 - β` to
-`1 / 2 - β` crosses the two distinct possible poles `w = 0` and `w = 1 - β`, yielding
-`∑ n, a(n) n^{-β} e^{-n x} = F(β) + Res_{s = 1} (F(s) Γ(s - β) x^{β - s}) +
-  mellinInv (1 / 2 - β) (fun w ↦ Γ(w) F(w + β)) x`. -/
+/-- *Goldfeld's shifted contour formula (general residue form).* For $`1 / 2 < \beta < 3 / 2` with
+$`\beta \ne 1` and $`x > 0`, shifting the Mellin inversion contour of
+$`w \mapsto \Gamma(w) F(w + \beta)` from $`2 - \beta` to $`1 / 2 - \beta` crosses the two distinct
+possible poles $`w = 0` and $`w = 1 - \beta`, yielding
+$`\sum_n a(n) n^{-\beta} e^{-n x} = F(\beta) + \operatorname{Res}_{s = 1} (F(s) \Gamma(s - \beta) x^{\beta - s}) + \operatorname{mellinInv}(1 / 2 - \beta, w \mapsto \Gamma(w) F(w + \beta), x)`.
+-/
 theorem tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq {β x : ℝ} (hβ₀ : 1 / 2 < β) (hβ₁ : β < 3 / 2)
     (hβ : β ≠ 1) (hx : 0 < x) :
     ∑' n : ℕ, χ.zetaMulPairCoeffs ψ n / (n : ℂ) ^ (β : ℂ) * Real.exp (-n * x) =
@@ -241,9 +250,9 @@ theorem tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq {β x : ℝ} (hβ₀ : 1 / 2 
     residue_cpow_mul_Gamma_mul_pair_one_sub χ ψ β x]
   ring
 
-/-- **Goldfeld's shifted contour formula (simple-pole case).** When `χ ≠ 1`, `ψ ≠ 1`, and
-`χ.mul ψ ≠ 1`, the `s = 1` pole is simple with residue
-`L(1, χ) L(1, ψ) L(1, χ.mul ψ) Γ(1 - β) x^{β - 1}`. -/
+/-- *Goldfeld's shifted contour formula (simple-pole case).* When $`\chi \ne 1`, $`\psi \ne 1`, and
+{lean}`χ.mul ψ ≠ 1`, the $`s = 1` pole is simple with residue
+$`L(1, \chi) L(1, \psi) L(1, \chi\psi) \Gamma(1 - \beta) x^{\beta - 1}`. -/
 theorem tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_ne_one
     (hχ : χ ≠ 1) (hψ : ψ ≠ 1) (hχψ : χ.mul ψ ≠ 1) {β x : ℝ}
     (hβ₀ : 1 / 2 < β) (hβ₁ : β < 3 / 2) (hβ : β ≠ 1) (hx : 0 < x) :
@@ -260,9 +269,10 @@ theorem tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_ne_one
         (ne_neg_natCast_of_neg_one_lt_re_of_ne_zero (by simp; linarith)
           (sub_ne_zero.mpr (ofReal_ne_one.mpr hβ).symm)))]
 
-/-- **Goldfeld's shifted contour formula (double-pole case).** When `χ ≠ 1` and `χ.mul ψ = 1`
-(which implies `ψ ≠ 1`), the `s = 1` pole is double and its residue is the derivative at `1` of the
-analytic regularization multiplied by `Γ(s - β) x^{β - s}`. -/
+/-- *Goldfeld's shifted contour formula (double-pole case).* When $`\chi \ne 1` and
+{lean}`χ.mul ψ = 1` (which implies $`\psi \ne 1`), the $`s = 1` pole is double and its residue is
+the derivative at $`1` of the analytic regularization multiplied by
+$`\Gamma(s - \beta) x^{\beta - s}`. -/
 theorem tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_eq_one
     (hχ : χ ≠ 1) (hχψ : χ.mul ψ = 1) {β x : ℝ}
     (hβ₀ : 1 / 2 < β) (hβ₁ : β < 3 / 2) (hβ : β ≠ 1) (hx : 0 < x) :
@@ -280,10 +290,11 @@ theorem tsum_zetaMulPairCoeffs_div_cpow_mul_exp_eq_of_mul_eq_one
         (ne_neg_natCast_of_neg_one_lt_re_of_ne_zero (by simp; linarith)
           (sub_ne_zero.mpr (ofReal_ne_one.mpr hβ).symm)))]
 
-/-- **Goldfeld's vertical-line error estimate.** Across the pole-free strip `1 / 2 < β < 3 / 2` and
-for all `x ≥ 0`, the shifted Mellin integral on `Re w = 1 / 2 - β` satisfies
-`‖mellinInv (1 / 2 - β) (fun w ↦ Γ(w) F(w + β)) x‖ ≤
-  37500 (M N)² / ((β - 1 / 2) (3 / 2 - β)) · x^{β - 1 / 2}`. -/
+/-- *Goldfeld's vertical-line error estimate.* Across the pole-free strip $`1 / 2 < \beta < 3 / 2`
+and for all $`x \ge 0`, the shifted Mellin integral on $`\operatorname{Re} w = 1 / 2 - \beta`
+satisfies
+$`\|\operatorname{mellinInv}(1 / 2 - \beta, w \mapsto \Gamma(w) F(w + \beta), x)\| \le 37500 (M N)^2 / ((\beta - 1 / 2) (3 / 2 - \beta)) \cdot x^{\beta - 1 / 2}`.
+-/
 theorem norm_mellinInv_Gamma_mul_pair_le {β x : ℝ} (hβ₀ : 1 / 2 < β) (hβ₁ : β < 3 / 2)
     (hx : 0 ≤ x) :
     ‖mellinInv (1 / 2 - β)
@@ -324,9 +335,9 @@ theorem norm_mellinInv_Gamma_mul_pair_le {β x : ℝ} (hβ₀ : 1 / 2 < β) (hβ
         rw [hrpow]; field_simp [Real.pi_ne_zero]; ring
 
 omit [NeZero M] [NeZero N] in
-/-- For quadratic characters `χ` and `ψ`, all terms of `∑ a(n) n^{-β} e^{-n x}` are nonnegative real
-numbers and the `n = 1` term is `e^{-x}`, so whenever the series converges its sum is at least
-`e^{-x}` in `ComplexOrder`. -/
+/-- For quadratic characters {lean}`χ` and {lean}`ψ`, all terms of $`\sum a(n) n^{-\beta} e^{-n x}`
+are nonnegative real numbers and the $`n = 1` term is $`e^{-x}`, so whenever the series converges
+its sum is at least $`e^{-x}` in the scoped partial order on $`\mathbb{C}`. -/
 theorem exp_neg_le_tsum_zetaMulPairCoeffs_div_cpow_mul_exp {χ : DirichletCharacter ℂ M}
     {ψ : DirichletCharacter ℂ N} (hχ : χ.IsQuadratic) (hψ : ψ.IsQuadratic) {β x : ℝ}
     (hsum : Summable fun n : ℕ ↦
@@ -340,10 +351,10 @@ theorem exp_neg_le_tsum_zetaMulPairCoeffs_div_cpow_mul_exp {χ : DirichletCharac
       (zero_le_real.mpr (Real.exp_pos _).le)
   simpa using hsum.le_tsum 1 fun n _ ↦ hu_nonneg n
 
-/-- **Goldfeld's real-part lower bound (general residue form).** For quadratic characters `χ` and
-`ψ`, `1 / 2 < β < 3 / 2` with `β ≠ 1`, and `x > 0`,
-`e^{-x} ≤ Re F(β) + Re(Res_{s = 1} (F(s) Γ(s - β) x^{β - s})) +
-  37500 (M N)² / ((β - 1 / 2) (3 / 2 - β)) · x^{β - 1 / 2}`. -/
+/-- *Goldfeld's real-part lower bound (general residue form).* For quadratic characters {lean}`χ`
+and {lean}`ψ`, $`1 / 2 < \beta < 3 / 2` with $`\beta \ne 1`, and $`x > 0`,
+$`e^{-x} \le \operatorname{Re} F(\beta) + \operatorname{Re}(\operatorname{Res}_{s = 1} (F(s) \Gamma(s - \beta) x^{\beta - s})) + 37500 (M N)^2 / ((\beta - 1 / 2) (3 / 2 - \beta)) \cdot x^{\beta - 1 / 2}`.
+-/
 theorem exp_neg_le_re_pair_add
     {χ : DirichletCharacter ℂ M} {ψ : DirichletCharacter ℂ N}
     (hχ : χ.IsQuadratic) (hψ : ψ.IsQuadratic)
@@ -362,10 +373,11 @@ theorem exp_neg_le_re_pair_add
   have herr := (re_le_norm _).trans (norm_mellinInv_Gamma_mul_pair_le χ ψ hβ₀ hβ₁ hx.le)
   linarith
 
-/-- **Goldfeld's real-part lower bound (simple-pole case).** For nonprincipal quadratic characters
-`χ` and `ψ` with `χ.mul ψ ≠ 1`, `1 / 2 < β < 3 / 2` with `β ≠ 1`, and `x > 0`,
-`e^{-x} ≤ Re F(β) + Re(L(1, χ) L(1, ψ) L(1, χ.mul ψ)) Γ(1 - β) x^{β - 1} +
-  37500 (M N)² / ((β - 1 / 2) (3 / 2 - β)) · x^{β - 1 / 2}`. -/
+/-- *Goldfeld's real-part lower bound (simple-pole case).* For nonprincipal quadratic characters
+{lean}`χ` and {lean}`ψ` with {lean}`χ.mul ψ ≠ 1`, $`1 / 2 < \beta < 3 / 2` with $`\beta \ne 1`, and
+$`x > 0`,
+$`e^{-x} \le \operatorname{Re} F(\beta) + \operatorname{Re}(L(1, \chi) L(1, \psi) L(1, \chi\psi)) \Gamma(1 - \beta) x^{\beta - 1} + 37500 (M N)^2 / ((\beta - 1 / 2) (3 / 2 - \beta)) \cdot x^{\beta - 1 / 2}`.
+-/
 theorem exp_neg_le_re_pair_add_of_mul_ne_one
     {χ : DirichletCharacter ℂ M} {ψ : DirichletCharacter ℂ N}
     (hχ : χ.IsQuadratic) (hψ : ψ.IsQuadratic) (hχ1 : χ ≠ 1) (hψ1 : ψ ≠ 1)
@@ -386,10 +398,10 @@ theorem exp_neg_le_re_pair_add_of_mul_ne_one
     simp [ofReal_cpow hx.le, ← Gamma_ofReal]
   rwa [hΓx, re_mul_ofReal, ← mul_assoc] at hlo
 
-/-- **Goldfeld's real-part lower bound (double-pole case).** For a nonprincipal quadratic character
-`χ` and a character `ψ` with `χ.mul ψ = 1` (which implies `ψ` is quadratic and nonprincipal),
-`1 / 2 < β < 3 / 2` with `β ≠ 1`, and `x > 0`, the same lower bound holds with the double-pole
-derivative residue at `s = 1`. -/
+/-- *Goldfeld's real-part lower bound (double-pole case).* For a nonprincipal quadratic character
+{lean}`χ` and a character {lean}`ψ` with {lean}`χ.mul ψ = 1` (which implies {lean}`ψ` is quadratic
+and nonprincipal), $`1 / 2 < \beta < 3 / 2` with $`\beta \ne 1`, and $`x > 0`, the same lower bound
+holds with the double-pole derivative residue at $`s = 1`. -/
 theorem exp_neg_le_re_pair_add_of_mul_eq_one
     {χ : DirichletCharacter ℂ M} {ψ : DirichletCharacter ℂ N}
     (hχ : χ.IsQuadratic) (hχ1 : χ ≠ 1) (hχψ : χ.mul ψ = 1)

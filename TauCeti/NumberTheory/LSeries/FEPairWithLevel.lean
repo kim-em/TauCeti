@@ -11,63 +11,88 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.Analysis.Asymptotics.Lemmas
 public import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functional-equation pairs with a level
 
-Mathlib's `WeakFEPair` packages the Mellin-transform argument behind the functional equations of
-zeta and L-functions for a transformation law `f (1 / x) = ε x ^ k g x`. Theta kernels attached to
-a lattice or an ideal satisfy this law only after a rescaling: the natural law reads
-`f (1 / (N t)) = ε t ^ k g t` for a level `N > 0`. This file adds that level by transport and
-develops no second Mellin theory. It adapts the wrapper proposed in the note in Mathlib's
-`Mathlib/NumberTheory/LSeries/AbstractFuncEq.lean`: that note writes the law as
-`f (N' / x) = (const) • x ^ k • g x`, so its `N'` corresponds to `1 / N` here, and where the note
-rescales both `f` and `g`, the transport here rescales only `g`.
+Mathlib's {name}`WeakFEPair` packages the Mellin-transform argument behind the functional equations
+of zeta and L-functions for a transformation law $`f (1 / x) = \varepsilon x^k g x`. Theta kernels
+attached to a lattice or an ideal satisfy this law only after a rescaling: the natural law reads
+$`f (1 / (N t)) = \varepsilon t^k g t` for a level $`N > 0`. This file adds that level by transport
+and develops no second Mellin theory. It adapts the wrapper proposed in the note in Mathlib's
+{module}`Mathlib.NumberTheory.LSeries.AbstractFuncEq`: that note writes the law as
+$`f(N' / x) = (\mathrm{const}) \cdot x^k \cdot g(x)`, so its $`N'` corresponds to $`1 / N` here, and
+where the note rescales both {forward (full := TauCeti.FEPairWithLevel.f)}`f` and
+{forward (full := TauCeti.FEPairWithLevel.g)}`g`, the transport here rescales only
+{forward (full := TauCeti.FEPairWithLevel.g)}`g`.
 
-A `TauCeti.FEPairWithLevel` carries the hypotheses of `WeakFEPair` together with a level `N > 0`.
-Its transport `TauCeti.FEPairWithLevel.toWeakFEPair` replaces `g` by `g (· / N)` and `ε` by
-`ε N ^ (-k)` and leaves `f` alone, so the completed function `TauCeti.FEPairWithLevel.Λ` of `f` is
-Mathlib's `WeakFEPair.Λ` of the transported pair. Unlike Mathlib's carrier, `f` and `g` vanish
-on `(-∞, 0]`, so a pair is determined by the values its laws actually use (`ext`). Conversely
-`WeakFEPair.toFEPairWithLevel` presents any weak pair at any level, extending its functions by zero
-off `(0, ∞)`. The round trip from a pair is the identity, and the round trip from a weak pair
-changes only values at nonpositive inputs, so it keeps the completed function.
+A {forward}`TauCeti.FEPairWithLevel` carries the hypotheses of {name}`WeakFEPair` together with a
+level $`N > 0`. Its transport {forward}`TauCeti.FEPairWithLevel.toWeakFEPair` replaces
+{forward (full := TauCeti.FEPairWithLevel.g)}`g` by $`g (\cdot / N)` and
+{forward (full := TauCeti.FEPairWithLevel.ε)}`ε` by $`\varepsilon N^{-k}` and leaves
+{forward (full := TauCeti.FEPairWithLevel.f)}`f` alone, so the completed function
+{forward}`TauCeti.FEPairWithLevel.Λ` of {forward (full := TauCeti.FEPairWithLevel.f)}`f` is
+Mathlib's {name}`WeakFEPair.Λ` of the transported pair. Unlike Mathlib's carrier,
+{forward (full := TauCeti.FEPairWithLevel.f)}`f` and
+{forward (full := TauCeti.FEPairWithLevel.g)}`g` vanish on $`(-\infty, 0]`, so a pair is determined
+by the values its laws actually use ({forward (full := TauCeti.FEPairWithLevel.ext)}`ext`).
+Conversely {forward}`WeakFEPair.toFEPairWithLevel` presents any weak pair at any level, extending
+its functions by zero off $`(0, \infty)`. The round trip from a pair is the identity, and the round
+trip from a weak pair changes only values at nonpositive inputs, so it keeps the completed function.
 
-The one fact the level adds is that the continued Mellin transform of `g (· / N)` is `N ^ s` times
-that of `g`. Combined with Mathlib's functional equation it gives the Mellin principle at level `N`
-(Neukirch, *Algebraic Number Theory*, VII (1.4), with a level):
-`Λ(f, s) = ε N ^ (-s) Λ(g, k - s)`.
+The one fact the level adds is that the continued Mellin transform of $`g (\cdot / N)` is $`N^s`
+times that of {forward (full := TauCeti.FEPairWithLevel.g)}`g`. Combined with Mathlib's functional
+equation it gives the Mellin principle at level {forward (full := TauCeti.FEPairWithLevel.N)}`N`
+(Neukirch, _Algebraic Number Theory_, VII (1.4), with a level):
+$`\Lambda(f, s) = \varepsilon N^{-s} \Lambda(g, k - s)`.
 
 ## Main declarations
 
-* `TauCeti.FEPairWithLevel`: a functional-equation pair with a level.
-* `TauCeti.FEPairWithLevel.ext`: a pair is determined by its functions on `(0, ∞)` and its
-  constants.
-* `TauCeti.FEPairWithLevel.toWeakFEPair`: its transport to Mathlib's `WeakFEPair`.
-* `WeakFEPair.toFEPairWithLevel`: a weak pair presented at a given level.
-* `TauCeti.FEPairWithLevel.symm`: the pair read backwards at the same level.
-* `TauCeti.FEPairWithLevel.Λ` and `Λ_congr`: the completed function, the continued Mellin
-  transform of `f - f₀`, and its extensionality in terms of `f` on `(0, ∞)` and the constants.
-* `TauCeti.FEPairWithLevel.hasMellin`, `differentiableAt_Λ`, `Λ_residue_zero`, `Λ_residue_k`:
-  its Mellin representation, regularity and residues.
-* `TauCeti.FEPairWithLevel.meromorphic_Λ`, `analyticAt_Λ_iff`, `meromorphicOrderAt_Λ_zero`
-  and `meromorphicOrderAt_Λ_k`: meromorphic continuation with the exact simple poles detected
-  by the constant terms.
-* `TauCeti.FEPairWithLevel.differentiable_Λ_iff` and `hasMellin_of_constants_eq_zero`: the
-  entire case and its globally convergent Mellin integral.
-* `TauCeti.FEPairWithLevel.toWeakFEPair_symm_Λ`: the dual side of the transport is `N ^ s` times
-  the completed function of `g`.
-* `TauCeti.FEPairWithLevel.Λ_eq` and `Λ_eventuallyEq`: the functional equation at level `N`, off
-  the poles and as an equality of punctured germs at every point.
-* `TauCeti.FEPairWithLevel.entireΛ`, `entireΛ_congr`, and `entireΛ_eq`: the pole-cleared entire
-  completion at level `N`, its extensionality, and its global functional equation on all of `ℂ`.
+* {forward}`TauCeti.FEPairWithLevel`: a functional-equation pair with a level.
+* {forward}`TauCeti.FEPairWithLevel.ext`: a pair is determined by its functions on $`(0, \infty)`
+  and its constants.
+* {forward}`TauCeti.FEPairWithLevel.toWeakFEPair`: its transport to Mathlib's {name}`WeakFEPair`.
+* {forward}`WeakFEPair.toFEPairWithLevel`: a weak pair presented at a given level.
+* {forward}`TauCeti.FEPairWithLevel.symm`: the pair read backwards at the same level.
+* {forward}`TauCeti.FEPairWithLevel.Λ` and
+  {forward (full := TauCeti.FEPairWithLevel.Λ_congr)}`Λ_congr`: the completed function, the
+  continued Mellin transform of $`f - f_0`, and its extensionality in terms of
+  {forward (full := TauCeti.FEPairWithLevel.f)}`f` on $`(0, \infty)` and the constants.
+* {forward}`TauCeti.FEPairWithLevel.hasMellin`,
+  {forward (full := TauCeti.FEPairWithLevel.differentiableAt_Λ)}`differentiableAt_Λ`,
+  {forward (full := TauCeti.FEPairWithLevel.Λ_residue_zero)}`Λ_residue_zero`,
+  {forward (full := TauCeti.FEPairWithLevel.Λ_residue_k)}`Λ_residue_k`: its Mellin representation,
+  regularity and residues.
+* {forward}`TauCeti.FEPairWithLevel.meromorphic_Λ`,
+  {forward (full := TauCeti.FEPairWithLevel.analyticAt_Λ_iff)}`analyticAt_Λ_iff`,
+  {forward (full := TauCeti.FEPairWithLevel.meromorphicOrderAt_Λ_zero)}`meromorphicOrderAt_Λ_zero`
+  and {forward (full := TauCeti.FEPairWithLevel.meromorphicOrderAt_Λ_k)}`meromorphicOrderAt_Λ_k`:
+  meromorphic continuation with the exact simple poles detected by the constant terms.
+* {forward}`TauCeti.FEPairWithLevel.differentiable_Λ_iff` and
+  {forward (full := TauCeti.FEPairWithLevel.hasMellin_of_constants_eq_zero)}`hasMellin_of_constants_eq_zero`:
+  the entire case and its globally convergent Mellin integral.
+* {forward}`TauCeti.FEPairWithLevel.toWeakFEPair_symm_Λ`: the dual side of the transport is $`N^s`
+  times the completed function of {forward (full := TauCeti.FEPairWithLevel.g)}`g`.
+* {forward}`TauCeti.FEPairWithLevel.Λ_eq` and
+  {forward (full := TauCeti.FEPairWithLevel.Λ_eventuallyEq)}`Λ_eventuallyEq`: the functional
+  equation at level {forward (full := TauCeti.FEPairWithLevel.N)}`N`, off the poles and as an
+  equality of punctured germs at every point.
+* {forward}`TauCeti.FEPairWithLevel.entireΛ`,
+  {forward (full := TauCeti.FEPairWithLevel.entireΛ_congr)}`entireΛ_congr`, and
+  {forward (full := TauCeti.FEPairWithLevel.entireΛ_eq)}`entireΛ_eq`: the pole-cleared entire
+  completion at level {forward (full := TauCeti.FEPairWithLevel.N)}`N`, its extensionality, and its
+  global functional equation on all of $`\mathbb{C}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §1.
-* The carrier and its main theorems are Mathlib's `WeakFEPair`, `WeakFEPair.functional_equation`
-  and `WeakFEPair.hasMellin` (D. Loeffler); the dual-side comparison uses `mellin_comp_mul_right`
-  and the identity theorem `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §1.
+* The carrier and its main theorems are Mathlib's {name}`WeakFEPair`,
+  {name}`WeakFEPair.functional_equation` and {name}`WeakFEPair.hasMellin` (D. Loeffler); the
+  dual-side comparison uses {name}`mellin_comp_mul_right` and the identity theorem
+  {name}`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
 -/
 
 public section
@@ -80,12 +105,16 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- A functional-equation pair with a level. The fields are those of Mathlib's `WeakFEPair`:
-functions `f` and `g` locally integrable on `(0, ∞)`, equal to the constants `f₀` and `g₀` at `∞` up
-to an error decaying faster than every power, a weight `k > 0` and a root number `ε ≠ 0`. The
-transformation law is taken at a level `N > 0`: `f (1 / (N t)) = ε t ^ k g t`. At `N = 1` it is
-Mathlib's law. Only the values of `f` and `g` on `(0, ∞)` enter the laws, so both are required to
-vanish elsewhere. -/
+/-- A functional-equation pair with a level. The fields are those of Mathlib's {name}`WeakFEPair`:
+functions {forward (full := TauCeti.FEPairWithLevel.f)}`f` and
+{forward (full := TauCeti.FEPairWithLevel.g)}`g` locally integrable on $`(0, \infty)`, equal to the
+constants {forward (full := TauCeti.FEPairWithLevel.f₀)}`f₀` and
+{forward (full := TauCeti.FEPairWithLevel.g₀)}`g₀` at $`\infty` up to an error decaying faster than
+every power, a weight $`k > 0` and a root number $`\varepsilon \ne 0`. The transformation law is
+taken at a level $`N > 0`: $`f (1 / (N t)) = \varepsilon t^k g t`. At $`N = 1` it is Mathlib's law.
+Only the values of {forward (full := TauCeti.FEPairWithLevel.f)}`f` and
+{forward (full := TauCeti.FEPairWithLevel.g)}`g` on $`(0, \infty)` enter the laws, so both are
+required to vanish elsewhere. -/
 structure FEPairWithLevel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] where
   /-- The function whose completed Mellin transform is studied. -/
   f : ℝ → E
@@ -95,9 +124,9 @@ structure FEPairWithLevel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
   k : ℝ
   /-- The root number. -/
   ε : ℂ
-  /-- The constant term of `f` at `∞`. -/
+  /-- The constant term of {name (full := TauCeti.FEPairWithLevel.f)}`f` at $`\infty`. -/
   f₀ : E
-  /-- The constant term of `g` at `∞`. -/
+  /-- The constant term of {name (full := TauCeti.FEPairWithLevel.g)}`g` at $`\infty`. -/
   g₀ : E
   /-- The level. -/
   N : ℝ
@@ -116,7 +145,7 @@ namespace FEPairWithLevel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- A pair is determined by the values of its functions on `(0, ∞)`, its weight, root number,
+/-- A pair is determined by the values of its functions on $`(0, \infty)`, its weight, root number,
 constant terms and level. -/
 theorem ext {P Q : FEPairWithLevel E} (hf : EqOn P.f Q.f (Ioi 0)) (hg : EqOn P.g Q.g (Ioi 0))
     (hk : P.k = Q.k) (hε : P.ε = Q.ε) (hf₀ : P.f₀ = Q.f₀) (hg₀ : P.g₀ = Q.g₀) (hN : P.N = Q.N) :
@@ -141,9 +170,11 @@ end TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- A weak functional-equation pair presented at level `N > 0`: `g` is replaced by `g (N ·)` and
-`ε` by `ε N ^ k`, so that `f (1 / (N t)) = (ε N ^ k) t ^ k g (N t)`. Both functions are extended by
-zero off `(0, ∞)`, where the laws do not see them. -/
+/-- A weak functional-equation pair presented at level $`N > 0`:
+{name (full := TauCeti.FEPairWithLevel.g)}`g` is replaced by $`g (N \cdot)` and
+{name (full := TauCeti.FEPairWithLevel.ε)}`ε` by $`\varepsilon N^k`, so that
+$`f(1 / (N t)) = (\varepsilon N^k) t^k g(N t)`. Both functions are extended by zero off
+$`(0, \infty)`, where the laws do not see them. -/
 def WeakFEPair.toFEPairWithLevel (Q : WeakFEPair E) (N : ℝ) (hN : 0 < N) :
     TauCeti.FEPairWithLevel E where
   f := (Ioi 0).indicator Q.f
@@ -200,9 +231,10 @@ namespace TauCeti.FEPairWithLevel
 
 variable (P : FEPairWithLevel E)
 
-/-- The level transport to Mathlib's pair: `g` becomes `g (· / N)` and `ε` becomes `ε N ^ (-k)`.
-The law at `t = x / N` reads `f (1 / x) = (ε N ^ (-k)) x ^ k g (x / N)`, which is Mathlib's law.
-The transport moves neither `f`, `k`, `f₀` nor `g₀`. -/
+/-- The level transport to Mathlib's pair: {name}`g` becomes $`g (\cdot / N)` and {name}`ε` becomes
+$`\varepsilon N^{-k}`. The law at $`t = x / N` reads
+$`f (1 / x) = (\varepsilon N^{-k}) x^k g (x / N)`, which is Mathlib's law. The transport moves
+neither {name}`f`, {name}`k`, {name}`f₀` nor {name}`g₀`. -/
 def toWeakFEPair : WeakFEPair E where
   f := P.f
   g x := P.g (x / P.N)
@@ -241,17 +273,19 @@ def toWeakFEPair : WeakFEPair E where
 
 @[simp] theorem toWeakFEPair_g₀ : P.toWeakFEPair.g₀ = P.g₀ := (rfl)
 
-/-- Transporting a weak pair presented at level `N` returns its functions on `(0, ∞)`. -/
+/-- Transporting a weak pair presented at level {name}`N` returns its functions on $`(0, \infty)`.
+-/
 theorem _root_.WeakFEPair.toWeakFEPair_toFEPairWithLevel_f (Q : WeakFEPair E) {N : ℝ}
     (hN : 0 < N) : EqOn (Q.toFEPairWithLevel N hN).toWeakFEPair.f Q.f (Ioi 0) :=
   fun _ ht ↦ indicator_of_mem ht _
 
-/-- Transporting a weak pair presented at level `N` returns its dual function on `(0, ∞)`. -/
+/-- Transporting a weak pair presented at level {name}`N` returns its dual function on
+$`(0, \infty)`. -/
 theorem _root_.WeakFEPair.toWeakFEPair_toFEPairWithLevel_g (Q : WeakFEPair E) {N : ℝ}
     (hN : 0 < N) : EqOn (Q.toFEPairWithLevel N hN).toWeakFEPair.g Q.g (Ioi 0) := fun x hx ↦ by
   simp [indicator_of_mem (mem_Ioi.mpr (div_pos hx hN)), mul_div_cancel₀ _ hN.ne']
 
-/-- Transporting a weak pair presented at level `N` returns its root number. -/
+/-- Transporting a weak pair presented at level {name}`N` returns its root number. -/
 theorem _root_.WeakFEPair.toWeakFEPair_toFEPairWithLevel_ε (Q : WeakFEPair E) {N : ℝ}
     (hN : 0 < N) : (Q.toFEPairWithLevel N hN).toWeakFEPair.ε = Q.ε := by
   simp only [toWeakFEPair_ε, WeakFEPair.toFEPairWithLevel_ε, WeakFEPair.toFEPairWithLevel_k,
@@ -270,7 +304,7 @@ theorem toFEPairWithLevel_toWeakFEPair :
     rw [Real.rpow_neg P.hN.le, ofReal_inv,
       inv_mul_cancel_right₀ (ofReal_ne_zero.mpr (rpow_pos_of_pos P.hN _).ne')]
 
-/-- The pair read backwards at the same level: `g (1 / (N t)) = (ε⁻¹ N ^ k) t ^ k f t`. -/
+/-- The pair read backwards at the same level: $`g (1 / (N t)) = (\varepsilon^{-1} N^k) t^k f t`. -/
 def symm : FEPairWithLevel E where
   f := P.g
   g := P.f
@@ -323,16 +357,18 @@ theorem symm_symm : P.symm.symm = P := by
   refine ext (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) rfl ?_ rfl rfl rfl
   simp only [symm_ε, symm_k, symm_N, mul_inv, inv_inv, mul_assoc, inv_mul_cancel₀ h, mul_one]
 
-/-- The completed function `Λ(f, s)`: Mathlib's `WeakFEPair.Λ` of the transported pair, which
-agrees with the Mellin transform of `f - f₀` on `Re s > k` (`hasMellin`) and continues it
-meromorphically to `ℂ` with poles at most at `0` and `k`. -/
+/-- The completed function $`\Lambda(f, s)`: Mathlib's {name}`WeakFEPair.Λ` of the transported pair,
+which agrees with the Mellin transform of $`f - f_0` on $`\operatorname{Re} s > k`
+({forward}`hasMellin`) and continues it meromorphically to $`\mathbb{C}` with poles at most at $`0`
+and {name}`k`. -/
 def Λ : ℂ → E := P.toWeakFEPair.Λ
 
 @[simp]
 theorem toWeakFEPair_Λ : P.toWeakFEPair.Λ = P.Λ := (rfl)
 
-/-- Two level pairs whose functions `f` agree on `(0, ∞)`, with the same weight, constant terms,
-and effective root number `ε N ^ (-k)`, have the same completed function `Λ`. -/
+/-- Two level pairs whose functions {name}`f` agree on $`(0, \infty)`, with the same weight,
+constant terms, and effective root number $`\varepsilon N^{-k}`, have the same completed function
+{name}`Λ`. -/
 theorem Λ_congr {P Q : FEPairWithLevel E} (hf : EqOn P.f Q.f (Ioi 0)) (hk : P.k = Q.k)
     (hε : P.ε * (P.N : ℂ) ^ (-(P.k : ℂ)) = Q.ε * (Q.N : ℂ) ^ (-(Q.k : ℂ)))
     (hf₀ : P.f₀ = Q.f₀) (hg₀ : P.g₀ = Q.g₀) : P.Λ = Q.Λ := by
@@ -349,13 +385,13 @@ theorem _root_.WeakFEPair.toFEPairWithLevel_Λ (Q : WeakFEPair E) {N : ℝ} (hN 
   exact WeakFEPair.Λ_congr (Q.toWeakFEPair_toFEPairWithLevel_f hN) rfl
     (Q.toWeakFEPair_toFEPairWithLevel_ε hN) rfl rfl
 
-/-- On `Re s > k`, `Λ s` is the Mellin transform of `f - f₀`. -/
+/-- On $`\operatorname{Re} s > k`, $`\Lambda s` is the Mellin transform of $`f - f_0`. -/
 theorem hasMellin [CompleteSpace E] {s : ℂ} (hs : P.k < s.re) :
     HasMellin (P.f · - P.f₀) s (P.Λ s) :=
   P.toWeakFEPair.hasMellin hs
 
-/-- `Λ` is differentiable away from `0` and `k`; the point `0` is regular when `f₀ = 0`, and `k`
-when `g₀ = 0`. -/
+/-- {name}`Λ` is differentiable away from $`0` and {name}`k`; the point $`0` is regular when
+$`f_0 = 0`, and {name}`k` when $`g_0 = 0`. -/
 theorem differentiableAt_Λ {s : ℂ} (hs : s ≠ 0 ∨ P.f₀ = 0) (hs' : s ≠ P.k ∨ P.g₀ = 0) :
     DifferentiableAt ℂ P.Λ s :=
   P.toWeakFEPair.differentiableAt_Λ hs hs'
@@ -391,20 +427,20 @@ theorem hasMellin_of_constants_eq_zero (hf : P.f₀ = 0) (hg : P.g₀ = 0)
   have h : IsStrongFEPair P.toWeakFEPair := ⟨hf, hg⟩
   exact h.hasMellin s
 
-/-- The residue of `Λ` at `s = 0` is `-f₀`. -/
+/-- The residue of {name}`Λ` at $`s = 0` is $`-f_0`. -/
 theorem Λ_residue_zero : Tendsto (fun s ↦ s • P.Λ s) (𝓝[≠] 0) (𝓝 (-P.f₀)) :=
   P.toWeakFEPair.Λ_residue_zero
 
-/-- The residue of `Λ` at `s = k` is `ε N ^ (-k) g₀`. -/
+/-- The residue of {name}`Λ` at $`s = k` is $`\varepsilon N^{-k} g_0`. -/
 theorem Λ_residue_k :
     Tendsto (fun s : ℂ ↦ (s - P.k) • P.Λ s) (𝓝[≠] (P.k : ℂ))
       (𝓝 ((P.ε * (P.N : ℂ) ^ (-(P.k : ℂ))) • P.g₀)) := by
   have h := P.toWeakFEPair.Λ_residue_k
   rwa [toWeakFEPair_ε, ofReal_cpow P.hN.le, ofReal_neg] at h
 
-/-- The dual side of the transported pair is the continued Mellin transform of `g (· / N)`, which
-is `N ^ s` times that of `g`. Stated off `0` and `k`, where both sides are values of continued
-functions rather than junk values at poles. -/
+/-- The dual side of the transported pair is the continued Mellin transform of $`g (\cdot / N)`,
+which is $`N^s` times that of {name}`g`. Stated off $`0` and {name}`k`, where both sides are values
+of continued functions rather than junk values at poles. -/
 theorem toWeakFEPair_symm_Λ [CompleteSpace E] {s : ℂ} (h0 : s ≠ 0) (hk : s ≠ P.k) :
     P.toWeakFEPair.symm.Λ s = (P.N : ℂ) ^ s • P.symm.Λ s := by
   have hfin : ({0, (P.k : ℂ)} : Set ℂ).Finite := (Set.finite_singleton _).insert _
@@ -446,8 +482,8 @@ theorem toWeakFEPair_symm_Λ [CompleteSpace E] {s : ℂ} (h0 : s ≠ 0) (hk : s 
       cpow_neg, inv_inv]
   exact hL.eqOn_of_preconnected_of_eventuallyEq hR hUc hmem hev (memU.mpr ⟨h0, hk⟩)
 
-/-- The Mellin principle at level `N`: `Λ(f, s) = ε N ^ (-s) Λ(g, k - s)` off the poles `0`
-and `k`. -/
+/-- The Mellin principle at level {name}`N`: $`\Lambda(f, s) = \varepsilon N^{-s} \Lambda(g, k - s)`
+off the poles $`0` and {name}`k`. -/
 theorem Λ_eq [CompleteSpace E] {s : ℂ} (h0 : s ≠ 0) (hk : s ≠ P.k) :
     P.Λ s = (P.ε * (P.N : ℂ) ^ (-s)) • P.symm.Λ (P.k - s) := by
   have h := P.toWeakFEPair.functional_equation (P.k - s)
@@ -460,23 +496,23 @@ theorem Λ_eq [CompleteSpace E] {s : ℂ} (h0 : s ≠ 0) (hk : s ≠ P.k) :
   push_cast
   ring
 
-/-- The Mellin principle at level `N` as an equality of punctured germs at every point, the poles
-included. -/
+/-- The Mellin principle at level {name}`N` as an equality of punctured germs at every point, the
+poles included. -/
 theorem Λ_eventuallyEq [CompleteSpace E] (s : ℂ) :
     P.Λ =ᶠ[𝓝[≠] s] fun z ↦ (P.ε * (P.N : ℂ) ^ (-z)) • P.symm.Λ (P.k - z) := by
   filter_upwards [(eventually_cofinite_ne 0).filter_mono (nhdsNE_le_cofinite s),
     (eventually_cofinite_ne (P.k : ℂ)).filter_mono (nhdsNE_le_cofinite s)] with z hz0 hzk
   exact P.Λ_eq hz0 hzk
 
-/-- With zero constant terms, the completed function equals the entire part `Λ₀` of the
+/-- With zero constant terms, the completed function equals the entire part $`\Lambda_0` of the
 transported pair at every complex argument. -/
 theorem Λ_eq_toWeakFEPair_Λ₀_of_constants_eq_zero (hf : P.f₀ = 0) (hg : P.g₀ = 0) :
     P.Λ = P.toWeakFEPair.Λ₀ :=
   IsStrongFEPair.Λ_eq_Λ₀ ⟨hf, hg⟩
 
-/-- **Pole-cleared entire completion** at level `N`: agrees with `(s * (s - k)) • Λ s` away from
-`0` and `k`, and takes the removable values `k • f₀` at `0` and `k • ((ε N ^ (-k)) • g₀)`
-at `k`. -/
+/-- *Pole-cleared entire completion* at level {name}`N`: agrees with
+$`(s \cdot (s - k)) \cdot \Lambda(s)` away from $`0` and {name}`k`, and takes the removable values
+$`k \cdot f_0` at $`0` and $`k \cdot ((\varepsilon N^{-k}) \cdot g_0)` at {name}`k`. -/
 def entireΛ : ℂ → E := P.toWeakFEPair.entireΛ
 
 @[simp]
@@ -488,8 +524,9 @@ theorem entireΛ_def (s : ℂ) :
   rw [← toWeakFEPair_entireΛ, WeakFEPair.entireΛ_def, toWeakFEPair_k, toWeakFEPair_f₀,
     toWeakFEPair_g₀, toWeakFEPair_ε, ofReal_cpow P.hN.le, ofReal_neg]
 
-/-- Two level pairs whose functions `f` agree on `(0, ∞)`, with the same weight, constant terms,
-and effective root number `ε N ^ (-k)`, have the same pole-cleared entire completion `entireΛ`. -/
+/-- Two level pairs whose functions {name}`f` agree on $`(0, \infty)`, with the same weight,
+constant terms, and effective root number $`\varepsilon N^{-k}`, have the same pole-cleared entire
+completion {name}`entireΛ`. -/
 theorem entireΛ_congr {P Q : FEPairWithLevel E} (hf : EqOn P.f Q.f (Ioi 0)) (hk : P.k = Q.k)
     (hε : P.ε * (P.N : ℂ) ^ (-(P.k : ℂ)) = Q.ε * (Q.N : ℂ) ^ (-(Q.k : ℂ)))
     (hf₀ : P.f₀ = Q.f₀) (hg₀ : P.g₀ = Q.g₀) : P.entireΛ = Q.entireΛ := by
@@ -503,7 +540,7 @@ theorem _root_.WeakFEPair.toFEPairWithLevel_entireΛ (Q : WeakFEPair E) {N : ℝ
   WeakFEPair.entireΛ_congr (Q.toWeakFEPair_toFEPairWithLevel_f hN) rfl
     (Q.toWeakFEPair_toFEPairWithLevel_ε hN) rfl rfl
 
-/-- The pole-cleared completion at level `N` is entire on `ℂ`. -/
+/-- The pole-cleared completion at level {name}`N` is entire on $`\mathbb{C}`. -/
 theorem differentiable_entireΛ : Differentiable ℂ P.entireΛ :=
   P.toWeakFEPair.differentiable_entireΛ
 
@@ -523,24 +560,27 @@ theorem entireΛ_zero_eq_zero_iff : P.entireΛ 0 = 0 ↔ P.f₀ = 0 :=
 theorem entireΛ_k_eq_zero_iff : P.entireΛ P.k = 0 ↔ P.g₀ = 0 :=
   P.toWeakFEPair.entireΛ_k_eq_zero_iff
 
-/-- Away from the poles of `Λ` (at `s` unless `s = 0` with `f₀ ≠ 0` or `s = k` with `g₀ ≠ 0`),
-`entireΛ s` equals `(s * (s - k)) • Λ s`. -/
+/-- Away from the poles of {name}`Λ` (at {lean}`s` unless $`s = 0` with $`f_0 \ne 0` or $`s = k`
+with $`g_0 \ne 0`), {lean}`P.entireΛ s` equals $`(s \cdot (s - k)) \cdot \Lambda(s)`. -/
 theorem entireΛ_eq_smul_Λ {s : ℂ} (h0 : s ≠ 0 ∨ P.f₀ = 0) (hk : s ≠ P.k ∨ P.g₀ = 0) :
     P.entireΛ s = (s * (s - P.k)) • P.Λ s :=
   P.toWeakFEPair.entireΛ_eq_smul_Λ h0 hk
 
-/-- `entireΛ` agrees with `(z * (z - k)) • Λ z` as a punctured germ at every point. -/
+/-- {name}`entireΛ` agrees with $`(z \cdot (z - k)) \cdot \Lambda(z)` as a punctured germ at every
+point. -/
 theorem entireΛ_eventuallyEq (s : ℂ) :
     P.entireΛ =ᶠ[𝓝[≠] s] fun z ↦ (z * (z - P.k)) • P.Λ z :=
   P.toWeakFEPair.entireΛ_eventuallyEq s
 
-/-- With zero constant terms, `entireΛ` equals `(s * (s - k)) • Λ s` everywhere on `ℂ`. -/
+/-- With zero constant terms, {name}`entireΛ` equals $`(s \cdot (s - k)) \cdot \Lambda(s)`
+everywhere on $`\mathbb{C}`. -/
 theorem entireΛ_eq_smul_Λ_of_constants_eq_zero (hf : P.f₀ = 0) (hg : P.g₀ = 0) (s : ℂ) :
     P.entireΛ s = (s * (s - P.k)) • P.Λ s :=
   P.entireΛ_eq_smul_Λ (.inr hf) (.inr hg)
 
-/-- **The Mellin principle for the pole-cleared completion at level `N`**:
-`entireΛ(f, s) = ε N ^ (-s) entireΛ(g, k - s)` at every `s : ℂ`, including `0` and `k`. -/
+/-- *The Mellin principle for the pole-cleared completion at level {name}`N`*:
+$`\operatorname{entire\Lambda}(f, s) = \varepsilon N^{-s} \operatorname{entire\Lambda}(g, k - s)` at
+every $`s : \mathbb{C}`, including $`0` and {name}`k`. -/
 theorem entireΛ_eq [CompleteSpace E] (s : ℂ) :
     P.entireΛ s = (P.ε * (P.N : ℂ) ^ (-s)) • P.symm.entireΛ (P.k - s) := by
   let R : ℂ → E := fun z ↦ (P.ε * (P.N : ℂ) ^ (-z)) • P.symm.entireΛ (P.k - z)

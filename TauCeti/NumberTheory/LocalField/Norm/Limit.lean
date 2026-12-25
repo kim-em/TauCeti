@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Tower.LimitTopology
 public import TauCeti.NumberTheory.LocalField.Norm.PrincipalUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-compatible families of principal units
 
-For a sequence of local fields of residue characteristic `p` with compatible valuations
-along the successive inclusions, the principal-unit norms give a tower of `ℤ_[p]`-modules.
+For a sequence of local fields of residue characteristic $`p` with compatible valuations
+along the successive inclusions, the principal-unit norms give a tower of $`\mathbb{Z}_p`-modules.
 Its inverse limit is the compact Hausdorff module of norm-compatible families, with the
 subspace topology from the product of the principal-unit groups. The projections and the
 construction of families use the actual field norms at every step.
@@ -39,7 +42,7 @@ variable (K : ℕ → Type*) [∀ n, Field (K n)] [∀ n, ValuativeRel (K n)]
   [∀ n, Algebra (K n) (K (n + 1))] [∀ n, ValuativeExtension (K n) (K (n + 1))]
   (p : ℕ) [Fact p.Prime] [∀ n, CharP 𝓀[K n] p]
 
-/-- The `ℤ_[p]`-module tower of principal units with the underlying linear maps of the field
+/-- The $`\mathbb{Z}_p`-module tower of principal units with the underlying linear maps of the field
 norms as transitions. -/
 abbrev principalUnitNormTower : ModuleTower ℤ_[p] :=
   Functor.ofOpSequence (X := fun n ↦ ModuleCat.of ℤ_[p] (Additive (unitFiltration (K n) 1)))
@@ -54,9 +57,9 @@ theorem principalUnitNormTower_transition (n : ℕ) :
   exact ModuleCat.hom_ofHom _
 
 /-- Each bundled stage carries the topology of its principal-unit subgroup. This is the stage
-topology from which `principalUnitNormLimit` gets its topology; it is not a global instance, so
-install it as a local instance to apply the `ModuleTower.limWithTopology` API to the norm
-tower. -/
+topology from which {forward}`principalUnitNormLimit` gets its topology; it is not a global
+instance, so install it as a local instance to apply the {name}`ModuleTower.limWithTopology` API to
+the norm tower. -/
 @[expose, instance_reducible]
 def principalUnitNormTowerStageTopology :
     ∀ n, TopologicalSpace ((principalUnitNormTower K p).obj (op n)) :=
@@ -119,19 +122,19 @@ instance instIsTopologicalAddGroupPrincipalUnitNormLimit :
   inferInstance
 
 /-- Addition on the principal-unit norm limit is continuous. Instance search does not reach this
-from `instIsTopologicalAddGroupPrincipalUnitNormLimit` through the submodule's additive monoid
+from {name}`instIsTopologicalAddGroupPrincipalUnitNormLimit` through the submodule's additive monoid
 structure, so it is recorded separately. -/
 instance instContinuousAddPrincipalUnitNormLimit : ContinuousAdd (principalUnitNormLimit K p) :=
   (instIsTopologicalAddGroupPrincipalUnitNormLimit K p).toContinuousAdd
 
-/-- The `ℤ_[p]`-action on the principal-unit norm limit is continuous. -/
+/-- The $`\mathbb{Z}_p`-action on the principal-unit norm limit is continuous. -/
 instance instContinuousSMulPrincipalUnitNormLimit :
     ContinuousSMul ℤ_[p] (principalUnitNormLimit K p) :=
   inferInstance
 
 namespace PrincipalUnitNormLimit
 
-/-- Evaluation at level `n` as a continuous linear map. -/
+/-- Evaluation at level {lean}`n` as a continuous linear map. -/
 def proj (n : ℕ) : principalUnitNormLimit K p →L[ℤ_[p]] Additive (unitFiltration (K n) 1) :=
   (principalUnitNormTower K p).limWithTopologyπ n
 
@@ -152,7 +155,7 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → principalUnit
     Continuous f ↔ ∀ n, Continuous (fun x ↦ proj K p n (f x)) :=
   (principalUnitNormTower K p).continuous_limWithTopology_iff
 
-/-- The norm of the coordinate at level `n + 1` is the coordinate at level `n`. -/
+/-- The norm of the coordinate at level $`n + 1` is the coordinate at level {lean}`n`. -/
 -- Allow the rule after projection simplification and before self-norm simplification.
 @[simp, simp↓]
 theorem principalUnitNormLinear_val_succ (n : ℕ) (u : principalUnitNormLimit K p) :
@@ -162,7 +165,7 @@ theorem principalUnitNormLinear_val_succ (n : ℕ) (u : principalUnitNormLimit K
   simpa only [principalUnitNormTower_transition, ContinuousLinearMap.coe_coe] using!
     (principalUnitNormTower K p).transition_val_limWithTopology_succ u n
 
-/-- The norm of the projection to level `n + 1` is the projection to level `n`. -/
+/-- The norm of the projection to level $`n + 1` is the projection to level {lean}`n`. -/
 -- Apply compatibility before the self norm becomes the identity or a projection is evaluated.
 @[simp↓]
 theorem principalUnitNormLinear_proj_succ (n : ℕ) (u : principalUnitNormLimit K p) :

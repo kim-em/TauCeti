@@ -12,70 +12,76 @@ import Mathlib.FieldTheory.Relrank
 import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.FieldTheory.IsSepClosed
 import TauCeti.NumberTheory.LocalField.Discriminant.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subextensions of given degree and residue degree, weighted by discriminant
 
-Let `K` be a nonarchimedean local field with `q` residue classes. For `f ≥ 1` and `e ≥ 0`, the
-subextensions `L` of `SeparableClosure K` of degree `f * e` and residue degree `f` satisfy
-`∑_L q ^ (-d(L)) = e · q ^ (-f(e - 1))`, where `d(L)` is the discriminant exponent of `L / K`.
-This is the count of finite extensions of `K` by residue degree from which the mass of the
-transitive Galois sets with a given splitting symbol is computed.
+Let $`K` be a nonarchimedean local field with $`q` residue classes. For $`f \ge 1` and $`e \ge 0`,
+the subextensions $`L` of {name}`SeparableClosure` of $`K` of degree $`f \cdot e` and residue
+degree $`f` satisfy $`\sum_L q^{-d(L)} = e \cdot q^{-f(e - 1)}`, where $`d(L)` is the discriminant
+exponent of $`L / K`. This is the count of finite extensions of $`K` by residue degree from which
+the mass of the transitive Galois sets with a given splitting symbol is computed.
 
-It is Serre's mass formula over the unramified extension `K_f` of degree `f`. Every such `L`
-contains `K_f` (`IntermediateField.unramifiedExtension_inertiaDegree_le`) and is totally ramified
-of degree `e` over it; conversely every totally ramified extension of `K_f` of degree `e` inside
-`SeparableClosure K` has degree `f * e` and residue degree `f` over `K`. Since `SeparableClosure K`
-is a separable closure of `K_f`, `IsSepClosure.equiv` identifies these extensions with Serre's
-`σ_{K_f}(e)`, the totally ramified subextensions of degree `e` of `SeparableClosure K_f`. The
-residue field of `K_f` has `q ^ f` elements, and the tower law for discriminants with
-`d(K_f / K) = 0` gives `d(L / K) = f · d(L / K_f)`; the wild exponent `c = d(L / K_f) - e + 1`
-then turns Serre's `∑ (q ^ f) ^ (-c) = e` into the formula above.
+It is Serre's mass formula over the unramified extension $`K_f` of degree $`f`. Every such $`L`
+contains $`K_f` ({name}`IntermediateField.unramifiedExtension_inertiaDegree_le`) and is totally
+ramified of degree $`e` over it; conversely every totally ramified extension of $`K_f` of degree
+$`e` inside {name}`SeparableClosure` of $`K` has degree $`f \cdot e` and residue degree $`f` over
+$`K`. Since {name}`SeparableClosure` of $`K` is a separable closure of $`K_f`,
+{name}`IsSepClosure.equiv` identifies these extensions with Serre's $`\sigma_{K_f}(e)`, the totally
+ramified subextensions of degree $`e` of $`\operatorname{SeparableClosure}(K_f)`. The residue field
+of $`K_f` has $`q^f` elements, and the tower law for discriminants with $`d(K_f / K) = 0` gives
+$`d(L / K) = f \cdot d(L / K_f)`; the wild exponent $`c = d(L / K_f) - e + 1` then turns Serre's
+$`\sum (q^f)^{-c} = e` into the formula above.
 
-The same identification counts the subextensions themselves. Those of degree `f * e` and residue
-degree `f` are as many as the members of `σ_F(e)` for any unramified extension `F / K` of degree
-`f`, and sorting the subextensions of degree `n` by their residue degree gives Krasner's count
-`#{L : [L : K] = n} = ∑_{f e = n} #σ_{K_f}(e)` of all extensions of degree `n`, in `ℕ∞`.
+The same identification counts the subextensions themselves. Those of degree $`f \cdot e` and
+residue degree $`f` are as many as the members of $`\sigma_F(e)` for any unramified extension
+$`F / K` of degree $`f`, and sorting the subextensions of degree $`n` by their residue degree gives
+Krasner's count $`\#\{L : [L : K] = n\} = \sum_{f e = n} \#\sigma_{K_f}(e)` of all extensions of
+degree $`n`, in {lean}`ℕ∞`.
 
 ## Main results
 
-* `TauCeti.map_mem_totallyRamifiedOfDegree_iff`: over a finite extension `F / K`, transporting an
-  intermediate field of `SeparableClosure K / F` to `SeparableClosure F` lands in `σ_F(e)`
-  precisely when its restriction of scalars to `K` has degree `[F : K] * e` and residue degree
-  `f(F / K)`.
-* `TauCeti.discriminantExponent_restrictScalars`: over a finite extension `F / K`, the tower law
-  `d(E / K) = [E : F] · d(F / K) + f(F / K) · d(E / F)` for an intermediate field `E` of
-  `SeparableClosure K / F`, with `d(E / F)` read in the separable closure of `F`.
-  `TauCeti.discriminantExponent_restrictScalars_map` is the same law for the image in
-  `SeparableClosure K` of an intermediate field of the separable closure of `F`.
-* `IntermediateField.finrank_mul_discriminantExponent_le_of_le`: for subextensions `L ≤ M`,
-  `[M : K] · d(L / K) ≤ [L : K] · d(M / K)`, a consequence of the tower law.
-* `TauCeti.one_div_natCard_residueField_pow_discriminantExponent_restrictScalars`: the discriminant
-  weight `q ^ (-d)` over `K` factors into the wild-exponent weight `(q ^ f) ^ (-c)` over `F` times
-  `q ^ (-f(e - 1))`.
-* `TauCeti.tsum_inertiaDegree_eq`: the subextensions of degree `f * e` and residue degree `f`
-  satisfy `∑_L q ^ (-d(L)) = e · q ^ (-f(e - 1))`.
-* `TauCeti.finite_setOf_finrank_eq_and_inertiaDegree_eq`: if `e` is nonzero in `K`, there are
-  finitely many such subextensions, by Serre's finiteness of `σ_{K_f}(e)`.
-* `TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq`: for `F / K` unramified of degree
-  `f`, the subextensions of degree `f * e` and residue degree `f` are as many as the members of
-  `σ_F(e)`.
-  `TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension` is the case
-  `F = K_f`, with its canonical local-field structure.
-* `TauCeti.encard_setOf_finrank_eq_sum_divisors` and
-  `TauCeti.encard_setOf_finrank_eq_sum_encard_totallyRamifiedOfDegree`: for `n ≥ 1`, the
-  subextensions of degree `n` are counted by residue degree, `∑_{f e = n} #σ_{K_f}(e)`.
+* {forward}`TauCeti.map_mem_totallyRamifiedOfDegree_iff`: over a finite extension $`F / K`,
+  transporting an intermediate field of $`\operatorname{SeparableClosure}(K) / F` to
+  {name}`SeparableClosure` of $`F` lands in $`\sigma_F(e)` precisely when its restriction of
+  scalars to $`K` has degree $`[F : K] \cdot e` and residue degree $`f(F / K)`.
+* {forward}`TauCeti.discriminantExponent_restrictScalars`: over a finite extension $`F / K`, the
+  tower law $`d(E / K) = [E : F] \cdot d(F / K) + f(F / K) \cdot d(E / F)` for an intermediate field
+  $`E` of {name}`SeparableClosure` of $`K` over $`F`, with $`d(E / F)` read in the separable
+  closure of $`F`. {forward}`TauCeti.discriminantExponent_restrictScalars_map` is the same law for
+  the image in {name}`SeparableClosure` of $`K` of an intermediate field of the separable closure
+  of $`F`.
+* {forward}`IntermediateField.finrank_mul_discriminantExponent_le_of_le`: for subextensions
+  $`L \le M`, $`[M : K] \cdot d(L / K) \le [L : K] \cdot d(M / K)`, a consequence of the tower law.
+* {forward}`TauCeti.one_div_natCard_residueField_pow_discriminantExponent_restrictScalars`: the
+  discriminant weight $`q^{-d}` over $`K` factors into the wild-exponent weight $`(q^f)^{-c}` over
+  $`F` times $`q^{-f(e - 1)}`.
+* {forward}`TauCeti.tsum_inertiaDegree_eq`: the subextensions of degree $`f \cdot e` and residue
+  degree $`f` satisfy $`\sum_L q^{-d(L)} = e \cdot q^{-f(e - 1)}`.
+* {forward}`TauCeti.finite_setOf_finrank_eq_and_inertiaDegree_eq`: if $`e` is nonzero in $`K`, there
+  are finitely many such subextensions, by Serre's finiteness of $`\sigma_{K_f}(e)`.
+* {forward}`TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq`: for $`F / K` unramified of
+  degree $`f`, the subextensions of degree $`f \cdot e` and residue degree $`f` are as many as the
+  members of $`\sigma_F(e)`.
+  {forward}`TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension` is the
+  case $`F = K_f`, with its canonical local-field structure.
+* {forward}`TauCeti.encard_setOf_finrank_eq_sum_divisors` and
+  {forward}`TauCeti.encard_setOf_finrank_eq_sum_encard_totallyRamifiedOfDegree`: for $`n \ge 1`, the
+  subextensions of degree $`n` are counted by residue degree, $`\sum_{f e = n} \#\sigma_{K_f}(e)`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Théorème 1.
-* M. Krasner, *Nombre des extensions d'un degré donné d'un corps p-adique*, Colloques
-  Internationaux du CNRS **143**, Paris, 1966, 143–169.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Théorème 1.
+* M. Krasner, _Nombre des extensions d'un degré donné d'un corps p-adique_, Colloques
+  Internationaux du CNRS *143*, Paris, 1966, 143–169.
 * S. Pauli and X.-F. Roblot, *On the computation of all extensions of a p-adic field of a given
-  degree*, Math. Comp. **70** (2001), 1641–1659.
+  degree*, Math. Comp. *70* (2001), 1641–1659.
 -/
 
 public section
@@ -89,15 +95,16 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-! ### Transport from `SeparableClosure K` to the separable closure of a finite base
+/-! # Transport from {lean}`SeparableClosure K` to the separable closure of a finite base
 
-Throughout, `F` is a finite extension of `K` with an embedding into `SeparableClosure K`, and `Φ`
-identifies the separable closure of `F` with `SeparableClosure K` over `F`. The tower law for
-discriminant exponents holds over any such `F`; `F` is assumed unramified over `K` only from the
-weight factorization `one_div_natCard_residueField_pow_discriminantExponent_restrictScalars` on.
-An intermediate field `E` of `SeparableClosure K / F` is then read over `K` as
-`E.restrictScalars K`, and over `F` inside the separable closure of `F` as its image under
-`Φ.symm`. -/
+Throughout, $`F` is a finite extension of $`K` with an embedding into {lean}`SeparableClosure K`,
+and $`\Phi` identifies the separable closure of $`F` with {lean}`SeparableClosure K` over $`F`. The
+tower law for discriminant exponents holds over any such $`F`; $`F` is assumed unramified over $`K`
+only from the weight factorization
+{forward}`one_div_natCard_residueField_pow_discriminantExponent_restrictScalars` on. An intermediate
+field $`E` of $`\operatorname{SeparableClosure}(K) / F` is then read over $`K` as
+{name}`IntermediateField.restrictScalars` of $`E` to $`K`, and over $`F` inside the separable
+closure of $`F` as its image under the inverse of $`\Phi`. -/
 
 section Transport
 
@@ -106,9 +113,9 @@ variable (F : Type*) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchi
   [IsScalarTower K F (SeparableClosure K)] (Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K)
   (E : IntermediateField F (SeparableClosure K))
 
-/-- Over a finite extension `F / K`, the residue degree of `E.restrictScalars K` over `K` is
-`f(F / K)` times that of the transported intermediate field over `F`, by multiplicativity of
-residue degrees in the tower `K ⊆ F ⊆ E`. -/
+/-- Over a finite extension $`F / K`, the residue degree of {lean}`E.restrictScalars K` over
+{lean}`K` is $`f(F / K)` times that of the transported intermediate field over {lean}`F`, by
+multiplicativity of residue degrees in the tower $`K \subseteq F \subseteq E`. -/
 private theorem inertiaDegree_restrictScalars
     (hE : Module.Finite F (E.map Φ.symm.toAlgHom)) :
     (E.restrictScalars K).inertiaDegree =
@@ -138,8 +145,9 @@ private theorem inertiaDegree_restrictScalars
   rw [TauCeti.inertiaDegree_eq_of_algEquiv K _ E e₁, TauCeti.inertiaDegree_tower K F E,
     TauCeti.inertiaDegree_eq_of_algEquiv F E _ e₂]
 
-/-- Over a finite extension `F / K`, the transported intermediate field lies in `σ_F(e)` exactly
-when `E.restrictScalars K` has degree `[F : K] * e` and residue degree `f(F / K)` over `K`. -/
+/-- Over a finite extension $`F / K`, the transported intermediate field lies in $`\sigma_F(e)`
+exactly when {lean}`E.restrictScalars K` has degree $`[F : K] \cdot e` and residue degree
+$`f(F / K)` over {lean}`K`. -/
 theorem map_mem_totallyRamifiedOfDegree_iff (e : ℕ) :
     E.map Φ.symm.toAlgHom ∈ totallyRamifiedOfDegree F e ↔
       Module.finrank K (E.restrictScalars K) = Module.finrank K F * e ∧
@@ -174,9 +182,9 @@ theorem map_mem_totallyRamifiedOfDegree_iff (e : ℕ) :
     exact ⟨Nat.eq_of_mul_eq_mul_left Module.finrank_pos he,
       Nat.eq_of_mul_eq_mul_left hf (hi.trans (mul_one _).symm)⟩
 
-/-- Over a finite extension `F / K`, the intermediate fields of `SeparableClosure K` containing `F`,
-of degree `[F : K] * e` and residue degree `f(F / K)` over `K`, correspond to `σ_F(e)`: read them
-over `F` and transport them along `Φ`. -/
+/-- Over a finite extension $`F / K`, the intermediate fields of {lean}`SeparableClosure K`
+containing {lean}`F`, of degree $`[F : K] \cdot e` and residue degree $`f(F / K)` over {lean}`K`,
+correspond to $`\sigma_F(e)`: read them over {lean}`F` and transport them along {lean}`Φ`. -/
 private def subtypeEquivTotallyRamifiedOfDegree (e : ℕ) :
     {L : IntermediateField K (SeparableClosure K) //
         (∀ x : F, algebraMap F (SeparableClosure K) x ∈ L) ∧
@@ -188,10 +196,10 @@ private def subtypeEquivTotallyRamifiedOfDegree (e : ℕ) :
       rw [OrderIso.coe_toEquiv, OrderIso.trans_apply, orderIsoMapComap_apply,
         map_mem_totallyRamifiedOfDegree_iff F Φ _ e, restrictScalars_restrictScalarsOrderIso_symm])
 
-/-- **The discriminant tower law over a finite base, read inside `SeparableClosure K`**: over a
-finite extension `F / K`, the discriminant exponent of `E.restrictScalars K` over `K` is
-`[E : F] · d(F / K) + f(F / K) · d(E / F)`, where `d(E / F)` is the discriminant exponent of the
-transported intermediate field of the separable closure of `F`. -/
+/-- *The discriminant tower law over a finite base, read inside {lean}`SeparableClosure K`*: over a
+finite extension $`F / K`, the discriminant exponent of {lean}`E.restrictScalars K` over {lean}`K`
+is $`[E : F] \cdot d(F / K) + f(F / K) \cdot d(E / F)`, where $`d(E / F)` is the discriminant
+exponent of the transported intermediate field of the separable closure of {lean}`F`. -/
 theorem discriminantExponent_restrictScalars :
     letI : Algebra.IsSeparable K F :=
       Algebra.isSeparable_tower_bot_of_isSeparable K F (SeparableClosure K)
@@ -245,9 +253,9 @@ theorem discriminantExponent_restrictScalars :
     ← TauCeti.discriminantExponent_eq_of_algEquiv F E _ e₂, ← e₂.toLinearEquiv.finrank_eq]
   exact TauCeti.discriminantExponent_tower K F E
 
-/-- The discriminant tower law over a finite base `F / K`, for the image `T.map Φ` in
-`SeparableClosure K` of an intermediate field `T` of the separable closure of `F`:
-`d(T / K) = [T : F] · d(F / K) + f(F / K) · d(T / F)`. -/
+/-- The discriminant tower law over a finite base $`F / K`, for the image {lean}`T.map Φ.toAlgHom`
+in {lean}`SeparableClosure K` of an intermediate field {lean}`T` of the separable closure of
+{lean}`F`: $`d(T / K) = [T : F] \cdot d(F / K) + f(F / K) \cdot d(T / F)`. -/
 theorem discriminantExponent_restrictScalars_map (T : IntermediateField F (SeparableClosure F)) :
     letI : Algebra.IsSeparable K F :=
       Algebra.isSeparable_tower_bot_of_isSeparable K F (SeparableClosure K)
@@ -259,8 +267,8 @@ theorem discriminantExponent_restrictScalars_map (T : IntermediateField F (Separ
   have h := discriminantExponent_restrictScalars F Φ (T.map Φ.toAlgHom)
   rwa [hT] at h
 
-/-- Over a finite extension `F / K`, an intermediate field `E` of `SeparableClosure K / F` has
-`[E : F] · d(F / K) ≤ d(E / K)`, by the tower law. -/
+/-- Over a finite extension $`F / K`, an intermediate field {lean}`E` of {lean}`SeparableClosure K`
+over {lean}`F` has $`[E : F] \cdot d(F / K) \le d(E / K)`, by the tower law. -/
 private theorem finrank_mul_discriminantExponent_le_restrictScalars :
     letI : Algebra.IsSeparable K F :=
       Algebra.isSeparable_tower_bot_of_isSeparable K F (SeparableClosure K)
@@ -273,10 +281,10 @@ private theorem finrank_mul_discriminantExponent_le_restrictScalars :
 
 variable [IsUnramified K F]
 
-/-- For `E` whose transport lies in `σ_F(e)`, the weight `q ^ (-d)` of `E.restrictScalars K`
-splits as `(q ^ f) ^ (-c) · q ^ (-f(e - 1))`, where `f = f(F / K)`, `q ^ f` is the residue
-cardinality of `F` and `c` is the wild exponent of the transport over `F`: indeed
-`d(E / K) = f · d(E / F)` and `d(E / F) = c + e - 1`. -/
+/-- For {lean}`E` whose transport lies in $`\sigma_F(e)`, the weight $`q^{-d}` of
+{lean}`E.restrictScalars K` splits as $`(q^f)^{-c} \cdot q^{-f(e - 1)}`, where $`f = f(F / K)`,
+$`q^f` is the residue cardinality of {lean}`F` and $`c` is the wild exponent of the transport over
+{lean}`F`: indeed $`d(E / K) = f \cdot d(E / F)` and $`d(E / F) = c + e - 1`. -/
 theorem one_div_natCard_residueField_pow_discriminantExponent_restrictScalars {e : ℕ}
     (hE : E.map Φ.symm.toAlgHom ∈ totallyRamifiedOfDegree F e) :
     1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ (E.restrictScalars K).discriminantExponent =
@@ -297,9 +305,10 @@ theorem one_div_natCard_residueField_pow_discriminantExponent_restrictScalars {e
   simp only [one_div, ← pow_mul, mul_add, pow_add]
   exact ENNReal.mul_inv (.inr (by simp)) (.inl (by simp))
 
-/-- **Serre's mass formula over an unramified base, read over `K`**: for `F` unramified over `K`
-with residue degree `f`, the subextensions of `SeparableClosure K` containing `F`, of degree
-`f * e` and residue degree `f` over `K`, satisfy `∑_L q ^ (-d(L)) = e · q ^ (-f(e - 1))`. -/
+/-- *Serre's mass formula over an unramified base, read over {lean}`K`*: for {lean}`F` unramified
+over {lean}`K` with residue degree $`f`, the subextensions of {lean}`SeparableClosure K` containing
+{lean}`F`, of degree $`f \cdot e` and residue degree $`f` over {lean}`K`, satisfy
+$`\sum_L q^{-d(L)} = e \cdot q^{-f(e - 1)}`. -/
 private theorem tsum_one_div_natCard_residueField_pow_discriminantExponent_eq (e : ℕ) :
     ∑' L : {L : IntermediateField K (SeparableClosure K) //
         (∀ x : F, algebraMap F (SeparableClosure K) x ∈ L) ∧
@@ -330,10 +339,11 @@ private theorem tsum_one_div_natCard_residueField_pow_discriminantExponent_eq (e
 
 end Transport
 
-/-- **Discriminant exponents in a tower grow at least with the degree**: for subextensions
-`L ≤ M` of `SeparableClosure K`, `[M : K] · d(L / K) ≤ [L : K] · d(M / K)`. For finite `M` this
-is `[M : L] · d(L / K) ≤ d(M / K)`, read off the tower law
-`d(M / K) = [M : L] · d(L / K) + f(L / K) · d(M / L)`; for infinite `M` both sides are zero. -/
+/-- *Discriminant exponents in a tower grow at least with the degree*: for subextensions $`L \le M`
+of {lean}`SeparableClosure K`, $`[M : K] \cdot d(L / K) \le [L : K] \cdot d(M / K)`. For finite
+{lean}`M` this is $`[M : L] \cdot d(L / K) \le d(M / K)`, read off the tower law
+$`d(M / K) = [M : L] \cdot d(L / K) + f(L / K) \cdot d(M / L)`; for infinite {lean}`M` both sides
+are zero. -/
 theorem _root_.IntermediateField.finrank_mul_discriminantExponent_le_of_le
     {L M : IntermediateField K (SeparableClosure K)} (h : L ≤ M) :
     Module.finrank K M * L.discriminantExponent ≤
@@ -353,8 +363,8 @@ theorem _root_.IntermediateField.finrank_mul_discriminantExponent_le_of_le
   rw [← finrank_bot_mul_relfinrank h, IntermediateField.discriminantExponent_eq L, mul_assoc]
   exact Nat.mul_le_mul_left _ hd
 
-/-- The subextensions of degree `f * e` and residue degree `f ≥ 1` are those of the same degree
-and residue degree that contain the unramified extension of degree `f`. -/
+/-- The subextensions of degree $`f \cdot e` and residue degree $`f \ge 1` are those of the same
+degree and residue degree that contain the unramified extension of degree {lean}`f`. -/
 private def subtypeEquivSubtypeUnramifiedExtension {f : ℕ} (hf : f ≠ 0) (e : ℕ) :
     {L : IntermediateField K (SeparableClosure K) //
         Module.finrank K L = f * e ∧ L.inertiaDegree = f} ≃
@@ -366,11 +376,11 @@ private def subtypeEquivSubtypeUnramifiedExtension {f : ℕ} (hf : f ≠ 0) (e :
     ⟨fun h ↦ ⟨fun x ↦ L.unramifiedExtension_le_of_inertiaDegree_eq hf h.2 x.property, h⟩,
       And.right⟩
 
-/-- **The subfield count by residue degree** ([Bhargava 2007, §2]): for `f ≥ 1`, the
-subextensions `L` of `SeparableClosure K` of degree `f * e` and residue degree `f` satisfy
-`∑_L q ^ (-d(L)) = e · q ^ (-f(e - 1))`, where `q` is the residue cardinality of `K` and `d(L)` the
-discriminant exponent of `L / K`. The sum is in `ℝ≥0∞`, so the equation also asserts that it is
-finite. For `e = 0` both sides vanish. -/
+/-- *The subfield count by residue degree* (\[Bhargava 2007, §2\]): for $`f \ge 1`, the
+subextensions $`L` of {lean}`SeparableClosure K` of degree $`f \cdot e` and residue degree {lean}`f`
+satisfy $`\sum_L q^{-d(L)} = e \cdot q^{-f(e - 1)}`, where $`q` is the residue cardinality of
+{lean}`K` and $`d(L)` the discriminant exponent of $`L / K`. The sum is in $`\mathbb{R}\ge0\infty`,
+so the equation also asserts that it is finite. For $`e = 0` both sides vanish. -/
 theorem tsum_inertiaDegree_eq {f : ℕ} (hf : f ≠ 0) (e : ℕ) :
     ∑' L : {L : IntermediateField K (SeparableClosure K) //
         Module.finrank K L = f * e ∧ L.inertiaDegree = f},
@@ -390,13 +400,13 @@ theorem tsum_inertiaDegree_eq {f : ℕ} (hf : f ≠ 0) (e : ℕ) :
   exact (subtypeEquivSubtypeUnramifiedExtension hf e).tsum_eq
     (fun L ↦ 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ L.val.discriminantExponent)
 
-/-! ### Counting subextensions by their unramified part -/
+/-! # Counting subextensions by their unramified part -/
 
-/-- **Subextensions of given degree and residue degree, counted over the unramified part.** For an
-unramified extension `F / K` of degree `f`, the subextensions of `SeparableClosure K` of degree
-`f * e` and residue degree `f` over `K` are as many as the members of `σ_F(e)`, the totally
-ramified subextensions of degree `e` of the separable closure of `F`. The count is in `ℕ∞`, so it
-also covers the infinite case. -/
+/-- *Subextensions of given degree and residue degree, counted over the unramified part.* For an
+unramified extension $`F / K` of degree $`f`, the subextensions of {lean}`SeparableClosure K` of
+degree $`f \cdot e` and residue degree $`f` over {lean}`K` are as many as the members of
+$`\sigma_F(e)`, the totally ramified subextensions of degree {lean}`e` of the separable closure of
+{lean}`F`. The count is in {lean}`ℕ∞`, so it also covers the infinite case. -/
 theorem encard_setOf_finrank_eq_mul_and_inertiaDegree_eq (F : Type*) [Field F] [ValuativeRel F]
     [TopologicalSpace F] [IsNonarchimedeanLocalField F] [Algebra K F] [ValuativeExtension K F]
     [IsUnramified K F] (e : ℕ) :
@@ -423,11 +433,11 @@ theorem encard_setOf_finrank_eq_mul_and_inertiaDegree_eq (F : Type*) [Field F] [
   rintro h ⟨_, x, rfl⟩
   exact h x
 
-/-- **Subextensions of given degree and residue degree, counted over `K_f`.** For `f ≥ 1`, the
-subextensions of `SeparableClosure K` of degree `f * e` and residue degree `f` over `K` are as many
-as the members of `σ_{K_f}(e)`, where `K_f` is the unramified extension of `K` of degree `f` inside
-`SeparableClosure K`, with its canonical local-field structure. The count is in `ℕ∞`, so it also
-covers the infinite case. -/
+/-- *Subextensions of given degree and residue degree, counted over $`K_f`.* For $`f \ge 1`, the
+subextensions of {lean}`SeparableClosure K` of degree $`f \cdot e` and residue degree {lean}`f` over
+{lean}`K` are as many as the members of $`\sigma_{K_f}(e)`, where $`K_f` is the unramified extension
+of {lean}`K` of degree {lean}`f` inside {lean}`SeparableClosure K`, with its canonical local-field
+structure. The count is in {lean}`ℕ∞`, so it also covers the infinite case. -/
 theorem encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension {f : ℕ} (hf : f ≠ 0)
     (e : ℕ) :
     {L : IntermediateField K (SeparableClosure K) |
@@ -448,10 +458,11 @@ theorem encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension {f 
   have h := encard_setOf_finrank_eq_mul_and_inertiaDegree_eq (K := K) U e
   rwa [finrank_unramifiedExtension hf] at h
 
-/-- **Finitely many subextensions of a given degree and residue degree**: for `f ≥ 1` and `e`
-nonzero in `K`, `SeparableClosure K` has only finitely many subextensions of degree `f * e` and
-residue degree `f`. They are the totally ramified extensions of degree `e` of the unramified
-extension `K_f` of degree `f`, and `σ_{K_f}(e)` is finite because `e` is nonzero in `K_f`. -/
+/-- *Finitely many subextensions of a given degree and residue degree*: for $`f \ge 1` and {lean}`e`
+nonzero in {lean}`K`, {lean}`SeparableClosure K` has only finitely many subextensions of degree
+$`f \cdot e` and residue degree {lean}`f`. They are the totally ramified extensions of degree
+{lean}`e` of the unramified extension $`K_f` of degree {lean}`f`, and $`\sigma_{K_f}(e)` is finite
+because {lean}`e` is nonzero in $`K_f`. -/
 theorem finite_setOf_finrank_eq_and_inertiaDegree_eq {f e : ℕ} (hf : f ≠ 0) (he : (e : K) ≠ 0) :
     {L : IntermediateField K (SeparableClosure K) |
       Module.finrank K L = f * e ∧ L.inertiaDegree = f}.Finite := by
@@ -468,9 +479,10 @@ theorem finite_setOf_finrank_eq_and_inertiaDegree_eq {f e : ℕ} (hf : f ≠ 0) 
     encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension (K := K) hf e ▸
       hfin.encard_lt_top.ne
 
-/-- **Subextensions of given degree, sorted by residue degree.** For `n ≥ 1`, the number of
-subextensions of `SeparableClosure K` of degree `n` is the sum, over the divisors `f` of `n`, of the
-number of those of residue degree `f`. The count is in `ℕ∞`, so it also covers the infinite case. -/
+/-- *Subextensions of given degree, sorted by residue degree.* For $`n \ge 1`, the number of
+subextensions of {lean}`SeparableClosure K` of degree {lean}`n` is the sum, over the divisors $`f`
+of {lean}`n`, of the number of those of residue degree $`f`. The count is in {lean}`ℕ∞`, so it also
+covers the infinite case. -/
 theorem encard_setOf_finrank_eq_sum_divisors {n : ℕ} (hn : n ≠ 0) :
     {L : IntermediateField K (SeparableClosure K) | Module.finrank K L = n}.encard =
       ∑ f ∈ n.divisors, {L : IntermediateField K (SeparableClosure K) |
@@ -488,14 +500,16 @@ theorem encard_setOf_finrank_eq_sum_divisors {n : ℕ} (hn : n ≠ 0) :
   exact fun f _ g _ hfg ↦ Set.disjoint_left.2 fun L (hf : _ ∧ _) (hg : _ ∧ _) ↦
     hfg (hf.2.symm.trans hg.2)
 
-/-- **Krasner's total count of extensions of degree `n`.** For `n ≥ 1`, the number of
-subextensions of `SeparableClosure K` of degree `n` over `K` is `∑_{f e = n} #σ_{K_f}(e)`, where
-`K_f` is the unramified extension of `K` of degree `f` inside `SeparableClosure K`, with its
-canonical local-field structure, and `σ_{K_f}(e)` is the set of totally ramified subextensions of
-degree `e` of the separable closure of `K_f`. Each extension `L` is counted once, through its
-unramified part `K_{f(L/K)}`, over which it is totally ramified. The count is in `ℕ∞`; it is
-infinite exactly when `K` has equal characteristic `p` and `p ∣ n`
-(`TauCeti.infinite_setOf_finrank_eq_iff`). -/
+/-- *Krasner's total count of extensions of degree {lean}`n`.* For $`n \ge 1`, the number of
+subextensions of {lean}`SeparableClosure K` of degree {lean}`n` over {lean}`K` is
+$`\sum_{f e = n} \#\sigma_{K_f}(e)`, where $`K_f` is the unramified extension of {lean}`K` of degree
+$`f` inside {lean}`SeparableClosure K`, with its canonical local-field structure, and
+$`\sigma_{K_f}(e)` is the set of totally ramified subextensions of degree $`e` of the separable
+closure of $`K_f`. Each extension $`L` is counted once, through its unramified part $`K_{f(L/K)}`,
+over which it is totally ramified. The count is in {lean}`ℕ∞`; it is infinite exactly when {lean}`K`
+has equal characteristic $`p` and $`p \mid n`
+({name (scope := "TauCeti.NumberTheory.LocalField.EtaleMassFormula.Finite")}`TauCeti.infinite_setOf_finrank_eq_iff`).
+-/
 theorem encard_setOf_finrank_eq_sum_encard_totallyRamifiedOfDegree {n : ℕ} (hn : n ≠ 0) :
     {L : IntermediateField K (SeparableClosure K) | Module.finrank K L = n}.encard =
       ∑ f ∈ n.divisors,

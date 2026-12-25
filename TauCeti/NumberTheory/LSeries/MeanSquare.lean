@@ -9,16 +9,18 @@ public import Mathlib.NumberTheory.LSeries.Convergence
 public import TauCeti.Analysis.Asymptotics.Sum.Norm
 import Mathlib.NumberTheory.LSeries.SumCoeff
 
+set_option doc.verso true
+
 /-!
 # Absolute convergence from mean-square coefficient bounds
 
-If the partial sums of `‖aₙ‖²` are `O(n^r)`, with `r ≥ -1`, then the Dirichlet series of
-`aₙ` converges absolutely on `Re s > (r+1)/2`. Cauchy–Schwarz bounds the partial sums of
-`‖aₙ‖`, and Mathlib's `LSeriesSummable_of_sum_norm_bigO` applies Abel summation to them.
-No bound on individual coefficients or multiplicativity hypothesis is needed.
+If the partial sums of $`\|a_n\|^2` are $`O(n^r)`, with $`r \ge -1`, then the Dirichlet series of
+$`a_n` converges absolutely on $`\operatorname{Re} s > (r+1)/2`. Cauchy–Schwarz bounds the partial
+sums of $`\|a_n\|`, and Mathlib's {name}`LSeriesSummable_of_sum_norm_bigO` applies Abel summation to
+them. No bound on individual coefficients or multiplicativity hypothesis is needed.
 
 For cusp-form coefficients the mean-square exponent is the weight, so the resulting abscissa
-bound is `(k+1)/2`. In particular it gives abscissa at most one in weight one.
+bound is $`(k+1)/2`. In particular it gives abscissa at most one in weight one.
 -/
 
 public section
@@ -27,8 +29,8 @@ open Asymptotics Filter Finset
 
 namespace TauCeti
 
-/-- Mean-square growth `O(n^r)` implies absolute convergence of the coefficient Dirichlet
-series on `Re s > (r+1)/2`. -/
+/-- Mean-square growth $`O(n^r)` implies absolute convergence of the coefficient Dirichlet
+series on $`\operatorname{Re} s > (r+1)/2`. -/
 theorem LSeriesSummable_of_sum_norm_sq_bigO {f : ℕ → ℂ} {r : ℝ} {s : ℂ}
     (h : (fun n ↦ ∑ j ∈ Icc 1 n, ‖f j‖ ^ 2) =O[atTop] fun n ↦ (n : ℝ) ^ r)
     (hr : -1 ≤ r) (hs : (r + 1) / 2 < s.re) : LSeriesSummable f s :=
@@ -36,8 +38,8 @@ theorem LSeriesSummable_of_sum_norm_sq_bigO {f : ℕ → ℂ} {r : ℝ} {s : ℂ
 
 namespace LSeries
 
-/-- A mean-square coefficient bound with exponent `r ≥ -1` bounds the abscissa of absolute
-convergence by `(r+1)/2`. -/
+/-- A mean-square coefficient bound with exponent $`r \ge -1` bounds the abscissa of absolute
+convergence by $`(r+1)/2`. -/
 theorem abscissaOfAbsConv_le_of_sum_norm_sq_bigO {f : ℕ → ℂ} {r : ℝ}
     (h : (fun n ↦ ∑ j ∈ Icc 1 n, ‖f j‖ ^ 2) =O[atTop] fun n ↦ (n : ℝ) ^ r)
     (hr : -1 ≤ r) : _root_.LSeries.abscissaOfAbsConv f ≤ (((r + 1) / 2 : ℝ) : EReal) := by

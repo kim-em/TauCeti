@@ -20,68 +20,75 @@ import TauCeti.NumberTheory.Padics.PadicVal.Nat
 import TauCeti.RingTheory.Valuation.PowSubPow
 import TauCeti.Topology.Algebra.ValuativeRel.HasSum
 import TauCeti.Topology.Algebra.ValuativeRel.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithm on the principal units of a finite extension of `ℚ_[p]`
+# The logarithm on the principal units of a finite extension of $`\mathbb{Q}_p`
 
-Let `K` be a finite extension of `ℚ_[p]`, with absolute ramification index `e`. This file studies
-Mathlib's logarithm `NormedSpace.log x = ∑ n, (-1) ^ (n + 1) / n * (x - 1) ^ n` on `K`.
+Let $`K` be a finite extension of $`\mathbb{Q}_p`, with absolute ramification index $`e`. This file
+studies Mathlib's logarithm {name}`NormedSpace.log`,
+$`\log(x) = \sum_{n} \frac{(-1)^{n+1}}{n} (x - 1)^n` on $`K`.
 
-In this overview `v_K` denotes the normalized *additive* valuation of `K`, with `v_K(π) = 1` for
-a uniformizer `π`, so greater `v_K` means deeper. The normalized valuation of `n` in `K` is
-`v_K(n) = e * padicValNat p n`, which grows only logarithmically in `n`. Hence the series
-converges on the whole disc `v_K(x - 1) ≥ 1`, that is on `U(K,1)`: this is
-`TauCeti.hasSum_log_of_mem_unitFiltration_one`. The same estimate bounds the difference of two
-logarithm series uniformly, so the logarithm is continuous on `U(K,1)`.
+In this overview $`v_K` denotes the normalized _additive_ valuation of $`K`, with $`v_K(\pi) = 1`
+for a uniformizer $`\pi`, so greater $`v_K` means deeper. The normalized valuation of $`n` in $`K`
+is $`v_K(n) = e \cdot \operatorname{padicValNat}(p, n)`, which grows only logarithmically in $`n`.
+Hence the series converges on the whole disc $`v_K(x - 1) \ge 1`, that is on $`U(K,1)`: this is
+{forward}`TauCeti.hasSum_log_of_mem_unitFiltration_one`. The same estimate bounds the difference of
+two logarithm series uniformly, so the logarithm is continuous on $`U(K,1)`.
 
-The product law `log (u * w) = log u + log w` also holds on the whole of `U(K,1)`. It is read off
-from the product law on the open unit disc of a complete ultrametric normed field
-(`NormedSpace.log_mul_of_norm_sub_one_lt_one`), applied to the `p`-adic norm of `K`
-(`TauCeti.padicNormedField`), whose topology is definitionally that of `K`, so that the logarithm
-is the same for the norm as for the valuation.
+The product law $`\log (u \cdot w) = \log u + \log w` also holds on the whole of $`U(K,1)`. It is
+read off from the product law on the open unit disc of a complete ultrametric normed field
+({name}`NormedSpace.log_mul_of_norm_sub_one_lt_one`), applied to the $`p`-adic norm of $`K`
+({name}`TauCeti.padicNormedField`), whose topology is definitionally that of $`K`, so that the
+logarithm is the same for the norm as for the valuation.
 
-At a depth `i` with `(p - 1) * i > e`, the terms of degree `n ≥ 2` are strictly deeper than the
-linear term, uniformly in the argument: for `x, y ∈ 𝓂[K] ^ i` one has
-`e * v_p(n) < i * (n - 1)`, and hence
-`v_K((x ^ n - y ^ n) / n) > v_K(x - y)`. Summing, the logarithm is an isometry on `U(K,i)`:
+At a depth $`i` with $`(p - 1) \cdot i > e`, the terms of degree $`n \ge 2` are strictly deeper than
+the linear term, uniformly in the argument: for $`x, y \in \mathcal{m}[K]^i` one has
+$`e \cdot v_p(n) < i \cdot (n - 1)`, and hence $`v_K((x^n - y^n) / n) > v_K(x - y)`. Summing, the
+logarithm is an isometry on $`U(K,i)`:
 
-`v_K(log u - log w) = v_K(u - w)` for `u, w ∈ U(K,i)`.
+$`v_K(\log u - \log w) = v_K(u - w)` for $`u, w \in U(K,i)`.
 
-In particular it is injective on `U(K,i)`, and `v_K(log u) = v_K(u - 1)`, so it maps
-`U(K,i)` into `𝓂[K] ^ i`. These are the analytic inputs for the isomorphism
-`U(K,i) ≃ 𝓂[K] ^ i` given by the logarithm, with the exponential as its inverse.
+In particular it is injective on $`U(K,i)`, and $`v_K(\log u) = v_K(u - 1)`, so it maps
+$`U(K,i)` into $`\mathcal{m}[K]^i`. These are the analytic inputs for the isomorphism
+$`U(K,i) \simeq \mathcal{m}[K]^i` given by the logarithm, with the exponential as its inverse.
 
 ## Main results
 
-* `TauCeti.hasSum_log_of_mem_unitFiltration_one`: the logarithm series converges to
-  `NormedSpace.log u` for every `u ∈ U(K,1)`.
-* `TauCeti.continuous_log_unitFiltration`: the logarithm is continuous on `U(K,i)` for `i ≥ 1`.
-* `TauCeti.log_mul_of_mem_unitFiltration_one`: `log (u * w) = log u + log w` on `U(K,1)`, with
-  `TauCeti.log_pow_of_mem_unitFiltration_one` and `TauCeti.log_inv_of_mem_unitFiltration_one`.
-* `TauCeti.valuation_log_sub_log_sub_sub_lt`: on `U(K,i)` with `(p - 1) * i > e`, the difference
-  `log u - log w` agrees with `u - w` up to strictly deeper terms.
-* `TauCeti.valuation_log_sub_log`: the logarithm is an isometry on `U(K,i)`.
-* `TauCeti.valuation_log`: `v(log u) = v(u - 1)` on `U(K,i)`, and
-  `TauCeti.exists_mem_maximalIdeal_pow_eq_log`: `log u` lies in `𝓂[K] ^ i`.
-* `TauCeti.log_unitFiltration_injective`: the logarithm is injective on `U(K,i)`.
-* `AlgEquiv.map_log`: the logarithm commutes with every automorphism of an extension of
+* {forward}`TauCeti.hasSum_log_of_mem_unitFiltration_one`: the logarithm series converges to
+  {name}`NormedSpace.log` of $`u` for every $`u \in U(K,1)`.
+* {forward}`TauCeti.continuous_log_unitFiltration`: the logarithm is continuous on $`U(K,i)` for
+  $`i \ge 1`.
+* {forward}`TauCeti.log_mul_of_mem_unitFiltration_one`: $`\log (u \cdot w) = \log u + \log w` on
+  $`U(K,1)`, with {forward}`TauCeti.log_pow_of_mem_unitFiltration_one` and
+  {forward}`TauCeti.log_inv_of_mem_unitFiltration_one`.
+* {forward}`TauCeti.valuation_log_sub_log_sub_sub_lt`: on $`U(K,i)` with $`(p - 1) \cdot i > e`, the
+  difference $`\log u - \log w` agrees with $`u - w` up to strictly deeper terms.
+* {forward}`TauCeti.valuation_log_sub_log`: the logarithm is an isometry on $`U(K,i)`.
+* {forward}`TauCeti.valuation_log`: $`v(\log u) = v(u - 1)` on $`U(K,i)`, and
+  {forward}`TauCeti.exists_mem_maximalIdeal_pow_eq_log`: $`\log u` lies in $`\mathcal{m}[K]^i`.
+* {forward}`TauCeti.log_unitFiltration_injective`: the logarithm is injective on $`U(K,i)`.
+* {forward}`AlgEquiv.map_log`: the logarithm commutes with every automorphism of an extension of
   nonarchimedean local fields.
-* `AlgHom.map_log_of_mem_unitFiltration_one`: a `ℚ_[p]`-algebra map between finite extensions of
-  `ℚ_[p]` commutes with the logarithm of a principal unit.
+* {forward}`AlgHom.map_log_of_mem_unitFiltration_one`: a $`\mathbb{Q}_p`-algebra map between finite
+  extensions of $`\mathbb{Q}_p` commutes with the logarithm of a principal unit.
 
 ## Implementation notes
 
-The valuation in the statements is Mathlib's multiplicative `ValuativeRel.valuation K`, for which
-greater depth means a smaller value; an inequality `v_K(a) > v_K(b)` above is stated as
-`valuation K a < valuation K b`. The depth hypothesis is the integer inequality
-`absoluteRamificationIndex K p < (p - 1) * i`, so that no division of natural numbers occurs.
+The valuation in the statements is Mathlib's multiplicative {name}`ValuativeRel.valuation` of $`K`,
+for which greater depth means a smaller value; an inequality $`v_K(a) > v_K(b)` above is stated as
+$`\operatorname{valuation}(K, a) < \operatorname{valuation}(K, b)`. The depth hypothesis is the
+integer inequality $`\operatorname{absoluteRamificationIndex}(K, p) < (p - 1) \cdot i`, so that no
+division of natural numbers occurs.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
-* Mathlib's `NormedSpace.log` (Kevin Buzzard), whose TODO list asks for ultrametric convergence
-  and for `‖log x‖ = ‖x - 1‖`; here these are proved for finite extensions of `ℚ_[p]`, the
-  latter on the deep units `U(K,i)` with `(p - 1) * i > e`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
+* Mathlib's {name}`NormedSpace.log` (Kevin Buzzard), whose TODO list asks for ultrametric
+  convergence and for $`\|\log x\| = \|x - 1\|`; here these are proved for finite extensions of
+  $`\mathbb{Q}_p`, the latter on the deep units $`U(K,i)` with $`(p - 1) \cdot i > e`.
 -/
 
 public section
@@ -94,8 +101,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The valuation of a logarithm-series term: dividing by `n` multiplies the valuation by
-`v(π) ^ (-e * padicValNat p n)`. -/
+/-- The valuation of a logarithm-series term: dividing by {lean}`n` multiplies the valuation by
+$`v(\pi)^{-e \cdot \operatorname{padicValNat}(p, n)}`. -/
 private theorem valuation_logSeries_coeff_mul (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
     {π : 𝒪[K]} (hπ : Irreducible π) {n : ℕ} (hn : n ≠ 0) (z : K) :
     valuation K ((-1) ^ (n + 1) / n * z) *
@@ -112,8 +119,8 @@ private theorem valuation_logSeries_coeff_mul (p : ℕ) [Fact p.Prime] [FinitePa
     ← valuation_natCast_eq_pow hπ, ← map_mul, hcancel]
   simp
 
-/-- On a finite extension of `ℚ_[p]`, the logarithm series converges to `NormedSpace.log u` for
-every principal unit `u ∈ U(K,1)`. -/
+/-- On a finite extension of $`\mathbb{Q}_p`, the logarithm series converges to
+{name}`NormedSpace.log` of $`u` for every principal unit $`u \in U(K,1)`. -/
 theorem hasSum_log_of_mem_unitFiltration_one (p : ℕ) [Fact p.Prime]
     [FinitePadicExtension K p] {u : Kˣ} (hu : u ∈ unitFiltration K 1) :
     HasSum (fun n : ℕ => (-1) ^ (n + 1) / n * ((u : K) - 1) ^ n) (log (u : K)) := by
@@ -139,7 +146,7 @@ theorem hasSum_log_of_mem_unitFiltration_one (p : ℕ) [Fact p.Prime]
   rw [log_eq_tsum K]
   simpa only [smul_eq_mul] using hsum.hasSum
 
-/-- The difference of two logarithm series on `U(K,1)`, summed termwise. -/
+/-- The difference of two logarithm series on $`U(K,1)`, summed termwise. -/
 private theorem hasSum_log_sub_log (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] {u w : Kˣ}
     (hu : u ∈ unitFiltration K 1) (hw : w ∈ unitFiltration K 1) :
     HasSum (fun n : ℕ => (-1) ^ (n + 1) / n * (((u : K) - 1) ^ n - ((w : K) - 1) ^ n))
@@ -147,8 +154,9 @@ private theorem hasSum_log_sub_log (p : ℕ) [Fact p.Prime] [FinitePadicExtensio
   simpa only [mul_sub] using
     (hasSum_log_of_mem_unitFiltration_one p hu).sub (hasSum_log_of_mem_unitFiltration_one p hw)
 
-/-- On `𝓂[K]`, a term of degree `n ≥ 1` of the difference of two logarithm series is bounded by
-`v(a - b)` up to a factor `v(π) ^ (-(C + 1))` independent of `n`, where `e * v_p(n) ≤ n + C`. -/
+/-- On $`\mathcal{m}[K]`, a term of degree $`n \ge 1` of the difference of two logarithm series is
+bounded by $`v(a - b)` up to a factor $`v(\pi)^{-(C + 1)}` independent of {lean}`n`, where
+$`e \cdot v_p(n) \le n + C`. -/
 private theorem valuation_logSeries_coeff_mul_pow_sub_pow_mul_le (p : ℕ) [Fact p.Prime]
     [FinitePadicExtension K p] {π : 𝒪[K]} (hπ : Irreducible π) {C : ℕ}
     (hC : ∀ n, absoluteRamificationIndex K p * padicValNat p n ≤ n + C) {a b : K}
@@ -177,8 +185,8 @@ private theorem valuation_logSeries_coeff_mul_pow_sub_pow_mul_le (p : ℕ) [Fact
         exact (valuation K).map_pow_sub_pow_le ha hb n
     _ = valuation K (a - b) * valuation K (π : K) ^ (n - 1) := by rw [one_mul]
 
-/-- On a finite extension of `ℚ_[p]`, the logarithm is continuous on `U(K,i)` for every
-`i ≥ 1`. -/
+/-- On a finite extension of $`\mathbb{Q}_p`, the logarithm is continuous on $`U(K,i)` for every
+$`i \ge 1`. -/
 theorem continuous_log_unitFiltration (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] {i : ℕ}
     (hi : 1 ≤ i) : Continuous fun u : unitFiltration K i => log ((u : Kˣ) : K) := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[K]
@@ -210,8 +218,8 @@ section ProductLaw
 variable (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 include p
 
-/-- **The logarithm is a homomorphism on principal units.** On a finite extension `K` of
-`ℚ_[p]`, `log (u * w) = log u + log w` for all `u, w ∈ U(K,1)`. -/
+/-- *The logarithm is a homomorphism on principal units.* On a finite extension {lean}`K` of
+$`\mathbb{Q}_p`, $`\log (u \cdot w) = \log u + \log w` for all $`u, w \in U(K,1)`. -/
 theorem log_mul_of_mem_unitFiltration_one {u w : Kˣ} (hu : u ∈ unitFiltration K 1)
     (hw : w ∈ unitFiltration K 1) :
     log ((u : K) * w) = log (u : K) + log (w : K) := by
@@ -225,7 +233,8 @@ theorem log_mul_of_mem_unitFiltration_one {u w : Kˣ} (hu : u ∈ unitFiltration
     ((mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one p _).mp hu)
     ((mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one p _).mp hw)
 
-/-- On a finite extension `K` of `ℚ_[p]`, `log (u ^ n) = n * log u` for every `u ∈ U(K,1)`. -/
+/-- On a finite extension {lean}`K` of $`\mathbb{Q}_p`, $`\log (u^n) = n \cdot \log u` for every
+$`u \in U(K,1)`. -/
 theorem log_pow_of_mem_unitFiltration_one {u : Kˣ} (hu : u ∈ unitFiltration K 1) (n : ℕ) :
     log ((u : K) ^ n) = n * log (u : K) := by
   let _ := padicNormedField K p
@@ -236,7 +245,8 @@ theorem log_pow_of_mem_unitFiltration_one {u : Kˣ} (hu : u ∈ unitFiltration K
   exact log_pow_of_norm_sub_one_lt_one
     ((mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one p _).mp hu) n
 
-/-- On a finite extension `K` of `ℚ_[p]`, `log u⁻¹ = -log u` for every `u ∈ U(K,1)`. -/
+/-- On a finite extension {lean}`K` of $`\mathbb{Q}_p`, $`\log u^{-1} = -\log u` for every
+$`u \in U(K,1)`. -/
 theorem log_inv_of_mem_unitFiltration_one {u : Kˣ} (hu : u ∈ unitFiltration K 1) :
     log ((u⁻¹ : Kˣ) : K) = -log (u : K) := by
   have h := log_mul_of_mem_unitFiltration_one p hu (inv_mem hu)
@@ -247,8 +257,9 @@ end ProductLaw
 
 variable {p : ℕ} [Fact p.Prime] [FinitePadicExtension K p]
 
-/-- At a depth with `(p - 1) * i > e`, a term of degree `n ≥ 2` of the difference of two
-logarithm series on `𝓂[K] ^ i` is smaller than the linear term by at least a factor `v(π)`. -/
+/-- At a depth with $`(p - 1) \cdot i > e`, a term of degree $`n \ge 2` of the difference of two
+logarithm series on $`\mathcal{m}[K]^i` is smaller than the linear term by at least a factor
+$`v(\pi)`. -/
 private theorem valuation_logSeries_coeff_mul_pow_sub_pow_le {π : 𝒪[K]} (hπ : Irreducible π)
     {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i) {a b : K}
     (ha : valuation K a ≤ valuation K (π : K) ^ i) (hb : valuation K b ≤ valuation K (π : K) ^ i)
@@ -270,8 +281,8 @@ private theorem valuation_logSeries_coeff_mul_pow_sub_pow_le {π : 𝒪[K]} (hπ
           (mul_padicValNat_lt_mul_sub_one hi hn)) _
     _ = _ := by rw [pow_succ, mul_right_comm, mul_assoc]
 
-/-- On `U(K,i)` with `(p - 1) * i > e`, the logarithm agrees with the identity up to strictly
-deeper terms: `v(log u - log w - (u - w)) < v(u - w)` for `u ≠ w`, where `v` is the
+/-- On $`U(K,i)` with $`(p - 1) \cdot i > e`, the logarithm agrees with the identity up to strictly
+deeper terms: $`v(\log u - \log w - (u - w)) < v(u - w)` for $`u \ne w`, where $`v` is the
 multiplicative valuation. -/
 theorem valuation_log_sub_log_sub_sub_lt {i : ℕ}
     (hi : absoluteRamificationIndex K p < (p - 1) * i) {u w : Kˣ}
@@ -309,7 +320,7 @@ theorem valuation_log_sub_log_sub_sub_lt {i : ℕ}
   have hsum := valuation_lt_of_hasSum (hf.update 1 0) (Units.mk0 _ huw0) hlt
   rwa [hf1, zero_sub, neg_add_eq_sub] at hsum
 
-/-- The logarithm is an isometry on `U(K,i)` when `(p - 1) * i > e`. -/
+/-- The logarithm is an isometry on $`U(K,i)` when $`(p - 1) \cdot i > e`. -/
 theorem valuation_log_sub_log {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i)
     {u w : Kˣ} (hu : u ∈ unitFiltration K i) (hw : w ∈ unitFiltration K i) :
     valuation K (log (u : K) - log (w : K)) = valuation K ((u : K) - w) := by
@@ -318,14 +329,16 @@ theorem valuation_log_sub_log {i : ℕ} (hi : absoluteRamificationIndex K p < (p
   rw [← sub_add_cancel (log (u : K) - log (w : K)) ((u : K) - w)]
   exact Valuation.map_add_eq_of_lt_right _ (valuation_log_sub_log_sub_sub_lt hi hu hw huw)
 
-/-- On `U(K,i)` with `(p - 1) * i > e`, the logarithm preserves the valuation of `u - 1`; in
-particular it maps `U(K,i)` into `𝓂[K] ^ i` (see `exists_mem_maximalIdeal_pow_eq_log`). -/
+/-- On $`U(K,i)` with $`(p - 1) \cdot i > e`, the logarithm preserves the valuation of $`u - 1`; in
+particular it maps $`U(K,i)` into $`\mathcal{m}[K]^i` (see
+{forward}`exists_mem_maximalIdeal_pow_eq_log`). -/
 theorem valuation_log {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i) {u : Kˣ}
     (hu : u ∈ unitFiltration K i) :
     valuation K (log (u : K)) = valuation K ((u : K) - 1) := by
   simpa using valuation_log_sub_log hi hu (one_mem _)
 
-/-- On `U(K,i)` with `(p - 1) * i > e`, the logarithm of `u` is an element of `𝓂[K] ^ i`. -/
+/-- On $`U(K,i)` with $`(p - 1) \cdot i > e`, the logarithm of {lean}`u` is an element of
+$`\mathcal{m}[K]^i`. -/
 theorem exists_mem_maximalIdeal_pow_eq_log {i : ℕ}
     (hi : absoluteRamificationIndex K p < (p - 1) * i) {u : Kˣ} (hu : u ∈ unitFiltration K i) :
     ∃ z ∈ 𝓂[K] ^ i, (z : K) = log (u : K) := by
@@ -338,7 +351,7 @@ theorem exists_mem_maximalIdeal_pow_eq_log {i : ℕ}
   refine ⟨⟨_, hint⟩, ?_, rfl⟩
   exact (Set.ext_iff.mp (hπ.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow (valuation K) i) _).mpr hv
 
-/-- The logarithm is injective on `U(K,i)` when `(p - 1) * i > e`. -/
+/-- The logarithm is injective on $`U(K,i)` when $`(p - 1) \cdot i > e`. -/
 theorem log_unitFiltration_injective {i : ℕ}
     (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     Function.Injective fun u : unitFiltration K i => log ((u : Kˣ) : K) := by
@@ -356,9 +369,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- **The logarithm is Galois-equivariant.** Every `K`-automorphism of an extension `L/K` of
+/-- *The logarithm is Galois-equivariant.* Every {lean}`K`-automorphism of an extension $`L/K` of
 nonarchimedean local fields (necessarily finite) commutes with the logarithm:
-`σ (log u) = log (σ u)`. This is `RingEquiv.map_log_of_continuous` for the homeomorphism `σ`. -/
+{lean}`σ (log u) = log (σ u)`. This is {name}`RingEquiv.map_log_of_continuous` for the homeomorphism
+{lean}`σ`. -/
 @[simp]
 theorem map_log (σ : L ≃ₐ[K] L) (u : L) :
     σ (NormedSpace.log u) = NormedSpace.log (σ u) := by
@@ -378,8 +392,8 @@ variable {p : ℕ} [Fact p.Prime]
   {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
   [FinitePadicExtension E p]
 
-/-- A `ℚ_p`-algebra map between finite extensions of `ℚ_p` commutes with the logarithm of a
-principal unit. -/
+/-- A $`\mathbb{Q}_p`-algebra map between finite extensions of $`\mathbb{Q}_p` commutes with the
+logarithm of a principal unit. -/
 theorem map_log_of_mem_unitFiltration_one (σ : K →ₐ[ℚ_[p]] E) {u : Kˣ}
     (hu : u ∈ unitFiltration K 1) : σ (log (u : K)) = log (σ u) := by
   have := FinitePadicExtension.charZero K p

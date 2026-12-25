@@ -8,16 +8,20 @@ module
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Higher prime powers in Gaussian-weighted logarithmic windows
 
 In a logarithmic window with no primes of a given residue class, only higher prime powers
 contribute to its von Mangoldt sum. Normalizing by a Gaussian factor still leaves a bound
-uniform in the residue class and modulus, obtained from absolute convergence at `3/4`.
-This is the middle-window estimate in `New.exists_prime_modEq_one_log_mem` in
-[`Lib/Analytic/Primes.lean`][short-proof]. The lower and upper tails are not included here.
+uniform in the residue class and modulus, obtained from absolute convergence at $`3/4`.
+This is the middle-window estimate in
+[New.exists\_prime\_modEq\_one\_log\_mem][short-proof-389] in the source file
+[Lib/Analytic/Primes.lean][short-proof]. The lower and upper tails are not included here.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
+[short-proof-389]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L389
 -/
 
 public section
@@ -58,9 +62,9 @@ private theorem re_gaussian_window_le {X U L : ℝ} {z : ℂ}
   rw [sub_re, add_re, htwo, hfirst]
   nlinarith only [hlin, hquad, hL.1]
 
-/-- A finite sum of progression terms in a prime-free logarithmic window of width `X²`.
-After Gaussian normalization its bound is the absolute series of nonprime terms at `3/4`,
-times `exp (2 * X - U / 4 - 2)`. No coprimality of the residue class is required. -/
+/-- A finite sum of progression terms in a prime-free logarithmic window of width $`X^2`.
+After Gaussian normalization its bound is the absolute series of nonprime terms at $`3/4`,
+times {lean}`exp (2 * X - U / 4 - 2)`. No coprimality of the residue class is required. -/
 theorem norm_gaussian_window_sum_le_of_no_primes {q : ℕ} (a : ZMod q) (S : Finset ℕ)
     {X U : ℝ} {z : ℂ} (hX : 0 ≤ X) (hz : ‖(X : ℂ) * z‖ ≤ 1)
     (hS : ∀ n ∈ S, Real.log n ∈ Set.Icc U (U + X ^ 2))
@@ -104,8 +108,8 @@ theorem norm_gaussian_window_sum_le_of_no_primes {q : ℕ} (a : ZMod q) (S : Fin
     ((summable_nonprime_div_rpow (by norm_num : 1 / 2 < (3 / 4 : ℝ))).sum_le_tsum S
       fun n _ ↦ hnonneg n) (Real.exp_pos _).le
 
-/-- For sufficiently large `X`, the middle-window contribution is at most `1`, uniformly in
-the modulus, the residue class and the starting point `U ≥ X²`. -/
+/-- For sufficiently large $`X`, the middle-window contribution is at most $`1`, uniformly in
+the modulus, the residue class and the starting point $`U \ge X^2`. -/
 theorem eventually_norm_gaussian_window_sum_le_one :
     ∀ᶠ X : ℝ in atTop, ∀ {q : ℕ} (a : ZMod q) (S : Finset ℕ) {U : ℝ} {z : ℂ},
       X ^ 2 ≤ U → ‖(X : ℂ) * z‖ ≤ 1 →

@@ -14,58 +14,67 @@ import TauCeti.Analysis.LaplaceTransform.Elementary
 import TauCeti.Analysis.LaplaceTransform.Fourier
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted and smoothed Laplace transforms in Delange's Tauberian theorem
 
-Let `f` have one-sided Laplace transform `G(s)` on the half-plane `Re s > a`. Multiplying `f` by
-Delange's weight `w_k(t) = t * ∫ u in 0..1, exp (-u * t) * u ^ k / k!` gives a function whose
-transform is again defined on `Re s > a`, namely
+Let $`f` have one-sided Laplace transform $`G(s)` on the half-plane $`\operatorname{Re} s > a`.
+Multiplying $`f` by Delange's weight $`w_k(t) = t \int_0^1 \exp(-u t) \, u^k / k! \, du` gives a
+function whose transform is again defined on $`\operatorname{Re} s > a`, namely
 
-`∫₀^∞ exp (-s t) w_k(t) f(t) dt = -∫ u in 0..1, G'(s + u) * u ^ k / k!`.
+$`\int_0^\infty \exp(-s t) w_k(t) f(t) \, dt = -\int_0^1 G'(s + u) \, u^k / k! \, du`.
 
-Indeed `G'(s + u)` is the transform of `-t f(t)` at `s + u`, and integrating `exp (-u t) u ^ k / k!`
-over `u ∈ [0, 1]` reproduces `w_k(t) / t`.
+Indeed $`G'(s + u)` is the transform of $`-t f(t)` at $`s + u`, and integrating
+$`\exp(-u(t), u)^k / k!` over $`u \in [0, 1]` reproduces $`w_k(t) / t`.
 
-Applied to a function `α` with transform `F` and to the model `(A / k!) exp (a t) t ^ k`, whose
-transform is `A / (s - a) ^ (k + 1)`, this identifies Delange's regularised remainder
-`TauCeti.HigherPoleTauberian.regularizedRemainder`,
+Applied to a function $`\alpha` with transform $`F` and to the model $`(A / k!) \exp(a t) t^k`,
+whose transform is $`A / (s - a)^{k + 1}`, this identifies Delange's regularised remainder
+{name}`TauCeti.HigherPoleTauberian.regularizedRemainder`,
 
-`H(s) = -∫ u in 0..1, R'(s + u) * u ^ k / k!`,  `R(s) = F(s) - A / (s - a) ^ (k + 1)`,
+$`H(s) = -\int_0^1 R'(s + u) \, u^k / k! \, du`,  $`R(s) = F(s) - A / (s - a)^{k + 1}`,
 
-on `Re s > a` as the Laplace transform of `w_k(t) (α(t) - (A / k!) exp (a t) t ^ k)`.
+on $`\operatorname{Re} s > a` as the Laplace transform of
+$`w_k(t) (\alpha(t) - (A / k!) \exp(a t) t^k)`.
 
-Second, the squared-sinc kernel `K_λ` of `TauCeti.HigherPoleTauberian.squaredSinc` has the
-triangle function on `[-2λ, 2λ]` as its Fourier transform. Smoothing a damped function against
-`K_λ(t - T)` therefore only sees its Laplace transform on a compact segment of a vertical line:
+Second, the squared-sinc kernel $`K_\lambda` of {name}`TauCeti.HigherPoleTauberian.squaredSinc` has
+the triangle function on $`[-2\lambda, 2\lambda]` as its Fourier transform. Smoothing a damped
+function against $`K_\lambda(t - T)` therefore only sees its Laplace transform on a compact segment
+of a vertical line:
 
-`∫₀^∞ exp (-s t) g(t) K_λ(t - T) dt = (1 / 2π) ∫ y in -2λ..2λ, G(s + i y) (1 - |y| / 2λ) e^(i y T)`.
+$`\int_0^\infty \exp(-s t) g(t) K_\lambda(t - T) \, dt = \frac{1}{2\pi} \int_{-2\lambda}^{2\lambda} G(s + i y) (1 - |y| / 2\lambda) e^{i y T} \, dy`.
 
-For `g = w_k (α - (A / k!) exp (a t) t ^ k)` and `s = a + ε` with `ε > 0`, the right-hand side
-involves `H` only at the points `a + ε + i y`, whose boundary behaviour as `ε → 0⁺` is controlled by
-`TauCeti.HigherPoleTauberian.regularizedBoundaryL1`. This is the damped identity from which the
-smoothed limit of Delange's Tauberian theorem is derived.
+For $`g = w_k (\alpha - (A / k!) \exp(a t) t^k)` and $`s = a + \varepsilon` with $`\varepsilon > 0`,
+the right-hand side involves $`H` only at the points $`a + \varepsilon + i y`, whose boundary
+behaviour as $`\varepsilon \to 0^+` is controlled by
+{name}`TauCeti.HigherPoleTauberian.regularizedBoundaryL1`. This is the damped identity from which
+the smoothed limit of Delange's Tauberian theorem is derived.
 
 ## Main results
 
-* `TauCeti.HigherPoleTauberian.hasLaplace_delangeWeight_mul`: the transform of `w_k f` is
-  `-∫ u in 0..1, G'(s + u) * u ^ k / k!` on `Re s > a`.
-* `TauCeti.HigherPoleTauberian.hasLaplace_delangeWeight_mul_sub_exp_mul_pow`: the transform of
-  `w_k(t) (α(t) - (A / k!) exp (a t) t ^ k)` is Delange's regularised remainder on `Re s > a`.
-* `TauCeti.HigherPoleTauberian.integral_cexp_mul_squaredSinc_sub`: smoothing against
-  `K_λ(t - T)` is an integral of the transform over the segment `s + i [-2λ, 2λ]`.
-* `TauCeti.HigherPoleTauberian.integral_exp_mul_delangeWeight_mul_squaredSinc_sub`: the damped
-  identity for the regularised remainder.
-* `TauCeti.HigherPoleTauberian.integrableOn_cexp_mul_squaredSinc_sub`,
-  `TauCeti.HigherPoleTauberian.intervalIntegrable_mul_one_sub_abs_div_mul_cexp` and their damped
-  specialisations: both sides of the smoothing identities are integrable, so they can be split and
-  subtracted in the boundary limit.
+* {forward}`TauCeti.HigherPoleTauberian.hasLaplace_delangeWeight_mul`: the transform of $`w_k f` is
+  $`-\int_0^1 G'(s + u) \, u^k / k! \, du` on $`\operatorname{Re} s > a`.
+* {forward}`TauCeti.HigherPoleTauberian.hasLaplace_delangeWeight_mul_sub_exp_mul_pow`: the transform
+  of $`w_k(t) (\alpha(t) - (A / k!) \exp(a t) t^k)` is Delange's regularised remainder on
+  $`\operatorname{Re} s > a`.
+* {forward}`TauCeti.HigherPoleTauberian.integral_cexp_mul_squaredSinc_sub`: smoothing against
+  $`K_\lambda(t - T)` is an integral of the transform over the segment
+  $`s + i [-2\lambda, 2\lambda]`.
+* {forward}`TauCeti.HigherPoleTauberian.integral_exp_mul_delangeWeight_mul_squaredSinc_sub`: the
+  damped identity for the regularised remainder.
+* {forward}`TauCeti.HigherPoleTauberian.integrableOn_cexp_mul_squaredSinc_sub`,
+  {forward}`TauCeti.HigherPoleTauberian.intervalIntegrable_mul_one_sub_abs_div_mul_cexp` and their
+  damped specialisations: both sides of the smoothing identities are integrable, so they can be
+  split and subtracted in the boundary limit.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) 71 (1954),
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) 71 (1954),
   213–242, §3.3.1–3.3.3, pp. 221–224 (differentiation of the Laplace integral, integration against
-  the weight, and the identity with a kernel whose Fourier transform is supported on `[-2λ, 2λ]`).
+  the weight, and the identity with a kernel whose Fourier transform is supported on
+  $`[-2\lambda, 2\lambda]`).
 -/
 
 public section
@@ -79,8 +88,8 @@ namespace TauCeti.HigherPoleTauberian
 
 /-! ### Multiplication by Delange's weight -/
 
-/-- The `u`-integral defining Delange's weight, cast to `ℂ` and multiplied by `t`, is the weight:
-`t * ∫ u in 0..1, exp (-u t) * (u ^ k / k!) = w_k(t)`. -/
+/-- The $`u`-integral defining Delange's weight, cast to $`\mathbb{C}` and multiplied by {lean}`t`,
+is the weight: $`t \int_0^1 \exp(-u t) (u^k / k!) \, du = w_k(t)`. -/
 private theorem mul_intervalIntegral_cexp_mul_eq_delangeWeight (k : ℕ) (t : ℝ) :
     (t : ℂ) * ∫ u in (0 : ℝ)..1, cexp (-(u : ℂ) * t) * ((u ^ k / k ! : ℝ) : ℂ) =
       delangeWeight k t := by
@@ -90,10 +99,10 @@ private theorem mul_intervalIntegral_cexp_mul_eq_delangeWeight (k : ℕ) (t : �
     ring
   simp_rw [h, intervalIntegral.integral_ofReal, delangeWeight_def, ofReal_mul]
 
-/-- **Weighting by Delange's weight on the Laplace side.** If `G` is the one-sided Laplace
-transform of `f` on the half-plane `Re s > a`, then so is
-`s ↦ -∫ u in 0..1, G'(s + u) * u ^ k / k!` the transform of `t ↦ w_k(t) * f t`, where `w_k` is
-`TauCeti.HigherPoleTauberian.delangeWeight k`. -/
+/-- *Weighting by Delange's weight on the Laplace side.* If {lean}`G` is the one-sided Laplace
+transform of {lean}`f` on the half-plane $`\operatorname{Re} s > a`, then so is
+$`s \mapsto -\int_0^1 G'(s + u) \, u^k / k! \, du` the transform of $`t \mapsto w_k(t) f(t)`, where
+$`w_k` is {lean}`TauCeti.HigherPoleTauberian.delangeWeight k`. -/
 theorem hasLaplace_delangeWeight_mul {f : ℝ → ℂ} {G : ℂ → ℂ} {a : ℝ}
     (hG : ∀ s : ℂ, a < s.re → HasLaplace f s (G s)) (k : ℕ) {s : ℂ} (hs : a < s.re) :
     HasLaplace (fun t : ℝ ↦ (delangeWeight k t : ℂ) * f t) s
@@ -147,13 +156,13 @@ theorem hasLaplace_delangeWeight_mul {f : ℝ → ℂ} {G : ℂ → ℂ} {a : �
     rw [← houter, intervalIntegral_integral_swap hΦ, ← integral_neg]
     exact integral_congr_ae (.of_forall fun t ↦ by simp only [hinner, neg_neg])
 
-/-- **Delange's regularised remainder as a Laplace transform.** Let `α` have transform `F` on the
-half-plane `Re s > a`, and write `R(s) = F(s) - A / (s - a) ^ (k + 1)`. Then on `Re s > a`, the
-regularised remainder `-∫ u in 0..1, R'(s + u) * u ^ k / k!` is the Laplace transform of
-`t ↦ w_k(t) * (α(t) - (A / k!) * exp (a t) * t ^ k)`, where `w_k` is
-`TauCeti.HigherPoleTauberian.delangeWeight k`; this remainder is
-`TauCeti.HigherPoleTauberian.regularizedRemainder F a k A`. No positivity, monotonicity or boundary
-hypothesis is needed. -/
+/-- *Delange's regularised remainder as a Laplace transform.* Let {lean}`α` have transform {lean}`F`
+on the half-plane $`\operatorname{Re} s > a`, and write $`R(s) = F(s) - A / (s - a)^{k + 1}`. Then
+on $`\operatorname{Re} s > a`, the regularised remainder $`-\int_0^1 R'(s + u) \, u^k / k! \, du` is
+the Laplace transform of $`t \mapsto w_k(t) (\alpha(t) - (A / k!) \exp(a t) t^k)`, where $`w_k` is
+{lean}`TauCeti.HigherPoleTauberian.delangeWeight k`; this remainder is
+{lean}`TauCeti.HigherPoleTauberian.regularizedRemainder F a k A`. No positivity, monotonicity or
+boundary hypothesis is needed. -/
 theorem hasLaplace_delangeWeight_mul_sub_exp_mul_pow {α : ℝ → ℝ} {F : ℂ → ℂ} {a A : ℝ} (k : ℕ)
     (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s)) {s : ℂ} (hs : a < s.re) :
     HasLaplace
@@ -173,9 +182,10 @@ theorem hasLaplace_delangeWeight_mul_sub_exp_mul_pow {α : ℝ → ℝ} {F : ℂ
 
 /-! ### Smoothing against the squared-sinc kernel -/
 
-/-- **Integrability of the smoothed Laplace integrand.** If `g` has a one-sided Laplace transform
-at `s`, then `t ↦ exp (-s t) g(t) K_λ(t - T)` is integrable on `(0, ∞)` for every bandwidth `λ` and
-every real `T`, where `K_λ` is `TauCeti.HigherPoleTauberian.squaredSinc λ`. -/
+/-- *Integrability of the smoothed Laplace integrand.* If {lean}`g` has a one-sided Laplace
+transform at {lean}`s`, then $`t \mapsto \exp(-s t) g(t) K_\lambda(t - T)` is integrable on
+$`(0, \infty)` for every bandwidth $`\lambda` and every real {lean}`T`, where $`K_\lambda` is
+{name}`TauCeti.HigherPoleTauberian.squaredSinc` applied to λ. -/
 theorem integrableOn_cexp_mul_squaredSinc_sub {g : ℝ → ℂ} {s z : ℂ} (hg : HasLaplace g s z)
     (ell T : ℝ) :
     IntegrableOn (fun t : ℝ ↦ cexp (-s * t) * g t * (squaredSinc ell (t - T) : ℂ)) (Ioi 0) := by
@@ -186,17 +196,18 @@ theorem integrableOn_cexp_mul_squaredSinc_sub {g : ℝ → ℂ} {s z : ℂ} (hg 
   rw [norm_real, Real.norm_eq_abs]
   exact abs_squaredSinc_le ell (t - T)
 
-/-- The Laplace integrand at `s` is integrable on `(0, ∞)` when `s` is one of the points
-`s + i y` at which the transform exists. -/
+/-- The Laplace integrand at {lean}`s` is integrable on $`(0, \infty)` when {lean}`s` is one of the
+points $`s + i y` at which the transform exists. -/
 private theorem integrable_cexp_mul_of_forall_hasLaplace {g : ℝ → ℂ} {G : ℂ → ℂ} {s : ℂ}
     {ell : ℝ} (hell : 0 ≤ ell)
     (hG : ∀ y ∈ Icc (-(2 * ell)) (2 * ell), HasLaplace g (s + y * I) (G (s + y * I))) :
     Integrable (fun t : ℝ ↦ cexp (-s * t) • g t) (volume.restrict (Ioi 0)) := by
   simpa only [ofReal_zero, zero_mul, add_zero] using (hG 0 ⟨by linarith, by linarith⟩).integrable
 
-/-- The angular-frequency Fourier integral of `y ↦ (1 - |y| / 2λ) e^(i y T)` on `(-2λ, 2λ]` at
-`t` is `2π K_λ(t - T)`: the modulation `e^(i y T)` translates the transform
-`TauCeti.HigherPoleTauberian.fourierIntegral_probChar_triangle` by `T`. -/
+/-- The angular-frequency Fourier integral of $`y \mapsto (1 - |y| / 2\lambda) e^{i y T}` on
+$`(-2\lambda, 2\lambda]` at {lean}`t` is $`2\pi K_\lambda(t - T)`: the modulation $`e^{i y T}`
+translates the transform {name}`TauCeti.HigherPoleTauberian.fourierIntegral_probChar_triangle` by
+{lean}`T`. -/
 private theorem fourierIntegral_flip_triangle {ell : ℝ} (hell : 0 ≤ ell) (T t : ℝ) :
     VectorFourier.fourierIntegral Real.probChar
       (volume.restrict (Ioc (-(2 * ell)) (2 * ell))) (LinearMap.mul ℝ ℝ).flip
@@ -211,15 +222,15 @@ private theorem fourierIntegral_flip_triangle {ell : ℝ} (hell : 0 ≤ ell) (T 
   rw [LinearMap.flip_mul, hmod, VectorFourier.fourierIntegral_char_smul]
   exact fourierIntegral_probChar_triangle hell (t - T)
 
-/-- **Smoothing a Laplace integrand against the squared-sinc kernel.** Let `λ ≥ 0` and let `G` be
-the one-sided Laplace transform of `g` at every point `s + i y` with `y ∈ [-2λ, 2λ]`. Then for
-every real `T`,
+/-- *Smoothing a Laplace integrand against the squared-sinc kernel.* Let $`\lambda \ge 0` and let
+{lean}`G` be the one-sided Laplace transform of {lean}`g` at every point $`s + i y` with
+$`y \in [-2\lambda, 2\lambda]`. Then for every real {lean}`T`,
 
-`∫₀^∞ exp (-s t) g(t) K_λ(t - T) dt = (1 / 2π) ∫ y in -2λ..2λ, G(s + i y) (1 - |y| / 2λ) e^(i y T)`,
+$`\int_0^\infty \exp(-s t) g(t) K_\lambda(t - T) \, dt = \frac{1}{2\pi} \int_{-2\lambda}^{2\lambda} G(s + i y) (1 - |y| / 2\lambda) e^{i y T} \, dy`,
 
-where `K_λ` is `TauCeti.HigherPoleTauberian.squaredSinc λ`. Both integrands are integrable:
-see `TauCeti.HigherPoleTauberian.integrableOn_cexp_mul_squaredSinc_sub` and
-`TauCeti.HigherPoleTauberian.intervalIntegrable_mul_one_sub_abs_div_mul_cexp`. -/
+where $`K_\lambda` is {name}`TauCeti.HigherPoleTauberian.squaredSinc` applied to λ. Both integrands
+are integrable: see {name}`TauCeti.HigherPoleTauberian.integrableOn_cexp_mul_squaredSinc_sub` and
+{forward}`TauCeti.HigherPoleTauberian.intervalIntegrable_mul_one_sub_abs_div_mul_cexp`. -/
 theorem integral_cexp_mul_squaredSinc_sub {g : ℝ → ℂ} {G : ℂ → ℂ} {s : ℂ} {ell : ℝ}
     (hell : 0 ≤ ell)
     (hG : ∀ y ∈ Icc (-(2 * ell)) (2 * ell), HasLaplace g (s + y * I) (G (s + y * I))) (T : ℝ) :
@@ -242,9 +253,10 @@ theorem integral_cexp_mul_squaredSinc_sub {g : ℝ → ℂ} {G : ℂ → ℂ} {s
   refine integral_congr_ae (.of_forall fun t ↦ ?_)
   field_simp
 
-/-- **Integrability of the frequency-side integrand.** Under the hypotheses of
-`TauCeti.HigherPoleTauberian.integral_cexp_mul_squaredSinc_sub`, the function
-`y ↦ G(s + i y) (1 - |y| / 2λ) e^(i y T)` is interval integrable on `[-2λ, 2λ]`. -/
+/-- *Integrability of the frequency-side integrand.* Under the hypotheses of
+{name}`TauCeti.HigherPoleTauberian.integral_cexp_mul_squaredSinc_sub`, the function
+$`y \mapsto G(s + i y) (1 - |y| / 2\lambda) e^{i y T}` is interval integrable on
+$`[-2\lambda, 2\lambda]`. -/
 theorem intervalIntegrable_mul_one_sub_abs_div_mul_cexp {g : ℝ → ℂ} {G : ℂ → ℂ} {s : ℂ}
     {ell : ℝ} (hell : 0 ≤ ell)
     (hG : ∀ y ∈ Icc (-(2 * ell)) (2 * ell), HasLaplace g (s + y * I) (G (s + y * I))) (T : ℝ) :
@@ -261,19 +273,19 @@ theorem intervalIntegrable_mul_one_sub_abs_div_mul_cexp {g : ℝ → ℂ} {G : �
   · rw [uIcc_of_le (by linarith)] at hy
     simp only [(hG y hy).fourierIntegral_probChar_eq]
 
-/-- **The damped identity for Delange's regularised remainder.** Let `α` have transform `F` on the
-half-plane `Re s > a`, let `ε > 0` and `λ ≥ 0`, and write `H` for
-`TauCeti.HigherPoleTauberian.regularizedRemainder F a k A`, that is,
-`H(s) = -∫ u in 0..1, R'(s + u) * u ^ k / k!` with `R(s) = F(s) - A / (s - a) ^ (k + 1)`. Then for
-every real `T`,
+/-- *The damped identity for Delange's regularised remainder.* Let {lean}`α` have transform
+{lean}`F` on the half-plane $`\operatorname{Re} s > a`, let $`\varepsilon > 0` and $`\lambda \ge 0`,
+and write $`H` for {lean}`TauCeti.HigherPoleTauberian.regularizedRemainder F a k A`, that is,
+$`H(s) = -\int_0^1 R'(s + u) \, u^k / k! \, du` with $`R(s) = F(s) - A / (s - a)^{k + 1}`. Then for
+every real {lean}`T`,
 
-`∫₀^∞ e^(-(a + ε) t) w_k(t) (α(t) - (A / k!) e^(a t) t ^ k) K_λ(t - T) dt`
-`  = (1 / 2π) ∫ y in -2λ..2λ, H(a + ε + i y) (1 - |y| / 2λ) e^(i y T)`,
+$`\int_0^\infty e^{-(a + \varepsilon) t} w_k(t) (\alpha(t) - (A / k!) e^{a t} t^k) K_\lambda(t - T) \, dt`
+$`\quad = \frac{1}{2\pi} \int_{-2\lambda}^{2\lambda} H(a + \varepsilon + i y) (1 - |y| / 2\lambda) e^{i y T} \, dy`,
 
-where `w_k` is `TauCeti.HigherPoleTauberian.delangeWeight k` and `K_λ` is
-`TauCeti.HigherPoleTauberian.squaredSinc λ`. Both integrands are integrable: see
-`TauCeti.HigherPoleTauberian.integrableOn_exp_mul_delangeWeight_mul_squaredSinc_sub` and
-`TauCeti.HigherPoleTauberian.intervalIntegrable_regularizedRemainder_mul_one_sub_abs_div_mul_cexp`.
+where $`w_k` is {lean}`TauCeti.HigherPoleTauberian.delangeWeight k` and $`K_\lambda` is
+{name}`TauCeti.HigherPoleTauberian.squaredSinc` applied to λ. Both integrands are integrable: see
+{forward}`TauCeti.HigherPoleTauberian.integrableOn_exp_mul_delangeWeight_mul_squaredSinc_sub` and
+{forward}`TauCeti.HigherPoleTauberian.intervalIntegrable_regularizedRemainder_mul_one_sub_abs_div_mul_cexp`.
 -/
 theorem integral_exp_mul_delangeWeight_mul_squaredSinc_sub {α : ℝ → ℝ} {F : ℂ → ℂ}
     {a A ε ell : ℝ} (k : ℕ)
@@ -294,15 +306,17 @@ theorem integral_exp_mul_delangeWeight_mul_squaredSinc_sub {α : ℝ → ℝ} {F
   push_cast
   ring
 
-/-- **Integrability of the damped smoothed integrand.** Let `α` have transform `F` on the half-plane
-`Re s > a` and let `ε > 0`. Then for every bandwidth `λ` and every real `T`, the time-side integrand
-`t ↦ e^(-(a + ε) t) w_k(t) (α(t) - (A / k!) e^(a t) t ^ k) K_λ(t - T)` of
-`TauCeti.HigherPoleTauberian.integral_exp_mul_delangeWeight_mul_squaredSinc_sub` is integrable on
-`(0, ∞)`, where `w_k` is `TauCeti.HigherPoleTauberian.delangeWeight k` and `K_λ` is
-`TauCeti.HigherPoleTauberian.squaredSinc λ`. To split this integrand into its `α` and model
-summands, combine it with the undamped model integrability
-`TauCeti.HigherPoleTauberian.integrableOn_delangeWeight_mul_pow_mul_squaredSinc`: the damping
-`e^(-ε t)` is bounded, so the damped model summand is integrable, and hence so is the `α` summand.
+/-- *Integrability of the damped smoothed integrand.* Let {lean}`α` have transform {lean}`F` on the
+half-plane $`\operatorname{Re} s > a` and let $`\varepsilon > 0`. Then for every bandwidth
+$`\lambda` and every real {lean}`T`, the time-side integrand
+$`t \mapsto e^{-(a + \varepsilon) t} w_k(t) (\alpha(t) - (A / k!) e^{a t} t^k) K_\lambda(t - T)` of
+{name}`TauCeti.HigherPoleTauberian.integral_exp_mul_delangeWeight_mul_squaredSinc_sub` is integrable
+on $`(0, \infty)`, where $`w_k` is {lean}`TauCeti.HigherPoleTauberian.delangeWeight k` and
+$`K_\lambda` is {name}`TauCeti.HigherPoleTauberian.squaredSinc` applied to $`\lambda`. To split this
+integrand into its {lean}`α` and model summands, combine it with the undamped model integrability
+{name (scope := "TauCeti.NumberTheory.LSeries.HigherPole.SmoothedModel")}`TauCeti.HigherPoleTauberian.integrableOn_delangeWeight_mul_pow_mul_squaredSinc`:
+the damping $`e^{-\varepsilon t}` is bounded, so the damped model summand is integrable, and hence
+so is the {lean}`α` summand.
 -/
 theorem integrableOn_exp_mul_delangeWeight_mul_squaredSinc_sub {α : ℝ → ℝ} {F : ℂ → ℂ}
     {a A ε : ℝ} (k : ℕ) (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s))
@@ -318,10 +332,11 @@ theorem integrableOn_exp_mul_delangeWeight_mul_squaredSinc_sub {α : ℝ → ℝ
   push_cast
   ring
 
-/-- **Integrability of the damped frequency-side integrand.** Under the hypotheses of
-`TauCeti.HigherPoleTauberian.integral_exp_mul_delangeWeight_mul_squaredSinc_sub`, the function
-`y ↦ H(a + ε + i y) (1 - |y| / 2λ) e^(i y T)` is interval integrable on `[-2λ, 2λ]`, where `H` is
-`TauCeti.HigherPoleTauberian.regularizedRemainder F a k A`. -/
+/-- *Integrability of the damped frequency-side integrand.* Under the hypotheses of
+{name}`TauCeti.HigherPoleTauberian.integral_exp_mul_delangeWeight_mul_squaredSinc_sub`, the function
+$`y \mapsto H(a + \varepsilon + i y) (1 - |y| / 2\lambda) e^{i y T}` is interval integrable on
+$`[-2\lambda, 2\lambda]`, where $`H` is
+{lean}`TauCeti.HigherPoleTauberian.regularizedRemainder F a k A`. -/
 theorem intervalIntegrable_regularizedRemainder_mul_one_sub_abs_div_mul_cexp {α : ℝ → ℝ}
     {F : ℂ → ℂ} {a A ε ell : ℝ} (k : ℕ)
     (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s)) (hε : 0 < ε)

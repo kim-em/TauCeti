@@ -10,23 +10,26 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import TauCeti.Analysis.Convex.FourPoint
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric sums of shifted reciprocal powers
 
-After removing the term at the nearest pole, the paired sum of reciprocal powers at shifts
-`±t` is bounded by `2 re (ζ(k)) - 1` for `|t| ≤ 1` and `k > 1`. The bound is attained at
-zero and by the limiting remainder at either endpoint. The cubic case bounds the error sum
-in the approximation of ζ by a partial sum at a half-integer.
+After removing the term at the nearest pole, the paired sum of reciprocal powers at shifts $`\pm t`
+is bounded by $`2 re (\zeta(k)) - 1` for $`|t| \le 1` and $`k > 1`. The bound is attained at zero
+and by the limiting remainder at either endpoint. The cubic case bounds the error sum in the
+approximation of ζ by a partial sum at a half-integer.
 
-* `TauCeti.tsum_one_div_sub_pow_add_one_div_add_pow_le` bounds the paired sum.
-* `TauCeti.tendsto_tsum_one_div_sub_pow_add_one_div_add_pow_sub` gives the endpoint limit
+* {forward}`TauCeti.tsum_one_div_sub_pow_add_one_div_add_pow_le` bounds the paired sum.
+* {forward}`TauCeti.tendsto_tsum_one_div_sub_pow_add_one_div_add_pow_sub` gives the endpoint limit
   after removal of the nearest-pole term.
 
-The estimates use `Real.norm_one_div_add_pow_add_one_div_add_sub_pow_le` and
-`TauCeti.hasSum_one_div_sub_pow_add_one_div_add_pow`. The comparison series is evaluated with
-`TauCeti.hasSum_nat_add_one_rpow_neg_riemannZeta_re`, and Mathlib's `continuousOn_tsum` gives
-continuity of the remainder at the endpoints.
+The estimates use {name}`Real.norm_one_div_add_pow_add_one_div_add_sub_pow_le` and
+{name}`TauCeti.hasSum_one_div_sub_pow_add_one_div_add_pow`. The comparison series is evaluated with
+{name}`TauCeti.hasSum_nat_add_one_rpow_neg_riemannZeta_re`, and Mathlib's {name}`continuousOn_tsum`
+gives continuity of the remainder at the endpoints.
 -/
 
 public section
@@ -37,7 +40,7 @@ open scoped Topology
 namespace TauCeti
 
 /-- The sum of the two reciprocal-power series starting at one and two is
-`2 re (ζ(k)) - 1` for `k > 1`. -/
+$`2 re (\zeta(k)) - 1` for $`k > 1`. -/
 theorem hasSum_one_div_natCast_add_one_pow_add_one_div_natCast_add_two_pow
     {k : ℕ} (hk : 1 < k) :
     HasSum (fun n : ℕ ↦ 1 / ((n : ℝ) + 1) ^ k + 1 / ((n : ℝ) + 2) ^ k)
@@ -53,8 +56,8 @@ theorem hasSum_one_div_natCast_add_one_pow_add_one_div_natCast_add_two_pow
   simpa only [two_mul, add_sub_assoc] using h₁.add h₂
 
 /-- The paired reciprocal-power sum is at most its nearest-pole term plus
-`2 re (ζ(k)) - 1` for `k > 1` and `|t| ≤ 1`. At `t = 0` the bound is attained.
-At `|t| = 1` the zero denominator contributes zero by Lean's division convention. -/
+$`2 re (\zeta(k)) - 1` for $`k > 1` and $`|t| \le 1`. At $`t = 0` the bound is attained.
+At $`|t| = 1` the zero denominator contributes zero by Lean's division convention. -/
 theorem tsum_one_div_sub_pow_add_one_div_add_pow_le {k : ℕ} (hk : 1 < k) {t : ℝ} (ht : |t| ≤ 1) :
     (∑' n : ℕ, (1 / ((n : ℝ) + 1 - t) ^ k + 1 / ((n : ℝ) + 1 + t) ^ k)) ≤
       1 / (1 - |t|) ^ k + (2 * (riemannZeta k).re - 1) := by
@@ -80,8 +83,8 @@ example {k : ℕ} (hk : 1 < k) :
   rw [(hasSum_one_div_natCast_add_one_pow_add_one_div_natCast_add_two_pow hk).tsum_eq]
   ring
 
-/-- The remainder after removing the nearest-pole term tends to `2 re (ζ(k)) - 1`
-as `t` approaches either endpoint of `[-1, 1]` from within the interval, for `k > 1`. -/
+/-- The remainder after removing the nearest-pole term tends to $`2 re (\zeta(k)) - 1`
+as $`t` approaches either endpoint of $`[-1, 1]` from within the interval, for $`k > 1`. -/
 theorem tendsto_tsum_one_div_sub_pow_add_one_div_add_pow_sub {k : ℕ} (hk : 1 < k) {x : ℝ}
     (hx : |x| = 1) :
     Tendsto (fun t : ℝ ↦

@@ -12,31 +12,37 @@ import TauCeti.Analysis.Complex.PowerSeries.Fejer
 import TauCeti.Analysis.LaplaceTransform.UniformStep
 import TauCeti.NumberTheory.LSeries.Newman.Tauberian
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous boundary values do not force Laplace convergence
 
-Newman's Tauberian theorem (`newmanLaplace_tendsto_integral`) requires a holomorphic continuation
-across an open neighbourhood of the closed right half-plane `0 ≤ re z`. This file proves that
-continuity up to the imaginary axis—even together with holomorphy on `0 < re z`, `|f t| ≤ 1`,
-and `f t → 0`—does not suffice.
+Newman's Tauberian theorem
+({name (full := TauCeti.LSeries.newmanLaplace_tendsto_integral)}`newmanLaplace_tendsto_integral`)
+requires a holomorphic continuation across an open neighbourhood of the closed right half-plane
+$`0 \le re z`. This file proves that continuity up to the imaginary axis—even together with
+holomorphy on $`0 < \operatorname{re} z`, $`|f t| \le 1`, and $`f t \to 0`—does not suffice.
 
-Taking Fejér's 1911 disc-algebra counterexample `(c, P)`
-(`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`), whose real coefficients
-satisfy `|c n| ≤ 1`, `c n → 0`, and unbounded partial sums `∑ n ∈ range N, c n`, the unit step
-function `f t = c ⌊t⌋₊` has `|f t| ≤ 1`, `f t → 0`, and a Laplace transform transferred from `P`
-(`TauCeti.exists_continuousOn_integral_floor_div_mul_cexp_neg_mul`) that extends continuously to
-`0 ≤ re z` and holomorphically to `0 < re z`. Yet at `T = N`,
-`∫ t in 0..N, f t = ∑ n ∈ range N, c n` is unbounded above, so `∫ t in 0..T, f t` fails to
-converge and no holomorphic continuation exists on any open set containing `{z | 0 ≤ z.re}`
-(`exists_bounded_continuousOn_laplace_not_tendsto_intervalIntegral`).
+Taking Fejér's 1911 disc-algebra counterexample $`(c, P)`
+({name}`TauCeti.exists_continuousOn_closedBall_hasSum_unbounded_sum_range`), whose real coefficients
+satisfy $`|c n| \le 1`, $`c n \to 0`, and unbounded partial sums
+$`\sum_{n \in \operatorname{range}(N)} c(n)`, the unit step function $`f t = c \lfloor t\rfloor_+`
+has $`|f t| \le 1`, $`f t \to 0`, and a Laplace transform transferred from $`P`
+({name}`TauCeti.exists_continuousOn_integral_floor_div_mul_cexp_neg_mul`) that extends continuously
+to $`0 \le re z` and holomorphically to $`0 < \operatorname{re} z`. Yet at $`T = N`,
+$`\int_0^N f(t)\,dt = \sum_{n \in \operatorname{range}(N)} c(n)` is unbounded above, so
+$`\int_0^T f(t)\,dt` fails to converge and no holomorphic continuation exists on any open set
+containing {lean}`{z : ℂ | 0 ≤ z.re}`
+({forward (full := TauCeti.LSeries.exists_bounded_continuousOn_laplace_not_tendsto_intervalIntegral)}`exists_bounded_continuousOn_laplace_not_tendsto_intervalIntegral`).
 
 ## References
 
-* L. Fejér, *Sur les singularités de la série de Fourier des fonctions continues*, Ann. Sci.
+* L. Fejér, _Sur les singularités de la série de Fourier des fonctions continues_, Ann. Sci.
   École Norm. Sup. (3) 28 (1911), 63–104.
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Ch. III.
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Ch. III.
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
 -/
 
@@ -47,14 +53,16 @@ open scoped Topology
 
 namespace TauCeti.LSeries
 
-/-- **Continuous boundary values do not suffice for Newman's Tauberian theorem.** There exist a
-measurable real function `f : ℝ → ℝ` with `|f t| ≤ 1` and `f t → 0` as `t → ∞`, and a function
-`G : ℂ → ℂ` continuous on the closed right half-plane `0 ≤ re z` and holomorphic on `0 < re z`
-where it agrees with the Laplace transform of `f`, such that:
+/-- *Continuous boundary values do not suffice for Newman's Tauberian theorem.* There exist a
+measurable real function $`f : \mathbb{R} \to \mathbb{R}` with $`|f t| \le 1` and $`f t \to 0` as
+$`t \to \infty`, and a function $`G : \mathbb{C} \to \mathbb{C}` continuous on the closed right
+half-plane $`0 \le re z` and holomorphic on {forward_lean}`0 < re z` where it agrees with the
+Laplace transform of $`f`, such that:
 
-* the truncated integrals `∫ t in 0..T, f t` are unbounded above and therefore converge to no
-  limit `L : ℂ` as `T → ∞`;
-* `G` admits no holomorphic continuation to any open neighbourhood of `{z | 0 ≤ z.re}`. -/
+* the truncated integrals $`\int_0^T f(t)\,dt` are unbounded above and therefore converge to no
+  limit $`L : \mathbb{C}` as $`T \to \infty`;
+* $`G` admits no holomorphic continuation to any open neighbourhood of {lean}`{z : ℂ | 0 ≤ z.re}`.
+-/
 theorem exists_bounded_continuousOn_laplace_not_tendsto_intervalIntegral :
     ∃ (f : ℝ → ℝ) (G : ℂ → ℂ),
       Measurable f ∧

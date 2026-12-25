@@ -12,42 +12,50 @@ public import Mathlib.NumberTheory.LSeries.ZMod
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.NumberTheory.LSeries.HurwitzZeta.Values
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values at positive integers of the series of a periodic function
 
-For a function `Φ` on `ZMod N` and a natural number `k ≥ 2`, the absolutely convergent series
-`∑_{n ∈ ℤ} Φ(n) n⁻ᵏ` (whose term at `n = 0` is `0`) has the value
-`-(2πi)ᵏ / (k! N) ∑_{j mod N} 𝓕Φ(j) Bₖ(j / N)`,
-where `𝓕Φ` is the discrete Fourier transform of `Φ`, `Bₖ` is the `k`-th Bernoulli polynomial and
-`j` is read as its representative in `[0, N)`. So up to the factor `(2πi)ᵏ` the value is a
-combination of the values of `𝓕Φ` with rational coefficients depending only on `N` and `k`.
+For a function $`\Phi` on {forward_lean}`ZMod N` and a natural number $`k \ge 2`, the absolutely
+convergent series $`\sum_{n \in \mathbb{Z}} \Phi(n) n^{-k}` (whose term at $`n = 0` is $`0`) has the
+value $`-\frac{(2\pi i)^k}{k!\, N} \sum_{j \bmod N} \mathcal{F}\Phi(j) B_k(j / N)`, where
+$`\mathcal{F}\Phi` is the discrete Fourier transform of $`\Phi`, $`B_k` is the $`k`-th Bernoulli
+polynomial and $`j` is read as its representative in $`[0, N)`. So up to the factor $`(2\pi i)^k`
+the value is a combination of the values of $`\mathcal{F}\Phi` with rational coefficients depending
+only on $`N` and $`k`.
 
-These sums are the constant terms of the Eisenstein series of level `N` at the cusps. The formula
-shows that they have bounded denominators: if `Φ` takes values in a subring `R ⊆ ℂ` containing the
-`N`-th roots of unity, then a positive integer `D` depending only on `N` and `k` makes
-`D (2πi)⁻ᵏ ∑_{n ∈ ℤ} Φ(n) n⁻ᵏ` an element of `R`.
+These sums are the constant terms of the Eisenstein series of level $`N` at the cusps. The formula
+shows that they have bounded denominators: if $`\Phi` takes values in a subring
+$`R \subseteq \mathbb{C}` containing the $`N`-th roots of unity, then a positive integer $`D`
+depending only on $`N` and $`k` makes $`D (2\pi i)^{-k} \sum_{n \in \mathbb{Z}} \Phi(n) n^{-k}` an
+element of $`R`.
 
-The proof expands `Φ` by Fourier inversion into the additive characters `n ↦ e^{2πi j n / N}`
-and sums each against `n⁻ᵏ` by the Fourier series of the periodized Bernoulli polynomial,
-Mathlib's `hasSum_one_div_pow_mul_fourier_mul_bernoulliFun`, as in the special case of Dirichlet
-characters, `DirichletCharacter.gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli`.
+The proof expands $`\Phi` by Fourier inversion into the additive characters
+$`n \mapsto e^{2\pi i j n / N}` and sums each against $`n^{-k}` by the Fourier series of the
+periodized Bernoulli polynomial, Mathlib's {name}`hasSum_one_div_pow_mul_fourier_mul_bernoulliFun`,
+as in the special case of Dirichlet characters,
+{name (scope := "TauCeti.NumberTheory.DirichletCharacter.LValues")}`DirichletCharacter.gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli`.
 
-The same values are values of `L`-functions at the negative integer `1 - k`: with
-`Ψ(j) = 𝓕Φ(-j) = ∑_{r mod N} Φ(r) e^{2πi r j / N}`,
-`∑_{n ∈ ℤ} Φ(n) n⁻ᵏ = (-2πi)ᵏ / ((k-1)! Nᵏ) L(Ψ, 1 - k)`. This is the form in which the constant
-terms of Eisenstein series are partial zeta values `L(δ_a, 1 - k) = ∑_{n ≡ a mod N} n^(k-1)`
-(continued analytically), where `δ_a` is the indicator function of `a`.
+The same values are values of $`L`-functions at the negative integer $`1 - k`: with
+$`\Psi(j) = \mathcal{F}\Phi(-j) = \sum_{r \bmod N} \Phi(r) e^{2\pi i r j / N}`,
+$`\sum_{n \in \mathbb{Z}} \Phi(n) n^{-k} = \frac{(-2\pi i)^k}{(k-1)!\, N^k} L(\Psi, 1 - k)`. This is
+the form in which the constant terms of Eisenstein series are partial zeta values
+$`L(\delta_a, 1 - k) = \sum_{n \equiv a \bmod N} n^{k-1}` (continued analytically), where
+$`\delta_a` is the indicator function of $`a`.
 
 ## Main results
 
-* `ZMod.hasSum_mul_zpow_neg_bernoulli`: the value of `∑_{n ∈ ℤ} Φ(n) n⁻ᵏ`.
-* `ZMod.hasSum_mul_zpow_neg_LFunction`: the same value as an `L`-value at `1 - k`.
-* `ZMod.exists_natCast_mul_tsum_div_mem`: the bounded denominators of these values.
+* {forward}`ZMod.hasSum_mul_zpow_neg_bernoulli`: the value of
+  $`\sum_{n \in \mathbb{Z}} \Phi(n) n^{-k}`.
+* {forward}`ZMod.hasSum_mul_zpow_neg_LFunction`: the same value as an $`L`-value at $`1 - k`.
+* {forward}`ZMod.exists_natCast_mul_tsum_div_mem`: the bounded denominators of these values.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4.
 -/
 
 public section
@@ -57,8 +65,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The normalizing factor `(-1)ᵏ (k-1)! Nᵏ / (2πi)ᵏ` cancels the factor
-`(-2πi)ᵏ / ((k-1)! Nᵏ)` of `ZMod.hasSum_mul_zpow_neg_LFunction`. -/
+/-- The normalizing factor $`(-1)^k (k-1)!\, N^k / (2\pi i)^k` cancels the factor
+$`(-2\pi i)^k / ((k-1)!\, N^k)` of {forward}`ZMod.hasSum_mul_zpow_neg_LFunction`. -/
 lemma neg_one_pow_mul_factorial_mul_pow_div_mul_eq_one {N : ℕ} [NeZero N] (k : ℕ) :
     (-1) ^ k * (k - 1).factorial * (N : ℂ) ^ k / (2 * π * I) ^ k *
       ((-2 * π * I) ^ k / ((k - 1).factorial * N ^ k)) = 1 := by
@@ -75,10 +83,11 @@ namespace ZMod
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The series of a periodic function against `n⁻ᵏ`.** For `Φ : ZMod N → ℂ` and `k ≥ 2`,
-`∑_{n ∈ ℤ} Φ(n) n⁻ᵏ = -(2πi)ᵏ / (k! N) ∑_{j mod N} 𝓕Φ(j) Bₖ(j / N)`, where `𝓕Φ` is the discrete
-Fourier transform, `Bₖ` the `k`-th Bernoulli polynomial, and `j` runs over the representatives
-`0 ≤ j < N`. -/
+/-- *The series of a periodic function against $`n^{-k}`.* For {lean}`Φ : ZMod N → ℂ` and
+$`k \ge 2`,
+$`\sum_{n \in \mathbb{Z}} \Phi(n) n^{-k} = -\frac{(2\pi i)^k}{k!\, N} \sum_{j \bmod N} \mathcal{F}\Phi(j) B_k(j / N)`,
+where $`\mathcal{F}\Phi` is the discrete Fourier transform, $`B_k` the {lean}`k`-th Bernoulli
+polynomial, and $`j` runs over the representatives $`0 \le j < N`. -/
 theorem hasSum_mul_zpow_neg_bernoulli (Φ : ZMod N → ℂ) {k : ℕ} (hk : 2 ≤ k) :
     HasSum (fun n : ℤ ↦ Φ n * (n : ℂ) ^ (-(k : ℤ)))
       (-(2 * π * I) ^ k / (k.factorial * N) *
@@ -109,7 +118,7 @@ theorem hasSum_mul_zpow_neg_bernoulli (Φ : ZMod N → ℂ) {k : ℕ} (hk : 2 �
     rw [hB]
     field_simp
 
-/-- The `L`-function of `ZMod N`-periodic functions is linear in the function: scalars pull
+/-- The $`L`-function of {lean}`ZMod N`-periodic functions is linear in the function: scalars pull
 out. -/
 lemma LFunction_const_mul (c : ℂ) (Φ : ZMod N → ℂ) (s : ℂ) :
     LFunction (fun j ↦ c * Φ j) s = c * LFunction Φ s := by
@@ -117,9 +126,9 @@ lemma LFunction_const_mul (c : ℂ) (Φ : ZMod N → ℂ) (s : ℂ) :
   congr with j
   ring
 
-/-- The Bernoulli polynomial at `r(-j) / N`, where `r(-j) ∈ {1, …, N}` is the representative of
-`-j` used by `LFunction_neg_nat`, is `(-1)ᵏ Bₖ(j / N)` with `0 ≤ j < N`, by
-`Bₖ(1 - x) = (-1)ᵏ Bₖ(x)`. -/
+/-- The Bernoulli polynomial at $`r(-j) / N`, where $`r(-j) \in \{1, \ldots, N\}` is the
+representative of $`-j` used by {name}`LFunction_neg_nat`, is $`(-1)^k B_k(j / N)` with
+$`0 \le j < N`, by $`B_k(1 - x) = (-1)^k B_k(x)`. -/
 private lemma bernoulli_eval_rep_neg (k : ℕ) (j : ZMod N) :
     ((Polynomial.bernoulli k).map (algebraMap ℚ ℂ)).eval
       (((if -j = 0 then N else (-j).val : ℕ) : ℂ) / N) =
@@ -136,11 +145,12 @@ private lemma bernoulli_eval_rep_neg (k : ℕ) (j : ZMod N) :
   rw [h', Polynomial.eval_map, Polynomial.eval₂_at_apply, h, Polynomial.bernoulli_eval_one_sub]
   simp
 
-/-- **The series of a periodic function against `n⁻ᵏ` as an `L`-value at `1 - k`.** For
-`Φ : ZMod N → ℂ` and `k ≥ 2`,
-`∑_{n ∈ ℤ} Φ(n) n⁻ᵏ = (-2πi)ᵏ / ((k-1)! Nᵏ) L(Ψ, 1 - k)`, where
-`Ψ(j) = 𝓕Φ(-j) = ∑_{r mod N} Φ(r) e^{2πi r j / N}` and `L(Ψ, s)` is the continuation of
-`∑_{n ≥ 1} Ψ(n) n⁻ˢ`. At `N = 1`, `Φ = 1` and `k = 4` this is `2 ζ(4) = (2π)⁴ / 6 · ζ(-3)`. -/
+/-- *The series of a periodic function against $`n^{-k}` as an $`L`-value at $`1 - k`.* For
+{lean}`Φ : ZMod N → ℂ` and $`k \ge 2`,
+$`\sum_{n \in \mathbb{Z}} \Phi(n) n^{-k} = \frac{(-2\pi i)^k}{(k-1)!\, N^k} L(\Psi, 1 - k)`, where
+$`\Psi(j) = \mathcal{F}\Phi(-j) = \sum_{r \bmod N} \Phi(r) e^{2\pi i r j / N}` and $`L(\Psi, s)` is
+the continuation of $`\sum_{n \ge 1} \Psi(n) n^{-s}`. At $`N = 1`, $`\Phi = 1` and $`k = 4` this is
+$`2 \zeta(4) = (2\pi)^4 / 6 \cdot \zeta(-3)`. -/
 theorem hasSum_mul_zpow_neg_LFunction (Φ : ZMod N → ℂ) {k : ℕ} (hk : 2 ≤ k) :
     HasSum (fun n : ℤ ↦ Φ n * (n : ℂ) ^ (-(k : ℤ)))
       ((-2 * π * I) ^ k / ((k - 1).factorial * N ^ k) *
@@ -160,9 +170,10 @@ theorem hasSum_mul_zpow_neg_LFunction (Φ : ZMod N → ℂ) {k : ℕ} (hk : 2 �
   field_simp
   ring
 
-/-- **Bounded denominators.** If a subring `R ⊆ ℂ` contains the `N`-th roots of unity, then for
-`k ≥ 2` there is a positive integer `D`, depending only on `N` and `k`, such that
-`D (2πi)⁻ᵏ ∑_{n ∈ ℤ} Φ(n) n⁻ᵏ ∈ R` for every `R`-valued function `Φ` on `ZMod N`. -/
+/-- *Bounded denominators.* If a subring $`R \subseteq \mathbb{C}` contains the {lean}`N`-th roots
+of unity, then for $`k \ge 2` there is a positive integer $`D`, depending only on {lean}`N` and
+{lean}`k`, such that $`D (2\pi i)^{-k} \sum_{n \in \mathbb{Z}} \Phi(n) n^{-k} \in R` for every
+{lean}`R`-valued function $`\Phi` on {lean}`ZMod N`. -/
 theorem exists_natCast_mul_tsum_div_mem {R : Subring ℂ} (hR : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ R)
     {k : ℕ} (hk : 2 ≤ k) :
     ∃ D : ℕ, D ≠ 0 ∧ ∀ Φ : ZMod N → ℂ, (∀ j, Φ j ∈ R) →

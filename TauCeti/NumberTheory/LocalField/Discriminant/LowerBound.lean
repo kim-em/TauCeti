@@ -11,13 +11,15 @@ import TauCeti.Analysis.SumIntegralComparisons
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Discriminant bounds from upper ramification
 
-For a subextension `L/K` of a Galois extension `M/K`, sample the upper ramification
-groups of `M/K` acting on the embeddings of `L` into `M`. A right-endpoint sum in
-`TauCeti.discriminantExponent_eq_integral` gives a lower bound for the discriminant
-exponent of `L/K`, including the inertia term on `(-1, 0]`. When `M = L`, the orbit
+For a subextension $`L/K` of a Galois extension $`M/K`, sample the upper ramification
+groups of $`M/K` acting on the embeddings of $`L` into $`M`. A right-endpoint sum in
+{name}`TauCeti.discriminantExponent_eq_integral` gives a lower bound for the discriminant
+exponent of $`L/K`, including the inertia term on $`(-1, 0]`. When $`M = L`, the orbit
 counts are simply subgroup indices.
 
 In a tower with upper groups of geometrically increasing size as the index decreases,
@@ -51,7 +53,7 @@ private theorem antitone_finrank_sub_embeddingOrbitCount :
   fun _ _ h ↦ sub_le_sub_left (Nat.cast_le.mpr
     (embeddingOrbitCount_mono K L M (Subtype.mk_le_mk.mpr (max_le_max_right _ h)))) _
 
-/-- On `(-1, 0]` the orbit count is the inertia degree. Keeping this contribution
+/-- On $`(-1, 0]` the orbit count is the inertia degree. Keeping this contribution
 accounts for rounding in the normalized trace bound. -/
 private theorem inertia_add_integral_le_discriminantExponent {b : ℝ} (hb : 0 ≤ b) :
     letI := Algebra.isSeparable_tower_bot_of_isSeparable K L M
@@ -79,8 +81,8 @@ private theorem inertia_add_integral_le_discriminantExponent {b : ℝ} (hb : 0 �
       sub_nonneg.mpr (Nat.cast_le.mpr (embeddingOrbitCount_le_finrank K L M _))
   · exact Filter.Eventually.of_forall fun _ hu ↦ hu.1
 
-/-- A lower sum for the discriminant exponent of `L/K`, using orbit counts at the right
-endpoints `e, 2e, …, me` in the upper numbering of a Galois overfield `M/K`. -/
+/-- A lower sum for the discriminant exponent of $`L/K`, using orbit counts at the right
+endpoints $`e, 2e, \ldots, me` in the upper numbering of a Galois overfield $`M/K`. -/
 theorem mul_finrank_le_discriminantExponent_add_sum_embeddingOrbitCount (e m : ℕ) :
     letI := Algebra.isSeparable_tower_bot_of_isSeparable K L M
     (e * m + 1) * finrank K L ≤ discriminantExponent K L + inertiaDegree K L +
@@ -111,10 +113,10 @@ theorem mul_finrank_le_discriminantExponent_add_sum_embeddingOrbitCount (e m : �
 
 end Subextension
 
-/-- Let `p ≥ 2` be a natural number. If the upper ramification group at `e * j` has size
-at least `p ^ (N - j)` for `0 < j < N`, then the discriminant per degree is at least
-`e * N - 2 * e` plus `1 - 1/r`, where `r` is the ramification index. The Galois group
-may be nonabelian and `p` need not be prime. -/
+/-- Let $`p \ge 2` be a natural number. If the upper ramification group at $`e \cdot j` has size
+at least $`p^{N - j}` for $`0 < j < N`, then the discriminant per degree is at least
+$`e \cdot N - 2 \cdot e` plus $`1 - 1/r`, where $`r` is the ramification index. The Galois group
+may be nonabelian and {lean}`p` need not be prime. -/
 theorem mul_finrank_le_discriminantExponent_add_of_card_upperRamificationGroup
     (K E : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] [Field E] [ValuativeRel E] [TopologicalSpace E]

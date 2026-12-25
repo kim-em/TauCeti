@@ -13,39 +13,45 @@ import Mathlib.Analysis.Complex.HalfPlane
 import Mathlib.NumberTheory.LSeries.Deriv
 import Mathlib.NumberTheory.LSeries.Injectivity
 public import TauCeti.NumberTheory.LSeries.EntireExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic continuations of an L-series to a connected open set
 
-An L-series `LSeries a s = ∑ a n / n ^ s` is guaranteed to be a holomorphic function on its open
-half-plane of absolute convergence `abscissaOfAbsConv a < re s`. A statement about its value or its
-order of vanishing at a point where convergence of the series is not established has to name a
+An L-series {forward_lean}`LSeries a s = ∑' n : ℕ, a n / (n : ℂ) ^ s` is guaranteed to be a
+holomorphic function on its open half-plane of absolute convergence
+{forward_lean}`LSeries.abscissaOfAbsConv a < (s : ℂ).re`. A statement about its value or its order
+of vanishing at a point where convergence of the series is not established has to name a
 continuation. Merely asking for a function analytic near the point says nothing, since any germ
-would do; the continuation must be tied to the series. `LSeries.IsContinuationOn a F U` says that
-`F` is analytic on a connected open set `U` that meets the half-plane of absolute convergence, and
-that `F` agrees with the series on the part of `U` lying in that half-plane.
+would do; the continuation must be tied to the series.
+{forward_lean}`LSeries.IsContinuationOn a F U` says that $`F` is analytic on a connected open set
+$`U` that meets the half-plane of absolute convergence, and that $`F` agrees with the series on the
+part of $`U` lying in that half-plane.
 
-By the identity theorem such a continuation is determined by `a` on its domain, and agrees there
+By the identity theorem such a continuation is determined by $`a` on its domain, and agrees there
 with any continuation to a larger domain, in particular with an entire extension
-(`LSeries.IsContinuationOn.eqOn_of_subset`). When some coefficient `a n` with `n ≠ 0` is nonzero it
-vanishes to finite order at every point of its domain
-(`LSeries.IsContinuationOn.analyticOrderAt_ne_top`), so its order of vanishing there is a natural
-number.
+({forward}`LSeries.IsContinuationOn.eqOn_of_subset`). When some coefficient $`a(n)` with $`n \ne 0`
+is nonzero it vanishes to finite order at every point of its domain
+({forward}`LSeries.IsContinuationOn.analyticOrderAt_ne_top`), so its order of vanishing there is a
+natural number.
 
 ## Main definitions
 
-* `LSeries.IsContinuationOn a F U`: `F` is an analytic continuation of `LSeries a` to `U`.
+* {forward_lean}`LSeries.IsContinuationOn a F U`: $`F` is an analytic continuation of
+  {forward_lean}`LSeries a` to $`U`.
 
 ## Main results
 
-* `LSeries.isContinuationOn_LSeries`: the series itself, on its half-plane of absolute
+* {forward}`LSeries.isContinuationOn_LSeries`: the series itself, on its half-plane of absolute
   convergence.
-* `LSeries.HasEntireExtension.exists_isContinuationOn_univ`: an entire extension gives a
-  continuation to all of `ℂ`.
-* `LSeries.IsContinuationOn.eqOn_of_subset`: a continuation to `U` agrees on `U` with every
-  continuation to a larger set.
-* `LSeries.IsContinuationOn.analyticOrderAt_ne_top`: a continuation of a nonzero series vanishes
-  to finite order at each point of its domain.
+* {forward}`LSeries.HasEntireExtension.exists_isContinuationOn_univ`: an entire extension gives a
+  continuation to all of $`\mathbb{C}`.
+* {forward}`LSeries.IsContinuationOn.eqOn_of_subset`: a continuation to $`U` agrees on $`U` with
+  every continuation to a larger set.
+* {forward}`LSeries.IsContinuationOn.analyticOrderAt_ne_top`: a continuation of a nonzero series
+  vanishes to finite order at each point of its domain.
 -/
 
 public section
@@ -54,9 +60,10 @@ namespace LSeries
 
 open Filter Topology
 
-/-- `F` is an **analytic continuation of the L-series** `LSeries a` to `U`: the set `U` is open
-and connected and meets the open half-plane of absolute convergence of `a`, `F` is analytic on
-`U`, and `F` agrees with `LSeries a` on the part of `U` in that half-plane. -/
+/-- {lean}`F` is an *analytic continuation of the L-series* {lean}`LSeries a` to {lean}`U`: the set
+{lean}`U` is open and connected and meets the open half-plane of absolute convergence of {lean}`a`,
+{lean}`F` is analytic on {lean}`U`, and {lean}`F` agrees with {lean}`LSeries a` on the part of
+{lean}`U` in that half-plane. -/
 structure IsContinuationOn (a : ℕ → ℂ) (F : ℂ → ℂ) (U : Set ℂ) : Prop where
   /-- The domain of the continuation is open. -/
   isOpen : IsOpen U
@@ -71,7 +78,7 @@ structure IsContinuationOn (a : ℕ → ℂ) (F : ℂ → ℂ) (U : Set ℂ) : P
 
 variable {a : ℕ → ℂ} {F G : ℂ → ℂ} {U V : Set ℂ}
 
-/-- **The series is a continuation of itself** on its half-plane of absolute convergence, when
+/-- *The series is a continuation of itself* on its half-plane of absolute convergence, when
 that half-plane is nonempty. -/
 theorem isContinuationOn_LSeries (ha : abscissaOfAbsConv a < ⊤) :
     IsContinuationOn a (LSeries a) {s | abscissaOfAbsConv a < s.re} := by
@@ -83,7 +90,7 @@ theorem isContinuationOn_LSeries (ha : abscissaOfAbsConv a < ⊤) :
   | coe r => simpa using (convex_halfSpace_re_gt r).isPreconnected
   | top => exact absurd h ha.ne
 
-/-- **An entire extension is a continuation to all of `ℂ`.** -/
+/-- *An entire extension is a continuation to all of $`\mathbb{C}`.* -/
 theorem HasEntireExtension.exists_isContinuationOn_univ (h : HasEntireExtension a) :
     ∃ F, IsContinuationOn a F Set.univ := by
   obtain ⟨F, hF, hFa⟩ := h.exists_extension
@@ -105,8 +112,8 @@ theorem eventuallyEq_LSeries (h : IsContinuationOn a F U) {s : ℂ} (hs : s ∈ 
   Filter.eventuallyEq_of_mem ((h.isOpen.inter (Complex.isOpen_re_gt_EReal _)).mem_nhds ⟨hs, hsa⟩)
     fun _ hz ↦ h.eq_LSeries hz.1 hz.2
 
-/-- **Uniqueness of continuations**: a continuation of `LSeries a` to `U` agrees on `U` with any
-continuation of `LSeries a` to a set containing `U`. -/
+/-- *Uniqueness of continuations*: a continuation of {lean}`LSeries a` to {lean}`U` agrees on
+{lean}`U` with any continuation of {lean}`LSeries a` to a set containing {lean}`U`. -/
 theorem eqOn_of_subset (hF : IsContinuationOn a F U) (hG : IsContinuationOn a G V) (hUV : U ⊆ V) :
     Set.EqOn F G U := by
   obtain ⟨s, hs, hsa⟩ := hF.exists_mem_abscissaOfAbsConv_lt_re
@@ -114,8 +121,8 @@ theorem eqOn_of_subset (hF : IsContinuationOn a F U) (hG : IsContinuationOn a G 
     hF.isPreconnected hs
     ((hF.eventuallyEq_LSeries hs hsa).trans (hG.eventuallyEq_LSeries (hUV hs) hsa).symm)
 
-/-- **A continuation of a nonzero series vanishes to finite order** at every point of its domain,
-when some coefficient `a n` with `n ≠ 0` is nonzero. -/
+/-- *A continuation of a nonzero series vanishes to finite order* at every point of its domain,
+when some coefficient $`a(n)` with $`n \ne 0` is nonzero. -/
 theorem analyticOrderAt_ne_top (h : IsContinuationOn a F U) (ha : ∃ n ≠ 0, a n ≠ 0) {s : ℂ}
     (hs : s ∈ U) : analyticOrderAt F s ≠ ⊤ := by
   -- If `F` vanished identically near a point of the connected set `U`, the series would vanish on

@@ -8,22 +8,25 @@ module
 public import TauCeti.NumberTheory.LocalField.FiniteExtension.PadicNorm
 public import TauCeti.NumberTheory.Padics.IwasawaLog
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iwasawa decomposition in finite extensions of `ℚ_[p]`
+# Iwasawa decomposition in finite extensions of $`\mathbb{Q}_p`
 
-In a finite normed extension of `ℚ_[p]`, a positive power of each nonzero element can be
-written as an integer power of `p` times a principal unit. The valuative decomposition is
-`TauCeti.exists_forall_pow_eq_mem_unitFiltration_mul_zpow`, and the principal units are those
-at distance strictly less than one from `1`. This is the decomposition used to define the
+In a finite normed extension of $`\mathbb{Q}_p`, a positive power of each nonzero element can be
+written as an integer power of $`p` times a principal unit. The valuative decomposition is
+{name}`TauCeti.exists_forall_pow_eq_mem_unitFiltration_mul_zpow`, and the principal units are those
+at distance strictly less than one from $`1`. This is the decomposition used to define the
 Iwasawa logarithm.
 
 ## Main results
 
-* `TauCeti.hasIwasawaDecomposition_finiteDimensional`: the decomposition for a finite
-  normed extension of `ℚ_[p]`.
-* `TauCeti.hasIwasawaDecomposition_finitePadicExtension`: the decomposition for the
-  spectral norm on a local field presented as a finite extension of `ℚ_[p]`.
+* {forward}`TauCeti.hasIwasawaDecomposition_finiteDimensional`: the decomposition for a finite
+  normed extension of $`\mathbb{Q}_p`.
+* {forward}`TauCeti.hasIwasawaDecomposition_finitePadicExtension`: the decomposition for the
+  spectral norm on a local field presented as a finite extension of $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -32,7 +35,7 @@ open ValuativeRel
 
 namespace TauCeti
 
-/-- Every finite-dimensional normed field extension of `ℚ_[p]` has the Iwasawa decomposition
+/-- Every finite-dimensional normed field extension of $`\mathbb{Q}_p` has the Iwasawa decomposition
 for its given norm. -/
 theorem hasIwasawaDecomposition_finiteDimensional (p : ℕ) [Fact p.Prime] (K : Type*)
     [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] :
@@ -61,8 +64,8 @@ theorem hasIwasawaDecomposition_finiteDimensional (p : ℕ) [Fact p.Prime] (K : 
   rw [hnormalized, hnorm, ← padicNormedField_norm_def (K := K) (p := p)]
   exact (mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one p u).mp hu
 
-/-- A finite compatible extension of `ℚ_[p]`, endowed with its spectral norm, has the Iwasawa
-decomposition. -/
+/-- A finite compatible extension of $`\mathbb{Q}_p`, endowed with its spectral norm, has the
+Iwasawa decomposition. -/
 theorem hasIwasawaDecomposition_finitePadicExtension (K : Type*) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime]
     [FinitePadicExtension K p] :

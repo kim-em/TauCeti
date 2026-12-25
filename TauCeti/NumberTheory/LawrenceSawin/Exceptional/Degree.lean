@@ -9,15 +9,18 @@ public import Mathlib.Data.Nat.Choose.Basic
 public import TauCeti.NumberTheory.LawrenceSawin.Exceptional.Pair
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional threefold degrees
 
-For a positive pair `(a, b)`, the binomial coefficient `(a+b).choose a` is six times
-`(a+b-2).choose (a-1)` exactly when the Lawrence–Sawin Pell equation holds. Thus
+For a positive pair $`(a, b)`, the binomial coefficient $`\binom{a+b}{a}` is six times
+{forward_lean}`(a+b-2).choose (a-1)` exactly when the Lawrence–Sawin Pell equation holds. Thus
 the binomial ratio computes the normalized degree for the exceptional threefold
-exterior-weight pattern. The representation has dimension `(a+b).choose a`, six times
-the candidate degree. Here `a` is the exterior exponent and `b` its complement.
+exterior-weight pattern. The representation has dimension $`\binom{a+b}{a}`, six times
+the candidate degree. Here $`a` is the exterior exponent and $`b` its complement.
 See Lawrence and Sawin, *The Shafarevich conjecture for
 hypersurfaces in abelian varieties*, Theorem 3.5 and Appendix B.
 -/
@@ -51,7 +54,7 @@ theorem choose_eq_six_mul_iff_pell {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     rw [hratio, h]
     ac_rfl
 
-/-- The normalized threefold degree of the `j`th Lawrence–Sawin pair.
+/-- The normalized threefold degree of the {lean}`j`th Lawrence–Sawin pair.
 Interior exterior exponents first occur at index one. -/
 def exceptionalDegree (j : ℕ) : ℕ :=
   Nat.choose ((exceptionalPair j).1 + (exceptionalPair j).2) (exceptionalPair j).1 / 6
@@ -105,7 +108,7 @@ interior-exponent condition. -/
   rw [Nat.choose_eq_factorial_div_factorial (by decide)]
   decide
 
-/-- The next exceptional pair `(20, 76)` has the indicated normalized degree. -/
+/-- The next exceptional pair $`(20, 76)` has the indicated normalized degree. -/
 @[simp] theorem exceptionalDegree_two : exceptionalDegree 2 = 36030431772522503316 := by
   rw [exceptionalDegree_eq_choose, exceptionalPair_two]
   rw [Nat.choose_eq_factorial_div_factorial (by decide)]

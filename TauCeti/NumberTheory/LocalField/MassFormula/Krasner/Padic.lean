@@ -7,49 +7,56 @@ module
 
 public import TauCeti.NumberTheory.LocalField.MassFormula.Krasner.Basic
 public import TauCeti.NumberTheory.LocalField.MassFormula.Ore.Padic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed-form Krasner counts over `ℚ_[p]`
+# Closed-form Krasner counts over $`\mathbb{Q}_p`
 
-Over `ℚ_[p]` for a prime `p`, every positive integer has finite `p`-adic valuation
-`padicValNat p h`. Using `TauCeti.isOreAdmissible_padic_iff`,
-`TauCeti.sum_oreCoefficientDepth_padic_of_mod_eq_zero`, and
-`TauCeti.sum_oreCoefficientDepth_padic_of_mod_pos` (all in
-`TauCeti.NumberTheory.LocalField.MassFormula.Ore.Padic`), substituting the closed-form depth sums
-into `TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_mul_pow` yields Pauli and Roblot's
-closed-form `ℕ` expression `TauCeti.krasnerCountPadic p n j` for the number of totally ramified
-degree-`n` subextensions inside `SeparableClosure ℚ_[p]` of wild exponent `j`, and sums to
-`#σ_{ℚ_[p]}(n)` — matching `#σ_{ℚ_[2]}(2) = 2 + 4 = 6`
-(`TauCeti.encard_totallyRamifiedOfDegree_two_padicTwo`) and giving `#σ_{ℚ_[3]}(3) = 21` and
-`#σ_{ℚ_[2]}(4) = 92`.
+Over $`\mathbb{Q}_p` for a prime $`p`, every positive integer has finite $`p`-adic valuation
+{forward_lean}`padicValNat p h`. Using {name}`TauCeti.isOreAdmissible_padic_iff`,
+{name}`TauCeti.sum_oreCoefficientDepth_padic_of_mod_eq_zero`, and
+{name}`TauCeti.sum_oreCoefficientDepth_padic_of_mod_pos` (all in
+{module}`TauCeti.NumberTheory.LocalField.MassFormula.Ore.Padic`), substituting the closed-form depth
+sums into {name}`TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_mul_pow` yields Pauli and
+Roblot's closed-form $`\mathbb{N}` expression {forward_lean}`TauCeti.krasnerCountPadic p n j` for
+the number of totally ramified degree-$`n` subextensions inside
+$`\operatorname{SeparableClosure}(\mathbb{Q}_p)` of wild exponent $`j`, and sums to
+$`\#\sigma_{\mathbb{Q}_p}(n)` — matching $`\#\sigma_{\mathbb{Q}_2}(2) = 2 + 4 = 6`
+({name (scope := "TauCeti.NumberTheory.LocalField.MassFormula.Quadratic.PadicTwo")}`TauCeti.encard_totallyRamifiedOfDegree_two_padicTwo`)
+and giving $`\#\sigma_{\mathbb{Q}_3}(3) = 21` and $`\#\sigma_{\mathbb{Q}_2}(4) = 92`.
 
 ## Main definitions
 
-* `TauCeti.krasnerCountPadic p n j`: executable `ℕ` closed form which, when `p` is prime, counts
-  the totally ramified degree-`n` subextensions inside `SeparableClosure ℚ_[p]` with wild exponent
-  `j`.
+* {forward_lean}`TauCeti.krasnerCountPadic p n j`: executable $`\mathbb{N}` closed form which, when
+  $`p` is prime, counts the totally ramified degree-$`n` subextensions inside
+  $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` with wild exponent $`j`.
 
 ## Main results
 
-* `TauCeti.krasnerCountPadic_def`, `TauCeti.krasnerCountPadic_eq_zero_iff`,
-  `TauCeti.natCast_krasnerCountPadic`: conditional formula, vanishing criterion, and comparison
-  `(krasnerCountPadic p n j : ℚ) = krasnerCount ℚ_[p] n j` for prime `p`.
-* `TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCountPadic`: closed-form `ℕ`
-  count of totally ramified degree-`n` subextensions inside `SeparableClosure ℚ_[p]` of wild
-  exponent `j` (Pauli–Roblot, Theorem 6.1).
-* `TauCeti.ncard_totallyRamifiedOfDegree_padic`: total count of totally ramified degree-`n`
-  subextensions inside `SeparableClosure ℚ_[p]` as a finite sum of `krasnerCountPadic p n j` over
-  `0 ≤ j ≤ n * v_p(n)`.
-* `TauCeti.ncard_totallyRamifiedOfDegree_three_padicThree`,
-  `TauCeti.ncard_totallyRamifiedOfDegree_four_padicTwo`: `#σ_{ℚ_[3]}(3) = 21` and
-  `#σ_{ℚ_[2]}(4) = 92`.
+* {forward}`TauCeti.krasnerCountPadic_def`, {forward}`TauCeti.krasnerCountPadic_eq_zero_iff`,
+  {forward}`TauCeti.natCast_krasnerCountPadic`: conditional formula, vanishing criterion, and
+  comparison
+  $`(\operatorname{krasnerCountPadic}(p, n, j) : \mathbb{Q}) = \operatorname{krasnerCount}(\mathbb{Q}_p, n, j)`
+  for prime $`p`.
+* {forward}`TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCountPadic`:
+  closed-form $`\mathbb{N}` count of totally ramified degree-$`n` subextensions inside
+  $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` of wild exponent $`j` (Pauli–Roblot, Theorem
+  6.1).
+* {forward}`TauCeti.ncard_totallyRamifiedOfDegree_padic`: total count of totally ramified
+  degree-$`n` subextensions inside $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` as a finite sum
+  of {forward_lean (ns := TauCeti)}`krasnerCountPadic p n j` over $`0 \le j \le n \cdot v_p(n)`.
+* {forward}`TauCeti.ncard_totallyRamifiedOfDegree_three_padicThree`,
+  {forward}`TauCeti.ncard_totallyRamifiedOfDegree_four_padicTwo`: $`\#\sigma_{\mathbb{Q}_3}(3) = 21`
+  and $`\#\sigma_{\mathbb{Q}_2}(4) = 92`.
 
 ## References
 
-* M. Krasner, *Nombre des extensions d'un degré donné d'un corps p-adique*, Colloques
-  Internationaux du CNRS **143**, Paris, 1966, 143–169.
+* M. Krasner, _Nombre des extensions d'un degré donné d'un corps p-adique_, Colloques
+  Internationaux du CNRS *143*, Paris, 1966, 143–169.
 * S. Pauli and X.-F. Roblot, *On the computation of all extensions of a p-adic field of a given
-  degree*, Math. Comp. **70** (2001), 1641–1659, Proposition 3.1, Theorem 6.1, and Table 1.
+  degree*, Math. Comp. *70* (2001), 1641–1659, Proposition 3.1, Theorem 6.1, and Table 1.
 -/
 
 public section
@@ -58,10 +65,10 @@ open ValuativeRel IsDiscreteValuationRing
 
 namespace TauCeti
 
-/-- **Krasner's count over `ℚ_[p]`** (Pauli–Roblot, Theorem 6.1): executable `ℕ` formula which,
-when `p` is prime, gives the number of totally ramified degree-`n` subextensions inside
-`SeparableClosure ℚ_[p]` with wild exponent `j`, returning `0` unless `IsOreAdmissiblePadic p n j`
-holds. -/
+/-- *Krasner's count over $`\mathbb{Q}_p`* (Pauli–Roblot, Theorem 6.1): executable $`\mathbb{N}`
+formula which, when {lean}`p` is prime, gives the number of totally ramified degree-{lean}`n`
+subextensions inside $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` with wild exponent {lean}`j`,
+returning $`0` unless {lean}`IsOreAdmissiblePadic p n j` holds. -/
 @[expose] def krasnerCountPadic (p n j : ℕ) : ℕ :=
   if IsOreAdmissiblePadic p n j then
     if j % n = 0 then n * p ^ (∑ i ∈ Finset.Icc 1 (j / n), n / p ^ i)
@@ -69,7 +76,7 @@ holds. -/
       p ^ (∑ i ∈ Finset.Icc 1 (j / n), n / p ^ i + (j % n) / p ^ (j / n + 1))
   else 0
 
-/-- Unfolding `TauCeti.krasnerCountPadic`. -/
+/-- Unfolding {name}`TauCeti.krasnerCountPadic`. -/
 theorem krasnerCountPadic_def (p n j : ℕ) :
     krasnerCountPadic p n j =
       if IsOreAdmissiblePadic p n j then
@@ -79,8 +86,8 @@ theorem krasnerCountPadic_def (p n j : ℕ) :
       else 0 := by
   rw [krasnerCountPadic]
 
-/-- For a `p`-adically Ore-admissible pair `(n, j)`, `krasnerCountPadic` evaluates to Pauli and
-Roblot's closed form. -/
+/-- For a {lean}`p`-adically Ore-admissible pair $`(n, j)`, {name}`krasnerCountPadic` evaluates to
+Pauli and Roblot's closed form. -/
 theorem krasnerCountPadic_of_isOreAdmissiblePadic {p n j : ℕ}
     (h : IsOreAdmissiblePadic p n j) :
     krasnerCountPadic p n j =
@@ -89,14 +96,15 @@ theorem krasnerCountPadic_of_isOreAdmissiblePadic {p n j : ℕ}
         p ^ (∑ i ∈ Finset.Icc 1 (j / n), n / p ^ i + (j % n) / p ^ (j / n + 1)) := by
   rw [krasnerCountPadic, ite_eq_left h]
 
-/-- Outside `p`-adically Ore-admissible pairs `(n, j)`, `krasnerCountPadic` vanishes. -/
+/-- Outside {lean}`p`-adically Ore-admissible pairs $`(n, j)`, {name}`krasnerCountPadic` vanishes.
+-/
 theorem krasnerCountPadic_of_not_isOreAdmissiblePadic {p n j : ℕ}
     (h : ¬ IsOreAdmissiblePadic p n j) :
     krasnerCountPadic p n j = 0 := by
   rw [krasnerCountPadic, ite_eq_right h]
 
-/-- For prime `p`, `krasnerCountPadic p n j` vanishes if and only if `(n, j)` is not `p`-adically
-Ore-admissible. -/
+/-- For prime {lean}`p`, {lean}`krasnerCountPadic p n j` vanishes if and only if $`(n, j)` is not
+{lean}`p`-adically Ore-admissible. -/
 @[simp]
 theorem krasnerCountPadic_eq_zero_iff {p : ℕ} [Fact p.Prime] {n j : ℕ} :
     krasnerCountPadic p n j = 0 ↔ ¬ IsOreAdmissiblePadic p n j := by
@@ -109,9 +117,10 @@ theorem krasnerCountPadic_eq_zero_iff {p : ℕ} [Fact p.Prime] {n j : ℕ} :
 
 noncomputable section
 
-/-- **Krasner's count over `ℚ_[p]`, closed form** (Pauli–Roblot, Theorem 6.1): for prime `p` and
-all `n, j : ℕ`, the number of totally ramified degree-`n` subextensions inside
-`SeparableClosure ℚ_[p]` with wild exponent `j` equals `krasnerCountPadic p n j`. -/
+/-- *Krasner's count over $`\mathbb{Q}_p`, closed form* (Pauli–Roblot, Theorem 6.1): for prime
+{lean}`p` and all $`n, j : \mathbb{N}`, the number of totally ramified degree-{lean}`n`
+subextensions inside {lean}`SeparableClosure ℚ_[p]` with wild exponent {lean}`j` equals
+{lean}`krasnerCountPadic p n j`. -/
 theorem ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCountPadic (p : ℕ)
     [Fact p.Prime] (n j : ℕ) :
     {E ∈ totallyRamifiedOfDegree ℚ_[p] n | E.wildExponent = j}.ncard =
@@ -141,15 +150,16 @@ theorem ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCountPadic (
   · rw [setOf_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_empty_iff.mpr hadm,
       Set.ncard_empty, ite_eq_right fun h ↦ hadm ((isOreAdmissible_padic_iff p).mpr h)]
 
-/-- For prime `p`, the executable `ℕ` closed form `krasnerCountPadic p n j` agrees with
-`krasnerCount ℚ_[p] n j` in `ℚ`. -/
+/-- For prime {lean}`p`, the executable $`\mathbb{N}` closed form {lean}`krasnerCountPadic p n j`
+agrees with {lean}`krasnerCount ℚ_[p] n j` in $`\mathbb{Q}`. -/
 theorem natCast_krasnerCountPadic (p : ℕ) [Fact p.Prime] (n j : ℕ) :
     (krasnerCountPadic p n j : ℚ) = krasnerCount ℚ_[p] n j := by
   rw [← ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCountPadic p n j,
     natCast_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCount]
 
-/-- **Total number of totally ramified degree-`n` subextensions inside `SeparableClosure ℚ_[p]`**
-(for prime `p`) as a finite sum of `krasnerCountPadic p n j` over `0 ≤ j ≤ n * v_p(n)`. -/
+/-- *Total number of totally ramified degree-{lean}`n` subextensions inside
+{lean}`SeparableClosure ℚ_[p]`* (for prime {lean}`p`) as a finite sum of
+{forward_lean}`krasnerCountPadic p n j` over $`0 \le j \le n \cdot v_p(n)`. -/
 theorem ncard_totallyRamifiedOfDegree_padic (p : ℕ) [Fact p.Prime] (n : ℕ) :
     (totallyRamifiedOfDegree ℚ_[p] n).ncard =
       ∑ j ∈ Finset.range (n * padicValNat p n + 1), krasnerCountPadic p n j := by
@@ -160,8 +170,8 @@ theorem ncard_totallyRamifiedOfDegree_padic (p : ℕ) [Fact p.Prime] (n : ℕ) :
   exact Finset.sum_congr rfl fun j _ ↦
     ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCountPadic p n j
 
-/-- `ℚ_[3]` has `21` totally ramified cubic extensions inside `SeparableClosure ℚ_[3]` (`6` of wild
-exponent `1`, `6` of wild exponent `2`, and `9` of wild exponent `3`). -/
+/-- {lean}`ℚ_[3]` has $`21` totally ramified cubic extensions inside {lean}`SeparableClosure ℚ_[3]`
+($`6` of wild exponent $`1`, $`6` of wild exponent $`2`, and $`9` of wild exponent $`3`). -/
 theorem ncard_totallyRamifiedOfDegree_three_padicThree :
     (totallyRamifiedOfDegree ℚ_[3] 3).ncard = 21 := by
   rw [ncard_totallyRamifiedOfDegree_padic 3 3]
@@ -171,7 +181,8 @@ theorem ncard_totallyRamifiedOfDegree_three_padicThree :
     multiplicity_eq_zero_of_not_dvd (by decide : ¬ 3 ∣ 2)]
   norm_num
 
-/-- `ℚ_[2]` has `92` totally ramified quartic extensions inside `SeparableClosure ℚ_[2]`. -/
+/-- {lean}`ℚ_[2]` has $`92` totally ramified quartic extensions inside
+{lean}`SeparableClosure ℚ_[2]`. -/
 theorem ncard_totallyRamifiedOfDegree_four_padicTwo :
     (totallyRamifiedOfDegree ℚ_[2] 4).ncard = 92 := by
   have hm4 : multiplicity 2 4 = 2 :=

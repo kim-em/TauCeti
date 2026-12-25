@@ -13,29 +13,36 @@ public import TauCeti.Algebra.AddCircle
 public import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
 public import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.Algebra.Group.AddChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex values of characters of finite fields and residue rings
 
-Mathlib's `AddChar.FiniteField.primitiveChar_to_Complex` is the canonical primitive additive
-character of a finite field `F` with values in `ℂ`, and
-`AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive` records its primitivity. Its values are
-roots of unity, hence algebraic integers, so `F` also has a primitive additive character with
-values in the ring `integralClosure ℤ ℂ` of algebraic integers of `ℂ`; Gauss sums of characters of
-residue fields of a number field can then be read in a domain containing its ring of integers.
+Mathlib's {name}`AddChar.FiniteField.primitiveChar_to_Complex` is the canonical primitive additive
+character of a finite field $`F` with values in $`\mathbb{C}`, and
+{name}`AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive` records its primitivity. Its values
+are roots of unity, hence algebraic integers, so $`F` also has a primitive additive character with
+values in the ring {lean}`integralClosure ℤ ℂ` of algebraic integers of $`\mathbb{C}`; Gauss sums of
+characters of residue fields of a number field can then be read in a domain containing its ring of
+integers.
 
-A Legendre symbol `(θ/p) = ±1` is also an eighth root of unity, `e^{2πi · 2(1 - (θ/p))/8}`; this is
-the form in which it enters the Gauss-sum invariants of finite quadratic modules, which take values
-in `ℤ/8`. On `ZMod 8`, a sign times `stdAddChar` determines the sign and residue up to
-simultaneously changing the sign and adding `4`.
+A Legendre symbol $`(\theta/p) = \pm1` is also an eighth root of unity,
+$`e^{2\pi i \cdot 2(1 - (\theta/p))/8}`; this is the form in which it enters the Gauss-sum
+invariants of finite quadratic modules, which take values in $`\mathbb{Z}/8`. On {lean}`ZMod 8`, a
+sign times {name}`ZMod.stdAddChar` determines the sign and residue up to simultaneously changing the
+sign and adding $`4`.
 
 ## Main results
 
-* `ZMod.χ₈_eq_and_eq_or_of_mul_stdAddChar_eq`: cancellation of sign times `stdAddChar` on `ZMod 8`.
+* {forward}`ZMod.χ₈_eq_and_eq_or_of_mul_stdAddChar_eq`: cancellation of sign times
+  {name}`ZMod.stdAddChar` on {lean}`ZMod 8`.
 
-* `TauCeti.exists_primitive_addChar_integralClosure`: `F` has a primitive additive character with
-  values in the algebraic integers of `ℂ`.
-* `TauCeti.legendreSym_eq_expCircle`: `(θ/p) = e^{2πi · 2(1 - (θ/p))/8}` for `θ` prime to `p`.
+* {forward}`TauCeti.exists_primitive_addChar_integralClosure`: $`F` has a primitive additive
+  character with values in the algebraic integers of $`\mathbb{C}`.
+* {forward}`TauCeti.legendreSym_eq_expCircle`: $`(\theta/p) = e^{2\pi i \cdot 2(1 - (\theta/p))/8}`
+  for $`\theta` prime to $`p`.
 -/
 
 public section
@@ -44,8 +51,9 @@ namespace TauCeti
 
 variable (F : Type*) [Field F] [Finite F]
 
-/-- A finite field has a primitive additive character with values in the ring of algebraic
-integers of `ℂ`: the values of `AddChar.FiniteField.primitiveChar_to_Complex` are roots of unity. -/
+/-- A finite field has a primitive additive character with values in the ring of algebraic integers
+of $`\mathbb{C}`: the values of {name}`AddChar.FiniteField.primitiveChar_to_Complex` are roots of
+unity. -/
 theorem exists_primitive_addChar_integralClosure :
     ∃ ψ : AddChar F (integralClosure ℤ ℂ), ψ.IsPrimitive := by
   let ψ₀ := AddChar.FiniteField.primitiveChar_to_Complex F
@@ -54,7 +62,7 @@ theorem exists_primitive_addChar_integralClosure :
     DFunLike.ext _ _ fun t => by
       simpa [AddChar.mulShift_apply, ψ₀] using congrArg Subtype.val (DFunLike.congr_fun h t)
 
-/-- A Legendre symbol `(θ/p) = ±1` is `e^{2πi · 2(1 - (θ/p))/8}`. -/
+/-- A Legendre symbol $`(\theta/p) = \pm1` is $`e^{2\pi i \cdot 2(1 - (\theta/p))/8}`. -/
 theorem legendreSym_eq_expCircle {p : ℕ} [Fact p.Prime] {θ : ℤ} (hθ : (θ : ZMod p) ≠ 0) :
     (legendreSym p θ : ℂ) =
       expCircle (ZMod.toRatAddCircle 8 ((2 * (1 - legendreSym p θ) : ℤ) : ZMod 8)) := by
@@ -68,8 +76,10 @@ end TauCeti
 
 namespace ZMod
 
-/-- If `ε · stdAddChar s = ε' · stdAddChar t` for signs of units `ε = χ₈ x`, `ε' = χ₈ y`, then the
-signs and the residues agree, or both differ, the residues by `4`. -/
+/-- If
+$`\varepsilon \cdot \operatorname{stdAddChar}(s) = \varepsilon' \cdot \operatorname{stdAddChar}(t)`
+for signs of units $`\varepsilon = \chi_8 x`, $`\varepsilon' = \chi_8 y`, then the signs and the
+residues agree, or both differ, the residues by $`4`. -/
 theorem χ₈_eq_and_eq_or_of_mul_stdAddChar_eq {x y s t : ZMod (2 ^ 3)} (hx : IsUnit x)
     (hy : IsUnit y)
     (h : ((χ₈ x : ℤ) : ℂ) * stdAddChar s = ((χ₈ y : ℤ) : ℂ) * stdAddChar t) :

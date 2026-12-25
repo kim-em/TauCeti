@@ -13,24 +13,29 @@ import TauCeti.NumberTheory.LSeries.BoundaryConvergence.FiniteModification
 import TauCeti.NumberTheory.LSeries.Deriv
 import TauCeti.NumberTheory.LSeries.HigherPole.Unsmoothing
 import TauCeti.NumberTheory.LSeries.Summatory.Mellin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delange's higher-pole counting theorem for Dirichlet series
 
-Let `a > 0`, let `c : ℕ → ℝ` be eventually nonnegative, and let `∑ c n n ^ (-s)` converge to
-`F s` on `Re s > a`, where `PoleBoundary F a k A`. Then
-`∑_{1 ≤ n ≤ X} c n / (X ^ a * (log X) ^ k) → A / (a * k!)` as `X → ∞`
-(`TauCeti.HigherPoleTauberian.delangeDirichlet_positiveAbscissa`).
+Let $`a > 0`, let $`c : \mathbb{N} \to \mathbb{R}` be eventually nonnegative, and let
+$`\sum c(n) n^{-s}` converge to $`F(s)` on $`\operatorname{Re} s > a`, where
+{forward_lean (ns := TauCeti.HigherPoleTauberian)}`PoleBoundary F a k A`. Then
+$`\sum_{1 \le n \le X} c(n) / (X^a (\log X)^k) \to A / (a \cdot k!)` as $`X \to \infty`
+({forward}`TauCeti.HigherPoleTauberian.delangeDirichlet_positiveAbscissa`).
 
-The factor `1 / a` comes from the Laplace transform `F(s) / s` of `t ↦ S_c(exp t)`
-(`TauCeti.hasLaplace_logSummatory_ofReal`), fed into `TauCeti.HigherPoleTauberian.delangeLaplace`.
-Finitely many negative coefficients are absorbed by `LSeriesHasSum.congr_finset`, since the
-finite Dirichlet polynomial correction is entire (`LSeries.differentiable_sum_term`), and by
-`TauCeti.LSeries.tendsto_summatory_div_rpow_mul_log_pow_ite_lt_iff`.
+The factor $`1 / a` comes from the Laplace transform $`F(s) / s` of $`t \mapsto S_c(\exp t)`
+({name}`TauCeti.hasLaplace_logSummatory_ofReal`), fed into
+{name}`TauCeti.HigherPoleTauberian.delangeLaplace`. Finitely many negative coefficients are absorbed
+by {name}`LSeriesHasSum.congr_finset`, since the finite Dirichlet polynomial correction is entire
+({name}`LSeries.differentiable_sum_term`), and by
+{name}`TauCeti.LSeries.tendsto_summatory_div_rpow_mul_log_pow_ite_lt_iff`.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) **71**
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) *71*
   (1954), 213–242: Theorem III, §5.2.1, pp. 235–238.
 -/
 
@@ -41,11 +46,11 @@ open scoped Topology
 
 namespace TauCeti.HigherPoleTauberian
 
-/-- **Delange's higher-pole counting theorem at a positive abscissa.** Let `a > 0`, let `c : ℕ → ℝ`
-be eventually nonnegative, and suppose `∑ c n n ^ (-s)` converges to `F s` for `Re s > a` with
-`PoleBoundary F a k A`. Then
-`∑_{1 ≤ n ≤ X} c n / (X ^ a * (log X) ^ k) → A / (a * k!)` as `X → ∞`.
-No sign hypothesis on `A` is needed. See Delange (1954), Theorem III, §5.2.1. -/
+/-- *Delange's higher-pole counting theorem at a positive abscissa.* Let $`a > 0`, let
+$`c : \mathbb{N} \to \mathbb{R}` be eventually nonnegative, and suppose $`\sum c(n) n^{-s}`
+converges to $`F(s)` for $`\operatorname{Re} s > a` with {lean}`PoleBoundary F a k A`. Then
+$`\sum_{1 \le n \le X} c(n) / (X^a (\log X)^k) \to A / (a \cdot k!)` as $`X \to \infty`. No sign
+hypothesis on {lean}`A` is needed. See Delange (1954), Theorem III, §5.2.1. -/
 theorem delangeDirichlet_positiveAbscissa {c : ℕ → ℝ} {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (ha : 0 < a) (hc : ∀ᶠ n in atTop, 0 ≤ c n)
     (hF : ∀ s : ℂ, a < s.re → LSeriesHasSum (fun n ↦ (c n : ℂ)) s (F s))

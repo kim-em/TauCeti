@@ -11,34 +11,44 @@ public import TauCeti.Analysis.Complex.VerticalStrip.Growth
 public import TauCeti.NumberTheory.LSeries.FEPairWithLevel
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
 import TauCeti.Analysis.MellinTransform.StripBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order-one and vertical-strip growth from split Mellin integrals
 
-For Mathlib's `WeakFEPair` and its level-`N` counterpart `TauCeti.FEPairWithLevel`, the entire
-part `Λ₀` is the sum of two Mellin tails over `(1, ∞)`, with the dual argument `k - s` and the
-root number `ε`. If both kernel tails have stretched-exponential decay `=O[atTop]` (which is
-preserved under the level-`N` rescaling `g (· / N)`), these integrals give
-`‖Λ₀(s)‖ ≤ exp (C (1 + ‖s‖) log (2 + ‖s‖))` for a fixed positive `C`. Uniform boundedness on
-every closed vertical strip `a ≤ Re s ≤ b` needs no decay hypothesis: `Λ₀` is the Mellin
-transform of `f_modif`, which converges on all of `ℂ`.
+For Mathlib's {name}`WeakFEPair` and its level-$`N` counterpart {name}`TauCeti.FEPairWithLevel`, the
+entire part $`\Lambda_0` is the sum of two Mellin tails over $`(1, \infty)`, with the dual argument
+$`k - s` and the root number $`\varepsilon`. If both kernel tails have stretched-exponential decay
+$`= O(\cdot)` along {name}`Filter.atTop` (which is preserved under the level-$`N` rescaling
+$`g (\cdot / N)`), these integrals give
+$`\|\Lambda_0(s)\| \le \exp (C (1 + \|s\|) \log (2 + \|s\|))` for a fixed positive $`C`. Uniform
+boundedness on every closed vertical strip $`a \le \operatorname{Re} s \le b` needs no decay
+hypothesis: $`\Lambda_0` is the Mellin transform of {name (full := WeakFEPair.f_modif)}`f_modif`,
+which converges on all of $`\mathbb{C}`.
 
-Passing from `Λ₀` to the pole-cleared entire completion `entireΛ` (or directly to `Λ` when both
-constant terms vanish) yields:
-* global `exp (C (1 + ‖s‖) log (2 + ‖s‖))` norm bounds for vector-valued pairs;
-* `OrderLE _ 1` and `IsFiniteOrder _` for complex-valued pairs;
-* polynomial `HasVerticalStripGrowth` on every closed vertical strip.
+Passing from $`\Lambda_0` to the pole-cleared entire completion
+{name (full := WeakFEPair.entireΛ)}`entireΛ` (or directly to $`\Lambda` when both constant terms
+vanish) yields:
+* global $`\exp (C (1 + \|s\|) \log (2 + \|s\|))` norm bounds for vector-valued pairs;
+* {forward_lean (ns := TauCeti.FEPairWithLevel)}`OrderLE _ 1` and
+  {forward_lean (ns := TauCeti.FEPairWithLevel)}`IsFiniteOrder _` for complex-valued pairs;
+* polynomial {forward_lean (ns := TauCeti.FEPairWithLevel)}`HasVerticalStripGrowth` on every closed
+  vertical strip.
 
 The split identity and norm bounds use Mathlib's Mellin inversion substitution and the upper-tail
-indicator identities of `TauCeti.Analysis.MellinTransform.Basic`. The entire-part construction and
-its functional equation are David Loeffler's Mathlib theory; this file supplies the quantitative
-growth adapter for weak, strong, pole-cleared, and level-`N` pairs.
+indicator identities of {module}`TauCeti.Analysis.MellinTransform.Basic`. The entire-part
+construction and its functional equation are David Loeffler's Mathlib theory; this file supplies the
+quantitative growth adapter for weak, strong, pole-cleared, and level-$`N` pairs.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
-* S. Kebekus, `VD` (`github.com/kebekus/VD`, Apache-2.0): the decay-free strip bound for `Λ₀`
-  is adapted from `WeakFEPair.exists_norm_Λ₀_le`.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
+* S. Kebekus, VD ([github.com/kebekus/VD][VD], Apache-2.0): the decay-free strip bound for
+  $`\Lambda_0` is adapted from the source's strip bound for the norm of $`\Lambda_0`.
+
+[VD]: https://github.com/kebekus/VD
 -/
 
 public section
@@ -143,20 +153,23 @@ theorem _root_.WeakFEPair.orderLE_Λ₀ (P : WeakFEPair ℂ)
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
 /-- The entire part of a weak functional-equation pair is bounded on each closed vertical strip
-`a ≤ Re s ≤ b`: it is the Mellin transform of `f_modif`, which converges everywhere. -/
+$`a \le \operatorname{Re} s \le b`: it is the Mellin transform of
+{name (full := WeakFEPair.f_modif)}`f_modif`, which converges everywhere. -/
 theorem _root_.WeakFEPair.exists_norm_Λ₀_le_of_re_mem_Icc (P : WeakFEPair E) (a b : ℝ) :
     ∃ M, ∀ s : ℂ, s.re ∈ Icc a b → ‖P.Λ₀ s‖ ≤ M :=
   have h (x : ℝ) : MellinConvergent P.f_modif x := (P.isStrongFEPair_toStrongFEPair.hasMellin x).1
   (h a).exists_norm_mellin_le_on_strip (h b)
 
-/-- The entire part `Λ₀` of a complex weak functional-equation pair has polynomial vertical-strip
-growth. -/
+/-- The entire part $`\Lambda_0` of a complex weak functional-equation pair has polynomial
+vertical-strip growth. -/
 theorem _root_.WeakFEPair.hasVerticalStripGrowth_Λ₀ (P : WeakFEPair ℂ) :
     HasVerticalStripGrowth P.Λ₀ :=
   hasVerticalStripGrowth_of_forall_bound P.exists_norm_Λ₀_le_of_re_mem_Icc
 
-/-- A global logarithmic-exponential bound on `Λ₀` transfers to the pole-cleared entire completion
-`entireΛ`, absorbing both the quadratic factor `s (s - k)` and the linear residue terms. -/
+/-- A global logarithmic-exponential bound on $`\Lambda_0` transfers to the pole-cleared entire
+completion {name (full := WeakFEPair.entireΛ)}`entireΛ`, absorbing both the quadratic factor
+$`s(s - k)` and the linear residue terms.
+-/
 theorem _root_.WeakFEPair.exists_norm_entireΛ_le_exp_mul_log_of_Λ₀ (P : WeakFEPair E)
     (hΛ₀ : ∃ C > 0, ∀ s : ℂ, ‖P.Λ₀ s‖ ≤ exp (C * (1 + ‖s‖) * log (2 + ‖s‖))) :
     ∃ C' > 0, ∀ s : ℂ, ‖P.entireΛ s‖ ≤ exp (C' * (1 + ‖s‖) * log (2 + ‖s‖)) := by
@@ -199,7 +212,8 @@ theorem _root_.WeakFEPair.exists_norm_entireΛ_le_exp_mul_log_of_Λ₀ (P : Weak
     _ ≤ _ := mul_exp_mul_one_add_mul_log_two_add_le hD.le (norm_nonneg s)
 
 /-- Stretched-exponential decay of both kernel tails gives a global logarithmic-exponential bound
-for the pole-cleared completion `entireΛ` of a weak functional-equation pair. -/
+for the pole-cleared completion {name (full := WeakFEPair.entireΛ)}`entireΛ` of a weak
+functional-equation pair. -/
 theorem _root_.WeakFEPair.exists_norm_entireΛ_le_exp_mul_log (P : WeakFEPair E)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -208,8 +222,8 @@ theorem _root_.WeakFEPair.exists_norm_entireΛ_le_exp_mul_log (P : WeakFEPair E)
   P.exists_norm_entireΛ_le_exp_mul_log_of_Λ₀
     (P.exists_norm_Λ₀_le_exp_mul_log hc₁ hα₁ hc₂ hα₂ hf hg)
 
-/-- The pole-cleared entire completion `entireΛ` of a complex weak pair has order at most one when
-both kernel tails decay stretched-exponentially. -/
+/-- The pole-cleared entire completion {name (full := WeakFEPair.entireΛ)}`entireΛ` of a complex
+weak pair has order at most one when both kernel tails decay stretched-exponentially. -/
 theorem _root_.WeakFEPair.orderLE_entireΛ (P : WeakFEPair ℂ)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -218,8 +232,8 @@ theorem _root_.WeakFEPair.orderLE_entireΛ (P : WeakFEPair ℂ)
   obtain ⟨C, _, hC⟩ := P.exists_norm_entireΛ_le_exp_mul_log hc₁ hα₁ hc₂ hα₂ hf hg
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
-/-- The pole-cleared entire completion `entireΛ` of a complex weak pair has finite order when both
-kernel tails decay stretched-exponentially. -/
+/-- The pole-cleared entire completion {name (full := WeakFEPair.entireΛ)}`entireΛ` of a complex
+weak pair has finite order when both kernel tails decay stretched-exponentially. -/
 theorem _root_.WeakFEPair.isFiniteOrder_entireΛ (P : WeakFEPair ℂ)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -227,8 +241,8 @@ theorem _root_.WeakFEPair.isFiniteOrder_entireΛ (P : WeakFEPair ℂ)
     IsFiniteOrder P.entireΛ :=
   (P.orderLE_entireΛ hc₁ hα₁ hc₂ hα₂ hf hg).isFiniteOrder
 
-/-- The pole-cleared entire completion `entireΛ` of a complex weak pair has polynomial
-vertical-strip growth. -/
+/-- The pole-cleared entire completion {name (full := WeakFEPair.entireΛ)}`entireΛ` of a complex
+weak pair has polynomial vertical-strip growth. -/
 theorem _root_.WeakFEPair.hasVerticalStripGrowth_entireΛ (P : WeakFEPair ℂ) :
     HasVerticalStripGrowth P.entireΛ := by
   have heq : ∀ s, P.entireΛ s =
@@ -244,8 +258,8 @@ theorem _root_.WeakFEPair.hasVerticalStripGrowth_entireΛ (P : WeakFEPair ℂ) :
 
 section Strong
 
-/-- For a strong functional-equation pair, stretched-exponential decay of `f` and `g` gives a
-global logarithmic-exponential bound directly on the entire completed function `Λ`. -/
+/-- For a strong functional-equation pair, stretched-exponential decay of $`f` and $`g` gives a
+global logarithmic-exponential bound directly on the entire completed function $`\Lambda`. -/
 theorem _root_.IsStrongFEPair.exists_norm_Λ_le_exp_mul_log {P : WeakFEPair E}
     (hP : IsStrongFEPair P) {c₁ α₁ c₂ α₂ : ℝ}
     (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
@@ -256,8 +270,8 @@ theorem _root_.IsStrongFEPair.exists_norm_Λ_le_exp_mul_log {P : WeakFEPair E}
   exact P.exists_norm_Λ₀_le_exp_mul_log hc₁ hα₁ hc₂ hα₂
     (by simpa [hP.hf₀] using hf) (by simpa [hP.hg₀] using hg)
 
-/-- For a complex strong functional-equation pair, stretched-exponential decay of `f` and `g`
-implies that the completed function `Λ` has order at most one. -/
+/-- For a complex strong functional-equation pair, stretched-exponential decay of $`f` and $`g`
+implies that the completed function $`\Lambda` has order at most one. -/
 theorem _root_.IsStrongFEPair.orderLE_Λ {P : WeakFEPair ℂ} (hP : IsStrongFEPair P)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : P.f =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -266,8 +280,8 @@ theorem _root_.IsStrongFEPair.orderLE_Λ {P : WeakFEPair ℂ} (hP : IsStrongFEPa
   obtain ⟨C, _, hC⟩ := hP.exists_norm_Λ_le_exp_mul_log hc₁ hα₁ hc₂ hα₂ hf hg
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
-/-- For a complex strong functional-equation pair, stretched-exponential decay of `f` and `g`
-implies that `Λ` has finite order. -/
+/-- For a complex strong functional-equation pair, stretched-exponential decay of $`f` and $`g`
+implies that $`\Lambda` has finite order. -/
 theorem _root_.IsStrongFEPair.isFiniteOrder_Λ {P : WeakFEPair ℂ} (hP : IsStrongFEPair P)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : P.f =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -275,13 +289,13 @@ theorem _root_.IsStrongFEPair.isFiniteOrder_Λ {P : WeakFEPair ℂ} (hP : IsStro
     IsFiniteOrder P.Λ :=
   (hP.orderLE_Λ hc₁ hα₁ hc₂ hα₂ hf hg).isFiniteOrder
 
-/-- For a strong functional-equation pair, `Λ` is bounded on each closed vertical strip
-`a ≤ Re s ≤ b`. -/
+/-- For a strong functional-equation pair, $`\Lambda` is bounded on each closed vertical strip
+$`a \le \operatorname{Re} s \le b`. -/
 theorem _root_.IsStrongFEPair.exists_norm_Λ_le_of_re_mem_Icc {P : WeakFEPair E}
     (hP : IsStrongFEPair P) (a b : ℝ) : ∃ M, ∀ s : ℂ, s.re ∈ Icc a b → ‖P.Λ s‖ ≤ M :=
   hP.Λ_eq_Λ₀ ▸ P.exists_norm_Λ₀_le_of_re_mem_Icc a b
 
-/-- For a complex strong functional-equation pair, `Λ` has vertical-strip growth. -/
+/-- For a complex strong functional-equation pair, $`\Lambda` has vertical-strip growth. -/
 theorem _root_.IsStrongFEPair.hasVerticalStripGrowth_Λ {P : WeakFEPair ℂ}
     (hP : IsStrongFEPair P) : HasVerticalStripGrowth P.Λ :=
   hasVerticalStripGrowth_of_forall_bound hP.exists_norm_Λ_le_of_re_mem_Icc
@@ -290,8 +304,8 @@ end Strong
 
 namespace FEPairWithLevel
 
-/-- Stretched-exponential decay of `f - f₀` and `g - g₀` gives a global logarithmic-exponential
-bound for the entire part `toWeakFEPair.Λ₀` at any positive level `N`. -/
+/-- Stretched-exponential decay of $`f - f_0` and $`g - g_0` gives a global logarithmic-exponential
+bound for the entire part {lean}`P.toWeakFEPair.Λ₀` at any positive level {name}`N`. -/
 theorem exists_norm_toWeakFEPair_Λ₀_le_exp_mul_log (P : FEPairWithLevel E)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -301,8 +315,8 @@ theorem exists_norm_toWeakFEPair_Λ₀_le_exp_mul_log (P : FEPairWithLevel E)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- At any positive level, `toWeakFEPair.Λ₀` has order at most one when both kernel tails decay
-stretched-exponentially. -/
+/-- At any positive level, {lean}`P.toWeakFEPair.Λ₀` has order at most one when both kernel tails
+decay stretched-exponentially. -/
 theorem orderLE_toWeakFEPair_Λ₀ (P : FEPairWithLevel ℂ)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -312,8 +326,8 @@ theorem orderLE_toWeakFEPair_Λ₀ (P : FEPairWithLevel ℂ)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- With zero constant terms, stretched-exponential decay of `f` and `g` gives a global
-logarithmic-exponential bound directly on `Λ` at any positive level. -/
+/-- With zero constant terms, stretched-exponential decay of {name}`f` and {name}`g` gives a global
+logarithmic-exponential bound directly on {name}`Λ` at any positive level. -/
 theorem exists_norm_Λ_le_exp_mul_log_of_constants_eq_zero (P : FEPairWithLevel E)
     (hf₀ : P.f₀ = 0) (hg₀ : P.g₀ = 0) {c₁ α₁ c₂ α₂ : ℝ}
     (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
@@ -325,8 +339,8 @@ theorem exists_norm_Λ_le_exp_mul_log_of_constants_eq_zero (P : FEPairWithLevel 
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa [Function.comp_def] using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- With zero constant terms, stretched-exponential decay of `f` and `g` implies that `Λ` has
-order at most one at any positive level. -/
+/-- With zero constant terms, stretched-exponential decay of {name}`f` and {name}`g` implies that
+{name}`Λ` has order at most one at any positive level. -/
 theorem orderLE_Λ_of_constants_eq_zero (P : FEPairWithLevel ℂ)
     (hf₀ : P.f₀ = 0) (hg₀ : P.g₀ = 0) {c₁ α₁ c₂ α₂ : ℝ}
     (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
@@ -338,8 +352,8 @@ theorem orderLE_Λ_of_constants_eq_zero (P : FEPairWithLevel ℂ)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa [Function.comp_def] using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- With zero constant terms, stretched-exponential decay of `f` and `g` implies that `Λ` has
-finite order at any positive level. -/
+/-- With zero constant terms, stretched-exponential decay of {name}`f` and {name}`g` implies that
+{name}`Λ` has finite order at any positive level. -/
 theorem isFiniteOrder_Λ_of_constants_eq_zero (P : FEPairWithLevel ℂ)
     (hf₀ : P.f₀ = 0) (hg₀ : P.g₀ = 0) {c₁ α₁ c₂ α₂ : ℝ}
     (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
@@ -351,21 +365,22 @@ theorem isFiniteOrder_Λ_of_constants_eq_zero (P : FEPairWithLevel ℂ)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa [Function.comp_def] using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- With zero constant terms, `Λ` is bounded on every closed vertical strip `a ≤ Re s ≤ b`. -/
+/-- With zero constant terms, {name}`Λ` is bounded on every closed vertical strip
+$`a \le \operatorname{Re} s \le b`. -/
 theorem exists_norm_Λ_le_of_re_mem_Icc_of_constants_eq_zero (P : FEPairWithLevel E)
     (hf₀ : P.f₀ = 0) (hg₀ : P.g₀ = 0) (a b : ℝ) :
     ∃ M, ∀ s : ℂ, s.re ∈ Icc a b → ‖P.Λ s‖ ≤ M := by
   have hP : IsStrongFEPair P.toWeakFEPair := ⟨by simpa using hf₀, by simpa using hg₀⟩
   simpa only [toWeakFEPair_Λ] using hP.exists_norm_Λ_le_of_re_mem_Icc a b
 
-/-- With zero constant terms, `Λ` has vertical-strip growth at any positive level. -/
+/-- With zero constant terms, {name}`Λ` has vertical-strip growth at any positive level. -/
 theorem hasVerticalStripGrowth_Λ_of_constants_eq_zero (P : FEPairWithLevel ℂ)
     (hf₀ : P.f₀ = 0) (hg₀ : P.g₀ = 0) : HasVerticalStripGrowth P.Λ := by
   have hP : IsStrongFEPair P.toWeakFEPair := ⟨by simpa using hf₀, by simpa using hg₀⟩
   simpa only [toWeakFEPair_Λ] using hP.hasVerticalStripGrowth_Λ
 
 /-- Stretched-exponential decay of both kernel tails gives a global logarithmic-exponential bound
-for the pole-cleared entire completion `entireΛ` at level `N`. -/
+for the pole-cleared entire completion {name}`entireΛ` at level {name}`N`. -/
 theorem exists_norm_entireΛ_le_exp_mul_log (P : FEPairWithLevel E)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -375,8 +390,8 @@ theorem exists_norm_entireΛ_le_exp_mul_log (P : FEPairWithLevel E)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- The pole-cleared entire completion `entireΛ` of a complex level-`N` pair has order at most one
-when both kernel tails decay stretched-exponentially. -/
+/-- The pole-cleared entire completion {name}`entireΛ` of a complex level-{name}`N` pair has order
+at most one when both kernel tails decay stretched-exponentially. -/
 theorem orderLE_entireΛ (P : FEPairWithLevel ℂ)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -386,8 +401,8 @@ theorem orderLE_entireΛ (P : FEPairWithLevel ℂ)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- The pole-cleared entire completion `entireΛ` of a complex level-`N` pair has finite order when
-both kernel tails decay stretched-exponentially. -/
+/-- The pole-cleared entire completion {name}`entireΛ` of a complex level-{name}`N` pair has finite
+order when both kernel tails decay stretched-exponentially. -/
 theorem isFiniteOrder_entireΛ (P : FEPairWithLevel ℂ)
     {c₁ α₁ c₂ α₂ : ℝ} (hc₁ : 0 < c₁) (hα₁ : 0 < α₁) (hc₂ : 0 < c₂) (hα₂ : 0 < α₂)
     (hf : (fun u ↦ P.f u - P.f₀) =O[atTop] fun u ↦ exp (-c₁ * u ^ α₁))
@@ -397,8 +412,8 @@ theorem isFiniteOrder_entireΛ (P : FEPairWithLevel ℂ)
     (div_pos hc₂ (rpow_pos_of_pos P.hN α₂)) hα₂ (by simpa using hf)
     (by simpa using isBigO_comp_div_exp_neg_mul_rpow P.hN hg)
 
-/-- The pole-cleared entire completion `entireΛ` of a complex level-`N` pair has polynomial
-vertical-strip growth. -/
+/-- The pole-cleared entire completion {name}`entireΛ` of a complex level-{name}`N` pair has
+polynomial vertical-strip growth. -/
 theorem hasVerticalStripGrowth_entireΛ (P : FEPairWithLevel ℂ) :
     HasVerticalStripGrowth P.entireΛ := by
   simpa only [toWeakFEPair_entireΛ] using P.toWeakFEPair.hasVerticalStripGrowth_entireΛ

@@ -10,36 +10,41 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.MulChar.WeilBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prescribed quadratic-character patterns over finite fields
 
-Let `F` be a finite field of odd characteristic with `q` elements, `A ⊆ F` a finite set and
-`ε : F → ℤ` a choice of signs `±1` on `A`. Weil's bound for multiplicative character sums
-(`MulChar.norm_sum_apply_eval_le`) controls the number `N` of points `x ∉ A` with
-`quadraticChar F (x - a) = ε a` for every `a ∈ A`:
+Let $`F` be a finite field of odd characteristic with $`q` elements, $`A \subseteq F` a finite set
+and $`\varepsilon : F \to \mathbb{Z}` a choice of signs $`\pm1` on $`A`. Weil's bound for
+multiplicative character sums ({name}`MulChar.norm_sum_apply_eval_le`) controls the number $`N` of
+points $`x \notin A` with $`\operatorname{quadraticChar}(F, x - a) = \varepsilon(a)` for every
+$`a \in A`:
 
-`|2 ^ #A * N - q| ≤ (#A * 2 ^ (#A - 1) - 2 ^ #A + 1) * √q + #A * 2 ^ (#A - 1)`.
+$`|2^{\#A} N - q| \le (\#A \cdot 2^{\#A - 1} - 2^{\#A} + 1) \sqrt{q} + \#A \cdot 2^{\#A - 1}`.
 
-Expanding the indicator product `∏_{a ∈ A} (1 + ε a * η(x - a))` over all `x` gives `2 ^ #A * N`,
-plus a boundary contribution from `x ∈ A` in `[0, #A * 2 ^ (#A - 1)]`, and equals `q` plus a sum
-over nonempty subsets `T ⊆ A` of the character sums `∑_x η(∏_{a ∈ T} (x - a))`. Each of these is
-at most `(#T - 1) √q` in absolute value (`TauCeti.abs_sum_prod_quadraticChar_sub_le`); summing over
-the subsets uses `Finset.sum_powerset_card`.
+Expanding the indicator product $`\prod_{a \in A} (1 + \varepsilon(a) \, \eta(x - a))` over all $`x`
+gives $`2^{\#A} N`, plus a boundary contribution from $`x \in A` in $`[0, \#A \cdot 2^{\#A - 1}]`,
+and equals $`q` plus a sum over nonempty subsets $`T \subseteq A` of the character sums
+$`\sum_x \eta(\prod_{a \in T} (x - a))`. Each of these is at most $`(\#T - 1) \sqrt{q}` in absolute
+value ({forward}`TauCeti.abs_sum_prod_quadraticChar_sub_le`); summing over the subsets uses
+{name}`Finset.sum_powerset_card`.
 
 ## Main results
 
-* `TauCeti.abs_sum_prod_quadraticChar_sub_le`: Weil's bound on a nonempty product of shifts
-  of the quadratic character, with the sum taken in `ℤ`.
-* `TauCeti.abs_two_pow_mul_card_filter_quadraticChar_eq_sub_le` counts points realizing
-  a prescribed `±1` quadratic-character pattern on `A` in odd characteristic.
+* {forward}`TauCeti.abs_sum_prod_quadraticChar_sub_le`: Weil's bound on a nonempty product of shifts
+  of the quadratic character, with the sum taken in $`\mathbb{Z}`.
+* {forward}`TauCeti.abs_two_pow_mul_card_filter_quadraticChar_eq_sub_le` counts points realizing
+  a prescribed $`\pm1` quadratic-character pattern on $`A` in odd characteristic.
 
 ## References
 
-* A. Weil, *On some exponential sums*, Proc. Nat. Acad. Sci. U.S.A. 34 (1948), 204–207.
-* R. L. Graham and J. H. Spencer, *A constructive solution to a tournament problem*, Canad. Math.
+* A. Weil, _On some exponential sums_, Proc. Nat. Acad. Sci. U.S.A. 34 (1948), 204–207.
+* R. L. Graham and J. H. Spencer, _A constructive solution to a tournament problem_, Canad. Math.
   Bull. 14 (1971), 45–48 (character-sum indicator product for prescribed quadratic characters).
-* A. Bonato, *The search for n-e.c. graphs*, Contributions to Discrete Mathematics 4 (2009),
+* A. Bonato, _The search for n-e.c. graphs_, Contributions to Discrete Mathematics 4 (2009),
   §3, p. 6 (attribution of the character-sum method to Graham–Spencer, Blass–Exoo–Harary, and
   Bollobás–Thomason).
 -/
@@ -52,8 +57,8 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
-/-- **Weil's bound for shifted quadratic characters.** In odd characteristic, the sum of
-products over a nonempty set `T` of shifts is at most `(#T - 1) √q` in absolute value. -/
+/-- *Weil's bound for shifted quadratic characters.* In odd characteristic, the sum of products over
+a nonempty set {lean}`T` of shifts is at most $`(\#T - 1) \sqrt{q}` in absolute value. -/
 theorem abs_sum_prod_quadraticChar_sub_le (hF : ringChar F ≠ 2) {T : Finset F}
     (hT : T.Nonempty) :
     |((∑ x : F, ∏ a ∈ T, quadraticChar F (x - a) : ℤ) : ℝ)| ≤ ((#T : ℝ) - 1) * √(Nat.card F) := by
@@ -66,8 +71,9 @@ theorem abs_sum_prod_quadraticChar_sub_le (hF : ringChar F ≠ 2) {T : Finset F}
   rwa [hsum, ← Complex.ofReal_intCast, Complex.norm_real, Real.norm_eq_abs] at hw
 
 -- proof-specific: the pattern count subtracts exactly the boundary terms indexed by A.
-/-- For signs `ε a = ±1` on `A`, the boundary sum `∑_{x ∈ A} ∏_{a ∈ A} (1 + ε a * η(x - a))` of
-the indicator products lies in `[0, #A * 2 ^ (#A - 1)]`. -/
+/-- For signs $`\varepsilon a = \pm1` on {lean}`A`, the boundary sum
+$`\sum_{x \in A} \prod_{a \in A} (1 + \varepsilon(a) \, \eta(x - a))` of the indicator products lies
+in {lean}`[0, #A * 2 ^ (#A - 1)]`. -/
 private theorem sum_prod_one_add_mul_quadraticChar_bounds {A : Finset F} {ε : F → ℤ}
     (hε : ∀ a ∈ A, ε a = 1 ∨ ε a = -1) :
     0 ≤ ∑ x ∈ A, ∏ a ∈ A, (1 + ε a * quadraticChar F (x - a)) ∧
@@ -89,8 +95,9 @@ private theorem sum_prod_one_add_mul_quadraticChar_bounds {A : Finset F} {ε : F
   rwa [nsmul_eq_mul] at h
 
 -- proof-specific: only the pattern count needs this normalization away from the shifts.
-/-- For signs `ε a = ±1` on `A` and `x ∉ A`, the indicator product
-`∏_{a ∈ A} (1 + ε a * η(x - a))` is `2 ^ #A` if `x` realizes the pattern `ε` on `A`, else `0`. -/
+/-- For signs $`\varepsilon a = \pm1` on {lean}`A` and $`x \notin A`, the indicator product
+$`\prod_{a \in A} (1 + \varepsilon(a) \, \eta(x - a))` is {lean}`2 ^ #A` if {lean}`x` realizes the
+pattern {lean}`ε` on {lean}`A`, else $`0`. -/
 private theorem prod_one_add_mul_quadraticChar_of_notMem {A : Finset F} {ε : F → ℤ}
     (hε : ∀ a ∈ A, ε a = 1 ∨ ε a = -1) {x : F} (hx : x ∉ A) :
     ∏ a ∈ A, (1 + ε a * quadraticChar F (x - a)) =
@@ -108,8 +115,10 @@ private theorem prod_one_add_mul_quadraticChar_of_notMem {A : Finset F} {ε : F 
       simp_all
 
 -- proof-specific: this error term cancels the boundary correction in the pattern count.
-/-- In odd characteristic, for signs `ε a = ±1` on `A`, the indicator products satisfy
-`|∑_x ∏_{a ∈ A} (1 + ε a * η(x - a)) - q| ≤ (#A * 2 ^ (#A - 1) - 2 ^ #A + 1) √q`. -/
+/-- In odd characteristic, for signs $`\varepsilon a = \pm1` on {lean}`A`, the indicator products
+satisfy
+$`\left|\sum_x \prod_{a \in A} (1 + \varepsilon(a) \, \eta(x - a)) - q\right| \le (\#A \cdot 2^{\#A - 1} - 2^{\#A} + 1) \sqrt{q}`.
+-/
 private theorem abs_sum_prod_one_add_sub_card_le (hF : ringChar F ≠ 2) (A : Finset F) (ε : F → ℤ)
     (hε : ∀ a ∈ A, ε a = 1 ∨ ε a = -1) :
     |((∑ x : F, ∏ a ∈ A, (1 + ε a * quadraticChar F (x - a)) : ℤ) : ℝ) - Nat.card F| ≤
@@ -152,10 +161,12 @@ private theorem abs_sum_prod_one_add_sub_card_le (hF : ringChar F ≠ 2) (A : Fi
         simp only [card_empty, Nat.cast_zero, zero_sub] at hsplit
         linarith
 
-/-- **Prescribed quadratic-character patterns.** Let `F` be a finite field of odd characteristic
-with `q` elements, `A ⊆ F` a finite set, and `ε : F → ℤ` with `ε a = 1` or `ε a = -1` for every
-`a ∈ A`. The number `N` of points `x ∉ A` with `quadraticChar F (x - a) = ε a` for every `a ∈ A`
-satisfies `|2 ^ #A * N - q| ≤ (#A * 2 ^ (#A - 1) - 2 ^ #A + 1) * √q + #A * 2 ^ (#A - 1)`. -/
+/-- *Prescribed quadratic-character patterns.* Let {lean}`F` be a finite field of odd characteristic
+with $`q` elements, $`A \subseteq F` a finite set, and $`\varepsilon : F \to \mathbb{Z}` with
+$`\varepsilon a = 1` or $`\varepsilon a = -1` for every $`a \in A`. The number $`N` of points
+$`x \notin A` with $`\operatorname{quadraticChar}(F, x - a) = \varepsilon(a)` for every $`a \in A`
+satisfies
+{forward_lean}`|2 ^ #A * N - q| ≤ (#A * 2 ^ (#A - 1) - 2 ^ #A + 1) * √q + #A * 2 ^ (#A - 1)`. -/
 theorem abs_two_pow_mul_card_filter_quadraticChar_eq_sub_le (hF : ringChar F ≠ 2)
     (A : Finset F) (ε : F → ℤ) (hε : ∀ a ∈ A, ε a = 1 ∨ ε a = -1) :
     |(2 : ℝ) ^ #A * #{x | x ∉ A ∧ ∀ a ∈ A, quadraticChar F (x - a) = ε a} - Nat.card F| ≤

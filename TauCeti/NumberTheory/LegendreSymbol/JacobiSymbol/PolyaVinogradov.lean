@@ -12,17 +12,23 @@ public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import TauCeti.NumberTheory.DirichletCharacter.PolyaVinogradov
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Conductor
 
+set_option doc.verso true
+
 /-!
 # Cancellation in sums of Jacobi symbols
 
-For a nonsquare odd denominator `m`, sums of `J(-v | m)` over initial intervals satisfy the
-Pólya–Vinogradov bound. Allowing a small loss in the exponent gives a bound in terms of `n`
-when `m` is the odd part of `n`. This is the off-diagonal character sum in a second-moment
+For a nonsquare odd denominator $`m`, sums of $`J(-v \mid m)` over initial intervals satisfy the
+Pólya–Vinogradov bound. Allowing a small loss in the exponent gives a bound in terms of $`n`
+when $`m` is the odd part of $`n`. This is the off-diagonal character sum in a second-moment
 estimate for theta series of quadratic twists.
 
-The statements are those of `New.norm_sum_jacobiSym_le` and
-`New.norm_sum_jacobiSym_ordCompl_le` in `Lib/Analytic/QuadraticTwist.lean` of
+The statements are those of the source's Pólya–Vinogradov bound for Jacobi symbol sums and
+[New.norm_sum_jacobiSym_ordCompl_le][QuadraticTwist-372] in
+[Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[QuadraticTwist-372]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L372
 -/
 
 public section
@@ -48,8 +54,8 @@ theorem norm_sum_Icc_jacobiSym_neg_le {m : ℕ} (hm : Odd m) (hns : ¬IsSquare m
     _ ≤ ‖∑ v ∈ Icc 1 X, χ v‖ := mul_le_of_le_one_left (norm_nonneg _) (χ.norm_le_one _)
     _ ≤ _ := χ.norm_sum_Icc_le_of_ne_one hχ X
 
-/-- If the odd part of `n` is not a square, partial sums of its Jacobi symbol grow at most
-as `n ^ (1/2 + ε)` for every `ε > 0`, uniformly in the length of the sum. -/
+/-- If the odd part of {lean}`n` is not a square, partial sums of its Jacobi symbol grow at most
+as $`n^{1/2 + \varepsilon}` for every $`\varepsilon > 0`, uniformly in the length of the sum. -/
 theorem norm_sum_Icc_jacobiSym_neg_ordCompl_two_le {n : ℕ} {ε : ℝ} (hε : 0 < ε)
     (hns : ¬IsSquare (ordCompl[2] n)) (X : ℕ) :
     ‖∑ v ∈ Icc 1 X, (jacobiSym (-(v : ℤ)) (ordCompl[2] n) : ℂ)‖ ≤

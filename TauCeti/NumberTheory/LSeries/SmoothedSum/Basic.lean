@@ -12,58 +12,66 @@ public import TauCeti.Analysis.MellinTransform.SmoothCutoff
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothed coefficient sums as Mellin inverses
 
-A Dirichlet series `∑ aᵢ pᵢ⁻ˢ` that converges absolutely on the line `Re s = σ` determines every
-smoothed sum of its coefficients by a vertical integral. If `F` is integrable on that line, then
-for `x > 0`
+A Dirichlet series $`\sum a_i p_i^{-s}` that converges absolutely on the line
+$`\operatorname{Re} s = \sigma` determines every smoothed sum of its coefficients by a vertical
+integral. If $`F` is integrable on that line, then for $`x > 0`
 
-`∑ᵢ aᵢ · mellinInv σ F (pᵢ x) = mellinInv σ (fun s ↦ F(s) ∑ᵢ aᵢ pᵢ⁻ˢ) x`:
+$`\sum_i a_i \cdot \operatorname{mellinInv}(\sigma, F)(p_i x) = \operatorname{mellinInv}(\sigma, s \mapsto F(s) \sum_i a_i p_i^{-s})(x)`:
 
-the weight `mellinInv σ F` evaluated at the points `pᵢ x` is summed against the coefficients by
-multiplying `F` with the series. The interchange of the sum and the integral is justified by the
-absolute convergence of the series on the line and the integrability of `F` there.
+the weight $`\operatorname{mellinInv}(\sigma, F)` evaluated at the points $`p_i x` is summed against
+the coefficients by multiplying $`F` with the series. The interchange of the sum and the integral is
+justified by the absolute convergence of the series on the line and the integrability of $`F` there.
 
 Two weights are recorded.
 
-* For `F = Γ` Mellin inversion gives `e^{-y}` (`Complex.mellinInv_Gamma`), so the exponentially
-  smoothed sum `∑ᵢ aᵢ e^{-pᵢ x}` is `mellinInv σ (fun s ↦ Γ(s) ∑ᵢ aᵢ pᵢ⁻ˢ) x`, the inverse of
-  Mathlib's `hasSum_mellin`. Shifting the line of integration to the left of a pole of the series
-  and estimating the shifted integral is the smoothing argument behind Goldfeld's proof of
-  Siegel's lower bound for `L(1, χ)`.
-* For `F` the Mellin transform of the smoothed cutoff `χ_ε = smoothCutoff ν ε` of a `C¹` bump `ν`,
-  Mellin inversion gives `χ_ε` itself, so
-  `∑ₙ a(n) χ_ε(n / X) = mellinInv σ (fun s ↦ L(a, s) · mellin χ_ε s) X⁻¹`, that is
-  `(2πi)⁻¹ ∫_{(σ)} L(a, s) 𝓜χ_ε(s) Xˢ ds`. The sum is finite, since `χ_ε` vanishes at `0` and on
-  `[2^ε, ∞)`. For coefficients with `|a(n)| ≤ B log(n + 1)` the smoothed sum differs from the sharp
-  sum `∑_{n ≤ X} a(n)` by at most `3B (2εX + 1) log X`: the two weights agree off the window
-  `(2^{-ε}X, 2^ε X)`, which holds at most `2εX + 1` integers. With `a = Λ` this compares the
-  smoothed Chebyshev function with `ψ`. Moving the line of integration into a zero-free region
-  of `L(a, s)` turns these identities into prime number theorems with an error term.
+* For $`F = \Gamma` Mellin inversion gives $`e^{-y}` ({name}`Complex.mellinInv_Gamma`), so the
+  exponentially smoothed sum $`\sum_i a_i e^{-p_i x}` is
+  $`\operatorname{mellinInv}(\sigma, s \mapsto \Gamma(s) \sum_i a_i p_i^{-s})(x)`, the inverse of
+  Mathlib's {name (scope := "Mathlib.NumberTheory.LSeries.MellinEqDirichlet")}`hasSum_mellin`.
+  Shifting the line of integration to the left of a pole of the series and estimating the shifted
+  integral is the smoothing argument behind Goldfeld's proof of Siegel's lower bound for
+  $`L(1, \chi)`.
+* For $`F` the Mellin transform of the smoothed cutoff
+  $`\chi_{\varepsilon} = \operatorname{smoothCutoff}(\nu, \varepsilon)` of a $`C^1` bump $`\nu`,
+  Mellin inversion gives $`\chi_{\varepsilon}` itself, so
+  $`\sum_n a(n) \chi_{\varepsilon}(n / X) = \operatorname{mellinInv}(\sigma, s \mapsto L(a, s) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s))(X^{-1})`,
+  that is $`(2\pi i)^{-1} \int_{(\sigma)} L(a, s) \mathcal{M}\chi_{\varepsilon}(s) X^s \, ds`. The
+  sum is finite, since $`\chi_{\varepsilon}` vanishes at $`0` and on $`[2^{\varepsilon}, \infty)`.
+  For coefficients with $`|a(n)| \le B \log(n + 1)` the smoothed sum differs from the sharp sum
+  $`\sum_{n \le X} a(n)` by at most $`3B (2\varepsilon X + 1) \log X`: the two weights agree off the
+  window $`(2^{-\varepsilon}X, 2^{\varepsilon} X)`, which holds at most $`2\varepsilon X + 1`
+  integers. With $`a = \Lambda` this compares the smoothed Chebyshev function with $`\psi`. Moving
+  the line of integration into a zero-free region of $`L(a, s)` turns these identities into prime
+  number theorems with an error term.
 
 ## Main results
 
-* `TauCeti.hasSum_mul_mellinInv`: the smoothed sum of a general Dirichlet series against the
-  weight `mellinInv σ F`.
-* `TauCeti.LSeries.hasSum_mul_mellinInv`: the same formula for `LSeries`.
-* `TauCeti.hasSum_mellinInv_Gamma_mul`, `TauCeti.LSeries.hasSum_mellinInv_Gamma_mul_LSeries`: the
-  exponentially smoothed sums.
-* `TauCeti.LSeries.hasSum_mul_smoothCutoff`: the sum `∑ₙ a(n) χ_ε(n / X)` as an inverse Mellin
-  integral.
-* `TauCeti.norm_sum_sub_tsum_mul_smoothCutoff_le`: comparison of the smoothed sum with the sharp
-  sum.
-* `TauCeti.norm_psi_sub_tsum_vonMangoldt_mul_smoothCutoff_le`: the same for `ψ`.
+* {forward}`TauCeti.hasSum_mul_mellinInv`: the smoothed sum of a general Dirichlet series against
+  the weight $`\operatorname{mellinInv}(\sigma, F)`.
+* {forward}`TauCeti.LSeries.hasSum_mul_mellinInv`: the same formula for {name}`LSeries`.
+* {forward}`TauCeti.hasSum_mellinInv_Gamma_mul`,
+  {forward}`TauCeti.LSeries.hasSum_mellinInv_Gamma_mul_LSeries`: the exponentially smoothed sums.
+* {forward}`TauCeti.LSeries.hasSum_mul_smoothCutoff`: the sum
+  $`\sum_n a(n) \chi_{\varepsilon}(n / X)` as an inverse Mellin integral.
+* {forward}`TauCeti.norm_sum_sub_tsum_mul_smoothCutoff_le`: comparison of the smoothed sum with the
+  sharp sum.
+* {forward}`TauCeti.norm_psi_sub_tsum_vonMangoldt_mul_smoothCutoff_le`: the same for $`\psi`.
 
 ## References
 
-* D. Goldfeld, *A simple proof of Siegel's theorem*, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
-* H. Iwaniec, E. Kowalski, *Analytic Number Theory*, §5.9 (Siegel's theorem by smoothing with
-  `Γ(s) xˢ`).
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd* blueprint, §4.5 (Definition 4.5.2,
+* D. Goldfeld, _A simple proof of Siegel's theorem_, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
+* H. Iwaniec, E. Kowalski, _Analytic Number Theory_, §5.9 (Siegel's theorem by smoothing with
+  $`\Gamma(s) x^s`).
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_ blueprint, §4.5 (Definition 4.5.2,
   Theorems 4.5.2 and 4.5.3, the smoothed Chebyshev function),
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>.
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`.
 -/
 
 public section
@@ -73,10 +81,10 @@ open Complex hiding exp continuous_exp
 
 namespace TauCeti
 
-/-- **Smoothed sums of a Dirichlet series.** If `∑ aᵢ pᵢ⁻ˢ` converges absolutely on the line
-`Re s = σ` and `F` is integrable on that line, then for `x > 0` the sum of the coefficients
-weighted by `mellinInv σ F` at the points `pᵢ x` is the Mellin inverse on that line of
-`F(s) ∑ᵢ aᵢ pᵢ⁻ˢ`. -/
+/-- *Smoothed sums of a Dirichlet series.* If $`\sum a_i p_i^{-s}` converges absolutely on the line
+$`\operatorname{Re} s = \sigma` and {lean}`F` is integrable on that line, then for $`x > 0` the sum
+of the coefficients weighted by {lean}`mellinInv σ F` at the points $`p_i x` is the Mellin inverse
+on that line of $`F(s) \sum_i a_i p_i^{-s}`. -/
 theorem hasSum_mul_mellinInv {ι : Type*} [Countable ι] {a : ι → ℂ} {p : ι → ℝ} {σ : ℝ}
     {F : ℂ → ℂ} (hF : VerticalIntegrable F σ) (hp : ∀ i, a i = 0 ∨ 0 < p i)
     (h_sum : Summable fun i ↦ ‖a i‖ / p i ^ σ) {x : ℝ} (hx : 0 < x) :
@@ -120,9 +128,11 @@ theorem hasSum_mul_mellinInv {ι : Type*} [Countable ι] {a : ι → ℂ} {p : �
   simp only [g, mellinInv, smul_eq_mul, integral_const_mul]
   rw [mul_smul_comm]
 
-/-- **Exponentially smoothed sums of a Dirichlet series.** If `∑ aᵢ pᵢ⁻ˢ` converges absolutely on
-the line `Re s = σ > 0`, then for `x > 0` the exponentially smoothed sum `∑ᵢ aᵢ e^{-pᵢ x}` is the
-Mellin inverse on that line of `Γ(s) ∑ᵢ aᵢ pᵢ⁻ˢ`. This is the inverse of `hasSum_mellin`. -/
+/-- *Exponentially smoothed sums of a Dirichlet series.* If $`\sum a_i p_i^{-s}` converges
+absolutely on the line $`\operatorname{Re} s = \sigma > 0`, then for $`x > 0` the exponentially
+smoothed sum $`\sum_i a_i e^{-p_i x}` is the Mellin inverse on that line of
+$`\Gamma(s) \sum_i a_i p_i^{-s}`. This is the inverse of
+{name (scope := "Mathlib.NumberTheory.LSeries.MellinEqDirichlet")}`hasSum_mellin`. -/
 theorem hasSum_mellinInv_Gamma_mul {ι : Type*} [Countable ι] {a : ι → ℂ} {p : ι → ℝ} {σ : ℝ}
     (hp : ∀ i, a i = 0 ∨ 0 < p i) (hσ : 0 < σ) (h_sum : Summable fun i ↦ ‖a i‖ / p i ^ σ)
     {x : ℝ} (hx : 0 < x) :
@@ -136,10 +146,11 @@ theorem hasSum_mellinInv_Gamma_mul {ι : Type*} [Countable ι] {a : ι → ℂ} 
   · simp [h]
   · rw [mellinInv_Gamma hσ (mul_pos h hx), neg_mul]
 
-/-- **Smoothed sums of an `LSeries`.** If the L-series of `f` converges absolutely on the line
-`Re s = σ` and `F` is integrable on that line, then for `x > 0` the sum `∑ₙ f(n) · w(n x)` with
-the weight `w = mellinInv σ F` is the Mellin inverse on that line of `F(s) L(f, s)`. The value
-`f 0` plays no role, since `w(0) = 0`. -/
+/-- *Smoothed sums of an {name}`LSeries`.* If the L-series of {lean}`f` converges absolutely on the
+line $`\operatorname{Re} s = \sigma` and {lean}`F` is integrable on that line, then for $`x > 0` the
+sum $`\sum_n f(n) \cdot w(n x)` with the weight $`w = \operatorname{mellinInv}(\sigma, F)` is the
+Mellin inverse on that line of $`F(s) L(f, s)`. The value {lean}`f 0` plays no role, since
+$`w(0) = 0`. -/
 theorem LSeries.hasSum_mul_mellinInv {f : ℕ → ℂ} {σ : ℝ} {F : ℂ → ℂ}
     (hF : VerticalIntegrable F σ) (hs : LSeriesSummable f σ) {x : ℝ} (hx : 0 < x) :
     HasSum (fun n : ℕ ↦ f n * mellinInv σ F (n * x))
@@ -162,9 +173,9 @@ theorem LSeries.hasSum_mul_mellinInv {f : ℕ → ℂ} {σ : ℝ} {F : ℂ → �
     rcases eq_or_ne n 0 with rfl | hn <;> simp [a, *]
   · simp only [hL]
 
-/-- **Smoothed sums of an `LSeries`.** If `f 0 = 0` and the L-series of `f` converges absolutely on
-the line `Re s = σ > 0`, then for `x > 0` the smoothed sum `∑ₙ f(n) e^{-n x}` is the Mellin
-inverse on that line of `Γ(s) L(f, s)`. -/
+/-- *Smoothed sums of an {name}`LSeries`.* If {lean}`f 0 = 0` and the L-series of {lean}`f`
+converges absolutely on the line $`\operatorname{Re} s = \sigma > 0`, then for $`x > 0` the smoothed
+sum $`\sum_n f(n) e^{-n x}` is the Mellin inverse on that line of $`\Gamma(s) L(f, s)`. -/
 theorem LSeries.hasSum_mellinInv_Gamma_mul_LSeries {f : ℕ → ℂ} (hf : f 0 = 0) {σ : ℝ}
     (hσ : 0 < σ) (hs : LSeriesSummable f σ) {x : ℝ} (hx : 0 < x) :
     HasSum (fun n : ℕ ↦ f n * rexp (-n * x)) (mellinInv σ (fun s ↦ Gamma s * LSeries f s) x) := by
@@ -176,12 +187,16 @@ theorem LSeries.hasSum_mellinInv_Gamma_mul_LSeries {f : ℕ → ℂ} (hf : f 0 =
   · simp [hf]
   · rw [mellinInv_Gamma hσ (by positivity), neg_mul]
 
-/-- **The smoothed summatory function as an inverse Mellin integral.** Let `ν` be of class `C¹` on
-`(0, ∞)` and vanishing there off `[1/2, 2]`, `ε > 0`, and let the L-series of `f` converge
-absolutely on the line `Re s = σ > 0`. For `X > 0` the sum of `f(n)` weighted by the smoothed cutoff
-`χ_ε = smoothCutoff ν ε` at `n / X` is the inverse Mellin integral on that line of
-`L(f, s) · mellin χ_ε s`, evaluated at `X⁻¹`: it is `(2πi)⁻¹ ∫_{(σ)} L(f, s) 𝓜χ_ε(s) Xˢ ds`. The
-sum has finitely many nonzero terms, since `χ_ε` vanishes at `0` and on `[2^ε, ∞)`. -/
+/-- *The smoothed summatory function as an inverse Mellin integral.* Let {lean}`ν` be of class
+$`C^1` on $`(0, \infty)` and vanishing there off $`[1/2, 2]`, $`\varepsilon > 0`, and let the
+L-series of {lean}`f` converge absolutely on the line $`\operatorname{Re} s = \sigma > 0`. For
+$`X > 0` the sum of $`f(n)` weighted by the smoothed cutoff
+$`\chi_{\varepsilon} = \operatorname{smoothCutoff}(\nu, \varepsilon)` at $`n / X` is the inverse
+Mellin integral on that line of $`L(f, s) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s)`,
+evaluated at $`X^{-1}`: it is
+$`(2\pi i)^{-1} \int_{(\sigma)} L(f, s) \mathcal{M}\chi_{\varepsilon}(s) X^s \, ds`. The sum has
+finitely many nonzero terms, since $`\chi_{\varepsilon}` vanishes at $`0` and on
+$`[2^{\varepsilon}, \infty)`. -/
 theorem LSeries.hasSum_mul_smoothCutoff {f : ℕ → ℂ} {ν : ℝ → ℝ} {ε σ X : ℝ}
     (hν : ContDiffOn ℝ 1 ν (Ioi 0)) (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hε : 0 < ε) (hσ : 0 < σ) (hs : LSeriesSummable f σ) (hX : 0 < X) :
@@ -196,8 +211,8 @@ theorem LSeries.hasSum_mul_smoothCutoff {f : ℕ → ℂ} {ν : ℝ → ℝ} {ε
   · simp
   · rw [mellinInv_mellin_smoothCutoff hν hνs hε hσ (by positivity), div_eq_mul_inv]
 
-/-- Outside the window `(2^{-ε}X, 2^ε X)` the sharp weight `1_{0 < n ≤ X}` and the smoothed weight
-`χ_ε(n / X)` of a bump agree. -/
+/-- Outside the window $`(2^{-\varepsilon}X, 2^{\varepsilon} X)` the sharp weight $`1_{0 < n \le X}`
+and the smoothed weight $`\chi_{\varepsilon}(n / X)` of a bump agree. -/
 private lemma sharp_sub_smoothCutoff_eq_zero {ν : ℝ → ℝ}
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) {ε X : ℝ} (hε : 0 < ε) (hX : 0 < X) (c : ℂ) {n : ℕ}
@@ -218,7 +233,7 @@ private lemma sharp_sub_smoothCutoff_eq_zero {ν : ℝ → ℝ}
     rw [smoothCutoff_eq_zero hνs hε ((le_div_iff₀ hX).mpr hn)]
     simp [hnot]
 
-/-- On the window the sharp and smoothed weights of a bump differ by at most `1`. -/
+/-- On the window the sharp and smoothed weights of a bump differ by at most $`1`. -/
 private lemma norm_sharp_sub_smoothCutoff_le {ν : ℝ → ℝ} (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) {ε X : ℝ} (hε : 0 < ε) (c : ℂ) (n : ℕ) :
     ‖(if n ∈ Finset.Ioc 0 ⌊X⌋₊ then c else 0) - c * smoothCutoff ν ε (n / X)‖ ≤ ‖c‖ := by
@@ -232,7 +247,7 @@ private lemma norm_sharp_sub_smoothCutoff_le {ν : ℝ → ℝ} (hν0 : ∀ x > 
     exact mul_le_of_le_one_right (norm_nonneg _) hχ1
 
 /-- The difference of the sharp and the smoothed sum is a sum over the integers of the window
-`(2^{-ε}X, 2^ε X)`. -/
+$`(2^{-\varepsilon}X, 2^{\varepsilon} X)`. -/
 private lemma sum_sub_tsum_mul_smoothCutoff_eq {f : ℕ → ℂ} {ν : ℝ → ℝ}
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hνm : ∫ x in Ioi 0, ν x / x = 1) {ε X : ℝ}
     (hε : 0 < ε) (hε1 : ε ≤ 1) (hX : 0 < X) :
@@ -262,11 +277,13 @@ private lemma sum_sub_tsum_mul_smoothCutoff_eq {f : ℕ → ℂ} {ν : ℝ → �
   rw [hmemT, not_and_or, not_lt, not_lt] at hn
   exact sharp_sub_smoothCutoff_eq_zero hνs hνm hε hX (f n) hn
 
-/-- **The smoothed sum against the sharp sum.** Let `ν` be a bump (`ν ≥ 0` on `(0, ∞)`,
-vanishing there off `[1/2, 2]`, of `dx/x`-mass `1`), `0 < ε ≤ 1` and `X ≥ 2`. If
-`‖f(n)‖ ≤ B log(n + 1)` for `n ≥ 1`, then the sharp sum `∑_{0 < n ≤ X} f(n)` and the smoothed sum
-`∑ₙ f(n) χ_ε(n / X)` differ by at most `3B (2εX + 1) log X`. The two weights agree off
-`(2^{-ε}X, 2^ε X)`, which holds at most `2εX + 1` integers, and differ by at most `1` on it. -/
+/-- *The smoothed sum against the sharp sum.* Let {lean}`ν` be a bump ($`\nu \ge 0` on
+$`(0, \infty)`, vanishing there off $`[1/2, 2]`, of $`dx/x`-mass $`1`), $`0 < \varepsilon \le 1` and
+$`X \ge 2`. If $`\|f(n)\| \le B \log(n + 1)` for $`n \ge 1`, then the sharp sum
+$`\sum_{0 < n \le X} f(n)` and the smoothed sum $`\sum_n f(n) \chi_{\varepsilon}(n / X)` differ by
+at most $`3B (2\varepsilon X + 1) \log X`. The two weights agree off
+$`(2^{-\varepsilon}X, 2^{\varepsilon} X)`, which holds at most $`2\varepsilon X + 1` integers, and
+differ by at most $`1` on it. -/
 theorem norm_sum_sub_tsum_mul_smoothCutoff_le {f : ℕ → ℂ} {B : ℝ}
     (hf : ∀ n : ℕ, 1 ≤ n → ‖f n‖ ≤ B * Real.log (n + 1)) {ν : ℝ → ℝ} (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hνm : ∫ x in Ioi 0, ν x / x = 1) {ε X : ℝ}
@@ -311,9 +328,10 @@ theorem norm_sum_sub_tsum_mul_smoothCutoff_le {f : ℕ → ℂ} {B : ℝ}
         exact mul_nonneg (by positivity) (Real.log_nonneg (by linarith))
     _ = 3 * B * (2 * ε * X + 1) * Real.log X := by ring
 
-/-- **The smoothed Chebyshev function against `ψ`.** For a bump `ν`, `0 < ε ≤ 1` and `X ≥ 2`, the
-sum `∑ₙ Λ(n) χ_ε(n / X)` differs from Chebyshev's `ψ(X) = ∑_{n ≤ X} Λ(n)` by at most
-`3 (2εX + 1) log X`. -/
+/-- *The smoothed Chebyshev function against $`\psi`.* For a bump {lean}`ν`,
+$`0 < \varepsilon \le 1` and $`X \ge 2`, the sum $`\sum_n \Lambda(n) \chi_{\varepsilon}(n / X)`
+differs from Chebyshev's $`\psi(X) = \sum_{n \le X} \Lambda(n)` by at most
+$`3 (2\varepsilon X + 1) \log X`. -/
 theorem norm_psi_sub_tsum_vonMangoldt_mul_smoothCutoff_le {ν : ℝ → ℝ} (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hνm : ∫ x in Ioi 0, ν x / x = 1) {ε X : ℝ}
     (hε : 0 < ε) (hε1 : ε ≤ 1) (hX : 2 ≤ X) :

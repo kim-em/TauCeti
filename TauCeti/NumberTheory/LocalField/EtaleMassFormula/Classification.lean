@@ -11,78 +11,91 @@ import Mathlib.FieldTheory.IsSepClosed
 import TauCeti.GroupTheory.GroupAction.Orbit.ENNReal
 import TauCeti.NumberTheory.LocalField.Unramified.Factorization
 import TauCeti.NumberTheory.LocalField.Unramified.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of finite local-field extensions by their unramified part
 
-Every finite extension `L/K` of a nonarchimedean local field `K` of degree `n` has a unique maximal
-unramified subextension `L₀/K`, of degree `f = f(L/K)` dividing `n`, over which `L` is totally
-ramified of degree `e = n / f`. Up to `K`-isomorphism, `L₀` is the unique unramified extension `F`
-of `K` of degree `f`.
+Every finite extension $`L/K` of a nonarchimedean local field $`K` of degree $`n` has a unique
+maximal unramified subextension $`L_0/K`, of degree $`f = f(L/K)` dividing $`n`, over which $`L` is
+totally ramified of degree $`e = n / f`. Up to $`K`-isomorphism, $`L_0` is the unique unramified
+extension $`F` of $`K` of degree $`f`.
 
-Fix an unramified extension `F/K` (writing `f = [F : K]`) and a degree `e : ℕ`, and let
-`TotallyRamifiedClass F e` be the type of `F`-isomorphism classes of totally ramified extensions of
-`F` of degree `e`. Transport of structure gives a left action of `F ≃ₐ[K] F` on
-`TotallyRamifiedClass F e`, and forgetting the `F`-algebra structure down to `K` sends a class `x`
-to `x.restrictScalars K : FiniteExtensionClass K`.
+Fix an unramified extension $`F/K` (writing $`f = [F : K]`) and a degree $`e : \mathbb{N}`, and let
+{forward}`TauCeti.TotallyRamifiedClass` $`F` $`e` be the type of $`F`-isomorphism classes of totally
+ramified extensions of $`F` of degree $`e`. Transport of structure gives a left action of the
+group $`\operatorname{Aut}_K(F)` of $`K`-algebra automorphisms of $`F` on
+{forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`, and forgetting the $`F`-algebra structure down
+to $`K` sends a class $`x` to {forward}`TauCeti.TotallyRamifiedClass.restrictScalars` $`K` $`x` in
+{name}`TauCeti.FiniteExtensionClass` $`K`.
 
-This file proves that `restrictScalars K` descends to a bijection from the Galois orbit space
-`MulAction.orbitRel.Quotient (F ≃ₐ[K] F) (TotallyRamifiedClass F e)` onto the `K`-isomorphism
-classes of extensions of `K` of degree `f * e` and residue degree `f`, and establishes the
-accompanying stabilizer, orbit-size, automorphism-count, and `ℝ≥0∞` weighted class-sum identities:
+This file proves that {forward}`TauCeti.TotallyRamifiedClass.restrictScalars` to $`K` descends to a
+bijection from the Galois orbit space {name}`MulAction.orbitRel.Quotient` of this action onto the
+$`K`-isomorphism classes of extensions of $`K` of degree $`f \cdot e` and residue degree $`f`, and
+establishes the accompanying stabilizer, orbit-size, automorphism-count, and
+$`\mathbb{R}\ge0\infty` weighted class-sum identities:
 
-* for `x : TotallyRamifiedClass F e`, `#Orb(x) · #Stab(x) = [F : K]` and
-  `#Aut_K(x.restrictScalars K) = #Aut_F(x) · #Stab(x)`;
-* consequently, summing `w(c) / #Aut_K(c)` over the `K`-isomorphism classes of degree `f * e` and
-  residue degree `f` gives `[F : K]⁻¹ · ∑' x : TotallyRamifiedClass F e, w(x.restrictScalars K) /
-  #Aut_F(x)`.
+* for $`x` in {forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`,
+  $`\#\operatorname{Orb}(x) \cdot \#\operatorname{Stab}(x) = [F : K]` and
+  $`\#\operatorname{Aut}_K(\operatorname{restrictScalars}(x, K)) = \#\operatorname{Aut}_F(x) \cdot \#\operatorname{Stab}(x)`;
+* consequently, summing $`w(c) / \#\operatorname{Aut}_K(c)` over the $`K`-isomorphism classes of
+  degree $`f \cdot e` and residue degree $`f` gives
+  $`[F : K]^{-1} \cdot \sum_{x \in \operatorname{TotallyRamifiedClass}(F, e)} w(\operatorname{restrictScalars}(x, K)) / \#\operatorname{Aut}_F(x)`.
 
-Separability is preserved and reflected by `restrictScalars K` over an unramified base, so the
-same classification restricts to separable extension classes, where `{x : TotallyRamifiedClass F e
-// x.IsSeparable}` is canonically equivalent to any `IsRepresentativeSet e R` inside
-`totallyRamifiedOfDegree F e`.
+Separability is preserved and reflected by {forward}`TauCeti.TotallyRamifiedClass.restrictScalars`
+to $`K` over an unramified base, so the same classification restricts to separable extension
+classes, where the subtype of separable classes $`x` in {forward}`TauCeti.TotallyRamifiedClass` $`F`
+$`e` is canonically equivalent to any {name}`TauCeti.IsRepresentativeSet` $`e` $`R` inside
+$`\operatorname{totallyRamifiedOfDegree}(F, e)`.
 
 ## Main definitions
 
-* `TauCeti.TotallyRamifiedClass F e`: `F`-isomorphism classes of totally ramified extensions of a
-  nonarchimedean local field `F` of degree `e`.
-* `TauCeti.TotallyRamifiedClass.ofExtension`: class of an explicit totally ramified extension `L/F`
-  of degree `e`.
-* `TauCeti.TotallyRamifiedClass.ofTotallyRamifiedOfDegree`: canonical surjection from
-  `totallyRamifiedOfDegree F e` onto `{x : TotallyRamifiedClass F e // x.IsSeparable}`.
-* `TauCeti.IsRepresentativeSet.equivSeparableTotallyRamifiedClass`: canonical equivalence between a
-  set of representatives `R` of `σ_F(e)` and `{x : TotallyRamifiedClass F e // x.IsSeparable}`.
-* `TauCeti.TotallyRamifiedClass.restrictScalars`: restriction of scalars from `F` to `K`.
-* `TauCeti.totallyRamifiedOrbitEquiv` and `TauCeti.totallyRamifiedOrbitEquivOfDvd`: the orbit-space
-  classification of `K`-extension classes of fixed degree and residue degree.
-* `TauCeti.separableTotallyRamifiedOrbitEquiv` and
-  `TauCeti.separableTotallyRamifiedOrbitEquivOfDvd`: the separable restriction of the orbit-space
-  classification.
-* `TauCeti.extensionClassFinrankEquivSigma` and
-  `TauCeti.separableExtensionClassFinrankEquivSigma`: decomposition of degree-`n` extension classes
-  by their residue degree `f ∣ n`.
+* {forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`: $`F`-isomorphism classes of totally ramified
+  extensions of a nonarchimedean local field $`F` of degree $`e`.
+* {forward}`TauCeti.TotallyRamifiedClass.ofExtension`: class of an explicit totally ramified
+  extension $`L/F` of degree $`e`.
+* {forward}`TauCeti.TotallyRamifiedClass.ofTotallyRamifiedOfDegree`: canonical surjection from
+  $`\operatorname{totallyRamifiedOfDegree}(F, e)` onto
+  the subtype of separable classes $`x` in {forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`.
+* {forward}`TauCeti.IsRepresentativeSet.equivSeparableTotallyRamifiedClass`: canonical equivalence
+  between a set of representatives $`R` of $`\sigma_F(e)` and
+  the subtype of separable classes $`x` in {forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`.
+* {forward}`TauCeti.TotallyRamifiedClass.restrictScalars`: restriction of scalars from $`F` to $`K`.
+* {forward}`TauCeti.totallyRamifiedOrbitEquiv` and
+  {forward}`TauCeti.totallyRamifiedOrbitEquivOfDvd`: the orbit-space classification of
+  $`K`-extension classes of fixed degree and residue degree.
+* {forward}`TauCeti.separableTotallyRamifiedOrbitEquiv` and
+  {forward}`TauCeti.separableTotallyRamifiedOrbitEquivOfDvd`: the separable restriction of the
+  orbit-space classification.
+* {forward}`TauCeti.extensionClassFinrankEquivSigma` and
+  {forward}`TauCeti.separableExtensionClassFinrankEquivSigma`: decomposition of degree-$`n`
+  extension classes by their residue degree $`f \mid n`.
 
 ## Main results
 
-* `TauCeti.TotallyRamifiedClass.restrictScalars_eq_restrictScalars_iff`: over a normal extension
-  `F/K`, two totally ramified `F`-extension classes have the same underlying `K`-class if and only
-  if they lie in the same `(F ≃ₐ[K] F)`-orbit.
-* `TauCeti.exists_totallyRamifiedClass_restrictScalars_eq`: every `K`-extension class of degree
-  `[F : K] * e` and residue degree `[F : K]` arises by restricting scalars from
-  `TotallyRamifiedClass F e`.
-* `TauCeti.TotallyRamifiedClass.natCard_orbit_mul_natCard_stabilizer_eq_finrank` and
-  `TauCeti.TotallyRamifiedClass.natCardAut_restrictScalars`: orbit-stabilizer (for Galois `F/K`)
-  and automorphism-count (for normal `F/K`) formulas for totally ramified extension classes.
-* `TauCeti.tsum_extensionClass_inertiaDegree_div_natCardAut` and
-  `TauCeti.tsum_separable_extensionClass_inertiaDegree_div_natCardAut`: `ℝ≥0∞` weighted class-sum
-  reductions from `K`-extension classes of residue degree `[F : K]` to `TotallyRamifiedClass F e`.
+* {forward}`TauCeti.TotallyRamifiedClass.restrictScalars_eq_restrictScalars_iff`: over a normal
+  extension $`F/K`, two totally ramified $`F`-extension classes have the same underlying $`K`-class
+  if and only if they lie in the same ($`F \simeq_{K\text{-alg}} F`)-orbit.
+* {forward}`TauCeti.exists_totallyRamifiedClass_restrictScalars_eq`: every $`K`-extension class of
+  degree $`[F : K] \cdot e` and residue degree $`[F : K]` arises by restricting scalars from
+  {forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`.
+* {forward}`TauCeti.TotallyRamifiedClass.natCard_orbit_mul_natCard_stabilizer_eq_finrank` and
+  {forward}`TauCeti.TotallyRamifiedClass.natCardAut_restrictScalars`: orbit-stabilizer (for Galois
+  $`F/K`) and automorphism-count (for normal $`F/K`) formulas for totally ramified extension
+  classes.
+* {forward}`TauCeti.tsum_extensionClass_inertiaDegree_div_natCardAut` and
+  {forward}`TauCeti.tsum_separable_extensionClass_inertiaDegree_div_natCardAut`:
+  $`\mathbb{R}\ge0\infty` weighted class-sum reductions from $`K`-extension classes of residue
+  degree $`[F : K]` to {forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §4 and Chapter III, §5.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §4 and Chapter III, §5.
 -/
 
 public section
@@ -96,16 +109,16 @@ namespace TauCeti
 
 universe u v w
 
-/-- `TotallyRamifiedClass F e` is the type of `F`-algebra isomorphism classes of totally ramified
-extensions of degree `e` of a nonarchimedean local field `F`. -/
+/-- {lean}`TotallyRamifiedClass F e` is the type of {lean}`F`-algebra isomorphism classes of totally
+ramified extensions of degree {lean}`e` of a nonarchimedean local field {lean}`F`. -/
 @[ext]
 structure TotallyRamifiedClass (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] (e : ℕ) : Type u where
-  /-- The underlying `F`-isomorphism class of finite field extensions. -/
+  /-- The underlying {lean}`F`-isomorphism class of finite field extensions. -/
   toExtensionClass : FiniteExtensionClass F
-  /-- The extension has degree `e` over `F`. -/
+  /-- The extension has degree {lean}`e` over {lean}`F`. -/
   finrank_eq : toExtensionClass.finrank = e
-  /-- The extension is totally ramified over `F`. -/
+  /-- The extension is totally ramified over {lean}`F`. -/
   isTotallyRamified : toExtensionClass.IsTotallyRamified
 
 attribute [simp] TotallyRamifiedClass.finrank_eq TotallyRamifiedClass.isTotallyRamified
@@ -118,56 +131,58 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {e : ℕ}
 
 /-- A totally ramified extension class is uniquely determined by its underlying
-`FiniteExtensionClass F`. -/
+{lean}`FiniteExtensionClass F`. -/
 theorem toExtensionClass_injective :
     Function.Injective (toExtensionClass (F := F) (e := e)) :=
   fun _ _ ↦ TotallyRamifiedClass.ext
 
-/-- Every class in `TotallyRamifiedClass F e` has residue degree `1` over `F`. -/
+/-- Every class in {lean}`TotallyRamifiedClass F e` has residue degree $`1` over {lean}`F`. -/
 @[simp]
 theorem inertiaDegree_toExtensionClass (x : TotallyRamifiedClass F e) :
     x.toExtensionClass.inertiaDegree = 1 :=
   FiniteExtensionClass.isTotallyRamified_iff_inertiaDegree_eq_one.1 x.isTotallyRamified
 
-/-- Every class in `TotallyRamifiedClass F e` has ramification index `e` over `F`. -/
+/-- Every class in {lean}`TotallyRamifiedClass F e` has ramification index {lean}`e` over {lean}`F`.
+-/
 @[simp]
 theorem ramificationIndex_toExtensionClass (x : TotallyRamifiedClass F e) :
     x.toExtensionClass.ramificationIndex = e :=
   (FiniteExtensionClass.isTotallyRamified_iff_ramificationIndex_eq_finrank.1
     x.isTotallyRamified).trans x.finrank_eq
 
-/-- If `TotallyRamifiedClass F e` is nonempty, then `0 < e`. -/
+/-- If {lean}`TotallyRamifiedClass F e` is nonempty, then $`0 < e`. -/
 theorem pos (x : TotallyRamifiedClass F e) : 0 < e :=
   x.finrank_eq ▸ x.toExtensionClass.finrank_pos
 
-/-- If `TotallyRamifiedClass F e` is nonempty, then `e ≠ 0`. -/
+/-- If {lean}`TotallyRamifiedClass F e` is nonempty, then $`e \ne 0`. -/
 theorem ne_zero (x : TotallyRamifiedClass F e) : e ≠ 0 :=
   x.pos.ne'
 
-/-- There are no totally ramified extension classes of degree `0`. -/
+/-- There are no totally ramified extension classes of degree $`0`. -/
 instance isEmpty_zero : IsEmpty (TotallyRamifiedClass F 0) :=
   ⟨fun x ↦ x.ne_zero rfl⟩
 
 variable (F) in
-/-- The trivial totally ramified class of degree `1`, represented by `F` itself. -/
+/-- The trivial totally ramified class of degree $`1`, represented by {lean}`F` itself. -/
 def self : TotallyRamifiedClass F 1 :=
   ⟨FiniteExtensionClass.self F, FiniteExtensionClass.finrank_self,
     FiniteExtensionClass.isTotallyRamified_self⟩
 
-/-- The underlying `FiniteExtensionClass F` of `TotallyRamifiedClass.self F` is
-`FiniteExtensionClass.self F`. -/
+/-- The underlying {lean}`FiniteExtensionClass F` of {lean}`TotallyRamifiedClass.self F` is
+{lean}`FiniteExtensionClass.self F`. -/
 @[simp]
 theorem toExtensionClass_self : (self F).toExtensionClass = FiniteExtensionClass.self F := (rfl)
 
-/-- `TotallyRamifiedClass.self F` is the unique totally ramified extension class of degree `1`. -/
+/-- {lean}`TotallyRamifiedClass.self F` is the unique totally ramified extension class of degree
+$`1`. -/
 instance instUniqueOne : Unique (TotallyRamifiedClass F 1) where
   default := self F
   uniq x := TotallyRamifiedClass.ext
     ((FiniteExtensionClass.finrank_eq_one_iff.1 x.finrank_eq).trans toExtensionClass_self.symm)
 
 variable (F) in
-/-- The `TotallyRamifiedClass F e` of an explicit compatible totally ramified extension `L/F` of
-degree `e`. -/
+/-- The {lean}`TotallyRamifiedClass F e` of an explicit compatible totally ramified extension $`L/F`
+of degree {lean}`e`. -/
 def ofExtension (L : Type v) [Field L] [ValuativeRel L] [TopologicalSpace L]
     [IsNonarchimedeanLocalField L] [Algebra F L] [ValuativeExtension F L]
     (he : Module.finrank F L = e) (hL : IsTotallyRamified F L) : TotallyRamifiedClass F e :=
@@ -175,8 +190,8 @@ def ofExtension (L : Type v) [Field L] [ValuativeRel L] [TopologicalSpace L]
   ⟨FiniteExtensionClass.mk F L, (FiniteExtensionClass.finrank_mk L).trans he,
     (FiniteExtensionClass.isTotallyRamified_mk_iff L).2 hL⟩
 
-/-- The underlying `FiniteExtensionClass F` of `ofExtension F L he hL` is
-`FiniteExtensionClass.mk F L`. -/
+/-- The underlying {lean}`FiniteExtensionClass F` of {lean}`ofExtension F L he hL` is
+{name}`FiniteExtensionClass.mk` applied to {lean}`F` and {lean}`L`. -/
 @[simp]
 theorem toExtensionClass_ofExtension (L : Type v) [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra F L] [ValuativeExtension F L]
@@ -184,8 +199,8 @@ theorem toExtensionClass_ofExtension (L : Type v) [Field L] [ValuativeRel L]
     haveI : Module.Finite F L := finite_of_valuativeExtension F L
     (ofExtension F L he hL).toExtensionClass = FiniteExtensionClass.mk F L := (rfl)
 
-/-- Two degree-`e` totally ramified extensions of `F` define the same `TotallyRamifiedClass F e`
-if and only if they are `F`-isomorphic. -/
+/-- Two degree-{lean}`e` totally ramified extensions of {lean}`F` define the same
+{lean}`TotallyRamifiedClass F e` if and only if they are {lean}`F`-isomorphic. -/
 @[simp]
 theorem ofExtension_eq_ofExtension_iff (L₁ : Type v) (L₂ : Type w)
     [Field L₁] [ValuativeRel L₁] [TopologicalSpace L₁] [IsNonarchimedeanLocalField L₁]
@@ -200,8 +215,9 @@ theorem ofExtension_eq_ofExtension_iff (L₁ : Type v) (L₂ : Type w)
   rw [TotallyRamifiedClass.ext_iff, toExtensionClass_ofExtension, toExtensionClass_ofExtension,
     FiniteExtensionClass.mk_eq_mk_iff]
 
-/-- Elimination principle for `TotallyRamifiedClass F e`: every class is `ofExtension F L he hL`
-for a compatible totally ramified local-field extension `L : Type u` of degree `e`. -/
+/-- Elimination principle for {lean}`TotallyRamifiedClass F e`: every class is {name}`ofExtension`
+applied to $`F`, $`L`, $`he` and $`hL` for a compatible totally ramified local-field extension $`L`
+in {lean}`Type u` of degree {lean}`e`. -/
 @[elab_as_elim]
 theorem induction_on {motive : TotallyRamifiedClass F e → Prop} (x : TotallyRamifiedClass F e)
     (h : ∀ (L : Type u) [Field L] [ValuativeRel L] [TopologicalSpace L]
@@ -214,16 +230,17 @@ theorem induction_on {motive : TotallyRamifiedClass F e → Prop} (x : TotallyRa
   rw [FiniteExtensionClass.isTotallyRamified_mk_iff] at hc_tot
   exact h L hc_deg hc_tot
 
-/-- A totally ramified extension class is separable over `F` when its underlying extension class is
-separable. -/
+/-- A totally ramified extension class is separable over {lean}`F` when its underlying extension
+class is separable. -/
 def IsSeparable (x : TotallyRamifiedClass F e) : Prop :=
   x.toExtensionClass.IsSeparable
 
-/-- Definitional unfolding of `TotallyRamifiedClass.IsSeparable` via `toExtensionClass`. -/
+/-- Definitional unfolding of {name}`TotallyRamifiedClass.IsSeparable` via {name}`toExtensionClass`.
+-/
 theorem isSeparable_def (x : TotallyRamifiedClass F e) :
     x.IsSeparable ↔ x.toExtensionClass.IsSeparable := (Iff.rfl)
 
-/-- `ofExtension F L he hL` is separable if and only if `L/F` is separable. -/
+/-- {lean}`ofExtension F L he hL` is separable if and only if $`L/F` is separable. -/
 @[simp]
 theorem isSeparable_ofExtension_iff (L : Type v) [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra F L] [ValuativeExtension F L]
@@ -232,15 +249,17 @@ theorem isSeparable_ofExtension_iff (L : Type v) [Field L] [ValuativeRel L]
   have : Module.Finite F L := finite_of_valuativeExtension F L
   rw [isSeparable_def, toExtensionClass_ofExtension, FiniteExtensionClass.isSeparable_mk_iff]
 
-/-- The cardinality `#Aut_F(L)` of the `F`-automorphism group of any representative of `x`. -/
+/-- The cardinality $`\#\operatorname{Aut}_F(L)` of the {lean}`F`-automorphism group of any
+representative of {lean}`x`. -/
 def natCardAut (x : TotallyRamifiedClass F e) : ℕ :=
   x.toExtensionClass.natCardAut
 
-/-- Definitional unfolding of `TotallyRamifiedClass.natCardAut` via `toExtensionClass`. -/
+/-- Definitional unfolding of {name}`TotallyRamifiedClass.natCardAut` via {name}`toExtensionClass`.
+-/
 theorem natCardAut_def (x : TotallyRamifiedClass F e) :
     x.natCardAut = x.toExtensionClass.natCardAut := (rfl)
 
-/-- The automorphism count of `ofExtension F L he hL` is `Nat.card (L ≃ₐ[F] L)`. -/
+/-- The automorphism count of {lean}`ofExtension F L he hL` is {lean}`Nat.card (L ≃ₐ[F] L)`. -/
 @[simp]
 theorem natCardAut_ofExtension (L : Type v) [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra F L] [ValuativeExtension F L]
@@ -260,8 +279,9 @@ theorem natCardAut_ne_zero (x : TotallyRamifiedClass F e) : x.natCardAut ≠ 0 :
 
 section SeparableClosure
 
-/-- Canonical map sending a member `L` of `σ_F(e) = totallyRamifiedOfDegree F e` to its separable
-totally ramified `F`-isomorphism class. -/
+/-- Canonical map sending a member {lean}`L` of
+$`\sigma_F(e) = \operatorname{totallyRamifiedOfDegree}(F, e)` to its separable totally ramified
+{lean}`F`-isomorphism class. -/
 def ofTotallyRamifiedOfDegree (L : totallyRamifiedOfDegree F e) :
     {x : TotallyRamifiedClass F e // x.IsSeparable} :=
   let hL := mem_totallyRamifiedOfDegree_iff.1 L.property
@@ -274,25 +294,28 @@ def ofTotallyRamifiedOfDegree (L : totallyRamifiedOfDegree F e) :
     (isSeparable_ofExtension_iff L.val hL.1 ((L.val.isTotallyRamified_iff).1 hL.2)).2
       (Algebra.isSeparable_tower_bot_of_isSeparable F L.val (SeparableClosure F))⟩
 
-/-- For `L : totallyRamifiedOfDegree F e`, the underlying `FiniteExtensionClass F` of
-`ofTotallyRamifiedOfDegree L` is `mk F L.1`. -/
+/-- For {lean}`L : totallyRamifiedOfDegree F e`, the underlying {lean}`FiniteExtensionClass F` of
+{lean}`ofTotallyRamifiedOfDegree L` is {name}`FiniteExtensionClass.mk` applied to {lean}`F` and
+{lean}`L.1`. -/
 @[simp]
 theorem toExtensionClass_ofTotallyRamifiedOfDegree (L : totallyRamifiedOfDegree F e) :
     haveI : Module.Finite F L.val := (mem_totallyRamifiedOfDegree_iff.1 L.property).2.finite
     (ofTotallyRamifiedOfDegree L).val.toExtensionClass = FiniteExtensionClass.mk F L.val := (rfl)
 
-/-- The automorphism count of `ofTotallyRamifiedOfDegree L` is `Nat.card (L.1 ≃ₐ[F] L.1)`.
+/-- The automorphism count of {lean}`ofTotallyRamifiedOfDegree L` is
+{lean}`Nat.card (L.1 ≃ₐ[F] L.1)`.
 
-Not a `simp` lemma: on the right-hand side, `simp` tries `Nat.card_eq_fintype_card`, whose
-`Fintype` search on the automorphism group times out in large environments. -/
+Not a {tactic}`simp` lemma: on the right-hand side, {tactic}`simp` tries
+{name}`Nat.card_eq_fintype_card`, whose {name}`Fintype` search on the automorphism group times out
+in large environments. -/
 theorem natCardAut_ofTotallyRamifiedOfDegree (L : totallyRamifiedOfDegree F e) :
     (ofTotallyRamifiedOfDegree L).val.natCardAut = Nat.card (L.val ≃ₐ[F] L.val) := by
   have : Module.Finite F L.val := (mem_totallyRamifiedOfDegree_iff.1 L.property).2.finite
   rw [natCardAut_def, toExtensionClass_ofTotallyRamifiedOfDegree,
     FiniteExtensionClass.natCardAut_mk]
 
-/-- Two members of `totallyRamifiedOfDegree F e` map to the same separable `TotallyRamifiedClass F
-e` if and only if they are `F`-isomorphic. -/
+/-- Two members of {lean}`totallyRamifiedOfDegree F e` map to the same separable
+{lean}`TotallyRamifiedClass F e` if and only if they are {lean}`F`-isomorphic. -/
 @[simp]
 theorem ofTotallyRamifiedOfDegree_eq_iff (L M : totallyRamifiedOfDegree F e) :
     ofTotallyRamifiedOfDegree L = ofTotallyRamifiedOfDegree M ↔ Nonempty (L.val ≃ₐ[F] M.val) := by
@@ -301,8 +324,8 @@ theorem ofTotallyRamifiedOfDegree_eq_iff (L M : totallyRamifiedOfDegree F e) :
   rw [Subtype.ext_iff, TotallyRamifiedClass.ext_iff, toExtensionClass_ofTotallyRamifiedOfDegree,
     toExtensionClass_ofTotallyRamifiedOfDegree, FiniteExtensionClass.mk_eq_mk_iff]
 
-/-- Every separable class in `TotallyRamifiedClass F e` arises from an intermediate field in
-`totallyRamifiedOfDegree F e` inside `SeparableClosure F`. -/
+/-- Every separable class in {lean}`TotallyRamifiedClass F e` arises from an intermediate field in
+{lean}`totallyRamifiedOfDegree F e` inside {lean}`SeparableClosure F`. -/
 theorem ofTotallyRamifiedOfDegree_surjective :
     Function.Surjective (ofTotallyRamifiedOfDegree (F := F) (e := e)) := by
   rintro ⟨x, hx⟩
@@ -336,8 +359,8 @@ section RepresentativeSet
 variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {e : ℕ} {R : Set (IntermediateField F (SeparableClosure F))}
 
-/-- Any set of representatives `R` of the `F`-isomorphism classes in `σ_F(e)` is canonically
-equivalent to the separable classes in `TotallyRamifiedClass F e`. -/
+/-- Any set of representatives {lean}`R` of the {lean}`F`-isomorphism classes in $`\sigma_F(e)` is
+canonically equivalent to the separable classes in {lean}`TotallyRamifiedClass F e`. -/
 def IsRepresentativeSet.equivSeparableTotallyRamifiedClass (hR : IsRepresentativeSet e R) :
     R ≃ {x : TotallyRamifiedClass F e // x.IsSeparable} :=
   Equiv.ofBijective
@@ -354,8 +377,8 @@ def IsRepresentativeSet.equivSeparableTotallyRamifiedClass (hR : IsRepresentativ
         (TotallyRamifiedClass.ofTotallyRamifiedOfDegree_eq_iff ⟨M, hR.subset hM⟩ L).2
           ⟨eLM.symm⟩⟩⟩
 
-/-- Evaluating `hR.equivSeparableTotallyRamifiedClass` on `M : R` sends it to
-`TotallyRamifiedClass.ofTotallyRamifiedOfDegree ⟨M.1, hR.subset M.2⟩`. -/
+/-- Evaluating {lean}`hR.equivSeparableTotallyRamifiedClass` on $`M : R` sends it to
+{lean}`TotallyRamifiedClass.ofTotallyRamifiedOfDegree ⟨M.1, hR.subset M.2⟩`. -/
 @[simp]
 theorem IsRepresentativeSet.equivSeparableTotallyRamifiedClass_apply
     (hR : IsRepresentativeSet e R) (M : R) :
@@ -373,7 +396,8 @@ variable {K : Type u} {F : Type v}
   [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
   [Algebra K F] [ValuativeExtension K F] {e : ℕ}
 
-/-- Transport of structure gives a left action of `F ≃ₐ[K] F` on `TotallyRamifiedClass F e`. -/
+/-- Transport of structure gives a left action of {lean}`F ≃ₐ[K] F` on
+{lean}`TotallyRamifiedClass F e`. -/
 instance instMulActionAlgEquiv : MulAction (F ≃ₐ[K] F) (TotallyRamifiedClass F e) where
   smul τ x :=
     ⟨τ • x.toExtensionClass,
@@ -382,45 +406,48 @@ instance instMulActionAlgEquiv : MulAction (F ≃ₐ[K] F) (TotallyRamifiedClass
   one_smul x := TotallyRamifiedClass.ext (one_smul (F ≃ₐ[K] F) x.toExtensionClass)
   mul_smul τ₁ τ₂ x := TotallyRamifiedClass.ext (mul_smul τ₁ τ₂ x.toExtensionClass)
 
-/-- `toExtensionClass` is equivariant for the `(F ≃ₐ[K] F)`-action. -/
+/-- {name}`toExtensionClass` is equivariant for the {lean}`(F ≃ₐ[K] F)`-action. -/
 @[simp]
 theorem toExtensionClass_smul (τ : F ≃ₐ[K] F) (x : TotallyRamifiedClass F e) :
     (τ • x).toExtensionClass = τ • x.toExtensionClass := (rfl)
 
-/-- The `(F ≃ₐ[K] F)`-action on `TotallyRamifiedClass F e` preserves and reflects separability. -/
+/-- The {lean}`(F ≃ₐ[K] F)`-action on {lean}`TotallyRamifiedClass F e` preserves and reflects
+separability. -/
 @[simp]
 theorem isSeparable_smul_iff (τ : F ≃ₐ[K] F) (x : TotallyRamifiedClass F e) :
     (τ • x).IsSeparable ↔ x.IsSeparable := by
   rw [isSeparable_def, isSeparable_def, toExtensionClass_smul,
     FiniteExtensionClass.isSeparable_smul_iff]
 
-/-- The `(F ≃ₐ[K] F)`-action on `TotallyRamifiedClass F e` preserves the `F`-automorphism count. -/
+/-- The {lean}`(F ≃ₐ[K] F)`-action on {lean}`TotallyRamifiedClass F e` preserves the
+{lean}`F`-automorphism count. -/
 @[simp]
 theorem natCardAut_smul (τ : F ≃ₐ[K] F) (x : TotallyRamifiedClass F e) :
     (τ • x).natCardAut = x.natCardAut := by
   rw [natCardAut_def, natCardAut_def, toExtensionClass_smul, FiniteExtensionClass.natCardAut_smul]
 
-/-- The stabilizer of `x : TotallyRamifiedClass F e` in `F ≃ₐ[K] F` coincides with the stabilizer
-of `x.toExtensionClass`. -/
+/-- The stabilizer of {lean}`x : TotallyRamifiedClass F e` in {lean}`F ≃ₐ[K] F` coincides with the
+stabilizer of {lean}`x.toExtensionClass`. -/
 theorem stabilizer_eq_stabilizer_toExtensionClass (x : TotallyRamifiedClass F e) :
     MulAction.stabilizer (F ≃ₐ[K] F) x =
       MulAction.stabilizer (F ≃ₐ[K] F) x.toExtensionClass := by
   ext τ; simp [MulAction.mem_stabilizer_iff, TotallyRamifiedClass.ext_iff]
 
 variable (K) in
-/-- Restriction of scalars sends a totally ramified `F`-extension class to its underlying
-`K`-extension class. -/
+/-- Restriction of scalars sends a totally ramified {lean}`F`-extension class to its underlying
+{lean}`K`-extension class. -/
 def restrictScalars (x : TotallyRamifiedClass F e) : FiniteExtensionClass K :=
   haveI : Module.Finite K F := finite_of_valuativeExtension K F
   x.toExtensionClass.restrictScalars K
 
-/-- Definitional unfolding of `TotallyRamifiedClass.restrictScalars` via `toExtensionClass`. -/
+/-- Definitional unfolding of {name}`TotallyRamifiedClass.restrictScalars` via
+{name}`toExtensionClass`. -/
 theorem restrictScalars_def (x : TotallyRamifiedClass F e) :
     haveI : Module.Finite K F := finite_of_valuativeExtension K F
     x.restrictScalars K = x.toExtensionClass.restrictScalars K := (rfl)
 
-/-- Restricting scalars of `ofExtension F L he hL` along a tower `K/F/L` gives
-`FiniteExtensionClass.mk K L`. -/
+/-- Restricting scalars of {lean}`ofExtension F L he hL` along a tower $`K/F/L` gives
+{name}`FiniteExtensionClass.mk` applied to {lean}`K` and {lean}`L`. -/
 @[simp]
 theorem restrictScalars_ofExtension (L : Type w) [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [Algebra F L]
@@ -435,16 +462,16 @@ theorem restrictScalars_ofExtension (L : Type w) [Field L] [ValuativeRel L]
   rw [restrictScalars_def, toExtensionClass_ofExtension,
     FiniteExtensionClass.restrictScalars_mk (F := F) K L]
 
-/-- Restricting scalars of `x : TotallyRamifiedClass F e` down to `K` produces a `K`-extension
-class of degree `[F : K] * e`. -/
+/-- Restricting scalars of {lean}`x : TotallyRamifiedClass F e` down to {lean}`K` produces a
+{lean}`K`-extension class of degree $`[F : K] \cdot e`. -/
 @[simp]
 theorem finrank_restrictScalars (x : TotallyRamifiedClass F e) :
     (x.restrictScalars K).finrank = Module.finrank K F * e := by
   have : Module.Finite K F := finite_of_valuativeExtension K F
   rw [restrictScalars_def, FiniteExtensionClass.finrank_restrictScalars, x.finrank_eq]
 
-/-- Restricting scalars from `F` to `K` is invariant under the `(F ≃ₐ[K] F)`-action on
-`TotallyRamifiedClass F e`. -/
+/-- Restricting scalars from {lean}`F` to {lean}`K` is invariant under the
+{lean}`(F ≃ₐ[K] F)`-action on {lean}`TotallyRamifiedClass F e`. -/
 @[simp]
 theorem restrictScalars_smul (τ : F ≃ₐ[K] F) (x : TotallyRamifiedClass F e) :
     (τ • x).restrictScalars K = x.restrictScalars K := by
@@ -452,16 +479,16 @@ theorem restrictScalars_smul (τ : F ≃ₐ[K] F) (x : TotallyRamifiedClass F e)
   rw [restrictScalars_def, restrictScalars_def, toExtensionClass_smul,
     FiniteExtensionClass.restrictScalars_smul]
 
-/-- **Tower law for separability of totally ramified extension classes.** `x.restrictScalars K` is
-separable over `K` if and only if both `F/K` and `x` are separable. -/
+/-- *Tower law for separability of totally ramified extension classes.* {lean}`x.restrictScalars K`
+is separable over {lean}`K` if and only if both $`F/K` and {lean}`x` are separable. -/
 theorem isSeparable_restrictScalars_iff (x : TotallyRamifiedClass F e) :
     (x.restrictScalars K).IsSeparable ↔ Algebra.IsSeparable K F ∧ x.IsSeparable := by
   have : Module.Finite K F := finite_of_valuativeExtension K F
   rw [restrictScalars_def, FiniteExtensionClass.isSeparable_restrictScalars_iff, isSeparable_def]
 
-/-- **Orbit characterization of `restrictScalars` over a normal base.** When `F/K` is normal, two
-totally ramified `F`-extension classes induce the same `K`-extension class if and only if they lie
-in the same `(F ≃ₐ[K] F)`-orbit. -/
+/-- *Orbit characterization of {name}`restrictScalars` over a normal base.* When $`F/K` is normal,
+two totally ramified {lean}`F`-extension classes induce the same {lean}`K`-extension class if and
+only if they lie in the same {lean}`(F ≃ₐ[K] F)`-orbit. -/
 theorem restrictScalars_eq_restrictScalars_iff [Normal K F] (x y : TotallyRamifiedClass F e) :
     x.restrictScalars K = y.restrictScalars K ↔ ∃ τ : F ≃ₐ[K] F, τ • x = y := by
   have : Module.Finite K F := finite_of_valuativeExtension K F
@@ -469,8 +496,8 @@ theorem restrictScalars_eq_restrictScalars_iff [Normal K F] (x y : TotallyRamifi
     FiniteExtensionClass.restrictScalars_eq_restrictScalars_iff]
   simp [TotallyRamifiedClass.ext_iff]
 
-/-- **Orbit-stabilizer identity for `TotallyRamifiedClass F e`.** For a Galois extension `F/K`, the
-orbit size of `x` under `F ≃ₐ[K] F` times its stabilizer size equals `[F : K]`. -/
+/-- *Orbit-stabilizer identity for {lean}`TotallyRamifiedClass F e`.* For a Galois extension $`F/K`,
+the orbit size of {lean}`x` under {lean}`F ≃ₐ[K] F` times its stabilizer size equals $`[F : K]`. -/
 theorem natCard_orbit_mul_natCard_stabilizer_eq_finrank [IsGalois K F]
     (x : TotallyRamifiedClass F e) :
     Nat.card (MulAction.orbit (F ≃ₐ[K] F) x) *
@@ -479,8 +506,10 @@ theorem natCard_orbit_mul_natCard_stabilizer_eq_finrank [IsGalois K F]
   rw [← Nat.card_prod, Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup (F ≃ₐ[K] F) x),
     IsGalois.card_aut_eq_finrank K F]
 
-/-- **Automorphism count in a tower with normal bottom step.** For `x : TotallyRamifiedClass F e`
-over a normal extension `F/K`, `#Aut_K(x.restrictScalars K) = #Aut_F(x) · #Stab(x)`. -/
+/-- *Automorphism count in a tower with normal bottom step.* For
+{lean}`x : TotallyRamifiedClass F e` over a normal extension $`F/K`,
+$`\#\operatorname{Aut}_K(\operatorname{restrictScalars}(x, K)) = \#\operatorname{Aut}_F(x) \cdot \#\operatorname{Stab}(x)`.
+-/
 theorem natCardAut_restrictScalars [Normal K F] (x : TotallyRamifiedClass F e) :
     (x.restrictScalars K).natCardAut =
       x.natCardAut * Nat.card (MulAction.stabilizer (F ≃ₐ[K] F) x) := by
@@ -488,22 +517,22 @@ theorem natCardAut_restrictScalars [Normal K F] (x : TotallyRamifiedClass F e) :
   rw [restrictScalars_def, FiniteExtensionClass.natCardAut_restrictScalars, natCardAut_def,
     stabilizer_eq_stabilizer_toExtensionClass]
 
-/-- Transport of structure by `F ≃ₐ[K] F` restricts to the subtype of separable totally ramified
-classes. -/
+/-- Transport of structure by {lean}`F ≃ₐ[K] F` restricts to the subtype of separable totally
+ramified classes. -/
 instance instMulActionSeparable :
     MulAction (F ≃ₐ[K] F) {x : TotallyRamifiedClass F e // x.IsSeparable} where
   smul τ x := ⟨τ • x.val, (isSeparable_smul_iff τ x.val).2 x.property⟩
   one_smul x := Subtype.ext (one_smul (F ≃ₐ[K] F) x.val)
   mul_smul τ₁ τ₂ x := Subtype.ext (mul_smul τ₁ τ₂ x.val)
 
-/-- Coercion from separable totally ramified classes to `TotallyRamifiedClass F e` is
-`(F ≃ₐ[K] F)`-equivariant. -/
+/-- Coercion from separable totally ramified classes to {lean}`TotallyRamifiedClass F e` is
+{lean}`(F ≃ₐ[K] F)`-equivariant. -/
 @[simp]
 theorem coe_smul_separable (τ : F ≃ₐ[K] F) (x : {x : TotallyRamifiedClass F e // x.IsSeparable}) :
     (τ • x).val = τ • x.val := (rfl)
 
-/-- The stabilizer of a separable totally ramified class in `F ≃ₐ[K] F` equals the stabilizer of
-its underlying `TotallyRamifiedClass F e`. -/
+/-- The stabilizer of a separable totally ramified class in {lean}`F ≃ₐ[K] F` equals the stabilizer
+of its underlying {lean}`TotallyRamifiedClass F e`. -/
 theorem stabilizer_separable_eq (x : {x : TotallyRamifiedClass F e // x.IsSeparable}) :
     MulAction.stabilizer (F ≃ₐ[K] F) x = MulAction.stabilizer (F ≃ₐ[K] F) x.val := by
   ext τ; simp [MulAction.mem_stabilizer_iff, Subtype.ext_iff]
@@ -512,8 +541,8 @@ section UnramifiedBase
 
 variable [IsUnramified K F]
 
-/-- Over an unramified base `F/K`, restricting scalars of `x : TotallyRamifiedClass F e` yields a
-`K`-extension class of residue degree `[F : K]`. -/
+/-- Over an unramified base $`F/K`, restricting scalars of {lean}`x : TotallyRamifiedClass F e`
+yields a {lean}`K`-extension class of residue degree $`[F : K]`. -/
 @[simp]
 theorem inertiaDegree_restrictScalars (x : TotallyRamifiedClass F e) :
     (x.restrictScalars K).inertiaDegree = Module.finrank K F := by
@@ -521,8 +550,8 @@ theorem inertiaDegree_restrictScalars (x : TotallyRamifiedClass F e) :
   rw [restrictScalars_def, FiniteExtensionClass.inertiaDegree_restrictScalars,
     x.inertiaDegree_toExtensionClass, mul_one, IsUnramified.inertiaDegree_eq_finrank]
 
-/-- Over an unramified base `F/K`, restricting scalars of `x : TotallyRamifiedClass F e` yields a
-`K`-extension class of ramification index `e`. -/
+/-- Over an unramified base $`F/K`, restricting scalars of {lean}`x : TotallyRamifiedClass F e`
+yields a {lean}`K`-extension class of ramification index {lean}`e`. -/
 @[simp]
 theorem ramificationIndex_restrictScalars (x : TotallyRamifiedClass F e) :
     (x.restrictScalars K).ramificationIndex = e := by
@@ -543,9 +572,10 @@ variable (K : Type u) (F : Type v)
   [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
   [Algebra K F] [ValuativeExtension K F] [IsUnramified K F]
 
-/-- **Surjectivity of `TotallyRamifiedClass.restrictScalars`.** Every `K`-extension class `c` of
-degree `[F : K] * e` and residue degree `[F : K]` is `x.restrictScalars K` for some
-`x : TotallyRamifiedClass F e`. -/
+/-- *Surjectivity of {name}`TotallyRamifiedClass.restrictScalars`.* Every {lean}`K`-extension class
+{lean}`c` of degree $`[F : K] \cdot e` and residue degree $`[F : K]` is
+{name}`TotallyRamifiedClass.restrictScalars` of $`x` to {lean}`K` for some $`x` in
+{forward}`TauCeti.TotallyRamifiedClass` $`F` $`e`. -/
 theorem exists_totallyRamifiedClass_restrictScalars_eq {e : ℕ} {c : FiniteExtensionClass K}
     (hdeg : c.finrank = Module.finrank K F * e)
     (hinert : c.inertiaDegree = Module.finrank K F) :
@@ -574,10 +604,10 @@ theorem exists_totallyRamifiedClass_restrictScalars_eq {e : ℕ} {c : FiniteExte
   exact ⟨TotallyRamifiedClass.ofExtension F L he_F htot_F,
     TotallyRamifiedClass.restrictScalars_ofExtension L he_F htot_F⟩
 
-/-- **Classification of finite extensions by their unramified part.** Over an unramified extension
-`F/K`, restricting scalars induces an equivalence from the `(F ≃ₐ[K] F)`-orbits on
-`TotallyRamifiedClass F e` onto the `K`-extension classes of degree `[F : K] * e` and residue
-degree `[F : K]`. -/
+/-- *Classification of finite extensions by their unramified part.* Over an unramified extension
+$`F/K`, restricting scalars induces an equivalence from the {lean}`(F ≃ₐ[K] F)`-orbits on
+{lean}`TotallyRamifiedClass F e` onto the {lean}`K`-extension classes of degree $`[F : K] \cdot e`
+and residue degree $`[F : K]`. -/
 def totallyRamifiedOrbitEquiv (e : ℕ) :
     MulAction.orbitRel.Quotient (F ≃ₐ[K] F) (TotallyRamifiedClass F e) ≃
       {c : FiniteExtensionClass K //
@@ -594,13 +624,14 @@ def totallyRamifiedOrbitEquiv (e : ℕ) :
         let ⟨x, hx⟩ := exists_totallyRamifiedClass_restrictScalars_eq K F hdeg hinert
         ⟨⟦x⟧, Subtype.ext hx⟩⟩
 
-/-- On the orbit `⟦x⟧`, `totallyRamifiedOrbitEquiv K F e` evaluates to `x.restrictScalars K`. -/
+/-- On the orbit {lean}`⟦x⟧`, {lean}`totallyRamifiedOrbitEquiv K F e` evaluates to
+{lean}`x.restrictScalars K`. -/
 @[simp]
 theorem coe_totallyRamifiedOrbitEquiv_mk {e : ℕ} (x : TotallyRamifiedClass F e) :
     (totallyRamifiedOrbitEquiv K F e ⟦x⟧).val = x.restrictScalars K := (rfl)
 
-/-- Divisibility-form of `totallyRamifiedOrbitEquiv` for a target degree `n` divisible by
-`[F : K]`. -/
+/-- Divisibility-form of {name}`totallyRamifiedOrbitEquiv` for a target degree {lean}`n` divisible
+by $`[F : K]`. -/
 def totallyRamifiedOrbitEquivOfDvd {n : ℕ} (hn : Module.finrank K F ∣ n) :
     MulAction.orbitRel.Quotient (F ≃ₐ[K] F)
         (TotallyRamifiedClass F (n / Module.finrank K F)) ≃
@@ -609,17 +640,17 @@ def totallyRamifiedOrbitEquivOfDvd {n : ℕ} (hn : Module.finrank K F ∣ n) :
   (totallyRamifiedOrbitEquiv K F (n / Module.finrank K F)).trans
     (Equiv.subtypeEquivRight fun _ ↦ by rw [Nat.mul_div_cancel' hn])
 
-/-- On the orbit `⟦x⟧`, `totallyRamifiedOrbitEquivOfDvd K F hn` evaluates to
-`x.restrictScalars K`. -/
+/-- On the orbit {lean}`⟦x⟧`, {lean}`totallyRamifiedOrbitEquivOfDvd K F hn` evaluates to
+{lean}`x.restrictScalars K`. -/
 @[simp]
 theorem coe_totallyRamifiedOrbitEquivOfDvd_mk {n : ℕ} (hn : Module.finrank K F ∣ n)
     (x : TotallyRamifiedClass F (n / Module.finrank K F)) :
     (totallyRamifiedOrbitEquivOfDvd K F hn ⟦x⟧).val = x.restrictScalars K := (rfl)
 
-/-- **Classification of separable finite extensions by their unramified part.** Restricting scalars
-along an unramified extension `F/K` identifies the `(F ≃ₐ[K] F)`-orbits on separable classes in
-`TotallyRamifiedClass F e` with the separable `K`-extension classes of degree `[F : K] * e` and
-residue degree `[F : K]`. -/
+/-- *Classification of separable finite extensions by their unramified part.* Restricting scalars
+along an unramified extension $`F/K` identifies the {lean}`(F ≃ₐ[K] F)`-orbits on separable classes
+in {lean}`TotallyRamifiedClass F e` with the separable {lean}`K`-extension classes of degree
+$`[F : K] \cdot e` and residue degree $`[F : K]`. -/
 def separableTotallyRamifiedOrbitEquiv (e : ℕ) :
     MulAction.orbitRel.Quotient (F ≃ₐ[K] F)
         {x : TotallyRamifiedClass F e // x.IsSeparable} ≃
@@ -642,15 +673,15 @@ def separableTotallyRamifiedOrbitEquiv (e : ℕ) :
         obtain ⟨x, rfl⟩ := exists_totallyRamifiedClass_restrictScalars_eq K F hdeg hinert
         exact ⟨⟦⟨x, ((x.isSeparable_restrictScalars_iff).1 hsep).2⟩⟧, rfl⟩⟩
 
-/-- On the orbit `⟦x⟧`, `separableTotallyRamifiedOrbitEquiv K F e` evaluates to
-`x.1.restrictScalars K`. -/
+/-- On the orbit {lean}`⟦x⟧`, {lean}`separableTotallyRamifiedOrbitEquiv K F e` evaluates to
+{lean}`x.1.restrictScalars K`. -/
 @[simp]
 theorem coe_separableTotallyRamifiedOrbitEquiv_mk {e : ℕ}
     (x : {x : TotallyRamifiedClass F e // x.IsSeparable}) :
     (separableTotallyRamifiedOrbitEquiv K F e ⟦x⟧).val = x.val.restrictScalars K := (rfl)
 
-/-- Divisibility-form of `separableTotallyRamifiedOrbitEquiv` for a target degree `n` divisible by
-`[F : K]`. -/
+/-- Divisibility-form of {name}`separableTotallyRamifiedOrbitEquiv` for a target degree {lean}`n`
+divisible by $`[F : K]`. -/
 def separableTotallyRamifiedOrbitEquivOfDvd {n : ℕ} (hn : Module.finrank K F ∣ n) :
     MulAction.orbitRel.Quotient (F ≃ₐ[K] F)
         {x : TotallyRamifiedClass F (n / Module.finrank K F) // x.IsSeparable} ≃
@@ -659,8 +690,8 @@ def separableTotallyRamifiedOrbitEquivOfDvd {n : ℕ} (hn : Module.finrank K F �
   (separableTotallyRamifiedOrbitEquiv K F (n / Module.finrank K F)).trans
     (Equiv.subtypeEquivRight fun _ ↦ by rw [Nat.mul_div_cancel' hn])
 
-/-- On the orbit `⟦x⟧`, `separableTotallyRamifiedOrbitEquivOfDvd K F hn` evaluates to
-`x.1.restrictScalars K`. -/
+/-- On the orbit {lean}`⟦x⟧`, {lean}`separableTotallyRamifiedOrbitEquivOfDvd K F hn` evaluates to
+{lean}`x.1.restrictScalars K`. -/
 @[simp]
 theorem coe_separableTotallyRamifiedOrbitEquivOfDvd_mk {n : ℕ} (hn : Module.finrank K F ∣ n)
     (x : {x : TotallyRamifiedClass F (n / Module.finrank K F) // x.IsSeparable}) :
@@ -673,8 +704,8 @@ section DecompositionAndWeightedSums
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- Every degree-`n` extension class of `K` has a unique residue degree `f ∣ n`, partitioning the
-degree-`n` classes into fibres over `{f : ℕ // f ∣ n}`. -/
+/-- Every degree-{lean}`n` extension class of {lean}`K` has a unique residue degree $`f \mid n`,
+partitioning the degree-{lean}`n` classes into fibres over {lean}`{f : ℕ // f ∣ n}`. -/
 def extensionClassFinrankEquivSigma (n : ℕ) :
     {c : FiniteExtensionClass K // c.finrank = n} ≃
       Σ f : {f : ℕ // f ∣ n},
@@ -686,7 +717,7 @@ def extensionClassFinrankEquivSigma (n : ℕ) :
   left_inv _ := rfl
   right_inv := fun ⟨⟨_, _⟩, ⟨_, _, rfl⟩⟩ ↦ rfl
 
-/-- Evaluating `extensionClassFinrankEquivSigma K n` tags a class with its residue degree. -/
+/-- Evaluating {lean}`extensionClassFinrankEquivSigma K n` tags a class with its residue degree. -/
 @[simp]
 theorem extensionClassFinrankEquivSigma_apply (n : ℕ)
     (c : {c : FiniteExtensionClass K // c.finrank = n}) :
@@ -694,15 +725,16 @@ theorem extensionClassFinrankEquivSigma_apply (n : ℕ)
       ⟨⟨c.val.inertiaDegree, c.val.inertiaDegree_dvd_finrank.trans (dvd_of_eq c.property)⟩,
         ⟨c.val, c.property, rfl⟩⟩ := (rfl)
 
-/-- The inverse of `extensionClassFinrankEquivSigma K n` forgets the residue-degree fibre tag. -/
+/-- The inverse of {lean}`extensionClassFinrankEquivSigma K n` forgets the residue-degree fibre tag.
+-/
 @[simp]
 theorem extensionClassFinrankEquivSigma_symm_apply (n : ℕ)
     (p : Σ f : {f : ℕ // f ∣ n},
       {c : FiniteExtensionClass K // c.finrank = n ∧ c.inertiaDegree = f.val}) :
     (extensionClassFinrankEquivSigma K n).symm p = ⟨p.2.val, p.2.property.1⟩ := (rfl)
 
-/-- Partition of the separable degree-`n` extension classes of `K` by their residue degree
-`f ∣ n`. -/
+/-- Partition of the separable degree-{lean}`n` extension classes of {lean}`K` by their residue
+degree $`f \mid n`. -/
 def separableExtensionClassFinrankEquivSigma (n : ℕ) :
     {c : FiniteExtensionClass K // c.IsSeparable ∧ c.finrank = n} ≃
       Σ f : {f : ℕ // f ∣ n},
@@ -715,7 +747,7 @@ def separableExtensionClassFinrankEquivSigma (n : ℕ) :
   left_inv _ := rfl
   right_inv := fun ⟨⟨_, _⟩, ⟨_, _, _, rfl⟩⟩ ↦ rfl
 
-/-- Evaluating `separableExtensionClassFinrankEquivSigma K n` tags a separable class with its
+/-- Evaluating {lean}`separableExtensionClassFinrankEquivSigma K n` tags a separable class with its
 residue degree. -/
 @[simp]
 theorem separableExtensionClassFinrankEquivSigma_apply (n : ℕ)
@@ -724,8 +756,8 @@ theorem separableExtensionClassFinrankEquivSigma_apply (n : ℕ)
       ⟨⟨c.val.inertiaDegree, c.val.inertiaDegree_dvd_finrank.trans (dvd_of_eq c.property.2)⟩,
         ⟨c.val, c.property.1, c.property.2, rfl⟩⟩ := (rfl)
 
-/-- The inverse of `separableExtensionClassFinrankEquivSigma K n` forgets the residue-degree fibre
-tag. -/
+/-- The inverse of {lean}`separableExtensionClassFinrankEquivSigma K n` forgets the residue-degree
+fibre tag. -/
 @[simp]
 theorem separableExtensionClassFinrankEquivSigma_symm_apply (n : ℕ)
     (p : Σ f : {f : ℕ // f ∣ n},
@@ -736,8 +768,9 @@ theorem separableExtensionClassFinrankEquivSigma_symm_apply (n : ℕ)
 variable (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [Algebra K F] [ValuativeExtension K F] [IsUnramified K F]
 
-/-- Common orbit-stabilizer reduction for weighted `ℝ≥0∞` sums over `K`-extension classes
-classified as `(F ≃ₐ[K] F)`-orbits on a class type `X` via a restriction map `r`. -/
+/-- Common orbit-stabilizer reduction for weighted $`\mathbb{R}\ge0\infty` sums over
+{lean}`K`-extension classes classified as {lean}`(F ≃ₐ[K] F)`-orbits on a class type {lean}`X` via a
+restriction map {lean}`r`. -/
 private theorem tsum_extensionClass_div_natCardAut_of_orbitEquiv
     {X : Type*} [MulAction (F ≃ₐ[K] F) X] {P : FiniteExtensionClass K → Prop}
     (r : X → FiniteExtensionClass K) (aut : X → ℕ)
@@ -765,10 +798,12 @@ private theorem tsum_extensionClass_div_natCardAut_of_orbitEquiv
     ENNReal.mul_inv (.inr (ENNReal.natCast_ne_top _)) (.inl (ENNReal.natCast_ne_top _)),
     ← mul_assoc, ← div_eq_mul_inv, ← div_eq_mul_inv]
 
-/-- **Weighted class-sum reduction along the unramified part.** For any `ℝ≥0∞`-valued invariant `w`
-on `FiniteExtensionClass K`, summing `w(c) / #Aut_K(c)` over the `K`-extension classes of degree
-`[F : K] * e` and residue degree `[F : K]` equals `[F : K]⁻¹` times the sum of
-`w(x.restrictScalars K) / #Aut_F(x)` over `TotallyRamifiedClass F e`. -/
+/-- *Weighted class-sum reduction along the unramified part.* For any $`\mathbb{R}\ge0\infty`-valued
+invariant {lean}`w` on {lean}`FiniteExtensionClass K`, summing $`w(c) / \#\operatorname{Aut}_K(c)`
+over the {lean}`K`-extension classes of degree $`[F : K] \cdot e` and residue degree $`[F : K]`
+equals $`[F : K]^{-1}` times the sum of
+$`w(\operatorname{restrictScalars}(x, K)) / \#\operatorname{Aut}_F(x)` over
+{lean}`TotallyRamifiedClass F e`. -/
 theorem tsum_extensionClass_inertiaDegree_div_natCardAut (e : ℕ)
     (w : FiniteExtensionClass K → ℝ≥0∞) :
     ∑' c : {c : FiniteExtensionClass K //
@@ -782,8 +817,8 @@ theorem tsum_extensionClass_inertiaDegree_div_natCardAut (e : ℕ)
     TotallyRamifiedClass.natCardAut_smul TotallyRamifiedClass.natCardAut_restrictScalars
     (totallyRamifiedOrbitEquiv K F e) (coe_totallyRamifiedOrbitEquiv_mk K F) w
 
-/-- Divisibility-form of `tsum_extensionClass_inertiaDegree_div_natCardAut` for `n` divisible by
-`[F : K]`. -/
+/-- Divisibility-form of {name}`tsum_extensionClass_inertiaDegree_div_natCardAut` for {lean}`n`
+divisible by $`[F : K]`. -/
 theorem tsum_extensionClass_inertiaDegree_div_natCardAut_of_dvd {n : ℕ}
     (hn : Module.finrank K F ∣ n) (w : FiniteExtensionClass K → ℝ≥0∞) :
     ∑' c : {c : FiniteExtensionClass K // c.finrank = n ∧ c.inertiaDegree = Module.finrank K F},
@@ -794,11 +829,13 @@ theorem tsum_extensionClass_inertiaDegree_div_natCardAut_of_dvd {n : ℕ}
   have h := tsum_extensionClass_inertiaDegree_div_natCardAut K F (n / Module.finrank K F) w
   rwa [Nat.mul_div_cancel' hn] at h
 
-/-- **Separable weighted class-sum reduction along the unramified part.** For any `ℝ≥0∞`-valued
-invariant `w` on `FiniteExtensionClass K`, summing `w(c) / #Aut_K(c)` over the separable
-`K`-extension classes of degree `[F : K] * e` and residue degree `[F : K]` equals `[F : K]⁻¹`
-times the sum of `w(x.1.restrictScalars K) / #Aut_F(x.1)` over separable classes in
-`TotallyRamifiedClass F e`. -/
+/-- *Separable weighted class-sum reduction along the unramified part.* For any
+$`\mathbb{R}\ge0\infty`-valued invariant {lean}`w` on {lean}`FiniteExtensionClass K`, summing
+$`w(c) / \#\operatorname{Aut}_K(c)` over the separable {lean}`K`-extension classes of degree
+$`[F : K] \cdot e` and residue degree $`[F : K]` equals $`[F : K]^{-1}` times the sum of
+$`w(x.1.\operatorname{restrictScalars}\,K) / \#\operatorname{Aut}_F(x.1)` over separable classes
+in {lean}`TotallyRamifiedClass F e`.
+-/
 theorem tsum_separable_extensionClass_inertiaDegree_div_natCardAut (e : ℕ)
     (w : FiniteExtensionClass K → ℝ≥0∞) :
     ∑' c : {c : FiniteExtensionClass K //
@@ -815,8 +852,8 @@ theorem tsum_separable_extensionClass_inertiaDegree_div_natCardAut (e : ℕ)
     (fun x ↦ by rw [TotallyRamifiedClass.stabilizer_separable_eq, x.val.natCardAut_restrictScalars])
     (separableTotallyRamifiedOrbitEquiv K F e) (coe_separableTotallyRamifiedOrbitEquiv_mk K F) w
 
-/-- Divisibility-form of `tsum_separable_extensionClass_inertiaDegree_div_natCardAut` for `n`
-divisible by `[F : K]`. -/
+/-- Divisibility-form of {name}`tsum_separable_extensionClass_inertiaDegree_div_natCardAut` for
+{lean}`n` divisible by $`[F : K]`. -/
 theorem tsum_separable_extensionClass_inertiaDegree_div_natCardAut_of_dvd {n : ℕ}
     (hn : Module.finrank K F ∣ n) (w : FiniteExtensionClass K → ℝ≥0∞) :
     ∑' c : {c : FiniteExtensionClass K //

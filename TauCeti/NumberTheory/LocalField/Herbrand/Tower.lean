@@ -8,33 +8,41 @@ module
 public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Herbrand.IntegralClosure
 import TauCeti.RingTheory.IntegralClosure.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the Herbrand functions
 
-Let `M/K` be a finite Galois extension of nonarchimedean local fields with group `G`, and let
-`L` be an intermediate field Galois over `K`, so that `H = Gal(M/L)` is normal in `G` and
-restriction to `L` identifies `Gal(L/K)` with `G / H`. Herbrand's theorem gives the
-**transitivity of the Herbrand functions**
+Let $`M/K` be a finite Galois extension of nonarchimedean local fields with group $`G`, and let $`L`
+be an intermediate field Galois over $`K`, so that $`H = \operatorname{Gal}(M/L)` is normal in $`G`
+and restriction to $`L` identifies $`\operatorname{Gal}(L/K)` with $`G / H`. Herbrand's theorem
+gives the *transitivity of the Herbrand functions*
 
-`φ_{M/K} = φ_{L/K} ∘ φ_{M/L}`   and   `ψ_{M/K} = ψ_{M/L} ∘ ψ_{L/K}`,
+$`\varphi_{M/K} = \varphi_{L/K} \circ \varphi_{M/L}` and
+$`\psi_{M/K} = \psi_{M/L} \circ \psi_{L/K}`,
 
-together with its integral form `ψℕ_{M/K} = ψℕ_{M/L} ∘ ψℕ_{L/K}`.
+together with its integral form
+$`\psi\mathbb{N}_{M/K} = \psi\mathbb{N}_{M/L} \circ \psi\mathbb{N}_{L/K}`.
 
 ## Main results
 
-All declarations live in the namespace `TauCeti.LocalFieldsRamification`.
+All declarations live in the namespace of
+{forward}`TauCeti.LocalFieldsRamification.herbrand_tower`.
 
-* `herbrand_tower`: `φ_{M/K} = φ_{L/K} ∘ φ_{M/L}`, as the identity
-  `herbrandOrderIso K M = (herbrandOrderIso L M).trans (herbrandOrderIso K L)` of bundled order
-  isomorphisms.
-* `inverseHerbrand_tower`: `ψ_{M/K} = ψ_{M/L} ∘ ψ_{L/K}`, as the identity of the inverse order
-  isomorphisms.
-* `psiNat_tower`: `ψℕ_{M/K} = ψℕ_{M/L} ∘ ψℕ_{L/K}`.
+* {forward (full := TauCeti.LocalFieldsRamification.herbrand_tower)}`herbrand_tower`:
+  $`\varphi_{M/K} = \varphi_{L/K} \circ \varphi_{M/L}`, as the identity
+  $`\operatorname{herbrandOrderIso}(K, M) = \operatorname{herbrandOrderIso}(K, L) \circ \operatorname{herbrandOrderIso}(L, M)`
+  of bundled order isomorphisms.
+* {forward (full := TauCeti.LocalFieldsRamification.inverseHerbrand_tower)}`inverseHerbrand_tower`:
+  $`\psi_{M/K} = \psi_{M/L} \circ \psi_{L/K}`, as the identity of the inverse order isomorphisms.
+* {forward (full := TauCeti.LocalFieldsRamification.psiNat_tower)}`psiNat_tower`:
+  $`\psi\mathbb{N}_{M/K} = \psi\mathbb{N}_{M/L} \circ \psi\mathbb{N}_{L/K}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, Proposition 15.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, Proposition 15.
 -/
 
 public section
@@ -55,16 +63,17 @@ variable (K L M : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-! ### Transitivity of the Herbrand functions
 
-Here `L/K` and `M/K` are Galois, so `M/L` is Galois as well (`IsGalois.tower_top_of_isGalois`).
-Since `L` is an arbitrary field rather than an `IntermediateField K M`, instance synthesis cannot
-recover `IsGalois L M` from `[IsGalois K M]` or `Module.Finite K M` from `L/K` and `M/L`; the
-statements below therefore install them with `haveI`. -/
+Here $`L/K` and $`M/K` are Galois, so $`M/L` is Galois as well
+({name}`IsGalois.tower_top_of_isGalois`). Since $`L` is an arbitrary field rather than an
+{lean}`IntermediateField K M`, instance synthesis cannot recover {lean}`IsGalois L M` from the
+instance {lean}`IsGalois K M` or {lean}`Module.Finite K M` from $`L/K` and $`M/L`; the statements
+below therefore install them with {tactic}`haveI`. -/
 
 variable [IsGalois K L] [IsGalois K M]
 
-/-- **Transitivity of the Herbrand function** in a tower `M/L/K` of Galois extensions:
-`φ_{M/K} = φ_{L/K} ∘ φ_{M/L}`, as an identity of the bundled order isomorphisms of
-`RamificationIndexDomain`. -/
+/-- *Transitivity of the Herbrand function* in a tower $`M/L/K` of Galois extensions:
+$`\varphi_{M/K} = \varphi_{L/K} \circ \varphi_{M/L}`, as an identity of the bundled order
+isomorphisms of {name}`RamificationIndexDomain`. -/
 theorem herbrand_tower :
     haveI : Module.Finite K M := Module.Finite.trans L M
     haveI := IsGalois.tower_top_of_isGalois K L M
@@ -79,9 +88,9 @@ theorem herbrand_tower :
     coe_herbrand_eq_herbrandFun_integralClosure K K L]
   exact TauCeti.IsLocalRing.herbrandFun_integralClosure_tower 𝒪[K] L u
 
-/-- **Transitivity of the inverse Herbrand function** in a tower `M/L/K` of Galois extensions:
-`ψ_{M/K} = ψ_{M/L} ∘ ψ_{L/K}`, as an identity of the inverse order isomorphisms. Inverting the
-composite `φ_{L/K} ∘ φ_{M/L}` reverses its order. -/
+/-- *Transitivity of the inverse Herbrand function* in a tower $`M/L/K` of Galois extensions:
+$`\psi_{M/K} = \psi_{M/L} \circ \psi_{L/K}`, as an identity of the inverse order isomorphisms.
+Inverting the composite $`\varphi_{L/K} \circ \varphi_{M/L}` reverses its order. -/
 theorem inverseHerbrand_tower :
     haveI : Module.Finite K M := Module.Finite.trans L M
     haveI := IsGalois.tower_top_of_isGalois K L M
@@ -91,7 +100,8 @@ theorem inverseHerbrand_tower :
   have := IsGalois.tower_top_of_isGalois K L M
   rw [herbrand_tower K L M, OrderIso.symm_trans]
 
-/-- **Transitivity of the integral inverse Herbrand function**: `ψℕ_{M/K} = ψℕ_{M/L} ∘ ψℕ_{L/K}`. -/
+/-- *Transitivity of the integral inverse Herbrand function*:
+$`\psi\mathbb{N}_{M/K} = \psi\mathbb{N}_{M/L} \circ \psi\mathbb{N}_{L/K}`. -/
 theorem psiNat_tower :
     haveI : Module.Finite K M := Module.Finite.trans L M
     haveI := IsGalois.tower_top_of_isGalois K L M

@@ -17,66 +17,77 @@ import TauCeti.Analysis.Asymptotics.Sum.Window
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import TauCeti.NumberTheory.LSeries.CoefficientGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating the test function in the smoothed Wiener--Ikehara asymptotic
 
-`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff` evaluates the limit of
-`∑ a n / n * 𝓕 psi (log (n / x) / 2π)` for a *smooth compactly supported* test function `psi`.
-The Tauberian step of Wiener--Ikehara needs the same limit for weights `W` that are not of this
-form. A nonzero smooth compactly supported weight `W` is one: it is the Fourier transform of a
-Schwartz function, but never of a compactly supported one, since a nonzero function and its
-Fourier transform cannot both have compact support. This file passes the limit from `𝓕 psi` to
-any weight `W` that such transforms approximate in the weighted sup norm
-`sup_v (1 + v ^ 2) ‖W v - 𝓕 psi v‖`, for complex coefficients `a : ℕ → ℂ` satisfying the
-Chebyshev bound `∑_{1 ≤ n ≤ x} ‖a n‖ = O(x)`.
+{name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff` evaluates the limit of
+$`\sum a(n) / n \cdot \mathcal{F} \operatorname{psi}(\log(n / x) / 2\pi)` for a _smooth compactly
+supported_ test function $`\operatorname{psi}`. The Tauberian step of Wiener--Ikehara needs the same
+limit for weights $`W` that are not of this form. A nonzero smooth compactly supported weight $`W`
+is one: it is the Fourier transform of a Schwartz function, but never of a compactly supported one,
+since a nonzero function and its Fourier transform cannot both have compact support. This file
+passes the limit from $`\mathcal{F} \operatorname{psi}` to any weight $`W` that such transforms
+approximate in the weighted sup norm
+$`\sup_v (1 + v^2) \|W(v) - \mathcal{F} \operatorname{psi}(v)\|`, for complex coefficients
+$`a : \mathbb{N} \to \mathbb{C}` satisfying the Chebyshev bound
+$`\sum_{1 \le n \le x} \|a n\| = O(x)`.
 
-The approximation step rests on a uniform bound. If the partial sums of `‖a‖` satisfy the
-Chebyshev bound `∑_{1 ≤ n ≤ N} ‖a n‖ ≤ C N`, then
-`∑ ‖a n‖ / n * (1 + (log (n / x) / 2π) ^ 2)⁻¹ ≤ C (1 + 2π²)` for every scale `x > 0`.
-The weight `t ↦ (t (1 + (log (t / x) / 2π) ^ 2))⁻¹` is antitone on `t > 0`, so Abel's inequality
-`TauCeti.sum_range_smul_le_sum_range_smul` bounds the weighted sum by `C` times the sum of the
-weight, and the integral test bounds the latter by `1 + ∫ = 1 + 2π (arctan - arctan) ≤ 1 + 2π²`.
-Consequently a weight `W` with `‖W v‖ ≤ M (1 + v ^ 2)⁻¹` gives a series of size at most
-`M C (1 + 2π²)`, uniformly in `x`, and a small error in the weighted sup norm costs little in the
-limit. Under the Chebyshev bound, `TauCeti.LSeries.LSeriesSummable_of_isBigO_sum_Icc_norm_id` also
-supplies the convergence of `LSeries a` on `Re s > 1`. For nonnegative coefficients with
-Wiener--Ikehara boundary data the Chebyshev bound is
-`TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`.
+The approximation step rests on a uniform bound. If the partial sums of $`\|a\|` satisfy the
+Chebyshev bound $`\sum_{1 \le n \le N} \|a n\| \le C N`, then
+$`\sum \|a(n)\| / n \cdot (1 + (\log(n / x) / 2\pi)^2)^{-1} \le C (1 + 2\pi^2)` for every scale
+$`x > 0`. The weight $`t \mapsto (t (1 + (\log (t / x) / 2\pi)^2))^{-1}` is antitone on $`t > 0`, so
+Abel's inequality {name}`TauCeti.sum_range_smul_le_sum_range_smul` bounds the weighted sum by $`C`
+times the sum of the weight, and the integral test bounds the latter by
+$`1 + \int = 1 + 2\pi (\arctan - \arctan) \le 1 + 2\pi^2`. Consequently a weight $`W` with
+$`\|W v\| \le M (1 + v^2)^{-1}` gives a series of size at most $`M C (1 + 2\pi^2)`, uniformly in
+$`x`, and a small error in the weighted sup norm costs little in the limit. Under the Chebyshev
+bound, {name}`TauCeti.LSeries.LSeriesSummable_of_isBigO_sum_Icc_norm_id` also supplies the
+convergence of {forward_lean}`LSeries a` on $`\operatorname{Re} s > 1`. For nonnegative coefficients
+with Wiener--Ikehara boundary data the Chebyshev bound is
+{name (scope := "TauCeti.NumberTheory.LSeries.WienerIkehara.Chebyshev")}`TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`.
 
 ## Main results
 
-* `TauCeti.LSeries.tsum_norm_term_mul_inv_one_add_sq_le`: the uniform bound on the
+* {forward}`TauCeti.LSeries.tsum_norm_term_mul_inv_one_add_sq_le`: the uniform bound on the
   logarithmically weighted series, from a Chebyshev bound.
-* `TauCeti.LSeries.LSeriesSummable_mul_comp_log_div` and
-  `TauCeti.LSeries.norm_tsum_term_mul_comp_log_div_le`: summability and the uniform bound for a
-  weight `W` with `‖W v‖ ≤ M (1 + v ^ 2)⁻¹`.
-* `TauCeti.LSeries.tendsto_tsum_term_mul_atTop_of_approx_fourier`: the smoothed Wiener--Ikehara
-  asymptotic for a weight `W` approximable by Fourier transforms of smooth compactly supported
-  functions `psi` whose values `psi 0` approximate `L`; the limit is `2π A L`.
-* `TauCeti.LSeries.tendsto_tsum_term_mul_fourier_schwartz_atTop`: the smoothed Wiener--Ikehara
-  asymptotic for Schwartz test functions, under a Chebyshev bound.
+* {forward}`TauCeti.LSeries.LSeriesSummable_mul_comp_log_div` and
+  {forward}`TauCeti.LSeries.norm_tsum_term_mul_comp_log_div_le`: summability and the uniform bound
+  for a weight $`W` with $`\|W v\| \le M (1 + v^2)^{-1}`.
+* {forward}`TauCeti.LSeries.tendsto_tsum_term_mul_atTop_of_approx_fourier`: the smoothed
+  Wiener--Ikehara asymptotic for a weight $`W` approximable by Fourier transforms of smooth
+  compactly supported functions $`\operatorname{psi}` whose values $`\operatorname{psi}(0)`
+  approximate $`L`; the limit is $`2\pi A L`.
+* {forward}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_schwartz_atTop`: the smoothed
+  Wiener--Ikehara asymptotic for Schwartz test functions, under a Chebyshev bound.
 
 ## Provenance
 
-The uniform bound and the truncation argument follow `bound_sum_log`, `bound_I1` and
-`limiting_cor_W21` in `PrimeNumberTheoremAnd/Wiener.lean` of the Apache-2.0
-`AxiomMath/PrimeNumberTheoremAnd` repository, revision
-`2667e414c38e5a5dc9aa1946f16f13001e5cd3ed`, the same source as the sibling files in this
-directory. Here the summation by parts is the general `TauCeti.sum_range_smul_le_sum_range_smul`,
-the integral of the weight is bounded on finite intervals by the fundamental theorem of calculus
-rather than evaluated on `(0, ∞)`, `LSeriesSummable` on `Re s > 1` is derived from the Chebyshev
-bound rather than assumed separately, the residue `A` is complex, and the approximation hypothesis
-is stated for an arbitrary weight `W` instead of a fixed truncation of a `W^{2,1}` function. For a
-Schwartz function `g` (`limiting_cor_schwartz` there) the approximants are the truncations
-`χ (R⁻¹ • ·) • g`, which converge to `g` in the Schwartz topology (Mathlib's
-`SchwartzMap.tendsto_smulLeftCLM_comp_smul`); the weighted sup norm of a Fourier transform is
-bounded by two Schwartz seminorms, so it is the continuity of the Fourier transform on `𝓢(ℝ, ℂ)`
-that makes the truncation error small.
+The uniform bound and the truncation argument follow the source's logarithmic sum bound, its bound
+on the first integral and its limiting corollary for $`W^{2,1}` weights in
+[PrimeNumberTheoremAnd/Wiener.lean](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed/PrimeNumberTheoremAnd/Wiener.lean)
+of the Apache-2.0
+[AxiomMath/PrimeNumberTheoremAnd](https://github.com/AxiomMath/PrimeNumberTheoremAnd) repository,
+revision
+[2667e414c38e5a5dc9aa1946f16f13001e5cd3ed](https://github.com/AxiomMath/PrimeNumberTheoremAnd/commit/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed),
+the same source as the sibling files in this directory. Here the summation by parts is the general
+{name}`TauCeti.sum_range_smul_le_sum_range_smul`, the integral of the weight is bounded on finite
+intervals by the fundamental theorem of calculus rather than evaluated on $`(0, \infty)`,
+{name}`LSeriesSummable` on $`\operatorname{Re} s > 1` is derived from the Chebyshev bound rather
+than assumed separately, the residue $`A` is complex, and the approximation hypothesis is stated for
+an arbitrary weight $`W` instead of a fixed truncation of a $`W^{2,1}` function. For a Schwartz
+function $`g` (the Schwartz limiting corollary there) the approximants are the truncations
+$`\chi (R^{-1} \cdot \cdot) \cdot g`, which converge to $`g` in the Schwartz topology (Mathlib's
+{name}`SchwartzMap.tendsto_smulLeftCLM_comp_smul`); the weighted sup norm of a Fourier transform is
+bounded by two Schwartz seminorms, so it is the continuity of the Fourier transform on
+$`\mathcal{S}(\mathbb{R}, \mathbb{C})` that makes the truncation error small.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
 -/
 
 public section
@@ -90,7 +101,8 @@ variable {a : ℕ → ℂ} {C x : ℝ}
 
 /-! ### The logarithmic weight -/
 
-/-- The weight `(t (1 + (log (t / x) / 2π) ^ 2))⁻¹` against which the coefficients are summed. -/
+/-- The weight $`(t (1 + (\log (t / x) / 2\pi)^2))^{-1}` against which the coefficients are summed.
+-/
 private noncomputable def logWeight (x t : ℝ) : ℝ :=
   (t * (1 + (1 / (2 * π) * Real.log (t / x)) ^ 2))⁻¹
 
@@ -105,8 +117,8 @@ private lemma hasDerivAt_log_div (hx : 0 < x) {t : ℝ} (ht : 0 < t) :
   convert ((hasDerivAt_id' t).div_const x).log (div_pos ht hx).ne' using 1
   field_simp
 
-/-- `t (1 + (log (t / x) / 2π) ^ 2)` has derivative `1 + b² L² + 2 b² L` at `t > 0`, where
-`b = 1 / 2π` and `L = log (t / x)`. -/
+/-- $`t (1 + (\log (t / x) / 2\pi)^2)` has derivative $`1 + b^2 L^2 + 2 b^2 L` at $`t > 0`, where
+$`b = 1 / 2\pi` and $`L = \log (t / x)`. -/
 private lemma hasDerivAt_logWeight_denom (hx : 0 < x) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun t ↦ t * (1 + (1 / (2 * π) * Real.log (t / x)) ^ 2))
       (1 + (1 / (2 * π) * Real.log (t / x)) ^ 2 +
@@ -125,8 +137,9 @@ private lemma logWeight_denom_pos (hx : 0 < x) {t : ℝ} (ht : 0 < t) :
   have := hx
   positivity
 
-/-- The logarithmic weight is antitone on `t > 0`: the derivative `1 + b² L² + 2 b² L` of its
-reciprocal equals `b² (L + 1) ^ 2 + (1 - b²)`, which is nonnegative because `b = 1 / 2π ≤ 1`. -/
+/-- The logarithmic weight is antitone on $`t > 0`: the derivative $`1 + b^2 L^2 + 2 b^2 L` of its
+reciprocal equals $`b^2 (L + 1)^2 + (1 - b^2)`, which is nonnegative because $`b = 1 / 2\pi \le 1`.
+-/
 private lemma antitoneOn_logWeight (hx : 0 < x) : AntitoneOn (logWeight x) (Ioi 0) := by
   have hmono : MonotoneOn (fun t ↦ t * (1 + (1 / (2 * π) * Real.log (t / x)) ^ 2)) (Ioi 0) := by
     refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0)
@@ -144,8 +157,8 @@ private lemma logWeight_nonneg (hx : 0 < x) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ log
   unfold logWeight
   positivity
 
-/-- On a finite interval `[1, T]` the integral of the logarithmic weight is at most `2π²`: its
-antiderivative `2π arctan (log (t / x) / 2π)` varies by less than `2π · π`. -/
+/-- On a finite interval $`[1, T]` the integral of the logarithmic weight is at most $`2\pi^2`: its
+antiderivative $`2\pi \arctan(\log(t / x) / 2\pi)` varies by less than $`2\pi \cdot \pi`. -/
 private lemma integral_logWeight_le (hx : 0 < x) {T : ℝ} (hT : 1 ≤ T) :
     ∫ t in (1 : ℝ)..T, logWeight x t ≤ 2 * π ^ 2 := by
   have hderiv : ∀ t ∈ uIcc (1 : ℝ) T, HasDerivAt
@@ -166,7 +179,8 @@ private lemma integral_logWeight_le (hx : 0 < x) {T : ℝ} (hT : 1 ≤ T) :
   have h2 := Real.neg_pi_div_two_lt_arctan (1 / (2 * π) * Real.log (1 / x))
   nlinarith [Real.pi_pos]
 
-/-- The weight summed over `1 ≤ n ≤ N` is at most `1 + 2π²`, uniformly in `N` and `x > 0`. -/
+/-- The weight summed over $`1 \le n \le N` is at most $`1 + 2\pi^2`, uniformly in {lean}`N` and
+$`x > 0`. -/
 private lemma sum_range_logWeight_le (hx : 0 < x) (N : ℕ) :
     ∑ i ∈ Finset.range N, logWeight x (i + 1 : ℕ) ≤ 1 + 2 * π ^ 2 := by
   rcases N with _ | M
@@ -202,7 +216,7 @@ private lemma norm_term_mul_inv_one_add_sq_nonneg (n : ℕ) :
     0 ≤ ‖_root_.LSeries.term a 1 n‖ * (1 + (1 / (2 * π) * Real.log (n / x)) ^ 2)⁻¹ := by
   positivity
 
-/-- The partial sums of the logarithmically weighted norm series are at most `C (1 + 2π²)`. -/
+/-- The partial sums of the logarithmically weighted norm series are at most $`C (1 + 2\pi^2)`. -/
 private lemma sum_range_norm_term_mul_inv_one_add_sq_le
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ≤ C * N) (hx : 0 < x) (N : ℕ) :
     ∑ n ∈ Finset.range N,
@@ -241,7 +255,7 @@ private lemma sum_range_norm_term_mul_inv_one_add_sq_le
     _ ≤ C * (1 + 2 * π ^ 2) := mul_le_mul_of_nonneg_left (sum_range_logWeight_le hx N) hC0
 
 /-- Under a Chebyshev bound the logarithmically weighted norm series converges at every scale
-`x > 0`. -/
+$`x > 0`. -/
 theorem summable_norm_term_mul_inv_one_add_sq
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ≤ C * N) (hx : 0 < x) :
     Summable fun n : ℕ ↦
@@ -249,8 +263,9 @@ theorem summable_norm_term_mul_inv_one_add_sq
   summable_of_sum_range_le (fun _ ↦ norm_term_mul_inv_one_add_sq_nonneg _)
     (sum_range_norm_term_mul_inv_one_add_sq_le hC hx)
 
-/-- **The uniform logarithmic bound.** If `∑_{1 ≤ n ≤ N} ‖a n‖ ≤ C N` for every `N`, then
-`∑ ‖a n‖ / n * (1 + (log (n / x) / 2π) ^ 2)⁻¹ ≤ C (1 + 2π²)` for every scale `x > 0`. -/
+/-- *The uniform logarithmic bound.* If $`\sum_{1 \le n \le N} \|a n\| \le C N` for every $`N`, then
+$`\sum \|a(n)\| / n \cdot (1 + (\log(n / x) / 2\pi)^2)^{-1} \le C (1 + 2\pi^2)` for every scale
+$`x > 0`. -/
 theorem tsum_norm_term_mul_inv_one_add_sq_le
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ≤ C * N) (hx : 0 < x) :
     ∑' n : ℕ, ‖_root_.LSeries.term a 1 n‖ * (1 + (1 / (2 * π) * Real.log (n / x)) ^ 2)⁻¹ ≤
@@ -277,8 +292,9 @@ private lemma norm_term_mul_le (hW : ∀ v, ‖W v‖ ≤ M * (1 + v ^ 2)⁻¹) 
   rw [norm_mul, mul_left_comm]
   exact mul_le_mul_of_nonneg_left (hW _) (norm_nonneg _)
 
-/-- Under a Chebyshev bound, a weight `W` with `‖W v‖ ≤ M (1 + v ^ 2)⁻¹` gives a Dirichlet series
-`∑ a n W (log (n / x) / 2π) n⁻ˢ` that converges at `s = 1`, at every scale `x > 0`. -/
+/-- Under a Chebyshev bound, a weight {lean}`W` with $`\|W v\| \le M (1 + v^2)^{-1}` gives a
+Dirichlet series $`\sum a(n) W(\log(n / x) / 2\pi) n^{-s}` that converges at $`s = 1`, at every
+scale $`x > 0`. -/
 theorem LSeriesSummable_mul_comp_log_div
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ≤ C * N)
     (hW : ∀ v, ‖W v‖ ≤ M * (1 + v ^ 2)⁻¹) (hx : 0 < x) :
@@ -287,9 +303,10 @@ theorem LSeriesSummable_mul_comp_log_div
   exact ((summable_norm_term_mul_inv_one_add_sq hC hx).mul_left M).of_norm_bounded
     (norm_term_mul_le hW)
 
-/-- **The uniform bound for a decaying weight.** Under a Chebyshev bound
-`∑_{1 ≤ n ≤ N} ‖a n‖ ≤ C N`, a weight `W` with `‖W v‖ ≤ M (1 + v ^ 2)⁻¹` gives
-`‖∑ a n / n * W (log (n / x) / 2π)‖ ≤ M C (1 + 2π²)` for every scale `x > 0`. -/
+/-- *The uniform bound for a decaying weight.* Under a Chebyshev bound
+$`\sum_{1 \le n \le N} \|a n\| \le C N`, a weight {lean}`W` with $`\|W v\| \le M (1 + v^2)^{-1}`
+gives $`\|\sum a(n) / n \cdot W(\log(n / x) / 2\pi)\| \le M C (1 + 2\pi^2)` for every scale
+$`x > 0`. -/
 theorem norm_tsum_term_mul_comp_log_div_le
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ≤ C * N)
     (hW : ∀ v, ‖W v‖ ≤ M * (1 + v ^ 2)⁻¹) (hx : 0 < x) :
@@ -319,7 +336,7 @@ private lemma LSeriesSummable_mul_fourier_of_sum_Icc_le {psi : ℝ → ℂ}
   exact (𝓕 u).norm_le_add_seminorm_mul_inv_one_add_norm_pow (𝕜 := ℝ) 2 v
 
 /-- The smoothed Wiener--Ikehara asymptotic for a smooth compactly supported test function, under
-the Chebyshev bound `∑_{1 ≤ n ≤ x} ‖a n‖ = O(x)`. No sign of `a` is assumed. -/
+the Chebyshev bound $`\sum_{1 \le n \le x} \|a n\| = O(x)`. No sign of {lean}`a` is assumed. -/
 theorem tendsto_tsum_term_mul_fourier_atTop_of_isBigO_sum_Icc_norm_id {psi : ℝ → ℂ}
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖a n‖) =O[atTop] fun x ↦ x)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
@@ -335,8 +352,8 @@ theorem tendsto_tsum_term_mul_fourier_atTop_of_isBigO_sum_Icc_norm_id {psi : ℝ
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
   exact LSeriesSummable_mul_fourier_of_sum_Icc_le hC hpsi hsupp hx
 
-/-- Splitting the series for an approximable weight `W` into the part carried by the Fourier
-transform of a smooth compactly supported `psi` and the error `W - 𝓕 psi`. -/
+/-- Splitting the series for an approximable weight {lean}`W` into the part carried by the Fourier
+transform of a smooth compactly supported {lean}`psi` and the error {lean}`W - 𝓕 psi`. -/
 private lemma tsum_term_mul_eq_add_tsum_sub {psi : ℝ → ℂ}
     (hpsi : ContDiff ℝ ∞ psi) (hsupp : HasCompactSupport psi)
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ≤ C * N)
@@ -357,15 +374,19 @@ private lemma tsum_term_mul_eq_add_tsum_sub {psi : ℝ → ℂ}
   rw [← hsumpsi.tsum_add hsumerr]
   exact tsum_congr fun n ↦ by ring
 
-/-- **The smoothed Wiener--Ikehara asymptotic for an approximable weight.** Let `a : ℕ → ℂ`
-satisfy the Chebyshev bound `∑_{1 ≤ n ≤ x} ‖a n‖ = O(x)`, with a boundary remainder
-`G = LSeries a - A / (s - 1)` continuous on `Re s ≥ 1`. Suppose that for every `ε > 0` some smooth
-compactly supported `psi` satisfies `‖W v - 𝓕 psi v‖ ≤ ε (1 + v ^ 2)⁻¹` for all `v` and
-`‖L - psi 0‖ ≤ ε`. Then `∑ a n / n * W (log (n / x) / 2π) → 2π A L` as `x → ∞`.
+/-- *The smoothed Wiener--Ikehara asymptotic for an approximable weight.* Let
+$`a : \mathbb{N} \to \mathbb{C}` satisfy the Chebyshev bound $`\sum_{1 \le n \le x} \|a n\| = O(x)`,
+with a boundary remainder {forward_lean}`G = LSeries a - A / (s - 1)` continuous on
+$`\operatorname{Re} s \ge 1`. Suppose that for every $`\varepsilon > 0` some smooth compactly
+supported $`\operatorname{psi}` satisfies
+$`\|W(v) - \mathcal{F} \operatorname{psi}(v)\| \le \varepsilon (1 + v^2)^{-1}` for all $`v` and
+$`\|L - \operatorname{psi}(0)\| \le \varepsilon`. Then
+$`\sum a(n) / n \cdot W(\log(n / x) / 2\pi) \to 2\pi A L` as $`x \to \infty`.
 
-For `W = 𝓕 psi` itself this is
-`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_isBigO_sum_Icc_norm_id` with `L = psi 0`;
-the point is that `W` need not be the Fourier transform of a compactly supported function. -/
+For $`W = \mathcal{F} \operatorname{psi}` itself this is
+{name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_isBigO_sum_Icc_norm_id` with
+$`L = \operatorname{psi}(0)`; the point is that {lean}`W` need not be the Fourier transform of a
+compactly supported function. -/
 theorem tendsto_tsum_term_mul_atTop_of_approx_fourier
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖a n‖) =O[atTop] fun x ↦ x)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
@@ -419,14 +440,16 @@ theorem tendsto_tsum_term_mul_atTop_of_approx_fourier
 
 /-! ### Schwartz test functions -/
 
-/-- **The smoothed Wiener--Ikehara asymptotic for a Schwartz test function.** Let `a : ℕ → ℂ`
-satisfy the Chebyshev bound `∑_{1 ≤ n ≤ x} ‖a n‖ = O(x)`, with a boundary remainder
-`G = LSeries a - A / (s - 1)` continuous on `Re s ≥ 1`. For every Schwartz function `g` on `ℝ`,
-`∑ a n / n * 𝓕 g (log (n / x) / 2π) → 2π A g 0` as `x → ∞`.
+/-- *The smoothed Wiener--Ikehara asymptotic for a Schwartz test function.* Let
+$`a : \mathbb{N} \to \mathbb{C}` satisfy the Chebyshev bound $`\sum_{1 \le n \le x} \|a n\| = O(x)`,
+with a boundary remainder {forward_lean}`G = LSeries a - A / (s - 1)` continuous on
+$`\operatorname{Re} s \ge 1`. For every Schwartz function {lean}`g` on $`\mathbb{R}`,
+$`\sum a(n) / n \cdot \mathcal{F} g(\log(n / x) / 2\pi) \to 2\pi A g(0)` as $`x \to \infty`.
 
-This extends `TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_isBigO_sum_Icc_norm_id` from
-smooth compactly supported test functions to Schwartz functions. In particular it applies to every
-smooth compactly supported weight `W`, since `W = 𝓕 (𝓕⁻ W)` with `𝓕⁻ W` a Schwartz function. -/
+This extends {name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_isBigO_sum_Icc_norm_id`
+from smooth compactly supported test functions to Schwartz functions. In particular it applies to
+every smooth compactly supported weight $`W`, since $`W = \mathcal{F} (\mathcal{F}^- W)` with
+$`\mathcal{F}^- W` a Schwartz function. -/
 theorem tendsto_tsum_term_mul_fourier_schwartz_atTop
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖a n‖) =O[atTop] fun x ↦ x)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})

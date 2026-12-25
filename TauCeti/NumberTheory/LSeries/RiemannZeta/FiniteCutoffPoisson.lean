@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.Fourier.Poisson.Interval
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+
 /-!
 # Poisson summation for a finite Dirichlet sum
 
-We apply symmetric Poisson summation to the indicator truncation of `x ↦ x^(-s)`.
+We apply symmetric Poisson summation to the indicator truncation of $`x \mapsto x^{-s}`.
 The limit is the finite Dirichlet sum less the zero-frequency integral. This
 identity applies to the half-integer approximation of the Riemann zeta function
-and holds at the pole exponent `s = 1`.
+and holds at the pole exponent $`s = 1`.
 
 ## References
 
-* Axiom Math, `PrimeNumberTheoremAnd`,
-  [`lemma_abadusepoisson`](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L3506-L3536)
+* Axiom Math, PrimeNumberTheoremAnd,
+  [lemma\_abadusepoisson](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L3506-L3536)
   (statement reference).
 -/
 
@@ -30,7 +32,7 @@ open scoped FourierTransform Topology
 
 namespace TauCeti
 
-/-- The nonzero paired Fourier terms of the cutoff `x ↦ x^(-s)` converge to the finite
+/-- The nonzero paired Fourier terms of the cutoff $`x \mapsto x^{-s}` converge to the finite
 Dirichlet sum less its integral. The exponent is arbitrary. -/
 theorem tendsto_sum_fourier_indicator_Icc_cpow_integral {a b : ℝ} {s : ℂ}
     (ha : 0 < a) (hab : a ≤ b) (haInt : a ∉ Set.range (Int.cast : ℤ → ℝ))

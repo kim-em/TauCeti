@@ -11,25 +11,26 @@ public import TauCeti.NumberTheory.LocalField.ClassModule.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Extension
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Map
 
+set_option doc.verso true
+
 /-!
 # Finite local Galois generators from the tame layer's class module
 
-Let `K` be a perfect nonarchimedean local field whose residue prime `p` is invertible in `K`.
-Let `U` be an open normal subgroup of `G_K` containing the commutator of wild inertia,
-and let `L` be the fixed field of `P_K U`. A generating
-tuple of `Gal(L/K)` lifts to a generating tuple of `G_K/U` whenever its pro-`p` relation
-group maps continuously and equivariantly onto the arithmetic class module, inducing
-a bijection on explicit continuous second cohomology.
+Let $`K` be a perfect nonarchimedean local field whose residue prime $`p` is invertible in $`K`. Let
+$`U` be an open normal subgroup of $`G_K` containing the commutator of wild inertia, and let $`L` be
+the fixed field of $`P_K U`. A generating tuple of $`\operatorname{Gal}(L/K)` lifts to a generating
+tuple of $`G_K/U` whenever its pro-$`p` relation group maps continuously and equivariantly onto the
+arithmetic class module, inducing a bijection on explicit continuous second cohomology.
 
 The arithmetic coefficients use the separable closure and the canonical embedding of
-the tame layer. The conclusion uses the algebraic-closure model of `G_K`, retaining the
+the tame layer. The conclusion uses the algebraic-closure model of $`G_K`, retaining the
 prescribed generators under the canonical quotient identification. Thus an arithmetic
 relation-module calculation can be used directly without changing coefficient actions
 or transporting its second-cohomology hypothesis to a different quotient model.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -43,9 +44,9 @@ variable {p : ℕ} [Fact p.Prime] (K : Type) [Field K] [PerfectField K] [Valuati
   [TopologicalSpace K] [IsNonarchimedeanLocalField K] [CharP 𝓀[K] p]
 
 omit [Fact p.Prime] in
-/-- The arithmetic pro-`p` class-module extension of the tame layer surjects continuously onto the
-finite quotient `G_K / U`, compatibly with the projections to `Gal(tameLayer K U / K)` under
-`quotientTameLayerEquiv`. -/
+/-- The arithmetic pro-{lean}`p` class-module extension of the tame layer surjects continuously onto
+the finite quotient $`G_K / U`, compatibly with the projections to {lean}`Gal(tameLayer K U / K)`
+under {name}`quotientTameLayerEquiv`. -/
 private theorem exists_surjection_galoisClassModuleExtension_quotient
     (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (hU : ⁅wildInertiaSubgroup K, wildInertiaSubgroup K⁆ ≤ U.toSubgroup) :
@@ -104,7 +105,7 @@ private theorem exists_surjection_galoisClassModuleExtension_quotient
 
 /-- A cohomologically bijective surjection onto the arithmetic class module of the tame
 layer lifts its Galois generators to generators of the original finite quotient.
-The tuple's images in the tame quotient are retained through `quotientTameLayerEquiv`. -/
+The tuple's images in the tame quotient are retained through {name}`quotientTameLayerEquiv`. -/
 theorem exists_generating_tuple_quotient_of_galoisClassModuleMap
     (hp : IsUnit (p : K)) (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (hU : ⁅wildInertiaSubgroup K, wildInertiaSubgroup K⁆ ≤ U.toSubgroup)

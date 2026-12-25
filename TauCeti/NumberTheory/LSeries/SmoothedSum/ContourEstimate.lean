@@ -9,42 +9,50 @@ public import TauCeti.NumberTheory.LSeries.SmoothedSum.Contour
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.MellinTransform.EdgeBounds
 import TauCeti.NumberTheory.LSeries.LogBoundedCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smoothed coefficient sum near a simple pole
 
-Let `χ_ε = smoothCutoff ν ε` be the smoothed cutoff of a `C¹` bump `ν` and let the L-series of `a`
-agree on the line `Re s = σ₀ > 1` with `G(s) + r/(s - 1)`, where `G` is holomorphic on the
-rectangle `[1 - η, σ₀] ×ℂ [-T, T]` (`0 < η < 1`, `η ≤ T`) and bounded there by `M`. If
-`‖mellin χ_ε s‖ ≤ C / (|s| (1 + ε|s|))` on the strip `1 - η ≤ Re s ≤ σ₀`, as
-`TauCeti.exists_norm_mellin_smoothCutoff_le` provides uniformly in `0 < ε ≤ 1`, and the L-series is
-bounded by `L` on the tails `|t| > T` of the line `Re s = σ₀`, then for `x ≥ 1`
+Let $`\chi_{\varepsilon} = \operatorname{smoothCutoff}(\nu, \varepsilon)` be the smoothed cutoff of
+a $`C^1` bump $`\nu` and let the L-series of $`a` agree on the line
+$`\operatorname{Re} s = \sigma_0 > 1` with $`G(s) + r/(s - 1)`, where $`G` is holomorphic on the
+rectangle $`[1 - \eta, \sigma_0] \times\mathbb{C} [-T, T]` ($`0 < \eta < 1`, $`\eta \le T`) and
+bounded there by $`M`. If
+$`\|\operatorname{mellin}(\chi_\varepsilon, s)\| \le C / (|s| (1 + \varepsilon |s|))` on the strip
+$`1 - \eta \le \operatorname{Re} s \le \sigma_0`, as
+{name}`TauCeti.exists_norm_mellin_smoothCutoff_le` provides uniformly in $`0 < \varepsilon \le 1`,
+and the L-series is bounded by $`L` on the tails $`|t| > T` of the line
+$`\operatorname{Re} s = \sigma_0`, then for $`x \ge 1`
 
-`‖∑ₙ a(n) χ_ε(n / x) - r · 𝓜χ_ε(1) · x‖ ≤ (2π)⁻¹ (2 L C x^{σ₀} / (εT)
-  + 4 K x^{1-η} log(1 + T / (1 - η)) + 2 (σ₀ - 1 + η) K x^{σ₀} / (εT²))`, `K = C (M + ‖r‖ / η)`.
+$`\left\|\sum_n a(n) \chi_\varepsilon(n / x) - r \cdot \mathcal{M}\chi_\varepsilon(1) \cdot x\right\| \le (2\pi)^{-1} \left(2 L C x^{\sigma_0} / (\varepsilon T) + 4 K x^{1-\eta} \log(1 + T / (1 - \eta)) + 2 (\sigma_0 - 1 + \eta) K x^{\sigma_0} / (\varepsilon T^2)\right)`,
+$`K = C (M + \|r\| / \eta)`.
 
-The three terms bound the vertical tails, the left edge and the two horizontal edges of the
-contour of `TauCeti.LSeries.tsum_mul_smoothCutoff_eq_residue_add_contour`; on the edges
-`|s - 1| ≥ η`, so `‖r / (s - 1)‖ ≤ ‖r‖ / η`. When `‖a(n)‖ ≤ B log(n + 1)`, the choice
-`σ₀ = 1 + 1 / log x` gives `L = 8 B log² x` and `x^{σ₀} ≤ e x`. With `η` the width of a zero-free
-region at height `T`, the left edge saves the factor `x^{-η}` against the main term.
+The three terms bound the vertical tails, the left edge and the two horizontal edges of the contour
+of {name}`TauCeti.LSeries.tsum_mul_smoothCutoff_eq_residue_add_contour`; on the edges
+$`|s - 1| \ge \eta`, so $`\|r / (s - 1)\| \le \|r\| / \eta`. When $`\|a(n)\| \le B \log(n + 1)`, the
+choice $`\sigma_0 = 1 + 1 / \log x` gives $`L = 8 B \log^2 x` and $`x^{\sigma_0} \le e x`. With
+$`\eta` the width of a zero-free region at height $`T`, the left edge saves the factor $`x^{-\eta}`
+against the main term.
 
 ## Main results
 
-* `TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le`: the estimate in terms of a bound
-  `L` on the L-series on the tails of the line.
-* `TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log`: the estimate
-  for coefficients `‖a(n)‖ ≤ B log(n + 1)` at `σ₀ = 1 + 1 / log x`.
+* {forward}`TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le`: the estimate in terms of a
+  bound $`L` on the L-series on the tails of the line.
+* {forward}`TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log`: the
+  estimate for coefficients $`\|a(n)\| \le B \log(n + 1)` at $`\sigma_0 = 1 + 1 / \log x`.
 
 ## References
 
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd* blueprint, §4.6 (the bounds of the
-  integrals `I₁`–`I₉` and the medium-strength prime number theorem),
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>. The formalization in the Tau Ceti
-  fork <https://github.com/TauCetiProject/PrimeNumberTheoremAnd>, file
-  `PrimeNumberTheoremAnd/MediumPNT.lean` at revision `df0ccba` (`I1Bound` to `I9Bound` and
-  `GenStrengthPNT`), carries out this estimate for `-ζ'/ζ`, with the nine pieces of the contour
-  bounded separately.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_ blueprint, §4.6 (the bounds of the
+  integrals $`I_1`–$`I_9` and the medium-strength prime number theorem),
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`. The formalization in the Tau Ceti
+  fork {url}`https://github.com/TauCetiProject/PrimeNumberTheoremAnd`, file
+  PrimeNumberTheoremAnd/MediumPNT.lean at revision df0ccba (the source's bound for $`I_1` to the
+  source's bound for $`I_9` and the source's general-strength prime number theorem), carries out
+  this estimate for $`-\zeta'/\zeta`, with the nine pieces of the contour bounded separately.
 -/
 
 public section
@@ -56,7 +64,8 @@ namespace TauCeti.LSeries
 
 variable {ν : ℝ → ℝ} {ε : ℝ}
 
-/-- If `‖g‖ ≤ A` and `‖m‖ ≤ C / D`, then `‖g · m · xˢ‖ ≤ A C x^{Re s} / D` for `x ≥ 0`. -/
+/-- If $`\|g\| \le A` and $`\|m\| \le C / D`, then
+$`\|g \cdot m \cdot x^s\| \le A C x^{\operatorname{Re} s} / D` for $`x \ge 0`. -/
 private lemma norm_mul_mul_cpow_le {g m s : ℂ} {A C D x : ℝ} (hx : 0 ≤ x) (hg : ‖g‖ ≤ A)
     (hm : ‖m‖ ≤ C / D) : ‖g * m * (x : ℂ) ^ s‖ ≤ A * C * x ^ s.re / D := by
   have hA : 0 ≤ A := (norm_nonneg g).trans hg
@@ -67,8 +76,9 @@ private lemma norm_mul_mul_cpow_le {g m s : ℂ} {A C D x : ℝ} (hx : 0 ≤ x) 
   calc ‖g‖ * ‖m‖ * ‖(x : ℂ) ^ s‖ ≤ A * (C / D) * x ^ s.re := by gcongr
     _ = A * C * x ^ s.re / D := by ring
 
-/-- If `‖g‖ ≤ M`, `‖m‖ ≤ C / D` and `|s - 1| ≥ η > 0`, then
-`‖(g + r/(s - 1)) · m · xˢ‖ ≤ (M + ‖r‖/η) C x^{Re s} / D` for `x ≥ 0`. -/
+/-- If $`\|g\| \le M`, $`\|m\| \le C / D` and $`|s - 1| \ge \eta > 0`, then
+$`\|(g + r/(s - 1)) \cdot m \cdot x^s\| \le (M + \|r\|/\eta) C x^{\operatorname{Re} s} / D` for
+$`x \ge 0`. -/
 private lemma norm_add_div_mul_mul_cpow_le {g m r s : ℂ} {x η C D M : ℝ} (hx : 0 ≤ x)
     (hη : 0 < η) (hg : ‖g‖ ≤ M) (hm : ‖m‖ ≤ C / D) (hs1 : η ≤ ‖s - 1‖) :
     ‖(g + r / (s - 1)) * m * (x : ℂ) ^ s‖ ≤ (M + ‖r‖ / η) * C * x ^ s.re / D := by
@@ -76,8 +86,8 @@ private lemma norm_add_div_mul_mul_cpow_le {g m r s : ℂ} {x η C D M : ℝ} (h
   rw [norm_div]
   exact div_le_div_of_nonneg_left (norm_nonneg r) hη hs1
 
-/-- A horizontal edge `Im s = τ`, `|τ| = T`, of the rectangle contributes at most
-`(σ₀ - 1 + η) (M + ‖r‖/η) C x^{σ₀} / (εT²)`. -/
+/-- A horizontal edge $`\operatorname{Im} s = \tau`, $`|\tau| = T`, of the rectangle contributes at
+most $`(\sigma_0 - 1 + \eta) (M + \|r\|/\eta) C x^{\sigma_0} / (\varepsilon T^2)`. -/
 private lemma norm_horizontal_le {G : ℂ → ℂ} {r : ℂ} {x σ₀ η T τ C M : ℝ} (hε : 0 < ε)
     (hx : 1 ≤ x) (hη : 0 < η) (hσ : 1 - η ≤ σ₀) (hηT : η ≤ T) (hτ : |τ| = T)
     (hGb : ∀ s ∈ Icc (1 - η) σ₀ ×ℂ Icc (-T) T, ‖G s‖ ≤ M)
@@ -99,8 +109,8 @@ private lemma norm_horizontal_le {G : ℂ → ℂ} {r : ℂ} {x σ₀ η T τ C 
   simpa using norm_add_div_mul_mul_cpow_le (r := r) (by linarith) hη (hGb _ hs)
     (hC _ hs.1.1 hs.1.2) hs1
 
-/-- The left edge `Re s = 1 - η`, `|Im s| ≤ T`, of the rectangle contributes at most
-`4 (M + ‖r‖/η) C x^{1-η} log(1 + T / (1 - η))`. -/
+/-- The left edge $`\operatorname{Re} s = 1 - \eta`, $`|\operatorname{Im} s| \le T`, of the
+rectangle contributes at most $`4 (M + \|r\|/\eta) C x^{1-\eta} \log(1 + T / (1 - \eta))`. -/
 private lemma norm_left_le {G : ℂ → ℂ} {r : ℂ} {x σ₀ η T C M : ℝ} (hε : 0 ≤ ε) (hx : 0 ≤ x)
     (hη : 0 < η) (hη1 : η < 1) (hσ : 1 - η ≤ σ₀) (hT : 0 ≤ T)
     (hGb : ∀ s ∈ Icc (1 - η) σ₀ ×ℂ Icc (-T) T, ‖G s‖ ≤ M)
@@ -129,15 +139,18 @@ private lemma norm_left_le {G : ℂ → ℂ} {r : ℂ} {x σ₀ η T C M : ℝ} 
   exact h.trans (div_le_div_of_nonneg_left hK hn
     (le_mul_of_one_le_right hn.le (le_add_of_nonneg_right (by positivity))))
 
-/-- **The smoothed sum near a simple pole.** Let `ν` be of class `C¹` on `(0, ∞)` and vanish there
-off `[1/2, 2]`, `ε > 0`, `x ≥ 1`, `σ₀ > 1`, `0 < η < 1` and `η ≤ T`. Let `G` be continuous on
-`[1 - η, σ₀] ×ℂ [-T, T]`, complex differentiable on its interior and bounded by `M` on it, and
-let the L-series of `a` be summable at `σ₀`, equal to `G(s) + r/(s - 1)` on the line
-`Re s = σ₀`, and bounded by `L` there for `|Im s| > T`. If
-`‖mellin χ_ε s‖ ≤ C / (|s| (1 + ε|s|))` for `1 - η ≤ Re s ≤ σ₀`, then
-`‖∑ₙ a(n) χ_ε(n / x) - r · 𝓜χ_ε(1) · x‖` is at most `(2π)⁻¹` times
-`2 L C x^{σ₀} / (εT) + 4 K x^{1-η} log(1 + T / (1 - η)) + 2 (σ₀ - 1 + η) K x^{σ₀} / (εT²)`,
-where `K = (M + ‖r‖/η) C`. -/
+/-- *The smoothed sum near a simple pole.* Let {lean}`ν` be of class $`C^1` on $`(0, \infty)` and
+vanish there off $`[1/2, 2]`, $`\varepsilon > 0`, $`x \ge 1`, $`\sigma_0 > 1`, $`0 < \eta < 1` and
+$`\eta \le T`. Let {lean}`G` be continuous on $`[1 - \eta, \sigma_0] \times\mathbb{C} [-T, T]`,
+complex differentiable on its interior and bounded by {lean}`M` on it, and let the L-series of
+{lean}`a` be summable at {lean}`σ₀`, equal to $`G(s) + r/(s - 1)` on the line
+$`\operatorname{Re} s = \sigma_0`, and bounded by {lean}`L` there for $`|\operatorname{Im} s| > T`.
+If $`\|\operatorname{mellin}(\chi_\varepsilon, s)\| \le C / (|s| (1 + \varepsilon |s|))` for
+$`1 - \eta \le \operatorname{Re} s \le \sigma_0`, then
+$`\left\|\sum_n a(n) \chi_\varepsilon(n / x) - r \cdot \mathcal{M}\chi_\varepsilon(1) \cdot x\right\|`
+is at most $`(2\pi)^{-1}` times
+$`2 L C x^{\sigma_0} / (\varepsilon T) + 4 K x^{1-\eta} \log(1 + T / (1 - \eta)) + 2 (\sigma_0 - 1 + \eta) K x^{\sigma_0} / (\varepsilon T^2)`,
+where $`K = (M + \|r\|/\eta) C`. -/
 theorem norm_tsum_mul_smoothCutoff_sub_residue_le {a : ℕ → ℂ} {G : ℂ → ℂ} {r : ℂ}
     {x σ₀ η T C L M : ℝ} (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hε : 0 < ε) (hx : 1 ≤ x)
@@ -184,15 +197,19 @@ theorem norm_tsum_mul_smoothCutoff_sub_residue_le {a : ℕ → ℂ} {G : ℂ →
           two_mul (_ / _)]
         gcongr
 
-/-- **The smoothed sum near a simple pole, for logarithmically bounded coefficients.** Let
-`‖a(n)‖ ≤ B log(n + 1)` for `n ≥ 1`, let `ν` be of class `C¹` on `(0, ∞)` and vanish there off
-`[1/2, 2]`, `ε > 0`, `x ≥ 2`, `0 < η < 1` and `η ≤ T`, and put `σ₀ = 1 + 1 / log x`. Let `G` be
-continuous on `[1 - η, σ₀] ×ℂ [-T, T]`, complex differentiable on its interior and bounded by `M`
-on it, with `L(a, s) = G(s) + r/(s - 1)` on the line `Re s = σ₀`. If
-`‖mellin χ_ε s‖ ≤ C / (|s| (1 + ε|s|))` for `1 - η ≤ Re s ≤ σ₀`, then
-`‖∑ₙ a(n) χ_ε(n / x) - r · 𝓜χ_ε(1) · x‖` is at most `(2π)⁻¹` times
-`16 e B C x log² x / (εT) + 4 K x^{1-η} log(1 + T / (1 - η)) + 2 e (1 / log x + η) K x / (εT²)`,
-where `K = (M + ‖r‖/η) C`. -/
+/-- *The smoothed sum near a simple pole, for logarithmically bounded coefficients.* Let
+$`\|a(n)\| \le B \log(n + 1)` for $`n \ge 1`, let {lean}`ν` be of class $`C^1` on $`(0, \infty)` and
+vanish there off $`[1/2, 2]`, $`\varepsilon > 0`, $`x \ge 2`, $`0 < \eta < 1` and $`\eta \le T`, and
+put $`\sigma_0 = 1 + 1 / \log x`. Let {lean}`G` be continuous on
+$`[1 - \eta, \sigma_0] \times\mathbb{C} [-T, T]`, complex differentiable on its interior and bounded
+by {lean}`M` on it, with $`L(a, s) = G(s) + r/(s - 1)` on the line
+$`\operatorname{Re} s = \sigma_0`. If
+$`\|\operatorname{mellin}(\chi_\varepsilon, s)\| \le C / (|s| (1 + \varepsilon |s|))` for
+$`1 - \eta \le \operatorname{Re} s \le \sigma_0`, then
+$`\left\|\sum_n a(n) \chi_\varepsilon(n / x) - r \cdot \mathcal{M}\chi_\varepsilon(1) \cdot x\right\|`
+is at most $`(2\pi)^{-1}` times
+$`16 e B C x \log^2 x / (\varepsilon T) + 4 K x^{1-\eta} \log(1 + T / (1 - \eta)) + 2 e (1 / \log x + \eta) K x / (\varepsilon T^2)`,
+where $`K = (M + \|r\|/\eta) C`. -/
 theorem norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log {a : ℕ → ℂ} {B : ℝ}
     (ha : ∀ n : ℕ, 1 ≤ n → ‖a n‖ ≤ B * Real.log (n + 1)) {G : ℂ → ℂ} {r : ℂ} {x η T C M : ℝ}
     (hν : ContDiffOn ℝ 1 ν (Ioi 0)) (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)

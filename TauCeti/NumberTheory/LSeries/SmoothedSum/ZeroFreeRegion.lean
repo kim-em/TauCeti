@@ -12,48 +12,60 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.Calculus.BumpFunction.Multiplicative
 import TauCeti.NumberTheory.LSeries.LogBoundedCoeff
 import TauCeti.NumberTheory.LSeries.SmoothedSum.ContourEstimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ingham's transfer theorem
 
-Let `η` be a zero-free width: continuous and nonincreasing on `[3, ∞)`, with
-`η(t) ≥ a₀ (log t)^{-A}` there for some `a₀ > 0`. Let `‖a(n)‖ ≤ B log(n + 1)` and let the L-series
-of `a` agree on `Re s > 1` with `G(s) + r/(s - 1)`, where `G` is holomorphic on a set containing
-the region `R_η = {s : 1 - η(|Im s| + 3) ≤ Re s}` and `‖G(s)‖ ≤ C₀ log(|Im s| + 3)^{B'}` on
-`R_η`. Then there are `c > 0` and `C'` with
+Let $`\eta` be a zero-free width: continuous and nonincreasing on $`[3, \infty)`, with
+$`\eta(t) \ge a_0 (\log t)^{-A}` there for some $`a_0 > 0`. Let $`\|a(n)\| \le B \log(n + 1)` and
+let the L-series of $`a` agree on $`\operatorname{Re} s > 1` with $`G(s) + r/(s - 1)`, where $`G` is
+holomorphic on a set containing the region
+$`R_{\eta} = \{s : 1 - \eta(|\operatorname{Im} s| + 3) \le \operatorname{Re} s\}` and
+$`\|G(s)\| \le C_0 \log(|\operatorname{Im} s| + 3)^{B'}` on $`R_{\eta}`. Then there are $`c > 0` and
+$`C'` with
 
-`‖∑_{n ≤ x} a(n) - r x‖ ≤ C' x exp(-c ω_η(x))` for every `x ≥ 3`,
+$`\|\sum_{n \le x} a(n) - r x\| \le C' x \exp(-c \omega_{\eta}(x))` for every $`x \ge 3`,
 
-where `ω_η` is the Ingham exponent `TauCeti.inghamExponent`. For `η(t) = c₀ / log t` the error is
-the classical `x exp(-c √(log x))`.
+where $`\omega_{\eta}` is the Ingham exponent {name}`TauCeti.inghamExponent`. For
+$`\eta(t) = c_0 / \log t` the error is the classical $`x \exp(-c \sqrt{\log x})`.
 
-The proof first replaces `η` by `min η (1/2)`, which is at least `κ η` for a constant
-`κ ∈ (0, 1]`, so that `ω_η` changes by at most the factor `κ` (`TauCeti.mul_inghamExponent_le`).
-It then smooths the sum with the cutoff `χ_ε = smoothCutoff ν ε` of a fixed smooth bump `ν`.
-At the height `T` of `TauCeti.exists_rpow_eq_and_inghamExponent_le`, the rectangle
-`[1 - η(T + 3), 1 + 1/log x] ×ℂ [-T, T]` lies in `R_η`, and
-`TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log` bounds the smoothed
-sum minus `r · 𝓜χ_ε(1) · x`. With `ε = T^{-1/2}`, the comparison with the sharp sum, the distance
-from `𝓜χ_ε(1)` to `1` and the contour bound are each `O(x (log x)^k T^{-1/2})`, and
-`T^{-1/2} ≤ 2 exp(-ω_η(x)/4)`; the powers of `log x` are absorbed by
-`TauCeti.exists_log_pow_mul_exp_neg_inghamExponent_le`. For `x` too small to choose `T`, the
-trivial bound `(B log(x + 1) + ‖r‖) x` suffices. For `η ≤ 1/2` the constant is `c = 1/8`.
+The proof first replaces $`\eta` by $`\min \eta (1/2)`, which is at least $`\kappa \eta` for a
+constant $`\kappa \in (0, 1]`, so that $`\omega_{\eta}` changes by at most the factor $`\kappa`
+({name}`TauCeti.mul_inghamExponent_le`). It then smooths the sum with the cutoff
+$`\chi_{\varepsilon} = \operatorname{smoothCutoff}(\nu, \varepsilon)` of a fixed smooth bump $`\nu`.
+At the height $`T` of {name}`TauCeti.exists_rpow_eq_and_inghamExponent_le`, the rectangle
+$`[1 - \eta(T + 3), 1 + 1/\log x] \times\mathbb{C} [-T, T]` lies in $`R_{\eta}`, and
+{name}`TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log` bounds the
+smoothed sum minus $`r \cdot \mathcal{M}\chi_{\varepsilon}(1) \cdot x`. With
+$`\varepsilon = T^{-1/2}`, the comparison with the sharp sum, the distance from
+$`\mathcal{M}\chi_{\varepsilon}(1)` to $`1` and the contour bound are each
+$`O(x (\log x)^k T^{-1/2})`, and $`T^{-1/2} \le 2 \exp(-\omega_{\eta}(x)/4)`; the powers of
+$`\log x` are absorbed by {name}`TauCeti.exists_log_pow_mul_exp_neg_inghamExponent_le`. For $`x` too
+small to choose $`T`, the trivial bound $`(B \log(x + 1) + \|r\|) x` suffices. For $`\eta \le 1/2`
+the constant is $`c = 1/8`.
 
 ## Main results
 
-* `TauCeti.LSeries.norm_sum_sub_mul_le_of_zeroFreeRegion`: Ingham's transfer theorem.
+* {forward}`TauCeti.LSeries.norm_sum_sub_mul_le_of_zeroFreeRegion`: Ingham's transfer theorem.
 
 ## References
 
-* A. E. Ingham, *The Distribution of Prime Numbers*, Cambridge Tracts 30 (1932), Chapter II.
-* D. J. Platt, T. S. Trudgian, *The error term in the prime number theorem*, Math. Comp. 90
+* A. E. Ingham, _The Distribution of Prime Numbers_, Cambridge Tracts 30 (1932), Chapter II.
+* D. J. Platt, T. S. Trudgian, _The error term in the prime number theorem_, Math. Comp. 90
   (2021), §1.
-* H. L. Montgomery, R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 6.
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd* blueprint, Theorem 4.6.1,
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>. The lemma `GenStrengthPNT` in the
-  Tau Ceti fork <https://github.com/TauCetiProject/PrimeNumberTheoremAnd>, file
-  `PrimeNumberTheoremAnd/MediumPNT.lean` at revision `2e6b7fe`, proves this theorem for `-ζ'/ζ`
-  and `η(t) = A₀ / log^{n₁} t`; the proof here follows its route.
+* H. L. Montgomery, R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 6.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_ blueprint, Theorem 4.6.1,
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`. The lemma GenStrengthPNT in the
+  Tau Ceti fork {url}`https://github.com/TauCetiProject/PrimeNumberTheoremAnd`, file
+  [PrimeNumberTheoremAnd/MediumPNT.lean][MediumPNT] at revision
+  [2e6b7fe][PrimeNumberTheoremAnd-2e6b7fe], proves this theorem for $`-\zeta'/\zeta` and
+  $`\eta(t) = A_0 / \log^{n_1} t`; the proof here follows its route.
+
+[MediumPNT]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/2e6b7feefb3b9d86be56ed718af459a2a1da2aab/PrimeNumberTheoremAnd/MediumPNT.lean
+[PrimeNumberTheoremAnd-2e6b7fe]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/tree/2e6b7feefb3b9d86be56ed718af459a2a1da2aab
 -/
 
 public section
@@ -63,13 +75,15 @@ open scoped Real
 
 namespace TauCeti.LSeries
 
-/-- A lower bound `η(t) ≥ a₀ (log t)^{-A}` on `[3, ∞)` with `a₀ > 0` makes `η` positive there. -/
+/-- A lower bound $`\eta(t) \ge a_0 (\log t)^{-A}` on $`[3, \infty)` with $`a_0 > 0` makes {lean}`η`
+positive there. -/
 private lemma pos_of_mul_log_rpow_neg_le {η : ℝ → ℝ} {a₀ A : ℝ} (ha₀ : 0 < a₀)
     (hηlow : ∀ t, 3 ≤ t → a₀ * Real.log t ^ (-A) ≤ η t) {t : ℝ} (ht : 3 ≤ t) : 0 < η t :=
   (mul_pos ha₀ (Real.rpow_pos_of_pos (Real.log_pos (by linarith)) _)).trans_le (hηlow t ht)
 
-/-- If `η` is nonincreasing on `[3, ∞)`, the rectangle `[1 - η(T + 3), σ] ×ℂ [-T, T]` lies in
-the region `1 - η(|Im s| + 3) ≤ Re s`. -/
+/-- If {lean}`η` is nonincreasing on $`[3, \infty)`, the rectangle
+$`[1 - \eta(T + 3), \sigma] \times\mathbb{C} [-T, T]` lies in the region
+$`1 - \eta(|\operatorname{Im} s| + 3) \le \operatorname{Re} s`. -/
 private lemma le_re_of_mem_reProdIm {η : ℝ → ℝ} (hηa : AntitoneOn η (Ici 3)) {T σ : ℝ} {s : ℂ}
     (hs : s ∈ Icc (1 - η (T + 3)) σ ×ℂ Icc (-T) T) : 1 - η (|s.im| + 3) ≤ s.re := by
   obtain ⟨⟨hre, -⟩, him⟩ := mem_reProdIm.1 hs
@@ -78,7 +92,8 @@ private lemma le_re_of_mem_reProdIm {η : ℝ → ℝ} (hηa : AntitoneOn η (Ic
     (by linarith [abs_le.2 him] : |s.im| + 3 ≤ T + 3)
   linarith
 
-/-- A bound `‖mellin χ_ε s‖ ≤ C / (|s| (1 + ε|s|))` at `ε = 1`, `s = 1` forces `C ≥ 0`. -/
+/-- A bound $`\|\operatorname{mellin}(\chi_{\varepsilon}, s)\| \le C / (|s| (1 + \varepsilon |s|))`
+at $`\varepsilon = 1`, $`s = 1` forces $`C \ge 0`. -/
 private lemma nonneg_of_norm_mellin_smoothCutoff_le {ν : ℝ → ℝ} {C : ℝ}
     (hC : ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∀ s : ℂ, 1 / 2 ≤ s.re → s.re ≤ 2 →
       ‖mellin (fun x ↦ (smoothCutoff ν ε x : ℂ)) s‖ ≤ C / (‖s‖ * (1 + ε * ‖s‖))) : 0 ≤ C := by
@@ -86,10 +101,11 @@ private lemma nonneg_of_norm_mellin_smoothCutoff_le {ν : ℝ → ℝ} {C : ℝ}
   rw [norm_one, one_mul, mul_one] at h
   exact (div_nonneg_iff.1 ((norm_nonneg _).trans h)).elim (·.1) fun h' ↦ absurd h'.2 (by norm_num)
 
-/-- The arithmetic of the contour terms at `ε = 1/s`, `T = s²` and `x = us`: the bound of
-`TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log` is at most
-`(16eBC + 4WC + 3eWC) u L² P`. Here `K = M + ‖r‖/η` is at most `W P` with `P ≥ 1`, the logarithm
-`l` on the left edge is at most `L = log x ≥ 1`, and `v = 1/log x + η` is at most `3/2`. -/
+/-- The arithmetic of the contour terms at $`\varepsilon = 1/s`, $`T = s^2` and $`x = us`: the bound
+of {name}`TauCeti.LSeries.norm_tsum_mul_smoothCutoff_sub_residue_le_of_norm_le_mul_log` is at most
+$`(16eBC + 4WC + 3eWC) u L^2 P`. Here $`K = M + \|r\|/\eta` is at most {lean}`W * P` with
+$`P \ge 1`, the logarithm {lean}`l` on the left edge is at most $`L = \log x \ge 1`, and
+$`v = 1/\log x + \eta` is at most $`3/2`. -/
 private lemma contour_terms_le {B C K W P L u s x v l : ℝ} (hB : 0 ≤ B) (hC : 0 ≤ C)
     (hK0 : 0 ≤ K) (hK : K ≤ W * P) (hP : 1 ≤ P) (hL : 1 ≤ L) (hs : 1 ≤ s) (hu : 0 ≤ u)
     (hv : v ≤ 3 / 2) (hl : l ≤ L) (hxu : x = u * s) :
@@ -138,8 +154,9 @@ private lemma contour_terms_le {B C K W P L u s x v l : ℝ} (hB : 0 ≤ B) (hC 
         linarith
     _ ≤ _ := mul_le_of_le_one_left hQ hπ
 
-/-- The comparison with the sharp sum, `3B (2εx + 1) L`, and the main term `R · 2 log 2 · ε · x`
-at `ε = 1/s` and `x = us` are together at most `(9B + 2R) u L² P`, for `u, s, L, P ≥ 1`. -/
+/-- The comparison with the sharp sum, $`3B (2\varepsilon x + 1) L`, and the main term
+$`R \cdot 2 \log 2 \cdot \varepsilon \cdot x` at $`\varepsilon = 1/s` and $`x = us` are together at
+most $`(9B + 2R) u L^2 P`, for $`u, s, L, P \ge 1`. -/
 private lemma sharp_and_main_terms_le {B R P L u s x : ℝ} (hB : 0 ≤ B) (hR : 0 ≤ R) (hP : 1 ≤ P)
     (hL : 1 ≤ L) (hs : 1 ≤ s) (hu : 1 ≤ u) (hxu : x = u * s) :
     3 * B * (2 * s⁻¹ * x + 1) * L + R * (2 * Real.log 2 * s⁻¹) * x ≤
@@ -155,11 +172,13 @@ private lemma sharp_and_main_terms_le {B R P L u s x : ℝ} (hB : 0 ≤ B) (hR :
     mul_nonneg (mul_nonneg hR (by linarith : (0 : ℝ) ≤ u)) (sub_nonneg.2 hLP),
     mul_nonneg (mul_nonneg hR (by linarith : (0 : ℝ) ≤ u)) (sub_nonneg.2 hlog2)]
 
-/-- **The estimate at a given height.** Let `ν` be a `C¹` bump with the uniform Mellin bound `C`
-on the strip `1/2 ≤ Re s ≤ 2`, let `‖a(n)‖ ≤ B log(n + 1)`, let `T ≥ 3`, `0 < η ≤ 1/2`,
-`x^η = T` and `T² ≤ x`. If `G` is holomorphic and bounded by `M` on the rectangle
-`[1 - η, 1 + 1/log x] ×ℂ [-T, T]`, `L(a, s) = G(s) + r/(s - 1)` on `Re s = 1 + 1/log x`, and
-`M + ‖r‖/η ≤ W P` with `P ≥ 1`, then `‖∑_{n ≤ x} a(n) - r x‖ ≤ D (x / √T) (log x)² P`. -/
+/-- *The estimate at a given height.* Let {lean}`ν` be a $`C^1` bump with the uniform Mellin bound
+{lean}`C` on the strip $`1/2 \le \operatorname{Re} s \le 2`, let $`\|a(n)\| \le B \log(n + 1)`, let
+$`T \ge 3`, $`0 < \eta \le 1/2`, $`x^{\eta} = T` and $`T^2 \le x`. If {lean}`G` is holomorphic and
+bounded by {lean}`M` on the rectangle $`[1 - \eta, 1 + 1/\log x] \times\mathbb{C} [-T, T]`,
+$`L(a, s) = G(s) + r/(s - 1)` on $`\operatorname{Re} s = 1 + 1/\log x`, and
+$`M + \|r\|/\eta \le W P` with $`P \ge 1`, then
+$`\|\sum_{n \le x} a(n) - r x\| \le D (x / \sqrt{T}) (\log x)^2 P`. -/
 private lemma norm_sum_sub_mul_le_of_height {ν : ℝ → ℝ} (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hν0 : ∀ x > 0, 0 ≤ ν x) (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) {C : ℝ}
@@ -222,7 +241,8 @@ private lemma norm_sum_sub_mul_le_of_height {ν : ℝ → ℝ} (hν : ContDiffOn
   rw [hdec]
   exact norm_add₃_le.trans (by linarith)
 
-/-- If `ω ≤ 2 log T + log 2`, then the saving `T^{-1/2}` is at most `2 exp(-ω/4)`. -/
+/-- If $`\omega \le 2 \log T + \log 2`, then the saving $`T^{-1/2}` is at most $`2 \exp(-\omega/4)`.
+-/
 private lemma inv_sqrt_le_two_mul_exp {T ω : ℝ} (hT : 0 < T)
     (hω : ω ≤ 2 * Real.log T + Real.log 2) : (√T)⁻¹ ≤ 2 * Real.exp (-(1 / 4) * ω) := calc
   (√T)⁻¹ = Real.exp (-(Real.log T / 2)) := by
@@ -231,9 +251,10 @@ private lemma inv_sqrt_le_two_mul_exp {T ω : ℝ} (hT : 0 < T)
     Real.exp_le_exp.2 (by linarith [Real.log_nonneg one_le_two])
   _ = 2 * Real.exp (-(1 / 4) * ω) := by rw [Real.exp_add, Real.exp_log two_pos]
 
-/-- On the rectangle `[1 - η(T + 3), σ] ×ℂ [-T, T]` with `T + 3 ≤ x`, a bound
-`‖G(s)‖ ≤ C₀ log(|Im s| + 3)^{B'}` on the region `1 - η(|Im s| + 3) ≤ Re s` gives
-`‖G(s)‖ ≤ |C₀| (log x)^N` for every natural `N ≥ |B'|`. -/
+/-- On the rectangle $`[1 - \eta(T + 3), \sigma] \times\mathbb{C} [-T, T]` with $`T + 3 \le x`, a
+bound $`\|G(s)\| \le C_0 \log(|\operatorname{Im} s| + 3)^{B'}` on the region
+$`1 - \eta(|\operatorname{Im} s| + 3) \le \operatorname{Re} s` gives
+$`\|G(s)\| \le |C_0| (\log x)^N` for every natural $`N \ge |B'|`. -/
 private lemma norm_le_of_mem_reProdIm {η : ℝ → ℝ} (hηa : AntitoneOn η (Ici 3)) {G : ℂ → ℂ}
     {C₀ B' : ℝ}
     (hGb : ∀ s : ℂ, 1 - η (|s.im| + 3) ≤ s.re → ‖G s‖ ≤ C₀ * Real.log (|s.im| + 3) ^ B')
@@ -254,9 +275,9 @@ private lemma norm_le_of_mem_reProdIm {η : ℝ → ℝ} (hηa : AntitoneOn η (
         rw [Real.rpow_natCast]
         gcongr
 
-/-- If `a₀ l^{-A} ≤ η` with `a₀, η > 0`, `l ≥ 1` and `l^A ≤ P`, then
-`c P + R/η ≤ (c + R/a₀) P` for `R ≥ 0`: the pole term `‖r‖/η` on the edges is absorbed in the
-factor `P` that bounds `G`. -/
+/-- If $`a_0 l^{-A} \le \eta` with $`a_0, \eta > 0`, $`l \ge 1` and $`l^A \le P`, then
+$`c P + R/\eta \le (c + R/a_0) P` for $`R \ge 0`: the pole term $`\|r\|/\eta` on the edges is
+absorbed in the factor {lean}`P` that bounds $`G`. -/
 private lemma add_div_le_of_mul_rpow_neg_le (c : ℝ) {R a₀ η l A P : ℝ} (hR : 0 ≤ R) (ha₀ : 0 < a₀)
     (hη : 0 < η) (hl : 1 ≤ l) (hlP : l ^ A ≤ P) (hlow : a₀ * l ^ (-A) ≤ η) :
     c * P + R / η ≤ (c + R / a₀) * P := by
@@ -267,10 +288,12 @@ private lemma add_div_le_of_mul_rpow_neg_le (c : ℝ) {R a₀ η l A P : ℝ} (h
     nlinarith
   linarith
 
-/-- **The large-`x` case.** Under the hypotheses of the transfer theorem, let `ν` be a `C¹` bump
-with the uniform Mellin bound `C` on the strip `1/2 ≤ Re s ≤ 2`, let `N ≥ |B'|` and `N ≥ A` be
-natural, and let `(log x)^{N+2} exp(-ω_η(x)/8) ≤ D'` for `x ≥ 1`. If `x ≥ 1` and
-`log 3 ≤ η(6) log x`, then `‖∑_{n ≤ x} a(n) - r x‖ ≤ 2 D D' x exp(-ω_η(x)/8)`. -/
+/-- *The large-{lean}`x` case.* Under the hypotheses of the transfer theorem, let {lean}`ν` be a
+$`C^1` bump with the uniform Mellin bound {lean}`C` on the strip
+$`1/2 \le \operatorname{Re} s \le 2`, let $`N \ge |B'|` and $`N \ge A` be natural, and let
+$`(\log x)^{N+2} \exp(-\omega_{\eta}(x)/8) \le D'` for $`x \ge 1`. If $`x \ge 1` and
+$`\log 3 \le \eta(6) \log x`, then
+$`\|\sum_{n \le x} a(n) - r x\| \le 2 D D' x \exp(-\omega_{\eta}(x)/8)`. -/
 private lemma norm_sum_sub_mul_le_of_log_three_le {ν : ℝ → ℝ} (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hν0 : ∀ x > 0, 0 ≤ ν x) (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) {C : ℝ}
@@ -337,10 +360,12 @@ private lemma norm_sum_sub_mul_le_of_log_three_le {ν : ℝ → ℝ} (hν : Cont
         exact he ▸ hD' x hx
     _ = 2 * D * D' * x * e := by ring
 
-/-- **The small-`x` case.** If `‖a(n)‖ ≤ B log(n + 1)`, `0 < η ≤ 1/2` on `[3, ∞)`, `x ≥ 1` and
-`η(6) log x < log 3`, then `‖∑_{n ≤ x} a(n) - r x‖ ≤ E x exp(-ω_η(x)/8)` with a constant `E`
-depending only on `B`, `‖r‖` and `Λ = log 3 / η(6)`: the trivial bound `(B log(x + 1) + ‖r‖) x`
-holds, and `log x < Λ` bounds both `log(x + 1)` and `ω_η(x)`. -/
+/-- *The small-{lean}`x` case.* If $`\|a(n)\| \le B \log(n + 1)`, $`0 < \eta \le 1/2` on
+$`[3, \infty)`, $`x \ge 1` and $`\eta(6) \log x < \log 3`, then
+$`\|\sum_{n \le x} a(n) - r x\| \le E x \exp(-\omega_{\eta}(x)/8)` with a constant $`E` depending
+only on {lean}`B`, $`\|r\|` and $`\Lambda = \log 3 / \eta(6)`: the trivial bound
+$`(B \log(x + 1) + \|r\|) x` holds, and $`\log x < \Lambda` bounds both $`\log(x + 1)` and
+$`\omega_{\eta}(x)`. -/
 private lemma norm_sum_sub_mul_le_of_lt_log_three {η : ℝ → ℝ} (hηpos : ∀ t, 3 ≤ t → 0 < η t)
     (hηhalf : ∀ t, 3 ≤ t → η t ≤ 1 / 2) {a : ℕ → ℂ} {B : ℝ}
     (ha : ∀ n : ℕ, 1 ≤ n → ‖a n‖ ≤ B * Real.log (n + 1)) (r : ℂ) {x : ℝ} (hx : 1 ≤ x)
@@ -385,7 +410,7 @@ private lemma norm_sum_sub_mul_le_of_lt_log_three {η : ℝ → ℝ} (hηpos : �
           (norm_nonneg r)) hx0) hexp
     _ = _ := by ring
 
-/-- **The transfer theorem for `η ≤ 1/2`**, with `c = 1/8`. -/
+/-- *The transfer theorem for $`\eta \le 1/2`*, with $`c = 1/8`. -/
 private lemma norm_sum_sub_mul_le_of_zeroFreeRegion_of_le_half {η : ℝ → ℝ}
     (hηc : ContinuousOn η (Ici 3)) (hηa : AntitoneOn η (Ici 3))
     (hηhalf : ∀ t, 3 ≤ t → η t ≤ 1 / 2) {a₀ A : ℝ} (ha₀ : 0 < a₀)
@@ -426,8 +451,8 @@ private lemma norm_sum_sub_mul_le_of_zeroFreeRegion_of_le_half {η : ℝ → ℝ
     exact le_max_right _ _
 
 
-/-- For `t ≥ 3`, `a₀ (log t)^{-A} ≤ η(t)` gives
-`min a₀ (1/2) · (log t)^{-max A 0} ≤ min (η t) (1/2)`, since `log t ≥ 1`. -/
+/-- For $`t \ge 3`, $`a_0 (\log t)^{-A} \le \eta(t)` gives
+$`\min a_0 (1/2) \cdot (\log t)^{-\max(A, 0)} \le \min (\eta t) (1/2)`, since $`\log t \ge 1`. -/
 private lemma mul_log_rpow_neg_le_min {η : ℝ → ℝ} {a₀ A : ℝ} (ha₀ : 0 < a₀)
     (hηlow : ∀ t, 3 ≤ t → a₀ * Real.log t ^ (-A) ≤ η t) {t : ℝ} (ht : 3 ≤ t) :
     min a₀ (1 / 2) * Real.log t ^ (-max A 0) ≤ min (η t) (1 / 2) := by
@@ -440,12 +465,14 @@ private lemma mul_log_rpow_neg_le_min {η : ℝ → ℝ} {a₀ A : ℝ} (ha₀ :
     (Real.rpow_le_one_of_one_le_of_nonpos hl (neg_nonpos.2 (le_max_right _ _)))).trans
     (min_le_right _ _)
 
-/-- **Ingham's transfer theorem.** Let `η` be continuous and nonincreasing on `[3, ∞)` with
-`η(t) ≥ a₀ (log t)^{-A}` there, `a₀ > 0`. Let `‖a(n)‖ ≤ B log(n + 1)` for `n ≥ 1`, let `U` contain
-`R_η = {s : 1 - η(|Im s| + 3) ≤ Re s}`, and let `G` be holomorphic on `U` with
-`L(a, s) = G(s) + r/(s - 1)` for `Re s > 1` and `‖G(s)‖ ≤ C₀ log(|Im s| + 3)^{B'}` on `R_η`. Then
-there are `c > 0` and `C'` with `‖∑_{n ≤ x} a(n) - r x‖ ≤ C' x exp(-c ω_η(x))` for every `x ≥ 3`,
-where `ω_η` is the Ingham exponent `TauCeti.inghamExponent`. -/
+/-- *Ingham's transfer theorem.* Let {lean}`η` be continuous and nonincreasing on $`[3, \infty)`
+with $`\eta(t) \ge a_0 (\log t)^{-A}` there, $`a_0 > 0`. Let $`\|a(n)\| \le B \log(n + 1)` for
+$`n \ge 1`, let {lean}`U` contain
+$`R_{\eta} = \{s : 1 - \eta(|\operatorname{Im} s| + 3) \le \operatorname{Re} s\}`, and let {lean}`G`
+be holomorphic on {lean}`U` with $`L(a, s) = G(s) + r/(s - 1)` for $`\operatorname{Re} s > 1` and
+$`\|G(s)\| \le C_0 \log(|\operatorname{Im} s| + 3)^{B'}` on $`R_{\eta}`. Then there are $`c > 0` and
+$`C'` with $`\|\sum_{n \le x} a(n) - r x\| \le C' x \exp(-c \omega_{\eta}(x))` for every $`x \ge 3`,
+where $`\omega_{\eta}` is the Ingham exponent {name}`TauCeti.inghamExponent`. -/
 theorem norm_sum_sub_mul_le_of_zeroFreeRegion {η : ℝ → ℝ} (hηc : ContinuousOn η (Ici 3))
     (hηa : AntitoneOn η (Ici 3)) {a₀ A : ℝ} (ha₀ : 0 < a₀)
     (hηlow : ∀ t, 3 ≤ t → a₀ * Real.log t ^ (-A) ≤ η t) {a : ℕ → ℂ} {B : ℝ}

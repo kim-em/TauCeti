@@ -11,55 +11,66 @@ import TauCeti.Algebra.BigOperators.Group.Finset.Piecewise
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krasner's discriminant boxes in Eisenstein coefficient space
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, and let `σ_K(n)`
-(`TauCeti.totallyRamifiedOfDegree K n`) be the family of totally ramified degree-`n` subextensions
-of `SeparableClosure K`. Krasner's discriminant-refined count stratifies the separable locus of
-`TauCeti.eisensteinSet K n` into pairwise disjoint boxes `TauCeti.eisensteinBox K n j` indexed by
-the wild exponent `j`.
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, and let
+$`\sigma_K(n)` ({name}`TauCeti.totallyRamifiedOfDegree` applied to $`K` and $`n`) be the family of
+totally ramified degree-$`n` subextensions of $`\operatorname{SeparableClosure}(K)`. Krasner's
+discriminant-refined count stratifies the separable locus of $`\operatorname{eisensteinSet}(K, n)`
+into pairwise disjoint boxes {forward}`TauCeti.eisensteinBox` of $`K`, $`n` and $`j` indexed by the
+wild exponent $`j`.
 
-For an Ore-admissible pair `(n, j)`, `eisensteinBox K n j` consists of the Eisenstein coefficient
-vectors `a : Fin n → K` whose lower coordinates `a_h` (`1 ≤ h < n`) lie in
-`𝓂[K] ^ oreCoefficientDepth 𝒪[K] n j h`, and additionally avoid the next power of `𝓂[K]` at
-`j % n` when `0 < j % n`; for inadmissible `(n, j)` the box is empty. Every polynomial in
-`eisensteinBox K n j` is separable over `K`, the boxes partition the separable locus of
-`eisensteinSet K n`, and for every `L ∈ σ_K(n)`, `L.rootCount` vanishes on `eisensteinSet K n`
-outside `eisensteinBox K n L.wildExponent`, localizing Serre's root-count integral
-(`IntermediateField.lintegral_rootCount`) to a single box.
+For an Ore-admissible pair $`(n, j)`, {name}`TauCeti.eisensteinBox` of $`K`, $`n` and $`j` consists
+of the Eisenstein coefficient vectors $`a \colon \operatorname{Fin}(n) \to K` whose lower
+coordinates $`a_h` ($`1 \le h < n`) lie in
+$`\mathcal{m}[K]^{\operatorname{oreCoefficientDepth}(\mathcal{O}[K], n, j, h)}`, and additionally
+avoid the next power of $`\mathcal{m}[K]` at $`j \bmod n` when {forward_lean}`0 < j % n`; for
+inadmissible $`(n, j)` the box is empty. Every polynomial in {name}`TauCeti.eisensteinBox` of $`K`,
+$`n` and $`j` is separable over $`K`, the boxes partition the separable locus of
+$`\operatorname{eisensteinSet}(K, n)`, and for every $`L \in \sigma_K(n)`,
+{name}`IntermediateField.rootCount` of $`L` vanishes on $`\operatorname{eisensteinSet}(K, n)`
+outside {forward}`TauCeti.eisensteinBox` of $`K`, $`n` and {name}`IntermediateField.wildExponent` of
+$`L`, localizing Serre's root-count integral ({name}`IntermediateField.lintegral_rootCount`) to a
+single box.
 
 ## Main definitions
 
-* `TauCeti.eisensteinBox K n j`: the stratum of `eisensteinSet K n` corresponding to wild
-  exponent `j`.
+* {forward}`TauCeti.eisensteinBox` of $`K`, $`n` and $`j`: the stratum of
+  $`\operatorname{eisensteinSet}(K, n)` corresponding to wild exponent $`j`.
 
 ## Main results
 
-* `TauCeti.mem_eisensteinBox_iff_of_map_eq`: valuation characterization on Eisenstein polynomials.
-* `TauCeti.separable_monicOfCoeff_of_mem_eisensteinBox`,
-  `TauCeti.pairwiseDisjoint_eisensteinBox`,
-  `TauCeti.setOf_mem_eisensteinSet_separable_eq_iUnion_eisensteinBox`,
-  `TauCeti.ae_mem_iUnion_eisensteinBox_restrict_eisensteinSet`: the discriminant boxes
-  partition the separable Eisenstein polynomials and almost all of `eisensteinSet K n`.
-* `TauCeti.isClopen_eisensteinBox`, `TauCeti.measurableSet_eisensteinBox`,
-  `TauCeti.measure_eisensteinBox`: topology (clopenness), measurability, and Haar volume of
-  `eisensteinBox K n j`.
-* `TauCeti.mem_eisensteinBox_iff_wildExponent_adjoin_eq`,
-  `TauCeti.adjoin_mem_totallyRamifiedOfDegree_and_wildExponent_eq_of_mem_eisensteinBox`,
-  `IntermediateField.rootCount_eq_zero_of_notMem_eisensteinBox`,
-  `IntermediateField.lintegral_rootCount_eisensteinBox`: localization of `L.rootCount` and its
-  integral to `eisensteinBox K n L.wildExponent`.
+* {forward}`TauCeti.mem_eisensteinBox_iff_of_map_eq`: valuation characterization on Eisenstein
+  polynomials.
+* {forward}`TauCeti.separable_monicOfCoeff_of_mem_eisensteinBox`,
+  {forward}`TauCeti.pairwiseDisjoint_eisensteinBox`,
+  {forward}`TauCeti.setOf_mem_eisensteinSet_separable_eq_iUnion_eisensteinBox`,
+  {forward}`TauCeti.ae_mem_iUnion_eisensteinBox_restrict_eisensteinSet`: the discriminant boxes
+  partition the separable Eisenstein polynomials and almost all of
+  $`\operatorname{eisensteinSet}(K, n)`.
+* {forward}`TauCeti.isClopen_eisensteinBox`, {forward}`TauCeti.measurableSet_eisensteinBox`,
+  {forward}`TauCeti.measure_eisensteinBox`: topology (clopenness), measurability, and Haar volume of
+  $`\operatorname{eisensteinBox}(K, n, j)`.
+* {forward}`TauCeti.mem_eisensteinBox_iff_wildExponent_adjoin_eq`,
+  {forward}`TauCeti.adjoin_mem_totallyRamifiedOfDegree_and_wildExponent_eq_of_mem_eisensteinBox`,
+  {forward}`IntermediateField.rootCount_eq_zero_of_notMem_eisensteinBox`,
+  {forward}`IntermediateField.lintegral_rootCount_eisensteinBox`: localization of
+  {name}`IntermediateField.rootCount` of $`L` and its integral to {forward}`TauCeti.eisensteinBox`
+  of $`K`, $`n` and {name}`IntermediateField.wildExponent` of $`L`.
 
 ## References
 
-* M. Krasner, *Nombre des extensions d'un degré donné d'un corps p-adique*, C. R. Acad. Sci. Paris
-  **254** (1962), 3470–3472; Colloques Internationaux du CNRS **143**, Paris, 1966, 143–169.
+* M. Krasner, _Nombre des extensions d'un degré donné d'un corps p-adique_, C. R. Acad. Sci. Paris
+  *254* (1962), 3470–3472; Colloques Internationaux du CNRS *143*, Paris, 1966, 143–169.
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036.
 * S. Pauli and X.-F. Roblot, *On the computation of all extensions of a p-adic field of a given
-  degree*, Math. Comp. **70** (2001), 1641–1659, §6.
+  degree*, Math. Comp. *70* (2001), 1641–1659, §6.
 -/
 
 public section
@@ -78,10 +89,12 @@ section DiscreteValuationRing
 variable {K : Type*} [Field K] [ValuativeRel K] [IsDiscreteValuationRing 𝒪[K]]
 
 variable (K) in
-/-- **Krasner's discriminant box** inside the coefficient space `Fin n → K`: empty unless
-`IsOreAdmissible 𝒪[K] n j`, and otherwise the set of Eisenstein coefficient vectors `a` whose lower
-coordinates `a i` (`1 ≤ i < n`) lie in `𝓂[K] ^ oreCoefficientDepth 𝒪[K] n j i`, with
-`a ⟨j % n, _⟩ ∉ 𝓂[K] ^ (oreCoefficientDepth 𝒪[K] n j (j % n) + 1)` when `0 < j % n`. -/
+/-- *Krasner's discriminant box* inside the coefficient space {lean}`Fin n → K`: empty unless
+{lean}`IsOreAdmissible 𝒪[K] n j`, and otherwise the set of Eisenstein coefficient vectors $`a` whose
+lower coordinates $`a_i` ($`1 \le i < n`) lie in
+$`\mathcal{m}[K]^{\operatorname{oreCoefficientDepth}(\mathcal{O}[K], n, j, i)}`, with
+$`a_{j \bmod n} \notin \mathcal{m}[K]^{\operatorname{oreCoefficientDepth}(\mathcal{O}[K], n, j, j \bmod n) + 1}`
+when {lean}`0 < j % n`. -/
 def eisensteinBox (n j : ℕ) : Set (Fin n → K) :=
   {a | IsOreAdmissible 𝒪[K] n j ∧ a ∈ eisensteinSet K n ∧
     (∀ i : Fin n, 1 ≤ (i : ℕ) →
@@ -89,7 +102,7 @@ def eisensteinBox (n j : ℕ) : Set (Fin n → K) :=
     ∀ i : Fin n, (i : ℕ) = j % n → 0 < j % n →
       a i ∉ ((↑) : 𝒪[K] → K) '' ↑(𝓂[K] ^ (oreCoefficientDepth 𝒪[K] n j i + 1))}
 
-/-- Membership in `TauCeti.eisensteinBox`, unfolded. -/
+/-- Membership in {name}`TauCeti.eisensteinBox`, unfolded. -/
 theorem mem_eisensteinBox {n j : ℕ} {a : Fin n → K} :
     a ∈ eisensteinBox K n j ↔
       IsOreAdmissible 𝒪[K] n j ∧ a ∈ eisensteinSet K n ∧
@@ -106,7 +119,7 @@ theorem eisensteinBox_of_not_isOreAdmissible {n j : ℕ} (h : ¬ IsOreAdmissible
   ext a; simp [mem_eisensteinBox, h]
 
 variable (K) in
-/-- No discriminant box exists in degree `0`. -/
+/-- No discriminant box exists in degree $`0`. -/
 theorem eisensteinBox_zero_left (j : ℕ) : eisensteinBox K 0 j = ∅ :=
   eisensteinBox_of_not_isOreAdmissible (not_isOreAdmissible_zero_left j)
 
@@ -116,11 +129,12 @@ theorem eisensteinBox_subset_eisensteinSet (n j : ℕ) :
     eisensteinBox K n j ⊆ eisensteinSet K n :=
   fun _ ha ↦ (mem_eisensteinBox.mp ha).2.1
 
-/-- **Valuation characterization of `eisensteinBox`.** For `f : 𝒪[K][X]` mapping to
-`monicOfCoeff a`, `a ∈ eisensteinBox K n j` holds if and only if `IsOreAdmissible 𝒪[K] n j`, `f` is
-Eisenstein at `𝓂[K]`, every lower coefficient `f.coeff h` (`1 ≤ h < n`) has valuation at least
-`oreCoefficientDepth 𝒪[K] n j h`, and when `0 < j % n` the coefficient `f.coeff (j % n)` has
-valuation equal to `oreCoefficientDepth 𝒪[K] n j (j % n)`. -/
+/-- *Valuation characterization of {name}`eisensteinBox`.* For $`f : \mathcal{O}[K][X]` mapping to
+{lean}`monicOfCoeff a`, {lean}`a ∈ eisensteinBox K n j` holds if and only if
+{lean}`IsOreAdmissible 𝒪[K] n j`, {lean}`f` is Eisenstein at $`\mathcal{m}[K]`, every lower
+coefficient $`f_h` ($`1 \le h < n`) has valuation at least {lean}`oreCoefficientDepth 𝒪[K] n j` at
+$`h`, and when {lean}`0 < j % n` the coefficient {lean}`f.coeff (j % n)` has valuation equal to
+{lean}`oreCoefficientDepth 𝒪[K] n j (j % n)`. -/
 theorem mem_eisensteinBox_iff_of_map_eq {n j : ℕ} {a : Fin n → K} {f : 𝒪[K][X]}
     (hf : f.map (algebraMap 𝒪[K] K) = monicOfCoeff a) :
     a ∈ eisensteinBox K n j ↔
@@ -161,8 +175,8 @@ theorem mem_eisensteinBox_iff_of_map_eq {n j : ℕ} {a : Fin n → K} {f : 𝒪[
     norm_cast
     omega
 
-/-- When `n` is a unit of `𝒪[K]`, the tame box `eisensteinBox K n 0` is the entire Eisenstein
-region `eisensteinSet K n`. -/
+/-- When {lean}`n` is a unit of $`\mathcal{O}[K]`, the tame box {lean}`eisensteinBox K n 0` is the
+entire Eisenstein region {lean}`eisensteinSet K n`. -/
 theorem eisensteinBox_zero_right_of_isUnit {n : ℕ} (hu : IsUnit (n : 𝒪[K])) :
     eisensteinBox K n 0 = eisensteinSet K n := by
   have hn : 0 < n := Nat.pos_of_ne_zero fun h0 ↦ by simp [h0] at hu
@@ -174,7 +188,7 @@ theorem eisensteinBox_zero_right_of_isUnit {n : ℕ} (hu : IsUnit (n : 𝒪[K]))
   rw [oreCoefficientDepth_zero_right]
   simpa using he.one_le_addVal_coeff (hdeg ▸ hhn)
 
-/-- A discriminant box is nonempty if and only if the pair `(n, j)` is Ore-admissible. -/
+/-- A discriminant box is nonempty if and only if the pair $`(n, j)` is Ore-admissible. -/
 @[simp]
 theorem nonempty_eisensteinBox_iff {n j : ℕ} :
     (eisensteinBox K n j).Nonempty ↔ IsOreAdmissible 𝒪[K] n j := by
@@ -184,8 +198,8 @@ theorem nonempty_eisensteinBox_iff {n j : ℕ} :
     ⟨hadm, hf, hcoeff, hcrit⟩⟩
   rw [map_monicOfCoeff, Algebra.coe_algebraMap_ofSubsemiring]
 
-/-- Every coefficient vector in `eisensteinBox K n j` defines a separable polynomial over `K`,
-including in positive characteristic. -/
+/-- Every coefficient vector in {lean}`eisensteinBox K n j` defines a separable polynomial over
+{lean}`K`, including in positive characteristic. -/
 theorem separable_monicOfCoeff_of_mem_eisensteinBox {n j : ℕ} {a : Fin n → K}
     (ha : a ∈ eisensteinBox K n j) : (monicOfCoeff a).Separable := by
   obtain ⟨f, hf, he⟩ := mem_eisensteinSet_iff_exists_isEisensteinAt.mp
@@ -211,8 +225,10 @@ theorem pairwiseDisjoint_eisensteinBox (n : ℕ) :
   norm_cast at heq
   omega
 
-/-- **Partition of the separable Eisenstein polynomials**: for `0 < n`, the separable polynomials
-in `eisensteinSet K n` are precisely the union of the discriminant boxes `eisensteinBox K n j`. -/
+/-- *Partition of the separable Eisenstein polynomials*: for $`0 < n`, the separable polynomials in
+{lean}`eisensteinSet K n` are precisely the union of the discriminant boxes
+{name}`TauCeti.eisensteinBox` of $`K`, $`n` and $`j`.
+-/
 theorem setOf_mem_eisensteinSet_separable_eq_iUnion_eisensteinBox {n : ℕ} (hn : 0 < n) :
     {a ∈ eisensteinSet K n | (monicOfCoeff a).Separable} = ⋃ j, eisensteinBox K n j := by
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
@@ -250,8 +266,8 @@ theorem setOf_mem_eisensteinSet_separable_eq_iUnion_eisensteinBox {n : ℕ} (hn 
   obtain ⟨hadm, hcoeff, hcrit⟩ := (iInf_addVal_derivative_add_one_eq_iff hn he hdeg).mp hm_eq
   exact ⟨m - n, (mem_eisensteinBox_iff_of_map_eq hf).mpr ⟨hadm, he, hcoeff, hcrit⟩⟩
 
-/-- Base ideal-box exponent vector for `eisensteinBox K n j`: `1` at coordinate `0` and
-`oreCoefficientDepth 𝒪[K] n j i` at lower coordinates `1 ≤ i < n`. -/
+/-- Base ideal-box exponent vector for {lean}`eisensteinBox K n j`: $`1` at coordinate $`0` and
+{lean}`oreCoefficientDepth 𝒪[K] n j i` at lower coordinates $`1 \le i < n`. -/
 private def oreBoxExponent (K : Type*) [Field K] [ValuativeRel K] [IsDiscreteValuationRing 𝒪[K]]
     (n j : ℕ) (i : Fin n) : ℕ :=
   if (i : ℕ) = 0 then 1 else oreCoefficientDepth 𝒪[K] n j i
@@ -275,7 +291,7 @@ private theorem sum_oreBoxExponent (n j : ℕ) (hn : 0 < n) :
   rw [Finset.mem_Ico] at hh
   exact ite_eq_right (by omega : h ≠ 0)
 
-/-- Membership in the base Eisenstein subbox attached to `oreBoxExponent K n j`. -/
+/-- Membership in the base Eisenstein subbox attached to {lean}`oreBoxExponent K n j`. -/
 private theorem mem_idealBoxSdiff_oreBoxExponent_iff {n j : ℕ} (hn : 0 < n) {a : Fin n → K} :
     a ∈ idealBoxSdiff K (oreBoxExponent K n j) ⟨0, hn⟩ ↔
       a ∈ eisensteinSet K n ∧
@@ -301,7 +317,7 @@ private theorem mem_idealBoxSdiff_oreBoxExponent_iff {n j : ℕ} (hn : 0 < n) {a
     · rw [oreBoxExponent_of_ne_zero hipos.ne']
       exact hlow i hipos
 
-/-- Box-difference presentation of `eisensteinBox K n j` when `j % n = 0`. -/
+/-- Box-difference presentation of {lean}`eisensteinBox K n j` when {lean}`j % n = 0`. -/
 private theorem eisensteinBox_eq_sdiff_of_mod_eq_zero {n j : ℕ} (hadm : IsOreAdmissible 𝒪[K] n j)
     (hmod : j % n = 0) :
     eisensteinBox K n j = idealBoxSdiff K (oreBoxExponent K n j) ⟨0, hadm.pos⟩ := by
@@ -309,7 +325,7 @@ private theorem eisensteinBox_eq_sdiff_of_mod_eq_zero {n j : ℕ} (hadm : IsOreA
   rw [mem_eisensteinBox, mem_idealBoxSdiff_oreBoxExponent_iff hadm.pos]
   simp [hadm, hmod]
 
-/-- Box-difference presentation of `eisensteinBox K n j` when `0 < j % n`. -/
+/-- Box-difference presentation of {lean}`eisensteinBox K n j` when {lean}`0 < j % n`. -/
 private theorem eisensteinBox_eq_sdiff_of_mod_pos {n j : ℕ} (hadm : IsOreAdmissible 𝒪[K] n j)
     (hmod : 0 < j % n) :
     eisensteinBox K n j =
@@ -370,9 +386,9 @@ section LocalField
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **Almost-everywhere partition of the Eisenstein region**: for `0 < n` and any additive Haar
-measure `μ` on `Fin n → K`, almost every `a` in `eisensteinSet K n` lies in
-`⋃ j, eisensteinBox K n j`. -/
+/-- *Almost-everywhere partition of the Eisenstein region*: for $`0 < n` and any additive Haar
+measure {lean}`μ` on {lean}`Fin n → K`, almost every $`a` in {lean}`eisensteinSet K n` lies in
+{lean}`⋃ j, eisensteinBox K n j`. -/
 theorem ae_mem_iUnion_eisensteinBox_restrict_eisensteinSet {n : ℕ} (hn : 0 < n)
     [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
     (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure] :
@@ -381,9 +397,10 @@ theorem ae_mem_iUnion_eisensteinBox_restrict_eisensteinSet {n : ℕ} (hn : 0 < n
     ae_separable_monicOfCoeff_restrict_eisensteinSet hn μ] with a ha hsep
   exact (setOf_mem_eisensteinSet_separable_eq_iUnion_eisensteinBox hn).subset ⟨ha, hsep⟩
 
-/-- **The volume of Krasner's discriminant box**: for an Ore-admissible pair `(n, j)` and a
-left-invariant measure `μ` on `Fin n → K` normalized on the integer box, `eisensteinBox K n j` has
-volume `q ^ (-(1 + ∑_{1 ≤ h < n} ν_h)) * (1 - q⁻¹) * (1 - q⁻¹) ^ [0 < j % n]`. -/
+/-- *The volume of Krasner's discriminant box*: for an Ore-admissible pair $`(n, j)` and a
+left-invariant measure {lean}`μ` on {lean}`Fin n → K` normalized on the integer box,
+{lean}`eisensteinBox K n j` has volume
+$`q^{-(1 + \sum_{1 \le h < n} \nu_h)} \cdot (1 - q^{-1}) \cdot (1 - q^{-1})^{[0 < j \bmod n]}`. -/
 theorem measure_eisensteinBox {n j : ℕ} (hadm : IsOreAdmissible 𝒪[K] n j)
     [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
     (μ : Measure (Fin n → K)) [μ.IsAddLeftInvariant] (hμ : μ (integerBox K (Fin n)) = 1) :
@@ -431,9 +448,10 @@ theorem measure_eisensteinBox {n j : ℕ} (hadm : IsOreAdmissible 𝒪[K] n j)
       Measure.measure_idealBoxSdiff μ e i₀, hμ, mul_one, hsum,
       hY_vol, ENNReal.mul_sub fun _ _ ↦ hfin_base, mul_one]
 
-/-- **Roots of polynomials in `eisensteinBox K n j` generate extensions of wild exponent `j`.** For
-an Eisenstein coefficient vector `a` and any root `x : SeparableClosure K` of `monicOfCoeff a`, `a`
-lies in `eisensteinBox K n j` if and only if `K⟮x⟯` has wild exponent `j`. -/
+/-- *Roots of polynomials in {lean}`eisensteinBox K n j` generate extensions of wild exponent
+{lean}`j`.* For an Eisenstein coefficient vector {lean}`a` and any root
+{lean}`x : SeparableClosure K` of {lean}`monicOfCoeff a`, {lean}`a` lies in
+{lean}`eisensteinBox K n j` if and only if {lean}`K⟮x⟯` has wild exponent {lean}`j`. -/
 theorem mem_eisensteinBox_iff_wildExponent_adjoin_eq {n j : ℕ} {a : Fin n → K}
     (ha : a ∈ eisensteinSet K n) {x : SeparableClosure K}
     (hx : aeval x (monicOfCoeff a) = 0) :
@@ -444,9 +462,10 @@ theorem mem_eisensteinBox_iff_wildExponent_adjoin_eq {n j : ℕ} {a : Fin n → 
     wildExponent_adjoin_eq_iff_of_eisenstein he hdeg (hf ▸ hx)]
   exact ⟨fun ⟨h₁, _, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩, fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, he, h₂, h₃⟩⟩
 
-/-- **Roots of polynomials in `eisensteinBox K n j` generate extensions in `σ_K(n)` of wild
-exponent `j`.** For `a ∈ eisensteinBox K n j` and any root `x : SeparableClosure K` of
-`monicOfCoeff a`, `K⟮x⟯ ∈ totallyRamifiedOfDegree K n` and `(K⟮x⟯).wildExponent = j`. -/
+/-- *Roots of polynomials in {lean}`eisensteinBox K n j` generate extensions in $`\sigma_K(n)` of
+wild exponent {lean}`j`.* For {lean}`a ∈ eisensteinBox K n j` and any root
+{lean}`x : SeparableClosure K` of {lean}`monicOfCoeff a`, {lean}`K⟮x⟯ ∈ totallyRamifiedOfDegree K n`
+and {lean}`(K⟮x⟯).wildExponent = j`. -/
 theorem adjoin_mem_totallyRamifiedOfDegree_and_wildExponent_eq_of_mem_eisensteinBox
     {n j : ℕ} {a : Fin n → K} (ha : a ∈ eisensteinBox K n j) {x : SeparableClosure K}
     (hx : aeval x (monicOfCoeff a) = 0) :
@@ -457,8 +476,8 @@ theorem adjoin_mem_totallyRamifiedOfDegree_and_wildExponent_eq_of_mem_eisenstein
   exact ⟨adjoin_mem_totallyRamifiedOfDegree_of_eisenstein he hdeg (hf ▸ hx),
     (mem_eisensteinBox_iff_wildExponent_adjoin_eq ha' hx).mp ha⟩
 
-/-- **Root-count localization**: for `L ∈ σ_K(n)` and `a ∈ eisensteinSet K n`, the root count
-`L.rootCount a` vanishes outside `eisensteinBox K n L.wildExponent`. -/
+/-- *Root-count localization*: for $`L \in \sigma_K(n)` and {lean}`a ∈ eisensteinSet K n`, the root
+count {lean}`L.rootCount a` vanishes outside {lean}`eisensteinBox K n L.wildExponent`. -/
 theorem _root_.IntermediateField.rootCount_eq_zero_of_notMem_eisensteinBox {n : ℕ}
     {L : IntermediateField K (SeparableClosure K)} (hL : L ∈ totallyRamifiedOfDegree K n)
     {a : Fin n → K} (ha : a ∈ eisensteinSet K n)
@@ -473,9 +492,9 @@ theorem _root_.IntermediateField.rootCount_eq_zero_of_notMem_eisensteinBox {n : 
   exact fun x hx heq ↦ hnot
     ((mem_eisensteinBox_iff_wildExponent_adjoin_eq ha (mem_aroots.mp hx).2).mpr (heq ▸ rfl))
 
-/-- **Localized root-count integral**: for `L ∈ σ_K(n)` and a left-invariant measure `μ` normalized
-on the integer box, integrating `L.rootCount` over `eisensteinBox K n j` gives
-`q ^ (-(n + j)) (1 - q⁻¹)` when `L.wildExponent = j` and `0` otherwise. -/
+/-- *Localized root-count integral*: for $`L \in \sigma_K(n)` and a left-invariant measure {lean}`μ`
+normalized on the integer box, integrating {lean}`L.rootCount` over {lean}`eisensteinBox K n j`
+gives $`q^{-(n + j)} (1 - q^{-1})` when {lean}`L.wildExponent = j` and $`0` otherwise. -/
 theorem _root_.IntermediateField.lintegral_rootCount_eisensteinBox {n j : ℕ}
     {L : IntermediateField K (SeparableClosure K)} (hL : L ∈ totallyRamifiedOfDegree K n)
     [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]

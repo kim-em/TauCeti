@@ -8,28 +8,32 @@ module
 public import TauCeti.NumberTheory.LocalField.Uniformizer
 import Mathlib.Data.Fintype.Order
 import TauCeti.Order.Filter.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate boxes over a nonarchimedean local field
 
-For a nonarchimedean local field `K`, an index type `ι` and `m : ℤ`, the coordinate box
-`TauCeti.valuationBox K ι m = (P ^ m)^ι` is the additive subgroup of `ι → K` of the vectors
-whose coordinates all lie in `P ^ m = {a | valuation K a ≤ uniformizer K ^ m}`. The boxes shrink
-as `m` grows and are compact. On a finite index type they are open, form a neighbourhood basis
-of `0` and exhaust the compact sets.
-The name keeps these boxes apart from the real closed boxes `TauCeti.coordinateBox` of the
-ACL files.
+For a nonarchimedean local field $`K`, an index type $`\iota` and $`m : \mathbb{Z}`, the coordinate
+box {forward_lean}`TauCeti.valuationBox K ι m`, that is $`(P^m)^{\iota}`, is the additive
+subgroup of $`\iota \to K` of the vectors whose coordinates all lie in
+$`P^m = \{a \mid \operatorname{valuation}(K, a) \le \operatorname{uniformizer}(K)^m\}`. The boxes
+shrink as $`m` grows and are compact. On a finite index type they are open, form a neighbourhood
+basis of $`0` and exhaust the compact sets. The name keeps these boxes apart from the real closed
+boxes {name (scope := "TauCeti.Analysis.Calculus.ACL.Basic")}`TauCeti.coordinateBox` of the ACL
+files.
 
 ## Main definitions
 
-* `TauCeti.valuationBox K ι m`: the coordinate box `(P ^ m)^ι`.
+* {forward_lean}`TauCeti.valuationBox K ι m`: the coordinate box $`(P^m)^{\iota}`.
 
 ## Main results
 
-* `TauCeti.hasBasis_nhds_zero_valuationBox`: the coordinate boxes form a neighbourhood basis
-  of `0`.
-* `TauCeti.isCompact_valuationBox`: coordinate boxes are compact.
-* `IsCompact.exists_subset_valuationBox`: every compact set lies in some coordinate box.
+* {forward}`TauCeti.hasBasis_nhds_zero_valuationBox`: the coordinate boxes form a neighbourhood
+  basis of $`0`.
+* {forward}`TauCeti.isCompact_valuationBox`: coordinate boxes are compact.
+* {forward}`IsCompact.exists_subset_valuationBox`: every compact set lies in some coordinate box.
 -/
 
 public section
@@ -42,12 +46,13 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {ι : Type*}
 
 variable (K ι) in
-/-- The **coordinate box** `(P ^ m)^ι` of the vectors in `ι → K` whose coordinates all lie in
-`P ^ m = {a | valuation K a ≤ uniformizer K ^ m}`, as an additive subgroup. -/
+/-- The *coordinate box* $`(P^m)^{\iota}` of the vectors in $`\iota \to K` whose coordinates all lie
+in $`P^m = \{a \mid \operatorname{valuation}(K, a) \le \operatorname{uniformizer}(K)^m\}`, as an
+additive subgroup. -/
 noncomputable def valuationBox (m : ℤ) : AddSubgroup (ι → K) :=
   AddSubgroup.pi univ fun _ ↦ (valuation K).leAddSubgroup (uniformizer K ^ m)
 
-/-- The coordinate box `(P ^ m)^ι` is the product of copies of `P ^ m`. -/
+/-- The coordinate box $`(P^m)^{\iota}` is the product of copies of $`P^m`. -/
 theorem coe_valuationBox (m : ℤ) :
     (valuationBox K ι m : Set (ι → K)) =
       univ.pi fun _ ↦ {a : K | valuation K a ≤ uniformizer K ^ m} := by
@@ -65,7 +70,7 @@ theorem valuationBox_anti : Antitone (valuationBox K ι) :=
     (uniformizer_zpow_anti h)
 
 variable (K ι) in
-/-- On a finite index type the coordinate boxes form a neighbourhood basis of `0`. -/
+/-- On a finite index type the coordinate boxes form a neighbourhood basis of $`0`. -/
 theorem hasBasis_nhds_zero_valuationBox [Finite ι] :
     (𝓝 (0 : ι → K)).HasBasis (fun _ : ℤ ↦ True) fun m ↦ (valuationBox K ι m : Set (ι → K)) := by
   simp_rw [coe_valuationBox]

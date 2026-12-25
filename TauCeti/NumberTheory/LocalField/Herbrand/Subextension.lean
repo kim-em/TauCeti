@@ -15,44 +15,51 @@ import TauCeti.GroupTheory.Index.Basic
 import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Tower
 import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 import TauCeti.NumberTheory.LocalField.Herbrand.HasseArf.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit counts and Artin slopes of a separable subextension
 
-Let `L/K` be a finite separable extension of nonarchimedean local fields in a finite Galois
-extension `M/K`, with `G = Gal(M/K)` and `H = embeddingSubgroup K L M`. For `u ≥ -1`,
-`TauCeti.embeddingOrbitCount K L M u = [G : G^u H]` counts the `G^u`-orbits on `L →ₐ[K] M` and is
-independent of `M`. Listing `φ_{M/K}(i) + 1` with multiplicity `log_p [G_i H : G_{i+1} H]` (`i ≥ 1`)
-yields `TauCeti.artinSlopeList K L M`.
+Let $`L/K` be a finite separable extension of nonarchimedean local fields in a finite Galois
+extension $`M/K`, with $`G = \operatorname{Gal}(M/K)` and
+$`H = \operatorname{embeddingSubgroup}(K, L, M)`. For $`u \ge -1`,
+{forward_lean (ns := TauCeti)}`TauCeti.embeddingOrbitCount K L M u`, which equals $`[G : G^u H]`,
+counts the $`G^u`-orbits on the $`K`-algebra homomorphisms from $`L` to $`M` and is independent of
+$`M`. Listing $`\varphi_{M/K}(i) + 1` with multiplicity $`\log_p [G_i H : G_{i+1} H]` ($`i \ge 1`)
+yields {forward}`TauCeti.artinSlopeList` of $`K`, $`L`, $`M`.
 
 ## Main definitions
 
-* `TauCeti.embeddingOrbitCount`, `TauCeti.artinSlopeList`.
+* {forward}`TauCeti.embeddingOrbitCount`, {forward}`TauCeti.artinSlopeList`.
 
 ## Main results
 
-* `TauCeti.embeddingOrbitCount_eq`, `TauCeti.embeddingOrbitCount_eq_of_algEquiv_left`,
-  `TauCeti.artinSlopeList_eq`, `TauCeti.artinSlopeList_eq_of_algEquiv`: overfield independence and
-  `L ≃ₐ[K] L'` invariance.
-* `TauCeti.count_artinSlopeList_herbrand_add_one`,
-  `TauCeti.exists_gt_forall_natLog_div_embeddingOrbitCount_eq_count_artinSlopeList`,
-  `TauCeti.mem_artinSlopeList_iff`, `TauCeti.mem_artinSlopeList_self_iff`: multiplicity and
-  membership characterizations.
-* `TauCeti.index_lowerRamificationGroup_succ_sup_embeddingSubgroup`,
-  `TauCeti.relIndex_embeddingSubgroup_lowerRamificationGroup_succ`,
-  `TauCeti.length_artinSlopeList`, `TauCeti.artinSlopeList_eq_nil_iff`,
-  `TauCeti.exists_nat_eq_of_mem_artinSlopeList_self`: wild indices, length `w(L/K)`, tameness, and
-  Hasse–Arf integrality.
+* {forward}`TauCeti.embeddingOrbitCount_eq`,
+  {forward}`TauCeti.embeddingOrbitCount_eq_of_algEquiv_left`, {forward}`TauCeti.artinSlopeList_eq`,
+  {forward}`TauCeti.artinSlopeList_eq_of_algEquiv`: overfield independence and $`K`-algebra
+  isomorphism ($`L` to $`L'`) invariance.
+* {forward}`TauCeti.count_artinSlopeList_herbrand_add_one`,
+  {forward}`TauCeti.exists_gt_forall_natLog_div_embeddingOrbitCount_eq_count_artinSlopeList`,
+  {forward}`TauCeti.mem_artinSlopeList_iff`, {forward}`TauCeti.mem_artinSlopeList_self_iff`:
+  multiplicity and membership characterizations.
+* {forward}`TauCeti.index_lowerRamificationGroup_succ_sup_embeddingSubgroup`,
+  {forward}`TauCeti.relIndex_embeddingSubgroup_lowerRamificationGroup_succ`,
+  {forward}`TauCeti.length_artinSlopeList`, {forward}`TauCeti.artinSlopeList_eq_nil_iff`,
+  {forward}`TauCeti.exists_nat_eq_of_mem_artinSlopeList_self`: wild indices, length $`w(L/K)`,
+  tameness, and Hasse–Arf integrality.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §§1–3, and Chapter V, §7.
-* P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0*,
-  in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, Appendix, §A.6.
-* J. W. Jones and D. P. Roberts, *A database of local fields*, J. Symbolic Comput. 41 (2006),
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §§1–3, and Chapter V, §7.
+* P. Deligne, _Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0_,
+  in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, Appendix, §A.6.
+* J. W. Jones and D. P. Roberts, _A database of local fields_, J. Symbolic Comput. 41 (2006),
   80–97 (arXiv:math/0309309), §§3–4.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, local-field knowls
-  `lf.slopes` and `lf.slope_content`.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, local-field knowls
+  [lf.slopes](https://www.lmfdb.org/knowledge/show/lf.slopes) and
+  [lf.slope\_content](https://www.lmfdb.org/knowledge/show/lf.slope_content).
 -/
 
 public section
@@ -84,12 +91,12 @@ variable (K L M : Type*)
   [Algebra K M] [Algebra L M] [IsScalarTower K L M]
   [ValuativeExtension K M] [Module.Finite K M] [IsGalois K M]
 
-/-- The orbit count `[G : G^u H]` of the upper ramification group `G^u` of `M/K` acting on the
-coset space `G / H` of `K`-embeddings of `L` into `M`. -/
+/-- The orbit count $`[G : G^u H]` of the upper ramification group $`G^u` of $`M/K` acting on the
+coset space $`G / H` of {lean}`K`-embeddings of {lean}`L` into {lean}`M`. -/
 def embeddingOrbitCount (u : RamificationIndexDomain) : ℕ :=
   (upperRamificationGroup K M u ⊔ embeddingSubgroup K L M).index
 
-/-- Defining formula for `embeddingOrbitCount`. -/
+/-- Defining formula for {name}`embeddingOrbitCount`. -/
 theorem embeddingOrbitCount_def (u : RamificationIndexDomain) :
     embeddingOrbitCount K L M u =
       (upperRamificationGroup K M u ⊔ embeddingSubgroup K L M).index := (rfl)
@@ -100,22 +107,22 @@ theorem embeddingOrbitCount_pos (u : RamificationIndexDomain) :
   have := Nat.finite_of_card_ne_zero (IsGalois.card_aut_eq_finrank K M ▸ Module.finrank_pos.ne')
   Subgroup.index_pos
 
-/-- For `u ≤ v`, the orbit count at `u` divides the orbit count at `v`. -/
+/-- For $`u \le v`, the orbit count at {lean}`u` divides the orbit count at {lean}`v`. -/
 theorem embeddingOrbitCount_dvd_of_le {u v : RamificationIndexDomain} (h : u ≤ v) :
     embeddingOrbitCount K L M u ∣ embeddingOrbitCount K L M v :=
   Subgroup.index_dvd_of_le (sup_le_sup_right (upperRamificationGroup_antitone K M h) _)
 
-/-- The orbit count is nondecreasing in the upper index `u`. -/
+/-- The orbit count is nondecreasing in the upper index $`u`. -/
 theorem embeddingOrbitCount_mono : Monotone (embeddingOrbitCount K L M) := fun _ _ h ↦
   Subgroup.index_antitone (sup_le_sup_right (upperRamificationGroup_antitone K M h) _)
 
-/-- In a tower `M / L / E / K`, the orbit count for `E` is at most that for `L`. -/
+/-- In a tower $`M / L / E / K`, the orbit count for {lean}`E` is at most that for {lean}`L`. -/
 theorem embeddingOrbitCount_le_of_tower (E : Type*) [Field E] [Algebra K E] [Algebra E L]
     [Algebra E M] [IsScalarTower K E M] [IsScalarTower E L M] (u : RamificationIndexDomain) :
     embeddingOrbitCount K E M u ≤ embeddingOrbitCount K L M u :=
   Subgroup.index_antitone (sup_le_sup_left (embeddingSubgroup_antitone K L M E) _)
 
-/-- The orbit count never exceeds `[L : K]`. -/
+/-- The orbit count never exceeds $`[L : K]`. -/
 theorem embeddingOrbitCount_le_finrank (u : RamificationIndexDomain) :
     embeddingOrbitCount K L M u ≤ Module.finrank K L := by
   have : Module.Finite K L := .left K L M
@@ -123,18 +130,18 @@ theorem embeddingOrbitCount_le_finrank (u : RamificationIndexDomain) :
   rw [← relIndex_mul_index_sup_embeddingSubgroup K L M (upperRamificationGroup K M u)]
   exact dvd_mul_left _ _
 
-/-- For `L = M`, the orbit count is the index of `G^u` in `Gal(M/K)`. -/
+/-- For $`L = M`, the orbit count is the index of $`G^u` in $`\operatorname{Gal}(M/K)`. -/
 @[simp]
 theorem embeddingOrbitCount_self_right (u : RamificationIndexDomain) :
     embeddingOrbitCount K M M u = (upperRamificationGroup K M u).index := by
   simp [embeddingOrbitCount_def]
 
-/-- For `L = K`, the orbit count is identically `1`. -/
+/-- For $`L = K`, the orbit count is identically $`1`. -/
 @[simp]
 theorem embeddingOrbitCount_self_left (u : RamificationIndexDomain) :
     embeddingOrbitCount K K M u = 1 := by simp [embeddingOrbitCount_def]
 
-/-- At `u = -1`, `G^{-1} = Gal(M/K)`, so the orbit count is `1`. -/
+/-- At $`u = -1`, $`G^{-1} = \operatorname{Gal}(M/K)`, so the orbit count is $`1`. -/
 @[simp]
 theorem embeddingOrbitCount_neg_one : embeddingOrbitCount K L M ⟨-1, le_rfl⟩ = 1 := by
   have h1 := lowerRamificationGroupReal_intCast K M (-1)
@@ -142,14 +149,14 @@ theorem embeddingOrbitCount_neg_one : embeddingOrbitCount K L M ⟨-1, le_rfl⟩
   rw [embeddingOrbitCount_def, upperRamificationGroup_of_coe_le_zero K M (by norm_num), h1,
     lowerRamificationGroup_eq_top_of_le_neg_one K M le_rfl, top_sup_eq, Subgroup.index_top]
 
-/-- At `φ_{M/K}(u)`, the orbit count equals `[G : G_u H]`. -/
+/-- At $`\varphi_{M/K}(u)`, the orbit count equals $`[G : G_u H]`. -/
 @[simp]
 theorem embeddingOrbitCount_herbrand (u : RamificationIndexDomain) :
     embeddingOrbitCount K L M (herbrand K M u) =
       (lowerRamificationGroupReal K M u ⊔ embeddingSubgroup K L M).index := by
   rw [embeddingOrbitCount_def, upperRamificationGroup_herbrand]
 
-/-- The orbit count reaches `[L : K]` if and only if `G^u ≤ H`. -/
+/-- The orbit count reaches $`[L : K]` if and only if $`G^u \le H`. -/
 theorem embeddingOrbitCount_eq_finrank_iff (u : RamificationIndexDomain) :
     embeddingOrbitCount K L M u = Module.finrank K L ↔
       upperRamificationGroup K M u ≤ embeddingSubgroup K L M := by
@@ -158,8 +165,8 @@ theorem embeddingOrbitCount_eq_finrank_iff (u : RamificationIndexDomain) :
   rw [← relIndex_mul_index_sup_embeddingSubgroup K L M (upperRamificationGroup K M u),
     eq_comm, mul_eq_right₀ hpos.ne', Subgroup.relIndex_eq_one, sup_le_iff, and_iff_left le_rfl]
 
-/-- Beyond `φ_{M/K}(N - 1)` where `G_N = ⊥`, the upper ramification group `G^u` is trivial and
-the orbit count reaches `[L : K]`. -/
+/-- Beyond $`\varphi_{M/K}(N - 1)` where $`G_N = \bot`, the upper ramification group $`G^u` is
+trivial and the orbit count reaches $`[L : K]`. -/
 theorem embeddingOrbitCount_eq_finrank_of_lowerRamificationGroup_eq_bot {N : ℕ}
     (hN : lowerRamificationGroup K M N = ⊥) {u : RamificationIndexDomain}
     (hu : herbrand K M ⟨(N : ℝ) - 1, Set.mem_Ici.2 (by linarith [Nat.cast_nonneg (α := ℝ) N])⟩ <
@@ -172,9 +179,9 @@ theorem embeddingOrbitCount_eq_finrank_of_lowerRamificationGroup_eq_bot {N : ℕ
     Int.lt_ceil.2 (by simpa using Subtype.coe_lt_coe.2 hψ)
   exact ((lowerRamificationGroup_antitone K M (by omega)).trans hN.le).trans bot_le
 
-/-- **Tower invariance of `embeddingOrbitCount`.** In a tower `M' / M / L / K` of local fields
-with both `M/K` and `M'/K` finite Galois, `embeddingOrbitCount K L M' u` agrees with
-`embeddingOrbitCount K L M u`. -/
+/-- *Tower invariance of {name}`embeddingOrbitCount`.* In a tower $`M' / M / L / K` of local fields
+with both $`M/K` and $`M'/K` finite Galois, {lean}`embeddingOrbitCount K L M' u` agrees with
+{lean}`embeddingOrbitCount K L M u`. -/
 theorem embeddingOrbitCount_tower_eq (M' : Type*)
     [Field M'] [ValuativeRel M'] [TopologicalSpace M'] [IsNonarchimedeanLocalField M']
     [Algebra K M'] [Algebra L M'] [Algebra M M']
@@ -198,7 +205,8 @@ theorem embeddingOrbitCount_tower_eq (M' : Type*)
     ← comap_restrictNormalHom_embeddingSubgroup K L M M',
     Subgroup.map_comap_eq_self_of_surjective hsurj]
 
-/-- Transport of `embeddingOrbitCount` along an `L`-algebra equivalence `e : M ≃ₐ[L] M'`. -/
+/-- Transport of {name}`embeddingOrbitCount` along an {lean}`L`-algebra equivalence
+{lean}`e : M ≃ₐ[L] M'`. -/
 theorem embeddingOrbitCount_eq_of_algEquiv {M' : Type*}
     [Field M'] [ValuativeRel M'] [TopologicalSpace M'] [IsNonarchimedeanLocalField M']
     [Algebra K M'] [Algebra L M'] [IsScalarTower K L M']
@@ -210,8 +218,8 @@ theorem embeddingOrbitCount_eq_of_algEquiv {M' : Type*}
     ← map_autCongr_embeddingSubgroup K L M e, ← Subgroup.map_sup]
   exact (Subgroup.index_map_equiv _ eK.autCongr).symm
 
-/-- Helper comparing `embeddingOrbitCount K L M u` against a finite Galois intermediate field `N`
-of `AlgebraicClosure L` containing the image of `M`. -/
+/-- Helper comparing {lean}`embeddingOrbitCount K L M u` against a finite Galois intermediate field
+{lean}`N` of {lean}`AlgebraicClosure L` containing the image of {lean}`M`. -/
 private theorem embeddingOrbitCount_eq_intermediateField
     {N : IntermediateField K (AlgebraicClosure L)} [Module.Finite K N] [IsGalois K N]
     [ValuativeRel N] [TopologicalSpace N] [IsNonarchimedeanLocalField N]
@@ -239,8 +247,8 @@ private theorem embeddingOrbitCount_eq_intermediateField
   rw [embeddingOrbitCount_eq_of_algEquiv K L M (.ofCommutes eK.toRingEquiv fun _ ↦ rfl) u,
     ← embeddingOrbitCount_tower_eq K L F N u]
 
-/-- **Independence of the finite Galois overfield.** For any two finite Galois extensions `M/K`
-and `M₂/K` of nonarchimedean local fields containing `L`, the orbit counts agree. -/
+/-- *Independence of the finite Galois overfield.* For any two finite Galois extensions $`M/K`
+and $`M_2/K` of nonarchimedean local fields containing {lean}`L`, the orbit counts agree. -/
 theorem embeddingOrbitCount_eq (M₂ : Type*)
     [Field M₂] [ValuativeRel M₂] [TopologicalSpace M₂] [IsNonarchimedeanLocalField M₂]
     [Algebra K M₂] [Algebra L M₂] [IsScalarTower K L M₂]
@@ -273,8 +281,9 @@ theorem embeddingOrbitCount_eq (M₂ : Type*)
   rw [embeddingOrbitCount_eq_intermediateField K L M (N := N) (fun _ ↦ rfl) ι₁ le_sup_left u,
     embeddingOrbitCount_eq_intermediateField K L M₂ (N := N) (fun _ ↦ rfl) ι₂ le_sup_right u]
 
-/-- Invariance of `embeddingOrbitCount` under a `K`-algebra equivalence `e : L ≃ₐ[K] L'` between
-subextensions embedded in possibly different finite Galois overfields `M` and `M'`. -/
+/-- Invariance of {name}`embeddingOrbitCount` under a {lean}`K`-algebra equivalence
+{lean}`e : L ≃ₐ[K] L'` between subextensions embedded in possibly different finite Galois overfields
+{lean}`M` and {lean}`M'`. -/
 theorem embeddingOrbitCount_eq_of_algEquiv_left {L' M' : Type*}
     [Field L'] [Algebra K L']
     [Field M'] [ValuativeRel M'] [TopologicalSpace M'] [IsNonarchimedeanLocalField M']
@@ -294,8 +303,9 @@ variable [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L]
 
 omit [IsGalois K M] [ValuativeExtension K L] in
-/-- For a tower `M/L/K`, the relative index of `lowerRamificationGroup K M i` in
-`embeddingSubgroup K L M` equals the index of `lowerRamificationGroup L M i` in `Gal(M/L)`. -/
+/-- For a tower $`M/L/K`, the relative index of {lean}`lowerRamificationGroup K M i` in
+{lean}`embeddingSubgroup K L M` equals the index of {lean}`lowerRamificationGroup L M i` in
+$`\operatorname{Gal}(M/L)`. -/
 theorem relIndex_lowerRamificationGroup_embeddingSubgroup [ValuativeExtension L M]
     [Module.Finite L M] (i : ℤ) :
     (lowerRamificationGroup K M i).relIndex (embeddingSubgroup K L M) =
@@ -324,7 +334,7 @@ private theorem withTowerTop {P : Prop}
   have := IsGalois.tower_top_of_isGalois K L M
   exact h
 
-/-- The index `[G : G_0 H]` of inertia joined with `H` equals the inertia degree `f(L/K)`. -/
+/-- The index $`[G : G_0 H]` of inertia joined with $`H` equals the inertia degree $`f(L/K)`. -/
 @[simp]
 theorem index_lowerRamificationGroup_zero_sup_embeddingSubgroup :
     (lowerRamificationGroup K M 0 ⊔ embeddingSubgroup K L M).index = inertiaDegree K L :=
@@ -335,7 +345,7 @@ theorem index_lowerRamificationGroup_zero_sup_embeddingSubgroup :
       inertiaDegree_tower (K := K) (L := L) M, mul_comm (inertiaDegree K L)] at hmul
     exact Nat.eq_of_mul_eq_mul_left (inertiaDegree_pos (K := L) (L := M)) hmul)
 
-/-- On `(-1, 0]`, `G^u = G_0`, so the orbit count is `inertiaDegree K L`. -/
+/-- On $`(-1, 0]`, $`G^u = G_0`, so the orbit count is {lean}`inertiaDegree K L`. -/
 theorem embeddingOrbitCount_of_mem_Ioc_zero {u : RamificationIndexDomain}
     (hu₁ : (-1 : ℝ) < u) (hu₂ : (u : ℝ) ≤ 0) :
     embeddingOrbitCount K L M u = inertiaDegree K L := by
@@ -344,14 +354,14 @@ theorem embeddingOrbitCount_of_mem_Ioc_zero {u : RamificationIndexDomain}
       (by simpa using hu₁) (by simpa using hu₂),
     index_lowerRamificationGroup_zero_sup_embeddingSubgroup]
 
-/-- At `u = 0`, the orbit count equals `inertiaDegree K L`. -/
+/-- At $`u = 0`, the orbit count equals {lean}`inertiaDegree K L`. -/
 @[simp]
 theorem embeddingOrbitCount_zero :
     embeddingOrbitCount K L M ⟨0, by norm_num⟩ = inertiaDegree K L :=
   embeddingOrbitCount_of_mem_Ioc_zero K L M (by norm_num) le_rfl
 
-/-- The index `[G : G_1 H]` of wild inertia joined with `H` equals
-`inertiaDegree K L * tameRamificationIndex K L`. -/
+/-- The index $`[G : G_1 H]` of wild inertia joined with $`H` equals
+{lean}`inertiaDegree K L * tameRamificationIndex K L`. -/
 @[simp]
 theorem index_lowerRamificationGroup_one_sup_embeddingSubgroup :
     (lowerRamificationGroup K M 1 ⊔ embeddingSubgroup K L M).index =
@@ -365,8 +375,8 @@ theorem index_lowerRamificationGroup_one_sup_embeddingSubgroup :
       (Nat.mul_pos (inertiaDegree_pos (K := L) (L := M)) (tameRamificationIndex_pos L M))
       (by linear_combination hmul))
 
-/-- On `(0, φ_{M/K}(1)]`, `G^u = G_1`, so the orbit count is
-`inertiaDegree K L * tameRamificationIndex K L`. -/
+/-- On $`(0, \varphi_{M/K}(1)]`, $`G^u = G_1`, so the orbit count is
+{lean}`inertiaDegree K L * tameRamificationIndex K L`. -/
 theorem embeddingOrbitCount_of_mem_Ioc_herbrand_one {u : RamificationIndexDomain}
     (hu₁ : (0 : ℝ) < u) (hu₂ : u ≤ herbrand K M ⟨1, by norm_num⟩) :
     embeddingOrbitCount K L M u = inertiaDegree K L * tameRamificationIndex K L := by
@@ -377,8 +387,8 @@ theorem embeddingOrbitCount_of_mem_Ioc_herbrand_one {u : RamificationIndexDomain
     upperRamificationGroup_eq_of_herbrand_lt_of_le K M h₀ (by simpa using hu₂)]
   simp
 
-/-- The relative index `[G_1 H : H]` equals `p ^ wildRamificationExponent K L`, where `p` is the
-residue characteristic of `K`. -/
+/-- The relative index $`[G_1 H : H]` equals $`p` raised to the power
+{lean}`wildRamificationExponent K L`, where $`p` is the residue characteristic of {lean}`K`. -/
 theorem relIndex_embeddingSubgroup_lowerRamificationGroup_one :
     (embeddingSubgroup K L M).relIndex
         (lowerRamificationGroup K M 1 ⊔ embeddingSubgroup K L M) =
@@ -404,10 +414,11 @@ variable (K L M : Type*)
   [Algebra K M] [Algebra L M] [IsScalarTower K L M]
   [ValuativeExtension K M] [Module.Finite K M] [IsGalois K M]
 
-/-- The **Artin slopes** of `L/K` read in a finite Galois extension `M/K`, in nondecreasing order
-with multiplicity: for each integer lower index `1 ≤ i ≤ largestLowerJump K M`, `φ_{M/K}(i) + 1`
-is listed `log_p [G_i H : G_{i+1} H]` times, where `H = embeddingSubgroup K L M` and
-`p = ringChar 𝓀[K]`. -/
+/-- The *Artin slopes* of $`L/K` read in a finite Galois extension $`M/K`, in nondecreasing order
+with multiplicity: for each integer lower index
+$`1 \le i \le \operatorname{largestLowerJump}(K, M)`, $`\varphi_{M/K}(i) + 1` is listed
+$`\log_p [G_i H : G_{i+1} H]` times, where $`H = \operatorname{embeddingSubgroup}(K, L, M)` and
+$`p` = {lean}`ringChar 𝓀[K]`. -/
 def artinSlopeList : List ℝ :=
   (List.range (largestLowerJump K M).toNat).flatMap fun j =>
     List.replicate
@@ -417,7 +428,7 @@ def artinSlopeList : List ℝ :=
       ((herbrand K M ⟨((j + 1 : ℕ) : ℝ),
         Nat.cast_mem_ramificationIndexDomain (j + 1)⟩ : ℝ) + 1)
 
-/-- Defining formula for `artinSlopeList`. -/
+/-- Defining formula for {name}`artinSlopeList`. -/
 theorem artinSlopeList_def :
     artinSlopeList K L M =
       (List.range (largestLowerJump K M).toNat).flatMap fun j =>
@@ -428,12 +439,12 @@ theorem artinSlopeList_def :
           ((herbrand K M ⟨((j + 1 : ℕ) : ℝ),
             Nat.cast_mem_ramificationIndexDomain (j + 1)⟩ : ℝ) + 1) := (rfl)
 
-/-- For `L = K`, the Artin slope list is empty. -/
+/-- For $`L = K`, the Artin slope list is empty. -/
 @[simp]
 theorem artinSlopeList_self_left : artinSlopeList K K M = [] := by
   simp [artinSlopeList_def, Subgroup.relIndex_self]
 
-/-- Every Artin slope of `L/K` is strictly greater than `1`. -/
+/-- Every Artin slope of $`L/K` is strictly greater than $`1`. -/
 theorem one_lt_of_mem_artinSlopeList {a : ℝ} (ha : a ∈ artinSlopeList K L M) : 1 < a := by
   obtain ⟨j, -, hj⟩ := List.mem_flatMap.1 ha
   obtain ⟨-, rfl⟩ := List.mem_replicate.1 hj
@@ -441,7 +452,7 @@ theorem one_lt_of_mem_artinSlopeList {a : ℝ} (ha : a ∈ artinSlopeList K L M)
     (u := ⟨((j + 1 : ℕ) : ℝ), Nat.cast_mem_ramificationIndexDomain (j + 1)⟩)).2 (by positivity)
   linarith
 
-/-- `artinSlopeList K L M` is sorted in nondecreasing order. -/
+/-- {lean}`artinSlopeList K L M` is sorted in nondecreasing order. -/
 theorem pairwise_le_artinSlopeList : (artinSlopeList K L M).Pairwise (· ≤ ·) := by
   rw [artinSlopeList_def, List.pairwise_flatMap]
   refine ⟨fun _ _ ↦ List.pairwise_replicate.2 (Or.inr le_rfl),
@@ -452,8 +463,8 @@ theorem pairwise_le_artinSlopeList : (artinSlopeList K L M).Pairwise (· ≤ ·)
       (⟨((i + 1 : ℕ) : ℝ), Nat.cast_mem_ramificationIndexDomain (i + 1)⟩ : _) <
       ⟨((j + 1 : ℕ) : ℝ), Nat.cast_mem_ramificationIndexDomain (j + 1)⟩))]
 
-/-- Every step index `[G_{j + 1} H : G_{j + 2} H]` divides
-`p ^ wildRamificationExponent K M`, hence equals `p ^ log_p [G_{j + 1} H : G_{j + 2} H]`. -/
+/-- Every step index $`[G_{j + 1} H : G_{j + 2} H]` divides $`p` raised to the power
+{lean}`wildRamificationExponent K M`, hence equals $`p^{\log_p [G_{j + 1} H : G_{j + 2} H]}`. -/
 theorem pow_natLog_relIndex_lowerRamificationGroup_sup_embeddingSubgroup (j : ℕ) :
     ringChar 𝓀[K] ^ Nat.log (ringChar 𝓀[K])
         ((lowerRamificationGroup K M ((j + 2 : ℕ) : ℤ) ⊔ embeddingSubgroup K L M).relIndex
@@ -479,8 +490,8 @@ theorem pow_natLog_relIndex_lowerRamificationGroup_sup_embeddingSubgroup (j : �
   obtain ⟨m, -, hm⟩ := (Nat.dvd_prime_pow hp).1 (hdvd₁.trans hdvd₂)
   rw [hm, Nat.log_pow hp.one_lt]
 
-/-- The multiplicity of `φ_{M/K}(j + 1) + 1` in `artinSlopeList K L M` equals
-`log_p [G_{j + 1} H : G_{j + 2} H]`. -/
+/-- The multiplicity of $`\varphi_{M/K}(j + 1) + 1` in {lean}`artinSlopeList K L M` equals
+$`\log_p [G_{j + 1} H : G_{j + 2} H]`. -/
 theorem count_artinSlopeList_herbrand_add_one (j : ℕ) :
     (artinSlopeList K L M).count ((herbrand K M ⟨((j + 1 : ℕ) : ℝ),
         Nat.cast_mem_ramificationIndexDomain (j + 1)⟩ : ℝ) + 1) =
@@ -510,8 +521,8 @@ theorem count_artinSlopeList_herbrand_add_one (j : ℕ) :
     rintro ⟨k, hk, hm⟩
     exact hjJ (hval_inj (List.mem_replicate.1 hm).2 ▸ List.mem_range.1 hk)
 
-/-- If `u > 0` and `ψ_{M/K}(u)` is not a positive integer, then `G^v = G^u` on a right
-neighborhood `(u, w]`. -/
+/-- If $`u > 0` and $`\psi_{M/K}(u)` is not a positive integer, then $`G^v = G^u` on a right
+neighborhood $`(u, w]`. -/
 private theorem exists_gt_forall_upperRamificationGroup_eq_of_ne_succ
     {u : RamificationIndexDomain} (hu : (0 : ℝ) < u)
     (hnot : ∀ j : ℕ, (inverseHerbrand K M u : ℝ) ≠ ((j + 1 : ℕ) : ℝ)) :
@@ -533,8 +544,9 @@ private theorem exists_gt_forall_upperRamificationGroup_eq_of_ne_succ
     rw [upperRamificationGroup_eq_of_herbrand_lt_of_le K M (hφj_lt.trans huv) hvw,
       upperRamificationGroup_eq_of_herbrand_lt_of_le K M hφj_lt huw.le]⟩
 
-/-- Right-hand jump formula for `embeddingOrbitCount` at `u > 0`: immediately past `u`, the orbit
-count multiplies by `p ^ ((artinSlopeList K L M).count ((u : ℝ) + 1))`. -/
+/-- Right-hand jump formula for {name}`embeddingOrbitCount` at $`u > 0`: immediately past {lean}`u`,
+the orbit count multiplies by $`p` raised to the power
+{lean}`(artinSlopeList K L M).count ((u : ℝ) + 1)`. -/
 theorem exists_gt_forall_embeddingOrbitCount_eq_mul_pow_count
     {u : RamificationIndexDomain} (hu : (0 : ℝ) < u) :
     ∃ w : RamificationIndexDomain, u < w ∧ ∀ v : RamificationIndexDomain, u < v → v ≤ w →
@@ -571,10 +583,11 @@ theorem exists_gt_forall_embeddingOrbitCount_eq_mul_pow_count
     exact ⟨w, huw, fun v huv hvw ↦ by
       rw [hcnt0, pow_zero, mul_one, embeddingOrbitCount_def, embeddingOrbitCount_def, hw v huv hvw]⟩
 
-/-- **Multiplicity in `artinSlopeList` from `embeddingOrbitCount`.** For every real `a > 1`,
-putting `u = a - 1`, there is `w > u` such that for every `v ∈ (u, w]`, the `p`-logarithm of the
-jump ratio `embeddingOrbitCount K L M v / embeddingOrbitCount K L M u` equals the multiplicity of
-`a` in `artinSlopeList K L M`. -/
+/-- *Multiplicity in {name}`artinSlopeList` from {name}`embeddingOrbitCount`.* For every real
+$`a > 1`, putting $`u = a - 1`, there is $`w > u` such that for every $`v \in (u, w]`, the
+$`p`-logarithm of the jump ratio
+$`\operatorname{embeddingOrbitCount}(K, L, M, v) / \operatorname{embeddingOrbitCount}(K, L, M, u)`
+equals the multiplicity of {lean}`a` in {lean}`artinSlopeList K L M`. -/
 theorem exists_gt_forall_natLog_div_embeddingOrbitCount_eq_count_artinSlopeList {a : ℝ}
     (ha : 1 < a) :
     ∃ w : RamificationIndexDomain,
@@ -590,8 +603,8 @@ theorem exists_gt_forall_natLog_div_embeddingOrbitCount_eq_count_artinSlopeList 
     rw [hw v huv hvw, Nat.mul_div_cancel_left _ (embeddingOrbitCount_pos K L M _),
       Nat.log_pow (CharP.prime_ringChar 𝓀[K]).one_lt]; simp⟩
 
-/-- A real number `a` belongs to `artinSlopeList K L M` if and only if `1 < a` and the orbit count
-strictly increases immediately past `u = a - 1`. -/
+/-- A real number {lean}`a` belongs to {lean}`artinSlopeList K L M` if and only if $`1 < a` and the
+orbit count strictly increases immediately past $`u = a - 1`. -/
 theorem mem_artinSlopeList_iff {a : ℝ} :
     a ∈ artinSlopeList K L M ↔
       ∃ ha : 1 < a, ∀ v : RamificationIndexDomain,
@@ -611,8 +624,8 @@ theorem mem_artinSlopeList_iff {a : ℝ} :
     have hlt := hstrict w huw; rw [hw w huw le_rfl] at hlt; simp only [sub_add_cancel] at hlt
     exact List.count_pos_iff.1 (Nat.pos_of_ne_zero fun h0 ↦ by simp [h0] at hlt)
 
-/-- For a Galois extension `M/K`, the entries of `artinSlopeList K M M` are precisely `u + 1` as
-`u` ranges over the positive upper ramification jumps of `M/K`. -/
+/-- For a Galois extension $`M/K`, the entries of {lean}`artinSlopeList K M M` are precisely
+$`u + 1` as $`u` ranges over the positive upper ramification jumps of $`M/K`. -/
 theorem mem_artinSlopeList_self_iff {a : ℝ} :
     a ∈ artinSlopeList K M M ↔
       ∃ ha : 1 < a, UpperJump K M ⟨a - 1, Set.mem_Ici.2 (by linarith)⟩ := by
@@ -653,7 +666,7 @@ private theorem artinSlopeList_eq_of_embeddingOrbitCount_eq {L' M' : Type*}
           ← hw₂ (min w₁ w₂) (lt_min huw₁ huw₂) (min_le_right _ _), h _, h _]
       · simp [List.count_eq_zero.2 fun hm ↦ ha (one_lt_of_mem_artinSlopeList K _ _ hm)])
 
-/-- **Independence of `artinSlopeList` from the finite Galois overfield.** -/
+/-- *Independence of {name}`artinSlopeList` from the finite Galois overfield.* -/
 theorem artinSlopeList_eq (M₂ : Type*)
     [Field M₂] [ValuativeRel M₂] [TopologicalSpace M₂] [IsNonarchimedeanLocalField M₂]
     [Algebra K M₂] [Algebra L M₂] [IsScalarTower K L M₂]
@@ -661,8 +674,9 @@ theorem artinSlopeList_eq (M₂ : Type*)
     artinSlopeList K L M = artinSlopeList K L M₂ :=
   artinSlopeList_eq_of_embeddingOrbitCount_eq K L M (embeddingOrbitCount_eq K L M M₂)
 
-/-- Invariance of `artinSlopeList` under a `K`-algebra equivalence `e : L ≃ₐ[K] L'` between
-subextensions embedded in possibly different finite Galois overfields `M` and `M'`. -/
+/-- Invariance of {name}`artinSlopeList` under a {lean}`K`-algebra equivalence
+{lean}`e : L ≃ₐ[K] L'` between subextensions embedded in possibly different finite Galois overfields
+{lean}`M` and {lean}`M'`. -/
 theorem artinSlopeList_eq_of_algEquiv {L' M' : Type*}
     [Field L'] [Algebra K L']
     [Field M'] [ValuativeRel M'] [TopologicalSpace M'] [IsNonarchimedeanLocalField M']
@@ -676,8 +690,9 @@ theorem artinSlopeList_eq_of_algEquiv {L' M' : Type*}
 variable [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L]
 
-/-- Cumulative-index formula past wild inertia: for every `k : ℕ`,
-`[G : G_{k + 1} H] = f(L/K) · ε(L/K) · p ^ (∑ j < k, log_p [G_{j + 1} H : G_{j + 2} H])`. -/
+/-- Cumulative-index formula past wild inertia: for every $`k : \mathbb{N}`,
+$`[G : G_{k + 1} H] = f(L/K) \cdot \varepsilon(L/K) \cdot p^{\sum_{j < k} \log_p [G_{j + 1} H : G_{j + 2} H]}`.
+-/
 theorem index_lowerRamificationGroup_succ_sup_embeddingSubgroup (k : ℕ) :
     (lowerRamificationGroup K M ((k + 1 : ℕ) : ℤ) ⊔ embeddingSubgroup K L M).index =
       inertiaDegree K L * tameRamificationIndex K L *
@@ -692,9 +707,10 @@ theorem index_lowerRamificationGroup_succ_sup_embeddingSubgroup (k : ℕ) :
         _), ih, ← pow_natLog_relIndex_lowerRamificationGroup_sup_embeddingSubgroup K L M k,
       Finset.sum_range_succ, pow_add]; ring
 
-/-- Wild index of `H` in the lower ramification groups: for every `k : ℕ`,
-`[G_{k + 1} : G_{k + 1} ∩ H] = p ^ ∑_{k ≤ j < J} log_p [G_{j + 1} H : G_{j + 2} H]`, where
-`J = largestLowerJump K M` and `H = embeddingSubgroup K L M`. -/
+/-- Wild index of $`H` in the lower ramification groups: for every $`k : \mathbb{N}`,
+$`[G_{k + 1} : G_{k + 1} \cap H] = p^{\sum_{k \le j < J} \log_p [G_{j + 1} H : G_{j + 2} H]}`, where
+$`J = \operatorname{largestLowerJump}(K, M)` and $`H = \operatorname{embeddingSubgroup}(K, L, M)`.
+-/
 theorem relIndex_embeddingSubgroup_lowerRamificationGroup_succ (k : ℕ) :
     (embeddingSubgroup K L M).relIndex (lowerRamificationGroup K M ((k + 1 : ℕ) : ℤ)) =
       ringChar 𝓀[K] ^ ∑ j ∈ Finset.Ico k (largestLowerJump K M).toNat,
@@ -716,7 +732,8 @@ theorem relIndex_embeddingSubgroup_lowerRamificationGroup_succ (k : ℕ) :
   · rw [lowerRamificationGroup_eq_bot_of_largestLowerJump_lt (by omega), bot_sup_eq,
       Subgroup.relIndex_self, Finset.Ico_eq_empty (by omega), Finset.sum_empty, pow_zero]
 
-/-- The number of Artin slopes (counted with multiplicity) equals `wildRamificationExponent K L`. -/
+/-- The number of Artin slopes (counted with multiplicity) equals
+{lean}`wildRamificationExponent K L`. -/
 @[simp]
 theorem length_artinSlopeList :
     (artinSlopeList K L M).length = wildRamificationExponent K L := by
@@ -733,15 +750,15 @@ theorem length_artinSlopeList :
   simpa [List.length_replicate] using
     (Nat.pow_right_injective (CharP.prime_ringChar 𝓀[K]).two_le hpow).symm
 
-/-- `artinSlopeList K L M` is empty if and only if `L/K` is tamely ramified. -/
+/-- {lean}`artinSlopeList K L M` is empty if and only if $`L/K` is tamely ramified. -/
 @[simp]
 theorem artinSlopeList_eq_nil_iff : artinSlopeList K L M = [] ↔ IsTamelyRamified K L := by
   rw [← List.length_eq_zero_iff, length_artinSlopeList, wildRamificationExponent_eq_zero_iff]
 
 end ArtinSlopeList
 
-/-- **Hasse–Arf integrality of abelian Galois Artin slopes.** When `M/K` is a finite abelian
-Galois extension, every entry of `artinSlopeList K M M` is a natural number `n ≥ 2`. -/
+/-- *Hasse–Arf integrality of abelian Galois Artin slopes.* When $`M/K` is a finite abelian
+Galois extension, every entry of {lean}`artinSlopeList K M M` is a natural number $`n \ge 2`. -/
 theorem exists_nat_eq_of_mem_artinSlopeList_self (K M : Type*)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]

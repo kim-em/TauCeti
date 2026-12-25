@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.Norm.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius coordinates for the norm before a ramification break
 
-In a Galois extension `L/K` of prime degree `ℓ`, the norm on a positive unit-filtration
-quotient strictly before the ramification break is `y ↦ y^ℓ` on the additive residue field.
-The coordinates use a uniformizer `π` of `L` and its norm `N(π)` in `K`. The residue fields
-are identified by their canonical algebra map. In this regime `ℓ` is the residue
-characteristic, so this is the Frobenius map, not just an unspecified bijection.
+In a Galois extension $`L/K` of prime degree $`\mathcal{l}`, the norm on a positive unit-filtration
+quotient strictly before the ramification break is $`y \mapsto y^{\mathcal{l}}` on the additive
+residue field. The coordinates use a uniformizer $`\pi` of $`L` and its norm $`N(\pi)` in $`K`. The
+residue fields are identified by their canonical algebra map. In this regime $`\mathcal{l}` is the
+residue characteristic, so this is the Frobenius map, not just an unspecified bijection.
 
-The condition `G_{v+1} = Gal(L/K)` expresses that depth `v` lies strictly before the break.
-It implies total ramification and `ψℕ(v) = v`. The trace terms in the prime-degree norm
-expansion vanish modulo `𝓂[K]^(v+1)`, leaving the norm of the difference from one.
-These coordinate formulas complement the bijectivity statements for `normGradedMap` and
-allow calculations on particular residue classes.
+The condition $`G_{v+1} = \operatorname{Gal}(L/K)` expresses that depth $`v` lies strictly before
+the break. It implies total ramification and $`\psi_{\mathbb{N}}(v) = v`. The trace terms in the
+prime-degree norm expansion vanish modulo $`\mathcal{m}[K]^{v+1}`, leaving the norm of the
+difference from one. These coordinate formulas complement the bijectivity statements for
+{forward_lean (ns := TauCeti)}`normGradedMap` and allow calculations on particular residue classes.
 
 ## Main results
 
-* `TauCeti.algebraMap_residue_eq_pow_of_norm_one_add_mul_pow_eq_before_break`: the residue
-  formula `N(1 + a π^v) ≡ 1 + a^ℓ N(π)^v`.
-* `algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk_before_break`:
+* {forward}`TauCeti.algebraMap_residue_eq_pow_of_norm_one_add_mul_pow_eq_before_break`: the residue
+  formula $`N(1 + a \pi^v) \equiv 1 + a^{\mathcal{l}} N(\pi)^v`.
+* {forward (full := TauCeti.algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk_before_break)}`algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk_before_break`:
   the Frobenius coordinate of the graded norm of a representative.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3, Lemma 5 and Proposition 5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3, Lemma 5 and Proposition 5.
 -/
 
 public section
@@ -46,9 +49,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
   [IsGalois K L]
 
-/-- Let `π` be a uniformizer of `L` and let the depth `v` lie strictly before the
-break of a prime-degree extension. If `N(1 + a π^v) = 1 + b N(π)^v`, then the residue of `b`,
-viewed in the residue field of `L`, is the `ℓ`-th power of the residue of `a`. -/
+/-- Let {lean}`π` be a uniformizer of {lean}`L` and let the depth {lean}`v` lie strictly before the
+break of a prime-degree extension. If $`N(1 + a \pi^v) = 1 + b N(\pi)^v`, then the residue of
+{lean}`b`, viewed in the residue field of {lean}`L`, is the $`\mathcal{l}`-th power of the residue
+of {lean}`a`. -/
 theorem algebraMap_residue_eq_pow_of_norm_one_add_mul_pow_eq_before_break
     (hℓ : (finrank K L).Prime) {v : ℕ}
     (hG : lowerRamificationGroup K L (v + 1) = ⊤) {π : 𝒪[L]} (hπ : Irreducible π)
@@ -71,10 +75,10 @@ theorem algebraMap_residue_eq_pow_of_norm_one_add_mul_pow_eq_before_break
   rw [← residue_eq_zero_iff, map_sub, sub_eq_zero] at hmem
   rw [hmem, algebraMap_residue_norm_of_isTotallyRamified h]
 
-/-- In uniformizer coordinates, the positive-depth graded norm strictly before a
-prime-degree ramification break sends `y` to `y^ℓ`. The target uniformizer is the norm of
-the source uniformizer. The source representative is written as `1 + a π^(v+1)`, so its
-coordinate is the residue of `a`. -/
+/-- In uniformizer coordinates, the positive-depth graded norm strictly before a prime-degree
+ramification break sends $`y` to $`y^{\mathcal{l}}`. The target uniformizer is the norm of the
+source uniformizer. The source representative is written as $`1 + a \pi^{v+1}`, so its coordinate is
+the residue of {lean}`a`. -/
 theorem
   algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk_before_break
     (hℓ : (finrank K L).Prime) {v : ℕ}

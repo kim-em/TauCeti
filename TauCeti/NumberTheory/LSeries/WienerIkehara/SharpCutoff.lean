@@ -9,58 +9,71 @@ public import TauCeti.Analysis.Asymptotics.Sum.Window
 public import TauCeti.NumberTheory.LSeries.WienerIkehara.Approximation
 import Mathlib.NumberTheory.LSeries.WienerIkehara
 import TauCeti.NumberTheory.LSeries.WienerIkehara.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wiener--Ikehara theorem
 
-Let `a n ≥ 0` have Dirichlet series `F s = ∑ a n n⁻ˢ` convergent on `Re s > 1`, and suppose that
-`F s - κ / (s - 1)` agrees on `Re s > 1` with a function `G` continuous on `Re s ≥ 1`. The
-Wiener--Ikehara theorem says that the partial sums then grow like `κ x`:
-`x⁻¹ ∑_{1 ≤ n ≤ x} a n → κ` as `x → ∞`.
+Let $`a n \ge 0` have Dirichlet series $`F(s) = \sum a(n) n^{-s}` convergent on
+$`\operatorname{Re} s > 1`, and suppose that $`F s - \kappa / (s - 1)` agrees on
+$`\operatorname{Re} s > 1` with a function $`G` continuous on $`\operatorname{Re} s \ge 1`. The
+Wiener--Ikehara theorem says that the partial sums then grow like $`\kappa x`:
+$`x^{-1} \sum_{1 \le n \le x} a n \to \kappa` as $`x \to \infty`.
 
 The analytic input is the smoothed asymptotic
-`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_schwartz_atTop`, which evaluates the limit of
-`∑ a n / n * 𝓕 g (log (n / x) / 2π)` for a Schwartz function `g`. This file makes two passes.
+{name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_schwartz_atTop`, which evaluates the limit of
+$`\sum a(n) / n \cdot \mathcal{F} g(\log(n / x) / 2\pi)` for a Schwartz function $`g`. This file
+makes two passes.
 
-* **Smooth cutoffs.** For a smooth function `Ψ` with compact support inside `(0, ∞)`, the weight
-  `W v = e^{2πv} Ψ(e^{2πv})` is smooth and compactly supported, hence the Fourier transform of the
-  Schwartz function `g = 𝓕⁻ W`, and `a n / n * W (log (n / x) / 2π) = x⁻¹ a n Ψ (n / x)`. Since
-  `g 0 = ∫ W = (2π)⁻¹ ∫_{(0, ∞)} Ψ`, this gives `x⁻¹ ∑ a n Ψ (n / x) → A ∫_{(0, ∞)} Ψ`.
-* **The sharp cutoff.** For nonnegative real coefficients, the Chebyshev bound
-  `TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary` supplies the linear growth bound required by
-  Mathlib's `WienerIkehara.tendsto_sum_div`, which gives the sharp-cutoff limit after absorbing and
-  subtracting the `n = 0` term.
+* *Smooth cutoffs.* For a smooth function $`\Psi` with compact support inside $`(0, \infty)`, the
+  weight $`W(v) = e^{2\pi v} \Psi(e^{2\pi v})` is smooth and compactly supported, hence the Fourier
+  transform of the Schwartz function $`g = \mathcal{F}^- W`, and
+  $`a(n) / n \cdot W(\log(n / x) / 2\pi) = x^{-1}(a, n, \Psi, n / x)`. Since
+  $`g(0) = \int W = (2\pi)^{-1} \int_{(0, \infty)} \Psi`, this gives
+  $`x^{-1} \sum a(n) \Psi(n / x) \to A \int_{(0, \infty)} \Psi`.
+* *The sharp cutoff.* For nonnegative real coefficients, the Chebyshev bound
+  {name}`TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary` supplies the linear growth bound
+  required by Mathlib's {name}`WienerIkehara.tendsto_sum_div`, which gives the sharp-cutoff limit
+  after absorbing and subtracting the $`n = 0` term.
 
-The smooth-cutoff step holds for complex coefficients under a Chebyshev bound. For the sharp
-cutoff, the coefficients are real and nonnegative, the hypothesis on the series is `LSeriesHasSum`
-on the open half-plane (Mathlib's `LSeries` is a total function, zero where the series diverges),
-and the continuous extension is a separately named function `G`, so no junk value of `F` at `s = 1`
-or on the line `Re s = 1` is ever used. The sign of `κ` is not assumed: it is forced by the
-conclusion.
+The smooth-cutoff step holds for complex coefficients under a Chebyshev bound. For the sharp cutoff,
+the coefficients are real and nonnegative, the hypothesis on the series is {name}`LSeriesHasSum` on
+the open half-plane (Mathlib's {name}`LSeries` is a total function, zero where the series diverges),
+and the continuous extension is a separately named function $`G`, so no junk value of $`F` at
+$`s = 1` or on the line $`\operatorname{Re} s = 1` is ever used. The sign of $`\kappa` is not
+assumed: it is forced by the conclusion.
 
 ## Main results
 
-* `TauCeti.LSeries.tendsto_inv_mul_tsum_mul_div_atTop`: the smoothed asymptotic
-  `x⁻¹ ∑ a n Ψ (n / x) → A ∫_{(0, ∞)} Ψ` for a smooth `Ψ` with compact support in `(0, ∞)`.
-* `TauCeti.LSeries.wienerIkehara`: **the Wiener--Ikehara theorem**,
-  `x⁻¹ ∑_{1 ≤ n ≤ x} a n → κ`.
-* `TauCeti.LSeries.wienerIkehara_zero`: the case `κ = 0`, in which `F` itself extends continuously
-  to `Re s ≥ 1` and the partial sums are `o(x)`.
+* {forward}`TauCeti.LSeries.tendsto_inv_mul_tsum_mul_div_atTop`: the smoothed asymptotic
+  $`x^{-1} \sum a(n) \Psi(n / x) \to A \int_{(0, \infty)} \Psi` for a smooth $`\Psi` with compact
+  support in $`(0, \infty)`.
+* {forward}`TauCeti.LSeries.wienerIkehara`: *the Wiener--Ikehara theorem*,
+  $`x^{-1} \sum_{1 \le n \le x} a n \to \kappa`.
+* {forward}`TauCeti.LSeries.wienerIkehara_zero`: the case $`\kappa = 0`, in which $`F` itself
+  extends continuously to $`\operatorname{Re} s \ge 1` and the partial sums are $`o(x)`.
 
 ## Provenance
 
-The passage from Schwartz test functions to smooth cutoffs on `(0, ∞)` follows
-`WienerIkeharaSmooth` in `PrimeNumberTheoremAnd/Wiener.lean` of the Apache-2.0
-`AxiomMath/PrimeNumberTheoremAnd` repository, revision `2667e414c38e5a5dc9aa1946f16f13001e5cd3ed`,
+The passage from Schwartz test functions to smooth cutoffs on $`(0, \infty)` follows the source's
+lemma WienerIkeharaSmooth in
+[PrimeNumberTheoremAnd/Wiener.lean](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed/PrimeNumberTheoremAnd/Wiener.lean)
+of the Apache-2.0
+[AxiomMath/PrimeNumberTheoremAnd](https://github.com/AxiomMath/PrimeNumberTheoremAnd) repository,
+revision
+[2667e414c38e5a5dc9aa1946f16f13001e5cd3ed](https://github.com/AxiomMath/PrimeNumberTheoremAnd/commit/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed),
 the same source as the sibling files in this directory, derived from the Schwartz-function
-asymptotic by Fourier inversion on `𝓢(ℝ, ℂ)`. For the sharp cutoff, `TauCeti.LSeries.wienerIkehara`
-delegates to Mathlib's `WienerIkehara.tendsto_sum_div` via the Chebyshev bound
-`TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`.
+asymptotic by Fourier inversion on $`\mathcal{S}(\mathbb{R}, \mathbb{C})`. For the sharp cutoff,
+{forward}`TauCeti.LSeries.wienerIkehara` delegates to Mathlib's
+{name}`WienerIkehara.tendsto_sum_div` via the Chebyshev bound
+{name}`TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.
 -/
 
 public section
@@ -76,8 +89,8 @@ section Smooth
 
 variable {Ψ : ℝ → ℂ}
 
-/-- The weight `v ↦ e^{2πv} Ψ(e^{2πv})`, which turns the logarithmic frequency `log (n / x) / 2π`
-of the smoothed asymptotic back into the ratio `n / x`. -/
+/-- The weight $`v \mapsto e^{2\pi v} \Psi(e^{2\pi v})`, which turns the logarithmic frequency
+$`\log (n / x) / 2\pi` of the smoothed asymptotic back into the ratio $`n / x`. -/
 private noncomputable def expWeight (Ψ : ℝ → ℂ) (v : ℝ) : ℂ :=
   Real.exp (2 * π * v) • Ψ (Real.exp (2 * π * v))
 
@@ -85,8 +98,8 @@ private lemma contDiff_expWeight (hΨ : ContDiff ℝ ∞ Ψ) : ContDiff ℝ ∞ 
   have he : ContDiff ℝ ∞ fun v : ℝ ↦ Real.exp (2 * π * v) := by fun_prop
   exact he.smul (hΨ.comp he)
 
-/-- A compact support inside `(0, ∞)` becomes a compact support after the substitution
-`y = e^{2πv}`: it is the image of `tsupport Ψ` under `y ↦ log y / 2π`. -/
+/-- A compact support inside $`(0, \infty)` becomes a compact support after the substitution
+$`y = e^{2\pi v}`: it is the image of {lean}`tsupport Ψ` under $`y \mapsto \log y / 2\pi`. -/
 private lemma hasCompactSupport_expWeight (hΨc : HasCompactSupport Ψ)
     (hΨpos : tsupport Ψ ⊆ Ioi 0) : HasCompactSupport (expWeight Ψ) := by
   refine HasCompactSupport.intro (K := (fun y ↦ Real.log y / (2 * π)) '' tsupport Ψ)
@@ -109,7 +122,7 @@ private lemma term_mul_expWeight (a : ℕ → ℂ) (hΨ0 : Ψ 0 = 0) {x : ℝ} (
   push_cast
   field_simp
 
-/-- The substitution `y = e^{2πv}`: `∫ W = (2π)⁻¹ ∫_{(0, ∞)} Ψ`. -/
+/-- The substitution $`y = e^{2\pi v}`: $`\int W = (2\pi)^{-1} \int_{(0, \infty)} \Psi`. -/
 private lemma integral_expWeight :
     ∫ v, expWeight Ψ v = (2 * π : ℂ)⁻¹ * ∫ y in Ioi 0, Ψ y := by
   have h := Measure.integral_comp_mul_left (fun u ↦ Real.exp u • Ψ (Real.exp u)) (2 * π)
@@ -120,10 +133,11 @@ private lemma integral_expWeight :
 
 variable {a : ℕ → ℂ} {A : ℂ} {G : ℂ → ℂ}
 
-/-- **The smoothed Wiener--Ikehara asymptotic for a cutoff on `(0, ∞)`.** Let `a : ℕ → ℂ` satisfy
-the Chebyshev bound `∑_{1 ≤ n ≤ x} ‖a n‖ = O(x)`, with a boundary remainder
-`G = LSeries a - A / (s - 1)` continuous on `Re s ≥ 1`. For every smooth `Ψ` whose support is a
-compact subset of `(0, ∞)`, `x⁻¹ ∑ a n Ψ (n / x) → A ∫_{(0, ∞)} Ψ` as `x → ∞`. -/
+/-- *The smoothed Wiener--Ikehara asymptotic for a cutoff on $`(0, \infty)`.* Let
+$`a : \mathbb{N} \to \mathbb{C}` satisfy the Chebyshev bound $`\sum_{1 \le n \le x} \|a n\| = O(x)`,
+with a boundary remainder {forward_lean}`G = LSeries a - A / (s - 1)` continuous on
+$`\operatorname{Re} s \ge 1`. For every smooth {lean}`Ψ` whose support is a compact subset of
+$`(0, \infty)`, $`x^{-1} \sum a(n) \Psi(n / x) \to A \int_{(0, \infty)} \Psi` as $`x \to \infty`. -/
 theorem tendsto_inv_mul_tsum_mul_div_atTop
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖a n‖) =O[atTop] fun x ↦ x)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
@@ -157,9 +171,10 @@ section Sharp
 
 variable {a : ℕ → ℝ} {F G : ℂ → ℂ} {κ : ℝ}
 
-/-- **The Wiener--Ikehara theorem.** Let `a n ≥ 0` have Dirichlet series with sum `F s` on
-`Re s > 1`, and let `G` be continuous on `Re s ≥ 1` with `G s = F s - κ / (s - 1)` on `Re s > 1`.
-Then `x⁻¹ ∑_{1 ≤ n ≤ x} a n → κ` as `x → ∞`. -/
+/-- *The Wiener--Ikehara theorem.* Let $`a n \ge 0` have Dirichlet series with sum $`F(s)` on
+$`\operatorname{Re} s > 1`, and let {lean}`G` be continuous on $`\operatorname{Re} s \ge 1` with
+$`G s = F s - \kappa / (s - 1)` on $`\operatorname{Re} s > 1`. Then
+$`x^{-1} \sum_{1 \le n \le x} a n \to \kappa` as $`x \to \infty`. -/
 theorem wienerIkehara (ha : 0 ≤ a)
     (hF : ∀ s : ℂ, 1 < s.re → LSeriesHasSum (fun n ↦ (a n : ℂ)) s (F s))
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -182,8 +197,9 @@ theorem wienerIkehara (ha : 0 ≤ a)
   rw [← Finset.insert_Icc_add_one_left_eq_Icc (Nat.zero_le _), zero_add,
     Finset.sum_insert (by simp), add_div, add_sub_cancel_left, div_eq_inv_mul]
 
-/-- **The Wiener--Ikehara theorem with zero residue.** If the Dirichlet series `F` of `a n ≥ 0`
-extends continuously from `Re s > 1` to `Re s ≥ 1`, then `x⁻¹ ∑_{1 ≤ n ≤ x} a n → 0`. -/
+/-- *The Wiener--Ikehara theorem with zero residue.* If the Dirichlet series {lean}`F` of
+$`a n \ge 0` extends continuously from $`\operatorname{Re} s > 1` to $`\operatorname{Re} s \ge 1`,
+then $`x^{-1} \sum_{1 \le n \le x} a n \to 0`. -/
 theorem wienerIkehara_zero (ha : 0 ≤ a)
     (hF : ∀ s : ℂ, 1 < s.re → LSeriesHasSum (fun n ↦ (a n : ℂ)) s (F s))
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re}) (hGF : ∀ s : ℂ, 1 < s.re → G s = F s) :

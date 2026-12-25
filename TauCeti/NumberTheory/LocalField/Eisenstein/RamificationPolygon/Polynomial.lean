@@ -14,39 +14,46 @@ import Mathlib.RingTheory.Valuation.Integral
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
 import TauCeti.RingTheory.Valuation.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification polynomial of an Eisenstein extension
 
-For `φ ∈ K[X]` of degree `n` and `α : L` in a field extension `L/K`, the *ramification polynomial*
-is `ρ(X) = α⁻ⁿ φ(α X + α) ∈ L[X]`. When `φ` is the image in `K[X]` of an Eisenstein polynomial in
-`𝒪[K][X]` over a nonarchimedean local field `K` and `L = K(α)` for a root `α` of `φ`, `ρ` has
-degree `n`, `ρ(0) = 0`, roots `(α' - α) / α`, and integral coefficients whose valuations come from
-expanding `φ(α X + α)`.
+For $`\varphi \in K[X]` of degree $`n` and $`\alpha : L` in a field extension $`L/K`, the
+_ramification polynomial_ is $`\rho(X) = \alpha^{-n} \varphi(\alpha X + \alpha) \in L[X]`. When
+$`\varphi` is the image in $`K[X]` of an Eisenstein polynomial in $`\mathcal{O}[K][X]` over a
+nonarchimedean local field $`K` and $`L = K(\alpha)` for a root $`\alpha` of $`\varphi`, $`\rho` has
+degree $`n`, $`\rho(0) = 0`, roots $`(\alpha' - \alpha) / \alpha`, and integral coefficients whose
+valuations come from expanding $`\varphi(\alpha X + \alpha)`.
 
 ## Main definitions
 
-* `TauCeti.ramificationPolynomial`:
-  `C (α⁻¹ ^ φ.natDegree) * (φ.map (algebraMap K L)).comp (C α * X + C α)` in `L[X]`.
+* {forward}`TauCeti.ramificationPolynomial`:
+  $`C\left((\alpha^{-1})^{\operatorname{natDegree}(\varphi)}\right) \cdot \operatorname{map}(\operatorname{algebraMap}(K, L), \varphi) \circ (C(\alpha) \cdot X + C(\alpha))`
+  in $`L[X]`.
 
 ## Main results
 
-* `TauCeti.coeff_ramificationPolynomial`, `TauCeti.natDegree_ramificationPolynomial` and
-  `Polynomial.Monic.ramificationPolynomial`: binomial coefficients, degree and monicity.
-* `TauCeti.roots_map_ramificationPolynomial`, `TauCeti.splits_map_ramificationPolynomial`,
-  `Polynomial.Separable.ramificationPolynomial` and
-  `TauCeti.natTrailingDegree_ramificationPolynomial`: roots, splitting, separability and
-  trailing degree `1`.
-* `TauCeti.normalizedRealAddVal_valuation_coeff_ramificationPolynomial_add_natDegree` and
-  `TauCeti.normalizedRealAddVal_valuation_coeff_one_ramificationPolynomial`: coefficient valuations
-  and `v_L(ρ₁)`.
+* {forward}`TauCeti.coeff_ramificationPolynomial`,
+  {forward}`TauCeti.natDegree_ramificationPolynomial` and
+  {forward}`Polynomial.Monic.ramificationPolynomial`: binomial coefficients, degree and monicity.
+* {forward}`TauCeti.roots_map_ramificationPolynomial`,
+  {forward}`TauCeti.splits_map_ramificationPolynomial`,
+  {forward}`Polynomial.Separable.ramificationPolynomial` and
+  {forward}`TauCeti.natTrailingDegree_ramificationPolynomial`: roots, splitting, separability and
+  trailing degree $`1`.
+* {forward}`TauCeti.normalizedRealAddVal_valuation_coeff_ramificationPolynomial_add_natDegree` and
+  {forward}`TauCeti.normalizedRealAddVal_valuation_coeff_one_ramificationPolynomial`: coefficient
+  valuations and $`v_L(\rho_1)`.
 
 ## References
 
-* O. Ore, *Bemerkungen zur Theorie der Differente*, Math. Z. 25 (1926), 1–8.
+* O. Ore, _Bemerkungen zur Theorie der Differente_, Math. Z. 25 (1926), 1–8.
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, Int. J. Number Theory 8 (2012), 1401–1424, §§2–3.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §6, and Chapter IV, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §6, and Chapter IV, §1.
 -/
 
 public section
@@ -61,22 +68,24 @@ section Algebraic
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- The ramification polynomial `ρ(X) = α⁻ⁿ φ(α X + α)` attached to `φ : K[X]` and `α : L`. -/
+/-- The ramification polynomial $`\rho(X) = \alpha^{-n} \varphi(\alpha X + \alpha)` attached to
+$`\varphi : K[X]` and $`\alpha : L`. -/
 def ramificationPolynomial (φ : K[X]) (α : L) : L[X] :=
   C (α⁻¹ ^ φ.natDegree) * (φ.map (algebraMap K L)).comp (C α * X + C α)
 
-/-- Unfolding `ramificationPolynomial` to its defining composition. -/
+/-- Unfolding {name}`ramificationPolynomial` to its defining composition. -/
 theorem ramificationPolynomial_def (φ : K[X]) (α : L) :
     ramificationPolynomial φ α =
       C (α⁻¹ ^ φ.natDegree) * (φ.map (algebraMap K L)).comp (C α * X + C α) := (rfl)
 
-/-- Evaluating `ramificationPolynomial φ α` at `x : L` gives `α⁻ⁿ φ(α x + α)`. -/
+/-- Evaluating {lean}`ramificationPolynomial φ α` at $`x : L` gives
+$`\alpha^{-n} \varphi(\alpha x + \alpha)`. -/
 theorem eval_ramificationPolynomial (φ : K[X]) (α x : L) :
     (ramificationPolynomial φ α).eval x =
       α⁻¹ ^ φ.natDegree * (φ.map (algebraMap K L)).eval (α * x + α) := by
   simp [ramificationPolynomial, eval_comp]
 
-/-- Base-changing `ramificationPolynomial φ α` along a tower `M/L/K`. -/
+/-- Base-changing {lean}`ramificationPolynomial φ α` along a tower $`M/L/K`. -/
 theorem map_ramificationPolynomial {M : Type*} [CommRing M] [Algebra K M] [Algebra L M]
     [IsScalarTower K L M] (φ : K[X]) (α : L) :
     (ramificationPolynomial φ α).map (algebraMap L M) =
@@ -86,25 +95,28 @@ theorem map_ramificationPolynomial {M : Type*} [CommRing M] [Algebra K M] [Algeb
     Polynomial.map_map, ← IsScalarTower.algebraMap_eq K L M, Polynomial.map_add,
     Polynomial.map_mul, map_C, map_X]
 
-/-- The constant coefficient of `ramificationPolynomial φ α` is `α⁻ⁿ φ(α)`. -/
+/-- The constant coefficient of {lean}`ramificationPolynomial φ α` is
+$`\alpha^{-n} \varphi(\alpha)`. -/
 theorem coeff_zero_ramificationPolynomial (φ : K[X]) (α : L) :
     (ramificationPolynomial φ α).coeff 0 =
       α⁻¹ ^ φ.natDegree * (φ.map (algebraMap K L)).eval α := by
   rw [coeff_zero_eq_eval_zero, eval_ramificationPolynomial, mul_zero, zero_add]
 
-/-- When `α` is a root of `φ`, the constant coefficient of `ramificationPolynomial φ α` vanishes. -/
+/-- When {lean}`α` is a root of {lean}`φ`, the constant coefficient of
+{lean}`ramificationPolynomial φ α` vanishes. -/
 theorem coeff_zero_ramificationPolynomial_of_isRoot {φ : K[X]} {α : L}
     (hroot : (φ.map (algebraMap K L)).IsRoot α) :
     (ramificationPolynomial φ α).coeff 0 = 0 := by
   rw [coeff_zero_ramificationPolynomial, hroot.eq_zero, mul_zero]
 
-/-- When `α` is a root of `φ`, `0` is a root of `ramificationPolynomial φ α`. -/
+/-- When {lean}`α` is a root of {lean}`φ`, $`0` is a root of {lean}`ramificationPolynomial φ α`. -/
 theorem isRoot_zero_ramificationPolynomial {φ : K[X]} {α : L}
     (hroot : (φ.map (algebraMap K L)).IsRoot α) :
     (ramificationPolynomial φ α).IsRoot 0 := by
   rw [IsRoot, ← coeff_zero_eq_eval_zero, coeff_zero_ramificationPolynomial_of_isRoot hroot]
 
-/-- Binomial formula `ρ_i = α⁻ⁿ ∑_{h ∈ [i, n]} C(h, i) φ_h α^h` for `ramificationPolynomial`. -/
+/-- Binomial formula $`\rho_i = \alpha^{-n} \sum_{h \in [i, n]} C(h, i) \varphi_h \alpha^h` for
+{name}`ramificationPolynomial`. -/
 theorem coeff_ramificationPolynomial (φ : K[X]) (α : L) (i : ℕ) :
     (ramificationPolynomial φ α).coeff i =
       α⁻¹ ^ φ.natDegree *
@@ -124,7 +136,8 @@ theorem coeff_ramificationPolynomial (φ : K[X]) (α : L) (i : ℕ) :
       fun h hh hnot ↦ by simp [Nat.choose_eq_zero_of_lt (lt_of_not_ge fun hi ↦
         hnot (Finset.mem_Icc.mpr ⟨hi, Nat.lt_succ_iff.mp (Finset.mem_range.mp hh)⟩))]).symm
 
-/-- Multiplying `(ramificationPolynomial φ α).coeff i` by `α ^ φ.natDegree` when `α ≠ 0`. -/
+/-- Multiplying {lean}`(ramificationPolynomial φ α).coeff i` by {lean}`α ^ φ.natDegree` when
+$`\alpha \ne 0`. -/
 theorem coeff_ramificationPolynomial_mul_pow (φ : K[X]) {α : L} (hα : α ≠ 0) (i : ℕ) :
     (ramificationPolynomial φ α).coeff i * α ^ φ.natDegree =
       ∑ h ∈ Finset.Icc i φ.natDegree,
@@ -132,24 +145,25 @@ theorem coeff_ramificationPolynomial_mul_pow (φ : K[X]) {α : L} (hα : α ≠ 
   rw [coeff_ramificationPolynomial, mul_right_comm, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ hα),
     one_mul]
 
-/-- Above `φ.natDegree`, all coefficients of `ramificationPolynomial φ α` vanish. -/
+/-- Above {lean}`φ.natDegree`, all coefficients of {lean}`ramificationPolynomial φ α` vanish. -/
 theorem coeff_ramificationPolynomial_eq_zero_of_lt {φ : K[X]} {α : L} {i : ℕ}
     (hi : φ.natDegree < i) : (ramificationPolynomial φ α).coeff i = 0 := by
   rw [coeff_ramificationPolynomial, Finset.Icc_eq_empty (not_le.mpr hi), Finset.sum_empty, mul_zero]
 
-/-- The degree of `ramificationPolynomial φ α` is at most `φ.natDegree`. -/
+/-- The degree of {lean}`ramificationPolynomial φ α` is at most {lean}`φ.natDegree`. -/
 theorem natDegree_ramificationPolynomial_le (φ : K[X]) (α : L) :
     (ramificationPolynomial φ α).natDegree ≤ φ.natDegree :=
   natDegree_le_iff_coeff_eq_zero.mpr fun _ hi ↦ coeff_ramificationPolynomial_eq_zero_of_lt hi
 
-/-- For `α ≠ 0`, the `φ.natDegree`-th coefficient of `ramificationPolynomial φ α` is `φ_n`. -/
+/-- For $`\alpha \ne 0`, the {lean}`φ.natDegree`-th coefficient of
+{lean}`ramificationPolynomial φ α` is $`\varphi_n`. -/
 theorem coeff_natDegree_ramificationPolynomial (φ : K[X]) {α : L} (hα : α ≠ 0) :
     (ramificationPolynomial φ α).coeff φ.natDegree = algebraMap K L φ.leadingCoeff := by
   rw [coeff_ramificationPolynomial, Finset.Icc_self, Finset.sum_singleton, Nat.choose_self,
     Nat.cast_one, one_mul, coeff_natDegree, ← mul_assoc, mul_right_comm, inv_pow,
     inv_mul_cancel₀ (pow_ne_zero _ hα), one_mul]
 
-/-- For `α ≠ 0`, `ramificationPolynomial φ α` has degree `φ.natDegree`. -/
+/-- For $`\alpha \ne 0`, {lean}`ramificationPolynomial φ α` has degree {lean}`φ.natDegree`. -/
 theorem natDegree_ramificationPolynomial (φ : K[X]) {α : L} (hα : α ≠ 0) :
     (ramificationPolynomial φ α).natDegree = φ.natDegree := by
   rcases eq_or_ne φ 0 with rfl | hφ
@@ -158,7 +172,7 @@ theorem natDegree_ramificationPolynomial (φ : K[X]) {α : L} (hα : α ≠ 0) :
       (coeff_natDegree_ramificationPolynomial φ hα).symm ▸
         (map_ne_zero (algebraMap K L)).mpr (leadingCoeff_ne_zero.mpr hφ)
 
-/-- For `α ≠ 0`, `ramificationPolynomial φ α = 0` iff `φ = 0`. -/
+/-- For $`\alpha \ne 0`, {lean}`ramificationPolynomial φ α = 0` iff $`\varphi = 0`. -/
 theorem ramificationPolynomial_eq_zero_iff {φ : K[X]} {α : L} (hα : α ≠ 0) :
     ramificationPolynomial φ α = 0 ↔ φ = 0 := by
   refine ⟨fun h ↦ ?_, by rintro rfl; simp [ramificationPolynomial]⟩
@@ -166,7 +180,8 @@ theorem ramificationPolynomial_eq_zero_iff {φ : K[X]} {α : L} (hα : α ≠ 0)
   rw [coeff_natDegree_ramificationPolynomial φ hα, coeff_zero] at hcoeff
   exact leadingCoeff_eq_zero.mp ((map_eq_zero (algebraMap K L)).mp hcoeff)
 
-/-- The linear coefficient of `ramificationPolynomial φ α` is `α⁻¹ ^ φ.natDegree * (φ'(α) * α)`. -/
+/-- The linear coefficient of {lean}`ramificationPolynomial φ α` is
+$`(\alpha^{-1})^{\operatorname{natDegree}(\varphi)} \cdot (\varphi'(\alpha) \cdot \alpha)`. -/
 theorem coeff_one_ramificationPolynomial (φ : K[X]) (α : L) :
     (ramificationPolynomial φ α).coeff 1 =
       α⁻¹ ^ φ.natDegree * ((φ.derivative.map (algebraMap K L)).eval α * α) := by
@@ -177,8 +192,8 @@ theorem coeff_one_ramificationPolynomial (φ : K[X]) (α : L) :
     add_zero, derivative_C_mul, derivative_X, mul_one, derivative_map]
   simp only [eval_mul, eval_C, eval_comp, eval_add, eval_X, mul_zero, zero_add]; ring
 
-/-- When `α` is a root of `φ` and `ramificationPolynomial φ α` is separable, its linear
-coefficient is nonzero. -/
+/-- When {lean}`α` is a root of {lean}`φ` and {lean}`ramificationPolynomial φ α` is separable, its
+linear coefficient is nonzero. -/
 theorem coeff_one_ramificationPolynomial_ne_zero {φ : K[X]} {α : L}
     (hroot : (φ.map (algebraMap K L)).IsRoot α)
     (hsep : (ramificationPolynomial φ α).Separable) :
@@ -186,8 +201,8 @@ theorem coeff_one_ramificationPolynomial_ne_zero {φ : K[X]} {α : L}
   simpa [eval₂_id, ← coeff_zero_eq_eval_zero, coeff_derivative] using
     hsep.eval₂_derivative_ne_zero (RingHom.id L) (isRoot_zero_ramificationPolynomial hroot)
 
-/-- When `α` is a root of `φ` and `ramificationPolynomial φ α` is separable, its trailing
-degree is `1`. -/
+/-- When {lean}`α` is a root of {lean}`φ` and {lean}`ramificationPolynomial φ α` is separable, its
+trailing degree is $`1`. -/
 theorem natTrailingDegree_ramificationPolynomial {φ : K[X]} {α : L}
     (hroot : (φ.map (algebraMap K L)).IsRoot α)
     (hsep : (ramificationPolynomial φ α).Separable) :
@@ -199,7 +214,8 @@ section OverField
 
 variable {M : Type*} [Field M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 
-/-- For `α ≠ 0`, the roots in `M` of `ramificationPolynomial φ α` are `(r - α) / α` (`φ(r) = 0`). -/
+/-- For $`\alpha \ne 0`, the roots in {lean}`M` of {lean}`ramificationPolynomial φ α` are
+$`(r - \alpha) / \alpha` ($`\varphi(r) = 0`). -/
 theorem roots_map_ramificationPolynomial (φ : K[X]) {α : L} (hα : α ≠ 0) :
     ((ramificationPolynomial φ α).map (algebraMap L M)).roots =
       (φ.map (algebraMap K M)).roots.map
@@ -211,7 +227,8 @@ theorem roots_map_ramificationPolynomial (φ : K[X]) {α : L} (hα : α ≠ 0) :
     roots_comp_C_mul_X_add_C _ _ _ (IsUnit.mk0 _ haM)]
   exact Multiset.map_congr rfl fun r _ ↦ by rw [Ring.inverse_eq_inv', div_eq_inv_mul, mul_comm]
 
-/-- If `φ` splits over `M`, then `ramificationPolynomial φ α` splits over `M`. -/
+/-- If {lean}`φ` splits over {lean}`M`, then {lean}`ramificationPolynomial φ α` splits over
+{lean}`M`. -/
 theorem splits_map_ramificationPolynomial {φ : K[X]} (α : L)
     (hsplit : (φ.map (algebraMap K M)).Splits) :
     ((ramificationPolynomial φ α).map (algebraMap L M)).Splits := by
@@ -228,14 +245,17 @@ namespace Polynomial
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- If `φ` is monic and `α ≠ 0`, then `ramificationPolynomial φ α` is monic. -/
+/-- If {lean}`φ` is monic and $`\alpha \ne 0`, then {lean}`TauCeti.ramificationPolynomial φ α` is
+monic. -/
 theorem Monic.ramificationPolynomial {φ : K[X]} (hφ : φ.Monic) {α : L} (hα : α ≠ 0) :
     (TauCeti.ramificationPolynomial φ α).Monic := by
   rw [Monic, Polynomial.leadingCoeff, TauCeti.natDegree_ramificationPolynomial φ hα,
     TauCeti.coeff_natDegree_ramificationPolynomial φ hα, hφ.leadingCoeff,
     map_one (algebraMap K L)]
 
-/-- If `φ` is separable and `α ≠ 0`, then `ramificationPolynomial φ α` is separable. -/
+/-- If {lean}`φ` is separable and $`\alpha \ne 0`, then {lean}`TauCeti.ramificationPolynomial φ α`
+is separable.
+-/
 theorem Separable.ramificationPolynomial {φ : K[X]} (hsep : φ.Separable) {α : L} (hα : α ≠ 0) :
     (TauCeti.ramificationPolynomial φ α).Separable := by
   obtain ⟨u, v, huv⟩ := hsep.map (f := algebraMap K L)
@@ -260,8 +280,8 @@ section EisensteinSeparable
 
 variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [Algebra K L]
 
-/-- If `α : L` is a separable root of an Eisenstein polynomial `φ : 𝒪[K][X]`, then
-`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` is separable. -/
+/-- If $`\alpha : L` is a separable root of an Eisenstein polynomial $`\varphi : \mathcal{O}[K][X]`,
+then {lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` is separable. -/
 theorem separable_ramificationPolynomial_of_eisenstein {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α)
@@ -306,9 +326,9 @@ section LeadingValuation
 variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
   [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- When `φ.leadingCoeff` is a unit of `𝒪[K]` and `α ≠ 0`,
-`(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff φ.natDegree` has
-`(valuation L).normalizedRealAddVal` equal to `0`. -/
+/-- When {lean}`φ.leadingCoeff` is a unit of $`\mathcal{O}[K]` and $`\alpha \ne 0`,
+{lean}`(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff φ.natDegree` has
+{lean}`(valuation L).normalizedRealAddVal` equal to $`0`. -/
 theorem normalizedRealAddVal_valuation_coeff_natDegree_ramificationPolynomial {φ : 𝒪[K][X]}
     (hu : IsUnit φ.leadingCoeff) {α : L} (hα : α ≠ 0) :
     (valuation L).normalizedRealAddVal
@@ -345,9 +365,10 @@ private theorem exists_isRoot_integerRing_of_eisenstein {φ : 𝒪[K][X]} (hφ :
   rw [IsRoot, Polynomial.map_mul, eval_mul, map_C, eval_C] at hψroot
   exact ⟨hα, ((u⁻¹.isUnit.map (algebraMap 𝒪[K] 𝒪[L])).mul_right_eq_zero).mp hψroot⟩
 
-/-- If `α : L` is a root of an Eisenstein `φ : 𝒪[K][X]` with `K⟮α⟯ = ⊤`, then `α ∈ 𝒪[L]` is a
-root of `φ.map (algebraMap 𝒪[K] 𝒪[L])` and a uniformizer of `𝒪[L]`, with `α ≠ 0`,
-`(valuation L).normalizedRealAddVal α = 1`, and `e(L/K) = φ.natDegree`. -/
+/-- If $`\alpha : L` is a root of an Eisenstein $`\varphi : \mathcal{O}[K][X]` with
+{lean}`K⟮α⟯ = ⊤`, then $`\alpha \in \mathcal{O}[L]` is a root of
+{lean}`φ.map (algebraMap 𝒪[K] 𝒪[L])` and a uniformizer of $`\mathcal{O}[L]`, with $`\alpha \ne 0`,
+{lean}`(valuation L).normalizedRealAddVal α = 1`, and $`e(L/K)` equal to {lean}`φ.natDegree`. -/
 theorem irreducible_and_normalizedRealAddVal_valuation_of_eisenstein_adjoin_eq_top {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -360,7 +381,7 @@ theorem irreducible_and_normalizedRealAddVal_valuation_of_eisenstein_adjoin_eq_t
     normalizedRealAddVal_valuation_irreducible hξ,
     ramificationIndex_eq_natDegree_of_eisenstein_adjoin_eq_top φ hφ ⟨α, hα⟩ hroot' hgen⟩
 
-/-- An Eisenstein generator of `L` has positive degree, the ramification index of `L/K`. -/
+/-- An Eisenstein generator of {lean}`L` has positive degree, the ramification index of $`L/K`. -/
 theorem natDegree_pos_of_eisenstein_adjoin_eq_top {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K])
     {α : L} (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α)
     (hgen : K⟮α⟯ = ⊤) : 0 < φ.natDegree := by
@@ -368,8 +389,9 @@ theorem natDegree_pos_of_eisenstein_adjoin_eq_top {φ : 𝒪[K][X]} (hφ : φ.Is
     irreducible_and_normalizedRealAddVal_valuation_of_eisenstein_adjoin_eq_top hφ hroot hgen
   exact he ▸ ramificationIndex_pos (K := K) (L := L)
 
-/-- Exact valuation formula for `1 ≤ i`:
-`v_L(ρ_i) + n = min_{i ≤ h ≤ n} (n · v_K(C(h, i) φ_h) + h)`, where `n = φ.natDegree`. -/
+/-- Exact valuation formula for $`1 \le i`:
+$`v_L(\rho_i) + n = \min_{i \le h \le n} (n \cdot v_K(C(h, i) \varphi_h) + h)`, where
+$`n` is {lean}`φ.natDegree`. -/
 theorem normalizedRealAddVal_valuation_coeff_ramificationPolynomial_add_natDegree {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -428,8 +450,8 @@ theorem normalizedRealAddVal_valuation_coeff_ramificationPolynomial_add_natDegre
         · omega
         · have := Nat.mul_succ n m₂ ▸ Nat.mul_le_mul_left n hm; omega
 
-/-- Every coefficient of `ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` for an Eisenstein
-root has `0 ≤ v_L`. -/
+/-- Every coefficient of {lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` for an
+Eisenstein root has $`0 \le v_L`. -/
 theorem normalizedRealAddVal_valuation_coeff_ramificationPolynomial_nonneg {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -455,8 +477,8 @@ theorem normalizedRealAddVal_valuation_coeff_ramificationPolynomial_nonneg {φ :
       (add_le_add (hmono (mem_maximalIdeal_iff_one_le_normalizedRealAddVal_valuation.mp
         (Ideal.mul_mem_left _ _ (hφ.mem hlt)))) le_rfl)
 
-/-- Every coefficient of `ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` for an Eisenstein
-root lies in `𝒪[L]`. -/
+/-- Every coefficient of {lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` for an
+Eisenstein root lies in $`\mathcal{O}[L]`. -/
 theorem coeff_ramificationPolynomial_mem_integer {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -468,8 +490,9 @@ section Separable
 
 variable [Algebra.IsSeparable K L]
 
-/-- In separable `L = K(α)`, `(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff 1` has
-height `d(L/K) + 1 - n`. -/
+/-- In separable $`L = K(\alpha)`,
+{lean}`(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff 1` has height $`d(L/K) + 1 - n`.
+-/
 theorem normalizedRealAddVal_valuation_coeff_one_ramificationPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :

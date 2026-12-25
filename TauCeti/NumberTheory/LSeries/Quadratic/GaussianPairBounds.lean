@@ -12,24 +12,32 @@ import TauCeti.Data.Nat.Factorization.Square
 import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
 import TauCeti.NumberTheory.TsumDivisorsAntidiagonal
 
+set_option doc.verso true
+
 /-!
 # Gaussian pair sums for quadratic-twist second moments
 
 The second moment of a Jacobi-twisted theta series splits according to whether the odd part of
-`a * b` is square. For positive integers `a, b`, write `W` for the product of the norms of the
-Gaussian monomials at `a * u` and `b * u`. For every `δ > 0` and `u > 0`, both of the following
-pair weights are summable, with constants uniform in the parity and scale:
+$`a \cdot b` is square. For positive integers $`a, b`, write $`W` for the product of the norms of
+the Gaussian monomials at $`a \cdot u` and $`b \cdot u`. For every $`\delta > 0` and $`u > 0`, both
+of the following pair weights are summable, with constants uniform in the parity and scale:
 
-* `W` restricted to products with square odd part: its sum multiplied by `u` is at most
-  `C * u ^ (-2 * δ)`.
-* `W * √(a * b) * (1 + log (a * b))` over all pairs: its sum multiplied by `u` is at most
-  `C * u ^ (-(2 + 2 * δ))`. This bounds the nonsquare contribution, where the character sum
-  has a square-root and logarithm bound. At `u ≥ 1 / T` with `T > 0`, the extra `u ^ (-2)` is
-  at most `T ^ 2`.
+* $`W` restricted to products with square odd part: its sum multiplied by $`u` is at most
+  $`C \cdot u^{-2 \cdot \delta}`.
+* $`W \cdot \sqrt{a \cdot b} \cdot (1 + \log (a \cdot b))` over all pairs: its sum multiplied by
+  $`u` is at most $`C \cdot u^{-(2 + 2 \cdot \delta)}`. This bounds the nonsquare contribution,
+  where the character sum has a square-root and logarithm bound. At $`u \ge 1 / T` with $`T > 0`,
+  the extra $`u^{-2}` is at most $`T^2`.
 
-The two weights are those of `New.sum_sq_thetaSeries_jacobiSym_le` in
-`grh/src/Lib/Analytic/QuadraticTwist.lean` of [grh-lean](https://github.com/lsernau/grh-lean),
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The two weights are those of
+[New.sum_sq_thetaSeries_jacobiSym_le][QuadraticTwist-536] in
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
+[grh-lean](https://github.com/lsernau/grh-lean), commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[QuadraticTwist-536]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L536
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -148,7 +156,7 @@ private theorem gaussianPairFiber_le_of_eq_pow_mul_sq {δ D : ℝ} (hδ : 0 ≤ 
     _ = _ := by ring
 
 /-- The Gaussian pair sum over products with square odd part, multiplied by the square
-of the theta normalization, converges with bound `C u⁻²ᵟ` for every positive scale. -/
+of the theta normalization, converges with bound $`C u^{-2\delta}` for every positive scale. -/
 theorem exists_summable_and_mul_tsum_gaussianMonomial_isSquare_ordCompl_le {δ : ℝ} (hδ : 0 < δ) :
     ∃ C > 0, ∀ (j : Fin 2) (u : ℝ), 0 < u →
       let g : ℕ+ × ℕ+ → ℝ := fun p ↦ if IsSquare (ordCompl[2] ((p.1 : ℕ) * p.2)) then

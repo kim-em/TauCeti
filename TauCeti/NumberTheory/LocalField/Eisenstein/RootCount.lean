@@ -8,34 +8,38 @@ module
 public import TauCeti.NumberTheory.LocalField.Different.Eisenstein
 import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
 import TauCeti.RingTheory.DiscreteValuationRing.RootPartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting roots of an Eisenstein polynomial in balls
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields and `g` an Eisenstein
-polynomial over `𝒪[K]` of degree `[L : K]`. Every root `z` of `g` in `𝒪[L]` generates `L` over
-`K` (`TauCeti.adjoin_eq_top_of_eisenstein_of_natDegree_eq_finrank`), so it is a uniformizer of
-`L`, and the order of `g'(z)` is the different exponent `d` of `L / K`. Consequently, if the
-uniformizers of `L` are covered by a finite family of pairwise disjoint balls of order `r > d`,
-each ball contains at most one root of `g`, and the number of roots of `g` in `𝒪[L]` is the
-number of balls containing a root. Such a family of balls exists for every order `r ≥ 2`, by
-`TauCeti.exists_finset_addVal_eq_biUnion`.
+Let $`L / K` be a finite separable extension of nonarchimedean local fields and $`g` an Eisenstein
+polynomial over $`\mathcal{O}[K]` of degree $`[L : K]`. Every root $`z` of $`g` in $`\mathcal{O}[L]`
+generates $`L` over $`K` ({name}`TauCeti.adjoin_eq_top_of_eisenstein_of_natDegree_eq_finrank`), so
+it is a uniformizer of $`L`, and the order of $`g'(z)` is the different exponent $`d` of $`L / K`.
+Consequently, if the uniformizers of $`L` are covered by a finite family of pairwise disjoint balls
+of order $`r > d`, each ball contains at most one root of $`g`, and the number of roots of $`g` in
+$`\mathcal{O}[L]` is the number of balls containing a root. Such a family of balls exists for every
+order $`r \ge 2`, by {name}`TauCeti.exists_finset_addVal_eq_biUnion`.
 
 The point of this count is that the family of balls is fixed once and for all, independently of
-`g`: the root count of every Eisenstein polynomial of degree `[L : K]` becomes a finite sum of
+$`g`: the root count of every Eisenstein polynomial of degree $`[L : K]` becomes a finite sum of
 indicators of the same balls. Integrating the root count over the Eisenstein polynomials thus
 reduces to measuring, for each ball, the polynomials having a root in it.
 
 ## Main results
 
-* `TauCeti.card_roots_map_eq_sum_ite_of_eisenstein`: the number of roots in `𝒪[L]` of an
-  Eisenstein polynomial of degree `[L : K]` is the number of balls of a disjoint cover of the
-  uniformizers by balls of order larger than the different exponent that contain a root.
+* {forward}`TauCeti.card_roots_map_eq_sum_ite_of_eisenstein`: the number of roots in
+  $`\mathcal{O}[L]` of an Eisenstein polynomial of degree $`[L : K]` is the number of balls of a
+  disjoint cover of the uniformizers by balls of order larger than the different exponent that
+  contain a root.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section
@@ -52,11 +56,11 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable [Algebra.IsSeparable K L]
 
 open Classical in
-/-- **Root counts of Eisenstein polynomials as sums over balls.** Let `g` be an Eisenstein
-polynomial over `𝒪[K]` of degree `[L : K]`, and let `C` index a family of pairwise disjoint balls
-`v_L(x - c) ≥ r` covering the uniformizers of `L`, of order `r` larger than the different exponent
-of `L / K`. Then the number of roots of `g` in `𝒪[L]`, counted with multiplicity, is the number of
-these balls that contain a root of `g`. -/
+/-- *Root counts of Eisenstein polynomials as sums over balls.* Let {lean}`g` be an Eisenstein
+polynomial over $`\mathcal{O}[K]` of degree $`[L : K]`, and let {name}`C` index a family of pairwise
+disjoint balls $`v_L(x - c) \ge r` covering the uniformizers of {lean}`L`, of order {lean}`r` larger
+than the different exponent of $`L / K`. Then the number of roots of {lean}`g` in $`\mathcal{O}[L]`,
+counted with multiplicity, is the number of these balls that contain a root of {lean}`g`. -/
 theorem card_roots_map_eq_sum_ite_of_eisenstein {g : 𝒪[K][X]} (hg : g.IsEisensteinAt 𝓂[K])
     (hdeg : g.natDegree = Module.finrank K L) {r : ℕ} (hr : differentExponent K L < r)
     (C : Finset 𝒪[L])

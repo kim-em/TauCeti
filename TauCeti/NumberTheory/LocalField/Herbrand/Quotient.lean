@@ -7,46 +7,49 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 public import TauCeti.NumberTheory.LocalField.LowerIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Herbrand's theorem: the lower filtration of a quotient
 
-Let `M/K` be a finite normal extension of nonarchimedean local fields with group `G`, and let
-`L` be an intermediate field, normal over `K` and with `M/L` Galois, so that restriction
-`G → Gal(L/K)` identifies `Gal(L/K)` with the quotient `G / H` by `H = Gal(M/L)`. The lower
-numbering is not compatible with this quotient, but **Herbrand's theorem** says exactly how it
-fails: the image of `G_u` in `Gal(L/K)` is the lower ramification group at the index
-`φ_{M/L}(u)`,
+Let $`M/K` be a finite normal extension of nonarchimedean local fields with group $`G`, and let $`L`
+be an intermediate field, normal over $`K` and with $`M/L` Galois, so that restriction
+$`G \to \operatorname{Gal}(L/K)` identifies $`\operatorname{Gal}(L/K)` with the quotient $`G / H` by
+$`H = \operatorname{Gal}(M/L)`. The lower numbering is not compatible with this quotient, but
+*Herbrand's theorem* says exactly how it fails: the image of $`G_u` in $`\operatorname{Gal}(L/K)` is
+the lower ramification group at the index $`\varphi_{M/L}(u)`,
 
-`(G/H)_{φ_{M/L}(u)} = G_u H / H`  for every `u ≥ -1`.
+$`(G/H)_{\varphi_{M/L}(u)} = G_u H / H`  for every $`u \ge -1`.
 
-This is the statement through which the Herbrand function passes to quotients: the
-transitivity `φ_{M/K} = φ_{L/K} ∘ φ_{M/L}` and the upper-numbering compatibility
-`(G/H)^v = G^v H / H` both rest on it. The file also records Serre's lemma comparing the lower
-indices of a lift `σ` of largest lower index in its coset and of its restriction `σ|_L`, which is
-the finite-index content of the theorem.
+This is the statement through which the Herbrand function passes to quotients: the transitivity
+$`\varphi_{M/K} = \varphi_{L/K} \circ \varphi_{M/L}` and the upper-numbering compatibility
+$`(G/H)^v = G^v H / H` both rest on it. The file also records Serre's lemma comparing the lower
+indices of a lift $`\sigma` of largest lower index in its coset and of its restriction $`\sigma|_L`,
+which is the finite-index content of the theorem.
 
 ## Main results
 
-All declarations live in `TauCeti.LocalFieldsRamification`.
+All declarations live in the namespace TauCeti.LocalFieldsRamification.
 
-* `ramificationIndex_mul_lowerIndex_restrictNormal_eq_sum_card`:
-  `e(M/L) · i_{G/H}(σ|_L) = ∑_{k < i_G(σ)} #H_k` for such `σ`.
-* `coe_herbrand_lowerIndex_sub_one`: Serre's lemma
-  `φ_{M/L}(i_G(σ) - 1) = i_{G/H}(σ|_L) - 1` for such `σ`.
-* `map_restrictNormalHom_lowerRamificationGroupReal`:
-  **Herbrand's theorem**, `(G/H)_{φ_{M/L}(u)} = G_u H / H`.
-* `lowerRamificationGroupReal_eq_map_inverseHerbrand`: the same
-  statement read at `v = φ_{M/L}(u)`, that is `(G/H)_v = G_{ψ_{M/L}(v)} H / H`.
-* `natCard_lowerRamificationGroupReal_herbrand_mul`: Herbrand's
-  theorem in counting form, `#(G/H)_{φ_{M/L}(u)} · #H_u = #G_u`.
-* `lowerRamificationGroupReal_eq_of_forall_eq_of_herbrand_lt_of_le_herbrand`:
-  the filtration of `L/K` is constant on `(φ_{M/L}(a), φ_{M/L}(b)]` when that of `M/K` is
-  constant on `(a, b]`.
+* {forward (full := TauCeti.LocalFieldsRamification.ramificationIndex_mul_lowerIndex_restrictNormal_eq_sum_card)}`ramificationIndex_mul_lowerIndex_restrictNormal_eq_sum_card`:
+  $`e(M/L) \cdot i_{G/H}(\sigma|_L) = \sum_{k < i_G(\sigma)} \#H_k` for such $`\sigma`.
+* {forward (full := TauCeti.LocalFieldsRamification.coe_herbrand_lowerIndex_sub_one)}`coe_herbrand_lowerIndex_sub_one`:
+  Serre's lemma $`\varphi_{M/L}(i_G(\sigma) - 1) = i_{G/H}(\sigma|_L) - 1` for such $`\sigma`.
+* {forward (full := TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal)}`map_restrictNormalHom_lowerRamificationGroupReal`:
+  *Herbrand's theorem*, $`(G/H)_{\varphi_{M/L}(u)} = G_u H / H`.
+* {forward (full := TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_map_inverseHerbrand)}`lowerRamificationGroupReal_eq_map_inverseHerbrand`:
+  the same statement read at $`v = \varphi_{M/L}(u)`, that is $`(G/H)_v = G_{\psi_{M/L}(v)} H / H`.
+* {forward (full := TauCeti.LocalFieldsRamification.natCard_lowerRamificationGroupReal_herbrand_mul)}`natCard_lowerRamificationGroupReal_herbrand_mul`:
+  Herbrand's theorem in counting form, $`\#(G/H)_{\varphi_{M/L}(u)} \cdot \#H_u = \#G_u`.
+* {forward (full := TauCeti.LocalFieldsRamification.lowerRamificationGroupReal_eq_of_forall_eq_of_herbrand_lt_of_le_herbrand)}`lowerRamificationGroupReal_eq_of_forall_eq_of_herbrand_lt_of_le_herbrand`:
+  the filtration of $`L/K` is constant on $`(\varphi_{M/L}(a), \varphi_{M/L}(b)]` when that of
+  $`M/K` is constant on $`(a, b]`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, Lemmas 4 and 5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, Lemmas 4 and 5.
 -/
 
 public section
@@ -69,9 +72,9 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 section
 attribute [local instance] finite_of_valuativeExtension
 
-/-- **Serre's lemma on the lower index of a quotient**, in counting form. If `σ` has the
-largest lower index in its coset `σ H`, and `i_G(σ) = j` is finite, then
-`e(M/L) · i_{G/H}(σ|_L) = ∑_{k < j} #H_k`. -/
+/-- *Serre's lemma on the lower index of a quotient*, in counting form. If {lean}`σ` has the
+largest lower index in its coset $`\sigma H`, and $`i_G(\sigma) = j` is finite, then
+$`e(M/L) \cdot i_{G/H}(\sigma|_L) = \sum_{k < j} \#H_k`. -/
 theorem ramificationIndex_mul_lowerIndex_restrictNormal_eq_sum_card (σ : M ≃ₐ[K] M) {j : ℕ}
     (hj : lowerIndex 𝒪[M] σ = j)
     (hσ : ∀ τ : M ≃ₐ[L] M, lowerIndex 𝒪[M] (σ * τ.restrictScalars K) ≤ lowerIndex 𝒪[M] σ) :
@@ -95,17 +98,18 @@ private theorem forall_mem_ker_restrictNormalHom {σ : M ≃ₐ[K] M}
   exact hσ τ
 
 omit [ValuativeExtension L M] [Module.Finite L M] [IsGalois L M] in
-/-- If `σ` has the largest lower index in its coset `σ H` and `i_G(σ)` is finite, then so is
-`i_{G/H}(σ|_L)`: a restriction of largest lower index among its lifts is trivial only when the
-lift is. -/
+/-- If {lean}`σ` has the largest lower index in its coset $`\sigma H` and $`i_G(\sigma)` is finite,
+then so is $`i_{G/H}(\sigma|_L)`: a restriction of largest lower index among its lifts is trivial
+only when the lift is. -/
 theorem lowerIndex_restrictNormal_ne_top (σ : M ≃ₐ[K] M) (hj : lowerIndex 𝒪[M] σ ≠ ⊤)
     (hσ : ∀ τ : M ≃ₐ[L] M, lowerIndex 𝒪[M] (σ * τ.restrictScalars K) ≤ lowerIndex 𝒪[M] σ) :
     lowerIndex 𝒪[L] (σ.restrictNormal L) ≠ ⊤ :=
   TauCeti.IsLocalRing.lowerIndex_ne_top_of_forall_mem_ker_le hj
     (forall_mem_ker_restrictNormalHom hσ)
 
-/-- **Serre's lemma on the lower index of a quotient.** If `σ` has the largest lower index in its
-coset `σ H`, and `i_G(σ) = j` is finite, then `φ_{M/L}(j - 1) = i_{G/H}(σ|_L) - 1`. -/
+/-- *Serre's lemma on the lower index of a quotient.* If {lean}`σ` has the largest lower index in
+its coset $`\sigma H`, and $`i_G(\sigma) = j` is finite, then
+$`\varphi_{M/L}(j - 1) = i_{G/H}(\sigma|_L) - 1`. -/
 theorem coe_herbrand_lowerIndex_sub_one (σ : M ≃ₐ[K] M) {j : ℕ}
     (hj : lowerIndex 𝒪[M] σ = j)
     (hσ : ∀ τ : M ≃ₐ[L] M, lowerIndex 𝒪[M] (σ * τ.restrictScalars K) ≤ lowerIndex 𝒪[M] σ) :
@@ -129,8 +133,9 @@ private theorem herbrandFun_lowerIndex_sub_one_restrictNormalHom (σ : M ≃ₐ[
   exact coe_herbrand_lowerIndex_sub_one σ hj fun τ ↦
     hσ _ ((AlgEquiv.range_restrictScalarsHom_eq_ker_restrictNormalHom K L M).le ⟨τ, rfl⟩)
 
-/-- For `σ` of largest lower index in its coset `σ H`, the restriction `σ|_L` lies in the lower
-ramification group of `L/K` at `φ_{M/L}(u)` exactly when `σ` lies in that of `M/K` at `u`. -/
+/-- For {lean}`σ` of largest lower index in its coset $`\sigma H`, the restriction $`\sigma|_L` lies
+in the lower ramification group of $`L/K` at $`\varphi_{M/L}(u)` exactly when {lean}`σ` lies in that
+of $`M/K` at {lean}`u`. -/
 theorem restrictNormal_mem_lowerRamificationGroupReal_herbrand_iff (σ : M ≃ₐ[K] M)
     (hσ : ∀ τ : M ≃ₐ[L] M, lowerIndex 𝒪[M] (σ * τ.restrictScalars K) ≤ lowerIndex 𝒪[M] σ)
     (u : RamificationIndexDomain) :
@@ -145,10 +150,10 @@ theorem restrictNormal_mem_lowerRamificationGroupReal_herbrand_iff (σ : M ≃�
     (fun hj ↦ TauCeti.IsLocalRing.lowerIndex_ne_top_of_forall_mem_ker_le hj hσ')
     (fun hj ↦ herbrandFun_lowerIndex_sub_one_restrictNormalHom σ hj hσ') u
 
-/-- **Herbrand's theorem.** For `M/K` finite normal, `L/K` a normal subextension and
-`H = Gal(M/L)`, the image of the lower ramification group `G_u` of `M/K` under restriction to
-`L` is the lower ramification group of `L/K` at `φ_{M/L}(u)`:
-`(G/H)_{φ_{M/L}(u)} = G_u H / H`. -/
+/-- *Herbrand's theorem.* For $`M/K` finite normal, $`L/K` a normal subextension and
+$`H = \operatorname{Gal}(M/L)`, the image of the lower ramification group $`G_u` of $`M/K` under
+restriction to {lean}`L` is the lower ramification group of $`L/K` at $`\varphi_{M/L}(u)`:
+$`(G/H)_{\varphi_{M/L}(u)} = G_u H / H`. -/
 @[simp]
 theorem map_restrictNormalHom_lowerRamificationGroupReal [Normal K M]
     (u : RamificationIndexDomain) :
@@ -162,7 +167,7 @@ theorem map_restrictNormalHom_lowerRamificationGroupReal [Normal K M]
     (fun _ hσ hj ↦ TauCeti.IsLocalRing.lowerIndex_ne_top_of_forall_mem_ker_le hj hσ)
     (fun σ hσ _ hj ↦ herbrandFun_lowerIndex_sub_one_restrictNormalHom σ hj hσ) u
 
-/-- Herbrand's theorem read at `v = φ_{M/L}(u)`: `(G/H)_v = G_{ψ_{M/L}(v)} H / H`. -/
+/-- Herbrand's theorem read at $`v = \varphi_{M/L}(u)`: $`(G/H)_v = G_{\psi_{M/L}(v)} H / H`. -/
 theorem lowerRamificationGroupReal_eq_map_inverseHerbrand [Normal K M]
     (v : RamificationIndexDomain) :
     lowerRamificationGroupReal K L v =
@@ -181,10 +186,11 @@ variable (K L M : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Algebra K M] [ValuativeExtension K M]
   [IsScalarTower K L M]
 
-/-- **Herbrand's theorem in counting form.** For `G = Gal(M/K)`, `H = Gal(M/L)` and
-`G/H = Gal(L/K)`, the orders satisfy `#(G/H)_{φ_{M/L}(u)} · #H_u = #G_u`: the lower ramification
-group of the quotient at `φ_{M/L}(u)` is the image of `G_u` under restriction to `L`, and the
-kernel of restriction on `G_u` is `H ∩ G_u = H_u`. -/
+/-- *Herbrand's theorem in counting form.* For $`G = \operatorname{Gal}(M/K)`,
+$`H = \operatorname{Gal}(M/L)` and $`G/H = \operatorname{Gal}(L/K)`, the orders satisfy
+$`\#(G/H)_{\varphi_{M/L}(u)} \cdot \#H_u = \#G_u`: the lower ramification group of the quotient at
+$`\varphi_{M/L}(u)` is the image of $`G_u` under restriction to {lean}`L`, and the kernel of
+restriction on $`G_u` is $`H \cap G_u = H_u`. -/
 theorem natCard_lowerRamificationGroupReal_herbrand_mul [Normal K L] [IsGalois L M] [Normal K M]
     (u : RamificationIndexDomain) :
     haveI : Module.Finite K M := Module.Finite.trans L M
@@ -201,8 +207,8 @@ theorem natCard_lowerRamificationGroupReal_herbrand_mul [Normal K L] [IsGalois L
     ← Subgroup.subgroupOf_map_subtype, Subgroup.card_subtype, ← MonoidHom.ker_domRestrict,
     mul_comm, Subgroup.card_ker_mul_card_range]
 
-/-- Through Herbrand's theorem, the lower filtration of `L/K` is constant on the interval
-`(φ_{M/L}(a), φ_{M/L}(b)]` as soon as that of `M/K` is constant on `(a, b]`. -/
+/-- Through Herbrand's theorem, the lower filtration of $`L/K` is constant on the interval
+$`(\varphi_{M/L}(a), \varphi_{M/L}(b)]` as soon as that of $`M/K` is constant on $`(a, b]`. -/
 theorem lowerRamificationGroupReal_eq_of_forall_eq_of_herbrand_lt_of_le_herbrand [Normal K L]
     [IsGalois L M] [Normal K M] {a b : RamificationIndexDomain} {t : ℝ}
     (ht₁ : (herbrand L M a : ℝ) < t) (ht₂ : t ≤ herbrand L M b) :

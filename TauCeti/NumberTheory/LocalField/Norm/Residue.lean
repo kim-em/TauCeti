@@ -7,22 +7,25 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Norm.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Finite residue tests for quadratic norms
 
-Let `(1, ω)` be an integral basis of a quadratic extension `L/K` of nonarchimedean local
-fields. If all principal units of positive depth `n` are norms, a unit is a field norm
-exactly when its residue modulo `𝓂[K]^n` is represented by the integral norm polynomial
-`X² + Tr(ω) X Y + N(ω) Y²`. Both coordinates range over the finite ring `𝒪[K] / 𝓂[K]^n`.
+Let $`(1, \omega)` be an integral basis of a quadratic extension $`L/K` of nonarchimedean local
+fields. If all principal units of positive depth $`n` are norms, a unit is a field norm exactly when
+its residue modulo $`\mathcal{m}[K]^n` is represented by the integral norm polynomial
+$`X^2 + \operatorname{Tr}(\omega) X Y + N(\omega) Y^2`. Both coordinates range over the finite ring
+$`\mathcal{O}[K] / \mathcal{m}[K]^n`.
 
 An approximate norm at this precision is an actual norm: its ratio with the desired unit
-is a principal unit of depth `n`. The lifting result works for every finite extension;
+is a principal unit of depth $`n`. The lifting result works for every finite extension;
 the binary criterion makes integral-basis descriptions usable for finite norm tables,
 without assuming integral coordinates in a square-root suborder.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -36,8 +39,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace TauCeti
 
-/-- An integral norm congruent to a unit modulo `𝓂[K]^n` lifts to an exact field norm
-if every principal unit of depth `n > 0` is a norm. Unlike trace-based Hensel lifting,
+/-- An integral norm congruent to a unit modulo $`\mathcal{m}[K]^n` lifts to an exact field norm
+if every principal unit of depth $`n > 0` is a norm. Unlike trace-based Hensel lifting,
 this applies to ramified extensions as well. -/
 theorem exists_norm_eq_of_norm_sub_mem_of_unitFiltration_le {n : ℕ} (hn : 0 < n)
     (hU : unitFiltration K n ≤ normGroup K L) (b : 𝒪[K]ˣ) {w : 𝒪[L]}
@@ -77,9 +80,9 @@ end TauCeti
 
 namespace Module.Basis
 
-/-- An integral unit is a field norm if and only if its residue modulo `𝓂[K]^n` is a value
-of the integral binary norm polynomial, provided every principal unit of depth `n > 0`
-is a norm. The coordinates in this test belong to the finite quotient ring. -/
+/-- An integral unit is a field norm if and only if its residue modulo $`\mathcal{m}[K]^n` is a
+value of the integral binary norm polynomial, provided every principal unit of depth $`n > 0` is a
+norm. The coordinates in this test belong to the finite quotient ring. -/
 theorem exists_norm_eq_iff_exists_quotient_normForm
     (B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L]) (hB : B 0 = 1) {n : ℕ} (hn : 0 < n)
     (hU : unitFiltration K n ≤ normGroup K L) (b : 𝒪[K]ˣ) :

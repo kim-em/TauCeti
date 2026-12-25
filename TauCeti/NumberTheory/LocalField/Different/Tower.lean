@@ -9,19 +9,21 @@ public import TauCeti.NumberTheory.LocalField.Different.Basic
 public import TauCeti.RingTheory.DedekindDomain.Different.Tower
 import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
 
+set_option doc.verso true
+
 /-!
 # Different exponents in towers of local fields
 
-For a finite separable tower `M/L/K`, the different exponent of `M/K` is the
-sum of the different exponent of `M/L` and the different exponent of `L/K`
-multiplied by the ramification index of `M/L`. This is the local form of
+For a finite separable tower $`M/L/K`, the different exponent of $`M/K` is the
+sum of the different exponent of $`M/L` and the different exponent of $`L/K`
+multiplied by the ramification index of $`M/L`. This is the local form of
 transitivity of different ideals. The formula computes the exponent of a
 composite extension from its exponents over an intermediate local field.
-When `L/K` is unramified its different exponent vanishes, so `d(M/K) = d(M/L)`.
+When $`L/K` is unramified its different exponent vanishes, so $`d(M/K) = d(M/L)`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §4.
+* J.-P. Serre, _Local Fields_, Chapter III, §4.
 -/
 
 public section
@@ -42,7 +44,7 @@ variable (K L M : Type*)
   [Algebra.IsSeparable K M]
 
 /-- In a tower of finite separable extensions of nonarchimedean local fields,
-`d(M/K) = d(M/L) + e(M/L) d(L/K)`. -/
+$`d(M/K) = d(M/L) + e(M/L)\, d(L/K)`. -/
 theorem differentExponent_tower :
     letI : ValuativeExtension K M := ValuativeExtension.trans K L M
     differentExponent K M = differentExponent L M +
@@ -69,8 +71,8 @@ theorem differentExponent_tower :
     (IsDiscreteValuationRing.maximalIdeal 𝒪[L])
     (IsDiscreteValuationRing.maximalIdeal 𝒪[M])
 
-/-- In a tower `M/L/K` of finite separable extensions of nonarchimedean local fields with `L/K`
-unramified, `d(M/K) = d(M/L)`. -/
+/-- In a tower $`M/L/K` of finite separable extensions of nonarchimedean local fields with $`L/K`
+unramified, $`d(M/K) = d(M/L)`. -/
 theorem IsUnramified.differentExponent_tower_eq [IsUnramified K L] :
     letI : ValuativeExtension K M := ValuativeExtension.trans K L M
     differentExponent K M = differentExponent L M := by

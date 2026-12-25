@@ -11,14 +11,16 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Data.Set.Card
 import TauCeti.NumberTheory.LSeries.PrimesInAP
 
+set_option doc.verso true
+
 /-!
 # Selecting a prime with zero-free quadratic twists
 
 For primes in a reduced residue class, a power saving in the count of those whose
 quadratic twists have a zero in a prescribed box suffices to choose a prime for which
 all the twists are zero-free there. This is the prime-selection step in
-`New.exists_entireL_quadTwist_ne_zero` of `grh-lean`,
-`grh/src/Lib/Analytic/QuadraticTwist.lean` (revision `72fead1`).
+the source's lemma New.exists\_entireL\_quadTwist\_ne\_zero of grh-lean,
+grh/src/Lib/Analytic/QuadraticTwist.lean (revision 72fead1).
 -/
 
 public section
@@ -27,9 +29,10 @@ open Filter Asymptotics
 
 namespace TauCeti
 
-/-- The primes in the residue class `a` for which some character modulo `q`, twisted by the
-Legendre character of that prime, has a zero with real part at least `β` and imaginary part of
-absolute value at most `H`. The product uses the least common multiple of the two levels. -/
+/-- The primes in the residue class {lean}`a` for which some character modulo {lean}`q`, twisted by
+the Legendre character of that prime, has a zero with real part at least {lean}`β` and imaginary
+part of absolute value at most {lean}`H`. The product uses the least common multiple of the two
+levels. -/
 def quadraticTwistBadPrimes {q : ℕ} [NeZero q] (a : ZMod q) (β H : ℝ) : Set ℕ :=
   {d | (d : ZMod q) = a ∧ ∃ hd : d.Prime,
     letI : NeZero d := ⟨hd.ne_zero⟩

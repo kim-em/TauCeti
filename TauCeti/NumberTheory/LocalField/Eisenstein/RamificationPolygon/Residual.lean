@@ -10,36 +10,42 @@ import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.Analysis.Convex.Sequence.Rationality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual polynomials of segments of the ramification polygon
 
-To a segment `[k, k + l]` of
-`(ramificationPolynomial φ α).newtonPolygon (valuation L).normalizedRealAddVal` of reduced slope
-`-h / m` (`0 < m`, `h.Coprime m`), Ore attaches the *residual polynomial*
-`A(X) = ∑_{j = 0}^{l / m} \overline{ρ_{j m + k} α^{j h - v_L(ρ_k)}} X ^ j ∈ 𝓀[L][X]`.
+To a segment $`[k, k + l]` of the ramification polygon (the {name}`Polynomial.newtonPolygon` of
+{name}`TauCeti.ramificationPolynomial` with respect to the {name}`Valuation.normalizedRealAddVal`
+of {name}`ValuativeRel.valuation` on $`L`) of reduced slope $`-h / m`
+($`0 < m`, {forward_lean}`Nat.Coprime h m`), Ore attaches the _residual polynomial_
+$`A(X) = \sum_{j = 0}^{l / m} \overline{\rho_{j m + k} \alpha^{j h - v_L(\rho_k)}} X^j \in \mathcal{k}[L][X]`.
 
 ## Main definitions
 
-* `TauCeti.residualPolynomial`: Ore's residual polynomial in `𝓀[L][X]`.
+* {forward}`TauCeti.residualPolynomial`: Ore's residual polynomial in $`\mathcal{k}[L][X]`.
 
 ## Main results
 
-* `TauCeti.dvd_of_isFiniteFace_newtonPolygon_ramificationPolynomial`,
-  `TauCeti.mem_integer_mul_zpow_of_isFiniteFace`, `TauCeti.coeff_residualPolynomial_ne_zero_iff`,
-  `TauCeti.natDegree_residualPolynomial` and
-  `TauCeti.coeff_zero_residualPolynomial_eq_leadingCoeff`: divisibility `m ∣ l`, integrality,
-  contact characterization, degree `l / m`, and segment matching.
-* `TauCeti.exists_eq_pow_of_coeff_residualPolynomial_ne_zero`,
-  `TauCeti.aeval_add_X_pow_mul_comp_residualPolynomial`, `TauCeti.coeff_tame_residualPolynomial`
-  and `TauCeti.coeff_X_pow_mul_tame_residualPolynomial`: wild additivity and tame reduction.
+* {forward}`TauCeti.dvd_of_isFiniteFace_newtonPolygon_ramificationPolynomial`,
+  {forward}`TauCeti.mem_integer_mul_zpow_of_isFiniteFace`,
+  {forward}`TauCeti.coeff_residualPolynomial_ne_zero_iff`,
+  {forward}`TauCeti.natDegree_residualPolynomial` and
+  {forward}`TauCeti.coeff_zero_residualPolynomial_eq_leadingCoeff`: divisibility $`m \mid l`,
+  integrality, contact characterization, degree $`l / m`, and segment matching.
+* {forward}`TauCeti.exists_eq_pow_of_coeff_residualPolynomial_ne_zero`,
+  {forward}`TauCeti.aeval_add_X_pow_mul_comp_residualPolynomial`,
+  {forward}`TauCeti.coeff_tame_residualPolynomial` and
+  {forward}`TauCeti.coeff_X_pow_mul_tame_residualPolynomial`: wild additivity and tame reduction.
 
 ## References
 
-* O. Ore, *Bemerkungen zur Theorie der Differente*, Math. Z. 25 (1926), 1–8.
+* O. Ore, _Bemerkungen zur Theorie der Differente_, Math. Z. 25 (1926), 1–8.
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, Int. J. Number Theory 8 (2012), 1401–1424, §3.
-* S. Pauli and C. Sinclair, *Enumerating extensions of `(π)`-adic fields with given invariants*,
+* S. Pauli and C. Sinclair, _Enumerating extensions of $`(\pi)`-adic fields with given invariants_,
   Int. J. Number Theory 13 (2017), 2007–2038, §4.
 -/
 
@@ -57,8 +63,9 @@ variable {K L : Type*} [Field K] [Field L] [ValuativeRel L]
   [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
 
 open Classical in
-/-- Ore's residual polynomial of the segment of the ramification polygon with left abscissa `k`,
-width `l`, and slope `-h / m` in lowest terms, with respect to `(φ, α)`. -/
+/-- Ore's residual polynomial of the segment of the ramification polygon with left abscissa
+{lean}`k`, width {lean}`l`, and slope $`-h / m` in lowest terms, with respect to
+$`(\varphi, \alpha)`. -/
 def residualPolynomial (φ : K[X]) (α : L) (k l h m : ℕ) : 𝓀[L][X] :=
   ∑ j ∈ Finset.range (l / m + 1),
     C (let x : L := (ramificationPolynomial φ α).coeff (j * m + k) *
@@ -67,7 +74,7 @@ def residualPolynomial (φ : K[X]) (α : L) (k l h m : ℕ) : 𝓀[L][X] :=
         if hx : x ∈ 𝒪[L] then residue 𝒪[L] ⟨x, hx⟩ else 0) * X ^ j
 
 open Classical in
-/-- Definitional unfolding of `residualPolynomial`. -/
+/-- Definitional unfolding of {name}`residualPolynomial`. -/
 theorem residualPolynomial_def (φ : K[X]) (α : L) (k l h m : ℕ) :
     residualPolynomial φ α k l h m =
       ∑ j ∈ Finset.range (l / m + 1),
@@ -77,7 +84,7 @@ theorem residualPolynomial_def (φ : K[X]) (α : L) (k l h m : ℕ) :
             if hx : x ∈ 𝒪[L] then residue 𝒪[L] ⟨x, hx⟩ else 0) * X ^ j := (rfl)
 
 open Classical in
-/-- Explicit `j`-th coefficient of `residualPolynomial φ α k l h m`. -/
+/-- Explicit {lean}`j`-th coefficient of {lean}`residualPolynomial φ α k l h m`. -/
 theorem coeff_residualPolynomial (φ : K[X]) (α : L) (k l h m j : ℕ) :
     (residualPolynomial φ α k l h m).coeff j =
       if j ≤ l / m then
@@ -89,13 +96,13 @@ theorem coeff_residualPolynomial (φ : K[X]) (α : L) (k l h m j : ℕ) :
   rw [residualPolynomial_def, finsetSum_coeff]
   simp only [coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range, Nat.lt_succ_iff]
 
-/-- Above `l / m`, the coefficients of `residualPolynomial φ α k l h m` vanish. -/
+/-- Above $`l / m`, the coefficients of {lean}`residualPolynomial φ α k l h m` vanish. -/
 theorem coeff_residualPolynomial_eq_zero_of_lt (φ : K[X]) (α : L) (k l h m : ℕ) {j : ℕ}
     (hj : l / m < j) : (residualPolynomial φ α k l h m).coeff j = 0 := by
   simp [coeff_residualPolynomial, not_le.mpr hj]
 
-/-- When `j ≤ l / m` and the rescaled `j`-th coefficient lies in `𝒪[L]`, its residue in `𝓀[L]` is
-`(residualPolynomial φ α k l h m).coeff j`. -/
+/-- When $`j \le l / m` and the rescaled {lean}`j`-th coefficient lies in $`\mathcal{O}[L]`, its
+residue in $`\mathcal{k}[L]` is {lean}`(residualPolynomial φ α k l h m).coeff j`. -/
 theorem coeff_residualPolynomial_of_mem_integer {φ : K[X]} {α : L} {k l h m j : ℕ}
     (hj : j ≤ l / m)
     (hx : (ramificationPolynomial φ α).coeff (j * m + k) *
@@ -107,12 +114,13 @@ theorem coeff_residualPolynomial_of_mem_integer {φ : K[X]} {α : L} {k l h m j 
           ((ramificationPolynomial φ α).coeff k))), hx⟩ := by
   simp [coeff_residualPolynomial, hj, hx]
 
-/-- The degree of `residualPolynomial φ α k l h m` is at most `l / m`. -/
+/-- The degree of {lean}`residualPolynomial φ α k l h m` is at most $`l / m`. -/
 theorem natDegree_residualPolynomial_le (φ : K[X]) (α : L) (k l h m : ℕ) :
     (residualPolynomial φ α k l h m).natDegree ≤ l / m :=
   natDegree_le_iff_coeff_eq_zero.mpr fun _ ↦ coeff_residualPolynomial_eq_zero_of_lt φ α k l h m
 
-/-- On any finite face `[k, k + l]` of reduced slope `-h / m` (`0 < m`, `h.Coprime m`), `m ∣ l`. -/
+/-- On any finite face $`[k, k + l]` of reduced slope $`-h / m` ($`0 < m`, {lean}`h.Coprime m`),
+$`m \mid l`. -/
 theorem dvd_of_isFiniteFace_newtonPolygon_ramificationPolynomial {φ : K[X]} {α : L}
     {k l h m : ℕ} (hm : 0 < m) (hcop : h.Coprime m)
     (hface : IsFiniteFace
@@ -172,8 +180,8 @@ private theorem normalizedRealAddVal_valuation_mul_zpow_of_isFiniteFace {φ : K[
     push_cast at hbound ⊢
     exact ⟨by linarith, ⟨fun _ ↦ by linarith, fun _ ↦ by linarith⟩⟩
 
-/-- On any finite face `[k, k + l]` of slope `-h / m` (`0 < m`) with a uniformizer `α`, every
-rescaled term `ρ_{j m + k} α^{j h - v_L(ρ_k)}` lies in `𝒪[L]`. -/
+/-- On any finite face $`[k, k + l]` of slope $`-h / m` ($`0 < m`) with a uniformizer {lean}`α`,
+every rescaled term $`\rho_{j m + k} \alpha^{j h - v_L(\rho_k)}` lies in $`\mathcal{O}[L]`. -/
 theorem mem_integer_mul_zpow_of_isFiniteFace {φ : K[X]} {α : L} {k l h m : ℕ}
     (hm : 0 < m) (hα : (valuation L).normalizedRealAddVal α = 1)
     (hface : IsFiniteFace
@@ -185,9 +193,9 @@ theorem mem_integer_mul_zpow_of_isFiniteFace {φ : K[X]} {α : L} {k l h m : ℕ
   mem_integer_iff_normalizedRealAddVal_valuation_nonneg.mpr
     (normalizedRealAddVal_valuation_mul_zpow_of_isFiniteFace hm hα hface j).1
 
-/-- On a finite face `[k, k + l]` of slope `-h / m` (`0 < m`) with a uniformizer `α`,
-`(residualPolynomial φ α k l h m).coeff j ≠ 0` iff `j ≤ l / m` and `(j * m + k, v_L(ρ_{j m + k}))`
-lies on the face's supporting line. -/
+/-- On a finite face $`[k, k + l]` of slope $`-h / m` ($`0 < m`) with a uniformizer {lean}`α`,
+{lean}`(residualPolynomial φ α k l h m).coeff j ≠ 0` iff $`j \le l / m` and
+$`(j \cdot m + k, v_L(\rho_{j m + k}))` lies on the face's supporting line. -/
 theorem coeff_residualPolynomial_ne_zero_iff {φ : K[X]} {α : L} {k l h m j : ℕ}
     (hm : 0 < m) (hα : (valuation L).normalizedRealAddVal α = 1)
     (hface : IsFiniteFace
@@ -208,8 +216,8 @@ theorem coeff_residualPolynomial_ne_zero_iff {φ : K[X]} {α : L} {k l h m j : �
     exact ⟨fun h ↦ ⟨hj, hiff.mp (le_antisymm h h0)⟩, fun h ↦ (hiff.mpr h.2).le⟩
   · simp [coeff_residualPolynomial_eq_zero_of_lt _ _ _ _ _ _ hj, not_le.mpr hj]
 
-/-- For a uniformizer `α` of `L`, `(residualPolynomial φ α k l h m).coeff 0 ≠ 0` iff
-`(ramificationPolynomial φ α).coeff k ≠ 0`. -/
+/-- For a uniformizer {lean}`α` of {lean}`L`, {lean}`(residualPolynomial φ α k l h m).coeff 0 ≠ 0`
+iff {lean}`(ramificationPolynomial φ α).coeff k ≠ 0`. -/
 theorem coeff_zero_residualPolynomial_ne_zero_iff {φ : K[X]} {α : L} {k l h m : ℕ}
     (hα : (valuation L).normalizedRealAddVal α = 1) :
     (residualPolynomial φ α k l h m).coeff 0 ≠ 0 ↔
@@ -233,8 +241,8 @@ theorem coeff_zero_residualPolynomial_ne_zero_iff {φ : K[X]} {α : L} {k l h m 
       Subtype.coe_mk, hval]
     exact lt_irrefl 0
 
-/-- On any finite face starting at `k`, `(residualPolynomial φ α k l h m).coeff 0 ≠ 0` whenever `α`
-is a uniformizer of `L`. -/
+/-- On any finite face starting at {lean}`k`, {lean}`(residualPolynomial φ α k l h m).coeff 0 ≠ 0`
+whenever {lean}`α` is a uniformizer of {lean}`L`. -/
 theorem coeff_zero_residualPolynomial_ne_zero {φ : K[X]} {α : L} {k l h m : ℕ}
     (hα : (valuation L).normalizedRealAddVal α = 1) {σ : ℝ}
     (hface : IsFiniteFace
@@ -264,8 +272,9 @@ private theorem log_coeff_right_of_isFiniteFace {φ : K[X]} {α : L} {k l h m : 
   have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hm.ne'
   exact Int.cast_injective (α := ℝ) (by push_cast at hw ⊢; field_simp [hm0] at hw; linarith)
 
-/-- On a finite face `[k, k + l]` of reduced slope `-h / m`, the `(l / m)`-th coefficient of
-`residualPolynomial φ α k l h m` is nonzero whenever `α` is a uniformizer of `L`. -/
+/-- On a finite face $`[k, k + l]` of reduced slope $`-h / m`, the $`(l / m)`-th coefficient of
+{lean}`residualPolynomial φ α k l h m` is nonzero whenever {lean}`α` is a uniformizer of {lean}`L`.
+-/
 theorem coeff_div_residualPolynomial_ne_zero {φ : K[X]} {α : L} {k l h m : ℕ}
     (hm : 0 < m) (hcop : h.Coprime m) (hα : (valuation L).normalizedRealAddVal α = 1)
     (hface : IsFiniteFace
@@ -283,8 +292,8 @@ theorem coeff_div_residualPolynomial_ne_zero {φ : K[X]} {α : L} {k l h m : ℕ
     normalizedRealAddVal_valuation_of_ne_zero hc0, log_coeff_right_of_isFiniteFace hm hcop hface]
   exact ⟨le_rfl, rfl⟩
 
-/-- On a finite face `[k, k + l]` of reduced slope `-h / m` with a uniformizer `α`,
-`(residualPolynomial φ α k l h m).natDegree = l / m`. -/
+/-- On a finite face $`[k, k + l]` of reduced slope $`-h / m` with a uniformizer {lean}`α`,
+{lean}`(residualPolynomial φ α k l h m).natDegree = l / m`. -/
 theorem natDegree_residualPolynomial {φ : K[X]} {α : L} {k l h m : ℕ}
     (hm : 0 < m) (hcop : h.Coprime m) (hα : (valuation L).normalizedRealAddVal α = 1)
     (hface : IsFiniteFace
@@ -294,8 +303,8 @@ theorem natDegree_residualPolynomial {φ : K[X]} {α : L} {k l h m : ℕ}
   le_antisymm (natDegree_residualPolynomial_le φ α k l h m)
     (le_natDegree_of_ne_zero (coeff_div_residualPolynomial_ne_zero hm hcop hα hface))
 
-/-- On a finite face `[k, k + l]` of reduced slope `-h / m` with a uniformizer `α`,
-`(residualPolynomial φ α k l h m).leadingCoeff ≠ 0`. -/
+/-- On a finite face $`[k, k + l]` of reduced slope $`-h / m` with a uniformizer {lean}`α`,
+{lean}`(residualPolynomial φ α k l h m).leadingCoeff ≠ 0`. -/
 theorem leadingCoeff_residualPolynomial_ne_zero {φ : K[X]} {α : L} {k l h m : ℕ}
     (hm : 0 < m) (hcop : h.Coprime m) (hα : (valuation L).normalizedRealAddVal α = 1)
     (hface : IsFiniteFace
@@ -305,10 +314,10 @@ theorem leadingCoeff_residualPolynomial_ne_zero {φ : K[X]} {α : L} {k l h m : 
   rw [Polynomial.leadingCoeff, natDegree_residualPolynomial hm hcop hα hface]
   exact coeff_div_residualPolynomial_ne_zero hm hcop hα hface
 
-/-- **Matching of adjacent residual polynomials.** If `[k, k + l₁]` is a finite face of reduced
-slope `-h₁ / m₁` with a uniformizer `α`, then the constant coefficient of
-`residualPolynomial φ α (k + l₁) l₂ h₂ m₂` equals
-`(residualPolynomial φ α k l₁ h₁ m₁).leadingCoeff`. -/
+/-- *Matching of adjacent residual polynomials.* If $`[k, k + l_1]` is a finite face of reduced
+slope $`-h_1 / m_1` with a uniformizer {lean}`α`, then the constant coefficient of
+{lean}`residualPolynomial φ α (k + l₁) l₂ h₂ m₂` equals
+{lean}`(residualPolynomial φ α k l₁ h₁ m₁).leadingCoeff`. -/
 theorem coeff_zero_residualPolynomial_eq_leadingCoeff {φ : K[X]} {α : L} {k l₁ h₁ m₁ : ℕ}
     (hm₁ : 0 < m₁) (hcop₁ : h₁.Coprime m₁) (hα : (valuation L).normalizedRealAddVal α = 1)
     (hface₁ : IsFiniteFace
@@ -340,10 +349,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- **Additivity exponents on wild faces.** On a finite face `[k, k + l]` of slope `-h / m` with
-`0 < h` and `0 < m`, every nonzero coefficient of
-`residualPolynomial (φ.map (algebraMap 𝒪[K] K)) α k l h m` sits at an index `j` where `k + j * m`
-is a power of `ringChar 𝓀[K]`. -/
+/-- *Additivity exponents on wild faces.* On a finite face $`[k, k + l]` of slope $`-h / m` with
+$`0 < h` and $`0 < m`, every nonzero coefficient of
+{lean}`residualPolynomial (φ.map (algebraMap 𝒪[K] K)) α k l h m` sits at an index {lean}`j` where
+$`k + j \cdot m` is a power of {lean}`ringChar 𝓀[K]`. -/
 theorem exists_eq_pow_of_coeff_residualPolynomial_ne_zero {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -372,10 +381,10 @@ theorem exists_eq_pow_of_coeff_residualPolynomial_ne_zero {φ : 𝒪[K][X]}
     (div_neg_of_neg_of_pos (neg_lt_zero.mpr (Nat.cast_pos.mpr hh)) (Nat.cast_pos.mpr hm)) hca hmem
   exact ⟨i, (add_comm k (j * m)).trans hi⟩
 
-/-- **Additivity of the expanded residual polynomial on wild faces.** On a finite face `[k, k + l]`
-of slope `-h / m` (`0 < h`, `0 < m`),
-`X ^ k * (residualPolynomial (φ.map (algebraMap 𝒪[K] K)) α k l h m).comp (X ^ m)` evaluates
-additively on every commutative `𝓀[L]`-algebra `B`. -/
+/-- *Additivity of the expanded residual polynomial on wild faces.* On a finite face $`[k, k + l]`
+of slope $`-h / m` ($`0 < h`, $`0 < m`),
+{lean}`X ^ k * (residualPolynomial (φ.map (algebraMap 𝒪[K] K)) α k l h m).comp (X ^ m)` evaluates
+additively on every commutative $`\mathcal{k}[L]`-algebra {lean}`B`. -/
 theorem aeval_add_X_pow_mul_comp_residualPolynomial {B : Type*} [CommSemiring B] [Algebra 𝓀[L] B]
     {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -411,9 +420,10 @@ theorem aeval_add_X_pow_mul_comp_residualPolynomial {B : Type*} [CommSemiring B]
         charP_of_injective_algebraMap (algebraMap 𝓀[L] B).injective (ringChar 𝓀[K])
       exact add_pow_char_pow x y (ringChar 𝓀[K]) i
 
-/-- **Tame residual polynomial coefficients.** On the tame segment `[p ^ w, φ.natDegree]`
-(`h = 0`, `m = 1`), the `j`-th coefficient of the residual polynomial for `j ≤ n - p ^ w` is the
-residue of `(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff (p ^ w + j)`. -/
+/-- *Tame residual polynomial coefficients.* On the tame segment $`[p^w, n]` (with $`n` =
+{lean}`φ.natDegree`) ($`h = 0`, $`m = 1`), the {lean}`j`-th coefficient of the residual polynomial
+for $`j \le n - p^w` is the residue of
+$`\operatorname{coeff}(\operatorname{ramificationPolynomial}(\varphi, \alpha), p^w + j)`. -/
 theorem coeff_tame_residualPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) {j : ℕ}
@@ -433,9 +443,9 @@ theorem coeff_tame_residualPolynomial {φ : 𝒪[K][X]}
     simpa [hlog0, add_comm] using coeff_ramificationPolynomial_mem_integer hφ hroot hgen (k + j))]
   exact congrArg (residue 𝒪[L]) (Subtype.ext (by simp [hlog0, add_comm]))
 
-/-- **Congruence of the tame residual polynomial with `ρ` modulo `𝓂[L]`.** Multiplying the tame
-residual polynomial by `X ^ (p ^ w)` recovers the coefficientwise reduction of
-`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` modulo `𝓂[L]`. -/
+/-- *Congruence of the tame residual polynomial with $`\rho` modulo $`\mathcal{m}[L]`.* Multiplying
+the tame residual polynomial by $`X^{p^w}` recovers the coefficientwise reduction of
+{lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` modulo $`\mathcal{m}[L]`. -/
 theorem coeff_X_pow_mul_tame_residualPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)

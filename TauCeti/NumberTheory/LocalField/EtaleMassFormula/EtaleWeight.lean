@@ -8,28 +8,31 @@ module
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.OrbitWeight
 public import TauCeti.FieldTheory.Normal.Embeddings
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant weights of étale algebras
 
-The discriminant weight of a `K`-algebra is the orbit weight of its embeddings into
-`SeparableClosure K`, with the Galois group acting by postcomposition. For a finite étale
-algebra, its orbits correspond to its field factors. Accordingly, the weight of a finite
+The discriminant weight of a $`K`-algebra is the orbit weight of its embeddings into
+{name}`SeparableClosure` of $`K`, with the Galois group acting by postcomposition. For a finite
+étale algebra, its orbits correspond to its field factors. Accordingly, the weight of a finite
 product of finite subextensions is the sum of their discriminant exponents.
 
-`TauCeti.etaleDiscriminantExponent` is defined for arbitrary algebras, using the same
-finite-support and infinite-extension conventions as `TauCeti.orbitDiscriminantExponent`.
+{forward}`TauCeti.etaleDiscriminantExponent` is defined for arbitrary algebras, using the same
+finite-support and infinite-extension conventions as {name}`TauCeti.orbitDiscriminantExponent`.
 It is invariant under algebra isomorphism. On a subextension of the separable closure it
-agrees with `IntermediateField.discriminantExponent`, including its infinite-extension junk
+agrees with {name}`IntermediateField.discriminantExponent`, including its infinite-extension junk
 value. The empty product has weight zero, as does the base field.
 
-The action itself is the existing `AlgEquiv.mulActionAlgHom`; no new action is installed.
+The action itself is the existing {name}`AlgEquiv.mulActionAlgHom`; no new action is installed.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
 -/
 
 public section

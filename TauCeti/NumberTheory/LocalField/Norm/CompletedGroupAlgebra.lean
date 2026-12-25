@@ -8,47 +8,53 @@ module
 public import Mathlib.NumberTheory.Padics.ProperSpace
 public import TauCeti.NumberTheory.LocalField.Norm.GaloisAction
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.ContRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-compatible principal units as modules over the completed group algebra
 
-Let `K 0 → K 1 → ⋯` be a tower of local fields of residue characteristic `p` over a local field
-`F`, and let a compact group `G` act on it through a compatible family of locally constant
-homomorphisms `ρ n : G →* (K n ≃ₐ[F] K n)`, for instance the restrictions of the Galois group of
-the union of the tower. The module `lim U¹(K n)` of norm-compatible principal-unit families is a
-compact `ℤ_[p]`-module (`TauCeti.isCompactModule_principalUnitNormLimit`), and `G` acts on it
-coordinatewise and jointly continuously (`TauCeti.PrincipalUnitNormLimit.galoisRep`). So the
-Galois action extends to the completed group algebra `ℤ_[p][[G]]`, the Iwasawa algebra of `G`
-(`TauCeti.PrincipalUnitNormLimit.completedGroupAlgebraModule`). This is the structure through
-which Iwasawa theory studies local units: in the Lubin–Tate tower of Burungale, Kobayashi and Ota
-it makes the norm-compatible principal units a module over `ℤ_p[[Gal(Φ_∞/Φ)]]`.
+Let $`K 0 \to K 1 \to \cdots` be a tower of local fields of residue characteristic $`p` over a local
+field $`F`, and let a compact group $`G` act on it through a compatible family of locally constant
+homomorphisms $`\rho(n)` from $`G` to the group of $`F`-algebra automorphisms of $`K n`, for
+instance the restrictions of the Galois group of the union of the tower. The module $`\lim U^1(K n)`
+of norm-compatible principal-unit families is a compact $`\mathbb{Z}_p`-module
+({forward}`TauCeti.isCompactModule_principalUnitNormLimit`), and $`G` acts on it coordinatewise and
+jointly continuously ({name}`TauCeti.PrincipalUnitNormLimit.galoisRep`). So the Galois action
+extends to the completed group algebra $`\mathbb{Z}_p[[G]]`, the Iwasawa algebra of $`G`
+({forward}`TauCeti.PrincipalUnitNormLimit.completedGroupAlgebraModule`). This is the structure
+through which Iwasawa theory studies local units: in the Lubin–Tate tower of Burungale, Kobayashi
+and Ota it makes the norm-compatible principal units a module over
+$`\mathbb{Z}_p[[\operatorname{Gal}(\Phi_{\infty}/\Phi)]]`.
 
-The level-`n` coordinate of `x • u` is computed by a finite group ring: if `U` is an open normal
-subgroup of `G` acting trivially on `K n`, then it is the action of the image of `x` in
-`ℤ_[p][G ⧸ U]` on the coordinate `u n`, through the Galois action of `G ⧸ U` on `U¹(K n)`
-(`TauCeti.PrincipalUnitNormLimit.proj_smul`). The closed `G`-stable submodules, such as the
-character components of the action of a finite subgroup central in `G` (for instance when `G`
-is abelian), are `ℤ_[p][[G]]`-submodules
-(`ContRepresentation.smul_mem_completedGroupAlgebraModule`).
+The level-$`n` coordinate of $`x \cdot u` is computed by a finite group ring: if $`U` is an open
+normal subgroup of $`G` acting trivially on $`K n`, then it is the action of the image of $`x` in
+$`\mathbb{Z}_p[G / U]` on the coordinate $`u(n)`, through the Galois action of $`G / U` on
+$`U^1(K n)` ({forward}`TauCeti.PrincipalUnitNormLimit.proj_smul`). The closed $`G`-stable
+submodules, such as the character components of the action of a finite subgroup central in $`G` (for
+instance when $`G` is abelian), are $`\mathbb{Z}_p[[G]]`-submodules
+({name}`ContRepresentation.smul_mem_completedGroupAlgebraModule`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalUnitNormLimit.completedGroupAlgebraModule`: the `ℤ_[p][[G]]`-module
-  structure on the norm-compatible principal-unit families.
+* {forward}`TauCeti.PrincipalUnitNormLimit.completedGroupAlgebraModule`: the
+  $`\mathbb{Z}_p[[G]]`-module structure on the norm-compatible principal-unit families.
 
 ## Main results
 
-* `TauCeti.isCompactModule_principalUnitNormLimit`: the norm limit is a compact `ℤ_[p]`-module.
-* `TauCeti.PrincipalUnitNormLimit.completedGroupAlgebraModule_of_smul`: a group element acts as
-  it does through the Galois action.
-* `TauCeti.PrincipalUnitNormLimit.proj_smul`: the level projections of the completed action are
-  the actions of the finite group rings `ℤ_[p][G ⧸ U]`.
+* {forward}`TauCeti.isCompactModule_principalUnitNormLimit`: the norm limit is a compact
+  $`\mathbb{Z}_p`-module.
+* {forward}`TauCeti.PrincipalUnitNormLimit.completedGroupAlgebraModule_of_smul`: a group element
+  acts as it does through the Galois action.
+* {forward}`TauCeti.PrincipalUnitNormLimit.proj_smul`: the level projections of the completed action
+  are the actions of the finite group rings $`\mathbb{Z}_p[G / U]`.
 
 ## References
 
 * A. A. Burungale, S. Kobayashi and K. Ota, *Rubin's conjecture on local units in the
   anticyclotomic tower at inert primes*, Annals of Mathematics 194 (2021), §2.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 5.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 5.3.
 -/
 
 public section
@@ -64,8 +70,8 @@ variable (K : ℕ → Type*) [∀ n, Field (K n)] [∀ n, ValuativeRel (K n)]
   [∀ n, Algebra (K n) (K (n + 1))] [∀ n, ValuativeExtension (K n) (K (n + 1))]
   (p : ℕ) [Fact p.Prime] [∀ n, CharP 𝓀[K n] p]
 
-/-- **The norm limit is a compact `ℤ_[p]`-module**: a compact, totally disconnected topological
-group with continuous `ℤ_[p]`-action. -/
+/-- *The norm limit is a compact $`\mathbb{Z}_p`-module*: a compact, totally disconnected
+topological group with continuous $`\mathbb{Z}_p`-action. -/
 theorem isCompactModule_principalUnitNormLimit :
     IsCompactModule ℤ_[p] (principalUnitNormLimit K p) :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
@@ -80,40 +86,42 @@ variable {F : Type*} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchi
 
 namespace PrincipalUnitNormLimit
 
-/-- **The Galois action on norm-compatible principal units extends to the completed group
-algebra.** For a compact group `G` acting on the tower through locally constant homomorphisms
-`ρ n`, the norm-compatible principal-unit families form a topological module over `ℤ_[p][[G]]`,
-in which a group element acts through `TauCeti.PrincipalUnitNormLimit.galoisRep`. It is a
+/-- *The Galois action on norm-compatible principal units extends to the completed group algebra.*
+For a compact group {lean}`G` acting on the tower through locally constant homomorphisms $`\rho n`,
+the norm-compatible principal-unit families form a topological module over $`\mathbb{Z}_p[[G]]`, in
+which a group element acts through {name}`TauCeti.PrincipalUnitNormLimit.galoisRep`. It is a
 definition rather than an instance, introduced with
-`letI := completedGroupAlgebraModule K p ρ hρ hc`. -/
+{tactic}`letI := completedGroupAlgebraModule K p ρ hρ hc`. -/
 @[instance_reducible]
 def completedGroupAlgebraModule :
     Module (completedGroupAlgebra ℤ_[p] G) (principalUnitNormLimit K p) :=
   (galoisRep K p ρ hρ).completedGroupAlgebraModule (continuous_uncurry_galoisRep K p ρ hρ hc)
     (isCompactModule_principalUnitNormLimit K p)
 
-/-- **A group element acts through the Galois action**: `of ℤ_[p] G g • u = galoisRep g u`. -/
+/-- *A group element acts through the Galois action*:
+$`of(\mathbb{Z}_p, G, g) \cdot u = \operatorname{galoisRep}(g, u)`. -/
 theorem completedGroupAlgebraModule_of_smul (g : G) (u : principalUnitNormLimit K p) :
     letI := completedGroupAlgebraModule K p ρ hρ hc
     of ℤ_[p] G g • u = galoisRep K p ρ hρ g u :=
   (galoisRep K p ρ hρ).completedGroupAlgebraModule_of_smul _ _ g u
 
-/-- The `ℤ_[p][[G]]`-module structure extends the `ℤ_[p]`-module structure of the norm limit. -/
+/-- The $`\mathbb{Z}_p[[G]]`-module structure extends the $`\mathbb{Z}_p`-module structure of the
+norm limit. -/
 theorem isScalarTower_completedGroupAlgebraModule :
     letI := completedGroupAlgebraModule K p ρ hρ hc
     IsScalarTower ℤ_[p] (completedGroupAlgebra ℤ_[p] G) (principalUnitNormLimit K p) :=
   (galoisRep K p ρ hρ).isScalarTower_completedGroupAlgebraModule _ _
 
-/-- The `ℤ_[p][[G]]`-module structure on the norm limit is topological. -/
+/-- The $`\mathbb{Z}_p[[G]]`-module structure on the norm limit is topological. -/
 theorem continuousSMul_completedGroupAlgebraModule :
     letI := completedGroupAlgebraModule K p ρ hρ hc
     ContinuousSMul (completedGroupAlgebra ℤ_[p] G) (principalUnitNormLimit K p) :=
   (galoisRep K p ρ hρ).continuousSMul_completedGroupAlgebraModule _ _
 
-/-- **The level projections of the completed action.** If the open normal subgroup `U` of `G`
-acts trivially on `K n`, then the level-`n` coordinate of `x • u` is the finite sum over
-`G ⧸ U` of the coefficients of the image of `x` in `ℤ_[p][G ⧸ U]` times the Galois conjugates of
-the coordinate `u n`. -/
+/-- *The level projections of the completed action.* If the open normal subgroup {lean}`U` of
+{lean}`G` acts trivially on {lean}`K n`, then the level-{lean}`n` coordinate of $`x \cdot u` is the
+finite sum over $`G / U` of the coefficients of the image of {lean}`x` in $`\mathbb{Z}_p[G / U]`
+times the Galois conjugates of the coordinate $`u(n)`. -/
 theorem proj_smul (n : ℕ) (U : OpenNormalSubgroup G) [Fintype (G ⧸ U.toSubgroup)]
     (hU : U.toSubgroup ≤ (ρ n).ker) (x : completedGroupAlgebra ℤ_[p] G)
     (u : principalUnitNormLimit K p) :

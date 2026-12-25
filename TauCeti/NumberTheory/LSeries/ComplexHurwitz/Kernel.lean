@@ -23,11 +23,14 @@ set_option doc.verso true
 
 For complex $`c` the *Hurwitz kernel* is $`F_c(t) = t e^{-ct} / (1 - e^{-t})`, with its removable
 value $`F_c(0) = 1`. On $`t > 0` it is $`t` times the factor $`e^{-ct} / (1 - e^{-t})` of the
-Gamma-integral representation `ζ_H(s, c) = Γ(s)⁻¹ ∫₀^∞ t ^ (s - 1) e^{-ct} / (1 - e^{-t}) dt` of
-the Hurwitz series (`TauCeti.complexHurwitzSeries_eq_integral`), so the integrand is
-$`t^{s - 2} F_c(t)`. Subtracting the Taylor polynomial of $`F_c` at $`t = 0` from $`F_c` inside this
-integrand continues the Hurwitz function to the left of `re s = 1`, so the coefficients of this
-Taylor polynomial and the size of the remainder are the inputs of the continuation.
+Gamma-integral representation
+$`\zeta_H(s, c) = \Gamma(s)^{-1} \int_0^\infty t^{s - 1} e^{-ct} / (1 - e^{-t}) \, dt` of the
+Hurwitz series
+({name (scope := "TauCeti.NumberTheory.LSeries.ComplexHurwitz.Series")}`TauCeti.complexHurwitzSeries_eq_integral`),
+so the integrand is $`t^{s - 2} F_c(t)`. Subtracting the Taylor polynomial of $`F_c` at $`t = 0`
+from $`F_c` inside this integrand continues the Hurwitz function to the left of
+$`\operatorname{re} s = 1`, so the coefficients of this Taylor polynomial and the size of the
+remainder are the inputs of the continuation.
 
 The kernel is holomorphic in $`(c, t)` on $`\|t\| < 2\pi`, entire in $`c`, and its Taylor
 coefficients at $`t = 0` are $`b_k(c) = (-1)^k B_k(c) / k!`, where $`B_k` is the Bernoulli
@@ -49,9 +52,9 @@ $`c` is $`-t` times the remainder after the terms of degree $`< N - 1`.
 * {forward}`TauCeti.hurwitzKernel_of_ne_zero`, {forward}`TauCeti.hurwitzKernel_zero_right`: the
   values of the kernel.
 * {forward}`TauCeti.analyticAt_hurwitzKernel`: joint holomorphy in $`(c, t)` on $`\|t\| < 2\pi`.
-* {forward}`TauCeti.iteratedDeriv_hurwitzKernel_zero`: `∂ₜⁿ F_c(0) = (-1) ^ n B_n(c)`.
+* {forward}`TauCeti.iteratedDeriv_hurwitzKernel_zero`: $`\partial_t^n F_c(0) = (-1)^n B_n(c)`.
 * {forward}`TauCeti.hasFPowerSeriesOnBall_hurwitzKernel`, {forward}`TauCeti.hasSum_hurwitzKernel`:
-  the expansion `F_c(t) = ∑ₖ (-1) ^ k B_k(c) / k! tᵏ` on $`\|t\| < 2\pi`.
+  the expansion $`F_c(t) = \sum_k (-1)^k B_k(c) / k! \, t^k` on $`\|t\| < 2\pi`.
 * {forward}`TauCeti.exists_norm_hurwitzKernelRemainder_le`: on every closed disc $`\|t\| \le r` with
   $`r < 2\pi`, the remainder after $`N` terms is at most $`C \|t\|^N` uniformly for $`c` in a
   compact set.
@@ -72,9 +75,9 @@ open scoped Nat NNReal
 
 namespace TauCeti
 
-/-- The *Hurwitz kernel* $`F_c(t) = t e^{-ct} / (1 - e^{-t})`, written as $`e^{-ct}` divided by
-the divided difference `(1 - e^{-t}) / t = dslope exp 0 (-t)`, so that its removable value at
-$`t = 0` is $`1`. Its Taylor coefficients at $`0` are $`(-1)^k B_k(c) / k!`
+/-- The *Hurwitz kernel* $`F_c(t) = t e^{-ct} / (1 - e^{-t})`, written as $`e^{-ct}` divided by the
+divided difference $`(1 - e^{-t}) / t = \operatorname{dslope}(\exp, 0, -t)`, so that its removable
+value at $`t = 0` is $`1`. Its Taylor coefficients at $`0` are $`(-1)^k B_k(c) / k!`
 ({forward}`TauCeti.hasSum_hurwitzKernel`). -/
 noncomputable def hurwitzKernel (c t : ℂ) : ℂ :=
   exp (-(c * t)) / dslope exp 0 (-t)
@@ -107,7 +110,7 @@ theorem analyticAt_hurwitzKernel_right (c : ℂ) {t : ℂ} (ht : ‖t‖ < 2 * R
     AnalyticAt ℂ (hurwitzKernel c) t :=
   (analyticAt_hurwitzKernel (p := (c, t)) ht).comp₂ analyticAt_const analyticAt_id
 
-/-- The derivative of the Hurwitz kernel in the parameter: `∂_c F_c(t) = -t F_c(t)`. -/
+/-- The derivative of the Hurwitz kernel in the parameter: $`\partial_c F_c(t) = -t F_c(t)`. -/
 theorem hasDerivAt_hurwitzKernel_left (c t : ℂ) :
     HasDerivAt (fun c ↦ hurwitzKernel c t) (-t * hurwitzKernel c t) c := by
   have hfun : (fun c ↦ hurwitzKernel c t) = fun c ↦ exp (-(c * t)) / dslope exp 0 (-t) :=
@@ -118,8 +121,8 @@ theorem hasDerivAt_hurwitzKernel_left (c t : ℂ) :
   ring
 
 /-- On the disc $`\|t\| < 2\pi` the Hurwitz kernel satisfies
-`F_c(t) (e ^ t - 1) = t e ^ {(1 - c) t}`: it is the generating function
-`t e ^ {(1 - c) t} / (e ^ t - 1)` of the $`B_k(1 - c)`. -/
+$`F_c(t) (e^t - 1) = t e^{(1 - c) t}`: it is the generating function
+$`t e^{(1 - c) t} / (e^t - 1)` of the $`B_k(1 - c)`. -/
 theorem hurwitzKernel_mul_exp_sub_one (c : ℂ) {t : ℂ} (ht : ‖t‖ < 2 * Real.pi) :
     hurwitzKernel c t * (exp t - 1) = t * exp ((1 - c) * t) := by
   have hd := Complex.dslope_exp_zero_ne_zero (w := -t) (by simpa using ht)
@@ -132,7 +135,7 @@ theorem hurwitzKernel_mul_exp_sub_one (c : ℂ) {t : ℂ} (ht : ‖t‖ < 2 * Re
   linear_combination (exp t * exp (-(c * t))) * hsd + exp (-(c * t)) * he
 
 /-- The {lean}`n`-th derivative of the Hurwitz kernel at $`t = 0` is the value of the Bernoulli
-polynomial at $`1 - c`: `∂ₜⁿ F_c(0) = B_n(1 - c)`. -/
+polynomial at $`1 - c`: $`\partial_t^n F_c(0) = B_n(1 - c)`. -/
 private theorem iteratedDeriv_hurwitzKernel_zero_eq_aeval_one_sub (c : ℂ) (n : ℕ) :
     iteratedDeriv n (hurwitzKernel c) 0 = aeval (1 - c) (bernoulli n) := by
   have hF : AnalyticAt ℂ (hurwitzKernel c) 0 :=
@@ -164,7 +167,7 @@ private theorem iteratedDeriv_hurwitzKernel_zero_eq_aeval_one_sub (c : ℂ) (n :
   push_cast
   field_simp
 
-/-- The derivatives of the Hurwitz kernel at $`t = 0`: `∂ₜⁿ F_c(0) = (-1) ^ n B_n(c)`,
+/-- The derivatives of the Hurwitz kernel at $`t = 0`: $`\partial_t^n F_c(0) = (-1)^n B_n(c)`,
 where $`B_n` is the Bernoulli polynomial with $`B_1(c) = c - 1 / 2`, so its Taylor coefficients
 are $`(-1)^n B_n(c) / n!`. -/
 @[simp]
@@ -174,13 +177,13 @@ theorem iteratedDeriv_hurwitzKernel_zero (c : ℂ) (n : ℕ) :
   rw [iteratedDeriv_hurwitzKernel_zero_eq_aeval_one_sub, h, ← aeval_comp, bernoulli_comp_one_sub_X]
   simp
 
-/-- The first derivative of the Hurwitz kernel at $`t = 0`: `∂ₜ F_c(0) = 1 / 2 - c`. -/
+/-- The first derivative of the Hurwitz kernel at $`t = 0`: $`\partial_t F_c(0) = 1 / 2 - c`. -/
 theorem deriv_hurwitzKernel_zero (c : ℂ) : deriv (hurwitzKernel c) 0 = 1 / 2 - c := by
   rw [← iteratedDeriv_one, iteratedDeriv_hurwitzKernel_zero, Polynomial.bernoulli_one]
   simp
 
 /-- The *Bernoulli expansion of the Hurwitz kernel*: on the disc $`\|t\| < 2\pi`, $`F_c` has the
-power series `∑ₖ (-1) ^ k B_k(c) / k! tᵏ` at $`0`. -/
+power series $`\sum_k (-1)^k B_k(c) / k! \, t^k` at $`0`. -/
 theorem hasFPowerSeriesOnBall_hurwitzKernel (c : ℂ) :
     HasFPowerSeriesOnBall (hurwitzKernel c)
       (FormalMultilinearSeries.ofScalars ℂ fun k ↦ (-1) ^ k * aeval c (bernoulli k) / k !) 0
@@ -195,7 +198,7 @@ theorem hasFPowerSeriesOnBall_hurwitzKernel (c : ℂ) :
   ring
 
 /-- The *Bernoulli expansion of the Hurwitz kernel*:
-`F_c(t) = ∑ₖ (-1) ^ k B_k(c) / k! tᵏ` for $`\|t\| < 2\pi`. -/
+$`F_c(t) = \sum_k (-1)^k B_k(c) / k! \, t^k` for $`\|t\| < 2\pi`. -/
 theorem hasSum_hurwitzKernel (c : ℂ) {t : ℂ} (ht : ‖t‖ < 2 * Real.pi) :
     HasSum (fun k ↦ (-1) ^ k * aeval c (bernoulli k) / k ! * t ^ k) (hurwitzKernel c t) := by
   have h := (hasFPowerSeriesOnBall_hurwitzKernel c).hasSum
@@ -259,9 +262,10 @@ theorem exists_norm_hurwitzKernelRemainder_le {K : Set ℂ} (hK : IsCompact K) (
   calc ‖hurwitzKernelRemainder N c t‖ ≤ (1 + N) * S * (‖t‖ ^ N / (R : ℝ) ^ N) := hbound
     _ = (1 + N) * S / (R : ℝ) ^ N * ‖t‖ ^ N := by ring
 
-/-- The derivative in the parameter of the remainder of the Hurwitz kernel: removing one more
-Taylor term, `∂_c (F_c(t) - ∑_{k ≤ N} b_k(c) tᵏ) = -t (F_c(t) - ∑_{k < N} b_k(c) tᵏ)`, because
-`∂_c F_c(t) = -t F_c(t)` and `∂_c b_{k + 1}(c) = -b_k(c)`. -/
+/-- The derivative in the parameter of the remainder of the Hurwitz kernel: removing one more Taylor
+term,
+$`\partial_c \left(F_c(t) - \sum_{k \le N} b_k(c) t^k\right) = -t \left(F_c(t) - \sum_{k < N} b_k(c) t^k\right)`,
+because $`\partial_c F_c(t) = -t F_c(t)` and $`\partial_c b_{k + 1}(c) = -b_k(c)`. -/
 theorem hasDerivAt_hurwitzKernelRemainder_left (N : ℕ) (c t : ℂ) :
     HasDerivAt (fun c ↦ hurwitzKernelRemainder (N + 1) c t) (-t * hurwitzKernelRemainder N c t)
       c := by

@@ -11,21 +11,26 @@ public import TauCeti.Topology.Algebra.Group.Profinite.MazurFiniteness
 import TauCeti.NumberTheory.LocalField.Cohomology
 import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Explicit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mazur's finiteness condition for local Galois groups
 
-Every open subgroup of the absolute Galois group of a nonarchimedean local field `K` is the
-absolute Galois group of its fixed field (`absoluteGaloisGroupEquivFixingSubgroup`). This finite
-extension is itself a local field. The finiteness of its degree-one Galois cohomology
-(`finite_cohomFp_one_absoluteGaloisGroup`) gives finiteness of its continuous `ℤ/p`-valued
-characters when `p` is nonzero in `K`. For prime `p` this is Mazur's finiteness hypothesis for
-deformations of residual representations in characteristic `p`.
+Every open subgroup of the absolute Galois group of a nonarchimedean local field $`K` is the
+absolute Galois group of its fixed field
+({forward_lean (ns := TauCeti)}`absoluteGaloisGroupEquivFixingSubgroup`). This finite extension is
+itself a local field. The finiteness of its degree-one Galois cohomology
+({name (full := TauCeti.finite_cohomFp_one_absoluteGaloisGroup)}`finite_cohomFp_one_absoluteGaloisGroup`)
+gives finiteness of its continuous $`\mathbb{Z}/p`-valued characters when $`p` is nonzero in $`K`.
+For prime $`p` this is Mazur's finiteness hypothesis for deformations of residual representations in
+characteristic $`p`.
 
 ## References
 
-* T. Gee, *Modularity lifting theorems*, Essential Number Theory 1 (2022), §3.1.
-* M. Kisin, *Lectures on deformations of Galois representations*, Lecture 1, (1.2).
+* T. Gee, _Modularity lifting theorems_, Essential Number Theory 1 (2022), §3.1.
+* M. Kisin, _Lectures on deformations of Galois representations_, Lecture 1, (1.2).
 -/
 
 public section
@@ -35,7 +40,7 @@ namespace TauCeti
 open IntermediateField
 
 /-- The absolute Galois group of a nonarchimedean local field satisfies Mazur's finiteness
-condition at every `p` nonzero in the field. In characteristic zero this includes every prime,
+condition at every {lean}`p` nonzero in the field. In characteristic zero this includes every prime,
 including the residue characteristic. -/
 theorem mazurFiniteness_absoluteGaloisGroup (p : ℕ) (K : Type*) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] [NeZero (p : K)] :

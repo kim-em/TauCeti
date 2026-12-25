@@ -11,57 +11,69 @@ public import TauCeti.NumberTheory.LocalField.NormedField
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
 import TauCeti.RingTheory.Valuation.Root.Monic
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic extensions of a nonarchimedean local field
 
-The spectral norm extends the normalized absolute value of a nonarchimedean local field `K`
-to every algebraic extension `M/K`. This file constructs the corresponding normed field,
+The spectral norm extends the normalized absolute value of a nonarchimedean local field $`K`
+to every algebraic extension $`M/K`. This file constructs the corresponding normed field,
 topology and valuative relation, and proves uniqueness of the extended absolute value and
 valuation class. The structures are named definitions, installed locally, so an existing
 compatible topology or valuative relation acquires no instance diamond.
 
-The valuation ring is the integral closure of `𝒪[K]` in `M`. Algebra maps from algebraic
+The valuation ring is the integral closure of $`\mathcal{O}[K]` in $`M`. Algebra maps from algebraic
 extensions preserve compatible valuations and therefore restrict to local maps of integer
 rings and induce functorial embeddings of residue fields. Automorphisms preserve the valuation
 and are continuous for its topology.
 
 For finite-dimensional extensions, completeness and local compactness are proved in
-`TauCeti.NumberTheory.LocalField.FiniteExtension.Basic`.
+{module -checked}`TauCeti.NumberTheory.LocalField.FiniteExtension.Basic`.
 
 ## Main definitions
 
-* `TauCeti.algebraicExtensionNormedField`: the spectral norm as a normed field.
-* `TauCeti.algebraicExtensionNormedFieldTopology`: the topology of that norm.
-* `TauCeti.algebraicExtensionValuativeRel`: the valuative relation of that norm.
-* `AlgHom.integerRingHom`, `AlgHom.residueFieldHom`: the induced maps on integers and residues.
+* {forward}`TauCeti.algebraicExtensionNormedField`: the spectral norm as a normed field.
+* {forward}`TauCeti.algebraicExtensionNormedFieldTopology`: the topology of that norm.
+* {forward}`TauCeti.algebraicExtensionValuativeRel`: the valuative relation of that norm.
+* {forward}`AlgHom.integerRingHom`, {forward}`AlgHom.residueFieldHom`: the induced maps on integers
+  and residues.
 
 ## Main results
 
-* `TauCeti.algebraicExtensionNormedField_norm_unique`: uniqueness of the extended absolute value.
-* `TauCeti.algebraicExtensionValuation_isEquiv`: uniqueness of the extended valuation class.
-* `TauCeti.algebraicExtensionValuativeRel_eq`: uniqueness of the extended valuative relation.
-* `TauCeti.algebraicExtensionNormedFieldTopology_eq`: compatibility with a given valuative
+* {forward}`TauCeti.algebraicExtensionNormedField_norm_unique`: uniqueness of the extended absolute
+  value.
+* {forward}`TauCeti.algebraicExtensionValuation_isEquiv`: uniqueness of the extended valuation
+  class.
+* {forward}`TauCeti.algebraicExtensionValuativeRel_eq`: uniqueness of the extended valuative
+  relation.
+* {forward}`TauCeti.algebraicExtensionNormedFieldTopology_eq`: compatibility with a given valuative
   topology.
-* `AlgHom.valuativeExtension` and `RingHom.map_vle_map_iff_of_vle_iff`: algebra maps and ring
-  homomorphisms extending valuation-preserving base maps preserve the extended valuation.
-* `AlgHom.continuous_of_valuativeExtension`: a `K`-algebra map between algebraic extensions of `K`
-  is continuous for their valuative topologies.
-* `TauCeti.integerRing_eq_integralClosure`: identification of the valuation ring with the integral
-  closure of `𝒪[K]`.
+* {forward}`AlgHom.valuativeExtension` and {forward}`RingHom.map_vle_map_iff_of_vle_iff`: algebra
+  maps and ring homomorphisms extending valuation-preserving base maps preserve the extended
+  valuation.
+* {forward}`AlgHom.continuous_of_valuativeExtension`: a $`K`-algebra map between algebraic
+  extensions of $`K` is continuous for their valuative topologies.
+* {forward}`TauCeti.integerRing_eq_integralClosure`: identification of the valuation ring with the
+  integral closure of $`\mathcal{O}[K]`.
 
 ## Implementation notes
 
-The norm is Mathlib's `spectralNorm.normedField`, applied after locally installing
-`normalizedNontriviallyNormedField K`; completeness and ultrametricity of `K` come from
-`normalizedNormedField_completeSpace` and `normalizedNormedField_isUltrametricDist`. The
-valuative topology comes from Mathlib's `NormedField.toValued`. Uniqueness of the valuation
-uses the integrality of the minimal polynomial of any element of spectral norm at most `1`.
+The norm is Mathlib's {name}`spectralNorm.normedField`, applied after locally installing
+$`\operatorname{normalizedNontriviallyNormedField}(K)`; completeness and ultrametricity of $`K` come
+from
+{name (full := TauCeti.normalizedNormedField_completeSpace)}`normalizedNormedField_completeSpace`
+and
+{name (full := TauCeti.normalizedNormedField_isUltrametricDist)}`normalizedNormedField_isUltrametricDist`.
+The valuative topology comes from Mathlib's {name}`NormedField.toValued`. Uniqueness of the
+valuation uses the integrality of the minimal polynomial of any element of spectral norm at most
+$`1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §4 (Theorem 4.8) and §6.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §4 (Theorem 4.8) and §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §2.
 -/
 
 public section
@@ -75,8 +87,9 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable (M : Type*) [Field M] [Algebra K M] [Algebra.IsAlgebraic K M]
 
-/-- The normed-field structure on an algebraic extension `M` of a nonarchimedean local field `K`
-given by the spectral norm of `M/K` with respect to the normalized absolute value of `K`. -/
+/-- The normed-field structure on an algebraic extension {lean}`M` of a nonarchimedean local field
+{lean}`K` given by the spectral norm of $`M/K` with respect to the normalized absolute value of
+{lean}`K`. -/
 @[expose, implicit_reducible]
 def algebraicExtensionNormedField : NormedField M :=
   letI := normalizedNontriviallyNormedField K
@@ -84,20 +97,21 @@ def algebraicExtensionNormedField : NormedField M :=
   haveI := normalizedNormedField_isUltrametricDist K
   spectralNorm.normedField K M
 
-/-- The topology on an algebraic extension `M` of a nonarchimedean local field `K` induced by the
-norm of `algebraicExtensionNormedField K M`. -/
+/-- The topology on an algebraic extension {lean}`M` of a nonarchimedean local field {lean}`K`
+induced by the norm of {lean}`algebraicExtensionNormedField K M`. -/
 @[expose, implicit_reducible]
 def algebraicExtensionNormedFieldTopology : TopologicalSpace M :=
   (algebraicExtensionNormedField K M).toUniformSpace.toTopologicalSpace
 
-/-- The norm of `algebraicExtensionNormedField K M` is the spectral norm of `M/K`. -/
+/-- The norm of {lean}`algebraicExtensionNormedField K M` is the spectral norm of $`M/K`. -/
 theorem algebraicExtensionNormedField_norm_def (x : M) :
     letI := algebraicExtensionNormedField K M
     letI := normalizedNontriviallyNormedField K
     ‖x‖ = spectralNorm K M x := (rfl)
 
 variable {K M} in
-/-- The norm of `algebraicExtensionNormedField K M` extends the normalized absolute value of `K`. -/
+/-- The norm of {lean}`algebraicExtensionNormedField K M` extends the normalized absolute value of
+{lean}`K`. -/
 @[simp]
 theorem algebraicExtensionNormedField_norm_algebraMap (x : K) :
     letI := algebraicExtensionNormedField K M
@@ -107,8 +121,8 @@ theorem algebraicExtensionNormedField_norm_algebraMap (x : K) :
   exact normalizedNormedField_norm_def x
 
 variable {M} in
-/-- The norm of `algebraicExtensionNormedField K M` is the only real absolute value on `M` extending
-the normalized absolute value of `K`. -/
+/-- The norm of {lean}`algebraicExtensionNormedField K M` is the only real absolute value on
+{lean}`M` extending the normalized absolute value of {lean}`K`. -/
 theorem algebraicExtensionNormedField_norm_unique {f : AbsoluteValue M ℝ}
     (hf : ∀ x : K, f (algebraMap K M x) = normalizedAbsoluteValue K x) (x : M) :
     letI := algebraicExtensionNormedField K M
@@ -119,7 +133,7 @@ theorem algebraicExtensionNormedField_norm_unique {f : AbsoluteValue M ℝ}
   rw [algebraicExtensionNormedField_norm_def]
   exact spectralNorm_unique_field_norm_ext hf x
 
-/-- The norm of `algebraicExtensionNormedField K M` is ultrametric. -/
+/-- The norm of {lean}`algebraicExtensionNormedField K M` is ultrametric. -/
 theorem algebraicExtensionNormedField_isUltrametricDist :
     letI := algebraicExtensionNormedField K M
     IsUltrametricDist M := by
@@ -128,8 +142,9 @@ theorem algebraicExtensionNormedField_isUltrametricDist :
   have := normalizedNormedField_isUltrametricDist K
   exact IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm isNonarchimedean_spectralNorm
 
-/-- The valuative relation on an algebraic extension `M` of a nonarchimedean local field `K` defined
-by the norm of `algebraicExtensionNormedField K M`: `x ≤ᵥ y` exactly when `‖x‖ ≤ ‖y‖`. -/
+/-- The valuative relation on an algebraic extension {lean}`M` of a nonarchimedean local field
+{lean}`K` defined by the norm of {lean}`algebraicExtensionNormedField K M`: $`x \le_v y` exactly
+when $`\|x\| \le \|y\|`. -/
 @[expose, implicit_reducible]
 def algebraicExtensionValuativeRel : ValuativeRel M :=
   letI := algebraicExtensionNormedField K M
@@ -137,7 +152,7 @@ def algebraicExtensionValuativeRel : ValuativeRel M :=
   ValuativeRel.ofValuation (NormedField.valuation (K := M))
 
 variable {K M} in
-/-- The relation `algebraicExtensionValuativeRel K M` compares norms. -/
+/-- The relation {lean}`algebraicExtensionValuativeRel K M` compares norms. -/
 @[simp]
 theorem algebraicExtensionValuativeRel_vle_iff (x y : M) :
     letI := algebraicExtensionValuativeRel K M
@@ -146,8 +161,8 @@ theorem algebraicExtensionValuativeRel_vle_iff (x y : M) :
   -- `ValuativeRel.ofValuation` defines `x ≤ᵥ y` as `‖x‖₊ ≤ ‖y‖₊` for `NormedField.valuation`.
   NNReal.coe_le_coe
 
-/-- The valuative relation `algebraicExtensionValuativeRel K M` extends the valuative relation
-of `K`. -/
+/-- The valuative relation {lean}`algebraicExtensionValuativeRel K M` extends the valuative relation
+of {lean}`K`. -/
 theorem algebraicExtension_valuativeExtension :
     letI := algebraicExtensionValuativeRel K M
     ValuativeExtension K M := by
@@ -157,8 +172,8 @@ theorem algebraicExtension_valuativeExtension :
     algebraicExtensionNormedField_norm_algebraMap, NNRat.cast_le,
     normalizedAbsoluteValue_le_normalizedAbsoluteValue_iff, (valuation K).vle_iff_le]
 
-/-- The norm topology `algebraicExtensionNormedFieldTopology K M` is the valuative topology of
-`algebraicExtensionValuativeRel K M`. -/
+/-- The norm topology {lean}`algebraicExtensionNormedFieldTopology K M` is the valuative topology of
+{lean}`algebraicExtensionValuativeRel K M`. -/
 theorem algebraicExtension_isValuativeTopology :
     @IsValuativeTopology M _ (algebraicExtensionValuativeRel K M)
       (algebraicExtensionNormedFieldTopology K M) := by
@@ -175,8 +190,8 @@ section Uniqueness
 
 variable {K M} {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
 
-/-- The coefficients of the minimal polynomial over `K` of an element of `M` of spectral norm at
-most `1` lie in `𝒪[K]`. -/
+/-- The coefficients of the minimal polynomial over {lean}`K` of an element of {lean}`M` of spectral
+norm at most $`1` lie in $`\mathcal{O}[K]`. -/
 private theorem coeff_minpoly_mem_integer_of_algebraicExtensionNormedField_norm_le_one {x : M}
     (hx : letI := algebraicExtensionNormedField K M; ‖x‖ ≤ 1) (n : ℕ) :
     (minpoly K x).coeff n ∈ 𝒪[K] := by
@@ -186,9 +201,10 @@ private theorem coeff_minpoly_mem_integer_of_algebraicExtensionNormedField_norm_
   exact (mem_integer_iff_normalizedAbsoluteValue_le_one _).2
     (by exact_mod_cast (normalizedNormedField_norm_def ((minpoly K x).coeff n)).symm.trans_le h)
 
-/-- If a valuation `w` on `M` restricts to the valuation class of `K`, every element of `M` of
-spectral norm at most `1` has `w`-valuation at most `1`: the coefficients of its minimal
-polynomial over `K` are integral, so it is integral over the valuation ring of `w`. -/
+/-- If a valuation {lean}`w` on {lean}`M` restricts to the valuation class of {lean}`K`, every
+element of {lean}`M` of spectral norm at most $`1` has {lean}`w`-valuation at most $`1`: the
+coefficients of its minimal polynomial over {lean}`K` are integral, so it is integral over the
+valuation ring of {lean}`w`. -/
 private theorem valuation_le_one_of_algebraicExtensionNormedField_norm_le_one
     {Γ' : Type*} [LinearOrderedCommMonoidWithZero Γ'] {w : Valuation M Γ'}
     (hw : (w.comap (algebraMap K M)).IsEquiv (valuation K)) {x : M}
@@ -201,8 +217,8 @@ private theorem valuation_le_one_of_algebraicExtensionNormedField_norm_le_one
   · simpa using hcoeff n
   · rw [Polynomial.eval_map_algebraMap, minpoly.aeval]
 
-/-- If a valuation `w` on `M` restricts to the valuation class of `K`, every element of `M` of
-spectral norm less than `1` has `w`-valuation less than `1`. -/
+/-- If a valuation {lean}`w` on {lean}`M` restricts to the valuation class of {lean}`K`, every
+element of {lean}`M` of spectral norm less than $`1` has {lean}`w`-valuation less than $`1`. -/
 private theorem valuation_lt_one_of_algebraicExtensionNormedField_norm_lt_one {w : Valuation M Γ}
     (hw : (w.comap (algebraMap K M)).IsEquiv (valuation K)) {x : M}
     (hx : letI := algebraicExtensionNormedField K M; ‖x‖ < 1) : w x < 1 := by
@@ -221,9 +237,9 @@ private theorem valuation_lt_one_of_algebraicExtensionNormedField_norm_lt_one {w
   by_contra hx1
   exact ((one_le_pow₀ (not_lt.1 hx1)).trans h).not_gt hwy
 
-/-- A valuation `w` on an algebraic extension `M` of a nonarchimedean local field
-`K` which restricts to the valuation class of `K` has the closed unit ball of the spectral norm of
-`M/K` as its valuation ring. -/
+/-- A valuation {lean}`w` on an algebraic extension {lean}`M` of a nonarchimedean local field
+{lean}`K` which restricts to the valuation class of {lean}`K` has the closed unit ball of the
+spectral norm of $`M/K` as its valuation ring. -/
 theorem algebraicExtensionNormedField_norm_le_one_iff {w : Valuation M Γ}
     (hw : (w.comap (algebraMap K M)).IsEquiv (valuation K)) (x : M) :
     letI := algebraicExtensionNormedField K M
@@ -239,9 +255,9 @@ theorem algebraicExtensionNormedField_norm_le_one_iff {w : Valuation M Γ}
   rw [map_inv₀, inv_lt_one₀ (pos_iff_ne_zero.2 (by simpa using hx0))] at h'
   exact h'.not_ge h
 
-/-- A valuation `w` on an algebraic extension `M` of a nonarchimedean local field
-`K` which restricts to the valuation class of `K` induces the same order on `M` as the spectral
-norm of `M/K`. -/
+/-- A valuation {lean}`w` on an algebraic extension {lean}`M` of a nonarchimedean local field
+{lean}`K` which restricts to the valuation class of {lean}`K` induces the same order on {lean}`M` as
+the spectral norm of $`M/K`. -/
 theorem algebraicExtensionNormedField_norm_le_norm_iff {w : Valuation M Γ}
     (hw : (w.comap (algebraMap K M)).IsEquiv (valuation K)) (x y : M) :
     letI := algebraicExtensionNormedField K M
@@ -254,8 +270,9 @@ theorem algebraicExtensionNormedField_norm_le_norm_iff {w : Valuation M Γ}
   rwa [norm_div, div_le_one₀ (norm_pos_iff.2 hy), map_div₀,
     div_le_one₀ (pos_iff_ne_zero.2 hwy)] at h
 
-/-- **Uniqueness of the extended valuation.** Any two valuations on an algebraic extension `M` of a
-nonarchimedean local field `K` which restrict to the valuation class of `K` are equivalent. -/
+/-- *Uniqueness of the extended valuation.* Any two valuations on an algebraic extension {lean}`M`
+of a nonarchimedean local field {lean}`K` which restrict to the valuation class of {lean}`K` are
+equivalent. -/
 theorem algebraicExtensionValuation_isEquiv {Γ₁ Γ₂ : Type*} [LinearOrderedCommGroupWithZero Γ₁]
     [LinearOrderedCommGroupWithZero Γ₂] {w₁ : Valuation M Γ₁} {w₂ : Valuation M Γ₂}
     (h₁ : (w₁.comap (algebraMap K M)).IsEquiv (valuation K))
@@ -265,9 +282,9 @@ theorem algebraicExtensionValuation_isEquiv {Γ₁ Γ₂ : Type*} [LinearOrdered
     (algebraicExtensionNormedField_norm_le_norm_iff h₂ x y)
 
 variable (K) in
-/-- For any valuative relation on an algebraic extension `M` of a nonarchimedean local field `K`
-extending that of `K`, `x ≤ᵥ y` holds exactly when the spectral norm of `x` is at most that of
-`y`. -/
+/-- For any valuative relation on an algebraic extension {lean}`M` of a nonarchimedean local field
+{lean}`K` extending that of {lean}`K`, {lean}`x ≤ᵥ y` holds exactly when the spectral norm of
+{lean}`x` is at most that of {lean}`y`. -/
 theorem vle_iff_algebraicExtensionNormedField_norm_le [ValuativeRel M]
     [ValuativeExtension K M] (x y : M) :
     letI := algebraicExtensionNormedField K M
@@ -276,9 +293,9 @@ theorem vle_iff_algebraicExtensionNormedField_norm_le [ValuativeRel M]
     (ValuativeRel.isEquiv ((valuation M).comap (algebraMap K M)) (valuation K))]
 
 variable (K M) in
-/-- **Uniqueness of the extended valuative relation.** A valuative relation on an algebraic
-extension `M` of a nonarchimedean local field `K` which extends that of `K` is the relation
-`algebraicExtensionValuativeRel K M` of the spectral norm. -/
+/-- *Uniqueness of the extended valuative relation.* A valuative relation on an algebraic extension
+{lean}`M` of a nonarchimedean local field {lean}`K` which extends that of {lean}`K` is the relation
+{lean}`algebraicExtensionValuativeRel K M` of the spectral norm. -/
 theorem algebraicExtensionValuativeRel_eq [ValuativeRel M] [ValuativeExtension K M] :
     algebraicExtensionValuativeRel K M = ‹ValuativeRel M› := by
   ext x y
@@ -286,8 +303,9 @@ theorem algebraicExtensionValuativeRel_eq [ValuativeRel M] [ValuativeExtension K
     (vle_iff_algebraicExtensionNormedField_norm_le K x y).symm
 
 variable (K M) in
-/-- The topology `algebraicExtensionNormedFieldTopology K M` of the spectral norm is the topology of
-any valuative topological structure on `M` whose valuative relation extends that of `K`. -/
+/-- The topology {lean}`algebraicExtensionNormedFieldTopology K M` of the spectral norm is the
+topology of any valuative topological structure on {lean}`M` whose valuative relation extends that
+of {lean}`K`. -/
 theorem algebraicExtensionNormedFieldTopology_eq [ValuativeRel M] [ValuativeExtension K M]
     [TopologicalSpace M] [IsValuativeTopology M] :
     algebraicExtensionNormedFieldTopology K M = ‹TopologicalSpace M› := by
@@ -298,9 +316,9 @@ theorem algebraicExtensionNormedFieldTopology_eq [ValuativeRel M] [ValuativeExte
   rw [@IsValuativeTopology.mem_nhds_iff _ _ _ (algebraicExtensionNormedFieldTopology K M) h,
     IsValuativeTopology.mem_nhds_iff]
 
-/-- **Galois invariance of the valuation.** Every `K`-algebra automorphism of an algebraic extension
-`M` of a nonarchimedean local field `K` preserves the canonical valuation of any valuative relation
-on `M` extending that of `K`. -/
+/-- *Galois invariance of the valuation.* Every {lean}`K`-algebra automorphism of an algebraic
+extension {lean}`M` of a nonarchimedean local field {lean}`K` preserves the canonical valuation of
+any valuative relation on {lean}`M` extending that of {lean}`K`. -/
 @[simp]
 theorem _root_.AlgEquiv.valuation_eq [ValuativeRel M] [ValuativeExtension K M] (σ : M ≃ₐ[K] M)
     (x : M) : valuation M (σ x) = valuation M x := by
@@ -312,10 +330,10 @@ theorem _root_.AlgEquiv.valuation_eq [ValuativeRel M] [ValuativeExtension K M] (
   exact le_antisymm ((algebraicExtensionNormedField_norm_le_norm_iff hw _ _).1 h.le)
     ((algebraicExtensionNormedField_norm_le_norm_iff hw _ _).1 h.ge)
 
-/-- **Embeddings respect the extended valuations.** A `K`-algebra map `ι : M →ₐ[K] N` from an
-algebraic extension `M` of a nonarchimedean local field `K` to a commutative ring `N`, with
-valuative relations on `M` and `N` both extending that of `K`, makes `N` a valuative extension of
-`M` through `ι.toAlgebra`. -/
+/-- *Embeddings respect the extended valuations.* A {lean}`K`-algebra map {lean}`ι : M →ₐ[K] N` from
+an algebraic extension {lean}`M` of a nonarchimedean local field {lean}`K` to a commutative ring
+{lean}`N`, with valuative relations on {lean}`M` and {lean}`N` both extending that of {lean}`K`,
+makes {lean}`N` a valuative extension of {lean}`M` through {lean}`ι.toAlgebra`. -/
 theorem _root_.AlgHom.valuativeExtension {N : Type*} [CommRing N] [ValuativeRel N] [Algebra K N]
     [ValuativeExtension K N] [ValuativeRel M] [ValuativeExtension K M] (ι : M →ₐ[K] N) :
     letI := ι.toAlgebra
@@ -329,26 +347,29 @@ theorem _root_.AlgHom.valuativeExtension {N : Type*} [CommRing N] [ValuativeRel 
     (ValuativeRel.isEquiv ((valuation M).comap (algebraMap K M)) (valuation K))
   exact ⟨fun {a b} ↦ (valuation N).vle_iff_le.trans ((h a b).trans (valuation M).vle_iff_le.symm)⟩
 
-/-- **Valuative extensions in a tower.** Let `M` be an algebraic extension of a nonarchimedean
-local field `K`, and `N` a commutative ring that is an `M`-algebra and a `K`-algebra in a scalar
-tower. If the valuative relations on `M` and `N` both extend that of `K`, then the valuative
-relation of `N` extends that of `M`, for the ambient algebra structure.
+/-- *Valuative extensions in a tower.* Let {lean}`M` be an algebraic extension of a nonarchimedean
+local field {lean}`K`, and {lean}`N` a commutative ring that is an {lean}`M`-algebra and a
+{lean}`K`-algebra in a scalar tower. If the valuative relations on {lean}`M` and {lean}`N` both
+extend that of {lean}`K`, then the valuative relation of {lean}`N` extends that of {lean}`M`, for
+the ambient algebra structure.
 
-`AlgHom.valuativeExtension` states this for the algebra structure `ι.toAlgebra` of an algebra map
-`ι : M →ₐ[K] N`. `ValuativeExtension M N` only involves `algebraMap M N`, and for
-`ι = IsScalarTower.toAlgHom K M N` the `algebraMap` of `ι.toAlgebra` is `algebraMap M N` by
-definition, so the field transfers to the ambient `[Algebra M N]` without change. -/
+{name}`AlgHom.valuativeExtension` states this for the algebra structure
+{lean}`fun ι : M →ₐ[K] N => ι.toAlgebra` of an algebra map $`\iota`, a $`K`-algebra homomorphism
+from $`M` to $`N`. {lean}`ValuativeExtension M N` only involves {lean}`algebraMap M N`, and for
+$`\iota` equal to {lean}`IsScalarTower.toAlgHom K M N` the {name}`algebraMap` of
+{lean}`fun ι : M →ₐ[K] N => ι.toAlgebra` is {lean}`algebraMap M N` by definition, so the field
+transfers to the ambient {lean}`[Algebra M N]` without change. -/
 theorem _root_.ValuativeExtension.of_isScalarTower {N : Type*} [CommRing N] [ValuativeRel N]
     [Algebra K N] [ValuativeExtension K N] [ValuativeRel M] [ValuativeExtension K M]
     [Algebra M N] [IsScalarTower K M N] : ValuativeExtension M N :=
   ⟨fun {_ _} ↦ (IsScalarTower.toAlgHom K M N).valuativeExtension.vle_iff_vle⟩
 
-/-- **Ring homomorphisms extending valuation-preserving maps preserve the extended valuation.** Let
-`M` be an algebraic extension of a nonarchimedean local field `K`, with a valuative relation
-extending that of `K`, and let `N` be a valuative extension of a commutative ring `K'`. Any ring
-homomorphism `g : M →+* N` commuting with a valuation-preserving homomorphism `f : K →+* K'`
-satisfies `g x ≤ᵥ g y ↔ x ≤ᵥ y`. For `K' = K` and `f = RingHom.id K`, this is
-`AlgHom.valuativeExtension`. -/
+/-- *Ring homomorphisms extending valuation-preserving maps preserve the extended valuation.* Let
+{lean}`M` be an algebraic extension of a nonarchimedean local field {lean}`K`, with a valuative
+relation extending that of {lean}`K`, and let {lean}`N` be a valuative extension of a commutative
+ring {lean}`K'`. Any ring homomorphism {lean}`g : M →+* N` commuting with a valuation-preserving
+homomorphism {lean}`f : K →+* K'` satisfies {lean}`g x ≤ᵥ g y ↔ x ≤ᵥ y`. For $`K' = K` and
+$`f` equal to {lean}`RingHom.id K`, this is {name}`AlgHom.valuativeExtension`. -/
 theorem _root_.RingHom.map_vle_map_iff_of_vle_iff {K' N : Type*}
     [CommRing K'] [ValuativeRel K'] [CommRing N] [ValuativeRel N]
     [Algebra K' N] [ValuativeExtension K' N] [ValuativeRel M] [ValuativeExtension K M]
@@ -371,11 +392,11 @@ section IntegralClosure
 
 variable {K M} [ValuativeRel M] [ValuativeExtension K M]
 
-/-- **The integers of an algebraic extension are the integral elements.** Let `M` be an algebraic
-extension of a nonarchimedean local field `K`, with a valuative relation extending that of `K`,
-and let `O` be any ring of integers of `K`, that is, `(valuation K).Integers O`. An element of
-`M` is integral over `O` exactly when its valuation is at most `1`; see Neukirch, Chapter II,
-§4 and §6. -/
+/-- *The integers of an algebraic extension are the integral elements.* Let {lean}`M` be an
+algebraic extension of a nonarchimedean local field {lean}`K`, with a valuative relation extending
+that of {lean}`K`, and let {lean}`O` be any ring of integers of {lean}`K`, that is,
+{lean}`(valuation K).Integers O`. An element of {lean}`M` is integral over {lean}`O` exactly when
+its valuation is at most $`1`; see Neukirch, Chapter II, §4 and §6. -/
 theorem _root_.Valuation.Integers.isIntegral_iff_valuation_le_one {O : Type*} [CommRing O]
     [Algebra O K] [Algebra O M] [IsScalarTower O K M] (hO : (valuation K).Integers O) (x : M) :
     IsIntegral O x ↔ valuation M x ≤ 1 := by
@@ -402,8 +423,9 @@ theorem _root_.Valuation.Integers.isIntegral_iff_valuation_le_one {O : Type*} [C
     rw [← Polynomial.aeval_def, ← Polynomial.aeval_map_algebraMap K, hq, minpoly.aeval]
 
 variable (K M) in
-/-- The ring of integers `𝒪[M]` of an algebraic extension `M` of a nonarchimedean local field `K`,
-for a valuative relation extending that of `K`, is the integral closure of `𝒪[K]` in `M`. -/
+/-- The ring of integers $`\mathcal{O}[M]` of an algebraic extension {lean}`M` of a nonarchimedean
+local field {lean}`K`, for a valuative relation extending that of {lean}`K`, is the integral closure
+of $`\mathcal{O}[K]` in {lean}`M`. -/
 theorem integerRing_eq_integralClosure :
     𝒪[M] = (integralClosure 𝒪[K] M).toSubring := by
   ext x
@@ -421,21 +443,23 @@ variable {L : Type*} [Field L] [ValuativeRel L] [Algebra K L]
   [ValuativeExtension K L]
 
 variable (K M) in
-/-- The ring of integers `𝒪[M]` of an algebraic extension `M` of a nonarchimedean local field `K`,
-as an `𝒪[K]`-algebra, is the integral closure of `𝒪[K]` in `M`; this is the equivalence given by
-`integerRing_eq_integralClosure`. -/
+/-- The ring of integers $`\mathcal{O}[M]` of an algebraic extension {lean}`M` of a nonarchimedean
+local field {lean}`K`, as an $`\mathcal{O}[K]`-algebra, is the integral closure of $`\mathcal{O}[K]`
+in {lean}`M`; this is the equivalence given by {name}`integerRing_eq_integralClosure`. -/
 def integerRingEquivIntegralClosure : 𝒪[M] ≃ₐ[𝒪[K]] integralClosure 𝒪[K] M :=
   AlgEquiv.ofCommutes (e := RingEquiv.subringCongr (integerRing_eq_integralClosure K M))
     fun _ ↦ Subtype.ext (RingEquiv.coe_subringCongr_apply _ _)
 
-/-- The equivalence `integerRingEquivIntegralClosure` does not change the underlying element. -/
+/-- The equivalence {name}`integerRingEquivIntegralClosure` does not change the underlying element.
+-/
 @[simp]
 theorem coe_integerRingEquivIntegralClosure_apply (x : 𝒪[M]) :
     (integerRingEquivIntegralClosure K M x : M) = x := by
   rw [integerRingEquivIntegralClosure, AlgEquiv.ofCommutes_apply]
   exact RingEquiv.coe_subringCongr_apply _ _
 
-/-- The inverse of `integerRingEquivIntegralClosure` does not change the underlying element. -/
+/-- The inverse of {name}`integerRingEquivIntegralClosure` does not change the underlying element.
+-/
 @[simp]
 theorem coe_integerRingEquivIntegralClosure_symm_apply (x : integralClosure 𝒪[K] M) :
     ((integerRingEquivIntegralClosure K M).symm x : M) = x := by
@@ -457,10 +481,10 @@ theorem _root_.AlgEquiv.coe_integerRingEquiv_apply (e : L ≃ₐ[K] M) (x : 𝒪
 end IntegerRingEquiv
 
 variable {K M} in
-/-- **Embeddings are continuous.** A `K`-algebra map between algebraic extensions of a
-nonarchimedean local field `K` is continuous for their valuative topologies, since it preserves
-the extended valuations. Algebraicity of `M` cannot be dropped: compatibility of the valuations
-alone does not give continuity for transcendental extensions. -/
+/-- *Embeddings are continuous.* A {lean}`K`-algebra map between algebraic extensions of a
+nonarchimedean local field {lean}`K` is continuous for their valuative topologies, since it
+preserves the extended valuations. Algebraicity of {lean}`M` cannot be dropped: compatibility of the
+valuations alone does not give continuity for transcendental extensions. -/
 theorem _root_.AlgHom.continuous_of_valuativeExtension {L : Type*} [Field L] [ValuativeRel L]
     [Algebra K L] [ValuativeExtension K L] [Algebra.IsAlgebraic K L] [TopologicalSpace L]
     [IsValuativeTopology L] [ValuativeRel M] [ValuativeExtension K M] [TopologicalSpace M]
@@ -472,9 +496,9 @@ theorem _root_.AlgHom.continuous_of_valuativeExtension {L : Type*} [Field L] [Va
   exact continuous_algebraMap_of_valuativeExtension L M
 
 variable {K M} in
-/-- **Galois automorphisms are continuous.** Every `K`-algebra automorphism of an algebraic
-extension `M` of a nonarchimedean local field `K` is continuous for its valuative topology, since
-it preserves the valuation. -/
+/-- *Galois automorphisms are continuous.* Every {lean}`K`-algebra automorphism of an algebraic
+extension {lean}`M` of a nonarchimedean local field {lean}`K` is continuous for its valuative
+topology, since it preserves the valuation. -/
 theorem _root_.AlgEquiv.continuous_of_valuativeExtension [ValuativeRel M]
     [ValuativeExtension K M] [TopologicalSpace M] [IsValuativeTopology M] (σ : M ≃ₐ[K] M) :
     Continuous σ :=
@@ -520,8 +544,8 @@ theorem integerRingHom_id : (AlgHom.id K L).integerRingHom = AlgHom.id 𝒪[K] �
   ext x
   simp
 
-/-- A `K`-embedding from an algebraic extension of a nonarchimedean local field to a compatible
-valued field restricts to a local homomorphism of their rings of integers. -/
+/-- A {lean}`K`-embedding from an algebraic extension of a nonarchimedean local field to a
+compatible valued field restricts to a local homomorphism of their rings of integers. -/
 instance isLocalHom_integerRingHom (ι : L →ₐ[K] M) : IsLocalHom ι.integerRingHom := by
   let _ := ι.toAlgebra
   have := ι.valuativeExtension
@@ -533,14 +557,14 @@ instance isLocalHom_integerRingHom (ι : L →ₐ[K] M) : IsLocalHom ι.integerR
     hmap.symm ▸ (inferInstance : IsLocalHom (algebraMap 𝒪[L] 𝒪[M]))
   exact ⟨hlocal.map_nonunit⟩
 
-/-- The embedding of residue fields induced by a `K`-embedding from an algebraic extension of a
-nonarchimedean local field `K` to a compatible valued field. It is linear over the residue field
-of `K`. -/
+/-- The embedding of residue fields induced by a {lean}`K`-embedding from an algebraic extension of
+a nonarchimedean local field {lean}`K` to a compatible valued field. It is linear over the residue
+field of {lean}`K`. -/
 noncomputable def residueFieldHom (ι : L →ₐ[K] M) : 𝓀[L] →ₐ[𝓀[K]] 𝓀[M] :=
   IsLocalRing.ResidueField.mapAlgHom' ι.integerRingHom
 
-/-- The induced embedding of residue fields sends the residue of an integer `x` to the residue of
-its image. -/
+/-- The induced embedding of residue fields sends the residue of an integer {lean}`x` to the residue
+of its image. -/
 @[simp]
 theorem residueFieldHom_residue (ι : L →ₐ[K] M) (x : 𝒪[L]) :
     ι.residueFieldHom (IsLocalRing.residue 𝒪[L] x) =

@@ -13,27 +13,30 @@ import Mathlib.Tactic.Ring
 import TauCeti.NumberTheory.LocalField.Different.FractionalTrace
 import TauCeti.NumberTheory.Padics.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounds for normalized traces of local fields
 
-For the norm bounds, the embedding of `K` into `E` is isometric and the norm on `E`
-extends the usual norm on `ℚ_[p]`, so `‖p‖ = 1 / p` in both fields.
+For the norm bounds, the embedding of $`K` into $`E` is isometric and the norm on $`E`
+extends the usual norm on $`\mathbb{Q}_p`, so $`\|p\| = 1 / p` in both fields.
 
-Write `D = [E : K]`, `e = ord_K(p)`, `δ = ord_K(disc(E/K))` and let `f` be the inertia
-degree. If `(e · vₚ(D) + 1) · D ≤ δ + f + B · e · D`, the normalized trace has norm
-at most `p^B`. The term `D - f` accounts for rounding in the trace of a fractional
-ideal. The valuation bound needs no choice of norms.
+Write $`D = [E : K]`, $`e = \operatorname{ord}_K(p)`,
+$`\delta = \operatorname{ord}_K(\operatorname{disc}(E/K))` and let $`f` be the inertia degree. If
+$`(e \cdot v_p(D) + 1) \cdot D \le \delta + f + B \cdot e \cdot D`, the normalized trace has norm at
+most $`p^B`. The term $`D - f` accounts for rounding in the trace of a fractional ideal. The
+valuation bound needs no choice of norms.
 
-For Galois extensions, assume the upper ramification group at `e * j` has at least
-`p ^ (N - j)` elements for every `0 < j < N`, and `vₚ(D) ≤ N + C`. For fixed `C` across
-levels, this gives the uniform bound `p ^ (C + 2)` independent of the sampling depth `N`.
+For Galois extensions, assume the upper ramification group at $`e \cdot j` has at least
+$`p^{N - j}` elements for every $`0 < j < N`, and $`v_p(D) \le N + C`. For fixed $`C` across
+levels, this gives the uniform bound $`p^{C + 2}` independent of the sampling depth $`N`.
 
 The trace estimate uses
-`TauCeti.normalizedRealAddVal_valuation_add_differentExponent_le_trace_add`
-and `TauCeti.discriminantExponent_eq_inertiaDegree_mul_differentExponent`.
-For the trace-ideal formula see J.-P. Serre, *Corps Locaux*, Chapter III, §3,
+{name}`TauCeti.normalizedRealAddVal_valuation_add_differentExponent_le_trace_add`
+and {name}`TauCeti.discriminantExponent_eq_inertiaDegree_mul_differentExponent`.
+For the trace-ideal formula see J.-P. Serre, _Corps Locaux_, Chapter III, §3,
 Proposition 7. For trace estimates in towers see O. Brinon and B. Conrad,
-*CMI Summer School Notes on p-adic Hodge Theory*, §13.1.
+_CMI Summer School Notes on p-adic Hodge Theory_, §13.1.
 -/
 
 public section
@@ -83,8 +86,8 @@ private theorem normalizedTrace_loss_le (B : ℕ) :
   unfold r at hr
   omega
 
-/-- If the discriminant exponent beyond the inertia contribution `[E:K] - f`
-absorbs all but `B` powers of `p` in the degree, multiplication by `p^B` makes the
+/-- If the discriminant exponent beyond the inertia contribution $`[E:K] - f`
+absorbs all but {lean}`B` powers of {lean}`p` in the degree, multiplication by $`p^B` makes the
 normalized trace nonexpanding. This holds before choosing norms on either field. -/
 theorem valuation_normalizedTrace_le_of_discriminantExponent (B : ℕ) :
     letI := FinitePadicExtension.charZero K p
@@ -131,7 +134,7 @@ theorem valuation_normalizedTrace_le_of_discriminantExponent (B : ℕ) :
 
 end Valuation
 
-/-! ### Norm bounds -/
+/-! ## Norm bounds -/
 
 section Norm
 
@@ -140,10 +143,10 @@ variable (p : ℕ) [Fact p.Prime] (K E : Type*) [NormedField K] [NormedField E]
     [IsNonarchimedeanLocalField E] [FinitePadicExtension K p]
     [NormedAlgebra K E] [hE : NormedAlgebra ℚ_[p] E]
 
-/-- The normalized trace has norm at most `p^B` if `vₚ([E:K])` is bounded by the
-discriminant per degree after subtracting the inertia contribution, in the `p`-normalization,
-plus `B`. The norms agree on `K` and satisfy `‖p‖ = 1 / p` by compatibility with `ℚ_[p]`.
-No Galois assumption is needed. -/
+/-- The normalized trace has norm at most $`p^B` if $`v_p([E:K])` is bounded by the discriminant per
+degree after subtracting the inertia contribution, in the {lean}`p`-normalization, plus {lean}`B`.
+The norms agree on {lean}`K` and satisfy $`\|p\| = 1 / p` by compatibility with $`\mathbb{Q}_p`. No
+Galois assumption is needed. -/
 theorem norm_normalizedTrace_le_of_discriminantExponent (B : ℕ) :
     letI := FinitePadicExtension.charZero K p
     letI := ValuativeExtension.of_continuous_algebraMap (continuous_algebraMap K E)
@@ -169,10 +172,11 @@ theorem norm_normalizedTrace_le_of_discriminantExponent (B : ℕ) :
     norm_algebraMap'] at hh
   exact (inv_mul_le_iff₀ (pow_pos (natCast_p_pos (p := p)) _)).mp hh
 
-/-- Suppose the upper group at `e * j` has size at least `p^(N-j)` for `0 < j < N`,
-where `e = ord_K(p)`, and `vₚ([E:K]) ≤ N + C`. The normalized trace then has norm at
-most `p^(C+2)`, independently of the depth `N` and the degree of the Galois extension.
-The norm on `E` extends the norms on `K` and `ℚ_[p]`, so `‖p‖ = 1 / p` in both fields. -/
+/-- Suppose the upper group at $`e \cdot j` has size at least $`p^{N-j}` for $`0 < j < N`, where
+$`e = \operatorname{ord}_K(p)`, and $`v_p([E:K]) \le N + C`. The normalized trace then has norm at
+most $`p^{C+2}`, independently of the depth {lean}`N` and the degree of the Galois extension. The
+norm on {lean}`E` extends the norms on {lean}`K` and $`\mathbb{Q}_p`, so $`\|p\| = 1 / p` in both
+fields. -/
 theorem norm_normalizedTrace_le_of_card_upperRamificationGroup [IsGalois K E] (N C : ℕ) :
     letI := FinitePadicExtension.charZero K p
     letI := ValuativeExtension.of_continuous_algebraMap (continuous_algebraMap K E)

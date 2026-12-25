@@ -10,36 +10,42 @@ public import TauCeti.RingTheory.Norm.Quadratic
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
 import TauCeti.RingTheory.Polynomial.Eisenstein.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral bases of Eisenstein quadratic extensions
 
-Let `L/K` be a quadratic extension of nonarchimedean local fields, and let `ω ∈ 𝒪[L]` be a root of
-`X² + t X + c` with `t ∈ 𝓂[K]` and `c` a uniformizer of `K`. This polynomial is Eisenstein, so
-`ω` generates `L` over `K` and `𝒪[L]` over `𝒪[K]`, and `(1, ω)` is a basis of `𝒪[L]` over `𝒪[K]`
-with `Tr ω = -t` and `N ω = c`.
+Let $`L/K` be a quadratic extension of nonarchimedean local fields, and let
+$`\omega \in \mathcal{O}[L]` be a root of $`X^2 + t X + c` with $`t \in \mathcal{m}[K]` and $`c` a
+uniformizer of $`K`. This polynomial is Eisenstein, so $`\omega` generates $`L` over $`K` and
+$`\mathcal{O}[L]` over $`\mathcal{O}[K]`, and $`(1, \omega)` is a basis of $`\mathcal{O}[L]` over
+$`\mathcal{O}[K]` with $`\operatorname{Tr} \omega = -t` and $`N \omega = c`.
 
-The typical generator is `ω = (x - b)/s` for a square root `x` of `a ∈ K`, when `2b = s t` and
-`b² - a = s² c`. With `b = 0` and `s = 1` this is the basis `(1, √a)` for a uniformizer `a`. For a
-unit `a` of odd quadratic defect `2k + 1 < 2 v_K(2)`, an optimal approximation `b` of `√a` and
-`s = π^k` give the integral basis of the ramified extension `K(√a)`.
+The typical generator is $`\omega = (x - b)/s` for a square root $`x` of $`a \in K`, when
+$`2b = s t` and $`b^2 - a = s^2 c`. With $`b = 0` and $`s = 1` this is the basis $`(1, \sqrt{a})`
+for a uniformizer $`a`. For a unit $`a` of odd quadratic defect $`2k + 1 < 2 v_K(2)`, an optimal
+approximation $`b` of $`\sqrt{a}` and $`s = \pi^k` give the integral basis of the ramified extension
+$`K(\sqrt{a})`.
 
 ## Main results
 
-* `TauCeti.adjoin_eq_top_of_sq_add_mul_add_eq_zero` and
-  `TauCeti.algebra_adjoin_eq_top_of_sq_add_mul_add_eq_zero`: a root of an Eisenstein quadratic
-  generates `L` over `K` and `𝒪[L]` over `𝒪[K]`.
-* `TauCeti.eisensteinQuadraticBasis`: the basis `(1, ω)` of `𝒪[L]` over `𝒪[K]`, with
-  `TauCeti.trace_eisensteinQuadraticBasis_one` and `TauCeti.norm_eisensteinQuadraticBasis_one`.
-* `TauCeti.exists_basis_integerRing_of_sq_eq`: if `2b = s t` and `b² - a = s² c`, then
-  `(1, (x - b)/s)` is a basis of `𝒪[L]` over `𝒪[K]`.
-* `TauCeti.exists_basis_integerRing_of_sq_eq_of_irreducible`: for a uniformizer `a`, `(1, √a)` is
-  a basis of `𝒪[L]` over `𝒪[K]`.
+* {forward}`TauCeti.adjoin_eq_top_of_sq_add_mul_add_eq_zero` and
+  {forward}`TauCeti.algebra_adjoin_eq_top_of_sq_add_mul_add_eq_zero`: a root of an Eisenstein
+  quadratic generates $`L` over $`K` and $`\mathcal{O}[L]` over $`\mathcal{O}[K]`.
+* {forward}`TauCeti.eisensteinQuadraticBasis`: the basis $`(1, \omega)` of $`\mathcal{O}[L]` over
+  $`\mathcal{O}[K]`, with {forward}`TauCeti.trace_eisensteinQuadraticBasis_one` and
+  {forward}`TauCeti.norm_eisensteinQuadraticBasis_one`.
+* {forward}`TauCeti.exists_basis_integerRing_of_sq_eq`: if $`2b = s t` and $`b^2 - a = s^2 c`, then
+  $`(1, (x - b)/s)` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`.
+* {forward}`TauCeti.exists_basis_integerRing_of_sq_eq_of_irreducible`: for a uniformizer $`a`,
+  $`(1, \sqrt{a})` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter I, §6, Proposition 17.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter I, §6, Proposition 17.
 -/
 
 public section
@@ -58,8 +64,8 @@ section Eisenstein
 
 variable {t c : 𝒪[K]} {ω : 𝒪[L]}
 
-/-- A root `ω ∈ 𝒪[L]` of `X² + t X + c`, with `t ∈ 𝓂[K]` and `c` a uniformizer of `K`, generates
-the quadratic extension `L` over `K`. -/
+/-- A root $`\omega \in \mathcal{O}[L]` of $`X^2 + t X + c`, with $`t \in \mathcal{m}[K]` and
+{lean}`c` a uniformizer of {lean}`K`, generates the quadratic extension {lean}`L` over {lean}`K`. -/
 theorem adjoin_eq_top_of_sq_add_mul_add_eq_zero (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
     K⟮(ω : L)⟯ = ⊤ := by
@@ -78,8 +84,9 @@ theorem adjoin_eq_top_of_sq_add_mul_add_eq_zero (ht : t ∈ 𝓂[K]) (hc : Irred
     IntermediateField.adjoin.finrank (Algebra.IsIntegral.isIntegral (R := K) (ω : L)),
     hminpoly, (minpoly.monic hint).natDegree_map, hnat]
 
-/-- A root `ω ∈ 𝒪[L]` of `X² + t X + c`, with `t ∈ 𝓂[K]` and `c` a uniformizer of `K`, generates
-`𝒪[L]` as an `𝒪[K]`-algebra. -/
+/-- A root $`\omega \in \mathcal{O}[L]` of $`X^2 + t X + c`, with $`t \in \mathcal{m}[K]` and
+{lean}`c` a uniformizer of {lean}`K`, generates $`\mathcal{O}[L]` as an $`\mathcal{O}[K]`-algebra.
+-/
 theorem algebra_adjoin_eq_top_of_sq_add_mul_add_eq_zero (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
     Algebra.adjoin 𝒪[K] {ω} = ⊤ :=
@@ -94,9 +101,9 @@ private theorem dim_ofAdjoinEqTop'_eq_two (ht : t ∈ 𝓂[K]) (hc : Irreducible
   have : Module.Finite K L := finite_of_valuativeExtension K L
   rw [← PowerBasis.finrank, finrank_integerRing, Algebra.IsQuadraticExtension.finrank_eq_two]
 
-/-- **The integral basis of an Eisenstein quadratic extension.** If `ω ∈ 𝒪[L]` is a root of
-`X² + t X + c`, with `t ∈ 𝓂[K]` and `c` a uniformizer of `K`, then `(1, ω)` is a basis of `𝒪[L]`
-over `𝒪[K]`. -/
+/-- *The integral basis of an Eisenstein quadratic extension.* If $`\omega \in \mathcal{O}[L]` is a
+root of $`X^2 + t X + c`, with $`t \in \mathcal{m}[K]` and {lean}`c` a uniformizer of {lean}`K`,
+then $`(1, \omega)` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`. -/
 noncomputable def eisensteinQuadraticBasis (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
     Module.Basis (Fin 2) 𝒪[K] 𝒪[L] :=
@@ -104,7 +111,7 @@ noncomputable def eisensteinQuadraticBasis (ht : t ∈ 𝓂[K]) (hc : Irreducibl
     (algebra_adjoin_eq_top_of_sq_add_mul_add_eq_zero ht hc hω)).basis.reindex
       (finCongr (dim_ofAdjoinEqTop'_eq_two ht hc hω))
 
-/-- The first vector of the Eisenstein quadratic basis is `1`. -/
+/-- The first vector of the Eisenstein quadratic basis is $`1`. -/
 @[simp]
 theorem eisensteinQuadraticBasis_zero (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
@@ -113,7 +120,7 @@ theorem eisensteinQuadraticBasis_zero (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     finCongr_symm_apply_coe]
   simp
 
-/-- The second vector of the Eisenstein quadratic basis is the root `ω`. -/
+/-- The second vector of the Eisenstein quadratic basis is the root {lean}`ω`. -/
 @[simp]
 theorem eisensteinQuadraticBasis_one (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
@@ -132,7 +139,7 @@ private theorem coe_notMem_range (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     Algebra.IsQuadraticExtension.finrank_eq_two K L] at h
   exact absurd h (by norm_num)
 
-/-- The trace of the second vector `ω` of the Eisenstein quadratic basis is `-t`. -/
+/-- The trace of the second vector {lean}`ω` of the Eisenstein quadratic basis is $`-t`. -/
 theorem trace_eisensteinQuadraticBasis_one (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
     Algebra.trace K L (eisensteinQuadraticBasis ht hc hω 1 : L) = -(t : K) := by
@@ -140,7 +147,7 @@ theorem trace_eisensteinQuadraticBasis_one (ht : t ∈ 𝓂[K]) (hc : Irreducibl
   exact Algebra.IsQuadraticExtension.trace_eq_neg_of_sq_add_mul_add_eq_zero
     (coe_notMem_range ht hc hω) (by simpa using congrArg ((↑) : 𝒪[L] → L) hω)
 
-/-- The norm of the second vector `ω` of the Eisenstein quadratic basis is `c`. -/
+/-- The norm of the second vector {lean}`ω` of the Eisenstein quadratic basis is {lean}`c`. -/
 theorem norm_eisensteinQuadraticBasis_one (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0) :
     Algebra.norm K (eisensteinQuadraticBasis ht hc hω 1 : L) = c := by
@@ -155,8 +162,8 @@ section SquareRoot
 variable {x : L} {a b s : K} {t c : 𝒪[K]}
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
-/-- If `x² = a`, `2b = s t` and `b² - a = s² c` with `s ≠ 0`, then `(x - b)/s` is a root of the
-monic polynomial `X² + t X + c` over `𝒪[K]`, hence lies in `𝒪[L]`. -/
+/-- If $`x^2 = a`, $`2b = s t` and $`b^2 - a = s^2 c` with $`s \ne 0`, then $`(x - b)/s` is a root
+of the monic polynomial $`X^2 + t X + c` over $`\mathcal{O}[K]`, hence lies in $`\mathcal{O}[L]`. -/
 private theorem exists_sq_add_mul_add_eq_zero_of_sq_eq (hx2 : x ^ 2 = algebraMap K L a)
     (hs : s ≠ 0) (ht : 2 * b = s * t) (hbc : b ^ 2 - a = s ^ 2 * c) :
     ∃ ω : 𝒪[L], (ω : L) = (x - algebraMap K L b) / algebraMap K L s ∧
@@ -183,10 +190,11 @@ private theorem exists_sq_add_mul_add_eq_zero_of_sq_eq (hx2 : x ^ 2 = algebraMap
     (Valuation.integer.integers (valuation K)) _).1 hint⟩, rfl, Subtype.ext ?_⟩
   simpa [IsScalarTower.algebraMap_apply 𝒪[K] K L] using hy
 
-/-- **The integral basis `(1, (x - b)/s)`.** Let `x ∈ L` be a square root of `a ∈ K`, and let
-`b, s ∈ K` with `s ≠ 0`, `2b = s t` and `b² - a = s² c` for some `t ∈ 𝓂[K]` and some uniformizer
-`c` of `K`. Then `ω = (x - b)/s` is a root of the Eisenstein polynomial `X² + t X + c`, and `(1, ω)`
-is a basis of `𝒪[L]` over `𝒪[K]` with `Tr ω = -t` and `N ω = c`. -/
+/-- *The integral basis $`(1, (x - b)/s)`.* Let $`x \in L` be a square root of $`a \in K`, and let
+$`b, s \in K` with $`s \ne 0`, $`2b = s t` and $`b^2 - a = s^2 c` for some $`t \in \mathcal{m}[K]`
+and some uniformizer {lean}`c` of {lean}`K`. Then $`\omega = (x - b)/s` is a root of the Eisenstein
+polynomial $`X^2 + t X + c`, and $`(1, \omega)` is a basis of $`\mathcal{O}[L]` over
+$`\mathcal{O}[K]` with $`\operatorname{Tr} \omega = -t` and $`N \omega = c`. -/
 theorem exists_basis_integerRing_of_sq_eq (hx2 : x ^ 2 = algebraMap K L a) (hs : s ≠ 0)
     (htm : t ∈ 𝓂[K]) (hc : Irreducible c) (ht : 2 * b = s * t) (hbc : b ^ 2 - a = s ^ 2 * c) :
     ∃ B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L], B 0 = 1 ∧
@@ -197,8 +205,9 @@ theorem exists_basis_integerRing_of_sq_eq (hx2 : x ^ 2 = algebraMap K L a) (hs :
     by rw [eisensteinQuadraticBasis_one, hω], trace_eisensteinQuadraticBasis_one htm hc hroot,
     norm_eisensteinQuadraticBasis_one htm hc hroot⟩
 
-/-- **The Eisenstein basis `(1, √a)`.** If `x ∈ L` is a square root of a uniformizer `a` of `K`,
-then `(1, x)` is a basis of `𝒪[L]` over `𝒪[K]`, with `Tr x = 0` and `N x = -a`. -/
+/-- *The Eisenstein basis $`(1, \sqrt{a})`.* If $`x \in L` is a square root of a uniformizer
+{lean}`a` of {lean}`K`, then $`(1, x)` is a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`, with
+$`\operatorname{Tr} x = 0` and $`N x = -a`. -/
 theorem exists_basis_integerRing_of_sq_eq_of_irreducible {a : 𝒪[K]} (ha : Irreducible a)
     (hx2 : x ^ 2 = algebraMap K L a) :
     ∃ B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L], B 0 = 1 ∧ (B 1 : L) = x ∧

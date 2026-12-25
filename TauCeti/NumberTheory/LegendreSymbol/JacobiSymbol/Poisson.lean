@@ -9,20 +9,24 @@ public import TauCeti.Analysis.Fourier.Poisson.Periodic
 public import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Char
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation for Jacobi symbols
 
-`SchwartzMap.tsum_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier` transforms a Schwartz sum
+{forward}`SchwartzMap.tsum_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier` transforms a Schwartz sum
 weighted by an odd squarefree Jacobi character. The phase and constant are those of
-`ZMod.stdAddChar`. The theorem applies periodic Poisson summation and evaluates the finite
-Fourier coefficients using `SchwartzMap.tsum_mul_dirichletCharacter_eq_gaussSum_mul_tsum_fourier`.
-`SchwartzMap.tsum_pnat_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier` gives the scaled form for
-weighted summands that vanish at nonpositive integer sampling indices.
+{name}`ZMod.stdAddChar`. The theorem applies periodic Poisson summation and evaluates the finite
+Fourier coefficients using
+{name}`SchwartzMap.tsum_mul_dirichletCharacter_eq_gaussSum_mul_tsum_fourier`.
+{forward}`SchwartzMap.tsum_pnat_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier` gives the scaled form
+for weighted summands that vanish at nonpositive integer sampling indices.
 
 ## References
 
-* D. R. Heath-Brown, *A mean value estimate for real character sums*, Lemma 11.
+* D. R. Heath-Brown, _A mean value estimate for real character sums_, Lemma 11.
 -/
 
 public section
@@ -32,7 +36,7 @@ open scoped SchwartzMap FourierTransform
 namespace SchwartzMap
 
 /-- Poisson summation for an odd squarefree Jacobi symbol. In the dual sum the symbol weights
-the Fourier transform at `n / N`, with prefactor the quadratic Gauss sum divided by `N`.
+the Fourier transform at $`n / N`, with prefactor the quadratic Gauss sum divided by {lean}`N`.
 This is the bilateral Schwartz form of Heath-Brown's Lemma 11. -/
 theorem tsum_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier (f : 𝓢(ℝ, ℂ))
     {N : ℕ} (hN : Odd N) (hs : Squarefree N) :
@@ -45,9 +49,9 @@ theorem tsum_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier (f : 𝓢(ℝ, ℂ))
   simpa only [TauCeti.jacobiChar_isQuadratic.inv, TauCeti.jacobiChar_intCast] using
     f.tsum_mul_dirichletCharacter_eq_gaussSum_mul_tsum_fourier hp
 
-/-- Heath-Brown's Poisson formula for the positive-integer sum with weight `f(n / M)`.
-The weighted summand vanishes for nonpositive integers `n`. The dual Fourier transform
-is sampled at `M n / N`, with the dilation factor `|M|`. -/
+/-- Heath-Brown's Poisson formula for the positive-integer sum with weight $`f(n / M)`.
+The weighted summand vanishes for nonpositive integers $`n`. The dual Fourier transform
+is sampled at $`M n / N`, with the dilation factor $`|M|`. -/
 theorem tsum_pnat_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier (f : 𝓢(ℝ, ℂ))
     {N : ℕ} (hN : Odd N) (hs : Squarefree N) {M : ℝ}
     (hf : ∀ n : ℤ, n ≤ 0 → (jacobiSym n N : ℂ) * f ((n : ℝ) / M) = 0) :

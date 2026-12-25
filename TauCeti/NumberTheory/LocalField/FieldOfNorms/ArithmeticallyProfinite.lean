@@ -9,62 +9,71 @@ public import TauCeti.RingTheory.DiscreteValuationRing.Herbrand.AbsoluteGaloisGr
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.OpenSubgroup
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.Normal.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetically profinite extensions
 
-Let `K` be a field, `G_K = Field.absoluteGaloisGroup K` the group of `K`-automorphisms of
-`AlgebraicClosure K`, and `O` a valuation subring of `AlgebraicClosure K`, with absolute upper
-ramification groups `G_K^u = ValuationSubring.absoluteUpperRamificationGroup K O u`. For an
-intermediate field `L` of `AlgebraicClosure K / K` write `G_L = L.fixingSubgroup`. Following
-Fontaine and Wintenberger, `L / K` is **arithmetically profinite** (APF) when the subgroup
-`G_K^u ⊔ G_L`, which is the product `G_K^u · G_L` when `G_K^u` is normal, is open in `G_K` for every
-real `u`. The main case is `O ∩ K` a complete discrete valuation ring with perfect residue field,
-where `G_K^u` is the classical upper filtration of `G_K`; the definition itself needs no hypothesis
-on `O`.
+Let $`K` be a field, $`G_K` = {name}`Field.absoluteGaloisGroup` $`K` the group of $`K`-automorphisms
+of {name}`AlgebraicClosure` $`K`, and $`O` a valuation subring of {name}`AlgebraicClosure` $`K`,
+with absolute upper ramification groups $`G_K^u` =
+{name}`ValuationSubring.absoluteUpperRamificationGroup` $`K` $`O` $`u`. For an intermediate field
+$`L` of {name}`AlgebraicClosure` $`K` over $`K` write $`G_L` =
+{name}`IntermediateField.fixingSubgroup` of $`L`. Following Fontaine and Wintenberger, $`L / K` is
+*arithmetically profinite* (APF) when the subgroup $`G_K^u \sqcup G_L`, which is the product
+$`G_K^u \cdot G_L` when $`G_K^u` is normal, is open in $`G_K` for every real $`u`. The main case is
+$`O \cap K` a complete discrete valuation ring with perfect residue field, where $`G_K^u` is the
+classical upper filtration of $`G_K`; the definition itself needs no hypothesis on $`O`.
 
-For every real `u` the field `L^u` of elements of `L` fixed by `G_K^u`
-(`IntermediateField.upperRamificationSubextension L O u`) grows with `u`. When `L / K` is APF,
-`G_K^u ⊔ G_L` is the fixing subgroup of `L^u`. If `L / K` is moreover separable, `L^u` is then the
-finite subextension of `L / K` corresponding to the open subgroup `G_K^u ⊔ G_L` under
-`IntermediateField.finiteSubextensionEquivOpenSubgroup`, and its degree is the index
-`[G_K : G_K^u ⊔ G_L]`. When `O ∩ K` is a henselian discrete valuation ring, `G_K^u` converges to `1`
-(`ValuationSubring.eventually_absoluteUpperRamificationGroup_subset`), so every finite subextension
-of `L / K` lies in some `L^u` and the `L^u` exhaust `L`; conversely a separable `L / K` is APF as
-soon as every `L^u` is finite over `K`, because `G_K^u ⊔ G_L` is then closed, the product of two
-compact subgroups; for this it suffices that every `K`-automorphism of `AlgebraicClosure K`
-preserves `O`, as it does when `O ∩ K` is henselian.
+For every real $`u` the field $`L^u` of elements of $`L` fixed by $`G_K^u`
+({forward}`IntermediateField.upperRamificationSubextension` $`L` $`O` $`u`) grows with $`u`. When
+$`L / K` is APF, $`G_K^u \sqcup G_L` is the fixing subgroup of $`L^u`. If $`L / K` is moreover
+separable, $`L^u` is then the finite subextension of $`L / K` corresponding to the open subgroup
+$`G_K^u \sqcup G_L` under {name}`IntermediateField.finiteSubextensionEquivOpenSubgroup`, and its
+degree is the index $`[G_K : G_K^u \sqcup G_L]`. When $`O \cap K` is a henselian discrete valuation
+ring, $`G_K^u` converges to $`1`
+({name}`ValuationSubring.eventually_absoluteUpperRamificationGroup_subset`), so every finite
+subextension of $`L / K` lies in some $`L^u` and the $`L^u` exhaust $`L`; conversely a separable
+$`L / K` is APF as soon as every $`L^u` is finite over $`K`, because $`G_K^u \sqcup G_L` is then
+closed, the product of two compact subgroups; for this it suffices that every $`K`-automorphism of
+{name}`AlgebraicClosure` $`K` preserves $`O`, as it does when $`O \cap K` is henselian.
 
 ## Main definitions
 
-* `IntermediateField.IsArithmeticallyProfinite L O`: `L / K` is arithmetically profinite.
-* `IntermediateField.upperRamificationSubextension L O u`: the subfield `L^u` of `L` fixed by
-  `G_K^u`.
+* {forward}`IntermediateField.IsArithmeticallyProfinite` $`L` $`O`: $`L / K` is arithmetically
+  profinite.
+* {forward}`IntermediateField.upperRamificationSubextension` $`L` $`O` $`u`: the subfield $`L^u` of
+  $`L` fixed by $`G_K^u`.
 
 ## Main results
 
-* `IntermediateField.isArithmeticallyProfinite_of_finiteDimensional`: finite extensions are APF.
-* `IntermediateField.IsArithmeticallyProfinite.mono`: a subextension of an APF extension is APF.
-* `IntermediateField.le_upperRamificationSubextension_iff`: `E ≤ L^u` exactly when `E ≤ L` and
-  `G_K^u` fixes `E`.
-* `IntermediateField.upperRamificationSubextension_mono`: `u ↦ L^u` is monotone.
-* `IntermediateField.iSup_upperRamificationSubextension`: the `L^u` exhaust `L` over a henselian
-  discrete valuation ring.
-* `IntermediateField.IsArithmeticallyProfinite.fixingSubgroup_upperRamificationSubextension`: for
-  `L / K` APF, the fixing subgroup of `L^u` is `G_K^u ⊔ G_L`.
-* `IntermediateField.IsArithmeticallyProfinite.finrank_upperRamificationSubextension`: for
-  `L / K` separable and APF, `[L^u : K] = [G_K : G_K^u ⊔ G_L]`, and `L^u` is finite over `K`
-  (`IntermediateField.IsArithmeticallyProfinite.finiteDimensional_upperRamificationSubextension`).
-* `IntermediateField.isArithmeticallyProfinite_iff_forall_finiteDimensional`: when every
-  `K`-automorphism of `AlgebraicClosure K` preserves `O`, a separable `L / K` is APF exactly when
-  every `L^u` is finite over `K`.
+* {forward}`IntermediateField.isArithmeticallyProfinite_of_finiteDimensional`: finite extensions are
+  APF.
+* {forward}`IntermediateField.IsArithmeticallyProfinite.mono`: a subextension of an APF extension is
+  APF.
+* {forward}`IntermediateField.le_upperRamificationSubextension_iff`: $`E \le L^u` exactly when
+  $`E \le L` and $`G_K^u` fixes $`E`.
+* {forward}`IntermediateField.upperRamificationSubextension_mono`: $`u \mapsto L^u` is monotone.
+* {forward}`IntermediateField.iSup_upperRamificationSubextension`: the $`L^u` exhaust $`L` over a
+  henselian discrete valuation ring.
+* {forward}`IntermediateField.IsArithmeticallyProfinite.fixingSubgroup_upperRamificationSubextension`:
+  for $`L / K` APF, the fixing subgroup of $`L^u` is $`G_K^u \sqcup G_L`.
+* {forward}`IntermediateField.IsArithmeticallyProfinite.finrank_upperRamificationSubextension`: for
+  $`L / K` separable and APF, $`[L^u : K] = [G_K : G_K^u \sqcup G_L]`, and $`L^u` is finite over
+  $`K`
+  ({forward}`IntermediateField.IsArithmeticallyProfinite.finiteDimensional_upperRamificationSubextension`).
+* {forward}`IntermediateField.isArithmeticallyProfinite_iff_forall_finiteDimensional`: when every
+  $`K`-automorphism of {name}`AlgebraicClosure` $`K` preserves $`O`, a separable $`L / K` is APF
+  exactly when every $`L^u` is finite over $`K`.
 
 ## References
 
 * J.-P. Wintenberger, *Le corps des normes de certaines extensions infinies de corps locaux;
-  applications*, Ann. Sci. ÉNS (4) **16** (1983), 59–89, §1.2.1.
+  applications*, Ann. Sci. ÉNS (4) *16* (1983), 59–89, §1.2.1.
 * J.-M. Fontaine and J.-P. Wintenberger, *Le « corps des normes » de certaines extensions
-  algébriques de corps locaux*, C. R. Acad. Sci. Paris Sér. A **288** (1979), 367–370.
+  algébriques de corps locaux*, C. R. Acad. Sci. Paris Sér. A *288* (1979), 367–370.
 -/
 
 public section
@@ -78,49 +87,51 @@ namespace IntermediateField
 variable {K : Type*} [Field K] (L : IntermediateField K (AlgebraicClosure K))
   (O : ValuationSubring (AlgebraicClosure K))
 
-/-- An intermediate field `L` of `AlgebraicClosure K / K` is **arithmetically profinite** (APF)
-relative to a valuation subring `O` of `AlgebraicClosure K` when, for every real `u`, the
-subgroup of `G_K` generated by the absolute upper ramification group `G_K^u` and the fixing
-subgroup `G_L` of `L` is open. When `G_K^u` is normal, as when the trace of `O` on `K` is henselian,
-this subgroup is the product `G_K^u · G_L`. For `u ≤ -1` the condition holds as soon as it holds
-at `-1`, since `G_K^u` decreases in `u`. -/
+/-- An intermediate field {lean}`L` of {name}`AlgebraicClosure` $`K` over $`K` is *arithmetically
+profinite* (APF) relative to a valuation subring {lean}`O` of {lean}`AlgebraicClosure K` when, for
+every real $`u`, the subgroup of $`G_K` generated by the absolute upper ramification group $`G_K^u`
+and the fixing subgroup $`G_L` of {lean}`L` is open. When $`G_K^u` is normal, as when the trace of
+{lean}`O` on {lean}`K` is henselian, this subgroup is the product $`G_K^u \cdot G_L`. For
+$`u \le -1` the condition holds as soon as it holds at $`-1`, since $`G_K^u` decreases in $`u`. -/
 def IsArithmeticallyProfinite : Prop :=
   ∀ u : ℝ, IsOpen ((absoluteUpperRamificationGroup K O u ⊔ L.fixingSubgroup :
     Subgroup (Field.absoluteGaloisGroup K)) : Set (Field.absoluteGaloisGroup K))
 
-/-- The subfield `L^u` of an intermediate field `L` of `AlgebraicClosure K / K` consisting of the
-elements fixed by the absolute upper ramification group `G_K^u`. When `L / K` is separable and APF
-it is the finite subextension of `L / K` whose fixing subgroup is `G_K^u ⊔ G_L`
-(`IntermediateField.IsArithmeticallyProfinite.fixingSubgroup_upperRamificationSubextension`). -/
+/-- The subfield $`L^u` of an intermediate field {lean}`L` of {name}`AlgebraicClosure` $`K` over
+$`K` consisting of the elements fixed by the absolute upper ramification group $`G_K^u`. When
+$`L / K` is separable and APF it is the finite subextension of $`L / K` whose fixing subgroup is
+$`G_K^u \sqcup G_L`
+({forward}`IntermediateField.IsArithmeticallyProfinite.fixingSubgroup_upperRamificationSubextension`).
+-/
 def upperRamificationSubextension (u : ℝ) : IntermediateField K (AlgebraicClosure K) :=
   fixedField (absoluteUpperRamificationGroup K O u) ⊓ L
 
 variable {L O}
 
-/-- Unfolding `IntermediateField.IsArithmeticallyProfinite`. -/
+/-- Unfolding {name}`IntermediateField.IsArithmeticallyProfinite`. -/
 theorem isArithmeticallyProfinite_iff :
     L.IsArithmeticallyProfinite O ↔ ∀ u : ℝ,
       IsOpen ((absoluteUpperRamificationGroup K O u ⊔ L.fixingSubgroup :
         Subgroup (Field.absoluteGaloisGroup K)) : Set (Field.absoluteGaloisGroup K)) :=
   Iff.rfl
 
-/-- Unfolding `IntermediateField.upperRamificationSubextension`: `L^u` is the intersection of `L`
-with the fixed field of `G_K^u`. -/
+/-- Unfolding {name}`IntermediateField.upperRamificationSubextension`: $`L^u` is the intersection of
+{lean}`L` with the fixed field of $`G_K^u`. -/
 theorem upperRamificationSubextension_def (u : ℝ) :
     L.upperRamificationSubextension O u = fixedField (absoluteUpperRamificationGroup K O u) ⊓ L :=
   (rfl)
 
-/-- **Finite extensions are APF**: the fixing subgroup of a finite extension is already open. -/
+/-- *Finite extensions are APF*: the fixing subgroup of a finite extension is already open. -/
 theorem isArithmeticallyProfinite_of_finiteDimensional [FiniteDimensional K L] :
     L.IsArithmeticallyProfinite O := fun _ ↦
   Subgroup.isOpen_mono le_sup_right L.fixingSubgroup_isOpen
 
-/-- **A subextension of an APF extension is APF**: shrinking `L` enlarges `G_L`. -/
+/-- *A subextension of an APF extension is APF*: shrinking {lean}`L` enlarges $`G_L`. -/
 theorem IsArithmeticallyProfinite.mono {M : IntermediateField K (AlgebraicClosure K)}
     (h : L.IsArithmeticallyProfinite O) (hML : M ≤ L) : M.IsArithmeticallyProfinite O :=
   fun u ↦ Subgroup.isOpen_mono (sup_le_sup_left (fixingSubgroup_antitone hML) _) (h u)
 
-/-- An element lies in `L^u` exactly when it lies in `L` and is fixed by `G_K^u`. -/
+/-- An element lies in $`L^u` exactly when it lies in {lean}`L` and is fixed by $`G_K^u`. -/
 @[simp]
 theorem mem_upperRamificationSubextension_iff {u : ℝ} {x : AlgebraicClosure K} :
     x ∈ L.upperRamificationSubextension O u ↔
@@ -128,32 +139,33 @@ theorem mem_upperRamificationSubextension_iff {u : ℝ} {x : AlgebraicClosure K}
         σ x = x :=
   mem_inf.trans (and_comm.trans (and_congr_right' (mem_fixedField_iff _ x)))
 
-/-- `L^u` is a subfield of `L`. -/
+/-- $`L^u` is a subfield of {lean}`L`. -/
 theorem upperRamificationSubextension_le (u : ℝ) : L.upperRamificationSubextension O u ≤ L :=
   inf_le_right
 
-/-- **The universal property of `L^u`**: an intermediate field lies in `L^u` exactly when it lies
-in `L` and is fixed by `G_K^u`. -/
+/-- *The universal property of $`L^u`*: an intermediate field lies in $`L^u` exactly when it lies
+in {lean}`L` and is fixed by $`G_K^u`. -/
 theorem le_upperRamificationSubextension_iff {u : ℝ}
     {E : IntermediateField K (AlgebraicClosure K)} :
     E ≤ L.upperRamificationSubextension O u ↔
       E ≤ L ∧ absoluteUpperRamificationGroup K O u ≤ E.fixingSubgroup :=
   le_inf_iff.trans (and_comm.trans (and_congr_right' (le_fixedField_iff_le_fixingSubgroup _ _)))
 
-/-- `G_K^u` fixes `L^u`. -/
+/-- $`G_K^u` fixes $`L^u`. -/
 theorem absoluteUpperRamificationGroup_le_fixingSubgroup_upperRamificationSubextension (u : ℝ) :
     absoluteUpperRamificationGroup K O u ≤
       (L.upperRamificationSubextension O u).fixingSubgroup :=
   (le_upperRamificationSubextension_iff.1 le_rfl).2
 
-/-- **`u ↦ L^u` is monotone**, since `G_K^u` decreases in `u`. -/
+/-- *$`u \mapsto L^u` is monotone*, since $`G_K^u` decreases in $`u`. -/
 theorem upperRamificationSubextension_mono : Monotone (L.upperRamificationSubextension O) :=
   fun _ _ huv ↦ le_upperRamificationSubextension_iff.2 ⟨upperRamificationSubextension_le _,
     (absoluteUpperRamificationGroup_antitone O huv).trans
       (absoluteUpperRamificationGroup_le_fixingSubgroup_upperRamificationSubextension _)⟩
 
-/-- **Below `-1`, `L^u` is the base field** for a separable `L / K` when every `K`-automorphism of
-`AlgebraicClosure K` preserves `O`, since then `G_K^u = G_K`. -/
+/-- *Below $`-1`, $`L^u` is the base field* for a separable $`L / K` when every
+{lean}`K`-automorphism of {lean}`AlgebraicClosure K` preserves {lean}`O`, since then $`G_K^u = G_K`.
+-/
 theorem upperRamificationSubextension_eq_bot_of_le_neg_one [Algebra.IsSeparable K L]
     (hO : O.decompositionSubgroup K = ⊤) {u : ℝ} (hu : u ≤ -1) :
     L.upperRamificationSubextension O u = ⊥ := by
@@ -164,7 +176,8 @@ theorem upperRamificationSubextension_eq_bot_of_le_neg_one [Algebra.IsSeparable 
     ((absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one O hu).trans hO).symm
     (absoluteUpperRamificationGroup_le_fixingSubgroup_upperRamificationSubextension u)
 
-/-- **The fixing subgroup of `L^u`** is `G_K^u ⊔ G_L` as soon as `G_K^u ⊔ G_L` is closed. -/
+/-- *The fixing subgroup of $`L^u`* is $`G_K^u \sqcup G_L` as soon as $`G_K^u \sqcup G_L` is closed.
+-/
 theorem fixingSubgroup_upperRamificationSubextension_of_isClosed {u : ℝ}
     (hu : IsClosed ((absoluteUpperRamificationGroup K O u ⊔ L.fixingSubgroup :
       Subgroup (Field.absoluteGaloisGroup K)) : Set (Field.absoluteGaloisGroup K))) :
@@ -172,7 +185,7 @@ theorem fixingSubgroup_upperRamificationSubextension_of_isClosed {u : ℝ}
       absoluteUpperRamificationGroup K O u ⊔ L.fixingSubgroup :=
   fixingSubgroup_fixedField_inf hu
 
-/-- **The fixing subgroup of `L^u`** is `G_K^u ⊔ G_L` for an APF extension `L / K`. -/
+/-- *The fixing subgroup of $`L^u`* is $`G_K^u \sqcup G_L` for an APF extension $`L / K`. -/
 theorem IsArithmeticallyProfinite.fixingSubgroup_upperRamificationSubextension
     (h : L.IsArithmeticallyProfinite O) (u : ℝ) :
     (L.upperRamificationSubextension O u).fixingSubgroup =
@@ -187,9 +200,9 @@ variable [IsDiscreteValuationRing (O.comap (algebraMap K (AlgebraicClosure K)))]
   [HenselianRing (O.comap (algebraMap K (AlgebraicClosure K)))
     (IsLocalRing.maximalIdeal (O.comap (algebraMap K (AlgebraicClosure K))))]
 
-/-- **Every finite subextension of `L / K` lies in `L^u` for all large `u`**, when the trace of `O`
-on `K` is a henselian discrete valuation ring: its fixing subgroup is open, and `G_K^u` converges
-to `1`. -/
+/-- *Every finite subextension of $`L / K` lies in $`L^u` for all large $`u`*, when the trace of
+{lean}`O` on {lean}`K` is a henselian discrete valuation ring: its fixing subgroup is open, and
+$`G_K^u` converges to $`1`. -/
 theorem eventually_le_upperRamificationSubextension
     {E : IntermediateField K (AlgebraicClosure K)} [FiniteDimensional K E] (hEL : E ≤ L) :
     ∀ᶠ u in atTop, E ≤ L.upperRamificationSubextension O u := by
@@ -197,8 +210,9 @@ theorem eventually_le_upperRamificationSubextension
     (E.fixingSubgroup_isOpen.mem_nhds E.fixingSubgroup.one_mem)] with u hu
   exact le_upperRamificationSubextension_iff.2 ⟨hEL, hu⟩
 
-/-- **The `L^u` exhaust `L`** when the trace of `O` on `K` is a henselian discrete valuation ring:
-every element of `L` generates a finite subextension, which lies in some `L^u`. -/
+/-- *The $`L^u` exhaust {lean}`L`* when the trace of {lean}`O` on {lean}`K` is a henselian discrete
+valuation ring: every element of {lean}`L` generates a finite subextension, which lies in some
+$`L^u`. -/
 theorem iSup_upperRamificationSubextension :
     ⨆ u : ℝ, L.upperRamificationSubextension O u = L := by
   refine le_antisymm (iSup_le upperRamificationSubextension_le) fun x hx ↦ ?_
@@ -213,7 +227,7 @@ section Separable
 
 variable [Algebra.IsSeparable K L]
 
-/-- **`L^u` is finite over `K`** for `L / K` separable and APF. -/
+/-- *$`L^u` is finite over {lean}`K`* for $`L / K` separable and APF. -/
 theorem IsArithmeticallyProfinite.finiteDimensional_upperRamificationSubextension
     (h : L.IsArithmeticallyProfinite O) (u : ℝ) :
     FiniteDimensional K (L.upperRamificationSubextension O u) := by
@@ -222,7 +236,7 @@ theorem IsArithmeticallyProfinite.finiteDimensional_upperRamificationSubextensio
   rw [h.fixingSubgroup_upperRamificationSubextension]
   exact h u
 
-/-- **The degree of `L^u` is the index of `G_K^u ⊔ G_L`** for `L / K` separable and APF. -/
+/-- *The degree of $`L^u` is the index of $`G_K^u \sqcup G_L`* for $`L / K` separable and APF. -/
 theorem IsArithmeticallyProfinite.finrank_upperRamificationSubextension
     (h : L.IsArithmeticallyProfinite O) (u : ℝ) :
     Module.finrank K (L.upperRamificationSubextension O u) =
@@ -233,11 +247,12 @@ theorem IsArithmeticallyProfinite.finrank_upperRamificationSubextension
   rw [← h.fixingSubgroup_upperRamificationSubextension]
   exact finrank_eq_fixingSubgroup_index_of_normal _
 
-/-- **APF extensions through their finite levels.** When every `K`-automorphism of
-`AlgebraicClosure K` preserves `O`, as when the trace of `O` on `K` is henselian, a separable
-`L / K` is APF exactly when every `L^u` is finite over `K`. Here `G_K^u` is normal, so
-`G_K^u ⊔ G_L` is the product of two compact subgroups, hence closed, and it is the fixing subgroup
-of `L^u`, which is open exactly when `L^u` is finite over `K`. -/
+/-- *APF extensions through their finite levels.* When every {lean}`K`-automorphism of
+{lean}`AlgebraicClosure K` preserves {lean}`O`, as when the trace of {lean}`O` on {lean}`K` is
+henselian, a separable $`L / K` is APF exactly when every $`L^u` is finite over {lean}`K`. Here
+$`G_K^u` is normal, so $`G_K^u \sqcup G_L` is the product of two compact subgroups, hence closed,
+and it is the fixing subgroup of $`L^u`, which is open exactly when $`L^u` is finite over {lean}`K`.
+-/
 theorem isArithmeticallyProfinite_iff_forall_finiteDimensional
     (hO : O.decompositionSubgroup K = ⊤) :
     L.IsArithmeticallyProfinite O ↔

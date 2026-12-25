@@ -13,46 +13,52 @@ import Mathlib.RingTheory.Trace.Quotient
 import TauCeti.NumberTheory.LocalField.Henselian
 import TauCeti.RingTheory.Norm.Henselian
 import TauCeti.RingTheory.Norm.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms in unramified extensions of local fields
 
-Let `L/K` be a finite unramified extension of nonarchimedean local fields. This file proves that
-the norm maps every step of the unit filtration of `L` onto the corresponding step of the unit
-filtration of `K`,
+Let $`L/K` be a finite unramified extension of nonarchimedean local fields. This file proves that
+the norm maps every step of the unit filtration of $`L` onto the corresponding step of the unit
+filtration of $`K`,
 
-`N_{L/K}(U(L,i)) = U(K,i)` for every `i : ℕ`,
+$`N_{L/K}(U(L,i)) = U(K,i)` for every $`i : \mathbb{N}`,
 
-and deduces the norm-equation criterion: an element `x` of `Kˣ` is a norm from `L` exactly when
-the residue degree `f(L/K)` divides `v_K(x)`. So `N_{L/K}(Lˣ) = π^{fℤ} × 𝒪[K]ˣ` for any
-uniformizer `π` of `K`, in the form that decides the norm equation one element at a time.
+and deduces the norm-equation criterion: an element $`x` of $`K^x` is a norm from $`L` exactly when
+the residue degree $`f(L/K)` divides $`v_K(x)`. So
+$`N_{L/K}(L^\times) = \pi^{f\mathbb{Z}} \times \mathcal{O}[K]^\times` for any uniformizer $`\pi` of
+$`K`, in the form that decides the norm equation one element at a time.
 
-The inclusion `N_{L/K}(U(L,i)) ⊆ U(K,i)` is the case `e(L/K) = 1` of the general inclusion
-`N_{L/K}(U(L, e i)) ⊆ U(K, i)`. Surjectivity is Hensel's lemma for the norm
-(`TauCeti.Algebra.exists_norm_eq_of_norm_sub_mem`), applied to the finite free `𝒪[K]`-algebra
-`𝒪[L]`, which is Henselian at every positive power of `𝓂[K]`. Its residual inputs hold because
-`𝓂[K] 𝒪[L] = 𝓂[L]`, so that `𝒪[L] ⧸ 𝓂[K] 𝒪[L]` is the residue field of `L`, a finite extension
-of the finite residue field of `K`: the norm of a finite extension of finite fields is surjective,
-which supplies the approximate solution at depth `0`, and its trace is surjective because the
-extension is separable, which supplies the unit of unit trace that Hensel's lemma needs. At
-positive depth `i` the approximate solution is `1`, and Hensel's lemma at `𝓂[K]^i` returns a
-solution congruent to `1` modulo `𝓂[K]^i 𝒪[L] = 𝓂[L]^i`.
+The inclusion $`N_{L/K}(U(L,i)) \subseteq U(K,i)` is the case $`e(L/K) = 1` of the general inclusion
+$`N_{L/K}(U(L, e i)) \subseteq U(K, i)`. Surjectivity is Hensel's lemma for the norm
+({name}`TauCeti.Algebra.exists_norm_eq_of_norm_sub_mem`), applied to the finite free
+$`\mathcal{O}[K]`-algebra $`\mathcal{O}[L]`, which is Henselian at every positive power of
+$`\mathcal{m}[K]`. Its residual inputs hold because
+$`\mathcal{m}[K] \mathcal{O}[L] = \mathcal{m}[L]`, so that
+$`\mathcal{O}[L] / \mathcal{m}[K] \mathcal{O}[L]` is the residue field of $`L`, a finite extension
+of the finite residue field of $`K`: the norm of a finite extension of finite fields is surjective,
+which supplies the approximate solution at depth $`0`, and its trace is surjective because the
+extension is separable, which supplies the unit of unit trace that Hensel's lemma needs. At positive
+depth $`i` the approximate solution is $`1`, and Hensel's lemma at $`\mathcal{m}[K]^i` returns a
+solution congruent to $`1` modulo $`\mathcal{m}[K]^i \mathcal{O}[L] = \mathcal{m}[L]^i`.
 
-⚠ Both statements fail for ramified extensions: at `L = ℚ_2(√2)` the norms of the units of
-`𝒪[L]` form a subgroup of index `2` in `ℤ_2ˣ`, and in general the norm carries `U(L,i)` only into
-a Herbrand-shifted step of the filtration of `K`.
+⚠ Both statements fail for ramified extensions: at $`L = \mathbb{Q}_2(\sqrt{2})` the norms of the
+units of $`\mathcal{O}[L]` form a subgroup of index $`2` in $`\mathbb{Z}_2^x`, and in general the
+norm carries $`U(L,i)` only into a Herbrand-shifted step of the filtration of $`K`.
 
 ## Main results
 
-* `TauCeti.map_normUnits_unitFiltration`: in an unramified extension the norm maps `U(L,i)` onto
-  `U(K,i)`, for every `i`.
-* `TauCeti.mem_normGroup_iff_dvd_normalizedValuation`: in an unramified extension `x ∈ Kˣ` is a
-  norm exactly when `f(L/K)` divides `v_K(x)`.
+* {forward}`TauCeti.map_normUnits_unitFiltration`: in an unramified extension the norm maps
+  $`U(L,i)` onto $`U(K,i)`, for every $`i`.
+* {forward}`TauCeti.mem_normGroup_iff_dvd_normalizedValuation`: in an unramified extension
+  $`x \in K^x` is a norm exactly when $`f(L/K)` divides $`v_K(x)`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7 and Chapter V, §1.
+* J.-P. Serre, _Local Fields_, Chapter V, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7 and Chapter V, §1.
 -/
 
 public section
@@ -69,7 +75,7 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 attribute [local instance] Ideal.Quotient.field
 
 omit [FiniteDimensional K L] in
-/-- In an unramified extension the ideal `𝓂[K] 𝒪[L]` is maximal. -/
+/-- In an unramified extension the ideal $`\mathcal{m}[K] \mathcal{O}[L]` is maximal. -/
 private theorem isMaximal_map_maximalIdeal :
     (𝓂[K].map (algebraMap 𝒪[K] 𝒪[L])).IsMaximal := by
   rw [IsUnramified.map_maximalIdeal (K := K)]
@@ -79,12 +85,13 @@ attribute [local instance] isMaximal_map_maximalIdeal
 
 omit [IsNonarchimedeanLocalField L] [ValuativeExtension K L] [FiniteDimensional K L]
   [IsUnramified K L] in
-/-- The residue ring `𝒪[K] ⧸ 𝓂[K]` is finite. -/
+/-- The residue ring $`\mathcal{O}[K] / \mathcal{m}[K]` is finite. -/
 private theorem finite_quotient_maximalIdeal : Finite (𝒪[K] ⧸ 𝓂[K]) :=
   inferInstanceAs (Finite 𝓀[K])
 
 omit [FiniteDimensional K L] [IsUnramified K L] in
-/-- `𝒪[L] ⧸ 𝓂[K] 𝒪[L]` is finite over `𝒪[K] ⧸ 𝓂[K]`. -/
+/-- $`\mathcal{O}[L] / \mathcal{m}[K] \mathcal{O}[L]` is finite over
+$`\mathcal{O}[K] / \mathcal{m}[K]`. -/
 private theorem moduleFinite_quotient :
     Module.Finite (𝒪[K] ⧸ 𝓂[K]) (𝒪[L] ⧸ 𝓂[K].map (algebraMap 𝒪[K] 𝒪[L])) :=
   Module.Finite.of_restrictScalars_finite 𝒪[K] _ _
@@ -92,7 +99,7 @@ private theorem moduleFinite_quotient :
 attribute [local instance] finite_quotient_maximalIdeal moduleFinite_quotient
 
 omit [FiniteDimensional K L] in
-/-- Every element of `𝒪[K]` is a norm from `𝒪[L]` modulo `𝓂[K]`. -/
+/-- Every element of $`\mathcal{O}[K]` is a norm from $`\mathcal{O}[L]` modulo $`\mathcal{m}[K]`. -/
 private theorem exists_norm_sub_mem_maximalIdeal (v : 𝒪[K]) :
     ∃ a : 𝒪[L], Algebra.norm 𝒪[K] a - v ∈ 𝓂[K] := by
   have := Module.finite_of_finite (𝒪[K] ⧸ 𝓂[K])
@@ -104,7 +111,7 @@ private theorem exists_norm_sub_mem_maximalIdeal (v : 𝒪[K]) :
   rw [← Algebra.norm_quotient_mk, ha]
 
 omit [FiniteDimensional K L] in
-/-- Some unit of `𝒪[L]` has a unit trace over `𝒪[K]`. -/
+/-- Some unit of $`\mathcal{O}[L]` has a unit trace over $`\mathcal{O}[K]`. -/
 private theorem exists_isUnit_trace :
     ∃ w : 𝒪[L], IsUnit w ∧ IsUnit (Algebra.trace 𝒪[K] 𝒪[L] w) := by
   obtain ⟨w, hw⟩ := Algebra.trace_surjective (𝒪[K] ⧸ 𝓂[K])
@@ -120,9 +127,9 @@ private theorem exists_isUnit_trace :
 
 omit [FiniteDimensional K L] in
 variable (K L) in
-/-- **The norm is surjective on every step of the unit filtration in an unramified extension.** If
-`L/K` is unramified, the norm maps `U(L,i)` onto `U(K,i)` for every `i : ℕ`:
-`N_{L/K}(U(L,i)) = U(K,i)`. At `i = 0` this is the surjectivity of the norm on units. -/
+/-- *The norm is surjective on every step of the unit filtration in an unramified extension.* If
+$`L/K` is unramified, the norm maps $`U(L,i)` onto $`U(K,i)` for every $`i : \mathbb{N}`:
+$`N_{L/K}(U(L,i)) = U(K,i)`. At $`i = 0` this is the surjectivity of the norm on units. -/
 @[simp]
 theorem map_normUnits_unitFiltration (i : ℕ) :
     (unitFiltration L i).map (Algebra.normUnits K) = unitFiltration K i := by
@@ -154,9 +161,9 @@ theorem map_normUnits_unitFiltration (i : ℕ) :
     refine ⟨Units.map (Subring.subtype 𝒪[L]).toMonoidHom hyu.unit,
       (mem_unitFiltration_succ_congr i _).2 (by simpa using hy1), Units.ext (by simpa using hyK)⟩
 
-/-- **The norm-equation criterion in an unramified extension.** If `L/K` is unramified, an
-element `x` of `Kˣ` is a norm from `L` exactly when the residue degree `f(L/K)` divides
-`v_K(x)`. -/
+/-- *The norm-equation criterion in an unramified extension.* If $`L/K` is unramified, an element
+{lean}`x` of $`K^x` is a norm from {lean}`L` exactly when the residue degree $`f(L/K)` divides
+$`v_K(x)`. -/
 theorem mem_normGroup_iff_dvd_normalizedValuation {x : Kˣ} :
     x ∈ normGroup K L ↔ (inertiaDegree K L : ℤ) ∣ (normalizedValuation K x).toAdd := by
   refine ⟨inertiaDegree_dvd_of_mem_normGroup L, fun ⟨m, hm⟩ ↦ ?_⟩

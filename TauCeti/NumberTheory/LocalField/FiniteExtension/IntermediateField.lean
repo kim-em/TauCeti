@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.LocalField.AlgebraicExtension.IntermediateField
 public import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-field structures on finite intermediate fields
@@ -24,27 +27,27 @@ they make the intermediate field a nonarchimedean local field.
 
 ## Main definitions
 
-* `TauCeti.finiteIntermediateFieldNormedField`: the spectral-norm structure on a finite
+* {forward}`TauCeti.finiteIntermediateFieldNormedField`: the spectral-norm structure on a finite
   intermediate field.
-* `TauCeti.finiteIntermediateFieldValuativeRel`: its valuative relation.
-* `TauCeti.finiteIntermediateFieldTopology`: its topology.
+* {forward}`TauCeti.finiteIntermediateFieldValuativeRel`: its valuative relation.
+* {forward}`TauCeti.finiteIntermediateFieldTopology`: its topology.
 
 ## Main results
 
-* `TauCeti.finiteIntermediateField_valuativeExtension`: the valuation extends the base
+* {forward}`TauCeti.finiteIntermediateField_valuativeExtension`: the valuation extends the base
   valuation.
-* `TauCeti.finiteIntermediateField_isValuativeTopology`: the topology is induced by the
+* {forward}`TauCeti.finiteIntermediateField_isValuativeTopology`: the topology is induced by the
   valuation.
-* `TauCeti.finiteIntermediateField_isNonarchimedeanLocalField`: the intermediate field is a
+* {forward}`TauCeti.finiteIntermediateField_isNonarchimedeanLocalField`: the intermediate field is a
   nonarchimedean local field.
-* `IntermediateField.valuativeExtension_of_isNonarchimedeanLocalField`: when the ambient field
-  is itself a nonarchimedean local field extending `K`, this holds for every compatible
+* {forward}`IntermediateField.valuativeExtension_of_isNonarchimedeanLocalField`: when the ambient
+  field is itself a nonarchimedean local field extending $`K`, this holds for every compatible
   intermediate field, and is an instance.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §2.
 -/
 
 public section
@@ -56,21 +59,21 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable (Ω : Type*) [Field Ω] [Algebra K Ω]
 
-/-- The spectral-norm structure on a finite intermediate field `M/K`, constructed without
+/-- The spectral-norm structure on a finite intermediate field $`M/K`, constructed without
 requiring a norm, topology, or valuative relation on the ambient field. -/
 @[implicit_reducible]
 def finiteIntermediateFieldNormedField (M : IntermediateField K Ω) [Module.Finite K M] :
     NormedField M :=
   algebraicExtensionNormedField K M
 
-/-- The valuative relation defined by the spectral norm on a finite intermediate field `M/K`.
+/-- The valuative relation defined by the spectral norm on a finite intermediate field $`M/K`.
 It is a named structure so consumers can install it locally without creating instance diamonds. -/
 @[implicit_reducible]
 def finiteIntermediateFieldValuativeRel (M : IntermediateField K Ω) [Module.Finite K M] :
     ValuativeRel M :=
   algebraicExtensionValuativeRel K M
 
-/-- The topology defined by the spectral norm on a finite intermediate field `M/K`. -/
+/-- The topology defined by the spectral norm on a finite intermediate field $`M/K`. -/
 @[implicit_reducible]
 def finiteIntermediateFieldTopology (M : IntermediateField K Ω) [Module.Finite K M] :
     TopologicalSpace M :=
@@ -101,11 +104,11 @@ theorem finiteIntermediateField_isNonarchimedeanLocalField
   finiteExtension_isNonarchimedeanLocalField K M
 
 variable {K Ω} in
-/-- **A local field is a valuative extension of its compatible intermediate fields.** For an
-extension `Ω / K` of nonarchimedean local fields and an intermediate field `E` carrying a valuative
-relation extending that of `K`, the valuative relation of `Ω` extends that of `E`. The extension
-`Ω / K` is automatically finite, so `E / K` is algebraic and
-`IntermediateField.valuativeExtension` applies. -/
+/-- *A local field is a valuative extension of its compatible intermediate fields.* For an extension
+$`\Omega / K` of nonarchimedean local fields and an intermediate field {lean}`E` carrying a
+valuative relation extending that of {lean}`K`, the valuative relation of {lean}`Ω` extends that of
+{lean}`E`. The extension $`\Omega / K` is automatically finite, so $`E / K` is algebraic and
+{name}`IntermediateField.valuativeExtension` applies. -/
 instance _root_.IntermediateField.valuativeExtension_of_isNonarchimedeanLocalField
     [ValuativeRel Ω] [TopologicalSpace Ω] [IsNonarchimedeanLocalField Ω] [ValuativeExtension K Ω]
     (E : IntermediateField K Ω) [ValuativeRel E] [ValuativeExtension K E] :

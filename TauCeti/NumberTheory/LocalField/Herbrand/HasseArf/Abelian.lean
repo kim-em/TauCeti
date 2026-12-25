@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.LocalField.Herbrand.CyclicReduction
 public import TauCeti.NumberTheory.LocalField.Herbrand.HasseArf.CyclicPGroup
 public import TauCeti.NumberTheory.LocalField.Herbrand.PPrimary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse--Arf theorem
@@ -23,12 +26,12 @@ follows from the norm-conductor form of Hasse--Arf.
 
 ## Main result
 
-* `TauCeti.LocalFieldsRamification.hasseArf`: every upper ramification break of a finite abelian
-  extension is integral.
+* {forward}`TauCeti.LocalFieldsRamification.hasseArf`: every upper ramification break of a finite
+  abelian extension is integral.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §7.
 -/
 
 public section
@@ -45,7 +48,7 @@ variable (K : Type u) (L : Type v) [Field K] [ValuativeRel K] [TopologicalSpace 
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Module.Finite K L] [IsAbelianGalois K L]
 
-/-- **Hasse--Arf.** Every upper ramification break of a finite abelian Galois extension of
+/-- *Hasse--Arf.* Every upper ramification break of a finite abelian Galois extension of
 nonarchimedean local fields is an integer. -/
 theorem hasseArf {w : RamificationIndexDomain} (hw : UpperJump K L w) :
     ∃ z : ℤ, (w : ℝ) = z := by

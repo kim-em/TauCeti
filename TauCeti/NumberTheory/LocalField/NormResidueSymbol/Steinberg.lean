@@ -12,52 +12,63 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.Kummer.Cyclic
 import TauCeti.FieldTheory.Kummer.Degree
 import TauCeti.FieldTheory.Kummer.Steinberg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin norm criterion, Steinberg relation, and skew symmetry of the norm-residue symbol
 
-Let `K` be a nonarchimedean local field containing the `n`-th roots of unity. The degree-`n`
-norm-residue symbol `normResidueSymbol K n a b ∈ rootsOfUnity n K` of
-`TauCeti.NumberTheory.LocalField.NormResidueSymbol.Basic` puts `a` in the local Artin map and `b`
-under the `n`-th radical. Because `a` enters directly through `artinMap K`, local reciprocity for
-the cyclic radical extension `L = K(ⁿ√b)` immediately characterizes when `(a, b) = 1` in the first
-argument (`normResidueSymbol_eq_one_iff_mem_normGroup`):
+Let $`K` be a nonarchimedean local field containing the $`n`-th roots of unity. The degree-$`n`
+norm-residue symbol
+$`\operatorname{normResidueSymbol}(K, n, a, b) \in \operatorname{rootsOfUnity}(n, K)` of
+{module}`TauCeti.NumberTheory.LocalField.NormResidueSymbol.Basic` puts $`a` in the local Artin map
+and $`b` under the $`n`-th radical. Because $`a` enters directly through
+$`\operatorname{artinMap}(K)`, local reciprocity for the cyclic radical extension
+$`L = K(\sqrt[n]{b})` immediately characterizes when $`(a, b) = 1` in the first argument
+({forward (full := TauCeti.normResidueSymbol_eq_one_iff_mem_normGroup)}`normResidueSymbol_eq_one_iff_mem_normGroup`):
 
-`(a, b) = 1 ↔ a ∈ N_{L/K}(Lˣ)`.
+$`(a, b) = 1 \leftrightarrow a \in N_{L/K}(L^x)`.
 
 Combining this Artin norm criterion with the field-theoretic Steinberg norm identity of
-`TauCeti.FieldTheory.Kummer.Steinberg` (`xⁿ - b ∈ N_{L/K}(Lˣ)`) gives `(xⁿ - b, b) = 1` whenever
-`xⁿ - b ∈ Kˣ`. Specializing to `x = 1` and `x = 0` yields the **Steinberg relation** `(a, b) = 1`
-for `a + b = 1` (`normResidueSymbol_eq_one_of_add_eq_one`) and `(-a, a) = 1`
-(`normResidueSymbol_neg_self_left`), hence `(a, a) = (-1, a)` of order dividing `2`. Expanding
-`(-(a * b), a * b) = 1` then yields **skew symmetry** `(b, a) = (a, b)⁻¹`
-(`normResidueSymbol_swap`), which transposes the norm criterion to the radical argument
-(`normResidueSymbol_eq_one_iff_mem_normGroup_of_pow_eq_left`).
+{module}`TauCeti.FieldTheory.Kummer.Steinberg` ($`x^n - b \in N_{L/K}(L^x)`) gives
+$`(x^n - b, b) = 1` whenever $`x^n - b \in K^x`. Specializing to $`x = 1` and $`x = 0` yields the
+*Steinberg relation* $`(a, b) = 1` for $`a + b = 1`
+({forward (full := TauCeti.normResidueSymbol_eq_one_of_add_eq_one)}`normResidueSymbol_eq_one_of_add_eq_one`)
+and $`(-a, a) = 1`
+({forward (full := TauCeti.normResidueSymbol_neg_self_left)}`normResidueSymbol_neg_self_left`),
+hence $`(a, a) = (-1, a)` of order dividing $`2`. Expanding $`(-(a \cdot b), a \cdot b) = 1` then
+yields *skew symmetry* $`(b, a) = (a, b)^{-1}`
+({forward (full := TauCeti.normResidueSymbol_swap)}`normResidueSymbol_swap`), which transposes the
+norm criterion to the radical argument
+({forward (full := TauCeti.normResidueSymbol_eq_one_iff_mem_normGroup_of_pow_eq_left)}`normResidueSymbol_eq_one_iff_mem_normGroup_of_pow_eq_left`).
 
 ## Main results
 
-* `TauCeti.normResidueSymbol_eq_one_iff_mem_normGroup`,
-  `TauCeti.normResidueSymbol_eq_one_iff_mem_normGroup_of_pow_eq_left`: the norm criterion in both
-  arguments, `(a, b) = 1 ↔ a ∈ normGroup K K(ⁿ√b)` and `(a, b) = 1 ↔ b ∈ normGroup K K(ⁿ√a)`.
-* `TauCeti.normResidueSymbol_eq_one_of_eq_pow_sub_left`,
-  `TauCeti.normResidueSymbol_eq_one_of_eq_pow_sub_right`, and
-  `TauCeti.normResidueSymbol_eq_one_of_add_eq_one`: `(xⁿ - b, b) = 1`, `(a, xⁿ - a) = 1`, and the
-  Steinberg relation `(a, b) = 1` for `(a : K) + b = 1`.
-* `TauCeti.normResidueSymbol_neg_self_left`, `TauCeti.normResidueSymbol_neg_self_right`:
-  `(-a, a) = 1` and `(a, -a) = 1`.
-* `TauCeti.normResidueSymbol_mul_swap`, `TauCeti.normResidueSymbol_swap`,
-  `TauCeti.normResidueSymbolPairing_mul_swap`, `TauCeti.normResidueSymbolPairing_swap`: skew
-  symmetry `(a, b) * (b, a) = 1` and `(b, a) = (a, b)⁻¹` on units and on power classes.
-* `TauCeti.normResidueSymbol_self_eq_normResidueSymbol_neg_one_left`,
-  `TauCeti.normResidueSymbol_self_eq_normResidueSymbol_neg_one_right`,
-  `TauCeti.normResidueSymbol_self_sq`, `TauCeti.normResidueSymbol_self_of_odd`:
-  `(a, a) = (-1, a) = (a, -1)`, `(a, a)² = 1`, and `(a, a) = 1` for odd `n`.
+* {forward}`TauCeti.normResidueSymbol_eq_one_iff_mem_normGroup`,
+  {forward}`TauCeti.normResidueSymbol_eq_one_iff_mem_normGroup_of_pow_eq_left`: the norm criterion
+  in both arguments, $`(a, b) = 1 \iff a \in \operatorname{normGroup}(K, K(\sqrt[n]{b}))` and
+  $`(a, b) = 1 \iff b \in \operatorname{normGroup}(K, K(\sqrt[n]{a}))`.
+* {forward}`TauCeti.normResidueSymbol_eq_one_of_eq_pow_sub_left`,
+  {forward}`TauCeti.normResidueSymbol_eq_one_of_eq_pow_sub_right`, and
+  {forward}`TauCeti.normResidueSymbol_eq_one_of_add_eq_one`: $`(x^n - b, b) = 1`,
+  $`(a, x^n - a) = 1`, and the Steinberg relation $`(a, b) = 1` for $`(a : K) + b = 1`.
+* {forward}`TauCeti.normResidueSymbol_neg_self_left`,
+  {forward}`TauCeti.normResidueSymbol_neg_self_right`: $`(-a, a) = 1` and $`(a, -a) = 1`.
+* {forward}`TauCeti.normResidueSymbol_mul_swap`, {forward}`TauCeti.normResidueSymbol_swap`,
+  {forward}`TauCeti.normResidueSymbolPairing_mul_swap`,
+  {forward}`TauCeti.normResidueSymbolPairing_swap`: skew symmetry $`(a, b) \cdot (b, a) = 1` and
+  $`(b, a) = (a, b)^{-1}` on units and on power classes.
+* {forward}`TauCeti.normResidueSymbol_self_eq_normResidueSymbol_neg_one_left`,
+  {forward}`TauCeti.normResidueSymbol_self_eq_normResidueSymbol_neg_one_right`,
+  {forward}`TauCeti.normResidueSymbol_self_sq`, {forward}`TauCeti.normResidueSymbol_self_of_odd`:
+  $`(a, a) = (-1, a) = (a, -1)`, $`(a, a)^2 = 1`, and $`(a, a) = 1` for odd $`n`.
 
 ## References
 
-* I. B. Fesenko and S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., AMS Translations
+* I. B. Fesenko and S. V. Vostokov, _Local Fields and Their Extensions_, 2nd ed., AMS Translations
   of Mathematical Monographs 121 (2002), Chapter IV, §5, (5.1) Proposition (1)–(5), pp. 143–144.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter III, §4, Theorem 4.4.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter III, §4, Theorem 4.4.
 -/
 
 public section
@@ -73,9 +84,9 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-! ### The norm criterion in the Artin argument -/
 
-/-- **The norm criterion in the Artin argument.** Let `L = K(s)` be a finite radical extension
-generated over `K` by an element `s ∈ L` with `sⁿ = b`. Then `(a, b) = 1` if and only if `a` lies
-in the norm subgroup `N_{L/K}(Lˣ)`. -/
+/-- *The norm criterion in the Artin argument.* Let $`L = K(s)` be a finite radical extension
+generated over {lean}`K` by an element $`s \in L` with $`s^n = b`. Then $`(a, b) = 1` if and only if
+{lean}`a` lies in the norm subgroup $`N_{L/K}(L^x)`. -/
 theorem normResidueSymbol_eq_one_iff_mem_normGroup {L : Type*} [Field L] [Algebra K L]
     [FiniteDimensional K L] (a b : Kˣ) {s : L} (hs : s ^ n = algebraMap K L b)
     (hgen : K⟮s⟯ = ⊤) :
@@ -96,8 +107,8 @@ theorem normResidueSymbol_eq_one_iff_mem_normGroup {L : Type*} [Field L] [Algebr
     simp [hact, h]
   · simpa [h, hs0] using hact.symm
 
-/-- In any field extension `E/K` containing an `n`-th root `β` of `b`, `(a, b) = 1` holds if and
-only if `a` is a unit norm from `K⟮β⟯`. -/
+/-- In any field extension $`E/K` containing an {lean}`n`-th root {lean}`β` of {lean}`b`,
+$`(a, b) = 1` holds if and only if {lean}`a` is a unit norm from {lean}`K⟮β⟯`. -/
 theorem normResidueSymbol_eq_one_iff_mem_range_normUnits_adjoin {E : Type*} [Field E]
     [Algebra K E] (a b : Kˣ) {β : E} (hβ : β ^ n = algebraMap K E b) :
     normResidueSymbol K n a b = 1 ↔ a ∈ (Algebra.normUnits K : K⟮β⟯ˣ →* Kˣ).range := by
@@ -109,8 +120,8 @@ theorem normResidueSymbol_eq_one_iff_mem_range_normUnits_adjoin {E : Type*} [Fie
 
 /-! ### The Steinberg relation and skew symmetry -/
 
-/-- **Radical difference relation in the Artin argument.** For `x ∈ K` and `u, b ∈ Kˣ` with
-`u = xⁿ - b`, the norm-residue symbol `(u, b)` is `1`. -/
+/-- *Radical difference relation in the Artin argument.* For $`x \in K` and $`u, b \in K^x` with
+$`u = x^n - b`, the norm-residue symbol $`(u, b)` is $`1`. -/
 theorem normResidueSymbol_eq_one_of_eq_pow_sub_left {x : K} {u b : Kˣ} (hu : (u : K) = x ^ n - b) :
     normResidueSymbol K n u b = 1 := by
   obtain ⟨β, hβ⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K (AlgebraicClosure K) b)
@@ -121,26 +132,27 @@ theorem normResidueSymbol_eq_one_of_eq_pow_sub_left {x : K} {u b : Kˣ} (hu : (u
   exact (normResidueSymbol_eq_one_iff_mem_normGroup u b ht hgen).2
     (mem_normGroup_of_eq_pow_sub_of_pow_eq hu ht hgen)
 
-/-- **The Steinberg relation for the norm-residue symbol.** If `a, b ∈ Kˣ` satisfy `a + b = 1` in
-`K`, then `(a, b) = 1`. -/
+/-- *The Steinberg relation for the norm-residue symbol.* If $`a, b \in K^x` satisfy $`a + b = 1` in
+{lean}`K`, then $`(a, b) = 1`. -/
 theorem normResidueSymbol_eq_one_of_add_eq_one {a b : Kˣ} (hab : (a : K) + b = 1) :
     normResidueSymbol K n a b = 1 :=
   normResidueSymbol_eq_one_of_eq_pow_sub_left (x := 1) (by rw [one_pow]; linear_combination hab)
 
-/-- For `a ∈ Kˣ` with `1 - (a : K) ≠ 0`, the unit `1 - a` pairs trivially on the left with `a`. -/
+/-- For $`a \in K^x` with $`1 - (a : K) \ne 0`, the unit $`1 - a` pairs trivially on the left with
+{lean}`a`. -/
 @[simp]
 theorem normResidueSymbol_unitsMk0_one_sub_left {a : Kˣ} (ha : 1 - (a : K) ≠ 0) :
     normResidueSymbol K n (Units.mk0 (1 - (a : K)) ha) a = 1 :=
   normResidueSymbol_eq_one_of_add_eq_one (by simp)
 
-/-- **Triviality on `(-a, a)`.** For every `a ∈ Kˣ`, `(-a, a) = 1`. -/
+/-- *Triviality on $`(-a, a)`.* For every $`a \in K^x`, $`(-a, a) = 1`. -/
 @[simp]
 theorem normResidueSymbol_neg_self_left (a : Kˣ) :
     normResidueSymbol K n (-a) a = 1 :=
   normResidueSymbol_eq_one_of_eq_pow_sub_left (x := 0) (by simp [zero_pow (NeZero.ne n)])
 
-/-- **Skew symmetry of the norm-residue symbol, product form.** For all `a, b ∈ Kˣ`,
-`(a, b) * (b, a) = 1`. -/
+/-- *Skew symmetry of the norm-residue symbol, product form.* For all $`a, b \in K^x`,
+$`(a, b) \cdot (b, a) = 1`. -/
 @[simp]
 theorem normResidueSymbol_mul_swap (a b : Kˣ) :
     normResidueSymbol K n a b * normResidueSymbol K n b a = 1 := by
@@ -161,8 +173,8 @@ theorem normResidueSymbol_mul_swap (a b : Kˣ) :
       ac_rfl
     _ = 1 := hab
 
-/-- **Skew symmetry of the norm-residue symbol.** Swapping the two arguments inverts the symbol:
-`(b, a) = (a, b)⁻¹`. -/
+/-- *Skew symmetry of the norm-residue symbol.* Swapping the two arguments inverts the symbol:
+$`(b, a) = (a, b)^{-1}`. -/
 theorem normResidueSymbol_swap (a b : Kˣ) :
     normResidueSymbol K n b a = (normResidueSymbol K n a b)⁻¹ :=
   mul_eq_one_iff_eq_inv'.1 (normResidueSymbol_mul_swap a b)
@@ -172,43 +184,44 @@ theorem normResidueSymbol_eq_one_comm (a b : Kˣ) :
     normResidueSymbol K n a b = 1 ↔ normResidueSymbol K n b a = 1 := by
   rw [normResidueSymbol_swap, inv_eq_one]
 
-/-- **The norm criterion in the radical argument.** Let `L = K(s)` be a finite radical extension
-generated over `K` by an element `s ∈ L` with `sⁿ = a`. Then `(a, b) = 1` if and only if
-`b ∈ N_{L/K}(Lˣ)`. -/
+/-- *The norm criterion in the radical argument.* Let $`L = K(s)` be a finite radical extension
+generated over {lean}`K` by an element $`s \in L` with $`s^n = a`. Then $`(a, b) = 1` if and only if
+$`b \in N_{L/K}(L^x)`. -/
 theorem normResidueSymbol_eq_one_iff_mem_normGroup_of_pow_eq_left {L : Type*} [Field L]
     [Algebra K L] [FiniteDimensional K L] (a b : Kˣ) {s : L} (hs : s ^ n = algebraMap K L a)
     (hgen : K⟮s⟯ = ⊤) :
     normResidueSymbol K n a b = 1 ↔ b ∈ normGroup K L :=
   (normResidueSymbol_eq_one_comm a b).trans (normResidueSymbol_eq_one_iff_mem_normGroup b a hs hgen)
 
-/-- In any field extension `E/K` containing an `n`-th root `α` of `a`, `(a, b) = 1` holds if and
-only if `b` is a unit norm from `K⟮α⟯`. -/
+/-- In any field extension $`E/K` containing an {lean}`n`-th root {lean}`α` of {lean}`a`,
+$`(a, b) = 1` holds if and only if {lean}`b` is a unit norm from {lean}`K⟮α⟯`. -/
 theorem normResidueSymbol_eq_one_iff_mem_range_normUnits_adjoin_of_pow_eq_left {E : Type*}
     [Field E] [Algebra K E] (a b : Kˣ) {α : E} (hα : α ^ n = algebraMap K E a) :
     normResidueSymbol K n a b = 1 ↔ b ∈ (Algebra.normUnits K : K⟮α⟯ˣ →* Kˣ).range :=
   (normResidueSymbol_eq_one_comm a b).trans
     (normResidueSymbol_eq_one_iff_mem_range_normUnits_adjoin b a hα)
 
-/-- **Radical difference relation in the radical argument.** For `x ∈ K` and `a, u ∈ Kˣ` with
-`u = xⁿ - a`, the norm-residue symbol `(a, u)` is `1`. -/
+/-- *Radical difference relation in the radical argument.* For $`x \in K` and $`a, u \in K^x` with
+$`u = x^n - a`, the norm-residue symbol $`(a, u)` is $`1`. -/
 theorem normResidueSymbol_eq_one_of_eq_pow_sub_right {x : K} {a u : Kˣ} (hu : (u : K) = x ^ n - a) :
     normResidueSymbol K n a u = 1 :=
   (normResidueSymbol_eq_one_comm u a).1 (normResidueSymbol_eq_one_of_eq_pow_sub_left hu)
 
-/-- For `a ∈ Kˣ` with `1 - (a : K) ≠ 0`, the unit `1 - a` pairs trivially on the right with `a`. -/
+/-- For $`a \in K^x` with $`1 - (a : K) \ne 0`, the unit $`1 - a` pairs trivially on the right with
+{lean}`a`. -/
 @[simp]
 theorem normResidueSymbol_unitsMk0_one_sub_right {a : Kˣ} (ha : 1 - (a : K) ≠ 0) :
     normResidueSymbol K n a (Units.mk0 (1 - (a : K)) ha) = 1 :=
   (normResidueSymbol_eq_one_comm _ a).1 (normResidueSymbol_unitsMk0_one_sub_left ha)
 
-/-- **Triviality on `(a, -a)`.** For every `a ∈ Kˣ`, `(a, -a) = 1`. -/
+/-- *Triviality on $`(a, -a)`.* For every $`a \in K^x`, $`(a, -a) = 1`. -/
 @[simp]
 theorem normResidueSymbol_neg_self_right (a : Kˣ) :
     normResidueSymbol K n a (-a) = 1 :=
   (normResidueSymbol_eq_one_comm (-a) a).1 (normResidueSymbol_neg_self_left a)
 
-/-- **Diagonal value of the norm-residue symbol, left form.** For every `a ∈ Kˣ`,
-`(a, a) = (-1, a)`. -/
+/-- *Diagonal value of the norm-residue symbol, left form.* For every $`a \in K^x`,
+$`(a, a) = (-1, a)`. -/
 theorem normResidueSymbol_self_eq_normResidueSymbol_neg_one_left (a : Kˣ) :
     normResidueSymbol K n a a = normResidueSymbol K n (-1) a := by
   have h1 : normResidueSymbol K n (-1) a * normResidueSymbol K n a a = 1 := by
@@ -217,20 +230,21 @@ theorem normResidueSymbol_self_eq_normResidueSymbol_neg_one_left (a : Kˣ) :
     rw [← normResidueSymbol_inv_left, inv_neg, inv_one]
   rw [mul_eq_one_iff_eq_inv'.1 h1, hinv]
 
-/-- **Diagonal value of the norm-residue symbol, right form.** For every `a ∈ Kˣ`,
-`(a, a) = (a, -1)`. -/
+/-- *Diagonal value of the norm-residue symbol, right form.* For every $`a \in K^x`,
+$`(a, a) = (a, -1)`. -/
 theorem normResidueSymbol_self_eq_normResidueSymbol_neg_one_right (a : Kˣ) :
     normResidueSymbol K n a a = normResidueSymbol K n a (-1) := by
   rw [normResidueSymbol_swap (-1) a, ← normResidueSymbol_inv_left, inv_neg, inv_one,
     normResidueSymbol_self_eq_normResidueSymbol_neg_one_left]
 
-/-- Every diagonal value `(a, a)` of the norm-residue symbol has square `1`. -/
+/-- Every diagonal value $`(a, a)` of the norm-residue symbol has square $`1`. -/
 @[simp]
 theorem normResidueSymbol_self_sq (a : Kˣ) :
     normResidueSymbol K n a a ^ 2 = 1 := by
   rw [sq, ← normResidueSymbol_mul_swap a a]
 
-/-- When `n` is odd, the norm-residue symbol is alternating: `(a, a) = 1` for every `a ∈ Kˣ`. -/
+/-- When {lean}`n` is odd, the norm-residue symbol is alternating: $`(a, a) = 1` for every
+$`a \in K^x`. -/
 theorem normResidueSymbol_self_of_odd (hn : Odd n) (a : Kˣ) :
     normResidueSymbol K n a a = 1 := by
   obtain ⟨k, hk⟩ := hn
@@ -240,7 +254,7 @@ theorem normResidueSymbol_self_of_odd (hn : Odd n) (a : Kˣ) :
 
 /-! ### Skew symmetry on power classes -/
 
-/-- Skew symmetry of `normResidueSymbolPairing` on `Kˣ ⧸ (Kˣ)ⁿ`, in product form. -/
+/-- Skew symmetry of {name}`normResidueSymbolPairing` on $`K^x / (K^x)^n`, in product form. -/
 @[simp]
 theorem normResidueSymbolPairing_mul_swap (x y : powerClassQuotient Kˣ n) :
     normResidueSymbolPairing x y * normResidueSymbolPairing y x = 1 := by
@@ -249,18 +263,18 @@ theorem normResidueSymbolPairing_mul_swap (x y : powerClassQuotient Kˣ n) :
   simpa only [powerClassHom_apply, normResidueSymbolPairing_mk] using
     normResidueSymbol_mul_swap (n := n) a b
 
-/-- Skew symmetry of `normResidueSymbolPairing` on `Kˣ ⧸ (Kˣ)ⁿ`. -/
+/-- Skew symmetry of {name}`normResidueSymbolPairing` on $`K^x / (K^x)^n`. -/
 theorem normResidueSymbolPairing_swap (x y : powerClassQuotient Kˣ n) :
     normResidueSymbolPairing y x = (normResidueSymbolPairing x y)⁻¹ :=
   mul_eq_one_iff_eq_inv'.1 (normResidueSymbolPairing_mul_swap x y)
 
-/-- Every diagonal value of `normResidueSymbolPairing` has square `1`. -/
+/-- Every diagonal value of {name}`normResidueSymbolPairing` has square $`1`. -/
 @[simp]
 theorem normResidueSymbolPairing_self_sq (x : powerClassQuotient Kˣ n) :
     normResidueSymbolPairing x x ^ 2 = 1 := by
   rw [sq, ← normResidueSymbolPairing_mul_swap x x]
 
-/-- When `n` is odd, `normResidueSymbolPairing` is alternating on `Kˣ ⧸ (Kˣ)ⁿ`. -/
+/-- When {lean}`n` is odd, {name}`normResidueSymbolPairing` is alternating on $`K^x / (K^x)^n`. -/
 theorem normResidueSymbolPairing_self_of_odd (hn : Odd n) (x : powerClassQuotient Kˣ n) :
     normResidueSymbolPairing x x = 1 := by
   obtain ⟨a, rfl⟩ := powerClassHom_surjective Kˣ n x

@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.Unramified.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit norms in an unramified quadratic basis
 
-Let `L/K` be an unramified quadratic extension of nonarchimedean local fields, and let `(1, ω)` be
-a basis of `𝒪[L]` over `𝒪[K]`, with `T = Tr(ω)` and `N = N(ω)`. The norm of `x + y ω` is the
-binary form `x² + T x y + N y²`. Modulo `𝓂[K]` this is the norm form of the residue extension
-`𝓀[L]/𝓀[K]` in the basis given by `1` and the residue of `ω`, which is anisotropic. So the value
-`x² + T x y + N y²` is a unit exactly when the pair `(x, y)` is primitive, that is when `x` or `y`
-is a unit.
+Let $`L/K` be an unramified quadratic extension of nonarchimedean local fields, and let
+$`(1, \omega)` be a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`, with
+$`T = \operatorname{Tr}(\omega)` and $`N = N(\omega)`. The norm of $`x + y \omega` is the binary
+form $`x^2 + T x y + N y^2`. Modulo $`\mathcal{m}[K]` this is the norm form of the residue extension
+$`\mathcal{k}[L]/\mathcal{k}[K]` in the basis given by $`1` and the residue of $`\omega`, which is
+anisotropic. So the value $`x^2 + T x y + N y^2` is a unit exactly when the pair $`(x, y)` is
+primitive, that is when $`x` or $`y` is a unit.
 
 This is the unramified counterpart of
-`TauCeti.isUnit_norm_iff_eisensteinQuadraticBasis_repr_zero`, where only the first coordinate
-decides. It applies to the bases `(1, (√a - b)/s)` of
-`TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit_discrim`. These include the basis
-`(1, (√u - b)/π^e)` for the nonsquare unit `u` of maximal quadratic defect, and the basis
-`(1, √a)` for a nonsquare unit `a` in odd residue characteristic.
+{name (scope := "TauCeti.NumberTheory.LocalField.Norm.Eisenstein")}`TauCeti.isUnit_norm_iff_eisensteinQuadraticBasis_repr_zero`,
+where only the first coordinate decides. It applies to the bases $`(1, (\sqrt{a} - b)/s)` of
+{name}`TauCeti.exists_basis_integerRing_of_sq_eq_of_isUnit_discrim`. These include the basis
+$`(1, (\sqrt{u} - b)/\pi^e)` for the nonsquare unit $`u` of maximal quadratic defect, and the basis
+$`(1, \sqrt{a})` for a nonsquare unit $`a` in odd residue characteristic.
 
 ## Main results
 
-* `Module.Basis.isUnit_sq_add_mul_mul_trace_add_sq_mul_norm_iff`: in a basis `(1, ω)` of `𝒪[L]`
-  over `𝒪[K]` for an unramified quadratic `L/K`, the value `x² + x y T + y² N` is a unit exactly
-  when `x` or `y` is a unit.
-* `TauCeti.isUnit_sq_add_mul_mul_trace_add_sq_mul_norm_iff_of_isUnit_discrim`: the same for an
-  integer `ω` of `L` whose discriminant `Tr(ω)² - 4 N(ω)` is a unit.
+* {forward}`Module.Basis.isUnit_sq_add_mul_mul_trace_add_sq_mul_norm_iff`: in a basis $`(1, \omega)`
+  of $`\mathcal{O}[L]` over $`\mathcal{O}[K]` for an unramified quadratic $`L/K`, the value
+  $`x^2 + x y T + y^2 N` is a unit exactly when $`x` or $`y` is a unit.
+* {forward}`TauCeti.isUnit_sq_add_mul_mul_trace_add_sq_mul_norm_iff_of_isUnit_discrim`: the same for
+  an integer $`\omega` of $`L` whose discriminant $`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` is a
+  unit.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
 -/
 
 public section
@@ -48,10 +53,11 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace Module.Basis
 
-/-- **Primitive pairs have unit norm in an unramified quadratic extension** (O'Meara §63A). Let
-`L/K` be unramified and let `(1, ω)` be a basis of `𝒪[L]` over `𝒪[K]`, with `T = Tr(ω)` and
-`N = N(ω)`. For `x y : 𝒪[K]`, the norm `x² + x y T + y² N` of `x + y ω` is a unit exactly when
-`x` or `y` is a unit. -/
+/-- *Primitive pairs have unit norm in an unramified quadratic extension* (O'Meara §63A). Let $`L/K`
+be unramified and let $`(1, \omega)` be a basis of $`\mathcal{O}[L]` over $`\mathcal{O}[K]`, with
+$`T = \operatorname{Tr}(\omega)` and $`N = N(\omega)`. For $`x y : \mathcal{O}[K]`, the norm
+$`x^2 + x y T + y^2 N` of $`x + y \omega` is a unit exactly when {lean}`x` or {lean}`y` is a unit.
+-/
 theorem isUnit_sq_add_mul_mul_trace_add_sq_mul_norm_iff [TauCeti.IsUnramified K L]
     (B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L]) (hB : B 0 = 1) (x y : 𝒪[K]) :
     IsUnit (x ^ 2 + x * y * Algebra.trace 𝒪[K] 𝒪[L] (B 1) +
@@ -69,9 +75,11 @@ namespace TauCeti
 
 variable [Algebra.IsQuadraticExtension K L]
 
-/-- **Primitive pairs have unit norm at a unit discriminant** (O'Meara §63A). If `ω ∈ 𝒪[L]` has
-discriminant `Tr(ω)² - 4 N(ω)` a unit of `𝒪[K]`, then for `x y : 𝒪[K]` the norm
-`x² + x y Tr(ω) + y² N(ω)` of `x + y ω` is a unit exactly when `x` or `y` is a unit. -/
+/-- *Primitive pairs have unit norm at a unit discriminant* (O'Meara §63A). If
+$`\omega \in \mathcal{O}[L]` has discriminant $`\operatorname{Tr}(\omega)^2 - 4 N(\omega)` a unit of
+$`\mathcal{O}[K]`, then for $`x y : \mathcal{O}[K]` the norm
+$`x^2 + x y \operatorname{Tr}(\omega) + y^2 N(\omega)` of $`x + y \omega` is a unit exactly when
+{lean}`x` or {lean}`y` is a unit. -/
 theorem isUnit_sq_add_mul_mul_trace_add_sq_mul_norm_iff_of_isUnit_discrim {ω : 𝒪[L]}
     (hω : IsUnit (Algebra.trace 𝒪[K] 𝒪[L] ω ^ 2 - 4 * Algebra.norm 𝒪[K] ω)) (x y : 𝒪[K]) :
     IsUnit (x ^ 2 + x * y * Algebra.trace 𝒪[K] 𝒪[L] ω + y ^ 2 * Algebra.norm 𝒪[K] ω) ↔

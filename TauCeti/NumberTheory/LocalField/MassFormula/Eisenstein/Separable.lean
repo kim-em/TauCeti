@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LocalField.MassFormula.Eisenstein.Region
 public import Mathlib.FieldTheory.Separable
 
+set_option doc.verso true
+
 /-!
 # Almost every Eisenstein polynomial is separable
 
@@ -23,10 +25,11 @@ where inseparable Eisenstein polynomials do exist and must be discarded in root 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, equation (3).
-* The linear-coefficient separability argument is adapted from `separable_toPoly` and
-  `ae_separable` in `MassFormula/First.lean` of
-  [0stellensatz/MassFormula](https://github.com/0stellensatz/MassFormula), Apache-2.0.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, equation (3).
+* The linear-coefficient separability argument is adapted from the source's separability lemma for
+  its polynomial construction and its almost-everywhere separability lemma in
+  [MassFormula/First.lean](https://github.com/0stellensatz/MassFormula/blob/HEAD/MassFormula/First.lean)
+  of [0stellensatz/MassFormula](https://github.com/0stellensatz/MassFormula), Apache-2.0.
 -/
 
 public section

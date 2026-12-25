@@ -8,41 +8,48 @@ module
 public import TauCeti.NumberTheory.LSeries.Newman.Detour
 public import TauCeti.NumberTheory.LSeries.Newman.Semicircle
 import TauCeti.Analysis.Complex.ClosedHalfPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newman's Tauberian theorem for bounded Laplace transforms
 
-Let `f : ℝ → ℂ` be measurable and bounded by `M` on `[0, ∞)`, and let `G` be holomorphic on an
-open set `Ω` containing the closed half-plane `0 ≤ re z`, agreeing with the Laplace transform
-`∫ t in Ici 0, f t * exp (-z t)` on `0 < re z`. Newman's Tauberian theorem
-(`newmanLaplace_tendsto_integral`) states that the improper integral `∫ t in 0..T, f t`
-converges to `G 0` as `T → ∞`.
+Let $`f : \mathbb{R} \to \mathbb{C}` be measurable and bounded by $`M` on $`[0, \infty)`, and let
+$`G` be holomorphic on an open set $`\Omega` containing the closed half-plane $`0 \le re z`,
+agreeing with the Laplace transform $`\int_{t \in [0, \infty)} f(t) \exp(-z t)\,dt` on
+$`0 < \operatorname{re} z`. Newman's Tauberian theorem
+({forward (full := TauCeti.LSeries.newmanLaplace_tendsto_integral)}`newmanLaplace_tendsto_integral`)
+states that the improper integral $`\int_0^T f(t)\,dt` converges to $`G(0)` as $`T \to \infty`.
 
-The proof assembles the contour estimates of the neighbouring files. Fix `R > 0` and choose a
-detour `newmanDetour R δ` through the left half-plane inside `Ω`. With
-`G_T z = ∫ t in 0..T, f t * exp (-z t)` and Newman's kernel `k_T z = exp (T z) (1 + z² / R²) / z`:
+The proof assembles the contour estimates of the neighbouring files. Fix $`R > 0` and choose a
+detour {forward_lean (ns := TauCeti.LSeries)}`newmanDetour R δ` through the left half-plane inside
+$`\Omega`. With $`G_T(z) = \int_0^T f(t) \exp(-z t)\,dt` and Newman's kernel
+$`k_T(z) = \exp(T z)\,(1 + z^2 / R^2) / z`:
 
-* Cauchy's formula for `(G - G_T) k_T` on the right semicircle closed by the detour, together
-  with the deformation of the left semicircle into the detour for the entire function `G_T`,
-  gives `integral_right_semicircle_add_integral_newmanDetour_mul_kernel`:
-  the right semicircle integral of `(G - G_T) k_T` plus the detour integral of `G k_T` equals
-  `2πi (G 0 - ∫ t in 0..T, f t)` plus the left semicircle integral of `G_T k_T`;
-* the two semicircle contributions are at most `M / R` after division by `2πi`, and the
-  detour integral of `G k_T` tends to `0` as `T → ∞`, so eventually
-  `‖G 0 - ∫ t in 0..T, f t‖ ≤ 2 M / R + ε` (`eventually_norm_sub_intervalIntegral_le`);
-* letting `R → ∞` gives the theorem.
+* Cauchy's formula for $`(G - G_T) k_T` on the right semicircle closed by the detour, together with
+  the deformation of the left semicircle into the detour for the entire function $`G_T`, gives
+  {forward (full := TauCeti.LSeries.integral_right_semicircle_add_integral_newmanDetour_mul_kernel)}`integral_right_semicircle_add_integral_newmanDetour_mul_kernel`:
+  the right semicircle integral of $`(G - G_T) k_T` plus the detour integral of $`G k_T` equals
+  $`2\pi i \left(G(0) - \int_0^T f(t)\,dt\right)` plus the left semicircle integral of $`G_T k_T`;
+* the two semicircle contributions are at most $`M / R` after division by $`2\pi i`, and the detour
+  integral of $`G k_T` tends to $`0` as $`T \to \infty`, so eventually
+  $`\left\| G(0) - \int_0^T f(t)\,dt \right\| \le 2 M / R + \varepsilon`
+  ({forward (full := TauCeti.LSeries.eventually_norm_sub_intervalIntegral_le)}`eventually_norm_sub_intervalIntegral_le`);
+* letting $`R \to \infty` gives the theorem.
 
-No radius-independent continuation width is used: the detour depends on `R`.
+No radius-independent continuation width is used: the detour depends on $`R`.
 
-Since the Laplace transform is already holomorphic on `0 < re z`, the continuation hypothesis
-only concerns the imaginary axis: `newmanLaplace_tendsto_integral_of_analyticAt` asks instead that
-`G` be analytic at each point of `re z = 0`.
+Since the Laplace transform is already holomorphic on $`0 < \operatorname{re} z`, the continuation
+hypothesis only concerns the imaginary axis:
+{forward (full := TauCeti.LSeries.newmanLaplace_tendsto_integral_of_analyticAt)}`newmanLaplace_tendsto_integral_of_analyticAt`
+asks instead that $`G` be analytic at each point of $`\operatorname{re} z = 0`.
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -55,9 +62,10 @@ namespace TauCeti.LSeries
 
 variable {f : ℝ → ℂ} {G : ℂ → ℂ} {M T R δ : ℝ}
 
-/-- For `R, δ > 0` and `w₁`, `w₂` continuous along the detour `newmanDetour R δ`, the detour
-integral of `w₁ - w₂` against Newman's kernel `exp (T z) (1 + z² / R²) / z` is the difference of
-the detour integrals of `w₁` and of `w₂`. -/
+/-- For $`R, \delta > 0` and {lean}`w₁`, {lean}`w₂` continuous along the detour
+{lean}`newmanDetour R δ`, the detour integral of $`w_1 - w_2` against Newman's kernel
+$`\exp(T(z), 1 + z^2 / R^2) / z` is the difference of the detour integrals of {lean}`w₁` and of
+{lean}`w₂`. -/
 private theorem integral_newmanDetour_sub_mul_kernel {w₁ w₂ : ℂ → ℂ} (hR : 0 < R) (hδ : 0 < δ)
     (hw₁ : ContinuousOn (fun s ↦ w₁ (newmanDetour R δ s)) [[(-1 : ℝ), 1]])
     (hw₂ : ContinuousOn (fun s ↦ w₂ (newmanDetour R δ s)) [[(-1 : ℝ), 1]]) :
@@ -74,14 +82,14 @@ private theorem integral_newmanDetour_sub_mul_kernel {w₁ w₂ : ℂ → ℂ} (
     (intervalIntegrable_newmanDetour_mul_kernel hR hδ hw₂)]
   exact intervalIntegral.integral_congr fun s _ ↦ by ring
 
-/-- **Newman's contour identity.** Let `G` be holomorphic on an open convex set `U` containing
-the right semicircle of radius `R > 0` and the detour `newmanDetour R δ` with `δ > 0`, and let
-`G_T z = ∫ t in 0..T, f t * exp (-z t)`. Against Newman's kernel
-`k_T z = exp (T z) (1 + z² / R²) / z`, the right semicircle integral of `(G - G_T) k_T`
-(counterclockwise from `-R * I` to `R * I`) plus the detour integral of `G k_T` (from `R * I`
-back to `-R * I`) equals `2πi (G 0 - ∫ t in 0..T, f t)` plus the left semicircle integral of
-`G_T k_T` (counterclockwise from `R * I` to `-R * I`). All integrals include the velocity of
-their parametrization. -/
+/-- *Newman's contour identity.* Let {lean}`G` be holomorphic on an open convex set {lean}`U`
+containing the right semicircle of radius $`R > 0` and the detour {lean}`newmanDetour R δ` with
+$`\delta > 0`, and let $`G_T(z) = \int_0^T f(t) \exp(-z t)\,dt`. Against Newman's kernel
+$`k_T(z) = \exp(T z)\,(1 + z^2 / R^2) / z`, the right semicircle integral of $`(G - G_T) k_T`
+(counterclockwise from $`-R \cdot I` to $`R \cdot I`) plus the detour integral of $`G k_T` (from
+$`R \cdot I` back to $`-R \cdot I`) equals $`2\pi i \left(G(0) - \int_0^T f(t)\,dt\right)` plus the
+left semicircle integral of $`G_T k_T` (counterclockwise from $`R \cdot I` to $`-R \cdot I`). All
+integrals include the velocity of their parametrization. -/
 theorem integral_right_semicircle_add_integral_newmanDetour_mul_kernel {U : Set ℂ}
     (hR : 0 < R) (hδ : 0 < δ) (hU : IsOpen U)
     (hconv : Convex ℝ U) (hG : DifferentiableOn ℂ G U)
@@ -126,9 +134,9 @@ theorem integral_right_semicircle_add_integral_newmanDetour_mul_kernel {U : Set 
   rw [h0, hsplit, ← hL] at hC
   linear_combination hC
 
-/-- Newman's estimate at a fixed radius and time: for `T ≥ 0`, `‖G 0 - ∫ t in 0..T, f t‖` is at
-most `2 M / R` plus the norm of the detour integral of `G k_T` divided by `2πi`. The two
-semicircle contributions of the contour identity give the `2 M / R`. -/
+/-- Newman's estimate at a fixed radius and time: for $`T \ge 0`, {lean}`‖G 0 - ∫ t in 0..T, f t‖`
+is at most {lean}`2 * M / R` plus the norm of the detour integral of $`G k_T` divided by $`2\pi i`.
+The two semicircle contributions of the contour identity give the {lean}`2 * M / R`. -/
 private theorem norm_sub_intervalIntegral_le_add_norm_integral_newmanDetour {U : Set ℂ}
     (hf : AEStronglyMeasurable f (volume.restrict (Ici 0)))
     (hbound : ∀ t ∈ Ici (0 : ℝ), ‖f t‖ ≤ M)
@@ -150,10 +158,11 @@ private theorem norm_sub_intervalIntegral_le_add_norm_integral_newmanDetour {U :
   refine (norm_sub_le_of_le (norm_add_le _ _) le_rfl).trans ?_
   linarith [show 2 * M / R = M / R + M / R by ring]
 
-/-- **Newman's estimate at a fixed radius.** Let `f` be measurable and bounded by `M` on
-`[0, ∞)`, and let `G` be holomorphic on an open set `Ω` containing the closed half-plane
-`0 ≤ re z` and equal to the Laplace transform of `f` on `0 < re z`. For every `R > 0` and
-`ε > 0`, eventually in `T`, `‖G 0 - ∫ t in 0..T, f t‖ ≤ 2 M / R + ε`. -/
+/-- *Newman's estimate at a fixed radius.* Let {lean}`f` be measurable and bounded by {lean}`M` on
+$`[0, \infty)`, and let {lean}`G` be holomorphic on an open set {lean}`Ω` containing the closed
+half-plane $`0 \le re z` and equal to the Laplace transform of {lean}`f` on
+{forward_lean}`0 < re z`. For every $`R > 0` and $`\varepsilon > 0`, eventually in $`T`,
+$`\left\| G(0) - \int_0^T f(t)\,dt \right\| \le 2 M / R + \varepsilon`. -/
 theorem eventually_norm_sub_intervalIntegral_le {Ω : Set ℂ}
     (hf : AEStronglyMeasurable f (volume.restrict (Ici 0)))
     (hbound : ∀ t ∈ Ici (0 : ℝ), ‖f t‖ ≤ M) (hΩ : IsOpen Ω) (hcover : {z : ℂ | 0 ≤ z.re} ⊆ Ω)
@@ -171,10 +180,11 @@ theorem eventually_norm_sub_intervalIntegral_le {Ω : Set ℂ}
   exact (norm_sub_intervalIntegral_le_add_norm_integral_newmanDetour hf hbound hLaplace hR hδ hT
     hU hconv (hG.mono hUΩ) hcirc hdet).trans (by gcongr)
 
-/-- **Newman's Tauberian theorem.** Let `f : ℝ → ℂ` be measurable and bounded on `[0, ∞)`, and
-let `G` be holomorphic on an open set `Ω` containing the closed half-plane `0 ≤ re z`, agreeing
-with the Laplace transform `∫ t in Ici 0, f t * exp (-z t)` on the open half-plane `0 < re z`.
-Then `∫ t in 0..T, f t` converges to `G 0` as `T → ∞`. -/
+/-- *Newman's Tauberian theorem.* Let $`f : \mathbb{R} \to \mathbb{C}` be measurable and bounded on
+$`[0, \infty)`, and let {lean}`G` be holomorphic on an open set {lean}`Ω` containing the closed
+half-plane $`0 \le re z`, agreeing with the Laplace transform
+$`\int_{t \in [0, \infty)} f(t) \exp(-z t)\,dt` on the open half-plane {forward_lean}`0 < re z`.
+Then $`\int_0^T f(t)\,dt` converges to {lean}`G 0` as $`T \to \infty`. -/
 theorem newmanLaplace_tendsto_integral {Ω : Set ℂ}
     (hf : AEStronglyMeasurable f (volume.restrict (Ici 0)))
     (hbound : ∀ t ∈ Ici (0 : ℝ), ‖f t‖ ≤ M) (hΩ : IsOpen Ω) (hcover : {z : ℂ | 0 ≤ z.re} ⊆ Ω)
@@ -196,14 +206,15 @@ theorem newmanLaplace_tendsto_integral {Ω : Set ℂ}
     nlinarith
   linarith
 
-/-- **Newman's Tauberian theorem, with a pointwise continuation hypothesis.** Let `f : ℝ → ℂ` be
-measurable and bounded on `[0, ∞)`, and let `G` agree with the Laplace transform
-`∫ t in Ici 0, f t * exp (-z t)` on the open half-plane `0 < re z` and be analytic at every point
-of the imaginary axis `re z = 0`. Then `∫ t in 0..T, f t` converges to `G 0` as `T → ∞`.
+/-- *Newman's Tauberian theorem, with a pointwise continuation hypothesis.* Let
+$`f : \mathbb{R} \to \mathbb{C}` be measurable and bounded on $`[0, \infty)`, and let {lean}`G`
+agree with the Laplace transform $`\int_{t \in [0, \infty)} f(t) \exp(-z t)\,dt` on the open
+half-plane {forward_lean}`0 < re z` and be analytic at every point of the imaginary axis
+{forward_lean}`re z = 0`. Then $`\int_0^T f(t)\,dt` converges to {lean}`G 0` as $`T \to \infty`.
 
-Since the Laplace transform is holomorphic on `0 < re z`, this hypothesis on `G` is equivalent to
-holomorphy on an open set containing the closed half-plane `0 ≤ re z`, as in
-`newmanLaplace_tendsto_integral`. -/
+Since the Laplace transform is holomorphic on {forward_lean}`0 < re z`, this hypothesis on {lean}`G`
+is equivalent to holomorphy on an open set containing the closed half-plane $`0 \le re z`, as in
+{name}`newmanLaplace_tendsto_integral`. -/
 theorem newmanLaplace_tendsto_integral_of_analyticAt
     (hf : AEStronglyMeasurable f (volume.restrict (Ici 0)))
     (hbound : ∀ t ∈ Ici (0 : ℝ), ‖f t‖ ≤ M) (hG : ∀ z : ℂ, z.re = 0 → AnalyticAt ℂ G z)

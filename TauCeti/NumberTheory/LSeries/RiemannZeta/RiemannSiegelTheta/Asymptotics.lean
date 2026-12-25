@@ -12,41 +12,48 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Sector
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stirling asymptotic of the Riemann–Siegel theta function
 
-Writing `log Γ` at `z = 1/4 + iT/2` as Stirling's main term plus the remainder
-`R = TauCeti.stirlingRemainder` gives the identity
-`ϑ(T) = (T/2) log |z| - (arg z)/4 - T/2 - (T/2) log π + Im R(z)`
-(`TauCeti.riemannSiegelTheta_eq_add_im_stirlingRemainder`). For `T > 0`, the three error terms
-against `(T/2) log (T/(2πe)) - π/8` are at most `1/(16T)` (the modulus, from
-`Complex.log_norm_sub_log_abs_im` and `Real.log_le_sub_one_of_pos`), `1/(8T)` (the argument,
-from `Complex.arg_eq_pi_div_two_sub_arctan_of_im_pos` and `Real.arctan_le_self`), and `1/(3T)`
-(the remainder, from `TauCeti.norm_stirlingRemainder_lt_of_re_nonneg`).
+Writing $`\log \Gamma` at $`z = 1/4 + iT/2` as Stirling's main term plus the remainder
+{forward_lean}`R = TauCeti.stirlingRemainder` gives the identity
+$`\vartheta(T) = (T/2) \log |z| - (\arg z)/4 - T/2 - (T/2) \log \pi + \operatorname{Im} R(z)`
+({forward}`TauCeti.riemannSiegelTheta_eq_add_im_stirlingRemainder`). For $`T > 0`, the three error
+terms against $`(T/2) \log (T/(2\pi e)) - \pi/8` are at most $`1/(16T)` (the modulus, from
+{name}`Complex.log_norm_sub_log_abs_im` and {name}`Real.log_le_sub_one_of_pos`), $`1/(8T)` (the
+argument, from {name}`Complex.arg_eq_pi_div_two_sub_arctan_of_im_pos` and
+{name}`Real.arctan_le_self`), and $`1/(3T)` (the remainder, from
+{name}`TauCeti.norm_stirlingRemainder_lt_of_re_nonneg`).
 
 ## Main results
 
-* `TauCeti.riemannSiegelTheta_eq_add_im_stirlingRemainder`: the exact Stirling form of `ϑ`.
-* `TauCeti.abs_riemannSiegelTheta_sub_le`: the explicit asymptotic
-  `|ϑ(T) - ((T/2) log (T/(2πe)) - π/8)| ≤ 1/T` for `T > 0`, and its `O(1/T)` form
-  `TauCeti.isBigO_riemannSiegelTheta_sub`.
-* `TauCeti.abs_riemannSiegelTheta_sub_sub_lt`: the first correction `1 / (48 * T)` with an explicit
-  cubic error, using `TauCeti.norm_stirlingSeriesRemainder_two_lt_of_re_nonneg`.
-* `TauCeti.riemannSiegelTheta_div_pi_add_one_sub_sub_eq`: the exact conversion to the normalized
-  error centered at `7 / 8`.
-* `TauCeti.riemannSiegelTheta_div_pi_add_one_sub_bounds`: the strict bracket around `7 / 8` for the
-  difference between `ϑ(T)/π + 1` and `(T/(2π)) log(T/(2πe))` at `T ≥ exp 1`.
+* {forward}`TauCeti.riemannSiegelTheta_eq_add_im_stirlingRemainder`: the exact Stirling form of
+  $`\vartheta`.
+* {forward}`TauCeti.abs_riemannSiegelTheta_sub_le`: the explicit asymptotic
+  $`|\vartheta(T) - ((T/2) \log (T/(2\pi e)) - \pi/8)| \le 1/T` for $`T > 0`, and its $`O(1/T)` form
+  {forward}`TauCeti.isBigO_riemannSiegelTheta_sub`.
+* {forward}`TauCeti.abs_riemannSiegelTheta_sub_sub_lt`: the first correction $`1 / (48 \cdot T)`
+  with an explicit cubic error, using
+  {name}`TauCeti.norm_stirlingSeriesRemainder_two_lt_of_re_nonneg`.
+* {forward}`TauCeti.riemannSiegelTheta_div_pi_add_one_sub_sub_eq`: the exact conversion to the
+  normalized error centered at $`7 / 8`.
+* {forward}`TauCeti.riemannSiegelTheta_div_pi_add_one_sub_bounds`: the strict bracket around
+  $`7 / 8` for the difference between $`\vartheta(T)/\pi + 1` and $`(T/(2\pi)) \log(T/(2\pi e))` at
+  $`T \ge \exp 1`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (revised by
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (revised by
   D. R. Heath-Brown), §9.3.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4, eq. (8.4.06).
-* R. P. Brent, *On asymptotic approximations to the log-Gamma and Riemann–Siegel theta functions*,
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4, eq. (8.4.06).
+* R. P. Brent, _On asymptotic approximations to the log-Gamma and Riemann–Siegel theta functions_,
   J. Aust. Math. Soc. 107 (2019), 319–337, §4, for the theta expansion and its first correction.
-* T. J. Stieltjes, *Sur le développement de `log Γ(a)`*, J. Math. Pures Appl. (4) 5 (1889),
-  425–444, for the `1 / (6 * ‖z‖)` right half-plane bound on the Stirling remainder.
+* T. J. Stieltjes, _Sur le développement de $`\log \Gamma(a)`_, J. Math. Pures Appl. (4) 5 (1889),
+  425–444, for the $`1 / (6 \cdot \|z\|)` right half-plane bound on the Stirling remainder.
 -/
 
 public section
@@ -56,9 +63,9 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **The Stirling form of `ϑ`.** At `z = 1/4 + iT/2`,
-`ϑ(T) = (T/2) log |z| - (arg z)/4 - T/2 - (T/2) log π + Im R(z)`, where `R` is the Stirling
-remainder `TauCeti.stirlingRemainder`. -/
+/-- *The Stirling form of $`\vartheta`.* At $`z = 1/4 + iT/2`,
+$`\vartheta(T) = (T/2) \log |z| - (\arg z)/4 - T/2 - (T/2) \log \pi + \operatorname{Im} R(z)`, where
+$`R` is the Stirling remainder {name}`TauCeti.stirlingRemainder`. -/
 theorem riemannSiegelTheta_eq_add_im_stirlingRemainder (T : ℝ) :
     riemannSiegelTheta T =
       T / 2 * Real.log ‖(1 / 4 + (T : ℂ) / 2 * I)‖ - (1 / 4 + (T : ℂ) / 2 * I).arg / 4 - T / 2 -
@@ -71,7 +78,7 @@ theorem riemannSiegelTheta_eq_add_im_stirlingRemainder (T : ℝ) :
   ring
 
 /-- Transfer an inverse-power norm bound on a Stirling remainder to its imaginary part at
-`1 / 4 + iT / 2`, using the lower bound `T / 2` for the modulus at positive height. -/
+$`1 / 4 + iT / 2`, using the lower bound $`T / 2` for the modulus at positive height. -/
 private theorem abs_im_stirlingSeriesRemainder_quarter_add_lt_of_norm_lt
     {T c : ℝ} {n k : ℕ} (hT : 0 < T)
     (hbound : ‖stirlingSeriesRemainder n (1 / 4 + (T : ℂ) / 2 * I)‖ <
@@ -115,8 +122,8 @@ private theorem riemannSiegelTheta_sub_main_eq {T : ℝ} (hT : 0 < T) :
     arg_eq_pi_div_two_sub_arctan_of_im_pos himpos, hre, him, hratio]
   linarith [congrArg (T / 2 * ·) hlog]
 
-/-- **The asymptotic of `ϑ` with an explicit error.** For `T > 0`,
-`|ϑ(T) - ((T/2) log (T/(2πe)) - π/8)| ≤ 1/T`. -/
+/-- *The asymptotic of $`\vartheta` with an explicit error.* For $`T > 0`,
+$`|\vartheta(T) - ((T/2) \log (T/(2\pi e)) - \pi/8)| \le 1/T`. -/
 theorem abs_riemannSiegelTheta_sub_le {T : ℝ} (hT : 0 < T) :
     |riemannSiegelTheta T - (T / 2 * Real.log (T / (2 * π * Real.exp 1)) - π / 8)| ≤ 1 / T := by
   set x : ℝ := 1 / (2 * T) with hxdef
@@ -146,7 +153,8 @@ theorem abs_riemannSiegelTheta_sub_le {T : ℝ} (hT : 0 < T) :
     (by ring : 1 / (16 * T) + 1 / (8 * T) + 1 / (3 * T) = 25 / 48 * (1 / T)),
     (by ring : 1 / (3 * T) = 1 / 3 * (1 / T))]
 
-/-- **The asymptotic of `ϑ`:** `ϑ(T) = (T/2) log (T/(2πe)) - π/8 + O(1/T)` as `T → ∞`. -/
+/-- *The asymptotic of $`\vartheta`:* $`\vartheta(T) = (T/2) \log (T/(2\pi e)) - \pi/8 + O(1/T)` as
+$`T \to \infty`. -/
 theorem isBigO_riemannSiegelTheta_sub :
     (fun T ↦ riemannSiegelTheta T - (T / 2 * Real.log (T / (2 * π * Real.exp 1)) - π / 8))
       =O[atTop] fun T ↦ T⁻¹ := by
@@ -154,8 +162,8 @@ theorem isBigO_riemannSiegelTheta_sub :
   filter_upwards [eventually_gt_atTop 0] with T hT
   simpa [abs_of_pos hT] using abs_riemannSiegelTheta_sub_le hT
 
-/-- The imaginary part of the first Stirling term at `1 / 4 + iT / 2`, in terms of
-the reciprocal height `1 / (2 * T)`. -/
+/-- The imaginary part of the first Stirling term at $`1 / 4 + iT / 2`, in terms of
+the reciprocal height $`1 / (2 \cdot T)`. -/
 private theorem im_stirlingTerm_one_quarter_add (T : ℝ) :
     (stirlingTerm 1 (1 / 4 + (T : ℂ) / 2 * I)).im =
       -(1 / (2 * T)) / (3 * (1 + (1 / (2 * T)) ^ 2)) := by
@@ -169,8 +177,8 @@ private theorem im_stirlingTerm_one_quarter_add (T : ℝ) :
   norm_num only [zero_mul, zero_div, mul_zero, add_zero, one_mul, zero_sub, normSq_ofNat]
   field
 
-/-- For positive `T`, subtracting Brent's first correction `1 / (48 * T)` from the
-Riemann–Siegel theta asymptotic leaves an error of magnitude less than `9 / (64 * T ^ 3)`. -/
+/-- For positive {lean}`T`, subtracting Brent's first correction $`1 / (48 \cdot T)` from the
+Riemann–Siegel theta asymptotic leaves an error of magnitude less than $`9 / (64 \cdot T^3)`. -/
 theorem abs_riemannSiegelTheta_sub_sub_lt {T : ℝ} (hT : 0 < T) :
     |riemannSiegelTheta T - (T / 2 * Real.log (T / (2 * π * Real.exp 1)) - π / 8) -
       1 / (48 * T)| < 9 / (64 * T ^ 3) := by
@@ -221,15 +229,16 @@ theorem abs_riemannSiegelTheta_sub_sub_lt {T : ℝ} (hT : 0 < T) :
   rw [hform, hlin, hcub, abs_lt]
   constructor <;> linarith [pow_nonneg hx.le 3]
 
-/-- The normalized difference between `ϑ(T)/π + 1` and `(T/(2π)) log(T/(2πe))`, centered
-at `7 / 8`, equals the unscaled theta error divided by `π`. -/
+/-- The normalized difference between $`\vartheta(T)/\pi + 1` and $`(T/(2\pi)) \log(T/(2\pi e))`,
+centered at $`7 / 8`, equals the unscaled theta error divided by $`\pi`. -/
 theorem riemannSiegelTheta_div_pi_add_one_sub_sub_eq (T : ℝ) :
     riemannSiegelTheta T / π + 1 - T / (2 * π) * Real.log (T / (2 * π * Real.exp 1)) - 7 / 8 =
       (riemannSiegelTheta T - (T / 2 * Real.log (T / (2 * π * Real.exp 1)) - π / 8)) / π := by
   field [Real.pi_ne_zero]
 
-/-- For `T ≥ exp 1`, the difference between `ϑ(T)/π + 1` and `(T/(2π)) log(T/(2πe))` in the
-Riemann–von Mangoldt formula is strictly between `7 / 8` and `7 / 8 + 1 / (40 * T)`. -/
+/-- For $`T \ge \exp 1`, the difference between $`\vartheta(T)/\pi + 1` and
+$`(T/(2\pi)) \log(T/(2\pi e))` in the Riemann–von Mangoldt formula is strictly between $`7 / 8` and
+$`7 / 8 + 1 / (40 \cdot T)`. -/
 theorem riemannSiegelTheta_div_pi_add_one_sub_bounds {T : ℝ} (hT : Real.exp 1 ≤ T) :
     7 / 8 < riemannSiegelTheta T / π + 1 - T / (2 * π) * Real.log (T / (2 * π * Real.exp 1)) ∧
     riemannSiegelTheta T / π + 1 - T / (2 * π) * Real.log (T / (2 * π * Real.exp 1)) <

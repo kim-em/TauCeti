@@ -14,11 +14,11 @@ set_option doc.verso true
 # Absolute convergence and average coefficient growth
 
 Absolute convergence at $`s` bounds the sum of the absolute values of the first $`n` coefficients by
-$`O(n^{\operatorname{Re} s})`, provided $`\operatorname{Re} s \ge 0`. Together with Mathlib's {name}`LSeriesSummable_of_sum_norm_bigO`
-(Xavier Roblot), this characterizes an upper bound on the abscissa of absolute convergence by
-average coefficient bounds with every slightly larger exponent, and yields absolute convergence on
-$`\operatorname{Re} s > 1` from a real-cutoff Chebyshev bound $`O(x)`. The sums start at one, so the
-unused coefficient at zero is unrestricted.
+$`O(n^{\operatorname{Re} s})`, provided $`\operatorname{Re} s \ge 0`. Together with Mathlib's
+{name}`LSeriesSummable_of_sum_norm_bigO` (Xavier Roblot), this characterizes an upper bound on the
+abscissa of absolute convergence by average coefficient bounds with every slightly larger exponent,
+and yields absolute convergence on $`\operatorname{Re} s > 1` from a real-cutoff Chebyshev bound
+$`O(x)`. The sums start at one, so the unused coefficient at zero is unrestricted.
 -/
 
 public section

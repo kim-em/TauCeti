@@ -7,40 +7,49 @@ module
 
 public import TauCeti.NumberTheory.LocalField.ExpLog
 import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm identifies deep units with a deep additive group
 
-Let `K` be a finite extension of `ℚ_[p]` with absolute ramification index `e`, and let `i` be a
-depth with `e < (p - 1) * i`. On `𝓂[K] ^ i` the exponential series converges, and on
-`U(K,i) = 1 + 𝓂[K] ^ i` the logarithm series converges; `TauCeti.log_exp_of_mem_maximalIdeal_pow`
-and `TauCeti.exp_log_of_mem_unitFiltration` show that they are mutually inverse bijections.
+Let $`K` be a finite extension of $`\mathbb{Q}_p` with absolute ramification index $`e`, and let
+$`i` be a depth with $`e < (p - 1) \cdot i`. On $`\mathcal{m}[K]^i` the exponential series
+converges, and on $`U(K,i) = 1 + \mathcal{m}[K]^i` the logarithm series converges;
+{name}`TauCeti.log_exp_of_mem_maximalIdeal_pow` and {name}`TauCeti.exp_log_of_mem_unitFiltration`
+show that they are mutually inverse bijections.
 
 This file proves that these bijections are group homomorphisms and homeomorphisms, and packages
 them as an isomorphism of topological groups
 
-`deepUnitExpLogEquiv : U(K,i) ≃ₜ* Multiplicative (𝓂[K] ^ i)`,
+{forward}`TauCeti.deepUnitExpLogEquiv` :
+$`U(K,i) \simeq_{t*} \operatorname{Multiplicative}(\mathcal{m}[K]^i)`,
 
-given by `u ↦ log u`, with inverse `x ↦ exp x`. The homomorphism property is the product law
-of the logarithm on the principal units (`TauCeti.log_mul_of_mem_unitFiltration_one`), which
-contain `U(K,i)`. Continuity of the exponential comes from its being an isometry of `𝓂[K] ^ i`
-into `K`, inherited from the isometry property of the logarithm (`TauCeti.valuation_log_sub_log`).
+given by $`u \mapsto \log u`, with inverse $`x \mapsto \exp x`. The homomorphism property is the
+product law of the logarithm on the principal units
+({name}`TauCeti.log_mul_of_mem_unitFiltration_one`), which contain $`U(K,i)`. Continuity of the
+exponential comes from its being an isometry of $`\mathcal{m}[K]^i` into $`K`, inherited from the
+isometry property of the logarithm ({name}`TauCeti.valuation_log_sub_log`).
 
-This isomorphism turns multiplication of deep units into addition on `𝓂[K] ^ i`: raising to the
-`n`-th power on `U(K,i)` corresponds to taking the `n`-fold sum on `𝓂[K] ^ i`.
+This isomorphism turns multiplication of deep units into addition on $`\mathcal{m}[K]^i`: raising to
+the $`n`-th power on $`U(K,i)` corresponds to taking the $`n`-fold sum on $`\mathcal{m}[K]^i`.
 
 ## Main results
 
-* `TauCeti.valuation_exp_sub_exp`: the exponential is an isometry on `𝓂[K] ^ i`.
-* `TauCeti.continuous_exp_maximalIdeal_pow`: the exponential is continuous on `𝓂[K] ^ i`.
-* `TauCeti.deepUnitExpLogEquiv`: the isomorphism of topological groups
-  `U(K,i) ≃ₜ* Multiplicative (𝓂[K] ^ i)` given by the logarithm, with the exponential as inverse.
-* `TauCeti.exists_mem_unitFiltration_log_eq_smul`: every element of `K` has a nonzero
-  `ℚ_p`-multiple which is the logarithm of a unit in `U(K,i)`, a deep unit for large `i`.
+* {forward}`TauCeti.valuation_exp_sub_exp`: the exponential is an isometry on $`\mathcal{m}[K]^i`.
+* {forward}`TauCeti.continuous_exp_maximalIdeal_pow`: the exponential is continuous on
+  $`\mathcal{m}[K]^i`.
+* {forward}`TauCeti.deepUnitExpLogEquiv`: the isomorphism of topological groups
+  $`U(K,i) \simeq_{t*} \operatorname{Multiplicative}(\mathcal{m}[K]^i)` given by the logarithm, with
+  the exponential as inverse.
+* {forward}`TauCeti.exists_mem_unitFiltration_log_eq_smul`: every element of $`K` has a nonzero
+  $`\mathbb{Q}_p`-multiple which is the logarithm of a unit in $`U(K,i)`, a deep unit for large
+  $`i`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (5.5).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (5.5).
 -/
 
 public section
@@ -53,8 +62,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable {p : ℕ} [Fact p.Prime] [FinitePadicExtension K p] {i : ℕ}
 
-/-- **The exponential is an isometry on deep elements.** On `𝓂[K] ^ i` with `(p - 1) * i > e`,
-`v(exp x - exp y) = v(x - y)`. -/
+/-- *The exponential is an isometry on deep elements.* On $`\mathcal{m}[K]^i` with
+$`(p - 1) \cdot i > e`, $`v(\exp x - \exp y) = v(x - y)`. -/
 theorem valuation_exp_sub_exp (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x y : (𝓂[K] ^ i : Ideal 𝒪[K])) :
     valuation K (exp (x : K) - exp (y : K)) = valuation K ((x : K) - y) := by
@@ -63,7 +72,7 @@ theorem valuation_exp_sub_exp (hi : absoluteRamificationIndex K p < (p - 1) * i)
   rw [← hux, ← hwy, ← valuation_log_sub_log hi hu hw, hux, hwy,
     log_exp_of_mem_maximalIdeal_pow hi, log_exp_of_mem_maximalIdeal_pow hi]
 
-/-- On `𝓂[K] ^ i` with `(p - 1) * i > e`, the exponential is continuous. -/
+/-- On $`\mathcal{m}[K]^i` with $`(p - 1) \cdot i > e`, the exponential is continuous. -/
 theorem continuous_exp_maximalIdeal_pow (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     Continuous fun x : (𝓂[K] ^ i : Ideal 𝒪[K]) => exp (x : K) := by
   have hc : Continuous fun x : (𝓂[K] ^ i : Ideal 𝒪[K]) => ((x : 𝒪[K]) : K) :=
@@ -74,7 +83,7 @@ theorem continuous_exp_maximalIdeal_pow (hi : absoluteRamificationIndex K p < (p
     trivial] with y hy
   rwa [valuation_exp_sub_exp hi]
 
-/-- The logarithm of a deep unit, as an element of `𝓂[K] ^ i`. -/
+/-- The logarithm of a deep unit, as an element of $`\mathcal{m}[K]^i`. -/
 private noncomputable def deepUnitLog (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (u : unitFiltration K i) : (𝓂[K] ^ i : Ideal 𝒪[K]) :=
   ⟨_, (exists_mem_maximalIdeal_pow_eq_log hi u.property).choose_spec.1⟩
@@ -83,7 +92,7 @@ private theorem coe_deepUnitLog (hi : absoluteRamificationIndex K p < (p - 1) * 
     (u : unitFiltration K i) : ((deepUnitLog hi u : 𝒪[K]) : K) = log ((u : Kˣ) : K) :=
   (exists_mem_maximalIdeal_pow_eq_log hi u.property).choose_spec.2
 
-/-- The exponential of an element of `𝓂[K] ^ i`, as a deep unit. -/
+/-- The exponential of an element of $`\mathcal{m}[K]^i`, as a deep unit. -/
 private noncomputable def deepUnitExp (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x : (𝓂[K] ^ i : Ideal 𝒪[K])) : unitFiltration K i :=
   ⟨_, (exists_mem_unitFiltration_eq_exp hi x).choose_spec.1⟩
@@ -93,10 +102,11 @@ private theorem coe_deepUnitExp (hi : absoluteRamificationIndex K p < (p - 1) * 
   (exists_mem_unitFiltration_eq_exp hi x).choose_spec.2
 
 variable (K) in
-/-- **The deep-unit logarithm.** For a finite extension `K` of `ℚ_[p]` with absolute ramification
-index `e` and a depth `i` with `(p - 1) * i > e`, the logarithm is an isomorphism of topological
-groups `U(K,i) ≃ₜ* Multiplicative (𝓂[K] ^ i)` from the deep units to the additive group
-`𝓂[K] ^ i`, whose inverse is the exponential. -/
+/-- *The deep-unit logarithm.* For a finite extension {lean}`K` of $`\mathbb{Q}_p` with absolute
+ramification index $`e` and a depth {lean}`i` with $`(p - 1) \cdot i > e`, the logarithm is an
+isomorphism of topological groups
+$`U(K,i) \simeq_{t*} \operatorname{Multiplicative}(\mathcal{m}[K]^i)` from the deep units to the
+additive group $`\mathcal{m}[K]^i`, whose inverse is the exponential. -/
 noncomputable def deepUnitExpLogEquiv (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     unitFiltration K i ≃ₜ* Multiplicative (𝓂[K] ^ i : Ideal 𝒪[K]) where
   toFun u := .ofAdd (deepUnitLog hi u)
@@ -147,9 +157,9 @@ theorem exp_zsmul_of_mem_maximalIdeal_pow
     Subgroup.coe_zpow, Units.val_zpow_eq_zpow_val] using h
 
 variable (p i) in
-/-- **Deep logarithms in every direction.** For every depth `i` and every `z` in `K`, some nonzero
-`ℚ_p`-scalar multiple of `z` is the logarithm of a unit in `U(K,i)`. No hypothesis relates `i` to
-the ramification bound. -/
+/-- *Deep logarithms in every direction.* For every depth {lean}`i` and every {lean}`z` in
+{lean}`K`, some nonzero $`\mathbb{Q}_p`-scalar multiple of {lean}`z` is the logarithm of a unit in
+$`U(K,i)`. No hypothesis relates {lean}`i` to the ramification bound. -/
 theorem exists_mem_unitFiltration_log_eq_smul (z : K) :
     ∃ u ∈ unitFiltration K i, ∃ c : ℚ_[p], c ≠ 0 ∧ log (u : K) = c • z := by
   -- Pass to a deeper level `j ≥ i` beyond the ramification bound, where `U(K,j) ≤ U(K,i)`.

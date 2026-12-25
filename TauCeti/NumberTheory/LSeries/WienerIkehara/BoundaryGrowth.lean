@@ -9,53 +9,56 @@ import TauCeti.NumberTheory.LSeries.Positivity
 public import TauCeti.Analysis.Fourier.Decay
 public import TauCeti.NumberTheory.LSeries.Summable
 public import TauCeti.NumberTheory.LSeries.WienerIkehara.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A growth bound for nonnegative coefficients, and the summability it supplies
 
-The smoothed Wiener--Ikehara asymptotic
-`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop` still carries a summability hypothesis: the
-Fourier-weighted series `∑ a n 𝓕 psi (log (n / x) / 2π) / n` has to converge on the boundary line
-`Re s = 1`, where the coefficients are no longer damped by `n ^ (-(sigma - 1))`. This file removes
-that hypothesis for nonnegative coefficients, which is the only case Wiener--Ikehara is about.
+The smoothed Wiener--Ikehara asymptotic {name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop`
+still carries a summability hypothesis: the Fourier-weighted series
+$`\sum_n a(n) \mathcal{F}\psi(\log(n / x) / 2\pi) / n` has to converge on the boundary line
+$`\operatorname{Re} s = 1`, where the coefficients are no longer damped by $`n^{-(\sigma - 1)}`.
+This file removes that hypothesis for nonnegative coefficients, which is the only case
+Wiener--Ikehara is about.
 
 The inputs are coefficient nonnegativity, the boundary remainder data on the real segment
-`sigma ∈ (1, 2]`, and convergence of the Dirichlet series on that segment (`hsum` below, which
-the boundary data do not supply). The growth bound for the partial sums is derived from these
-inputs, not assumed.
-Nonnegativity turns the boundary data into the one-sided estimate
-`∑ ‖a n‖ / n ^ sigma ≤ B / (sigma - 1)` on `(1, 2]`, and inserting
-`sigma = 1 + 1 / log t` into it bounds `∑_{n ≤ t} ‖a n‖` by a multiple of `t log t`. That is weaker
-than the Chebyshev bound `O(t)` which Wiener--Ikehara ultimately proves, but it is available before
-any Tauberian argument, and one logarithm to spare is all the summability needs: the Fourier
-transform of a smooth compactly supported function decays faster than `|v| ^ (-3)`, so the factor
-attached to `a n` is `O((log n) ^ (-3))`, and the Abel-summation bound
-`TauCeti.LSeries.LSeriesSummable_mul_of_norm_le` converts `O(t log t)` partial sums into a
+$`\sigma \in (1, 2]`, and convergence of the Dirichlet series on that segment (the hypothesis hsum
+below, which the boundary data do not supply). The growth bound for the partial sums is derived from
+these inputs, not assumed. Nonnegativity turns the boundary data into the one-sided estimate
+$`\sum_n \|a(n)\| / n^\sigma \le B / (\sigma - 1)` on $`(1, 2]`, and inserting
+$`\sigma = 1 + 1 / \log t` into it bounds $`\sum_{n \le t} \|a n\|` by a multiple of $`t \log t`.
+That is weaker than the Chebyshev bound $`O(t)` which Wiener--Ikehara ultimately proves, but it is
+available before any Tauberian argument, and one logarithm to spare is all the summability needs:
+the Fourier transform of a smooth compactly supported function decays faster than $`|v|^{-3}`, so
+the factor attached to $`a(n)` is $`O((\log n)^{-3})`, and the Abel-summation bound
+{name}`TauCeti.LSeries.LSeriesSummable_mul_of_norm_le` converts $`O(t \log t)` partial sums into a
 convergent series.
 
-Only the values of the boundary remainder on the real segment `sigma ∈ (1, 2]` enter the growth
+Only the values of the boundary remainder on the real segment $`\sigma \in (1, 2]` enter the growth
 bound, so the results below are stated with the boundary data restricted to that segment; the final
 asymptotic specializes the half-plane hypotheses it inherits from
-`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff`.
+{name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff`.
 
 ## Main results
 
-* `TauCeti.LSeries.tsum_norm_term_le_of_boundary`: for nonnegative coefficients with a boundary
-  remainder continuous on the segment `[1, 2]`, the norm series, assumed convergent on `(1, 2]`,
-  satisfies `∑ ‖term a sigma n‖ ≤ B / (sigma - 1)` there.
-* `TauCeti.LSeries.isBigO_sum_Icc_norm_of_boundary`: the resulting `O(t log t)` bound for the
-  partial sums.
-* `TauCeti.LSeries.LSeriesSummable_mul_fourier_of_nonneg`: the Fourier weight is small enough for
-  that bound to force summability at `s = 1`, at every scale `x > 0`.
-* `TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_nonneg`: **the smoothed Wiener--Ikehara
-  asymptotic for nonnegative coefficients**, with the Fourier-weighted summability hypothesis
-  discharged; besides the boundary data, the convergence of the Dirichlet series for real
-  `sigma > 1` is still assumed.
+* {forward}`TauCeti.LSeries.tsum_norm_term_le_of_boundary`: for nonnegative coefficients with a
+  boundary remainder continuous on the segment $`[1, 2]`, the norm series, assumed convergent on
+  $`(1, 2]`, satisfies $`\sum_n \|\operatorname{term}(a, \sigma, n)\| \le B / (\sigma - 1)` there.
+* {forward}`TauCeti.LSeries.isBigO_sum_Icc_norm_of_boundary`: the resulting $`O(t \log t)` bound for
+  the partial sums.
+* {forward}`TauCeti.LSeries.LSeriesSummable_mul_fourier_of_nonneg`: the Fourier weight is small
+  enough for that bound to force summability at $`s = 1`, at every scale $`x > 0`.
+* {forward}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_nonneg`: *the smoothed
+  Wiener--Ikehara asymptotic for nonnegative coefficients*, with the Fourier-weighted summability
+  hypothesis discharged; besides the boundary data, the convergence of the Dirichlet series for real
+  $`\sigma > 1` is still assumed.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.
 -/
 
 public section
@@ -69,13 +72,14 @@ variable {a : ℕ → ℂ} {A : ℂ} {G : ℂ → ℂ} {psi : ℝ → ℂ} {x : 
 
 /-! ### The one-sided bound coming from the boundary data -/
 
-/-- For nonnegative coefficients, a boundary remainder `G` continuous on the real segment `[1, 2]`
-bounds the Dirichlet series on `(1, 2]` by `B / (sigma - 1)`: the remainder is bounded on the
-compact segment, and the pole term contributes `‖A‖ / (sigma - 1)`.
+/-- For nonnegative coefficients, a boundary remainder {lean}`G` continuous on the real segment
+$`[1, 2]` bounds the Dirichlet series on $`(1, 2]` by $`B / (\sigma - 1)`: the remainder is bounded
+on the compact segment, and the pole term contributes $`\|A\| / (\sigma - 1)`.
 
-No analytic continuation is used, only the values of `G` on that segment and the identity
-`G = LSeries a - A / (s - 1)` on its interior, together with the summability hypothesis `hsum` of
-the Dirichlet series on `(1, 2]`, which supplies the `Summable` conjunct of the conclusion. -/
+No analytic continuation is used, only the values of {lean}`G` on that segment and the identity
+{forward_lean}`G = LSeries a - A / (s - 1)` on its interior, together with the summability
+hypothesis {lean}`hsum` of the Dirichlet series on $`(1, 2]`, which supplies the {name}`Summable`
+conjunct of the conclusion. -/
 theorem tsum_norm_term_le_of_boundary (ha : 0 ≤ a)
     (hG : ContinuousOn (fun sigma : ℝ ↦ G (sigma : ℂ)) (Icc 1 2))
     (hG' : ∀ sigma : ℝ, 1 < sigma → sigma ≤ 2 →
@@ -114,14 +118,14 @@ theorem tsum_norm_term_le_of_boundary (ha : 0 ≤ a)
 
 /-! ### The partial-sum bound -/
 
-/-- **A crude growth bound for the partial sums.** Nonnegative coefficients whose Dirichlet series
-converges on `(1, 2]` and has a boundary remainder continuous on the segment `[1, 2]` satisfy
-`∑_{1 ≤ n ≤ t} ‖a n‖ = O(t log t)`.
+/-- *A crude growth bound for the partial sums.* Nonnegative coefficients whose Dirichlet series
+converges on $`(1, 2]` and has a boundary remainder continuous on the segment $`[1, 2]` satisfy
+$`\sum_{1 \le n \le t} \|a n\| = O(t \log t)`.
 
-The proof inserts `sigma = 1 + 1 / log t` into `tsum_norm_term_le_of_boundary`: the truncation
-`n ≤ t` costs a factor `t ^ sigma = e t`, and the bound `B / (sigma - 1)` is `B log t`. This is one
-logarithm short of the Chebyshev bound `O(t)` that Wiener--Ikehara eventually delivers, but it
-needs no Tauberian input. -/
+The proof inserts $`\sigma = 1 + 1 / \log t` into {name}`tsum_norm_term_le_of_boundary`: the
+truncation $`n \le t` costs a factor $`t^\sigma = e t`, and the bound $`B / (\sigma - 1)` is
+$`B \log t`. This is one logarithm short of the Chebyshev bound $`O(t)` that Wiener--Ikehara
+eventually delivers, but it needs no Tauberian input. -/
 theorem isBigO_sum_Icc_norm_of_boundary (ha : 0 ≤ a)
     (hG : ContinuousOn (fun sigma : ℝ ↦ G (sigma : ℂ)) (Icc 1 2))
     (hG' : ∀ sigma : ℝ, 1 < sigma → sigma ≤ 2 →
@@ -180,12 +184,12 @@ theorem isBigO_sum_Icc_norm_of_boundary (ha : 0 ≤ a)
 
 /-! ### The Fourier weight -/
 
-/-- **The Fourier-weighted series converges on the boundary line.** For nonnegative coefficients
-whose Dirichlet series converges on `(1, 2]`, with a boundary remainder continuous on the segment
-`[1, 2]`, and a smooth compactly supported test function, the series tested at scale `x > 0` is
-summable at `s = 1`. This discharges the standing
+/-- *The Fourier-weighted series converges on the boundary line.* For nonnegative coefficients
+whose Dirichlet series converges on $`(1, 2]`, with a boundary remainder continuous on the segment
+$`[1, 2]`, and a smooth compactly supported test function, the series tested at scale $`x > 0` is
+summable at $`s = 1`. This discharges the standing
 summability hypothesis of
-`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff`. -/
+{name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff`. -/
 theorem LSeriesSummable_mul_fourier_of_nonneg (ha : 0 ≤ a)
     (hG : ContinuousOn (fun sigma : ℝ ↦ G (sigma : ℂ)) (Icc 1 2))
     (hG' : ∀ sigma : ℝ, 1 < sigma → sigma ≤ 2 →
@@ -229,17 +233,17 @@ theorem LSeriesSummable_mul_fourier_of_nonneg (ha : 0 ≤ a)
     mul_le_mul_of_nonneg_left hpow
       (norm_nonneg (𝓕 psi (1 / (2 * π) * Real.log ((n : ℝ) / x))))]
 
-/-- **The smoothed Wiener--Ikehara asymptotic for nonnegative coefficients.** Testing the Dirichlet
-series of a nonnegative coefficient system against a smooth compactly supported function on the
-line `Re s = 1` gives the limit `2π A psi 0`, where `A` is the residue subtracted off by the
-continuous boundary remainder `G`.
+/-- *The smoothed Wiener--Ikehara asymptotic for nonnegative coefficients.* Testing the Dirichlet
+series of a nonnegative coefficient system against a smooth compactly supported function on the line
+$`\operatorname{Re} s = 1` gives the limit $`2\pi A \psi(0)`, where {lean}`A` is the residue
+subtracted off by the continuous boundary remainder {lean}`G`.
 
-This is `TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff` with its summability
+This is {name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff` with its summability
 hypothesis discharged: for nonnegative coefficients the boundary data itself forces the
 Fourier-weighted series to converge at every large scale. What remains is the analytic input of
-Wiener--Ikehara together with the convergence of the Dirichlet series of `a` for real `sigma > 1`,
-which the boundary data cannot supply: it only constrains `LSeries a`, which is `0` off the
-summability locus. -/
+Wiener--Ikehara together with the convergence of the Dirichlet series of {lean}`a` for real
+$`\sigma > 1`, which the boundary data cannot supply: it only constrains {lean}`LSeries a`, which is
+$`0` off the summability locus. -/
 theorem tendsto_tsum_term_mul_fourier_atTop_of_nonneg (ha : 0 ≤ a)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hG' : ∀ z : ℂ, 1 < z.re → G z = LSeries a z - A / (z - 1))

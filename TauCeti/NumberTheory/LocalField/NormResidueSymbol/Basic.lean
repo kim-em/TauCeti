@@ -9,27 +9,33 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
 public import TauCeti.Algebra.Group.PowerClassGroup.Basic
 import TauCeti.FieldTheory.Kummer.Degree
 import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin-defined norm-residue symbol
 
-For a nonarchimedean local field `K` containing the `n`-th roots of unity, the symbol
-`normResidueSymbol K n a b` is the root of unity by which the arithmetic Artin symbol of `a`
-moves an `n`-th root of `b`. Its value lies in `rootsOfUnity n K`, without choosing a primitive
-root as a coordinate. The first argument enters the Artin map; the second supplies the radical.
+For a nonarchimedean local field $`K` containing the $`n`-th roots of unity, the symbol
+$`\operatorname{normResidueSymbol}(K, n, a, b)` is the root of unity by which the arithmetic Artin
+symbol of $`a` moves an $`n`-th root of $`b`. Its value lies in
+$`\operatorname{rootsOfUnity}(n, K)`, without choosing a primitive root as a coordinate. The first
+argument enters the Artin map; the second supplies the radical.
 
-The characterization `normResidueSymbol_spec` works with every radical and every representative
-of the absolute Artin symbol in the absolute Galois group. The symbol is bimultiplicative and
-is trivial on `n`-th powers in either argument. `normResidueSymbolPairing` is the resulting
-bimultiplicative pairing on the existing power-class quotient `Kˣ ⧸ (Kˣ)ⁿ`.
+The characterization {forward (full := TauCeti.normResidueSymbol_spec)}`normResidueSymbol_spec`
+works with every radical and every representative of the absolute Artin symbol in the absolute
+Galois group. The symbol is bimultiplicative and is trivial on $`n`-th powers in either argument.
+{forward (full := TauCeti.normResidueSymbolPairing)}`normResidueSymbolPairing` is the resulting
+bimultiplicative pairing on the existing power-class quotient $`K^x / (K^x)^n`.
 
-The construction uses the absolute local Artin map of `TauCeti.ClassFieldTheory` and the Kummer
-ratio identities in `TauCeti.FieldTheory.Kummer.Degree`. It does not identify this symbol with a
-cohomological cup product or assert a tame formula.
+The construction uses the absolute local Artin map of {name}`TauCeti.ClassFieldTheory.artinMap` in
+the namespace TauCeti.ClassFieldTheory and the Kummer ratio identities in
+{module}`TauCeti.FieldTheory.Kummer.Degree`. It does not identify this symbol with a cohomological
+cup product or assert a tame formula.
 
 ## References
 
-* I. B. Fesenko and S. V. Vostokov, *Local Fields and Their Extensions*, Chapter IV, §5,
+* I. B. Fesenko and S. V. Vostokov, _Local Fields and Their Extensions_, Chapter IV, §5,
   (5.1), p. 143, for this Artin orientation and independence of the radical.
 -/
 
@@ -109,16 +115,17 @@ private def symbolCharacterAb (b : Kˣ) :
   TopologicalAbelianization.lift
     ⟨symbolCharacter K n b, continuous_symbolCharacter K n b⟩
 
-/-- The **degree-`n` norm-residue symbol**, normalized by arithmetic Frobenius.
-The first argument enters the absolute local Artin map, and the second supplies an `n`-th root.
-No primitive root of unity is chosen as a coordinate. -/
+/-- The *degree-{lean}`n` norm-residue symbol*, normalized by arithmetic Frobenius. The first
+argument enters the absolute local Artin map, and the second supplies an {lean}`n`-th root. No
+primitive root of unity is chosen as a coordinate. -/
 def normResidueSymbol (a b : Kˣ) : rootsOfUnity n K :=
   symbolCharacterAb K n b (artinMap K a)
 
 variable {K n}
 
-/-- The norm-residue symbol, read in the algebraic closure, is `σ β / β` for every
-representative `σ` of the Artin symbol of `a` and every `n`-th root `β` of `b`. -/
+/-- The norm-residue symbol, read in the algebraic closure, is {lean}`σ β / β` for every
+representative {lean}`σ` of the Artin symbol of {lean}`a` and every {lean}`n`-th root {lean}`β` of
+{lean}`b`. -/
 theorem algebraMap_normResidueSymbol (a b : Kˣ) (σ : Gal(AlgebraicClosure K/K))
     (hσ : (σ : TopologicalAbelianization Gal(AlgebraicClosure K/K)) = artinMap K a)
     {β : AlgebraicClosure K} (hβ : β ^ n = algebraMap K (AlgebraicClosure K) (b : K)) :
@@ -128,8 +135,9 @@ theorem algebraMap_normResidueSymbol (a b : Kˣ) (σ : Gal(AlgebraicClosure K/K)
     ContinuousMonoidHom.coe_mk, algebraMap_symbolCharacter]
   exact σ.apply_div_self_eq_of_pow_eq ((symbolRoot_pow K n b).trans hβ.symm)
 
-/-- **The Artin characterization of the norm-residue symbol.** Every representative of
-`Art_K(a)` moves every `n`-th root of `b` by the root of unity `(a,b)`. -/
+/-- *The Artin characterization of the norm-residue symbol.* Every representative of
+$`\operatorname{Art}_K(a)` moves every {lean}`n`-th root of {lean}`b` by the root of unity $`(a,b)`.
+-/
 theorem normResidueSymbol_spec (a b : Kˣ) (σ : Gal(AlgebraicClosure K/K))
     (hσ : (σ : TopologicalAbelianization Gal(AlgebraicClosure K/K)) = artinMap K a)
     {β : AlgebraicClosure K} (hβ : β ^ n = algebraMap K (AlgebraicClosure K) (b : K)) :
@@ -138,9 +146,10 @@ theorem normResidueSymbol_spec (a b : Kˣ) (σ : Gal(AlgebraicClosure K/K))
   rw [algebraMap_normResidueSymbol a b σ hσ hβ,
     div_mul_cancel₀ _ (ne_zero_of_pow_eq_algebraMap hβ)]
 
-/-- **The Artin characterization of the norm-residue symbol in a normal extension.** Every
-representative of `Art_K(a)` restricts along any `K`-embedding `ι : L →ₐ[K] SeparableClosure K` of
-a normal extension `L/K` to move every `n`-th root `y ∈ L` of `b` by `(a, b)`. -/
+/-- *The Artin characterization of the norm-residue symbol in a normal extension.* Every
+representative of $`\operatorname{Art}_K(a)` restricts along any {lean}`K`-embedding
+{lean}`ι : L →ₐ[K] SeparableClosure K` of a normal extension $`L/K` to move every {lean}`n`-th root
+$`y \in L` of {lean}`b` by $`(a, b)`. -/
 theorem _root_.AlgHom.restrictNormalHom_apply_eq_algebraMap_normResidueSymbol_mul_of_pow_eq
     {L : Type*} [Field L] [Algebra K L] [Normal K L] (ι : L →ₐ[K] SeparableClosure K) (a b : Kˣ)
     (σ : Gal(AlgebraicClosure K/K))
@@ -158,9 +167,9 @@ theorem _root_.AlgHom.restrictNormalHom_apply_eq_algebraMap_normResidueSymbol_mu
       coe_absoluteGaloisGroupRestrictEquiv_apply]
   rw [hcomm, normResidueSymbol_spec a b σ hσ hjy, map_mul, AlgHom.commutes]
 
-/-- **The Artin characterization of the norm-residue symbol in the separable closure.** Every
-representative `σ` of `Art_K(a)` acts on any `n`-th root `β ∈ SeparableClosure K` of `b` by
-multiplication by `(a, b)_{K, n}`. -/
+/-- *The Artin characterization of the norm-residue symbol in the separable closure.* Every
+representative {lean}`σ` of $`\operatorname{Art}_K(a)` acts on any {lean}`n`-th root
+{lean}`(β : SeparableClosure K)` of {lean}`b` by multiplication by $`(a, b)_{K, n}`. -/
 theorem normResidueSymbol_spec_separableClosure (a b : Kˣ) (σ : Gal(AlgebraicClosure K/K))
     (hσ : (σ : TopologicalAbelianization Gal(AlgebraicClosure K/K)) = artinMap K a)
     {β : SeparableClosure K} (hβ : β ^ n = algebraMap K (SeparableClosure K) (b : K)) :
@@ -222,28 +231,28 @@ theorem normResidueSymbol_pow_right (a b : Kˣ) (k : ℕ) :
   | zero => simp
   | succ k ih => rw [pow_succ, normResidueSymbol_mul_right, ih, pow_succ]
 
-/-- An `n`-th power in the Artin argument pairs trivially with every radical. -/
+/-- An {lean}`n`-th power in the Artin argument pairs trivially with every radical. -/
 @[simp]
 theorem normResidueSymbol_pow_left_eq_one (a b : Kˣ) :
     normResidueSymbol K n (a ^ n) b = 1 := by
   rw [normResidueSymbol_pow_left]
   exact Subtype.ext (normResidueSymbol K n a b).property
 
-/-- An `n`-th power in the radical argument pairs trivially with every Artin argument. -/
+/-- An {lean}`n`-th power in the radical argument pairs trivially with every Artin argument. -/
 @[simp]
 theorem normResidueSymbol_pow_right_eq_one (a b : Kˣ) :
     normResidueSymbol K n a (b ^ n) = 1 := by
   rw [normResidueSymbol_pow_right]
   exact Subtype.ext (normResidueSymbol K n a b).property
 
-/-- An element of `(Kˣ)ⁿ` in the Artin argument pairs trivially with every unit. -/
+/-- An element of $`(K^x)^n` in the Artin argument pairs trivially with every unit. -/
 theorem normResidueSymbol_eq_one_of_mem_powerSubgroup_left {a : Kˣ}
     (ha : a ∈ powerSubgroup Kˣ n) (b : Kˣ) :
     normResidueSymbol K n a b = 1 := by
   obtain ⟨c, rfl⟩ := (mem_powerSubgroup_iff n).1 ha
   exact normResidueSymbol_pow_left_eq_one c b
 
-/-- An element of `(Kˣ)ⁿ` in the radical argument pairs trivially with every unit. -/
+/-- An element of $`(K^x)^n` in the radical argument pairs trivially with every unit. -/
 theorem normResidueSymbol_eq_one_of_mem_powerSubgroup_right (a : Kˣ) {b : Kˣ}
     (hb : b ∈ powerSubgroup Kˣ n) :
     normResidueSymbol K n a b = 1 := by
@@ -273,8 +282,8 @@ private theorem symbolLeftQuotient_mk (a b : Kˣ) :
     symbolLeftQuotient (K := K) (n := n) (QuotientGroup.mk a) b = normResidueSymbol K n a b := by
   simp only [symbolLeftQuotient, QuotientGroup.lift_mk', MonoidHom.coe_mk, OneHom.coe_mk]
 
-/-- The **norm-residue pairing on power classes**. Its two arguments are classes in
-`Kˣ ⧸ (Kˣ)ⁿ`, and it is multiplicative in both arguments. No nondegeneracy assertion is
+/-- The *norm-residue pairing on power classes*. Its two arguments are classes in
+$`K^x / (K^x)^n`, and it is multiplicative in both arguments. No nondegeneracy assertion is
 needed to construct this pairing. -/
 def normResidueSymbolPairing :
     powerClassQuotient Kˣ n →* (powerClassQuotient Kˣ n →* rootsOfUnity n K) :=

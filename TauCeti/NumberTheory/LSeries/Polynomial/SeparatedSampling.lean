@@ -9,13 +9,15 @@ public import Mathlib.NumberTheory.LSeries.Deriv
 public import TauCeti.Analysis.Sobolev.Trace.SeparatedSampling
 import TauCeti.NumberTheory.LSeries.Deriv
 
+set_option doc.verso true
+
 /-!
 # Dirichlet polynomials at separated ordinates
 
 A square-integral estimate for a Dirichlet polynomial and for the polynomial with
 logarithmically weighted coefficients controls the sum of squares at separated ordinates.
 This is the discrete mean-value step of the large-sieve method for zero density; see
-H. L. Montgomery, *Topics in Multiplicative Number Theory*, Chapter 7.
+H. L. Montgomery, _Topics in Multiplicative Number Theory_, Chapter 7.
 -/
 
 public section

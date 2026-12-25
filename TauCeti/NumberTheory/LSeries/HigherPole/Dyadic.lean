@@ -10,20 +10,23 @@ public import TauCeti.Order.Northcott.Basic
 import Mathlib.Algebra.Order.Group.Indicator
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 
+set_option doc.verso true
+
 /-!
 # A Dirichlet series supported on powers of two
 
 Give each power of two weight equal to its size. Its Dirichlet series is geometric, with sum
-`(1 - exp ((1 - s) * log 2))⁻¹` on `1 < s.re`. This sum has a simple pole at one and another
-pole at `1 + 2πi / log 2` (see `TauCeti.NumberTheory.LSeries.HigherPole.PoleBoundary`).
+$`(1 - \exp ((1 - s) \cdot \log 2))^{-1}` on {lean}`∀ s : ℂ, 1 < s.re`. This sum has a simple pole
+at one and another pole at $`1 + 2\pi i / \log 2` (see
+{module -checked}`TauCeti.NumberTheory.LSeries.HigherPole.PoleBoundary`).
 
-The inclusive count is constant on each dyadic interval `[2^j, 2^(j+1))`. Dividing by the cutoff
-gives limits of `2` on the powers of two and `4/3` on three times the powers of two. Thus a local
+The inclusive count is constant on each dyadic interval $`[2^j, 2^{j+1})`. Dividing by the cutoff
+gives limits of $`2` on the powers of two and $`4/3` on three times the powers of two. Thus a local
 simple pole with positive residue alone cannot give the counting asymptotic in Delange's theorem.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara* (1954), §5.3, second remark, p. 242,
+* H. Delange, _Généralisation du théorème de Ikehara_ (1954), §5.3, second remark, p. 242,
   on the weaker conclusion under local hypotheses at the real pole.
 -/
 
@@ -72,7 +75,8 @@ theorem dyadicWeight_one : dyadicWeight 1 = 1 := by simpa using dyadicWeight_two
 theorem dyadicWeight_nonneg (n : ℕ) : 0 ≤ dyadicWeight n :=
   Set.indicator_nonneg (fun k _ ↦ Nat.cast_nonneg k) n
 
-/-- The Dirichlet series of the dyadic weights has geometric ratio `exp ((1 - s) * log 2)`. -/
+/-- The Dirichlet series of the dyadic weights has geometric ratio $`\exp ((1 - s) \cdot \log 2)`.
+-/
 theorem LSeriesHasSum_dyadicWeight {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n ↦ (dyadicWeight n : ℂ)) s
       (1 - Complex.exp ((1 - s) * Real.log 2))⁻¹ := by
@@ -97,8 +101,8 @@ theorem LSeriesHasSum_dyadicWeight {s : ℂ} (hs : 1 < s.re) :
         rw [Complex.cpow_def_of_ne_zero two_ne_zero, Complex.ofReal_log (by norm_num : (0 : ℝ) ≤ 2)]
         norm_num [mul_comm]
 
-/-- On the whole half-open interval from `2 ^ j` to `2 ^ (j + 1)`, the inclusive count is
-`1 + 2 + ⋯ + 2 ^ j = 2 ^ (j + 1) - 1`. -/
+/-- On the whole half-open interval from $`2^j` to $`2^{j + 1}`, the inclusive count is
+$`1 + 2 + \cdots + 2^j = 2^{j + 1} - 1`. -/
 theorem summatory_dyadicWeight_of_mem_Ico {j : ℕ} {x : ℝ}
     (hx : x ∈ Set.Ico ((2 : ℝ) ^ j) (2 ^ (j + 1))) :
     summatory (fun n : ℕ ↦ n) dyadicWeight x = 2 ^ (j + 1) - 1 := by
@@ -116,8 +120,8 @@ theorem summatory_dyadicWeight_of_mem_Ico {j : ℕ} {x : ℝ}
     (fun n _ hn ↦ (dyadicWeight_eq_zero_iff n).mpr hn), hpreimage]
   norm_num [p, geom_sum_eq (by norm_num : (2 : ℝ) ≠ 1)]
 
-/-- For a fixed multiplier `c ∈ [2^m, 2^(m+1))`, the count divided by its cutoff along
-`c * 2^j` tends to `2^(m+1) / c`. -/
+/-- For a fixed multiplier $`c \in [2^m, 2^{m+1})`, the count divided by its cutoff along
+$`c \cdot 2^j` tends to $`2^{m+1} / c`. -/
 theorem tendsto_summatory_dyadicWeight_div_mul_two_pow {m : ℕ} {c : ℝ}
     (hc : c ∈ Set.Ico ((2 : ℝ) ^ m) (2 ^ (m + 1))) :
     Tendsto (fun j : ℕ ↦ summatory (fun n : ℕ ↦ n) dyadicWeight (c * 2 ^ j) / (c * 2 ^ j))

@@ -8,30 +8,34 @@ module
 public import TauCeti.NumberTheory.LocalField.Different.Hilbert
 public import TauCeti.NumberTheory.LocalField.Different.Trace
 public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace below the Herbrand shift
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields. Hilbert's formula
-`d(L/K) = ∑_{i ≥ 0} (#G_i - 1)`, truncated at `m = ψℕ_{L/K}(n)`, together with the defining
-identity `#G_1 + ⋯ + #G_m = n · #G_0`, gives
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields. Hilbert's formula
+$`d(L/K) = \sum_{i \ge 0} (\#G_i - 1)`, truncated at $`m = \psi\mathbb{N}_{L/K}(n)`, together with
+the defining identity $`\#G_1 + \cdots + \#G_m = n \cdot \#G_0`, gives
 
-`e(L/K) (n + 1) ≤ ψℕ_{L/K}(n) + 1 + d(L/K)`.
+$`e(L/K)\,(n + 1) \le \psi\mathbb{N}_{L/K}(n) + 1 + d(L/K)`.
 
 The trace formula for powers of the maximal ideal then bounds the integral trace below the
 Herbrand shift. This is the trace input to the Herbrand-shifted norm inclusion in
-`TauCeti.NumberTheory.LocalField.Norm.Herbrand`.
+{module -checked}`TauCeti.NumberTheory.LocalField.Norm.Herbrand`.
 
 ## Main results
 
-* `TauCeti.intTrace_mem_maximalIdeal_pow_succ_of_mem_psiNat`: the integral trace carries
-  `𝓂[L] ^ (ψℕ_{L/K}(n) + 1)` into `𝓂[K] ^ (n + 1)`.
-* `TauCeti.trace_mem_maximalIdeal_pow_succ`: when `[L : K] ≥ 2` and `G_{v+1} = Gal(L/K)`,
-  the trace carries `𝓂[L] ^ v` into `𝓂[K] ^ (v + 1)`.
+* {forward}`TauCeti.intTrace_mem_maximalIdeal_pow_succ_of_mem_psiNat`: the integral trace carries
+  $`\mathcal{m}[L]^{\psi\mathbb{N}_{L/K}(n) + 1}` into $`\mathcal{m}[K]^{n + 1}`.
+* {forward}`TauCeti.trace_mem_maximalIdeal_pow_succ`: when $`[L : K] \ge 2` and
+  $`G_{v+1} = \operatorname{Gal}(L/K)`, the trace carries $`\mathcal{m}[L]^v` into
+  $`\mathcal{m}[K]^{v + 1}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3 (Lemmas 4 and 5) and §6
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3 (Lemmas 4 and 5) and §6
   (Proposition 8).
 -/
 
@@ -48,8 +52,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
   [IsGalois K L]
 
-/-- `e(L/K) (n + 1) ≤ ψℕ_{L/K}(n) + 1 + d(L/K)`: Hilbert's formula, truncated at `ψℕ_{L/K}(n)`,
-together with `#G_1 + ⋯ + #G_m = n · #G_0` for `m = ψℕ_{L/K}(n)`. -/
+/-- $`e(L/K)\,(n + 1) \le \psi\mathbb{N}_{L/K}(n) + 1 + d(L/K)`: Hilbert's formula, truncated at
+$`\psi\mathbb{N}_{L/K}(n)`, together with $`\#G_1 + \cdots + \#G_m = n \cdot \#G_0` for
+$`m = \psi\mathbb{N}_{L/K}(n)`. -/
 private theorem ramificationIndex_mul_succ_le (n : ℕ) :
     ramificationIndex K L * (n + 1) ≤ psiNat K L n + 1 + differentExponent K L := by
   set m := psiNat K L n
@@ -78,16 +83,18 @@ private theorem ramificationIndex_mul_succ_le (n : ℕ) :
           Finset.sum_congr rfl fun i _ ↦ Nat.sub_add_cancel (hg i)
   omega
 
-/-- **The trace below the Herbrand shift.** In a finite Galois extension `L/K` of nonarchimedean
-local fields, the integral trace carries `𝓂[L] ^ (ψℕ_{L/K}(n) + 1)` into `𝓂[K] ^ (n + 1)`. -/
+/-- *The trace below the Herbrand shift.* In a finite Galois extension $`L/K` of nonarchimedean
+local fields, the integral trace carries $`\mathcal{m}[L]^{\psi\mathbb{N}_{L/K}(n) + 1}` into
+$`\mathcal{m}[K]^{n + 1}`.
+-/
 theorem intTrace_mem_maximalIdeal_pow_succ_of_mem_psiNat {n : ℕ} {x : 𝒪[L]}
     (hx : x ∈ 𝓂[L] ^ (psiNat K L n + 1)) :
     Algebra.intTrace 𝒪[K] 𝒪[L] x ∈ 𝓂[K] ^ (n + 1) :=
   intTrace_mem_maximalIdeal_pow_of_mem hx (ramificationIndex_mul_succ_le n)
 
-/-- If `[L : K] ≥ 2` and `G_{v+1} = Gal(L/K)`, the trace carries `𝓂[L] ^ v` into
-`𝓂[K] ^ (v + 1)`: Hilbert's formula, truncated at `v + 1`, gives
-`d(L/K) ≥ (v + 2) ([L : K] - 1)`. -/
+/-- If $`[L : K] \ge 2` and $`G_{v+1} = \operatorname{Gal}(L/K)`, the trace carries
+$`\mathcal{m}[L]^v` into $`\mathcal{m}[K]^{v + 1}`: Hilbert's formula, truncated at $`v + 1`, gives
+$`d(L/K) \ge (v + 2) ([L : K] - 1)`. -/
 theorem trace_mem_maximalIdeal_pow_succ (h2 : 2 ≤ Module.finrank K L) {v : ℕ}
     (hG : lowerRamificationGroup K L (v + 1) = ⊤) {w : 𝒪[L]} (hw : w ∈ 𝓂[L] ^ v) :
     Algebra.trace 𝒪[K] 𝒪[L] w ∈ 𝓂[K] ^ (v + 1) := by

@@ -20,35 +20,38 @@ import TauCeti.NumberTheory.LocalField.TotallyRamified
 import TauCeti.NumberTheory.NewtonPolygon.Roots
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
 import TauCeti.RingTheory.Polynomial.Eisenstein.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification polygon of an Eisenstein extension
 
-For an Eisenstein polynomial `φ ∈ 𝒪[K][X]` of degree `n` with root `α` generating `L = K(α)`, the
-*ramification polygon* is `(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
-(valuation L).normalizedRealAddVal`. This file proves its `p`-power contact theorem, horizontal tame
-segment `[p ^ w, n]`, rational negative-slope face structure, and conjugate root-difference
-invariance.
+For an Eisenstein polynomial $`\varphi \in \mathcal{O}[K][X]` of degree $`n` with root $`\alpha`
+generating $`L = K(\alpha)`, the _ramification polygon_ is
+$`\operatorname{newtonPolygon}(\operatorname{ramificationPolynomial}(\operatorname{map}(\operatorname{algebraMap}, \varphi), \alpha), \operatorname{normalizedRealAddVal}(\operatorname{valuation}(L)))`.
+This file proves its $`p`-power contact theorem, horizontal tame segment $`[p^w, n]`, rational
+negative-slope face structure, and conjugate root-difference invariance.
 
 ## Main results
 
-* `TauCeti.exists_eq_pow_of_mem_supportingFace_of_neg` and
-  `TauCeti.isFiniteFace_zero_newtonPolygon_ramificationPolynomial`: `p`-power contact abscissae on
-  negative slopes and the horizontal tame face `[p ^ w, n]`.
-* `TauCeti.exists_pow_endpoints_of_isFiniteFace_of_neg`,
-  `TauCeti.exists_rat_neg_eq_and_den_dvd_of_isFiniteFace_of_neg` and
-  `TauCeti.unitSlope_newtonPolygon_ramificationPolynomial_eq_on_Ico_pow`: `p`-power endpoints,
-  rational slopes and constancy on `[p ^ k, p ^ (k + 1))`.
-* `TauCeti.newtonSlopes_ramificationPolynomial_eq_map_conjugateBreaks` and
-  `TauCeti.newtonPolygon_ramificationPolynomial_eq`: the slope-to-break formula and generator
-  invariance.
+* {forward}`TauCeti.exists_eq_pow_of_mem_supportingFace_of_neg` and
+  {forward}`TauCeti.isFiniteFace_zero_newtonPolygon_ramificationPolynomial`: $`p`-power contact
+  abscissae on negative slopes and the horizontal tame face $`[p^w, n]`.
+* {forward}`TauCeti.exists_pow_endpoints_of_isFiniteFace_of_neg`,
+  {forward}`TauCeti.exists_rat_neg_eq_and_den_dvd_of_isFiniteFace_of_neg` and
+  {forward}`TauCeti.unitSlope_newtonPolygon_ramificationPolynomial_eq_on_Ico_pow`: $`p`-power
+  endpoints, rational slopes and constancy on $`[p^k, p^{k + 1})`.
+* {forward}`TauCeti.newtonSlopes_ramificationPolynomial_eq_map_conjugateBreaks` and
+  {forward}`TauCeti.newtonPolygon_ramificationPolynomial_eq`: the slope-to-break formula and
+  generator invariance.
 
 ## References
 
-* O. Ore, *Bemerkungen zur Theorie der Differente*, Math. Z. 25 (1926), 1–8.
+* O. Ore, _Bemerkungen zur Theorie der Differente_, Math. Z. 25 (1926), 1–8.
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, Int. J. Number Theory 8 (2012), 1401–1424, §4.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §6, and Chapter IV, §§1–2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §6, and Chapter IV, §§1–2.
 -/
 
 public section
@@ -64,8 +67,9 @@ section GeneralPolygon
 variable {K L : Type*} [Field K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L]
 
-/-- **Rationality and denominator bound on negative-slope faces.** Every finite face of strictly
-negative slope and positive width has slope `-r` for `0 < r` in `ℚ` with `r.den ∣ u - l`. -/
+/-- *Rationality and denominator bound on negative-slope faces.* Every finite face of strictly
+negative slope and positive width has slope $`-r` for $`0 < r` in $`\mathbb{Q}` with
+$`\operatorname{den}(r) \mid u - l`. -/
 theorem exists_rat_neg_eq_and_den_dvd_of_isFiniteFace_of_neg {φ : K[X]} {α : L}
     {σ : ℝ} {l u : ℕ} (hσ : σ < 0) (hlu : l < u)
     (hface : IsFiniteFace
@@ -80,8 +84,8 @@ theorem exists_rat_neg_eq_and_den_dvd_of_isFiniteFace_of_neg {φ : K[X]} {α : L
   have hqneg : q < 0 := by exact_mod_cast hq.trans_lt hσ
   exact ⟨-q, neg_pos.mpr hqneg, by push_cast; linarith, Rat.neg_den q ▸ hdvd⟩
 
-/-- When `α ≠ 0` is a root of `φ` and `ramificationPolynomial φ α` is separable,
-`ramificationPolynomial φ α` has `φ.natDegree - 1` Newton slopes. -/
+/-- When $`\alpha \ne 0` is a root of {lean}`φ` and {lean}`ramificationPolynomial φ α` is separable,
+{lean}`ramificationPolynomial φ α` has {lean}`φ.natDegree - 1` Newton slopes. -/
 theorem card_newtonSlopes_ramificationPolynomial {φ : K[X]} {α : L} (hα : α ≠ 0)
     (hroot : (φ.map (algebraMap K L)).IsRoot α)
     (hsep : (ramificationPolynomial φ α).Separable) :
@@ -99,8 +103,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- Greve–Pauli's coefficient inequality: for `p = ringChar 𝓀[K]` and `p ∤ u`, `v_L(ρ_{p^r}) ≤
-v_L(ρ_{p^r u})`. -/
+/-- Greve–Pauli's coefficient inequality: for $`p` = {lean}`ringChar 𝓀[K]` and $`p \nmid u`,
+$`v_L(\rho_{p^r}) \le v_L(\rho_{p^r u})`. -/
 theorem normalizedRealAddVal_valuation_coeff_pow_le_coeff_pow_mul {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -139,9 +143,9 @@ theorem normalizedRealAddVal_valuation_coeff_pow_le_coeff_pow_mul {φ : 𝒪[K][
   exact le_add_of_nonneg_right
     (nsmul_nonneg (mem_integer_iff_normalizedRealAddVal_valuation_nonneg.mp (natCast_mem 𝒪[K] p)) k)
 
-/-- **`p`-power contact theorem.** Every contact point of the coefficient heights of
-`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` on a negative-slope supporting line is a
-power of `ringChar 𝓀[K]`. -/
+/-- *$`p`-power contact theorem.* Every contact point of the coefficient heights of
+{lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` on a negative-slope supporting line is
+a power of {lean}`ringChar 𝓀[K]`. -/
 theorem exists_eq_pow_of_mem_supportingFace_of_neg {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -173,8 +177,9 @@ theorem exists_eq_pow_of_mem_supportingFace_of_neg {φ : 𝒪[K][X]}
   have : ((p ^ i : ℕ) : ℝ) < m := Nat.cast_lt.mpr hlt
   nlinarith
 
-/-- At `p ^ w` (`w = padicValNat p φ.natDegree`),
-`(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff (p ^ w)` has valuation `0`. -/
+/-- At $`p^w` ($`w = \operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))`),
+$`\operatorname{coeff}(\operatorname{ramificationPolynomial}(\operatorname{map}(\operatorname{algebraMap}, \varphi), \alpha), p^w)`
+has valuation $`0`. -/
 theorem normalizedRealAddVal_valuation_coeff_pow_padicValNat_ramificationPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -197,8 +202,9 @@ theorem normalizedRealAddVal_valuation_coeff_pow_padicValNat_ramificationPolynom
       (hfac ▸ Nat.not_dvd_choose_pow_factorization hp hnpos.ne')]
   simp [n]
 
-/-- For `1 ≤ i < p ^ padicValNat p φ.natDegree`,
-`(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff i` has valuation at least `1`. -/
+/-- For $`1 \le i < p^{\operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))}`,
+{lean}`(ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).coeff i` has valuation at least $`1`.
+-/
 theorem one_le_normalizedRealAddVal_valuation_coeff_of_lt_pow_padicValNat {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -230,8 +236,9 @@ theorem one_le_normalizedRealAddVal_valuation_coeff_of_lt_pow_padicValNat {φ : 
     ← WithTop.coe_add, WithTop.coe_le_coe]
   exact_mod_cast (by omega : 1 + n ≤ n + h)
 
-/-- **The tame segment.** The finite face of slope `0` of the ramification polygon runs from
-`p ^ padicValNat p φ.natDegree` to `φ.natDegree`, where `p = ringChar 𝓀[K]`. -/
+/-- *The tame segment.* The finite face of slope $`0` of the ramification polygon runs from
+$`p^{\operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))}` to {lean}`φ.natDegree`,
+where $`p` = {lean}`ringChar 𝓀[K]`. -/
 theorem isFiniteFace_zero_newtonPolygon_ramificationPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -275,8 +282,10 @@ theorem isFiniteFace_zero_newtonPolygon_ramificationPolynomial {φ : 𝒪[K][X]}
         simpa using normalizedRealAddVal_valuation_coeff_natDegree_ramificationPolynomial
           hφ.isUnit_leadingCoeff hα0))
 
-/-- The slope `0` occurs in `newtonSlopes` of `ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α`
-with multiplicity `φ.natDegree - p ^ padicValNat p φ.natDegree`. -/
+/-- The slope $`0` occurs in {name}`newtonSlopes` of
+{lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` with multiplicity
+$`\operatorname{natDegree}(\varphi) - p^{\operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))}`.
+-/
 theorem count_zero_newtonSlopes_ramificationPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -286,7 +295,8 @@ theorem count_zero_newtonSlopes_ramificationPolynomial {φ : 𝒪[K][X]}
   count_newtonSlopes_of_isFiniteFace
     (isFiniteFace_zero_newtonPolygon_ramificationPolynomial hφ hroot hgen)
 
-/-- Every finite slope of `ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` is nonpositive. -/
+/-- Every finite slope of {lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` is
+nonpositive. -/
 theorem nonpos_of_mem_newtonSlopes_ramificationPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -308,8 +318,9 @@ theorem nonpos_of_mem_newtonSlopes_ramificationPolynomial {φ : 𝒪[K][X]}
       hi hlt).le
   · exact (hface.unitSlope_eq hge hin).le
 
-/-- **Endpoints of negative-slope faces.** Every finite face of negative slope and positive width
-has endpoints `p ^ a` and `p ^ (a + d)` with `0 < d` and `a + d ≤ padicValNat p φ.natDegree`. -/
+/-- *Endpoints of negative-slope faces.* Every finite face of negative slope and positive width has
+endpoints $`p^a` and $`p^{a + d}` with $`0 < d` and
+$`a + d \le \operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))`. -/
 theorem exists_pow_endpoints_of_isFiniteFace_of_neg {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -345,8 +356,8 @@ theorem exists_pow_endpoints_of_isFiniteFace_of_neg {φ : 𝒪[K][X]}
   exact ⟨a, b - a, Nat.sub_pos_of_lt hab, by omega, ha, by rw [hb]; congr 1; omega⟩
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
-/-- When `φ.leadingCoeff` is a unit of `𝒪[K]` and `α ≠ 0`, the ramification polygon ends at
-`(φ.natDegree, 0)`. -/
+/-- When {lean}`φ.leadingCoeff` is a unit of $`\mathcal{O}[K]` and $`\alpha \ne 0`, the ramification
+polygon ends at {lean}`(φ.natDegree, 0)`. -/
 theorem newtonPolygon_ramificationPolynomial_natDegree {φ : 𝒪[K][X]}
     (hu : IsUnit φ.leadingCoeff) {α : L} (hα : α ≠ 0) :
     (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
@@ -361,7 +372,8 @@ section SeparablePolygon
 
 variable [Algebra.IsSeparable K L]
 
-/-- In separable `L = K(α)`, the ramification polygon starts at `(1, d(L/K) + 1 - φ.natDegree)`. -/
+/-- In separable $`L = K(\alpha)`, the ramification polygon starts at
+$`(1, d(L/K) + 1 - \operatorname{natDegree}(\varphi))`. -/
 theorem newtonPolygon_ramificationPolynomial_one {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -374,7 +386,7 @@ theorem newtonPolygon_ramificationPolynomial_one {φ : 𝒪[K][X]}
     normalizedRealAddVal_valuation_coeff_one_ramificationPolynomial hφ hroot hgen]
 
 /-- The finite unit edges of the ramification polygon of a separable Eisenstein generator are the
-abscissae `1, …, φ.natDegree - 1`. -/
+abscissae $`1, \ldots, \operatorname{natDegree}(\varphi) - 1`. -/
 theorem finiteEdges_newtonPolygon_ramificationPolynomial {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -389,8 +401,8 @@ theorem finiteEdges_newtonPolygon_ramificationPolynomial {φ : 𝒪[K][X]}
     natDegree_ramificationPolynomial _ hα0,
     natDegree_map_eq_of_injective (FaithfulSMul.algebraMap_injective 𝒪[K] K)]
 
-/-- In a separable Eisenstein extension, the unit slopes of the ramification polygon are constant
-on every `p`-power interval `[p ^ k, p ^ (k + 1))` inside `[1, φ.natDegree)`. -/
+/-- In a separable Eisenstein extension, the unit slopes of the ramification polygon are constant on
+every $`p`-power interval $`[p^k, p^{k + 1})` inside $`[1, \operatorname{natDegree}(\varphi))`. -/
 theorem unitSlope_newtonPolygon_ramificationPolynomial_eq_on_Ico_pow {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -477,9 +489,9 @@ private theorem map_univ_algHom_eq_roots [Algebra.IsSeparable K L] [Module.Finit
     exact (mem_roots (map_monic_ne_zero (minpoly.monic pb.isIntegral_gen))).mp hy
   exact ⟨pb.lift y hy0, Finset.mem_univ _, hpb ▸ pb.lift_gen y hy0⟩
 
-/-- **Newton-slope dictionary.** When `L = K(α)` is separable and `φ` splits over `M`, the finite
-Newton slopes of `ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α` are the negations of
-`conjugateBreaks K L M α`. -/
+/-- *Newton-slope dictionary.* When $`L = K(\alpha)` is separable and {lean}`φ` splits over
+{lean}`M`, the finite Newton slopes of {lean}`ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α`
+are the negations of $`\operatorname{conjugateBreaks}(K, L, M, \alpha)`. -/
 theorem newtonSlopes_ramificationPolynomial_eq_map_conjugateBreaks
     [Algebra.IsSeparable K L] {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
@@ -548,7 +560,8 @@ private theorem minpoly_eisenstein_data [Normal K M]
   · rw [← hminK]
     exact (IsScalarTower.toAlgHom K L M).splits_map_minpoly (ξ : L)
 
-/-- In separable totally ramified `L/K` in normal `M/K`, breaks in `conjugateBreaks` are `≥ 0`. -/
+/-- In separable totally ramified $`L/K` in normal $`M/K`, breaks in {name}`conjugateBreaks` are
+$`\ge 0`. -/
 theorem nonneg_of_mem_conjugateBreaks [Algebra.IsSeparable K L] [Normal K M] [Module.Finite K L]
     (h : IsTotallyRamified K L) {ξ : 𝒪[L]} (hξ : Irreducible ξ) {q : ℚ}
     (hq : q ∈ conjugateBreaks K L M (ξ : L)) : 0 ≤ q := by
@@ -561,8 +574,9 @@ theorem nonneg_of_mem_conjugateBreaks [Algebra.IsSeparable K L] [Normal K M] [Mo
   exact_mod_cast neg_nonpos.mp
     (nonpos_of_mem_newtonSlopes_ramificationPolynomial hφ hroot hgen hmem)
 
-/-- **Tame zero-break count.** `[L : K] - p ^ padicValNat p (ramificationIndex K L)` entries of
-`conjugateBreaks K L M (ξ : L)` vanish. -/
+/-- *Tame zero-break count.*
+$`[L : K] - p^{\operatorname{padicValNat}(p, \operatorname{ramificationIndex}(K, L))}` entries of
+{lean}`conjugateBreaks K L M (ξ : L)` vanish. -/
 theorem card_filter_conjugateBreaks_eq_zero [Algebra.IsSeparable K L] [Normal K M]
     [Module.Finite K L] (h : IsTotallyRamified K L) {ξ : 𝒪[L]} (hξ : Irreducible ξ) :
     ((conjugateBreaks K L M (ξ : L)).filter (· = 0)).card =
@@ -587,8 +601,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Algebra.IsSeparable K L]
 
-/-- **Generator invariance of the Newton slopes.** Any two Eisenstein generators `(φ, α)` and
-`(φ', α')` of a separable extension `L/K` have identical finite Newton slopes. -/
+/-- *Generator invariance of the Newton slopes.* Any two Eisenstein generators $`(\varphi, \alpha)`
+and $`(\varphi', \alpha')` of a separable extension $`L/K` have identical finite Newton slopes. -/
 theorem newtonSlopes_ramificationPolynomial_eq {φ φ' : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -629,8 +643,9 @@ theorem newtonSlopes_ramificationPolynomial_eq {φ φ' : 𝒪[K][X]}
     conjugateBreaks_eq_of_irreducible (M := M)
       (isTotallyRamified_of_eisenstein_adjoin_eq_top hφ hroot_int hgen) hξ hξ']
 
-/-- **Generator invariance of the ramification polygon.** Any two Eisenstein generators `(φ, α)`
-and `(φ', α')` of a separable extension `L/K` have identical ramification polygon. -/
+/-- *Generator invariance of the ramification polygon.* Any two Eisenstein generators
+$`(\varphi, \alpha)` and $`(\varphi', \alpha')` of a separable extension $`L/K` have identical
+ramification polygon. -/
 theorem newtonPolygon_ramificationPolynomial_eq {φ φ' : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)

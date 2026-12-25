@@ -10,15 +10,19 @@ import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import TauCeti.NumberTheory.LSeries.Quadratic.Density
 import TauCeti.NumberTheory.LSeries.Quadratic.ThetaTail.JacobiAverage
 
+set_option doc.verso true
+
 /-!
 # Zero-free quadratic twists in a residue class
 
 For a fixed modulus, the primes in a class that give a zero of some quadratic twist in a fixed
-box to the right of `1/2` satisfy a power-saving counting estimate. In a reduced class this
+box to the right of $`1/2` satisfy a power-saving counting estimate. In a reduced class this
 allows the twisting prime to be chosen arbitrarily large, avoiding zeros for all the characters
 of the modulus simultaneously.
 
-The argument follows `New.zero_density_quadTwist` and `New.exists_entireL_quadTwist_ne_zero` in
+The argument follows the source's zero-density lemma for quadratic twists
+(New.zero\_density\_quadTwist) and the source's nonvanishing lemma for entire L-functions of
+quadratic twists (New.exists\_entireL\_quadTwist\_ne\_zero) in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Analytic/QuadraticTwist.lean).
 -/
 
@@ -29,10 +33,10 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- Count primes up to `x` at which some quadratic twist has a zero in the box
-`β ≤ Re s`, `|Im s| ≤ H`. At fixed `q`, `β > 1/2` and `H`, the exponent saves
-`(β - 1/2) / 18` over counting all integers. The class is assumed to have only primes
-congruent to `7` modulo `8` and coprime to `q`. -/
+/-- Count primes up to $`x` at which some quadratic twist has a zero in the box
+$`\beta \le \operatorname{Re} s`, $`|\operatorname{Im} s| \le H`. At fixed {lean}`q`, $`\beta > 1/2`
+and {lean}`H`, the exponent saves $`(\beta - 1/2) / 18` over counting all integers. The class is
+assumed to have only primes congruent to $`7` modulo $`8` and coprime to {lean}`q`. -/
 theorem isBigO_ncard_quadraticTwistBadPrimes {q : ℕ} [NeZero q] {a : ZMod q} {β H : ℝ}
     (ha : ∀ ⦃d : ℕ⦄, d.Prime → (d : ZMod q) = a → d % 8 = 7 ∧ q.Coprime d)
     (hβ : 1 / 2 < β) :
@@ -52,9 +56,9 @@ theorem isBigO_ncard_quadraticTwistBadPrimes {q : ℕ} [NeZero q] {a : ZMod q} {
     quadraticTwistGaussianThetaTailIntegral_nonneg T), Real.norm_of_nonneg (by positivity)]
   exact hC j _ (fun n ↦ χ.primitiveCharacter.norm_le_one n) T hT.le
 
-/-- A reduced class whose primes are `7 mod 8` contains arbitrarily large twisting primes
-for which all pole-removed Legendre-twisted L-functions at level `q * d` are zero-free in the
-fixed box `β ≤ Re s`, `|Im s| ≤ H`, when `β > 1/2`. -/
+/-- A reduced class whose primes are $`7 \bmod 8` contains arbitrarily large twisting primes
+for which all pole-removed Legendre-twisted L-functions at level $`q \cdot d` are zero-free in the
+fixed box $`\beta \le \operatorname{Re} s`, $`|\operatorname{Im} s| \le H`, when $`\beta > 1/2`. -/
 theorem exists_prime_entireLFunction_legendreTwist_ne_zero {q : ℕ} [NeZero q] {a : ZMod q}
     (ha : IsUnit a) (ha₈ : ∀ ⦃d : ℕ⦄, d.Prime → (d : ZMod q) = a → d % 8 = 7)
     {β : ℝ} (hβ : 1 / 2 < β) (H : ℝ) (N : ℕ) :

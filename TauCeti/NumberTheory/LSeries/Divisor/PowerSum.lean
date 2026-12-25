@@ -12,36 +12,47 @@ import TauCeti.NumberTheory.LSeries.Continuity
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet series of the divisor power sum `σ_ν`
+# The Dirichlet series of the divisor power sum $`\sigma_{\nu}`
 
-For complex `ν`, the Dirichlet series of `σ_ν(n) = ∑_{d ∣ n} d ^ ν` is `ζ(s) ζ(s - ν)`, and it
-converges absolutely exactly on `Re s > max(1, 1 + Re ν)`.
+For complex $`\nu`, the Dirichlet series of $`\sigma_{\nu}(n) = \sum_{d \mid n} d^{\nu}` is
+$`\zeta(s) \zeta(s - \nu)`, and it converges absolutely exactly on
+$`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \nu)`.
 
 ## Main results
 
-* `TauCeti.LSeries.LSeries_cpow`: the series of `n ↦ n ^ ν` is `ζ(s - ν)` on `Re s > 1 + Re ν`.
-* `TauCeti.LSeries.LSeries_sigmaC`: `L(σ_ν, s) = ζ(s) ζ(s - ν)` for `Re s > max(1, 1 + Re ν)`.
-* `TauCeti.LSeries.LSeriesSummable_sigmaC_iff` and `TauCeti.LSeries.abscissaOfAbsConv_sigmaC`:
-  the series of `σ_ν` converges absolutely exactly on `Re s > max(1, 1 + Re ν)`.
+* {forward}`TauCeti.LSeries.LSeries_cpow`: the series of $`n \mapsto n^{\nu}` is $`\zeta(s - \nu)`
+  on $`\operatorname{Re} s > 1 + \operatorname{Re} \nu`.
+* {forward}`TauCeti.LSeries.LSeries_sigmaC`: $`L(\sigma_{\nu}, s) = \zeta(s) \zeta(s - \nu)` for
+  $`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \nu)`.
+* {forward}`TauCeti.LSeries.LSeriesSummable_sigmaC_iff` and
+  {forward}`TauCeti.LSeries.abscissaOfAbsConv_sigmaC`: the series of $`\sigma_{\nu}` converges
+  absolutely exactly on $`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \nu)`.
 
-The upper bound on the abscissa comes from `σ_ν = ζ * (n ↦ n ^ ν)`. For the lower bound, the
-reflection `σ_ν(n) = σ_{-ν}(n) n ^ ν` shifts the series by `ν` and reduces to `Re ν ≤ 0`, where
-the abscissa is `1`. If the series converged absolutely at `s = 1`, it would be continuous there
-along the reals, so `(x - 1) ζ(x) ζ(x - ν)` would tend to `0` as `x → 1⁺`; but
-`(x - 1) ζ(x) → 1` and `ζ(x - ν) → ζ(1 - ν) ≠ 0` for `ν ≠ 0`, while for `ν = 0` the square
-`((x - 1) ζ(x)) ^ 2` tends to `1`.
+The upper bound on the abscissa comes from $`\sigma_{\nu} = \zeta \cdot (n \mapsto n^{\nu})`. For
+the lower bound, the reflection $`\sigma_{\nu}(n) = \sigma_{-\nu}(n) n^{\nu}` shifts the series by
+$`\nu` and reduces to $`\operatorname{Re} \nu \le 0`, where the abscissa is $`1`. If the series
+converged absolutely at $`s = 1`, it would be continuous there along the reals, so
+$`(x - 1) \zeta(x) \zeta(x - \nu)` would tend to $`0` as $`x \to 1^+`; but $`(x - 1) \zeta(x) \to 1`
+and $`\zeta(x - \nu) \to \zeta(1 - \nu) \ne 0` for $`\nu \ne 0`, while for $`\nu = 0` the square
+$`((x - 1) \zeta(x))^2` tends to $`1`.
 
 ## References
 
-* Alex Kontorovich, Terence Tao and contributors,
-  [Prime Number Theorem and More][PNTDivisorPowerSum], `IwaniecKowalskiCh1.lean`,
-  `ArithmeticFunction.LSeries_powR_eq`, `ArithmeticFunction.abscissa_powR_le` and
-  `ArithmeticFunction.LSeries_sigma_eq_riemannZeta_mul`, for the series and its upper abscissa
+* Alex Kontorovich, Terence Tao and contributors, [Prime Number Theorem and
+  More][PNTDivisorPowerSum], [IwaniecKowalskiCh1.lean][IwaniecKowalskiCh1], the source's lemma
+  computing the L-series of the real power function, the source's lemma bounding the abscissa of
+  convergence of the real power function and the source's lemma expressing the L-series of the
+  divisor power sum as a product of Riemann zeta values, for the series and its upper abscissa
   bound.
 
 [PNTDivisorPowerSum]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/a90b1493fe9af9011c800856033c1ba7ac5fcc84/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
+
+[IwaniecKowalskiCh1]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/a90b1493fe9af9011c800856033c1ba7ac5fcc84/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
 -/
 
 public section
@@ -51,28 +62,32 @@ open scoped LSeries.notation ArithmeticFunction.zeta
 
 namespace TauCeti.LSeries
 
-/-- Away from `0`, `cpow ν` is the constant series `1` twisted by `n ^ ν`. -/
+/-- Away from $`0`, {lean}`cpow ν` is the constant series $`1` twisted by $`n^{\nu}`. -/
 private theorem cpow_eq_one_mul_natCast_cpow (ν : ℂ) {n : ℕ} (hn : n ≠ 0) :
     cpow ν n = (1 : ℕ → ℂ) n * (n : ℂ) ^ ν := by
   simp [hn]
 
-/-- The series of `n ↦ n ^ ν` converges absolutely exactly on `Re s > 1 + Re ν`. -/
+/-- The series of $`n \mapsto n^{\nu}` converges absolutely exactly on
+$`\operatorname{Re} s > 1 + \operatorname{Re} \nu`. -/
 theorem LSeriesSummable_cpow_iff {ν s : ℂ} : LSeriesSummable ↗(cpow ν) s ↔ 1 + ν.re < s.re := by
   rw [LSeriesSummable_congr s (cpow_eq_one_mul_natCast_cpow ν),
     LSeriesSummable_mul_natCast_cpow_iff, LSeriesSummable_one_iff, Complex.sub_re,
     lt_sub_iff_add_lt]
 
-/-- The series of `n ↦ n ^ ν` is `ζ(s - ν)` on `Re s > 1 + Re ν`. -/
+/-- The series of $`n \mapsto n^{\nu}` is $`\zeta(s - \nu)` on
+$`\operatorname{Re} s > 1 + \operatorname{Re} \nu`. -/
 theorem LSeries_cpow {ν s : ℂ} (hs : 1 + ν.re < s.re) :
     LSeries ↗(cpow ν) s = riemannZeta (s - ν) := by
   rw [LSeries_congr (cpow_eq_one_mul_natCast_cpow ν) s, LSeries_mul_natCast_cpow,
     LSeries_one_eq_riemannZeta (by rwa [Complex.sub_re, lt_sub_iff_add_lt])]
 
-/-- The abscissa of absolute convergence of the series of `n ↦ n ^ ν` is `1 + Re ν`. -/
+/-- The abscissa of absolute convergence of the series of $`n \mapsto n^{\nu}` is
+$`1 + \operatorname{Re} \nu`. -/
 theorem abscissaOfAbsConv_cpow (ν : ℂ) : abscissaOfAbsConv ↗(cpow ν) = (1 + ν.re : ℝ) :=
   abscissaOfAbsConv_eq_of_LSeriesSummable_iff fun _ ↦ LSeriesSummable_cpow_iff
 
-/-- `∑ σ_ν(n) n ^ {-s} = ζ(s) ζ(s - ν)` for `Re s > max(1, 1 + Re ν)`. -/
+/-- $`\sum \sigma_\nu(n) n^{-s} = \zeta(s) \zeta(s - \nu)` for
+$`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \nu)`. -/
 theorem LSeries_sigmaC {ν s : ℂ} (hs : max 1 (1 + ν.re) < s.re) :
     LSeries ↗(sigmaC ν) s = riemannZeta s * riemannZeta (s - ν) := by
   rw [max_lt_iff] at hs
@@ -83,7 +98,8 @@ theorem LSeries_sigmaC {ν s : ℂ} (hs : max 1 (1 + ν.re) < s.re) :
   simp only [natCoe_apply]
   rw [LSeries_zeta_eq_riemannZeta hs.1]
 
-/-- For `Re ν ≤ 0`, the series of `σ_ν` does not converge absolutely at `s = 1`. -/
+/-- For $`\operatorname{Re} \nu \le 0`, the series of $`\sigma_{\nu}` does not converge absolutely
+at $`s = 1`. -/
 private theorem not_LSeriesSummable_sigmaC_one {ν : ℂ} (hν : ν.re ≤ 0) :
     ¬ LSeriesSummable ↗(sigmaC ν) 1 := by
   intro h
@@ -127,7 +143,8 @@ private theorem not_LSeriesSummable_sigmaC_one {ν : ℂ} (hν : ν.re ≤ 0) :
         (𝓝 (riemannZeta (1 - ν)))).congr' heq
     exact riemannZeta_ne_zero_of_one_le_re (by simpa using hν) (tendsto_nhds_unique h1 hL)
 
-/-- The series of `σ_ν` does not converge absolutely at the real point `max(1, 1 + Re ν)`. -/
+/-- The series of $`\sigma_{\nu}` does not converge absolutely at the real point
+$`\max(1, 1 + \operatorname{Re} \nu)`. -/
 private theorem not_LSeriesSummable_sigmaC_max (ν : ℂ) :
     ¬ LSeriesSummable ↗(sigmaC ν) (max 1 (1 + ν.re) : ℝ) := by
   rcases le_or_gt ν.re 0 with hν | hν
@@ -141,7 +158,8 @@ private theorem not_LSeriesSummable_sigmaC_max (ν : ℂ) :
     exact not_LSeriesSummable_sigmaC_one (by simpa using hν.le)
       (h.of_re_le_re (by simp [max_eq_right (by linarith : 1 ≤ 1 + ν.re)]))
 
-/-- The series of `σ_ν` converges absolutely exactly on `Re s > max(1, 1 + Re ν)`. -/
+/-- The series of $`\sigma_{\nu}` converges absolutely exactly on
+$`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \nu)`. -/
 theorem LSeriesSummable_sigmaC_iff {ν s : ℂ} :
     LSeriesSummable ↗(sigmaC ν) s ↔ max 1 (1 + ν.re) < s.re := by
   refine ⟨fun h ↦ not_le.mp fun hs ↦ not_LSeriesSummable_sigmaC_max ν
@@ -152,7 +170,8 @@ theorem LSeriesSummable_sigmaC_iff {ν s : ℂ} :
     simpa only [natCoe_apply] using LSeriesSummable_zeta_iff.mpr hs.1
   exact LSeriesSummable_mul hζ (LSeriesSummable_cpow_iff.mpr hs.2)
 
-/-- The abscissa of absolute convergence of the series of `σ_ν` is `max(1, 1 + Re ν)`. -/
+/-- The abscissa of absolute convergence of the series of $`\sigma_{\nu}` is
+$`\max(1, 1 + \operatorname{Re} \nu)`. -/
 theorem abscissaOfAbsConv_sigmaC (ν : ℂ) :
     abscissaOfAbsConv ↗(sigmaC ν) = (max 1 (1 + ν.re) : ℝ) :=
   abscissaOfAbsConv_eq_of_LSeriesSummable_iff fun _ ↦ LSeriesSummable_sigmaC_iff

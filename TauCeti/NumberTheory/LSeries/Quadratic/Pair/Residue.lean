@@ -11,30 +11,32 @@ public import TauCeti.NumberTheory.LSeries.Quadratic.Pair.Basic
 public import TauCeti.Analysis.Contour.Residue.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
 
+set_option doc.verso true
+
 /-!
 # Regularity and poles of the four-factor Dirichlet L-function product
 
-For arbitrary characters `χ` and `ψ` of positive levels `M` and `N`, the product
-`F(s) = ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` is meromorphic on `ℂ` and analytic away from `1`.
-For nonprincipal characters `χ` and `ψ`, `F(s)` has a simple pole at `1` if the product
-character is nonprincipal, and a double pole otherwise. This includes characters of different
-levels: the product character is taken at their least common multiple, exactly as in
-`DirichletCharacter.zetaMulPairCoeffs`.
+For arbitrary characters $`\chi` and $`\psi` of positive levels $`M` and $`N`, the product
+$`F(s) = \zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` is meromorphic on $`\mathbb{C}` and analytic
+away from $`1`. For nonprincipal characters $`\chi` and $`\psi`, $`F(s)` has a simple pole at $`1`
+if the product character is nonprincipal, and a double pole otherwise. This includes characters of
+different levels: the product character is taken at their least common multiple, exactly as in
+{name}`DirichletCharacter.zetaMulPairCoeffs`.
 
-We compute the leading Laurent coefficients and the residues after multiplication by an
-arbitrary function analytic at `1`. In the double-pole case the residue is the derivative of
-the analytic regularization, not its value. The missing Euler factors of the principal
-character remain in `LFunctionTrivChar₁ (Nat.lcm M N)`; its value at `1` is
-`∏ p ∈ (Nat.lcm M N).primeFactors, (1 - p⁻¹)`.
+We compute the leading Laurent coefficients and the residues after multiplication by an arbitrary
+function analytic at $`1`. In the double-pole case the residue is the derivative of the analytic
+regularization, not its value. The missing Euler factors of the principal character remain in
+{name}`DirichletCharacter.LFunctionTrivChar₁` at level {name}`Nat.lcm` $`M` $`N`; its value at $`1`
+is {forward_lean}`∏ p ∈ (Nat.lcm M N).primeFactors, (1 - (p : ℂ)⁻¹)`.
 
-The pole calculations use nonvanishing of nonprincipal L-functions at `1`, and so do not
+The pole calculations use nonvanishing of nonprincipal L-functions at $`1`, and so do not
 require the characters to be quadratic. For quadratic characters these are the pole terms
 in the two-character contour argument. In particular, equal quadratic characters give the
 double-pole case, not the simple-pole formula.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, chapter on Siegel's theorem.
+* H. Davenport, _Multiplicative Number Theory_, chapter on Siegel's theorem.
 -/
 
 public section
@@ -87,22 +89,22 @@ private theorem analyticAt_pair_double_regularization (hχ : χ ≠ 1) (hψ : ψ
     (differentiable_LFunction hψ)).mul
       (differentiable_LFunctionTrivChar₁ (Nat.lcm M N))).analyticAt 1
 
-/-- The four-factor product `ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` of arbitrary characters of
-positive levels is analytic at every `s ≠ 1`. -/
+/-- The four-factor product $`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` of arbitrary characters
+of positive levels is analytic at every $`s \ne 1`. -/
 theorem analyticAt_pair {s : ℂ} (hs : s ≠ 1) :
     AnalyticAt ℂ
       (fun z ↦ riemannZeta z * χ.LFunction z * ψ.LFunction z * (χ.mul ψ).LFunction z) s :=
   (((analyticOn_riemannZeta s hs).mul (χ.analyticAt_LFunction (.inl hs))).mul
     (ψ.analyticAt_LFunction (.inl hs))).mul ((χ.mul ψ).analyticAt_LFunction (.inl hs))
 
-/-- The four-factor product `ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` of arbitrary characters of
-positive levels is meromorphic on `ℂ`. -/
+/-- The four-factor product $`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` of arbitrary characters
+of positive levels is meromorphic on $`\mathbb{C}`. -/
 theorem meromorphic_pair :
     Meromorphic fun s ↦ riemannZeta s * χ.LFunction s * ψ.LFunction s * (χ.mul ψ).LFunction s :=
   fun s ↦ (((TauCeti.meromorphic_riemannZeta s).mul (χ.meromorphic_LFunction s)).mul
     (ψ.meromorphic_LFunction s)).mul ((χ.mul ψ).meromorphic_LFunction s)
 
-/-- The four-factor product of nonprincipal characters has an exactly simple pole at `1`
+/-- The four-factor product of nonprincipal characters has an exactly simple pole at $`1`
 when the product character is nonprincipal. -/
 theorem meromorphicOrderAt_pair_eq_neg_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
     (hχψ : χ.mul ψ ≠ 1) :
@@ -116,7 +118,7 @@ theorem meromorphicOrderAt_pair_eq_neg_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
       (LFunction_apply_one_ne_zero hχ)) (LFunction_apply_one_ne_zero hψ))
         (LFunction_apply_one_ne_zero hχψ), he⟩
 
-/-- The four-factor product of nonprincipal characters has an exactly double pole at `1`
+/-- The four-factor product of nonprincipal characters has an exactly double pole at $`1`
 when their product at the common level is principal. -/
 theorem meromorphicOrderAt_pair_eq_neg_two (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
     (hχψ : χ.mul ψ = 1) :
@@ -130,8 +132,8 @@ theorem meromorphicOrderAt_pair_eq_neg_two (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
       (LFunction_apply_one_ne_zero hχ)) (LFunction_apply_one_ne_zero hψ))
         (LFunctionTrivChar₁_apply_one_ne_zero _), he⟩
 
-/-- The residue at `1` of the four-factor product, with an analytic weight, in the simple-pole
-case. The weight may vanish at `1`. -/
+/-- The residue at $`1` of the four-factor product, with an analytic weight, in the simple-pole
+case. The weight may vanish at $`1`. -/
 theorem residue_pair_mul_of_mul_ne_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
     (hχψ : χ.mul ψ ≠ 1) {w : ℂ → ℂ} (hw : AnalyticAt ℂ w 1) :
     TauCeti.Contour.residue
@@ -146,7 +148,7 @@ theorem residue_pair_mul_of_mul_ne_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
     ((analyticAt_pair_simple_regularization χ ψ hχ hψ hχψ).mul hw) he
   simpa [LFunctionTrivChar₁_one_apply_one, iteratedDeriv_zero] using hr
 
-/-- The residue at `1` of the four-factor product, with an analytic weight, in the double-pole
+/-- The residue at $`1` of the four-factor product, with an analytic weight, in the double-pole
 case. Differentiating the regularization retains both the derivative of the weight and the
 Euler factors of the principal product character. -/
 theorem residue_pair_mul_of_mul_eq_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
@@ -166,7 +168,7 @@ theorem residue_pair_mul_of_mul_eq_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
   simpa [iteratedDeriv_one, Pi.mul_def] using hr
 
 /-- The leading coefficient at the simple pole is the product of the three nonprincipal
-L-values at `1`. -/
+L-values at $`1`. -/
 theorem tendsto_sub_one_mul_pair_of_mul_ne_one (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
     (hχψ : χ.mul ψ ≠ 1) :
     Tendsto (fun s ↦ (s - 1) *
@@ -197,7 +199,7 @@ theorem tendsto_sub_one_sq_mul_pair_of_mul_eq_one (hχ : χ ≠ 1) (hψ : ψ ≠
   ring
 
 /-- The coefficient series has the same simple-pole coefficient when approached through
-real arguments greater than `1`; its junk values outside convergence are never used. -/
+real arguments greater than $`1`; its junk values outside convergence are never used. -/
 theorem tendsto_sub_one_mul_LSeries_zetaMulPairCoeffs (hχ : χ ≠ 1) (hψ : ψ ≠ 1)
     (hχψ : χ.mul ψ ≠ 1) :
     Tendsto (fun x : ℝ ↦ ((x : ℂ) - 1) * LSeries (χ.zetaMulPairCoeffs ψ) x)

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann zeta function at positive even integers
 
-Mathlib's `riemannZeta_two_mul_nat` gives `ζ(2m)` through the Bernoulli number `B_(2m)`. This
-file records it in the normalization of Eisenstein series: for even `k ≥ 2`,
-`(-1)^k (k-1)! (2πi)^(-k) · 2 ζ(k) = -B_k / k`, the value `ζ(1 - k)`. This is the factor that
-turns the lattice sum `∑'_{m,n} (m τ + n)^(-k)` into an Eisenstein series with constant term
-`ζ(1 - k)`.
+Mathlib's {name}`riemannZeta_two_mul_nat` gives $`\zeta(2m)` through the Bernoulli number $`B_{2m}`.
+This file records it in the normalization of Eisenstein series: for even $`k \ge 2`,
+$`(-1)^k (k-1)! (2\pi i)^{-k} \cdot 2 \zeta(k) = -B_k / k`, the value $`\zeta(1 - k)`. This is the
+factor that turns the lattice sum $`\sum'_{m,n} (m \tau + n)^{-k}` into an Eisenstein series with
+constant term $`\zeta(1 - k)`.
 
 ## Main results
 
-* `TauCeti.neg_one_pow_mul_factorial_div_mul_riemannZeta`:
-  `(-1)^k (k-1)! (2πi)^(-k) · 2 ζ(k) = -B_k / k` for even `k ≠ 0`.
+* {forward}`TauCeti.neg_one_pow_mul_factorial_div_mul_riemannZeta`:
+  $`(-1)^k (k-1)! (2\pi i)^{-k} \cdot 2 \zeta(k) = -B_k / k` for even $`k \ne 0`.
 
 ## References
 
-* The computation follows the private `eisensteinSeries_coeff_identity` in Mathlib's
-  `Mathlib/NumberTheory/ModularForms/EisensteinSeries/QExpansion.lean`.
+* The computation follows the private
+  {name (scope := "Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion")}`eisensteinSeries_coeff_identity`
+  in Mathlib's {module -checked}`Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion`.
 -/
 
 public section
@@ -35,9 +39,10 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- For even `k ≠ 0`, `(-1)^k (k-1)! (2πi)^(-k) · 2 ζ(k) = -B_k / k`, that is, `ζ(1 - k)`. The
-computation follows the private `eisensteinSeries_coeff_identity` in Mathlib's
-`Mathlib/NumberTheory/ModularForms/EisensteinSeries/QExpansion.lean`. -/
+/-- For even $`k \ne 0`, $`(-1)^k (k-1)! (2\pi i)^{-k} \cdot 2 \zeta(k) = -B_k / k`, that is,
+$`\zeta(1 - k)`. The computation follows the private
+{name (scope := "Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion")}`eisensteinSeries_coeff_identity`
+in Mathlib's {module -checked}`Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion`. -/
 theorem neg_one_pow_mul_factorial_div_mul_riemannZeta {k : ℕ} (hk2 : Even k) (hk0 : k ≠ 0) :
     (-1) ^ k * (k - 1)! / (2 * π * I) ^ k * (2 * riemannZeta k) = -(bernoulli k / k) := by
   obtain ⟨m, rfl⟩ : ∃ m, k = 2 * (m + 1) := ⟨k / 2 - 1, by grind⟩

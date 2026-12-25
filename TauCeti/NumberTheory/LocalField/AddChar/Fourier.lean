@@ -15,65 +15,76 @@ import TauCeti.Analysis.Fourier.FinsetSum
 import TauCeti.NumberTheory.LocalField.Haar.Module
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.AddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of Schwartz–Bruhat functions over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field with valuation ring `O = 𝒪[K]`, `V` a finite-dimensional
-`K`-vector space with its module topology, `B` a bilinear form on `V`, `ψ` a continuous additive
-character of `K` with values in the unit circle, and `μ` a translation invariant measure on `V`.
-Write `𝓕 f (w) = ∫ ψ (-B v w) • f v ∂μ` for `VectorFourier.fourierIntegral ψ μ B f`. The local
-Schwartz–Bruhat space `S(V)` is the space `C_c^∞(V, E) = LocallyConstant.compactlySupported ℂ V E`
-of locally constant compactly supported functions on `V`. This file proves that `𝓕` maps `S(V)` to
-itself, for every nontrivial `ψ`, every nondegenerate `B` and every such `μ`, and computes the
-transform `𝓕'` for the transposed form `B.flip` and a second measure `ν` after `𝓕`:
-`𝓕' (𝓕 f) (x) = (μ(M) ν(M^∨)) • f (-x)` for any lattice `M` of periods of `f`, where `M^∨` is the
-annihilator of `M` for `ψ (B x y)`. No normalization of `μ`, `ν` or `ψ` is assumed. When
-`μ(L) ν(L^∨) = 1` for every lattice `L`, as for the self-dual Haar measure `μ = ν` of `ψ` and `B`,
-this is Fourier inversion `𝓕' (𝓕 f) (x) = f (-x)`, and `𝓕` is then a linear bijection of `S(V)`.
-For a symmetric form `B.flip = B`, so that `𝓕' = 𝓕` when `ν = μ`.
+Let $`K` be a nonarchimedean local field with valuation ring $`O = \mathcal{O}[K]`, $`V` a
+finite-dimensional $`K`-vector space with its module topology, $`B` a bilinear form on $`V`, $`\psi`
+a continuous additive character of $`K` with values in the unit circle, and $`\mu` a translation
+invariant measure on $`V`. Write $`\mathcal{F} f(w) = \int \psi(-B(v, w)) \cdot f(v) \, d\mu` for
+{name}`VectorFourier.fourierIntegral` applied to ψ, μ, B and f. The local Schwartz–Bruhat space
+$`S(V)` is the space $`C_c^{\infty}(V, E)`, that is {name}`LocallyConstant.compactlySupported` over
+$`\mathbb{C}` from $`V` to $`E` of locally constant compactly supported functions on $`V`. This file
+proves that $`\mathcal{F}` maps $`S(V)` to itself, for every nontrivial $`\psi`, every nondegenerate
+$`B` and every such $`\mu`, and computes the transform $`\mathcal{F}'` for the transposed form
+{name}`LinearMap.flip` of $`B` and a second measure $`\nu` after $`\mathcal{F}`:
+$`\mathcal{F}'(\mathcal{F} f)(x) = (\mu(M)\, \nu(M^\vee)) \cdot f(-x)` for any lattice $`M` of
+periods of $`f`, where $`M^\vee` is the annihilator of $`M` for $`\psi(B(x, y))`. No normalization
+of $`\mu`, $`\nu` or $`\psi` is assumed. When $`\mu(L)\, \nu(L^\vee) = 1` for every lattice $`L`, as
+for the self-dual Haar measure $`\mu = \nu` of $`\psi` and $`B`, this is Fourier inversion
+$`\mathcal{F}'(\mathcal{F} f)(x) = f(-x)`, and $`\mathcal{F}` is then a linear bijection of $`S(V)`.
+For a symmetric form {name}`LinearMap.flip` of $`B` equals $`B`, so that
+$`\mathcal{F}' = \mathcal{F}` when $`\nu = \mu`.
 
-The proofs rest on the lattices of `V` (finitely generated `O`-submodules spanning `V`), which are
-compact open subgroups. Every compact set lies in a lattice and every neighbourhood of `0` contains
-one (`TauCeti.NumberTheory.LocalField.Lattice`), so a locally constant compactly supported
-function is supported in a lattice and is invariant under translation by another. The Fourier
-identities for character annihilators in `TauCeti.Analysis.Fourier.CharacterAnnihilator` then give
-local constancy (from the support lattice) and compact support (from the lattice of periods, whose
-annihilator is a lattice by `Submodule.isFullLattice_characterAnnihilator`). For inversion, a
-function with a lattice `M` of periods and compact support is a finite combination of indicators
-of cosets of `M`, and on each of these the two transforms are computed by the subgroup indicator
-formula and the double duality `Submodule.characterAnnihilator_characterAnnihilator_flip`.
+The proofs rest on the lattices of $`V` (finitely generated $`O`-submodules spanning $`V`), which
+are compact open subgroups. Every compact set lies in a lattice and every neighbourhood of $`0`
+contains one ({module}`TauCeti.NumberTheory.LocalField.Lattice`), so a locally constant compactly
+supported function is supported in a lattice and is invariant under translation by another. The
+Fourier identities for character annihilators in
+{module}`TauCeti.Analysis.Fourier.CharacterAnnihilator` then give local constancy (from the support
+lattice) and compact support (from the lattice of periods, whose annihilator is a lattice by
+{name}`Submodule.isFullLattice_characterAnnihilator`). For inversion, a function with a lattice $`M`
+of periods and compact support is a finite combination of indicators of cosets of $`M`, and on each
+of these the two transforms are computed by the subgroup indicator formula and the double duality
+{name}`Submodule.characterAnnihilator_characterAnnihilator_flip`.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupportedFourier`: the Fourier transform as a `ℂ`-linear endomorphism
-  of `C_c^∞(V, E)`.
+* {forward}`LocallyConstant.compactlySupportedFourier`: the Fourier transform as a
+  $`\mathbb{C}`-linear endomorphism of $`C_c^{\infty}(V, E)`.
 
 ## Main results
 
-* `AddChar.fourierIntegral_comp_smul_of_isNonarchimedeanLocalField`: for a scalar unit `a`,
-  the transform of `v ↦ f (a • v)` at `w` is `(|a|_K ^ dim_K V)⁻¹ • 𝓕 f (a⁻¹ • w)`.
+* {forward}`AddChar.fourierIntegral_comp_smul_of_isNonarchimedeanLocalField`: for a scalar unit
+  $`a`, the transform of $`v \mapsto f (a \cdot v)` at $`w` is
+  $`(|a|_K^{\dim_K V})^{-1} \cdot \mathcal{F} f(a^{-1} \cdot w)`.
 
-* `VectorFourier.isLocallyConstant_fourierIntegral_of_hasCompactSupport`: the Fourier transform of
-  a compactly supported function is locally constant.
-* `VectorFourier.hasCompactSupport_fourierIntegral_of_isLocallyConstant`: for `ψ` nontrivial and
-  `B` nondegenerate, the Fourier transform of a locally constant compactly supported function has
-  compact support.
-* `VectorFourier.fourierIntegral_fourierIntegral_eq_smul_of_periodic`: the double transform of a
-  compactly supported function with a lattice `M` of periods is `x ↦ (μ(M) ν(M^∨)) • f (-x)`, for
-  any pair of measures; `VectorFourier.fourierIntegral_fourierIntegral_of_periodic` is the
-  inversion formula for an arbitrary subgroup of periods when the volume factor is `1`.
-* `VectorFourier.fourierIntegral_fourierIntegral_of_isLocallyConstant`,
-  `VectorFourier.fourierIntegral_flip_fourierIntegral_of_isLocallyConstant`: Fourier inversion on
-  `S(V)`, in both orders, for measures with `μ(L) ν(L^∨) = 1` for every lattice `L`.
-* `LocallyConstant.compactlySupportedFourier_bijective`: for such a measure `μ = ν`, the transform
-  is a bijection of `C_c^∞(V, E)`.
+* {forward}`VectorFourier.isLocallyConstant_fourierIntegral_of_hasCompactSupport`: the Fourier
+  transform of a compactly supported function is locally constant.
+* {forward}`VectorFourier.hasCompactSupport_fourierIntegral_of_isLocallyConstant`: for $`\psi`
+  nontrivial and $`B` nondegenerate, the Fourier transform of a locally constant compactly supported
+  function has compact support.
+* {forward}`VectorFourier.fourierIntegral_fourierIntegral_eq_smul_of_periodic`: the double transform
+  of a compactly supported function with a lattice $`M` of periods is
+  $`x \mapsto (\mu(M)\, \nu(M^\vee)) \cdot f(-x)`, for any pair of measures;
+  {name}`VectorFourier.fourierIntegral_fourierIntegral_of_periodic` is the inversion formula for an
+  arbitrary subgroup of periods when the volume factor is $`1`.
+* {forward}`VectorFourier.fourierIntegral_fourierIntegral_of_isLocallyConstant`,
+  {forward}`VectorFourier.fourierIntegral_flip_fourierIntegral_of_isLocallyConstant`: Fourier
+  inversion on $`S(V)`, in both orders, for measures with $`\mu(L)\, \nu(L^\vee) = 1` for every
+  lattice $`L`.
+* {forward}`LocallyConstant.compactlySupportedFourier_bijective`: for such a measure $`\mu = \nu`,
+  the transform is a bijection of $`C_c^{\infty}(V, E)`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, Thesis (1950), in
-  Cassels–Fröhlich, *Algebraic Number Theory*, §2.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, Thesis (1950), in
+  Cassels–Fröhlich, _Algebraic Number Theory_, §2.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -86,9 +97,9 @@ namespace AddChar
 open TauCeti VectorFourier
 open scoped NNReal
 
-/-- Over a nonarchimedean local field, dilating a function by a scalar unit `a` multiplies its
-Fourier transform by `(|a|_K ^ dim_K V)⁻¹` and dilates the frequency by `a⁻¹`. The measure is any
-additive Haar measure on `V` with its module topology; no integrability is required.
+/-- Over a nonarchimedean local field, dilating a function by a scalar unit {lean}`a` multiplies its
+Fourier transform by $`(|a|_K^{\dim_K V})^{-1}` and dilates the frequency by $`a^{-1}`. The measure
+is any additive Haar measure on {lean}`V` with its module topology; no integrability is required.
 For the multiplication pairing in dimension one, see Tate’s thesis, §2.2. -/
 theorem fourierIntegral_comp_smul_of_isNonarchimedeanLocalField
     {K V W E : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
@@ -122,9 +133,9 @@ namespace VectorFourier
 variable [MeasurableSpace V] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℂ E] {ψ : AddChar K Circle} {B : LinearMap.BilinForm K V}
 
-/-- **Local constancy of the transform.** For a continuous `ψ`, the Fourier transform of a
-compactly supported function on `V` is locally constant, for every measure `μ` and every bilinear
-form `B`. -/
+/-- *Local constancy of the transform.* For a continuous {lean}`ψ`, the Fourier transform of a
+compactly supported function on {lean}`V` is locally constant, for every measure {lean}`μ` and every
+bilinear form {lean}`B`. -/
 theorem isLocallyConstant_fourierIntegral_of_hasCompactSupport (hψ : Continuous ψ)
     (μ : Measure V) (B : LinearMap.BilinForm K V) {f : V → E} (hf : HasCompactSupport f) :
     IsLocallyConstant (fourierIntegral ψ μ B f) := by
@@ -138,9 +149,9 @@ theorem isLocallyConstant_fourierIntegral_of_hasCompactSupport (hψ : Continuous
 
 variable [BorelSpace V]
 
-/-- **Compact support of the transform.** For a continuous nontrivial `ψ`, a nondegenerate `B` and
-a translation invariant measure `μ`, the Fourier transform of a locally constant compactly
-supported function on `V` has compact support. -/
+/-- *Compact support of the transform.* For a continuous nontrivial {lean}`ψ`, a nondegenerate
+{lean}`B` and a translation invariant measure {lean}`μ`, the Fourier transform of a locally constant
+compactly supported function on {lean}`V` has compact support. -/
 theorem hasCompactSupport_fourierIntegral_of_isLocallyConstant (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddRightInvariant] {f : V → E}
     (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :
@@ -160,8 +171,8 @@ section Inversion
 variable [CompleteSpace E]
 
 omit [FiniteDimensional K V] in
-/-- **Inversion for a coset indicator.** Transforming `1_(a + M) • c` for `(μ, B)` and then for
-`(ν, B.flip)` gives `x ↦ 1_(a + M)(-x) • (μ(M) ν(M^∨)) • c`. -/
+/-- *Inversion for a coset indicator.* Transforming $`1_{a + M} \cdot c` for $`(\mu, B)` and then
+for {lean}`(ν, B.flip)` gives $`x \mapsto 1_{a + M}(-x) \cdot (\mu(M)\, \nu(M^\vee)) \cdot c`. -/
 private theorem fourierIntegral_fourierIntegral_indicator_sub (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ ν : Measure V) [μ.IsAddRightInvariant] [ν.IsAddRightInvariant]
     (M : Submodule 𝒪[K] V) [M.IsFullLattice K] (c : E) (a : V) :
@@ -192,11 +203,12 @@ private theorem fourierIntegral_fourierIntegral_indicator_sub (hψ : Continuous 
   rw [show -x - a = -(x + a) by abel]
   simp only [Set.indicator_apply, SetLike.mem_coe, neg_mem_iff]
 
-/-- **Double Fourier transform.** Let `μ` and `ν` be translation invariant measures on `V`,
-finite on compact sets, and let `f` be a compactly supported function invariant under translation
-by a lattice `M`. Transforming `f` for `(μ, B)` and then for `(ν, B.flip)` gives
-`x ↦ (μ(M) ν(M^∨)) • f (-x)`, where `M^∨ = M.characterAnnihilator ψ B`. The factor is `1` for
-the self-dual measure, giving Fourier inversion. -/
+/-- *Double Fourier transform.* Let {lean}`μ` and {lean}`ν` be translation invariant measures on
+{lean}`V`, finite on compact sets, and let {lean}`f` be a compactly supported function invariant
+under translation by a lattice {lean}`M`. Transforming {lean}`f` for $`(\mu, B)` and then for
+{lean}`(ν, B.flip)` gives $`x \mapsto (\mu(M)\, \nu(M^\vee)) \cdot f(-x)`, where $`M^\vee` =
+{lean}`M.characterAnnihilator ψ B`. The factor is $`1` for the self-dual measure, giving Fourier
+inversion. -/
 theorem fourierIntegral_fourierIntegral_eq_smul_of_periodic (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ ν : Measure V) [μ.IsAddRightInvariant] [ν.IsAddRightInvariant]
     [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν] (M : Submodule 𝒪[K] V)
@@ -231,10 +243,10 @@ theorem fourierIntegral_fourierIntegral_eq_smul_of_periodic (hψ : Continuous ψ
   rw [fourierIntegral_fourierIntegral_indicator_sub hψ h1 hB μ ν M]
   exact Set.indicator_const_smul_apply _ _ _ _
 
-/-- **Fourier inversion on `S(V)`.** If `μ(L) ν(L^∨) = 1` for every lattice `L` of `V`, as for
-the self-dual Haar measure `μ = ν` of `ψ` and `B`, then for every locally constant compactly
-supported `f` the transform for `(ν, B.flip)` of the transform of `f` for `(μ, B)` is
-`x ↦ f (-x)`. -/
+/-- *Fourier inversion on $`S(V)`.* If $`\mu(L)\, \nu(L^\vee) = 1` for every lattice $`L` of
+{lean}`V`, as for the self-dual Haar measure $`\mu = \nu` of {lean}`ψ` and {lean}`B`, then for every
+locally constant compactly supported {lean}`f` the transform for {lean}`(ν, B.flip)` of the
+transform of {lean}`f` for $`(\mu, B)` is $`x \mapsto f (-x)`. -/
 theorem fourierIntegral_fourierIntegral_of_isLocallyConstant (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ ν : Measure V) [μ.IsAddRightInvariant] [ν.IsAddRightInvariant]
     [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν]
@@ -246,9 +258,10 @@ theorem fourierIntegral_fourierIntegral_of_isLocallyConstant (hψ : Continuous �
   rw [fourierIntegral_fourierIntegral_eq_smul_of_periodic hψ h1 hB μ ν M hper hfc, hvol M hM]
   simp
 
-/-- **Fourier inversion in the other order.** Under the same volume condition
-`μ(L) ν(L^∨) = 1` for every lattice `L`, transforming a locally constant compactly supported `g`
-first for `(ν, B.flip)` and then for `(μ, B)` also gives `x ↦ g (-x)`. -/
+/-- *Fourier inversion in the other order.* Under the same volume condition
+$`\mu(L)\, \nu(L^\vee) = 1` for every lattice $`L`, transforming a locally constant compactly
+supported {lean}`g` first for {lean}`(ν, B.flip)` and then for $`(\mu, B)` also gives
+$`x \mapsto g (-x)`. -/
 theorem fourierIntegral_flip_fourierIntegral_of_isLocallyConstant (hψ : Continuous ψ)
     (h1 : ψ ≠ 1) (hB : B.Nondegenerate) (μ ν : Measure V) [μ.IsAddRightInvariant]
     [ν.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν]
@@ -280,11 +293,11 @@ open VectorFourier
 variable [MeasurableSpace V] [BorelSpace V] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℂ E] {ψ : AddChar K Circle} {B : LinearMap.BilinForm K V}
 
-/-- **The Fourier transform on `S(V)`.** For a continuous nontrivial `ψ`, a nondegenerate `B` and
-a translation invariant measure `μ` finite on compact sets, the Fourier transform
-`f ↦ (w ↦ ∫ ψ (-B v w) • f v ∂μ)` as a `ℂ`-linear endomorphism of the space
-`C_c^∞(V, E) = LocallyConstant.compactlySupported ℂ V E` of locally constant compactly supported
-functions. -/
+/-- *The Fourier transform on $`S(V)`.* For a continuous nontrivial {lean}`ψ`, a nondegenerate
+{lean}`B` and a translation invariant measure {lean}`μ` finite on compact sets, the Fourier
+transform $`f \mapsto (w \mapsto \int \psi(-B(v, w)) \cdot f(v) \, d\mu)` as a $`\mathbb{C}`-linear
+endomorphism of the space $`C_c^{\infty}(V, E)`, that is {name}`LocallyConstant.compactlySupported`
+over $`\mathbb{C}` from $`V` to $`E` of locally constant compactly supported functions. -/
 noncomputable def compactlySupportedFourier (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] :
     compactlySupported ℂ V E →ₗ[ℂ] compactlySupported ℂ V E where
@@ -310,9 +323,9 @@ theorem coe_compactlySupportedFourier_apply (hψ : Continuous ψ) (h1 : ψ ≠ 1
       fourierIntegral ψ μ B f :=
   (rfl)
 
-/-- **The Fourier transform is a bijection of `S(V)`** for a measure `μ` with `μ(L) μ(L^∨) = 1`
-for every lattice `L`, that is, for the self-dual measure of `ψ` and `B`. Its inverse is the
-transform for `B.flip` followed by `x ↦ -x`. -/
+/-- *The Fourier transform is a bijection of $`S(V)`* for a measure {lean}`μ` with
+$`\mu(L)\, \mu(L^\vee) = 1` for every lattice $`L`, that is, for the self-dual measure of {lean}`ψ`
+and {lean}`B`. Its inverse is the transform for {lean}`B.flip` followed by $`x \mapsto -x`. -/
 theorem compactlySupportedFourier_bijective [CompleteSpace E] (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
     (hvol : ∀ L : Submodule 𝒪[K] V, L.IsFullLattice K →

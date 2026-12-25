@@ -9,37 +9,42 @@ public import TauCeti.NumberTheory.LocalField.IwasawaLog.Basic
 public import TauCeti.NumberTheory.LocalField.Logarithm
 public import TauCeti.NumberTheory.LocalField.RootsOfUnity.Basic
 import TauCeti.NumberTheory.LocalField.RootsOfUnity.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel of the logarithm on the principal units of a finite extension of `ℚ_[p]`
+# The kernel of the logarithm on the principal units of a finite extension of $`\mathbb{Q}_p`
 
-Let `K` be a finite extension of `ℚ_[p]`. The logarithm series converges on the principal units
-`U(K,1) = 1 + 𝓂[K]` (`TauCeti.hasSum_log_of_mem_unitFiltration_one`), it is a homomorphism there
-(`TauCeti.log_mul_of_mem_unitFiltration_one`), and it is `ℤ_[p]`-linear for the `p`-adic power
-module structure of `U(K,1)` (`TauCeti.principalUnitIwasawaLog`). This file shows that its kernel
-on `U(K,1)` is the group `μ_{p^∞}(K)` of `p`-power roots of unity of `K`.
+Let $`K` be a finite extension of $`\mathbb{Q}_p`. The logarithm series converges on the principal
+units $`U(K,1) = 1 + \mathcal{m}[K]` ({name}`TauCeti.hasSum_log_of_mem_unitFiltration_one`), it is a
+homomorphism there ({name}`TauCeti.log_mul_of_mem_unitFiltration_one`), and it is
+$`\mathbb{Z}_p`-linear for the $`p`-adic power module structure of $`U(K,1)`
+({name}`TauCeti.principalUnitIwasawaLog`). This file shows that its kernel on $`U(K,1)` is the group
+$`\mu_{p^{\infty}}(K)` of $`p`-power roots of unity of $`K`.
 
-The kernel is read off from `TauCeti.finiteExtensionIwasawaLog_eq_zero_iff`, whose kernel on
-`U(K,0)` consists of the elements of finite order, and from
-`TauCeti.mem_pPowerRootsOfUnity_of_mem_unitFiltration_one`, by which a principal unit of finite
-order has `p`-power order. Mathematically, every `p`-power root of unity is a principal unit, its
-reduction being a `p`-power root of unity of the residue field of characteristic `p`, hence `1`;
-and it has logarithm `0`, since `p ^ k * log ζ = log (ζ ^ p ^ k) = 0`. Conversely, if
-`log u = 0`, a power of `u` lies in a step `U(K,i)` with `e < (p - 1) * i`, and the logarithm is
-injective there, so `u` has finite order. For instance in `ℚ_2` the root of unity `-1` is a
-principal unit with `log (-1) = 0`: the logarithm on `U(K,1)` need not be injective.
+The kernel is read off from {name}`TauCeti.finiteExtensionIwasawaLog_eq_zero_iff`, whose kernel on
+$`U(K,0)` consists of the elements of finite order, and from
+{name}`TauCeti.mem_pPowerRootsOfUnity_of_mem_unitFiltration_one`, by which a principal unit of
+finite order has $`p`-power order. Mathematically, every $`p`-power root of unity is a principal
+unit, its reduction being a $`p`-power root of unity of the residue field of characteristic $`p`,
+hence $`1`; and it has logarithm $`0`, since $`p^k \cdot \log \zeta = \log (\zeta^{p^k}) = 0`.
+Conversely, if $`\log u = 0`, a power of $`u` lies in a step $`U(K,i)` with $`e < (p - 1) \cdot i`,
+and the logarithm is injective there, so $`u` has finite order. For instance in $`\mathbb{Q}_2` the
+root of unity $`-1` is a principal unit with $`\log (-1) = 0`: the logarithm on $`U(K,1)` need not
+be injective.
 
 ## Main results
 
-* `TauCeti.log_eq_zero_iff_mem_pPowerRootsOfUnity`: a principal unit has logarithm `0` exactly
-  when it is a `p`-power root of unity.
-* `TauCeti.ker_principalUnitIwasawaLog`: the kernel of the `ℤ_[p]`-linear logarithm on `U(K,1)`
-  is `μ_{p^∞}(K)`.
+* {forward}`TauCeti.log_eq_zero_iff_mem_pPowerRootsOfUnity`: a principal unit has logarithm $`0`
+  exactly when it is a $`p`-power root of unity.
+* {forward}`TauCeti.ker_principalUnitIwasawaLog`: the kernel of the $`\mathbb{Z}_p`-linear logarithm
+  on $`U(K,1)` is $`\mu_{p^{\infty}}(K)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed., Chapter IV, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, 2nd ed., Chapter IV, §1.
 -/
 
 public section
@@ -55,8 +60,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 include p
 
-/-- **The kernel of the logarithm on principal units.** On a finite extension `K` of `ℚ_[p]`, a
-principal unit has logarithm `0` exactly when it is a `p`-power root of unity. -/
+/-- *The kernel of the logarithm on principal units.* On a finite extension {lean}`K` of
+$`\mathbb{Q}_p`, a principal unit has logarithm $`0` exactly when it is a {lean}`p`-power root of
+unity. -/
 theorem log_eq_zero_iff_mem_pPowerRootsOfUnity {u : Kˣ} (hu : u ∈ unitFiltration K 1) :
     log (u : K) = 0 ↔ u ∈ pPowerRootsOfUnity p K := by
   have := charP_residueField K p
@@ -67,9 +73,9 @@ theorem log_eq_zero_iff_mem_pPowerRootsOfUnity {u : Kˣ} (hu : u ∈ unitFiltrat
   · obtain ⟨k, hk⟩ := (mem_pPowerRootsOfUnity_iff p K u).1 h
     exact isOfFinOrder_iff_pow_eq_one.2 ⟨p ^ k, pow_pos (Fact.out : p.Prime).pos k, hk⟩
 
-/-- The kernel of the `ℤ_[p]`-linear logarithm `TauCeti.principalUnitIwasawaLog` on `U(K,1)`
-is the group of `p`-power roots of unity of `K`, which lies in `U(K,1)` by
-`pPowerRootsOfUnity_le_unitFiltration_one`. -/
+/-- The kernel of the $`\mathbb{Z}_p`-linear logarithm {name}`TauCeti.principalUnitIwasawaLog` on
+$`U(K,1)` is the group of {lean}`p`-power roots of unity of {lean}`K`, which lies in $`U(K,1)` by
+{name}`pPowerRootsOfUnity_le_unitFiltration_one`. -/
 theorem ker_principalUnitIwasawaLog :
     let _ := charP_residueField K p
     let _ := Module.compHom K (algebraMap ℤ_[p] ℚ_[p])

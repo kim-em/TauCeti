@@ -7,44 +7,50 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Eisenstein.RamificationPolygon.Basic
 import TauCeti.NumberTheory.NewtonPolygon.LocalField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rams of an Eisenstein extension
 
-Let `φ` be an Eisenstein polynomial of degree `n` with a root `α` generating the separable
-extension `L/K`, let `p = ringChar 𝓀[K]` and `w = padicValNat p n`, and let `N` be the
-ramification polygon, the Newton polygon of `ramificationPolynomial φ α` for the normalized
-valuation `(valuation L).normalizedRealAddVal`.
-The *rams* of `(φ, α)` are the rational numbers `r_1, …, r_w`, where `r_k` is the negated slope of
-the chord of `N` over `[p ^ (w - k), p ^ (w - k + 1)]`, an infinite height being read as `0`.
+Let $`\varphi` be an Eisenstein polynomial of degree $`n` with a root $`\alpha` generating the
+separable extension $`L/K`, let $`p = \operatorname{ringChar}(\mathcal{k}[K])` and
+{forward_lean}`w = padicValNat p n`, and let $`N` be the ramification polygon, the Newton polygon of
+$`\operatorname{ramificationPolynomial}(\varphi, \alpha)` for the normalized valuation
+$`\operatorname{normalizedRealAddVal}(\operatorname{valuation}(L))`. The _rams_ of
+$`(\varphi, \alpha)` are the rational numbers $`r_1, \ldots, r_w`, where $`r_k` is the negated slope
+of the chord of $`N` over $`[p^{w - k}, p^{w - k + 1}]`, an infinite height being read as $`0`.
 
-The polygon is affine on each interval `[p ^ j, p ^ (j + 1)]` with `j < w` and horizontal on
-`[p ^ w, n]`, so the rams are the negated slopes of `N` read from the abscissa `p ^ w` down to
-`1`. They are positive and nondecreasing, and the finite Newton slopes of the ramification
-polynomial are `-r_k` with multiplicity `p ^ (w - k + 1) - p ^ (w - k)` together with `0` with
-multiplicity `n - p ^ w`. Since these slopes are the negated valuations of the normalized root
-differences `(α' - α) / α`, the rams record those valuations: for `t > 0`, exactly
-`p ^ #{k | t ≤ r_k} - 1` of the conjugates `α' ≠ α` satisfy `v_L((α' - α) / α) ≥ t`.
+The polygon is affine on each interval $`[p^j, p^{j + 1}]` with $`j < w` and horizontal on
+$`[p^w, n]`, so the rams are the negated slopes of $`N` read from the abscissa $`p^w` down to $`1`.
+They are positive and nondecreasing, and the finite Newton slopes of the ramification polynomial are
+$`-r_k` with multiplicity $`p^{w - k + 1} - p^{w - k}` together with $`0` with multiplicity
+$`n - p^w`. Since these slopes are the negated valuations of the normalized root differences
+$`(\alpha' - \alpha) / \alpha`, the rams record those valuations: for $`t > 0`, exactly
+$`p^{\#\{k \mid t \le r_k\}} - 1` of the conjugates $`\alpha' \ne \alpha` satisfy
+$`v_L((\alpha' - \alpha) / \alpha) \ge t`.
 
 ## Main definitions
 
-* `TauCeti.rams`: the list `[r_1, …, r_w]` of rams.
-* `TauCeti.wildSegments`: the number of distinct rams.
+* {forward}`TauCeti.rams`: the list $`[r_1, \ldots, r_w]` of rams.
+* {forward}`TauCeti.wildSegments`: the number of distinct rams.
 
 ## Main results
 
-* `TauCeti.cast_getElem_rams_eq_neg_unitSlope`: each ram is the negated unit slope of the
+* {forward}`TauCeti.cast_getElem_rams_eq_neg_unitSlope`: each ram is the negated unit slope of the
   polygon at every abscissa of its interval.
-* `TauCeti.pos_of_mem_rams` and `TauCeti.sortedLE_rams`: `0 < r_1 ≤ ⋯ ≤ r_w`.
-* `TauCeti.newtonSlopes_ramificationPolynomial_eq_sum_rams` and
-  `TauCeti.conjugateBreaks_eq_sum_rams`: the slope dictionary, for Newton slopes and for
+* {forward}`TauCeti.pos_of_mem_rams` and {forward}`TauCeti.sortedLE_rams`:
+  $`0 < r_1 \le \cdots \le r_w`.
+* {forward}`TauCeti.newtonSlopes_ramificationPolynomial_eq_sum_rams` and
+  {forward}`TauCeti.conjugateBreaks_eq_sum_rams`: the slope dictionary, for Newton slopes and for
   root-difference breaks.
-* `TauCeti.card_filter_newtonSlopes_ramificationPolynomial_le_neg` and
-  `TauCeti.card_filter_conjugateBreaks_ge`: the number of Newton slopes at most `-t`, and of
-  root-difference breaks at least `t`, is `p ^ #{k | t ≤ r_k} - 1`.
-* `TauCeti.wildSegments_eq_card_filter_toFinset_newtonSlopes`: `wildSegments` counts the
-  distinct negative Newton slopes.
-* `TauCeti.rams_eq`: the rams do not depend on the Eisenstein generator.
+* {forward}`TauCeti.card_filter_newtonSlopes_ramificationPolynomial_le_neg` and
+  {forward}`TauCeti.card_filter_conjugateBreaks_ge`: the number of Newton slopes at most $`-t`, and
+  of root-difference breaks at least $`t`, is $`p^{\#\{k \mid t \le r_k\}} - 1`.
+* {forward}`TauCeti.wildSegments_eq_card_filter_toFinset_newtonSlopes`:
+  {forward (full := TauCeti.wildSegments)}`wildSegments` counts the distinct negative Newton slopes.
+* {forward}`TauCeti.rams_eq`: the rams do not depend on the Eisenstein generator.
 
 ## References
 
@@ -65,12 +71,13 @@ section Definition
 variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
   [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
 
-/-- **Rams.** For `p = ringChar 𝓀[K]` and `w = padicValNat p φ.natDegree`, the list of length `w`
-whose entry of index `k` is the negated slope
-`(N (p ^ (w - (k + 1))) - N (p ^ (w - k))) / (p ^ (w - k) - p ^ (w - (k + 1)))` of the chord over
-`[p ^ (w - (k + 1)), p ^ (w - k)]` of the ramification polygon
-`N = (ramificationPolynomial φ α).newtonPolygon (valuation L).normalizedRealAddVal`, an infinite
-height being read as `0`. The intervals are read from `p ^ w` down to `1`. -/
+/-- *Rams.* For $`p = \operatorname{ringChar}(\mathcal{k}[K])` and
+$`w = \operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))`, the list of length $`w`
+whose entry of index $`k` is the negated slope
+$`(N (p^{w - (k + 1)}) - N (p^{w - k})) / (p^{w - k} - p^{w - (k + 1)})` of the chord over
+$`[p^{w - (k + 1)}, p^{w - k}]` of the ramification polygon $`N` =
+{lean}`(ramificationPolynomial φ α).newtonPolygon (valuation L).normalizedRealAddVal`, an infinite
+height being read as $`0`. The intervals are read from $`p^w` down to $`1`. -/
 def rams (φ : K[X]) (α : L) : List ℚ :=
   (List.range (padicValNat (ringChar 𝓀[K]) φ.natDegree)).reverse.map fun j ↦
     let N (i : ℕ) : ℚ := Classical.choose
@@ -78,19 +85,20 @@ def rams (φ : K[X]) (α : L) : List ℚ :=
     (N (ringChar 𝓀[K] ^ j) - N (ringChar 𝓀[K] ^ (j + 1))) /
       ((ringChar 𝓀[K] : ℚ) ^ (j + 1) - (ringChar 𝓀[K] : ℚ) ^ j)
 
-/-- There are `padicValNat p φ.natDegree` rams. -/
+/-- There are $`\operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))` rams. -/
 @[simp]
 theorem length_rams (φ : K[X]) (α : L) :
     (rams φ α).length = padicValNat (ringChar 𝓀[K]) φ.natDegree := by
   simp [rams]
 
-/-- The rams of `φ : 𝒪[K][X]`, read over `K`, are `padicValNat p φ.natDegree` many. -/
+/-- The rams of $`\varphi : \mathcal{O}[K][X]`, read over {lean}`K`, are
+$`\operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))` many. -/
 theorem length_rams_map (φ : 𝒪[K][X]) (α : L) :
     (rams (φ.map (algebraMap 𝒪[K] K)) α).length = padicValNat (ringChar 𝓀[K]) φ.natDegree := by
   rw [length_rams, natDegree_map_eq_of_injective (FaithfulSMul.algebraMap_injective 𝒪[K] K)]
 
-/-- The ram of index `k` is the negated slope of the chord of the ramification polygon over
-`[p ^ (w - (k + 1)), p ^ (w - k)]`, where an infinite height is read as `0`. -/
+/-- The ram of index {lean}`k` is the negated slope of the chord of the ramification polygon over
+$`[p^{w - (k + 1)}, p^{w - k}]`, where an infinite height is read as $`0`. -/
 theorem cast_getElem_rams (φ : K[X]) (α : L) {k : ℕ} (hk : k < (rams φ α).length) :
     (((rams φ α)[k] : ℚ) : ℝ) =
       (((ramificationPolynomial φ α).newtonPolygon (valuation L).normalizedRealAddVal
@@ -109,14 +117,15 @@ theorem cast_getElem_rams (φ : K[X]) (α : L) {k : ℕ} (hk : k < (rams φ α).
     ← Classical.choose_spec (exists_rat_untop₀_newtonPolygon_normalizedRealAddVal _ _)]
 
 /-- The number of distinct rams, that is, of faces of negative slope of the ramification
-polygon (see `wildSegments_eq_card_filter_toFinset_newtonSlopes`). -/
+polygon (see {forward}`wildSegments_eq_card_filter_toFinset_newtonSlopes`). -/
 def wildSegments (φ : K[X]) (α : L) : ℕ :=
   (rams φ α).dedup.length
 
-/-- `wildSegments` unfolds to the number of distinct rams. -/
+/-- {name}`wildSegments` unfolds to the number of distinct rams. -/
 theorem wildSegments_def (φ : K[X]) (α : L) : wildSegments φ α = (rams φ α).dedup.length := (rfl)
 
-/-- There are at most `padicValNat p φ.natDegree` wild segments. -/
+/-- There are at most $`\operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))` wild
+segments. -/
 theorem wildSegments_le (φ : K[X]) (α : L) :
     wildSegments φ α ≤ padicValNat (ringChar 𝓀[K]) φ.natDegree :=
   length_rams φ α ▸ (List.dedup_sublist _).length_le
@@ -130,8 +139,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Algebra.IsSeparable K L]
   {φ : 𝒪[K][X]} {α : L}
 
-/-- Let `p = ringChar 𝓀[K]` and `w = padicValNat p φ.natDegree`. For `i < w`, the abscissa
-`p ^ i` is a finite unit edge of the ramification polygon. -/
+/-- Let $`p = \operatorname{ringChar}(\mathcal{k}[K])` and
+$`w = \operatorname{padicValNat}(p, \operatorname{natDegree}(\varphi))`. For $`i < w`, the abscissa
+$`p^i` is a finite unit edge of the ramification polygon. -/
 theorem pow_mem_finiteEdges_newtonPolygon_ramificationPolynomial (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {i : ℕ} (hi : i < padicValNat (ringChar 𝓀[K]) φ.natDegree) :
@@ -143,8 +153,8 @@ theorem pow_mem_finiteEdges_newtonPolygon_ramificationPolynomial (hφ : φ.IsEis
     ⟨Nat.one_le_pow _ _ hp.pos, (Nat.pow_lt_pow_right hp.one_lt hi).trans_le
       (isFiniteFace_zero_newtonPolygon_ramificationPolynomial hφ hroot hgen).left_le_right⟩
 
-/-- On `[p ^ j, p ^ (j + 1)]` with `j < w`, the chord slope of the ramification polygon is its
-unit slope at any `i ∈ [p ^ j, p ^ (j + 1))`. -/
+/-- On $`[p^j, p^{j + 1}]` with $`j < w`, the chord slope of the ramification polygon is its
+unit slope at any $`i \in [p^j, p^{j + 1})`. -/
 private theorem chord_eq_unitSlope (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {j : ℕ} (hj : j < padicValNat (ringChar 𝓀[K]) φ.natDegree) {i : ℕ}
@@ -180,7 +190,7 @@ private theorem chord_eq_unitSlope (hφ : φ.IsEisensteinAt 𝓂[K])
   linarith
 
 /-- Each ram is the negated unit slope of the ramification polygon at every abscissa of its
-interval `[p ^ (w - (k + 1)), p ^ (w - k))`. -/
+interval $`[p^{w - (k + 1)}, p^{w - k})`. -/
 theorem cast_getElem_rams_eq_neg_unitSlope (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {k : ℕ} (hk : k < (rams (φ.map (algebraMap 𝒪[K] K)) α).length) {i : ℕ}
@@ -196,8 +206,8 @@ theorem cast_getElem_rams_eq_neg_unitSlope (hφ : φ.IsEisensteinAt 𝓂[K])
     natDegree_map_eq_of_injective (FaithfulSMul.algebraMap_injective 𝒪[K] K), ← hsucc]
   exact chord_eq_unitSlope hφ hroot hgen (by omega) (hsucc ▸ hi)
 
-/-- The ram of index `k` is the negated unit slope of the ramification polygon at the left end
-`p ^ (w - 1 - k)` of its interval. -/
+/-- The ram of index {lean}`k` is the negated unit slope of the ramification polygon at the left end
+$`p^{w - 1 - k}` of its interval. -/
 private theorem cast_getElem_rams_eq_neg_unitSlope_pow (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {k : ℕ} (hk : k < (rams (φ.map (algebraMap 𝒪[K] K)) α).length) :
@@ -210,7 +220,7 @@ private theorem cast_getElem_rams_eq_neg_unitSlope_pow (hφ : φ.IsEisensteinAt 
   exact cast_getElem_rams_eq_neg_unitSlope hφ hroot hgen hk
     ⟨Nat.pow_le_pow_right hp.pos (by omega), Nat.pow_lt_pow_right hp.one_lt (by omega)⟩
 
-/-- For `j < w` the ramification polygon has negative unit slope at `p ^ j`. -/
+/-- For $`j < w` the ramification polygon has negative unit slope at $`p^j`. -/
 private theorem unitSlope_pow_neg (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {j : ℕ} (hj : j < padicValNat (ringChar 𝓀[K]) φ.natDegree) :
@@ -221,7 +231,7 @@ private theorem unitSlope_pow_neg (hφ : φ.IsEisensteinAt 𝓂[K])
     (pow_mem_finiteEdges_newtonPolygon_ramificationPolynomial hφ hroot hgen hj)
     (Nat.pow_lt_pow_right (CharP.char_is_prime 𝓀[K] _).one_lt hj)
 
-/-- **Rams are positive.** -/
+/-- *Rams are positive.* -/
 theorem pos_of_mem_rams (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} (hr : r ∈ rams (φ.map (algebraMap 𝒪[K] K)) α) : 0 < r := by
@@ -232,7 +242,7 @@ theorem pos_of_mem_rams (hφ : φ.IsEisensteinAt 𝓂[K])
   have := cast_getElem_rams_eq_neg_unitSlope_pow hφ hroot hgen hk
   exact_mod_cast (show (0 : ℝ) < ((rams (φ.map (algebraMap 𝒪[K] K)) α)[k] : ℚ) by linarith)
 
-/-- **Rams are nondecreasing.** -/
+/-- *Rams are nondecreasing.* -/
 theorem sortedLE_rams (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
     (rams (φ.map (algebraMap 𝒪[K] K)) α).SortedLE := by
@@ -252,8 +262,8 @@ theorem sortedLE_rams (hφ : φ.IsEisensteinAt 𝓂[K])
   simp only [List.get_eq_getElem]
   exact_mod_cast (show (((rams _ α)[(a : ℕ)] : ℚ) : ℝ) ≤ (rams _ α)[(b : ℕ)] by linarith)
 
-/-- On `[1, p ^ m)` with `m ≤ w`, the unit slopes of the ramification polygon are constant on
-each interval `[p ^ j, p ^ (j + 1))`. -/
+/-- On $`[1, p^m)` with $`m \le w`, the unit slopes of the ramification polygon are constant on
+each interval $`[p^j, p^{j + 1})`. -/
 private theorem sum_Ico_one_pow_singleton_unitSlope (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {m : ℕ} (hm : m ≤ padicValNat (ringChar 𝓀[K]) φ.natDegree) :
@@ -284,7 +294,7 @@ private theorem sum_Ico_one_pow_singleton_unitSlope (hφ : φ.IsEisensteinAt �
         (by have := (Finset.mem_Ico.mp hi).2; omega) (by omega))
     rw [Finset.sum_congr rfl hconst, Finset.sum_const, Nat.card_Ico, Multiset.nsmul_singleton]
 
-/-- The slope dictionary indexed by the exponent `j` of the interval `[p ^ j, p ^ (j + 1)]`. -/
+/-- The slope dictionary indexed by the exponent $`j` of the interval $`[p^j, p^{j + 1}]`. -/
 private theorem newtonSlopes_eq_sum_range (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
     (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonSlopes
@@ -313,9 +323,9 @@ private theorem newtonSlopes_eq_sum_range (hφ : φ.IsEisensteinAt 𝓂[K])
       (hface.unitSlope_eq (Finset.mem_Ico.mp hi).1 (Finset.mem_Ico.mp hi).2),
     Finset.sum_const, Nat.card_Ico, Multiset.nsmul_singleton]
 
-/-- **The slope dictionary.** The finite Newton slopes of the ramification polynomial are the
-negated rams `-r_k`, the ram of index `k` with multiplicity `p ^ (w - k) - p ^ (w - (k + 1))`, the
-width of its interval, together with `0` with multiplicity `φ.natDegree - p ^ w`. -/
+/-- *The slope dictionary.* The finite Newton slopes of the ramification polynomial are the negated
+rams $`-r_k`, the ram of index $`k` with multiplicity $`p^{w - k} - p^{w - (k + 1)}`, the width of
+its interval, together with $`0` with multiplicity $`\operatorname{natDegree}(\varphi) - p^w`. -/
 theorem newtonSlopes_ramificationPolynomial_eq_sum_rams (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
     (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonSlopes
@@ -341,8 +351,8 @@ theorem newtonSlopes_ramificationPolynomial_eq_sum_rams (hφ : φ.IsEisensteinAt
   rw [Fin.getElem_fin, cast_getElem_rams_eq_neg_unitSlope_pow hφ hroot hgen k.isLt, neg_neg]
   simp only [G, Nat.sub_sub, Nat.add_comm 1 (k : ℕ), hsucc]
 
-/-- The number of rams that are at least `t`, counted over the abscissa exponents `j` of the
-intervals `[p ^ j, p ^ (j + 1)]`. -/
+/-- The number of rams that are at least {lean}`t`, counted over the abscissa exponents $`j` of the
+intervals $`[p^j, p^{j + 1}]`. -/
 private theorem countP_rams_eq_card_filter (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     (t : ℝ) :
@@ -381,8 +391,8 @@ private theorem countP_rams_eq_card_filter (hφ : φ.IsEisensteinAt 𝓂[K])
     simp only
     omega
 
-/-- By convexity, the intervals `[p ^ j, p ^ (j + 1)]` carrying a ram at least `t` are those with
-`j` less than their number. -/
+/-- By convexity, the intervals $`[p^j, p^{j + 1}]` carrying a ram at least {lean}`t` are those with
+{lean}`j` less than their number. -/
 private theorem le_neg_unitSlope_pow_iff_lt_card (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     (t : ℝ) {j : ℕ} (hj : j < padicValNat (ringChar 𝓀[K]) φ.natDegree) :
@@ -410,8 +420,8 @@ private theorem le_neg_unitSlope_pow_iff_lt_card (hφ : φ.IsEisensteinAt 𝓂[K
     exact Finset.mem_range.mpr (lt_of_not_ge fun hji ↦
       htj (hdown hji (Finset.mem_range.mp hiw) hti))
 
-/-- Each abscissa `1 ≤ i < n` lies in the interval `[p ^ log_p i, p ^ (log_p i + 1))`, so the unit
-slope of the ramification polygon at `i` is its unit slope at `p ^ log_p i`. -/
+/-- Each abscissa $`1 \le i < n` lies in the interval $`[p^{\log_p i}, p^{\log_p i + 1})`, so the
+unit slope of the ramification polygon at {lean}`i` is its unit slope at $`p^{\log_p i}`. -/
 private theorem unitSlope_eq_unitSlope_pow_log (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {i : ℕ} (hi0 : i ≠ 0) (hin : i < φ.natDegree) :
@@ -426,8 +436,8 @@ private theorem unitSlope_eq_unitSlope_pow_log (hφ : φ.IsEisensteinAt 𝓂[K])
     ((Nat.pow_log_le_self _ hi0).trans_lt hin)
 
 omit [Algebra.IsSeparable K L] in
-/-- A negative unit slope of the ramification polygon at `i < n` forces `i < p ^ w`, since the
-polygon is horizontal on `[p ^ w, n]`. -/
+/-- A negative unit slope of the ramification polygon at $`i < n` forces $`i < p^w`, since the
+polygon is horizontal on $`[p^w, n]`. -/
 private theorem lt_pow_of_unitSlope_neg (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {i : ℕ} (hin : i < φ.natDegree)
@@ -438,10 +448,10 @@ private theorem lt_pow_of_unitSlope_neg (hφ : φ.IsEisensteinAt 𝓂[K])
     ((isFiniteFace_zero_newtonPolygon_ramificationPolynomial hφ hroot hgen).unitSlope_eq hge hin ▸
       hneg).false
 
-/-- **Counting root differences by rams.** For real `t > 0`, the number of finite Newton slopes
-of the ramification polynomial that are at most `-t` is `p ^ #{k | t ≤ r_k} - 1`. Through
-`newtonSlopes_ramificationPolynomial_eq_map_conjugateBreaks`, this counts the conjugates
-`α' ≠ α` with `v_L((α' - α) / α) ≥ t`. -/
+/-- *Counting root differences by rams.* For real $`t > 0`, the number of finite Newton slopes
+of the ramification polynomial that are at most $`-t` is $`p^{\#\{k \mid t \le r_k\}} - 1`. Through
+{name}`newtonSlopes_ramificationPolynomial_eq_map_conjugateBreaks`, this counts the conjugates
+$`\alpha' \ne \alpha` with $`v_L((\alpha' - \alpha) / \alpha) \ge t`. -/
 theorem card_filter_newtonSlopes_ramificationPolynomial_le_neg (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {t : ℝ} (ht : 0 < t) :
@@ -476,7 +486,7 @@ theorem card_filter_newtonSlopes_ramificationPolynomial_le_neg (hφ : φ.IsEisen
     have := unitSlope_eq_unitSlope_pow_log hφ hroot hgen (by omega) hin
     exact ⟨⟨hi1, hin⟩, by linarith⟩
 
-/-- **Wild segments are negative-slope faces.** The number of distinct rams is the number of
+/-- *Wild segments are negative-slope faces.* The number of distinct rams is the number of
 distinct negative finite Newton slopes of the ramification polynomial. -/
 theorem wildSegments_eq_card_filter_toFinset_newtonSlopes (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
@@ -515,8 +525,8 @@ theorem wildSegments_eq_card_filter_toFinset_newtonSlopes (hφ : φ.IsEisenstein
   rw [himage, Finset.card_image_of_injective _ fun _ _ h ↦ Rat.cast_injective (neg_injective h),
     List.card_toFinset, wildSegments_def]
 
-/-- **Generator invariance of the rams.** Any two Eisenstein generators `(φ, α)` and `(φ', α')` of
-a separable extension `L/K` have the same rams. -/
+/-- *Generator invariance of the rams.* Any two Eisenstein generators $`(\varphi, \alpha)` and
+$`(\varphi', \alpha')` of a separable extension $`L/K` have the same rams. -/
 theorem rams_eq {φ' : 𝒪[K][X]} {α' : L} (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     (hφ' : φ'.IsEisensteinAt 𝓂[K])
@@ -545,10 +555,11 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra K M] [Algebra L M] [IsScalarTower K L M] [ValuativeExtension L M]
 
-/-- **The slope dictionary for root differences.** When `φ` splits over `M`, the breaks
-`v_M(σ α - α) / e(M/L) - 1` of the `K`-embeddings `σ ≠ id` of `L = K(α)` into `M` are the rams, the
-ram of index `k` with multiplicity `p ^ (w - k) - p ^ (w - (k + 1))`, together with `0` with
-multiplicity `φ.natDegree - p ^ w`. -/
+/-- *The slope dictionary for root differences.* When {lean}`φ` splits over {lean}`M`, the breaks
+$`v_M(\sigma \alpha - \alpha) / e(M/L) - 1` of the {lean}`K`-embeddings $`\sigma \ne id` of
+$`L = K(\alpha)` into {lean}`M` are the rams, the ram of index $`k` with multiplicity
+$`p^{w - k} - p^{w - (k + 1)}`, together with $`0` with multiplicity
+$`\operatorname{natDegree}(\varphi) - p^w`. -/
 theorem conjugateBreaks_eq_sum_rams {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     (hsplit : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K M)).Splits) :
@@ -568,9 +579,9 @@ theorem conjugateBreaks_eq_sum_rams {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt �
     ← Multiset.coe_mapAddMonoidHom, map_sum]
   simp [Multiset.map_replicate]
 
-/-- **Counting conjugates by rams.** When `φ` splits over `M`, for `t > 0` exactly
-`p ^ #{k | t ≤ r_k} - 1` of the breaks `v_M(σ α - α) / e(M/L) - 1` of the `K`-embeddings `σ ≠ id`
-of `L = K(α)` into `M` are at least `t`. -/
+/-- *Counting conjugates by rams.* When {lean}`φ` splits over {lean}`M`, for $`t > 0` exactly
+$`p^{\#\{k \mid t \le r_k\}} - 1` of the breaks $`v_M(\sigma \alpha - \alpha) / e(M/L) - 1` of the
+{lean}`K`-embeddings $`\sigma \ne id` of $`L = K(\alpha)` into {lean}`M` are at least {lean}`t`. -/
 theorem card_filter_conjugateBreaks_ge {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     (hsplit : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K M)).Splits) {t : ℚ} (ht : 0 < t) :

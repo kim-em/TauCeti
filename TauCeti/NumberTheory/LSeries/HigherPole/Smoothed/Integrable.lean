@@ -9,21 +9,26 @@ public import TauCeti.NumberTheory.LSeries.HigherPole.Smoothed.Boundary
 public import TauCeti.NumberTheory.LSeries.HigherPole.WeightedLaplace
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.Bochner.OperatorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability in Delange's smoothing argument
 
-`integrableOn_delangeWeight_mul_exp_mul_squaredSinc_sub` proves that a nonnegative function
-with Laplace transform satisfying `PoleBoundary` has integrable smoothing on `[0, ∞)`
-after weighting by `delangeWeight` and normalizing by `exp (-a * t)`, for every bandwidth
-and center.
-`PoleBoundary.exists_tendsto_integral_regularizedRemainder_mul_triangle` gives the boundary limit of
-the regularized remainder integrated against the Fourier triangle and phase, with a locally
-integrable trace. The theorem
-`PoleBoundary.exists_integrableOn_and_integral_delangeWeight_mul_squaredSinc_sub_eq` uses this trace
-to identify the undamped, model-subtracted smoothing with a boundary integral.
+{forward (full := TauCeti.integrableOn_delangeWeight_mul_exp_mul_squaredSinc_sub)}`integrableOn_delangeWeight_mul_exp_mul_squaredSinc_sub`
+proves that a nonnegative function with Laplace transform satisfying
+{forward_lean (ns := TauCeti.HigherPoleTauberian.PoleBoundary)}`PoleBoundary` has integrable
+smoothing on $`[0, \infty)` after weighting by
+{forward_lean (ns := TauCeti.HigherPoleTauberian.PoleBoundary)}`delangeWeight` and normalizing by
+$`\exp (-a \cdot t)`, for every bandwidth and center.
+{forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.exists_tendsto_integral_regularizedRemainder_mul_triangle)}`PoleBoundary.exists_tendsto_integral_regularizedRemainder_mul_triangle`
+gives the boundary limit of the regularized remainder integrated against the Fourier triangle and
+phase, with a locally integrable trace. The theorem
+{forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.exists_integrableOn_and_integral_delangeWeight_mul_squaredSinc_sub_eq)}`PoleBoundary.exists_integrableOn_and_integral_delangeWeight_mul_squaredSinc_sub_eq`
+uses this trace to identify the undamped, model-subtracted smoothing with a boundary integral.
 
-See H. Delange, *Généralisation du théorème de Ikehara* (1954), §3.3.4.
+See H. Delange, _Généralisation du théorème de Ikehara_ (1954), §3.3.4.
 -/
 
 public section
@@ -37,7 +42,7 @@ open HigherPoleTauberian
 
 namespace HigherPoleTauberian
 
-/-- Under `PoleBoundary`, there is a locally integrable trace of `regularizedRemainder`
+/-- Under {name}`PoleBoundary`, there is a locally integrable trace of {name}`regularizedRemainder`
 that gives the limit of its integrals against the Fourier triangle and phase,
 for every bandwidth magnitude and center. -/
 theorem PoleBoundary.exists_tendsto_integral_regularizedRemainder_mul_triangle
@@ -78,8 +83,8 @@ theorem PoleBoundary.exists_tendsto_integral_regularizedRemainder_mul_triangle
 
 end HigherPoleTauberian
 
-/-- Split `exp (-(a + ε) * t)` into the boundary weight and the positive damping,
-  cancelling the model factor `exp (a * t)`. -/
+/-- Split {lean}`exp (-(a + ε) * t)` into the boundary weight and the positive damping,
+  cancelling the model factor {lean}`exp (a * t)`. -/
 private theorem delange_damping_eq (k : ℕ) (a A ε ell T x t : ℝ) :
     Real.exp (-(a + ε) * t) *
         (delangeWeight k t * (x - A / k.factorial * (Real.exp (a * t) * t ^ k))) *
@@ -97,10 +102,10 @@ private theorem delange_damping_eq (k : ℕ) (a A ε ell T x t : ℝ) :
 
 namespace HigherPoleTauberian.PoleBoundary
 
-/-- For an almost everywhere nonnegative input on the positive half-line whose Laplace
-transform is `F` to the right of `a`, with `F` satisfying `PoleBoundary`, the smoothing is
-integrable at every center. Its undamped, model-subtracted integral equals the real part of
-the normalized boundary Fourier integral against the triangle, at the bandwidth magnitude. -/
+/-- For an almost everywhere nonnegative input on the positive half-line whose Laplace transform is
+{lean}`F` to the right of {lean}`a`, with {lean}`F` satisfying {name}`PoleBoundary`, the smoothing
+is integrable at every center. Its undamped, model-subtracted integral equals the real part of the
+normalized boundary Fourier integral against the triangle, at the bandwidth magnitude. -/
 theorem exists_integrableOn_and_integral_delangeWeight_mul_squaredSinc_sub_eq
     {α : ℝ → ℝ} {F : ℂ → ℂ} {a A : ℝ} {k : ℕ} (h : PoleBoundary F a k A)
     (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s))
@@ -132,9 +137,10 @@ theorem exists_integrableOn_and_integral_delangeWeight_mul_squaredSinc_sub_eq
 
 end HigherPoleTauberian.PoleBoundary
 
-/-- If a nonnegative function on the half-line has Laplace transform `F` to the right of `a`
-and `F` satisfies `PoleBoundary F a k A`, its `delangeWeight`-weighted squared-sinc smoothing
-at `a` is integrable on `[0, ∞)` for every bandwidth and center. -/
+/-- If a nonnegative function on the half-line has Laplace transform {lean}`F` to the right of
+{lean}`a` and {lean}`F` satisfies {lean}`PoleBoundary F a k A`, its {name}`delangeWeight`-weighted
+squared-sinc smoothing at {lean}`a` is integrable on $`[0, \infty)` for every bandwidth and center.
+-/
 theorem integrableOn_delangeWeight_mul_exp_mul_squaredSinc_sub {α : ℝ → ℝ} {F : ℂ → ℂ}
     {a A : ℝ} {k : ℕ}
     (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s))

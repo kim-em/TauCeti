@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz.Clipped
 public import TauCeti.NumberTheory.LSeries.Quadratic.PrimeWindowDensity
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.ZeroFreeBox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selecting good Legendre twists on a power window
@@ -28,16 +31,16 @@ open scoped ArithmeticFunction.vonMangoldt
 namespace TauCeti
 
 open scoped Classical in
-/-- Suppose at most `η₁ * #P` primes in `P` yield a twist with a zero in the box
-`1 - δ₀ < Re s`, `|Im s| ≤ F * U`. Suppose also that at most
-`η₂ * #P` primes `p ∈ P` have, for some member of `Ξ` and some `y` in the window `[Y, Y^K]`,
-a clipped Mangoldt sum of its Jacobi twist by `p` (cutoff `⌊(Y^K)^(1/δ₀)⌋₊`) exceeding
-`y^(1/2+τ)/2`.
-Here `P` consists of odd primes in `(F, U]` and `Ξ` has conductors at most `F`.
-For large `Y`, remove at most `(η₁ + η₂) * #P` primes to obtain a set on which every twist of a
-member has the zero-free box with strict real boundary, the log-log bound on the logarithmic
-derivative, and the bound `y^(1/2+τ)` on its Riesz remainder simultaneously throughout the
-window. The threshold is independent of `P`, `Ξ`, `F` and `U`. -/
+/-- Suppose at most {forward_lean}`η₁ * #P` primes in $`P` yield a twist with a zero in the box
+$`1 - \delta_0 < \operatorname{Re} s`, $`|\operatorname{Im} s| \le F \cdot U`. Suppose also that at
+most {forward_lean}`η₂ * #P` primes $`p \in P` have, for some member of $`\Xi` and some $`y` in the
+window $`[Y, Y^K]`, a clipped Mangoldt sum of its Jacobi twist by $`p` (cutoff
+$`\lfloor(Y^K)^{1/\delta_0}\rfloor_+`) exceeding $`y^{1/2+\tau}/2`. Here $`P` consists of odd primes
+in $`(F, U]` and $`\Xi` has conductors at most $`F`. For large $`Y`, remove at most
+{forward_lean}`(η₁ + η₂) * #P` primes to obtain a set on which every twist of a member has the
+zero-free box with strict real boundary, the log-log bound on the logarithmic derivative, and the
+bound $`y^{1/2+\tau}` on its Riesz remainder simultaneously throughout the window. The threshold is
+independent of $`P`, $`\Xi`, $`F` and $`U`. -/
 theorem exists_eventually_legendreTwist_bounds_on_window
     {δ₀ ε K b τ : ℝ} (hδ₀ : 0 < δ₀) (hwidth : δ₀ ≤ 1 / 2) (hε : 0 < ε)
     (hgap : 2 * b < 1 / 2 + τ) :

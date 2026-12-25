@@ -15,69 +15,82 @@ import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import TauCeti.NumberTheory.LSeries.CoefficientGrowth
 import TauCeti.NumberTheory.LSeries.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothed and interval forms of the Wiener--Ikehara theorem for complex coefficients
 
-For nonnegative real coefficients `f : ℕ → ℝ`, the Wiener--Ikehara theorem deduces the sharp
-asymptotic `(∑_{1 ≤ n ≤ x} f n) / x → A` directly from continuous boundary data
-`G s = LSeries f s - A / (s - 1)` on `Re s ≥ 1`: positivity supplies both the Chebyshev bound on
-the partial sums and the Tauberian squeeze between smooth cutoffs.
+For nonnegative real coefficients $`f : \mathbb{N} \to \mathbb{R}`, the Wiener--Ikehara theorem
+deduces the sharp asymptotic $`(\sum_{1 \le n \le x} f n) / x \to A` directly from continuous
+boundary data $`G(s) = \operatorname{LSeries}(f, s) - A / (s - 1)` on $`\operatorname{Re} s \ge 1`:
+positivity supplies both the Chebyshev bound on the partial sums and the Tauberian squeeze between
+smooth cutoffs.
 
-For complex-valued coefficients `f : ℕ → ℂ`, these two roles separate:
+For complex-valued coefficients $`f : \mathbb{N} \to \mathbb{C}`, these two roles separate:
 
-* **Smoothed weights (`wienerIkehara_smoothed`).** Under the Chebyshev bound
-  `∑_{1 ≤ n ≤ x} ‖f n‖ = O(x)` and continuous boundary data `(G, A)` on `Re s ≥ 1`, every
-  continuous compactly supported test function `ψ : ℝ → ℂ` satisfies
-  `((∑_{n ≥ 1} f n ψ (n / x)) / x) → A ∫_{(0, ∞)} ψ` as `x → ∞`. No sign or Tauberian hypothesis on
-  `f` is assumed, `LSeriesSummable f s` on `Re s > 1` follows from the Chebyshev bound, and `ψ 0`
-  need not vanish because `n = 0` is excluded from the sum and the Chebyshev bound controls the
-  contribution of small positive ratios `0 < n / x ≤ δ` near `0`.
-* **Interval and sharp cutoffs under a majorant (`wienerIkehara_interval`).** If `‖f n‖ ≤ g n` for
-  all `n ≠ 0` and a sequence `g : ℕ → ℝ` whose Dirichlet series has its own summability on
-  `Re s > 1` and continuous boundary data `(H, B)` on `Re s ≥ 1`, then
-  `(S_f (b x) - S_f (a x)) / x → A (b - a)` for all `0 ≤ a ≤ b`, where `S_f` is
-  `TauCeti.summatory (fun n : ℕ ↦ n)` on the zero-adjusted sequence
-  `n ↦ if n = 0 then 0 else f n`. In particular, sequences bounded on positive indices
-  (`‖f n‖ ≤ M` for `n ≠ 0`) satisfy the interval and sharp-cutoff asymptotics via the constant
-  majorant `M` and `M ζ(s)`.
-* **Necessity of the majorant
-  (`exists_isBigO_sum_Icc_norm_id_and_continuousOn_eq_LSeries_and_not_tendsto_summatory_div`).**
-  A Chebyshev bound on `f` alone does not imply the interval or sharp-cutoff form: the dyadic
-  cancelling sequence with `f (2 ^ j) = 2 ^ j` and `f (2 ^ j + 1) = -2 ^ j` for `j ≥ 1` has
-  `∑_{1 ≤ n ≤ x} ‖f n‖ ≤ 4 x` and continuous boundary data with `A = 0`, yet `S_f (x) / x`
-  oscillates between `1` and `0`.
+* *Smoothed weights
+  ({forward (full := TauCeti.LSeries.wienerIkehara_smoothed)}`wienerIkehara_smoothed`).* Under the
+  Chebyshev bound $`\sum_{1 \le n \le x} \|f n\| = O(x)` and continuous boundary data $`(G, A)` on
+  $`\operatorname{Re} s \ge 1`, every continuous compactly supported test function
+  $`\psi : \mathbb{R} \to \mathbb{C}` satisfies
+  $`((\sum_{n \ge 1} f n \psi (n / x)) / x) \to A \int_{(0, \infty)} \psi` as $`x \to \infty`. No
+  sign or Tauberian hypothesis on $`f` is assumed, {forward_lean}`LSeriesSummable f s` on
+  $`\operatorname{Re} s > 1` follows from the Chebyshev bound, and $`\psi 0` need not vanish because
+  $`n = 0` is excluded from the sum and the Chebyshev bound controls the contribution of small
+  positive ratios $`0 < n / x \le \delta` near $`0`.
+* *Interval and sharp cutoffs under a majorant
+  ({forward (full := TauCeti.LSeries.wienerIkehara_interval)}`wienerIkehara_interval`).* If
+  $`\|f n\| \le g n` for all $`n \ne 0` and a sequence $`g : \mathbb{N} \to \mathbb{R}` whose
+  Dirichlet series has its own summability on $`\operatorname{Re} s > 1` and continuous boundary
+  data $`(H, B)` on $`\operatorname{Re} s \ge 1`, then $`(S_f(b x) - S_f(a x)) / x \to A (b - a)`
+  for all $`0 \le a \le b`, where $`S_f` is {lean}`TauCeti.summatory (M := ℂ) (fun n : ℕ ↦ n)` on
+  the zero-adjusted sequence $`n \mapsto (0 \text{ if } n = 0 \text{ else } f(n))`. In particular,
+  sequences bounded on positive indices ($`\|f n\| \le M` for $`n \ne 0`) satisfy the interval
+  and sharp-cutoff asymptotics via the constant majorant $`M` and $`M \zeta(s)`.
+* *Necessity of the majorant*
+  ({forward}`TauCeti.LSeries.exists_isBigO_sum_Icc_norm_id_and_continuousOn_eq_LSeries_and_not_tendsto_summatory_div`).
+  A Chebyshev bound on $`f` alone does not imply the interval or sharp-cutoff form: the dyadic
+  cancelling sequence with $`f (2^j) = 2^j` and $`f (2^j + 1) = -2^j` for $`j \ge 1` has
+  $`\sum_{1 \le n \le x} \|f n\| \le 4 x` and continuous boundary data with $`A = 0`, yet
+  $`S_f (x) / x` oscillates between $`1` and $`0`.
 
 ## Main results
 
-* `TauCeti.LSeries.wienerIkehara_smoothed`: the smoothed Wiener--Ikehara asymptotic for complex
-  coefficients under a Chebyshev bound and a continuous compactly supported test function `ψ`.
-* `TauCeti.LSeries.wienerIkehara_interval`: the interval asymptotic
-  `(S_f (b x) - S_f (a x)) / x → A (b - a)` for `0 ≤ a ≤ b` under a nonnegative majorant with
+* {forward}`TauCeti.LSeries.wienerIkehara_smoothed`: the smoothed Wiener--Ikehara asymptotic for
+  complex coefficients under a Chebyshev bound and a continuous compactly supported test function
+  $`\psi`.
+* {forward}`TauCeti.LSeries.wienerIkehara_interval`: the interval asymptotic
+  $`(S_f(b x) - S_f(a x)) / x \to A (b - a)` for $`0 \le a \le b` under a nonnegative majorant with
   continuous boundary data.
-* `TauCeti.LSeries.wienerIkehara_of_norm_le`: the sharp-cutoff specialization
-  `(∑_{1 ≤ n ≤ x} f n) / x → A` under a nonnegative majorant.
-* `TauCeti.LSeries.wienerIkehara_interval_of_norm_le_const` and
-  `TauCeti.LSeries.wienerIkehara_of_norm_le_const`: the interval and sharp-cutoff asymptotics for
-  complex coefficients bounded on `n ≠ 0`.
-* `exists_isBigO_sum_Icc_norm_id_and_continuousOn_eq_LSeries_and_not_tendsto_summatory_div`:
+* {forward}`TauCeti.LSeries.wienerIkehara_of_norm_le`: the sharp-cutoff specialization
+  $`(\sum_{1 \le n \le x} f n) / x \to A` under a nonnegative majorant.
+* {forward}`TauCeti.LSeries.wienerIkehara_interval_of_norm_le_const` and
+  {forward}`TauCeti.LSeries.wienerIkehara_of_norm_le_const`: the interval and sharp-cutoff
+  asymptotics for complex coefficients bounded on $`n \ne 0`.
+* {forward (full := TauCeti.LSeries.exists_isBigO_sum_Icc_norm_id_and_continuousOn_eq_LSeries_and_not_tendsto_summatory_div)}`exists_isBigO_sum_Icc_norm_id_and_continuousOn_eq_LSeries_and_not_tendsto_summatory_div`:
   counterexample showing that a Chebyshev bound and continuous boundary data without a majorant do
-  not imply convergence of `S_f (x) / x`.
+  not imply convergence of $`S_f (x) / x`.
 
 ## Provenance
 
-Compare `wiener_ikehara_smooth` and `WienerIkeharaInterval` in `PrimeNumberTheoremAnd/Wiener.lean`
-of the Apache-2.0 `AxiomMath/PrimeNumberTheoremAnd` repository, revision
-`2667e414c38e5a5dc9aa1946f16f13001e5cd3ed`, which treat smooth test functions supported in
-`(0, ∞)` with real residue and a separate summability hypothesis, and real nonnegative coefficients
-on `[a, b)` with `0 < a ≤ b`. Derived here are complex residues, continuous test functions with
-`ψ 0` unrestricted, summability from the Chebyshev bound, the majorant interval form including the
-endpoint `a = 0`, and the dyadic counterexample.
+Compare the source's smooth Wiener--Ikehara theorem and its interval Wiener--Ikehara theorem in
+[PrimeNumberTheoremAnd/Wiener.lean](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed/PrimeNumberTheoremAnd/Wiener.lean)
+of the Apache-2.0
+[AxiomMath/PrimeNumberTheoremAnd](https://github.com/AxiomMath/PrimeNumberTheoremAnd) repository,
+revision
+[2667e414c38e5a5dc9aa1946f16f13001e5cd3ed](https://github.com/AxiomMath/PrimeNumberTheoremAnd/commit/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed),
+which treat smooth test functions supported in $`(0, \infty)` with real residue and a separate
+summability hypothesis, and real nonnegative coefficients on $`[a, b)` with $`0 < a \le b`. Derived
+here are complex residues, continuous test functions with $`\psi 0` unrestricted, summability from
+the Chebyshev bound, the majorant interval form including the endpoint $`a = 0`, and the dyadic
+counterexample.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.
 -/
 
 public section
@@ -91,8 +104,9 @@ namespace TauCeti.LSeries
 
 section Smoothed
 
-/-- If `Δ` vanishes above `R`, then for `x > 0` the series
-`∑' n, (if n = 0 then 0 else f n) * Δ (n / x)` reduces to the finite sum over `Icc 1 ⌊R * x⌋₊`. -/
+/-- If {lean}`Δ` vanishes above {lean}`R`, then for $`x > 0` the series
+{lean}`∑' n, (if n = 0 then 0 else f n) * Δ (n / x)` reduces to the finite sum over
+{lean}`Icc 1 ⌊R * x⌋₊`. -/
 private lemma tsum_if_ne_zero_mul_eq_sum_Icc (f : ℕ → ℂ) {Δ : ℝ → ℂ} {R x : ℝ}
     (hΔR : ∀ y, R < y → Δ y = 0) (hx : 0 < x) :
     (∑' n : ℕ, (if n = 0 then 0 else f n) * Δ (n / x)) =
@@ -108,8 +122,9 @@ private lemma tsum_if_ne_zero_mul_eq_sum_Icc (f : ℕ → ℂ) {Δ : ℝ → ℂ
     have hRx : R < (n : ℝ) / x := (lt_div_iff₀ hx).mpr (Nat.lt_of_floor_lt hgt)
     simp [hΔR _ hRx]
 
-/-- Chebyshev bound on `(∑_{1 ≤ n ≤ ⌊R * x⌋₊} f n Δ (n / x)) / x` when `Δ` is bounded by `M₀`
-on `(0, δ]` and by `ε` on `(δ, ∞)`. -/
+/-- Chebyshev bound on $`(\sum_{1 \le n \le \lfloor R \cdot x\rfloor_+} f n \Delta (n / x)) / x`
+when {lean}`Δ` is bounded by {lean}`M₀` on $`(0, \delta]` and by {lean}`ε` on $`(\delta, \infty)`.
+-/
 private lemma norm_sum_Icc_mul_div_le {f : ℕ → ℂ} {Δ : ℝ → ℂ} {C M₀ ε δ R x : ℝ}
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖f n‖ ≤ C * N)
     (hM₀ : 0 ≤ M₀) (hδ : 0 ≤ δ) (hR : 0 ≤ R) (hx : 0 < x)
@@ -159,7 +174,8 @@ private lemma norm_sum_Icc_mul_div_le {f : ℕ → ℂ} {Δ : ℝ → ℂ} {C M�
           exact add_le_add hsmall hlarge
     _ = C * (M₀ * δ + ε * R) * x := by ring
 
-/-- Integral bound on `∫_{(0, ∞)} Δ` under the same two-region estimate on `Δ`. -/
+/-- Integral bound on $`\int_{(0, \infty)} \Delta` under the same two-region estimate on {lean}`Δ`.
+-/
 private lemma norm_setIntegral_Ioi_le {Δ : ℝ → ℂ} {M₀ ε δ R : ℝ}
     (hM₀ : 0 ≤ M₀) (hδ : 0 ≤ δ) (hR : 0 ≤ R)
     (hΔR : ∀ y, R < y → Δ y = 0)
@@ -199,9 +215,10 @@ private lemma norm_setIntegral_Ioi_le {Δ : ℝ → ℂ} {M₀ ε δ R : ℝ}
         simp [integral_indicator_const _ measurableSet_Ioc, Real.volume_real_Ioc_of_le hδ,
           Real.volume_real_Ioc_of_le hR, mul_comm]
 
-/-- A continuous function `ψ` supported in `[-R, R]` and bounded by `M` admits a smooth compactly
-supported `φ` with `tsupport φ ⊆ (0, ∞)` vanishing on `(R + 1, ∞)` that is within `2 M + ε` of `ψ`
-on `(0, δ]` and within `ε` of `ψ` on `(δ, ∞)`. -/
+/-- A continuous function {lean}`ψ` supported in $`[-R, R]` and bounded by {lean}`M` admits a smooth
+compactly supported $`\varphi` with $`\operatorname{tsupport}(\varphi) \subseteq (0, \infty)`
+vanishing on $`(R + 1, \infty)` that is within $`2 M + \varepsilon` of {lean}`ψ` on $`(0, \delta]`
+and within {lean}`ε` of {lean}`ψ` on $`(\delta, \infty)`. -/
 private lemma exists_contDiff_Ioi_approx {ψ : ℝ → ℂ} (hψ : Continuous ψ)
     {R M δ ε : ℝ} (hsupp : tsupport ψ ⊆ Icc (-R) R) (hM : ∀ y, ‖ψ y‖ ≤ M) (hδ : 0 < δ)
     (hε : 0 < ε) :
@@ -257,8 +274,8 @@ private lemma exists_contDiff_Ioi_approx {ψ : ℝ → ℂ} (hψ : Continuous ψ
     have hgy : g y = ψ y := by simp [g, hη_eq]
     simpa [dist_eq_norm, norm_sub_rev, hgy] using hφdist y
 
-/-- Combined discrepancy between `ψ` and its smooth cutoff `φ` in both the normalized Dirichlet
-sum and the limit integral. -/
+/-- Combined discrepancy between {lean}`ψ` and its smooth cutoff {lean}`φ` in both the normalized
+Dirichlet sum and the limit integral. -/
 private lemma norm_smoothed_sub_approx_le {f : ℕ → ℂ} {A : ℂ} {C R M ε δ x : ℝ}
     (hC : ∀ N : ℕ, ∑ n ∈ Finset.Icc 1 N, ‖f n‖ ≤ C * N)
     (hR1 : 1 ≤ R) (hδ : 0 < δ) (hx : 0 < x)
@@ -298,8 +315,8 @@ private lemma norm_smoothed_sub_approx_le {f : ℕ → ℂ} {A : ℂ} {C R M ε 
   rw [hsum_diff]
   exact (add_le_add herr_sum herr_int).trans_eq (add_mul _ _ _).symm
 
-/-- For any `η > 0`, `(∑_{n ≥ 1} f n ψ (n / x)) / x` is eventually within `η` of `A ∫_{(0, ∞)} ψ`
-given explicit Chebyshev, support, and uniform bounds `(C, R, M)`. -/
+/-- For any $`\eta > 0`, $`(\sum_{n \ge 1} f n \psi (n / x)) / x` is eventually within {lean}`η` of
+$`A \int_{(0, \infty)} \psi` given explicit Chebyshev, support, and uniform bounds $`(C, R, M)`. -/
 private lemma eventually_dist_smoothed_lt {f : ℕ → ℂ} {G : ℂ → ℂ} {A : ℂ}
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖f n‖) =O[atTop] fun x ↦ x)
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -353,11 +370,12 @@ private lemma eventually_dist_smoothed_lt {f : ℕ → ℂ} {G : ℂ → ℂ} {A
   exact (dist_triangle4_right _ _ ((x : ℂ)⁻¹ * ∑' n : ℕ, f n * φ (n / x))
     (A * ∫ y in Ioi (0 : ℝ), φ y)).trans_lt ((add_lt_add herr hmain).trans_eq (add_halves η))
 
-/-- **Smoothed Wiener--Ikehara theorem for complex coefficients.** Under the Chebyshev bound
-`∑_{1 ≤ n ≤ x} ‖f n‖ = O(x)` and continuous boundary data `G s = LSeries f s - A / (s - 1)` on
-`Re s ≥ 1`, for every continuous compactly supported `ψ : ℝ → ℂ`,
-`(∑_{n ≥ 1} f n ψ (n / x)) / x → A ∫_{(0, ∞)} ψ` as `x → ∞`. No sign of `f` and no separate
-summability hypothesis is assumed, and `ψ 0` need not vanish. -/
+/-- *Smoothed Wiener--Ikehara theorem for complex coefficients.* Under the Chebyshev bound
+$`\sum_{1 \le n \le x} \|f n\| = O(x)` and continuous boundary data
+$`G(s) = \operatorname{LSeries}(f, s) - A / (s - 1)` on $`\operatorname{Re} s \ge 1`, for every
+continuous compactly supported $`\psi : \mathbb{R} \to \mathbb{C}`,
+$`(\sum_{n \ge 1} f n \psi (n / x)) / x \to A \int_{(0, \infty)} \psi` as $`x \to \infty`. No sign
+of {lean}`f` and no separate summability hypothesis is assumed, and {lean}`ψ 0` need not vanish. -/
 theorem wienerIkehara_smoothed {f : ℕ → ℂ} {G : ℂ → ℂ} {A : ℂ}
     (hcheby : (fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖f n‖) =O[atTop] (fun x : ℝ ↦ x))
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -382,9 +400,11 @@ end Smoothed
 
 section Interval
 
-/-- For complex coefficients `u : ℕ → ℂ` with nonnegative real parts on `n ≠ 0` and continuous
-boundary data `U s = LSeries u s - C / (s - 1)` on `Re s ≥ 1`,
-`x⁻¹ * ∑_{1 ≤ n ≤ x} (u n).re → C.re` as `x → ∞`. -/
+/-- For complex coefficients $`u : \mathbb{N} \to \mathbb{C}` with nonnegative real parts on
+$`n \ne 0` and continuous boundary data $`U(s) = \operatorname{LSeries}(u, s) - C / (s - 1)` on
+$`\operatorname{Re} s \ge 1`,
+$`x^{-1} \sum_{1 \le n \le x} \operatorname{Re}(u(n)) \to \operatorname{Re}(C)` as $`x \to \infty`.
+-/
 private lemma tendsto_inv_mul_sum_Icc_re_of_nonneg {u : ℕ → ℂ} {U : ℂ → ℂ} {C : ℂ}
     (hu0 : ∀ n ≠ 0, 0 ≤ (u n).re)
     (husum : ∀ s : ℂ, 1 < s.re → LSeriesSummable u s)
@@ -424,8 +444,8 @@ private lemma tendsto_inv_mul_sum_Icc_re_of_nonneg {u : ℕ → ℂ} {U : ℂ �
     (Finset.sum_congr rfl fun n hn ↦ ?_)
   simp [a, Nat.one_le_iff_ne_zero.mp (Finset.mem_Icc.mp hn).1]
 
-/-- If `(∑_{1 ≤ n ≤ x} f n) / x → A` as `x → ∞`, then
-`(S_f (b * x) - S_f (a * x)) / x → A * (b - a)` for all `0 ≤ a ≤ b`. -/
+/-- If $`(\sum_{1 \le n \le x} f n) / x \to A` as $`x \to \infty`, then
+$`(S_f(b \cdot x) - S_f(a \cdot x)) / x \to A \cdot (b - a)` for all $`0 \le a \le b`. -/
 private lemma tendsto_summatory_sub_div_of_tendsto_sum_Icc_div {f : ℕ → ℂ} {A : ℂ} {a b : ℝ}
     (h : Tendsto (fun x : ℝ ↦ (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n) / x) atTop (𝓝 A))
     (ha : 0 ≤ a) (hab : a ≤ b) :
@@ -454,11 +474,13 @@ private lemma tendsto_summatory_sub_div_of_tendsto_sum_Icc_div {f : ℕ → ℂ}
   rw [hsub]
   exact ((hscale (ha.trans hab)).sub (hscale ha)).congr fun x ↦ (sub_div _ _ _).symm
 
-/-- **Sharp-cutoff Wiener--Ikehara theorem for complex coefficients under a majorant.** Let
-`‖f n‖ ≤ g n` for all `n ≠ 0` and a majorant `g : ℕ → ℝ` whose Dirichlet series is summable on
-`Re s > 1` and has continuous boundary data `H s = LSeries g s - B / (s - 1)` on `Re s ≥ 1`, and
-let `f` have continuous boundary data `G s = LSeries f s - A / (s - 1)` on `Re s ≥ 1`. Then
-`(∑_{1 ≤ n ≤ x} f n) / x → A` as `x → ∞`. -/
+/-- *Sharp-cutoff Wiener--Ikehara theorem for complex coefficients under a majorant.* Let
+$`\|f n\| \le g n` for all $`n \ne 0` and a majorant $`g : \mathbb{N} \to \mathbb{R}` whose
+Dirichlet series is summable on $`\operatorname{Re} s > 1` and has continuous boundary data
+{lean}`∀ s : ℂ, 1 < s.re → H s = LSeries (fun n ↦ (g n : ℂ)) s - B / (s - 1)` on
+$`\operatorname{Re} s \ge 1`, and let {lean}`f` have continuous boundary data
+$`G(s) = \operatorname{LSeries}(f, s) - A / (s - 1)` on $`\operatorname{Re} s \ge 1`. Then
+$`(\sum_{1 \le n \le x} f n) / x \to A` as $`x \to \infty`. -/
 theorem wienerIkehara_of_norm_le {f : ℕ → ℂ} {g : ℕ → ℝ} {G H : ℂ → ℂ} {A B : ℂ}
     (hfg : ∀ n ≠ 0, ‖f n‖ ≤ g n)
     (hgsum : ∀ σ : ℝ, 1 < σ → LSeriesSummable (fun n ↦ (g n : ℂ)) σ)
@@ -518,11 +540,13 @@ theorem wienerIkehara_of_norm_le {f : ℕ → ℂ} {g : ℕ → ℝ} {G H : ℂ 
   rw [mul_assoc, Finset.sum_mul, ← mul_add, ← Finset.sum_add_distrib, div_eq_inv_mul]
   exact congrArg ((x : ℂ)⁻¹ * ·) (Finset.sum_congr rfl fun n _ ↦ Complex.re_add_im (f n))
 
-/-- **Interval form of Wiener--Ikehara for complex coefficients.** Let `‖f n‖ ≤ g n` for all
-`n ≠ 0` and a majorant `g : ℕ → ℝ` whose Dirichlet series is summable on `Re s > 1` and has
-continuous boundary data `H s = LSeries g s - B / (s - 1)` on `Re s ≥ 1`, and let `f` have
-continuous boundary data `G s = LSeries f s - A / (s - 1)` on `Re s ≥ 1`. Then for all
-`0 ≤ a ≤ b`, `(S_f (b x) - S_f (a x)) / x → A (b - a)` as `x → ∞`. -/
+/-- *Interval form of Wiener--Ikehara for complex coefficients.* Let $`\|f n\| \le g n` for all
+$`n \ne 0` and a majorant $`g : \mathbb{N} \to \mathbb{R}` whose Dirichlet series is summable on
+$`\operatorname{Re} s > 1` and has continuous boundary data
+{lean}`∀ s : ℂ, 1 < s.re → H s = LSeries (fun n ↦ (g n : ℂ)) s - B / (s - 1)` on
+$`\operatorname{Re} s \ge 1`, and let {lean}`f` have continuous boundary data
+$`G(s) = \operatorname{LSeries}(f, s) - A / (s - 1)` on $`\operatorname{Re} s \ge 1`. Then for all
+$`0 \le a \le b`, $`(S_f(b x) - S_f(a x)) / x \to A (b - a)` as $`x \to \infty`. -/
 theorem wienerIkehara_interval {f : ℕ → ℂ} {g : ℕ → ℝ} {G H : ℂ → ℂ} {A B : ℂ} {a b : ℝ}
     (hfg : ∀ n ≠ 0, ‖f n‖ ≤ g n)
     (hgsum : ∀ σ : ℝ, 1 < σ → LSeriesSummable (fun n ↦ (g n : ℂ)) σ)
@@ -538,9 +562,9 @@ theorem wienerIkehara_interval {f : ℕ → ℂ} {g : ℕ → ℝ} {G H : ℂ �
   tendsto_summatory_sub_div_of_tendsto_sum_Icc_div
     (wienerIkehara_of_norm_le hfg hgsum hH hH' hG hG') ha hab
 
-/-- **Sharp-cutoff Wiener--Ikehara theorem for bounded complex coefficients.** If `‖f n‖ ≤ M` for
-all `n ≠ 0` and `G s = LSeries f s - A / (s - 1)` is continuous on `Re s ≥ 1`, then
-`(∑_{1 ≤ n ≤ x} f n) / x → A` as `x → ∞`. -/
+/-- *Sharp-cutoff Wiener--Ikehara theorem for bounded complex coefficients.* If $`\|f n\| \le M` for
+all $`n \ne 0` and $`G(s) = \operatorname{LSeries}(f, s) - A / (s - 1)` is continuous on
+$`\operatorname{Re} s \ge 1`, then $`(\sum_{1 \le n \le x} f n) / x \to A` as $`x \to \infty`. -/
 theorem wienerIkehara_of_norm_le_const {f : ℕ → ℂ} {G : ℂ → ℂ} {A : ℂ} {M : ℝ}
     (hM : ∀ n ≠ 0, ‖f n‖ ≤ M)
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -556,9 +580,10 @@ theorem wienerIkehara_of_norm_le_const {f : ℕ → ℂ} {G : ℂ → ℂ} {A : 
   rw [hcast, LSeries_smul, LSeries_one_eq_riemannZeta hs, riemannZeta_eq_inv_sub_add hs1]
   ring
 
-/-- **Interval Wiener--Ikehara theorem for bounded complex coefficients.** If `‖f n‖ ≤ M` for all
-`n ≠ 0` and `G` is continuous on `Re s ≥ 1` with `G s = LSeries f s - A / (s - 1)` on `Re s > 1`,
-then for all `0 ≤ a ≤ b`, `(S_f (b x) - S_f (a x)) / x → A (b - a)` as `x → ∞`. -/
+/-- *Interval Wiener--Ikehara theorem for bounded complex coefficients.* If $`\|f n\| \le M` for all
+$`n \ne 0` and {lean}`G` is continuous on $`\operatorname{Re} s \ge 1` with
+$`G(s) = \operatorname{LSeries}(f, s) - A / (s - 1)` on $`\operatorname{Re} s > 1`, then for all
+$`0 \le a \le b`, $`(S_f(b x) - S_f(a x)) / x \to A (b - a)` as $`x \to \infty`. -/
 theorem wienerIkehara_interval_of_norm_le_const {f : ℕ → ℂ} {G : ℂ → ℂ} {A : ℂ} {M a b : ℝ}
     (hM : ∀ n ≠ 0, ‖f n‖ ≤ M)
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -577,11 +602,12 @@ end Interval
 
 section Counterexample
 
-/-- The `j`-th cancelling dyadic dipole, equal to `2 ^ j` at `2 ^ j` and `-2 ^ j` at `2 ^ j + 1`. -/
+/-- The {lean}`j`-th cancelling dyadic dipole, equal to $`2^j` at $`2^j` and $`-2^j` at $`2^j + 1`.
+-/
 private def dyadicPair (j n : ℕ) : ℂ :=
   (if n = 2 ^ j then (2 ^ j : ℂ) else 0) + (if n = 2 ^ j + 1 then -(2 ^ j : ℂ) else 0)
 
-/-- The dyadic cancelling sequence `f(2 ^ j) = 2 ^ j`, `f(2 ^ j + 1) = -2 ^ j` for `j ≥ 1`. -/
+/-- The dyadic cancelling sequence $`f(2^j) = 2^j`, $`f(2^j + 1) = -2^j` for $`j \ge 1`. -/
 private def dyadicCancel (n : ℕ) : ℂ :=
   ∑ j ∈ Finset.Icc 1 n, dyadicPair j n
 
@@ -595,8 +621,8 @@ private lemma dyadicCancel_eq_sum_Icc {n N : ℕ} (hn : n ≤ N) :
     dyadicPair_eq_zero_of_gt (lt_of_not_ge fun hle ↦
       hnot (Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hj).1, hle⟩))
 
-/-- Exact evaluation of the partial sums of `dyadicCancel`: `2 ^ k` at `N = 2 ^ k` (`k ≥ 1`) and
-`0` at `N = 2 ^ k + 1`. -/
+/-- Exact evaluation of the partial sums of {name}`dyadicCancel`: $`2^k` at $`N = 2^k` ($`k \ge 1`)
+and $`0` at $`N = 2^k + 1`. -/
 private lemma sum_Icc_dyadicCancel (N : ℕ) :
     ∑ n ∈ Finset.Icc 1 N, dyadicCancel n =
       ∑ j ∈ Finset.Icc 1 N, if N = 2 ^ j then (2 ^ j : ℂ) else 0 := by
@@ -618,7 +644,7 @@ private lemma sum_Icc_dyadicCancel (N : ℕ) :
     have hne : N ≠ 2 ^ j := by omega
     simp [h1, h2, hne]
 
-/-- Chebyshev bound `∑_{1 ≤ n ≤ N} ‖dyadicCancel n‖ ≤ 4 N`. -/
+/-- Chebyshev bound $`\sum_{1 \le n \le N} \|\operatorname{dyadicCancel}(n)\| \le 4 N`. -/
 private lemma sum_Icc_norm_dyadicCancel_le (N : ℕ) :
     ∑ n ∈ Finset.Icc 1 N, ‖dyadicCancel n‖ ≤ 4 * (N : ℝ) := by
   rcases eq_or_ne N 0 with rfl | hN0
@@ -671,12 +697,12 @@ private lemma isBigO_sum_Icc_norm_dyadicCancel :
   exact (sum_Icc_norm_dyadicCancel_le ⌊x⌋₊).trans
     (mul_le_mul_of_nonneg_left (Nat.floor_le hx) (by positivity))
 
-/-- Paired Dirichlet term `2 ^ (j + 1) * ((2 ^ (j + 1)) ^ (-s) - (2 ^ (j + 1) + 1) ^ (-s))`. -/
+/-- Paired Dirichlet term $`2^{j + 1} \cdot ((2^{j + 1})^{-s} - (2^{j + 1} + 1)^{-s})`. -/
 private noncomputable def dyadicDirichletTerm (j : ℕ) (s : ℂ) : ℂ :=
   (2 ^ (j + 1) : ℂ) * (((2 ^ (j + 1) : ℕ) : ℂ) ^ (-s) - ((2 ^ (j + 1) + 1 : ℕ) : ℂ) ^ (-s))
 
-/-- Mean-value bound on `dyadicDirichletTerm j s` on `{s | 1 ≤ s.re}`:
-`‖dyadicDirichletTerm j s‖ ≤ ‖s‖ * (1 / 2) ^ (j + 1)`. -/
+/-- Mean-value bound on {lean}`dyadicDirichletTerm j s` on {lean}`{s : ℂ | 1 ≤ s.re}`:
+{lean}`‖dyadicDirichletTerm j s‖ ≤ ‖s‖ * (1 / 2) ^ (j + 1)`. -/
 private lemma norm_dyadicDirichletTerm_le (j : ℕ) {s : ℂ} (hs : 1 ≤ s.re) :
     ‖dyadicDirichletTerm j s‖ ≤ ‖s‖ * (1 / 2 : ℝ) ^ (j + 1) := by
   set m : ℕ := 2 ^ (j + 1)
@@ -712,7 +738,8 @@ private lemma norm_dyadicDirichletTerm_le (j : ℕ) {s : ℂ} (hs : 1 ≤ s.re) 
     _ = ‖s‖ * (m : ℝ)⁻¹ := by field_simp [hm_pos.ne']
     _ = ‖s‖ * (1 / 2 : ℝ) ^ (j + 1) := by simp [m, one_div, inv_pow]
 
-/-- The paired series `∑' j, dyadicDirichletTerm j s` is continuous on `{s | 1 ≤ s.re}`. -/
+/-- The paired series {lean}`fun s : ℂ ↦ ∑' j : ℕ, dyadicDirichletTerm j s` is continuous on
+{lean}`{s : ℂ | 1 ≤ s.re}`. -/
 private lemma continuousOn_tsum_dyadicDirichletTerm :
     ContinuousOn (fun s : ℂ ↦ ∑' j : ℕ, dyadicDirichletTerm j s) {s : ℂ | 1 ≤ s.re} := by
   refine continuousOn_of_locally_continuousOn fun s₀ _ ↦
@@ -731,8 +758,8 @@ private lemma continuousOn_tsum_dyadicDirichletTerm :
           rw [pow_succ]
           exact mul_le_mul_of_nonneg_right hs_ball (by positivity)
 
-/-- On the dyadic block `[2 ^ (J + 1), 2 ^ (J + 2))`, only the `(J + 1)`-st dipole contributes to
-`dyadicCancel`. -/
+/-- On the dyadic block $`[2^{J + 1}, 2^{J + 2})`, only the $`(J + 1)`-st dipole contributes to
+{name}`dyadicCancel`. -/
 private lemma dyadicCancel_eq_dyadicPair_of_mem_Ico {J n : ℕ}
     (hn : n ∈ Finset.Ico (2 ^ (J + 1)) (2 ^ (J + 2))) :
     dyadicCancel n = dyadicPair (J + 1) n := by
@@ -760,8 +787,8 @@ private lemma dyadicCancel_eq_dyadicPair_of_mem_Ico {J n : ℕ}
       simp [dyadicPair, hne1, hne2]
   rw [hrest, add_zero]
 
-/-- Partial sums of `LSeries.term dyadicCancel s` up to `2 ^ (J + 1) - 1` match the first `J`
-paired terms. -/
+/-- Partial sums of {lean}`LSeries.term dyadicCancel s` up to $`2^{J + 1} - 1` match the first
+{lean}`J` paired terms. -/
 private lemma sum_range_term_dyadicCancel (s : ℂ) (J : ℕ) :
     ∑ n ∈ Finset.range (2 ^ (J + 1)), _root_.LSeries.term dyadicCancel s n =
       ∑ j ∈ Finset.range J, dyadicDirichletTerm j s := by
@@ -799,7 +826,7 @@ private lemma sum_range_term_dyadicCancel (s : ℂ) (J : ℕ) :
     simp only [hzero, add_zero, hv1, hv2, dyadicDirichletTerm, cpow_neg, div_eq_mul_inv, neg_mul]
     ring
 
-/-- On `Re s > 1`, the paired series agrees with `LSeries dyadicCancel s`. -/
+/-- On $`\operatorname{Re} s > 1`, the paired series agrees with {lean}`LSeries dyadicCancel s`. -/
 private lemma tsum_dyadicDirichletTerm_eq_LSeries {s : ℂ} (hs : 1 < s.re) :
     (∑' j : ℕ, dyadicDirichletTerm j s) = LSeries dyadicCancel s := by
   have hLsum : LSeriesSummable dyadicCancel s :=
@@ -868,11 +895,12 @@ private lemma not_tendsto_summatory_dyadicCancel_div :
   exact one_ne_zero ((tendsto_nhds_unique (hL.comp hseq1) hlim1).symm.trans
     (tendsto_nhds_unique (hL.comp hseq0) hlim0))
 
-/-- **A Chebyshev bound alone does not imply the sharp or interval Wiener--Ikehara theorem.**
-There exist `f : ℕ → ℂ` and `G : ℂ → ℂ` such that `∑_{1 ≤ n ≤ x} ‖f n‖ = O(x)`, `G` is continuous
-on `{s | 1 ≤ s.re}`, and `G s = LSeries f s` on `{s | 1 < s.re}` (so `wienerIkehara_smoothed`
-applies with residue `A = 0`), yet the normalized summatory function `S_f (x) / x` does not
-converge to any limit as `x → ∞`. -/
+/-- *A Chebyshev bound alone does not imply the sharp or interval Wiener--Ikehara theorem.* There
+exist $`f : \mathbb{N} \to \mathbb{C}` and $`G : \mathbb{C} \to \mathbb{C}` such that
+$`\sum_{1 \le n \le x} \|f n\| = O(x)`, $`G` is continuous on {lean}`{s : ℂ | 1 ≤ s.re}`, and
+$`G(s) = \operatorname{LSeries}(f, s)` on {lean}`{s : ℂ | 1 < s.re}` (so
+{name}`wienerIkehara_smoothed` applies with residue $`A = 0`), yet the normalized summatory function
+$`S_f (x) / x` does not converge to any limit as $`x \to \infty`. -/
 theorem exists_isBigO_sum_Icc_norm_id_and_continuousOn_eq_LSeries_and_not_tendsto_summatory_div :
     ∃ (f : ℕ → ℂ) (G : ℂ → ℂ),
       ((fun x : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ‖f n‖) =O[atTop] fun x ↦ x) ∧

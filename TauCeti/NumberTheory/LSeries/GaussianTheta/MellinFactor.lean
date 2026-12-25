@@ -9,20 +9,23 @@ public import TauCeti.NumberTheory.LSeries.GaussianTheta.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.RealFactor
 
+set_option doc.verso true
+
 /-!
 # The Gaussian Mellin factor on vertical strips
 
 The Mellin transform of the even or odd Gaussian is half the corresponding shifted real
 archimedean gamma factor. It is holomorphic and nonzero on its half-plane of convergence.
 On any closed vertical strip in this half-plane, its norm is bounded by the larger of its two
-real endpoint norms. In particular the bound on `1/2 ≤ re s ≤ 2` is independent of the height,
+real endpoint norms. In particular the bound on $`1/2 \le re s \le 2` is independent of the height,
 as needed when applying three-lines interpolation to mollified Dirichlet L-functions.
 
 ## Reference
 
-`lsernau/grh-lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-`grh/src/Lib/Analytic/DirichletTheta.lean` (`New.gaussianMellin_eq` and the strip bound in
-`New.gaussianMellin_differentiableOn_and_bdd`).
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit
+72fead102f663d5c7a407964a13dc0cf9d977207,
+[grh/src/Lib/Analytic/DirichletTheta.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean)
+(New.gaussianMellin_eq and the strip bound in New.gaussianMellin_differentiableOn_and_bdd).
 -/
 
 public section

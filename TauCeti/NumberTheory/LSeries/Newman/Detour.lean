@@ -11,47 +11,56 @@ public import TauCeti.Analysis.Contour.DslopeFTC
 public import TauCeti.Analysis.Contour.LogDerivFTC
 public import TauCeti.Analysis.Contour.Primitive
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left detour in Newman's contour argument
 
-Newman's Tauberian theorem integrates a function `g` holomorphic on an open set `Ω` containing
-the closed half-plane `0 ≤ re z` against `dz / z` over a closed contour around `0`: the right
-semicircle of radius `R`, parametrized counterclockwise from `-R * I` to `R * I` by
-`circleMap 0 R` on `[-π/2, π/2]`, followed by a detour back to `-R * I` through the left
-half-plane, close enough to the imaginary axis to stay inside `Ω`.
+Newman's Tauberian theorem integrates a function $`g` holomorphic on an open set $`\Omega`
+containing the closed half-plane $`0 \le re z` against $`dz / z` over a closed contour around $`0`:
+the right semicircle of radius $`R`, parametrized counterclockwise from $`-R \cdot I` to
+$`R \cdot I` by {forward_lean}`circleMap 0 R` on $`[-\pi/2, \pi/2]`, followed by a detour back to
+$`-R \cdot I` through the left half-plane, close enough to the imaginary axis to stay inside
+$`\Omega`.
 
-The detour used here is the parabolic arc `newmanDetour R δ`, parametrized on `[-1, 1]` by
-`s ↦ -δ (1 - s²) - R s I`. It runs from `R * I` to `-R * I`; for `R ≥ 0` and `δ > 0` it lies in
-the strip `-δ ≤ re z ≤ 0`, `|im z| ≤ R`, and meets the imaginary axis only at its endpoints. This
-file proves:
+The detour used here is the parabolic arc {forward_lean (ns := TauCeti.LSeries)}`newmanDetour R δ`,
+parametrized on $`[-1, 1]` by $`s \mapsto -\delta (1 - s^2) - R s I`. It runs from $`R \cdot I` to
+$`-R \cdot I`; for $`R \ge 0` and $`\delta > 0` it lies in the strip $`-\delta \le re z \le 0`,
+$`|im z| \le R`, and meets the imaginary axis only at its endpoints. This file proves:
 
-* `exists_convex_newmanDetour_subset`: by compactness of the segment `[-R * I, R * I]`, for some
-  `δ > 0` the right semicircle and the detour lie in an open convex subset of `Ω`;
-* `integral_right_semicircle_add_integral_newmanDetour`: Cauchy's integral formula for the
-  closed contour formed by the right semicircle and the detour, for `g` holomorphic on such a
-  convex set: the two integrals of `g z / z` add up to `2πi g 0`;
-* `integral_left_semicircle_eq_integral_newmanDetour`: the detour may replace the left semicircle
-  in the integral of `g z / z`, for `g` holomorphic on a convex set containing both;
-* `tendsto_integral_newmanDetour_mul_cexp`, `tendsto_integral_newmanDetour_mul_kernel`: for `G`
-  continuous on the detour, the detour integral
-  of `G` against Newman's kernel `exp (T z) (1 + z² / R²) / z` tends to `0` as `T → ∞`, by
-  dominated convergence: `exp (T z) → 0` on the interior of the detour, where `re z < 0`, and
-  the endpoints have measure zero;
-* `intervalIntegrable_newmanDetour_mul_kernel`: the detour integrand of a function continuous
-  along the detour against Newman's kernel is interval integrable.
+* {forward (full := TauCeti.LSeries.exists_convex_newmanDetour_subset)}`exists_convex_newmanDetour_subset`:
+  by compactness of the segment $`[-R \cdot I, R \cdot I]`, for some $`\delta > 0` the right
+  semicircle and the detour lie in an open convex subset of $`\Omega`;
+* {forward (full := TauCeti.LSeries.integral_right_semicircle_add_integral_newmanDetour)}`integral_right_semicircle_add_integral_newmanDetour`:
+  Cauchy's integral formula for the closed contour formed by the right semicircle and the detour,
+  for $`g` holomorphic on such a convex set: the two integrals of $`g(z) / z` add up to
+  $`2\pi i \, g(0)`;
+* {forward (full := TauCeti.LSeries.integral_left_semicircle_eq_integral_newmanDetour)}`integral_left_semicircle_eq_integral_newmanDetour`:
+  the detour may replace the left semicircle in the integral of $`g(z) / z`, for $`g` holomorphic on
+  a convex set containing both;
+* {forward (full := TauCeti.LSeries.tendsto_integral_newmanDetour_mul_cexp)}`tendsto_integral_newmanDetour_mul_cexp`,
+  {forward (full := TauCeti.LSeries.tendsto_integral_newmanDetour_mul_kernel)}`tendsto_integral_newmanDetour_mul_kernel`:
+  for $`G` continuous on the detour, the detour integral of $`G` against Newman's kernel
+  $`\exp(T(z), 1 + z^2 / R^2) / z` tends to $`0` as $`T \to \infty`, by dominated convergence:
+  $`\exp(T(z)) \to 0` on the interior of the detour, where $`\operatorname{re} z < 0`, and the
+  endpoints have measure zero;
+* {forward (full := TauCeti.LSeries.intervalIntegrable_newmanDetour_mul_kernel)}`intervalIntegrable_newmanDetour_mul_kernel`:
+  the detour integrand of a function continuous along the detour against Newman's kernel is interval
+  integrable.
 
-The deformation identities split `g z / z` into the removable-singularity quotient
-`dslope g 0`, which has a primitive on the convex set, and the polar part `g 0 / z`, whose
-integral over each of the three arcs is `g 0 * π i`, since `dz / z` integrates to `π i` there
-(the general splitting is
-`TauCeti.Contour.integral_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope`).
+The deformation identities split $`g(z) / z` into the removable-singularity quotient
+$`\operatorname{dslope}(g, 0)`, which has a primitive on the convex set, and the polar part
+$`g(0) / z`, whose integral over each of the three arcs is $`g(0) \cdot \pi(i)`, since $`dz / z`
+integrates to $`\pi i` there (the general splitting is
+{name}`TauCeti.Contour.integral_smul_sub_inv_smul_eq_of_hasDerivWithinAt_dslope`).
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -64,33 +73,33 @@ namespace TauCeti.LSeries
 
 variable {R δ : ℝ}
 
-/-- **Newman's left detour.** The parabolic arc `s ↦ -δ (1 - s²) - R s I`, which on `[-1, 1]`
-runs from `R * I` to `-R * I`; for `R, δ ≥ 0` it stays in the strip `-δ ≤ re z ≤ 0`,
-`|im z| ≤ R`. -/
+/-- *Newman's left detour.* The parabolic arc $`s \mapsto -\delta (1 - s^2) - R s I`, which on
+$`[-1, 1]` runs from $`R \cdot I` to $`-R \cdot I`; for $`R, \delta \ge 0` it stays in the strip
+$`-\delta \le re z \le 0`, $`|im z| \le R`. -/
 noncomputable def newmanDetour (R δ s : ℝ) : ℂ :=
   -((δ : ℂ) * (1 - (s : ℂ) ^ 2)) - R * s * I
 
-/-- The real part of the detour, `-δ (1 - s²)`. -/
+/-- The real part of the detour, $`-\delta (1 - s^2)`. -/
 @[simp]
 theorem newmanDetour_re (R δ s : ℝ) : (newmanDetour R δ s).re = -(δ * (1 - s ^ 2)) := by
   simp [newmanDetour, ← ofReal_pow]
 
-/-- The imaginary part of the detour, `-R s`. -/
+/-- The imaginary part of the detour, $`-R s`. -/
 @[simp]
 theorem newmanDetour_im (R δ s : ℝ) : (newmanDetour R δ s).im = -(R * s) := by
   simp [newmanDetour, ← ofReal_pow]
 
-/-- The detour starts at `R * I`. -/
+/-- The detour starts at $`R \cdot I`. -/
 @[simp]
 theorem newmanDetour_neg_one (R δ : ℝ) : newmanDetour R δ (-1) = R * I := by
   simp [newmanDetour]
 
-/-- The detour ends at `-R * I`. -/
+/-- The detour ends at $`-R \cdot I`. -/
 @[simp]
 theorem newmanDetour_one (R δ : ℝ) : newmanDetour R δ 1 = -(R * I) := by
   simp [newmanDetour]
 
-/-- The velocity of the detour is `2 δ s - R I`. -/
+/-- The velocity of the detour is $`2 \delta s - R I`. -/
 theorem hasDerivAt_newmanDetour (R δ s : ℝ) :
     HasDerivAt (newmanDetour R δ) (2 * δ * s - R * I) s := by
   have h : HasDerivAt (fun w : ℂ ↦ -((δ : ℂ) * (1 - w ^ 2)) - R * w * I)
@@ -104,7 +113,7 @@ theorem hasDerivAt_newmanDetour (R δ s : ℝ) :
       ring
   exact h.comp_ofReal
 
-/-- The velocity of the detour is `2 δ s - R I`. -/
+/-- The velocity of the detour is $`2 \delta s - R I`. -/
 @[simp]
 theorem deriv_newmanDetour (R δ s : ℝ) : deriv (newmanDetour R δ) s = 2 * δ * s - R * I :=
   (hasDerivAt_newmanDetour R δ s).deriv
@@ -115,7 +124,7 @@ theorem continuous_newmanDetour (R δ : ℝ) : Continuous (newmanDetour R δ) :=
   unfold newmanDetour
   fun_prop
 
-/-- For `R ≠ 0` and `δ ≠ 0` the detour avoids `0`. -/
+/-- For $`R \ne 0` and $`\delta \ne 0` the detour avoids $`0`. -/
 theorem newmanDetour_ne_zero (hR : R ≠ 0) (hδ : δ ≠ 0) (s : ℝ) : newmanDetour R δ s ≠ 0 := by
   intro h
   have hre := congrArg re h
@@ -124,23 +133,23 @@ theorem newmanDetour_ne_zero (hR : R ≠ 0) (hδ : δ ≠ 0) (s : ℝ) : newmanD
     hR, hδ, false_or] at hre him
   simp [him] at hre
 
-/-- The detour stays in the closed left half-plane on `[-1, 1]`. -/
+/-- The detour stays in the closed left half-plane on $`[-1, 1]`. -/
 theorem newmanDetour_re_nonpos (hδ : 0 ≤ δ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) :
     (newmanDetour R δ s).re ≤ 0 := by
   have : 0 ≤ 1 - s ^ 2 := by nlinarith [hs.1, hs.2]
   rw [newmanDetour_re, neg_nonpos]
   positivity
 
-/-- Strictly inside `[-1, 1]` the detour lies in the open left half-plane. -/
+/-- Strictly inside $`[-1, 1]` the detour lies in the open left half-plane. -/
 theorem newmanDetour_re_neg (hδ : 0 < δ) {s : ℝ} (hs : s ∈ Ioo (-1 : ℝ) 1) :
     (newmanDetour R δ s).re < 0 := by
   have : 0 < 1 - s ^ 2 := by nlinarith [hs.1, hs.2]
   rw [newmanDetour_re, neg_neg_iff_pos]
   positivity
 
-/-- **The detour inside the continuation domain.** If `Ω` is open and contains the closed
-half-plane `0 ≤ re z`, then for some `δ > 0` the right semicircle of radius `R` and the detour
-`newmanDetour R δ` lie in a common open convex subset of `Ω`. -/
+/-- *The detour inside the continuation domain.* If {lean}`Ω` is open and contains the closed
+half-plane $`0 \le re z`, then for some $`\delta > 0` the right semicircle of radius {lean}`R` and
+the detour {forward_lean}`newmanDetour R δ` lie in a common open convex subset of {lean}`Ω`. -/
 theorem exists_convex_newmanDetour_subset {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hcover : {z : ℂ | 0 ≤ z.re} ⊆ Ω) (hR : 0 ≤ R) :
     ∃ δ > 0, ∃ U ⊆ Ω, IsOpen U ∧ Convex ℝ U ∧
@@ -191,8 +200,8 @@ theorem exists_convex_newmanDetour_subset {Ω : Set ℂ} (hΩ : IsOpen Ω)
     · linarith [neg_abs_le (R * s), le_abs_self (R * s)]
     · linarith [neg_abs_le (R * s), le_abs_self (R * s)]
 
-/-- The polar part over the detour: it integrates `dz / z` to `π i`, a primitive along it being
-`log (-z)`. -/
+/-- The polar part over the detour: it integrates $`dz / z` to $`\pi i`, a primitive along it being
+$`\log (-z)`. -/
 private theorem integral_deriv_newmanDetour_div (hR : 0 < R) (hδ : 0 < δ) :
     ∫ s in (-1 : ℝ)..1, deriv (newmanDetour R δ) s / newmanDetour R δ s = π * I := by
   have hmem : ∀ s ∈ [[(-1 : ℝ), 1]], -newmanDetour R δ s ∈ slitPlane := by
@@ -220,7 +229,7 @@ private theorem integral_deriv_newmanDetour_div (hR : 0 < R) (hδ : 0 < δ) :
     log_ofReal_mul hR I_ne_zero, log_ofReal_mul hR (neg_ne_zero.mpr I_ne_zero), log_I, log_neg_I]
   ring
 
-/-- The detour integral of `g z / z`, through a primitive `H` of `dslope g 0`. -/
+/-- The detour integral of $`g(z) / z`, through a primitive {lean}`H` of {lean}`dslope g 0`. -/
 private theorem integral_newmanDetour_mul_div_eq {U : Set ℂ} {g H : ℂ → ℂ} (hR : 0 < R)
     (hδ : 0 < δ) (hg : ContinuousOn g U) (hH : ∀ z ∈ U, HasDerivWithinAt H (dslope g 0 z) U z)
     (hdet : ∀ s ∈ Icc (-1 : ℝ) 1, newmanDetour R δ s ∈ U) :
@@ -238,8 +247,8 @@ private theorem integral_newmanDetour_mul_div_eq {U : Set ℂ} {g H : ℂ → �
   simp only [sub_zero, smul_eq_mul, inv_mul_eq_div] at h
   rw [h, integral_deriv_newmanDetour_div hR hδ, newmanDetour_one, newmanDetour_neg_one]
 
-/-- On a convex set containing the endpoints `±R * I` of the detour, and hence `0`, `dslope g 0`
-has a primitive when `g` is holomorphic there. -/
+/-- On a convex set containing the endpoints $`\pm R \cdot I` of the detour, and hence $`0`,
+{lean}`dslope g 0` has a primitive when {lean}`g` is holomorphic there. -/
 private theorem exists_primitive_dslope {U : Set ℂ} {g : ℂ → ℂ} (hU : IsOpen U)
     (hconv : Convex ℝ U) (hg : DifferentiableOn ℂ g U)
     (hdet : ∀ s ∈ Icc (-1 : ℝ) 1, newmanDetour R δ s ∈ U) :
@@ -251,11 +260,12 @@ private theorem exists_primitive_dslope {U : Set ℂ} {g : ℂ → ℂ} (hU : Is
   exact Contour.isExactOn_of_starConvex hU (hconv.starConvex h0)
     ((differentiableOn_dslope (hU.mem_nhds h0)).mpr hg)
 
-/-- **Cauchy's formula for Newman's contour.** Let `g` be holomorphic on an open convex set `U`
-containing the right semicircle of radius `R > 0` and the detour `newmanDetour R δ` with
-`δ > 0`. Then the integral of `g z / z` over the right semicircle, counterclockwise from
-`-R * I` to `R * I`, plus its integral over the detour, back from `R * I` to `-R * I` through the
-left half-plane, is `2πi g 0`. Both integrals include the velocity of their parametrization. -/
+/-- *Cauchy's formula for Newman's contour.* Let {lean}`g` be holomorphic on an open convex set
+{lean}`U` containing the right semicircle of radius $`R > 0` and the detour {lean}`newmanDetour R δ`
+with $`\delta > 0`. Then the integral of $`g(z) / z` over the right semicircle, counterclockwise
+from $`-R \cdot I` to $`R \cdot I`, plus its integral over the detour, back from $`R \cdot I` to
+$`-R \cdot I` through the left half-plane, is $`2\pi i \, g(0)`. Both integrals include the velocity
+of their parametrization. -/
 theorem integral_right_semicircle_add_integral_newmanDetour {U : Set ℂ} {g : ℂ → ℂ}
     (hR : 0 < R) (hδ : 0 < δ) (hU : IsOpen U) (hconv : Convex ℝ U)
     (hg : DifferentiableOn ℂ g U) (hcirc : ∀ θ ∈ Icc (-π / 2) (π / 2), circleMap 0 R θ ∈ U)
@@ -276,10 +286,10 @@ theorem integral_right_semicircle_add_integral_newmanDetour {U : Set ℂ} {g : �
   push_cast
   ring
 
-/-- **The detour replaces the left semicircle.** If `g` is holomorphic on an open convex set `U`
-containing the left semicircle of radius `R > 0` and the detour `newmanDetour R δ` with `δ > 0`,
-then the integrals of `g z / z` over the left semicircle, counterclockwise from `R * I` to
-`-R * I`, and over the detour, which has the same endpoints, agree. -/
+/-- *The detour replaces the left semicircle.* If {lean}`g` is holomorphic on an open convex set
+{lean}`U` containing the left semicircle of radius $`R > 0` and the detour {lean}`newmanDetour R δ`
+with $`\delta > 0`, then the integrals of $`g(z) / z` over the left semicircle, counterclockwise
+from $`R \cdot I` to $`-R \cdot I`, and over the detour, which has the same endpoints, agree. -/
 theorem integral_left_semicircle_eq_integral_newmanDetour {U : Set ℂ} {g : ℂ → ℂ}
     (hR : 0 < R) (hδ : 0 < δ) (hU : IsOpen U) (hconv : Convex ℝ U)
     (hg : DifferentiableOn ℂ g U)
@@ -304,10 +314,10 @@ theorem integral_left_semicircle_eq_integral_newmanDetour {U : Set ℂ} {g : ℂ
   push_cast
   ring
 
-/-- **The detour contribution vanishes in the limit.** If `w` is continuous on the detour
-`newmanDetour R δ` with `δ > 0`, then `∫ w(z) exp (T z) dz` over the detour tends to `0` as
-`T → ∞`: the integrand is dominated by `|w(z) dz|`, and `exp (T z) → 0` wherever `re z < 0`,
-which holds except at the two endpoints. -/
+/-- *The detour contribution vanishes in the limit.* If {lean}`w` is continuous on the detour
+{lean}`newmanDetour R δ` with $`\delta > 0`, then $`\int w(z) \exp(T z) \, dz` over the detour tends
+to $`0` as $`T \to \infty`: the integrand is dominated by $`|w(z) \, dz|`, and $`\exp(T(z)) \to 0`
+wherever {forward_lean}`re z < 0`, which holds except at the two endpoints. -/
 theorem tendsto_integral_newmanDetour_mul_cexp {w : ℂ → ℂ} (hδ : 0 < δ)
     (hw : ContinuousOn w (newmanDetour R δ '' Icc (-1) 1)) :
     Tendsto (fun T : ℝ ↦ ∫ s in (-1 : ℝ)..1, deriv (newmanDetour R δ) s *
@@ -349,9 +359,9 @@ theorem tendsto_integral_newmanDetour_mul_cexp {w : ℂ → ℂ} (hδ : 0 < δ)
     rw [mul_zero] at h
     exact h
 
-/-- **The detour contribution in Newman's argument vanishes in the limit.** If `G` is continuous
-on the detour `newmanDetour R δ` with `R, δ > 0`, then the detour integral of `G` against Newman's
-kernel `exp (T z) (1 + z² / R²) / z` tends to `0` as `T → ∞`. -/
+/-- *The detour contribution in Newman's argument vanishes in the limit.* If {lean}`G` is continuous
+on the detour {lean}`newmanDetour R δ` with $`R, \delta > 0`, then the detour integral of {lean}`G`
+against Newman's kernel $`\exp(T(z), 1 + z^2 / R^2) / z` tends to $`0` as $`T \to \infty`. -/
 theorem tendsto_integral_newmanDetour_mul_kernel {G : ℂ → ℂ} (hR : 0 < R) (hδ : 0 < δ)
     (hG : ContinuousOn G (newmanDetour R δ '' Icc (-1) 1)) :
     Tendsto (fun T : ℝ ↦ ∫ s in (-1 : ℝ)..1, deriv (newmanDetour R δ) s *
@@ -366,9 +376,9 @@ theorem tendsto_integral_newmanDetour_mul_kernel {G : ℂ → ℂ} (hR : 0 < R) 
     intervalIntegral.integral_congr fun s _ ↦ ?_
   ring
 
-/-- For `R, δ > 0`, the detour integrand of a function `w` continuous along the detour
-`newmanDetour R δ` against Newman's kernel `exp (T z) (1 + z² / R²) / z` is interval integrable
-on `[-1, 1]`. -/
+/-- For $`R, \delta > 0`, the detour integrand of a function {lean}`w` continuous along the detour
+{lean}`newmanDetour R δ` against Newman's kernel $`\exp(T(z), 1 + z^2 / R^2) / z` is interval
+integrable on $`[-1, 1]`. -/
 theorem intervalIntegrable_newmanDetour_mul_kernel {w : ℂ → ℂ} {T : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (hw : ContinuousOn (fun s ↦ w (newmanDetour R δ s)) [[(-1 : ℝ), 1]]) :
     IntervalIntegrable (fun s ↦ deriv (newmanDetour R δ) s *

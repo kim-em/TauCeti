@@ -14,55 +14,66 @@ import TauCeti.Analysis.MellinTransform.Sawtooth
 import TauCeti.Analysis.SpecialFunctions.Integrals.ComplexPower
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continuation of `ζ` by the first-order Euler–Maclaurin formula
+# The continuation of $`\zeta` by the first-order Euler–Maclaurin formula
 
-Write `B₁({x}) = {x} - 1/2` for the sawtooth function, the periodic Bernoulli function
-`bernoulliFun 1 (Int.fract x)`. For real `a > 0` and complex `s` with `0 < Re s` and `s ≠ 1`,
-the Riemann zeta function is
-`ζ(s) = ∑_{1 ≤ n ≤ a} n^(-s) + a^(1-s)/(s - 1) + B₁({a}) a^(-s) - s ∫_a^∞ B₁({x}) x^(-s-1) dx`,
-the integral converging absolutely with `|∫_a^∞ B₁({x}) x^(-s-1) dx| ≤ a^(-σ)/(2σ)`, `σ = Re s`.
+Write $`B_1(\{x\}) = \{x\} - 1/2` for the sawtooth function, the periodic Bernoulli function
+{forward_lean}`bernoulliFun 1 (Int.fract x)`. For real $`a > 0` and complex $`s` with
+$`0 < \operatorname{Re} s` and $`s \ne 1`, the Riemann zeta function is
+$`\zeta(s) = \sum_{1 \le n \le a} n^{-s} + \frac{a^{1-s}}{s - 1} + B_1(\{a\}) a^{-s} - s \int_a^\infty B_1(\{x\}) x^{-s-1} \, dx`,
+the integral converging absolutely with
+$`\left|\int_a^\infty B_1(\{x\}) x^{-s-1} \, dx\right| \le \frac{a^{-\sigma}}{2\sigma}`,
+$`\sigma = \operatorname{Re} s`.
 
-This is the classical continuation of `ζ` to the half-plane `0 < Re s` and the starting point of
-explicit bounds for `ζ` in the critical strip: the finite sum is the main term, `a^(1-s)/(s - 1)`
-carries the pole, and the tail integral is controlled by the bound above. The point `a` is free,
-so the length of the sum can be chosen according to the height `Im s`.
+This is the classical continuation of $`\zeta` to the half-plane $`0 < \operatorname{Re} s` and the
+starting point of explicit bounds for $`\zeta` in the critical strip: the finite sum is the main
+term, $`a^{1-s}/(s - 1)` carries the pole, and the tail integral is controlled by the bound above.
+The point $`a` is free, so the length of the sum can be chosen according to the height
+$`\operatorname{Im} s`.
 
 The absolute convergence of the tail integral and its bound are
-`TauCeti.integrableOn_sawtooth_mul_cpow` and `TauCeti.norm_integral_sawtooth_mul_cpow_le` in
-`TauCeti.Analysis.MellinTransform.Sawtooth`.
+{name}`TauCeti.integrableOn_sawtooth_mul_cpow` and
+{name}`TauCeti.norm_integral_sawtooth_mul_cpow_le` in
+{module}`TauCeti.Analysis.MellinTransform.Sawtooth`.
 
 ## Main results
 
-* `TauCeti.riemannZeta_eq_sum_add_integral_sawtooth`: the formula above for every `a > 0`.
-* `TauCeti.riemannZeta_eq_sum_add_integral_sawtooth_natCast` and
-  `TauCeti.riemannZeta_eq_sum_add_integral_sawtooth_natCast_add_half`: its cases at an integer
-  `a = N ≥ 1`, where `B₁({N}) = -1/2`, and at a half-integer `a = N + 1/2`, where `B₁({a}) = 0`.
-* `TauCeti.riemannZeta_eq_one_add_inv_sub_integral_fract`: the case `a = 1`, written with the
-  fractional part, `ζ(s) = 1 + (s - 1)⁻¹ - s ∫_1^∞ {x} x^(-s-1) dx`.
-* `TauCeti.riemannZeta₀_eq_one_sub_mul_integral`: the same at `a = 1` for `riemannZeta₀`, on all
-  of `0 < Re s`.
-* `TauCeti.riemannZeta_re_eq_one_add_inv_sub_mul_integral`: its real form at real `σ > 0`, `σ ≠ 1`.
-* `TauCeti.riemannZeta₁_eq_add_mul_sum_sawtooth` and
-  `TauCeti.riemannZeta₀_eq_one_half_sub_integral_sawtooth`: integral formulas for Mathlib's entire
-  functions `riemannZeta₁` and `riemannZeta₀`, the extensions of `(s - 1) ζ(s)` and
-  `ζ(s) - (s - 1)⁻¹` from `s ≠ 1` (with values `1` and `γ` at `s = 1`). The formulas hold on all
-  of `0 < Re s`, including `s = 1`.
-* `TauCeti.eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth` and
-  `TauCeti.integral_Ioi_bernoulliFun_one_fract_div_sq`: their derivative and value at `s = 1`,
-  `γ = ∑_{1 ≤ n ≤ a} 1/n - log a + B₁({a})/a - ∫_a^∞ B₁({x})/x² dx` and
-  `∫_1^∞ B₁({x})/x² dx = 1/2 - γ`.
+* {forward}`TauCeti.riemannZeta_eq_sum_add_integral_sawtooth`: the formula above for every $`a > 0`.
+* {forward}`TauCeti.riemannZeta_eq_sum_add_integral_sawtooth_natCast` and
+  {forward}`TauCeti.riemannZeta_eq_sum_add_integral_sawtooth_natCast_add_half`: its cases at an
+  integer $`a = N \ge 1`, where $`B_1(\{N\}) = -1/2`, and at a half-integer $`a = N + 1/2`, where
+  $`B_1(\{a\}) = 0`.
+* {forward}`TauCeti.riemannZeta_eq_one_add_inv_sub_integral_fract`: the case $`a = 1`, written with
+  the fractional part, $`\zeta(s) = 1 + (s - 1)^{-1} - s \int_1^\infty \{x\} x^{-s-1} \, dx`.
+* {forward}`TauCeti.riemannZeta₀_eq_one_sub_mul_integral`: the same at $`a = 1` for
+  {name}`riemannZeta₀`, on all of $`0 < \operatorname{Re} s`.
+* {forward}`TauCeti.riemannZeta_re_eq_one_add_inv_sub_mul_integral`: its real form at real
+  $`\sigma > 0`, $`\sigma \ne 1`.
+* {forward}`TauCeti.riemannZeta₁_eq_add_mul_sum_sawtooth` and
+  {forward}`TauCeti.riemannZeta₀_eq_one_half_sub_integral_sawtooth`: integral formulas for Mathlib's
+  entire functions {name}`riemannZeta₁` and {name}`riemannZeta₀`, the extensions of
+  $`(s - 1) \zeta(s)` and $`\zeta(s) - (s - 1)^{-1}` from $`s \ne 1` (with values $`1` and $`\gamma`
+  at $`s = 1`). The formulas hold on all of $`0 < \operatorname{Re} s`, including $`s = 1`.
+* {forward}`TauCeti.eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth` and
+  {forward}`TauCeti.integral_Ioi_bernoulliFun_one_fract_div_sq`: their derivative and value at
+  $`s = 1`,
+  $`\gamma = \sum_{1 \le n \le a} \frac{1}{n} - \log a + \frac{B_1(\{a\})}{a} - \int_a^\infty \frac{B_1(\{x\})}{x^2} \, dx`
+  and $`\int_1^\infty \frac{B_1(\{x\})}{x^2} \, dx = \frac{1}{2} - \gamma`.
 
-The proof applies the first-order Euler–Maclaurin formula with real endpoints to `x ↦ x^(-s)`
-on `[a, b]`. This shows that the right side does not depend on `a`; for `1 < Re s` it tends to
-`ζ(s)` along the integers `a = N → ∞`. At `a = 1`, after subtracting the pole `(s - 1)⁻¹`, both
-sides are holomorphic on `0 < Re s`, so the identity theorem extends the formula for `riemannZeta₀`
-from `1 < Re s`; restoring the pole gives the formula for `ζ` at every cut point.
+The proof applies the first-order Euler–Maclaurin formula with real endpoints to $`x \mapsto x^{-s}`
+on $`[a, b]`. This shows that the right side does not depend on $`a`; for $`1 < \operatorname{Re} s`
+it tends to $`\zeta(s)` along the integers $`a = N \to \infty`. At $`a = 1`, after subtracting the
+pole $`(s - 1)^{-1}`, both sides are holomorphic on $`0 < \operatorname{Re} s`, so the identity
+theorem extends the formula for {name}`riemannZeta₀` from $`1 < \operatorname{Re} s`; restoring the
+pole gives the formula for $`\zeta` at every cut point.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §2.1.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §2.1.
 -/
 
 public section
@@ -72,19 +83,19 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The right side of the Euler–Maclaurin formula for `ζ(s)` cut at `a`, without the polar term
-`a^(1-s)/(s - 1)`. For `a > 0` it is holomorphic on `0 < Re s`. -/
+/-- The right side of the Euler–Maclaurin formula for $`\zeta(s)` cut at {lean}`a`, without the
+polar term $`a^{1-s}/(s - 1)`. For $`a > 0` it is holomorphic on $`0 < \operatorname{Re} s`. -/
 private noncomputable def sawtoothReg (a : ℝ) (s : ℂ) : ℂ :=
   ∑ n ∈ Finset.Icc 1 ⌊a⌋₊, (n : ℂ) ^ (-s) + bernoulliFun 1 (Int.fract a) * (a : ℂ) ^ (-s) -
     s * ∫ x in Set.Ioi a, (bernoulliFun 1 (Int.fract x) : ℂ) * (x : ℂ) ^ (-(s + 1))
 
-/-- The right side of the Euler–Maclaurin formula for `ζ(s)` cut at `a`: `sawtoothReg a s` plus the
-polar term `a^(1-s)/(s - 1)`. -/
+/-- The right side of the Euler–Maclaurin formula for $`\zeta(s)` cut at {lean}`a`:
+{lean}`sawtoothReg a s` plus the polar term $`a^{1-s}/(s - 1)`. -/
 private noncomputable def zetaSawtooth (a : ℝ) (s : ℂ) : ℂ :=
   sawtoothReg a s + (a : ℂ) ^ (1 - s) / (s - 1)
 
-/-- The first-order Euler–Maclaurin formula on `[a, b]` for `x ↦ x^(-s)` shows that the cut point
-does not matter. -/
+/-- The first-order Euler–Maclaurin formula on $`[a, b]` for $`x \mapsto x^{-s}` shows that the cut
+point does not matter. -/
 private theorem zetaSawtooth_eq_of_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) {s : ℂ}
     (hs : 0 < s.re) (hs₁ : s ≠ 1) : zetaSawtooth a s = zetaSawtooth b s := by
   have hs₀ : -s ≠ 0 := neg_ne_zero.mpr fun h ↦ by simp [h] at hs
@@ -122,8 +133,9 @@ private theorem zetaSawtooth_eq_of_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) {
   field_simp
   ring
 
-/-- On `1 < Re s` the right side of the formula is `ζ(s)`: it does not depend on the cut point,
-and along the integers `N → ∞` its sum tends to `ζ(s)` while its other terms tend to `0`. -/
+/-- On $`1 < \operatorname{Re} s` the right side of the formula is $`\zeta(s)`: it does not depend
+on the cut point, and along the integers $`N \to \infty` its sum tends to $`\zeta(s)` while its
+other terms tend to $`0`. -/
 private theorem zetaSawtooth_one_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
     zetaSawtooth 1 s = riemannZeta s := by
   have hs₀ : 0 < s.re := zero_lt_one.trans hs
@@ -172,7 +184,7 @@ private theorem zetaSawtooth_one_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
   filter_upwards [eventually_ge_atTop 1] with N hN
   exact zetaSawtooth_eq_of_le one_pos (by exact_mod_cast hN) hs₀ hs₁
 
-/-- The right side of the formula cut at `1`, where the sum is `1` and `B₁({1}) = -1/2`. -/
+/-- The right side of the formula cut at $`1`, where the sum is $`1` and $`B_1(\{1\}) = -1/2`. -/
 private theorem zetaSawtooth_one_eq (z : ℂ) :
     zetaSawtooth 1 z = 1 + 1 / (z - 1) - 1 / 2 -
       z * ∫ x in Set.Ioi (1 : ℝ), (bernoulliFun 1 (Int.fract x) : ℂ) * (x : ℂ) ^ (-(z + 1)) := by
@@ -181,11 +193,13 @@ private theorem zetaSawtooth_one_eq (z : ℂ) :
   push_cast
   ring
 
-/-- **The formula for `riemannZeta₀` cut at `1`.** For every `s` with `0 < Re s`,
-`riemannZeta₀ s = 1/2 - s ∫_1^∞ B₁({x}) x^(-s-1) dx`. Mathlib's `riemannZeta₀` is the entire
-extension of `ζ(s) - (s - 1)⁻¹` from `s ≠ 1`, with value `γ` at `s = 1`; the integral formula holds
-at `s = 1` too. Both sides are holomorphic on `0 < Re s`, so the identity theorem extends the
-formula from `1 < Re s`. -/
+/-- *The formula for {name}`riemannZeta₀` cut at $`1`.* For every {lean}`s` with
+$`0 < \operatorname{Re} s`,
+$`\operatorname{riemannZeta}_0(s) = \frac{1}{2} - s \int_1^\infty B_1(\{x\}) x^{-s-1} \, dx`.
+Mathlib's {name}`riemannZeta₀` is the entire extension of $`\zeta(s) - (s - 1)^{-1}` from
+$`s \ne 1`, with value $`\gamma` at $`s = 1`; the integral formula holds at $`s = 1` too. Both sides
+are holomorphic on $`0 < \operatorname{Re} s`, so the identity theorem extends the formula from
+$`1 < \operatorname{Re} s`. -/
 theorem riemannZeta₀_eq_one_half_sub_integral_sawtooth {s : ℂ} (hs : 0 < s.re) :
     riemannZeta₀ s = 1 / 2 -
       s * ∫ x in Set.Ioi (1 : ℝ), (bernoulliFun 1 (Int.fract x) : ℂ) * (x : ℂ) ^ (-(s + 1)) := by
@@ -205,21 +219,22 @@ theorem riemannZeta₀_eq_one_half_sub_integral_sawtooth {s : ℂ} (hs : 0 < s.r
   rw [zetaSawtooth_one_eq, riemannZeta_eq_inv_sub_add hz₁, one_div (z - 1)] at h
   linear_combination -h
 
-/-- On `0 < Re s`, `s ≠ 1`, the right side of the formula cut at `1` is `ζ(s)`: restore the pole
-in `TauCeti.riemannZeta₀_eq_one_half_sub_integral_sawtooth`. -/
+/-- On $`0 < \operatorname{Re} s`, $`s \ne 1`, the right side of the formula cut at $`1` is
+$`\zeta(s)`: restore the pole in {name}`TauCeti.riemannZeta₀_eq_one_half_sub_integral_sawtooth`. -/
 private theorem zetaSawtooth_one {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     zetaSawtooth 1 s = riemannZeta s := by
   rw [zetaSawtooth_one_eq, riemannZeta_eq_inv_sub_add hs₁,
     riemannZeta₀_eq_one_half_sub_integral_sawtooth hs, one_div (s - 1)]
   ring
 
-/-- **The continuation of `ζ` by the first-order Euler–Maclaurin formula.** For real `a > 0` and
-`0 < Re s`, `s ≠ 1`,
-`ζ(s) = ∑_{1 ≤ n ≤ a} n^(-s) + a^(1-s)/(s - 1) + B₁({a}) a^(-s) - s ∫_a^∞ B₁({x}) x^(-s-1) dx`,
-where `B₁({x}) = {x} - 1/2` is the sawtooth, the periodic Bernoulli function
-`bernoulliFun 1 (Int.fract x)`. The integral converges absolutely
-(`TauCeti.integrableOn_sawtooth_mul_cpow`) and has norm at most `a^(-Re s)/(2 Re s)`
-(`TauCeti.norm_integral_sawtooth_mul_cpow_le`). -/
+/-- *The continuation of $`\zeta` by the first-order Euler–Maclaurin formula.* For real $`a > 0` and
+$`0 < \operatorname{Re} s`, $`s \ne 1`,
+$`\zeta(s) = \sum_{1 \le n \le a} n^{-s} + \frac{a^{1-s}}{s - 1} + B_1(\{a\}) a^{-s} - s \int_a^\infty B_1(\{x\}) x^{-s-1} \, dx`,
+where $`B_1(\{x\}) = \{x\} - 1/2` is the sawtooth, the periodic Bernoulli function
+{forward_lean}`bernoulliFun 1 (Int.fract x)`. The integral converges absolutely
+({name}`TauCeti.integrableOn_sawtooth_mul_cpow`) and has norm at most
+$`a^{-\operatorname{Re} s}/(2 \operatorname{Re} s)`
+({name}`TauCeti.norm_integral_sawtooth_mul_cpow_le`). -/
 theorem riemannZeta_eq_sum_add_integral_sawtooth {a : ℝ} (ha : 0 < a) {s : ℂ} (hs : 0 < s.re)
     (hs₁ : s ≠ 1) :
     riemannZeta s = ∑ n ∈ Finset.Icc 1 ⌊a⌋₊, (n : ℂ) ^ (-s) + (a : ℂ) ^ (1 - s) / (s - 1) +
@@ -232,9 +247,10 @@ theorem riemannZeta_eq_sum_add_integral_sawtooth {a : ℝ} (ha : 0 < a) {s : ℂ
   rw [← zetaSawtooth_one hs hs₁, ← h, zetaSawtooth, sawtoothReg]
   ring
 
-/-- The Euler–Maclaurin formula for `ζ(s)` cut at an integer `N ≥ 1`, where `B₁({N}) = -1/2`:
-`ζ(s) = ∑_{n ≤ N} n^(-s) + N^(1-s)/(s - 1) - N^(-s)/2 - s ∫_N^∞ B₁({x}) x^(-s-1) dx`
-for `0 < Re s`, `s ≠ 1`. -/
+/-- The Euler–Maclaurin formula for $`\zeta(s)` cut at an integer $`N \ge 1`, where
+$`B_1(\{N\}) = -1/2`:
+$`\zeta(s) = \sum_{n \le N} n^{-s} + \frac{N^{1-s}}{s - 1} - \frac{N^{-s}}{2} - s \int_N^\infty B_1(\{x\}) x^{-s-1} \, dx`
+for $`0 < \operatorname{Re} s`, $`s \ne 1`. -/
 theorem riemannZeta_eq_sum_add_integral_sawtooth_natCast {N : ℕ} (hN : N ≠ 0) {s : ℂ}
     (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     riemannZeta s = ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s) + (N : ℂ) ^ (1 - s) / (s - 1) -
@@ -245,9 +261,10 @@ theorem riemannZeta_eq_sum_add_integral_sawtooth_natCast {N : ℕ} (hN : N ≠ 0
   push_cast
   ring
 
-/-- The Euler–Maclaurin formula for `ζ(s)` cut at a half-integer `a = N + 1/2`, where
-`B₁({a}) = 0`: `ζ(s) = ∑_{n ≤ N} n^(-s) + a^(1-s)/(s - 1) - s ∫_a^∞ B₁({x}) x^(-s-1) dx`
-for `0 < Re s`, `s ≠ 1`. -/
+/-- The Euler–Maclaurin formula for $`\zeta(s)` cut at a half-integer $`a = N + 1/2`, where
+$`B_1(\{a\}) = 0`:
+$`\zeta(s) = \sum_{n \le N} n^{-s} + \frac{a^{1-s}}{s - 1} - s \int_a^\infty B_1(\{x\}) x^{-s-1} \, dx`
+for $`0 < \operatorname{Re} s`, $`s \ne 1`. -/
 theorem riemannZeta_eq_sum_add_integral_sawtooth_natCast_add_half (N : ℕ) {s : ℂ}
     (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     riemannZeta s = ∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s) +
@@ -257,8 +274,10 @@ theorem riemannZeta_eq_sum_add_integral_sawtooth_natCast_add_half (N : ℕ) {s :
   rw [riemannZeta_eq_sum_add_integral_sawtooth (a := (N : ℝ) + 1 / 2) (by positivity) hs hs₁]
   simp [bernoulliFun_one]
 
-/-- **The fractional-part formula for `riemannZeta₀`.** For every `s` with `Re s > 0`,
-`riemannZeta₀ s = 1 - s ∫_1^∞ {x} x^(-s-1) dx`, the integral converging absolutely. -/
+/-- *The fractional-part formula for {name}`riemannZeta₀`.* For every {lean}`s` with
+$`\operatorname{Re} s > 0`,
+$`\operatorname{riemannZeta}_0(s) = 1 - s \int_1^\infty \{x\} x^{-s-1} \, dx`, the integral
+converging absolutely. -/
 theorem riemannZeta₀_eq_one_sub_mul_integral {s : ℂ} (hs : 0 < s.re) :
     riemannZeta₀ s =
       1 - s * ∫ x in Set.Ioi (1 : ℝ), ((Int.fract x : ℝ) : ℂ) * (x : ℂ) ^ (-(s + 1)) := by
@@ -268,17 +287,19 @@ theorem riemannZeta₀_eq_one_sub_mul_integral {s : ℂ} (hs : 0 < s.re) :
   field_simp
   ring
 
-/-- The Euler–Maclaurin formula for `ζ(s)` cut at `1`, written with the fractional part:
-`ζ(s) = 1 + (s - 1)⁻¹ - s ∫_1^∞ {x} x^(-s-1) dx` for `0 < Re s`, `s ≠ 1`, the integral
-converging absolutely. -/
+/-- The Euler–Maclaurin formula for $`\zeta(s)` cut at $`1`, written with the fractional part:
+$`\zeta(s) = 1 + (s - 1)^{-1} - s \int_1^\infty \{x\} x^{-s-1} \, dx` for
+$`0 < \operatorname{Re} s`, $`s \ne 1`, the integral converging absolutely. -/
 theorem riemannZeta_eq_one_add_inv_sub_integral_fract {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     riemannZeta s = 1 + (s - 1)⁻¹ -
       s * ∫ x in Set.Ioi (1 : ℝ), ((Int.fract x : ℝ) : ℂ) * (x : ℂ) ^ (-(s + 1)) := by
   rw [riemannZeta_eq_inv_sub_add hs₁, riemannZeta₀_eq_one_sub_mul_integral hs]
   ring
 
-/-- The real form of `TauCeti.riemannZeta_eq_one_add_inv_sub_integral_fract`: for real `σ > 0`,
-`σ ≠ 1`, `Re ζ(σ) = 1 + (σ - 1)⁻¹ - σ ∫_1^∞ x^(-1-σ) {x} dx`. -/
+/-- The real form of {name}`TauCeti.riemannZeta_eq_one_add_inv_sub_integral_fract`: for real
+$`\sigma > 0`, $`\sigma \ne 1`,
+$`\operatorname{Re} \zeta(\sigma) = 1 + (\sigma - 1)^{-1} - \sigma \int_1^\infty x^{-1-\sigma} \{x\} \, dx`.
+-/
 theorem riemannZeta_re_eq_one_add_inv_sub_mul_integral {σ : ℝ} (hσ : 0 < σ)
     (hσ₁ : σ ≠ 1) :
     (riemannZeta σ).re =
@@ -301,11 +322,12 @@ theorem riemannZeta_re_eq_one_add_inv_sub_mul_integral {σ : ℝ} (hσ : 0 < σ)
 
 /-! ### The regularized formula and the Euler–Mascheroni constant -/
 
-/-- **The regularized Euler–Maclaurin formula.** For real `a > 0` and every `s` with `0 < Re s`,
-`riemannZeta₁ s = a^(1-s) + (s - 1) (∑_{1 ≤ n ≤ a} n^(-s) + B₁({a}) a^(-s) - s I)` with
-`I = ∫_a^∞ B₁({x}) x^(-s-1) dx`.
-Mathlib's `riemannZeta₁` is the entire extension of `(s - 1) ζ(s)` from `s ≠ 1`, with value `1` at
-`s = 1` (where `(s - 1) ζ(s)` itself is `0`); the integral formula holds at `s = 1` too. -/
+/-- *The regularized Euler–Maclaurin formula.* For real $`a > 0` and every {lean}`s` with
+$`0 < \operatorname{Re} s`,
+$`\operatorname{riemannZeta}_1(s) = a^{1-s} + (s - 1) \left(\sum_{1 \le n \le a} n^{-s} + B_1(\{a\}) a^{-s} - s I\right)`
+with $`I = \int_a^\infty B_1(\{x\}) x^{-s-1} \, dx`. Mathlib's {name}`riemannZeta₁` is the entire
+extension of $`(s - 1) \zeta(s)` from $`s \ne 1`, with value $`1` at $`s = 1` (where
+$`(s - 1) \zeta(s)` itself is $`0`); the integral formula holds at $`s = 1` too. -/
 theorem riemannZeta₁_eq_add_mul_sum_sawtooth {a : ℝ} (ha : 0 < a) {s : ℂ} (hs : 0 < s.re) :
     riemannZeta₁ s = (a : ℂ) ^ (1 - s) + (s - 1) * (∑ n ∈ Finset.Icc 1 ⌊a⌋₊, (n : ℂ) ^ (-s) +
       bernoulliFun 1 (Int.fract a) * (a : ℂ) ^ (-s) -
@@ -320,10 +342,11 @@ theorem riemannZeta₁_eq_add_mul_sum_sawtooth {a : ℝ} (ha : 0 < a) {s : ℂ} 
   field_simp
   ring
 
-/-- **The Euler–Mascheroni constant by the first-order Euler–Maclaurin formula.** For real `a > 0`,
-`γ = ∑_{1 ≤ n ≤ a} 1/n - log a + B₁({a})/a - ∫_a^∞ B₁({x})/x² dx`. This is the derivative at
-`s = 1` of the regularized formula `TauCeti.riemannZeta₁_eq_add_mul_sum_sawtooth`, since
-`deriv riemannZeta₁ 1 = γ`. -/
+/-- *The Euler–Mascheroni constant by the first-order Euler–Maclaurin formula.* For real $`a > 0`,
+$`\gamma = \sum_{1 \le n \le a} \frac{1}{n} - \log a + \frac{B_1(\{a\})}{a} - \int_a^\infty \frac{B_1(\{x\})}{x^2} \, dx`.
+This is the derivative at $`s = 1` of the regularized formula
+{name}`TauCeti.riemannZeta₁_eq_add_mul_sum_sawtooth`, since
+{forward_lean}`deriv riemannZeta₁ 1 = γ`. -/
 theorem eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth {a : ℝ} (ha : 0 < a) :
     Real.eulerMascheroniConstant = ∑ n ∈ Finset.Icc 1 ⌊a⌋₊, (n : ℝ)⁻¹ - Real.log a +
       bernoulliFun 1 (Int.fract a) / a -
@@ -373,8 +396,8 @@ theorem eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth {a : ℝ} (ha : 0 < 
   rw [h]
   ring
 
-/-- `∫_1^∞ B₁({x})/x² dx = 1/2 - γ`, the case `a = 1` of
-`TauCeti.eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth`. -/
+/-- $`\int_1^\infty \frac{B_1(\{x\})}{x^2} \, dx = \frac{1}{2} - \gamma`, the case $`a = 1` of
+{name}`TauCeti.eulerMascheroniConstant_eq_sum_sub_log_add_sawtooth`. -/
 theorem integral_Ioi_bernoulliFun_one_fract_div_sq :
     ∫ x in Set.Ioi (1 : ℝ), bernoulliFun 1 (Int.fract x) / x ^ 2 =
       1 / 2 - Real.eulerMascheroniConstant := by

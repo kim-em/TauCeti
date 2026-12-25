@@ -16,53 +16,70 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.NumberTheory.LSeries.Moebius
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.EulerMaclaurin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Right-half-plane bounds for `riemannZeta`
+# Right-half-plane bounds for {name}`riemannZeta`
 
 The first-order Euler–Maclaurin formula of
-`TauCeti.NumberTheory.LSeries.RiemannZeta.EulerMaclaurin` writes `ζ(s)`, for `Re s > 0`, `s ≠ 1`,
-as a finite sum, a polar term and the tail `s ∫_a^∞ B₁({t}) t^(-s-1) dt` of the sawtooth
-`B₁({t}) = {t} - 1/2`, which is bounded by `1/2`. The tail bound gives the truncation error
-`‖s‖ a^(-Re s)/(2 Re s)` at every cut point `a > 0`, and at `a = 1` the bound
-`‖riemannZeta₀ s - 1/2‖ ≤ ‖s‖/(2 Re s)` on all of `Re s > 0`. Hence
-`‖ζ(z)‖ ≤ 1/2 + 1/‖z - 1‖ + ‖z‖/(2 Re z)` for `z ≠ 1`, and the weaker vertical-line bounds
+{module}`TauCeti.NumberTheory.LSeries.RiemannZeta.EulerMaclaurin` writes $`\zeta(s)`, for
+$`\operatorname{Re} s > 0`, $`s \ne 1`, as a finite sum, a polar term and the tail
+$`s \int_a^\infty B_1(\{t\}) t^{-s-1} \, dt` of the sawtooth $`B_1(\{t\}) = \{t\} - 1/2`, which is
+bounded by $`1/2`. The tail bound gives the truncation error
+$`\|s\| a^{-\operatorname{Re} s}/(2 \operatorname{Re} s)` at every cut point $`a > 0`, and at
+$`a = 1` the bound $`\|\operatorname{riemannZeta}_0(s) - 1/2\| \le \|s\|/(2 \operatorname{Re} s)` on
+all of $`\operatorname{Re} s > 0`. Hence
+$`\|\zeta(z)\| \le 1/2 + 1/\|z - 1\| + \|z\|/(2 \operatorname{Re} z)` for $`z \ne 1`, and the weaker
+vertical-line bounds
 
-`‖riemannZeta₀ s‖ ≤ 1 + ‖s‖ / Re s`   and   `‖riemannZeta s‖ ≤ ‖s - 1‖⁻¹ + 1 + ‖s‖ / Re s`
+$`\|\operatorname{riemannZeta}_0(s)\| \le 1 + \|s\| / \operatorname{Re} s` and
+$`\|\operatorname{riemannZeta}(s)\| \le \|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re} s`
 
-for all `Re s > 0` (including at `s = 1`, where Mathlib's junk value `(γ - log(4π)) / 2` has norm
-strictly less than `2`). On the discs `‖z - (3/2 + it)‖ ≤ 1` with `|t| ≥ 2` the bound is at most
-`4 + |t|`: the input that Borel–Carathéodory arguments near the line `Re s = 1` take. On the real
-axis, the fractional-part formula `ζ(σ) = 1 + (σ - 1)⁻¹ - σ ∫_1^∞ {t} t^(-σ-1) dt` and
-`0 ≤ {t} < 1` give `1/(σ - 1) < ζ(σ) < 1 + 1/(σ - 1)` for real `σ > 0`, `σ ≠ 1`. Combined with
-the Möbius-series bound `‖ζ(s)‖⁻¹ ≤ ζ(Re s)/ζ(2 Re s)`
-(`TauCeti.inv_norm_riemannZeta_le_norm_riemannZeta_re_div`) and `ζ(2 Re s) > 1`, the upper bound
-also controls `1/ζ`: `‖ζ(s)‖⁻¹ < 1 + 1/(Re s - 1)` on `Re s > 1`.
+for all $`\operatorname{Re} s > 0` (including at $`s = 1`, where Mathlib's junk value
+$`(\gamma - \log(4\pi)) / 2` has norm strictly less than $`2`). On the discs
+$`\|z - (3/2 + it)\| \le 1` with $`|t| \ge 2` the bound is at most $`4 + |t|`: the input that
+Borel–Carathéodory arguments near the line $`\operatorname{Re} s = 1` take. On the real axis, the
+fractional-part formula
+$`\zeta(\sigma) = 1 + (\sigma - 1)^{-1} - \sigma \int_1^\infty \{t\} t^{-\sigma-1} \, dt` and
+$`0 \le \{t\} < 1` give $`1/(\sigma - 1) < \zeta(\sigma) < 1 + 1/(\sigma - 1)` for real
+$`\sigma > 0`, $`\sigma \ne 1`. Combined with the Möbius-series bound
+$`\|\zeta(s)\|^{-1} \le \zeta(\operatorname{Re} s)/\zeta(2 \operatorname{Re} s)`
+({name}`TauCeti.inv_norm_riemannZeta_le_norm_riemannZeta_re_div`) and
+$`\zeta(2 \operatorname{Re} s) > 1`, the upper bound also controls $`1/\zeta`:
+$`\|\zeta(s)\|^{-1} < 1 + 1/(\operatorname{Re} s - 1)` on $`\operatorname{Re} s > 1`.
 
 ## Main results
 
-* `TauCeti.norm_riemannZeta_sub_sum_sawtooth_le`, with its cases
-  `TauCeti.norm_riemannZeta_sub_sum_sawtooth_natCast_le` and
-  `TauCeti.norm_riemannZeta_sub_sum_sawtooth_natCast_add_half_le`: the truncation error of the
-  first-order Euler–Maclaurin formula at a cut point `a > 0`, an integer and a half-integer.
-* `TauCeti.norm_riemannZeta₀_sub_one_half_le`: `‖riemannZeta₀ s - 1/2‖ ≤ ‖s‖/(2 Re s)` on
-  `Re s > 0`.
-* `TauCeti.norm_riemannZeta_le_one_half_add_inv_add_div`,
-  `TauCeti.norm_riemannZeta_le_three_halves_add_norm` and `TauCeti.norm_riemannZeta_le_linear`:
-  linear bounds in the right half-plane and on the discs about `3/2 + it`.
-* `TauCeti.norm_riemannZeta₀_le_one_add_norm_div_re` and `TauCeti.norm_riemannZeta_le_of_re_pos`:
-  `‖riemannZeta₀ s‖ ≤ 1 + ‖s‖ / Re s` and `‖riemannZeta s‖ ≤ ‖s - 1‖⁻¹ + 1 + ‖s‖ / Re s` on
-  `Re s > 0`.
-* `TauCeti.one_div_sub_one_lt_riemannZeta_re`, `TauCeti.riemannZeta_re_lt_one_add_one_div_sub_one`
-  and `TauCeti.norm_riemannZeta_lt_one_add_one_div_sub_one`: `1/(σ - 1) < ζ(σ) < 1 + 1/(σ - 1)`
-  for real `σ > 0`, `σ ≠ 1`, and `‖ζ(s)‖ < 1 + 1/(Re s - 1)` on `Re s > 1`.
-* `TauCeti.inv_norm_riemannZeta_lt_one_add_one_div_sub_one`: the Möbius series bound
-  `‖ζ(s)‖⁻¹ < 1 + 1/(Re s - 1)` on `Re s > 1`.
+* {forward}`TauCeti.norm_riemannZeta_sub_sum_sawtooth_le`, with its cases
+  {forward}`TauCeti.norm_riemannZeta_sub_sum_sawtooth_natCast_le` and
+  {forward}`TauCeti.norm_riemannZeta_sub_sum_sawtooth_natCast_add_half_le`: the truncation error of
+  the first-order Euler–Maclaurin formula at a cut point $`a > 0`, an integer and a half-integer.
+* {forward}`TauCeti.norm_riemannZeta₀_sub_one_half_le`:
+  $`\|\operatorname{riemannZeta}_0(s) - 1/2\| \le \|s\|/(2 \operatorname{Re} s)` on
+  $`\operatorname{Re} s > 0`.
+* {forward}`TauCeti.norm_riemannZeta_le_one_half_add_inv_add_div`,
+  {forward}`TauCeti.norm_riemannZeta_le_three_halves_add_norm` and
+  {forward}`TauCeti.norm_riemannZeta_le_linear`: linear bounds in the right half-plane and on the
+  discs about $`3/2 + it`.
+* {forward}`TauCeti.norm_riemannZeta₀_le_one_add_norm_div_re` and
+  {forward}`TauCeti.norm_riemannZeta_le_of_re_pos`:
+  $`\|\operatorname{riemannZeta}_0(s)\| \le 1 + \|s\| / \operatorname{Re} s` and
+  $`\|\operatorname{riemannZeta}(s)\| \le \|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re} s` on
+  $`\operatorname{Re} s > 0`.
+* {forward}`TauCeti.one_div_sub_one_lt_riemannZeta_re`,
+  {forward}`TauCeti.riemannZeta_re_lt_one_add_one_div_sub_one` and
+  {forward}`TauCeti.norm_riemannZeta_lt_one_add_one_div_sub_one`:
+  $`1/(\sigma - 1) < \zeta(\sigma) < 1 + 1/(\sigma - 1)` for real $`\sigma > 0`, $`\sigma \ne 1`,
+  and $`\|\zeta(s)\| < 1 + 1/(\operatorname{Re} s - 1)` on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.inv_norm_riemannZeta_lt_one_add_one_div_sub_one`: the Möbius series bound
+  $`\|\zeta(s)\|^{-1} < 1 + 1/(\operatorname{Re} s - 1)` on $`\operatorname{Re} s > 1`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, §2.1, eq. (2.1.4).
-* H. Davenport, *Multiplicative Number Theory*, Ch. 12 and Ch. 21.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, §2.1, eq. (2.1.4).
+* H. Davenport, _Multiplicative Number Theory_, Ch. 12 and Ch. 21.
 -/
 
 public section
@@ -74,9 +91,11 @@ namespace TauCeti
 
 /-! ### Truncation bounds from the first-order Euler–Maclaurin formula -/
 
-/-- **The truncation error of the first-order Euler–Maclaurin formula.** For real `a > 0` and
-`0 < Re s`, `s ≠ 1`, `ζ(s)` differs from `∑_{1 ≤ n ≤ a} n^(-s) + a^(1-s)/(s - 1) + B₁({a}) a^(-s)`
-by at most `‖s‖ a^(-Re s)/(2 Re s)`, where `B₁({x}) = {x} - 1/2` is the sawtooth. -/
+/-- *The truncation error of the first-order Euler–Maclaurin formula.* For real $`a > 0` and
+$`0 < \operatorname{Re} s`, $`s \ne 1`, $`\zeta(s)` differs from
+$`\sum_{1 \le n \le a} n^{-s} + a^{1-s}/(s - 1) + B_1(\{a\}) a^{-s}` by at most
+$`\|s\| a^{-\operatorname{Re} s}/(2 \operatorname{Re} s)`, where $`B_1(\{x\}) = \{x\} - 1/2` is the
+sawtooth. -/
 theorem norm_riemannZeta_sub_sum_sawtooth_le {a : ℝ} (ha : 0 < a) {s : ℂ} (hs : 0 < s.re)
     (hs₁ : s ≠ 1) :
     ‖riemannZeta s - (∑ n ∈ Finset.Icc 1 ⌊a⌋₊, (n : ℂ) ^ (-s) + (a : ℂ) ^ (1 - s) / (s - 1) +
@@ -85,9 +104,9 @@ theorem norm_riemannZeta_sub_sum_sawtooth_le {a : ℝ} (ha : 0 < a) {s : ℂ} (h
     mul_div_assoc]
   exact mul_le_mul_of_nonneg_left (norm_integral_sawtooth_mul_cpow_le ha hs) (norm_nonneg s)
 
-/-- The truncation bound at an integer `N ≥ 1`, where `B₁({N}) = -1/2`:
-`‖ζ(s) - (∑_{n ≤ N} n^(-s) + N^(1-s)/(s - 1) - N^(-s)/2)‖ ≤ ‖s‖ N^(-Re s)/(2 Re s)`
-for `0 < Re s`, `s ≠ 1`. -/
+/-- The truncation bound at an integer $`N \ge 1`, where $`B_1(\{N\}) = -1/2`:
+$`\|\zeta(s) - (\sum_{n \le N} n^{-s} + N^{1-s}/(s - 1) - N^{-s}/2)\| \le \|s\| N^{-\operatorname{Re} s}/(2 \operatorname{Re} s)`
+for $`0 < \operatorname{Re} s`, $`s \ne 1`. -/
 theorem norm_riemannZeta_sub_sum_sawtooth_natCast_le {N : ℕ} (hN : N ≠ 0) {s : ℂ}
     (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     ‖riemannZeta s - (∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s) + (N : ℂ) ^ (1 - s) / (s - 1) -
@@ -98,9 +117,9 @@ theorem norm_riemannZeta_sub_sum_sawtooth_natCast_le {N : ℕ} (hN : N ≠ 0) {s
   push_cast
   ring
 
-/-- The truncation bound at a half-integer `N + 1/2`, where `B₁({N + 1/2}) = 0`:
-`‖ζ(s) - (∑_{n ≤ N} n^(-s) + (N + 1/2)^(1-s)/(s - 1))‖ ≤ ‖s‖ (N + 1/2)^(-Re s)/(2 Re s)`
-for `0 < Re s`, `s ≠ 1`. -/
+/-- The truncation bound at a half-integer $`N + 1/2`, where $`B_1(\{N + 1/2\}) = 0`:
+$`\|\zeta(s) - (\sum_{n \le N} n^{-s} + (N + 1/2)^{1-s}/(s - 1))\| \le \|s\| (N + 1/2)^{-\operatorname{Re} s}/(2 \operatorname{Re} s)`
+for $`0 < \operatorname{Re} s`, $`s \ne 1`. -/
 theorem norm_riemannZeta_sub_sum_sawtooth_natCast_add_half_le (N : ℕ) {s : ℂ} (hs : 0 < s.re)
     (hs₁ : s ≠ 1) :
     ‖riemannZeta s - (∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s) +
@@ -109,8 +128,9 @@ theorem norm_riemannZeta_sub_sum_sawtooth_natCast_add_half_le (N : ℕ) {s : ℂ
   have h := norm_riemannZeta_sub_sum_sawtooth_le (a := (N : ℝ) + 1 / 2) (by positivity) hs hs₁
   simpa [bernoulliFun_one] using h
 
-/-- On `Re s > 0`, including `s = 1`, `‖riemannZeta₀ s - 1/2‖ ≤ ‖s‖/(2 Re s)`, from the
-sawtooth formula `riemannZeta₀ s = 1/2 - s ∫_1^∞ B₁({x}) x^(-s-1) dx`. -/
+/-- On $`\operatorname{Re} s > 0`, including $`s = 1`,
+$`\|\operatorname{riemannZeta}_0(s) - 1/2\| \le \|s\|/(2 \operatorname{Re} s)`, from the sawtooth
+formula $`\operatorname{riemannZeta}_0(s) = 1/2 - s \int_1^\infty B_1(\{x\}) x^{-s-1} \, dx`. -/
 theorem norm_riemannZeta₀_sub_one_half_le {s : ℂ} (hs : 0 < s.re) :
     ‖riemannZeta₀ s - 1 / 2‖ ≤ ‖s‖ / (2 * s.re) := by
   rw [riemannZeta₀_eq_one_half_sub_integral_sawtooth hs, sub_sub_cancel_left, norm_neg, norm_mul]
@@ -121,8 +141,8 @@ theorem norm_riemannZeta₀_sub_one_half_le {s : ℂ} (hs : 0 < s.re) :
 
 /-! ### Linear bounds in the right half-plane -/
 
-/-- **A linear bound in the right half-plane.** For `0 < Re z` and `z ≠ 1`,
-`‖ζ(z)‖ ≤ 1/2 + 1/‖z - 1‖ + ‖z‖/(2 Re z)`. -/
+/-- *A linear bound in the right half-plane.* For $`0 < \operatorname{Re} z` and $`z \ne 1`,
+$`\|\zeta(z)\| \le 1/2 + 1/\|z - 1\| + \|z\|/(2 \operatorname{Re} z)`. -/
 theorem norm_riemannZeta_le_one_half_add_inv_add_div {z : ℂ} (hz : 0 < z.re) (hz₁ : z ≠ 1) :
     ‖riemannZeta z‖ ≤ 1 / 2 + 1 / ‖z - 1‖ + ‖z‖ / (2 * z.re) := by
   have hdecomp : riemannZeta z = (1 / 2 : ℂ) + (z - 1)⁻¹ + (riemannZeta₀ z - 1 / 2) := by
@@ -135,8 +155,9 @@ theorem norm_riemannZeta_le_one_half_add_inv_add_div {z : ℂ} (hz : 0 < z.re) (
       ‖(1 / 2 : ℂ)‖ + ‖(z - 1)⁻¹‖ + ‖riemannZeta₀ z - 1 / 2‖ := norm_add₃_le
   linarith [norm_riemannZeta₀_sub_one_half_le hz]
 
-/-- On the open right half-plane `Re s > 0`, `‖riemannZeta₀ s‖ ≤ 1 + ‖s‖ / Re s`, a weakening of
-`TauCeti.norm_riemannZeta₀_sub_one_half_le`. -/
+/-- On the open right half-plane $`\operatorname{Re} s > 0`,
+$`\|\operatorname{riemannZeta}_0(s)\| \le 1 + \|s\| / \operatorname{Re} s`, a weakening of
+{name}`TauCeti.norm_riemannZeta₀_sub_one_half_le`. -/
 theorem norm_riemannZeta₀_le_one_add_norm_div_re {s : ℂ} (hs : 0 < s.re) :
     ‖riemannZeta₀ s‖ ≤ 1 + ‖s‖ / s.re := by
   have h := norm_sub_norm_le (riemannZeta₀ s) (1 / 2)
@@ -145,9 +166,9 @@ theorem norm_riemannZeta₀_le_one_add_norm_div_re {s : ℂ} (hs : 0 < s.re) :
   have hhalf : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
   linarith [norm_riemannZeta₀_sub_one_half_le hs]
 
-/-- **Explicit vertical growth bound for `riemannZeta` on `Re s > 0`.** For every `s` with
-`Re s > 0` (including `s = 1`, where `(1 - 1)⁻¹ = 0`),
-`‖riemannZeta s‖ ≤ ‖s - 1‖⁻¹ + 1 + ‖s‖ / Re s`. -/
+/-- *Explicit vertical growth bound for {name}`riemannZeta` on $`\operatorname{Re} s > 0`.* For
+every {lean}`s` with $`\operatorname{Re} s > 0` (including $`s = 1`, where $`(1 - 1)^{-1} = 0`),
+$`\|\operatorname{riemannZeta}(s)\| \le \|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re} s`. -/
 theorem norm_riemannZeta_le_of_re_pos {s : ℂ} (hs : 0 < s.re) :
     ‖riemannZeta s‖ ≤ ‖s - 1‖⁻¹ + 1 + ‖s‖ / s.re := by
   rcases eq_or_ne s 1 with rfl | hs1
@@ -177,7 +198,7 @@ theorem norm_riemannZeta_le_of_re_pos {s : ℂ} (hs : 0 < s.re) :
     rw [one_div ‖s - 1‖] at h
     linarith
 
-/-- For `1/2 ≤ Re z` and `1 ≤ ‖z - 1‖`, `‖ζ(z)‖ ≤ 3/2 + ‖z‖`. -/
+/-- For $`1/2 \le \operatorname{Re} z` and $`1 \le \|z - 1\|`, $`\|\zeta(z)\| \le 3/2 + \|z\|`. -/
 theorem norm_riemannZeta_le_three_halves_add_norm {z : ℂ} (hre : 1 / 2 ≤ z.re)
     (hpole : 1 ≤ ‖z - 1‖) :
     ‖riemannZeta z‖ ≤ 3 / 2 + ‖z‖ := by
@@ -188,8 +209,8 @@ theorem norm_riemannZeta_le_three_halves_add_norm {z : ℂ} (hre : 1 / 2 ≤ z.r
   have hdiv : ‖z‖ / (2 * z.re) ≤ ‖z‖ := div_le_self (norm_nonneg z) (by linarith)
   linarith [norm_riemannZeta_le_one_half_add_inv_add_div (by linarith) hz₁]
 
-/-- **A linear bound on the discs about `3/2 + it`.** For real `t` with `2 ≤ |t|` and
-`z ∈ Metric.closedBall (3/2 + it) 1`, `‖ζ(z)‖ ≤ 4 + |t|`. -/
+/-- *A linear bound on the discs about $`3/2 + it`.* For real {lean}`t` with $`2 \le |t|` and
+{lean}`z ∈ Metric.closedBall (3 / 2 + t * I) 1`, $`\|\zeta(z)\| \le 4 + |t|`. -/
 theorem norm_riemannZeta_le_linear {t : ℝ} (ht : 2 ≤ |t|) {z : ℂ}
     (hz : z ∈ Metric.closedBall (3 / 2 + t * I) 1) :
     ‖riemannZeta z‖ ≤ 4 + |t| := by
@@ -216,9 +237,10 @@ theorem norm_riemannZeta_le_linear {t : ℝ} (ht : 2 ≤ |t|) {z : ℂ}
     linarith
   linarith [norm_riemannZeta_le_three_halves_add_norm hz_re hpole]
 
-/-! ### Comparison with `1/(σ - 1)` on the real axis -/
+/-! ### Comparison with $`1/(\sigma - 1)` on the real axis -/
 
-/-- **The lower bound by the pole.** For real `σ > 0`, `σ ≠ 1`, `1/(σ - 1) < Re ζ(σ)`. -/
+/-- *The lower bound by the pole.* For real $`\sigma > 0`, $`\sigma \ne 1`,
+$`1/(\sigma - 1) < \operatorname{Re} \zeta(\sigma)`. -/
 theorem one_div_sub_one_lt_riemannZeta_re {σ : ℝ} (hσ0 : 0 < σ) (hσ₁ : σ ≠ 1) :
     1 / (σ - 1) < (riemannZeta σ).re := by
   have hint_f := integrableOn_rpow_mul_fract (by linarith : -1 - σ < -1) one_pos
@@ -240,7 +262,8 @@ theorem one_div_sub_one_lt_riemannZeta_re {σ : ℝ} (hσ0 : 0 < σ) (hσ₁ : �
   rw [riemannZeta_re_eq_one_add_inv_sub_mul_integral hσ0 hσ₁, one_div]
   linarith
 
-/-- **The upper bound by the pole.** For real `σ > 0`, `σ ≠ 1`, `Re ζ(σ) < 1 + 1/(σ - 1)`. -/
+/-- *The upper bound by the pole.* For real $`\sigma > 0`, $`\sigma \ne 1`,
+$`\operatorname{Re} \zeta(\sigma) < 1 + 1/(\sigma - 1)`. -/
 theorem riemannZeta_re_lt_one_add_one_div_sub_one {σ : ℝ} (hσ0 : 0 < σ) (hσ₁ : σ ≠ 1) :
     (riemannZeta σ).re < 1 + 1 / (σ - 1) := by
   have hint := integrableOn_rpow_mul_fract (by linarith : -1 - σ < -1) one_pos
@@ -254,13 +277,14 @@ theorem riemannZeta_re_lt_one_add_one_div_sub_one {σ : ℝ} (hσ0 : 0 < σ) (h�
   rw [riemannZeta_re_eq_one_add_inv_sub_mul_integral hσ0 hσ₁, one_div]
   linarith [mul_pos hσ0 hpos]
 
-/-- On `1 < Re s`, `‖ζ(s)‖ < 1 + 1/(Re s - 1)`. -/
+/-- On $`1 < \operatorname{Re} s`, $`\|\zeta(s)\| < 1 + 1/(\operatorname{Re} s - 1)`. -/
 theorem norm_riemannZeta_lt_one_add_one_div_sub_one {s : ℂ} (hs : 1 < s.re) :
     ‖riemannZeta s‖ < 1 + 1 / (s.re - 1) :=
   (norm_riemannZeta_le hs).trans_lt
     (riemannZeta_re_lt_one_add_one_div_sub_one (zero_lt_one.trans hs) (by linarith : s.re ≠ 1))
 
-/-- On `1 < Re s`, the Möbius series bounds `1/ζ`: `‖ζ(s)‖⁻¹ < 1 + 1/(Re s - 1)`. -/
+/-- On $`1 < \operatorname{Re} s`, the Möbius series bounds $`1/\zeta`:
+$`\|\zeta(s)\|^{-1} < 1 + 1/(\operatorname{Re} s - 1)`. -/
 theorem inv_norm_riemannZeta_lt_one_add_one_div_sub_one {s : ℂ} (hs : 1 < s.re) :
     ‖riemannZeta s‖⁻¹ < 1 + 1 / (s.re - 1) := by
   have h := inv_norm_riemannZeta_le_norm_riemannZeta_re_div hs

@@ -8,32 +8,35 @@ module
 public import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clearing denominators in Legendre's equation
 
-The equation `x² = a y² + b z²` with integer coefficients `a`, `b` is homogeneous, so a rational
-solution other than `0` scales to an integer one: multiply through by the product of the three
-denominators (`TauCeti.exists_int_sq_eq_mul_sq_add_mul_sq_of_rat`).
+The equation $`x^2 = a y^2 + b z^2` with integer coefficients $`a`, $`b` is homogeneous, so a
+rational solution other than $`0` scales to an integer one: multiply through by the product of the
+three denominators ({forward}`TauCeti.exists_int_sq_eq_mul_sq_add_mul_sq_of_rat`).
 
 ## Main results
 
-* `TauCeti.exists_int_sq_eq_mul_sq_add_mul_sq_of_rat`: a nonzero rational solution of
-  `x² = a y² + b z²` gives a nonzero integer solution.
+* {forward}`TauCeti.exists_int_sq_eq_mul_sq_add_mul_sq_of_rat`: a nonzero rational solution of
+  $`x^2 = a y^2 + b z^2` gives a nonzero integer solution.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Multiplying `q` by the denominators of `q`, `r` and `s` gives the integer
-`q.num * r.den * s.den`. -/
+/-- Multiplying {lean}`q` by the denominators of {lean}`q`, {lean}`r` and {lean}`s` gives the
+integer {lean}`q.num * r.den * s.den`. -/
 private theorem intCast_num_mul_den_mul_den (q r s : ℚ) :
     ((q.num * r.den * s.den : ℤ) : ℚ) = q * (q.den * r.den * s.den) := by
   push_cast [← Rat.mul_den_eq_num]
   ring
 
-/-- A rational solution of `x² = a y² + b z²`, not all zero, scales to an integer one. -/
+/-- A rational solution of $`x^2 = a y^2 + b z^2`, not all zero, scales to an integer one. -/
 theorem exists_int_sq_eq_mul_sq_add_mul_sq_of_rat {a b : ℤ}
     (h : ∃ x y z : ℚ, ¬(x = 0 ∧ y = 0 ∧ z = 0) ∧ x ^ 2 = a * y ^ 2 + b * z ^ 2) :
     ∃ x y z : ℤ, ¬(x = 0 ∧ y = 0 ∧ z = 0) ∧ x ^ 2 = a * y ^ 2 + b * z ^ 2 := by

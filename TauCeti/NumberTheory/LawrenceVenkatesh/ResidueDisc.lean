@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Closure.Finiteness
 public import TauCeti.NumberTheory.LawrenceVenkatesh.PeriodDimension
 
+set_option doc.verso true
+
 /-!
 # Finiteness on a residue disc with field twists
 
@@ -18,7 +20,7 @@ then implies finiteness of the original set of parameters.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §3.5, proof of
   Proposition 3.4, and §6, proof of Lemma 6.2.
 -/

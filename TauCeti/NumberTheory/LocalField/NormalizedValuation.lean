@@ -16,95 +16,110 @@ public import TauCeti.RingTheory.Valuation.Discrete.Order
 import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import TauCeti.RingTheory.Valuation.Surjective
 import TauCeti.RingTheory.Valuation.ValuativeRel.ValueGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized valuation of a nonarchimedean local field
 
-Mathlib equips a nonarchimedean local field `K` with a valuation `ValuativeRel.valuation K`
-taking values in an abstract value group `ValueGroupWithZero K`, together with an order
-isomorphism `IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt` of that group with `ℤᵐ⁰`.
-This file assembles them into the additively normalized valuation of a local field, the monoid
-homomorphism
+Mathlib equips a nonarchimedean local field $`K` with a valuation {name}`ValuativeRel.valuation` of
+$`K` taking values in an abstract value group `ValueGroupWithZero K`, together with an order
+isomorphism {name}`IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt` of that group with
+$`\mathbb{Z}^{m0}`. This file assembles them into the additively normalized valuation of a local
+field, the monoid homomorphism
 
 `normalizedValuation K : Kˣ →* Multiplicative ℤ`,
 
-whose value at a uniformizer is `Multiplicative.ofAdd 1`, and its zero-preserving extension
+whose value at a uniformizer is {lean}`Multiplicative.ofAdd 1`, and its zero-preserving extension
 `normalizedValuationWithZero K : K →*₀ ℤᵐ⁰`. An integer is recovered from a nonzero value by
-decoding with `Multiplicative.toAdd`. The associated rational-valued absolute value is
+decoding with {name}`Multiplicative.toAdd`. The associated rational-valued absolute value is
 
 `normalizedAbsoluteValue K : AbsoluteValue K ℚ≥0`.
 
-Its value at a nonzero `x` is `q ^ (-v_K(x))`, where `q` is the cardinality of the residue field.
+Its value at a nonzero $`x` is $`q^{-v_K(x)}`, where $`q` is the cardinality of the residue field.
 
 ## Main definitions
 
-* `TauCeti.normalizedValuation`: the normalized valuation `v_K^×` of a nonarchimedean local
-  field, as a homomorphism from the unit group to `Multiplicative ℤ`.
-* `TauCeti.normalizedValuationWithZero`: its zero-preserving extension to all of the field.
-* `TauCeti.normalizedValuationMod`: the normalized valuation reduced modulo `n`, as an additive
-  homomorphism `Additive Kˣ →+ ZMod n`.
-* `TauCeti.normalizedAbsoluteValue`: the normalized `ℚ≥0`-valued absolute value associated to
-  `normalizedValuation`.
+* {forward}`TauCeti.normalizedValuation`: the normalized valuation $`v_K^\times` of a nonarchimedean
+  local field, as a homomorphism from the unit group to {lean}`Multiplicative ℤ`.
+* {forward}`TauCeti.normalizedValuationWithZero`: its zero-preserving extension to all of the field.
+* {forward}`TauCeti.normalizedValuationMod`: the normalized valuation reduced modulo $`n`, as an
+  additive homomorphism from {name}`Additive` $`K^\times` to {name}`ZMod` $`n`.
+* {forward}`TauCeti.normalizedAbsoluteValue`: the normalized $`\mathbb{Q}\ge0`-valued absolute value
+  associated to {forward (full := TauCeti.normalizedValuation)}`normalizedValuation`.
 
 ## Main results
 
-* `TauCeti.toAdd_normalizedValuation_eq_neg_log`: the translation between the multiplicative
-  convention of `ValuativeRel.valuation` and the additive normalization.
-* `TauCeti.normalizedValuation_surjective`: the normalized value group is all of `ℤ`.
-* `TauCeti.normalizedValuationMod_surjective`: every residue modulo `n` is the normalized
+* {forward}`TauCeti.toAdd_normalizedValuation_eq_neg_log`: the translation between the
+  multiplicative convention of {name}`ValuativeRel.valuation` and the additive normalization.
+* {forward}`TauCeti.normalizedValuation_surjective`: the normalized value group is all of
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.normalizedValuationMod_surjective`: every residue modulo $`n` is the normalized
   valuation of a unit.
-* `TauCeti.normalizedValuation_irreducible`: an irreducible element of `𝒪[K]` has normalized
-  valuation `1`; that is, uniformizers are exactly where the normalization is pinned.
-* `TauCeti.toAdd_normalizedValuation_eq_iff_valuation_eq_zpow` and its two one-sided forms: the
-  powers of a uniformizer translate the additive normalization into `ValuativeRel.valuation`.
-* `TauCeti.normalizedValuationWithZero_eq_ordFrac`: the zero-preserving normalized valuation is
-  Mathlib's order-of-vanishing map `Ring.ordFrac 𝒪[K]`, which is where the discrete-valuation-ring
-  API for it comes from.
-* `Valuation.normalizedValuationWithZero_eq_inv_of_surjective`: the zero-preserving normalized
-  valuation is the inverse of any surjective `ℤᵐ⁰`-valued valuation compatible with `K`.
-* `TauCeti.normalizedValuationWithZero_eq_inv_discreteNormalization_valuation` and
-  `TauCeti.intAddVal_valuation_coe_unit`: comparison of `normalizedValuationWithZero` and
-  `normalizedValuation` with `(valuation K).discreteNormalization` and `(valuation K).intAddVal`.
-* `TauCeti.normalizedValuation_eq_one_of_isOfFinOrder`: the normalized valuation vanishes on the
-  roots of unity of `K`.
-* `TauCeti.normalizedValuation_neg`: negation does not change the normalized valuation.
-* `TauCeti.even_toAdd_normalizedValuation_of_isSquare`: a square has even normalized valuation.
-* `TauCeti.valuation_eq_one_of_forall_exists_pow_eq`: a unit with `n`-th roots for arbitrarily
-  large `n` has valuation one.
-* `TauCeti.normalizedAbsoluteValue_apply_ne_zero`: the formula `|x|_K = q ^ (-v_K(x))`.
-* `TauCeti.isNonarchimedean_normalizedAbsoluteValue`: the normalized absolute value satisfies the
-  strong triangle inequality.
-* `TauCeti.normalizedAbsoluteValue_le_normalizedAbsoluteValue_iff` and
-  `TauCeti.normalizedAbsoluteValue_lt_normalizedAbsoluteValue_iff`: the normalized absolute value
-  orders the elements of `K` as `ValuativeRel.valuation` does.
-* `TauCeti.normalizedAbsoluteValue_lt_iff_le_inv_mul`: the values of the normalized absolute value
-  are discrete, so `|x|_K < |a|_K` exactly when `|x|_K ≤ q⁻¹ |a|_K`.
-* `TauCeti.integer_eq_singleton_union_iUnion_setOf_normalizedAbsoluteValue_eq`: the ring of
-  integers is `{0}` together with the shells `|x|_K = q ^ (-n)`, `n : ℕ`.
-* `TauCeti.eq_normalizedValuation`: the kernel condition together with the uniformizer equation
-  characterizes the normalized valuation among homomorphisms `Kˣ →* Multiplicative ℤ`.
-* `TauCeti.isUnit_iff_normalizedValuationWithZero_eq_one`,
-  `TauCeti.mem_integer_iff_toAdd_normalizedValuation_nonneg` and
-  `TauCeti.dvd_iff_toAdd_normalizedValuation_le`: the normalized valuation reads off the units,
-  the elements and the divisibility relation of the ring of integers.
-* `TauCeti.normalizedValuation_comp_unitsMap_tower`: in a tower `M/L/K`, the normalized valuation
-  of `M` on the image of `Kˣ` factors through the units map of the step `K → L`.
+* {forward}`TauCeti.normalizedValuation_irreducible`: an irreducible element of $`\mathcal{O}[K]`
+  has normalized valuation $`1`; that is, uniformizers are exactly where the normalization is
+  pinned.
+* {forward}`TauCeti.toAdd_normalizedValuation_eq_iff_valuation_eq_zpow` and its two one-sided forms:
+  the powers of a uniformizer translate the additive normalization into
+  {name}`ValuativeRel.valuation`.
+* {forward}`TauCeti.normalizedValuationWithZero_eq_ordFrac`: the zero-preserving normalized
+  valuation is Mathlib's order-of-vanishing map `Ring.ordFrac 𝒪[K]`, which is where the
+  discrete-valuation-ring API for it comes from.
+* {forward}`Valuation.normalizedValuationWithZero_eq_inv_of_surjective`: the zero-preserving
+  normalized valuation is the inverse of any surjective $`\mathbb{Z}^{m0}`-valued valuation
+  compatible with $`K`.
+* {forward}`TauCeti.normalizedValuationWithZero_eq_inv_discreteNormalization_valuation` and
+  {forward}`TauCeti.intAddVal_valuation_coe_unit`: comparison of
+  {forward (full := TauCeti.normalizedValuationWithZero)}`normalizedValuationWithZero` and
+  {forward (full := TauCeti.normalizedValuation)}`normalizedValuation` with
+  {name}`Valuation.discreteNormalization` of {name}`ValuativeRel.valuation` $`K` and
+  {name}`Valuation.intAddVal` of {name}`ValuativeRel.valuation` $`K`.
+* {forward}`TauCeti.normalizedValuation_eq_one_of_isOfFinOrder`: the normalized valuation vanishes
+  on the roots of unity of $`K`.
+* {forward}`TauCeti.normalizedValuation_neg`: negation does not change the normalized valuation.
+* {forward}`TauCeti.even_toAdd_normalizedValuation_of_isSquare`: a square has even normalized
+  valuation.
+* {forward}`TauCeti.valuation_eq_one_of_forall_exists_pow_eq`: a unit with $`n`-th roots for
+  arbitrarily large $`n` has valuation one.
+* {forward}`TauCeti.normalizedAbsoluteValue_apply_ne_zero`: the formula $`|x|_K = q^{-v_K(x)}`.
+* {forward}`TauCeti.isNonarchimedean_normalizedAbsoluteValue`: the normalized absolute value
+  satisfies the strong triangle inequality.
+* {forward}`TauCeti.normalizedAbsoluteValue_le_normalizedAbsoluteValue_iff` and
+  {forward}`TauCeti.normalizedAbsoluteValue_lt_normalizedAbsoluteValue_iff`: the normalized absolute
+  value orders the elements of $`K` as {name}`ValuativeRel.valuation` does.
+* {forward}`TauCeti.normalizedAbsoluteValue_lt_iff_le_inv_mul`: the values of the normalized
+  absolute value are discrete, so $`|x|_K < |a|_K` exactly when $`|x|_K \le q^{-1} |a|_K`.
+* {forward}`TauCeti.integer_eq_singleton_union_iUnion_setOf_normalizedAbsoluteValue_eq`: the ring of
+  integers is $`\{0\}` together with the shells $`|x|_K = q^{-n}`, $`n : \mathbb{N}`.
+* {forward}`TauCeti.eq_normalizedValuation`: the kernel condition together with the uniformizer
+  equation characterizes the normalized valuation among homomorphisms from $`K^\times` to
+  {lean}`Multiplicative ℤ`.
+* {forward}`TauCeti.isUnit_iff_normalizedValuationWithZero_eq_one`,
+  {forward}`TauCeti.mem_integer_iff_toAdd_normalizedValuation_nonneg` and
+  {forward}`TauCeti.dvd_iff_toAdd_normalizedValuation_le`: the normalized valuation reads off the
+  units, the elements and the divisibility relation of the ring of integers.
+* {forward}`TauCeti.normalizedValuation_comp_unitsMap_tower`: in a tower $`M/L/K`, the normalized
+  valuation of $`M` on the image of $`K^x` factors through the units map of the step $`K \to L`.
 
 ## Implementation notes
 
-Mathlib's convention is multiplicative and decreasing: `valuation K π < 1` at a uniformizer `π`,
-and the integers of `K` are the elements of valuation at most `1`. The additive normalization
-therefore carries a minus sign, and that sign is confined to the single translation lemma
-`toAdd_normalizedValuation_eq_neg_log`; every statement mixing the two conventions is derived
-from it.
+Mathlib's convention is multiplicative and decreasing: $`\operatorname{valuation}(K, \pi) < 1` at a
+uniformizer $`\pi`, and the integers of $`K` are the elements of valuation at most $`1`. The
+additive normalization therefore carries a minus sign, and that sign is confined to the single
+translation lemma
+{forward (full := TauCeti.toAdd_normalizedValuation_eq_neg_log)}`toAdd_normalizedValuation_eq_neg_log`;
+every statement mixing the two conventions is derived from it.
 
-The group-valued normalized valuation is defined on `Kˣ` because `Multiplicative ℤ` has no room
-for the value at `0`; `normalizedValuationWithZero` supplies the corresponding map on all of `K`.
+The group-valued normalized valuation is defined on $`K^x` because {lean}`Multiplicative ℤ` has no
+room for the value at $`0`;
+{forward (full := TauCeti.normalizedValuationWithZero)}`normalizedValuationWithZero` supplies the
+corresponding map on all of $`K`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §§1–2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§3–4.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §§1–2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§3–4.
 -/
 
 public section
@@ -120,10 +135,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 variable (K) in
-/-- The normalized valuation `v_K^×` of a nonarchimedean local field `K`: the composite of
-`ValuativeRel.valuation K` with the order isomorphism `valueGroupWithZeroIsoInt` of the value
-group with `ℤᵐ⁰`, read additively and with the sign chosen so that a uniformizer has value
-`Multiplicative.ofAdd 1`. -/
+/-- The normalized valuation $`v_K^\times` of a nonarchimedean local field {lean}`K`: the composite
+of {lean}`ValuativeRel.valuation K` with the order isomorphism {name}`valueGroupWithZeroIsoInt` of
+the value group with $`\mathbb{Z}^{m0}`, read additively and with the sign chosen so that a
+uniformizer has value {lean}`Multiplicative.ofAdd 1`. -/
 def normalizedValuation : Kˣ →* Multiplicative ℤ :=
   invMonoidHom.comp
     ((((Units.mapEquiv (valueGroupWithZeroIsoInt K).toMulEquiv).trans
@@ -132,14 +147,14 @@ def normalizedValuation : Kˣ →* Multiplicative ℤ :=
 
 variable (K) in
 /-- The normalized valuation extended across zero, as a zero-preserving monoid homomorphism
-from `K` to `ℤᵐ⁰`. -/
+from {lean}`K` to $`\mathbb{Z}^{m0}`. -/
 def normalizedValuationWithZero : K →*₀ ℤᵐ⁰ :=
   invMonoidWithZeroHom.comp
     ((valueGroupWithZeroIsoInt K).toMonoidWithZeroHom.comp
       (valuation K).toMonoidWithZeroHom)
 
-/-- On a nonarchimedean local field `K`, `(valuation K).discreteNormalization` is the pushforward
-of `valuation K` along `valueGroupWithZeroIsoInt K`. -/
+/-- On a nonarchimedean local field {lean}`K`, {lean}`(valuation K).discreteNormalization` is the
+pushforward of {lean}`valuation K` along {lean}`valueGroupWithZeroIsoInt K`. -/
 theorem discreteNormalization_valuation_eq_map :
     (valuation K).discreteNormalization =
       (valuation K).map
@@ -179,15 +194,16 @@ theorem normalizedValuationWithZero_eq_zero_iff (x : K) :
     normalizedValuationWithZero K x = 0 ↔ x = 0 := by
   simp [normalizedValuationWithZero]
 
-/-- The zero-preserving normalized valuation restricts to `normalizedValuation` on `Kˣ`. -/
+/-- The zero-preserving normalized valuation restricts to {name}`normalizedValuation` on $`K^x`. -/
 @[simp]
 theorem normalizedValuationWithZero_coe (x : Kˣ) :
     normalizedValuationWithZero K (x : K) = (normalizedValuation K x : ℤᵐ⁰) := by
   simp [normalizedValuationWithZero, normalizedValuation, invMonoidWithZeroHom]
 
-/-- The normalized valuation of a local field is the order of vanishing along `𝒪[K]`: it agrees
-with Mathlib's `Ring.ordFrac`, the canonical `ℤᵐ⁰`-valued order map of a discrete valuation ring
-on its fraction field. The `Ring.ordFrac` API therefore applies to `normalizedValuationWithZero`.
+/-- The normalized valuation of a local field is the order of vanishing along $`\mathcal{O}[K]`: it
+agrees with Mathlib's {name}`Ring.ordFrac`, the canonical $`\mathbb{Z}^{m0}`-valued order map of a
+discrete valuation ring on its fraction field. The {name}`Ring.ordFrac` API therefore applies to
+{name}`normalizedValuationWithZero`.
 -/
 theorem normalizedValuationWithZero_eq_ordFrac :
     normalizedValuationWithZero K = Ring.ordFrac 𝒪[K] := by
@@ -196,9 +212,10 @@ theorem normalizedValuationWithZero_eq_ordFrac :
     discreteNormalization_valuation_eq_map]
   simp [normalizedValuationWithZero, invMonoidWithZeroHom]
 
-/-- The zero-preserving normalized valuation is the inverse of any surjective `ℤᵐ⁰`-valued
-valuation compatible with the valuative relation of `K`. This is how a concrete discrete
-valuation, such as the adic valuation of a completion, is read as the normalized one. -/
+/-- The zero-preserving normalized valuation is the inverse of any surjective
+$`\mathbb{Z}^{m0}`-valued valuation compatible with the valuative relation of {lean}`K`. This is how
+a concrete discrete valuation, such as the adic valuation of a completion, is read as the normalized
+one. -/
 theorem _root_.Valuation.normalizedValuationWithZero_eq_inv_of_surjective
     (v : Valuation K ℤᵐ⁰) [v.Compatible]
     (hv : Function.Surjective v) (x : K) :
@@ -210,23 +227,23 @@ theorem _root_.Valuation.normalizedValuationWithZero_eq_inv_of_surjective
   rw [← h, discreteNormalization_valuation_eq_map]
   simp [normalizedValuationWithZero, invMonoidWithZeroHom]
 
-/-- On a nonarchimedean local field `K`, `normalizedValuationWithZero K` is the pointwise inverse
-of `(valuation K).discreteNormalization`. -/
+/-- On a nonarchimedean local field {lean}`K`, {lean}`normalizedValuationWithZero K` is the
+pointwise inverse of {lean}`(valuation K).discreteNormalization`. -/
 theorem normalizedValuationWithZero_eq_inv_discreteNormalization_valuation (x : K) :
     normalizedValuationWithZero K x = ((valuation K).discreteNormalization x)⁻¹ :=
   (valuation K).discreteNormalization.normalizedValuationWithZero_eq_inv_of_surjective
     (valuation K).discreteNormalization_surjective x
 
 /-- The translation between Mathlib's multiplicative valuation and the additive normalization:
-the normalized valuation is minus the logarithm of `ValuativeRel.valuation`, transported to
-`ℤᵐ⁰`. Every comparison of the two conventions goes through this lemma. -/
+the normalized valuation is minus the logarithm of {name}`ValuativeRel.valuation`, transported to
+$`\mathbb{Z}^{m0}`. Every comparison of the two conventions goes through this lemma. -/
 theorem toAdd_normalizedValuation_eq_neg_log (x : Kˣ) :
     (normalizedValuation K x).toAdd
       = -WithZero.log (valueGroupWithZeroIsoInt K (valuation K (x : K))) := by
   simp [normalizedValuation, ← WithZero.toAdd_unzero_eq_log]
 
-/-- On `Kˣ`, `(normalizedValuation K x).toAdd` equals
-`Valuation.ord (valuation K).discreteNormalization x`.
+/-- On $`K^x`, {lean}`(normalizedValuation K x).toAdd` equals
+{lean}`Valuation.ord (valuation K).discreteNormalization x`.
 -/
 theorem toAdd_normalizedValuation_eq_ord (x : Kˣ) :
     (normalizedValuation K x).toAdd =
@@ -234,7 +251,8 @@ theorem toAdd_normalizedValuation_eq_ord (x : Kˣ) :
   rw [toAdd_normalizedValuation_eq_neg_log, discreteNormalization_valuation_eq_map,
     Valuation.ord_def, Valuation.map_apply, OrderMonoidWithZeroHom.coe_ofClass]
 
-/-- On `Kˣ`, `(valuation K).intAddVal` agrees with `(normalizedValuation K x).toAdd`. -/
+/-- On $`K^x`, {lean}`(valuation K).intAddVal` agrees with {lean}`(normalizedValuation K x).toAdd`.
+-/
 @[simp]
 theorem intAddVal_valuation_coe_unit (x : Kˣ) :
     (valuation K).intAddVal (x : K) = ((normalizedValuation K x).toAdd : WithTop ℤ) := by
@@ -244,8 +262,9 @@ private theorem valueGroupWithZeroIsoInt_valuation_ne_zero (x : Kˣ) :
     valueGroupWithZeroIsoInt K (valuation K (x : K)) ≠ 0 := by
   simp
 
-/-- The translation of `toAdd_normalizedValuation_eq_neg_log` read in the other direction: Mathlib's
-valuation of a unit is recovered from the normalized valuation by exponentiating its negative. -/
+/-- The translation of {name}`toAdd_normalizedValuation_eq_neg_log` read in the other direction:
+Mathlib's valuation of a unit is recovered from the normalized valuation by exponentiating its
+negative. -/
 theorem valueGroupWithZeroIsoInt_valuation (x : Kˣ) :
     valueGroupWithZeroIsoInt K (valuation K (x : K))
       = WithZero.exp (-(normalizedValuation K x).toAdd) := by
@@ -254,7 +273,7 @@ theorem valueGroupWithZeroIsoInt_valuation (x : Kˣ) :
     Valuation.valuation_eq_exp_neg_ord (valuation K).discreteNormalization
       ((valuation K).discreteNormalization.ne_zero_iff.mpr x.ne_zero)
 
-/-- The normalized valuation vanishes exactly on the elements of valuation `1`. -/
+/-- The normalized valuation vanishes exactly on the elements of valuation $`1`. -/
 @[simp]
 theorem normalizedValuation_eq_one_iff (x : Kˣ) :
     normalizedValuation K x = 1 ↔ valuation K (x : K) = 1 := by
@@ -264,13 +283,13 @@ theorem normalizedValuation_eq_one_iff (x : Kˣ) :
     discreteNormalization_valuation_eq_map]
   simp
 
-/-- The normalized valuation vanishes on every root of unity: `Multiplicative ℤ` is torsion
-free, so a unit of finite order has normalized valuation `1`. -/
+/-- The normalized valuation vanishes on every root of unity: {lean}`Multiplicative ℤ` is torsion
+free, so a unit of finite order has normalized valuation $`1`. -/
 theorem normalizedValuation_eq_one_of_isOfFinOrder {x : Kˣ} (hx : IsOfFinOrder x) :
     normalizedValuation K x = 1 :=
   ((normalizedValuation K).isOfFinOrder hx).eq_one'
 
-/-- Negation does not change the normalized valuation: `-1` is a root of unity. -/
+/-- Negation does not change the normalized valuation: $`-1` is a root of unity. -/
 @[simp]
 theorem normalizedValuation_neg (x : Kˣ) :
     normalizedValuation K (-x) = normalizedValuation K x := by
@@ -282,7 +301,7 @@ theorem even_toAdd_normalizedValuation_of_isSquare {a : Kˣ} (ha : IsSquare a) :
     Even (normalizedValuation K a).toAdd :=
   even_toAdd_iff.mpr (ha.map (normalizedValuation K))
 
-/-- A unit that has `n`-th roots for arbitrarily large `n` has valuation one. -/
+/-- A unit that has $`n`-th roots for arbitrarily large $`n` has valuation one. -/
 theorem valuation_eq_one_of_forall_exists_pow_eq {a : Kˣ}
     (h : ∀ N : ℕ, ∃ n, N < n ∧ ∃ b : Kˣ, b ^ n = a) : valuation K (a : K) = 1 := by
   -- The normalized valuation of `a` is an integer divisible by arbitrarily large integers.
@@ -310,14 +329,14 @@ theorem toAdd_normalizedValuation_eq_iff_valuation_eq (x y : Kˣ) :
     toAdd_normalizedValuation_le_iff_valuation_le,
     toAdd_normalizedValuation_le_iff_valuation_le, and_comm]
 
-/-- A uniformizer has normalized valuation `n` in its `n`-th power. -/
+/-- A uniformizer has normalized valuation {lean}`n` in its {lean}`n`-th power. -/
 theorem normalizedValuation_zpow_of_eq_ofAdd_one {ϖ : Kˣ}
     (hϖ : normalizedValuation K ϖ = .ofAdd 1) (n : ℤ) :
     normalizedValuation K (ϖ ^ n) = .ofAdd n := by
   rw [map_zpow, hϖ, ← ofAdd_zsmul, smul_eq_mul, mul_one]
 
-/-- The powers of a uniformizer measure the normalized valuation: `n ≤ v_K(x)` exactly when the
-multiplicative valuation of `x` is at most that of `ϖ ^ n`. -/
+/-- The powers of a uniformizer measure the normalized valuation: $`n \le v_K(x)` exactly when the
+multiplicative valuation of {lean}`x` is at most that of $`\varpi^n`. -/
 theorem le_toAdd_normalizedValuation_iff_valuation_le_zpow {ϖ : Kˣ}
     (hϖ : normalizedValuation K ϖ = .ofAdd 1) (n : ℤ) (x : Kˣ) :
     n ≤ (normalizedValuation K x).toAdd ↔ valuation K (x : K) ≤ valuation K (ϖ : K) ^ n :=
@@ -341,8 +360,8 @@ theorem toAdd_normalizedValuation_le_iff_valuation_zpow_le {ϖ : Kˣ}
     _ ↔ valuation K (ϖ : K) ^ n ≤ valuation K (x : K) := by
         rw [Units.val_zpow_eq_zpow_val, map_zpow₀]
 
-/-- The normalized valuation of `x` is `n` exactly when `x` and `ϖ ^ n` have the same
-multiplicative valuation. -/
+/-- The normalized valuation of {lean}`x` is {lean}`n` exactly when {lean}`x` and $`\varpi^n` have
+the same multiplicative valuation. -/
 theorem toAdd_normalizedValuation_eq_iff_valuation_eq_zpow {ϖ : Kˣ}
     (hϖ : normalizedValuation K ϖ = .ofAdd 1) (n : ℤ) (x : Kˣ) :
     (normalizedValuation K x).toAdd = n ↔ valuation K (x : K) = valuation K (ϖ : K) ^ n := by
@@ -350,7 +369,7 @@ theorem toAdd_normalizedValuation_eq_iff_valuation_eq_zpow {ϖ : Kˣ}
     toAdd_normalizedValuation_le_iff_valuation_zpow_le hϖ,
     le_toAdd_normalizedValuation_iff_valuation_le_zpow hϖ, and_comm]
 
-/-- A unit of `K` lies in the ring of integers exactly when its normalized valuation is
+/-- A unit of {lean}`K` lies in the ring of integers exactly when its normalized valuation is
 nonnegative. -/
 theorem mem_integer_iff_toAdd_normalizedValuation_nonneg (x : Kˣ) :
     (x : K) ∈ 𝒪[K] ↔ 0 ≤ (normalizedValuation K x).toAdd := by
@@ -358,7 +377,7 @@ theorem mem_integer_iff_toAdd_normalizedValuation_nonneg (x : Kˣ) :
     toAdd_normalizedValuation_eq_ord]
   exact Valuation.mem_valuationSubring_iff_ord_nonneg (valuation K).discreteNormalization
 
-/-- The normalized value group of a nonarchimedean local field is all of `ℤ`. -/
+/-- The normalized value group of a nonarchimedean local field is all of $`\mathbb{Z}`. -/
 theorem normalizedValuation_surjective : Function.Surjective (normalizedValuation K) := by
   intro n
   obtain ⟨x, hx⟩ := Valuation.ord_surjective (valuation K).discreteNormalization
@@ -373,19 +392,19 @@ theorem normalizedValuation_surjective : Function.Surjective (normalizedValuatio
     simpa [toAdd_normalizedValuation_eq_ord] using hx
 
 variable (K) in
-/-- The normalized valuation of `K` reduced modulo `n`, as an additive homomorphism
-`Additive Kˣ →+ ZMod n`. -/
+/-- The normalized valuation of {lean}`K` reduced modulo {lean}`n`, as an additive homomorphism
+{lean}`Additive Kˣ →+ ZMod n`. -/
 def normalizedValuationMod (n : ℕ) : Additive Kˣ →+ ZMod n :=
   (Int.castAddHom (ZMod n)).comp (normalizedValuation K).toAdditiveLeft
 
-/-- The normalized valuation modulo `n` of `a ∈ Kˣ` is the residue of `v_K(a)`. -/
+/-- The normalized valuation modulo {lean}`n` of $`a \in K^x` is the residue of $`v_K(a)`. -/
 @[simp]
 theorem normalizedValuationMod_ofMul (n : ℕ) (a : Kˣ) :
     normalizedValuationMod K n (Additive.ofMul a) =
       ((normalizedValuation K a).toAdd : ZMod n) := by
   simp [normalizedValuationMod]
 
-/-- The normalized valuation modulo `n` is surjective. -/
+/-- The normalized valuation modulo {lean}`n` is surjective. -/
 theorem normalizedValuationMod_surjective (n : ℕ) :
     Function.Surjective (normalizedValuationMod K n) := by
   intro m
@@ -407,8 +426,8 @@ theorem dvd_iff_toAdd_normalizedValuation_le {a b : 𝒪[K]} (ha : (a : K) ≠ 0
   rw [toAdd_normalizedValuation_le_iff_valuation_le]
   exact Valuation.Integers.dvd_iff_le (Valuation.integer.integers (valuation K))
 
-/-- Every unit of `K` is a unit of `𝒪[K]` times an integer power of a fixed irreducible element
-of `𝒪[K]`. -/
+/-- Every unit of {lean}`K` is a unit of $`\mathcal{O}[K]` times an integer power of a fixed
+irreducible element of $`\mathcal{O}[K]`. -/
 theorem exists_eq_mul_zpow_of_irreducible {π : 𝒪[K]} (hπ : Irreducible π) (x : Kˣ) :
     ∃ (u : Kˣ) (n : ℤ), valuation K (u : K) = 1 ∧
       x = u * Units.mk0 (π : K) (fun h => hπ.ne_zero (Subtype.ext h)) ^ n := by
@@ -425,8 +444,8 @@ theorem exists_eq_mul_zpow_of_irreducible {π : 𝒪[K]} (hπ : Irreducible π) 
     rw [show algebraMap 𝒪[K] K π = (π : K) by rfl] at hx
     simpa [uK, Units.smul_def, Algebra.smul_def] using hx
 
-/-- The normalized valuation of an irreducible element of `𝒪[K]`, that is of a uniformizer of
-`K`, is `Multiplicative.ofAdd 1`. -/
+/-- The normalized valuation of an irreducible element of $`\mathcal{O}[K]`, that is of a
+uniformizer of {lean}`K`, is {lean}`Multiplicative.ofAdd 1`. -/
 @[simp]
 theorem normalizedValuation_irreducible {π : 𝒪[K]} (hπ : Irreducible π) :
     normalizedValuation K
@@ -440,8 +459,9 @@ theorem normalizedValuation_irreducible {π : 𝒪[K]} (hπ : Irreducible π) :
     normalizedValuationWithZero_coe, WithZero.exp_eq_coe_ofAdd] at h
   exact_mod_cast h
 
-/-- The normalized valuation is the unique homomorphism `Kˣ →* Multiplicative ℤ` that vanishes
-on the elements of valuation `1` and takes the value `Multiplicative.ofAdd 1` at a uniformizer. -/
+/-- The normalized valuation is the unique homomorphism {lean}`Kˣ →* Multiplicative ℤ` that vanishes
+on the elements of valuation $`1` and takes the value {lean}`Multiplicative.ofAdd 1` at a
+uniformizer. -/
 theorem eq_normalizedValuation (w : Kˣ →* Multiplicative ℤ)
     (hw : ∀ x : Kˣ, valuation K (x : K) = 1 → w x = 1)
     {π : 𝒪[K]} (hπ : Irreducible π)
@@ -453,8 +473,8 @@ theorem eq_normalizedValuation (w : Kˣ →* Multiplicative ℤ)
   rw [map_mul, map_mul, hw u hu, (normalizedValuation_eq_one_iff u).2 hu, one_mul, one_mul,
     map_zpow, map_zpow, hwπ, normalizedValuation_irreducible hπ]
 
-/-- The valuation of an irreducible element of `𝒪[K]` generates the value group: every nonzero
-value is an integer power of it. -/
+/-- The valuation of an irreducible element of $`\mathcal{O}[K]` generates the value group: every
+nonzero value is an integer power of it. -/
 theorem exists_eq_valuation_zpow_of_irreducible {π : 𝒪[K]} (hπ : Irreducible π)
     (γ : (ValueGroupWithZero K)ˣ) :
     ∃ n : ℤ, (γ : ValueGroupWithZero K) = valuation K (π : K) ^ n := by
@@ -468,8 +488,8 @@ theorem exists_eq_valuation_zpow_of_irreducible {π : 𝒪[K]} (hπ : Irreducibl
   refine ⟨n, ?_⟩
   simpa using congrArg Units.val hn.symm
 
-/-- In a tower `M/L/K`, the normalized valuation of `M` on the image of `Kˣ` factors through
-the units map of the step `K → L`. -/
+/-- In a tower $`M/L/K`, the normalized valuation of {lean}`M` on the image of $`K^x` factors
+through the units map of the step $`K \to L`. -/
 theorem normalizedValuation_comp_unitsMap_tower (K L M : Type*) [Field K] [Field L] [Field M]
     [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
     [Algebra K L] [Algebra L M] [Algebra K M] [IsScalarTower K L M] :
@@ -489,20 +509,20 @@ section NormalizedAbsoluteValue
 open scoped NNRat NNReal
 
 /-- The residue field of a nonarchimedean local field has more than one element, so its
-cardinality `q` satisfies `1 < q` in every ordered semiring of characteristic zero. -/
+cardinality $`q` satisfies $`1 < q` in every ordered semiring of characteristic zero. -/
 theorem one_lt_natCard_residueField {R : Type*} [AddMonoidWithOne R] [PartialOrder R]
     [AddLeftMono R] [ZeroLEOneClass R] [CharZero R] :
     (1 : R) < Nat.card 𝓀[K] :=
   Nat.one_lt_cast.2 Finite.one_lt_card
 
-/-- The cardinality `q` of the residue field of a nonarchimedean local field is positive in every
+/-- The cardinality $`q` of the residue field of a nonarchimedean local field is positive in every
 ordered semiring of characteristic zero. -/
 theorem natCard_residueField_pos {R : Type*} [AddMonoidWithOne R] [PartialOrder R]
     [AddLeftMono R] [ZeroLEOneClass R] [CharZero R] :
     (0 : R) < Nat.card 𝓀[K] :=
   zero_le_one.trans_lt one_lt_natCard_residueField
 
-/-- The inverse `q⁻¹` of the residue-field cardinality is less than one, so `1 - q⁻¹` is
+/-- The inverse $`q^{-1}` of the residue-field cardinality is less than one, so $`1 - q^{-1}` is
 positive. -/
 theorem one_sub_inv_natCard_residueField_pos {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] :
@@ -510,9 +530,9 @@ theorem one_sub_inv_natCard_residueField_pos {R : Type*} [Field R] [LinearOrder 
   sub_pos.2 (inv_lt_one_of_one_lt₀ one_lt_natCard_residueField)
 
 variable (K) in
-/-- The normalized absolute value of a nonarchimedean local field, with values in `ℚ≥0`.
-For a nonzero element `x`, its value is `q ^ (-v_K(x))`, where
-`q = Nat.card 𝓀[K]` is the cardinality of the residue field. -/
+/-- The normalized absolute value of a nonarchimedean local field, with values in $`\mathbb{Q}\ge0`.
+For a nonzero element $`x`, its value is $`q^{-v_K(x)}`, where
+$`q =` {lean}`Nat.card 𝓀[K]` is the cardinality of the residue field. -/
 noncomputable def normalizedAbsoluteValue : AbsoluteValue K ℚ≥0 :=
   (valuation K).discreteNormalization.toAbsoluteValue
     (WithZeroMulInt.toNNRat (one_lt_natCard_residueField (K := K)).ne_zero)
@@ -520,8 +540,8 @@ noncomputable def normalizedAbsoluteValue : AbsoluteValue K ℚ≥0 :=
     (fun _ ↦ map_eq_zero _)
     (fun _ ↦ (valuation K).discreteNormalization.zero_iff)
 
-/-- The normalized absolute value is the rational power `q ^ (-v_K(x))` at every nonzero
-element, where `q` is the cardinality of the residue field. -/
+/-- The normalized absolute value is the rational power $`q^{-v_K(x)}` at every nonzero
+element, where $`q` is the cardinality of the residue field. -/
 theorem normalizedAbsoluteValue_apply_ne_zero (x : K) (hx : x ≠ 0) :
     normalizedAbsoluteValue K x =
       (Nat.card 𝓀[K] : ℚ≥0) ^
@@ -532,19 +552,20 @@ theorem normalizedAbsoluteValue_apply_ne_zero (x : K) (hx : x ≠ 0) :
     simp only [Units.val_mk0]
   · simp [hx]
 
-/-- Casting `|x|_K` from `ℚ≥0` to `ℝ≥0` preserves nonvanishing for `x ≠ 0`. -/
+/-- Casting $`|x|_K` from $`\mathbb{Q}\ge0` to $`\mathbb{R}\ge0` preserves nonvanishing for
+$`x \ne 0`. -/
 theorem coe_normalizedAbsoluteValue_ne_zero {x : K} (hx : x ≠ 0) :
     (normalizedAbsoluteValue K x : ℝ≥0) ≠ 0 := by
   simp [hx]
 
-/-- The normalized absolute value on `Kˣ` is the rational power `q ^ (-v_K(x))`. -/
+/-- The normalized absolute value on $`K^x` is the rational power $`q^{-v_K(x)}`. -/
 @[simp]
 theorem normalizedAbsoluteValue_coe (x : Kˣ) :
     normalizedAbsoluteValue K (x : K) =
       (Nat.card 𝓀[K] : ℚ≥0) ^ (-(normalizedValuation K x).toAdd) := by
   simpa using normalizedAbsoluteValue_apply_ne_zero (x : K) x.ne_zero
 
-/-- The real cast of `normalizedAbsoluteValue_coe`: `|x| = q ^ (-v_K(x))` in `ℝ`. -/
+/-- The real cast of {name}`normalizedAbsoluteValue_coe`: $`|x| = q^{-v_K(x)}` in $`\mathbb{R}`. -/
 theorem coe_normalizedAbsoluteValue_eq_zpow (x : Kˣ) :
     ((normalizedAbsoluteValue K (x : K) : ℚ≥0) : ℝ) =
       (Nat.card 𝓀[K] : ℝ) ^ (-(normalizedValuation K x).toAdd) := by
@@ -556,8 +577,8 @@ theorem coe_normalizedAbsoluteValue_pos (x : Kˣ) :
   rw [coe_normalizedAbsoluteValue_eq_zpow]
   exact zpow_pos (by exact_mod_cast Nat.card_pos) _
 
-/-- The normalized absolute value of an irreducible element of `𝒪[K]`, that is of a uniformizer
-of `K`, is the inverse of the residue-field cardinality. -/
+/-- The normalized absolute value of an irreducible element of $`\mathcal{O}[K]`, that is of a
+uniformizer of {lean}`K`, is the inverse of the residue-field cardinality. -/
 @[simp]
 theorem normalizedAbsoluteValue_irreducible {π : 𝒪[K]} (hπ : Irreducible π) :
     normalizedAbsoluteValue K (π : K) = (Nat.card 𝓀[K] : ℚ≥0)⁻¹ := by
@@ -566,7 +587,7 @@ theorem normalizedAbsoluteValue_irreducible {π : 𝒪[K]} (hπ : Irreducible π
     normalizedValuation_irreducible hπ]
   simp
 
-/-- The normalized absolute value of an integer power `π ^ k` of a uniformizer is `q ^ (-k)`. -/
+/-- The normalized absolute value of an integer power $`\pi^k` of a uniformizer is $`q^{-k}`. -/
 theorem normalizedAbsoluteValue_zpow_irreducible {π : 𝒪[K]} (hπ : Irreducible π) (k : ℤ) :
     normalizedAbsoluteValue K ((π : K) ^ k) = (Nat.card 𝓀[K] : ℚ≥0) ^ (-k) := by
   rw [map_zpow₀, normalizedAbsoluteValue_irreducible hπ, inv_zpow']
@@ -612,9 +633,9 @@ theorem normalizedAbsoluteValue_eq_one_iff (x : K) :
       (valuation K).isEquiv_discreteNormalization 1 x]
   · exact (one_lt_natCard_residueField (K := K)).ne'
 
-/-- The normalized absolute value takes its values in the powers of `q`, so it is less than
-`|a|_K ≠ 0` exactly when it is at most `q⁻¹ |a|_K`, where `q` is the cardinality of the residue
-field. -/
+/-- The normalized absolute value takes its values in the powers of $`q`, so it is less than
+$`|a|_K \ne 0` exactly when it is at most $`q^{-1} |a|_K`, where $`q` is the cardinality of the
+residue field. -/
 theorem normalizedAbsoluteValue_lt_iff_le_inv_mul {x a : K} (ha : a ≠ 0) :
     normalizedAbsoluteValue K x < normalizedAbsoluteValue K a ↔
       normalizedAbsoluteValue K x ≤ (Nat.card 𝓀[K] : ℚ≥0)⁻¹ * normalizedAbsoluteValue K a := by
@@ -636,8 +657,8 @@ theorem mem_integer_iff_normalizedAbsoluteValue_le_one (x : K) :
   · simpa only [map_one] using ((valuation K).isEquiv_discreteNormalization x 1).symm
   · exact one_lt_natCard_residueField (K := K)
 
-/-- The ring of integers is `{0}` together with the shells `|x|_K = q ^ (-n)`, `n : ℕ`, where `q`
-is the cardinality of the residue field. -/
+/-- The ring of integers is $`\{0\}` together with the shells $`|x|_K = q^{-n}`, $`n : \mathbb{N}`,
+where $`q` is the cardinality of the residue field. -/
 theorem integer_eq_singleton_union_iUnion_setOf_normalizedAbsoluteValue_eq :
     (𝒪[K] : Set K) = {0} ∪
       ⋃ n : ℕ, {x | normalizedAbsoluteValue K x = (Nat.card 𝓀[K] : ℚ≥0) ^ (-(n : ℤ))} := by

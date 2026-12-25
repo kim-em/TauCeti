@@ -9,23 +9,26 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 public import TauCeti.RingTheory.LocalRing.Herbrand.Jump
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
+set_option doc.verso true
+
 /-!
 # Jumps of the ramification filtrations
 
 An upper jump is an index at which the upper ramification group is strictly larger than at every
-later index, including the possible jump at `-1` from the full Galois group to inertia. The
+later index, including the possible jump at $`-1` from the full Galois group to inertia. The
 Herbrand order isomorphism carries the lower jumps exactly to the upper jumps. The lower-jump
-definition and its integer criterion are in `RamificationGroup`.
+definition and its integer criterion are in
+{module}`TauCeti.NumberTheory.LocalField.RamificationGroup`.
 
-In prime degree, an upper break at a natural number `t` implies that the lower ramification
-group `G_t` is the full Galois group and that `G_{t+1}` is trivial. The natural inverse Herbrand
-function fixes every depth up to `t`.
+In prime degree, an upper break at a natural number $`t` implies that the lower ramification
+group $`G_t` is the full Galois group and that $`G_{t+1}` is trivial. The natural inverse Herbrand
+function fixes every depth up to $`t`.
 
 These statements identify the breaks used by the norm filtration and Hasse–Arf theory.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Module.Finite K L] [IsGalois K L]
 
-/-- An upper break: the upper ramification group at `u` is strictly larger than the group at
+/-- An upper break: the upper ramification group at {lean}`u` is strictly larger than the group at
 every later index. -/
 def UpperJump (u : RamificationIndexDomain) : Prop :=
   ∀ v : RamificationIndexDomain, u < v →
@@ -51,15 +54,15 @@ theorem upperJump_iff (u : RamificationIndexDomain) :
     UpperJump K L u ↔ ∀ v : RamificationIndexDomain, u < v →
       upperRamificationGroup K L v < upperRamificationGroup K L u := Iff.rfl
 
-/-- `UpperJump` agrees with `TauCeti.IsLocalRing.UpperJump` on `𝒪[L]`. -/
+/-- {name}`UpperJump` agrees with {name}`TauCeti.IsLocalRing.UpperJump` on $`\mathcal{O}[L]`. -/
 theorem upperJump_iff_isLocalRingUpperJump (u : RamificationIndexDomain) :
     UpperJump K L u ↔ TauCeti.IsLocalRing.UpperJump (L ≃ₐ[K] L) 𝒪[L] u := by
   rw [upperJump_iff, TauCeti.IsLocalRing.upperJump_iff]
   simp_rw [upperRamificationGroup_eq_isLocalRing_upperRamificationGroup]
   exact ⟨fun hu v huv ↦ hu ⟨v, u.property.trans huv.le⟩ huv, fun hu v huv ↦ hu v huv⟩
 
-/-- For a tower `K₀ ⊆ K ⊆ L` of nonarchimedean local fields, `UpperJump K L` agrees with
-`TauCeti.IsLocalRing.UpperJump` on `integralClosure 𝒪[K₀] L`. -/
+/-- For a tower $`K_0 \subseteq K \subseteq L` of nonarchimedean local fields, {lean}`UpperJump K L`
+agrees with {name}`TauCeti.IsLocalRing.UpperJump` on {lean}`integralClosure 𝒪[K₀] L`. -/
 theorem upperJump_iff_isLocalRingUpperJump_integralClosure (K₀ K L : Type*)
     [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
@@ -101,9 +104,9 @@ theorem lowerJump_inverseHerbrand_iff (u : RamificationIndexDomain) :
     coe_inverseHerbrand_eq_inverseHerbrandFun,
     TauCeti.IsLocalRing.lowerJump_inverseHerbrandFun_iff]
 
-/-- In prime degree, an upper break at a natural number `t` has `G_t = Gal(L/K)`: the group
-`G^t = G_{ψ(t)}` strictly contains every later upper group, so it is nontrivial, hence the whole
-Galois group, and `t ≤ ψ(t)`. -/
+/-- In prime degree, an upper break at a natural number {lean}`t` has
+$`G_t = \operatorname{Gal}(L/K)`: the group $`G^t = G_{\psi(t)}` strictly contains every later upper
+group, so it is nontrivial, hence the whole Galois group, and $`t \le \psi(t)`. -/
 theorem lowerRamificationGroup_natCast_eq_top_of_upperJump (hℓ : (Module.finrank K L).Prime)
     {t : ℕ} (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
     lowerRamificationGroup K L t = ⊤ := by
@@ -129,9 +132,10 @@ theorem psiNat_eq_self_of_le_break (hℓ : (Module.finrank K L).Prime)
       lowerRamificationGroup_antitone K L (by exact_mod_cast hi)
   exact (psiNat_eq_self_iff K L).2 (by rw [hGi v hvt, ← Nat.cast_zero, hGi 0 (Nat.zero_le t)])
 
-/-- In prime degree, an upper break at a natural number `t` has `G_{t+1} = 1`. Together with
-`G_t = Gal(L/K)` (`lowerRamificationGroup_natCast_eq_top_of_upperJump`), this says that the lower
-filtration drops from the whole Galois group to the trivial group exactly between `t` and `t + 1`.
+/-- In prime degree, an upper break at a natural number {lean}`t` has $`G_{t+1} = 1`. Together with
+$`G_t = \operatorname{Gal}(L/K)` ({name}`lowerRamificationGroup_natCast_eq_top_of_upperJump`), this
+says that the lower filtration drops from the whole Galois group to the trivial group exactly
+between {lean}`t` and $`t + 1`.
 -/
 theorem lowerRamificationGroup_natCast_add_one_eq_bot_of_upperJump
     (hℓ : (Module.finrank K L).Prime) {t : ℕ}

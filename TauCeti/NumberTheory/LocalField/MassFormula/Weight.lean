@@ -8,39 +8,45 @@ module
 public import TauCeti.NumberTheory.LocalField.MassFormula.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weights of Serre's mass formula
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`. Serre's mass
-formula weights each `L ∈ σ_K(n)` by `q ^ (-c(L))`, where `c(L) = d(L) - n + 1` is the wild
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`. Serre's mass
+formula weights each $`L \in \sigma_K(n)` by $`q^{-c(L)}`, where $`c(L) = d(L) - n + 1` is the wild
 exponent. Serre proves it by integrating root counts over the Eisenstein region, whose volume is
-`q ^ (-n) · (1 - q⁻¹)` for `0 < n`: the root count of `L` integrates to
-`q ^ (-(d(L) + 1)) · (1 - q⁻¹)`, and since `d(L) + 1 = n + c(L)`, this is the volume of the region
-times `q ^ (-c(L))`. This file records that factorization and its consequence: the mass formula
-`∑_{L ∈ σ_K(n)} q ^ (-c(L)) = n` is equivalent to
-`∑_{L ∈ σ_K(n)} q ^ (-(d(L) + 1)) · (1 - q⁻¹) = n · q ^ (-n) · (1 - q⁻¹)`, the form in which the
-integration produces it.
+$`q^{-n} \cdot (1 - q^{-1})` for $`0 < n`: the root count of $`L` integrates to
+$`q^{-(d(L) + 1)} \cdot (1 - q^{-1})`, and since $`d(L) + 1 = n + c(L)`, this is the volume of the
+region times $`q^{-c(L)}`. This file records that factorization and its consequence: the mass
+formula $`\sum_{L \in \sigma_K(n)} q^{-c(L)} = n` is equivalent to
+$`\sum_{L \in \sigma_K(n)} q^{-(d(L) + 1)} \cdot (1 - q^{-1}) = n \cdot q^{-n} \cdot (1 - q^{-1})`,
+the form in which the integration produces it.
 
-The weighted count is a sum in `ℝ≥0∞`, which needs no convergence hypothesis. Its real-valued
-form, a series of positive reals, converges exactly when the `ℝ≥0∞` sum is finite, and then has
-the same value. When `σ_K(n)` is infinite, this is the convergence half of Serre's Remark 1°.
+The weighted count is a sum in $`\mathbb{R}\ge0\infty`, which needs no convergence hypothesis. Its
+real-valued form, a series of positive reals, converges exactly when the $`\mathbb{R}\ge0\infty` sum
+is finite, and then has the same value. When $`\sigma_K(n)` is infinite, this is the convergence
+half of Serre's Remark 1°.
 
 ## Main results
 
-* `TauCeti.tsum_one_div_natCard_residueField_pow_discriminantExponent_add_one_mul`:
-  `∑_{L ∈ σ_K(n)} q ^ (-(d(L) + 1)) · (1 - q⁻¹)` is
-  `q ^ (-n) · (1 - q⁻¹) · ∑_{L ∈ σ_K(n)} q ^ (-c(L))`.
-* `TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff`: the mass formula is
-  equivalent to `∑_{L ∈ σ_K(n)} q ^ (-(d(L) + 1)) · (1 - q⁻¹) = n · q ^ (-n) · (1 - q⁻¹)`.
-* `TauCeti.hasSum_one_div_natCard_residueField_pow_wildExponent_iff` and
-  `TauCeti.summable_one_div_natCard_residueField_pow_wildExponent_iff`: the real series
-  `∑_{L ∈ σ_K(n)} q ^ (-c(L))` converges exactly when the `ℝ≥0∞` sum is finite, with the same sum.
+* {forward}`TauCeti.tsum_one_div_natCard_residueField_pow_discriminantExponent_add_one_mul`:
+  $`\sum_{L \in \sigma_K(n)} q^{-(d(L) + 1)} \cdot (1 - q^{-1})` is
+  $`q^{-n} \cdot (1 - q^{-1}) \cdot \sum_{L \in \sigma_K(n)} q^{-c(L)}`.
+* {forward}`TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff`: the mass formula is
+  equivalent to
+  $`\sum_{L \in \sigma_K(n)} q^{-(d(L) + 1)} \cdot (1 - q^{-1}) = n \cdot q^{-n} \cdot (1 - q^{-1})`.
+* {forward}`TauCeti.hasSum_one_div_natCard_residueField_pow_wildExponent_iff` and
+  {forward}`TauCeti.summable_one_div_natCard_residueField_pow_wildExponent_iff`: the real series
+  $`\sum_{L \in \sigma_K(n)} q^{-c(L)}` converges exactly when the $`\mathbb{R}\ge0\infty` sum is
+  finite, with the same sum.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3 and
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3 and
   Remarque 1°.
 -/
 
@@ -55,9 +61,10 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {n : ℕ}
 
-/-- **The discriminant weights factor through the wild exponents**: the weights
-`q ^ (-(d(L) + 1)) · (1 - q⁻¹)` of the members of `σ_K(n)` sum to `q ^ (-n) · (1 - q⁻¹)` times the
-weighted count `∑_{L ∈ σ_K(n)} q ^ (-c(L))` of the mass formula. -/
+/-- *The discriminant weights factor through the wild exponents*: the weights
+$`q^{-(d(L) + 1)} \cdot (1 - q^{-1})` of the members of $`\sigma_K(n)` sum to
+$`q^{-n} \cdot (1 - q^{-1})` times the weighted count $`\sum_{L \in \sigma_K(n)} q^{-c(L)}` of the
+mass formula. -/
 theorem tsum_one_div_natCard_residueField_pow_discriminantExponent_add_one_mul :
     ∑' L : totallyRamifiedOfDegree K n,
       1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ (L.val.discriminantExponent + 1) *
@@ -72,12 +79,14 @@ theorem tsum_one_div_natCard_residueField_pow_discriminantExponent_add_one_mul :
   simp only [one_div]
   ring
 
-/-- **The mass formula in discriminant weights**: the weighted count `∑_{L ∈ σ_K(n)} q ^ (-c(L))`
-is `n` exactly when the weights `q ^ (-(d(L) + 1)) · (1 - q⁻¹)` sum to `n · q ^ (-n) · (1 - q⁻¹)`,
-which for `0 < n` is `n` times the volume of the Eisenstein region for the Haar measure normalized
-on the integer box. By `TauCeti.tsum_lintegral_rootCount_eq_of_normalized`, the right side holds
-once each root-count integral over the Eisenstein region is evaluated as
-`q ^ (-(d(L) + 1)) · (1 - q⁻¹)`. -/
+/-- *The mass formula in discriminant weights*: the weighted count
+$`\sum_{L \in \sigma_K(n)} q^{-c(L)}` is {lean}`n` exactly when the weights
+$`q^{-(d(L) + 1)} \cdot (1 - q^{-1})` sum to $`n \cdot q^{-n} \cdot (1 - q^{-1})`, which for
+$`0 < n` is {lean}`n` times the volume of the Eisenstein region for the Haar measure normalized on
+the integer box. By
+{name (scope := "TauCeti.NumberTheory.LocalField.MassFormula.Total")}`TauCeti.tsum_lintegral_rootCount_eq_of_normalized`,
+the right side holds once each root-count integral over the Eisenstein region is evaluated as
+$`q^{-(d(L) + 1)} \cdot (1 - q^{-1})`. -/
 theorem tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff :
     ∑' L : totallyRamifiedOfDegree K n, 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ L.val.wildExponent = n ↔
       ∑' L : totallyRamifiedOfDegree K n,
@@ -88,16 +97,17 @@ theorem tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff :
     ENNReal.mul_right_inj one_div_natCard_residueField_pow_mul_one_sub_ne_zero
       one_div_natCard_residueField_pow_mul_one_sub_ne_top]
 
-/-- The weight `q ^ (-k)` in `ℝ≥0∞` is the cast of the weight in `ℝ≥0`. -/
+/-- The weight $`q^{-k}` in $`\mathbb{R}\ge0\infty` is the cast of the weight in $`\mathbb{R}\ge0`.
+-/
 private theorem coe_one_div_natCard_residueField_pow (k : ℕ) :
     ((1 / (Nat.card 𝓀[K] : ℝ≥0) ^ k : ℝ≥0) : ℝ≥0∞) = 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ k := by
   rw [ENNReal.coe_div (pow_ne_zero _ (natCard_residueField_ne_zero K))]
   push_cast
   rfl
 
-/-- **The real-valued form of the weighted count**: the real series
-`∑_{L ∈ σ_K(n)} q ^ (-c(L))` sums to `s` exactly when the `ℝ≥0∞` sum is `s`. At `s = n`, this
-relates the mass formula to its real-valued restatement. -/
+/-- *The real-valued form of the weighted count*: the real series
+$`\sum_{L \in \sigma_K(n)} q^{-c(L)}` sums to {lean}`s` exactly when the $`\mathbb{R}\ge0\infty` sum
+is {lean}`s`. At $`s = n`, this relates the mass formula to its real-valued restatement. -/
 theorem hasSum_one_div_natCard_residueField_pow_wildExponent_iff {s : ℝ≥0} :
     HasSum (fun L : totallyRamifiedOfDegree K n ↦
       1 / (Nat.card 𝓀[K] : ℝ) ^ L.val.wildExponent) s ↔
@@ -106,9 +116,9 @@ theorem hasSum_one_div_natCard_residueField_pow_wildExponent_iff {s : ℝ≥0} :
     ENNReal.hasSum_coe, ← NNReal.hasSum_coe, NNReal.coe_div, NNReal.coe_one, NNReal.coe_pow,
     NNReal.coe_natCast]
 
-/-- **The real-valued weighted count converges exactly when the `ℝ≥0∞` sum is finite.** With the
-mass formula, this makes the real series `∑_{L ∈ σ_K(n)} q ^ (-c(L))` converge, also when `σ_K(n)`
-is infinite. -/
+/-- *The real-valued weighted count converges exactly when the $`\mathbb{R}\ge0\infty` sum is
+finite.* With the mass formula, this makes the real series $`\sum_{L \in \sigma_K(n)} q^{-c(L)}`
+converge, also when $`\sigma_K(n)` is infinite. -/
 theorem summable_one_div_natCard_residueField_pow_wildExponent_iff :
     Summable (fun L : totallyRamifiedOfDegree K n ↦
       1 / (Nat.card 𝓀[K] : ℝ) ^ L.val.wildExponent) ↔

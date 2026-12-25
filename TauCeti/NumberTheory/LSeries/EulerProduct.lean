@@ -10,59 +10,63 @@ public import TauCeti.NumberTheory.LSeries.Term
 public import TauCeti.Topology.Algebra.InfiniteSum.LinearRecurrence
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Data.Nat.Prime.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler products with quadratic local factors
 
-Let `a : ℕ → ℂ` be multiplicative on coprime arguments with `a 1 = 1`, and suppose that along the
-powers of every prime `p` its values obey the second-order recurrence
+Let $`a : \mathbb{N} \to \mathbb{C}` be multiplicative on coprime arguments with $`a(1) = 1`, and
+suppose that along the powers of every prime $`p` its values obey the second-order recurrence
 
-`a (p ^ (r + 2)) = a p * a (p ^ (r + 1)) - c p * a (p ^ r)`.
+$`a(p^{r + 2}) = a(p) \cdot a(p^{r + 1}) - c(p) \cdot a(p^r)`.
 
-Wherever the L-series of `a` converges absolutely, it is then the Euler product
+Wherever the L-series of $`a` converges absolutely, it is then the Euler product
 
-`L(a, s) = ∏_p (1 - a p * p ^ (-s) + c p * p ^ (-2 s))⁻¹`.
+$`L(a, s) = \prod_p (1 - a(p) p^{-s} + c(p) p^{-2s})^{-1}`.
 
-At each prime, the quadratic factor times the sum of the prime-power terms is `1`. Thus each
+At each prime, the quadratic factor times the sum of the prime-power terms is $`1`. Thus each
 factor is nonzero, and its inverse is the local contribution to the Euler product.
 
-This is the shape of the L-function of a normalized Hecke eigenform, where `c p = χ(p) p^(k-1)`
-(Diamond–Shurman, Theorem 5.9.2), and it covers the completely multiplicative case `c = 0`.
+This is the shape of the L-function of a normalized Hecke eigenform, where $`c p = \chi(p) p^{k-1}`
+(Diamond–Shurman, Theorem 5.9.2), and it covers the completely multiplicative case $`c = 0`.
 
-Restricting `a` to the indices prime to a modulus `Q` keeps the recurrence, with `c` restricted
-in the same way, so its L-series is the Euler product over the primes `p ∤ Q`; for `Q ≠ 0` it is
-`L(a, s)` times the finitely many quadratic factors at the primes `p ∣ Q`.
+Restricting $`a` to the indices prime to a modulus $`Q` keeps the recurrence, with $`c` restricted
+in the same way, so its L-series is the Euler product over the primes $`p \nmid Q`; for $`Q \ne 0`
+it is $`L(a, s)` times the finitely many quadratic factors at the primes $`p \mid Q`.
 
-Where the L-series converges absolutely and no local factor vanishes, `L(a, s) ≠ 0`: the Euler
+Where the L-series converges absolutely and no local factor vanishes, $`L(a, s) \ne 0`: the Euler
 product is then an absolutely convergent product of nonzero factors. Under the recurrence the
 local factors never vanish, so the L-series is nonzero throughout its region of absolute
 convergence.
 
 ## Main results
 
-* `TauCeti.LSeries.localFactor_mul_tsum_term_prime_pow_eq_one_of_recurrence`: the factor
+* {forward}`TauCeti.LSeries.localFactor_mul_tsum_term_prime_pow_eq_one_of_recurrence`: the factor
   identity.
-* `TauCeti.LSeries.tsum_term_prime_pow_eq_inv_of_recurrence`: the prime-power sum is the
+* {forward}`TauCeti.LSeries.tsum_term_prime_pow_eq_inv_of_recurrence`: the prime-power sum is the
   inverse factor.
-* `TauCeti.LSeries.localFactor_ne_zero_of_recurrence`: each quadratic factor is nonzero.
-* `TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`: the Euler product, as a
-  `HasProd`.
-* `TauCeti.LSeries.LSeries_eulerProduct_tprod_of_recurrence`: the same, as an equality with
-  `∏'`.
-* `TauCeti.LSeries.LSeries_eulerProduct_of_recurrence`: the same, as convergence of the finite
-  partial products over `Nat.primesBelow n`.
-* `TauCeti.LSeries.LSeries_coprime_eulerProduct_hasProd_of_recurrence`: the Euler product of
-  the coefficients prime to a modulus `Q`, over the primes `p ∤ Q`.
-* `TauCeti.LSeries.LSeries_coprime_eq_mul_prod_of_recurrence`: for `Q ≠ 0`, the L-series of
-  the coefficients prime to `Q` is `L(a, s)` times the quadratic factors at the primes `p ∣ Q`.
-* `TauCeti.LSeries.LSeries_ne_zero_of_tsum_term_prime_pow_ne_zero`: for a multiplicative `a` with
-  absolutely convergent L-series, `L(a, s) ≠ 0` as soon as no local factor vanishes.
-* `TauCeti.LSeries.LSeries_ne_zero_of_recurrence`: under the recurrence, `L(a, s) ≠ 0` wherever
-  the L-series converges absolutely.
+* {forward}`TauCeti.LSeries.localFactor_ne_zero_of_recurrence`: each quadratic factor is nonzero.
+* {forward}`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`: the Euler product, as a
+  {name}`HasProd`.
+* {forward}`TauCeti.LSeries.LSeries_eulerProduct_tprod_of_recurrence`: the same, as an equality with
+  {name}`tprod`.
+* {forward}`TauCeti.LSeries.LSeries_eulerProduct_of_recurrence`: the same, as convergence of the
+  finite partial products over {forward_lean}`Nat.primesBelow n`.
+* {forward}`TauCeti.LSeries.LSeries_coprime_eulerProduct_hasProd_of_recurrence`: the Euler product
+  of the coefficients prime to a modulus $`Q`, over the primes $`p \nmid Q`.
+* {forward}`TauCeti.LSeries.LSeries_coprime_eq_mul_prod_of_recurrence`: for $`Q \ne 0`, the L-series
+  of the coefficients prime to $`Q` is $`L(a, s)` times the quadratic factors at the primes
+  $`p \mid Q`.
+* {forward}`TauCeti.LSeries.LSeries_ne_zero_of_tsum_term_prime_pow_ne_zero`: for a multiplicative
+  $`a` with absolutely convergent L-series, $`L(a, s) \ne 0` as soon as no local factor vanishes.
+* {forward}`TauCeti.LSeries.LSeries_ne_zero_of_recurrence`: under the recurrence, $`L(a, s) \ne 0`
+  wherever the L-series converges absolutely.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   §5.9.
 -/
 
@@ -82,7 +86,7 @@ theorem term_pow (p : ℕ) (hp : p ≠ 0) (e : ℕ) :
     ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul, Complex.cpow_neg, inv_pow,
     div_eq_mul_inv]
 
-/-- The quadratic factor times the sum over powers of a prime is `1` whenever the
+/-- The quadratic factor times the sum over powers of a prime is $`1` whenever the
 prime-power coefficients satisfy the second-order recurrence. -/
 theorem localFactor_mul_tsum_term_prime_pow_eq_one_of_recurrence (h₁ : a 1 = 1) (p : Primes)
     (hrec : ∀ r : ℕ,
@@ -133,12 +137,12 @@ theorem term_mul_of_coprime
     hmul hm hn hmn,
     cast_mul, Complex.natCast_mul_cpow, mul_div_mul_comm]
 
-/-- **The Euler product with quadratic local factors.** Let `a : ℕ → ℂ` satisfy `a 1 = 1`, be
-multiplicative on nonzero coprime arguments, and obey the recurrence
-`a (p ^ (r + 2)) = a p * a (p ^ (r + 1)) - c p * a (p ^ r)` along the powers of every prime `p`.
+/-- *The Euler product with quadratic local factors.* Let $`a : \mathbb{N} \to \mathbb{C}` satisfy
+{lean}`a 1 = 1`, be multiplicative on nonzero coprime arguments, and obey the recurrence
+$`a(p^{r + 2}) = a(p) \cdot a(p^{r + 1}) - c(p) \cdot a(p^r)` along the powers of every prime $`p`.
 Where its L-series converges absolutely,
 
-`∏_p (1 - a p * p ^ (-s) + c p * p ^ (-2 s))⁻¹ = L(a, s)`. -/
+$`\prod_p (1 - a(p) p^{-s} + c(p) p^{-2s})^{-1} = L(a, s)`. -/
 theorem LSeries_eulerProduct_hasProd_of_recurrence (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
     (hrec : ∀ p : ℕ, p.Prime → ∀ r : ℕ,
@@ -154,9 +158,9 @@ theorem LSeries_eulerProduct_hasProd_of_recurrence (h₁ : a 1 = 1)
     (term_mul_of_coprime hmul) hs.norm (term_zero a s)
   rwa [funext hlocal] at H
 
-/-- **The Euler product with quadratic local factors**, as an equality with `∏'`: under the
-hypotheses of `TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`,
-`∏' p, (1 - a p * p ^ (-s) + c p * p ^ (-2 s))⁻¹ = L(a, s)`. -/
+/-- *The Euler product with quadratic local factors*, as an equality with {name}`tprod`: under the
+hypotheses of {name}`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`,
+$`\prod'_p (1 - a(p) p^{-s} + c(p) p^{-2s})^{-1} = L(a, s)`. -/
 theorem LSeries_eulerProduct_tprod_of_recurrence (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
     (hrec : ∀ p : ℕ, p.Prime → ∀ r : ℕ,
@@ -165,9 +169,9 @@ theorem LSeries_eulerProduct_tprod_of_recurrence (h₁ : a 1 = 1)
     ∏' p : Primes, (1 - a p * (p : ℂ) ^ (-s) + c p * (p : ℂ) ^ (-2 * s))⁻¹ = LSeries a s :=
   (LSeries_eulerProduct_hasProd_of_recurrence h₁ hmul hrec hs).tprod_eq
 
-/-- **The Euler product with quadratic local factors**, as convergence of the finite partial
-products: under the hypotheses of `TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`,
-`∏_{p < n} (1 - a p * p ^ (-s) + c p * p ^ (-2 s))⁻¹ → L(a, s)` as `n → ∞`. -/
+/-- *The Euler product with quadratic local factors*, as convergence of the finite partial products:
+under the hypotheses of {name}`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`,
+$`\prod_{p < n} (1 - a(p) p^{-s} + c(p) p^{-2s})^{-1} \to L(a, s)` as $`n \to \infty`. -/
 theorem LSeries_eulerProduct_of_recurrence (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
     (hrec : ∀ p : ℕ, p.Prime → ∀ r : ℕ,
@@ -184,12 +188,13 @@ theorem LSeries_eulerProduct_of_recurrence (h₁ : a 1 = 1)
 
 /-! ### Removing the Euler factors at the primes dividing a modulus -/
 
-/-- **The Euler product of the coefficients prime to a modulus.** Let `a` satisfy the
-hypotheses of `TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence` at the indices prime
-to `Q`: `a 1 = 1`, multiplicativity on coprime indices prime to `Q`, and the recurrence at the
-primes `p ∤ Q`. If the L-series of the coefficients `a n` with `n` prime to `Q`, the others
-replaced by `0`, converges absolutely, it is the Euler product over the primes `p ∤ Q` of the
-quadratic factors, the factors at the primes `p ∣ Q` being replaced by `1`. -/
+/-- *The Euler product of the coefficients prime to a modulus.* Let {lean}`a` satisfy the hypotheses
+of {name}`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence` at the indices prime to
+{lean}`Q`: {lean}`a 1 = 1`, multiplicativity on coprime indices prime to {lean}`Q`, and the
+recurrence at the primes $`p \nmid Q`. If the L-series of the coefficients $`a(n)` with $`n` prime
+to {lean}`Q`, the others replaced by $`0`, converges absolutely, it is the Euler product over the
+primes $`p \nmid Q` of the quadratic factors, the factors at the primes $`p \mid Q` being replaced
+by $`1`. -/
 theorem LSeries_coprime_eulerProduct_hasProd_of_recurrence {Q : ℕ} (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime Q → n.Coprime Q → m.Coprime n →
       a (m * n) = a m * a n)
@@ -224,15 +229,16 @@ theorem LSeries_coprime_eulerProduct_hasProd_of_recurrence {Q : ℕ} (h₁ : a 1
   · simp only [ite_eq_left hpQ]
   · simp only [ite_eq_right hpQ, zero_mul, sub_zero, add_zero, inv_one]
 
-/-- **Removing the Euler factors at the primes dividing a modulus.** Let `a` be multiplicative
-on coprime arguments and satisfy the recurrence at every prime, with absolutely convergent
-L-series. For a nonzero modulus `Q` the L-series of the coefficients prime to `Q` is the L-series
-of `a` times the quadratic factors at the primes dividing `Q`:
+/-- *Removing the Euler factors at the primes dividing a modulus.* Let {lean}`a` be multiplicative
+on coprime arguments and satisfy the recurrence at every prime, with absolutely convergent L-series.
+For a nonzero modulus {lean}`Q` the L-series of the coefficients prime to {lean}`Q` is the L-series
+of {lean}`a` times the quadratic factors at the primes dividing {lean}`Q`:
 
-`L(a · 1_{(n, Q) = 1}, s) = L(a, s) ∏_{p ∣ Q} (1 - a p * p ^ (-s) + c p * p ^ (-2 s))`.
+$`L(a \cdot 1_{(n, Q) = 1}, s) = L(a, s) \prod_{p \mid Q} (1 - a(p) p^{-s} + c(p) p^{-2s})`.
 
-The normalization `a 1 = 1` of `TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence` is
-not needed: otherwise multiplicativity forces `a n = 0` for all `n ≠ 0`, and both sides vanish. -/
+The normalization {lean}`a 1 = 1` of
+{name}`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence` is not needed: otherwise
+multiplicativity forces $`a(n) = 0` for all $`n \ne 0`, and both sides vanish. -/
 theorem LSeries_coprime_eq_mul_prod_of_recurrence
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
     (hrec : ∀ p : ℕ, p.Prime → ∀ r : ℕ,
@@ -283,10 +289,10 @@ theorem LSeries_coprime_eq_mul_prod_of_recurrence
 
 /-! ### Nonvanishing -/
 
-/-- **An absolutely convergent Euler product of nonzero local factors does not vanish.** Let
-`a : ℕ → ℂ` satisfy `a 1 = 1`, be multiplicative on nonzero coprime arguments, and have an
-absolutely convergent L-series at `s`. If no local factor `∑' e, a (p ^ e) p ^ (-e s)` vanishes,
-then `L(a, s) ≠ 0`. -/
+/-- *An absolutely convergent Euler product of nonzero local factors does not vanish.* Let
+$`a : \mathbb{N} \to \mathbb{C}` satisfy {lean}`a 1 = 1`, be multiplicative on nonzero coprime
+arguments, and have an absolutely convergent L-series at {lean}`s`. If no local factor
+$`\sum'_{e} a(p^e) p^{-e s}` vanishes, then $`L(a, s) \ne 0`. -/
 theorem LSeries_ne_zero_of_tsum_term_prime_pow_ne_zero (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
     (hs : LSeriesSummable a s) (hloc : ∀ p : Primes, ∑' e : ℕ, term a s (p ^ e) ≠ 0) :
@@ -314,9 +320,9 @@ theorem LSeries_ne_zero_of_tsum_term_prime_pow_ne_zero (h₁ : a 1 = 1)
   rw [LSeries, ← H.tprod_eq, funext hfactor]
   exact tprod_one_add_ne_zero_of_summable (fun p ↦ hfactor p ▸ hloc p) hg
 
-/-- **An Euler product with quadratic local factors does not vanish.** Under the hypotheses of
-`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`, `L(a, s) ≠ 0` wherever the L-series
-of `a` converges absolutely. -/
+/-- *An Euler product with quadratic local factors does not vanish.* Under the hypotheses of
+{name}`TauCeti.LSeries.LSeries_eulerProduct_hasProd_of_recurrence`, $`L(a, s) \ne 0` wherever the
+L-series of {lean}`a` converges absolutely. -/
 theorem LSeries_ne_zero_of_recurrence (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
     (hrec : ∀ p : ℕ, p.Prime → ∀ r : ℕ,

@@ -9,56 +9,64 @@ public import TauCeti.NumberTheory.LocalField.FiniteExtension.PadicNorm
 public import TauCeti.NumberTheory.Padics.Exp.Polynomial
 import TauCeti.NumberTheory.LocalField.UnitFiltration.RealAddValuation
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations of interpolated sums of products of deep-unit powers
 
-Let `K` be a finite extension of `ℚ_[p]` with absolute ramification index `e`, so that its
-normalized additive valuation satisfies `v_K(p) = e`. Let `αⱼ` (`j ∈ t`) be elements of `K` with
+Let $`K` be a finite extension of $`\mathbb{Q}_p` with absolute ramification index $`e`, so that its
+normalized additive valuation satisfies $`v_K(p) = e`. Let $`\alpha_j` ($`j \in t`) be elements of
+$`K` with
 
-```text
+```
 v_K(αⱼ - 1) > ρ + e / (p - 1)
 ```
 
-for a real radius parameter `ρ ≥ 0`, and for a finite set `Λ` of integer exponent vectors let
-`x_l = ∑ⱼ lⱼ log αⱼ`. This file bounds below the valuation of the divided derivatives
+for a real radius parameter $`\rho \ge 0`, and for a finite set $`\Lambda` of integer exponent
+vectors let $`x_l = \sum_j l_j \log \alpha_j`. This file bounds below the valuation of the divided
+derivatives
 
-```text
+```
 Φ⁽ᵏ⁾(z) / k! = ∑_l a_l (x_l ^ k / k!) ∏ⱼ αⱼ ^ (lⱼ z)
 ```
 
-at integers `z` of the auxiliary function `Φ(z) = ∑_l a_l ∏ⱼ αⱼ ^ (lⱼ z)` of the `p`-adic method of
-linear forms in logarithms, when `Φ` vanishes to order `T` on Yu's grid of the integers
-`0 ≤ b < N` not divisible by an auxiliary integer `q` prime to `p`, a grid of `S` points. If
-`v_K(a_l) ≥ μ` for every `l`, then
+at integers $`z` of the auxiliary function $`\Phi(z) = \sum_l a_l \prod_j \alpha_j^{l_j z}` of the
+$`p`-adic method of linear forms in logarithms, when $`\Phi` vanishes to order $`T` on Yu's grid of
+the integers $`0 \le b < N` not divisible by an auxiliary integer $`q` prime to $`p`, a grid of $`S`
+points. If $`v_K(a_l) \ge \mu` for every $`l`, then
 
-```text
+```
 v_K(Φ⁽ᵏ⁾(z) / k!) ≥ k ρ + μ + (T - k) ((q - 1) e v_p(⌊N / q⌋!) + S ρ).
 ```
 
-This is the normed interpolation bound `TauCeti.norm_sum_mul_prod_zpow_le_mul_norm_factorial_pow`
-read through the `p`-adic norm `‖x‖ = p ^ (-v_K(x) / e)` of `TauCeti.padicNormedField`, with the
-radius `c = p ^ (ρ / e)`; the ramification index enters through the valuation `e v_p(n)` of an
-integer `n` in `K`. The valuation is `(ValuativeRel.valuation K).normalizedRealAddVal`, which is `⊤`
-at `0`, so the bound also covers vanishing values. The logarithm is that of the given topology of
-`K`.
+This is the normed interpolation bound
+{name}`TauCeti.norm_sum_mul_prod_zpow_le_mul_norm_factorial_pow` read through the $`p`-adic norm
+$`\|x\| = p^{-v_K(x) / e}` of {name}`TauCeti.padicNormedField`, with the radius $`c = p^{\rho / e}`;
+the ramification index enters through the valuation $`e v_p(n)` of an integer $`n` in $`K`. The
+valuation is {name}`Valuation.normalizedRealAddVal` of {name}`ValuativeRel.valuation` on $`K`, which
+is {lean}`(⊤ : WithTop ℝ)` at $`0`, so the bound also covers vanishing values. The logarithm is that
+of the given topology of $`K`.
 
-The bound applies to arbitrary units of `𝒪[K]` after a residue-field power. If `v_K(αⱼ) = 0`
-for every `j`, then `βⱼ = αⱼ ^ M` with `M = (#𝓀[K] - 1) #𝓀[K] ^ m` satisfies
-`v_K(βⱼ - 1) ≥ m + 1`, so the bound holds for the `βⱼ` as soon as `ρ + e / (p - 1) < m + 1`.
-This is the form in which a unit far from `1` (a root of unity, or any unit when `p = 2`, where
-the exponential disc is open at radius `1 / 2`) enters the estimate. Writing `#𝓀[K] = p ^ f`
-with `f` the residue degree, the exponent `M` is `(p ^ f - 1) p ^ (f m)`.
+The bound applies to arbitrary units of $`\mathcal{O}[K]` after a residue-field power. If
+$`v_K(\alpha_j) = 0` for every $`j`, then $`\beta_j = \alpha_j^M` with
+$`M = (\#\mathcal{k}[K] - 1) \, \#\mathcal{k}[K]^m` satisfies $`v_K(\beta_j - 1) \ge m + 1`, so the
+bound holds for the $`\beta_j` as soon as $`\rho + e / (p - 1) < m + 1`. This is the form in which a
+unit far from $`1` (a root of unity, or any unit when $`p = 2`, where the exponential disc is open
+at radius $`1 / 2`) enters the estimate. Writing $`\#\mathcal{k}[K] = p^f` with $`f` the residue
+degree, the exponent $`M` is $`(p^f - 1) p^{f m}`.
 
 ## Main results
 
-* `TauCeti.le_normalizedRealAddVal_valuation_sum_mul_prod_zpow`: the valuation bound above.
-* `TauCeti.le_normalizedRealAddVal_valuation_sum_mul_prod_pow_zpow`: the same bound for the
-  residue-field powers `αⱼ ^ ((#𝓀[K] - 1) #𝓀[K] ^ m)` of units `αⱼ`.
+* {forward}`TauCeti.le_normalizedRealAddVal_valuation_sum_mul_prod_zpow`: the valuation bound above.
+* {forward}`TauCeti.le_normalizedRealAddVal_valuation_sum_mul_prod_pow_zpow`: the same bound for the
+  residue-field powers $`\alpha_j^{(\#\mathcal{k}[K] - 1) \, \#\mathcal{k}[K]^m}` of units
+  $`\alpha_j`.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
 -/
 
 public section
@@ -71,18 +79,20 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {p : ℕ} [Fact p.Prime] [FinitePadicExtension K p]
 
-/-- **Valuations of interpolated sums of products of deep-unit powers.** Let `K` be a finite
-extension of `ℚ_[p]` with absolute ramification index `e`, `ρ ≥ 0` a radius parameter and `αⱼ`
-(`j ∈ t`) elements with `v_K(αⱼ - 1) > ρ + e / (p - 1)`. For a finite set `Λ` of integer exponent
-vectors and coefficients with `v_K(a_l) ≥ μ`, put `x_l = ∑ⱼ lⱼ log αⱼ`, and let `q` be a positive
-integer prime to `p`. If `∑_l a_l x_l ^ τ ∏ⱼ αⱼ ^ (lⱼ b) = 0` for every `τ < T` and every integer
-`0 ≤ b < N` not divisible by `q`, a grid of `S` points, then for every `k` and every integer `z`
+/-- *Valuations of interpolated sums of products of deep-unit powers.* Let {lean}`K` be a finite
+extension of $`\mathbb{Q}_p` with absolute ramification index $`e`, $`\rho \ge 0` a radius parameter
+and $`\alpha_j` ($`j \in t`) elements with $`v_K(\alpha_j - 1) > \rho + e / (p - 1)`. For a finite
+set {lean}`Λ` of integer exponent vectors and coefficients with $`v_K(a_l) \ge \mu`, put
+$`x_l = \sum_j l_j \log \alpha_j`, and let {lean}`q` be a positive integer prime to {lean}`p`. If
+$`\sum_l a_l x_l^\tau \prod_j \alpha_j^{l_j b} = 0` for every $`\tau < T` and every integer
+$`0 \le b < N` not divisible by {lean}`q`, a grid of $`S` points, then for every {lean}`k` and every
+integer {lean}`z`
 
-```text
+```
 v_K(∑_l a_l (x_l ^ k / k!) ∏ⱼ αⱼ ^ (lⱼ z)) ≥ k ρ + μ + (T - k) ((q - 1) e v_p(⌊N / q⌋!) + S ρ).
 ```
 
-Here `T - k` and `q - 1` are natural-number subtractions, truncated at zero. -/
+Here $`T - k` and $`q - 1` are natural-number subtractions, truncated at zero. -/
 theorem le_normalizedRealAddVal_valuation_sum_mul_prod_zpow {κ : Type*} {t : Finset κ}
     {α : κ → K} {ρ : ℝ}
     (hρ : 0 ≤ ρ)
@@ -135,21 +145,23 @@ theorem le_normalizedRealAddVal_valuation_sum_mul_prod_zpow {κ : Type*} {t : Fi
   field_simp
   ring
 
-/-- **Valuations of interpolated sums of products of powers of units.** Let `K` be a finite
-extension of `ℚ_[p]` with absolute ramification index `e`, and let `αⱼ` (`j ∈ t`) be units of
-`𝒪[K]`, that is, `v_K(αⱼ) = 0`. For a radius parameter `ρ ≥ 0` and a depth `m` with
-`ρ + e / (p - 1) < m + 1`, put `M = (#𝓀[K] - 1) #𝓀[K] ^ m`, so that the powers `αⱼ ^ M` are deep
-units. For a finite set `Λ` of integer exponent vectors and coefficients with `v_K(a_l) ≥ μ`, put
-`x_l = ∑ⱼ lⱼ log (αⱼ ^ M)`, and let `q` be a positive integer prime to `p`. If
-`∑_l a_l x_l ^ τ ∏ⱼ (αⱼ ^ M) ^ (lⱼ b) = 0` for every `τ < T` and every integer `0 ≤ b < N` not
-divisible by `q`, a grid of `S` points, then for every `k` and every integer `z`
+/-- *Valuations of interpolated sums of products of powers of units.* Let {lean}`K` be a finite
+extension of $`\mathbb{Q}_p` with absolute ramification index $`e`, and let $`\alpha_j` ($`j \in t`)
+be units of $`\mathcal{O}[K]`, that is, $`v_K(\alpha_j) = 0`. For a radius parameter $`\rho \ge 0`
+and a depth {lean}`m` with $`\rho + e / (p - 1) < m + 1`, put
+$`M = (\#\mathcal{k}[K] - 1) \, \#\mathcal{k}[K]^m`, so that the powers $`\alpha_j^M` are deep
+units. For a finite set {lean}`Λ` of integer exponent vectors and coefficients with
+$`v_K(a_l) \ge \mu`, put $`x_l = \sum_j l_j \log(\alpha_j^M)`, and let {lean}`q` be a positive
+integer prime to {lean}`p`. If $`\sum_l a_l x_l^\tau \prod_j (\alpha_j^M)^{l_j b} = 0` for every
+$`\tau < T` and every integer $`0 \le b < N` not divisible by {lean}`q`, a grid of $`S` points, then
+for every {lean}`k` and every integer {lean}`z`
 
-```text
+```
 v_K(∑_l a_l (x_l ^ k / k!) ∏ⱼ (αⱼ ^ M) ^ (lⱼ z))
   ≥ k ρ + μ + (T - k) ((q - 1) e v_p(⌊N / q⌋!) + S ρ).
 ```
 
-Here `T - k` and `q - 1` are natural-number subtractions, truncated at zero. -/
+Here $`T - k` and $`q - 1` are natural-number subtractions, truncated at zero. -/
 theorem le_normalizedRealAddVal_valuation_sum_mul_prod_pow_zpow {κ : Type*} {t : Finset κ}
     {α : κ → K}
     (hα : ∀ j ∈ t, (valuation K).normalizedRealAddVal (α j) = 0) {ρ : ℝ} (hρ : 0 ≤ ρ) {m : ℕ}

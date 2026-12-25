@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.LocalField.FiniteExtension.GaloisInduction
 import TauCeti.NumberTheory.LocalField.Herbrand.PPrimary
 import TauCeti.NumberTheory.LocalField.Norm.PrimeDegree
 
+set_option doc.verso true
+
 /-!
 # The norm on the unit filtration, with the Herbrand shift
 
@@ -62,10 +64,10 @@ is transitive, `N_{L/K} = N_{F/K} ∘ N_{L/F}`, and so is the inverse Herbrand f
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3 (Lemmas 4 and 5) and §6
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3 (Lemmas 4 and 5) and §6
   (Proposition 8).
-* J.-P. Wintenberger, [*Le corps des normes de certaines extensions infinies de corps locaux;
-  applications*](https://www.numdam.org/item/ASENS_1983_4_16_1_59_0/),
+* J.-P. Wintenberger, [_Le corps des normes de certaines extensions infinies de corps locaux;
+  applications_](https://www.numdam.org/item/ASENS_1983_4_16_1_59_0/),
   Annales scientifiques de l’École Normale Supérieure 16 (1983), 59–89, Proposition 2.2.1 and
   §2.2.2, Lemmas 2.2.2.1 and 2.2.2.3.
 -/
@@ -86,15 +88,16 @@ variable {K : Type u} {L : Type v} [Field K] [ValuativeRel K] [TopologicalSpace 
   [IsGalois K L]
 
 variable (K L) in
-/-- The Herbrand-shifted inclusion `N_{L/K}(U(L, ψℕ_{L/K}(n) + 1)) ⊆ U(K, n + 1)`, as a
-proposition about the extension `L/K`; the induction on the degree runs through it. -/
+/-- The Herbrand-shifted inclusion
+$`N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n) + 1)) \subseteq U(K, n + 1)`, as a proposition about the
+extension $`L/K`; the induction on the degree runs through it. -/
 private def NormShift : Prop :=
   ∀ n : ℕ, (unitFiltration L (psiNat K L n + 1)).map (Algebra.normUnits K) ≤
     unitFiltration K (n + 1)
 
 /-- The Herbrand-shifted inclusion for a Galois extension of prime degree: the expansion
-`N(1 + x) = 1 + Tr(x) + Tr(y) + N(x)` with `y ∈ 𝓂[L] ^ (2m)`, each term of which is bounded
-separately. -/
+$`N(1 + x) = 1 + \operatorname{Tr}(x) + \operatorname{Tr}(y) + N(x)` with
+$`y \in \mathcal{m}[L]^{2m}`, each term of which is bounded separately. -/
 private theorem normShift_of_finrank_prime (hℓ : (finrank K L).Prime) : NormShift K L := by
   intro n
   refine Subgroup.map_le_iff_le_comap.2 fun y hy ↦ ?_
@@ -117,9 +120,9 @@ private theorem normShift_of_finrank_prime (hℓ : (finrank K L).Prime) : NormSh
     ring
   · rw [Algebra.coe_normUnits, Algebra.coe_normUnits, coe_norm_integerRing, huy]
 
-/-- The Herbrand-shifted inclusion passes up a tower `L/F/K` in which `F/K` is Galois: the norm is
-transitive, `N_{L/K} = N_{F/K} ∘ N_{L/F}`, and so is the integral inverse Herbrand function,
-`ψℕ_{L/K} = ψℕ_{L/F} ∘ ψℕ_{F/K}`. -/
+/-- The Herbrand-shifted inclusion passes up a tower $`L/F/K` in which $`F/K` is Galois: the norm is
+transitive, $`N_{L/K} = N_{F/K} \circ N_{L/F}`, and so is the integral inverse Herbrand function,
+$`\psi^{\mathbb{N}}_{L/K} = \psi^{\mathbb{N}}_{L/F} \circ \psi^{\mathbb{N}}_{F/K}`. -/
 private theorem NormShift.trans {F : Type*} [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [Algebra K F] [ValuativeExtension K F] [Module.Finite K F]
     [IsGalois K F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L] [IsGalois F L]
@@ -133,11 +136,11 @@ private theorem NormShift.trans {F : Type*} [Field F] [ValuativeRel F] [Topologi
     DFunLike.congr_fun (Algebra.normUnits_comp_normUnits K) y
   rwa [hnorm] at h
 
-/-- The induction step: if the Herbrand-shifted inclusion holds for `L` over every local field
-over which `L` has smaller degree than over `K`, it holds for `L/K`. A trivial Galois group makes
-`L/K` unramified, where `ψℕ_{L/K}` is the identity; otherwise the Galois group, being solvable, has
-a normal subgroup of prime index, and its fixed field `F` gives a tower `L/F/K` with `F/K` Galois
-of prime degree. -/
+/-- The induction step: if the Herbrand-shifted inclusion holds for {lean}`L` over every local field
+over which {lean}`L` has smaller degree than over {lean}`K`, it holds for $`L/K`. A trivial Galois
+group makes $`L/K` unramified, where $`\psi^{\mathbb{N}}_{L/K}` is the identity; otherwise the
+Galois group, being solvable, has a normal subgroup of prime index, and its fixed field $`F` gives a
+tower $`L/F/K` with $`F/K` Galois of prime degree. -/
 private theorem normShift_of_forall_finrank_lt
     (ih : ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
       [IsNonarchimedeanLocalField F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L]
@@ -160,8 +163,8 @@ private theorem normShift_of_forall_finrank_lt
     have := IsGalois.tower_top_of_isGalois K F L
     exact NormShift.trans (normShift_of_finrank_prime hp) (ih F hlt)
 
-/-- The Herbrand-shifted inclusion for every finite Galois extension `L/F` with `F` in the
-universe of `L` and `[L : F] ≤ d`, by induction on `d`. -/
+/-- The Herbrand-shifted inclusion for every finite Galois extension $`L/F` with {lean}`F` in the
+universe of {lean}`L` and $`[L : F] \le d`, by induction on {lean}`d`. -/
 private theorem normShift_of_finrank_le (d : ℕ) :
     ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
       [IsNonarchimedeanLocalField F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L]
@@ -171,17 +174,19 @@ private theorem normShift_of_finrank_le (d : ℕ) :
     (fun F _ _ _ _ _ _ _ _ ↦ normShift_of_forall_finrank_lt (K := F)) d
 
 variable (K L) in
-/-- **The norm on the unit filtration, with the Herbrand shift.** For a finite Galois extension
-`L/K` of nonarchimedean local fields, `N_{L/K}(U(L, ψℕ_{L/K}(n) + 1)) ⊆ U(K, n + 1)`. -/
+/-- *The norm on the unit filtration, with the Herbrand shift.* For a finite Galois extension $`L/K`
+of nonarchimedean local fields,
+$`N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n) + 1)) \subseteq U(K, n + 1)`. -/
 theorem map_normUnits_unitFiltration_psiNat_add_one_le (n : ℕ) :
     (unitFiltration L (psiNat K L n + 1)).map (Algebra.normUnits K) ≤
       unitFiltration K (n + 1) :=
   normShift_of_forall_finrank_lt (fun F _ _ _ _ _ _ _ _ _ ↦ normShift_of_finrank_le _ F le_rfl) n
 
 variable (K L) in
-/-- **The norm on the unit filtration, with the Herbrand shift.** For a finite Galois extension
-`L/K` of nonarchimedean local fields, `N_{L/K}(U(L, ψℕ_{L/K}(n))) ⊆ U(K, n)`. Without the shift
-the inclusion `N_{L/K}(U(L, n)) ⊆ U(K, n)` fails in general for ramified extensions. -/
+/-- *The norm on the unit filtration, with the Herbrand shift.* For a finite Galois extension $`L/K`
+of nonarchimedean local fields, $`N_{L/K}(U(L, \psi^{\mathbb{N}}_{L/K}(n))) \subseteq U(K, n)`.
+Without the shift the inclusion $`N_{L/K}(U(L, n)) \subseteq U(K, n)` fails in general for ramified
+extensions. -/
 theorem map_normUnits_unitFiltration_psiNat_le (n : ℕ) :
     (unitFiltration L (psiNat K L n)).map (Algebra.normUnits K) ≤ unitFiltration K n := by
   cases n with
@@ -192,12 +197,14 @@ theorem map_normUnits_unitFiltration_psiNat_le (n : ℕ) :
       (map_normUnits_unitFiltration_psiNat_add_one_le K L n)
 
 variable (K L) in
-/-- **The norm on the unit filtration, without the Herbrand shift.** For a finite Galois extension
-`L/K` of nonarchimedean local fields, `N_{L/K}(U(L, i)) ⊆ U(K, ⌊φ_{L/K}(i)⌋)` for every `i : ℕ`.
-This is the shifted inclusion at depth `⌊φ_{L/K}(i)⌋`, since `ψℕ_{L/K}(⌊φ_{L/K}(i)⌋) ≤ i`. The
-target depth cannot be raised to `i` in general: by `TauCeti.not_map_normUnits_unitFiltration_le`,
-`N_{L/K}(U(L,i)) ⊄ U(K,i)` for `i ≥ 2` when `L/K` is ramified of degree prime to the residue
-characteristic. -/
+/-- *The norm on the unit filtration, without the Herbrand shift.* For a finite Galois extension
+$`L/K` of nonarchimedean local fields,
+$`N_{L/K}(U(L, i)) \subseteq U(K, \lfloor\varphi_{L/K}(i)\rfloor)` for every $`i : \mathbb{N}`. This
+is the shifted inclusion at depth $`\lfloor\varphi_{L/K}(i)\rfloor`, since
+$`\psi^{\mathbb{N}}_{L/K}(\lfloor\varphi_{L/K}(i)\rfloor) \le i`. The target depth cannot be raised
+to {lean}`i` in general: by {name}`TauCeti.not_map_normUnits_unitFiltration_le`,
+$`N_{L/K}(U(L,i)) \not\subseteq U(K,i)` for $`i \ge 2` when $`L/K` is ramified of degree prime to
+the residue characteristic. -/
 theorem map_normUnits_unitFiltration_le_floor_herbrand (i : ℕ) :
     (unitFiltration L i).map (Algebra.normUnits K) ≤
       unitFiltration K ⌊(herbrand K L ⟨i, Nat.cast_mem_ramificationIndexDomain i⟩ : ℝ)⌋₊ :=
@@ -205,8 +212,8 @@ theorem map_normUnits_unitFiltration_le_floor_herbrand (i : ℕ) :
     ((psiNat_le_iff_le_floor_herbrand K L).2 le_rfl))).trans
     (map_normUnits_unitFiltration_psiNat_le K L _)
 
-/-- If `G_{v+1} = Gal(L/K)` in prime degree and `z ∈ 𝓂[L]^v`, then
-`N(1 + z) ≡ 1 + N(z)` modulo `𝓂[K]^(v+1)`. -/
+/-- If $`G_{v+1} = \operatorname{Gal}(L/K)` in prime degree and $`z \in \mathcal{m}[L]^v`, then
+$`N(1 + z) \equiv 1 + N(z)` modulo $`\mathcal{m}[K]^{v+1}`. -/
 theorem norm_one_add_sub_one_sub_norm_mem_maximalIdeal_pow_succ
     (hℓ : (finrank K L).Prime) {v : ℕ}
     (hG : lowerRamificationGroup K L (v + 1) = ⊤) {z : 𝒪[L]} (hz : z ∈ 𝓂[L] ^ v) :
@@ -221,8 +228,8 @@ theorem norm_one_add_sub_one_sub_norm_mem_maximalIdeal_pow_succ
     (trace_mem_maximalIdeal_pow_succ hℓ.two_le hG
       (Ideal.pow_le_pow_right (show v ≤ 2 * v by omega) hw))
 
-/-- In prime degree, the norm is additive modulo `𝓂[K] ^ r` whenever
-`e(L/K) * r ≤ d(L/K)`. -/
+/-- In prime degree, the norm is additive modulo $`\mathcal{m}[K]^r` whenever
+$`e(L/K) \cdot r \le d(L/K)`. -/
 theorem norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_mul_le_differentExponent
     (hℓ : (finrank K L).Prime) {r : ℕ}
     (hr : ramificationIndex K L * r ≤ differentExponent K L) (α β : 𝒪[L]) :
@@ -249,8 +256,9 @@ theorem norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_mul_le_differentExpon
   · simpa only [add_comm β α, sub_sub, add_comm (Algebra.norm 𝒪[K] β) (Algebra.norm 𝒪[K] α)]
       using hdvd hba
 
-/-- In a Galois extension of prime degree `ℓ`, if `G^u = Gal(L/K)`, the valuation of
-`N(α + β) - N(α) - N(β)` is at least `(ℓ - 1) * u / ℓ` for integral `α` and `β`. This is
+/-- In a Galois extension of prime degree $`\mathcal{l}`, if $`G^u = \operatorname{Gal}(L/K)`, the
+valuation of $`N(\alpha + \beta) - N(\alpha) - N(\beta)` is at least
+$`(\mathcal{l} - 1) \cdot u / \mathcal{l}` for integral {lean}`α` and {lean}`β`. This is
 Wintenberger (1983), Lemma 2.2.2.3, the base of the induction on the degree below. -/
 private theorem norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_finrank_prime
     (hℓ : (finrank K L).Prime)
@@ -277,20 +285,21 @@ private theorem norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_finrank_prime
     (by simpa only [he] using hround.trans hd) α β
 
 variable (K L) in
-/-- The additivity estimate for `L/K`, for every residue characteristic `p` of `K`, as a
-proposition about the extension `L/K`; the induction on the degree runs through it. -/
+/-- The additivity estimate for $`L/K`, for every residue characteristic $`p` of {lean}`K`, as a
+proposition about the extension $`L/K`; the induction on the degree runs through it. -/
 private def NormAddEstimate : Prop :=
   ∀ (p : ℕ) [CharP 𝓀[K] p] (u : RamificationIndexDomain), upperRamificationGroup K L u = ⊤ →
     ∀ α β : 𝒪[L], Algebra.norm 𝒪[K] (α + β) - Algebra.norm 𝒪[K] α - Algebra.norm 𝒪[K] β ∈
       𝓂[K] ^ ⌈((p : ℝ) - 1) * (u : ℝ) / p⌉₊
 
-/-- The induction step: if the additivity estimate holds for `L` over every local field over
-which `L` has smaller degree than over `K`, it holds for `L/K`. For `u ≤ 0` there is nothing to
-prove, and a trivial Galois group makes the norm the identity. Otherwise the Galois group is the
-`p`-group `G^u`, so a normal subgroup of prime index gives a tower `L/F/K` with `F/K` Galois of
-degree `p`. Both steps inherit `G^u = Gal`, and writing `N_{L/F}(α + β) = N(α) + N(β) + γ`, the
-estimates for `F/K` and for `L/F` bound the three terms of
-`N_{F/K}(N(α) + N(β) + γ) - N_{F/K}(N(α)) - N_{F/K}(N(β))`. -/
+/-- The induction step: if the additivity estimate holds for {lean}`L` over every local field over
+which {lean}`L` has smaller degree than over {lean}`K`, it holds for $`L/K`. For $`u \le 0` there is
+nothing to prove, and a trivial Galois group makes the norm the identity. Otherwise the Galois group
+is the {lean}`p`-group $`G^u`, so a normal subgroup of prime index gives a tower $`L/F/K` with
+$`F/K` Galois of degree {lean}`p`. Both steps inherit $`G^u = \operatorname{Gal}`, and writing
+$`N_{L/F}(\alpha + \beta) = N(\alpha) + N(\beta) + \gamma`, the estimates for $`F/K` and for $`L/F`
+bound the three terms of
+$`N_{F/K}(N(\alpha) + N(\beta) + \gamma) - N_{F/K}(N(\alpha)) - N_{F/K}(N(\beta))`. -/
 private theorem normAddEstimate_of_forall_finrank_lt
     (ih : ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
       [IsNonarchimedeanLocalField F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L]
@@ -346,8 +355,8 @@ private theorem normAddEstimate_of_forall_finrank_lt
     (hKF (Algebra.norm 𝒪[F] α) (Algebra.norm 𝒪[F] β))) hγ using 1
   ring
 
-/-- The additivity estimate for every finite Galois extension `L/F` with `F` in the universe of
-`L` and `[L : F] ≤ d`, by induction on `d`. -/
+/-- The additivity estimate for every finite Galois extension $`L/F` with {lean}`F` in the universe
+of {lean}`L` and $`[L : F] \le d`, by induction on {lean}`d`. -/
 private theorem normAddEstimate_of_finrank_le (d : ℕ) :
     ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
       [IsNonarchimedeanLocalField F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L]
@@ -356,12 +365,13 @@ private theorem normAddEstimate_of_finrank_le (d : ℕ) :
     (fun F _ _ _ _ _ _ _ _ ↦ NormAddEstimate F L)
     (fun F _ _ _ _ _ _ _ _ ↦ normAddEstimate_of_forall_finrank_lt (K := F)) d
 
-/-- **Wintenberger's additivity estimate for the norm.** Let `L/K` be a finite Galois extension of
-nonarchimedean local fields whose residue field has characteristic `p`. If the upper ramification
-group `G^u` is the whole Galois group, then the valuation of `N(α + β) - N(α) - N(β)` is at least
-`(p - 1) * u / p` for all integers `α` and `β` of `L`. For `u > 0` the hypothesis forces `L/K` to
-be totally ramified of `p`-power degree. This is Wintenberger (1983), Proposition 2.2.1 (i), in
-the Galois case. -/
+/-- *Wintenberger's additivity estimate for the norm.* Let $`L/K` be a finite Galois extension of
+nonarchimedean local fields whose residue field has characteristic {lean}`p`. If the upper
+ramification group $`G^u` is the whole Galois group, then the valuation of
+$`N(\alpha + \beta) - N(\alpha) - N(\beta)` is at least $`(p - 1) \cdot u / p` for all integers
+{lean}`α` and {lean}`β` of {lean}`L`. For $`u > 0` the hypothesis forces $`L/K` to be totally
+ramified of {lean}`p`-power degree. This is Wintenberger (1983), Proposition 2.2.1 (i), in the
+Galois case. -/
 theorem norm_add_sub_norm_sub_norm_mem_maximalIdeal_pow_of_upperRamificationGroup_eq_top
     (p : ℕ) [CharP 𝓀[K] p] {u : RamificationIndexDomain}
     (hu : upperRamificationGroup K L u = ⊤) (α β : 𝒪[L]) :

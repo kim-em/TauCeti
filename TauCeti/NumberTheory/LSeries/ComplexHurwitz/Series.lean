@@ -18,11 +18,12 @@ set_option doc.verso true
 
 For complex $`s` and $`c` the Hurwitz series is
 $`\zeta_H(s, c) = \sum_{n \ge 0} \exp (-s \log (n + c))`, with Mathlib's principal logarithm. On
-`1 < re s` it converges absolutely for every $`c`, and whenever $`n + c \ne 0` for all
-$`n : \mathbb{N}` its terms are the principal powers $`(n + c)^{-s}`. Mathlib's `hurwitzZeta` only
-takes a parameter on the circle $`\mathbb{R} / \mathbb{Z}`; on the right half-plane `0 < re c` the
-complex parameter is the one in which the Hurwitz function is continued jointly in $`(s, c)`, and
-the Gamma integral below is the starting point of that continuation.
+$`1 < \operatorname{re} s` it converges absolutely for every $`c`, and whenever $`n + c \ne 0` for
+all $`n : \mathbb{N}` its terms are the principal powers $`(n + c)^{-s}`. Mathlib's
+{name (full := HurwitzZeta.hurwitzZeta)}`hurwitzZeta` only takes a parameter on the circle
+$`\mathbb{R} / \mathbb{Z}`; on the right half-plane $`0 < \operatorname{re} c` the complex parameter
+is the one in which the Hurwitz function is continued jointly in $`(s, c)`, and the Gamma integral
+below is the starting point of that continuation.
 
 ## Main definitions
 
@@ -32,26 +33,28 @@ the Gamma integral below is the starting point of that continuation.
 ## Main results
 
 * {forward}`TauCeti.summable_norm_complexHurwitzSeries`,
-  {forward}`TauCeti.hasSum_complexHurwitzSeries`: absolute convergence on `1 < re s`, for every
-  $`c : \mathbb{C}`.
+  {forward}`TauCeti.hasSum_complexHurwitzSeries`: absolute convergence on
+  $`1 < \operatorname{re} s`, for every $`c : \mathbb{C}`.
 * {forward}`TauCeti.complexHurwitzSeries_eq_tsum_cpow`: the terms are principal powers
   $`(n + c)^{-s}` when $`c` is not a nonpositive integer;
-  {forward}`TauCeti.complexHurwitzSeries_eq_tsum_cpow_of_re_pos` specializes this to `0 < re c`.
+  {forward}`TauCeti.complexHurwitzSeries_eq_tsum_cpow_of_re_pos` specializes this to
+  $`0 < \operatorname{re} c`.
 * {forward}`TauCeti.complexHurwitzSeries_add_natCast`,
   {forward}`TauCeti.complexHurwitzSeries_add_one`: the shift
-  `ζ_H(s, c + 1) = ζ_H(s, c) - exp (-s log c)` and its iterates.
+  $`\zeta_H(s, c + 1) = \zeta_H(s, c) - \exp(-s \log c)` and its iterates.
 * {forward}`TauCeti.complexHurwitzSeries_ofReal`: for real $`0 < a \le 1` the series is Mathlib's
   $`\operatorname{hurwitzZeta}(a, s)`, read at the representative $`a` of its class in
   $`\mathbb{R} / \mathbb{Z}`.
 * {forward}`TauCeti.complexHurwitzSeries_one`, {forward}`TauCeti.complexHurwitzSeries_one_half`:
   $`\zeta_H(s, 1) = \zeta(s)` and $`\zeta_H(s, 1 / 2) = (2^s - 1) \zeta(s)`.
 * {forward}`TauCeti.complexHurwitzSeries_eq_integral`: the Gamma integral
-  `ζ_H(s, c) = Γ(s)⁻¹ ∫₀^∞ t ^ (s - 1) e^{-ct} / (1 - e^{-t}) dt` for `1 < re s` and `0 < re c`.
+  $`\zeta_H(s, c) = \Gamma(s)^{-1} \int_0^\infty t^{s - 1} e^{-ct} / (1 - e^{-t}) \, dt` for
+  $`1 < \operatorname{re} s` and $`0 < \operatorname{re} c`.
 
 ## References
 
 * A. Hurwitz, *Einige Eigenschaften der Dirichlet'schen Functionen
-  `F(s) = ∑ (D/n) ⋅ 1/n^s`, die bei der Bestimmung der Classenanzahlen binärer quadratischer
+  $`F(s) = \sum (D/n) \cdot 1/n^s`, die bei der Bestimmung der Classenanzahlen binärer quadratischer
   Formen auftreten*, Z. Math. Phys. *27* (1882), 86–101.
 * [NIST DLMF, §25.11](https://dlmf.nist.gov/25.11), equations (25.11.1), (25.11.3) and
   (25.11.25).
@@ -143,7 +146,8 @@ theorem complexHurwitzSeries_add_natCast (c : ℂ) {s : ℂ} (hs : 1 < s.re) (k 
   push_cast
   ring
 
-/-- The shift relation `ζ_H(s, c + 1) = ζ_H(s, c) - exp (-s log c)` of the Hurwitz series. -/
+/-- The shift relation $`\zeta_H(s, c + 1) = \zeta_H(s, c) - \exp(-s \log c)` of the Hurwitz series.
+-/
 theorem complexHurwitzSeries_add_one (c : ℂ) {s : ℂ} (hs : 1 < s.re) :
     complexHurwitzSeries s (c + 1) = complexHurwitzSeries s c - exp (-s * log c) := by
   simpa using complexHurwitzSeries_add_natCast c hs 1
@@ -185,7 +189,7 @@ theorem complexHurwitzSeries_one_half {s : ℂ} (hs : 1 < s.re) :
           field_simp
 
 /-- The Gamma integral of the Hurwitz series: for {lean}`1 < re s` and {lean}`0 < re c`,
-`ζ_H(s, c) = Γ(s)⁻¹ ∫₀^∞ t ^ (s - 1) e^{-ct} / (1 - e^{-t}) dt`. -/
+$`\zeta_H(s, c) = \Gamma(s)^{-1} \int_0^\infty t^{s - 1} e^{-ct} / (1 - e^{-t}) \, dt`. -/
 theorem complexHurwitzSeries_eq_integral {s c : ℂ} (hs : 1 < s.re) (hc : 0 < c.re) :
     complexHurwitzSeries s c = (Gamma s)⁻¹ *
       ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (s - 1) * (exp (-(c * t)) / (1 - exp (-t))) := by

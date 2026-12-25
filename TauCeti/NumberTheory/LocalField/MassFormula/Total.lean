@@ -8,14 +8,17 @@ module
 public import TauCeti.NumberTheory.LocalField.MassFormula.Countable
 public import TauCeti.NumberTheory.LocalField.MassFormula.RootCount
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total of the root-count integrals
 
-For a nonarchimedean local field `K`, the root counts over the totally ramified degree-`n`
-subextensions of a separable closure sum to `n` almost everywhere on the Eisenstein region.
+For a nonarchimedean local field $`K`, the root counts over the totally ramified degree-$`n`
+subextensions of a separable closure sum to $`n` almost everywhere on the Eisenstein region.
 Integrating this identity gives
-`∑' L, ∫⁻ a in eisensteinSet K n, L.rootCount a ∂μ = n * μ (eisensteinSet K n)`.
+$`\sum_L \int_{\operatorname{eisensteinSet}(K, n)} \operatorname{rootCount}_L(a) \, d\mu(a) = n \cdot \mu(\operatorname{eisensteinSet}(K, n))`.
 Countability of the family and almost-everywhere measurability of each root count justify
 interchanging the sum and integral, also in equal characteristic.
 
@@ -25,29 +28,30 @@ The total is finite, and its real-valued counterpart is a convergent sum of ordi
 No normalization of Haar measure is needed until the explicit volume formula is substituted.
 
 Dividing by the volume of the Eisenstein region, which is positive and finite, turns the identity
-into Serre's first mass formula `∑' L, q ^ (-c(L)) = n` as soon as each integral is known: the
-weighted count equals `n` exactly when the root-count integrals add up to
-`∑' L, q ^ (-c(L)) * μ (eisensteinSet K n)`. For Haar measure normalized on the integer box,
-`q ^ (-c(L))` times the volume `q ^ (-n) (1 - q⁻¹)` of the region is `q ^ (-(d(L) + 1)) (1 - q⁻¹)`,
-because `c(L) + n = d(L) + 1`. So Serre's local integral `q ^ (-(d(L) + 1)) (1 - q⁻¹)` for every
-`L` implies the mass formula.
+into Serre's first mass formula $`\sum_L q^{-c(L)} = n` as soon as each integral is known: the
+weighted count equals $`n` exactly when the root-count integrals add up to
+$`\sum_L q^{-c(L)} \cdot \mu(\operatorname{eisensteinSet}(K, n))`. For Haar measure normalized on
+the integer box, $`q^{-c(L)}` times the volume $`q^{-n} (1 - q^{-1})` of the region is
+$`q^{-(d(L) + 1)} (1 - q^{-1})`, because $`c(L) + n = d(L) + 1`. So Serre's local integral
+$`q^{-(d(L) + 1)} (1 - q^{-1})` for every $`L` implies the mass formula.
 
 ## Main results
 
-* `TauCeti.tsum_lintegral_rootCount_eq_of_subset`: for any subset of `eisensteinSet` on which
-  the root-count sum is almost everywhere `n`, the root-count integrals sum to `n * μ s`.
-* `TauCeti.tsum_lintegral_rootCount_eq`: the root-count integrals over `σ_K(n)` add up to
-  `n * μ (eisensteinSet K n)`.
-* `TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff_tsum_lintegral_rootCount_eq`:
+* {forward}`TauCeti.tsum_lintegral_rootCount_eq_of_subset`: for any subset of
+  {forward_lean (ns := TauCeti)}`eisensteinSet` on which the root-count sum is almost everywhere
+  $`n`, the root-count integrals sum to $`n \cdot \mu(s)`.
+* {forward}`TauCeti.tsum_lintegral_rootCount_eq`: the root-count integrals over $`\sigma_K(n)` add
+  up to $`n \cdot \mu(\operatorname{eisensteinSet}(K, n))`.
+* {forward}`TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff_tsum_lintegral_rootCount_eq`:
   the first mass formula is equivalent to the root-count integrals adding up to
-  `∑' L, q ^ (-c(L)) * μ (eisensteinSet K n)`.
-* `TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent_eq_of_lintegral_rootCount_eq`: the
-  first mass formula follows from Serre's value of each root-count integral.
+  $`\sum_L q^{-c(L)} \cdot \mu(\operatorname{eisensteinSet}(K, n))`.
+* {forward}`TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent_eq_of_lintegral_rootCount_eq`:
+  the first mass formula follows from Serre's value of each root-count integral.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3.
 -/
 
 public section
@@ -62,8 +66,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
 
 omit [BorelSpace (Fin n → K)] in
-/-- For any subset `s` of the Eisenstein region on which the root counts over `σ_K(n)` sum to
-`n` almost everywhere, the root-count integrals over `s` sum to `n * μ s`. -/
+/-- For any subset {lean}`s` of the Eisenstein region on which the root counts over $`\sigma_K(n)`
+sum to {lean}`n` almost everywhere, the root-count integrals over {lean}`s` sum to {lean}`n * μ s`.
+-/
 theorem tsum_lintegral_rootCount_eq_of_subset [OpensMeasurableSpace (Fin n → K)]
     (μ : Measure (Fin n → K)) {s : Set (Fin n → K)} (hs : s ⊆ eisensteinSet K n)
     (h : ∀ᵐ a ∂μ.restrict s,
@@ -80,8 +85,8 @@ theorem tsum_lintegral_rootCount_eq_of_subset [OpensMeasurableSpace (Fin n → K
     lintegral_congr_ae h]
   simp
 
-/-- The root-count integrals over all totally ramified degree-`n` subextensions add up to
-`n` times the volume of the Eisenstein region. This holds for any additive Haar measure,
+/-- The root-count integrals over all totally ramified degree-{lean}`n` subextensions add up to
+{lean}`n` times the volume of the Eisenstein region. This holds for any additive Haar measure,
 including in equal characteristic. -/
 theorem tsum_lintegral_rootCount_eq
     (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure] :
@@ -91,7 +96,7 @@ theorem tsum_lintegral_rootCount_eq
   tsum_lintegral_rootCount_eq_of_subset μ Set.Subset.rfl (ae_tsum_rootCount_eq μ)
 
 /-- For Haar measure normalized on the integer box, the sum of root-count integrals is
-`n * q⁻ⁿ * (1 - q⁻¹)`, where `q` is the residue cardinality. -/
+$`n \cdot q^{-n} \cdot (1 - q^{-1})`, where $`q` is the residue cardinality. -/
 theorem tsum_lintegral_rootCount_eq_of_normalized
     (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure]
     (hμ : μ (integerBox K (Fin n)) = 1) :
@@ -103,7 +108,7 @@ theorem tsum_lintegral_rootCount_eq_of_normalized
   · simp
   rw [tsum_lintegral_rootCount_eq μ, measure_eisensteinSet hn μ hμ]
 
-/-- The ordinary real root-count integrals form a convergent series whose sum is `n` times
+/-- The ordinary real root-count integrals form a convergent series whose sum is {lean}`n` times
 the real volume of the Eisenstein region, including when the family of extensions is infinite. -/
 theorem hasSum_integral_rootCount
     (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure] :
@@ -127,10 +132,11 @@ theorem hasSum_integral_rootCount
     tsum_lintegral_rootCount_eq μ, ENNReal.toReal_mul, ENNReal.toReal_natCast] at hs
   simpa only [← hreal] using hs
 
-/-- **Theorem 1 in integral form**: for any additive Haar measure `μ`, the weighted count
-`∑ q ^ (-c(L))` of the totally ramified degree-`n` subextensions equals `n` exactly when the
-root-count integrals add up to `∑ q ^ (-c(L)) * μ(E_n)`, where `E_n` is the Eisenstein region.
-The total of the integrals is `n * μ(E_n)`, and `μ(E_n)` is positive and finite. -/
+/-- *Theorem 1 in integral form*: for any additive Haar measure {lean}`μ`, the weighted count
+$`\sum q^{-c(L)}` of the totally ramified degree-{lean}`n` subextensions equals {lean}`n` exactly
+when the root-count integrals add up to $`\sum q^{-c(L)} \cdot \mu(E_n)`, where $`E_n` is the
+Eisenstein region. The total of the integrals is $`n \cdot \mu(E_n)`, and $`\mu(E_n)` is positive
+and finite. -/
 theorem tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff_tsum_lintegral_rootCount_eq
     (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure] :
     ∑' L : totallyRamifiedOfDegree K n, 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ L.val.wildExponent = n ↔
@@ -141,9 +147,9 @@ theorem tsum_one_div_natCard_residueField_pow_wildExponent_eq_iff_tsum_lintegral
   rw [tsum_lintegral_rootCount_eq μ, ENNReal.tsum_mul_right, eq_comm,
     ENNReal.mul_left_inj (measure_eisensteinSet_pos μ).ne' (measure_eisensteinSet_lt_top μ).ne]
 
-/-- For `L ∈ σ_K(n)` and Haar measure normalized on the integer box, `q ^ (-c(L))` times the
-volume `q ^ (-n) (1 - q⁻¹)` of the Eisenstein region is `q ^ (-(d(L) + 1)) (1 - q⁻¹)`, where
-`d(L)` is the discriminant exponent; this uses `c(L) + n = d(L) + 1`. -/
+/-- For $`L \in \sigma_K(n)` and Haar measure normalized on the integer box, $`q^{-c(L)}` times the
+volume $`q^{-n} (1 - q^{-1})` of the Eisenstein region is $`q^{-(d(L) + 1)} (1 - q^{-1})`, where
+$`d(L)` is the discriminant exponent; this uses $`c(L) + n = d(L) + 1`. -/
 theorem _root_.IntermediateField.one_div_pow_wildExponent_mul_measure_eisensteinSet
     {L : IntermediateField K (SeparableClosure K)} (hL : L ∈ totallyRamifiedOfDegree K n)
     (μ : Measure (Fin n → K)) [μ.IsAddLeftInvariant] (hμ : μ (integerBox K (Fin n)) = 1) :
@@ -159,9 +165,9 @@ theorem _root_.IntermediateField.one_div_pow_wildExponent_mul_measure_eisenstein
   simp only [one_div]
   rw [ENNReal.inv_pow, ENNReal.inv_pow, ENNReal.inv_pow, pow_add]
 
-/-- **Theorem 1 from the root-count integrals**: if, for Haar measure normalized on the integer
-box, the root count of each `L ∈ σ_K(n)` integrates over the Eisenstein region to Serre's value
-`q ^ (-(d(L) + 1)) (1 - q⁻¹)`, then `∑ q ^ (-c(L)) = n`. -/
+/-- *Theorem 1 from the root-count integrals*: if, for Haar measure normalized on the integer box,
+the root count of each $`L \in \sigma_K(n)` integrates over the Eisenstein region to Serre's value
+$`q^{-(d(L) + 1)} (1 - q^{-1})`, then $`\sum q^{-c(L)} = n`. -/
 theorem tsum_one_div_natCard_residueField_pow_wildExponent_eq_of_lintegral_rootCount_eq
     (μ : Measure (Fin n → K)) [μ.IsAddHaarMeasure]
     (hμ : μ (integerBox K (Fin n)) = 1)

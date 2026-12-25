@@ -10,61 +10,73 @@ public import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
 public import TauCeti.NumberTheory.LocalField.RamificationIndex
 import TauCeti.Algebra.Group.Pow
 import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The residue degree of an extension of local fields, and `e · f = [L : K]`
+# The residue degree of an extension of local fields, and $`e \cdot f = [L : K]`
 
-Let `L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
-sense of `ValuativeExtension K L`. This file defines the residue degree
+Let $`L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
+sense of {name}`ValuativeExtension` for $`K` and $`L`. This file defines the residue degree
 
-`TauCeti.inertiaDegree K L : ℕ`
+{forward}`TauCeti.inertiaDegree` $`K\ L \in \mathbb{N}`
 
-as the degree of `𝓀[L]` over `𝓀[K]`, the second of the two invariants attached to such an
-extension, and proves the fundamental identity `e · f = [L : K]` relating them to the degree.
+as the degree of $`\mathcal{k}[L]` over $`\mathcal{k}[K]`, the second of the two invariants attached
+to such an extension, and proves the fundamental identity $`e \cdot f = [L : K]` relating them to
+the degree.
 
-The identity is Mathlib's `Ideal.sum_ramification_inertia_eq_finrank` for `𝒪[L]` over `𝒪[K]`,
-read through three facts: `𝓂[L]` is the only prime of `𝒪[L]` above `𝓂[K]`, by
-`IsLocalRing.primesOver_eq`, so the sum has a single term; `𝒪[L]` is a finite free `𝒪[K]`-module
-of rank `[L : K]`, by `TauCeti.finrank_integerRing`; and the two intrinsic invariants of `L/K`
-are the ideal-theoretic invariants of `𝓂[L]` over `𝒪[K]`. Those comparisons,
-`ramificationIndex_eq_ramificationIdx` and `inertiaDegree_eq_inertiaDeg`, are stated separately:
-they are what lets Dedekind-level results about `𝒪[K] ⊆ 𝒪[L]` be used on the valuation-theoretic
-side, and conversely.
+The identity is Mathlib's {name}`Ideal.sum_ramification_inertia_eq_finrank` for $`\mathcal{O}[L]`
+over $`\mathcal{O}[K]`, read through three facts: $`\mathcal{m}[L]` is the only prime of
+$`\mathcal{O}[L]` above $`\mathcal{m}[K]`, by {name}`IsLocalRing.primesOver_eq`, so the sum has a
+single term; $`\mathcal{O}[L]` is a finite free $`\mathcal{O}[K]`-module of rank $`[L : K]`, by
+{name}`TauCeti.finrank_integerRing`; and the two intrinsic invariants of $`L/K` are the
+ideal-theoretic invariants of $`\mathcal{m}[L]` over $`\mathcal{O}[K]`. Those comparisons,
+{name (full := TauCeti.ramificationIndex_eq_ramificationIdx)}`ramificationIndex_eq_ramificationIdx`
+and {forward (full := TauCeti.inertiaDegree_eq_inertiaDeg)}`inertiaDegree_eq_inertiaDeg`, are stated
+separately: they are what lets Dedekind-level results about
+$`\mathcal{O}[K] \subseteq \mathcal{O}[L]` be used on the valuation-theoretic side, and conversely.
 
 ## Main definitions
 
-* `TauCeti.inertiaDegree`: the residue degree `f(L/K)` of an extension of nonarchimedean local
-  fields.
+* {forward}`TauCeti.inertiaDegree`: the residue degree $`f(L/K)` of an extension of nonarchimedean
+  local fields.
 
 ## Main results
 
-* `TauCeti.primesOver_maximalIdeal_eq_singleton`: `𝓂[L]` is the unique prime of `𝒪[L]`
-  above `𝓂[K]`.
-* `TauCeti.inertiaDegree_eq_of_algEquiv`, `TauCeti.ramificationIndex_eq_of_algEquiv`,
-  `TauCeti.wildRamificationExponent_eq_of_algEquiv`, and
-  `TauCeti.tameRamificationIndex_eq_of_algEquiv`: residue degree, ramification index, wild
-  ramification exponent, and tame index are invariant under `K`-algebra equivalence;
-  `TauCeti.inertiaDegree_eq_of_vle_iff` and `TauCeti.ramificationIndex_eq_of_vle_iff` extend this
-  invariance to ring equivalences over a valuation-preserving base isomorphism.
-* `TauCeti.inertiaDegree_eq_inertiaDeg`: the intrinsic residue degree agrees with
-  `Ideal.inertiaDeg` of `𝓂[L]` over `𝒪[K]`.
-* `TauCeti.ramificationIndex_mul_inertiaDegree`: the fundamental identity `e · f = [L : K]`.
-* `TauCeti.dvd_finrank_of_normalizedValuation_pow_eq`: if `α` has valuation `a / q` in lowest
-  terms for the valuation of `L` extending `v_K`, then `q ∣ [L : K]`.
-* `TauCeti.isTotallyRamified_iff_inertiaDegree_eq_one`: total ramification is equivalent to
-  residue degree one; `TauCeti.IsTotallyRamified.inertiaDegree_eq_one` is the forward direction.
-* `TauCeti.isTotallyRamified_iff_surjective_algebraMap_residueField`: total ramification is
+* {forward}`TauCeti.primesOver_maximalIdeal_eq_singleton`: $`\mathcal{m}[L]` is the unique prime of
+  $`\mathcal{O}[L]` above $`\mathcal{m}[K]`.
+* {forward}`TauCeti.inertiaDegree_eq_of_algEquiv`,
+  {forward}`TauCeti.ramificationIndex_eq_of_algEquiv`,
+  {forward}`TauCeti.wildRamificationExponent_eq_of_algEquiv`, and
+  {forward}`TauCeti.tameRamificationIndex_eq_of_algEquiv`: residue degree, ramification index, wild
+  ramification exponent, and tame index are invariant under $`K`-algebra equivalence;
+  {forward}`TauCeti.inertiaDegree_eq_of_vle_iff` and
+  {forward}`TauCeti.ramificationIndex_eq_of_vle_iff` extend this invariance to ring equivalences
+  over a valuation-preserving base isomorphism.
+* {forward}`TauCeti.inertiaDegree_eq_inertiaDeg`: the intrinsic residue degree agrees with
+  {name}`Ideal.inertiaDeg` of $`\mathcal{m}[L]` over $`\mathcal{O}[K]`.
+* {forward}`TauCeti.ramificationIndex_mul_inertiaDegree`: the fundamental identity
+  $`e \cdot f = [L : K]`.
+* {forward}`TauCeti.dvd_finrank_of_normalizedValuation_pow_eq`: if $`\alpha` has valuation $`a / q`
+  in lowest terms for the valuation of $`L` extending $`v_K`, then $`q \mid [L : K]`.
+* {forward}`TauCeti.isTotallyRamified_iff_inertiaDegree_eq_one`: total ramification is equivalent to
+  residue degree one; {forward}`TauCeti.IsTotallyRamified.inertiaDegree_eq_one` is the forward
+  direction.
+* {forward}`TauCeti.isTotallyRamified_iff_surjective_algebraMap_residueField`: total ramification is
   equivalent to surjectivity of the residue-field map.
-* `TauCeti.inertiaDegree_tower`: multiplicativity `f(M/K) = f(L/K) · f(M/L)` in a tower.
-* `TauCeti.natCard_residueField` and `TauCeti.natCard_residueField_eq_of_vle_iff`:
-  `#𝓀[L] = #𝓀[K] ^ f(L/K)`, and valuation-preserving ring equivalences preserve `#𝓀[F]`.
-* `TauCeti.pow_natCard_residueField_pow_eq_self`: a root of `X^{q^g} − X` is a root of
-  `X^{(q^f)^g} − X`, where `q = #𝓀[K]` and `f = f(L/K)`.
+* {forward}`TauCeti.inertiaDegree_tower`: multiplicativity $`f(M/K) = f(L/K) \cdot f(M/L)` in a
+  tower.
+* {forward}`TauCeti.natCard_residueField` and {forward}`TauCeti.natCard_residueField_eq_of_vle_iff`:
+  $`\#\mathcal{k}[L] = \#\mathcal{k}[K]^{f(L/K)}`, and valuation-preserving ring equivalences
+  preserve $`\#\mathcal{k}[F]`.
+* {forward}`TauCeti.pow_natCard_residueField_pow_eq_self`: a root of $`X^{q^g} - X` is a root of
+  $`X^{(q^f)^g} - X`, where $`q = \#\mathcal{k}[K]` and $`f = f(L/K)`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
 -/
 
 public section
@@ -79,21 +91,21 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
 variable (K L) in
-/-- The residue degree `f(L/K)` of an extension of nonarchimedean local fields with compatible
-valuations: the degree of the residue field of `L` over the residue field of `K`. -/
+/-- The residue degree $`f(L/K)` of an extension of nonarchimedean local fields with compatible
+valuations: the degree of the residue field of {lean}`L` over the residue field of {lean}`K`. -/
 def inertiaDegree : ℕ := Module.finrank 𝓀[K] 𝓀[L]
 
 variable (K L) in
-/-- The defining formula of `inertiaDegree`: the degree of the residue extension. -/
+/-- The defining formula of {name}`inertiaDegree`: the degree of the residue extension. -/
 theorem inertiaDegree_def : inertiaDegree K L = Module.finrank 𝓀[K] 𝓀[L] := (rfl)
 
 /-- The residue degree is positive. -/
 theorem inertiaDegree_pos : 0 < inertiaDegree K L := Module.finrank_pos
 
 variable (K L) in
-/-- **The characteristic property of the residue degree**: the residue field of `L` has
-`#𝓀[K] ^ f(L/K)` elements. The residue fields of nonarchimedean local fields are finite, so both
-cardinalities here are genuine. -/
+/-- *The characteristic property of the residue degree*: the residue field of {lean}`L` has
+$`\#\mathcal{k}[K]^{f(L/K)}` elements. The residue fields of nonarchimedean local fields are finite,
+so both cardinalities here are genuine. -/
 theorem natCard_residueField : Nat.card 𝓀[L] = Nat.card 𝓀[K] ^ inertiaDegree K L :=
   Module.natCard_eq_pow_finrank
 
@@ -108,9 +120,10 @@ theorem natCard_residueField_eq_of_vle_iff {F F' : Type*}
     rw [← map_one e, he]
   exact Nat.card_congr (ResidueField.mapEquiv (e.restrict 𝒪[F] 𝒪[F'] hmem)).toEquiv
 
-/-- **Transport of the residue degree along a valuation-preserving ring isomorphism.** Given ring
-equivalences `e : K ≃+* K'` and `eL : L ≃+* L'` commuting with `algebraMap` such that `e` preserves
-`≤ᵥ`, the extensions `L/K` and `L'/K'` have the same residue degree. -/
+/-- *Transport of the residue degree along a valuation-preserving ring isomorphism.* Given ring
+equivalences {lean}`e : K ≃+* K'` and {lean}`eL : L ≃+* L'` commuting with {name}`algebraMap` such
+that {lean}`e` preserves {lean}`(· ≤ᵥ · : K → K → Prop)`, the extensions $`L/K` and $`L'/K'` have
+the same residue degree. -/
 theorem inertiaDegree_eq_of_vle_iff {K' L' : Type*}
     [Field K'] [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K']
     [Field L'] [ValuativeRel L'] [TopologicalSpace L'] [IsNonarchimedeanLocalField L']
@@ -135,26 +148,28 @@ theorem inertiaDegree_eq_of_algEquiv (M : Type*) [Field M] [ValuativeRel M]
   inertiaDegree_eq_of_vle_iff (RingEquiv.refl K) (fun _ _ ↦ Iff.rfl) e.toRingEquiv
     (fun c ↦ by simp [e.commutes])
 
-/-- A root of `X^{q^g} − X` is a root of `X^{(q^f)^g} − X`, where `q` and `q^f` are the
-cardinalities of the residue fields of `K` and `L`. -/
+/-- A root of $`X^{q^g} - X` is a root of $`X^{(q^f)^g} - X`, where $`q` and $`q^f` are the
+cardinalities of the residue fields of {lean}`K` and {lean}`L`. -/
 theorem pow_natCard_residueField_pow_eq_self {R : Type*} [Monoid R] {z : R} {g : ℕ}
     (hz : z ^ Nat.card 𝓀[K] ^ g = z) : z ^ Nat.card 𝓀[L] ^ g = z := by
   rw [natCard_residueField K L, ← pow_mul, mul_comm, pow_mul]
   exact pow_pow_eq_self hz _
 
 variable (K L) in
-/-- **The residue degree is the ideal-theoretic inertia degree** of `𝓂[L]` over `𝒪[K]`. -/
+/-- *The residue degree is the ideal-theoretic inertia degree* of $`\mathcal{m}[L]` over
+$`\mathcal{O}[K]`. -/
 theorem inertiaDegree_eq_inertiaDeg :
     inertiaDegree K L = 𝓂[L].inertiaDeg 𝒪[K] :=
   (Ideal.inertiaDeg_eq_of_isMaximal 𝓂[K] 𝓂[L]).symm
 
 variable (K L) in
-/-- The maximal ideal of `𝒪[L]` is the unique prime above the maximal ideal of `𝒪[K]`. -/
+/-- The maximal ideal of $`\mathcal{O}[L]` is the unique prime above the maximal ideal of
+$`\mathcal{O}[K]`. -/
 theorem primesOver_maximalIdeal_eq_singleton : Ideal.primesOver 𝓂[K] 𝒪[L] = {𝓂[L]} :=
   IsLocalRing.primesOver_eq 𝒪[L] (IsDiscreteValuationRing.not_a_field 𝒪[K])
 
 variable (K L) in
-/-- **The fundamental identity** `e(L/K) · f(L/K) = [L : K]` for an extension of nonarchimedean
+/-- *The fundamental identity* $`e(L/K) \cdot f(L/K) = [L : K]` for an extension of nonarchimedean
 local fields with compatible valuations. -/
 theorem ramificationIndex_mul_inertiaDegree :
     ramificationIndex K L * inertiaDegree K L = Module.finrank K L := by
@@ -168,9 +183,11 @@ theorem ramificationIndex_mul_inertiaDegree :
   refine Fintype.sum_eq_single (⟨𝓂[L], hmem⟩ : ↥(Ideal.primesOver 𝓂[K] 𝒪[L])) fun q hq ↦ ?_
   exact absurd (Subtype.ext (by simpa [hs] using q.property)) hq
 
-/-- **Transport of the ramification index along a valuation-preserving ring isomorphism.** Given
-ring equivalences `e : K ≃+* K'` and `eL : L ≃+* L'` commuting with `algebraMap` such that `e`
-preserves `≤ᵥ`, the extensions `L/K` and `L'/K'` have the same ramification index. -/
+/-- *Transport of the ramification index along a valuation-preserving ring isomorphism.* Given ring
+equivalences {lean}`e : K ≃+* K'` and {lean}`eL : L ≃+* L'` commuting with {name}`algebraMap` such
+that {lean}`e` preserves {lean}`(· ≤ᵥ · : K → K → Prop)`, the extensions $`L/K` and $`L'/K'` have
+the same ramification index.
+-/
 theorem ramificationIndex_eq_of_vle_iff {K' L' : Type*}
     [Field K'] [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K']
     [Field L'] [ValuativeRel L'] [TopologicalSpace L'] [IsNonarchimedeanLocalField L']
@@ -208,9 +225,9 @@ theorem tameRamificationIndex_eq_of_algEquiv (M : Type*) [Field M] [ValuativeRel
     tameRamificationIndex K L = tameRamificationIndex K M := by
   simp only [tameRamificationIndex_eq_ordCompl, ramificationIndex_eq_of_algEquiv K L M e]
 
-/-- **Denominators of base-normalised valuations divide the degree.** If `α` has valuation
-`v_K(x) / q`, in lowest terms, for the valuation of `L` extending `v_K`, then `q ∣ [L : K]`: it
-divides `e(L/K)`, which divides `e(L/K) · f(L/K) = [L : K]`. -/
+/-- *Denominators of base-normalised valuations divide the degree.* If {lean}`α` has valuation
+$`v_K(x) / q`, in lowest terms, for the valuation of {lean}`L` extending $`v_K`, then
+$`q \mid [L : K]`: it divides $`e(L/K)`, which divides $`e(L/K) \cdot f(L/K) = [L : K]`. -/
 theorem dvd_finrank_of_normalizedValuation_pow_eq {α : Lˣ} {x : Kˣ} {q : ℕ}
     (hcop : (normalizedValuation K x).toAdd.natAbs.Coprime q)
     (h : normalizedValuation L α ^ q =
@@ -242,18 +259,18 @@ theorem IsTotallyRamified.inertiaDegree_eq_one (h : IsTotallyRamified K L) :
 
 variable (K L) in
 /-- A finite extension of nonarchimedean local fields is totally ramified if and only if every
-residue class of `L` comes from `K`. -/
+residue class of {lean}`L` comes from {lean}`K`. -/
 theorem isTotallyRamified_iff_surjective_algebraMap_residueField :
     IsTotallyRamified K L ↔ Function.Surjective (algebraMap 𝓀[K] 𝓀[L]) := by
   rw [isTotallyRamified_iff_inertiaDegree_eq_one, inertiaDegree_def,
     ← Subalgebra.bot_eq_top_iff_finrank_eq_one, Algebra.surjective_algebraMap_iff, eq_comm]
 
 variable (K L) in
-/-- **Multiplicativity of the residue degree in a tower** `M/L/K`: `f(M/K) = f(L/K) · f(M/L)`.
+/-- *Multiplicativity of the residue degree in a tower* $`M/L/K`: $`f(M/K) = f(L/K) \cdot f(M/L)`.
 
-The compatibility of `M` over `K` is a hypothesis rather than a consequence of the two steps
-because `f(M/K)` is the degree of the residue extension `𝓀[M] / 𝓀[K]`, which that compatibility
-is what produces. -/
+The compatibility of {lean}`M` over {lean}`K` is a hypothesis rather than a consequence of the two
+steps because $`f(M/K)` is the degree of the residue extension $`\mathcal{k}[M] / \mathcal{k}[K]`,
+which that compatibility is what produces. -/
 theorem inertiaDegree_tower (M : Type*) [Field M] [ValuativeRel M] [TopologicalSpace M]
     [IsNonarchimedeanLocalField M] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
     [ValuativeExtension L M] [ValuativeExtension K M] :

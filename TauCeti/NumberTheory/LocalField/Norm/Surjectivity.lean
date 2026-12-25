@@ -10,6 +10,9 @@ import TauCeti.NumberTheory.LocalField.FiniteExtension.GaloisInduction
 import TauCeti.NumberTheory.LocalField.Herbrand.Unramified
 import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
 import TauCeti.NumberTheory.LocalField.Norm.Unramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm surjectivity above a ramification break
@@ -18,28 +21,30 @@ Surjectivity of the successive graded norms implies surjectivity on an entire un
 step. The image of the source step is compact, hence closed, and successive approximation
 makes it dense in the target step. Thus no choice of an infinite product is needed.
 
-For a Galois extension of prime degree with upper break `t`, this proves
-`N(U(L, ψℕ(v))) = U(K,v)` whenever `t < v`. The depths are the canonical integral inverse
-Herbrand values, so the result includes wild extensions without removing the Herbrand shift.
+For a Galois extension of prime degree with upper break $`t`, this proves
+$`N(U(L, \psi_{\mathbb{N}}(v))) = U(K,v)` whenever $`t < v`. The depths are the canonical integral
+inverse Herbrand values, so the result includes wild extensions without removing the Herbrand shift.
 
 For an arbitrary finite Galois extension the same holds above every upper break: if the upper
-ramification group `G^v` is trivial at a natural number `v`, then `N(U(L, ψℕ(v))) = U(K,v)`. The
-Galois group is solvable, so `L/K` is a tower of Galois steps of prime degree. Along a tower
-`L/F/K` with `F/K` Galois, the quotient `Gal(F/K)^v` is the image of `G^v` and the subgroup
-`Gal(L/F)^{ψℕ_{F/K}(v)}` is its trace on `Gal(L/F)`, so both vanish; the norm and the integral
-inverse Herbrand function are transitive.
+ramification group $`G^v` is trivial at a natural number $`v`, then
+$`N(U(L, \psi_{\mathbb{N}}(v))) = U(K,v)`. The Galois group is solvable, so $`L/K` is a tower of
+Galois steps of prime degree. Along a tower $`L/F/K` with $`F/K` Galois, the quotient
+$`\operatorname{Gal}(F/K)^v` is the image of $`G^v` and the subgroup
+$`\operatorname{Gal}(L/F)^{\psi_{\mathbb{N},F/K}(v)}` is its trace on $`\operatorname{Gal}(L/F)`, so
+both vanish; the norm and the integral inverse Herbrand function are transitive.
 
 ## Main results
 
-* `TauCeti.map_normUnits_unitFiltration_after_break`: surjectivity above a prime-degree break.
-* `TauCeti.map_normUnits_unitFiltration_psiNat_eq_of_upperRamificationGroup_eq_bot`:
-  `N(U(L, ψℕ(v))) = U(K,v)` for every finite Galois extension with `G^v = 1`.
-* `TauCeti.unitFiltration_le_normGroup_of_upperRamificationGroup_eq_bot`: hence
-  `U(K,v) ⊆ N_{L/K}(Lˣ)` whenever `G^v = 1`.
+* {forward}`TauCeti.map_normUnits_unitFiltration_after_break`: surjectivity above a prime-degree
+  break.
+* {forward}`TauCeti.map_normUnits_unitFiltration_psiNat_eq_of_upperRamificationGroup_eq_bot`:
+  $`N(U(L, \psi_{\mathbb{N}}(v))) = U(K,v)` for every finite Galois extension with $`G^v = 1`.
+* {forward}`TauCeti.unitFiltration_le_normGroup_of_upperRamificationGroup_eq_bot`: hence
+  $`U(K,v) \subseteq N_{L/K}(L^x)` whenever $`G^v = 1`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3, Proposition 5 and its corollaries,
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3, Proposition 5 and its corollaries,
   and §6, Proposition 9.
 -/
 
@@ -57,8 +62,8 @@ variable {K : Type u} {L : Type v} [Field K] [ValuativeRel K] [TopologicalSpace 
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [Module.Finite K L] [IsGalois K L]
 
-/-- Surjectivity of every graded norm at and beyond `v` implies surjectivity of the norm
-from `U(L, ψℕ(v))` onto `U(K,v)`. -/
+/-- Surjectivity of every graded norm at and beyond {lean}`v` implies surjectivity of the norm
+from $`U(L, \psi_{\mathbb{N}}(v))` onto $`U(K,v)`. -/
 theorem map_normUnits_unitFiltration_eq_of_surjective_normGradedMap (v : ℕ)
     (h : ∀ n, v ≤ n → Function.Surjective (normGradedMap K L n)) :
     (unitFiltration L (psiNat K L v)).map (Algebra.normUnits K) = unitFiltration K v := by
@@ -72,9 +77,9 @@ theorem map_normUnits_unitFiltration_eq_of_surjective_normGradedMap (v : ℕ)
   exact le_antisymm (map_normUnits_unitFiltration_psiNat_le K L v)
     (unitFiltration_le_of_isClosed_of_le_sup hclosed hstep)
 
-/-- **The norm is surjective on every unit step above a prime-degree break.** For a Galois
-extension of prime degree with an upper break at a natural number `t`, the norm maps
-`U(L, ψℕ(v))` onto `U(K,v)` whenever `t < v`. -/
+/-- *The norm is surjective on every unit step above a prime-degree break.* For a Galois
+extension of prime degree with an upper break at a natural number {lean}`t`, the norm maps
+$`U(L, \psi_{\mathbb{N}}(v))` onto $`U(K,v)` whenever $`t < v`. -/
 theorem map_normUnits_unitFiltration_after_break (hℓ : (Module.finrank K L).Prime)
     {t v : ℕ} (hvt : t < v)
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
@@ -82,8 +87,9 @@ theorem map_normUnits_unitFiltration_after_break (hℓ : (Module.finrank K L).Pr
   map_normUnits_unitFiltration_eq_of_surjective_normGradedMap v fun _ hn ↦
     (normGradedMap_after_break hℓ (hvt.trans_le hn) ht).surjective
 
-/-- In a ramified Galois extension of prime degree, the last index `t` with `G_t ≠ 1` is a natural
-upper break, and it lies below every depth `v` with `G_{ψℕ(v)} = 1`. -/
+/-- In a ramified Galois extension of prime degree, the last index $`t` with $`G_t \ne 1` is a
+natural upper break, and it lies below every depth {lean}`v` with $`G_{\psi_{\mathbb{N}}(v)} = 1`.
+-/
 theorem exists_lt_upperJump_of_finrank_prime (hℓ : (finrank K L).Prime) {v : ℕ}
     (hv : lowerRamificationGroup K L (psiNat K L v) = ⊥)
     (h0 : lowerRamificationGroup K L 0 ≠ ⊥) :
@@ -136,8 +142,9 @@ private theorem map_normUnits_unitFiltration_psiNat_eq_of_lowerRamificationGroup
   rw [psiNat_of_isUnramified]
   exact map_normUnits_unitFiltration K L v
 
-/-- In prime degree, the norm is surjective at every depth `v` at which the lower ramification
-group `G_{ψℕ(v)}` is trivial: either `L/K` is unramified, or `v` lies above the break. -/
+/-- In prime degree, the norm is surjective at every depth {lean}`v` at which the lower ramification
+group $`G_{\psi_{\mathbb{N}}(v)}` is trivial: either $`L/K` is unramified, or {lean}`v` lies above
+the break. -/
 private theorem map_normUnits_unitFiltration_psiNat_eq_of_finrank_prime
     (hℓ : (finrank K L).Prime) {v : ℕ}
     (hv : lowerRamificationGroup K L (psiNat K L v) = ⊥) :
@@ -148,8 +155,8 @@ private theorem map_normUnits_unitFiltration_psiNat_eq_of_finrank_prime
   exact map_normUnits_unitFiltration_after_break hℓ htv ht
 
 variable (K L) in
-/-- Norm surjectivity at every natural depth `v` with `G^v = 1`, as a proposition about the
-extension `L/K`; the induction on the degree runs through it. -/
+/-- Norm surjectivity at every natural depth $`v` with $`G^v = 1`, as a proposition about the
+extension $`L/K`; the induction on the degree runs through it. -/
 private def NormSurj : Prop :=
   ∀ v : ℕ, upperRamificationGroup K L ⟨v, Nat.cast_mem_ramificationIndexDomain v⟩ = ⊥ →
     (unitFiltration L (psiNat K L v)).map (Algebra.normUnits K) = unitFiltration K v
@@ -158,9 +165,10 @@ private theorem normSurj_of_finrank_prime (hℓ : (finrank K L).Prime) : NormSur
   fun _ hv ↦ map_normUnits_unitFiltration_psiNat_eq_of_finrank_prime hℓ
     (by rwa [upperRamificationGroup_natCast] at hv)
 
-/-- Norm surjectivity passes up a tower `L/F/K` in which `F/K` is Galois: `Gal(F/K)^v` is the
-image of `G^v`, `Gal(L/F)^{ψℕ_{F/K}(v)}` is its trace on `Gal(L/F)`, and both the norm and the
-integral inverse Herbrand function are transitive. -/
+/-- Norm surjectivity passes up a tower $`L/F/K` in which $`F/K` is Galois:
+$`\operatorname{Gal}(F/K)^v` is the image of $`G^v`,
+$`\operatorname{Gal}(L/F)^{\psi_{\mathbb{N},F/K}(v)}` is its trace on $`\operatorname{Gal}(L/F)`,
+and both the norm and the integral inverse Herbrand function are transitive. -/
 private theorem NormSurj.trans {F : Type*} [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [Algebra K F] [ValuativeExtension K F] [Module.Finite K F]
     [IsGalois K F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L] [IsGalois F L]
@@ -179,10 +187,10 @@ private theorem NormSurj.trans {F : Type*} [Field F] [ValuativeRel F] [Topologic
   rw [congrFun (psiNat_tower K F L) v, Function.comp_apply, ← hKF v hF, ← hFL _ hL,
     Subgroup.map_map, Algebra.normUnits_comp_normUnits]
 
-/-- The induction step: if norm surjectivity holds for `L` over every local field over which `L`
-has smaller degree than over `K`, it holds for `L/K`. A trivial Galois group makes `L/K`
-unramified; otherwise a normal subgroup of prime index gives a tower `L/F/K` with `F/K` Galois of
-prime degree. -/
+/-- The induction step: if norm surjectivity holds for {lean}`L` over every local field over which
+{lean}`L` has smaller degree than over {lean}`K`, it holds for $`L/K`. A trivial Galois group makes
+$`L/K` unramified; otherwise a normal subgroup of prime index gives a tower $`L/F/K` with $`F/K`
+Galois of prime degree. -/
 private theorem normSurj_of_forall_finrank_lt
     (ih : ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
       [IsNonarchimedeanLocalField F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L]
@@ -200,8 +208,8 @@ private theorem normSurj_of_forall_finrank_lt
     have := IsGalois.tower_top_of_isGalois K F L
     exact NormSurj.trans (normSurj_of_finrank_prime hp) (ih F hlt)
 
-/-- Norm surjectivity for every finite Galois extension `L/F` with `F` in the universe of `L` and
-`[L : F] ≤ d`, by induction on `d`. -/
+/-- Norm surjectivity for every finite Galois extension $`L/F` with {lean}`F` in the universe of
+{lean}`L` and $`[L : F] \le d`, by induction on {lean}`d`. -/
 private theorem normSurj_of_finrank_le (d : ℕ) :
     ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F]
       [IsNonarchimedeanLocalField F] [Algebra F L] [ValuativeExtension F L] [Module.Finite F L]
@@ -210,17 +218,17 @@ private theorem normSurj_of_finrank_le (d : ℕ) :
     (fun F _ _ _ _ _ _ _ _ ↦ NormSurj F L)
     (fun F _ _ _ _ _ _ _ _ ↦ normSurj_of_forall_finrank_lt (K := F)) d
 
-/-- **The norm is surjective above every upper break.** For a finite Galois extension `L/K` of
-nonarchimedean local fields whose upper ramification group `G^v` is trivial at a natural number
-`v`, the norm maps `U(L, ψℕ_{L/K}(v))` onto `U(K,v)`. -/
+/-- *The norm is surjective above every upper break.* For a finite Galois extension $`L/K` of
+nonarchimedean local fields whose upper ramification group $`G^v` is trivial at a natural number
+{lean}`v`, the norm maps $`U(L, \psi_{\mathbb{N},L/K}(v))` onto $`U(K,v)`. -/
 theorem map_normUnits_unitFiltration_psiNat_eq_of_upperRamificationGroup_eq_bot {v : ℕ}
     (hv : upperRamificationGroup K L ⟨v, Nat.cast_mem_ramificationIndexDomain v⟩ = ⊥) :
     (unitFiltration L (psiNat K L v)).map (Algebra.normUnits K) = unitFiltration K v :=
   normSurj_of_forall_finrank_lt (fun F _ _ _ _ _ _ _ _ _ ↦ normSurj_of_finrank_le _ F le_rfl) v hv
 
-/-- **Units above every upper break are norms.** For a finite Galois extension `L/K` of
-nonarchimedean local fields whose upper ramification group `G^v` is trivial at a natural number
-`v`, every element of `U(K,v)` is a norm from `L`. -/
+/-- *Units above every upper break are norms.* For a finite Galois extension $`L/K` of
+nonarchimedean local fields whose upper ramification group $`G^v` is trivial at a natural number
+{lean}`v`, every element of $`U(K,v)` is a norm from {lean}`L`. -/
 theorem unitFiltration_le_normGroup_of_upperRamificationGroup_eq_bot {v : ℕ}
     (hv : upperRamificationGroup K L ⟨v, Nat.cast_mem_ramificationIndexDomain v⟩ = ⊥) :
     unitFiltration K v ≤ normGroup K L := by

@@ -13,38 +13,43 @@ import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
 import TauCeti.NumberTheory.LocalField.UnitFiltration.GaloisAction
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.RingTheory.Norm.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse--Arf for cyclic extensions of prime-power degree
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields whose Galois group `G` is
-cyclic of order a power of a prime `p`. The **Hasse--Arf theorem** for `L/K` says that every
-upper ramification break of `L/K` is an integer. This file proves it by induction on the degree,
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields whose Galois group $`G` is
+cyclic of order a power of a prime $`p`. The *Hasse--Arf theorem* for $`L/K` says that every
+upper ramification break of $`L/K` is an integer. This file proves it by induction on the degree,
 comparing norms with the unit filtration.
 
-Let `H` be the subgroup of order `p` of `G`, with fixed field `F`. The upper breaks of `L/K` are
-those of `F/K`, integral by induction, together with `φ_{F/K}(t)` for the break `t` of the
-prime-degree extension `L/F`. To see that `φ_{F/K}(t)` is an integer, suppose instead that
-`ψℕ_{F/K}(n) < t < ψℕ_{F/K}(n + 1)`. For `x ∈ U(F,t)`, the Herbrand-shifted inclusion puts
-`N_{F/K}(x)` in `U(K, n + 1)`, and `G^{n+1} = 1` makes `N_{F/K}` map `U(F, ψℕ_{F/K}(n + 1))`
-onto `U(K, n + 1)`. So `x = w z` with `z ∈ U(F, t + 1)` and `N_{F/K}(w) = 1`, and by Hilbert's
-Theorem 90 `w = g y / y` for a generator `g` of `Gal(F/K)`. Since `L/K` is Galois, `Gal(F/K)` acts
-on the cokernel `U(F,0) / N_{L/F}(U(L,0))`, which has order `p`; being a `p`-group, it acts
-trivially. A uniformizer of `F` is a norm from the totally ramified extension `L`, so `w` is a
-norm from `L`. Hence every element of `U(F,t)` is a norm modulo `U(F, t + 1)`,
-contradicting the fact that the graded norm of `L/F` at its break has cokernel of order `p`.
+Let $`H` be the subgroup of order $`p` of $`G`, with fixed field $`F`. The upper breaks of $`L/K`
+are those of $`F/K`, integral by induction, together with $`\varphi_{F/K}(t)` for the break $`t` of
+the prime-degree extension $`L/F`. To see that $`\varphi_{F/K}(t)` is an integer, suppose instead
+that $`\psi\mathbb{N}_{F/K}(n) < t < \psi\mathbb{N}_{F/K}(n + 1)`. For $`x \in U(F,t)`, the
+Herbrand-shifted inclusion puts $`N_{F/K}(x)` in $`U(K, n + 1)`, and $`G^{n+1} = 1` makes $`N_{F/K}`
+map $`U(F, \psi\mathbb{N}_{F/K}(n + 1))` onto $`U(K, n + 1)`. So $`x = w z` with
+$`z \in U(F, t + 1)` and $`N_{F/K}(w) = 1`, and by Hilbert's Theorem 90 $`w = g(y) / y` for a
+generator $`g` of $`\operatorname{Gal}(F/K)`. Since $`L/K` is Galois, $`\operatorname{Gal}(F/K)`
+acts on the cokernel $`U(F,0) / N_{L/F}(U(L,0))`, which has order $`p`; being a $`p`-group, it acts
+trivially. A uniformizer of $`F` is a norm from the totally ramified extension $`L`, so $`w` is a
+norm from $`L`. Hence every element of $`U(F,t)` is a norm modulo $`U(F, t + 1)`, contradicting the
+fact that the graded norm of $`L/F` at its break has cokernel of order $`p`.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.UpperJump.exists_psiNat_eq_of_isPGroup`: the induction step:
-  in a tower `L/F/K` with `Gal(F/K)` a cyclic `ℓ`-group, `[L : F] = ℓ` prime, and no lower
-  ramification of `F/K` beyond the break `t` of `L/F`, the break `t` is a value of `ψℕ_{F/K}`.
-* `TauCeti.LocalFieldsRamification.UpperJump.exists_eq_intCast_of_isPGroup`: Hasse--Arf for
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.exists_psiNat_eq_of_isPGroup`: the induction
+  step: in a tower $`L/F/K` with $`\operatorname{Gal}(F/K)` a cyclic $`\mathcal{l}`-group,
+  $`[L : F] = \mathcal{l}` prime, and no lower ramification of $`F/K` beyond the break $`t` of
+  $`L/F`, the break $`t` is a value of $`\psi\mathbb{N}_{F/K}`.
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.exists_eq_intCast_of_isPGroup`: Hasse--Arf for
   cyclic extensions of prime-power degree.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, and Chapter V, §§3, 6 and 7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, and Chapter V, §§3, 6 and 7.
 -/
 
 public section
@@ -65,7 +70,8 @@ variable {K F L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K F] [IsGalois K F] [Algebra F L]
   [Algebra K L] [ValuativeExtension K L] [Normal K L] [IsScalarTower K F L]
 
-/-- The norms of integer units of `L` form a subgroup of `Fˣ` stable under `Aut(F/K)`. -/
+/-- The norms of integer units of {lean}`L` form a subgroup of $`F^x` stable under
+$`\operatorname{Aut}(F/K)`. -/
 private theorem smul_mem_map_normUnits (τ : F ≃ₐ[K] F) {y : Fˣ}
     (hy : y ∈ (unitFiltration L 0).map (Algebra.normUnits F)) :
     τ • y ∈ (unitFiltration L 0).map (Algebra.normUnits F) := by
@@ -90,9 +96,10 @@ section NormalTower
 
 variable [Normal K L]
 
-/-- In prime degree `ℓ` with an upper break, an automorphism of `F/K` of `ℓ`-power order moves
-every unit of `𝒪[F]` by a norm of a unit of `𝒪[L]`: it acts on the quotient of `U(F,0)` by these
-norms, a group of order `ℓ`, and so acts trivially. -/
+/-- In prime degree $`\mathcal{l}` with an upper break, an automorphism of $`F/K` of
+$`\mathcal{l}`-power order moves every unit of $`\mathcal{O}[F]` by a norm of a unit of
+$`\mathcal{O}[L]`: it acts on the quotient of $`U(F,0)` by these norms, a group of order
+$`\mathcal{l}`, and so acts trivially. -/
 private theorem smul_div_mem_map_normUnits_of_mem_unitFiltration_zero
     (hℓ : (finrank F L).Prime) {t : ℕ}
     (ht : UpperJump F L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩)
@@ -123,10 +130,10 @@ private theorem smul_div_mem_map_normUnits_of_mem_unitFiltration_zero
   have hmem := Subgroup.mem_subgroupOf.1 (QuotientGroup.eq.1 hfix.symm)
   rwa [div_eq_inv_mul]
 
-/-- In prime degree `ℓ` with an upper break, an automorphism of `F/K` of `ℓ`-power order moves
-every element of `Fˣ` by a norm of a unit of `𝒪[L]`. On units this is the triviality of the
-action on the norm cokernel; a uniformizer of `F` is the norm of one of `L`, because `L/F` is
-totally ramified. -/
+/-- In prime degree $`\mathcal{l}` with an upper break, an automorphism of $`F/K` of
+$`\mathcal{l}`-power order moves every element of $`F^x` by a norm of a unit of $`\mathcal{O}[L]`.
+On units this is the triviality of the action on the norm cokernel; a uniformizer of {lean}`F` is
+the norm of one of {lean}`L`, because $`L/F` is totally ramified. -/
 private theorem smul_div_mem_map_normUnits
     (hℓ : (finrank F L).Prime) {t : ℕ}
     (ht : UpperJump F L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩)
@@ -158,11 +165,12 @@ private theorem smul_div_mem_map_normUnits
   exact mul_mem (smul_div_mem_map_normUnits_of_mem_unitFiltration_zero hℓ ht hσ hu)
     (zpow_mem hπN n)
 
-/-- **The induction step of Hasse--Arf.** Let `L/F/K` be a tower of extensions of nonarchimedean
-local fields with `F/K` and `L/F` Galois and `L/K` normal, in which `L/F` has prime degree `ℓ` with
-an upper break at the natural number `t`, and `Gal(F/K)` is a cyclic `ℓ`-group with trivial lower
-ramification group `Gal(F/K)_{t+1}`. Then `t = ψℕ_{F/K}(n)` for some natural number `n`;
-equivalently, the Herbrand function `φ_{F/K}` takes the break `t` to an integer. -/
+/-- *The induction step of Hasse--Arf.* Let $`L/F/K` be a tower of extensions of nonarchimedean
+local fields with $`F/K` and $`L/F` Galois and $`L/K` normal, in which $`L/F` has prime degree
+$`\mathcal{l}` with an upper break at the natural number {lean}`t`, and $`\operatorname{Gal}(F/K)`
+is a cyclic $`\mathcal{l}`-group with trivial lower ramification group
+$`\operatorname{Gal}(F/K)_{t+1}`. Then $`t = \psi\mathbb{N}_{F/K}(n)` for some natural number $`n`;
+equivalently, the Herbrand function $`\varphi_{F/K}` takes the break {lean}`t` to an integer. -/
 theorem UpperJump.exists_psiNat_eq_of_isPGroup [IsCyclic (F ≃ₐ[K] F)]
     {t : ℕ} (ht : UpperJump F L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩)
     (hℓ : (finrank F L).Prime) (hp : IsPGroup (finrank F L) (F ≃ₐ[K] F))
@@ -218,10 +226,11 @@ theorem UpperJump.exists_psiNat_eq_of_isPGroup [IsCyclic (F ≃ₐ[K] F)]
 
 end NormalTower
 
-/-- In a tower `L/F/K` with `Gal(L/K)` a cyclic `p`-group and `L/F` of prime degree with upper
-break `t`, the lower ramification group `Gal(F/K)_{t+1}` is trivial. It is the image of
-`G^w` for `w = φ_{F/K}(t + 1)`, whose trace `Gal(L/F)^{t+1}` on `Gal(L/F)` is trivial; the subgroups
-of a cyclic `p`-group form a chain, so `G^w` itself is trivial. -/
+/-- In a tower $`L/F/K` with $`\operatorname{Gal}(L/K)` a cyclic {lean}`p`-group and $`L/F` of prime
+degree with upper break {lean}`t`, the lower ramification group $`\operatorname{Gal}(F/K)_{t+1}` is
+trivial. It is the image of $`G^w` for $`w = \varphi_{F/K}(t + 1)`, whose trace
+$`\operatorname{Gal}(L/F)^{t+1}` on $`\operatorname{Gal}(L/F)` is trivial; the subgroups of a cyclic
+{lean}`p`-group form a chain, so $`G^w` itself is trivial. -/
 private theorem lowerRamificationGroup_add_one_eq_bot_of_isPGroup [ValuativeExtension K L]
     [Module.Finite K L] [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] {p : ℕ}
     [Fact p.Prime] (hp : IsPGroup p (L ≃ₐ[K] L)) (hℓ : (finrank F L).Prime) {t : ℕ}
@@ -260,18 +269,18 @@ variable {K : Type u} {L : Type v} [Field K] [ValuativeRel K] [TopologicalSpace 
   [IsGalois K L]
 
 variable (K) in
-/-- Hasse--Arf for the cyclic `p`-extensions of `K` of degree less than `[L : K]` in the universe of
-`L`, as a hypothesis for the induction on the degree. -/
+/-- Hasse--Arf for the cyclic {lean}`p`-extensions of {lean}`K` of degree less than $`[L : K]` in
+the universe of $`L`, as a hypothesis for the induction on the degree. -/
 private def HasseArfBelow (p : ℕ) (d : ℕ) : Prop :=
   ∀ (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
     [Algebra K F] [ValuativeExtension K F] [Module.Finite K F] [IsGalois K F]
     [IsCyclic (F ≃ₐ[K] F)], IsPGroup p (F ≃ₐ[K] F) → finrank K F < d →
     ∀ u : RamificationIndexDomain, UpperJump K F u → ∃ z : ℤ, (u : ℝ) = z
 
-/-- The induction step for Hasse--Arf in a cyclic `p`-extension `L/K`: the fixed field `F` of the
-subgroup of order `p` has integral upper breaks by induction, and the remaining break is
-`φ_{F/K}(t)` for the break `t` of `L/F`, integral by
-`UpperJump.exists_psiNat_eq_of_isPGroup`. -/
+/-- The induction step for Hasse--Arf in a cyclic {lean}`p`-extension $`L/K`: the fixed field $`F`
+of the subgroup of order {lean}`p` has integral upper breaks by induction, and the remaining break
+is $`\varphi_{F/K}(t)` for the break $`t` of $`L/F`, integral by
+{name}`UpperJump.exists_psiNat_eq_of_isPGroup`. -/
 private theorem UpperJump.exists_eq_intCast_of_hasseArfBelow [IsCyclic (L ≃ₐ[K] L)] {p : ℕ}
     [hp' : Fact p.Prime] (hp : IsPGroup p (L ≃ₐ[K] L)) (ih : HasseArfBelow.{u, v} K p (finrank K L))
     {u : RamificationIndexDomain} (hu : UpperJump K L u) : ∃ z : ℤ, (u : ℝ) = z := by
@@ -326,9 +335,9 @@ private theorem hasseArfBelow (p : ℕ) [Fact p.Prime] (d : ℕ) : HasseArfBelow
     exact hu.exists_eq_intCast_of_hasseArfBelow hp fun F' _ _ _ _ _ _ _ _ _ hp' h' ↦
       ih F' hp' (by omega)
 
-/-- **Hasse--Arf for cyclic extensions of prime-power degree.** If the Galois group of a finite
-Galois extension `L/K` of nonarchimedean local fields is cyclic of `p`-power order, every upper
-ramification break of `L/K` is an integer. -/
+/-- *Hasse--Arf for cyclic extensions of prime-power degree.* If the Galois group of a finite Galois
+extension $`L/K` of nonarchimedean local fields is cyclic of {lean}`p`-power order, every upper
+ramification break of $`L/K` is an integer. -/
 theorem UpperJump.exists_eq_intCast_of_isPGroup [IsCyclic (L ≃ₐ[K] L)] {p : ℕ} [Fact p.Prime]
     (hp : IsPGroup p (L ≃ₐ[K] L)) {u : RamificationIndexDomain} (hu : UpperJump K L u) :
     ∃ z : ℤ, (u : ℝ) = z :=

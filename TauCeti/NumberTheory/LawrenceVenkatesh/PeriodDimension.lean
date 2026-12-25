@@ -8,16 +8,18 @@ module
 public import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Comparing the centralizer and period-image dimensions
 
-For half-rank `d` and residue degree `m`, compare the upper bound `4d²`
+For half-rank $`d` and residue degree $`m`, compare the upper bound $`4d^2`
 on the dimension of the Frobenius centralizer with the lower bound
-`md(d+1)/2` on the dimension of the projected period-image closure.
+$`\operatorname{md}(d+1)/2` on the dimension of the projected period-image closure.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §6, proof of Lemma 6.2.
 -/
 
@@ -25,8 +27,8 @@ public section
 
 namespace TauCeti.LawrenceVenkatesh
 
-/-- For positive `d`, the dimension bound `4d²` is strictly below
-`md(d+1)/2` exactly when `8d < m(d+1)`. -/
+/-- For positive {lean}`d`, the dimension bound $`4d^2` is strictly below
+$`\operatorname{md}(d+1)/2` exactly when $`8d < m(d+1)`. -/
 theorem four_mul_sq_lt_mul_mul_succ_div_two_iff {d : ℕ} (hd : 0 < d) (m : ℕ) :
     4 * d ^ 2 < m * d * (d + 1) / 2 ↔ 8 * d < m * (d + 1) := by
   have he : 2 ∣ m * d * (d + 1) := by

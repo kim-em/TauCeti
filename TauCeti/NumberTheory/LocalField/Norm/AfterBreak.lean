@@ -9,20 +9,22 @@ public import TauCeti.NumberTheory.LocalField.Norm.Graded
 import TauCeti.NumberTheory.LocalField.Norm.PrimeDegree
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 
+set_option doc.verso true
+
 /-!
 # The graded norm above a prime-degree ramification break
 
-For a Galois extension `L/K` of prime degree `ℓ` with break `t`, the graded norm at every
-unit depth `v > t` is bijective. Unlike the calculation below the break, the surviving term
-in `N(1 + x)` is the trace, not `N(x)`. The trace maps `𝓂[L] ^ ψℕ(v)` onto `𝓂[K] ^ v`,
-while the remaining terms lie in `𝓂[K] ^ (v + 1)`.
+For a Galois extension $`L/K` of prime degree $`\mathcal{l}` with break $`t`, the graded norm at
+every unit depth $`v > t` is bijective. Unlike the calculation below the break, the surviving term
+in $`N(1 + x)` is the trace, not $`N(x)`. The trace maps $`\mathcal{m}[L]^{\psi}\mathbb{N}(v)` onto
+$`\mathcal{m}[K]^v`, while the remaining terms lie in $`\mathcal{m}[K]^{v + 1}`.
 
 This supplies the successive approximation step for norm surjectivity above the break.
 It is a statement about successive quotients, not yet about surjectivity on entire unit groups.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3, Proposition 5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3, Proposition 5.
 -/
 
 public section
@@ -74,8 +76,10 @@ private theorem trace_depth_after_break {t v : ℕ} (hvt : t < v)
   · rw [he]
     nlinarith
 
-/-- **Above a prime-degree break the norm is the trace to first order.** For `x` at depth
-`ψℕ(v)` with `v > t`, the nonlinear terms in `N(1 + x)` vanish modulo `𝓂[K] ^ (v + 1)`. -/
+/-- *Above a prime-degree break the norm is the trace to first order.* For {lean}`x` at depth
+$`\psi_{\mathbb{N}}(v)` with $`v > t`, the nonlinear terms in $`N(1 + x)` vanish modulo
+$`\mathcal{m}[K]^{v + 1}`.
+-/
 theorem norm_one_add_sub_one_sub_trace_mem_after_break (hℓ : (finrank K L).Prime)
     {t v : ℕ} (hvt : t < v)
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩)
@@ -101,9 +105,9 @@ theorem norm_one_add_sub_one_sub_trace_mem_after_break (hℓ : (finrank K L).Pri
   rw [heq]
   exact add_mem htrace hnorm
 
-/-- The graded norm is surjective above the break, given the trace depth computation:
-a unit congruent to `1` modulo `𝓂[K] ^ v` is lifted through the trace to depth `ψℕ(v)` and the
-norm error lies in the next ideal power. -/
+/-- The graded norm is surjective above the break, given the trace depth computation: a unit
+congruent to $`1` modulo $`\mathcal{m}[K]^v` is lifted through the trace to depth
+$`\psi_{\mathbb{N}}(v)` and the norm error lies in the next ideal power. -/
 private theorem normGradedMap_surjective_after_break (hℓ : (finrank K L).Prime) {t v : ℕ}
     (hvt : t < v) (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩)
     (hdiv : (psiNat K L v + differentExponent K L) / ramificationIndex K L = v)
@@ -147,9 +151,9 @@ private theorem normGradedMap_surjective_after_break (hℓ : (finrank K L).Prime
       map_units_inv (Subring.subtype 𝒪[K]) b
     simp [hNb, ← hau, mul_comm, hbInv]
 
-/-- **The graded norm is bijective above the break.** In a Galois extension of prime degree
-with an upper break at a natural number `t`, every graded norm at unit depth `v > t` is
-bijective. The source depth is the canonical integral inverse Herbrand value `ψℕ(v)`. -/
+/-- *The graded norm is bijective above the break.* In a Galois extension of prime degree with an
+upper break at a natural number {lean}`t`, every graded norm at unit depth $`v > t` is bijective.
+The source depth is the canonical integral inverse Herbrand value $`\psi_{\mathbb{N}}(v)`. -/
 theorem normGradedMap_after_break (hℓ : (finrank K L).Prime) {t v : ℕ} (hvt : t < v)
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
     Function.Bijective (normGradedMap K L v) := by

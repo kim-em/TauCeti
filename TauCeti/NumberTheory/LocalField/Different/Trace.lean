@@ -7,37 +7,46 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Different.Basic
 import TauCeti.RingTheory.DedekindDomain.Different.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of the powers of the maximal ideal of a local field extension
 
-Let `L/K` be a finite separable extension of nonarchimedean local fields, with ramification index
-`e = e(L/K)` and different exponent `d = d(L/K)`. This file computes the image of the powers of
-the maximal ideal of `𝒪[L]` under the integral trace `Tr = Algebra.intTrace 𝒪[K] 𝒪[L]`:
+Let $`L/K` be a finite separable extension of nonarchimedean local fields, with ramification index
+$`e = e(L/K)` and different exponent $`d = d(L/K)`. This file computes the image of the powers of
+the maximal ideal of $`\mathcal{O}[L]` under the integral trace $`\operatorname{Tr}` =
+{name}`Algebra.intTrace` applied to $`\mathcal{O}[K]` and $`\mathcal{O}[L]`:
 
-`Tr(𝓂[L] ^ m) = 𝓂[K] ^ ((m + d) / e)`,
+$`\operatorname{Tr}(\mathcal{m}[L]^m) = \mathcal{m}[K]^{(m + d) / e}`,
 
 with the division of natural numbers. It is the specialization of
-`TauCeti.map_intTrace_pow_eq_maximalIdeal_pow` to the discrete valuation rings `𝒪[K]` and
-`𝒪[L]`, where `𝓂[K] · 𝒪[L] = 𝓂[L] ^ e`. At `m = 0` it says that the trace maps `𝒪[L]` onto
-`𝒪[K]` exactly when `d < e`, that is, exactly when `L/K` is tamely ramified.
+{name}`TauCeti.map_intTrace_pow_eq_maximalIdeal_pow` to the discrete valuation rings
+$`\mathcal{O}[K]` and $`\mathcal{O}[L]`, where
+$`\mathcal{m}[K] \cdot \mathcal{O}[L] = \mathcal{m}[L]^e`. At $`m = 0` it says that the trace maps
+$`\mathcal{O}[L]` onto $`\mathcal{O}[K]` exactly when $`d < e`, that is, exactly when $`L/K` is
+tamely ramified.
 
 The formula is the input to the computation of the norm on the unit filtration: the expansion
-`N(1 + x) = 1 + Tr(x) + ⋯ + N(x)` for `x ∈ 𝓂[L] ^ m` has trace terms whose valuations it bounds
-(Serre, *Local Fields*, Chapter V, §3).
+$`N(1 + x) = 1 + \operatorname{Tr}(x) + \cdots + N(x)` for $`x \in \mathcal{m}[L]^m` has trace terms
+whose valuations it bounds (Serre, _Local Fields_, Chapter V, §3).
 
 ## Main results
 
-* `TauCeti.map_intTrace_maximalIdeal_pow`: `Tr(𝓂[L] ^ m) = 𝓂[K] ^ ((m + d(L/K)) / e(L/K))`.
-* `TauCeti.intTrace_mem_maximalIdeal_pow_of_mem`: the element form, `Tr(x) ∈ 𝓂[K] ^ r` for
-  `x ∈ 𝓂[L] ^ m` whenever `e(L/K) r ≤ m + d(L/K)`.
-* `TauCeti.range_intTrace`: `Tr(𝒪[L]) = 𝓂[K] ^ (d(L/K) / e(L/K))`.
-* `TauCeti.intTrace_surjective_iff_isTamelyRamified`: the trace maps `𝒪[L]` onto `𝒪[K]` exactly
-  when `L/K` is tamely ramified.
+* {forward}`TauCeti.map_intTrace_maximalIdeal_pow`:
+  $`\operatorname{Tr}(\mathcal{m}[L]^m) = \mathcal{m}[K]^{(m + d(L/K)) / e(L/K)}`.
+* {forward}`TauCeti.intTrace_mem_maximalIdeal_pow_of_mem`: the element form,
+  $`\operatorname{Tr}(x) \in \mathcal{m}[K]^r` for $`x \in \mathcal{m}[L]^m` whenever
+  $`e(L/K) r \le m + d(L/K)`.
+* {forward}`TauCeti.range_intTrace`:
+  $`\operatorname{Tr}(\mathcal{O}[L]) = \mathcal{m}[K]^{d(L/K) / e(L/K)}`.
+* {forward}`TauCeti.intTrace_surjective_iff_isTamelyRamified`: the trace maps $`\mathcal{O}[L]` onto
+  $`\mathcal{O}[K]` exactly when $`L/K` is tamely ramified.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III (the different) and Chapter V, §3.
+* J.-P. Serre, _Local Fields_, Chapter III (the different) and Chapter V, §3.
 -/
 
 public section
@@ -50,8 +59,8 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Algebra.IsSeparable K L]
 
-/-- **The trace of a power of the maximal ideal**: the integral trace carries `𝓂[L] ^ m` onto
-`𝓂[K] ^ ((m + d(L/K)) / e(L/K))`, with the division of natural numbers. -/
+/-- *The trace of a power of the maximal ideal*: the integral trace carries $`\mathcal{m}[L]^m` onto
+$`\mathcal{m}[K]^{(m + d(L/K)) / e(L/K)}`, with the division of natural numbers. -/
 @[simp]
 theorem map_intTrace_maximalIdeal_pow (m : ℕ) :
     ((𝓂[L] ^ m).restrictScalars 𝒪[K]).map (Algebra.intTrace 𝒪[K] 𝒪[L]) =
@@ -62,8 +71,8 @@ theorem map_intTrace_maximalIdeal_pow (m : ℕ) :
 
 variable {K L}
 
-/-- The integral trace of an element of `𝓂[L] ^ m` lies in `𝓂[K] ^ r` as soon as
-`e(L/K) r ≤ m + d(L/K)`. -/
+/-- The integral trace of an element of $`\mathcal{m}[L]^m` lies in $`\mathcal{m}[K]^r` as soon as
+$`e(L/K) r \le m + d(L/K)`. -/
 theorem intTrace_mem_maximalIdeal_pow_of_mem {m r : ℕ} {x : 𝒪[L]} (hx : x ∈ 𝓂[L] ^ m)
     (h : ramificationIndex K L * r ≤ m + differentExponent K L) :
     Algebra.intTrace 𝒪[K] 𝒪[L] x ∈ 𝓂[K] ^ r := by
@@ -74,8 +83,8 @@ theorem intTrace_mem_maximalIdeal_pow_of_mem {m r : ℕ} {x : 𝒪[L]} (hx : x �
 
 variable (K L)
 
-/-- **The trace of the ring of integers**: the image of `𝒪[L]` under the integral trace is
-`𝓂[K] ^ (d(L/K) / e(L/K))`. -/
+/-- *The trace of the ring of integers*: the image of $`\mathcal{O}[L]` under the integral trace is
+$`\mathcal{m}[K]^{d(L/K) / e(L/K)}`. -/
 @[simp]
 theorem range_intTrace :
     LinearMap.range (Algebra.intTrace 𝒪[K] 𝒪[L]) =
@@ -84,8 +93,8 @@ theorem range_intTrace :
   rwa [pow_zero, Ideal.one_eq_top, Submodule.restrictScalars_top, ← LinearMap.range_eq_map,
     zero_add] at this
 
-/-- **The trace is surjective exactly in the tame case**: the integral trace maps `𝒪[L]` onto
-`𝒪[K]` if and only if `L/K` is tamely ramified. -/
+/-- *The trace is surjective exactly in the tame case*: the integral trace maps $`\mathcal{O}[L]`
+onto $`\mathcal{O}[K]` if and only if $`L/K` is tamely ramified. -/
 @[simp]
 theorem intTrace_surjective_iff_isTamelyRamified :
     Function.Surjective (Algebra.intTrace 𝒪[K] 𝒪[L]) ↔ IsTamelyRamified K L := by

@@ -9,43 +9,50 @@ public import TauCeti.NumberTheory.LSeries.MellinGrowth
 public import Mathlib.NumberTheory.LSeries.ZMod
 public import TauCeti.Analysis.Complex.VerticalStrip.Growth
 import TauCeti.Analysis.SpecialFunctions.Exp.StretchedDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the entire completed Hurwitz and periodic zeta functions
 
-Mathlib's completed Hurwitz zeta functions are Mellin continuations of the functional-equation
-pairs `hurwitzEvenFEPair a` and `hurwitzOddFEPair a`. Their kernel tails decay exponentially, so
-the split Mellin estimates for `WeakFEPair` give the global bound
-`‖F s‖ ≤ exp (C (1 + ‖s‖) Real.log (2 + ‖s‖))` for `completedHurwitzZetaEven₀ a` and
-`completedHurwitzZetaOdd a`. Boundedness on every closed vertical strip requires no decay and
-follows directly from `WeakFEPair.exists_norm_Λ₀_le_of_re_mem_Icc`, which holds for every weak
-pair.
+Mathlib's completed Hurwitz zeta functions are Mellin continuations of the functional-equation pairs
+{forward_lean (ns := HurwitzZeta)}`hurwitzEvenFEPair a` and
+{forward_lean (ns := HurwitzZeta)}`hurwitzOddFEPair a`. Their kernel tails decay exponentially, so
+the split Mellin estimates for {name}`WeakFEPair` give the global bound
+$`\|F(s)\| \le \exp(C(1 + \|s\|)\log(2 + \|s\|))` for
+{forward_lean (ns := HurwitzZeta)}`completedHurwitzZetaEven₀ a` and
+{forward_lean (ns := HurwitzZeta)}`completedHurwitzZetaOdd a`. Boundedness on every closed vertical
+strip requires no decay and follows directly from
+{name}`WeakFEPair.exists_norm_Λ₀_le_of_re_mem_Icc`, which holds for every weak pair.
 
-The entire completed L-function `ZMod.completedLFunction₀ Φ` of a function `Φ : ZMod N → ℂ` is
-`N ^ (-s)` times a finite combination of these functions. It inherits both estimates, so it has
-order at most one and vertical-strip growth. For a nonprincipal Dirichlet character it is the
-completed Dirichlet L-function.
+The entire completed L-function {name}`ZMod.completedLFunction₀` applied to a function
+$`\Phi : \mathbb{Z}/N\mathbb{Z} \to \mathbb{C}` is $`N^{-s}` times a finite combination of these
+functions. It inherits both estimates, so it has order at most one and vertical-strip growth. For a
+nonprincipal Dirichlet character it is the completed Dirichlet L-function.
 
 Mathlib's exponential decay statements hold eventually. Continuity of the kernels extends them
-to all `u ≥ 1` after enlarging the constant. The Hurwitz theory and its functional-equation pairs
+to all $`u \ge 1` after enlarging the constant. The Hurwitz theory and its functional-equation pairs
 are David Loeffler's work in Mathlib.
 
 ## Main results
 
-* `HurwitzZeta.exists_norm_completedHurwitzZetaEven₀_le_exp_mul_log`,
-  `HurwitzZeta.exists_norm_completedHurwitzZetaOdd_le_exp_mul_log`,
-  `HurwitzZeta.orderLE_completedHurwitzZetaEven₀`,
-  `HurwitzZeta.orderLE_completedHurwitzZetaOdd`, and
-  `TauCeti.orderLE_completedRiemannZeta₀`: global logarithmic-exponential bounds and order at most
-  one for the even and odd completed Hurwitz zeta functions and `completedRiemannZeta₀`.
-* `HurwitzZeta.hasVerticalStripGrowth_completedHurwitzZetaEven₀` and
-  `HurwitzZeta.hasVerticalStripGrowth_completedHurwitzZetaOdd`: vertical-strip growth.
-* `ZMod.exists_norm_completedLFunction₀_le_exp_mul_log`, `ZMod.orderLE_completedLFunction₀`
-  and `ZMod.hasVerticalStripGrowth_completedLFunction₀`: the same for periodic completions.
+* {forward}`HurwitzZeta.exists_norm_completedHurwitzZetaEven₀_le_exp_mul_log`,
+  {forward}`HurwitzZeta.exists_norm_completedHurwitzZetaOdd_le_exp_mul_log`,
+  {forward}`HurwitzZeta.orderLE_completedHurwitzZetaEven₀`,
+  {forward}`HurwitzZeta.orderLE_completedHurwitzZetaOdd`, and
+  {forward}`TauCeti.orderLE_completedRiemannZeta₀`: global logarithmic-exponential bounds and order
+  at most one for the even and odd completed Hurwitz zeta functions and
+  {name}`completedRiemannZeta₀`.
+* {forward}`HurwitzZeta.hasVerticalStripGrowth_completedHurwitzZetaEven₀` and
+  {forward}`HurwitzZeta.hasVerticalStripGrowth_completedHurwitzZetaOdd`: vertical-strip growth.
+* {forward}`ZMod.exists_norm_completedLFunction₀_le_exp_mul_log`,
+  {forward}`ZMod.orderLE_completedLFunction₀` and
+  {forward}`ZMod.hasVerticalStripGrowth_completedLFunction₀`: the same for periodic completions.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
 -/
 
 public section
@@ -56,7 +63,7 @@ namespace HurwitzZeta
 
 open TauCeti
 
-/-- The even Hurwitz kernel minus its constant term decays exponentially on `(1, ∞)`. -/
+/-- The even Hurwitz kernel minus its constant term decays exponentially on $`(1, \infty)`. -/
 theorem exists_norm_hurwitzEvenFEPair_f_sub_le (a : UnitAddCircle) :
     ∃ C ≥ 0, ∃ c > 0, ∀ u ∈ Ioi 1, ‖(hurwitzEvenFEPair a).f u - (hurwitzEvenFEPair a).f₀‖ ≤
       C * Real.exp (-c * u ^ (1 : ℝ)) := by
@@ -69,7 +76,7 @@ theorem exists_norm_hurwitzEvenFEPair_f_sub_le (a : UnitAddCircle) :
   simp only [hurwitzEvenFEPair, Function.comp_apply]
   split_ifs <;> simp [← ofReal_one, ← ofReal_sub, norm_real]
 
-/-- The dual even Hurwitz kernel minus its constant term decays exponentially on `(1, ∞)`. -/
+/-- The dual even Hurwitz kernel minus its constant term decays exponentially on $`(1, \infty)`. -/
 theorem exists_norm_hurwitzEvenFEPair_g_sub_le (a : UnitAddCircle) :
     ∃ C ≥ 0, ∃ c > 0, ∀ u ∈ Ioi 1, ‖(hurwitzEvenFEPair a).g u - (hurwitzEvenFEPair a).g₀‖ ≤
       C * Real.exp (-c * u ^ (1 : ℝ)) := by
@@ -81,7 +88,7 @@ theorem exists_norm_hurwitzEvenFEPair_g_sub_le (a : UnitAddCircle) :
   refine ⟨C, hC, p, hp, fun u hu ↦ le_of_eq_of_le ?_ (hb u hu.le)⟩
   simp [hurwitzEvenFEPair, ← ofReal_one, ← ofReal_sub, norm_real]
 
-/-- The odd Hurwitz kernel decays exponentially on `(1, ∞)`. -/
+/-- The odd Hurwitz kernel decays exponentially on $`(1, \infty)`. -/
 theorem exists_norm_hurwitzOddFEPair_f_sub_le (a : UnitAddCircle) :
     ∃ C ≥ 0, ∃ c > 0, ∀ u ∈ Ioi 1, ‖(hurwitzOddFEPair a).f u - (hurwitzOddFEPair a).f₀‖ ≤
       C * Real.exp (-c * u ^ (1 : ℝ)) := by
@@ -93,7 +100,7 @@ theorem exists_norm_hurwitzOddFEPair_f_sub_le (a : UnitAddCircle) :
   refine ⟨C, hC, p, hp, fun u hu ↦ le_of_eq_of_le ?_ (hb u hu.le)⟩
   simp [hurwitzOddFEPair, norm_real]
 
-/-- The dual odd Hurwitz kernel decays exponentially on `(1, ∞)`. -/
+/-- The dual odd Hurwitz kernel decays exponentially on $`(1, \infty)`. -/
 theorem exists_norm_hurwitzOddFEPair_g_sub_le (a : UnitAddCircle) :
     ∃ C ≥ 0, ∃ c > 0, ∀ u ∈ Ioi 1, ‖(hurwitzOddFEPair a).g u - (hurwitzOddFEPair a).g₀‖ ≤
       C * Real.exp (-c * u ^ (1 : ℝ)) := by
@@ -190,7 +197,7 @@ open HurwitzZeta TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- The entire completed L-function of a function on `ZMod N` has logarithmic-exponential
+/-- The entire completed L-function of a function on {lean}`ZMod N` has logarithmic-exponential
 growth. -/
 theorem exists_norm_completedLFunction₀_le_exp_mul_log (Φ : ZMod N → ℂ) :
     ∃ C > 0, ∀ s : ℂ, ‖completedLFunction₀ Φ s‖ ≤
@@ -230,12 +237,12 @@ theorem exists_norm_completedLFunction₀_le_exp_mul_log (Φ : ZMod N → ℂ) :
       Real.mul_exp_mul_one_add_mul_log_two_add_le (by positivity) (norm_nonneg s)
     _ ≤ _ := Real.exp_mul_one_add_mul_log_two_add_le_of_le (by linarith) (norm_nonneg s)
 
-/-- The entire completed L-function of a function on `ZMod N` has order at most one. -/
+/-- The entire completed L-function of a function on {lean}`ZMod N` has order at most one. -/
 theorem orderLE_completedLFunction₀ (Φ : ZMod N → ℂ) : OrderLE (completedLFunction₀ Φ) 1 := by
   obtain ⟨C, -, hC⟩ := exists_norm_completedLFunction₀_le_exp_mul_log Φ
   exact orderLE_one_of_norm_le_exp_mul_log hC
 
-/-- The entire completed L-function of a function on `ZMod N` has vertical-strip growth. -/
+/-- The entire completed L-function of a function on {lean}`ZMod N` has vertical-strip growth. -/
 theorem hasVerticalStripGrowth_completedLFunction₀ (Φ : ZMod N → ℂ) :
     HasVerticalStripGrowth (completedLFunction₀ Φ) := by
   have hpow : HasVerticalStripGrowth fun s : ℂ ↦ (N : ℂ) ^ (-s) := by
@@ -250,7 +257,7 @@ end ZMod
 
 namespace TauCeti
 
-/-- Mathlib's entire part `completedRiemannZeta₀` has growth order at most `1`. -/
+/-- Mathlib's entire part {name}`completedRiemannZeta₀` has growth order at most $`1`. -/
 theorem orderLE_completedRiemannZeta₀ : OrderLE completedRiemannZeta₀ 1 := by
   rw [← funext HurwitzZeta.completedHurwitzZetaEven₀_zero]
   exact HurwitzZeta.orderLE_completedHurwitzZetaEven₀ 0

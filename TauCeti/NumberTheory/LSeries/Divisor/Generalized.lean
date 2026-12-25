@@ -13,50 +13,57 @@ import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.EulerProduct
 import TauCeti.NumberTheory.LSeries.Zeta.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet series of the generalized divisor function `d_z`
+# The Dirichlet series of the generalized divisor function $`d_z`
 
-For complex `z`, the Dirichlet series of the generalized divisor function
-`d_z = TauCeti.ArithmeticFunction.generalizedDivisor z` converges absolutely on `Re s > 1`, where
-it is the Euler-product power of the Riemann zeta function:
+For complex $`z`, the Dirichlet series of the generalized divisor function $`d_z` (that is,
+{name}`TauCeti.ArithmeticFunction.generalizedDivisor` applied to $`z`) converges absolutely on
+$`\operatorname{Re} s > 1`, where it is the Euler-product power of the Riemann zeta function:
 
-`∑ d_z(n) n ^ (-s) = exp (z · L(Λ / log, s))`.
+$`\sum d_z(n) n^{-s} = \exp (z \cdot L(\Lambda / \log, s))`.
 
-Here `L(Λ / log, s) = ∑ Λ(n) / log n · n ^ (-s)` is the logarithm of `ζ(s)` given by its Euler
-product, `exp (L(Λ / log, s)) = ζ(s)` (`riemannZeta_eq_exp_LSeries`). It is not in general the
-principal logarithm of the value `ζ(s)`, so the right side is not the principal power
-`ζ(s) ^ z`: for `z = 1/2` the two square roots of `ζ(s)` can differ by a sign. At `z = k : ℕ` the
-right side is `ζ(s) ^ k`, the series of `d_k = ζ ^ k`. For `z ≠ 0` the abscissa of absolute
-convergence is exactly `1`; for `z = 0` the series is the constant `1` and the abscissa is `⊥`.
+Here $`L(\Lambda / \log, s) = \sum \Lambda(n) / \log n \cdot n^{-s}` is the logarithm of $`\zeta(s)`
+given by its Euler product, $`\exp (L(\Lambda / \log, s)) = \zeta(s)`
+({name}`riemannZeta_eq_exp_LSeries`). It is not in general the principal logarithm of the value
+$`\zeta(s)`, so the right side is not the principal power $`\zeta(s)^z`: for $`z = 1/2` the two
+square roots of $`\zeta(s)` can differ by a sign. At $`z = k : \mathbb{N}` the right side is
+$`\zeta(s)^k`, the series of $`d_k = \zeta^k`. For $`z \ne 0` the abscissa of absolute convergence
+is exactly $`1`; for $`z = 0` the series is the constant $`1` and the abscissa is
+{lean}`(⊥ : EReal)`.
 
-Absolute convergence comes from the majorant `‖d_z(n)‖ ≤ (ζ ^ k)(n)` for `‖z‖ ≤ k`, whose series
-converges absolutely on `Re s > 1`. The series of the multiplicative `d_z` is then the Euler
-product of its local factors `∑_a Ring.multichoose z a p ^ (-a s)`. The binomial series
-evaluates each as `(1 - p ^ (-s)) ^ (-z) = exp (-z log (1 - p ^ (-s)))`, and the product of these
-exponentials is the exponential of `z ∑_p -log (1 - p ^ (-s)) = z L(Λ / log, s)`
-(`DirichletCharacter.eulerProduct_log_eq_LSeries` at the trivial character). At `s = 1` the
-terms at the primes have modulus `‖z‖ / p`, so the series diverges absolutely there when
-`z ≠ 0`.
+Absolute convergence comes from the majorant $`\|d_z(n)\| \le (\zeta^k)(n)` for $`\|z\| \le k`,
+whose series converges absolutely on $`\operatorname{Re} s > 1`. The series of the multiplicative
+$`d_z` is then the Euler product of its local factors
+$`\sum_a \operatorname{multichoose}(z, a) p^{-a s}` (with {name}`Ring.multichoose`). The binomial
+series evaluates each as $`(1 - p^{-s})^{-z} = \exp (-z \log (1 - p^{-s}))`, and the product of
+these exponentials is the exponential of $`z \sum_p -\log (1 - p^{-s}) = z L(\Lambda / \log, s)`
+({name}`DirichletCharacter.eulerProduct_log_eq_LSeries` at the trivial character). At $`s = 1` the
+terms at the primes have modulus $`\|z\| / p`, so the series diverges absolutely there when
+$`z \ne 0`.
 
 ## Main results
 
-* `TauCeti.LSeries.LSeriesSummable_generalizedDivisor_iff` and
-  `TauCeti.LSeries.abscissaOfAbsConv_generalizedDivisor`: for `z ≠ 0` the series of `d_z`
-  converges absolutely exactly on `Re s > 1`;
-  `TauCeti.LSeries.abscissaOfAbsConv_generalizedDivisor_zero` is the case `z = 0`.
-* `TauCeti.LSeries.tsum_term_prime_pow_generalizedDivisor`: the local factor
-  `(1 - p ^ (-s)) ^ (-z)`, written as `exp (z · -log (1 - p ^ (-s)))`.
-* `TauCeti.LSeries.LSeriesHasSum_generalizedDivisor` and
-  `TauCeti.LSeries.LSeries_generalizedDivisor`: `L(d_z, s) = exp (z · L(Λ / log, s))` on
-  `Re s > 1`.
-* `TauCeti.LSeries.LSeries_generalizedDivisor_add`: `L(d_{z + w}, s) = L(d_z, s) L(d_w, s)`.
+* {forward}`TauCeti.LSeries.LSeriesSummable_generalizedDivisor_iff` and
+  {forward}`TauCeti.LSeries.abscissaOfAbsConv_generalizedDivisor`: for $`z \ne 0` the series of
+  $`d_z` converges absolutely exactly on $`\operatorname{Re} s > 1`;
+  {forward}`TauCeti.LSeries.abscissaOfAbsConv_generalizedDivisor_zero` is the case $`z = 0`.
+* {forward}`TauCeti.LSeries.tsum_term_prime_pow_generalizedDivisor`: the local factor
+  $`(1 - p^{-s})^{-z}`, written as $`\exp (z \cdot -\log (1 - p^{-s}))`.
+* {forward}`TauCeti.LSeries.LSeriesHasSum_generalizedDivisor` and
+  {forward}`TauCeti.LSeries.LSeries_generalizedDivisor`:
+  $`L(d_z, s) = \exp (z \cdot L(\Lambda / \log, s))` on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LSeries.LSeries_generalizedDivisor_add`:
+  $`L(d_{z + w}, s) = L(d_z, s) L(d_w, s)`.
 
 ## References
 
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Chapter II.5.
-* Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More*, blueprint,
-  Theorems 9.1.11–9.1.12, for `z ∈ ℕ`.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, 3rd ed., Chapter II.5.
+* Alex Kontorovich, Terence Tao and contributors, _Prime Number Theorem and More_, blueprint,
+  Theorems 9.1.11–9.1.12, for $`z \in \mathbb{N}`.
 -/
 
 public section
@@ -66,13 +73,14 @@ open scoped LSeries.notation
 
 namespace TauCeti.LSeries
 
-/-- For `Re s > 1`, the Dirichlet series of `d_z` converges absolutely. -/
+/-- For $`\operatorname{Re} s > 1`, the Dirichlet series of $`d_z` converges absolutely. -/
 theorem LSeriesSummable_generalizedDivisor (z : ℂ) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable ↗(generalizedDivisor z) s :=
   .of_norm_bounded (summable_norm_term_zeta_pow ⌈‖z‖⌉₊ hs) fun _ ↦ norm_term_le s <| by
     simpa using norm_generalizedDivisor_le_zeta_pow (Nat.le_ceil ‖z‖) _
 
-/-- For `z ≠ 0`, the Dirichlet series of `d_z` converges absolutely exactly on `Re s > 1`. -/
+/-- For $`z \ne 0`, the Dirichlet series of $`d_z` converges absolutely exactly on
+$`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_generalizedDivisor_iff {z : ℂ} (hz : z ≠ 0) {s : ℂ} :
     LSeriesSummable ↗(generalizedDivisor z) s ↔ 1 < s.re := by
   refine ⟨fun hf ↦ ?_, LSeriesSummable_generalizedDivisor z⟩
@@ -84,22 +92,23 @@ theorem LSeriesSummable_generalizedDivisor_iff {z : ℂ} (hz : z ≠ 0) {s : ℂ
   simp [p.prop.ne_zero, generalizedDivisor_apply_prime z p.prop, div_eq_mul_inv,
     inv_mul_cancel_left₀ (norm_ne_zero_iff.2 hz)]
 
-/-- For `z ≠ 0`, the abscissa of absolute convergence of the Dirichlet series of `d_z` is `1`. -/
+/-- For $`z \ne 0`, the abscissa of absolute convergence of the Dirichlet series of $`d_z` is $`1`.
+-/
 theorem abscissaOfAbsConv_generalizedDivisor {z : ℂ} (hz : z ≠ 0) :
     abscissaOfAbsConv ↗(generalizedDivisor z) = 1 :=
   (abscissaOfAbsConv_eq_of_LSeriesSummable_iff fun _ ↦
     LSeriesSummable_generalizedDivisor_iff hz).trans EReal.coe_one
 
-/-- At `z = 0` the series of `d_0 = 1` is the constant `1`, so its abscissa of absolute
-convergence is `⊥`. -/
+/-- At $`z = 0` the series of $`d_0 = 1` is the constant $`1`, so its abscissa of absolute
+convergence is {lean}`(⊥ : EReal)`. -/
 theorem abscissaOfAbsConv_generalizedDivisor_zero :
     abscissaOfAbsConv ↗(generalizedDivisor (0 : ℂ)) = ⊥ := by
   refine le_bot_iff.1 <| abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable' fun y _ ↦ ?_
   refine summable_of_ne_finset_zero (s := {1}) fun n hn ↦ ?_
   simp [term, one_apply_ne (Finset.notMem_singleton.1 hn)]
 
-/-- The local factor at `p` of the series of `d_z` is `(1 - p ^ (-s)) ^ (-z)`, written through
-the principal logarithm of `1 - p ^ (-s)`, which lies in the right half-plane. -/
+/-- The local factor at {lean}`p` of the series of $`d_z` is $`(1 - p^{-s})^{-z}`, written through
+the principal logarithm of $`1 - p^{-s}`, which lies in the right half-plane. -/
 theorem tsum_term_prime_pow_generalizedDivisor (z : ℂ) {s : ℂ} (hs : 0 < s.re) (p : Nat.Primes) :
     ∑' e : ℕ, term ↗(generalizedDivisor z) s (p ^ e) =
       exp (z * -log (1 - (p : ℂ) ^ (-s))) := by
@@ -112,9 +121,9 @@ theorem tsum_term_prime_pow_generalizedDivisor (z : ℂ) {s : ℂ} (hs : 0 < s.r
   simp only [← generalizedDivisor_apply_prime_pow z p.prop, ← term_pow p p.prop.ne_zero] at h
   rw [h.tsum_eq, cpow_def_of_ne_zero hq0, one_div, ← exp_neg, mul_neg, mul_comm]
 
-/-- **The Dirichlet series of `d_z`.** For `Re s > 1`, the series `∑ d_z(n) n ^ (-s)` converges
-absolutely to `exp (z · L(Λ / log, s))`, the power `ζ(s) ^ z` defined through the Euler-product
-logarithm `L(Λ / log, s)` of `ζ(s)`. -/
+/-- *The Dirichlet series of $`d_z`.* For $`\operatorname{Re} s > 1`, the series
+$`\sum d_z(n) n^{-s}` converges absolutely to $`\exp (z \cdot L(\Lambda / \log, s))`, the power
+$`\zeta(s)^z` defined through the Euler-product logarithm $`L(\Lambda / \log, s)` of $`\zeta(s)`. -/
 theorem LSeriesHasSum_generalizedDivisor (z : ℂ) {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum ↗(generalizedDivisor z) s
       (exp (z * LSeries (fun n ↦ Λ n / Real.log n) s)) := by
@@ -137,13 +146,13 @@ theorem LSeriesHasSum_generalizedDivisor (z : ℂ) {s : ℂ} (hs : 1 < s.re) :
   rw [← hprod.unique hexp]
   exact hsum.LSeriesHasSum
 
-/-- For `Re s > 1`, `L(d_z, s) = exp (z · L(Λ / log, s))`. -/
+/-- For $`\operatorname{Re} s > 1`, $`L(d_z, s) = \exp (z \cdot L(\Lambda / \log, s))`. -/
 theorem LSeries_generalizedDivisor (z : ℂ) {s : ℂ} (hs : 1 < s.re) :
     LSeries ↗(generalizedDivisor z) s = exp (z * LSeries (fun n ↦ Λ n / Real.log n) s) :=
   (LSeriesHasSum_generalizedDivisor z hs).LSeries_eq
 
-/-- On `Re s > 1` the series of the family `d_z` multiply as the exponents add:
-`L(d_{z + w}, s) = L(d_z, s) L(d_w, s)`. -/
+/-- On $`\operatorname{Re} s > 1` the series of the family $`d_z` multiply as the exponents add:
+$`L(d_{z + w}, s) = L(d_z, s) L(d_w, s)`. -/
 theorem LSeries_generalizedDivisor_add (z w : ℂ) {s : ℂ} (hs : 1 < s.re) :
     LSeries ↗(generalizedDivisor (z + w)) s =
       LSeries ↗(generalizedDivisor z) s * LSeries ↗(generalizedDivisor w) s := by

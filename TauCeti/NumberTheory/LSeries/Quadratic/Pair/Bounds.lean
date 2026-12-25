@@ -8,23 +8,30 @@ module
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Bounds
 public import TauCeti.Data.Nat.GCD
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds for the two-character L-function product
 
-For characters of positive levels `M` and `N`, the three nonprincipal factors in
-`ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` have product bounded by `343 (MN)²` on
-`|s - 2| ≤ 3/2`. The constant is independent of both characters and levels. This is the
+For characters of positive levels $`M` and $`N`, the three nonprincipal factors in
+$`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` have product bounded by $`343 (MN)^2` on
+$`|s - 2| \le 3/2`. The constant is independent of both characters and levels. This is the
 level-dependent input for Cauchy estimates on the regularized four-factor product, and hence
 for the two-character comparison near one. The zeta regularization is a fixed entire function
 and can be bounded on this disk independently of the characters.
 
 For arbitrary characters (principal or nonprincipal), combining the right-half-plane bounds on
-`riemannZeta` and `DirichletCharacter.LFunction` also bounds the full four-factor product on
-`Re s > 0` away from `s = 1` by `(MN)² (‖s - 1‖⁻¹ + 1 + ‖s‖ / Re s)⁴` (`norm_pair_le`), and
-hence by `625 (MN)² (1 + (Im s)²)²` on `Re s ≥ 1 / 2` outside `‖s - 1‖ < 1 / 2`
-(`norm_pair_le_of_one_half_le_re`) and across the critical line `Re s = 1 / 2`
-(`norm_pair_le_of_re_eq_one_half`).
+{name}`riemannZeta` and {name}`DirichletCharacter.LFunction` also bounds the full four-factor
+product on $`\operatorname{Re} s > 0` away from $`s = 1` by
+$`(MN)^2 (\|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re} s)^4`
+({forward (full := DirichletCharacter.norm_pair_le)}`norm_pair_le`), and hence by
+$`625 (MN)^2 (1 + (\operatorname{Im} s)^2)^2` on $`\operatorname{Re} s \ge 1 / 2` outside
+$`\|s - 1\| < 1 / 2`
+({forward (full := DirichletCharacter.norm_pair_le_of_one_half_le_re)}`norm_pair_le_of_one_half_le_re`)
+and across the critical line $`\operatorname{Re} s = 1 / 2`
+({forward (full := DirichletCharacter.norm_pair_le_of_re_eq_one_half)}`norm_pair_le_of_re_eq_one_half`).
 
 The estimates use the continued L-functions, not the junk value of a divergent series.
 Quadraticity and primitivity are unnecessary; for primitive characters the levels are their
@@ -33,8 +40,8 @@ deleted Euler factors.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, the chapter on Siegel's theorem.
-* D. Goldfeld, *A simple proof of Siegel's theorem*, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
+* H. Davenport, _Multiplicative Number Theory_, the chapter on Siegel's theorem.
+* D. Goldfeld, _A simple proof of Siegel's theorem_, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
 -/
 
 public section
@@ -79,10 +86,11 @@ theorem norm_LFunction_mul_mul_le_of_mem_closedBall (hχ : χ ≠ 1) (hψ : ψ �
     _ ≤ (7 * M) * (7 * N) * (7 * ((M : ℝ) * N)) := by gcongr
     _ = 343 * ((M : ℝ) * N) ^ 2 := by ring
 
-/-- On the open right half-plane `Re s > 0` away from `s = 1`, the four-factor product
-`ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` of arbitrary characters of positive levels `M` and `N`
-satisfies `‖F(s)‖ ≤ (M N)² (‖s - 1‖⁻¹ + 1 + ‖s‖ / Re s)⁴`. Neither quadraticity nor
-nonprincipality is required. -/
+/-- On the open right half-plane $`\operatorname{Re} s > 0` away from $`s = 1`, the four-factor
+product $`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` of arbitrary characters of positive levels
+{lean}`M` and {lean}`N` satisfies
+$`\|F(s)\| \le (M N)^2 (\|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re} s)^4`. Neither quadraticity
+nor nonprincipality is required. -/
 theorem norm_pair_le {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
     ‖riemannZeta s * χ.LFunction s * ψ.LFunction s * (χ.mul ψ).LFunction s‖ ≤
       ((M : ℝ) * N) ^ 2 * (‖s - 1‖⁻¹ + 1 + ‖s‖ / s.re) ^ 4 := by
@@ -103,8 +111,9 @@ theorem norm_pair_le {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
     _ ≤ (M : ℝ) * N * ((M : ℝ) * N) * B ^ 4 := by gcongr
     _ = ((M : ℝ) * N) ^ 2 * B ^ 4 := by ring
 
-/-- On the half-plane `Re s ≥ 1 / 2` outside `‖s - 1‖ < 1 / 2`, the four-factor product satisfies
-the uniform polynomial vertical bound `‖F(s)‖ ≤ 625 (M N)² (1 + (Im s)²)²`. -/
+/-- On the half-plane $`\operatorname{Re} s \ge 1 / 2` outside $`\|s - 1\| < 1 / 2`, the four-factor
+product satisfies the uniform polynomial vertical bound
+$`\|F(s)\| \le 625 (M N)^2 (1 + (\operatorname{Im} s)^2)^2`. -/
 theorem norm_pair_le_of_one_half_le_re {s : ℂ} (hre : 1 / 2 ≤ s.re) (hs1 : 1 / 2 ≤ ‖s - 1‖) :
     ‖riemannZeta s * χ.LFunction s * ψ.LFunction s * (χ.mul ψ).LFunction s‖ ≤
       625 * ((M : ℝ) * N) ^ 2 * (1 + s.im ^ 2) ^ 2 := by
@@ -134,8 +143,8 @@ theorem norm_pair_le_of_one_half_le_re {s : ℂ} (hre : 1 / 2 ≤ s.re) (hs1 : 1
         mul_le_mul_of_nonneg_left hpow (by positivity)
     _ = 625 * ((M : ℝ) * N) ^ 2 * (1 + s.im ^ 2) ^ 2 := by ring
 
-/-- On the critical line `Re s = 1 / 2`, the four-factor product satisfies
-`‖F(s)‖ ≤ 625 (M N)² (1 + (Im s)²)²`. -/
+/-- On the critical line $`\operatorname{Re} s = 1 / 2`, the four-factor product satisfies
+$`\|F(s)\| \le 625 (M N)^2 (1 + (\operatorname{Im} s)^2)^2`. -/
 theorem norm_pair_le_of_re_eq_one_half {s : ℂ} (hs : s.re = 1 / 2) :
     ‖riemannZeta s * χ.LFunction s * ψ.LFunction s * (χ.mul ψ).LFunction s‖ ≤
       625 * ((M : ℝ) * N) ^ 2 * (1 + s.im ^ 2) ^ 2 := by

@@ -17,46 +17,55 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
 import TauCeti.Analysis.SpecialFunctions.Exp.InvSubOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bernoulli kernel `t / (exp t - 1)`
+# The Bernoulli kernel $`t / (\exp t - 1)`
 
-The Bernoulli kernel `β(t) = t / (exp t - 1)` is the exponential generating function of the
-Bernoulli numbers `B_n` (with `B₁ = -1/2`). Its expression has a removable singularity at `t = 0`;
-we define it as the inverse of the divided difference `(exp t - 1) / t` of the exponential at
-`0`, which is positive on all of `ℝ` and equals `1` at `0`. This gives one real analytic function
-with `β(0) = 1`, so no case split on `t = 0` enters its analytic theory.
+The Bernoulli kernel $`\beta(t) = t / (\exp t - 1)` is the exponential generating function of the
+Bernoulli numbers $`B_n` (with $`B_1 = -1/2`). Its expression has a removable singularity at
+$`t = 0`; we define it as the inverse of the divided difference $`(\exp t - 1) / t` of the
+exponential at $`0`, which is positive on all of $`\mathbb{R}` and equals $`1` at $`0`. This gives
+one real analytic function with $`\beta(0) = 1`, so no case split on $`t = 0` enters its analytic
+theory.
 
 The kernel is the basic test function for the Mellin-transform approach to special values of the
-Riemann zeta function: its Mellin transform is `Γ(s + 1) ζ(s + 1)` on `Re s > 0`, its derivatives
-at `0` are the Bernoulli numbers, and its derivatives decay exponentially at `+∞`. Dividing the
-Mellin transform by `Γ(s)` gives `s ζ(s + 1)`, whose removable singularity at `s = 0` has value
-`1`; this normalized Mellin transform is entire.
+Riemann zeta function: its Mellin transform is $`\Gamma(s + 1) \zeta(s + 1)` on
+$`\operatorname{Re} s > 0`, its derivatives at $`0` are the Bernoulli numbers, and its derivatives
+decay exponentially at $`+\infty`. Dividing the Mellin transform by $`\Gamma(s)` gives
+$`s \zeta(s + 1)`, whose removable singularity at $`s = 0` has value $`1`; this normalized Mellin
+transform is entire.
 
 ## Main definitions
 
-* `TauCeti.bernoulliKernel`: the function `t ↦ t / (exp t - 1)`, with value `1` at `0`.
+* {forward}`TauCeti.bernoulliKernel`: the function $`t \mapsto t / (\exp t - 1)`, with value $`1` at
+  $`0`.
 
 ## Main results
 
-* `TauCeti.bernoulliKernel_of_ne_zero`, `TauCeti.bernoulliKernel_zero`: its values.
-* `TauCeti.exp_sub_one_mul_bernoulliKernel`: `(exp t - 1) β(t) = t` for every real `t`.
-* `TauCeti.analyticOnNhd_bernoulliKernel`: the kernel is real analytic on `ℝ`.
-* `TauCeti.eq_bernoulliKernel_of_continuousAt`: it is the only extension of `t / (exp t - 1)`
-  continuous at `0`.
-* `TauCeti.iteratedDeriv_bernoulliKernel_zero`: `β⁽ⁿ⁾(0) = B_n`.
-* `TauCeti.isBigO_iteratedDeriv_bernoulliKernel`: `β⁽ⁿ⁾(t) = O(exp (-c t))` as `t → ∞`, for every
-  `c < 1`.
-* `TauCeti.isSmoothExpDecay_bernoulliKernel`: the kernel satisfies the hypotheses of the
+* {forward}`TauCeti.bernoulliKernel_of_ne_zero`, {forward}`TauCeti.bernoulliKernel_zero`: its
+  values.
+* {forward}`TauCeti.exp_sub_one_mul_bernoulliKernel`: $`(\exp t - 1) \beta(t) = t` for every real
+  $`t`.
+* {forward}`TauCeti.analyticOnNhd_bernoulliKernel`: the kernel is real analytic on $`\mathbb{R}`.
+* {forward}`TauCeti.eq_bernoulliKernel_of_continuousAt`: it is the only extension of
+  $`t / (\exp t - 1)` continuous at $`0`.
+* {forward}`TauCeti.iteratedDeriv_bernoulliKernel_zero`: $`\beta^{(n)}(0) = B_n`.
+* {forward}`TauCeti.isBigO_iteratedDeriv_bernoulliKernel`: $`\beta^{(n)}(t) = O(\exp(-c(t)))` as
+  $`t \to \infty`, for every $`c < 1`.
+* {forward}`TauCeti.isSmoothExpDecay_bernoulliKernel`: the kernel satisfies the hypotheses of the
   normalized Mellin continuation.
-* `TauCeti.mellin_bernoulliKernel`: `M(β, s) = Γ(s + 1) ζ(s + 1)` for `Re s > 0`.
-* `TauCeti.bernoulliKernel_normalizedMellin`: `M(β, s) / Γ(s)` extends to an entire function
-  equal to `s ζ(s + 1)` for `s ≠ 0` and to `1` at `s = 0`.
+* {forward}`TauCeti.mellin_bernoulliKernel`: $`M(\beta, s) = \Gamma(s + 1) \zeta(s + 1)` for
+  $`\operatorname{Re} s > 0`.
+* {forward}`TauCeti.bernoulliKernel_normalizedMellin`: $`M(\beta, s) / \Gamma(s)` extends to an
+  entire function equal to $`s \zeta(s + 1)` for $`s \ne 0` and to $`1` at $`s = 0`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
-  Theory **4** (2025), 101–216, §2, Lemmas 2.6–2.7.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
+  Theory *4* (2025), 101–216, §2, Lemmas 2.6–2.7.
 -/
 
 public section
@@ -66,19 +75,20 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The Bernoulli kernel `t ↦ t / (exp t - 1)`, defined on all of `ℝ` as the inverse of the
-divided difference `dslope exp 0` of the exponential at `0`, so that its value at `0` is `1`. -/
+/-- The Bernoulli kernel $`t \mapsto t / (\exp t - 1)`, defined on all of $`\mathbb{R}` as the
+inverse of the divided difference {lean}`dslope Real.exp 0` of the exponential at $`0`, so that its
+value at $`0` is $`1`. -/
 noncomputable def bernoulliKernel (t : ℝ) : ℝ :=
   (dslope Real.exp 0 t)⁻¹
 
 theorem bernoulliKernel_def (t : ℝ) : bernoulliKernel t = (dslope Real.exp 0 t)⁻¹ := (rfl)
 
-/-- The Bernoulli kernel has value `1` at its removable point. -/
+/-- The Bernoulli kernel has value $`1` at its removable point. -/
 @[simp]
 theorem bernoulliKernel_zero : bernoulliKernel 0 = 1 := by
   simp [bernoulliKernel_def, dslope_same]
 
-/-- Away from `0`, the Bernoulli kernel is `t / (exp t - 1)`. -/
+/-- Away from $`0`, the Bernoulli kernel is $`t / (\exp t - 1)`. -/
 theorem bernoulliKernel_of_ne_zero {t : ℝ} (ht : t ≠ 0) :
     bernoulliKernel t = t / (Real.exp t - 1) := by
   rw [bernoulliKernel_def, dslope_of_ne _ ht, slope_def_field, Real.exp_zero, sub_zero, inv_div]
@@ -90,22 +100,24 @@ theorem bernoulliKernel_eq_ite (t : ℝ) :
   · rw [ht, bernoulliKernel_zero]
   · exact bernoulliKernel_of_ne_zero ht
 
-/-- The Bernoulli kernel is positive on all of `ℝ`. -/
+/-- The Bernoulli kernel is positive on all of $`\mathbb{R}`. -/
 theorem bernoulliKernel_pos (t : ℝ) : 0 < bernoulliKernel t :=
   inv_pos.2 (Real.dslope_exp_pos 0 t)
 
-/-- The defining identity of the Bernoulli kernel, valid for every real `t`, including `0`. -/
+/-- The defining identity of the Bernoulli kernel, valid for every real {lean}`t`, including $`0`.
+-/
 @[simp]
 theorem exp_sub_one_mul_bernoulliKernel (t : ℝ) : (Real.exp t - 1) * bernoulliKernel t = t := by
   rcases eq_or_ne t 0 with rfl | ht
   · simp
   · rw [bernoulliKernel_of_ne_zero ht, mul_div_cancel₀ _ (Real.exp_sub_one_ne_zero ht)]
 
-/-- The Bernoulli kernel is real analytic on `ℝ`, including at its removable point `0`. -/
+/-- The Bernoulli kernel is real analytic on $`\mathbb{R}`, including at its removable point $`0`.
+-/
 theorem analyticOnNhd_bernoulliKernel : AnalyticOnNhd ℝ bernoulliKernel Set.univ := fun t _ ↦
   ((analyticOnNhd_rexp (u := Set.univ)).dslope 0 t trivial).inv (Real.dslope_exp_pos 0 t).ne'
 
-/-- The Bernoulli kernel is smooth, indeed real analytic (`n = ω`). -/
+/-- The Bernoulli kernel is smooth, indeed real analytic ($`n = \omega`). -/
 @[fun_prop]
 theorem contDiff_bernoulliKernel {n : WithTop ℕ∞} : ContDiff ℝ n bernoulliKernel :=
   analyticOnNhd_bernoulliKernel.contDiff
@@ -115,8 +127,8 @@ theorem contDiff_bernoulliKernel {n : WithTop ℕ∞} : ContDiff ℝ n bernoulli
 theorem continuous_bernoulliKernel : Continuous bernoulliKernel :=
   (contDiff_bernoulliKernel (n := 0)).continuous
 
-/-- The Bernoulli kernel is the only extension of `t ↦ t / (exp t - 1)` from `t ≠ 0` to `ℝ` that
-is continuous at `0`. -/
+/-- The Bernoulli kernel is the only extension of $`t \mapsto t / (\exp t - 1)` from $`t \ne 0` to
+$`\mathbb{R}` that is continuous at $`0`. -/
 theorem eq_bernoulliKernel_of_continuousAt {g : ℝ → ℝ} (hg : ContinuousAt g 0)
     (h : ∀ t, t ≠ 0 → g t = t / (Real.exp t - 1)) : g = bernoulliKernel := by
   have hne : ∀ t, t ≠ 0 → g t = bernoulliKernel t := fun t ht ↦
@@ -129,8 +141,8 @@ theorem eq_bernoulliKernel_of_continuousAt {g : ℝ → ℝ} (hg : ContinuousAt 
     filter_upwards [self_mem_nhdsWithin] with t ht using (hne t ht).symm
   · exact hne t ht
 
-/-- The derivatives of the Bernoulli kernel at `0` are the Bernoulli numbers (with
-`B₁ = -1/2`): `t / (exp t - 1)` is their exponential generating function. -/
+/-- The derivatives of the Bernoulli kernel at $`0` are the Bernoulli numbers (with
+$`B_1 = -1/2`): $`t / (\exp t - 1)` is their exponential generating function. -/
 @[simp]
 theorem iteratedDeriv_bernoulliKernel_zero (n : ℕ) :
     iteratedDeriv n bernoulliKernel 0 = bernoulli n := by
@@ -165,8 +177,8 @@ theorem iteratedDeriv_bernoulliKernel_zero (n : ℕ) :
 
 /-! ### Exponential decay of the derivatives -/
 
-/-- The polynomial `D A = -(1 + X) (A + X A')`, chosen so that the derivative of `g A(g)` is
-`g (D A)(g)` for `g = (exp t - 1)⁻¹`. -/
+/-- The polynomial $`D(A) = -(1 + X)(A + X A')`, chosen so that the derivative of $`g A(g)` is
+$`g (D(A))(g)` for $`g = (\exp t - 1)^{-1}`. -/
 private noncomputable def derivPoly (A : ℝ[X]) : ℝ[X] :=
   -((1 + X) * (A + X * derivative A))
 
@@ -179,8 +191,8 @@ private theorem hasDerivAt_mul_eval_inv_exp_sub_one {t : ℝ} (ht : t ≠ 0) (A 
   · simp only [derivPoly, eval_neg, eval_mul, eval_add, eval_one, eval_X, Function.comp_apply]
     ring
 
-/-- Away from `0`, the `n`-th derivative of the Bernoulli kernel has the form
-`t g A(g) + g B(g)` for polynomials `A`, `B` and `g = (exp t - 1)⁻¹`. -/
+/-- Away from $`0`, the {lean}`n`-th derivative of the Bernoulli kernel has the form
+$`t g A(g) + g B(g)` for polynomials $`A`, $`B` and $`g = (\exp t - 1)^{-1}`. -/
 private theorem exists_iteratedDeriv_bernoulliKernel_eq (n : ℕ) :
     ∃ A B : ℝ[X], ∀ t, 0 < t → iteratedDeriv n bernoulliKernel t =
       t * ((Real.exp t - 1)⁻¹ * A.eval (Real.exp t - 1)⁻¹) +
@@ -202,7 +214,7 @@ private theorem exists_iteratedDeriv_bernoulliKernel_eq (n : ℕ) :
     simp only [id, eval_add]
     ring
 
-/-- The functions `t g A(g) + g B(g)` decay like `exp (-c t)` for every `c < 1`. -/
+/-- The functions $`t g A(g) + g B(g)` decay like $`\exp(-c(t))` for every $`c < 1`. -/
 private theorem isBigO_mul_eval_inv_exp_sub_one (A B : ℝ[X]) {c : ℝ} (hc : c < 1) :
     (fun t ↦ t * ((Real.exp t - 1)⁻¹ * A.eval (Real.exp t - 1)⁻¹) +
       (Real.exp t - 1)⁻¹ * B.eval (Real.exp t - 1)⁻¹) =O[atTop] fun t ↦ Real.exp (-(c * t)) := by
@@ -227,8 +239,8 @@ private theorem isBigO_mul_eval_inv_exp_sub_one (A B : ℝ[X]) {c : ℝ} (hc : c
     nlinarith
   exact (((isBigO_refl (fun t : ℝ ↦ t) atTop).mul (hP A)).trans hlin).add ((hP B).trans hexp)
 
-/-- Every derivative of the Bernoulli kernel decays exponentially at `+∞`, with any rate
-`c < 1`. The rate `1` itself is not attained, because of the polynomial factor `t`. -/
+/-- Every derivative of the Bernoulli kernel decays exponentially at $`+\infty`, with any rate
+$`c < 1`. The rate $`1` itself is not attained, because of the polynomial factor $`t`. -/
 theorem isBigO_iteratedDeriv_bernoulliKernel (n : ℕ) {c : ℝ} (hc : c < 1) :
     iteratedDeriv n bernoulliKernel =O[atTop] fun t ↦ Real.exp (-(c * t)) := by
   obtain ⟨A, B, h⟩ := exists_iteratedDeriv_bernoulliKernel_eq n
@@ -236,14 +248,15 @@ theorem isBigO_iteratedDeriv_bernoulliKernel (n : ℕ) {c : ℝ} (hc : c < 1) :
   filter_upwards [eventually_gt_atTop 0] with t ht using (h t ht).symm
 
 /-- The Bernoulli kernel, as a complex function, is smooth with exponentially decaying derivatives
-on `[0, ∞)`, so it has a normalized Mellin continuation. -/
+on $`[0, \infty)`, so it has a normalized Mellin continuation. -/
 theorem isSmoothExpDecay_bernoulliKernel : IsSmoothExpDecay fun t ↦ (bernoulliKernel t : ℂ) :=
   isSmoothExpDecay_ofReal_of_contDiff contDiff_bernoulliKernel fun n ↦ ⟨1 / 2, by norm_num,
     by simpa only [neg_mul] using isBigO_iteratedDeriv_bernoulliKernel n (c := 1 / 2) (by norm_num)⟩
 
 /-! ### The Mellin transform -/
 
-/-- The Mellin transform of the Bernoulli kernel is `Γ(s + 1) ζ(s + 1)` on `Re s > 0`. -/
+/-- The Mellin transform of the Bernoulli kernel is $`\Gamma(s + 1) \zeta(s + 1)` on
+$`\operatorname{Re} s > 0`. -/
 theorem mellin_bernoulliKernel {s : ℂ} (hs : 0 < s.re) :
     mellin (fun t ↦ (bernoulliKernel t : ℂ)) s = Complex.Gamma (s + 1) * riemannZeta (s + 1) := by
   have hs1 : 0 < (s + 1).re := by simp; linarith
@@ -270,10 +283,10 @@ theorem mellin_bernoulliKernel {s : ℂ} (hs : 0 < s.re) :
   push_cast
   ring
 
-/-- The normalized Mellin transform `M(β, s) / Γ(s)` of the Bernoulli kernel extends to an
-entire function, equal to `s ζ(s + 1)` for `s ≠ 0` and to `1` at the removable point `s = 0`
-(the residue of `ζ` at `1`). The extension is `riemannZeta₁ (s + 1)`, where Mathlib's
-`riemannZeta₁` is the entire completion of `(s - 1) ζ(s)`. -/
+/-- The normalized Mellin transform $`M(\beta, s) / \Gamma(s)` of the Bernoulli kernel extends to an
+entire function, equal to $`s \zeta(s + 1)` for $`s \ne 0` and to $`1` at the removable point
+$`s = 0` (the residue of $`\zeta` at $`1`). The extension is {forward_lean}`riemannZeta₁ (s + 1)`,
+where Mathlib's {name}`riemannZeta₁` is the entire completion of $`(s - 1) \zeta(s)`. -/
 theorem bernoulliKernel_normalizedMellin :
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
       (∀ s : ℂ, 0 < s.re →

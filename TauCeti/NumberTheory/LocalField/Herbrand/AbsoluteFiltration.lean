@@ -15,82 +15,94 @@ import TauCeti.NumberTheory.LocalField.Herbrand.Unramified
 import TauCeti.Topology.Algebra.Group.DirectedIntersection
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute upper ramification filtration of a local field
 
-For a finite Galois extension `M/K` of nonarchimedean local fields, Herbrand's theorem in the upper
-numbering (`TauCeti.LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`) says
-that restriction along a Galois subextension `L/K` maps `Gal(M/K)^v` onto `Gal(L/K)^v` for every
-`v ≥ -1`. Unlike the lower numbering, the upper numbering therefore forms an inverse system over
-all finite Galois subextensions of an algebraic closure `AlgebraicClosure K` of `K`, including
-nonabelian ones.
+For a finite Galois extension $`M/K` of nonarchimedean local fields, Herbrand's theorem in the upper
+numbering
+({name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient")}`TauCeti.LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`)
+says that restriction along a Galois subextension $`L/K` maps $`\operatorname{Gal}(M/K)^v` onto
+$`\operatorname{Gal}(L/K)^v` for every $`v \ge -1`. Unlike the lower numbering, the upper numbering
+therefore forms an inverse system over all finite Galois subextensions of an algebraic closure
+{name}`AlgebraicClosure` $`K` of $`K`, including nonabelian ones.
 
-This file defines the **absolute upper ramification group**
+This file defines the *absolute upper ramification group*
 
-`TauCeti.localAbsoluteUpperRamificationGroup K v : Subgroup (Field.absoluteGaloisGroup K)`
+{forward}`TauCeti.localAbsoluteUpperRamificationGroup` $`K` $`v`, a {name}`Subgroup` of
+{name}`Field.absoluteGaloisGroup` $`K`
 
-at each `v : RamificationIndexDomain = [-1, ∞)` as the intersection, over all finite Galois
-intermediate fields `M` of `AlgebraicClosure K / K`, of the preimages of `Gal(M/K)^v` under
-`AlgEquiv.restrictNormalHom M`, using the canonical spectral-norm local-field structure induced
-from `K` (`TauCeti.LocalFieldsRamification.finiteGaloisUpperRamificationGroup`). By uniqueness of
-the extended valuative relation and topology on a finite extension, the same membership condition
-holds for any compatible local-field structure on any finite Galois intermediate field.
+at each $`v \in [-1, \infty)` as the intersection, over all finite Galois intermediate fields $`M`
+of {name}`AlgebraicClosure` $`K` over $`K`, of the preimages of $`\operatorname{Gal}(M/K)^v` under
+{name}`AlgEquiv.restrictNormalHom` $`M`, using the canonical spectral-norm local-field structure
+induced from $`K` ({name}`TauCeti.LocalFieldsRamification.finiteGaloisUpperRamificationGroup`). By
+uniqueness of the extended valuative relation and topology on a finite extension, the same
+membership condition holds for any compatible local-field structure on any finite Galois
+intermediate field.
 
 Compactness of the absolute Galois group turns Herbrand's finite-level surjectivity into
-surjectivity from the inverse limit: restriction to every finite Galois subextension `L/K` maps
-`G_K^v` onto `Gal(L/K)^v`. More generally, for every normal intermediate field `E` of
-`AlgebraicClosure K / K`, restriction maps `G_K^v` onto the subgroup of `Gal(E/K)` cut out by the
-upper ramification groups of the finite Galois intermediate fields of `E/K`.
+surjectivity from the inverse limit: restriction to every finite Galois subextension $`L/K` maps
+$`G_K^v` onto $`\operatorname{Gal}(L/K)^v`. More generally, for every normal intermediate field $`E`
+of {name}`AlgebraicClosure` $`K` over $`K`, restriction maps $`G_K^v` onto the subgroup of
+$`\operatorname{Gal}(E/K)` cut out by the upper ramification groups of the finite Galois
+intermediate fields of $`E/K`.
 
-At special values and in the limit, the filtration recovers the classical subgroups of `G_K`:
+At special values and in the limit, the filtration recovers the classical subgroups of $`G_K`:
 
-* at `v = -1` it is the whole absolute Galois group `⊤`;
-* at `v = 0` it is the inertia subgroup `TauCeti.inertiaSubgroup K`;
-* the topological closure of the union of `G_K^v` over `v > 0` is the wild inertia subgroup
-  `TauCeti.wildInertiaSubgroup K`;
-* the intersection over all `v` (and already over natural numbers `n : ℕ`) is trivial.
+* at $`v = -1` it is the whole absolute Galois group $`\top`;
+* at $`v = 0` it is the inertia subgroup {name}`TauCeti.inertiaSubgroup` $`K`;
+* the topological closure of the union of $`G_K^v` over $`v > 0` is the wild inertia subgroup
+  {name}`TauCeti.wildInertiaSubgroup` $`K`;
+* the intersection over all $`v` (and already over natural numbers $`n : \mathbb{N}`) is trivial.
 
-Finally, a continuous ring isomorphism `e : K ≃+* K'` of nonarchimedean local fields intertwines
-`G_K^v` and `G_{K'}^v` along any extension `e' : AlgebraicClosure K ≃+* AlgebraicClosure K'`:
-`Field.absoluteGaloisGroup.map (e : K →+* K')` (and more generally `Field.absoluteGaloisGroup.map f`
-for any bijective continuous `f : K →+* K'`) pulls `G_K^v` back to `G_{K'}^v`, and
-`TauCeti.absoluteGaloisGroupMapEquiv e` maps `G_{K'}^v` onto `G_K^v`.
+Finally, a continuous ring isomorphism $`e : K \simeq_{+*} K'` of nonarchimedean local fields
+intertwines $`G_K^v` and $`G_{K'}^v` along any extension
+$`e' : \operatorname{AlgebraicClosure}(K) \simeq_{+*} \operatorname{AlgebraicClosure}(K')`:
+{name}`Field.absoluteGaloisGroup.map` applied to $`e` viewed as a ring homomorphism from $`K` to
+$`K'` (and more generally {name}`Field.absoluteGaloisGroup.map` $`f` for any bijective continuous
+ring homomorphism $`f` from $`K` to $`K'`) pulls $`G_K^v` back to $`G_{K'}^v`, and
+{forward}`TauCeti.absoluteGaloisGroupMapEquiv` $`e` maps $`G_{K'}^v` onto $`G_K^v`.
 
 ## Main definitions
 
-* `TauCeti.localAbsoluteUpperRamificationGroup K v`: the upper ramification subgroup `G_K^v` of
-  `Field.absoluteGaloisGroup K`, for `v ∈ [-1, ∞)`.
+* {forward}`TauCeti.localAbsoluteUpperRamificationGroup` $`K` $`v`: the upper ramification subgroup
+  $`G_K^v` of {name}`Field.absoluteGaloisGroup` $`K`, for $`v \in [-1, \infty)`.
 
 ## Main results
 
-* `TauCeti.mem_localAbsoluteUpperRamificationGroup_iff`: `σ ∈ G_K^v` exactly when its restriction
-  to every finite Galois subextension `L` lies in `Gal(L/K)^v`.
-* `TauCeti.isClosed_localAbsoluteUpperRamificationGroup`,
-  `TauCeti.isClosed_map_mk'_localAbsoluteUpperRamificationGroup`,
-  `TauCeti.localAbsoluteUpperRamificationGroup_normal`,
-  `TauCeti.localAbsoluteUpperRamificationGroup_antitone`: each `G_K^v` is closed (along with its
-  image in `G_K^ab`) and normal, and the filtration is decreasing.
-* `TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup`,
-  `TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois`: restriction to a
-  finite Galois subextension `L/K` maps `G_K^v` onto `Gal(L/K)^v`.
-* `TauCeti.localAbsoluteUpperRamificationGroup_neg_one`,
-  `TauCeti.localAbsoluteUpperRamificationGroup_zero`,
-  `TauCeti.topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup`,
-  `TauCeti.iInf_localAbsoluteUpperRamificationGroup`: the values at `-1` and `0`, the closure of
-  the positive-depth union (wild inertia), and the trivial intersection of all depths.
-* `TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf`: restriction to
-  any normal intermediate field `E/K` cuts out the inverse-limit upper filtration of `Gal(E/K)`.
-* `TauCeti.mem_localAbsoluteUpperRamificationGroup_iff_of_vle_iff`,
-  `TauCeti.comap_absoluteGaloisGroup_mapOfAlgebra_localAbsoluteUpperRamificationGroup`,
-  `TauCeti.comap_absoluteGaloisGroup_map_localAbsoluteUpperRamificationGroup`,
-  `TauCeti.map_absoluteGaloisGroupMapEquiv_localAbsoluteUpperRamificationGroup`: naturality under
-  valuation-preserving and continuous field isomorphisms `K →+* K'` and `K ≃+* K'`.
+* {forward}`TauCeti.mem_localAbsoluteUpperRamificationGroup_iff`: $`\sigma \in G_K^v` exactly when
+  its restriction to every finite Galois subextension $`L` lies in $`\operatorname{Gal}(L/K)^v`.
+* {forward}`TauCeti.isClosed_localAbsoluteUpperRamificationGroup`,
+  {forward}`TauCeti.isClosed_map_mk'_localAbsoluteUpperRamificationGroup`,
+  {forward}`TauCeti.localAbsoluteUpperRamificationGroup_normal`,
+  {forward}`TauCeti.localAbsoluteUpperRamificationGroup_antitone`: each $`G_K^v` is closed (along
+  with its image in $`G_K^{\mathrm{ab}}`) and normal, and the filtration is decreasing.
+* {forward}`TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup`,
+  {forward}`TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois`:
+  restriction to a finite Galois subextension $`L/K` maps $`G_K^v` onto
+  $`\operatorname{Gal}(L/K)^v`.
+* {forward}`TauCeti.localAbsoluteUpperRamificationGroup_neg_one`,
+  {forward}`TauCeti.localAbsoluteUpperRamificationGroup_zero`,
+  {forward}`TauCeti.topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup`,
+  {forward}`TauCeti.iInf_localAbsoluteUpperRamificationGroup`: the values at $`-1` and $`0`, the
+  closure of the positive-depth union (wild inertia), and the trivial intersection of all depths.
+* {forward}`TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf`: restriction
+  to any normal intermediate field $`E/K` cuts out the inverse-limit upper filtration of
+  $`\operatorname{Gal}(E/K)`.
+* {forward}`TauCeti.mem_localAbsoluteUpperRamificationGroup_iff_of_vle_iff`,
+  {forward}`TauCeti.comap_absoluteGaloisGroup_mapOfAlgebra_localAbsoluteUpperRamificationGroup`,
+  {forward}`TauCeti.comap_absoluteGaloisGroup_map_localAbsoluteUpperRamificationGroup`,
+  {forward}`TauCeti.map_absoluteGaloisGroupMapEquiv_localAbsoluteUpperRamificationGroup`: naturality
+  under valuation-preserving and continuous field isomorphisms ring homomorphisms from $`K` to $`K'`
+  and $`K \simeq_{+*} K'`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §§1–3, Proposition 14.
-* J.-P. Serre, *Sur les corps locaux à corps résiduel algébriquement clos*, Bull. Soc. Math.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §§1–3, Proposition 14.
+* J.-P. Serre, _Sur les corps locaux à corps résiduel algébriquement clos_, Bull. Soc. Math.
   France 89 (1961), n° 3.1, p. 128.
 -/
 
@@ -107,10 +119,10 @@ section Basic
 
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **The absolute upper ramification group of a local field.** For real `v ≥ -1`, an absolute
-Galois automorphism belongs to `G_K^v` precisely when its restriction to every finite Galois
+/-- *The absolute upper ramification group of a local field.* For real $`v \ge -1`, an absolute
+Galois automorphism belongs to $`G_K^v` precisely when its restriction to every finite Galois
 intermediate field belongs to its upper ramification group, using the canonical extended valuation
-(Serre, *Local Fields*, IV §3, Proposition 14). -/
+(Serre, _Local Fields_, IV §3, Proposition 14). -/
 def localAbsoluteUpperRamificationGroup
     (v : RamificationIndexDomain) : Subgroup (Field.absoluteGaloisGroup K) :=
   ⨅ M : FiniteGaloisIntermediateField K (AlgebraicClosure K),
@@ -118,7 +130,8 @@ def localAbsoluteUpperRamificationGroup
       (AlgEquiv.restrictNormalHom M : Field.absoluteGaloisGroup K →* (M ≃ₐ[K] M))
 
 /-- The absolute upper ramification group is the intersection, over all finite Galois intermediate
-fields of `AlgebraicClosure K / K`, of the preimages of the finite upper ramification groups. -/
+fields of {name}`AlgebraicClosure` $`K` over $`K`, of the preimages of the finite upper ramification
+groups. -/
 theorem localAbsoluteUpperRamificationGroup_def (v : RamificationIndexDomain) :
     localAbsoluteUpperRamificationGroup K v =
       ⨅ M : FiniteGaloisIntermediateField K (AlgebraicClosure K),
@@ -127,8 +140,9 @@ theorem localAbsoluteUpperRamificationGroup_def (v : RamificationIndexDomain) :
   (rfl)
 
 variable {K} in
-/-- Membership in `localAbsoluteUpperRamificationGroup K v` in terms of
-`FiniteGaloisIntermediateField`s equipped with the canonical induced local-field structures. -/
+/-- Membership in {lean}`localAbsoluteUpperRamificationGroup K v` in terms of
+{name}`FiniteGaloisIntermediateField`s equipped with the canonical induced local-field structures.
+-/
 theorem mem_localAbsoluteUpperRamificationGroup_iff_forall_finiteGalois
     {v : RamificationIndexDomain} {σ : Field.absoluteGaloisGroup K} :
     σ ∈ localAbsoluteUpperRamificationGroup K v ↔
@@ -146,9 +160,11 @@ theorem mem_localAbsoluteUpperRamificationGroup_iff_forall_finiteGalois
   rfl
 
 variable {K} in
-/-- **Restriction to any compatible finite Galois subextension.** For any compatible local-field
-structure on a finite Galois intermediate field `L` of `AlgebraicClosure K / K`, an element of
-`localAbsoluteUpperRamificationGroup K v` restricts into `upperRamificationGroup K L v`. -/
+/-- *Restriction to any compatible finite Galois subextension.* For any compatible local-field
+structure on a finite Galois intermediate field {lean}`L` of {name}`AlgebraicClosure` $`K` over
+$`K`, an element of {lean}`localAbsoluteUpperRamificationGroup K v` restricts into
+{lean}`upperRamificationGroup K L v`.
+-/
 theorem restrictNormal_mem_upperRamificationGroup
     (L : IntermediateField K (AlgebraicClosure K)) [Module.Finite K L] [IsGalois K L]
     [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [ValuativeExtension K L]
@@ -159,10 +175,11 @@ theorem restrictNormal_mem_upperRamificationGroup
   rwa [finiteGaloisUpperRamificationGroup_eq K (AlgebraicClosure K) L v] at hM
 
 variable {K} in
-/-- **Inverse-limit characterization across arbitrary compatible local-field structures.** An
-automorphism `σ ∈ G_K` lies in `localAbsoluteUpperRamificationGroup K v` if and only if, for every
-finite Galois subextension `L` of `AlgebraicClosure K / K` and every compatible local-field
-structure on `L`, its restriction to `L` lies in `upperRamificationGroup K L v`. -/
+/-- *Inverse-limit characterization across arbitrary compatible local-field structures.* An
+automorphism $`\sigma \in G_K` lies in {lean}`localAbsoluteUpperRamificationGroup K v` if and only
+if, for every finite Galois subextension $`L` of {name}`AlgebraicClosure` $`K` over $`K` and every
+compatible local-field structure on $`L`, its restriction to $`L` lies in
+$`\operatorname{upperRamificationGroup}(K, L, v)`. -/
 theorem mem_localAbsoluteUpperRamificationGroup_iff
     {v : RamificationIndexDomain} {σ : Field.absoluteGaloisGroup K} :
     σ ∈ localAbsoluteUpperRamificationGroup K v ↔
@@ -180,15 +197,15 @@ theorem mem_localAbsoluteUpperRamificationGroup_iff
   rw [finiteGaloisUpperRamificationGroup_def]
   exact h M.toIntermediateField
 
-/-- **Every absolute upper ramification group is normal** in `Field.absoluteGaloisGroup K`. -/
+/-- *Every absolute upper ramification group is normal* in {lean}`Field.absoluteGaloisGroup K`. -/
 instance localAbsoluteUpperRamificationGroup_normal (v : RamificationIndexDomain) :
     (localAbsoluteUpperRamificationGroup K v).Normal := by
   rw [localAbsoluteUpperRamificationGroup_def]
   exact Subgroup.normal_iInf_normal fun M ↦
     (instNormalFiniteGaloisUpperRamificationGroup K (AlgebraicClosure K) M v).comap _
 
-/-- **Every absolute upper ramification group is closed** in the Krull topology on
-`Field.absoluteGaloisGroup K`. -/
+/-- *Every absolute upper ramification group is closed* in the Krull topology on
+{lean}`Field.absoluteGaloisGroup K`. -/
 theorem isClosed_localAbsoluteUpperRamificationGroup (v : RamificationIndexDomain) :
     IsClosed (localAbsoluteUpperRamificationGroup K v : Set (Field.absoluteGaloisGroup K)) := by
   rw [localAbsoluteUpperRamificationGroup_def]
@@ -197,8 +214,8 @@ theorem isClosed_localAbsoluteUpperRamificationGroup (v : RamificationIndexDomai
   exact isClosed_iInf_comap_restrictNormalHom
     (fun M ↦ finiteGaloisUpperRamificationGroup K (AlgebraicClosure K) M v)
 
-/-- **The image of `localAbsoluteUpperRamificationGroup K v` in `G_K^ab` is closed**, as the
-continuous image of a closed subgroup of the compact group `G_K`. -/
+/-- *The image of {lean}`localAbsoluteUpperRamificationGroup K v` in $`G_K^{\mathrm{ab}}` is
+closed*, as the continuous image of a closed subgroup of the compact group $`G_K`. -/
 theorem isClosed_map_mk'_localAbsoluteUpperRamificationGroup (v : RamificationIndexDomain) :
     IsClosed
       (((localAbsoluteUpperRamificationGroup K v).map
@@ -208,7 +225,7 @@ theorem isClosed_map_mk'_localAbsoluteUpperRamificationGroup (v : RamificationIn
   Subgroup.isClosed_map (isClosed_localAbsoluteUpperRamificationGroup K v).isCompact _
     QuotientGroup.continuous_mk
 
-/-- **The absolute upper ramification filtration is decreasing.** -/
+/-- *The absolute upper ramification filtration is decreasing.* -/
 theorem localAbsoluteUpperRamificationGroup_antitone :
     Antitone (localAbsoluteUpperRamificationGroup K) := by
   intro v w hvw σ hσ
@@ -224,7 +241,7 @@ section FiniteLevel
 
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Absolute upper ramification groups surject onto `finiteGaloisUpperRamificationGroup`.** -/
+/-- *Absolute upper ramification groups surject onto {name}`finiteGaloisUpperRamificationGroup`.* -/
 @[simp]
 theorem map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois
     (M : FiniteGaloisIntermediateField K (AlgebraicClosure K)) (v : RamificationIndexDomain) :
@@ -238,10 +255,10 @@ theorem map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois
     (fun N ↦ finiteGaloisUpperRamificationGroup K (AlgebraicClosure K) N v)
     (fun _ _ h ↦ map_restrictNormalHom_finiteGaloisUpperRamificationGroup K _ h v) M
 
-/-- **Absolute upper ramification groups surject onto finite upper ramification groups.** For every
-compatible local-field structure on a finite Galois intermediate field `L` of
-`AlgebraicClosure K / K` and every `v ≥ -1`, restriction maps
-`localAbsoluteUpperRamificationGroup K v` onto `upperRamificationGroup K L v`. -/
+/-- *Absolute upper ramification groups surject onto finite upper ramification groups.* For every
+compatible local-field structure on a finite Galois intermediate field {lean}`L` of
+{name}`AlgebraicClosure` $`K` over $`K` and every $`v \ge -1`, restriction maps
+{lean}`localAbsoluteUpperRamificationGroup K v` onto {lean}`upperRamificationGroup K L v`. -/
 @[simp]
 theorem map_restrictNormalHom_localAbsoluteUpperRamificationGroup
     (L : IntermediateField K (AlgebraicClosure K)) [Module.Finite K L] [IsGalois K L]
@@ -252,8 +269,8 @@ theorem map_restrictNormalHom_localAbsoluteUpperRamificationGroup
   rw [← finiteGaloisUpperRamificationGroup_eq K (AlgebraicClosure K) L v]
   exact map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois ⟨L⟩ v
 
-/-- Every element of a finite upper ramification group `Gal(L/K)^v` lifts to
-`localAbsoluteUpperRamificationGroup K v`. -/
+/-- Every element of a finite upper ramification group $`\operatorname{Gal}(L/K)^v` lifts to
+{lean}`localAbsoluteUpperRamificationGroup K v`. -/
 theorem exists_mem_localAbsoluteUpperRamificationGroup_restrictNormal_eq
     (L : IntermediateField K (AlgebraicClosure K)) [Module.Finite K L] [IsGalois K L]
     [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [ValuativeExtension K L]
@@ -269,7 +286,7 @@ section SpecialValues
 
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **At `-1`, the absolute upper ramification group is the whole absolute Galois group.** -/
+/-- *At $`-1`, the absolute upper ramification group is the whole absolute Galois group.* -/
 @[simp]
 theorem localAbsoluteUpperRamificationGroup_neg_one :
     localAbsoluteUpperRamificationGroup K ⟨-1, le_rfl⟩ = ⊤ := by
@@ -288,7 +305,7 @@ theorem localAbsoluteUpperRamificationGroup_neg_one :
     lowerRamificationGroup_eq_top_of_le_neg_one K M le_rfl]
   exact Subgroup.mem_top _
 
-/-- **At `0`, the absolute upper ramification group is the inertia subgroup `I_K`.** -/
+/-- *At $`0`, the absolute upper ramification group is the inertia subgroup $`I_K`.* -/
 @[simp]
 theorem localAbsoluteUpperRamificationGroup_zero :
     localAbsoluteUpperRamificationGroup K ⟨0, by norm_num⟩ = inertiaSubgroup K := by
@@ -319,14 +336,14 @@ theorem localAbsoluteUpperRamificationGroup_zero :
       Subtype.coe_mk, h0, lowerRamificationGroupReal_intCast]
     exact restrictNormal_mem_lowerRamificationGroup_zero M.toIntermediateField hσ
 
-/-- For nonnegative `v`, `G_K^v` is contained in the inertia subgroup `I_K`. -/
+/-- For nonnegative {lean}`v`, $`G_K^v` is contained in the inertia subgroup $`I_K`. -/
 theorem localAbsoluteUpperRamificationGroup_le_inertiaSubgroup
     {v : RamificationIndexDomain} (hv : 0 ≤ (v : ℝ)) :
     localAbsoluteUpperRamificationGroup K v ≤ inertiaSubgroup K := by
   rw [← localAbsoluteUpperRamificationGroup_zero K]
   exact localAbsoluteUpperRamificationGroup_antitone K (Subtype.mk_le_mk.2 hv)
 
-/-- For strictly positive `v`, `G_K^v` is contained in the wild inertia subgroup `P_K`. -/
+/-- For strictly positive {lean}`v`, $`G_K^v` is contained in the wild inertia subgroup $`P_K`. -/
 theorem localAbsoluteUpperRamificationGroup_le_wildInertiaSubgroup
     {v : RamificationIndexDomain} (hv : 0 < (v : ℝ)) :
     localAbsoluteUpperRamificationGroup K v ≤ wildInertiaSubgroup K := by
@@ -347,7 +364,7 @@ theorem localAbsoluteUpperRamificationGroup_le_wildInertiaSubgroup
     Int.lt_ceil.2 (by rwa [Int.cast_zero])
   exact lowerRamificationGroup_antitone K M (by omega : (1 : ℤ) ≤ ⌈(inverseHerbrand K M v : ℝ)⌉) hσM
 
-/-- Because the filtration is decreasing, the union of `G_K^v` over `v > 0` is already a subgroup,
+/-- Because the filtration is decreasing, the union of $`G_K^v` over $`v > 0` is already a subgroup,
 equal to their supremum. -/
 theorem coe_biSup_pos_localAbsoluteUpperRamificationGroup :
     ((⨆ (v : RamificationIndexDomain) (_ : 0 < (v : ℝ)),
@@ -368,7 +385,7 @@ theorem coe_biSup_pos_localAbsoluteUpperRamificationGroup :
   ext σ
   simp [PosIdx]
 
-/-- **Wild inertia is the topological closure of the positive-depth upper ramification groups.** -/
+/-- *Wild inertia is the topological closure of the positive-depth upper ramification groups.* -/
 @[simp]
 theorem topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup :
     (⨆ (v : RamificationIndexDomain) (_ : 0 < (v : ℝ)),
@@ -400,8 +417,8 @@ theorem topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup :
     exact ⟨τ, le_iSup₂ (f := fun (v : RamificationIndexDomain) (_ : 0 < (v : ℝ)) ↦
       localAbsoluteUpperRamificationGroup K v) vM hvM hτ, hτσ⟩
 
-/-- Set-level form of `topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup`: the
-topological closure of `⋃_{v > 0} G_K^v` is the wild inertia subgroup. -/
+/-- Set-level form of {name}`topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup`: the
+topological closure of $`\bigcup_{v > 0} G_K^v` is the wild inertia subgroup. -/
 theorem closure_biUnion_pos_localAbsoluteUpperRamificationGroup :
     closure (⋃ (v : RamificationIndexDomain) (_ : 0 < (v : ℝ)),
         (localAbsoluteUpperRamificationGroup K v : Set (Field.absoluteGaloisGroup K))) =
@@ -409,7 +426,7 @@ theorem closure_biUnion_pos_localAbsoluteUpperRamificationGroup :
   rw [← coe_biSup_pos_localAbsoluteUpperRamificationGroup, ← Subgroup.topologicalClosure_coe,
     topologicalClosure_biSup_pos_localAbsoluteUpperRamificationGroup]
 
-/-- **The intersection of the absolute upper ramification groups at natural indices is trivial.** -/
+/-- *The intersection of the absolute upper ramification groups at natural indices is trivial.* -/
 @[simp]
 theorem iInf_natCast_localAbsoluteUpperRamificationGroup :
     (⨅ n : ℕ, localAbsoluteUpperRamificationGroup K
@@ -446,7 +463,7 @@ theorem iInf_natCast_localAbsoluteUpperRamificationGroup :
       (by rw [hσN, AlgEquiv.one_apply]; rfl)
   exact (coe_absoluteGaloisGroupRestrictEquiv_apply K σ₀ x).trans hfix
 
-/-- **The intersection of all absolute upper ramification groups is trivial.** -/
+/-- *The intersection of all absolute upper ramification groups is trivial.* -/
 @[simp]
 theorem iInf_localAbsoluteUpperRamificationGroup :
     ⨅ v : RamificationIndexDomain, localAbsoluteUpperRamificationGroup K v = ⊥ := by
@@ -546,10 +563,11 @@ private theorem exists_restrictNormal_eq_and_mem_finiteGaloisUpperRamificationGr
   rw [MonoidHom.prod_apply, Prod.mk.injEq] at hσ
   exact ⟨σ, hσ.1, hσ.2.symm ▸ hρN⟩
 
-/-- **Quotient upper filtration on any normal intermediate extension.** Let `E` be a normal
-intermediate field of `AlgebraicClosure K / K` (possibly infinite or inseparable). Restriction from
-`G_K` to `Gal(E/K)` maps `localAbsoluteUpperRamificationGroup K v` onto the intersection of the
-preimages of `Gal(M/K)^v` as `M` ranges over the finite Galois intermediate fields of `E/K`. -/
+/-- *Quotient upper filtration on any normal intermediate extension.* Let {lean}`E` be a normal
+intermediate field of {name}`AlgebraicClosure` $`K` over $`K` (possibly infinite or inseparable).
+Restriction from $`G_K` to $`\operatorname{Gal}(E/K)` maps
+{lean}`localAbsoluteUpperRamificationGroup K v` onto the intersection of the preimages of
+$`\operatorname{Gal}(M/K)^v` as $`M` ranges over the finite Galois intermediate fields of $`E/K`. -/
 theorem map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf
     (E : IntermediateField K (AlgebraicClosure K)) [Normal K E]
     (v : RamificationIndexDomain) :
@@ -594,8 +612,8 @@ variable {K K' : Type*}
   [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [Field K'] [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K']
 
-/-- Forward inclusion along a valuation-preserving isomorphism `e : K ≃+* K'` extended to
-`e' : AlgebraicClosure K ≃+* AlgebraicClosure K'`. -/
+/-- Forward inclusion along a valuation-preserving isomorphism {lean}`e : K ≃+* K'` extended to
+{lean}`e' : AlgebraicClosure K ≃+* AlgebraicClosure K'`. -/
 private theorem mem_localAbsoluteUpperRamificationGroup_of_vle_iff
     (e : K ≃+* K') (he : ∀ a b : K, e a ≤ᵥ e b ↔ a ≤ᵥ b)
     (e' : AlgebraicClosure K ≃+* AlgebraicClosure K')
@@ -656,11 +674,12 @@ private theorem mem_localAbsoluteUpperRamificationGroup_of_vle_iff
     happly.symm)
   rw [IntermediateField.algebraMap_apply, hy, hsymm, hσσ', e'.apply_symm_apply]
 
-/-- **Naturality of membership in `localAbsoluteUpperRamificationGroup` under valuation-preserving
-field isomorphisms.** Let `e : K ≃+* K'` be a valuation-preserving ring isomorphism of
-nonarchimedean local fields and `e' : AlgebraicClosure K ≃+* AlgebraicClosure K'` any ring
-isomorphism extending `e`. If `σ` and `σ'` are intertwined by `e'`, then
-`σ ∈ G_K^v ↔ σ' ∈ G_{K'}^v`. -/
+/-- *Naturality of membership in {name}`localAbsoluteUpperRamificationGroup` under
+valuation-preserving field isomorphisms.* Let {lean}`e : K ≃+* K'` be a valuation-preserving ring
+isomorphism of nonarchimedean local fields and
+{lean}`e' : AlgebraicClosure K ≃+* AlgebraicClosure K'` any ring isomorphism extending {lean}`e`. If
+{lean}`σ` and {lean}`σ'` are intertwined by {lean}`e'`, then
+$`\sigma \in G_K^v \leftrightarrow \sigma' \in G_{K'}^v`. -/
 theorem mem_localAbsoluteUpperRamificationGroup_iff_of_vle_iff
     (e : K ≃+* K') (he : ∀ a b : K, e a ≤ᵥ e b ↔ a ≤ᵥ b)
     (e' : AlgebraicClosure K ≃+* AlgebraicClosure K')
@@ -686,10 +705,11 @@ theorem mem_localAbsoluteUpperRamificationGroup_iff_of_vle_iff
   exact ⟨mem_localAbsoluteUpperRamificationGroup_of_vle_iff e he e' he' hσσ',
     mem_localAbsoluteUpperRamificationGroup_of_vle_iff e.symm hvle_symm e'.symm he'_symm hσσ'_symm⟩
 
-/-- **Naturality of membership in `localAbsoluteUpperRamificationGroup` under continuous field
-isomorphisms.** Let `e : K ≃+* K'` be a continuous ring isomorphism of nonarchimedean local fields
-and `e' : AlgebraicClosure K ≃+* AlgebraicClosure K'` any ring isomorphism extending `e`. If `σ`
-and `σ'` are intertwined by `e'`, then `σ ∈ G_K^v ↔ σ' ∈ G_{K'}^v`. -/
+/-- *Naturality of membership in {name}`localAbsoluteUpperRamificationGroup` under continuous field
+isomorphisms.* Let {lean}`e : K ≃+* K'` be a continuous ring isomorphism of nonarchimedean local
+fields and {lean}`e' : AlgebraicClosure K ≃+* AlgebraicClosure K'` any ring isomorphism extending
+{lean}`e`. If {lean}`σ` and {lean}`σ'` are intertwined by {lean}`e'`, then
+$`\sigma \in G_K^v \leftrightarrow \sigma' \in G_{K'}^v`. -/
 theorem mem_localAbsoluteUpperRamificationGroup_iff_of_ringEquiv
     (e : K ≃+* K') (he : Continuous e)
     (e' : AlgebraicClosure K ≃+* AlgebraicClosure K')
@@ -705,8 +725,8 @@ theorem mem_localAbsoluteUpperRamificationGroup_iff_of_ringEquiv
   mem_localAbsoluteUpperRamificationGroup_iff_of_vle_iff e
     (e.toRingHom.map_vle_map_iff_of_continuous he) e' he' hσσ'
 
-/-- **Pullback along `Field.absoluteGaloisGroup.mapOfAlgebra` preserves the absolute upper
-filtration** along any continuous field isomorphism `K →+* K'` and compatible embedding of
+/-- *Pullback along {name}`Field.absoluteGaloisGroup.mapOfAlgebra` preserves the absolute upper
+filtration* along any continuous field isomorphism {lean}`K →+* K'` and compatible embedding of
 algebraic closures. -/
 theorem comap_absoluteGaloisGroup_mapOfAlgebra_localAbsoluteUpperRamificationGroup
     [Algebra K K'] [Algebra (AlgebraicClosure K) (AlgebraicClosure K')]
@@ -733,8 +753,8 @@ theorem comap_absoluteGaloisGroup_mapOfAlgebra_localAbsoluteUpperRamificationGro
   exact mem_localAbsoluteUpperRamificationGroup_iff_of_ringEquiv e hcont e' he' fun y ↦
     absoluteGaloisGroup_mapOfAlgebra_commutes K K' g' y
 
-/-- **Pullback along `Field.absoluteGaloisGroup.map` preserves the absolute upper filtration**
-for any bijective continuous ring homomorphism `f : K →+* K'`. -/
+/-- *Pullback along {name}`Field.absoluteGaloisGroup.map` preserves the absolute upper filtration*
+for any bijective continuous ring homomorphism {lean}`f : K →+* K'`. -/
 theorem comap_absoluteGaloisGroup_map_localAbsoluteUpperRamificationGroup
     {f : K →+* K'} (hf : Function.Bijective f) (hcont : Continuous f)
     (v : RamificationIndexDomain) :
@@ -748,7 +768,7 @@ theorem comap_absoluteGaloisGroup_map_localAbsoluteUpperRamificationGroup
       ((IsAlgClosed.lift : AlgebraicClosure K →ₐ[K] AlgebraicClosure K').commutes c).symm
   exact comap_absoluteGaloisGroup_mapOfAlgebra_localAbsoluteUpperRamificationGroup hf hcont v
 
-/-- **Transport along `TauCeti.absoluteGaloisGroupMapEquiv` maps `G_{K'}^v` onto `G_K^v`.** -/
+/-- *Transport along {name}`TauCeti.absoluteGaloisGroupMapEquiv` maps $`G_{K'}^v` onto $`G_K^v`.* -/
 @[simp]
 theorem map_absoluteGaloisGroupMapEquiv_localAbsoluteUpperRamificationGroup
     (e : K ≃+* K') (he : Continuous e) (v : RamificationIndexDomain) :

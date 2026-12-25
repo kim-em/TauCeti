@@ -10,24 +10,27 @@ public import TauCeti.NumberTheory.ClassFieldTheory.MuNRep
 public import TauCeti.NumberTheory.LocalField.InertiaDegree
 public import TauCeti.NumberTheory.LocalField.Padic
 
+set_option doc.verso true
+
 /-!
 # Degree-one local Galois cohomology with trivial coefficients
 
-For a nonarchimedean local field `K` and a prime `p` invertible in `K`, the continuous
-cohomology `H¹(G_K, 𝔽_p)` is finite and hence finite-dimensional. If `K` contains a primitive
-`p`th root of unity, Kummer theory shows that it is nontrivial, and of dimension two when `p` is
-moreover invertible in the valuation ring `𝒪[K]`. If `K` is a finite compatible
-extension of `ℚ_[p]` containing a primitive `p`th root of unity, its dimension is
-`[K : ℚ_[p]] + 2`: Kummer theory identifies it with `Kˣ/(Kˣ)^p`, which for every finite
-compatible extension of `ℚ_[p]` has `p · #μ_p(K) · p ^ [K : ℚ_[p]]` elements.
+For a nonarchimedean local field $`K` and a prime $`p` invertible in $`K`, the continuous cohomology
+$`H^1(G_K, \mathbb{F}_p)` is finite and hence finite-dimensional. If $`K` contains a primitive
+$`p`th root of unity, Kummer theory shows that it is nontrivial, and of dimension two when $`p` is
+moreover invertible in the valuation ring $`\mathcal{O}[K]`. If $`K` is a finite compatible
+extension of $`\mathbb{Q}_p` containing a primitive $`p`th root of unity, its dimension is
+$`[K : \mathbb{Q}_p] + 2`: Kummer theory identifies it with $`K^x/(K^x)^p`, which for every finite
+compatible extension of $`\mathbb{Q}_p` has $`p \cdot \#\mu_p(K) \cdot p^{[K : \mathbb{Q}_p]}`
+elements.
 
-These degree-one counts are the arithmetic input to generator ranks of maximal pro-`p`
+These degree-one counts are the arithmetic input to generator ranks of maximal pro-$`p`
 Galois quotients.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., VII §3.
-* J.-P. Serre, *Galois Cohomology*, II §5.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., VII §3.
+* J.-P. Serre, _Galois Cohomology_, II §5.2.
 -/
 
 public section
@@ -42,9 +45,9 @@ variable (p : ℕ) [Fact p.Prime] (K : Type u) [Field K] [ValuativeRel K]
   [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
 omit [Fact p.Prime] in
-/-- Degree-one absolute Galois cohomology with trivial `ℤ/p` coefficients is finite when
-`p` is nonzero in the local field, even when `p` is not prime. At prime `p`, this also supplies
-its finite-dimensionality over `𝔽_p`. -/
+/-- Degree-one absolute Galois cohomology with trivial $`\mathbb{Z}/p` coefficients is finite when
+{lean}`p` is nonzero in the local field, even when {lean}`p` is not prime. At prime {lean}`p`, this
+also supplies its finite-dimensionality over $`\mathbb{F}_p`. -/
 instance finite_cohomFp_one_absoluteGaloisGroup [NeZero (p : K)] :
     Finite (cohomFp p (Field.absoluteGaloisGroup K) 1) := by
   have : NeZero p := ⟨fun h ↦ NeZero.ne (p : K) (by simp [h])⟩
@@ -53,9 +56,9 @@ instance finite_cohomFp_one_absoluteGaloisGroup [NeZero (p : K)] :
     (isSmoothDiscrete_trivialFp p (Field.absoluteGaloisGroup K)) (by omega)
 
 omit [Fact p.Prime] in
-/-- If the local field contains a primitive `p`th root of unity with `1 < p`, then
-`H¹(G_K, ℤ/p)` with trivial coefficients is nontrivial: by Kummer theory it has as many elements
-as `Kˣ/(Kˣ)^p`, a nonzero multiple of `p`. -/
+/-- If the local field contains a primitive {lean}`p`th root of unity with $`1 < p`, then
+$`H^1(G_K, \mathbb{Z}/p)` with trivial coefficients is nontrivial: by Kummer theory it has as many
+elements as $`K^x/(K^x)^p`, a nonzero multiple of {lean}`p`. -/
 theorem nontrivial_cohomFp_one_absoluteGaloisGroup_of_isPrimitiveRoot [Fact (1 < p)] {ζ : K}
     (hζ : IsPrimitiveRoot ζ p) : Nontrivial (cohomFp p (Field.absoluteGaloisGroup K) 1) := by
   have hp : 1 < p := Fact.out
@@ -67,9 +70,10 @@ theorem nontrivial_cohomFp_one_absoluteGaloisGroup_of_isPrimitiveRoot [Fact (1 <
   rw [← Finite.one_lt_card_iff_nontrivial]
   exact hp.trans_le (Nat.le_of_dvd Nat.card_pos (Dvd.intro _ hcard.symm))
 
-/-- For a finite compatible extension `K` of `ℚ_[p]`, the group `Kˣ/(Kˣ)^p` of `p`th power classes
-has `p · #μ_p(K) · p ^ [K : ℚ_[p]]` elements: the residue-field factor of the local count is
-`p ^ (f · e)`, with `f · e = [K : ℚ_[p]]`. -/
+/-- For a finite compatible extension {lean}`K` of $`\mathbb{Q}_p`, the group $`K^x/(K^x)^p` of
+{lean}`p`th power classes has $`p \cdot \#\mu_p(K) \cdot p^{[K : \mathbb{Q}_p]}` elements: the
+residue-field factor of the local count is $`p^{f \cdot e}`, with $`f \cdot e = [K : \mathbb{Q}_p]`.
+-/
 theorem natCard_powerClassQuotient_eq_mul_pow_finrank
     [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K] :
     Nat.card (powerClassQuotient Kˣ p) =
@@ -86,9 +90,9 @@ theorem natCard_powerClassQuotient_eq_mul_pow_finrank
     Padic.natCard_residueField, ← ramificationIndex_mul_inertiaDegree ℚ_[p] K]
   ring
 
-/-- **Away from the residue characteristic, `H¹(G_K, 𝔽_p)` has dimension two when
-`μ_p ⊆ K`.** This follows from Kummer theory: `H¹(G_K, 𝔽_p)` has as many elements
-as `Kˣ/(Kˣ)^p`, whose order is `p · #μ_p(K) = p²`. -/
+/-- *Away from the residue characteristic, $`H^1(G_K, \mathbb{F}_p)` has dimension two when
+$`\mu_p \subseteq K`.* This follows from Kummer theory: $`H^1(G_K, \mathbb{F}_p)` has as many
+elements as $`K^x/(K^x)^p`, whose order is $`p \cdot \#\mu_p(K) = p^2`. -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_exists_isPrimitiveRoot
     (hpK : IsUnit ((p : ℕ) : 𝒪[K])) (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) = 2 := by
@@ -103,8 +107,8 @@ theorem finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_exists_isPrimitiveR
   refine Nat.pow_right_injective (Fact.out : p.Prime).two_le ?_
   simpa [pow_two] using hfin.symm
 
-/-- If a finite compatible extension of `ℚ_[p]` contains `μ_p`, then
-`dim H¹(G_K, 𝔽_p) = [K : ℚ_[p]] + 2`. -/
+/-- If a finite compatible extension of $`\mathbb{Q}_p` contains $`\mu_p`, then
+$`\dim H^1(G_K, \mathbb{F}_p) = [K : \mathbb{Q}_p] + 2`. -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_of_exists_isPrimitiveRoot
     [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K]
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p) :

@@ -15,51 +15,62 @@ import TauCeti.Data.Real.Pigeonhole
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Local
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The window form of the logarithmic derivative of the Riemann zeta function
 
-There is an absolute constant `C` such that for every `s ≠ 1` with `-1 ≤ Re s ≤ 2` and
-`ζ(s) ≠ 0`,
-`‖ζ′/ζ(s) + 1/(s - 1) - ∑ m(ρ)/(s - ρ)‖ ≤ C log(|Im s| + 2)`,
-the sum running over the zeros `ρ` of `ζ` with `0 < Re ρ < 1` and `|Im ρ - Im s| ≤ 1`, weighted
-by their analytic order `m(ρ)`.
+There is an absolute constant $`C` such that for every $`s \ne 1` with
+$`-1 \le \operatorname{Re} s \le 2` and $`\zeta(s) \ne 0`,
+$`\|\zeta'/\zeta(s) + 1/(s - 1) - \sum m(\rho)/(s - \rho)\| \le C \log(|\operatorname{Im} s| + 2)`,
+the sum running over the zeros $`\rho` of $`\zeta` with $`0 < \operatorname{Re} \rho < 1` and
+$`|\operatorname{Im} \rho - \operatorname{Im} s| \le 1`, weighted by their analytic order
+$`m(\rho)`.
 
 ## Main results
 
-* `TauCeti.exists_finsum_analyticOrderAt_riemannZeta_le`: the zeros of `ζ` in a closed disc of
-  fixed radius centred on a vertical line, counted with order, number `O(log(|Im s₀| + 2))`.
-  `TauCeti.exists_sum_analyticOrderAt_riemannZetaZerosClosedBall_le` gives the `Finset` bound.
-* `TauCeti.riemannZetaZerosClosedBall`: the zeros of `ζ` in a closed disc, as a `Finset`, and
-  `TauCeti.finsum_window_eq_sum_filter`, which turns a sum over the zeros of a window into a
-  `Finset` sum over any finite set containing them, such as the disc of radius `4` about
-  `2 + i t` (`TauCeti.finsum_window_eq_sum_riemannZetaZerosClosedBall`).
-* `TauCeti.riemannZeta_logDeriv_window`: the window form of the local expansion of `ζ′/ζ`.
-* `TauCeti.riemannZeta_safe_height`: every `[T, T + 1]` with `T ≥ 2` contains a height `T′` with
-  `ζ(σ ± i T′) ≠ 0` and `‖ζ′/ζ(σ ± i T′)‖ ≤ C log² (T + 2)` for `-1 ≤ σ ≤ 2`.
+* {forward}`TauCeti.exists_finsum_analyticOrderAt_riemannZeta_le`: the zeros of $`\zeta` in a closed
+  disc of fixed radius centred on a vertical line, counted with order, number
+  $`O(\log(|\operatorname{Im} s_0| + 2))`.
+  {forward}`TauCeti.exists_sum_analyticOrderAt_riemannZetaZerosClosedBall_le` gives the
+  {name}`Finset` bound.
+* {forward}`TauCeti.riemannZetaZerosClosedBall`: the zeros of $`\zeta` in a closed disc, as a
+  {name}`Finset`, and {forward}`TauCeti.finsum_window_eq_sum_filter`, which turns a sum over the
+  zeros of a window into a {name}`Finset` sum over any finite set containing them, such as the disc
+  of radius $`4` about $`2 + i t`
+  ({forward}`TauCeti.finsum_window_eq_sum_riemannZetaZerosClosedBall`).
+* {forward}`TauCeti.riemannZeta_logDeriv_window`: the window form of the local expansion of
+  $`\zeta'/\zeta`.
+* {forward}`TauCeti.riemannZeta_safe_height`: every $`[T, T + 1]` with $`T \ge 2` contains a height
+  $`T'` with $`\zeta(\sigma \pm i T') \ne 0` and
+  $`\|\zeta'/\zeta(\sigma \pm i T')\| \le C \log^2 (T + 2)` for $`-1 \le \sigma \le 2`.
 
 ## Implementation notes
 
 The zero count is Jensen's bound
-`AnalyticOnNhd.sum_divisor_le_log_div_log_of_closedBall_subset` for the entire function
-`(s - 1) ζ(s)` on a disc centred on the line `Re s = 2`, with the relative growth bound
-`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_mul`. The window form applies the local
-expansion `TauCeti.riemannZeta_local_logDeriv` with centre `s₀ = 2 + i Im s` and radii `3 < 4`.
-Every zero of the window lies in the disc of radius `4`. Every other zero of `ζ` is at distance at
-least `1` from `s`: zeros with `Re ρ ≤ 0` are the trivial zeros `-2, -4, …`
-(`riemannZeta_eq_zero_iff_of_re_nonpos`), there are none with `Re ρ ≥ 1`, and the rest have
-`|Im ρ - Im s| > 1`. So the zeros of the disc outside the window contribute at most their count.
+{name}`AnalyticOnNhd.sum_divisor_le_log_div_log_of_closedBall_subset` for the entire function
+$`(s - 1) \zeta(s)` on a disc centred on the line $`\operatorname{Re} s = 2`, with the relative
+growth bound {name}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_mul`. The window form applies
+the local expansion {name}`TauCeti.riemannZeta_local_logDeriv` with centre
+$`s_0 = 2 + i \operatorname{Im} s` and radii $`3 < 4`. Every zero of the window lies in the disc of
+radius $`4`. Every other zero of $`\zeta` is at distance at least $`1` from $`s`: zeros with
+$`\operatorname{Re} \rho \le 0` are the trivial zeros $`-2, -4, \ldots`
+({name}`riemannZeta_eq_zero_iff_of_re_nonpos`), there are none with $`\operatorname{Re} \rho \ge 1`,
+and the rest have $`|\operatorname{Im} \rho - \operatorname{Im} s| > 1`. So the zeros of the disc
+outside the window contribute at most their count.
 
-For the safe height, the zeros of the windows about the points `σ ± i T′` with `T ≤ T′ ≤ T + 1`
-lie in the two discs of radius `4` about `2 ± i T`. They number `K = O(log (T + 2))` with order,
-so their ordinates take at most `K` absolute values, and the pigeonhole lemma
-`TauCeti.exists_mem_Icc_forall_le_abs_sub` gives `T′ ∈ [T, T + 1]` at distance at least
-`1 / (2 (K + 1))` from all of them. At such a height `ζ` has no zero on the horizontal segments,
-and the window sum is at most `2 K (K + 1) = O(log² (T + 2))`.
+For the safe height, the zeros of the windows about the points $`\sigma \pm i T'` with
+$`T \le T' \le T + 1` lie in the two discs of radius $`4` about $`2 \pm i T`. They number
+$`K = O(\log (T + 2))` with order, so their ordinates take at most $`K` absolute values, and the
+pigeonhole lemma {name}`TauCeti.exists_mem_Icc_forall_le_abs_sub` gives $`T' \in [T, T + 1]` at
+distance at least $`1 / (2 (K + 1))` from all of them. At such a height $`\zeta` has no zero on the
+horizontal segments, and the window sum is at most $`2 K (K + 1) = O(\log^2 (T + 2))`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 8.6, pp.90–91,
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 8.6, pp.90–91,
   Lemma 11.2, p.113, and Lemma 11.4, pp.114–115.
 -/
 
@@ -69,18 +80,20 @@ open Complex DirichletCharacter Metric Set
 
 namespace TauCeti
 
-/-- The zeros of `ζ` in the closed disc of radius `R` about `c`, as a finite set. -/
+/-- The zeros of $`\zeta` in the closed disc of radius {lean}`R` about {lean}`c`, as a finite set.
+-/
 noncomputable def riemannZetaZerosClosedBall (c : ℂ) (R : ℝ) : Finset ℂ :=
   ((isCompact_closedBall c R).inter_riemannZetaZeros_finite).toFinset
 
-/-- Membership in `riemannZetaZerosClosedBall c R`: `z` is a zero of `ζ` with `‖z - c‖ ≤ R`. -/
+/-- Membership in {lean}`riemannZetaZerosClosedBall c R`: {lean}`z` is a zero of $`\zeta` with
+$`\|z - c\| \le R`. -/
 @[simp]
 theorem mem_riemannZetaZerosClosedBall {c z : ℂ} {R : ℝ} :
     z ∈ riemannZetaZerosClosedBall c R ↔ ‖z - c‖ ≤ R ∧ riemannZeta z = 0 := by
   simp [riemannZetaZerosClosedBall, dist_eq_norm, mem_riemannZetaZeros]
 
-/-- A sum over the zeros of `ζ` in a closed disc, as a `finsum` over a subtype, is the `Finset`
-sum over `riemannZetaZerosClosedBall`. -/
+/-- A sum over the zeros of $`\zeta` in a closed disc, as a {name}`finsum` over a subtype, is the
+{name}`Finset` sum over {name}`riemannZetaZerosClosedBall`. -/
 private theorem finsum_subtype_riemannZeta_eq_sum {M : Type*} [AddCommMonoid M] (c : ℂ) (R : ℝ)
     (f : ℂ → M) :
     ∑ᶠ ρ : {z : ℂ // ‖z - c‖ ≤ R ∧ riemannZeta z = 0}, f ρ =
@@ -88,14 +101,16 @@ private theorem finsum_subtype_riemannZeta_eq_sum {M : Type*} [AddCommMonoid M] 
   rw [finsum_subtype_eq_finsum_cond (f := f)]
   exact finsum_cond_eq_sum_of_cond_iff _ fun {z} _ ↦ mem_riemannZetaZerosClosedBall.symm
 
-/-- The distance from `s` to the point `2 + i Im s` of the line `Re = 2` is `|Re s - 2|`. -/
+/-- The distance from {lean}`s` to the point $`2 + i \operatorname{Im} s` of the line
+$`\operatorname{Re} = 2` is $`|\operatorname{Re} s - 2|`. -/
 private theorem norm_sub_two_add_im_mul_I (s : ℂ) : ‖s - (2 + s.im * I)‖ = |s.re - 2| := by
   have : s - (2 + s.im * I) = ((s.re - 2 : ℝ) : ℂ) := by apply Complex.ext <;> simp
   rw [this, Complex.norm_real, Real.norm_eq_abs]
 
-/-- **Counting zeros of `ζ` in discs.** For real `σ₀` and `r` there is a constant `C` such that
-for every centre `s₀` with `Re s₀ = σ₀`, the zeros of `ζ` in the closed disc of radius `r` about
-`s₀`, counted with analytic order, number at most `C log(|Im s₀| + 2)`. -/
+/-- *Counting zeros of $`\zeta` in discs.* For real {lean}`σ₀` and {lean}`r` there is a constant
+$`C` such that for every centre $`s_0` with $`\operatorname{Re} s_0 = \sigma_0`, the zeros of
+$`\zeta` in the closed disc of radius {lean}`r` about $`s_0`, counted with analytic order, number at
+most $`C \log(|\operatorname{Im} s_0| + 2)`. -/
 theorem exists_finsum_analyticOrderAt_riemannZeta_le (σ₀ r : ℝ) :
     ∃ C : ℝ, ∀ s₀ : ℂ, s₀.re = σ₀ →
       ∑ᶠ ρ : {z : ℂ // ‖z - s₀‖ ≤ r ∧ riemannZeta z = 0},
@@ -132,8 +147,8 @@ theorem exists_finsum_analyticOrderAt_riemannZeta_le (σ₀ r : ℝ) :
   calc _ ≤ D * Real.log (|s₀.im| + 2) / Real.log ((R + 1) / R) := by exact_mod_cast hdiv ▸ hJ
     _ = _ := by ring
 
-/-- The zeros in the closed disc of fixed radius `r` about `σ₀ + i t`, counted with analytic
-order as a `Finset` sum, number at most `C log(|t| + 2)` uniformly in `t`. -/
+/-- The zeros in the closed disc of fixed radius {lean}`r` about $`\sigma_0 + i t`, counted with
+analytic order as a {name}`Finset` sum, number at most $`C \log(|t| + 2)` uniformly in $`t`. -/
 theorem exists_sum_analyticOrderAt_riemannZetaZerosClosedBall_le (σ₀ r : ℝ) :
     ∃ C > (0 : ℝ), ∀ t : ℝ,
       ∑ z ∈ riemannZetaZerosClosedBall (σ₀ + t * I) r,
@@ -147,8 +162,9 @@ theorem exists_sum_analyticOrderAt_riemannZetaZerosClosedBall_le (σ₀ r : ℝ)
   exact hcount.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
     (Real.log_nonneg (by linarith [abs_nonneg t])))
 
-/-- A zero `ρ` of `ζ` outside the window `0 < Re ρ < 1`, `|Im ρ - Im s| ≤ 1` is at distance at
-least `1` from any `s` with `-1 ≤ Re s`. -/
+/-- A zero {lean}`ρ` of $`\zeta` outside the window $`0 < \operatorname{Re} \rho < 1`,
+$`|\operatorname{Im} \rho - \operatorname{Im} s| \le 1` is at distance at least $`1` from any
+{lean}`s` with $`-1 \le \operatorname{Re} s`. -/
 private theorem one_le_norm_sub_of_riemannZeta_eq_zero {s ρ : ℂ} (hs : -1 ≤ s.re)
     (hρ : riemannZeta ρ = 0) (hw : ¬(0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - s.im| ≤ 1)) :
     1 ≤ ‖s - ρ‖ := by
@@ -166,9 +182,9 @@ private theorem one_le_norm_sub_of_riemannZeta_eq_zero {s ρ : ℂ} (hs : -1 ≤
     exact this.le.trans (by simpa using abs_im_le_norm (s - ρ))
   · exact absurd hρ (riemannZeta_ne_zero_of_one_le_re h1)
 
-/-- Over a finite set `Z`, the zeros of `ζ` outside the window about `s` contribute at most their
-number, counted with order, to `∑ m(ρ)/(s - ρ)`, when `-1 ≤ Re s`. Points of `Z` that are not
-zeros have order `0`. -/
+/-- Over a finite set {lean}`Z`, the zeros of $`\zeta` outside the window about {lean}`s` contribute
+at most their number, counted with order, to $`\sum m(\rho)/(s - \rho)`, when
+$`-1 \le \operatorname{Re} s`. Points of {lean}`Z` that are not zeros have order $`0`. -/
 private theorem norm_sum_filter_not_window_le {s : ℂ} (hs : -1 ≤ s.re) (Z : Finset ℂ)
     [DecidablePred fun z : ℂ ↦ 0 < z.re ∧ z.re < 1 ∧ |z.im - s.im| ≤ 1] :
     ‖∑ z ∈ Z with ¬(0 < z.re ∧ z.re < 1 ∧ |z.im - s.im| ≤ 1),
@@ -182,8 +198,8 @@ private theorem norm_sum_filter_not_window_le {s : ℂ} (hs : -1 ≤ s.re) (Z : 
       (one_le_norm_sub_of_riemannZeta_eq_zero hs hζ (Finset.mem_filter.mp hz).2)
   · simp [analyticOrderAt_eq_zero.mpr (Or.inr hζ)]
 
-/-- A zero `ρ` of `ζ` with `|Re ρ - 2| ≤ 2` and `|Im ρ - t| ≤ 2` lies in the closed disc of
-radius `4` about `2 + i t`. -/
+/-- A zero {lean}`ρ` of $`\zeta` with $`|\operatorname{Re} \rho - 2| \le 2` and
+$`|\operatorname{Im} \rho - t| \le 2` lies in the closed disc of radius $`4` about $`2 + i t`. -/
 theorem mem_riemannZetaZerosClosedBall_two_add {ρ : ℂ} {t : ℝ} (hre : |ρ.re - 2| ≤ 2)
     (him : |ρ.im - t| ≤ 2) (hζ : riemannZeta ρ = 0) :
     ρ ∈ riemannZetaZerosClosedBall (2 + t * I) 4 := by
@@ -193,10 +209,11 @@ theorem mem_riemannZetaZerosClosedBall_two_add {ρ : ℂ} {t : ℝ} (hre : |ρ.r
   rw [h1, h2]
   linarith
 
-/-- If a finite set `Z` contains the zeros of the window `0 < Re z < 1`, `|Im z - t| ≤ 1` at
-height `t`, a sum over these zeros, as a `finsum` over a subtype, is the `Finset` sum over the
-window zeros in `Z`. For `Z` one can take `riemannZetaZerosClosedBall (2 + t * I) 4`, by
-`mem_riemannZetaZerosClosedBall_two_add`. -/
+/-- If a finite set {lean}`Z` contains the zeros of the window $`0 < \operatorname{Re} z < 1`,
+$`|\operatorname{Im} z - t| \le 1` at height {lean}`t`, a sum over these zeros, as a {name}`finsum`
+over a subtype, is the {name}`Finset` sum over the window zeros in {lean}`Z`. For {lean}`Z` one can
+take {lean}`riemannZetaZerosClosedBall (2 + t * I) 4`, by
+{name}`mem_riemannZetaZerosClosedBall_two_add`. -/
 theorem finsum_window_eq_sum_filter {M : Type*} [AddCommMonoid M] {t : ℝ} {Z : Finset ℂ}
     (hZ : ∀ z : ℂ, 0 < z.re → z.re < 1 → |z.im - t| ≤ 1 → riemannZeta z = 0 → z ∈ Z)
     (f : ℂ → M)
@@ -208,8 +225,8 @@ theorem finsum_window_eq_sum_filter {M : Type*} [AddCommMonoid M] {t : ℝ} {Z :
   rw [Finset.mem_filter]
   exact ⟨fun h ↦ ⟨hZ z h.1 h.2.1 h.2.2.1 h.2.2.2, h⟩, fun h ↦ h.2⟩
 
-/-- A sum over the zeros of the window at height `t`, as a `finsum` over a subtype, is the
-`Finset` sum over the window zeros in the disc of radius `4` about `2 + i t`. -/
+/-- A sum over the zeros of the window at height {lean}`t`, as a {name}`finsum` over a subtype, is
+the {name}`Finset` sum over the window zeros in the disc of radius $`4` about $`2 + i t`. -/
 theorem finsum_window_eq_sum_riemannZetaZerosClosedBall {M : Type*} [AddCommMonoid M] (t : ℝ)
     (f : ℂ → M)
     [DecidablePred fun z : ℂ ↦ 0 < z.re ∧ z.re < 1 ∧ |z.im - t| ≤ 1 ∧ riemannZeta z = 0] :
@@ -219,10 +236,12 @@ theorem finsum_window_eq_sum_riemannZetaZerosClosedBall {M : Type*} [AddCommMono
   finsum_window_eq_sum_filter (fun _ h0 h1 him hζ ↦ mem_riemannZetaZerosClosedBall_two_add
     (abs_le.mpr ⟨by linarith, by linarith⟩) (him.trans (by norm_num)) hζ) f
 
-/-- **The window form of the local expansion of `ζ′/ζ`.** There is a constant `C` such that for
-every `s ≠ 1` with `-1 ≤ Re s ≤ 2` and `ζ(s) ≠ 0`, `ζ′/ζ(s) + 1/(s - 1)` differs from
-`∑ m(ρ)/(s - ρ)` over the zeros `ρ` of `ζ` with `0 < Re ρ < 1` and `|Im ρ - Im s| ≤ 1`, counted
-with analytic order `m(ρ)`, by at most `C log(|Im s| + 2)`. -/
+/-- *The window form of the local expansion of $`\zeta'/\zeta`.* There is a constant $`C` such that
+for every $`s \ne 1` with $`-1 \le \operatorname{Re} s \le 2` and $`\zeta(s) \ne 0`,
+$`\zeta'/\zeta(s) + 1/(s - 1)` differs from $`\sum m(\rho)/(s - \rho)` over the zeros $`\rho` of
+$`\zeta` with $`0 < \operatorname{Re} \rho < 1` and
+$`|\operatorname{Im} \rho - \operatorname{Im} s| \le 1`, counted with analytic order $`m(\rho)`, by
+at most $`C \log(|\operatorname{Im} s| + 2)`. -/
 theorem riemannZeta_logDeriv_window :
     ∃ C : ℝ, ∀ s : ℂ, -1 ≤ s.re → s.re ≤ 2 → s ≠ 1 → riemannZeta s ≠ 0 →
       ‖deriv riemannZeta s / riemannZeta s + 1 / (s - 1) -
@@ -265,8 +284,10 @@ theorem riemannZeta_logDeriv_window :
     _ ≤ C₁ * Real.log (|s.im| + 2) + C₂ * Real.log (|s.im| + 2) := add_le_add hloc hrest
     _ = _ := by ring
 
-/-- A zero `ρ` of `ζ` in the window `0 < Re ρ < 1`, `|Im ρ - Im s| ≤ 1` about a point `s` with
-`T ≤ |Im s| ≤ T + 1` lies in the closed disc of radius `4` about `2 + i T` or about `2 - i T`. -/
+/-- A zero {lean}`ρ` of $`\zeta` in the window $`0 < \operatorname{Re} \rho < 1`,
+$`|\operatorname{Im} \rho - \operatorname{Im} s| \le 1` about a point {lean}`s` with
+$`T \le |\operatorname{Im} s| \le T + 1` lies in the closed disc of radius $`4` about $`2 + i T` or
+about $`2 - i T`. -/
 private theorem mem_union_riemannZetaZerosClosedBall_of_window {T : ℝ} {s ρ : ℂ}
     (hT : T ≤ |s.im|) (hT' : |s.im| ≤ T + 1) (hρ : 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - s.im| ≤ 1)
     (hζ : riemannZeta ρ = 0) :
@@ -287,9 +308,9 @@ private theorem mem_union_riemannZetaZerosClosedBall_of_window {T : ℝ} {s ρ :
       ring
     exact Or.inr (mem_riemannZetaZerosClosedBall_two_add hre (by rwa [hneg, abs_neg]) hζ)
 
-/-- If a finite set `Z` contains the zeros of the window about `s` and every point of `Z` is at
-distance at least `δ > 0` from `s`, the window sum `∑ m(ρ)/(s - ρ)` has norm at most
-`∑_{z ∈ Z} m(z) / δ`. -/
+/-- If a finite set {lean}`Z` contains the zeros of the window about {lean}`s` and every point of
+{lean}`Z` is at distance at least $`\delta > 0` from {lean}`s`, the window sum
+$`\sum m(\rho)/(s - \rho)` has norm at most $`\sum_{z \in Z} m(z) / \delta`. -/
 private theorem norm_finsum_window_le {s : ℂ} {Z : Finset ℂ} {δ : ℝ} (hδ : 0 < δ)
     (hZ : ∀ z : ℂ, 0 < z.re → z.re < 1 → |z.im - s.im| ≤ 1 → riemannZeta z = 0 → z ∈ Z)
     (hsep : ∀ z ∈ Z, δ ≤ ‖s - z‖) :
@@ -304,11 +325,12 @@ private theorem norm_finsum_window_le {s : ℂ} {Z : Finset ℂ} {δ : ℝ} (hδ
   rw [norm_div, Complex.norm_natCast]
   exact div_le_div_of_nonneg_left (by positivity) hδ (hsep z (Finset.mem_filter.mp hz).1)
 
-/-- **The estimate at a separated point.** Let `C` be a constant of the window form
-`TauCeti.riemannZeta_logDeriv_window`. If `-1 ≤ Re s ≤ 2`, `|Im s| ≥ 2`, a finite set `Z`
-contains the zeros of the window about `s`, and every point of `Z` is at distance at least
-`δ > 0` from `s`, then `ζ(s) ≠ 0` and
-`‖ζ′/ζ(s)‖ ≤ C log(|Im s| + 2) + ∑_{z ∈ Z} m(z) / δ + 1`. -/
+/-- *The estimate at a separated point.* Let {lean}`C` be a constant of the window form
+{name}`TauCeti.riemannZeta_logDeriv_window`. If $`-1 \le \operatorname{Re} s \le 2`,
+$`|\operatorname{Im} s| \ge 2`, a finite set {lean}`Z` contains the zeros of the window about
+{lean}`s`, and every point of {lean}`Z` is at distance at least $`\delta > 0` from {lean}`s`, then
+$`\zeta(s) \ne 0` and
+$`\|\zeta'/\zeta(s)\| \le C \log(|\operatorname{Im} s| + 2) + \sum_{z \in Z} m(z) / \delta + 1`. -/
 private theorem riemannZeta_ne_zero_and_norm_logDeriv_le {C : ℝ}
     (hC : ∀ s : ℂ, -1 ≤ s.re → s.re ≤ 2 → s ≠ 1 → riemannZeta s ≠ 0 →
       ‖deriv riemannZeta s / riemannZeta s + 1 / (s - 1) -
@@ -345,8 +367,8 @@ private theorem riemannZeta_ne_zero_and_norm_logDeriv_le {C : ℝ}
   exact (norm_sub_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add
     (hC s hs₁ hs₂ hs1' hζ) (norm_finsum_window_le hδ hZ hsep))) hpole)
 
-/-- If each disc of radius `4` about `2 + i t` has at most `C log (|t| + 2)` zeros counted
-with order, the union of the discs about `2 ± i T` has at most `2 C log (|T| + 2)`. -/
+/-- If each disc of radius $`4` about $`2 + i t` has at most $`C \log (|t| + 2)` zeros counted
+with order, the union of the discs about $`2 \pm i T` has at most $`2 C \log (|T| + 2)`. -/
 private theorem sum_toNat_analyticOrderAt_union_le {C : ℝ}
     (hdisc : ∀ t : ℝ, ∑ z ∈ riemannZetaZerosClosedBall (2 + t * I) 4,
       ((analyticOrderAt riemannZeta z).toNat : ℝ) ≤ C * Real.log (|t| + 2)) (T : ℝ) :
@@ -365,8 +387,8 @@ private theorem sum_toNat_analyticOrderAt_union_le {C : ℝ}
   rw [abs_neg] at h2
   linarith
 
-/-- Every point of a finite set `Z` of zeros of `ζ` has order at least `1`, so the set of the
-absolute values of their ordinates has at most `∑_{z ∈ Z} m(z)` elements. -/
+/-- Every point of a finite set {lean}`Z` of zeros of $`\zeta` has order at least $`1`, so the set
+of the absolute values of their ordinates has at most $`\sum_{z \in Z} m(z)` elements. -/
 private theorem card_image_abs_im_le_sum {Z : Finset ℂ} (hZ : ∀ z ∈ Z, riemannZeta z = 0) :
     ((Z.image fun z ↦ |z.im|).card : ℝ) ≤ ∑ z ∈ Z, ((analyticOrderAt riemannZeta z).toNat : ℝ) := by
   refine (Nat.cast_le.2 Finset.card_image_le).trans ?_
@@ -374,8 +396,8 @@ private theorem card_image_abs_im_le_sum {Z : Finset ℂ} (hZ : ∀ z ∈ Z, rie
   exact Finset.sum_le_sum fun z hz ↦ by
     exact_mod_cast one_le_toNat_analyticOrderAt_riemannZeta (hZ z hz)
 
-/-- The final arithmetic: if `1 ≤ L`, `0 ≤ l ≤ 2 L` and `0 ≤ K ≤ 2 |C'| L`, then
-`C l + 2 K (K + 1) + 1 ≤ (2 |C| + 8 C'² + 4 |C'| + 1) L²`. -/
+/-- The final arithmetic: if $`1 \le L`, $`0 \le l \le 2 L` and $`0 \le K \le 2 |C'| L`, then
+$`C l + 2 K (K + 1) + 1 \le (2 |C| + 8 C'^2 + 4 |C'| + 1) L^2`. -/
 private theorem mul_add_two_mul_mul_add_one_le {C C' K L l : ℝ} (hL : 1 ≤ L) (hl : 0 ≤ l)
     (hlL : l ≤ 2 * L) (hK0 : 0 ≤ K) (hK : K ≤ 2 * |C'| * L) :
     C * l + 2 * K * (K + 1) + 1 ≤ (2 * |C| + 8 * C' ^ 2 + 4 * |C'| + 1) * L ^ 2 := by
@@ -387,9 +409,9 @@ private theorem mul_add_two_mul_mul_add_one_le {C C' K L l : ℝ} (hL : 1 ≤ L)
     mul_le_mul hK hK hK0 (by nlinarith [abs_nonneg C']),
     mul_le_mul_of_nonneg_left hL2 (abs_nonneg C), mul_le_mul_of_nonneg_left hL2 (abs_nonneg C')]
 
-/-- **A safe height for `ζ′/ζ`.** There is a constant `C` such that every `T ≥ 2` has some
-`T′ ∈ [T, T + 1]` with `ζ(σ ± i T′) ≠ 0` and `‖ζ′/ζ(σ ± i T′)‖ ≤ C log² (T + 2)` for every
-`σ ∈ [-1, 2]`. -/
+/-- *A safe height for $`\zeta'/\zeta`.* There is a constant $`C` such that every $`T \ge 2` has
+some $`T' \in [T, T + 1]` with $`\zeta(\sigma \pm i T') \ne 0` and
+$`\|\zeta'/\zeta(\sigma \pm i T')\| \le C \log^2 (T + 2)` for every $`\sigma \in [-1, 2]`. -/
 theorem riemannZeta_safe_height :
     ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → ∃ T' ∈ Set.Icc T (T + 1), ∀ σ : ℝ, -1 ≤ σ → σ ≤ 2 →
       ∀ s ∈ ({(σ : ℂ) + (T' : ℂ) * I, (σ : ℂ) - (T' : ℂ) * I} : Set ℂ),

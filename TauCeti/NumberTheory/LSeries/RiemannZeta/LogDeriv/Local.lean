@@ -16,44 +16,50 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 import TauCeti.NumberTheory.LSeries.DirichletEulerLog
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local expansion of the logarithmic derivative of the Riemann zeta function
 
-Fix a real `σ₀ > 1` and radii `r < r'`. There is a constant `C`, depending only on
-`σ₀, r, r'`, such that for every centre `s₀` with `Re s₀ = σ₀` and every `s ≠ 1` with
-`‖s - s₀‖ ≤ r` and `ζ(s) ≠ 0`,
-`‖ζ′/ζ(s) + 1/(s - 1) - ∑_{‖ρ - s₀‖ ≤ r'} m(ρ)/(s - ρ)‖ ≤ C log(|Im s₀| + 2)`.
-The sum runs over every zero `ρ` of `ζ` in the closed disc, trivial zeros included, weighted by
-its analytic order `m(ρ)`.
+Fix a real $`\sigma_0 > 1` and radii $`r < r'`. There is a constant $`C`, depending only on
+$`\sigma_0, r, r'`, such that for every centre $`s_0` with $`\operatorname{Re} s_0 = \sigma_0` and
+every $`s \ne 1` with $`\|s - s_0\| \le r` and $`\zeta(s) \ne 0`,
+$`\|\zeta'/\zeta(s) + 1/(s - 1) - \sum_{\|\rho - s_0\| \le r'} m(\rho)/(s - \rho)\| \le C \log(|\operatorname{Im} s_0| + 2)`.
+The sum runs over every zero $`\rho` of $`\zeta` in the closed disc, trivial zeros included,
+weighted by its analytic order $`m(\rho)`.
 
 ## Main results
 
-* `TauCeti.divisor_LFunctionTrivChar₁_one_closedBall_apply`: the divisor of
-  `LFunctionTrivChar₁ 1` on a closed disc records the orders of the zeros of `ζ` in the disc.
-* `TauCeti.finsum_subtype_riemannZeta_eq_finsum_divisor`: the order-weighted sum over the zeros
-  of `ζ` in a closed disc is the divisor sum of `LFunctionTrivChar₁ 1` on that disc.
-* `TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_mul`: on discs centred on a line
-  `Re s₀ = σ₀ > 1`, `‖(w - 1) ζ(w)‖ ≤ (|Im s₀| + 2) ^ D ‖(s₀ - 1) ζ(s₀)‖`.
-* `TauCeti.riemannZeta_local_logDeriv`: the local expansion of `ζ′/ζ`.
+* {forward}`TauCeti.divisor_LFunctionTrivChar₁_one_closedBall_apply`: the divisor of
+  {lean}`DirichletCharacter.LFunctionTrivChar₁ 1` on a closed disc records the orders of the zeros
+  of $`\zeta` in the disc.
+* {forward}`TauCeti.finsum_subtype_riemannZeta_eq_finsum_divisor`: the order-weighted sum over the
+  zeros of $`\zeta` in a closed disc is the divisor sum of
+  {lean}`DirichletCharacter.LFunctionTrivChar₁ 1` on that disc.
+* {forward}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_mul`: on discs centred on a line
+  $`\operatorname{Re} s_0 = \sigma_0 > 1`,
+  $`\|(w - 1) \zeta(w)\| \le (|\operatorname{Im} s_0| + 2)^D \|(s_0 - 1) \zeta(s_0)\|`.
+* {forward}`TauCeti.riemannZeta_local_logDeriv`: the local expansion of $`\zeta'/\zeta`.
 
 ## Implementation notes
 
-The entire function `LFunctionTrivChar₁ 1` has logarithmic derivative `ζ′/ζ(s) + 1/(s - 1)` and
-the same zeros and orders as `ζ`. Landau's local lemma, in the uniform
-form `TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le`, on the discs of radii `r'` and `r' + 1`
-about `s₀` turns a relative growth bound into the expansion. That bound,
-`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_mul`, combines the disc bound
-`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_of_norm_sub_le` with the centre lower bound
-`‖(s₀ - 1) ζ(s₀)‖ ≥ (σ₀ - 1) exp(-Re ζ(σ₀))` from
-`DirichletCharacter.exp_neg_re_riemannZeta_le_norm_LFunction`.
+The entire function {lean}`DirichletCharacter.LFunctionTrivChar₁ 1` has logarithmic derivative
+$`\zeta'/\zeta(s) + 1/(s - 1)` and the same zeros and orders as $`\zeta`. Landau's local lemma, in
+the uniform form {name}`TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le`, on the discs of radii
+$`r'` and $`r' + 1` about $`s_0` turns a relative growth bound into the expansion. That bound,
+{forward}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_mul`, combines the disc bound
+{name}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_of_norm_sub_le` with the centre lower
+bound $`\|(s_0 - 1) \zeta(s_0)\| \ge (\sigma_0 - 1) \exp(-\operatorname{Re} \zeta(\sigma_0))` from
+{name}`DirichletCharacter.exp_neg_re_riemannZeta_le_norm_LFunction`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Lemma 8.6, pp.90–91, and
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Lemma 8.6, pp.90–91, and
   Lemma 11.2, p.113.
-* PrimeNumberTheoremAnd, `StrongPNT.lean` at revision `df0ccba`, proves a weaker `log²` bound on
-  a fixed window about `3/2 + i t`; this file follows the nested-disc route instead.
+* PrimeNumberTheoremAnd, StrongPNT.lean at revision df0ccba, proves a weaker $`\log^2` bound on
+  a fixed window about $`3/2 + i t`; this file follows the nested-disc route instead.
 -/
 
 public section
@@ -62,8 +68,8 @@ open Complex DirichletCharacter Metric Set Filter Topology
 
 namespace TauCeti
 
-/-- On a closed disc, the divisor of the entire function `LFunctionTrivChar₁ 1` is the analytic
-order of `ζ` at its zeros in the disc, and zero elsewhere. -/
+/-- On a closed disc, the divisor of the entire function {lean}`LFunctionTrivChar₁ 1` is the
+analytic order of $`\zeta` at its zeros in the disc, and zero elsewhere. -/
 theorem divisor_LFunctionTrivChar₁_one_closedBall_apply (s₀ ρ : ℂ) (r' : ℝ) :
     MeromorphicOn.divisor (LFunctionTrivChar₁ 1) (closedBall s₀ r') ρ =
       if ‖ρ - s₀‖ ≤ r' ∧ riemannZeta ρ = 0 then ((analyticOrderAt riemannZeta ρ).toNat : ℤ)
@@ -79,8 +85,8 @@ theorem divisor_LFunctionTrivChar₁_one_closedBall_apply (s₀ ρ : ℂ) (r' : 
   · rw [ite_eq_right hρ,
       ite_eq_right fun h ↦ hρ ⟨h.1, by_contra fun hζ ↦ LFunctionTrivChar₁_one_ne_zero hζ h.2⟩]
 
-/-- The zeros of `ζ` in a closed disc, weighted by analytic order, are the divisor of the entire
-function `LFunctionTrivChar₁ 1` on that disc. -/
+/-- The zeros of $`\zeta` in a closed disc, weighted by analytic order, are the divisor of the
+entire function {lean}`LFunctionTrivChar₁ 1` on that disc. -/
 theorem finsum_subtype_riemannZeta_eq_finsum_divisor (s₀ s : ℂ) (r' : ℝ) :
     ∑ᶠ ρ : {z : ℂ // ‖z - s₀‖ ≤ r' ∧ riemannZeta z = 0},
         ((analyticOrderAt riemannZeta ρ.val).toNat : ℂ) / (s - ρ.val) =
@@ -91,9 +97,11 @@ theorem finsum_subtype_riemannZeta_eq_finsum_divisor (s₀ s : ℂ) (r' : ℝ) :
   rw [finsum_eq_if, divisor_LFunctionTrivChar₁_one_closedBall_apply]
   split_ifs <;> simp
 
-/-- The centre lower bound `‖(s₀ - 1) ζ(s₀)‖ ≥ (σ₀ - 1) exp(-Re ζ(σ₀))` for `σ₀ = Re s₀`. For
-`σ₀ > 1` it comes from `DirichletCharacter.exp_neg_re_riemannZeta_le_norm_LFunction`; for `σ₀ ≤ 1`
-the left side is not positive. -/
+/-- The centre lower bound
+$`\|(s_0 - 1) \zeta(s_0)\| \ge (\sigma_0 - 1) \exp(-\operatorname{Re} \zeta(\sigma_0))` for
+$`\sigma_0 = \operatorname{Re} s_0`. For $`\sigma_0 > 1` it comes from
+{name}`DirichletCharacter.exp_neg_re_riemannZeta_le_norm_LFunction`; for $`\sigma_0 \le 1` the left
+side is not positive. -/
 private theorem sub_one_mul_exp_neg_le_norm_LFunctionTrivChar₁_one (s₀ : ℂ) :
     (s₀.re - 1) * Real.exp (-(riemannZeta s₀.re).re) ≤ ‖LFunctionTrivChar₁ 1 s₀‖ := by
   rcases le_or_gt s₀.re 1 with h | hs₀
@@ -104,9 +112,10 @@ private theorem sub_one_mul_exp_neg_le_norm_LFunctionTrivChar₁_one (s₀ : ℂ
   · simpa using re_le_norm (s₀ - 1)
   · simpa using (1 : DirichletCharacter ℂ 1).exp_neg_re_riemannZeta_le_norm_LFunction hs₀
 
-/-- **Relative growth of `(s - 1) ζ(s)` on discs.** For real `σ₀ > 1` and a radius `R` there is
-an exponent `D` such that `‖(w - 1) ζ(w)‖ ≤ (|Im s₀| + 2) ^ D ‖(s₀ - 1) ζ(s₀)‖` for every centre
-`s₀` with `Re s₀ = σ₀` and every `w` with `‖w - s₀‖ ≤ R`. -/
+/-- *Relative growth of $`(s - 1) \zeta(s)` on discs.* For real $`\sigma_0 > 1` and a radius
+{lean}`R` there is an exponent $`D` such that
+$`\|(w - 1) \zeta(w)\| \le (|\operatorname{Im} s_0| + 2)^D \|(s_0 - 1) \zeta(s_0)\|` for every
+centre $`s_0` with $`\operatorname{Re} s_0 = \sigma_0` and every $`w` with $`\|w - s_0\| \le R`. -/
 theorem exists_norm_LFunctionTrivChar₁_one_le_rpow_mul {σ₀ : ℝ} (hσ₀ : 1 < σ₀) (R : ℝ) :
     ∃ D : ℝ, ∀ s₀ w : ℂ, s₀.re = σ₀ → ‖w - s₀‖ ≤ R →
       ‖LFunctionTrivChar₁ 1 w‖ ≤ (|s₀.im| + 2) ^ D * ‖LFunctionTrivChar₁ 1 s₀‖ := by
@@ -117,10 +126,11 @@ theorem exists_norm_LFunctionTrivChar₁_one_le_rpow_mul {σ₀ : ℝ} (hσ₀ :
   refine ⟨D, fun s₀ w hs₀ hw ↦ (hdisc s₀ w hs₀ hw).trans (hD _ _ (by simp) ?_)⟩
   simpa [hs₀] using sub_one_mul_exp_neg_le_norm_LFunctionTrivChar₁_one s₀
 
-/-- **The local expansion of `ζ′/ζ`.** For real `σ₀ > 1` and radii `r < r'` there is a
-constant `C` such that for every `s₀` with `Re s₀ = σ₀` and every `s ≠ 1` with `‖s - s₀‖ ≤ r` and
-`ζ(s) ≠ 0`, `ζ′/ζ(s) + 1/(s - 1)` differs from `∑ m(ρ)/(s - ρ)` over the zeros `ρ` of `ζ` with
-`‖ρ - s₀‖ ≤ r'`, counted with analytic order `m(ρ)`, by at most `C log(|Im s₀| + 2)`. -/
+/-- *The local expansion of $`\zeta'/\zeta`.* For real $`\sigma_0 > 1` and radii $`r < r'` there is
+a constant $`C` such that for every $`s_0` with $`\operatorname{Re} s_0 = \sigma_0` and every
+$`s \ne 1` with $`\|s - s_0\| \le r` and $`\zeta(s) \ne 0`, $`\zeta'/\zeta(s) + 1/(s - 1)` differs
+from $`\sum m(\rho)/(s - \rho)` over the zeros $`\rho` of $`\zeta` with $`\|\rho - s_0\| \le r'`,
+counted with analytic order $`m(\rho)`, by at most $`C \log(|\operatorname{Im} s_0| + 2)`. -/
 theorem riemannZeta_local_logDeriv {σ₀ r r' : ℝ} (hσ₀ : 1 < σ₀) (hrr' : r < r') :
     ∃ C : ℝ, ∀ s₀ s : ℂ, s₀.re = σ₀ → ‖s - s₀‖ ≤ r → s ≠ 1 → riemannZeta s ≠ 0 →
       ‖deriv riemannZeta s / riemannZeta s + 1 / (s - 1) -

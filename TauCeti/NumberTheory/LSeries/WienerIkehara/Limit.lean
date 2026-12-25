@@ -8,52 +8,58 @@ module
 public import TauCeti.Analysis.Fourier.Integrable
 public import TauCeti.MeasureTheory.Integral.Exp.Damped
 public import TauCeti.NumberTheory.LSeries.WienerIkehara.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limiting Fourier identity for Wiener--Ikehara
 
-`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral` tests a Dirichlet series against an
-integrable function on a vertical line `Re s = sigma` strictly inside the half-plane of
-convergence. This file lets `sigma` decrease to `1` and records the resulting identity on the
-boundary line itself.
+{name}`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral` tests a Dirichlet series against
+an integrable function on a vertical line $`\operatorname{Re} s = \sigma` strictly inside the
+half-plane of convergence. This file lets $`\sigma` decrease to $`1` and records the resulting
+identity on the boundary line itself.
 
 Each of the three terms of that identity has its own limit argument, and each is stated separately
 so that a later step can reuse it: the Dirichlet series converges by the uniform convergence of a
 summable Dirichlet series on a closed half-plane, while the two integrals converge by dominated
-convergence, the pole term because the exponential damping `exp (-u (sigma - 1))` is bounded on
+convergence, the pole term because the exponential damping $`\exp(-u(\sigma - 1))` is bounded on
 the half-line of integration, and the vertical integral because a test function with compact
-support confines the integrand to a compact box on which `G` is continuous.
+support confines the integrand to a compact box on which $`G` is continuous.
 
-Only the pole-subtracted remainder `G` is assumed continuous on the closed half-plane
-`Re s ≥ 1`; nothing is assumed about `LSeries a` there, where it is a total function with junk
-values.
+Only the pole-subtracted remainder $`G` is assumed continuous on the closed half-plane
+$`\operatorname{Re} s \ge 1`; nothing is assumed about {forward_lean}`LSeries a` there, where it is
+a total function with junk values.
 
 ## Main results
 
-* `TauCeti.LSeries.tendsto_tsum_term_mul_fourier` and
-  `TauCeti.LSeries.tendsto_integral_vertical` are two of the three one-sided limits; the third,
-  for the pole term, comes from the general `TauCeti.tendsto_setIntegral_exp_smul`.
-* `TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral_boundary` is the identity they
-  combine into, and
-  `TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral_boundary_of_contDiff` is its form
-  for a smooth test function, where the half-line integrability hypothesis is automatic by
-  `ContDiff.integrable_fourier_of_hasCompactSupport`.
+* {forward}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier` and
+  {forward}`TauCeti.LSeries.tendsto_integral_vertical` are two of the three one-sided limits; the
+  third, for the pole term, comes from the general {name}`TauCeti.tendsto_setIntegral_exp_smul`.
+* {forward}`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral_boundary` is the identity
+  they combine into, and
+  {forward}`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral_boundary_of_contDiff` is its
+  form for a smooth test function, where the half-line integrability hypothesis is automatic by
+  {name}`ContDiff.integrable_fourier_of_hasCompactSupport`.
 
 ## Provenance
 
-The decomposition into three separate one-sided limits, and the shape of the identity they
-combine into, follow `limiting_fourier_lim1`, `limiting_fourier_lim2`, `limiting_fourier_lim3`
-and `limiting_fourier` in `PrimeNumberTheoremAnd/Wiener.lean` of the Apache-2.0
-`AxiomMath/PrimeNumberTheoremAnd` repository, revision
-`2667e414c38e5a5dc9aa1946f16f13001e5cd3ed`, the same source as the sibling file
-`TauCeti.NumberTheory.LSeries.WienerIkehara.Fourier`. The proofs here are written against
-Mathlib's uniform- and dominated-convergence lemmas, and the hypotheses differ: the Chebyshev-type
-bound of the source is replaced by the summability of the Fourier-weighted series at `s = 1`,
-which is what the limit actually consumes.
+The decomposition into three separate one-sided limits, and the shape of the identity they combine
+into, follow the source's first limit lemma, the source's second limit lemma, the source's third
+limit lemma and the source's combined limiting Fourier identity in
+[PrimeNumberTheoremAnd/Wiener.lean](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed/PrimeNumberTheoremAnd/Wiener.lean)
+of the Apache-2.0
+[AxiomMath/PrimeNumberTheoremAnd](https://github.com/AxiomMath/PrimeNumberTheoremAnd) repository,
+revision
+[2667e414c38e5a5dc9aa1946f16f13001e5cd3ed](https://github.com/AxiomMath/PrimeNumberTheoremAnd/commit/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed),
+the same source as the sibling file {module}`TauCeti.NumberTheory.LSeries.WienerIkehara.Fourier`.
+The proofs here are written against Mathlib's uniform- and dominated-convergence lemmas, and the
+hypotheses differ: the Chebyshev-type bound of the source is replaced by the summability of the
+Fourier-weighted series at $`s = 1`, which is what the limit actually consumes.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
 -/
 
 public section
@@ -67,7 +73,7 @@ variable {a : ℕ → ℂ} {psi : ℝ → ℂ} {G : ℂ → ℂ} {A : ℂ} {x : 
 
 /-! ### The Dirichlet series -/
 
-/-- As `sigma` decreases to `1`, the Fourier-weighted Dirichlet series converges to its value on
+/-- As $`\sigma` decreases to $`1`, the Fourier-weighted Dirichlet series converges to its value on
 the boundary line, provided the weighted series is summable there. -/
 theorem tendsto_tsum_term_mul_fourier (hFsum : LSeriesSummable
     (fun n : ℕ ↦ a n * 𝓕 psi (1 / (2 * π) * Real.log (n / x))) 1) :
@@ -91,9 +97,10 @@ theorem tendsto_tsum_term_mul_fourier (hFsum : LSeriesSummable
 
 /-! ### The integral along the vertical line -/
 
-/-- As `sigma` decreases to `1`, the integral of `G` along the vertical line `Re s = sigma`
-against a compactly supported test function converges to the same integral along the boundary
-line, because the integrand is confined to a compact box on which `G` is continuous. -/
+/-- As $`\sigma` decreases to $`1`, the integral of {lean}`G` along the vertical line
+$`\operatorname{Re} s = \sigma` against a compactly supported test function converges to the same
+integral along the boundary line, because the integrand is confined to a compact box on which
+{lean}`G` is continuous. -/
 theorem tendsto_integral_vertical (hx : 0 < x) (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hpsi : Integrable psi) (hsupp : HasCompactSupport psi) :
     Tendsto (fun sigma : ℝ ↦ ∫ t : ℝ, G (sigma + t * I) * psi t * (x : ℂ) ^ (t * I))
@@ -137,15 +144,16 @@ theorem tendsto_integral_vertical (hx : 0 < x) (hG : ContinuousOn G {z : ℂ | 1
 
 /-! ### The identity on the boundary line -/
 
-/-- The Fourier identity of `tsum_term_mul_fourier_sub_pole_eq_integral` on the boundary line
-`Re s = 1`. The Dirichlet series is tested against an integrable, compactly supported `psi`, and
-the pole term has lost its exponential damping.
+/-- The Fourier identity of {name}`tsum_term_mul_fourier_sub_pole_eq_integral` on the boundary line
+$`\operatorname{Re} s = 1`. The Dirichlet series is tested against an integrable, compactly
+supported {lean}`psi`, and the pole term has lost its exponential damping.
 
-The principal analytic inputs for the passage to the limit are that the Fourier-weighted series
-is summable at `s = 1`, the Fourier transform of `psi` is integrable on the half-line, and the
-pole-subtracted remainder `G` extends continuously to `Re s ≥ 1`. The additional hypotheses make
-`x` positive, supply the interior identity through the formula for `G` and summability of the
-original series, and give the integrability and compact support of the test function. -/
+The principal analytic inputs for the passage to the limit are that the Fourier-weighted series is
+summable at $`s = 1`, the Fourier transform of {lean}`psi` is integrable on the half-line, and the
+pole-subtracted remainder {lean}`G` extends continuously to $`\operatorname{Re} s \ge 1`. The
+additional hypotheses make {lean}`x` positive, supply the interior identity through the formula for
+{lean}`G` and summability of the original series, and give the integrability and compact support of
+the test function. -/
 theorem tsum_term_mul_fourier_sub_pole_eq_integral_boundary (hx : 0 < x)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hG' : ∀ z : ℂ, 1 < z.re → G z = LSeries a z - A / (z - 1))
@@ -183,10 +191,9 @@ theorem tsum_term_mul_fourier_sub_pole_eq_integral_boundary (hx : 0 < x)
     exact (key sigma hsigma).symm
 
 /-- The boundary Fourier identity for a smooth, compactly supported test function. Its regularity
-supplies both its own integrability and the integrability of its Fourier transform, discharging
-both explicit integrability hypotheses from
-`tsum_term_mul_fourier_sub_pole_eq_integral_boundary`; summability of the Fourier-weighted series
-is still required. -/
+supplies both its own integrability and the integrability of its Fourier transform, discharging both
+explicit integrability hypotheses from {name}`tsum_term_mul_fourier_sub_pole_eq_integral_boundary`;
+summability of the Fourier-weighted series is still required. -/
 theorem tsum_term_mul_fourier_sub_pole_eq_integral_boundary_of_contDiff (hx : 0 < x)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hG' : ∀ z : ℂ, 1 < z.re → G z = LSeries a z - A / (z - 1))

@@ -11,6 +11,9 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
 public import Mathlib.FieldTheory.Galois.Abelian
 import TauCeti.GroupTheory.FiniteAbelian.Quotient
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting abelian ramification breaks in cyclic subextensions
@@ -29,14 +32,14 @@ subgroups of a finite abelian group, and Herbrand's upper-numbering quotient the
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.upperJump_iff_exists_isCyclic_intermediateField`: an upper
-  break is detected in a cyclic intermediate field, with no later nontrivial ramification.
-* `TauCeti.LocalFieldsRamification.UpperJump.exists_eq_intCast_of_exponent_prime`: Hasse--Arf
-  for elementary abelian extensions.
+* {forward}`TauCeti.LocalFieldsRamification.upperJump_iff_exists_isCyclic_intermediateField`: an
+  upper break is detected in a cyclic intermediate field, with no later nontrivial ramification.
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.exists_eq_intCast_of_exponent_prime`:
+  Hasse--Arf for elementary abelian extensions.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §3, and Chapter V, §7.
+* J.-P. Serre, _Local Fields_, Chapter IV, §3, and Chapter V, §7.
 -/
 
 public section
@@ -126,7 +129,7 @@ theorem upperJump_iff_exists_isCyclic_intermediateField (u : RamificationIndexDo
     exact hF.of_tower
 
 variable {K L} in
-/-- **Hasse--Arf for elementary abelian extensions.** If the exponent of the abelian Galois
+/-- *Hasse--Arf for elementary abelian extensions.* If the exponent of the abelian Galois
 group is prime, every upper ramification break is integral. This includes groups of arbitrary
 prime-power order, not just prime-degree extensions. -/
 theorem UpperJump.exists_eq_intCast_of_exponent_prime {u : RamificationIndexDomain}

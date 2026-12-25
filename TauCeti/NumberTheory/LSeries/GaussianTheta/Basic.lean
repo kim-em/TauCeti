@@ -20,39 +20,48 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Moments
 import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.NumberTheory.LSeries.Dilation
 
+set_option doc.verso true
+
 /-!
 # Gaussian theta series with bounded coefficients
 
-The even and odd Gaussian weights are `exp (-π x²)` and `x * exp (-π x²)`. We sum the
+The even and odd Gaussian weights are $`\exp(-\pi(x^2))` and $`x \cdot \exp(-\pi(x^2))`. We sum the
 rescaled weights against coefficients indexed by the positive integers, and multiply by the
 square root of the scale to form the normalized theta series. A single geometric majorant
-gives absolute convergence and the bound `3 * exp (-u) / √u` for positive scales `u`.
+gives absolute convergence and the bound $`3 \cdot \exp (-u) / \sqrt{u}` for positive scales $`u`.
 
 The Mellin transform of the Gaussian weight is evaluated using the Gamma function.
 Both weights are differentiable and tend to zero at positive infinity. Their derivative
 formulas give integrable derivatives on the positive half-line, with the integral of the
-absolute derivative at most `1`. These estimates are used in Abel summation for character
+absolute derivative at most $`1`. These estimates are used in Abel summation for character
 theta sums.
 
 ## Dirichlet coefficients
 
-For a sequence `a`, consider the sum of `a n (n t)^j exp(-π (n t)^2)` over positive integers
-`n`. Its Mellin transform factors into the Dirichlet series of `a` and `Γℝ(s+j)/2`. On the
-line `Re s = 2`, truncating the Mellin integral below `r ≥ 0` incurs an error linear in `r`
-for uniformly bounded coefficients.
+For a sequence $`a`, consider the sum of $`a n (n t)^j \exp(-\pi (n t)^2)` over positive integers
+$`n`. Its Mellin transform factors into the Dirichlet series of $`a` and
+$`\Gamma_{\mathbb{R}}(s+j)/2`. On the line $`\operatorname{Re} s = 2`, truncating the Mellin
+integral below $`r \ge 0` incurs an error linear in $`r` for uniformly bounded coefficients.
 
-This is the unscaled theta sum: `Lib/Analytic/DirichletTheta` of lsernau/grh-lean (`72fead1`)
-multiplies it by `t^(1/2)` and shifts the Mellin argument by `-1/2`.
+This is the unscaled theta sum:
+[Lib/Analytic/DirichletTheta](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean)
+of lsernau/grh-lean ([72fead1][grhlean-72fead1]) multiplies it by $`t^{1/2}` and shifts the Mellin
+argument by $`-1/2`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), commit `72fead102f663d5c7a407964a13dc0cf9d977207`. The file
-`grh/src/Lib/Analytic/DirichletTheta.lean` supplies `New.gaussianMonomial`, `New.gaussianTheta`,
-`New.thetaSeries` and `New.gaussianMellin`. The geometric comparison follows
-`New.norm_gaussianMonomial_le` and `New.summable_and_norm_gaussianTheta_le` from that file.
-Here the weight bound uses the absolute value of the argument, and the coefficient bound
-is imposed only at positive indices.
+PBC), commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The file
+[grh/src/Lib/Analytic/DirichletTheta.lean][DirichletTheta] supplies the source's
+New.gaussianMonomial, New.gaussianTheta, New.thetaSeries and New.gaussianMellin. The geometric
+comparison follows the source's New.norm_gaussianMonomial_le and
+[New.summable_and_norm_gaussianTheta_le][DirichletTheta-110] from that file. Here the weight
+bound uses the absolute value of the argument, and the coefficient bound is imposed only at
+positive indices.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DirichletTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean
+[DirichletTheta-110]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean#L110
 -/
 
 public section
@@ -66,10 +75,10 @@ section ThetaSeries
 open Filter MeasureTheory Real Set
 open scoped Topology
 
-/-- The Gaussian weight of parity `j ∈ {0, 1}`. -/
+/-- The Gaussian weight of parity $`j \in \{0, 1\}`. -/
 def gaussianMonomial (j : Fin 2) (x : ℝ) : ℝ := x ^ j.val * exp (-π * x ^ 2)
 
-/-- The Gaussian weight is the Gaussian times the monomial of degree `j`. -/
+/-- The Gaussian weight is the Gaussian times the monomial of degree {lean}`j`. -/
 theorem gaussianMonomial_def (j : Fin 2) (x : ℝ) :
     gaussianMonomial j x = x ^ j.val * exp (-π * x ^ 2) := (rfl)
 
@@ -81,7 +90,7 @@ theorem gaussianMonomial_def (j : Fin 2) (x : ℝ) :
 @[simp] theorem gaussianMonomial_one (x : ℝ) : gaussianMonomial 1 x = x * exp (-π * x ^ 2) := by
   simp [gaussianMonomial]
 
-/-- An even Gaussian weight has derivative `-2πx exp(-πx²)`. -/
+/-- An even Gaussian weight has derivative $`-2\pi x \exp(-\pi x^2)`. -/
 theorem hasDerivAt_gaussianMonomial_zero (x : ℝ) :
     HasDerivAt (gaussianMonomial 0) ((-2 * π * x) * exp (-π * x ^ 2)) x := by
   rw [funext gaussianMonomial_zero]
@@ -90,7 +99,7 @@ theorem hasDerivAt_gaussianMonomial_zero (x : ℝ) :
   · simp [Pi.pow_apply]
     ring
 
-/-- The derivative of the odd Gaussian weight is `(1 - 2πx²) exp(-πx²)`. -/
+/-- The derivative of the odd Gaussian weight is $`(1 - 2\pi x^2) \exp(-\pi x^2)`. -/
 theorem hasDerivAt_gaussianMonomial_one (x : ℝ) :
     HasDerivAt (gaussianMonomial 1) ((1 - 2 * π * x ^ 2) * exp (-π * x ^ 2)) x := by
   rw [funext gaussianMonomial_one]
@@ -184,7 +193,8 @@ theorem integral_norm_deriv_gaussianMonomial_le (j : Fin 2) :
     Differentiable ℝ (gaussianMonomial j) := by
   fun_prop [gaussianMonomial]
 
-/-- The sum of the parity-weighted Gaussians against the positive-index coefficients of `c`. -/
+/-- The sum of the parity-weighted Gaussians against the positive-index coefficients of {lean}`c`.
+-/
 def gaussianTheta (j : Fin 2) (c : ℕ → ℂ) (u : ℝ) : ℂ :=
   ∑' n : ℕ+, c n * gaussianMonomial j (n * u)
 
@@ -219,7 +229,7 @@ theorem gaussianThetaSeries_conj (j : Fin 2) (c : ℕ → ℂ) (u : ℝ) :
   simp only [gaussianThetaSeries_def, gaussianTheta_def, map_mul, Complex.conj_tsum,
     Complex.conj_ofReal]
 
-/-- The Mellin transform of the Gaussian weight of parity `j`. -/
+/-- The Mellin transform of the Gaussian weight of parity {lean}`j`. -/
 def gaussianMellin (j : Fin 2) : ℂ → ℂ := mellin fun x ↦ (gaussianMonomial j x : ℂ)
 
 /-- Express the Gaussian Mellin weight as a Mellin transform. -/
@@ -242,7 +252,7 @@ theorem gaussianMellin_eq_Gammaℝ_div_two {s : ℂ} (hs : -(j.val : ℝ) < s.re
   simpa only [gaussianMellin_def, gaussianMonomial] using
     (hasMellin_pow_mul_exp_neg_pi_mul_sq j.val (s := s) (by linarith)).2
 
-/-- The Mellin transform of the parity-`j` Gaussian in its half-plane of convergence. -/
+/-- The Mellin transform of the parity-{lean}`j` Gaussian in its half-plane of convergence. -/
 theorem gaussianMellin_eq {s : ℂ} (hs : -(j.val : ℝ) < s.re) :
     gaussianMellin j s =
       (1 / 2 : ℂ) * (π : ℂ) ^ (-(s + j.val) / 2) * Complex.Gamma ((s + j.val) / 2) := by
@@ -275,7 +285,8 @@ theorem norm_gaussianMonomial_le (j : Fin 2) (x : ℝ) :
     _ = exp 1 * exp (-|x|) ^ 2 := by rw [Real.exp_add, Real.exp_add, sq]
     _ ≤ 3 * exp (-|x|) ^ 2 := by gcongr; exact exp_one_lt_three.le
 
-/-- The Mellin integral of the parity-`j` Gaussian converges for `-j < re s`. -/
+/-- The Mellin integral of the parity-{lean}`j` Gaussian converges for {lean}`-(j.val : ℝ) < s.re`.
+-/
 theorem mellinConvergent_gaussianMonomial {s : ℂ} (hs : -(j.val : ℝ) < s.re) :
     MellinConvergent (fun x ↦ (gaussianMonomial j x : ℂ)) s := by
   rw [MellinConvergent]
@@ -308,7 +319,7 @@ theorem summable_gaussianTheta (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1) {u : ℝ} (h
   refine (hasSum_gaussianTheta_majorant hu).summable.of_norm_bounded fun n ↦ ?_
   simpa only [abs_of_pos hu] using norm_gaussianTheta_term_le (j := j) hc u n
 
-/-- At positive scales the unnormalized theta sum is bounded by `3 * exp (-u) / u`
+/-- At positive scales the unnormalized theta sum is bounded by $`3 \cdot \exp (-u) / u`
 for coefficients of norm at most one. -/
 theorem norm_gaussianTheta_le (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1) {u : ℝ} (hu : 0 < u) :
     ‖gaussianTheta j c u‖ ≤ 3 * exp (-u) / u := by
@@ -323,7 +334,7 @@ theorem norm_gaussianTheta_le (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1) {u : ℝ} (hu
   refine (tsum_of_norm_bounded (hasSum_gaussianTheta_majorant hu) fun n ↦ ?_).trans hsum
   simpa only [abs_of_pos hu] using norm_gaussianTheta_term_le (j := j) hc u n
 
-/-- The normalized theta series satisfies the bound `3 * exp (-u) / √u`.
+/-- The normalized theta series satisfies the bound $`3 \cdot \exp (-u) / \sqrt{u}`.
 At nonpositive scales both sides vanish under the real square-root convention. -/
 theorem norm_gaussianThetaSeries_le (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1) (u : ℝ) :
     ‖gaussianThetaSeries j c u‖ ≤ 3 * exp (-u) / √u := by
@@ -336,7 +347,7 @@ theorem norm_gaussianThetaSeries_le (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1) (u : �
     _ = 3 * exp (-u) * (√u / u) := by ring
     _ = 3 * exp (-u) / √u := by rw [sqrt_div_self', mul_one_div]
 
-/-- The norm of the normalized theta series is integrable against `du / u` on a positive tail. -/
+/-- The norm of the normalized theta series is integrable against $`du / u` on a positive tail. -/
 theorem integrableOn_norm_gaussianThetaSeries_div (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1) {r : ℝ}
     (hr : 0 < r) : IntegrableOn (fun u ↦ ‖gaussianThetaSeries j c u‖ / u) (Ioi r) := by
   have hmajorant : IntegrableOn (fun u ↦ 3 * exp (-u) / √r / r) (Ioi r) :=
@@ -355,8 +366,8 @@ section DirichletTheta
 
 open Complex MeasureTheory Set
 
-/-- The positive-index Gaussian theta sum with coefficients `a` and monomial weight of degree
-`j`. The value of `a 0` does not enter the sum. -/
+/-- The positive-index Gaussian theta sum with coefficients {lean}`a` and monomial weight of degree
+{lean}`j`. The value of {lean}`a 0` does not enter the sum. -/
 noncomputable def gaussianDirichletTheta (j : ℕ) (a : ℕ → ℂ) (t : ℝ) : ℂ :=
   ∑' n : ℕ, a (n + 1) * (((n + 1 : ℕ) * t) ^ j * Real.exp (-Real.pi * ((n + 1 : ℕ) * t) ^ 2) : ℝ)
 
@@ -406,8 +417,8 @@ theorem summable_norm_gaussianDirichletTheta (j : ℕ) {a : ℕ → ℂ} {M t : 
       simpa only [abs_of_pos ht] using
         norm_gaussianDirichletTheta_term_le j (t := t) (ha _ (Nat.succ_ne_zero n))
 
-/-- For coefficients of norm at most `M`, the theta sum at `t > 0` is at most
-`M j! e / (exp t − 1)` in norm. -/
+/-- For coefficients of norm at most {lean}`M`, the theta sum at $`t > 0` is at most
+$`M j! e / (\exp t - 1)` in norm. -/
 theorem norm_gaussianDirichletTheta_le (j : ℕ) {a : ℕ → ℂ} {M t : ℝ}
     (ha : ∀ n ≠ 0, ‖a n‖ ≤ M) (ht : 0 < t) :
     ‖gaussianDirichletTheta j a t‖ ≤ M * (j.factorial : ℝ) * Real.exp 1 / (Real.exp t - 1) := by
@@ -424,16 +435,16 @@ theorem norm_gaussianDirichletTheta_le (j : ℕ) {a : ℕ → ℂ} {M t : ℝ}
   have he := Real.exp_pos t
   field_simp [he.ne', ne_of_gt (Real.one_lt_exp_iff.mpr ht), ne_of_gt hq]
 
-/-- The Mellin transform of the Gaussian theta sum is `LSeries a s` multiplied by
-`Γℝ(s+j)/2` in the common domain of absolute convergence. -/
+/-- The Mellin transform of the Gaussian theta sum is {lean}`LSeries a s` multiplied by
+$`\Gamma_{\mathbb{R}}(s+j)/2` in the common domain of absolute convergence. -/
 theorem hasMellin_gaussianDirichletTheta (j : ℕ) {a : ℕ → ℂ} {s : ℂ}
     (ha : LSeriesSummable a s) (hs : 0 < s.re + j) :
     HasMellin (gaussianDirichletTheta j a) s (LSeries a s * (Gammaℝ (s + j) / 2)) := by
   have h := hasMellin_pow_mul_exp_neg_pi_mul_sq j hs
   simpa only [funext (gaussianDirichletTheta_def j a), h.2] using ha.hasMellin_tsum_dilate h.1
 
-/-- At `Re s = 2`, cutting off the integral for the Gaussian theta sum at `r ≥ 0` changes its
-Mellin transform by at most `M j! e r`, uniformly in the imaginary part. -/
+/-- At $`\operatorname{Re} s = 2`, cutting off the integral for the Gaussian theta sum at $`r \ge 0`
+changes its Mellin transform by at most $`M j! e r`, uniformly in the imaginary part. -/
 theorem norm_integral_gaussianDirichletTheta_sub (j : ℕ) {a : ℕ → ℂ} {M r : ℝ}
     (ha : ∀ n ≠ 0, ‖a n‖ ≤ M) (hr : 0 ≤ r) {s : ℂ} (hs : s.re = 2) :
     ‖(∫ t : ℝ in Ioi r, (t : ℂ) ^ (s - 1) * gaussianDirichletTheta j a t) -

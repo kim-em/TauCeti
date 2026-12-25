@@ -11,24 +11,25 @@ public import TauCeti.LinearAlgebra.End.SemilinearCentralizer
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import TauCeti.Algebra.Module.LinearMap.CompHom
 
+set_option doc.verso true
+
 /-!
 # Frobenius centralizers in an unramified tower
 
-Let `L/K` be an unramified extension of nonarchimedean local fields with
-intermediate field `M`. No topology or valuation on `M` is required.
-If `σ` is the arithmetic Frobenius of `L/K`, then `σ ^ [M : K]` has fixed field `M`.
-For a `σ`-semilinear map `φ`, the centralizer of the corresponding iterate
-contains the centralizer of `φ`. When `φ` is surjective, the dimension over
-`M` of the larger centralizer is at least the original dimension over `K`.
-In finite dimension it equals the dimension over `L` of the centralizer of the linear
-iterate of exponent `[M : K] * [L : M]` and is at most the square of the dimension of
-`V` over `L`. The comparison applies the semilinear descent formula
-`rank_semilinearCentralizer_iterate_eq_rank_centralizer_linearIterate` to arithmetic
-Frobenius over `M`.
+Let $`L/K` be an unramified extension of nonarchimedean local fields with intermediate field $`M`.
+No topology or valuation on $`M` is required. If $`\sigma` is the arithmetic Frobenius of $`L/K`,
+then $`\sigma^{[M : K]}` has fixed field $`M`. For a $`\sigma`-semilinear map $`\varphi`, the
+centralizer of the corresponding iterate contains the centralizer of $`\varphi`. When $`\varphi` is
+surjective, the dimension over $`M` of the larger centralizer is at least the original dimension
+over $`K`. In finite dimension it equals the dimension over $`L` of the centralizer of the linear
+iterate of exponent $`[M : K] \cdot [L : M]` and is at most the square of the dimension of $`V` over
+$`L`. The comparison applies the semilinear descent formula
+{name (full := TauCeti.rank_semilinearCentralizer_iterate_eq_rank_centralizer_linearIterate)}`rank_semilinearCentralizer_iterate_eq_rank_centralizer_linearIterate`
+to arithmetic Frobenius over $`M`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   §6, proof of Lemma 6.2.
 -/
 
@@ -57,8 +58,8 @@ private theorem frobeniusIterate_twist :
   funext x
   rw [RingHom.coe_coe, RingHom.coe_coe, frobeniusAlgEquivOver_apply, AlgEquiv.coe_pow]
 
-/-- The `[M : K]`-fold iterate of a Frobenius-semilinear map, semilinear over the
-arithmetic Frobenius over `M`. No local field structure on `M` is needed. -/
+/-- The $`[M : K]`-fold iterate of a Frobenius-semilinear map, semilinear over the
+arithmetic Frobenius over {lean}`M`. No local field structure on {lean}`M` is needed. -/
 noncomputable def frobeniusIterate : V →ₛₗ[(frobeniusAlgEquivOver K M (L := L) : L →+* L)] V :=
   φ.semilinearIterate (τ := (frobeniusAlgEquivOver K M (L := L) : L →+* L))
     (frobeniusIterate_twist K M)
@@ -80,10 +81,10 @@ theorem frobeniusAlgEquiv_iterate_finrank_mul_finrank_eq_id :
   rw [RingHom.coe_coe, finrank_mul_finrank, ← IsUnramified.inertiaDegree_eq_finrank,
     ← orderOf_frobeniusAlgEquiv, AlgEquiv.iterate_orderOf_eq_id]
 
-/-- For finite-dimensional `V` over `L`, the centralizer of the linear iterate of `φ`
-of exponent `[M : K] * [L : M]` has dimension at most `(finrank L V) ^ 2` over `L`.
-This holds for every `φ`, including nonsurjective maps
-(Lawrence–Venkatesh, §6, proof of Lemma 6.2). -/
+/-- For finite-dimensional {lean}`V` over {lean}`L`, the centralizer of the linear iterate of
+{lean}`φ` of exponent $`[M : K] \cdot [L : M]` has dimension at most {lean}`(finrank L V) ^ 2` over
+{lean}`L`. This holds for every {lean}`φ`, including nonsurjective maps (Lawrence–Venkatesh, §6,
+proof of Lemma 6.2). -/
 theorem finrank_centralizer_linearIterate_le_finrank_sq [Module.Finite L V] :
     finrank L (Subalgebra.centralizer L
       {φ.linearIterate (n := finrank K M * finrank M L)
@@ -98,7 +99,7 @@ variable [Module M V] [IsScalarTower M L V]
 local notation "B" =>
   semilinearCentralizer M _ (AlgEquiv.commutes (τ₀)) (frobeniusIterate K M φ)
 
-/-- In finite dimension the centralizer of the Frobenius iterate is finite over `M`,
+/-- In finite dimension the centralizer of the Frobenius iterate is finite over {lean}`M`,
 even when the semilinear map is not surjective. -/
 theorem finite_semilinearCentralizer_frobeniusIterate [Module.Finite L V] :
     Module.Finite M B := by
@@ -111,7 +112,7 @@ variable [Module K V] [IsScalarTower K L V]
 
 local notation "A" => semilinearCentralizer K _ (AlgEquiv.commutes (σ₀)) φ
 
-/-- The centralizer of `φ` is contained in the centralizer of its `[M : K]`-fold iterate.
+/-- The centralizer of {lean}`φ` is contained in the centralizer of its $`[M : K]`-fold iterate.
 No dimension or surjectivity hypothesis is needed. -/
 theorem semilinearCentralizer_subset_semilinearCentralizer_frobeniusIterate :
     (A : Set (Module.End L V)) ⊆ B :=
@@ -119,8 +120,8 @@ theorem semilinearCentralizer_subset_semilinearCentralizer_frobeniusIterate :
     (σ := ((σ₀) : L →+* L)) (τ := ((τ₀) : L →+* L)) (σ₀).commutes (τ₀).commutes φ
     (frobeniusIterate_twist K M)
 
-/-- For surjective `φ`, passing to its Frobenius iterate and changing the base from
-`K` to `M` cannot decrease the centralizer dimension. -/
+/-- For surjective {lean}`φ`, passing to its Frobenius iterate and changing the base from
+{lean}`K` to {lean}`M` cannot decrease the centralizer dimension. -/
 theorem finrank_semilinearCentralizer_le_finrank_semilinearCentralizer_frobeniusIterate
     [Module.Finite L V] (hφ : Surjective φ) : finrank K A ≤ finrank M B := by
   have hK (x : L) (hx : (σ₀) x = x) : x ∈ (algebraMap K L).range :=
@@ -132,8 +133,9 @@ theorem finrank_semilinearCentralizer_le_finrank_semilinearCentralizer_frobenius
     (σ := ((σ₀) : L →+* L)) (τ := ((τ₀) : L →+* L)) (σ₀).commutes (τ₀).commutes
     (frobeniusIterate_twist K M) hK hφ
 
-/-- For surjective `φ`, the dimension of the iterate's centralizer over `M` equals that
-of the full linear iterate's centralizer over `L` (Lawrence–Venkatesh, §6, proof of Lemma 6.2). -/
+/-- For surjective {lean}`φ`, the dimension of the iterate's centralizer over {lean}`M` equals that
+of the full linear iterate's centralizer over {lean}`L` (Lawrence–Venkatesh, §6, proof of Lemma
+6.2). -/
 theorem finrank_semilinearCentralizer_frobeniusIterate_eq_finrank_centralizer_linearIterate
     [Module.Finite L V] (hφ : Surjective φ) :
     finrank M B = finrank L (Subalgebra.centralizer L

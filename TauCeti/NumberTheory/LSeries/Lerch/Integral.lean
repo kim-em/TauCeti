@@ -14,43 +14,55 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal integral representation of the Lerch transcendent
 
-For `0 < Re s`, `1 - z ∈ Complex.slitPlane` (`z ∈ ℂ \ [1, ∞)`), and `0 < Re c`, the Laplace-Mellin
-integral `lerchIntegral (s, z, c) = Γ(s)⁻¹ * ∫ t in Ioi 0, t ^ (s - 1) * exp (-(c * t)) /
-(1 - z * exp (-t))` converges absolutely and defines a jointly analytic function of `(s, z, c)`
-extending `TauCeti.lerchSeries z s c` from `‖z‖ < 1` across `ℂ \ [1, ∞)`.
+For $`0 < \operatorname{Re} s`, {forward_lean}`1 - z ∈ Complex.slitPlane`
+($`z \in \mathbb{C} \setminus [1, \infty)`), and $`0 < \operatorname{Re} c`, the Laplace-Mellin
+integral
+$`\operatorname{lerchIntegral}(s, z, c) = \Gamma(s)^{-1} \int_{t \in (0, \infty)} t^{s - 1} \exp(-(c t)) / (1 - z \exp(-t))`
+converges absolutely and defines a jointly analytic function of $`(s, z, c)` extending
+{forward_lean}`TauCeti.lerchSeries z s c` from $`\|z\| < 1` across
+$`\mathbb{C} \setminus [1, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.lerchIntegrand`, `TauCeti.lerchIntegral`,
-  `IsCompact.exists_integrableOn_Ioi_norm_lerchIntegrand_le`,
-  `TauCeti.integrableOn_lerchIntegrand`: integrand, Gamma-normalized integral representation,
-  compact dominated majorant, and integrability on `(0, ∞)`.
-* `TauCeti.lerchIntegralDomain`, `TauCeti.isOpen_lerchIntegralDomain`,
-  `TauCeti.analyticOnNhd_lerchIntegral`, `TauCeti.analyticOnNhd_lerchIntegral_middle`,
-  `TauCeti.differentiableOn_lerchIntegral`: cut domain, domain openness, joint analyticity,
-  `z`-slice analyticity, and holomorphy on `lerchIntegralDomain`.
-* `TauCeti.lerchIntegral_eq_lerchSeries`, `TauCeti.lerchIntegral_zero_middle`,
-  `TauCeti.lerchIntegral_eq_sum_range_add_pow_mul_add_natCast_right`,
-  `TauCeti.lerchIntegral_eq_exp_add_mul_add_one_right`: agreement with `lerchSeries` on `‖z‖ < 1`,
-  evaluation at `z = 0`, and `N`-step and `1`-step `c`-shift identities.
-* `TauCeti.mul_deriv_lerchIntegral_middle_add_mul`, `TauCeti.hasDerivAt_lerchIntegral_right`,
-  `TauCeti.deriv_lerchIntegral_right`, `TauCeti.mul_deriv_deriv_lerchIntegral_right_add_mul`:
-  lowering relation `(z ∂_z + c) lerchIntegral (s, z, c) = lerchIntegral (s - 1, z, c)`, raising
-  relation `∂_c lerchIntegral (s, z, c) = -s * lerchIntegral (s + 1, z, c)`, and Lerch PDE
-  `(z ∂_z + c) ∂_c lerchIntegral (s, z, c) = -s * lerchIntegral (s, z, c)` on
-  `1 - z ∈ Complex.slitPlane`.
+* {forward}`TauCeti.lerchIntegrand`, {forward}`TauCeti.lerchIntegral`,
+  {forward}`IsCompact.exists_integrableOn_Ioi_norm_lerchIntegrand_le`,
+  {forward}`TauCeti.integrableOn_lerchIntegrand`: integrand, Gamma-normalized integral
+  representation, compact dominated majorant, and integrability on $`(0, \infty)`.
+* {forward}`TauCeti.lerchIntegralDomain`, {forward}`TauCeti.isOpen_lerchIntegralDomain`,
+  {forward}`TauCeti.analyticOnNhd_lerchIntegral`,
+  {forward}`TauCeti.analyticOnNhd_lerchIntegral_middle`,
+  {forward}`TauCeti.differentiableOn_lerchIntegral`: cut domain, domain openness, joint analyticity,
+  $`z`-slice analyticity, and holomorphy on
+  {forward (full := TauCeti.lerchIntegralDomain)}`lerchIntegralDomain`.
+* {forward}`TauCeti.lerchIntegral_eq_lerchSeries`, {forward}`TauCeti.lerchIntegral_zero_middle`,
+  {forward}`TauCeti.lerchIntegral_eq_sum_range_add_pow_mul_add_natCast_right`,
+  {forward}`TauCeti.lerchIntegral_eq_exp_add_mul_add_one_right`: agreement with
+  {forward_lean (ns := TauCeti)}`lerchSeries` on $`\|z\| < 1`, evaluation at $`z = 0`, and $`N`-step
+  and $`1`-step $`c`-shift identities.
+* {forward}`TauCeti.mul_deriv_lerchIntegral_middle_add_mul`,
+  {forward}`TauCeti.hasDerivAt_lerchIntegral_right`, {forward}`TauCeti.deriv_lerchIntegral_right`,
+  {forward}`TauCeti.mul_deriv_deriv_lerchIntegral_right_add_mul`: lowering relation
+  $`(z \partial_z + c) \operatorname{lerchIntegral}(s, z, c) = \operatorname{lerchIntegral}(s - 1, z, c)`,
+  raising relation
+  $`\partial_c \operatorname{lerchIntegral}(s, z, c) = -s \cdot \operatorname{lerchIntegral}(s + 1, z, c)`,
+  and Lerch PDE
+  $`(z \partial_z + c) \partial_c \operatorname{lerchIntegral}(s, z, c) = -s \cdot \operatorname{lerchIntegral}(s, z, c)`
+  on {forward_lean}`1 - z ∈ Complex.slitPlane`.
 
 ## References
 
-* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, *Higher Transcendental Functions*,
+* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, _Higher Transcendental Functions_,
   Vol. 1, McGraw-Hill, 1953, Chapter 1.11, (3).
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function II. Analytic continuation*, Forum Math.
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function II. Analytic continuation_, Forum Math.
   24 (2012), 49–84, §2 (2.2)–(2.4), §4 (4.18)–(4.23), (4.30)–(4.32).
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function III. Polylogarithms and special values*,
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function III. Polylogarithms and special values_,
   arXiv:1506.06161, (1.8)–(1.9).
 -/
 
@@ -60,31 +72,33 @@ open Filter Function MeasureTheory Metric Set Topology
 
 namespace TauCeti
 
-/-- Laplace-Mellin integrand `t ↦ t ^ (s - 1) * exp (-(c * t)) / (1 - z * exp (-t))` of the
-principal Lerch integral in coordinates `p = (s, z, c) : ℂ × ℂ × ℂ`. -/
+/-- Laplace-Mellin integrand
+$`t \mapsto t^{s - 1} \cdot \exp (-(c \cdot t)) / (1 - z \cdot \exp (-t))` of the principal Lerch
+integral in coordinates $`p = (s, z, c) : \mathbb{C} \times \mathbb{C} \times \mathbb{C}`. -/
 noncomputable def lerchIntegrand (p : ℂ × ℂ × ℂ) (t : ℝ) : ℂ :=
   (t : ℂ) ^ (p.1 - 1) * Complex.exp (-(p.2.2 * t)) / (1 - p.2.1 * Complex.exp (-t))
 
-/-- Defining formula for `lerchIntegrand`. -/
+/-- Defining formula for {name}`lerchIntegrand`. -/
 theorem lerchIntegrand_def (p : ℂ × ℂ × ℂ) (t : ℝ) :
     lerchIntegrand p t =
       (t : ℂ) ^ (p.1 - 1) * Complex.exp (-(p.2.2 * t)) / (1 - p.2.1 * Complex.exp (-t)) := by
   rfl
 
 /-- Principal Gamma-normalized integral representation of the Lerch transcendent in coordinates
-`p = (s, z, c) : ℂ × ℂ × ℂ`. -/
+$`p = (s, z, c) : \mathbb{C} \times \mathbb{C} \times \mathbb{C}`. -/
 noncomputable def lerchIntegral (p : ℂ × ℂ × ℂ) : ℂ :=
   (Complex.Gamma p.1)⁻¹ * ∫ t : ℝ in Ioi 0, lerchIntegrand p t
 
-/-- Defining Laplace-Mellin integral formula for `lerchIntegral`. -/
+/-- Defining Laplace-Mellin integral formula for {name}`lerchIntegral`. -/
 theorem lerchIntegral_def (p : ℂ × ℂ × ℂ) :
     lerchIntegral p = (Complex.Gamma p.1)⁻¹ * ∫ t : ℝ in Ioi 0, lerchIntegrand p t := by rfl
 
 /-! ### Cut-domain integrability -/
 
-/-- On a compact subset `K` of `{p : ℂ × ℂ × ℂ | 0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧
-0 < p.2.2.re}`, `lerchIntegrand` admits a single integrable norm majorant on `(0, ∞)` uniformly on
-`K`. -/
+/-- On a compact subset {lean}`K` of
+{lean}`{p : ℂ × ℂ × ℂ | 0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧ 0 < p.2.2.re}`,
+{name}`lerchIntegrand` admits a single integrable norm majorant on $`(0, \infty)` uniformly on
+{lean}`K`. -/
 theorem _root_.IsCompact.exists_integrableOn_Ioi_norm_lerchIntegrand_le
     {K : Set (ℂ × ℂ × ℂ)} (hK : IsCompact K) (hKs : ∀ p ∈ K, 0 < p.1.re)
     (hKz : ∀ p ∈ K, 1 - p.2.1 ∈ Complex.slitPlane) (hKc : ∀ p ∈ K, 0 < p.2.2.re) :
@@ -108,8 +122,8 @@ theorem _root_.IsCompact.exists_integrableOn_Ioi_norm_lerchIntegrand_le
   rw [lerchIntegrand_def, norm_div, div_eq_mul_inv, mul_comm _ (‖1 - p.2.1 * Complex.exp (-t)‖)⁻¹]
   exact mul_le_mul (inv_anti₀ hδ hden_t) hn (norm_nonneg _) (by positivity)
 
-/-- For `0 < Re s`, `1 - z ∈ Complex.slitPlane`, and `0 < Re c`, `lerchIntegrand` is integrable on
-`(0, ∞)`. -/
+/-- For $`0 < \operatorname{Re} s`, {forward_lean}`1 - z ∈ Complex.slitPlane`, and
+$`0 < \operatorname{Re} c`, {name}`lerchIntegrand` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_lerchIntegrand {p : ℂ × ℂ × ℂ} (hs : 0 < p.1.re)
     (hz : 1 - p.2.1 ∈ Complex.slitPlane) (hc : 0 < p.2.2.re) :
     IntegrableOn (lerchIntegrand p) (Ioi 0) := by
@@ -126,25 +140,25 @@ theorem integrableOn_lerchIntegrand {p : ℂ × ℂ × ℂ} (hs : 0 < p.1.re)
 /-! ### Joint analyticity on the cut domain -/
 
 /-- The principal Lerch integral domain
-`{p : ℂ × ℂ × ℂ | 0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧ 0 < p.2.2.re}`
-in coordinates `(s, z, c)`. -/
+{lean}`{p : ℂ × ℂ × ℂ | 0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧ 0 < p.2.2.re}`
+in coordinates $`(s, z, c)`. -/
 def lerchIntegralDomain : Set (ℂ × ℂ × ℂ) :=
   {p : ℂ × ℂ × ℂ | 0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧ 0 < p.2.2.re}
 
-/-- Defining set expression for `lerchIntegralDomain`. -/
+/-- Defining set expression for {name}`lerchIntegralDomain`. -/
 theorem lerchIntegralDomain_def :
     lerchIntegralDomain =
       {p : ℂ × ℂ × ℂ | 0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧ 0 < p.2.2.re} := by
   rfl
 
-/-- Membership characterization for `lerchIntegralDomain`. -/
+/-- Membership characterization for {name}`lerchIntegralDomain`. -/
 @[simp]
 theorem mem_lerchIntegralDomain {p : ℂ × ℂ × ℂ} :
     p ∈ lerchIntegralDomain ↔
       0 < p.1.re ∧ 1 - p.2.1 ∈ Complex.slitPlane ∧ 0 < p.2.2.re := by
   rfl
 
-/-- The principal Lerch integral domain `lerchIntegralDomain` is open. -/
+/-- The principal Lerch integral domain {name}`lerchIntegralDomain` is open. -/
 theorem isOpen_lerchIntegralDomain : IsOpen lerchIntegralDomain := by
   rw [lerchIntegralDomain_def]
   exact (isOpen_lt continuous_const (Complex.continuous_re.comp continuous_fst)).inter <|
@@ -152,7 +166,8 @@ theorem isOpen_lerchIntegralDomain : IsOpen lerchIntegralDomain := by
       (continuous_fst.comp continuous_snd)).inter
       (isOpen_lt continuous_const (Complex.continuous_re.comp (continuous_snd.comp continuous_snd)))
 
-/-- The principal Lerch integral `lerchIntegral` is jointly analytic on `lerchIntegralDomain`. -/
+/-- The principal Lerch integral {name}`lerchIntegral` is jointly analytic on
+{name}`lerchIntegralDomain`. -/
 theorem analyticOnNhd_lerchIntegral :
     AnalyticOnNhd ℂ lerchIntegral lerchIntegralDomain := by
   have hmeas : ∀ p : ℂ × ℂ × ℂ,
@@ -195,23 +210,25 @@ theorem analyticOnNhd_lerchIntegral :
       trivial).comp analyticAt_fst
   exact (hG.mul hraw).congr isOpen_lerchIntegralDomain fun p _ => (lerchIntegral_def p).symm
 
-/-- For `0 < Re s` and `0 < Re c`, `z ↦ lerchIntegral (s, z, c)` is analytic on the cut plane
-`{w : ℂ | 1 - w ∈ Complex.slitPlane}`. -/
+/-- For $`0 < \operatorname{Re} s` and $`0 < \operatorname{Re} c`,
+{lean}`fun z ↦ lerchIntegral (s, z, c)` is analytic on the cut plane
+{lean}`{w : ℂ | 1 - w ∈ Complex.slitPlane}`. -/
 theorem analyticOnNhd_lerchIntegral_middle {s c : ℂ} (hs : 0 < s.re) (hc : 0 < c.re) :
     AnalyticOnNhd ℂ (fun w : ℂ => lerchIntegral (s, w, c)) {w | 1 - w ∈ Complex.slitPlane} :=
   fun w hw =>
     (analyticOnNhd_lerchIntegral (s, w, c) (mem_lerchIntegralDomain.mpr ⟨hs, hw, hc⟩)).comp
       (f := fun u : ℂ => (s, u, c)) (analyticAt_const.prod (analyticAt_id.prod analyticAt_const))
 
-/-- `lerchIntegral` is jointly complex differentiable on `lerchIntegralDomain`. -/
+/-- {name}`lerchIntegral` is jointly complex differentiable on {name}`lerchIntegralDomain`. -/
 theorem differentiableOn_lerchIntegral :
     DifferentiableOn ℂ lerchIntegral lerchIntegralDomain :=
   analyticOnNhd_lerchIntegral.differentiableOn
 
-/-! ### Agreement with `lerchSeries` on the open unit disc and principal-sheet identities -/
+/-! ### Agreement with {name}`lerchSeries` on the open unit disc and principal-sheet identities -/
 
-/-- On the open unit disc `‖z‖ < 1` with `0 < Re s` and `0 < Re c`, `lerchIntegral (s, z, c)`
-agrees with `lerchSeries z s c`. -/
+/-- On the open unit disc $`\|z\| < 1` with $`0 < \operatorname{Re} s` and
+$`0 < \operatorname{Re} c`, {lean}`lerchIntegral (s, z, c)` agrees with {lean}`lerchSeries z s c`.
+-/
 theorem lerchIntegral_eq_lerchSeries {s z c : ℂ} (hs : 0 < s.re) (hz : ‖z‖ < 1) (hc : 0 < c.re) :
     lerchIntegral (s, z, c) = lerchSeries z s c := by
   let F : ℕ → ℝ → ℂ := fun n t =>
@@ -252,14 +269,17 @@ theorem lerchIntegral_eq_lerchSeries {s z c : ℂ} (hs : 0 < s.re) (hz : ‖z‖
   simp_rw [hterm_int, tsum_mul_left, ← lerchSeries_def]
   exact inv_mul_cancel_left₀ (Complex.Gamma_ne_zero_of_re_pos hs) _
 
-/-- At `z = 0` with `0 < Re s` and `0 < Re c`, `lerchIntegral (s, 0, c) = exp (-s * log c)`. -/
+/-- At $`z = 0` with $`0 < \operatorname{Re} s` and $`0 < \operatorname{Re} c`,
+{lean}`lerchIntegral (s, 0, c) = Complex.exp (-s * Complex.log c)`. -/
 @[simp]
 theorem lerchIntegral_zero_middle {s c : ℂ} (hs : 0 < s.re) (hc : 0 < c.re) :
     lerchIntegral (s, 0, c) = Complex.exp (-s * Complex.log c) := by
   rw [lerchIntegral_eq_lerchSeries hs (by simp) hc, lerchSeries_zero_left]
 
-/-- Parameter shift `lerchIntegral (s, z, c) = exp (-s * log c) + z * lerchIntegral (s, z, c + 1)`
-across the entire cut domain `0 < Re s`, `1 - z ∈ Complex.slitPlane`, `0 < Re c`. -/
+/-- Parameter shift
+{lean}`lerchIntegral (s, z, c) = Complex.exp (-s * Complex.log c) + z * lerchIntegral (s, z, c + 1)`
+across the entire cut domain $`0 < \operatorname{Re} s`, {lean}`1 - z ∈ Complex.slitPlane`,
+$`0 < \operatorname{Re} c`. -/
 theorem lerchIntegral_eq_exp_add_mul_add_one_right {s z c : ℂ} (hs : 0 < s.re)
     (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re) :
     lerchIntegral (s, z, c) =
@@ -284,8 +304,9 @@ theorem lerchIntegral_eq_exp_add_mul_add_one_right {s z c : ℂ} (hs : 0 < s.re)
     mul_add, inv_mul_cancel_left₀ (Complex.Gamma_ne_zero_of_re_pos hs)]
   dsimp only; ring
 
-/-- `N`-step shift identity in `c` for `lerchIntegral`, peeling off the first `N` terms across
-the entire cut domain `0 < Re s`, `1 - z ∈ Complex.slitPlane`, `0 < Re c`. -/
+/-- {lean}`N`-step shift identity in {lean}`c` for {name}`lerchIntegral`, peeling off the first
+{lean}`N` terms across the entire cut domain $`0 < \operatorname{Re} s`,
+{lean}`1 - z ∈ Complex.slitPlane`, $`0 < \operatorname{Re} c`. -/
 theorem lerchIntegral_eq_sum_range_add_pow_mul_add_natCast_right {s z c : ℂ} (hs : 0 < s.re)
     (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re) (N : ℕ) :
     lerchIntegral (s, z, c) =
@@ -303,8 +324,9 @@ theorem lerchIntegral_eq_sum_range_add_pow_mul_add_natCast_right {s z c : ℂ} (
     ring
 
 /-- Lowering differential relation
-`(z ∂_z + c) lerchIntegral (s, z, c) = lerchIntegral (s - 1, z, c)` on the principal cut plane
-`1 - z ∈ Complex.slitPlane` for `1 < s.re` and `0 < c.re`. -/
+$`(z \partial_z + c) \operatorname{lerchIntegral}(s, z, c) = \operatorname{lerchIntegral}(s - 1, z, c)`
+on the principal cut plane {lean}`1 - z ∈ Complex.slitPlane` for {lean}`1 < s.re` and
+{lean}`0 < c.re`. -/
 theorem mul_deriv_lerchIntegral_middle_add_mul {s z c : ℂ} (hs : 1 < s.re)
     (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re) :
     z * deriv (fun w => lerchIntegral (s, w, c)) z + c * lerchIntegral (s, z, c) =
@@ -335,9 +357,9 @@ theorem mul_deriv_lerchIntegral_middle_add_mul {s z c : ℂ} (hs : 1 < s.re)
   exact han1.eqOn_of_preconnected_of_eventuallyEq han2
     Complex.isPreconnected_setOf_one_sub_mem_slitPlane (by simp [Ω]) hev hz
 
-/-- `HasDerivAt` form of the raising relation in `c` for `lerchIntegral`:
-`∂_c lerchIntegral (s, z, c) = -s * lerchIntegral (s + 1, z, c)` on `0 < Re s`,
-`1 - z ∈ Complex.slitPlane`, `0 < Re c`. -/
+/-- {name}`HasDerivAt` form of the raising relation in {lean}`c` for {name}`lerchIntegral`:
+$`\partial_c \operatorname{lerchIntegral}(s, z, c) = -s \cdot \operatorname{lerchIntegral}(s + 1, z, c)`
+on $`0 < \operatorname{Re} s`, {lean}`1 - z ∈ Complex.slitPlane`, $`0 < \operatorname{Re} c`. -/
 theorem hasDerivAt_lerchIntegral_right {s z c : ℂ} (hs : 0 < s.re) (hz : 1 - z ∈ Complex.slitPlane)
     (hc : 0 < c.re) :
     HasDerivAt (fun w => lerchIntegral (s, z, w)) (-s * lerchIntegral (s + 1, z, c)) c := by
@@ -384,17 +406,18 @@ theorem hasDerivAt_lerchIntegral_right {s z c : ℂ} (hs : 0 < s.re) (hz : 1 - z
   rw [hderiv_int, Complex.one_div_Gamma_eq_self_mul_one_div_Gamma_add_one, lerchIntegral_def]
   ring
 
-/-- Raising relation in `c` for `lerchIntegral`:
-`∂_c lerchIntegral (s, z, c) = -s * lerchIntegral (s + 1, z, c)` on `0 < Re s`,
-`1 - z ∈ Complex.slitPlane`, `0 < Re c`. -/
+/-- Raising relation in {lean}`c` for {name}`lerchIntegral`:
+$`\partial_c \operatorname{lerchIntegral}(s, z, c) = -s \cdot \operatorname{lerchIntegral}(s + 1, z, c)`
+on $`0 < \operatorname{Re} s`, {lean}`1 - z ∈ Complex.slitPlane`, $`0 < \operatorname{Re} c`. -/
 theorem deriv_lerchIntegral_right {s z c : ℂ} (hs : 0 < s.re) (hz : 1 - z ∈ Complex.slitPlane)
     (hc : 0 < c.re) :
     deriv (fun w => lerchIntegral (s, z, w)) c = -s * lerchIntegral (s + 1, z, c) :=
   (hasDerivAt_lerchIntegral_right hs hz hc).deriv
 
-/-- Coupling the raising derivative in `c` with the lowering operator `z ∂_z + c` yields the
-second-order Lerch partial differential equation `(z ∂_z + c) ∂_c lerchIntegral (s, z, c) =
--s * lerchIntegral (s, z, c)` on `0 < s.re`, `1 - z ∈ Complex.slitPlane`, and `0 < c.re`. -/
+/-- Coupling the raising derivative in {lean}`c` with the lowering operator $`z \partial_z + c`
+yields the second-order Lerch partial differential equation
+$`(z \partial_z + c) \partial_c \operatorname{lerchIntegral}(s, z, c) = -s \cdot \operatorname{lerchIntegral}(s, z, c)`
+on {lean}`0 < s.re`, {lean}`1 - z ∈ Complex.slitPlane`, and {lean}`0 < c.re`. -/
 theorem mul_deriv_deriv_lerchIntegral_right_add_mul {s z c : ℂ} (hs : 0 < s.re)
     (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re) :
     z * deriv (fun w => deriv (fun u => lerchIntegral (s, w, u)) c) z +

@@ -8,24 +8,26 @@ module
 public import TauCeti.NumberTheory.LocalField.Discriminant.Basic
 import TauCeti.NumberTheory.LocalField.Different.Tower
 
+set_option doc.verso true
+
 /-!
 # The normalized different of a local extension
 
-For a finite separable extension of nonarchimedean local fields `L/K`, the normalized different
-is `d(L/K) / e(L/K)`. This measures the different using the valuation on `L` that restricts to
-the integral normalization on `K`. It also equals the discriminant exponent divided by the
-extension degree. For a completion of a Galois number field above `p`, this is the contribution
-of `p` to the root discriminant, expressed as an exponent of `p`.
+For a finite separable extension of nonarchimedean local fields $`L/K`, the normalized different
+is $`d(L/K) / e(L/K)`. This measures the different using the valuation on $`L` that restricts to
+the integral normalization on $`K`. It also equals the discriminant exponent divided by the
+extension degree. For a completion of a Galois number field above $`p`, this is the contribution
+of $`p` to the root discriminant, expressed as an exponent of $`p`.
 
-The definition does not require `L/K` to be Galois. In a tower it increases by the different
+The definition does not require $`L/K` to be Galois. In a tower it increases by the different
 exponent of the upper step divided by the ramification index of the entire tower. In particular,
 it is unchanged by adjoining an unramified extension to the top field.
 
 ## References
 
-* J. W. Jones, *Wild ramification bounds and simple group Galois extensions ramified only at 2*,
+* J. W. Jones, _Wild ramification bounds and simple group Galois extensions ramified only at 2_,
   §1.1, equation (1), and §3.1.
-* J.-P. Serre, *Local Fields*, Chapter III, §§4 and 6, for the tower law and the tame different.
+* J.-P. Serre, _Local Fields_, Chapter III, §§4 and 6, for the tower law and the tame different.
 -/
 
 public section
@@ -71,7 +73,7 @@ theorem localRootDiscrExp_eq_zero_iff : localRootDiscrExp K L = 0 ↔ IsUnramifi
   simp [localRootDiscrExp_eq_differentExponent_div_ramificationIndex, div_eq_zero_iff,
     (ramificationIndex_pos (K := K) (L := L)).ne']
 
-/-- The normalized different has the value `1 - 1/e` exactly for tamely ramified extensions. -/
+/-- The normalized different has the value $`1 - 1/e` exactly for tamely ramified extensions. -/
 @[simp]
 theorem localRootDiscrExp_eq_one_sub_inv_iff :
     localRootDiscrExp K L = 1 - (ramificationIndex K L : ℚ)⁻¹ ↔ IsTamelyRamified K L := by
@@ -113,8 +115,8 @@ variable (M : Type*) [Field M] [ValuativeRel M] [TopologicalSpace M]
   [IsNonarchimedeanLocalField M] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
   [ValuativeExtension L M] [Algebra.IsSeparable K M]
 
-/-- In a tower `M/L/K`, the normalized different of `M/K` is the normalized different of
-`L/K` plus `d(M/L) / e(M/K)`. Both summands use the integral normalization on `K`. -/
+/-- In a tower $`M/L/K`, the normalized different of $`M/K` is the normalized different of
+$`L/K` plus $`d(M/L) / e(M/K)`. Both summands use the integral normalization on {lean}`K`. -/
 theorem localRootDiscrExp_tower :
     letI : ValuativeExtension K M := ValuativeExtension.trans K L M
     letI : Algebra.IsSeparable K L := Algebra.isSeparable_tower_bot_of_isSeparable K L M

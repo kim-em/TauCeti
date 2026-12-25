@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Dirichlet series and Mellin transforms of dilated kernels
 
@@ -26,7 +28,7 @@ namespace LSeriesSummable
 
 /-- If a Dirichlet series and a Mellin integral both converge absolutely, the Mellin
 transform of the weighted sum of positive integer dilates is the product of the two
-transforms. The weighted sum converges absolutely almost everywhere on `(0, ∞)`. -/
+transforms. The weighted sum converges absolutely almost everywhere on $`(0, \infty)`. -/
 theorem hasMellin_tsum_dilate {a : ℕ → ℂ} {f : ℝ → ℂ} {s : ℂ}
     (ha : LSeriesSummable a s) (hf : MellinConvergent f s) :
     HasMellin (fun t ↦ ∑' n : ℕ, a (n + 1) * f ((n + 1 : ℕ) * t)) s

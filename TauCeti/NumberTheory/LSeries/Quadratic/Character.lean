@@ -8,46 +8,51 @@ module
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positivity of the `L`-function of a quadratic character on `[1, ∞)`
+# Positivity of the $`L`-function of a quadratic character on $`[1, \infty)`
 
-A quadratic Dirichlet character `χ` takes only the values `0`, `1` and `-1`. At a real point
-`s > 1` every Euler factor `(1 - χ(p) p⁻ˢ)⁻¹` is then a positive real number, and the logarithmic
-form of the Euler product writes `L(s, χ)` as the exponential of a real number. Hence `L(s, χ)` is
-real and positive there. For nontrivial `χ` the continued `L`-function is continuous at `s = 1`, so
-`L(1, χ)` is a nonnegative real number; Mathlib's nonvanishing theorem
-`DirichletCharacter.LFunction_apply_one_ne_zero` then makes it positive.
+A quadratic Dirichlet character $`\chi` takes only the values $`0`, $`1` and $`-1`. At a real point
+$`s > 1` every Euler factor $`(1 - \chi(p) p^{-s})^{-1}` is then a positive real number, and the
+logarithmic form of the Euler product writes $`L(s, \chi)` as the exponential of a real number.
+Hence $`L(s, \chi)` is real and positive there. For nontrivial $`\chi` the continued $`L`-function
+is continuous at $`s = 1`, so $`L(1, \chi)` is a nonnegative real number; Mathlib's nonvanishing
+theorem {name}`DirichletCharacter.LFunction_apply_one_ne_zero` then makes it positive.
 
-Positivity is stated with `ComplexOrder`, where `0 < z` means that `z` is a positive real number.
-The value `L(1, χ)` is the one that enters the analytic class number formula of a quadratic field,
-where it is compared with real quantities.
+Positivity is stated with {name}`Complex.partialOrder` (open scoped ComplexOrder), where $`0 < z`
+means that $`z` is a positive real number. The value $`L(1, \chi)` is the one that enters the
+analytic class number formula of a quadratic field, where it is compared with real quantities.
 
-To the left of `1` the continued `L`-function is still real on the real axis, so by the
+To the left of $`1` the continued $`L`-function is still real on the real axis, so by the
 intermediate value theorem it stays positive until its first real zero. This is the sign
 information about possible exceptional zeros used in Siegel's theorem.
 
 ## Main results
 
-* `DirichletCharacter.LFunction_pos_of_one_lt`: for a quadratic character `χ` and real `s > 1`,
-  `0 < L(s, χ)`.
-* `DirichletCharacter.LFunction_apply_one_pos`: for a nontrivial quadratic character `χ`,
-  `0 < L(1, χ)`.
-* `MulChar.IsQuadratic.one_sub_div_pos`, `DirichletCharacter.LFunction_one_mul_prod_one_sub_pos`:
-  for a quadratic character `χ` every inverse Euler factor `1 - χ(n) / n` with `n > 1` is a
-  positive real number, so for nontrivial `χ` and a finite set `S` of integers `n > 1`,
-  `0 < L(1, χ) ∏_{n ∈ S} (1 - χ(n) / n)`.
-* `DirichletCharacter.LFunction_pos_of_one_le`: for a nontrivial quadratic character `χ` and
-  real `s ≥ 1`, `0 < L(s, χ)`.
-* `DirichletCharacter.LFunction_pos_of_forall_ne_zero`,
-  `DirichletCharacter.LFunction_nonneg_of_forall_ne_zero`: positivity persists to the left of `1`
-  up to the first real zero. If `L(σ, χ) ≠ 0` for `β ≤ σ < 1`, then `0 < L(β, χ)`; if only
-  `L(σ, χ) ≠ 0` for `β < σ < 1`, then `0 ≤ L(β, χ)`.
+* {forward}`DirichletCharacter.LFunction_pos_of_one_lt`: for a quadratic character $`\chi` and real
+  $`s > 1`, $`0 < L(s, \chi)`.
+* {forward}`DirichletCharacter.LFunction_apply_one_pos`: for a nontrivial quadratic character
+  $`\chi`, $`0 < L(1, \chi)`.
+* {forward}`MulChar.IsQuadratic.one_sub_div_pos`,
+  {forward}`DirichletCharacter.LFunction_one_mul_prod_one_sub_pos`: for a quadratic character
+  $`\chi` every inverse Euler factor $`1 - \chi(n) / n` with $`n > 1` is a positive real number, so
+  for nontrivial $`\chi` and a finite set $`S` of integers $`n > 1`,
+  $`0 < L(1, \chi) \prod_{n \in S} (1 - \chi(n) / n)`.
+* {forward}`DirichletCharacter.LFunction_pos_of_one_le`: for a nontrivial quadratic character
+  $`\chi` and real $`s \ge 1`, $`0 < L(s, \chi)`.
+* {forward}`DirichletCharacter.LFunction_pos_of_forall_ne_zero`,
+  {forward}`DirichletCharacter.LFunction_nonneg_of_forall_ne_zero`: positivity persists to the left
+  of $`1` up to the first real zero. If $`L(\sigma, \chi) \ne 0` for $`\beta \le \sigma < 1`, then
+  $`0 < L(\beta, \chi)`; if only $`L(\sigma, \chi) \ne 0` for $`\beta < \sigma < 1`, then
+  $`0 \le L(\beta, \chi)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4 (the nonvanishing of `L(1, χ)` for real
-  characters).
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4 (the nonvanishing of $`L(1, \chi)` for
+  real characters).
 -/
 
 public section
@@ -59,9 +64,9 @@ namespace DirichletCharacter
 
 variable {N : ℕ} {χ : DirichletCharacter ℂ N}
 
-/-- For a quadratic character and a real point `s ≥ 0`, the term `-log (1 - χ(n) n⁻ˢ)` of the
-logarithmic Euler product is real when `n ≥ 1`: the argument of the logarithm is a nonnegative
-real number. -/
+/-- For a quadratic character and a real point $`s \ge 0`, the term $`-\log (1 - \chi(n) n^{-s})` of
+the logarithmic Euler product is real when $`n \ge 1`: the argument of the logarithm is a
+nonnegative real number. -/
 private lemma im_neg_log_one_sub_mul_cpow_eq_zero (hχ : χ.IsQuadratic) {s : ℝ} (hs : 0 ≤ s)
     {n : ℕ} (hn : 1 ≤ n) :
     (-log (1 - χ n * (n : ℂ) ^ (-(s : ℂ)))).im = 0 := by
@@ -73,8 +78,8 @@ private lemma im_neg_log_one_sub_mul_cpow_eq_zero (hχ : χ.IsQuadratic) {s : �
   rw [neg_im, neg_eq_zero, log_im, arg_eq_zero_iff, hx]
   rcases hχ n with h | h | h <;> simp [h] <;> linarith
 
-/-- For a quadratic character and `n > 1`, the inverse Euler factor `1 - χ(n) / n` at `s = 1` is a
-positive real number, since `χ(n) ∈ {0, 1, -1}`. -/
+/-- For a quadratic character and $`n > 1`, the inverse Euler factor $`1 - \chi(n) / n` at $`s = 1`
+is a positive real number, since $`\chi(n) \in \{0, 1, -1\}`. -/
 theorem _root_.MulChar.IsQuadratic.one_sub_div_pos (hχ : χ.IsQuadratic) {n : ℕ} (hn : 1 < n) :
     0 < 1 - χ n / n := by
   obtain ⟨r, hr, hχn⟩ : ∃ r : ℝ, r ≤ 1 ∧ χ n = r := by
@@ -88,8 +93,8 @@ theorem _root_.MulChar.IsQuadratic.one_sub_div_pos (hχ : χ.IsQuadratic) {n : �
 
 variable [NeZero N]
 
-/-- The `L`-function of a quadratic Dirichlet character is a positive real number at every real
-point `s > 1`. -/
+/-- The $`L`-function of a quadratic Dirichlet character is a positive real number at every real
+point $`s > 1`. -/
 theorem LFunction_pos_of_one_lt (hχ : χ.IsQuadratic) {s : ℝ} (hs : 1 < s) :
     0 < χ.LFunction s := by
   have hs' : 1 < (s : ℂ).re := by rwa [ofReal_re]
@@ -102,7 +107,7 @@ theorem LFunction_pos_of_one_lt (hχ : χ.IsQuadratic) {s : ℝ} (hs : 1 < s) :
   rw [tsum_congr hf, ← ofReal_tsum, ← ofReal_exp]
   exact zero_lt_real.mpr (Real.exp_pos _)
 
-/-- The value at `s = 1` of the `L`-function of a nontrivial quadratic Dirichlet character is a
+/-- The value at $`s = 1` of the $`L`-function of a nontrivial quadratic Dirichlet character is a
 positive real number. -/
 theorem LFunction_apply_one_pos (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) :
     0 < χ.LFunction 1 := by
@@ -114,25 +119,25 @@ theorem LFunction_apply_one_pos (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) :
   exact ge_of_tendsto hc.tendsto <| eventually_nhdsWithin_of_forall fun s hs ↦
     (LFunction_pos_of_one_lt hχ hs).le
 
-/-- For a nontrivial quadratic character and a finite set `S` of integers `n > 1`, the value
-`L(1, χ) ∏_{n ∈ S} (1 - χ(n) / n)` is a positive real number: `L(1, χ) > 0` and every factor is
-positive. With `S` a set of primes, this is the limit of the ordered Euler product of `χ` at `s = 1`
-with the factors at `S` deleted. -/
+/-- For a nontrivial quadratic character and a finite set {lean}`S` of integers $`n > 1`, the value
+$`L(1, \chi) \prod_{n \in S} (1 - \chi(n) / n)` is a positive real number: $`L(1, \chi) > 0` and
+every factor is positive. With {lean}`S` a set of primes, this is the limit of the ordered Euler
+product of {lean}`χ` at $`s = 1` with the factors at {lean}`S` deleted. -/
 theorem LFunction_one_mul_prod_one_sub_pos (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) {S : Finset ℕ}
     (hS : ∀ n ∈ S, 1 < n) : 0 < χ.LFunction 1 * ∏ n ∈ S, (1 - χ n / n) :=
   mul_pos (LFunction_apply_one_pos hχ hχ₁)
     (Finset.prod_pos fun n hn ↦ hχ.one_sub_div_pos (hS n hn))
 
-/-- The continued `L`-function of a nontrivial quadratic Dirichlet character is a positive real
-number at every real point `s ≥ 1`. -/
+/-- The continued $`L`-function of a nontrivial quadratic Dirichlet character is a positive real
+number at every real point $`s \ge 1`. -/
 theorem LFunction_pos_of_one_le (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) {s : ℝ} (hs : 1 ≤ s) :
     0 < χ.LFunction s := by
   rcases hs.eq_or_lt with rfl | hs
   · simpa using LFunction_apply_one_pos hχ hχ₁
   · exact LFunction_pos_of_one_lt hχ hs
 
-/-- The continued `L`-function of a nontrivial quadratic Dirichlet character is a positive real
-number at every real point `β` such that it has no zero in `[β, 1)`. -/
+/-- The continued $`L`-function of a nontrivial quadratic Dirichlet character is a positive real
+number at every real point {lean}`β` such that it has no zero in $`[\beta, 1)`. -/
 theorem LFunction_pos_of_forall_ne_zero (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) {β : ℝ}
     (h : ∀ σ ∈ Set.Ico β 1, χ.LFunction σ ≠ 0) : 0 < χ.LFunction β := by
   rcases le_or_gt 1 β with hβ | hβ
@@ -148,8 +153,8 @@ theorem LFunction_pos_of_forall_ne_zero (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 
   obtain ⟨c, hc, hc0⟩ := intermediate_value_Ico hβ.le hcont ⟨not_lt.mp hle, by simpa using h₁.1⟩
   exact h c hc (Complex.ext hc0 (him c))
 
-/-- The continued `L`-function of a nontrivial quadratic Dirichlet character is a nonnegative
-real number at every real point `β` such that it has no zero in `(β, 1)`. -/
+/-- The continued $`L`-function of a nontrivial quadratic Dirichlet character is a nonnegative
+real number at every real point {lean}`β` such that it has no zero in $`(\beta, 1)`. -/
 theorem LFunction_nonneg_of_forall_ne_zero (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) {β : ℝ}
     (h : ∀ σ ∈ Set.Ioo β 1, χ.LFunction σ ≠ 0) : 0 ≤ χ.LFunction β := by
   by_cases hβ : χ.LFunction β = 0

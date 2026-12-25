@@ -8,55 +8,68 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Order.Compact
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ingham exponent of a zero-free width
 
-A zero-free width is a function `η` such that an `L`-function has no zeros in the region
-`Re s ≥ 1 - η(|Im s| + 3)`. Ingham's transfer theorem turns such a region into the error term
-`x exp(-c ω_η(x))` for the coefficient sums of the `L`-function, where
+A zero-free width is a function $`\eta` such that an $`L`-function has no zeros in the region
+$`\operatorname{Re} s \ge 1 - \eta(|\operatorname{Im} s| + 3)`. Ingham's transfer theorem turns such
+a region into the error term $`x \exp(-c \omega_{\eta}(x))` for the coefficient sums of the
+$`L`-function, where
 
-`ω_η(x) = inf_{t ≥ 3} (η(t) log x + log t)`
+$`\omega_{\eta}(x) = \inf_{t \ge 3} (\eta(t) \log x + \log t)`
 
-is the *Ingham exponent* of `η`. The infimum balances the saving `x^{-η(t)}` from moving the
-contour to the left edge of the region against the loss `t` from truncating it at height `t`. For
-`η(t) = c₀ / log t` it is `2 √(c₀ log x)` once `√(c₀ log x) ≥ log 3`, which gives the classical
-error `x exp(-c √(log x))`; for a constant width `η₀` it is `η₀ log x + log 3`.
+is the _Ingham exponent_ of $`\eta`. The infimum balances the saving $`x^{-\eta(t)}` from moving the
+contour to the left edge of the region against the loss $`t` from truncating it at height $`t`. For
+$`\eta(t) = c_0 / \log t` it is $`2 \sqrt{c_0 \log x}` once $`\sqrt{c_0 \log x} \ge \log 3`, which
+gives the classical error $`x \exp(-c \sqrt{\log x})`; for a constant width $`\eta_0` it is
+$`\eta_0 \log x + \log 3`.
 
-This file defines `ω_η` with Mathlib's real infimum and proves its basic properties, for `η`
-nonnegative on `[3, ∞)` and `x ≥ 1`, where the infimum is bounded below by `log 3`.
+This file defines $`\omega_{\eta}` with Mathlib's real infimum and proves its basic properties, for
+$`\eta` nonnegative on $`[3, \infty)` and $`x \ge 1`, where the infimum is bounded below by
+$`\log 3`.
 
 ## Main definitions
 
-* `TauCeti.inghamExponent η x`: the Ingham exponent `inf_{t ≥ 3} (η(t) log x + log t)`.
+* {forward_lean}`TauCeti.inghamExponent η x`: the Ingham exponent
+  $`\inf_{t \ge 3} (\eta(t) \log x + \log t)`.
 
 ## Main results
 
-* `TauCeti.exists_inghamExponent_eq`: for continuous `η` the infimum is attained.
-* `TauCeti.monotoneOn_inghamExponent`: the exponent is nondecreasing in `x`.
-* `TauCeti.le_inghamExponent`: `c ≤ ω_η(x)` whenever `c ≤ η(t) log x + log t` for every `t ≥ 3`.
-* `TauCeti.log_three_le_inghamExponent`, `TauCeti.inghamExponent_le`: the bounds
-  `log 3 ≤ ω_η(x) ≤ η(t) log x + log t` for every `t ≥ 3`, in particular for `t = 3`.
-* `TauCeti.le_inghamExponent_of_mul_log_rpow_le`: if `η(t) ≥ a₀ (log t)^{-A}` then
-  `ω_η(x) ≥ a₀^{1/(1+A)} (log x)^{1/(1+A)}`.
-* `TauCeti.exists_log_pow_mul_exp_neg_inghamExponent_le`: if `η(t) ≥ a₀ (log t)^{-A}` with
-  `a₀ > 0`, then for every `c > 0` and `n` the product `(log x)^n exp(-c ω_η(x))` is bounded in
-  `x ≥ 1`.
-* `TauCeti.inghamExponent_mono`: the exponent is monotone in the width `η`.
-* `TauCeti.mul_inghamExponent_le`: if `κ η ≤ η'` with `0 ≤ κ ≤ 1`, then `κ ω_η ≤ ω_η'`.
-* `TauCeti.exists_rpow_eq_and_inghamExponent_le`: for continuous nonincreasing `η` and large `x`
-  there is a height `T ≥ 3` with `x^{η(T + 3)} = T` and `ω_η(x) ≤ 2 log T + log 2`.
+* {forward}`TauCeti.exists_inghamExponent_eq`: for continuous $`\eta` the infimum is attained.
+* {forward}`TauCeti.monotoneOn_inghamExponent`: the exponent is nondecreasing in $`x`.
+* {forward}`TauCeti.le_inghamExponent`: $`c \le \omega_{\eta}(x)` whenever
+  $`c \le \eta(t) \log x + \log t` for every $`t \ge 3`.
+* {forward}`TauCeti.log_three_le_inghamExponent`, {forward}`TauCeti.inghamExponent_le`: the bounds
+  $`\log 3 \le \omega_{\eta}(x) \le \eta(t) \log x + \log t` for every $`t \ge 3`, in particular for
+  $`t = 3`.
+* {forward}`TauCeti.le_inghamExponent_of_mul_log_rpow_le`: if $`\eta(t) \ge a_0 (\log t)^{-A}` then
+  $`\omega_{\eta}(x) \ge a_0^{1/(1+A)} (\log x)^{1/(1+A)}`.
+* {forward}`TauCeti.exists_log_pow_mul_exp_neg_inghamExponent_le`: if
+  $`\eta(t) \ge a_0 (\log t)^{-A}` with $`a_0 > 0`, then for every $`c > 0` and $`n` the product
+  $`(\log x)^n \exp(-c \omega_{\eta}(x))` is bounded in $`x \ge 1`.
+* {forward}`TauCeti.inghamExponent_mono`: the exponent is monotone in the width $`\eta`.
+* {forward}`TauCeti.mul_inghamExponent_le`: if $`\kappa \eta \le \eta'` with $`0 \le \kappa \le 1`,
+  then $`\kappa \omega_{\eta} \le \omega_{\eta}'`.
+* {forward}`TauCeti.exists_rpow_eq_and_inghamExponent_le`: for continuous nonincreasing $`\eta` and
+  large $`x` there is a height $`T \ge 3` with $`x^{\eta(T + 3)} = T` and
+  $`\omega_{\eta}(x) \le 2 \log T + \log 2`.
 
 ## References
 
-* A. E. Ingham, *The Distribution of Prime Numbers*, Cambridge Tracts 30 (1932), Chapter II.
-* D. J. Platt, T. S. Trudgian, *The error term in the prime number theorem*, Math. Comp. 90
+* A. E. Ingham, _The Distribution of Prime Numbers_, Cambridge Tracts 30 (1932), Chapter II.
+* D. J. Platt, T. S. Trudgian, _The error term in the prime number theorem_, Math. Comp. 90
   (2021), §1.
-* H. L. Montgomery, R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 6.
-* The choice of height in `TauCeti.exists_rpow_eq_and_inghamExponent_le` follows the lemma
-  `GenStrengthPNT` in the formalization
-  [PrimeNumberTheoremAnd, revision df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/MediumPNT.lean),
-  file `PrimeNumberTheoremAnd/MediumPNT.lean`.
+* H. L. Montgomery, R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 6.
+* The choice of height in {forward}`TauCeti.exists_rpow_eq_and_inghamExponent_le` follows the lemma
+  GenStrengthPNT in the formalization [PrimeNumberTheoremAnd, revision
+  df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/MediumPNT.lean),
+  file [PrimeNumberTheoremAnd/MediumPNT.lean][MediumPNT].
+
+[MediumPNT]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/MediumPNT.lean
 -/
 
 public section
@@ -65,16 +78,17 @@ open Real Set Filter
 
 namespace TauCeti
 
-/-- The **Ingham exponent** `ω_η(x) = inf_{t ≥ 3} (η(t) log x + log t)` of a zero-free width `η`.
-It is the real infimum, which is meaningful where the set of values is bounded below: for `η`
-nonnegative on `[3, ∞)` and `x ≥ 1` it is at least `log 3`, and it is attained when `η` is
-continuous on `[3, ∞)`. -/
+/-- The *Ingham exponent* $`\omega_{\eta}(x) = \inf_{t \ge 3} (\eta(t) \log x + \log t)` of a
+zero-free width {lean}`η`. It is the real infimum, which is meaningful where the set of values is
+bounded below: for {lean}`η` nonnegative on $`[3, \infty)` and $`x \ge 1` it is at least
+{lean}`log 3`, and it is attained when {lean}`η` is continuous on $`[3, \infty)`. -/
 noncomputable def inghamExponent (η : ℝ → ℝ) (x : ℝ) : ℝ :=
   ⨅ t : Ici (3 : ℝ), (η t * Real.log x + Real.log t)
 
 variable {η : ℝ → ℝ} {x : ℝ}
 
-/-- For `η ≥ 0` and `x ≥ 1`, each value `η(t) log x + log t` with `t ≥ 3` is at least `log t`. -/
+/-- For $`\eta \ge 0` and $`x \ge 1`, each value $`\eta(t) \log x + \log t` with $`t \ge 3` is at
+least {lean}`log t`. -/
 private lemma log_le_mul_log_add_log (hη : ∀ t, 3 ≤ t → 0 ≤ η t) (hx : 1 ≤ x) {t : ℝ}
     (ht : 3 ≤ t) : Real.log t ≤ η t * Real.log x + Real.log t :=
   le_add_of_nonneg_left (mul_nonneg (hη t ht) (Real.log_nonneg hx))
@@ -86,26 +100,28 @@ private lemma bddBelow_range (hη : ∀ t, 3 ≤ t → 0 ≤ η t) (hx : 1 ≤ x
     exact (Real.log_le_log (by norm_num) t.property).trans
       (log_le_mul_log_add_log hη hx t.property)⟩
 
-/-- **Lower bounds for `ω_η(x)`.** If `c ≤ η(t) log x + log t` for every `t ≥ 3`, then
-`c ≤ ω_η(x)`. -/
+/-- *Lower bounds for $`\omega_{\eta}(x)`.* If $`c \le \eta(t) \log x + \log t` for every
+$`t \ge 3`, then $`c \le \omega_{\eta}(x)`. -/
 theorem le_inghamExponent {c : ℝ} (h : ∀ t, 3 ≤ t → c ≤ η t * Real.log x + Real.log t) :
     c ≤ inghamExponent η x :=
   le_ciInf fun t ↦ h t t.property
 
-/-- **`log 3 ≤ ω_η(x)`** for `η` nonnegative on `[3, ∞)` and `x ≥ 1`. -/
+/-- *$`\log 3 \le \omega_{\eta}(x)`* for {lean}`η` nonnegative on $`[3, \infty)` and $`x \ge 1`. -/
 theorem log_three_le_inghamExponent (hη : ∀ t, 3 ≤ t → 0 ≤ η t) (hx : 1 ≤ x) :
     Real.log 3 ≤ inghamExponent η x :=
   le_inghamExponent fun _ ht ↦ (Real.log_le_log (by norm_num) ht).trans
     (log_le_mul_log_add_log hη hx ht)
 
-/-- **`ω_η(x) ≤ η(t) log x + log t`** for every `t ≥ 3`, for `η` nonnegative on `[3, ∞)` and
-`x ≥ 1`. At `t = 3` this is the upper bound `ω_η(x) ≤ η(3) log x + log 3`. -/
+/-- *$`\omega_{\eta}(x) \le \eta(t) \log x + \log t`* for every $`t \ge 3`, for {lean}`η`
+nonnegative on $`[3, \infty)` and $`x \ge 1`. At $`t = 3` this is the upper bound
+$`\omega_{\eta}(x) \le \eta(3) \log x + \log 3`. -/
 theorem inghamExponent_le (hη : ∀ t, 3 ≤ t → 0 ≤ η t) (hx : 1 ≤ x) {t : ℝ} (ht : 3 ≤ t) :
     inghamExponent η x ≤ η t * Real.log x + Real.log t :=
   ciInf_le (bddBelow_range hη hx) (⟨t, ht⟩ : Ici (3 : ℝ))
 
-/-- **The infimum defining `ω_η(x)` is attained** when `η` is continuous and nonnegative on
-`[3, ∞)` and `x ≥ 1`: the function `t ↦ η(t) log x + log t` is continuous and tends to `∞`. -/
+/-- *The infimum defining $`\omega_{\eta}(x)` is attained* when {lean}`η` is continuous and
+nonnegative on $`[3, \infty)` and $`x \ge 1`: the function $`t \mapsto \eta(t) \log x + \log t` is
+continuous and tends to $`\infty`. -/
 theorem exists_inghamExponent_eq (hηc : ContinuousOn η (Ici 3)) (hη : ∀ t, 3 ≤ t → 0 ≤ η t)
     (hx : 1 ≤ x) : ∃ t, 3 ≤ t ∧ inghamExponent η x = η t * Real.log x + Real.log t := by
   set f : ℝ → ℝ := fun t ↦ η t * Real.log x + Real.log t
@@ -123,7 +139,8 @@ theorem exists_inghamExponent_eq (hηc : ContinuousOn η (Ici 3)) (hη : ∀ t, 
   obtain ⟨t, ht, hmin⟩ := hfc.exists_isMinOn' isClosed_Ici self_mem_Ici hc
   exact ⟨t, ht, le_antisymm (inghamExponent_le hη hx ht) (le_inghamExponent fun _ hs ↦ hmin hs)⟩
 
-/-- **`ω_η(x)` is nondecreasing in `x ≥ 1`** for `η` nonnegative on `[3, ∞)`. -/
+/-- *$`\omega_{\eta}(x)` is nondecreasing in $`x \ge 1`* for {lean}`η` nonnegative on
+$`[3, \infty)`. -/
 theorem monotoneOn_inghamExponent (hη : ∀ t, 3 ≤ t → 0 ≤ η t) :
     MonotoneOn (inghamExponent η) (Ici 1) := fun x hx _ _ hxy ↦
   ciInf_mono (bddBelow_range hη hx) fun t ↦ by
@@ -131,8 +148,8 @@ theorem monotoneOn_inghamExponent (hη : ∀ t, 3 ≤ t → 0 ≤ η t) :
     gcongr
     linarith [mem_Ici.1 hx]
 
-/-- **`ω_η` is monotone in the width**: if `0 ≤ η ≤ η'` on `[3, ∞)` and `x ≥ 1`, then
-`ω_η(x) ≤ ω_η'(x)`. -/
+/-- *$`\omega_{\eta}` is monotone in the width*: if $`0 \le \eta \le \eta'` on $`[3, \infty)` and
+$`x \ge 1`, then $`\omega_{\eta}(x) \le \omega_{\eta}'(x)`. -/
 theorem inghamExponent_mono {η' : ℝ → ℝ} (hη : ∀ t, 3 ≤ t → 0 ≤ η t)
     (hle : ∀ t, 3 ≤ t → η t ≤ η' t) (hx : 1 ≤ x) :
     inghamExponent η x ≤ inghamExponent η' x :=
@@ -141,8 +158,8 @@ theorem inghamExponent_mono {η' : ℝ → ℝ} (hη : ∀ t, 3 ≤ t → 0 ≤ 
     gcongr
     exact hle t t.property
 
-/-- **Scaling the width.** If `0 ≤ κ ≤ 1` and `κ η ≤ η'` on `[3, ∞)`, with `η ≥ 0` there, then
-`κ ω_η(x) ≤ ω_η'(x)` for `x ≥ 1`. -/
+/-- *Scaling the width.* If $`0 \le \kappa \le 1` and $`\kappa \eta \le \eta'` on $`[3, \infty)`,
+with $`\eta \ge 0` there, then $`\kappa \omega_{\eta}(x) \le \omega_{\eta}'(x)` for $`x \ge 1`. -/
 theorem mul_inghamExponent_le {η' : ℝ → ℝ} {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ ≤ 1)
     (hη : ∀ t, 3 ≤ t → 0 ≤ η t) (hle : ∀ t, 3 ≤ t → κ * η t ≤ η' t) (hx : 1 ≤ x) :
     κ * inghamExponent η x ≤ inghamExponent η' x :=
@@ -154,10 +171,11 @@ theorem mul_inghamExponent_le {η' : ℝ → ℝ} {κ : ℝ} (hκ0 : 0 ≤ κ) (
       add_le_add (mul_le_mul_of_nonneg_right (hle t ht) (Real.log_nonneg hx))
         (mul_le_of_le_one_left (Real.log_nonneg (by linarith)) hκ1)
 
-/-- **Lower bound from a lower bound on the width.** If `η(t) ≥ a₀ (log t)^{-A}` on `[3, ∞)`
-with `a₀ ≥ 0` and `A ≥ 0`, then `ω_η(x) ≥ a₀^{1/(1+A)} (log x)^{1/(1+A)}` for `x ≥ 1`. For
-`η(t) = c₀ / log t` this gives `ω_η(x) ≥ √(c₀ log x)`, half the exact value `2 √(c₀ log x)` that
-`ω_η(x)` takes once `√(c₀ log x) ≥ log 3`. -/
+/-- *Lower bound from a lower bound on the width.* If $`\eta(t) \ge a_0 (\log t)^{-A}` on
+$`[3, \infty)` with $`a_0 \ge 0` and $`A \ge 0`, then
+$`\omega_{\eta}(x) \ge a_0^{1/(1+A)} (\log x)^{1/(1+A)}` for $`x \ge 1`. For
+$`\eta(t) = c_0 / \log t` this gives $`\omega_{\eta}(x) \ge \sqrt{c_0 \log x}`, half the exact value
+$`2 \sqrt{c_0 \log x}` that $`\omega_{\eta}(x)` takes once $`\sqrt{c_0 \log x} \ge \log 3`. -/
 theorem le_inghamExponent_of_mul_log_rpow_le {a₀ A : ℝ} (ha₀ : 0 ≤ a₀) (hA : 0 ≤ A)
     (hη : ∀ t, 3 ≤ t → a₀ * Real.log t ^ (-A) ≤ η t) (hx : 1 ≤ x) :
     a₀ ^ (1 / (1 + A)) * Real.log x ^ (1 / (1 + A)) ≤ inghamExponent η x := by
@@ -182,10 +200,11 @@ theorem le_inghamExponent_of_mul_log_rpow_le {a₀ A : ℝ} (ha₀ : 0 ≤ a₀)
     Real.rpow_le_rpow_of_nonpos hu huM.le (neg_nonpos.2 hA)
   nlinarith [mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ a₀ * Real.log x)]
 
-/-- **Powers of `log x` are absorbed by `exp(-c ω_η(x))`.** If `η(t) ≥ a₀ (log t)^{-A}` on
-`[3, ∞)` with `a₀ > 0`, then for every `c > 0` and `n : ℕ` the product `(log x)^n exp(-c ω_η(x))`
-is bounded on `x ≥ 1`: the exponent `ω_η(x)` is at least a positive multiple of
-`(log x)^{1/(1+A)}` when `A ≥ 0`, and of `log x` when `A < 0`. -/
+/-- *Powers of $`\log x` are absorbed by $`\exp(-c \omega_{\eta}(x))`.* If
+$`\eta(t) \ge a_0 (\log t)^{-A}` on $`[3, \infty)` with $`a_0 > 0`, then for every $`c > 0` and
+$`n : \mathbb{N}` the product $`(\log x)^n \exp(-c \omega_{\eta}(x))` is bounded on $`x \ge 1`: the
+exponent $`\omega_{\eta}(x)` is at least a positive multiple of $`(\log x)^{1/(1+A)}` when
+$`A \ge 0`, and of $`\log x` when $`A < 0`. -/
 theorem exists_log_pow_mul_exp_neg_inghamExponent_le {a₀ A c : ℝ} (ha₀ : 0 < a₀) (hc : 0 < c)
     (hη : ∀ t, 3 ≤ t → a₀ * Real.log t ^ (-A) ≤ η t) (n : ℕ) :
     ∃ D, ∀ x, 1 ≤ x → Real.log x ^ n * Real.exp (-c * inghamExponent η x) ≤ D := by
@@ -216,11 +235,11 @@ theorem exists_log_pow_mul_exp_neg_inghamExponent_le {a₀ A c : ℝ} (ha₀ : 0
     _ ≤ M := hM y (by positivity)
 
 
-/-- **A height balancing the width against the truncation.** Let `η` be continuous and
-nonincreasing on `[3, ∞)`, and let `x ≥ 1` satisfy `log 3 ≤ η(6) log x`. Then there is a height
-`T ≥ 3` with `x^{η(T + 3)} = T` and `ω_η(x) ≤ 2 log T + log 2`. Moving a contour to the line
-`Re s = 1 - η(T + 3)` then saves the factor `x^{-η(T + 3)} = 1/T`, which is at most
-`√2 exp(-ω_η(x)/2)`. -/
+/-- *A height balancing the width against the truncation.* Let {lean}`η` be continuous and
+nonincreasing on $`[3, \infty)`, and let $`x \ge 1` satisfy $`\log 3 \le \eta(6) \log x`. Then there
+is a height $`T \ge 3` with $`x^{\eta(T + 3)} = T` and $`\omega_{\eta}(x) \le 2 \log T + \log 2`.
+Moving a contour to the line $`\operatorname{Re} s = 1 - \eta(T + 3)` then saves the factor
+$`x^{-\eta(T + 3)} = 1/T`, which is at most $`\sqrt{2} \exp(-\omega_{\eta}(x)/2)`. -/
 theorem exists_rpow_eq_and_inghamExponent_le (hηc : ContinuousOn η (Ici 3))
     (hηa : AntitoneOn η (Ici 3)) (hx : 1 ≤ x) (h6 : Real.log 3 ≤ η 6 * Real.log x) :
     ∃ T, 3 ≤ T ∧ x ^ η (T + 3) = T ∧ inghamExponent η x ≤ 2 * Real.log T + Real.log 2 := by

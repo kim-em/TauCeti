@@ -18,72 +18,86 @@ import TauCeti.NumberTheory.LocalField.Logarithm
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.NumberTheory.Padics.Module
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Additive characters of the multiplicative group of a `p`-adic field
+# Additive characters of the multiplicative group of a $`p`-adic field
 
-Let `K` be a finite extension of `ℚ_p` with `d = [K : ℚ_p]`, and `E` a field containing `ℚ_p`
-with a Hausdorff topology making it a topological ring and a topological `ℚ_p`-vector space, for
-instance a finite extension of `ℚ_p`. The homomorphisms `Kˣ → E`, written `Additive Kˣ →+ E`, are
-the *additive characters* of `Kˣ` (in Ding's terminology; they are not Mathlib's `AddChar`). This
-file computes the dimensions of the space `Hom(Kˣ, E)` of continuous ones and of its subspace
-`Hom_sm(Kˣ, E)` of smooth, that is locally constant, ones:
+Let $`K` be a finite extension of $`\mathbb{Q}_p` with $`d = [K : \mathbb{Q}_p]`, and $`E` a field
+containing $`\mathbb{Q}_p` with a Hausdorff topology making it a topological ring and a topological
+$`\mathbb{Q}_p`-vector space, for instance a finite extension of $`\mathbb{Q}_p`. The homomorphisms
+$`K^x \to E`, written additive group homomorphisms from $`\operatorname{Additive}(K^x)` to $`E`, are
+the _additive characters_ of $`K^x` (in Ding's terminology; they are not Mathlib's {name}`AddChar`).
+This file computes the dimensions of the space $`\operatorname{Hom}(K^x, E)` of continuous ones and
+of its subspace $`\operatorname{Hom}_{\mathrm{sm}}(K^x, E)` of smooth, that is locally constant,
+ones:
 
-```text
+```
 dim_E Hom_sm(Kˣ, E) = 1,        dim_E Hom(Kˣ, E) = 1 + d.
 ```
 
-The smooth characters vanish on the compact group `U(K,0) = 𝒪[K]ˣ`, since `E` has no nonzero
-finite additive subgroups, so they are the multiples of the normalized valuation
-`v_K : Kˣ → ℤ ⊆ E` (`TauCeti.locallyConstantAddHom_units_eq_span`). Every continuous character
-`ψ` is, near `1`, a `ℚ_p`-linear map applied to the logarithm: on the deep units `U(K,i)` its
-restriction is continuous and additive, hence `ℤ_p`-linear, and the logarithm identifies `U(K,i)`
-with a `ℤ_p`-lattice of `K`. This defines the **logarithmic derivative**
-`TauCeti.addLogDeriv : Hom(Kˣ, E) → Hom_{ℚ_p}(K, E)`, an `E`-linear map, characterized by
-`ψ(u) = addLogDeriv ψ (log u)` for `u` near `1` (`TauCeti.addLogDeriv_eq_of_forall`). Its kernel
-is the smooth characters (`TauCeti.ker_addLogDeriv`). It is surjective
-(`TauCeti.addLogDeriv_surjective`): `E`, a `ℚ`-vector space, is an injective abelian group, so
-`L ∘ log` extends from the open subgroup `U(K,i)` to `Kˣ`, and the extension is continuous
-because it is so on an open subgroup. Since `Hom_{ℚ_p}(K, E)` has dimension `d` over `E`, the
-exact sequence
+The smooth characters vanish on the compact group $`U(K,0) = \mathcal{O}[K]^x`, since $`E` has no
+nonzero finite additive subgroups, so they are the multiples of the normalized valuation
+$`v_K : K^x \to \mathbb{Z} \subseteq E` ({forward}`TauCeti.locallyConstantAddHom_units_eq_span`).
+Every continuous character $`\psi` is, near $`1`, a $`\mathbb{Q}_p`-linear map applied to the
+logarithm: on the deep units $`U(K,i)` its restriction is continuous and additive, hence
+$`\mathbb{Z}_p`-linear, and the logarithm identifies $`U(K,i)` with a $`\mathbb{Z}_p`-lattice of
+$`K`. This defines the *logarithmic derivative* {forward}`TauCeti.addLogDeriv`
+$`: \operatorname{Hom}(K^x, E) \to \operatorname{Hom}_{\mathbb{Q}_p}(K, E)`, an $`E`-linear map,
+characterized by
+$`\psi(u) = \operatorname{addLogDeriv}(\psi, \log u)` for $`u` near $`1`
+({forward}`TauCeti.addLogDeriv_eq_of_forall`). Its kernel is the smooth characters
+({forward}`TauCeti.ker_addLogDeriv`). It is surjective ({forward}`TauCeti.addLogDeriv_surjective`):
+$`E`, a $`\mathbb{Q}`-vector space, is an injective abelian group, so $`L \circ \log` extends from
+the open subgroup $`U(K,i)` to $`K^x`, and the extension is continuous because it is so on an open
+subgroup. Since $`\operatorname{Hom}_{\mathbb{Q}_p}(K, E)` has dimension $`d` over $`E`, the exact
+sequence
 
-```text
+```
 0 → Hom_sm(Kˣ, E) → Hom(Kˣ, E) → Hom_{ℚ_p}(K, E) → 0
 ```
 
-gives `dim_E Hom(Kˣ, E) = 1 + d` (`TauCeti.finrank_continuousAddHom_units`). The identity
-`ψ(u) = addLogDeriv ψ (log u)` near `1` is what makes a continuous character locally
-`ℚ_p`-analytic, so that this space is Ding's `Hom(Kˣ, E)` of locally analytic characters; the
-analyticity itself is not formalized here. This is the character space through which Ding
-parametrizes the first-order deformations of a rank-one `(φ, Γ)`-module and the additive
-characters of a split torus.
+gives $`\dim_E \operatorname{Hom}(K^x, E) = 1 + d`
+({forward}`TauCeti.finrank_continuousAddHom_units`). The identity
+$`\psi(u) = \operatorname{addLogDeriv}(\psi, \log u)` near $`1` is what makes a continuous character
+locally $`\mathbb{Q}_p`-analytic, so that this space is Ding's $`\operatorname{Hom}(K^x, E)` of
+locally analytic characters; the analyticity itself is not formalized here. This is the character
+space through which Ding parametrizes the first-order deformations of a rank-one
+$`(\varphi, \Gamma)`-module and the additive characters of a split torus.
 
 ## Main definitions
 
-* `TauCeti.valuationAddHom K E`: the normalized valuation `v_K`, as a homomorphism `Kˣ → E`.
-* `TauCeti.addLogDeriv`: the logarithmic derivative `Hom(Kˣ, E) →ₗ[E] Hom_{ℚ_p}(K, E)`.
+* {forward}`TauCeti.valuationAddHom` applied to $`K` and $`E`: the normalized valuation $`v_K`, as a
+  homomorphism $`K^x \to E`.
+* {forward}`TauCeti.addLogDeriv`: the logarithmic derivative an $`E`-linear map from
+  $`\operatorname{Hom}(K^x, E)` to $`\operatorname{Hom}_{\mathbb{Q}_p}(K, E)`.
 
 ## Main results
 
-* `TauCeti.mem_locallyConstantAddHom_units_iff`: a character is smooth exactly when it vanishes
-  on `U(K,0)`.
-* `TauCeti.locallyConstantAddHom_units_eq_span`, `TauCeti.finrank_locallyConstantAddHom_units`:
-  the smooth characters are the line spanned by `v_K`.
-* `TauCeti.exists_forall_unitFiltration_apply_eq`: a continuous character is a `ℚ_p`-linear map
-  applied to the logarithm on some `U(K,i)`.
-* `TauCeti.addLogDeriv_eq_of_forall`, `TauCeti.ker_addLogDeriv`, `TauCeti.finrank_ker_addLogDeriv`,
-  `TauCeti.addLogDeriv_surjective`: the logarithmic derivative, its kernel (a line) and its
-  surjectivity.
-* `TauCeti.finrank_continuousAddHom_units`: `dim_E Hom(Kˣ, E) = 1 + [K : ℚ_p]`.
-* `TauCeti.finrank_comap_addLogDeriv`: the characters whose logarithmic derivative lies in a
-  subspace `V` of `Hom_{ℚ_p}(K, E)` form a space of dimension `1 + dim V`.
+* {forward}`TauCeti.mem_locallyConstantAddHom_units_iff`: a character is smooth exactly when it
+  vanishes on $`U(K,0)`.
+* {forward}`TauCeti.locallyConstantAddHom_units_eq_span`,
+  {forward}`TauCeti.finrank_locallyConstantAddHom_units`: the smooth characters are the line spanned
+  by $`v_K`.
+* {forward}`TauCeti.exists_forall_unitFiltration_apply_eq`: a continuous character is a
+  $`\mathbb{Q}_p`-linear map applied to the logarithm on some $`U(K,i)`.
+* {forward}`TauCeti.addLogDeriv_eq_of_forall`, {forward}`TauCeti.ker_addLogDeriv`,
+  {forward}`TauCeti.finrank_ker_addLogDeriv`, {forward}`TauCeti.addLogDeriv_surjective`: the
+  logarithmic derivative, its kernel (a line) and its surjectivity.
+* {forward}`TauCeti.finrank_continuousAddHom_units`:
+  $`\dim_E \operatorname{Hom}(K^x, E) = 1 + [K : \mathbb{Q}_p]`.
+* {forward}`TauCeti.finrank_comap_addLogDeriv`: the characters whose logarithmic derivative lies in
+  a subspace $`V` of $`\operatorname{Hom}_{\mathbb{Q}_p}(K, E)` form a space of dimension
+  $`1 + \dim V`.
 
 ## References
 
-* Y. Ding, *p-adic Hodge parameters in the crystabelline representations of `GL_n`*,
+* Y. Ding, _p-adic Hodge parameters in the crystabelline representations of $`\operatorname{GL}_n`_,
   Publ. Math. IHÉS 142 (2025), §2.1 and §2.3.1.
 * K. S. Kedlaya, J. Pottharst and L. Xiao, *Cohomology of arithmetic families of
-  `(φ, Γ)`-modules*, J. Amer. Math. Soc. 27 (2014), §6.1.
+  $`(\varphi, \Gamma)`-modules*, J. Amer. Math. Soc. 27 (2014), §6.1.
 -/
 
 public section
@@ -103,7 +117,8 @@ section Smooth
 
 variable (E : Type*) [Field E]
 
-/-- The normalized valuation `v_K : Kˣ → ℤ`, with values in `E`, as an additive character. -/
+/-- The normalized valuation $`v_K : K^x \to \mathbb{Z}`, with values in {lean}`E`, as an additive
+character. -/
 def valuationAddHom : Additive Kˣ →+ E :=
   (Int.castAddHom E).comp (MonoidHom.toAdditiveLeft (normalizedValuation K))
 
@@ -114,7 +129,7 @@ theorem valuationAddHom_apply (x : Kˣ) :
     valuationAddHom K E (Additive.ofMul x) = ((normalizedValuation K x).toAdd : E) :=
   (rfl)
 
-/-- The normalized valuation takes the value `1` at a uniformizer. -/
+/-- The normalized valuation takes the value $`1` at a uniformizer. -/
 theorem valuationAddHom_apply_of_isUniformizer {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) :
     valuationAddHom K E (Additive.ofMul ϖ) = 1 := by
   rw [valuationAddHom_apply, (isUniformizer_def ϖ).1 hϖ, toAdd_ofAdd, Int.cast_one]
@@ -133,9 +148,9 @@ theorem valuationAddHom_mem_locallyConstantAddHom :
   mem_locallyConstantAddHom.2
     ((IsLocallyConstant.iff_continuous _ |>.2 (continuous_normalizedValuation K)).comp _)
 
-/-- A character vanishing on `U(K,0)` is the multiple of `v_K` by its value at a uniformizer:
-`ψ(x) = v_K(x) ψ(ϖ)`. This is the additive form of
-`TauCeti.apply_eq_unramifiedCharacter_of_isUniformizer`. -/
+/-- A character vanishing on $`U(K,0)` is the multiple of $`v_K` by its value at a uniformizer:
+$`\psi(x) = v_K(x) \psi(\varpi)`. This is the additive form of
+{name}`TauCeti.apply_eq_unramifiedCharacter_of_isUniformizer`. -/
 theorem eq_smul_valuationAddHom {ψ : Additive Kˣ →+ E}
     (hψ : ∀ u ∈ unitFiltration K 0, ψ (Additive.ofMul u) = 0) {ϖ : Kˣ}
     (hϖ : IsUniformizer K ϖ) : ψ = ψ (Additive.ofMul ϖ) • valuationAddHom K E := by
@@ -151,8 +166,8 @@ theorem eq_smul_valuationAddHom {ψ : Additive Kˣ →+ E}
 
 variable [CharZero E]
 
-/-- A smooth character vanishes on the compact group `U(K,0)`: its values there form a finite
-additive subgroup of `E`, which is trivial in characteristic zero. -/
+/-- A smooth character vanishes on the compact group $`U(K,0)`: its values there form a finite
+additive subgroup of {lean}`E`, which is trivial in characteristic zero. -/
 theorem apply_eq_zero_of_mem_locallyConstantAddHom_units_of_mem_unitFiltration_zero
     {ψ : Additive Kˣ →+ E} (hψ : ψ ∈ locallyConstantAddHom (Additive Kˣ) E E) {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) :
@@ -167,7 +182,7 @@ theorem apply_eq_zero_of_mem_locallyConstantAddHom_units_of_mem_unitFiltration_z
   have h : n • φ (Additive.ofMul ⟨u, hu⟩) = 0 := congrArg Subtype.val h
   exact (smul_eq_zero.1 h).resolve_left hn.ne'
 
-/-- A character is smooth exactly when it vanishes on `U(K,0)`. -/
+/-- A character is smooth exactly when it vanishes on $`U(K,0)`. -/
 theorem mem_locallyConstantAddHom_units_iff {ψ : Additive Kˣ →+ E} :
     ψ ∈ locallyConstantAddHom (Additive Kˣ) E E ↔
       ∀ u ∈ unitFiltration K 0, ψ (Additive.ofMul u) = 0 := by
@@ -178,7 +193,7 @@ theorem mem_locallyConstantAddHom_units_iff {ψ : Additive Kˣ →+ E} :
   exact Submodule.smul_mem _ _ (valuationAddHom_mem_locallyConstantAddHom K E)
 
 variable (K E) in
-/-- The smooth characters of `Kˣ` are the multiples of the normalized valuation. -/
+/-- The smooth characters of $`K^x` are the multiples of the normalized valuation. -/
 theorem locallyConstantAddHom_units_eq_span :
     locallyConstantAddHom (Additive Kˣ) E E = E ∙ valuationAddHom K E := by
   refine le_antisymm (fun ψ hψ ↦ ?_) ((Submodule.span_singleton_le_iff_mem _ _).2
@@ -188,7 +203,7 @@ theorem locallyConstantAddHom_units_eq_span :
   exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
 
 variable (K E) in
-/-- The smooth characters of `Kˣ` form a line. -/
+/-- The smooth characters of $`K^x` form a line. -/
 theorem finrank_locallyConstantAddHom_units :
     finrank E (locallyConstantAddHom (Additive Kˣ) E E) = 1 := by
   rw [locallyConstantAddHom_units_eq_span, finrank_span_singleton (valuationAddHom_ne_zero K E)]
@@ -206,15 +221,16 @@ variable [FinitePadicExtension K p]
 variable (p) in
 include p in
 omit [TopologicalSpace E] [IsTopologicalRing E] [ContinuousSMul ℚ_[p] E] [T2Space E] in
-/-- A `ℚ_p`-algebra has characteristic zero. -/
+/-- A $`\mathbb{Q}_p`-algebra has characteristic zero. -/
 private theorem charZero_of_algebra_padic : CharZero E :=
   charZero_of_injective_algebraMap (algebraMap ℚ_[p] E).injective
 
 variable {K E}
 
 omit [IsTopologicalRing E] in
-/-- **Continuous characters are logarithmically linear.** A continuous character `ψ : Kˣ → E` is,
-on some step `U(K,i)` of the unit filtration, a `ℚ_p`-linear map applied to the logarithm. -/
+/-- *Continuous characters are logarithmically linear.* A continuous character $`\psi : K^x \to E`
+is, on some step $`U(K,i)` of the unit filtration, a $`\mathbb{Q}_p`-linear map applied to the
+logarithm. -/
 theorem exists_forall_unitFiltration_apply_eq {ψ : Additive Kˣ →+ E} (hψ : Continuous ψ) :
     ∃ L : K →ₗ[ℚ_[p]] E, ∃ i, ∀ u ∈ unitFiltration K i,
       ψ (Additive.ofMul u) = L (log (u : K)) := by
@@ -234,9 +250,9 @@ theorem exists_forall_unitFiltration_apply_eq {ψ : Additive Kˣ →+ E} (hψ : 
   simpa [φ] using (hL (Additive.ofMul ⟨u, hu⟩)).symm
 
 omit [TopologicalSpace E] [IsTopologicalRing E] [ContinuousSMul ℚ_[p] E] [T2Space E] in
-/-- **Uniqueness of the logarithmic linearization.** If a character is `L ∘ log` on one step of
-the unit filtration and `L' ∘ log` on another, then `L = L'`: the logarithms of deep units span
-`K` over `ℚ_p`. -/
+/-- *Uniqueness of the logarithmic linearization.* If a character is $`L \circ \log` on one step of
+the unit filtration and $`L' \circ \log` on another, then $`L = L'`: the logarithms of deep units
+span {lean}`K` over $`\mathbb{Q}_p`. -/
 theorem linearMap_eq_of_forall_unitFiltration {ψ : Additive Kˣ →+ E} {L L' : K →ₗ[ℚ_[p]] E}
     {i j : ℕ} (h : ∀ u ∈ unitFiltration K i, ψ (Additive.ofMul u) = L (log (u : K)))
     (h' : ∀ u ∈ unitFiltration K j, ψ (Additive.ofMul u) = L' (log (u : K))) : L = L' := by
@@ -247,16 +263,16 @@ theorem linearMap_eq_of_forall_unitFiltration {ψ : Additive Kˣ →+ E} {L L' :
   rw [hlog, map_smul, Algebra.smul_def] at h₁ h₂
   exact mul_left_cancel₀ ((map_ne_zero _).2 hc) (h₁.symm.trans h₂)
 
-/-- A continuous character, as an element of `continuousAddHom`, is logarithmically linear. -/
+/-- A continuous character, as an element of {name}`continuousAddHom`, is logarithmically linear. -/
 private theorem exists_linearization (ψ : continuousAddHom (Additive Kˣ) E E) :
     ∃ L : K →ₗ[ℚ_[p]] E, ∃ i, ∀ u ∈ unitFiltration K i,
       (ψ : Additive Kˣ →+ E) (Additive.ofMul u) = L (log (u : K)) :=
   exists_forall_unitFiltration_apply_eq (mem_continuousAddHom.1 ψ.property)
 
 variable (p K E) in
-/-- The **logarithmic derivative** of continuous additive characters: the `E`-linear map sending a
-continuous `ψ : Kˣ → E` to the unique `ℚ_p`-linear map `L : K → E` with `ψ(u) = L(log u)` for `u`
-near `1`. -/
+/-- The *logarithmic derivative* of continuous additive characters: the {lean}`E`-linear map sending
+a continuous $`\psi : K^x \to E` to the unique $`\mathbb{Q}_p`-linear map $`L : K \to E` with
+$`\psi(u) = L(\log u)` for $`u` near $`1`. -/
 def addLogDeriv : continuousAddHom (Additive Kˣ) E E →ₗ[E] K →ₗ[ℚ_[p]] E where
   toFun ψ := (exists_linearization (p := p) ψ).choose
   map_add' ψ φ := by
@@ -274,15 +290,15 @@ def addLogDeriv : continuousAddHom (Additive Kˣ) E E →ₗ[E] K →ₗ[ℚ_[p]
     rw [Submodule.coe_smul, AddMonoidHom.smul_apply, RingHom.id_apply, LinearMap.smul_apply,
       hi u hu]
 
-/-- The logarithmic derivative linearizes the character near `1`. -/
+/-- The logarithmic derivative linearizes the character near $`1`. -/
 theorem exists_forall_unitFiltration_apply_eq_addLogDeriv
     (ψ : continuousAddHom (Additive Kˣ) E E) :
     ∃ i, ∀ u ∈ unitFiltration K i,
       (ψ : Additive Kˣ →+ E) (Additive.ofMul u) = addLogDeriv p K E ψ (log (u : K)) :=
   (exists_linearization (p := p) ψ).choose_spec
 
-/-- **Characterization of the logarithmic derivative.** If `ψ(u) = L(log u)` on some step of the
-unit filtration, then `L` is the logarithmic derivative of `ψ`. -/
+/-- *Characterization of the logarithmic derivative.* If $`\psi(u) = L(\log u)` on some step of the
+unit filtration, then {lean}`L` is the logarithmic derivative of {lean}`ψ`. -/
 theorem addLogDeriv_eq_of_forall {ψ : continuousAddHom (Additive Kˣ) E E} {L : K →ₗ[ℚ_[p]] E}
     {i : ℕ} (h : ∀ u ∈ unitFiltration K i,
       (ψ : Additive Kˣ →+ E) (Additive.ofMul u) = L (log (u : K))) :
@@ -320,9 +336,10 @@ theorem finrank_ker_addLogDeriv : finrank E (LinearMap.ker (addLogDeriv p K E)) 
     finrank_locallyConstantAddHom_units]
 
 variable (K E) in
-/-- **Surjectivity of the logarithmic derivative.** Every `ℚ_p`-linear map `L : K → E` is the
-logarithmic derivative of a continuous character: `L ∘ log` on a deep step `U(K,i)` extends to
-`Kˣ` because `E` is divisible, and the extension is continuous because `U(K,i)` is open. -/
+/-- *Surjectivity of the logarithmic derivative.* Every $`\mathbb{Q}_p`-linear map $`L : K \to E` is
+the logarithmic derivative of a continuous character: $`L \circ \log` on a deep step $`U(K,i)`
+extends to $`K^x` because {lean}`E` is divisible, and the extension is continuous because $`U(K,i)`
+is open. -/
 theorem addLogDeriv_surjective : Function.Surjective (addLogDeriv p K E) := by
   intro L
   have := charZero_of_algebra_padic p E
@@ -346,7 +363,8 @@ theorem addLogDeriv_surjective : Function.Surjective (addLogDeriv p K E) := by
   simpa [f, ι] using hgf (Additive.ofMul ⟨u, hu⟩)
 
 variable (p K E) in
-/-- The continuous characters of `Kˣ` form a space of dimension `1 + [K : ℚ_p]` over `E`. -/
+/-- The continuous characters of $`K^x` form a space of dimension $`1 + [K : \mathbb{Q}_p]` over
+{lean}`E`. -/
 theorem rank_continuousAddHom_units :
     Module.rank E (continuousAddHom (Additive Kˣ) E E) = 1 + finrank ℚ_[p] K := by
   have := charZero_of_algebra_padic p E
@@ -363,22 +381,23 @@ theorem rank_continuousAddHom_units :
 
 variable (p K E) in
 include p in
-/-- The continuous characters of `Kˣ` form a finite-dimensional space over `E`. -/
+/-- The continuous characters of $`K^x` form a finite-dimensional space over {lean}`E`. -/
 theorem finite_continuousAddHom_units : Module.Finite E (continuousAddHom (Additive Kˣ) E E) :=
   Module.rank_lt_aleph0_iff.1 <| by
     rw [rank_continuousAddHom_units p K E]
     exact Cardinal.add_lt_aleph0 Cardinal.one_lt_aleph0 Cardinal.natCast_lt_aleph0
 
 variable (p K E) in
-/-- The continuous characters of `Kˣ` form a space of dimension `1 + [K : ℚ_p]` over `E`. -/
+/-- The continuous characters of $`K^x` form a space of dimension $`1 + [K : \mathbb{Q}_p]` over
+{lean}`E`. -/
 theorem finrank_continuousAddHom_units :
     finrank E (continuousAddHom (Additive Kˣ) E E) = 1 + finrank ℚ_[p] K :=
   Module.finrank_eq_of_rank_eq (by rw [rank_continuousAddHom_units p K E]; norm_cast)
 
 variable (p K) in
-/-- The continuous characters of `Kˣ` whose logarithmic derivative lies in a subspace `V` of
-`Hom_{ℚ_p}(K, E)` form a space of dimension `1 + dim V`: the smooth line together with a lift of
-`V`. -/
+/-- The continuous characters of $`K^x` whose logarithmic derivative lies in a subspace {lean}`V` of
+$`\operatorname{Hom}_{\mathbb{Q}_p}(K, E)` form a space of dimension $`1 + \dim V`: the smooth line
+together with a lift of {lean}`V`. -/
 theorem finrank_comap_addLogDeriv (V : Submodule E (K →ₗ[ℚ_[p]] E)) :
     finrank E (V.comap (addLogDeriv p K E)) = 1 + finrank E V := by
   have := finite_continuousAddHom_units p K E

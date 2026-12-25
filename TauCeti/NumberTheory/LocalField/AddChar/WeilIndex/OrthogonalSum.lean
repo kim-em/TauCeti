@@ -9,35 +9,41 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalSum
 public import TauCeti.NumberTheory.LocalField.AddChar.WeilIndex
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.NumberTheory.LocalField.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil index of orthogonal sums and of the negative of a form
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial continuous additive character of `K`,
-and `Q`, `Q'` quadratic forms on `K^ι` and `K^ι'`. Their orthogonal sum
-`QuadraticMap.orthogonalSum Q Q'` is the form `x ↦ Q (x ∘ inl) + Q' (x ∘ inr)` on `K^(ι ⊕ ι')`.
-Its Weil index is the product of the two Weil indices (`AddChar.weilIndex_orthogonalSum`): the box
-`(P ^ m)^(ι ⊕ ι')` is the product of the boxes of `ι` and `ι'`, the product measure splits
-accordingly, and `ψ (Q x + Q' y) = ψ (Q x) ψ (Q' y)`, so the Gauss integral of the sum is the
-product of the Gauss integrals; the Gram matrix of the polar form of the sum is block diagonal, so
-its determinant is the product of the two determinants.
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial continuous additive character of
+$`K`, and $`Q`, $`Q'` quadratic forms on $`K^{\iota}` and $`K^{\iota'}`. Their orthogonal sum
+{name}`QuadraticMap.orthogonalSum` of $`Q` and $`Q'` is the form
+$`x \mapsto Q(x \circ \operatorname{inl}) + Q'(x \circ \operatorname{inr})` on
+$`K^{\iota \oplus \iota'}`. Its Weil index is the product of the two Weil indices
+({forward}`AddChar.weilIndex_orthogonalSum`): the box $`(P^m)^{\iota \oplus \iota'}` is the product
+of the boxes of $`\iota` and $`\iota'`, the product measure splits accordingly, and
+$`\psi(Q(x) + Q'(y)) = \psi(Q(x)) \psi(Q'(y))`, so the Gauss integral of the sum is the product of
+the Gauss integrals; the Gram matrix of the polar form of the sum is block diagonal, so its
+determinant is the product of the two determinants.
 
-The Weil index of `-Q` is the complex conjugate of that of `Q` (`AddChar.weilIndex_neg`):
-`ψ (-a) = conj (ψ a)` and `|det (-B_Q)| = |det B_Q|`.
+The Weil index of $`-Q` is the complex conjugate of that of $`Q` ({forward}`AddChar.weilIndex_neg`):
+$`\psi(-a) = \operatorname{conj}(\psi(a))` and $`|\det (-B_Q)| = |\det B_Q|`.
 
 Neither identity needs the polar forms to be nondegenerate: when one of them is degenerate, both
-sides are the junk value `0` (`AddChar.weilIndex_eq_zero_of_not_nondegenerate`).
+sides are the junk value $`0` ({name}`AddChar.weilIndex_eq_zero_of_not_nondegenerate`).
 
 ## Main results
 
-* `AddChar.quadraticGaussIntegral_orthogonalSum`: the Gauss integral of `Q ⊕ Q'` is the product of
-  the Gauss integrals.
-* `AddChar.weilIndex_orthogonalSum`: `γ_ψ(Q ⊕ Q') = γ_ψ(Q) γ_ψ(Q')`.
-* `AddChar.weilIndex_neg`: `γ_ψ(-Q) = conj γ_ψ(Q)`.
+* {forward}`AddChar.quadraticGaussIntegral_orthogonalSum`: the Gauss integral of $`Q \oplus Q'` is
+  the product of the Gauss integrals.
+* {forward}`AddChar.weilIndex_orthogonalSum`:
+  $`\gamma_{\psi}(Q \oplus Q') = \gamma_{\psi}(Q) \gamma_{\psi}(Q')`.
+* {forward}`AddChar.weilIndex_neg`: $`\gamma_{\psi}(-Q) = \operatorname{conj}(\gamma_{\psi}(Q))`.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.4, pp. 17–18.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.4, pp. 17–18.
 -/
 
 public section
@@ -77,7 +83,8 @@ theorem quadraticGaussIntegral_orthogonalSum (Q : QuadraticForm K (ι → K))
   · simp only [QuadraticMap.orthogonalSum_apply, AddChar.map_add_eq_mul, Circle.coe_mul,
       MeasurableEquiv.coe_sumPiEquivProdPi, Equiv.sumPiEquivProdPi_apply]
 
-/-- **The Weil index is multiplicative under orthogonal sums**: `γ_ψ(Q ⊕ Q') = γ_ψ(Q) γ_ψ(Q')`. -/
+/-- *The Weil index is multiplicative under orthogonal sums*:
+$`\gamma_{\psi}(Q \oplus Q') = \gamma_{\psi}(Q) \gamma_{\psi}(Q')`. -/
 theorem weilIndex_orthogonalSum (hψ : Continuous ψ) (h1 : ψ ≠ 1) (Q : QuadraticForm K (ι → K))
     (Q' : QuadraticForm K (ι' → K)) :
     ψ.weilIndex (Q.orthogonalSum Q') = ψ.weilIndex Q * ψ.weilIndex Q' := by
@@ -100,7 +107,8 @@ theorem weilIndex_orthogonalSum (hψ : Continuous ψ) (h1 : ψ ≠ 1) (Q : Quadr
   push_cast
   ring
 
-/-- **The Weil index of the negative form** is the complex conjugate: `γ_ψ(-Q) = conj γ_ψ(Q)`. -/
+/-- *The Weil index of the negative form* is the complex conjugate:
+$`\gamma_{\psi}(-Q) = \operatorname{conj}(\gamma_{\psi}(Q))`. -/
 theorem weilIndex_neg (hψ : Continuous ψ) (h1 : ψ ≠ 1) (Q : QuadraticForm K (ι → K)) :
     ψ.weilIndex (-Q) = conj (ψ.weilIndex Q) := by
   have hdet : (LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin (-Q))).det =

@@ -10,53 +10,62 @@ public import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
 public import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
 public import TauCeti.NumberTheory.LocalField.RealAddValuation
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic norm of a finite extension of `ℚ_[p]`
+# The $`p`-adic norm of a finite extension of $`\mathbb{Q}_p`
 
-Let `K` be a finite extension of `ℚ_[p]`, presented as a nonarchimedean local field with a
-`FinitePadicExtension K p` structure, with absolute ramification index `e` and normalized additive
-valuation `v_K`, so that `v_K(p) = e`. The analytic estimates of the `p`-adic method of linear
-forms in logarithms are proved for a normed field extension of `ℚ_[p]`, in which the norm of `p`
-is `p⁻¹`, while their arithmetic consumers measure the same quantities by `v_K`. This file
-supplies the norm that connects the two: the spectral norm of `K/ℚ_[p]`
-(`TauCeti.algebraicExtensionNormedField`), which extends the norm of `ℚ_[p]` and satisfies
+Let $`K` be a finite extension of $`\mathbb{Q}_p`, presented as a nonarchimedean local field with a
+{name (full := TauCeti.FinitePadicExtension)}`FinitePadicExtension` structure for $`K` and $`p`,
+with absolute ramification index $`e` and normalized additive valuation $`v_K`, so that
+$`v_K(p) = e`. The analytic estimates of the $`p`-adic method of linear
+forms in logarithms are proved for a normed field extension of $`\mathbb{Q}_p`, in which the norm of
+$`p` is $`p^{-1}`, while their arithmetic consumers measure the same quantities by $`v_K`. This file
+supplies the norm that connects the two: the spectral norm of $`K/\mathbb{Q}_p`
+({name}`TauCeti.algebraicExtensionNormedField`), which extends the norm of $`\mathbb{Q}_p` and
+satisfies
 
-`‖x‖ = p ^ (-v_K(x) / e)`.
+$`\|x\| = p^{-v_K(x) / e}`.
 
-Its topology is the given topology of `K` only propositionally
-(`TauCeti.algebraicExtensionNormedFieldTopology_eq`). The normed field `padicNormedField K p`
-replaces it by the given topology, so that the two agree definitionally: the exponential and
-logarithm series of `K`, which depend only on the topology, are then the same for the norm as for
-the valuation, and normed estimates for them apply verbatim in the valuation setting.
+Its topology is the given topology of $`K` only propositionally
+({name}`TauCeti.algebraicExtensionNormedFieldTopology_eq`). The normed field
+{forward}`TauCeti.padicNormedField` (applied to $`K` and $`p`) replaces it by the given topology, so
+that the two agree definitionally: the exponential and logarithm series of $`K`, which depend only
+on the topology, are then the same for the norm as for the valuation, and normed estimates for them
+apply verbatim in the valuation setting.
 
-Consequently a norm bound `‖x‖ ≤ p ^ (-r / e)` is the valuation bound `r ≤ v_K(x)`, read in the
-real-valued valuation `(ValuativeRel.valuation K).normalizedRealAddVal`, with `v_K(0) = ⊤`.
+Consequently a norm bound $`\|x\| \le p^{-r / e}` is the valuation bound $`r \le v_K(x)`, read in
+the real-valued valuation {name}`Valuation.normalizedRealAddVal` of {name}`ValuativeRel.valuation`
+of $`K`, with $`v_K(0) = \top`.
 
 The structures are named definitions rather than global instances, so that installing them is
-always local; they are meant to be used as `letI := padicNormedField K p`.
+always local; they are meant to be used as {tactic}`letI := padicNormedField K p`.
 
 ## Main definitions
 
-* `TauCeti.padicNormedField`: the spectral norm of `K/ℚ_[p]`, with the given topology of `K`.
-* `TauCeti.padicNormedAlgebra`: the resulting normed `ℚ_[p]`-algebra structure.
+* {forward}`TauCeti.padicNormedField`: the spectral norm of $`K/\mathbb{Q}_p`, with the given
+  topology of $`K`.
+* {forward}`TauCeti.padicNormedAlgebra`: the resulting normed $`\mathbb{Q}_p`-algebra structure.
 
 ## Main results
 
-* `TauCeti.padicNormedField_norm_le_norm_iff`: the norm induces the order of the valuation.
-* `TauCeti.mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one`:
+* {forward}`TauCeti.padicNormedField_norm_le_norm_iff`: the norm induces the order of the valuation.
+* {forward}`TauCeti.mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one`:
   the principal units are the units whose distance from one is strictly less than one.
-* `TauCeti.padicNormedField_norm_algebraMap`: the norm extends the norm of `ℚ_[p]`.
-* `TauCeti.norm_eq_algebraicExtensionNormedField_norm_padic`: a caller's norm on an algebraic
-  normed extension of `ℚ_[p]` coincides with the spectral norm.
-* `TauCeti.padicNormedField_norm_eq_rpow`: `‖x‖ = p ^ (-v_K(x) / e)` for `x ≠ 0`.
-* `TauCeti.padicNormedField_norm_le_rpow_iff`, `TauCeti.padicNormedField_norm_lt_rpow_iff`:
-  `‖x‖ ≤ p ^ (-r / e) ↔ r ≤ v_K(x)`, and the strict form.
+* {forward}`TauCeti.padicNormedField_norm_algebraMap`: the norm extends the norm of $`\mathbb{Q}_p`.
+* {forward}`TauCeti.norm_eq_algebraicExtensionNormedField_norm_padic`: a caller's norm on an
+  algebraic normed extension of $`\mathbb{Q}_p` coincides with the spectral norm.
+* {forward}`TauCeti.padicNormedField_norm_eq_rpow`: $`\|x\| = p^{-v_K(x) / e}` for $`x \ne 0`.
+* {forward}`TauCeti.padicNormedField_norm_le_rpow_iff`,
+  {forward}`TauCeti.padicNormedField_norm_lt_rpow_iff`:
+  $`\|x\| \le p^{-r / e} \leftrightarrow r \le v_K(x)`, and the strict form.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§4–6.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§4–6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §2.
 -/
 
 public section
@@ -71,8 +80,8 @@ section CallerNorm
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
   [Algebra.IsAlgebraic ℚ_[p] K]
 
-/-- The norm on an algebraic normed extension of `ℚ_[p]` is the spectral norm for the
-normalized absolute value on `ℚ_[p]`. -/
+/-- The norm on an algebraic normed extension of $`\mathbb{Q}_p` is the spectral norm for the
+normalized absolute value on $`\mathbb{Q}_p`. -/
 theorem norm_eq_algebraicExtensionNormedField_norm_padic (x : K) :
     ‖x‖ = @norm K (algebraicExtensionNormedField ℚ_[p] K).toNorm x := by
   refine algebraicExtensionNormedField_norm_unique ℚ_[p]
@@ -86,9 +95,10 @@ end CallerNorm
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 
-/-- The normed-field structure on a finite extension `K` of `ℚ_[p]` given by the spectral norm of
-`K/ℚ_[p]`, `algebraicExtensionNormedField ℚ_[p] K`, with its topology replaced by the given
-topology of `K`, which it equals, so that the two agree definitionally. -/
+/-- The normed-field structure on a finite extension {lean}`K` of $`\mathbb{Q}_p` given by the
+spectral norm of $`K/\mathbb{Q}_p`,
+$`\operatorname{algebraicExtensionNormedField}(\mathbb{Q}_p, K)`, with its topology replaced by the
+given topology of {lean}`K`, which it equals, so that the two agree definitionally. -/
 @[expose, implicit_reducible]
 def padicNormedField : NormedField K :=
   letI N := algebraicExtensionNormedField ℚ_[p] K
@@ -96,13 +106,14 @@ def padicNormedField : NormedField K :=
     toMetricSpace :=
       N.toMetricSpace.replaceTopology (algebraicExtensionNormedFieldTopology_eq ℚ_[p] K).symm }
 
-/-- The norm of `padicNormedField K p` is the spectral norm of `K/ℚ_[p]`. -/
+/-- The norm of {lean}`padicNormedField K p` is the spectral norm of $`K/\mathbb{Q}_p`. -/
 theorem padicNormedField_norm_def (x : K) :
     @norm K (padicNormedField K p).toNorm x =
       @norm K (algebraicExtensionNormedField ℚ_[p] K).toNorm x := (rfl)
 
 variable {K} in
-/-- The `p`-adic norm of a finite extension `K` of `ℚ_[p]` induces the order of the valuation. -/
+/-- The {lean}`p`-adic norm of a finite extension {lean}`K` of $`\mathbb{Q}_p` induces the order of
+the valuation. -/
 theorem padicNormedField_norm_le_norm_iff (x y : K) :
     letI := padicNormedField K p
     ‖x‖ ≤ ‖y‖ ↔ valuation K x ≤ valuation K y := by
@@ -122,7 +133,8 @@ theorem mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one (u : Kˣ
     (lt_iff_lt_of_le_iff_le (padicNormedField_norm_le_norm_iff p 1 ((u : K) - 1))).symm
 
 variable {K} in
-/-- The `p`-adic norm of a finite extension `K` of `ℚ_[p]` extends the norm of `ℚ_[p]`. -/
+/-- The {lean}`p`-adic norm of a finite extension {lean}`K` of $`\mathbb{Q}_p` extends the norm of
+$`\mathbb{Q}_p`. -/
 -- Not `@[simp]`: `simp` already rewrites the left-hand side through
 -- `algebraicExtensionNormedField_norm_algebraMap`, so `simpNF` rejects the attribute.
 theorem padicNormedField_norm_algebraMap (a : ℚ_[p]) :
@@ -133,8 +145,8 @@ theorem padicNormedField_norm_algebraMap (a : ℚ_[p]) :
   norm_cast
 
 variable {K} in
-/-- **The `p`-adic norm in terms of the valuation.** For nonzero `x` in a finite extension `K` of
-`ℚ_[p]` with absolute ramification index `e`, `‖x‖ = p ^ (-v_K(x) / e)`. -/
+/-- *The {lean}`p`-adic norm in terms of the valuation.* For nonzero {lean}`x` in a finite extension
+{lean}`K` of $`\mathbb{Q}_p` with absolute ramification index $`e`, $`\|x\| = p^{-v_K(x) / e}`. -/
 theorem padicNormedField_norm_eq_rpow {x : K} (hx : x ≠ 0) :
     letI := padicNormedField K p
     ‖x‖ = (p : ℝ) ^ (-((WithZero.log (normalizedValuationWithZero K x) : ℤ) : ℝ) /
@@ -172,9 +184,9 @@ theorem padicNormedField_norm_eq_rpow {x : K} (hx : x ≠ 0) :
   ring
 
 variable {K} in
-/-- **Norm bounds are valuation bounds.** In a finite extension `K` of `ℚ_[p]` with absolute
-ramification index `e`, `‖x‖ ≤ p ^ (-r / e)` exactly when `r ≤ v_K(x)`, for every real `r`.
-For `x = 0` both sides hold, with `v_K(0) = ⊤`. -/
+/-- *Norm bounds are valuation bounds.* In a finite extension {lean}`K` of $`\mathbb{Q}_p` with
+absolute ramification index $`e`, $`\|x\| \le p^{-r / e}` exactly when $`r \le v_K(x)`, for every
+real {lean}`r`. For $`x = 0` both sides hold, with $`v_K(0) = \top`. -/
 theorem padicNormedField_norm_le_rpow_iff (x : K) (r : ℝ) :
     letI := padicNormedField K p
     ‖x‖ ≤ (p : ℝ) ^ (-r / absoluteRamificationIndex K p) ↔
@@ -192,9 +204,9 @@ theorem padicNormedField_norm_le_rpow_iff (x : K) (r : ℝ) :
     div_le_div_iff_of_pos_right he, neg_le_neg_iff]
 
 variable {K} in
-/-- **Strict norm bounds are strict valuation bounds.** In a finite extension `K` of `ℚ_[p]`
-with absolute ramification index `e`, `‖x‖ < p ^ (-r / e)` exactly when `r < v_K(x)`, for every
-real `r`. For `x = 0` both sides hold, with `v_K(0) = ⊤`. -/
+/-- *Strict norm bounds are strict valuation bounds.* In a finite extension {lean}`K` of
+$`\mathbb{Q}_p` with absolute ramification index $`e`, $`\|x\| < p^{-r / e}` exactly when
+$`r < v_K(x)`, for every real {lean}`r`. For $`x = 0` both sides hold, with $`v_K(0) = \top`. -/
 theorem padicNormedField_norm_lt_rpow_iff (x : K) (r : ℝ) :
     letI := padicNormedField K p
     ‖x‖ < (p : ℝ) ^ (-r / absoluteRamificationIndex K p) ↔
@@ -211,9 +223,10 @@ theorem padicNormedField_norm_lt_rpow_iff (x : K) (r : ℝ) :
     Real.rpow_lt_rpow_left_iff (Nat.one_lt_cast.mpr (Fact.out : p.Prime).one_lt),
     div_lt_div_iff_of_pos_right he, neg_lt_neg_iff]
 
-/-- The normed `ℚ_[p]`-algebra structure on a finite extension `K` of `ℚ_[p]` given by the
-`p`-adic norm `padicNormedField K p` and the algebra structure of `FinitePadicExtension K p`. Its
-underlying algebra is definitionally that of `FinitePadicExtension K p`. -/
+/-- The normed $`\mathbb{Q}_p`-algebra structure on a finite extension {lean}`K` of $`\mathbb{Q}_p`
+given by the {lean}`p`-adic norm {lean}`padicNormedField K p` and the algebra structure of
+{lean}`FinitePadicExtension K p`. Its underlying algebra is definitionally that of
+{lean}`FinitePadicExtension K p`. -/
 @[expose, implicit_reducible]
 def padicNormedAlgebra :
     letI := padicNormedField K p

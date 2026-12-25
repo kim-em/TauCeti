@@ -9,39 +9,45 @@ public import TauCeti.NumberTheory.LocalField.MassFormula.Main
 import TauCeti.Data.ENat.ENNReal
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wild-exponent strata of totally ramified extensions
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, and let `σ_K(n)`
-(`TauCeti.totallyRamifiedOfDegree K n`) be the family of totally ramified degree-`n` subextensions
-of `SeparableClosure K`. Derived directly from Serre's mass formula
-(`TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent`), this module establishes the
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, and let
+$`\sigma_K(n)` ({name}`TauCeti.totallyRamifiedOfDegree` applied to $`K` and $`n`) be the family of
+totally ramified degree-$`n` subextensions of the separable closure {name}`SeparableClosure` of
+$`K`. Derived directly from Serre's mass formula
+({name}`TauCeti.tsum_one_div_natCard_residueField_pow_wildExponent`), this module establishes the
 box-independent finiteness and stratum-mass identities for the wild-exponent fibers
-`{E ∈ σ_K(n) | E.wildExponent = j}` uniformly in mixed and equal characteristic.
+$`\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\}` uniformly in mixed and equal
+characteristic.
 
 ## Main results
 
-* `TauCeti.finite_mem_totallyRamifiedOfDegree_wildExponent_le`,
-  `TauCeti.finite_mem_totallyRamifiedOfDegree_discriminantExponent_le`,
-  `TauCeti.finite_mem_totallyRamifiedOfDegree_wildExponent_eq`: finiteness of each bounded or
-  fixed wild-exponent and bounded-discriminant stratum in any characteristic.
-* `TauCeti.tsum_ncard_wildExponent_div_natCard_residueField_pow`: consistency of the stratum
-  cardinalities with Serre's first mass formula.
-* `TauCeti.IsRepresentativeSet.finite_wildExponent_eq`,
-  `TauCeti.IsRepresentativeSet.tsum_one_div_natCard_algEquiv_wildExponent_eq`: finiteness and
-  isomorphism-class mass `∑_{M ∈ R, c(M) = j} 1 / #Aut_K(M) = #{c = j} / n` on a set of
-  representatives `R`.
-* `TauCeti.tsum_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq`,
-  `TauCeti.ncard_totallyRamifiedOfDegree_eq_sum`: total cardinal regrouping across strata, and
-  finite total sum over `0 ≤ j ≤ n * v_K(n)` when `(n : K) ≠ 0`.
+* {forward}`TauCeti.finite_mem_totallyRamifiedOfDegree_wildExponent_le`,
+  {forward}`TauCeti.finite_mem_totallyRamifiedOfDegree_discriminantExponent_le`,
+  {forward}`TauCeti.finite_mem_totallyRamifiedOfDegree_wildExponent_eq`: finiteness of each bounded
+  or fixed wild-exponent and bounded-discriminant stratum in any characteristic.
+* {forward}`TauCeti.tsum_ncard_wildExponent_div_natCard_residueField_pow`: consistency of the
+  stratum cardinalities with Serre's first mass formula.
+* {forward}`TauCeti.IsRepresentativeSet.finite_wildExponent_eq`,
+  {forward}`TauCeti.IsRepresentativeSet.tsum_one_div_natCard_algEquiv_wildExponent_eq`: finiteness
+  and isomorphism-class mass
+  $`\sum_{M \in R,\ c(M) = j} \frac{1}{\#\operatorname{Aut}_K(M)} = \frac{\#\{c = j\}}{n}` on a set
+  of representatives $`R`.
+* {forward}`TauCeti.tsum_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq`,
+  {forward}`TauCeti.ncard_totallyRamifiedOfDegree_eq_sum`: total cardinal regrouping across strata,
+  and finite total sum over $`0 \le j \le n \cdot v_K(n)` when $`(n : K) \ne 0`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036.
-* M. Krasner, *Nombre des extensions d'un degré donné d'un corps p-adique*, Colloques
-  Internationaux du CNRS **143**, Paris, 1966, 143–169.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036.
+* M. Krasner, _Nombre des extensions d'un degré donné d'un corps p-adique_, Colloques
+  Internationaux du CNRS *143*, Paris, 1966, 143–169.
 -/
 
 public section
@@ -55,32 +61,32 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **Bounded wild-exponent finiteness**: in any characteristic, only finitely many members of
-`σ_K(n)` have wild exponent at most `D`. -/
+/-- *Bounded wild-exponent finiteness*: in any characteristic, only finitely many members of
+$`\sigma_K(n)` have wild exponent at most {lean}`D`. -/
 theorem finite_mem_totallyRamifiedOfDegree_wildExponent_le (n D : ℕ) :
     {E ∈ totallyRamifiedOfDegree K n | E.wildExponent ≤ D}.Finite :=
   finite_mem_totallyRamifiedOfDegree_wildExponent_le_of_tsum_ne_top
     (tsum_one_div_natCard_residueField_pow_wildExponent (K := K) (n := n) ▸
       ENNReal.natCast_ne_top n) D
 
-/-- **Bounded discriminant finiteness**: in any characteristic, only finitely many members of
-`σ_K(n)` have discriminant exponent at most `D`. -/
+/-- *Bounded discriminant finiteness*: in any characteristic, only finitely many members of
+$`\sigma_K(n)` have discriminant exponent at most {lean}`D`. -/
 theorem finite_mem_totallyRamifiedOfDegree_discriminantExponent_le (n D : ℕ) :
     {E ∈ totallyRamifiedOfDegree K n | E.discriminantExponent ≤ D}.Finite :=
   (finite_mem_totallyRamifiedOfDegree_wildExponent_le (K := K) n (D + 1)).subset fun _ ⟨hE, _⟩ ↦ by
     have := IntermediateField.wildExponent_add_eq_discriminantExponent_add_one hE
     exact ⟨hE, by omega⟩
 
-/-- **Finiteness of each wild-exponent stratum**: for every `n` and `j`, the set of
-`E ∈ σ_K(n)` with `E.wildExponent = j` is finite, including in equal characteristic `p` with
-`p ∣ n`. -/
+/-- *Finiteness of each wild-exponent stratum*: for every {lean}`n` and {lean}`j`, the set of
+$`E \in \sigma_K(n)` with $`\operatorname{wildExponent}(E) = j` is finite, including in equal
+characteristic $`p` with $`p \mid n`. -/
 theorem finite_mem_totallyRamifiedOfDegree_wildExponent_eq (n j : ℕ) :
     {E ∈ totallyRamifiedOfDegree K n | E.wildExponent = j}.Finite :=
   (finite_mem_totallyRamifiedOfDegree_wildExponent_le (K := K) n j).subset
     fun _ ⟨hE, hEq⟩ ↦ ⟨hE, hEq.le⟩
 
-/-- **Consistency with Serre's first mass formula**: summing the stratum counts weighted by
-`q ^ (-j)` recovers `n`. -/
+/-- *Consistency with Serre's first mass formula*: summing the stratum counts weighted by
+$`q^{-j}` recovers {lean}`n`. -/
 theorem tsum_ncard_wildExponent_div_natCard_residueField_pow (n : ℕ) :
     ∑' j : ℕ, ({E ∈ totallyRamifiedOfDegree K n | E.wildExponent = j}.ncard : ℝ≥0∞) /
       (Nat.card 𝓀[K] : ℝ≥0∞) ^ j = n := by
@@ -96,17 +102,18 @@ theorem tsum_ncard_wildExponent_div_natCard_residueField_pow (n : ℕ) :
     fun j ↦ 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ j]
   exact tsum_one_div_natCard_residueField_pow_wildExponent
 
-/-- For a set of representatives `R` of `σ_K(n)`, each wild-exponent stratum `{M ∈ R | c(M) = j}`
-is finite. -/
+/-- For a set of representatives {lean}`R` of $`\sigma_K(n)`, each wild-exponent stratum
+$`\{M \in R \mid c(M) = j\}` is finite. -/
 theorem IsRepresentativeSet.finite_wildExponent_eq {n : ℕ}
     {R : Set (IntermediateField K (SeparableClosure K))} (hR : IsRepresentativeSet n R) (j : ℕ) :
     {M ∈ R | M.wildExponent = j}.Finite :=
   (finite_mem_totallyRamifiedOfDegree_wildExponent_eq (K := K) n j).subset
     fun _ ⟨hM, hj⟩ ↦ ⟨hR.subset hM, hj⟩
 
-/-- **Isomorphism-class stratum mass**: for any set of representatives `R` of the `K`-isomorphism
-classes in `σ_K(n)`, the Serre mass `∑_{M ∈ R, c(M) = j} 1 / #Aut_K(M)` equals
-`#{E ∈ σ_K(n) | c(E) = j} / n`. -/
+/-- *Isomorphism-class stratum mass*: for any set of representatives {lean}`R` of the
+{lean}`K`-isomorphism classes in $`\sigma_K(n)`, the Serre mass
+$`\sum_{M \in R,\ c(M) = j} \frac{1}{\#\operatorname{Aut}_K(M)}` equals
+$`\frac{\#\{E \in \sigma_K(n) \mid c(E) = j\}}{n}`. -/
 theorem IsRepresentativeSet.tsum_one_div_natCard_algEquiv_wildExponent_eq {n : ℕ}
     {R : Set (IntermediateField K (SeparableClosure K))} (hR : IsRepresentativeSet n R) (j : ℕ) :
     ∑' M : {M ∈ R | M.wildExponent = j}, (1 / (Nat.card (M.val ≃ₐ[K] M.val) : ℝ≥0∞)) =
@@ -135,8 +142,9 @@ theorem IsRepresentativeSet.tsum_one_div_natCard_algEquiv_wildExponent_eq {n : �
   rw [hlhs, hrhs] at hf
   exact (ENNReal.eq_div_iff (by exact_mod_cast hn.ne') (ENNReal.natCast_ne_top n)).mpr hf.symm
 
-/-- **Infinite cardinality regrouping across wild-exponent strata**: in any characteristic, the
-extended cardinality of `σ_K(n)` is the sum over all wild exponents `j` of the stratum counts. -/
+/-- *Infinite cardinality regrouping across wild-exponent strata*: in any characteristic, the
+extended cardinality of $`\sigma_K(n)` is the sum over all wild exponents $`j` of the stratum
+counts. -/
 theorem tsum_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq (n : ℕ) :
     ∑' j : ℕ, ({E ∈ totallyRamifiedOfDegree K n | E.wildExponent = j}.ncard : ℝ≥0∞) =
       (totallyRamifiedOfDegree K n).encard := by
@@ -149,9 +157,9 @@ theorem tsum_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq (n : ℕ) :
     IntermediateField.wildExponent fun _ ↦ 1
   simpa using h.trans (ENNReal.tsum_set_one _)
 
-/-- **Finite cardinality regrouping across wild-exponent strata**: away from equal characteristic
-`p ∣ n` (when `(n : K) ≠ 0`), `(totallyRamifiedOfDegree K n).ncard` is the finite sum of the
-stratum counts for `0 ≤ j ≤ n * v_K(n)`. -/
+/-- *Finite cardinality regrouping across wild-exponent strata*: away from equal characteristic
+$`p \mid n` (when $`(n : K) \ne 0`), {lean}`(totallyRamifiedOfDegree K n).ncard` is the finite sum
+of the stratum counts for $`0 \le j \le n \cdot v_K(n)`. -/
 theorem ncard_totallyRamifiedOfDegree_eq_sum {n : ℕ} (hnK : (n : K) ≠ 0) :
     (totallyRamifiedOfDegree K n).ncard =
       ∑ j ∈ Finset.range (n * natCastValuation K n hnK + 1),

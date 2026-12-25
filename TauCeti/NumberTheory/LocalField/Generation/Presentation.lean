@@ -10,39 +10,43 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Basic
 import TauCeti.NumberTheory.LocalField.Generation.AbsoluteGaloisGroup
 import TauCeti.Topology.Algebra.Group.Profinite.Gaschutz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free presentations lifting prescribed local Galois generators
 
-Let `L/K` be a finite Galois extension of finite extensions of `ℚ_p`. Every generating
-family of `Gal(L/K)` with at least `[K : ℚ_p] + 2` members lifts to a topological generating family
-of `G_K`. Consequently it is the image of the free generators under a continuous
-surjection onto `G_K` that commutes with restriction to `L`.
+Let $`L/K` be a finite Galois extension of finite extensions of $`\mathbb{Q}_p`. Every generating
+family of $`\operatorname{Gal}(L/K)` with at least $`[K : \mathbb{Q}_p] + 2` members lifts to a
+topological generating family of $`G_K`. Consequently it is the image of the free generators under a
+continuous surjection onto $`G_K` that commutes with restriction to $`L`.
 
 The compatibility is retained for every element of the free profinite group. Restricting
 this presentation to its relation subgroup therefore gives the arithmetic relation map
-on pro-`p` abelianizations, which Lyndon's isomorphism and local reciprocity read as a
-surjection onto the completed multiplicative group of `L`.
+on pro-$`p` abelianizations, which Lyndon's isomorphism and local reciprocity read as a
+surjection onto the completed multiplicative group of $`L`.
 
 ## Main results
 
-* `TauCeti.exists_surjective_presentation_of_card_le`: a free profinite presentation of
-  `G_K` lifting any prescribed generating family of `Gal(L/K)` of size at least `[K : ℚ_p] + 2`.
+* {forward}`TauCeti.exists_surjective_presentation_of_card_le`: a free profinite presentation of
+  $`G_K` lifting any prescribed generating family of $`\operatorname{Gal}(L/K)` of size at least
+  $`[K : \mathbb{Q}_p] + 2`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.2)(i).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Proposition 2.5.4, for Gaschütz's lemma.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Proposition 2.5.4, for Gaschütz's lemma.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Every generating family of a finite local Galois group with at least `[K : ℚ_p] + 2` members
-lifts to a continuous surjective free profinite presentation of `G_K`. The presentation
-commutes with restriction along the chosen embedding of `L` into the separable closure. -/
+/-- Every generating family of a finite local Galois group with at least $`[K : \mathbb{Q}_p] + 2`
+members lifts to a continuous surjective free profinite presentation of $`G_K`. The presentation
+commutes with restriction along the chosen embedding of {lean}`L` into the separable closure. -/
 theorem exists_surjective_presentation_of_card_le (p : ℕ) [Fact p.Prime]
     (K L : Type) [Field K] [Field L] [Algebra K L] [Algebra ℚ_[p] K]
     [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L] [Module.Finite ℚ_[p] L]

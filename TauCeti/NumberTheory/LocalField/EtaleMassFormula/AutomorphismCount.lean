@@ -9,49 +9,59 @@ public import TauCeti.FieldTheory.IntermediateField.NormalSubfield.Sum
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.SubfieldCount
 import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism-class sums over the unramified part
 
-Let `K` be a nonarchimedean local field and `L` a finite subextension of `SeparableClosure K` with
-residue degree `f = L.inertiaDegree`. By `IntermediateField.unramifiedExtension_inertiaDegree_le`,
-`L` contains the canonical unramified extension `K_f = unramifiedExtension K (SeparableClosure K) f`
-of degree `f`, which is Galois over `K` with Galois group of cardinality `f`
-(`TauCeti.natCard_algEquiv_unramifiedExtension`), decomposing `#Aut_K(L)` and the `K_f`-classes in
-the `K`-class of `L` (`IntermediateField.natCard_algEquiv_eq_mul` and
-`IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq_inertiaDegree`).
+Let $`K` be a nonarchimedean local field and $`L` a finite subextension of
+$`\operatorname{SeparableClosure}(K)` with residue degree $`f = f(L / K)`. By
+{name}`IntermediateField.unramifiedExtension_inertiaDegree_le`, $`L` contains the canonical
+unramified extension
+$`K_f = \operatorname{unramifiedExtension}(K, \operatorname{SeparableClosure}(K), f)` of degree
+$`f`, which is Galois over $`K` with Galois group of cardinality $`f`
+({name}`TauCeti.natCard_algEquiv_unramifiedExtension`), decomposing $`\#\operatorname{Aut}_K(L)` and
+the $`K_f`-classes in the $`K`-class of $`L` ({name}`IntermediateField.natCard_algEquiv_eq_mul` and
+{name}`IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq_inertiaDegree`).
 
 Specializing the normal-subfield weighted class-sum relation
-`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_le` to `U = K_f` relates sums of `w(M) / #Aut_K(M)`
-over `K`-isomorphism representatives to sums of `w(E) / #Aut_{K_f}(E)` over `K_f`-isomorphism
-representatives (`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq` and
-`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_of_inertiaDegree_eq`). Specializing further to
-extensions of degree `f * e` and residue degree `f` identifies the `K_f`-isomorphism classes with
-Serre's `σ_{K_f}(e)` (`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet` and
-`TauCeti.tsum_one_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet`), and combining with
-Serre's second mass formula over `K_f` yields the isomorphism-class mass formula by residue degree
-(`TauCeti.tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discriminantExponent`):
+{name}`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_le` to $`U = K_f` relates sums of
+$`w(M) / \#\operatorname{Aut}_K(M)` over $`K`-isomorphism representatives to sums of
+$`w(E) / \#\operatorname{Aut}_{K_f}(E)` over $`K_f`-isomorphism representatives
+({forward}`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq` and
+{forward}`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_of_inertiaDegree_eq`). Specializing further
+to extensions of degree $`f \cdot e` and residue degree $`f` identifies the $`K_f`-isomorphism
+classes with Serre's $`\sigma_{K_f}(e)`
+({forward}`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet` and
+{forward}`TauCeti.tsum_one_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet`), and combining
+with Serre's second mass formula over $`K_f` yields the isomorphism-class mass formula by residue
+degree
+({forward}`TauCeti.tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discriminantExponent`):
 
-`∑_{[M]_K} 1 / (#Aut_K(M) · q ^ d(M)) = 1 / (f · q ^ (f(e - 1)))`.
+$`\sum_{[M]_K} 1 / (\#\operatorname{Aut}_K(M) \cdot q^{d(M)}) = 1 / (f \cdot q^{f(e - 1)})`.
 
 ## Main results
 
-* `TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq` and
-  `TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_of_inertiaDegree_eq`: weighted class-sum relation
-  between `K`-classes and `K_f`-classes for any `K`-isomorphism-closed family of residue degree `f`.
-* `TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet` and
-  `TauCeti.tsum_one_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet`: weighted and
-  unweighted class-sum relations against `IsRepresentativeSet e R` over an unramified base `F`.
-* `TauCeti.tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discriminantExponent`:
-  isomorphism-class mass formula for extensions of degree `f * e` and residue degree `f`.
+* {forward}`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq` and
+  {forward}`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_of_inertiaDegree_eq`: weighted class-sum
+  relation between $`K`-classes and $`K_f`-classes for any $`K`-isomorphism-closed family of residue
+  degree $`f`.
+* {forward}`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet` and
+  {forward}`TauCeti.tsum_one_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet`: weighted and
+  unweighted class-sum relations against {name}`TauCeti.IsRepresentativeSet` applied to $`e` and
+  $`R` over an unramified base $`F`.
+* {forward}`TauCeti.tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discriminantExponent`:
+  isomorphism-class mass formula for extensions of degree $`f \cdot e` and residue degree $`f`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Théorème 2.
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Théorème 2.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
 -/
 
 public section
@@ -69,13 +79,17 @@ section InertiaFamily
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **Weighted class-sum relation over the unramified base (multiplied form).** Let `S` be a set of
-subextensions of `SeparableClosure K` closed under `K`-isomorphism whose members all have residue
-degree `f ≠ 0`, and let `U = unramifiedExtension K (SeparableClosure K) f`. For any set `R_K` of
-`K`-isomorphism representatives of `S`, any set `R_U` of `U`-isomorphism representatives of
-`{E : IntermediateField U (SeparableClosure K) | E.restrictScalars K ∈ S}`, and any weight
-`w : IntermediateField K (SeparableClosure K) → ℝ≥0∞` invariant under `K`-isomorphisms out of `S`,
-`f · ∑'_{M ∈ R_K} w(M) / #Aut_K(M) = ∑'_{E ∈ R_U} w(E) / #Aut_U(E)`. -/
+/-- *Weighted class-sum relation over the unramified base (multiplied form).* Let {lean}`S` be a set
+of subextensions of {lean}`SeparableClosure K` closed under {lean}`K`-isomorphism whose members all
+have residue degree $`f \ne 0`, and let $`U` = {lean}`unramifiedExtension K (SeparableClosure K) f`.
+For any set {lean}`R_K` of {lean}`K`-isomorphism representatives of {lean}`S`, any set {lean}`R_U`
+of $`U`-isomorphism representatives of the intermediate fields $`E` of
+{lean}`SeparableClosure K` over $`U` whose restriction of scalars to {lean}`K` lies in {lean}`S`,
+and any weight
+{lean}`w : IntermediateField K (SeparableClosure K) → ℝ≥0∞` invariant under {lean}`K`-isomorphisms
+out of {lean}`S`,
+$`f \cdot \sum'_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = \sum'_{E \in R_U} w(E) / \#\operatorname{Aut}_U(E)`.
+-/
 theorem mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq {f : ℕ} (hf : f ≠ 0)
     {S R_K : Set (IntermediateField K (SeparableClosure K))}
     (hS_iso : ∀ {L M : IntermediateField K (SeparableClosure K)}, L ∈ S → (L ≃ₐ[K] M) → M ∈ S)
@@ -99,9 +113,10 @@ theorem mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq {f : ℕ} (hf : f �
   have hmul := mul_tsum_div_natCard_algEquiv_eq_of_le hS_iso hRK_le hRK_sub hRK hRU_sub hRU w hw
   rwa [natCard_algEquiv_unramifiedExtension hf] at hmul
 
-/-- **Weighted class-sum relation over the unramified base.** Divided form of
-`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq`:
-`∑'_{M ∈ R_K} w(M) / #Aut_K(M) = f⁻¹ · ∑'_{E ∈ R_U} w(E) / #Aut_U(E)`. -/
+/-- *Weighted class-sum relation over the unramified base.* Divided form of
+{name}`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_inertiaDegree_eq`:
+$`\sum'_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = f^{-1} \cdot \sum'_{E \in R_U} w(E) / \#\operatorname{Aut}_U(E)`.
+-/
 theorem tsum_div_natCard_algEquiv_eq_inv_mul_of_inertiaDegree_eq {f : ℕ} (hf : f ≠ 0)
     {S R_K : Set (IntermediateField K (SeparableClosure K))}
     (hS_iso : ∀ {L M : IntermediateField K (SeparableClosure K)}, L ∈ S → (L ≃ₐ[K] M) → M ∈ S)
@@ -139,10 +154,10 @@ section Embedded
 
 variable [Algebra F (SeparableClosure K)] [IsScalarTower K F (SeparableClosure K)]
 
-/-- Transporting intermediate fields of `SeparableClosure F / F` along
-`Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K` and `orderIsoOfFieldRangeEq` identifies them
-order-isomorphically with intermediate fields of `SeparableClosure K` over
-`unramifiedExtension K (SeparableClosure K) (TauCeti.inertiaDegree K F)`. -/
+/-- Transporting intermediate fields of {lean}`SeparableClosure F` over {lean}`F` along
+{lean}`Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K` and {name}`orderIsoOfFieldRangeEq`
+identifies them order-isomorphically with intermediate fields of {lean}`SeparableClosure K` over
+{lean}`unramifiedExtension K (SeparableClosure K) (TauCeti.inertiaDegree K F)`. -/
 private def unramifiedTransportOrderIso (Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K) :
     IntermediateField F (SeparableClosure F) ≃o
       IntermediateField
@@ -168,8 +183,9 @@ private theorem restrictScalars_unramifiedTransportOrderIso
       (E.map Φ.toAlgHom).restrictScalars K := by
   rw [unramifiedTransportOrderIso_apply, restrictScalars_orderIsoOfFieldRangeEq]
 
-/-- Under `unramifiedTransportOrderIso F Φ`, `F`-algebra equivalences `E₁ ≃ₐ[F] E₂` correspond to
-`unramifiedExtension K (SeparableClosure K) (TauCeti.inertiaDegree K F)`-algebra equivalences
+/-- Under {lean}`unramifiedTransportOrderIso F Φ`, {lean}`F`-algebra equivalences
+{lean}`E₁ ≃ₐ[F] E₂` correspond to
+{lean}`unramifiedExtension K (SeparableClosure K) (TauCeti.inertiaDegree K F)`-algebra equivalences
 between the transported intermediate fields. -/
 private def unramifiedTransportAlgEquivEquiv (Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K)
     (E₁ E₂ : IntermediateField F (SeparableClosure F)) :
@@ -245,13 +261,15 @@ private theorem existsUnique_mem_image_unramifiedTransportOrderIso {e : ℕ}
   rintro _ ⟨⟨M', hM'R, rfl⟩, hN'⟩
   exact congrArg θ (huniq M' ⟨hM'R, (hbij M').1 hN'⟩)
 
-/-- **Weighted isomorphism-class sum by residue degree ([Bhargava 2007, §2]).** Let `F` be an
-unramified extension of `K` embedded in `SeparableClosure K` with residue degree `f = f(F / K)`.
-For every set `R_K` of `K`-isomorphism representatives of the subextensions of degree `f * e` and
-residue degree `f`, every set `R` of `F`-isomorphism representatives of `σ_F(e)`, every
-`Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K`, and every weight `w` invariant under
-`K`-isomorphisms out of `{L | [L : K] = f * e ∧ L.inertiaDegree = f}`,
-`∑'_{M ∈ R_K} w(M) / #Aut_K(M) = f⁻¹ · ∑'_{E ∈ R} w((E.map Φ).restrictScalars K) / #Aut_F(E)`. -/
+/-- *Weighted isomorphism-class sum by residue degree (\[Bhargava 2007, §2\]).* Let {lean}`F` be an
+unramified extension of {lean}`K` embedded in {lean}`SeparableClosure K` with residue degree
+$`f = f(F / K)`. For every set {lean}`R_K` of {lean}`K`-isomorphism representatives of the
+subextensions of degree $`f \cdot e` and residue degree $`f`, every set {lean}`R` of
+{lean}`F`-isomorphism representatives of $`\sigma_F(e)`, every
+{lean}`Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K`, and every weight {lean}`w` invariant under
+{lean}`K`-isomorphisms out of $`\{L \mid [L : K] = f \cdot e \wedge f(L / K) = f\}`,
+$`\sum'_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = f^{-1} \cdot \sum'_{E \in R} w(\operatorname{restrictScalars}_K(\operatorname{map}_\Phi(E))) / \#\operatorname{Aut}_F(E)`.
+-/
 theorem tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet {e : ℕ}
     (Φ : SeparableClosure F ≃ₐ[F] SeparableClosure K)
     {R_K : Set (IntermediateField K (SeparableClosure K))}
@@ -297,10 +315,10 @@ theorem tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet {e : ℕ}
 
 end Embedded
 
-/-- **Unweighted isomorphism-class sum over an unramified base.** With `w = 1`, the sum of
-`1 / #Aut_K(M)` over `K`-isomorphism classes of degree `f(F / K) * e` and residue degree
-`f(F / K)` equals `f(F / K)⁻¹` times the sum of `1 / #Aut_F(E)` over `F`-isomorphism classes in
-`σ_F(e)`. -/
+/-- *Unweighted isomorphism-class sum over an unramified base.* With $`w = 1`, the sum of
+$`1 / \#\operatorname{Aut}_K(M)` over {lean}`K`-isomorphism classes of degree $`f(F / K) \cdot e`
+and residue degree $`f(F / K)` equals $`f(F / K)^{-1}` times the sum of
+$`1 / \#\operatorname{Aut}_F(E)` over {lean}`F`-isomorphism classes in $`\sigma_F(e)`. -/
 theorem tsum_one_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet {e : ℕ}
     {R_K : Set (IntermediateField K (SeparableClosure K))}
     (hRK_sub : R_K ⊆ {L | Module.finrank K L = TauCeti.inertiaDegree K F * e ∧
@@ -323,7 +341,7 @@ theorem tsum_one_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet {e : �
   exact tsum_div_natCard_algEquiv_eq_inv_mul_tsum_isRepresentativeSet F Φ hRK_sub hRK hR
     (fun _ ↦ 1) (fun _ _ ↦ rfl)
 
-/-- Serre's second mass formula read over `K` via an unramified extension `F`. -/
+/-- Serre's second mass formula read over {lean}`K` via an unramified extension {lean}`F`. -/
 private theorem tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discriminantExponent_aux
     {e : ℕ} (he : 0 < e)
     {R_K : Set (IntermediateField K (SeparableClosure K))}
@@ -379,12 +397,12 @@ private theorem tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discr
 
 end TotallyRamifiedTransport
 
-/-- **Isomorphism-class mass formula by residue degree ([Bhargava 2007, §2]).** For `f ≠ 0`,
-`0 < e`, and every set `R_K` of `K`-isomorphism representatives of the subextensions of
-`SeparableClosure K` of degree `f * e` and residue degree `f` (such sets always exist by
-`IntermediateField.exists_subset_existsUnique_algEquiv`),
-`∑'_{M ∈ R_K} 1 / (#Aut_K(M) · q ^ d(M)) = 1 / (f · q ^ (f(e - 1)))`,
-deduced from Serre's second mass formula over `K_f` via the weighted class-sum relation. -/
+/-- *Isomorphism-class mass formula by residue degree (\[Bhargava 2007, §2\]).* For $`f \ne 0`,
+$`0 < e`, and every set {lean}`R_K` of {lean}`K`-isomorphism representatives of the subextensions of
+{lean}`SeparableClosure K` of degree $`f \cdot e` and residue degree {lean}`f` (such sets always
+exist by {name}`IntermediateField.exists_subset_existsUnique_algEquiv`),
+$`\sum'_{M \in R_K} 1 / (\#\operatorname{Aut}_K(M) \cdot q^{d(M)}) = 1 / (f \cdot q^{f(e - 1)})`,
+deduced from Serre's second mass formula over $`K_f` via the weighted class-sum relation. -/
 theorem tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_discriminantExponent
     {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     {f e : ℕ} (hf : f ≠ 0) (he : 0 < e)

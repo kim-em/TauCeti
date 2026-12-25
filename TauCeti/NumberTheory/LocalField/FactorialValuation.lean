@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial valuations in mixed-characteristic local fields
 
-Let `K` be a finite extension of `ℚ_[p]`, and write `e` for its absolute ramification index.
-The normalized valuation on `K` restricts to `e` times the normalized valuation on `ℚ_[p]`.
-Consequently the valuation in `K` of a natural number `n` is
+Let $`K` be a finite extension of $`\mathbb{Q}_p`, and write $`e` for its absolute ramification
+index. The normalized valuation on $`K` restricts to $`e` times the normalized valuation on
+$`\mathbb{Q}_p`. Consequently the valuation in $`K` of a natural number $`n` is
 
-`e * padicValNat p n`.
+{forward_lean}`e * padicValNat p n`.
 
-Applying Legendre's formula gives the exact valuation of `n !` and the strict estimate
+Applying Legendre's formula gives the exact valuation of $`n!` and the strict estimate
 
-`(p - 1) * v_K(n !) < e * n`
+$`(p - 1) \cdot v_K(n!) < e \cdot n`
 
-for positive `n`.  If a depth `i` satisfies `(p - 1) * i > e`, this implies
-`v_K(n !) < n * i`.  This is the coefficient estimate used to construct the exponential on
-deep units: for an element of valuation at least `i`, the `n`-th term `x ^ n / n !` has positive
-valuation, with a margin that grows linearly in `n`.
+for positive $`n`.  If a depth $`i` satisfies $`(p - 1) \cdot i > e`, this implies
+$`v_K(n!) < n \cdot i`.  This is the coefficient estimate used to construct the exponential on
+deep units: for an element of valuation at least $`i`, the $`n`-th term $`x^n / n!` has positive
+valuation, with a margin that grows linearly in $`n`.
 
 ## Main results
 
-* `TauCeti.sub_one_mul_natCastValuation_factorial`: Legendre's formula after base change.
-* `TauCeti.sub_one_mul_natCastValuation_factorial_lt_of_ne_zero`: the strict factorial estimate.
-* `TauCeti.natCastValuation_factorial_lt_mul_of_absoluteRamificationIndex_lt_of_ne_zero`: the
-  estimate at a depth in the exponential's convergence range.
+* {forward}`TauCeti.sub_one_mul_natCastValuation_factorial`: Legendre's formula after base change.
+* {forward}`TauCeti.sub_one_mul_natCastValuation_factorial_lt_of_ne_zero`: the strict factorial
+  estimate.
+* {forward}`TauCeti.natCastValuation_factorial_lt_mul_of_absoluteRamificationIndex_lt_of_ne_zero`:
+  the estimate at a depth in the exponential's convergence range.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter II, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* J.-P. Serre, _Local Fields_, Chapter II, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -50,7 +54,7 @@ variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 variable (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 
 /-- Legendre's formula for the normalized valuation of a factorial in a finite extension of
-`ℚ_[p]`. -/
+$`\mathbb{Q}_p`. -/
 theorem sub_one_mul_natCastValuation_factorial (n : ℕ) :
     (p - 1) * natCastValuation K n.factorial
         (by
@@ -63,8 +67,8 @@ theorem sub_one_mul_natCastValuation_factorial (n : ℕ) :
     (Nat.factorial_ne_zero n), ← Nat.mul_assoc, Nat.mul_comm (p - 1), Nat.mul_assoc,
     Nat.padicValNat_def, Nat.Prime.sub_one_mul_multiplicity_factorial (Fact.out : p.Prime)]
 
-/-- The normalized valuation of `n !` satisfies the strict Legendre bound after base change to a
-finite extension of `ℚ_[p]`. -/
+/-- The normalized valuation of $`n!` satisfies the strict Legendre bound after base change to a
+finite extension of $`\mathbb{Q}_p`. -/
 theorem sub_one_mul_natCastValuation_factorial_lt_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     (p - 1) * natCastValuation K n.factorial
         (by
@@ -80,8 +84,8 @@ theorem sub_one_mul_natCastValuation_factorial_lt_of_ne_zero {n : ℕ} (hn : n �
     (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hn)
     (absoluteRamificationIndex_pos K p)
 
-/-- At every depth `i` in the exponential convergence range `(p - 1) * i > e`, the valuation of
-`n !` is strictly smaller than `n * i` for positive `n`. -/
+/-- At every depth {lean}`i` in the exponential convergence range $`(p - 1) \cdot i > e`, the
+valuation of $`n!` is strictly smaller than $`n \cdot i` for positive {lean}`n`. -/
 theorem natCastValuation_factorial_lt_mul_of_absoluteRamificationIndex_lt_of_ne_zero
     {i n : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i) (hn : n ≠ 0) :
     natCastValuation K n.factorial

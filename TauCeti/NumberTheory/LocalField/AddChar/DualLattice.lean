@@ -9,49 +9,58 @@ public import TauCeti.Algebra.Group.AddSubgroup.CharacterAnnihilator
 public import TauCeti.LinearAlgebra.BilinearForm.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice
 public import TauCeti.NumberTheory.LocalField.AddChar.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual lattices for a character pairing over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field with valuation ring `O = 𝒪[K]`, let `ψ` be a nontrivial
-additive character of `K` which is trivial on a neighbourhood of `0`, with conductor exponent
-`ν = ν(ψ)` (`AddChar.conductorExponent`), and let `B` be a bilinear pairing on a `K`-vector space
-`V`. For an `O`-submodule `L` of `V`, the annihilator of `L` for the character pairing
-`(x, y) ↦ ψ (B x y)` is the `O`-submodule `L.characterAnnihilator ψ B`.
+Let $`K` be a nonarchimedean local field with valuation ring $`O = \mathcal{O}[K]`, let $`\psi` be a
+nontrivial additive character of $`K` which is trivial on a neighbourhood of $`0`, with conductor
+exponent $`\nu = \nu(\psi)` ({name}`AddChar.conductorExponent`), and let $`B` be a bilinear pairing
+on a $`K`-vector space $`V`. For an $`O`-submodule $`L` of $`V`, the annihilator of $`L` for the
+character pairing $`(x, y) \mapsto \psi(B(x, y))` is the $`O`-submodule
+{name}`Submodule.characterAnnihilator` of $`L` for $`\psi` and $`B`.
 
-Since `B (L, y)` is an `O`-submodule of `K`, it lies in the kernel of `ψ` exactly when it lies in
-`P ^ (-ν) = {z | valuation K z ≤ uniformizer K ^ (-ν)}`, so the annihilator is the dual lattice
-`L^∨ = {y | B (L, y) ⊆ P ^ (-ν)}`. Choosing `c ∈ K` of valuation `uniformizer K ^ (-ν)`, this is
-Mathlib's dual submodule `LinearMap.BilinForm.dualSubmodule` of `L` for the rescaled transposed
-form `c⁻¹ • B.flip`. For `B` nondegenerate and `L` an `O`-lattice with basis `e₁, …, e_d`, it
-follows that `L^∨` is the lattice with basis `c • f₁, …, c • f_d`, where `B (eᵢ, f_j) = δᵢⱼ`, and
-that the annihilator of `L^∨` in the first variable is `L` again.
+Since $`B(L, y)` is an $`O`-submodule of $`K`, it lies in the kernel of $`\psi` exactly when it lies
+in $`P^{-\nu} = \{z \mid \operatorname{valuation}(K, z) \le \operatorname{uniformizer}(K)^{-\nu}\}`,
+so the annihilator is the dual lattice $`L^\vee = \{y \mid B(L, y) \subseteq P^{-\nu}\}`. Choosing
+$`c \in K` of valuation $`\operatorname{uniformizer}(K)^{-\nu}`, this is Mathlib's dual submodule
+{name}`LinearMap.BilinForm.dualSubmodule` of $`L` for the rescaled transposed form $`c^{-1}` times
+the flip {name}`LinearMap.flip` of $`B`. For $`B` nondegenerate and $`L` an $`O`-lattice with basis
+$`e_1, \ldots, e_d`, it follows that $`L^\vee` is the lattice with basis
+$`c \cdot f_1, \ldots, c \cdot f_d`, where $`B (e_i, f_j) = \delta_{ij}`, and that the annihilator
+of $`L^\vee` in the first variable is $`L` again.
 
-These are the dual lattices entering the self-dual Haar measure `vol(L) vol(L^∨) = 1` on `V` and
-Fourier inversion on the Schwartz–Bruhat space of `V`, through the Fourier identities for
-character annihilators in `TauCeti.Analysis.Fourier.CharacterAnnihilator`. The special cases of
-the multiplication pairing on `K`, the dot product on `Kⁿ` and the trace form on matrices are in
-`TauCeti.NumberTheory.LocalField.AddChar.Conductor`.
+These are the dual lattices entering the self-dual Haar measure
+$`\operatorname{vol}(L) \operatorname{vol}(L^\vee) = 1` on $`V` and Fourier inversion on the
+Schwartz–Bruhat space of $`V`, through the Fourier identities for character annihilators in
+{module -checked}`TauCeti.Analysis.Fourier.CharacterAnnihilator`. The special cases of the
+multiplication pairing on $`K`, the dot product on $`K^n` and the trace form on matrices are in
+{module}`TauCeti.NumberTheory.LocalField.AddChar.Conductor`.
 
 ## Main results
 
-* `Submodule.mem_characterAnnihilator_iff_valuation_le`: `y` annihilates `L` exactly when
-  `B (x, y) ∈ P ^ (-ν)` for every `x ∈ L`.
-* `Submodule.characterAnnihilator_eq_dualSubmodule`: the annihilator of `L` is the dual submodule
-  of `L` for `c⁻¹ • B.flip`.
-* `Submodule.characterAnnihilator_span_of_basis`: the annihilator of the lattice spanned by a basis
-  `e` of `V` is spanned by `c • f`, for `f` the `B`-dual basis of `e`.
-* `Submodule.isFullLattice_characterAnnihilator`: the annihilator of a lattice is a lattice.
-* `Submodule.characterAnnihilator_characterAnnihilator_flip`: the annihilator of `L^∨` for the
-  transposed pairing is `L`; `Submodule.characterAnnihilator_flip_characterAnnihilator` is the
-  same with the roles of `B` and `B.flip` exchanged.
-* `AddChar.characterAnnihilator_leAddSubgroup`: for the multiplication pairing on `K`, the
-  annihilator of the fractional ideal `P ^ m` is `P ^ (-ν - m)`.
+* {forward}`Submodule.mem_characterAnnihilator_iff_valuation_le`: $`y` annihilates $`L` exactly when
+  $`B (x, y) \in P^{-\nu}` for every $`x \in L`.
+* {forward}`Submodule.characterAnnihilator_eq_dualSubmodule`: the annihilator of $`L` is the dual
+  submodule of $`L` for $`c^{-1}` times the flip of $`B`.
+* {forward}`Submodule.characterAnnihilator_span_of_basis`: the annihilator of the lattice spanned by
+  a basis $`e` of $`V` is spanned by $`c \cdot f`, for $`f` the $`B`-dual basis of $`e`.
+* {forward}`Submodule.isFullLattice_characterAnnihilator`: the annihilator of a lattice is a
+  lattice.
+* {forward}`Submodule.characterAnnihilator_characterAnnihilator_flip`: the annihilator of $`L^\vee`
+  for the transposed pairing is $`L`;
+  {forward}`Submodule.characterAnnihilator_flip_characterAnnihilator` is the same with the roles of
+  $`B` and the flip {name}`LinearMap.flip` of $`B` exchanged.
+* {forward}`AddChar.characterAnnihilator_leAddSubgroup`: for the multiplication pairing on $`K`, the
+  annihilator of the fractional ideal $`P^m` is $`P^{-\nu - m}`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §2.2.
-* A. Weil, *Basic Number Theory*, Chapter II, §5 and Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §2.2.
+* A. Weil, _Basic Number Theory_, Chapter II, §5 and Chapter VII, §2.
 -/
 
 public section
@@ -69,9 +78,10 @@ section Pairing
 
 variable [AddCommGroup W] [Module K W] [Module 𝒪[K] W] [IsScalarTower 𝒪[K] K W]
 
-/-- **The dual lattice.** For a nontrivial additive character `ψ` of `K` which is trivial on a
-neighbourhood of `0`, a vector `y` annihilates the `𝒪[K]`-submodule `L` under the pairing
-`ψ (B x y)` exactly when `B (x, y)` lies in `P ^ (-ν(ψ))` for every `x ∈ L`. -/
+/-- *The dual lattice.* For a nontrivial additive character {lean}`ψ` of {lean}`K` which is trivial
+on a neighbourhood of $`0`, a vector {lean}`y` annihilates the $`\mathcal{O}[K]`-submodule {lean}`L`
+under the pairing {lean}`fun x y => ψ (B x y)` exactly when $`B(x, y)` lies in $`P^{-\nu(\psi)}` for
+every $`x \in L`. -/
 theorem mem_characterAnnihilator_iff_valuation_le (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K))
     (h1 : ψ ≠ 1) (B : V →ₗ[K] W →ₗ[K] K) (L : Submodule 𝒪[K] V) (y : W) :
     y ∈ L.characterAnnihilator ψ B ↔
@@ -98,17 +108,18 @@ private theorem ne_zero_of_valuation_eq {n : ℤ} (hc : valuation K c = uniformi
   (valuation K).ne_zero_iff.1 <| hc ▸ zpow_ne_zero _ uniformizer_ne_zero
 
 omit [Module 𝒪[K] V] [IsScalarTower 𝒪[K] K V] in
-/-- Rescaling a nondegenerate form by `c⁻¹`, for `c` of valuation a power of the uniformizer, keeps
-it nondegenerate. -/
+/-- Rescaling a nondegenerate form by $`c^{-1}`, for {lean}`c` of valuation a power of the
+uniformizer, keeps it nondegenerate. -/
 private theorem nondegenerate_inv_smul {n : ℤ} (hc : valuation K c = uniformizer K ^ n)
     (hB : B.Nondegenerate) : (c⁻¹ • B).Nondegenerate :=
   (TauCeti.BilinForm.nondegenerate_smul_iff
     (IsRegular.of_ne_zero (inv_ne_zero (ne_zero_of_valuation_eq hc)))).2 hB
 
-/-- For `c ∈ K` of valuation `uniformizer K ^ (-ν(ψ))`, the annihilator of an `𝒪[K]`-submodule
-`L` under `ψ (B x y)` is the dual submodule `{y | c⁻¹ * B (x, y) ∈ 𝒪[K] for all x ∈ L}` of `L`
-for the rescaled transposed form `c⁻¹ • B.flip`, in Mathlib's
-`LinearMap.BilinForm.dualSubmodule`. -/
+/-- For $`c \in K` of valuation $`\operatorname{uniformizer}(K)^{-\nu(\psi)}`, the annihilator of an
+$`\mathcal{O}[K]`-submodule {lean}`L` under {lean}`fun x y => ψ (B x y)` is the dual submodule
+$`\{y \mid c^{-1} B(x, y) \in \mathcal{O}[K] \text{ for all } x \in L\}` of {lean}`L` for the
+rescaled transposed form {lean}`c⁻¹ • B.flip`, in Mathlib's
+{name}`LinearMap.BilinForm.dualSubmodule`. -/
 theorem characterAnnihilator_eq_dualSubmodule (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)) (h1 : ψ ≠ 1)
     (hc : valuation K c = uniformizer K ^ (-ψ.conductorExponent)) (L : Submodule 𝒪[K] V) :
     L.characterAnnihilator ψ B = (c⁻¹ • B.flip).dualSubmodule L := by
@@ -125,9 +136,10 @@ theorem characterAnnihilator_eq_dualSubmodule (h0 : {x | ψ x = 1} ∈ 𝓝 (0 :
   exact ⟨fun h ↦ ⟨⟨_, (Valuation.mem_integer_iff _ _).2 h⟩, rfl⟩,
     fun ⟨r, hr⟩ ↦ hr ▸ (Valuation.mem_integer_iff _ _).1 r.property⟩
 
-/-- For `c ∈ K` of valuation `uniformizer K ^ (-ν(ψ))` and a basis `e` of `V`, the annihilator
-of the lattice spanned by `e` under `ψ (B x y)` is spanned by `c • f`, where `f` is the basis with
-`B (eᵢ, f_j) = δᵢⱼ` (`B.flip.dualBasis hB.flip e`). -/
+/-- For $`c \in K` of valuation $`\operatorname{uniformizer}(K)^{-\nu(\psi)}` and a basis {lean}`e`
+of {lean}`V`, the annihilator of the lattice spanned by {lean}`e` under {lean}`fun x y => ψ (B x y)`
+is spanned by $`c \cdot f`, where $`f` is the basis with $`B (e_i, f_j) = \delta_{ij}`
+({lean}`B.flip.dualBasis hB.flip e`). -/
 theorem characterAnnihilator_span_of_basis {ι : Type*} [Finite ι] [DecidableEq ι]
     (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)) (h1 : ψ ≠ 1)
     (hc : valuation K c = uniformizer K ^ (-ψ.conductorExponent)) (hB : B.Nondegenerate)
@@ -141,8 +153,9 @@ theorem characterAnnihilator_span_of_basis {ι : Type*} [Finite ι] [DecidableEq
   rw [Basis.dualBasis_smul_apply _ _ hB.flip _ (inv_ne_zero (ne_zero_of_valuation_eq hc)),
     inv_inv]
 
-/-- The annihilator of an `𝒪[K]`-lattice `L` under `ψ (B x y)`, for a nondegenerate `B` and a
-nontrivial `ψ` trivial on a neighbourhood of `0`, is again an `𝒪[K]`-lattice. -/
+/-- The annihilator of an $`\mathcal{O}[K]`-lattice {lean}`L` under {lean}`fun x y => ψ (B x y)`,
+for a nondegenerate {lean}`B` and a nontrivial {lean}`ψ` trivial on a neighbourhood of $`0`, is
+again an $`\mathcal{O}[K]`-lattice. -/
 theorem isFullLattice_characterAnnihilator (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (L : Submodule 𝒪[K] V) [L.IsFullLattice K] :
     (L.characterAnnihilator ψ B).IsFullLattice K := by
@@ -151,9 +164,10 @@ theorem isFullLattice_characterAnnihilator (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)
   rw [characterAnnihilator_eq_dualSubmodule h0 h1 hc]
   exact (c⁻¹ • B.flip).isFullLattice_dualSubmodule (nondegenerate_inv_smul hc hB.flip) L
 
-/-- **Double duality.** The annihilator of the dual lattice `L^∨ = L.characterAnnihilator ψ B` of
-an `𝒪[K]`-lattice `L` in the first variable, that is for the transposed pairing `B.flip`, is `L`,
-for a nondegenerate `B` and a nontrivial `ψ` trivial on a neighbourhood of `0`. -/
+/-- *Double duality.* The annihilator of the dual lattice $`L^\vee`, that is
+{lean}`L.characterAnnihilator ψ B`, of an $`\mathcal{O}[K]`-lattice {lean}`L` in the first variable,
+that is for the transposed pairing {lean}`B.flip`, is {lean}`L`, for a nondegenerate {lean}`B` and a
+nontrivial {lean}`ψ` trivial on a neighbourhood of $`0`. -/
 theorem characterAnnihilator_characterAnnihilator_flip (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K))
     (h1 : ψ ≠ 1) (hB : B.Nondegenerate) (L : Submodule 𝒪[K] V) [L.IsFullLattice K] :
     (L.characterAnnihilator ψ B).characterAnnihilator ψ B.flip = L := by
@@ -164,9 +178,10 @@ theorem characterAnnihilator_characterAnnihilator_flip (h0 : {x | ψ x = 1} ∈ 
     characterAnnihilator_eq_dualSubmodule h0 h1 hc, hflip, ← map_smul]
   exact (c⁻¹ • B).dualSubmodule_dualSubmodule_flip (nondegenerate_inv_smul hc hB) L
 
-/-- **Double duality for the transposed pairing.** The annihilator for `B` of the dual lattice
-`L.characterAnnihilator ψ B.flip` of an `𝒪[K]`-lattice `L` for the transposed pairing is `L`, for
-a nondegenerate `B` and a nontrivial `ψ` trivial on a neighbourhood of `0`. -/
+/-- *Double duality for the transposed pairing.* The annihilator for {lean}`B` of the dual lattice
+{lean}`L.characterAnnihilator ψ B.flip` of an $`\mathcal{O}[K]`-lattice {lean}`L` for the transposed
+pairing is {lean}`L`, for a nondegenerate {lean}`B` and a nontrivial {lean}`ψ` trivial on a
+neighbourhood of $`0`. -/
 theorem characterAnnihilator_flip_characterAnnihilator (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K))
     (h1 : ψ ≠ 1) (hB : B.Nondegenerate) (L : Submodule 𝒪[K] V) [L.IsFullLattice K] :
     (L.characterAnnihilator ψ B.flip).characterAnnihilator ψ B = L := by
@@ -181,9 +196,9 @@ namespace AddChar
 variable {K M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [CommMonoid M] {ψ : AddChar K M}
 
-/-- **Duality of fractional ideals.** For a nontrivial additive character `ψ` of `K` which is
-trivial on a neighbourhood of `0`, the annihilator of `P ^ m` under the pairing `ψ (x * y)` is
-`P ^ (-ν(ψ) - m)`. -/
+/-- *Duality of fractional ideals.* For a nontrivial additive character {lean}`ψ` of {lean}`K` which
+is trivial on a neighbourhood of $`0`, the annihilator of $`P^m` under the pairing
+$`\psi(x \cdot y)` is $`P^{-\nu(\psi) - m}`. -/
 theorem characterAnnihilator_leAddSubgroup (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)) (h1 : ψ ≠ 1)
     (m : ℤ) :
     ((valuation K).leAddSubgroup (uniformizer K ^ m)).characterAnnihilator ψ

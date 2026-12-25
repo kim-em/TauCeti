@@ -7,18 +7,21 @@ module
 
 public import TauCeti.NumberTheory.LSeries.Newman.Transform
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semicircle contributions in Newman's argument
 
-The right semicircle is parametrized counterclockwise from `-R * I` to `R * I` by
-`circleMap 0 R` on `[-π/2, π/2]`. The left semicircle continues counterclockwise back to
-`-R * I` on `[π/2, 3π/2]`. All integrals below include the velocity `z * I` of this
-parametrization.
+The right semicircle is parametrized counterclockwise from $`-R \cdot I` to $`R \cdot I` by
+{forward_lean}`circleMap 0 R` on $`[-\pi/2, \pi/2]`. The left semicircle continues counterclockwise
+back to $`-R \cdot I` on $`[\pi/2, 3\pi/2]`. All integrals below include the velocity $`z \cdot I`
+of this parametrization.
 
 For a bounded function on the positive half-line, the right semicircle contribution of the
 Laplace-transform tail and the left semicircle contribution of the truncated transform each
-have norm at most `M / R` after division by `2πi`. Continuity of the continuation on the
+have norm at most $`M / R` after division by $`2\pi i`. Continuity of the continuation on the
 closed right arc gives integrability at the imaginary endpoints; the kernel's polynomial
 factor vanishes there. No estimate divides by the real part at an endpoint.
 
@@ -28,9 +31,9 @@ left-detour contribution for a holomorphic continuation.
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -118,9 +121,9 @@ theorem intervalIntegrable_circleMap_intervalIntegral_mul_kernel {a b : ℝ} :
     (differentiable_intervalIntegral_mul_cexp_neg_mul).continuous.continuousOn
 
 /-- The normalized right semicircle integral of the Laplace-transform tail has norm at most
-`M / R`. The contour runs from `-R * I` to `R * I` through the right half-plane.
+$`M / R`. The contour runs from $`-R \cdot I` to $`R \cdot I` through the right half-plane.
 Only agreement with the Laplace transform in the open right half-plane is needed for the bound;
-`intervalIntegrable_right_semicircle_mul_kernel` supplies integrability from continuity. -/
+{name}`intervalIntegrable_right_semicircle_mul_kernel` supplies integrability from continuity. -/
 theorem norm_integral_right_semicircle_mul_kernel_le
     (hf : AEStronglyMeasurable f (volume.restrict (Ici 0)))
     (hbound : ∀ t ∈ Ici (0 : ℝ), ‖f t‖ ≤ M)
@@ -143,7 +146,7 @@ theorem norm_integral_right_semicircle_mul_kernel_le
     (lt_of_le_of_ne hre (Ne.symm hzero)) hT
 
 /-- The normalized left semicircle integral of the truncated transform has norm at most
-`M / R`. The contour runs from `R * I` to `-R * I` through the left half-plane. -/
+$`M / R`. The contour runs from $`R \cdot I` to $`-R \cdot I` through the left half-plane. -/
 theorem norm_integral_left_semicircle_mul_kernel_le
     (hbound : ∀ t ∈ Icc (0 : ℝ) T, ‖f t‖ ≤ M) (hR : 0 < R) (hT : 0 ≤ T) :
     ‖(∫ θ in (π / 2)..(3 * π / 2), circleMap 0 R θ * Complex.I *
@@ -163,7 +166,7 @@ theorem norm_integral_left_semicircle_mul_kernel_le
     (lt_of_le_of_ne hre hzero) hT
 
 /-- Cauchy's formula for the truncated transform, split into the counterclockwise right
-and left semicircles and normalized by `2πi`. Both arcs are traversed in increasing angle. -/
+and left semicircles and normalized by $`2\pi i`. Both arcs are traversed in increasing angle. -/
 theorem integral_semicircles_intervalIntegral_mul_kernel
     (hR : 0 < R) :
     ((∫ θ in (-π / 2)..(π / 2), circleMap 0 R θ * Complex.I *

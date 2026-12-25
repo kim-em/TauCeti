@@ -11,36 +11,41 @@ import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
 import TauCeti.NumberTheory.LocalField.EtaleMassFormula.SubfieldCount
 import Mathlib.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant weights of Galois actions
 
-For an action of `Gal(SeparableClosure K / K)`, `TauCeti.orbitDiscriminantExponent` adds the
-discriminant exponents of the fields fixed by point stabilizers, one per orbit. Conjugate
-stabilizers have isomorphic fixed fields, so the summands do not depend on the representatives.
-This is the discriminant weight used to count finite étale algebras by their Galois sets.
+For an action of $`\operatorname{Gal}(\operatorname{SeparableClosure}(K) / K)`,
+{forward}`TauCeti.orbitDiscriminantExponent` adds the discriminant exponents of the fields fixed by
+point stabilizers, one per orbit. Conjugate stabilizers have isomorphic fixed fields, so the
+summands do not depend on the representatives. This is the discriminant weight used to count finite
+étale algebras by their Galois sets.
 
-The weight is invariant under equivariant bijections and additive on disjoint unions with
-finitely many orbits. On a finite set it is a sum over points, each weighted by the inverse size of
-its orbit (`TauCeti.orbitDiscriminantExponent_eq_sum_div`). For a transitive nonempty action it is
+The weight is invariant under equivariant bijections and additive on disjoint unions with finitely
+many orbits. On a finite set it is a sum over points, each weighted by the inverse size of its orbit
+({forward}`TauCeti.orbitDiscriminantExponent_eq_sum_div`). For a transitive nonempty action it is
 the discriminant exponent of any point's fixed field; for a trivial action it is zero. No continuity
 is required for the definition or for these results: the subextension discriminant exponent is
 already totalized to zero on infinite extensions. The finite-support sum is likewise zero if
 infinitely many orbits have nonzero weight.
 
-The exception is the tower bound `TauCeti.mul_orbitDiscriminantExponent_le`: along an equivariant
-map of finite sets whose source has open point stabilizers and whose fibres have at least `m`
-points, the weight grows by a factor of at least `m`, by the tower law for discriminants.
+The exception is the tower bound {forward}`TauCeti.mul_orbitDiscriminantExponent_le`: along an
+equivariant map of finite sets whose source has open point stabilizers and whose fibres have at
+least $`m` points, the weight grows by a factor of at least $`m`, by the tower law for
+discriminants.
 
-`TauCeti.subgroupOrbitDiscriminantExponent` is the same weight for an action of a subgroup of
-`Gal(SeparableClosure K / K)`, still measured over `K`; it weighs Galois sets over an intermediate
-field.
+{forward}`TauCeti.subgroupOrbitDiscriminantExponent` is the same weight for an action of a subgroup
+of $`\operatorname{Gal}(\operatorname{SeparableClosure}(K) / K)`, still measured over $`K`; it
+weighs Galois sets over an intermediate field.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
 -/
 
 public section
@@ -233,9 +238,9 @@ theorem orbitDiscriminantExponent_eq_sum_div [Fintype X] :
   rw [nsmul_eq_mul, mul_div_cancel₀]
   exact Nat.cast_ne_zero.2 Nat.card_pos.ne'
 
-/-- A point `x` with open stabilizer weighs at least any point `y` whose stabilizer contains that
-of `x`, where a point weighs the discriminant exponent of its fixed field over the size of its
-orbit. -/
+/-- A point {lean}`x` with open stabilizer weighs at least any point {lean}`y` whose stabilizer
+contains that of {lean}`x`, where a point weighs the discriminant exponent of its fixed field over
+the size of its orbit. -/
 private theorem discriminantExponent_div_card_orbit_le [Finite X] [Finite Y] {x : X} {y : Y}
     (hxy : stabilizer Gal(SeparableClosure K/K) x ≤ stabilizer Gal(SeparableClosure K/K) y)
     (hx : IsOpen (stabilizer Gal(SeparableClosure K/K) x : Set Gal(SeparableClosure K/K))) :
@@ -256,10 +261,11 @@ private theorem discriminantExponent_div_card_orbit_le [Finite X] [Finite Y] {x 
   rw [div_le_div_iff₀ (Nat.cast_pos.2 Nat.card_pos) (Nat.cast_pos.2 Nat.card_pos)]
   exact_mod_cast h
 
-/-- **The discriminant weight grows along an equivariant map with large fibres**: if
-`π : X → Y` is an equivariant map of finite sets with open point stabilizers on `X`, and every
-fibre of `π` has at least `m` points, then `m · d(Y) ≤ d(X)`. For the Galois sets of a tower
-`M / L / K` of étale algebras with `[M : L] = m`, this is `m · d(L / K) ≤ d(M / K)`. -/
+/-- *The discriminant weight grows along an equivariant map with large fibres*: if $`\pi : X \to Y`
+is an equivariant map of finite sets with open point stabilizers on {lean}`X`, and every fibre of
+{lean}`π` has at least {lean}`m` points, then $`m \cdot d(Y) \le d(X)`. For the Galois sets of a
+tower $`M / L / K` of étale algebras with $`[M : L] = m`, this is $`m \cdot d(L / K) \le d(M / K)`.
+-/
 theorem mul_orbitDiscriminantExponent_le [Finite X] [Finite Y] (π : X → Y)
     (hπ : ∀ (σ : Gal(SeparableClosure K/K)) (x : X), π (σ • x) = σ • π x)
     (hX : ∀ x : X, IsOpen (stabilizer Gal(SeparableClosure K/K) x : Set Gal(SeparableClosure K/K)))
@@ -284,11 +290,11 @@ theorem mul_orbitDiscriminantExponent_le [Finite X] [Finite Y] (π : X → Y)
       discriminantExponent_div_card_orbit_le K (hstab x) (hX x)
   exact_mod_cast key
 
-/-- The **subgroup orbit discriminant exponent**: for an action of a subgroup `H` of
-`Gal(SeparableClosure K / K)`, the sum over the `H`-orbits of the discriminant exponents over `K`
-of the fields fixed by point stabilizers, each stabilizer read as a subgroup of
-`Gal(SeparableClosure K / K)`. For `H` the fixing subgroup of an intermediate field `L`, this is
-the discriminant weight over `K` of a Galois set over `L`. -/
+/-- The *subgroup orbit discriminant exponent*: for an action of a subgroup {lean}`H` of
+{lean}`Gal(SeparableClosure K / K)`, the sum over the {lean}`H`-orbits of the discriminant exponents
+over {lean}`K` of the fields fixed by point stabilizers, each stabilizer read as a subgroup of
+{lean}`Gal(SeparableClosure K / K)`. For {lean}`H` the fixing subgroup of an intermediate field
+$`L`, this is the discriminant weight over {lean}`K` of a Galois set over $`L`. -/
 def subgroupOrbitDiscriminantExponent (H : Subgroup Gal(SeparableClosure K/K)) (X : Type*)
     [MulAction H X] : ℕ :=
   ∑ᶠ ω : orbitRel.Quotient H X,

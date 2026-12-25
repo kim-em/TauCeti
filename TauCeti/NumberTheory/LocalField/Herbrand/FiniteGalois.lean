@@ -12,37 +12,43 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 import TauCeti.FieldTheory.Galois.FiniteLevel
 
 import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper ramification groups on finite Galois intermediate fields
 
-Finite Galois intermediate fields `L : FiniteGaloisIntermediateField K Ω` of a field extension `Ω/K`
-over a nonarchimedean local field `K` are the finite levels used to construct the upper ramification
-filtration of `Gal(Ω/K)` (in particular on `AlgebraicClosure K` and `maximalAbelianExtension K`).
-This file equips `L` with the canonical spectral-norm local-field structure induced from `K` and
-reads its upper ramification groups via `TauCeti.LocalFieldsRamification.upperRamificationGroup`,
-mirroring `TauCeti.LocalFieldsRamification.finiteGaloisLowerRamificationGroup` for the lower
-numbering.
+Finite Galois intermediate fields $`L` in {name}`FiniteGaloisIntermediateField` (over $`K`, inside
+$`\Omega`) of a field extension $`\Omega/K` over a nonarchimedean local field $`K` are the finite
+levels used to construct the upper ramification filtration of $`\operatorname{Gal}(\Omega/K)` (in
+particular on {name}`AlgebraicClosure` of $`K` and $`\operatorname{maximalAbelianExtension}(K)`).
+This file equips $`L` with the canonical spectral-norm local-field structure induced from $`K` and
+reads its upper ramification groups via
+{name}`TauCeti.LocalFieldsRamification.upperRamificationGroup`, mirroring
+{name (scope := "TauCeti.NumberTheory.LocalField.FiniteGalois")}`TauCeti.LocalFieldsRamification.finiteGaloisLowerRamificationGroup`
+for the lower numbering.
 
 ## Main definitions
 
-* `TauCeti.LocalFieldsRamification.finiteGaloisUpperRamificationGroup`: the upper ramification
-  group `Gal(L/K)^v` of `L : FiniteGaloisIntermediateField K Ω` equipped with the canonical
-  local-field structure induced from `K`.
+* {forward}`TauCeti.LocalFieldsRamification.finiteGaloisUpperRamificationGroup`: the upper
+  ramification group $`\operatorname{Gal}(L/K)^v` of $`L` in {name}`FiniteGaloisIntermediateField`
+  (over $`K`, inside $`\Omega`) equipped with the canonical local-field structure induced from $`K`.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.mem_finiteGaloisUpperRamificationGroup_iff`,
-  `TauCeti.LocalFieldsRamification.finiteGaloisUpperRamificationGroup_eq`: the finite-level adapter
-  agrees with `upperRamificationGroup K L v` for any compatible local-field structure on `L`.
-* `TauCeti.LocalFieldsRamification.map_restrictNormalHom_finiteGaloisUpperRamificationGroup`,
-  `comap_restrictNormalHom_finiteGaloisUpperRamificationGroup_antitone`:
-  transition surjectivity and pullback antitonicity along `M ≤ N` in
-  `FiniteGaloisIntermediateField K Ω`.
+* {forward}`TauCeti.LocalFieldsRamification.mem_finiteGaloisUpperRamificationGroup_iff`,
+  {forward}`TauCeti.LocalFieldsRamification.finiteGaloisUpperRamificationGroup_eq`: the finite-level
+  adapter agrees with $`\operatorname{upperRamificationGroup}(K, L, v)` for any compatible
+  local-field structure on $`L`.
+* {forward}`TauCeti.LocalFieldsRamification.map_restrictNormalHom_finiteGaloisUpperRamificationGroup`,
+  {forward (full := TauCeti.LocalFieldsRamification.comap_restrictNormalHom_finiteGaloisUpperRamificationGroup_antitone)}`comap_restrictNormalHom_finiteGaloisUpperRamificationGroup_antitone`:
+  transition surjectivity and pullback antitonicity along $`M \le N` in
+  {name}`FiniteGaloisIntermediateField`, the finite Galois subextensions of $`\Omega/K`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, Proposition 14.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, Proposition 14.
 -/
 
 public section
@@ -55,9 +61,10 @@ namespace TauCeti.LocalFieldsRamification
 variable (K Ω : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field Ω] [Algebra K Ω]
 
-/-- **Upper ramification group on a finite Galois intermediate field**, using the canonical
-local-field structure induced from `K`. This is the upper-numbering counterpart of
-`TauCeti.LocalFieldsRamification.finiteGaloisLowerRamificationGroup`. -/
+/-- *Upper ramification group on a finite Galois intermediate field*, using the canonical
+local-field structure induced from {lean}`K`. This is the upper-numbering counterpart of
+{name (scope := "TauCeti.NumberTheory.LocalField.FiniteGalois")}`TauCeti.LocalFieldsRamification.finiteGaloisLowerRamificationGroup`.
+-/
 def finiteGaloisUpperRamificationGroup
     (L : FiniteGaloisIntermediateField K Ω) (v : RamificationIndexDomain) :
     Subgroup (L ≃ₐ[K] L) :=
@@ -67,8 +74,8 @@ def finiteGaloisUpperRamificationGroup
   letI := finiteIntermediateField_valuativeExtension K Ω L.toIntermediateField
   upperRamificationGroup K L v
 
-/-- The finite-level adapter is `upperRamificationGroup K L v` on the induced local-field
-structure. -/
+/-- The finite-level adapter is $`\operatorname{upperRamificationGroup}(K, L, v)` on the induced
+local-field structure. -/
 theorem finiteGaloisUpperRamificationGroup_def
     (L : FiniteGaloisIntermediateField K Ω) (v : RamificationIndexDomain) :
     by
@@ -79,8 +86,8 @@ theorem finiteGaloisUpperRamificationGroup_def
       exact finiteGaloisUpperRamificationGroup K Ω L v = upperRamificationGroup K L v :=
   (rfl)
 
-/-- Membership in the finite-level adapter is membership in `upperRamificationGroup K L v` for the
-induced local-field structure. -/
+/-- Membership in the finite-level adapter is membership in
+$`\operatorname{upperRamificationGroup}(K, L, v)` for the induced local-field structure. -/
 @[simp]
 theorem mem_finiteGaloisUpperRamificationGroup_iff
     {L : FiniteGaloisIntermediateField K Ω} {v : RamificationIndexDomain} {σ : L ≃ₐ[K] L} :
@@ -93,8 +100,9 @@ theorem mem_finiteGaloisUpperRamificationGroup_iff
         σ ∈ upperRamificationGroup K L v := by
   rw [finiteGaloisUpperRamificationGroup_def]
 
-/-- On any finite Galois intermediate field `L` of `Ω/K`, `finiteGaloisUpperRamificationGroup`
-agrees with `upperRamificationGroup K L v` for any compatible local-field structure on `L`. -/
+/-- On any finite Galois intermediate field {lean}`L` of $`\Omega/K`,
+{name}`finiteGaloisUpperRamificationGroup` agrees with {lean}`upperRamificationGroup K L v` for any
+compatible local-field structure on {lean}`L`. -/
 theorem finiteGaloisUpperRamificationGroup_eq
     (L : IntermediateField K Ω) [Module.Finite K L] [IsGalois K L]
     [vr : ValuativeRel L] [ts : TopologicalSpace L]
@@ -116,7 +124,8 @@ theorem finiteGaloisUpperRamificationGroup_eq
   subst hvr hts
   rfl
 
-/-- Every finite-level upper ramification group `Gal(L/K)^v` is normal in `Gal(L/K)`. -/
+/-- Every finite-level upper ramification group $`\operatorname{Gal}(L/K)^v` is normal in
+$`\operatorname{Gal}(L/K)`. -/
 instance instNormalFiniteGaloisUpperRamificationGroup
     (L : FiniteGaloisIntermediateField K Ω) (v : RamificationIndexDomain) :
     (finiteGaloisUpperRamificationGroup K Ω L v).Normal := by
@@ -127,7 +136,7 @@ instance instNormalFiniteGaloisUpperRamificationGroup
   rw [finiteGaloisUpperRamificationGroup_def]
   infer_instance
 
-/-- For each `L : FiniteGaloisIntermediateField K Ω`, the upper ramification filtration is
+/-- For each {lean}`L : FiniteGaloisIntermediateField K Ω`, the upper ramification filtration is
 decreasing. -/
 theorem finiteGaloisUpperRamificationGroup_antitone (L : FiniteGaloisIntermediateField K Ω) :
     Antitone (finiteGaloisUpperRamificationGroup K Ω L) := by
@@ -139,9 +148,9 @@ theorem finiteGaloisUpperRamificationGroup_antitone (L : FiniteGaloisIntermediat
   rw [finiteGaloisUpperRamificationGroup_def, finiteGaloisUpperRamificationGroup_def]
   exact upperRamificationGroup_antitone K L hvw
 
-/-- **Transition surjectivity for `finiteGaloisUpperRamificationGroup`.** For `M ≤ N` in
-`FiniteGaloisIntermediateField K Ω`, restriction along the inclusion `M →ₐ[K] N` maps `Gal(N/K)^v`
-onto `Gal(M/K)^v`. -/
+/-- *Transition surjectivity for {name}`finiteGaloisUpperRamificationGroup`.* For $`M \le N` in
+{lean}`FiniteGaloisIntermediateField K Ω`, restriction along the inclusion {lean}`M →ₐ[K] N` maps
+$`\operatorname{Gal}(N/K)^v` onto $`\operatorname{Gal}(M/K)^v`. -/
 theorem map_restrictNormalHom_finiteGaloisUpperRamificationGroup
     {M N : FiniteGaloisIntermediateField K Ω} (hMN : M ≤ N) (v : RamificationIndexDomain) :
     (finiteGaloisUpperRamificationGroup K Ω N v).map
@@ -170,8 +179,9 @@ theorem map_restrictNormalHom_finiteGaloisUpperRamificationGroup
     AlgHom.restrictNormalHom_toAlgHom,
     map_restrictNormalHom_upperRamificationGroup K M.toIntermediateField N.toIntermediateField v]
 
-/-- Pulling back `finiteGaloisUpperRamificationGroup K Ω M v` along restriction from `Gal(Ω/K)` is
-antitone in `M : FiniteGaloisIntermediateField K Ω`. -/
+/-- Pulling back {lean}`fun M ↦ finiteGaloisUpperRamificationGroup K Ω M v` along restriction from
+$`\operatorname{Gal}(\Omega/K)` is antitone in $`M`, ranging over
+{lean}`FiniteGaloisIntermediateField K Ω`. -/
 theorem comap_restrictNormalHom_finiteGaloisUpperRamificationGroup_antitone
     (v : RamificationIndexDomain) :
     Antitone fun M : FiniteGaloisIntermediateField K Ω ↦

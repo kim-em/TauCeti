@@ -15,37 +15,44 @@ import TauCeti.NumberTheory.DirichletCharacter.PolyaVinogradov
 import TauCeti.NumberTheory.FundamentalDiscriminant
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerProduct
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Truncating `L(1, χ_D)` for every nonsquare discriminant
+# Truncating $`L(1, \chi_D)` for every nonsquare discriminant
 
-For a discriminant `D ≡ 0, 1 (mod 4)` that is not a square, the Kronecker character
-`χ_D = (D / ·)` of modulus `|D|` is a nontrivial quadratic Dirichlet character, primitive only
-when `D` is fundamental. Writing `D = f² D₀` with `D₀` fundamental, `χ_D` is induced from the
-primitive character `χ_{D₀}` of conductor `|D₀|`, so the Pólya–Vinogradov inequality for
-imprimitive characters bounds its partial sums by `2 ^ ω f * √|D₀| * (1 + log |D₀|)`. Since
-`2 ^ ω f ≤ f`, this gives the bound `√|D| * (1 + log |D|)`, uniformly over all discriminants and
-with no dependence on the factorization of `D`.
+For a discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))` that is not a square, the Kronecker
+character $`\chi_D = (D / \cdot)` of modulus $`|D|` is a nontrivial quadratic Dirichlet character,
+primitive only when $`D` is fundamental. Writing $`D = f^2 D_0` with $`D_0` fundamental, $`\chi_D`
+is induced from the primitive character $`\chi_{D_0}` of conductor $`|D_0|`, so the Pólya–Vinogradov
+inequality for imprimitive characters bounds its partial sums by
+$`2^{\omega(f)} \sqrt{|D_0|} (1 + \log |D_0|)`. Since $`2^{\omega} f \le f`, this gives the bound
+$`\sqrt{|D|} (1 + \log |D|)`, uniformly over all discriminants and with no dependence on the
+factorization of $`D`.
 
-Abel summation then truncates `L(1, χ_D)`: the partial sum `∑ n ≤ K, χ_D(n) / n` is within
-`2 √|D| (1 + log |D|) / (K + 1)` of `L(1, χ_D)`. Summed over discriminants, these are the
-truncation errors in the evaluation of the mean value of `L(1, χ_D)` over all quadratic orders,
-which, through the class number formula for quadratic orders, gives Siegel's mean value of class
-numbers weighted by regulators.
+Abel summation then truncates $`L(1, \chi_D)`: the partial sum $`\sum_{n \le K} \chi_D(n) / n` is
+within $`2 \sqrt{|}D| (1 + \log |D|) / (K + 1)` of $`L(1, \chi_D)`. Summed over discriminants, these
+are the truncation errors in the evaluation of the mean value of $`L(1, \chi_D)` over all quadratic
+orders, which, through the class number formula for quadratic orders, gives Siegel's mean value of
+class numbers weighted by regulators.
 
 ## Main results
 
-* `TauCeti.norm_sum_Icc_kroneckerChar_le`: `‖∑ n ∈ Icc 1 K, χ_D n‖ ≤ √|D| * (1 + log |D|)`, and
-  `TauCeti.abs_sum_Icc_kroneckerSym_le`, `TauCeti.abs_sum_Icc_kroneckerSym_four_mul_le`, the same
-  bound for the integer Kronecker symbols `(D / n)` and `(4d / n)`.
-* `TauCeti.norm_LFunction_kroneckerChar_one_sub_sum_Icc_div_le`: the partial sum of
-  `∑ χ_D(n) / n` up to `K` is within `2 √|D| (1 + log |D|) / (K + 1)` of `L(1, χ_D)`.
+* {forward}`TauCeti.norm_sum_Icc_kroneckerChar_le`:
+  $`\left\|\sum_{n=1}^{K} \chi_D(n)\right\| \le \sqrt{|D|} (1 + \log |D|)`, and
+  {forward}`TauCeti.abs_sum_Icc_kroneckerSym_le`,
+  {forward}`TauCeti.abs_sum_Icc_kroneckerSym_four_mul_le`, the same bound for the integer Kronecker
+  symbols $`(D / n)` and $`(4d / n)`.
+* {forward}`TauCeti.norm_LFunction_kroneckerChar_one_sub_sum_Icc_div_le`: the partial sum of
+  $`\sum \chi_D(n) / n` up to $`K` is within $`2 \sqrt{|}D| (1 + \log |D|) / (K + 1)` of
+  $`L(1, \chi_D)`.
 
 ## References
 
-* C. L. Siegel, *The average measure of quadratic forms with given determinant and signature*,
+* C. L. Siegel, _The average measure of quadratic forms with given determinant and signature_,
   Ann. of Math. (2) 45 (1944), 667–685.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Graduate Texts in Mathematics 74,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Graduate Texts in Mathematics 74,
   Springer, 2000, Chapter 23.
 -/
 
@@ -58,9 +65,10 @@ namespace TauCeti
 
 variable {D : ℤ}
 
-/-- **Pólya–Vinogradov for Kronecker characters.** For a nonsquare discriminant
-`D ≡ 0, 1 (mod 4)`, every partial sum `∑ n ∈ Icc 1 K, χ_D n` of the Kronecker character
-`χ_D = (D / ·)` has norm at most `√|D| * (1 + log |D|)`, whether or not `χ_D` is primitive. -/
+/-- *Pólya–Vinogradov for Kronecker characters.* For a nonsquare discriminant
+$`D \equiv 0, 1 (\operatorname{mod}(4))`, every partial sum $`\sum_{n=1}^{K} \chi_D(n)` of the
+Kronecker character $`\chi_D = (D / \cdot)` has norm at most $`\sqrt{|D|} (1 + \log |D|)`, whether
+or not $`\chi_D` is primitive. -/
 theorem norm_sum_Icc_kroneckerChar_le (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (hD₀ : D ≠ 0)
     (hsq : ¬ IsSquare D) (K : ℕ) :
     ‖∑ n ∈ Icc 1 K, kroneckerChar ℂ D hD hD₀ n‖ ≤
@@ -103,8 +111,9 @@ theorem norm_sum_Icc_kroneckerChar_le (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
         ring
 
-/-- Pólya–Vinogradov for a nonsquare discriminant `D ≡ 0, 1 (mod 4)`, stated for the integer
-Kronecker symbols: `|∑ n ∈ Icc 1 K, (D / n)| ≤ √|D| * (1 + log |D|)`. -/
+/-- Pólya–Vinogradov for a nonsquare discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))`, stated
+for the integer Kronecker symbols:
+$`\left|\sum_{n=1}^{K} (D / n)\right| \le \sqrt{|D|} (1 + \log |D|)`. -/
 theorem abs_sum_Icc_kroneckerSym_le (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4])
     (hsq : ¬ IsSquare D) (K : ℕ) :
     |((∑ n ∈ Icc 1 K, kroneckerSym D n : ℤ) : ℝ)| ≤
@@ -113,8 +122,8 @@ theorem abs_sum_Icc_kroneckerSym_le (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4])
   simp only [kroneckerChar_natCast] at h
   rwa [← Int.cast_sum, Complex.norm_intCast] at h
 
-/-- Pólya–Vinogradov for a nonsquare discriminant `4 d`, in terms of `|d|`:
-`|∑ n ∈ Icc 1 K, (4d / n)| ≤ 2 √|d| (1 + log 4|d|)`. -/
+/-- Pólya–Vinogradov for a nonsquare discriminant {lean}`4 * d`, in terms of $`|d|`:
+$`\left|\sum_{n=1}^{K} (4d / n)\right| \le 2 \sqrt{|d|} (1 + \log 4|d|)`. -/
 theorem abs_sum_Icc_kroneckerSym_four_mul_le {d : ℤ} (hsq : ¬ IsSquare (4 * d)) (K : ℕ) :
     |((∑ n ∈ Icc 1 K, kroneckerSym (4 * d) n : ℤ) : ℝ)| ≤
       2 * Real.sqrt d.natAbs * (1 + Real.log (4 * d.natAbs)) := by
@@ -125,9 +134,10 @@ theorem abs_sum_Icc_kroneckerSym_four_mul_le {d : ℤ} (hsq : ¬ IsSquare (4 * d
   rw [Int.natAbs_mul, Nat.cast_mul, Real.sqrt_mul (by positivity)] at h
   simpa only [show (((4 : ℤ).natAbs : ℕ) : ℝ) = 4 by norm_num, h4] using h
 
-/-- **Truncating `L(1, χ_D)`.** For a nonsquare discriminant `D ≡ 0, 1 (mod 4)`, the partial sum
-`∑ n ∈ Icc 1 K, χ_D n / n` of the Dirichlet series of the Kronecker character `χ_D = (D / ·)` is
-within `2 √|D| (1 + log |D|) / (K + 1)` of `L(1, χ_D)`. -/
+/-- *Truncating $`L(1, \chi_D)`.* For a nonsquare discriminant
+$`D \equiv 0, 1 (\operatorname{mod}(4))`, the partial sum $`\sum_{n=1}^{K} \chi_D(n) / n` of the
+Dirichlet series of the Kronecker character $`\chi_D = (D / \cdot)` is within
+$`2 \sqrt{|}D| (1 + \log |D|) / (K + 1)` of $`L(1, \chi_D)`. -/
 theorem norm_LFunction_kroneckerChar_one_sub_sum_Icc_div_le [NeZero D.natAbs]
     (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (hD₀ : D ≠ 0) (hsq : ¬ IsSquare D) (K : ℕ) :
     ‖LFunction (kroneckerChar ℂ D hD hD₀) 1 -

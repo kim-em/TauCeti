@@ -16,32 +16,35 @@ import TauCeti.NumberTheory.LocalField.NormedField
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.RingTheory.Norm.Charpoly.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open norm groups of finite local-field extensions
 
 The norm group of a finite separable extension of nonarchimedean local fields is open and has
 finite index. Openness is a local property of the field norm. Choose an element of trace one and
-restrict the norm to the affine line through `1` in that direction. This one-variable polynomial
-has derivative `1` at the origin, so the inverse function theorem shows that its image contains a
-neighbourhood of `1`.
+restrict the norm to the affine line through $`1` in that direction. This one-variable polynomial
+has derivative $`1` at the origin, so the inverse function theorem shows that its image contains a
+neighbourhood of $`1`.
 
-For finite index, the valuation--unit decomposition `Kˣ ≃ ℤ × 𝒪[K]ˣ` separates the two
-parts. The norm group contains a deep open unit-filtration subgroup, while norms of elements from
-the base field contain the degree multiples in the valuation factor. Their product has finite
-index.
+For finite index, the valuation--unit decomposition $`K^x \simeq \mathbb{Z} \times \mathcal{O}[K]^x`
+separates the two parts. The norm group contains a deep open unit-filtration subgroup, while norms
+of elements from the base field contain the degree multiples in the valuation factor. Their product
+has finite index.
 
 ## Main results
 
-* `TauCeti.isOpen_normGroup`: `N_{L/K}(Lˣ)` is open in `Kˣ`.
-* `TauCeti.exists_unitFiltration_le_normGroup`: `N_{L/K}(Lˣ)` contains a step of the unit
+* {forward}`TauCeti.isOpen_normGroup`: $`N_{L/K}(L^x)` is open in $`K^x`.
+* {forward}`TauCeti.exists_unitFiltration_le_normGroup`: $`N_{L/K}(L^x)` contains a step of the unit
   filtration.
-* `TauCeti.finiteIndex_normGroup`: `N_{L/K}(Lˣ)` has finite index in `Kˣ`.
+* {forward}`TauCeti.finiteIndex_normGroup`: $`N_{L/K}(L^x)` has finite index in $`K^x`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* J.-P. Serre, _Local Fields_, Chapter V, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -56,7 +59,7 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [Algebra K L] [FiniteDimensional K L]
   [Algebra.IsSeparable K L]
 
-/-- The norm group of a finite separable extension contains a neighbourhood of `1`; since it is a
+/-- The norm group of a finite separable extension contains a neighbourhood of $`1`; since it is a
 subgroup, this makes it open. -/
 private theorem normGroup_mem_nhds_one : (normGroup K L : Set Kˣ) ∈ nhds (1 : Kˣ) := by
   classical
@@ -98,18 +101,18 @@ private theorem normGroup_mem_nhds_one : (normGroup K L : Set Kˣ) ∈ nhds (1 :
   refine mem_normGroup_iff.2 ⟨Units.mk0 (1 + t • x) hne, ?_⟩
   rw [Units.val_mk0, ← hPeval, ht]
 
-/-- **Norm groups of finite separable local-field extensions are open.** -/
+/-- *Norm groups of finite separable local-field extensions are open.* -/
 theorem isOpen_normGroup : IsOpen (normGroup K L : Set Kˣ) :=
   (normGroup K L).isOpen_of_mem_nhds normGroup_mem_nhds_one
 
-/-- The norm group of a finite separable local-field extension contains a step `U(K,n)` of the
+/-- The norm group of a finite separable local-field extension contains a step $`U(K,n)` of the
 unit filtration. -/
 theorem exists_unitFiltration_le_normGroup : ∃ n, unitFiltration K n ≤ normGroup K L := by
   obtain ⟨n, -, hn⟩ := hasBasis_nhds_one_unitFiltration.mem_iff.mp <|
     (isOpen_normGroup (K := K) (L := L)).mem_nhds (normGroup K L).one_mem
   exact ⟨n, hn⟩
 
-/-- **Norm groups of finite separable local-field extensions have finite index.** -/
+/-- *Norm groups of finite separable local-field extensions have finite index.* -/
 theorem finiteIndex_normGroup : (normGroup K L).FiniteIndex := by
   obtain ⟨i, hi⟩ := exists_unitFiltration_le_normGroup (K := K) (L := L)
   let m := i + 1

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.LSeries.Quadratic.WindowSelection
 
+set_option doc.verso true
+
 /-!
 # Successive selection of Legendre twists
 
@@ -15,8 +17,8 @@ twist, and their composite. The second sample can depend on the first prime, and
 box may use a conductor cutoff larger than the largest conductor after the first twist. This
 permits a common second box height even when the second progression depends on the first prime.
 
-The order of the two searches follows Levent Alpöge's `UpperTheory.Top.GChi` in
-[`Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean`][supply].
+The order of the two searches follows Levent Alpöge's the declaration UpperTheory.Top.GChi in
+the source file [Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean][supply].
 
 [supply]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean
 -/
@@ -29,12 +31,13 @@ open scoped ArithmeticFunction.vonMangoldt
 namespace TauCeti
 
 open scoped Classical in
-/-- Given box-zero counts and clipped-sum exceedance counts for two prime samples, retain all but
-an `η₁ + η₂` fraction at each stage. The first prime `q` tests the twists of `Ξ`; the second prime
-`d` tests both the `d`-twists and the successive `q,d`-twists of `Ξ`. All remainder estimates hold
-on the same power window. The box heights are `F₁ * U₁` and `F₂ q * U₂`, respectively. If the
-samples are nonempty and the loss fraction is below one, the retained samples are nonempty.
-The threshold is uniform in the samples, families, and conductor cutoffs. -/
+/-- Given box-zero counts and clipped-sum exceedance counts for two prime samples, retain all but an
+$`\eta_1 + \eta_2` fraction at each stage. The first prime $`q` tests the twists of $`\Xi`; the
+second prime $`d` tests both the $`d`-twists and the successive $`q,d`-twists of $`\Xi`. All
+remainder estimates hold on the same power window. The box heights are $`F_1 \cdot U_1` and
+$`F_2(q) \cdot U_2`, respectively. If the samples are nonempty and the loss fraction is below one,
+the retained samples are nonempty. The threshold is uniform in the samples, families, and conductor
+cutoffs. -/
 theorem exists_eventually_two_stage_legendreTwist_bounds
     {δ ε K b τ : ℝ} (hδ : 0 < δ) (hwidth : δ ≤ 1 / 2) (hε : 0 < ε)
     (hgap : 2 * b < 1 / 2 + τ) :

@@ -7,45 +7,53 @@ module
 
 public import TauCeti.FieldTheory.Galois.GaloisSet.Sum
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.OrbitWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale mass of a local field
 
-For a nonarchimedean local field `K` with residue field of cardinality `q`, the discriminant
-exponent `d(ρ)` of a labelled Galois set `ρ : TauCeti.GaloisSet K n` is the orbit discriminant
-exponent of its action, and the étale mass is
-`M_n(K) = (1 / n!) ∑_ρ q ^ (-d(ρ))`,
-summed over all labelled Galois sets of size `n` in `ℝ≥0∞`. A Galois set of size `n` is the set of
-`K`-embeddings of an étale `K`-algebra of degree `n` into `SeparableClosure K`, labelled by
-`Fin n`, and `d(ρ)` is the valuation of the discriminant of that algebra. Each isomorphism class
-of algebras `A` carries `n! / #Aut_K(A)` labellings, which is why `M_n(K)` is Bhargava's mass
-`∑_[A] 1 / (#Aut_K(A) q ^ (v(Disc A)))`; that identification is not proved in this file.
+For a nonarchimedean local field $`K` with residue field of cardinality $`q`, the discriminant
+exponent $`d(\rho)` of a labelled Galois set $`\rho` in {forward}`TauCeti.GaloisSet` of $`K` and
+$`n` is the orbit discriminant exponent of its action, and the étale mass is
+$`M_n(K) = (1 / n!) \sum_{\rho} q^{-d(\rho)}`, summed over all labelled Galois sets of size $`n` in
+$`\mathbb{R}\ge0\infty`. A Galois set of size $`n` is the set of $`K`-embeddings of an étale
+$`K`-algebra of degree $`n` into the {name}`SeparableClosure` of $`K`, labelled by
+{forward_lean}`Fin n`, and $`d(\rho)` is the valuation of the discriminant of that algebra. Each
+isomorphism class of algebras $`A` carries $`n! / \#\operatorname{Aut}_K(A)` labellings, which is
+why $`M_n(K)` is Bhargava's mass
+$`\sum_{[A]} 1 / (\#\operatorname{Aut}_K(A) \, q^{v(\operatorname{Disc}(A))})`; that identification
+is not proved in this file.
 
 A transitive Galois set has a single orbit, so its discriminant exponent is that of the fixed
-field of any point stabilizer. Combined with `TauCeti.GaloisSet.tsum_isTransitive`, the
-transitive Galois sets of size `n` weigh `(n - 1)!` times the subextensions of degree `n`.
+field of any point stabilizer. Combined with {name}`TauCeti.GaloisSet.tsum_isTransitive`, the
+transitive Galois sets of size $`n` weigh $`(n - 1)!` times the subextensions of degree $`n`.
 
 In equal characteristic there can be infinitely many Galois sets of a given size, which is why the
-mass is valued in `ℝ≥0∞`.
+mass is valued in $`\mathbb{R}\ge0\infty`.
 
 ## Main definitions and results
 
-* `TauCeti.GaloisSet.discriminantExponent`: the discriminant exponent of a labelled Galois set.
-* `TauCeti.GaloisSet.discriminantExponent_eq_of_equiv` and
-  `TauCeti.GaloisSet.discriminantExponent_sigma`: invariance under equivariant relabelling and
-  additivity on disjoint unions, with `TauCeti.GaloisSet.discriminantExponent_sum` for binary ones.
-* `TauCeti.etaleMass`: the étale mass `M_n(K)`.
-* `TauCeti.GaloisSet.discriminantExponent_of_isTransitive`: the transitive case.
-* `TauCeti.tsum_isTransitive_one_div_natCard_residueField_pow_discriminantExponent`: the
-  transitive Galois sets weigh `(n - 1)!` times the subextensions of degree `n`.
-* `TauCeti.etaleMass_zero` and `TauCeti.etaleMass_one`.
-* `TauCeti.etaleMass_two_eq_tsum_finrank_eq_two`: `M_2(K)` from the quadratic subextensions.
+* {forward}`TauCeti.GaloisSet.discriminantExponent`: the discriminant exponent of a labelled Galois
+  set.
+* {forward}`TauCeti.GaloisSet.discriminantExponent_eq_of_equiv` and
+  {forward}`TauCeti.GaloisSet.discriminantExponent_sigma`: invariance under equivariant relabelling
+  and additivity on disjoint unions, with {forward}`TauCeti.GaloisSet.discriminantExponent_sum` for
+  binary ones.
+* {forward}`TauCeti.etaleMass`: the étale mass $`M_n(K)`.
+* {forward}`TauCeti.GaloisSet.discriminantExponent_of_isTransitive`: the transitive case.
+* {forward}`TauCeti.tsum_isTransitive_one_div_natCard_residueField_pow_discriminantExponent`: the
+  transitive Galois sets weigh $`(n - 1)!` times the subextensions of degree $`n`.
+* {forward}`TauCeti.etaleMass_zero` and {forward}`TauCeti.etaleMass_one`.
+* {forward}`TauCeti.etaleMass_two_eq_tsum_finrank_eq_two`: $`M_2(K)` from the quadratic
+  subextensions.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2 and §8.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
+  number field discriminants*, IMRN *2007*, rnm052, §2 and §8.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
 -/
 
 public section
@@ -62,8 +70,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace GaloisSet
 
-/-- The discriminant exponent `d(ρ)` of a labelled Galois set: the orbit discriminant exponent of
-its action, that is, the sum over the orbits of the discriminant exponents of the fixed fields of
+/-- The discriminant exponent $`d(\rho)` of a labelled Galois set: the orbit discriminant exponent
+of its action, that is, the sum over the orbits of the discriminant exponents of the fixed fields of
 point stabilizers. -/
 def discriminantExponent (ρ : GaloisSet K n) : ℕ :=
   letI := ρ.mulAction
@@ -139,21 +147,22 @@ theorem discriminantExponent_sum {m l : ℕ} (ρ₁ : GaloisSet K m) (ρ₂ : Ga
 end GaloisSet
 
 variable (K) in
-/-- The **étale mass** `M_n(K) = (1 / n!) ∑_ρ q ^ (-d(ρ))` of a nonarchimedean local field `K`,
-summed over the labelled Galois sets of size `n`, where `q` is the residue cardinality of `K`. -/
+/-- The *étale mass* $`M_n(K) = (1 / n!) \sum_{\rho} q^{-d(\rho)}` of a nonarchimedean local field
+{lean}`K`, summed over the labelled Galois sets of size {lean}`n`, where $`q` is the residue
+cardinality of {lean}`K`. -/
 def etaleMass (n : ℕ) : ℝ≥0∞ :=
   (n.factorial : ℝ≥0∞)⁻¹ *
     ∑' ρ : GaloisSet K n, 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ ρ.discriminantExponent
 
 variable (K) in
-/-- The étale mass is `1 / n!` times the sum of `q ^ (-d(ρ))` over the labelled Galois sets. -/
+/-- The étale mass is $`1 / n!` times the sum of $`q^{-d(\rho)}` over the labelled Galois sets. -/
 theorem etaleMass_def (n : ℕ) :
     etaleMass K n = (n.factorial : ℝ≥0∞)⁻¹ *
       ∑' ρ : GaloisSet K n, 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ ρ.discriminantExponent :=
   (rfl)
 
 variable (K) in
-/-- The étale mass of size zero is `1`, from the empty Galois set. -/
+/-- The étale mass of size zero is $`1`, from the empty Galois set. -/
 @[simp]
 theorem etaleMass_zero : etaleMass K 0 = 1 := by
   rw [etaleMass_def, tsum_eq_single (GaloisSet.trivial K 0)
@@ -161,16 +170,16 @@ theorem etaleMass_zero : etaleMass K 0 = 1 := by
   simp
 
 variable (K) in
-/-- The étale mass of size one is `1`, from the one-point Galois set. -/
+/-- The étale mass of size one is $`1`, from the one-point Galois set. -/
 @[simp]
 theorem etaleMass_one : etaleMass K 1 = 1 := by
   rw [etaleMass_def, tsum_eq_single (GaloisSet.trivial K 1)
     fun ρ hρ ↦ (hρ (Subsingleton.elim _ _)).elim]
   simp
 
-/-- **The transitive mass by subextensions.** Summed over the transitive labelled Galois sets of
-positive size `n`, the weights `q ^ (-d(ρ))` are `(n - 1)!` times the sum of `q ^ (-d(L))` over
-the subextensions `L` of `SeparableClosure K` of degree `n`. -/
+/-- *The transitive mass by subextensions.* Summed over the transitive labelled Galois sets of
+positive size {lean}`n`, the weights $`q^{-d(\rho)}` are $`(n - 1)!` times the sum of $`q^{-d(L)}`
+over the subextensions $`L` of {lean}`SeparableClosure K` of degree {lean}`n`. -/
 theorem tsum_isTransitive_one_div_natCard_residueField_pow_discriminantExponent (hn : 0 < n) :
     ∑' ρ : {ρ : GaloisSet K n // ρ.IsTransitive},
         1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ ρ.val.discriminantExponent =
@@ -182,10 +191,10 @@ theorem tsum_isTransitive_one_div_natCard_residueField_pow_discriminantExponent 
   rw [ρ.val.discriminantExponent_of_isTransitive ρ.property ⟨0, hn⟩]
 
 variable (K) in
-/-- **The étale mass in degree two by subextensions.** A Galois set of size two is either the
-trivial one, of weight `1`, or transitive, so
-`M_2(K) = (1 + ∑_{[L : K] = 2} q ^ (-d(L))) / 2`, summed over the subextensions `L` of
-`SeparableClosure K` of degree two. -/
+/-- *The étale mass in degree two by subextensions.* A Galois set of size two is either the
+trivial one, of weight $`1`, or transitive, so
+$`M_2(K) = (1 + \sum_{[L : K] = 2} q^{-d(L)}) / 2`, summed over the subextensions $`L` of
+{lean}`SeparableClosure K` of degree two. -/
 theorem etaleMass_two_eq_tsum_finrank_eq_two :
     etaleMass K 2 = (1 +
       ∑' L : {L : IntermediateField K (SeparableClosure K) // Module.finrank K L = 2},

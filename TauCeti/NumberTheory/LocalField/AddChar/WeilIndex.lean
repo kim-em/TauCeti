@@ -15,76 +15,89 @@ import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
 import TauCeti.Topology.Algebra.QuadraticForm.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil index of a quadratic form over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial continuous additive character of `K`
-and `Q` a quadratic form on `K^ι` whose polar form `B_Q (x, y) = Q (x + y) - Q x - Q y` is
-nondegenerate. Give `K^ι` the product `dx` of the self-dual measures of `ψ`, and write
-`P ^ m = {a | valuation K a ≤ uniformizer K ^ m}`. The **quadratic Gauss integrals**
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial continuous additive character of $`K`
+and $`Q` a quadratic form on $`K^{\iota}` whose polar form $`B_Q (x, y) = Q (x + y) - Q x - Q y` is
+nondegenerate. Give $`K^{\iota}` the product $`dx` of the self-dual measures of $`\psi`, and write
+$`P^m = \{a \mid \operatorname{valuation}(K, a) \le \operatorname{uniformizer}(K)^m\}`. The
+*quadratic Gauss integrals*
 
-`G_m = ∫_{(P ^ m)^ι} ψ (Q x) dx`
+$`G_m = \int_{(P^m)^{\iota}} \psi(Q(x))\, dx`
 
-do not depend on `m` once `m` is small enough (`AddChar.exists_quadraticGaussIntegral_eq`): if
-`ψ ∘ Q` is trivial on the box `M = (P ^ k)^ι`, then `ψ (Q (x + m)) = ψ (Q x) ψ (B_Q (x, m))` on
-`x + M`, and the character `m ↦ ψ (B_Q (x, m))` of `M` integrates to zero unless `x` lies in the
-annihilator of `M`, which is compact because `B_Q` is nondegenerate
-(`QuadraticMap.setIntegral_char_eq_of_le`).
+do not depend on $`m` once $`m` is small enough
+({forward}`AddChar.exists_quadraticGaussIntegral_eq`): if $`\psi \circ Q` is trivial on the box
+$`M = (P^k)^{\iota}`, then $`\psi(Q(x + m)) = \psi(Q(x)) \psi(B_Q(x, m))` on $`x + M`, and the
+character $`m \mapsto \psi (B_Q (x, m))` of $`M` integrates to zero unless $`x` lies in the
+annihilator of $`M`, which is compact because $`B_Q` is nondegenerate
+({name}`QuadraticMap.setIntegral_char_eq_of_le`).
 
-The **Weil index** is `γ_ψ(Q) = |det B_Q|^{1/2} lim_{m → -∞} G_m` (`AddChar.weilIndex`), where
-`det B_Q` is the determinant of the Gram matrix `(B_Q (e_i, e_j))` and `|·|` the normalized
-absolute value of `K`. It is the scalar in the Fourier transform of the oscillatory distribution
-`ψ ∘ Q`: for the positive Fourier kernel `ψ (x · y)` and the measure `dx`, that transform is
-`γ_ψ(Q) |det B_Q|^{-1/2} ψ (-Q (B_Q⁻¹ y))`. Testing this identity against the indicator of a
-small box, whose transform is a multiple of the indicator of a large box, recovers the formula
-above. The polar form is the full one, so for `Q x = x²` the Gram matrix is `(2)`.
+The *Weil index* is $`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \lim_{m \to -\infty} G_m`
+({forward}`AddChar.weilIndex`), where $`\det B_Q` is the determinant of the Gram matrix
+$`(B_Q (e_i, e_j))` and $`|\cdot|` the normalized absolute value of $`K`. It is the scalar in the
+Fourier transform of the oscillatory distribution $`\psi \circ Q`: for the positive Fourier kernel
+$`\psi (x \cdot y)` and the measure $`dx`, that transform is
+$`\gamma_{\psi}(Q) |\det B_Q|^{-1/2} \psi (-Q (B_Q^{-1} y))`. Testing this identity against the
+indicator of a small box, whose transform is a multiple of the indicator of a large box, recovers
+the formula above. The polar form is the full one, so for $`Q x = x^2` the Gram matrix is $`(2)`.
 
-The integral of `ψ ∘ Q` over any compact subgroup containing a small enough box is the stable
-value (`AddChar.exists_setIntegral_eq_quadraticGaussIntegral`). For a linear automorphism `g` of
-`K^ι` the change of variables `x ↦ g x` turns the Gauss integrals of `Q ∘ g` into `|det g|⁻¹`
-times integrals of `ψ ∘ Q` over the compact subgroups `g (P ^ m)^ι`, while the Gram determinant
-of `Q ∘ g` is `det g ^ 2 det B_Q`; so isometric forms have the same Weil index
-(`AddChar.weilIndex_eq_of_isometryEquiv`).
+The integral of $`\psi \circ Q` over any compact subgroup containing a small enough box is the
+stable value ({forward}`AddChar.exists_setIntegral_eq_quadraticGaussIntegral`). For a linear
+automorphism $`g` of $`K^{\iota}` the change of variables $`x \mapsto g x` turns the Gauss integrals
+of $`Q \circ g` into $`|\det g|^{-1}` times integrals of $`\psi \circ Q` over the compact subgroups
+$`g (P^m)^{\iota}`, while the Gram determinant of $`Q \circ g` is $`\det g^2 \det B_Q`; so isometric
+forms have the same Weil index ({forward}`AddChar.weilIndex_eq_of_isometryEquiv`).
 
-This file treats nonarchimedean `K` only. The identity `|γ_ψ(Q)| = 1` is
-`AddChar.norm_weilIndex` in `TauCeti/NumberTheory/LocalField/AddChar/WeilIndex/Norm.lean`, and
-the Gauss-sum formula is `AddChar.weilIndex_eq_finsum_div_norm` in
-`TauCeti/NumberTheory/LocalField/AddChar/WeilIndex/GaussSum.lean`. The distributional
-characterization above is `AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul` in
-`TauCeti/NumberTheory/LocalField/AddChar/WeilIndex/Distribution.lean`.
+This file treats nonarchimedean $`K` only. The identity $`|\gamma_{\psi}(Q)| = 1` is
+{name (scope := "TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.Norm")}`AddChar.norm_weilIndex`
+in {module -checked}`TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.Norm`, and the Gauss-sum
+formula is
+{name (scope := "TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.GaussSum")}`AddChar.weilIndex_eq_finsum_div_norm`
+in {module -checked}`TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.GaussSum`. The distributional
+characterization above is
+{name (scope := "TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.Distribution")}`AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul`
+in {module -checked}`TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.Distribution`.
 
 ## Main definitions
 
-* `AddChar.quadraticGaussIntegral ψ Q m`: the integral of `ψ ∘ Q` over the box `(P ^ m)^ι`.
-* `AddChar.weilIndex ψ Q`: the Weil index `γ_ψ(Q)`.
+* {forward}`AddChar.quadraticGaussIntegral` applied to ψ, Q and m: the integral of $`\psi \circ Q`
+  over the box $`(P^m)^{\iota}`.
+* {forward}`AddChar.weilIndex` applied to ψ and Q: the Weil index $`\gamma_{\psi}(Q)`.
 
 ## Main results
 
-* `AddChar.coe_characterAnnihilator_polarBilin_valuationBox_subset`: the annihilator of a box for
-  `ψ ∘ B_Q` lies in the image of a box under the inverse Gram matrix of `B_Q`.
-* `AddChar.isCompact_characterAnnihilator_polarBilin`: the annihilator of an open subgroup for
-  `ψ ∘ B_Q` is compact.
-* `AddChar.exists_valuationBox_characterAnnihilator_le`: a small box `M` on which `ψ ∘ Q` is
-  trivial such that every large enough box `L` contains `M` and its annihilator, while the
-  annihilator of `L` lies in `M`.
-* `AddChar.exists_quadraticGaussIntegral_eq`: the Gauss integrals are eventually constant.
-* `AddChar.exists_setIntegral_eq_quadraticGaussIntegral`: the integral of `ψ ∘ Q` over a large
-  compact subgroup is the stable Gauss integral.
-* `AddChar.exists_weilIndex_eq`: `γ_ψ(Q) = |det B_Q|^{1/2} G_m` for all small enough `m`.
-* `AddChar.exists_quadraticGaussIntegral_eq_weilIndex_mul`: `G_m = γ_ψ(Q) |det B_Q|^{-1/2}` for
-  all small enough `m`.
-* `AddChar.weilIndex_comp_linearEquiv`, `AddChar.weilIndex_comp_funCongrLeft`: invariance under
-  linear automorphisms of `K^ι` and under reindexing the coordinates.
-* `AddChar.weilIndex_eq_of_isometryEquiv`: isometric quadratic forms have the same Weil index.
-* `AddChar.weilIndex_eq_zero_of_not_nondegenerate`: for degenerate `B_Q`, `γ_ψ(Q)` is the junk
-  value `0`.
-* `AddChar.weilIndex_of_isEmpty`: in dimension zero, `γ_ψ(Q) = 1`.
-* `AddChar.weilIndex_proj_zero_one`: the hyperbolic plane `Q (x, y) = x y` has `γ_ψ(Q) = 1`.
+* {forward}`AddChar.coe_characterAnnihilator_polarBilin_valuationBox_subset`: the annihilator of a
+  box for $`\psi \circ B_Q` lies in the image of a box under the inverse Gram matrix of $`B_Q`.
+* {forward}`AddChar.isCompact_characterAnnihilator_polarBilin`: the annihilator of an open subgroup
+  for $`\psi \circ B_Q` is compact.
+* {forward}`AddChar.exists_valuationBox_characterAnnihilator_le`: a small box $`M` on which
+  $`\psi \circ Q` is trivial such that every large enough box $`L` contains $`M` and its
+  annihilator, while the annihilator of $`L` lies in $`M`.
+* {forward}`AddChar.exists_quadraticGaussIntegral_eq`: the Gauss integrals are eventually constant.
+* {forward}`AddChar.exists_setIntegral_eq_quadraticGaussIntegral`: the integral of $`\psi \circ Q`
+  over a large compact subgroup is the stable Gauss integral.
+* {forward}`AddChar.exists_weilIndex_eq`: $`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} G_m` for all small
+  enough $`m`.
+* {forward}`AddChar.exists_quadraticGaussIntegral_eq_weilIndex_mul`:
+  $`G_m = \gamma_{\psi}(Q) |\det B_Q|^{-1/2}` for all small enough $`m`.
+* {forward}`AddChar.weilIndex_comp_linearEquiv`, {forward}`AddChar.weilIndex_comp_funCongrLeft`:
+  invariance under linear automorphisms of $`K^{\iota}` and under reindexing the coordinates.
+* {forward}`AddChar.weilIndex_eq_of_isometryEquiv`: isometric quadratic forms have the same Weil
+  index.
+* {forward}`AddChar.weilIndex_eq_zero_of_not_nondegenerate`: for degenerate $`B_Q`,
+  $`\gamma_{\psi}(Q)` is the junk value $`0`.
+* {forward}`AddChar.weilIndex_of_isEmpty`: in dimension zero, $`\gamma_{\psi}(Q) = 1`.
+* {forward}`AddChar.weilIndex_proj_zero_one`: the hyperbolic plane $`Q(x, y) = x y` has
+  $`\gamma_{\psi}(Q) = 1`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211,
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211,
   I.§14, Théorème 2.
 -/
 
@@ -101,14 +114,15 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable [MeasurableSpace K] [BorelSpace K] (ψ : AddChar K Circle) [Fintype ι]
   (Q : QuadraticForm K (ι → K))
 
-/-- The **quadratic Gauss integral** `∫_{(P ^ m)^ι} ψ (Q x) dx` of `Q` over the box of vectors whose
-coordinates lie in `P ^ m = {a | valuation K a ≤ uniformizer K ^ m}`, for the product of the
-self-dual measures of `ψ`. -/
+/-- The *quadratic Gauss integral* $`\int_{(P^m)^{\iota}} \psi(Q(x))\, dx` of {lean}`Q` over the box
+of vectors whose coordinates lie in
+$`P^m = \{a \mid \operatorname{valuation}(K, a) \le \operatorname{uniformizer}(K)^m\}`, for the
+product of the self-dual measures of {lean}`ψ`. -/
 noncomputable def quadraticGaussIntegral (m : ℤ) : ℂ :=
   ∫ x in Set.univ.pi fun _ : ι ↦ {a : K | valuation K a ≤ uniformizer K ^ m},
     (ψ (Q x) : ℂ) ∂Measure.pi fun _ : ι ↦ ψ.selfDualMeasure
 
-/-- Unfolding `AddChar.quadraticGaussIntegral`. -/
+/-- Unfolding {name}`AddChar.quadraticGaussIntegral`. -/
 theorem quadraticGaussIntegral_def (m : ℤ) :
     ψ.quadraticGaussIntegral Q m =
       ∫ x in Set.univ.pi fun _ : ι ↦ {a : K | valuation K a ≤ uniformizer K ^ m},
@@ -118,9 +132,9 @@ theorem quadraticGaussIntegral_def (m : ℤ) :
 variable {ψ Q}
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- For a continuous nontrivial `ψ` and a quadratic form with nondegenerate polar form `B_Q` of
-Gram matrix `A`, the annihilator of the box `(P ^ j)^ι` for `ψ ∘ B_Q` lies in the image of the box
-`(P ^ (-ν(ψ) - j))^ι` under `A⁻¹`. -/
+/-- For a continuous nontrivial {lean}`ψ` and a quadratic form with nondegenerate polar form $`B_Q`
+of Gram matrix $`A`, the annihilator of the box $`(P^j)^{\iota}` for $`\psi \circ B_Q` lies in the
+image of the box $`(P^{-\nu(\psi) - j})^{\iota}` under $`A^{-1}`. -/
 theorem coe_characterAnnihilator_polarBilin_valuationBox_subset [DecidableEq ι]
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) (j : ℤ) :
     ((valuationBox K ι j).characterAnnihilator ψ (QuadraticMap.polarBilin Q) : Set (ι → K)) ⊆
@@ -133,8 +147,8 @@ theorem coe_characterAnnihilator_polarBilin_valuationBox_subset [DecidableEq ι]
     by simp [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hA]⟩
 
 omit [MeasurableSpace K] [BorelSpace K] [Fintype ι] in
-/-- For a continuous nontrivial `ψ` and a quadratic form with nondegenerate polar form `B_Q`, the
-annihilator of an open subgroup `L` of `K^ι` for `ψ ∘ B_Q` is compact. -/
+/-- For a continuous nontrivial {lean}`ψ` and a quadratic form with nondegenerate polar form $`B_Q`,
+the annihilator of an open subgroup {lean}`L` of $`K^{\iota}` for $`\psi \circ B_Q` is compact. -/
 theorem isCompact_characterAnnihilator_polarBilin [Finite ι] (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) {L : AddSubgroup (ι → K)}
     (hL : IsOpen (L : Set (ι → K))) :
@@ -152,10 +166,10 @@ theorem isCompact_characterAnnihilator_polarBilin [Finite ι] (hψ : Continuous 
       (coe_characterAnnihilator_polarBilin_valuationBox_subset hψ h1 hQ k))
 
 omit [MeasurableSpace K] [BorelSpace K] [Fintype ι] in
-/-- **Boxes adapted to a quadratic form.** For a continuous nontrivial `ψ` and a quadratic form with
-nondegenerate polar form `B_Q`, there is a box `M = (P ^ k)^ι` on which `ψ ∘ Q` is trivial such
-that every large enough box `L = (P ^ m)^ι` contains `M` and its annihilator for `ψ ∘ B_Q`, while
-the annihilator of `L` lies in `M`. -/
+/-- *Boxes adapted to a quadratic form.* For a continuous nontrivial {lean}`ψ` and a quadratic form
+with nondegenerate polar form $`B_Q`, there is a box $`M = (P^k)^{\iota}` on which $`\psi \circ Q`
+is trivial such that every large enough box $`L = (P^m)^{\iota}` contains $`M` and its annihilator
+for $`\psi \circ B_Q`, while the annihilator of $`L` lies in $`M`. -/
 theorem exists_valuationBox_characterAnnihilator_le [Finite ι] (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     ∃ k : ℤ, (∀ x ∈ valuationBox K ι k, ψ (Q x) = 1) ∧ ∃ m₀ ≤ k, ∀ m ≤ m₀,
@@ -188,10 +202,10 @@ theorem exists_valuationBox_characterAnnihilator_le [Finite ι] (hψ : Continuou
   obtain ⟨y, hy, rfl⟩ := hann m hw
   exact hn' (valuationBox_anti (by omega) hy)
 
-/-- **Stabilization of the quadratic Gauss integrals over compact subgroups.** For a continuous
-nontrivial `ψ` and a quadratic form with nondegenerate polar form, there is a box `(P ^ m₀)^ι` such
-that `∫_L ψ (Q x) dx` is the Gauss integral over that box for every compact subgroup `L` containing
-it. -/
+/-- *Stabilization of the quadratic Gauss integrals over compact subgroups.* For a continuous
+nontrivial {lean}`ψ` and a quadratic form with nondegenerate polar form, there is a box
+$`(P^m_0)^{\iota}` such that $`\int_L \psi(Q(x))\, dx` is the Gauss integral over that box for every
+compact subgroup $`L` containing it. -/
 theorem exists_setIntegral_eq_quadraticGaussIntegral (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     ∃ m₀ : ℤ, ∀ L : AddSubgroup (ι → K), valuationBox K ι m₀ ≤ L → IsCompact (L : Set (ι → K)) →
@@ -205,9 +219,9 @@ theorem exists_setIntegral_eq_quadraticGaussIntegral (hψ : Continuous ψ) (h1 :
     (hbox m₀ le_rfl).1 ((isOpen_valuationBox k).measure_ne_zero _ ⟨0, zero_mem _⟩)
     hLc.measure_ne_top (continuous_subtypeVal.comp (hψ.comp (QuadraticMap.continuous Q))).measurable
 
-/-- **Stabilization of the quadratic Gauss integrals.** For a continuous nontrivial `ψ` and a
-quadratic form with nondegenerate polar form, `∫_{(P ^ m)^ι} ψ (Q x) dx` is the same for all small
-enough `m`. -/
+/-- *Stabilization of the quadratic Gauss integrals.* For a continuous nontrivial {lean}`ψ` and a
+quadratic form with nondegenerate polar form, $`\int_{(P^m)^{\iota}} \psi(Q(x))\, dx` is the same
+for all small enough $`m`. -/
 theorem exists_quadraticGaussIntegral_eq (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     ∃ m₀ : ℤ, ∀ m ≤ m₀, ψ.quadraticGaussIntegral Q m = ψ.quadraticGaussIntegral Q m₀ := by
@@ -218,17 +232,20 @@ theorem exists_quadraticGaussIntegral_eq (hψ : Continuous ψ) (h1 : ψ ≠ 1)
 
 variable (ψ Q) [DecidableEq ι]
 
-/-- The **Weil index** `γ_ψ(Q) = |det B_Q|^{1/2} lim_{m → -∞} ∫_{(P ^ m)^ι} ψ (Q x) dx` of a
-quadratic form `Q` on `K^ι`, where `B_Q` is the full polar form of `Q`, `det B_Q` the determinant
-of its Gram matrix, `|·|` the normalized absolute value of `K` and `dx` the product of the
-self-dual measures of `ψ`. The integrals are eventually constant when `ψ` is continuous and
-nontrivial and `B_Q` is nondegenerate (`AddChar.exists_weilIndex_eq`). -/
+/-- The *Weil index*
+$`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \lim_{m \to -\infty} \int_{(P^m)^{\iota}} \psi(Q(x))\, dx` of
+a quadratic form {lean}`Q` on $`K^{\iota}`, where $`B_Q` is the full polar form of {lean}`Q`,
+$`\det B_Q` the determinant of its Gram matrix, $`|\cdot|` the normalized absolute value of
+{lean}`K` and $`dx` the product of the self-dual measures of {lean}`ψ`. The integrals are eventually
+constant when {lean}`ψ` is continuous and nontrivial and $`B_Q` is nondegenerate
+({forward}`AddChar.exists_weilIndex_eq`).
+-/
 noncomputable def weilIndex : ℂ :=
   (√(normalizedAbsoluteValue K (LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin Q)).det :
       ℝ) : ℂ) *
     limUnder atTop fun n : ℕ ↦ ψ.quadraticGaussIntegral Q (-n)
 
-/-- Unfolding `AddChar.weilIndex`. -/
+/-- Unfolding {name}`AddChar.weilIndex`. -/
 theorem weilIndex_def :
     ψ.weilIndex Q =
       (√(normalizedAbsoluteValue K (LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin Q)).det :
@@ -237,7 +254,8 @@ theorem weilIndex_def :
 
 variable {ψ Q}
 
-/-- The Weil index is `|det B_Q|^{1/2} ∫_{(P ^ m)^ι} ψ (Q x) dx` for every small enough `m`. -/
+/-- The Weil index is $`|\det B_Q|^{1/2} \int_{(P^m)^{\iota}} \psi(Q(x))\, dx` for every small
+enough $`m`. -/
 theorem exists_weilIndex_eq (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     ∃ m₀ : ℤ, ∀ m ≤ m₀, ψ.weilIndex Q =
@@ -252,8 +270,8 @@ theorem exists_weilIndex_eq (hψ : Continuous ψ) (h1 : ψ ≠ 1)
   filter_upwards [eventually_ge_atTop m₀.natAbs] with n hn
   exact (hm₀ _ (by omega)).symm
 
-/-- The Gauss integral `∫_{(P ^ m)^ι} ψ (Q x) dx` is `γ_ψ(Q) |det B_Q|^{-1/2}` for every small
-enough `m`. -/
+/-- The Gauss integral $`\int_{(P^m)^{\iota}} \psi(Q(x))\, dx` is
+$`\gamma_{\psi}(Q) |\det B_Q|^{-1/2}` for every small enough $`m`. -/
 theorem exists_quadraticGaussIntegral_eq_weilIndex_mul (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     ∃ m₀ : ℤ, ∀ m ≤ m₀, ψ.quadraticGaussIntegral Q m =
@@ -267,14 +285,14 @@ theorem exists_quadraticGaussIntegral_eq_weilIndex_mul (hψ : Continuous ψ) (h1
     exact_mod_cast (Real.sqrt_pos.mpr (by exact_mod_cast (normalizedAbsoluteValue K).pos hA)).ne'
   rw [hm₀ m hm, mul_comm, ← mul_assoc, inv_mul_cancel₀ hs, one_mul]
 
-/-- If the polar form of `Q` is degenerate, the Weil index is the junk value `0`, because the
-factor `|det B_Q|^{1/2}` vanishes. -/
+/-- If the polar form of {lean}`Q` is degenerate, the Weil index is the junk value $`0`, because the
+factor $`|\det B_Q|^{1/2}` vanishes. -/
 theorem weilIndex_eq_zero_of_not_nondegenerate
     (hQ : ¬(QuadraticMap.polarBilin Q).Nondegenerate) : ψ.weilIndex Q = 0 := by
   have hdet := not_not.mp (mt LinearMap.BilinForm.nondegenerate_iff_det_toMatrix'_ne_zero.mpr hQ)
   simp [weilIndex_def, hdet]
 
-/-- In dimension zero the Weil index is `1`. -/
+/-- In dimension zero the Weil index is $`1`. -/
 @[simp]
 theorem weilIndex_of_isEmpty [IsEmpty ι] : ψ.weilIndex Q = 1 := by
   have hG : ∀ m, ψ.quadraticGaussIntegral Q m = 1 := fun m ↦ by
@@ -287,8 +305,8 @@ theorem weilIndex_of_isEmpty [IsEmpty ι] : ψ.weilIndex Q = 1 := by
     Complex.ofReal_one, one_mul]
   exact tendsto_const_nhds.limUnder_eq
 
-/-- For `2m ≤ -ν(ψ)` the Gauss integral of the hyperbolic plane `(x, y) ↦ x y` over
-`P ^ m × P ^ m` is `vol(P ^ m) vol(P ^ (-ν - m)) = 1`. -/
+/-- For $`2m \le -\nu(\psi)` the Gauss integral of the hyperbolic plane $`(x, y) \mapsto x y` over
+$`P^m \times P^m` is $`\operatorname{vol}(P^m) \operatorname{vol}(P^{-\nu - m}) = 1`. -/
 private theorem quadraticGaussIntegral_proj_zero_one (hψ : Continuous ψ) (h1 : ψ ≠ 1) {m : ℤ}
     (hm : 2 * m ≤ -ψ.conductorExponent) :
     ψ.quadraticGaussIntegral (QuadraticMap.proj (R := K) (A := K) (0 : Fin 2) 1) m = 1 := by
@@ -329,7 +347,7 @@ private theorem quadraticGaussIntegral_proj_zero_one (hψ : Continuous ψ) (h1 :
       ((continuous_subtypeVal.comp (hψ.comp continuous_mul)).aestronglyMeasurable)
       (Eventually.of_forall fun p ↦ by simp)
 
-/-- **The Weil index of the hyperbolic plane** is `1`: `γ_ψ(xy) = 1`. -/
+/-- *The Weil index of the hyperbolic plane* is $`1`: $`\gamma_{\psi}(xy) = 1`. -/
 theorem weilIndex_proj_zero_one (hψ : Continuous ψ) (h1 : ψ ≠ 1) :
     ψ.weilIndex (QuadraticMap.proj (R := K) (A := K) (0 : Fin 2) 1) = 1 := by
   set Q : QuadraticForm K (Fin 2 → K) := QuadraticMap.proj (R := K) (A := K) (0 : Fin 2) 1
@@ -357,8 +375,8 @@ theorem weilIndex_proj_zero_one (hψ : Continuous ψ) (h1 : ψ ≠ 1) :
 /-! ### Invariance under linear changes of variables -/
 
 omit [DecidableEq ι] in
-/-- The quadratic Gauss integral of `Q ∘ g` over a box is `|det g|⁻¹` times the integral of
-`ψ ∘ Q` over the image of the box under `g`. -/
+/-- The quadratic Gauss integral of $`Q \circ g` over a box is $`|\det g|^{-1}` times the integral
+of $`\psi \circ Q` over the image of the box under {lean}`g`. -/
 private theorem quadraticGaussIntegral_comp_linearEquiv (g : (ι → K) ≃ₗ[K] (ι → K)) (m : ℤ) :
     ψ.quadraticGaussIntegral (Q.comp (g : (ι → K) →ₗ[K] (ι → K))) m =
       (((normalizedAbsoluteValue K (LinearMap.det (g : (ι → K) →ₗ[K] (ι → K))) : ℝ)⁻¹ : ℝ) :
@@ -381,8 +399,9 @@ private theorem quadraticGaussIntegral_comp_linearEquiv (g : (ι → K) ≃ₗ[K
     ← integral_indicator hgS, hind,
     Measure.integral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField, Complex.real_smul]
 
-/-- **Invariance of the Weil index under linear changes of variables.** For a continuous nontrivial
-`ψ`, a quadratic form `Q` on `K^ι` and a linear automorphism `g` of `K^ι`, `γ_ψ(Q ∘ g) = γ_ψ(Q)`. -/
+/-- *Invariance of the Weil index under linear changes of variables.* For a continuous nontrivial
+{lean}`ψ`, a quadratic form {lean}`Q` on $`K^{\iota}` and a linear automorphism {lean}`g` of
+$`K^{\iota}`, $`\gamma_{\psi}(Q \circ g) = \gamma_{\psi}(Q)`. -/
 theorem weilIndex_comp_linearEquiv (hψ : Continuous ψ) (h1 : ψ ≠ 1) (g : (ι → K) ≃ₗ[K] (ι → K)) :
     ψ.weilIndex (Q.comp (g : (ι → K) →ₗ[K] (ι → K))) = ψ.weilIndex Q := by
   set g' : (ι → K) →ₗ[K] (ι → K) := g.toLinearMap
@@ -459,8 +478,9 @@ private theorem quadraticGaussIntegral_comp_funCongrLeft {ι' : Type*} [Fintype 
     ← he.setIntegral_preimage_emb e.measurableEmbedding]
   simp only [QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap, hr]
 
-/-- **Invariance of the Weil index under reindexing.** Precomposing a quadratic form on `K^ι'` with
-the coordinate permutation `K^ι ≃ K^ι'` induced by `σ : ι ≃ ι'` does not change its Weil index. -/
+/-- *Invariance of the Weil index under reindexing.* Precomposing a quadratic form on $`K^{\iota'}`
+with the coordinate permutation $`K^{\iota} \simeq K^{\iota'}` induced by
+$`\sigma : \iota \simeq \iota'` does not change its Weil index. -/
 theorem weilIndex_comp_funCongrLeft {ι' : Type*} [Fintype ι'] [DecidableEq ι'] (σ : ι ≃ ι')
     (Q : QuadraticForm K (ι' → K)) :
     ψ.weilIndex (Q.comp (LinearEquiv.funCongrLeft K K σ.symm : (ι → K) →ₗ[K] ι' → K)) =
@@ -479,8 +499,9 @@ theorem weilIndex_comp_funCongrLeft {ι' : Type*} [Fintype ι'] [DecidableEq ι'
   simp only [weilIndex_def, hA, Matrix.det_submatrix_equiv_self,
     quadraticGaussIntegral_comp_funCongrLeft]
 
-/-- **Isometric quadratic forms have equal Weil index.** For a continuous nontrivial `ψ` and an
-isometry `Q ≃ Q'` between quadratic forms on `K^ι` and `K^ι'`, `γ_ψ(Q) = γ_ψ(Q')`. -/
+/-- *Isometric quadratic forms have equal Weil index.* For a continuous nontrivial {lean}`ψ` and an
+isometry $`Q \simeq Q'` between quadratic forms on $`K^{\iota}` and $`K^{\iota'}`,
+$`\gamma_{\psi}(Q) = \gamma_{\psi}(Q')`. -/
 theorem weilIndex_eq_of_isometryEquiv {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) {Q' : QuadraticForm K (ι' → K)} (e : Q.IsometryEquiv Q') :
     ψ.weilIndex Q = ψ.weilIndex Q' := by

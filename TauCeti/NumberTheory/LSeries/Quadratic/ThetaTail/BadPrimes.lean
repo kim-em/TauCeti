@@ -13,18 +13,27 @@ import TauCeti.NumberTheory.DirichletCharacter.Primitive.LegendreTwist
 import TauCeti.NumberTheory.LSeries.Quadratic.TailComparison
 import TauCeti.NumberTheory.LSeries.Quadratic.ThetaTail.ZeroDetection
 
+set_option doc.verso true
+
 /-!
 # Detecting primes with a zero of a quadratic twist
 
-A prime `d` in a residue class modulo `q` with a twist zero can be detected by a large Jacobi
-theta tail when `d ≡ 7 (mod 8)` and `d` is coprime to `q`. The tail uses the primitive character
-inducing the original base character. The threshold is uniform over the qualifying primes in the
-bad-prime set used for density and selection, without imposing conditions on the entire class.
+A prime $`d` in a residue class modulo $`q` with a twist zero can be detected by a large Jacobi
+theta tail when $`d \equiv 7 (\operatorname{mod}(8))` and $`d` is coprime to $`q`. The tail uses the
+primitive character inducing the original base character. The threshold is uniform over the
+qualifying primes in the bad-prime set used for density and selection, without imposing conditions
+on the entire class.
 
-This follows the `h_large` argument in `New.exists_card_zero_quadTwist_le`, used by
-`New.zero_density_quadTwist`, in
-`grh/src/Lib/Analytic/QuadraticTwist.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead102f663d5c7a407964a13dc0cf9d977207`).
+This follows the large-case argument in
+[`New.exists_card_zero_quadTwist_le`][QuadraticTwist-679], used by the source's zero-density
+theorem for quadratic twists, in
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[QuadraticTwist-679]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L679
 -/
 
 public section
@@ -34,10 +43,12 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- For `δ > 0` and all sufficiently large `T`, a prime `d` in the class `a` modulo `q` with
-`d ≡ 7 (mod 8)`, coprime to `q`, and with `q * d ≤ T²` is detected if some quadratic twist has
-a zero at `s` with `1/2 + 9δ ≤ Re(s)` and `|Im(s)| ≤ H`. Its Jacobi theta tail exceeds `T^(2δ)`
-for the primitive character inducing a character modulo `q` and one of the two parities. -/
+/-- For $`\delta > 0` and all sufficiently large $`T`, a prime $`d` in the class {lean}`a` modulo
+{lean}`q` with $`d \equiv 7 (\operatorname{mod}(8))`, coprime to {lean}`q`, and with
+$`q \cdot d \le T^2` is detected if some quadratic twist has a zero at $`s` with
+$`1/2 + 9\delta \le \operatorname{Re}(s)` and $`|\operatorname{Im}(s)| \le H`. Its Jacobi theta tail
+exceeds $`T^{2\delta}` for the primitive character inducing a character modulo {lean}`q` and one of
+the two parities. -/
 theorem
     eventually_exists_rpow_lt_quadraticTwistGaussianThetaTailIntegral_of_mem_quadraticTwistBadPrimes
     {q : ℕ} [NeZero q] {a : ZMod q} (H : ℝ) {δ : ℝ} (hδ : 0 < δ) :

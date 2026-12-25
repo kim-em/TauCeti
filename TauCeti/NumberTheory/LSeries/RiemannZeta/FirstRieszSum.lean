@@ -11,16 +11,20 @@ public import TauCeti.NumberTheory.LSeries.RiemannZeta.ExplicitFormula
 import TauCeti.Analysis.MellinTransform.Uniqueness
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannHypothesis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Riesz explicit formula for the Riemann zeta function
 
 Identify the smoothed von Mangoldt sum, with its main term subtracted, with the zero side
-`riemannZetaRieszZeroSide`. A zero-free right half-plane then gives a pointwise power bound,
-and under the Riemann hypothesis this gives one-sided bounds on windows of every ratio.
+{forward_lean (ns := TauCeti.PrimitiveDirichletCharacter)}`riemannZetaRieszZeroSide`. A zero-free
+right half-plane then gives a pointwise power bound, and under the Riemann hypothesis this gives
+one-sided bounds on windows of every ratio.
 
-The remainder uses the normalization of Levent Alpöge's `Formalism.Gz`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The remainder uses the normalization of Levent Alpöge's Gz function (from the project's Formalism
+namespace) ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace TauCeti.PrimitiveDirichletCharacter
 open LFunctions
 
 /-- The first Riesz remainder of the conductor-one character equals the sum over the
-nontrivial zeros of zeta, the strictly negative trivial-zero correction, and `log (2π)`.
-The formula holds at the endpoint `y = 1` as well. -/
+nontrivial zeros of zeta, the strictly negative trivial-zero correction, and $`\log (2\pi)`.
+The formula holds at the endpoint $`y = 1` as well. -/
 theorem rieszRemainder_one_eq_riemannZetaRieszZeroSide {y : ℝ} (hy : 1 ≤ y) :
     (1 : PrimitiveDirichletCharacter).rieszRemainder y = riemannZetaRieszZeroSide y := by
   have htwo : 1 < (2 : ℂ).re := by norm_num
@@ -49,9 +53,9 @@ theorem rieszRemainder_one_eq_riemannZetaRieszZeroSide {y : ℝ} (hy : 1 ≤ y) 
     rw [integral_rieszRemainder_mul_cpow _ hs', integral_riemannZetaRieszZeroSide_mul_cpow hs',
       LFunction_character_one]
 
-/-- A zero-free half-plane `Re s > σ` for zeta bounds the first Riesz remainder by
-`C * y ^ max σ 0` for all `y ≥ 1`. The maximum with zero accounts for the constant term
-in the explicit formula. -/
+/-- A zero-free half-plane $`\operatorname{Re} s > \sigma` for zeta bounds the first Riesz remainder
+by $`C \cdot y^{\max(\sigma, 0)}` for all $`y \ge 1`. The maximum with zero accounts for the
+constant term in the explicit formula. -/
 theorem exists_norm_rieszRemainder_one_le_rpow {σ : ℝ}
     (hσ : ZeroFreeRightOf σ riemannZeta) :
     ∃ C : ℝ, ∀ y ≥ 1, ‖(1 : PrimitiveDirichletCharacter).rieszRemainder y‖ ≤ C * y ^ max σ 0 := by
@@ -83,7 +87,7 @@ theorem exists_norm_rieszRemainder_one_le_rpow {σ : ℝ}
   exact (norm_add₃_le.trans (add_le_add (add_le_add hZ hG) hconst))
 
 /-- The Riemann hypothesis gives the conductor-one remainder an upper bound of
-`y ^ (1 / 2 + ε)` on arbitrarily far-out scale windows of any ratio. -/
+$`y^{1 / 2 + \varepsilon}` on arbitrarily far-out scale windows of any ratio. -/
 theorem hasWindows_rieszRemainder_one_of_riemannHypothesis (hRH : RiemannHypothesis)
     {ε : ℝ} (hε : 0 < ε) (L : ℝ) :
     HasWindows {y | ((1 : PrimitiveDirichletCharacter).rieszRemainder y).re ≤

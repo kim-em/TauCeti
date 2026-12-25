@@ -8,43 +8,49 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nonvanishing on the line `Re s = 1` from a 3-4-1 bound
+# Nonvanishing on the line $`\operatorname{Re} s = 1` from a 3-4-1 bound
 
-The classical `3-4-1` argument proves that an `L`-series does not vanish on the line `Re s = 1`
-in two steps. The first is arithmetic: an Euler product and the positivity of
-`3 + 4 cos θ + cos 2θ` give, for real `σ > 1`,
+The classical $`3-4-1` argument proves that an $`L`-series does not vanish on the line
+$`\operatorname{Re} s = 1` in two steps. The first is arithmetic: an Euler product and the
+positivity of $`3 + 4 \cos \theta + \cos 2\theta` give, for real $`\sigma > 1`,
 
-```text
+```
 1 ≤ ‖L₀(σ) ^ 3 * L₁(σ + it) ^ 4 * L₂(σ + 2it)‖,
 ```
 
-where `L₀` is the series of the trivial character, `L₁` that of a character `χ`, and `L₂` that of
-`χ²`. The second step is analytic and uses no arithmetic: if `L₀(σ) = O((σ - 1)⁻¹)` as `σ → 1⁺`,
-`L₂` stays bounded near `1 + 2it`, and `L₁` is differentiable at `1 + it` and vanishes there,
-then as `σ → 1⁺` the product is `O((σ - 1)⁻³ (σ - 1)⁴) = O(σ - 1)`, contradicting the
-lower bound. This file proves the second step for arbitrary functions, so that each family of
-`L`-series needs to supply only its own `3-4-1` bound and its analytic inputs.
+where $`L_0` is the series of the trivial character, $`L_1` that of a character $`\chi`, and $`L_2`
+that of $`\chi^2`. The second step is analytic and uses no arithmetic: if
+$`L_0(\sigma) = O((\sigma - 1)^{-1})` as $`\sigma \to 1^+`, $`L_2` stays bounded near $`1 + 2it`,
+and $`L_1` is differentiable at $`1 + it` and vanishes there, then as $`\sigma \to 1^+` the product
+is $`O((\sigma - 1)^{-3} (\sigma - 1)^4) = O(\sigma - 1)`, contradicting the lower bound. This file
+proves the second step for arbitrary functions, so that each family of $`L`-series needs to supply
+only its own $`3-4-1` bound and its analytic inputs.
 
-The growth condition on `f₀` is the one-sided bound `f₀(σ) = O((σ - 1)⁻¹)` as real `σ → 1⁺`.
-It follows from boundedness of `(σ - 1) f₀(σ)` as `σ → 1⁺`, for instance from a limit, which is
-how such a bound is usually available for a Dedekind zeta function;
-`Asymptotics.isBigO_inv_sub_of_sub_smul_isBigO_one` records that implication.
+The growth condition on $`f_0` is the one-sided bound $`f_0(\sigma) = O((\sigma - 1)^{-1})` as real
+$`\sigma \to 1^+`. It follows from boundedness of $`(\sigma - 1) f_0(\sigma)` as $`\sigma \to 1^+`,
+for instance from a limit, which is how such a bound is usually available for a Dedekind zeta
+function;
+{name (scope := "TauCeti.Analysis.Asymptotics.Lemmas")}`Asymptotics.isBigO_inv_sub_of_sub_smul_isBigO_one`
+records that implication.
 
 ## Main results
 
-* `TauCeti.LSeries.ne_zero_of_threeFourOne`: the `3-4-1` bound together with the bound
-  `f₀(σ) = O((σ - 1)⁻¹)`, differentiability of `f₁` at `1 + it` and continuity of `f₂` at
-  `1 + 2it` forces `f₁ (1 + it) ≠ 0`.
+* {forward}`TauCeti.LSeries.ne_zero_of_threeFourOne`: the $`3-4-1` bound together with the bound
+  $`f_0(\sigma) = O((\sigma - 1)^{-1})`, differentiability of $`f_1` at $`1 + it` and continuity of
+  $`f_2` at $`1 + 2it` forces $`f_1 (1 + it) \ne 0`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4.
-* The argument is the one in Mathlib's `Mathlib/NumberTheory/LSeries/Nonvanishing.lean`, by
-  Michael Stoll and David Loeffler, where the private lemma
-  `DirichletCharacter.LFunction_ne_zero_of_not_quadratic_or_ne_one` carries it out for Dirichlet
-  `L`-functions. Here it is separated from the Dirichlet characters.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4.
+* The argument is the one in Mathlib's {module -checked}`Mathlib.NumberTheory.LSeries.Nonvanishing`,
+  by Michael Stoll and David Loeffler, where the private lemma
+  {name (scope := "Mathlib.NumberTheory.LSeries.Nonvanishing")}`DirichletCharacter.LFunction_ne_zero_of_not_quadratic_or_ne_one`
+  carries it out for Dirichlet $`L`-functions. Here it is separated from the Dirichlet characters.
 -/
 
 public section
@@ -54,18 +60,19 @@ namespace TauCeti.LSeries
 open Asymptotics Complex Filter
 open scoped Topology
 
-/-- **The `3-4-1` nonvanishing criterion.** Let `f₀`, `f₁`, `f₂` be complex functions and `t` real.
-Suppose that, as `σ → 1⁺` through real values,
+/-- *The $`3-4-1` nonvanishing criterion.* Let {lean}`f₀`, {lean}`f₁`, {lean}`f₂` be complex
+functions and {lean}`t` real. Suppose that, as $`\sigma \to 1^+` through real values,
 
-* `1 ≤ ‖f₀(σ) ^ 3 * f₁(σ + it) ^ 4 * f₂(σ + 2it)‖` eventually;
-* `f₀(σ) = O((σ - 1)⁻¹)`;
+* $`1 \le \|f_0(\sigma)^3 \cdot f_1(\sigma + it)^4 \cdot f_2(\sigma + 2it)\|` eventually;
+* $`f_0(\sigma) = O((\sigma - 1)^{-1})`;
 
-and that `f₁` is differentiable over `ℝ` at `1 + it` (as any complex differentiable function is)
-and `f₂` is continuous at `1 + 2it`. Then `f₁ (1 + it) ≠ 0`.
+and that {lean}`f₁` is differentiable over $`\mathbb{R}` at $`1 + it` (as any complex differentiable
+function is) and {lean}`f₂` is continuous at $`1 + 2it`. Then $`f_1 (1 + it) \ne 0`.
 
-The bound is the one an Euler product and `3 + 4 cos θ + cos 2θ ≥ 0` give when `f₀`, `f₁`, `f₂` are
-the series of the trivial character, of a character `χ`, and of `χ²`; the analytic hypotheses are
-where a continuation of these series across `Re s = 1` is used. -/
+The bound is the one an Euler product and $`3 + 4 \cos \theta + \cos 2\theta \ge 0` give when
+{lean}`f₀`, {lean}`f₁`, {lean}`f₂` are the series of the trivial character, of a character $`\chi`,
+and of $`\chi^2`; the analytic hypotheses are where a continuation of these series across
+$`\operatorname{Re} s = 1` is used. -/
 theorem ne_zero_of_threeFourOne {f₀ f₁ f₂ : ℂ → ℂ} {t : ℝ}
     (hbound : ∀ᶠ σ : ℝ in 𝓝[>] 1,
       1 ≤ ‖f₀ σ ^ 3 * f₁ (σ + I * t) ^ 4 * f₂ (σ + 2 * I * t)‖)

@@ -7,44 +7,48 @@ module
 
 public import TauCeti.NumberTheory.LocalField.AddChar.Fourier
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial Fourier transform of Schwartz–Bruhat functions over a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field, `V` a finite-dimensional `K`-vector space with its module
-topology, `B` a nondegenerate bilinear form on `V`, `ψ` a nontrivial continuous additive character
-of `K` with values in the unit circle and `μ` a translation invariant measure on `V`, finite on
-compact sets. For a topological space `X`, the partial Fourier transform of a locally constant
-compactly supported function `f` on `V × X` transforms it in the first variable:
+Let $`K` be a nonarchimedean local field, $`V` a finite-dimensional $`K`-vector space with its
+module topology, $`B` a nondegenerate bilinear form on $`V`, $`\psi` a nontrivial continuous
+additive character of $`K` with values in the unit circle and $`\mu` a translation invariant measure
+on $`V`, finite on compact sets. For a topological space $`X`, the partial Fourier transform of a
+locally constant compactly supported function $`f` on $`V \times X` transforms it in the first
+variable:
 
-`𝓕₁ f (w, x) = ∫ ψ (-B v w) • f (v, x) dμ(v)`.
+$`\mathcal{F}_1 f(w, x) = \int \psi(-B(v, w)) \cdot f(v, x) \, d\mu(v)`.
 
-It is again locally constant with compact support. The slices `v ↦ f (v, x)` are locally constant
-in the parameter `x` and vanish for `x` outside a compact set
-(`LocallyConstant.compactlySupported.isLocallyConstant_sliceLeft`,
-`LocallyConstant.compactlySupported.hasCompactSupport_sliceLeft`), so the transformed slices are
-glued by `LocallyConstant.compactlySupported.ofSliceLeft`. Fourier inversion on the slices gives
-inversion for `𝓕₁` when `μ(L) μ(L^∨) = 1` for every lattice `L`, that is, for the self-dual
-measure of `ψ` and `B`.
+It is again locally constant with compact support. The slices $`v \mapsto f (v, x)` are locally
+constant in the parameter $`x` and vanish for $`x` outside a compact set
+({name}`LocallyConstant.compactlySupported.isLocallyConstant_sliceLeft`,
+{name}`LocallyConstant.compactlySupported.hasCompactSupport_sliceLeft`), so the transformed slices
+are glued by {name}`LocallyConstant.compactlySupported.ofSliceLeft`. Fourier inversion on the slices
+gives inversion for $`\mathcal{F}_1` when $`\mu(L) \mu(L^\vee) = 1` for every lattice $`L`, that is,
+for the self-dual measure of $`\psi` and $`B`.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupportedPartialFourier`: the partial Fourier transform in the first
-  variable, as a `ℂ`-linear endomorphism of `C_c^∞(V × X, E)`.
+* {forward}`LocallyConstant.compactlySupportedPartialFourier`: the partial Fourier transform in the
+  first variable, as a $`\mathbb{C}`-linear endomorphism of $`C_c^{\infty}(V \times X, E)`.
 
 ## Main results
 
-* `LocallyConstant.sliceLeft_compactlySupportedPartialFourier`: the slice of `𝓕₁ f` at `x` is the
-  Fourier transform of the slice of `f` at `x`.
-* `LocallyConstant.compactlySupportedPartialFourier_compactlySupportedPartialFourier`,
-  `LocallyConstant.compactlySupportedPartialFourier_flip_compactlySupportedPartialFourier`:
-  inversion `(w, x) ↦ f (-w, x)` in both orders, for the self-dual measure.
-* `LocallyConstant.compactlySupportedPartialFourier_bijective`: for the self-dual measure the
-  partial transform is a bijection of `C_c^∞(V × X, E)`.
+* {forward}`LocallyConstant.sliceLeft_compactlySupportedPartialFourier`: the slice of
+  $`\mathcal{F}_1 f` at $`x` is the Fourier transform of the slice of $`f` at $`x`.
+* {forward}`LocallyConstant.compactlySupportedPartialFourier_compactlySupportedPartialFourier`,
+  {forward}`LocallyConstant.compactlySupportedPartialFourier_flip_compactlySupportedPartialFourier`:
+  inversion $`(w, x) \mapsto f (-w, x)` in both orders, for the self-dual measure.
+* {forward}`LocallyConstant.compactlySupportedPartialFourier_bijective`: for the self-dual measure
+  the partial transform is a bijection of $`C_c^{\infty}(V \times X, E)`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -61,10 +65,11 @@ variable {K V X : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {ψ : AddChar K Circle}
   {B : LinearMap.BilinForm K V}
 
-/-- **The partial Fourier transform on `S(V × X)`.** For a continuous nontrivial `ψ`, a
-nondegenerate `B` and a translation invariant measure `μ` finite on compact sets, the transform
-`f ↦ ((w, x) ↦ ∫ ψ (-B v w) • f (v, x) ∂μ)` in the first variable, as a `ℂ`-linear endomorphism
-of the locally constant compactly supported functions on `V × X`. -/
+/-- *The partial Fourier transform on $`S(V \times X)`.* For a continuous nontrivial {lean}`ψ`, a
+nondegenerate {lean}`B` and a translation invariant measure {lean}`μ` finite on compact sets, the
+transform $`f \mapsto ((w, x) \mapsto \int \psi(-B(v, w)) \cdot f(v, x) \, d\mu)` in the first
+variable, as a $`\mathbb{C}`-linear endomorphism of the locally constant compactly supported
+functions on $`V \times X`. -/
 noncomputable def compactlySupportedPartialFourier (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] :
     compactlySupported ℂ (V × X) E →ₗ[ℂ] compactlySupported ℂ (V × X) E where
@@ -86,7 +91,8 @@ theorem compactlySupportedPartialFourier_apply (hψ : Continuous ψ) (h1 : ψ �
   exact congrArg (fourierIntegral ψ μ B · p.1)
     (funext fun v ↦ compactlySupported.sliceLeft_apply p.2 f v)
 
-/-- The slice of the partial Fourier transform at `x` is the Fourier transform of the slice. -/
+/-- The slice of the partial Fourier transform at {lean}`x` is the Fourier transform of the slice.
+-/
 @[simp]
 theorem sliceLeft_compactlySupportedPartialFourier (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
@@ -97,9 +103,9 @@ theorem sliceLeft_compactlySupportedPartialFourier (hψ : Continuous ψ) (h1 : �
 
 variable [CompleteSpace E]
 
-/-- **Partial Fourier inversion.** If `μ(L) ν(L^∨) = 1` for every lattice `L` of `V`, then
-transforming a locally constant compactly supported `f` on `V × X` in the first variable for
-`(μ, B)` and then for `(ν, B.flip)` gives `(w, x) ↦ f (-w, x)`. -/
+/-- *Partial Fourier inversion.* If $`\mu(L) \nu(L^\vee) = 1` for every lattice $`L` of {lean}`V`,
+then transforming a locally constant compactly supported {lean}`f` on $`V \times X` in the first
+variable for $`(\mu, B)` and then for {lean}`(ν, B.flip)` gives $`(w, x) \mapsto f (-w, x)`. -/
 theorem compactlySupportedPartialFourier_compactlySupportedPartialFourier
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (hB : B.Nondegenerate) (μ ν : Measure V)
     [μ.IsAddRightInvariant] [ν.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
@@ -120,9 +126,10 @@ theorem compactlySupportedPartialFourier_compactlySupportedPartialFourier
     (compactlySupported.sliceLeft ℂ E x f : LocallyConstant V E).isLocallyConstant
     (mem_compactlySupported.1 (compactlySupported.sliceLeft ℂ E x f).property)) w
 
-/-- **Partial Fourier inversion in the other order.** If `μ(L) ν(L^∨) = 1` for every lattice `L`
-of `V`, then transforming a locally constant compactly supported `f` on `V × X` in the first
-variable for `(ν, B.flip)` and then for `(μ, B)` gives `(w, x) ↦ f (-w, x)`. -/
+/-- *Partial Fourier inversion in the other order.* If $`\mu(L) \nu(L^\vee) = 1` for every lattice
+$`L` of {lean}`V`, then transforming a locally constant compactly supported {lean}`f` on
+$`V \times X` in the first variable for {lean}`(ν, B.flip)` and then for $`(\mu, B)` gives
+$`(w, x) \mapsto f (-w, x)`. -/
 theorem compactlySupportedPartialFourier_flip_compactlySupportedPartialFourier
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (hB : B.Nondegenerate) (μ ν : Measure V)
     [μ.IsAddRightInvariant] [ν.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
@@ -143,8 +150,9 @@ theorem compactlySupportedPartialFourier_flip_compactlySupportedPartialFourier
     (compactlySupported.sliceLeft ℂ E x f : LocallyConstant V E).isLocallyConstant
     (mem_compactlySupported.1 (compactlySupported.sliceLeft ℂ E x f).property)) w
 
-/-- **The partial Fourier transform is a bijection of `S(V × X)`** for a measure `μ` with
-`μ(L) μ(L^∨) = 1` for every lattice `L`, that is, for the self-dual measure of `ψ` and `B`. -/
+/-- *The partial Fourier transform is a bijection of $`S(V \times X)`* for a measure {lean}`μ` with
+$`\mu(L) \mu(L^\vee) = 1` for every lattice $`L`, that is, for the self-dual measure of {lean}`ψ`
+and {lean}`B`. -/
 theorem compactlySupportedPartialFourier_bijective (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
     (hvol : ∀ L : Submodule 𝒪[K] V, L.IsFullLattice K →

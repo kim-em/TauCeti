@@ -19,23 +19,26 @@ import TauCeti.GroupTheory.Index.NSmul
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Multiples
 
+set_option doc.verso true
+
 /-!
 # Numerical invariants of local Galois abelianizations
 
-The abelianization of the absolute Galois group of a finite extension of `ℚ_p` has a finite
-torsion group and a torsion-free quotient of the form `ℤ_p^d × ℤ̂`. The number of power classes
-in this quotient singles out `p` and determines the degree `d`. The prime-to-`p` and `p`-primary
-parts of the torsion give the residue degree and the base-`p` logarithm of the number of
-`p`-power roots of unity, respectively.
+The abelianization of the absolute Galois group of a finite extension of $`\mathbb{Q}_p` has a
+finite torsion group and a torsion-free quotient of the form
+$`\mathbb{Z}_p^d \times \hat{\mathbb{Z}}`. The number of power classes in this quotient singles out
+$`p` and determines the degree $`d`. The prime-to-$`p` and $`p`-primary parts of the torsion give
+the residue degree and the base-$`p` logarithm of the number of $`p`-power roots of unity,
+respectively.
 
-Following Hoshi, *Introduction to mono-anabelian geometry*, Lemma 3.4 and Proposition 3.6,
-and Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local fields*,
+Following Hoshi, _Introduction to mono-anabelian geometry_, Lemma 3.4 and Proposition 3.6,
+and Hyeon, _The m-step solvable anabelian geometry of mixed-characteristic local fields_,
 Proposition 3.1, we define these numbers and the resulting ramification index on the group
 alone. All five are invariant even under abstract group isomorphisms.
 
-The prime test uses `ENat.card` so that infinite quotients exceed every finite bound. Inside
-integer logarithms we use `Nat.card`, which reads an infinite cardinality as zero. The formulas
-on the local-field products below involve only finite counts.
+The prime test uses {name}`ENat.card` so that infinite quotients exceed every finite bound. Inside
+integer logarithms we use {name}`Nat.card`, which reads an infinite cardinality as zero. The
+formulas on the local-field products below involve only finite counts.
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace TauCeti.LocalAnabelian
 variable (A : Type*) [CommGroup A]
 
 open Classical in
-/-- The unique prime `ℓ` at which the torsion-free quotient has at least `ℓ²` power classes,
-or zero if there is no such unique prime. -/
+/-- The unique prime $`\mathcal{l}` at which the torsion-free quotient has at least $`\mathcal{l}^2`
+power classes, or zero if there is no such unique prime. -/
 def residuePrime : ℕ :=
   if h : ∃! ℓ : ℕ, ℓ.Prime ∧ (ℓ : ℕ∞) ^ 2 ≤ powerClassCardModTorsion A ℓ then h.choose else 0
 
@@ -63,7 +66,7 @@ theorem localDegree_def :
       Nat.log (residuePrime A) (powerClassCardModTorsion A (residuePrime A)).toNat - 1 :=
   (rfl)
 
-/-- The residue degree is the logarithm of one plus the size of the prime-to-`p` torsion.
+/-- The residue degree is the logarithm of one plus the size of the prime-to-$`p` torsion.
 We count this part by the index of the primary component in the torsion group. -/
 def residueDegree : ℕ :=
   Nat.log (residuePrime A)
@@ -89,7 +92,7 @@ theorem residueDegree_eq_log_card_coprime :
     (Nat.card_congr (Equiv.subtypeEquiv Additive.ofMul fun x ↦ by
       rw [addOrderOf_ofMul_eq_orderOf])).symm
 
-/-- The base-`p` logarithm of the order of the `p`-primary torsion, for the recovered prime. -/
+/-- The base-$`p` logarithm of the order of the $`p`-primary torsion, for the recovered prime. -/
 def logPrimaryTorsion : ℕ :=
   Nat.log (residuePrime A)
     (Nat.card (AddCommGroup.primaryComponent (Additive (torsion A)) (residuePrime A)))
@@ -174,8 +177,9 @@ universe u
 
 variable {A} {p d f a : ℕ} [hp : Fact p.Prime]
 
-/-- For a torsion-free quotient `ℤ_p^d × ℤ̂`, the number of classes modulo `n` is
-`p^(d v_p(n)) n`. The procyclic factor contributes even when `n` is prime to `p`. -/
+/-- For a torsion-free quotient $`\mathbb{Z}_p^d \times \hat{\mathbb{Z}}`, the number of classes
+modulo {lean}`n` is $`p^{d v_p(n)} n`. The procyclic factor contributes even when {lean}`n` is prime
+to {lean}`p`. -/
 theorem _root_.MulEquiv.powerClassCardModTorsion_of_equiv_prod
     (e : A ⧸ torsion A ≃* Multiplicative ((Fin d → ℤ_[p]) × Additive zHat.{u}))
     {n : ℕ} (hn : n ≠ 0) :
@@ -196,7 +200,8 @@ theorem _root_.MulEquiv.powerClassCardModTorsion_of_equiv_prod
       exact mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ hp.out.ne_zero)) hn)
   rw [powerClassCardModTorsion_def, ENat.card_eq_coe_natCard, hc]
 
-/-- At a prime the class count jumps from `ℓ` to `ℓ^(d+1)` precisely at `p` if `d > 0`. -/
+/-- At a prime the class count jumps from {lean}`ℓ` to $`\mathcal{l}^{d+1}` precisely at {lean}`p`
+if $`d > 0`. -/
 theorem _root_.MulEquiv.powerClassCardModTorsion_prime_of_equiv_prod
     (e : A ⧸ torsion A ≃* Multiplicative ((Fin d → ℤ_[p]) × Additive zHat.{u}))
     {ℓ : ℕ} (hℓ : ℓ.Prime) :
@@ -227,7 +232,7 @@ theorem _root_.MulEquiv.sq_le_powerClassCardModTorsion_iff_of_equiv_prod
     · exact iff_of_true (pow_le_pow_right₀ (by exact_mod_cast hp.out.one_le) (by omega)) ⟨rfl, hd⟩
   · next h => simp [h, not_le.mpr hlt]
 
-/-- A nonzero `ℤ_p` rank alongside `ℤ̂` determines the residue prime. -/
+/-- A nonzero $`\mathbb{Z}_p` rank alongside $`\hat{\mathbb{Z}}` determines the residue prime. -/
 theorem _root_.MulEquiv.residuePrime_of_quotientTorsion
     (e : A ⧸ torsion A ≃* Multiplicative ((Fin d → ℤ_[p]) × Additive zHat.{u}))
     (hd : 0 < d) : residuePrime A = p := by
@@ -236,7 +241,7 @@ theorem _root_.MulEquiv.residuePrime_of_quotientTorsion
     fun h ↦ h.symm ▸ ⟨hp.out,
       (e.sq_le_powerClassCardModTorsion_iff_of_equiv_prod hp.out).mpr ⟨rfl, hd⟩⟩⟩
 
-/-- The recovered degree is the rank of the `ℤ_p` factor, including rank zero. -/
+/-- The recovered degree is the rank of the $`\mathbb{Z}_p` factor, including rank zero. -/
 theorem _root_.MulEquiv.localDegree_of_quotientTorsion
     (e : A ⧸ torsion A ≃* Multiplicative ((Fin d → ℤ_[p]) × Additive zHat.{u})) :
     localDegree A = d := by
@@ -250,7 +255,7 @@ theorem _root_.MulEquiv.localDegree_of_quotientTorsion
     e.powerClassCardModTorsion_prime_of_equiv_prod hp.out, ite_eq_left rfl]
   rw [← Nat.cast_pow, ENat.toNat_natCast, Nat.log_pow hp.out.one_lt, Nat.add_sub_cancel]
 
-/-- The torsion count `(p^f - 1) p^a` gives residue degree `f` at the recovered prime. -/
+/-- The torsion count $`(p^f - 1) p^a` gives residue degree {lean}`f` at the recovered prime. -/
 theorem residueDegree_of_card_torsion (h : residuePrime A = p) (hf : 0 < f)
     (ht : Nat.card (torsion A) = (p ^ f - 1) * p ^ a) : residueDegree A = f := by
   have hm := hp.out.coprime_iff_not_dvd.mp (Nat.coprime_pow_sub_one hp.out.ne_zero hf.ne')
@@ -260,8 +265,8 @@ theorem residueDegree_of_card_torsion (h : residuePrime A = p) (hf : 0 < f)
   rw [residueDegree_def, h, Nat.eq_of_mul_eq_mul_right (pow_pos hp.out.pos a) hi,
     Nat.sub_add_cancel (Nat.one_le_pow _ _ hp.out.pos), Nat.log_pow hp.out.one_lt]
 
-/-- If the torsion has order `m * p ^ a` with `p ∤ m`, its primary torsion logarithm is `a`
-at the recovered prime `p`. -/
+/-- If the torsion has order $`m \cdot p^a` with $`p \nmid m`, its primary torsion logarithm is
+{lean}`a` at the recovered prime {lean}`p`. -/
 theorem logPrimaryTorsion_of_card_torsion {m : ℕ} (h : residuePrime A = p) (hm : ¬ p ∣ m)
     (ht : Nat.card (torsion A) = m * p ^ a) : logPrimaryTorsion A = a := by
   have ht' := (Nat.card_congr Additive.toMul).trans ht

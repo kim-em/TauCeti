@@ -15,43 +15,51 @@ import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting symbols of Galois sets and the transitive mass
 
-For a Galois set `ρ : TauCeti.GaloisSet K n` over a nonarchimedean local field `K`, its
-*splitting symbol* `TauCeti.GaloisSet.splittingSymbol ρ : Multiset (ℕ × ℕ)` records the pair
-`(f, e)` of residue degree and ramification index of the fixed field of a point stabilizer on
-each orbit [Bhargava 2007, (2.1)].
+For a Galois set $`\rho` of type {forward_lean}`TauCeti.GaloisSet K n` over a nonarchimedean local
+field $`K`, its _splitting symbol_ {forward}`TauCeti.GaloisSet.splittingSymbol` $`\rho`, a
+{name}`Multiset` of pairs in $`\mathbb{N} \times \mathbb{N}`, records the pair $`(f, e)` of residue
+degree and ramification index of the fixed field of a point stabilizer on each orbit
+\[Bhargava 2007, (2.1)\].
 
-For `0 < f` and `0 < e`, the Galois sets of size `f * e` with splitting symbol `{(f, e)}` are the
-transitive ones whose point stabilizers fix a field of degree `f * e` and residue degree `f`.
-Combining the transitive bridge `TauCeti.GaloisSet.tsum_isTransitive` with the subfield count by
-residue degree `TauCeti.tsum_inertiaDegree_eq` gives their mass `1 / (f · q ^ (f * (e - 1)))`,
-where `q` is the residue cardinality of `K` (`TauCeti.etaleMass_isTransitive_splittingSymbol`).
+For $`0 < f` and $`0 < e`, the Galois sets of size $`f \cdot e` with splitting symbol $`\{(f, e)\}`
+are the transitive ones whose point stabilizers fix a field of degree $`f \cdot e` and residue
+degree $`f`. Combining the transitive bridge {name}`TauCeti.GaloisSet.tsum_isTransitive` with the
+subfield count by residue degree {name}`TauCeti.tsum_inertiaDegree_eq` gives their mass
+$`1 / (f \cdot q^{f \cdot (e - 1)})`, where $`q` is the residue cardinality of $`K`
+({forward}`TauCeti.etaleMass_isTransitive_splittingSymbol`).
 
 ## Main definitions and results
 
-* `TauCeti.GaloisSet.orbitSymbol` and `TauCeti.GaloisSet.splittingSymbol`: the per-orbit `(f, e)`
-  pair and splitting symbol of a labelled Galois set, with `TauCeti.GaloisSet.mem_splittingSymbol`,
-  `TauCeti.GaloisSet.card_splittingSymbol`, and `TauCeti.GaloisSet.sum_map_mul_splittingSymbol`.
-* `TauCeti.GaloisSet.splittingSymbol_eq_of_equiv`: invariance under equivariant bijection.
-* `TauCeti.GaloisSet.splittingSymbol_sigma` and `TauCeti.GaloisSet.splittingSymbol_sum`:
-  additivity on disjoint unions of Galois sets.
-* `TauCeti.GaloisSet.splittingSymbol_eq_singleton_iff` and
-  `TauCeti.GaloisSet.splittingSymbol_eq_singleton_iff_finrank`: the Galois sets with a singleton
-  splitting symbol `{(f, e)}` are the transitive ones with a point stabilizer fixing a field of
-  degree `f * e` and residue degree `f`.
-* `TauCeti.GaloisSet.tsum_splittingSymbol_eq_singleton`: summed over the Galois sets of size
-  `f * e` with splitting symbol `{(f, e)}`, a weight of a point stabilizer's fixed field is
-  `(f * e - 1)!` times its sum over the subextensions of degree `f * e` and residue degree `f`.
-* `TauCeti.etaleMass_isTransitive_splittingSymbol`: the mass of the Galois sets of size `f * e`
-  with splitting symbol `{(f, e)}`.
+* {forward}`TauCeti.GaloisSet.orbitSymbol` and {forward}`TauCeti.GaloisSet.splittingSymbol`: the
+  per-orbit $`(f, e)` pair and splitting symbol of a labelled Galois set, with
+  {forward}`TauCeti.GaloisSet.mem_splittingSymbol`,
+  {forward}`TauCeti.GaloisSet.card_splittingSymbol`, and
+  {forward}`TauCeti.GaloisSet.sum_map_mul_splittingSymbol`.
+* {forward}`TauCeti.GaloisSet.splittingSymbol_eq_of_equiv`: invariance under equivariant bijection.
+* {forward}`TauCeti.GaloisSet.splittingSymbol_sigma` and
+  {forward}`TauCeti.GaloisSet.splittingSymbol_sum`: additivity on disjoint unions of Galois sets.
+* {forward}`TauCeti.GaloisSet.splittingSymbol_eq_singleton_iff` and
+  {forward}`TauCeti.GaloisSet.splittingSymbol_eq_singleton_iff_finrank`: the Galois sets with a
+  singleton splitting symbol $`\{(f, e)\}` are the transitive ones with a point stabilizer fixing a
+  field of degree $`f \cdot e` and residue degree $`f`.
+* {forward}`TauCeti.GaloisSet.tsum_splittingSymbol_eq_singleton`: summed over the Galois sets of
+  size $`f \cdot e` with splitting symbol $`\{(f, e)\}`, a weight of a point stabilizer's fixed
+  field is $`(f \cdot e - 1)!` times its sum over the subextensions of degree $`f \cdot e` and
+  residue degree $`f`.
+* {forward}`TauCeti.etaleMass_isTransitive_splittingSymbol`: the mass of the Galois sets of size
+  $`f \cdot e` with splitting symbol $`\{(f, e)\}`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
 -/
 
 public section
@@ -68,15 +76,15 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace GaloisSet
 
-/-- The pair `(f, e)` of residue degree and ramification index of the fixed field of a point
-stabilizer on a Galois orbit `O` of `ρ`. -/
+/-- The pair $`(f, e)` of residue degree and ramification index of the fixed field of a point
+stabilizer on a Galois orbit {lean}`O` of {lean}`ρ`. -/
 def orbitSymbol (ρ : GaloisSet K n)
     (O : let := ρ.mulAction; orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n)) : ℕ × ℕ :=
   let := ρ.mulAction
   let F := IntermediateField.fixedField (stabilizer Gal(SeparableClosure K/K) O.out)
   (F.inertiaDegree, Module.finrank K F / F.inertiaDegree)
 
-/-- The defining formula of `GaloisSet.orbitSymbol`. -/
+/-- The defining formula of {name}`GaloisSet.orbitSymbol`. -/
 theorem orbitSymbol_def (ρ : GaloisSet K n)
     (O : let := ρ.mulAction; orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n)) :
     ρ.orbitSymbol O =
@@ -85,7 +93,7 @@ theorem orbitSymbol_def (ρ : GaloisSet K n)
       (F.inertiaDegree, Module.finrank K F / F.inertiaDegree)) :=
   (rfl)
 
-/-- The `(f, e)` pair of an orbit `O` can be computed at any label `j` in `O`. -/
+/-- The $`(f, e)` pair of an orbit {lean}`O` can be computed at any label {lean}`j` in {lean}`O`. -/
 theorem orbitSymbol_of_mk_eq (ρ : GaloisSet K n)
     {O : let := ρ.mulAction; orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n)} {j : Fin n}
     (hj : (let := ρ.mulAction;
@@ -99,7 +107,8 @@ theorem orbitSymbol_of_mk_eq (ρ : GaloisSet K n)
   dsimp only
   rw [inertiaDegree_fixedField_stabilizer_out K hj, finrank_fixedField_stabilizer_out K hj]
 
-/-- On the orbit of `j`, `GaloisSet.orbitSymbol` reads the fixed field of the stabilizer of `j`. -/
+/-- On the orbit of {lean}`j`, {name}`GaloisSet.orbitSymbol` reads the fixed field of the stabilizer
+of {lean}`j`. -/
 @[simp]
 theorem orbitSymbol_mk (ρ : GaloisSet K n) (j : Fin n) :
     let := ρ.mulAction
@@ -108,8 +117,8 @@ theorem orbitSymbol_mk (ρ : GaloisSet K n) (j : Fin n) :
       (F.inertiaDegree, Module.finrank K F / F.inertiaDegree) :=
   ρ.orbitSymbol_of_mk_eq rfl
 
-/-- For each Galois orbit `O` of `ρ`, the product `f * e` of `ρ.orbitSymbol O` is the cardinality
-of `O`. -/
+/-- For each Galois orbit {lean}`O` of {lean}`ρ`, the product $`f \cdot e` of
+{lean}`ρ.orbitSymbol O` is the cardinality of {lean}`O`. -/
 theorem fst_mul_snd_orbitSymbol_eq_card_fiber (ρ : GaloisSet K n)
     (O : let := ρ.mulAction; orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n)) :
     let := ρ.mulAction
@@ -122,8 +131,8 @@ theorem fst_mul_snd_orbitSymbol_eq_card_fiber (ρ : GaloisSet K n)
     (ρ.finrank_fixedField_stabilizer_eq_card_fiber O)
 
 open scoped Classical in
-/-- The **splitting symbol** of a labelled Galois set ([Bhargava 2007, (2.1)]): the multiset,
-over its orbits, of the pair `(f, e)` of residue degree and ramification index of the fixed field
+/-- The *splitting symbol* of a labelled Galois set (\[Bhargava 2007, (2.1)\]): the multiset,
+over its orbits, of the pair $`(f, e)` of residue degree and ramification index of the fixed field
 of a point stabilizer. -/
 def splittingSymbol (ρ : GaloisSet K n) : Multiset (ℕ × ℕ) :=
   letI := ρ.mulAction
@@ -132,7 +141,7 @@ def splittingSymbol (ρ : GaloisSet K n) : Multiset (ℕ × ℕ) :=
   (Finset.univ : Finset
       (orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n))).val.map ρ.orbitSymbol
 
-/-- The defining formula of `GaloisSet.splittingSymbol`. -/
+/-- The defining formula of {name}`GaloisSet.splittingSymbol`. -/
 theorem splittingSymbol_def (ρ : GaloisSet K n) :
     ρ.splittingSymbol =
       (letI := ρ.mulAction
@@ -141,8 +150,8 @@ theorem splittingSymbol_def (ρ : GaloisSet K n) :
           (orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n))).val.map ρ.orbitSymbol) :=
   (rfl)
 
-/-- For any `Fintype` instance on the orbit quotient, `ρ.splittingSymbol` is the multiset map of
-`ρ.orbitSymbol` over `Finset.univ`. -/
+/-- For any {name}`Fintype` instance on the orbit quotient, {lean}`ρ.splittingSymbol` is the
+multiset map of {lean}`ρ.orbitSymbol` over {name}`Finset.univ`. -/
 theorem splittingSymbol_eq_map_orbitSymbol (ρ : GaloisSet K n)
     [Fintype (let := ρ.mulAction; orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n))] :
     ρ.splittingSymbol =
@@ -154,8 +163,8 @@ theorem splittingSymbol_eq_map_orbitSymbol (ρ : GaloisSet K n)
   rw [Subsingleton.elim (Fintype.ofFinite (orbitRel.Quotient Gal(SeparableClosure K/K) (Fin n)))
     inferInstance]
 
-/-- A pair `(f, e)` belongs to `ρ.splittingSymbol` iff some label's stabilizer fixes a field of
-residue degree `f` and ramification index `e`. -/
+/-- A pair $`(f, e)` belongs to {lean}`ρ.splittingSymbol` iff some label's stabilizer fixes a field
+of residue degree $`f` and ramification index $`e`. -/
 @[simp]
 theorem mem_splittingSymbol {ρ : GaloisSet K n} {x : ℕ × ℕ} :
     x ∈ ρ.splittingSymbol ↔
@@ -169,15 +178,16 @@ theorem mem_splittingSymbol {ρ : GaloisSet K n} {x : ℕ × ℕ} :
   exact ⟨fun ⟨O, _, hO⟩ ↦ ⟨O.out, (ρ.orbitSymbol_def O).symm.trans hO⟩,
     fun ⟨i, hi⟩ ↦ ⟨Quotient.mk'' i, Finset.mem_univ _, (ρ.orbitSymbol_mk i).trans hi⟩⟩
 
-/-- The `(f, e)` pair of the fixed field of the stabilizer of any label `i` belongs to
-`ρ.splittingSymbol`. -/
+/-- The $`(f, e)` pair of the fixed field of the stabilizer of any label {lean}`i` belongs to
+{lean}`ρ.splittingSymbol`. -/
 theorem mk_mem_splittingSymbol (ρ : GaloisSet K n) (i : Fin n) :
     (letI := ρ.mulAction
     let F := IntermediateField.fixedField (stabilizer Gal(SeparableClosure K/K) i)
     (F.inertiaDegree, Module.finrank K F / F.inertiaDegree)) ∈ ρ.splittingSymbol :=
   mem_splittingSymbol.2 ⟨i, rfl⟩
 
-/-- The number of factors in `ρ.splittingSymbol` is the number of Galois orbits of `ρ`. -/
+/-- The number of factors in {lean}`ρ.splittingSymbol` is the number of Galois orbits of {lean}`ρ`.
+-/
 @[simp]
 theorem card_splittingSymbol (ρ : GaloisSet K n) :
     Multiset.card ρ.splittingSymbol =
@@ -240,7 +250,7 @@ theorem splittingSymbol_smul (ρ : GaloisSet K n) (e : Equiv.Perm (Fin n)) :
     (e • ρ).splittingSymbol = ρ.splittingSymbol :=
   (ρ.splittingSymbol_eq_of_equiv (e • ρ) e (by simp)).symm
 
-/-- The trivial Galois set of size `n` has splitting symbol `n` copies of `(1, 1)`. -/
+/-- The trivial Galois set of size {lean}`n` has splitting symbol {lean}`n` copies of $`(1, 1)`. -/
 @[simp]
 theorem splittingSymbol_trivial (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (n : ℕ) :
@@ -263,13 +273,13 @@ theorem splittingSymbol_trivial (K : Type*) [Field K] [ValuativeRel K] [Topologi
     Finset.card_val, Finset.card_univ, ← Nat.card_eq_fintype_card,
     ← Nat.card_congr (Equiv.ofBijective _ hmk), Nat.card_fin]
 
-/-- A Galois set on at most one label has splitting symbol `Multiset.replicate n (1, 1)`. -/
+/-- A Galois set on at most one label has splitting symbol {lean}`Multiset.replicate n (1, 1)`. -/
 @[simp]
 theorem splittingSymbol_of_subsingleton [Subsingleton (Fin n)] (ρ : GaloisSet K n) :
     ρ.splittingSymbol = Multiset.replicate n (1, 1) :=
   Subsingleton.elim ρ (trivial K n) ▸ splittingSymbol_trivial K n
 
-/-- Every pair `(f, e)` in the splitting symbol of a Galois set has positive residue degree and
+/-- Every pair $`(f, e)` in the splitting symbol of a Galois set has positive residue degree and
 positive ramification index. -/
 theorem pos_of_mem_splittingSymbol {ρ : GaloisSet K n} {x : ℕ × ℕ}
     (hx : x ∈ ρ.splittingSymbol) : 0 < x.1 ∧ 0 < x.2 := by
@@ -282,8 +292,8 @@ theorem pos_of_mem_splittingSymbol {ρ : GaloisSet K n} {x : ℕ × ℕ}
     (Nat.le_of_dvd Module.finrank_pos (IntermediateField.inertiaDegree_dvd_finrank _))
     (IntermediateField.inertiaDegree_pos _)⟩
 
-/-- The degrees `f * e` of the factors of the splitting symbol add up to the size `n` of the
-Galois set. -/
+/-- The degrees $`f \cdot e` of the factors of the splitting symbol add up to the size {lean}`n` of
+the Galois set. -/
 @[simp]
 theorem sum_map_mul_splittingSymbol (ρ : GaloisSet K n) :
     (ρ.splittingSymbol.map fun x => x.1 * x.2).sum = n := by
@@ -318,8 +328,8 @@ theorem isTransitive_of_splittingSymbol_eq_singleton {ρ : GaloisSet K n} {x : �
   exact ρ.isTransitive_def.2 <| (MulAction.pretransitive_iff_subsingleton_quotient _ _).2
     (Fintype.card_le_one_iff_subsingleton.mp hcard.le)
 
-/-- A labelled Galois set of size `f * e` has splitting symbol `{(f, e)}` iff it is transitive
-and the stabilizer of `i` fixes a field of residue degree `f`. -/
+/-- A labelled Galois set of size $`f \cdot e` has splitting symbol $`\{(f, e)\}` iff it is
+transitive and the stabilizer of {lean}`i` fixes a field of residue degree {lean}`f`. -/
 theorem splittingSymbol_eq_singleton_iff {f e : ℕ} (ρ : GaloisSet K (f * e))
     (i : Fin (f * e)) :
     ρ.splittingSymbol = {(f, e)} ↔
@@ -340,9 +350,9 @@ theorem splittingSymbol_eq_singleton_iff {f e : ℕ} (ρ : GaloisSet K (f * e))
     rw [ρ.finrank_fixedField_stabilizer_of_isTransitive htrans i, hdeg,
       Nat.mul_div_cancel_left e (Nat.pos_of_mul_pos_right i.pos)]
 
-/-- On a Galois set of any size with a label `i`, the splitting symbol is `{(f, e)}` iff the
-action is transitive and the stabilizer of `i` fixes a field of degree `f * e` and residue degree
-`f`. -/
+/-- On a Galois set of any size with a label {lean}`i`, the splitting symbol is $`\{(f, e)\}` iff
+the action is transitive and the stabilizer of {lean}`i` fixes a field of degree $`f \cdot e` and
+residue degree {lean}`f`. -/
 theorem splittingSymbol_eq_singleton_iff_finrank (ρ : GaloisSet K n) (i : Fin n) (f e : ℕ) :
     ρ.splittingSymbol = {(f, e)} ↔
       ρ.IsTransitive ∧
@@ -448,10 +458,12 @@ theorem splittingSymbol_sum {m l : ℕ} (ρ₁ : GaloisSet K m) (ρ₂ : GaloisS
     rw [MulAction.stabilizer_eq_of_injective (fun a ↦ e (Sum.inr a))
       (e.injective.comp Sum.inr_injective) (x := ω.out) (fun σ ↦ by simp)]
 
-/-- **Galois sets with splitting symbol `{(f, e)}` and subextensions.** Summed over the labelled
-Galois sets of size `f * e` with splitting symbol `{(f, e)}`, any weight `g` of the fixed field of
-the stabilizer of a label `i` is `(f * e - 1)!` times the sum of `g` over the subextensions of
-`SeparableClosure K` of degree `f * e` and residue degree `f`. -/
+/-- *Galois sets with splitting symbol $`\{(f, e)\}` and subextensions.* Summed over the labelled
+Galois sets of size $`f \cdot e` with splitting symbol $`\{(f, e)\}`, any weight {lean}`g` of the
+fixed field of the stabilizer of a label {lean}`i` is $`(f \cdot e - 1)!` times the sum of {lean}`g`
+over the subextensions of {lean}`SeparableClosure K` of degree $`f \cdot e` and residue degree
+{lean}`f`.
+-/
 theorem tsum_splittingSymbol_eq_singleton {f e : ℕ} (i : Fin (f * e))
     (g : IntermediateField K (SeparableClosure K) → ℝ≥0∞) :
     ∑' ρ : {ρ : GaloisSet K (f * e) // ρ.splittingSymbol = {(f, e)}},
@@ -496,9 +508,9 @@ private theorem ennreal_factorial_mul_cancel {f e : ℕ} (hf : 0 < f) (he : 0 < 
   simpa [ENNReal.coe_inv (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)),
     ENNReal.coe_inv (Nat.cast_ne_zero.2 hf.ne')] using congrArg (↑· : ℝ≥0 → ℝ≥0∞) hnn
 
-/-- **The transitive mass by residue degree** ([Bhargava 2007, §2]): for `0 < f` and `0 < e`, the
-Galois sets of size `f * e` with splitting symbol `{(f, e)}` have mass
-`1 / (f · q ^ (f * (e - 1)))`, where `q` is the residue cardinality of `K`. -/
+/-- *The transitive mass by residue degree* (\[Bhargava 2007, §2\]): for $`0 < f` and $`0 < e`, the
+Galois sets of size $`f \cdot e` with splitting symbol $`\{(f, e)\}` have mass
+$`1 / (f \cdot q^{f \cdot (e - 1)})`, where $`q` is the residue cardinality of {lean}`K`. -/
 theorem etaleMass_isTransitive_splittingSymbol (f e : ℕ) (hf : 0 < f) (he : 0 < e) :
     ((f * e)! : ℝ≥0∞)⁻¹ *
         ∑' ρ : {ρ : GaloisSet K (f * e) // ρ.splittingSymbol = {(f, e)}},

@@ -10,13 +10,15 @@ public import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.LocalField.Monogenic
 import TauCeti.RingTheory.DedekindDomain.Different.Monogenic
 
+set_option doc.verso true
+
 /-!
 # The different under isomorphism
 
 A base-field algebra equivalence between finite extensions of a nonarchimedean local field
 restricts to their rings of integers. It preserves the different ideal and its exponent,
 so these invariants depend only on the extension's isomorphism class
-(Serre, *Local Fields*, Chapter III, §6).
+(Serre, _Local Fields_, Chapter III, §6).
 -/
 
 public section
@@ -70,7 +72,7 @@ private theorem differentExponent_le_of_algEquiv (e : L ≃ₐ[K] M) :
   exact Ideal.dvd_iff_le.mpr (Ideal.map_mono (Ideal.dvd_iff_le.mp
     ((pow_dvd_differentIdeal_iff_le_differentExponent (K := K) (L := L)).mpr le_rfl)))
 
-/-- The different exponent is invariant under equivalence of finite extensions over `K`. -/
+/-- The different exponent is invariant under equivalence of finite extensions over {lean}`K`. -/
 theorem differentExponent_eq_of_algEquiv (e : L ≃ₐ[K] M) :
     differentExponent K L = differentExponent K M := by
   have : Algebra.IsSeparable K M := AlgEquiv.Algebra.isSeparable e

@@ -7,44 +7,50 @@ module
 
 public import TauCeti.FieldTheory.Galois.GaloisSet.Relative
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.Main
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bhargava's mass formula over a finite subextension
 
-Let `K` be a nonarchimedean local field with `q` residue classes and `L` a finite subextension of
-`SeparableClosure K` with residue degree `f`. A Galois set `χ` of size `m` over `L`
-(`TauCeti.RelativeGaloisSet L m`) is weighed over `K`: its discriminant exponent
-`d_K(χ)` (`TauCeti.RelativeGaloisSet.discriminantExponent`) is the sum, over its orbits, of the
-discriminant exponents over `K` of the fields fixed by point stabilizers. This is the weight that a
-fibre of a tower `M / L / K` of étale algebras contributes to the discriminant of `M / K`.
+Let $`K` be a nonarchimedean local field with $`q` residue classes and $`L` a finite subextension of
+{name}`SeparableClosure` $`K` with residue degree $`f`. A Galois set $`\chi` of size $`m` over $`L`
+({name}`TauCeti.RelativeGaloisSet` applied to $`L` and $`m`) is weighed over $`K`: its discriminant
+exponent $`d_K(\chi)` ({forward}`TauCeti.RelativeGaloisSet.discriminantExponent`) is the sum, over
+its orbits, of the discriminant exponents over $`K` of the fields fixed by point stabilizers. This
+is the weight that a fibre of a tower $`M / L / K` of étale algebras contributes to the discriminant
+of $`M / K`.
 
-By the tower law for discriminants, each orbit with fixed field `M ⊇ L` has
-`d(M / K) = [M : L] · d(L / K) + f · d(M / L)`, and the degrees `[M : L]` add up to `m`. Read as a
-Galois set of the field `L` through `TauCeti.RelativeGaloisSet.equivGaloisSet`, `χ` therefore has
-`d_K(χ) = m · d(L / K) + f · d_L(χ)` (`TauCeti.RelativeGaloisSet.discriminantExponent_eq`). The
-residue field of `L` has `q ^ f` elements, so Bhargava's mass formula over `L`
-(`TauCeti.etaleMass_eq`) becomes, read over `K`,
-`(1 / m!) ∑_χ q ^ (-(d_K(χ) - m · d(L / K))) = ∑_{k ≤ m} q(k, m - k) · q ^ (-f k)`
-(`TauCeti.tsum_relativeGaloisSet`), where `q(k, j)` is the number of partitions of `k` into at most
-`j` parts. This is the fibre sum in the mass formulas for towers of étale algebras, that is, for
-Galois sets with values in a wreath product `S_m ≀ S_n`.
+By the tower law for discriminants, each orbit with fixed field $`M \supseteq L` has
+$`d(M / K) = [M : L] \cdot d(L / K) + f \cdot d(M / L)`, and the degrees $`[M : L]` add up to $`m`.
+Read as a Galois set of the field $`L` through {name}`TauCeti.RelativeGaloisSet.equivGaloisSet`,
+$`\chi` therefore has $`d_K(\chi) = m \cdot d(L / K) + f \cdot d_L(\chi)`
+({forward}`TauCeti.RelativeGaloisSet.discriminantExponent_eq`). The residue field of $`L` has $`q^f`
+elements, so Bhargava's mass formula over $`L` ({name}`TauCeti.etaleMass_eq`) becomes, read over
+$`K`,
+$`(1 / m!) \sum_{\chi} q^{-(d_K(\chi) - m \cdot d(L / K))} = \sum_{k \le m} q(k, m - k) \cdot q^{-f k}`
+({forward}`TauCeti.tsum_relativeGaloisSet`), where $`q(k, j)` is the number of partitions of $`k`
+into at most $`j` parts. This is the fibre sum in the mass formulas for towers of étale algebras,
+that is, for Galois sets with values in a wreath product $`S_m \wr S_n`.
 
 ## Main definitions and results
 
-* `TauCeti.RelativeGaloisSet.discriminantExponent`: the discriminant exponent over `K` of a Galois
-  set over `L`.
-* `TauCeti.RelativeGaloisSet.discriminantExponent_fixedField_map_stabilizer`: the tower law for
-  the field fixed by a point stabilizer.
-* `TauCeti.RelativeGaloisSet.discriminantExponent_eq`: `d_K(χ) = m · d(L / K) + f · d_L(χ)`.
-* `TauCeti.tsum_relativeGaloisSet`: Bhargava's mass formula over `L`, read over `K`.
+* {forward}`TauCeti.RelativeGaloisSet.discriminantExponent`: the discriminant exponent over $`K` of
+  a Galois set over $`L`.
+* {forward}`TauCeti.RelativeGaloisSet.discriminantExponent_fixedField_map_stabilizer`: the tower law
+  for the field fixed by a point stabilizer.
+* {forward}`TauCeti.RelativeGaloisSet.discriminantExponent_eq`:
+  $`d_K(\chi) = m \cdot d(L / K) + f \cdot d_L(\chi)`.
+* {forward}`TauCeti.tsum_relativeGaloisSet`: Bhargava's mass formula over $`L`, read over $`K`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, Thm. 1.1.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021, §8.
+  number field discriminants*, IMRN *2007*, rnm052, Thm. 1.1.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021, §8.
 * M. M. Wood, *Mass formulas for local Galois representations to wreath products and cross
-  products*, Algebra & Number Theory **2** (2008), 391–405, §2.
+  products*, Algebra & Number Theory *2* (2008), 391–405, §2.
 -/
 
 public section
@@ -61,14 +67,15 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace RelativeGaloisSet
 
-/-- The **discriminant exponent over `K`** of a Galois set `χ` over `L`: the sum over its orbits of
-the discriminant exponents over `K` of the fields fixed by point stabilizers. -/
+/-- The *discriminant exponent over {lean}`K`* of a Galois set {lean}`χ` over {lean}`L`: the sum
+over its orbits of the discriminant exponents over {lean}`K` of the fields fixed by point
+stabilizers. -/
 def discriminantExponent (χ : RelativeGaloisSet L m) : ℕ :=
   letI := χ.mulAction
   subgroupOrbitDiscriminantExponent K L.fixingSubgroup (Fin m)
 
-/-- The discriminant exponent over `K` of a Galois set over `L` is the subgroup orbit discriminant
-exponent of its action. -/
+/-- The discriminant exponent over {lean}`K` of a Galois set over {lean}`L` is the subgroup orbit
+discriminant exponent of its action. -/
 theorem discriminantExponent_def (χ : RelativeGaloisSet L m) :
     χ.discriminantExponent =
       (letI := χ.mulAction; subgroupOrbitDiscriminantExponent K L.fixingSubgroup (Fin m)) :=
@@ -76,11 +83,11 @@ theorem discriminantExponent_def (χ : RelativeGaloisSet L m) :
 
 variable [FiniteDimensional K L]
 
-/-- **The tower law for the field fixed by a point stabilizer**: for a Galois set `χ` over a finite
-subextension `L`, the field `M` fixed by the stabilizer of `i` satisfies
-`d(M / K) = [M : L] · d(L / K) + f(L / K) · d(M / L)`, where `[M : L]` is the size of the orbit of
-`i` and `d(M / L)` is the discriminant exponent of the field fixed by the stabilizer of `i` for the
-corresponding Galois set `equivGaloisSet χ` of `L`. -/
+/-- *The tower law for the field fixed by a point stabilizer*: for a Galois set {lean}`χ` over a
+finite subextension {lean}`L`, the field $`M` fixed by the stabilizer of {lean}`i` satisfies
+$`d(M / K) = [M : L] \cdot d(L / K) + f(L / K) \cdot d(M / L)`, where $`[M : L]` is the size of the
+orbit of {lean}`i` and $`d(M / L)` is the discriminant exponent of the field fixed by the stabilizer
+of {lean}`i` for the corresponding Galois set {lean}`equivGaloisSet χ` of {lean}`L`. -/
 theorem discriminantExponent_fixedField_map_stabilizer (χ : RelativeGaloisSet L m) (i : Fin m) :
     (letI := χ.mulAction
     (IntermediateField.fixedField ((MulAction.stabilizer L.fixingSubgroup i).map
@@ -105,10 +112,11 @@ theorem discriminantExponent_fixedField_map_stabilizer (χ : RelativeGaloisSet L
     (equivGaloisSet χ).finrank_fixedField_stabilizer, orbit_equivGaloisSet,
     IntermediateField.discriminantExponent_eq L, IntermediateField.inertiaDegree_eq]
 
-/-- **The discriminant exponent of a Galois set over a finite subextension, by the tower law**: for
-`L` finite over `K` with residue degree `f`, a Galois set `χ` of size `m` over `L` has
-`d_K(χ) = m · d(L / K) + f · d_L(χ)`, where `d_L(χ)` is the discriminant exponent of the
-corresponding Galois set `equivGaloisSet χ` of the field `L`. -/
+/-- *The discriminant exponent of a Galois set over a finite subextension, by the tower law*: for
+{lean}`L` finite over {lean}`K` with residue degree $`f`, a Galois set {lean}`χ` of size {lean}`m`
+over {lean}`L` has $`d_K(\chi) = m \cdot d(L / K) + f \cdot d_L(\chi)`, where $`d_L(\chi)` is the
+discriminant exponent of the corresponding Galois set {lean}`equivGaloisSet χ` of the field
+{lean}`L`. -/
 theorem discriminantExponent_eq (χ : RelativeGaloisSet L m) :
     χ.discriminantExponent =
       m * L.discriminantExponent + L.inertiaDegree *
@@ -145,12 +153,12 @@ theorem discriminantExponent_eq (χ : RelativeGaloisSet L m) :
 
 end RelativeGaloisSet
 
-/-- **Bhargava's mass formula over a finite subextension, read over `K`** ([Bhargava 2007,
-Thm. 1.1] over `L`): for `L` finite over `K` with residue degree `f`, the Galois sets `χ` of size
-`m` over `L`, weighted by `q ^ (-(d_K(χ) - m · d(L / K)))`, have mass
-`∑_{k ≤ m} q(k, m - k) · q ^ (-f k)`, where `q` is the residue cardinality of `K` and `q(k, j)` is
-the number of partitions of `k` into at most `j` parts. The weight is `q_L ^ (-d_L(χ))` for the
-residue cardinality `q_L = q ^ f` of `L`. -/
+/-- *Bhargava's mass formula over a finite subextension, read over {lean}`K`* (\[Bhargava 2007, Thm.
+1.1\] over {lean}`L`): for {lean}`L` finite over {lean}`K` with residue degree $`f`, the Galois sets
+$`\chi` of size {lean}`m` over {lean}`L`, weighted by $`q^{-(d_K(\chi) - m \cdot d(L / K))}`, have
+mass $`\sum_{k \le m} q(k, m - k) \cdot q^{-f k}`, where $`q` is the residue cardinality of
+{lean}`K` and $`q(k, j)` is the number of partitions of $`k` into at most $`j` parts. The weight is
+$`q_L^{-d_L(\chi)}` for the residue cardinality $`q_L = q^f` of {lean}`L`. -/
 theorem tsum_relativeGaloisSet (L : IntermediateField K (SeparableClosure K))
     [FiniteDimensional K L] (m : ℕ) :
     (m ! : ℝ≥0∞)⁻¹ *

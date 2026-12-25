@@ -11,48 +11,53 @@ public import Mathlib.RingTheory.PowerSeries.Exp
 public import Mathlib.RingTheory.PowerSeries.Restricted
 public import TauCeti.NumberTheory.LocalField.FactorialValuation
 import TauCeti.Topology.Algebra.ValuativeRel.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local exponential series
 
-Let `K` be a finite extension of `ℚ_[p]`, with absolute ramification index `e`.  At every
-integral depth `i` satisfying `e < (p - 1) * i`, the exponential series
+Let $`K` be a finite extension of $`\mathbb{Q}_p`, with absolute ramification index $`e`.  At every
+integral depth $`i` satisfying $`e < (p - 1) \cdot i`, the exponential series
 
-`∑ n, x ^ n / n !`
+$`\sum_{n} x^n / n!`
 
-converges for `x ∈ 𝓂[K] ^ i`, and this file proves that convergence.  Its sum is Mathlib's
-`NormedSpace.exp`, so no new exponential is introduced here.
+converges for $`x \in \mathcal{m}[K]^i`, and this file proves that convergence. Its sum is Mathlib's
+{name}`NormedSpace.exp`, so no new exponential is introduced here.
 
-The threshold `e < (p - 1) * i` is exactly the range in which the term valuations tend to
-infinity throughout the ideal: there the normalized valuation of `x ^ n / n !` grows linearly in
-`n` for every `x ∈ 𝓂[K] ^ i`, so the series converges on all of `𝓂[K] ^ i` rather than on a
-smaller ball.  The strictness matters: at `e = (p - 1) * i` an `x` of normalized valuation
-exactly `i` has `x ^ n / n !` of valuation `i * s` with `s` the sum of the base `p` digits of
-`n`, so the term valuations stay bounded along `n = p ^ k` and the terms do not tend to zero.
-Convergence on the whole ideal is what makes the exponential a map from the deep additive
-group `𝓂[K] ^ i` to the deep unit group `1 + 𝓂[K] ^ i`, whose inverse is the logarithm; that
-identification of a deep additive group with a deep unit group is what computes the power
-classes, and hence the square classes, of `K`.
+The threshold $`e < (p - 1) \cdot i` is exactly the range in which the term valuations tend to
+infinity throughout the ideal: there the normalized valuation of $`x^n / n!` grows linearly in
+$`n` for every $`x \in \mathcal{m}[K]^i`, so the series converges on all of $`\mathcal{m}[K]^i`
+rather than on a smaller ball. The strictness matters: at $`e = (p - 1) \cdot i` an $`x` of
+normalized valuation exactly $`i` has $`x^n / n!` of valuation $`i \cdot s` with $`s` the sum of
+the base $`p` digits of $`n`, so the term valuations stay bounded along $`n = p^k` and the terms do
+not tend to zero. Convergence on the whole ideal is what makes the exponential a map from the deep
+additive group $`\mathcal{m}[K]^i` to the deep unit group $`1 + \mathcal{m}[K]^i`, whose inverse is
+the logarithm; that identification of a deep additive group with a deep unit group is what computes
+the power classes, and hence the square classes, of $`K`.
 
 ## Main results
 
-* `TauCeti.tendsto_expSeries_term_zero_of_le_normalizedValuation`: exponential terms tend to zero
-  when the argument has sufficiently large normalized valuation.
-* `TauCeti.summable_expSeries_of_mem_maximalIdeal_pow`: the exponential series is summable on
-  `𝓂[K] ^ i` in the convergence range.
-* `TauCeti.hasSum_exp_of_mem_maximalIdeal_pow`: on `𝓂[K] ^ i` in the convergence range the
-  exponential series sums to `NormedSpace.exp`.
-* `TauCeti.exp_add_of_mem_maximalIdeal_pow`: `exp (x + y) = exp x * exp y` on `𝓂[K] ^ i`.
-* `TauCeti.hasSum_coeff_rescale_exp_of_mem_maximalIdeal_pow`: the rescaled formal exponential
-  converges at integral arguments.
-* `TauCeti.log_normalizedValuationWithZero_coeff_rescale_exp`: its exact coefficient valuation.
-* `TauCeti.isRestricted_rescale_exp_of_mem_maximalIdeal_pow`: for a compatible norm, the
-  exponential rescaled by a deep element is restricted at radius `1`.
+* {forward}`TauCeti.tendsto_expSeries_term_zero_of_le_normalizedValuation`: exponential terms tend
+  to zero when the argument has sufficiently large normalized valuation.
+* {forward}`TauCeti.summable_expSeries_of_mem_maximalIdeal_pow`: the exponential series is summable
+  on $`\mathcal{m}[K]^i` in the convergence range.
+* {forward}`TauCeti.hasSum_exp_of_mem_maximalIdeal_pow`: on $`\mathcal{m}[K]^i` in the convergence
+  range the exponential series sums to {name}`NormedSpace.exp`.
+* {forward}`TauCeti.exp_add_of_mem_maximalIdeal_pow`: $`\exp (x + y) = \exp x \cdot \exp y` on
+  $`\mathcal{m}[K]^i`.
+* {forward}`TauCeti.hasSum_coeff_rescale_exp_of_mem_maximalIdeal_pow`: the rescaled formal
+  exponential converges at integral arguments.
+* {forward}`TauCeti.log_normalizedValuationWithZero_coeff_rescale_exp`: its exact coefficient
+  valuation.
+* {forward}`TauCeti.isRestricted_rescale_exp_of_mem_maximalIdeal_pow`: for a compatible norm, the
+  exponential rescaled by a deep element is restricted at radius $`1`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter II, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* J.-P. Serre, _Local Fields_, Chapter II, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -86,8 +91,8 @@ private theorem toAdd_normalizedValuation_expSeries_term {x : K} (hx : x ≠ 0) 
     toAdd_normalizedValuation_natCast]
   simp only [nsmul_eq_mul]
 
-/-- At a depth `i` in the exponential convergence range, the normalized valuation of the term
-`x ^ n / n !` grows at least linearly in `n`: scaled by `p - 1` it exceeds `n`. -/
+/-- At a depth {lean}`i` in the exponential convergence range, the normalized valuation of the term
+$`x^n / n!` grows at least linearly in {lean}`n`: scaled by $`p - 1` it exceeds {lean}`n`. -/
 private theorem lt_sub_one_mul_toAdd_normalizedValuation_expSeries_term {i n : ℕ} {x : K}
     (hx : x ≠ 0) (hfac : (n.factorial : K) ≠ 0) (hn : n ≠ 0)
     (hxi : (i : ℤ) ≤ (normalizedValuation K (Units.mk0 x hx)).toAdd)
@@ -106,8 +111,8 @@ private theorem lt_sub_one_mul_toAdd_normalizedValuation_expSeries_term {i n : �
   rw [toAdd_normalizedValuation_expSeries_term (K := K) hx n hfac]
   nlinarith
 
-/-- At a depth in the exponential convergence range, the terms `x ^ n / n !` tend to zero for
-every nonzero `x` whose normalized valuation is at least that depth. -/
+/-- At a depth in the exponential convergence range, the terms $`x^n / n!` tend to zero for
+every nonzero {lean}`x` whose normalized valuation is at least that depth. -/
 theorem tendsto_expSeries_term_zero_of_le_normalizedValuation {i : ℕ} {x : K} (hx : x ≠ 0)
     (hxi : (i : ℤ) ≤ (normalizedValuation K (Units.mk0 x hx)).toAdd)
     (hi : absoluteRamificationIndex K p < (p - 1) * i) :
@@ -154,8 +159,8 @@ theorem tendsto_expSeries_term_zero_of_le_normalizedValuation {i : ℕ} {x : K} 
         (div_ne_zero (pow_ne_zero n hx) hfac))
       (Units.mk0 y hy)).mpr (by simpa using hval))
 
-/-- The exponential series is summable for an element of `𝓂[K] ^ i` whenever
-`e(K/ℚ_p) < (p - 1) * i`. -/
+/-- The exponential series is summable for an element of $`\mathcal{m}[K]^i` whenever
+$`e(K/\mathbb{Q}_p) < (p - 1) \cdot i`. -/
 theorem summable_expSeries_of_mem_maximalIdeal_pow {i : ℕ}
     (x : (𝓂[K] ^ i : Ideal 𝒪[K]))
     (hi : absoluteRamificationIndex K p < (p - 1) * i) :
@@ -176,15 +181,16 @@ theorem summable_expSeries_of_mem_maximalIdeal_pow {i : ℕ}
         (by simpa only [Units.val_mk0, zpow_natCast] using hxval)
     exact tendsto_expSeries_term_zero_of_le_normalizedValuation hx hxi hi
 
-/-- The exponential series of a deep element sums to Mathlib's exponential `NormedSpace.exp`. -/
+/-- The exponential series of a deep element sums to Mathlib's exponential {name}`NormedSpace.exp`.
+-/
 theorem hasSum_exp_of_mem_maximalIdeal_pow {i : ℕ} (x : (𝓂[K] ^ i : Ideal 𝒪[K]))
     (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     HasSum (fun n : ℕ => (x : K) ^ n / (n.factorial : K)) (NormedSpace.exp (x : K)) := by
   rw [NormedSpace.exp_eq_expSeries_sum ℚ_[p], NormedSpace.expSeries_sum_eq_div]
   exact (summable_expSeries_of_mem_maximalIdeal_pow x hi).hasSum
 
-/-- **The functional equation of the exponential on deep elements.** On `𝓂[K] ^ i` with
-`(p - 1) * i > e`, `exp (x + y) = exp x * exp y`. -/
+/-- *The functional equation of the exponential on deep elements.* On $`\mathcal{m}[K]^i` with
+$`(p - 1) \cdot i > e`, $`\exp (x + y) = \exp x \cdot \exp y`. -/
 theorem exp_add_of_mem_maximalIdeal_pow {i : ℕ}
     (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x y : (𝓂[K] ^ i : Ideal 𝒪[K])) :
@@ -207,8 +213,8 @@ theorem exp_add_of_mem_maximalIdeal_pow {i : ℕ}
   simpa only [div_eq_mul_inv, mul_mul_mul_comm, eq_comm] using h
 
 /-- The exact coefficient valuation of the rescaled exponential in a finite extension of
-`ℚ_p`: `v_K(x^n / n!) = n v_K(x) - e v_p(n!)`. The factor `e` is the absolute ramification
-index, so this uses the uniformizer normalization rather than `v(p) = 1`. -/
+$`\mathbb{Q}_p`: $`v_K(x^n / n!) = n v_K(x) - e v_p(n!)`. The factor $`e` is the absolute
+ramification index, so this uses the uniformizer normalization rather than $`v(p) = 1`. -/
 theorem log_normalizedValuationWithZero_coeff_rescale_exp
     {x : K} (hx : x ≠ 0) (n : ℕ) :
     letI := FinitePadicExtension.charZero K p

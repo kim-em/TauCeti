@@ -13,18 +13,21 @@ import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Data.Nat.Prime.Finset
 import TauCeti.Data.ZMod.ReductionFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining the modulus in prime twist selection
 
-Passing from `m` to `lcm m 8` fixes the residue modulo eight on each lifted class, as needed by
-quadratic reciprocity. Only the prime two can be introduced into the modulus. Nonemptiness descends
-from one unit lift to the original progression, and a relative exceptional-set bound descends from
-all unit lifts without a factor for the number of lifts, provided the sampled integers in the
-original class are odd (`ZMod.card_filter_le_of_forall_unitsMap_eq`). In the prime window
-`(√U, U]` this oddness follows from nonemptiness in the refined class of one, which forces
-`U ≥ 4` and so excludes the prime two. The size estimates allow the descent with uniform lower
-thresholds.
+Passing from $`m` to {forward_lean}`lcm m 8` fixes the residue modulo eight on each lifted class, as
+needed by quadratic reciprocity. Only the prime two can be introduced into the modulus. Nonemptiness
+descends from one unit lift to the original progression, and a relative exceptional-set bound
+descends from all unit lifts without a factor for the number of lifts, provided the sampled integers
+in the original class are odd ({name}`ZMod.card_filter_le_of_forall_unitsMap_eq`). In the prime
+window $`(\sqrt{U}, U]` this oddness follows from nonemptiness in the refined class of one, which
+forces $`U \ge 4` and so excludes the prime two. The size estimates allow the descent with uniform
+lower thresholds.
 
 The use of progressions modulo eight in quadratic twist selection follows Levent Alpöge's
 Dirichlet GRH formalization (https://github.com/leanprover-community/riemann-hypothesis).
@@ -37,10 +40,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For all sufficiently large `Y`, the growth and short-prime constraints for `m` at
-constant `2 * max C 0` and exponent `a` imply those for `lcm m 8` at `C` and any larger
-nonnegative exponent. The threshold does not depend on the modulus, the size `U` or the prime
-cutoff `t`. -/
+/-- For all sufficiently large $`Y`, the growth and short-prime constraints for $`m` at constant
+{forward_lean}`2 * max C 0` and exponent {lean}`a` imply those for {forward_lean}`lcm m 8` at $`C`
+and any larger nonnegative exponent. The threshold does not depend on the modulus, the size $`U` or
+the prime cutoff $`t`. -/
 private theorem eventually_mul_log_mul_log_lcm_eight_le_and_card_filter_primeFactors_le
     {a a' : ℝ} (haa' : a < a') (ha' : 0 ≤ a') :
     ∀ᶠ Y : ℝ in atTop, ∀ {m : ℕ} {C U t : ℝ},
@@ -83,14 +86,14 @@ private theorem eventually_mul_log_mul_log_lcm_eight_le_and_card_filter_primeFac
         _ ≤ 2 * Y ^ a := by linarith
         _ ≤ Y ^ a' := hpow
 
-/-- To prove nonemptiness and a relative bound for bad primes in a square-root window in a
-reduced class `r` modulo `m`, it is sufficient to prove them at the refined modulus `lcm m 8`:
-the bound for every unit lift of `r`, nonemptiness for these lifts, and nonemptiness in the class
-of one. For all sufficiently large `Y`, the original class uses the growth constant
-`2 * max C 0` and the prime-count exponent `a`, while the refined estimates may assume the
-constant `C` and any larger nonnegative exponent `a' > a`. Both use the same `bad` predicate and
-proportion `η`. The reduction is uniform in the modulus and in the cutoff for its small prime
-factors. -/
+/-- To prove nonemptiness and a relative bound for bad primes in a square-root window in a reduced
+class $`r` modulo $`m`, it is sufficient to prove them at the refined modulus
+{forward_lean}`lcm m 8`: the bound for every unit lift of $`r`, nonemptiness for these lifts, and
+nonemptiness in the class of one. For all sufficiently large $`Y`, the original class uses the
+growth constant {forward_lean}`2 * max C 0` and the prime-count exponent {lean}`a`, while the
+refined estimates may assume the constant $`C` and any larger nonnegative exponent $`a' > a`. Both
+use the same $`\operatorname{bad}` predicate and proportion $`\eta`. The reduction is uniform in the
+modulus and in the cutoff for its small prime factors. -/
 theorem eventually_prime_window_nonempty_and_card_filter_le_of_lcm_eight
     {a a' : ℝ} (haa' : a < a') (ha' : 0 ≤ a') :
     ∀ᶠ Y : ℝ in atTop, ∀ {m : ℕ} [NeZero m] (r : (ZMod m)ˣ) {C U t η : ℝ},

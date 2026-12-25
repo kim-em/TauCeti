@@ -14,18 +14,23 @@ import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Twisted von Mangoldt weights in residue classes
 
-For a unit residue class `a` modulo `q`, character orthogonality expands the coefficients
-`ψ(n) Λ(n) 1_{n ≡ a (mod q)}` using product characters. We define the corresponding weighted
-sum of negative logarithmic derivatives and show it is analytic at `1` for any residue `a`
-when the conductor of `ψ` does not divide `q`. This includes the quadratic character at an odd
-prime not dividing `q`.
+For a unit residue class $`a` modulo $`q`, character orthogonality expands the coefficients
+$`\psi(n) \Lambda(n) 1_{n \equiv a \pmod{q}}` using product characters. We define the corresponding
+weighted sum of negative logarithmic derivatives and show it is analytic at $`1` for any residue
+$`a` when the conductor of $`\psi` does not divide $`q`. This includes the quadratic character at an
+odd prime not dividing $`q`.
 
-The Legendre twist at `a = 1` is used in `New.LSeries_lambdaKResidueClass_eq_add_logDerivMean`
-in the shorter GRH formalization (`grh/src/New/Reduction/Zeros/PrimeError.lean` in
-<https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207>).
+The Legendre twist at $`a = 1` is used in the source's lemma expressing the residue-class L-series
+of the twisted von Mangoldt weights through a mean of logarithmic derivatives in the shorter GRH
+formalization ([grh/src/New/Reduction/Zeros/PrimeError.lean][PrimeError] in
+{url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207`).
+
+[PrimeError]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean
 -/
 
 public section
@@ -40,9 +45,9 @@ section
 
 variable [NeZero d]
 
-/-- The weighted sum of negative logarithmic derivatives for a Dirichlet twist `ψ` in the
-residue class `a` modulo `q`. This auxiliary function is defined for any `a`; the
-orthogonality expansion of the twisted von Mangoldt coefficients uses `IsUnit a`. -/
+/-- The weighted sum of negative logarithmic derivatives for a Dirichlet twist {lean}`ψ` in the
+residue class {lean}`a` modulo {lean}`q`. This auxiliary function is defined for any {lean}`a`; the
+orthogonality expansion of the twisted von Mangoldt coefficients uses {lean}`IsUnit a`. -/
 noncomputable def LFunctionTwistResidueClass (a : ZMod q) (ψ : DirichletCharacter ℂ d)
     (s : ℂ) : ℂ :=
   -(q.totient : ℂ)⁻¹ * ∑ χ : DirichletCharacter ℂ q, χ a⁻¹ * logDeriv (χ.mul ψ).LFunction s
@@ -82,8 +87,8 @@ theorem analyticAt_LFunctionTwistResidueClass (a : ZMod q) (ψ : DirichletCharac
     analyticAt_const.fun_mul ?_)
   exact (h χ).1.logDeriv (h χ).2
 
-/-- The twisted auxiliary function is analytic at `1` for any residue `a` when the conductor
-of `ψ` does not divide `q`, so no character modulo `q` can cancel the twist. -/
+/-- The twisted auxiliary function is analytic at $`1` for any residue {lean}`a` when the conductor
+of {lean}`ψ` does not divide {lean}`q`, so no character modulo {lean}`q` can cancel the twist. -/
 theorem analyticAt_LFunctionTwistResidueClass_one (a : ZMod q) (ψ : DirichletCharacter ℂ d)
     (hψ : ¬ ψ.conductor ∣ q) : AnalyticAt ℂ (LFunctionTwistResidueClass a ψ) 1 := by
   refine analyticAt_LFunctionTwistResidueClass a ψ fun χ ↦ ?_
@@ -100,8 +105,8 @@ variable [Fact d.Prime]
 
 local instance : NeZero d := ⟨(Fact.out : d.Prime).ne_zero⟩
 
-/-- The auxiliary function for the quadratic character at an odd prime `d` not dividing `q`
-is analytic at `1` for any residue `a`. -/
+/-- The auxiliary function for the quadratic character at an odd prime {lean}`d` not dividing
+{lean}`q` is analytic at $`1` for any residue {lean}`a`. -/
 theorem analyticAt_LFunctionTwistResidueClass_one_quadraticChar (hd : d ≠ 2) (hdq : ¬ d ∣ q)
     (a : ZMod q) :
     AnalyticAt ℂ (LFunctionTwistResidueClass a

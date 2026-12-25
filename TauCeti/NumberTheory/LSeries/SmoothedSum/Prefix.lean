@@ -11,15 +11,17 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.SeriesTail
 
+set_option doc.verso true
+
 /-!
 # From a large smoothed Dirichlet series to a finite prefix
 
-An exponentially weighted Dirichlet-series tail that is large at `s + δ`, with `δ ≥ 0`,
-forces a large unsmoothed prefix at `s`. The upper cutoff is the smoothing scale times a
-squared logarithm, so the resulting prefixes can be used in finite mean-value estimates.
-This is the truncation and partial summation step for the first class of zeros in the proof
-of Théorème 20 of E. Bombieri, *Le grand crible dans la théorie analytique des nombres*,
-Astérisque 18 (1987), §10, pp. 78–79.
+An exponentially weighted Dirichlet-series tail that is large at $`s + \delta`, with
+$`\delta \ge 0`, forces a large unsmoothed prefix at $`s`. The upper cutoff is the smoothing scale
+times a squared logarithm, so the resulting prefixes can be used in finite mean-value estimates.
+This is the truncation and partial summation step for the first class of zeros in the proof of
+Théorème 20 of E. Bombieri, _Le grand crible dans la théorie analytique des nombres_, Astérisque 18
+(1987), §10, pp. 78–79.
 -/
 
 public section
@@ -28,9 +30,9 @@ open Filter Finset Real
 
 namespace TauCeti.LSeries
 
-/-- The exponentially weighted block at `s + δ` is bounded by the largest norm of an
-unweighted prefix at `s`, times the weight of the first term. The prefix bound includes the
-empty prefix, and for `M ≤ X` only this empty prefix is needed. -/
+/-- The exponentially weighted block at $`s + \delta` is bounded by the largest norm of an
+unweighted prefix at {lean}`s`, times the weight of the first term. The prefix bound includes the
+empty prefix, and for $`M \le X` only this empty prefix is needed. -/
 theorem norm_sum_Ioc_exp_smul_term_add_le_of_prefix {a : ℕ → ℂ} {s : ℂ} {X M : ℕ} {Y δ B : ℝ}
     (hY : 0 ≤ Y) (hδ : 0 ≤ δ)
     (hprefix : ∀ j ∈ Icc X (max X M), ‖∑ n ∈ Ioc X j, _root_.LSeries.term a s n‖ ≤ B) :
@@ -70,11 +72,12 @@ theorem norm_sum_Ioc_exp_smul_term_add_le_of_prefix {a : ℕ → ℂ} {s : ℂ} 
   push_cast
   ring
 
-/-- Suppose `0 < Y ≤ D^A` and the terms at `s + δ` beyond both cutoffs `X` and `⌊Y log² D⌋₊`
-are bounded by `n^d`. For large `D`, if the exponential sum over `n > X` at `s + δ` has norm
-greater than `B + η`, where `δ ≥ 0` and `B ≥ 0`, then an unweighted prefix at `s`, ending at
-or before `⌊Y log² D⌋₊`, has norm greater than `B`. The threshold in `D` is uniform in `Y`, the
-coefficients, the lower cutoff, and `s, δ, B`. -/
+/-- Suppose $`0 < Y \le D^A` and the terms at $`s + \delta` beyond both cutoffs $`X` and
+$`\lfloor Y \log^2 D\rfloor_+` are bounded by $`n^d`. For large $`D`, if the exponential sum over
+$`n > X` at $`s + \delta` has norm greater than $`B + \eta`, where $`\delta \ge 0` and $`B \ge 0`,
+then an unweighted prefix at $`s`, ending at or before $`\lfloor Y \log^2 D\rfloor_+`, has norm
+greater than $`B`. The threshold in $`D` is uniform in $`Y`, the coefficients, the lower cutoff, and
+$`s, \delta, B`. -/
 theorem eventually_exists_large_prefix_of_exponential_tail (d A : ℝ) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ D : ℝ in atTop, ∀ {Y : ℝ}, 0 < Y → Y ≤ D ^ A →
       ∀ (a : ℕ → ℂ) (X : ℕ) (s : ℂ) {δ B : ℝ}, 0 ≤ δ → 0 ≤ B →

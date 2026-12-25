@@ -9,15 +9,17 @@ public import TauCeti.NumberTheory.LocalField.Different.Basic
 public import TauCeti.NumberTheory.LocalField.RealAddValuation
 public import TauCeti.RingTheory.DedekindDomain.Different.FractionalTrace
 
+set_option doc.verso true
+
 /-!
 # Valuation bounds for field traces
 
 For a finite separable extension of nonarchimedean local fields, the different determines
 exactly which base-field elements admit a trace preimage of a given minimum valuation.
 Comparing the two valuations on the extension field gives a lower bound for the valuation
-of a trace with a rounding loss of at most `e - 1` uniformizer steps.
+of a trace with a rounding loss of at most $`e - 1` uniformizer steps.
 
-Reference: Serre, *Local Fields*, Chapter III, §3, Proposition 7.
+Reference: Serre, _Local Fields_, Chapter III, §3, Proposition 7.
 -/
 
 public section
@@ -30,8 +32,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- An element of `K` has a trace preimage of valuation at least `m` exactly when its valuation
-is at least `⌊(m + d) / e⌋`. Each valuation assigns one to a uniformizer of its own field. -/
+/-- An element of {lean}`K` has a trace preimage of valuation at least {lean}`m` exactly when its
+valuation is at least $`\lfloor(m + d) / e\rfloor`. Each valuation assigns one to a uniformizer of
+its own field. -/
 theorem exists_trace_eq_iff_le_normalizedRealAddVal_valuation [Algebra.IsSeparable K L] (m : ℤ)
     (y : K) :
     (∃ x : L, ((m : ℝ) : WithTop ℝ) ≤ (valuation L).normalizedRealAddVal x ∧
@@ -42,8 +45,9 @@ theorem exists_trace_eq_iff_le_normalizedRealAddVal_valuation [Algebra.IsSeparab
     ramificationIndex_eq_ramificationIdx]
   rw [← FractionalIdeal.mem_trace (A := 𝒪[K]), trace_maximalIdeal_zpow]
 
-/-- Measured in the extension field, the valuation of a trace gains at least the different
-exponent minus `e - 1`. This includes zero inputs and zero traces, with valuation `⊤`. -/
+/-- Measured in the extension field, the valuation of a trace gains at least the different exponent
+minus $`e - 1`. This includes zero inputs and zero traces, with valuation {lean}`(⊤ : WithTop ℝ)`.
+-/
 theorem normalizedRealAddVal_valuation_add_differentExponent_le_trace_add (x : L) :
     (valuation L).normalizedRealAddVal x + differentExponent K L ≤
       (valuation L).normalizedRealAddVal (algebraMap K L (Algebra.trace K L x)) +

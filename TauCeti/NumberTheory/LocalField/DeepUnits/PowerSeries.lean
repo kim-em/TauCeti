@@ -8,25 +8,27 @@ module
 public import TauCeti.NumberTheory.LocalField.DeepUnits.Basic
 public import TauCeti.RingTheory.PowerSeries.EvalAt
 
+set_option doc.verso true
+
 /-!
 # Power series interpolating powers of deep units
 
-For a finite extension `K` of `ℚ_[p]`, let `u ∈ U(K,i)` with `e < (p - 1) * i`.
-The formal series `rescale (log u) (PowerSeries.exp K)` has coefficients `(log u)^n / n!`.
-This file proves that it converges at every integral argument `z` to `exp (z * log u)`,
-and at each integer `b` to `u^b`. Thus integer powers admit a single convergent expansion,
-including negative powers, rather than unrelated expansions for each exponent.
+For a finite extension $`K` of $`\mathbb{Q}_p`, let $`u \in U(K,i)` with $`e < (p - 1) \cdot i`. The
+formal series {name}`PowerSeries.rescale` $`(\log u)` applied to {name}`PowerSeries.exp` $`K` has
+coefficients $`(\log u)^n / n!`. This file proves that it converges at every integral argument $`z`
+to $`\exp(z \cdot \log u)`, and at each integer $`b` to $`u^b`. Thus integer powers admit a single
+convergent expansion, including negative powers, rather than unrelated expansions for each exponent.
 
-Its coefficients have the exact valuation `n v_K(u - 1) - e v_p(n!)` for `u ≠ 1`.
-When `K` carries a norm inducing its given topology, this series is restricted at radius `1`.
+Its coefficients have the exact valuation $`n v_K(u - 1) - e v_p(n!)` for $`u \ne 1`.
+When $`K` carries a norm inducing its given topology, this series is restricted at radius $`1`.
 Consequently the Taylor, Hasse derivative and finite-difference calculus for restricted series
 applies to it. No normalization of that norm is assumed: the restriction to integral arguments
 uses the valuation ring, whereas restrictedness is a statement about coefficient convergence.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable {p : ℕ} [Fact p.Prime] [FinitePadicExtension K p] {i : ℕ}
 
-/-- At every integral argument, the normal series of a deep unit sums to `exp (z * log u)`. -/
+/-- At every integral argument, the normal series of a deep unit sums to $`\exp(z \cdot \log u)`. -/
 theorem hasSum_coeff_rescale_log_exp
     (hi : absoluteRamificationIndex K p < (p - 1) * i)
     {u : Kˣ} (hu : u ∈ unitFiltration K i) (z : 𝒪[K]) :
@@ -74,7 +76,7 @@ theorem evalAt_rescale_log_exp_intCast
     (hasSum_coeff_rescale_log_exp_intCast hi hu b).tsum_eq
 
 /-- The coefficients interpolating a nontrivial deep unit have valuation
-`n v_K(u - 1) - e v_p(n!)`. In particular the ramification factor is retained in their
+$`n v_K(u - 1) - e v_p(n!)`. In particular the ramification factor is retained in their
 factorial denominators. -/
 theorem log_normalizedValuationWithZero_coeff_rescale_log_exp
     (hi : absoluteRamificationIndex K p < (p - 1) * i)
@@ -110,7 +112,7 @@ namespace TauCeti
 variable {K : Type*} [NormedField K] [ValuativeRel K] [IsNonarchimedeanLocalField K]
 variable {p : ℕ} [Fact p.Prime] [FinitePadicExtension K p] {i : ℕ}
 
-/-- The power series interpolating powers of a deep unit is restricted at radius `1`.
+/-- The power series interpolating powers of a deep unit is restricted at radius $`1`.
 This makes the restricted Taylor and finite-difference calculus available for integer powers. -/
 theorem isRestricted_rescale_log_exp
     (hi : absoluteRamificationIndex K p < (p - 1) * i)

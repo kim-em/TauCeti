@@ -10,32 +10,38 @@ public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.EtaleWeight
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.Relabelling
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.RingTheory.Etale.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale mass as a sum over étale algebras
 
-For a nonarchimedean local field `K` with residue field of cardinality `q`, Bhargava's mass of
-étale `K`-algebras of degree `n` is `∑_[A] 1 / (#Aut_K(A) · q ^ v(Disc A))`, summed over the
-isomorphism classes. This file identifies it with the étale mass `TauCeti.etaleMass K n`, defined
-as `1 / n!` times a sum over labelled Galois sets of size `n`
-(`TauCeti.tsum_etaleDiscriminantExponent`).
+For a nonarchimedean local field $`K` with residue field of cardinality $`q`, Bhargava's mass of
+étale $`K`-algebras of degree $`n` is
+$`\sum_{[A]} \frac{1}{\#\operatorname{Aut}_K(A) \cdot q^{v(\operatorname{Disc}(A))}}`, summed over
+the isomorphism classes. This file identifies it with the étale mass {forward}`TauCeti.etaleMass`
+applied to $`K` and $`n`, defined as $`1 / n!` times a sum over labelled Galois sets of size $`n`
+({forward}`TauCeti.tsum_etaleDiscriminantExponent`).
 
-The labelled Galois set of an étale algebra `A` has the discriminant weight of `A`
-(`TauCeti.GaloisSet.discriminantExponent_ofAlgebra`). The relabelling orbits of labelled Galois
-sets are the isomorphism classes of étale algebras, and the stabilizer of the Galois set of `A` has
-`#Aut_K(A)` elements (`TauCeti.GaloisSet.ofAlgebra_mem_orbit_ofAlgebra_iff`,
-`TauCeti.GaloisSet.natCard_stabilizer_ofAlgebra`), so the orbit–stabilizer form of the étale mass
-`TauCeti.etaleMass_eq_tsum_orbitRelQuotient` is the sum over isomorphism classes.
+The labelled Galois set of an étale algebra $`A` has the discriminant weight of $`A`
+({forward}`TauCeti.GaloisSet.discriminantExponent_ofAlgebra`). The relabelling orbits of labelled
+Galois sets are the isomorphism classes of étale algebras, and the stabilizer of the Galois set of
+$`A` has $`\#\operatorname{Aut}_K(A)` elements
+({name}`TauCeti.GaloisSet.ofAlgebra_mem_orbit_ofAlgebra_iff`,
+{name}`TauCeti.GaloisSet.natCard_stabilizer_ofAlgebra`), so the orbit–stabilizer form of the étale
+mass {name}`TauCeti.etaleMass_eq_tsum_orbitRelQuotient` is the sum over isomorphism classes.
 
-The isomorphism classes are given by a family of étale algebras of degree `n` in the universe of
-`K`, with exactly one member in each class. In equal characteristic there are infinitely many
-classes as soon as `n` is at least the characteristic, so the sum is a `tsum` in `ℝ≥0∞`.
+The isomorphism classes are given by a family of étale algebras of degree $`n` in the universe of
+$`K`, with exactly one member in each class. In equal characteristic there are infinitely many
+classes as soon as $`n` is at least the characteristic, so the sum is a {name}`tsum` in
+$`\mathbb{R}\ge0\infty`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, Theorem 1.1 and §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
+  number field discriminants*, IMRN *2007*, rnm052, Theorem 1.1 and §2.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
 -/
 
 public section
@@ -62,10 +68,11 @@ theorem GaloisSet.discriminantExponent_ofAlgebra {n : ℕ} (A : Type*) [CommRing
   exact orbitDiscriminantExponent_eq_of_equiv K ℓ fun σ i ↦ by simp
 
 variable (K) in
-/-- **Bhargava's mass of étale algebras is the étale mass.** For a family `A` of étale
-`K`-algebras of degree `n` containing exactly one member of each `K`-isomorphism class of étale
-algebras of degree `n`, `∑ 1 / (#Aut_K(A i) · q ^ d(A i)) = M_n(K)`, where `q` is the residue
-cardinality and `d` the discriminant weight. -/
+/-- *Bhargava's mass of étale algebras is the étale mass.* For a family {lean}`A` of étale
+{lean}`K`-algebras of degree {lean}`n` containing exactly one member of each {lean}`K`-isomorphism
+class of étale algebras of degree {lean}`n`,
+$`\sum 1 / (\#\operatorname{Aut}_K(A(i)) \cdot q^{d(A(i))}) = M_n(K)`, where $`q` is the residue
+cardinality and $`d` the discriminant weight. -/
 theorem tsum_etaleDiscriminantExponent (n : ℕ) {ι : Type*} (A : ι → Type u)
     [∀ i, CommRing (A i)] [∀ i, Algebra K (A i)] [∀ i, Algebra.Etale K (A i)]
     (hdeg : ∀ i, Module.finrank K (A i) = n)

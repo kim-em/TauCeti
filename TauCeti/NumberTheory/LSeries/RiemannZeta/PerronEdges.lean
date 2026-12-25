@@ -18,6 +18,8 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Horizontal
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Window
 
+set_option doc.verso true
+
 /-!
 # Edge estimates for the Riemann zeta Perron contour
 
@@ -26,7 +28,7 @@ logarithmic growth, while cotangent is bounded high on the horizontal sides and 
 on the half-integer vertical sides, which avoid the trivial zeros. These estimates bound the
 two horizontal errors at a common safe height and make the far-left vertical integral vanish.
 
-See H. Davenport, *Multiplicative Number Theory*, 3rd ed., §17, for the Perron rectangle.
+See H. Davenport, _Multiplicative Number Theory_, 3rd ed., §17, for the Perron rectangle.
 -/
 
 public section
@@ -94,7 +96,7 @@ private theorem norm_cot_on_left_perron_abscissa_le (M : ℕ) (t : ℝ) :
 
 /-- On the negative half-integer lines used to shift the Perron contour, and on the far-left
 part of horizontal lines of height at least two, the logarithmic derivative has uniform
-logarithmic growth in `‖s‖`. -/
+logarithmic growth in $`\|s\|`. -/
 theorem exists_norm_logDeriv_riemannZeta_le_on_left_perron_edges :
     ∃ C > 0, ∀ s : ℂ, s.re ≤ -1 / 2 →
       (2 ≤ |s.im| ∨ ∃ M : ℕ, s.re = -(2 * (M : ℝ) + 1 / 2)) →
@@ -150,7 +152,7 @@ theorem exists_norm_logDeriv_riemannZeta_le_on_left_perron_edges :
   linarith [neg_le_abs (logDeriv riemannZeta ((3 / 2 : ℝ) : ℂ)).re]
 
 /-- The integral on the far-left vertical edge of a Riemann zeta Perron rectangle tends to
-zero at each fixed height. The abscissa runs through `−(2M + 1/2)`, away from the trivial zeros. -/
+zero at each fixed height. The abscissa runs through $`-(2M + 1/2)`, away from the trivial zeros. -/
 theorem tendsto_integral_riemannZeta_perron_left {x : ℝ} (hx : 1 < x) (T : ℝ) :
     Tendsto (fun M : ℕ ↦ ∫ t in -T..T,
       -logDeriv riemannZeta (-(↑(2 * (M : ℝ) + 1 / 2) : ℂ) + t * I) *
@@ -267,8 +269,8 @@ private theorem exists_riemannZeta_perron_safe_height :
   gcongr
   linarith [abs_nonneg A]
 
-/-- At a common safe height, the top and bottom Perron integrals for `ζ` are bounded
-uniformly in the left abscissa. Both horizontal lines avoid the zeros of `ζ`. -/
+/-- At a common safe height, the top and bottom Perron integrals for $`\zeta` are bounded
+uniformly in the left abscissa. Both horizontal lines avoid the zeros of $`\zeta`. -/
 theorem exists_norm_integral_riemannZeta_perron_horizontal_le :
     ∃ C > 0, ∀ T : ℝ, 2 ≤ T → ∃ H ∈ Icc T (T + 1),
       ∀ t : ℝ, |t| = H →

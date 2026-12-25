@@ -7,40 +7,45 @@ module
 
 public import TauCeti.FieldTheory.Galois.GaloisSet.Finite
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.SubfieldCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely and infinitely many Galois sets over a local field
 
-Let `K` be a nonarchimedean local field with residue characteristic `p`. A positive integer `m`
-that is nonzero in `K` admits only finitely many subextensions of `SeparableClosure K` of degree
-`m` (`TauCeti.finite_setOf_finrank_eq`): sorted by residue degree `f`, they are the totally
-ramified extensions of degree `m / f` of the unramified extension of degree `f`, finite in number
-by Serre's finiteness of `σ_{K_f}(m / f)`. When `m` vanishes in `K`, that is in equal
-characteristic `p` with `p ∣ m`, there are infinitely many already among the totally ramified
-ones (`TauCeti.infinite_setOf_finrank_eq_iff`).
+Let $`K` be a nonarchimedean local field with residue characteristic $`p`. A positive integer $`m`
+that is nonzero in $`K` admits only finitely many subextensions of {name}`SeparableClosure` of $`K`
+of degree $`m` ({forward}`TauCeti.finite_setOf_finrank_eq`): sorted by residue degree $`f`, they are
+the totally ramified extensions of degree $`m / f` of the unramified extension of degree $`f`,
+finite in
+number by Serre's finiteness of $`\sigma_{K_f}(m / f)`. When $`m` vanishes in $`K`, that is in equal
+characteristic $`p` with $`p \mid m`, there are infinitely many already among the totally ramified
+ones ({forward}`TauCeti.infinite_setOf_finrank_eq_iff`).
 
-Since the labelled Galois sets of size `n` are finite in number exactly when the subextensions of
-each degree `0 < m ≤ n` are (`TauCeti.finite_galoisSet_iff`), there are infinitely many Galois
-sets of size `n` exactly when `K` has equal characteristic `p` and `p ≤ n`
-(`TauCeti.infinite_galoisSet_iff`). In that case the étale mass `M_n(K)`, a sum over infinitely
-many Galois sets in `ℝ≥0∞`, still has the finite value given by Bhargava's mass formula
-`TauCeti.etaleMass_eq`.
+Since the labelled Galois sets of size $`n` are finite in number exactly when the subextensions of
+each degree $`0 < m \le n` are ({name}`TauCeti.finite_galoisSet_iff`), there are infinitely many
+Galois sets of size $`n` exactly when $`K` has equal characteristic $`p` and $`p \le n`
+({forward}`TauCeti.infinite_galoisSet_iff`). In that case the étale mass $`M_n(K)`, a sum over
+infinitely many Galois sets in $`\mathbb{R}\ge0\infty`, still has the finite value given by
+Bhargava's mass formula
+{name (scope := "TauCeti.NumberTheory.LocalField.EtaleMassFormula.Main")}`TauCeti.etaleMass_eq`.
 
 ## Main results
 
-* `TauCeti.finite_setOf_finrank_eq`: if `m` is nonzero in `K`, there are finitely many
-  subextensions of degree `m`.
-* `TauCeti.infinite_setOf_finrank_eq_iff`: for `0 < m`, there are infinitely many subextensions
-  of degree `m` exactly when `K` has equal characteristic `p` and `p ∣ m`.
-* `TauCeti.infinite_galoisSet_iff`: there are infinitely many labelled Galois sets of size `n`
-  exactly when `K` has equal characteristic `p` and `p ≤ n`.
+* {forward}`TauCeti.finite_setOf_finrank_eq`: if $`m` is nonzero in $`K`, there are finitely many
+  subextensions of degree $`m`.
+* {forward}`TauCeti.infinite_setOf_finrank_eq_iff`: for $`0 < m`, there are infinitely many
+  subextensions of degree $`m` exactly when $`K` has equal characteristic $`p` and $`p \mid m`.
+* {forward}`TauCeti.infinite_galoisSet_iff`: there are infinitely many labelled Galois sets of size
+  $`n` exactly when $`K` has equal characteristic $`p` and $`p \le n`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Remarque 1°.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Remarque 1°.
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §8.
+  number field discriminants*, IMRN *2007*, rnm052, §8.
 -/
 
 public section
@@ -54,8 +59,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **Finitely many subextensions of a given degree**: if `m` is nonzero in `K`, then
-`SeparableClosure K` has only finitely many subextensions of degree `m` over `K`. -/
+/-- *Finitely many subextensions of a given degree*: if {lean}`m` is nonzero in {lean}`K`, then
+{lean}`SeparableClosure K` has only finitely many subextensions of degree {lean}`m` over {lean}`K`.
+-/
 theorem finite_setOf_finrank_eq {m : ℕ} (hm : (m : K) ≠ 0) :
     {L : IntermediateField K (SeparableClosure K) | Module.finrank K L = m}.Finite := by
   have hm0 : m ≠ 0 := by
@@ -71,9 +77,10 @@ theorem finite_setOf_finrank_eq {m : ℕ} (hm : (m : K) ≠ 0) :
     exact Set.mem_biUnion (x := L.inertiaDegree) (Nat.mem_divisors.2 ⟨hdvd, hm0⟩)
       ⟨by rw [hL, Nat.mul_div_cancel' hdvd], rfl⟩
 
-/-- **The finiteness dichotomy for subextensions of a given degree**: for `0 < m`,
-`SeparableClosure K` has infinitely many subextensions of degree `m` over `K` exactly when `K`
-has equal characteristic `p`, the residue characteristic, and `p ∣ m`. -/
+/-- *The finiteness dichotomy for subextensions of a given degree*: for $`0 < m`,
+{lean}`SeparableClosure K` has infinitely many subextensions of degree {lean}`m` over {lean}`K`
+exactly when {lean}`K` has equal characteristic $`p`, the residue characteristic, and $`p \mid m`.
+-/
 theorem infinite_setOf_finrank_eq_iff {m : ℕ} (hm : 0 < m) :
     {L : IntermediateField K (SeparableClosure K) | Module.finrank K L = m}.Infinite ↔
       ringChar K = ringChar 𝓀[K] ∧ ringChar 𝓀[K] ∣ m := by
@@ -82,9 +89,9 @@ theorem infinite_setOf_finrank_eq_iff {m : ℕ} (hm : 0 < m) :
   rw [← natCast_eq_zero_iff_ringChar_eq_ringChar_residueField_and_dvd hm]
   exact not_not.1 fun hmK ↦ h (finite_setOf_finrank_eq hmK)
 
-/-- **The finiteness dichotomy for Galois sets**: there are infinitely many labelled Galois sets
-of size `n` over `K` exactly when `K` has equal characteristic `p`, the residue characteristic,
-and `p ≤ n`. -/
+/-- *The finiteness dichotomy for Galois sets*: there are infinitely many labelled Galois sets of
+size {lean}`n` over {lean}`K` exactly when {lean}`K` has equal characteristic $`p`, the residue
+characteristic, and $`p \le n`. -/
 theorem infinite_galoisSet_iff (n : ℕ) :
     Infinite (GaloisSet K n) ↔ ringChar K = ringChar 𝓀[K] ∧ ringChar 𝓀[K] ≤ n := by
   rw [← not_finite_iff_infinite, finite_galoisSet_iff]

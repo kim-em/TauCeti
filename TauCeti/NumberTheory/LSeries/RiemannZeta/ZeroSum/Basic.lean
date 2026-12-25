@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Multiplicity
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Window
 
+set_option doc.verso true
+
 /-!
 # Changing the height in the truncated zeta zero sum
 
 A bounded change of height adds only zeros in two short bands of the critical strip. The local
 zero count, with multiplicity, bounds the extra terms of the sharp Perron sum even when a zero
 lies exactly at the upper endpoint. This is the change-of-height argument in H. Davenport,
-*Multiplicative Number Theory*, 3rd ed., §17.
+_Multiplicative Number Theory_, 3rd ed., §17.
 -/
 
 public section
@@ -24,7 +26,7 @@ open Complex Finset Set
 namespace TauCeti.LFunctions
 
 /-- There is a uniform logarithmic bound for the completed zeta multiplicities in any
-finite subset of the band `|Im z - t| ≤ 1`. -/
+finite subset of the band $`|\operatorname{Im} z - t| \le 1`. -/
 theorem exists_sum_zetaZeroMult_le_of_abs_im_sub_le :
     ∃ C > (0 : ℝ), ∀ (t : ℝ) (s : Finset ℂ), (∀ z ∈ s, |z.im - t| ≤ 1) →
       (∑ z ∈ s, (zetaZeroMult z : ℝ)) ≤ C * Real.log (|t| + 2) := by
@@ -50,8 +52,8 @@ theorem exists_sum_zetaZeroMult_le_of_abs_im_sub_le :
       exact_mod_cast zetaZeroMult_eq_analyticOrderNatAt_riemannZeta (Gammaℝ_ne_zero_of_re_pos hre.1)
     _ ≤ C * Real.log (|t| + 2) := hC t
 
-/-- The completed zeta multiplicities with absolute ordinate in `(T, T + 1]` have total
-at most a constant times `log (T + 2)`, uniformly for `T ≥ 0`. -/
+/-- The completed zeta multiplicities with absolute ordinate in $`(T, T + 1]` have total
+at most a constant times $`\log (T + 2)`, uniformly for $`T \ge 0`. -/
 theorem exists_sum_zetaZeroMult_le_of_abs_im_mem_Ioc :
     ∃ C > (0 : ℝ), ∀ (T : ℝ) (s : Finset ℂ), 0 ≤ T →
       (∀ z ∈ s, |z.im| ∈ Ioc T (T + 1)) →
@@ -74,8 +76,8 @@ theorem exists_sum_zetaZeroMult_le_of_abs_im_mem_Ioc :
   rw [← Finset.sum_filter_add_sum_filter_not _ (fun z ↦ 0 ≤ z.im)]
   linarith
 
-/-- Moving the symmetric inclusive cutoff from `T` to `H ∈ [T,T+1]` changes the Perron zero sum
-by at most `C x log(T+2) / T`. Neither endpoint needs to avoid the zero ordinates. -/
+/-- Moving the symmetric inclusive cutoff from $`T` to $`H \in [T,T+1]` changes the Perron zero sum
+by at most $`C x \log(T+2) / T`. Neither endpoint needs to avoid the zero ordinates. -/
 theorem exists_norm_finsum_zetaZeroMult_mul_cpow_div_sub_le :
     ∃ C > (0 : ℝ), ∀ {x T H : ℝ}, 1 ≤ x → 0 < T → T ≤ H → H ≤ T + 1 →
       ‖(∑ᶠ z ∈ Icc (0 : ℝ) 1 ×ℂ Icc (-H) H, (zetaZeroMult z : ℂ) * ((x : ℂ) ^ z / z)) -

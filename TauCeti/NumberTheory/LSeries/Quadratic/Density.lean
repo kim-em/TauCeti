@@ -12,15 +12,18 @@ import Mathlib.Order.Interval.Set.Nat
 import TauCeti.Analysis.Asymptotics.Sum.ThresholdCount
 import TauCeti.NumberTheory.LSeries.Quadratic.ThetaTail.BadPrimes
 
+set_option doc.verso true
+
 /-!
 # Counting bad quadratic twists from theta-tail estimates
 
-This file turns the detection threshold from `ThetaTail/BadPrimes.lean` and a mean bound for
-Jacobi theta tails into an `O(x^(1 - δ/2))` count of bad primes up to `x`. The count is for the
-same set of primes used in the zero-free twist selection theorem.
+This file turns the detection threshold from
+{module}`TauCeti.NumberTheory.LSeries.Quadratic.ThetaTail.BadPrimes` and a mean bound for Jacobi
+theta tails into an $`O(x^{1 - \delta/2})` count of bad primes up to $`x`. The count is for the same
+set of primes used in the zero-free twist selection theorem.
 
-The reduction follows `New.zero_density_quadTwist` in lsernau/grh-lean (`72fead1`,
-`grh/src/Lib/Analytic/QuadraticTwist.lean`).
+The reduction follows the source's zero-density lemma for quadratic twists in lsernau/grh-lean
+(commit 72fead1, the source's quadratic twist file).
 -/
 
 public section
@@ -30,11 +33,11 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- In a residue class modulo `q` whose primes are `7 mod 8` and coprime to `q`, the mean bound
-`havg` for Jacobi theta tails gives an `O(x^(1 - δ/2))` count of bad primes up to `x`, a power
-saving when `δ > 0`. The count includes zeros of twists of all characters modulo `q`, not just
-the primitive ones. For `δ > 0`, zero detection is supplied by
-`eventually_exists_rpow_lt_quadraticTwistGaussianThetaTailIntegral_of_mem_quadraticTwistBadPrimes`.
+/-- In a residue class modulo {lean}`q` whose primes are $`7 \bmod 8` and coprime to {lean}`q`, the
+mean bound {lean}`havg` for Jacobi theta tails gives an $`O(x^{1 - \delta/2})` count of bad primes
+up to $`x`, a power saving when $`\delta > 0`. The count includes zeros of twists of all characters
+modulo {lean}`q`, not just the primitive ones. For $`\delta > 0`, zero detection is supplied by
+{name}`eventually_exists_rpow_lt_quadraticTwistGaussianThetaTailIntegral_of_mem_quadraticTwistBadPrimes`.
 -/
 theorem isBigO_ncard_quadraticTwistBadPrimes_of_thetaTails {q : ℕ} [NeZero q]
     {a : ZMod q} {δ H : ℝ}

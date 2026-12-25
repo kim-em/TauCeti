@@ -10,21 +10,24 @@ public import Mathlib.Order.Monotone.Basic
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exceptional pairs of Lawrence and Sawin
 
-The sequence starts at `(1, 5)` and replaces `(a, b)` by `(b, 4 * b + 1 - a)`.
-Its terms are precisely the ordered positive solutions to
-`a ^ 2 - 4 * a * b + b ^ 2 = a + b`. Replacing the larger entry by the other root
-of the same quadratic gives a descent on the smaller entry.
-In the exceptional threefold exterior-weight pattern, the two entries give the exterior
-exponent and its complement in the dimension of the defining representation.
-`exceptionalPair_succ_snd_add_fst` gives the additive form of the recurrence on `ℕ`.
+The sequence starts at $`(1, 5)` and replaces $`(a, b)` by $`(b, 4 \cdot b + 1 - a)`. Its terms are
+precisely the ordered positive solutions to $`a^2 - 4 \cdot a \cdot b + b^2 = a + b`. Replacing the
+larger entry by the other root of the same quadratic gives a descent on the smaller entry. In the
+exceptional threefold exterior-weight pattern, the two entries give the exterior exponent and its
+complement in the dimension of the defining representation.
+{forward (full := TauCeti.exceptionalPair_succ_snd_add_fst)}`exceptionalPair_succ_snd_add_fst` gives
+the additive form of the recurrence on $`\mathbb{N}`.
 
 ## References
 
-* B. Lawrence and W. Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*,
+* B. Lawrence and W. Sawin, _The Shafarevich conjecture for hypersurfaces in abelian varieties_,
   Lemma B.7 and the sequence preceding Theorem 3.5.
 -/
 
@@ -32,15 +35,15 @@ public section
 
 namespace TauCeti
 
-/-- Consecutive terms of the exceptional Pell sequence, indexed from the pair `(1, 5)`. -/
+/-- Consecutive terms of the exceptional Pell sequence, indexed from the pair $`(1, 5)`. -/
 def exceptionalPair (j : ℕ) : ℕ × ℕ :=
   (fun p : ℕ × ℕ => (p.2, 4 * p.2 + 1 - p.1))^[j] (1, 5)
 
-/-- The sequence starts at the pair of exponents `(1, 5)`. -/
+/-- The sequence starts at the pair of exponents $`(1, 5)`. -/
 @[simp] theorem exceptionalPair_zero : exceptionalPair 0 = (1, 5) := (rfl)
 
 /-- The next pair shifts the second entry to the first and uses the natural-number
-recurrence `4 * b + 1 - a` for the new second entry. -/
+recurrence $`4 \cdot b + 1 - a` for the new second entry. -/
 theorem exceptionalPair_succ (j : ℕ) : exceptionalPair (j + 1) =
     ((exceptionalPair j).2, 4 * (exceptionalPair j).2 + 1 - (exceptionalPair j).1) := by
   simp only [exceptionalPair, Function.iterate_succ_apply']
@@ -50,12 +53,12 @@ theorem exceptionalPair_succ (j : ℕ) : exceptionalPair (j + 1) =
     (exceptionalPair (j + 1)).1 = (exceptionalPair j).2 := by
   rw [exceptionalPair_succ]
 
-/-- The first successor of the seed is the pair `(5, 20)`. -/
+/-- The first successor of the seed is the pair $`(5, 20)`. -/
 @[simp] theorem exceptionalPair_one : exceptionalPair 1 = (5, 20) := by
   rw [exceptionalPair_succ, exceptionalPair_zero]
   decide
 
-/-- The second successor of the seed is the pair `(20, 76)`. -/
+/-- The second successor of the seed is the pair $`(20, 76)`. -/
 @[simp] theorem exceptionalPair_two : exceptionalPair 2 = (20, 76) := by
   rw [exceptionalPair_succ, exceptionalPair_one]
   decide

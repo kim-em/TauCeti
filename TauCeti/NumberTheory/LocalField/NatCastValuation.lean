@@ -15,67 +15,72 @@ import TauCeti.NumberTheory.Padics.PadicVal.Nat
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 -- Proof-only: the valuation of a valuative extension extends that of the base.
 import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized valuation of a natural number in a local field
 
-Let `K` be a nonarchimedean local field. The image of a natural number `n` under the canonical
-map `ℕ → K` lies in the ring of integers `𝒪[K]`, so its normalized valuation is a natural
-number as soon as it is defined, that is as soon as `(n : K) ≠ 0`. This file introduces that
-natural number,
+Let $`K` be a nonarchimedean local field. The image of a natural number $`n` under the canonical map
+$`\mathbb{N} \to K` lies in the ring of integers $`\mathcal{O}[K]`, so its normalized valuation is a
+natural number as soon as it is defined, that is as soon as $`(n : K) \ne 0`. This file introduces
+that natural number,
 
-`natCastValuation K n hn : ℕ`,
+$`\operatorname{natCastValuation}(K, n, hn) \in \mathbb{N}`,
 
 and its basic API.
 
-It is the quantity that measures how far `n` is from being invertible in `𝒪[K]`: it vanishes
-exactly when `(n : 𝒪[K])` is a unit, equivalently when the residue characteristic of `K` does
-not divide `n`. In particular it vanishes identically when `K` has positive characteristic, so
-it carries information only in mixed characteristic; there its value at the residue
-characteristic is the absolute ramification index of `K`.
+It is the quantity that measures how far $`n` is from being invertible in $`\mathcal{O}[K]`: it
+vanishes exactly when $`(n : \mathcal{O}[K])` is a unit, equivalently when the residue
+characteristic of $`K` does not divide $`n`. In particular it vanishes identically when $`K` has
+positive characteristic, so it carries information only in mixed characteristic; there its value at
+the residue characteristic is the absolute ramification index of $`K`.
 
 ## Main definitions
 
-* `TauCeti.natCastValuation`: the normalized valuation of the image of a natural number in a
-  nonarchimedean local field, as a natural number.
+* {forward}`TauCeti.natCastValuation`: the normalized valuation of the image of a natural number in
+  a nonarchimedean local field, as a natural number.
 
 ## Main results
 
-* `TauCeti.natCast_ne_zero_of_coprime_ringChar`: a natural number prime to the residue
-  characteristic is nonzero in `K`.
-* `TauCeti.natCast_ne_zero_of_residueField_natCast_ne_zero`: a natural number nonzero in the
-  residue field is nonzero in every nontrivial `K`-algebra.
-* `TauCeti.valuation_natCast_eq_one_of_residueField_natCast_ne_zero`: such a natural number has
-  valuation `1` in every valuative extension of `K`.
-* `TauCeti.normalizedValuation_natCast`: the characteristic equation, which also records that
-  the value is nonnegative.
-* `TauCeti.toAdd_normalizedValuation_natCast` and `TauCeti.valuation_natCast_eq_pow`: the
-  characteristic equation in the additive and multiplicative valuation conventions.
-* `TauCeti.natCastValuation_eq_zero_iff`: the vanishing criterion, in terms of invertibility in
-  `𝒪[K]`.
-* `TauCeti.natCastValuation_eq_zero_iff_not_dvd`: the vanishing criterion read off the residue
-  characteristic.
-* `TauCeti.natCastValuation_ne_zero_iff_ringChar_eq`: at a prime, the invariant is nonzero
+* {forward}`TauCeti.natCast_ne_zero_of_coprime_ringChar`: a natural number prime to the residue
+  characteristic is nonzero in $`K`.
+* {forward}`TauCeti.natCast_ne_zero_of_residueField_natCast_ne_zero`: a natural number nonzero in
+  the residue field is nonzero in every nontrivial $`K`-algebra.
+* {forward}`TauCeti.valuation_natCast_eq_one_of_residueField_natCast_ne_zero`: such a natural number
+  has valuation $`1` in every valuative extension of $`K`.
+* {forward}`TauCeti.normalizedValuation_natCast`: the characteristic equation, which also records
+  that the value is nonnegative.
+* {forward}`TauCeti.toAdd_normalizedValuation_natCast` and
+  {forward}`TauCeti.valuation_natCast_eq_pow`: the characteristic equation in the additive and
+  multiplicative valuation conventions.
+* {forward}`TauCeti.natCastValuation_eq_zero_iff`: the vanishing criterion, in terms of
+  invertibility in $`\mathcal{O}[K]`.
+* {forward}`TauCeti.natCastValuation_eq_zero_iff_not_dvd`: the vanishing criterion read off the
+  residue characteristic.
+* {forward}`TauCeti.natCastValuation_ne_zero_iff_ringChar_eq`: at a prime, the invariant is nonzero
   exactly when that prime is the residue characteristic.
-* `TauCeti.natCastValuation_eq_zero_of_ringChar_ne_zero`: in equal characteristic the invariant
-  is identically zero.
-* `TauCeti.natCastValuation_eq_padicValNat_mul`: `v_K(n) = v_p(n) v_K(p)` for the residue
-  characteristic `p`.
-* `TauCeti.natCastValuation_le_div_log_mul_log`: the logarithmic bound
-  `v_K(n) ≤ v_K(p) / log p * log n`.
-* `TauCeti.natCastValuation_lt_sub_one_mul_natCastValuation_ringChar_add_one`: the depth
-  condition of the deep-unit power lemmas holds at depth `v_K(p) + 1` for every prime.
-* `TauCeti.normalizedAbsoluteValue_natCast`: the normalized absolute value of `n` is
-  `q ^ (-natCastValuation K n hn)`.
-* `TauCeti.natCard_quotient_span_natCast`: correspondingly, `𝒪[K] ⧸ n 𝒪[K]` has
-  `q ^ natCastValuation K n hn` elements.
-* `TauCeti.IsDiscreteValuationRing.addVal_natCast`: the same valuation in the
+* {forward}`TauCeti.natCastValuation_eq_zero_of_ringChar_ne_zero`: in equal characteristic the
+  invariant is identically zero.
+* {forward}`TauCeti.natCastValuation_eq_padicValNat_mul`: $`v_K(n) = v_p(n) v_K(p)` for the residue
+  characteristic $`p`.
+* {forward}`TauCeti.natCastValuation_le_div_log_mul_log`: the logarithmic bound
+  $`v_K(n) \le v_K(p) / \log p \cdot \log n`.
+* {forward}`TauCeti.natCastValuation_lt_sub_one_mul_natCastValuation_ringChar_add_one`: the depth
+  condition of the deep-unit power lemmas holds at depth $`v_K(p) + 1` for every prime.
+* {forward}`TauCeti.normalizedAbsoluteValue_natCast`: the normalized absolute value of $`n` is
+  $`q^{-\operatorname{natCastValuation}(K, n, hn)}`.
+* {forward}`TauCeti.natCard_quotient_span_natCast`: correspondingly,
+  $`\mathcal{O}[K] / n \mathcal{O}[K]` has $`q^{\operatorname{natCastValuation}(K, n, hn)}`
+  elements.
+* {forward}`TauCeti.IsDiscreteValuationRing.addVal_natCast`: the same valuation in the
   discrete-valuation-ring convention.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
 -/
 
 public section
@@ -103,9 +108,9 @@ theorem natCast_ne_zero_of_residueField_natCast_ne_zero {A : Type*} [Semiring A]
   IsUnit.natCast_ne_zero_of_algebra (K := K) (natCast_ne_zero_of_isUnit
     ((IsLocalRing.residue_ne_zero_iff_isUnit _).1 (by rwa [map_natCast]))).isUnit
 
-/-- A natural number that is nonzero in the residue field of `K` has valuation `1` in every
-valuative extension `L` of `K`, being a unit of `𝒪[K]`. So it lies outside the maximal ideal of
-the valuation ring of `L`. -/
+/-- A natural number that is nonzero in the residue field of {lean}`K` has valuation $`1` in every
+valuative extension {lean}`L` of {lean}`K`, being a unit of $`\mathcal{O}[K]`. So it lies outside
+the maximal ideal of the valuation ring of {lean}`L`. -/
 theorem valuation_natCast_eq_one_of_residueField_natCast_ne_zero {L : Type*} [Field L]
     [ValuativeRel L] [Algebra K L] [ValuativeExtension K L] {n : ℕ} (hn : (n : 𝓀[K]) ≠ 0) :
     valuation L (n : L) = 1 := by
@@ -118,17 +123,17 @@ theorem valuation_natCast_eq_one_of_residueField_natCast_ne_zero {L : Type*} [Fi
 variable [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
 variable (K) in
-/-- The normalized valuation `v_K((n : K))` of the image of a natural number `n` in a
-nonarchimedean local field `K`, as a natural number. The proof `hn` that the image is nonzero
-is part of the input: in positive characteristic the image can vanish, and no junk value is
+/-- The normalized valuation $`v_K((n : K))` of the image of a natural number {lean}`n` in a
+nonarchimedean local field {lean}`K`, as a natural number. The proof {lean}`hn` that the image is
+nonzero is part of the input: in positive characteristic the image can vanish, and no junk value is
 assigned there. -/
 def natCastValuation (n : ℕ) (hn : (n : K) ≠ 0) : ℕ :=
   (Multiplicative.toAdd (normalizedValuation K (Units.mk0 (n : K) hn))).toNat
 
 variable (K) in
-/-- The characteristic equation of `natCastValuation`: it decodes the normalized valuation of
-`(n : K)`. The right-hand side expresses the valuation as the image of a natural number, so the
-equation also records that the image of `n` lies in `𝒪[K]`. -/
+/-- The characteristic equation of {name}`natCastValuation`: it decodes the normalized valuation of
+$`(n : K)`. The right-hand side expresses the valuation as the image of a natural number, so the
+equation also records that the image of {lean}`n` lies in $`\mathcal{O}[K]`. -/
 @[simp]
 theorem normalizedValuation_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     normalizedValuation K (Units.mk0 (n : K) hn)
@@ -140,7 +145,7 @@ theorem normalizedValuation_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
 
 variable (K) in
 /-- The additive normalized valuation of a nonzero natural-number cast is its
-`natCastValuation`. -/
+{name}`natCastValuation`. -/
 theorem toAdd_normalizedValuation_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     (normalizedValuation K (Units.mk0 (n : K) hn)).toAdd =
       (natCastValuation K n hn : ℤ) := by
@@ -148,7 +153,7 @@ theorem toAdd_normalizedValuation_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
   exact congrArg Multiplicative.toAdd (normalizedValuation_natCast K n hn)
 
 variable (K) in
-/-- The zero-preserving form of the characteristic equation of `natCastValuation`. -/
+/-- The zero-preserving form of the characteristic equation of {name}`natCastValuation`. -/
 @[simp]
 theorem normalizedValuationWithZero_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     normalizedValuationWithZero K (n : K) = WithZero.exp (natCastValuation K n hn : ℤ) := by
@@ -157,7 +162,7 @@ theorem normalizedValuationWithZero_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     ← WithZero.exp_eq_coe_ofAdd] at h
 
 variable (K) in
-/-- The vanishing criterion: the normalized valuation of `n` is zero exactly when `n` is
+/-- The vanishing criterion: the normalized valuation of {lean}`n` is zero exactly when {lean}`n` is
 invertible in the ring of integers. -/
 @[simp]
 theorem natCastValuation_eq_zero_iff (n : ℕ) (hn : (n : K) ≠ 0) :
@@ -167,21 +172,21 @@ theorem natCastValuation_eq_zero_iff (n : ℕ) (hn : (n : K) ≠ 0) :
     Nat.cast_eq_zero]
 
 variable (K) in
-/-- If `n` is invertible in the ring of integers then its normalized valuation vanishes. -/
+/-- If {lean}`n` is invertible in the ring of integers then its normalized valuation vanishes. -/
 theorem natCastValuation_eq_zero_of_isUnit {n : ℕ} (hn : (n : K) ≠ 0)
     (hn' : IsUnit (n : 𝒪[K])) : natCastValuation K n hn = 0 :=
   (natCastValuation_eq_zero_iff K n hn).mpr hn'
 
 variable (K) in
-/-- The vanishing criterion read off the residue field: the normalized valuation of `n` is zero
-exactly when the residue characteristic of `K` does not divide `n`. -/
+/-- The vanishing criterion read off the residue field: the normalized valuation of {lean}`n` is
+zero exactly when the residue characteristic of {lean}`K` does not divide {lean}`n`. -/
 theorem natCastValuation_eq_zero_iff_not_dvd (n : ℕ) (hn : (n : K) ≠ 0) :
     natCastValuation K n hn = 0 ↔ ¬ ringChar 𝓀[K] ∣ n := by
   rw [natCastValuation_eq_zero_iff, IsLocalRing.isUnit_natCast_iff_not_dvd]
 
 variable (K) in
-/-- For a prime `p`, the normalized valuation of `p` is nonzero exactly when `p` is the residue
-characteristic of `K`, that is, exactly when `K` is `p`-adic. -/
+/-- For a prime {lean}`p`, the normalized valuation of {lean}`p` is nonzero exactly when {lean}`p`
+is the residue characteristic of {lean}`K`, that is, exactly when {lean}`K` is {lean}`p`-adic. -/
 theorem natCastValuation_ne_zero_iff_ringChar_eq {p : ℕ} (hp : p.Prime) (hn : (p : K) ≠ 0) :
     natCastValuation K p hn ≠ 0 ↔ ringChar 𝓀[K] = p := by
   rw [ne_eq, natCastValuation_eq_zero_iff_not_dvd, not_not]
@@ -190,9 +195,9 @@ theorem natCastValuation_ne_zero_iff_ringChar_eq {p : ℕ} (hp : p.Prime) (hn : 
 
 variable (K) in
 /-- In equal characteristic the normalized valuation of a nonzero natural-number cast always
-vanishes: a natural number whose image in `K` is nonzero is prime to the characteristic, hence
-invertible in `𝒪[K]`. The invariant therefore carries information only in mixed characteristic,
-which is why the absolute ramification index is defined only there. -/
+vanishes: a natural number whose image in {lean}`K` is nonzero is prime to the characteristic, hence
+invertible in $`\mathcal{O}[K]`. The invariant therefore carries information only in mixed
+characteristic, which is why the absolute ramification index is defined only there. -/
 theorem natCastValuation_eq_zero_of_ringChar_ne_zero (hK : ringChar K ≠ 0) (n : ℕ)
     (hn : (n : K) ≠ 0) : natCastValuation K n hn = 0 := by
   have hp : (ringChar K).Prime := CharP.char_prime_of_ne_zero K hK
@@ -206,7 +211,7 @@ theorem natCastValuation_eq_zero_of_ringChar_ne_zero (hK : ringChar K ≠ 0) (n 
   exact (natCastValuation_eq_zero_iff K n hn).mpr (isCoprime_zero_left.mp hcop)
 
 variable (K) in
-/-- The normalized valuation of `1` vanishes. -/
+/-- The normalized valuation of $`1` vanishes. -/
 @[simp]
 theorem natCastValuation_one :
     natCastValuation K 1 (by simpa only [Nat.cast_one] using (one_ne_zero : (1 : K) ≠ 0)) = 0 := by
@@ -239,19 +244,22 @@ theorem natCastValuation_le_of_dvd {m n : ℕ} (hm : (m : K) ≠ 0) (hn : (n : K
   rw [natCastValuation_mul K hm hk]
   exact Nat.le_add_right _ _
 
-/-- **The depth condition beyond `v_K(n)`.** If `v_K(n) < i`, then every prime `p ∣ n` satisfies
-`v_K(p) < (p - 1) * i`, the depth condition of the deep-unit power lemmas
-`map_powMonoidHom_unitFiltration` and `disjoint_rootsOfUnity_unitFiltration` of
-`TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic`. -/
+/-- *The depth condition beyond $`v_K(n)`.* If $`v_K(n) < i`, then every prime $`p \mid n` satisfies
+$`v_K(p) < (p - 1) \cdot i`, the depth condition of the deep-unit power lemmas
+{name (scope := "TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic")}`TauCeti.map_powMonoidHom_unitFiltration`
+and
+{name (scope := "TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic")}`TauCeti.disjoint_rootsOfUnity_unitFiltration`
+of {module -checked}`TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic`. -/
 theorem natCastValuation_lt_sub_one_mul_of_lt_of_dvd {n i : ℕ} (hn : (n : K) ≠ 0)
     (hi : natCastValuation K n hn < i) {p : ℕ} (hp : p.Prime) (hpK : (p : K) ≠ 0) (hpn : p ∣ n) :
     natCastValuation K p hpK < (p - 1) * i :=
   (natCastValuation_le_of_dvd K hpK hn hpn).trans_lt <|
     hi.trans_le (Nat.le_mul_of_pos_left _ (Nat.sub_pos_of_lt hp.one_lt))
 
-/-- **The depth condition at `v_K(p) + 1`.** With `p` the residue characteristic, every prime
-`ℓ` satisfies `v_K(ℓ) < (ℓ - 1) * (v_K(p) + 1)`: at `ℓ = p` because `ℓ - 1 ≥ 1`, and at `ℓ ≠ p`
-because `v_K(ℓ) = 0`. So the deep-unit power lemmas apply at depth `v_K(p) + 1` for every
+/-- *The depth condition at $`v_K(p) + 1`.* With $`p` the residue characteristic, every prime
+{lean}`ℓ` satisfies $`v_K(\mathcal{l}) < (\mathcal{l} - 1) \cdot (v_K(p) + 1)`: at
+$`\mathcal{l} = p` because $`\mathcal{l} - 1 \ge 1`, and at $`\mathcal{l} \ne p` because
+$`v_K(\mathcal{l}) = 0`. So the deep-unit power lemmas apply at depth $`v_K(p) + 1` for every
 exponent. -/
 theorem natCastValuation_lt_sub_one_mul_natCastValuation_ringChar_add_one
     (hp : (ringChar 𝓀[K] : K) ≠ 0) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓK : (ℓ : K) ≠ 0) :
@@ -263,7 +271,7 @@ theorem natCastValuation_lt_sub_one_mul_natCastValuation_ringChar_add_one
     exact Nat.mul_pos (Nat.sub_pos_of_lt hℓ.one_lt) (Nat.succ_pos _)
 
 variable (K) in
-/-- In characteristic zero, the residue characteristic of `K` is nonzero in `K`. -/
+/-- In characteristic zero, the residue characteristic of {lean}`K` is nonzero in {lean}`K`. -/
 theorem natCast_ringChar_residueField_ne_zero [CharZero K] : (ringChar 𝓀[K] : K) ≠ 0 :=
   Nat.cast_ne_zero.mpr (CharP.char_is_prime 𝓀[K] _).ne_zero
 
@@ -283,8 +291,8 @@ theorem natCastValuation_pow {n : ℕ} (k : ℕ) (hn : (n : K) ≠ 0) :
     simpa only [pow_succ, ih, Nat.succ_mul] using natCastValuation_mul K hk hn
 
 variable (K) in
-/-- The normalized valuation of a natural number is its `p`-adic valuation times the normalized
-valuation of `p`, where `p` is the residue characteristic of `K`. -/
+/-- The normalized valuation of a natural number is its $`p`-adic valuation times the normalized
+valuation of $`p`, where $`p` is the residue characteristic of {lean}`K`. -/
 theorem natCastValuation_eq_padicValNat_mul {n : ℕ} (hn : (n : K) ≠ 0)
     (hp : (ringChar 𝓀[K] : K) ≠ 0) :
     natCastValuation K n hn =
@@ -307,8 +315,9 @@ theorem natCastValuation_eq_padicValNat_mul {n : ℕ} (hn : (n : K) ≠ 0)
   simp [Nat.padicValNat_def, Nat.multiplicity_mul (pow_ne_zero _ hp'.ne_zero) hm0,
     multiplicity_eq_zero_of_not_dvd hm]
 
-/-- Writing `p` for the residue characteristic, the normalized valuation of a natural number `n`
-is at most `v_K(p) / log p * log n`, because `v_K(n) = v_p(n) v_K(p)` and `p ^ v_p(n) ≤ n`. -/
+/-- Writing $`p` for the residue characteristic, the normalized valuation of a natural number
+{lean}`n` is at most $`v_K(p) / \log p \cdot \log n`, because $`v_K(n) = v_p(n) v_K(p)` and
+$`p^v_p(n) \le n`. -/
 theorem natCastValuation_le_div_log_mul_log {n : ℕ} (hn : (n : K) ≠ 0)
     (hp : (ringChar 𝓀[K] : K) ≠ 0) :
     (natCastValuation K n hn : ℝ) ≤
@@ -342,9 +351,9 @@ theorem span_natCast_eq_maximalIdeal_pow (n : ℕ) (hn : (n : K) ≠ 0) :
     Ideal.span_singleton_pow]
 
 variable (K) in
-/-- The quotient of `𝒪[K]` by a nonzero natural-number cast `n` has `q ^ v_K(n)` elements, where
-`q` is the order of the residue field: it is the inverse of the normalized absolute value of
-`n` (`TauCeti.normalizedAbsoluteValue_natCast`). -/
+/-- The quotient of $`\mathcal{O}[K]` by a nonzero natural-number cast {lean}`n` has $`q^v_K(n)`
+elements, where $`q` is the order of the residue field: it is the inverse of the normalized absolute
+value of {lean}`n` ({forward}`TauCeti.normalizedAbsoluteValue_natCast`). -/
 theorem natCard_quotient_span_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     Nat.card (𝒪[K] ⧸ Ideal.span {(n : 𝒪[K])}) = Nat.card 𝓀[K] ^ natCastValuation K n hn := by
   rw [span_natCast_eq_maximalIdeal_pow K n hn,
@@ -354,7 +363,7 @@ namespace IsDiscreteValuationRing
 
 variable (K) in
 /-- The additive valuation of a nonzero natural-number cast in the integer ring agrees with
-`natCastValuation` of its image in the field. -/
+{name}`natCastValuation` of its image in the field. -/
 @[simp] theorem addVal_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     _root_.IsDiscreteValuationRing.addVal 𝒪[K] (n : 𝒪[K]) =
       (natCastValuation K n hn : ℕ∞) := by
@@ -379,8 +388,9 @@ theorem valuation_natCast_eq_pow {π : 𝒪[K]} (hπ : Irreducible π) (n : ℕ)
   simpa only [Units.val_mk0, zpow_natCast] using h
 
 variable (K) in
-/-- The normalized absolute value of a natural number is `q ^ (-natCastValuation K n hn)`, where
-`q` is the cardinality of the residue field. -/
+/-- The normalized absolute value of a natural number is
+$`q^{-\operatorname{natCastValuation}(K, n, hn)}`, where $`q` is the cardinality of the residue
+field. -/
 @[simp]
 theorem normalizedAbsoluteValue_natCast (n : ℕ) (hn : (n : K) ≠ 0) :
     normalizedAbsoluteValue K (n : K)

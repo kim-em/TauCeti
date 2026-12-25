@@ -11,6 +11,8 @@ import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.LSeries.Deriv
 
+set_option doc.verso true
+
 /-!
 # Prime detection in a Gaussian logarithmic window
 
@@ -21,8 +23,12 @@ continuation minus the initial polynomial on the left, and an absolutely converg
 the right. The value at the center ultimately exceeds the boundary bound for a prime-free
 window when the residue denominator and window location are polynomially bounded.
 
-The normalization and two-arc argument are from `New.exists_prime_modEq_one_log_mem` in
-`Lib/Analytic/Primes.lean` of <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>.
+The normalization and two-arc argument are from
+[New.exists\_prime\_modEq\_one\_log\_mem][Primes-389] in [Lib/Analytic/Primes.lean][Primes] of
+{url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`.
+
+[Primes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
+[Primes-389]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L389
 -/
 
 public section
@@ -74,15 +80,15 @@ private theorem norm_gaussianWindow_boundary {X U : ℝ} {z F : ℂ} {S M : Fins
     rw [mul_add]
     exact (norm_add_le ..).trans (by linarith)
 
-/-- A Gaussian boundary estimate forces a prime of the prescribed residue class into the
-logarithmic window. Use disjoint finite index sets `S` (the initial part of the series) and `M`
-(the middle part, with log indices in the window). The numerator `F` is holomorphic inside the
-disk and continuous on its closure. On the right arc `Re z > 1 / U` it agrees with `z` times the
-Dirichlet series at `1 + z`, and at the center it has the residue value `1 / φ(q)`. On the left
-arc require a bound of `3 * U` for the Gaussian-weighted numerator after subtracting the initial
-part. On the right arc require a bound on the weighted tail outside `S ∪ M` and that the weighted
-middle sum would be bounded by `1` if `M` contained no primes of the prescribed class.
-The threshold for `X` depends only on `A`. -/
+/-- A Gaussian boundary estimate forces a prime of the prescribed residue class into the logarithmic
+window. Use disjoint finite index sets $`S` (the initial part of the series) and $`M` (the middle
+part, with log indices in the window). The numerator $`F` is holomorphic inside the disk and
+continuous on its closure. On the right arc $`\operatorname{Re} z > 1 / U` it agrees with $`z` times
+the Dirichlet series at $`1 + z`, and at the center it has the residue value $`1 / \varphi(q)`. On
+the left arc require a bound of $`3 \cdot U` for the Gaussian-weighted numerator after subtracting
+the initial part. On the right arc require a bound on the weighted tail outside $`S \cup M` and that
+the weighted middle sum would be bounded by $`1` if $`M` contained no primes of the prescribed
+class. The threshold for $`X` depends only on {lean}`A`. -/
 theorem eventually_exists_prime_log_mem_Icc_of_gaussian_bounds (A : ℕ) :
     ∀ᶠ X : ℝ in atTop, ∀ {U : ℝ} {q : ℕ}, q ≠ 0 → X ^ 2 ≤ U → U ≤ X ^ A →
       (q.totient : ℝ) ≤ X ^ A → ∀ (a : ZMod q) (S M : Finset ℕ), Disjoint S M →

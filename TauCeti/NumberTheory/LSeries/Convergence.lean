@@ -13,71 +13,75 @@ import Mathlib.NumberTheory.LSeries.Dirichlet
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary convergence of a Dirichlet series, and its abscissa
 
-Mathlib measures a Dirichlet series only through `LSeriesSummable`, which in `ℂ` is absolute
-convergence, and through the resulting `LSeries.abscissaOfAbsConv`.  A Dirichlet series can
-converge without converging absolutely, so the classical theory carries a second abscissa, lying
-to the left of the first.
+Mathlib measures a Dirichlet series only through {name}`LSeriesSummable`, which in $`\mathbb{C}` is
+absolute convergence, and through the resulting {name}`LSeries.abscissaOfAbsConv`. A Dirichlet
+series can converge without converging absolutely, so the classical theory carries a second
+abscissa, lying to the left of the first.
 
-`TauCeti.LSeriesConverges f s` says that the partial sums `∑_{n < N} f n / n ^ s` tend to a limit
-as `N → ∞`, the index being summed in its natural order, and `TauCeti.LSeries.abscissaOfConv f` is
-the infimum of the real points at which they do.  Abel summation bounds that abscissa by any
-exponent controlling the partial sums of the coefficients, and in particular turns ordinary
-convergence at one point into ordinary convergence at every point further to the right; so this
-infimum is again the edge of a half-plane of convergence, and the two abscissae satisfy
-`σ_c ≤ σ_a ≤ σ_c + 1`.
+{forward_lean}`TauCeti.LSeriesConverges f s` says that the partial sums $`\sum_{n < N} f n / n^s`
+tend to a limit as $`N \to \infty`, the index being summed in its natural order, and
+{forward_lean}`TauCeti.LSeries.abscissaOfConv f` is the infimum of the real points at which they do.
+Abel summation bounds that abscissa by any exponent controlling the partial sums of the
+coefficients, and in particular turns ordinary convergence at one point into ordinary convergence at
+every point further to the right; so this infimum is again the edge of a half-plane of convergence,
+and the two abscissae satisfy $`\sigma_c \le \sigma_a \le \sigma_c + 1`.
 
-The alternating coefficients `(-1) ^ n` show that the first inequality can be strict: their
-partial sums are bounded, so `σ_c ≤ 0`, while `σ_a = 1`.  For nonnegative coefficients, on the
+The alternating coefficients $`(-1)^n` show that the first inequality can be strict: their partial
+sums are bounded, so $`\sigma_c \le 0`, while $`\sigma_a = 1`. For nonnegative coefficients, on the
 other hand, the two abscissae agree, because at a real point the terms are then nonnegative reals,
-for which bounded partial sums and summability are the same condition.  This is the case a
-Landau-type singularity argument works in, so for such a series it does not matter which of the
-two abscissae is named.
+for which bounded partial sums and summability are the same condition. This is the case a
+Landau-type singularity argument works in, so for such a series it does not matter which of the two
+abscissae is named.
 
 ## Main results
 
-* `TauCeti.LSeriesConverges_iff_summable`, `TauCeti.LSeriesConverges_iff_tendsto`: ordinary
-  convergence is summability for `SummationFilter.conditional ℕ`, that is, convergence of the
-  partial sums.
-* `TauCeti.LSeriesConverges_of_sum_isBigO`: partial sums of the coefficients that are `O(n ^ r)`
-  give ordinary convergence on `Re s > r`.
-* `TauCeti.LSeriesConverges.of_re_lt_re`: ordinary convergence at `s` gives ordinary convergence
-  at every `s'` with `s.re < s'.re`, and
-  `TauCeti.LSeriesConverges_of_abscissaOfConv_lt_re`: the series converges on the open half-plane
-  to the right of `TauCeti.LSeries.abscissaOfConv`.
-* `TauCeti.LSeries.abscissaOfConv_le_of_sum_isBigO`: the same bound read off as an inequality
-  between the exponent and the abscissa.
-* `TauCeti.LSeries.abscissaOfConv_le_abscissaOfAbsConv` and
-  `TauCeti.LSeries.abscissaOfAbsConv_le_abscissaOfConv_add_one`: the classical comparisons
-  `σ_c ≤ σ_a ≤ σ_c + 1`.
-* `TauCeti.LSeries.abscissaOfConv_lt_abscissaOfAbsConv_neg_one_pow`: the two abscissae are
+* {forward}`TauCeti.LSeriesConverges_iff_summable`, {forward}`TauCeti.LSeriesConverges_iff_tendsto`:
+  ordinary convergence is summability for {lean}`SummationFilter.conditional ℕ`, that is,
+  convergence of the partial sums.
+* {forward}`TauCeti.LSeriesConverges_of_sum_isBigO`: partial sums of the coefficients that are
+  $`O(n^r)` give ordinary convergence on $`\operatorname{Re} s > r`.
+* {forward}`TauCeti.LSeriesConverges.of_re_lt_re`: ordinary convergence at $`s` gives ordinary
+  convergence at every $`s'` with $`\operatorname{Re} s < \operatorname{Re} s'`, and
+  {forward}`TauCeti.LSeriesConverges_of_abscissaOfConv_lt_re`: the series converges on the open
+  half-plane to the right of {forward}`TauCeti.LSeries.abscissaOfConv`.
+* {forward}`TauCeti.LSeries.abscissaOfConv_le_of_sum_isBigO`: the same bound read off as an
+  inequality between the exponent and the abscissa.
+* {forward}`TauCeti.LSeries.abscissaOfConv_le_abscissaOfAbsConv` and
+  {forward}`TauCeti.LSeries.abscissaOfAbsConv_le_abscissaOfConv_add_one`: the classical comparisons
+  $`\sigma_c \le \sigma_a \le \sigma_c + 1`.
+* {forward}`TauCeti.LSeries.abscissaOfConv_lt_abscissaOfAbsConv_neg_one_pow`: the two abscissae are
   different for the alternating coefficients.
-* `TauCeti.LSeries.norm_sum_Icc_neg_one_pow_add_one_le`: the partial sums of the alternating
-  coefficients `(-1) ^ (k + 1)` have norm at most `1`.
-* `TauCeti.LSeries.abscissaOfConv_eq_abscissaOfAbsConv_of_nonneg`: for nonnegative coefficients
-  they are equal, ordinary convergence at a real point being absolute there
-  (`TauCeti.LSeriesConverges_iff_LSeriesSummable_of_nonneg`).
-* `TauCeti.LSeries.abscissaOfAbsConv_eq_of_LSeriesSummable_iff`: a series that converges
-  absolutely exactly on `Re s > a` has abscissa of absolute convergence `a`.
-* `TauCeti.one_lt_re_two_mul`: doubling preserves the half-plane `Re s > 1`, as needed to
-  evaluate `ζ(2s)` alongside `ζ(s)`.
+* {forward}`TauCeti.LSeries.norm_sum_Icc_neg_one_pow_add_one_le`: the partial sums of the
+  alternating coefficients $`(-1)^{k + 1}` have norm at most $`1`.
+* {forward}`TauCeti.LSeries.abscissaOfConv_eq_abscissaOfAbsConv_of_nonneg`: for nonnegative
+  coefficients they are equal, ordinary convergence at a real point being absolute there
+  ({forward}`TauCeti.LSeriesConverges_iff_LSeriesSummable_of_nonneg`).
+* {forward}`TauCeti.LSeries.abscissaOfAbsConv_eq_of_LSeriesSummable_iff`: a series that converges
+  absolutely exactly on $`\operatorname{Re} s > a` has abscissa of absolute convergence $`a`.
+* {forward}`TauCeti.one_lt_re_two_mul`: doubling preserves the half-plane
+  $`\operatorname{Re} s > 1`, as needed to evaluate $`\zeta(2s)` alongside $`\zeta(s)`.
 
 ## References
 
-* [G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*][tenenbaum1995],
+* {cite "tenenbaum1995"}[G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_],
   Chapter II.1.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §2.
 
 The statements and their proofs are modelled on Mathlib's treatment of the abscissa of absolute
-convergence in `Mathlib/NumberTheory/LSeries/Convergence.lean`; the reduction of a coefficient
-sequence to one vanishing at `0` is the device used by `LSeriesSummable_of_sum_norm_bigO` in
-`Mathlib/NumberTheory/LSeries/SumCoeff.lean`.
-The Abel-summation proof of `TauCeti.LSeriesConverges_of_sum_isBigO` adapts the proof of
-`LSeries_eq_mul_integral` in `Mathlib/NumberTheory/LSeries/SumCoeff.lean`, extended to arbitrary
-real `r`.
+convergence in {module}`Mathlib.NumberTheory.LSeries.Convergence`; the reduction of a coefficient
+sequence to one vanishing at $`0` is the device used by
+{name (scope := "Mathlib.NumberTheory.LSeries.SumCoeff")}`LSeriesSummable_of_sum_norm_bigO` in
+{module -checked}`Mathlib.NumberTheory.LSeries.SumCoeff`. The Abel-summation proof of
+{forward}`TauCeti.LSeriesConverges_of_sum_isBigO` adapts the proof of
+{name (scope := "Mathlib.NumberTheory.LSeries.SumCoeff")}`LSeries_eq_mul_integral` in
+{module -checked}`Mathlib.NumberTheory.LSeries.SumCoeff`, extended to arbitrary real $`r`.
 -/
 
 public section
@@ -89,20 +93,22 @@ open scoped ComplexOrder Topology
 
 variable {f : ℕ → ℂ} {s s' : ℂ}
 
-/-- If `Re s > 1`, then `Re (2 * s) > 1`: doubling keeps a point of the half-plane `Re s > 1`,
-where the Riemann zeta series converges absolutely, inside that half-plane. -/
+/-- If $`\operatorname{Re} s > 1`, then $`\operatorname{Re} (2 \cdot s) > 1`: doubling keeps a point
+of the half-plane $`\operatorname{Re} s > 1`, where the Riemann zeta series converges absolutely,
+inside that half-plane. -/
 theorem one_lt_re_two_mul (hs : 1 < s.re) : 1 < (2 * s).re := by
   simp only [Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
   linarith
 
-/-- **Ordinary convergence of a Dirichlet series.**  The partial sums `∑_{n < N} f n / n ^ s`,
+/-- *Ordinary convergence of a Dirichlet series.*  The partial sums $`\sum_{n < N} f n / n^s`,
 taken in the natural order of the index, tend to a limit.
 
 This is summability of the terms for the conditional summation filter
-`SummationFilter.conditional ℕ`, whose limits are taken along the partial sums over `range N`
-(`TauCeti.LSeriesConverges_iff_tendsto`).  It is weaker than `LSeriesSummable f s`, which is
-summability for the unconditional filter and in `ℂ` amounts to absolute convergence; an absolutely
-convergent series converges (`LSeriesSummable.LSeriesConverges`). -/
+{lean}`SummationFilter.conditional ℕ`, whose limits are taken along the partial sums over
+{forward_lean}`range N` ({forward}`TauCeti.LSeriesConverges_iff_tendsto`). It is weaker than
+{lean}`LSeriesSummable f s`, which is summability for the unconditional filter and in $`\mathbb{C}`
+amounts to absolute convergence; an absolutely convergent series converges
+({forward}`LSeriesSummable.LSeriesConverges`). -/
 def LSeriesConverges (f : ℕ → ℂ) (s : ℂ) : Prop :=
   Summable (LSeries.term f s) (SummationFilter.conditional ℕ)
 
@@ -112,7 +118,7 @@ theorem LSeriesConverges_iff_summable :
   Iff.rfl
 
 /-- Ordinary convergence of a Dirichlet series is convergence of its partial sums
-`∑_{n < N} f n / n ^ s`. -/
+$`\sum_{n < N} f n / n^s`. -/
 theorem LSeriesConverges_iff_tendsto : LSeriesConverges f s ↔
     ∃ L : ℂ, Tendsto (fun N ↦ ∑ n ∈ range N, LSeries.term f s n) atTop (𝓝 L) :=
   summable_conditional_nat_iff
@@ -128,8 +134,8 @@ theorem LSeriesConverges_congr {g : ℕ → ℂ} (s : ℂ) (h : ∀ {n}, n ≠ 0
     LSeriesConverges f s ↔ LSeriesConverges g s := by
   rw [LSeriesConverges, LSeriesConverges, funext (LSeries.term_congr h s)]
 
-/-- The Abel-summation core of `TauCeti.LSeriesConverges_of_sum_isBigO`, for a sequence already
-vanishing at `0`. -/
+/-- The Abel-summation core of {forward}`TauCeti.LSeriesConverges_of_sum_isBigO`, for a sequence
+already vanishing at $`0`. -/
 private theorem LSeriesConverges_of_sum_isBigO_aux (hf : f 0 = 0) {r : ℝ}
     (hO : (fun n : ℕ ↦ ∑ k ∈ Icc 0 n, f k) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ r)
     (hs : r < s.re) : LSeriesConverges f s := by
@@ -166,14 +172,14 @@ private theorem LSeriesConverges_of_sum_isBigO_aux (hf : f 0 = 0) {r : ℝ}
   rw [Nat.range_succ_eq_Icc_zero]
   exact Finset.sum_congr rfl fun k _ ↦ by simp [hg, LSeries.term_def₀ hf, mul_comm]
 
-/-- **Ordinary convergence from a bound on the partial sums of the coefficients.**  If
-`∑_{1 ≤ k ≤ n} f k` is `O(n ^ r)`, then the Dirichlet series of `f` converges at
-every `s` with `Re s > r`.
+/-- *Ordinary convergence from a bound on the partial sums of the coefficients.*  If
+$`\sum_{1 \le k \le n} f k` is $`O(n^r)`, then the Dirichlet series of {lean}`f` converges at
+every {lean}`s` with $`\operatorname{Re} s > r`.
 
-This is the criterion that produces a half-plane of ordinary convergence.  Abel summation against
-the multiplier `t ↦ t ^ (-s)` turns the partial sums into a boundary term, which tends to `0`
-because `Re s > r`, plus an integral whose integrand is dominated by the integrable majorant
-`t ^ (r - Re s - 1)`. -/
+This is the criterion that produces a half-plane of ordinary convergence. Abel summation against the
+multiplier $`t \mapsto t^{-s}` turns the partial sums into a boundary term, which tends to $`0`
+because $`\operatorname{Re} s > r`, plus an integral whose integrand is dominated by the integrable
+majorant $`t^{r - \operatorname{Re} s - 1}`. -/
 theorem LSeriesConverges_of_sum_isBigO {r : ℝ}
     (hO : (fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ r)
     (hs : r < s.re) : LSeriesConverges f s := by
@@ -185,17 +191,18 @@ theorem LSeriesConverges_of_sum_isBigO {r : ℝ}
     fun hn ↦ ite_eq_right hn).mp
     (LSeriesConverges_of_sum_isBigO_aux (by simp) (by simpa only [hsum] using hO) hs)
 
-/-- Iterating the Dirichlet term: dividing the terms at `s` by `n ^ t` gives the terms
-at `s + t`. -/
+/-- Iterating the Dirichlet term: dividing the terms at {lean}`s` by $`n^t` gives the terms
+at $`s + t`. -/
 @[simp] theorem LSeries.term_term (f : ℕ → ℂ) (s t : ℂ) (n : ℕ) :
     LSeries.term (LSeries.term f s) t n = LSeries.term f (s + t) n := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · simp [LSeries.term_of_ne_zero hn, Complex.cpow_add _ _ (Nat.cast_ne_zero.mpr hn), div_div]
 
-/-- **A Dirichlet series converges on a half-plane.**  Ordinary convergence at `s` forces ordinary
-convergence at every point strictly to the right of `s`: the partial sums of the terms at `s` are
-bounded, which is `TauCeti.LSeriesConverges_of_sum_isBigO` with exponent `0`. -/
+/-- *A Dirichlet series converges on a half-plane.* Ordinary convergence at {lean}`s` forces
+ordinary convergence at every point strictly to the right of {lean}`s`: the partial sums of the
+terms at {lean}`s` are bounded, which is {name}`TauCeti.LSeriesConverges_of_sum_isBigO` with
+exponent $`0`. -/
 theorem LSeriesConverges.of_re_lt_re (h : LSeriesConverges f s) (hs : s.re < s'.re) :
     LSeriesConverges f s' := by
   obtain ⟨L, hL⟩ := LSeriesConverges_iff_tendsto.mp h
@@ -208,10 +215,10 @@ theorem LSeriesConverges.of_re_lt_re (h : LSeriesConverges f s) (hs : s.re < s'.
   have h' := LSeriesConverges_of_sum_isBigO (s := s' - s) hO (by simpa using hs)
   rwa [LSeriesConverges, funext (LSeries.term_term f s (s' - s)), add_sub_cancel] at h'
 
-/-- **The abscissa of ordinary convergence** of the L-series of `f`: the infimum of the real
-points at which the partial sums of the series converge.  The series converges at every `s` with
-`Re s` above it (`TauCeti.LSeriesConverges_of_abscissaOfConv_lt_re`), and it lies below the
-abscissa of absolute convergence. -/
+/-- *The abscissa of ordinary convergence* of the L-series of {lean}`f`: the infimum of the real
+points at which the partial sums of the series converge. The series converges at every $`s` with
+$`\operatorname{Re} s` above it ({forward}`TauCeti.LSeriesConverges_of_abscissaOfConv_lt_re`), and
+it lies below the abscissa of absolute convergence. -/
 noncomputable def LSeries.abscissaOfConv (f : ℕ → ℂ) : EReal :=
   sInf <| Real.toEReal '' {x : ℝ | LSeriesConverges f x}
 
@@ -222,21 +229,21 @@ theorem abscissaOfConv_congr {g : ℕ → ℂ} (h : ∀ {n}, n ≠ 0 → f n = g
     abscissaOfConv f = abscissaOfConv g :=
   congrArg sInf <| congrArg _ <| Set.ext fun x ↦ LSeriesConverges_congr x h
 
-/-- If the series converges at every real point above `x`, its abscissa of ordinary convergence is
-at most `x`. -/
+/-- If the series converges at every real point above {lean}`x`, its abscissa of ordinary
+convergence is at most {lean}`x`. -/
 theorem abscissaOfConv_le_of_forall_lt_LSeriesConverges {x : EReal}
     (h : ∀ y : ℝ, x < y → LSeriesConverges f y) : abscissaOfConv f ≤ x :=
   le_of_forall_gt_imp_ge_of_dense fun _ hc ↦ by
     obtain ⟨y, hxy, hyc⟩ := EReal.exists_between_coe_real hc
     exact (sInf_le (Set.mem_image_of_mem _ (h y hxy)) : abscissaOfConv f ≤ y).trans hyc.le
 
-/-- **The ordinary abscissa lies to the left of the absolute one.** -/
+/-- *The ordinary abscissa lies to the left of the absolute one.* -/
 theorem abscissaOfConv_le_abscissaOfAbsConv (f : ℕ → ℂ) :
     abscissaOfConv f ≤ _root_.LSeries.abscissaOfAbsConv f :=
   sInf_le_sInf <| Set.image_mono fun _ hx ↦ hx.LSeriesConverges
 
-/-- Partial sums of the coefficients that are `O(n ^ r)` bound the abscissa of ordinary
-convergence by `r`. -/
+/-- Partial sums of the coefficients that are $`O(n^r)` bound the abscissa of ordinary
+convergence by {lean}`r`. -/
 theorem abscissaOfConv_le_of_sum_isBigO {r : ℝ}
     (hO : (fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ r) :
     abscissaOfConv f ≤ r :=
@@ -253,7 +260,8 @@ theorem LSeriesConverges_of_abscissaOfConv_lt_re
     simpa [LSeries.abscissaOfConv, sInf_lt_iff] using hs
   exact hy.of_re_lt_re (by simpa using hys)
 
-/-- Ordinary convergence at `s` bounds the abscissa of ordinary convergence by `Re s`. -/
+/-- Ordinary convergence at {lean}`s` bounds the abscissa of ordinary convergence by
+$`\operatorname{Re} s`. -/
 theorem LSeriesConverges.abscissaOfConv_le (h : LSeriesConverges f s) :
     LSeries.abscissaOfConv f ≤ s.re :=
   LSeries.abscissaOfConv_le_of_forall_lt_LSeriesConverges fun _ hy ↦
@@ -261,8 +269,8 @@ theorem LSeriesConverges.abscissaOfConv_le (h : LSeriesConverges f s) :
 
 namespace LSeries
 
-/-- **The two abscissae differ by at most one.**  Where the series converges its terms are
-bounded, so `‖f n‖ = O(n ^ x)` for every real `x` above the ordinary abscissa. -/
+/-- *The two abscissae differ by at most one.*  Where the series converges its terms are
+bounded, so $`\|f n\| = O(n^x)` for every real $`x` above the ordinary abscissa. -/
 theorem abscissaOfAbsConv_le_abscissaOfConv_add_one (f : ℕ → ℂ) :
     _root_.LSeries.abscissaOfAbsConv f ≤ abscissaOfConv f + 1 := by
   refine _root_.LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable' fun y hy ↦ ?_
@@ -287,15 +295,15 @@ end LSeries
 
 namespace LSeries
 
-/-- The partial sums `∑_{1 ≤ k ≤ n} (-1) ^ (k + 1)` of the alternating coefficients have norm at
-most `1`, being `0` or `1` by `Finset.sum_Icc_neg_one_pow_add_one`. -/
+/-- The partial sums $`\sum_{1 \le k \le n} (-1)^{k + 1}` of the alternating coefficients have norm
+at most $`1`, being $`0` or $`1` by {name}`Finset.sum_Icc_neg_one_pow_add_one`. -/
 theorem norm_sum_Icc_neg_one_pow_add_one_le {R : Type*} [SeminormedRing R] [NormOneClass R]
     (n : ℕ) : ‖∑ k ∈ Icc 1 n, (-1 : R) ^ (k + 1)‖ ≤ 1 := by
   rw [Finset.sum_Icc_neg_one_pow_add_one]
   split_ifs <;> simp
 
 /-- The alternating coefficients have bounded partial sums, so their Dirichlet series converges
-for `Re s > 0`. -/
+for $`\operatorname{Re} s > 0`. -/
 theorem abscissaOfConv_neg_one_pow_le_zero :
     abscissaOfConv (fun n ↦ (-1 : ℂ) ^ n) ≤ 0 := by
   have hsum (n : ℕ) : ‖∑ k ∈ Icc 1 n, (-1 : ℂ) ^ k‖ ≤ 1 := by
@@ -313,8 +321,8 @@ theorem abscissaOfAbsConv_neg_one_pow :
   rw [← _root_.LSeries.abscissaOfAbsConv_one]
   exact congrArg sInf (congrArg _ (Set.ext h))
 
-/-- **The two abscissae can be different.**  For the alternating coefficients the ordinary
-abscissa is at most `0` while the absolute one is `1`. -/
+/-- *The two abscissae can be different.*  For the alternating coefficients the ordinary
+abscissa is at most $`0` while the absolute one is $`1`. -/
 theorem abscissaOfConv_lt_abscissaOfAbsConv_neg_one_pow :
     abscissaOfConv (fun n ↦ (-1 : ℂ) ^ n) <
       _root_.LSeries.abscissaOfAbsConv (fun n ↦ (-1 : ℂ) ^ n) := by
@@ -325,8 +333,8 @@ end LSeries
 
 /-! ### Nonnegative coefficients -/
 
-/-- **For coefficients nonnegative away from the ignored index zero, convergence at a real point
-is absolute.**  The terms are then nonnegative reals, so their partial sums converge exactly when
+/-- *For coefficients nonnegative away from the ignored index zero, convergence at a real point
+is absolute.*  The terms are then nonnegative reals, so their partial sums converge exactly when
 they are bounded. -/
 theorem LSeriesConverges_iff_LSeriesSummable_of_nonneg
     (ha : ∀ n, n ≠ 0 → 0 ≤ f n) (x : ℝ) :
@@ -343,7 +351,7 @@ theorem LSeriesConverges_iff_LSeriesSummable_of_nonneg
 
 namespace LSeries
 
-/-- **For coefficients nonnegative away from the ignored index zero the two abscissae agree.**
+/-- *For coefficients nonnegative away from the ignored index zero the two abscissae agree.*
 A Dirichlet series with nonnegative coefficients therefore has a single half-plane of convergence,
 and the abscissa appearing in Landau's theorem is the ordinary one as well as the absolute one. -/
 theorem abscissaOfConv_eq_abscissaOfAbsConv_of_nonneg (ha : ∀ n, n ≠ 0 → 0 ≤ f n) :
@@ -351,8 +359,8 @@ theorem abscissaOfConv_eq_abscissaOfAbsConv_of_nonneg (ha : ∀ n, n ≠ 0 → 0
   congrArg sInf (congrArg _
     (Set.ext fun x ↦ LSeriesConverges_iff_LSeriesSummable_of_nonneg ha x))
 
-/-- A Dirichlet series that converges absolutely exactly on `Re s > a` has abscissa of absolute
-convergence `a`. -/
+/-- A Dirichlet series that converges absolutely exactly on $`\operatorname{Re} s > a` has abscissa
+of absolute convergence {lean}`a`. -/
 theorem abscissaOfAbsConv_eq_of_LSeriesSummable_iff {a : ℝ}
     (h : ∀ s : ℂ, LSeriesSummable f s ↔ a < s.re) : _root_.LSeries.abscissaOfAbsConv f = a := by
   refine le_antisymm (_root_.LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun y hy ↦

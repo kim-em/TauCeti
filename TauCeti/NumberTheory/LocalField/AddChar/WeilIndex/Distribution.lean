@@ -14,46 +14,53 @@ import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.AddChar
 import TauCeti.Topology.Algebra.QuadraticForm.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weil index as the scalar in the Fourier transform of `ψ ∘ Q`
+# The Weil index as the scalar in the Fourier transform of $`\psi \circ Q`
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial continuous additive character of `K`,
-`Q` a quadratic form on `K^ι` with nondegenerate polar form `B_Q` of Gram matrix `A`, and `dx` the
-product of the self-dual measures of `ψ`. The function `ψ ∘ Q` is not integrable, but it defines a
-distribution on the Schwartz–Bruhat space of locally constant compactly supported functions, and
-its Fourier transform for the positive kernel `ψ (x · y)` is
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial continuous additive character of
+$`K`, $`Q` a quadratic form on $`K^{\iota}` with nondegenerate polar form $`B_Q` of Gram matrix
+$`A`, and $`dx` the product of the self-dual measures of $`\psi`. The function $`\psi \circ Q` is
+not integrable, but it defines a distribution on the Schwartz–Bruhat space of locally constant
+compactly supported functions, and its Fourier transform for the positive kernel $`\psi (x \cdot y)`
+is
 
-`γ_ψ(Q) |det A|^{-1/2} ψ (-Q (A⁻¹ y))`,
+$`\gamma_{\psi}(Q) |\det A|^{-1/2} \psi (-Q (A^{-1} y))`,
 
-that is, for every Schwartz–Bruhat function `f` with transform `f^ (x) = ∫ ψ (x · y) f y dy`,
+that is, for every Schwartz–Bruhat function $`f` with transform
+$`\hat{f}(x) = \int \psi(x \cdot y) f(y) \, dy`,
 
-`∫ ψ (Q x) f^ (x) dx = γ_ψ(Q) |det A|^{-1/2} ∫ ψ (-Q (A⁻¹ y)) f y dy`
+$`\int \psi(Q(x)) \hat{f}(x) \, dx = \gamma_{\psi}(Q) |\det A|^{-1/2} \int \psi(-Q(A^{-1} y)) f(y) \, dy`
 
-(`AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul`). Here `f^` is Mathlib's
-`VectorFourier.fourierIntegral` for the character `ψ⁻¹` and the dot product, whose kernel
-`ψ⁻¹ (-(y · x))` is `ψ (x · y)` (`VectorFourier.fourierIntegral_inv_dotProductBilin` in
-`TauCeti/Analysis/Fourier/CharacterAnnihilator.lean`).
+({forward}`AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul`). Here $`\hat{f}` is Mathlib's
+{name}`VectorFourier.fourierIntegral` for the character $`\psi^{-1}` and the dot product, whose
+kernel $`\psi^{-1} (-(y \cdot x))` is $`\psi (x \cdot y)`
+({name}`VectorFourier.fourierIntegral_inv_dotProductBilin` in
+{module}`TauCeti.Analysis.Fourier.CharacterAnnihilator`).
 
-The proof completes the square. The transform `f^` has compact support
-(`VectorFourier.hasCompactSupport_fourierIntegral_of_isLocallyConstant`), so the left side is an
-integral over a large box `L = (P ^ m)^ι`, and Mathlib's swap of a Fourier transform across a
-product integral (`VectorFourier.integral_fourierIntegral_smul_eq_flip`) moves the `y` integral
-outside. For `z = A⁻¹ y` the dot product `x · y` is `B_Q (x, z)`
-(`LinearMap.BilinForm.apply_inv_toMatrix'_mulVec`), so `Q x + x · y = Q (x + z) - Q z`
-(`QuadraticMap.map_add_inv_toMatrix'_mulVec`), and when `z ∈ L` translation invariance gives
-`∫_L ψ (Q x + x · y) dx = ψ (-Q z) ∫_L ψ (Q x) dx`. Taking `L` large enough to contain `A⁻¹` of
-the support of `f` and for `∫_L ψ ∘ Q` to be the stable Gauss integral `γ_ψ(Q) |det A|^{-1/2}`
-(`AddChar.exists_quadraticGaussIntegral_eq_weilIndex_mul`) gives the formula.
+The proof completes the square. The transform $`\hat{f}` has compact support
+({name}`VectorFourier.hasCompactSupport_fourierIntegral_of_isLocallyConstant`), so the left side is
+an integral over a large box $`L = (P^m)^{\iota}`, and Mathlib's swap of a Fourier transform across
+a product integral ({name}`VectorFourier.integral_fourierIntegral_smul_eq_flip`) moves the $`y`
+integral outside. For $`z = A^{-1} y` the dot product $`x \cdot y` is $`B_Q (x, z)`
+({name}`LinearMap.BilinForm.apply_inv_toMatrix'_mulVec`), so $`Q x + x \cdot y = Q (x + z) - Q z`
+({name}`QuadraticMap.map_add_inv_toMatrix'_mulVec`), and when $`z \in L` translation invariance
+gives $`\int_L \psi(Q(x) + x \cdot y) \, dx = \psi(-Q(z)) \int_L \psi(Q(x)) \, dx`. Taking $`L`
+large enough to contain $`A^{-1}` of the support of $`f` and for $`\int_L \psi \circ Q` to be the
+stable Gauss integral $`\gamma_{\psi}(Q) |\det A|^{-1/2}`
+({name}`AddChar.exists_quadraticGaussIntegral_eq_weilIndex_mul`) gives the formula.
 
 ## Main results
 
-* `AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul`: the Fourier transform of the
-  distribution `ψ ∘ Q` is `γ_ψ(Q) |det A|^{-1/2} ψ (-Q (A⁻¹ y))`.
+* {forward}`AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul`: the Fourier transform of the
+  distribution $`\psi \circ Q` is $`\gamma_{\psi}(Q) |\det A|^{-1/2} \psi (-Q (A^{-1} y))`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211,
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211,
   I.§14, Théorème 2.
 -/
 
@@ -67,8 +74,8 @@ namespace AddChar
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι] {ψ : AddChar K Circle}
   {Q : QuadraticForm K (ι → K)}
 
-/-- Completing the square: for `z = A⁻¹ y`, with `A` the Gram matrix of the nondegenerate polar
-form of `Q`, `ψ (Q x) ψ (x · y) = ψ (Q (x + z)) ψ (-Q z)`. -/
+/-- Completing the square: for $`z = A^{-1} y`, with $`A` the Gram matrix of the nondegenerate polar
+form of {lean}`Q`, $`\psi(Q(x)) \psi(x \cdot y) = \psi(Q(x + z)) \psi(-Q(z))`. -/
 private theorem char_mul_char_dotProduct_eq (hQ : (QuadraticMap.polarBilin Q).Nondegenerate)
     (x y : ι → K) :
     (ψ (Q x) : ℂ) * ψ (x ⬝ᵥ y) =
@@ -84,8 +91,9 @@ private theorem char_mul_char_dotProduct_eq (hQ : (QuadraticMap.polarBilin Q).No
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] [MeasurableSpace K]
   [BorelSpace K]
 
-/-- Completing the square on a compact open subgroup: if `L` contains `A⁻¹ y`, translating `L` by
-`A⁻¹ y` gives `∫_L ψ (Q x) ψ (x · y) dx = ψ (-Q (A⁻¹ y)) ∫_L ψ (Q x) dx`. -/
+/-- Completing the square on a compact open subgroup: if {lean}`L` contains $`A^{-1} y`, translating
+{lean}`L` by $`A^{-1} y` gives
+$`\int_L \psi(Q(x)) \psi(x \cdot y) \, dx = \psi(-Q(A^{-1} y)) \int_L \psi(Q(x)) \, dx`. -/
 private theorem setIntegral_char_mul_char_dotProduct
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) (L : AddSubgroup (ι → K)) {y : ι → K}
     (hy : (LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin Q))⁻¹ *ᵥ y ∈ L) :
@@ -100,8 +108,9 @@ private theorem setIntegral_char_mul_char_dotProduct
   exact setIntegral_add_left_eq_self_of_mem (fun x ↦ (ψ (Q x) : ℂ)) hy
 
 omit [DecidableEq ι] in
-/-- Fubini on a compact set `L` containing the support of `f^`: by Mathlib's swap of a Fourier
-transform across a product integral, `∫ ψ (Q x) f^ (x) dx = ∫ f y ∫_L ψ (Q x) ψ (x · y) dx dy`. -/
+/-- Fubini on a compact set {lean}`L` containing the support of $`\hat{f}`: by Mathlib's swap of a
+Fourier transform across a product integral,
+$`\int \psi(Q(x)) \hat{f}(x) \, dx = \int f(y) \int_L \psi(Q(x)) \psi(x \cdot y) \, dx \, dy`. -/
 private theorem integral_mul_fourierIntegral_eq_integral_mul_setIntegral (hψ : Continuous ψ)
     {f : (ι → K) → ℂ} (hf : Integrable f (Measure.pi fun _ : ι ↦ ψ.selfDualMeasure))
     {L : Set (ι → K)} (hL : IsCompact L)
@@ -139,11 +148,13 @@ private theorem integral_mul_fourierIntegral_eq_integral_mul_setIntegral (hψ : 
         · simp [indicator_of_mem hx, Circle.smul_def, dotProduct_comm y, mul_comm]
         · simp [indicator_of_notMem hx]
 
-/-- **The Fourier transform of the distribution `ψ ∘ Q`.** For a continuous nontrivial `ψ`, a
-quadratic form `Q` on `K^ι` whose polar form has nondegenerate Gram matrix `A`, the product `dx` of
-the self-dual measures of `ψ`, and a locally constant compactly supported `f`, whose transform for
-the positive kernel is `f^ (x) = ∫ ψ (x · y) f y dy`,
-`∫ ψ (Q x) f^ (x) dx = γ_ψ(Q) |det A|^{-1/2} ∫ ψ (-Q (A⁻¹ y)) f y dy`. -/
+/-- *The Fourier transform of the distribution $`\psi \circ Q`.* For a continuous nontrivial
+{lean}`ψ`, a quadratic form {lean}`Q` on $`K^{\iota}` whose polar form has nondegenerate Gram matrix
+$`A`, the product $`dx` of the self-dual measures of {lean}`ψ`, and a locally constant compactly
+supported {lean}`f`, whose transform for the positive kernel is
+$`\hat{f}(x) = \int \psi(x \cdot y) f(y) \, dy`,
+$`\int \psi(Q(x)) \hat{f}(x) \, dx = \gamma_{\psi}(Q) |\det A|^{-1/2} \int \psi(-Q(A^{-1} y)) f(y) \, dy`.
+-/
 theorem integral_mul_fourierIntegral_eq_weilIndex_mul (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) {f : (ι → K) → ℂ}
     (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :

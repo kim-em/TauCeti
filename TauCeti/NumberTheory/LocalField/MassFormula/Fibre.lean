@@ -7,25 +7,29 @@ module
 
 public import TauCeti.NumberTheory.LocalField.MassFormula.Basic
 public import TauCeti.NumberTheory.LocalField.RootCount.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local fibre count for counted subextensions
 
-These `IntermediateField` theorems specialize the root-ball criterion to totally ramified
+These {name}`IntermediateField` theorems specialize the root-ball criterion to totally ramified
 subextensions of a fixed separable closure. They install each finite subextension's canonical
-local-field structures, so callers supply only membership in `totallyRamifiedOfDegree`.
+local-field structures, so callers supply only membership in
+{forward_lean (ns := TauCeti)}`totallyRamifiedOfDegree`.
 
-For a uniformizer `ξ`, a monic degree-`n` polynomial `g`, and radius order `r > d`, where
-`d` is the discriminant exponent, the ball `v_L(z - ξ) ≥ r` contains a root precisely when
-`v_L(g(ξ)) ≥ r + d`, and that root is unique. This criterion supplies the local fibres used to
+For a uniformizer $`\xi`, a monic degree-$`n` polynomial $`g`, and radius order $`r > d`, where
+$`d` is the discriminant exponent, the ball $`v_L(z - \xi) \ge r` contains a root precisely when
+$`v_L(g(\xi)) \ge r + d`, and that root is unique. This criterion supplies the local fibres used to
 integrate the root count of Eisenstein polynomials. For a left-invariant measure on the
 coefficient space normalized on the integer box, the fibre over such a ball has volume
-`q ^ (-(r + d))`, where `q` is the residue cardinality of `K`.
+$`q^{-(r + d)}`, where $`q` is the residue cardinality of $`K`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Lemma 1 and §3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Lemma 1 and §3.
 -/
 
 public section
@@ -98,11 +102,12 @@ theorem _root_.IntermediateField.existsUnique_isRoot_le_addVal_iff {n : ℕ}
   exact (fibre_criteria hL hξ hg hdeg hr).2
 
 open TauCeti.Polynomial (monicOfCoeff) in
-/-- **The volume of a local fibre** for a counted subextension `L ∈ σ_K(n)`, with its canonical
-local-field structures. For a uniformizer `ξ` of `L` and `d < r`, where `d` is the discriminant
-exponent, and a left-invariant measure on `Fin n → K` normalized on the integer box, the monic
-polynomials of degree `n` over `𝒪[K]` having a root in the ball `v_L(z - ξ) ≥ r`, identified with
-their lower coefficients, have volume `q ^ (-(r + d))`, where `q = Nat.card 𝓀[K]`. -/
+/-- *The volume of a local fibre* for a counted subextension $`L \in \sigma_K(n)`, with its
+canonical local-field structures. For a uniformizer {lean}`ξ` of {lean}`L` and $`d < r`, where $`d`
+is the discriminant exponent, and a left-invariant measure on {lean}`Fin n → K` normalized on the
+integer box, the monic polynomials of degree {lean}`n` over $`\mathcal{O}[K]` having a root in the
+ball $`v_L(z - \xi) \ge r`, identified with their lower coefficients, have volume $`q^{-(r + d)}`,
+where $`q =` {lean}`Nat.card 𝓀[K]`. -/
 theorem _root_.IntermediateField.measure_image_setOf_exists_aeval_monicOfCoeff_eq_zero_le_addVal
     {n : ℕ} {L : IntermediateField K (SeparableClosure K)} (hL : L ∈ totallyRamifiedOfDegree K n) :
     letI := (mem_totallyRamifiedOfDegree_iff.1 hL).2.finite

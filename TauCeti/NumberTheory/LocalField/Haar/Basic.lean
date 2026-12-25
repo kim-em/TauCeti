@@ -8,38 +8,48 @@ module
 public import TauCeti.MeasureTheory.Group.LocalFieldScaling
 public import TauCeti.NumberTheory.LocalField.Haar.Character
 import TauCeti.NumberTheory.LocalField.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized additive Haar measure on local fields
 
-Building on `TauCeti.NumberTheory.LocalField.Haar.Character` (which defines
-`TauCeti.integerPositiveCompacts` and identifies `MeasureTheory.distribHaarChar E` with the
-normalized absolute value `|·|_E`), this module introduces the canonical regular additive Haar
-measure `TauCeti.localAddHaar E` on a nonarchimedean local field `E` normalized by
-`(localAddHaar E) 𝒪[E] = 1`, together with uniqueness and ideal-power and unit-sphere volumes.
+Building on {module}`TauCeti.NumberTheory.LocalField.Haar.Character` (which defines
+{name}`TauCeti.integerPositiveCompacts` and identifies {name}`MeasureTheory.distribHaarChar` of $`E`
+with the normalized absolute value $`|\cdot|_E`), this module introduces the canonical regular
+additive Haar measure {forward}`TauCeti.localAddHaar` of $`E` on a nonarchimedean local field $`E`
+normalized by $`\operatorname{localAddHaar}(E)(\mathcal{O}[E]) = 1`, together with uniqueness and
+ideal-power and unit-sphere volumes.
 
-Concrete specializations live in sibling modules (`TauCeti.NumberTheory.LocalField.Haar.Padic`,
-`TauCeti.NumberTheory.LocalField.Haar.LaurentSeries`, and
-`TauCeti.NumberTheory.LocalField.Haar.AdicCompletion`).
+Concrete specializations live in sibling modules
+({module -checked}`TauCeti.NumberTheory.LocalField.Haar.Padic`,
+{module -checked}`TauCeti.NumberTheory.LocalField.Haar.LaurentSeries`, and
+{module -checked}`TauCeti.NumberTheory.LocalField.Haar.AdicCompletion`).
 
 ## Main definitions
 
-* `TauCeti.localAddHaar E`: the regular additive Haar measure on `E` normalized by `μ 𝒪[E] = 1`.
+* {forward}`TauCeti.localAddHaar` of $`E`: the regular additive Haar measure on $`E` normalized by
+  $`\mu \mathcal{O}[E] = 1`.
 
 ## Main results
 
-* `TauCeti.mem_integerPositiveCompacts`: membership in `TauCeti.integerPositiveCompacts E`.
-* `MeasureTheory.Measure.eq_smul_localAddHaar`, `MeasureTheory.Measure.eq_localAddHaar_iff`:
-  characterization and scaling uniqueness of `TauCeti.localAddHaar E`.
-* `TauCeti.localAddHaar_image_maximalIdeal_pow`, `TauCeti.localAddHaar_image_maximalIdeal`,
-  `TauCeti.localAddHaar_setOf_valuation_eq_one`: `𝓂[E] ^ n` has normalized measure `q ^ (-n)` and
-  the unit sphere `{x : E | valuation E x = 1}` has normalized measure `1 - q⁻¹`.
+* {forward}`TauCeti.mem_integerPositiveCompacts`: membership in
+  {name}`TauCeti.integerPositiveCompacts` of $`E`.
+* {forward}`MeasureTheory.Measure.eq_smul_localAddHaar`,
+  {forward}`MeasureTheory.Measure.eq_localAddHaar_iff`: characterization and scaling uniqueness of
+  $`\operatorname{localAddHaar}(E)`.
+* {forward}`TauCeti.localAddHaar_image_maximalIdeal_pow`,
+  {forward}`TauCeti.localAddHaar_image_maximalIdeal`,
+  {forward}`TauCeti.localAddHaar_setOf_valuation_eq_one`: $`\mathcal{m}[E]^n` has normalized measure
+  $`q^{-n}` and the unit sphere $`\{x : E \mid \operatorname{valuation}(E, x) = 1\}` has normalized
+  measure $`1 - q^{-1}`.
 
 ## References
 
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, 2nd ed.,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, 2nd ed.,
   Vol. I, Cambridge University Press, 2023, §3.5, pp. 186–187.
-* A. Weil, *Basic Number Theory*, 3rd ed., Springer, 1974, Chapter I, §2.
+* A. Weil, _Basic Number Theory_, 3rd ed., Springer, 1974, Chapter I, §2.
 -/
 
 public section
@@ -53,20 +63,20 @@ section LocalAddHaar
 
 variable (E : Type*) [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
 
-/-- Membership in `TauCeti.integerPositiveCompacts E` is membership in `𝒪[E]`. -/
+/-- Membership in {lean}`TauCeti.integerPositiveCompacts E` is membership in $`\mathcal{O}[E]`. -/
 @[simp, grind =]
 theorem mem_integerPositiveCompacts (x : E) : x ∈ integerPositiveCompacts E ↔ x ∈ 𝒪[E] := by
   rw [← SetLike.mem_coe, coe_integerPositiveCompacts, SetLike.mem_coe]
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The canonical regular additive Haar measure on `E` normalized so that the valuation ring `𝒪[E]`
-has measure one. -/
+/-- The canonical regular additive Haar measure on {lean}`E` normalized so that the valuation ring
+$`\mathcal{O}[E]` has measure one. -/
 noncomputable def localAddHaar : Measure E :=
   addHaarMeasure (integerPositiveCompacts E)
 
-/-- `TauCeti.localAddHaar E` is Mathlib's `addHaarMeasure` normalized at
-`TauCeti.integerPositiveCompacts E`. -/
+/-- {lean}`TauCeti.localAddHaar E` is Mathlib's {name}`addHaarMeasure` normalized at
+{lean}`TauCeti.integerPositiveCompacts E`. -/
 theorem localAddHaar_def : localAddHaar E = addHaarMeasure (integerPositiveCompacts E) :=
   (rfl)
 
@@ -82,7 +92,7 @@ instance sigmaFinite_localAddHaar : SigmaFinite (localAddHaar E) := by
   rw [localAddHaar_def]
   infer_instance
 
-/-- The normalized additive Haar measure gives the valuation ring `𝒪[E]` mass one. -/
+/-- The normalized additive Haar measure gives the valuation ring $`\mathcal{O}[E]` mass one. -/
 @[simp, grind =]
 theorem localAddHaar_integer : localAddHaar E (𝒪[E] : Set E) = 1 := by
   rw [localAddHaar_def, ← coe_integerPositiveCompacts E]
@@ -101,15 +111,15 @@ section LocalFieldMeasures
 variable {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Every σ-finite translation-invariant measure on a nonarchimedean local field `E` is its mass on
-`𝒪[E]` times `TauCeti.localAddHaar E`. -/
+/-- Every σ-finite translation-invariant measure on a nonarchimedean local field {lean}`E` is its
+mass on $`\mathcal{O}[E]` times {lean}`TauCeti.localAddHaar E`. -/
 theorem eq_smul_localAddHaar (μ : Measure E) [SigmaFinite μ] [μ.IsAddLeftInvariant] :
     μ = μ (𝒪[E] : Set E) • localAddHaar E := by
   rw [localAddHaar_def, ← coe_integerPositiveCompacts E]
   exact addHaarMeasure_unique μ (integerPositiveCompacts E)
 
-/-- A σ-finite translation-invariant measure on `E` equals `TauCeti.localAddHaar E` if and only if
-it gives `𝒪[E]` mass one. -/
+/-- A σ-finite translation-invariant measure on {lean}`E` equals {lean}`TauCeti.localAddHaar E` if
+and only if it gives $`\mathcal{O}[E]` mass one. -/
 theorem eq_localAddHaar_iff (μ : Measure E) [SigmaFinite μ] [μ.IsAddLeftInvariant] :
     μ = localAddHaar E ↔ μ (𝒪[E] : Set E) = 1 := by
   rw [localAddHaar_def, ← coe_integerPositiveCompacts E, eq_comm]
@@ -126,7 +136,8 @@ section Borel
 variable {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Under `TauCeti.localAddHaar E`, the `n`-th power of the maximal ideal has measure `q ^ (-n)`. -/
+/-- Under {lean}`TauCeti.localAddHaar E`, the {lean}`n`-th power of the maximal ideal has measure
+$`q^{-n}`. -/
 @[simp, grind =]
 theorem localAddHaar_image_maximalIdeal_pow (n : ℕ) :
     localAddHaar E (((↑) : 𝒪[E] → E) '' ↑(𝓂[E] ^ n)) = ((Nat.card 𝓀[E] : ℝ≥0∞) ^ n)⁻¹ := by
@@ -134,14 +145,15 @@ theorem localAddHaar_image_maximalIdeal_pow (n : ℕ) :
     Measure.measure_univ_pi_image_maximalIdeal_pow (Measure.pi fun _ : Unit ↦ localAddHaar E)
       (fun _ ↦ n)
 
-/-- Under `TauCeti.localAddHaar E`, the maximal ideal `𝓂[E]` has measure `q⁻¹`. -/
+/-- Under {lean}`TauCeti.localAddHaar E`, the maximal ideal $`\mathcal{m}[E]` has measure $`q^{-1}`.
+-/
 @[simp, grind =]
 theorem localAddHaar_image_maximalIdeal :
     localAddHaar E (((↑) : 𝒪[E] → E) '' (𝓂[E] : Set 𝒪[E])) = (Nat.card 𝓀[E] : ℝ≥0∞)⁻¹ := by
   simpa using localAddHaar_image_maximalIdeal_pow (E := E) 1
 
-/-- Under `TauCeti.localAddHaar E`, the valuation-one elements (the units of `𝒪[E]`) have measure
-`1 - q⁻¹`. -/
+/-- Under {lean}`TauCeti.localAddHaar E`, the valuation-one elements (the units of
+$`\mathcal{O}[E]`) have measure $`1 - q^{-1}`. -/
 @[simp, grind =]
 theorem localAddHaar_setOf_valuation_eq_one :
     localAddHaar E {x : E | valuation E x = 1} = 1 - (Nat.card 𝓀[E] : ℝ≥0∞)⁻¹ := by

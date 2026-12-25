@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility of local-field structures in towers
 
-For a tower `M/L/K`, where `K` and `L` are nonarchimedean local fields and `M/K` is algebraic,
-the valuative relation and topology constructed on `M` do not depend on whether the construction
-starts from `K` or from `L`. Thus constructions on algebraic subextensions can be compared without
+For a tower $`M/L/K`, where $`K` and $`L` are nonarchimedean local fields and $`M/K` is algebraic,
+the valuative relation and topology constructed on $`M` do not depend on whether the construction
+starts from $`K` or from $`L`. Thus constructions on algebraic subextensions can be compared without
 postulating compatible structures on the top field.
 
-The norms themselves are not asserted equal: the normalized absolute values on `K` and `L`
+The norms themselves are not asserted equal: the normalized absolute values on $`K` and $`L`
 can have different normalizations. Uniqueness of the extended valuative relation identifies
 their orders, and hence their topologies.
 
 ## Main results
 
-* `TauCeti.algebraicExtensionValuativeRel_tower`: equality of the constructed valuative relations.
-* `TauCeti.algebraicExtensionNormedFieldTopology_tower`: equality of the constructed topologies.
-* `TauCeti.algebraicExtension_valuativeExtension_tower`: the construction over `K` also extends
-  the valuative relation on `L`.
+* {forward}`TauCeti.algebraicExtensionValuativeRel_tower`: equality of the constructed valuative
+  relations.
+* {forward}`TauCeti.algebraicExtensionNormedFieldTopology_tower`: equality of the constructed
+  topologies.
+* {forward}`TauCeti.algebraicExtension_valuativeExtension_tower`: the construction over $`K` also
+  extends the valuative relation on $`L`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §4 (uniqueness of extended valuations).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §4 (uniqueness of extended valuations).
 -/
 
 public section
@@ -42,7 +47,7 @@ variable (K L M : Type*)
   [Field M] [Algebra K M] [Algebra L M] [IsScalarTower K L M] [Algebra.IsAlgebraic K M]
 
 /-- Extending the valuative relation through an intermediate local field agrees with
-extending it directly from the base field. No valuative relation on `M` is assumed. -/
+extending it directly from the base field. No valuative relation on {lean}`M` is assumed. -/
 theorem algebraicExtensionValuativeRel_tower :
     letI := Algebra.IsAlgebraic.tower_top (K := K) (A := M) L
     algebraicExtensionValuativeRel K M = algebraicExtensionValuativeRel L M := by
@@ -53,7 +58,7 @@ theorem algebraicExtensionValuativeRel_tower :
   exact algebraicExtensionValuativeRel_eq K M
 
 /-- The spectral-norm topology on an algebraic extension is unchanged when constructed through
-an intermediate local field. No topology on `M` is assumed. -/
+an intermediate local field. No topology on {lean}`M` is assumed. -/
 theorem algebraicExtensionNormedFieldTopology_tower :
     letI := Algebra.IsAlgebraic.tower_top (K := K) (A := M) L
     algebraicExtensionNormedFieldTopology K M = algebraicExtensionNormedFieldTopology L M := by
@@ -68,7 +73,7 @@ theorem algebraicExtensionNormedFieldTopology_tower :
   exact algebraicExtensionNormedFieldTopology_eq K M
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
-/-- With the valuative relation constructed directly over `K`, the top field of an algebraic
+/-- With the valuative relation constructed directly over {lean}`K`, the top field of an algebraic
 tower is a valuative extension of the intermediate field as well. No topology or local-field
 structure on the intermediate field is needed. -/
 theorem algebraicExtension_valuativeExtension_tower :

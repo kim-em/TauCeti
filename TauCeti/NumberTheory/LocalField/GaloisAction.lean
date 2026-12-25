@@ -13,6 +13,9 @@ public import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 public import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Action
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of finite extensions acting on integral and residue data
@@ -21,7 +24,7 @@ An automorphism of a finite extension of a nonarchimedean local field preserves 
 extended valuation. Consequently it restricts to the ring of integers and its maximal ideal,
 and descends to the residue field. This file constructs those three actions and records their
 compatibility with inclusion and reduction, including the comparison with the residue-field
-embedding `AlgHom.residueFieldHom` induced by an arbitrary `K`-embedding.
+embedding {name}`AlgHom.residueFieldHom` induced by an arbitrary $`K`-embedding.
 
 The induced residue-field automorphism is linear over the residue field of the base. It therefore
 gives the canonical homomorphism between the corresponding automorphism groups. When the field
@@ -29,32 +32,36 @@ extension is Galois, the kernel of this homomorphism is the inertia group in ram
 
 ## Main definitions
 
-* `AlgEquiv.integerRingEquiv`: restriction of a field equivalence to the ring of integers.
-* `AlgEquiv.maximalIdealEquiv`: restriction to the maximal ideal.
-* `AlgEquiv.residueFieldEquiv`: the induced automorphism of the residue field.
+* {name}`AlgEquiv.integerRingEquiv`: restriction of a field equivalence to the ring of integers.
+* {forward}`AlgEquiv.maximalIdealEquiv`: restriction to the maximal ideal.
+* {forward}`AlgEquiv.residueFieldEquiv`: the induced automorphism of the residue field.
 
 The homomorphism from field automorphisms to residue-field automorphisms is Mathlib's generic
-`MulSemiringAction.toAlgAut` applied to the action constructed here.
+{name}`MulSemiringAction.toAlgAut` applied to the action constructed here.
 
 ## Main results
 
-* `TauCeti.decompositionSubgroup_valuationSubring_eq_top`: every automorphism preserves the
-  valuation subring of `L`, so Mathlib's `ValuationSubring.decompositionSubgroup` is everything.
-* `TauCeti.integerRingFaithfulSMul`: an automorphism is determined by its action on `𝒪[L]`.
-* `AlgEquiv.restrictScalars_smul_integerRing` and `AlgEquiv.smul_algebraMap_integerRing`: the
-  action is compatible with restricting scalars to a subextension and with restricting an
-  automorphism to a normal subextension.
-* `TauCeti.integerRingSMulCommClass`: the action on `𝒪[L]` is by `𝒪[K]`-algebra automorphisms.
-* `AlgEquiv.toAlgHom_residueFieldHom`: for an automorphism, the residue-field embedding
-  `AlgHom.residueFieldHom` is the induced automorphism `AlgEquiv.residueFieldEquiv`.
-* `AlgEquiv.valuation_apply_sub_pow_lt_one`: an automorphism acting on the residue field as the
-  `m`-th power map satisfies `σ x ≡ x ^ m` modulo the maximal ideal on integral elements.
-* `AlgEquiv.normalizedValuation_unitsMap`: an extension automorphism preserves the normalized
-  valuation of a unit.
+* {forward}`TauCeti.decompositionSubgroup_valuationSubring_eq_top`: every automorphism preserves the
+  valuation subring of $`L`, so Mathlib's {name}`ValuationSubring.decompositionSubgroup` is
+  everything.
+* {forward}`TauCeti.integerRingFaithfulSMul`: an automorphism is determined by its action on
+  $`\mathcal{O}[L]`.
+* {forward}`AlgEquiv.restrictScalars_smul_integerRing` and
+  {forward}`AlgEquiv.smul_algebraMap_integerRing`: the action is compatible with restricting scalars
+  to a subextension and with restricting an automorphism to a normal subextension.
+* {forward}`TauCeti.integerRingSMulCommClass`: the action on $`\mathcal{O}[L]` is by
+  $`\mathcal{O}[K]`-algebra automorphisms.
+* {forward}`AlgEquiv.toAlgHom_residueFieldHom`: for an automorphism, the residue-field embedding
+  {name}`AlgHom.residueFieldHom` is the induced automorphism {forward}`AlgEquiv.residueFieldEquiv`.
+* {forward}`AlgEquiv.valuation_apply_sub_pow_lt_one`: an automorphism acting on the residue field as
+  the $`m`-th power map satisfies $`\sigma x \equiv x^m` modulo the maximal ideal on integral
+  elements.
+* {forward}`AlgEquiv.normalizedValuation_unitsMap`: an extension automorphism preserves the
+  normalized valuation of a unit.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter I, §§7–8 and Chapter IV, §1.
+* J.-P. Serre, _Local Fields_, Chapter I, §§7–8 and Chapter IV, §1.
 -/
 
 public section
@@ -80,7 +87,7 @@ instance integerRingIsInvariantSubring : IsInvariantSubring (L ≃ₐ[K] L) 𝒪
 variable (K L) in
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
 open scoped Pointwise in
-/-- Every automorphism of `L/K` preserves the valuation subring of `L`, so its decomposition
+/-- Every automorphism of $`L/K` preserves the valuation subring of {lean}`L`, so its decomposition
 subgroup is the whole automorphism group. -/
 theorem decompositionSubgroup_valuationSubring_eq_top :
     (valuation L).valuationSubring.decompositionSubgroup K = ⊤ := by
@@ -117,8 +124,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
-/-- Coercing the action on the integer ring to `L` recovers the field automorphism. Not `@[simp]`:
-`simp` proves it from `TauCeti.coe_smul_integer` and `AlgEquiv.smul_def`. -/
+/-- Coercing the action on the integer ring to {lean}`L` recovers the field automorphism. Not
+{attr}`@[simp]`: {tactic}`simp` proves it from {name}`TauCeti.coe_smul_integer` and
+{name}`AlgEquiv.smul_def`. -/
 theorem coe_smul_integerRing (σ : L ≃ₐ[K] L) (x : 𝒪[L]) :
     ((σ • x : 𝒪[L]) : L) = σ (x : L) :=
   (rfl)
@@ -131,8 +139,8 @@ theorem integerRingEquiv_apply (σ : L ≃ₐ[K] L) (x : 𝒪[L]) :
   Subtype.ext (by rw [coe_integerRingEquiv_apply, coe_smul_integerRing])
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
-/-- Restricting the scalars of an automorphism along a tower `L/K'/K` does not change its action
-on the ring of integers of `L`. -/
+/-- Restricting the scalars of an automorphism along a tower $`L/K'/K` does not change its action
+on the ring of integers of {lean}`L`. -/
 @[simp]
 theorem restrictScalars_smul_integerRing {K' : Type*} [Field K'] [ValuativeRel K']
     [TopologicalSpace K'] [IsNonarchimedeanLocalField K'] [Algebra K K'] [Algebra K' L]
@@ -142,8 +150,8 @@ theorem restrictScalars_smul_integerRing {K' : Type*} [Field K'] [ValuativeRel K
   Subtype.ext (by rw [coe_smul_integerRing, coe_smul_integerRing, restrictScalars_apply])
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] in
-/-- For a subextension `K'` of `L/K` normal over `K`, an automorphism of `L/K` acts on the image of
-the ring of integers of `K'` through its restriction to `K'`. -/
+/-- For a subextension {lean}`K'` of $`L/K` normal over {lean}`K`, an automorphism of $`L/K` acts on
+the image of the ring of integers of {lean}`K'` through its restriction to {lean}`K'`. -/
 @[simp]
 theorem smul_algebraMap_integerRing {K' : Type*} [Field K'] [ValuativeRel K']
     [Algebra K K'] [Algebra K' L]
@@ -185,7 +193,7 @@ noncomputable def maximalIdealEquiv (σ : L ≃ₐ[K] L) : 𝓂[L] ≃+* 𝓂[L]
     apply Subtype.ext
     simp
 
-/-- Coercing the induced maximal-ideal automorphism to `L` recovers the field automorphism. -/
+/-- Coercing the induced maximal-ideal automorphism to {lean}`L` recovers the field automorphism. -/
 @[simp]
 theorem coe_maximalIdealEquiv (σ : L ≃ₐ[K] L) (x : 𝓂[L]) :
     ((σ.maximalIdealEquiv x : 𝒪[L]) : L) = σ (x : L) :=
@@ -205,7 +213,7 @@ theorem residueFieldEquiv_apply (σ : L ≃ₐ[K] L) (x : 𝓀[L]) :
     IsLocalRing.ResidueField.residue_smul]
 
 /-- For an automorphism, the induced embedding of residue fields is the induced automorphism
-`AlgEquiv.residueFieldEquiv`. -/
+{name}`AlgEquiv.residueFieldEquiv`. -/
 @[simp]
 theorem toAlgHom_residueFieldHom (σ : L ≃ₐ[K] L) :
     σ.toAlgHom.residueFieldHom = σ.residueFieldEquiv.toAlgHom := by
@@ -216,9 +224,9 @@ theorem toAlgHom_residueFieldHom (σ : L ≃ₐ[K] L) :
   congr 1
   exact Subtype.ext (by simp)
 
-/-- **The congruence of an automorphism acting on residues as a power map.** If `σ` acts on the
-residue field of `L` as `x ↦ x ^ m`, then `σ x ≡ x ^ m` modulo the maximal ideal for every integral
-`x`. -/
+/-- *The congruence of an automorphism acting on residues as a power map.* If {lean}`σ` acts on the
+residue field of {lean}`L` as $`x \mapsto x^m`, then $`\sigma x \equiv x^m` modulo the maximal ideal
+for every integral {lean}`x`. -/
 theorem valuation_apply_sub_pow_lt_one (σ : L ≃ₐ[K] L) {m : ℕ}
     (hσ : ∀ x : 𝓀[L], σ • x = x ^ m) {x : L} (hx : valuation L x ≤ 1) :
     valuation L (σ x - x ^ m) < 1 := by
@@ -228,8 +236,9 @@ theorem valuation_apply_sub_pow_lt_one (σ : L ≃ₐ[K] L) {m : ℕ}
   simpa using (Valuation.mem_maximalIdeal_iff (v := valuation L)).mp h
 
 /-- Every automorphism of a finite extension of a nonarchimedean local field preserves the
-normalized valuation of a unit. The action of `σ` on `Lˣ` is `Units.map σ`, so this is also the
-statement that `normalizedValuation L (σ • x) = normalizedValuation L x`. -/
+normalized valuation of a unit. The action of {lean}`σ` on $`L^x` is {lean}`Units.map (σ : L →* L)`,
+so this is also the statement that {lean}`normalizedValuation L (σ • x) = normalizedValuation L x`.
+-/
 @[simp]
 theorem normalizedValuation_unitsMap (σ : L ≃ₐ[K] L) (x : Lˣ) :
     normalizedValuation L (Units.map (σ : L →* L) x) = normalizedValuation L x := by
@@ -245,8 +254,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
-/-- Automorphisms act on the ring of integers by `𝒪[K]`-algebra automorphisms: the action commutes
-with the scalars from the ring of integers of the base field. -/
+/-- Automorphisms act on the ring of integers by $`\mathcal{O}[K]`-algebra automorphisms: the action
+commutes with the scalars from the ring of integers of the base field. -/
 instance integerRingSMulCommClass : SMulCommClass (L ≃ₐ[K] L) 𝒪[K] 𝒪[L] :=
   ⟨fun σ x y ↦ by
     simpa only [AlgEquiv.integerRingEquiv_apply] using map_smul σ.integerRingEquiv x y⟩
@@ -281,7 +290,8 @@ noncomputable instance maximalIdealDistribMulAction :
   smul_add σ x y := σ.maximalIdealEquiv.map_add x y
   smul_zero σ := σ.maximalIdealEquiv.map_zero
 
-/-- The maximal-ideal action is the restriction represented by `AlgEquiv.maximalIdealEquiv`. -/
+/-- The maximal-ideal action is the restriction represented by {name}`AlgEquiv.maximalIdealEquiv`.
+-/
 @[simp]
 theorem smul_maximalIdeal_eq (σ : L ≃ₐ[K] L) (x : 𝓂[L]) :
     σ • x = σ.maximalIdealEquiv x :=
@@ -295,8 +305,9 @@ theorem residueField_toAlgAut_apply (σ : L ≃ₐ[K] L) (x : 𝓀[L]) :
   simpa only [MulSemiringAction.toAlgAut_apply, MulSemiringAction.toAlgEquiv_apply] using
     (AlgEquiv.residueFieldEquiv_apply σ x).symm
 
-/-- An automorphism of a finite extension is determined by its action on the ring of integers,
-since every element of `L` becomes integral after multiplication by a nonzero integer of `K`. -/
+/-- An automorphism of a finite extension is determined by its action on the ring of integers, since
+every element of {lean}`L` becomes integral after multiplication by a nonzero integer of {lean}`K`.
+-/
 instance integerRingFaithfulSMul : FaithfulSMul (L ≃ₐ[K] L) 𝒪[L] where
   eq_of_smul_eq_smul {σ τ} h := AlgEquiv.ext fun y ↦ by
     obtain ⟨a, ha, hay⟩ := exists_algebraMap_mul_mem_integerRing K L y

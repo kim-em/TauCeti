@@ -12,88 +12,99 @@ public import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.MeasureTheory.Group.BoundedLineSections
 import TauCeti.MeasureTheory.Measure.AEMeasurable
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear Haar change of variables and lattice normalizations over local fields
 
-Let `E` be a nonarchimedean local field with valuation ring `𝒪[E]`, residue field `𝓀[E]` of
-cardinality `q = Nat.card 𝓀[E]`, and normalized absolute value `|·|_E`
-(`TauCeti.normalizedAbsoluteValue E`), and let `V` be a finite-dimensional `E`-vector space
-carrying its `E`-module topology (`IsModuleTopology E V`).
+Let $`E` be a nonarchimedean local field with valuation ring $`\mathcal{O}[E]`, residue field
+$`\mathcal{k}[E]` of cardinality $`q = \#\mathcal{k}[E]`, and normalized absolute value $`|\cdot|_E`
+({name}`TauCeti.normalizedAbsoluteValue` of $`E`), and let $`V` be a finite-dimensional $`E`-vector
+space carrying its $`E`-module topology ({name}`IsModuleTopology` for $`E` and $`V`).
 
-Every `E`-linear automorphism `T : V ≃ₗ[E] V` is a topological group automorphism of `V`, and this
-file establishes the nonarchimedean counterpart of `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar`
-from the Smith-normal-form integral-matrix scaling of
-`TauCeti.MeasureTheory.Group.LocalFieldScaling`:
-* proper `E`-subspaces `W < ⊤` have `μ`-measure zero
-  (`MeasureTheory.Measure.addHaar_submodule_of_isNonarchimedeanLocalField`);
-* for **every** `E`-linear endomorphism `f : V →ₗ[E] V` (invertible or singular) and every subset
-  `s : Set V`, `μ (f '' s) = |det f|_E * μ s`
-  (`MeasureTheory.Measure.addHaar_image_linearMap_of_isNonarchimedeanLocalField`);
-* for `T : V ≃ₗ[E] V`, `Measure.map T μ = |det T|_E⁻¹ • μ`
-  (`MeasureTheory.Measure.map_linearEquiv_addHaar_of_isNonarchimedeanLocalField`), and for any
-  group `G` acting continuously and `E`-linearly on `V`, `distribHaarChar V g = |det (g • ·)|_E`
-  (`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det_of_isModuleTopology`);
-* scalar multiplication by `c : E` scales `μ` by `|c|_E ^ finrank E V`
-  (`MeasureTheory.Measure.addHaar_smul_module_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.addHaar_preimage_smul_module_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_smul_module_addHaar_of_isNonarchimedeanLocalField`).
+Every $`E`-linear automorphism $`T`, a {name}`LinearEquiv` over $`E` from $`V` to itself, is a
+topological group automorphism of $`V`, and this file establishes the nonarchimedean counterpart of
+{module}`Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` from the Smith-normal-form integral-matrix
+scaling of {module}`TauCeti.MeasureTheory.Group.LocalFieldScaling`:
+* proper $`E`-subspaces $`W < \top` have $`\mu`-measure zero
+  ({forward}`MeasureTheory.Measure.addHaar_submodule_of_isNonarchimedeanLocalField`);
+* for *every* $`E`-linear endomorphism $`f`, an $`E`-linear map ({name}`LinearMap`) from $`V` to
+  itself (invertible or singular) and every subset $`s \subseteq V`,
+  $`\mu(f(s)) = |\det f|_E \cdot \mu(s)`
+  ({forward}`MeasureTheory.Measure.addHaar_image_linearMap_of_isNonarchimedeanLocalField`);
+* for $`T`, a {name}`LinearEquiv` over $`E` from $`V` to itself,,
+  $`T_* \mu = |\det T|_E^{-1} \cdot \mu`
+  ({forward}`MeasureTheory.Measure.map_linearEquiv_addHaar_of_isNonarchimedeanLocalField`), and for
+  any group $`G` acting continuously and $`E`-linearly on $`V`,
+  $`\operatorname{distribHaarChar}(V, g) = |\det(g \cdot -)|_E`
+  ({forward}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det_of_isModuleTopology`);
+* scalar multiplication by $`c : E` scales $`\mu` by $`|c|_E^{\operatorname{finrank}_E V}`
+  ({forward}`MeasureTheory.Measure.addHaar_smul_module_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.addHaar_preimage_smul_module_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_smul_module_addHaar_of_isNonarchimedeanLocalField`).
 
 Notice that this Jacobian is completely independent of any choice of basis or lattice and of the
-overall normalization of `μ`. When `V` is additionally equipped with a lattice
-`L : Submodule 𝒪[E] V` (`[L.IsFullLattice E]`) or a finite basis `b : Module.Basis ι E V`,
-compact-openness of `L` yields a canonical regular additive Haar measure
-`Submodule.IsFullLattice.localAddHaar L` (respectively `b.localAddHaar`) giving `L`
-(respectively the `𝒪[E]`-span of `b`) mass one. Changing basis from `b` to `b'` rescales the
-measure by `|b.det b'|_E⁻¹` (`Module.Basis.localAddHaar_eq_smul`), so
-`b'.localAddHaar = b.localAddHaar` whenever `b.det b'` has valuation one
-(`valuation E (b.det b') = 1`, equivalently `b.det b' ∈ 𝒪[E]ˣ`; in particular, for any integral
-change of basis in `GL_n(𝒪[E])`, and likewise for any `T ∈ GL(L)`).
+overall normalization of $`\mu`. When $`V` is additionally equipped with a lattice $`L`, an
+$`\mathcal{O}[E]`-submodule of $`V` ({name}`Submodule.IsFullLattice` for $`L` over $`E`) or a finite
+basis $`b`, a {name}`Module.Basis` of $`V` over $`E` indexed by $`\iota`, compact-openness of $`L`
+yields a canonical regular additive Haar measure {forward}`Submodule.IsFullLattice.localAddHaar` of
+$`L` (respectively {forward}`Module.Basis.localAddHaar` of $`b`) giving $`L` (respectively the
+$`\mathcal{O}[E]`-span of $`b`) mass one. Changing basis from $`b` to $`b'` rescales the measure by
+$`|\det_b b'|_E^{-1}` ({forward}`Module.Basis.localAddHaar_eq_smul`), so
+{forward}`Module.Basis.localAddHaar` of $`b'` equals that of $`b` whenever {name}`Module.Basis.det`
+of $`b` at $`b'` has valuation one ($`\operatorname{valuation}_E(\det_b b') = 1`, equivalently
+$`\det_b b' \in \mathcal{O}[E]^\times`; in particular, for any integral change of basis in
+$`\operatorname{GL}_n(\mathcal{O}[E])`, and likewise for any $`T \in \operatorname{GL}(L)`).
 
 ## Main definitions
 
-* `Submodule.IsFullLattice.positiveCompacts`: a full `𝒪[E]`-lattice `L` in `V` packaged as a
-  `TopologicalSpace.PositiveCompacts V`.
-* `Submodule.IsFullLattice.localAddHaar`: the regular additive Haar measure on `V` normalized by
-  `μ L = 1`.
-* `Module.Basis.localAddHaar`: the regular additive Haar measure on `V` normalized by giving
-  `Submodule.span 𝒪[E] (Set.range b)` measure one.
+* {forward}`Submodule.IsFullLattice.positiveCompacts`: a full $`\mathcal{O}[E]`-lattice $`L` in $`V`
+  packaged as a {name}`TopologicalSpace.PositiveCompacts` of $`V`.
+* {forward}`Submodule.IsFullLattice.localAddHaar`: the regular additive Haar measure on $`V`
+  normalized by $`\mu L = 1`.
+* {forward}`Module.Basis.localAddHaar`: the regular additive Haar measure on $`V` normalized by
+  giving $`\operatorname{span}_{\mathcal{O}[E]}(\operatorname{range}(b))` measure one.
 
 ## Main results
 
-* `MeasureTheory.Measure.addHaar_submodule_of_isNonarchimedeanLocalField`: proper subspaces of `V`
-  are Haar-null.
-* `MeasureTheory.Measure.addHaar_image_linearMap_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.addHaar_image_continuousLinearMap_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.addHaar_image_mulVec_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.addHaar_preimage_mulVec_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_mulVec_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_linearEquiv_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_continuousLinearEquiv_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_linearMap_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_continuousLinearMap_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.map_smul_module_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.lintegral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField`,
-  `MeasureTheory.Measure.integral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField`: linear,
-  matrix, and scalar-dilation change of variables on `V` and `ι → E`.
-* `MeasureTheory.Measure.isAddHaarMeasure_map_equivFun_symm`,
-  `MeasureTheory.Measure.map_equivFun_symm_reindex`,
-  `MeasureTheory.Measure.map_equivFun_symm_eq_smul`: the product of copies of a Haar measure on
-  `E` in the coordinates of a basis `c` of `V` is a Haar measure on `V`, unchanged by reindexing,
-  and `|det P|_E⁻¹` times that in the coordinates of `b` for `P = b.toMatrix c`.
-* `MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det_of_isModuleTopology`:
-  `distribHaarChar V g = |det (g • ·)|_E`.
-* `Submodule.IsFullLattice.map_localAddHaar`, `Submodule.IsFullLattice.localAddHaar_congr`,
-  `Submodule.IsFullLattice.map_linearEquiv_addHaar_of_mem_stabilizer`,
-  `Module.Basis.map_localAddHaar`, `Module.Basis.localAddHaar_eq_smul`,
-  `Module.Basis.localAddHaar_eq_of_valuation_det_eq_one`: transport along linear equivalences,
-  congruence of equal lattices, invariance under `GL(L)`, and change-of-basis scaling.
+* {forward}`MeasureTheory.Measure.addHaar_submodule_of_isNonarchimedeanLocalField`: proper subspaces
+  of $`V` are Haar-null.
+* {forward}`MeasureTheory.Measure.addHaar_image_linearMap_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.addHaar_image_continuousLinearMap_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.addHaar_image_mulVec_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.addHaar_preimage_mulVec_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_mulVec_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_linearEquiv_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_continuousLinearEquiv_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_linearMap_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_continuousLinearMap_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.map_smul_module_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.lintegral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField`,
+  {forward}`MeasureTheory.Measure.integral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField`:
+  linear, matrix, and scalar-dilation change of variables on $`V` and $`\iota \to E`.
+* {forward}`MeasureTheory.Measure.isAddHaarMeasure_map_equivFun_symm`,
+  {forward}`MeasureTheory.Measure.map_equivFun_symm_reindex`,
+  {forward}`MeasureTheory.Measure.map_equivFun_symm_eq_smul`: the product of copies of a Haar
+  measure on $`E` in the coordinates of a basis $`c` of $`V` is a Haar measure on $`V`, unchanged by
+  reindexing, and $`|\det P|_E^{-1}` times that in the coordinates of $`b` for $`P` =
+  {name}`Module.Basis.toMatrix` of $`b` and $`c`.
+* {forward}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det_of_isModuleTopology`:
+  $`\operatorname{distribHaarChar}(V, g) = |\det(g \cdot -)|_E`.
+* {forward}`Submodule.IsFullLattice.map_localAddHaar`,
+  {forward}`Submodule.IsFullLattice.localAddHaar_congr`,
+  {forward}`Submodule.IsFullLattice.map_linearEquiv_addHaar_of_mem_stabilizer`,
+  {forward}`Module.Basis.map_localAddHaar`, {forward}`Module.Basis.localAddHaar_eq_smul`,
+  {forward}`Module.Basis.localAddHaar_eq_of_valuation_det_eq_one`: transport along linear
+  equivalences, congruence of equal lattices, invariance under $`\operatorname{GL}(L)`, and
+  change-of-basis scaling.
 
 ## References
 
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, 2nd ed.,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, 2nd ed.,
   Vol. I, Cambridge University Press, 2023, §3.5, pp. 186–188.
-* A. Weil, *Basic Number Theory*, 3rd ed., Springer, 1974, Chapter I, §2, Proposition 3.
+* A. Weil, _Basic Number Theory_, 3rd ed., Springer, 1974, Chapter I, §2, Proposition 3.
 -/
 
 public section
@@ -111,9 +122,9 @@ variable {E V : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E] [AddCommGroup V] [Module E V] [Module.Finite E V]
   [TopologicalSpace V] [IsModuleTopology E V] [MeasurableSpace V] [BorelSpace V]
 
-/-- **Proper subspaces are Haar-null.** Any proper `E`-linear subspace `W ≠ ⊤` of a
-finite-dimensional `E`-vector space `V` carrying the module topology has additive Haar measure
-zero. -/
+/-- *Proper subspaces are Haar-null.* Any proper {lean}`E`-linear subspace $`W \ne \top` of a
+finite-dimensional {lean}`E`-vector space {lean}`V` carrying the module topology has additive Haar
+measure zero. -/
 theorem addHaar_submodule_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsAddHaarMeasure]
     (W : Submodule E V) (hW : W ≠ ⊤) : μ (W : Set V) = 0 := by
   have : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
@@ -136,8 +147,8 @@ theorem addHaar_submodule_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsA
     ContinuousLinearEquiv.coe_toHomeomorph]
   exact measure_mono_null hsub (measure_setOf_apply_eq_zero ν i)
 
-/-- Algebraic identity relating `|det A|_E` to the valuation exponent `k` of a cleared matrix
-`B = ϖ ^ m • A` over `𝒪[E]`. -/
+/-- Algebraic identity relating $`|\det A|_E` to the valuation exponent {lean}`k` of a cleared
+matrix $`B = \varpi^m \cdot A` over $`\mathcal{O}[E]`. -/
 private theorem normalizedAbsoluteValue_det_mul_inv_pow {E : Type*} [Field E] [ValuativeRel E]
     [TopologicalSpace E] [IsNonarchimedeanLocalField E] {ϖ : 𝒪[E]} (hϖ : Irreducible ϖ)
     {d : E} {b : 𝒪[E]} {m n k : ℕ} (hbd : (b : E) = ((ϖ : E) ^ m) ^ n * d)
@@ -153,8 +164,9 @@ private theorem normalizedAbsoluteValue_det_mul_inv_pow {E : Type*} [Field E] [V
   have hq0 : (Nat.card 𝓀[E] : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   simpa [one_div, mul_comm, inv_pow, ENNReal.coe_inv (pow_ne_zero _ hq0)] using hnnr
 
-/-- Invertible-matrix step for `addHaar_image_linearMap_of_isNonarchimedeanLocalField`:
-if `IsUnit A.det`, then `A.mulVec` scales any additive Haar measure on `ι → E` by `|det A|_E`. -/
+/-- Invertible-matrix step for {forward}`addHaar_image_linearMap_of_isNonarchimedeanLocalField`: if
+{lean}`IsUnit A.det`, then {lean}`A.mulVec` scales any additive Haar measure on $`\iota \to E` by
+$`|\det A|_E`. -/
 private theorem addHaar_image_mulVec_of_isUnit_det {E ι : Type*} [Field E] [ValuativeRel E]
     [TopologicalSpace E] [IsNonarchimedeanLocalField E] [Fintype ι] [DecidableEq ι]
     [MeasurableSpace (ι → E)] [BorelSpace (ι → E)] (μ : Measure (ι → E)) [μ.IsAddHaarMeasure]
@@ -204,9 +216,10 @@ private theorem addHaar_image_mulVec_of_isUnit_det {E ι : Type*} [Field E] [Val
     simp [one_div, h1]
   exact ((ENNReal.mul_right_inj hq_ne0 hq_lt).1 hC_haar).symm
 
-/-- **Linear Haar change of variables for arbitrary endomorphisms.** For any `E`-linear map
-`f : V →ₗ[E] V` (invertible or singular) on a finite-dimensional `E`-vector space `V` with its
-module topology, every additive Haar measure `μ` satisfies `μ (f '' s) = |det f|_E * μ s`. -/
+/-- *Linear Haar change of variables for arbitrary endomorphisms.* For any {lean}`E`-linear map
+{lean}`f : V →ₗ[E] V` (invertible or singular) on a finite-dimensional {lean}`E`-vector space
+{lean}`V` with its module topology, every additive Haar measure {lean}`μ` satisfies
+$`\mu(f(s)) = |\det f|_E \cdot \mu(s)`. -/
 @[simp, grind =]
 theorem addHaar_image_linearMap_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsAddHaarMeasure]
     (f : V →ₗ[E] V) (s : Set V) :
@@ -239,8 +252,8 @@ theorem addHaar_image_linearMap_of_isNonarchimedeanLocalField (μ : Measure V) [
     simp only [ν, ← ContinuousLinearEquiv.coe_toHomeomorph (e := e),
       e.toHomeomorph.measurableEmbedding.map_apply_image]
 
-/-- Image of a set under a continuous linear map `f : V →L[E] V` (invertible or singular) scales
-any additive Haar measure on `V` by `|det f|_E`. -/
+/-- Image of a set under a continuous linear map {lean}`f : V →L[E] V` (invertible or singular)
+scales any additive Haar measure on {lean}`V` by $`|\det f|_E`. -/
 @[simp, grind =]
 theorem addHaar_image_continuousLinearMap_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (f : V →L[E] V) (s : Set V) :
@@ -248,8 +261,8 @@ theorem addHaar_image_continuousLinearMap_of_isNonarchimedeanLocalField (μ : Me
       ((normalizedAbsoluteValue E (LinearMap.det (f : V →ₗ[E] V)) : ℝ≥0) : ℝ≥0∞) * μ s :=
   addHaar_image_linearMap_of_isNonarchimedeanLocalField μ (f : V →ₗ[E] V) s
 
-/-- Image of a set under a linear equivalence `T : V ≃ₗ[E] V` scales any additive Haar measure on
-`V` by `|det T|_E`. -/
+/-- Image of a set under a linear equivalence {lean}`T : V ≃ₗ[E] V` scales any additive Haar measure
+on {lean}`V` by $`|\det T|_E`. -/
 @[simp, grind =]
 theorem addHaar_image_linearEquiv_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (T : V ≃ₗ[E] V) (s : Set V) :
@@ -257,8 +270,8 @@ theorem addHaar_image_linearEquiv_of_isNonarchimedeanLocalField (μ : Measure V)
       ((normalizedAbsoluteValue E (LinearMap.det (T : V →ₗ[E] V)) : ℝ≥0) : ℝ≥0∞) * μ s :=
   addHaar_image_linearMap_of_isNonarchimedeanLocalField μ (T : V →ₗ[E] V) s
 
-/-- Image of a set under a continuous linear equivalence `T : V ≃L[E] V` scales any additive Haar
-measure on `V` by `|det T|_E`. -/
+/-- Image of a set under a continuous linear equivalence {lean}`T : V ≃L[E] V` scales any additive
+Haar measure on {lean}`V` by $`|\det T|_E`. -/
 @[simp, grind =]
 theorem addHaar_image_continuousLinearEquiv_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (T : V ≃L[E] V) (s : Set V) :
@@ -266,8 +279,8 @@ theorem addHaar_image_continuousLinearEquiv_of_isNonarchimedeanLocalField (μ : 
       ((normalizedAbsoluteValue E (LinearMap.det (T : V →ₗ[E] V)) : ℝ≥0) : ℝ≥0∞) * μ s :=
   addHaar_image_linearEquiv_of_isNonarchimedeanLocalField μ T.toLinearEquiv s
 
-/-- Preimage of a set under a linear equivalence `T : V ≃ₗ[E] V` scales any additive Haar measure
-on `V` by `|det T|_E⁻¹`. -/
+/-- Preimage of a set under a linear equivalence {lean}`T : V ≃ₗ[E] V` scales any additive Haar
+measure on {lean}`V` by $`|\det T|_E^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_linearEquiv_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (T : V ≃ₗ[E] V) (s : Set V) :
@@ -277,8 +290,8 @@ theorem addHaar_preimage_linearEquiv_of_isNonarchimedeanLocalField (μ : Measure
     LinearEquiv.det_coe_symm, map_inv₀, NNRat.cast_inv,
     ENNReal.coe_inv (coe_normalizedAbsoluteValue_ne_zero T.isUnit_det'.ne_zero)]
 
-/-- Preimage of a set under a continuous linear equivalence `T : V ≃L[E] V` scales any additive
-Haar measure on `V` by `|det T|_E⁻¹`. -/
+/-- Preimage of a set under a continuous linear equivalence {lean}`T : V ≃L[E] V` scales any
+additive Haar measure on {lean}`V` by $`|\det T|_E^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_continuousLinearEquiv_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (T : V ≃L[E] V) (s : Set V) :
@@ -286,8 +299,8 @@ theorem addHaar_preimage_continuousLinearEquiv_of_isNonarchimedeanLocalField (μ
       ((normalizedAbsoluteValue E (LinearMap.det (T : V →ₗ[E] V)) : ℝ≥0) : ℝ≥0∞)⁻¹ * μ s :=
   addHaar_preimage_linearEquiv_of_isNonarchimedeanLocalField μ T.toLinearEquiv s
 
-/-- Preimage of a set under an invertible linear map `f : V →ₗ[E] V` (`f.det ≠ 0`) scales any
-additive Haar measure on `V` by `|det f|_E⁻¹`. -/
+/-- Preimage of a set under an invertible linear map {lean}`f : V →ₗ[E] V` ({lean}`f.det ≠ 0`)
+scales any additive Haar measure on {lean}`V` by $`|\det f|_E^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_linearMap_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] {f : V →ₗ[E] V} (hf : f.det ≠ 0) (s : Set V) :
@@ -297,8 +310,8 @@ theorem addHaar_preimage_linearMap_of_isNonarchimedeanLocalField (μ : Measure V
   have hfun : (T : V → V) = f := DFunLike.coe_fn_eq.2 hcoe
   simpa only [← hfun, hcoe] using addHaar_preimage_linearEquiv_of_isNonarchimedeanLocalField μ T s
 
-/-- Preimage of a set under an invertible continuous linear map `f : V →L[E] V` (`det f ≠ 0`)
-scales any additive Haar measure on `V` by `|det f|_E⁻¹`. -/
+/-- Preimage of a set under an invertible continuous linear map {lean}`f : V →L[E] V`
+($`\det f \ne 0`) scales any additive Haar measure on {lean}`V` by $`|\det f|_E^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_continuousLinearMap_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] {f : V →L[E] V} (hf : LinearMap.det (f : V →ₗ[E] V) ≠ 0) (s : Set V) :
@@ -306,9 +319,10 @@ theorem addHaar_preimage_continuousLinearMap_of_isNonarchimedeanLocalField (μ :
       ((normalizedAbsoluteValue E (LinearMap.det (f : V →ₗ[E] V)) : ℝ≥0) : ℝ≥0∞)⁻¹ * μ s :=
   addHaar_preimage_linearMap_of_isNonarchimedeanLocalField μ hf s
 
-/-- **Pushforward of additive Haar measure under a linear equivalence.** For any `T : V ≃ₗ[E] V`
-and any additive Haar measure `μ` on `V`, `Measure.map T μ = |det T|_E⁻¹ • μ`, independently of
-basis and Haar normalization. -/
+/-- *Pushforward of additive Haar measure under a linear equivalence.* For any {lean}`T : V ≃ₗ[E] V`
+and any additive Haar measure {lean}`μ` on {lean}`V`,
+{lean}`Measure.map T μ` $`= |\det T|_E^{-1} \cdot \mu`,
+independently of basis and Haar normalization. -/
 theorem map_linearEquiv_addHaar_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsAddHaarMeasure]
     (T : V ≃ₗ[E] V) :
     map T μ =
@@ -320,15 +334,16 @@ theorem map_linearEquiv_addHaar_of_isNonarchimedeanLocalField (μ : Measure V) [
     smul_apply, nnreal_smul_coe_apply,
     ENNReal.coe_inv (coe_normalizedAbsoluteValue_ne_zero T.isUnit_det'.ne_zero)]
 
-/-- Pushforward of additive Haar measure under a continuous linear equivalence `T : V ≃L[E] V`. -/
+/-- Pushforward of additive Haar measure under a continuous linear equivalence
+{lean}`T : V ≃L[E] V`. -/
 theorem map_continuousLinearEquiv_addHaar_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (T : V ≃L[E] V) :
     map T μ =
       ((normalizedAbsoluteValue E (LinearMap.det (T : V →ₗ[E] V)) : ℝ≥0)⁻¹ : ℝ≥0) • μ :=
   map_linearEquiv_addHaar_of_isNonarchimedeanLocalField μ T.toLinearEquiv
 
-/-- Pushforward of additive Haar measure under a linear endomorphism `f : V →ₗ[E] V` of nonzero
-determinant. -/
+/-- Pushforward of additive Haar measure under a linear endomorphism {lean}`f : V →ₗ[E] V` of
+nonzero determinant. -/
 theorem map_linearMap_addHaar_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsAddHaarMeasure]
     {f : V →ₗ[E] V} (hf : f.det ≠ 0) :
     map f μ = ((normalizedAbsoluteValue E f.det : ℝ≥0)⁻¹ : ℝ≥0) • μ := by
@@ -337,16 +352,16 @@ theorem map_linearMap_addHaar_of_isNonarchimedeanLocalField (μ : Measure V) [μ
   have hfun : (T : V → V) = f := DFunLike.coe_fn_eq.2 hcoe
   simpa only [← hfun, hcoe] using map_linearEquiv_addHaar_of_isNonarchimedeanLocalField μ T
 
-/-- Pushforward of additive Haar measure under a continuous linear endomorphism `f : V →L[E] V` of
-nonzero determinant. -/
+/-- Pushforward of additive Haar measure under a continuous linear endomorphism
+{lean}`f : V →L[E] V` of nonzero determinant. -/
 theorem map_continuousLinearMap_addHaar_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] {f : V →L[E] V} (hf : LinearMap.det (f : V →ₗ[E] V) ≠ 0) :
     map f μ =
       ((normalizedAbsoluteValue E (LinearMap.det (f : V →ₗ[E] V)) : ℝ≥0)⁻¹ : ℝ≥0) • μ :=
   map_linearMap_addHaar_of_isNonarchimedeanLocalField μ hf
 
-/-- Scalar multiplication by `c : E` on `V` multiplies additive Haar measure by
-`|c|_E ^ finrank E V`. -/
+/-- Scalar multiplication by $`c : E` on {lean}`V` multiplies additive Haar measure by
+$`|c|_E^{\operatorname{finrank}_E V}`. -/
 @[simp, grind =]
 theorem addHaar_smul_module_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsAddHaarMeasure]
     (c : E) (s : Set V) :
@@ -357,8 +372,8 @@ theorem addHaar_smul_module_of_isNonarchimedeanLocalField (μ : Measure V) [μ.I
   rw [hsmul, addHaar_image_linearMap_of_isNonarchimedeanLocalField, LinearMap.det_smul,
     LinearMap.det_id, mul_one, map_pow, NNRat.cast_pow, ENNReal.coe_pow]
 
-/-- Preimage of a set under scalar multiplication by `c ≠ 0` on `V` multiplies any additive Haar
-measure by `(|c|_E ^ finrank E V)⁻¹`. -/
+/-- Preimage of a set under scalar multiplication by $`c \ne 0` on {lean}`V` multiplies any additive
+Haar measure by $`(|c|_E^{\operatorname{finrank}_E V})^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_smul_module_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] {c : E} (hc : c ≠ 0) (s : Set V) :
@@ -373,7 +388,7 @@ theorem addHaar_preimage_smul_module_of_isNonarchimedeanLocalField (μ : Measure
   rw [hpre, addHaar_preimage_linearMap_of_isNonarchimedeanLocalField μ hdet,
     LinearMap.det_smul, LinearMap.det_id, mul_one, map_pow, NNRat.cast_pow, ENNReal.coe_pow]
 
-/-- Pushforward of additive Haar measure on `V` under scalar multiplication by `c ≠ 0`. -/
+/-- Pushforward of additive Haar measure on {lean}`V` under scalar multiplication by $`c \ne 0`. -/
 @[simp, grind =]
 theorem map_smul_module_addHaar_of_isNonarchimedeanLocalField (μ : Measure V) [μ.IsAddHaarMeasure]
     {c : E} (hc : c ≠ 0) :
@@ -387,7 +402,7 @@ theorem map_smul_module_addHaar_of_isNonarchimedeanLocalField (μ : Measure V) [
   rw [hfun, map_linearMap_addHaar_of_isNonarchimedeanLocalField μ hdet, LinearMap.det_smul,
     LinearMap.det_id, mul_one, map_pow, NNRat.cast_pow]
 
-/-- Lower Lebesgue integral change of variables on `V` under `T : V ≃ₗ[E] V`. -/
+/-- Lower Lebesgue integral change of variables on {lean}`V` under {lean}`T : V ≃ₗ[E] V`. -/
 theorem lintegral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField (μ : Measure V)
     [μ.IsAddHaarMeasure] (T : V ≃ₗ[E] V) (f : V → ℝ≥0∞) :
     ∫⁻ x, f (T x) ∂μ =
@@ -401,7 +416,7 @@ theorem lintegral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField (μ : M
     ENNReal.coe_inv (coe_normalizedAbsoluteValue_ne_zero T.isUnit_det'.ne_zero)] at h
   exact h.symm
 
-/-- Bochner integral change of variables on `V` under `T : V ≃ₗ[E] V`. -/
+/-- Bochner integral change of variables on {lean}`V` under {lean}`T : V ≃ₗ[E] V`. -/
 theorem integral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (μ : Measure V) [μ.IsAddHaarMeasure]
     (T : V ≃ₗ[E] V) (f : V → F) :
@@ -415,7 +430,7 @@ theorem integral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField {F : Typ
   exact h.symm
 
 omit [Module.Finite E V] in
-/-- **Zero-dimensional check (`dim_E V = 0`).** On a zero-dimensional `E`-vector space, every
+/-- *Zero-dimensional check (`dim_E V = 0`).* On a zero-dimensional `E`-vector space, every
 `E`-linear automorphism has determinant `1` and preserves every additive Haar measure. -/
 example [Subsingleton V] (μ : Measure V) [μ.IsAddHaarMeasure] (T : V ≃ₗ[E] V) :
     map T μ = μ := by
@@ -432,8 +447,9 @@ variable {E ι : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E] [Fintype ι] [DecidableEq ι]
   [MeasurableSpace (ι → E)] [BorelSpace (ι → E)]
 
-/-- **Matrix Haar change of variables** for arbitrary (possibly singular) matrices
-`A : Matrix ι ι E` on `ι → E`: `μ (A.mulVec '' s) = |det A|_E * μ s`. -/
+/-- *Matrix Haar change of variables* for arbitrary (possibly singular) matrices
+{lean}`A : Matrix ι ι E` on $`\iota \to E`: $`\mu(\{A v \mid v \in s\}) = |\det A|_E \cdot \mu(s)`.
+-/
 @[simp, grind =]
 theorem addHaar_image_mulVec_of_isNonarchimedeanLocalField (μ : Measure (ι → E))
     [μ.IsAddHaarMeasure] (A : Matrix ι ι E) (s : Set (ι → E)) :
@@ -441,8 +457,8 @@ theorem addHaar_image_mulVec_of_isNonarchimedeanLocalField (μ : Measure (ι →
   rw [← Matrix.coe_mulVecLin A,
     addHaar_image_linearMap_of_isNonarchimedeanLocalField, Matrix.det_mulVecLin]
 
-/-- Preimage of a set under `A.mulVec` (`A.det ≠ 0`) on `ι → E` scales any additive Haar measure
-by `|det A|_E⁻¹`. -/
+/-- Preimage of a set under {lean}`A.mulVec` ({lean}`A.det ≠ 0`) on $`\iota \to E` scales any
+additive Haar measure by $`|\det A|_E^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_mulVec_of_isNonarchimedeanLocalField (μ : Measure (ι → E))
     [μ.IsAddHaarMeasure] {A : Matrix ι ι E} (hA : A.det ≠ 0) (s : Set (ι → E)) :
@@ -451,7 +467,8 @@ theorem addHaar_preimage_mulVec_of_isNonarchimedeanLocalField (μ : Measure (ι 
     addHaar_preimage_linearMap_of_isNonarchimedeanLocalField μ (by rwa [Matrix.det_mulVecLin]),
     Matrix.det_mulVecLin]
 
-/-- Pushforward of additive Haar measure on `ι → E` under `A.mulVec` (`A.det ≠ 0`). -/
+/-- Pushforward of additive Haar measure on $`\iota \to E` under {lean}`A.mulVec`
+({lean}`A.det ≠ 0`). -/
 theorem map_mulVec_addHaar_of_isNonarchimedeanLocalField (μ : Measure (ι → E)) [μ.IsAddHaarMeasure]
     {A : Matrix ι ι E} (hA : A.det ≠ 0) :
     map A.mulVec μ = ((normalizedAbsoluteValue E A.det : ℝ≥0)⁻¹ : ℝ≥0) • μ := by
@@ -467,8 +484,8 @@ variable {E V ι : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E] [MeasurableSpace E] [BorelSpace E] [AddCommGroup V] [Module E V]
   [TopologicalSpace V] [IsModuleTopology E V] [MeasurableSpace V] [BorelSpace V] [Fintype ι]
 
-/-- The product of copies of an additive Haar measure on `E` in the coordinates of a basis is an
-additive Haar measure. -/
+/-- The product of copies of an additive Haar measure on {lean}`E` in the coordinates of a basis is
+an additive Haar measure. -/
 instance isAddHaarMeasure_map_equivFun_symm (μ : Measure E) [μ.IsAddHaarMeasure]
     (b : Basis ι E V) : ((Measure.pi fun _ ↦ μ).map b.equivFun.symm).IsAddHaarMeasure :=
   have := IsModuleTopology.isTopologicalAddGroup E V
@@ -476,7 +493,7 @@ instance isAddHaarMeasure_map_equivFun_symm (μ : Measure E) [μ.IsAddHaarMeasur
     (TauCeti.ModuleTopology.continuous_equivFun_symm _)
     (TauCeti.ModuleTopology.continuous_equivFun _)
 
-/-- Reindexing a basis does not change the product of copies of a measure on `E` in its
+/-- Reindexing a basis does not change the product of copies of a measure on {lean}`E` in its
 coordinates. -/
 theorem map_equivFun_symm_reindex {ι' : Type*} [Fintype ι'] (μ : Measure E) [SigmaFinite μ]
     (b : Basis ι E V) (e : ι ≃ ι') :
@@ -492,10 +509,11 @@ theorem map_equivFun_symm_reindex {ι' : Type*} [Fintype ι'] (μ : Measure E) [
     (MeasurableEquiv.measurable _),
     (measurePreserving_piCongrLeft (fun _ : ι ↦ μ) e.symm).map_eq]
 
-/-- **Changing the basis of a coordinate Haar measure**: for bases `b` and `c` of `V` and an
-additive Haar measure `μ` on `E`, the product of copies of `μ` in the coordinates of `c` is
-`|det P|⁻¹` times that in the coordinates of `b`, where `P = b.toMatrix c` is the change of basis
-matrix and `|·|` is the normalized absolute value of `E`. -/
+/-- *Changing the basis of a coordinate Haar measure*: for bases {lean}`b` and {lean}`c` of
+{lean}`V` and an additive Haar measure {lean}`μ` on {lean}`E`, the product of copies of {lean}`μ` in
+the coordinates of {lean}`c` is $`|\det P|^{-1}` times that in the coordinates of {lean}`b`, where
+$`P` = {name}`Module.Basis.toMatrix` of $`b` and $`c` is the change of basis matrix and $`|\cdot|`
+is the normalized absolute value of {lean}`E`. -/
 theorem map_equivFun_symm_eq_smul [DecidableEq ι] [FiniteDimensional E V] (μ : Measure E)
     [μ.IsAddHaarMeasure] (b c : Basis ι E V) :
     (Measure.pi fun _ ↦ μ).map c.equivFun.symm =
@@ -583,10 +601,12 @@ variable (E : Type*) {V G : Type*} [Field E] [ValuativeRel E] [TopologicalSpace 
   [TopologicalSpace V] [IsTopologicalAddGroup V] [LocallyCompactSpace V] [IsModuleTopology E V]
   [Group G] [DistribMulAction G V] [SMulCommClass G E V] [ContinuousConstSMul G V]
 
-/-- **Distributive Haar character of a linear group action.** On a finite-dimensional `E`-vector
-space `V` carrying its module topology, any group `G` acting continuously and `E`-linearly on `V`
-satisfies `distribHaarChar V g = |det (g • ·)|_E`. Specializes directly to `V ≃ₗ[E] V`,
-`LinearMap.GeneralLinearGroup E V`, and `(V →L[E] V)ˣ`. -/
+/-- *Distributive Haar character of a linear group action.* On a finite-dimensional {lean}`E`-vector
+space {lean}`V` carrying its module topology, any group {lean}`G` acting continuously and
+{lean}`E`-linearly on {lean}`V` satisfies
+$`\operatorname{distribHaarChar}(V, g) = |\det(g \cdot -)|_E`. Specializes directly to
+{lean}`V ≃ₗ[E] V`, {lean}`LinearMap.GeneralLinearGroup E V`, and {lean}`(V →L[E] V)ˣ`.
+-/
 theorem distribHaarChar_eq_normalizedAbsoluteValue_det_of_isModuleTopology (g : G) :
     distribHaarChar V g =
       (normalizedAbsoluteValue E (LinearMap.det (DistribSMul.toLinearMap E V g)) : ℝ≥0) := by
@@ -616,8 +636,8 @@ section Lattice
 
 variable (L : Submodule 𝒪[E] V) [L.IsFullLattice E]
 
-/-- A full `𝒪[E]`-lattice `L` in `V` packaged as a `PositiveCompacts V`: `L` is compact and open,
-and contains `0`. -/
+/-- A full $`\mathcal{O}[E]`-lattice {lean}`L` in {lean}`V` packaged as a
+{lean}`PositiveCompacts V`: {lean}`L` is compact and open, and contains $`0`. -/
 noncomputable def positiveCompacts : PositiveCompacts V where
   carrier := (L : Set V)
   isCompact' := IsFullLattice.isCompact L
@@ -625,12 +645,13 @@ noncomputable def positiveCompacts : PositiveCompacts V where
     rw [(IsFullLattice.isOpen L).interior_eq]
     exact ⟨0, L.zero_mem⟩
 
-/-- The underlying set of `Submodule.IsFullLattice.positiveCompacts L` is `(L : Set V)`. -/
+/-- The underlying set of {lean}`Submodule.IsFullLattice.positiveCompacts L` is {lean}`(L : Set V)`.
+-/
 @[simp, grind =]
 theorem coe_positiveCompacts : (positiveCompacts L : Set V) = (L : Set V) :=
   (rfl)
 
-/-- Membership in `Submodule.IsFullLattice.positiveCompacts L` is membership in `L`. -/
+/-- Membership in {lean}`Submodule.IsFullLattice.positiveCompacts L` is membership in {lean}`L`. -/
 @[simp, grind =]
 theorem mem_positiveCompacts (x : V) : x ∈ positiveCompacts L ↔ x ∈ L := by
   rw [← SetLike.mem_coe, coe_positiveCompacts, SetLike.mem_coe]
@@ -639,14 +660,14 @@ section Borel
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- The canonical regular additive Haar measure on `V` normalized so that the lattice `L` has
-measure one. -/
+/-- The canonical regular additive Haar measure on {lean}`V` normalized so that the lattice
+{lean}`L` has measure one. -/
 noncomputable def localAddHaar : Measure V :=
   let _ : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
   addHaarMeasure (positiveCompacts L)
 
-/-- `Submodule.IsFullLattice.localAddHaar L` is `addHaarMeasure` at
-`Submodule.IsFullLattice.positiveCompacts L`. -/
+/-- {lean}`Submodule.IsFullLattice.localAddHaar L` is {name}`addHaarMeasure` at
+{lean}`Submodule.IsFullLattice.positiveCompacts L`. -/
 theorem localAddHaar_def :
     let _ : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
     localAddHaar L = addHaarMeasure (positiveCompacts L) :=
@@ -670,15 +691,15 @@ instance sigmaFinite_localAddHaar : SigmaFinite (localAddHaar L) := by
   rw [localAddHaar_def]
   infer_instance
 
-/-- The lattice-normalized Haar measure gives `L` mass one. -/
+/-- The lattice-normalized Haar measure gives {lean}`L` mass one. -/
 @[simp, grind =]
 theorem localAddHaar_self : localAddHaar L (L : Set V) = 1 := by
   let _ : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
   rw [localAddHaar_def, ← coe_positiveCompacts L]
   exact addHaarMeasure_self
 
-/-- Every σ-finite translation-invariant measure on `V` is its mass on `L` times
-`Submodule.IsFullLattice.localAddHaar L`. -/
+/-- Every σ-finite translation-invariant measure on {lean}`V` is its mass on {lean}`L` times
+{lean}`Submodule.IsFullLattice.localAddHaar L`. -/
 theorem eq_smul_localAddHaar (μ : Measure V) [SigmaFinite μ] [μ.IsAddLeftInvariant] :
     μ = μ (L : Set V) • localAddHaar L := by
   let _ : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
@@ -688,16 +709,16 @@ theorem eq_smul_localAddHaar (μ : Measure V) [SigmaFinite μ] [μ.IsAddLeftInva
   rw [localAddHaar_def, ← coe_positiveCompacts L]
   exact addHaarMeasure_unique μ (positiveCompacts L)
 
-/-- A σ-finite translation-invariant measure on `V` equals
-`Submodule.IsFullLattice.localAddHaar L` if and only if it gives `L` mass one. -/
+/-- A σ-finite translation-invariant measure on {lean}`V` equals
+{lean}`Submodule.IsFullLattice.localAddHaar L` if and only if it gives {lean}`L` mass one. -/
 theorem eq_localAddHaar_iff (μ : Measure V) [SigmaFinite μ] [μ.IsAddLeftInvariant] :
     μ = localAddHaar L ↔ μ (L : Set V) = 1 := by
   refine ⟨fun h ↦ h ▸ localAddHaar_self L, fun h ↦ ?_⟩
   rw [eq_smul_localAddHaar L μ, h, one_smul]
 
-/-- Pushing a lattice-normalized Haar measure forward along a linear equivalence `e : V ≃ₗ[E] W`
-yields the Haar measure attached to the transported lattice
-`L.map ((e : V →ₗ[E] W).restrictScalars 𝒪[E])`. -/
+/-- Pushing a lattice-normalized Haar measure forward along a linear equivalence
+{lean}`e : V ≃ₗ[E] W` yields the Haar measure attached to the transported lattice
+{lean}`L.map ((e : V →ₗ[E] W).restrictScalars 𝒪[E])`. -/
 @[simp]
 theorem map_localAddHaar {W : Type*} [AddCommGroup W] [Module E W] [Module 𝒪[E] W]
     [IsScalarTower 𝒪[E] E W] [TopologicalSpace W] [IsModuleTopology E W]
@@ -722,7 +743,7 @@ theorem map_localAddHaar {W : Type*} [AddCommGroup W] [Module E W] [Module 𝒪[
 
 end Borel
 
-/-- **`GL(L)` preserves every additive Haar measure on `V`.** -/
+/-- *$`\operatorname{GL}(L)` preserves every additive Haar measure on {lean}`V`.* -/
 theorem map_linearEquiv_addHaar_of_mem_stabilizer [MeasurableSpace V] [BorelSpace V]
     (μ : Measure V) [μ.IsAddHaarMeasure] {T : V ≃ₗ[E] V}
     (hT : T ∈ MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V)) :
@@ -734,8 +755,8 @@ theorem map_linearEquiv_addHaar_of_mem_stabilizer [MeasurableSpace V] [BorelSpac
 
 end Lattice
 
-/-- Equal lattices with separately inferred `IsFullLattice` instances define the same
-`Submodule.IsFullLattice.localAddHaar`. -/
+/-- Equal lattices with separately inferred {name}`IsFullLattice` instances define the same
+{name}`Submodule.IsFullLattice.localAddHaar`. -/
 theorem localAddHaar_congr [MeasurableSpace V] [BorelSpace V]
     {L₁ L₂ : Submodule 𝒪[E] V} [L₁.IsFullLattice E] [L₂.IsFullLattice E] (h : L₁ = L₂) :
     localAddHaar L₁ = localAddHaar L₂ := by
@@ -757,13 +778,14 @@ section BorelV
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- The regular additive Haar measure on `V` attached to a finite `E`-basis `b`, normalized so that
-the `𝒪[E]`-lattice `Submodule.span 𝒪[E] (Set.range b)` has measure one. -/
+/-- The regular additive Haar measure on {lean}`V` attached to a finite {lean}`E`-basis {lean}`b`,
+normalized so that the $`\mathcal{O}[E]`-lattice {lean}`Submodule.span 𝒪[E] (Set.range b)` has
+measure one. -/
 noncomputable def localAddHaar (b : Basis ι E V) : Measure V :=
   Submodule.IsFullLattice.localAddHaar (Submodule.span 𝒪[E] (Set.range b))
 
-/-- `b.localAddHaar` is `Submodule.IsFullLattice.localAddHaar` of
-`Submodule.span 𝒪[E] (Set.range b)`. -/
+/-- {lean}`b.localAddHaar` is {name}`Submodule.IsFullLattice.localAddHaar` of
+{lean}`Submodule.span 𝒪[E] (Set.range b)`. -/
 theorem localAddHaar_def (b : Basis ι E V) :
     b.localAddHaar = Submodule.IsFullLattice.localAddHaar (Submodule.span 𝒪[E] (Set.range b)) :=
   (rfl)
@@ -780,21 +802,21 @@ instance sigmaFinite_localAddHaar (b : Basis ι E V) : SigmaFinite b.localAddHaa
   rw [localAddHaar_def]
   infer_instance
 
-/-- Under `b.localAddHaar`, the `𝒪[E]`-span of `b` has measure one. -/
+/-- Under {lean}`b.localAddHaar`, the $`\mathcal{O}[E]`-span of {lean}`b` has measure one. -/
 @[simp, grind =]
 theorem localAddHaar_span_range (b : Basis ι E V) :
     b.localAddHaar (Submodule.span 𝒪[E] (Set.range b) : Set V) = 1 :=
   Submodule.IsFullLattice.localAddHaar_self (Submodule.span 𝒪[E] (Set.range b))
 
-/-- Every σ-finite translation-invariant measure on `V` is its mass on the `𝒪[E]`-span of `b`
-times `b.localAddHaar`. -/
+/-- Every σ-finite translation-invariant measure on {lean}`V` is its mass on the
+$`\mathcal{O}[E]`-span of {lean}`b` times {lean}`b.localAddHaar`. -/
 theorem eq_smul_localAddHaar (b : Basis ι E V) (μ : Measure V) [SigmaFinite μ]
     [μ.IsAddLeftInvariant] :
     μ = μ (Submodule.span 𝒪[E] (Set.range b) : Set V) • b.localAddHaar :=
   Submodule.IsFullLattice.eq_smul_localAddHaar (Submodule.span 𝒪[E] (Set.range b)) μ
 
-/-- A σ-finite translation-invariant measure on `V` equals `b.localAddHaar` if and only if it
-gives the `𝒪[E]`-span of `b` mass one. -/
+/-- A σ-finite translation-invariant measure on {lean}`V` equals {lean}`b.localAddHaar` if and only
+if it gives the $`\mathcal{O}[E]`-span of {lean}`b` mass one. -/
 theorem eq_localAddHaar_iff (b : Basis ι E V) (μ : Measure V) [SigmaFinite μ]
     [μ.IsAddLeftInvariant] :
     μ = b.localAddHaar ↔ μ (Submodule.span 𝒪[E] (Set.range b) : Set V) = 1 :=
@@ -806,8 +828,8 @@ theorem localAddHaar_reindex {ι' : Type*} [Finite ι'] (b : Basis ι E V) (e : 
     (b.reindex e).localAddHaar = b.localAddHaar := by
   simp only [localAddHaar_def, Basis.coe_reindex, e.symm.surjective.range_comp]
 
-/-- Pushing a basis-normalized Haar measure forward along a linear equivalence `e : V ≃ₗ[E] W`
-yields the Haar measure attached to the transported basis `b.map e`. -/
+/-- Pushing a basis-normalized Haar measure forward along a linear equivalence {lean}`e : V ≃ₗ[E] W`
+yields the Haar measure attached to the transported basis {lean}`b.map e`. -/
 @[simp]
 theorem map_localAddHaar {W : Type*} [AddCommGroup W] [Module E W] [Module 𝒪[E] W]
     [IsScalarTower 𝒪[E] E W] [TopologicalSpace W] [IsModuleTopology E W]
@@ -823,8 +845,9 @@ theorem map_localAddHaar {W : Type*} [AddCommGroup W] [Module E W] [Module 𝒪[
   rw [localAddHaar_def, Submodule.IsFullLattice.map_localAddHaar, localAddHaar_def]
   exact Submodule.IsFullLattice.localAddHaar_congr hspan
 
-/-- **Change-of-basis formula for normalized Haar measures.** For two finite `E`-bases `b` and `b'`
-of `V` indexed by a `Fintype ι`, `b'.localAddHaar = |b.det b'|_E⁻¹ • b.localAddHaar`. -/
+/-- *Change-of-basis formula for normalized Haar measures.* For two finite {lean}`E`-bases {lean}`b`
+and {lean}`b'` of {lean}`V` indexed by a {lean}`Fintype ι`,
+{lean}`b'.localAddHaar` $`= |\det_b b'|_E^{-1} \cdot` {lean}`b.localAddHaar`. -/
 theorem localAddHaar_eq_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b b' : Basis ι E V) :
     b'.localAddHaar =
@@ -838,10 +861,10 @@ theorem localAddHaar_eq_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
   conv_lhs => rw [← hb']
   rw [← b.map_localAddHaar T, Measure.map_linearEquiv_addHaar_of_isNonarchimedeanLocalField, hdet]
 
-/-- **Change-of-basis invariance for valuation-one determinant.** Whenever the transition
-determinant `b.det b'` has valuation one (equivalently `b.det b' ∈ 𝒪[E]ˣ` — in particular whenever
-`b'` is obtained from `b` by an integral change of basis in `GL_n(𝒪[E])`),
-`b'.localAddHaar = b.localAddHaar`. -/
+/-- *Change-of-basis invariance for valuation-one determinant.* Whenever the transition determinant
+{lean}`b.det b'` has valuation one (equivalently $`\det_b b' \in \mathcal{O}[E]^\times` — in
+particular whenever {lean}`b'` is obtained from {lean}`b` by an integral change of basis in
+$`\operatorname{GL}_n(\mathcal{O}[E])`), {lean}`b'.localAddHaar = b.localAddHaar`. -/
 theorem localAddHaar_eq_of_valuation_det_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b b' : Basis ι E V) (hdet : valuation E (b.det b') = 1) :
     b'.localAddHaar = b.localAddHaar := by
@@ -852,8 +875,8 @@ theorem localAddHaar_eq_of_valuation_det_eq_one {ι : Type*} [Fintype ι] [Decid
 
 end BorelV
 
-/-- On the field `E` itself, the singleton basis `Module.Basis.singleton ι E` induces
-`TauCeti.localAddHaar E`. -/
+/-- On the field {lean}`E` itself, the singleton basis {lean}`Module.Basis.singleton ι E` induces
+{lean}`TauCeti.localAddHaar E`. -/
 @[simp]
 theorem localAddHaar_singleton {E ι : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
     [IsNonarchimedeanLocalField E] [MeasurableSpace E] [BorelSpace E] [Unique ι] :
@@ -867,8 +890,8 @@ theorem localAddHaar_singleton {E ι : Type*} [Field E] [ValuativeRel E] [Topolo
     simp
   rw [hspan, localAddHaar_integer]
 
-/-- On the coordinate space `ι → E`, the standard basis `Pi.basisFun E ι` induces the product of
-copies of `TauCeti.localAddHaar E`. -/
+/-- On the coordinate space $`\iota \to E`, the standard basis {lean}`Pi.basisFun E ι` induces the
+product of copies of {lean}`TauCeti.localAddHaar E`. -/
 theorem localAddHaar_basisFun {E ι : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
     [IsNonarchimedeanLocalField E] [MeasurableSpace E] [BorelSpace E] [Fintype ι] :
     (Pi.basisFun E ι).localAddHaar = Measure.pi (fun _ : ι ↦ TauCeti.localAddHaar E) := by

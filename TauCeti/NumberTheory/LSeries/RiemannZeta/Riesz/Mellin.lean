@@ -11,12 +11,14 @@ public import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 
+set_option doc.verso true
+
 /-!
 # Mellin expression for the Riemann zeta Riesz remainder
 
-The constant term after subtracting `-1 / (s - 1)` from `ζ′ / ζ` at `1` is Euler's
-constant (`TauCeti.logDerivFinitePart_riemannZeta_one`). It fixes the coefficient of the linear
-main term in the first Riesz remainder.
+The constant term after subtracting $`-1 / (s - 1)` from $`\zeta' / \zeta` at $`1` is Euler's
+constant ({name}`TauCeti.logDerivFinitePart_riemannZeta_one`). It fixes the coefficient of the
+linear main term in the first Riesz remainder.
 -/
 
 public section
@@ -26,7 +28,7 @@ open Filter Set Topology
 namespace TauCeti
 
 /-- On the half-plane of absolute convergence, the Riemann zeta function's correction
-removes both Laurent terms at `1`, with Euler's constant in the simple-pole term. -/
+removes both Laurent terms at $`1`, with Euler's constant in the simple-pole term. -/
 theorem rieszRemainderMellin_riemannZeta {s : ℂ} (hs : 1 < s.re) :
     rieszRemainderMellin riemannZeta s =
       (s * (Real.eulerMascheroniConstant : ℂ) + (s - 1) -

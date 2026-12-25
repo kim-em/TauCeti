@@ -7,38 +7,44 @@ module
 
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.NumberTheory.LSeries.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet series with nonnegative coefficients at a real point
 
-At a real point `sigma`, the terms of a Dirichlet series with nonnegative coefficients are
+At a real point $`\sigma`, the terms of a Dirichlet series with nonnegative coefficients are
 themselves nonnegative reals. Each term therefore equals its own norm, and the value of the series
 is the sum of the norms of its terms. This is the fact that turns a bound on the value
-`LSeries a sigma` into a bound on `∑' n, ‖LSeries.term a sigma n‖`, which is the shape a comparison
-or truncation argument needs. (Summability of that norm series needs no positivity: in `ℂ`, plain
-summability is already absolute summability, by Mathlib's `summable_norm_iff`.)
+$`\operatorname{LSeries}(a, \sigma)` into a bound on
+$`\sum_n \|\operatorname{LSeries.term}(a, \sigma, n)\|`, which is the shape a comparison or
+truncation argument needs. (Summability of that norm series needs no positivity:
+in $`\mathbb{C}`, plain summability is already absolute summability, by Mathlib's
+{name}`summable_norm_iff`.)
 
-Mathlib's `Mathlib/NumberTheory/LSeries/Positivity.lean` records the positivity of the *values* of
-such a series under the assumption that the first coefficient is positive. Here we only ask that
-some coefficient at a positive index be positive: the value is then positive at every real point
-where the series is summable, in particular at every real point strictly to the right of the
+Mathlib's {module -checked}`Mathlib.NumberTheory.LSeries.Positivity` records the positivity of the
+_values_ of such a series under the assumption that the first coefficient is positive. Here we only
+ask that some coefficient at a positive index be positive: the value is then positive at every real
+point where the series is summable, in particular at every real point strictly to the right of the
 abscissa of absolute convergence.
 
 ## Main declarations
 
-* `TauCeti.LSeries.term_eq_ofReal_norm_of_nonneg`: a nonnegative coefficient makes the term at a
-  real point equal to its own norm.
-* `TauCeti.LSeries.LSeries_eq_ofReal_tsum_norm_of_nonneg`: for nonnegative coefficients, the value
-  at a real point is the sum of the norms of the terms.
-* `TauCeti.LSeries.re_term_of_ne_zero`: the real part of a term at a real point is
-  `Re (a n) / n ^ x`.
-* `TauCeti.LSeries.strictAntiOn_re_of_exists_pos`: if the coefficients at indices `n ≥ 2` have
-  nonnegative real parts, one of them positive, then `x ↦ Re (LSeries a x)` is strictly antitone
-  on the real points of summability.
-* `TauCeti.LSeries.positive_of_exists_pos_of_summable`: for nonnegative coefficients, one of which
-  at a positive index is positive, the value at a real point of summability is positive.
-* `TauCeti.LSeries.positive_of_exists_pos`: the same conclusion at every real point strictly to the
-  right of the abscissa of absolute convergence.
+* {forward}`TauCeti.LSeries.term_eq_ofReal_norm_of_nonneg`: a nonnegative coefficient makes the term
+  at a real point equal to its own norm.
+* {forward}`TauCeti.LSeries.LSeries_eq_ofReal_tsum_norm_of_nonneg`: for nonnegative coefficients,
+  the value at a real point is the sum of the norms of the terms.
+* {forward}`TauCeti.LSeries.re_term_of_ne_zero`: the real part of a term at a real point is
+  $`\operatorname{Re}(a(n)) / n^x`.
+* {forward}`TauCeti.LSeries.strictAntiOn_re_of_exists_pos`: if the coefficients at indices
+  $`n \ge 2` have nonnegative real parts, one of them positive, then
+  $`x \mapsto \operatorname{Re}(\operatorname{LSeries}(a, x))` is strictly antitone on the real
+  points of summability.
+* {forward}`TauCeti.LSeries.positive_of_exists_pos_of_summable`: for nonnegative coefficients, one
+  of which at a positive index is positive, the value at a real point of summability is positive.
+* {forward}`TauCeti.LSeries.positive_of_exists_pos`: the same conclusion at every real point
+  strictly to the right of the abscissa of absolute convergence.
 -/
 
 public section
@@ -68,10 +74,11 @@ theorem re_term_of_ne_zero (a : ℕ → ℂ) (x : ℝ) {n : ℕ} (hn : n ≠ 0) 
     rw [← Complex.ofReal_natCast, ← Complex.ofReal_cpow (Nat.cast_nonneg n)]
   rw [_root_.LSeries.term_of_ne_zero hn, hcast, Complex.div_ofReal_re]
 
-/-- If the coefficients at indices `n ≥ 2` have nonnegative real parts, one of them positive, then
-`x ↦ Re (LSeries a x)` is strictly antitone on the set of real points of summability: the real
-part of the term at `n ≥ 2` is `Re (a n) / n ^ x`, nonincreasing in `x` and strictly decreasing at
-that index, while the terms at `0` and `1` do not depend on `x`. -/
+/-- If the coefficients at indices $`n \ge 2` have nonnegative real parts, one of them positive,
+then $`x \mapsto \operatorname{Re}(\operatorname{LSeries}(a, x))` is strictly antitone on the set of
+real points of summability: the real part of the term at $`n \ge 2` is
+$`\operatorname{Re}(a(n)) / n^x`, nonincreasing in $`x` and strictly decreasing at that index, while
+the terms at $`0` and $`1` do not depend on $`x`. -/
 theorem strictAntiOn_re_of_exists_pos (ha : ∀ n ≥ 2, 0 ≤ (a n).re)
     (hpos : ∃ n ≥ 2, 0 < (a n).re) :
     StrictAntiOn (fun x : ℝ ↦ (LSeries a x).re) {x : ℝ | LSeriesSummable a x} := by
@@ -107,7 +114,9 @@ theorem positive_of_exists_pos_of_summable (ha : 0 ≤ a) (hpos : ∃ n ≠ 0, 0
 
 /-- A Dirichlet series with nonnegative coefficients, one of which at a positive index is positive,
 has a positive value at every real point strictly to the right of its abscissa of absolute
-convergence. This generalizes Mathlib's `LSeries.positive`, which asks for `0 < a 1`. -/
+convergence. This generalizes Mathlib's
+{name (scope := "Mathlib.NumberTheory.LSeries.Positivity")}`LSeries.positive`, which asks for
+{lean}`0 < a 1`. -/
 theorem positive_of_exists_pos (ha : 0 ≤ a) (hpos : ∃ n ≠ 0, 0 < a n) {x : ℝ}
     (hx : LSeries.abscissaOfAbsConv a < x) :
     0 < LSeries a x :=

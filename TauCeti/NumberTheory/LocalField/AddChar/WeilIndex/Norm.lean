@@ -11,36 +11,43 @@ import TauCeti.NumberTheory.LocalField.AddChar.SelfDualMeasure
 import TauCeti.NumberTheory.LocalField.Haar.Module
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.QuadraticForm.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil index has absolute value one
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial continuous additive character of `K` and
-`Q` a quadratic form on `K^ι` with nondegenerate polar form `B_Q`, with Gram matrix `A`. Write
-`L = (P ^ m)^ι` for a coordinate box and `G = ∫_L ψ (Q x) dx` for the quadratic Gauss integral,
-with `dx` the product of the self-dual measures of `ψ`.
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial continuous additive character of $`K`
+and $`Q` a quadratic form on $`K^{\iota}` with nondegenerate polar form $`B_Q`, with Gram matrix
+$`A`. Write $`L = (P^m)^{\iota}` for a coordinate box and $`G = \int_L \psi(Q(x))\, dx` for the
+quadratic Gauss integral, with $`dx` the product of the self-dual measures of $`\psi`.
 
-Substituting `x = y + z` in `G · conj G = ∫_L ∫_L ψ (Q x) conj ψ (Q y) dx dy` gives
-`ψ (Q (y + z) - Q y) = ψ (Q z) ψ (B_Q (y, z))`, and the character `y ↦ ψ (B_Q (y, z))` of `L`
-integrates to `vol L` when `z` lies in the annihilator `L^⊥` of `L` and to zero otherwise. So
-`|G|² = vol L · ∫_{L^⊥} ψ (Q z) dz`, which is `vol L · vol L^⊥` once `L` is so large that `L^⊥`
-lies in `L` and `ψ ∘ Q` is trivial on `L^⊥` (`QuadraticMap.normSq_setIntegral_char_eq`).
+Substituting $`x = y + z` in
+$`G \cdot \overline{G} = \int_L \int_L \psi(Q(x))\, \overline{\psi(Q(y))}\, dx\, dy` gives
+$`\psi(Q(y + z) - Q(y)) = \psi(Q(z))\, \psi(B_Q(y, z))`, and the character
+$`y \mapsto \psi (B_Q (y, z))` of $`L` integrates to $`\operatorname{vol} L` when $`z` lies in the
+annihilator $`L^{\perp}` of $`L` and to zero otherwise. So
+$`|G|^2 = \operatorname{vol} L \cdot \int_{L^{\perp}} \psi(Q(z))\, dz`, which is
+$`\operatorname{vol} L \cdot \operatorname{vol} L^{\perp}` once $`L` is so large that $`L^{\perp}`
+lies in $`L` and $`\psi \circ Q` is trivial on $`L^{\perp}`
+({name}`QuadraticMap.normSq_setIntegral_char_eq`).
 
-The annihilator `L^⊥` is the preimage of the box `(P ^ (-ν(ψ) - m))^ι` under `A`
-(`AddChar.coe_characterAnnihilator_valuationBox`), whose volume is `|det A|⁻¹` times that of the
-box, and the boxes `(P ^ m)^ι` and `(P ^ (-ν(ψ) - m))^ι` have reciprocal volumes. Hence
-`|G|² = |det A|⁻¹`, and the Weil index `γ_ψ(Q) = |det A|^{1/2} G` has absolute value one
-(`AddChar.norm_weilIndex`).
+The annihilator $`L^{\perp}` is the preimage of the box $`(P^{-\nu(\psi) - m})^{\iota}` under $`A`
+({name}`AddChar.coe_characterAnnihilator_valuationBox`), whose volume is $`|\det A|^{-1}` times that
+of the box, and the boxes $`(P^m)^{\iota}` and $`(P^{-\nu(\psi) - m})^{\iota}` have reciprocal
+volumes. Hence $`|G|^2 = |\det A|^{-1}`, and the Weil index $`\gamma_{\psi}(Q) = |\det A|^{1/2} G`
+has absolute value one ({forward}`AddChar.norm_weilIndex`).
 
 ## Main results
 
-* `AddChar.exists_normSq_quadraticGaussIntegral_eq`: `|G_m|² = |det B_Q|⁻¹` for all small enough
-  `m`.
-* `AddChar.norm_weilIndex`: `|γ_ψ(Q)| = 1`.
+* {forward}`AddChar.exists_normSq_quadraticGaussIntegral_eq`: $`|G_m|^2 = |\det B_Q|^{-1}` for all
+  small enough $`m`.
+* {forward}`AddChar.norm_weilIndex`: $`|\gamma_{\psi}(Q)| = 1`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211,
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211,
   I.§14, Théorème 2.
 -/
 
@@ -57,9 +64,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable [MeasurableSpace K] [BorelSpace K] {ψ : AddChar K Circle} [Fintype ι]
   {Q : QuadraticForm K (ι → K)} [DecidableEq ι]
 
-/-- **The squared Gauss integrals.** For a continuous nontrivial `ψ` and a quadratic form with
-nondegenerate polar form `B_Q`, `|∫_{(P ^ m)^ι} ψ (Q x) dx|² = |det B_Q|⁻¹` for all small enough
-`m`. -/
+/-- *The squared Gauss integrals.* For a continuous nontrivial {lean}`ψ` and a quadratic form with
+nondegenerate polar form $`B_Q`,
+$`\left|\int_{(P^m)^{\iota}} \psi(Q(x))\, dx\right|^2 = |\det B_Q|^{-1}` for all small enough $`m`.
+-/
 theorem exists_normSq_quadraticGaussIntegral_eq (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     ∃ m₀ : ℤ, ∀ m ≤ m₀, Complex.normSq (ψ.quadraticGaussIntegral Q m) =
@@ -95,8 +103,8 @@ theorem exists_normSq_quadraticGaussIntegral_eq (hψ : Continuous ψ) (h1 : ψ �
     ← ENNReal.toReal_mul, hvol, ENNReal.toReal_inv, ENNReal.coe_toReal]
   norm_cast
 
-/-- **The Weil index has absolute value one.** For a continuous nontrivial `ψ` and a quadratic
-form `Q` on `K^ι` with nondegenerate polar form, `|γ_ψ(Q)| = 1`. -/
+/-- *The Weil index has absolute value one.* For a continuous nontrivial {lean}`ψ` and a quadratic
+form {lean}`Q` on $`K^{\iota}` with nondegenerate polar form, $`|\gamma_{\psi}(Q)| = 1`. -/
 theorem norm_weilIndex (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) : ‖ψ.weilIndex Q‖ = 1 := by
   set d := (normalizedAbsoluteValue K

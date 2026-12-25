@@ -11,6 +11,8 @@ public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import Mathlib.RingTheory.Norm.Transitivity
 import TauCeti.NumberTheory.Padics.Module
 
+set_option doc.verso true
+
 /-!
 # Norms on principal units
 

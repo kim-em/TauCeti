@@ -10,44 +10,51 @@ public import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Data.Nat.Choose.Factorization
 import Mathlib.Data.Nat.Choose.Sum
 import TauCeti.Data.Nat.Choose.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divisibility and powersmoothness for `Nat.lcmUpto`
+# Divisibility and powersmoothness for {name}`Nat.lcmUpto`
 
-Mathlib's `Nat.lcmUpto n` is the least common multiple `(Finset.Icc 1 n).lcm id` of `{1, …, n}`,
-with prime-power product expansion `Nat.lcmUpto_eq_prod_pow_log`. Every positive integer `m ≤ n`
-divides `Nat.lcmUpto n`, and in general a natural number `d` divides `Nat.lcmUpto n` precisely
-when `d` is `n`-*powersmooth*: every prime-power divisor `q` of `d` satisfies `q ≤ n`,
-equivalently `d ≠ 0` and the full `p`-primary part `ordProj[p] d` is at most `n` at every prime
-divisor `p` of `d`.
+Mathlib's {forward_lean}`Nat.lcmUpto n` is the least common multiple
+{forward_lean}`(Finset.Icc 1 n).lcm id` of $`\{1, \ldots, n\}`, with prime-power product expansion
+{name}`Nat.lcmUpto_eq_prod_pow_log`. Every positive integer $`m \le n` divides
+{forward_lean}`Nat.lcmUpto n`, and in general a natural number $`d` divides
+{forward_lean}`Nat.lcmUpto n` precisely when $`d` is $`n`-_powersmooth_: every prime-power divisor
+$`q` of $`d` satisfies $`q \le n`, equivalently $`d \ne 0` and the full $`p`-primary part
+{forward_lean}`ordProj[p] d` is at most $`n` at every prime divisor $`p` of $`d`.
 
-This condition is strictly stronger than bounding only the prime divisors of `d` by `n` (for
-example, `16` has sole prime divisor `2 ≤ 10` yet does not divide `Nat.lcmUpto 10 = 2520`), and
-governs when the stage-1 multiplier `B₁.lcmUpto` is a multiple of a point or group order in
-smooth-order factorization methods such as Pollard's `p - 1` method and Lenstra's elliptic-curve
-method.
+This condition is strictly stronger than bounding only the prime divisors of $`d` by $`n` (for
+example, $`16` has sole prime divisor $`2 \le 10` yet does not divide
+{lean}`Nat.lcmUpto 10 = 2520`), and governs when the stage-1 multiplier
+{forward_lean}`(B₁ : ℕ).lcmUpto` is a multiple of a point or group order in smooth-order
+factorization methods such as Pollard's $`p - 1` method and Lenstra's elliptic-curve method.
 
 ## Main results
 
-* `Nat.lcmUpto_zero`, `Nat.lcmUpto_one`, `Nat.lcmUpto_two`: small values of `Nat.lcmUpto`.
-* `Nat.dvd_lcmUpto`: every positive integer `m ≤ n` divides `Nat.lcmUpto n`.
-* `Nat.Prime.pow_dvd_lcmUpto_iff`, `Nat.Prime.dvd_lcmUpto_iff`, `IsPrimePow.dvd_lcmUpto_iff`:
-  a prime power divides `Nat.lcmUpto n` if and only if it is at most `n`.
-* `Nat.dvd_lcmUpto_iff`, `Nat.dvd_lcmUpto_iff_ordProj_le`: `n`-powersmoothness characterizations
-  of `d ∣ Nat.lcmUpto n`.
-* `Nat.lcmUpto_add_dvd_mul_choose`: `Nat.lcmUpto (m + k)` divides
-  `Nat.lcmUpto (max m k) * (m + k).choose k`.
-* `Nat.lcmUpto_le_four_pow`: the size bound `Nat.lcmUpto n ≤ 4 ^ n`.
+* {forward}`Nat.lcmUpto_zero`, {forward}`Nat.lcmUpto_one`, {forward}`Nat.lcmUpto_two`: small values
+  of {name}`Nat.lcmUpto`.
+* {forward}`Nat.dvd_lcmUpto`: every positive integer $`m \le n` divides
+  {forward_lean}`Nat.lcmUpto n`.
+* {forward}`Nat.Prime.pow_dvd_lcmUpto_iff`, {forward}`Nat.Prime.dvd_lcmUpto_iff`,
+  {forward}`IsPrimePow.dvd_lcmUpto_iff`: a prime power divides {forward_lean}`Nat.lcmUpto n` if and
+  only if it is at most $`n`.
+* {forward}`Nat.dvd_lcmUpto_iff`, {forward}`Nat.dvd_lcmUpto_iff_ordProj_le`: $`n`-powersmoothness
+  characterizations of {forward_lean}`d ∣ Nat.lcmUpto n`.
+* {forward}`Nat.lcmUpto_add_dvd_mul_choose`: {forward_lean}`Nat.lcmUpto (m + k)` divides
+  {forward_lean}`Nat.lcmUpto (max m k) * (m + k).choose k`.
+* {forward}`Nat.lcmUpto_le_four_pow`: the size bound {forward_lean}`Nat.lcmUpto n ≤ 4 ^ n`.
 
-The last two results follow the proofs of Mathlib's `Nat.primorial_add_dvd` and
-`primorial_le_four_pow` for the primorial. Kummer's carry count `Nat.factorization_choose'`
-extends the divisibility step from primes to prime powers.
+The last two results follow the proofs of Mathlib's {name}`primorial_add_dvd` and
+{name}`primorial_le_four_pow` for the primorial. Kummer's carry count
+{name}`Nat.factorization_choose'` extends the divisibility step from primes to prime powers.
 
 ## References
 
-* H. W. Lenstra Jr., *Factoring integers with elliptic curves*, Ann. of Math. 126 (1987),
+* H. W. Lenstra Jr., _Factoring integers with elliptic curves_, Ann. of Math. 126 (1987),
   649–673, §2.
-* P. Zimmermann, *20 years of ECM*, ANTS VII, LNCS 4076 (2006), 525–542, §1.1.
+* P. Zimmermann, _20 years of ECM_, ANTS VII, LNCS 4076 (2006), 525–542, §1.1.
 -/
 
 public section
@@ -56,19 +63,19 @@ namespace Nat
 
 /-! ### Small values and basic divisibility -/
 
-/-- `lcmUpto 0` is the empty least common multiple `1`. -/
+/-- {lean}`lcmUpto 0` is the empty least common multiple $`1`. -/
 @[simp]
 theorem lcmUpto_zero : lcmUpto 0 = 1 := rfl
 
-/-- `lcmUpto 1` equals `1`. -/
+/-- {lean}`lcmUpto 1` equals $`1`. -/
 @[simp]
 theorem lcmUpto_one : lcmUpto 1 = 1 := by decide
 
-/-- `lcmUpto 2` equals `2`. -/
+/-- {lean}`lcmUpto 2` equals $`2`. -/
 @[simp]
 theorem lcmUpto_two : lcmUpto 2 = 2 := by decide
 
-/-- Every positive integer at most `n` divides `lcmUpto n`. -/
+/-- Every positive integer at most {lean}`n` divides {lean}`lcmUpto n`. -/
 theorem dvd_lcmUpto {m n : ℕ} (hm : 0 < m) (hmn : m ≤ n) : m ∣ lcmUpto n :=
   Finset.dvd_lcm (Finset.mem_Icc.mpr ⟨hm, hmn⟩)
 
@@ -76,7 +83,8 @@ end Nat
 
 /-! ### Prime-power divisibility and powersmoothness -/
 
-/-- A positive power `p ^ k` of a prime `p` divides `Nat.lcmUpto n` if and only if `p ^ k ≤ n`. -/
+/-- A positive power $`p^k` of a prime {lean}`p` divides {lean}`Nat.lcmUpto n` if and only if
+$`p^k \le n`. -/
 theorem Nat.Prime.pow_dvd_lcmUpto_iff {p : ℕ} (hp : p.Prime) {k n : ℕ} (hk : k ≠ 0) :
     p ^ k ∣ Nat.lcmUpto n ↔ p ^ k ≤ n := by
   refine ⟨fun h ↦ ?_, fun h ↦ Nat.dvd_lcmUpto (pow_pos hp.pos k) h⟩
@@ -87,12 +95,12 @@ theorem Nat.Prime.pow_dvd_lcmUpto_iff {p : ℕ} (hp : p.Prime) {k n : ℕ} (hk :
       Nat.factorization_lcmUpto n hp] at h
     exact Nat.pow_le_of_le_log hn h
 
-/-- A prime `p` divides `Nat.lcmUpto n` if and only if `p ≤ n`. -/
+/-- A prime {lean}`p` divides {lean}`Nat.lcmUpto n` if and only if $`p \le n`. -/
 theorem Nat.Prime.dvd_lcmUpto_iff {p n : ℕ} (hp : p.Prime) :
     p ∣ Nat.lcmUpto n ↔ p ≤ n := by
   simpa using hp.pow_dvd_lcmUpto_iff one_ne_zero
 
-/-- A prime power `q` divides `Nat.lcmUpto n` if and only if `q ≤ n`. -/
+/-- A prime power {lean}`q` divides {lean}`Nat.lcmUpto n` if and only if $`q \le n`. -/
 theorem IsPrimePow.dvd_lcmUpto_iff {q n : ℕ} (hq : IsPrimePow q) :
     q ∣ Nat.lcmUpto n ↔ q ≤ n := by
   obtain ⟨p, k, hp, hk, rfl⟩ := (isPrimePow_nat_iff q).mp hq
@@ -100,10 +108,10 @@ theorem IsPrimePow.dvd_lcmUpto_iff {q n : ℕ} (hq : IsPrimePow q) :
 
 namespace Nat
 
-/-- **Powersmoothness criterion for `Nat.lcmUpto`**: a natural number `d` divides `lcmUpto n` if
-and only if every prime-power divisor of `d` is at most `n`. Nonzeroness of `d` is automatic on the
-right-hand side because arbitrarily large primes divide `0`. Compare
-`Nat.dvd_lcmUpto_iff_ordProj_le`. -/
+/-- *Powersmoothness criterion for {name}`Nat.lcmUpto`*: a natural number {lean}`d` divides
+{lean}`lcmUpto n` if and only if every prime-power divisor of {lean}`d` is at most {lean}`n`.
+Nonzeroness of {lean}`d` is automatic on the right-hand side because arbitrarily large primes divide
+$`0`. Compare {forward}`Nat.dvd_lcmUpto_iff_ordProj_le`. -/
 theorem dvd_lcmUpto_iff {d n : ℕ} :
     d ∣ lcmUpto n ↔ ∀ q, IsPrimePow q → q ∣ d → q ≤ n := by
   refine ⟨fun h q hq hqd ↦ hq.dvd_lcmUpto_iff.mp (hqd.trans h), fun h ↦ ?_⟩
@@ -113,10 +121,10 @@ theorem dvd_lcmUpto_iff {d n : ℕ} :
   · simp
   · exact (hp.pow_dvd_lcmUpto_iff hk).mpr (h (p ^ k) (hp.prime.isPrimePow.pow hk) hpkd)
 
-/-- **Maximal prime-power criterion for `Nat.lcmUpto`**: `d` divides `lcmUpto n` if and only if
-`d ≠ 0` and at every prime divisor `p` of `d`, the full `p`-primary part `ordProj[p] d` is at most
-`n`. Unlike `Nat.dvd_lcmUpto_iff`, `d ≠ 0` is required here because `(0 : ℕ).factorization`
-vanishes. -/
+/-- *Maximal prime-power criterion for {name}`Nat.lcmUpto`*: {lean}`d` divides {lean}`lcmUpto n` if
+and only if $`d \ne 0` and at every prime divisor $`p` of {lean}`d`, the full $`p`-primary part
+{forward_lean}`ordProj[p] d` is at most {lean}`n`. Unlike {name}`Nat.dvd_lcmUpto_iff`, $`d \ne 0` is
+required here because {lean}`(0 : ℕ).factorization` vanishes. -/
 theorem dvd_lcmUpto_iff_ordProj_le {d n : ℕ} :
     d ∣ lcmUpto n ↔ d ≠ 0 ∧ ∀ p : ℕ, p.Prime → p ∣ d → ordProj[p] d ≤ n := by
   refine ⟨fun h ↦ ?_, fun ⟨hd, h⟩ ↦ ?_⟩
@@ -134,12 +142,12 @@ theorem dvd_lcmUpto_iff_ordProj_le {d n : ℕ} :
 
 end Nat
 
-/-! ### Growth of `Nat.lcmUpto` -/
+/-! ### Growth of {name}`Nat.lcmUpto` -/
 
 namespace Nat
 
-/-- The least common multiple of `1, …, m + k` divides the product of the least common multiple
-of `1, …, max m k` and the binomial coefficient `(m + k).choose k`. -/
+/-- The least common multiple of $`1, \ldots, m + k` divides the product of the least common
+multiple of $`1, \ldots, \max m k` and the binomial coefficient {lean}`(m + k).choose k`. -/
 theorem lcmUpto_add_dvd_mul_choose (m k : ℕ) :
     lcmUpto (m + k) ∣ lcmUpto (max m k) * (m + k).choose k := by
   wlog hk : k ≤ m generalizing m k
@@ -153,7 +161,7 @@ theorem lcmUpto_add_dvd_mul_choose (m k : ℕ) :
   have := log_add_sub_log_le_factorization_choose hp hk
   omega
 
-/-- The least common multiple of `1, …, n` is at most `4 ^ n`. -/
+/-- The least common multiple of $`1, \ldots, n` is at most $`4^n`. -/
 theorem lcmUpto_le_four_pow (n : ℕ) : lcmUpto n ≤ 4 ^ n := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>

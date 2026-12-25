@@ -8,33 +8,36 @@ module
 public import TauCeti.NumberTheory.LocalField.Herbrand.HasseArf.PrimeDegree
 public import TauCeti.NumberTheory.LocalField.Norm.Surjectivity
 public import TauCeti.NumberTheory.LocalField.Norm.Unramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit norm indices and the conductor in prime degree
 
-For a Galois extension of prime degree with upper ramification break at a natural number `t`,
+For a Galois extension of prime degree with upper ramification break at a natural number $`t`,
 the norm of the whole integer-unit group has index equal to the degree. More generally, the
-norm from `U(L, ψℕ(v))` has that same index in `U(K,v)` at every depth `v ≤ t`.
+norm from $`U(L, \psi_{\mathbb{N}}(v))` has that same index in $`U(K,v)` at every depth $`v \le t`.
 
 The intersection with the full unit norm group is determined by the unit filtration up to the
 break. Together with norm surjectivity above the break, this gives the sharp conductor
-criterion: `U(K,v)` is contained in the field norm group exactly when `t < v`. Thus the least
-natural unit depth contained in the norm group is `t + 1`. This includes a tame break at zero.
+criterion: $`U(K,v)` is contained in the field norm group exactly when $`t < v`. Thus the least
+natural unit depth contained in the norm group is $`t + 1`. This includes a tame break at zero.
 
-Since a prime-degree upper break is `-1` or a natural number by the prime-degree case of
-Hasse--Arf, the criterion extends to every prime-degree upper break `u`: `U(K,v)` lies in the
-norm group exactly when `u < v`. At the unramified break `-1` the conductor is zero.
+Since a prime-degree upper break is $`-1` or a natural number by the prime-degree case of
+Hasse--Arf, the criterion extends to every prime-degree upper break $`u`: $`U(K,v)` lies in the
+norm group exactly when $`u < v`. At the unramified break $`-1` the conductor is zero.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.UpperJump.unitFiltration_le_normGroup_iff_of_finrank_prime`:
-  the conductor criterion at any prime-degree upper break, including the unramified break `-1`.
-* `unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot_of_finrank_prime`:
-  in prime degree, `U(K,v)` lies in the norm group exactly when `G^v = 1`.
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.unitFiltration_le_normGroup_iff_of_finrank_prime`:
+  the conductor criterion at any prime-degree upper break, including the unramified break $`-1`.
+* {forward (full := TauCeti.LocalFieldsRamification.unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot_of_finrank_prime)}`unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot_of_finrank_prime`:
+  in prime degree, $`U(K,v)` lies in the norm group exactly when $`G^v = 1`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3, Proposition 5 and its corollaries,
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3, Proposition 5 and its corollaries,
   and §7.
 -/
 
@@ -76,9 +79,9 @@ private theorem map_normUnits_unitFiltration_inf_succ_before_break
       ((psiNat_strictMono K L).monotone v.le_succ)))
       (map_normUnits_unitFiltration_psiNat_le K L (v + 1))
 
-/-- For a Galois extension of prime degree with an upper break at a natural number `t`, the norms of
-integer units that lie in `U(K,v)` are exactly the norms from the Herbrand-shifted step
-`U(L, ψℕ(v))`, at every natural depth `v`. -/
+/-- For a Galois extension of prime degree with an upper break at a natural number {lean}`t`, the
+norms of integer units that lie in $`U(K,v)` are exactly the norms from the Herbrand-shifted step
+$`U(L, \psi_{\mathbb{N}}(v))`, at every natural depth {lean}`v`. -/
 theorem map_normUnits_unitFiltration_zero_inf
     (hℓ : (Module.finrank K L).Prime) {v t : ℕ}
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
@@ -137,9 +140,9 @@ theorem relIndex_normUnits_unitFiltration_zero (hℓ : (Module.finrank K L).Prim
     relIndex_normUnits_unitFiltration_of_le_break hℓ (Nat.zero_le t) ht
 
 /-- A unit-filtration step is contained in the field norm group exactly when its depth is
-strictly above the prime-degree upper break. Equivalently, the conductor is `t + 1`. This
+strictly above the prime-degree upper break. Equivalently, the conductor is $`t + 1`. This
 natural-break case is the input to
-`LocalFieldsRamification.UpperJump.unitFiltration_le_normGroup_iff_of_finrank_prime`. -/
+{forward}`LocalFieldsRamification.UpperJump.unitFiltration_le_normGroup_iff_of_finrank_prime`. -/
 private theorem unitFiltration_le_normGroup_iff (hℓ : (Module.finrank K L).Prime) {t v : ℕ}
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
     unitFiltration K v ≤ normGroup K L ↔ t < v := by
@@ -170,7 +173,7 @@ namespace LocalFieldsRamification
 
 /-- At an upper break of a prime-degree Galois extension, a unit-filtration step lies in the norm
 group exactly when its depth is strictly above the break. Thus the conductor is one more than the
-unique break; this is zero when the break is `-1` in the unramified case. -/
+unique break; this is zero when the break is $`-1` in the unramified case. -/
 theorem UpperJump.unitFiltration_le_normGroup_iff_of_finrank_prime
     {u : RamificationIndexDomain} (hu : UpperJump K L u)
     (hdegree : (Module.finrank K L).Prime) (v : ℕ) :
@@ -210,8 +213,8 @@ theorem UpperJump.unitFiltration_le_normGroup_iff_of_finrank_prime
     subst u
     simpa only [Nat.cast_lt] using unitFiltration_le_normGroup_iff hdegree hu
 
-/-- **The prime-degree conductor in the upper numbering.** For a Galois extension of prime degree,
-the step `U(K,v)` lies in the norm group exactly when the upper ramification group `G^v` is
+/-- *The prime-degree conductor in the upper numbering.* For a Galois extension of prime degree,
+the step $`U(K,v)` lies in the norm group exactly when the upper ramification group $`G^v` is
 trivial. -/
 theorem unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot_of_finrank_prime
     (hdegree : (Module.finrank K L).Prime) (v : ℕ) :

@@ -10,26 +10,31 @@ public import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Data.Nat.Squarefree
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conductors of Jacobi characters at odd level
 
-Square factors of the denominator affect the vanishing at nonunits, but not the character
-on units. If `(-1 : R) ≠ 1` in the coefficient ring `R`, the conductor at odd level is the
-squarefree factor left after removing a square. This determines when Pólya–Vinogradov applies to
-a sum of Jacobi symbols. In particular, the nonprincipality test used in
-`New.dirichletCharacter_jacobiSym_ne_one` of
+Square factors of the denominator affect the vanishing at nonunits, but not the character on units.
+If $`(-1 : R) \ne 1` in the coefficient ring $`R`, the conductor at odd level is the squarefree
+factor left after removing a square. This determines when Pólya–Vinogradov applies to a sum of
+Jacobi symbols. In particular, the nonprincipality test used in the source's lemma that the
+Jacobi-symbol Dirichlet character is nontrivial of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
 follows here from the exact conductor.
 
-For `m ≠ 0` and odd squarefree `s` coprime to `m`, and again assuming `(-1 : R) ≠ 1`, if twisting a
-character `χ` modulo `m * s` by the lifted Jacobi character of modulus `s` makes it factor through
-`m`, then `s` is the quotient of the conductor of `χ` by its greatest common divisor with `m`
-(`DirichletCharacter.conductor_div_gcd_eq_of_mul_jacobiChar_factorsThrough`). Hence one primitive
-conductor can survive such a twist for at most one modulus `s`. This is the uniqueness of the
-exceptional short modulus in the Jacobi orthogonality argument of L. Alpöge's *Riemann hypothesis
-for Dirichlet L-functions* (<https://github.com/leanprover-community/riemann-hypothesis>); here the
-modulus is read off from the conductor rather than by comparing values on a common level.
+For $`m \ne 0` and odd squarefree $`s` coprime to $`m`, and again assuming $`(-1 : R) \ne 1`, if
+twisting a character $`\chi` modulo $`m \cdot s` by the lifted Jacobi character of modulus $`s`
+makes it factor through $`m`, then $`s` is the quotient of the conductor of $`\chi` by its greatest
+common divisor with $`m`
+({forward}`DirichletCharacter.conductor_div_gcd_eq_of_mul_jacobiChar_factorsThrough`). Hence one
+primitive conductor can survive such a twist for at most one modulus $`s`. This is the uniqueness of
+the exceptional short modulus in the Jacobi orthogonality argument of L. Alpöge's *Riemann
+hypothesis for Dirichlet L-functions*
+({url}`https://github.com/leanprover-community/riemann-hypothesis`); here the modulus is read off
+from the conductor rather than by comparing values on a common level.
 -/
 
 public section
@@ -38,7 +43,7 @@ namespace TauCeti
 
 open DirichletCharacter
 
-/-- At an odd squarefree level the Jacobi character is primitive, provided `-1 ≠ 1`
+/-- At an odd squarefree level the Jacobi character is primitive, provided $`-1 \ne 1`
 in its coefficient ring. -/
 theorem isPrimitive_jacobiChar_of_odd_squarefree {R : Type*} [CommRing R]
     (hR : (-1 : R) ≠ 1) {n : ℕ} [NeZero n] (hn : Odd n) (hs : Squarefree n) :
@@ -74,15 +79,15 @@ theorem isPrimitive_jacobiChar_of_odd_squarefree {R : Type*} [CommRing R]
       hm, hn']
     rwa [conductor_changeLevel, conductor_changeLevel, hm, hn']
 
-/-- The Jacobi character at level `a² * b`, with `b` odd and squarefree, has conductor `b`
-if `-1` and `1` are distinct in the coefficient ring. -/
+/-- The Jacobi character at level $`a^2 \cdot b`, with {lean}`b` odd and squarefree, has conductor
+{lean}`b` if $`-1` and $`1` are distinct in the coefficient ring. -/
 theorem conductor_jacobiChar_sq_mul {R : Type*} [CommRing R] (hR : (-1 : R) ≠ 1)
     (a : ℕ) [NeZero a] {b : ℕ} [NeZero b] (hb : Odd b) (hs : Squarefree b) :
     (jacobiChar R (a ^ 2 * b)).conductor = b := by
   rw [jacobiChar_sq_mul, conductor_changeLevel]
   exact (isPrimitive_def _).mp (isPrimitive_jacobiChar_of_odd_squarefree hR hb hs)
 
-/-- If `(-1 : R) ≠ 1` in the coefficient ring, the Jacobi character at an odd level is
+/-- If $`(-1 : R) \ne 1` in the coefficient ring, the Jacobi character at an odd level is
 principal precisely when the level is a square. -/
 theorem jacobiChar_eq_one_iff_isSquare {R : Type*} [CommRing R] (hR : (-1 : R) ≠ 1)
     {n : ℕ} [NeZero n] (hn : Odd n) : jacobiChar R n = 1 ↔ IsSquare n := by
@@ -106,9 +111,10 @@ namespace DirichletCharacter
 
 open TauCeti
 
-/-- Let `m ≠ 0`, let `s` be odd, squarefree and coprime to `m`, and suppose `(-1 : R) ≠ 1`. If
-multiplying `χ` by the lifted Jacobi character of modulus `s` makes it factor through the level
-`m`, then `s` is the conductor of `χ` divided by its greatest common divisor with `m`. -/
+/-- Let $`m \ne 0`, let {lean}`s` be odd, squarefree and coprime to {lean}`m`, and suppose
+$`(-1 : R) \ne 1`. If multiplying {lean}`χ` by the lifted Jacobi character of modulus {lean}`s`
+makes it factor through the level {lean}`m`, then {lean}`s` is the conductor of {lean}`χ` divided by
+its greatest common divisor with {lean}`m`. -/
 theorem conductor_div_gcd_eq_of_mul_jacobiChar_factorsThrough {R : Type*} [CommRing R]
     {m s : ℕ} [NeZero m] [NeZero s] (χ : DirichletCharacter R (m * s))
     (hR : (-1 : R) ≠ 1) (hs : _root_.Odd s) (hsq : Squarefree s) (hms : m.Coprime s)

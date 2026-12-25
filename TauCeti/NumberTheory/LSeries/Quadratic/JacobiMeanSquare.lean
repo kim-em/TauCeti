@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.SeriesMeanSquare
 import TauCeti.NumberTheory.LSeries.Quadratic.GaussianPairBounds
 
+set_option doc.verso true
+
 /-!
 # Mean squares of Jacobi twists of Gaussian theta series
 
@@ -18,9 +20,11 @@ as denominator. The Gaussian pair bounds control products with square odd part a
 Pólya–Vinogradov weight for the other products. This yields a uniform second moment for
 integrating tails of theta series of quadratic twists.
 
-The estimate corresponds to `New.sum_sq_thetaSeries_jacobiSym_le` in
-`Lib/Analytic/QuadraticTwist.lean` of
+The estimate corresponds to the source's lemma on the mean square of Jacobi-twisted theta series in
+[Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
 -/
 
 public section
@@ -65,9 +69,10 @@ private theorem gaussianPair_jacobiMajorant_le (j : Fin 2) (X : ℕ) {c : ℕ �
         gcongr
       _ = _ := by ring
 
-/-- The second moment of the normalized Gaussian theta series twisted by `J(-v | n°)` is
-bounded by `C * max X u⁻² * u^(-2δ)` over `1 ≤ v ≤ X`, with `C` independent of the parity,
-coefficients, scale and numerator cutoff. Here `n°` is the odd part of `n`. -/
+/-- The second moment of the normalized Gaussian theta series twisted by $`J(-v \mid n^\circ)` is
+bounded by $`C \cdot \max(X, u^{-2}) \cdot u^{-2\delta}` over $`1 \le v \le X`, with $`C`
+independent of the parity, coefficients, scale and numerator cutoff. Here $`n^\circ` is the odd part
+of $`n`. -/
 theorem exists_sum_norm_gaussianThetaSeries_jacobiSym_sq_le {δ : ℝ} (hδ : 0 < δ) :
     ∃ C ≥ 0, ∀ (j : Fin 2) (X : ℕ) (c : ℕ → ℂ), (∀ n : ℕ+, ‖c n‖ ≤ 1) → ∀ u ≥ 0,
       (∑ v ∈ Icc 1 X, ‖gaussianThetaSeries j
@@ -121,8 +126,9 @@ theorem exists_sum_norm_gaussianThetaSeries_jacobiSym_sq_le {δ : ℝ} (hδ : 0 
           · exact le_max_right _ _
         _ = _ := by ring
 
-/-- At scales `u ≥ 1 / T`, the Jacobi-twisted theta second moment over the numerators
-`1 ≤ v ≤ T²` is at most `C * T² * u^(-2δ)`, with `C` independent of the parity. -/
+/-- At scales $`u \ge 1 / T`, the Jacobi-twisted theta second moment over the numerators
+$`1 \le v \le T^2` is at most $`C \cdot T^2 \cdot u^{-2\delta}`, with $`C` independent of the
+parity. -/
 theorem exists_sum_norm_gaussianThetaSeries_jacobiSym_sq_le_cutoff {δ : ℝ} (hδ : 0 < δ) :
     ∃ C ≥ 0, ∀ (j : Fin 2) (c : ℕ → ℂ), (∀ n : ℕ+, ‖c n‖ ≤ 1) →
       ∀ {T : ℝ}, 0 ≤ T → ∀ {u : ℝ}, T⁻¹ ≤ u →

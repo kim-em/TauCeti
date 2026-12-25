@@ -4105,3 +4105,5 @@
 2026-12-25 13:04:12 chunk 179: 500 files from TauCeti/NumberTheory/FrobeniusRiesz/Host/Splitting.lean to TauCeti/NumberTheory/IntegralLattice/LMFDB/StoredClassNumberCertificate.lean
 2026-12-25 13:47:29 chunk 179 done in 2597s: 500 files, chunk cost $41.85, escalated 148, errors 0; total 57051 files, $3714.40
 2026-12-25 13:47:32 chunk 180: 500 files from TauCeti/NumberTheory/IntegralLattice/LMFDB/StoredGenusCertificate.lean to TauCeti/NumberTheory/LSeries/HigherPole/Smoothed/Boundary.lean
+2026-12-25 14:29:54 chunk 180 done in 2542s: 500 files, chunk cost $35.59, escalated 139, errors 0; total 57551 files, $3749.98
+2026-12-25 14:29:58 chunk 181: 500 files from TauCeti/NumberTheory/LSeries/HigherPole/Smoothed/Integrable.lean to TauCeti/NumberTheory/LocalField/RootsOfUnity/Cyclotomic.lean

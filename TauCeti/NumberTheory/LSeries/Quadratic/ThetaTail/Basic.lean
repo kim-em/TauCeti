@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import TauCeti.NumberTheory.LSeries.GaussianTheta.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 
+set_option doc.verso true
+
 /-!
 # Gaussian theta tail for quadratic twists
 
@@ -19,8 +21,11 @@ unit-bounded coefficients.
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), commit `72fead102f663d5c7a407964a13dc0cf9d977207`, specifically `New.thetaTailIntegral`
-in `grh/src/Lib/Analytic/QuadraticTwist.lean`.
+PBC), commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], specifically
+the source's theta tail integral in [grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
 -/
 
 public section
@@ -32,8 +37,8 @@ open scoped ArithmeticFunction.Moebius
 
 namespace TauCeti
 
-/-- The joint theta tail used in quadratic-twist nonvanishing arguments. It integrates the
-norms of the normalized theta series of `c` and its Möbius twist against `du / u` above `1 / T`. -/
+/-- The joint theta tail used in quadratic-twist nonvanishing arguments. It integrates the norms of
+the normalized theta series of {lean}`c` and its Möbius twist against $`du / u` above $`1 / T`. -/
 def quadraticTwistGaussianThetaTailIntegral (j : Fin 2) (c : ℕ → ℂ) (T : ℝ) : ℝ :=
   ∫ u in Ioi T⁻¹, (‖gaussianThetaSeries j c u‖ +
     ‖gaussianThetaSeries j (fun n ↦ c n * μ n) u‖) / u
@@ -60,7 +65,7 @@ theorem quadraticTwistGaussianThetaTailIntegral_congr {j : Fin 2} {c c' : ℕ �
 
 variable {j : Fin 2} {c : ℕ → ℂ}
 
-/-- The full quadratic-twist theta tail integrand is integrable for positive `T` and
+/-- The full quadratic-twist theta tail integrand is integrable for positive {lean}`T` and
 unit-bounded coefficients. -/
 theorem integrableOn_quadraticTwistGaussianThetaTailIntegrand (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1)
     {T : ℝ} (hT : 0 < T) :

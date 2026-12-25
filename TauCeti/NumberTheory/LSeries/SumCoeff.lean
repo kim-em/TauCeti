@@ -13,50 +13,57 @@ import Mathlib.NumberTheory.LSeries.Linearity
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.MellinTransform.UpperTail
 import TauCeti.NumberTheory.AbelSummation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic continuation of an L-series from a bound on its partial sums
 
-If the partial sums `A(n) = ∑_{k=1}^n f k` of a sequence `f : ℕ → ℂ` are `O(n ^ r)`, Mathlib's
-`LSeries_eq_mul_integral` (from `Mathlib/NumberTheory/LSeries/SumCoeff.lean`)
-writes the L-series of `f` as
+If the partial sums $`A(n) = \sum_{k=1}^n f k` of a sequence $`f : \mathbb{N} \to \mathbb{C}` are
+$`O(n^r)`, Mathlib's {name}`LSeries_eq_mul_integral` (from
+{module}`Mathlib.NumberTheory.LSeries.SumCoeff`) writes the L-series of $`f` as
 
-`LSeries f s = s * ∫ t in Set.Ioi 1, A(⌊t⌋₊) * t ^ (-(s + 1))`
+$`\operatorname{LSeries}(f, s) = s \int_{(1, \infty)} A(\lfloor t\rfloor_+) t^{-(s+1)}\, dt`
 
-wherever `LSeries f` converges and `r < Re s`. The right-hand side makes sense on the whole
-half-plane `r < Re s`, independently of the convergence of the series, and this file proves that it
-is holomorphic there: it is `s` times the Mellin transform of the step function `t ↦ A(⌊t⌋₊)`
-at `-s`, and Mathlib's `mellin_differentiableAt_of_isBigO_rpow` applies because the step function
-vanishes on `(0, 1)` and is `O(t ^ r)` at infinity.
+wherever {forward_lean}`LSeries f` converges and $`r < \operatorname{Re} s`. The right-hand side
+makes sense on the whole half-plane $`r < \operatorname{Re} s`, independently of the convergence of
+the series, and this file proves that it is holomorphic there: it is $`s` times the Mellin transform
+of the step function $`t \mapsto A(\lfloor t\rfloor_+)` at $`-s`, and Mathlib's
+{name}`mellin_differentiableAt_of_isBigO_rpow` applies because the step function vanishes on
+$`(0, 1)` and is $`O(t^r)` at infinity.
 
-Together the two statements continue `LSeries f` analytically from its half-plane of convergence
-to `Re s > r`; this is the classical continuation of a Dirichlet series with cancelling
-coefficients by partial summation (see e.g. Tenenbaum, *Introduction to Analytic and
+Together the two statements continue {forward_lean}`LSeries f` analytically from its half-plane of
+convergence to $`\operatorname{Re} s > r`; this is the classical continuation of a Dirichlet series
+with cancelling coefficients by partial summation (see e.g. Tenenbaum, *Introduction to Analytic and
 Probabilistic Number Theory*, Chapter II.1).
 
 ## Main results
 
-* `TauCeti.LSeries.differentiableOn_mul_integral_of_isBigO`: under the bound `A(n) = O(n ^ r)`,
-  the function `s ↦ s * ∫ t in Set.Ioi 1, A(⌊t⌋₊) * t ^ (-(s + 1))` is
-  complex-differentiable on `{s | r < s.re}`.
-* `TauCeti.LSeries.integrableOn_sum_mul_cpow_of_isBigO`,
-  `TauCeti.LSeries.integrableOn_sum_mul_log_mul_cpow_of_isBigO`, and
-  `TauCeti.LSeries.integrableOn_sum_mul_one_sub_mul_log_mul_cpow_of_isBigO`: under the same bound,
-  the partial-summation integral, its `log t`-weighted companion, and the derivative integrand all
-  converge absolutely on `{s | r < s.re}`.
-* `TauCeti.LSeries.hasDerivAt_mul_integral_of_isBigO`: under the same bound, the complex derivative
-  of `z ↦ z * ∫ t in Set.Ioi 1, A(⌊t⌋₊) * t ^ (-(z + 1))` at `s` (`r < s.re`) is
-  `∫ t in Set.Ioi 1, A(⌊t⌋₊) * (1 - s * log t) * t ^ (-(s + 1))`.
-* `TauCeti.LSeries.norm_mul_integral_le_of_bound`: uniformly bounded partial sums give the
-  explicit bound `C * ‖s‖ / s.re` on `Re(s) > 0`.
-* `TauCeti.LSeries.setIntegral_Ioc_norm_sum_mul_rpow_le_mul_log`: if `‖f k‖ ≤ C` for every
-  `k ≠ 0` and `1 ≤ x`, the partial-summation integrand at `s = 1` has
-  `∫_{(1, x]} ‖A(⌊t⌋₊)‖ t⁻² dt ≤ C log x`.
-* `TauCeti.LSeries.exists_differentiableOn_eq_LSeries_sub_div_of_isBigO`: if instead the partial
-  sums are `κ n + O(n ^ r)` and `LSeries f` converges absolutely on `Re s > 1`, then
-  `LSeries f s - κ / (s - 1)` continues holomorphically from `Re s > 1` to `Re s > r`. When
-  `r < 1` this half-plane contains `s = 1`, so there `LSeries f` has at most a simple pole, at
-  `s = 1`, with residue `κ`.
+* {forward}`TauCeti.LSeries.differentiableOn_mul_integral_of_isBigO`: under the bound
+  $`A(n) = O(n^r)`, the function
+  $`s \mapsto s \int_{(1, \infty)} A(\lfloor t\rfloor_+) t^{-(s+1)}\, dt` is complex-differentiable
+  on $`\{s \mid r < \operatorname{Re} s\}`.
+* {forward}`TauCeti.LSeries.integrableOn_sum_mul_cpow_of_isBigO`,
+  {forward}`TauCeti.LSeries.integrableOn_sum_mul_log_mul_cpow_of_isBigO`, and
+  {forward}`TauCeti.LSeries.integrableOn_sum_mul_one_sub_mul_log_mul_cpow_of_isBigO`: under the same
+  bound, the partial-summation integral, its $`\log t`-weighted companion, and the derivative
+  integrand all converge absolutely on $`\{s \mid r < \operatorname{Re} s\}`.
+* {forward}`TauCeti.LSeries.hasDerivAt_mul_integral_of_isBigO`: under the same bound, the complex
+  derivative of $`z \mapsto z \int_{(1, \infty)} A(\lfloor t\rfloor_+) t^{-(z+1)}\, dt` at $`s`
+  ($`r < \operatorname{Re} s`) is
+  $`\int_{(1, \infty)} A(\lfloor t\rfloor_+) (1 - s \log t) t^{-(s+1)}\, dt`.
+* {forward}`TauCeti.LSeries.norm_mul_integral_le_of_bound`: uniformly bounded partial sums give the
+  explicit bound $`C \|s\| / \operatorname{Re} s` on $`\operatorname{Re}(s) > 0`.
+* {forward}`TauCeti.LSeries.setIntegral_Ioc_norm_sum_mul_rpow_le_mul_log`: if $`\|f k\| \le C` for
+  every $`k \ne 0` and $`1 \le x`, the partial-summation integrand at $`s = 1` has
+  $`\int_{(1, x]} \|A(\lfloor t\rfloor_+)\| t^{-2} dt \le C \log x`.
+* {forward}`TauCeti.LSeries.exists_differentiableOn_eq_LSeries_sub_div_of_isBigO`: if instead the
+  partial sums are $`\kappa n + O(n^r)` and {forward_lean}`LSeries f` converges absolutely on
+  $`\operatorname{Re} s > 1`, then {forward_lean}`LSeries f s - κ / (s - 1)` continues
+  holomorphically from $`\operatorname{Re} s > 1` to $`\operatorname{Re} s > r`. When $`r < 1` this
+  half-plane contains $`s = 1`, so there {forward_lean}`LSeries f` has at most a simple pole, at
+  $`s = 1`, with residue $`\kappa`.
 -/
 
 public section
@@ -69,13 +76,14 @@ namespace TauCeti.LSeries
 
 /-! ### The partial-summation integral -/
 
-/-- **Holomorphy of the partial-summation integral.** If the partial sums
-`∑ k ∈ Icc 1 n, f k` are `O(n ^ r)`, then
-`s ↦ s * ∫ t in Set.Ioi 1, (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * t ^ (-(s + 1))` is complex-differentiable
-on the half-plane `r < Re s`.
+/-- *Holomorphy of the partial-summation integral.* If the partial sums
+{lean}`fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k` are $`O(n^r)`, then
+{lean}`fun s : ℂ ↦ s * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (t : ℂ) ^ (-(s + 1))` is
+complex-differentiable on the half-plane $`r < \operatorname{Re} s`.
 
-By Mathlib's `LSeries_eq_mul_integral` this function agrees with `LSeries f` wherever the series
-converges in that half-plane, so it is an analytic continuation of `LSeries f` to `Re s > r`. -/
+By Mathlib's {name}`LSeries_eq_mul_integral` this function agrees with {lean}`LSeries f` wherever
+the series converges in that half-plane, so it is an analytic continuation of {lean}`LSeries f` to
+$`\operatorname{Re} s > r`. -/
 theorem differentiableOn_mul_integral_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     (hO : (fun n ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n ↦ (n : ℝ) ^ r) :
     DifferentiableOn ℂ
@@ -84,8 +92,8 @@ theorem differentiableOn_mul_integral_of_isBigO (f : ℕ → ℂ) {r : ℝ}
   differentiableOn_id.mul <|
     differentiableOn_integral_mul_cpow_of_isBigO one_pos hO.comp_natFloor_rpow
 
-/-- If the partial sums `∑ k ∈ Icc 1 n, f k` are `O(n ^ r)`, the partial-summation integral
-converges absolutely on the half-plane `r < Re s`. -/
+/-- If the partial sums {lean}`fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k` are $`O(n^r)`, the partial-summation
+integral converges absolutely on the half-plane $`r < \operatorname{Re} s`. -/
 theorem integrableOn_sum_mul_cpow_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     (hO : (fun n ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n ↦ (n : ℝ) ^ r) {s : ℂ} (hs : r < s.re) :
     IntegrableOn (fun t : ℝ ↦ (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (t : ℂ) ^ (-(s + 1)))
@@ -94,8 +102,8 @@ theorem integrableOn_sum_mul_cpow_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     ((locallyIntegrableOn_sum_Icc_natFloor f 1).mono_set (Set.Ici_subset_Ici.mpr zero_le_one))
     hO.comp_natFloor_rpow hs
 
-/-- If the partial sums `∑ k ∈ Icc 1 n, f k` are `O(n ^ r)`, the log-weighted partial-summation
-integral converges absolutely on the half-plane `r < Re s`. -/
+/-- If the partial sums {lean}`fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k` are $`O(n^r)`, the log-weighted
+partial-summation integral converges absolutely on the half-plane $`r < \operatorname{Re} s`. -/
 theorem integrableOn_sum_mul_log_mul_cpow_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     (hO : (fun n ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n ↦ (n : ℝ) ^ r) {s : ℂ} (hs : r < s.re) :
     IntegrableOn
@@ -105,9 +113,10 @@ theorem integrableOn_sum_mul_log_mul_cpow_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     ((locallyIntegrableOn_sum_Icc_natFloor f 1).mono_set (Set.Ici_subset_Ici.mpr zero_le_one))
     hO.comp_natFloor_rpow hs
 
-/-- If the partial sums `∑ k ∈ Icc 1 n, f k` are `O(n ^ r)`, the derivative integrand
-`t ↦ (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (1 - s * log t) * t ^ (-(s + 1))` appearing in
-`hasDerivAt_mul_integral_of_isBigO` is integrable on `(1, ∞)` for `r < Re s`. -/
+/-- If the partial sums {lean}`fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k` are $`O(n^r)`, the derivative
+integrand {lean}`fun t : ℝ ↦ (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (1 - s * Real.log t) * (t : ℂ) ^ (-(s + 1))`
+appearing in {forward}`hasDerivAt_mul_integral_of_isBigO` is integrable on $`(1, \infty)` for
+$`r < \operatorname{Re} s`. -/
 theorem integrableOn_sum_mul_one_sub_mul_log_mul_cpow_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     (hO : (fun n ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n ↦ (n : ℝ) ^ r) {s : ℂ} (hs : r < s.re) :
     IntegrableOn
@@ -119,10 +128,12 @@ theorem integrableOn_sum_mul_one_sub_mul_log_mul_cpow_of_isBigO (f : ℕ → ℂ
   simp only [Pi.sub_apply]
   ring
 
-/-- **Derivative of the partial-summation continuation.** If the partial sums
-`∑ k ∈ Icc 1 n, f k` are `O(n ^ r)`, then on the half-plane `r < Re s` the complex derivative of
-`z ↦ z * ∫ t in Set.Ioi 1, (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * t ^ (-(z + 1))` is
-`∫ t in Set.Ioi 1, (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (1 - s * log t) * t ^ (-(s + 1))`. -/
+/-- *Derivative of the partial-summation continuation.* If the partial sums
+{lean}`fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k` are $`O(n^r)`, then on the half-plane
+$`r < \operatorname{Re} s` the complex derivative of
+{lean}`fun z : ℂ ↦ z * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (t : ℂ) ^ (-(z + 1))` is
+{lean}`∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * (1 - s * Real.log t) * (t : ℂ) ^ (-(s + 1))`.
+-/
 theorem hasDerivAt_mul_integral_of_isBigO (f : ℕ → ℂ) {r : ℝ}
     (hO : (fun n ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n ↦ (n : ℝ) ^ r) {s : ℂ} (hs : r < s.re) :
     HasDerivAt
@@ -138,8 +149,8 @@ theorem hasDerivAt_mul_integral_of_isBigO (f : ℕ → ℂ) {r : ℝ}
       ((integrableOn_sum_mul_log_mul_cpow_of_isBigO f hO hs).const_mul s)]
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ by ring
 
-/-- If partial sums are bounded by `C`, their partial-summation continuation has norm at most
-`C * ‖s‖ / s.re` on `Re(s) > 0`. -/
+/-- If partial sums are bounded by {lean}`C`, their partial-summation continuation has norm at most
+{lean}`C * ‖s‖ / s.re` on $`\operatorname{Re}(s) > 0`. -/
 theorem norm_mul_integral_le_of_bound (f : ℕ → ℂ) {C : ℝ}
     (hf : ∀ n, ‖∑ k ∈ Icc 1 n, f k‖ ≤ C) {s : ℂ} (hs : 0 < s.re) :
     ‖s * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, f k) *
@@ -150,8 +161,9 @@ theorem norm_mul_integral_le_of_bound (f : ℕ → ℂ) {C : ℝ}
   rw [norm_mul, mul_comm C, mul_div_assoc]
   exact mul_le_mul_of_nonneg_left h (norm_nonneg _)
 
-/-- If `‖f k‖ ≤ C` for every `k ≠ 0`, the partial sums `A(n) = ∑_{k=1}^n f k` satisfy
-`‖A(⌊t⌋₊)‖ ≤ C t`, so `∫_{(1, x]} ‖A(⌊t⌋₊)‖ t⁻² dt ≤ C log x` for `1 ≤ x`. -/
+/-- If $`\|f k\| \le C` for every $`k \ne 0`, the partial sums $`A(n) = \sum_{k=1}^n f k` satisfy
+$`\|A(\lfloor t\rfloor_+)\| \le C t`, so
+$`\int_{(1, x]} \|A(\lfloor t\rfloor_+)\| t^{-2} dt \le C \log x` for $`1 \le x`. -/
 theorem setIntegral_Ioc_norm_sum_mul_rpow_le_mul_log (f : ℕ → ℂ) {C : ℝ}
     (hf : ∀ k ≠ 0, ‖f k‖ ≤ C) {x : ℝ} (hx : 1 ≤ x) :
     ∫ t in Set.Ioc 1 x, ‖∑ k ∈ Icc 1 ⌊t⌋₊, f k‖ * t ^ (-2 : ℝ) ≤ C * Real.log x := by
@@ -182,14 +194,16 @@ theorem setIntegral_Ioc_norm_sum_mul_rpow_le_mul_log (f : ℕ → ℂ) {C : ℝ}
       rw [integral_const_mul, ← intervalIntegral.integral_of_le hx,
         integral_inv_of_pos one_pos (by linarith), div_one]
 
-/-- **Continuation of an L-series with its pole at `s = 1` removed.** If the partial sums
-`∑ k ∈ Icc 1 n, f k` are `κ n + O(n ^ r)` and `LSeries f` converges absolutely on
-`Re s > 1`, then there is a function holomorphic on the half-plane `Re s > r` that agrees with
-`LSeries f s - κ / (s - 1)` on `Re s > 1`. When `r < 1`, so that the half-plane contains `s = 1`,
-`LSeries f` therefore continues meromorphically to `Re s > r` with at most a simple pole, at
-`s = 1`, of residue `κ`.
+/-- *Continuation of an L-series with its pole at $`s = 1` removed.* If the partial sums
+{lean}`fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k` are $`\kappa n + O(n^r)` and {lean}`LSeries f` converges
+absolutely on $`\operatorname{Re} s > 1`, then there is a function holomorphic on the half-plane
+$`\operatorname{Re} s > r` that agrees with {forward_lean}`LSeries f s - κ / (s - 1)` on
+$`\operatorname{Re} s > 1`. When $`r < 1`, so that the half-plane contains $`s = 1`,
+{lean}`LSeries f` therefore continues meromorphically to $`\operatorname{Re} s > r` with at most a
+simple pole, at $`s = 1`, of residue {lean}`κ`.
 
-`TauCeti.exists_differentiableOn_eq_dedekindZeta_sub` is the Dedekind-zeta instance. -/
+{name (scope := "TauCeti.NumberTheory.NumberField.DedekindZeta")}`TauCeti.exists_differentiableOn_eq_dedekindZeta_sub`
+is the Dedekind-zeta instance. -/
 theorem exists_differentiableOn_eq_LSeries_sub_div_of_isBigO (f : ℕ → ℂ) (κ : ℂ) {r : ℝ}
     (hO : (fun n : ℕ ↦ ∑ k ∈ Icc 1 n, f k - κ * n) =O[atTop] fun n ↦ (n : ℝ) ^ r)
     (hf : ∀ s : ℂ, 1 < s.re → LSeriesSummable f s) :

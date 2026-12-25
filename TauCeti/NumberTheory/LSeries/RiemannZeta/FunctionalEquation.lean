@@ -10,13 +10,16 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uncompleted forms of the zeta functional equation
 
 Off the zeros and poles of both zeta factors, the completed functional equation gives
 
-`ζ'/ζ(s) + ζ'/ζ(1 - s) = -Γℝ'/Γℝ(s) - Γℝ'/Γℝ(1 - s)`.
+$`\zeta'/\zeta(s) + \zeta'/\zeta(1 - s) = -\Gamma_\mathbb{R}'/\Gamma_\mathbb{R}(s) - \Gamma_\mathbb{R}'/\Gamma_\mathbb{R}(1 - s)`.
 
 Unlike the asymmetric tangent formula, this identity applies at integers as well, provided
 neither side meets a zero or pole. The digamma form makes its gamma contribution explicit.
@@ -24,29 +27,30 @@ We also record the reflection identity for the logarithmic derivative of the com
 this holds everywhere, including at its totalized pole values.
 
 Without logarithmic derivatives, the functional equation also reads
-`ζ(s) = ζ(1 - s) Γℝ(1 - s) / Γℝ(s)` for `s ≠ 0` with `Γℝ(1 - s) ≠ 0`, the form used to reflect
-bounds for `ζ` from a right half-plane to the left one.
+$`\zeta(s) = \zeta(1 - s) \Gamma_\mathbb{R}(1 - s) / \Gamma_\mathbb{R}(s)` for $`s \ne 0` with
+$`\Gamma_\mathbb{R}(1 - s) \ne 0`, the form used to reflect bounds for $`\zeta` from a right
+half-plane to the left one.
 
-The functional equation also reflects zeros: if `ζ(s) = 0` and `s` is not a trivial zero
-`-2(n + 1)`, then `ζ(1 - s) = 0`.
+The functional equation also reflects zeros: if $`\zeta(s) = 0` and $`s` is not a trivial zero
+$`-2(n + 1)`, then $`\zeta(1 - s) = 0`.
 
 ## Main results
 
-* `TauCeti.riemannZeta_eq_riemannZeta_one_sub_mul_Gammaℝ_div`: the uncompleted functional
-  equation `ζ(s) = ζ(1 - s) Γℝ(1 - s) / Γℝ(s)`.
-* `TauCeti.riemannZeta_one_sub_eq_zero`: the reflection `s ↦ 1 - s` sends a zero of `ζ` that is
-  not a trivial zero to a zero.
-* `TauCeti.logDeriv_riemannZeta_add_one_sub` and
-  `TauCeti.logDeriv_riemannZeta_add_one_sub_eq_digamma`: the symmetric functional equation for
-  `ζ'/ζ`, with gamma or digamma terms.
+* {forward}`TauCeti.riemannZeta_eq_riemannZeta_one_sub_mul_Gammaℝ_div`: the uncompleted functional
+  equation $`\zeta(s) = \zeta(1 - s) \Gamma_\mathbb{R}(1 - s) / \Gamma_\mathbb{R}(s)`.
+* {forward}`TauCeti.riemannZeta_one_sub_eq_zero`: the reflection $`s \mapsto 1 - s` sends a zero of
+  $`\zeta` that is not a trivial zero to a zero.
+* {forward}`TauCeti.logDeriv_riemannZeta_add_one_sub` and
+  {forward}`TauCeti.logDeriv_riemannZeta_add_one_sub_eq_digamma`: the symmetric functional equation
+  for $`\zeta'/\zeta`, with gamma or digamma terms.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §2.1.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §2.1.
 * NIST Digital Library of Mathematical Functions, §25.4.
-* David Loeffler, `riemannZeta_one_sub` in `Mathlib.NumberTheory.LSeries.RiemannZeta`; Michael
-  Stoll, David Loeffler and Terence Tao, `riemannZeta_eq_zero_iff_of_re_nonpos` in
-  `Mathlib.NumberTheory.LSeries.Nonvanishing`; used for the reflection of zeros.
+* David Loeffler, {name}`riemannZeta_one_sub` in {module}`Mathlib.NumberTheory.LSeries.RiemannZeta`;
+  Michael Stoll, David Loeffler and Terence Tao, {name}`riemannZeta_eq_zero_iff_of_re_nonpos` in
+  {module}`Mathlib.NumberTheory.LSeries.Nonvanishing`; used for the reflection of zeros.
 -/
 
 public section
@@ -55,7 +59,7 @@ open Complex Filter Topology
 
 namespace TauCeti
 
-/-- The logarithmic derivative of the completed zeta function changes sign under `s ↦ 1 - s`.
+/-- The logarithmic derivative of the completed zeta function changes sign under $`s \mapsto 1 - s`.
 The identity holds even at zeros and at the totalized values at poles. -/
 theorem logDeriv_completedRiemannZeta_one_sub (s : ℂ) :
     logDeriv completedRiemannZeta (1 - s) = -logDeriv completedRiemannZeta s := by
@@ -64,9 +68,10 @@ theorem logDeriv_completedRiemannZeta_one_sub (s : ℂ) :
   rw [logDeriv_comp_const_sub] at h
   exact neg_eq_iff_eq_neg.mp h
 
-/-- **The uncompleted functional equation in quotient form.** For `s ≠ 0` with
-`Γℝ(1 - s) ≠ 0`, that is `s` not one of `1, 3, 5, …`,
-`ζ(s) = ζ(1 - s) Γℝ(1 - s) / Γℝ(s)`. At the trivial zeros `s = -2, -4, …` both sides are `0`. -/
+/-- *The uncompleted functional equation in quotient form.* For $`s \ne 0` with
+$`\Gamma_\mathbb{R}(1 - s) \ne 0`, that is {lean}`s` not one of $`1, 3, 5, \ldots`,
+$`\zeta(s) = \zeta(1 - s) \Gamma_\mathbb{R}(1 - s) / \Gamma_\mathbb{R}(s)`. At the trivial zeros
+$`s = -2, -4, \ldots` both sides are $`0`. -/
 theorem riemannZeta_eq_riemannZeta_one_sub_mul_Gammaℝ_div {s : ℂ} (hs : s ≠ 0)
     (hΓ : Gammaℝ (1 - s) ≠ 0) :
     riemannZeta s = riemannZeta (1 - s) * (Gammaℝ (1 - s) / Gammaℝ s) := by
@@ -74,8 +79,8 @@ theorem riemannZeta_eq_riemannZeta_one_sub_mul_Gammaℝ_div {s : ℂ} (hs : s �
   rw [riemannZeta_def_of_ne_zero hs, riemannZeta_def_of_ne_zero hs₁, completedRiemannZeta_one_sub,
     div_mul_div_cancel₀ hΓ]
 
-/-- If `s` is a zero of `riemannZeta` other than a trivial zero `-2(n + 1)`, then `1 - s` is
-also a zero. -/
+/-- If {lean}`s` is a zero of {name}`riemannZeta` other than a trivial zero $`-2(n + 1)`, then
+$`1 - s` is also a zero. -/
 theorem riemannZeta_one_sub_eq_zero {s : ℂ} (hs : riemannZeta s = 0)
     (htriv : ¬∃ n : ℕ, s = -2 * (n + 1)) : riemannZeta (1 - s) = 0 := by
   -- a nontrivial zero has positive real part, so `riemannZeta_one_sub` applies
@@ -114,7 +119,7 @@ theorem logDeriv_riemannZeta_eq_completedRiemannZeta_sub_Gammaℝ {s : ℂ} (hs�
     logDeriv_fun_div s hΛ hΓ (differentiableAt_completedZeta hs₀ hs₁)
       (analyticAt_Gammaℝ_of_ne_zero hΓ).differentiableAt]
 
-/-- **The symmetric logarithmic functional equation.** At every point off the zeros and poles
+/-- *The symmetric logarithmic functional equation.* At every point off the zeros and poles
 of the two zeta factors, including admissible integers, their logarithmic derivatives sum to
 minus the two real-place gamma logarithmic derivatives. -/
 theorem logDeriv_riemannZeta_add_one_sub {s : ℂ} (hs₀ : s ≠ 0) (hs₁ : s ≠ 1)
@@ -127,7 +132,7 @@ theorem logDeriv_riemannZeta_add_one_sub {s : ℂ} (hs₀ : s ≠ 0) (hs₁ : s 
   ring
 
 /-- The symmetric logarithmic functional equation with both gamma terms expressed using
-`digamma`; the hypotheses also exclude the poles of those gamma terms. -/
+{name}`digamma`; the hypotheses also exclude the poles of those gamma terms. -/
 theorem logDeriv_riemannZeta_add_one_sub_eq_digamma {s : ℂ} (hs₀ : s ≠ 0) (hs₁ : s ≠ 1)
     (hζ : riemannZeta s ≠ 0) (hζ' : riemannZeta (1 - s) ≠ 0) :
     logDeriv riemannZeta s + logDeriv riemannZeta (1 - s) =

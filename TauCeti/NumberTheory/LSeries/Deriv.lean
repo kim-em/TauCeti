@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.LSeries.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of finite Dirichlet polynomials
 
-`LSeries.differentiable_sum_term` states that a finite sum of Dirichlet terms is entire.
-It supplies the correction to a holomorphic continuation after finitely many coefficient changes.
-`LSeries.hasDerivAt_sum_term_vertical` differentiates the same polynomial along a vertical line.
-`LSeries.logMul_iterate_apply` evaluates the iterated logarithmic weighting `LSeries.logMul^[m]`,
-whose L-series is, up to sign, the `m`-th derivative.
+{forward}`LSeries.differentiable_sum_term` states that a finite sum of Dirichlet terms is entire. It
+supplies the correction to a holomorphic continuation after finitely many coefficient changes.
+{forward}`LSeries.hasDerivAt_sum_term_vertical` differentiates the same polynomial along a vertical
+line. {forward}`LSeries.logMul_iterate_apply` evaluates the iterated logarithmic weighting
+{forward_lean}`LSeries.logMul^[m]`, whose L-series is, up to sign, the $`m`-th derivative.
 -/
 
 public section
 
 namespace LSeries
 
-/-- A finite Dirichlet polynomial is entire, including at `s = 0`. -/
+/-- A finite Dirichlet polynomial is entire, including at $`s = 0`. -/
 theorem differentiable_sum_term (c : ℕ → ℂ) (S : Finset ℕ) :
     Differentiable ℂ (fun s ↦ ∑ n ∈ S, LSeries.term c s n) :=
   Differentiable.fun_sum fun n _ s ↦ (LSeries.hasDerivAt_term c n s).differentiableAt
 
 open Complex in
-/-- The derivative of a finite Dirichlet sum along `z + it` is `-I` times the sum with each
+/-- The derivative of a finite Dirichlet sum along $`z + it` is $`-I` times the sum with each
 coefficient multiplied by the logarithm of its index. The index zero contributes nothing. -/
 theorem hasDerivAt_sum_term_vertical (s : Finset ℕ) (f : ℕ → ℂ) (z : ℂ) (t : ℝ) :
     HasDerivAt (fun u : ℝ ↦ ∑ n ∈ s, term f (z + u * I) n)
@@ -41,8 +44,8 @@ theorem hasDerivAt_sum_term_vertical (s : Finset ℕ) (f : ℕ → ℂ) (z : ℂ
   simpa only [Finset.mul_sum, Finset.sum_fn] using
     HasDerivAt.sum (fun n (_ : n ∈ s) ↦ ht n)
 
-/-- Evaluation of an iterated logarithmic weighting: the weight is the `m`-th power of
-`Complex.log n`. -/
+/-- Evaluation of an iterated logarithmic weighting: the weight is the {lean}`m`-th power of
+{lean}`Complex.log n`. -/
 @[simp]
 theorem logMul_iterate_apply (f : ℕ → ℂ) (m n : ℕ) :
     logMul^[m] f n = Complex.log n ^ m * f n := by

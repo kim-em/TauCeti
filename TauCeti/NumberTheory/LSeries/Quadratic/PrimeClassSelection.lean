@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.LSeries.Quadratic.WindowSelection
 import Mathlib.NumberTheory.DirichletCharacter.Bounds
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.MaximalTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From Jacobi cancellation and zero density to Legendre twist selection
@@ -54,17 +57,17 @@ private theorem eventually_legendreTwist_window_scale {c : ℝ} (hc : 0 < c) (K 
     linarith only [h₂]
 
 open scoped Classical in
-/-- Suppose primitive characters with a zero in a box of width `δ` and height and conductor
-bound `Q` number at most `C₀ * Q^d` for large `Q`. For a prime sample `P` in `(√U,U]`, take
-`U^γ ≤ #P` with `3d/2 < γ`, and assume short-modulus Jacobi cancellation in `P` away from one
-exception. If the primes lie in one odd class modulo a multiple of eight, then all but an
-`η` fraction give good twists for every member of the family `Ξ`. The box has height `F * U`,
-where `F` bounds the original conductors and is at most `√U`, and `U` is at least
-`exp (c * log Y ^ 2)` for some fixed `c > 0`. At the cutoff
-`N = ⌊(Y ^ K) ^ (1 / δ)⌋₊`, only the prime divisors of the modulus up to `N` enter the
-small-prime count, and only Jacobi moduli up to `N²` enter the cancellation hypothesis.
-The logarithmic derivative and Riesz bounds are uniform on the family, and the Riesz bound
-holds throughout `[Y,Y^K]`. -/
+/-- Suppose primitive characters with a zero in a box of width {lean}`δ` and height and conductor
+bound $`Q` number at most $`C_0 \cdot Q^d` for large $`Q`. For a prime sample $`P` in
+$`(\sqrt{U},U]`, take {forward_lean}`U^γ ≤ #P` with $`3d/2 < \gamma`, and assume short-modulus
+Jacobi cancellation in $`P` away from one exception. If the primes lie in one odd class modulo a
+multiple of eight, then all but an {lean}`η` fraction give good twists for every member of the
+family $`\Xi`. The box has height $`F \cdot U`, where $`F` bounds the original conductors and is at
+most $`\sqrt{U}`, and $`U` is at least {forward_lean}`exp (c * log Y ^ 2)` for some fixed $`c > 0`.
+At the cutoff $`N = \lfloor(Y^K)^{1 / \delta}\rfloor_+`, only the prime divisors of the modulus up
+to $`N` enter the small-prime count, and only Jacobi moduli up to $`N^2` enter the cancellation
+hypothesis. The logarithmic derivative and Riesz bounds are uniform on the family, and the Riesz
+bound holds throughout $`[Y,Y^K]`. -/
 theorem exists_eventually_legendreTwist_bounds_on_window_of_density_and_jacobi
     {δ ε a b c d γ K τ η C₀ : ℝ} (hc : 0 < c) (hδ : 0 < δ) (hwidth : δ ≤ 1 / 2)
     (hε : 0 < ε) (ha : a < 1 / 2) (hd : 0 ≤ d) (hdγ : 3 / 2 * d < γ) (hτ : 0 < τ)

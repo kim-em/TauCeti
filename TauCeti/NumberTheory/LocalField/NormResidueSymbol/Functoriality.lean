@@ -11,6 +11,9 @@ import TauCeti.FieldTheory.Kummer.Degree
 import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
 import TauCeti.NumberTheory.LocalField.NormResidueSymbol.Steinberg
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the norm-residue symbol
@@ -19,28 +22,35 @@ This file establishes the compatibility of the Artin-defined norm-residue symbol
 nonarchimedean local field with changes of the root-of-unity degree, with finite separable field
 extensions, and with continuous or base-preserving field isomorphisms:
 
-* **Degree transition** (`rootsOfUnityPowOfDvd_normResidueSymbol`,
-  `coe_normResidueSymbol_mul_pow`): when `n ∣ m` and `K` contains the `m`-th roots of unity,
-  raising the degree-`m` symbol to the `(m / n)`-th power gives the degree-`n` symbol; in
-  particular `(a, b)_{K, n * m} ^ m = (a, b)_{K, n}`.
-* **Norm functoriality** (`restrictRootsOfUnity_normResidueSymbol_normUnits_left`,
-  `restrictRootsOfUnity_normResidueSymbol_normUnits_right`,
-  `normResidueSymbol_unitsMap_algebraMap`): for a separable extension `L / K` of nonarchimedean
-  local fields, `(N_{L/K} a, b)_{K, n} = (a, b)_{L, n}` for `a ∈ Lˣ, b ∈ Kˣ`,
-  `(a, N_{L/K} b)_{K, n} = (a, b)_{L, n}` for `a ∈ Kˣ, b ∈ Lˣ`, and on base units
-  `(a, b)_{L, n} = (a, b)_{K, n} ^ [L : K]`.
-* **Transport under isomorphisms** (`restrictRootsOfUnity_normResidueSymbol_of_vle_iff`,
-  `restrictRootsOfUnity_normResidueSymbol_of_continuous`,
-  `restrictRootsOfUnity_normResidueSymbol_algEquiv`, `algHom_coe_normResidueSymbol`): a
-  valuation-preserving or continuous ring isomorphism `e : K ≃+* K'` satisfies
-  `e ((a, b)_{K, n}) = (e a, e b)_{K', n}`, and an `F`-algebra equivalence `L ≃ₐ[F] L'` (or an
-  `F`-algebra homomorphism `f : E →ₐ[F] E'` restricting to `L ≃ₐ[F] f(L)`, including Galois
-  transport `L ≃ₐ[F] σ(L)`, without assuming `μ_n ⊆ F`) transports the symbol without an explicit
-  continuity hypothesis.
+* *Degree transition*
+  ({forward (full := TauCeti.rootsOfUnityPowOfDvd_normResidueSymbol)}`rootsOfUnityPowOfDvd_normResidueSymbol`,
+  {forward (full := TauCeti.coe_normResidueSymbol_mul_pow)}`coe_normResidueSymbol_mul_pow`): when
+  $`n \mid m` and $`K` contains the $`m`-th roots of unity, raising the degree-$`m` symbol to the
+  $`(m / n)`-th power gives the degree-$`n` symbol; in particular
+  $`(a, b)_{K, n \cdot m}^m = (a, b)_{K, n}`.
+* *Norm functoriality*
+  ({forward (full := TauCeti.restrictRootsOfUnity_normResidueSymbol_normUnits_left)}`restrictRootsOfUnity_normResidueSymbol_normUnits_left`,
+  {forward (full := TauCeti.restrictRootsOfUnity_normResidueSymbol_normUnits_right)}`restrictRootsOfUnity_normResidueSymbol_normUnits_right`,
+  {forward (full := TauCeti.normResidueSymbol_unitsMap_algebraMap)}`normResidueSymbol_unitsMap_algebraMap`):
+  for a separable extension $`L / K` of nonarchimedean local fields,
+  $`(N_{L/K} a, b)_{K, n} = (a, b)_{L, n}` for $`a \in L^x, b \in K^x`,
+  $`(a, N_{L/K} b)_{K, n} = (a, b)_{L, n}` for $`a \in K^x, b \in L^x`, and on base units
+  $`(a, b)_{L, n} = (a, b)_{K, n}^{[L : K]}`.
+* *Transport under isomorphisms*
+  ({forward (full := TauCeti.restrictRootsOfUnity_normResidueSymbol_of_vle_iff)}`restrictRootsOfUnity_normResidueSymbol_of_vle_iff`,
+  {forward (full := TauCeti.restrictRootsOfUnity_normResidueSymbol_of_continuous)}`restrictRootsOfUnity_normResidueSymbol_of_continuous`,
+  {forward (full := TauCeti.restrictRootsOfUnity_normResidueSymbol_algEquiv)}`restrictRootsOfUnity_normResidueSymbol_algEquiv`,
+  {forward (full := TauCeti.algHom_coe_normResidueSymbol)}`algHom_coe_normResidueSymbol`): a
+  valuation-preserving or continuous ring isomorphism $`e : K \simeq_{+*} K'` satisfies
+  $`e ((a, b)_{K, n}) = (e a, e b)_{K', n}`, and an $`F`-algebra equivalence from $`L` to $`L'` (or
+  an $`F`-algebra homomorphism $`f` from $`E` to $`E'` restricting to an $`F`-algebra equivalence
+  from $`L` to $`f(L)`, including Galois transport an $`F`-algebra equivalence from $`L` to
+  $`\sigma(L)`, without assuming $`\mu_n \subseteq F`) transports the symbol
+  without an explicit continuity hypothesis.
 
 ## References
 
-* I. B. Fesenko and S. V. Vostokov, *Local Fields and Their Extensions*, Chapter IV, §5,
+* I. B. Fesenko and S. V. Vostokov, _Local Fields and Their Extensions_, Chapter IV, §5,
   (5.1) Proposition (7)–(9), pp. 143–145.
 -/
 
@@ -56,9 +66,10 @@ section DegreeAndNorm
 
 variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Degree functoriality of the norm-residue symbol.** When `n ∣ m` and `K` contains the `m`-th
-roots of unity, the power transition `rootsOfUnityPowOfDvd h : μ_m(K) →* μ_n(K)` sends the
-degree-`m` symbol `(a, b)_{K, m}` to the degree-`n` symbol `(a, b)_{K, n}`. -/
+/-- *Degree functoriality of the norm-residue symbol.* When $`n \mid m` and {lean}`K` contains the
+{lean}`m`-th roots of unity, the power transition
+{lean}`(rootsOfUnityPowOfDvd h : rootsOfUnity m K →* rootsOfUnity n K)` sends the degree-{lean}`m`
+symbol $`(a, b)_{K, m}` to the degree-{lean}`n` symbol $`(a, b)_{K, n}`. -/
 theorem rootsOfUnityPowOfDvd_normResidueSymbol {n m : ℕ} [NeZero n] [NeZero m]
     [HasEnoughRootsOfUnity K n] [HasEnoughRootsOfUnity K m] (h : n ∣ m) (a b : Kˣ) :
     rootsOfUnityPowOfDvd h (normResidueSymbol K m a b) = normResidueSymbol K n a b := by
@@ -75,8 +86,8 @@ theorem rootsOfUnityPowOfDvd_normResidueSymbol {n m : ℕ} [NeZero n] [NeZero m]
     algebraMap_normResidueSymbol a b σ hσ hγ, algebraMap_normResidueSymbol a b σ hσ hγn,
     div_pow, map_pow]
 
-/-- Raising the degree-`(n * m)` norm-residue symbol to the `m`-th power recovers the degree-`n`
-norm-residue symbol. -/
+/-- Raising the degree-$`(n \cdot m)` norm-residue symbol to the {lean}`m`-th power recovers the
+degree-{lean}`n` norm-residue symbol. -/
 theorem coe_normResidueSymbol_mul_pow {n m : ℕ} [NeZero n] [NeZero (n * m)]
     [HasEnoughRootsOfUnity K n] [HasEnoughRootsOfUnity K (n * m)] (a b : Kˣ) :
     (normResidueSymbol K (n * m) a b : Kˣ) ^ m = (normResidueSymbol K n a b : Kˣ) := by
@@ -84,9 +95,9 @@ theorem coe_normResidueSymbol_mul_pow {n m : ℕ} [NeZero n] [NeZero (n * m)]
     (rootsOfUnityPowOfDvd_normResidueSymbol (K := K) (dvd_mul_right n m) a b)
   rwa [coe_rootsOfUnityPowOfDvd_apply, Nat.mul_div_cancel_left _ (NeZero.pos n)] at h
 
-/-- **Norm functoriality of the norm-residue symbol in the Artin argument.** For a separable
-extension `L / K` of nonarchimedean local fields with `a ∈ Lˣ` and `b ∈ Kˣ`, the symbol
-`(N_{L/K} a, b)_{K, n}` mapped into `μ_n(L)` equals `(a, b)_{L, n}`. -/
+/-- *Norm functoriality of the norm-residue symbol in the Artin argument.* For a separable
+extension $`L / K` of nonarchimedean local fields with $`a \in L^x` and $`b \in K^x`, the symbol
+$`(N_{L/K} a, b)_{K, n}` mapped into $`\mu_n(L)` equals $`(a, b)_{L, n}`. -/
 theorem restrictRootsOfUnity_normResidueSymbol_normUnits_left {L : Type} [Field L] [Algebra K L]
     [Algebra.IsSeparable K L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [ValuativeExtension K L] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
@@ -125,9 +136,9 @@ theorem restrictRootsOfUnity_normResidueSymbol_normUnits_left {L : Type} [Field 
   rw [restrictRootsOfUnity_coe_apply]
   exact iota.injective (mul_right_cancel₀ (ne_zero_of_pow_eq_algebraMap hγ) hcmp)
 
-/-- **Norm functoriality of the norm-residue symbol in the radical argument.** For a separable
-extension `L / K` of nonarchimedean local fields with `a ∈ Kˣ` and `b ∈ Lˣ`, the symbol
-`(a, N_{L/K} b)_{K, n}` mapped into `μ_n(L)` equals `(a, b)_{L, n}`. -/
+/-- *Norm functoriality of the norm-residue symbol in the radical argument.* For a separable
+extension $`L / K` of nonarchimedean local fields with $`a \in K^x` and $`b \in L^x`, the symbol
+$`(a, N_{L/K} b)_{K, n}` mapped into $`\mu_n(L)` equals $`(a, b)_{L, n}`. -/
 theorem restrictRootsOfUnity_normResidueSymbol_normUnits_right {L : Type} [Field L] [Algebra K L]
     [Algebra.IsSeparable K L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [ValuativeExtension K L] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
@@ -137,8 +148,8 @@ theorem restrictRootsOfUnity_normResidueSymbol_normUnits_right {L : Type} [Field
   rw [normResidueSymbol_swap (n := n) (Algebra.normUnits K b) a, map_inv,
     restrictRootsOfUnity_normResidueSymbol_normUnits_left, ← normResidueSymbol_swap]
 
-/-- On units coming from the base field `K`, passing to a separable local-field extension `L / K`
-raises the norm-residue symbol to the degree `[L : K]`. -/
+/-- On units coming from the base field {lean}`K`, passing to a separable local-field extension
+$`L / K` raises the norm-residue symbol to the degree $`[L : K]`. -/
 theorem normResidueSymbol_unitsMap_algebraMap {L : Type} [Field L] [Algebra K L]
     [Algebra.IsSeparable K L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [ValuativeExtension K L] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
@@ -156,9 +167,9 @@ end DegreeAndNorm
 
 section Isomorphism
 
-/-- **Valuation-preserving ring isomorphisms preserve the norm-residue symbol.** For a ring
-isomorphism `e : K ≃+* K'` between nonarchimedean local fields that preserves the valuative
-preorder, `e ((a, b)_{K, n}) = (e a, e b)_{K', n}`. -/
+/-- *Valuation-preserving ring isomorphisms preserve the norm-residue symbol.* For a ring
+isomorphism {lean}`e : K ≃+* K'` between nonarchimedean local fields that preserves the valuative
+preorder, $`e ((a, b)_{K, n}) = (e a, e b)_{K', n}`. -/
 theorem restrictRootsOfUnity_normResidueSymbol_of_vle_iff {K K' : Type} [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Field K'] [ValuativeRel K']
     [TopologicalSpace K'] [IsNonarchimedeanLocalField K'] {n : ℕ} [NeZero n]
@@ -193,9 +204,9 @@ theorem restrictRootsOfUnity_normResidueSymbol_of_vle_iff {K K' : Type} [Field K
   apply Units.ext
   simp [restrictRootsOfUnity_coe_apply, RingHom.algebraMap_toAlgebra]
 
-/-- **Naturality of the norm-residue symbol under continuous field isomorphisms.** If
-`e : K ≃+* K'` is a continuous ring isomorphism between nonarchimedean local fields, then
-`e ((a, b)_{K, n}) = (e a, e b)_{K', n}`. -/
+/-- *Naturality of the norm-residue symbol under continuous field isomorphisms.* If
+{lean}`e : K ≃+* K'` is a continuous ring isomorphism between nonarchimedean local fields, then
+$`e ((a, b)_{K, n}) = (e a, e b)_{K', n}`. -/
 theorem restrictRootsOfUnity_normResidueSymbol_of_continuous {K K' : Type} [Field K]
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Field K']
     [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K'] {n : ℕ} [NeZero n]
@@ -206,11 +217,11 @@ theorem restrictRootsOfUnity_normResidueSymbol_of_continuous {K K' : Type} [Fiel
   restrictRootsOfUnity_normResidueSymbol_of_vle_iff e
     (e.toRingHom.map_vle_map_iff_of_continuous he) a b
 
-/-- **Transport of the norm-residue symbol along an `F`-algebra isomorphism of local-field
-extensions.** Let `F` be a nonarchimedean local field (not required to contain `μ_n`), and let `L`
-and `L'` be compatible local-field extensions of `F` containing `μ_n`. Any `F`-algebra equivalence
-`e : L ≃ₐ[F] L'` transports the symbol without an explicit continuity or valuation hypothesis:
-`e ((a, b)_{L, n}) = (e a, e b)_{L', n}`. -/
+/-- *Transport of the norm-residue symbol along an {lean}`F`-algebra isomorphism of local-field
+extensions.* Let {lean}`F` be a nonarchimedean local field (not required to contain $`\mu_n`), and
+let {lean}`L` and {lean}`L'` be compatible local-field extensions of {lean}`F` containing $`\mu_n`.
+Any {lean}`F`-algebra equivalence {lean}`e : L ≃ₐ[F] L'` transports the symbol without an explicit
+continuity or valuation hypothesis: $`e ((a, b)_{L, n}) = (e a, e b)_{L', n}`. -/
 theorem restrictRootsOfUnity_normResidueSymbol_algEquiv {F : Type*} {L L' : Type} [Field F]
     [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra F L] [ValuativeExtension F L]
@@ -223,12 +234,12 @@ theorem restrictRootsOfUnity_normResidueSymbol_algEquiv {F : Type*} {L L' : Type
   exact restrictRootsOfUnity_normResidueSymbol_of_vle_iff e.toRingEquiv
     (e.toRingHom.map_vle_map_iff_of_vle_iff (RingHom.id F) (fun _ _ ↦ Iff.rfl) e.commutes) a b
 
-/-- **Transport of the norm-residue symbol under an `F`-algebra homomorphism** (in particular,
-Galois conjugation `σ : E ≃ₐ[F] E`; Fesenko–Vostokov, IV §5, Proposition (9)). For a
-nonarchimedean local field `F` (not required to contain `μ_n`), extensions `E / F` and `E' / F`, a
-compatible local-field subextension `L` of `E / F` containing `μ_n`, and an `F`-algebra
-homomorphism `f : E →ₐ[F] E'` whose image `f(L)` carries a compatible local-field structure,
-`f ((a, b)_{L, n}) = (f a, f b)_{f(L), n}`. -/
+/-- *Transport of the norm-residue symbol under an {lean}`F`-algebra homomorphism* (in particular,
+Galois conjugation by an $`F`-algebra automorphism $`\sigma` of $`E`; Fesenko–Vostokov, IV §5,
+Proposition (9)). For a nonarchimedean local field {lean}`F` (not required to contain $`\mu_n`),
+extensions $`E / F` and $`E' / F`, a compatible local-field subextension {lean}`L` of $`E / F`
+containing $`\mu_n`, and an {lean}`F`-algebra homomorphism {lean}`f : E →ₐ[F] E'` whose image
+$`f(L)` carries a compatible local-field structure, $`f ((a, b)_{L, n}) = (f a, f b)_{f(L), n}`. -/
 theorem algHom_coe_normResidueSymbol {F : Type*} {E E' : Type} [Field F] [ValuativeRel F]
     [TopologicalSpace F] [IsNonarchimedeanLocalField F] [Field E] [Algebra F E] [Field E']
     [Algebra F E'] (L : IntermediateField F E) [ValuativeRel L] [TopologicalSpace L]

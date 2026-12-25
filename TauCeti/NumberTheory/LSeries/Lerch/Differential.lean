@@ -10,36 +10,43 @@ public import TauCeti.NumberTheory.LSeries.Lerch.Series
 public import TauCeti.RingTheory.Polynomial.Eulerian
 
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lerch PDE and nonpositive-integer values for the Lerch series
 
-For `‖z‖ < 1`, combining the lowering relation `(z ∂_z + c) Φ(z, s, c) = Φ(z, s - 1, c)` from
-`TauCeti/NumberTheory/LSeries/Lerch/Series.lean` with `∂_c Φ(z, s, c) = -s Φ(z, s + 1, c)` on
-`Complex.slitPlane` gives the second-order PDE `(z ∂_z + c) ∂_c Φ(z, s, c) = -s Φ(z, s, c)`.
+For $`\|z\| < 1`, combining the lowering relation
+$`(z \partial_z + c) \Phi(z, s, c) = \Phi(z, s - 1, c)` from
+{module}`TauCeti.NumberTheory.LSeries.Lerch.Series` with
+$`\partial_c \Phi(z, s, c) = -s \Phi(z, s + 1, c)` on {name}`Complex.slitPlane` gives the
+second-order PDE $`(z \partial_z + c) \partial_c \Phi(z, s, c) = -s \Phi(z, s, c)`.
 
-Iterating `z ∂_z + c` on `Φ(z, 0, c) = (1 - z)⁻¹` yields rational values
-`Φ(z, -m, c) = (shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)` at nonpositive integers
-`s = -m`, where `shiftedEulerianPolynomial (1 : ℤ) m = eulerianPolynomial m` and
-`(shiftedEulerianPolynomial c m).eval 1 = m!`.
+Iterating $`z \partial_z + c` on $`\Phi(z, 0, c) = (1 - z)^{-1}` yields rational values
+$`\Phi(z, -m, c) = \frac{\operatorname{shiftedEulerianPolynomial}(c, m)(z)}{(1 - z)^{m + 1}}` at
+nonpositive integers $`s = -m`, where
+{forward_lean (ns := TauCeti)}`shiftedEulerianPolynomial (1 : ℤ) m = eulerianPolynomial m` and
+{forward_lean (ns := TauCeti)}`(shiftedEulerianPolynomial c m).eval 1 = (Nat.factorial m : ℤ)`.
 
 ## Main declarations
 
-* `TauCeti.iterate_shiftedEulerOp_lerchSeries`: the iterated lowering relation
-  `(z ∂_z + c)^M Φ(z, s + M, c) = Φ(z, s, c)`.
-* `TauCeti.mul_deriv_deriv_lerchSeries_right_add_mul`: the Lerch PDE
-  `(z ∂_z + c) ∂_c Φ(z, s, c) = -s Φ(z, s, c)`.
-* `TauCeti.lerchSeries_neg_nat_middle_eq_iterate`, `TauCeti.lerchSeries_neg_nat_middle_eq_div`,
-  `TauCeti.lerchSeries_neg_one_middle`:
-  rational nonpositive-integer formulas (using `TauCeti.shiftedEulerianPolynomial` from
-  `TauCeti/RingTheory/Polynomial/Eulerian.lean` and the shared shifted Euler-operator lemmas from
-  `TauCeti/Analysis/SpecialFunctions/Eulerian.lean`).
+* {forward}`TauCeti.iterate_shiftedEulerOp_lerchSeries`: the iterated lowering relation
+  $`(z \partial_z + c)^M \Phi(z, s + M, c) = \Phi(z, s, c)`.
+* {forward}`TauCeti.mul_deriv_deriv_lerchSeries_right_add_mul`: the Lerch PDE
+  $`(z \partial_z + c) \partial_c \Phi(z, s, c) = -s \Phi(z, s, c)`.
+* {forward}`TauCeti.lerchSeries_neg_nat_middle_eq_iterate`,
+  {forward}`TauCeti.lerchSeries_neg_nat_middle_eq_div`,
+  {forward}`TauCeti.lerchSeries_neg_one_middle`: rational nonpositive-integer formulas (using
+  {name}`TauCeti.shiftedEulerianPolynomial` from {module}`TauCeti.RingTheory.Polynomial.Eulerian`
+  and the shared shifted Euler-operator lemmas from
+  {module}`TauCeti.Analysis.SpecialFunctions.Eulerian`).
 
 ## References
 
-* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, *Higher Transcendental Functions*,
+* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, _Higher Transcendental Functions_,
   Vol. 1, McGraw-Hill, 1953, Chapter 1.11.
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function III. Polylogarithms and special values*,
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function III. Polylogarithms and special values_,
   arXiv:1506.06161, (1.8)–(1.9), Theorem 2.3 (2.3), (2.5), §4 Theorem 4.1, §5 Theorem 5.1
   (5.2)–(5.5).
 -/
@@ -52,9 +59,10 @@ namespace TauCeti
 
 /-! ### Lerch partial differential equation -/
 
-/-- Coupling the raising derivative in `c` with the lowering operator `z ∂_z + c` yields the
-second-order Lerch partial differential equation `(z ∂_z + c) ∂_c Φ(z, s, c) = -s Φ(z, s, c)` on
-`‖z‖ < 1` and `c ∈ Complex.slitPlane`. -/
+/-- Coupling the raising derivative in {lean}`c` with the lowering operator $`z \partial_z + c`
+yields the second-order Lerch partial differential equation
+$`(z \partial_z + c) \partial_c \Phi(z, s, c) = -s \Phi(z, s, c)` on $`\|z\| < 1` and
+{lean}`c ∈ Complex.slitPlane`. -/
 theorem mul_deriv_deriv_lerchSeries_right_add_mul {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) {c : ℂ}
     (hc : c ∈ Complex.slitPlane) :
     z * deriv (fun w => deriv (fun u => lerchSeries w s u) c) z +
@@ -74,8 +82,9 @@ theorem mul_deriv_deriv_lerchSeries_right_add_mul {z : ℂ} (hz : ‖z‖ < 1) (
 
 /-! ### Iterated lowering -/
 
-/-- Iterated lowering relation on the unit disc: `(z ∂_z + c)^M Φ(·, s + M, c) = Φ(·, s, c)`
-whenever `(n : ℂ) + c ≠ 0` for every `n : ℕ`. -/
+/-- Iterated lowering relation on the unit disc:
+$`(z \partial_z + c)^M \Phi(\cdot, s + M, c) = \Phi(\cdot, s, c)` whenever
+$`(n : \mathbb{C}) + c \ne 0` for every $`n : \mathbb{N}`. -/
 theorem iterate_shiftedEulerOp_lerchSeries (M : ℕ) {z : ℂ} (hz : ‖z‖ < 1) (s : ℂ) {c : ℂ}
     (hc : ∀ n : ℕ, (n : ℂ) + c ≠ 0) :
     (shiftedEulerOp c)^[M] (fun w => lerchSeries w (s + M) c) z = lerchSeries z s c := by
@@ -92,9 +101,10 @@ theorem iterate_shiftedEulerOp_lerchSeries (M : ℕ) {z : ℂ} (hz : ‖z‖ < 1
 
 /-! ### Nonpositive integer values and numerator polynomials -/
 
-/-- At nonpositive integer orders `s = -(m : ℂ)`, `Φ(z, -m, c)` on `‖z‖ < 1` agrees with `m`-fold
-iteration of the shifted Euler operator `f ↦ (w ↦ w * deriv f w + c * f w)` applied to
-`w ↦ (1 - w)⁻¹` whenever `(n : ℂ) + c ≠ 0` for all `n : ℕ`. -/
+/-- At nonpositive integer orders $`s = -(m : \mathbb{C})`, $`\Phi(z, -m, c)` on $`\|z\| < 1` agrees
+with {lean}`m`-fold iteration of the shifted Euler operator
+{lean}`fun f : ℂ → ℂ => (fun w => w * deriv f w + c * f w)` applied to $`w \mapsto (1 - w)^{-1}`
+whenever $`(n : \mathbb{C}) + c \ne 0` for all $`n : \mathbb{N}`. -/
 theorem lerchSeries_neg_nat_middle_eq_iterate (m : ℕ) {z : ℂ} (hz : ‖z‖ < 1) {c : ℂ}
     (hc : ∀ n : ℕ, (n : ℂ) + c ≠ 0) :
     lerchSeries z (-(m : ℂ)) c =
@@ -106,14 +116,15 @@ theorem lerchSeries_neg_nat_middle_eq_iterate (m : ℕ) {z : ℂ} (hz : ‖z‖ 
   rw [neg_add_cancel] at h
   rw [← h, (hloc.iterate_shiftedEulerOp c m).eq_of_nhds]
 
-/-- Rational formula for `Φ(z, -m, c)` on `‖z‖ < 1` whenever `(n : ℂ) + c ≠ 0` for all `n : ℕ`. -/
+/-- Rational formula for $`\Phi(z, -m, c)` on $`\|z\| < 1` whenever $`(n : \mathbb{C}) + c \ne 0`
+for all $`n : \mathbb{N}`. -/
 theorem lerchSeries_neg_nat_middle_eq_div (m : ℕ) {z : ℂ} (hz : ‖z‖ < 1) {c : ℂ}
     (hc : ∀ n : ℕ, (n : ℂ) + c ≠ 0) :
     lerchSeries z (-(m : ℂ)) c = (shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1) := by
   rw [lerchSeries_neg_nat_middle_eq_iterate m hz hc, iterate_shiftedEulerOp_inv_one_sub]
 
-/-- Explicit rational value `Φ(z, -1, c) = c / (1 - z) + z / (1 - z) ^ 2` on `‖z‖ < 1` whenever
-`(n : ℂ) + c ≠ 0` for all `n : ℕ`. -/
+/-- Explicit rational value $`\Phi(z, -1, c) = c / (1 - z) + z / (1 - z)^2` on $`\|z\| < 1` whenever
+$`(n : \mathbb{C}) + c \ne 0` for all $`n : \mathbb{N}`. -/
 theorem lerchSeries_neg_one_middle {z : ℂ} (hz : ‖z‖ < 1) {c : ℂ}
     (hc : ∀ n : ℕ, (n : ℂ) + c ≠ 0) :
     lerchSeries z (-1) c = c / (1 - z) + z / (1 - z) ^ 2 := by

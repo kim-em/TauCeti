@@ -9,16 +9,19 @@ public import Mathlib.NumberTheory.Chebyshev
 public import TauCeti.NumberTheory.DirichletCharacter.Primitive.Riesz
 import TauCeti.NumberTheory.Chebyshev.Mertens.WeightedTail
 
+set_option doc.verso true
+
 /-!
 # The conductor-one Riesz remainder from the prime number theorem
 
-The Riesz remainder of the trivial primitive Dirichlet character is `-y` times the integral
-of `(ψ(t) - t) / t²` above `y`. Its constant term comes from the finite part of the logarithmic
-zeta derivative at one. The classical de la Vallée Poussin bound on `ψ(t) - t` then gives
+The Riesz remainder of the trivial primitive Dirichlet character is $`-y` times the integral of
+$`(\psi(t) - t) / t^2` above $`y`. Its constant term comes from the finite part of the logarithmic
+zeta derivative at one. The classical de la Vallée Poussin bound on $`\psi(t) - t` then gives
 square-root logarithmic exponential decay of the normalized Riesz remainder, unconditionally.
 
-The Riesz normalization is that of Levent Alpöge's `Formalism.Gz` in the formalization of the
-Riemann hypothesis for Dirichlet L-functions (<https://github.com/leanprover-community/riemann-hypothesis>).
+The Riesz normalization is that of Levent Alpöge's the source's definition Gz of its Formalism
+namespace in the formalization of the Riemann hypothesis for Dirichlet L-functions
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -28,8 +31,8 @@ open scoped Chebyshev Topology
 
 namespace TauCeti.PrimitiveDirichletCharacter
 
-/-- The conductor-one Riesz remainder is `-y` times the weighted tail of the Chebyshev error.
-The tail is integrable for `y > 0`; at `y = 0` both sides vanish. -/
+/-- The conductor-one Riesz remainder is $`-y` times the weighted tail of the Chebyshev error.
+The tail is integrable for $`y > 0`; at $`y = 0` both sides vanish. -/
 theorem rieszRemainder_one_eq_neg_mul_integral_psi_sub_div_sq {y : ℝ} (hy : 0 ≤ y) :
     (1 : PrimitiveDirichletCharacter).rieszRemainder y =
       ((-y * ∫ t in Ioi y, (ψ t - t) / t ^ 2 : ℝ) : ℂ) := by
@@ -50,7 +53,7 @@ theorem rieszRemainder_one_eq_neg_mul_integral_psi_sub_div_sq {y : ℝ} (hy : 0 
   linear_combination (norm := (field_simp [hy.ne']; ring)) (y : ℂ) * h
 
 /-- The principal Riesz remainder satisfies the de la Vallée Poussin type bound
-`C * y * exp (-c * √(log y))`, uniformly for `y ≥ 1`. -/
+$`C \cdot y \cdot \exp (-c \cdot \sqrt{\log y})`, uniformly for $`y \ge 1`. -/
 theorem exists_norm_rieszRemainder_one_le_mul_exp_neg_mul_sqrt_log :
     ∃ c > 0, ∃ C > 0, ∀ y : ℝ, 1 ≤ y →
       ‖(1 : PrimitiveDirichletCharacter).rieszRemainder y‖ ≤

@@ -11,31 +11,39 @@ public import TauCeti.NumberTheory.LocalField.LowerIndex
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.Normal.Embeddings
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower ramification orbits of field embeddings
 
-In a tower `K ⊆ L ⊆ M` of local fields with `M/K` normal and `M/L` Galois, the lower ramification
-group of `M/K` at `t` acts on the `K`-embeddings of `L` in `M`. The orbit of the inclusion is cut
-out by a bound on the additive valuation in `M` of the displacement of a generator of `𝒪[L]` as
-an `𝒪[K]`-algebra. The valuation gives a uniformizer value one. The bound uses the Herbrand
-function of `M/L` and applies also when `L/K` is nonnormal. It extends the normal-case calculations
-`ramificationIndex_mul_lowerIndex_restrictNormal_eq_sum_card` and `coe_herbrand_lowerIndex_sub_one`
-from `Herbrand/Quotient.lean`.
+In a tower $`K \subseteq L \subseteq M` of local fields with $`M/K` normal and $`M/L` Galois, the
+lower ramification group of $`M/K` at $`t` acts on the $`K`-embeddings of $`L` in $`M`. The orbit of
+the inclusion is cut out by a bound on the additive valuation in $`M` of the displacement of a
+generator of $`\mathcal{O}[L]` as an $`\mathcal{O}[K]`-algebra. The valuation gives a uniformizer
+value one. The bound uses the Herbrand function of $`M/L` and applies also when $`L/K` is nonnormal.
+It extends the normal-case calculations
+{name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.Quotient")}`ramificationIndex_mul_lowerIndex_restrictNormal_eq_sum_card`
+and
+{name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.Quotient")}`coe_herbrand_lowerIndex_sub_one`
+from {module -checked}`TauCeti.NumberTheory.LocalField.Herbrand.Quotient`.
 
 ## Main results
 
-* `normalizedRealAddVal_valuation_sub_algebraMap_eq_ramificationIndex_mul_herbrand_add_one` gives
-  the valuation of a generator displacement for a maximal representative of finite lower index.
-* `mem_orbit_lowerRamificationGroupReal_iff`: the valuation threshold for orbit membership.
-* `TauCeti.one_add_card_filter_conjugateBreaks_eq_relIndex`: the orbit size as a count
+* {forward (full := TauCeti.LocalFieldsRamification.normalizedRealAddVal_valuation_sub_algebraMap_eq_ramificationIndex_mul_herbrand_add_one)}`normalizedRealAddVal_valuation_sub_algebraMap_eq_ramificationIndex_mul_herbrand_add_one`
+  gives the valuation of a generator displacement for a maximal representative of finite lower
+  index.
+* {forward (full := TauCeti.LocalFieldsRamification.mem_orbit_lowerRamificationGroupReal_iff)}`mem_orbit_lowerRamificationGroupReal_iff`:
+  the valuation threshold for orbit membership.
+* {forward}`TauCeti.one_add_card_filter_conjugateBreaks_eq_relIndex`: the orbit size as a count
   of conjugate breaks with multiplicity, plus one for the inclusion.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1, Proposition 3, and §3, Lemma 5.
-* P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0*,
-  in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, Appendix, §A.6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1, Proposition 3, and §3, Lemma 5.
+* P. Deligne, _Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0_,
+  in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, Appendix, §A.6.
 -/
 
 public section
@@ -56,9 +64,10 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 attribute [local instance] finite_of_valuativeExtension
 
-/-- For a generator `y` of `𝒪[L]` as an `𝒪[K]`-algebra and a representative `σ` of largest
-lower index in `σ Gal(M/L)`, if that index is the natural number `j`, the normalized additive
-valuation of its displacement is `e(M/L) (φ_{M/L}(j - 1) + 1)`. -/
+/-- For a generator {lean}`y` of $`\mathcal{O}[L]` as an $`\mathcal{O}[K]`-algebra and a
+representative {lean}`σ` of largest lower index in $`\sigma \operatorname{Gal}(M/L)`, if that index
+is the natural number {lean}`j`, the normalized additive valuation of its displacement is
+$`e(M/L) (\varphi_{M/L}(j - 1) + 1)`. -/
 theorem normalizedRealAddVal_valuation_sub_algebraMap_eq_ramificationIndex_mul_herbrand_add_one
     {y : 𝒪[L]} (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) (σ : M ≃ₐ[K] M) {j : ℕ}
     (hj : lowerIndex 𝒪[M] σ = j)
@@ -89,10 +98,11 @@ theorem normalizedRealAddVal_valuation_sub_algebraMap_eq_ramificationIndex_mul_h
     simp only [n, Nat.cast_sum]
   rw [hvaluation, hherbrand]
 
-/-- An embedding is in the orbit of the inclusion under the lower ramification group at `t`
-exactly when its displacement of a generator of `𝒪[L]` as an `𝒪[K]`-algebra has normalized
-additive valuation in `M` at least `e(M/L) (φ_{M/L}(t) + 1)`. The valuation gives a uniformizer
-value one. The inclusion itself has displacement zero and infinite valuation. -/
+/-- An embedding is in the orbit of the inclusion under the lower ramification group at {lean}`t`
+exactly when its displacement of a generator of $`\mathcal{O}[L]` as an $`\mathcal{O}[K]`-algebra
+has normalized additive valuation in {lean}`M` at least $`e(M/L) (\varphi_{M/L}(t) + 1)`. The
+valuation gives a uniformizer value one. The inclusion itself has displacement zero and infinite
+valuation. -/
 theorem mem_orbit_lowerRamificationGroupReal_iff [Normal K M]
     {y : 𝒪[L]} (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) (t : RamificationIndexDomain)
     (f : L →ₐ[K] M) :
@@ -143,9 +153,9 @@ theorem mem_orbit_lowerRamificationGroupReal_iff [Normal K M]
   simpa only [← Subtype.coe_le_coe, u] using hle.symm
 
 open scoped Classical in
-/-- For a generator `y` of `𝒪[L]` as an `𝒪[K]`-algebra, one plus the number of conjugate breaks
-at least `φ_{M/L}(t)`, counted with multiplicity, is the size of the orbit of the inclusion under
-the lower ramification group of `M/K` at `t`. -/
+/-- For a generator {lean}`y` of $`\mathcal{O}[L]` as an $`\mathcal{O}[K]`-algebra, one plus the
+number of conjugate breaks at least $`\varphi_{M/L}(t)`, counted with multiplicity, is the size of
+the orbit of the inclusion under the lower ramification group of $`M/K` at {lean}`t`. -/
 theorem _root_.TauCeti.one_add_card_filter_conjugateBreaks_eq_relIndex [Normal K M] {y : 𝒪[L]}
     (hy : Algebra.adjoin 𝒪[K] {y} = ⊤) (t : RamificationIndexDomain) :
     1 + ((conjugateBreaks K L M (y : L)).filter fun q : ℚ ↦ (herbrand L M t : ℝ) ≤ (q : ℝ)).card =

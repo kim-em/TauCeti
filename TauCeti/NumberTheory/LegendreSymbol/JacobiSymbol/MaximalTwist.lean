@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.ClippedSum
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.MaximalMeanSquare
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.WeightedMeanSquare
 
+set_option doc.verso true
+
 /-!
 # Maximal bounds for clipped quadratic twists of Mangoldt sums
 
 A small Jacobi-symbol correlation away from one exceptional short modulus controls the
-number of twists whose clipped Mangoldt sum exceeds `y^(1/2 + τ) / 2` anywhere in a power
+number of twists whose clipped Mangoldt sum exceeds $`y^{1/2 + \tau} / 2` anywhere in a power
 window. The slope uses the same mean square, with coefficients at or below the evaluation point
 set to zero. This lets one discard the bad moduli for a whole finite family of coefficients
 in the selection of auxiliary primes.
@@ -59,10 +61,11 @@ private theorem card_exists_rpow_lt_norm_clippedSum_le_of_mean_square
   field_simp
 
 open scoped Classical in
-/-- The number of moduli `q` for which the clipped sum `∑_{n≤N} min(1, y/n) Λ(n) κ(n) (n/q)`
-exceeds `y^(1/2 + τ) / 2` somewhere on `[Y, Y^K]` is at most `C Y^(-τ) #P`, with `C` depending
-only on the small-prime count exponent `a` and on `τ`. The input is orthogonality away from
-one exceptional short modulus, not a bound for the sums or their slopes. -/
+/-- The number of moduli $`q` for which the clipped sum
+$`\sum_{n\le N} \min(1, y/n) \Lambda(n) \kappa(n) (n/q)` exceeds $`y^{1/2 + \tau} / 2` somewhere on
+$`[Y, Y^K]` is at most $`C Y^{-\tau} \#P`, with $`C` depending only on the small-prime count
+exponent {lean}`a` and on {lean}`τ`. The input is orthogonality away from one exceptional short
+modulus, not a bound for the sums or their slopes. -/
 theorem exists_card_exists_rpow_lt_norm_clippedSum_vonMangoldt_jacobiSym_le
     {a τ : ℝ} (ha : a < 1 / 2) (hτ : 0 < τ) :
     ∃ C > (0 : ℝ), ∀ {m b N sStar : ℕ} {P : Finset ℕ} {Y K L : ℝ},
@@ -88,8 +91,8 @@ theorem exists_card_exists_rpow_lt_norm_clippedSum_vonMangoldt_jacobiSym_le
     hpoint h8 hb hY hy.1 hy.2 hN hL hmod hcop hk hsmall' horth
 
 open scoped Classical in
-/-- For a bounded finite family of coefficients, one cutoff in `Y` makes the combined
-exceptional proportion at most `η`. The cutoff is independent of the prime set, residue class,
+/-- For a bounded finite family of coefficients, one cutoff in $`Y` makes the combined
+exceptional proportion at most {lean}`η`. The cutoff is independent of the prime set, residue class,
 and exceptional modulus. The cancellation hypothesis only concerns short Jacobi correlations;
 primality and the lower bound on the primes ensure coprimality with the summation indices. -/
 theorem eventually_card_exists_rpow_lt_norm_clippedSum_vonMangoldt_jacobiSym_le

@@ -11,51 +11,60 @@ public import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
 import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
 import TauCeti.NumberTheory.LocalField.InertiaDegree
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute ramification index of a mixed-characteristic local field
 
-Let `p` be prime and let `K` be a nonarchimedean local field carrying the structure of a finite
-compatible extension of `ℚ_[p]`. This file defines the absolute ramification index
+Let $`p` be prime and let $`K` be a nonarchimedean local field carrying the structure of a finite
+compatible extension of $`\mathbb{Q}_p`. This file defines the absolute ramification index
 
-`TauCeti.absoluteRamificationIndex K p = e(K/ℚ_[p])`.
+$`\operatorname{absoluteRamificationIndex}(K, p) = e(K/\mathbb{Q}_p)`.
 
 For a compatible extension, its characteristic calculation identifies it with the normalized
-valuation of `p` in `K`. Consequently the index of `ℚ_[p]` itself is one, and in a tower over
-`ℚ_[p]` the absolute index is multiplied by the relative ramification index.
+valuation of $`p` in $`K`. Consequently the index of $`\mathbb{Q}_p` itself is one, and in a tower
+over $`\mathbb{Q}_p` the absolute index is multiplied by the relative ramification index.
 
 The definition is confined to mixed characteristic by requiring an algebra structure over
-`ℚ_[p]`; there is no artificial value for equal-characteristic local fields.
+$`\mathbb{Q}_p`; there is no artificial value for equal-characteristic local fields.
 
 ## Main definitions
 
-* `TauCeti.FinitePadicExtension`: a bundled finite compatible extension structure over `ℚ_[p]`.
-* `TauCeti.absoluteRamificationIndex`: the ramification index of `K/ℚ_[p]`.
+* {forward}`TauCeti.FinitePadicExtension`: a bundled finite compatible extension structure over
+  $`\mathbb{Q}_p`.
+* {forward}`TauCeti.absoluteRamificationIndex`: the ramification index of $`K/\mathbb{Q}_p`.
 
 ## Main results
 
-* `TauCeti.FinitePadicExtension.continuousSMul`: scalar multiplication by `ℚ_[p]` on a finite
-  extension is continuous.
-* `TauCeti.FinitePadicExtension.charZero`: a finite extension of `ℚ_[p]` has characteristic zero.
-* `TauCeti.absoluteRamificationIndex_pos`: the absolute ramification index is positive.
-* `TauCeti.absoluteRamificationIndex_eq_natCastValuation`: the absolute ramification index is
-  the normalized valuation of `p` in `K`.
-* `TauCeti.natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat`: the valuation of a
-  natural-number cast in a finite extension of `ℚ_[p]`.
-* `TauCeti.natCard_quotient_span_natCast_eq_pow_finrank_mul_padicValNat`: the quotient of `𝒪[K]`
-  by a nonzero natural number `n` has `p ^ ([K : ℚ_[p]] · v_p(n))` elements.
-* `TauCeti.valuation_natCast_eq_pow_mul_padicValNat`: the same valuation, as a power of the
+* {forward}`TauCeti.FinitePadicExtension.continuousSMul`: scalar multiplication by $`\mathbb{Q}_p`
+  on a finite extension is continuous.
+* {forward}`TauCeti.FinitePadicExtension.charZero`: a finite extension of $`\mathbb{Q}_p` has
+  characteristic zero.
+* {forward}`TauCeti.absoluteRamificationIndex_pos`: the absolute ramification index is positive.
+* {forward}`TauCeti.absoluteRamificationIndex_eq_natCastValuation`: the absolute ramification index
+  is the normalized valuation of $`p` in $`K`.
+* {forward}`TauCeti.natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat`: the valuation of
+  a natural-number cast in a finite extension of $`\mathbb{Q}_p`.
+* {forward}`TauCeti.natCard_quotient_span_natCast_eq_pow_finrank_mul_padicValNat`: the quotient of
+  $`\mathcal{O}[K]` by a nonzero natural number $`n` has $`p^{[K : \mathbb{Q}_p] \cdot v_p(n)}`
+  elements.
+* {forward}`TauCeti.valuation_natCast_eq_pow_mul_padicValNat`: the same valuation, as a power of the
   valuation of a uniformizer.
-* `TauCeti.absoluteRamificationIndex_padic`: the absolute ramification index of `ℚ_[p]` is one.
-* `TauCeti.residuePrime_mem_maximalIdeal`: the residue prime lies in the maximal ideal of `𝒪[K]`.
-* `TauCeti.valuation_residuePrime_lt_one`: the residue prime has valuation less than one.
-* `TauCeti.charP_residueField`: the residue field has characteristic `p`.
-* `TauCeti.absoluteRamificationIndex_tower`: the absolute index is multiplicative in a tower.
+* {forward}`TauCeti.absoluteRamificationIndex_padic`: the absolute ramification index of
+  $`\mathbb{Q}_p` is one.
+* {forward}`TauCeti.residuePrime_mem_maximalIdeal`: the residue prime lies in the maximal ideal of
+  $`\mathcal{O}[K]`.
+* {forward}`TauCeti.valuation_residuePrime_lt_one`: the residue prime has valuation less than one.
+* {forward}`TauCeti.charP_residueField`: the residue field has characteristic $`p`.
+* {forward}`TauCeti.absoluteRamificationIndex_tower`: the absolute index is multiplicative in a
+  tower.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
 -/
 
 public section
@@ -65,15 +74,16 @@ open ValuativeRel IsNonarchimedeanLocalField
 
 namespace TauCeti
 
-/-- A nonarchimedean local field equipped as a finite compatible extension of `ℚ_[p]`.
+/-- A nonarchimedean local field equipped as a finite compatible extension of $`\mathbb{Q}_p`.
 
-The algebra structure is bundled so that the finiteness and compatibility conditions constrain
-the domain of `absoluteRamificationIndex` without becoming unused arguments of its definition. -/
+The algebra structure is bundled so that the finiteness and compatibility conditions constrain the
+domain of {forward}`absoluteRamificationIndex` without becoming unused arguments of its definition.
+-/
 class FinitePadicExtension (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] where
-  /-- The `ℚ_[p]`-algebra structure on the extension. -/
+  /-- The $`\mathbb{Q}_p`-algebra structure on the extension. -/
   algebra : Algebra ℚ_[p] K
-  /-- The extension has finite degree over `ℚ_[p]`. -/
+  /-- The extension has finite degree over $`\mathbb{Q}_p`. -/
   [toModuleFinite : letI := algebra; Module.Finite ℚ_[p] K]
   /-- The algebra map is compatible with the valuative relations. -/
   [toValuativeExtension : letI := algebra; ValuativeExtension ℚ_[p] K]
@@ -87,7 +97,7 @@ instance toAlgebra (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [h : FinitePadicExtension K p] :
     Algebra ℚ_[p] K := h.algebra
 
-/-- Package existing finite compatible extension instances as a `FinitePadicExtension`. -/
+/-- Package existing finite compatible extension instances as a {name}`FinitePadicExtension`. -/
 instance ofInstances (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] K]
     [Module.Finite ℚ_[p] K] [ValuativeExtension ℚ_[p] K] : FinitePadicExtension K p where
@@ -95,28 +105,29 @@ instance ofInstances (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   toModuleFinite := inferInstance
   toValuativeExtension := inferInstance
 
-/-- Scalar multiplication by `ℚ_[p]` on a finite extension `K` is continuous, since the algebra
-map is. -/
+/-- Scalar multiplication by $`\mathbb{Q}_p` on a finite extension {lean}`K` is continuous, since
+the algebra map is. -/
 instance continuousSMul (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] :
     ContinuousSMul ℚ_[p] K :=
   continuousSMul_of_algebraMap ℚ_[p] K (continuous_algebraMap_of_valuativeExtension ℚ_[p] K)
 
-/-- A finite extension of `ℚ_[p]` has characteristic zero. This is not an instance: `p` is not
-determined by `CharZero K`. -/
+/-- A finite extension of $`\mathbb{Q}_p` has characteristic zero. This is not an instance:
+{lean}`p` is not determined by {lean}`CharZero K`. -/
 theorem charZero (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] :
     CharZero K :=
   charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective
 
-/-- The prime `p` is nonzero in a finite extension of `ℚ_[p]`. -/
+/-- The prime {lean}`p` is nonzero in a finite extension of $`\mathbb{Q}_p`. -/
 instance neZero_natCast (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] :
     NeZero (p : K) :=
   have := charZero K p
   ⟨Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero⟩
 
-/-- A natural number not divisible by `p` is a unit in a finite extension of `ℚ_[p]`. -/
+/-- A natural number not divisible by {lean}`p` is a unit in a finite extension of $`\mathbb{Q}_p`.
+-/
 theorem isUnit_natCast_of_not_dvd {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
     {n : ℕ} (hpn : ¬ p ∣ n) : IsUnit (n : K) :=
@@ -129,7 +140,7 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 variable (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 
-/-- The absolute ramification index of a finite compatible extension of `ℚ_[p]`. -/
+/-- The absolute ramification index of a finite compatible extension of $`\mathbb{Q}_p`. -/
 def absoluteRamificationIndex (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] : ℕ :=
   ramificationIndex ℚ_[p] K
@@ -139,15 +150,15 @@ theorem absoluteRamificationIndex_pos : 0 < absoluteRamificationIndex K p := by
   exact ramificationIndex_pos (K := ℚ_[p]) (L := K)
 
 variable {K p} in
-/-- Every depth `j` above the ramification index `e` satisfies `e < (p - 1) * j`. This is the
-bound under which `p`-adic exponential and logarithm converge on the `j`-th power of the maximal
-ideal. -/
+/-- Every depth {lean}`j` above the ramification index $`e` satisfies $`e < (p - 1) \cdot j`. This
+is the bound under which {lean}`p`-adic exponential and logarithm converge on the {lean}`j`-th power
+of the maximal ideal. -/
 theorem absoluteRamificationIndex_lt_sub_one_mul_of_lt {j : ℕ}
     (h : absoluteRamificationIndex K p < j) : absoluteRamificationIndex K p < (p - 1) * j :=
   h.trans_le <| Nat.le_mul_of_pos_left _ (Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt)
 
-/-- The depth `e + 1` satisfies the bound `e < (p - 1) * (e + 1)`, so it lies beyond the
-convergence threshold of the `p`-adic exponential and logarithm. -/
+/-- The depth $`e + 1` satisfies the bound $`e < (p - 1) \cdot (e + 1)`, so it lies beyond the
+convergence threshold of the {lean}`p`-adic exponential and logarithm. -/
 theorem absoluteRamificationIndex_lt_sub_one_mul_succ :
     absoluteRamificationIndex K p < (p - 1) * (absoluteRamificationIndex K p + 1) :=
   absoluteRamificationIndex_lt_sub_one_mul_of_lt (Nat.lt_succ_self _)
@@ -158,8 +169,8 @@ theorem one_le_of_absoluteRamificationIndex_lt_sub_one_mul {i : ℕ}
     (h : absoluteRamificationIndex K p < (p - 1) * i) : 1 ≤ i :=
   Nat.pos_of_mul_pos_left ((Nat.zero_le _).trans_lt h)
 
-/-- In a finite extension `K/ℚ_[p]`, the normalized valuation of a nonzero natural number is the
-absolute ramification index times its `p`-adic valuation. -/
+/-- In a finite extension $`K/\mathbb{Q}_p`, the normalized valuation of a nonzero natural number is
+the absolute ramification index times its {lean}`p`-adic valuation. -/
 theorem natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat
     (n : ℕ) (hn : n ≠ 0) :
     natCastValuation K n
@@ -171,8 +182,9 @@ theorem natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat
     Padic.natCastValuation_eq_padicValNat, absoluteRamificationIndex]
 
 variable {K} in
-/-- In a finite extension `K/ℚ_[p]`, the valuation of a nonzero natural number `n` is
-`v(π) ^ (e * v_p(n))` for any uniformizer `π`, where `e` is the absolute ramification index. -/
+/-- In a finite extension $`K/\mathbb{Q}_p`, the valuation of a nonzero natural number {lean}`n` is
+$`v(\pi)^{e \cdot v_p(n)}` for any uniformizer {lean}`π`, where $`e` is the absolute ramification
+index. -/
 theorem valuation_natCast_eq_pow_mul_padicValNat {π : 𝒪[K]} (hπ : Irreducible π)
     {n : ℕ} (hn : n ≠ 0) :
     valuation K (n : K) =
@@ -181,10 +193,11 @@ theorem valuation_natCast_eq_pow_mul_padicValNat {π : 𝒪[K]} (hπ : Irreducib
   rw [valuation_natCast_eq_pow hπ n (Nat.cast_ne_zero.mpr hn),
     natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat K p n hn]
 
-/-- In a finite extension `K/ℚ_[p]`, the quotient of `𝒪[K]` by a nonzero natural number `n` has
-`p ^ ([K : ℚ_[p]] · v_p(n))` elements. With `e` and `f` the ramification index and residue degree
-of `K/ℚ_[p]`, the ideal `n 𝒪[K]` is the `e · v_p(n)`-th power of the maximal ideal and the residue
-field has `p ^ f` elements, and `e · f = [K : ℚ_[p]]`. -/
+/-- In a finite extension $`K/\mathbb{Q}_p`, the quotient of $`\mathcal{O}[K]` by a nonzero natural
+number {lean}`n` has $`p^{[K : \mathbb{Q}_p] \cdot v_p(n)}` elements. With $`e` and $`f` the
+ramification index and residue degree of $`K/\mathbb{Q}_p`, the ideal $`n \mathcal{O}[K]` is the
+$`e \cdot v_p(n)`-th power of the maximal ideal and the residue field has $`p^f` elements, and
+$`e \cdot f = [K : \mathbb{Q}_p]`. -/
 theorem natCard_quotient_span_natCast_eq_pow_finrank_mul_padicValNat (n : ℕ) (hn : n ≠ 0) :
     Nat.card (𝒪[K] ⧸ Ideal.span {(n : 𝒪[K])}) =
       p ^ (Module.finrank ℚ_[p] K * padicValNat p n) := by
@@ -195,8 +208,8 @@ theorem natCard_quotient_span_natCast_eq_pow_finrank_mul_padicValNat (n : ℕ) (
     ← ramificationIndex_mul_inertiaDegree ℚ_[p] K, ← pow_mul]
   ring
 
-/-- The absolute ramification index is the normalized valuation of the residue prime `p` in
-`K`. -/
+/-- The absolute ramification index is the normalized valuation of the residue prime {lean}`p` in
+{lean}`K`. -/
 @[simp]
 theorem absoluteRamificationIndex_eq_natCastValuation :
     absoluteRamificationIndex K p = natCastValuation K p
@@ -209,13 +222,13 @@ theorem absoluteRamificationIndex_eq_natCastValuation :
   rw [natCastValuation_eq_absoluteRamificationIndex_mul_padicValNat K p p
     (Fact.out : p.Prime).ne_zero, hpval, Nat.mul_one]
 
-/-- The absolute ramification index of `ℚ_[p]` is one. -/
+/-- The absolute ramification index of $`\mathbb{Q}_p` is one. -/
 -- Not `@[simp]`: the preceding comparison and the p-adic valuation API already simplify this
 -- statement, so `simpNF` rejects the redundant attribute.
 theorem absoluteRamificationIndex_padic : absoluteRamificationIndex ℚ_[p] p = 1 := by
   rw [absoluteRamificationIndex_eq_natCastValuation, Padic.natCastValuation_self]
 
-/-- The residue prime `p` lies in the maximal ideal of `𝒪[K]`. -/
+/-- The residue prime {lean}`p` lies in the maximal ideal of $`\mathcal{O}[K]`. -/
 theorem residuePrime_mem_maximalIdeal : (p : 𝒪[K]) ∈ 𝓂[K] := by
   have := FinitePadicExtension.charZero K p
   have h := absoluteRamificationIndex_pos K p
@@ -224,15 +237,16 @@ theorem residuePrime_mem_maximalIdeal : (p : 𝒪[K]) ∈ 𝓂[K] := by
     (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)]
   exact h.ne'
 
-/-- The residue prime `p` has valuation less than one in a finite extension of `ℚ_[p]`. -/
+/-- The residue prime {lean}`p` has valuation less than one in a finite extension of
+$`\mathbb{Q}_p`. -/
 theorem valuation_residuePrime_lt_one : valuation K (p : K) < 1 := by
   have h := residuePrime_mem_maximalIdeal K p
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
     Valuation.Integer.not_isUnit_iff_valuation_lt_one] at h
   simpa using h
 
-/-- The residue field of a finite compatible extension of `ℚ_[p]` has characteristic `p`: the
-normalized valuation of `p`, the absolute ramification index, is positive. -/
+/-- The residue field of a finite compatible extension of $`\mathbb{Q}_p` has characteristic
+{lean}`p`: the normalized valuation of {lean}`p`, the absolute ramification index, is positive. -/
 theorem charP_residueField : CharP 𝓀[K] p := by
   have := FinitePadicExtension.charZero K p
   refine ringChar.of_eq ((natCastValuation_ne_zero_iff_ringChar_eq K (Fact.out : p.Prime)
@@ -240,8 +254,8 @@ theorem charP_residueField : CharP 𝓀[K] p := by
   rw [← absoluteRamificationIndex_eq_natCastValuation]
   exact (absoluteRamificationIndex_pos K p).ne'
 
-/-- In a tower `L/K/ℚ_[p]`, the absolute ramification index of `L` is the product of the
-relative ramification index of `L/K` and the absolute ramification index of `K`. -/
+/-- In a tower $`L/K/\mathbb{Q}_p`, the absolute ramification index of {lean}`L` is the product of
+the relative ramification index of $`L/K` and the absolute ramification index of {lean}`K`. -/
 theorem absoluteRamificationIndex_tower (L : Type*) [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [FinitePadicExtension L p] [Algebra K L]
     [IsScalarTower ℚ_[p] K L] :

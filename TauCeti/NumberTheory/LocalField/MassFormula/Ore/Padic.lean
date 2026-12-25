@@ -9,45 +9,54 @@ public import TauCeti.NumberTheory.LocalField.MassFormula.Ore.Basic
 public import TauCeti.NumberTheory.LocalField.Padic
 import TauCeti.Data.Nat.Interval
 import TauCeti.NumberTheory.Padics.PadicVal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ore admissibility and coefficient depths over `ℚ_[p]`
+# Ore admissibility and coefficient depths over $`\mathbb{Q}_p`
 
-This module specializes Ore's admissibility predicate (`TauCeti.IsOreAdmissible 𝒪[ℚ_[p]] n j`)
-and coefficient-depth sums to the `p`-adic numbers `ℚ_[p]` for a prime `p`. It defines the
-computable predicate `TauCeti.IsOreAdmissiblePadic p n j`, proves
-`TauCeti.isOreAdmissible_padic_iff`: a wild exponent `j` arises from a totally ramified degree-`n`
-subextension inside `SeparableClosure ℚ_[p]` (when `p` is prime) if and only if `0 < n` and
-`min(v_p(j % n) * n, v_p(n) * n) ≤ j ≤ v_p(n) * n` (reading `v_p(0) = ∞`), and evaluates
-`∑_{1 ≤ h < n} oreCoefficientDepth 𝒪[ℚ_[p]] n j h` in closed form by double counting powers of `p`
-via `TauCeti.sum_Ico_sub_padicValNat_add_sum_Icc_div` and `Nat.Ico_filter_not_dvd_card_add_div`.
+This module specializes Ore's admissibility predicate
+($`\operatorname{IsOreAdmissible}(\mathcal{O}[\mathbb{Q}_p], n, j)`) and coefficient-depth sums to
+the $`p`-adic numbers $`\mathbb{Q}_p` for a prime $`p`. It defines the computable predicate
+{forward_lean}`TauCeti.IsOreAdmissiblePadic p n j`, proves
+{forward}`TauCeti.isOreAdmissible_padic_iff`: a wild exponent $`j` arises from a totally ramified
+degree-$`n` subextension inside $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` (when $`p` is
+prime) if and only if $`0 < n` and
+$`\min(v_p(j \bmod n) \cdot n, v_p(n) \cdot n) \le j \le v_p(n) \cdot n` (reading
+$`v_p(0) = \infty`), and evaluates
+$`\sum_{1 \le h < n} \operatorname{oreCoefficientDepth}(\mathcal{O}[\mathbb{Q}_p], n, j, h)` in
+closed form by double counting powers of $`p` via
+{name}`TauCeti.sum_Ico_sub_padicValNat_add_sum_Icc_div` and
+{name}`Nat.Ico_filter_not_dvd_card_add_div`.
 
 ## Main definitions
 
-* `TauCeti.IsOreAdmissiblePadic p n j`: computable predicate on `(p, n, j)` characterizing Ore
-  admissibility over `ℚ_[p]` for prime `p`.
+* {forward_lean}`TauCeti.IsOreAdmissiblePadic p n j`: computable predicate on $`(p, n, j)`
+  characterizing Ore admissibility over $`\mathbb{Q}_p` for prime $`p`.
 
 ## Main results
 
-* `TauCeti.isOreAdmissiblePadic_iff`, `TauCeti.not_isOreAdmissiblePadic_zero_left`: arithmetic
-  characterization and degree-zero vanishing for `IsOreAdmissiblePadic`.
-* `TauCeti.IsOreAdmissible.div_le_padicValNat`: the upper bound `j / n ≤ v_p(n)` for
-  `p`-adically Ore-admissible pairs.
-* `TauCeti.isOreAdmissible_padic_iff`: Ore's inequality characterizing admissible wild exponents for
-  degree-`n` totally ramified subextensions of `SeparableClosure ℚ_[p]` (Pauli–Roblot,
-  Proposition 3.1).
-* `TauCeti.oreCoefficientDepth_padic`: closed form for `oreCoefficientDepth 𝒪[ℚ_[p]] n j h` when
-  `0 < h`.
-* `TauCeti.sum_oreCoefficientDepth_padic_of_mod_eq_zero`,
-  `TauCeti.sum_oreCoefficientDepth_padic_of_mod_pos`: closed-form identities for the sum of Ore
-  coefficient depths over `𝒪[ℚ_[p]]`.
+* {forward}`TauCeti.isOreAdmissiblePadic_iff`,
+  {forward}`TauCeti.not_isOreAdmissiblePadic_zero_left`: arithmetic characterization and degree-zero
+  vanishing for {forward (full := TauCeti.IsOreAdmissiblePadic)}`IsOreAdmissiblePadic`.
+* {forward}`TauCeti.IsOreAdmissible.div_le_padicValNat`: the upper bound $`j / n \le v_p(n)` for
+  $`p`-adically Ore-admissible pairs.
+* {forward}`TauCeti.isOreAdmissible_padic_iff`: Ore's inequality characterizing admissible wild
+  exponents for degree-$`n` totally ramified subextensions of
+  $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` (Pauli–Roblot, Proposition 3.1).
+* {forward}`TauCeti.oreCoefficientDepth_padic`: closed form for
+  $`\operatorname{oreCoefficientDepth}(\mathcal{O}[\mathbb{Q}_p], n, j, h)` when $`0 < h`.
+* {forward}`TauCeti.sum_oreCoefficientDepth_padic_of_mod_eq_zero`,
+  {forward}`TauCeti.sum_oreCoefficientDepth_padic_of_mod_pos`: closed-form identities for the sum of
+  Ore coefficient depths over $`\mathcal{O}[\mathbb{Q}_p]`.
 
 ## References
 
-* Ø. Ore, *Newtonsche Polygone in der Theorie der algebraischen Körper*, Math. Ann. **99** (1928),
+* Ø. Ore, _Newtonsche Polygone in der Theorie der algebraischen Körper_, Math. Ann. *99* (1928),
   84–117.
 * S. Pauli and X.-F. Roblot, *On the computation of all extensions of a p-adic field of a given
-  degree*, Math. Comp. **70** (2001), 1641–1659, Proposition 3.1.
+  degree*, Math. Comp. *70* (2001), 1641–1659, Proposition 3.1.
 -/
 
 public section
@@ -56,17 +65,19 @@ open ValuativeRel IsDiscreteValuationRing
 
 namespace TauCeti
 
-/-- **Ore's `p`-adic admissibility predicate** (Pauli–Roblot, Proposition 3.1): computable condition
-on `(p, n, j)`. When `p` is prime, it is equivalent to `IsOreAdmissible 𝒪[ℚ_[p]] n j`
-(`TauCeti.isOreAdmissible_padic_iff`), i.e., to the existence of a totally ramified degree-`n`
-subextension of `SeparableClosure ℚ_[p]` with wild exponent `j`. -/
+/-- *Ore's {lean}`p`-adic admissibility predicate* (Pauli–Roblot, Proposition 3.1): computable
+condition on $`(p, n, j)`. When {lean}`p` is prime, it is equivalent to
+$`\operatorname{IsOreAdmissible}(\mathcal{O}[\mathbb{Q}_p], n, j)`
+({forward}`TauCeti.isOreAdmissible_padic_iff`), i.e., to the existence of a totally ramified
+degree-{lean}`n` subextension of $`\operatorname{SeparableClosure}(\mathbb{Q}_p)` with wild exponent
+{lean}`j`. -/
 def IsOreAdmissiblePadic (p n j : ℕ) : Prop :=
   0 < n ∧
     (if j % n = 0 then padicValNat p n * n
       else min (padicValNat p (j % n) * n) (padicValNat p n * n)) ≤ j ∧
       j ≤ padicValNat p n * n
 
-/-- Arithmetic characterization of `TauCeti.IsOreAdmissiblePadic`. -/
+/-- Arithmetic characterization of {name}`TauCeti.IsOreAdmissiblePadic`. -/
 theorem isOreAdmissiblePadic_iff (p n j : ℕ) :
     IsOreAdmissiblePadic p n j ↔
       0 < n ∧
@@ -75,7 +86,7 @@ theorem isOreAdmissiblePadic_iff (p n j : ℕ) :
           j ≤ padicValNat p n * n := by
   rw [IsOreAdmissiblePadic]
 
-/-- Degree zero has no `p`-adically Ore-admissible wild exponents. -/
+/-- Degree zero has no {lean}`p`-adically Ore-admissible wild exponents. -/
 @[simp]
 theorem not_isOreAdmissiblePadic_zero_left (p j : ℕ) : ¬ IsOreAdmissiblePadic p 0 j := by
   rw [isOreAdmissiblePadic_iff]
@@ -86,19 +97,20 @@ instance (p n j : ℕ) : Decidable (IsOreAdmissiblePadic p n j) :=
 
 noncomputable section
 
-/-- For a `p`-adically Ore-admissible pair `(n, j)` (with `p` prime), `j / n ≤ v_p(n)`. -/
+/-- For a {lean}`p`-adically Ore-admissible pair $`(n, j)` (with {lean}`p` prime),
+$`j / n \le v_p(n)`. -/
 theorem IsOreAdmissible.div_le_padicValNat {p : ℕ} [Fact p.Prime] {n j : ℕ}
     (hadm : IsOreAdmissible 𝒪[ℚ_[p]] n j) : j / n ≤ padicValNat p n := by
   have h := hadm.div_le_addVal
   rw [_root_.Padic.addVal_natCast_eq_padicValNat p hadm.pos.ne'] at h
   exact_mod_cast h
 
-/-- **Ore's inequality over `ℚ_[p]`** (Pauli–Roblot, Proposition 3.1): for prime `p`, a wild
-exponent `j` is Ore-admissible for degree `n` over `𝒪[ℚ_[p]]` (equivalently, occurs for a totally
-ramified degree-`n` subextension inside `SeparableClosure ℚ_[p]`) if and only if
-`IsOreAdmissiblePadic p n j` holds, i.e., `0 < n` and
-`min(v_p(j % n) * n, v_p(n) * n) ≤ j ≤ v_p(n) * n`, with `v_p(0)` read as `∞` so that `n ∣ j`
-requires `j = v_p(n) * n`. -/
+/-- *Ore's inequality over $`\mathbb{Q}_p`* (Pauli–Roblot, Proposition 3.1): for prime {lean}`p`, a
+wild exponent {lean}`j` is Ore-admissible for degree {lean}`n` over $`\mathcal{O}[\mathbb{Q}_p]`
+(equivalently, occurs for a totally ramified degree-{lean}`n` subextension inside
+{lean}`SeparableClosure ℚ_[p]`) if and only if {lean}`IsOreAdmissiblePadic p n j` holds, i.e.,
+$`0 < n` and $`\min(v_p(j \bmod n) \cdot n, v_p(n) \cdot n) \le j \le v_p(n) \cdot n`, with
+$`v_p(0)` read as $`\infty` so that $`n \mid j` requires $`j = v_p(n) \cdot n`. -/
 theorem isOreAdmissible_padic_iff (p : ℕ) [Fact p.Prime] {n j : ℕ} :
     IsOreAdmissible 𝒪[ℚ_[p]] n j ↔ IsOreAdmissiblePadic p n j := by
   rw [isOreAdmissiblePadic_iff]
@@ -130,16 +142,17 @@ theorem isOreAdmissible_padic_iff (p : ℕ) [Fact p.Prime] {n j : ℕ} :
         exact ⟨Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_right hm_lt), hdiv_lt⟩
       · exact absurd (le_antisymm h2 hmin) hj_ne
 
-/-- Over `𝒪[ℚ_[p]]` (for prime `p`), the Ore coefficient depth at `0 < h` equals
-`max 1 (j / n + 1 + (if h < j % n then 1 else 0) - padicValNat p h)`. -/
+/-- Over $`\mathcal{O}[\mathbb{Q}_p]` (for prime {lean}`p`), the Ore coefficient depth at $`0 < h`
+equals {lean}`max 1 (j / n + 1 + (if h < j % n then 1 else 0) - padicValNat p h)`. -/
 theorem oreCoefficientDepth_padic (p : ℕ) [Fact p.Prime] {n j h : ℕ} (hh : 0 < h) :
     oreCoefficientDepth 𝒪[ℚ_[p]] n j h =
       max 1 (j / n + 1 + (if h < j % n then 1 else 0) - padicValNat p h) := by
   rw [oreCoefficientDepth_of_natCast_ne_zero ℚ_[p] n j (Nat.cast_ne_zero.mpr hh.ne'),
     _root_.Padic.natCastValuation_eq_padicValNat]
 
-/-- **Sum of Ore coefficient depths over `𝒪[ℚ_[p]]` when `n ∣ j`**: for an Ore-admissible pair
-`(n, j)` with `j % n = 0`, `(∑_{1 ≤ h < n} ν_h) + ∑_{1 ≤ i ≤ j / n} n / p ^ i = n + j - 1`. -/
+/-- *Sum of Ore coefficient depths over $`\mathcal{O}[\mathbb{Q}_p]` when $`n \mid j`*: for an
+Ore-admissible pair $`(n, j)` with {lean}`j % n = 0`,
+$`(\sum_{1 \le h < n} \nu_h) + \sum_{1 \le i \le j / n} n / p^i = n + j - 1`. -/
 theorem sum_oreCoefficientDepth_padic_of_mod_eq_zero (p : ℕ) [Fact p.Prime] {n j : ℕ}
     (hadm : IsOreAdmissible 𝒪[ℚ_[p]] n j) (hmod : j % n = 0) :
     (∑ h ∈ Finset.Ico 1 n, oreCoefficientDepth 𝒪[ℚ_[p]] n j h) +
@@ -159,9 +172,10 @@ theorem sum_oreCoefficientDepth_padic_of_mod_eq_zero (p : ℕ) [Fact p.Prime] {n
     smul_eq_mul, mul_one, add_assoc, sum_Ico_sub_padicValNat_add_sum_Icc_div p hn ha_le, hj]
   omega
 
-/-- **Sum of Ore coefficient depths over `𝒪[ℚ_[p]]` when `0 < j % n`**: for an Ore-admissible pair
-`(n, j)` with `0 < j % n`,
-`(∑_{1 ≤ h < n} ν_h) + (∑_{1 ≤ i ≤ j / n} n / p ^ i + (j % n) / p ^ (j / n + 1)) = n + j - 2`. -/
+/-- *Sum of Ore coefficient depths over $`\mathcal{O}[\mathbb{Q}_p]` when {lean}`0 < j % n`*: for an
+Ore-admissible pair $`(n, j)` with {lean}`0 < j % n`,
+$`\left(\sum_{1 \le h < n} \nu_h\right) + \left(\sum_{1 \le i \le j / n} n / p^i + (j \bmod n) / p^{j / n + 1}\right) = n + j - 2`.
+-/
 theorem sum_oreCoefficientDepth_padic_of_mod_pos (p : ℕ) [Fact p.Prime] {n j : ℕ}
     (hadm : IsOreAdmissible 𝒪[ℚ_[p]] n j) (hmod : 0 < j % n) :
     (∑ h ∈ Finset.Ico 1 n, oreCoefficientDepth 𝒪[ℚ_[p]] n j h) +

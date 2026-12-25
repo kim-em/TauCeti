@@ -15,15 +15,18 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.LFunctions.Continued.RiemannZeta
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
 
+set_option doc.verso true
+
 /-!
 # The finite Perron contour for the Riemann zeta function
 
-Shifting the contour for `-(ζ′/ζ)(s) x^s/s` crosses the pole of `ζ` at `1`, the pole of the
-kernel at `0`, and the trivial and nontrivial zeros of `ζ`. The horizontal and shifted vertical
-integrals are kept explicitly. The nontrivial zeros enter with their multiplicities in the
-completed function. The trivial zero contributions sum to `-½ log (1 - x⁻²)` for `|x| > 1`.
+Shifting the contour for $`-(\zeta'/\zeta)(s) x^s/s` crosses the pole of $`\zeta` at $`1`, the pole
+of the kernel at $`0`, and the trivial and nontrivial zeros of $`\zeta`. The horizontal and shifted
+vertical integrals are kept explicitly. The nontrivial zeros enter with their multiplicities in the
+completed function. The trivial zero contributions sum to $`-\tfrac{1}{2} \log(1 - x^{-2})` for
+$`|x| > 1`.
 
-See H. Davenport, *Multiplicative Number Theory*, 3rd ed., §17.
+See H. Davenport, _Multiplicative Number Theory_, 3rd ed., §17.
 -/
 
 public section
@@ -43,7 +46,7 @@ noncomputable def riemannZetaPerronIntegrand (x : ℝ) (s : ℂ) : ℂ :=
 theorem riemannZetaPerronIntegrand_def (x : ℝ) (s : ℂ) :
     riemannZetaPerronIntegrand x s = -logDeriv riemannZeta s * ((x : ℂ) ^ s / s) := (rfl)
 
-/-- Away from zero, the residue is minus the meromorphic order of zeta times `x^s/s`. -/
+/-- Away from zero, the residue is minus the meromorphic order of zeta times $`x^s/s`. -/
 theorem residue_riemannZetaPerronIntegrand_of_ne_zero (x : ℝ) {s : ℂ}
     (hs : s ≠ 0) {m : ℤ} (hm : meromorphicOrderAt riemannZeta s = (m : WithTop ℤ)) :
     residue (riemannZetaPerronIntegrand x) s = -(m : ℂ) * ((x : ℂ) ^ s / s) := by
@@ -54,7 +57,7 @@ theorem residue_riemannZetaPerronIntegrand_of_ne_zero (x : ℝ) {s : ℂ}
   rw [residue_logDeriv_eq_meromorphicOrderAt hζ hm] at hres
   simpa only [funext (riemannZetaPerronIntegrand_def x), neg_mul, mul_neg] using hres
 
-/-- At `0` the residue of the Perron integrand for nonzero `x` is `-log (2π)`. -/
+/-- At $`0` the residue of the Perron integrand for nonzero {lean}`x` is $`-\log (2\pi)`. -/
 @[simp] theorem residue_riemannZetaPerronIntegrand_zero {x : ℝ} (hx : x ≠ 0) :
     residue (riemannZetaPerronIntegrand x) 0 = -(Real.log (2 * π) : ℂ) := by
   have hz : riemannZeta 0 ≠ 0 := by simp [riemannZeta_zero]
@@ -67,13 +70,14 @@ theorem residue_riemannZetaPerronIntegrand_of_ne_zero (x : ℝ) {s : ℂ}
     ofReal_log (by positivity : 0 ≤ 2 * π), ofReal_mul, ofReal_ofNat]
   ring
 
-/-- At the simple pole of zeta, the Perron residue is `x`. -/
+/-- At the simple pole of zeta, the Perron residue is {lean}`x`. -/
 @[simp] theorem residue_riemannZetaPerronIntegrand_one (x : ℝ) :
     residue (riemannZetaPerronIntegrand x) 1 = x := by
   simpa using residue_riemannZetaPerronIntegrand_of_ne_zero x one_ne_zero
     (m := -1) (by simp)
 
-/-- At the simple trivial zero `-2(j + 1)`, the Perron residue is `(x⁻²)^(j + 1) / (2(j + 1))`. -/
+/-- At the simple trivial zero $`-2(j + 1)`, the Perron residue is $`(x^{-2})^{j + 1} / (2(j + 1))`.
+-/
 @[simp] theorem residue_riemannZetaPerronIntegrand_neg_two_mul_nat_add_one (x : ℝ) (j : ℕ) :
     residue (riemannZetaPerronIntegrand x) (-(2 * (j + 1))) =
       ((x : ℂ)⁻¹ ^ 2) ^ (j + 1) / (2 * (j + 1)) := by
@@ -106,7 +110,7 @@ theorem residue_riemannZetaPerronIntegrand_of_re_mem_Ioo (x : ℝ) {s : ℂ}
     rw [meromorphicOrderAt_riemannZeta_eq_sub]
     simp [hΓ, meromorphicOrderAt_completedRiemannZeta_eq_zetaZeroMult h₀ h₁])
 
-/-- For `|x| > 1`, the series of trivial zero residues converges to the logarithmic term in the
+/-- For $`|x| > 1`, the series of trivial zero residues converges to the logarithmic term in the
 sharp explicit formula. -/
 theorem hasSum_residue_riemannZetaPerronIntegrand_neg_two_mul_nat_add_one {x : ℝ} (hx : 1 < |x|) :
     HasSum (fun j : ℕ ↦ residue (riemannZetaPerronIntegrand x) (-2 * (j + 1)))
@@ -230,10 +234,11 @@ private lemma sum_residue_perronPoles {x T : ℝ} (hx : x ≠ 0) (M : ℕ) :
   simp only [trivialZero, neg_mul, residue_riemannZetaPerronIntegrand_neg_two_mul_nat_add_one]
   ring
 
-/-- Shift the truncated zeta Perron integral from `c > 1` to `d = -(2M + 1/2)` at a positive
-height `T` which is not the absolute ordinate of a nontrivial zero. The residue at `1` contributes
-`x`, the one at `0` contributes `-log (2π)`, and all zeros inside the rectangle are counted with
-their multiplicities. Both horizontal connectors and the shifted vertical integral are retained. -/
+/-- Shift the truncated zeta Perron integral from $`c > 1` to $`d = -(2M + 1/2)` at a positive
+height {lean}`T` which is not the absolute ordinate of a nontrivial zero. The residue at $`1`
+contributes {lean}`x`, the one at $`0` contributes $`-\log (2\pi)`, and all zeros inside the
+rectangle are counted with their multiplicities. Both horizontal connectors and the shifted vertical
+integral are retained. -/
 theorem intervalIntegral_riemannZetaPerronIntegrand_eq_uShaped_add_two_pi_mul_sum_residue
     {x c T : ℝ} (hx : x ≠ 0) (hc : 1 < c) (hT : 0 < T)
     (hclear : ∀ z ∈ zetaZerosWithinHeight T, |z.im| < T) (M : ℕ) :

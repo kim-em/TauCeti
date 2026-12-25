@@ -13,45 +13,51 @@ import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Data.Fintype.Fiber
 import TauCeti.Logic.Equiv.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bhargava's mass formulas for étale algebras over a local field
 
-This file proves Bhargava's local mass formulas for étale algebras of degree `n` over a
-nonarchimedean local field `K` with residue cardinality `q = Nat.card 𝓀[K]`, in arbitrary
-characteristic ([Bhargava 2007, Thm. 1.1, Props. 2.1–2.3, §8]). Masses are summed over labelled
-Galois sets `TauCeti.GaloisSet K n` in `ℝ≥0∞`, accommodating infinitely many Galois sets in equal
-characteristic. Decomposing a Galois set into transitive invariant blocks via
-`TauCeti.GaloisSet.sigma` and `TauCeti.GaloisSet.restrictBlock` reduces the mass for a fixed
-splitting symbol to the transitive formula `TauCeti.etaleMass_isTransitive_splittingSymbol`;
-summing over symbols with a prescribed ramification partition and then over all partitions yields
-`TauCeti.etaleMass_eq`, which `TauCeti.tsum_etaleDiscriminantExponent` transfers to isomorphism
-classes of étale `K`-algebras.
+This file proves Bhargava's local mass formulas for étale algebras of degree $`n` over a
+nonarchimedean local field $`K` with residue cardinality $`q` equal to {name}`Nat.card` of the
+residue field 𝓀\[K\], in arbitrary characteristic (\[Bhargava 2007, Thm. 1.1, Props. 2.1–2.3, §8\]).
+Masses are summed over labelled Galois sets {name}`TauCeti.GaloisSet` $`K` $`n` in
+$`\mathbb{R}\ge0\infty`, accommodating infinitely many Galois sets in equal characteristic.
+Decomposing a Galois set into transitive invariant blocks via {name}`TauCeti.GaloisSet.sigma` and
+{name}`TauCeti.GaloisSet.restrictBlock` reduces the mass for a fixed splitting symbol to the
+transitive formula {name}`TauCeti.etaleMass_isTransitive_splittingSymbol`; summing over symbols with
+a prescribed ramification partition and then over all partitions yields
+{forward}`TauCeti.etaleMass_eq`, which {name}`TauCeti.tsum_etaleDiscriminantExponent` transfers to
+isomorphism classes of étale $`K`-algebras.
 
 ## Main results
 
-* `TauCeti.etaleMass_splittingSymbol` ([Bhargava 2007, Prop. 2.1]): for a splitting symbol `σ` of
-  degree `n` (pairs `(f, e)` of positive integers with `∑ f * e = n`), the Galois sets of size `n`
-  with splitting symbol `σ` have mass `1 / (#Aut(σ) · q ^ splittingSymbolExponent σ)`.
-* `TauCeti.etaleMass_ramificationPartition` ([Bhargava 2007, Prop. 2.2]): for a partition `π` of
-  `k` into at most `n - k` parts, the Galois sets of size `n` whose splitting symbol has
-  ramification partition `π` have mass `q ^ (-k)`. With more than `n - k` parts the mass is `0`
-  (`TauCeti.etaleMass_ramificationPartition_eq_zero`), and for `π = ∅` it is the unramified mass
-  `1` (`TauCeti.etaleMass_unramified`, [Bhargava 2007, (2.4)]).
-* `TauCeti.etaleMass_eq` ([Bhargava 2007, Thm. 1.1 and Prop. 2.3]):
-  `M_n(K) = ∑_{k ≤ n} q(k, n - k) · q ^ (-k)`, where `q(k, m)` is the number of partitions of
-  `k` into at most `m` parts.
-* `TauCeti.tsum_etaleDiscriminantExponent_eq`: the same formula written directly over a family of
-  representatives of the `K`-isomorphism classes of étale `K`-algebras of degree `n`.
-* `TauCeti.etaleMass_two`, `TauCeti.etaleMass_three` and `TauCeti.etaleMass_four`:
-  `M_2(K) = 1 + q⁻¹`, `M_3(K) = 1 + q⁻¹ + q⁻²` and `M_4(K) = 1 + q⁻¹ + 2 q⁻² + q⁻³`, even in
-  equal characteristic where there are infinitely many isomorphism classes of extensions.
+* {forward}`TauCeti.etaleMass_splittingSymbol` (\[Bhargava 2007, Prop. 2.1\]): for a splitting
+  symbol $`\sigma` of degree $`n` (pairs $`(f, e)` of positive integers with $`\sum f \cdot e = n`),
+  the Galois sets of size $`n` with splitting symbol $`\sigma` have mass
+  $`1 / (\#\operatorname{Aut}(\sigma) \cdot q^{\operatorname{splittingSymbolExponent}(\sigma)})`.
+* {forward}`TauCeti.etaleMass_ramificationPartition` (\[Bhargava 2007, Prop. 2.2\]): for a partition
+  $`\pi` of $`k` into at most $`n - k` parts, the Galois sets of size $`n` whose splitting symbol
+  has ramification partition $`\pi` have mass $`q^{-k}`. With more than $`n - k` parts the mass is
+  $`0` ({forward}`TauCeti.etaleMass_ramificationPartition_eq_zero`), and for $`\pi = \emptyset` it
+  is the unramified mass $`1` ({forward}`TauCeti.etaleMass_unramified`, \[Bhargava 2007, (2.4)\]).
+* {forward}`TauCeti.etaleMass_eq` (\[Bhargava 2007, Thm. 1.1 and Prop. 2.3\]):
+  $`M_n(K) = \sum_{k \le n} q(k, n - k) \cdot q^{-k}`, where $`q(k, m)` is the number of partitions
+  of $`k` into at most $`m` parts.
+* {forward}`TauCeti.tsum_etaleDiscriminantExponent_eq`: the same formula written directly over a
+  family of representatives of the $`K`-isomorphism classes of étale $`K`-algebras of degree $`n`.
+* {forward}`TauCeti.etaleMass_two`, {forward}`TauCeti.etaleMass_three` and
+  {forward}`TauCeti.etaleMass_four`: $`M_2(K) = 1 + q^{-1}`, $`M_3(K) = 1 + q^{-1} + q^{-2}` and
+  $`M_4(K) = 1 + q^{-1} + 2 q^{-2} + q^{-3}`, even in equal characteristic where there are
+  infinitely many isomorphism classes of extensions.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, Thm. 1.1, Props. 2.1–2.3, §8.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
+  number field discriminants*, IMRN *2007*, rnm052, Thm. 1.1, Props. 2.1–2.3, §8.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
 -/
 
 public section
@@ -434,9 +440,11 @@ private theorem tsum_splittingBlockTotal_fiber (n : ℕ) (σ : Multiset (ℕ × 
       Nat.cast_prod, Nat.cast_prod]
   rw [tsum_congr hconst, ENNReal.tsum_mul_left]
 
-/-- **Mass formula for a fixed splitting type** ([Bhargava 2007, Prop. 2.1]): for a splitting
-symbol `σ` of degree `n`, the Galois sets of size `n` with splitting symbol `σ` have mass
-`1 / (#Aut(σ) · q ^ splittingSymbolExponent σ)`, where `q` is the residue cardinality of `K`. -/
+/-- *Mass formula for a fixed splitting type* (\[Bhargava 2007, Prop. 2.1\]): for a splitting symbol
+{lean}`σ` of degree {lean}`n`, the Galois sets of size {lean}`n` with splitting symbol {lean}`σ`
+have mass
+$`1 / (\#\operatorname{Aut}(\sigma) \cdot q^{\operatorname{splittingSymbolExponent}(\sigma)})`,
+where $`q` is the residue cardinality of {lean}`K`. -/
 theorem etaleMass_splittingSymbol (n : ℕ) (σ : Multiset (ℕ × ℕ))
     (hσ : ∀ x ∈ σ, 0 < x.1 ∧ 0 < x.2) (hn : (σ.map fun x => x.1 * x.2).sum = n) :
     (n ! : ℝ≥0∞)⁻¹ *
@@ -485,10 +493,10 @@ theorem etaleMass_splittingSymbol (n : ℕ) (σ : Multiset (ℕ × ℕ))
   congr 1
   ring
 
-/-- **Mass formula for a fixed ramification partition** ([Bhargava 2007, Prop. 2.2]): for a
-partition `π` of `k` into at most `n - k` parts, the Galois sets of size `n` whose splitting symbol
-has ramification partition `π` have mass `q ^ (-k)`, where `q` is the residue cardinality of
-`K`. -/
+/-- *Mass formula for a fixed ramification partition* (\[Bhargava 2007, Prop. 2.2\]): for a
+partition {lean}`π` of {lean}`k` into at most $`n - k` parts, the Galois sets of size {lean}`n`
+whose splitting symbol has ramification partition {lean}`π` have mass $`q^{-k}`, where $`q` is the
+residue cardinality of {lean}`K`. -/
 theorem etaleMass_ramificationPartition (n k : ℕ) (π : k.Partition)
     (hπ : Multiset.card π.parts ≤ n - k) :
     (n ! : ℝ≥0∞)⁻¹ *
@@ -530,17 +538,17 @@ theorem etaleMass_ramificationPartition (n k : ℕ) (π : k.Partition)
   dsimp only [Sym]
   rw [tsum_one_div_splittingSymbolAut_ramificationPartition n k π hπ, one_mul]
 
-/-- The ramification partition of a Galois set of size `n` is a partition of some `k` into at most
-`n - k` parts: its sum and its number of parts add up to at most `n`. -/
+/-- The ramification partition of a Galois set of size {lean}`n` is a partition of some $`k` into at
+most $`n - k` parts: its sum and its number of parts add up to at most {lean}`n`. -/
 theorem GaloisSet.sum_add_card_ramificationPartition_splittingSymbol_le {n : ℕ}
     (ρ : GaloisSet K n) :
     (ramificationPartition ρ.splittingSymbol).sum +
         Multiset.card (ramificationPartition ρ.splittingSymbol) ≤ n :=
   (sum_add_card_ramificationPartition_le _).trans_eq ρ.sum_map_mul_splittingSymbol
 
-/-- **The bound on the number of parts in `etaleMass_ramificationPartition` is necessary**: for a
-partition `π` of `k` into more than `n - k` parts, no Galois set of size `n` has ramification
-partition `π`, so their mass is `0`. -/
+/-- *The bound on the number of parts in {name}`etaleMass_ramificationPartition` is necessary*: for
+a partition {lean}`π` of {lean}`k` into more than $`n - k` parts, no Galois set of size {lean}`n`
+has ramification partition {lean}`π`, so their mass is $`0`. -/
 theorem etaleMass_ramificationPartition_eq_zero (n k : ℕ) (π : k.Partition)
     (hπ : n - k < Multiset.card π.parts) :
     (n ! : ℝ≥0∞)⁻¹ *
@@ -553,8 +561,8 @@ theorem etaleMass_ramificationPartition_eq_zero (n k : ℕ) (π : k.Partition)
       omega⟩
   rw [tsum_empty, mul_zero]
 
-/-- **The unramified mass** ([Bhargava 2007, (2.4)]): the Galois sets of size `n` all of whose
-orbits are unramified, with ramification index `e = 1`, have mass `1`. -/
+/-- *The unramified mass* (\[Bhargava 2007, (2.4)\]): the Galois sets of size {lean}`n` all of whose
+orbits are unramified, with ramification index $`e = 1`, have mass $`1`. -/
 theorem etaleMass_unramified (n : ℕ) :
     (n ! : ℝ≥0∞)⁻¹ *
         ∑' ρ : {ρ : GaloisSet K n // ∀ x ∈ ρ.splittingSymbol, x.2 = 1},
@@ -583,11 +591,11 @@ private theorem partIdx_ext {n : ℕ}
   exact Nat.Partition.ext h
 
 variable (K) in
-/-- **Bhargava's mass formula** ([Bhargava 2007, Thm. 1.1, Prop. 2.3, and §8 for an arbitrary
-nonarchimedean local field]): `M_n(K) = ∑_{k ≤ n} q(k, n - k) · q ^ (-k)`, where `q` is the
-residue cardinality of `K` and `q(k, m)` is the number of partitions of `k` into at most `m`
-parts. The term `k = n` is `q(n, 0) = 0` for `n > 0`, so this agrees with `∑_{k < n}`, while at
-`n = 0` both sides are `1`. -/
+/-- *Bhargava's mass formula* (\[Bhargava 2007, Thm. 1.1, Prop. 2.3, and §8 for an arbitrary
+nonarchimedean local field\]): $`M_n(K) = \sum_{k \le n} q(k, n - k) \cdot q^{-k}`, where $`q` is
+the residue cardinality of {lean}`K` and $`q(k, m)` is the number of partitions of $`k` into at most
+$`m` parts. The term $`k = n` is $`q(n, 0) = 0` for $`n > 0`, so this agrees with $`\sum_{k < n}`,
+while at $`n = 0` both sides are $`1`. -/
 theorem etaleMass_eq (n : ℕ) :
     etaleMass K n =
       ∑ k ∈ Finset.range (n + 1),
@@ -643,12 +651,14 @@ universe u
 
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] in
-/-- **Bhargava's mass formula over étale algebras** ([Bhargava 2007, Thm. 1.1 and §8]): for any
-family `A` in the universe of `K` of étale `K`-algebras of degree `n` containing exactly one
-member of each `K`-isomorphism class,
-`∑ 1 / (#Aut_K(A i) · q ^ d(A i)) = ∑_{k ≤ n} q(k, n - k) · q ^ (-k)`, where `q` is the residue
-cardinality of `K`, `d(A i) = etaleDiscriminantExponent K (A i)` is the discriminant exponent, and
-`q(k, m)` is the number of partitions of `k` into at most `m` parts. -/
+/-- *Bhargava's mass formula over étale algebras* (\[Bhargava 2007, Thm. 1.1 and §8\]): for any
+family {lean}`A` in the universe of {lean}`K` of étale {lean}`K`-algebras of degree {lean}`n`
+containing exactly one member of each {lean}`K`-isomorphism class,
+$`\sum 1 / (\#\operatorname{Aut}_K(A(i)) \cdot q^{d(A(i))}) = \sum_{k \le n} q(k, n - k) \cdot q^{-k}`,
+where $`q` is the residue cardinality of {lean}`K`,
+$`d(A(i)) = \operatorname{etaleDiscriminantExponent}(K, A(i))` is the discriminant exponent, and
+$`q(k, m)` is the number of partitions of $`k` into at most $`m` parts.
+-/
 theorem tsum_etaleDiscriminantExponent_eq (n : ℕ) {ι : Type*} (A : ι → Type u)
     [∀ i, CommRing (A i)] [∀ i, Algebra K (A i)] [∀ i, Algebra.Etale K (A i)]
     (hdeg : ∀ i, Module.finrank K (A i) = n)
@@ -663,10 +673,10 @@ theorem tsum_etaleDiscriminantExponent_eq (n : ℕ) {ι : Type*} (A : ι → Typ
           (Nat.card 𝓀[K] : ℝ≥0∞) ^ k :=
   (tsum_etaleDiscriminantExponent K n A hdeg hinj hsurj).trans (etaleMass_eq K n)
 
-/-! ### Small-degree evaluations -/
+/-! # Small-degree evaluations -/
 
 variable (K) in
-/-- In degree `2`, `M_2(K) = 1 + q⁻¹`. -/
+/-- In degree $`2`, $`M_2(K) = 1 + q^{-1}`. -/
 theorem etaleMass_two :
     etaleMass K 2 = 1 + 1 / (Nat.card 𝓀[K] : ℝ≥0∞) := by
   classical
@@ -674,7 +684,7 @@ theorem etaleMass_two :
   simp [Finset.univ_unique]
 
 variable (K) in
-/-- In degree `3`, `M_3(K) = 1 + q⁻¹ + q⁻²`. -/
+/-- In degree $`3`, $`M_3(K) = 1 + q^{-1} + q^{-2}`. -/
 theorem etaleMass_three :
     etaleMass K 3 =
       1 + 1 / (Nat.card 𝓀[K] : ℝ≥0∞) + 1 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ 2 := by
@@ -684,8 +694,8 @@ theorem etaleMass_three :
   simp [Finset.univ_unique, Finset.filter_eq']
 
 variable (K) in
-/-- In degree `4`, `M_4(K) = 1 + q⁻¹ + 2 q⁻² + q⁻³`: the term `q⁻²` counts the two partitions `(2)`
-and `(1, 1)` of `2`. -/
+/-- In degree $`4`, $`M_4(K) = 1 + q^{-1} + 2 q^{-2} + q^{-3}`: the term $`q^{-2}` counts the two
+partitions $`(2)` and $`(1, 1)` of $`2`. -/
 theorem etaleMass_four :
     etaleMass K 4 =
       1 + 1 / (Nat.card 𝓀[K] : ℝ≥0∞) + 2 / (Nat.card 𝓀[K] : ℝ≥0∞) ^ 2 +

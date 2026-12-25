@@ -7,31 +7,34 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import Mathlib.Data.ZMod.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integers of the shape `(x² - D y²) / 4` modulo a divisor of `D`
+# Integers of the shape $`(x^2 - D y^2) / 4` modulo a divisor of $`D`
 
-If `4n = x² - D y²` and a prime `p` divides `D` but not `n`, then, for odd `p`, reducing modulo `p`
-leaves `4n ≡ x²`, so `n` is a nonzero quadratic residue modulo `p`; this also holds for `p = 2`.
-By multiplicativity of the Jacobi symbol in its lower argument, `J(n | b) = 1` for every natural
-number `b` dividing `D` and coprime to `n`. This is the shape in which the norm of an algebraic
-integer of a quadratic field is used arithmetically, and it is shared by the genus-character
-relation and by the norm obstructions of quadratic fields.
+If $`4n = x^2 - D y^2` and a prime $`p` divides $`D` but not $`n`, then, for odd $`p`, reducing
+modulo $`p` leaves $`4n \equiv x^2`, so $`n` is a nonzero quadratic residue modulo $`p`; this also
+holds for $`p = 2`. By multiplicativity of the Jacobi symbol in its lower argument,
+$`J(n \mid b) = 1` for every natural number $`b` dividing $`D` and coprime to $`n`. This is the
+shape in which the norm of an algebraic integer of a quadratic field is used arithmetically, and it
+is shared by the genus-character relation and by the norm obstructions of quadratic fields.
 
 ## Main results
 
-* `TauCeti.jacobiSym_eq_one_of_dvd_of_four_mul_eq_sq_sub_mul_sq`: `jacobiSym n b = 1` for such
-  `n` and `b`.
+* {forward}`TauCeti.jacobiSym_eq_one_of_dvd_of_four_mul_eq_sq_sub_mul_sq`:
+  {forward_lean}`jacobiSym n b = 1` for such $`n` and $`b`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **An integer of the shape `(x² - D y²) / 4` has Jacobi symbol `1` modulo every divisor of `D`
-coprime to it.** If a natural number `b` divides `D`, `n` is coprime to `b`, and
-`4n = x² - D y²`, then `J(n | b) = 1`. For a prime `b` this says that `n` is a nonzero quadratic
-residue modulo `b`. -/
+/-- *An integer of the shape $`(x^2 - D y^2) / 4` has Jacobi symbol $`1` modulo every divisor of
+{lean}`D` coprime to it.* If a natural number {lean}`b` divides {lean}`D`, {lean}`n` is coprime to
+{lean}`b`, and $`4n = x^2 - D y^2`, then $`J(n \mid b) = 1`. For a prime {lean}`b` this says that
+{lean}`n` is a nonzero quadratic residue modulo {lean}`b`. -/
 theorem jacobiSym_eq_one_of_dvd_of_four_mul_eq_sq_sub_mul_sq {b : ℕ} {D n x y : ℤ}
     (hbD : (b : ℤ) ∣ D) (hbn : n.gcd b = 1) (h : 4 * n = x ^ 2 - D * y ^ 2) :
     jacobiSym n b = 1 := by

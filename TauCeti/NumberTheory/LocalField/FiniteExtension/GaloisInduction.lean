@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.GroupTheory.Solvable.Basic
 import TauCeti.NumberTheory.LocalField.Solvable
 
+set_option doc.verso true
+
 /-!
 # Degree induction for finite Galois extensions of local fields
 
@@ -26,9 +28,9 @@ universe u v
 
 namespace TauCeti
 
-/-- A nontrivial finite Galois extension of local fields has a prime-degree Galois first step
-and a strictly smaller remaining degree. The intermediate field carries the canonical local
-field structures from `FiniteExtension.IntermediateField`. -/
+/-- A nontrivial finite Galois extension of local fields has a prime-degree Galois first step and a
+strictly smaller remaining degree. The intermediate field carries the canonical local field
+structures from {module}`TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField`. -/
 theorem exists_prime_degree_intermediateField (K : Type u) (L : Type v)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]

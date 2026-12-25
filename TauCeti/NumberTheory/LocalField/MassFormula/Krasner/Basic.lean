@@ -11,55 +11,65 @@ import TauCeti.Data.ENat.ENNReal
 import TauCeti.NumberTheory.LocalField.MassFormula.Total
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krasner's discriminant-refined count of totally ramified extensions
 
-Let `K` be a nonarchimedean local field with residue field of cardinality `q`, and let `σ_K(n)`
-(`TauCeti.totallyRamifiedOfDegree K n`) be the family of totally ramified degree-`n` subextensions
-of `SeparableClosure K`. Integrating the root-count identity `∑_{L ∈ σ_K(n)} L.rootCount a = n`
-(`TauCeti.tsum_rootCount_eq_of_separable`) over Krasner's discriminant box
-`TauCeti.eisensteinBox K n j` localizes the sum to those `L ∈ σ_K(n)` with `L.wildExponent = j`,
-where each root-count integral equals `q ^ (-(n + j)) (1 - q⁻¹)`.
+Let $`K` be a nonarchimedean local field with residue field of cardinality $`q`, and let
+$`\sigma_K(n)` ({name}`TauCeti.totallyRamifiedOfDegree` applied to $`K` and $`n`) be the family of
+totally ramified degree-$`n` subextensions of $`\operatorname{SeparableClosure}(K)`. Integrating the
+root-count identity $`\sum_{L \in \sigma_K(n)} \operatorname{rootCount}_L(a) = n`
+({name}`TauCeti.tsum_rootCount_eq_of_separable`) over Krasner's discriminant box
+{name}`TauCeti.eisensteinBox` applied to $`K`, $`n` and $`j` localizes the sum to those
+$`L \in \sigma_K(n)` with $`\operatorname{wildExponent}(L) = j`, where each root-count integral
+equals $`q^{-(n + j)} (1 - q^{-1})`.
 
-Comparing this localized integral with the Haar volume of `eisensteinBox K n j` proves uniformly in
-mixed and equal characteristic that
-`({E ∈ σ_K(n) | E.wildExponent = j}.ncard : ℚ) = krasnerCount K n j` (generalizing the `p`-adic
-count of Krasner and Pauli–Roblot, Theorem 6.1, to equal characteristic). Combining this with the
-box-independent stratum finiteness and mass-formula identities from
-`TauCeti.NumberTheory.LocalField.MassFormula.Strata` yields consistency with Serre's first mass
-formula and expresses `#σ_K(n)` as the finite sum of `krasnerCount K n j` whenever `(n : K) ≠ 0`.
+Comparing this localized integral with the Haar volume of $`\operatorname{eisensteinBox}(K, n, j)`
+proves uniformly in mixed and equal characteristic that
+$`\#\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\} = \operatorname{krasnerCount}(K, n, j)`
+in $`\mathbb{Q}` (generalizing the $`p`-adic count of Krasner and Pauli–Roblot, Theorem 6.1, to
+equal characteristic). Combining this with the box-independent stratum finiteness and mass-formula
+identities from {module}`TauCeti.NumberTheory.LocalField.MassFormula.Strata` yields consistency with
+Serre's first mass formula and expresses $`\#\sigma_K(n)` as the finite sum of
+{forward}`TauCeti.krasnerCount` applied to $`K`, $`n` and $`j` whenever $`(n : K) \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.krasnerCount K n j`: Krasner's box expression for the cardinality of
-  `{E ∈ σ_K(n) | E.wildExponent = j}`. It and its evaluation lemmas assume only that `𝒪[K]` is a
-  discrete valuation ring (as `TauCeti.eisensteinBox` does); the count theorems below assume that
-  `K` is a nonarchimedean local field.
+* {forward}`TauCeti.krasnerCount` applied to $`K`, $`n` and $`j`: Krasner's box expression for the
+  cardinality of $`\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\}`. It and its
+  evaluation lemmas assume only that $`\mathcal{O}[K]` is a discrete valuation ring (as
+  {name}`TauCeti.eisensteinBox` does); the count theorems below assume that $`K` is a nonarchimedean
+  local field.
 
 ## Main results
 
-* `TauCeti.krasnerCount_eq_zero_iff`, `TauCeti.krasnerCount_zero_left`,
-  `TauCeti.krasnerCount_one_left`, `TauCeti.krasnerCount_of_not_dvd`: vanishing and tame
-  evaluation of `krasnerCount` (the vanishing criterion assumes a finite residue field).
-* `TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_mul_measure`,
-  `TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_mul_pow`: measure and
+* {forward}`TauCeti.krasnerCount_eq_zero_iff`, {forward}`TauCeti.krasnerCount_zero_left`,
+  {forward}`TauCeti.krasnerCount_one_left`, {forward}`TauCeti.krasnerCount_of_not_dvd`: vanishing
+  and tame evaluation of {forward (full := TauCeti.krasnerCount)}`krasnerCount` (the vanishing
+  criterion assumes a finite residue field).
+* {forward}`TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_mul_measure`,
+  {forward}`TauCeti.ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_mul_pow`: measure and
   cleared-denominator stratum count identities.
-* `TauCeti.natCast_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCount`: Krasner's
-  refined count `({E ∈ σ_K(n) | E.wildExponent = j}.ncard : ℚ) = krasnerCount K n j`.
-* `TauCeti.hasSum_krasnerCount_div_natCard_residueField_pow`: consistency of `krasnerCount` with
-  Serre's first mass formula.
-* `TauCeti.natCast_ncard_totallyRamifiedOfDegree_eq_sum_krasnerCount`: finite total count away from
-  `(n : K) = 0`.
+* {forward}`TauCeti.natCast_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCount`:
+  Krasner's refined count
+  $`\#\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\} = \operatorname{krasnerCount}(K, n, j)`
+  in $`\mathbb{Q}`.
+* {forward}`TauCeti.hasSum_krasnerCount_div_natCard_residueField_pow`: consistency of
+  {forward (full := TauCeti.krasnerCount)}`krasnerCount` with Serre's first mass formula.
+* {forward}`TauCeti.natCast_ncard_totallyRamifiedOfDegree_eq_sum_krasnerCount`: finite total count
+  away from $`(n : K) = 0`.
 
 ## References
 
-* M. Krasner, *Nombre des extensions d'un degré donné d'un corps p-adique*, C. R. Acad. Sci. Paris
-  **254** (1962), 3470–3472; Colloques Internationaux du CNRS **143**, Paris, 1966, 143–169.
+* M. Krasner, _Nombre des extensions d'un degré donné d'un corps p-adique_, C. R. Acad. Sci. Paris
+  *254* (1962), 3470–3472; Colloques Internationaux du CNRS *143*, Paris, 1966, 143–169.
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036.
 * S. Pauli and X.-F. Roblot, *On the computation of all extensions of a p-adic field of a given
-  degree*, Math. Comp. **70** (2001), 1641–1659, Theorem 6.1 (stated over `p`-adic fields; this
+  degree*, Math. Comp. *70* (2001), 1641–1659, Theorem 6.1 (stated over $`p`-adic fields; this
   module extends the refined count uniformly to equal characteristic).
 -/
 
@@ -77,9 +87,11 @@ variable {K : Type*} [Field K] [ValuativeRel K] [IsDiscreteValuationRing 𝒪[K]
 
 open Classical in
 variable (K) in
-/-- **Krasner's discriminant-refined count**: `0` unless `IsOreAdmissible 𝒪[K] n j`, and otherwise
-`n * q ^ ((n + j - 1) - ∑_{1 ≤ h < n} ν_h) * (if j % n = 0 then 1 else 1 - q⁻¹)`, where
-`q = Nat.card 𝓀[K]` and `ν_h = oreCoefficientDepth 𝒪[K] n j h`. -/
+/-- *Krasner's discriminant-refined count*: $`0` unless {lean}`IsOreAdmissible 𝒪[K] n j`, and
+otherwise
+$`n \cdot q^{(n + j - 1) - \sum_{1 \le h < n} \nu_h} \cdot (\text{if } j \bmod n = 0 \text{ then } 1 \text{ else } 1 - q^{-1})`,
+where $`q` = {lean}`Nat.card 𝓀[K]` and
+$`\nu_h = \operatorname{oreCoefficientDepth}(\mathcal{O}[K], n, j, h)`. -/
 def krasnerCount (n j : ℕ) : ℚ :=
   if IsOreAdmissible 𝒪[K] n j then
     (n : ℚ) * (Nat.card 𝓀[K] : ℚ) ^ (((n + j - 1 : ℕ) : ℤ) -
@@ -89,7 +101,7 @@ def krasnerCount (n j : ℕ) : ℚ :=
 
 open Classical in
 variable (K) in
-/-- Unfolding `TauCeti.krasnerCount`. -/
+/-- Unfolding {name}`TauCeti.krasnerCount`. -/
 theorem krasnerCount_def (n j : ℕ) :
     krasnerCount K n j =
       if IsOreAdmissible 𝒪[K] n j then
@@ -99,7 +111,7 @@ theorem krasnerCount_def (n j : ℕ) :
       else 0 := by
   rw [krasnerCount]
 
-/-- For an Ore-admissible wild exponent, `krasnerCount` evaluates to Krasner's box formula. -/
+/-- For an Ore-admissible wild exponent, {name}`krasnerCount` evaluates to Krasner's box formula. -/
 theorem krasnerCount_of_isOreAdmissible {n j : ℕ} (h : IsOreAdmissible 𝒪[K] n j) :
     krasnerCount K n j =
       (n : ℚ) * (Nat.card 𝓀[K] : ℚ) ^ (((n + j - 1 : ℕ) : ℤ) -
@@ -107,13 +119,13 @@ theorem krasnerCount_of_isOreAdmissible {n j : ℕ} (h : IsOreAdmissible 𝒪[K]
           (if j % n = 0 then 1 else 1 - (Nat.card 𝓀[K] : ℚ)⁻¹) := by
   rw [krasnerCount, ite_eq_left h]
 
-/-- Outside Ore's admissible wild exponents, `krasnerCount` vanishes. -/
+/-- Outside Ore's admissible wild exponents, {name}`krasnerCount` vanishes. -/
 theorem krasnerCount_of_not_isOreAdmissible {n j : ℕ} (h : ¬ IsOreAdmissible 𝒪[K] n j) :
     krasnerCount K n j = 0 := by
   rw [krasnerCount, ite_eq_right h]
 
-/-- For a finite residue field `𝓀[K]`, `krasnerCount K n j` vanishes if and only if `(n, j)` is not
-Ore-admissible over `𝒪[K]`. -/
+/-- For a finite residue field $`\mathcal{k}[K]`, {lean}`krasnerCount K n j` vanishes if and only if
+$`(n, j)` is not Ore-admissible over $`\mathcal{O}[K]`. -/
 @[simp]
 theorem krasnerCount_eq_zero_iff [Finite 𝓀[K]] {n j : ℕ} :
     krasnerCount K n j = 0 ↔ ¬ IsOreAdmissible 𝒪[K] n j := by
@@ -130,21 +142,21 @@ theorem krasnerCount_eq_zero_iff [Finite 𝓀[K]] {n j : ℕ} :
   · exact iff_of_true (krasnerCount_of_not_isOreAdmissible hadm) hadm
 
 variable (K) in
-/-- `krasnerCount K 0 j = 0`. -/
+/-- {lean}`krasnerCount K 0 j = 0`. -/
 @[simp]
 theorem krasnerCount_zero_left (j : ℕ) : krasnerCount K 0 j = 0 :=
   krasnerCount_of_not_isOreAdmissible (not_isOreAdmissible_zero_left j)
 
 variable (K) in
-/-- In degree `1`, `krasnerCount K 1 j` is `1` at `j = 0` and `0` otherwise. -/
+/-- In degree $`1`, {lean}`krasnerCount K 1 j` is $`1` at $`j = 0` and $`0` otherwise. -/
 @[simp]
 theorem krasnerCount_one_left (j : ℕ) : krasnerCount K 1 j = if j = 0 then 1 else 0 := by
   rcases eq_or_ne j 0 with rfl | hj
   · simp [krasnerCount_of_isOreAdmissible (isOreAdmissible_one_iff.mpr rfl)]
   · simp [hj, krasnerCount_of_not_isOreAdmissible (mt isOreAdmissible_one_iff.mp hj)]
 
-/-- In the tame case (`¬ ringChar 𝓀[K] ∣ n`), `krasnerCount K n j` is `n` at `j = 0` and `0`
-otherwise. -/
+/-- In the tame case ({lean}`¬ ringChar 𝓀[K] ∣ n`), {lean}`krasnerCount K n j` is {lean}`n` at
+$`j = 0` and $`0` otherwise. -/
 theorem krasnerCount_of_not_dvd {n j : ℕ} (hp : ¬ ringChar 𝓀[K] ∣ n) :
     krasnerCount K n j = if j = 0 then n else 0 := by
   rcases eq_or_ne j 0 with rfl | hj
@@ -161,9 +173,9 @@ section LocalField
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- Core integral identity on `eisensteinBox K n j`: the `encard` of the stratum
-`{E ∈ σ_K(n) | E.wildExponent = j}` times `q ^ (-(n + j)) (1 - q⁻¹)` equals
-`n * μ (eisensteinBox K n j)`. -/
+/-- Core integral identity on {lean}`eisensteinBox K n j`: the {name}`Set.encard` of the stratum
+$`\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\}` times $`q^{-(n + j)} (1 - q^{-1})`
+equals {lean}`n * μ (eisensteinBox K n j)`. -/
 private theorem encard_wildExponent_eq_mul_eq_mul_measure_eisensteinBox {n j : ℕ}
     [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
     (μ : Measure (Fin n → K)) [μ.IsAddLeftInvariant] (hμ : μ (integerBox K (Fin n)) = 1) :
@@ -189,9 +201,10 @@ private theorem encard_wildExponent_eq_mul_eq_mul_measure_eisensteinBox {n j : �
           exact tsum_rootCount_eq_of_separable he hf
             (separable_monicOfCoeff_of_mem_eisensteinBox ha)
 
-/-- **Krasner's count in measure form**: for a left-invariant measure `μ` normalized on the integer
-box,
-`#{E ∈ σ_K(n) | E.wildExponent = j} = n * q ^ (n + j) * μ (eisensteinBox K n j) / (1 - q⁻¹)`. -/
+/-- *Krasner's count in measure form*: for a left-invariant measure {lean}`μ` normalized on the
+integer box,
+$`\#\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\} = n \cdot q^{n + j} \cdot \mu(\operatorname{eisensteinBox}(K, n, j)) / (1 - q^{-1})`.
+-/
 theorem ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_mul_measure {n j : ℕ}
     [MeasurableSpace (Fin n → K)] [BorelSpace (Fin n → K)]
     (μ : Measure (Fin n → K)) [μ.IsAddLeftInvariant] (hμ : μ (integerBox K (Fin n)) = 1) :
@@ -215,8 +228,9 @@ theorem ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_mul_measure {n j : 
             (1 / q ^ (n + j) * (1 - 1 / q))) := by ring
     _ = n * q ^ (n + j) * μ (eisensteinBox K n j) := by rw [hid]; ring
 
-/-- Exact `ℕ` clearing-denominators identity for `{E ∈ σ_K(n) | E.wildExponent = j}.ncard` when
-`IsOreAdmissible 𝒪[K] n j`. -/
+/-- Exact $`\mathbb{N}` clearing-denominators identity for
+$`\#\{E \in \sigma_K(n) \mid \operatorname{wildExponent}(E) = j\}` when
+{lean}`IsOreAdmissible 𝒪[K] n j`. -/
 theorem ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_mul_pow {n j : ℕ}
     (hadm : IsOreAdmissible 𝒪[K] n j) :
     {E ∈ totallyRamifiedOfDegree K n | E.wildExponent = j}.ncard *
@@ -244,9 +258,9 @@ theorem ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_mul_pow {n j : ℕ}
   · linear_combination (Nat.card 𝓀[K] : ℝ) * h
   · linear_combination h
 
-/-- **Krasner's discriminant-refined count**: for all `n` and `j`, the number of totally ramified
-degree-`n` subextensions of `SeparableClosure K` with wild exponent `j` equals
-`krasnerCount K n j`. -/
+/-- *Krasner's discriminant-refined count*: for all {lean}`n` and {lean}`j`, the number of totally
+ramified degree-{lean}`n` subextensions of {lean}`SeparableClosure K` with wild exponent {lean}`j`
+equals {lean}`krasnerCount K n j`. -/
 theorem natCast_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCount (n j : ℕ) :
     ({E ∈ totallyRamifiedOfDegree K n | E.wildExponent = j}.ncard : ℚ) =
       krasnerCount K n j := by
@@ -274,7 +288,7 @@ theorem natCast_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCoun
       setOf_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_empty_iff.mpr hadm,
       Set.ncard_empty, Nat.cast_zero]
 
-/-- Real `HasSum` consistency of `krasnerCount` with Serre's first mass formula. -/
+/-- Real {name}`HasSum` consistency of {name}`krasnerCount` with Serre's first mass formula. -/
 theorem hasSum_krasnerCount_div_natCard_residueField_pow (n : ℕ) :
     HasSum (fun j : ℕ ↦ (krasnerCount K n j : ℝ) / (Nat.card 𝓀[K] : ℝ) ^ j) n := by
   let f : ℕ → ℝ≥0∞ := fun j ↦
@@ -292,8 +306,8 @@ theorem hasSum_krasnerCount_div_natCard_residueField_pow (n : ℕ) :
       (natCast_ncard_mem_totallyRamifiedOfDegree_wildExponent_eq_eq_krasnerCount (K := K) n j).symm
   simp [f, ENNReal.toReal_div, ENNReal.toReal_pow, ENNReal.toReal_natCast, hkr]
 
-/-- Away from `(n : K) = 0`, `((totallyRamifiedOfDegree K n).ncard : ℚ)` is the finite sum of
-`krasnerCount K n j` for `0 ≤ j ≤ n * v_K(n)`. -/
+/-- Away from $`(n : K) = 0`, {lean}`((totallyRamifiedOfDegree K n).ncard : ℚ)` is the finite sum of
+{forward}`TauCeti.krasnerCount` applied to $`K`, $`n` and $`j` for $`0 \le j \le n \cdot v_K(n)`. -/
 theorem natCast_ncard_totallyRamifiedOfDegree_eq_sum_krasnerCount {n : ℕ} (hnK : (n : K) ≠ 0) :
     ((totallyRamifiedOfDegree K n).ncard : ℚ) =
       ∑ j ∈ Finset.range (n * natCastValuation K n hnK + 1), krasnerCount K n j := by

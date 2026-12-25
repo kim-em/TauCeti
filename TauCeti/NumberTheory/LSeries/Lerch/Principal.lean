@@ -10,52 +10,62 @@ public import TauCeti.NumberTheory.LSeries.Lerch.Integral
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal branch of the Lerch transcendent
 
-The Lerch series `TauCeti.lerchSeries z s c = ∑ zⁿ exp (-s log (n + c))` converges only on
-`‖z‖ < 1`, and the principal integral `TauCeti.lerchIntegral (s, z, c)` extends it across
-`z ∈ ℂ \ [1, ∞)` only for `0 < re s` and `0 < re c`. This file removes both restrictions on the
-principal sheet.
+The Lerch series $`\operatorname{lerchSeries}(z, s, c) = \sum z^n \exp(-s \log(n + c))` converges
+only on $`\|z\| < 1`, and the principal integral {forward_lean}`TauCeti.lerchIntegral (s, z, c)`
+extends it across $`z \in \mathbb{C} \setminus [1, \infty)` only for $`0 < \operatorname{re} s` and
+$`0 < \operatorname{re} c`. This file removes both restrictions on the principal sheet.
 
-* In `s`, the lowering relation `(z ∂_z + c) Φ(z, s, c) = Φ(z, s - 1, c)` expresses `Φ` at `s`
-  through `Φ` at `s + M`; choosing `M` with `0 < re (s + M)` and applying the operator
-  `TauCeti.shiftedEulerOp c` `M` times to the principal integral continues `Φ` to every `s`.
-* In `c`, separating the first `N` terms,
-  `Φ(z, s, c) = ∑_{j < N} zʲ exp (-s log (j + c)) + z ^ N Φ(z, s, c + N)`, continues `Φ` from
-  `0 < re c` to every `c ∈ Complex.slitPlane`, with the principal logarithms of the `j + c`.
+* In $`s`, the lowering relation $`(z \partial_z + c) \Phi(z, s, c) = \Phi(z, s - 1, c)` expresses
+  $`\Phi` at $`s` through $`\Phi` at $`s + M`; choosing $`M` with $`0 < \operatorname{re}(s + M)`
+  and applying the operator {forward_lean}`TauCeti.shiftedEulerOp c` $`M` times to the principal
+  integral continues $`\Phi` to every $`s`.
+* In $`c`, separating the first $`N` terms,
+  $`\Phi(z, s, c) = \sum_{j < N} z^j \exp (-s \log (j + c)) + z^N \Phi(z, s, c + N)`, continues
+  $`\Phi` from $`0 < \operatorname{re} c` to every {forward_lean}`c ∈ Complex.slitPlane`, with the
+  principal logarithms of the $`j + c`.
 
-The result `TauCeti.lerchPrincipal` is jointly analytic in `(s, z, c)` on
-`TauCeti.lerchPrincipalDomain = {p | 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane}`.
-Its value does not depend on the choice of `M` and `N`, because every such choice is analytic in
-`z` on the connected cut plane and agrees with the series on the unit disc. The same identity
+The result {forward}`TauCeti.lerchPrincipal` is jointly analytic in $`(s, z, c)` on
+{lean}`TauCeti.lerchPrincipalDomain = {p | 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane}`.
+Its value does not depend on the choice of $`M` and $`N`, because every such choice is analytic in
+$`z` on the connected cut plane and agrees with the series on the unit disc. The same identity
 theorem argument transports the shift, lowering and raising relations, the Lerch partial
-differential equation and the rational values at `s = -m` from the disc to the whole domain.
+differential equation and the rational values at $`s = -m` from the disc to the whole domain.
 
 ## Main declarations
 
-* `TauCeti.lerchPrincipal`, `TauCeti.lerchPrincipalDomain`: the principal branch and its domain.
-* `TauCeti.lerchPrincipal_eq_sum_range_add_pow_mul_iterate`: the construction formula, valid for
-  every admissible number of lowering steps and shifts.
-* `TauCeti.analyticOnNhd_lerchPrincipal`: joint analyticity on `lerchPrincipalDomain`.
-* `TauCeti.lerchPrincipal_eq_lerchSeries`, `TauCeti.lerchPrincipal_eq_lerchIntegral`: agreement
-  with the series on `‖z‖ < 1` and with the integral on `0 < re s`, `0 < re c`.
-* `TauCeti.eqOn_lerchPrincipal`: uniqueness among functions analytic on `lerchPrincipalDomain`
-  that agree with the series on `lerchSeriesDomain`.
-* `TauCeti.lerchPrincipal_eq_exp_add_mul_add_one_right`,
-  `TauCeti.mul_deriv_lerchPrincipal_middle_add_mul`, `TauCeti.hasDerivAt_lerchPrincipal_right`,
-  `TauCeti.mul_deriv_deriv_lerchPrincipal_right_add_mul`: the shift, lowering and raising
-  relations and the Lerch partial differential equation for every `s`.
-* `TauCeti.lerchPrincipal_neg_nat_left_eq_div`: `Φ(z, -m, c)` is the rational function
-  `(shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)` on the whole domain.
+* {forward}`TauCeti.lerchPrincipal`, {forward}`TauCeti.lerchPrincipalDomain`: the principal branch
+  and its domain.
+* {forward}`TauCeti.lerchPrincipal_eq_sum_range_add_pow_mul_iterate`: the construction formula,
+  valid for every admissible number of lowering steps and shifts.
+* {forward}`TauCeti.analyticOnNhd_lerchPrincipal`: joint analyticity on
+  {forward (full := TauCeti.lerchPrincipalDomain)}`lerchPrincipalDomain`.
+* {forward}`TauCeti.lerchPrincipal_eq_lerchSeries`,
+  {forward}`TauCeti.lerchPrincipal_eq_lerchIntegral`: agreement with the series on $`\|z\| < 1` and
+  with the integral on $`0 < \operatorname{re} s`, $`0 < \operatorname{re} c`.
+* {forward}`TauCeti.eqOn_lerchPrincipal`: uniqueness among functions analytic on
+  {forward (full := TauCeti.lerchPrincipalDomain)}`lerchPrincipalDomain` that agree with the series
+  on {forward_lean (ns := TauCeti)}`lerchSeriesDomain`.
+* {forward}`TauCeti.lerchPrincipal_eq_exp_add_mul_add_one_right`,
+  {forward}`TauCeti.mul_deriv_lerchPrincipal_middle_add_mul`,
+  {forward}`TauCeti.hasDerivAt_lerchPrincipal_right`,
+  {forward}`TauCeti.mul_deriv_deriv_lerchPrincipal_right_add_mul`: the shift, lowering and raising
+  relations and the Lerch partial differential equation for every $`s`.
+* {forward}`TauCeti.lerchPrincipal_neg_nat_left_eq_div`: $`\Phi(z, -m, c)` is the rational function
+  $`\operatorname{shiftedEulerianPolynomial}(c, m)(z) / (1 - z)^{m + 1}` on the whole domain.
 
 ## References
 
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function II. Analytic continuation*, Forum Math.
-  24 (2012), 49–84, Lemma 4.4 and Theorem 4.5, (4.28)–(4.34) (finite shifts in `c`), and
-  Theorem 5.1 (continuation in `s`).
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function III. Polylogarithms and special values*,
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function II. Analytic continuation_, Forum Math.
+  24 (2012), 49–84, Lemma 4.4 and Theorem 4.5, (4.28)–(4.34) (finite shifts in $`c`), and
+  Theorem 5.1 (continuation in $`s`).
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function III. Polylogarithms and special values_,
   Res. Math. Sci. 3 (2016), Theorem 2.3 (2.3) (lowering relation) and Theorem 5.1 (5.2)–(5.5)
   (values at nonpositive integers).
 -/
@@ -68,7 +78,7 @@ namespace TauCeti
 
 /-! ### Auxiliary constructions -/
 
-/-- A natural number `n` with `0 < re (x + n)`. -/
+/-- A natural number $`n` with $`0 < \operatorname{re}(x + n)`. -/
 private noncomputable def reIndex (x : ℂ) : ℕ := ⌊-x.re⌋₊ + 1
 
 private theorem re_add_reIndex_pos (x : ℂ) : 0 < (x + reIndex x).re := by
@@ -77,9 +87,9 @@ private theorem re_add_reIndex_pos (x : ℂ) : 0 < (x + reIndex x).re := by
     Complex.one_re]
   linarith
 
-/-! ### Lowering the principal integral in `s` -/
+/-! ### Lowering the principal integral in $`s` -/
 
-/-- The `M`-fold lowering `(z ∂_z + c)^M` of the principal integral at `s + M`. -/
+/-- The {lean}`M`-fold lowering $`(z \partial_z + c)^M` of the principal integral at $`s + M`. -/
 private noncomputable def lowered (M : ℕ) (p : ℂ × ℂ × ℂ) : ℂ :=
   (shiftedEulerOp p.2.2)^[M] (fun w => lerchIntegral (p.1 + M, w, p.2.2)) p.2.1
 
@@ -103,11 +113,11 @@ private theorem lowered_eq_lerchSeries {M : ℕ} {s z c : ℂ} (hs : 0 < (s + M)
   exact iterate_shiftedEulerOp_lerchSeries M hz s
     (natCast_add_ne_zero_of_mem_slitPlane (Complex.mem_slitPlane_iff.mpr (Or.inl hc)))
 
-/-- The continuation of the principal integral to every `s`, on `0 < re c`. -/
+/-- The continuation of the principal integral to every $`s`, on $`0 < \operatorname{re} c`. -/
 private noncomputable def lerchLowered (p : ℂ × ℂ × ℂ) : ℂ :=
   lowered (reIndex p.1) p
 
-/-- The lowerings by any admissible number `M` of steps agree. -/
+/-- The lowerings by any admissible number {lean}`M` of steps agree. -/
 private theorem lowered_eq_lerchLowered {M : ℕ} {s z c : ℂ} (hs : 0 < (s + M).re)
     (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re) :
     lowered M (s, z, c) = lerchLowered (s, z, c) :=
@@ -137,49 +147,54 @@ private theorem lerchLowered_eq_lerchSeries {s z c : ℂ} (hz : ‖z‖ < 1) (hc
 
 /-! ### The principal branch -/
 
-/-- The domain `{p | 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane}` of the principal
-branch of the Lerch transcendent in coordinates `(s, z, c)`: every `s`, the cut plane
-`z ∈ ℂ \ [1, ∞)` and the slit plane `c ∈ ℂ \ (-∞, 0]`. -/
+/-- The domain {lean}`{p : ℂ × ℂ × ℂ | 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane}`
+of the principal branch of the Lerch transcendent in coordinates $`(s, z, c)`: every $`s`, the cut
+plane $`z \in \mathbb{C} \setminus [1, \infty)` and the slit plane
+$`c \in \mathbb{C} \setminus (-\infty, 0]`. -/
 def lerchPrincipalDomain : Set (ℂ × ℂ × ℂ) :=
   {p : ℂ × ℂ × ℂ | 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane}
 
-/-- Defining set expression for `lerchPrincipalDomain`. -/
+/-- Defining set expression for {name}`lerchPrincipalDomain`. -/
 theorem lerchPrincipalDomain_def :
     lerchPrincipalDomain =
       {p : ℂ × ℂ × ℂ | 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane} := by
   rfl
 
-/-- Membership characterization for `lerchPrincipalDomain`. -/
+/-- Membership characterization for {name}`lerchPrincipalDomain`. -/
 @[simp]
 theorem mem_lerchPrincipalDomain {p : ℂ × ℂ × ℂ} :
     p ∈ lerchPrincipalDomain ↔ 1 - p.2.1 ∈ Complex.slitPlane ∧ p.2.2 ∈ Complex.slitPlane := by
   rfl
 
-/-- `lerchPrincipalDomain` is open. -/
+/-- {name}`lerchPrincipalDomain` is open. -/
 theorem isOpen_lerchPrincipalDomain : IsOpen lerchPrincipalDomain := by
   rw [lerchPrincipalDomain_def]
   exact (Complex.isOpen_setOf_one_sub_mem_slitPlane.preimage
     (continuous_fst.comp continuous_snd)).inter
       (Complex.isOpen_slitPlane.preimage (continuous_snd.comp continuous_snd))
 
-/-- The principal branch `Φ(z, s, c)` of the Lerch transcendent in coordinates
-`p = (s, z, c) : ℂ × ℂ × ℂ`, on `lerchPrincipalDomain`. With `N` and `M` natural numbers such that
-`0 < re (c + N)` and `0 < re (s + M)`, it is
-`∑_{j < N} zʲ exp (-s log (j + c)) + z ^ N (z ∂_z + c + N)^M lerchIntegral (s + M, z, c + N)`;
-see `lerchPrincipal_eq_sum_range_add_pow_mul_iterate`. It agrees with `lerchSeries z s c` on
-`‖z‖ < 1` and with `lerchIntegral (s, z, c)` on `0 < re s`, `0 < re c`. Outside
-`lerchPrincipalDomain` its value is not meaningful. -/
+/-- The principal branch $`\Phi(z, s, c)` of the Lerch transcendent in coordinates
+$`p = (s, z, c) : \mathbb{C} \times \mathbb{C} \times \mathbb{C}`, on {name}`lerchPrincipalDomain`.
+With $`N` and $`M` natural numbers such that $`0 < \operatorname{re}(c + N)` and
+$`0 < \operatorname{re}(s + M)`, it is
+$`\sum_{j < N} z^j \exp(-s \log(j + c)) + z^N (z \partial_z + c + N)^M \operatorname{lerchIntegral}(s + M, z, c + N)`;
+see {forward}`lerchPrincipal_eq_sum_range_add_pow_mul_iterate`. It agrees with
+{forward_lean}`lerchSeries z s c` on $`\|z\| < 1` and with {forward_lean}`lerchIntegral (s, z, c)`
+on $`0 < \operatorname{re} s`, $`0 < \operatorname{re} c`. Outside {name}`lerchPrincipalDomain` its
+value is not meaningful. -/
 noncomputable def lerchPrincipal (p : ℂ × ℂ × ℂ) : ℂ :=
   (∑ j ∈ Finset.range (reIndex p.2.2),
       p.2.1 ^ j * Complex.exp (-p.1 * Complex.log (j + p.2.2))) +
     p.2.1 ^ reIndex p.2.2 * lerchLowered (p.1, p.2.1, p.2.2 + reIndex p.2.2)
 
-/-- The shifted form of `lerchPrincipal` with an arbitrary admissible number `N` of shifts. -/
+/-- The shifted form of {name}`lerchPrincipal` with an arbitrary admissible number {lean}`N` of
+shifts. -/
 private noncomputable def shifted (N : ℕ) (p : ℂ × ℂ × ℂ) : ℂ :=
   (∑ j ∈ Finset.range N, p.2.1 ^ j * Complex.exp (-p.1 * Complex.log (j + p.2.2))) +
     p.2.1 ^ N * lerchLowered (p.1, p.2.1, p.2.2 + N)
 
-/-- `lerchPrincipal` is `shifted` with the default number `reIndex c` of shifts. -/
+/-- {name}`lerchPrincipal` is {name}`shifted` with the default number {name}`reIndex` $`c` of
+shifts. -/
 private theorem lerchPrincipal_eq_shifted (p : ℂ × ℂ × ℂ) :
     lerchPrincipal p = shifted (reIndex p.2.2) p := by
   rfl
@@ -214,10 +229,10 @@ private theorem shifted_eq_lerchPrincipal {N : ℕ} {s z c : ℂ} (hz : 1 - z �
       simp only [mem_ball_zero_iff] at hw ⊢
       rw [shifted_eq_lerchSeries hw hcN, shifted_eq_lerchSeries hw (re_add_reIndex_pos c)]) hz
 
-/-- Construction formula for `lerchPrincipal`: for any `N, M : ℕ` with `0 < re (c + N)` and
-`0 < re (s + M)`, `Φ(z, s, c)` is the sum of the first `N` terms of the Lerch series and
-`z ^ N` times the `M`-fold lowering `(z ∂_z + c + N)^M` of the principal integral at
-`(s + M, z, c + N)`. -/
+/-- Construction formula for {name}`lerchPrincipal`: for any $`N, M : \mathbb{N}` with
+$`0 < \operatorname{re}(c + N)` and $`0 < \operatorname{re}(s + M)`, $`\Phi(z, s, c)` is the sum of
+the first {lean}`N` terms of the Lerch series and $`z^N` times the {lean}`M`-fold lowering
+$`(z \partial_z + c + N)^M` of the principal integral at $`(s + M, z, c + N)`. -/
 theorem lerchPrincipal_eq_sum_range_add_pow_mul_iterate {s z c : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane) {N M : ℕ}
     (hcN : 0 < (c + N).re) (hsM : 0 < (s + M).re) :
@@ -230,8 +245,9 @@ theorem lerchPrincipal_eq_sum_range_add_pow_mul_iterate {s z c : ℂ}
   rw [← lowered_eq_lerchLowered hsM hz hcN]
   dsimp only [lowered]
 
-/-- For `0 < re c` and any `M : ℕ` with `0 < re (s + M)`, `Φ(z, s, c)` is the `M`-fold lowering
-`(z ∂_z + c)^M` of the principal integral at `(s + M, z, c)`. -/
+/-- For $`0 < \operatorname{re} c` and any $`M : \mathbb{N}` with $`0 < \operatorname{re}(s + M)`,
+$`\Phi(z, s, c)` is the {lean}`M`-fold lowering $`(z \partial_z + c)^M` of the principal integral at
+$`(s + M, z, c)`. -/
 theorem lerchPrincipal_eq_iterate {s z c : ℂ} (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re)
     {M : ℕ} (hsM : 0 < (s + M).re) :
     lerchPrincipal (s, z, c) =
@@ -239,7 +255,7 @@ theorem lerchPrincipal_eq_iterate {s z c : ℂ} (hz : 1 - z ∈ Complex.slitPlan
   simpa using lerchPrincipal_eq_sum_range_add_pow_mul_iterate hz
     (Complex.mem_slitPlane_iff.mpr (Or.inl hc)) (N := 0) (by simpa using hc) hsM
 
-/-- `lerchPrincipal` is jointly analytic in `(s, z, c)` on `lerchPrincipalDomain`. -/
+/-- {name}`lerchPrincipal` is jointly analytic in $`(s, z, c)` on {name}`lerchPrincipalDomain`. -/
 theorem analyticOnNhd_lerchPrincipal : AnalyticOnNhd ℂ lerchPrincipal lerchPrincipalDomain := by
   rintro ⟨s₀, z₀, c₀⟩ hp₀
   obtain ⟨hz₀, hc₀⟩ := mem_lerchPrincipalDomain.mp hp₀
@@ -253,34 +269,34 @@ theorem analyticOnNhd_lerchPrincipal : AnalyticOnNhd ℂ lerchPrincipal lerchPri
   exact shifted_eq_lerchPrincipal (mem_lerchPrincipalDomain.mp hp).1
     (mem_lerchPrincipalDomain.mp hp).2 hpN
 
-/-- `lerchPrincipal` is jointly complex differentiable on `lerchPrincipalDomain`. -/
+/-- {name}`lerchPrincipal` is jointly complex differentiable on {name}`lerchPrincipalDomain`. -/
 theorem differentiableOn_lerchPrincipal :
     DifferentiableOn ℂ lerchPrincipal lerchPrincipalDomain :=
   analyticOnNhd_lerchPrincipal.differentiableOn
 
-/-- For `c ∈ Complex.slitPlane`, `z ↦ lerchPrincipal (s, z, c)` is analytic on the cut plane
-`{w : ℂ | 1 - w ∈ Complex.slitPlane}`. -/
+/-- For {lean}`c ∈ Complex.slitPlane`, {lean}`fun z ↦ lerchPrincipal (s, z, c)` is analytic on the
+cut plane {lean}`{w : ℂ | 1 - w ∈ Complex.slitPlane}`. -/
 theorem analyticOnNhd_lerchPrincipal_middle (s : ℂ) {c : ℂ} (hc : c ∈ Complex.slitPlane) :
     AnalyticOnNhd ℂ (fun w => lerchPrincipal (s, w, c)) {w | 1 - w ∈ Complex.slitPlane} :=
   fun w hw => (analyticOnNhd_lerchPrincipal (s, w, c) (mem_lerchPrincipalDomain.mpr ⟨hw, hc⟩)
     ).curry_right.curry_left
 
-/-- On the open unit disc, `lerchPrincipal (s, z, c)` is the Lerch series `lerchSeries z s c`, for
-every `s` and `c`. -/
+/-- On the open unit disc, {lean}`lerchPrincipal (s, z, c)` is the Lerch series
+{lean}`lerchSeries z s c`, for every {lean}`s` and {lean}`c`. -/
 theorem lerchPrincipal_eq_lerchSeries (s : ℂ) {z : ℂ} (hz : ‖z‖ < 1) (c : ℂ) :
     lerchPrincipal (s, z, c) = lerchSeries z s c := by
   rw [lerchPrincipal_eq_shifted]
   exact shifted_eq_lerchSeries hz (re_add_reIndex_pos c)
 
-/-- On `0 < re s`, `1 - z ∈ Complex.slitPlane`, `0 < re c`, `lerchPrincipal` is the principal
-integral `lerchIntegral`. -/
+/-- On $`0 < \operatorname{re} s`, {lean}`1 - z ∈ Complex.slitPlane`, $`0 < \operatorname{re} c`,
+{name}`lerchPrincipal` is the principal integral {name}`lerchIntegral`. -/
 theorem lerchPrincipal_eq_lerchIntegral {s z c : ℂ} (hs : 0 < s.re)
     (hz : 1 - z ∈ Complex.slitPlane) (hc : 0 < c.re) :
     lerchPrincipal (s, z, c) = lerchIntegral (s, z, c) := by
   simpa using lerchPrincipal_eq_iterate hz hc (M := 0) (by simpa using hs)
 
-/-- `lerchPrincipal` is the only function analytic on `lerchPrincipalDomain` that agrees with the
-Lerch series on `lerchSeriesDomain`. -/
+/-- {name}`lerchPrincipal` is the only function analytic on {name}`lerchPrincipalDomain` that agrees
+with the Lerch series on {name}`lerchSeriesDomain`. -/
 theorem eqOn_lerchPrincipal {F : ℂ × ℂ × ℂ → ℂ} (hF : AnalyticOnNhd ℂ F lerchPrincipalDomain)
     (hFs : ∀ p ∈ lerchSeriesDomain, F p = lerchSeries p.2.1 p.1 p.2.2) :
     EqOn F lerchPrincipal lerchPrincipalDomain := by
@@ -297,14 +313,14 @@ theorem eqOn_lerchPrincipal {F : ℂ × ℂ × ℂ → ℂ} (hF : AnalyticOnNhd 
 
 /-! ### Values and relations on the whole domain -/
 
-/-- At `z = 0`, `lerchPrincipal (s, 0, c) = exp (-s * log c)`. -/
+/-- At $`z = 0`, {lean}`lerchPrincipal (s, 0, c) = Complex.exp (-s * Complex.log c)`. -/
 @[simp]
 theorem lerchPrincipal_zero_middle (s c : ℂ) :
     lerchPrincipal (s, 0, c) = Complex.exp (-s * Complex.log c) := by
   rw [lerchPrincipal_eq_lerchSeries s (by simp) c, lerchSeries_zero_left]
 
-/-- `N`-step shift identity in `c` for `lerchPrincipal`, peeling off the first `N` terms, on all of
-`lerchPrincipalDomain`. -/
+/-- {lean}`N`-step shift identity in {lean}`c` for {name}`lerchPrincipal`, peeling off the first
+{lean}`N` terms, on all of {name}`lerchPrincipalDomain`. -/
 theorem lerchPrincipal_eq_sum_range_add_pow_mul_add_natCast_right {s z c : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane) (N : ℕ) :
     lerchPrincipal (s, z, c) =
@@ -324,16 +340,17 @@ theorem lerchPrincipal_eq_sum_range_add_pow_mul_add_natCast_right {s z c : ℂ}
   rw [lerchPrincipal_eq_lerchSeries s hw c, lerchPrincipal_eq_lerchSeries s hw (c + N)]
   exact lerchSeries_eq_sum_range_add_pow_mul_add_natCast_right (summable_lerchSeries_term hw s c) N
 
-/-- Shift identity `Φ(z, s, c) = exp (-s * log c) + z * Φ(z, s, c + 1)` for `lerchPrincipal` on all
-of `lerchPrincipalDomain`. -/
+/-- Shift identity $`\Phi(z, s, c) = \exp(-s \cdot \log c) + z \cdot \Phi(z, s, c + 1)` for
+{name}`lerchPrincipal` on all of {name}`lerchPrincipalDomain`. -/
 theorem lerchPrincipal_eq_exp_add_mul_add_one_right {s z c : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane) :
     lerchPrincipal (s, z, c) =
       Complex.exp (-s * Complex.log c) + z * lerchPrincipal (s, z, c + 1) := by
   simpa using lerchPrincipal_eq_sum_range_add_pow_mul_add_natCast_right (s := s) hz hc 1
 
-/-- Lowering relation `(z ∂_z + c) Φ(z, s, c) = Φ(z, s - 1, c)` for `lerchPrincipal`, for every `s`
-and every `(z, c)` with `1 - z ∈ Complex.slitPlane` and `c ∈ Complex.slitPlane`. -/
+/-- Lowering relation $`(z \partial_z + c) \Phi(z, s, c) = \Phi(z, s - 1, c)` for
+{name}`lerchPrincipal`, for every {lean}`s` and every $`(z, c)` with
+{lean}`1 - z ∈ Complex.slitPlane` and {lean}`c ∈ Complex.slitPlane`. -/
 theorem mul_deriv_lerchPrincipal_middle_add_mul (s : ℂ) {z c : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane) :
     z * deriv (fun w => lerchPrincipal (s, w, c)) z + c * lerchPrincipal (s, z, c) =
@@ -351,8 +368,9 @@ theorem mul_deriv_lerchPrincipal_middle_add_mul (s : ℂ) {z c : ℂ}
   rw [hloc.deriv_eq, hloc.eq_of_nhds, lerchPrincipal_eq_lerchSeries (s - 1) hw c]
   exact mul_deriv_lerchSeries_left_add_mul hw s (natCast_add_ne_zero_of_mem_slitPlane hc)
 
-/-- Raising relation `∂_c Φ(z, s, c) = -s * Φ(z, s + 1, c)` for `lerchPrincipal`, for every `s` and
-every `(z, c)` with `1 - z ∈ Complex.slitPlane` and `c ∈ Complex.slitPlane`. -/
+/-- Raising relation $`\partial_c \Phi(z, s, c) = -s \Phi(z, s + 1, c)` for {name}`lerchPrincipal`,
+for every {lean}`s` and every $`(z, c)` with {lean}`1 - z ∈ Complex.slitPlane` and
+{lean}`c ∈ Complex.slitPlane`. -/
 theorem hasDerivAt_lerchPrincipal_right (s : ℂ) {z c : ℂ} (hz : 1 - z ∈ Complex.slitPlane)
     (hc : c ∈ Complex.slitPlane) :
     HasDerivAt (fun u => lerchPrincipal (s, z, u)) (-s * lerchPrincipal (s + 1, z, c)) c := by
@@ -378,16 +396,17 @@ theorem hasDerivAt_lerchPrincipal_right (s : ℂ) {z c : ℂ} (hz : 1 - z ∈ Co
   rw [← (hd w (Complex.one_sub_mem_slitPlane_of_norm_lt_one hw)).deriv, hloc.deriv_eq,
     deriv_lerchSeries_right hw s hc, lerchPrincipal_eq_lerchSeries (s + 1) hw c]
 
-/-- Derivative form of the raising relation `∂_c Φ(z, s, c) = -s * Φ(z, s + 1, c)` for
-`lerchPrincipal`. -/
+/-- Derivative form of the raising relation $`\partial_c \Phi(z, s, c) = -s \Phi(z, s + 1, c)` for
+{name}`lerchPrincipal`. -/
 theorem deriv_lerchPrincipal_right (s : ℂ) {z c : ℂ} (hz : 1 - z ∈ Complex.slitPlane)
     (hc : c ∈ Complex.slitPlane) :
     deriv (fun u => lerchPrincipal (s, z, u)) c = -s * lerchPrincipal (s + 1, z, c) :=
   (hasDerivAt_lerchPrincipal_right s hz hc).deriv
 
-/-- The Lerch partial differential equation `(z ∂_z + c) ∂_c Φ(z, s, c) = -s * Φ(z, s, c)` for
-`lerchPrincipal`, for every `s` and every `(z, c)` with `1 - z ∈ Complex.slitPlane` and
-`c ∈ Complex.slitPlane`. -/
+/-- The Lerch partial differential equation
+$`(z \partial_z + c) \partial_c \Phi(z, s, c) = -s \Phi(z, s, c)` for {name}`lerchPrincipal`, for
+every {lean}`s` and every $`(z, c)` with {lean}`1 - z ∈ Complex.slitPlane` and
+{lean}`c ∈ Complex.slitPlane`. -/
 theorem mul_deriv_deriv_lerchPrincipal_right_add_mul (s : ℂ) {z c : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) (hc : c ∈ Complex.slitPlane) :
     z * deriv (fun w => deriv (fun u => lerchPrincipal (s, w, u)) c) z +
@@ -404,8 +423,9 @@ theorem mul_deriv_deriv_lerchPrincipal_right_add_mul (s : ℂ) {z c : ℂ}
   rw [add_sub_cancel_right] at hlow
   linear_combination -s * hlow
 
-/-- At the nonpositive integers `s = -m`, `lerchPrincipal (-m, z, c)` is the rational function
-`(shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)` on all of `lerchPrincipalDomain`. -/
+/-- At the nonpositive integers $`s = -m`, {lean}`lerchPrincipal (-m, z, c)` is the rational
+function {lean}`(shiftedEulerianPolynomial c m).eval z / (1 - z) ^ (m + 1)` on all of
+{name}`lerchPrincipalDomain`. -/
 theorem lerchPrincipal_neg_nat_left_eq_div (m : ℕ) {z c : ℂ} (hz : 1 - z ∈ Complex.slitPlane)
     (hc : c ∈ Complex.slitPlane) :
     lerchPrincipal (-(m : ℂ), z, c) =
@@ -421,7 +441,8 @@ theorem lerchPrincipal_neg_nat_left_eq_div (m : ℕ) {z c : ℂ} (hz : 1 - z ∈
     rw [lerchPrincipal_eq_lerchSeries _ hw c]
     exact lerchSeries_neg_nat_middle_eq_div m hw (natCast_add_ne_zero_of_mem_slitPlane hc)
 
-/-- At `s = 0`, `lerchPrincipal (0, z, c) = (1 - z)⁻¹` on all of `lerchPrincipalDomain`. -/
+/-- At $`s = 0`, {lean}`lerchPrincipal (0, z, c) = (1 - z)⁻¹` on all of
+{name}`lerchPrincipalDomain`. -/
 theorem lerchPrincipal_zero_left {z c : ℂ} (hz : 1 - z ∈ Complex.slitPlane)
     (hc : c ∈ Complex.slitPlane) : lerchPrincipal (0, z, c) = (1 - z)⁻¹ := by
   simpa [shiftedEulerianPolynomial_zero] using lerchPrincipal_neg_nat_left_eq_div 0 hz hc

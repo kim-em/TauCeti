@@ -9,27 +9,31 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 public import Mathlib.NumberTheory.LSeries.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.OfPowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomials in `q^(-s)` as Dirichlet series
+# Polynomials in $`q^{-s}` as Dirichlet series
 
-For `q > 1`, Mathlib's `ArithmeticFunction.ofPowerSeries q` sends a power series `∑ cᵢ Xⁱ` to the
-arithmetic function with value `cᵢ` at `q^i` and `0` off the powers of `q`: the coefficients of
-the Dirichlet series `∑ cᵢ (q^i)^(-s)`. For a polynomial `P` this Dirichlet series is a finite
-sum, so it converges absolutely everywhere, and its value is `P(q^(-s))`. For instance, the Euler
-factor `1 - a p^(-s) + b p^(-2s)` at a prime `p` is the L-series of
-`ofPowerSeries p (1 - a X + b X²)`. (For `q ≤ 1` Mathlib sets `ofPowerSeries q P` to the function
-with value `P(0)` at `1` and `0` elsewhere, whose L-series is the constant `P(0)`.)
+For $`q > 1`, Mathlib's {name}`ArithmeticFunction.ofPowerSeries` applied to $`q` sends a power
+series $`\sum_i c_i X^i` to the arithmetic function with value $`c_i` at $`q^i` and $`0` off the
+powers of $`q`: the coefficients of the Dirichlet series $`\sum_i c_i (q^i)^{-s}`. For a polynomial
+$`P` this Dirichlet series is a finite sum, so it converges absolutely everywhere, and its value is
+$`P(q^{-s})`. For instance, the Euler factor $`1 - a p^{-s} + b p^{-2s}` at a prime $`p` is the
+L-series of $`\operatorname{ofPowerSeries}(p, 1 - a(X) + b(X^2))`. (For $`q \le 1` Mathlib sets
+$`\operatorname{ofPowerSeries}(q, P)` to the function with value $`P(0)` at $`1` and $`0` elsewhere,
+whose L-series is the constant $`P(0)`.)
 
 ## Main results
 
-* `TauCeti.LSeries.LSeries_ofPowerSeries_coe`: the L-series of `ofPowerSeries q P` is `P(q^(-s))`,
-  for `q > 1`.
-* `TauCeti.LSeries.LSeriesSummable_ofPowerSeries_coe`: it converges absolutely everywhere.
+* {forward}`TauCeti.LSeries.LSeries_ofPowerSeries_coe`: the L-series of
+  $`\operatorname{ofPowerSeries}(q, P)` is $`P(q^{-s})`, for $`q > 1`.
+* {forward}`TauCeti.LSeries.LSeriesSummable_ofPowerSeries_coe`: it converges absolutely everywhere.
 
 ## References
 
-* T. M. Apostol, *Introduction to analytic number theory*, Chapter 11, for Dirichlet series and
+* T. M. Apostol, _Introduction to analytic number theory_, Chapter 11, for Dirichlet series and
   Euler products.
 -/
 
@@ -40,8 +44,8 @@ open scoped LSeries.notation
 
 namespace TauCeti.LSeries
 
-/-- The L-series of `ofPowerSeries q P` is `P(q^(-s))`, for a polynomial `P` and `q > 1`: its terms
-are `cᵢ (q^i)^(-s)` at the powers `q^i` and `0` elsewhere. -/
+/-- The L-series of $`\operatorname{ofPowerSeries}(q, P)` is $`P(q^{-s})`, for a polynomial
+{lean}`P` and $`q > 1`: its terms are $`c_i (q^i)^{-s}` at the powers $`q^i` and $`0` elsewhere. -/
 theorem LSeries_ofPowerSeries_coe {q : ℕ} (hq : 1 < q) (P : ℂ[X]) (s : ℂ) :
     LSeries ↗(ofPowerSeries q (P : PowerSeries ℂ)) s = P.eval ((q : ℂ) ^ (-s)) := by
   have hterm (i : ℕ) : LSeries.term ↗(ofPowerSeries q (P : PowerSeries ℂ)) s (q ^ i) =
@@ -57,8 +61,8 @@ theorem LSeries_ofPowerSeries_coe {q : ℕ} (hq : 1 < q) (P : ℂ[X]) (s : ℂ) 
     rw [Function.mem_support, LSeries.term_of_ne_zero h0] at hn
     exact support_ofPowerSeries_subset q _ (div_ne_zero_iff.mp hn).1
 
-/-- The L-series of `ofPowerSeries q P` converges absolutely everywhere, for a polynomial `P`: its
-terms vanish off the finitely many powers `q^i` with `cᵢ ≠ 0`. -/
+/-- The L-series of $`\operatorname{ofPowerSeries}(q, P)` converges absolutely everywhere, for a
+polynomial {lean}`P`: its terms vanish off the finitely many powers $`q^i` with $`c_i \ne 0`. -/
 theorem LSeriesSummable_ofPowerSeries_coe (q : ℕ) (P : ℂ[X]) (s : ℂ) :
     LSeriesSummable ↗(ofPowerSeries q (P : PowerSeries ℂ)) s := by
   refine summable_of_ne_finset_zero (s := P.support.image (q ^ ·)) fun n hn ↦ ?_

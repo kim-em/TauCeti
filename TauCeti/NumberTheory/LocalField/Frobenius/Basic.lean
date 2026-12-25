@@ -10,52 +10,57 @@ public import TauCeti.NumberTheory.LocalField.Teichmuller
 public import Mathlib.RingTheory.Frobenius
 import TauCeti.Algebra.Ring.Frobenius.Lift
 import TauCeti.FieldTheory.Galois.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius in unramified local fields
 
-The arithmetic Frobenius of a finite unramified extension is compatible with restriction through
-a normal intermediate field. This identifies the Frobenius elements at different finite levels
-of an unramified tower, rather than merely identifying arbitrary generators of their cyclic Galois
-groups. Under a change of ground field `K ⊆ K'`, the Frobenius of an unramified extension of `K'`
-restricts to the power of the Frobenius over `K` by the residue degree of `K'/K`. The Teichmüller
+The arithmetic Frobenius of a finite unramified extension is compatible with restriction through a
+normal intermediate field. This identifies the Frobenius elements at different finite levels of an
+unramified tower, rather than merely identifying arbitrary generators of their cyclic Galois groups.
+Under a change of ground field $`K \subseteq K'`, the Frobenius of an unramified extension of $`K'`
+restricts to the power of the Frobenius over $`K` by the residue degree of $`K'/K`. The Teichmüller
 lifts of a residue element's Frobenius image and its power by the cardinality of the base residue
 field agree. Frobenius raises prime-to-residue-characteristic roots of unity to that same power.
 
-For an intermediate field `M` of a finite unramified extension `L/K`, the `[M : K]`-th
-power of arithmetic Frobenius defines the relative Frobenius of `L/M`. This construction
-requires no choice of valuation on `M`.
+For an intermediate field $`M` of a finite unramified extension $`L/K`, the $`[M : K]`-th
+power of arithmetic Frobenius defines the relative Frobenius of $`L/M`. This construction
+requires no choice of valuation on $`M`.
 
 ## Main results
 
-* `TauCeti.frobeniusAlgEquiv_restrictNormal`: restricting arithmetic Frobenius to a normal
+* {forward}`TauCeti.frobeniusAlgEquiv_restrictNormal`: restricting arithmetic Frobenius to a normal
   intermediate field gives arithmetic Frobenius there.
-* `TauCeti.frobeniusAlgEquiv_restrictScalars_restrictNormal`: the arithmetic Frobenius of `L'/K'`
-  restricts on `L ⊆ L'` to the `f(K'/K)`-th power of the arithmetic Frobenius of `L/K`.
-* `TauCeti.frobeniusAlgEquiv_apply_eq_self_iff`: the fixed elements of arithmetic Frobenius
+* {forward}`TauCeti.frobeniusAlgEquiv_restrictScalars_restrictNormal`: the arithmetic Frobenius of
+  $`L'/K'` restricts on $`L \subseteq L'` to the $`f(K'/K)`-th power of the arithmetic Frobenius of
+  $`L/K`.
+* {forward}`TauCeti.frobeniusAlgEquiv_apply_eq_self_iff`: the fixed elements of arithmetic Frobenius
   are precisely the scalars from the ground field.
-* `TauCeti.frobeniusAlgEquivOver`: the `[M : K]`-th power of arithmetic Frobenius generates
-  `Gal(L/M)` and has order `[L : M]`, without any valuation on the intermediate field `M`.
-* `TauCeti.frobeniusAlgEquivOver_eq_frobeniusAlgEquiv`: when the intermediate field
+* {forward}`TauCeti.frobeniusAlgEquivOver`: the $`[M : K]`-th power of arithmetic Frobenius
+  generates $`\operatorname{Gal}(L/M)` and has order $`[L : M]`, without any valuation on the
+  intermediate field $`M`.
+* {forward}`TauCeti.frobeniusAlgEquivOver_eq_frobeniusAlgEquiv`: when the intermediate field
   carries a compatible local-field structure, the relative generator agrees with its arithmetic
   Frobenius.
-* `TauCeti.frobeniusAlgEquiv_teichmullerLift`: the Teichmüller lifts of the Frobenius action
-  on a residue element and its `q`-th power agree.
-* `TauCeti.frobeniusAlgEquiv_rootsOfUnity`: on prime-to-residue-characteristic roots of
-  unity, arithmetic Frobenius acts by the `q`-th power map.
-* `TauCeti.frobeniusAlgEquiv_apply_of_pow_eq_one`: the same holds for every root of unity whose
-  order is invertible in `𝒪[L]`, not only for the `(q_L − 1)`-st roots of unity.
-* `TauCeti.frobeniusAlgEquiv_pow_apply_of_pow_eq_one`: iterates of arithmetic Frobenius raise such
-  a root of unity to the `q ^ m`-th power.
-* `TauCeti.frobeniusAlgEquiv_apply_of_pow_natCard_pow_eq_self`: it raises every root of
-  `X^{q^g} − X` (`g ≠ 0`) to the `q`-th power.
-* `TauCeti.frobeniusAlgEquiv_pow_apply_of_pow_natCard_pow_eq_self`: iterates of arithmetic
-  Frobenius raise every root of `X^{q^g} − X` (`g ≠ 0`) to the `q ^ m`-th power.
+* {forward}`TauCeti.frobeniusAlgEquiv_teichmullerLift`: the Teichmüller lifts of the Frobenius
+  action on a residue element and its $`q`-th power agree.
+* {forward}`TauCeti.frobeniusAlgEquiv_rootsOfUnity`: on prime-to-residue-characteristic roots of
+  unity, arithmetic Frobenius acts by the $`q`-th power map.
+* {forward}`TauCeti.frobeniusAlgEquiv_apply_of_pow_eq_one`: the same holds for every root of unity
+  whose order is invertible in $`\mathcal{O}[L]`, not only for the $`(q_L - 1)`-st roots of unity.
+* {forward}`TauCeti.frobeniusAlgEquiv_pow_apply_of_pow_eq_one`: iterates of arithmetic Frobenius
+  raise such a root of unity to the $`q^m`-th power.
+* {forward}`TauCeti.frobeniusAlgEquiv_apply_of_pow_natCard_pow_eq_self`: it raises every root of
+  $`X^{q^g} - X` ($`g \ne 0`) to the $`q`-th power.
+* {forward}`TauCeti.frobeniusAlgEquiv_pow_apply_of_pow_natCard_pow_eq_self`: iterates of arithmetic
+  Frobenius raise every root of $`X^{q^g} - X` ($`g \ne 0`) to the $`q^m`-th power.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §7.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §7.
 -/
 
 public section
@@ -72,8 +77,8 @@ variable {K L : Type*}
   [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [Algebra K L] [ValuativeExtension K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The Teichmüller lifts of the Frobenius action on `a` and of `a ^ q` agree,
-where `q` is the cardinality of the residue field of the base. -/
+/-- The Teichmüller lifts of the Frobenius action on {lean}`a` and of $`a^q` agree,
+where $`q` is the cardinality of the residue field of the base. -/
 @[simp]
 theorem frobeniusAlgEquiv_teichmullerLift [IsUnramified K L] (a : 𝓀[L]) :
     teichmullerLift L (frobeniusAlgEquiv (K := K) (L := L) • a) =
@@ -85,8 +90,8 @@ theorem frobeniusAlgEquiv_teichmullerLift [IsUnramified K L] (a : 𝓀[L]) :
     FiniteField.coe_frobeniusAlgEquivOfAlgebraic,
     Fintype.card_eq_nat_card] using h
 
-/-- Arithmetic Frobenius raises every `(q_L - 1)`-st root of unity in an unramified extension
-to the `q_K`-th power. -/
+/-- Arithmetic Frobenius raises every $`(q_L - 1)`-st root of unity in an unramified extension
+to the $`q_K`-th power. -/
 @[simp]
 theorem frobeniusAlgEquiv_rootsOfUnity [IsUnramified K L]
     (ζ : rootsOfUnity (Nat.card 𝓀[L] - 1) L) :
@@ -104,9 +109,10 @@ theorem frobeniusAlgEquiv_rootsOfUnity [IsUnramified K L]
   exact (map_pow (algebraMap 𝒪[L] L) (teichmullerLift L (a : 𝓀[L]))
     (Nat.card 𝓀[K])).symm
 
-/-- **Arithmetic Frobenius on roots of unity of order prime to the residue characteristic.** In a
-finite unramified Galois extension `L / K`, if `x ^ n = 1` for an `n` invertible in `𝒪[L]`, then
-`Frob x = x ^ q`, where `q` is the cardinality of the residue field of `K`. -/
+/-- *Arithmetic Frobenius on roots of unity of order prime to the residue characteristic.* In a
+finite unramified Galois extension $`L / K`, if $`x^n = 1` for an {lean}`n` invertible in
+$`\mathcal{O}[L]`, then $`\operatorname{Frob}(x) = x^q`, where $`q` is the cardinality of the
+residue field of {lean}`K`. -/
 theorem frobeniusAlgEquiv_apply_of_pow_eq_one [IsUnramified K L] {n : ℕ}
     (hn : IsUnit (n : 𝒪[L])) {x : L} (hx : x ^ n = 1) :
     frobeniusAlgEquiv (K := K) (L := L) x = x ^ Nat.card 𝓀[K] := by
@@ -137,7 +143,7 @@ theorem frobeniusAlgEquiv_apply_of_pow_eq_one [IsUnramified K L] {n : ℕ}
   rwa [AlgEquiv.coe_smul_integerRing, SubmonoidClass.coe_pow] at h'
 
 /-- Iterates of arithmetic Frobenius on a root of unity of order prime to the residue
-characteristic: `(Frob ^ m) x = x ^ q ^ m`. -/
+characteristic: $`\operatorname{Frob}^m(x) = x^{q^m}`. -/
 theorem frobeniusAlgEquiv_pow_apply_of_pow_eq_one [IsUnramified K L] {n : ℕ}
     (hn : IsUnit (n : 𝒪[L])) {x : L} (hx : x ^ n = 1) (m : ℕ) :
     (frobeniusAlgEquiv (K := K) (L := L) ^ m) x = x ^ Nat.card 𝓀[K] ^ m := by
@@ -145,9 +151,9 @@ theorem frobeniusAlgEquiv_pow_apply_of_pow_eq_one [IsUnramified K L] {n : ℕ}
     TauCeti.pow_apply_of_apply_eq_pow (φ := (frobeniusAlgEquiv (K := K) (L := L) : L →+* L))
       (frobeniusAlgEquiv_apply_of_pow_eq_one hn hx) m
 
-/-- **Arithmetic Frobenius on the roots of `X^{q^g} − X`.** In a finite unramified Galois extension
-`L / K`, if `x ^ (q ^ g) = x` for some `g ≠ 0`, then `Frob x = x ^ q`, where `q` is the cardinality
-of the residue field of `K`. -/
+/-- *Arithmetic Frobenius on the roots of $`X^{q^g} - X`.* In a finite unramified Galois extension
+$`L / K`, if $`x^{q^g} = x` for some $`g \ne 0`, then $`\operatorname{Frob}(x) = x^q`, where $`q` is
+the cardinality of the residue field of {lean}`K`. -/
 theorem frobeniusAlgEquiv_apply_of_pow_natCard_pow_eq_self [IsUnramified K L] {g : ℕ} (hg : g ≠ 0)
     {x : L} (hx : x ^ Nat.card 𝓀[K] ^ g = x) :
     frobeniusAlgEquiv (K := K) (L := L) x = x ^ Nat.card 𝓀[K] := by
@@ -160,8 +166,8 @@ theorem frobeniusAlgEquiv_apply_of_pow_natCard_pow_eq_self [IsUnramified K L] {g
   · refine mul_right_cancel₀ hx0 ?_
     rw [one_mul, pow_sub_one_mul (pow_ne_zero g Nat.card_pos.ne'), hx]
 
-/-- Iterates of arithmetic Frobenius on roots of `X^{q^g} − X` (`g ≠ 0`):
-`(Frob ^ m) x = x ^ q ^ m`. -/
+/-- Iterates of arithmetic Frobenius on roots of $`X^{q^g} - X` ($`g \ne 0`):
+$`\operatorname{Frob}^m(x) = x^{q^m}`. -/
 theorem frobeniusAlgEquiv_pow_apply_of_pow_natCard_pow_eq_self [IsUnramified K L] {g : ℕ}
     (hg : g ≠ 0) {x : L} (hx : x ^ Nat.card 𝓀[K] ^ g = x) (m : ℕ) :
     (frobeniusAlgEquiv (K := K) (L := L) ^ m) x = x ^ Nat.card 𝓀[K] ^ m := by
@@ -241,9 +247,10 @@ variable {K L K' L' : Type*}
   [Algebra K L'] [IsScalarTower K K' L'] [Algebra L L'] [IsScalarTower K L L']
   [ValuativeExtension L L']
 
-/-- **Arithmetic Frobenius under base change.** Let `L/K` and `L'/K'` be finite unramified
-extensions with `K ⊆ K'` and `L ⊆ L'`. The arithmetic Frobenius of `L'/K'`, restricted to `L`, is
-the power of the arithmetic Frobenius of `L/K` by the residue degree `f(K'/K)`. -/
+/-- *Arithmetic Frobenius under base change.* Let $`L/K` and $`L'/K'` be finite unramified
+extensions with $`K \subseteq K'` and $`L \subseteq L'`. The arithmetic Frobenius of $`L'/K'`,
+restricted to {lean}`L`, is the power of the arithmetic Frobenius of $`L/K` by the residue degree
+$`f(K'/K)`. -/
 @[simp]
 theorem frobeniusAlgEquiv_restrictScalars_restrictNormal [IsUnramified K L] [IsUnramified K' L'] :
     ((frobeniusAlgEquiv (K := K') (L := L')).restrictScalars K).restrictNormal L =
@@ -289,7 +296,7 @@ variable (K M : Type*) {L : Type*}
   [Algebra K L] [ValuativeExtension K L] [IsGalois K L] [IsUnramified K L]
   [Algebra K M] [Algebra M L] [IsScalarTower K M L]
 
-/-- The arithmetic Frobenius of `L/K` raised to the degree of `M/K` fixes precisely `M`. -/
+/-- The arithmetic Frobenius of $`L/K` raised to the degree of $`M/K` fixes precisely {lean}`M`. -/
 theorem frobeniusAlgEquiv_pow_finrank_apply_eq_self_iff (x : L) :
     (frobeniusAlgEquiv (K := K) ^ finrank K M) x = x ↔ x ∈ (algebraMap M L).range :=
   (frobeniusAlgEquiv (K := K) (L := L)).pow_finrank_apply_eq_self_iff M
@@ -301,8 +308,8 @@ theorem frobeniusAlgEquiv_apply_eq_self_iff (x : L) :
     frobeniusAlgEquiv (K := K) (L := L) x = x ↔ x ∈ (algebraMap K L).range := by
   simpa only [finrank_self, pow_one] using frobeniusAlgEquiv_pow_finrank_apply_eq_self_iff K K x
 
-/-- The arithmetic Frobenius of `L/K`, raised to the degree of `M/K` and viewed as
-an automorphism over `M`. This construction needs no valuation on `M`. -/
+/-- The arithmetic Frobenius of $`L/K`, raised to the degree of $`M/K` and viewed as
+an automorphism over {lean}`M`. This construction needs no valuation on {lean}`M`. -/
 def frobeniusAlgEquivOver : Gal(L/M) :=
   (frobeniusAlgEquiv (K := K) (L := L)).relativeGenerator M
     zpowers_frobeniusAlgEquiv
@@ -312,19 +319,19 @@ def frobeniusAlgEquivOver : Gal(L/M) :=
   (frobeniusAlgEquiv (K := K) (L := L)).relativeGenerator_apply M
     zpowers_frobeniusAlgEquiv a
 
-/-- The fixed points of relative arithmetic Frobenius are the elements coming from `M`. -/
+/-- The fixed points of relative arithmetic Frobenius are the elements coming from {lean}`M`. -/
 theorem frobeniusAlgEquivOver_apply_eq_self_iff (x : L) :
     frobeniusAlgEquivOver K M x = x ↔ x ∈ (algebraMap M L).range :=
   (frobeniusAlgEquiv (K := K) (L := L)).relativeGenerator_apply_eq_self_iff M
     zpowers_frobeniusAlgEquiv x
 
-/-- Arithmetic Frobenius over `M` generates the Galois group over the intermediate field. -/
+/-- Arithmetic Frobenius over {lean}`M` generates the Galois group over the intermediate field. -/
 theorem zpowers_frobeniusAlgEquivOver :
     Subgroup.zpowers (frobeniusAlgEquivOver K M (L := L)) = ⊤ :=
   (frobeniusAlgEquiv (K := K) (L := L)).zpowers_relativeGenerator M
     zpowers_frobeniusAlgEquiv
 
-/-- The order of arithmetic Frobenius over `M` is the degree of the top step of the tower. -/
+/-- The order of arithmetic Frobenius over {lean}`M` is the degree of the top step of the tower. -/
 theorem orderOf_frobeniusAlgEquivOver :
     orderOf (frobeniusAlgEquivOver K M (L := L)) = finrank M L :=
   (frobeniusAlgEquiv (K := K) (L := L)).orderOf_relativeGenerator M

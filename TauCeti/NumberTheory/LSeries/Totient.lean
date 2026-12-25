@@ -9,18 +9,22 @@ public import Mathlib.NumberTheory.LSeries.Dirichlet
 import TauCeti.Analysis.PSeries
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet series of Euler's totient
 
-The series of the canonical `Nat.totient` coefficients converges absolutely exactly on
-`Re s > 2`, where its sum is `ζ(s - 1) / ζ(s)`; at `s = 3` this is the real series
-`∑ φ(m) / m³ = ζ(2) / ζ(3)` (`TauCeti.ofReal_tsum_totient_div_cube`), whose tail after `M` is
-at most `2 / (M + 1)` (`TauCeti.abs_tsum_totient_div_cube_sub_le`). The divisor identity
-`∑ d ∣ n, φ(d) = n` turns its convolution with the constant-one sequence into the identity
-sequence.
+The series of the canonical {name}`Nat.totient` coefficients converges absolutely exactly on
+$`\operatorname{Re} s > 2`, where its sum is $`\zeta(s - 1) / \zeta(s)`; at $`s = 3` this is the
+real series $`\sum_m \varphi(m) / m^3 = \zeta(2) / \zeta(3)`
+({forward}`TauCeti.ofReal_tsum_totient_div_cube`), whose tail after $`M` is at most $`2 / (M + 1)`
+({forward}`TauCeti.abs_tsum_totient_div_cube_sub_le`). The divisor identity
+$`\sum_{d \mid n} \varphi(d) = n` turns its convolution with the constant-one sequence into the
+identity sequence.
 
-The quotient argument is adapted from `LSeries_totient_eq` in
+The quotient argument is adapted from the source's lemma identifying the totient L-series in
 [Arend Mellendijk and the PNT+ contributors, Prime Number Theorem and More][PNT].
 The exact convergence boundary follows from the same convolution identity and translation
 of Dirichlet series, rather than an additional estimate on primes.
@@ -49,7 +53,7 @@ private theorem totient_convolution_one :
   simp only [hf]
   rw [← Nat.cast_sum, Nat.sum_totient]
 
-/-- The totient Dirichlet series converges absolutely exactly on `Re s > 2`. -/
+/-- The totient Dirichlet series converges absolutely exactly on $`\operatorname{Re} s > 2`. -/
 theorem LSeriesSummable_totient_iff {s : ℂ} :
     LSeriesSummable (fun n ↦ (n.totient : ℂ)) s ↔ 2 < s.re := by
   constructor
@@ -77,7 +81,8 @@ theorem abscissaOfAbsConv_totient :
   mod_cast LSeries.abscissaOfAbsConv_eq_of_LSeriesSummable_iff fun _ ↦
     LSeriesSummable_totient_iff
 
-/-- The totient Dirichlet series has sum `ζ(s - 1) / ζ(s)` on `Re s > 2`. -/
+/-- The totient Dirichlet series has sum $`\zeta(s - 1) / \zeta(s)` on $`\operatorname{Re} s > 2`.
+-/
 theorem LSeriesHasSum_totient {s : ℂ} (hs : 2 < s.re) :
     LSeriesHasSum (fun n ↦ (n.totient : ℂ)) s
       (riemannZeta (s - 1) / riemannZeta s) := by
@@ -97,31 +102,35 @@ theorem LSeriesHasSum_totient {s : ℂ} (hs : 2 < s.re) :
   refine LSeriesHasSum_iff.mpr ⟨hf, ?_⟩
   exact (eq_div_iff (riemannZeta_ne_zero_of_one_lt_re hs1)).mpr heq
 
-/-- The totient Dirichlet series is `ζ(s - 1) / ζ(s)` on `Re s > 2`. -/
+/-- The totient Dirichlet series is $`\zeta(s - 1) / \zeta(s)` on $`\operatorname{Re} s > 2`. -/
 theorem LSeries_totient {s : ℂ} (hs : 2 < s.re) :
     _root_.LSeries (fun n ↦ (n.totient : ℂ)) s = riemannZeta (s - 1) / riemannZeta s :=
   (LSeriesHasSum_totient hs).LSeries_eq
 
-/-- The terms of the totient Dirichlet series at `s = 3` are the real numbers `φ(m) / m³`. -/
+/-- The terms of the totient Dirichlet series at $`s = 3` are the real numbers $`\varphi(m) / m^3`.
+-/
 private theorem term_totient_three (m : ℕ) :
     LSeries.term (fun n ↦ (n.totient : ℂ)) 3 m = (((m.totient : ℝ) / m ^ 3 : ℝ) : ℂ) := by
   rcases eq_or_ne m 0 with rfl | hm
   · simp
   simp [LSeries.term_of_ne_zero hm]
 
-/-- The real series `∑ φ(m) / m³` converges: it is the totient Dirichlet series at `s = 3`. -/
+/-- The real series $`\sum_m \varphi(m) / m^3` converges: it is the totient Dirichlet series at
+$`s = 3`. -/
 theorem summable_totient_div_cube : Summable fun m : ℕ ↦ (m.totient : ℝ) / m ^ 3 :=
   Complex.summable_ofReal.mp <|
     (LSeriesSummable_totient_iff.mpr (by norm_num : 2 < (3 : ℂ).re)).congr term_totient_three
 
-/-- `∑ φ(m) / m³ = ζ(2) / ζ(3)`: the totient Dirichlet series at `s = 3`, as a real series. -/
+/-- $`\sum_m \varphi(m) / m^3 = \zeta(2) / \zeta(3)`: the totient Dirichlet series at $`s = 3`, as a
+real series. -/
 theorem ofReal_tsum_totient_div_cube :
     ((∑' m : ℕ, (m.totient : ℝ) / m ^ 3 : ℝ) : ℂ) = riemannZeta 2 / riemannZeta 3 := by
   rw [Complex.ofReal_tsum, ← tsum_congr term_totient_three, ← LSeries,
     LSeries_totient (by norm_num), show (3 : ℂ) - 1 = 2 by norm_num]
 
 open Finset in
-/-- The tail of `∑ φ(m) / m³` after `m = M` is at most `2 / (M + 1)`, since `φ(m) / m³ ≤ 1 / m²`. -/
+/-- The tail of $`\sum_m \varphi(m) / m^3` after $`m = M` is at most $`2 / (M + 1)`, since
+$`\varphi(m) / m^3 \le 1 / m^2`. -/
 theorem abs_tsum_totient_div_cube_sub_le (M : ℕ) :
     |∑' m : ℕ, (m.totient : ℝ) / m ^ 3 - ∑ m ∈ Icc 1 M, (m.totient : ℝ) / m ^ 3| ≤ 2 / (M + 1) := by
   have hs := summable_totient_div_cube

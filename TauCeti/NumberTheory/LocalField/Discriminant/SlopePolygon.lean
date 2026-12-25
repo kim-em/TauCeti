@@ -10,41 +10,48 @@ public import TauCeti.NumberTheory.LocalField.Discriminant.Integral
 public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 import Mathlib.FieldTheory.Normal.Closure
 import TauCeti.FieldTheory.Galois.SubfieldDictionary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slope polygon of a finite separable local-field extension
 
-For a finite separable extension `L/K` of a nonarchimedean local field `K`, taking at each degree
-`n : ℕ` the infimum of `δ(E/K)` over intermediate fields `E` with `[E : K] = n` and taking the
-lower convex envelope defines `TauCeti.slopePolygon K L : ℕ → WithTop ℝ`. Inside any finite Galois
-overfield `M/K`, the fixed subfields of `G^u H` realize the supporting lines of slope `u + 1` at
-`embeddingOrbitCount K L M u`.
+For a finite separable extension $`L/K` of a nonarchimedean local field $`K`, taking at each degree
+$`n : \mathbb{N}` the infimum of $`\delta(E/K)` over intermediate fields $`E` with $`[E : K] = n`
+and taking the lower convex envelope defines {forward}`TauCeti.slopePolygon` $`K` $`L` of type
+{lean}`ℕ → WithTop ℝ`. Inside any finite Galois overfield $`M/K`, the fixed subfields of $`G^u H`
+realize the supporting lines of slope $`u + 1` at $`\operatorname{embeddingOrbitCount}(K, L, M, u)`.
 
 ## Main definitions
 
-* `TauCeti.slopePolygon K L`: lower convex envelope of subextension discriminant exponents.
+* {forward}`TauCeti.slopePolygon` $`K` $`L`: lower convex envelope of subextension discriminant
+  exponents.
 
 ## Main results
 
-* `TauCeti.isConvexSeq_slopePolygon`, `TauCeti.le_slopePolygon`,
-  `TauCeti.slopePolygon_ne_top_iff`, `TauCeti.slopePolygon_eq_top_iff`, `TauCeti.slopePolygon_one`,
-  `TauCeti.slopePolygon_finrank`, `TauCeti.slopePolygon_le_discriminantExponent`,
-  `TauCeti.slopePolygon_le_of_tower`, `TauCeti.slopePolygon_eq_of_algEquiv`.
-* `TauCeti.slopePolygon_embeddingOrbitCount`, `TauCeti.isSupportingLine_slopePolygon_add_one`,
-  `TauCeti.slopePolygon_eq_of_embeddingOrbitCount_eq`,
-  `TauCeti.slopePolygon_of_index_lowerRamificationGroup_sup_le`.
-* `TauCeti.slopePolygon_of_le_inertiaDegree`,
-  `TauCeti.slopePolygon_of_inertiaDegree_le_of_le_mul_tameRamificationIndex`.
+* {forward}`TauCeti.isConvexSeq_slopePolygon`, {forward}`TauCeti.le_slopePolygon`,
+  {forward}`TauCeti.slopePolygon_ne_top_iff`, {forward}`TauCeti.slopePolygon_eq_top_iff`,
+  {forward}`TauCeti.slopePolygon_one`, {forward}`TauCeti.slopePolygon_finrank`,
+  {forward}`TauCeti.slopePolygon_le_discriminantExponent`,
+  {forward}`TauCeti.slopePolygon_le_of_tower`, {forward}`TauCeti.slopePolygon_eq_of_algEquiv`.
+* {forward}`TauCeti.slopePolygon_embeddingOrbitCount`,
+  {forward}`TauCeti.isSupportingLine_slopePolygon_add_one`,
+  {forward}`TauCeti.slopePolygon_eq_of_embeddingOrbitCount_eq`,
+  {forward}`TauCeti.slopePolygon_of_index_lowerRamificationGroup_sup_le`.
+* {forward}`TauCeti.slopePolygon_of_le_inertiaDegree`,
+  {forward}`TauCeti.slopePolygon_of_inertiaDegree_le_of_le_mul_tameRamificationIndex`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1, Proposition 4, and Chapter IV, §3.
-* P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0*,
-  in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, Appendix, §A.6.
-* J. W. Jones and D. P. Roberts, *A database of local fields*, J. Symbolic Comput. 41 (2006),
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1, Proposition 4, and Chapter IV,
+  §3.
+* P. Deligne, _Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0_,
+  in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, Appendix, §A.6.
+* J. W. Jones and D. P. Roberts, _A database of local fields_, J. Symbolic Comput. 41 (2006),
   80–97 (arXiv:math/0309309), §3.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, local-field knowl
-  `lf.slopes` (<https://www.lmfdb.org/knowledge/show/lf.slopes>).
+* The LMFDB Collaboration, _The L-functions and modular forms database_, local-field knowl
+  [lf.slopes](https://www.lmfdb.org/knowledge/show/lf.slopes).
 -/
 
 public section
@@ -62,9 +69,10 @@ variable (K L : Type*)
   [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [Field L] [Algebra K L]
 
-/-- The **slope polygon** of a finite separable extension `L/K` of a nonarchimedean local field `K`:
-the lower convex envelope of the minimal discriminant exponent among intermediate fields `E` of
-`L/K` of each degree `n = [E : K]`, equipped with their canonical local-field structures. -/
+/-- The *slope polygon* of a finite separable extension $`L/K` of a nonarchimedean local field
+{lean}`K`: the lower convex envelope of the minimal discriminant exponent among intermediate fields
+$`E` of $`L/K` of each degree $`n = [E : K]`, equipped with their canonical local-field structures.
+-/
 def slopePolygon [Module.Finite K L] [Algebra.IsSeparable K L] : ℕ → WithTop ℝ :=
   lowerConvexEnvelope fun n =>
     ⨅ (E : IntermediateField K L) (_ : Module.finrank K E = n),
@@ -75,7 +83,8 @@ def slopePolygon [Module.Finite K L] [Algebra.IsSeparable K L] : ℕ → WithTop
       letI := finiteIntermediateField_valuativeExtension K L E
       (((discriminantExponent K E : ℕ) : ℝ) : WithTop ℝ)
 
-/-- Defining formula for `slopePolygon` as a lower convex envelope over intermediate fields. -/
+/-- Defining formula for {name}`slopePolygon` as a lower convex envelope over intermediate fields.
+-/
 theorem slopePolygon_def [Module.Finite K L] [Algebra.IsSeparable K L] :
     slopePolygon K L =
       lowerConvexEnvelope fun n =>
@@ -180,13 +189,13 @@ private theorem subextensionPointHeight_one [Module.Finite K L] [Algebra.IsSepar
     exact (discriminantExponent_eq_zero_iff K K).2 (isUnramified_of_finrank_eq_one (by simp))
   simpa [IntermediateField.finrank_bot, hdisc] using subextensionPointHeight_le K L ⊥
 
-/-- The slope polygon of `L/K` is a convex height sequence. -/
+/-- The slope polygon of $`L/K` is a convex height sequence. -/
 theorem isConvexSeq_slopePolygon [Module.Finite K L] [Algebra.IsSeparable K L] :
     IsConvexSeq (slopePolygon K L) := isConvexSeq_lowerConvexEnvelope _
 
-/-- **Universal property of `slopePolygon`.** Any convex height sequence `g` bounded above by
-`δ(E/K)` at `[E : K]` for every intermediate field `E` of `L/K` (with its local-field structure
-extending `K`) lies everywhere below `slopePolygon K L`. -/
+/-- *Universal property of {name}`slopePolygon`.* Any convex height sequence {lean}`g` bounded above
+by $`\delta(E/K)` at $`[E : K]` for every intermediate field $`E` of $`L/K` (with its local-field
+structure extending {lean}`K`) lies everywhere below {lean}`slopePolygon K L`. -/
 theorem le_slopePolygon [Module.Finite K L] [Algebra.IsSeparable K L]
     {g : ℕ → WithTop ℝ} (hg : IsConvexSeq g)
     (hbound : ∀ (E : IntermediateField K L) [ValuativeRel E] [TopologicalSpace E]
@@ -196,26 +205,28 @@ theorem le_slopePolygon [Module.Finite K L] [Algebra.IsSeparable K L]
   le_lowerConvexEnvelope hg fun _ ↦ le_subextensionPointHeight K L fun E hE ↦
     withIntermediateFieldLocalField K L E fun h ↦ hE ▸ h ▸ hbound E
 
-/-- Every height of `slopePolygon K L` is nonnegative. -/
+/-- Every height of {lean}`slopePolygon K L` is nonnegative. -/
 theorem slopePolygon_nonneg [Module.Finite K L] [Algebra.IsSeparable K L] (n : ℕ) :
     (0 : WithTop ℝ) ≤ slopePolygon K L n := by
   simpa [slopePolygon_eq_lowerConvexEnvelope] using le_lowerConvexEnvelope (isConvexSeq_affine 0 0)
     (isSupportingLine_iff_forall.1 (isSupportingLine_zero_subextensionPointHeight K L)) n
 
-/-- At index `0`, no subfield has degree `0`, so `slopePolygon K L 0 = ⊤`. -/
+/-- At index $`0`, no subfield has degree $`0`, so {lean}`slopePolygon K L 0 = ⊤`. -/
 @[simp]
 theorem slopePolygon_zero [Module.Finite K L] [Algebra.IsSeparable K L] :
     slopePolygon K L 0 = ⊤ :=
   lowerConvexEnvelope_eq_top_of_forall_le fun _ hi ↦
     Nat.eq_zero_of_le_zero hi ▸ subextensionPointHeight_zero K L
 
-/-- Beyond `[L : K]`, no subfield of `L/K` has degree `n`, so `slopePolygon K L n = ⊤`. -/
+/-- Beyond $`[L : K]`, no subfield of $`L/K` has degree {lean}`n`, so
+{lean}`slopePolygon K L n = ⊤`. -/
 theorem slopePolygon_eq_top_of_finrank_lt [Module.Finite K L] [Algebra.IsSeparable K L]
     {n : ℕ} (hn : Module.finrank K L < n) : slopePolygon K L n = ⊤ :=
   lowerConvexEnvelope_eq_top_of_forall_ge fun _ hk ↦
     subextensionPointHeight_eq_top_of_finrank_lt K L (hn.trans_le hk)
 
-/-- At abscissa `1`, the base field `K` has discriminant exponent `0`, so `slopePolygon K L 1 = 0`.
+/-- At abscissa $`1`, the base field {lean}`K` has discriminant exponent $`0`, so
+{lean}`slopePolygon K L 1 = 0`.
 -/
 @[simp]
 theorem slopePolygon_one [Module.Finite K L] [Algebra.IsSeparable K L] :
@@ -224,7 +235,7 @@ theorem slopePolygon_one [Module.Finite K L] [Algebra.IsSeparable K L] :
       (isAdmissible_subextensionPointHeight K L) fun _ hn ↦
         Nat.lt_one_iff.1 hn ▸ subextensionPointHeight_zero K L, subextensionPointHeight_one]
 
-/-- The finite domain of `slopePolygon K L` is the integer interval `[1, [L : K]]`. -/
+/-- The finite domain of {lean}`slopePolygon K L` is the integer interval $`[1, [L : K]]`. -/
 theorem slopePolygon_ne_top_iff [Module.Finite K L] [Algebra.IsSeparable K L] {n : ℕ} :
     slopePolygon K L n ≠ ⊤ ↔ 1 ≤ n ∧ n ≤ Module.finrank K L := by
   refine ⟨fun hn ↦ ⟨Nat.pos_of_ne_zero fun h ↦ hn (h ▸ slopePolygon_zero K L),
@@ -238,15 +249,15 @@ theorem slopePolygon_ne_top_iff [Module.Finite K L] [Algebra.IsSeparable K L] {n
   exact (isConvexSeq_slopePolygon K L).ne_top_of_le_of_le (by simp)
     (ne_top_of_le_ne_top WithTop.coe_ne_top hfin_le) h1 hle
 
-/-- `slopePolygon K L n = ⊤` if and only if `n = 0` or `[L : K] < n`. -/
+/-- {lean}`slopePolygon K L n = ⊤` if and only if $`n = 0` or $`[L : K] < n`. -/
 @[simp]
 theorem slopePolygon_eq_top_iff [Module.Finite K L] [Algebra.IsSeparable K L] {n : ℕ} :
     slopePolygon K L n = ⊤ ↔ n = 0 ∨ Module.finrank K L < n := by
   rw [← not_iff_not, not_or, not_lt, ← ne_eq, ← ne_eq, ← Nat.one_le_iff_ne_zero]
   exact slopePolygon_ne_top_iff K L
 
-/-- In a tower `L/E/K` where `E/K` is a compatible local-field extension, `slopePolygon K L` at
-`[E : K]` is bounded above by `δ(E/K)`. -/
+/-- In a tower $`L/E/K` where $`E/K` is a compatible local-field extension, {lean}`slopePolygon K L`
+at $`[E : K]` is bounded above by $`\delta(E/K)`. -/
 theorem slopePolygon_le_discriminantExponent (E : Type*)
     [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
     [Algebra K E] [ValuativeExtension K E] [Algebra E L] [IsScalarTower K E L]
@@ -263,7 +274,8 @@ theorem slopePolygon_le_discriminantExponent (E : Type*)
   exact (lowerConvexEnvelope_le (isAdmissible_subextensionPointHeight K L) _).trans
     (subextensionPointHeight_le K L _)
 
-/-- In a tower `L/E/K` of finite separable extensions, `slopePolygon K L ≤ slopePolygon K E`. -/
+/-- In a tower $`L/E/K` of finite separable extensions, {lean}`slopePolygon K L ≤ slopePolygon K E`.
+-/
 theorem slopePolygon_le_of_tower (E : Type*) [Field E] [Algebra K E] [Algebra E L]
     [IsScalarTower K E L] [Module.Finite K E] [Algebra.IsSeparable K E]
     [Module.Finite K L] [Algebra.IsSeparable K L] :
@@ -271,7 +283,7 @@ theorem slopePolygon_le_of_tower (E : Type*) [Field E] [Algebra K E] [Algebra E 
   le_slopePolygon K E (isConvexSeq_slopePolygon K L) fun F _ _ _ _ _ ↦
     slopePolygon_le_discriminantExponent K L F
 
-/-- At the top abscissa `[L : K]`, `slopePolygon K L [L : K] = δ(L/K)`. -/
+/-- At the top abscissa $`[L : K]`, $`\operatorname{slopePolygon}(K, L, [L : K]) = \delta(L/K)`. -/
 @[simp]
 theorem slopePolygon_finrank [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [ValuativeExtension K L] [Module.Finite K L] [Algebra.IsSeparable K L] :
@@ -298,7 +310,7 @@ private theorem subextensionPointHeight_le_of_algEquiv {L' : Type*} [Field L'] [
         ← (E.equivMap e.symm.toAlgHom).symm.toLinearEquiv.finrank_eq.trans hE]
       exact subextensionPointHeight_le K L _
 
-/-- `slopePolygon K L` is invariant under `K`-algebra equivalence of extensions. -/
+/-- {lean}`slopePolygon K L` is invariant under {lean}`K`-algebra equivalence of extensions. -/
 theorem slopePolygon_eq_of_algEquiv {L' : Type*} [Field L'] [Algebra K L']
     [Module.Finite K L] [Algebra.IsSeparable K L] (e : L ≃ₐ[K] L') :
     slopePolygon K L =
@@ -394,9 +406,9 @@ private theorem exists_intermediateField_eq_orbitIntegral [Module.Finite K L]
     embeddingOrbitCount_def K L M ⟨max t (-1), le_max_right t (-1)⟩, hemb, ← sup_assoc,
     sup_eq_left.2 (upperRamificationGroup_antitone K M hle)]
 
-/-- **Explicit vertex heights of the slope polygon.** At every `u : RamificationIndexDomain`,
-`slopePolygon K L (embeddingOrbitCount K L M u)` equals the truncated upper-index discriminant
-integral `∫_{-1}^u ([G : G^u H] - [G : G^t H]) dt`. -/
+/-- *Explicit vertex heights of the slope polygon.* At every {lean}`u : RamificationIndexDomain`,
+{lean}`slopePolygon K L (embeddingOrbitCount K L M u)` equals the truncated upper-index discriminant
+integral $`\int_{-1}^u ([G : G^u H] - [G : G^t H])\, dt`. -/
 theorem slopePolygon_embeddingOrbitCount [Module.Finite K L] [Algebra.IsSeparable K L]
     (u : RamificationIndexDomain) :
     slopePolygon K L (embeddingOrbitCount K L M u) =
@@ -411,9 +423,9 @@ theorem slopePolygon_embeddingOrbitCount [Module.Finite K L] [Algebra.IsSeparabl
   exact (lowerConvexEnvelope_le (isAdmissible_subextensionPointHeight K L) _).trans
     (subextensionPointHeight_le K L E_u)
 
-/-- For every `u : RamificationIndexDomain`, the affine line of slope `u + 1` passing through
-`(embeddingOrbitCount K L M u, (slopePolygon K L (embeddingOrbitCount K L M u)).untop₀)` supports
-`slopePolygon K L` from below. -/
+/-- For every {lean}`u : RamificationIndexDomain`, the affine line of slope $`u + 1` passing through
+{lean}`(embeddingOrbitCount K L M u, (slopePolygon K L (embeddingOrbitCount K L M u)).untop₀)`
+supports {lean}`slopePolygon K L` from below. -/
 theorem isSupportingLine_slopePolygon_add_one [Module.Finite K L] [Algebra.IsSeparable K L]
     (u : RamificationIndexDomain) :
     IsSupportingLine (slopePolygon K L) ((u : ℝ) + 1)
@@ -424,9 +436,9 @@ theorem isSupportingLine_slopePolygon_add_one [Module.Finite K L] [Algebra.IsSep
       (isAdmissible_subextensionPointHeight K L)).isSupportingLine_iff]
   exact isSupportingLine_subextensionPointHeight_add_one K L M u
 
-/-- Endpoint-integral calculation for `slopePolygon_eq_of_embeddingOrbitCount_eq`: when
-`embeddingOrbitCount K L M` is constant on `(u, u']` (`u ≤ u'`), the vertex at `u'` lies on the
-supporting line of slope `u + 1` through the vertex at `u`. -/
+/-- Endpoint-integral calculation for {forward}`slopePolygon_eq_of_embeddingOrbitCount_eq`: when
+{lean}`embeddingOrbitCount K L M` is constant on $`(u, u']` ($`u \le u'`), the vertex at {lean}`u'`
+lies on the supporting line of slope $`u + 1` through the vertex at {lean}`u`. -/
 private theorem slopePolygon_embeddingOrbitCount_eq_of_forall_eq [Module.Finite K L]
     [Algebra.IsSeparable K L] {u u' : RamificationIndexDomain} (huu' : u ≤ u')
     (hconst : ∀ v : RamificationIndexDomain, u < v → v ≤ u' →
@@ -455,9 +467,9 @@ private theorem slopePolygon_embeddingOrbitCount_eq_of_forall_eq [Module.Finite 
       (intervalIntegrable_const_sub_embeddingOrbitCount K L M _ (-1) u),
     intervalIntegral.integral_const, smul_eq_mul, sub_neg_eq_add, add_comm]
 
-/-- **The slope-polygon theorem.** If `embeddingOrbitCount K L M v` is constant for `v ∈ (u, u']`,
-then `slopePolygon K L` is affine of slope `u + 1` on `[embeddingOrbitCount K L M u,
-embeddingOrbitCount K L M u']`. -/
+/-- *The slope-polygon theorem.* If $`\operatorname{embeddingOrbitCount}(K, L, M, v)` is constant
+for $`v \in (u, u']`, then {lean}`slopePolygon K L` is affine of slope $`u + 1` on
+{lean}`Set.Icc (embeddingOrbitCount K L M u) (embeddingOrbitCount K L M u')`. -/
 theorem slopePolygon_eq_of_embeddingOrbitCount_eq [Module.Finite K L]
     [Algebra.IsSeparable K L] {u u' : RamificationIndexDomain}
     (hconst : ∀ v : RamificationIndexDomain, u < v → v ≤ u' →
@@ -485,10 +497,11 @@ theorem slopePolygon_eq_of_embeddingOrbitCount_eq [Module.Finite K L]
       le_antisymm (hn'.trans (embeddingOrbitCount_mono K L M hu'u.le)) hn
     simp
 
-/-- On each Herbrand step `(φ_{M/K}(j), φ_{M/K}(j + 1)]` (`j : ℕ`), `slopePolygon K L` is affine
-of slope `φ_{M/K}(j) + 1` between `[G : G_j H]` and `[G : G_{j + 1} H]`. For `j ≥ 1`, whenever
-this step has a strict increase `[G : G_j H] < [G : G_{j + 1} H]`, `φ_{M/K}(j) + 1` is an Artin
-slope appearing in `artinSlopeList K L M`. -/
+/-- On each Herbrand step $`(\varphi_{M/K}(j), \varphi_{M/K}(j + 1)]` ($`j : \mathbb{N}`),
+{lean}`slopePolygon K L` is affine of slope $`\varphi_{M/K}(j) + 1` between $`[G : G_j H]` and
+$`[G : G_{j + 1} H]`. For $`j \ge 1`, whenever this step has a strict increase
+$`[G : G_j H] < [G : G_{j + 1} H]`, $`\varphi_{M/K}(j) + 1` is an Artin slope appearing in
+{lean}`artinSlopeList K L M`. -/
 theorem slopePolygon_of_index_lowerRamificationGroup_sup_le [Module.Finite K L]
     [Algebra.IsSeparable K L] (j : ℕ) {n : ℕ}
     (hn₁ : (lowerRamificationGroup K M j ⊔ embeddingSubgroup K L M).index ≤ n)
@@ -525,8 +538,8 @@ variable (K : Type u) (L : Type v)
 
 omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L] in
-/-- Embeds `L/K` into its finite Galois normal closure inside `AlgebraicClosure K`, equipped with
-its canonical local-field structure. -/
+/-- Embeds $`L/K` into its finite Galois normal closure inside {lean}`AlgebraicClosure K`, equipped
+with its canonical local-field structure. -/
 private theorem withGaloisOverfield {P : Prop}
     (h : ∀ (M : Type u) [Field M] [ValuativeRel M] [TopologicalSpace M]
       [IsNonarchimedeanLocalField M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
@@ -543,8 +556,8 @@ private theorem withGaloisOverfield {P : Prop}
   have := finiteIntermediateField_valuativeExtension K Ω M
   exact h M
 
-/-- **The unramified segment of the slope polygon.** On `[1, f(L/K)]`, `slopePolygon K L` vanishes
-identically (slope `0`). -/
+/-- *The unramified segment of the slope polygon.* On $`[1, f(L/K)]`, {lean}`slopePolygon K L`
+vanishes identically (slope $`0`). -/
 theorem slopePolygon_of_le_inertiaDegree {n : ℕ}
     (hn₁ : 1 ≤ n) (hn₂ : n ≤ inertiaDegree K L) : slopePolygon K L n = 0 :=
   withGaloisOverfield K L fun M _ _ _ _ _ _ _ _ _ _ ↦ by
@@ -555,8 +568,8 @@ theorem slopePolygon_of_le_inertiaDegree {n : ℕ}
           (Subtype.coe_lt_coe.2 hv₁) (Subtype.coe_le_coe.2 hv₂))
       n (by simpa using hn₁) (by simpa using hn₂)
 
-/-- **The tame segment of the slope polygon.** On `[f(L/K), f(L/K) · ε(L/K)]`, `slopePolygon K L`
-has slope `1` and equals `n - f(L/K)`. -/
+/-- *The tame segment of the slope polygon.* On $`[f(L/K), f(L/K) \cdot \varepsilon(L/K)]`,
+{lean}`slopePolygon K L` has slope $`1` and equals $`n - f(L/K)`. -/
 theorem slopePolygon_of_inertiaDegree_le_of_le_mul_tameRamificationIndex {n : ℕ}
     (hn₁ : inertiaDegree K L ≤ n) (hn₂ : n ≤ inertiaDegree K L * tameRamificationIndex K L) :
     slopePolygon K L n = (((n : ℝ) - inertiaDegree K L : ℝ) : WithTop ℝ) :=

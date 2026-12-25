@@ -18,36 +18,44 @@ import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
 import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 import TauCeti.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ring of integers of an extension of local fields is a finite free module
 
-Let `L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
-sense of `ValuativeExtension K L`. This file proves that `𝒪[L]` is a free `𝒪[K]`-module of finite
-rank `[L : K]`, and in particular that `L/K` is finite: no finiteness of `L/K` is assumed anywhere
-below. This is the basic structural fact about integers in local field extensions: it makes
-`𝒪[L]` a lattice in the `K`-vector space `L`, so that ramification index and inertia degree can
-be read off from `𝒪[L] / 𝓂[K] 𝒪[L]`, whose `𝓀[K]`-dimension is `[L : K]`, leading to the
-formula `e * f = [L : K]`. It also identifies `L` as the fraction field of `𝒪[L]` obtained by
-inverting only the nonzero elements of `𝒪[K]`.
+Let $`L/K` be an extension of nonarchimedean local fields whose valuations are compatible, in the
+sense of {name}`ValuativeExtension` applied to $`K` and $`L`. This file proves that
+$`\mathcal{O}[L]` is a free $`\mathcal{O}[K]`-module of finite rank $`[L : K]`, and in particular
+that $`L/K` is finite: no finiteness of $`L/K` is assumed anywhere below. This is the basic
+structural fact about integers in local field extensions: it makes $`\mathcal{O}[L]` a lattice in
+the $`K`-vector space $`L`, so that ramification index and inertia degree can be read off from
+$`\mathcal{O}[L] / \mathcal{m}[K] \mathcal{O}[L]`, whose $`\mathcal{k}[K]`-dimension is $`[L : K]`,
+leading to the formula $`e \cdot f = [L : K]`. It also identifies $`L` as the fraction field of
+$`\mathcal{O}[L]` obtained by inverting only the nonzero elements of $`\mathcal{O}[K]`.
 
 ## Main results
 
-* `TauCeti.integerRingModuleFinite`: `𝒪[L]` is a finite `𝒪[K]`-module.
-* `TauCeti.integerRingModuleFree`: `𝒪[L]` is a free `𝒪[K]`-module.
-* `TauCeti.isLocalization_integerRing`: `L` is the localization of `𝒪[L]` at the image of the
-  nonzero elements of `𝒪[K]`.
-* `TauCeti.finrank_integerRing`: the rank of `𝒪[L]` over `𝒪[K]` is `[L : K]`.
-* `TauCeti.integerRingIsQuadraticExtension`: `𝒪[L]` is a quadratic extension of `𝒪[K]` when
-  `L/K` is quadratic.
-* `TauCeti.finite_of_valuativeExtension`: `L` is a finite extension of `K`.
-* `TauCeti.ramificationIndex_eq_ramificationIdx_integralClosure`: the intrinsic ramification
-  index agrees with the ideal-theoretic index in the integral closure of `𝒪[K]` in `L`.
+* {forward}`TauCeti.integerRingModuleFinite`: $`\mathcal{O}[L]` is a finite
+  $`\mathcal{O}[K]`-module.
+* {forward}`TauCeti.integerRingModuleFree`: $`\mathcal{O}[L]` is a free $`\mathcal{O}[K]`-module.
+* {forward}`TauCeti.isLocalization_integerRing`: $`L` is the localization of $`\mathcal{O}[L]` at
+  the image of the nonzero elements of $`\mathcal{O}[K]`.
+* {forward}`TauCeti.finrank_integerRing`: the rank of $`\mathcal{O}[L]` over $`\mathcal{O}[K]` is
+  $`[L : K]`.
+* {forward}`TauCeti.integerRingIsQuadraticExtension`: $`\mathcal{O}[L]` is a quadratic extension of
+  $`\mathcal{O}[K]` when $`L/K` is quadratic.
+* {forward}`TauCeti.finite_of_valuativeExtension`: $`L` is a finite extension of $`K`.
+* {forward}`TauCeti.ramificationIndex_eq_ramificationIdx_integralClosure`: the intrinsic
+  ramification index agrees with the ideal-theoretic index in the integral closure of
+  $`\mathcal{O}[K]` in $`L`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §4, Proposition 10, and Chapter II, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §4, Proposition 10, and Chapter II,
+  §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
 -/
 
 public section
@@ -61,8 +69,9 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- The reduction `𝒪[L] / 𝓂[K] 𝒪[L]` is finite: `𝓂[K] 𝒪[L]` is a nonzero ideal of `𝒪[L]`, which
-has finite quotients. -/
+/-- The reduction $`\mathcal{O}[L] / \mathcal{m}[K] \mathcal{O}[L]` is finite:
+$`\mathcal{m}[K] \mathcal{O}[L]` is a nonzero ideal of $`\mathcal{O}[L]`, which has finite
+quotients. -/
 theorem finite_quotient_maximalIdeal_smul_integerRing :
     Finite (𝒪[L] ⧸ (𝓂[K] • ⊤ : Submodule 𝒪[K] 𝒪[L])) := by
   set J := 𝓂[K].map (algebraMap 𝒪[K] 𝒪[L])
@@ -90,12 +99,12 @@ instance integerRingModuleFinite : Module.Finite 𝒪[K] 𝒪[L] := by
 
 /-- The ring of integers of an extension of nonarchimedean local fields is a free module over the
 ring of integers of the base: it is finite and torsion-free over the principal ideal domain
-`𝒪[K]`. -/
+$`\mathcal{O}[K]`. -/
 instance integerRingModuleFree : Module.Free 𝒪[K] 𝒪[L] :=
   Module.free_of_finite_type_torsion_free'
 
-/-- Every element of `L` is carried into `𝒪[L]` by a nonzero element of `𝒪[K]`: a large enough
-power of a uniformizer of `K` will do. -/
+/-- Every element of {lean}`L` is carried into $`\mathcal{O}[L]` by a nonzero element of
+$`\mathcal{O}[K]`: a large enough power of a uniformizer of {lean}`K` will do. -/
 theorem exists_algebraMap_mul_mem_integerRing (x : L) :
     ∃ a : 𝒪[K], a ≠ 0 ∧ algebraMap K L a * x ∈ 𝒪[L] := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -114,7 +123,8 @@ theorem exists_algebraMap_mul_mem_integerRing (x : L) :
   have hn : (0 : ℤ) ≤ n + (normalizedValuation L (Units.mk0 x hx)).toAdd := by omega
   nlinarith
 
-/-- `L` is the localization of `𝒪[L]` at the image of the nonzero elements of `𝒪[K]`. -/
+/-- {lean}`L` is the localization of $`\mathcal{O}[L]` at the image of the nonzero elements of
+$`\mathcal{O}[K]`. -/
 theorem isLocalization_integerRing :
     IsLocalization (Algebra.algebraMapSubmonoid 𝒪[L] (nonZeroDivisors 𝒪[K])) L where
   map_units := by
@@ -131,7 +141,7 @@ theorem isLocalization_integerRing :
     rw [Valuation.HasExtension.val_algebraMap, mul_comm]
   exists_of_eq {x y} h := ⟨1, by simpa using Subtype.ext h⟩
 
-/-- The rank of `𝒪[L]` as a free `𝒪[K]`-module is the degree `[L : K]`. -/
+/-- The rank of $`\mathcal{O}[L]` as a free $`\mathcal{O}[K]`-module is the degree $`[L : K]`. -/
 theorem finrank_integerRing : Module.finrank 𝒪[K] 𝒪[L] = Module.finrank K L := by
   have := isLocalization_integerRing K L
   have : IsLocalizedModule (nonZeroDivisors 𝒪[K])
@@ -152,8 +162,8 @@ theorem finite_of_valuativeExtension : Module.Finite K L :=
   have := isLocalization_integerRing K L
   .of_isLocalization 𝒪[K] 𝒪[L] (nonZeroDivisors 𝒪[K])
 
-/-- The intrinsic ramification index of a compatible extension of nonarchimedean local fields
-is the ramification index of the maximal ideal of the integral closure of `𝒪[K]` in `L`.
+/-- The intrinsic ramification index of a compatible extension of nonarchimedean local fields is the
+ramification index of the maximal ideal of the integral closure of $`\mathcal{O}[K]` in {lean}`L`.
 The local-ring structure on the integral closure may be any supplied instance. -/
 theorem ramificationIndex_eq_ramificationIdx_integralClosure
     [IsLocalRing (integralClosure 𝒪[K] L)] :
@@ -182,16 +192,16 @@ theorem ramificationIndex_eq_ramificationIdx_integralClosure
   convert h using 2
   exact (e.toAlgHom.comp_algebraMap).symm
 
-/-- The integral closure of `𝒪[K]` in a compatible algebraic local field extension `L/K` is a
-discrete valuation ring. -/
+/-- The integral closure of $`\mathcal{O}[K]` in a compatible algebraic local field extension $`L/K`
+is a discrete valuation ring. -/
 instance isDiscreteValuationRing_integralClosure :
     _root_.IsDiscreteValuationRing (integralClosure 𝒪[K] L) :=
   have : Module.Finite K L := finite_of_valuativeExtension K L
   IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
     (integerRingEquivIntegralClosure K L)
 
-/-- The structure map `𝒪[K] → integralClosure 𝒪[K] L` for a compatible algebraic local field
-extension `L/K` is a local homomorphism. -/
+/-- The structure map {lean}`𝒪[K] → integralClosure 𝒪[K] L` for a compatible algebraic local field
+extension $`L/K` is a local homomorphism. -/
 instance isLocalHom_algebraMap_integralClosure :
     IsLocalHom (algebraMap 𝒪[K] (integralClosure 𝒪[K] L)) := by
   have : Module.Finite K L := finite_of_valuativeExtension K L
@@ -199,8 +209,8 @@ instance isLocalHom_algebraMap_integralClosure :
   rw [← e.toAlgHom.comp_algebraMap]
   infer_instance
 
-/-- The residue field of `integralClosure 𝒪[K] L` for a compatible algebraic local field
-extension `L/K` is finite. -/
+/-- The residue field of {lean}`integralClosure 𝒪[K] L` for a compatible algebraic local field
+extension $`L/K` is finite. -/
 instance finite_residueField_integralClosure :
     Finite (ResidueField (integralClosure 𝒪[K] L)) :=
   have : Module.Finite K L := finite_of_valuativeExtension K L

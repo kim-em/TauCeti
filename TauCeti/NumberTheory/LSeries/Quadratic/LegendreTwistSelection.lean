@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LegendreTwist
 public import TauCeti.NumberTheory.LSeries.Quadratic.TwistSelection
 
+set_option doc.verso true
+
 /-!
 # Bad-prime counts for Legendre twists
 
@@ -18,9 +20,12 @@ the primes of that class for which a Legendre twist at the product level has a z
 This connects the count used to select primes to the twists used in signed sums of Dirichlet
 logarithmic derivatives.
 
-The box and its use in selecting an auxiliary prime follow `New.zero_density_quadTwist` and
-`New.exists_entireL_quadTwist_ne_zero` in `grh/src/Lib/Analytic/QuadraticTwist.lean` of
-lsernau/grh-lean (revision `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The box and its use in selecting an auxiliary prime follow the source's zero-density lemma for
+quadratic twists (New.zero\_density\_quadTwist) and the source's non-vanishing lemma for the entire
+$`L`-function of a quadratic twist (New.exists\_entireL\_quadTwist\_ne\_zero) in
+[grh/src/Lib/Analytic/QuadraticTwist.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean)
+of lsernau/grh-lean (revision
+[72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)).
 -/
 
 public section
@@ -30,7 +35,7 @@ open DirichletCharacter Filter Asymptotics
 namespace TauCeti
 
 /-- In a reduced residue class the bad-prime set can be tested using the Legendre twist at
-level `q * d`. This form gives the same count as the Jacobi-character definition. -/
+level $`q \cdot d`. This form gives the same count as the Jacobi-character definition. -/
 theorem mem_quadraticTwistBadPrimes_iff_legendreTwist {q d : ℕ} [NeZero q] {a : ZMod q}
     (ha : IsUnit a) {β H : ℝ} :
     d ∈ quadraticTwistBadPrimes a β H ↔ (d : ZMod q) = a ∧ ∃ hd : d.Prime,

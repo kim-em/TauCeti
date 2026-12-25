@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.LocalField.MaximalPrime
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.Topology.Algebra.UniformRing
 
+set_option doc.verso true
+
 /-!
 # Completing a local field at its maximal ideal
 

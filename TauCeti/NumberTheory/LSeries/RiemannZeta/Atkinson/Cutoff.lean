@@ -10,24 +10,26 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.NormNum.RealSqrt
 
+set_option doc.verso true
+
 /-!
 # The moving saddle cutoff in Atkinson's formula
 
 The second finite sum in Atkinson's formula ends where the moving saddle reaches the
-lower endpoint of the integral. With height `T` and squared lower endpoint `b`, this is
-`(√(b + 2 * T / π) - √b)² / 4`.
+lower endpoint of the integral. With height $`T` and squared lower endpoint $`b`, this is
+$`(\sqrt{b + 2 \cdot T / \pi} - \sqrt{b})^2 / 4`.
 
 This file characterizes the cutoff by the saddle condition, retaining equality at the
-endpoint. It also proves continuity, scaling, strict decrease in `b`, and bounds when
-`b / T` ranges over a fixed positive interval. In particular, a sum truncated here has
-strictly positive denominator `log (T / (2 * π * n))` for included indices `n > 0`
-when `T > 0` and `b > 0`.
+endpoint. It also proves continuity, scaling, strict decrease in $`b`, and bounds when
+$`b / T` ranges over a fixed positive interval. In particular, a sum truncated here has
+strictly positive denominator $`\log (T / (2 \cdot \pi \cdot n))` for included indices $`n > 0`
+when $`T > 0` and $`b > 0`.
 
 ## References
 
 * A. Simonič and V. V. Starichkova, *Atkinson's formula for the mean square of ζ(s)
   with an explicit error term*, arXiv:2105.06821v3, (8), Proposition 3 and (100)–(102).
-  The variable `b` here corresponds to `N + 1/2` in their formula (8).
+  The variable $`b` here corresponds to $`N + 1/2` in their formula (8).
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace TauCeti.atkinson
 open Real Set
 
 /-- The upper summation cutoff determined by the moving saddle and the squared lower
-endpoint `b`. Its analytic domain is `T > 0`, `b > 0`. -/
+endpoint {lean}`b`. Its analytic domain is $`T > 0`, $`b > 0`. -/
 noncomputable def cutoff (T b : ℝ) : ℝ :=
   (√(b + 2 * T / π) - √b) ^ 2 / 4
 
@@ -232,7 +234,7 @@ theorem cutoff_two_mul_pi_mul_add_sqrt_mul_sqrt {b n : ℝ} (hb : 0 ≤ b) (hn :
   rw [cutoff_def, harg, sqrt_sq (by positivity)]
   linear_combination sq_sqrt hn
 
-/-- At height `4π` and squared endpoint `1`, the cutoff includes the index `1`. -/
+/-- At height $`4\pi` and squared endpoint $`1`, the cutoff includes the index $`1`. -/
 theorem cutoff_four_pi_one : cutoff (4 * π) 1 = 1 := by
   have hheight : 4 * π = 2 * π * (1 + √(1 : ℝ) * √1) := by
     rw [sqrt_one]
@@ -240,7 +242,7 @@ theorem cutoff_four_pi_one : cutoff (4 * π) 1 = 1 := by
   rw [hheight]
   exact cutoff_two_mul_pi_mul_add_sqrt_mul_sqrt (by norm_num) (by norm_num)
 
-/-- At height `12π` and squared endpoint `1`, the cutoff is `4`. -/
+/-- At height $`12\pi` and squared endpoint $`1`, the cutoff is $`4`. -/
 theorem cutoff_twelve_pi_one : cutoff (12 * π) 1 = 4 := by
   have hsqrt : √(4 : ℝ) = 2 := by norm_num
   have hheight : 12 * π = 2 * π * (4 + √(1 : ℝ) * √4) := by

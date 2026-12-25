@@ -15,83 +15,94 @@ import TauCeti.GroupTheory.SpecificGroups.Cyclic.PowMonoidHom
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `n`-th power subgroup of a local field
+# The $`n`-th power subgroup of a local field
 
-Let `K` be a nonarchimedean local field. This file counts the power classes `Kˣ ⧸ (Kˣ)ⁿ`, where
-`(Kˣ)ⁿ` is the range of `powMonoidHom n : Kˣ →* Kˣ`, and studies `(Kˣ)ⁿ` further when `n` is
-invertible in `𝒪[K]`, that is, prime to the residue characteristic.
+Let $`K` be a nonarchimedean local field. This file counts the power classes $`K^x / (K^x)^n`, where
+$`(K^x)^n` is the range of `powMonoidHom n : Kˣ →* Kˣ`, and studies $`(K^x)^n` further when $`n` is
+invertible in $`\mathcal{O}[K]`, that is, prime to the residue characteristic.
 
-For every `n` with `(n : K) ≠ 0`,
+For every $`n` with $`(n : K) \ne 0`,
 
 `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K) · q ^ v_K(n)`,
 
-where `μ_n(K)` is the group of `n`-th roots of unity in `K`, `q` is the cardinality of the residue
-field and `v_K(n)` is the normalized valuation `natCastValuation K n hn`. In characteristic zero,
-for instance for a finite extension of `ℚ_[p]`, this covers every `n ≠ 0`, including multiples of
-the residue characteristic. The proof compares the index of the `n`-th powers with the number of
-`n`-torsion elements, which is unchanged on passing to a subgroup of finite index
-(`Subgroup.index_range_pow_mul_card_ker`). The general reduction to principal units splits
-`Kˣ ≅ ℤ × μ_{q-1}(K) × U(K,1)`, where the factor `ℤ` contributes `n`. Inside `U(K,1)`, the
-deep subgroup `U(K, v_K(n) + 1)` has no `n`-torsion and is carried by the `n`-th power map onto
-`U(K, 2 v_K(n) + 1)`, of index `q ^ v_K(n)` (`TauCeti.map_powMonoidHom_unitFiltration`).
-In particular there are `4` square classes when `2` is a unit of `𝒪[K]`.
+where $`\mu_n(K)` is the group of $`n`-th roots of unity in $`K`, $`q` is the cardinality of the
+residue field and $`v_K(n)` is the normalized valuation `natCastValuation K n hn`. In characteristic
+zero, for instance for a finite extension of $`\mathbb{Q}_p`, this covers every $`n \ne 0`,
+including multiples of the residue characteristic. The proof compares the index of the $`n`-th
+powers with the number of $`n`-torsion elements, which is unchanged on passing to a subgroup of
+finite index ({name}`Subgroup.index_range_pow_mul_card_ker`). The general reduction to principal
+units splits $`K^x \cong \mathbb{Z} \times \mu_{q-1}(K) \times U(K,1)`, where the factor
+$`\mathbb{Z}` contributes $`n`. Inside $`U(K,1)`, the deep subgroup $`U(K, v_K(n) + 1)` has no
+$`n`-torsion and is carried by the $`n`-th power map onto $`U(K, 2 v_K(n) + 1)`, of index
+$`q^v_K(n)` ({name}`TauCeti.map_powMonoidHom_unitFiltration`). In particular there are $`4` square
+classes when $`2` is a unit of $`\mathcal{O}[K]`.
 
-When `n` is invertible in `𝒪[K]`, so that `v_K(n) = 0`, the `n`-th power map is an automorphism of
-each positive-depth step `U(K,i+1)`, so every principal unit is an `n`-th power. Hence `(Kˣ)ⁿ`
-contains an open subgroup and is open, and hence closed, in `Kˣ`. Openness does not follow from
-any finiteness of the quotient `Kˣ ⧸ (Kˣ)ⁿ`: a subgroup of finite index in a topological group need
-not be open. Since the principal units are exactly the units of `𝒪[K]` that reduce to `1`, a unit
-of `𝒪[K]` is then an `n`-th power in `K` precisely when its residue is an `n`-th power in `𝓀[K]`.
-At `n = 2` that is the criterion for a unit of `𝒪[K]` to be a square. As a consequence, a subgroup
-of `Kˣ` is open as soon as the exponent (for instance, the index) of the quotient by it is
-invertible in `𝒪[K]`, since it then contains the power subgroup attached to that exponent.
-The openness results are stated in `PowerSubgroup.Open`, including the general case
-`(n : K) ≠ 0` obtained from powers of deep units.
+When $`n` is invertible in $`\mathcal{O}[K]`, so that $`v_K(n) = 0`, the $`n`-th power map is an
+automorphism of each positive-depth step $`U(K,i+1)`, so every principal unit is an $`n`-th power.
+Hence $`(K^x)^n` contains an open subgroup and is open, and hence closed, in $`K^x`. Openness does
+not follow from any finiteness of the quotient $`K^x / (K^x)^n`: a subgroup of finite index in a
+topological group need not be open. Since the principal units are exactly the units of
+$`\mathcal{O}[K]` that reduce to $`1`, a unit of $`\mathcal{O}[K]` is then an $`n`-th power in $`K`
+precisely when its residue is an $`n`-th power in $`\mathcal{k}[K]`. At $`n = 2` that is the
+criterion for a unit of $`\mathcal{O}[K]` to be a square. As a consequence, a subgroup of $`K^x` is
+open as soon as the exponent (for instance, the index) of the quotient by it is invertible in
+$`\mathcal{O}[K]`, since it then contains the power subgroup attached to that exponent. The openness
+results are stated in `PowerSubgroup.Open`, including the general case $`(n : K) \ne 0` obtained
+from powers of deep units.
 
-When `n ∣ q - 1`, which forces `n` to be invertible in `𝒪[K]`, Euler's criterion in the cyclic
-group `𝓀[K]ˣ` of order `q - 1` makes the residue criterion explicit: a unit `c` of `𝒪[K]` is an
-`n`-th power in `K` exactly when `c ^ ((q - 1) / n)` is a principal unit.
+When $`n \mid q - 1`, which forces $`n` to be invertible in $`\mathcal{O}[K]`, Euler's criterion in
+the cyclic group $`\mathcal{k}[K]^x` of order $`q - 1` makes the residue criterion explicit: a unit
+$`c` of $`\mathcal{O}[K]` is an $`n`-th power in $`K` exactly when $`c^{(q - 1) / n}` is a principal
+unit.
 
 ## Main results
 
-* `TauCeti.card_powerClasses`: `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K) · q ^ v_K(n)` for `(n : K) ≠ 0`.
-* `TauCeti.card_powerClasses_eq_mul_inv_normalizedAbsoluteValue`: the same count as an equality
-  `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K) · ‖n‖_K⁻¹` in `ℚ≥0`, with `‖·‖_K` the normalized absolute value.
-* `TauCeti.finiteIndex_range_powMonoidHom`: `(Kˣ)ⁿ` has finite index in `Kˣ` for `(n : K) ≠ 0`,
-  so the group `TauCeti.powerClassQuotient Kˣ n` of power classes is finite
-  (`TauCeti.finite_powerClassQuotient_units`).
-* `TauCeti.unitFiltration_one_le_range_powMonoidHom_of_isUnit`: every principal unit is an
-  `n`-th power, `U(K,1) ≤ (Kˣ)ⁿ`.
-* `TauCeti.unitsMap_subtype_mem_range_powMonoidHom_iff` and
-  `TauCeti.isSquare_unitsMap_subtype_iff`: a unit of `𝒪[K]` is an `n`-th power, respectively a
-  square, in `K` exactly when its residue is one in `𝓀[K]`.
-* `TauCeti.pow_natCard_sub_one_div_mem_unitFiltration_one_iff`: Euler's criterion, for
-  `n ∣ q - 1` a unit `c` of `𝒪[K]` is an `n`-th power in `K` exactly when `c ^ ((q - 1) / n)` is
-  a principal unit.
-* `TauCeti.card_powerClasses_eq_of_index_unitFiltration_one`: the power-class count reduces to
-  the index/kernel ratio of the power map on the principal units.
-* `TauCeti.card_powerClasses_of_isUnit`: `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K)`.
-* `TauCeti.finiteIndex_range_powMonoidHom_of_isUnit`: `(Kˣ)ⁿ` has finite index in `Kˣ`.
-* `TauCeti.card_squareClasses_of_isUnit`: `#(Kˣ ⧸ (Kˣ)²) = 4` when `2` is a unit of `𝒪[K]`.
-* `TauCeti.card_squareClasses`: `#(Kˣ ⧸ (Kˣ)²) = 4 · q ^ v_K(2)` when `2 ≠ 0` in `K`.
+* {forward}`TauCeti.card_powerClasses`: `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K) · q ^ v_K(n)` for
+  $`(n : K) \ne 0`.
+* {forward}`TauCeti.card_powerClasses_eq_mul_inv_normalizedAbsoluteValue`: the same count as an
+  equality `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K) · ‖n‖_K⁻¹` in $`\mathbb{Q}\ge0`, with $`\|\cdot\|_K` the
+  normalized absolute value.
+* {forward}`TauCeti.finiteIndex_range_powMonoidHom`: $`(K^x)^n` has finite index in $`K^x` for
+  $`(n : K) \ne 0`, so the group `TauCeti.powerClassQuotient Kˣ n` of power classes is finite
+  ({forward}`TauCeti.finite_powerClassQuotient_units`).
+* {forward}`TauCeti.unitFiltration_one_le_range_powMonoidHom_of_isUnit`: every principal unit is an
+  $`n`-th power, $`U(K,1) \le (K^x)^n`.
+* {forward}`TauCeti.unitsMap_subtype_mem_range_powMonoidHom_iff` and
+  {forward}`TauCeti.isSquare_unitsMap_subtype_iff`: a unit of $`\mathcal{O}[K]` is an $`n`-th power,
+  respectively a square, in $`K` exactly when its residue is one in $`\mathcal{k}[K]`.
+* {forward}`TauCeti.pow_natCard_sub_one_div_mem_unitFiltration_one_iff`: Euler's criterion, for
+  $`n \mid q - 1` a unit $`c` of $`\mathcal{O}[K]` is an $`n`-th power in $`K` exactly when
+  $`c^{(q - 1) / n}` is a principal unit.
+* {forward}`TauCeti.card_powerClasses_eq_of_index_unitFiltration_one`: the power-class count reduces
+  to the index/kernel ratio of the power map on the principal units.
+* {forward}`TauCeti.card_powerClasses_of_isUnit`: `#(Kˣ ⧸ (Kˣ)ⁿ) = n · #μ_n(K)`.
+* {forward}`TauCeti.finiteIndex_range_powMonoidHom_of_isUnit`: $`(K^x)^n` has finite index in
+  $`K^x`.
+* {forward}`TauCeti.card_squareClasses_of_isUnit`: `#(Kˣ ⧸ (Kˣ)²) = 4` when $`2` is a unit of
+  $`\mathcal{O}[K]`.
+* {forward}`TauCeti.card_squareClasses`: `#(Kˣ ⧸ (Kˣ)²) = 4 · q ^ v_K(2)` when $`2 \ne 0` in $`K`.
 
 ## Implementation notes
 
-In the theorems assuming `IsUnit (n : 𝒪[K])`, this hypothesis already forces `n ≠ 0`, so
-no separate nonvanishing assumption is taken. The general reduction theorem
-`card_powerClasses_eq_of_index_unitFiltration_one` instead requires `n ≠ 0` explicitly. In mixed
-characteristic the same openness holds for every `n ≠ 0`, using the binomial power identity on
-deep units instead of Hensel's lemma at `1`, and in equal characteristic `p` the range
-of `powMonoidHom p` is not open. Likewise the count acquires the factor `q ^ v_K(n)` when `n` is not
-a unit, and in equal characteristic `p` the quotient `Kˣ ⧸ (Kˣ)ᵖ` is infinite.
+In the theorems assuming `IsUnit (n : 𝒪[K])`, this hypothesis already forces $`n \ne 0`, so no
+separate nonvanishing assumption is taken. The general reduction theorem
+{forward (full := TauCeti.card_powerClasses_eq_of_index_unitFiltration_one)}`card_powerClasses_eq_of_index_unitFiltration_one`
+instead requires $`n \ne 0` explicitly. In mixed characteristic the same openness holds for every
+$`n \ne 0`, using the binomial power identity on deep units instead of Hensel's lemma at $`1`, and
+in equal characteristic $`p` the range of $`\operatorname{powMonoidHom}(p)` is not open. Likewise
+the count acquires the factor $`q^v_K(n)` when $`n` is not a unit, and in equal characteristic $`p`
+the quotient $`K^x / (K^x)^p` is infinite.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3.
-* J. Neukirch, J. Schmidt, K. Wingberg, *Cohomology of Number Fields*, Chapter VII, §3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3.
+* J. Neukirch, J. Schmidt, K. Wingberg, _Cohomology of Number Fields_, Chapter VII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -105,14 +116,15 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- For `n` invertible in `𝒪[K]`, every principal unit of `K` is an `n`-th power. -/
+/-- For {lean}`n` invertible in $`\mathcal{O}[K]`, every principal unit of {lean}`K` is an
+{lean}`n`-th power. -/
 theorem unitFiltration_one_le_range_powMonoidHom_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K])) :
     unitFiltration K 1 ≤ (powMonoidHom n : Kˣ →* Kˣ).range :=
   map_powMonoidHom_unitFiltration_succ_of_isUnit hn 0 ▸ Subgroup.map_le_range _ _
 
-/-- **`n`-th powers away from the residue characteristic are detected in the residue field.**
-For `n` invertible in `𝒪[K]`, a unit of `𝒪[K]` is an `n`-th power in `K` exactly when its residue
-is an `n`-th power in `𝓀[K]`. -/
+/-- *{lean}`n`-th powers away from the residue characteristic are detected in the residue field.*
+For {lean}`n` invertible in $`\mathcal{O}[K]`, a unit of $`\mathcal{O}[K]` is an {lean}`n`-th power
+in {lean}`K` exactly when its residue is an {lean}`n`-th power in $`\mathcal{k}[K]`. -/
 theorem unitsMap_subtype_mem_range_powMonoidHom_iff {n : ℕ} (hn : IsUnit (n : 𝒪[K]))
     (u : 𝒪[K]ˣ) :
     Units.map (Subring.subtype 𝒪[K] : 𝒪[K] →* K) u ∈ (powMonoidHom n : Kˣ →* Kˣ).range ↔
@@ -170,9 +182,9 @@ theorem unitsMap_subtype_mem_range_powMonoidHom_iff {n : ℕ} (hn : IsUnit (n : 
       ← unitsMap_subtype_unitFiltrationToIntegerUnits, ← map_mul,
       hpow, hu']
 
-/-- **Euler's criterion for units of a local field.** If `n ∣ q - 1`, where `q` is the cardinality
-of the residue field, then a unit `c` of `𝒪[K]` is an `n`-th power in `K` exactly when
-`c ^ ((q - 1) / n)` is a principal unit. -/
+/-- *Euler's criterion for units of a local field.* If $`n \mid q - 1`, where $`q` is the
+cardinality of the residue field, then a unit {lean}`c` of $`\mathcal{O}[K]` is an {lean}`n`-th
+power in {lean}`K` exactly when $`c^{(q - 1) / n}` is a principal unit. -/
 theorem pow_natCard_sub_one_div_mem_unitFiltration_one_iff {n : ℕ}
     (hn : n ∣ Nat.card 𝓀[K] - 1) {c : Kˣ} (hc : c ∈ unitFiltration K 0) :
     c ^ ((Nat.card 𝓀[K] - 1) / n) ∈ unitFiltration K 1 ↔
@@ -192,8 +204,8 @@ theorem pow_natCard_sub_one_div_mem_unitFiltration_one_iff {n : ℕ}
     Nat.card_units, Nat.gcd_eq_right hn, ← Units.val_eq_one]
   simp
 
-/-- Away from residue characteristic two, a unit of `𝒪[K]` is a square in `K` exactly when its
-residue is a square in `𝓀[K]`. -/
+/-- Away from residue characteristic two, a unit of $`\mathcal{O}[K]` is a square in {lean}`K`
+exactly when its residue is a square in $`\mathcal{k}[K]`. -/
 @[simp]
 theorem isSquare_unitsMap_subtype_iff (h2 : IsUnit (2 : 𝒪[K])) (u : 𝒪[K]ˣ) :
     IsSquare (Units.map (Subring.subtype 𝒪[K] : 𝒪[K] →* K) u) ↔
@@ -202,14 +214,14 @@ theorem isSquare_unitsMap_subtype_iff (h2 : IsUnit (2 : 𝒪[K])) (u : 𝒪[K]ˣ
   have h := unitsMap_subtype_mem_range_powMonoidHom_iff h2' u
   simpa only [MonoidHom.mem_range, powMonoidHom_apply, isSquare_iff_exists_sq, eq_comm] using h
 
-/-- **Reduction of the power-class count to the principal units.** Suppose the `n`-th power map
-on `U(K,1)` has index `#U(K,1)[n] · c`. Then
+/-- *Reduction of the power-class count to the principal units.* Suppose the {lean}`n`-th power map
+on $`U(K,1)` has index `#U(K,1)[n] · c`. Then
 `#(Kˣ/(Kˣ)ⁿ) = n · #μ_n(K) · c`.
 
-The factor `n` comes from the normalized valuation `Kˣ → ℤ`; the prime-to-residue-
-characteristic roots of unity and the principal units together account for all of `μ_n(K)`.
-Thus the remaining local-field input to a power-class formula is exactly the index/kernel ratio
-of the power map on the principal units. -/
+The factor {lean}`n` comes from the normalized valuation $`K^x \to \mathbb{Z}`; the
+prime-to-residue- characteristic roots of unity and the principal units together account for all of
+$`\mu_n(K)`. Thus the remaining local-field input to a power-class formula is exactly the
+index/kernel ratio of the power map on the principal units. -/
 theorem card_powerClasses_eq_of_index_unitFiltration_one {n c : ℕ} (hn : n ≠ 0)
     (hV : (powMonoidHom n : unitFiltration K 1 →* unitFiltration K 1).range.index =
       Nat.card (powMonoidHom n : unitFiltration K 1 →* unitFiltration K 1).ker * c) :
@@ -253,12 +265,12 @@ theorem card_powerClasses_eq_of_index_unitFiltration_one {n c : ℕ} (hn : n ≠
       rw [rootsOfUnity_eq_ker, e.card_ker_powMonoidHom n, Subgroup.card_ker_powMonoidHom_prod,
         Subgroup.card_ker_powMonoidHom_prod, hZker, one_mul]
 
-/-- **The number of `n`-th power classes.** For `n` with `(n : K) ≠ 0`, the quotient
-`Kˣ ⧸ (Kˣ)ⁿ` has `n · #μ_n(K) · q ^ v_K(n)` elements, where `μ_n(K)` is the group of `n`-th roots
-of unity in `K`, `q` is the cardinality of the residue field and `v_K(n)` is the normalized
-valuation of `n`. This holds in either characteristic; in characteristic zero, for instance for
-`K` a finite extension of `ℚ_[p]`, it applies to every `n ≠ 0`, including multiples of the residue
-characteristic. -/
+/-- *The number of {lean}`n`-th power classes.* For {lean}`n` with $`(n : K) \ne 0`, the quotient
+$`K^x / (K^x)^n` has `n · #μ_n(K) · q ^ v_K(n)` elements, where $`\mu_n(K)` is the group of
+{lean}`n`-th roots of unity in {lean}`K`, $`q` is the cardinality of the residue field and $`v_K(n)`
+is the normalized valuation of {lean}`n`. This holds in either characteristic; in characteristic
+zero, for instance for {lean}`K` a finite extension of $`\mathbb{Q}_p`, it applies to every
+$`n \ne 0`, including multiples of the residue characteristic. -/
 theorem card_powerClasses {n : ℕ} (hn : (n : K) ≠ 0) :
     Nat.card (Kˣ ⧸ (powMonoidHom n : Kˣ →* Kˣ).range) =
       n * Nat.card (rootsOfUnity n K) * Nat.card 𝓀[K] ^ natCastValuation K n hn := by
@@ -303,17 +315,19 @@ theorem card_powerClasses {n : ℕ} (hn : (n : K) ≠ 0) :
   rw [hkerU, mul_one, hidxU] at h
   exact h
 
-/-- **The number of `n`-th power classes, absolute-value form.** For `n` with `(n : K) ≠ 0`, the
-quotient `Kˣ ⧸ (Kˣ)ⁿ` has `n · #μ_n(K) · ‖n‖_K⁻¹` elements, where `μ_n(K)` is the group of `n`-th
-roots of unity in `K` and `‖·‖_K` is the normalized absolute value of `K`. Since
-`‖n‖_K = q ^ (-v_K(n))`, the factor `‖n‖_K⁻¹` is the factor `q ^ v_K(n)` of `card_powerClasses`,
-and the equation holds in `ℚ≥0` after casting the natural-number cardinalities. -/
+/-- *The number of {lean}`n`-th power classes, absolute-value form.* For {lean}`n` with
+$`(n : K) \ne 0`, the quotient $`K^x / (K^x)^n` has `n · #μ_n(K) · ‖n‖_K⁻¹` elements, where
+$`\mu_n(K)` is the group of {lean}`n`-th roots of unity in {lean}`K` and $`\|\cdot\|_K` is the
+normalized absolute value of {lean}`K`. Since $`\|n\|_K = q^{-v_K(n)}`, the factor `‖n‖_K⁻¹` is the
+factor $`q^v_K(n)` of {name}`card_powerClasses`, and the equation holds in $`\mathbb{Q}\ge0` after
+casting the natural-number cardinalities. -/
 theorem card_powerClasses_eq_mul_inv_normalizedAbsoluteValue {n : ℕ} (hn : (n : K) ≠ 0) :
     (Nat.card (Kˣ ⧸ (powMonoidHom n : Kˣ →* Kˣ).range) : ℚ≥0) =
       (n : ℚ≥0) * (Nat.card (rootsOfUnity n K) : ℚ≥0) * (normalizedAbsoluteValue K (n : K))⁻¹ := by
   simp [card_powerClasses hn, normalizedAbsoluteValue_natCast K n hn]
 
-/-- For `(n : K) ≠ 0`, the subgroup `(Kˣ)ⁿ` of `n`-th powers has finite index in `Kˣ`. -/
+/-- For $`(n : K) \ne 0`, the subgroup $`(K^x)^n` of {lean}`n`-th powers has finite index in $`K^x`.
+-/
 theorem finiteIndex_range_powMonoidHom {n : ℕ} (hn : (n : K) ≠ 0) :
     (powMonoidHom n : Kˣ →* Kˣ).range.FiniteIndex := by
   have hn0 : n ≠ 0 := by
@@ -324,70 +338,73 @@ theorem finiteIndex_range_powMonoidHom {n : ℕ} (hn : (n : K) ≠ 0) :
   rw [Subgroup.index_eq_card, card_powerClasses hn]
   exact mul_ne_zero (mul_ne_zero hn0 Nat.card_pos.ne') (pow_ne_zero _ Nat.card_pos.ne')
 
-/-- In characteristic zero, the subgroup `(Kˣ)ⁿ` of `n`-th powers has finite index in `Kˣ` for
-every nonzero `n`. -/
+/-- In characteristic zero, the subgroup $`(K^x)^n` of {lean}`n`-th powers has finite index in
+$`K^x` for every nonzero {lean}`n`. -/
 instance instFiniteIndexRangePowMonoidHom [CharZero K] {n : ℕ} [NeZero n] :
     (powMonoidHom n : Kˣ →* Kˣ).range.FiniteIndex :=
   finiteIndex_range_powMonoidHom (Nat.cast_ne_zero.2 (NeZero.ne n))
 
-/-- When `n` is nonzero in `K`, the group `Kˣ ⧸ (Kˣ)ⁿ` of `n`-th power classes is finite. -/
+/-- When {lean}`n` is nonzero in {lean}`K`, the group $`K^x / (K^x)^n` of {lean}`n`-th power classes
+is finite. -/
 instance finite_powerClassQuotient_units {n : ℕ} [NeZero (n : K)] :
     Finite (powerClassQuotient Kˣ n) :=
   have : (powerSubgroup Kˣ n).FiniteIndex :=
     powerSubgroup_eq_range_powMonoidHom Kˣ n ▸ finiteIndex_range_powMonoidHom (NeZero.ne (n : K))
   Subgroup.finite_quotient_of_finiteIndex
 
-/-- When `K` contains the `n`-th roots of unity (`n ≠ 0`), `(Kˣ)ⁿ` has finite index in `Kˣ`. -/
+/-- When {lean}`K` contains the {lean}`n`-th roots of unity ($`n \ne 0`), $`(K^x)^n` has finite
+index in $`K^x`. -/
 instance finiteIndex_range_powMonoidHom_of_hasEnoughRootsOfUnity {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] :
     (powMonoidHom n : Kˣ →* Kˣ).range.FiniteIndex :=
   finiteIndex_range_powMonoidHom
     (HasEnoughRootsOfUnity.exists_isPrimitiveRoot K n).choose_spec.neZero'.out
 
-/-- When `K` contains the `n`-th roots of unity (`n ≠ 0`), every subgroup `B ≤ Kˣ` has finite
-relative index over `B ∩ (Kˣ)ⁿ`. -/
+/-- When {lean}`K` contains the {lean}`n`-th roots of unity ($`n \ne 0`), every subgroup
+$`B \le K^x` has finite relative index over $`B \cap (K^x)^n`. -/
 instance isFiniteRelIndex_range_powMonoidHom_of_hasEnoughRootsOfUnity {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] (B : Subgroup Kˣ) :
     (powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex B :=
   Subgroup.isFiniteRelIndex_of_finiteIndex
 
-/-- When `K` contains the `n`-th roots of unity (`n ≠ 0`), `powerSubgroup Kˣ n` has finite index in
-`Kˣ`. -/
+/-- When {lean}`K` contains the {lean}`n`-th roots of unity ($`n \ne 0`), {lean}`powerSubgroup Kˣ n`
+has finite index in $`K^x`. -/
 instance finiteIndex_powerSubgroup_units_of_hasEnoughRootsOfUnity {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] :
     (powerSubgroup Kˣ n).FiniteIndex :=
   powerSubgroup_eq_range_powMonoidHom Kˣ n ▸ inferInstance
 
-/-- When `K` contains the `n`-th roots of unity (`n ≠ 0`), every subgroup `B ≤ Kˣ` has finite
-relative index over `B ∩ powerSubgroup Kˣ n`. -/
+/-- When {lean}`K` contains the {lean}`n`-th roots of unity ($`n \ne 0`), every subgroup
+$`B \le K^x` has finite relative index over $`B \cap \operatorname{powerSubgroup}(K^x, n)`. -/
 instance isFiniteRelIndex_powerSubgroup_units_of_hasEnoughRootsOfUnity {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] (B : Subgroup Kˣ) :
     (powerSubgroup Kˣ n).IsFiniteRelIndex B :=
   Subgroup.isFiniteRelIndex_of_finiteIndex
 
-/-- **The number of `n`-th power classes away from the residue characteristic.** For `n`
-invertible in `𝒪[K]`, the quotient `Kˣ ⧸ (Kˣ)ⁿ` has `n · #μ_n(K)` elements, where `μ_n(K)` is the
-group of `n`-th roots of unity in `K`. This holds in either characteristic. -/
+/-- *The number of {lean}`n`-th power classes away from the residue characteristic.* For {lean}`n`
+invertible in $`\mathcal{O}[K]`, the quotient $`K^x / (K^x)^n` has `n · #μ_n(K)` elements, where
+$`\mu_n(K)` is the group of {lean}`n`-th roots of unity in {lean}`K`. This holds in either
+characteristic. -/
 theorem card_powerClasses_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K])) :
     Nat.card (Kˣ ⧸ (powMonoidHom n : Kˣ →* Kˣ).range) = n * Nat.card (rootsOfUnity n K) := by
   have hnK := natCast_ne_zero_of_isUnit hn
   rw [card_powerClasses hnK, natCastValuation_eq_zero_of_isUnit K hnK hn, pow_zero, mul_one]
 
-/-- For `n` invertible in `𝒪[K]`, the subgroup `(Kˣ)ⁿ` of `n`-th powers has finite index in
-`Kˣ`. -/
+/-- For {lean}`n` invertible in $`\mathcal{O}[K]`, the subgroup $`(K^x)^n` of {lean}`n`-th powers
+has finite index in $`K^x`. -/
 theorem finiteIndex_range_powMonoidHom_of_isUnit {n : ℕ} (hn : IsUnit (n : 𝒪[K])) :
     (powMonoidHom n : Kˣ →* Kˣ).range.FiniteIndex :=
   finiteIndex_range_powMonoidHom (natCast_ne_zero_of_isUnit hn)
 
-/-- **The square classes away from residue characteristic `2`.** If `2` is invertible in `𝒪[K]`,
-then `Kˣ ⧸ (Kˣ)²` has `4` elements: `μ_2(K) = {±1}` has order `2`. -/
+/-- *The square classes away from residue characteristic $`2`.* If $`2` is invertible in
+$`\mathcal{O}[K]`, then $`K^x / (K^x)^2` has $`4` elements: `μ_2(K) = {±1}` has order $`2`. -/
 theorem card_squareClasses_of_isUnit (h2 : IsUnit (2 : 𝒪[K])) :
     Nat.card (Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) = 4 := by
   rw [card_powerClasses_of_isUnit (by exact_mod_cast h2),
     card_rootsOfUnity_two_eq_two_iff.2 (two_ne_zero_of_isUnit_two h2)]
 
-/-- **The number of square classes of a nonarchimedean local field.** If `2` is nonzero in `K`,
-then `Kˣ ⧸ (Kˣ)²` has `4 · #𝓀[K] ^ v_K(2)` elements. -/
+/-- *The number of square classes of a nonarchimedean local field.* If $`2` is nonzero in {lean}`K`,
+then $`K^x / (K^x)^2` has `4 · #𝓀[K] ^ v_K(2)` elements. -/
 @[simp]
 theorem card_squareClasses (h2 : (2 : K) ≠ 0) :
     Nat.card (Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) =

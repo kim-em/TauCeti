@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite extensions of a nonarchimedean local field are local fields
 
-For a finite extension `M/K` of a nonarchimedean local field, the spectral-norm structures from
-`TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic` make `M` complete and locally compact,
-and hence a nonarchimedean local field. The algebraic-extension construction and uniqueness
+For a finite extension $`M/K` of a nonarchimedean local field, the spectral-norm structures from
+{module}`TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic` make $`M` complete and locally
+compact, and hence a nonarchimedean local field. The algebraic-extension construction and uniqueness
 results need only algebraicity; this file supplies the consequences that need finite dimension.
 
 ## Main results
 
-* `TauCeti.algebraicExtensionNormedField_completeSpace`: completeness of the spectral norm on a
-  finite extension.
-* `TauCeti.finiteExtension_isNonarchimedeanLocalField`: the constructed topology and valuative
-  relation make the finite extension a nonarchimedean local field.
+* {forward}`TauCeti.algebraicExtensionNormedField_completeSpace`: completeness of the spectral norm
+  on a finite extension.
+* {forward}`TauCeti.finiteExtension_isNonarchimedeanLocalField`: the constructed topology and
+  valuative relation make the finite extension a nonarchimedean local field.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §2.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
 variable (M : Type*) [Field M] [Algebra K M] [Module.Finite K M]
 
 /-- A finite extension of a nonarchimedean local field is complete for the norm of
-`algebraicExtensionNormedField K M`. -/
+{lean}`algebraicExtensionNormedField K M`. -/
 theorem algebraicExtensionNormedField_completeSpace :
     letI := algebraicExtensionNormedField K M
     CompleteSpace M := by
@@ -49,8 +52,8 @@ theorem algebraicExtensionNormedField_completeSpace :
   have := normalizedNormedField_isUltrametricDist K
   exact spectralNorm.completeSpace K M
 
-/-- A finite extension `M` of a nonarchimedean local field `K`, with the topology and valuative
-relation of the spectral norm, is a nonarchimedean local field. -/
+/-- A finite extension {lean}`M` of a nonarchimedean local field {lean}`K`, with the topology and
+valuative relation of the spectral norm, is a nonarchimedean local field. -/
 theorem finiteExtension_isNonarchimedeanLocalField :
     @IsNonarchimedeanLocalField M _ (algebraicExtensionValuativeRel K M)
       (algebraicExtensionNormedFieldTopology K M) := by

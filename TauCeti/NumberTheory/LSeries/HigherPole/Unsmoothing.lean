@@ -6,38 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LSeries.HigherPole.Smoothed.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone unsmoothing and Delange's theorem for poles of integer order
 
-Let `α` be nonnegative and nondecreasing on `(0, ∞)`, and put
-`J(t) = w_k(t) exp (-a t) α(t)`, where `w_k = delangeWeight k`. Suppose that for every bandwidth
-`λ > 0` the smoothings `∫ t in (0, ∞), J(t) K_λ(t - T)` by the squared-sinc kernel
-`K_λ = squaredSinc λ` exist and tend to `C` as `T → ∞`. Then `J(t) → C`, and since
-`w_k(t) t ^ k → 1`, also `α(t) / (exp (a t) t ^ k) → C`. This is `monotoneUnsmoothing`; no
-growth bound on `α` is assumed, the bound on `J` is derived.
+Let $`\alpha` be nonnegative and nondecreasing on $`(0, \infty)`, and put
+$`J(t) = w_k(t) \exp(-a t) \alpha(t)`, where $`w_k = \operatorname{delangeWeight}(k)`. Suppose that
+for every bandwidth $`\lambda > 0` the smoothings $`\int_{(0, \infty)} J(t) K_\lambda(t - T) \, dt`
+by the squared-sinc kernel $`K_\lambda = \operatorname{squaredSinc}(\lambda)` exist and tend to $`C`
+as $`T \to \infty`. Then $`J(t) \to C`, and since $`w_k(t) t^k \to 1`, also
+$`\alpha(t) / (\exp(a(t), t)^k) \to C`. This is
+{forward (full := TauCeti.HigherPoleTauberian.monotoneUnsmoothing)}`monotoneUnsmoothing`; no growth
+bound on $`\alpha` is assumed, the bound on $`J` is derived.
 
-Combined with `delangeSmoothedLimit`, which provides these smoothed limits with `C = A / k!` when
-the Laplace transform of `α` satisfies `PoleBoundary F a k A`, this gives Delange's theorem
-`delangeLaplace`: `α(t) ~ (A / k!) exp (a t) t ^ k`.
+Combined with {forward_lean (ns := TauCeti.HigherPoleTauberian)}`delangeSmoothedLimit`, which
+provides these smoothed limits with $`C = A / k!` when the Laplace transform of $`\alpha` satisfies
+{forward_lean (ns := TauCeti.HigherPoleTauberian)}`PoleBoundary F a k A`, this gives Delange's
+theorem {forward (full := TauCeti.HigherPoleTauberian.delangeLaplace)}`delangeLaplace`:
+$`\alpha(t) \sim (A / k!) \exp(a t) t^k`.
 
-The argument compares `J` with its smoothing on a window of half-width `h`. On
-`(T, T + 2h]` monotonicity of `α`, the slow variation of `w_k` and the factor `exp (-a t)` give
-`J(t) ≥ exp (-h) exp (-2|a|h) J(T)` for large `T`, and the kernel `K_λ` has mass at least
-`1 - 2 / (π λ h)` on `[-h, h]`; this bounds `J(T)` from above by the smoothing centred at
-`T + h`. On `(T - 2h, T]` the reverse comparison, together with the tail bound of the kernel
-and a global bound for `J`, bounds `J(T)` from below by the smoothing centred at `T - h`. The
-bandwidth `λ = h⁻²` makes both errors tend to zero with `h`.
+The argument compares $`J` with its smoothing on a window of half-width $`h`. On $`(T, T + 2h]`
+monotonicity of $`\alpha`, the slow variation of $`w_k` and the factor $`\exp(-a(t))` give
+$`J(t) \ge \exp (-h) \exp (-2|a|h) J(T)` for large $`T`, and the kernel $`K_\lambda` has mass at
+least $`1 - 2 / (\pi \lambda h)` on $`[-h, h]`; this bounds $`J(T)` from above by the smoothing
+centred at $`T + h`. On $`(T - 2h, T]` the reverse comparison, together with the tail bound of the
+kernel and a global bound for $`J`, bounds $`J(T)` from below by the smoothing centred at $`T - h`.
+The bandwidth $`\lambda = h^{-2}` makes both errors tend to zero with $`h`.
 
 ## Main results
 
-* `TauCeti.HigherPoleTauberian.monotoneUnsmoothing`: smoothed limits at every bandwidth give
-  `α(t) / (exp (a t) t ^ k) → C`.
-* `TauCeti.HigherPoleTauberian.delangeLaplace`: Delange's theorem for a pole of order `k + 1`.
+* {forward}`TauCeti.HigherPoleTauberian.monotoneUnsmoothing`: smoothed limits at every bandwidth
+  give $`\alpha(t) / (\exp(a(t), t)^k) \to C`.
+* {forward}`TauCeti.HigherPoleTauberian.delangeLaplace`: Delange's theorem for a pole of order
+  $`k + 1`.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) **71**
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) *71*
   (1954), 213–242: §3.4.1–3.4.2, pp. 227–228 (the bound for the counting function and the two
   inequalities obtained from monotonicity), and Theorem III, §5.2.1, pp. 235–238, for an integral
   exponent.
@@ -52,15 +60,15 @@ namespace TauCeti.HigherPoleTauberian
 
 /-! ### Windows of the squared-sinc kernel -/
 
-/-- The mass of the translated kernel `K_λ(· - c)` on `(c - h, c + h]` is that of `K_λ` on
-`[-h, h]`. -/
+/-- The mass of the translated kernel $`K_\lambda(\cdot - c)` on $`(c - h, c + h]` is that of
+$`K_\lambda` on $`[-h, h]`. -/
 private theorem integral_Ioc_squaredSinc_sub (ell c : ℝ) {h : ℝ} (hh : 0 ≤ h) :
     ∫ t in Ioc (c - h) (c + h), squaredSinc ell (t - c) = ∫ v in -h..h, squaredSinc ell v := by
   rw [← intervalIntegral.integral_of_le (by linarith), intervalIntegral.integral_comp_sub_right,
     sub_sub_cancel_left, add_sub_cancel_left]
 
-/-- The mass of the translated kernel `K_λ(· - c)` on `{t | h ≤ |t - c|}` is that of `K_λ` on
-`{v | h ≤ |v|}`. -/
+/-- The mass of the translated kernel $`K_\lambda(\cdot - c)` on {lean}`{t | h ≤ |t - c|}` is that
+of $`K_\lambda` on {lean}`{v | h ≤ |v|}`. -/
 private theorem integral_squaredSinc_sub_tail (ell c h : ℝ) :
     ∫ t in {t | h ≤ |t - c|}, squaredSinc ell (t - c) =
       ∫ v in {v | h ≤ |v|}, squaredSinc ell v := by
@@ -71,9 +79,9 @@ private theorem integral_squaredSinc_sub_tail (ell c h : ℝ) :
 
 variable {ell c h B M : ℝ} {f : ℝ → ℝ}
 
-/-- **Lower window bound.** If `f ≥ 0` on `(0, ∞)` and `f ≥ B ≥ 0` on the window
-`(c - h, c + h] ⊆ (0, ∞)`, then the smoothing of `f` by `K_λ(· - c)` is at least
-`B (1 - 2 / (π λ h))`. -/
+/-- *Lower window bound.* If $`f \ge 0` on $`(0, \infty)` and $`f \ge B \ge 0` on the window
+$`(c - h, c + h] \subseteq (0, \infty)`, then the smoothing of {lean}`f` by $`K_\lambda(\cdot - c)`
+is at least $`B (1 - 2 / (\pi \lambda h))`. -/
 private theorem mul_le_integral_mul_squaredSinc_sub (hell : 0 < ell) (hh : 0 < h) (hch : h ≤ c)
     (hf0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ f t)
     (hf : IntegrableOn (fun t ↦ f t * squaredSinc ell (t - c)) (Ioi 0)) (hB : 0 ≤ B)
@@ -94,9 +102,9 @@ private theorem mul_le_integral_mul_squaredSinc_sub (hell : 0 < ell) (hh : 0 < h
         setIntegral_mono_set hf ((ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _
           fun t ht ↦ mul_nonneg (hf0 t ht) (squaredSinc_nonneg hell.le _))) (ae_of_all _ hW)
 
-/-- **Upper window bound.** If `0 ≤ f ≤ M` on `(0, ∞)` and `f ≤ B` on the window
-`(c - h, c + h] ⊆ (0, ∞)`, with `B ≥ 0`, then the smoothing of `f` by `K_λ(· - c)` is at most
-`B + M (2 / (π λ h))`. -/
+/-- *Upper window bound.* If $`0 \le f \le M` on $`(0, \infty)` and $`f \le B` on the window
+$`(c - h, c + h] \subseteq (0, \infty)`, with $`B \ge 0`, then the smoothing of {lean}`f` by
+$`K_\lambda(\cdot - c)` is at most $`B + M (2 / (\pi \lambda h))`. -/
 private theorem integral_mul_squaredSinc_sub_le (hell : 0 < ell) (hh : 0 < h) (hch : h ≤ c)
     (hf0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ f t) (hfM : ∀ t ∈ Ioi (0 : ℝ), f t ≤ M)
     (hf : IntegrableOn (fun t ↦ f t * squaredSinc ell (t - c)) (Ioi 0)) (hB : 0 ≤ B)
@@ -146,8 +154,8 @@ private theorem integral_mul_squaredSinc_sub_le (hell : 0 < ell) (hh : 0 < h) (h
 
 variable {α : ℝ → ℝ} {a C : ℝ} {k : ℕ}
 
-/-- For every `h > 0`, eventually `w_k(T + s)` lies between `exp (-h) w_k(T)` and `exp h w_k(T)`
-for all `|s| ≤ 2h`. -/
+/-- For every $`h > 0`, eventually $`w_k(T + s)` lies between $`\exp (-h) w_k(T)` and
+$`\exp h w_k(T)` for all $`|s| \le 2h`. -/
 private theorem eventually_delangeWeight_add_mem (k : ℕ) (hh : 0 < h) :
     ∀ᶠ T in atTop, 0 < T ∧ ∀ s ∈ Icc (-(2 * h)) (2 * h),
       Real.exp (-h) * delangeWeight k T ≤ delangeWeight k (T + s) ∧
@@ -169,7 +177,7 @@ private theorem eventually_delangeWeight_add_mem (k : ℕ) (hh : 0 < h) :
   · rw [← div_le_iff₀ hw]
     linarith
 
-/-- `exp (-a t)` changes by at most the factor `exp (2|a|h)` when `|t - T| ≤ 2h`. -/
+/-- $`\exp(-a(t))` changes by at most the factor $`\exp (2|a|h)` when $`|t - T| \le 2h`. -/
 private theorem exp_neg_mul_le_exp_mul_exp_neg_mul {t T : ℝ} (htT : |t - T| ≤ 2 * h) :
     Real.exp (-a * t) ≤ Real.exp (2 * |a| * h) * Real.exp (-a * T) := by
   rw [← Real.exp_add, Real.exp_le_exp]
@@ -177,13 +185,14 @@ private theorem exp_neg_mul_le_exp_mul_exp_neg_mul {t T : ℝ} (htT : |t - T| �
   have := mul_le_mul_of_nonneg_left ((abs_sub_comm T t).le.trans htT) (abs_nonneg a)
   linarith
 
-/-- The weighted function `J = w_k exp (-a ·) α` is nonnegative on `(0, ∞)` when `α` is. -/
+/-- The weighted function $`J = w_k \exp (-a \cdot) \alpha` is nonnegative on $`(0, \infty)` when
+{lean}`α` is. -/
 private theorem delangeWeight_mul_exp_mul_nonneg (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t) :
     ∀ t ∈ Ioi (0 : ℝ), 0 ≤ delangeWeight k t * Real.exp (-a * t) * α t := fun t ht ↦
   mul_nonneg (mul_nonneg (delangeWeight_nonneg (mem_Ioi.1 ht).le) (Real.exp_pos _).le) (hα0 t ht)
 
-/-- On `(T, T + 2h]`, eventually `J(t) ≥ exp (-h) exp (-2|a|h) J(T)`, with
-`J = w_k exp (-a ·) α`, so `J(T)` is bounded by the smoothing centred at `T + h`. -/
+/-- On $`(T, T + 2h]`, eventually $`J(t) \ge \exp (-h) \exp (-2|a|h) J(T)`, with
+$`J = w_k \exp (-a \cdot) \alpha`, so $`J(T)` is bounded by the smoothing centred at $`T + h`. -/
 private theorem eventually_mul_le_integral (hα : MonotoneOn α (Ioi 0))
     (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t)
     (hint : ∀ T : ℝ, IntegrableOn (fun t ↦
@@ -218,8 +227,9 @@ private theorem eventually_mul_le_integral (hα : MonotoneOn α (Ioi 0))
       mul_le_mul (mul_le_mul hwt hexp (by positivity) hwt0) (hα hT' ht0 ht₁.le) (hα0 T hT')
         (mul_nonneg hwt0 (Real.exp_pos _).le)
 
-/-- On `(T - 2h, T]`, eventually `J(t) ≤ exp h exp (2|a|h) J(T)`, so with a global bound `M` for
-`J`, the smoothing centred at `T - h` is at most `exp h exp (2|a|h) J(T) + M (2 / (π λ h))`. -/
+/-- On $`(T - 2h, T]`, eventually $`J(t) \le \exp h \exp (2|a|h) J(T)`, so with a global bound
+{lean}`M` for $`J`, the smoothing centred at $`T - h` is at most
+$`\exp h \exp (2|a|h) J(T) + M (2 / (\pi \lambda h))`. -/
 private theorem eventually_integral_le (hα : MonotoneOn α (Ioi 0))
     (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t)
     (hJM : ∀ t ∈ Ioi (0 : ℝ), delangeWeight k t * Real.exp (-a * t) * α t ≤ M)
@@ -254,8 +264,8 @@ private theorem eventually_integral_le (hα : MonotoneOn α (Ioi 0))
 
 /-! ### Monotone unsmoothing -/
 
-/-- The weighted function `J = w_k exp (-a ·) α` is bounded on `(0, ∞)` as soon as one of its
-smoothings converges. -/
+/-- The weighted function $`J = w_k \exp (-a \cdot) \alpha` is bounded on $`(0, \infty)` as soon as
+one of its smoothings converges. -/
 private theorem exists_delangeWeight_mul_exp_mul_le (hα : MonotoneOn α (Ioi 0))
     (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t)
     (hint : ∀ T : ℝ, IntegrableOn (fun t ↦
@@ -291,7 +301,8 @@ private theorem exists_delangeWeight_mul_exp_mul_le (hα : MonotoneOn α (Ioi 0)
     exact mul_le_mul ((le_abs_self _).trans hBt) (hα ht hT₁0 htT.le) (hα0 t ht)
       ((abs_nonneg _).trans hBt)
 
-/-- Smoothed limits at every bandwidth give the limit of `J = w_k exp (-a ·) α` itself. -/
+/-- Smoothed limits at every bandwidth give the limit of $`J = w_k \exp (-a \cdot) \alpha` itself.
+-/
 private theorem tendsto_delangeWeight_mul_exp_mul (hα : MonotoneOn α (Ioi 0))
     (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t)
     (hsmooth : ∀ ell : ℝ, 0 < ell →
@@ -347,13 +358,14 @@ private theorem tendsto_delangeWeight_mul_exp_mul (hα : MonotoneOn α (Ioi 0))
     rw [herr h hpos] at h₁
     exact lt_of_mul_lt_mul_right (by nlinarith) hq.le
 
-/-- **Monotone unsmoothing.** Let `α` be nonnegative and nondecreasing on `(0, ∞)`, and suppose
-that for every bandwidth `λ > 0` the smoothings
-`∫ t in (0, ∞), w_k(t) exp (-a t) α(t) K_λ(t - T)` exist and tend to `C` as `T → ∞`, where
-`w_k = delangeWeight k` and `K_λ = squaredSinc λ`. Then `α(t) / (exp (a t) t ^ k) → C`.
+/-- *Monotone unsmoothing.* Let {lean}`α` be nonnegative and nondecreasing on $`(0, \infty)`, and
+suppose that for every bandwidth $`\lambda > 0` the smoothings
+$`\int_{(0, \infty)} w_k(t) \exp(-a t) \alpha(t) K_\lambda(t - T) \, dt` exist and tend to {lean}`C`
+as $`T \to \infty`, where $`w_k = \operatorname{delangeWeight}(k)` and
+$`K_\lambda = \operatorname{squaredSinc}(\lambda)`. Then $`\alpha(t) / (\exp(a(t), t)^k) \to C`.
 
-No growth bound on `α` is assumed, and `a` and `C` are arbitrary real numbers (the hypotheses
-force `C ≥ 0`). See Delange (1954), §3.4.1–3.4.2. -/
+No growth bound on {lean}`α` is assumed, and {lean}`a` and {lean}`C` are arbitrary real numbers (the
+hypotheses force $`C \ge 0`). See Delange (1954), §3.4.1–3.4.2. -/
 theorem monotoneUnsmoothing (hα : MonotoneOn α (Ioi 0)) (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t)
     (hsmooth : ∀ ell : ℝ, 0 < ell →
       (∀ T : ℝ, IntegrableOn (fun t ↦
@@ -370,13 +382,14 @@ theorem monotoneUnsmoothing (hα : MonotoneOn α (Ioi 0)) (hα0 : ∀ t ∈ Ioi 
   rw [Pi.div_apply, neg_mul, Real.exp_neg]
   field_simp
 
-/-- **Delange's theorem for a pole of integer order `k + 1`.** Let `α` be nonnegative and
-nondecreasing on `(0, ∞)`, with Laplace transform `F` on `Re s > a`, and let `F` satisfy
-`PoleBoundary F a k A`. Then `α(t) / (exp (a t) t ^ k) → A / k!`, that is,
-`α(t) ~ (A / k!) exp (a t) t ^ k` when `A ≠ 0`.
+/-- *Delange's theorem for a pole of integer order $`k + 1`.* Let {lean}`α` be nonnegative and
+nondecreasing on $`(0, \infty)`, with Laplace transform {lean}`F` on $`\operatorname{Re} s > a`, and
+let {lean}`F` satisfy {lean}`PoleBoundary F a k A`. Then
+$`\alpha(t) / (\exp(a(t), t)^k) \to A / k!`, that is, $`\alpha(t) \sim (A / k!) \exp(a t) t^k` when
+$`A \ne 0`.
 
-No growth bound on `α` is assumed. See Delange (1954), Theorem III, §5.2.1, with the integral
-exponent `k + 1`. -/
+No growth bound on {lean}`α` is assumed. See Delange (1954), Theorem III, §5.2.1, with the integral
+exponent $`k + 1`. -/
 theorem delangeLaplace {F : ℂ → ℂ} {A : ℝ} (hα : MonotoneOn α (Ioi 0))
     (hα0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ α t)
     (hF : ∀ s : ℂ, a < s.re → HasLaplace (fun t ↦ (α t : ℂ)) s (F s))

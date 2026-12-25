@@ -7,43 +7,52 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Norm.Limit
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.GaloisAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on norm-compatible principal units
 
-Let `L/F` be an extension of nonarchimedean local fields of residue characteristic `p`, and let
-`TauCeti.principalUnitGaloisRep F L p` be the continuous `ℤ_[p]`-representation of `L ≃ₐ[F] L` on
-the principal units `U¹(L)` from `UnitFiltration.GaloisAction`. The field norm `N_{M/L}`
-intertwines these actions: if `τ` is an automorphism of `M` over `F` restricting to `σ` on `L`,
-then `N_{M/L}(τ y) = σ (N_{M/L} y)`
-(`TauCeti.principalUnitNormLinear_principalUnitGaloisRep_apply`). Consequently, for a tower
-`K 0 → K 1 → ⋯` of local fields over `F` and a compatible family of homomorphisms
-`ρ n : G →* (K n ≃ₐ[F] K n)`, for instance the restrictions of the Galois group of the union of
-the tower, the group `G` acts coordinatewise on the module of norm-compatible principal-unit
-families (`TauCeti.PrincipalUnitNormLimit.galoisRep`). Each element acts by a continuous
-`ℤ_[p]`-linear map, and when every `ρ n` is locally constant (each finite level factors through
-an open subgroup) the action map `G × lim U¹(K n) → lim U¹(K n)` is jointly continuous
-(`TauCeti.PrincipalUnitNormLimit.continuous_uncurry_galoisRep`). This is the Galois action that
-Iwasawa theory extends to the completed group algebra of `G` and decomposes along the characters
-of the tame part of `G`.
+Let $`L/F` be an extension of nonarchimedean local fields of residue characteristic $`p`, and let
+{name}`TauCeti.principalUnitGaloisRep` (applied to $`F`, $`L` and $`p`) be the continuous
+$`\mathbb{Z}_p`-representation of the group of $`F`-algebra automorphisms of $`L` on the
+principal units $`U^1(L)` from
+{module}`TauCeti.NumberTheory.LocalField.UnitFiltration.GaloisAction`. The field norm $`N_{M/L}`
+intertwines these actions: if $`\tau` is an automorphism of $`M` over $`F` restricting to $`\sigma`
+on $`L`, then $`N_{M/L}(\tau y) = \sigma (N_{M/L} y)`
+({forward}`TauCeti.principalUnitNormLinear_principalUnitGaloisRep_apply`). Consequently, for a tower
+$`K 0 \to K 1 \to \cdots` of local fields over $`F` and a compatible family of homomorphisms
+$`\rho n`, a monoid homomorphism from $`G` to the group of $`F`-algebra automorphisms of $`K n`, for
+instance the restrictions of the Galois group of the union of the tower, the group $`G` acts
+coordinatewise on the module of norm-compatible principal-unit families
+({forward}`TauCeti.PrincipalUnitNormLimit.galoisRep`). Each element acts by a continuous
+$`\mathbb{Z}_p`-linear map, and when every $`\rho n` is locally constant (each finite level factors
+through an open subgroup) the action map $`G \times \lim U^1(K n) \to \lim U^1(K n)` is jointly
+continuous ({forward}`TauCeti.PrincipalUnitNormLimit.continuous_uncurry_galoisRep`). This is the
+Galois action that Iwasawa theory extends to the completed group algebra of $`G` and decomposes
+along the characters of the tame part of $`G`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalUnitNormLimit.galoisRep K p ρ hρ`: the induced continuous representation of
-  `G` on the norm-compatible principal-unit families of the tower `K`.
+* {forward}`TauCeti.PrincipalUnitNormLimit.galoisRep` (applied to $`K`, $`p`, $`\rho` and the
+  compatibility hypothesis): the induced continuous representation of $`G` on the
+  norm-compatible principal-unit families of the tower $`K`.
 
 ## Main results
 
-* `TauCeti.principalUnitNormLinear_principalUnitGaloisRep_apply`: the norm is equivariant for
-  compatible automorphisms.
-* `TauCeti.PrincipalUnitNormLimit.val_galoisRep_apply`: the action is computed coordinatewise.
-* `TauCeti.PrincipalUnitNormLimit.continuous_uncurry_galoisRep`: joint continuity of the action.
+* {forward}`TauCeti.principalUnitNormLinear_principalUnitGaloisRep_apply`: the norm is equivariant
+  for compatible automorphisms.
+* {forward}`TauCeti.PrincipalUnitNormLimit.val_galoisRep_apply`: the action is computed
+  coordinatewise.
+* {forward}`TauCeti.PrincipalUnitNormLimit.continuous_uncurry_galoisRep`: joint continuity of the
+  action.
 
 ## References
 
 * A. A. Burungale, S. Kobayashi and K. Ota, *Rubin's conjecture on local units in the
   anticyclotomic tower at inert primes*, Annals of Mathematics 194 (2021), §2.
-* J.-P. Serre, *Local Fields*, Chapter II, §2 and Chapter V, §2.
+* J.-P. Serre, _Local Fields_, Chapter II, §2 and Chapter V, §2.
 -/
 
 public section
@@ -67,8 +76,9 @@ variable {M : Type*} [Field M] [ValuativeRel M] [TopologicalSpace M]
   [IsNonarchimedeanLocalField M] [Algebra L M] [ValuativeExtension L M]
   [Algebra F M] [ValuativeExtension F M] [CharP 𝓀[M] p]
 
-/-- **The norm is Galois equivariant.** If `τ` is an automorphism of `M` over `F` that restricts
-to `σ` on `L`, then the norm of `τ y` from `M` to `L` is `σ` applied to the norm of `y`. -/
+/-- *The norm is Galois equivariant.* If {lean}`τ` is an automorphism of {lean}`M` over {lean}`F`
+that restricts to {lean}`σ` on {lean}`L`, then the norm of $`\tau y` from {lean}`M` to {lean}`L` is
+{lean}`σ` applied to the norm of {lean}`y`. -/
 theorem principalUnitNormLinear_principalUnitGaloisRep_apply (σ : L ≃ₐ[F] L) (τ : M ≃ₐ[F] M)
     (h : ∀ x, τ (algebraMap L M x) = algebraMap L M (σ x)) (y : Additive (unitFiltration M 1)) :
     principalUnitNormLinear L M p (principalUnitGaloisRep F M p τ y) =
@@ -108,10 +118,10 @@ variable (K : ℕ → Type*) [∀ n, Field (K n)] [∀ n, ValuativeRel (K n)]
 
 namespace PrincipalUnitNormLimit
 
-/-- **The Galois action on norm-compatible principal units.** For a compatible family of
-homomorphisms `ρ n : G →* (K n ≃ₐ[F] K n)`, the element `g` acts on a norm-compatible family
-`(u n)` coordinatewise, by `ρ n g` at level `n`. Each element acts by a continuous
-`ℤ_[p]`-linear map. -/
+/-- *The Galois action on norm-compatible principal units.* For a compatible family of
+homomorphisms {lean}`(ρ : ∀ n, G →* (K n ≃ₐ[F] K n))`, the element $`g` acts on a
+norm-compatible family $`(u n)` coordinatewise, by $`\rho n g` at level $`n`. Each element acts by a
+continuous $`\mathbb{Z}_p`-linear map. -/
 def galoisRep : ContRepresentation ℤ_[p] G (principalUnitNormLimit K p) :=
   .ofMonoidHom
     { toFun g := lift K p (fun n ↦ (principalUnitGaloisRep F (K n) p (ρ n g)).comp (proj K p n))
@@ -128,14 +138,15 @@ def galoisRep : ContRepresentation ℤ_[p] G (principalUnitNormLimit K p) :=
         ext u n
         simp }
 
-/-- **The Galois action is coordinatewise.** The level-`n` coordinate of `g • u` is `ρ n g`
-applied to the level-`n` coordinate of `u`. -/
+/-- *The Galois action is coordinatewise.* The level-{lean}`n` coordinate of $`g \cdot u` is
+{lean}`ρ n g` applied to the level-{lean}`n` coordinate of {lean}`u`. -/
 @[simp]
 theorem val_galoisRep_apply (g : G) (u : principalUnitNormLimit K p) (n : ℕ) :
     (galoisRep K p ρ hρ g u).val n = principalUnitGaloisRep F (K n) p (ρ n g) (u.val n) := by
   simp [galoisRep, ← ContRepresentation.toMonoidHom_apply]
 
-/-- The level-`n` projection of `g • u` is `ρ n g` applied to the level-`n` projection of `u`. -/
+/-- The level-{lean}`n` projection of $`g \cdot u` is {lean}`ρ n g` applied to the level-{lean}`n`
+projection of {lean}`u`. -/
 theorem proj_galoisRep_apply (g : G) (u : principalUnitNormLimit K p) (n : ℕ) :
     proj K p n (galoisRep K p ρ hρ g u) =
       principalUnitGaloisRep F (K n) p (ρ n g) (proj K p n u) := by
@@ -148,9 +159,9 @@ theorem proj_comp_galoisRep (g : G) (n : ℕ) :
       (principalUnitGaloisRep F (K n) p (ρ n g)).comp (proj K p n) :=
   ContinuousLinearMap.ext fun u ↦ proj_galoisRep_apply K p ρ hρ g u n
 
-/-- **The Galois action is jointly continuous.** If each `ρ n` is locally constant, as is the
+/-- *The Galois action is jointly continuous.* If each $`\rho n` is locally constant, as is the
 restriction of a profinite Galois group to a finite level, then the action map
-`G × lim U¹(K n) → lim U¹(K n)` is continuous. -/
+$`G \times \lim U^1(K n) \to \lim U^1(K n)` is continuous. -/
 theorem continuous_uncurry_galoisRep [TopologicalSpace G] (hc : ∀ n, IsLocallyConstant (ρ n)) :
     Continuous fun x : G × principalUnitNormLimit K p ↦ galoisRep K p ρ hρ x.1 x.2 := by
   rw [continuous_iff]

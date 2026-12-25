@@ -9,38 +9,47 @@ public import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes of even multiplicative order
 
-Two choices of a pair of primes `(p, ℓ)` for which `ℓ` has even multiplicative order modulo `p`,
-one prime fixed and the other taken as large as we like.
+Two choices of a pair of primes $`(p, \mathcal{l})` for which $`\mathcal{l}` has even multiplicative
+order modulo $`p`, one prime fixed and the other taken as large as we like.
 
-* For a fixed modulus `q > 2`, Dirichlet's theorem on primes in arithmetic progressions puts
-  arbitrarily large primes `ℓ` in the class of `-1`, whose order modulo `q` is exactly two.
-* For a fixed prime `ℓ`, there are arbitrarily large primes `p` modulo which `ℓ` is not a square,
-  and a non-square has even order (`TauCeti.even_orderOf_of_not_isSquare`). For odd `ℓ`, take
-  `p ≡ 1 (mod 4)` in the class of a quadratic nonresidue modulo `ℓ`; quadratic reciprocity then
-  makes `ℓ` a nonresidue modulo `p`. For `ℓ = 2`, take `p ≡ 5 (mod 8)` and use the second
-  supplementary law.
+* For a fixed modulus $`q > 2`, Dirichlet's theorem on primes in arithmetic progressions puts
+  arbitrarily large primes $`\mathcal{l}` in the class of $`-1`, whose order modulo $`q` is exactly
+  two.
+* For a fixed prime $`\mathcal{l}`, there are arbitrarily large primes $`p` modulo which
+  $`\mathcal{l}` is not a square, and a non-square has even order
+  ({name}`TauCeti.even_orderOf_of_not_isSquare`). For odd $`\mathcal{l}`, take
+  $`p \equiv 1 (\operatorname{mod}(4))` in the class of a quadratic nonresidue modulo
+  $`\mathcal{l}`; quadratic reciprocity then makes $`\mathcal{l}` a nonresidue modulo $`p`. For
+  $`\mathcal{l} = 2`, take $`p \equiv 5 (\operatorname{mod}(8))` and use the second supplementary
+  law.
 
-Such pairs are the admissible coefficient and residue characteristics in the geometric circle
-method of Browning and Sawin. For an odd prime `p ≠ ℓ`, the inversion `ζ ↦ ζ⁻¹` of the `p`-th
-roots of unity extends to an automorphism of `ℚ_ℓ(μ_p)` over `ℚ_ℓ` exactly when `ℓ` has even order
-modulo `p`; this is what conjugates an additive character of `𝔽_p` with values in `ℚ_ℓ(μ_p)`.
-Since every bound is arbitrary, the primes can be chosen above any finitely many given numbers,
-and in particular outside any finite set of bad primes.
+Such pairs are the admissible coefficient and residue characteristics in the geometric circle method
+of Browning and Sawin. For an odd prime $`p \ne \mathcal{l}`, the inversion
+$`\zeta \mapsto \zeta^{-1}` of the $`p`-th roots of unity extends to an automorphism of
+$`\mathbb{Q}_{\mathcal{l}}(\mu_p)` over $`\mathbb{Q}_{\mathcal{l}}` exactly when $`\mathcal{l}` has
+even order modulo $`p`; this is what conjugates an additive character of $`\mathbb{F}_p` with values
+in $`\mathbb{Q}_{\mathcal{l}}(\mu_p)`. Since every bound is arbitrary, the primes can be chosen
+above any finitely many given numbers, and in particular outside any finite set of bad primes.
 
 ## Main results
 
-* `Nat.forall_exists_prime_gt_and_eq_neg_one_and_orderOf_eq_two`: for `2 < q`, arbitrarily large
-  primes `ℓ ≡ -1 (mod q)`, whose residue modulo `q` has order two.
-* `Nat.forall_exists_prime_gt_and_not_isSquare_and_even_orderOf`: for a prime `ℓ`, arbitrarily
-  large primes `p` modulo which `ℓ` is a non-square, hence of even order.
+* {forward}`Nat.forall_exists_prime_gt_and_eq_neg_one_and_orderOf_eq_two`: for $`2 < q`, arbitrarily
+  large primes $`\mathcal{l} \equiv -1 (\operatorname{mod}(q))`, whose residue modulo $`q` has order
+  two.
+* {forward}`Nat.forall_exists_prime_gt_and_not_isSquare_and_even_orderOf`: for a prime
+  $`\mathcal{l}`, arbitrarily large primes $`p` modulo which $`\mathcal{l}` is a non-square, hence
+  of even order.
 
 ## References
 
-* T. D. Browning and W. Sawin, *A geometric version of the circle method*, Ann. of Math. (2) 191
+* T. D. Browning and W. Sawin, _A geometric version of the circle method_, Ann. of Math. (2) 191
   (2020), 893–948, proof of Corollary 2.9.
 -/
 
@@ -50,9 +59,10 @@ namespace Nat
 
 variable {q ℓ : ℕ}
 
-/-- **Primes of order two modulo `q`.** For `2 < q` and every bound `n` there is a prime `ℓ > n`
-with `ℓ ≡ -1 (mod q)`, so that the residue of `ℓ` modulo `q` has multiplicative order exactly two.
-Taking `n ≥ q` makes `ℓ` different from `q`. -/
+/-- *Primes of order two modulo {lean}`q`.* For $`2 < q` and every bound {lean}`n` there is a prime
+$`\mathcal{l} > n` with $`\mathcal{l} \equiv -1 (\operatorname{mod}(q))`, so that the residue of
+$`\mathcal{l}` modulo {lean}`q` has multiplicative order exactly two. Taking $`n \ge q` makes
+$`\mathcal{l}` different from {lean}`q`. -/
 theorem forall_exists_prime_gt_and_eq_neg_one_and_orderOf_eq_two (hq : 2 < q) (n : ℕ) :
     ∃ ℓ > n, ℓ.Prime ∧ (ℓ : ZMod q) = -1 ∧ orderOf (ℓ : ZMod q) = 2 := by
   have : NeZero q := ⟨by omega⟩
@@ -61,10 +71,10 @@ theorem forall_exists_prime_gt_and_eq_neg_one_and_orderOf_eq_two (hq : 2 < q) (n
   refine ⟨ℓ, hℓn, hℓ, hℓq, ?_⟩
   simp [hℓq, ZMod.ringChar_zmod_n, show q ≠ 2 by omega]
 
-/-- **Primes modulo which a given prime has even order.** For a prime `ℓ` and every bound `n` there
-is a prime `p > n` modulo which `ℓ` is not a square; the residue of `ℓ` modulo `p` therefore has
-even multiplicative order. As `0` is a square, the residue is nonzero, so `p ≠ ℓ` and the order is
-positive. -/
+/-- *Primes modulo which a given prime has even order.* For a prime {lean}`ℓ` and every bound
+{lean}`n` there is a prime $`p > n` modulo which {lean}`ℓ` is not a square; the residue of {lean}`ℓ`
+modulo $`p` therefore has even multiplicative order. As $`0` is a square, the residue is nonzero, so
+$`p \ne \mathcal{l}` and the order is positive. -/
 theorem forall_exists_prime_gt_and_not_isSquare_and_even_orderOf (hℓ : ℓ.Prime) (n : ℕ) :
     ∃ p > n, p.Prime ∧ ¬IsSquare (ℓ : ZMod p) ∧ Even (orderOf (ℓ : ZMod p)) := by
   suffices ∃ p > n, p.Prime ∧ ¬IsSquare (ℓ : ZMod p) by

@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.Herbrand.HasseArf.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin conductor exponent
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields with group `G` and upper
-ramification groups `G^v`. The **Artin conductor exponent** `f(χ)` of a homomorphism
-`χ : G → M` is the least natural number `n` with `G^n ⊆ ker χ`. It is `0` exactly when `χ` is
-unramified, that is trivial on the inertia group `G^0 = G_0`.
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields with group $`G` and upper
+ramification groups $`G^v`. The *Artin conductor exponent* $`f(\chi)` of a homomorphism
+$`\chi : G \to M` is the least natural number $`n` with $`G^n \subseteq \ker \chi`. It is $`0`
+exactly when $`\chi` is unramified, that is trivial on the inertia group $`G^0 = G_0`.
 
-For `L/K` abelian the Hasse–Arf theorem makes every upper break an integer. This turns the
+For $`L/K` abelian the Hasse–Arf theorem makes every upper break an integer. This turns the
 definition into Serre's formula for the conductor of a one-dimensional character in terms of the
-lower ramification groups `G_i`,
+lower ramification groups $`G_i`,
 
-`f(χ) · #G_0 = ∑_{i ≥ 0, χ(G_i) ≠ 1} #G_i`,
+$`f(\chi) \cdot \#G_0 = \sum_{i \ge 0,\ \chi(G_i) \ne 1} \#G_i`,
 
-since the last lower index `t` with `χ(G_t) ≠ 1` sits at the upper index
-`φ(t) = (#G_1 + ⋯ + #G_t) / #G_0`, an integer by Hasse–Arf, and `f(χ) = φ(t) + 1`.
+since the last lower index $`t` with $`\chi(G_t) \ne 1` sits at the upper index
+$`\varphi(t) = (\#G_1 + \cdots + \#G_t) / \#G_0`, an integer by Hasse–Arf, and
+$`f(\chi) = \varphi(t) + 1`.
 
 ## Main definitions
 
-* `TauCeti.LocalFieldsRamification.artinConductorExponent K L χ`: the least `n : ℕ` such that `χ`
-  is trivial on the upper ramification group `G^n`.
+* {forward}`TauCeti.LocalFieldsRamification.artinConductorExponent` applied to K, L and χ: the least
+  $`n : \mathbb{N}` such that $`\chi` is trivial on the upper ramification group $`G^n`.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.artinConductorExponent_le_iff`: `f(χ) ≤ n` exactly when
-  `G^n ⊆ ker χ`.
-* `TauCeti.LocalFieldsRamification.artinConductorExponent_eq_zero_iff`: `f(χ) = 0` exactly when
-  `χ` is trivial on `G_0`.
-* `TauCeti.LocalFieldsRamification.artinConductorExponent_mul_card_eq_sum_range`: Serre's formula
-  for an abelian extension, as a sum over `i < n` for any `n` with `χ(G_n) = 1`.
-* `TauCeti.LocalFieldsRamification.artinConductorExponent_mul_card_lowerRamificationGroup_zero`:
-  Serre's formula `f(χ) · #G_0 = ∑_{i ≥ 0, χ(G_i) ≠ 1} #G_i` for an abelian extension.
+* {forward}`TauCeti.LocalFieldsRamification.artinConductorExponent_le_iff`: $`f(\chi) \le n` exactly
+  when $`G^n \subseteq \ker \chi`.
+* {forward}`TauCeti.LocalFieldsRamification.artinConductorExponent_eq_zero_iff`: $`f(\chi) = 0`
+  exactly when $`\chi` is trivial on $`G_0`.
+* {forward}`TauCeti.LocalFieldsRamification.artinConductorExponent_mul_card_eq_sum_range`: Serre's
+  formula for an abelian extension, as a sum over $`i < n` for any $`n` with $`\chi(G_n) = 1`.
+* {forward}`TauCeti.LocalFieldsRamification.artinConductorExponent_mul_card_lowerRamificationGroup_zero`:
+  Serre's formula $`f(\chi) \cdot \#G_0 = \sum_{i \ge 0,\ \chi(G_i) \ne 1} \#G_i` for an abelian
+  extension.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, Chapter V, §7 and Chapter VI, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §11.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, Chapter V, §7 and Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public section
@@ -59,17 +64,17 @@ section Galois
 
 variable [IsGalois K L] {M : Type*} [MulOneClass M]
 
-/-- The **Artin conductor exponent** of a homomorphism `χ` on the Galois group of a compatible
-Galois extension of local fields: the least natural number `n` such that `χ` is trivial on the upper
-ramification group `G^n`. The minimum is attained
-(`upperRamificationGroup_artinConductorExponent_le_ker`). -/
+/-- The *Artin conductor exponent* of a homomorphism {lean}`χ` on the Galois group of a compatible
+Galois extension of local fields: the least natural number $`n` such that {lean}`χ` is trivial on
+the upper ramification group $`G^n`. The minimum is attained
+({forward}`upperRamificationGroup_artinConductorExponent_le_ker`). -/
 def artinConductorExponent (χ : (L ≃ₐ[K] L) →* M) : ℕ :=
   haveI : Module.Finite K L := finite_of_valuativeExtension K L
   sInf {n : ℕ | upperRamificationGroup K L ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩ ≤ χ.ker}
 
 variable [Module.Finite K L]
 
-/-- **The Artin conductor exponent is attained**: `χ` is trivial on `G^{f(χ)}`. -/
+/-- *The Artin conductor exponent is attained*: {lean}`χ` is trivial on $`G^{f(\chi)}`. -/
 theorem upperRamificationGroup_artinConductorExponent_le_ker (χ : (L ≃ₐ[K] L) →* M) :
     upperRamificationGroup K L ⟨artinConductorExponent K L χ,
       Nat.cast_mem_ramificationIndexDomain _⟩ ≤ χ.ker := by
@@ -78,8 +83,8 @@ theorem upperRamificationGroup_artinConductorExponent_le_ker (χ : (L ≃ₐ[K] 
     ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩ ≤ χ.ker})
     ⟨N, by rw [Set.mem_ofPred_eq, hN N le_rfl]; exact bot_le⟩
 
-/-- **The characterizing property of the Artin conductor exponent**: it is at most `n` exactly
-when `χ` is trivial on the upper ramification group `G^n`. -/
+/-- *The characterizing property of the Artin conductor exponent*: it is at most {lean}`n` exactly
+when {lean}`χ` is trivial on the upper ramification group $`G^n`. -/
 theorem artinConductorExponent_le_iff (χ : (L ≃ₐ[K] L) →* M) {n : ℕ} :
     artinConductorExponent K L χ ≤ n ↔
       upperRamificationGroup K L ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩ ≤ χ.ker :=
@@ -87,15 +92,15 @@ theorem artinConductorExponent_le_iff (χ : (L ≃ₐ[K] L) →* M) {n : ℕ} :
       (upperRamificationGroup_artinConductorExponent_le_ker K L χ),
     fun h ↦ Nat.sInf_le h⟩
 
-/-- The Artin conductor exponent is at most `n` exactly when `χ` is trivial on the lower
-ramification group `G_{ψ(n)}`. -/
+/-- The Artin conductor exponent is at most {lean}`n` exactly when {lean}`χ` is trivial on the lower
+ramification group $`G_{\psi(n)}`. -/
 theorem artinConductorExponent_le_iff_lowerRamificationGroup_psiNat_le
     (χ : (L ≃ₐ[K] L) →* M) {n : ℕ} :
     artinConductorExponent K L χ ≤ n ↔ lowerRamificationGroup K L (psiNat K L n) ≤ χ.ker := by
   rw [artinConductorExponent_le_iff, upperRamificationGroup_natCast]
 
-/-- A homomorphism has Artin conductor exponent `0` exactly when it is **unramified**, that is,
-trivial on the inertia group `G_0`. -/
+/-- A homomorphism has Artin conductor exponent $`0` exactly when it is *unramified*, that is,
+trivial on the inertia group $`G_0`. -/
 @[simp]
 theorem artinConductorExponent_eq_zero_iff (χ : (L ≃ₐ[K] L) →* M) :
     artinConductorExponent K L χ = 0 ↔ lowerRamificationGroup K L 0 ≤ χ.ker := by
@@ -110,8 +115,9 @@ section Abelian
 
 variable [Module.Finite K L] [IsAbelianGalois K L] {M : Type*} [MulOneClass M]
 
-/-- If `χ` is nontrivial on `G_t` and trivial on `G_{t+1}`, then by Hasse–Arf
-`#G_1 + ⋯ + #G_t = m · #G_0` for a natural number `m`, that is `φ(t) = m`, and `f(χ) = m + 1`. -/
+/-- If {lean}`χ` is nontrivial on $`G_t` and trivial on $`G_{t+1}`, then by Hasse–Arf
+$`\#G_1 + \cdots + \#G_t = m \cdot \#G_0` for a natural number $`m`, that is $`\varphi(t) = m`, and
+$`f(\chi) = m + 1`. -/
 private theorem exists_psiNat_eq_and_artinConductorExponent_eq (χ : (L ≃ₐ[K] L) →* M) {t : ℕ}
     (ht : ¬lowerRamificationGroup K L t ≤ χ.ker)
     (ht' : lowerRamificationGroup K L (t + 1 : ℕ) ≤ χ.ker) :
@@ -150,9 +156,9 @@ private theorem exists_psiNat_eq_and_artinConductorExponent_eq (χ : (L ≃ₐ[K
       hψ] at h
     exact ht h
 
-/-- **Serre's formula for the Artin conductor**, truncated at any index `n` at which `χ` is
-trivial on `G_n`: for a finite abelian extension of local fields,
-`f(χ) · #G_0 = ∑_{i < n, χ(G_i) ≠ 1} #G_i`. -/
+/-- *Serre's formula for the Artin conductor*, truncated at any index {lean}`n` at which {lean}`χ`
+is trivial on $`G_n`: for a finite abelian extension of local fields,
+$`f(\chi) \cdot \#G_0 = \sum_{i < n,\ \chi(G_i) \ne 1} \#G_i`. -/
 theorem artinConductorExponent_mul_card_eq_sum_range (χ : (L ≃ₐ[K] L) →* M) {n : ℕ}
     (hn : lowerRamificationGroup K L n ≤ χ.ker) [DecidablePred fun i : ℕ ↦
       lowerRamificationGroup K L i ≤ χ.ker] :
@@ -177,8 +183,9 @@ theorem artinConductorExponent_mul_card_eq_sum_range (χ : (L ≃ₐ[K] L) →* 
     rw [hf, Finset.sum_range_succ', hsum, Nat.cast_zero]
     ring
 
-/-- **Serre's formula for the Artin conductor** of a homomorphism on the Galois group of a finite
-abelian extension of local fields: `f(χ) · #G_0 = ∑_{i ≥ 0, χ(G_i) ≠ 1} #G_i`. -/
+/-- *Serre's formula for the Artin conductor* of a homomorphism on the Galois group of a finite
+abelian extension of local fields: $`f(\chi) \cdot \#G_0 = \sum_{i \ge 0,\ \chi(G_i) \ne 1} \#G_i`.
+-/
 theorem artinConductorExponent_mul_card_lowerRamificationGroup_zero (χ : (L ≃ₐ[K] L) →* M) :
     artinConductorExponent K L χ * Nat.card (lowerRamificationGroup K L 0) =
       ∑ᶠ (i : ℕ) (_ : ¬lowerRamificationGroup K L i ≤ χ.ker),

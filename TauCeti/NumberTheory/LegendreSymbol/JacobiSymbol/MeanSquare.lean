@@ -10,33 +10,39 @@ public import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.ResidueClass
 import TauCeti.Algebra.Order.BigOperators.Sum.Union
 import TauCeti.Data.Nat.Prime.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic mean-square inequality for quadratic twists of prime-power sums
 
-Let `8 ∣ m₀`, let `a₀` be odd, and let `P` be a finite set of natural numbers congruent to `a₀`
-modulo `m₀` and coprime to every `n ≤ N` in the support of `c`. For nonnegative weights `c`
-supported on prime powers up to `N`, coefficients `κ : ℕ → ℂ` with `‖κ n‖ ≤ 1`, a constant
-`η ≥ 0`, and a uniform bound `|(∑ q ∈ P, J(q | s) : ℝ)| ≤ η * P.card` on
-every odd squarefree `1 < s ≤ N ^ 2` coprime to `m₀` other than one exceptional modulus `sStar`,
-expanding the square and applying reciprocity on the residue class
-(`exists_jacobiSym_eq_mul_jacobiSym_oddExpPart`) bounds the mean square
-`∑ q ∈ P, ‖∑ n ∈ Finset.Icc 1 N, c n * κ n * J(n | q)‖ ^ 2` by
-`P.card * (∑ p, sP(p) ^ 2 + RR ^ 2 + 2 * B ^ 2 + 2 * B * RR + η * (∑ n, c n) ^ 2)`, where
-`sP(p)` is the total weight on powers of `p`, `B` bounds every `sP(p)`, and `RR` is the total
-weight on prime powers with even exponent or base dividing `m₀`.
+Let $`8 \mid m_0`, let $`a_0` be odd, and let $`P` be a finite set of natural numbers congruent to
+$`a_0` modulo $`m_0` and coprime to every $`n \le N` in the support of $`c`. For nonnegative weights
+$`c` supported on prime powers up to $`N`, coefficients $`\kappa : \mathbb{N} \to \mathbb{C}` with
+$`\|\kappa n\| \le 1`, a constant $`\eta \ge 0`, and a uniform bound
+$`\left|\sum_{q \in P} J(q \mid s)\right| \le \eta \cdot |P|` on every odd squarefree
+$`1 < s \le N^2` coprime to $`m_0` other than one exceptional modulus $`\mathit{sStar}`, expanding
+the square and applying reciprocity on the residue class
+({name (full := TauCeti.exists_jacobiSym_eq_mul_jacobiSym_oddExpPart)}`exists_jacobiSym_eq_mul_jacobiSym_oddExpPart`)
+bounds the mean square
+$`\sum_{q \in P} \left\|\sum_{n=1}^{N} c(n)\,\kappa(n)\,J(n \mid q)\right\|^2` by
+$`|P| \cdot \left(\sum_p \operatorname{sP}(p)^2 + \mathit{RR}^2 + 2B^2 + 2B\,\mathit{RR} + \eta \left(\sum_n c(n)\right)^2\right)`,
+where $`\operatorname{sP}(p)` is the total weight on powers of $`p`, $`B` bounds every
+$`\operatorname{sP}(p)`, and $`\mathit{RR}` is the total weight on prime powers with even exponent
+or base dividing $`m_0`.
 
 ## Main statements
 
-* `TauCeti.sum_norm_sq_jacobiSym_le_sum_sum_mul_abs`: expanding the square of a twisted sum of
-  Jacobi symbols over a finite set `P`.
-* `TauCeti.sum_norm_sq_jacobiSym_le`: the algebraic mean-square inequality for quadratic twists of
-  prime-power sums over a residue class modulo a multiple of `8`.
+* {forward}`TauCeti.sum_norm_sq_jacobiSym_le_sum_sum_mul_abs`: expanding the square of a twisted sum
+  of Jacobi symbols over a finite set $`P`.
+* {forward}`TauCeti.sum_norm_sq_jacobiSym_le`: the algebraic mean-square inequality for quadratic
+  twists of prime-power sums over a residue class modulo a multiple of $`8`.
 
 ## References
 
-* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>.
+* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`.
 -/
 
 public section
@@ -45,9 +51,10 @@ namespace TauCeti
 
 open Nat (oddExpPart)
 
-/-- Expanding the square: for nonnegative weights `c` and coefficients `‖κ n‖ ≤ 1` on a finite set
-`S`, the mean square over a finite set `P` of the twisted sums `∑ n ∈ S, c n * κ n * J(n | q)` is
-at most `∑ n ∈ S, ∑ n' ∈ S, c n * c n' * |∑ q ∈ P, J(n * n' | q)|`. -/
+/-- Expanding the square: for nonnegative weights {lean}`c` and coefficients $`\|\kappa n\| \le 1`
+on a finite set {lean}`S`, the mean square over a finite set {lean}`P` of the twisted sums
+$`\sum_{n \in S} c(n)\,\kappa(n)\,J(n \mid q)` is at most
+$`\sum_{n \in S} \sum_{n' \in S} c(n)\,c(n') \left|\sum_{q \in P} J(n n' \mid q)\right|`. -/
 theorem sum_norm_sq_jacobiSym_le_sum_sum_mul_abs {P S : Finset ℕ} {c : ℕ → ℝ} {κ : ℕ → ℂ}
     (hc : ∀ n ∈ S, 0 ≤ c n) (hκ : ∀ n ∈ S, ‖κ n‖ ≤ 1) :
     ∑ q ∈ P, ‖∑ n ∈ S, (c n : ℂ) * κ n * (jacobiSym n q : ℂ)‖ ^ 2 ≤
@@ -133,20 +140,21 @@ private lemma special_pairs_subset {m₀ sStar : ℕ} {S R A : Finset ℕ}
       have hss : n.minFac * n'.minFac = sStar := hmul.symm.trans (hor.resolve_left (hmul ▸ hne1))
       simp [hnS, hn'S, h1, h2, heq, hss]
 
-/-- `Nat.minFac_mem_filter_prime_Icc` for a prime power in `[1, N]`. -/
+/-- {name}`Nat.minFac_mem_filter_prime_Icc` for a prime power in $`[1, N]`. -/
 private lemma minFac_mem_of_mem_primePows {N n : ℕ}
     (hn : n ∈ (Finset.Icc 1 N).filter IsPrimePow) : n.minFac ∈ (Finset.Icc 1 N).filter Nat.Prime :=
   Nat.minFac_mem_filter_prime_Icc (Finset.mem_filter.mp hn).2.one_lt
     (Finset.mem_Icc.mp (Finset.mem_filter.mp hn).1).2
 
-/-- For weights nonnegative on `S` and `A ⊆ S`, the weight on the members of `A` with least prime
-factor `p` is nonnegative. -/
+/-- For weights nonnegative on {lean}`S` and $`A \subseteq S`, the weight on the members of
+{lean}`A` with least prime factor {lean}`p` is nonnegative. -/
 private lemma sum_fiber_nonneg {S A : Finset ℕ} {c : ℕ → ℝ} (hAS : A ⊆ S)
     (hc : ∀ n ∈ S, 0 ≤ c n) (p : ℕ) : 0 ≤ ∑ n ∈ A.filter (fun n => n.minFac = p), c n :=
   Finset.sum_nonneg fun n hn => hc n (hAS (Finset.mem_filter.mp hn).1)
 
-/-- For weights nonnegative on `S` and `A ⊆ S`, the weight on the members of `A` with least prime
-factor `p` is at most the weight on the members of `S` with least prime factor `p`. -/
+/-- For weights nonnegative on {lean}`S` and $`A \subseteq S`, the weight on the members of
+{lean}`A` with least prime factor {lean}`p` is at most the weight on the members of {lean}`S` with
+least prime factor {lean}`p`. -/
 private lemma sum_fiber_le_of_subset {S A : Finset ℕ} {c : ℕ → ℝ} (hAS : A ⊆ S)
     (hc : ∀ n ∈ S, 0 ≤ c n) (p : ℕ) :
     ∑ n ∈ A.filter (fun n => n.minFac = p), c n ≤ ∑ n ∈ S.filter (fun n => n.minFac = p), c n :=
@@ -405,8 +413,8 @@ private lemma sum_jacobiSym_split_le {m₀ a₀ N sStar : ℕ} {P S : Finset ℕ
               (mul_nonneg hη (Nat.cast_nonneg _))
       _ = (η * P.card) * ∑ x ∈ S ×ˢ S, c x.1 * c x.2 := by rw [← Finset.sum_mul, mul_comm]
 
-/-- The prime powers in `[1, N]` with odd-exponent part `1` away from `m₀` are those whose base
-divides `m₀` or whose exponent is even. -/
+/-- The prime powers in $`[1, N]` with odd-exponent part $`1` away from {lean}`m₀` are those whose
+base divides {lean}`m₀` or whose exponent is even. -/
 private lemma filter_oddExpPart_eq_one (m₀ N : ℕ) :
     ((Finset.Icc 1 N).filter IsPrimePow).filter (fun n => oddExpPart m₀ n = 1) =
       (Finset.Icc 1 N).filter
@@ -415,16 +423,19 @@ private lemma filter_oddExpPart_eq_one (m₀ N : ℕ) :
   exact Finset.filter_congr fun n _ =>
     and_congr_right fun hn => (Nat.oddExpPart_eq_one_iff_of_isPrimePow hn).trans or_comm
 
-/-- **Algebraic mean-square inequality for quadratic twists of prime-power sums.**
-Let `8 ∣ m₀`, let `a₀` be odd, and let `P` be a finite set of natural numbers congruent to `a₀`
-modulo `m₀` that are coprime to every `n ≤ N` in the support of `c`. Suppose `c : ℕ → ℝ` is
-nonnegative and supported on prime powers in `[1, N]`, `‖κ n‖ ≤ 1`, `η ≥ 0`, and
-`|(∑ q ∈ P, J(q | s) : ℝ)| ≤ η * P.card` for every odd squarefree `1 < s ≤ N ^ 2` coprime to `m₀`
-other than one exceptional modulus `sStar`. Then the mean square of the twisted sums
-`∑ n ∈ Finset.Icc 1 N, c n * κ n * J(n | q)` over `q ∈ P` is bounded by
-`P.card * (∑ p, sP(p) ^ 2 + RR ^ 2 + 2 * B ^ 2 + 2 * B * RR + η * (∑ n, c n) ^ 2)`, where
-`sP(p)` is the total weight on powers of `p`, `B` bounds every `sP(p)`, and `RR` is the total
-weight on prime powers with even exponent or base dividing `m₀`. -/
+/-- *Algebraic mean-square inequality for quadratic twists of prime-power sums.* Let $`8 \mid m_0`,
+let {lean}`a₀` be odd, and let {lean}`P` be a finite set of natural numbers congruent to {lean}`a₀`
+modulo {lean}`m₀` that are coprime to every $`n \le N` in the support of {lean}`c`. Suppose
+$`c : \mathbb{N} \to \mathbb{R}` is nonnegative and supported on prime powers in $`[1, N]`,
+$`\|\kappa n\| \le 1`, $`\eta \ge 0`, and
+$`\left|\sum_{q \in P} J(q \mid s)\right| \le \eta \cdot |P|` for every odd squarefree
+$`1 < s \le N^2` coprime to {lean}`m₀` other than one exceptional modulus {lean}`sStar`. Then the
+mean square of the twisted sums $`\sum_{n=1}^{N} c(n)\,\kappa(n)\,J(n \mid q)` over $`q \in P` is
+bounded by
+$`|P| \cdot \left(\sum_p \operatorname{sP}(p)^2 + \mathit{RR}^2 + 2B^2 + 2B\,\mathit{RR} + \eta \left(\sum_n c(n)\right)^2\right)`,
+where $`\operatorname{sP}(p)` is the total weight on powers of $`p`, {lean}`B` bounds every
+$`\operatorname{sP}(p)`, and $`\mathit{RR}` is the total weight on prime powers with even exponent
+or base dividing {lean}`m₀`. -/
 theorem sum_norm_sq_jacobiSym_le {m₀ a₀ N sStar : ℕ} {P : Finset ℕ}
     {c : ℕ → ℝ} {κ : ℕ → ℂ} {B η : ℝ}
     (h8 : 8 ∣ m₀) (ha₀ : Odd a₀)

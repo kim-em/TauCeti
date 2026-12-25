@@ -13,6 +13,8 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.MellinTransform.ExponentialCutoff
 import TauCeti.Analysis.MellinTransform.Series
 
+set_option doc.verso true
+
 /-!
 # Mellin transforms of Gaussian theta series
 
@@ -22,10 +24,14 @@ For a character's Möbius-twisted coefficients the Dirichlet series is the recip
 L-function. Cutting the integral off at a positive point removes the singular endpoint, so the
 truncated transform of bounded coefficients is entire.
 
-The normalization follows `New.mellin_thetaSeries` and `New.mellin_thetaSeries_moebius`
-in `grh/src/Lib/Analytic/DirichletTheta.lean` of [grh-lean], commit `72fead1`.
+The normalization follows the source's Mellin transform lemma for the theta series and its
+Möbius-twisted variant in [grh/src/Lib/Analytic/DirichletTheta.lean][DirichletTheta] of
+[grh-lean][grh-lean], commit [72fead1][grhlean-72fead1].
 
 [grh-lean]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+
+[DirichletTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/DirichletTheta.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,7 +67,7 @@ theorem hasMellin_gaussianTheta (j : Fin 2) {c : ℕ → ℂ} {s : ℂ}
   rw [← htheta] at H
   simpa only [smul_eq_mul, ofReal_natCast, hdirichlet, mul_comm (gaussianMellin j s)] using H
 
-/-- The square-root normalization shifts the Mellin exponent from `s` to `s - 1/2`,
+/-- The square-root normalization shifts the Mellin exponent from {lean}`s` to $`s - 1/2`,
 without changing the Gaussian factor or the Dirichlet series on the right. -/
 theorem hasMellin_gaussianThetaSeries (j : Fin 2) {c : ℕ → ℂ} {s : ℂ}
     (hs : -(j.val : ℝ) < s.re) (hc : LSeriesSummable c s) :
@@ -133,9 +139,9 @@ namespace DirichletCharacter
 
 open TauCeti
 
-/-- On `Re s > 1`, the Mellin transform of the normalized theta series of the Möbius-twisted
-coefficients of `χ`, taken at `s - 1/2`, is the Gaussian factor divided by `L(s, χ)`.
-No parity restriction on the Gaussian is needed for this identity. -/
+/-- On $`\operatorname{Re} s > 1`, the Mellin transform of the normalized theta series of the
+Möbius-twisted coefficients of {lean}`χ`, taken at $`s - 1/2`, is the Gaussian factor divided by
+$`L(s, \chi)`. No parity restriction on the Gaussian is needed for this identity. -/
 theorem hasMellin_gaussianThetaSeries_moebius {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (j : Fin 2) {s : ℂ} (hs : 1 < s.re) :
     HasMellin (gaussianThetaSeries j (fun n ↦ χ n * μ n)) (s - 1 / 2)

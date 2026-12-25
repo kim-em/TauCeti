@@ -11,37 +11,43 @@ public import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.NumberTheory.LocalField.DeepUnits.Basic
 import TauCeti.NumberTheory.Padics.Module
 import TauCeti.Topology.Algebra.ValuativeRel.AdicTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Iwasawa logarithm of a finite extension of `ℚ_[p]`
+# The Iwasawa logarithm of a finite extension of $`\mathbb{Q}_p`
 
-The p-adic absolute value on a finite extension of `ℚ_[p]` permits the construction
-`TauCeti.localIwasawaLog` on its given topological field. The resulting logarithm uses the
-principal-unit series and vanishes at the rational prime `p`. The construction uses a power
-that brings an element into the product of the principal units and the integer powers of `p`,
-as supplied by `TauCeti.hasIwasawaDecomposition_finitePadicExtension`.
+The p-adic absolute value on a finite extension of $`\mathbb{Q}_p` permits the construction
+{name}`TauCeti.localIwasawaLog` on its given topological field. The resulting logarithm uses the
+principal-unit series and vanishes at the rational prime $`p`. The construction uses a power
+that brings an element into the product of the principal units and the integer powers of $`p`,
+as supplied by {name}`TauCeti.hasIwasawaDecomposition_finitePadicExtension`.
 
 The logarithm on integral units has kernel the roots of unity and the same image as on principal
-units. The image is an open `ℤ_[p]`-submodule of the field. For absolute ramification index
-one and odd `p`, the logarithm on principal units identifies them with `p 𝒪[K]`.
-If the absolute ramification index `e` satisfies `e < (p - 1) * i`, the logarithm is injective
-on `unitFiltration K i` and has image `𝓂[K] ^ i` in `K`.
+units. The image is an open $`\mathbb{Z}_p`-submodule of the field. For absolute ramification index
+one and odd $`p`, the logarithm on principal units identifies them with $`p \mathcal{O}[K]`.
+If the absolute ramification index $`e` satisfies $`e < (p - 1) \cdot i`, the logarithm is injective
+on $`\operatorname{unitFiltration}(K, i)` and has image $`\mathcal{m}[K]^i` in $`K`.
 
 ## Main results
 
-* `TauCeti.finiteExtensionIwasawaLog` and `TauCeti.finiteExtensionIwasawaLogHom` are the normalized
-  logarithm and its bundled restriction to the multiplicative group.
-* `TauCeti.finiteExtensionIwasawaLog_map_of_continuous` compares it across field embeddings.
-* `TauCeti.finiteExtensionIwasawaLog_eq_zero_iff` characterizes its kernel on integral units.
-* `TauCeti.principalUnitIwasawaLog` is the linear logarithm on principal units, with open range.
+* {forward}`TauCeti.finiteExtensionIwasawaLog` and {forward}`TauCeti.finiteExtensionIwasawaLogHom`
+  are the normalized logarithm and its bundled restriction to the multiplicative group.
+* {forward}`TauCeti.finiteExtensionIwasawaLog_map_of_continuous` compares it across field
+  embeddings.
+* {forward}`TauCeti.finiteExtensionIwasawaLog_eq_zero_iff` characterizes its kernel on integral
+  units.
+* {forward}`TauCeti.principalUnitIwasawaLog` is the linear logarithm on principal units, with open
+  range.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Proposition 5.4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Proposition 5.4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   [arXiv:2412.04241v2](https://arxiv.org/abs/2412.04241v2), §3.1 identifies the Iwasawa branch
-  by `log(p) = 0`.
+  by $`\log(p) = 0`.
 -/
 
 public section
@@ -54,8 +60,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 
 variable (K) in
-/-- The Iwasawa logarithm on a finite extension `K` of `ℚ_[p]`, with value zero at `p` and at
-zero. Its restriction to the principal units is the logarithm series. -/
+/-- The Iwasawa logarithm on a finite extension {lean}`K` of $`\mathbb{Q}_p`, with value zero at
+{lean}`p` and at zero. Its restriction to the principal units is the logarithm series. -/
 noncomputable def finiteExtensionIwasawaLog (x : K) : K :=
   letI := padicNormedField K p
   localIwasawaLog p K x
@@ -101,7 +107,7 @@ variable (K) in
   exact (isIwasawaLog_finiteExtensionIwasawaLog K p).map_zero
 
 variable (K) in
-/-- The Iwasawa logarithm is normalized to vanish at the rational prime `p`. -/
+/-- The Iwasawa logarithm is normalized to vanish at the rational prime {lean}`p`. -/
 @[simp] theorem finiteExtensionIwasawaLog_natCast_p : finiteExtensionIwasawaLog K p p = 0 := by
   let _ := padicNormedField K p
   exact (isIwasawaLog_finiteExtensionIwasawaLog K p).map_p
@@ -114,7 +120,7 @@ theorem finiteExtensionIwasawaLog_eq_log {u : Kˣ} (hu : u ∈ unitFiltration K 
     ((mem_unitFiltration_one_iff_padicNormedField_norm_sub_one_lt_one p u).mp hu)
 
 variable (K) in
-/-- The Iwasawa logarithm on the multiplicative group of a finite extension of `ℚ_[p]`, as a
+/-- The Iwasawa logarithm on the multiplicative group of a finite extension of $`\mathbb{Q}_p`, as a
 continuous homomorphism to the additive field. -/
 noncomputable def finiteExtensionIwasawaLogHom : Kˣ →ₜ* Multiplicative K := by
   letI := padicNormedField K p
@@ -141,7 +147,7 @@ theorem finiteExtensionIwasawaLog_unitFiltration_injective {i : ℕ}
     (huv.trans (finiteExtensionIwasawaLog_eq_log p (unitFiltration_antitone hi₀ v.property)))
 
 /-- On integral units the zeroes of the Iwasawa logarithm are exactly the roots of unity.
-The assertion includes roots of `p`-power order. -/
+The assertion includes roots of {lean}`p`-power order. -/
 theorem finiteExtensionIwasawaLog_eq_zero_iff {u : Kˣ} (hu : u ∈ unitFiltration K 0) :
     finiteExtensionIwasawaLog K p (u : K) = 0 ↔ IsOfFinOrder u := by
   let _ := padicNormedField K p
@@ -229,9 +235,9 @@ private noncomputable def principalUnitIwasawaLogContinuous :
   exact f.toPadicIntLinearMap p hf
 
 variable (K) in
-/-- The restriction of the Iwasawa logarithm to the principal units is `ℤ_[p]`-linear.
+/-- The restriction of the Iwasawa logarithm to the principal units is $`\mathbb{Z}_p`-linear.
 The scalar action on principal units is p-adic exponentiation. The scalar action on the field
-is via the inclusion into `ℚ_[p]`. -/
+is via the inclusion into $`\mathbb{Q}_p`. -/
 noncomputable def principalUnitIwasawaLog :
     letI := charP_residueField K p
     letI := Module.compHom K (algebraMap ℤ_[p] ℚ_[p])
@@ -263,7 +269,7 @@ theorem continuous_principalUnitIwasawaLog :
     (principalUnitIwasawaLogContinuous K p).continuous
 
 /-- The range of the linear logarithm on the principal units is open in the field. It is also
-the range on all integral units, by `range_finiteExtensionIwasawaLog_integralUnits`. -/
+the range on all integral units, by {name}`range_finiteExtensionIwasawaLog_integralUnits`. -/
 theorem isOpen_range_principalUnitIwasawaLog :
     let _ := charP_residueField K p
     let _ := Module.compHom K (algebraMap ℤ_[p] ℚ_[p])
@@ -286,8 +292,8 @@ theorem isOpen_range_principalUnitIwasawaLog :
   let v : unitFiltration K 1 := ⟨u, unitFiltration_antitone (Nat.succ_pos _) u.property⟩
   exact ⟨Additive.ofMul v, by simpa [v] using hu⟩
 
-/-- If the absolute ramification index is one and `p > 2`, the logarithms of the principal units
-fill exactly `p 𝒪[K]` inside the local field. -/
+/-- If the absolute ramification index is one and $`p > 2`, the logarithms of the principal units
+fill exactly $`p \mathcal{O}[K]` inside the local field. -/
 theorem range_finiteExtensionIwasawaLog_principalUnits_of_unramified_of_two_lt
     (he : absoluteRamificationIndex K p = 1) (hp₂ : 2 < p) :
     Set.range (fun u : unitFiltration K 1 ↦ finiteExtensionIwasawaLog K p ((u : Kˣ) : K)) =

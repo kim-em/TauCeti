@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LocalField.Herbrand.Jump
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime-degree case of Hasse--Arf
 
 For a finite Galois extension of prime degree, every upper ramification break is integral. More
-precisely, an upper break is either `-1`, accounting for the jump from the full Galois group to
+precisely, an upper break is either $`-1`, accounting for the jump from the full Galois group to
 inertia in the unramified case, or is a natural number.
 
 This is the base case for the prime-order induction in the Hasse--Arf theorem. The proof uses the
 integrality of lower breaks and the fact that a subgroup of a group of prime order is either
-trivial or the whole group. At a nonnegative lower break `t`, the lower filtration is therefore
-constant through `t`, so the inverse Herbrand function fixes `t`.
+trivial or the whole group. At a nonnegative lower break $`t`, the lower filtration is therefore
+constant through $`t`, so the inverse Herbrand function fixes $`t`.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.UpperJump.eq_neg_one_or_exists_eq_natCast_of_finrank_prime`:
-  a prime-degree upper break is `-1` or a natural number.
-* `TauCeti.LocalFieldsRamification.UpperJump.exists_eq_intCast_of_finrank_prime`: the
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.eq_neg_one_or_exists_eq_natCast_of_finrank_prime`:
+  a prime-degree upper break is $`-1` or a natural number.
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.exists_eq_intCast_of_finrank_prime`: the
   prime-degree case of the Hasse--Arf integrality statement.
-* `TauCeti.LocalFieldsRamification.UpperJump.eq_of_finrank_prime`: a prime-degree extension has
-  at most one upper break.
+* {forward}`TauCeti.LocalFieldsRamification.UpperJump.eq_of_finrank_prime`: a prime-degree extension
+  has at most one upper break.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §7.
 -/
 
 public section
@@ -64,8 +67,8 @@ theorem UpperJump.eq_of_finrank_prime {u v : RamificationIndexDomain}
   exact le_antisymm (le_of_not_gt (no_two_jumps hv hu)) (le_of_not_gt (no_two_jumps hu hv))
 
 variable {K L} in
-/-- In prime degree, if the inverse Herbrand function sends `u` to a natural number `t` at which
-the lower filtration drops, then `u = t`. -/
+/-- In prime degree, if the inverse Herbrand function sends {lean}`u` to a natural number {lean}`t`
+at which the lower filtration drops, then $`u = t`. -/
 private theorem coe_eq_natCast_of_inverseHerbrand_eq_natCast
     [Fact (Nat.card (L ≃ₐ[K] L)).Prime] {u : RamificationIndexDomain} (t : ℕ)
     (hinverse : inverseHerbrand K L u = ⟨(t : ℝ), Nat.cast_mem_ramificationIndexDomain t⟩)
@@ -93,7 +96,7 @@ private theorem coe_eq_natCast_of_inverseHerbrand_eq_natCast
 
 variable {K L} in
 /-- In a prime-degree Galois extension, an upper ramification break is either the possible
-unramified break at `-1` or a nonnegative integer.
+unramified break at $`-1` or a nonnegative integer.
 
 The nonnegative alternative is stated with a natural number so that the norm-conductor API can
 consume it directly. -/
@@ -124,7 +127,7 @@ theorem UpperJump.eq_neg_one_or_exists_eq_natCast_of_finrank_prime
       hlower⟩
 
 variable {K L} in
-/-- **Hasse--Arf in prime degree.** Every upper ramification break of a finite Galois extension
+/-- *Hasse--Arf in prime degree.* Every upper ramification break of a finite Galois extension
 of prime degree is an integer. -/
 theorem UpperJump.exists_eq_intCast_of_finrank_prime
     {u : RamificationIndexDomain} (hu : UpperJump K L u)

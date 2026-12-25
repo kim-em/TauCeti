@@ -14,24 +14,30 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.JacobiSum.Basic
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.MulChar.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi-sum expansions of the Jacobsthal sums
 
-Let `F` be a finite field with quadratic character `η`, and let `J(χ, η)` be Mathlib's Jacobi sum
-of complex characters. Group the terms of the Jacobsthal sums `ψ_n(a) = ∑_x η(x^n + a)` and
-`φ_n(a) = ∑_x η(x) η(x^n + a)` by `u = x^n`. For `ψ_n`, the number of `x` with `x^n = u` is
-`1 + ∑_{χ^n = 1, χ ≠ 1} χ(u)` for `n ≠ 0` (`TauCeti.card_pow_eq_eq_one_add_sum_filter_mulChar`).
-For `φ_n`, the sum of `η(x)` over `x^n = u` is `∑_{χ^n = η} χ(u)`
-(`TauCeti.sum_filter_mulChar_pow_eq_apply_eq_sum_filter_pow_eq`). For `a ≠ 0` the substitution
-`u = -a t` turns `∑_u χ(u) η(u + a)` into `η(a) χ(-a) J(χ, η)`.
+Let $`F` be a finite field with quadratic character $`\eta`, and let $`J(\chi, \eta)` be Mathlib's
+Jacobi sum of complex characters. Group the terms of the Jacobsthal sums
+$`\psi_n(a) = \sum_x \eta(x^n + a)` and $`\varphi_n(a) = \sum_x \eta(x) \eta(x^n + a)` by
+$`u = x^n`. For $`\psi_n`, the number of $`x` with $`x^n = u` is
+$`1 + \sum_{\chi^n = 1, \chi \ne 1} \chi(u)` for $`n \ne 0`
+({name}`TauCeti.card_pow_eq_eq_one_add_sum_filter_mulChar`). For $`\varphi_n`, the sum of $`\eta(x)`
+over $`x^n = u` is $`\sum_{\chi^n = \eta} \chi(u)`
+({name}`TauCeti.sum_filter_mulChar_pow_eq_apply_eq_sum_filter_pow_eq`). For $`a \ne 0` the
+substitution $`u = -a t` turns $`\sum_u \chi(u) \eta(u + a)` into $`\eta(a) \chi(-a) J(\chi, \eta)`.
 
 ## Main results
 
-* `TauCeti.jacobsthalPsi_eq_sum_jacobiSum`: for `n ≠ 0` and `a ≠ 0` in odd characteristic,
-  `ψ_n(a) = η(a) ∑_{χ^n = 1, χ ≠ 1} χ(-a) J(χ, η)`.
-* `TauCeti.jacobsthalPhi_eq_sum_jacobiSum`: for `a ≠ 0`, `φ_n(a) = η(a) ∑_{χ^n = η} χ(-a) J(χ, η)`.
-  The sum is empty, and `φ_n(a) = 0`, unless `η` is an `n`-th power.
+* {forward}`TauCeti.jacobsthalPsi_eq_sum_jacobiSum`: for $`n \ne 0` and $`a \ne 0` in odd
+  characteristic, $`\psi_n(a) = \eta(a) \sum_{\chi^n = 1, \chi \ne 1} \chi(-a) J(\chi, \eta)`.
+* {forward}`TauCeti.jacobsthalPhi_eq_sum_jacobiSum`: for $`a \ne 0`,
+  $`\varphi_n(a) = \eta(a) \sum_{\chi^n = \eta} \chi(-a) J(\chi, \eta)`. The sum is empty, and
+  $`\varphi_n(a) = 0`, unless $`\eta` is an $`n`-th power.
 -/
 
 public section
@@ -42,8 +48,8 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
-/-- `MulChar.sum_mul_apply_add_eq_mul_jacobiSum` for the complex quadratic character `η`:
-`∑_u χ(u) η(u + a) = η(a) χ(-a) J(χ, η)` for `a ≠ 0`. -/
+/-- {name}`MulChar.sum_mul_apply_add_eq_mul_jacobiSum` for the complex quadratic character $`\eta`:
+$`\sum_u \chi(u) \eta(u + a) = \eta(a) \chi(-a) J(\chi, \eta)` for $`a \ne 0`. -/
 private lemma sum_mul_quadraticChar_add (χ : MulChar F ℂ) {a : F} (ha : a ≠ 0) :
     ∑ u : F, χ u * (quadraticChar F (u + a) : ℂ) = quadraticChar F a *
       (χ (-a) * jacobiSum χ ((quadraticChar F).ringHomComp (Int.castRingHom ℂ))) := by
@@ -52,9 +58,10 @@ private lemma sum_mul_quadraticChar_add (χ : MulChar F ℂ) {a : F} (ha : a ≠
   simp only [Units.val_mk0, MulChar.ringHomComp_apply, eq_intCast] at h
   rw [h, mul_assoc]
 
-/-- **The Jacobi-sum expansion of `ψ_n`**: for `n ≠ 0` and `a ≠ 0` in odd characteristic,
-`ψ_n(a) = η(a) ∑_{χ^n = 1, χ ≠ 1} χ(-a) J(χ, η)`, the sum over the nontrivial complex characters
-of order dividing `n`, with `η` the complex quadratic character. -/
+/-- *The Jacobi-sum expansion of $`\psi_n`*: for $`n \ne 0` and $`a \ne 0` in odd characteristic,
+$`\psi_n(a) = \eta(a) \sum_{\chi^n = 1, \chi \ne 1} \chi(-a) J(\chi, \eta)`, the sum over the
+nontrivial complex characters of order dividing {lean}`n`, with $`\eta` the complex quadratic
+character. -/
 theorem jacobsthalPsi_eq_sum_jacobiSum [DecidableEq (MulChar F ℂ)] (hF : ringChar F ≠ 2) {n : ℕ}
     (hn : n ≠ 0) {a : F} (ha : a ≠ 0) :
     (jacobsthalPsi n a : ℂ) = quadraticChar F a *
@@ -78,9 +85,9 @@ theorem jacobsthalPsi_eq_sum_jacobiSum [DecidableEq (MulChar F ℂ)] (hF : ringC
         rw [sum_comm, mul_sum]
         exact sum_congr rfl fun χ _ ↦ sum_mul_quadraticChar_add χ ha
 
-/-- **The Jacobi-sum expansion of `φ_n`**: for `a ≠ 0`,
-`φ_n(a) = η(a) ∑_{χ^n = η} χ(-a) J(χ, η)`, the sum over the complex characters whose `n`-th power
-is the complex quadratic character `η`. -/
+/-- *The Jacobi-sum expansion of $`\varphi_n`*: for $`a \ne 0`,
+$`\varphi_n(a) = \eta(a) \sum_{\chi^n = \eta} \chi(-a) J(\chi, \eta)`, the sum over the complex
+characters whose {lean}`n`-th power is the complex quadratic character $`\eta`. -/
 theorem jacobsthalPhi_eq_sum_jacobiSum [DecidableEq (MulChar F ℂ)] (n : ℕ) {a : F} (ha : a ≠ 0) :
     (jacobsthalPhi n a : ℂ) = quadraticChar F a *
       ∑ χ : MulChar F ℂ with χ ^ n = (quadraticChar F).ringHomComp (Int.castRingHom ℂ),

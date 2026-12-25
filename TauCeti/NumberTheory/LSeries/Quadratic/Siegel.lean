@@ -13,53 +13,62 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.Primitive
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.LSeries.Quadratic.Character
 import TauCeti.NumberTheory.LSeries.Quadratic.Pair.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Siegel's theorem on `L(1, χ)` for quadratic characters
+# Siegel's theorem on $`L(1, \chi)` for quadratic characters
 
-For every `ε > 0` there is a constant `c > 0` such that `L(1, χ) ≥ c N ^ (-ε)` for every
-nonprincipal quadratic Dirichlet character `χ` of level `N`
-(`TauCeti.Multiquadratic.quadratic_LFunction_siegel`). For a primitive character the level is the
-conductor, so this is Siegel's lower bound in its usual form; the level form also covers imprimitive
-characters. The constant is ineffective: the proof does not say how to compute it.
+For every $`\varepsilon > 0` there is a constant $`c > 0` such that
+$`L(1, \chi) \ge c N^{-\varepsilon}` for every nonprincipal quadratic Dirichlet character $`\chi` of
+level $`N` ({forward}`TauCeti.Multiquadratic.quadratic_LFunction_siegel`). For a primitive character
+the level is the conductor, so this is Siegel's lower bound in its usual form; the level form also
+covers imprimitive characters. The constant is ineffective: the proof does not say how to compute
+it.
 
-We follow Goldfeld's proof. Let `χ` and `ψ` be nonprincipal quadratic characters with nonprincipal
-product `χ.mul ψ`, and write `F(s) = ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)`. The smoothed contour shift
-of `TauCeti.NumberTheory.LSeries.Quadratic.Pair.SmoothedShift` shows that whenever `F(β) ≤ 0` at a
-real `β < 1` close to `1`, the residue `L(1, χ) L(1, ψ) L(1, χ.mul ψ)` of `F` at `1` is at least a
-constant multiple of `(1 - β) (M N) ^ (-8 (1 - β))`
-(`DirichletCharacter.le_re_LFunction_one_mul_of_re_pair_nonpos`). The upper bounds
-`L(1, χ) ≤ 1 + log M` and `L(1, χ.mul ψ) ≤ (1 + t⁻¹) (M N) ^ t`
-(`DirichletCharacter.norm_LFunction_one_le_mul_rpow`, `t = 8 (1 - β)`) turn this into a lower bound
-for `L(1, ψ)` (`DirichletCharacter.exists_pos_mul_rpow_le_LFunction_one_re_of_re_pair_nonpos`). The
-sign condition `F(β) ≤ 0` holds in two situations:
+We follow Goldfeld's proof. Let $`\chi` and $`\psi` be nonprincipal quadratic characters with
+nonprincipal product $`\chi \psi`, and write
+$`F(s) = \zeta(s) L(s, \chi) L(s, \psi) L(s, \chi \psi)`. The smoothed contour shift of
+{module}`TauCeti.NumberTheory.LSeries.Quadratic.Pair.SmoothedShift` shows that whenever
+$`F(\beta) \le 0` at a real $`\beta < 1` close to $`1`, the residue
+$`L(1, \chi) L(1, \psi) L(1, \chi \psi)` of $`F` at $`1` is at least a constant multiple of
+$`(1 - \beta) (M N)^{-8 (1 - \beta)}`
+({forward}`DirichletCharacter.le_re_LFunction_one_mul_of_re_pair_nonpos`). The upper bounds
+$`L(1, \chi) \le 1 + \log M` and $`L(1, \chi \psi) \le (1 + t^{-1}) (M N)^{t}`
+({name}`DirichletCharacter.norm_LFunction_one_le_mul_rpow`, $`t = 8 (1 - \beta)`) turn this into a
+lower bound for $`L(1, \psi)`
+({forward}`DirichletCharacter.exists_pos_mul_rpow_le_LFunction_one_re_of_re_pair_nonpos`). The sign
+condition $`F(\beta) \le 0` holds in two situations:
 
-* `χ` has a real zero at `β` (`exists_pos_mul_rpow_le_LFunction_one_re_of_LFunction_eq_zero`);
-* no nonprincipal quadratic character has a real zero in `(β, 1)`, and then every factor of `F` is
-  nonnegative on `[β, 1)` while `ζ(β) < 0`
-  (`exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero`).
+* $`\chi` has a real zero at $`\beta`
+  ({forward (full := DirichletCharacter.exists_pos_mul_rpow_le_LFunction_one_re_of_LFunction_eq_zero)}`exists_pos_mul_rpow_le_LFunction_one_re_of_LFunction_eq_zero`);
+* no nonprincipal quadratic character has a real zero in $`(\beta, 1)`, and then every factor of
+  $`F` is nonnegative on $`[\beta, 1)` while $`\zeta(\beta) < 0`
+  ({forward (full := TauCeti.Multiquadratic.exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero)}`exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero`).
 
-Siegel's theorem follows by choosing `β` close to `1` in terms of `ε` and applying whichever
-alternative holds. In the first alternative the constant depends on the possible exceptional
-character `χ`, which is the source of ineffectivity. Characters `ψ` with `χ.mul ψ = 1` induce the
-same primitive character as `χ`, and are bounded using `L(1, χ.primitiveCharacter)` and the Euler
-factors removed by raising the level.
+Siegel's theorem follows by choosing $`\beta` close to $`1` in terms of $`\varepsilon` and applying
+whichever alternative holds. In the first alternative the constant depends on the possible
+exceptional character $`\chi`, which is the source of ineffectivity. Characters $`\psi` with
+$`\chi \psi = 1` induce the same primitive character as $`\chi`, and are bounded using
+$`L(1, \chi')` for the primitive character $`\chi'` ({name}`DirichletCharacter.primitiveCharacter`)
+of $`\chi` and the Euler factors removed by raising the level.
 
 ## Main results
 
-* `DirichletCharacter.le_re_LFunction_one_mul_of_re_pair_nonpos`: Goldfeld's lower bound for the
-  residue `L(1, χ) L(1, ψ) L(1, χ.mul ψ)` when `F(β) ≤ 0`.
-* `DirichletCharacter.exists_pos_mul_rpow_le_LFunction_one_re_of_LFunction_eq_zero`,
-  `TauCeti.Multiquadratic.exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero`: the
-  two alternatives, each giving `L(1, ψ) ≥ c N ^ (-16 (1 - β))` for every nonprincipal quadratic
-  `ψ`.
-* `TauCeti.Multiquadratic.quadratic_LFunction_siegel`: Siegel's theorem.
+* {forward}`DirichletCharacter.le_re_LFunction_one_mul_of_re_pair_nonpos`: Goldfeld's lower bound
+  for the residue $`L(1, \chi) L(1, \psi) L(1, \chi \psi)` when $`F(\beta) \le 0`.
+* {forward}`DirichletCharacter.exists_pos_mul_rpow_le_LFunction_one_re_of_LFunction_eq_zero`,
+  {forward}`TauCeti.Multiquadratic.exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero`:
+  the two alternatives, each giving $`L(1, \psi) \ge c N^{-16 (1 - \beta)}` for every nonprincipal
+  quadratic $`\psi`.
+* {forward}`TauCeti.Multiquadratic.quadratic_LFunction_siegel`: Siegel's theorem.
 
 ## References
 
-* D. Goldfeld, *A simple proof of Siegel's theorem*, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 21.
-* H. Iwaniec, E. Kowalski, *Analytic Number Theory*, §5.9.
+* D. Goldfeld, _A simple proof of Siegel's theorem_, Proc. Nat. Acad. Sci. USA 71 (1974), 1055.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 21.
+* H. Iwaniec, E. Kowalski, _Analytic Number Theory_, §5.9.
 -/
 
 public section
@@ -71,8 +80,10 @@ namespace DirichletCharacter
 
 variable {M N : ℕ} [NeZero M] [NeZero N]
 
-/-- The real-variable step of Goldfeld's argument: if `1 / 3 ≤ λ Γ(1 - β) x ^ (β - 1)` with `x > 0`
-and `0 ≤ β < 1`, then `λ ≥ (1 - β) x ^ (1 - β) / 3`, because `(1 - β) Γ(1 - β) = Γ(2 - β) ≤ 1`. -/
+/-- The real-variable step of Goldfeld's argument: if
+$`1 / 3 \le \lambda \Gamma(1 - \beta) x^{\beta - 1}` with $`x > 0` and $`0 \le \beta < 1`, then
+$`\lambda \ge (1 - \beta) x^{1 - \beta} / 3`, because
+$`(1 - \beta) \Gamma(1 - \beta) = \Gamma(2 - \beta) \le 1`. -/
 private lemma one_sub_mul_rpow_div_three_le {lam x β : ℝ} (hx₀ : 0 < x) (hβ₀ : 0 ≤ β)
     (hβ₁ : β < 1) (h : 1 / 3 ≤ lam * Real.Gamma (1 - β) * x ^ (β - 1)) :
     (1 - β) * x ^ (1 - β) / 3 ≤ lam := by
@@ -95,8 +106,8 @@ private lemma one_sub_mul_rpow_div_three_le {lam x β : ℝ} (hx₀ : 0 < x) (h�
     exact Real.Gamma_le_one_of_mem_Icc ⟨by linarith, by linarith⟩
   exact hres.trans (mul_le_of_le_one_right hlam₀.le hg₁)
 
-/-- For the smoothing parameter `x = (6 · 300000 P ^ 2) ^ (-4)` and `3 / 4 ≤ β`, the factor
-`x ^ (1 - β) = (1800000 P ^ 2) ^ (-4 (1 - β))` is at least `P ^ (-8 (1 - β)) / 1800000`. -/
+/-- For the smoothing parameter $`x = (6 \cdot 300000 P^2)^{-4}` and $`3 / 4 \le \beta`, the factor
+$`x^{1 - \beta} = (1800000 P^2)^{-4 (1 - \beta)}` is at least $`P^{-8 (1 - \beta)} / 1800000`. -/
 private lemma inv_mul_rpow_le_rpow_one_sub {P β : ℝ} (hP : 1 ≤ P) (hβ₀ : 3 / 4 ≤ β) :
     (1800000 : ℝ)⁻¹ * P ^ (-(8 * (1 - β))) ≤
       ((6 * (300000 * P ^ 2)) ^ (-4 : ℝ)) ^ (1 - β) := by
@@ -112,11 +123,11 @@ private lemma inv_mul_rpow_le_rpow_one_sub {P β : ℝ} (hP : 1 ≤ P) (hβ₀ :
   rw [hP']
   gcongr
 
-/-- **Goldfeld's lower bound for the residue.** Let `χ`, `ψ` be nonprincipal quadratic characters
-of nonzero levels `M`, `N` with nonprincipal product `χ.mul ψ`, and let `3 / 4 ≤ β < 1`. If
-`ζ(β) L(β, χ) L(β, ψ) L(β, χ.mul ψ)` has nonpositive real part, then the residue
-`L(1, χ) L(1, ψ) L(1, χ.mul ψ)` of this product at `1` has real part at least
-`(1 - β) / 5400000 · (M N) ^ (-8 (1 - β))`. -/
+/-- *Goldfeld's lower bound for the residue.* Let {lean}`χ`, {lean}`ψ` be nonprincipal quadratic
+characters of nonzero levels {lean}`M`, {lean}`N` with nonprincipal product {lean}`χ.mul ψ`, and let
+$`3 / 4 \le \beta < 1`. If $`\zeta(\beta) L(\beta, \chi) L(\beta, \psi) L(\beta, \chi \psi)` has
+nonpositive real part, then the residue $`L(1, \chi) L(1, \psi) L(1, \chi \psi)` of this product at
+$`1` has real part at least $`(1 - \beta) / 5400000 \cdot (M N)^{-8 (1 - \beta)}`. -/
 theorem le_re_LFunction_one_mul_of_re_pair_nonpos {χ : DirichletCharacter ℂ M}
     {ψ : DirichletCharacter ℂ N} (hχ : χ.IsQuadratic) (hψ : ψ.IsQuadratic) (hχ₁ : χ ≠ 1)
     (hψ₁ : ψ ≠ 1) (hχψ₁ : χ.mul ψ ≠ 1) {β : ℝ} (hβ₀ : 3 / 4 ≤ β) (hβ₁ : β < 1)
@@ -164,9 +175,9 @@ theorem le_re_LFunction_one_mul_of_re_pair_nonpos {χ : DirichletCharacter ℂ M
         exact inv_mul_rpow_le_rpow_one_sub hP hβ₀
     _ ≤ lam := hlam
 
-/-- The case `χ.mul ψ ≠ 1` of the two-character comparison: dividing Goldfeld's residue bound by
-`L(1, χ) ≤ 1 + log M` and `L(1, χ.mul ψ) ≤ (1 + t⁻¹) (M N) ^ t`, where `t = 8 (1 - β)`, bounds
-`L(1, ψ)` from below. -/
+/-- The case {lean}`χ.mul ψ ≠ 1` of the two-character comparison: dividing Goldfeld's residue bound
+by $`L(1, \chi) \le 1 + \log M` and $`L(1, \chi \psi) \le (1 + t^{-1}) (M N)^{t}`, where
+$`t = 8 (1 - \beta)`, bounds $`L(1, \psi)` from below. -/
 private lemma mul_rpow_le_LFunction_one_re_of_mul_ne_one {χ : DirichletCharacter ℂ M}
     {ψ : DirichletCharacter ℂ N} (hχ : χ.IsQuadratic) (hψ : ψ.IsQuadratic) (hχ₁ : χ ≠ 1)
     (hψ₁ : ψ ≠ 1) (hχψ₁ : χ.mul ψ ≠ 1) {β : ℝ} (hβ₀ : 3 / 4 ≤ β) (hβ₁ : β < 1)
@@ -221,11 +232,13 @@ private lemma mul_rpow_le_LFunction_one_re_of_mul_ne_one {χ : DirichletCharacte
         rw [div_le_iff₀ hLT, div_le_iff₀ hPt]
         linarith
 
-/-- **The two-character comparison.** Fix a nonprincipal quadratic character `χ` of nonzero level
-`M` and `3 / 4 ≤ β < 1` such that `ζ(β) L(β, χ) L(β, ψ) L(β, χ.mul ψ)` has nonpositive real part
-for every nonprincipal quadratic character `ψ` with nonprincipal product `χ.mul ψ`. Then there is
-`c > 0`, depending on `χ` and `β`, such that `c N ^ (-16 (1 - β)) ≤ Re L(1, ψ)` for every
-nonprincipal quadratic character `ψ` of every nonzero level `N`. -/
+/-- *The two-character comparison.* Fix a nonprincipal quadratic character {lean}`χ` of nonzero
+level {lean}`M` and $`3 / 4 \le \beta < 1` such that
+$`\zeta(\beta) L(\beta, \chi) L(\beta, \psi) L(\beta, \chi \psi)` has nonpositive real part for
+every nonprincipal quadratic character $`\psi` with nonprincipal product $`\chi \psi`. Then there is
+$`c > 0`, depending on {lean}`χ` and {lean}`β`, such that
+$`c N^{-16 (1 - \beta)} \le \operatorname{Re} L(1, \psi)` for every nonprincipal quadratic character
+$`\psi` of every nonzero level $`N`. -/
 theorem exists_pos_mul_rpow_le_LFunction_one_re_of_re_pair_nonpos {χ : DirichletCharacter ℂ M}
     (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) {β : ℝ} (hβ₀ : 3 / 4 ≤ β) (hβ₁ : β < 1)
     (hF : ∀ (N : ℕ) [NeZero N] (ψ : DirichletCharacter ℂ N), ψ.IsQuadratic → ψ ≠ 1 →
@@ -275,10 +288,11 @@ theorem exists_pos_mul_rpow_le_LFunction_one_re_of_re_pair_nonpos {χ : Dirichle
       _ ≤ (ψ.LFunction 1).re := mul_rpow_le_LFunction_one_re_of_mul_ne_one hχ hψ hχ₁ hψ₁ hχψ
           hβ₀ hβ₁ (hF N ψ hψ hψ₁ hχψ)
 
-/-- **Siegel's alternative with an exceptional zero.** If a nonprincipal quadratic character `χ` of
-nonzero level has a real zero `β` with `3 / 4 ≤ β < 1`, then there is `c > 0`, depending on `χ`
-and `β`, such that `c N ^ (-16 (1 - β)) ≤ Re L(1, ψ)` for every nonprincipal quadratic character
-`ψ` of every nonzero level `N`. -/
+/-- *Siegel's alternative with an exceptional zero.* If a nonprincipal quadratic character {lean}`χ`
+of nonzero level has a real zero {lean}`β` with $`3 / 4 \le \beta < 1`, then there is $`c > 0`,
+depending on {lean}`χ` and {lean}`β`, such that
+$`c N^{-16 (1 - \beta)} \le \operatorname{Re} L(1, \psi)` for every nonprincipal quadratic character
+$`\psi` of every nonzero level $`N`. -/
 theorem exists_pos_mul_rpow_le_LFunction_one_re_of_LFunction_eq_zero {χ : DirichletCharacter ℂ M}
     (hχ : χ.IsQuadratic) (hχ₁ : χ ≠ 1) {β : ℝ} (hβ₀ : 3 / 4 ≤ β) (hβ₁ : β < 1)
     (hβ : χ.LFunction β = 0) :
@@ -293,10 +307,10 @@ namespace TauCeti.Multiquadratic
 
 open DirichletCharacter
 
-/-- **Siegel's zero-free alternative.** If no nonprincipal quadratic character of any nonzero level
-has a real zero in `(β, 1)`, where `3 / 4 ≤ β < 1`, then there is `c > 0` such that
-`c N ^ (-16 (1 - β)) ≤ Re L(1, ψ)` for every nonprincipal quadratic character `ψ` of every nonzero
-level `N`. -/
+/-- *Siegel's zero-free alternative.* If no nonprincipal quadratic character of any nonzero level
+has a real zero in $`(\beta, 1)`, where $`3 / 4 \le \beta < 1`, then there is $`c > 0` such that
+$`c N^{-16 (1 - \beta)} \le \operatorname{Re} L(1, \psi)` for every nonprincipal quadratic character
+$`\psi` of every nonzero level $`N`. -/
 theorem exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero {β : ℝ}
     (hβ₀ : 3 / 4 ≤ β) (hβ₁ : β < 1)
     (h : ∀ (M : ℕ) [NeZero M] (χ : DirichletCharacter ℂ M), χ.IsQuadratic → χ ≠ 1 →
@@ -313,10 +327,11 @@ theorem exists_pos_mul_rpow_le_LFunction_one_re_of_forall_LFunction_ne_zero {β 
         h _ _ (isQuadratic_mul hχ hψ) hχψ₁ σ hσ⟩)).1
   · exact ⟨1, one_pos, fun N _ ψ hψ hψ₁ ↦ (hex ⟨N, inferInstance, ψ, hψ, hψ₁⟩).elim⟩
 
-/-- **Siegel's theorem.** For every `ε > 0` there is `c > 0` such that `c N ^ (-ε) ≤ Re L(1, χ)`
-for every nonprincipal quadratic Dirichlet character `χ` of every nonzero level `N`. For a
-primitive character the level is its conductor `q`, giving Siegel's bound `L(1, χ) ≥ c q ^ (-ε)`.
-The constant `c` is ineffective. -/
+/-- *Siegel's theorem.* For every $`\varepsilon > 0` there is $`c > 0` such that
+$`c N^{-\varepsilon} \le \operatorname{Re} L(1, \chi)` for every nonprincipal quadratic Dirichlet
+character $`\chi` of every nonzero level $`N`. For a primitive character the level is its conductor
+$`q`, giving Siegel's bound $`L(1, \chi) \ge c q^{-\varepsilon}`. The constant $`c` is ineffective.
+-/
 theorem quadratic_LFunction_siegel {ε : ℝ} (hε : 0 < ε) :
     ∃ c > 0, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsQuadratic → χ ≠ 1 →
       c * (N : ℝ) ^ (-ε) ≤ (χ.LFunction 1).re := by

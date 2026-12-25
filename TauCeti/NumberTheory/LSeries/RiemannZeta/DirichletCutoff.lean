@@ -17,6 +17,9 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.PartialFraction
 import TauCeti.NumberTheory.LSeries.RiemannZeta.CutoffFourierModes
 import TauCeti.NumberTheory.LSeries.RiemannZeta.FiniteCutoffPoisson
 import TauCeti.NumberTheory.LSeries.RiemannZeta.ShiftedPowerSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-integer approximation of a finite Dirichlet sum
@@ -27,17 +30,20 @@ bound the remainder. The estimate includes a zero imaginary part and coincident 
 
 ## Main results
 
-* `TauCeti.dirichletCutoffCorrection`: the cosecant boundary correction at a single endpoint.
-* `TauCeti.dirichletCutoffErrorConstant`: the constant in the finite cutoff remainder bound.
-* `TauCeti.hasSum_cutoffFourier_pair_with_error`: the paired Fourier series and its error bound.
-* `TauCeti.norm_dirichletSum_sub_cutoffIntegral_le`: the finite Dirichlet-sum estimate with
+* {forward}`TauCeti.dirichletCutoffCorrection`: the cosecant boundary correction at a single
+  endpoint.
+* {forward}`TauCeti.dirichletCutoffErrorConstant`: the constant in the finite cutoff remainder
+  bound.
+* {forward}`TauCeti.hasSum_cutoffFourier_pair_with_error`: the paired Fourier series and its error
+  bound.
+* {forward}`TauCeti.norm_dirichletSum_sub_cutoffIntegral_le`: the finite Dirichlet-sum estimate with
   an interval integral.
-* `TauCeti.norm_dirichletSum_sub_cutoffApprox_le`: the estimate with an evaluated integral.
+* {forward}`TauCeti.norm_dirichletSum_sub_cutoffApprox_le`: the estimate with an evaluated integral.
 
 ## References
 
-* Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More*,
-  [`lemma_abadsumas`][Axiom-cutoff]. The paired boundary summation and remainder
+* Alex Kontorovich, Terence Tao and contributors, _Prime Number Theorem and More_,
+  [lemma\_abadsumas][Axiom-cutoff]. The paired boundary summation and remainder
   comparison are adapted to Tau Ceti's native Fourier and reciprocal-power results.
 
 [Axiom-cutoff]: https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L4674-L4965
@@ -61,9 +67,9 @@ private def squaredCutoffSum (t : ℝ) : ℝ :=
 private def cubicCutoffBound (t : ℝ) : ℝ :=
   1 / (1 - |t|) ^ 3 + (2 * (riemannZeta 3).re - 1)
 
-/-- The cosecant boundary correction from the nonzero Fourier modes at the lower cutoff `x`.
+/-- The cosecant boundary correction from the nonzero Fourier modes at the lower cutoff {lean}`x`.
 The correction at the upper cutoff has the opposite sign. The expression is zero when
-`s.im = 0`. -/
+{lean}`s.im = 0`. -/
 def dirichletCutoffCorrection (s : ℂ) (x : ℝ) : ℂ :=
   let t : ℂ := ((s.im / (2 * Real.pi) / x : ℝ) : ℂ)
   (x : ℂ) ^ (-s) / (2 * I) * (1 / sin ((Real.pi : ℂ) * t) - 1 / ((Real.pi : ℂ) * t))
@@ -81,7 +87,8 @@ theorem dirichletCutoffCorrection_def (s : ℂ) (x : ℝ) :
     dirichletCutoffCorrection s x = 0 := by
   simp [dirichletCutoffCorrection_def, hs]
 
-/-- The constant in the remainder bound at real part `σ` and normalized frequency `t`. -/
+/-- The constant in the remainder bound at real part {lean}`σ` and normalized frequency {lean}`t`.
+-/
 def dirichletCutoffErrorConstant (σ t : ℝ) : ℝ :=
   if t = 0 then σ / 6
   else σ / 2 * (1 / Real.sin (Real.pi * t) ^ 2 - 1 / (Real.pi * t) ^ 2) +
@@ -96,7 +103,7 @@ theorem dirichletCutoffErrorConstant_def (σ t : ℝ) :
   unfold dirichletCutoffErrorConstant
   rfl
 
-/-- At zero frequency the remainder constant is `σ / 6`. -/
+/-- At zero frequency the remainder constant is $`\sigma / 6`. -/
 @[simp] theorem dirichletCutoffErrorConstant_zero (σ : ℝ) :
     dirichletCutoffErrorConstant σ 0 = σ / 6 := by
   simp [dirichletCutoffErrorConstant_def]
@@ -232,7 +239,7 @@ theorem norm_dirichletSum_sub_cutoffIntegral_le {s : ℂ} {a b : ℝ}
   have heq := tendsto_nhds_unique hpoisson hsum.tendsto_sum_nat
   rwa [← sub_sub, heq, add_sub_cancel_left]
 
-/-- For `s ≠ 1`, evaluating the interval integral gives the finite Dirichlet-sum
+/-- For $`s \ne 1`, evaluating the interval integral gives the finite Dirichlet-sum
 approximation in terms of powers and the cosecant boundary correction. -/
 theorem norm_dirichletSum_sub_cutoffApprox_le {s : ℂ} {a b : ℝ}
     (hσ : 0 ≤ s.re) (hs : s ≠ 1) (hab : a ≤ b)

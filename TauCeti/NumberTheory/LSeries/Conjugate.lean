@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.LSeries.Convergence
 
+set_option doc.verso true
+
 /-!
 # Conjugating Dirichlet series
 
@@ -16,7 +18,7 @@ absolute-convergence abscissa. These results apply to arbitrary complex coeffici
 local Euler factors. The value identity also holds at nonsummable inputs, where both series have
 Mathlib's totalized value zero.
 
-The construction uses Mathlib's `LSeries.term` and the continuous-star infinite-sum API.
+The construction uses Mathlib's {name}`LSeries.term` and the continuous-star infinite-sum API.
 -/
 
 public section

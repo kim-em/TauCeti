@@ -15,21 +15,26 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Char
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.PolyaVinogradov
 
+set_option doc.verso true
+
 /-!
 # Mean squares of Jacobi-symbol series averaged over numerators
 
-When averaging `|∑ n, a n * J(-v | n°)|²` over the numerator `-v`, with `n°` the odd part
-of `n`, the pair `m, n` contributes a character sum of modulus `(m * n)°`. More generally,
-for any family of odd denominators the pair contributes a character sum at their product.
-Square products are bounded trivially; the others admit Pólya–Vinogradov cancellation.
-The second-moment bounds apply to finite sums and to absolutely summable weights such as
-Gaussian weights in theta series, without requiring distinct denominators.
+When averaging $`\left|\sum_n a(n) \, J(-v \mid n^\circ)\right|^2` over the numerator $`-v`, with
+$`n^\circ` the odd part of $`n`, the pair $`m, n` contributes a character sum of modulus
+$`(m n)^\circ`. More generally, for any family of odd denominators the pair contributes a character
+sum at their product. Square products are bounded trivially; the others admit Pólya–Vinogradov
+cancellation. The second-moment bounds apply to finite sums and to absolutely summable weights such
+as Gaussian weights in theta series, without requiring distinct denominators.
 
 The application to quadratic twists follows the moment calculation in
-`grh/src/Lib/Analytic/QuadraticTwist.lean` of
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207),
-notably `New.dirichletCharacter_jacobiSym_ne_one`, `New.norm_sum_jacobiSym_le`, and
-`New.sum_sq_thetaSeries_jacobiSym_le`.
+notably the source's lemma that the Dirichlet character attached to a nonsquare Jacobi symbol is
+nontrivial, the source's norm bound for sums of Jacobi symbols, and the source's second-moment bound
+for theta series twisted by Jacobi symbols.
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
 -/
 
 public section
@@ -38,8 +43,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The sum of `J(-v | b)` for `1 ≤ v ≤ X` is bounded in norm by `X`, and for odd nonsquare
-`b` also by the Pólya–Vinogradov bound. The minimum gives one bound usable for all odd `b`. -/
+/-- The sum of $`J(-v \mid b)` for $`1 \le v \le X` is bounded in norm by {lean}`X`, and for odd
+nonsquare {lean}`b` also by the Pólya–Vinogradov bound. The minimum gives one bound usable for all
+odd {lean}`b`. -/
 theorem norm_sum_jacobiSym_neg_Icc_le {b : ℕ} (hb : Odd b) (X : ℕ) :
     ‖∑ v ∈ Icc 1 X, (jacobiSym (-(v : ℤ)) b : ℂ)‖ ≤
       if IsSquare b then (X : ℝ) else min X (2 * Real.sqrt b * (1 + Real.log b)) := by
@@ -53,8 +59,8 @@ theorem norm_sum_jacobiSym_neg_Icc_le {b : ℕ} (hb : Odd b) (X : ℕ) :
   · exact hcard
   · exact le_min hcard (norm_sum_Icc_jacobiSym_neg_le hb hsq X)
 
-/-- In the numerator second moment, each pair of weights costs at most `K` when the
-product of its odd denominators is square, and at most the smaller of `K` and the
+/-- In the numerator second moment, each pair of weights costs at most {lean}`K` when the
+product of its odd denominators is square, and at most the smaller of {lean}`K` and the
 Pólya–Vinogradov bound otherwise. The indices need not have distinct denominators. -/
 theorem _root_.Finset.sum_norm_sq_jacobiSym_neg_le {ι : Type*} (S : Finset ι) (m : ι → ℕ)
     (c : ι → ℂ) (hm : ∀ i ∈ S, Odd (m i)) (K : ℕ) :
@@ -86,7 +92,7 @@ theorem _root_.Finset.sum_norm_sq_jacobiSym_neg_le {ι : Type*} (S : Finset ι) 
   exact mul_le_mul_of_nonneg_left (norm_sum_jacobiSym_neg_Icc_le hb K) (by positivity)
 
 /-- The numerator second-moment bound for absolutely summable weights. The product-indexed
-majorant is summable because each correlation is bounded by `K`. -/
+majorant is summable because each correlation is bounded by {lean}`K`. -/
 theorem sum_norm_sq_tsum_jacobiSym_neg_le {ι : Type*} (m : ι → ℕ) (c : ι → ℂ)
     (hm : ∀ i, Odd (m i)) (hc : Summable (fun i ↦ ‖c i‖)) (K : ℕ) :
     ∑ v ∈ Icc 1 K, ‖∑' i, c i * (jacobiSym (-(v : ℤ)) (m i) : ℂ)‖ ^ 2 ≤

@@ -15,48 +15,57 @@ import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.RightOfCurve
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogUpperBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zero-free strip of `ζ` with logarithmic bounds
+# The zero-free strip of $`\zeta` with logarithmic bounds
 
-Write `L = log (|Im s| + 2)`. There are `0 < β < 1` and `C > 0` such that on the region
-`Z = {s | 1 - β / L ≤ Re s}`, `ζ` has no zero away from `1`, the reciprocal `R = 1/ζ`, extended
-by `R(1) = 0`, is analytic on a neighbourhood of `Z`, and both `G = ζ - 1/(s - 1)` and `R` are
-at most `C L` in norm. The region has no upper limit on `Re s`, so it contains every strip
-`1 - β / L ≤ Re s ≤ σ₁`.
+Write $`L = \log (|\operatorname{Im} s| + 2)`. There are $`0 < \beta < 1` and $`C > 0` such that on
+the region $`Z = \{s \mid 1 - \beta / L \le \operatorname{Re} s\}`, $`\zeta` has no zero away from
+$`1`, the reciprocal $`R = 1/\zeta`, extended by $`R(1) = 0`, is analytic on a neighbourhood of
+$`Z`, and both $`G = \zeta - 1/(s - 1)` and $`R` are at most $`C L` in norm. The region has no upper
+limit on $`\operatorname{Re} s`, so it contains every strip
+$`1 - \beta / L \le \operatorname{Re} s \le \sigma_1`.
 
-The extensions are Mathlib's entire functions: `riemannZeta₀`, equal to `ζ(s) - 1/(s - 1)` for
-`s ≠ 1` (`riemannZeta_eq_inv_sub_add`), and `riemannZeta₁`, equal to `(s - 1) ζ(s)` for `s ≠ 1`
-and to `1` at `1`. The extension of `1/ζ` is `R(s) = (s - 1) / riemannZeta₁ s`, which equals
-`(ζ s)⁻¹` for `s ≠ 1` (Mathlib's `inv_riemannZeta_eq_sub_mul_of_ne_one`) and vanishes at `1`.
+The extensions are Mathlib's entire functions: {name}`riemannZeta₀`, equal to
+$`\zeta(s) - 1/(s - 1)` for $`s \ne 1` ({name}`riemannZeta_eq_inv_sub_add`), and
+{name}`riemannZeta₁`, equal to $`(s - 1) \zeta(s)` for $`s \ne 1` and to $`1` at $`1`. The extension
+of $`1/\zeta` is $`R` given by {lean}`fun s : ℂ ↦ (s - 1) / riemannZeta₁ s`, which equals
+$`(\zeta s)^{-1}` for $`s \ne 1` (Mathlib's {name}`inv_riemannZeta_eq_sub_mul_of_ne_one`) and
+vanishes at $`1`.
 
 ## Main results
 
-* `TauCeti.riemannZeta_zeroFreeStrip_bounds`: nonvanishing, analyticity of `R` on a
-  neighbourhood of `Z`, and `‖G s‖, ‖R s‖ ≤ C L` on `Z`.
+* {forward}`TauCeti.riemannZeta_zeroFreeStrip_bounds`: nonvanishing, analyticity of $`R` on a
+  neighbourhood of $`Z`, and $`\|G s\|, \|R s\| \le C L` on $`Z`.
 
 ## Implementation notes
 
-The bound for `G` is `TauCeti.exists_norm_riemannZeta₀_le_mul_log`. For `R` put
-`s₁ = 1 + 1/L + i Im s`. Right of `Re s = 1 + 1/L` the Möbius series gives `‖R s‖ ≤ 1 + L`
-(`TauCeti.inv_norm_riemannZeta_lt_one_add_one_div_sub_one`).
-At height `|Im s| ≥ 1` and left of that line, the bound `‖ζ′/ζ + 1/(s - 1)‖ ≤ C L` of
-`TauCeti.riemannZeta_deriv_logDeriv_bound` gives `‖ζ′/ζ‖ = O(L)` on the horizontal segment from `s`
-to `s₁`, whose length is at most `2/L`. Grönwall's inequality along the segment
-(`TauCeti.norm_le_norm_mul_exp_of_norm_deriv_le`) bounds
-`‖ζ(s₁)‖ / ‖ζ(s)‖` by an absolute constant, so `‖R s‖ ≤ e^O(1) ‖R s₁‖ = O(L)`. This uses the
-logarithmic bound for `ζ′/ζ` rather than a bound for `ζ′`, which would only give `log³`. Below
-height `1` the remaining part of `Z` is compact and `R` is continuous on it.
+The bound for $`G` is {name}`TauCeti.exists_norm_riemannZeta₀_le_mul_log`. For $`R` put
+$`s_1 = 1 + 1/L + i \operatorname{Im} s`. Right of $`\operatorname{Re} s = 1 + 1/L` the Möbius
+series gives $`\|R s\| \le 1 + L` ({name}`TauCeti.inv_norm_riemannZeta_lt_one_add_one_div_sub_one`).
+At height $`|\operatorname{Im} s| \ge 1` and left of that line, the bound
+$`\|\zeta'/\zeta + 1/(s - 1)\| \le C L` of {name}`TauCeti.riemannZeta_deriv_logDeriv_bound` gives
+$`\|\zeta'/\zeta\| = O(L)` on the horizontal segment from $`s` to $`s_1`, whose length is at most
+$`2/L`. Grönwall's inequality along the segment
+({name}`TauCeti.norm_le_norm_mul_exp_of_norm_deriv_le`) bounds $`\|\zeta(s_1)\| / \|\zeta(s)\|` by
+an absolute constant, so $`\|R s\| \le e^O(1) \|R s_1\| = O(L)`. This uses the logarithmic bound for
+$`\zeta'/\zeta` rather than a bound for $`\zeta'`, which would only give $`\log^3`. Below height
+$`1` the remaining part of $`Z` is compact and $`R` is continuous on it.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
   Theorem 6.7 and its corollaries.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §3.11.
-* `ZetaUpperBnd`, `ZetaInvBnd` and `ZetaLowerBnd` in A. Kontorovich, T. Tao et al.,
-  *PrimeNumberTheoremAnd*, file `PrimeNumberTheoremAnd/ZetaBounds.lean`, which bound `ζ` and
-  `1/ζ` for `3 < |Im s|` on the narrower region `1 - A / log⁹ |Im s| ≤ Re s`, with the weaker
-  bound `‖1/ζ‖ ≪ log⁷ |Im s|`.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §3.11.
+* ZetaUpperBnd, ZetaInvBnd and ZetaLowerBnd in A. Kontorovich, T. Tao et al.,
+  _PrimeNumberTheoremAnd_, file
+  [PrimeNumberTheoremAnd/ZetaBounds.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/ZetaBounds.lean),
+  which bound $`\zeta` and $`1/\zeta` for $`3 < |\operatorname{Im} s|` on the narrower region
+  $`1 - A / \log^9 |\operatorname{Im} s| \le \operatorname{Re} s`, with the weaker bound
+  $`\|1/\zeta\| \ll \log^7 |\operatorname{Im} s|`.
 -/
 
 public section
@@ -65,7 +74,8 @@ open Complex
 
 namespace TauCeti
 
-/-- Right of `Re s = 1 + 1/L`, with `L = log (|Im s| + 2)`, `‖ζ(s)‖⁻¹ ≤ 3 L`. -/
+/-- Right of $`\operatorname{Re} s = 1 + 1/L`, with $`L = \log (|\operatorname{Im} s| + 2)`,
+$`\|\zeta(s)\|^{-1} \le 3 L`. -/
 private lemma inv_norm_riemannZeta_le_of_one_add_inv_le {s : ℂ}
     (hs : 1 + (Real.log (|s.im| + 2))⁻¹ ≤ s.re) :
     ‖riemannZeta s‖⁻¹ ≤ 3 * Real.log (|s.im| + 2) := by
@@ -78,9 +88,9 @@ private lemma inv_norm_riemannZeta_le_of_one_add_inv_le {s : ℂ}
       _ = L := by rw [one_div, inv_inv]
   linarith
 
-/-- At a point `z` with `1 ≤ |Im z|` and `ζ(z) ≠ 0` where `‖ζ′/ζ + 1/(z - 1)‖ ≤ C₄ L`, with
-`L = log (|Im z| + 2)`, the pole term is at most `1 ≤ 2L`, so
-`‖ζ′(z)‖ ≤ (|C₄| + 2) L ‖ζ(z)‖`. -/
+/-- At a point {lean}`z` with $`1 \le |\operatorname{Im} z|` and $`\zeta(z) \ne 0` where
+$`\|\zeta'/\zeta + 1/(z - 1)\| \le C_4 L`, with $`L = \log (|\operatorname{Im} z| + 2)`, the pole
+term is at most $`1 \le 2L`, so $`\|\zeta'(z)\| \le (|C_4| + 2) L \|\zeta(z)\|`. -/
 private lemma norm_deriv_riemannZeta_le_of_one_le_abs_im {C₄ : ℝ} {z : ℂ} (ht : 1 ≤ |z.im|)
     (hζ : riemannZeta z ≠ 0)
     (hbd : ‖deriv riemannZeta z / riemannZeta z + 1 / (z - 1)‖ ≤ C₄ * Real.log (|z.im| + 2)) :
@@ -97,10 +107,10 @@ private lemma norm_deriv_riemannZeta_le_of_one_le_abs_im {C₄ : ℝ} {z : ℂ} 
         rw [← norm_mul, div_mul_cancel₀ _ hζ]
     _ ≤ _ := by gcongr
 
-/-- At height `1 ≤ |Im s|`, left of `Re s = 1 + 1/L` and right of the curve of a bound
-`‖ζ′/ζ + 1/(s - 1)‖ ≤ C₄ L` with nonvanishing, Grönwall along the segment to
-`1 + 1/L + i Im s`, of length at most `(1 + β)/L`, gives
-`‖ζ(s)‖⁻¹ ≤ 3 exp ((1 + β)(|C₄| + 2)) L`. -/
+/-- At height $`1 \le |\operatorname{Im} s|`, left of $`\operatorname{Re} s = 1 + 1/L` and right of
+the curve of a bound $`\|\zeta'/\zeta + 1/(s - 1)\| \le C_4 L` with nonvanishing, Grönwall along the
+segment to $`1 + 1/L + i \operatorname{Im} s`, of length at most $`(1 + \beta)/L`, gives
+$`\|\zeta(s)\|^{-1} \le 3 \exp((1 + \beta)(|C_4| + 2)) L`. -/
 private lemma inv_norm_riemannZeta_le_of_one_le_abs_im {β C₄ : ℝ}
     (h4 : ∀ s : ℂ, s ≠ 1 → 1 - β / Real.log (|s.im| + 2) ≤ s.re →
       riemannZeta s ≠ 0 ∧
@@ -157,8 +167,8 @@ private lemma inv_norm_riemannZeta_le_of_one_le_abs_im {β C₄ : ℝ}
         exact hgr.trans (by rw [mul_comm]; gcongr)
     _ = _ := by ring
 
-/-- The part of `1 - β / log (|Im s| + 2) ≤ Re s` with `|Im s| ≤ 1` and `Re s ≤ 3` is
-compact. -/
+/-- The part of $`1 - \beta / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s` with
+$`|\operatorname{Im} s| \le 1` and $`\operatorname{Re} s \le 3` is compact. -/
 private lemma isCompact_strip_of_abs_im_le_one (β : ℝ) :
     IsCompact {s : ℂ | |s.im| ≤ 1 ∧ s.re ≤ 3 ∧ 1 - β / Real.log (|s.im| + 2) ≤ s.re} := by
   have hlog (z : ℂ) : 1 / 2 ≤ Real.log (|z.im| + 2) :=
@@ -181,14 +191,16 @@ private lemma isCompact_strip_of_abs_im_le_one (β : ℝ) :
         have : |z.re| ≤ 3 + 2 * |β| := abs_le.mpr ⟨by linarith, by linarith [abs_nonneg β]⟩
         linarith
 
-/-- **The zero-free strip of `ζ` with logarithmic bounds.** There are `0 < β < 1` and `C > 0`
-such that, on the region `Z = {s | 1 - β / log (|Im s| + 2) ≤ Re s}`:
-* `ζ(s) ≠ 0` for `s ≠ 1`;
-* the extension `R(s) = (s - 1) / riemannZeta₁ s` of `1/ζ` (`inv_riemannZeta_eq_sub_mul_of_ne_one`),
-  which vanishes at `1`, is analytic on a neighbourhood of `Z`;
-* `‖riemannZeta₀ s‖ ≤ C log (|Im s| + 2)`, where `riemannZeta₀` is the entire extension of
-  `ζ(s) - 1/(s - 1)`;
-* `‖R s‖ ≤ C log (|Im s| + 2)`. -/
+/-- *The zero-free strip of $`\zeta` with logarithmic bounds.* There are $`0 < \beta < 1` and
+$`C > 0` such that, on the region
+$`Z = \{s \mid 1 - \beta / \log(|\operatorname{Im} s| + 2) \le \operatorname{Re} s\}`:
+* $`\zeta(s) \ne 0` for $`s \ne 1`;
+* the extension $`R` given by {lean}`fun s : ℂ ↦ (s - 1) / riemannZeta₁ s` of $`1/\zeta`
+  ({name}`inv_riemannZeta_eq_sub_mul_of_ne_one`), which vanishes at $`1`, is analytic on a
+  neighbourhood of $`Z`;
+* $`\|\operatorname{riemannZeta}_0(s)\| \le C \log(|\operatorname{Im} s| + 2)`, where
+  {name}`riemannZeta₀` is the entire extension of $`\zeta(s) - 1/(s - 1)`;
+* $`\|R s\| \le C \log (|\operatorname{Im} s| + 2)`. -/
 theorem riemannZeta_zeroFreeStrip_bounds :
     ∃ β C : ℝ, 0 < β ∧ β < 1 ∧ 0 < C ∧
       AnalyticOnNhd ℂ (fun s ↦ (s - 1) / riemannZeta₁ s)

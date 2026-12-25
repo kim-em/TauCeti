@@ -7,45 +7,50 @@ module
 
 public import TauCeti.NumberTheory.LocalField.MassFormula.Orbit
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over representatives of the isomorphism classes
 
-Serre's mass formula has two forms: the sum of `q ^ (-c(L))` over the totally ramified extensions
-`L ∈ σ_K(n)` of a local field `K` inside a fixed separable closure, which equals `n`, and the sum of
-`1 / (#Aut_K(M) · q ^ c(M))` over a set of representatives `M` of their `K`-isomorphism classes,
-which equals `1`. This file passes from the first to the second.
+Serre's mass formula has two forms: the sum of $`q^{-c(L)}` over the totally ramified extensions
+$`L \in \sigma_K(n)` of a local field $`K` inside a fixed separable closure, which equals $`n`, and
+the sum of $`1 / (\#\operatorname{Aut}_K(M) \cdot q^{c(M)})` over a set of representatives $`M` of
+their $`K`-isomorphism classes, which equals $`1`. This file passes from the first to the second.
 
 Following Serre, a set of representatives is a predicate rather than a quotient:
-`IsRepresentativeSet n R` says that `R ⊆ σ_K(n)` and that every member of `σ_K(n)` is
-`K`-isomorphic to exactly one member of `R`. Such sets exist. A sum over `σ_K(n)` of a function
-that is constant on `K`-isomorphism classes splits along the classes. By the orbit count
-`TauCeti.ncard_isomorphic_mul_natCard_algEquiv`, the class of `M` has `n / #Aut_K(M)` members, so
-the sum equals the sum over `R` of `n / #Aut_K(M)` times the value at `M`. The wild exponent is such
-a function, so the two forms of the mass formula are equivalent.
+{forward}`TauCeti.IsRepresentativeSet` applied to $`n` and $`R` says that $`R \subseteq \sigma_K(n)`
+and that every member of $`\sigma_K(n)` is $`K`-isomorphic to exactly one member of $`R`. Such sets
+exist. A sum over $`\sigma_K(n)` of a function that is constant on $`K`-isomorphism classes splits
+along the classes. By the orbit count {name}`TauCeti.ncard_isomorphic_mul_natCard_algEquiv`, the
+class of $`M` has $`n / \#\operatorname{Aut}_K(M)` members, so the sum equals the sum over $`R` of
+$`n / \#\operatorname{Aut}_K(M)` times the value at $`M`. The wild exponent is such a function, so
+the two forms of the mass formula are equivalent.
 
 ## Main definitions
 
-* `TauCeti.IsRepresentativeSet n R`: `R` is a set of representatives of the `K`-isomorphism
-  classes of `σ_K(n)`.
+* {forward}`TauCeti.IsRepresentativeSet` applied to $`n` and $`R`: $`R` is a set of representatives
+  of the $`K`-isomorphism classes of $`\sigma_K(n)`.
 
 ## Main results
 
-* `TauCeti.exists_isRepresentativeSet`: sets of representatives exist.
+* {forward}`TauCeti.exists_isRepresentativeSet`: sets of representatives exist.
 
-In the namespace `TauCeti.IsRepresentativeSet`:
+In the namespace {forward}`TauCeti.IsRepresentativeSet`:
 
-* `tsum_eq_tsum_div_natCard_algEquiv_mul`: a sum over `σ_K(n)` of an isomorphism-invariant
-  function, regrouped along isomorphism classes.
-* `mul_tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent`:
-  `n · ∑_{M ∈ R} 1 / (#Aut_K(M) · q ^ c(M)) = ∑_{L ∈ σ_K(n)} q ^ (-c(L))`.
-* `tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent_eq_one_iff`: for
-  `0 < n`, the second form of the mass formula holds for `R` exactly when the first does.
+* {forward (full := TauCeti.IsRepresentativeSet.tsum_eq_tsum_div_natCard_algEquiv_mul)}`tsum_eq_tsum_div_natCard_algEquiv_mul`:
+  a sum over $`\sigma_K(n)` of an isomorphism-invariant function, regrouped along isomorphism
+  classes.
+* {forward (full := TauCeti.IsRepresentativeSet.mul_tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent)}`mul_tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent`:
+  $`n \cdot \sum_{M \in R} 1 / (\#\operatorname{Aut}_K(M) \cdot q^{c(M)}) = \sum_{L \in \sigma_K(n)} q^{-c(L)}`.
+* {forward (full := TauCeti.IsRepresentativeSet.tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent_eq_one_iff)}`tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent_eq_one_iff`:
+  for $`0 < n`, the second form of the mass formula holds for $`R` exactly when the first does.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Théorème 2 and
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Théorème 2 and
   Remarque 3°.
 -/
 
@@ -59,9 +64,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- A set `R` of subextensions of `SeparableClosure K` is a *set of representatives* of the
-`K`-isomorphism classes of `σ_K(n)` when `R ⊆ σ_K(n)` and every member of `σ_K(n)` is
-`K`-isomorphic to exactly one member of `R`. -/
+/-- A set {lean}`R` of subextensions of {lean}`SeparableClosure K` is a _set of representatives_ of
+the {lean}`K`-isomorphism classes of $`\sigma_K(n)` when $`R \subseteq \sigma_K(n)` and every member
+of $`\sigma_K(n)` is {lean}`K`-isomorphic to exactly one member of {lean}`R`. -/
 def IsRepresentativeSet (n : ℕ) (R : Set (IntermediateField K (SeparableClosure K))) : Prop :=
   R ⊆ totallyRamifiedOfDegree K n ∧
     ∀ L ∈ totallyRamifiedOfDegree K n, ∃! M, M ∈ R ∧ Nonempty (L ≃ₐ[K] M)
@@ -72,7 +77,7 @@ theorem isRepresentativeSet_iff {n : ℕ} {R : Set (IntermediateField K (Separab
   Iff.rfl
 
 variable (K) in
-/-- Every `σ_K(n)` has a set of representatives of its `K`-isomorphism classes. -/
+/-- Every $`\sigma_K(n)` has a set of representatives of its {lean}`K`-isomorphism classes. -/
 theorem exists_isRepresentativeSet (n : ℕ) :
     ∃ R : Set (IntermediateField K (SeparableClosure K)), IsRepresentativeSet n R :=
   IntermediateField.exists_subset_existsUnique_algEquiv (totallyRamifiedOfDegree K n)
@@ -88,8 +93,9 @@ theorem existsUnique {L : IntermediateField K (SeparableClosure K)} (hR : IsRepr
     (hL : L ∈ totallyRamifiedOfDegree K n) : ∃! M, M ∈ R ∧ Nonempty (L ≃ₐ[K] M) :=
   hR.2 L hL
 
-/-- A sum over `σ_K(n)` of a function that is constant on `K`-isomorphism classes, regrouped along
-the classes: the class of a representative `M` has `n / #Aut_K(M)` members. -/
+/-- A sum over $`\sigma_K(n)` of a function that is constant on {lean}`K`-isomorphism classes,
+regrouped along the classes: the class of a representative $`M` has $`n / \#\operatorname{Aut}_K(M)`
+members. -/
 theorem tsum_eq_tsum_div_natCard_algEquiv_mul (hR : IsRepresentativeSet n R)
     (f : IntermediateField K (SeparableClosure K) → ℝ≥0∞)
     (hf : ∀ {L M : IntermediateField K (SeparableClosure K)}, (L ≃ₐ[K] M) → f L = f M) :
@@ -131,7 +137,8 @@ theorem tsum_eq_tsum_div_natCard_algEquiv_mul (hR : IsRepresentativeSet n R)
     (by exact_mod_cast (mul_comm _ _).trans hcard)
 
 /-- The two sums of Serre's mass formula, related along isomorphism classes:
-`n · ∑_{M ∈ R} 1 / (#Aut_K(M) · q ^ c(M)) = ∑_{L ∈ σ_K(n)} q ^ (-c(L))`. -/
+$`n \cdot \sum_{M \in R} 1 / (\#\operatorname{Aut}_K(M) \cdot q^{c(M)}) = \sum_{L \in \sigma_K(n)} q^{-c(L)}`.
+-/
 theorem mul_tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent
     (hR : IsRepresentativeSet n R) :
     (n : ℝ≥0∞) * ∑' M : R, 1 / ((Nat.card (M ≃ₐ[K] M) : ℝ≥0∞) *
@@ -146,9 +153,9 @@ theorem mul_tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExpon
     (.inl (ENNReal.natCast_ne_top _)), ← mul_assoc]
   simp only [div_eq_mul_inv, one_mul]
 
-/-- For `0 < n`, Serre's mass formula over a set of representatives,
-`∑_{M ∈ R} 1 / (#Aut_K(M) · q ^ c(M)) = 1`, is equivalent to the mass formula over `σ_K(n)`,
-`∑_{L ∈ σ_K(n)} q ^ (-c(L)) = n`. -/
+/-- For $`0 < n`, Serre's mass formula over a set of representatives,
+$`\sum_{M \in R} 1 / (\#\operatorname{Aut}_K(M) \cdot q^{c(M)}) = 1`, is equivalent to the mass
+formula over $`\sigma_K(n)`, $`\sum_{L \in \sigma_K(n)} q^{-c(L)} = n`. -/
 theorem tsum_one_div_natCard_algEquiv_mul_natCard_residueField_pow_wildExponent_eq_one_iff
     (hR : IsRepresentativeSet n R) (hn : 0 < n) :
     ∑' M : R, 1 / ((Nat.card (M ≃ₐ[K] M) : ℝ≥0∞) *

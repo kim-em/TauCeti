@@ -12,52 +12,57 @@ import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.Data.Nat.GCD
 import TauCeti.Data.Rat.NumDenDvd
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The denominator theorem for rams
 
-Let `φ` be an Eisenstein polynomial of degree `n` with a root `α` generating `L/K`, let
-`p = ringChar 𝓀[K]`, and let `ρ = ramificationPolynomial φ α` with coefficients `ρ_i`. A face of
-negative slope `-r` of the ramification polygon runs between abscissae `p ^ a` and `p ^ (a + d)`
-with `0 < d`, so its width is `p ^ a (p ^ d - 1)`; when `L/K` is separable, `r` is a ram of
-multiplicity `d`. This file proves that the denominator of `r` divides `p ^ d - 1`, the
-prime-to-`p` part of that width: `(p ^ d - 1) r` is an integer. This is the arithmetic constraint
-on rams that the LMFDB records for `p`-adic fields. The weaker bound `r.den ∣ p ^ a (p ^ d - 1)`,
-valid for any face with integral endpoint heights, is
-`TauCeti.exists_rat_neg_eq_and_den_dvd_of_isFiniteFace_of_neg`.
+Let $`\varphi` be an Eisenstein polynomial of degree $`n` with a root $`\alpha` generating $`L/K`,
+let $`p = \operatorname{ringChar}(𝓀[K])`, and let
+$`\rho = \operatorname{ramificationPolynomial}(\varphi, \alpha)` with coefficients $`\rho_i`. A face
+of negative slope $`-r` of the ramification polygon runs between abscissae $`p^a` and $`p^{a + d}`
+with $`0 < d`, so its width is $`p^a (p^d - 1)`; when $`L/K` is separable, $`r` is a ram of
+multiplicity $`d`. This file proves that the denominator of $`r` divides $`p^d - 1`, the
+prime-to-$`p` part of that width: $`(p^d - 1) r` is an integer. This is the arithmetic constraint on
+rams that the LMFDB records for $`p`-adic fields. The weaker bound
+$`\operatorname{den}(r) \mid p^a (p^d - 1)`, valid for any face with integral endpoint heights, is
+{name}`TauCeti.exists_rat_neg_eq_and_den_dvd_of_isFiniteFace_of_neg`.
 
 ## Implementation notes
 
 The proof reads the exact valuation formula
-`v_L(ρ_i) + n = min_{i ≤ h ≤ n} (n v_K(C(h, i) φ_h) + h)` at an endpoint `i = p ^ a` of the face,
-which is a point where the heights `v_L(ρ_{p ^ c})`, `c < a`, are all strictly larger. If the
-minimum is attained at `h` with `p ^ a ∤ h`, then `c = v_p(h) < a` and `p ∤ C(h, p ^ c)`, so the
-same `h` bounds `v_L(ρ_{p ^ c})` by `v_L(ρ_{p ^ a})`, which is impossible. Hence `p ^ a ∣ h`, and
-since also `p ^ a ∣ n`, the height `v_L(ρ_{p ^ a}) = n v_K(C(h, p ^ a) φ_h) + h - n` is a multiple
-of `p ^ a`. The two endpoint heights then differ by a multiple of `p ^ a`, and dividing the
-height difference `r p ^ a (p ^ d - 1)` by `p ^ a` gives the claim.
+$`v_L(\rho_i) + n = \min_{i \le h \le n} (n v_K(C(h, i) \varphi_h) + h)` at an endpoint $`i = p^a`
+of the face, which is a point where the heights $`v_L(\rho_{p^c})`, $`c < a`, are all strictly
+larger. If the minimum is attained at $`h` with $`p^a \nmid h`, then $`c = v_p(h) < a` and
+$`p \nmid C(h, p^c)`, so the same $`h` bounds $`v_L(\rho_{p^c})` by $`v_L(\rho_{p^a})`, which is
+impossible. Hence $`p^a \mid h`, and since also $`p^a \mid n`, the height
+$`v_L(\rho_{p^a}) = n v_K(C(h, p^a) \varphi_h) + h - n` is a multiple of $`p^a`. The two endpoint
+heights then differ by a multiple of $`p^a`, and dividing the height difference $`r p^a (p^d - 1)`
+by $`p^a` gives the claim.
 
 ## Main results
 
-* `TauCeti.exists_int_normalizedRealAddVal_valuation_coeff_pow_eq_pow_mul`: a height
-  `v_L(ρ_{p ^ a})` below all the heights `v_L(ρ_{p ^ c})`, `c < a`, is a multiple of `p ^ a`.
-* `TauCeti.den_dvd_pow_sub_one_of_isFiniteFace`: on a face of slope `-r` from `p ^ a` to
-  `p ^ (a + d)`, the denominator of `r` divides `p ^ d - 1`.
-* `TauCeti.den_dvd_ordCompl_count_newtonSlopes_ramificationPolynomial`: **the denominator
-  theorem**, for every rational `r` the denominator of `r` divides the prime-to-`p` part of the
-  multiplicity of `-r` among the Newton slopes of `ρ`.
-* `TauCeti.count_rams_eq_of_isFiniteFace`: a face of slope `-r` from `p ^ a` to `p ^ (a + d)`
-  carries exactly `d` copies of `r` among the rams.
-* `TauCeti.exists_isFiniteFace_pow_count_rams`: a ram of multiplicity `d` is the negated slope
-  of a face from `p ^ a` to `p ^ (a + d)`.
-* `TauCeti.den_dvd_pow_count_rams_sub_one`: a ram of multiplicity `d` has denominator dividing
-  `p ^ d - 1`.
+* {forward}`TauCeti.exists_int_normalizedRealAddVal_valuation_coeff_pow_eq_pow_mul`: a height
+  $`v_L(\rho_{p^a})` below all the heights $`v_L(\rho_{p^c})`, $`c < a`, is a multiple of $`p^a`.
+* {forward}`TauCeti.den_dvd_pow_sub_one_of_isFiniteFace`: on a face of slope $`-r` from $`p^a` to
+  $`p^{a + d}`, the denominator of $`r` divides $`p^d - 1`.
+* {forward}`TauCeti.den_dvd_ordCompl_count_newtonSlopes_ramificationPolynomial`: *the denominator
+  theorem*, for every rational $`r` the denominator of $`r` divides the prime-to-$`p` part of the
+  multiplicity of $`-r` among the Newton slopes of $`\rho`.
+* {forward}`TauCeti.count_rams_eq_of_isFiniteFace`: a face of slope $`-r` from $`p^a` to
+  $`p^{a + d}` carries exactly $`d` copies of $`r` among the rams.
+* {forward}`TauCeti.exists_isFiniteFace_pow_count_rams`: a ram of multiplicity $`d` is the negated
+  slope of a face from $`p^a` to $`p^{a + d}`.
+* {forward}`TauCeti.den_dvd_pow_count_rams_sub_one`: a ram of multiplicity $`d` has denominator
+  dividing $`p^d - 1`.
 
 ## References
 
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, Int. J. Number Theory 8 (2012), 1401–1424, §4.
-* The LMFDB knowl `lf.rams`.
+* The LMFDB knowl [lf.rams](https://www.lmfdb.org/knowledge/show/lf.rams).
 -/
 
 public section
@@ -73,8 +78,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   {φ : 𝒪[K][X]} {α : L}
 
-/-- For `1 ≤ i ≤ h ≤ n` and `p = ringChar 𝓀[K]`, the term of index `h` in the valuation formula
-for `ρ_i` bounds the valuation of `ρ_{p ^ v_p(h)}`, since `p ∤ C(h, p ^ v_p(h))`. -/
+/-- For $`1 \le i \le h \le n` and $`p` = {lean}`ringChar 𝓀[K]`, the term of index {lean}`h` in the
+valuation formula for $`\rho_i` bounds the valuation of $`\rho_{p^v_p(h)}`, since
+$`p \nmid C(h, p^v_p(h))`.
+-/
 private theorem normalizedRealAddVal_valuation_coeff_ordProj_add_natDegree_le
     (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -97,9 +104,9 @@ private theorem normalizedRealAddVal_valuation_coeff_ordProj_add_natDegree_le
   exact le_add_of_nonneg_left (mem_integer_iff_normalizedRealAddVal_valuation_nonneg.mp
     (natCast_mem 𝒪[K] _))
 
-/-- Let `p = ringChar 𝓀[K]` and `w = padicValNat p φ.natDegree`. If `v_L(ρ_{p ^ a})` is strictly
-smaller than every `v_L(ρ_{p ^ c})` with `c < a`, then `a ≤ w`, since `v_L(ρ_{p ^ w}) = 0` is the
-least height; hence `p ^ a` divides `φ.natDegree`. -/
+/-- Let $`p` = {lean}`ringChar 𝓀[K]` and $`w` = {lean}`padicValNat (ringChar 𝓀[K]) φ.natDegree`. If
+$`v_L(\rho_{p^a})` is strictly smaller than every $`v_L(\rho_{p^c})` with $`c < a`, then $`a \le w`,
+since $`v_L(\rho_{p^w}) = 0` is the least height; hence $`p^a` divides {lean}`φ.natDegree`. -/
 private theorem pow_dvd_natDegree_of_forall_lt (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {a : ℕ}
@@ -117,10 +124,11 @@ private theorem pow_dvd_natDegree_of_forall_lt (hφ : φ.IsEisensteinAt 𝓂[K])
   exact (normalizedRealAddVal_valuation_coeff_ramificationPolynomial_nonneg hφ hroot hgen
     _).not_gt this
 
-/-- **Divisibility of descending `p`-power heights.** Let `p = ringChar 𝓀[K]`. If the coefficient
-`ρ_{p ^ a}` of the ramification polynomial has finite valuation, strictly smaller than the
-valuation of every `ρ_{p ^ c}` with `c < a`, then `v_L(ρ_{p ^ a})` is an integer multiple of
-`p ^ a`. This applies at both endpoints of a face of negative slope of the ramification polygon. -/
+/-- *Divisibility of descending $`p`-power heights.* Let $`p` = {lean}`ringChar 𝓀[K]`. If the
+coefficient $`\rho_{p^a}` of the ramification polynomial has finite valuation, strictly smaller than
+the valuation of every $`\rho_{p^c}` with $`c < a`, then $`v_L(\rho_{p^a})` is an integer multiple
+of $`p^a`. This applies at both endpoints of a face of negative slope of the ramification polygon.
+-/
 theorem exists_int_normalizedRealAddVal_valuation_coeff_pow_eq_pow_mul
     (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -179,8 +187,8 @@ theorem exists_int_normalizedRealAddVal_valuation_coeff_pow_eq_pow_mul
     rw [hn'', hh''] at hformula
     linear_combination hformula
 
-/-- A nonzero `r` such that `-r` is a Newton slope of the ramification polynomial is positive,
-since these slopes are nonpositive. -/
+/-- A nonzero {lean}`r` such that $`-r` is a Newton slope of the ramification polynomial is
+positive, since these slopes are nonpositive. -/
 private theorem pos_of_count_newtonSlopes_ramificationPolynomial_pos (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} (hr0 : r ≠ 0)
@@ -193,9 +201,9 @@ private theorem pos_of_count_newtonSlopes_ramificationPolynomial_pos (hφ : φ.I
   have : (r : ℝ) < 0 := by exact_mod_cast lt_of_le_of_ne hr hr0
   linarith
 
-/-- **Ram denominators on a face.** Let `p = ringChar 𝓀[K]`. If the ramification polygon has a
-finite face of slope `-r` from `p ^ a` to `p ^ (a + d)`, then the denominator of `r` divides
-`p ^ d - 1`. -/
+/-- *Ram denominators on a face.* Let $`p` = {lean}`ringChar 𝓀[K]`. If the ramification polygon has
+a finite face of slope $`-r` from $`p^a` to $`p^{a + d}`, then the denominator of {lean}`r` divides
+$`p^d - 1`. -/
 theorem den_dvd_pow_sub_one_of_isFiniteFace (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} {a d : ℕ}
@@ -247,11 +255,12 @@ theorem den_dvd_pow_sub_one_of_isFiniteFace (hφ : φ.IsEisensteinAt 𝓂[K])
     rw [Nat.cast_sub (Nat.one_le_pow d p hp.pos), Nat.cast_pow, Nat.cast_one]
   exact Int.natCast_dvd_natCast.mp (hcast ▸ Rat.den_dvd_of_intCast_eq_mul_intCast r hQ)
 
-/-- **The denominator theorem for rams.** Let `p = ringChar 𝓀[K]`. For every rational `r`, the
-denominator of `r` divides the prime-to-`p` part `ordCompl[p]` of the multiplicity of `-r` among
-the Newton slopes of the ramification polynomial. For a ram `r` of multiplicity `d`, that
-multiplicity is the width `p ^ a (p ^ d - 1)` of its face, so `(p ^ d - 1) r` is an integer; for
-any other nonzero `r` it is `0`, and for `r = 0` the statement is trivial since `r.den = 1`. -/
+/-- *The denominator theorem for rams.* Let $`p` = {lean}`ringChar 𝓀[K]`. For every rational
+{lean}`r`, the denominator of {lean}`r` divides the prime-to-$`p` part $`\operatorname{ordCompl}[p]`
+of the multiplicity of $`-r` among the Newton slopes of the ramification polynomial. For a ram
+{lean}`r` of multiplicity $`d`, that multiplicity is the width $`p^a (p^d - 1)` of its face, so
+$`(p^d - 1) r` is an integer; for any other nonzero {lean}`r` it is $`0`, and for $`r = 0` the
+statement is trivial since {lean}`r.den = 1`. -/
 theorem den_dvd_ordCompl_count_newtonSlopes_ramificationPolynomial (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     (r : ℚ) :
@@ -284,8 +293,8 @@ section Rams
 
 variable [Algebra.IsSeparable K L]
 
-/-- The ram of index `k` equals `r` exactly when the unit slope of the ramification polygon at
-`p ^ (w - 1 - k)` is `-r`. -/
+/-- The ram of index {lean}`k` equals {lean}`r` exactly when the unit slope of the ramification
+polygon at $`p^{w - 1 - k}` is $`-r`. -/
 private theorem getElem_rams_eq_iff (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} {k : ℕ} (hk : k < (rams (φ.map (algebraMap 𝒪[K] K)) α).length) :
@@ -299,10 +308,11 @@ private theorem getElem_rams_eq_iff (hφ : φ.IsEisensteinAt 𝓂[K])
     ⟨Nat.pow_le_pow_right hp.pos (by omega), Nat.pow_lt_pow_right hp.one_lt (by omega)⟩,
     Rat.cast_inj]
 
-/-- **A face is a run of equal rams.** Let `p = ringChar 𝓀[K]` and
-`w = padicValNat p φ.natDegree`. If the ramification polygon has a finite face of slope `-r` from
-`p ^ a` to `p ^ (a + d)` with `a + d ≤ w`, then `r` occurs exactly `d` times among the rams. This is
-the converse of `TauCeti.exists_isFiniteFace_pow_count_rams`. -/
+/-- *A face is a run of equal rams.* Let $`p` = {lean}`ringChar 𝓀[K]` and $`w` =
+{lean}`padicValNat (ringChar 𝓀[K]) φ.natDegree`. If the ramification polygon has a finite face of
+slope $`-r` from $`p^a` to $`p^{a + d}` with $`a + d \le w`, then {lean}`r` occurs exactly {lean}`d`
+times among the rams. This is the converse of {forward}`TauCeti.exists_isFiniteFace_pow_count_rams`.
+-/
 theorem count_rams_eq_of_isFiniteFace (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} {a d : ℕ} (had : a + d ≤ padicValNat (ringChar 𝓀[K]) φ.natDegree)
@@ -353,10 +363,10 @@ theorem count_rams_eq_of_isFiniteFace (hφ : φ.IsEisensteinAt 𝓂[K])
     simp only
     omega
 
-/-- **A run of equal rams is a single face.** Let `p = ringChar 𝓀[K]` and
-`w = padicValNat p φ.natDegree`. A ram `r` occurring `d` times among the rams is the negated slope
-of a finite face of the ramification polygon from `p ^ a` to `p ^ (a + d)`, for some `a` with
-`a + d ≤ w`. -/
+/-- *A run of equal rams is a single face.* Let $`p` = {lean}`ringChar 𝓀[K]` and $`w` =
+{lean}`padicValNat (ringChar 𝓀[K]) φ.natDegree`. A ram {lean}`r` occurring $`d` times among the rams
+is the negated slope of a finite face of the ramification polygon from $`p^a` to $`p^{a + d}`, for
+some $`a` with $`a + d \le w`. -/
 theorem exists_isFiniteFace_pow_count_rams (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} (hr : r ∈ rams (φ.map (algebraMap 𝒪[K] K)) α) :
@@ -385,9 +395,9 @@ theorem exists_isFiniteFace_pow_count_rams (hφ : φ.IsEisensteinAt 𝓂[K])
   rw [count_rams_eq_of_isFiniteFace hφ hroot hgen had hface]
   exact ⟨a, had, hface⟩
 
-/-- **The denominator of a ram divides `p ^ d - 1`, `d` its multiplicity.** Let
-`p = ringChar 𝓀[K]`. A ram `r` occurring `d` times among the rams spans a single face of the
-ramification polygon, from `p ^ a` to `p ^ (a + d)`, and `(p ^ d - 1) r` is an integer. -/
+/-- *The denominator of a ram divides $`p^d - 1`, $`d` its multiplicity.* Let $`p` =
+{lean}`ringChar 𝓀[K]`. A ram {lean}`r` occurring $`d` times among the rams spans a single face of
+the ramification polygon, from $`p^a` to $`p^{a + d}`, and $`(p^d - 1) r` is an integer. -/
 theorem den_dvd_pow_count_rams_sub_one (hφ : φ.IsEisensteinAt 𝓂[K])
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
     {r : ℚ} (hr : r ∈ rams (φ.map (algebraMap 𝒪[K] K)) α) :

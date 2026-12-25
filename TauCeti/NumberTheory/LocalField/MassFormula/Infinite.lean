@@ -7,36 +7,41 @@ module
 
 public import TauCeti.NumberTheory.LocalField.MassFormula.Eisenstein.Basic
 import TauCeti.NumberTheory.LocalField.MassFormula.Ore.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitely many totally ramified extensions in equal characteristic
 
-Let `K` be a nonarchimedean local field and `0 < n` with `(n : K) = 0`, that is, `K` has
-characteristic `p > 0` and `p ∣ n`. Then `σ_K(n) = totallyRamifiedOfDegree K n` is infinite. This
-is the converse half of Serre's finiteness dichotomy: outside this case the discriminant exponents
-of the members of `σ_K(n)` are bounded, and the mass formula forces `σ_K(n)` to be finite.
+Let $`K` be a nonarchimedean local field and $`0 < n` with $`(n : K) = 0`, that is, $`K` has
+characteristic $`p > 0` and $`p \mid n`. Then
+$`\sigma_K(n) = \operatorname{totallyRamifiedOfDegree}(K, n)` is infinite. This is the converse half
+of Serre's finiteness dichotomy: outside this case the discriminant exponents of the members of
+$`\sigma_K(n)` are bounded, and the mass formula forces $`\sigma_K(n)` to be finite.
 
-The witnesses are Serre's explicit family. For a uniformizer `π` of `K` and `m ≥ 1`, the polynomial
-`X ^ n + π ^ m X + π` is Eisenstein and separable, realizing wild exponent `j = n * (m - 1) + 1`
-(which has `j % n = 1`, so `(j % n : K) ≠ 0`). By Ore's realizability theorem
-(`TauCeti.exists_mem_totallyRamifiedOfDegree_wildExponent_eq_iff` and
-`TauCeti.isOreAdmissible_iff_of_natCast_eq_zero`), this yields a member of `σ_K(n)` whose wild
-exponent is `n * (m - 1) + 1` and hence whose discriminant exponent is `n * m`, so these members
-are pairwise distinct.
+The witnesses are Serre's explicit family. For a uniformizer $`\pi` of $`K` and $`m \ge 1`, the
+polynomial $`X^n + \pi^m X + \pi` is Eisenstein and separable, realizing wild exponent
+$`j = n \cdot (m - 1) + 1` (which has {forward_lean}`j % n = 1`, so $`(j \bmod n) \ne 0` in $`K`).
+By Ore's realizability theorem
+({name}`TauCeti.exists_mem_totallyRamifiedOfDegree_wildExponent_eq_iff` and
+{name}`TauCeti.isOreAdmissible_iff_of_natCast_eq_zero`), this yields a member of $`\sigma_K(n)`
+whose wild exponent is $`n \cdot (m - 1) + 1` and hence whose discriminant exponent is $`n \cdot m`,
+so these members are pairwise distinct.
 
 ## Main results
 
-* `TauCeti.exists_mem_totallyRamifiedOfDegree_discriminantExponent_eq`: if `0 < n` and
-  `(n : K) = 0`, then every multiple `n * m` with `0 < m` is the discriminant exponent of a member
-  of `σ_K(n)`.
-* `TauCeti.infinite_totallyRamifiedOfDegree`: if `0 < n` and `(n : K) = 0`, then `σ_K(n)` is
-  infinite.
+* {forward}`TauCeti.exists_mem_totallyRamifiedOfDegree_discriminantExponent_eq`: if $`0 < n` and
+  $`(n : K) = 0`, then every multiple $`n \cdot m` with $`0 < m` is the discriminant exponent of a
+  member of $`\sigma_K(n)`.
+* {forward}`TauCeti.infinite_totallyRamifiedOfDegree`: if $`0 < n` and $`(n : K) = 0`, then
+  $`\sigma_K(n)` is infinite.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, Remarque 1°.
-* J.-P. Serre, *Local Fields*, Chapter III, §6, Proposition 13.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, Remarque 1°.
+* J.-P. Serre, _Local Fields_, Chapter III, §6, Proposition 13.
 -/
 
 public section
@@ -50,8 +55,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **Serre's family of wild extensions.** If `0 < n` and `(n : K) = 0`, then for every `0 < m`
-some member of `σ_K(n)` has discriminant exponent `n * m`. -/
+/-- *Serre's family of wild extensions.* If $`0 < n` and $`(n : K) = 0`, then for every $`0 < m`
+some member of $`\sigma_K(n)` has discriminant exponent $`n \cdot m`. -/
 theorem exists_mem_totallyRamifiedOfDegree_discriminantExponent_eq {n : ℕ} (hn : 0 < n)
     (hnK : (n : K) = 0) {m : ℕ} (hm : 0 < m) :
     ∃ L ∈ totallyRamifiedOfDegree K n, L.discriminantExponent = n * m := by
@@ -72,9 +77,9 @@ theorem exists_mem_totallyRamifiedOfDegree_discriminantExponent_eq {n : ℕ} (hn
     rw [← Nat.mul_add_one, Nat.sub_add_cancel hm]
   exact ⟨L, hL, by omega⟩
 
-/-- **Infinitely many totally ramified extensions in equal characteristic.** If `0 < n` and
-`(n : K) = 0`, that is, `K` has characteristic `p > 0` with `p ∣ n`, then `σ_K(n)` is infinite:
-its discriminant exponents are unbounded. -/
+/-- *Infinitely many totally ramified extensions in equal characteristic.* If $`0 < n` and
+$`(n : K) = 0`, that is, {lean}`K` has characteristic $`p > 0` with $`p \mid n`, then $`\sigma_K(n)`
+is infinite: its discriminant exponents are unbounded. -/
 theorem infinite_totallyRamifiedOfDegree {n : ℕ} (hn : 0 < n) (hnK : (n : K) = 0) :
     (totallyRamifiedOfDegree K n).Infinite := by
   intro hfin

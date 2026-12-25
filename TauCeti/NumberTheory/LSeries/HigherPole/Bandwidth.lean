@@ -7,22 +7,25 @@ module
 
 public import TauCeti.NumberTheory.LSeries.HigherPole.SmoothedModel
 import TauCeti.Dynamics.Flow.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded bandwidths do not suffice for monotone unsmoothing
 
-In the Tauberian argument of H. Delange, *Généralisation du théorème de Ikehara* (1954),
-§3.4, the bandwidth of the squared-sinc kernel can be taken arbitrarily large.
-`exists_not_tendsto_of_bounded_bandwidth` shows why this matters. For any prescribed
-`L > 0`, even knowing the same positive smoothed limit for every `0 < λ ≤ L` does not
-force a limit of the normalized counting function.
+In the Tauberian argument of H. Delange, _Généralisation du théorème de Ikehara_ (1954), §3.4, the
+bandwidth of the squared-sinc kernel can be taken arbitrarily large.
+{forward (full := TauCeti.HigherPoleTauberian.exists_not_tendsto_of_bounded_bandwidth)}`exists_not_tendsto_of_bounded_bandwidth`
+shows why this matters. For any prescribed $`L > 0`, even knowing the same positive smoothed limit
+for every $`0 < \lambda \le L` does not force a limit of the normalized counting function.
 
-Take `α(t) = (C + δ cos (ω t)) exp (a t) t^k`. A small positive amplitude preserves
-monotonicity, while a frequency `ω ≥ 2L` lies outside the region where the Fourier
-transform of any of these kernels is nonzero. The full-line average of the cosine
-therefore vanishes. Restricting to positive time and inserting `delangeWeight k t * t^k`
-changes this average by at most the missing mass in the smoothing of Delange's model,
-which tends to zero.
+Take $`\alpha(t) = (C + \delta \cos(\omega t)) \exp(a t) t^k`. A small positive amplitude preserves
+monotonicity, while a frequency $`\omega \ge 2L` lies outside the region where the Fourier transform
+of any of these kernels is nonzero. The full-line average of the cosine therefore vanishes.
+Restricting to positive time and inserting
+{forward_lean (ns := TauCeti.HigherPoleTauberian)}`delangeWeight k t * t^k` changes this average by
+at most the missing mass in the smoothing of Delange's model, which tends to zero.
 -/
 
 public section
@@ -34,10 +37,10 @@ namespace TauCeti.HigherPoleTauberian
 
 variable {a C : ℝ}
 
-/-- **Bounded bandwidths do not suffice for monotone unsmoothing.** For every positive
-abscissa, positive limit, natural exponent and positive bandwidth bound `L`, a single
-function, nonnegative and nondecreasing on `[0, ∞)`, has the prescribed smoothed limit
-for all bandwidths in `(0, L]`, but its normalized values have no limit at infinity.
+/-- *Bounded bandwidths do not suffice for monotone unsmoothing.* For every positive
+abscissa, positive limit, natural exponent and positive bandwidth bound {lean}`L`, a single
+function, nonnegative and nondecreasing on $`[0, \infty)`, has the prescribed smoothed limit
+for all bandwidths in $`(0, L]`, but its normalized values have no limit at infinity.
 In particular this happens for any one prescribed positive bandwidth. -/
 theorem exists_not_tendsto_of_bounded_bandwidth (k : ℕ) (ha : 0 < a) (hC : 0 < C)
     {L : ℝ} (hL : 0 < L) :

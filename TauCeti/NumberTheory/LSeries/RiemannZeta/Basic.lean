@@ -20,67 +20,87 @@ import TauCeti.Analysis.PSeries
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.Positivity
 import TauCeti.NumberTheory.LSeries.SumCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann zeta function at real arguments
 
-For a real `s > 1`, Mathlib's `riemannZeta s` is the sum of the complex Dirichlet series
-`∑ 1 / n ^ s`. This file records the corresponding statements for the real series: the real
-`p`-series `∑ (n + 1) ^ (-s)` sums to the real part of `riemannZeta s`, giving
-`‖ζ(s)‖ ≤ Re ζ(Re s)` on `Re s > 1` and (via `TauCeti.tsum_nat_rpow_neg_le_two`)
-`‖ζ(s)‖ ≤ 2` and `Re ζ(s) ≤ 2` on `Re s ≥ 2`. By conjugation symmetry (`riemannZeta_conj`),
-`riemannZeta` is real-valued along the entire real axis
-(`((riemannZeta s).re : ℂ) = riemannZeta s`). Together with Mathlib's
-`riemannZeta_re_pos_of_one_lt` and `riemannZeta_im_eq_zero_of_one_lt`, this identifies the real
-normalizing constant of a `p`-series, as needed for the Zipf law on the positive integers.
+For a real $`s > 1`, Mathlib's {forward_lean}`riemannZeta s` is the sum of the complex Dirichlet
+series $`\sum 1 / n^s`. This file records the corresponding statements for the real series: the real
+$`p`-series $`\sum (n + 1)^{-s}` sums to the real part of {forward_lean}`riemannZeta s`, giving
+$`\|\zeta(s)\| \le \operatorname{Re} \zeta(\operatorname{Re} s)` on $`\operatorname{Re} s > 1` and
+(via {name}`TauCeti.tsum_nat_rpow_neg_le_two`) $`\|\zeta(s)\| \le 2` and
+$`\operatorname{Re} \zeta(s) \le 2` on $`\operatorname{Re} s \ge 2`. By conjugation symmetry
+({name}`riemannZeta_conj`), {name}`riemannZeta` is real-valued along the entire real axis
+({forward_lean}`((riemannZeta s).re : ℂ) = riemannZeta s`). Together with Mathlib's
+{name}`riemannZeta_re_pos_of_one_lt` and {name}`riemannZeta_im_eq_zero_of_one_lt`, this identifies
+the real normalizing constant of a $`p`-series, as needed for the Zipf law on the positive integers.
 
-The file also proves that `riemannZeta` is measurable, so that families of laws normalized by its
-real values are measurable in their parameter.
+The file also proves that {name}`riemannZeta` is measurable, so that families of laws normalized by
+its real values are measurable in their parameter.
 
-On the critical strip the series diverges, and the sign of `ζ(σ)` for real `0 < σ < 1` comes from
-the alternating series `η(s) = ∑ (-1) ^ (n + 1) n⁻ˢ = (1 - 2 ^ (1 - s)) ζ(s)`. Its partial sums
-are `0` or `1`, so partial summation continues it to `Re s > 0` as
-`s ∫_1^∞ A(t) t^(-s-1) dt` with `0 ≤ A(t) ≤ 1` and `A = 1` on `[1, 2)`. For real `0 < σ < 1`
-this integral is positive while `1 - 2 ^ (1 - σ)` is negative, so `ζ(σ) < 0`. This is the sign
-of the zeta factor in the products of L-functions with nonnegative coefficients used in
-Siegel's theorem on real zeros.
+On the critical strip the series diverges, and the sign of $`\zeta(\sigma)` for real
+$`0 < \sigma < 1` comes from the alternating series
+$`\eta(s) = \sum (-1)^{n + 1} n^{-s} = (1 - 2^{1 - s}) \zeta(s)`. Its partial sums are $`0` or $`1`,
+so partial summation continues it to $`\operatorname{Re} s > 0` as
+$`s \int_1^{\infty} A(t) t^{-s-1} dt` with $`0 \le A(t) \le 1` and $`A = 1` on $`[1, 2)`. For real
+$`0 < \sigma < 1` this integral is positive while $`1 - 2^{1 - \sigma}` is negative, so
+$`\zeta(\sigma) < 0`. This is the sign of the zeta factor in the products of L-functions with
+nonnegative coefficients used in Siegel's theorem on real zeros.
 
 ## Main results
 
-* `TauCeti.ofReal_riemannZeta_re` and `TauCeti.ofReal_riemannZeta_ofReal_re`:
-  `((riemannZeta s).re : ℂ) = riemannZeta s` whenever `s.im = 0` (in particular for real `s`);
-* `TauCeti.hasSum_nat_add_one_rpow_neg_riemannZeta_re`: `∑ (n + 1) ^ (-s) = Re ζ(s)` for `s > 1`;
-* `TauCeti.hasSum_nat_rpow_neg_riemannZeta_re`: the same series indexed from `n = 0` with the
-  vanishing term `0 ^ (-s)`;
-* `TauCeti.hasSum_pnat_rpow_neg_inv_sub_one_add_riemannZeta₀_re`: the same series over the
-  positive integers, with the pole at `s = 1` split off as `(s - 1)⁻¹ + Re ζ₀(s)`;
-* `TauCeti.norm_riemannZeta_le`, `TauCeti.norm_riemannZeta_le_two`, and
-  `TauCeti.riemannZeta_re_le_two`: `‖ζ(s)‖ ≤ Re ζ(Re s)` for `Re s > 1`, and `‖ζ(s)‖ ≤ 2` and
-  `Re ζ(s) ≤ 2` for `Re s ≥ 2`;
-* `TauCeti.norm_LSeries_le_riemannZeta_re`: `‖L(f, s)‖ ≤ Re ζ(Re s)` for `Re s > 1` when every
-  coefficient has norm at most `1`;
-* `TauCeti.norm_riemannZeta_sub_one_le`, `TauCeti.two_sub_pi_sq_div_six_le_riemannZeta_re` and
-  `TauCeti.riemannZeta_re_pos_of_two_le_re`: `‖ζ(s) - 1‖ ≤ Re ζ(Re s) - 1` for `Re s > 1`, so
-  `Re ζ(s) ≥ 2 - π² / 6 > 0` for `Re s ≥ 2`;
-* `TauCeti.one_lt_riemannZeta_re` and `TauCeti.strictAntiOn_riemannZeta_re`: `1 < Re ζ(σ)` for
-  real `σ > 1`, and `σ ↦ Re ζ(σ)` is strictly decreasing on `(1, ∞)`.
-* `TauCeti.tendsto_sub_one_mul_riemannZeta_nhdsGT`: `(x - 1) ζ(x) → 1` as real `x → 1⁺`.
-* `TauCeti.measurable_riemannZeta`: the Riemann zeta function is measurable.
-* `TauCeti.LSeries_neg_one_pow_add_one_eq_mul_riemannZeta`: the alternating series
-  `∑ (-1) ^ (n + 1) n⁻ˢ` is `(1 - 2 ^ (1 - s)) ζ(s)` for `Re s > 1`.
-* `TauCeti.hasSum_two_mul_add_one_cpow_neg_riemannZeta`: the odd terms `∑ (2 k + 1) ^ (-s)` of the
-  zeta series sum to `(1 - 2 ^ (-s)) ζ(s)` for `Re s > 1`.
-* `TauCeti.one_sub_two_cpow_mul_riemannZeta_eq_mul_integral`: the partial-summation integral of
-  the alternating series represents `(1 - 2 ^ (1 - s)) ζ(s)` on `Re s > 0`, `s ≠ 1`.
-* `TauCeti.tendsto_one_sub_two_cpow_mul_riemannZeta`: `(1 - 2 ^ (1 - s)) ζ(s) → log 2`
-  as `s → 1`.
-* `TauCeti.riemannZeta_lt_zero`: `ζ(σ)` is a negative real number for real `0 < σ < 1`.
+* {forward}`TauCeti.ofReal_riemannZeta_re` and {forward}`TauCeti.ofReal_riemannZeta_ofReal_re`:
+  {forward_lean}`((riemannZeta s).re : ℂ) = riemannZeta s` whenever {forward_lean}`(s : ℂ).im = 0`
+  (in particular for real $`s`);
+* {forward}`TauCeti.hasSum_nat_add_one_rpow_neg_riemannZeta_re`:
+  $`\sum (n + 1)^{-s} = \operatorname{Re} \zeta(s)` for $`s > 1`;
+* {forward}`TauCeti.hasSum_nat_rpow_neg_riemannZeta_re`: the same series indexed from $`n = 0` with
+  the vanishing term $`0^{-s}`;
+* {forward}`TauCeti.hasSum_pnat_rpow_neg_inv_sub_one_add_riemannZeta₀_re`: the same series over the
+  positive integers, with the pole at $`s = 1` split off as
+  $`(s - 1)^{-1} + \operatorname{Re} \zeta_0(s)`;
+* {forward}`TauCeti.norm_riemannZeta_le`, {forward}`TauCeti.norm_riemannZeta_le_two`, and
+  {forward}`TauCeti.riemannZeta_re_le_two`:
+  $`\|\zeta(s)\| \le \operatorname{Re} \zeta(\operatorname{Re} s)` for $`\operatorname{Re} s > 1`,
+  and $`\|\zeta(s)\| \le 2` and $`\operatorname{Re} \zeta(s) \le 2` for
+  $`\operatorname{Re} s \ge 2`;
+* {forward}`TauCeti.norm_LSeries_le_riemannZeta_re`:
+  $`\|L(f, s)\| \le \operatorname{Re} \zeta(\operatorname{Re} s)` for $`\operatorname{Re} s > 1`
+  when every coefficient has norm at most $`1`;
+* {forward}`TauCeti.norm_riemannZeta_sub_one_le`,
+  {forward}`TauCeti.two_sub_pi_sq_div_six_le_riemannZeta_re` and
+  {forward}`TauCeti.riemannZeta_re_pos_of_two_le_re`:
+  $`\|\zeta(s) - 1\| \le \operatorname{Re} \zeta(\operatorname{Re} s) - 1` for
+  $`\operatorname{Re} s > 1`, so $`\operatorname{Re} \zeta(s) \ge 2 - \pi^2 / 6 > 0` for
+  $`\operatorname{Re} s \ge 2`;
+* {forward}`TauCeti.one_lt_riemannZeta_re` and {forward}`TauCeti.strictAntiOn_riemannZeta_re`:
+  $`1 < \operatorname{Re} \zeta(\sigma)` for real $`\sigma > 1`, and
+  $`\sigma \mapsto \operatorname{Re} \zeta(\sigma)` is strictly decreasing on $`(1, \infty)`.
+* {forward}`TauCeti.tendsto_sub_one_mul_riemannZeta_nhdsGT`: $`(x - 1) \zeta(x) \to 1` as real
+  $`x \to 1^+`.
+* {forward}`TauCeti.measurable_riemannZeta`: the Riemann zeta function is measurable.
+* {forward}`TauCeti.LSeries_neg_one_pow_add_one_eq_mul_riemannZeta`: the alternating series
+  $`\sum (-1)^{n + 1} n^{-s}` is $`(1 - 2^{1 - s}) \zeta(s)` for $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.hasSum_two_mul_add_one_cpow_neg_riemannZeta`: the odd terms
+  $`\sum (2 k + 1)^{-s}` of the zeta series sum to $`(1 - 2^{-s}) \zeta(s)` for
+  $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.one_sub_two_cpow_mul_riemannZeta_eq_mul_integral`: the partial-summation
+  integral of the alternating series represents $`(1 - 2^{1 - s}) \zeta(s)` on
+  $`\operatorname{Re} s > 0`, $`s \ne 1`.
+* {forward}`TauCeti.tendsto_one_sub_two_cpow_mul_riemannZeta`:
+  $`(1 - 2^{1 - s}) \zeta(s) \to \log 2` as $`s \to 1`.
+* {forward}`TauCeti.riemannZeta_lt_zero`: $`\zeta(\sigma)` is a negative real number for real
+  $`0 < \sigma < 1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, the chapter on Siegel's theorem.
-* B. Braams, `lean-DLMF`, `DLMF/Theta/Integrals.lean`
-  <https://github.com/bjbraams/lean-DLMF>, for the limit of the alternating zeta factor at `s = 1`.
+* H. Davenport, _Multiplicative Number Theory_, the chapter on Siegel's theorem.
+* B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF), the file
+  DLMF/Theta/Integrals.lean {url}`https://github.com/bjbraams/lean-DLMF`, for the limit of the
+  alternating zeta factor at $`s = 1`.
 -/
 
 public section
@@ -90,17 +110,18 @@ open scoped Topology ComplexOrder
 
 namespace TauCeti
 
-/-- For every complex `s` on the real axis (`s.im = 0`), `riemannZeta s` equals the coercion of its
-real part. -/
+/-- For every complex {lean}`s` on the real axis ({lean}`s.im = 0`), {lean}`riemannZeta s` equals
+the coercion of its real part. -/
 theorem ofReal_riemannZeta_re {s : ℂ} (hs : s.im = 0) :
     ((riemannZeta s).re : ℂ) = riemannZeta s :=
   conj_eq_iff_re.mp (by rw [← riemannZeta_conj, conj_eq_iff_im.mpr hs])
 
-/-- At every real point `s`, `riemannZeta s` equals the coercion of its real part. -/
+/-- At every real point {lean}`s`, {lean}`riemannZeta s` equals the coercion of its real part. -/
 theorem ofReal_riemannZeta_ofReal_re (s : ℝ) : ((riemannZeta s).re : ℂ) = riemannZeta s :=
   ofReal_riemannZeta_re (ofReal_im s)
 
-/-- For real `s > 1`, the real series `∑ (n + 1) ^ (-s)` sums to the real part of `riemannZeta s`.
+/-- For real $`s > 1`, the real series $`\sum (n + 1)^{-s}` sums to the real part of
+{lean}`riemannZeta s`.
 -/
 theorem hasSum_nat_add_one_rpow_neg_riemannZeta_re {s : ℝ} (hs : 1 < s) :
     HasSum (fun n : ℕ => ((n : ℝ) + 1) ^ (-s)) (riemannZeta s).re := by
@@ -114,15 +135,15 @@ theorem hasSum_nat_add_one_rpow_neg_riemannZeta_re {s : ℝ} (hs : 1 < s) :
   rw [hζ, ofReal_re]
   exact hsum.hasSum
 
-/-- For real `s > 1`, the real series `∑ n ^ (-s)` over all natural numbers sums to the real part of
-`riemannZeta s`; its `n = 0` term is `0 ^ (-s) = 0`. -/
+/-- For real $`s > 1`, the real series $`\sum n^{-s}` over all natural numbers sums to the real part
+of {lean}`riemannZeta s`; its $`n = 0` term is $`0^{-s} = 0`. -/
 theorem hasSum_nat_rpow_neg_riemannZeta_re {s : ℝ} (hs : 1 < s) :
     HasSum (fun n : ℕ => (n : ℝ) ^ (-s)) (riemannZeta s).re := by
   rw [← hasSum_nat_add_iff' 1]
   simpa [Real.zero_rpow (by linarith : -s ≠ 0)] using
     hasSum_nat_add_one_rpow_neg_riemannZeta_re hs
 
-/-- As `s` approaches one, the real series `∑ n ^ (-2s)` tends to `π² / 6`. -/
+/-- As $`s` approaches one, the real series $`\sum n^{-2s}` tends to $`\pi^2 / 6`. -/
 theorem tendsto_tsum_nat_rpow_neg_two_mul :
     Tendsto (fun s : ℝ ↦ ∑' n : ℕ, (n : ℝ) ^ (-(2 * s))) (𝓝 1) (𝓝 (Real.pi ^ 2 / 6)) := by
   have harg : Tendsto (fun s : ℝ ↦ ((2 * s : ℝ) : ℂ)) (𝓝 1) (𝓝 2) := by
@@ -137,8 +158,9 @@ theorem tendsto_tsum_nat_rpow_neg_two_mul :
   exact (hasSum_nat_rpow_neg_riemannZeta_re
     (by linarith : 1 < 2 * s)).tsum_eq.symm
 
-/-- For real `s > 1`, the real series `∑_{m ≥ 1} m ^ (-s)` over the positive integers sums to
-`(s - 1)⁻¹ + Re ζ₀(s)`, the pole of `riemannZeta` at `1` split off with `riemannZeta₀`. -/
+/-- For real $`s > 1`, the real series $`\sum_{m \ge 1} m^{-s}` over the positive integers sums to
+$`(s - 1)^{-1} + \operatorname{Re} \zeta_0(s)`, the pole of {name}`riemannZeta` at $`1` split off
+with {name}`riemannZeta₀`. -/
 theorem hasSum_pnat_rpow_neg_inv_sub_one_add_riemannZeta₀_re {s : ℝ} (hs : 1 < s) :
     HasSum (fun m : ℕ+ ↦ (m : ℝ) ^ (-s)) ((s - 1)⁻¹ + (riemannZeta₀ s).re) := by
   have h := hasSum_nat_add_one_rpow_neg_riemannZeta_re hs
@@ -152,15 +174,17 @@ private theorem norm_one_div_nat_add_one_cpow (s : ℂ) (n : ℕ) :
   rw [one_div, norm_inv, hcast, norm_cpow_eq_rpow_re_of_pos (by positivity),
     ← Real.rpow_neg (by positivity)]
 
-/-- On `Re s > 1`, `‖ζ(s)‖` is bounded by `Re ζ(Re s)`. -/
+/-- On $`\operatorname{Re} s > 1`, $`\|\zeta(s)\|` is bounded by
+$`\operatorname{Re} \zeta(\operatorname{Re} s)`. -/
 theorem norm_riemannZeta_le {s : ℂ} (hs : 1 < s.re) :
     ‖riemannZeta s‖ ≤ (riemannZeta s.re).re := by
   rw [zeta_eq_tsum_one_div_nat_add_one_cpow hs]
   exact tsum_of_norm_bounded (hasSum_nat_add_one_rpow_neg_riemannZeta_re hs)
     fun n ↦ (norm_one_div_nat_add_one_cpow s n).le
 
-/-- On `Re s > 1`, an `L`-series with coefficients of norm at most `1` is dominated termwise by
-that of `ζ`: `‖L(f, s)‖ ≤ Re ζ(Re s)`. -/
+/-- On $`\operatorname{Re} s > 1`, an $`L`-series with coefficients of norm at most $`1` is
+dominated termwise by that of $`\zeta`:
+$`\|L(f, s)\| \le \operatorname{Re} \zeta(\operatorname{Re} s)`. -/
 theorem norm_LSeries_le_riemannZeta_re {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ 1) {s : ℂ}
     (hs : 1 < s.re) : ‖LSeries f s‖ ≤ (riemannZeta s.re).re := by
   refine tsum_of_norm_bounded (hasSum_nat_rpow_neg_riemannZeta_re hs) fun n ↦ ?_
@@ -172,8 +196,9 @@ theorem norm_LSeries_le_riemannZeta_re {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ 
         div_le_div_of_nonneg_right (hf n) (Real.rpow_nonneg n.cast_nonneg _)
       _ = (n : ℝ) ^ (-s.re) := by rw [one_div, Real.rpow_neg n.cast_nonneg]
 
-/-- On `Re s > 1`, `‖ζ(s) - 1‖` is bounded by `Re ζ(Re s) - 1`: both are controlled by the series
-`∑ n⁻ˢ` with its term `n = 1` removed. -/
+/-- On $`\operatorname{Re} s > 1`, $`\|\zeta(s) - 1\|` is bounded by
+$`\operatorname{Re} \zeta(\operatorname{Re} s) - 1`: both are controlled by the series
+$`\sum n^{-s}` with its term $`n = 1` removed. -/
 theorem norm_riemannZeta_sub_one_le {s : ℂ} (hs : 1 < s.re) :
     ‖riemannZeta s - 1‖ ≤ (riemannZeta s.re).re - 1 := by
   have hsum := hasSum_nat_add_one_rpow_neg_riemannZeta_re hs
@@ -188,8 +213,8 @@ theorem norm_riemannZeta_sub_one_le {s : ℂ} (hs : 1 < s.re) :
   rw [← hc1.tsum_eq]
   exact tsum_of_norm_bounded hr1 fun n ↦ (norm_one_div_nat_add_one_cpow s (n + 1)).le
 
-/-- For real `σ > 1`, `1 < Re ζ(σ)`: the term `n = 1` of `∑ n ^ (-σ)` is `1` and the term `n = 2`
-is positive. -/
+/-- For real $`\sigma > 1`, $`1 < \operatorname{Re} \zeta(\sigma)`: the term $`n = 1` of
+$`\sum n^{-\sigma}` is $`1` and the term $`n = 2` is positive. -/
 theorem one_lt_riemannZeta_re {σ : ℝ} (hσ : 1 < σ) : 1 < (riemannZeta σ).re := by
   have h := sum_le_hasSum ({0, 1} : Finset ℕ) (fun n _ ↦ by positivity)
     (hasSum_nat_add_one_rpow_neg_riemannZeta_re hσ)
@@ -198,7 +223,7 @@ theorem one_lt_riemannZeta_re {σ : ℝ} (hσ : 1 < σ) : 1 < (riemannZeta σ).r
   simp only [Nat.cast_zero, zero_add, Real.one_rpow] at h
   linarith
 
-/-- `σ ↦ Re ζ(σ)` is strictly decreasing on `(1, ∞)`. -/
+/-- $`\sigma \mapsto \operatorname{Re} \zeta(\sigma)` is strictly decreasing on $`(1, \infty)`. -/
 theorem strictAntiOn_riemannZeta_re :
     StrictAntiOn (fun σ : ℝ ↦ (riemannZeta σ).re) (Set.Ioi 1) := by
   intro x (hx : 1 < x) y (hy : 1 < y) hxy
@@ -208,19 +233,19 @@ theorem strictAntiOn_riemannZeta_re :
   simpa only [LSeries_one_eq_riemannZeta (by simpa using hx : 1 < (x : ℂ).re),
     LSeries_one_eq_riemannZeta (by simpa using hy : 1 < (y : ℂ).re)] using h
 
-/-- On `Re s ≥ 2`, `‖ζ(s)‖ ≤ 2`. -/
+/-- On $`\operatorname{Re} s \ge 2`, $`\|\zeta(s)\| \le 2`. -/
 theorem norm_riemannZeta_le_two {s : ℂ} (hs : 2 ≤ s.re) : ‖riemannZeta s‖ ≤ 2 := by
   have hs1 : 1 < s.re := one_lt_two.trans_le hs
   refine (norm_riemannZeta_le hs1).trans ?_
   rw [← (hasSum_nat_rpow_neg_riemannZeta_re hs1).tsum_eq]
   exact tsum_nat_rpow_neg_le_two hs
 
-/-- On `Re s ≥ 2`, `Re ζ(s) ≤ 2`. -/
+/-- On $`\operatorname{Re} s \ge 2`, $`\operatorname{Re} \zeta(s) \le 2`. -/
 theorem riemannZeta_re_le_two {s : ℂ} (hs : 2 ≤ s.re) : (riemannZeta s).re ≤ 2 :=
   (re_le_norm (riemannZeta s)).trans (norm_riemannZeta_le_two hs)
 
-/-- On `Re s ≥ 2`, `Re ζ(s) ≥ 2 - π² / 6`, which is positive: `ζ(s)` lies within `ζ(2) - 1` of
-`1`. -/
+/-- On $`\operatorname{Re} s \ge 2`, $`\operatorname{Re} \zeta(s) \ge 2 - \pi^2 / 6`, which is
+positive: $`\zeta(s)` lies within $`\zeta(2) - 1` of $`1`. -/
 theorem two_sub_pi_sq_div_six_le_riemannZeta_re {s : ℂ} (hs : 2 ≤ s.re) :
     2 - Real.pi ^ 2 / 6 ≤ (riemannZeta s).re := by
   have hs1 : 1 < s.re := one_lt_two.trans_le hs
@@ -234,28 +259,28 @@ theorem two_sub_pi_sq_div_six_le_riemannZeta_re {s : ℂ} (hs : 2 ≤ s.re) :
   rw [sub_re, one_re] at hre
   linarith [norm_riemannZeta_sub_one_le hs1]
 
-/-- On `Re s ≥ 2`, `Re ζ(s) > 0`. -/
+/-- On $`\operatorname{Re} s \ge 2`, $`\operatorname{Re} \zeta(s) > 0`. -/
 theorem riemannZeta_re_pos_of_two_le_re {s : ℂ} (hs : 2 ≤ s.re) : 0 < (riemannZeta s).re :=
   lt_of_lt_of_le (by nlinarith [Real.pi_lt_d2, Real.pi_pos])
     (two_sub_pi_sq_div_six_le_riemannZeta_re hs)
 
-/-- **The residue of `ζ` at `1` along the reals.** `(x - 1) ζ(x) → 1` as the real variable `x`
-tends to `1` from the right. -/
+/-- *The residue of $`\zeta` at $`1` along the reals.* $`(x - 1) \zeta(x) \to 1` as the real
+variable $`x` tends to $`1` from the right. -/
 theorem tendsto_sub_one_mul_riemannZeta_nhdsGT :
     Tendsto (fun x : ℝ ↦ ((x : ℂ) - 1) * riemannZeta x) (𝓝[>] 1) (𝓝 1) :=
   riemannZeta_residue_one.comp <| tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
     ((continuous_ofReal.tendsto' 1 1 ofReal_one).mono_left nhdsWithin_le_nhds)
     (eventually_nhdsWithin_of_forall fun x hx ↦ by simpa using (Set.mem_Ioi.mp hx).ne')
 
-/-- The Riemann zeta function is measurable: it is continuous away from its pole at `1`. -/
+/-- The Riemann zeta function is measurable: it is continuous away from its pole at $`1`. -/
 @[fun_prop]
 theorem measurable_riemannZeta : Measurable riemannZeta :=
   measurable_of_continuousOn_compl_singleton 1 differentiableOn_riemannZeta.continuousOn
 
-/-- **The alternating zeta series.** On `Re s > 1`, the Dirichlet series
-`η(s) = ∑ (-1) ^ (n + 1) n⁻ˢ` equals `(1 - 2 ^ (1 - s)) ζ(s)`. Writing
-`(-1) ^ (n + 1) = 2 χ₀(n) - 1` with `χ₀` the principal character modulo `2` gives
-`η(s) = 2 (1 - 2⁻ˢ) ζ(s) - ζ(s)`. -/
+/-- *The alternating zeta series.* On $`\operatorname{Re} s > 1`, the Dirichlet series
+$`\eta(s) = \sum (-1)^{n + 1} n^{-s}` equals $`(1 - 2^{1 - s}) \zeta(s)`. Writing
+$`(-1)^{n + 1} = 2 \chi_0(n) - 1` with $`\chi_0` the principal character modulo $`2` gives
+$`\eta(s) = 2 (1 - 2^{-s}) \zeta(s) - \zeta(s)`. -/
 theorem LSeries_neg_one_pow_add_one_eq_mul_riemannZeta {s : ℂ} (hs : 1 < s.re) :
     LSeries (fun n ↦ (-1 : ℂ) ^ (n + 1)) s = (1 - 2 ^ (1 - s)) * riemannZeta s := by
   set χ : DirichletCharacter ℂ 2 := 1
@@ -278,7 +303,7 @@ theorem LSeries_neg_one_pow_add_one_eq_mul_riemannZeta {s : ℂ} (hs : 1 < s.re)
   rw [hχ, hL, hχζ, h2]
   ring
 
-/-- `(1 - 2 ^ (1 - s)) ζ(s) → log 2` as `s → 1`. -/
+/-- $`(1 - 2^{1 - s}) \zeta(s) \to \log 2` as $`s \to 1`. -/
 theorem tendsto_one_sub_two_cpow_mul_riemannZeta :
     Tendsto (fun s : ℂ ↦ (1 - 2 ^ (1 - s)) * riemannZeta s) (𝓝[≠] 1)
       (𝓝 (Real.log 2 : ℂ)) := by
@@ -301,8 +326,9 @@ theorem tendsto_one_sub_two_cpow_mul_riemannZeta :
   have hs' : s - 1 ≠ 0 := sub_ne_zero.mpr hs
   field_simp
 
-/-- **The odd terms of the zeta series.** On `Re s > 1`, `∑ (2 k + 1) ^ (-s) = (1 - 2 ^ (-s)) ζ(s)`:
-the even terms `(2 (k + 1)) ^ (-s)` of `ζ(s) = ∑ (m + 1) ^ (-s)` contribute `2 ^ (-s) ζ(s)`. -/
+/-- *The odd terms of the zeta series.* On $`\operatorname{Re} s > 1`,
+$`\sum (2 k + 1)^{-s} = (1 - 2^{-s}) \zeta(s)`: the even terms $`(2 (k + 1))^{-s}` of
+$`\zeta(s) = \sum (m + 1)^{-s}` contribute $`2^{-s} \zeta(s)`. -/
 theorem hasSum_two_mul_add_one_cpow_neg_riemannZeta {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun k : ℕ ↦ (2 * (k : ℂ) + 1) ^ (-s)) ((1 - 2 ^ (-s)) * riemannZeta s) := by
   -- `ζ(s) = ∑ (m + 1) ^ (-s)`, split into the terms with `m` even and `m` odd.
@@ -327,7 +353,7 @@ theorem hasSum_two_mul_add_one_cpow_neg_riemannZeta {s : ℂ} (hs : 1 < s.re) :
   rw [← hE]
   simpa using heven
 
-/-- The sum of the reciprocal squares of the positive odd integers is `π²/8`. -/
+/-- The sum of the reciprocal squares of the positive odd integers is $`\pi^2/8`. -/
 theorem hasSum_one_div_two_mul_add_one_sq :
     HasSum (fun j : ℕ => (1 : ℝ) / (2 * j + 1) ^ 2) (Real.pi ^ 2 / 8) := by
   apply Complex.hasSum_ofReal.mp
@@ -341,10 +367,11 @@ theorem hasSum_one_div_two_mul_add_one_sq :
     norm_num [riemannZeta_two]
     ring
 
-/-- **Continuation of the alternating zeta series.** On `Re s > 0`, `s ≠ 1`, the function
-`(1 - 2 ^ (1 - s)) ζ(s)` is the partial-summation integral `s ∫_1^∞ A(t) t^(-s-1) dt` of the
-coefficients `(-1) ^ (k + 1)`, whose partial sums `A(t) = ∑_{1 ≤ k ≤ t} (-1) ^ (k + 1)` are `0` or
-`1`. At `s = 1` the left side is `0` while the integral is positive. -/
+/-- *Continuation of the alternating zeta series.* On $`\operatorname{Re} s > 0`, $`s \ne 1`, the
+function $`(1 - 2^{1 - s}) \zeta(s)` is the partial-summation integral
+$`s \int_1^{\infty} A(t) t^{-s-1} dt` of the coefficients $`(-1)^{k + 1}`, whose partial sums
+$`A(t) = \sum_{1 \le k \le t} (-1)^{k + 1}` are $`0` or $`1`. At $`s = 1` the left side is $`0`
+while the integral is positive. -/
 theorem one_sub_two_cpow_mul_riemannZeta_eq_mul_integral {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     (1 - 2 ^ (1 - s)) * riemannZeta s =
       s * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, (-1 : ℂ) ^ (k + 1)) *
@@ -379,7 +406,7 @@ theorem one_sub_two_cpow_mul_riemannZeta_eq_mul_integral {s : ℂ} (hs : 0 < s.r
   field_simp [sub_ne_zero.mpr hs₁]
   linear_combination -h
 
-/-- The Riemann zeta function is a negative real number at every real point `0 < σ < 1`. -/
+/-- The Riemann zeta function is a negative real number at every real point $`0 < \sigma < 1`. -/
 theorem riemannZeta_lt_zero {σ : ℝ} (h₀ : 0 < σ) (h₁ : σ < 1) : riemannZeta σ < 0 := by
   set F : ℝ → ℂ := fun t ↦ (∑ k ∈ Icc 1 ⌊t⌋₊, (-1 : ℂ) ^ (k + 1)) * (t : ℂ) ^ (-((σ : ℂ) + 1))
   set g : ℝ → ℝ := fun t ↦ if Even ⌊t⌋₊ then 0 else t ^ (-(σ + 1))

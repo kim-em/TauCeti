@@ -7,16 +7,21 @@ module
 
 public import TauCeti.MeasureTheory.Integral.Exp.Undamping
 public import TauCeti.NumberTheory.LSeries.HigherPole.SmoothedModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing the time damping in Delange's smoothing argument
 
-`integrableOn_and_integral_delangeWeight_mul_sub_mul_pow_mul_squaredSinc_eq_of_tendsto`
-gives integrability of the undamped smoothed term and the value of the model-subtracted integral.
-It uses the bound `delangeWeight_mul_pow_lt_one` for the normalized model and applies
-`TauCeti.integrableOn_and_integral_sub_eq_of_tendsto_exp_neg_mul` to the two smoothed terms.
+{forward (full := TauCeti.HigherPoleTauberian.integrableOn_and_integral_delangeWeight_mul_sub_mul_pow_mul_squaredSinc_eq_of_tendsto)}`integrableOn_and_integral_delangeWeight_mul_sub_mul_pow_mul_squaredSinc_eq_of_tendsto`
+gives integrability of the undamped smoothed term and the value of the model-subtracted integral. It
+uses the bound
+{name (full := TauCeti.HigherPoleTauberian.delangeWeight_mul_pow_lt_one)}`delangeWeight_mul_pow_lt_one`
+for the normalized model and applies
+{name}`TauCeti.integrableOn_and_integral_sub_eq_of_tendsto_exp_neg_mul` to the two smoothed terms.
 
-See H. Delange, *Généralisation du théorème de Ikehara* (1954), §3.3.4.
+See H. Delange, _Généralisation du théorème de Ikehara_ (1954), §3.3.4.
 -/
 
 public section
@@ -27,9 +32,9 @@ open scoped Topology
 namespace TauCeti.HigherPoleTauberian
 
 /-- A finite boundary limit of the damped, model-subtracted Delange smoothing establishes
-integrability of the undamped smoothed function and identifies the limit. Here `C` is the
-coefficient of the normalized model `t ↦ wₖ(t) tᵏ`, equal to `A / k!` for leading coefficient
-`A` of the pole. -/
+integrability of the undamped smoothed function and identifies the limit. Here {lean}`C` is the
+coefficient of the normalized model $`t \mapsto w_k(t) t^k`, equal to $`A / k!` for leading
+coefficient $`A` of the pole. -/
 theorem integrableOn_and_integral_delangeWeight_mul_sub_mul_pow_mul_squaredSinc_eq_of_tendsto
     {α : ℝ → ℝ} {a C ell T L : ℝ} (k : ℕ)
     (hα : 0 ≤ᵐ[volume.restrict (Ioi 0)] α)

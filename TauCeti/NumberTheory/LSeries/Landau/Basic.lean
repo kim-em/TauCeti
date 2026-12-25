@@ -16,57 +16,64 @@ public import TauCeti.NumberTheory.LSeries.EntireExtension
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.NumberTheory.LSeries.Deriv
 import TauCeti.NumberTheory.LSeries.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landau's theorem on Dirichlet series with nonnegative coefficients
 
-A Dirichlet series whose coefficients are nonnegative real numbers is singular at the real point
-of its abscissa of absolute convergence. Writing `σ` for that abscissa, no function analytic on a
-disc around `σ` can agree with `LSeries a` immediately to the right of `σ`: the series would then
-already converge to the left of `σ`.
+A Dirichlet series whose coefficients are nonnegative real numbers is singular at the real point of
+its abscissa of absolute convergence. Writing $`\sigma` for that abscissa, no function analytic on a
+disc around $`\sigma` can agree with {forward_lean}`LSeries a` immediately to the right of
+$`\sigma`: the series would then already converge to the left of $`\sigma`.
 
-The obstruction is recorded by `TauCeti.LSeries.HasAnalyticExtensionAt a σ`, the existence of such
-a disc and such a function; `TauCeti.LSeries.hasAnalyticExtensionAt_of_abscissaOfAbsConv_lt` shows
-the predicate is not vacuous, since strictly inside the half-plane of convergence the L-series is
-its own analytic continuation.
+The obstruction is recorded by {forward_lean}`TauCeti.LSeries.HasAnalyticExtensionAt a σ`, the
+existence of such a disc and such a function;
+{forward}`TauCeti.LSeries.hasAnalyticExtensionAt_of_abscissaOfAbsConv_lt` shows the predicate is not
+vacuous, since strictly inside the half-plane of convergence the L-series is its own analytic
+continuation.
 
 ## Main results
 
-* `TauCeti.LSeries.landau`: **Landau's theorem**. If `0 ≤ a` and
-  `LSeries.abscissaOfAbsConv a = (σ : EReal)`, then `¬ HasAnalyticExtensionAt a σ`. The equality
-  hypothesis is what makes `σ` the *actual* boundary and records its finiteness; convergence
-  throughout `Re s > σ` alone would not suffice.
-* `TauCeti.LSeries.landau_of_abscissaOfConv`: the same conclusion from the equality
-  `LSeries.abscissaOfConv a = (σ : EReal)`, which for nonnegative coefficients is the same
-  hypothesis.
-* `TauCeti.LSeries.meromorphicOrderAt_lt_zero_of_eq_LSeries`: a meromorphic continuation at the
-  actual abscissa has negative order there, so the singularity is a pole rather than removable.
-* `TauCeti.LSeries.abscissaOfAbsConv_le_of_differentiableOn`: the half-plane form. A nonnegative
-  Dirichlet series with finite abscissa converges as far to the left as it continues analytically.
-* `TauCeti.LSeries.abscissaOfAbsConv_eq_bot_of_hasEntireExtension`: the same conclusion phrased
-  through the repository's `LSeries.HasEntireExtension` predicate, which is what a nonvanishing
-  argument applies once a positive combination of L-series has been shown entire.
+* {forward}`TauCeti.LSeries.landau`: *Landau's theorem*. If $`0 \le a` and
+  {forward_lean}`LSeries.abscissaOfAbsConv a = (σ : EReal)`, then
+  {forward_lean (ns := TauCeti.LSeries)}`¬ HasAnalyticExtensionAt a σ`. The equality hypothesis is
+  what makes $`\sigma` the _actual_ boundary and records its finiteness; convergence throughout
+  $`\operatorname{Re} s > \sigma` alone would not suffice.
+* {forward}`TauCeti.LSeries.landau_of_abscissaOfConv`: the same conclusion from the equality
+  {forward_lean (ns := TauCeti.LSeries)}`LSeries.abscissaOfConv a = (σ : EReal)`, which for
+  nonnegative coefficients is the same hypothesis.
+* {forward}`TauCeti.LSeries.meromorphicOrderAt_lt_zero_of_eq_LSeries`: a meromorphic continuation at
+  the actual abscissa has negative order there, so the singularity is a pole rather than removable.
+* {forward}`TauCeti.LSeries.abscissaOfAbsConv_le_of_differentiableOn`: the half-plane form. A
+  nonnegative Dirichlet series with finite abscissa converges as far to the left as it continues
+  analytically.
+* {forward}`TauCeti.LSeries.abscissaOfAbsConv_eq_bot_of_hasEntireExtension`: the same conclusion
+  phrased through the repository's {name}`LSeries.HasEntireExtension` predicate, which is what a
+  nonvanishing argument applies once a positive combination of L-series has been shown entire.
 
 ## Implementation notes
 
-Mathlib formalizes only the abscissa of absolute convergence: `LSeriesSummable` is equivalent to
-absolute summability of the Dirichlet terms because `summable_norm_iff` holds in `ℂ`. The
-classical abscissa of ordinary convergence is `TauCeti.LSeries.abscissaOfConv`, and for the
-nonnegative coefficients considered here the two are equal
-(`TauCeti.LSeries.abscissaOfConv_eq_abscissaOfAbsConv_of_nonneg`), so it does not matter which of
-them the hypothesis names.
+Mathlib formalizes only the abscissa of absolute convergence: {name}`LSeriesSummable` is equivalent
+to absolute summability of the Dirichlet terms because {name}`summable_norm_iff` holds in
+$`\mathbb{C}`. The classical abscissa of ordinary convergence is
+{name}`TauCeti.LSeries.abscissaOfConv`, and for the nonnegative coefficients considered here the two
+are equal ({name}`TauCeti.LSeries.abscissaOfConv_eq_abscissaOfAbsConv_of_nonneg`), so it does not
+matter which of them the hypothesis names.
 
-The proof follows the classical argument. Suppose `F` is analytic on a disc around `σ` and agrees
-with `LSeries a` to its right. Patching `F` with `LSeries a` produces a function `G` analytic on a
-disc of radius slightly larger than `1` around `σ + 1`, and the Taylor coefficients of `G` at
-`σ + 1` are, up to sign, the numbers `∑ a n (log n) ^ k / n ^ (σ + 1) ≥ 0`
-(`LSeries.iteratedDeriv_alternating`). Evaluating the Taylor series at a real point `x < σ` of
-that disc and exchanging the two nonnegative summations exhibits `∑ a n / n ^ x` as a convergent
-series, contradicting `abscissaOfAbsConv a = σ`.
+The proof follows the classical argument. Suppose $`F` is analytic on a disc around $`\sigma` and
+agrees with {forward_lean}`LSeries a` to its right. Patching $`F` with {forward_lean}`LSeries a`
+produces a function $`G` analytic on a disc of radius slightly larger than $`1` around
+$`\sigma + 1`, and the Taylor coefficients of $`G` at $`\sigma + 1` are, up to sign, the numbers
+$`\sum_n a(n) (\log n)^k / n^{\sigma + 1} \ge 0` ({name}`LSeries.iteratedDeriv_alternating`).
+Evaluating the Taylor series at a real point $`x < \sigma` of that disc and exchanging the two
+nonnegative summations exhibits $`\sum_n a(n) / n^x` as a convergent series, contradicting
+$`\operatorname{abscissaOfAbsConv}(a) = \sigma`.
 
 ## References
 
-* [G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*][tenenbaum1995],
+* {cite "tenenbaum1995"}[G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_],
   Chapter II.1, Theorem 10.
 -/
 
@@ -79,8 +86,8 @@ open scoped ComplexOrder
 
 variable {a : ℕ → ℂ}
 
-/-- Applying Mathlib's `logPowMul` operation multiplies the Dirichlet term by a power of
-`Real.log n`. -/
+/-- Applying Mathlib's iterated {name}`LSeries.logMul` operation multiplies the Dirichlet term by a
+power of {lean}`Real.log n`. -/
 lemma term_logPowMul (f : ℕ → ℂ) (s : ℂ) (k n : ℕ) :
     LSeries.term (LSeries.logMul^[k] f) s n = (Real.log n : ℂ) ^ k * LSeries.term f s n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -99,8 +106,9 @@ private lemma logPowMul_nonneg (ha : 0 ≤ a) {x : ℝ}
   (logPowMul_eq_alternating (s := (x : ℂ)) (by simpa using hx) k).symm ▸
     LSeries.iteratedDeriv_alternating ha hx k
 
-/-- At a real point `x` in the half-plane of absolute convergence, the real series obtained by
-taking real parts of the terms of `logPowMul` converges to the real part of its L-series. -/
+/-- At a real point {lean}`x` in the half-plane of absolute convergence, the real series obtained by
+taking real parts of the terms of iterated {name}`LSeries.logMul` converges to the real part of its
+L-series. -/
 lemma hasSum_logPowMul_re_term {x : ℝ}
     (hx : LSeries.abscissaOfAbsConv a < x) (k : ℕ) :
     HasSum (fun n : ℕ ↦ Real.log n ^ k * (LSeries.term a (x : ℂ) n).re)
@@ -123,9 +131,10 @@ private lemma term_eq_ofReal_re (ha : 0 ≤ a) (x : ℝ) (n : ℕ) :
     rw [Complex.ofReal_zero]
     exact LSeries.term_nonneg (ha n) x)
 
-/-- `HasAnalyticExtensionAt a σ` says that the L-series of `a` continues analytically across the
-real point `σ`: some function differentiable on a disc around `σ` agrees with `LSeries a` on the
-part of that disc lying in the half-plane `Re s > σ`. -/
+/-- {lean}`HasAnalyticExtensionAt a σ` says that the L-series of {lean}`a` continues analytically
+across the real point {lean}`σ`: some function differentiable on a disc around {lean}`σ` agrees with
+{lean}`LSeries a` on the part of that disc lying in the half-plane $`\operatorname{Re} s > \sigma`.
+-/
 def HasAnalyticExtensionAt (a : ℕ → ℂ) (σ : ℝ) : Prop :=
   ∃ r : ℝ, 0 < r ∧ ∃ F : ℂ → ℂ, DifferentiableOn ℂ F (ball (σ : ℂ) r) ∧
     ∀ s ∈ ball (σ : ℂ) r, σ < s.re → F s = LSeries a s
@@ -269,8 +278,9 @@ private lemma summable_re_term_of_summable_logPow (ha : 0 ≤ a) {c x y : ℝ}
       (re_term_nonneg ha c n))
     (hasSum_logPowMul_re_term habsc k)
 
-/-- **Landau's theorem.** If `a` has nonnegative values and its abscissa of absolute convergence
-is the real number `σ`, then `LSeries a` has no analytic continuation across `σ`. -/
+/-- *Landau's theorem.* If {lean}`a` has nonnegative values and its abscissa of absolute convergence
+is the real number {lean}`σ`, then {lean}`LSeries a` has no analytic continuation across {lean}`σ`.
+-/
 theorem landau (ha : 0 ≤ a) {σ : ℝ} (habs : LSeries.abscissaOfAbsConv a = (σ : EReal)) :
     ¬ HasAnalyticExtensionAt a σ := by
   intro h
@@ -309,7 +319,7 @@ theorem landau (ha : 0 ≤ a) {σ : ℝ} (habs : LSeries.abscissaOfAbsConv a = (
   have hσx : σ ≤ x := mod_cast hle
   linarith
 
-/-- **Landau's theorem at the abscissa of ordinary convergence.**  A Dirichlet series whose
+/-- *Landau's theorem at the abscissa of ordinary convergence.*  A Dirichlet series whose
 coefficients away from the ignored index zero are nonnegative has a single abscissa of convergence,
 so the singularity may equally be located by the ordinary one. -/
 theorem landau_of_abscissaOfConv (ha : ∀ n, n ≠ 0 → 0 ≤ a n) {σ : ℝ}
@@ -329,13 +339,13 @@ theorem landau_of_abscissaOfConv (ha : ∀ n, n ≠ 0 → 0 ≤ a n) {σ : ℝ}
   obtain ⟨r, hr, F, hF, hFeq⟩ := h
   exact ⟨r, hr, F, hF, fun s hs hσ ↦ (hFeq s hs hσ).trans (LSeries_congr haa' s)⟩
 
-/-- **Meromorphic form of Landau's theorem.** Let `F` be a meromorphic continuation of a
+/-- *Meromorphic form of Landau's theorem.* Let {lean}`F` be a meromorphic continuation of a
 Dirichlet series with nonnegative coefficients to a neighborhood of its finite, actual abscissa
-of absolute convergence. Then the meromorphic order of `F` at that abscissa is negative. In
-particular, the singularity forced by `landau` is a pole, not a removable singularity.
+of absolute convergence. Then the meromorphic order of {lean}`F` at that abscissa is negative. In
+particular, the singularity forced by {name}`landau` is a pole, not a removable singularity.
 
 Meromorphicity and meromorphic order depend only on the punctured germ, so no convention is
-imposed on the value of `F` at the centre. -/
+imposed on the value of {lean}`F` at the centre. -/
 theorem meromorphicOrderAt_lt_zero_of_eq_LSeries (ha : 0 ≤ a) {σ r : ℝ}
     (habs : LSeries.abscissaOfAbsConv a = (σ : EReal)) (hr : 0 < r) {F : ℂ → ℂ}
     (hF : MeromorphicAt F (σ : ℂ))
@@ -356,14 +366,14 @@ theorem meromorphicOrderAt_lt_zero_of_eq_LSeries (ha : 0 ≤ a) {σ r : ℝ}
     exact (hF.eqOn_compl_singleton_toMeromorphicNFAt (by simpa using hsne)).symm.trans
       (hFeq s (ball_subset_ball (min_le_left r r') hs) hσs)
 
-/-- **Landau's theorem, half-plane form.** A Dirichlet series with nonnegative coefficients and
-finite abscissa of absolute convergence converges as far to the left as it continues
-analytically: if some function differentiable on `Re s > σ₁` agrees with `LSeries a` on the
+/-- *Landau's theorem, half-plane form.* A Dirichlet series with nonnegative coefficients and finite
+abscissa of absolute convergence converges as far to the left as it continues analytically: if some
+function differentiable on $`\operatorname{Re} s > \sigma_1` agrees with {lean}`LSeries a` on the
 part of the absolute-convergence half-plane where it is differentiable, then that abscissa is at
-most `σ₁`.
+most {lean}`σ₁`.
 
-This is the form consumed by nonvanishing arguments, where `F` is a quotient of L-functions known
-to be analytic on a half-plane, or on the complement of a pole that a positive combination has
+This is the form consumed by nonvanishing arguments, where {lean}`F` is a quotient of L-functions
+known to be analytic on a half-plane, or on the complement of a pole that a positive combination has
 already cancelled. -/
 theorem abscissaOfAbsConv_le_of_differentiableOn (ha : 0 ≤ a)
     (hfin : LSeries.abscissaOfAbsConv a ≠ ⊤) {σ₁ : ℝ} {F : ℂ → ℂ}
@@ -384,7 +394,7 @@ theorem abscissaOfAbsConv_le_of_differentiableOn (ha : 0 ≤ a)
     exact_mod_cast hs
 
 /-- A Dirichlet series with nonnegative coefficients that has an entire extension in the sense of
-`LSeries.HasEntireExtension` converges absolutely at every point of the plane. -/
+{name}`LSeries.HasEntireExtension` converges absolutely at every point of the plane. -/
 theorem abscissaOfAbsConv_eq_bot_of_hasEntireExtension (ha : 0 ≤ a)
     (h : LSeries.HasEntireExtension a) : LSeries.abscissaOfAbsConv a = ⊥ := by
   obtain ⟨F, hF, hFa⟩ := h.exists_extension

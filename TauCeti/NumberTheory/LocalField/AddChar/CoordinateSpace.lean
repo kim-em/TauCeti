@@ -16,27 +16,32 @@ import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Order.Filter.Pi
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-dual product measures for the dot product and the trace form
 
-For a nonarchimedean local field `K` and a nontrivial continuous additive character `ψ`, take
-the product of the one-dimensional measure `ψ.selfDualMeasure` over the coordinates of a vector
-or the entries of a matrix. Fourier transform for this explicit measure squares to reflection
-on locally constant compactly supported functions, both for the dot product and for the trace
-pairing `(X, Y) ↦ trace (X * Y)`. Mathlib’s `VectorFourier.fourierIntegral` uses the negative
-kernel. Applying the inversion theorems to `ψ⁻¹` gives the positive kernel with the same
-measure by `AddChar.inv_apply` and `AddChar.selfDualMeasure_inv`.
+For a nonarchimedean local field $`K` and a nontrivial continuous additive character $`\psi`, take
+the product of the one-dimensional measure {name}`AddChar.selfDualMeasure` of $`\psi` over the
+coordinates of a vector or the entries of a matrix. Fourier transform for this explicit measure
+squares to reflection on locally constant compactly supported functions, both for the dot product
+and for the trace pairing
+$`(X, Y) \mapsto \operatorname{trace}(X Y)`. Mathlib’s {name}`VectorFourier.fourierIntegral` uses
+the negative kernel. Applying the inversion theorems to $`\psi^{-1}` gives the positive kernel with
+the same measure by {name}`AddChar.inv_apply` and {name}`AddChar.selfDualMeasure_inv`.
 
-Writing `q` for the residue cardinality and `ν` for the conductor exponent, the integral vectors
-have volume `q^(-nν/2)` and the integral square matrices have volume `q^(-n²ν/2)`. These are the
-normalizations of the test functions in the equal-rank Rankin–Selberg and Godement–Jacquet
+Writing $`q` for the residue cardinality and $`\nu` for the conductor exponent, the integral vectors
+have volume $`q^{-n\nu/2}` and the integral square matrices have volume $`q^{-n^2\nu/2}`. These are
+the normalizations of the test functions in the equal-rank Rankin–Selberg and Godement–Jacquet
 integrals. The same product volume calculation applies to rectangular matrices.
 
-The coordinate boxes `TauCeti.valuationBox K ι m = (P ^ m)^ι` have the volume of `P ^ m` raised
-to the number of coordinates (`AddChar.pi_selfDualMeasure_valuationBox`). For a bilinear form `B`
-on `K^ι`, the annihilator of `(P ^ m)^ι` for the pairing `ψ (B (u, w))` is the preimage of
-`(P ^ (-ν - m))^ι` under the Gram matrix of `B` (`AddChar.coe_characterAnnihilator_valuationBox`).
+The coordinate boxes $`\operatorname{valuationBox}(K, \iota, m) = (P^m)^{\iota}` have the volume of
+$`P^m` raised to the number of coordinates ({forward}`AddChar.pi_selfDualMeasure_valuationBox`). For
+a bilinear form $`B` on $`K^{\iota}`, the annihilator of $`(P^m)^{\iota}` for the pairing
+$`\psi (B (u, w))` is the preimage of $`(P^{-\nu - m})^{\iota}` under the Gram matrix of $`B`
+({forward}`AddChar.coe_characterAnnihilator_valuationBox`).
 -/
 
 public section
@@ -53,8 +58,8 @@ section Volume
 
 variable {M : Type*} [Monoid M] (ψ : AddChar K M)
 
-/-- The product of the scalar self-dual measures gives the integral vectors in `Kⁿ`
-volume `q^(-nν/2)`. -/
+/-- The product of the scalar self-dual measures gives the integral vectors in $`K^n`
+volume $`q^{-n\nu/2}`. -/
 @[simp]
 theorem pi_selfDualMeasure_integerBox (ι : Type*) [Fintype ι] :
     (Measure.pi fun _ : ι ↦ ψ.selfDualMeasure) (integerBox K ι) =
@@ -65,8 +70,9 @@ theorem pi_selfDualMeasure_integerBox (ι : Type*) [Fintype ι] :
   congr 1
   ring
 
-/-- With the product measure on the entries, the integral `r × s` matrices have volume
-`q^(-rsν/2)`. In particular the exponent for square matrices involves the square of their size. -/
+/-- With the product measure on the entries, the integral $`r \times s` matrices have volume
+$`q^{-rs\nu/2}`. In particular the exponent for square matrices involves the square of their size.
+-/
 @[simp]
 theorem map_pi_selfDualMeasure_matrix_integer (r s : Type*) [Fintype r] [Fintype s] :
     let μ := Measure.pi fun _ : r ↦ Measure.pi fun _ : s ↦ ψ.selfDualMeasure
@@ -85,8 +91,8 @@ theorem map_pi_selfDualMeasure_matrix_integer (r s : Type*) [Fintype r] [Fintype
   push_cast
   ring
 
-/-- The product of the scalar self-dual measures gives the coordinate box `(P ^ m)^ι` the volume
-of `P ^ m` raised to the number of coordinates. -/
+/-- The product of the scalar self-dual measures gives the coordinate box $`(P^m)^{\iota}` the
+volume of $`P^m` raised to the number of coordinates. -/
 theorem pi_selfDualMeasure_valuationBox (ι : Type*) [Fintype ι] (m : ℤ) :
     (Measure.pi fun _ : ι ↦ ψ.selfDualMeasure) (valuationBox K ι m) =
       ψ.selfDualMeasure {x | valuation K x ≤ uniformizer K ^ m} ^ Fintype.card ι := by
@@ -97,8 +103,8 @@ end Volume
 variable {ψ : AddChar K Circle} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompleteSpace E]
 
-/-- In both coordinate models the conductor takes the box of level `m` to the box of level
-`-ν-m`, and the box volume is the scalar volume raised to the number of entries. -/
+/-- In both coordinate models the conductor takes the box of level $`m` to the box of level
+$`-\nu-m`, and the box volume is the scalar volume raised to the number of entries. -/
 private theorem inversion_of_coordinate_boxes
     {V : Type*} [AddCommGroup V] [Module K V] [TopologicalSpace V] [IsTopologicalAddGroup V]
     [SecondCountableTopology V] [MeasurableSpace V] [BorelSpace V]
@@ -134,7 +140,7 @@ private theorem inversion_of_coordinate_boxes
       (hdual m ▸ hprod) (hf.continuous.integrable_of_hasCompactSupport hfc)
       (fun u hu ↦ mem_addRightTranslationStabilizer.mp (hm hu)) x
 
-/-- Fourier inversion for the dot product on `Kⁿ` with the product of the scalar self-dual
+/-- Fourier inversion for the dot product on $`K^n` with the product of the scalar self-dual
 measures. -/
 theorem fourierIntegral_fourierIntegral_dotProductBilin {ι : Type*} [Fintype ι]
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (f : compactlySupported ℂ (ι → K) E) (x : ι → K) :
@@ -189,9 +195,10 @@ theorem fourierIntegral_fourierIntegral_traceBilinForm {ι : Type*} [Fintype ι]
     rw [AddSubgroup.coe_matrix, Set.volume_matrix, Valuation.coe_leAddSubgroup, hvolume]
 
 omit [MeasurableSpace K] [BorelSpace K] in
-/-- **The annihilator of a coordinate box.** For a continuous nontrivial `ψ` and a bilinear form
-`B` on `K^ι`, the annihilator of `(P ^ m)^ι` for the character pairing `ψ (B (u, w))` is the
-preimage of `(P ^ (-ν(ψ) - m))^ι` under the Gram matrix of `B`. -/
+/-- *The annihilator of a coordinate box.* For a continuous nontrivial {lean}`ψ` and a bilinear form
+{lean}`B` on $`K^{\iota}`, the annihilator of $`(P^m)^{\iota}` for the character pairing
+$`\psi (B (u, w))` is the preimage of $`(P^{-\nu(\psi) - m})^{\iota}` under the Gram matrix of
+{lean}`B`. -/
 theorem coe_characterAnnihilator_valuationBox {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) {B : LinearMap.BilinForm K (ι → K)} (m : ℤ) :
     ((valuationBox K ι m).characterAnnihilator ψ B : Set (ι → K)) =

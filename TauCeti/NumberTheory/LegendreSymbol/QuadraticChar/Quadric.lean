@@ -10,28 +10,33 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points on nondegenerate quadrics over a finite field
 
-Let `F` be a finite field of odd characteristic with `q` elements and quadratic character `χ`. For
-a nondegenerate quadratic form `Q` in `n` variables over `F` with discriminant `Δ`, the number
-`N(c)` of solutions of `Q(x) = c` depends only on `n`, on `χ` of the signed discriminant, and on
-`c` only through `χ(c)` in odd rank and through whether `c` vanishes in even rank:
+Let $`F` be a finite field of odd characteristic with $`q` elements and quadratic character $`\chi`.
+For a nondegenerate quadratic form $`Q` in $`n` variables over $`F` with discriminant $`\Delta`, the
+number $`N(c)` of solutions of $`Q(x) = c` depends only on $`n`, on $`\chi` of the signed
+discriminant, and on $`c` only through $`\chi(c)` in odd rank and through whether $`c` vanishes in
+even rank:
 
-```text
+```
 n = 2m + 1:  N(c) = q^{2m} + χ((-1)^m Δ c) q^m,
 n = 2m + 2:  N(c) = q^{2m+1} + χ((-1)^{m+1} Δ) q^m ν(c),  where ν(0) = q - 1, ν(c) = -1 for c ≠ 0.
 ```
 
-For `n = 1` this is the count `1 + χ(c / a)` of the square roots of `c / a`, which is Mathlib's
-`quadraticChar_card_sqrts`. In general the formulas are proved for diagonal forms
-`∑ wᵢ xᵢ²` with all `wᵢ ≠ 0`, with `Δ = ∏ wᵢ`, by adding one variable at a time: adding the term
-`a t²` turns the count `N` into `c ↦ qⁿ + ∑ᵤ χ(a u) N(c - u)`, and the two parities alternate,
-the odd-to-even step evaluating the Jacobi sum `∑ᵤ χ(u (c - u))` with
-`TauCeti.sum_quadraticChar_mul_sub`. Since every symmetric matrix is
-congruent to a diagonal one when `2` is invertible, the same formulas count the solutions of
-`xᵀ A x = c` for a symmetric matrix `A` with `det A ≠ 0`, with `Δ = det A`.
+For $`n = 1` this is the count $`1 + \chi(c / a)` of the square roots of $`c / a`, which is
+Mathlib's {name}`quadraticChar_card_sqrts`. In general the formulas are proved for diagonal forms
+$`\sum_i w_i x_i^2` with all $`w_i \ne 0`, with $`\Delta = \prod_i w_i`, by adding one variable at a
+time: adding the term $`a t^2` turns the count $`N` into
+$`c \mapsto q^n + \sum_u \chi(a u) N(c - u)`, and the two parities alternate, the odd-to-even step
+evaluating the Jacobi sum $`\sum_u \chi(u (c - u))` with {name}`TauCeti.sum_quadraticChar_mul_sub`.
+Since every symmetric matrix is congruent to a diagonal one when $`2` is invertible, the same
+formulas count the solutions of $`x^T A x = c` for a symmetric matrix $`A` with $`\det A \ne 0`,
+with $`\Delta = \det A`.
 
 These are the point counts from which the orders of the finite orthogonal groups, and with them
 the local densities of an integral lattice at the primes not dividing twice its determinant, are
@@ -39,18 +44,18 @@ computed.
 
 ## Main results
 
-* `TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_one`,
-  `TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two`: the number of solutions of
-  `∑ wᵢ xᵢ² = c` in odd and in even rank.
-* `Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_one`,
-  `Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two`: the number of solutions of
-  `xᵀ A x = c` for a nondegenerate symmetric matrix `A`, in odd and in even rank.
+* {forward}`TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_one`,
+  {forward}`TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_two`: the number of solutions of
+  $`\sum_i w_i x_i^2 = c` in odd and in even rank.
+* {forward}`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_one`,
+  {forward}`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two`: the number of
+  solutions of $`x^T A x = c` for a nondegenerate symmetric matrix $`A`, in odd and in even rank.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, Encyclopedia of Mathematics and its Applications
+* R. Lidl and H. Niederreiter, _Finite Fields_, Encyclopedia of Mathematics and its Applications
   20, Cambridge University Press (1997), Theorems 6.26 and 6.27.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Graduate Texts in
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Graduate Texts in
   Mathematics 84, Springer (1990), Chapter 8, §6.
 -/
 
@@ -64,7 +69,7 @@ variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 section Diagonal
 
-/-- The counts of all the values of a function on `ι → F` add up to `qⁿ`. -/
+/-- The counts of all the values of a function on $`\iota \to F` add up to $`q^n`. -/
 private theorem sum_card_sum_mul_sq_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → F) :
     ∑ c : F, (#{x : ι → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
       (Fintype.card F : ℤ) ^ Fintype.card ι := by
@@ -73,7 +78,7 @@ private theorem sum_card_sum_mul_sq_eq {ι : Type*} [Fintype ι] [DecidableEq ι
   rw [card_univ, Fintype.card_fun] at h
   exact_mod_cast h.symm
 
-/-- In zero variables the only value is `0`. -/
+/-- In zero variables the only value is $`0`. -/
 private theorem card_sum_mul_sq_fin_zero (w : Fin 0 → F) (c : F) :
     (#{x : Fin 0 → F | ∑ i, w i * x i ^ 2 = c} : ℤ) = if c = 0 then 1 else 0 := by
   split_ifs with hc
@@ -81,8 +86,8 @@ private theorem card_sum_mul_sq_fin_zero (w : Fin 0 → F) (c : F) :
     simp
   · simp [eq_comm, hc]
 
-/-- Splitting off the first variable: the count in `n + 1` variables is the sum over the value
-`t` of the first variable of the count in the remaining `n` variables. -/
+/-- Splitting off the first variable: the count in $`n + 1` variables is the sum over the value
+$`t` of the first variable of the count in the remaining {lean}`n` variables. -/
 private theorem card_sum_mul_sq_fin_succ {n : ℕ} (w : Fin (n + 1) → F) (c : F) :
     (#{x : Fin (n + 1) → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
       ∑ t : F, (#{y : Fin n → F | ∑ i, Fin.tail w i * y i ^ 2 = c - w 0 * t ^ 2} : ℤ) := by
@@ -92,8 +97,8 @@ private theorem card_sum_mul_sq_fin_succ {n : ℕ} (w : Fin (n + 1) → F) (c : 
   simp only [Fin.consEquiv_apply, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ, Fin.tail,
     eq_sub_iff_add_eq, add_comm (w 0 * t ^ 2)]
 
-/-- Adding the variable `t` with coefficient `a = w 0 ≠ 0` changes the count `N` into
-`c ↦ qⁿ + ∑ᵤ χ(a u) N(c - u)`. -/
+/-- Adding the variable $`t` with coefficient $`a = w 0 \ne 0` changes the count $`N` into
+$`c \mapsto q^n + \sum_u \chi(a u) N(c - u)`. -/
 private theorem card_sum_mul_sq_fin_succ_eq (hF : ringChar F ≠ 2) {n : ℕ} (w : Fin (n + 1) → F)
     (hw : w 0 ≠ 0) (c : F) :
     (#{x : Fin (n + 1) → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -108,7 +113,7 @@ private theorem card_sum_mul_sq_fin_succ_eq (hF : ringChar F ≠ 2) {n : ℕ} (w
   simp only [Equiv.subLeft_apply] at hsub
   rw [hsub, sum_card_sum_mul_sq_eq, Fintype.card_fin]
 
-/-- In one variable, `a x² = c` has `1 + χ(a c)` solutions. -/
+/-- In one variable, $`a x^2 = c` has $`1 + \chi(a c)` solutions. -/
 private theorem card_sum_mul_sq_fin_one (hF : ringChar F ≠ 2) (w : Fin (2 * 0 + 1) → F)
     (hw : ∀ i, w i ≠ 0) (c : F) :
     (#{x : Fin (2 * 0 + 1) → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -121,8 +126,8 @@ private theorem card_sum_mul_sq_fin_one (hF : ringChar F ≠ 2) (w : Fin (2 * 0 
   simp only [h0, sub_eq_zero, mul_ite, mul_one, mul_zero, Fintype.sum_ite_eq]
   simp
 
-/-- The odd-rank count in `2m + 1` variables gives the even-rank count in `2m + 2` variables. The
-new term is the Jacobi sum `∑ᵤ χ(u (c - u)) = χ(-1) ν(c)`. -/
+/-- The odd-rank count in $`2m + 1` variables gives the even-rank count in $`2m + 2` variables. The
+new term is the Jacobi sum $`\sum_u \chi(u (c - u)) = \chi(-1) \nu(c)`. -/
 private theorem card_sum_mul_sq_fin_even_of_odd (hF : ringChar F ≠ 2) {m : ℕ}
     (hodd : ∀ w : Fin (2 * m + 1) → F, (∀ i, w i ≠ 0) → ∀ c : F,
       (#{x : Fin (2 * m + 1) → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -146,8 +151,8 @@ private theorem card_sum_mul_sq_fin_even_of_odd (hF : ringChar F ≠ 2) {m : ℕ
   simp only [Fin.tail, map_mul, map_pow]
   ring
 
-/-- The even-rank count in `2m + 2` variables gives the odd-rank count in `2m + 3` variables. Since
-`ν(c - u) = q [u = c] - 1`, only the term `u = c` survives. -/
+/-- The even-rank count in $`2m + 2` variables gives the odd-rank count in $`2m + 3` variables.
+Since $`\nu(c - u) = q [u = c] - 1`, only the term $`u = c` survives. -/
 private theorem card_sum_mul_sq_fin_odd_of_even (hF : ringChar F ≠ 2) {m : ℕ}
     (heven : ∀ w : Fin (2 * m + 1 + 1) → F, (∀ i, w i ≠ 0) → ∀ c : F,
       (#{x : Fin (2 * m + 1 + 1) → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -188,8 +193,8 @@ private theorem card_sum_mul_sq_fin_odd_of_even (hF : ringChar F ≠ 2) {m : ℕ
   simp only [Fin.tail, map_mul, map_pow]
   ring
 
-/-- The diagonal count in odd rank `2m + 1` and in even rank `2m + 2`, over `Fin n`, proved
-together by induction on `m`. -/
+/-- The diagonal count in odd rank $`2m + 1` and in even rank $`2m + 2`, over {forward_lean}`Fin n`,
+proved together by induction on {lean}`m`. -/
 private theorem card_sum_mul_sq_fin (hF : ringChar F ≠ 2) (m : ℕ) :
     (∀ w : Fin (2 * m + 1) → F, (∀ i, w i ≠ 0) → ∀ c : F,
       (#{x : Fin (2 * m + 1) → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -208,7 +213,7 @@ private theorem card_sum_mul_sq_fin (hF : ringChar F ≠ 2) (m : ℕ) :
     have hodd := card_sum_mul_sq_fin_odd_of_even hF ih.2
     exact ⟨hodd, card_sum_mul_sq_fin_even_of_odd hF hodd⟩
 
-/-- Reindexing the variables of a diagonal form along an equivalence `ι ≃ Fin n`. -/
+/-- Reindexing the variables of a diagonal form along an equivalence {lean}`ι ≃ Fin n`. -/
 private theorem card_sum_mul_sq_eq_fin {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ}
     (e : ι ≃ Fin n)
     (w : ι → F) (c : F) :
@@ -222,9 +227,9 @@ private theorem card_sum_mul_sq_eq_fin {ι : Type*} [Fintype ι] [DecidableEq ι
 variable (hF : ringChar F ≠ 2) {ι : Type*} [Fintype ι] [DecidableEq ι]
 include hF
 
-/-- **Points on a diagonal quadric in odd rank.** Over a finite field of odd characteristic with
-`q` elements, if `w : ι → F` has nonzero entries and `ι` has `2m + 1` elements, then
-`∑ wᵢ xᵢ² = c` has `q^{2m} + χ((-1)^m (∏ wᵢ) c) q^m` solutions. -/
+/-- *Points on a diagonal quadric in odd rank.* Over a finite field of odd characteristic with
+$`q` elements, if $`w : \iota \to F` has nonzero entries and {lean}`ι` has $`2m + 1` elements, then
+$`\sum_i w_i x_i^2 = c` has $`q^{2m} + \chi((-1)^m (\prod_i w_i) c) q^m` solutions. -/
 theorem card_sum_mul_sq_eq_of_card_eq_two_mul_add_one {m : ℕ}
     (hι : Fintype.card ι = 2 * m + 1) {w : ι → F} (hw : ∀ i, w i ≠ 0) (c : F) :
     (#{x : ι → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -234,10 +239,10 @@ theorem card_sum_mul_sq_eq_of_card_eq_two_mul_add_one {m : ℕ}
   rw [card_sum_mul_sq_eq_fin e, (card_sum_mul_sq_fin hF m).1 _ (fun _ ↦ hw _),
     e.symm.prod_comp w]
 
-/-- **Points on a diagonal quadric in even rank.** Over a finite field of odd characteristic with
-`q` elements, if `w : ι → F` has nonzero entries and `ι` has `2m + 2` elements, then
-`∑ wᵢ xᵢ² = c` has `q^{2m+1} + χ((-1)^{m+1} ∏ wᵢ) q^m ν(c)` solutions, where `ν(0) = q - 1` and
-`ν(c) = -1` for `c ≠ 0`. -/
+/-- *Points on a diagonal quadric in even rank.* Over a finite field of odd characteristic with $`q`
+elements, if $`w : \iota \to F` has nonzero entries and {lean}`ι` has $`2m + 2` elements, then
+$`\sum_i w_i x_i^2 = c` has $`q^{2m+1} + \chi((-1)^{m+1} \prod_i w_i) q^m \nu(c)` solutions, where
+$`\nu(0) = q - 1` and $`\nu(c) = -1` for $`c \ne 0`. -/
 theorem card_sum_mul_sq_eq_of_card_eq_two_mul_add_two {m : ℕ}
     (hι : Fintype.card ι = 2 * m + 2) {w : ι → F} (hw : ∀ i, w i ≠ 0) (c : F) :
     (#{x : ι → F | ∑ i, w i * x i ^ 2 = c} : ℤ) =
@@ -257,9 +262,10 @@ namespace Matrix.IsSymm
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {A : Matrix ι ι F}
 
-/-- A nondegenerate symmetric matrix is congruent to a diagonal matrix `diagonal d`; the solutions
-of `xᵀ A x = c` correspond to those of `∑ dᵢ yᵢ² = c`, all `dᵢ` are nonzero, and `∏ dᵢ` lies in
-the square class of `det A`. -/
+/-- A nondegenerate symmetric matrix is congruent to a diagonal matrix
+$`\operatorname{diagonal}(d)`; the solutions of $`x^T A x = c` correspond to those of
+$`\sum_i d_i y_i^2 = c`, all $`d_i` are nonzero, and $`\prod_i d_i` lies in the square class of
+{lean}`det A`. -/
 private theorem exists_card_dotProduct_mulVec_eq (hA : A.IsSymm) (hF : ringChar F ≠ 2)
     (hdet : A.det ≠ 0) :
     ∃ d : ι → F, (∀ i, d i ≠ 0) ∧
@@ -286,9 +292,10 @@ private theorem exists_card_dotProduct_mulVec_eq (hA : A.IsSymm) (hF : ringChar 
       ⟨mulVec_injective_of_isUnit hP, mulVec_surjective_iff_isUnit.mpr hP⟩ fun y ↦ ?_).symm
     simp only [mem_filter, mem_univ, true_and, hform]
 
-/-- **Points on a nondegenerate quadric in odd rank.** Over a finite field of odd characteristic
-with `q` elements, if `A` is a symmetric matrix with `det A ≠ 0` indexed by a type with `2m + 1`
-elements, then `xᵀ A x = c` has `q^{2m} + χ((-1)^m det A · c) q^m` solutions. -/
+/-- *Points on a nondegenerate quadric in odd rank.* Over a finite field of odd characteristic with
+$`q` elements, if {lean}`A` is a symmetric matrix with {lean}`det A ≠ 0` indexed by a type with
+$`2m + 1` elements, then $`x^T A x = c` has $`q^{2m} + \chi((-1)^m \det A \cdot c) q^m` solutions.
+-/
 theorem card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_one (hA : A.IsSymm)
     (hF : ringChar F ≠ 2) (hdet : A.det ≠ 0) {m : ℕ} (hι : Fintype.card ι = 2 * m + 1) (c : F) :
     (#{x : ι → F | x ⬝ᵥ A *ᵥ x = c} : ℤ) =
@@ -299,10 +306,10 @@ theorem card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_one (hA : A.IsSymm)
     show (-1) ^ m * (∏ i, d i) * c = ((-1) ^ m * c) * ∏ i, d i by ring, hχ,
     show (-1) ^ m * c * A.det = (-1) ^ m * A.det * c by ring]
 
-/-- **Points on a nondegenerate quadric in even rank.** Over a finite field of odd characteristic
-with `q` elements, if `A` is a symmetric matrix with `det A ≠ 0` indexed by a type with `2m + 2`
-elements, then `xᵀ A x = c` has `q^{2m+1} + χ((-1)^{m+1} det A) q^m ν(c)` solutions, where
-`ν(0) = q - 1` and `ν(c) = -1` for `c ≠ 0`. -/
+/-- *Points on a nondegenerate quadric in even rank.* Over a finite field of odd characteristic with
+$`q` elements, if {lean}`A` is a symmetric matrix with {lean}`det A ≠ 0` indexed by a type with
+$`2m + 2` elements, then $`x^T A x = c` has $`q^{2m+1} + \chi((-1)^{m+1} \det A) q^m \nu(c)`
+solutions, where $`\nu(0) = q - 1` and $`\nu(c) = -1` for $`c \ne 0`. -/
 theorem card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two (hA : A.IsSymm)
     (hF : ringChar F ≠ 2) (hdet : A.det ≠ 0) {m : ℕ} (hι : Fintype.card ι = 2 * m + 2) (c : F) :
     (#{x : ι → F | x ⬝ᵥ A *ᵥ x = c} : ℤ) =

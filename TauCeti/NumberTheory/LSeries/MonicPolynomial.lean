@@ -19,94 +19,112 @@ import TauCeti.FieldTheory.Finite.Irreducible
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
 import TauCeti.RingTheory.Polynomial.Monic.Factorization
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L`-series of a multiplicative function on monic polynomials
+# The $`L`-series of a multiplicative function on monic polynomials
 
-Let `F` be a finite field and `λ : F[X] → R` a function that is multiplicative on monic
-polynomials: `λ 1 = 1` and `λ (g * h) = λ g * λ h` for monic `g` and `h`
-(`TauCeti.Polynomial.IsMonicMultiplicative`; the values off the monic polynomials do not matter).
-Its `L`-series is the power series
+Let $`F` be a finite field and $`\lambda : F[X] \to R` a function that is multiplicative on monic
+polynomials: $`\lambda(1) = 1` and $`\lambda(g \cdot h) = \lambda(g) \cdot \lambda(h)` for monic
+$`g` and $`h` ({forward}`TauCeti.Polynomial.IsMonicMultiplicative`; the values off the monic
+polynomials do not matter). Its $`L`-series is the power series
 
-`L(λ, T) = ∑_{d ≥ 0} (∑_{g monic, deg g = d} λ(g)) T ^ d` (`TauCeti.Polynomial.lSeries`),
+$`L(\lambda, T) = \sum_{d \ge 0} \left(\sum_{g \text{ monic}, \deg g = d} \lambda(g)\right) T^d`
+({forward}`TauCeti.Polynomial.lSeries`),
 
-whose degree-`d` coefficient sums over the `q ^ d` monic polynomials `X ^ d + ∑_{i < d} c_i X ^ i`
-(`TauCeti.Polynomial.monicOfCoeff`). The character sums of Weil's theorem are coefficients of such
-series. This file proves the four facts that make the series useful.
+whose degree-$`d` coefficient sums over the $`q^d` monic polynomials $`X^d + \sum_{i < d} c_i X^i`
+({name}`TauCeti.Polynomial.monicOfCoeff`). The character sums of Weil's theorem are coefficients of
+such series. This file proves the four facts that make the series useful.
 
-* **The Euler product.** Unique factorization in `F[X]` gives
-  `L(λ, T) = ∏_P (1 - λ(P) T ^ deg P)⁻¹` over the monic irreducible `P`, as an infinite product
-  in Mathlib's coefficientwise topology `PowerSeries.WithPiTopology`. Only the finitely many `P`
-  of degree at most `n` affect the coefficient of `T ^ n`, so the finite products converge
-  coefficientwise. The Euler factor `(1 - λ(P) T ^ deg P)⁻¹` is
-  `TauCeti.Polynomial.lSeriesFactor λ P = ∑_k λ(P) ^ k T ^ (k deg P)`, which makes sense over any
-  commutative semiring `R`; over a field it is the inverse.
-* **The logarithmic derivative.** `T L'(λ, T) = (∑_{n ≥ 1} S_n(λ) T ^ n) L(λ, T)`, where
-  `S_n(λ) = ∑_P deg P · λ(P) ^ (n / deg P)` over the monic irreducible `P` of degree dividing `n`
-  (`TauCeti.Polynomial.lSeriesPowerSum`). Each Euler factor `E` satisfies `T E' = D E` with
-  `D = deg P · λ(P) T ^ deg P · E`, and the identity for `L` is the limit of the finite products.
-* **The polynomial criterion.** If the coefficient sums vanish from degree `d₀` on, then
-  `L(λ, T)` is a polynomial of degree less than `d₀`.
-* **Lifted sums and the root-power identity.** For a finite field extension `E / F` of degree `n`,
-  each monic irreducible `P` of degree `d ∣ n` has `d` roots in `E` and equals the minimal
-  polynomial of each of them, so `S_n(λ) = ∑_{α ∈ E} λ(minpoly F α) ^ (n / deg(minpoly F α))`
-  (`TauCeti.Polynomial.extensionSum`). When `λ` is multiplicative on monic polynomials and
-  `L(λ, T) = ∏ i, (1 - ω_i T)`, comparing logarithmic derivatives gives `S_n(λ) = -∑ i, ω_i ^ n`
-  and `extensionSum E λ = -∑ i, ω_i ^ [E : F]`.
+* *The Euler product.* Unique factorization in $`F[X]` gives
+  $`L(\lambda, T) = \prod_P (1 - \lambda(P) T^{\deg P})^{-1}` over the monic irreducible $`P`, as an
+  infinite product in Mathlib's coefficientwise topology (the scoped instances of the namespace
+  PowerSeries.WithPiTopology). Only the finitely many $`P` of degree at most $`n` affect the
+  coefficient of $`T^n`, so the finite products converge coefficientwise. The Euler factor
+  $`(1 - \lambda(P) T^{\deg P})^{-1}` is
+  $`\operatorname{lSeriesFactor}(\lambda, P) = \sum_k \lambda(P)^k T^{k \deg P}`, which makes sense
+  over any commutative semiring $`R`; over a field it is the inverse.
+* *The logarithmic derivative.*
+  $`T L'(\lambda, T) = \left(\sum_{n \ge 1} S_n(\lambda) T^n\right) L(\lambda, T)`, where
+  $`S_n(\lambda) = \sum_P \deg P \cdot \lambda(P)^{n / \deg P}` over the monic irreducible $`P` of
+  degree dividing $`n` ({forward}`TauCeti.Polynomial.lSeriesPowerSum`). Each Euler factor $`E`
+  satisfies $`T E' = D E` with $`D = \deg P \cdot \lambda(P) T^{\deg P} \cdot E`, and the identity
+  for $`L` is the limit of the finite products.
+* *The polynomial criterion.* If the coefficient sums vanish from degree $`d_0` on, then
+  $`L(\lambda, T)` is a polynomial of degree less than $`d_0`.
+* *Lifted sums and the root-power identity.* For a finite field extension $`E / F` of degree $`n`,
+  each monic irreducible $`P` of degree $`d \mid n` has $`d` roots in $`E` and equals the minimal
+  polynomial of each of them, so
+  $`S_n(\lambda) = \sum_{\alpha \in E} \lambda(\operatorname{minpoly}(F, \alpha))^{n / \deg(\operatorname{minpoly}(F, \alpha))}`
+  ({forward}`TauCeti.Polynomial.extensionSum`). When $`\lambda` is multiplicative on monic
+  polynomials and $`L(\lambda, T) = \prod_i (1 - \omega_i T)`, comparing logarithmic derivatives
+  gives $`S_n(\lambda) = -\sum_i \omega_i^n` and
+  $`\operatorname{extensionSum}(E, \lambda) = -\sum_i \omega_i^{[E : F]}`.
 
 Multiplicativity on monic polynomials and the identities for a single Euler factor hold over every
-semiring `F`, with values in a monoid or a semiring `R`; the derivative identities need `R`
-commutative. The series `L(λ, T)` and the polynomial criterion hold for every finite commutative
-semiring `F`, and the power sums `S_n(λ)` for every finite semiring `F`. The degree-`d` coefficient
-sums over the polynomials `monicOfCoeff c`, `c : Fin d → F`
-(`TauCeti.Polynomial.coeff_lSeries_eq_sum_monicOfCoeff`), which are the monic polynomials of
-degree `d` when `F` is nontrivial (`TauCeti.Polynomial.coeff_lSeries`). All of these depend only
-on the values of `λ` on monic polynomials. The Euler product and the logarithmic derivative of
-`L(λ, T)` use unique factorization in `F[X]`, so they need a field.
+semiring $`F`, with values in a monoid or a semiring $`R`; the derivative identities need $`R`
+commutative. The series $`L(\lambda, T)` and the polynomial criterion hold for every finite
+commutative semiring $`F`, and the power sums $`S_n(\lambda)` for every finite semiring $`F`. The
+degree-$`d` coefficient sums over the polynomials $`\operatorname{monicOfCoeff}(c)`,
+$`c : \operatorname{Fin}(d) \to F`
+({forward}`TauCeti.Polynomial.coeff_lSeries_eq_sum_monicOfCoeff`), which are the monic polynomials
+of degree $`d` when $`F` is nontrivial ({forward}`TauCeti.Polynomial.coeff_lSeries`). All of these
+depend only on the values of $`\lambda` on monic polynomials. The Euler product and the logarithmic
+derivative of $`L(\lambda, T)` use unique factorization in $`F[X]`, so they need a field.
 
 ## Main definitions
 
-* `TauCeti.Polynomial.IsMonicMultiplicative λ`: `λ` is multiplicative on monic polynomials.
-* `TauCeti.Polynomial.lSeries λ`: the `L`-series `L(λ, T)`.
-* `TauCeti.Polynomial.lSeriesFactor λ P`: the Euler factor, `∑_k λ(P) ^ k T ^ (k deg P)` for
-  `deg P > 0` and `1` for `deg P = 0`.
-* `TauCeti.Polynomial.lSeriesPowerSum λ n`: the power sum `S_n(λ)`.
-* `TauCeti.Polynomial.extensionSum E λ`: the lifted sum
-  `∑_{α ∈ E} λ(minpoly F α) ^ ([E : F] / deg(minpoly F α))`.
+* {forward}`TauCeti.Polynomial.IsMonicMultiplicative` λ: $`\lambda` is multiplicative on monic
+  polynomials.
+* {forward}`TauCeti.Polynomial.lSeries` λ: the $`L`-series $`L(\lambda, T)`.
+* {forward}`TauCeti.Polynomial.lSeriesFactor` λ P: the Euler factor,
+  $`\sum_k \lambda(P)^k T^{k \deg P}` for $`\deg P > 0` and $`1` for $`\deg P = 0`.
+* {forward}`TauCeti.Polynomial.lSeriesPowerSum` λ n: the power sum $`S_n(\lambda)`.
+* {forward}`TauCeti.Polynomial.extensionSum` E λ: the lifted sum
+  $`\sum_{\alpha \in E} \lambda(\operatorname{minpoly}(F, \alpha))^{[E : F] / \deg(\operatorname{minpoly}(F, \alpha))}`.
 
 ## Main results
 
-* `TauCeti.Polynomial.isMonicMultiplicative_congr`, `TauCeti.Polynomial.lSeries_congr`,
-  `TauCeti.Polynomial.lSeriesPowerSum_congr`, `TauCeti.Polynomial.extensionSum_congr`: functions
-  that agree on monic polynomials have the same multiplicativity, `L`-series, power sums and
-  lifted sums.
-* `TauCeti.Polynomial.coeff_lSeriesFactor`, `TauCeti.Polynomial.constantCoeff_lSeriesFactor`,
-  `TauCeti.Polynomial.lSeriesFactor_eq_one_add`, `TauCeti.Polynomial.lSeriesFactor_eq_inv`: the
-  coefficients of an Euler factor, its constant coefficient `1`, the equation that it satisfies,
-  and its value `(1 - λ(P) T ^ deg P)⁻¹` over a field.
-* `TauCeti.Polynomial.coeff_lSeries_eq_sum_monicOfCoeff`, `TauCeti.Polynomial.coeff_lSeries`,
-  `TauCeti.Polynomial.coeff_one_lSeries`, `TauCeti.Polynomial.constantCoeff_lSeries`: the
-  coefficients of `L(λ, T)`, its degree-`1` coefficient `∑ a, λ (X - C a)`, and its constant
-  coefficient `λ 1`, which is `1` for multiplicative `λ`.
-* `TauCeti.Polynomial.lSeriesPowerSum_eq_sum_divisors`: `S_n(λ)` as a sum over the divisors `e` of
-  `n` and the monic irreducibles of degree `e`.
-* `TauCeti.Polynomial.coeff_prod_lSeriesFactor`: for a finite set `S` of monic irreducibles, the
-  coefficient of `T ^ n` in `∏_{P ∈ S} lSeriesFactor λ P` is the sum of `λ` over the monic
-  polynomials of degree `n` whose irreducible factors lie in `S`.
-* `TauCeti.Polynomial.hasProd_lSeriesFactor`, `TauCeti.Polynomial.lSeries_eq_tprod_lSeriesFactor`,
-  `TauCeti.Polynomial.hasProd_inv_one_sub_lSeries`, `TauCeti.Polynomial.lSeries_eq_tprod`: the
-  Euler product.
-* `TauCeti.Polynomial.X_mul_derivative_lSeries`,
-  `TauCeti.Polynomial.X_mul_derivative_lSeries_mul_inv`: the logarithmic derivative.
-* `TauCeti.Polynomial.exists_degree_lt_coe_eq_lSeries`: the polynomial criterion, from
-  `PowerSeries.exists_degree_lt_coe_eq`.
-* `TauCeti.Polynomial.lSeriesPowerSum_eq_extensionSum`, `TauCeti.Polynomial.extensionSum_self`,
-  `TauCeti.Polynomial.lSeriesPowerSum_eq_neg_sum_pow`,
-  `TauCeti.Polynomial.extensionSum_eq_neg_sum_pow`: lifted sums and the root-power identity.
+* {forward}`TauCeti.Polynomial.isMonicMultiplicative_congr`,
+  {forward}`TauCeti.Polynomial.lSeries_congr`, {forward}`TauCeti.Polynomial.lSeriesPowerSum_congr`,
+  {forward}`TauCeti.Polynomial.extensionSum_congr`: functions that agree on monic polynomials have
+  the same multiplicativity, $`L`-series, power sums and lifted sums.
+* {forward}`TauCeti.Polynomial.coeff_lSeriesFactor`,
+  {forward}`TauCeti.Polynomial.constantCoeff_lSeriesFactor`,
+  {forward}`TauCeti.Polynomial.lSeriesFactor_eq_one_add`,
+  {forward}`TauCeti.Polynomial.lSeriesFactor_eq_inv`: the coefficients of an Euler factor, its
+  constant coefficient $`1`, the equation that it satisfies, and its value
+  $`(1 - \lambda(P) T^{\deg P})^{-1}` over a field.
+* {forward}`TauCeti.Polynomial.coeff_lSeries_eq_sum_monicOfCoeff`,
+  {forward}`TauCeti.Polynomial.coeff_lSeries`, {forward}`TauCeti.Polynomial.coeff_one_lSeries`,
+  {forward}`TauCeti.Polynomial.constantCoeff_lSeries`: the coefficients of $`L(\lambda, T)`, its
+  degree-$`1` coefficient $`\sum_a \lambda(X - C(a))`, and its constant coefficient $`\lambda(1)`,
+  which is $`1` for multiplicative $`\lambda`.
+* {forward}`TauCeti.Polynomial.lSeriesPowerSum_eq_sum_divisors`: $`S_n(\lambda)` as a sum over the
+  divisors $`e` of $`n` and the monic irreducibles of degree $`e`.
+* {forward}`TauCeti.Polynomial.coeff_prod_lSeriesFactor`: for a finite set $`S` of monic
+  irreducibles, the coefficient of $`T^n` in
+  $`\prod_{P \in S} \operatorname{lSeriesFactor}(\lambda, P)` is the sum of $`\lambda` over the
+  monic polynomials of degree $`n` whose irreducible factors lie in $`S`.
+* {forward}`TauCeti.Polynomial.hasProd_lSeriesFactor`,
+  {forward}`TauCeti.Polynomial.lSeries_eq_tprod_lSeriesFactor`,
+  {forward}`TauCeti.Polynomial.hasProd_inv_one_sub_lSeries`,
+  {forward}`TauCeti.Polynomial.lSeries_eq_tprod`: the Euler product.
+* {forward}`TauCeti.Polynomial.X_mul_derivative_lSeries`,
+  {forward}`TauCeti.Polynomial.X_mul_derivative_lSeries_mul_inv`: the logarithmic derivative.
+* {forward}`TauCeti.Polynomial.exists_degree_lt_coe_eq_lSeries`: the polynomial criterion, from
+  {name}`PowerSeries.exists_degree_lt_coe_eq`.
+* {forward}`TauCeti.Polynomial.lSeriesPowerSum_eq_extensionSum`,
+  {forward}`TauCeti.Polynomial.extensionSum_self`,
+  {forward}`TauCeti.Polynomial.lSeriesPowerSum_eq_neg_sum_pow`,
+  {forward}`TauCeti.Polynomial.extensionSum_eq_neg_sum_pow`: lifted sums and the root-power
+  identity.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., Graduate
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed., Graduate
   Texts in Mathematics 84, Springer, 1990, Chapter 11, §4.
 -/
 
@@ -122,8 +140,8 @@ section Monoid
 
 variable {F R : Type*} [Semiring F] [Monoid R]
 
-/-- A function on `F[X]` is *multiplicative on monic polynomials* if it sends `1` to `1` and
-`g * h` to `λ g * λ h` for all monic `g` and `h`. -/
+/-- A function on $`F[X]` is _multiplicative on monic polynomials_ if it sends $`1` to $`1` and
+$`g \cdot h` to $`\lambda(g) \cdot \lambda(h)` for all monic $`g` and $`h`. -/
 def IsMonicMultiplicative (lam : F[X] → R) : Prop :=
   lam 1 = 1 ∧ ∀ g h : F[X], g.Monic → h.Monic → lam (g * h) = lam g * lam h
 
@@ -175,11 +193,11 @@ section Semiring
 
 variable {F R : Type*} [Semiring F] [Semiring R]
 
-/-- The Euler factor of `L(λ, T)` at `P`: the coefficient of `T ^ m` is `λ(P) ^ (m / deg P)` if
-`deg P ∣ m` and `0` otherwise. For `deg P > 0` it is the geometric series
-`∑_k λ(P) ^ k T ^ (k deg P)`, the inverse of `1 - λ(P) T ^ deg P`
-(`TauCeti.Polynomial.one_sub_mul_lSeriesFactor`). For `deg P = 0` it is `1`
-(`TauCeti.Polynomial.lSeriesFactor_of_natDegree_eq_zero`). -/
+/-- The Euler factor of $`L(\lambda, T)` at {lean}`P`: the coefficient of $`T^m` is
+$`\lambda(P)^{m / \deg P}` if $`\deg P \mid m` and $`0` otherwise. For $`\deg P > 0` it is the
+geometric series $`\sum_k \lambda(P)^k T^{k \deg P}`, the inverse of $`1 - \lambda(P) T^{\deg P}`
+({forward}`TauCeti.Polynomial.one_sub_mul_lSeriesFactor`). For $`\deg P = 0` it is $`1`
+({forward}`TauCeti.Polynomial.lSeriesFactor_of_natDegree_eq_zero`). -/
 noncomputable def lSeriesFactor (lam : F[X] → R) (P : F[X]) : PowerSeries R :=
   PowerSeries.mk fun m ↦ if P.natDegree ∣ m then lam P ^ (m / P.natDegree) else 0
 
@@ -189,7 +207,7 @@ theorem coeff_lSeriesFactor (lam : F[X] → R) (P : F[X]) (m : ℕ) :
       if P.natDegree ∣ m then lam P ^ (m / P.natDegree) else 0 :=
   PowerSeries.coeff_mk _ _
 
-/-- The constant coefficient of an Euler factor is `1`, also for `deg P = 0`. -/
+/-- The constant coefficient of an Euler factor is $`1`, also for $`\deg P = 0`. -/
 @[simp]
 theorem constantCoeff_lSeriesFactor (lam : F[X] → R) (P : F[X]) :
     PowerSeries.constantCoeff (lSeriesFactor lam P) = 1 := by
@@ -201,8 +219,9 @@ theorem lSeriesFactor_of_natDegree_eq_zero (lam : F[X] → R) {P : F[X]} (hP : P
   ext m
   simp [hP, PowerSeries.coeff_one]
 
-/-- For `deg P > 0`, the coefficient of `T ^ i` in `λ(P) T ^ deg P · lSeriesFactor λ P` is
-`λ(P) ^ (i / deg P)` if `deg P ∣ i` and `i ≠ 0`, and `0` otherwise. -/
+/-- For $`\deg P > 0`, the coefficient of $`T^i` in
+$`\lambda(P) T^{\deg P} \cdot \operatorname{lSeriesFactor}(\lambda, P)` is
+$`\lambda(P)^{i / \deg P}` if $`\deg P \mid i` and $`i \ne 0`, and $`0` otherwise. -/
 theorem coeff_C_mul_X_pow_mul_lSeriesFactor_of_natDegree_pos (lam : F[X] → R) {P : F[X]}
     (hP : 0 < P.natDegree) (i : ℕ) :
     PowerSeries.coeff i
@@ -221,7 +240,7 @@ theorem coeff_C_mul_X_pow_mul_lSeriesFactor_of_natDegree_pos (lam : F[X] → R) 
       hdi (by simpa [Nat.sub_add_cancel h.1] using Nat.dvd_add h.2 (dvd_refl d))
     split_ifs <;> simp_all
 
-/-- For `deg P > 0`, the Euler factor `E` satisfies `E = 1 + λ(P) T ^ deg P · E`. -/
+/-- For $`\deg P > 0`, the Euler factor $`E` satisfies $`E = 1 + \lambda(P) T^{\deg P} \cdot E`. -/
 theorem lSeriesFactor_eq_one_add (lam : F[X] → R) {P : F[X]} (hP : 0 < P.natDegree) :
     lSeriesFactor lam P =
       1 + PowerSeries.C (lam P) * PowerSeries.X ^ P.natDegree * lSeriesFactor lam P := by
@@ -232,21 +251,22 @@ theorem lSeriesFactor_eq_one_add (lam : F[X] → R) {P : F[X]} (hP : 0 < P.natDe
   · simp
   · simp [hm]
 
-/-- The Euler factor is the inverse of `1 - λ(P) T ^ deg P`. -/
+/-- The Euler factor is the inverse of $`1 - \lambda(P) T^{\deg P}`. -/
 theorem one_sub_mul_lSeriesFactor {R : Type*} [Ring R] (lam : F[X] → R) {P : F[X]}
     (hP : 0 < P.natDegree) :
     (1 - PowerSeries.C (lam P) * PowerSeries.X ^ P.natDegree) * lSeriesFactor lam P = 1 := by
   rw [sub_mul, one_mul, sub_eq_iff_eq_add]
   exact lSeriesFactor_eq_one_add lam hP
 
-/-- Over a field, the Euler factor is `(1 - λ(P) T ^ deg P)⁻¹`. -/
+/-- Over a field, the Euler factor is $`(1 - \lambda(P) T^{\deg P})^{-1}`. -/
 theorem lSeriesFactor_eq_inv {K : Type*} [Field K] (lam : F[X] → K) {P : F[X]}
     (hP : 0 < P.natDegree) :
     lSeriesFactor lam P = (1 - PowerSeries.C (lam P) * PowerSeries.X ^ P.natDegree)⁻¹ := by
   rw [PowerSeries.eq_inv_iff_mul_eq_one, mul_comm, one_sub_mul_lSeriesFactor lam hP]
   simp [hP.ne']
 
-/-- The coefficients of `D_P = λ(P) deg P · X ^ deg P · lSeriesFactor λ P`. -/
+/-- The coefficients of
+$`D_P = \lambda(P) \deg P \cdot X^{\deg P} \cdot \operatorname{lSeriesFactor}(\lambda, P)`. -/
 theorem coeff_C_mul_X_pow_mul_lSeriesFactor (lam : F[X] → R) (P : F[X]) (i : ℕ) :
     PowerSeries.coeff i (PowerSeries.C (lam P * P.natDegree) * PowerSeries.X ^ P.natDegree *
         lSeriesFactor lam P) =
@@ -269,8 +289,9 @@ section CommSemiring
 
 variable {F R : Type*} [Semiring F] [CommSemiring R]
 
-/-- The logarithmic derivative of an Euler factor: `X E' = D E` with
-`D = λ(P) deg P · X ^ deg P · E`, where `E = lSeriesFactor λ P`. -/
+/-- The logarithmic derivative of an Euler factor: $`X E' = D E` with
+$`D = \lambda(P) \deg P \cdot X^{\deg P} \cdot E`, where
+$`E = \operatorname{lSeriesFactor}(\lambda, P)`. -/
 theorem X_mul_derivative_lSeriesFactor (lam : F[X] → R) (P : F[X]) :
     PowerSeries.X * PowerSeries.derivative (R := R) (lSeriesFactor lam P) =
       PowerSeries.C (lam P * P.natDegree) * PowerSeries.X ^ P.natDegree * lSeriesFactor lam P *
@@ -297,7 +318,7 @@ theorem X_mul_derivative_lSeriesFactor (lam : F[X] → R) (P : F[X]) :
     _ = _ := by ring
 
 /-- The logarithmic derivative of a finite Euler product:
-`X (∏_{P ∈ S} E_P)' = (∑_{P ∈ S} D_P) ∏_{P ∈ S} E_P`. -/
+$`X (\prod_{P \in S} E_P)' = (\sum_{P \in S} D_P) \prod_{P \in S} E_P`. -/
 theorem X_mul_derivative_prod_lSeriesFactor (lam : F[X] → R) (S : Finset F[X]) :
     PowerSeries.X * PowerSeries.derivative (R := R) (∏ P ∈ S, lSeriesFactor lam P) =
       (∑ P ∈ S, PowerSeries.C (lam P * P.natDegree) * PowerSeries.X ^ P.natDegree *
@@ -312,22 +333,24 @@ theorem X_mul_derivative_prod_lSeriesFactor (lam : F[X] → R) (S : Finset F[X])
 
 end CommSemiring
 
-/-! ### The `L`-series -/
+/-! ### The $`L`-series -/
 
 section LSeries
 
 variable {F R : Type*} [CommSemiring F]
 
-/-- The `L`-series of a function `λ` on `F[X]`: the coefficient of `T ^ d` sums `λ` over the
-polynomials `monicOfCoeff c`, `c : Fin d → F`
-(`TauCeti.Polynomial.coeff_lSeries_eq_sum_monicOfCoeff`). For a nontrivial `F` (for instance a
-field) these are the monic polynomials of degree `d`, so
-`L(λ, T) = ∑_d (∑_{g monic, deg g = d} λ(g)) T ^ d` (`TauCeti.Polynomial.coeff_lSeries`). -/
+/-- The $`L`-series of a function $`\lambda` on $`F[X]`: the coefficient of $`T^d` sums $`\lambda`
+over the polynomials $`\operatorname{monicOfCoeff}(c)`, $`c : \operatorname{Fin}(d) \to F`
+({forward}`TauCeti.Polynomial.coeff_lSeries_eq_sum_monicOfCoeff`). For a nontrivial {lean}`F` (for
+instance a field) these are the monic polynomials of degree $`d`, so
+$`L(\lambda, T) = \sum_d \left(\sum_{g \text{ monic}, \deg g = d} \lambda(g)\right) T^d`
+({forward}`TauCeti.Polynomial.coeff_lSeries`).
+-/
 noncomputable def lSeries [Finite F] [AddCommMonoid R] (lam : F[X] → R) : PowerSeries R :=
   letI := Fintype.ofFinite F
   PowerSeries.mk fun d ↦ ∑ c : Fin d → F, lam (monicOfCoeff c)
 
-/-- The `L`-series depends only on the values of `λ` on monic polynomials. -/
+/-- The $`L`-series depends only on the values of $`\lambda` on monic polynomials. -/
 theorem lSeries_congr [Finite F] [AddCommMonoid R] {lam mu : F[X] → R}
     (h : ∀ g : F[X], g.Monic → lam g = mu g) : lSeries lam = lSeries mu := by
   rw [lSeries, lSeries]
@@ -335,8 +358,8 @@ theorem lSeries_congr [Finite F] [AddCommMonoid R] {lam mu : F[X] → R}
 
 variable [Semiring R]
 
-/-- The degree-`d` coefficient of `L(λ, T)` is the sum of `λ` over the polynomials
-`monicOfCoeff c`, `c : Fin d → F`. -/
+/-- The degree-{lean}`d` coefficient of $`L(\lambda, T)` is the sum of $`\lambda` over the
+polynomials $`\operatorname{monicOfCoeff}(c)`, $`c : \operatorname{Fin}(d) \to F`. -/
 theorem coeff_lSeries_eq_sum_monicOfCoeff [Fintype F] (lam : F[X] → R) (d : ℕ) :
     PowerSeries.coeff d (lSeries lam) = ∑ c : Fin d → F, lam (monicOfCoeff c) := by
   rw [lSeries, PowerSeries.coeff_mk]
@@ -344,15 +367,15 @@ theorem coeff_lSeries_eq_sum_monicOfCoeff [Fintype F] (lam : F[X] → R) (d : �
 
 variable [Finite F]
 
-/-- For a nontrivial `F`, the degree-`d` coefficient of `L(λ, T)` is the sum of `λ` over the monic
-polynomials of degree `d`. -/
+/-- For a nontrivial {lean}`F`, the degree-{lean}`d` coefficient of $`L(\lambda, T)` is the sum of
+$`\lambda` over the monic polynomials of degree {lean}`d`. -/
 @[simp]
 theorem coeff_lSeries [Nontrivial F] (lam : F[X] → R) (d : ℕ) :
     PowerSeries.coeff d (lSeries lam) = ∑ g ∈ monicsOfDegree F d, lam g := by
   have := Fintype.ofFinite F
   rw [coeff_lSeries_eq_sum_monicOfCoeff, sum_monicsOfDegree]
 
-/-- The constant coefficient of `L(λ, T)` is `λ 1`. -/
+/-- The constant coefficient of $`L(\lambda, T)` is $`\lambda(1)`. -/
 @[simp]
 theorem constantCoeff_lSeries (lam : F[X] → R) :
     PowerSeries.constantCoeff (lSeries lam) = lam 1 := by
@@ -360,17 +383,17 @@ theorem constantCoeff_lSeries (lam : F[X] → R) :
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_lSeries_eq_sum_monicOfCoeff]
   simp
 
-/-- The `L`-series of a function multiplicative on monic polynomials has constant
-coefficient `1`. -/
+/-- The $`L`-series of a function multiplicative on monic polynomials has constant
+coefficient $`1`. -/
 theorem constantCoeff_lSeries_of_isMonicMultiplicative {lam : F[X] → R}
     (hlam : IsMonicMultiplicative lam) : PowerSeries.constantCoeff (lSeries lam) = 1 := by
   rw [constantCoeff_lSeries, hlam.map_one]
 
 /-! ### The polynomial criterion -/
 
-/-- **The polynomial criterion.** If the coefficient sums of `L(λ, T)` vanish in every degree
-`d ≥ d₀`, then `L(λ, T)` is a polynomial of degree less than `d₀` (the zero polynomial if
-`d₀ = 0`). -/
+/-- *The polynomial criterion.* If the coefficient sums of $`L(\lambda, T)` vanish in every degree
+$`d \ge d_0`, then $`L(\lambda, T)` is a polynomial of degree less than {lean}`d₀` (the zero
+polynomial if $`d_0 = 0`). -/
 theorem exists_degree_lt_coe_eq_lSeries (lam : F[X] → R) {d₀ : ℕ}
     (h : ∀ d ≥ d₀, PowerSeries.coeff d (lSeries lam) = 0) :
     ∃ p : R[X], p.degree < d₀ ∧ (p : PowerSeries R) = lSeries lam :=
@@ -378,7 +401,7 @@ theorem exists_degree_lt_coe_eq_lSeries (lam : F[X] → R) {d₀ : ℕ}
 
 end LSeries
 
-/-- The degree-`1` coefficient of `L(λ, T)` is `∑ a : F, λ (X - C a)`. -/
+/-- The degree-$`1` coefficient of $`L(\lambda, T)` is $`\sum_{a : F} \lambda(X - C(a))`. -/
 theorem coeff_one_lSeries {F R : Type*} [CommRing F] [Fintype F] [Semiring R] (lam : F[X] → R) :
     PowerSeries.coeff 1 (lSeries lam) = ∑ a : F, lam (X - C a) := by
   rw [coeff_lSeries_eq_sum_monicOfCoeff, ← (Equiv.funUnique (Fin 1) F).symm.sum_comp]
@@ -398,8 +421,9 @@ section PowerSum
 variable {F R : Type*} [Semiring F] [Finite F] [Semiring R]
 
 open Classical in
-/-- The power sum `S_n(λ) = ∑_P deg P · λ(P) ^ (n / deg P)` over the monic irreducible `P` whose
-degree divides `n`; it is `0` for `n = 0` (`TauCeti.Polynomial.lSeriesPowerSum_zero`). -/
+/-- The power sum $`S_n(\lambda) = \sum_P \deg P \cdot \lambda(P)^{n / \deg P}` over the monic
+irreducible $`P` whose degree divides {lean}`n`; it is $`0` for $`n = 0`
+({forward}`TauCeti.Polynomial.lSeriesPowerSum_zero`). -/
 noncomputable def lSeriesPowerSum (lam : F[X] → R) (n : ℕ) : R :=
   ∑ P ∈ n.divisors.biUnion fun e ↦ (finite_monicIrreduciblesOfDegree F e).toFinset,
     (P.natDegree : R) * lam P ^ (n / P.natDegree)
@@ -408,8 +432,8 @@ noncomputable def lSeriesPowerSum (lam : F[X] → R) (n : ℕ) : R :=
 theorem lSeriesPowerSum_zero (lam : F[X] → R) : lSeriesPowerSum lam 0 = 0 := by
   simp [lSeriesPowerSum]
 
-/-- `S_n(λ)` summed degree by degree: over the divisors `e` of `n`, and over the monic irreducible
-`P` of degree `e`. -/
+/-- $`S_n(\lambda)` summed degree by degree: over the divisors $`e` of {lean}`n`, and over the monic
+irreducible $`P` of degree $`e`. -/
 theorem lSeriesPowerSum_eq_sum_divisors (lam : F[X] → R) (n : ℕ) :
     lSeriesPowerSum lam n = ∑ e ∈ n.divisors,
       ∑ P ∈ (finite_monicIrreduciblesOfDegree F e).toFinset, (e : R) * lam P ^ (n / e) := by
@@ -422,15 +446,15 @@ theorem lSeriesPowerSum_eq_sum_divisors (lam : F[X] → R) (n : ℕ) :
     rw [Set.Finite.mem_toFinset, mem_monicIrreduciblesOfDegree_iff] at hP₁ hP₂
     exact hP₁.2.2.symm.trans hP₂.2.2
 
-/-- The power sums depend only on the values of `λ` on monic polynomials. -/
+/-- The power sums depend only on the values of $`\lambda` on monic polynomials. -/
 theorem lSeriesPowerSum_congr {lam mu : F[X] → R} (h : ∀ g : F[X], g.Monic → lam g = mu g)
     (n : ℕ) : lSeriesPowerSum lam n = lSeriesPowerSum mu n := by
   rw [lSeriesPowerSum_eq_sum_divisors, lSeriesPowerSum_eq_sum_divisors]
   refine sum_congr rfl fun e _ ↦ sum_congr rfl fun P hP ↦ ?_
   rw [h P (mem_monicIrreduciblesOfDegree_iff.1 ((Set.Finite.mem_toFinset _).1 hP)).1]
 
-/-- `S_n(λ)` is the sum over any finset `S` whose elements are exactly the monic irreducible `P`
-with `deg P ∣ n`, for `n ≠ 0`; for `n = 0` such an `S` is empty. -/
+/-- $`S_n(\lambda)` is the sum over any finset {lean}`S` whose elements are exactly the monic
+irreducible $`P` with $`\deg P \mid n`, for $`n \ne 0`; for $`n = 0` such an {lean}`S` is empty. -/
 theorem lSeriesPowerSum_eq_sum (lam : F[X] → R) {n : ℕ} {S : Finset F[X]}
     (hS : ∀ P, P ∈ S ↔ P.Monic ∧ Irreducible P ∧ P.natDegree ∣ n ∧ n ≠ 0) :
     lSeriesPowerSum lam n = ∑ P ∈ S, (P.natDegree : R) * lam P ^ (n / P.natDegree) := by
@@ -445,8 +469,8 @@ theorem lSeriesPowerSum_eq_sum (lam : F[X] → R) {n : ℕ} {S : Finset F[X]}
   · rintro ⟨hPm, hPirr, he⟩
     exact ⟨_, he, hPm, hPirr, rfl⟩
 
-/-- Once `S` contains every monic irreducible of degree at most `i`, the coefficient of `T ^ i`
-in `∑_{P ∈ S} D_P` is `S_i(λ)`. -/
+/-- Once {lean}`S` contains every monic irreducible of degree at most {lean}`i`, the coefficient of
+$`T^i` in $`\sum_{P \in S} D_P` is $`S_i(\lambda)`. -/
 theorem sum_ite_eq_lSeriesPowerSum (lam : F[X] → R) {S : Finset F[X]}
     (hS : ∀ P ∈ S, P.Monic ∧ Irreducible P) {i : ℕ}
     (hi : ∀ P : F[X], P.Monic → Irreducible P → P.natDegree ≤ i → P ∈ S) :
@@ -466,9 +490,10 @@ variable {F R : Type*} [Field F] [Finite F] [CommSemiring R]
 
 /-! ### The finite Euler product -/
 
-/-- **The finite Euler product.** For a finite set `S` of monic irreducible polynomials, the
-coefficient of `T ^ n` in `∏_{P ∈ S} lSeriesFactor λ P` is the sum of `λ` over the monic
-polynomials of degree `n` whose irreducible factors lie in `S`. -/
+/-- *The finite Euler product.* For a finite set {lean}`S` of monic irreducible polynomials, the
+coefficient of $`T^n` in $`\prod_{P \in S} \operatorname{lSeriesFactor}(\lambda, P)` is the sum of
+$`\lambda` over the monic polynomials of degree {lean}`n` whose irreducible factors lie in
+{lean}`S`. -/
 theorem coeff_prod_lSeriesFactor [DecidableEq F] {lam : F[X] → R}
     (hlam : IsMonicMultiplicative lam) {S : Finset F[X]} (hS : ∀ P ∈ S, P.Monic ∧ Irreducible P)
     (n : ℕ) :
@@ -479,8 +504,8 @@ theorem coeff_prod_lSeriesFactor [DecidableEq F] {lam : F[X] → R}
   rw [← sum_finsuppAntidiag_eq_sum_monicsOfDegree hS n lam]
   exact sum_congr rfl fun l _ ↦ (hlam.map_prod_pow _ _ _ fun P hP ↦ (hS P hP).1).symm
 
-/-- Once `S` contains every monic irreducible of degree at most `n`, the coefficient of `T ^ n`
-in the finite Euler product over `S` is that of `L(λ, T)`. -/
+/-- Once {lean}`S` contains every monic irreducible of degree at most {lean}`n`, the coefficient of
+$`T^n` in the finite Euler product over {lean}`S` is that of $`L(\lambda, T)`. -/
 theorem coeff_prod_lSeriesFactor_eq_coeff_lSeries {lam : F[X] → R}
     (hlam : IsMonicMultiplicative lam) {S : Finset F[X]} (hS : ∀ P ∈ S, P.Monic ∧ Irreducible P)
     {n : ℕ} (hn : ∀ P : F[X], P.Monic → Irreducible P → P.natDegree ≤ n → P ∈ S) :
@@ -502,8 +527,8 @@ open PowerSeries.WithPiTopology
 
 variable [TopologicalSpace R]
 
-/-- **The Euler product**, with the factors `lSeriesFactor λ P` over the monic irreducible `P`,
-in the coefficientwise topology. -/
+/-- *The Euler product*, with the factors $`\operatorname{lSeriesFactor}(\lambda, P)` over the monic
+irreducible $`P`, in the coefficientwise topology. -/
 theorem hasProd_lSeriesFactor {lam : F[X] → R} (hlam : IsMonicMultiplicative lam) :
     HasProd (fun P : {P : F[X] // P.Monic ∧ Irreducible P} ↦ lSeriesFactor lam P)
       (lSeries lam) := by
@@ -524,15 +549,15 @@ theorem hasProd_lSeriesFactor {lam : F[X] → R} (hlam : IsMonicMultiplicative l
   exact coeff_prod_lSeriesFactor_eq_coeff_lSeries hlam hS fun P hPm hPirr hPn ↦
     mem_map.2 ⟨⟨P, hPm, hPirr⟩, hs (mem_subtype.2 (hSn P hPm hPirr hPn)), rfl⟩
 
-/-- **The Euler product** as an infinite product of the factors `lSeriesFactor λ P`, for values
-in a Hausdorff space. -/
+/-- *The Euler product* as an infinite product of the factors
+$`\operatorname{lSeriesFactor}(\lambda, P)`, for values in a Hausdorff space. -/
 theorem lSeries_eq_tprod_lSeriesFactor [T2Space R] {lam : F[X] → R}
     (hlam : IsMonicMultiplicative lam) :
     lSeries lam = ∏' P : {P : F[X] // P.Monic ∧ Irreducible P}, lSeriesFactor lam P :=
   (hasProd_lSeriesFactor hlam).tprod_eq.symm
 
-/-- **The Euler product** `L(λ, T) = ∏_P (1 - λ(P) T ^ deg P)⁻¹` over the monic irreducible `P`,
-for values in a field. -/
+/-- *The Euler product* $`L(\lambda, T) = \prod_P (1 - \lambda(P) T^{\deg P})^{-1}` over the monic
+irreducible $`P`, for values in a field. -/
 theorem hasProd_inv_one_sub_lSeries {K : Type*} [Field K] [TopologicalSpace K] {lam : F[X] → K}
     (hlam : IsMonicMultiplicative lam) :
     HasProd (fun P : {P : F[X] // P.Monic ∧ Irreducible P} ↦
@@ -540,7 +565,7 @@ theorem hasProd_inv_one_sub_lSeries {K : Type*} [Field K] [TopologicalSpace K] {
   convert hasProd_lSeriesFactor hlam using 2 with P
   exact (lSeriesFactor_eq_inv lam P.property.2.natDegree_pos).symm
 
-/-- **The Euler product** as an infinite product, for values in a Hausdorff topological field. -/
+/-- *The Euler product* as an infinite product, for values in a Hausdorff topological field. -/
 theorem lSeries_eq_tprod {K : Type*} [Field K] [TopologicalSpace K] [T2Space K]
     {lam : F[X] → K} (hlam : IsMonicMultiplicative lam) :
     lSeries lam = ∏' P : {P : F[X] // P.Monic ∧ Irreducible P},
@@ -550,9 +575,10 @@ theorem lSeries_eq_tprod {K : Type*} [Field K] [TopologicalSpace K] [T2Space K]
 
 end EulerProduct
 
-/-! ### The logarithmic derivative of the `L`-series -/
+/-! ### The logarithmic derivative of the $`L`-series -/
 
-/-- **The logarithmic derivative** of the `L`-series: `X L' = (∑_n S_n(λ) X ^ n) L`. -/
+/-- *The logarithmic derivative* of the $`L`-series:
+$`X L' = \left(\sum_n S_n(\lambda) X^n\right) L`. -/
 theorem X_mul_derivative_lSeries {lam : F[X] → R} (hlam : IsMonicMultiplicative lam) :
     PowerSeries.X * PowerSeries.derivative (R := R) (lSeries lam) =
       PowerSeries.mk (lSeriesPowerSum lam) * lSeries lam := by
@@ -574,8 +600,8 @@ theorem X_mul_derivative_lSeries {lam : F[X] → R} (hlam : IsMonicMultiplicativ
   have := mem_antidiagonal.1 hij
   rw [hA ij.2 (by omega), hB ij.1 (by omega), PowerSeries.coeff_mk]
 
-/-- **The logarithmic derivative** of the `L`-series over a field:
-`X L' / L = ∑_n S_n(λ) X ^ n`. -/
+/-- *The logarithmic derivative* of the $`L`-series over a field:
+$`X L' / L = \sum_n S_n(\lambda) X^n`. -/
 theorem X_mul_derivative_lSeries_mul_inv {K : Type*} [Field K] {lam : F[X] → K}
     (hlam : IsMonicMultiplicative lam) :
     PowerSeries.X * PowerSeries.derivative (R := K) (lSeries lam) * (lSeries lam)⁻¹ =
@@ -594,17 +620,18 @@ open TauCeti.FiniteField
 
 variable {F : Type*} [Field F]
 
-/-- The lifted sum `∑_{α ∈ E} λ(minpoly F α) ^ ([E : F] / deg(minpoly F α))` over a finite
-extension `E / F`. Over a finite field `F` this equals the `L`-series power sum
-`lSeriesPowerSum lam (Module.finrank F E)`
-(`TauCeti.Polynomial.lSeriesPowerSum_eq_extensionSum`). -/
+/-- The lifted sum
+$`\sum_{\alpha \in E} \lambda(\operatorname{minpoly}(F, \alpha))^{[E : F] / \deg(\operatorname{minpoly}(F, \alpha))}`
+over a finite extension $`E / F`. Over a finite field {lean}`F` this equals the $`L`-series power
+sum $`\operatorname{lSeriesPowerSum}(\lambda, [E : F])`
+({forward}`TauCeti.Polynomial.lSeriesPowerSum_eq_extensionSum`). -/
 noncomputable def extensionSum (E : Type*) [Field E] [Finite E] [Algebra F E] {R : Type*}
     [Semiring R] (lam : F[X] → R) : R :=
   letI := Fintype.ofFinite E
   ∑ α : E, lam (minpoly F α) ^ (Module.finrank F E / (minpoly F α).natDegree)
 
-/-- The defining sum of `TauCeti.Polynomial.extensionSum`, using any `Fintype` enumeration of
-`E`. -/
+/-- The defining sum of {name}`TauCeti.Polynomial.extensionSum`, using any {name}`Fintype`
+enumeration of {lean}`E`. -/
 theorem extensionSum_def (E : Type*) [Field E] [Fintype E] [Algebra F E] {R : Type*} [Semiring R]
     (lam : F[X] → R) :
     extensionSum E lam =
@@ -612,8 +639,8 @@ theorem extensionSum_def (E : Type*) [Field E] [Fintype E] [Algebra F E] {R : Ty
   unfold extensionSum
   congr!
 
-/-- `TauCeti.Polynomial.extensionSum` depends only on the values of `λ` on monic irreducible
-polynomials. -/
+/-- {name}`TauCeti.Polynomial.extensionSum` depends only on the values of $`\lambda` on monic
+irreducible polynomials. -/
 theorem extensionSum_congr (E : Type*) [Field E] [Finite E] [Algebra F E] {R : Type*} [Semiring R]
     {lam mu : F[X] → R} (h : ∀ g : F[X], g.Monic → Irreducible g → lam g = mu g) :
     extensionSum E lam = extensionSum E mu := by
@@ -623,7 +650,7 @@ theorem extensionSum_congr (E : Type*) [Field E] [Finite E] [Algebra F E] {R : T
   have hα : IsIntegral F α := .of_finite F α
   rw [h _ (minpoly.monic hα) (minpoly.irreducible hα)]
 
-/-- Over the trivial extension `F / F`, `extensionSum F lam = ∑ α : F, lam (X - C α)`. -/
+/-- Over the trivial extension $`F / F`, {lean}`extensionSum F lam = ∑ α : F, lam (X - C α)`. -/
 @[simp]
 theorem extensionSum_self [Fintype F] {R : Type*} [Semiring R] (lam : F[X] → R) :
     extensionSum F lam = ∑ α : F, lam (X - C α) := by
@@ -631,15 +658,16 @@ theorem extensionSum_self [Fintype F] {R : Type*} [Semiring R] (lam : F[X] → R
   refine sum_congr rfl fun α _ ↦ ?_
   rw [minpoly.eq_X_sub_C', Module.finrank_self, natDegree_X_sub_C, Nat.div_one, pow_one]
 
-/-- Over the trivial extension `F / F`, `extensionSum F lam` is the coefficient of `T` in
-`L(λ, T)`. -/
+/-- Over the trivial extension $`F / F`, {lean}`extensionSum F lam` is the coefficient of $`T` in
+$`L(\lambda, T)`. -/
 theorem extensionSum_self_eq_coeff_one [Finite F] {R : Type*} [Semiring R] (lam : F[X] → R) :
     extensionSum F lam = PowerSeries.coeff 1 (lSeries lam) := by
   have := Fintype.ofFinite F
   rw [extensionSum_self, coeff_one_lSeries]
 
-/-- **Lifted sums equal `L`-series power sums.** For a finite extension `E / F` of finite fields,
-`S_{[E:F]}(λ) = ∑_{α ∈ E} λ(minpoly F α) ^ ([E : F] / deg(minpoly F α))`. -/
+/-- *Lifted sums equal $`L`-series power sums.* For a finite extension $`E / F` of finite fields,
+$`S_{[E:F]}(\lambda) = \sum_{\alpha \in E} \lambda(\operatorname{minpoly}(F, \alpha))^{[E : F] / \deg(\operatorname{minpoly}(F, \alpha))}`.
+-/
 theorem lSeriesPowerSum_eq_extensionSum [Finite F] (E : Type*) [Field E] [Finite E] [Algebra F E]
     {R : Type*} [Semiring R] (lam : F[X] → R) :
     lSeriesPowerSum lam (Module.finrank F E) = extensionSum E lam := by
@@ -678,9 +706,9 @@ theorem lSeriesPowerSum_eq_extensionSum [Finite F] (E : Type*) [Field E] [Finite
     ← Set.ncard_eq_toFinset_card _ (finite_orbit F α₀), ← Nat.card_coe_set_eq,
     natCard_orbit_eq_natDegree_minpoly F α₀, nsmul_eq_mul]
 
-/-- **The root-power identity for `lSeriesPowerSum`.** If `λ` is multiplicative on monic
-polynomials and `L(λ, T) = ∏ i, (1 - ω_i T)` over a commutative ring `R`, then
-`S_n(λ) = -∑ i, ω_i ^ n` for every `n ≠ 0`. -/
+/-- *The root-power identity for {name}`lSeriesPowerSum`.* If $`\lambda` is multiplicative on monic
+polynomials and $`L(\lambda, T) = \prod_i (1 - \omega_i T)` over a commutative ring {lean}`R`, then
+$`S_n(\lambda) = -\sum_i \omega_i^n` for every $`n \ne 0`. -/
 theorem lSeriesPowerSum_eq_neg_sum_pow [Finite F] {R : Type*} [CommRing R] {lam : F[X] → R}
     (hlam : IsMonicMultiplicative lam) {ι : Type*} [Fintype ι] (ω : ι → R)
     (hL : lSeries lam = ∏ i : ι, (1 - PowerSeries.C (ω i) * PowerSeries.X))
@@ -718,9 +746,10 @@ theorem lSeriesPowerSum_eq_neg_sum_pow [Finite F] {R : Type*} [CommRing R] {lam 
     s, Multiset.map_map, Function.comp_def, ← Finset.sum_eq_multiset_sum] at hcoeff
   exact hcoeff
 
-/-- **The root-power identity.** If `λ` is multiplicative on monic polynomials and
-`L(λ, T) = ∏ i, (1 - ω_i T)` over a commutative ring `R`, then
-`extensionSum E lam = -∑ i, ω_i ^ [E : F]` for every finite extension `E / F`. -/
+/-- *The root-power identity.* If $`\lambda` is multiplicative on monic polynomials and
+$`L(\lambda, T) = \prod_i (1 - \omega_i T)` over a commutative ring {lean}`R`, then
+$`\operatorname{extensionSum}(E, \lambda) = -\sum_i \omega_i^{[E : F]}` for every finite extension
+$`E / F`. -/
 theorem extensionSum_eq_neg_sum_pow [Finite F] (E : Type*) [Field E] [Finite E] [Algebra F E]
     {R : Type*} [CommRing R] {lam : F[X] → R} (hlam : IsMonicMultiplicative lam)
     {ι : Type*} [Fintype ι] (ω : ι → R)

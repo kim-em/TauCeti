@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 public import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
 
+set_option doc.verso true
+
 /-!
 # Herbrand numbering for an unramified extension
 
@@ -19,7 +21,7 @@ statement.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §3.
+* J.-P. Serre, _Local Fields_, Chapter IV, §3.
 -/
 
 public section
@@ -74,8 +76,8 @@ theorem inverseHerbrand_of_isUnramified (u : RamificationIndexDomain) :
       rw [herbrand_of_isUnramified]
     _ = u := inverseHerbrand_herbrand K L u
 
-/-- The integral inverse Herbrand function `ψℕ_{L/K}` of an unramified extension is the identity:
-`ψℕ_{L/K}(n) = n`. -/
+/-- The integral inverse Herbrand function $`\psi^{\mathbb{N}}_{L/K}` of an unramified extension is
+the identity: $`\psi^{\mathbb{N}}_{L/K}(n) = n`. -/
 @[simp]
 theorem psiNat_of_isUnramified (n : ℕ) : psiNat K L n = n := by
   apply Nat.cast_injective (R := ℝ)

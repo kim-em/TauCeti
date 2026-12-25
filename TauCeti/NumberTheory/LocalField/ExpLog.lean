@@ -13,33 +13,37 @@ import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
 import TauCeti.RingTheory.Valuation.Polynomial.Weighted
 import TauCeti.Topology.Algebra.ValuativeRel.HasSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential and the logarithm are inverse on deep units
 
-Let `K` be a finite extension of `ℚ_[p]` with absolute ramification index `e`, and let `i` be a
-depth with `e < (p - 1) * i`. The exponential series converges on `𝓂[K] ^ i`
-(`TauCeti.hasSum_exp_of_mem_maximalIdeal_pow`) and the logarithm series converges on `U(K,i)`
-(`TauCeti.hasSum_log_of_mem_unitFiltration_one`). This file proves that Mathlib's
-`NormedSpace.exp` and `NormedSpace.log` restrict to mutually inverse bijections
+Let $`K` be a finite extension of $`\mathbb{Q}_p` with absolute ramification index $`e`, and let
+$`i` be a depth with $`e < (p - 1) \cdot i`. The exponential series converges on $`\mathcal{m}[K]^i`
+({name}`TauCeti.hasSum_exp_of_mem_maximalIdeal_pow`) and the logarithm series converges on $`U(K,i)`
+({name}`TauCeti.hasSum_log_of_mem_unitFiltration_one`). This file proves that Mathlib's
+{name}`NormedSpace.exp` and {name}`NormedSpace.log` restrict to mutually inverse bijections
 
-`exp : 𝓂[K] ^ i → U(K,i)`, `log : U(K,i) → 𝓂[K] ^ i`.
+$`\exp : \mathcal{m}[K]^i \to U(K,i)`, $`\log : U(K,i) \to \mathcal{m}[K]^i`.
 
-These are the two inverse identities of the deep-unit logarithm: they make `exp` and `log`
-mutually inverse bijections between `𝓂[K] ^ i` and `U(K,i)`. Identifying these as groups
+These are the two inverse identities of the deep-unit logarithm: they make $`\exp` and $`\log`
+mutually inverse bijections between $`\mathcal{m}[K]^i` and $`U(K,i)`. Identifying these as groups
 additionally needs the homomorphism property of the logarithm, which this file does not prove.
 
 ## Main results
 
-* `TauCeti.valuation_exp_sub_one`: `v(exp x - 1) = v(x)` for `x ∈ 𝓂[K] ^ i`.
-* `TauCeti.exists_mem_unitFiltration_eq_exp`: `exp x` is a unit in `U(K,i)` for
-  `x ∈ 𝓂[K] ^ i`.
-* `TauCeti.log_exp_of_mem_maximalIdeal_pow`: `log (exp x) = x` for `x ∈ 𝓂[K] ^ i`.
-* `TauCeti.exp_log_of_mem_unitFiltration`: `exp (log u) = u` for `u ∈ U(K,i)`.
+* {forward}`TauCeti.valuation_exp_sub_one`: $`v(\exp x - 1) = v(x)` for $`x \in \mathcal{m}[K]^i`.
+* {forward}`TauCeti.exists_mem_unitFiltration_eq_exp`: $`\exp x` is a unit in $`U(K,i)` for
+  $`x \in \mathcal{m}[K]^i`.
+* {forward}`TauCeti.log_exp_of_mem_maximalIdeal_pow`: $`\log(\exp x) = x` for
+  $`x \in \mathcal{m}[K]^i`.
+* {forward}`TauCeti.exp_log_of_mem_unitFiltration`: $`\exp(\log u) = u` for $`u \in U(K,i)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (5.5).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (5.5).
 -/
 
 public section
@@ -55,8 +59,9 @@ variable {p : ℕ} [Fact p.Prime] [FinitePadicExtension K p] {i : ℕ}
 section Bounds
 
 variable (K p) in
-/-- The `(p - 1)`-st power of the valuation of `K`. Its values are the `(p - 1)`-st powers of
-the values of `valuation K`, so rational depths with denominator `p - 1` become integral. -/
+/-- The $`(p - 1)`-st power of the valuation of {lean}`K`. Its values are the $`(p - 1)`-st powers
+of the values of {lean}`valuation K`, so rational depths with denominator $`p - 1` become integral.
+-/
 private noncomputable def powValuation : Valuation K (ValueGroupWithZero K) :=
   (valuation K).map
     { powMonoidWithZeroHom (M₀ := ValueGroupWithZero K)
@@ -68,7 +73,8 @@ private theorem powValuation_apply (x : K) :
     powValuation K p x = valuation K x ^ (p - 1) := rfl
 
 /-- The weighted bound on the terms of the exponential series at a deep element: measured by
-`powValuation`, the `m`-th term of `exp - 1` at `x` is at most `v(x) ^ (p - 1) * S ^ (m - 1)`. -/
+{name}`powValuation`, the {lean}`m`-th term of $`\exp - 1` at {lean}`x` is at most
+$`v(x)^{p - 1} \cdot S^{m - 1}`. -/
 private theorem powValuation_coeff_exp_sub_one_mul_pow_le [CharZero K] {π : 𝒪[K]}
     (hπ : Irreducible π)
     (hi : absoluteRamificationIndex K p < (p - 1) * i) {x : K}
@@ -106,7 +112,7 @@ private theorem powValuation_coeff_exp_sub_one_mul_pow_le [CharZero K] {π : �
           ← pow_mul, mul_comm (absoluteRamificationIndex K p * _) (p - 1)]
 
 /-- The weighted bound on the coefficients of the logarithm series: measured by
-`powValuation`, `c_n * v(x) ^ n ≤ v(x) * S ^ (n - 1)` for `c_n = (-1) ^ (n + 1) / n`. -/
+{name}`powValuation`, $`c_n \cdot v(x)^n \le v(x) \cdot S^{n - 1}` for $`c_n = (-1)^{n + 1} / n`. -/
 private theorem powValuation_coeff_log_mul_pow_le [CharZero K] {π : 𝒪[K]}
     (hπ : Irreducible π)
     (hi : absoluteRamificationIndex K p < (p - 1) * i) {x : K}
@@ -153,8 +159,8 @@ private theorem powValuation_coeff_log_mul_pow_le [CharZero K] {π : 𝒪[K]}
 
 end Bounds
 
-/-- On `𝓂[K] ^ i` with `(p - 1) * i > e`, the exponential series at `x` is `1` plus the series
-`exp - 1` at `x`. -/
+/-- On $`\mathcal{m}[K]^i` with $`(p - 1) \cdot i > e`, the exponential series at {lean}`x` is $`1`
+plus the series $`\exp - 1` at {lean}`x`. -/
 private theorem hasSum_coeff_exp_sub_one_mul_pow [CharZero K]
     (hi : absoluteRamificationIndex K p < (p - 1) * i) (x : (𝓂[K] ^ i : Ideal 𝒪[K])) :
     HasSum (fun m => PowerSeries.coeff m (PowerSeries.exp K - 1) * (x : K) ^ m)
@@ -164,13 +170,14 @@ private theorem hasSum_coeff_exp_sub_one_mul_pow [CharZero K]
   rw [PowerSeries.coeff_exp_sub_one_mul_pow]
   split_ifs with hm <;> simp [hm]
 
-/-- The valuation of an element of `𝓂[K] ^ i`, for a uniformizer `π`, is at most `v(π) ^ i`. -/
+/-- The valuation of an element of $`\mathcal{m}[K]^i`, for a uniformizer {lean}`π`, is at most
+$`v(\pi)^i`. -/
 private theorem valuation_le_pow_of_mem_maximalIdeal_pow {π : 𝒪[K]} (hπ : Irreducible π)
     (x : (𝓂[K] ^ i : Ideal 𝒪[K])) : valuation K (x : K) ≤ valuation K (π : K) ^ i :=
   (Set.ext_iff.mp (hπ.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow (valuation K) i) x).mp x.property
 
-/-- On `𝓂[K] ^ i` with `(p - 1) * i > e`, the exponential preserves the valuation of its
-argument: `v(exp x - 1) = v(x)`. -/
+/-- On $`\mathcal{m}[K]^i` with $`(p - 1) \cdot i > e`, the exponential preserves the valuation of
+its argument: $`v(\exp x - 1) = v(x)`. -/
 theorem valuation_exp_sub_one (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x : (𝓂[K] ^ i : Ideal 𝒪[K])) :
     valuation K (exp (x : K) - 1) = valuation K (x : K) := by
@@ -212,8 +219,8 @@ theorem valuation_exp_sub_one (hi : absoluteRamificationIndex K p < (p - 1) * i)
   rw [← sub_add_cancel (exp (x : K) - 1) (x : K), add_comm]
   exact Valuation.map_add_eq_of_lt_left _ hsum
 
-/-- On `𝓂[K] ^ i` with `(p - 1) * i > e`, the exponential lands in the unit filtration
-`U(K,i)`. -/
+/-- On $`\mathcal{m}[K]^i` with $`(p - 1) \cdot i > e`, the exponential lands in the unit filtration
+$`U(K,i)`. -/
 theorem exists_mem_unitFiltration_eq_exp (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x : (𝓂[K] ^ i : Ideal 𝒪[K])) :
     ∃ u ∈ unitFiltration K i, (u : K) = exp (x : K) := by
@@ -229,9 +236,9 @@ theorem exists_mem_unitFiltration_eq_exp (hi : absoluteRamificationIndex K p < (
     exact hv.not_gt (pow_lt_one₀ zero_le (Valuation.integer.v_irreducible_lt_one hπ) hi0)
   exact ⟨Units.mk0 _ hne, (mem_unitFiltration_iff_valuation_sub_one_le hi0 hπ).mpr hv, rfl⟩
 
-/-- At a deep `x`, the composite of the truncation of the logarithm series below degree
-`M` after the truncation of `exp - 1` below degree `N` is `x` up to
-`v(x) ^ (p - 1) * S ^ (min M N - 1)`, measured by `powValuation`. -/
+/-- At a deep {lean}`x`, the composite of the truncation of the logarithm series below degree
+{lean}`M` after the truncation of $`\exp - 1` below degree {lean}`N` is {lean}`x` up to
+$`v(x)^{p - 1} \cdot S^{\min M N - 1}`, measured by {name}`powValuation`. -/
 private theorem powValuation_eval_trunc_log_eval_trunc_exp_sub_one_sub_le [CharZero K]
     {π : 𝒪[K]} (hπ : Irreducible π) (hi : absoluteRamificationIndex K p < (p - 1) * i) {x : K}
     (hxv : valuation K x ≤ valuation K (π : K) ^ i) (M N : ℕ) :
@@ -279,9 +286,10 @@ private theorem powValuation_eval_trunc_log_eval_trunc_exp_sub_one_sub_le [CharZ
     rw [← le_div_iff₀ (pos_iff_ne_zero.mpr hS0)] at hcomp hXk ⊢
     exact Valuation.map_sub_le _ hcomp hXk
 
-/-- Letting the truncation degree of `exp - 1` tend to infinity in
-`powValuation_eval_trunc_log_eval_trunc_exp_sub_one_sub_le`: the truncation of the logarithm
-series below degree `M`, evaluated at `exp x - 1`, is `x` up to `v(x) ^ (p - 1) * S ^ (M - 1)`. -/
+/-- Letting the truncation degree of $`\exp - 1` tend to infinity in
+{name}`powValuation_eval_trunc_log_eval_trunc_exp_sub_one_sub_le`: the truncation of the logarithm
+series below degree {lean}`M`, evaluated at $`\exp x - 1`, is {lean}`x` up to
+$`v(x)^{p - 1} \cdot S^{M - 1}`. -/
 private theorem powValuation_eval_trunc_log_exp_sub_one_sub_le [CharZero K] {π : 𝒪[K]}
     (hπ : Irreducible π) (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x : (𝓂[K] ^ i : Ideal 𝒪[K])) (M : ℕ) :
@@ -307,8 +315,8 @@ private theorem powValuation_eval_trunc_log_exp_sub_one_sub_le [CharZero K] {π 
     (valuation_le_pow_of_mem_maximalIdeal_pow hπ x) M N
   rwa [min_eq_left hMN, powValuation_apply, hN, ← powValuation_apply] at h
 
-/-- **The logarithm inverts the exponential on deep elements.** On `𝓂[K] ^ i` with
-`(p - 1) * i > e`, `log (exp x) = x`. -/
+/-- *The logarithm inverts the exponential on deep elements.* On $`\mathcal{m}[K]^i` with
+$`(p - 1) \cdot i > e`, $`\log(\exp x) = x`. -/
 theorem log_exp_of_mem_maximalIdeal_pow (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (x : (𝓂[K] ^ i : Ideal 𝒪[K])) : log (exp (x : K)) = x := by
   have := FinitePadicExtension.charZero K p
@@ -346,8 +354,8 @@ theorem log_exp_of_mem_maximalIdeal_pow (hi : absoluteRamificationIndex K p < (p
       _ = powValuation K p (log (exp (x : K)) - x) * S := mul_div_cancel₀ _ hA0
   exact (h.trans_lt hlt).false
 
-/-- **The exponential inverts the logarithm on deep units.** On `U(K,i)` with `(p - 1) * i > e`,
-`exp (log u) = u`. -/
+/-- *The exponential inverts the logarithm on deep units.* On $`U(K,i)` with $`(p - 1) \cdot i > e`,
+$`\exp(\log u) = u`. -/
 theorem exp_log_of_mem_unitFiltration (hi : absoluteRamificationIndex K p < (p - 1) * i)
     {u : Kˣ} (hu : u ∈ unitFiltration K i) : exp (log (u : K)) = u := by
   obtain ⟨z, hz, hzu⟩ := exists_mem_maximalIdeal_pow_eq_log hi hu

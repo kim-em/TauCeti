@@ -10,43 +10,49 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Log
 import TauCeti.Analysis.SpecialFunctions.Gamma.Digamma.Basic
 import TauCeti.Analysis.Contour.Argument.Lift
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann–Siegel theta function
 
 The Riemann–Siegel theta function is
-`ϑ(T) = ∫₀^T (Re ψ(1/4 + it/2) - log π) / 2 dt`, where `ψ = Γ'/Γ` is `Complex.digamma`. It is the
-continuous argument of the archimedean factor `Γℝ(1/2 + iT) = π^(-1/4 - iT/2) Γ(1/4 + iT/2)` of the
-completed zeta function on the critical line, normalized by `ϑ(0) = 0`. It enters the zero count of
-`ζ` through `N(T) = ϑ(T)/π + 1 + S(T)`, valid for `T > 0` that is not the ordinate of a zero (at a
-zero ordinate, with `N(T)` counting zeros of height up to and including `T`, one uses the
-right-hand limit of `S`), and the Riemann–Siegel formula through Hardy's function
-`Z(t) = e^{iϑ(t)} ζ(1/2 + it)`.
+$`\vartheta(T) = \int_0^T \frac{\operatorname{Re} \psi(1/4 + it/2) - \log \pi}{2} \, dt`, where
+$`\psi = \Gamma'/\Gamma` is {name}`Complex.digamma`. It is the continuous argument of the
+archimedean factor $`\Gamma_\mathbb{R}(1/2 + iT) = \pi^{-1/4 - iT/2} \Gamma(1/4 + iT/2)` of the
+completed zeta function on the critical line, normalized by $`\vartheta(0) = 0`. It enters the zero
+count of $`\zeta` through $`N(T) = \vartheta(T)/\pi + 1 + S(T)`, valid for $`T > 0` that is not the
+ordinate of a zero (at a zero ordinate, with $`N(T)` counting zeros of height up to and including
+$`T`, one uses the right-hand limit of $`S`), and the Riemann–Siegel formula through Hardy's
+function $`Z(t) = e^{i\vartheta(t)} \zeta(1/2 + it)`.
 
 This file proves:
 
-* `TauCeti.riemannSiegelTheta_eq_im_logGamma_sub`:
-  `ϑ(T) = Im log Γ(1/4 + iT/2) - (T/2) log π`, with the branch `TauCeti.logGamma` of `log Γ` on
-  the slit plane that is real on the positive axis;
-* the derivative `ϑ'(T) = (Re ψ(1/4 + iT/2) - log π) / 2` and the oddness `ϑ(-T) = -ϑ(T)`;
-* `TauCeti.Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta`:
-  `Γℝ(1/2 + it) = |Γℝ(1/2 + it)| e^{iϑ(t)}`, and its converse
-  `TauCeti.eq_riemannSiegelTheta_of_continuous_normalized_phase`: every continuous real phase
-  of `Γℝ(1/2 + it)` vanishing at `0` is `ϑ`.
+* {forward}`TauCeti.riemannSiegelTheta_eq_im_logGamma_sub`:
+  $`\vartheta(T) = \operatorname{Im} \log \Gamma(1/4 + iT/2) - (T/2) \log \pi`, with the branch
+  {name}`TauCeti.logGamma` of $`\log \Gamma` on the slit plane that is real on the positive axis;
+* the derivative $`\vartheta'(T) = (\operatorname{Re} \psi(1/4 + iT/2) - \log \pi) / 2` and the
+  oddness $`\vartheta(-T) = -\vartheta(T)`;
+* {forward}`TauCeti.Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta`:
+  $`\Gamma_\mathbb{R}(1/2 + it) = |\Gamma_\mathbb{R}(1/2 + it)| e^{i\vartheta(t)}`, and its converse
+  {forward}`TauCeti.eq_riemannSiegelTheta_of_continuous_normalized_phase`: every continuous real
+  phase of $`\Gamma_\mathbb{R}(1/2 + it)` vanishing at $`0` is $`\vartheta`.
 
-The integral is the continuous branch: the principal logarithm of `Γ(1/4 + iT/2)` has bounded
-imaginary part, while `ϑ(T)` grows like `(T/2) log (T/(2πe))`. Hardy's function is related to `ϑ`
-in `TauCeti/NumberTheory/LSeries/RiemannZeta/RiemannSiegelTheta/HardyZ.lean`, and the Stirling
-asymptotic of `ϑ` is in
-`TauCeti/NumberTheory/LSeries/RiemannZeta/RiemannSiegelTheta/Asymptotics.lean`.
+The integral is the continuous branch: the principal logarithm of $`\Gamma(1/4 + iT/2)` has bounded
+imaginary part, while $`\vartheta(T)` grows like $`(T/2) \log (T/(2\pi e))`. Hardy's function is
+related to $`\vartheta` in
+{module -checked}`TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.HardyZ`, and the
+Stirling asymptotic of $`\vartheta` is in
+{module -checked}`TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.Asymptotics`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (revised by
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (revised by
   D. R. Heath-Brown), §§4.17 and 9.3.
-* R. P. Brent, *On asymptotic approximations to the log-Gamma and Riemann-Siegel theta
-  functions*, J. Aust. Math. Soc. 107 (2019), 319–337, §1 (the definition of `ϑ` as the continuous
-  argument of `Γ(1/4 + iT/2)` minus `(T/2) log π`).
+* R. P. Brent, *On asymptotic approximations to the log-Gamma and Riemann-Siegel theta functions*,
+  J. Aust. Math. Soc. 107 (2019), 319–337, §1 (the definition of $`\vartheta` as the continuous
+  argument of $`\Gamma(1/4 + iT/2)` minus $`(T/2) \log \pi`).
 -/
 
 public section
@@ -57,19 +63,20 @@ open scoped Real
 namespace TauCeti
 
 /-- The Riemann–Siegel theta function
-  `ϑ(T) = ∫₀^T (Re ψ(1/4 + it/2) - log π) / 2 dt`, where `ψ` is
-the digamma function. It is the continuous argument of `Γℝ(1/2 + iT)` normalized by `ϑ(0) = 0`
-(`TauCeti.Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta`,
-`TauCeti.eq_riemannSiegelTheta_of_continuous_normalized_phase`). -/
+$`\vartheta(T) = \int_0^T \frac{\operatorname{Re} \psi(1/4 + it/2) - \log \pi}{2} \, dt`, where
+$`\psi` is the digamma function. It is the continuous argument of $`\Gamma_\mathbb{R}(1/2 + iT)`
+normalized by $`\vartheta(0) = 0`
+({forward}`TauCeti.Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta`,
+{forward}`TauCeti.eq_riemannSiegelTheta_of_continuous_normalized_phase`). -/
 noncomputable def riemannSiegelTheta (T : ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..T, ((digamma (1 / 4 + (t : ℂ) / 2 * I)).re - Real.log π) / 2
 
-/-- Unfolding formula for `TauCeti.riemannSiegelTheta`. -/
+/-- Unfolding formula for {name}`TauCeti.riemannSiegelTheta`. -/
 theorem riemannSiegelTheta_def (T : ℝ) :
     riemannSiegelTheta T =
       ∫ t in (0 : ℝ)..T, ((digamma (1 / 4 + (t : ℂ) / 2 * I)).re - Real.log π) / 2 := (rfl)
 
-/-- The Riemann–Siegel theta function vanishes at `0`. -/
+/-- The Riemann–Siegel theta function vanishes at $`0`. -/
 @[simp]
 theorem riemannSiegelTheta_zero : riemannSiegelTheta 0 = 0 := by
   rw [riemannSiegelTheta_def, intervalIntegral.integral_same]
@@ -79,7 +86,8 @@ private theorem one_quarter_add_div_two_mul_I (T : ℝ) :
   push_cast
   ring
 
-/-- `T ↦ Im log Γ(1/4 + iT/2) - (T/2) log π` has derivative `(Re ψ(1/4 + iT/2) - log π) / 2`. -/
+/-- $`T \mapsto \operatorname{Im} \log \Gamma(1/4 + iT/2) - (T/2) \log \pi` has derivative
+$`(\operatorname{Re} \psi(1/4 + iT/2) - \log \pi) / 2`. -/
 private theorem hasDerivAt_im_logGamma_sub (T : ℝ) :
     HasDerivAt (fun T : ℝ ↦ (logGamma (1 / 4 + (T : ℂ) / 2 * I)).im - T / 2 * Real.log π)
       (((digamma (1 / 4 + (T : ℂ) / 2 * I)).re - Real.log π) / 2) T := by
@@ -91,9 +99,9 @@ private theorem hasDerivAt_im_logGamma_sub (T : ℝ) :
   convert him using 1
   ring
 
-/-- **`ϑ` is the continuous argument of `Γ(1/4 + iT/2)` minus `(T/2) log π`.** With the branch
-`TauCeti.logGamma` of `log Γ` on the slit plane, real on the positive axis,
-`ϑ(T) = Im log Γ(1/4 + iT/2) - (T/2) log π`. -/
+/-- *$`\vartheta` is the continuous argument of $`\Gamma(1/4 + iT/2)` minus $`(T/2) \log \pi`.* With
+the branch {name}`TauCeti.logGamma` of $`\log \Gamma` on the slit plane, real on the positive axis,
+$`\vartheta(T) = \operatorname{Im} \log \Gamma(1/4 + iT/2) - (T/2) \log \pi`. -/
 theorem riemannSiegelTheta_eq_im_logGamma_sub (T : ℝ) :
     riemannSiegelTheta T = (logGamma (1 / 4 + (T : ℂ) / 2 * I)).im - T / 2 * Real.log π := by
   rw [riemannSiegelTheta_def]
@@ -113,14 +121,14 @@ theorem riemannSiegelTheta_eq_im_logGamma_sub (T : ℝ) :
   ring
 
 /-- The derivative of the Riemann–Siegel theta function:
-`ϑ'(T) = (Re ψ(1/4 + iT/2) - log π) / 2`. -/
+$`\vartheta'(T) = (\operatorname{Re} \psi(1/4 + iT/2) - \log \pi) / 2`. -/
 theorem hasDerivAt_riemannSiegelTheta (T : ℝ) :
     HasDerivAt riemannSiegelTheta
       (((digamma (1 / 4 + (T : ℂ) / 2 * I)).re - Real.log π) / 2) T := by
   rw [funext riemannSiegelTheta_eq_im_logGamma_sub]
   exact hasDerivAt_im_logGamma_sub T
 
-/-- The derivative of the Riemann–Siegel theta function, as a value of `deriv`. -/
+/-- The derivative of the Riemann–Siegel theta function, as a value of {name}`deriv`. -/
 theorem deriv_riemannSiegelTheta (T : ℝ) :
     deriv riemannSiegelTheta T = ((digamma (1 / 4 + (T : ℂ) / 2 * I)).re - Real.log π) / 2 :=
   (hasDerivAt_riemannSiegelTheta T).deriv
@@ -144,8 +152,8 @@ theorem riemannSiegelTheta_neg (T : ℝ) : riemannSiegelTheta (-T) = -riemannSie
     logGamma_conj (Complex.mem_slitPlane_iff.mpr (Or.inl (by simp))), conj_im]
   ring
 
-/-- **`ϑ(t)` is an argument of `Γℝ(1/2 + it)`:**
-`Γℝ(1/2 + it) = |Γℝ(1/2 + it)| e^{iϑ(t)}`. -/
+/-- *$`\vartheta(t)` is an argument of $`\Gamma_\mathbb{R}(1/2 + it)`:*
+$`\Gamma_\mathbb{R}(1/2 + it) = |\Gamma_\mathbb{R}(1/2 + it)| e^{i\vartheta(t)}`. -/
 theorem Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta (t : ℝ) :
     Gammaℝ (1 / 2 + t * I) = ‖Gammaℝ (1 / 2 + t * I)‖ * exp (riemannSiegelTheta t * I) := by
   set z : ℂ := 1 / 4 + (t : ℂ) / 2 * I
@@ -171,9 +179,9 @@ theorem Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta (t : ℝ) :
     _ = ‖Gammaℝ (1 / 2 + t * I)‖ * exp (riemannSiegelTheta t * I) := by
       rw [hw, ← hG]
 
-/-- **Uniqueness of the normalized phase.** A continuous real function `f` with
-`Γℝ(1/2 + it) = |Γℝ(1/2 + it)| e^{i f(t)}` for all `t` and `f(0) = 0` is the Riemann–Siegel theta
-function. -/
+/-- *Uniqueness of the normalized phase.* A continuous real function {lean}`f` with
+$`\Gamma_\mathbb{R}(1/2 + it) = |\Gamma_\mathbb{R}(1/2 + it)| e^{i f(t)}` for all $`t` and
+$`f(0) = 0` is the Riemann–Siegel theta function. -/
 theorem eq_riemannSiegelTheta_of_continuous_normalized_phase {f : ℝ → ℝ}
     (hf : Continuous f)
     (hphase : ∀ t : ℝ, Gammaℝ (1 / 2 + t * I) = ‖Gammaℝ (1 / 2 + t * I)‖ * exp (f t * I))

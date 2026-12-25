@@ -8,45 +8,50 @@ module
 public import TauCeti.NumberTheory.LocalField.Norm.Basic
 public import TauCeti.RingTheory.Norm.Quadratic
 import Mathlib.RingTheory.Valuation.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit norms of a quadratic extension in an integral basis
 
-Let `L/K` be a quadratic extension of nonarchimedean local fields, and let `(1, ω)` be a basis
-of the ring of integers `𝒪[L]` over `𝒪[K]`. Put `T = Tr(ω)` and `N = N(ω)`. Both lie in
-`𝒪[K]`, and the norm of `X + Y ω` is the binary form `X² + T X Y + N Y²`. This file shows that
-the elements of `K` of valuation zero that are norms from `L` are exactly the elements
+Let $`L/K` be a quadratic extension of nonarchimedean local fields, and let $`(1, \omega)` be a
+basis of the ring of integers $`\mathcal{O}[L]` over $`\mathcal{O}[K]`. Put
+$`T = \operatorname{Tr}(\omega)` and $`N = N(\omega)`. Both lie in $`\mathcal{O}[K]`, and the norm
+of $`X + Y \omega` is the binary form $`X^2 + T X Y + N Y^2`. This file shows that the elements of
+$`K` of valuation zero that are norms from $`L` are exactly the elements
 
-```text
+```
 u² (1 + T t + N t²)    and    u² (N + T t + t²),    u ∈ 𝒪[K]ˣ, t ∈ 𝒪[K]
 ```
 
-of valuation zero: they are the norms of `u + u t ω` and of `u t + u ω`, and every norm of
-valuation zero is the norm of a unit of `𝒪[L]` one of whose two coordinates is a unit.
+of valuation zero: they are the norms of $`u + u t \omega` and of $`u t + u \omega`, and every norm
+of valuation zero is the norm of a unit of $`\mathcal{O}[L]` one of whose two coordinates is a unit.
 
-The basis must be a basis of the maximal order `𝒪[L]`, not of a suborder such as
-`𝒪[K][√a]`, which in residue characteristic two is in general strictly smaller. The theorem
-holds in every residue characteristic and for ramified and unramified `L/K` alike. It reduces
-the unit part of the norm group of `L/K` to the unit values of one binary quadratic form over
-`𝒪[K]`, which is how the norm index of a quadratic extension is computed by hand. For a
-uniformizer `a` the Eisenstein basis `(1, √a)` has `T = 0` and `N = -a`, and the first family is
-the description `u² (1 - a t²)` of `TauCeti.mem_quadraticNormSubgroup_iff_of_isUniformizer`.
+The basis must be a basis of the maximal order $`\mathcal{O}[L]`, not of a suborder such as
+$`\mathcal{O}[K][\sqrt{a}]`, which in residue characteristic two is in general strictly smaller. The
+theorem holds in every residue characteristic and for ramified and unramified $`L/K` alike. It
+reduces the unit part of the norm group of $`L/K` to the unit values of one binary quadratic form
+over $`\mathcal{O}[K]`, which is how the norm index of a quadratic extension is computed by hand.
+For a uniformizer $`a` the Eisenstein basis $`(1, \sqrt{a})` has $`T = 0` and $`N = -a`, and the
+first family is the description $`u^2 (1 - a t^2)` of
+{name (scope := "TauCeti.NumberTheory.LocalField.QuadraticForm.Norm.Uniformizer")}`TauCeti.mem_quadraticNormSubgroup_iff_of_isUniformizer`.
 
-The generators of such bases are typically of the form `(x - b)/s` for a square root `x ∉ K`
-of `a ∈ K`. When `2b = s t` and `b² - a = s² c` with `t, c ∈ 𝒪[K]`, this element is integral,
-with trace `-t` and norm `c`.
+The generators of such bases are typically of the form $`(x - b)/s` for a square root $`x \notin K`
+of $`a \in K`. When $`2b = s t` and $`b^2 - a = s^2 c` with $`t, c \in \mathcal{O}[K]`, this element
+is integral, with trace $`-t` and norm $`c`.
 
 ## Main results
 
-* `TauCeti.exists_integerRing_eq_div_of_sq_eq`: the element `(x - b)/s` above lies in `𝒪[L]`,
-  with trace `-t` and norm `c`.
-* `Module.Basis.exists_norm_eq_iff_of_integerRing`: the unit norms are exactly the two
+* {forward}`TauCeti.exists_integerRing_eq_div_of_sq_eq`: the element $`(x - b)/s` above lies in
+  $`\mathcal{O}[L]`, with trace $`-t` and norm $`c`.
+* {forward}`Module.Basis.exists_norm_eq_iff_of_integerRing`: the unit norms are exactly the two
   families above.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter V, §3.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter V, §3.
 -/
 
 public section
@@ -59,8 +64,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
   [Algebra K L] [ValuativeExtension K L] [Algebra.IsQuadraticExtension K L]
 
 open Polynomial in
-/-- If `x ∉ K` is a square root of `a`, `2b = s t` and `b² - a = s² c` with `t, c ∈ 𝒪[K]`, then
-`(x - b)/s` lies in `𝒪[L]`, with trace `-t` and norm `c`. -/
+/-- If $`x \notin K` is a square root of {lean}`a`, $`2b = s t` and $`b^2 - a = s^2 c` with
+$`t, c \in \mathcal{O}[K]`, then $`(x - b)/s` lies in $`\mathcal{O}[L]`, with trace $`-t` and norm
+{lean}`c`. -/
 theorem exists_integerRing_eq_div_of_sq_eq {x : L} {a b s : K} {t c : 𝒪[K]}
     (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L a)
     (ht : 2 * b = s * t) (hbc : b ^ 2 - a = s ^ 2 * c) :
@@ -103,15 +109,16 @@ end TauCeti
 
 namespace Module.Basis
 
-/-- Dividing a binary form by the square of a unit coordinate `u`: the value
-`p u² + T u y + q y²` is `u² (p + T t + q t²)` for `t = y u⁻¹`. -/
+/-- Dividing a binary form by the square of a unit coordinate {lean}`u`: the value
+$`p u^2 + T u y + q y^2` is $`u^2 (p + T t + q t^2)` for $`t = y u^{-1}`. -/
 private lemma unit_sq_mul {R : Type*} [CommRing R] (u : Rˣ) (p q T y : R) :
     p * u ^ 2 + T * u * y + q * y ^ 2 = u ^ 2 * (p + T * (y * ↑u⁻¹) + q * (y * ↑u⁻¹) ^ 2) := by
   linear_combination (-(T * u * y) - q * y ^ 2 * (u * ↑u⁻¹ + 1)) * u.mul_inv
 
-/-- A unit value of the binary form `x² + x y T + y² N` over a local ring lies in one of the
-families `u² (1 + T t + N t²)` and `u² (N + T t + t²)`. One of `x` and `y` is a unit, since
-otherwise the value lies in the maximal ideal, and dividing by its square gives the family. -/
+/-- A unit value of the binary form $`x^2 + x y T + y^2 N` over a local ring lies in one of the
+families $`u^2 (1 + T t + N t^2)` and $`u^2 (N + T t + t^2)`. One of {lean}`x` and {lean}`y` is a
+unit, since otherwise the value lies in the maximal ideal, and dividing by its square gives the
+family. -/
 private lemma exists_eq_of_isUnit_normForm {R : Type*} [CommRing R] [IsLocalRing R] {x y : R}
     (T N : R) (h : IsUnit (x ^ 2 + x * y * T + y ^ 2 * N)) :
     ∃ (u : Rˣ) (t : R), x ^ 2 + x * y * T + y ^ 2 * N = u ^ 2 * (1 + T * t + N * t ^ 2) ∨
@@ -131,10 +138,11 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
-/-- **Unit norms in an integral basis** (O'Meara §63A). Let `B` be a basis of `𝒪[L]` over
-`𝒪[K]` with `B 0 = 1`, and write `ω = B 1`, `T = Tr(ω)` and `N = N(ω)`. An element `b` of `K`
-of valuation zero is a norm from `L` exactly when `b = u² (1 + T t + N t²)` or
-`b = u² (N + T t + t²)` for a unit `u` and an element `t` of `𝒪[K]`. -/
+/-- *Unit norms in an integral basis* (O'Meara §63A). Let {lean}`B` be a basis of $`\mathcal{O}[L]`
+over $`\mathcal{O}[K]` with {lean}`B 0 = 1`, and write $`\omega = B 1`,
+$`T = \operatorname{Tr}(\omega)` and $`N = N(\omega)`. An element {lean}`b` of {lean}`K` of
+valuation zero is a norm from {lean}`L` exactly when $`b = u^2 (1 + T t + N t^2)` or
+$`b = u^2 (N + T t + t^2)` for a unit $`u` and an element $`t` of $`\mathcal{O}[K]`. -/
 theorem exists_norm_eq_iff_of_integerRing (B : Module.Basis (Fin 2) 𝒪[K] 𝒪[L])
     (hB : B 0 = 1) {b : K} (hb : valuation K b = 1) :
     (∃ z : L, Algebra.norm K z = b) ↔

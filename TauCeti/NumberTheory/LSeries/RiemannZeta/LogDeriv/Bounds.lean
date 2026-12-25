@@ -16,48 +16,61 @@ import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landau upper bounds for the logarithmic derivative of the Riemann zeta function
 
-For `1 ≤ |Im s|` and `1 ≤ Re s ≤ 9 / 8`, the Euler–Maclaurin bound
-`‖riemannZeta s‖ ≤ ‖s - 1‖⁻¹ + 1 + ‖s‖ / Re s` (`TauCeti.norm_riemannZeta_le_of_re_pos`) controls
-`ζ` on the disc of radius `1 / 2` centred at `9 / 8 + i t`, away from its pole at `s = 1`. Landau's
-local logarithmic-derivative lemma then gives an upper bound `A * log (|t| + 3)` for
-`-Re (ζ′/ζ)`, with an absolute constant `A > 0`, while retaining divisor-weighted zero terms
-over any finite set `S` (only zeros in `S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)`
+For $`1 \le |\operatorname{Im} s|` and $`1 \le \operatorname{Re} s \le 9 / 8`, the Euler–Maclaurin
+bound $`\|\zeta(s)\| \le \|s - 1\|^{-1} + 1 + \|s\| / \operatorname{Re} s`
+({name}`TauCeti.norm_riemannZeta_le_of_re_pos`) controls $`\zeta` on the disc of radius $`1 / 2`
+centred at $`9 / 8 + i t`, away from its pole at $`s = 1`. Landau's local logarithmic-derivative
+lemma then gives an upper bound $`A \cdot \log (|t| + 3)` for $`-\operatorname{Re} (\zeta'/\zeta)`,
+with an absolute constant $`A > 0`, while retaining divisor-weighted zero terms over any finite set
+$`S` (only zeros in $`S \cap \operatorname{closedBall}((9 / 8 : \mathbb{R}) + t \cdot I, 1 / 4)`
 contribute).
 
-Extending past `Re s = 9 / 8` via the Dirichlet series at `9 / 8` drops the retained-zero sum and
-bounds only `-Re (ζ′/ζ)` across `1 ≤ Re s` (`1 ≤ |Im s|`). Absorbing the single-zero reciprocal
-`(σ - ρ.re)⁻¹` outside the local range `1 ≤ σ ≤ 9 / 8`, `7 / 8 ≤ ρ.re` gives the uniform
-single-zero bound for all `σ ≥ 1` and every zero `ρ` of `riemannZeta` with `1 ≤ |ρ.im|`.
-Combining the `1 ≤ |Im s|` bound with the regularized pole bound near `s = 1` on
-`[1, 9 / 8] × [-1, 1]` yields the `(2 |Im s|)⁻¹ + B log (|Im s| + 3)` bound for all `1 ≤ Re s`
-and `Im s ≠ 0`.
+Extending past $`\operatorname{Re} s = 9 / 8` via the Dirichlet series at $`9 / 8` drops the
+retained-zero sum and bounds only $`-\operatorname{Re} (\zeta'/\zeta)` across
+$`1 \le \operatorname{Re} s` ($`1 \le |\operatorname{Im} s|`). Absorbing the single-zero reciprocal
+{forward_lean (ns := TauCeti)}`((σ : ℝ) - (ρ : ℂ).re)⁻¹` outside the local range
+$`1 \le \sigma \le 9 / 8`, {forward_lean (ns := TauCeti)}`7 / 8 ≤ (ρ : ℂ).re` gives the uniform
+single-zero bound for all $`\sigma \ge 1` and every zero $`\rho` of {name}`riemannZeta` with
+{forward_lean}`1 ≤ |(ρ : ℂ).im|`. Combining the $`1 \le |\operatorname{Im} s|` bound with the
+regularized pole bound near $`s = 1` on $`[1, 9 / 8] \times [-1, 1]` yields the
+$`(2 |\operatorname{Im} s|)^{-1} + B \log (|\operatorname{Im} s| + 3)` bound for all
+$`1 \le \operatorname{Re} s` and $`\operatorname{Im} s \ne 0`.
 
 ## Main results
 
-* `TauCeti.exists_neg_re_logDeriv_riemannZeta_add_sum_le`: retained-zero Landau upper bound for
-  `-Re (ζ′/ζ)` on `1 ≤ Re s ≤ 9 / 8`, `1 ≤ |Im s|`, retaining zeros in
-  `S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)`.
-* `TauCeti.exists_neg_re_logDeriv_riemannZeta_le`: the signed upper bound
-  `-Re (ζ′/ζ(s)) ≤ A * log (|Im s| + 3)` with an absolute constant `A > 0`, uniformly for
-  `1 ≤ Re s` and `1 ≤ |Im s|`, with no retained-zero sum.
-* `TauCeti.exists_neg_re_logDeriv_riemannZeta_add_sub_inv_le`: uniform single-zero bound for
-  `-Re (ζ′/ζ(σ + ρ.im * I)) + (σ - ρ.re)⁻¹` for all `1 ≤ σ` and every zero `ρ` with `1 ≤ |ρ.im|`.
-* `TauCeti.exists_neg_re_logDeriv_riemannZeta_le_inv_add_mul_log_of_im_ne_zero`:
-  `-Re (ζ′/ζ(s)) ≤ (2 |Im s|)⁻¹ + B log (|Im s| + 3)` uniformly for `1 ≤ Re s` and `Im s ≠ 0`.
-* `TauCeti.neg_re_logDeriv_riemannZeta_le`: for every `t₀ > 1`, the two inputs
-  `-Re (ζ′/ζ)(1 + δ + 2 i t) ≤ C log |t|` and
-  `-Re (ζ′/ζ)(1 + δ + i t) ≤ -1 / (1 + δ - β) + C log |t|` (at a zero `β + i t`) of the 3-4-1
-  argument at height `|t| ≥ t₀` (Davenport §13), for every `δ ≥ 0`. Its statement follows
-  chrisflav's PR https://github.com/TauCetiProject/TauCeti/pull/45143.
+* {forward}`TauCeti.exists_neg_re_logDeriv_riemannZeta_add_sum_le`: retained-zero Landau upper bound
+  for $`-\operatorname{Re} (\zeta'/\zeta)` on $`1 \le \operatorname{Re} s \le 9 / 8`,
+  $`1 \le |\operatorname{Im} s|`, retaining zeros in
+  $`S \cap \operatorname{closedBall}((9 / 8 : \mathbb{R}) + t \cdot I, 1 / 4)`.
+* {forward}`TauCeti.exists_neg_re_logDeriv_riemannZeta_le`: the signed upper bound
+  $`-\operatorname{Re} (\zeta'/\zeta(s)) \le A \cdot \log (|\operatorname{Im} s| + 3)` with an
+  absolute constant $`A > 0`, uniformly for $`1 \le \operatorname{Re} s` and
+  $`1 \le |\operatorname{Im} s|`, with no retained-zero sum.
+* {forward}`TauCeti.exists_neg_re_logDeriv_riemannZeta_add_sub_inv_le`: uniform single-zero bound
+  for
+  $`-\operatorname{Re} (\zeta'/\zeta(\sigma + \operatorname{Im} \rho \cdot I)) + (\sigma - \operatorname{Re} \rho)^{-1}`
+  for all $`1 \le \sigma` and every zero $`\rho` with {forward_lean}`1 ≤ |(ρ : ℂ).im|`.
+* {forward}`TauCeti.exists_neg_re_logDeriv_riemannZeta_le_inv_add_mul_log_of_im_ne_zero`:
+  $`-\operatorname{Re} (\zeta'/\zeta(s)) \le (2 |\operatorname{Im} s|)^{-1} + B \log (|\operatorname{Im} s| + 3)`
+  uniformly for $`1 \le \operatorname{Re} s` and $`\operatorname{Im} s \ne 0`.
+* {forward}`TauCeti.neg_re_logDeriv_riemannZeta_le`: for every $`t_0 > 1`, the two inputs
+  $`-\operatorname{Re} (\zeta'/\zeta)(1 + \delta + 2 i t) \le C \log |t|` and
+  $`-\operatorname{Re} (\zeta'/\zeta)(1 + \delta + i t) \le -1 / (1 + \delta - \beta) + C \log |t|`
+  (at a zero $`\beta + i t`) of the 3-4-1 argument at height $`|t| \ge t_0` (Davenport §13), for
+  every $`\delta \ge 0`. Its statement follows chrisflav's PR
+  https://github.com/TauCetiProject/TauCeti/pull/45143.
 
 ## References
 
-* Michael Stoll, David Loeffler, and Terence Tao, `riemannZeta_ne_zero_of_one_le_re` in
-  `Mathlib.NumberTheory.LSeries.Nonvanishing`.
+* Michael Stoll, David Loeffler, and Terence Tao, {name}`riemannZeta_ne_zero_of_one_le_re` in
+  {module}`Mathlib.NumberTheory.LSeries.Nonvanishing`.
 -/
 
 public section
@@ -66,11 +79,11 @@ open Complex DirichletCharacter Metric Set
 
 namespace TauCeti
 
-/-- **Retained-zero Landau upper bound for `-Re (ζ′/ζ)`.** There is an absolute constant `A > 0`
-such that for `1 ≤ σ ≤ 9 / 8`, `1 ≤ |t|`, and any finite set `S : Finset ℂ`, retaining the
-divisor-weighted zero terms over `S` (where only zeros in
-`S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)` contribute) gives an `A * Real.log (|t| + 3)`
-upper bound. -/
+/-- *Retained-zero Landau upper bound for $`-\operatorname{Re} (\zeta'/\zeta)`.* There is an
+absolute constant $`A > 0` such that for $`1 \le \sigma \le 9 / 8`, $`1 \le |t|`, and any finite set
+$`S` of type {lean}`Finset ℂ`, retaining the divisor-weighted zero terms over $`S` (where only zeros
+in {forward_lean}`S ∩ closedBall ((9 / 8 : ℝ) + t * I) (1 / 4)` contribute) gives an
+{forward_lean}`A * Real.log (|t| + 3)` upper bound. -/
 theorem exists_neg_re_logDeriv_riemannZeta_add_sum_le :
     ∃ A : ℝ, 0 < A ∧ ∀ {σ t : ℝ}, 1 ≤ σ → σ ≤ 9 / 8 → 1 ≤ |t| → ∀ S : Finset ℂ,
       -(logDeriv riemannZeta (σ + t * I)).re +
@@ -110,9 +123,10 @@ theorem exists_neg_re_logDeriv_riemannZeta_add_sum_le :
     _ ≤ 2 + 1 + (|t| + 3) / (5 / 8) := by gcongr
     _ ≤ 3 * (|t| + 3) := by linarith
 
-/-- **Upper bound for `-Re (ζ′/ζ)` away from the real axis.** There is an absolute constant `A > 0`
-such that `-(logDeriv riemannZeta s).re ≤ A * Real.log (|s.im| + 3)` whenever `1 ≤ s.re` and
-`1 ≤ |s.im|` (with no retained-zero sum). -/
+/-- *Upper bound for $`-\operatorname{Re} (\zeta'/\zeta)` away from the real axis.* There is an
+absolute constant $`A > 0` such that
+{forward_lean}`-(logDeriv riemannZeta s).re ≤ A * Real.log (|s.im| + 3)` whenever
+{forward_lean}`1 ≤ (s : ℂ).re` and {forward_lean}`1 ≤ |(s : ℂ).im|` (with no retained-zero sum). -/
 theorem exists_neg_re_logDeriv_riemannZeta_le :
     ∃ A : ℝ, 0 < A ∧ ∀ {s : ℂ}, 1 ≤ s.re → 1 ≤ |s.im| →
       -(logDeriv riemannZeta s).re ≤ A * Real.log (|s.im| + 3) := by
@@ -127,10 +141,11 @@ theorem exists_neg_re_logDeriv_riemannZeta_le :
       (Real.log_le_log (by norm_num) (by linarith [abs_nonneg s.im])) fun hs9 ↦ by
         simpa [LFunction_modOne_eq, re_add_im s] using h hs hs9 ht ∅
 
-/-- **Single-zero Landau upper bound for `-Re (ζ′/ζ)` away from the real axis.** There is an
-absolute constant `A > 0` such that for every `σ ≥ 1` and every zero `ρ` of `riemannZeta` with
-`1 ≤ |ρ.im|`,
-`-(logDeriv riemannZeta (σ + ρ.im * I)).re + (σ - ρ.re)⁻¹ ≤ A * Real.log (|ρ.im| + 3)`. -/
+/-- *Single-zero Landau upper bound for $`-\operatorname{Re} (\zeta'/\zeta)` away from the real
+axis.* There is an absolute constant $`A > 0` such that for every $`\sigma \ge 1` and every zero
+$`\rho` of {name}`riemannZeta` with {forward_lean}`1 ≤ |(ρ : ℂ).im|`,
+{forward_lean}`-(logDeriv riemannZeta ((σ : ℝ) + (ρ : ℂ).im * I)).re + (σ - ρ.re)⁻¹ ≤ (A : ℝ) * Real.log (|ρ.im| + 3)`.
+-/
 theorem exists_neg_re_logDeriv_riemannZeta_add_sub_inv_le :
     ∃ A : ℝ, 0 < A ∧ ∀ {σ : ℝ} {ρ : ℂ}, 1 ≤ σ → 1 ≤ |ρ.im| → riemannZeta ρ = 0 →
       -(logDeriv riemannZeta (σ + ρ.im * I)).re + (σ - ρ.re)⁻¹ ≤
@@ -151,10 +166,10 @@ theorem exists_neg_re_logDeriv_riemannZeta_add_sub_inv_le :
     (fun hσ9 ↦ hsum hσ1 hσ9 ht {ρ})
     (by simpa using hle (s := σ + ρ.im * I) (by simp [hσ1]) (by simpa using ht))
 
-/-- **Upper bound for `-Re (ζ′/ζ)` across the closed half-plane `1 ≤ Re s` off the real axis.**
-There is an absolute constant `B > 0` such that
-`-(logDeriv riemannZeta s).re ≤ (2 * |s.im|)⁻¹ + B * Real.log (|s.im| + 3)` whenever `1 ≤ s.re`
-and `s.im ≠ 0`. -/
+/-- *Upper bound for $`-\operatorname{Re} (\zeta'/\zeta)` across the closed half-plane
+$`1 \le \operatorname{Re} s` off the real axis.* There is an absolute constant $`B > 0` such that
+{forward_lean}`-(logDeriv riemannZeta s).re ≤ (2 * |s.im|)⁻¹ + B * Real.log (|s.im| + 3)` whenever
+{forward_lean}`1 ≤ (s : ℂ).re` and {forward_lean}`(s : ℂ).im ≠ 0`. -/
 theorem exists_neg_re_logDeriv_riemannZeta_le_inv_add_mul_log_of_im_ne_zero :
     ∃ B : ℝ, 0 < B ∧ ∀ {s : ℂ}, 1 ≤ s.re → s.im ≠ 0 →
       -(logDeriv riemannZeta s).re ≤ (2 * |s.im|)⁻¹ + B * Real.log (|s.im| + 3) := by
@@ -191,11 +206,12 @@ theorem exists_neg_re_logDeriv_riemannZeta_le_inv_add_mul_log_of_im_ne_zero :
       exact norm_logDeriv_riemannZeta_le_of_le_re (by norm_num) hs9.le
     linarith
 
-/-- **3-4-1 inputs for `-Re (ζ′/ζ)` at height `t`.** For every `t₀ > 1` there is `C`
-such that, for `δ ≥ 0` and `|t| ≥ t₀`, `-Re (ζ′/ζ)(1 + δ + 2it) ≤ C log |t|`, and
-`-Re (ζ′/ζ)(1 + δ + it) ≤ -1 / (1 + δ - β) + C log |t|` whenever `β + it` is a zero of `ζ`: the
-two inputs of the 3-4-1 argument at height `t` (Davenport §13). The threshold keeps `log |t|`
-positive. -/
+/-- *3-4-1 inputs for $`-\operatorname{Re} (\zeta'/\zeta)` at height $`t`.* For every $`t_0 > 1`
+there is $`C` such that, for $`\delta \ge 0` and $`|t| \ge t_0`,
+$`-\operatorname{Re} (\zeta'/\zeta)(1 + \delta + 2it) \le C \log |t|`, and
+$`-\operatorname{Re} (\zeta'/\zeta)(1 + \delta + it) \le -1 / (1 + \delta - \beta) + C \log |t|`
+whenever $`\beta + it` is a zero of $`\zeta`: the two inputs of the 3-4-1 argument at height $`t`
+(Davenport §13). The threshold keeps $`\log |t|` positive. -/
 theorem neg_re_logDeriv_riemannZeta_le (t₀ : ℝ) (ht₀ : 1 < t₀) :
     ∃ C : ℝ, ∀ δ : ℝ, 0 ≤ δ → ∀ t : ℝ, t₀ ≤ |t| →
       -(logDeriv riemannZeta (1 + δ + 2 * t * I)).re ≤ C * Real.log |t| ∧

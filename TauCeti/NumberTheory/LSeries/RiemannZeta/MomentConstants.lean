@@ -14,54 +14,60 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.NumberTheory.SumPrimeReciprocals
 import TauCeti.NumberTheory.EulerProduct.ZetaTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic and Barnes factors of the zeta moment conjecture
 
-For real `k`, the Keating–Snaith conjecture predicts
-`∫₀ᵀ |ζ(1/2 + it)|^(2k) dt ∼ a(k) g(k) T (log T)^(k²)`, with an arithmetic factor `a(k)` and a
-random-matrix factor `g(k)`. This file defines both constants and proves the facts about them
-that hold unconditionally: `a(k)` is positive for every real `k` and `g(k)` is positive for
-`k > -1/2`, and they take the predicted values in the cases `k = 1, 2` where the moments are known.
+For real $`k`, the Keating–Snaith conjecture predicts
+$`\int_0^T |\zeta(1/2 + it)|^{2k} \, dt \sim a(k) g(k) T (\log T)^{k^2}`, with an arithmetic factor
+$`a(k)` and a random-matrix factor $`g(k)`. This file defines both constants and proves the facts
+about them that hold unconditionally: $`a(k)` is positive for every real $`k` and $`g(k)` is
+positive for $`k > -1/2`, and they take the predicted values in the cases $`k = 1, 2` where the
+moments are known.
 
-Write `c_k(j) = (k)_j / j!` for the coefficients of `(1 - x)⁻ᵏ = ∑ c_k(j) xʲ`; this is Mathlib's
-`Ring.multichoose k j`. The local series `∑ c_k(j)² xʲ` is the Gauss hypergeometric function
-`₂F₁(k, k; 1; x)` (`TauCeti.hasSum_multichoose_sq_mul_pow`), and the arithmetic
-factor is the Euler product
-`a(k) = ∏_p (1 - 1/p)^(k²) ₂F₁(k, k; 1; 1/p)`.
-Since `₂F₁(k, k; 1; x) = 1 + k² x + O(x²)`, the first-order terms cancel in each local factor,
-so the logarithms of the local factors are `O(p⁻²)`. The product therefore converges
-unconditionally, for every real `k`, to a positive number. The random-matrix factor is the
-Barnes quotient `g(k) = G(k + 1)² / G(2k + 1)`, a real number because `G` is real on the real
-axis, and positive for `k > -1/2`.
+Write $`c_k(j) = (k)_j / j!` for the coefficients of $`(1 - x)^{-k} = \sum c_k(j) x^j`; this is
+Mathlib's {name}`Ring.multichoose` applied to $`k` and $`j`. The local series $`\sum c_k(j)^2 x^j`
+is the Gauss hypergeometric function $`{}_2F_1(k, k; 1; x)`
+({name}`TauCeti.hasSum_multichoose_sq_mul_pow`), and the arithmetic factor is the Euler product
+$`a(k) = \prod_p (1 - 1/p)^{k^2} \, {}_2F_1(k, k; 1; 1/p)`. Since
+$`{}_2F_1(k, k; 1; x) = 1 + k^2 x + O(x^2)`, the first-order terms cancel in each local factor, so
+the logarithms of the local factors are $`O(p^{-2})`. The product therefore converges
+unconditionally, for every real $`k`, to a positive number. The random-matrix factor is the Barnes
+quotient $`g(k) = G(k + 1)^2 / G(2k + 1)`, a real number because $`G` is real on the real axis, and
+positive for $`k > -1/2`.
 
 ## Main definitions
 
-* `TauCeti.zetaMomentLocalFactor k x = (1 - x)^(k²) ₂F₁(k, k; 1; x)`: the local factor, evaluated
-  at `x = 1/p`.
-* `TauCeti.zetaMomentArithmeticFactor k`: the arithmetic factor `a(k)`, an unordered product over
-  the primes.
-* `TauCeti.zetaMomentBarnesFactor k`: the Barnes factor `g(k)`, the real part of
-  `G(k + 1)² / G(2k + 1)`.
+* {forward_lean}`TauCeti.zetaMomentLocalFactor k x`, equal to
+  $`(1 - x)^{k^2} \, {}_2F_1(k, k; 1; x)`: the local factor, evaluated at $`x = 1/p`.
+* {forward_lean}`TauCeti.zetaMomentArithmeticFactor k`: the arithmetic factor $`a(k)`, an unordered
+  product over the primes.
+* {forward_lean}`TauCeti.zetaMomentBarnesFactor k`: the Barnes factor $`g(k)`, the real part of
+  $`G(k + 1)^2 / G(2k + 1)`.
 
 ## Main results
 
-* `TauCeti.zetaMomentLocalFactor_def`: the local factor is `(1 - x)^(k²) ₂F₁(k, k; 1; x)`.
-* `TauCeti.hasProd_zetaMomentArithmeticFactor`, `TauCeti.zetaMomentArithmeticFactor_pos`: the
-  Euler product converges unconditionally and `a(k) > 0`, for every real `k`.
-* `TauCeti.zetaMomentArithmeticFactor_one`, `TauCeti.zetaMomentArithmeticFactor_two`:
-  `a(1) = 1` and `a(2) = 1/ζ(2) = 6/π²`.
-* `TauCeti.ofReal_zetaMomentBarnesFactor`, `TauCeti.zetaMomentBarnesFactor_pos`: the Barnes
-  quotient is real, and positive for `k > -1/2`.
-* `TauCeti.zetaMomentBarnesFactor_natCast`: `g(n) = ∏_{j < n} j! / (j + n)!` for `n : ℕ`, so
-  `g(1) = 1`, `g(2) = 1/12` and `g(3) = 1/8640`.
-* `TauCeti.zetaMomentArithmeticFactor_two_mul_zetaMomentBarnesFactor_two`:
-  `a(2) g(2) = 1/(2π²)`, the leading coefficient of the fourth moment.
+* {forward}`TauCeti.zetaMomentLocalFactor_def`: the local factor is
+  $`(1 - x)^{k^2} \, {}_2F_1(k, k; 1; x)`.
+* {forward}`TauCeti.hasProd_zetaMomentArithmeticFactor`,
+  {forward}`TauCeti.zetaMomentArithmeticFactor_pos`: the Euler product converges unconditionally and
+  $`a(k) > 0`, for every real $`k`.
+* {forward}`TauCeti.zetaMomentArithmeticFactor_one`,
+  {forward}`TauCeti.zetaMomentArithmeticFactor_two`: $`a(1) = 1` and $`a(2) = 1/\zeta(2) = 6/\pi^2`.
+* {forward}`TauCeti.ofReal_zetaMomentBarnesFactor`, {forward}`TauCeti.zetaMomentBarnesFactor_pos`:
+  the Barnes quotient is real, and positive for $`k > -1/2`.
+* {forward}`TauCeti.zetaMomentBarnesFactor_natCast`: $`g(n) = \prod_{j < n} j! / (j + n)!` for
+  $`n : \mathbb{N}`, so $`g(1) = 1`, $`g(2) = 1/12` and $`g(3) = 1/8640`.
+* {forward}`TauCeti.zetaMomentArithmeticFactor_two_mul_zetaMomentBarnesFactor_two`:
+  $`a(2) g(2) = 1/(2\pi^2)`, the leading coefficient of the fourth moment.
 
 ## References
 
-* J. P. Keating and N. C. Snaith, *Random matrix theory and `ζ(1/2 + it)`*, Comm. Math. Phys.
-  **214** (2000), 57–89, equations (4)–(6) and (15)–(19).
+* J. P. Keating and N. C. Snaith, _Random matrix theory and $`\zeta(1/2 + it)`_, Comm. Math. Phys.
+  *214* (2000), 57–89, equations (4)–(6) and (15)–(19).
 -/
 
 public section
@@ -73,26 +79,27 @@ namespace TauCeti
 
 /-! ### The local factors -/
 
-/-- The local factor `(1 - x)^(k²) ₂F₁(k, k; 1; x)` of the arithmetic factor of the zeta moment
-conjecture. At `x = 1/p` it is `(1 - 1/p)^(k²) ∑_j c_k(j)² p⁻ʲ`, where `c_k(j) = (k)_j / j!`. -/
+/-- The local factor $`(1 - x)^{k^2} \, {}_2F_1(k, k; 1; x)` of the arithmetic factor of the zeta
+moment conjecture. At $`x = 1/p` it is $`(1 - 1/p)^{k^2} \sum_j c_k(j)^2 p^{-j}`, where
+$`c_k(j) = (k)_j / j!`. -/
 noncomputable def zetaMomentLocalFactor (k x : ℝ) : ℝ :=
   (1 - x) ^ (k ^ 2) * ₂F₁ k k 1 x
 
-/-- The defining formula of the local factor, `(1 - x)^(k²) ₂F₁(k, k; 1; x)`. Combined with
-`TauCeti.hasSum_multichoose_sq_mul_pow`, this identifies the local factor at `x = 1/p` with
-`(1 - 1/p)^(k²) ∑_j c_k(j)² p⁻ʲ`. -/
+/-- The defining formula of the local factor, $`(1 - x)^{k^2} \, {}_2F_1(k, k; 1; x)`. Combined with
+{name}`TauCeti.hasSum_multichoose_sq_mul_pow`, this identifies the local factor at $`x = 1/p` with
+$`(1 - 1/p)^{k^2} \sum_j c_k(j)^2 p^{-j}`. -/
 theorem zetaMomentLocalFactor_def (k x : ℝ) :
     zetaMomentLocalFactor k x = (1 - x) ^ (k ^ 2) * ₂F₁ k k 1 x :=
   (rfl)
 
-/-- The local factor is positive for `0 ≤ x < 1`. -/
+/-- The local factor is positive for $`0 \le x < 1`. -/
 theorem zetaMomentLocalFactor_pos (k : ℝ) {x : ℝ} (hx₀ : 0 ≤ x) (hx₁ : x < 1) :
     0 < zetaMomentLocalFactor k x :=
   mul_pos (rpow_pos_of_pos (by linarith) _)
     (by nlinarith [one_add_sq_mul_le_ordinaryHypergeometric k hx₀ hx₁, sq_nonneg k])
 
-/-- The first-order terms cancel in the local factor: `log ((1 - x)^(k²) ₂F₁(k, k; 1; x))` is
-`O(x²)` on `[0, 1/2]`. -/
+/-- The first-order terms cancel in the local factor:
+$`\log\left((1 - x)^{k^2} \, {}_2F_1(k, k; 1; x)\right)` is $`O(x^2)` on $`[0, 1/2]`. -/
 private theorem exists_abs_log_zetaMomentLocalFactor_le (k : ℝ) :
     ∃ C, ∀ x : ℝ, 0 ≤ x → x ≤ 1 / 2 → |log (zetaMomentLocalFactor k x)| ≤ C * x ^ 2 := by
   obtain ⟨C, hC, hup⟩ :=
@@ -147,9 +154,10 @@ private theorem abs_inv_prime_lt_one (p : Nat.Primes) : |(p : ℝ)⁻¹| < 1 := 
   rw [abs_inv, Nat.abs_cast]
   exact inv_lt_one_of_one_lt₀ (by exact_mod_cast p.property.one_lt)
 
-/-- The arithmetic factor `a(k) = ∏_p (1 - 1/p)^(k²) ∑_j c_k(j)² p⁻ʲ` of the zeta moment
-conjecture, with `c_k(j) = (k)_j / j!`, as an unordered product over the primes. The product
-converges unconditionally for every real `k` (`TauCeti.hasProd_zetaMomentArithmeticFactor`). -/
+/-- The arithmetic factor $`a(k) = \prod_p (1 - 1/p)^{k^2} \sum_j c_k(j)^2 p^{-j}` of the zeta
+moment conjecture, with $`c_k(j) = (k)_j / j!`, as an unordered product over the primes. The product
+converges unconditionally for every real {lean}`k`
+({forward}`TauCeti.hasProd_zetaMomentArithmeticFactor`). -/
 noncomputable def zetaMomentArithmeticFactor (k : ℝ) : ℝ :=
   ∏' p : Nat.Primes, zetaMomentLocalFactor k (p : ℝ)⁻¹
 
@@ -162,20 +170,20 @@ private theorem hasProd_rexp_zetaMomentArithmeticFactor (k : ℝ) :
     (summable_log_zetaMomentLocalFactor k).hasSum
 
 /-- The Euler product defining the arithmetic factor converges unconditionally, for every real
-`k`. -/
+{lean}`k`. -/
 theorem hasProd_zetaMomentArithmeticFactor (k : ℝ) :
     HasProd (fun p : Nat.Primes ↦ zetaMomentLocalFactor k (p : ℝ)⁻¹)
       (zetaMomentArithmeticFactor k) :=
   (hasProd_rexp_zetaMomentArithmeticFactor k).multipliable.hasProd
 
-/-- The arithmetic factor `a(k)` is positive, for every real `k`. -/
+/-- The arithmetic factor $`a(k)` is positive, for every real {lean}`k`. -/
 theorem zetaMomentArithmeticFactor_pos (k : ℝ) : 0 < zetaMomentArithmeticFactor k := by
   rw [zetaMomentArithmeticFactor, (hasProd_rexp_zetaMomentArithmeticFactor k).tprod_eq]
   exact exp_pos _
 
-/-! ### The cases `k = 1` and `k = 2` -/
+/-! ### The cases $`k = 1` and $`k = 2` -/
 
-/-- At `k = 1` every local factor is `1`: `c_1(j) = 1` and `₂F₁(1, 1; 1; x) = 1/(1 - x)`. -/
+/-- At $`k = 1` every local factor is $`1`: $`c_1(j) = 1` and $`{}_2F_1(1, 1; 1; x) = 1/(1 - x)`. -/
 theorem zetaMomentLocalFactor_one {x : ℝ} (hx : |x| < 1) : zetaMomentLocalFactor 1 x = 1 := by
   have h := hasSum_multichoose_sq_mul_pow (1 : ℝ) (x := x) (by rwa [Real.norm_eq_abs])
   simp only [Ring.multichoose_one, one_pow, one_mul] at h
@@ -183,13 +191,14 @@ theorem zetaMomentLocalFactor_one {x : ℝ} (hx : |x| < 1) : zetaMomentLocalFact
   rw [zetaMomentLocalFactor, h.unique (hasSum_geometric_of_abs_lt_one hx), one_pow, rpow_one,
     mul_inv_cancel₀ hx₁]
 
-/-- `a(1) = 1`. -/
+/-- $`a(1) = 1`. -/
 @[simp]
 theorem zetaMomentArithmeticFactor_one : zetaMomentArithmeticFactor 1 = 1 := by
   simp [zetaMomentArithmeticFactor, zetaMomentLocalFactor_one (abs_inv_prime_lt_one _)]
 
-/-- At `k = 2` the local factor is `1 - x²`: `c_2(j) = j + 1`, and
-`∑_j (j + 1)² xʲ = (1 + x)/(1 - x)³`. At `x = 1/2` this is the local factor `3/4` at `p = 2`. -/
+/-- At $`k = 2` the local factor is $`1 - x^2`: $`c_2(j) = j + 1`, and
+$`\sum_j (j + 1)^2 x^j = (1 + x)/(1 - x)^3`. At $`x = 1/2` this is the local factor $`3/4` at
+$`p = 2`. -/
 theorem zetaMomentLocalFactor_two {x : ℝ} (hx : |x| < 1) :
     zetaMomentLocalFactor 2 x = 1 - x ^ 2 := by
   have hx' : ‖x‖ < 1 := by rwa [Real.norm_eq_abs]
@@ -206,7 +215,7 @@ theorem zetaMomentLocalFactor_two {x : ℝ} (hx : |x| < 1) :
   field_simp [hx₁]
   ring
 
-/-- `a(2) = 1/ζ(2) = 6/π²`, by the Euler product of the Riemann zeta function. -/
+/-- $`a(2) = 1/\zeta(2) = 6/\pi^2`, by the Euler product of the Riemann zeta function. -/
 theorem zetaMomentArithmeticFactor_two : zetaMomentArithmeticFactor 2 = 6 / π ^ 2 := by
   refine (hasProd_zetaMomentArithmeticFactor 2).unique ?_
   convert hasProd_one_sub_one_div_prime_sq using 2 with p
@@ -214,19 +223,20 @@ theorem zetaMomentArithmeticFactor_two : zetaMomentArithmeticFactor 2 = 6 / π ^
 
 /-! ### The Barnes factor -/
 
-/-- The Barnes factor `g(k)` of the zeta moment conjecture: the real part of
-`G(k + 1)² / G(2k + 1)`, which is itself real (`TauCeti.ofReal_zetaMomentBarnesFactor`). -/
+/-- The Barnes factor $`g(k)` of the zeta moment conjecture: the real part of
+$`G(k + 1)^2 / G(2k + 1)`, which is itself real ({forward}`TauCeti.ofReal_zetaMomentBarnesFactor`).
+-/
 noncomputable def zetaMomentBarnesFactor (k : ℝ) : ℝ :=
   (barnesG ((k : ℂ) + 1) ^ 2 / barnesG (2 * (k : ℂ) + 1)).re
 
-/-- The Barnes quotient `G(k + 1)² / G(2k + 1)` is real for real `k`, with value `g(k)`. -/
+/-- The Barnes quotient $`G(k + 1)^2 / G(2k + 1)` is real for real {lean}`k`, with value $`g(k)`. -/
 theorem ofReal_zetaMomentBarnesFactor (k : ℝ) :
     (zetaMomentBarnesFactor k : ℂ) = barnesG ((k : ℂ) + 1) ^ 2 / barnesG (2 * (k : ℂ) + 1) := by
   rw [zetaMomentBarnesFactor, ← Complex.conj_eq_iff_re, map_div₀, map_pow, ← barnesG_conj,
     ← barnesG_conj]
   simp [Complex.conj_ofReal, map_ofNat]
 
-/-- The Barnes factor `g(k)` is positive for `k > -1/2`. -/
+/-- The Barnes factor $`g(k)` is positive for $`k > -1/2`. -/
 theorem zetaMomentBarnesFactor_pos {k : ℝ} (hk : -1 / 2 < k) : 0 < zetaMomentBarnesFactor k := by
   have h₁ : barnesG ((k : ℂ) + 1) = ((barnesG ((k + 1 : ℝ) : ℂ)).re : ℂ) := by
     simpa using barnesG_ofReal_eq_re (k + 1)
@@ -237,7 +247,7 @@ theorem zetaMomentBarnesFactor_pos {k : ℝ} (hk : -1 / 2 < k) : 0 < zetaMomentB
   exact div_pos (pow_pos (barnesG_ofReal_re_pos (by linarith)) 2)
     (barnesG_ofReal_re_pos (by linarith))
 
-/-- At a natural number `n`, `g(n) = ∏_{j < n} j! / (j + n)!`. -/
+/-- At a natural number {lean}`n`, $`g(n) = \prod_{j < n} j! / (j + n)!`. -/
 theorem zetaMomentBarnesFactor_natCast (n : ℕ) :
     zetaMomentBarnesFactor n = ∏ j ∈ Finset.range n, (j ! : ℝ) / (j + n)! := by
   -- `G(n + 1) = ∏_{j < n} j!` and `G(2n + 1) = ∏_{j < n} j! * ∏_{j < n} (n + j)!`.
@@ -255,27 +265,27 @@ theorem zetaMomentBarnesFactor_natCast (n : ℕ) :
   field_simp
   simp_rw [Nat.add_comm n]
 
-/-- `g(1) = 1`. -/
+/-- $`g(1) = 1`. -/
 @[simp]
 theorem zetaMomentBarnesFactor_one : zetaMomentBarnesFactor 1 = 1 := by
   simpa using zetaMomentBarnesFactor_natCast 1
 
-/-- `g(2) = 1/12`. -/
+/-- $`g(2) = 1/12`. -/
 theorem zetaMomentBarnesFactor_two : zetaMomentBarnesFactor 2 = 1 / 12 := by
   have h := zetaMomentBarnesFactor_natCast 2
   simp only [Nat.cast_ofNat, Finset.prod_range_succ, Finset.prod_range_zero] at h
   rw [h]
   norm_num [Nat.factorial]
 
-/-- `g(3) = 1/8640 = 42/9!`. -/
+/-- $`g(3) = 1/8640 = 42/9!`. -/
 theorem zetaMomentBarnesFactor_three : zetaMomentBarnesFactor 3 = 1 / 8640 := by
   have h := zetaMomentBarnesFactor_natCast 3
   simp only [Nat.cast_ofNat, Finset.prod_range_succ, Finset.prod_range_zero] at h
   rw [h]
   norm_num [Nat.factorial]
 
-/-- `a(2) g(2) = 1/(2π²)`, the predicted leading coefficient of the fourth moment of `ζ` on the
-critical line. -/
+/-- $`a(2) g(2) = 1/(2\pi^2)`, the predicted leading coefficient of the fourth moment of $`\zeta` on
+the critical line. -/
 theorem zetaMomentArithmeticFactor_two_mul_zetaMomentBarnesFactor_two :
     zetaMomentArithmeticFactor 2 * zetaMomentBarnesFactor 2 = 1 / (2 * π ^ 2) := by
   rw [zetaMomentArithmeticFactor_two, zetaMomentBarnesFactor_two]

@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.MulChar.Real
 import TauCeti.NumberTheory.PrimeCounting.ExceptionalWindow
 import TauCeti.NumberTheory.PrimeCounting.WindowBudget
 
+set_option doc.verso true
+
 /-!
 # Power savings for Jacobi sums over prime progressions
 
@@ -122,7 +124,8 @@ private theorem abs_sum_jacobiSym_le_of_correction_le {m s : ℕ} [NeZero s]
     linarith only [hehalf, hcorrection hJ hv₀]
   · linarith only [hehalf, hR]
 
-/-- The window-budget scale separation with constant at least `1` puts `U` above `Y`. -/
+/-- The window-budget scale separation with constant at least $`1` puts {lean}`U` above {lean}`Y`.
+-/
 private theorem le_of_mul_log_mul_add_log_le_log {C Y U : ℝ} {m : ℕ} (hC : 1 ≤ C)
     (hY : 0 < Y) (hlogY : 1 ≤ log Y) (hU : 0 < U)
     (hsize : C * log Y * (log m + log Y) ≤ log U) : Y ≤ U := by
@@ -134,8 +137,8 @@ private theorem le_of_mul_log_mul_add_log_le_log {C Y U : ℝ} {m : ℕ} (hC : 1
     _ = C * log Y * (log m + log Y) := (mul_assoc ..).symm
     _ ≤ log U := hsize
 
-/-- Under the window-budget scale separation with constant `1 / c`, the logarithm of any
-refined modulus `M ≤ m * Y ^ A` is at most `c * log U`, the size needed for non-depletion. -/
+/-- Under the window-budget scale separation with constant $`1 / c`, the logarithm of any refined
+modulus $`M \le m \cdot Y^A` is at most {lean}`c * log U`, the size needed for non-depletion. -/
 private theorem log_div_le_log_of_mul_log_le_log {A c Y U M : ℝ} {m : ℕ} (hc : 0 < c)
     (hY : 1 ≤ Y) (hlogY : 1 ≤ log Y) (hM : 1 < M) (hMY : M ≤ m * Y ^ A) (hU : 0 < U)
     (hsize : 2 * max 1 A * (1 / c) * log Y * (log m + log Y) ≤ log U) :
@@ -154,7 +157,8 @@ private theorem log_div_le_log_of_mul_log_le_log {A c Y U M : ℝ} {m : ℕ} (hc
         (le_mul_of_one_le_left (hlogM.trans (le_max_left _ _)) hlogY)) (by positivity)
     _ ≤ _ := by simpa only [mul_assoc] using hb
 
-/-- A relative error of at most `y / (16 * max D 1)`, scaled by `D`, is at most `y / 16`. -/
+/-- A relative error of at most {lean}`y / (16 * max D 1)`, scaled by {lean}`D`, is at most
+$`y / 16`. -/
 private theorem mul_le_div_of_le_div_mul_max {D t y : ℝ} (ht : 0 ≤ t)
     (hty : t ≤ 1 / (16 * max D 1) * y) : D * t ≤ y / 16 := by
   have hD : 0 < max D 1 := zero_lt_one.trans_le (le_max_right ..)
@@ -163,8 +167,8 @@ private theorem mul_le_div_of_le_div_mul_max {D t y : ℝ} (ht : 0 ≤ t)
     _ ≤ max D 1 * (1 / (16 * max D 1) * y) := mul_le_mul_of_nonneg_left hty hD.le
     _ = y / 16 := by field_simp
 
-/-- An error bound valid for every modulus in `(1, m * Y ^ A]` covers both the coarse modulus `m`
-and its refinement `m * s`. -/
+/-- An error bound valid for every modulus in $`(1, m \cdot Y^A]` covers both the coarse modulus
+{lean}`m` and its refinement $`m \cdot s`. -/
 private theorem mul_error_le_of_modulus_le {m s : ℕ} [NeZero s] {A Y U D c e : ℝ}
     (hm : (2 : ℝ) ≤ m) (hM : 1 < ((m * s : ℕ) : ℝ)) (hMY : ((m * s : ℕ) : ℝ) ≤ m * Y ^ A)
     (hrel : ∀ {M x : ℝ}, 1 < M → M ≤ m * Y ^ A → √U ≤ x →
@@ -177,15 +181,16 @@ private theorem mul_error_le_of_modulus_le {m s : ℕ} [NeZero s] {A Y U D c e :
   · exact hrel hM hMY hx
 
 open scoped Classical in
-/-- Relative prime-counting estimates at `√U` and `U` give the Jacobi sum on a reduced class
-modulo `m` a relative saving `Y ^ (-B)`, unless the exceptional character modulo `m * s` both
-survives Jacobi averaging and has a zero above `1 - κ / log (m * Y ^ A)`. The threshold and the
-required separation of `log U` from `log Y * (log m + log Y)` are uniform over `s ≤ Y ^ A`.
+/-- Relative prime-counting estimates at $`\sqrt{U}` and $`U` give the Jacobi sum on a reduced class
+modulo $`m` a relative saving $`Y^{-B}`, unless the exceptional character modulo $`m \cdot s` both
+survives Jacobi averaging and has a zero above $`1 - \kappa / \log (m \cdot Y^A)`. The threshold and
+the required separation of $`\log U` from $`\log Y \cdot (\log m + \log Y)` are uniform over
+$`s \le Y^A`.
 
-The coefficient `v` is zero when there is no fine correction. A positive coarse correction
-`w` requires a coarse exceptional pair; a nonpositive correction does not deplete the count.
-The width `c` of the exceptional-pair convention can be any positive width below `c₀`, while
-`κ` is the separately chosen width of the common cutoff. -/
+The coefficient $`v` is zero when there is no fine correction. A positive coarse correction
+$`w` requires a coarse exceptional pair; a nonpositive correction does not deplete the count.
+The width $`c` of the exceptional-pair convention can be any positive width below $`c_0`, while
+{lean}`κ` is the separately chosen width of the common cutoff. -/
 theorem exists_eventually_abs_sum_primesLE_sdiff_filter_jacobiSym_le_or_isExceptionalPair
     {κ : ℝ} (hκ : 0 < κ) (A B D : ℝ) :
     ∃ c₀ > (0 : ℝ), ∀ {c : ℝ}, 0 < c → c ≤ c₀ → ∃ C ≥ (1 : ℝ), ∀ᶠ Y : ℝ in atTop,

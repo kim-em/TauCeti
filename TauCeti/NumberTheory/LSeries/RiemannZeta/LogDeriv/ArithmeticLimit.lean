@@ -18,40 +18,45 @@ import TauCeti.NumberTheory.LSeries.Deriv
 import TauCeti.NumberTheory.LSeries.Summatory.CompensatedMellin
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Taylor
 import TauCeti.NumberTheory.LSeries.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficients `η_j` as limits of prime-power sums
+# The coefficients $`\eta_j` as limits of prime-power sums
 
-The coefficients `η_j = TauCeti.zetaLogDerivCoeff j` of `−ζ′/ζ(1 + t) = 1/t + ∑ η_j t^j` are
-limits of explicit sums over prime powers: there is one `c > 0` such that for every `j`,
-`∑_{m ≤ x} Λ(m) (log m)^j / m − (log x)^(j + 1) / (j + 1) = (−1)^j j! η_j + O(exp(−c √(log x)))`.
-At `j = 0` this is `∑_{m ≤ x} Λ(m) / m = log x − γ + O(exp(−c √(log x)))`. This is the arithmetic
-expression for `η_j` of Bombieri and Lagarias, with a remainder whose exponent does not depend
-on `j`. In particular each `η_j` is real.
+The coefficients $`\eta_j` = {forward_lean (ns := TauCeti)}`TauCeti.zetaLogDerivCoeff j` of
+$`-\zeta'/\zeta(1 + t) = 1/t + \sum \eta_j t^j` are limits of explicit sums over prime powers: there
+is one $`c > 0` such that for every $`j`,
+$`\sum_{m \le x} \Lambda(m) (\log m)^j / m - (\log x)^{j + 1} / (j + 1) = (-1)^j j! \eta_j + O(\exp(-c \sqrt{\log x}))`.
+At $`j = 0` this is $`\sum_{m \le x} \Lambda(m) / m = \log x - \gamma + O(\exp(-c \sqrt{\log x}))`.
+This is the arithmetic expression for $`\eta_j` of Bombieri and Lagarias, with a remainder whose
+exponent does not depend on $`j`. In particular each $`\eta_j` is real.
 
 The proof has two steps.
 
-* Abel summation against `ψ(x) = x + R(x)` with the weight `f(t) = (log t)^j / t` writes the sum
-  minus `(log x)^(j + 1) / (j + 1)` as `[j = 0] + R(x) f(x) − ∫_1^x R f′`. With the
-  de la Vallée Poussin remainder `R(x) = O(x exp(−c₀ √(log x)))`
-  (`Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log_one_le`) this converges to
-  `[j = 0] − ∫_1^∞ R f′` with an error `O(exp(−(c₀/4) √(log x)))`.
+* Abel summation against $`\psi(x) = x + R(x)` with the weight $`f(t) = (\log t)^j / t` writes the
+  sum minus $`(\log x)^{j + 1} / (j + 1)` as $`[j = 0] + R(x) f(x) - \int_1^x R f'`. With the de la
+  Vallée Poussin remainder $`R(x) = O(x \exp(-c_0 \sqrt{\log x}))`
+  ({name}`Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log_one_le`) this converges to
+  $`[j = 0] - \int_1^{\infty} R f'` with an error $`O(\exp(-(c_0/4) \sqrt{\log x}))`.
 * The limit is identified by an Abelian argument
-  (`TauCeti.LSeries.tendsto_sub_factorial_div_pow_of_integrable_summatory_error`): the
-  Dirichlet series of `Λ(m) (log m)^j / m` at `u > 0` is `(−1)^j` times the `j`th derivative of
-  `−ζ′/ζ` at `1 + u`, which is `j! / u^(j + 1) + (−1)^j j! η_j + o(1)` as `u → 0⁺`.
+  ({name}`TauCeti.LSeries.tendsto_sub_factorial_div_pow_of_integrable_summatory_error`): the
+  Dirichlet series of $`\Lambda(m) (\log m)^j / m` at $`u > 0` is $`(-1)^j` times the $`j`th
+  derivative of $`-\zeta'/\zeta` at $`1 + u`, which is $`j! / u^{j + 1} + (-1)^j j! \eta_j + o(1)`
+  as $`u \to 0^+`.
 
 ## Main results
 
-* `TauCeti.vonMangoldt_logPow_sum_sub_isBigO`: the uniform remainder estimate.
-* `TauCeti.tendsto_sum_vonMangoldt_mul_log_pow_div_sub`: the limit `(−1)^j j! η_j`.
-* `TauCeti.zetaLogDerivCoeff_im`: each `η_j` is real.
+* {forward}`TauCeti.vonMangoldt_logPow_sum_sub_isBigO`: the uniform remainder estimate.
+* {forward}`TauCeti.tendsto_sum_vonMangoldt_mul_log_pow_div_sub`: the limit $`(-1)^j j! \eta_j`.
+* {forward}`TauCeti.zetaLogDerivCoeff_im`: each $`\eta_j` is real.
 
 ## References
 
-* J. C. Lagarias, *Li coefficients for automorphic L-functions*, arXiv:math/0404394v4, the
-  arithmetic expression for `η_j` after (4.13), p. 16.
-* E. Bombieri and J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*,
+* J. C. Lagarias, _Li coefficients for automorphic L-functions_, arXiv:math/0404394v4, the
+  arithmetic expression for $`\eta_j` after (4.13), p. 16.
+* E. Bombieri and J. C. Lagarias, _Complements to Li's criterion for the Riemann hypothesis_,
   J. Number Theory 77 (1999).
 -/
 
@@ -62,9 +67,9 @@ open scoped Chebyshev LSeries.notation Topology
 
 namespace TauCeti
 
-/-! ### The weight `(log t)^j / t` -/
+/-! ### The weight $`(\log t)^j / t` -/
 
-/-- On `t ≥ 1` the derivative of the weight is at most `(j + 1) (1 + log t)^j / t²`. -/
+/-- On $`t \ge 1` the derivative of the weight is at most $`(j + 1) (1 + \log t)^j / t^2`. -/
 private theorem abs_log_pow_div_deriv_le (j : ℕ) {t : ℝ} (ht : 1 ≤ t) :
     |(j * Real.log t ^ (j - 1) - Real.log t ^ j) / t ^ 2| ≤
       (j + 1) * (1 + Real.log t) ^ j / t ^ 2 := by
@@ -79,15 +84,15 @@ private theorem abs_log_pow_div_deriv_le (j : ℕ) {t : ℝ} (ht : 1 ≤ t) :
   rw [abs_div, abs_of_nonneg (sq_nonneg t)]
   exact div_le_div_of_nonneg_right h (sq_nonneg t)
 
-/-- The derivative `(j (log t)^(j - 1) − (log t)^j) / t²` of the weight is continuous on
-`(0, ∞)`. -/
+/-- The derivative $`(j (\log t)^{j - 1} - (\log t)^j) / t^2` of the weight is continuous on
+$`(0, \infty)`. -/
 private theorem continuousOn_log_pow_div_deriv (j : ℕ) :
     ContinuousOn (fun t ↦ (j * Real.log t ^ (j - 1) - Real.log t ^ j) / t ^ 2) (Ioi 0) :=
   ContinuousOn.div (by fun_prop (disch := exact fun t ht ↦ (mem_Ioi.mp ht).ne'))
     (by fun_prop) fun t ht ↦ pow_ne_zero _ (mem_Ioi.mp ht).ne'
 
-/-- Integrating `t f′(t)`, the derivative of `(log t)^j − (log t)^(j + 1) / (j + 1)`, over
-`(1, x]`. -/
+/-- Integrating $`t f'(t)`, the derivative of $`(\log t)^j - (\log t)^{j + 1} / (j + 1)`, over
+$`(1, x]`. -/
 private theorem integral_log_pow_div_deriv_mul_self (j : ℕ) {x : ℝ} (hx : 1 ≤ x) :
     ∫ t in Ioc 1 x, (j * Real.log t ^ (j - 1) - Real.log t ^ j) / t ^ 2 * t =
       Real.log x ^ j - Real.log x ^ (j + 1) / (j + 1) - 0 ^ j := by
@@ -110,8 +115,9 @@ private theorem integral_log_pow_div_deriv_mul_self (j : ℕ) {x : ℝ} (hx : 1 
 
 /-! ### Abel summation against Chebyshev's function -/
 
-/-- Abel summation: for `x ≥ 1`, the prime-power sum minus `(log x)^(j + 1) / (j + 1)` is
-`0^j + R(x) (log x)^j / x − ∫_1^x R f′`, where `R(t) = ψ(t) − t` and `f(t) = (log t)^j / t`. -/
+/-- Abel summation: for $`x \ge 1`, the prime-power sum minus $`(\log x)^{j + 1} / (j + 1)` is
+$`0^j + R(x) (\log x)^j / x - \int_1^x R f'`, where $`R(t) = \psi(t) - t` and
+$`f(t) = (\log t)^j / t`. -/
 private theorem sum_vonMangoldt_mul_log_pow_div_eq (j : ℕ) {x : ℝ} (hx : 1 ≤ x) :
     ∑ m ∈ Finset.Icc 1 ⌊x⌋₊, Λ m * Real.log m ^ j / m =
       Real.log x ^ (j + 1) / (j + 1) + 0 ^ j + (ψ x - x) * (Real.log x ^ j / x) -
@@ -155,9 +161,10 @@ private theorem sum_vonMangoldt_mul_log_pow_div_eq (j : ℕ) {x : ℝ} (hx : 1 �
 
 /-! ### The remainder estimate -/
 
-/-- Pointwise bounds from the de la Vallée Poussin remainder `|ψ t − t| ≤ C t exp (-c √(log t))`:
-the boundary term `R(t) f(t)` is `O(exp (-(c/2) √(log t)))` and the integrand `R(t) f′(t)` is
-`O(t⁻¹ exp (-(c/2) √(log t)))` on `t ≥ 1`. -/
+/-- Pointwise bounds from the de la Vallée Poussin remainder
+$`|\psi t - t| \le C t \exp (-c \sqrt{\log t})`: the boundary term $`R(t) f(t)` is
+$`O(\exp (-(c/2) \sqrt{\log t}))` and the integrand $`R(t) f'(t)` is
+$`O(t^{-1} \exp (-(c/2) \sqrt{\log t}))` on $`t \ge 1`. -/
 private theorem exists_abs_psi_sub_mul_le {c C : ℝ} (hc : 0 < c) (hC : 0 < C)
     (hψ : ∀ t : ℝ, 1 ≤ t → |ψ t - t| ≤ C * t * Real.exp (-c * √(Real.log t))) (j : ℕ) :
     ∃ K, ∀ t : ℝ, 1 ≤ t →
@@ -202,8 +209,9 @@ private theorem exists_abs_psi_sub_mul_le {c C : ℝ} (hc : 0 < c) (hC : 0 < C)
           mul_le_mul_of_nonneg_left hle (by positivity)
       _ = _ := by ring
 
-/-- For each `j`, the prime-power sum minus `(log x)^(j + 1) / (j + 1)` converges, with a
-remainder `O(exp (-c √(log x)))` on `x ≥ 1` whose exponent `c` does not depend on `j`. -/
+/-- For each $`j`, the prime-power sum minus $`(\log x)^{j + 1} / (j + 1)` converges, with a
+remainder $`O(\exp (-c \sqrt{\log x}))` on $`x \ge 1` whose exponent $`c` does not depend on $`j`.
+-/
 private theorem exists_abs_sum_vonMangoldt_mul_log_pow_div_sub_le :
     ∃ c > 0, ∀ j : ℕ, ∃ A K : ℝ, ∀ x : ℝ, 1 ≤ x →
       |∑ m ∈ Finset.Icc 1 ⌊x⌋₊, Λ m * Real.log m ^ j / m - Real.log x ^ (j + 1) / (j + 1) - A| ≤
@@ -252,7 +260,8 @@ private theorem exists_abs_sum_vonMangoldt_mul_log_pow_div_sub_le :
 
 /-! ### Identification of the limit -/
 
-/-- The coefficients `Λ(m) (log m)^j / m` are those of `Λ(m) (log m)^j` twisted by `m^(-1)`. -/
+/-- The coefficients $`\Lambda(m) (\log m)^j / m` are those of $`\Lambda(m) (\log m)^j` twisted by
+$`m^{-1}`. -/
 private theorem ofReal_vonMangoldt_mul_log_pow_div (j : ℕ) :
     (fun m ↦ ((Λ m * Real.log m ^ j / m : ℝ) : ℂ)) =
       fun m ↦ LSeries.logMul^[j] ↗Λ m * (m : ℂ) ^ (-1 : ℂ) := by
@@ -261,8 +270,8 @@ private theorem ofReal_vonMangoldt_mul_log_pow_div (j : ℕ) :
   push_cast
   ring
 
-/-- The Dirichlet series of `Λ(m) (log m)^j / m`, less its pole `j! / u^(j + 1)`, tends to
-`(-1)^j j! η_j` as `u → 0⁺`. -/
+/-- The Dirichlet series of $`\Lambda(m) (\log m)^j / m`, less its pole $`j! / u^{j + 1}`, tends to
+$`(-1)^j j! \eta_j` as $`u \to 0^+`. -/
 private theorem tendsto_LSeries_vonMangoldt_mul_log_pow_div_sub (j : ℕ) :
     Tendsto (fun u : ℝ ↦ LSeries (fun m ↦ ((Λ m * Real.log m ^ j / m : ℝ) : ℂ)) u -
       j.factorial / (u : ℂ) ^ (j + 1)) (𝓝[>] 0)
@@ -286,8 +295,8 @@ private theorem tendsto_LSeries_vonMangoldt_mul_log_pow_div_sub (j : ℕ) :
     add_sub_cancel_left]
   ring
 
-/-- If the prime-power sums minus `(log x)^(j + 1) / (j + 1)` approach `A` at the rate
-`exp (-c √(log x))` on `x ≥ 1`, then `A = (-1)^j j! η_j`. -/
+/-- If the prime-power sums minus $`(\log x)^{j + 1} / (j + 1)` approach {lean}`A` at the rate
+$`\exp (-c \sqrt{\log x})` on $`x \ge 1`, then $`A = (-1)^j j! \eta_j`. -/
 private theorem ofReal_eq_of_abs_sum_vonMangoldt_mul_log_pow_div_sub_le {j : ℕ} {A K c : ℝ}
     (hc : 0 < c) (h : ∀ x : ℝ, 1 ≤ x →
       |∑ m ∈ Finset.Icc 1 ⌊x⌋₊, Λ m * Real.log m ^ j / m - Real.log x ^ (j + 1) / (j + 1) - A| ≤
@@ -321,10 +330,10 @@ private theorem ofReal_eq_of_abs_sum_vonMangoldt_mul_log_pow_div_sub_le {j : ℕ
 
 /-! ### Main results -/
 
-/-- **The arithmetic limit for `η_j`** (Bombieri–Lagarias), with a remainder whose exponent is
-uniform in `j`: there is `c > 0` such that for every `j`,
-`∑_{m ≤ x} Λ(m) (log m)^j / m − (log x)^(j + 1) / (j + 1) − (−1)^j j! η_j = O(exp(−c √(log x)))`
-as `x → ∞`, the implied constant depending on `j`. -/
+/-- *The arithmetic limit for $`\eta_j`* (Bombieri–Lagarias), with a remainder whose exponent is
+uniform in $`j`: there is $`c > 0` such that for every $`j`,
+$`\sum_{m \le x} \Lambda(m) (\log m)^j / m - (\log x)^{j + 1} / (j + 1) - (-1)^j j! \eta_j = O(\exp(-c \sqrt{\log x}))`
+as $`x \to \infty`, the implied constant depending on $`j`. -/
 theorem vonMangoldt_logPow_sum_sub_isBigO :
     ∃ c : ℝ, 0 < c ∧ ∀ j : ℕ,
       (fun x : ℝ ↦ (((∑ m ∈ Finset.Icc 1 ⌊x⌋₊, Λ m * Real.log m ^ j / m -
@@ -341,8 +350,9 @@ theorem vonMangoldt_logPow_sum_sub_isBigO :
     Real.norm_of_nonneg (Real.exp_pos _).le]
   exact hK x hx
 
-/-- The prime-power sums minus `(log x)^(j + 1) / (j + 1)` tend to `(−1)^j j! η_j`; that is,
-`η_j = ((−1)^j / j!) lim_{x → ∞} (∑_{m ≤ x} Λ(m) (log m)^j / m − (log x)^(j + 1) / (j + 1))`. -/
+/-- The prime-power sums minus $`(\log x)^{j + 1} / (j + 1)` tend to $`(-1)^j j! \eta_j`; that is,
+$`\eta_j = ((-1)^j / j!) \lim_{x \to \infty} (\sum_{m \le x} \Lambda(m) (\log m)^j / m - (\log x)^{j + 1} / (j + 1))`.
+-/
 theorem tendsto_sum_vonMangoldt_mul_log_pow_div_sub (j : ℕ) :
     Tendsto (fun x : ℝ ↦ (((∑ m ∈ Finset.Icc 1 ⌊x⌋₊, Λ m * Real.log m ^ j / m -
         Real.log x ^ (j + 1) / (j + 1) : ℝ)) : ℂ)) atTop
@@ -353,7 +363,7 @@ theorem tendsto_sum_vonMangoldt_mul_log_pow_div_sub (j : ℕ) :
       Real.tendsto_log_atTop).const_mul_atTop_of_neg (neg_lt_zero.mpr hc))
   simpa using ((h j).trans_tendsto h₀).add_const ((-1) ^ j * j.factorial * zetaLogDerivCoeff j)
 
-/-- Each coefficient `η_j` is real: up to the factor `(−1)^j j!` it is a limit of real
+/-- Each coefficient $`\eta_j` is real: up to the factor $`(-1)^j j!` it is a limit of real
 prime-power sums. -/
 @[simp] theorem zetaLogDerivCoeff_im (j : ℕ) : (zetaLogDerivCoeff j).im = 0 := by
   obtain ⟨c, hc, h⟩ := exists_abs_sum_vonMangoldt_mul_log_pow_div_sub_le

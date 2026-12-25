@@ -9,35 +9,40 @@ public import TauCeti.NumberTheory.LocalField.AddChar.WeilIndex.Norm
 import TauCeti.MeasureTheory.Group.Coset.Average
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.QuadraticForm.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil index as a normalized Gauss sum
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial continuous additive character of `K` and
-`Q` a quadratic form on `K^ι` with nondegenerate polar form `B_Q`. Let `L` be an open subgroup of
-`K^ι` on which `ψ ∘ Q` is trivial, and `L' = {x | ψ (B_Q (l, x)) = 1 for all l ∈ L}` its dual
-lattice. Then `L ≤ L'`, `L'` is compact
-(`AddChar.isCompact_characterAnnihilator_polarBilin`; so `L`, being closed, is compact too) and
-`ψ ∘ Q` is invariant under translation by `L` on `L'`. The integral of `ψ ∘ Q` over any large
-compact subgroup containing `L'` is its integral over `L'`
-(`QuadraticMap.setIntegral_char_eq_of_le`), so the Weil index is
-`γ_ψ(Q) = |det B_Q|^{1/2} ∫_{L'} ψ (Q x) dx`
-(`AddChar.weilIndex_eq_setIntegral_characterAnnihilator`). Cutting `L'` into its finitely many
-cosets of `L` turns the integral into `vol L · ∑_{x ∈ L'/L} ψ (Q x)`
-(`MeasureTheory.setIntegral_addSubgroup_eq_smul_finsum`), and since `|γ_ψ(Q)| = 1`, the Weil
-index is the unit normalization `S / |S|` of the Gauss sum `S = ∑_{x ∈ L'/L} ψ (Q x)`
-(`AddChar.weilIndex_eq_finsum_div_norm`).
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial continuous additive character of $`K`
+and $`Q` a quadratic form on $`K^{\iota}` with nondegenerate polar form $`B_Q`. Let $`L` be an open
+subgroup of $`K^{\iota}` on which $`\psi \circ Q` is trivial, and
+$`L' = \{x \mid \psi(B_Q(l, x)) = 1 \text{ for all } l \in L\}` its dual lattice. Then $`L \le L'`,
+$`L'` is compact ({name}`AddChar.isCompact_characterAnnihilator_polarBilin`; so $`L`, being closed,
+is compact too) and $`\psi \circ Q` is invariant under translation by $`L` on $`L'`. The integral of
+$`\psi \circ Q` over any large compact subgroup containing $`L'` is its integral over $`L'`
+({name}`QuadraticMap.setIntegral_char_eq_of_le`), so the Weil index is
+$`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \int_{L'} \psi(Q(x)) \, dx`
+({forward}`AddChar.weilIndex_eq_setIntegral_characterAnnihilator`). Cutting $`L'` into its finitely
+many cosets of $`L` turns the integral into
+$`\operatorname{vol}(L) \cdot \sum_{x \in L'/L} \psi(Q(x))`
+({name}`MeasureTheory.setIntegral_addSubgroup_eq_smul_finsum`), and since $`|\gamma_{\psi}(Q)| = 1`,
+the Weil index is the unit normalization $`S / |S|` of the Gauss sum
+$`S = \sum_{x \in L'/L} \psi(Q(x))` ({forward}`AddChar.weilIndex_eq_finsum_div_norm`).
 
 ## Main results
 
-* `AddChar.weilIndex_eq_setIntegral_characterAnnihilator`:
-  `γ_ψ(Q) = |det B_Q|^{1/2} ∫_{L'} ψ (Q x) dx`.
-* `AddChar.weilIndex_eq_mul_finsum`: `γ_ψ(Q) = |det B_Q|^{1/2} vol L ∑_{x ∈ L'/L} ψ (Q x)`.
-* `AddChar.weilIndex_eq_finsum_div_norm`: `γ_ψ(Q) = S / |S|`.
+* {forward}`AddChar.weilIndex_eq_setIntegral_characterAnnihilator`:
+  $`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \int_{L'} \psi(Q(x)) \, dx`.
+* {forward}`AddChar.weilIndex_eq_mul_finsum`:
+  $`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \operatorname{vol}(L) \sum_{x \in L'/L} \psi(Q(x))`.
+* {forward}`AddChar.weilIndex_eq_finsum_div_norm`: $`\gamma_{\psi}(Q) = S / |S|`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211,
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211,
   I.§14, Théorème 2.
 -/
 
@@ -56,9 +61,9 @@ variable [Fintype ι] [DecidableEq ι]
 
 variable [MeasurableSpace K] [BorelSpace K]
 
-/-- **The Weil index as an integral over the dual lattice.** Let `L` be an open subgroup
-of `K^ι` on which `ψ ∘ Q` is trivial, and `L'` its dual lattice for `ψ ∘ B_Q`. Then
-`γ_ψ(Q) = |det B_Q|^{1/2} ∫_{L'} ψ (Q x) dx`. -/
+/-- *The Weil index as an integral over the dual lattice.* Let {lean}`L` be an open subgroup of
+$`K^{\iota}` on which $`\psi \circ Q` is trivial, and $`L'` its dual lattice for $`\psi \circ B_Q`.
+Then $`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \int_{L'} \psi(Q(x)) \, dx`. -/
 theorem weilIndex_eq_setIntegral_characterAnnihilator (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) (hLo : IsOpen (L : Set (ι → K)))
     (hQL : ∀ x ∈ L, ψ (Q x) = 1) :
@@ -82,9 +87,9 @@ theorem weilIndex_eq_setIntegral_characterAnnihilator (hψ : Continuous ψ) (h1 
     (hLo.measure_ne_zero _ ⟨0, L.zero_mem⟩) (isCompact_valuationBox m).measure_ne_top
     (continuous_subtypeVal.comp (hψ.comp (QuadraticMap.continuous Q))).measurable
 
-/-- **The Weil index as a Gauss sum.** Let `L` be an open subgroup of `K^ι` on which
-`ψ ∘ Q` is trivial, and `L'` its dual lattice for `ψ ∘ B_Q`. Then
-`γ_ψ(Q) = |det B_Q|^{1/2} vol L ∑_{x ∈ L'/L} ψ (Q x)`. -/
+/-- *The Weil index as a Gauss sum.* Let {lean}`L` be an open subgroup of $`K^{\iota}` on which
+$`\psi \circ Q` is trivial, and $`L'` its dual lattice for $`\psi \circ B_Q`. Then
+$`\gamma_{\psi}(Q) = |\det B_Q|^{1/2} \operatorname{vol}(L) \sum_{x \in L'/L} \psi(Q(x))`. -/
 theorem weilIndex_eq_mul_finsum (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) (hLo : IsOpen (L : Set (ι → K)))
     (hQL : ∀ x ∈ L, ψ (Q x) = 1) :
@@ -111,9 +116,9 @@ theorem weilIndex_eq_mul_finsum (hψ : Continuous ψ) (h1 : ψ ≠ 1)
           (QuadraticMap.char_apply_add_of_mem_characterAnnihilator hQL hx hl),
     Complex.real_smul, mul_assoc]
 
-/-- **The Weil index is the unit normalization of a Gauss sum.** Let `L` be an open
-subgroup of `K^ι` on which `ψ ∘ Q` is trivial, `L'` its dual lattice for `ψ ∘ B_Q`, and
-`S = ∑_{x ∈ L'/L} ψ (Q x)`. Then `γ_ψ(Q) = S / |S|`. -/
+/-- *The Weil index is the unit normalization of a Gauss sum.* Let {lean}`L` be an open subgroup of
+$`K^{\iota}` on which $`\psi \circ Q` is trivial, $`L'` its dual lattice for $`\psi \circ B_Q`, and
+$`S = \sum_{x \in L'/L} \psi(Q(x))`. Then $`\gamma_{\psi}(Q) = S / |S|`. -/
 theorem weilIndex_eq_finsum_div_norm (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) (hLo : IsOpen (L : Set (ι → K)))
     (hQL : ∀ x ∈ L, ψ (Q x) = 1) :

@@ -15,50 +15,57 @@ import TauCeti.Data.ENat.Map
 import TauCeti.Data.Nat.Choose.Factorization
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indices of inseparability and the ramification polygon
 
-Let `φ ∈ 𝒪[K][X]` be an Eisenstein polynomial of degree `n` over a nonarchimedean local field `K`
-with residue characteristic `p`, let `α` be a root of `φ` generating `L = K(α)`, and let
-`N` be the ramification polygon of `φ`, the Newton polygon of the ramification polynomial
-`ρ(X) = α⁻ⁿ φ(α X + α)` for the normalized valuation of `L`. Write `ν = v_p(n)` and let
-`i_j = TauCeti.indexOfInseparability φ j` be Heiermann's indices of inseparability.
+Let $`\varphi \in \mathcal{O}[K][X]` be an Eisenstein polynomial of degree $`n` over a
+nonarchimedean local field $`K` with residue characteristic $`p`, let $`\alpha` be a root of
+$`\varphi` generating $`L = K(\alpha)`, and let $`N` be the ramification polygon of $`\varphi`, the
+Newton polygon of the ramification polynomial $`\rho(X) = \alpha^{-n} \varphi(\alpha X + \alpha)`
+for the normalized valuation of $`L`. Write $`\nu = v_p(n)` and let
+$`i_j` = {forward_lean}`TauCeti.indexOfInseparability φ j` be Heiermann's indices of inseparability.
 
-Every coefficient `ρ_{p^j}` is a sum of terms `C(h, p^j) φ_h α^{h-n}` of pairwise distinct
-valuations, and by Kummer's theorem `v_p(C(h, p^j)) = v_p(h) - j` when `p^j ∣ h`. Comparing the
-exponents `h` with the regularized terms of `i_j` gives the **polygon relation**: for `j ≤ ν`
+Every coefficient $`\rho_{p^j}` is a sum of terms $`C(h, p^j) \varphi_h \alpha^{h-n}` of pairwise
+distinct valuations, and by Kummer's theorem $`v_p(C(h, p^j)) = v_p(h) - j` when $`p^j \mid h`.
+Comparing the exponents $`h` with the regularized terms of $`i_j` gives the *polygon relation*: for
+$`j \le \nu`
 
-`N(p^j) ≤ i_j ≤ v_L(ρ_{p^j})`,
+$`N(p^j) \le i_j \le v_L(\rho_{p^j})`,
 
-so the points `(p^j, i_j)` lie on or above the ramification polygon and meet it wherever the
-polygon touches the coefficient `ρ_{p^j}`, in particular at all of its vertices among the powers
-of `p`. At `j = 0` the abscissa `1` is the left endpoint of the polygon, so for separable `L/K`,
-`i_0` is its height there: `i_0 = d(L/K) - n + 1`, the height of `L/K`.
+so the points $`(p^j, i_j)` lie on or above the ramification polygon and meet it wherever the
+polygon touches the coefficient $`\rho_{p^j}`, in particular at all of its vertices among the powers
+of $`p`. At $`j = 0` the abscissa $`1` is the left endpoint of the polygon, so for separable $`L/K`,
+$`i_0` is its height there: $`i_0 = d(L/K) - n + 1`, the height of $`L/K`.
 
-Every point of the ramification polygon over `[1, p^ν]` lies on a face whose endpoints are such
-vertices, so for separable `L/K` the polygon there is the lower convex envelope `i^*` of the points
-`(p^j, i_j)`. Since the rams are the negated slopes of the polygon over the intervals
-`[p^j, p^{j+1}]`, they are read off the indices: Eisenstein polynomials whose roots generate
-separable extensions and which have the same indices of inseparability have the same rams, even
-when those extensions differ.
+Every point of the ramification polygon over $`[1, p^{\nu}]` lies on a face whose endpoints are such
+vertices, so for separable $`L/K` the polygon there is the lower convex envelope $`i^*` of the
+points $`(p^j, i_j)`. Since the rams are the negated slopes of the polygon over the intervals
+$`[p^j, p^{j+1}]`, they are read off the indices: Eisenstein polynomials whose roots generate
+separable extensions and which have the same indices of inseparability have the same rams, even when
+those extensions differ.
 
 ## Main results
 
-* `i_j ≤ v_L(ρ_{p^j})`:
-  `TauCeti.map_indexOfInseparability_le_normalizedRealAddVal_valuation_coeff_ramificationPolynomial`
-* `TauCeti.newtonPolygon_ramificationPolynomial_pow_le_map_indexOfInseparability`:
-  `N(p^j) ≤ i_j`.
-* `TauCeti.newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability`: equality where
-  the polygon touches `ρ_{p^j}`, and its specializations to the endpoints of a finite face.
-* `TauCeti.indexOfInseparability_zero_eq_height`: `i_0 = H(L/K)` for separable `L/K`.
-* `TauCeti.newtonPolygon_ramificationPolynomial_le_indexOfInseparabilityEnvelope` and
-  `TauCeti.newtonPolygon_ramificationPolynomial_eq_indexOfInseparabilityEnvelope`: the
-  ramification polygon lies below the envelope `i^*` of the points `(p^j, i_j)`, and on `[1, p^ν]`
-  it is that envelope.
-* `TauCeti.cast_getElem_rams_eq_indexOfInseparabilityEnvelope` and
-  `TauCeti.rams_eq_of_indexOfInseparability_eq`: for separable `L/K`, the rams are the negated
-  slopes of `i^*` over the intervals `[p^j, p^{j+1}]`, so they are determined by the indices.
+* $`i_j \le v_L(\rho_{p^j})`:
+  {forward}`TauCeti.map_indexOfInseparability_le_normalizedRealAddVal_valuation_coeff_ramificationPolynomial`
+* {forward}`TauCeti.newtonPolygon_ramificationPolynomial_pow_le_map_indexOfInseparability`:
+  $`N(p^j) \le i_j`.
+* {forward}`TauCeti.newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability`: equality
+  where the polygon touches $`\rho_{p^j}`, and its specializations to the endpoints of a finite
+  face.
+* {forward}`TauCeti.indexOfInseparability_zero_eq_height`: $`i_0 = H(L/K)` for separable $`L/K`.
+* {forward}`TauCeti.newtonPolygon_ramificationPolynomial_le_indexOfInseparabilityEnvelope` and
+  {forward}`TauCeti.newtonPolygon_ramificationPolynomial_eq_indexOfInseparabilityEnvelope`: the
+  ramification polygon lies below the envelope $`i^*` of the points $`(p^j, i_j)`, and on
+  $`[1, p^{\nu}]` it is that envelope.
+* {forward}`TauCeti.cast_getElem_rams_eq_indexOfInseparabilityEnvelope` and
+  {forward}`TauCeti.rams_eq_of_indexOfInseparability_eq`: for separable $`L/K`, the rams are the
+  negated slopes of $`i^*` over the intervals $`[p^j, p^{j+1}]`, so they are determined by the
+  indices.
 
 ## References
 
@@ -84,8 +91,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
   [ValuativeExtension K L] in
-/-- Adding the degree back to a term of `i_j^π`: `n v_K(φ_h) + h - n + n = n v_K(φ_h) + h` for
-`h < n`, since `φ_h` lies in the maximal ideal. -/
+/-- Adding the degree back to a term of $`i_j^{\pi}`:
+$`n v_K(\varphi_h) + h - n + n = n v_K(\varphi_h) + h` for $`h < n`, since $`\varphi_h` lies in the
+maximal ideal. -/
 private theorem natDegree_mul_addVal_coeff_add_tsub_add_cancel {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {h : ℕ} (hhn : h < φ.natDegree) :
     (φ.natDegree : ℕ∞) * addVal 𝒪[K] (φ.coeff h) + h - φ.natDegree + φ.natDegree =
@@ -94,7 +102,8 @@ private theorem natDegree_mul_addVal_coeff_add_tsub_add_cancel {φ : 𝒪[K][X]}
     (le_add_right (le_mul_of_one_le_right zero_le (hφ.one_le_addVal_coeff hhn)))
 
 /-- The coefficient valuation formula of the ramification polynomial with integer data:
-`v_L(ρ_i) + n = min_{i ≤ h ≤ n} (n v_K(C(h, i) φ_h) + h)` for `1 ≤ i`, read in `ℕ∞`. -/
+$`v_L(\rho_i) + n = \min_{i \le h \le n} (n v_K(C(h, i) \varphi_h) + h)` for $`1 \le i`, read in
+{lean}`ℕ∞`. -/
 private theorem normalizedRealAddVal_valuation_coeff_add_natDegree_eq_map {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -118,8 +127,8 @@ private theorem normalizedRealAddVal_valuation_coeff_add_natDegree_eq_map {φ : 
     simp only [ENat.map_natCast, WithTop.map_coe]
     norm_cast
 
-/-- The term of exponent `h` bounds `ρ_{p^b}` whenever `p^b ∣ h`, with the exact `p`-adic valuation
-`v_p(h) - b` of `C(h, p^b)` from Kummer's theorem. -/
+/-- The term of exponent {lean}`h` bounds $`\rho_{p^b}` whenever $`p^b \mid h`, with the exact
+$`p`-adic valuation $`v_p(h) - b` of $`C(h, p^b)` from Kummer's theorem. -/
 private theorem normalizedRealAddVal_valuation_coeff_pow_add_natDegree_le {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -142,8 +151,9 @@ private theorem normalizedRealAddVal_valuation_coeff_pow_add_natDegree_le {φ : 
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
   [ValuativeExtension K L] in
-/-- The valuation of the leading term of `ρ_{p^j}`: `v_K(C(n, p^j) φ_n) = (ν - j) v_K(p)` for
-`j ≤ ν`, since `v_p(C(n, p^j)) = ν - j` by Kummer's theorem and `φ_n` is a unit. -/
+/-- The valuation of the leading term of $`\rho_{p^j}`:
+$`v_K(C(n, p^j) \varphi_n) = (\nu - j) v_K(p)` for $`j \le \nu`, since $`v_p(C(n, p^j)) = \nu - j`
+by Kummer's theorem and $`\varphi_n` is a unit. -/
 private theorem addVal_choose_pow_mul_coeff_natDegree {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) (hn : 0 < φ.natDegree) {j : ℕ}
     (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K])) :
@@ -154,8 +164,8 @@ private theorem addVal_choose_pow_mul_coeff_natDegree {φ : 𝒪[K][X]}
     Nat.factorization_choose_pow_of_le_factorization hj, coeff_natDegree,
     addVal_eq_zero_iff.mpr hφ.isUnit_leadingCoeff, add_zero, nsmul_eq_mul]
 
-/-- The regularized term of `i_j` through the leading exponent: `v_L(ρ_{p^j}) ≤ (ν - j) n v_K(p)`
-for `j ≤ ν`, since `v_p(C(n, p^j)) = ν - j`. -/
+/-- The regularized term of $`i_j` through the leading exponent:
+$`v_L(\rho_{p^j}) \le (\nu - j) n v_K(p)` for $`j \le \nu`, since $`v_p(C(n, p^j)) = \nu - j`. -/
 private theorem normalizedRealAddVal_valuation_coeff_pow_le_map {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -176,8 +186,9 @@ private theorem normalizedRealAddVal_valuation_coeff_pow_le_map {φ : 𝒪[K][X]
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
   [ValuativeExtension K L] in
-/-- The leading term of `ρ_{p^j}` is at least `i_j`: `i_j + n ≤ n v_K(C(n, p^j) φ_n) + n`, through
-the regularized term `i_ν^π + (ν - j) n v_K(p) = (ν - j) n v_K(p)` and `v_p(C(n, p^j)) = ν - j`. -/
+/-- The leading term of $`\rho_{p^j}` is at least $`i_j`:
+$`i_j + n \le n v_K(C(n, p^j) \varphi_n) + n`, through the regularized term
+$`i_{\nu}^{\pi} + (\nu - j) n v_K(p) = (\nu - j) n v_K(p)` and $`v_p(C(n, p^j)) = \nu - j`. -/
 private theorem indexOfInseparability_add_natDegree_le_natDegree {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) (hn : 0 < φ.natDegree) {j : ℕ}
     (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K])) :
@@ -193,9 +204,9 @@ private theorem indexOfInseparability_add_natDegree_le_natDegree {φ : 𝒪[K][X
 
 omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
   [ValuativeExtension K L] in
-/-- A lower term of `ρ_{p^j}` is at least `i_j`: for `p^j ≤ h < n`,
-`i_j + n ≤ n v_K(C(h, p^j) φ_h) + h`, through the regularized term at
-`j' = max j (min (v_p(h)) ν)` and `v_p(C(h, p^j)) = v_p(h) - j` when `j ≤ v_p(h)`. -/
+/-- A lower term of $`\rho_{p^j}` is at least $`i_j`: for $`p^j \le h < n`,
+$`i_j + n \le n v_K(C(h, p^j) \varphi_h) + h`, through the regularized term at
+$`j' = \max j (\min (v_p(h)) \nu)` and $`v_p(C(h, p^j)) = v_p(h) - j` when $`j \le v_p(h)`. -/
 private theorem indexOfInseparability_add_natDegree_le_of_lt {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {j h : ℕ} (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K]))
     (hph : ringChar 𝓀[K] ^ j ≤ h) (hhn : h < φ.natDegree) :
@@ -246,8 +257,8 @@ variable {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
   (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
 include hφ hroot hgen
 
-/-- **Indices of inseparability bound the coefficients of the ramification polynomial**:
-for `j ≤ v_p(n)`, `i_j ≤ v_L(ρ_{p^j})`. -/
+/-- *Indices of inseparability bound the coefficients of the ramification polynomial*:
+for $`j \le v_p(n)`, $`i_j \le v_L(\rho_{p^j})`. -/
 theorem map_indexOfInseparability_le_normalizedRealAddVal_valuation_coeff_ramificationPolynomial
     {j : ℕ} (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K])) :
     ENat.map ((↑) : ℕ → ℝ) (indexOfInseparability φ j) ≤
@@ -264,9 +275,9 @@ theorem map_indexOfInseparability_le_normalizedRealAddVal_valuation_coeff_ramifi
   · exact indexOfInseparability_add_natDegree_le_natDegree hφ hn hj
   · exact indexOfInseparability_add_natDegree_le_of_lt hφ hj hph hhn
 
-/-- The polygon relation at a term `n v_K(φ_h) + h - n + (j' - j) n v_K(p)` of `i_j` with
-`p^{j'+1} ∣ n`: then `v_p(h) ≤ j'`, and the polygon at `p^j` is compared with `ρ` at
-`p^{min (v_p h) j}`. -/
+/-- The polygon relation at a term $`n v_K(\varphi_h) + h - n + (j' - j) n v_K(p)` of $`i_j` with
+$`p^{j'+1} \mid n`: then $`v_p(h) \le j'`, and the polygon at $`p^j` is compared with $`\rho` at
+$`p^{\min(v_p(h), j)}`. -/
 private theorem newtonPolygon_ramificationPolynomial_pow_le_of_dvd {j j' h : ℕ}
     (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K])) (hjj' : j ≤ j') (hhn : h < φ.natDegree)
     (hadm : ¬ (ringChar 𝓀[K] ^ (j' + 1) ∣ h ∧ ringChar 𝓀[K] ^ (j' + 1) ∣ φ.natDegree))
@@ -322,8 +333,8 @@ private theorem newtonPolygon_ramificationPolynomial_pow_le_of_dvd {j j' h : ℕ
     exact (newtonPolygon_ramificationPolynomial_natDegree hφ.isUnit_leadingCoeff hα0).trans_le
       (add_nonneg ENat.map_natCast_nonneg ENat.map_natCast_nonneg)
 
-/-- **The polygon relation**: for `j ≤ v_p(n)` the ramification polygon `N` satisfies
-`N(p^j) ≤ i_j`, so the points `(p^j, i_j)` lie on or above it. -/
+/-- *The polygon relation*: for $`j \le v_p(n)` the ramification polygon $`N` satisfies
+$`N(p^j) \le i_j`, so the points $`(p^j, i_j)` lie on or above it. -/
 theorem newtonPolygon_ramificationPolynomial_pow_le_map_indexOfInseparability
     {j : ℕ} (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K])) :
     (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
@@ -345,8 +356,8 @@ theorem newtonPolygon_ramificationPolynomial_pow_le_map_indexOfInseparability
       ((normalizedRealAddVal_valuation_coeff_pow_le_map hφ hroot hgen hj).trans
         (le_add_of_nonneg_left ENat.map_natCast_nonneg))
 
-/-- **Equality at the contact points**: where the ramification polygon touches the coefficient
-`ρ_{p^j}`, it passes through `(p^j, i_j)`. -/
+/-- *Equality at the contact points*: where the ramification polygon touches the coefficient
+$`\rho_{p^j}`, it passes through $`(p^j, i_j)`. -/
 theorem newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability
     {j : ℕ} (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K]))
     (hN : (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
@@ -361,8 +372,8 @@ theorem newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability
     (hN ▸ map_indexOfInseparability_le_normalizedRealAddVal_valuation_coeff_ramificationPolynomial
       hφ hroot hgen hj)
 
-/-- **The vertices of the polygon at powers of `p`**: if `p^j` is the left endpoint of a finite face
-of the ramification polygon, then the polygon passes through `(p^j, i_j)`. -/
+/-- *The vertices of the polygon at powers of $`p`*: if $`p^j` is the left endpoint of a finite face
+of the ramification polygon, then the polygon passes through $`(p^j, i_j)`. -/
 theorem newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability_of_isFiniteFace_left
     {j u : ℕ} {σ : ℝ} (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K]))
     (hface : IsFiniteFace ((ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
@@ -374,8 +385,8 @@ theorem newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability_of
     (((ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).isLowerConvexEnvelope_newtonPolygon
       _).eq_left_of_isFiniteFace hface)
 
-/-- **The vertices of the polygon at powers of `p`**: if `p^j` is the right endpoint of a finite
-face of the ramification polygon, then the polygon passes through `(p^j, i_j)`. -/
+/-- *The vertices of the polygon at powers of $`p`*: if $`p^j` is the right endpoint of a finite
+face of the ramification polygon, then the polygon passes through $`(p^j, i_j)`. -/
 theorem newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability_of_isFiniteFace_right
     {j l : ℕ} {σ : ℝ} (hj : j ≤ φ.natDegree.factorization (ringChar 𝓀[K]))
     (hface : IsFiniteFace ((ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
@@ -387,7 +398,7 @@ theorem newtonPolygon_ramificationPolynomial_pow_eq_map_indexOfInseparability_of
     (((ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).isLowerConvexEnvelope_newtonPolygon
       _).eq_right_of_isFiniteFace hface)
 
-/-- **The first index of inseparability is the height**: `i_0 = d(L/K) - n + 1 = H(L/K)` for a
+/-- *The first index of inseparability is the height*: $`i_0 = d(L/K) - n + 1 = H(L/K)` for a
 separable Eisenstein extension. -/
 theorem indexOfInseparability_zero_eq_height [Algebra.IsSeparable K L] :
     indexOfInseparability φ 0 = height K L := by
@@ -411,7 +422,7 @@ theorem indexOfInseparability_zero_eq_height [Algebra.IsSeparable K L] :
   rw [hH] at hle hge
   exact ENat.map_natCast_injective (le_antisymm hle hge)
 
-/-- The ramification polygon lies below the envelope `i^*` of the points `(p^j, i_j)`. -/
+/-- The ramification polygon lies below the envelope $`i^*` of the points $`(p^j, i_j)`. -/
 theorem newtonPolygon_ramificationPolynomial_le_indexOfInseparabilityEnvelope :
     (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
         (valuation L).normalizedRealAddVal ≤
@@ -422,7 +433,7 @@ theorem newtonPolygon_ramificationPolynomial_le_indexOfInseparabilityEnvelope :
   · exact newtonPolygon_ramificationPolynomial_pow_le_map_indexOfInseparability hφ hroot hgen hj
   · simp [indexOfInseparability_eq_top hj]
 
-/-- Where the ramification polygon meets a point `(p^j, i_j)`, so does the envelope `i^*`. -/
+/-- Where the ramification polygon meets a point $`(p^j, i_j)`, so does the envelope $`i^*`. -/
 private theorem indexOfInseparabilityEnvelope_pow_eq_newtonPolygon_ramificationPolynomial
     {j : ℕ} (hj : (ramificationPolynomial (φ.map (algebraMap 𝒪[K] K)) α).newtonPolygon
       (valuation L).normalizedRealAddVal (ringChar 𝓀[K] ^ j) =
@@ -433,9 +444,9 @@ private theorem indexOfInseparabilityEnvelope_pow_eq_newtonPolygon_ramificationP
   le_antisymm ((indexOfInseparabilityEnvelope_pow_le φ j).trans_eq hj.symm)
     (newtonPolygon_ramificationPolynomial_le_indexOfInseparabilityEnvelope hφ hroot hgen _)
 
-/-- **The ramification polygon is the envelope of the indices of inseparability.** On
-`[1, p ^ ν]`, `ν = v_p(n)`, the ramification polygon is the lower convex envelope `i^*` of the
-points `(p ^ j, i_j)`. -/
+/-- *The ramification polygon is the envelope of the indices of inseparability.* On $`[1, p^{\nu}]`,
+$`\nu = v_p(n)`, the ramification polygon is the lower convex envelope $`i^*` of the points
+$`(p^j, i_j)`. -/
 theorem newtonPolygon_ramificationPolynomial_eq_indexOfInseparabilityEnvelope
     [Algebra.IsSeparable K L] {x : ℕ}
     (hx : 1 ≤ x) (hxν : x ≤ ringChar 𝓀[K] ^ φ.natDegree.factorization (ringChar 𝓀[K])) :
@@ -484,9 +495,9 @@ theorem newtonPolygon_ramificationPolynomial_eq_indexOfInseparabilityEnvelope
     hmem.1 hmem.2.le ((hon ⟨hmem.1, hmem.2.le⟩).symm.trans_le
       (newtonPolygon_ramificationPolynomial_le_indexOfInseparabilityEnvelope hφ hroot hgen x))).symm
 
-/-- **The rams from the indices of inseparability.** With `w = v_p(n)`, the ram of index `k` is the
-negated slope of the envelope `i^*` of the points `(p ^ j, i_j)` over
-`[p ^ (w - (k + 1)), p ^ (w - k)]`. -/
+/-- *The rams from the indices of inseparability.* With $`w = v_p(n)`, the ram of index {lean}`k` is
+the negated slope of the envelope $`i^*` of the points $`(p^j, i_j)` over
+$`[p^{w - (k + 1)}, p^{w - k}]`. -/
 theorem cast_getElem_rams_eq_indexOfInseparabilityEnvelope [Algebra.IsSeparable K L] {k : ℕ}
     (hk : k < (rams (φ.map (algebraMap 𝒪[K] K)) α).length) :
     (((rams (φ.map (algebraMap 𝒪[K] K)) α)[k] : ℚ) : ℝ) =
@@ -505,9 +516,9 @@ theorem cast_getElem_rams_eq_indexOfInseparabilityEnvelope [Algebra.IsSeparable 
     natDegree_map_eq_of_injective (FaithfulSMul.algebraMap_injective 𝒪[K] K),
     hpow (Nat.sub_le _ _), hpow (Nat.sub_le _ _)]
 
-/-- **The rams are determined by the indices of inseparability**: Eisenstein polynomials over `K`
-whose roots generate separable extensions of `K` and which have the same indices of inseparability
-have the same rams, even when those extensions are different. -/
+/-- *The rams are determined by the indices of inseparability*: Eisenstein polynomials over
+{lean}`K` whose roots generate separable extensions of {lean}`K` and which have the same indices of
+inseparability have the same rams, even when those extensions are different. -/
 theorem rams_eq_of_indexOfInseparability_eq [Algebra.IsSeparable K L] {L' : Type*} [Field L']
     [ValuativeRel L'] [TopologicalSpace L'] [IsNonarchimedeanLocalField L'] [Algebra K L']
     [ValuativeExtension K L'] [Algebra.IsSeparable K L']

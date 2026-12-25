@@ -10,27 +10,29 @@ public import TauCeti.NumberTheory.LocalField.ClassModule.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Lifting
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.ClassIdentification
 
+set_option doc.verso true
+
 /-!
 # Generating finite local Galois quotients from relation-group maps
 
-Let `U` be an open normal subgroup of a local absolute Galois group, containing the
-commutator of wild inertia, and put `V = P_K U`. A generating tuple in `G_K/V` and a
-continuous equivariant surjection from its pro-`p` relation group to `Vᵃᵇ(p)`, bijective
-on second cohomology, produce a generating tuple of the same length in `G_K/U`.
+Let $`U` be an open normal subgroup of a local absolute Galois group, containing the commutator of
+wild inertia, and put $`V = P_K U`. A generating tuple in $`G_K/V` and a continuous equivariant
+surjection from its pro-$`p` relation group to $`V^{\mathrm{ab}}(p)`, bijective on second
+cohomology, produce a generating tuple of the same length in $`G_K/U`.
 
 The coefficient map is an explicit input: its arithmetic construction requires Lyndon's
 relation-module identification and local reciprocity. The result here supplies the group
 argument once that map is available. The arithmetic extension class generates by local
 strict cohomological dimension. The free-presentation lifting theorem then supplies a
-surjection onto the arithmetic class-module extension, and `G_K/U` is a quotient of that
-extension because the image of wild inertia is an abelian `p`-group.
+surjection onto the arithmetic class-module extension, and $`G_K/U` is a quotient of that
+extension because the image of wild inertia is an abelian $`p`-group.
 
 The conclusion uses tuples, allowing repetitions, and also records their images in the
 original tame quotient. Thus the construction retains the chosen quotient generators.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -45,8 +47,8 @@ open ContCohomology freeProfiniteGroup
 variable {p : ℕ} [Fact p.Prime] (K : Type) [Field K] [ValuativeRel K]
   [TopologicalSpace K] [IsNonarchimedeanLocalField K] [CharP 𝓀[K] p]
 
-/-- A cohomologically bijective surjection on the pro-`p` relation groups lifts a
-generating tuple of `G_K/(P_K U)` to a generating tuple of `G_K/U`.
+/-- A cohomologically bijective surjection on the pro-{lean}`p` relation groups lifts a
+generating tuple of $`G_K/(P_K U)` to a generating tuple of $`G_K/U`.
 The number of generators is retained, and their images are the prescribed tuple. -/
 theorem exists_generating_tuple_quotient_of_classModuleMap
     (hp : IsUnit (p : K)) (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))

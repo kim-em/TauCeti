@@ -10,6 +10,8 @@ import Mathlib.Algebra.Group.Pi.Units
 import TauCeti.Algebra.Order.BigOperators.Ring.Multiset
 import TauCeti.NumberTheory.LocalField.Topology
 
+set_option doc.verso true
+
 /-!
 # Additive Haar volume of nonunits in products of local integer rings
 
@@ -20,8 +22,10 @@ sizes. This gives a uniform estimate for the loss from restricting an integral t
 at a finite set of places.
 
 The chosen-place application is the volume estimate of
-`New.Filling.volume_integers_diff_intUnits_le` in `grh-lean`,
-`grh/src/New/Spanning/Frames/FixedLines.lean`, revision `72fead1`.
+[New.Filling.volume_integers_diff_intUnits_le][FixedLines-105] in the grh-lean project,
+file grh/src/New/Spanning/Frames/FixedLines.lean, revision 72fead1.
+
+[FixedLines-105]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FixedLines.lean#L105
 -/
 
 public section
@@ -128,9 +132,9 @@ theorem pi_localAddHaar_nonunits_le :
     Finset.sum_map_val] using
       Multiset.one_sub_prod_map_one_sub_le_sum (fun t ht ↦ (hs t ht).1) (fun t ht ↦ (hs t ht).2)
 
-/-- If there are at most `b` local factors and each residue field has at least `b ^ (n + 1)`
+/-- If there are at most {lean}`b` local factors and each residue field has at least $`b^{n + 1}`
 elements, the nonunits of the product of the integer rings have additive Haar volume at most
-`1 / b ^ n`. In particular, the exponent is nine when the residue bound is `b ^ 10`. -/
+$`1 / b^n`. In particular, the exponent is nine when the residue bound is $`b^{10}`. -/
 theorem pi_localAddHaar_nonunits_le_inv_pow {b n : ℕ} (hcard : Fintype.card ι ≤ b)
     (hres : ∀ i, b ^ (n + 1) ≤ Nat.card 𝓀[K i]) :
     (Measure.pi fun i ↦ localAddHaar (K i))

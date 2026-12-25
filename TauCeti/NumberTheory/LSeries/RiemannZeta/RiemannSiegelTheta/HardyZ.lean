@@ -7,19 +7,24 @@ module
 
 public import Mathlib.NumberTheory.LSeries.HardyZ
 public import TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannSiegelTheta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's function through the Riemann–Siegel theta function
 
-Mathlib's `hardyZ t` is the quotient `Λ(1/2 + it) / |Γℝ(1/2 + it)|` of the completed zeta function
-by the modulus of its archimedean factor. Since `ϑ(t)` is an argument of `Γℝ(1/2 + it)`
-(`TauCeti.Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta`), this quotient is
-`e^{iϑ(t)} ζ(1/2 + it)` (`TauCeti.ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul`), the form of Hardy's
-function used by the Riemann–Siegel formula.
+Mathlib's {forward_lean}`hardyZ t` is the quotient
+$`\Lambda(1/2 + it) / |\Gamma_\mathbb{R}(1/2 + it)|` of the completed zeta function by the modulus
+of its archimedean factor. Since $`\vartheta(t)` is an argument of $`\Gamma_\mathbb{R}(1/2 + it)`
+({name}`TauCeti.Gammaℝ_half_add_mul_I_eq_norm_mul_exp_riemannSiegelTheta`), this quotient is
+$`e^{i\vartheta(t)} \zeta(1/2 + it)`
+({forward}`TauCeti.ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul`), the form of Hardy's function used
+by the Riemann–Siegel formula.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (revised by
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed. (revised by
   D. R. Heath-Brown), §4.17.
 -/
 
@@ -29,8 +34,8 @@ open Complex
 
 namespace TauCeti
 
-/-- **Hardy's function through the theta function.** Mathlib's `hardyZ t`, the quotient
-`Λ(1/2 + it)/|Γℝ(1/2 + it)|`, is `e^{iϑ(t)} ζ(1/2 + it)`. -/
+/-- *Hardy's function through the theta function.* Mathlib's {lean}`hardyZ t`, the quotient
+$`\Lambda(1/2 + it)/|\Gamma_\mathbb{R}(1/2 + it)|`, is $`e^{i\vartheta(t)} \zeta(1/2 + it)`. -/
 theorem ofReal_hardyZ_eq_exp_riemannSiegelTheta_mul (t : ℝ) :
     (hardyZ t : ℂ) = exp (riemannSiegelTheta t * I) * riemannZeta (1 / 2 + t * I) := by
   have hs : (1 / 2 + t * I : ℂ) ≠ 0 := fun h ↦ by simpa using congrArg re h

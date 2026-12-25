@@ -16,50 +16,55 @@ import TauCeti.Data.Nat.Interval
 import TauCeti.Data.Nat.Periodic.Card
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic
 import TauCeti.NumberTheory.LSeries.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mean value of `L(1, χ_D)` over all positive discriminants
+# The mean value of $`L(1, \chi_D)` over all positive discriminants
 
-For a nonsquare discriminant `D ≡ 0, 1 (mod 4)` let `χ_D = (D / ·)` be its Kronecker character,
-which is primitive only when `D` is fundamental. This file proves
+For a nonsquare discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))` let $`\chi_D = (D / \cdot)` be
+its Kronecker character, which is primitive only when $`D` is fundamental. This file proves
 
-`∑_{0 < D ≤ T} L(1, χ_D) = ζ(2) / (2 ζ(3)) · T + O(√T log T)`,
+$`\sum_{0 < D \le T} L(1, \chi_D) = \zeta(2) / (2 \zeta(3)) \cdot T + O(\sqrt{T} \log T)`,
 
-the sum running over the nonsquare discriminants, with the explicit error `22 √T (1 + log T)`.
-Through the class number formula for quadratic orders, `h_D log ε_D = √D L(1, χ_D)` for
-`D > 0`, partial summation turns it into Siegel's mean value of the class numbers of indefinite
-binary quadratic forms weighted by their regulators.
+the sum running over the nonsquare discriminants, with the explicit error
+$`22 \sqrt{T} (1 + \log T)`. Through the class number formula for quadratic orders,
+$`h_D \log \varepsilon_D = \sqrt{D} L(1, \chi_D)` for $`D > 0`, partial summation turns it into
+Siegel's mean value of the class numbers of indefinite binary quadratic forms weighted by their
+regulators.
 
-The proof is elementary. Each `L(1, χ_D)` is truncated at `T`
-(`TauCeti.norm_LFunction_kroneckerChar_one_sub_sum_Icc_div_le`), and the order of summation is
-exchanged, so that the main step is the sum of `(D / n)` over the discriminants `0 < D ≤ T`, for
-each fixed `n`:
+The proof is elementary. Each $`L(1, \chi_D)` is truncated at $`T`
+({name}`TauCeti.norm_LFunction_kroneckerChar_one_sub_sum_Icc_div_le`), and the order of summation is
+exchanged, so that the main step is the sum of $`(D / n)` over the discriminants $`0 < D \le T`, for
+each fixed $`n`:
 
-* for `n` not a square, `(D / n)` cancels: on `D = 4E` it is `(n* / E)` with
-  `n* = (-1) ^ ((n - 1) / 2) n` when `n` is odd and `0` when `n` is even, and on `D ≡ 1 (mod 4)` it
-  is the average of `(4n / D)` and `(-4n / D)`, by quadratic reciprocity. Pólya–Vinogradov for
-  these Kronecker characters bounds the sum by `3 √n (1 + log 4n)`
-  (`TauCeti.abs_sum_kroneckerSym_le_of_not_isSquare`);
-* for `n = m²` it counts the discriminants prime to `m`, which have density `φ(m) / (2m)`
-  (`TauCeti.abs_sum_kroneckerSym_sq_sub_le`).
+* for $`n` not a square, $`(D / n)` cancels: on $`D = 4E` it is $`(n^* / E)` with
+  $`n^* = (-1)^{(n - 1) / 2} n` when $`n` is odd and $`0` when $`n` is even, and on
+  $`D \equiv 1 (\operatorname{mod}(4))` it is the average of $`(4n / D)` and $`(-4n / D)`, by
+  quadratic reciprocity. Pólya–Vinogradov for these Kronecker characters bounds the sum by
+  $`3 \sqrt{n} (1 + \log 4n)` ({forward}`TauCeti.abs_sum_kroneckerSym_le_of_not_isSquare`);
+* for $`n = m^2` it counts the discriminants prime to $`m`, which have density $`\varphi(m) / (2m)`
+  ({forward}`TauCeti.abs_sum_kroneckerSym_sq_sub_le`).
 
-The main term is therefore `T / 2 · ∑_m φ(m) / m³ = ζ(2) / (2 ζ(3)) · T`
-(`TauCeti.ofReal_tsum_totient_div_cube`). The square discriminants, the truncation of the
-diagonal series (`TauCeti.abs_tsum_totient_div_cube_sub_le`) and the error terms all contribute
-`O(√T log T)`. Since `L(1, χ_D)` depends on proofs that `D` is a discriminant, the sum is stated
-through `TauCeti.kroneckerLFunction`, which is `L(s, χ_D)` at discriminants and `0` elsewhere.
+The main term is therefore $`T / 2 \cdot \sum_m \varphi(m) / m^3 = \zeta(2) / (2 \zeta(3)) \cdot T`
+({name}`TauCeti.ofReal_tsum_totient_div_cube`). The square discriminants, the truncation of the
+diagonal series ({name}`TauCeti.abs_tsum_totient_div_cube_sub_le`) and the error terms all
+contribute $`O(\sqrt{T} \log T)`. Since $`L(1, \chi_D)` depends on proofs that $`D` is a
+discriminant, the sum is stated through {name}`TauCeti.kroneckerLFunction`, which is $`L(s, \chi_D)`
+at discriminants and $`0` elsewhere.
 
 ## Main results
 
-* `TauCeti.abs_sum_kroneckerSym_le_of_not_isSquare`: for `n` not a square,
-  `|∑_{0 < D ≤ T} (D / n)| ≤ 3 √n (1 + log 4n)`.
-* `TauCeti.abs_sum_kroneckerSym_sq_sub_le`: for `m ≠ 0`,
-  `|∑_{0 < D ≤ T} (D / m²) - T φ(m) / (2m)| ≤ 2m (1 + log 4m²)`.
-* `TauCeti.norm_sum_kroneckerLFunction_one_sub_le`: the mean value of `L(1, χ_D)`.
+* {forward}`TauCeti.abs_sum_kroneckerSym_le_of_not_isSquare`: for $`n` not a square,
+  $`|\sum_{0 < D \le T} (D / n)| \le 3 \sqrt{n} (1 + \log 4n)`.
+* {forward}`TauCeti.abs_sum_kroneckerSym_sq_sub_le`: for $`m \ne 0`,
+  $`|\sum_{0 < D \le T} (D / m^2) - T \varphi(m) / (2m)| \le 2m (1 + \log 4m^2)`.
+* {forward}`TauCeti.norm_sum_kroneckerLFunction_one_sub_le`: the mean value of $`L(1, \chi_D)`.
 
 ## References
 
-* C. L. Siegel, *The average measure of quadratic forms with given determinant and signature*,
+* C. L. Siegel, _The average measure of quadratic forms with given determinant and signature_,
   Ann. of Math. (2) 45 (1944), 667–685.
 * D. Goldfeld, J. Hoffstein, *Eisenstein series of 1/2-integral weight and the mean value of
   real Dirichlet L-series*, Invent. Math. 80 (1985), 185–208: the mean value over all
@@ -95,8 +100,8 @@ private theorem two_mul_sum_filter_mod_four_eq_one (T n : ℕ) :
   exact sum_congr rfl fun D _ ↦ two_mul_ite_kroneckerSym_eq D n
 
 open Multiquadratic in
-/-- The discriminants `D ≡ 0 (mod 4)`: for odd `n`, `(4 E / n) = (n* / E)` with
-`n* = (-1) ^ ((n - 1) / 2) n`. -/
+/-- The discriminants $`D \equiv 0 (\operatorname{mod}(4))`: for odd {lean}`n`,
+$`\left(\frac{4E}{n}\right) = \left(\frac{n^*}{E}\right)` with $`n^* = (-1)^{(n - 1) / 2} n`. -/
 private theorem abs_sum_four_mul_kroneckerSym_le {n : ℕ} (hn : ¬ IsSquare n) (T : ℕ) :
     |((∑ E ∈ Icc 1 (T / 4), kroneckerSym (4 * E) n : ℤ) : ℝ)| ≤
       Real.sqrt n * (1 + Real.log n) := by
@@ -117,8 +122,8 @@ private theorem abs_sum_four_mul_kroneckerSym_le {n : ℕ} (hn : ¬ IsSquare n) 
     (.inr (oddPrimeDiscriminant_mod_four_eq_one_iff.mpr ho)) hsq (T / 4)
   simpa using h
 
-/-- The discriminants `D ≡ 1 (mod 4)`, through
-`2 [D ≡ 1 (mod 4)] (D / n) = (4n / D) + (-4n / D)`. -/
+/-- The discriminants $`D \equiv 1 (\operatorname{mod}(4))`, through
+$`2 [D \equiv 1 (\operatorname{mod}(4))] (D / n) = (4n / D) + (-4n / D)`. -/
 private theorem abs_sum_mod_four_eq_one_kroneckerSym_le {n : ℕ} (hn : ¬ IsSquare n) (T : ℕ) :
     |((∑ D ∈ {D ∈ Icc 1 T | D % 4 = 1}, kroneckerSym D n : ℤ) : ℝ)| ≤
       2 * Real.sqrt n * (1 + Real.log (4 * n)) := by
@@ -135,8 +140,9 @@ private theorem abs_sum_mod_four_eq_one_kroneckerSym_le {n : ℕ} (hn : ¬ IsSqu
   rw [abs_mul, abs_two] at h
   linarith
 
-/-- For `n` not a square, the Kronecker symbols `(D / n)` over the positive discriminants
-`D ≤ T`, `D ≡ 0, 1 (mod 4)`, cancel: their sum is `O(√n log n)` uniformly in `T`. -/
+/-- For {lean}`n` not a square, the Kronecker symbols $`(D / n)` over the positive discriminants
+$`D \le T`, $`D \equiv 0, 1 (\operatorname{mod}(4))`, cancel: their sum is $`O(\sqrt{n} \log n)`
+uniformly in {lean}`T`. -/
 theorem abs_sum_kroneckerSym_le_of_not_isSquare {n : ℕ} (hn : ¬ IsSquare n) (T : ℕ) :
     |((∑ D ∈ {D ∈ Icc 1 T | D % 4 = 0 ∨ D % 4 = 1}, kroneckerSym D n : ℤ) : ℝ)| ≤
       3 * Real.sqrt n * (1 + Real.log (4 * n)) := by
@@ -151,7 +157,7 @@ theorem abs_sum_kroneckerSym_le_of_not_isSquare {n : ℕ} (hn : ¬ IsSquare n) (
     gcongr
   linarith
 
-/-- The count of `E ≤ X` coprime to `q`, in the form used below. -/
+/-- The count of $`E \le X` coprime to {lean}`q`, in the form used below. -/
 private theorem abs_sum_Icc_ite_gcd_sub_le {q : ℕ} (hq : 0 < q) {x : ℝ} (hx : 0 ≤ x) :
     |((∑ E ∈ Icc 1 ⌊x⌋₊, if (E : ℤ).gcd q = 1 then 1 else 0 : ℤ) : ℝ) - x * q.totient / q| ≤
       q.totient := by
@@ -205,8 +211,9 @@ private theorem half_le_log_four_mul_sq {m : ℕ} (hm : m ≠ 0) : 1 / 2 ≤ Rea
   have : (4 * (m : ℝ) ^ 2)⁻¹ ≤ 1 / 4 := by rw [one_div]; exact inv_anti₀ (by norm_num) h4
   linarith
 
-/-- For `n = m²` a nonzero square, the Kronecker symbols `(D / m²)` over the positive discriminants
-`D ≤ T` count the `D` prime to `m`, which have density `φ(m) / (2 m)`. -/
+/-- For $`n = m^2` a nonzero square, the Kronecker symbols $`(D / m^2)` over the positive
+discriminants $`D \le T` count the $`D` prime to {lean}`m`, which have density
+$`\varphi(m) / (2 m)`. -/
 theorem abs_sum_kroneckerSym_sq_sub_le {m : ℕ} (hm : m ≠ 0) (T : ℕ) :
     |((∑ D ∈ {D ∈ Icc 1 T | D % 4 = 0 ∨ D % 4 = 1}, kroneckerSym D ((m : ℤ) ^ 2) : ℤ) : ℝ) -
         T * m.totient / (2 * m)| ≤ 2 * m * (1 + Real.log (4 * m ^ 2)) := by
@@ -247,7 +254,7 @@ private theorem log_four_mul_le {k : ℝ} (hk : 1 ≤ k) {N : ℕ} (hkN : k ≤ 
     Real.log (4 * k) ≤ Real.log (4 * N) :=
   Real.log_le_log (by positivity) (by linarith)
 
-/-- The square terms `n = m²` of the averaged truncated series. -/
+/-- The square terms $`n = m^2` of the averaged truncated series. -/
 private theorem abs_sum_isSquare_div_sub_le (N T : ℕ) :
     |∑ n ∈ {n ∈ Icc 1 N | IsSquare n},
         ((∑ D ∈ {D ∈ Icc 1 T | D % 4 = 0 ∨ D % 4 = 1}, kroneckerSym D n : ℤ) : ℝ) / n -
@@ -293,7 +300,7 @@ private theorem abs_sum_not_isSquare_div_le (N T : ℕ) :
       linear_combination (1 + Real.log (4 * N)) * hsn
 
 /-- The truncated Dirichlet series averaged over all positive discriminants: only the square
-`n = m²` contribute a main term. -/
+$`n = m^2` contribute a main term. -/
 private theorem abs_sum_Icc_sum_kroneckerSym_div_sub_le (N T : ℕ) :
     |∑ n ∈ Icc 1 N,
         ((∑ D ∈ {D ∈ Icc 1 T | D % 4 = 0 ∨ D % 4 = 1}, kroneckerSym D n : ℤ) : ℝ) / n -
@@ -330,7 +337,7 @@ private theorem norm_kroneckerLFunction_one_sub_sum_le {T D : ℕ}
   have := Real.log_nonneg hD1'
   gcongr
 
-/-- Truncating each `L(1, χ_D)` at `T` costs `O(√T log T)` in total. -/
+/-- Truncating each $`L(1, \chi_D)` at {lean}`T` costs $`O(\sqrt{T} \log T)` in total. -/
 private theorem norm_sum_kroneckerLFunction_one_sub_sum_le (T : ℕ) :
     ‖∑ D ∈ {D ∈ Icc 1 T | (D % 4 = 0 ∨ D % 4 = 1) ∧ ¬ IsSquare D},
         (kroneckerLFunction D 1 - ((∑ n ∈ Icc 1 T, (kroneckerSym D n : ℝ) / n : ℝ) : ℂ))‖ ≤
@@ -348,8 +355,8 @@ private theorem norm_sum_kroneckerLFunction_one_sub_sum_le (T : ℕ) :
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith [mul_nonneg (Real.sqrt_nonneg (T : ℝ)) hlog]
 
-/-- Each truncated series `∑_{n ≤ T} (D / n) / n` is at most `1 + log T` in absolute value, so
-the square discriminants `D ≤ T` contribute at most `√T (1 + log T)`. -/
+/-- Each truncated series $`\sum_{n \le T} (D / n) / n` is at most $`1 + \log T` in absolute value,
+so the square discriminants $`D \le T` contribute at most $`\sqrt{T}(1 + \log T)`. -/
 private theorem abs_sum_isSquare_sum_kroneckerSym_div_le (T : ℕ) :
     |∑ D ∈ {D ∈ Icc 1 T | (D % 4 = 0 ∨ D % 4 = 1) ∧ IsSquare D},
         ∑ n ∈ Icc 1 T, (kroneckerSym D n : ℝ) / n| ≤ Real.sqrt T * (1 + Real.log T) := by
@@ -374,8 +381,8 @@ private theorem abs_sum_isSquare_sum_kroneckerSym_div_le (T : ℕ) :
           exact ⟨hD.1, hD.2.2⟩
     _ ≤ Real.sqrt T := Real.nat_sqrt_le_real_sqrt
 
-/-- Truncating the diagonal series `∑ φ(m) / m³` at `⌊√T⌋` costs at most `√T` after
-multiplication by `T / 2`. -/
+/-- Truncating the diagonal series $`\sum \varphi(m) / m^3` at $`\lfloor\sqrt{T}\rfloor` costs at
+most $`\sqrt{T}` after multiplication by $`T / 2`. -/
 private theorem abs_mul_sum_totient_div_cube_sub_le (T : ℕ) :
     |T / 2 * ∑ m ∈ Icc 1 (Nat.sqrt T), (m.totient : ℝ) / m ^ 3 -
       (∑' m : ℕ, (m.totient : ℝ) / m ^ 3) / 2 * T| ≤ Real.sqrt T := by
@@ -396,10 +403,11 @@ private theorem abs_mul_sum_totient_div_cube_sub_le (T : ℕ) :
         have := mul_le_mul_of_nonneg_left hlt.le (Real.sqrt_nonneg (T : ℝ))
         linarith
 
-/-- **The mean value of `L(1, χ_D)` over all quadratic orders.** Summed over the nonsquare
-discriminants `0 < D ≤ T`, `D ≡ 0, 1 (mod 4)`, the values `L(1, χ_D)` of the possibly imprimitive
-Kronecker characters `χ_D = (D / ·)` are `ζ(2) / (2 ζ(3)) · T + O(√T log T)`, with an error of at
-most `22 √T (1 + log T)`. -/
+/-- *The mean value of $`L(1, \chi_D)` over all quadratic orders.* Summed over the nonsquare
+discriminants $`0 < D \le T`, $`D \equiv 0, 1 (\operatorname{mod}(4))`, the values $`L(1, \chi_D)`
+of the possibly imprimitive Kronecker characters $`\chi_D = (D / \cdot)` are
+$`\zeta(2) / (2 \zeta(3)) \cdot T + O(\sqrt{T} \log T)`, with an error of at most
+$`22 \sqrt{T} (1 + \log T)`. -/
 theorem norm_sum_kroneckerLFunction_one_sub_le (T : ℕ) :
     ‖∑ D ∈ {D ∈ Icc 1 T | (D % 4 = 0 ∨ D % 4 = 1) ∧ ¬ IsSquare D}, kroneckerLFunction D 1 -
         riemannZeta 2 / (2 * riemannZeta 3) * T‖ ≤ 22 * Real.sqrt T * (1 + Real.log T) := by

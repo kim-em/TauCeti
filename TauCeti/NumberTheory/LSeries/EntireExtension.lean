@@ -11,35 +11,40 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Convex
 public import Mathlib.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The entire-continuation predicate for L-series
 
-The entire-continuation obligation of Hecke theory, as a predicate on a coefficient
-sequence `a : ℕ → ℂ`: `LSeries.HasEntireExtension a` says the abscissa of absolute
-convergence is finite and some entire function agrees with `LSeries a` on the (nonempty)
-convergence half-plane. Such an extension is unique (`LSeries.HasEntireExtension.unique`)
-by analytic continuation.
+The entire-continuation obligation of Hecke theory, as a predicate on a coefficient sequence
+$`a : \mathbb{N} \to \mathbb{C}`: {forward_lean}`LSeries.HasEntireExtension a` says the abscissa of
+absolute convergence is finite and some entire function agrees with {forward_lean}`LSeries a` on the
+(nonempty) convergence half-plane. Such an extension is unique
+({forward}`LSeries.HasEntireExtension.unique`) by analytic continuation.
 
-The predicate comes with introduction lemmas — `LSeries.HasEntireExtension.of_extension`
+The predicate comes with introduction lemmas — {forward}`LSeries.HasEntireExtension.of_extension`
 (agreement on the full convergence half-plane) and the principal
-`LSeries.HasEntireExtension.of_extension_of_eq_on_lt_re` (agreement on `Re s > c` for
-some real `c`) — and elimination lemmas
-(`.abscissa_lt_top`, `.exists_extension`), so consumers never unfold the definition.
+{forward}`LSeries.HasEntireExtension.of_extension_of_eq_on_lt_re` (agreement on
+$`\operatorname{Re} s > c` for some real $`c`) — and elimination lemmas
+({forward}`LSeries.HasEntireExtension.abscissa_lt_top`,
+{forward}`LSeries.HasEntireExtension.exists_extension`), so consumers never unfold the definition.
 It is exercised: every finitely supported coefficient sequence has an entire extension
-(`LSeries.hasEntireExtension_of_support_finite`, with the delta sequence
-`LSeries.hasEntireExtension_delta` as the basic instance), and
-`LSeries.HasEntireExtension.existsUnique` pins down the unique extension.
+({forward}`LSeries.hasEntireExtension_of_support_finite`, with the delta sequence
+{forward}`LSeries.hasEntireExtension_delta` as the basic instance), and
+{forward}`LSeries.HasEntireExtension.existsUnique` pins down the unique extension.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/Modularforms/LFunction.lean`). It is general `LSeries` API with no
-modular-forms dependence, usable by any Dirichlet-series development.
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/Modularforms/LFunction.lean](https://github.com/CBirkbeck/AINTLIB/blob/main/projects/LeanModularForms/Modularforms/LFunction.lean)).
+It is general {name}`LSeries` API with no modular-forms dependence, usable by any Dirichlet-series
+development.
 
 ## References
 
-* The AINTLIB `LeanModularForms` project,
-  <https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>
-  (`Modularforms/LFunction.lean`)
+* The AINTLIB LeanModularForms project,
+  {url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`
+  ([Modularforms/LFunction.lean](https://github.com/CBirkbeck/AINTLIB/blob/main/projects/LeanModularForms/Modularforms/LFunction.lean))
 -/
 
 public section
@@ -48,10 +53,11 @@ namespace LSeries
 
 open Filter
 
-/-- **Hecke entire-continuation predicate.** A coefficient sequence `a : ℕ → ℂ` *has an
-entire extension* if its abscissa of absolute convergence is finite — so the agreement
-region below is a genuine half-plane, not vacuously empty — and some entire `F : ℂ → ℂ`
-agrees with `LSeries a` on it. The extension is unique (`HasEntireExtension.unique`). -/
+/-- *Hecke entire-continuation predicate.* A coefficient sequence $`a : \mathbb{N} \to \mathbb{C}`
+*has an entire extension* if its abscissa of absolute convergence is finite — so the agreement
+region below is a genuine half-plane, not vacuously empty — and some entire
+$`F : \mathbb{C} \to \mathbb{C}` agrees with {lean}`LSeries a` on it. The extension is unique
+({forward}`HasEntireExtension.unique`). -/
 def HasEntireExtension (a : ℕ → ℂ) : Prop :=
   abscissaOfAbsConv a < ⊤ ∧
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
@@ -61,17 +67,17 @@ namespace HasEntireExtension
 
 variable {a : ℕ → ℂ}
 
-/-- Introduction lemma for `HasEntireExtension`: exhibit an entire function agreeing with
-`LSeries a` on the absolute-convergence half-plane. -/
+/-- Introduction lemma for {name}`HasEntireExtension`: exhibit an entire function agreeing with
+{lean}`LSeries a` on the absolute-convergence half-plane. -/
 theorem of_extension {F : ℂ → ℂ} (h_finite : abscissaOfAbsConv a < ⊤)
     (hF : Differentiable ℂ F)
     (hFa : ∀ {s : ℂ}, abscissaOfAbsConv a < s.re → F s = LSeries a s) :
     HasEntireExtension a :=
   ⟨h_finite, F, hF, hFa⟩
 
-/-- Introduction from agreement on any real-cutoff half-plane: if an entire function
-agrees with `LSeries a` on `Re s > c` for some real `c`, and the abscissa of absolute
-convergence is finite, then `a` has an entire extension. -/
+/-- Introduction from agreement on any real-cutoff half-plane: if an entire function agrees with
+{lean}`LSeries a` on $`\operatorname{Re} s > c` for some real {lean}`c`, and the abscissa of
+absolute convergence is finite, then {lean}`a` has an entire extension. -/
 theorem of_extension_of_eq_on_lt_re {F : ℂ → ℂ} {c : ℝ} (h_finite : abscissaOfAbsConv a < ⊤)
     (hF : Differentiable ℂ F) (hFa : ∀ {s : ℂ}, c < s.re → F s = LSeries a s) :
     HasEntireExtension a := by
@@ -103,14 +109,14 @@ theorem of_extension_of_eq_on_lt_re {F : ℂ → ℂ} {c : ℝ} (h_finite : absc
 finite. -/
 theorem abscissa_lt_top (h : HasEntireExtension a) : abscissaOfAbsConv a < ⊤ := h.1
 
-/-- Elimination lemma for `HasEntireExtension`: some entire function agrees with
-`LSeries a` on the absolute-convergence half-plane. -/
+/-- Elimination lemma for {name}`HasEntireExtension`: some entire function agrees with
+{lean}`LSeries a` on the absolute-convergence half-plane. -/
 theorem exists_extension (h : HasEntireExtension a) :
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
       ∀ {s : ℂ}, abscissaOfAbsConv a < s.re → F s = LSeries a s := h.2
 
-/-- **Uniqueness of the entire extension**: two entire functions that both extend
-`LSeries a` on the absolute-convergence half-plane are equal everywhere on `ℂ`. -/
+/-- *Uniqueness of the entire extension*: two entire functions that both extend
+{lean}`LSeries a` on the absolute-convergence half-plane are equal everywhere on $`\mathbb{C}`. -/
 theorem unique {F G : ℂ → ℂ} (hF : Differentiable ℂ F) (hG : Differentiable ℂ G)
     (h_finite : abscissaOfAbsConv a < ⊤)
     (hFa : ∀ {s : ℂ}, abscissaOfAbsConv a < s.re → F s = LSeries a s)
@@ -130,8 +136,8 @@ theorem unique {F G : ℂ → ℂ} (hF : Differentiable ℂ F) (hG : Differentia
       ⟨U, (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hz₀,
         fun s hs ↦ (hFa (hU_sub s hs)).trans (hGa (hU_sub s hs)).symm⟩)
 
-/-- The entire extension, as an `∃!`: `HasEntireExtension` pins down a unique entire
-function agreeing with `LSeries a` on the convergence half-plane. -/
+/-- The entire extension, as an $`\exists!`: {name}`HasEntireExtension` pins down a unique entire
+function agreeing with {lean}`LSeries a` on the convergence half-plane. -/
 theorem existsUnique (h : HasEntireExtension a) :
     ∃! F : ℂ → ℂ, Differentiable ℂ F ∧
       ∀ ⦃s : ℂ⦄, abscissaOfAbsConv a < s.re → F s = LSeries a s := by
@@ -141,7 +147,7 @@ theorem existsUnique (h : HasEntireExtension a) :
 
 end HasEntireExtension
 
-/-- **Every finitely supported coefficient sequence has an entire extension**: the finite
+/-- *Every finitely supported coefficient sequence has an entire extension*: the finite
 sum of its Dirichlet terms is entire and agrees with the L-series everywhere. -/
 theorem hasEntireExtension_of_support_finite {a : ℕ → ℂ}
     (ha : (Function.support a).Finite) : HasEntireExtension a := by
@@ -160,7 +166,7 @@ theorem hasEntireExtension_of_support_finite {a : ℕ → ℂ}
       simp [LSeries.term_def,
         Function.notMem_support.mp fun h ↦ hn (ha.mem_toFinset.mpr h)]).symm
 
-/-- The delta sequence (the coefficients of the constant Dirichlet series `1`) has an
+/-- The delta sequence (the coefficients of the constant Dirichlet series $`1`) has an
 entire extension: the predicate is not vacuous. -/
 theorem hasEntireExtension_delta : HasEntireExtension LSeries.delta :=
   hasEntireExtension_of_support_finite <| (Set.finite_singleton 1).subset fun n hn ↦

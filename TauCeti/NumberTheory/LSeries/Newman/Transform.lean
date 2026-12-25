@@ -8,34 +8,39 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import TauCeti.Analysis.Complex.NormSq
 public import TauCeti.Analysis.LaplaceTransform.Truncated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated Laplace transforms and the estimates of Newman's contour argument
 
-Let `f : ℝ → ℂ` be bounded by `M` on `[0, ∞)`. Newman's Tauberian theorem compares the
-Laplace transform `G z = ∫ t in Ici 0, f t * exp (-z t)` with its truncations
-`G_T z = ∫ t in 0..T, f t * exp (-z t)` against the kernel `exp (T z) (1 + z² / R²) / z` on
-the circle `‖z‖ = R`. Combining the general Laplace estimates of
-`TauCeti.Analysis.LaplaceTransform.Truncated` (truncations are entire, the transform is holomorphic
-on `0 < re z`, and the tail and left half-plane bounds) with the identity
-`‖1 + z² / R²‖ = 2 |re z| / R` on the circle `‖z‖ = R`, this file proves:
+Let $`f : \mathbb{R} \to \mathbb{C}` be bounded by $`M` on $`[0, \infty)`. Newman's Tauberian
+theorem compares the Laplace transform $`G(z) = \int_{t \in [0, \infty)} f(t) \exp(-z t)\, dt` with
+its truncations $`G_T(z) = \int_0^T f(t) \exp(-z t)\, dt` against the kernel
+$`\exp(T(z), 1 + z^2 / R^2) / z` on the circle $`\|z\| = R`. Combining the general Laplace estimates
+of {module}`TauCeti.Analysis.LaplaceTransform.Truncated` (truncations are entire, the transform is
+holomorphic on $`0 < \operatorname{re} z`, and the tail and left half-plane bounds) with the
+identity $`\|1 + z^2 / R^2\| = 2 |re z| / R` on the circle $`\|z\| = R`, this file proves:
 
-* the kernel cancellation `norm_mul_kernel_le_of_norm_eq`: on the circle, if
-  `‖w‖ ≤ M exp (-T re z) / |re z|` then `w` times the kernel has norm at most `2 M / R²`;
-* consequently, both integrands of the contour argument are bounded by `2 M / R²`, uniformly in
-  `T`;
-* Cauchy's formula for the entire function `G_T`: its kernel integral over the full circle
-  is `2πi ∫ t in 0..T, f t`.
+* the kernel cancellation
+  {forward (full := TauCeti.LSeries.norm_mul_kernel_le_of_norm_eq)}`norm_mul_kernel_le_of_norm_eq`:
+  on the circle, if $`\|w\| \le M \exp (-T re z) / |re z|` then $`w` times the kernel has norm at
+  most $`2 M / R^2`;
+* consequently, both integrands of the contour argument are bounded by $`2 M / R^2`, uniformly in
+  $`T`;
+* Cauchy's formula for the entire function $`G_T`: its kernel integral over the full circle
+  is $`2\pi i \int_0^T f(t)\, dt`.
 
-The factor `exp (T z)` cancels the decay `exp (-T re z)`, making the bounds independent of `T`;
-the factor `1 + z² / R²` cancels the small denominator `re z` on the circle, making them uniform
-up to the imaginary axis.
+The factor $`\exp(T(z))` cancels the decay $`\exp(-T \operatorname{re} z)`, making the bounds
+independent of $`T`; the factor $`1 + z^2 / R^2` cancels the small denominator
+$`\operatorname{re} z` on the circle, making them uniform up to the imaginary axis.
 
 ## References
 
-* D. J. Newman, *Simple analytic proof of the prime number theorem*, Amer. Math. Monthly 87
+* D. J. Newman, _Simple analytic proof of the prime number theorem_, Amer. Math. Monthly 87
   (1980), 693–696.
-* D. Zagier, *Newman's short proof of the prime number theorem*, Amer. Math. Monthly 104
+* D. Zagier, _Newman's short proof of the prime number theorem_, Amer. Math. Monthly 104
   (1997), 705–708.
 -/
 
@@ -48,10 +53,11 @@ namespace TauCeti.LSeries
 
 variable {f : ℝ → ℂ} {M T : ℝ}
 
-/-- **Kernel cancellation.** On the circle `‖z‖ = R` off the imaginary axis, if `‖w‖` is at most
-`M exp (-T re z) / |re z|`, then `w` multiplied by Newman's kernel `exp (T z) (1 + z² / R²) / z`
-has norm at most `2 M / R²`: the factor `exp (T z)` cancels `exp (-T re z)` and the factor
-`1 + z² / R²` cancels the denominator `|re z|`. -/
+/-- *Kernel cancellation.* On the circle $`\|z\| = R` off the imaginary axis, if $`\|w\|` is at most
+$`M \exp(-T \operatorname{re} z) / |\operatorname{re} z|`, then {lean}`w` multiplied by Newman's
+kernel $`\exp(T(z), 1 + z^2 / R^2) / z` has norm at most $`2 M / R^2`: the factor $`\exp(T(z))`
+cancels $`\exp(-T \operatorname{re} z)` and the factor $`1 + z^2 / R^2` cancels the denominator
+$`|\operatorname{re} z|`. -/
 theorem norm_mul_kernel_le_of_norm_eq {w z : ℂ} {R : ℝ} (hz : ‖z‖ = R) (hR : 0 < R)
     (hre : z.re ≠ 0) (hw : ‖w‖ ≤ M * Real.exp (-z.re * T) / |z.re|) :
     ‖w * cexp (T * z) * (1 + z ^ 2 / (R : ℂ) ^ 2) / z‖ ≤ 2 * M / R ^ 2 := by
@@ -66,9 +72,11 @@ theorem norm_mul_kernel_le_of_norm_eq {w z : ℂ} {R : ℝ} (hz : ‖z‖ = R) (
         rw [he]
         field_simp
 
-/-- **Right-arc integrand bound.** On the circle `‖z‖ = R` with `0 < re z`, the difference
-between the Laplace transform of a function bounded by `M` on `[0, ∞)` and its truncation at
-`T ≥ 0`, multiplied by Newman's kernel `exp (T z) (1 + z² / R²) / z`, is at most `2 M / R²`. -/
+/-- *Right-arc integrand bound.* On the circle $`\|z\| = R` with $`0 < \operatorname{re} z`, the
+difference between the Laplace transform of a function bounded by {lean}`M` on $`[0, \infty)` and
+its truncation at $`T \ge 0`, multiplied by Newman's kernel $`\exp(T(z), 1 + z^2 / R^2) / z`, is at
+most $`2 M / R^2`.
+-/
 theorem norm_integral_sub_intervalIntegral_mul_kernel_le
     (hf : AEStronglyMeasurable f (volume.restrict (Ici 0)))
     (hbound : ∀ t ∈ Ici (0 : ℝ), ‖f t‖ ≤ M) {z : ℂ} {R : ℝ} (hz : ‖z‖ = R) (hR : 0 < R)
@@ -79,9 +87,9 @@ theorem norm_integral_sub_intervalIntegral_mul_kernel_le
     simpa only [abs_of_pos hre] using
       norm_integral_sub_intervalIntegral_mul_cexp_neg_mul_le hf hbound hre hT
 
-/-- **Left-arc integrand bound.** On the circle `‖z‖ = R` with `re z < 0`, the truncation at
-`T ≥ 0` of the Laplace transform of a function bounded by `M` on `[0, T]`, multiplied by
-Newman's kernel `exp (T z) (1 + z² / R²) / z`, is at most `2 M / R²`. -/
+/-- *Left-arc integrand bound.* On the circle $`\|z\| = R` with $`\operatorname{re} z < 0`, the
+truncation at $`T \ge 0` of the Laplace transform of a function bounded by {lean}`M` on $`[0, T]`,
+multiplied by Newman's kernel $`\exp(T(z), 1 + z^2 / R^2) / z`, is at most $`2 M / R^2`. -/
 theorem norm_intervalIntegral_mul_kernel_le_of_re_neg
     (hbound : ∀ t ∈ Icc 0 T, ‖f t‖ ≤ M) {z : ℂ} {R : ℝ} (hz : ‖z‖ = R) (hR : 0 < R)
     (hre : z.re < 0) (hT : 0 ≤ T) :
@@ -91,9 +99,9 @@ theorem norm_intervalIntegral_mul_kernel_le_of_re_neg
     simpa only [abs_of_neg hre] using
       norm_intervalIntegral_mul_cexp_neg_mul_le_of_re_neg hbound hre hT
 
-/-- **Cauchy's formula for a truncated transform.** For `R > 0`, the integral of the truncated
-Laplace transform against Newman's kernel `exp (T z) (1 + z² / R²) / z` over the circle
-`‖z‖ = R` is `2πi` times its value at `0`, namely `2πi ∫ t in 0..T, f t`. -/
+/-- *Cauchy's formula for a truncated transform.* For $`R > 0`, the integral of the truncated
+Laplace transform against Newman's kernel $`\exp(T(z), 1 + z^2 / R^2) / z` over the circle
+$`\|z\| = R` is $`2\pi i` times its value at $`0`, namely $`2\pi i \int_0^T f(t)\, dt`. -/
 theorem circleIntegral_intervalIntegral_mul_kernel {R : ℝ} (hR : 0 < R) :
     (∮ z in C(0, R), (∫ t in (0 : ℝ)..T, f t * cexp (-z * t)) * cexp (T * z) *
         (1 + z ^ 2 / (R : ℂ) ^ 2) / z) = 2 * π * Complex.I * ∫ t in (0 : ℝ)..T, f t := by

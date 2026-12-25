@@ -10,45 +10,50 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import TauCeti.NumberTheory.LocalField.NormalizedValuation
 import TauCeti.RingTheory.Valuation.ValuativeRel.ValueGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normed-field structure of a nonarchimedean local field
 
-A nonarchimedean local field `K` is presented in Mathlib by a valuative relation together with a
-topology (`IsNonarchimedeanLocalField K`), whereas the analytic library (power series, the
-spectral norm, Krasner's lemma) consumes a `NormedField`. This file supplies the bridge: the
-normalized absolute value `‖x‖_K = q ^ (-v_K(x))` of `TauCeti.normalizedAbsoluteValue` makes `K`
-a normed field, and the topology of that norm is the topology `K` already carries.
+A nonarchimedean local field $`K` is presented in Mathlib by a valuative relation together with a
+topology ({name}`IsNonarchimedeanLocalField` of $`K`), whereas the analytic library (power series,
+the spectral norm, Krasner's lemma) consumes a {name}`NormedField`. This file supplies the bridge:
+the normalized absolute value $`\|x\|_K = q^{-v_K(x)}` of {name}`TauCeti.normalizedAbsoluteValue`
+makes $`K` a normed field, and the topology of that norm is the topology $`K` already carries.
 
 The structures are named definitions rather than global instances, so that installing them is
 always local and a field already carrying a norm acquires no diamond. They are meant to be used
-as `letI := normalizedNormedField K`; the theorems below are stated in that form.
+as {tactic}`letI := normalizedNormedField K`; the theorems below are stated in that form.
 
 ## Main definitions
 
-* `TauCeti.normalizedNormedField`: the normed-field structure on `K` given by the normalized
-  absolute value.
-* `TauCeti.normalizedNormedFieldTopology`: the topology of that norm.
-* `TauCeti.normalizedNontriviallyNormedField`: the same norm, as a nontrivially normed field.
+* {forward}`TauCeti.normalizedNormedField`: the normed-field structure on $`K` given by the
+  normalized absolute value.
+* {forward}`TauCeti.normalizedNormedFieldTopology`: the topology of that norm.
+* {forward}`TauCeti.normalizedNontriviallyNormedField`: the same norm, as a nontrivially normed
+  field.
 
 ## Main results
 
-* `TauCeti.normalizedNormedField_norm_def` and
-  `TauCeti.normalizedNormedField_norm_eq_rpow_neg_normalizedRealAddVal_valuation`: the norm is the
-  normalized absolute value and equals `(Nat.card 𝓀[K]) ^ (-((valuation K).normalizedRealAddVal
-  x).untop₀)` at nonzero elements.
-* `TauCeti.normalizedNormedField_topology_eq`: the norm topology is the given topology of `K`.
-* `TauCeti.normalizedNormedField_isUltrametricDist`: the norm is ultrametric.
-* `TauCeti.normalizedNormedField_completeSpace`: `K` is complete for the norm.
-* `TauCeti.continuous_normalizedAbsoluteValue`: the normalized absolute value is continuous for
-  the given topology of `K`.
-* `TauCeti.continuous_normalizedAbsoluteValue_rpow`: continuity of its real powers valued in
-  `ℝ≥0∞`.
+* {forward}`TauCeti.normalizedNormedField_norm_def` and
+  {forward}`TauCeti.normalizedNormedField_norm_eq_rpow_neg_normalizedRealAddVal_valuation`: the norm
+  is the normalized absolute value and equals
+  `(Nat.card 𝓀\[K\]) ^ (-((valuation K).normalizedRealAddVal x).untop₀)` at nonzero elements.
+* {forward}`TauCeti.normalizedNormedField_topology_eq`: the norm topology is the given topology of
+  $`K`.
+* {forward}`TauCeti.normalizedNormedField_isUltrametricDist`: the norm is ultrametric.
+* {forward}`TauCeti.normalizedNormedField_completeSpace`: $`K` is complete for the norm.
+* {forward}`TauCeti.continuous_normalizedAbsoluteValue`: the normalized absolute value is continuous
+  for the given topology of $`K`.
+* {forward}`TauCeti.continuous_normalizedAbsoluteValue_rpow`: continuity of its real powers valued
+  in $`\mathbb{R}\ge0\infty`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§3–4.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§3–4.
 -/
 
 public section
@@ -63,8 +68,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 variable (K) in
-/-- The normed-field structure on a nonarchimedean local field `K` whose norm is the normalized
-absolute value `‖x‖_K = q ^ (-v_K(x))`, where `q` is the cardinality of the residue field. -/
+/-- The normed-field structure on a nonarchimedean local field {lean}`K` whose norm is the
+normalized absolute value $`\|x\|_K = q^{-v_K(x)}`, where $`q` is the cardinality of the residue
+field. -/
 @[expose, implicit_reducible]
 def normalizedNormedField : NormedField K :=
   AbsoluteValue.toNormedField
@@ -74,13 +80,13 @@ def normalizedNormedField : NormedField K :=
       eq_zero' x := by simp
       add_le' x y := by exact_mod_cast (normalizedAbsoluteValue K).add_le x y }
 
-/-- The norm of `normalizedNormedField K` is the normalized absolute value. -/
+/-- The norm of {lean}`normalizedNormedField K` is the normalized absolute value. -/
 theorem normalizedNormedField_norm_def (x : K) :
     letI := normalizedNormedField K
     ‖x‖ = normalizedAbsoluteValue K x := (rfl)
 
-/-- In `normalizedNormedField K`, every nonzero element has norm
-`(Nat.card 𝓀[K]) ^ (-((valuation K).normalizedRealAddVal x).untop₀)`. -/
+/-- In {lean}`normalizedNormedField K`, every nonzero element has norm
+{lean}`(Nat.card 𝓀[K] : ℝ) ^ (-((valuation K).normalizedRealAddVal x).untop₀)`. -/
 theorem normalizedNormedField_norm_eq_rpow_neg_normalizedRealAddVal_valuation {x : K} (hx : x ≠ 0) :
     letI := normalizedNormedField K
     ‖x‖ = (Nat.card 𝓀[K] : ℝ) ^ (-((valuation K).normalizedRealAddVal x).untop₀) := by
@@ -91,9 +97,9 @@ theorem normalizedNormedField_norm_eq_rpow_neg_normalizedRealAddVal_valuation {x
     Units.val_mk0]
 
 variable (K) in
-/-- The topology on `K` induced by the norm of `normalizedNormedField K`. It is kept as a separate
-definition because it agrees with the given topology of `K` only propositionally, by
-`normalizedNormedField_topology_eq`. -/
+/-- The topology on {lean}`K` induced by the norm of {lean}`normalizedNormedField K`. It is kept as
+a separate definition because it agrees with the given topology of {lean}`K` only propositionally,
+by {forward}`normalizedNormedField_topology_eq`. -/
 @[expose, implicit_reducible]
 def normalizedNormedFieldTopology : TopologicalSpace K :=
   (normalizedNormedField K).toUniformSpace.toTopologicalSpace
@@ -147,7 +153,7 @@ theorem normalizedNormedField_completeSpace :
   infer_instance
 
 /-- The normalized absolute value is continuous for the given topology of a nonarchimedean local
-field: it is the norm of `normalizedNormedField K`, whose topology is the given one. -/
+field: it is the norm of {lean}`normalizedNormedField K`, whose topology is the given one. -/
 @[fun_prop, continuity]
 theorem continuous_normalizedAbsoluteValue :
     Continuous fun x : K ↦ (normalizedAbsoluteValue K x : ℝ) := by
@@ -155,8 +161,8 @@ theorem continuous_normalizedAbsoluteValue :
   have h : @Continuous K ℝ (normalizedNormedFieldTopology K) _ fun x ↦ ‖x‖ := continuous_norm
   rwa [normalizedNormedField_topology_eq] at h
 
-/-- The `ℝ≥0∞`-valued real power of the `normalizedAbsoluteValue` is continuous
-for the given topology of a nonarchimedean local field. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued real power of the {name}`normalizedAbsoluteValue` is
+continuous for the given topology of a nonarchimedean local field. -/
 theorem continuous_normalizedAbsoluteValue_rpow (a : ℝ) :
     Continuous (fun x : K ↦ ((normalizedAbsoluteValue K x : ℝ≥0) : ℝ≥0∞) ^ a) := by
   have hAbs : Continuous (fun x : K ↦ (normalizedAbsoluteValue K x : ℝ≥0)) :=
@@ -164,8 +170,9 @@ theorem continuous_normalizedAbsoluteValue_rpow (a : ℝ) :
   exact ENNReal.continuous_rpow_const.comp (ENNReal.continuous_coe.comp hAbs)
 
 variable (K) in
-/-- The normalized absolute value of a nonarchimedean local field `K`, as a nontrivially normed
-field structure on `K`. Its underlying normed field is `normalizedNormedField K`. -/
+/-- The normalized absolute value of a nonarchimedean local field {lean}`K`, as a nontrivially
+normed field structure on {lean}`K`. Its underlying normed field is {lean}`normalizedNormedField K`.
+-/
 @[expose, implicit_reducible]
 def normalizedNontriviallyNormedField : NontriviallyNormedField K where
   __ := normalizedNormedField K

@@ -8,21 +8,25 @@ module
 public import TauCeti.NumberTheory.LSeries.HigherPole.DelangeWeight
 public import TauCeti.NumberTheory.LSeries.HigherPole.SquaredSinc
 import TauCeti.Analysis.Convolution.AtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared-sinc smoothing of Delange's model
 
-`TauCeti.HigherPoleTauberian.tendsto_integral_delangeWeight_mul_pow_mul_squaredSinc`
-gives the limit of the squared-sinc smoothing of the normalised profile `w_k(t) t^k`
-on the positive half-line. There the profile is the regularised lower incomplete Gamma
-function `P(k + 1, t)` by `delangeWeight_mul_pow_eq_regularizedGamma`.
-The kernel has mass one for positive bandwidth (`squaredSinc_mass`), so the limit is one,
-a special case of `MeasureTheory.tendsto_convolution_lsmul_atTop`. Restoring the leading
-factor `A/k!` gives the model term in the smoothed Delange–Ikehara limit.
+{forward}`TauCeti.HigherPoleTauberian.tendsto_integral_delangeWeight_mul_pow_mul_squaredSinc` gives
+the limit of the squared-sinc smoothing of the normalised profile $`w_k(t) t^k` on the positive
+half-line. There the profile is the regularised lower incomplete Gamma function $`P(k + 1, t)` by
+{name (full := TauCeti.HigherPoleTauberian.delangeWeight_mul_pow_eq_regularizedGamma)}`delangeWeight_mul_pow_eq_regularizedGamma`.
+The kernel has mass one for positive bandwidth
+({name (full := TauCeti.HigherPoleTauberian.squaredSinc_mass)}`squaredSinc_mass`), so the limit is
+one, a special case of {name}`MeasureTheory.tendsto_convolution_lsmul_atTop`. Restoring the leading
+factor $`A/k!` gives the model term in the smoothed Delange–Ikehara limit.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) 71 (1954),
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) 71 (1954),
   213–242, §3.3.5.
 -/
 
@@ -78,9 +82,9 @@ theorem tendsto_integral_delangeWeight_mul_pow_mul_squaredSinc (k : ℕ) {ell : 
 
 variable {ell ω : ℝ}
 
-/-- For positive bandwidth `ell` and `|ω| ≥ 2 * ell`, the squared-sinc average of `cos (ω * t)`
-still tends to zero as the center tends to infinity when the kernel is restricted to positive
-time and multiplied by the normalized Delange weight. -/
+/-- For positive bandwidth {lean}`ell` and {lean}`|ω| ≥ 2 * ell`, the squared-sinc average of
+$`\cos (\omega \cdot t)` still tends to zero as the center tends to infinity when the kernel is
+restricted to positive time and multiplied by the normalized Delange weight. -/
 theorem tendsto_integral_cos_mul_delangeWeight_mul_pow_mul_squaredSinc (k : ℕ)
     (hell : 0 < ell) (hω : 2 * ell ≤ |ω|) :
     Tendsto (fun T : ℝ ↦ ∫ t in Ioi 0,

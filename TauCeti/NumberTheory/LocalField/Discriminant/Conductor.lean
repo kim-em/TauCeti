@@ -10,33 +10,37 @@ public import TauCeti.NumberTheory.LocalField.Different.Hilbert
 public import TauCeti.NumberTheory.LocalField.Discriminant.Basic
 public import TauCeti.NumberTheory.LocalField.Herbrand.ArtinConductor
 public import TauCeti.NumberTheory.LocalField.InertiaDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local conductor–discriminant formula
 
-Let `L/K` be a finite abelian extension of nonarchimedean local fields with group `G` and lower
-ramification groups `G_i`, and let `f(χ)` be the Artin conductor exponent of a character `χ` of
-`G` (`TauCeti.LocalFieldsRamification.artinConductorExponent`). Serre's formula
-`f(χ) · #G_0 = ∑_{i ≥ 0, χ(G_i) ≠ 1} #G_i` expresses it through the lower ramification groups.
-Summing over the characters `χ : G → Mˣ` (with `M` having enough roots of unity, for instance
-`M = ℂ`) and counting, for each `i`, the `#G - #G/#G_i` characters that are nontrivial on `G_i`,
-Hilbert's formula `d(L/K) = ∑_{i ≥ 0} (#G_i - 1)` and `#G = e f` give the **local
-conductor–discriminant formula**
+Let $`L/K` be a finite abelian extension of nonarchimedean local fields with group $`G` and lower
+ramification groups $`G_i`, and let $`f(\chi)` be the Artin conductor exponent of a character
+$`\chi` of $`G` ({name}`TauCeti.LocalFieldsRamification.artinConductorExponent`). Serre's formula
+$`f(\chi) \cdot \#G_0 = \sum_{i \ge 0,\ \chi(G_i) \ne 1} \#G_i` expresses it through the lower
+ramification groups. Summing over the characters $`\chi : G \to M^x` (with $`M` having enough roots
+of unity, for instance $`M = \mathbb{C}`) and counting, for each $`i`, the $`\#G - \#G/\#G_i`
+characters that are nontrivial on $`G_i`, Hilbert's formula $`d(L/K) = \sum_{i \ge 0} (\#G_i - 1)`
+and $`\#G = e f` give the *local conductor–discriminant formula*
 
-`∑_χ f(χ) = f(L/K) d(L/K) = δ(L/K)`,
+$`\sum_{\chi} f(\chi) = f(L/K) d(L/K) = \delta(L/K)`,
 
-where `δ(L/K)` is the discriminant exponent. This is the local input to the conductor–discriminant
-formula for a global abelian extension, read at the completions.
+where $`\delta(L/K)` is the discriminant exponent. This is the local input to the
+conductor–discriminant formula for a global abelian extension, read at the completions.
 
 ## Main results
 
-* `TauCeti.LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`: the
-  local conductor–discriminant formula `∑_χ f(χ) = δ(L/K)` for an abelian extension.
+* {forward}`TauCeti.LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`:
+  the local conductor–discriminant formula $`\sum_{\chi} f(\chi) = \delta(L/K)` for an abelian
+  extension.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §§1–3 and Chapter VI, §§2–3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §11.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §§1–3 and Chapter VI, §§2–3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public section
@@ -51,10 +55,11 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   (M : Type*) [CommMonoid M] [HasEnoughRootsOfUnity M (Monoid.exponent (L ≃ₐ[K] L))]
 
 open scoped IsMulCommutative in
-/-- **The local conductor–discriminant formula.** For a finite abelian extension `L/K` of
-nonarchimedean local fields and a commutative monoid `M` with enough roots of unity (for instance
-`M = ℂ`), the Artin conductor exponents of the characters `χ : Gal(L/K) →* Mˣ` add up to the
-discriminant exponent: `∑_χ f(χ) = δ(L/K)`. -/
+/-- *The local conductor–discriminant formula.* For a finite abelian extension $`L/K` of
+nonarchimedean local fields and a commutative monoid {lean}`M` with enough roots of unity (for
+instance $`M = \mathbb{C}`), the Artin conductor exponents of the characters $`\chi`, i.e. the
+monoid homomorphisms from $`\operatorname{Gal}(L/K)` to $`M^\times`, add up to the discriminant
+exponent: $`\sum_{\chi} f(\chi) = \delta(L/K)`. -/
 theorem finsum_artinConductorExponent_eq_discriminantExponent :
     ∑ᶠ χ : (L ≃ₐ[K] L) →* Mˣ, artinConductorExponent K L χ = discriminantExponent K L := by
   classical

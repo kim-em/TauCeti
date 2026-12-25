@@ -9,49 +9,55 @@ public import TauCeti.NumberTheory.LocalField.AddChar.SelfDualMeasure
 public import TauCeti.Topology.Algebra.PontryaginDual.Pairing
 public import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.AddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pontryagin self-duality of a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field and `ψ` a nontrivial continuous additive character of `K`
-with values in the unit circle. This file proves that every continuous additive character `χ` of
-`K` is `x ↦ ψ (a x)` for exactly one `a ∈ K` (`AddChar.existsUnique_eq_mulShift_of_continuous`),
-and that
-`a ↦ ψ (a ·)` is an isomorphism of topological groups from `K` onto its Pontryagin dual
-(`AddChar.localFieldContinuousMulEquiv`). More generally, for a finite-dimensional `K`-vector
-space `V` with its module topology and a bilinear pairing `B` for which `y ↦ B (·, y)` is
-injective, `y ↦ ψ (B (·, y))` is a topological isomorphism of `V` onto its Pontryagin dual
-(`AddChar.localFieldPairingContinuousMulEquiv`).
+Let $`K` be a nonarchimedean local field and $`\psi` a nontrivial continuous additive character of
+$`K` with values in the unit circle. This file proves that every continuous additive character
+$`\chi` of $`K` is $`x \mapsto \psi(a x)` for exactly one $`a \in K`
+({forward}`AddChar.existsUnique_eq_mulShift_of_continuous`), and that $`a \mapsto \psi (a \cdot)` is
+an isomorphism of topological groups from $`K` onto its Pontryagin dual
+({forward}`AddChar.localFieldContinuousMulEquiv`). More generally, for a finite-dimensional
+$`K`-vector space $`V` with its module topology and a bilinear pairing $`B` for which
+$`y \mapsto B (\cdot, y)` is injective, $`y \mapsto \psi (B (\cdot, y))` is a topological
+isomorphism of $`V` onto its Pontryagin dual
+({forward}`AddChar.localFieldPairingContinuousMulEquiv`).
 
-The proof that `χ` has the form `ψ (a ·)` uses Fourier inversion
-(`AddChar.fourierIntegral_fourierIntegral_selfDualMeasure`). The character `χ` is trivial on
-some `P ^ n`. On a fractional ideal `H = P ^ (-m)` the function `f = χ · 1_H` is locally constant
-with compact support, and `f (0) = 1`, so by inversion its transform `𝓕 f` does not vanish at some
-`y`. Translating by `u ∈ H` multiplies `f` by `χ (u)` and `𝓕 f (y)` by `ψ (u y)`, so
-`χ = ψ (· y)` on `H`. Such `y` lie in the annihilator of `P ^ n`, which is compact, and they form
-a decreasing family of closed sets as `m` grows; a point in the intersection works on all of `K`.
+The proof that $`\chi` has the form $`\psi (a \cdot)` uses Fourier inversion
+({name}`AddChar.fourierIntegral_fourierIntegral_selfDualMeasure`). The character $`\chi` is trivial
+on some $`P^n`. On a fractional ideal $`H = P^{-m}` the function $`f = \chi \cdot 1_H` is locally
+constant with compact support, and $`f(0) = 1`, so by inversion its transform $`\mathcal{F} f` does
+not vanish at some $`y`. Translating by $`u \in H` multiplies $`f` by $`\chi (u)` and
+$`\mathcal{F} f (y)` by $`\psi(u y)`, so $`\chi = \psi (\cdot y)` on $`H`. Such $`y` lie in the
+annihilator of $`P^n`, which is compact, and they form a decreasing family of closed sets as $`m`
+grows; a point in the intersection works on all of $`K`.
 
 ## Main results
 
-* `AddChar.exists_forall_mem_eq_mul_of_continuous`: on each fractional ideal, `χ` agrees with
-  some `ψ (· y)`.
-* `AddChar.exists_eq_mulShift_of_continuous`, `AddChar.existsUnique_eq_mulShift_of_continuous`:
-  every
-  continuous character is `ψ (a ·)` for exactly one `a`.
-* `AddChar.localFieldContinuousMulEquiv`: `K` is topologically isomorphic to its Pontryagin dual
-  through `a ↦ ψ (a ·)`.
-* `AddChar.localFieldPairingContinuousMulEquiv`: the same for `(V, B)`.
+* {forward}`AddChar.exists_forall_mem_eq_mul_of_continuous`: on each fractional ideal, $`\chi`
+  agrees with some $`\psi (\cdot y)`.
+* {forward}`AddChar.exists_eq_mulShift_of_continuous`,
+  {forward}`AddChar.existsUnique_eq_mulShift_of_continuous`: every continuous character is
+  $`\psi (a \cdot)` for exactly one $`a`.
+* {forward}`AddChar.localFieldContinuousMulEquiv`: $`K` is topologically isomorphic to its
+  Pontryagin dual through $`a \mapsto \psi (a \cdot)`.
+* {forward}`AddChar.localFieldPairingContinuousMulEquiv`: the same for $`(V, B)`.
 
 ## References
 
 The Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo) proves the case
-`K = ℚ_p` with its standard character (`exists_padicPontryaginDualEquiv` in
-`RiemannMasullo/AppA_AlgebraicNT/Sec3.lean`) from Pontryagin biduality; the proof here uses
-Fourier inversion on the locally constant compactly supported functions instead.
+$`K = \mathbb{Q}_p` with its standard character (the project's lemma on the p-adic Pontryagin dual
+equivalence in its file for Section 3 of Appendix A (algebraic number theory)) from Pontryagin
+biduality; the proof here uses Fourier inversion on the locally constant compactly supported
+functions instead.
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §2.2, Lemma 2.2.1.
-* A. Weil, *Basic Number Theory*, Chapter II, §5, Theorem 3.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §2.2, Lemma 2.2.1.
+* A. Weil, _Basic Number Theory_, Chapter II, §5, Theorem 3.
 -/
 
 public section
@@ -65,7 +71,8 @@ namespace AddChar
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {ψ : AddChar K Circle}
 
-/-- A continuous character of `K` is trivial on some fractional ideal `P ^ n` with `n ≥ k`. -/
+/-- A continuous character of {lean}`K` is trivial on some fractional ideal $`P^n` with $`n \ge k`.
+-/
 private theorem exists_forall_eq_one_of_continuous {χ : AddChar K Circle} (hχ : Continuous χ)
     (k : ℤ) : ∃ n, k ≤ n ∧ ∀ x ∈ (valuation K).leAddSubgroup (uniformizer K ^ n), χ x = 1 := by
   obtain ⟨n, -, hn⟩ := (hasBasis_nhds_zero_valuation_le_uniformizer_zpow K).mem_iff.1
@@ -73,9 +80,9 @@ private theorem exists_forall_eq_one_of_continuous {χ : AddChar K Circle} (hχ 
   exact ⟨max n k, le_max_right _ _, fun x hx ↦
     hn (leAddSubgroup_uniformizer_zpow_antitone K (le_max_left n k) hx)⟩
 
-/-- **Local form of the duality.** Let `ψ` be a nontrivial continuous character and `χ` a
-continuous character of `K`. On every fractional ideal `H = P ^ k`, `χ` agrees with `ψ (· y)` for
-some `y`. -/
+/-- *Local form of the duality.* Let {lean}`ψ` be a nontrivial continuous character and {lean}`χ` a
+continuous character of {lean}`K`. On every fractional ideal $`H = P^k`, {lean}`χ` agrees with
+$`\psi (\cdot y)` for some $`y`. -/
 theorem exists_forall_mem_eq_mul_of_continuous (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     {χ : AddChar K Circle} (hχ : Continuous χ) (k : ℤ) :
     ∃ y, ∀ x ∈ (valuation K).leAddSubgroup (uniformizer K ^ k), χ x = ψ (x * y) := by
@@ -119,8 +126,8 @@ theorem exists_forall_mem_eq_mul_of_continuous (hψ : Continuous ψ) (h1 : ψ �
     linear_combination h
   exact Circle.ext (sub_eq_zero.1 ((mul_eq_zero.1 h').resolve_right hy))
 
-/-- **Every continuous additive character of a nonarchimedean local field is `ψ (a ·)`**, for a
-nontrivial continuous character `ψ`. -/
+/-- *Every continuous additive character of a nonarchimedean local field is $`\psi (a \cdot)`*, for
+a nontrivial continuous character {lean}`ψ`. -/
 theorem exists_eq_mulShift_of_continuous (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     {χ : AddChar K Circle} (hχ : Continuous χ) : ∃ a, χ = ψ.mulShift a := by
   obtain ⟨n, hn0, hn⟩ := exists_forall_eq_one_of_continuous hχ 0
@@ -153,17 +160,17 @@ theorem exists_eq_mulShift_of_continuous (hψ : Continuous ψ) (h1 : ψ ≠ 1)
   rw [mulShift_apply, mul_comm]
   exact mem_iInter₂.1 (mem_iInter.1 ha (-k).toNat).2 x hx
 
-/-- **Pontryagin duality of a nonarchimedean local field, as a statement about characters**: for a
-nontrivial continuous character `ψ`, every continuous additive character of `K` is `ψ (a ·)` for
-exactly one `a`. -/
+/-- *Pontryagin duality of a nonarchimedean local field, as a statement about characters*: for a
+nontrivial continuous character {lean}`ψ`, every continuous additive character of {lean}`K` is
+$`\psi (a \cdot)` for exactly one $`a`. -/
 theorem existsUnique_eq_mulShift_of_continuous (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     {χ : AddChar K Circle} (hχ : Continuous χ) : ∃! a, χ = ψ.mulShift a :=
   existsUnique_eq_mulShift_of_exists h1 (exists_eq_mulShift_of_continuous hψ h1 hχ)
 
 variable (ψ) in
-/-- **Pontryagin self-duality of a nonarchimedean local field.** For a nontrivial continuous
-additive character `ψ` of `K`, `a ↦ ψ (· a)` is an isomorphism of topological groups from `K`
-onto its Pontryagin dual. -/
+/-- *Pontryagin self-duality of a nonarchimedean local field.* For a nontrivial continuous additive
+character {lean}`ψ` of {lean}`K`, $`a \mapsto \psi (\cdot a)` is an isomorphism of topological
+groups from {lean}`K` onto its Pontryagin dual. -/
 def localFieldContinuousMulEquiv (hψ : Continuous ψ) (h1 : ψ ≠ 1) :
     Multiplicative K ≃ₜ* PontryaginDual (Multiplicative K) :=
   pairingContinuousMulEquiv ψ (LinearMap.mul K K) hψ (by fun_prop) h1
@@ -179,10 +186,11 @@ variable {V : Type*} [AddCommGroup V] [Module K V] [TopologicalSpace V] [IsModul
   [FiniteDimensional K V]
 
 variable (ψ) in
-/-- **Pontryagin self-duality of a vector space over a nonarchimedean local field.** For a
-finite-dimensional `K`-vector space `V` with its module topology, a nontrivial continuous additive
-character `ψ` of `K` and a bilinear pairing `B` for which `y ↦ B (·, y)` is injective,
-`y ↦ ψ (B (·, y))` is an isomorphism of topological groups from `V` onto its Pontryagin dual. -/
+/-- *Pontryagin self-duality of a vector space over a nonarchimedean local field.* For a
+finite-dimensional {lean}`K`-vector space {lean}`V` with its module topology, a nontrivial
+continuous additive character {lean}`ψ` of {lean}`K` and a bilinear pairing {lean}`B` for which
+$`y \mapsto B (\cdot, y)` is injective, $`y \mapsto \psi (B (\cdot, y))` is an isomorphism of
+topological groups from {lean}`V` onto its Pontryagin dual. -/
 def localFieldPairingContinuousMulEquiv (hψ : Continuous ψ) (h1 : ψ ≠ 1)
     (B : V →ₗ[K] V →ₗ[K] K) (hB : Injective B.flip) :
     Multiplicative V ≃ₜ* PontryaginDual (Multiplicative V) :=

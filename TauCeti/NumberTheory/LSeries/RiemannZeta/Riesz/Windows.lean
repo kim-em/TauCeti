@@ -13,13 +13,16 @@ import TauCeti.Analysis.MellinTransform.WindowedLandau
 import TauCeti.NumberTheory.LSeries.RiemannZeta.FirstRieszSum
 import TauCeti.NumberTheory.LSeries.RiemannZeta.RiemannHypothesis
 
+set_option doc.verso true
+
 /-!
 # The Riemann hypothesis as a bound on Riesz remainders
 
-The first Riesz remainder at conductor one is bounded above by `y ^ (1/2 + ε)` on
-arbitrarily far-out power windows for every `ε > 0` exactly when the Riemann hypothesis
+The first Riesz remainder at conductor one is bounded above by $`y^{1/2 + \varepsilon}` on
+arbitrarily far-out power windows for every $`\varepsilon > 0` exactly when the Riemann hypothesis
 holds. The converse uses the windowed Landau argument of Levent Alpöge's
-`Deduction.zeroFree_of_rpow_window` (<https://github.com/leanprover-community/riemann-hypothesis>).
+zero-free-region lemma for power windows
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -28,8 +31,9 @@ open Complex MeasureTheory Set
 
 namespace TauCeti
 
-/-- One-sided bounds `y ^ θ` for the conductor-one first Riesz remainder on arbitrarily far-out
-windows of a fixed ratio `L > 1` rule out zeros of the Riemann zeta function right of `θ`. -/
+/-- One-sided bounds $`y^{\theta}` for the conductor-one first Riesz remainder on arbitrarily
+far-out windows of a fixed ratio $`L > 1` rule out zeros of the Riemann zeta function right of
+{lean}`θ`. -/
 theorem zeroFreeRightOf_riemannZeta_of_hasWindows_rieszRemainder_one {θ L : ℝ} (hθ : 0 < θ)
     (hL : 1 < L)
     (hwin : HasWindows {y | ((1 : PrimitiveDirichletCharacter).rieszRemainder y).re ≤ y ^ θ} L) :
@@ -70,8 +74,8 @@ theorem zeroFreeRightOf_riemannZeta_of_hasWindows_rieszRemainder_one {θ L : ℝ
       (ne_zero_of_re_pos (hθ.trans hθρ))).mpr hpos)
 
 /-- The Riemann hypothesis is equivalent to one-sided bounds for the conductor-one first Riesz
-remainder on arbitrarily far-out windows. For each `ε > 0` the window ratio `L > 1` is fixed,
-but it may depend on `ε`. -/
+remainder on arbitrarily far-out windows. For each $`\varepsilon > 0` the window ratio $`L > 1` is
+fixed, but it may depend on $`\varepsilon`. -/
 theorem riemannHypothesis_iff_forall_exists_windows :
     RiemannHypothesis ↔ ∀ ε : ℝ, 0 < ε → ∃ L > 1,
       HasWindows {y | ((1 : PrimitiveDirichletCharacter).rieszRemainder y).re ≤

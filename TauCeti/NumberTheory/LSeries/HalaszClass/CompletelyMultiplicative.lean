@@ -10,29 +10,35 @@ public import TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative
 public import TauCeti.NumberTheory.LSeries.HalaszClass.Basic
 import TauCeti.NumberTheory.LSeries.CompletelyMultiplicative
 import TauCeti.NumberTheory.LSeries.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely multiplicative functions in the logarithmic-derivative coefficient class
 
-A completely multiplicative arithmetic function `f` with `‖f n‖ ≤ 1` for every `n` belongs to the
-class `C(1)` of Granville, Harper and Soundararajan (`TauCeti.HalaszCoefficientClass 1 f`), and its
-logarithmic-derivative coefficient is `Λ_f = f Λ`; at a prime power, `Λ_f(p ^ j) = f(p) ^ j log p`.
-These are the basic examples of members of `C(1)`; the constant function `1` and the Liouville
-function are among them.
+A completely multiplicative arithmetic function $`f` with $`\|f n\| \le 1` for every $`n` belongs to
+the class $`C(1)` of Granville, Harper and Soundararajan
+({forward_lean}`TauCeti.HalaszCoefficientClass 1 f`), and its logarithmic-derivative coefficient is
+$`\Lambda_f = f \Lambda`; at a prime power, $`\Lambda_f(p^j) = f(p)^j \log p`. These are the basic
+examples of members of $`C(1)`; the constant function $`1` and the Liouville function are among
+them.
 
-The two analytic inputs, the exponential identity for the `L`-series of `f` and the identity for
-its logarithmic derivative, are in `TauCeti.NumberTheory.LSeries.CompletelyMultiplicative`.
+The two analytic inputs, the exponential identity for the $`L`-series of $`f` and the identity for
+its logarithmic derivative, are in {module}`TauCeti.NumberTheory.LSeries.CompletelyMultiplicative`.
 
 ## Main results
 
-* `ArithmeticFunction.IsCompletelyMultiplicative.halaszCoefficientClass`: `f ∈ C(1)`.
-* `ArithmeticFunction.IsCompletelyMultiplicative.halaszCoeff_apply`: `Λ_f(n) = f(n) Λ(n)`.
-* `ArithmeticFunction.IsCompletelyMultiplicative.halaszCoeff_apply_prime_pow`:
-  `Λ_f(p ^ j) = f(p) ^ j log p` for a prime `p` and `j ≥ 1`.
-* `TauCeti.halaszCoefficientClass_zeta`, `TauCeti.halaszCoeff_zeta`: the function `ζ` (equal to
-  `1` at every `n ≥ 1`) belongs to `C(1)`, with `Λ_ζ = Λ`.
-* `TauCeti.halaszCoefficientClass_liouville`, `TauCeti.halaszCoeff_liouville`: the Liouville
-  function belongs to `C(1)`, with `Λ_λ = λ Λ`.
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.halaszCoefficientClass`: $`f \in C(1)`.
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.halaszCoeff_apply`:
+  $`\Lambda_f(n) = f(n) \Lambda(n)`.
+* {forward}`ArithmeticFunction.IsCompletelyMultiplicative.halaszCoeff_apply_prime_pow`:
+  $`\Lambda_f(p^j) = f(p)^j \log p` for a prime $`p` and $`j \ge 1`.
+* {forward}`TauCeti.halaszCoefficientClass_zeta`, {forward}`TauCeti.halaszCoeff_zeta`: the function
+  $`\zeta` (equal to $`1` at every $`n \ge 1`) belongs to $`C(1)`, with
+  $`\Lambda_{\zeta} = \Lambda`.
+* {forward}`TauCeti.halaszCoefficientClass_liouville`, {forward}`TauCeti.halaszCoeff_liouville`: the
+  Liouville function belongs to $`C(1)`, with $`\Lambda_{\lambda} = \lambda \Lambda`.
 
 ## References
 
@@ -49,8 +55,8 @@ namespace ArithmeticFunction.IsCompletelyMultiplicative
 
 variable {f : ArithmeticFunction ℂ}
 
-/-- For a completely multiplicative `f` bounded by `1`, the function `n ↦ f n * Λ n` is its
-logarithmic-derivative coefficient, with constant `1`. -/
+/-- For a completely multiplicative {lean}`f` bounded by $`1`, the function
+{lean}`fun n ↦ f n * (Λ n : ℂ)` is its logarithmic-derivative coefficient, with constant $`1`. -/
 theorem isHalaszCoefficient (hf : f.IsCompletelyMultiplicative) (hbound : ∀ n, ‖f n‖ ≤ 1) :
     IsHalaszCoefficient 1 f ⟨fun n ↦ f n * (Λ n : ℂ), by simp⟩ where
   norm_le n := by
@@ -70,19 +76,19 @@ theorem isHalaszCoefficient (hf : f.IsCompletelyMultiplicative) (hbound : ∀ n,
   neg_deriv_div hs := (hf.LSeries_mul_vonMangoldt_eq <|
     (LSeries.abscissaOfAbsConv_le_of_le_const ⟨1, fun n _ ↦ hbound n⟩).trans_lt (mod_cast hs)).symm
 
-/-- **Completely multiplicative functions bounded by one are in `C(1)`.** -/
+/-- *Completely multiplicative functions bounded by one are in $`C(1)`.* -/
 theorem halaszCoefficientClass (hf : f.IsCompletelyMultiplicative) (hbound : ∀ n, ‖f n‖ ≤ 1) :
     HalaszCoefficientClass 1 f :=
   (hf.isHalaszCoefficient hbound).halaszCoefficientClass one_pos hf.isMultiplicative
 
-/-- The logarithmic-derivative coefficient of a completely multiplicative `f` bounded by `1` is
-`Λ_f(n) = f(n) Λ(n)`. -/
+/-- The logarithmic-derivative coefficient of a completely multiplicative {lean}`f` bounded by $`1`
+is $`\Lambda_f(n) = f(n) \Lambda(n)`. -/
 theorem halaszCoeff_apply (hf : f.IsCompletelyMultiplicative) (hbound : ∀ n, ‖f n‖ ≤ 1) (n : ℕ) :
     halaszCoeff f n = f n * Λ n := by
   rw [(hf.isHalaszCoefficient hbound).halaszCoeff_eq, coe_mk]
 
-/-- For a completely multiplicative `f` bounded by `1`, a prime `p` and `j ≥ 1`,
-`Λ_f(p ^ j) = f(p) ^ j log p`. -/
+/-- For a completely multiplicative {lean}`f` bounded by $`1`, a prime {lean}`p` and $`j \ge 1`,
+$`\Lambda_f(p^j) = f(p)^j \log p`. -/
 theorem halaszCoeff_apply_prime_pow (hf : f.IsCompletelyMultiplicative)
     (hbound : ∀ n, ‖f n‖ ≤ 1) {p j : ℕ} (hp : p.Prime) (hj : j ≠ 0) :
     halaszCoeff f (p ^ j) = f p ^ j * Real.log p := by
@@ -95,12 +101,12 @@ namespace TauCeti
 
 /-! ### The constant function one -/
 
-/-- The function `ζ`, equal to `1` at every `n ≥ 1`, is bounded by `1`. -/
+/-- The function $`\zeta`, equal to $`1` at every $`n \ge 1`, is bounded by $`1`. -/
 private theorem norm_coe_zeta_le_one (n : ℕ) : ‖(ζ : ArithmeticFunction ℂ) n‖ ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn <;> simp [*]
 
-/-- The von Mangoldt function is the logarithmic-derivative coefficient of `ζ`, the arithmetic
-function equal to `1` at every `n ≥ 1`, with constant `1`. -/
+/-- The von Mangoldt function is the logarithmic-derivative coefficient of $`\zeta`, the arithmetic
+function equal to $`1` at every $`n \ge 1`, with constant $`1`. -/
 theorem isHalaszCoefficient_zeta :
     IsHalaszCoefficient 1 (ζ : ArithmeticFunction ℂ) ⟨fun n ↦ (Λ n : ℂ), by simp⟩ := by
   -- The general coefficient `n ↦ ζ n * Λ n` is `Λ`, since `ζ n = 1` for `n ≠ 0` and `Λ 0 = 0`.
@@ -111,32 +117,33 @@ theorem isHalaszCoefficient_zeta :
   rw [← hcoeff]
   exact isCompletelyMultiplicative_zeta.natCast.isHalaszCoefficient norm_coe_zeta_le_one
 
-/-- **The constant function one is in `C(1)`.** The arithmetic function `ζ`, equal to `1` at
-every `n ≥ 1` and to `0` at `0`, belongs to `C(1)`. -/
+/-- *The constant function one is in $`C(1)`.* The arithmetic function $`\zeta`, equal to $`1` at
+every $`n \ge 1` and to $`0` at $`0`, belongs to $`C(1)`. -/
 @[simp]
 theorem halaszCoefficientClass_zeta : HalaszCoefficientClass 1 (ζ : ArithmeticFunction ℂ) :=
   isCompletelyMultiplicative_zeta.natCast.halaszCoefficientClass norm_coe_zeta_le_one
 
-/-- The logarithmic-derivative coefficient of `ζ` is the von Mangoldt function. -/
+/-- The logarithmic-derivative coefficient of $`\zeta` is the von Mangoldt function. -/
 @[simp]
 theorem halaszCoeff_zeta (n : ℕ) : halaszCoeff (ζ : ArithmeticFunction ℂ) n = Λ n := by
   rw [isHalaszCoefficient_zeta.halaszCoeff_eq, coe_mk]
 
 /-! ### The Liouville function -/
 
-/-- The cast of the Liouville function to `ArithmeticFunction ℂ` is bounded by `1`. -/
+/-- The cast of the Liouville function to {lean}`ArithmeticFunction ℂ` is bounded by $`1`. -/
 private theorem norm_coe_liouville_le_one (n : ℕ) :
     ‖((liouville : ArithmeticFunction ℤ) : ArithmeticFunction ℂ) n‖ ≤ 1 := by
   rw [intCoe_apply]
   exact norm_liouville_le_one n
 
-/-- **The Liouville function is in `C(1)`.** -/
+/-- *The Liouville function is in $`C(1)`.* -/
 @[simp]
 theorem halaszCoefficientClass_liouville :
     HalaszCoefficientClass 1 ((liouville : ArithmeticFunction ℤ) : ArithmeticFunction ℂ) :=
   isCompletelyMultiplicative_liouville.intCast.halaszCoefficientClass norm_coe_liouville_le_one
 
-/-- The logarithmic-derivative coefficient of the Liouville function `λ` is `λ Λ`. -/
+/-- The logarithmic-derivative coefficient of the Liouville function $`\lambda` is
+$`\lambda \Lambda`. -/
 @[simp]
 theorem halaszCoeff_liouville (n : ℕ) :
     halaszCoeff ((liouville : ArithmeticFunction ℤ) : ArithmeticFunction ℂ) n =

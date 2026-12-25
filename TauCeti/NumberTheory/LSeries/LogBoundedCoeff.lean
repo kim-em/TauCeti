@@ -9,24 +9,31 @@ public import Mathlib.NumberTheory.LSeries.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet series with logarithmically bounded coefficients
 
-Let `f : ℕ → ℂ` satisfy `‖f n‖ ≤ B log (n + 1)` for `n ≥ 1`. Then the `L`-series of `f`
-converges absolutely on `Re s > 1`. For `0 < ε ≤ 1` the coefficients are at most
-`(B / ε) n ^ ε`, so on `Re s > 1 + ε` the `L`-series is dominated by `B / ε` times
-`ζ(Re s - ε) < 1 + 1 / (Re s - ε - 1)`. With `ε = (Re s - 1) / 2` this gives
-`‖L(f, s)‖ ≤ 8 B / (Re s - 1) ^ 2` for `1 < Re s ≤ 3`.
+Let $`f : \mathbb{N} \to \mathbb{C}` satisfy $`\|f n\| \le B \log (n + 1)` for $`n \ge 1`. Then the
+$`L`-series of $`f` converges absolutely on $`\operatorname{Re} s > 1`. For $`0 < \varepsilon \le 1`
+the coefficients are at most $`(B / \varepsilon) n^{\varepsilon}`, so on
+$`\operatorname{Re} s > 1 + \varepsilon` the $`L`-series is dominated by $`B / \varepsilon` times
+$`\zeta(\operatorname{Re} s - \varepsilon) < 1 + 1 / (\operatorname{Re} s - \varepsilon - 1)`. With
+$`\varepsilon = (\operatorname{Re} s - 1) / 2` this gives
+$`\|L(f, s)\| \le 8 B / (\operatorname{Re} s - 1)^2` for $`1 < \operatorname{Re} s \le 3`.
 
 ## Main results
 
-* `TauCeti.LSeries.nonneg_of_norm_le_mul_log`: such a bound has `B ≥ 0`.
-* `TauCeti.LSeries.LSeriesSummable_of_norm_le_mul_log`: absolute convergence on `Re s > 1`.
-* `TauCeti.LSeries.norm_LSeries_le_of_norm_le_mul_log_of_lt`:
-  `‖L(f, s)‖ ≤ (B / ε) (1 + 1 / (Re s - ε - 1))` for `0 < ε ≤ 1` and `1 + ε < Re s`.
-* `TauCeti.LSeries.norm_LSeries_le_of_norm_le_mul_log`:
-  `‖L(f, s)‖ ≤ 8 B / (Re s - 1) ^ 2` for `1 < Re s ≤ 3`.
+* {forward}`TauCeti.LSeries.nonneg_of_norm_le_mul_log`: such a bound has $`B \ge 0`.
+* {forward}`TauCeti.LSeries.LSeriesSummable_of_norm_le_mul_log`: absolute convergence on
+  $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LSeries.norm_LSeries_le_of_norm_le_mul_log_of_lt`:
+  $`\|L(f, s)\| \le (B / \varepsilon) (1 + 1 / (\operatorname{Re} s - \varepsilon - 1))` for
+  $`0 < \varepsilon \le 1` and $`1 + \varepsilon < \operatorname{Re} s`.
+* {forward}`TauCeti.LSeries.norm_LSeries_le_of_norm_le_mul_log`:
+  $`\|L(f, s)\| \le 8 B / (\operatorname{Re} s - 1)^2` for $`1 < \operatorname{Re} s \le 3`.
 -/
 
 public section
@@ -37,7 +44,8 @@ namespace TauCeti.LSeries
 
 variable {f : ℕ → ℂ} {B : ℝ}
 
-/-- If `‖f n‖ ≤ B log (n + 1)` for `n ≥ 1`, then `B ≥ 0`: at `n = 1` the logarithm is positive. -/
+/-- If $`\|f n\| \le B \log (n + 1)` for $`n \ge 1`, then $`B \ge 0`: at $`n = 1` the logarithm is
+positive. -/
 theorem nonneg_of_norm_le_mul_log (hf : ∀ n : ℕ, 1 ≤ n → ‖f n‖ ≤ B * Real.log (n + 1)) :
     0 ≤ B := by
   have h1 := hf 1 le_rfl
@@ -61,8 +69,8 @@ private theorem norm_term_le_of_norm_le_mul_log
         mul_le_mul_of_nonneg_left (Real.log_add_one_le_rpow_div hn'.le hε hε₁) hB
     _ = B / ε * (n : ℝ) ^ ε := by ring
 
-/-- If `‖f n‖ ≤ B log (n + 1)` for `n ≥ 1`, then the `L`-series of `f` converges absolutely
-on `Re s > 1`. -/
+/-- If $`\|f n\| \le B \log (n + 1)` for $`n \ge 1`, then the $`L`-series of {lean}`f` converges
+absolutely on $`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_of_norm_le_mul_log
     (hf : ∀ n : ℕ, 1 ≤ n → ‖f n‖ ≤ B * Real.log (n + 1)) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable f s := by
@@ -71,8 +79,9 @@ theorem LSeriesSummable_of_norm_le_mul_log
   exact ((hasSum_nat_rpow_neg_riemannZeta_re hσ).summable.mul_left _).of_norm_bounded
     (norm_term_le_of_norm_le_mul_log hf hε (min_le_left _ _) s)
 
-/-- If `‖f n‖ ≤ B log (n + 1)` for `n ≥ 1`, `0 < ε ≤ 1` and `1 + ε < Re s`, then
-`‖L(f, s)‖ ≤ (B / ε) (1 + 1 / (Re s - ε - 1))`. -/
+/-- If $`\|f n\| \le B \log (n + 1)` for $`n \ge 1`, $`0 < \varepsilon \le 1` and
+$`1 + \varepsilon < \operatorname{Re} s`, then
+$`\|L(f, s)\| \le (B / \varepsilon) (1 + 1 / (\operatorname{Re} s - \varepsilon - 1))`. -/
 theorem norm_LSeries_le_of_norm_le_mul_log_of_lt
     (hf : ∀ n : ℕ, 1 ≤ n → ‖f n‖ ≤ B * Real.log (n + 1)) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1)
     {s : ℂ} (hs : 1 + ε < s.re) :
@@ -90,8 +99,8 @@ theorem norm_LSeries_le_of_norm_le_mul_log_of_lt
         mul_le_mul_of_nonneg_left
           (riemannZeta_re_lt_one_add_one_div_sub_one (by linarith) hσ.ne').le hB
 
-/-- If `‖f n‖ ≤ B log (n + 1)` for `n ≥ 1` and `1 < Re s ≤ 3`, then
-`‖L(f, s)‖ ≤ 8 B / (Re s - 1) ^ 2`. -/
+/-- If $`\|f n\| \le B \log (n + 1)` for $`n \ge 1` and $`1 < \operatorname{Re} s \le 3`, then
+$`\|L(f, s)\| \le 8 B / (\operatorname{Re} s - 1)^2`. -/
 theorem norm_LSeries_le_of_norm_le_mul_log
     (hf : ∀ n : ℕ, 1 ≤ n → ‖f n‖ ≤ B * Real.log (n + 1)) {s : ℂ} (hs : 1 < s.re)
     (hs₃ : s.re ≤ 3) :

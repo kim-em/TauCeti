@@ -14,67 +14,91 @@ import TauCeti.Analysis.SpecialFunctions.Hat
 import TauCeti.Analysis.SpecialFunctions.Integrals.SincSq
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Fejer
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalised squared-sinc kernel
 
-For real `λ` and `v` this file defines the kernel
+For real $`\lambda` and $`v` this file defines the kernel
 
-`K_λ(v) = squaredSinc λ v = (λ / π) * sinc (λ v) ^ 2`,
+$`K_\lambda(v) = \operatorname{squaredSinc}(\lambda, v) = (\lambda / \pi) \operatorname{sinc}(\lambda v)^2`,
 
-with Mathlib's `Real.sinc` (so `sinc 0 = 1`). For `λ > 0` it is a continuous probability density
-on `ℝ`, and it is the inverse Fourier transform, in angular frequency, of the triangle
-`1 - |y| / (2λ)` supported on `[-2λ, 2λ]`:
+with Mathlib's {name}`Real.sinc` (so $`\operatorname{sinc}(0) = 1`). For $`\lambda > 0` it is a
+continuous probability density on $`\mathbb{R}`, and it is the inverse Fourier transform, in angular
+frequency, of the triangle $`1 - |y| / (2\lambda)` supported on $`[-2\lambda, 2\lambda]`:
 
-`K_λ(v) = (1 / 2π) ∫_{-2λ}^{2λ} (1 - |y| / (2λ)) e^{i y v} dy`.
+$`K_\lambda(v) = \frac{1}{2\pi} \int_{-2\lambda}^{2\lambda} (1 - |y| / (2\lambda)) e^{i y v}\,dy`.
 
-Conversely, the transform of the kernel is the triangle: `∫ v, e^{i t v} K_λ(v) dv` is
-`max 0 (1 - |t| / (2λ))`, by Fourier inversion. With `λ = L / 2` the kernel is the Pólya density
-`(1 - cos (L v)) / (π L v²)` of probability theory, whose characteristic function is therefore the
-triangle `(1 - |t| / L)⁺`.
+Conversely, the transform of the kernel is the triangle: $`\int e^{i t v} K_\lambda(v)\,dv` is
+$`\max(0, 1 - |t| / (2\lambda))`, by Fourier inversion. With $`\lambda = L / 2` the kernel is the
+Pólya density $`(1 - \cos(L v)) / (\pi L v^2)` of probability theory, whose characteristic function
+is therefore the triangle $`(1 - |t| / L)^+`.
 
-As `λ → ∞` its mass concentrates at the origin, and the mass of `{v | a ≤ |v|}` is at most
-`2 / (π λ a)`. These are the properties a Tauberian argument needs from a smoothing kernel:
-positivity and concentration let monotonicity remove the smoothing, while the triangle formula,
-an integral over the compact frequency range `[-2λ, 2λ]`, means that the smoothed function is
-controlled by boundary values of a Laplace transform on a compact segment only.
+As $`\lambda \to \infty` its mass concentrates at the origin, and the mass of
+$`\{v \mid a \le |v|\}` is at most $`2 / (\pi \lambda a)`. These are the properties a Tauberian
+argument needs from a smoothing kernel: positivity and concentration let monotonicity remove the
+smoothing, while the triangle formula, an integral over the compact frequency range
+$`[-2\lambda, 2\lambda]`, means that the smoothed function is controlled by boundary values of a
+Laplace transform on a compact segment only.
 
 ## Main definitions
 
-* `TauCeti.HigherPoleTauberian.squaredSinc`: the kernel `K_λ(v)`, total in `λ` and `v`.
+* {forward}`TauCeti.HigherPoleTauberian.squaredSinc`: the kernel $`K_\lambda(v)`, total in
+  $`\lambda` and $`v`.
 
 ## Main results
 
-* `squaredSinc_nonneg`, `squaredSinc_le`, `abs_squaredSinc_le`, `continuous_squaredSinc`,
-  `integrable_squaredSinc`: positivity, the bounds `K_λ ≤ λ / π` and `|K_λ| ≤ |λ| / π`,
+* {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_nonneg)}`squaredSinc_nonneg`,
+  {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_le)}`squaredSinc_le`,
+  {forward (full := TauCeti.HigherPoleTauberian.abs_squaredSinc_le)}`abs_squaredSinc_le`,
+  {forward (full := TauCeti.HigherPoleTauberian.continuous_squaredSinc)}`continuous_squaredSinc`,
+  {forward (full := TauCeti.HigherPoleTauberian.integrable_squaredSinc)}`integrable_squaredSinc`:
+  positivity, the bounds $`K_\lambda \le \lambda / \pi` and $`|K_\lambda| \le |\lambda| / \pi`,
   continuity and integrability.
-* `squaredSinc_neg_left`, `squaredSinc_abs_left`, `squaredSinc_neg_right`: oddness in the
-  bandwidth, the absolute-bandwidth formula `K_{|λ|} = |K_λ|`, and evenness in the kernel argument.
-* `squaredSinc_intCast_mul_pi_div`, `squaredSinc_pi_div`: `K_λ` vanishes at the nonzero multiples
-  of `π / λ`.
-* `squaredSinc_eq_one_sub_cos_div`, `squaredSinc_le_one_div`: the form
-  `(1 - cos (2λv)) / (2πλv²)` away from the origin, and the bound `1 / (πλv²)` there.
-* `squaredSinc_mass`: `∫ v, K_λ v = 1` for `λ > 0`.
-* `squaredSinc_fourier`: the triangle formula above, for `λ ≥ 0` and every `v`.
-* `fourierIntegral_probChar_triangle`: the same formula as the `VectorFourier.fourierIntegral`
-  of the triangle for `Real.probChar` and the multiplication pairing, which is `2π K_λ`.
-* `abs_one_sub_abs_div_le_one`: the triangle `1 - |y| / (2λ)` is bounded by `1` on `|y| ≤ 2λ`.
-* `tendsto_intervalIntegral_squaredSinc`, `tendsto_integral_squaredSinc_tail`: for `h > 0`, the
-  mass of `[-h, h]` tends to `1` and the mass of `{v | h ≤ |v|}` tends to `0` as `λ → ∞`.
-* `integral_squaredSinc_tail_le`: the mass of `{v | a ≤ |v|}` is at most `2 / (π λ a)`.
-* `one_sub_le_intervalIntegral_squaredSinc`: the mass of `[-h, h]` is at least
-  `1 - 2 / (π λ h)`.
-* `fourier_triangle`: Mathlib's Fourier transform `𝓕` of the triangle `max 0 (1 - |y| / (2λ))` is
-  `2π K_λ(2π ·)`.
-* `integral_exp_mul_I_mul_squaredSinc`: `∫ v, e^{i t v} K_λ(v) dv = max 0 (1 - |t| / (2λ))`.
+* {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_neg_left)}`squaredSinc_neg_left`,
+  {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_abs_left)}`squaredSinc_abs_left`,
+  {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_neg_right)}`squaredSinc_neg_right`:
+  oddness in the bandwidth, the absolute-bandwidth formula $`K_{|\lambda|} = |K_\lambda|`, and
+  evenness in the kernel argument.
+* {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_intCast_mul_pi_div)}`squaredSinc_intCast_mul_pi_div`,
+  {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_pi_div)}`squaredSinc_pi_div`:
+  $`K_\lambda` vanishes at the nonzero multiples of $`\pi / \lambda`.
+* {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_eq_one_sub_cos_div)}`squaredSinc_eq_one_sub_cos_div`,
+  {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_le_one_div)}`squaredSinc_le_one_div`:
+  the form $`(1 - \cos(2\lambda v)) / (2\pi\lambda v^2)` away from the origin, and the bound
+  $`1 / (\pi\lambda v^2)` there.
+* {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_mass)}`squaredSinc_mass`:
+  $`\int K_\lambda(v)\,dv = 1` for $`\lambda > 0`.
+* {forward (full := TauCeti.HigherPoleTauberian.squaredSinc_fourier)}`squaredSinc_fourier`: the
+  triangle formula above, for $`\lambda \ge 0` and every $`v`.
+* {forward (full := TauCeti.HigherPoleTauberian.fourierIntegral_probChar_triangle)}`fourierIntegral_probChar_triangle`:
+  the same formula as the {name}`VectorFourier.fourierIntegral` of the triangle for
+  {name}`Real.probChar` and the multiplication pairing, which is $`2\pi K_\lambda`.
+* {forward (full := TauCeti.HigherPoleTauberian.abs_one_sub_abs_div_le_one)}`abs_one_sub_abs_div_le_one`:
+  the triangle $`1 - |y| / (2\lambda)` is bounded by $`1` on $`|y| \le 2\lambda`.
+* {forward (full := TauCeti.HigherPoleTauberian.tendsto_intervalIntegral_squaredSinc)}`tendsto_intervalIntegral_squaredSinc`,
+  {forward (full := TauCeti.HigherPoleTauberian.tendsto_integral_squaredSinc_tail)}`tendsto_integral_squaredSinc_tail`:
+  for $`h > 0`, the mass of $`[-h, h]` tends to $`1` and the mass of $`\{v \mid h \le |v|\}` tends
+  to $`0` as $`\lambda \to \infty`.
+* {forward (full := TauCeti.HigherPoleTauberian.integral_squaredSinc_tail_le)}`integral_squaredSinc_tail_le`:
+  the mass of $`\{v \mid a \le |v|\}` is at most $`2 / (\pi \lambda a)`.
+* {forward (full := TauCeti.HigherPoleTauberian.one_sub_le_intervalIntegral_squaredSinc)}`one_sub_le_intervalIntegral_squaredSinc`:
+  the mass of $`[-h, h]` is at least $`1 - 2 / (\pi \lambda h)`.
+* {forward (full := TauCeti.HigherPoleTauberian.fourier_triangle)}`fourier_triangle`: Mathlib's
+  Fourier transform $`\mathcal{F}` of the triangle $`\max(0, 1 - |y| / (2\lambda))` is
+  $`2\pi K_\lambda(2\pi \cdot)`.
+* {forward (full := TauCeti.HigherPoleTauberian.integral_exp_mul_I_mul_squaredSinc)}`integral_exp_mul_I_mul_squaredSinc`:
+  $`\int e^{i t v} K_\lambda(v)\,dv = \max(0, 1 - |t| / (2\lambda))`.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) **71**
-  (1954), 213–242: §3.3.3–3.3.5, pp. 224–226 (a continuous weight on `[-2λ, 2λ]`, its Fourier
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) *71* (1954),
+  213–242: §3.3.3–3.3.5, pp. 224–226 (a continuous weight on $`[-2\lambda, 2\lambda]`, its Fourier
   transform, and the choice of the triangle), and §3.4, pp. 227–228 (positivity of the kernel, its
   mass near the origin and its tails). Delange's kernel is the unnormalised transform of the same
-  triangle, `π K_λ`.
+  triangle, $`\pi K_\lambda`.
 -/
 
 public section
@@ -87,26 +111,28 @@ open scoped Topology
 
 namespace TauCeti.HigherPoleTauberian
 
-/-- **The normalised squared-sinc kernel** `K_λ(v) = (λ / π) * sinc (λ v) ^ 2`, written
-`squaredSinc ell v` with `ell = λ`.
+/-- *The normalised squared-sinc kernel*
+$`K_\lambda(v) = (\lambda / \pi) \operatorname{sinc}(\lambda v)^2`, written
+{lean}`squaredSinc ell v` with {lean}`ell` standing for $`\lambda`.
 
-The definition is total. For `λ > 0` it is a probability density on `ℝ` (`squaredSinc_mass`), and
-for `λ ≥ 0` it is the inverse Fourier transform, in angular frequency, of the triangle
-`1 - |y| / (2λ)` on `[-2λ, 2λ]` (`squaredSinc_fourier`). -/
+The definition is total. For $`\lambda > 0` it is a probability density on $`\mathbb{R}`
+({forward}`squaredSinc_mass`), and for $`\lambda \ge 0` it is the inverse Fourier transform, in
+angular frequency, of the triangle $`1 - |y| / (2\lambda)` on $`[-2\lambda, 2\lambda]`
+({forward}`squaredSinc_fourier`). -/
 def squaredSinc (ell v : ℝ) : ℝ :=
   ell / π * sinc (ell * v) ^ 2
 
 variable {ell h : ℝ}
 
-/-- The defining formula of `squaredSinc`. -/
+/-- The defining formula of {name}`squaredSinc`. -/
 theorem squaredSinc_def (ell v : ℝ) : squaredSinc ell v = ell / π * sinc (ell * v) ^ 2 := (rfl)
 
-/-- The value at the origin is `λ / π`. -/
+/-- The value at the origin is $`\lambda / \pi`. -/
 @[simp]
 theorem squaredSinc_zero_right (ell : ℝ) : squaredSinc ell 0 = ell / π := by
   simp [squaredSinc_def]
 
-/-- The kernel of bandwidth `0` vanishes. -/
+/-- The kernel of bandwidth $`0` vanishes. -/
 @[simp]
 theorem squaredSinc_zero_left (v : ℝ) : squaredSinc 0 v = 0 := by
   simp [squaredSinc_def]
@@ -126,13 +152,13 @@ theorem squaredSinc_nonneg (hell : 0 ≤ ell) (v : ℝ) : 0 ≤ squaredSinc ell 
   rw [squaredSinc_def]
   positivity
 
-/-- The kernel is bounded by its value `λ / π` at the origin. -/
+/-- The kernel is bounded by its value $`\lambda / \pi` at the origin. -/
 theorem squaredSinc_le (hell : 0 ≤ ell) (v : ℝ) : squaredSinc ell v ≤ ell / π := by
   rw [squaredSinc_def]
   exact mul_le_of_le_one_right (by positivity)
     ((sq_le_one_iff_abs_le_one _).2 (abs_sinc_le_one _))
 
-/-- Away from the origin the kernel is `(1 - cos (2 λ v)) / (2 π λ v²)`. -/
+/-- Away from the origin the kernel is $`(1 - \cos(2 \lambda v)) / (2 \pi \lambda v^2)`. -/
 theorem squaredSinc_eq_one_sub_cos_div (ell : ℝ) {v : ℝ} (hv : v ≠ 0) :
     squaredSinc ell v = (1 - cos (2 * ell * v)) / (2 * π * ell * v ^ 2) := by
   rcases eq_or_ne ell 0 with rfl | hell
@@ -141,7 +167,8 @@ theorem squaredSinc_eq_one_sub_cos_div (ell : ℝ) {v : ℝ} (hv : v ≠ 0) :
     show 2 * ell * v / 2 = ell * v by ring]
   field_simp
 
-/-- Away from the origin the kernel of a nonnegative bandwidth is at most `1 / (π λ v²)`. -/
+/-- Away from the origin the kernel of a nonnegative bandwidth is at most $`1 / (\pi \lambda v^2)`.
+-/
 theorem squaredSinc_le_one_div (hell : 0 ≤ ell) {v : ℝ} (hv : v ≠ 0) :
     squaredSinc ell v ≤ 1 / (π * ell * v ^ 2) := by
   rw [squaredSinc_eq_one_sub_cos_div ell hv,
@@ -149,7 +176,7 @@ theorem squaredSinc_le_one_div (hell : 0 ≤ ell) {v : ℝ} (hv : v ≠ 0) :
   gcongr
   linarith [neg_one_le_cos (2 * ell * v)]
 
-/-- Taking the absolute bandwidth gives the absolute value of the `squaredSinc` kernel. -/
+/-- Taking the absolute bandwidth gives the absolute value of the {name}`squaredSinc` kernel. -/
 @[simp]
 theorem squaredSinc_abs_left (ell v : ℝ) : squaredSinc |ell| v = |squaredSinc ell v| := by
   rcases le_or_gt 0 ell with h | h
@@ -157,12 +184,12 @@ theorem squaredSinc_abs_left (ell v : ℝ) : squaredSinc |ell| v = |squaredSinc 
   · rw [abs_of_neg h, ← abs_neg (squaredSinc ell v), ← squaredSinc_neg_left,
       abs_of_nonneg (squaredSinc_nonneg (neg_nonneg.mpr h.le) v)]
 
-/-- The kernel is bounded in absolute value by `|λ| / π` for every bandwidth. -/
+/-- The kernel is bounded in absolute value by $`|\lambda| / \pi` for every bandwidth. -/
 theorem abs_squaredSinc_le (ell v : ℝ) : |squaredSinc ell v| ≤ |ell| / π := by
   rw [← squaredSinc_abs_left]
   exact squaredSinc_le (abs_nonneg ell) v
 
-/-- The kernel vanishes at every nonzero integer multiple of `π / λ`. -/
+/-- The kernel vanishes at every nonzero integer multiple of $`\pi / \lambda`. -/
 theorem squaredSinc_intCast_mul_pi_div (ell : ℝ) {n : ℤ} (hn : n ≠ 0) :
     squaredSinc ell (n * π / ell) = 0 := by
   rcases eq_or_ne ell 0 with rfl | hell
@@ -171,7 +198,7 @@ theorem squaredSinc_intCast_mul_pi_div (ell : ℝ) {n : ℤ} (hn : n ≠ 0) :
   have hne : (n : ℝ) * π ≠ 0 := mul_ne_zero (Int.cast_ne_zero.2 hn) pi_ne_zero
   simp [squaredSinc_def, harg, sinc_of_ne_zero hne, sin_int_mul_pi]
 
-/-- The kernel vanishes at `π / λ`. -/
+/-- The kernel vanishes at $`\pi / \lambda`. -/
 @[simp]
 theorem squaredSinc_pi_div (ell : ℝ) : squaredSinc ell (π / ell) = 0 := by
   simpa using squaredSinc_intCast_mul_pi_div ell one_ne_zero
@@ -182,7 +209,7 @@ theorem continuous_squaredSinc (ell : ℝ) : Continuous (squaredSinc ell) := by
   rw [funext (squaredSinc_def ell)]
   fun_prop
 
-/-- The kernel is Lebesgue integrable on `ℝ` for every bandwidth. -/
+/-- The kernel is Lebesgue integrable on $`\mathbb{R}` for every bandwidth. -/
 theorem integrable_squaredSinc (ell : ℝ) : Integrable (squaredSinc ell) := by
   rcases eq_or_ne ell 0 with rfl | hell
   · simp_rw [funext squaredSinc_zero_left]
@@ -190,7 +217,7 @@ theorem integrable_squaredSinc (ell : ℝ) : Integrable (squaredSinc ell) := by
   rw [funext (squaredSinc_def ell)]
   exact (integrable_sinc_sq.comp_mul_left' hell).const_mul _
 
-/-- **The kernel has total mass one.** -/
+/-- *The kernel has total mass one.* -/
 theorem squaredSinc_mass (hell : 0 < ell) : ∫ v, squaredSinc ell v = 1 := by
   simp_rw [squaredSinc_def]
   rw [integral_const_mul, Measure.integral_comp_mul_left (fun w ↦ sinc w ^ 2) ell,
@@ -199,7 +226,8 @@ theorem squaredSinc_mass (hell : 0 < ell) : ∫ v, squaredSinc ell v = 1 := by
 
 /-! ### Concentration at the origin -/
 
-/-- The mass of `[-h, h]` is `(1 / π) ∫_{-λh}^{λh} sinc²`. -/
+/-- The mass of $`[-h, h]` is $`\frac{1}{\pi} \int_{-\lambda h}^{\lambda h} \operatorname{sinc}^2`.
+-/
 private theorem intervalIntegral_squaredSinc (hell : 0 < ell) (h : ℝ) :
     ∫ v in -h..h, squaredSinc ell v = π⁻¹ * ∫ w in -(ell * h)..ell * h, sinc w ^ 2 := by
   simp_rw [squaredSinc_def]
@@ -207,7 +235,8 @@ private theorem intervalIntegral_squaredSinc (hell : 0 < ell) (h : ℝ) :
     intervalIntegral.integral_comp_mul_left (fun w ↦ sinc w ^ 2) hell.ne', smul_eq_mul, mul_neg]
   field_simp
 
-/-- **Concentration**: for `h > 0`, the mass of `K_λ` on `[-h, h]` tends to `1` as `λ → ∞`. -/
+/-- *Concentration*: for $`h > 0`, the mass of $`K_\lambda` on $`[-h, h]` tends to $`1` as
+$`\lambda \to \infty`. -/
 theorem tendsto_intervalIntegral_squaredSinc (hh : 0 < h) :
     Tendsto (fun ell ↦ ∫ v in -h..h, squaredSinc ell v) atTop (𝓝 1) := by
   have hb : Tendsto (fun ell : ℝ ↦ ell * h) atTop atTop := tendsto_id.atTop_mul_const hh
@@ -218,7 +247,9 @@ theorem tendsto_intervalIntegral_squaredSinc (hh : 0 < h) :
   filter_upwards [eventually_gt_atTop 0] with ell hell
   exact (intervalIntegral_squaredSinc hell h).symm
 
-/-- For `λ > 0` and `h > 0`, the masses of `{v | h ≤ |v|}` and of `[-h, h]` add up to `1`. -/
+/-- For $`\lambda > 0` and $`h > 0`, the masses of {lean}`{v | h ≤ |v|}` and of $`[-h, h]` add up to
+$`1`.
+-/
 private theorem integral_squaredSinc_tail_add_intervalIntegral (hell : 0 < ell) (hh : 0 < h) :
     (∫ v in {v | h ≤ |v|}, squaredSinc ell v) + ∫ v in -h..h, squaredSinc ell v = 1 := by
   have hs : MeasurableSet {v : ℝ | h ≤ |v|} :=
@@ -229,8 +260,8 @@ private theorem integral_squaredSinc_tail_add_intervalIntegral (hell : 0 < ell) 
   rw [← squaredSinc_mass hell, ← integral_add_compl hs (integrable_squaredSinc ell), hcompl,
     intervalIntegral.integral_of_le (by linarith), integral_Ioc_eq_integral_Ioo]
 
-/-- **Tail concentration**: for `h > 0`, the mass of `K_λ` on `{v | h ≤ |v|}` tends to `0` as
-`λ → ∞`. -/
+/-- *Tail concentration*: for $`h > 0`, the mass of $`K_\lambda` on {lean}`{v | h ≤ |v|}` tends to
+$`0` as $`\lambda \to \infty`. -/
 theorem tendsto_integral_squaredSinc_tail (hh : 0 < h) :
     Tendsto (fun ell ↦ ∫ v in {v | h ≤ |v|}, squaredSinc ell v) atTop (𝓝 0) := by
   have hlim := (tendsto_intervalIntegral_squaredSinc hh).const_sub 1
@@ -239,8 +270,8 @@ theorem tendsto_integral_squaredSinc_tail (hh : 0 < h) :
   filter_upwards [eventually_gt_atTop 0] with ell hell
   rw [← integral_squaredSinc_tail_add_intervalIntegral hell hh, add_sub_cancel_right]
 
-/-- **Quantitative tail bound**: for `λ ≥ 0` and `a > 0`, the mass of `K_λ` on `{v | a ≤ |v|}` is
-at most `2 / (π λ a)`. -/
+/-- *Quantitative tail bound*: for $`\lambda \ge 0` and $`a > 0`, the mass of $`K_\lambda` on
+{lean}`{v | a ≤ |v|}` is at most $`2 / (\pi \lambda a)`. -/
 theorem integral_squaredSinc_tail_le (hell : 0 ≤ ell) {a : ℝ} (ha : 0 < a) :
     ∫ v in {v | a ≤ |v|}, squaredSinc ell v ≤ 2 / (π * ell * a) := by
   have hs : MeasurableSet {v : ℝ | a ≤ |v|} :=
@@ -276,8 +307,8 @@ theorem integral_squaredSinc_tail_le (hell : 0 ≤ ell) {a : ℝ} (ha : 0 < a) :
         show (-2 : ℝ) + 1 = -1 by norm_num, rpow_neg_one]
       field_simp
 
-/-- **Quantitative concentration**: for `λ > 0` and `h > 0`, the mass of `K_λ` on `[-h, h]` is at
-least `1 - 2 / (π λ h)`. -/
+/-- *Quantitative concentration*: for $`\lambda > 0` and $`h > 0`, the mass of $`K_\lambda` on
+$`[-h, h]` is at least $`1 - 2 / (\pi \lambda h)`. -/
 theorem one_sub_le_intervalIntegral_squaredSinc (hell : 0 < ell) (hh : 0 < h) :
     1 - 2 / (π * ell * h) ≤ ∫ v in -h..h, squaredSinc ell v := by
   have := integral_squaredSinc_tail_add_intervalIntegral hell hh
@@ -285,8 +316,8 @@ theorem one_sub_le_intervalIntegral_squaredSinc (hell : 0 < ell) (hh : 0 < h) :
 
 /-! ### The triangle formula -/
 
-/-- The triangle `1 - |y| / (2λ)` of `squaredSinc_fourier` has absolute value at most `1` on its
-support `|y| ≤ 2λ`. -/
+/-- The triangle $`1 - |y| / (2\lambda)` of {forward}`squaredSinc_fourier` has absolute value at
+most $`1` on its support $`|y| \le 2\lambda`. -/
 theorem abs_one_sub_abs_div_le_one {ell y : ℝ} (hy : |y| ≤ 2 * ell) :
     |1 - |y| / (2 * ell)| ≤ 1 := by
   have hell : 0 ≤ 2 * ell := (abs_nonneg y).trans hy
@@ -294,9 +325,11 @@ theorem abs_one_sub_abs_div_le_one {ell y : ℝ} (hy : |y| ≤ 2 * ell) :
   rw [abs_of_nonneg (by linarith [div_le_one_of_le₀ hy hell])]
   linarith
 
-/-- **The kernel is the inverse Fourier transform of the triangle.** For `λ ≥ 0` and every `v`,
-`K_λ(v) = (1 / 2π) ∫_{-2λ}^{2λ} (1 - |y| / (2λ)) e^{i y v} dy`, the inverse Fourier transform, in
-angular frequency, of the triangle `1 - |y| / (2λ)` supported on `[-2λ, 2λ]`. -/
+/-- *The kernel is the inverse Fourier transform of the triangle.* For $`\lambda \ge 0` and every
+{lean}`v`,
+$`K_\lambda(v) = \frac{1}{2\pi} \int_{-2\lambda}^{2\lambda} (1 - |y| / (2\lambda)) e^{i y v}\,dy`,
+the inverse Fourier transform, in angular frequency, of the triangle $`1 - |y| / (2\lambda)`
+supported on $`[-2\lambda, 2\lambda]`. -/
 theorem squaredSinc_fourier (hell : 0 ≤ ell) (v : ℝ) :
     (squaredSinc ell v : ℂ) = 1 / (2 * π) *
       ∫ y : ℝ in (-(2 * ell))..(2 * ell),
@@ -334,10 +367,11 @@ theorem squaredSinc_fourier (hell : 0 ≤ ell) (v : ℝ) :
   ring
 
 
-/-- **The Fourier transform of the triangle.** For `λ ≥ 0`, the angular-frequency Fourier
-transform `t ↦ ∫ y in (-2λ, 2λ], e^(-i y t) (1 - |y| / (2λ)) dy` of the triangle, written with
-Mathlib's `VectorFourier.fourierIntegral` for `Real.probChar` and the multiplication pairing, is
-`2π K_λ(t)`. This is `squaredSinc_fourier` together with the evenness of `K_λ`. -/
+/-- *The Fourier transform of the triangle.* For $`\lambda \ge 0`, the angular-frequency Fourier
+transform $`t \mapsto \int_{(-2\lambda, 2\lambda]} e^{-i y t} (1 - |y| / (2\lambda))\,dy` of the
+triangle, written with Mathlib's {name}`VectorFourier.fourierIntegral` for {name}`Real.probChar` and
+the multiplication pairing, is $`2\pi K_\lambda(t)`. This is {name}`squaredSinc_fourier` together
+with the evenness of $`K_\lambda`. -/
 theorem fourierIntegral_probChar_triangle (hell : 0 ≤ ell) (t : ℝ) :
     VectorFourier.fourierIntegral Real.probChar (volume.restrict (Ioc (-(2 * ell)) (2 * ell)))
       (LinearMap.mul ℝ ℝ) (fun y : ℝ ↦ ((1 - |y| / (2 * ell) : ℝ) : ℂ)) t =
@@ -353,10 +387,11 @@ theorem fourierIntegral_probChar_triangle (hell : 0 ≤ ell) (t : ℝ) :
   push_cast
   ring
 
-/-- **The Fourier transform of the clipped triangle.** For `λ ≥ 0`, in Mathlib's normalisation
-`𝓕 f ξ = ∫ y, e^(-2π i y ξ) f y`, the triangle `max 0 (1 - |y| / (2λ))` has Fourier transform
-`2π K_λ(2π ξ)`. This is `fourierIntegral_probChar_triangle` at `t = 2π ξ`. At `λ = 0` the
-triangle is the constant `1`, which is not integrable, and both sides are `0`. -/
+/-- *The Fourier transform of the clipped triangle.* For $`\lambda \ge 0`, in Mathlib's
+normalisation $`\mathcal{F} f(\xi) = \int e^{-2\pi i y \xi} f(y)\,dy`, the triangle
+$`\max(0, 1 - |y| / (2\lambda))` has Fourier transform $`2\pi K_\lambda(2\pi \xi)`. This is
+{name}`fourierIntegral_probChar_triangle` at $`t = 2\pi \xi`. At $`\lambda = 0` the triangle is the
+constant $`1`, which is not integrable, and both sides are $`0`. -/
 theorem fourier_triangle (hell : 0 ≤ ell) (ξ : ℝ) :
     𝓕 (fun y : ℝ ↦ ((max 0 (1 - |y| / (2 * ell)) : ℝ) : ℂ)) ξ =
       ((2 * π * squaredSinc ell (2 * π * ξ) : ℝ) : ℂ) := by
@@ -384,10 +419,10 @@ theorem fourier_triangle (hell : 0 ≤ ell) (ξ : ℝ) :
   push_cast
   rw [show (-2 * π * y * ξ : ℂ) = -(y * (2 * π * ξ)) by ring]
 
-/-- **The Fourier transform of the kernel is the triangle.** For `λ > 0` and every real `t`,
-`∫ v, e^(i t v) K_λ(v) dv = max 0 (1 - |t| / (2λ))`. This inverts `fourier_triangle`: the triangle
-is continuous and integrable, with the integrable Fourier transform `2π K_λ(2π ·)`, so Fourier
-inversion recovers it from the kernel. -/
+/-- *The Fourier transform of the kernel is the triangle.* For $`\lambda > 0` and every real
+{lean}`t`, $`\int e^{i t v} K_\lambda(v)\,dv = \max(0, 1 - |t| / (2\lambda))`. This inverts
+{name}`fourier_triangle`: the triangle is continuous and integrable, with the integrable Fourier
+transform $`2\pi K_\lambda(2\pi \cdot)`, so Fourier inversion recovers it from the kernel. -/
 theorem integral_exp_mul_I_mul_squaredSinc (hell : 0 < ell) (t : ℝ) :
     ∫ v : ℝ, Complex.exp (t * v * Complex.I) * (squaredSinc ell v : ℂ) =
       ((max 0 (1 - |t| / (2 * ell)) : ℝ) : ℂ) := by

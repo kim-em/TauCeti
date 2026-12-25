@@ -8,25 +8,28 @@ module
 public import Mathlib.NumberTheory.LocalField.Basic
 public import TauCeti.RingTheory.AdicCompletion.Pow
 public import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselianity of nonarchimedean local fields
 
-The integer ring of a nonarchimedean local field is complete for the topology of its maximal
-ideal, and is therefore a Henselian local ring. It is also complete for the adic topology of every
-positive power `𝓂[K] ^ (n + 1)` of the maximal ideal, which defines the same topology, and is
-therefore Henselian at each of them: a simple approximate root modulo `𝓂[K] ^ (n + 1)` lifts to a
-root congruent to it modulo `𝓂[K] ^ (n + 1)`.
+The integer ring of a nonarchimedean local field is complete for the topology of its maximal ideal,
+and is therefore a Henselian local ring. It is also complete for the adic topology of every positive
+power $`\mathcal{m}[K]^{n + 1}` of the maximal ideal, which defines the same topology, and is
+therefore Henselian at each of them: a simple approximate root modulo $`\mathcal{m}[K]^{n + 1}`
+lifts to a root congruent to it modulo $`\mathcal{m}[K]^{n + 1}`.
 
 ## Main results
 
-* `TauCeti.henselianLocalRing_integer`: the integer ring of a nonarchimedean local field is a
-  Henselian local ring.
-* `TauCeti.henselianLocalRing_valuationSubring`: the same Henselian structure for the valuation
-  subring used by valuation-based reduction APIs.
-* `TauCeti.isAdicComplete_maximalIdeal_pow_succ`: the integer ring is complete for the adic
+* {forward}`TauCeti.henselianLocalRing_integer`: the integer ring of a nonarchimedean local field is
+  a Henselian local ring.
+* {forward}`TauCeti.henselianLocalRing_valuationSubring`: the same Henselian structure for the
+  valuation subring used by valuation-based reduction APIs.
+* {forward}`TauCeti.isAdicComplete_maximalIdeal_pow_succ`: the integer ring is complete for the adic
   topology of each positive power of its maximal ideal, hence Henselian at it through Mathlib's
-  `IsAdicComplete.henselianRing`.
+  {name}`IsAdicComplete.henselianRing`.
 -/
 
 public section
@@ -53,9 +56,9 @@ instance henselianLocalRing_valuationSubring : HenselianLocalRing (valuation K).
   inferInstanceAs (HenselianLocalRing 𝒪[K])
 
 /-- The integer ring of a nonarchimedean local field is complete for the adic topology of every
-positive power of its maximal ideal. Mathlib records the completeness at `𝓂[K]` itself for the
-uniformity attached to the topological additive group `K`; the powers follow because the
-`𝓂[K] ^ (n + 1)`-adic filtration is cofinal in the `𝓂[K]`-adic one. -/
+positive power of its maximal ideal. Mathlib records the completeness at $`\mathcal{m}[K]` itself
+for the uniformity attached to the topological additive group {lean}`K`; the powers follow because
+the $`\mathcal{m}[K]^{n + 1}`-adic filtration is cofinal in the $`\mathcal{m}[K]`-adic one. -/
 instance isAdicComplete_maximalIdeal_pow_succ (n : ℕ) :
     IsAdicComplete (𝓂[K] ^ (n + 1)) 𝒪[K] := by
   let _ := IsTopologicalAddGroup.rightUniformSpace K

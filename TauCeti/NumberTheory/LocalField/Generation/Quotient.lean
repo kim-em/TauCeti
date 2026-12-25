@@ -8,21 +8,23 @@ module
 public import TauCeti.NumberTheory.LocalField.WildInertia.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Finite local Galois quotients through the arithmetic class-module extension
 
-Let `P_K` be wild inertia and `U` an open normal subgroup of the absolute Galois group
-`G_K`. If `⁅P_K, P_K⁆ ≤ U`, the image of `V = P_K U` in `G_K/U` is an abelian
-`p`-group, for `p` the residue characteristic. Consequently `G_K/U` is a quotient of
-`G_K / ker(V → Vᵃᵇ(p))`.
+Let $`P_K` be wild inertia and $`U` an open normal subgroup of the absolute Galois group
+$`G_K`. If $`[P_K, P_K] \le U`, the image of $`V = P_K U` in $`G_K/U` is an abelian
+$`p`-group, for $`p` the residue characteristic. Consequently $`G_K/U` is a quotient of
+$`G_K / \ker(V \to V^{\mathrm{ab}}(p))`.
 
-This is the last quotient in the integral generator argument: a surjection from a free
-profinite group onto the arithmetic class-module extension supplies a generating tuple
-in `G_K/U` by composition with `QuotientGroup.mapOfLE`.
+This is the last quotient in the integral generator argument: a surjection from a free profinite
+group onto the arithmetic class-module extension supplies a generating tuple in $`G_K/U` by
+composition with {name (full := TauCeti.QuotientGroup.mapOfLE)}`QuotientGroup.mapOfLE`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -36,7 +38,7 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [CharP 𝓀[K] p]
 
 /-- If a finite local Galois quotient kills the commutator of wild inertia, it is a
-quotient of the arithmetic pro-`p` class-module extension at `P_K U`. -/
+quotient of the arithmetic pro-{lean}`p` class-module extension at $`P_K U`. -/
 theorem abelianizationProPExtensionKernel_le_of_commutator_wildInertiaSubgroup_le
     (U : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (hU : ⁅wildInertiaSubgroup K, wildInertiaSubgroup K⁆ ≤ U.toSubgroup) :

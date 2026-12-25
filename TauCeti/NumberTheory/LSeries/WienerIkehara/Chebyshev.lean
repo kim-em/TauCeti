@@ -10,41 +10,45 @@ import TauCeti.Analysis.Asymptotics.Sum.Window
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.NonnegTestFunction
 import TauCeti.NumberTheory.LSeries.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chebyshev bound behind Wiener--Ikehara
 
-For nonnegative coefficients `a` whose Dirichlet series has the Wiener--Ikehara boundary data
-(summability on `Re s > 1` and a remainder `G = LSeries a - A / (s - 1)` continuous on
-`Re s ≥ 1`), the partial sums grow at most linearly:
-`∑_{1 ≤ n ≤ t} ‖a n‖ = O(t)`.
+For nonnegative coefficients $`a` whose Dirichlet series has the Wiener--Ikehara boundary data
+(summability on $`\operatorname{Re} s > 1` and a remainder
+{forward_lean}`G = LSeries a - A / (s - 1)` continuous on $`\operatorname{Re} s \ge 1`), the partial
+sums grow at most linearly: $`\sum_{1 \le n \le t} \|a n\| = O(t)`.
 
 This is the Chebyshev-type bound that the Tauberian half of Wiener--Ikehara consumes to control
 the tails of its test functions. It is derived from the boundary data and nonnegativity alone,
-improving the crude `O(t log t)` bound `TauCeti.LSeries.isBigO_sum_Icc_norm_of_boundary`.
+improving the crude $`O(t \log t)` bound {name}`TauCeti.LSeries.isBigO_sum_Icc_norm_of_boundary`.
 
 The argument has two steps.
 
-* **A window bound.** Choose a smooth compactly supported test function `psi` whose Fourier
-  transform is nonnegative, and at least some `c > 0` on a neighbourhood `|v| < η` of the origin
-  (`TauCeti.exists_contDiff_hasCompactSupport_fourier_nonneg`). The smoothed asymptotic
-  `TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_nonneg` bounds the Fourier-weighted
-  series `∑ a n / n * 𝓕 psi (log (n / x) / 2π)` for large `x`. All of its summands are
-  nonnegative, and those with `q x < n ≤ x`, where `q = exp (-π η)`, carry a weight at least
-  `c / x`. Hence `∑_{q x < n ≤ x} ‖a n‖ ≤ K x`.
-* **Summing the windows.** A window bound with a fixed ratio `q < 1` implies linear growth of the
-  partial sums, by peeling off the window `(q x, x]` and recursing on `q x`
-  (`TauCeti.isBigO_sum_Icc_of_sum_Ioc_floor_mul_le`).
+* *A window bound.* Choose a smooth compactly supported test function $`\psi` whose Fourier
+  transform is nonnegative, and at least some $`c > 0` on a neighbourhood $`|v| < \eta` of the
+  origin ({name}`TauCeti.exists_contDiff_hasCompactSupport_fourier_nonneg`). The smoothed asymptotic
+  {name}`TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_nonneg` bounds the Fourier-weighted
+  series $`\sum a(n) / n \cdot \mathcal{F}\psi(\log(n / x) / 2\pi)` for large $`x`. All of its
+  summands are nonnegative, and those with $`q x < n \le x`, where $`q = \exp(-\pi(\eta))`, carry a
+  weight at least $`c / x`. Hence $`\sum_{q x < n \le x} \|a n\| \le K x`.
+* *Summing the windows.* A window bound with a fixed ratio $`q < 1` implies linear growth of the
+  partial sums, by peeling off the window $`(q x, x]` and recursing on $`q x`
+  ({name}`TauCeti.isBigO_sum_Icc_of_sum_Ioc_floor_mul_le`).
 
 ## Main results
 
-* `TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`: **the Chebyshev bound**
-  `∑_{1 ≤ n ≤ t} ‖a n‖ = O(t)` for nonnegative coefficients with Wiener--Ikehara boundary data.
+* {forward}`TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`: *the Chebyshev bound*
+  $`\sum_{1 \le n \le t} \|a n\| = O(t)` for nonnegative coefficients with Wiener--Ikehara boundary
+  data.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.
 -/
 
 public section
@@ -56,7 +60,8 @@ namespace TauCeti.LSeries
 
 variable {a : ℕ → ℂ} {A : ℂ} {G : ℂ → ℂ}
 
-/-- If `exp (-(π η)) x < n ≤ x`, the frequency `log (n / x) / 2π` lies within `η` of `0`. -/
+/-- If $`\exp (-(\pi \eta)) x < n \le x`, the frequency $`\log (n / x) / 2\pi` lies within {lean}`η`
+of $`0`. -/
 private theorem dist_mul_log_div_lt {η x : ℝ} {n : ℕ} (hx : 0 < x)
     (hqn : Real.exp (-(π * η)) * x < n) (hnx : (n : ℝ) ≤ x) :
     dist (1 / (2 * π) * Real.log (n / x)) 0 < η := by
@@ -75,7 +80,7 @@ private theorem dist_mul_log_div_lt {η x : ℝ} {n : ℕ} (hx : 0 < x)
   linarith
 
 /-- For nonnegative coefficients with Wiener--Ikehara boundary data, the Fourier-weighted series
-tested against a smooth compactly supported function converges at every scale `x > 0`. -/
+tested against a smooth compactly supported function converges at every scale $`x > 0`. -/
 private theorem summable_term_mul_fourier_of_nonneg (ha : 0 ≤ a)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hG' : ∀ z : ℂ, 1 < z.re → G z = LSeries a z - A / (z - 1))
@@ -95,7 +100,8 @@ private theorem summable_term_mul_fourier_of_nonneg (ha : 0 ≤ a)
     ring
 
 /-- The window bound: nonnegative coefficients with Wiener--Ikehara boundary data have
-`∑_{q x < n ≤ x} ‖a n‖ ≤ K x` for all large `x`, for some ratio `0 < q < 1` and constant `K`. -/
+$`\sum_{q x < n \le x} \|a n\| \le K x` for all large $`x`, for some ratio $`0 < q < 1` and constant
+$`K`. -/
 private theorem exists_eventually_sum_Ioc_norm_le_of_boundary (ha : 0 ≤ a)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hG' : ∀ z : ℂ, 1 < z.re → G z = LSeries a z - A / (z - 1))
@@ -156,9 +162,9 @@ private theorem exists_eventually_sum_Ioc_norm_le_of_boundary (ha : 0 ≤ a)
   rw [div_mul_eq_mul_div, le_div_iff₀ hc0]
   linarith
 
-/-- **The Chebyshev bound.** Nonnegative coefficients whose Dirichlet series is summable on
-`Re s > 1` and has a boundary remainder `G = LSeries a - A / (s - 1)` continuous on `Re s ≥ 1`
-satisfy `∑_{1 ≤ n ≤ t} ‖a n‖ = O(t)`. -/
+/-- *The Chebyshev bound.* Nonnegative coefficients whose Dirichlet series is summable on
+$`\operatorname{Re} s > 1` and has a boundary remainder {forward_lean}`G = LSeries a - A / (s - 1)`
+continuous on $`\operatorname{Re} s \ge 1` satisfy $`\sum_{1 \le n \le t} \|a n\| = O(t)`. -/
 theorem isBigO_sum_Icc_norm_id_of_boundary (ha : 0 ≤ a)
     (hG : ContinuousOn G {z : ℂ | 1 ≤ z.re})
     (hG' : ∀ z : ℂ, 1 < z.re → G z = LSeries a z - A / (z - 1))

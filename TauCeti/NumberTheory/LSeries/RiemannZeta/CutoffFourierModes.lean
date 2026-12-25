@@ -17,17 +17,19 @@ import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.Interval
 import TauCeti.Analysis.Fourier.NonstationaryPhase.FirstDerivative
 
+set_option doc.verso true
+
 /-!
 # Paired Fourier modes of a half-integer cutoff
 
 An integration by parts and the first-derivative test give a bound for one
-nonstationary Fourier mode of the cutoff of `x ↦ x^(-s)`. Pairing opposite
+nonstationary Fourier mode of the cutoff of $`x \mapsto x^{-s}`. Pairing opposite
 integer frequencies expresses the boundary contribution in terms of the
 paired cotangent summand.
 
 ## References
 
-* J. Arias de Reyna, *On the approximation of the zeta function by Dirichlet polynomials*.
+* J. Arias de Reyna, _On the approximation of the zeta function by Dirichlet polynomials_.
 * Axiom Math, [the single-mode estimate and the paired Fourier
   bound](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L1239-L1773)
   (statement and integration-by-parts proof reference).

@@ -17,43 +17,50 @@ import TauCeti.NumberTheory.LFunctions.GammaFactor.Vertical
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.FunctionalEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the pole-removed Riemann zeta function
 
-Mathlib's entire function `DirichletCharacter.LFunctionTrivChar₁ 1` extends `(s - 1) ζ(s)`
-through the pole at one. It is the product of the entire completion of zeta and a shifted
-reciprocal Gamma factor, divided by `2π`. Both factors have order at most one, so the
-pole-removed uncompleted function does too. The identity holds at the cancelled poles,
-including zero and one.
+Mathlib's entire function {lean}`DirichletCharacter.LFunctionTrivChar₁ 1` extends
+$`(s - 1) \zeta(s)` through the pole at one. It is the product of the entire completion of zeta and
+a shifted reciprocal Gamma factor, divided by $`2\pi`. Both factors have order at most one, so the
+pole-removed uncompleted function does too. The identity holds at the cancelled poles, including
+zero and one.
 
-On every closed vertical strip `a ≤ Re s ≤ b` the same function has polynomial growth
-`C (|Im s| + 2) ^ B`. To the right of `Re s = 1/2` this follows from the right-half-plane bound
-`TauCeti.norm_riemannZeta_le_one_half_add_inv_add_div`. To the left, the functional equation
-`ζ(s) = ζ(1 - s) Γℝ(1 - s) / Γℝ(s)` reflects the linear bound
-`TauCeti.norm_riemannZeta_le_three_halves_add_norm`, and the Stirling estimate for the
-gamma quotient, `AnalyticLFunctionData.exists_norm_dual_gammaFactor_div_bounds` for the zeta
-record, is a power of `|Im s|`. This gives `HasVerticalStripGrowth`, and continuity extends the
-bound to bounded heights. No Phragmén–Lindelöf interpolation is used, so the exponent is not
-the convexity exponent.
+On every closed vertical strip $`a \le \operatorname{Re} s \le b` the same function has polynomial
+growth $`C (|\operatorname{Im} s| + 2)^B`. To the right of $`\operatorname{Re} s = 1/2` this follows
+from the right-half-plane bound {name}`TauCeti.norm_riemannZeta_le_one_half_add_inv_add_div`. To the
+left, the functional equation
+$`\zeta(s) = \zeta(1 - s) \Gamma_{\mathbb{R}}(1 - s) / \Gamma_{\mathbb{R}}(s)` reflects the linear
+bound {name}`TauCeti.norm_riemannZeta_le_three_halves_add_norm`, and the Stirling estimate for the
+gamma quotient,
+{name (full := TauCeti.LFunctions.AnalyticLFunctionData.exists_norm_dual_gammaFactor_div_bounds)}`AnalyticLFunctionData.exists_norm_dual_gammaFactor_div_bounds`
+for the zeta record, is a power of $`|\operatorname{Im} s|`. This gives
+{forward_lean (ns := TauCeti.LFunctions)}`HasVerticalStripGrowth`, and continuity extends the bound
+to bounded heights. No Phragmén–Lindelöf interpolation is used, so the exponent is not the convexity
+exponent.
 
 ## Main results
 
-* `TauCeti.LFunctions.LFunctionTrivChar₁_one_eq_zetaEntireCompletion_mul_inv_Gammaℝ` and
-  `TauCeti.orderLE_LFunctionTrivChar₁_one`: the factorization and order at most one.
-* `TauCeti.LFunctions.logDeriv_zetaEntireCompletion_eq_add_logDeriv_Gammaℝ`: the factorization
-  in logarithmic-derivative form.
-* `TauCeti.hasVerticalStripGrowth_LFunctionTrivChar₁_one`: vertical-strip growth at large height.
-* `TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow`: polynomial growth on vertical strips at
-  every height.
-* `TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_of_norm_sub_le`: the same polynomial growth
-  on closed discs of a fixed radius centred on a vertical line.
+* {forward}`TauCeti.LFunctions.LFunctionTrivChar₁_one_eq_zetaEntireCompletion_mul_inv_Gammaℝ` and
+  {forward}`TauCeti.orderLE_LFunctionTrivChar₁_one`: the factorization and order at most one.
+* {forward}`TauCeti.LFunctions.logDeriv_zetaEntireCompletion_eq_add_logDeriv_Gammaℝ`: the
+  factorization in logarithmic-derivative form.
+* {forward}`TauCeti.hasVerticalStripGrowth_LFunctionTrivChar₁_one`: vertical-strip growth at large
+  height.
+* {forward}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow`: polynomial growth on vertical
+  strips at every height.
+* {forward}`TauCeti.exists_norm_LFunctionTrivChar₁_one_le_rpow_of_norm_sub_le`: the same polynomial
+  growth on closed discs of a fixed radius centred on a vertical line.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 12.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §5.1.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 12.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §5.1.
 -/
 
 public section
@@ -87,7 +94,7 @@ theorem LFunctionTrivChar₁_one_eq_zetaEntireCompletion_mul_inv_Gammaℝ (s : �
   field_simp [hz0, hΓ, ofReal_ne_zero.mpr pi_ne_zero]
 
 /-- The shifted real gamma factor gives the difference between the logarithmic derivatives of
-zeta's entire completion and its pole-removed continuation. This applies at `0` and `1` too. -/
+zeta's entire completion and its pole-removed continuation. This applies at $`0` and $`1` too. -/
 theorem logDeriv_zetaEntireCompletion_eq_add_logDeriv_Gammaℝ {s : ℂ}
     (hξ : zetaEntireCompletion s ≠ 0) (hΓ : Gammaℝ (s + 2) ≠ 0) :
     logDeriv zetaEntireCompletion s = logDeriv (LFunctionTrivChar₁ 1) s +
@@ -115,14 +122,14 @@ end TauCeti.LFunctions
 
 namespace TauCeti
 
-/-- The entire extension of `(s - 1) ζ(s)` has order at most one on the whole complex plane. -/
+/-- The entire extension of $`(s - 1) \zeta(s)` has order at most one on the whole complex plane. -/
 theorem orderLE_LFunctionTrivChar₁_one : OrderLE (LFunctionTrivChar₁ 1) 1 := by
   rw [funext LFunctions.LFunctionTrivChar₁_one_eq_zetaEntireCompletion_mul_inv_Gammaℝ]
   simpa only [one_mul, div_eq_mul_inv] using
     (LFunctions.orderLE_zetaEntireCompletion.mul (orderLE_inv_Gammaℝ.comp_mul_add 1 2)).mul
       (orderLE_const ((2 * π : ℂ)⁻¹) 1)
 
-/-- On `1/2 ≤ Re s`, `‖(s - 1) ζ(s)‖ ≤ (‖s‖ + 3) ^ 2`. -/
+/-- On $`1/2 \le \operatorname{Re} s`, $`\|(s - 1) \zeta(s)\| \le (\|s\| + 3)^2`. -/
 private theorem norm_sub_one_mul_riemannZeta_le_of_half_le_re {s : ℂ} (hre : 1 / 2 ≤ s.re) :
     ‖(s - 1) * riemannZeta s‖ ≤ (‖s‖ + 3) ^ 2 := by
   rcases eq_or_ne s 1 with rfl | hs1
@@ -140,8 +147,9 @@ private theorem norm_sub_one_mul_riemannZeta_le_of_half_le_re {s : ℂ} (hre : 1
     _ ≤ (‖s‖ + 1) * (1 / 2 + ‖s‖) + 1 := by gcongr
     _ ≤ (‖s‖ + 3) ^ 2 := by nlinarith [norm_nonneg s]
 
-/-- Away from the real axis by at least `1`, on `Re s ≤ 1/2`,
-`‖(s - 1) ζ(s)‖ ≤ (‖s‖ + 3) ^ 2 ‖Γℝ(1 - s) / Γℝ(s)‖`. -/
+/-- Away from the real axis by at least $`1`, on $`\operatorname{Re} s \le 1/2`,
+$`\|(s - 1) \zeta(s)\| \le (\|s\| + 3)^2 \|\Gamma_{\mathbb{R}}(1 - s) / \Gamma_{\mathbb{R}}(s)\|`.
+-/
 private theorem norm_sub_one_mul_riemannZeta_le_of_re_le_half {s : ℂ} (hre : s.re ≤ 1 / 2)
     (him : 1 ≤ |s.im|) :
     ‖(s - 1) * riemannZeta s‖ ≤ (‖s‖ + 3) ^ 2 * ‖Gammaℝ (1 - s) / Gammaℝ s‖ := by
@@ -157,8 +165,9 @@ private theorem norm_sub_one_mul_riemannZeta_le_of_re_le_half {s : ℂ} (hre : s
   exact mul_le_mul h1 (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))
     (by positivity) (by positivity)
 
-/-- **`(s - 1) ζ(s)` has vertical-strip growth.** On every vertical strip, the entire function
-`LFunctionTrivChar₁ 1` is bounded by a power of `1 + |Im s|` at large height. -/
+/-- *$`(s - 1) \zeta(s)` has vertical-strip growth.* On every vertical strip, the entire function
+{lean}`LFunctionTrivChar₁ 1` is bounded by a power of $`1 + |\operatorname{Im} s|` at large height.
+-/
 theorem hasVerticalStripGrowth_LFunctionTrivChar₁_one :
     HasVerticalStripGrowth (LFunctionTrivChar₁ 1) := by
   refine hasVerticalStripGrowth_iff.2 fun a b _ ↦ ?_
@@ -205,10 +214,11 @@ theorem hasVerticalStripGrowth_LFunctionTrivChar₁_one :
         exact hQ.trans (by gcongr; exact le_max_left _ _)
     _ = _ := by ring
 
-/-- **Polynomial growth of `(s - 1) ζ(s)` on vertical strips.** On every closed vertical strip
-`a ≤ Re s ≤ b`, the entire function `LFunctionTrivChar₁ 1`, which is `(s - 1) ζ(s)` away from
-`s = 1` and the residue `1` at `s = 1`, satisfies `‖LFunctionTrivChar₁ 1 s‖ ≤ C (|Im s| + 2) ^ B`
-at every height. The strip may reach into `Re s < 0`. -/
+/-- *Polynomial growth of $`(s - 1) \zeta(s)` on vertical strips.* On every closed vertical strip
+$`a \le \operatorname{Re} s \le b`, the entire function {lean}`LFunctionTrivChar₁ 1`, which is
+$`(s - 1) \zeta(s)` away from $`s = 1` and the residue $`1` at $`s = 1`, satisfies
+$`\|\operatorname{LFunctionTrivChar}_1(1, s)\| \le C (|\operatorname{Im} s| + 2)^B` at every height.
+The strip may reach into $`\operatorname{Re} s < 0`. -/
 theorem exists_norm_LFunctionTrivChar₁_one_le_rpow (a b : ℝ) :
     ∃ C B : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b →
       ‖LFunctionTrivChar₁ 1 s‖ ≤ C * (|s.im| + 2) ^ B := by
@@ -218,8 +228,9 @@ theorem exists_norm_LFunctionTrivChar₁_one_le_rpow (a b : ℝ) :
   exact ⟨C, B, fun s ha hb ↦ (h s ⟨ha, hb⟩).trans (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow (by positivity) (by linarith) hB) hC.le)⟩
 
-/-- On the closed discs of a fixed radius `R` centred on a vertical line `Re s₀ = σ₀`,
-`‖(s - 1) ζ(s)‖ ≤ K (|Im s₀| + 2) ^ B` with `K > 0` and `B` independent of `s₀`. -/
+/-- On the closed discs of a fixed radius {lean}`R` centred on a vertical line
+$`\operatorname{Re} s_0 = \sigma_0`, $`\|(s - 1) \zeta(s)\| \le K (|\operatorname{Im} s_0| + 2)^B`
+with $`K > 0` and $`B` independent of $`s_0`. -/
 theorem exists_norm_LFunctionTrivChar₁_one_le_rpow_of_norm_sub_le (σ₀ R : ℝ) :
     ∃ K B : ℝ, 0 < K ∧ ∀ s₀ w : ℂ, s₀.re = σ₀ → ‖w - s₀‖ ≤ R →
       ‖LFunctionTrivChar₁ 1 w‖ ≤ K * (|s₀.im| + 2) ^ B := by

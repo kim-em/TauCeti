@@ -13,20 +13,23 @@ import TauCeti.Analysis.LaplaceTransform.Landau
 import all TauCeti.NumberTheory.LSeries.Landau.Basic -- for unfolding HasAnalyticExtensionAt
 import TauCeti.NumberTheory.LSeries.Summatory.Mellin
 
+set_option doc.verso true
+
 /-!
 # Agreement of the Dirichlet-series and Laplace-transform forms of Landau's theorem
 
-For nonnegative real coefficients `c`, write `∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, c n` for the
-summatory function pulled back under `Real.exp`, as in
-`LSeriesSummable.hasLaplace_summatory_comp_exp`; its indices start at one, as in `LSeries.term`.
-At a positive real parameter, Tonelli identifies its absolute Laplace integral with the
-nonnegative Dirichlet sum divided by the parameter. This identifies the abscissae even when
-convergence holds at the boundary. Applying Landau's theorem for Laplace transforms to the
-continuation divided by its parameter recovers the Dirichlet-series singularity.
+For nonnegative real coefficients $`c`, write
+{lean}`fun (c : ℕ → ℝ) (t : ℝ) => ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, c n` for the summatory function
+pulled back under {name}`Real.exp`, as in {name}`LSeriesSummable.hasLaplace_summatory_comp_exp`; its
+indices start at one, as in {name}`LSeries.term`. At a positive real parameter, Tonelli identifies
+its absolute Laplace integral with the nonnegative Dirichlet sum divided by the parameter. This
+identifies the abscissae even when convergence holds at the boundary. Applying Landau's theorem for
+Laplace transforms to the continuation divided by its parameter recovers the Dirichlet-series
+singularity.
 
 ## References
 
-* E. Landau, *Über einen Satz von Tschebyschef*, Math. Ann. 61 (1905).
+* E. Landau, _Über einen Satz von Tschebyschef_, Math. Ann. 61 (1905).
 -/
 
 public section
@@ -38,8 +41,8 @@ open scoped ENNReal
 
 variable {c : ℕ → ℝ} {σ σa : ℝ}
 
-/-- A nonnegative coefficient times `n ^ (-σ)` is the extended norm of the Dirichlet term at the
-real parameter `σ`; at `n = 0` both sides vanish because `σ ≠ 0`. -/
+/-- A nonnegative coefficient times $`n^{-\sigma}` is the extended norm of the Dirichlet term at the
+real parameter {lean}`σ`; at $`n = 0` both sides vanish because $`\sigma \ne 0`. -/
 private lemma ofReal_mul_rpow_neg_eq_eNorm_term (hc : ∀ n, 0 ≤ c n) (hσ : 0 < σ) (n : ℕ) :
     ENNReal.ofReal (c n * (n : ℝ) ^ (-σ)) =
       ‖_root_.LSeries.term (fun m ↦ (c m : ℂ)) (σ : ℂ) n‖ₑ := by
@@ -49,8 +52,8 @@ private lemma ofReal_mul_rpow_neg_eq_eNorm_term (hc : ∀ n, 0 ≤ c n) (hσ : 0
     simp [Real.zero_rpow (neg_ne_zero.mpr hσ.ne')]
   · simp [hn, abs_of_nonneg (hc n), Real.rpow_neg (Nat.cast_nonneg n), div_eq_mul_inv]
 
-/-- The Jacobian of `x = exp t` turns the Mellin weight `x ^ (-(σ + 1))` into the Laplace weight
-`exp (-σ t)`. -/
+/-- The Jacobian of $`x = \exp t` turns the Mellin weight $`x^{-(\sigma + 1)}` into the Laplace
+weight $`\exp(-\sigma(t))`. -/
 private lemma ofReal_exp_mul_eNorm_cpow (σ t : ℝ) :
     ENNReal.ofReal (Real.exp t) * ‖((Real.exp t : ℝ) : ℂ) ^ (-((σ : ℂ) + 1))‖ₑ =
       ‖Complex.exp (-(σ : ℂ) * t)‖ₑ := by
@@ -62,7 +65,7 @@ private lemma ofReal_exp_mul_eNorm_cpow (σ t : ℝ) :
   ring
 
 /-- The absolute Laplace integral of the summatory function equals the extended Dirichlet sum
-divided by the positive parameter. The term at zero vanishes even when `c 0 ≠ 0`. -/
+divided by the positive parameter. The term at zero vanishes even when {lean}`c 0 ≠ 0`. -/
 theorem lintegral_eNorm_cexp_smul_summatory_comp_exp (hc : ∀ n, 0 ≤ c n) (hσ : 0 < σ) :
     (∫⁻ t in Ioi (0 : ℝ),
       ‖Complex.exp (-(σ : ℂ) * t) • ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, (c n : ℂ)‖ₑ) =
@@ -128,11 +131,11 @@ theorem sInf_integrableOn_summatory_comp_exp (hc : ∀ n, 0 ≤ c n) (hσa : 0 <
   obtain ⟨x, hσx, hxw⟩ := exists_between hw
   exact ⟨x, hupper hσx, hxw⟩
 
-/-! ### Agreement with `TauCeti.LSeries.landau`
+/-! ### Agreement with {name}`TauCeti.LSeries.landau`
 
 For nonnegative coefficients and a positive abscissa of absolute convergence, Landau's theorem for
 Laplace transforms, applied to the continuation divided by its parameter, recovers the
-Dirichlet-series singularity that `TauCeti.LSeries.landau` proves directly. -/
+Dirichlet-series singularity that {name}`TauCeti.LSeries.landau` proves directly. -/
 
 example (hc : ∀ n, 0 ≤ c n) (hσa : 0 < σa)
     (habsc : LSeries.abscissaOfAbsConv (fun n ↦ (c n : ℂ)) = (σa : EReal)) :

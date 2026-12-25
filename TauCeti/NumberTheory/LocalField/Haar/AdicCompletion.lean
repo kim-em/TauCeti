@@ -10,39 +10,64 @@ public import TauCeti.NumberTheory.LocalField.Haar.Basic
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.RamificationInertia.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized additive Haar measure and character on adic completions of Dedekind domains
 
-Let `R` be a Dedekind domain with fraction field `K` and let `v` be a height-one prime of `R` with
-finite residue field `R ⧸ v.asIdeal`. Then `v.adicCompletion K` is a nonarchimedean local field
-whose residue field has cardinality `Ideal.absNorm v.asIdeal`. This module specializes
-`TauCeti.NumberTheory.LocalField.Haar.Basic` to `v.adicCompletion K`, with no global number-field
-hypotheses:
+Let $`R` be a Dedekind domain with fraction field $`K` and let $`v` be a height-one prime of $`R`
+with finite residue field $`R` modulo the ideal {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal`
+of $`v`. Then the completion {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at
+$`v` is a nonarchimedean local field whose residue field has cardinality {name}`Ideal.absNorm` of
+the ideal {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v`. This module specializes
+{module}`TauCeti.NumberTheory.LocalField.Haar.Basic` to the completion
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at $`v`, with no global
+number-field hypotheses:
 
-* the normalized additive Haar measure `TauCeti.localAddHaar (v.adicCompletion K)` assigns mass one
-  to `v.adicCompletionIntegers K`;
-* when `R` has finite quotients (`[Ring.HasFiniteQuotients R]`, as holds for the ring of integers
-  of a number field), `MeasureTheory.distribHaarChar (v.adicCompletion K) a` coincides with the
-  pinned norm `‖a‖₊` of `Mathlib.NumberTheory.NumberField.Completion.FinitePlace`;
-* any uniformizer `ϖ` of `v.adicCompletion K` has distributive Haar character
-  `(Ideal.absNorm v.asIdeal : ℝ≥0)⁻¹`;
-* when `v.asIdeal` lies over a nonzero ideal `p` of a base Dedekind domain `A` (in particular
-  `Ideal.span {(p : ℤ)}` over `ℤ`), a uniformizer has character
-  `((Ideal.absNorm p : ℝ≥0) ^ v.asIdeal.inertiaDeg A)⁻¹` (respectively
-  `((p : ℝ≥0) ^ v.asIdeal.inertiaDeg ℤ)⁻¹`).
+* the normalized additive Haar measure {name}`TauCeti.localAddHaar` on the completion
+  {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K` at $`v` assigns mass one to the
+  integers {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers` of the completion of
+  $`K` at $`v`;
+* when $`R` has finite quotients ({name}`Ring.HasFiniteQuotients` $`R`, as holds for the ring of
+  integers of a number field), {name}`MeasureTheory.distribHaarChar` of
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion)}`adicCompletion` of $`K` at $`v`
+  at $`a` coincides with the pinned norm $`\|a\|_+` of
+  {module}`Mathlib.NumberTheory.NumberField.Completion.FinitePlace`;
+* any uniformizer $`\varpi` of
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion)}`adicCompletion` of $`K` at $`v`
+  has distributive Haar character the inverse of {name}`Ideal.absNorm` of the ideal
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v`, as an element of
+  $`\mathbb{R}_{\ge 0}`;
+* when the ideal {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` lies over a nonzero
+  ideal $`p` of a base Dedekind domain $`A` (in particular {forward_lean}`Ideal.span {(p : ℤ)}` over
+  $`\mathbb{Z}`), a uniformizer has character the inverse of {name}`Ideal.absNorm` $`p` (in
+  $`\mathbb{R}_{\ge 0}`) raised to the inertia degree {name}`Ideal.inertiaDeg` of the ideal
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` over $`A` (respectively the inverse of
+  $`p` (in $`\mathbb{R}_{\ge 0}`) raised to the inertia degree {name}`Ideal.inertiaDeg` of the ideal
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` over $`\mathbb{Z}`).
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.localAddHaar_adicCompletionIntegers`: the normalized additive
-  Haar measure gives `v.adicCompletionIntegers K` mass one.
-* `IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_eq_nnnorm`: identification of
-  `distribHaarChar (v.adicCompletion K) a` with `‖a‖₊`.
-* `IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_of_isUniformizer`: a
-  uniformizer of `v.adicCompletion K` has character `(Ideal.absNorm v.asIdeal)⁻¹`.
-* `IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver`
-  and `distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver_span`: inertia-degree forms of
-  the uniformizer character.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.localAddHaar_adicCompletionIntegers`: the normalized
+  additive Haar measure gives
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers)}`adicCompletionIntegers`
+  of $`K` at $`v` mass one.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_eq_nnnorm`:
+  identification of {name}`MeasureTheory.distribHaarChar` of
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion)}`adicCompletion` of $`K` at $`v`
+  at $`a` with $`\|a\|_+`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_of_isUniformizer`: a
+  uniformizer of
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion)}`adicCompletion` of $`K` at $`v`
+  has character the inverse of {name}`Ideal.absNorm` of
+  {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v`, as an element of
+  $`\mathbb{R}_{\ge 0}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver`
+  and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver_span)}`distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver_span`:
+  inertia-degree forms of the uniformizer character.
 -/
 
 public section
@@ -55,8 +80,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
 
-/-- The normalized additive Haar measure on `v.adicCompletion K` gives the local integer ring
-`v.adicCompletionIntegers K` mass one. -/
+/-- The normalized additive Haar measure on {lean}`v.adicCompletion K` gives the local integer ring
+{lean}`v.adicCompletionIntegers K` mass one. -/
 @[simp, grind =]
 theorem localAddHaar_adicCompletionIntegers [Finite (R ⧸ v.asIdeal)]
     [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] :
@@ -64,9 +89,9 @@ theorem localAddHaar_adicCompletionIntegers [Finite (R ⧸ v.asIdeal)]
       (v.adicCompletionIntegers K : Set (v.adicCompletion K)) = 1 := by
   rw [v.coe_adicCompletionIntegers_eq_integer, localAddHaar_integer]
 
-/-- **Adic completion Haar character equals pinned `nnnorm`.** When `R` has finite quotients, the
-distributive Haar character of `a ∈ (v.adicCompletion K)ˣ` coincides with `‖a‖₊` for the pinned
-norm using `Ideal.absNorm v.asIdeal`. -/
+/-- *Adic completion Haar character equals pinned {name}`NNNorm.nnNorm`.* When {lean}`R` has finite
+quotients, the distributive Haar character of {lean}`(a : (v.adicCompletion K)ˣ)` coincides with
+$`\|a\|_+` for the pinned norm using {lean}`Ideal.absNorm v.asIdeal`. -/
 @[simp, grind =]
 theorem distribHaarChar_adicCompletion_eq_nnnorm [Ring.HasFiniteQuotients R]
     (a : (v.adicCompletion K)ˣ) :
@@ -74,16 +99,16 @@ theorem distribHaarChar_adicCompletion_eq_nnnorm [Ring.HasFiniteQuotients R]
   rw [distribHaarChar_eq_normalizedAbsoluteValue a,
     v.normalizedAbsoluteValue_adicCompletion_eq_nnnorm]
 
-/-- Any uniformizer `ϖ` of `v.adicCompletion K` has distributive Haar character
-`(Ideal.absNorm v.asIdeal)⁻¹`. -/
+/-- Any uniformizer {lean}`ϖ` of {lean}`v.adicCompletion K` has distributive Haar character
+{lean}`(Ideal.absNorm v.asIdeal : ℝ≥0)⁻¹`. -/
 theorem distribHaarChar_adicCompletion_of_isUniformizer [Finite (R ⧸ v.asIdeal)]
     {ϖ : (v.adicCompletion K)ˣ} (hϖ : IsUniformizer (v.adicCompletion K) ϖ) :
     distribHaarChar (v.adicCompletion K) ϖ = (Ideal.absNorm v.asIdeal : ℝ≥0)⁻¹ := by
   rw [distribHaarChar_of_isUniformizer hϖ, v.natCard_residueField_adicCompletion_eq_absNorm]
 
-/-- If `v.asIdeal` lies over a nonzero ideal `p` of a Dedekind domain `A`, then any uniformizer `ϖ`
-of `v.adicCompletion K` has distributive Haar character `(Ideal.absNorm p) ^ (-f)`, where
-`f = v.asIdeal.inertiaDeg A`. -/
+/-- If {lean}`v.asIdeal` lies over a nonzero ideal {lean}`p` of a Dedekind domain {lean}`A`, then
+any uniformizer {lean}`ϖ` of {lean}`v.adicCompletion K` has distributive Haar character
+$`\operatorname{absNorm}(p)^{-f}`, where $`f` = {lean}`v.asIdeal.inertiaDeg A`. -/
 theorem distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver
     {A : Type*} [CommRing A] [IsDedekindDomain A] [Algebra A R] [Finite (R ⧸ v.asIdeal)]
     {p : Ideal A} (hp : p ≠ ⊥) [v.asIdeal.LiesOver p] {ϖ : (v.adicCompletion K)ˣ}
@@ -93,9 +118,9 @@ theorem distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver
   rw [v.distribHaarChar_adicCompletion_of_isUniformizer hϖ,
     ← Ideal.absNorm_pow_inertiaDeg_of_finite p v.asIdeal hp v.ne_bot, Nat.cast_pow]
 
-/-- If `v.asIdeal` lies over `Ideal.span {(p : ℤ)}`, then any uniformizer `ϖ` of
-`v.adicCompletion K` has distributive Haar character `p ^ (-f)`, where
-`f = v.asIdeal.inertiaDeg ℤ`. -/
+/-- If {lean}`v.asIdeal` lies over {lean}`Ideal.span {(p : ℤ)}`, then any uniformizer {lean}`ϖ` of
+{lean}`v.adicCompletion K` has distributive Haar character $`p^{-f}`, where
+$`f` = {lean}`v.asIdeal.inertiaDeg ℤ`. -/
 theorem distribHaarChar_adicCompletion_of_isUniformizer_of_liesOver_span
     [Finite (R ⧸ v.asIdeal)] (p : ℕ) [v.asIdeal.LiesOver (Ideal.span {(p : ℤ)})]
     {ϖ : (v.adicCompletion K)ˣ} (hϖ : IsUniformizer (v.adicCompletion K) ϖ) :

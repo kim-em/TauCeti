@@ -11,38 +11,47 @@ public import Mathlib.MeasureTheory.Group.Circle
 public import TauCeti.NumberTheory.LSeries.Continuity
 
 import TauCeti.Analysis.Fourier.RiemannLebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier identities for Wiener--Ikehara
 
 The Fourier proof of Wiener--Ikehara starts by testing a Dirichlet series against an integrable
-function on a vertical line. This file records the two exact identities used in that step. The
-first exchanges the Dirichlet series with the integral. The second computes the contribution of
-the simple pole at `s = 1`. Their combination expresses the difference as the integral of the
-pole-subtracted remainder, a function agreeing with `LSeries a - A / (s - 1)` on the open
-vertical line `Re s = sigma`; nothing about its boundary behaviour is asserted or used here.
+function on a vertical line. This file records the two exact identities used in that step. The first
+exchanges the Dirichlet series with the integral. The second computes the contribution of the simple
+pole at $`s = 1`. Their combination expresses the difference as the integral of the pole-subtracted
+remainder, a function agreeing with {forward_lean}`LSeries a - A / (s - 1)` on the open vertical
+line $`\operatorname{Re} s = \sigma`; nothing about its boundary behaviour is asserted or used here.
 
 ## Main results
 
-* `TauCeti.LSeries.tsum_term_mul_fourier_eq_integral` is the Fourier identity for a
+* {forward}`TauCeti.LSeries.tsum_term_mul_fourier_eq_integral` is the Fourier identity for a
   convergent Dirichlet series.
-* `TauCeti.LSeries.integral_exp_mul_fourier_eq` computes the pole term.
-* `TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral` combines the two when a named
-  function agrees with the pole-subtracted remainder on the vertical line.
+* {forward}`TauCeti.LSeries.integral_exp_mul_fourier_eq` computes the pole term.
+* {forward}`TauCeti.LSeries.tsum_term_mul_fourier_sub_pole_eq_integral` combines the two when a
+  named function agrees with the pole-subtracted remainder on the vertical line.
 
 ## Provenance
 
-The proofs are adapted from `PrimeNumberTheoremAnd/Wiener.lean` in the Apache-2.0
-`AxiomMath/PrimeNumberTheoremAnd` repository, revision
-`2667e414c38e5a5dc9aa1946f16f13001e5cd3ed`. The source declarations are `first_fourier`,
-`second_fourier`, and `limiting_fourier_aux`. The statements here use Mathlib's
-`LSeriesSummable` directly, remove the source project's local `nterm` wrapper, and rely on
+The proofs are adapted from
+[PrimeNumberTheoremAnd/Wiener.lean](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed/PrimeNumberTheoremAnd/Wiener.lean)
+in the Apache-2.0
+[AxiomMath/PrimeNumberTheoremAnd](https://github.com/AxiomMath/PrimeNumberTheoremAnd) repository,
+revision
+[2667e414c38e5a5dc9aa1946f16f13001e5cd3ed](https://github.com/AxiomMath/PrimeNumberTheoremAnd/commit/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed).
+The source declarations are the source's first Fourier identity, the source's second Fourier
+identity, and [limiting\_fourier\_aux][Wiener-422]. The statements here use Mathlib's
+{name}`LSeriesSummable` directly, remove the source project's local n-term wrapper, and rely on
 Mathlib's APIs together with the local vertical-line continuity theorem
-`TauCeti.LSeries.continuous_vertical`.
+{name}`TauCeti.LSeries.continuous_vertical`.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+
+[Wiener-422]: https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/2667e414c38e5a5dc9aa1946f16f13001e5cd3ed/PrimeNumberTheoremAnd/Wiener.lean#L422
 -/
 
 public section
@@ -104,9 +113,9 @@ private lemma summable_enorm_term_ne_top (hsigma : LSeriesSummable a (sigma : �
   norm_cast
   exact Summable.toNNReal (summable_norm_iff.mpr hsigma)
 
-/-- Testing an absolutely convergent Dirichlet series against an integrable function on the
-vertical line `Re s = sigma` can be done term by term. The Fourier transform is evaluated at the
-logarithmic scale `(2π)⁻¹ log (n / x)` dictated by the factor `x ^ (it)`. -/
+/-- Testing an absolutely convergent Dirichlet series against an integrable function on the vertical
+line $`\operatorname{Re} s = \sigma` can be done term by term. The Fourier transform is evaluated at
+the logarithmic scale $`(2\pi)^{-1} \log (n / x)` dictated by the factor $`x^{it}`. -/
 theorem tsum_term_mul_fourier_eq_integral (hpsi : Integrable psi) (hx : 0 < x)
     (hsigma : LSeriesSummable a (sigma : ℂ)) :
     ∑' n : ℕ, _root_.LSeries.term a sigma n *
@@ -191,10 +200,12 @@ private lemma polePrimitive_at_lowerEndpoint (hx : 0 < x) (t sigma : ℝ) :
       rw [Complex.cpow_add _ _ (ofReal_ne_zero.mpr hx.ne')]
     _ = _ := by rw [ofReal_cpow hx.le]; push_cast; ring
 
-/-- The one-sided Laplace transform `∫ u in Ici (-log x), exp (-u * (sigma - 1)) * 𝓕 psi (u / 2π)`
-equals `x ^ (sigma - 1)` times the Fourier integral of the simple pole `1 / (s - 1)` on the line
-`Re s = sigma`. This is the pole term subtracted in the Wiener--Ikehara boundary argument, and the
-factor `x ^ (sigma - 1)` is the normalization that makes it match the Dirichlet-series identity. -/
+/-- The one-sided Laplace transform
+{lean}`∫ u in Ici (-Real.log x), Real.exp (-u * (sigma - 1)) * 𝓕 psi (u / (2 * π))` equals
+{lean}`x ^ (sigma - 1)` times the Fourier integral of the simple pole $`1 / (s - 1)` on the line
+$`\operatorname{Re} s = \sigma`. This is the pole term subtracted in the Wiener--Ikehara boundary
+argument, and the factor {lean}`x ^ (sigma - 1)` is the normalization that makes it match the
+Dirichlet-series identity. -/
 theorem integral_exp_mul_fourier_eq (hpsi : Integrable psi) (hx : 0 < x) (hsigma : 1 < sigma) :
     ∫ u in Ici (-Real.log x), Real.exp (-u * (sigma - 1)) *
         FourierTransform.fourier psi (u / (2 * π)) =
@@ -235,8 +246,8 @@ theorem integral_exp_mul_fourier_eq (hpsi : Integrable psi) (hx : 0 < x) (hsigma
 
 /-! ### Subtracting the pole -/
 
-/-- The integrand of the Dirichlet-series side is integrable once `psi` is: the series is bounded
-on the line `Re s = sigma` by its absolutely convergent value. -/
+/-- The integrand of the Dirichlet-series side is integrable once {lean}`psi` is: the series is
+bounded on the line $`\operatorname{Re} s = \sigma` by its absolutely convergent value. -/
 private lemma integrable_LSeries_mul_mul_cpow (hpsi : Integrable psi) (hx : 0 < x)
     (hsigmaSum : LSeriesSummable a (sigma : ℂ)) :
     Integrable fun t : ℝ ↦ LSeries a (sigma + t * I) * psi t * x ^ (t * I) := by
@@ -257,10 +268,10 @@ private lemma integrable_LSeries_mul_mul_cpow (hpsi : Integrable psi) (hx : 0 < 
     (.of_forall hLbound)).congr (.of_forall fun t ↦ by ring)
 
 /-- Subtracting the simple-pole Fourier identity from the Dirichlet-series identity leaves exactly
-the integral of the pole-subtracted remainder `G`. Only the values of `G` on the vertical line
-`Re s = sigma` enter, so no continuity or limiting behaviour of `G` on the boundary line is
-assumed here. This is the form used before sending `sigma` to `1` in the Wiener--Ikehara
-argument. -/
+the integral of the pole-subtracted remainder {lean}`G`. Only the values of {lean}`G` on the
+vertical line $`\operatorname{Re} s = \sigma` enter, so no continuity or limiting behaviour of
+{lean}`G` on the boundary line is assumed here. This is the form used before sending {lean}`sigma`
+to $`1` in the Wiener--Ikehara argument. -/
 theorem tsum_term_mul_fourier_sub_pole_eq_integral {G : ℂ → ℂ} {A : ℂ}
     (hG : ∀ t : ℝ, G (sigma + t * I) = LSeries a (sigma + t * I) -
       A / (sigma + t * I - 1))

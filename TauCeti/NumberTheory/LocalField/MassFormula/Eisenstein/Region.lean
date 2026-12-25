@@ -18,67 +18,74 @@ import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.AdicTopology
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.Valuation.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eisenstein region of coefficient space
 
 Serre's mass formula is proved by integrating over the space of Eisenstein polynomials. A monic
-polynomial of degree `n` over a nonarchimedean local field `K` is identified with its coefficient
-vector `a : Fin n → K`, through `TauCeti.Polynomial.monicOfCoeff a = X ^ n + ∑ i, a i * X ^ i`,
-and the *Eisenstein region* `TauCeti.eisensteinSet K n` is the set of coefficient vectors all of
-whose entries lie in the open unit ball and whose polynomial has constant term of valuation at least
-that of every element of valuation below `1`. For `0 < n` the constant term is the entry `a 0`, so
-this says it has the valuation of a uniformizer; for `n = 0` the constant term is `1` and the region
-is all of the one-point space `Fin 0 → K`. Whenever `𝒪[K]` is a discrete valuation ring, as for a
-nonarchimedean local field, `TauCeti.mem_eisensteinSet_iff_exists_isEisensteinAt` identifies these
-with the coefficient vectors of the polynomials over `𝒪[K]` that are Eisenstein at `𝓂[K]` (for
-`n = 0`, only the constant polynomial `1`, which Mathlib's predicate counts as Eisenstein).
+polynomial of degree $`n` over a nonarchimedean local field $`K` is identified with its coefficient
+vector {forward_lean}`(a : Fin n → K)`, through {name}`TauCeti.Polynomial.monicOfCoeff`
+$`a = X^n + \sum_i a(i) X^i`, and the _Eisenstein region_ $`\operatorname{eisensteinSet}(K, n)` is
+the set of coefficient vectors all of whose entries lie in the open unit ball and whose polynomial
+has constant term of valuation at least that of every element of valuation below $`1`. For $`0 < n`
+the constant term is the entry $`a(0)`, so this says it has the valuation of a uniformizer; for
+$`n = 0` the constant term is $`1` and the region is all of the one-point space
+{forward_lean}`Fin 0 → K`. Whenever $`\mathcal{O}[K]` is a discrete valuation ring, as for a
+nonarchimedean local field, {forward}`TauCeti.mem_eisensteinSet_iff_exists_isEisensteinAt`
+identifies these with the coefficient vectors of the polynomials over $`\mathcal{O}[K]` that are
+Eisenstein at $`\mathcal{m}[K]` (for $`n = 0`, only the constant polynomial $`1`, which Mathlib's
+predicate counts as Eisenstein).
 
-The coefficient space `ι → K` carries the additive Haar measure normalized so that the integer box
-`TauCeti.integerBox K ι = 𝒪[K] ^ ι` has volume `1`. For such a measure, writing `q` for the
-cardinality of the residue field, the box whose `i`-th factor is `𝓂[K] ^ e i` has volume
-`q ^ (-∑ i, e i)`, since it is the image of the integer box under the diagonal matrix with entries
-`ϖ ^ e i` for a uniformizer `ϖ`. For `0 < n` the Eisenstein region is the difference of two such
-boxes (`TauCeti.eisensteinSet_eq_idealBoxSdiff`), so its volume is `q ^ (-n) (1 - q⁻¹)`
-(`TauCeti.measure_eisensteinSet`).
+The coefficient space $`\iota \to K` carries the additive Haar measure normalized so that the
+integer box $`\operatorname{integerBox}(K, \iota) = \mathcal{O}[K]^\iota` has volume $`1`. For such
+a measure, writing $`q` for the cardinality of the residue field, the box whose $`i`-th factor is
+$`\mathcal{m}[K]^e i` has volume $`q^{-\sum_i e(i)}`, since it is the image of the integer box under
+the diagonal matrix with entries $`\varpi^e i` for a uniformizer $`\varpi`. For $`0 < n` the
+Eisenstein region is the difference of two such boxes
+({forward}`TauCeti.eisensteinSet_eq_idealBoxSdiff`), so its volume is $`q^{-n} (1 - q^{-1})`
+({forward}`TauCeti.measure_eisensteinSet`).
 
 The measure statements assume only left invariance of the measure and the normalization; no
 product structure on the measure is used.
 
 ## Main definitions
 
-* `TauCeti.eisensteinSet K n`: the Eisenstein region in `Fin n → K`.
+* $`\operatorname{eisensteinSet}(K, n)`: the Eisenstein region in {forward_lean}`Fin n → K`.
 
 ## Main results
 
-* `TauCeti.eisensteinSet_subset_integerBox`: the coefficients of an Eisenstein polynomial are
-  integral.
-* `TauCeti.mem_eisensteinSet_iff_exists_isEisensteinAt`: a coefficient vector lies in the
-  Eisenstein region exactly when it is the coefficient vector of a polynomial over `𝒪[K]` that is
-  Eisenstein at `𝓂[K]`.
-* `TauCeti.irreducible_monicOfCoeff_of_mem_eisensteinSet`: a positive-degree Eisenstein
-  coefficient vector defines an irreducible polynomial over `K`.
-* `TauCeti.eisensteinSet_eq_idealBoxSdiff`: for `0 < n`, the Eisenstein region is
-  `idealBoxSdiff K (fun _ ↦ 1) ⟨0, hn⟩`, the box `𝓂[K] ^ n` minus the box whose constant
-  coordinate lies in `𝓂[K] ^ 2`.
-* `TauCeti.measurableSet_eisensteinSet`: the Eisenstein region is measurable.
-* `TauCeti.measure_eisensteinSet`: for `0 < n`, the Eisenstein region has volume
-  `q ^ (-n) (1 - q⁻¹)`.
-* `TauCeti.measure_eisensteinSet_pos`, `TauCeti.measure_eisensteinSet_lt_top`: the Eisenstein
-  region has positive finite volume for every additive Haar measure (positivity needs only that
-  `μ` is positive on nonempty open sets).
+* {forward}`TauCeti.eisensteinSet_subset_integerBox`: the coefficients of an Eisenstein polynomial
+  are integral.
+* {forward}`TauCeti.mem_eisensteinSet_iff_exists_isEisensteinAt`: a coefficient vector lies in the
+  Eisenstein region exactly when it is the coefficient vector of a polynomial over $`\mathcal{O}[K]`
+  that is Eisenstein at $`\mathcal{m}[K]`.
+* {forward}`TauCeti.irreducible_monicOfCoeff_of_mem_eisensteinSet`: a positive-degree Eisenstein
+  coefficient vector defines an irreducible polynomial over $`K`.
+* {forward}`TauCeti.eisensteinSet_eq_idealBoxSdiff`: for $`0 < n`, the Eisenstein region is
+  $`\operatorname{idealBoxSdiff}(K, (i \mapsto 1), 0)`, the box $`\mathcal{m}[K]^n` minus the box
+  whose constant coordinate lies in $`\mathcal{m}[K]^2`.
+* {forward}`TauCeti.measurableSet_eisensteinSet`: the Eisenstein region is measurable.
+* {forward}`TauCeti.measure_eisensteinSet`: for $`0 < n`, the Eisenstein region has volume
+  $`q^{-n} (1 - q^{-1})`.
+* {forward}`TauCeti.measure_eisensteinSet_pos`, {forward}`TauCeti.measure_eisensteinSet_lt_top`: the
+  Eisenstein region has positive finite volume for every additive Haar measure (positivity needs
+  only that $`\mu` is positive on nonempty open sets).
 
 ## Implementation notes
 
-The volume of a box of ideals is `MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow`,
-which reads it off the scaling law `MeasureTheory.Measure.measure_image_mulVec_integerBox`
-applied to the diagonal matrix `Matrix.diagonal fun i ↦ ϖ ^ e i`, whose determinant is
-`ϖ ^ ∑ i, e i`.
+The volume of a box of ideals is
+{name}`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow`, which reads it off the scaling
+law {name}`MeasureTheory.Measure.measure_image_mulVec_integerBox` applied to the diagonal matrix
+$`\operatorname{diag}(\varpi^{e(i)})_i` ({name}`Matrix.diagonal`), whose determinant is
+$`\varpi^{\sum_i e(i)}`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §2.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §2.
 -/
 
 public section
@@ -94,13 +101,14 @@ variable {K : Type*} [Field K] [ValuativeRel K]
 section CoefficientSpace
 
 variable (K) in
-/-- The Eisenstein region in the space `Fin n → K` of coefficient vectors of monic polynomials of
-degree `n`: every coefficient has valuation below `1`, and the constant term of `monicOfCoeff a`
-has valuation at least that of every element of valuation below `1`. For `0 < n` the constant term
-is `a 0`, which then has the valuation of a uniformizer; for `n = 0` it is `1`, and the region is
-the whole one-point space. When `𝒪[K]` is a discrete valuation ring,
-`TauCeti.mem_eisensteinSet_iff_exists_isEisensteinAt` identifies these with the coefficient vectors
-of the polynomials over `𝒪[K]` that are Eisenstein at `𝓂[K]`. -/
+/-- The Eisenstein region in the space {lean}`Fin n → K` of coefficient vectors of monic polynomials
+of degree {lean}`n`: every coefficient has valuation below $`1`, and the constant term of
+$`\operatorname{monicOfCoeff}(a)` has valuation at least that of every element of valuation below
+$`1`. For $`0 < n` the constant term is $`a(0)`, which then has the valuation of a uniformizer; for
+$`n = 0` it is $`1`, and the region is the whole one-point space. When $`\mathcal{O}[K]` is a
+discrete valuation ring, {forward}`TauCeti.mem_eisensteinSet_iff_exists_isEisensteinAt` identifies
+these with the coefficient vectors of the polynomials over $`\mathcal{O}[K]` that are Eisenstein at
+$`\mathcal{m}[K]`. -/
 def eisensteinSet (n : ℕ) : Set (Fin n → K) :=
   {a | (∀ i, valuation K (a i) < 1) ∧
     ∀ y : K, valuation K y < 1 → valuation K y ≤ valuation K ((monicOfCoeff a).coeff 0)}
@@ -121,9 +129,9 @@ section EisensteinPolynomial
 
 variable [IsDiscreteValuationRing 𝒪[K]]
 
-/-- **The Eisenstein region is the set of Eisenstein polynomials**: a coefficient vector lies in
-`eisensteinSet K n` exactly when it is the coefficient vector of a polynomial over `𝒪[K]` that is
-Eisenstein at `𝓂[K]`. -/
+/-- *The Eisenstein region is the set of Eisenstein polynomials*: a coefficient vector lies in
+{lean}`eisensteinSet K n` exactly when it is the coefficient vector of a polynomial over
+$`\mathcal{O}[K]` that is Eisenstein at $`\mathcal{m}[K]`. -/
 theorem mem_eisensteinSet_iff_exists_isEisensteinAt {n : ℕ} {a : Fin n → K} :
     a ∈ eisensteinSet K n ↔
       ∃ f : 𝒪[K][X], f.map (algebraMap 𝒪[K] K) = monicOfCoeff a ∧ f.IsEisensteinAt 𝓂[K] := by
@@ -165,9 +173,10 @@ theorem irreducible_monicOfCoeff_of_mem_eisensteinSet {n : ℕ} (hn : 0 < n)
   exact hf ▸ hmonic.irreducible_iff_irreducible_map_fraction_map.mp
     (he.irreducible (Ideal.IsMaximal.isPrime inferInstance) hmonic.isPrimitive (hdeg ▸ hn))
 
-/-- **The Eisenstein region as an ideal-box difference**: for `0 < n`, it equals
-`idealBoxSdiff K (fun _ ↦ 1) ⟨0, hn⟩`, i.e., the box `𝓂[K] ^ n` minus the box whose constant
-coordinate lies in `𝓂[K] ^ 2` and whose other coordinates lie in `𝓂[K]`. -/
+/-- *The Eisenstein region as an ideal-box difference*: for $`0 < n`, it equals
+$`\operatorname{idealBoxSdiff}(K, (i \mapsto 1), 0)`, i.e., the box $`\mathcal{m}[K]^n` minus the
+box whose constant coordinate lies in $`\mathcal{m}[K]^2` and whose other coordinates lie in
+$`\mathcal{m}[K]`. -/
 theorem eisensteinSet_eq_idealBoxSdiff {n : ℕ} (hn : 0 < n) :
     eisensteinSet K n = idealBoxSdiff K (fun _ ↦ 1) ⟨0, hn⟩ := by
   ext a
@@ -191,9 +200,9 @@ theorem measurableSet_eisensteinSet {n : ℕ} [MeasurableSpace (Fin n → K)]
   · rw [eisensteinSet_eq_idealBoxSdiff hn]
     exact measurableSet_idealBoxSdiff _ _
 
-/-- **The volume of the Eisenstein region**: for a left-invariant measure on `Fin n → K`
-normalized on the integer box, the Eisenstein region has volume `q ^ (-n) (1 - q⁻¹)` for
-`0 < n`, where `q = Nat.card 𝓀[K]`. -/
+/-- *The volume of the Eisenstein region*: for a left-invariant measure on {lean}`Fin n → K`
+normalized on the integer box, the Eisenstein region has volume $`q^{-n} (1 - q^{-1})` for
+$`0 < n`, where $`q`, the cardinality {lean}`Nat.card 𝓀[K]` of the residue field. -/
 theorem measure_eisensteinSet {n : ℕ} (hn : 0 < n) [MeasurableSpace (Fin n → K)]
     [BorelSpace (Fin n → K)] (μ : Measure (Fin n → K)) [μ.IsAddLeftInvariant]
     (hμ : μ (integerBox K (Fin n)) = 1) :

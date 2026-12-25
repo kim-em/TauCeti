@@ -9,13 +9,15 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.Fourier.MeanSquare
 
+set_option doc.verso true
+
 /-!
 # The exact mean-square expansion of a Dirichlet polynomial
 
-The integrated square of `∑ aₙ n^(-it)` has a diagonal proportional to the integration
+The integrated square of $`\sum a_n n^{-it}` has a diagonal proportional to the integration
 length. Its off-diagonal is the difference of two Hilbert forms at the logarithmic frequencies,
 with the coefficients rotated at opposite endpoints. This is the identity in the mean-square
-argument of Montgomery and Vaughan, *Hilbert's inequality* (1974), Corollary 2.
+argument of Montgomery and Vaughan, _Hilbert's inequality_ (1974), Corollary 2.
 -/
 
 public section
@@ -25,9 +27,9 @@ open scoped ComplexConjugate
 
 namespace TauCeti.LSeries
 
-/-- The mean square of a Dirichlet polynomial on `[-T,T]`, written as its diagonal and two
+/-- The mean square of a Dirichlet polynomial on $`[-T,T]`, written as its diagonal and two
 Hilbert forms. The support may be any finite set of positive indices. This is an equality
-of complex numbers, with the real integral on the left embedded in `ℂ`. -/
+of complex numbers, with the real integral on the left embedded in $`\mathbb{C}`. -/
 theorem ofReal_intervalIntegral_norm_sum_mul_natCast_cpow_sq (s : Finset ℕ) (h₀ : 0 ∉ s)
     (a : ℕ → ℂ) (T : ℝ) :
     let H (t : ℝ) := ∑ m ∈ s, ∑ n ∈ s.erase m,

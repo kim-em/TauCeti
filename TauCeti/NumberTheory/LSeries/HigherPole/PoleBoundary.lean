@@ -8,52 +8,79 @@ module
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import TauCeti.Analysis.Complex.ClosedHalfPlane
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary continuation with a pole of integer order
 
-A Tauberian theorem for a pole of order `k + 1` (Delange's theorem for integer exponents) needs
-to know how a function `F`, holomorphic on the half-plane `Re s > a`, behaves on its boundary
-line `Re s = a`: near `a` it is a holomorphic numerator over `(s - a) ^ (k + 1)`, and at every
-other point `a + y i` of the line it continues holomorphically. This file packages these
-hypotheses as the predicate `TauCeti.HigherPoleTauberian.PoleBoundary F a k A`, where `A` is the
-value of the numerator at `a`.
+A Tauberian theorem for a pole of order $`k + 1` (Delange's theorem for integer exponents) needs to
+know how a function $`F`, holomorphic on the half-plane $`\operatorname{Re} s > a`, behaves on its
+boundary line $`\operatorname{Re} s = a`: near $`a` it is a holomorphic numerator over
+$`(s - a)^{k + 1}`, and at every other point $`a + y i` of the line it continues holomorphically.
+This file packages these hypotheses as the predicate
+{forward_lean}`TauCeti.HigherPoleTauberian.PoleBoundary F a k A`, where $`A` is the value of the
+numerator at $`a`.
 
-Every agreement in `PoleBoundary` is required only on the open half-plane `Re s > a`, so the
-values of `F` on the line are never consulted. In particular the predicate applies to a totalised
-function such as an `LSeries`, whose values off its half-plane of convergence carry no meaning.
+Every agreement in {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary)}`PoleBoundary` is
+required only on the open half-plane $`\operatorname{Re} s > a`, so the values of $`F` on the line
+are never consulted. In particular the predicate applies to a totalised function such as an
+{name}`LSeries`, whose values off its half-plane of convergence carry no meaning.
 
 ## Main definitions
 
-* `TauCeti.HigherPoleTauberian.PoleBoundary F a k A`: `F` is analytic on `Re s > a`, equals
-  `g s / (s - a) ^ (k + 1)` near `a` with `g` holomorphic and `g a = A`, and continues
-  holomorphically across every other point of the line `Re s = a`.
+* {forward_lean}`TauCeti.HigherPoleTauberian.PoleBoundary F a k A`: $`F` is analytic on
+  $`\operatorname{Re} s > a`, equals $`g s / (s - a)^{k + 1}` near $`a` with $`g` holomorphic and
+  $`g(a) = A`, and continues holomorphically across every other point of the line
+  $`\operatorname{Re} s = a`.
 
 ## Main results
 
-* `PoleBoundary.tendsto_sub_pow_mul`: `(s - a) ^ (k + 1) F s → A` as `s → a` within `Re s > a`.
-* `PoleBoundary.unique`, `PoleBoundary.of_lt`, `PoleBoundary.order_le_of_ne_zero` and
-  `PoleBoundary.order_unique`: the leading coefficient is determined by `F`, a pole of order at
-  most `k + 1` also has order at most `l + 1` with leading coefficient `0` for `k < l`, and the
-  order is determined when the coefficient is nonzero.
-* `poleBoundary_congr`, `PoleBoundary.update_of_re_le` and `poleBoundary_update_iff_of_re_le`: only
-  the values on the open half-plane matter.
-* `PoleBoundary.mul_analyticOnNhd`, `PoleBoundary.analyticOnNhd_mul`, `PoleBoundary.const_mul`,
-  `PoleBoundary.neg`, `PoleBoundary.add`, `PoleBoundary.sub`, `PoleBoundary.div_id`,
-  `PoleBoundary.comp_const_mul`, `PoleBoundary.comp_add_right`, `PoleBoundary.mul` and
-  `PoleBoundary.pow`: multiplication by a function holomorphic on the closed half-plane, linear
-  combinations at fixed `(a, k)`, division by the argument, rescaling and horizontal translation of
-  the variable, and products, under which the pole orders add.
-* `poleBoundary_const_div_pow`, `poleBoundary_const_div_pow_iff`,
-  `poleBoundary_of_analyticOnNhd`, `poleBoundary_riemannZeta`, `poleBoundary_riemannZeta_pow` and
-  `not_poleBoundary_inv_one_sub_cexp_log_two`: the model pole `A / (s - a) ^ (k + 1)`, functions
-  holomorphic on the closed half-plane, the Riemann zeta function and its powers at `1`, and the
-  dyadic negative control `(1 - exp ((1 - s) log 2))⁻¹` showing that holomorphic continuation off
-  the real axis cannot be omitted.
+* {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.tendsto_sub_pow_mul)}`PoleBoundary.tendsto_sub_pow_mul`:
+  $`(s - a)^{k + 1} F s \to A` as $`s \to a` within $`\operatorname{Re} s > a`.
+* {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.unique)}`PoleBoundary.unique`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.of_lt)}`PoleBoundary.of_lt`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.order_le_of_ne_zero)}`PoleBoundary.order_le_of_ne_zero`
+  and
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.order_unique)}`PoleBoundary.order_unique`:
+  the leading coefficient is determined by $`F`, a pole of order at most $`k + 1` also has order at
+  most $`l + 1` with leading coefficient $`0` for $`k < l`, and the order is determined when the
+  coefficient is nonzero.
+* {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_congr)}`poleBoundary_congr`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.update_of_re_le)}`PoleBoundary.update_of_re_le`
+  and
+  {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_update_iff_of_re_le)}`poleBoundary_update_iff_of_re_le`:
+  only the values on the open half-plane matter.
+* {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.mul_analyticOnNhd)}`PoleBoundary.mul_analyticOnNhd`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.analyticOnNhd_mul)}`PoleBoundary.analyticOnNhd_mul`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.const_mul)}`PoleBoundary.const_mul`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.neg)}`PoleBoundary.neg`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.add)}`PoleBoundary.add`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.sub)}`PoleBoundary.sub`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.div_id)}`PoleBoundary.div_id`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.comp_const_mul)}`PoleBoundary.comp_const_mul`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.comp_add_right)}`PoleBoundary.comp_add_right`,
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.mul)}`PoleBoundary.mul` and
+  {forward (full := TauCeti.HigherPoleTauberian.PoleBoundary.pow)}`PoleBoundary.pow`: multiplication
+  by a function holomorphic on the closed half-plane, linear combinations at fixed $`(a, k)`,
+  division by the argument, rescaling and horizontal translation of the variable, and products,
+  under which the pole orders add.
+* {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_const_div_pow)}`poleBoundary_const_div_pow`,
+  {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_const_div_pow_iff)}`poleBoundary_const_div_pow_iff`,
+  {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_of_analyticOnNhd)}`poleBoundary_of_analyticOnNhd`,
+  {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_riemannZeta)}`poleBoundary_riemannZeta`,
+  {forward (full := TauCeti.HigherPoleTauberian.poleBoundary_riemannZeta_pow)}`poleBoundary_riemannZeta_pow`
+  and
+  {forward (full := TauCeti.HigherPoleTauberian.not_poleBoundary_inv_one_sub_cexp_log_two)}`not_poleBoundary_inv_one_sub_cexp_log_two`:
+  the model pole $`A / (s - a)^{k + 1}`, functions holomorphic on the closed half-plane, the Riemann
+  zeta function and its powers at $`1`, and the dyadic negative control
+  $`(1 - \exp ((1 - s) \log 2))^{-1}` showing that holomorphic continuation off the real axis cannot
+  be omitted.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) 71 (1954),
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) 71 (1954),
   213–242, §5.2.1, pp. 235–238 (Théorème III) and §5.3, p. 242.
 -/
 
@@ -64,22 +91,24 @@ open scoped Topology
 
 namespace TauCeti.HigherPoleTauberian
 
-/-- `PoleBoundary F a k A`: the function `F` is holomorphic on the half-plane `Re s > a`; near `a`
-it equals `g s / (s - a) ^ (k + 1)` with `g` holomorphic on a disc about `a` and `g a = A`; and at
-every other point `a + y i` of the line `Re s = a` it continues holomorphically. All agreements are
-required on the open half-plane only. With `A ≠ 0` the pole has order exactly `k + 1`; `A = 0`
-allows order at most `k`.
+/-- {lean}`PoleBoundary F a k A`: the function {lean}`F` is holomorphic on the half-plane
+$`\operatorname{Re} s > a`; near {lean}`a` it equals $`g s / (s - a)^{k + 1}` with $`g` holomorphic
+on a disc about {lean}`a` and $`g(a) = A`; and at every other point $`a + y i` of the line
+$`\operatorname{Re} s = a` it continues holomorphically. All agreements are required on the open
+half-plane only. With $`A \ne 0` the pole has order exactly $`k + 1`; $`A = 0` allows order at most
+{lean}`k`.
 
 This is the hypothesis of Delange's Theorem III (Delange 1954, §5.2.1) for the integer exponent
-`k + 1`: there the transform is `g s / (s - a) ^ (k + 1) + h s` near `a`, and the holomorphic
-`h` is absorbed into the numerator. -/
+$`k + 1`: there the transform is $`g s / (s - a)^{k + 1} + h s` near {lean}`a`, and the holomorphic
+$`h` is absorbed into the numerator. -/
 structure PoleBoundary (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : ℝ) : Prop where
-  /-- `F` is holomorphic on the open half-plane `Re s > a`. -/
+  /-- {lean}`F` is holomorphic on the open half-plane $`\operatorname{Re} s > a`. -/
   interior : AnalyticOnNhd ℂ F {s : ℂ | a < s.re}
-  /-- Near `a`, `F` is a holomorphic numerator with value `A` over `(s - a) ^ (k + 1)`. -/
+  /-- Near {lean}`a`, {lean}`F` is a holomorphic numerator with value {lean}`A` over
+  $`(s - a)^{k + 1}`. -/
   pole : ∃ r : ℝ, 0 < r ∧ ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (ball (a : ℂ) r) ∧
     g a = A ∧ ∀ s ∈ ball (a : ℂ) r, a < s.re → F s = g s / (s - a) ^ (k + 1)
-  /-- `F` continues holomorphically across every point `a + y i` with `y ≠ 0`. -/
+  /-- {lean}`F` continues holomorphically across every point $`a + y i` with $`y \ne 0`. -/
   away : ∀ y : ℝ, y ≠ 0 → ∃ r : ℝ, 0 < r ∧ ∃ g : ℂ → ℂ,
     AnalyticOnNhd ℂ g (ball ((a : ℂ) + y * I) r) ∧
       ∀ s ∈ ball ((a : ℂ) + y * I) r, a < s.re → F s = g s
@@ -93,21 +122,22 @@ private lemma ofReal_mul_mem_ball {c r : ℝ} (hc : 0 < c) {s z : ℂ} (hs : s �
   rw [mem_ball, dist_eq, lt_div_iff₀ hc] at hs
   linarith
 
-/-- Multiplying by a positive real `c` maps the half-plane `Re s > a / c` into `Re s > a`. -/
+/-- Multiplying by a positive real {lean}`c` maps the half-plane $`\operatorname{Re} s > a / c` into
+$`\operatorname{Re} s > a`. -/
 private lemma lt_re_ofReal_mul {c : ℝ} (hc : 0 < c) {s : ℂ} (hs : a / c < s.re) :
     a < ((c : ℂ) * s).re := by
   rw [re_ofReal_mul]
   exact (div_lt_iff₀' hc).1 hs
 
-/-- Multiplying by `c ≠ 0` sends a point `a / c + w` to `a + c w`. -/
+/-- Multiplying by $`c \ne 0` sends a point $`a / c + w` to $`a + c w`. -/
 private lemma ofReal_mul_ofReal_div_add {c : ℝ} (hc : c ≠ 0) (w : ℂ) :
     (c : ℂ) * (((a / c : ℝ) : ℂ) + w) = a + c * w := by
   have hc' : (c : ℂ) ≠ 0 := ofReal_ne_zero.2 hc
   push_cast
   field_simp
 
-/-- Two germs holomorphic on balls about `z` restrict to a common ball about `z` contained in
-both. -/
+/-- Two germs holomorphic on balls about {lean}`z` restrict to a common ball about {lean}`z`
+contained in both. -/
 private lemma exists_ball_analyticOnNhd_pair {z : ℂ} {r ρ : ℝ} {g h : ℂ → ℂ} (hr : 0 < r)
     (hρ : 0 < ρ) (hg : AnalyticOnNhd ℂ g (ball z r)) (hh : AnalyticOnNhd ℂ h (ball z ρ)) :
     ∃ δ : ℝ, 0 < δ ∧ AnalyticOnNhd ℂ g (ball z δ) ∧ AnalyticOnNhd ℂ h (ball z δ) ∧
@@ -116,9 +146,10 @@ private lemma exists_ball_analyticOnNhd_pair {z : ℂ} {r ρ : ℝ} {g h : ℂ �
     hh.mono (ball_subset_ball (min_le_right _ _)),
     fun _ hs ↦ ⟨ball_subset_ball (min_le_left _ _) hs, ball_subset_ball (min_le_right _ _) hs⟩⟩
 
-/-- If `F` is holomorphic at every point of the closed half-plane `Re s ≥ a` other than `a`, then
-`PoleBoundary F a k A` follows from its `pole` field alone: the germs away from `a` are `F`
-itself. -/
+/-- If {lean}`F` is holomorphic at every point of the closed half-plane $`\operatorname{Re} s \ge a`
+other than {lean}`a`, then {lean}`PoleBoundary F a k A` follows from its
+{name (full := TauCeti.HigherPoleTauberian.PoleBoundary.pole)}`pole` field alone: the germs away
+from {lean}`a` are {lean}`F` itself. -/
 theorem PoleBoundary.of_analyticAt (hF : ∀ s : ℂ, a ≤ s.re → s ≠ a → AnalyticAt ℂ F s)
     (hpole : ∃ r : ℝ, 0 < r ∧ ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (ball (a : ℂ) r) ∧
       g a = A ∧ ∀ s ∈ ball (a : ℂ) r, a < s.re → F s = g s / (s - a) ^ (k + 1)) :
@@ -130,7 +161,8 @@ theorem PoleBoundary.of_analyticAt (hF : ∀ s : ℂ, a ≤ s.re → s ≠ a →
       simpa using congrArg Complex.im h).exists_ball_analyticOnNhd
     exact ⟨r, hr, F, hFr, fun _ _ _ ↦ rfl⟩
 
-/-- Only the values of `F` on the open half-plane `Re s > a` enter `PoleBoundary F a k A`. -/
+/-- Only the values of {lean}`F` on the open half-plane $`\operatorname{Re} s > a` enter
+{lean}`PoleBoundary F a k A`. -/
 theorem PoleBoundary.congr (hF : PoleBoundary F a k A) (hFG : ∀ s : ℂ, a < s.re → F s = G s) :
     PoleBoundary G a k A where
   interior s hs := (hF.interior s hs).congr <|
@@ -142,26 +174,29 @@ theorem PoleBoundary.congr (hF : PoleBoundary F a k A) (hFG : ∀ s : ℂ, a < s
     obtain ⟨r, hr, g, hg, hFg⟩ := hF.away y hy
     exact ⟨r, hr, g, hg, fun s hs hre ↦ (hFG s hre).symm.trans (hFg s hs hre)⟩
 
-/-- Two functions that agree on the open half-plane `Re s > a` satisfy the same `PoleBoundary`
-predicates; their values on the line `Re s = a` are irrelevant. -/
+/-- Two functions that agree on the open half-plane $`\operatorname{Re} s > a` satisfy the same
+{name}`PoleBoundary` predicates; their values on the line $`\operatorname{Re} s = a` are irrelevant.
+-/
 theorem poleBoundary_congr (hFG : ∀ s : ℂ, a < s.re → F s = G s) :
     PoleBoundary F a k A ↔ PoleBoundary G a k A :=
   ⟨fun h ↦ h.congr hFG, fun h ↦ h.congr fun s hs ↦ (hFG s hs).symm⟩
 
-/-- Updating a function at any point `z` with `Re z ≤ a` leaves `PoleBoundary` unchanged. -/
+/-- Updating a function at any point {lean}`z` with $`\operatorname{Re} z \le a` leaves
+{name}`PoleBoundary` unchanged. -/
 @[simp]
 theorem poleBoundary_update_iff_of_re_le {z : ℂ} (hz : z.re ≤ a) (w : ℂ) :
     PoleBoundary (Function.update F z w) a k A ↔ PoleBoundary F a k A :=
   poleBoundary_congr fun _ hs ↦
     Function.update_of_ne (by rintro rfl; exact lt_irrefl _ (hs.trans_le hz)) _ _
 
-/-- Modifying `F` at a point `z` with `Re z ≤ a` preserves `PoleBoundary`. -/
+/-- Modifying {lean}`F` at a point {lean}`z` with $`\operatorname{Re} z \le a` preserves
+{name}`PoleBoundary`. -/
 theorem PoleBoundary.update_of_re_le (hF : PoleBoundary F a k A) {z : ℂ} (hz : z.re ≤ a) (w : ℂ) :
     PoleBoundary (Function.update F z w) a k A :=
   (poleBoundary_update_iff_of_re_le hz w).2 hF
 
-/-- The leading coefficient as a limit: `(s - a) ^ (k + 1) F s → A` as `s → a` within the open
-half-plane `Re s > a`. -/
+/-- The leading coefficient as a limit: $`(s - a)^{k + 1} F s \to A` as $`s \to a` within the open
+half-plane $`\operatorname{Re} s > a`. -/
 theorem PoleBoundary.tendsto_sub_pow_mul (hF : PoleBoundary F a k A) :
     Tendsto (fun s ↦ (s - a) ^ (k + 1) * F s) (𝓝[{s : ℂ | a < s.re}] (a : ℂ)) (𝓝 (A : ℂ)) := by
   obtain ⟨r, hr, g, hg, hga, hFg⟩ := hF.pole
@@ -172,14 +207,14 @@ theorem PoleBoundary.tendsto_sub_pow_mul (hF : PoleBoundary F a k A) :
     pow_ne_zero _ (sub_ne_zero.2 fun h ↦ by simp [h] at hre)
   rw [hFg s hs hre, mul_div_cancel₀ _ hsa]
 
-/-- **Uniqueness of the leading coefficient**: the value `A` in `PoleBoundary F a k A` is
-determined by `F`, `a` and `k`. -/
+/-- *Uniqueness of the leading coefficient*: the value {lean}`A` in {lean}`PoleBoundary F a k A` is
+determined by {lean}`F`, {lean}`a` and {lean}`k`. -/
 theorem PoleBoundary.unique (hA : PoleBoundary F a k A) (hB : PoleBoundary F a k B) : A = B := by
   have := nhdsWithin_setOfPred_lt_re_neBot (s := (a : ℂ)) (ofReal_re a).ge
   exact_mod_cast tendsto_nhds_unique hA.tendsto_sub_pow_mul hB.tendsto_sub_pow_mul
 
-/-- A pole of order at most `k + 1` is also a pole of order at most `l + 1` with leading
-coefficient `0` whenever `k < l`. -/
+/-- A pole of order at most $`k + 1` is also a pole of order at most $`l + 1` with leading
+coefficient $`0` whenever $`k < l`. -/
 theorem PoleBoundary.of_lt (hF : PoleBoundary F a k A) (hkl : k < l) : PoleBoundary F a l 0 where
   interior := hF.interior
   pole := by
@@ -194,22 +229,23 @@ theorem PoleBoundary.of_lt (hF : PoleBoundary F a k A) (hkl : k < l) : PoleBound
         mul_div_mul_right _ _ (pow_ne_zero _ hsa)]
   away := hF.away
 
-/-- If `F` has a pole of order at most `k + 1` at `a`, then it has no pole of higher order `l + 1`
-with a nonzero leading coefficient there. -/
+/-- If {lean}`F` has a pole of order at most $`k + 1` at {lean}`a`, then it has no pole of higher
+order $`l + 1` with a nonzero leading coefficient there. -/
 theorem PoleBoundary.order_le_of_ne_zero (hA : PoleBoundary F a k A)
     (hB : PoleBoundary F a l B) (hB0 : B ≠ 0) : l ≤ k := by
   by_contra! hkl
   exact hB0 (hB.unique (hA.of_lt hkl))
 
-/-- **Uniqueness of the pole order**: if `F` has a pole of order `k + 1` with leading coefficient
-`A ≠ 0` and of order `l + 1` with leading coefficient `B ≠ 0`, then `k = l`. -/
+/-- *Uniqueness of the pole order*: if {lean}`F` has a pole of order $`k + 1` with leading
+coefficient $`A \ne 0` and of order $`l + 1` with leading coefficient $`B \ne 0`, then $`k = l`. -/
 theorem PoleBoundary.order_unique (hA : PoleBoundary F a k A) (hB : PoleBoundary F a l B)
     (hA0 : A ≠ 0) (hB0 : B ≠ 0) : k = l :=
   le_antisymm (hB.order_le_of_ne_zero hA hA0) (hA.order_le_of_ne_zero hB hB0)
 
-/-- **Multiplication by a regular function**: if `H` is holomorphic at every point of the closed
-half-plane `Re s ≥ a` and real at `a`, then `F H` satisfies `PoleBoundary` with the same `k` and
-leading coefficient `A H(a)`. In particular the pole order is unchanged when `H a ≠ 0`. -/
+/-- *Multiplication by a regular function*: if {lean}`H` is holomorphic at every point of the closed
+half-plane $`\operatorname{Re} s \ge a` and real at {lean}`a`, then $`F H` satisfies
+{name}`PoleBoundary` with the same {lean}`k` and leading coefficient $`A H(a)`. In particular the
+pole order is unchanged when {lean}`H a ≠ 0`. -/
 theorem PoleBoundary.mul_analyticOnNhd {C : ℝ} (hF : PoleBoundary F a k A)
     (hH : AnalyticOnNhd ℂ H {s : ℂ | a ≤ s.re}) (hHa : H a = C) :
     PoleBoundary (fun s ↦ F s * H s) a k (A * C) where
@@ -226,24 +262,26 @@ theorem PoleBoundary.mul_analyticOnNhd {C : ℝ} (hF : PoleBoundary F a k A)
     obtain ⟨δ, hδ, hg', hH', hball⟩ := exists_ball_analyticOnNhd_pair hr hρ hg hHρ
     exact ⟨δ, hδ, _, hg'.mul hH', fun s hs hre ↦ by rw [hFg s (hball s hs).1 hre]⟩
 
-/-- Multiplying `F` on the left by a function `H` holomorphic at every point of `Re s ≥ a` with
-real value `H a = C` multiplies the leading coefficient by `C`. -/
+/-- Multiplying {lean}`F` on the left by a function {lean}`H` holomorphic at every point of
+$`\operatorname{Re} s \ge a` with real value {lean}`H a = C` multiplies the leading coefficient by
+{lean}`C`. -/
 theorem PoleBoundary.analyticOnNhd_mul {C : ℝ} (hF : PoleBoundary F a k A)
     (hH : AnalyticOnNhd ℂ H {s : ℂ | a ≤ s.re}) (hHa : H a = C) :
     PoleBoundary (fun s ↦ H s * F s) a k (C * A) := by
   rw [mul_comm C A]
   exact (hF.mul_analyticOnNhd hH hHa).congr fun s _ ↦ mul_comm (F s) (H s)
 
-/-- Multiplying `F` by a real constant `c` scales the leading coefficient by `c`. -/
+/-- Multiplying {lean}`F` by a real constant {lean}`c` scales the leading coefficient by {lean}`c`.
+-/
 theorem PoleBoundary.const_mul (hF : PoleBoundary F a k A) (c : ℝ) :
     PoleBoundary (fun s ↦ (c : ℂ) * F s) a k (c * A) :=
   hF.analyticOnNhd_mul analyticOnNhd_const rfl
 
-/-- Negating `F` negates the leading coefficient. -/
+/-- Negating {lean}`F` negates the leading coefficient. -/
 theorem PoleBoundary.neg (hF : PoleBoundary F a k A) : PoleBoundary (fun s ↦ -F s) a k (-A) := by
   simpa using hF.const_mul (-1)
 
-/-- Adding two functions satisfying `PoleBoundary` at the same `(a, k)` adds their leading
+/-- Adding two functions satisfying {name}`PoleBoundary` at the same $`(a, k)` adds their leading
 coefficients. -/
 theorem PoleBoundary.add (hF : PoleBoundary F a k A) (hG : PoleBoundary G a k B) :
     PoleBoundary (fun s ↦ F s + G s) a k (A + B) where
@@ -261,23 +299,23 @@ theorem PoleBoundary.add (hF : PoleBoundary F a k A) (hG : PoleBoundary G a k B)
     exact ⟨δ, hδ, fun s ↦ g₁ s + g₂ s, hg₁'.add hg₂',
       fun s hs hre ↦ by rw [hFg₁ s (hball s hs).1 hre, hGg₂ s (hball s hs).2 hre]⟩
 
-/-- Subtracting two functions satisfying `PoleBoundary` at the same `(a, k)` subtracts their
+/-- Subtracting two functions satisfying {name}`PoleBoundary` at the same $`(a, k)` subtracts their
 leading coefficients. -/
 theorem PoleBoundary.sub (hF : PoleBoundary F a k A) (hG : PoleBoundary G a k B) :
     PoleBoundary (fun s ↦ F s - G s) a k (A - B) := by
   simpa [sub_eq_add_neg] using hF.add hG.neg
 
-/-- **Division by the argument**: for `a > 0`, dividing by `s` keeps the pole order and divides
-the leading coefficient by `a`. This is the passage from the Laplace transform `F` of a counting
-function to `F s / s`. -/
+/-- *Division by the argument*: for $`a > 0`, dividing by $`s` keeps the pole order and divides the
+leading coefficient by {lean}`a`. This is the passage from the Laplace transform {lean}`F` of a
+counting function to $`F(s) / s`. -/
 theorem PoleBoundary.div_id (hF : PoleBoundary F a k A) (ha : 0 < a) :
     PoleBoundary (fun s ↦ F s / s) a k (A / a) := by
   have hinv : AnalyticOnNhd ℂ (fun s : ℂ ↦ s⁻¹) {s : ℂ | a ≤ s.re} := fun s hs ↦
     analyticAt_inv (fun h ↦ by simp [h] at hs; linarith)
   simpa [div_eq_mul_inv] using hF.mul_analyticOnNhd hinv (C := a⁻¹) (by simp)
 
-/-- **Rescaling the variable**: for `c > 0`, the function `s ↦ F (c s)` has a pole of the same
-order at `a / c`, with leading coefficient `A / c ^ (k + 1)`. -/
+/-- *Rescaling the variable*: for $`c > 0`, the function $`s \mapsto F(c s)` has a pole of the same
+order at $`a / c`, with leading coefficient $`A / c^{k + 1}`. -/
 theorem PoleBoundary.comp_const_mul (hF : PoleBoundary F a k A) {c : ℝ} (hc : 0 < c) :
     PoleBoundary (fun s ↦ F (c * s)) (a / c) k (A / c ^ (k + 1)) where
   interior s hs :=
@@ -307,14 +345,14 @@ theorem PoleBoundary.comp_const_mul (hF : PoleBoundary F a k A) {c : ℝ} (hc : 
         (analyticAt_const.mul analyticAt_id) rfl
     · exact hFg _ (hcy ▸ ofReal_mul_mem_ball hc hs) (lt_re_ofReal_mul hc hre)
 
-/-- **Rescaling to abscissa `1`**: for `a > 0`, the function `s ↦ F (a s)` has a pole of the same
-order at `1`, with leading coefficient `A / a ^ (k + 1)`. -/
+/-- *Rescaling to abscissa $`1`*: for $`a > 0`, the function $`s \mapsto F(a s)` has a pole of the
+same order at $`1`, with leading coefficient $`A / a^{k + 1}`. -/
 theorem PoleBoundary.comp_abscissa_mul (hF : PoleBoundary F a k A) (ha : 0 < a) :
     PoleBoundary (fun s ↦ F (a * s)) 1 k (A / a ^ (k + 1)) := by
   simpa [div_self ha.ne'] using hF.comp_const_mul ha
 
-/-- Horizontal translation `s ↦ F (s + c)` for real `c` shifts the abscissa from `a` to `a - c`
-without changing the pole order or leading coefficient. -/
+/-- Horizontal translation $`s \mapsto F (s + c)` for real {lean}`c` shifts the abscissa from
+{lean}`a` to $`a - c` without changing the pole order or leading coefficient. -/
 theorem PoleBoundary.comp_add_right (hF : PoleBoundary F a k A) (c : ℝ) :
     PoleBoundary (fun s ↦ F (s + c)) (a - c) k A := by
   have hre {s : ℂ} (hs : a - c < s.re) : a < (s + c).re := by
@@ -340,8 +378,9 @@ theorem PoleBoundary.comp_add_right (hF : PoleBoundary F a k A) (c : ℝ) :
       fun s hs ↦ (hg _ (hball_y s hs)).comp_of_eq (analyticAt_id.add analyticAt_const) rfl,
       fun s hs hsre ↦ hFg _ (hball_y s hs) (hre hsre)⟩
 
-/-- **The product rule**: if `F` has a pole of order `k + 1` and `G` one of order `l + 1` at `a`,
-then `F G` has a pole of order `k + l + 2` there, and the leading coefficients multiply. -/
+/-- *The product rule*: if {lean}`F` has a pole of order $`k + 1` and {lean}`G` one of order
+$`l + 1` at {lean}`a`, then $`F G` has a pole of order $`k + l + 2` there, and the leading
+coefficients multiply. -/
 theorem PoleBoundary.mul (hF : PoleBoundary F a k A) (hG : PoleBoundary G a l B) :
     PoleBoundary (fun s ↦ F s * G s) a (k + l + 1) (A * B) where
   interior s hs := (hF.interior s hs).mul (hG.interior s hs)
@@ -359,8 +398,9 @@ theorem PoleBoundary.mul (hF : PoleBoundary F a k A) (hG : PoleBoundary G a l B)
     exact ⟨δ, hδ, _, hg'.mul hh',
       fun s hs hre ↦ by rw [hFg s (hball s hs).1 hre, hGh s (hball s hs).2 hre]⟩
 
-/-- **Powers**: if `F` has a pole of order `k + 1` at `a`, then `F ^ (n + 1)` has a pole of order
-`(k + 1) (n + 1)`, written `k n + k + n + 1`, with leading coefficient `A ^ (n + 1)`. -/
+/-- *Powers*: if {lean}`F` has a pole of order $`k + 1` at {lean}`a`, then $`F^{n + 1}` has a pole
+of order $`(k + 1)(n + 1)`, written {lean}`k * n + k + n + 1`, with leading coefficient
+$`A^{n + 1}`. -/
 theorem PoleBoundary.pow (hF : PoleBoundary F a k A) (n : ℕ) :
     PoleBoundary (fun s ↦ F s ^ (n + 1)) a (k * n + k + n) (A ^ (n + 1)) := by
   induction n with
@@ -370,23 +410,23 @@ theorem PoleBoundary.pow (hF : PoleBoundary F a k A) (n : ℕ) :
     rw [show k * n + k + n + k + 1 = k * (n + 1) + k + (n + 1) by ring, ← pow_succ] at h
     simpa only [← pow_succ] using h
 
-/-- The model pole: `A / (s - a) ^ (k + 1)` satisfies `PoleBoundary` with the constant numerator
-`A`, for every real `a` and `A`. -/
+/-- The model pole: $`A / (s - a)^{k + 1}` satisfies {name}`PoleBoundary` with the constant
+numerator {lean}`A`, for every real {lean}`a` and {lean}`A`. -/
 theorem poleBoundary_const_div_pow (a A : ℝ) (k : ℕ) :
     PoleBoundary (fun s ↦ (A : ℂ) / (s - a) ^ (k + 1)) a k A :=
   .of_analyticAt
     (fun s _ hs ↦ analyticAt_const.div (by fun_prop) (pow_ne_zero _ (sub_ne_zero.2 hs)))
     ⟨1, one_pos, fun _ ↦ A, analyticOnNhd_const, rfl, fun _ _ _ ↦ rfl⟩
 
-/-- Characterization of `PoleBoundary` for the model pole `s ↦ A / (s - a) ^ (k + 1)`. -/
+/-- Characterization of {name}`PoleBoundary` for the model pole $`s \mapsto A / (s - a)^{k + 1}`. -/
 @[simp]
 theorem poleBoundary_const_div_pow_iff (a A B : ℝ) (k : ℕ) :
     PoleBoundary (fun s ↦ (A : ℂ) / (s - a) ^ (k + 1)) a k B ↔ B = A :=
   ⟨fun h ↦ h.unique (poleBoundary_const_div_pow a A k),
     fun h ↦ h ▸ poleBoundary_const_div_pow a A k⟩
 
-/-- Any function holomorphic at every point of the closed right half-plane `Re s ≥ a` satisfies
-`PoleBoundary F a k 0` for every `k`. -/
+/-- Any function holomorphic at every point of the closed right half-plane
+$`\operatorname{Re} s \ge a` satisfies {lean}`PoleBoundary F a k 0` for every {lean}`k`. -/
 theorem poleBoundary_of_analyticOnNhd (hF : AnalyticOnNhd ℂ F {s : ℂ | a ≤ s.re}) (k : ℕ) :
     PoleBoundary F a k 0 := by
   obtain ⟨r, hr, hFr⟩ := (hF a (by simp)).exists_ball_analyticOnNhd
@@ -398,16 +438,16 @@ theorem poleBoundary_of_analyticOnNhd (hF : AnalyticOnNhd ℂ F {s : ℂ | a ≤
     pow_ne_zero _ (sub_ne_zero.2 fun h ↦ by simp [h] at hre)
   exact (mul_div_cancel_right₀ _ hsa).symm
 
-/-- The zero function satisfies `PoleBoundary 0 a k A` exactly when `A = 0`: a nonzero leading
-coefficient forces an actual pole. -/
+/-- The zero function satisfies {lean}`PoleBoundary 0 a k A` exactly when $`A = 0`: a nonzero
+leading coefficient forces an actual pole. -/
 @[simp]
 theorem poleBoundary_zero_iff : PoleBoundary 0 a k A ↔ A = 0 := by
   have h0 : PoleBoundary 0 a k 0 := (poleBoundary_const_div_pow a 0 k).congr (by simp)
   exact ⟨fun h ↦ h.unique h0, fun h ↦ h ▸ h0⟩
 
-/-- The Riemann zeta function has a simple pole at `1` with residue `1` and continues
-holomorphically across the rest of the line `Re s = 1`. The numerator is `riemannZeta₁`, the
-continuation of `(s - 1) ζ(s)` across `s = 1`. -/
+/-- The Riemann zeta function has a simple pole at $`1` with residue $`1` and continues
+holomorphically across the rest of the line $`\operatorname{Re} s = 1`. The numerator is
+{name}`riemannZeta₁`, the continuation of $`(s - 1) \zeta(s)` across $`s = 1`. -/
 theorem poleBoundary_riemannZeta : PoleBoundary riemannZeta 1 0 1 :=
   .of_analyticAt (fun s _ hs ↦ analyticOn_riemannZeta s (by simpa using hs))
     ⟨1, one_pos, riemannZeta₁, fun s _ ↦ differentiable_riemannZeta₁.analyticAt s, by simp,
@@ -416,15 +456,16 @@ theorem poleBoundary_riemannZeta : PoleBoundary riemannZeta 1 0 1 :=
         rw [riemannZeta_eq_inv_sub_mul hs]
         simp [div_eq_inv_mul]⟩
 
-/-- The powers `ζ ^ (n + 1)` have a pole of order `n + 1` at `1` with leading coefficient `1`. -/
+/-- The powers $`\zeta^{n + 1}` have a pole of order $`n + 1` at $`1` with leading coefficient $`1`.
+-/
 theorem poleBoundary_riemannZeta_pow (n : ℕ) :
     PoleBoundary (fun s ↦ riemannZeta s ^ (n + 1)) 1 n 1 := by
   simpa using poleBoundary_riemannZeta.pow n
 
 /-! ### Necessity of continuation away from the real pole: the dyadic denominator -/
 
-/-- On `Re s > 1`, `1 - exp ((1 - s) * log 2)` is nonvanishing since
-`‖exp ((1 - s) * log 2)‖ < 1`. -/
+/-- On $`\operatorname{Re} s > 1`, {lean}`1 - exp ((1 - s) * log 2)` is nonvanishing since
+{lean}`‖exp ((1 - s) * log 2)‖ < 1`. -/
 private theorem one_sub_cexp_log_two_ne_zero {s : ℂ} (hs : 1 < s.re) :
     1 - cexp ((1 - s) * Real.log 2) ≠ 0 := by
   have hratio : ‖cexp ((1 - s) * Real.log 2)‖ < 1 := by
@@ -434,17 +475,19 @@ private theorem one_sub_cexp_log_two_ne_zero {s : ℂ} (hs : 1 < s.re) :
   refine sub_ne_zero.mpr fun heq ↦ hratio.ne ?_
   rw [← heq, norm_one]
 
-/-- The dyadic sum `s ↦ (1 - exp ((1 - s) * log 2))⁻¹` is holomorphic on `Re s > 1`, so it
-satisfies the `interior` clause of `PoleBoundary` at abscissa `1`. -/
+/-- The dyadic sum $`s \mapsto (1 - \exp ((1 - s) \cdot \log 2))^{-1}` is holomorphic on
+$`\operatorname{Re} s > 1`, so it satisfies the {name}`interior` clause of {name}`PoleBoundary` at
+abscissa $`1`. -/
 theorem analyticOnNhd_inv_one_sub_cexp_log_two :
     AnalyticOnNhd ℂ (fun s ↦ (1 - cexp ((1 - s) * Real.log 2))⁻¹) {s : ℂ | 1 < s.re} := by
   refine AnalyticOnNhd.inv (analyticOnNhd_const.sub ?_) fun s hs ↦
     one_sub_cexp_log_two_ne_zero hs
   exact fun s _ ↦ ((analyticAt_const.sub analyticAt_id).mul analyticAt_const).cexp
 
-/-- Near `s = 1`, `s ↦ (1 - exp ((1 - s) * log 2))⁻¹` has the local simple-pole form
-`g s / (s - 1)` on a disc about `1` with `g` holomorphic and `g 1 = (Real.log 2)⁻¹`, so it
-satisfies the `pole` clause of `PoleBoundary` at `a = 1`, `k = 0`, `A = (Real.log 2)⁻¹`. -/
+/-- Near $`s = 1`, $`s \mapsto (1 - \exp ((1 - s) \cdot \log 2))^{-1}` has the local simple-pole
+form $`g(s) / (s - 1)` on a disc about $`1` with $`g` holomorphic and $`g(1) = (\log 2)^{-1}`, so it
+satisfies the {name (full := TauCeti.HigherPoleTauberian.PoleBoundary.pole)}`pole` clause of
+{name}`PoleBoundary` at $`a = 1`, $`k = 0`, {forward_lean}`A = (Real.log 2)⁻¹`. -/
 theorem exists_pole_germ_inv_one_sub_cexp_log_two :
     ∃ r : ℝ, 0 < r ∧ ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (ball (1 : ℂ) r) ∧
       g 1 = ((Real.log 2)⁻¹ : ℝ) ∧
@@ -481,8 +524,9 @@ theorem exists_pole_germ_inv_one_sub_cexp_log_two :
   rw [hqs]
   field_simp
 
-/-- Evaluation of `cexp ((1 - s) * log 2)` along the horizontal approach
-`s = 1 + (2π / log 2) i + ε` to the off-real boundary pole `1 + (2π / log 2) i`. -/
+/-- Evaluation of {forward_lean}`cexp ((1 - s) * log 2)` along the horizontal approach
+$`s = 1 + (2\pi / \log 2) i + \varepsilon` to the off-real boundary pole $`1 + (2\pi / \log 2) i`.
+-/
 private theorem cexp_one_sub_two_pi_div_log_two (ε : ℝ) :
     cexp ((1 - (((1 : ℂ) + (2 * Real.pi / Real.log 2 : ℝ) * I) + ε)) * Real.log 2) =
       (Real.exp (-ε * Real.log 2) : ℂ) := by
@@ -502,10 +546,11 @@ private theorem cexp_one_sub_two_pi_div_log_two (ε : ℝ) :
         ring
   rw [harg, Complex.exp_periodic.sub_eq, ofReal_exp]
 
-/-- Despite being holomorphic on `Re s > 1` with a simple pole at `s = 1`, the dyadic function
-`s ↦ (1 - exp ((1 - s) * log 2))⁻¹` satisfies `PoleBoundary` at abscissa `1` for **no** pole order
-`k + 1` and **no** leading coefficient `A`: its pole at `1 + (2π / log 2) i` violates the `away`
-condition. -/
+/-- Despite being holomorphic on $`\operatorname{Re} s > 1` with a simple pole at $`s = 1`, the
+dyadic function $`s \mapsto (1 - \exp ((1 - s) \cdot \log 2))^{-1}` satisfies {name}`PoleBoundary`
+at abscissa $`1` for *no* pole order $`k + 1` and *no* leading coefficient {lean}`A`: its pole at
+$`1 + (2\pi / \log 2) i` violates the
+{name (full := TauCeti.HigherPoleTauberian.PoleBoundary.away)}`away` condition. -/
 theorem not_poleBoundary_inv_one_sub_cexp_log_two (k : ℕ) (A : ℝ) :
     ¬ PoleBoundary (fun s ↦ (1 - cexp ((1 - s) * Real.log 2))⁻¹) 1 k A := by
   intro h

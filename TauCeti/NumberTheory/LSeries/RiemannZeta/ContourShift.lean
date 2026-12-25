@@ -9,13 +9,15 @@ public import TauCeti.NumberTheory.LSeries.RiemannZeta.Perron
 import TauCeti.NumberTheory.LSeries.RiemannZeta.PerronEdges
 import TauCeti.NumberTheory.LSeries.RiemannZeta.ZeroSum.Basic
 
+set_option doc.verso true
+
 /-!
 # The Riemann zeta Perron contour at a safe height
 
 Move the left edge to minus infinity at fixed height. The trivial zero residues sum to the
 logarithmic correction, and the two horizontal edges account for the entire contour error
-at the safe height `H`. Moving the nontrivial-zero sum back to the requested cutoff `T`
-adds an error bounded by a constant times `x * log (T + 2) / T`.
+at the safe height $`H`. Moving the nontrivial-zero sum back to the requested cutoff $`T`
+adds an error bounded by a constant times $`x \cdot \log (T + 2) / T`.
 This estimates the integral side of the truncated explicit formula without any assumption
 on the distance of the argument from prime powers. See Davenport, *Multiplicative Number
 Theory*, 3rd ed., §17.
@@ -88,11 +90,11 @@ private theorem exists_norm_integral_riemannZeta_perron_div_sub_residue_at_safe_
   rw [heq, norm_div, hp]
   exact (div_le_div_of_nonneg_right h (by positivity)).trans_eq (by dsimp [E]; ring)
 
-/-- The contour estimate for the truncated explicit formula for `ζ`. One height
-`H ∈ [T,T+1]` works for every argument `x > 1` and abscissa `c > 1`. The integral uses
-height `H`, but the zero sum includes exactly the nontrivial zeros with `|Im ρ| ≤ T`, counted
-with multiplicity. The trivial zeros contribute the term `-(1/2) log (1 - x⁻²)` to the main
-term. In particular, the stated cutoff `T ≥ 2` need not avoid zero ordinates. -/
+/-- The contour estimate for the truncated explicit formula for $`\zeta`. One height
+$`H \in [T,T+1]` works for every argument $`x > 1` and abscissa $`c > 1`. The integral uses height
+$`H`, but the zero sum includes exactly the nontrivial zeros with $`|\operatorname{Im} \rho| \le T`,
+counted with multiplicity. The trivial zeros contribute the term $`-(1/2) \log (1 - x^{-2})` to the
+main term. In particular, the stated cutoff $`T \ge 2` need not avoid zero ordinates. -/
 theorem exists_norm_integral_riemannZeta_perron_div_sub_residue_le :
     ∃ C > (0 : ℝ), ∀ T ≥ (2 : ℝ), ∃ H ∈ Icc T (T + 1), ∀ {x c : ℝ}, 1 < x → 1 < c →
       ‖(∫ t in (-H)..H, riemannZetaPerronIntegrand x (c + t * I)) / (2 * π : ℂ) -

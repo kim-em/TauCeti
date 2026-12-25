@@ -7,22 +7,25 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocity for the quadratic large sieve
 
 The square of the operator norm of the Jacobi-symbol matrix is
-`Finset.jacobiSymL2OpNormSq`. For odd index sets, reversing the symbol by quadratic
-reciprocity uses the original coefficients on rows congruent to `1` modulo `4`.
-On rows congruent to `3` modulo `4` it twists the coefficients by `(-1)^(n / 2)`,
-negating precisely those in columns congruent to `3` modulo `4`. The fixed-coefficient estimate
-`TauCeti.exists_sum_norm_sq_jacobiSym_le_two_mul_swap` and the norm comparison
-`Finset.jacobiSymL2OpNormSq_le_two_mul_swap` are the two parts of Heath-Brown's Lemma 1.
-The latter uses `Matrix.forall_sum_norm_sq_mulVec_le_iff_vecMul` for large-sieve duality.
+{forward}`Finset.jacobiSymL2OpNormSq`. For odd index sets, reversing the symbol by quadratic
+reciprocity uses the original coefficients on rows congruent to $`1` modulo $`4`.
+On rows congruent to $`3` modulo $`4` it twists the coefficients by $`(-1)^{n / 2}`,
+negating precisely those in columns congruent to $`3` modulo $`4`. The fixed-coefficient estimate
+{forward}`TauCeti.exists_sum_norm_sq_jacobiSym_le_two_mul_swap` and the norm comparison
+{forward}`Finset.jacobiSymL2OpNormSq_le_two_mul_swap` are the two parts of Heath-Brown's Lemma 1.
+The latter uses {name}`Matrix.forall_sum_norm_sq_mulVec_le_iff_vecMul` for large-sieve duality.
 
 ## References
 
-* D. R. Heath-Brown, *A mean value estimate for real character sums*,
+* D. R. Heath-Brown, _A mean value estimate for real character sums_,
   Acta Arithmetica 72 (1995), Lemma 1 and §3.
 -/
 
@@ -32,9 +35,9 @@ open scoped BigOperators Matrix.Norms.L2Operator
 
 namespace Finset
 
-/-- The squared `ℓ²` operator norm of the matrix with entry `jacobiSym n m` at row
-`m ∈ S` and column `n ∈ T`. For odd squarefree dyadic ranges this is Heath-Brown's
-`B(M,N)`. -/
+/-- The squared $`\mathcal{l}^2` operator norm of the matrix with entry
+{forward_lean}`jacobiSym n m` at row $`m \in S` and column $`n \in T`. For odd squarefree dyadic
+ranges this is Heath-Brown's $`B(M,N)`. -/
 noncomputable def jacobiSymL2OpNormSq (S T : Finset ℕ) : ℝ :=
   ‖Matrix.of (fun (m : S) (n : T) ↦ (jacobiSym (n : ℕ) m : ℂ))‖ ^ 2
 

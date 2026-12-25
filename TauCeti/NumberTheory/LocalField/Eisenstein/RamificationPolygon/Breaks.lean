@@ -13,38 +13,44 @@ import TauCeti.FieldTheory.Normal.Embeddings
 import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
 import TauCeti.RingTheory.Polynomial.Eisenstein.LocalRing
 import TauCeti.RingTheory.Polynomial.Eisenstein.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification polygon slopes and lower ramification orbits
 
-For an Eisenstein generator of `L/K` in a Galois overfield `M/K`, the lower ramification
+For an Eisenstein generator of $`L/K` in a Galois overfield $`M/K`, the lower ramification
 orbits count the roots of the ramification polynomial at each valuation threshold. The
-threshold is obtained from the lower parameter of `M/K` by the Herbrand function of `M/L`.
-The zero root corresponds to the inclusion `L → M` and contributes one to the orbit size.
+threshold is obtained from the lower parameter of $`M/K` by the Herbrand function of $`M/L`.
+The zero root corresponds to the inclusion $`L \to M` and contributes one to the orbit size.
 
-Combined with the slope dictionary of `Rams.lean`, the count identifies the rams with the lower
-breaks of `L/K`. Writing `G_i` for the lower ramification groups of `M/K` and `H = Gal(M/L)`, the
-rams are the values `φ_{M/L}(i)` at the integers `i ≥ 1`, the value at `i` repeated
-`log_p [G_i H : G_{i + 1} H]` times. The Artin slopes of `L/K` are `φ_{M/K}(i) + 1` with the same
-multiplicities, so the ram `r_k` and the Swan slope `s_k` correspond under the Herbrand function
-`φ_{L/K} = φ_{M/K} ∘ ψ_{M/L}` of `L/K`.
+Combined with the slope dictionary of
+{module}`TauCeti.NumberTheory.LocalField.Eisenstein.RamificationPolygon.Rams`, the count identifies
+the rams with the lower breaks of $`L/K`. Writing $`G_i` for the lower ramification groups of $`M/K`
+and $`H = \operatorname{Gal}(M/L)`, the rams are the values $`\varphi_{M/L}(i)` at the integers
+$`i \ge 1`, the value at $`i` repeated $`\log_p [G_i H : G_{i + 1} H]` times. The Artin slopes of
+$`L/K` are $`\varphi_{M/K}(i) + 1` with the same multiplicities, so the ram $`r_k` and the Swan
+slope $`s_k` correspond under the Herbrand function
+$`\varphi_{L/K} = \varphi_{M/K} \circ \psi_{M/L}` of $`L/K`.
 
 ## Main results
 
-* `Polynomial.IsEisensteinAt.one_add_card_filter_newtonSlopes_eq_relIndex`: the polygon-to-break
-  count.
-* `TauCeti.map_rams_eq_flatMap_herbrand`: the rams are the positive lower breaks of `L/K`, namely
-  the values `φ_{M/L}(i)` at the lower indices `i` of `M/K` with `G_i H ≠ G_{i + 1} H`, with
-  multiplicity `log_p [G_i H : G_{i + 1} H]`.
-* `TauCeti.artinSlopeList_eq_map_rams`: the Artin slopes of `L/K` are `φ_{M/K}(ψ_{M/L}(r_k)) + 1`.
+* {forward}`Polynomial.IsEisensteinAt.one_add_card_filter_newtonSlopes_eq_relIndex`: the
+  polygon-to-break count.
+* {forward}`TauCeti.map_rams_eq_flatMap_herbrand`: the rams are the positive lower breaks of $`L/K`,
+  namely the values $`\varphi_{M/L}(i)` at the lower indices $`i` of $`M/K` with
+  $`G_i H \ne G_{i + 1} H`, with multiplicity $`\log_p [G_i H : G_{i + 1} H]`.
+* {forward}`TauCeti.artinSlopeList_eq_map_rams`: the Artin slopes of $`L/K` are
+  $`\varphi_{M/K}(\psi_{M/L}(r_k)) + 1`.
 
 ## References
 
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, author preprint, §4, p. 5, for the Galois case.
-* P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0*,
-  in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, Appendix, §A.6.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3, for the Herbrand functions.
+* P. Deligne, _Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0_,
+  in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, Appendix, §A.6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3, for the Herbrand functions.
 -/
 
 public section
@@ -63,11 +69,11 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsGalois K M]
 
 open scoped Classical in
-/-- **Polygon-to-break count.** For `t ≥ -1`, count the finite Newton slopes of the ramification
-polynomial at the chosen Eisenstein root that are at most `-φ_{M/L}(t)`, using the additive
-valuation on `L` giving a uniformizer value one. This count with multiplicity, plus one for the
-zero root, is the size `[G_t : G_t ∩ Gal(M/L)]` of the orbit of the inclusion under the lower
-ramification group `G_t` of `M/K`. -/
+/-- *Polygon-to-break count.* For $`t \ge -1`, count the finite Newton slopes of the ramification
+polynomial at the chosen Eisenstein root that are at most $`-\varphi_{M/L}(t)`, using the additive
+valuation on {lean}`L` giving a uniformizer value one. This count with multiplicity, plus one for
+the zero root, is the size $`[G_t : G_t \cap \operatorname{Gal}(M/L)]` of the orbit of the inclusion
+under the lower ramification group $`G_t` of $`M/K`. -/
 theorem _root_.Polynomial.IsEisensteinAt.one_add_card_filter_newtonSlopes_eq_relIndex
     {φ : 𝒪[K][X]}
     (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
@@ -104,7 +110,8 @@ theorem _root_.Polynomial.IsEisensteinAt.one_add_card_filter_newtonSlopes_eq_rel
 
 /-! ### Rams as lower breaks -/
 
-/-- For `t > 0`, `p ^ #{k | φ_{M/L}(t) ≤ r_k} = [G_t : G_t ∩ Gal(M/L)]`. -/
+/-- For $`t > 0`,
+$`p^{\#\{k \mid \varphi_{M/L}(t) \le r_k\}} = [G_t : G_t \cap \operatorname{Gal}(M/L)]`. -/
 private theorem pow_countP_rams_eq_relIndex [Module.Finite K M] [Module.Finite L M]
     [IsGalois L M] {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -120,9 +127,9 @@ private theorem pow_countP_rams_eq_relIndex [Module.Finite K M] [Module.Finite L
     (fun r : ℚ ↦ (herbrand L M t : ℝ) ≤ r)) _ (CharP.prime_ringChar 𝓀[K]).pos
   omega
 
-/-- For `x > 0`, the rams at least `x` are as many as the values `φ_{M/L}(i)` at least `x`, the
-value at `i` counted `log_p [G_i H : G_{i + 1} H]` times: both counts are
-`log_p [G_t : G_t ∩ H]` for `x = φ_{M/L}(t)`. -/
+/-- For $`x > 0`, the rams at least {lean}`x` are as many as the values $`\varphi_{M/L}(i)` at least
+{lean}`x`, the value at $`i` counted $`\log_p [G_i H : G_{i + 1} H]` times: both counts are
+$`\log_p [G_t : G_t \cap H]` for $`x = \varphi_{M/L}(t)`. -/
 private theorem countP_map_rams_eq_countP_flatMap_herbrand [Module.Finite K M] [Module.Finite L M]
     [IsGalois L M] {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤)
@@ -164,14 +171,15 @@ private theorem countP_map_rams_eq_countP_flatMap_herbrand [Module.Finite K M] [
   simp only [Finset.mem_Ico, Finset.mem_filter, Finset.mem_range, hle]
   omega
 
-/-- **Rams are the lower breaks of `L/K`.** Let `φ` be an Eisenstein polynomial with a root `α`
-generating `L/K`, and `M/K` a finite Galois extension containing `L`, with `G_i` the lower
-ramification groups of `M/K` and `H = Gal(M/L)`. The rams of `(φ, α)` are the values
-`φ_{M/L}(i)` of the Herbrand function of `M/L` at the integers `1 ≤ i ≤ largestLowerJump K M`, the
-value at `i` listed `log_p [G_i H : G_{i + 1} H]` times. The values that occur are those at the
-`i` with `G_i H ≠ G_{i + 1} H`: the positive lower breaks of `L/K` in its lower numbering
-`ψ_{L/K} = φ_{M/L} ∘ ψ_{M/K}`. The list `artinSlopeList K L M` lists `φ_{M/K}(i) + 1` with the
-same multiplicities. -/
+/-- *Rams are the lower breaks of $`L/K`.* Let {lean}`φ` be an Eisenstein polynomial with a root
+{lean}`α` generating $`L/K`, and $`M/K` a finite Galois extension containing {lean}`L`, with $`G_i`
+the lower ramification groups of $`M/K` and $`H = \operatorname{Gal}(M/L)`. The rams of
+$`(\varphi, \alpha)` are the values $`\varphi_{M/L}(i)` of the Herbrand function of $`M/L` at the
+integers $`1 \le i \le \operatorname{largestLowerJump}(K, M)`, the value at $`i` listed
+$`\log_p [G_i H : G_{i + 1} H]` times. The values that occur are those at the $`i` with
+$`G_i H \ne G_{i + 1} H`: the positive lower breaks of $`L/K` in its lower numbering
+$`\psi_{L/K} = \varphi_{M/L} \circ \psi_{M/K}`. The list $`\operatorname{artinSlopeList}(K, L, M)`
+lists $`\varphi_{M/K}(i) + 1` with the same multiplicities. -/
 theorem map_rams_eq_flatMap_herbrand {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
     letI : Module.Finite K M := finite_of_valuativeExtension K M
@@ -211,10 +219,11 @@ theorem map_rams_eq_flatMap_herbrand {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 
   · obtain ⟨j, -, hj⟩ := List.mem_flatMap.1 (Multiset.mem_coe.1 hx)
     exact (List.mem_replicate.1 hj).2 ▸ hb_pos j
 
-/-- **Artin slopes from rams.** For an Eisenstein polynomial `φ` with a root `α` generating `L/K`
-and a finite Galois `M/K` containing `L`, the Artin slopes of `L/K` are `φ_{M/K}(ψ_{M/L}(r_k)) + 1`
-for the rams `r_k` of `(φ, α)`, in order. Thus the Swan slope is `s_k = φ_{L/K}(r_k)`, where
-`φ_{L/K} = φ_{M/K} ∘ ψ_{M/L}`. -/
+/-- *Artin slopes from rams.* For an Eisenstein polynomial {lean}`φ` with a root {lean}`α`
+generating $`L/K` and a finite Galois $`M/K` containing {lean}`L`, the Artin slopes of $`L/K` are
+$`\varphi_{M/K}(\psi_{M/L}(r_k)) + 1` for the rams $`r_k` of $`(\varphi, \alpha)`, in order. Thus
+the Swan slope is $`s_k = \varphi_{L/K}(r_k)`, where
+$`\varphi_{L/K} = \varphi_{M/K} \circ \psi_{M/L}`. -/
 theorem artinSlopeList_eq_map_rams {φ : 𝒪[K][X]} (hφ : φ.IsEisensteinAt 𝓂[K]) {α : L}
     (hroot : ((φ.map (algebraMap 𝒪[K] K)).map (algebraMap K L)).IsRoot α) (hgen : K⟮α⟯ = ⊤) :
     letI : Module.Finite K M := finite_of_valuativeExtension K M

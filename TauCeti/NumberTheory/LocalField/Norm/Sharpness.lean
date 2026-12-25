@@ -8,42 +8,48 @@ module
 public import TauCeti.NumberTheory.LocalField.Different.Trace
 public import TauCeti.NumberTheory.LocalField.Norm.Basic
 import Mathlib.RingTheory.NormTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm does not preserve the depth of units in a ramified extension
 
-For a finite extension `L/K` of nonarchimedean local fields with ramification index
-`e = e(L/K)`, the norm carries `U(L, e i)` into `U(K, i)`
-(`TauCeti.map_normUnits_unitFiltration_le`), and for `L/K` Galois it carries `U(L, ψℕ_{L/K}(i))`
-into `U(K, i)` (`TauCeti.map_normUnits_unitFiltration_psiNat_le`). This file shows that a shift
-of the depth is genuinely needed: when `L/K` is separable and tamely ramified,
+For a finite extension $`L/K` of nonarchimedean local fields with ramification index $`e = e(L/K)`,
+the norm carries $`U(L, e i)` into $`U(K, i)` ({name}`TauCeti.map_normUnits_unitFiltration_le`), and
+for $`L/K` Galois it carries $`U(L, \psi\mathbb{N}_{L/K}(i))` into $`U(K, i)`
+({name (scope := "TauCeti.NumberTheory.LocalField.Norm.Herbrand")}`TauCeti.map_normUnits_unitFiltration_psiNat_le`).
+This file shows that a shift of the depth is genuinely needed: when $`L/K` is separable and tamely
+ramified,
 
-* the inclusion `N_{L/K}(U(L, e i)) ⊆ U(K, i)` is sharp at every positive depth `i`: the image
-  of `U(L, e i)` is not contained in `U(K, i + 1)`;
-* if moreover `L/K` is ramified, the unshifted inclusion `N_{L/K}(U(L, i)) ⊆ U(K, i)` fails at
-  every depth `i ≥ 2`.
+* the inclusion $`N_{L/K}(U(L, e i)) \subseteq U(K, i)` is sharp at every positive depth $`i`: the
+  image of $`U(L, e i)` is not contained in $`U(K, i + 1)`;
+* if moreover $`L/K` is ramified, the unshifted inclusion $`N_{L/K}(U(L, i)) \subseteq U(K, i)`
+  fails at every depth $`i \ge 2`.
 
-Tameness is exactly the condition that the trace maps `𝒪[L]` onto `𝒪[K]`
-(`TauCeti.intTrace_surjective_iff_isTamelyRamified`), so there is an integer `u` of `L` of trace
-`1`. For a uniformizer `π` of `K`, the unit `1 + π ^ i u` lies in `U(L, e i)`, and its norm is
-`1 + π ^ i Tr(u) = 1 + π ^ i` modulo `π ^ (2 i)` (`Algebra.norm_one_add_smul`), which lies outside
-`U(K, i + 1)`. For example, in a ramified quadratic extension in odd residue characteristic,
-some element of `U(L, 2)` has norm outside `U(K, 2)`.
+Tameness is exactly the condition that the trace maps $`\mathcal{O}[L]` onto $`\mathcal{O}[K]`
+({name}`TauCeti.intTrace_surjective_iff_isTamelyRamified`), so there is an integer $`u` of $`L` of
+trace $`1`. For a uniformizer $`\pi` of $`K`, the unit $`1 + \pi^i u` lies in $`U(L, e i)`, and its
+norm is $`1 + \pi^i \operatorname{Tr}(u) = 1 + \pi^i` modulo $`\pi^{2 i}`
+({name}`Algebra.norm_one_add_smul`), which lies outside $`U(K, i + 1)`. For example, in a ramified
+quadratic extension in odd residue characteristic, some element of $`U(L, 2)` has norm outside
+$`U(K, 2)`.
 
 Separability is assumed because the trace criterion for tameness is stated for separable
-extensions. It is automatic in characteristic zero, and it holds whenever `[L : K]` is prime to the
+extensions. It is automatic in characteristic zero, and it holds whenever $`[L : K]` is prime to the
 residue characteristic.
 
 ## Main results
 
-* `TauCeti.not_map_normUnits_unitFiltration_le_succ_of_isTamelyRamified`: for separable, tame `L/K`,
-  `N_{L/K}(U(L, e (i + 1))) ⊄ U(K, i + 2)`.
-* `TauCeti.not_map_normUnits_unitFiltration_le_of_one_lt_ramificationIndex`: for `L/K`
-  separable and tame with `e(L/K) > 1`, `N_{L/K}(U(L, i)) ⊄ U(K, i)` for every `i ≥ 2`.
+* {forward}`TauCeti.not_map_normUnits_unitFiltration_le_succ_of_isTamelyRamified`: for separable,
+  tame $`L/K`, $`N_{L/K}(U(L, e (i + 1))) \not\subseteq U(K, i + 2)`.
+* {forward}`TauCeti.not_map_normUnits_unitFiltration_le_of_one_lt_ramificationIndex`: for $`L/K`
+  separable and tame with $`e(L/K) > 1`, $`N_{L/K}(U(L, i)) \not\subseteq U(K, i)` for every
+  $`i \ge 2`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §§2–3 and §6.
+* J.-P. Serre, _Local Fields_, Chapter V, §§2–3 and §6.
 -/
 
 public section
@@ -57,10 +63,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
 
 variable (K L) in
-/-- **The ramification shift of the norm is sharp.** If `L/K` is separable and tamely ramified,
-then for every `i` the norm does not carry `U(L, e(L/K) (i + 1))` into `U(K, i + 2)`. Thus the
-inclusion `N_{L/K}(U(L, e(L/K) i)) ⊆ U(K, i)` of `map_normUnits_unitFiltration_le` cannot be
-improved by one step at any positive depth. -/
+/-- *The ramification shift of the norm is sharp.* If $`L/K` is separable and tamely ramified, then
+for every {lean}`i` the norm does not carry $`U(L, e(L/K) (i + 1))` into $`U(K, i + 2)`. Thus the
+inclusion $`N_{L/K}(U(L, e(L/K) i)) \subseteq U(K, i)` of {name}`map_normUnits_unitFiltration_le`
+cannot be improved by one step at any positive depth. -/
 theorem not_map_normUnits_unitFiltration_le_succ_of_isTamelyRamified
     [Algebra.IsSeparable K L]
     (ht : IsTamelyRamified K L) (i : ℕ) :
@@ -98,9 +104,9 @@ theorem not_map_normUnits_unitFiltration_le_succ_of_isTamelyRamified
   omega
 
 variable (K L) in
-/-- **The unshifted norm inclusion fails in a ramified extension.** If `L/K` is separable, tamely
-ramified and ramified, then for every depth `i ≥ 2` the norm does not carry `U(L, i)` into
-`U(K, i)`. -/
+/-- *The unshifted norm inclusion fails in a ramified extension.* If $`L/K` is separable, tamely
+ramified and ramified, then for every depth $`i \ge 2` the norm does not carry $`U(L, i)` into
+$`U(K, i)`. -/
 theorem not_map_normUnits_unitFiltration_le_of_one_lt_ramificationIndex
     [Algebra.IsSeparable K L] (ht : IsTamelyRamified K L) (he : 1 < ramificationIndex K L)
     {i : ℕ} (hi : 2 ≤ i) :

@@ -8,19 +8,21 @@ module
 public import TauCeti.NumberTheory.LocalField.Discriminant.Basic
 import TauCeti.NumberTheory.LocalField.Different.Tower
 
+set_option doc.verso true
+
 /-!
 # Discriminant exponents in towers of local fields
 
-For a finite separable tower `M/L/K`, the discriminant exponent of `M/K` is the
-degree of `M/L` times the exponent of `L/K`, plus the residue degree of `L/K`
-times the exponent of `M/L`. This is the valuation of the transitivity formula
+For a finite separable tower $`M/L/K`, the discriminant exponent of $`M/K` is the
+degree of $`M/L` times the exponent of $`L/K`, plus the residue degree of $`L/K`
+times the exponent of $`M/L`. This is the valuation of the transitivity formula
 for relative discriminant ideals. The residue-degree factor is essential: the
-discriminant of `M/L` is an ideal of `𝒪[L]`, while that of `M/K` is an ideal of
-`𝒪[K]`.
+discriminant of $`M/L` is an ideal of $`\mathcal{O}[L]`, while that of $`M/K` is an ideal of
+$`\mathcal{O}[K]`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter III, §4.
+* J.-P. Serre, _Local Fields_, Chapter III, §4.
 -/
 
 public section
@@ -37,8 +39,8 @@ variable (K L M : Type*)
   [Algebra K L] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
   [ValuativeExtension K L] [ValuativeExtension L M] [Algebra.IsSeparable K M]
 
-/-- In a finite separable tower `M/L/K`, the discriminant exponents satisfy
-`δ(M/K) = [M:L] δ(L/K) + f(L/K) δ(M/L)`. -/
+/-- In a finite separable tower $`M/L/K`, the discriminant exponents satisfy
+$`\delta(M/K) = [M:L] \delta(L/K) + f(L/K) \delta(M/L)`. -/
 theorem discriminantExponent_tower :
     letI : ValuativeExtension K M := ValuativeExtension.trans K L M
     letI : Algebra.IsSeparable K L :=

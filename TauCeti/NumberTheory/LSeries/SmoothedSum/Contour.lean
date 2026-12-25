@@ -10,39 +10,46 @@ public import TauCeti.NumberTheory.LSeries.SmoothedSum.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.NumberTheory.LSeries.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothed coefficient sums across a simple pole
 
-Let `χ_ε = smoothCutoff ν ε` be the smoothed cutoff of a `C¹` bump `ν`, and let the L-series of `a`
-be summable at `σ₀ > 1` and agree on the line `Re s = σ₀` with `G(s) + r/(s - 1)`, where `G` is
-continuous on the rectangle `[σ₁, σ₀] ×ℂ [-T, T]` (`0 < σ₁ < 1`, `T > 0`) and complex
-differentiable on its interior. For `x > 0` the smoothed sum `∑ₙ a(n) χ_ε(n / x)` is the integral
-of `f(s) = (G(s) + r/(s - 1)) · mellin χ_ε s · xˢ` over the line `Re s = σ₀`, divided by `2π`.
-Moving this line onto the left and horizontal edges of the rectangle passes the simple pole at
-`1`, whose residue is `r · mellin χ_ε 1 · x`:
+Let $`\chi_{\varepsilon} = \operatorname{smoothCutoff}(\nu, \varepsilon)` be the smoothed cutoff of
+a $`C^1` bump $`\nu`, and let the L-series of $`a` be summable at $`\sigma_0 > 1` and agree on the
+line $`\operatorname{Re} s = \sigma_0` with $`G(s) + r/(s - 1)`, where $`G` is continuous on the
+rectangle $`[\sigma_1, \sigma_0] \times\mathbb{C} [-T, T]` ($`0 < \sigma_1 < 1`, $`T > 0`) and
+complex differentiable on its interior. For $`x > 0` the smoothed sum
+$`\sum_n a(n) \chi_{\varepsilon}(n / x)` is the integral of
+$`f(s) = (G(s) + r/(s - 1)) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s) \cdot x^s` over the
+line $`\operatorname{Re} s = \sigma_0`, divided by $`2\pi`. Moving this line onto the left and
+horizontal edges of the rectangle passes the simple pole at $`1`, whose residue is
+$`r \cdot \operatorname{mellin}(\chi_{\varepsilon}, 1) \cdot x`:
 
-`∑ₙ a(n) χ_ε(n / x) = r · 𝓜χ_ε(1) · x + (2π)⁻¹ (∫_{|t| > T} f(σ₀ + it) dt + ∫_{-T}^{T} f(σ₁ + it) dt
-  + (∫_{σ₁}^{σ₀} f(σ + iT) dσ - ∫_{σ₁}^{σ₀} f(σ - iT) dσ) / i)`.
+$`\sum_n a(n) \chi_{\varepsilon}(n / x) = r \cdot \mathcal{M}\chi_{\varepsilon}(1) \cdot x + (2\pi)^{-1} \left(\int_{|t| > T} f(\sigma_0 + it) \, dt + \int_{-T}^{T} f(\sigma_1 + it) \, dt + \left(\int_{\sigma_1}^{\sigma_0} f(\sigma + iT) \, d\sigma - \int_{\sigma_1}^{\sigma_0} f(\sigma - iT) \, d\sigma\right) / i\right)`.
 
-When `G` is the holomorphic part of `L(a, s)` on a zero-free region and `σ₁` lies inside that
-region, estimating the three remaining terms bounds the difference between the smoothed sum and
-its main term `r · 𝓜χ_ε(1) · x`.
+When $`G` is the holomorphic part of $`L(a, s)` on a zero-free region and $`\sigma_1` lies inside
+that region, estimating the three remaining terms bounds the difference between the smoothed sum and
+its main term $`r \cdot \mathcal{M}\chi_{\varepsilon}(1) \cdot x`.
 
 ## Main results
 
-* `TauCeti.LSeries.integrable_LSeries_mul_mellin_smoothCutoff`: on a vertical line `Re s = σ > 0`
-  the product `L(a, s) · mellin χ_ε s` is integrable.
-* `TauCeti.LSeries.tsum_mul_smoothCutoff_eq_residue_add_contour`: the smoothed sum as the residue
-  at `1` plus the vertical tails, the left edge and the horizontal edges.
+* {forward}`TauCeti.LSeries.integrable_LSeries_mul_mellin_smoothCutoff`: on a vertical line
+  $`\operatorname{Re} s = \sigma > 0` the product
+  $`L(a, s) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s)` is integrable.
+* {forward}`TauCeti.LSeries.tsum_mul_smoothCutoff_eq_residue_add_contour`: the smoothed sum as the
+  residue at $`1` plus the vertical tails, the left edge and the horizontal edges.
 
 ## References
 
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd* blueprint, §4.6 (the contour shift of
-  the smoothed Chebyshev function, with `G = -ζ'/ζ - 1/(s - 1)` and `r = 1`),
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>; the Lean development in
-  `PrimeNumberTheoremAnd/MediumPNT.lean` at revision `df0ccba` of
-  <https://github.com/TauCetiProject/PrimeNumberTheoremAnd>.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_ blueprint, §4.6 (the contour shift of the
+  smoothed Chebyshev function, with $`G = -\zeta'/\zeta - 1/(s - 1)` and $`r = 1`),
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`; the Lean development in
+  [PrimeNumberTheoremAnd/MediumPNT.lean](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/df0ccba/PrimeNumberTheoremAnd/MediumPNT.lean)
+  at revision [df0ccba](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/commit/df0ccba) of
+  {url}`https://github.com/TauCetiProject/PrimeNumberTheoremAnd`.
 -/
 
 public section
@@ -54,9 +61,10 @@ namespace TauCeti.LSeries
 
 variable {ν : ℝ → ℝ} {ε : ℝ}
 
-/-- For `ν` of class `C¹` on `(0, ∞)` and vanishing there off `[1/2, 2]`, `ε > 0` and `σ > 0`, the
-function `t ↦ L(a, σ + it) · mellin χ_ε (σ + it)` is integrable on `ℝ`. Where the L-series is not
-summable on the line it is `0` there. -/
+/-- For {lean}`ν` of class $`C^1` on $`(0, \infty)` and vanishing there off $`[1/2, 2]`,
+$`\varepsilon > 0` and $`\sigma > 0`, the function
+$`t \mapsto L(a, \sigma + it) \cdot \operatorname{mellin}(\chi_{\varepsilon}, \sigma + it)` is
+integrable on $`\mathbb{R}`. Where the L-series is not summable on the line it is $`0` there. -/
 theorem integrable_LSeries_mul_mellin_smoothCutoff (a : ℕ → ℂ) (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hε : 0 < ε) {σ : ℝ} (hσ : 0 < σ) :
     Integrable fun t : ℝ ↦
@@ -71,8 +79,9 @@ theorem integrable_LSeries_mul_mellin_smoothCutoff (a : ℕ → ℂ) (hν : Cont
       fun h ↦ hs ((LSeriesSummable_iff_of_re_eq_re (by simp)).mp h), norm_zero]
     exact tsum_nonneg fun _ ↦ norm_nonneg _
 
-/-- The integrand `(G(s) + r/(s - 1)) · mellin χ_ε s · xˢ` is continuous on the closed rectangle
-off `1` and complex differentiable on the open rectangle off `1`. -/
+/-- The integrand $`(G(s) + r/(s - 1)) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s) \cdot x^s`
+is continuous on the closed rectangle off $`1` and complex differentiable on the open rectangle off
+$`1`. -/
 private lemma contour_hypotheses {G : ℂ → ℂ} {r : ℂ} {x σ₀ σ₁ T : ℝ}
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε) (hσ₁ : 0 < σ₁)
@@ -102,8 +111,9 @@ private lemma contour_hypotheses {G : ℂ → ℂ} {r : ℂ} {x σ₀ σ₁ T : 
       (hpole s hs.2).differentiableAt).mul (hM s hs.1.1.1.le).differentiableAt).mul
       (hpow s hs.1.1.1.le)).differentiableWithinAt
 
-/-- The integrand `(G(s) + r/(s - 1)) · mellin χ_ε s · xˢ` has residue `r · mellin χ_ε 1 · x` at `1`
-when `G` is complex differentiable on an open rectangle containing `1`. -/
+/-- The integrand $`(G(s) + r/(s - 1)) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s) \cdot x^s`
+has residue $`r \cdot \operatorname{mellin}(\chi_{\varepsilon}, 1) \cdot x` at $`1` when {lean}`G`
+is complex differentiable on an open rectangle containing $`1`. -/
 private lemma residue_one {G : ℂ → ℂ} {r : ℂ} {x σ₀ σ₁ T : ℝ}
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε)
@@ -120,14 +130,19 @@ private lemma residue_one {G : ℂ → ℂ} {r : ℂ} {x σ₀ σ₁ T : ℝ}
   have h := Contour.residue_add_div_sub_mul_of_analyticAt (r := r) hG (hM.mul hpow)
   simpa only [Pi.mul_apply, mul_assoc, cpow_one] using h
 
-/-- **A smoothed coefficient sum across a simple pole.** Let `ν` be of class `C¹` on `(0, ∞)` and
-vanish there off `[1/2, 2]`, `ε > 0`, `x ≥ 0`, `0 < σ₁ < 1 < σ₀` and `T > 0`. Let `G` be continuous
-on `[σ₁, σ₀] ×ℂ [-T, T]` and complex differentiable on its interior, and let the L-series of `a` be
-summable at `σ₀` with `L(a, s) = G(s) + r/(s - 1)` on the line `Re s = σ₀`. With
-`f(s) = (G(s) + r/(s - 1)) · mellin χ_ε s · xˢ`, the smoothed sum `∑ₙ a(n) χ_ε(n / x)` equals the
-residue `r · mellin χ_ε 1 · x` of `f` at `1` plus `(2π)⁻¹` times the sum of the tails
-`∫_{|t| > T} f(σ₀ + it) dt`, the left edge `∫_{-T}^{T} f(σ₁ + it) dt` and the horizontal term
-`(∫_{σ₁}^{σ₀} f(σ + iT) dσ - ∫_{σ₁}^{σ₀} f(σ - iT) dσ) / i`. -/
+/-- *A smoothed coefficient sum across a simple pole.* Let {lean}`ν` be of class $`C^1` on
+$`(0, \infty)` and vanish there off $`[1/2, 2]`, $`\varepsilon > 0`, $`x \ge 0`,
+$`0 < \sigma_1 < 1 < \sigma_0` and $`T > 0`. Let {lean}`G` be continuous on
+$`[\sigma_1, \sigma_0] \times\mathbb{C} [-T, T]` and complex differentiable on its interior, and let
+the L-series of {lean}`a` be summable at {lean}`σ₀` with $`L(a, s) = G(s) + r/(s - 1)` on the line
+$`\operatorname{Re} s = \sigma_0`. With
+$`f(s) = (G(s) + r/(s - 1)) \cdot \operatorname{mellin}(\chi_{\varepsilon}, s) \cdot x^s`, the
+smoothed sum $`\sum_n a(n) \chi_{\varepsilon}(n / x)` equals the residue
+$`r \cdot \operatorname{mellin}(\chi_{\varepsilon}, 1) \cdot x` of {lean}`f` at $`1` plus
+$`(2\pi)^{-1}` times the sum of the tails $`\int_{|t| > T} f(\sigma_0 + it) dt`, the left edge
+$`\int_{-T}^T f(\sigma_1 + it) dt` and the horizontal term
+$`\left(\int_{\sigma_1}^{\sigma_0} f(\sigma + iT) \, d\sigma - \int_{\sigma_1}^{\sigma_0} f(\sigma - iT) \, d\sigma\right) / i`.
+-/
 theorem tsum_mul_smoothCutoff_eq_residue_add_contour {a : ℕ → ℂ} {G f : ℂ → ℂ} {r : ℂ}
     {x σ₀ σ₁ T : ℝ} (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hε : 0 < ε) (hx : 0 ≤ x)

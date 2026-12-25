@@ -13,82 +13,98 @@ import TauCeti.NumberTheory.LocalField.Norm.PrimeDegree
 import TauCeti.NumberTheory.LocalField.TamelyRamified.Basic
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm on the graded pieces of the unit filtration
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields, and let
-`ψℕ_{L/K} : ℕ → ℕ` be its integral inverse Herbrand function. The norm carries
-`U(L, ψℕ_{L/K}(v))` into `U(K, v)` and `U(L, ψℕ_{L/K}(v) + 1)` into `U(K, v + 1)`, so it induces
-a homomorphism of graded pieces
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields, and let
+$`\psi\mathbb{N}_{L/K} : \mathbb{N} \to \mathbb{N}` be its integral inverse Herbrand function. The
+norm carries $`U(L, \psi\mathbb{N}_{L/K}(v))` into $`U(K, v)` and
+$`U(L, \psi\mathbb{N}_{L/K}(v) + 1)` into $`U(K, v + 1)`, so it induces a homomorphism of graded
+pieces
 
-`normGradedMap K L v : U(L, ψℕ_{L/K}(v)) / U(L, ψℕ_{L/K}(v) + 1) →* U(K, v) / U(K, v + 1)`.
+{forward}`TauCeti.normGradedMap` for $`K`, $`L` and $`v`, a monoid homomorphism
+$`U(L, \psi\mathbb{N}_{L/K}(v)) / U(L, \psi\mathbb{N}_{L/K}(v) + 1) \to U(K, v) / U(K, v + 1)`.
 
-For a Galois extension of prime degree these maps compare the unit filtrations of `L` and `K`
+For a Galois extension of prime degree these maps compare the unit filtrations of $`L` and $`K`
 step by step, and the orders of their kernels and cokernels are what the conductor and the
 Hasse–Arf theorem are computed from. This file computes them away from the break and at a
 positive break.
 
-*Depth zero.* For a totally ramified Galois extension of degree `n`, `ψℕ_{L/K}(0) = 0`, both
-graded pieces are the multiplicative groups of the residue fields, and these residue fields
-coincide. Every element of the Galois group lies in the inertia group, so it acts trivially on the
-residue field, and the norm `N(u) = ∏_σ σ(u)` of a unit `u` reduces to `ū ^ n`. Thus
-`normGradedMap K L 0` is the `n`-th power map of the cyclic group `𝓀ˣ` of order `q - 1`, and its
-kernel and cokernel both have order `gcd(q - 1, n)`. If `L/K` is tamely ramified, then `n`
-divides `q - 1`, because the inertia group, of order `n`, embeds into `𝓀ˣ` through the tame
-character; so the kernel and the cokernel have order `n`. If instead `G_1 = Gal(L/K)`, then `n`
-is a power of the residue characteristic `p`, which is prime to `q - 1`, and the map is bijective.
+_Depth zero._ For a totally ramified Galois extension of degree $`n`,
+$`\psi\mathbb{N}_{L/K}(0) = 0`, both graded pieces are the multiplicative groups of the residue
+fields, and these residue fields coincide. Every element of the Galois group lies in the inertia
+group, so it acts trivially on the residue field, and the norm $`N(u) = \prod_{\sigma} \sigma(u)` of
+a unit $`u` reduces to $`\bar{u}^n`. Thus {forward}`TauCeti.normGradedMap` for $`K`, $`L` and $`0`
+is the $`n`-th power map of the cyclic group $`\mathcal{k}^x` of order $`q - 1`, and its kernel and
+cokernel both have order $`\gcd(q - 1, n)`. If $`L/K` is tamely ramified, then $`n` divides
+$`q - 1`, because the inertia group, of order $`n`, embeds into $`\mathcal{k}^x` through the tame
+character; so the kernel and the cokernel have order $`n`. If instead
+$`G_1 = \operatorname{Gal}(L/K)`, then $`n` is a power of the residue characteristic $`p`, which is
+prime to $`q - 1`, and the map is bijective.
 
-*Before the break.* Let `L/K` have prime degree and let `v > 0` satisfy `G_{v+1} = Gal(L/K)`.
-Then `ψℕ_{L/K}(v) = v`, and Hilbert's formula gives `d(L/K) ≥ (v + 2)([L : K] - 1)`, so the trace
-carries `𝓂[L] ^ v` into `𝓂[K] ^ (v + 1)`. In the expansion
-`N(1 + z) = 1 + Tr(z) + Tr(y) + N(z)` of `TauCeti.exists_norm_one_add_eq_of_mem_maximalIdeal_pow`
-only `N(z)` survives modulo `𝓂[K] ^ (v + 1)`, and the norm preserves valuations in a totally
-ramified extension. So `normGradedMap K L v` is injective, and it is bijective because both graded
-pieces have `q` elements.
+_Before the break._ Let $`L/K` have prime degree and let $`v > 0` satisfy
+$`G_{v+1} = \operatorname{Gal}(L/K)`. Then $`\psi\mathbb{N}_{L/K}(v) = v`, and Hilbert's formula
+gives $`d(L/K) \ge (v + 2)([L : K] - 1)`, so the trace carries $`\mathcal{m}[L]^v` into
+$`\mathcal{m}[K]^{v + 1}`. In the expansion
+$`N(1 + z) = 1 + \operatorname{Tr}(z) + \operatorname{Tr}(y) + N(z)` of
+{name}`TauCeti.exists_norm_one_add_eq_of_mem_maximalIdeal_pow` only $`N(z)` survives modulo
+$`\mathcal{m}[K]^{v + 1}`, and the norm preserves valuations in a totally ramified extension. So
+{forward}`TauCeti.normGradedMap` for $`K`, $`L` and $`v` is injective, and it is bijective because
+both graded pieces have $`q` elements.
 
-*At the break.* Let `L/K` have prime degree `ℓ`, let `t > 0` satisfy `G_t = Gal(L/K)`, and let
-`σ ∉ G_{t+1}`, so that `σ π - π = γ π ^ (t + 1)` for a uniformizer `π` of `L` and an integer `γ`
-whose residue `c` is nonzero. Coordinatize `U(L, t) / U(L, t + 1)` by `π` and
-`U(K, t) / U(K, t + 1)` by `N(π)`. Here `ψℕ_{L/K}(t) = t`, and the trace carries `𝓂[L] ^ (t + 1)`
-into `𝓂[K] ^ (t + 1)`, so the expansion of `N(1 + a π ^ t)` gives the class of
-`a ^ ℓ + β a` for a constant `β`, the residue of `Tr(π ^ t) / N(π) ^ t`. The unit `σ π / π` has
-coordinate `c` and norm `1`, so `c ^ ℓ + β c = 0`, which forces `β = -c ^ (ℓ - 1)`: the graded norm
-is `y ↦ y ^ ℓ - c ^ (ℓ - 1) y`. When `t` is the break of the filtration, the Galois group is
-`G_1`, a `p`-group of order `ℓ`, so `ℓ = p`, and the kernel of this map is the line `𝔽_ℓ c`. Hence
-the kernel and the cokernel of `normGradedMap K L t` both have order `ℓ`.
+_At the break._ Let $`L/K` have prime degree $`\mathcal{l}`, let $`t > 0` satisfy
+$`G_t = \operatorname{Gal}(L/K)`, and let $`\sigma \notin G_{t+1}`, so that
+$`\sigma \pi - \pi = \gamma \pi^{t + 1}` for a uniformizer $`\pi` of $`L` and an integer $`\gamma`
+whose residue $`c` is nonzero. Coordinatize $`U(L, t) / U(L, t + 1)` by $`\pi` and
+$`U(K, t) / U(K, t + 1)` by $`N(\pi)`. Here $`\psi\mathbb{N}_{L/K}(t) = t`, and the trace carries
+$`\mathcal{m}[L]^{t + 1}` into $`\mathcal{m}[K]^{t + 1}`, so the expansion of $`N(1 + a \pi^t)`
+gives the class of $`a^{\mathcal{l}} + \beta a` for a constant $`\beta`, the residue of
+$`\operatorname{Tr}(\pi^t) / N(\pi)^t`. The unit $`\sigma \pi / \pi` has coordinate $`c` and norm
+$`1`, so $`c^{\mathcal{l}} + \beta c = 0`, which forces $`\beta = -c^{\mathcal{l} - 1}`: the graded
+norm is $`y \mapsto y^{\mathcal{l}} - c^{\mathcal{l} - 1} y`. When $`t` is the break of the
+filtration, the Galois group is $`G_1`, a $`p`-group of order $`\mathcal{l}`, so $`\mathcal{l} = p`,
+and the kernel of this map is the line $`\mathbb{F}_{\mathcal{l}} c`. Hence the kernel and the
+cokernel of {forward}`TauCeti.normGradedMap` for $`K`, $`L` and $`t` both have order $`\mathcal{l}`.
 
 ## Main definitions
 
-* `TauCeti.normGradedMap`: the homomorphism of graded pieces induced by the norm.
+* {forward}`TauCeti.normGradedMap`: the homomorphism of graded pieces induced by the norm.
 
 ## Main results
 
-* `TauCeti.algebraMap_residue_norm_of_isTotallyRamified`: in a totally ramified Galois extension
-  of degree `n`, the norm of an integer `z` reduces to the `n`-th power of the residue of `z`.
-* `TauCeti.algebraMap_unitFiltrationGradedZeroEquivResidueFieldUnits_normGradedMap_mk`: the
-  depth-zero graded norm is the `n`-th power map on residue units.
-* `TauCeti.natCard_ker_normGradedMap_zero` and `TauCeti.index_range_normGradedMap_zero`: its
-  kernel and its cokernel have order `gcd(q - 1, n)`; `TauCeti.normGradedMap_zero_bijective_iff`:
-  it is bijective exactly when `n` is prime to `q - 1`.
-* `TauCeti.normGradedMap_tame_break_zero`: in the tame case both have order `n`.
-* `TauCeti.normGradedMap_zero_bijective_of_lowerRamificationGroup_one_eq_top`: if
-  `G_1 = Gal(L/K)`, the depth-zero graded norm is bijective.
-* `TauCeti.normGradedMap_bijective_of_lowerRamificationGroup_eq_top`: in prime degree, the graded
-  norm at depth `v` is bijective whenever `G_{v+1} = Gal(L/K)`.
-* `TauCeti.normGradedMap_zero_before_break` and `TauCeti.normGradedMap_positive_before_break`: in
-  prime degree with an upper break at a natural number `t`, the graded norm is bijective at every
-  depth `v < t`.
-* `TauCeti.algebraMap_residue_eq_of_norm_one_add_mul_pow_eq` and
-  `TauCeti.algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk`: in
-  prime degree, at a positive depth `t` with `G_t = Gal(L/K)` and for `σ ∉ G_{t+1}`, the graded
-  norm is `y ↦ y ^ ℓ - c ^ (ℓ - 1) y`, where `c` is the coordinate of `σ π / π`.
-* `TauCeti.normGradedMap_at_break`: in prime degree `ℓ` with an upper break at a natural number
-  `t`, the kernel and the cokernel of the graded norm at depth `t` both have order `ℓ`.
+* {forward}`TauCeti.algebraMap_residue_norm_of_isTotallyRamified`: in a totally ramified Galois
+  extension of degree $`n`, the norm of an integer $`z` reduces to the $`n`-th power of the residue
+  of $`z`.
+* {forward}`TauCeti.algebraMap_unitFiltrationGradedZeroEquivResidueFieldUnits_normGradedMap_mk`: the
+  depth-zero graded norm is the $`n`-th power map on residue units.
+* {forward}`TauCeti.natCard_ker_normGradedMap_zero` and
+  {forward}`TauCeti.index_range_normGradedMap_zero`: its kernel and its cokernel have order
+  $`\gcd(q - 1, n)`; {forward}`TauCeti.normGradedMap_zero_bijective_iff`: it is bijective exactly
+  when $`n` is prime to $`q - 1`.
+* {forward}`TauCeti.normGradedMap_tame_break_zero`: in the tame case both have order $`n`.
+* {forward}`TauCeti.normGradedMap_zero_bijective_of_lowerRamificationGroup_one_eq_top`: if
+  $`G_1 = \operatorname{Gal}(L/K)`, the depth-zero graded norm is bijective.
+* {forward}`TauCeti.normGradedMap_bijective_of_lowerRamificationGroup_eq_top`: in prime degree, the
+  graded norm at depth $`v` is bijective whenever $`G_{v+1} = \operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.normGradedMap_zero_before_break` and
+  {forward}`TauCeti.normGradedMap_positive_before_break`: in prime degree with an upper break at a
+  natural number $`t`, the graded norm is bijective at every depth $`v < t`.
+* {forward}`TauCeti.algebraMap_residue_eq_of_norm_one_add_mul_pow_eq` and
+  {forward}`TauCeti.algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk`:
+  in prime degree, at a positive depth $`t` with $`G_t = \operatorname{Gal}(L/K)` and for
+  $`\sigma \notin G_{t+1}`, the graded norm is $`y \mapsto y^{\mathcal{l}} - c^{\mathcal{l} - 1} y`,
+  where $`c` is the coordinate of $`\sigma \pi / \pi`.
+* {forward}`TauCeti.normGradedMap_at_break`: in prime degree $`\mathcal{l}` with an upper break at a
+  natural number $`t`, the kernel and the cokernel of the graded norm at depth $`t` both have order
+  $`\mathcal{l}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §3 (Lemmas 4 and 5, Proposition 5).
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §3 (Lemmas 4 and 5, Proposition 5).
 -/
 
 public section
@@ -106,11 +122,11 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 /-! ### The graded norm map -/
 
 variable (K L) in
-/-- **The norm on the Herbrand-shifted graded pieces of the unit filtration.** For a finite
-Galois extension `L/K` of nonarchimedean local fields, the norm induces a homomorphism
-`U(L, ψℕ_{L/K}(v)) / U(L, ψℕ_{L/K}(v) + 1) →* U(K, v) / U(K, v + 1)`, by the Herbrand-shifted
-inclusions `TauCeti.map_normUnits_unitFiltration_psiNat_le` and
-`TauCeti.map_normUnits_unitFiltration_psiNat_add_one_le`. -/
+/-- *The norm on the Herbrand-shifted graded pieces of the unit filtration.* For a finite Galois
+extension $`L/K` of nonarchimedean local fields, the norm induces a homomorphism of monoids from
+$`U(L, \psi\mathbb{N}_{L/K}(v)) / U(L, \psi\mathbb{N}_{L/K}(v) + 1)` to $`U(K, v) / U(K, v + 1)`, by
+the Herbrand-shifted inclusions {name}`TauCeti.map_normUnits_unitFiltration_psiNat_le` and
+{name}`TauCeti.map_normUnits_unitFiltration_psiNat_add_one_le`. -/
 def normGradedMap (v : ℕ) :
     UnitFiltrationGraded L (psiNat K L v) →* UnitFiltrationGraded K v :=
   QuotientGroup.map _ _
@@ -122,7 +138,7 @@ def normGradedMap (v : ℕ) :
       rw [Subgroup.mem_comap, Subgroup.mem_subgroupOf]
       exact map_normUnits_unitFiltration_psiNat_add_one_le K L v (Subgroup.mem_map_of_mem _ hx)
 
-/-- The graded norm map sends the class of `x` to the class of its norm. -/
+/-- The graded norm map sends the class of {lean}`x` to the class of its norm. -/
 @[simp]
 theorem normGradedMap_mk {v : ℕ} (x : unitFiltration L (psiNat K L v)) :
     normGradedMap K L v (QuotientGroup.mk x) =
@@ -133,10 +149,10 @@ theorem normGradedMap_mk {v : ℕ} (x : unitFiltration L (psiNat K L v)) :
 
 /-! ### The norm modulo the maximal ideal in a totally ramified extension -/
 
-/-- **The norm modulo the maximal ideal in a totally ramified extension.** If `L/K` is a totally
-ramified Galois extension of nonarchimedean local fields, the norm of an integer `z` of `L`
-reduces to the `[L : K]`-th power of the residue of `z`: every conjugate of `z` has the residue
-of `z`. -/
+/-- *The norm modulo the maximal ideal in a totally ramified extension.* If $`L/K` is a totally
+ramified Galois extension of nonarchimedean local fields, the norm of an integer {lean}`z` of
+{lean}`L` reduces to the $`[L : K]`-th power of the residue of {lean}`z`: every conjugate of
+{lean}`z` has the residue of {lean}`z`. -/
 theorem algebraMap_residue_norm_of_isTotallyRamified (h : IsTotallyRamified K L) (z : 𝒪[L]) :
     algebraMap 𝓀[K] 𝓀[L] (residue 𝒪[K] (Algebra.norm 𝒪[K] z)) =
       residue 𝒪[L] z ^ finrank K L := by
@@ -163,10 +179,10 @@ private theorem unitFiltrationGradedCongr_mk {i j : ℕ} (h : i = j) (x : unitFi
   subst h
   rfl
 
-/-- **The graded norm at depth zero is the `[L : K]`-th power map.** For a totally ramified Galois
-extension `L/K` of nonarchimedean local fields, read through the identifications of the depth-zero
-graded pieces with the residue units, the norm sends the class of a unit `x` of `𝒪[L]` to the
-`[L : K]`-th power of its residue. -/
+/-- *The graded norm at depth zero is the $`[L : K]`-th power map.* For a totally ramified Galois
+extension $`L/K` of nonarchimedean local fields, read through the identifications of the depth-zero
+graded pieces with the residue units, the norm sends the class of a unit {lean}`x` of
+$`\mathcal{O}[L]` to the $`[L : K]`-th power of its residue. -/
 theorem algebraMap_unitFiltrationGradedZeroEquivResidueFieldUnits_normGradedMap_mk
     (h : IsTotallyRamified K L) (x : unitFiltration L (psiNat K L 0)) :
     algebraMap 𝓀[K] 𝓀[L]
@@ -193,17 +209,17 @@ private theorem coe_residueFieldUnitsEquiv (h : IsTotallyRamified K L) (u : 𝓀
     RingEquiv.coe_toMulEquiv]
   exact RingEquiv.ofBijective_apply _ _ _
 
-/-- The depth-zero graded piece of `L` at the Herbrand depth `ψℕ_{L/K}(0) = 0`, as the residue
-units of `L`. -/
+/-- The depth-zero graded piece of {lean}`L` at the Herbrand depth $`\psi\mathbb{N}_{L/K}(0) = 0`,
+as the residue units of {lean}`L`. -/
 private def sourceEquiv : UnitFiltrationGraded L (psiNat K L 0) ≃* 𝓀[L]ˣ :=
   (unitFiltrationGradedCongr (psiNat_zero K L)).trans unitFiltrationGradedZeroEquivResidueFieldUnits
 
-/-- The depth-zero graded piece of `K`, as the residue units of `L`. -/
+/-- The depth-zero graded piece of {lean}`K`, as the residue units of {lean}`L`. -/
 private def targetEquiv (h : IsTotallyRamified K L) : UnitFiltrationGraded K 0 ≃* 𝓀[L]ˣ :=
   unitFiltrationGradedZeroEquivResidueFieldUnits.trans (residueFieldUnitsEquiv h)
 
-/-- Read in the residue units of `L` on both sides, the depth-zero graded norm is the
-`[L : K]`-th power map. -/
+/-- Read in the residue units of {lean}`L` on both sides, the depth-zero graded norm is the
+$`[L : K]`-th power map. -/
 private theorem targetEquiv_comp_normGradedMap_zero (h : IsTotallyRamified K L) :
     (targetEquiv h : UnitFiltrationGraded K 0 →* 𝓀[L]ˣ).comp (normGradedMap K L 0) =
       (powMonoidHom (finrank K L)).comp (sourceEquiv (K := K) (L := L) : _ →* 𝓀[L]ˣ) := by
@@ -218,7 +234,7 @@ private theorem targetEquiv_comp_normGradedMap_zero (h : IsTotallyRamified K L) 
   simp only [coe_unitFiltrationToIntegerUnits]
 
 /-- Transporting along the residue-unit identifications, the kernel of the depth-zero graded norm
-has the order of the kernel of the `[L : K]`-th power map on `𝓀[L]ˣ`. -/
+has the order of the kernel of the $`[L : K]`-th power map on $`\mathcal{k}[L]^x`. -/
 private theorem natCard_ker_normGradedMap_zero_eq (h : IsTotallyRamified K L) :
     Nat.card (normGradedMap K L 0).ker =
       Nat.card (powMonoidHom (finrank K L) : 𝓀[L]ˣ →* 𝓀[L]ˣ).ker := by
@@ -227,7 +243,7 @@ private theorem natCard_ker_normGradedMap_zero_eq (h : IsTotallyRamified K L) :
   exact Subgroup.card_map_of_injective (MulEquiv.injective _)
 
 /-- Transporting along the residue-unit identifications, the image of the depth-zero graded norm
-has the index of the image of the `[L : K]`-th power map on `𝓀[L]ˣ`. -/
+has the index of the image of the $`[L : K]`-th power map on $`\mathcal{k}[L]^x`. -/
 private theorem index_range_normGradedMap_zero_eq (h : IsTotallyRamified K L) :
     (normGradedMap K L 0).range.index =
       (powMonoidHom (finrank K L) : 𝓀[L]ˣ →* 𝓀[L]ˣ).range.index := by
@@ -239,31 +255,31 @@ private theorem index_range_normGradedMap_zero_eq (h : IsTotallyRamified K L) :
   rw [← hrange, Subgroup.index_map_equiv]
 
 omit [Module.Finite K L] [IsGalois K L] in
-/-- The residue units of a totally ramified extension have `q - 1` elements, where `q` is the
+/-- The residue units of a totally ramified extension have $`q - 1` elements, where $`q` is the
 cardinality of the residue field of the base. -/
 private theorem natCard_residueField_units (h : IsTotallyRamified K L) :
     Nat.card 𝓀[L]ˣ = Nat.card 𝓀[K] - 1 := by
   simp [Nat.card_units, natCard_residueField K L, h.inertiaDegree_eq_one]
 
-/-- **The kernel of the graded norm at depth zero.** For a totally ramified Galois extension `L/K`
-of nonarchimedean local fields, with residue field of cardinality `q`, the kernel of
-`normGradedMap K L 0` has order `gcd(q - 1, [L : K])`. -/
+/-- *The kernel of the graded norm at depth zero.* For a totally ramified Galois extension $`L/K`
+of nonarchimedean local fields, with residue field of cardinality $`q`, the kernel of
+{lean}`normGradedMap K L 0` has order $`\gcd(q - 1, [L : K])`. -/
 theorem natCard_ker_normGradedMap_zero (h : IsTotallyRamified K L) :
     Nat.card (normGradedMap K L 0).ker = (Nat.card 𝓀[K] - 1).gcd (finrank K L) := by
   rw [natCard_ker_normGradedMap_zero_eq h, IsCyclic.card_powMonoidHom_ker,
     natCard_residueField_units h]
 
-/-- **The cokernel of the graded norm at depth zero.** For a totally ramified Galois extension
-`L/K` of nonarchimedean local fields, with residue field of cardinality `q`, the image of
-`normGradedMap K L 0` has index `gcd(q - 1, [L : K])`. -/
+/-- *The cokernel of the graded norm at depth zero.* For a totally ramified Galois extension
+$`L/K` of nonarchimedean local fields, with residue field of cardinality $`q`, the image of
+{lean}`normGradedMap K L 0` has index $`\gcd(q - 1, [L : K])`. -/
 theorem index_range_normGradedMap_zero (h : IsTotallyRamified K L) :
     (normGradedMap K L 0).range.index = (Nat.card 𝓀[K] - 1).gcd (finrank K L) := by
   rw [index_range_normGradedMap_zero_eq h, IsCyclic.index_powMonoidHom_range,
     natCard_residueField_units h]
 
-/-- **The graded norm at depth zero is bijective exactly in the coprime case.** For a totally
-ramified Galois extension `L/K` of nonarchimedean local fields, with residue field of cardinality
-`q`, the map `normGradedMap K L 0` is bijective if and only if `[L : K]` is prime to `q - 1`. -/
+/-- *The graded norm at depth zero is bijective exactly in the coprime case.* For a totally ramified
+Galois extension $`L/K` of nonarchimedean local fields, with residue field of cardinality $`q`, the
+map {lean}`normGradedMap K L 0` is bijective if and only if $`[L : K]` is prime to $`q - 1`. -/
 theorem normGradedMap_zero_bijective_iff (h : IsTotallyRamified K L) :
     Function.Bijective (normGradedMap K L 0) ↔ (finrank K L).Coprime (Nat.card 𝓀[K] - 1) := by
   have hcop : (finrank K L).Coprime (Nat.card 𝓀[K] - 1) ↔
@@ -280,10 +296,10 @@ theorem normGradedMap_zero_bijective_iff (h : IsTotallyRamified K L) :
 
 /-! ### The tame case -/
 
-/-- **The tame break at zero.** For a totally and tamely ramified Galois extension `L/K` of
-nonarchimedean local fields, the kernel of the graded norm `normGradedMap K L 0` has order
-`[L : K]`, and its image has index `[L : K]`. In prime degree this is the regime `v = t = 0`, the
-tame case, in which the unique break `t` of the ramification filtration is `0`. -/
+/-- *The tame break at zero.* For a totally and tamely ramified Galois extension $`L/K` of
+nonarchimedean local fields, the kernel of the graded norm {lean}`normGradedMap K L 0` has order
+$`[L : K]`, and its image has index $`[L : K]`. In prime degree this is the regime $`v = t = 0`, the
+tame case, in which the unique break $`t` of the ramification filtration is $`0`. -/
 theorem normGradedMap_tame_break_zero (h : IsTotallyRamified K L) (ht : IsTamelyRamified K L) :
     Nat.card (normGradedMap K L 0).ker = finrank K L ∧
       (normGradedMap K L 0).range.index = finrank K L := by
@@ -292,10 +308,11 @@ theorem normGradedMap_tame_break_zero (h : IsTotallyRamified K L) (ht : IsTamely
 
 /-! ### Before the break -/
 
-/-- **Depth zero in a totally wildly ramified extension.** If the first ramification group of a
-finite Galois extension `L/K` of nonarchimedean local fields is the whole Galois group,
-`G_1 = Gal(L/K)`, then the graded norm `normGradedMap K L 0` is bijective: `L/K` is then totally
-ramified of degree a power of the residue characteristic `p`, which is prime to `q - 1`. -/
+/-- *Depth zero in a totally wildly ramified extension.* If the first ramification group of a finite
+Galois extension $`L/K` of nonarchimedean local fields is the whole Galois group,
+$`G_1 = \operatorname{Gal}(L/K)`, then the graded norm {lean}`normGradedMap K L 0` is bijective:
+$`L/K` is then totally ramified of degree a power of the residue characteristic $`p`, which is prime
+to $`q - 1`. -/
 theorem normGradedMap_zero_bijective_of_lowerRamificationGroup_one_eq_top
     (hG : lowerRamificationGroup K L 1 = ⊤) : Function.Bijective (normGradedMap K L 0) := by
   have h : IsTotallyRamified K L := (lowerRamificationGroup_zero_eq_top_iff K L).1 <|
@@ -320,10 +337,10 @@ theorem normGradedMap_zero_bijective_of_lowerRamificationGroup_one_eq_top
   exact Nat.Coprime.pow_left k <| Nat.Coprime.of_dvd_left hq <|
     (Nat.coprime_self_sub_right hqpos).2 (by simp)
 
-/-- **Before the break, the graded norm is bijective.** Let `L/K` be a Galois extension of
-nonarchimedean local fields of prime degree, and let `v : ℕ` lie strictly before the break of its
-lower ramification filtration, `G_{v+1} = Gal(L/K)`. Then the graded norm `normGradedMap K L v`
-is bijective. -/
+/-- *Before the break, the graded norm is bijective.* Let $`L/K` be a Galois extension of
+nonarchimedean local fields of prime degree, and let $`v : \mathbb{N}` lie strictly before the break
+of its lower ramification filtration, $`G_{v+1} = \operatorname{Gal}(L/K)`. Then the graded norm
+{lean}`normGradedMap K L v` is bijective. -/
 theorem normGradedMap_bijective_of_lowerRamificationGroup_eq_top
     (hℓ : (finrank K L).Prime) {v : ℕ} (hG : lowerRamificationGroup K L (v + 1) = ⊤) :
     Function.Bijective (normGradedMap K L v) := by
@@ -366,10 +383,10 @@ theorem normGradedMap_bijective_of_lowerRamificationGroup_eq_top
 
 /-! ### Before a positive break, in prime degree -/
 
-/-- **Depth zero before a positive break.** Let `L/K` be a Galois extension of nonarchimedean local
-fields of prime degree whose upper ramification filtration breaks at a natural number `t > 0`.
-Then the graded norm `normGradedMap K L 0` is bijective. This is the regime `v = 0 < t`, in which
-`L/K` is totally ramified of degree the residue characteristic `p`. -/
+/-- *Depth zero before a positive break.* Let $`L/K` be a Galois extension of nonarchimedean local
+fields of prime degree whose upper ramification filtration breaks at a natural number $`t > 0`. Then
+the graded norm {lean}`normGradedMap K L 0` is bijective. This is the regime $`v = 0 < t`, in which
+$`L/K` is totally ramified of degree the residue characteristic $`p`. -/
 theorem normGradedMap_zero_before_break (hℓ : (finrank K L).Prime) {t : ℕ} (ht0 : 0 < t)
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
     Function.Bijective (normGradedMap K L 0) :=
@@ -377,11 +394,11 @@ theorem normGradedMap_zero_before_break (hℓ : (finrank K L).Prime) {t : ℕ} (
     lowerRamificationGroup_natCast_eq_top_of_upperJump K L hℓ ht ▸
       lowerRamificationGroup_antitone K L (by exact_mod_cast ht0)
 
-/-- **Before the break, the graded norm is bijective.** Let `L/K` be a Galois extension of
+/-- *Before the break, the graded norm is bijective.* Let $`L/K` be a Galois extension of
 nonarchimedean local fields of prime degree whose upper ramification filtration breaks at a natural
-number `t`. Then the graded norm `normGradedMap K L v` is bijective at every depth `v < t`. The
-regime `0 < v < t` is the one this result is named for; the depth `v = 0` is also
-`TauCeti.normGradedMap_zero_before_break`. -/
+number {lean}`t`. Then the graded norm {lean}`normGradedMap K L v` is bijective at every depth
+$`v < t`. The regime $`0 < v < t` is the one this result is named for; the depth $`v = 0` is also
+{name}`TauCeti.normGradedMap_zero_before_break`. -/
 theorem normGradedMap_positive_before_break (hℓ : (finrank K L).Prime) {v t : ℕ} (hvt : v < t)
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
     Function.Bijective (normGradedMap K L v) :=
@@ -391,8 +408,8 @@ theorem normGradedMap_positive_before_break (hℓ : (finrank K L).Prime) {v t : 
 
 /-! ### At a positive break, in prime degree -/
 
-/-- If `G_t = Gal(L/K)`, the trace carries `𝓂[L] ^ m` into `𝓂[K] ^ m` for every `m ≤ t + 1`:
-`ψℕ_{L/K}(n) = n` for `n ≤ t`. -/
+/-- If $`G_t = \operatorname{Gal}(L/K)`, the trace carries $`\mathcal{m}[L]^m` into
+$`\mathcal{m}[K]^m` for every $`m \le t + 1`: $`\psi\mathbb{N}_{L/K}(n) = n` for $`n \le t`. -/
 private theorem trace_mem_maximalIdeal_pow_of_le {t : ℕ} (hG : lowerRamificationGroup K L t = ⊤)
     {m : ℕ} (hm : m ≤ t + 1) {w : 𝒪[L]} (hw : w ∈ 𝓂[L] ^ m) :
     Algebra.trace 𝒪[K] 𝒪[L] w ∈ 𝓂[K] ^ m := by
@@ -405,9 +422,10 @@ private theorem trace_mem_maximalIdeal_pow_of_le {t : ℕ} (hG : lowerRamificati
   rw [← Algebra.intTrace_eq_trace]
   exact intTrace_mem_maximalIdeal_pow_succ_of_mem_psiNat (by rwa [hψ])
 
-/-- **The norm at a positive depth with `G_t = Gal(L/K)`.** In prime degree `ℓ`, for a uniformizer
-`π` of `L`, there is a constant `β` with `N(1 + a π ^ t) ≡ 1 + (a ^ ℓ + β a) N(π) ^ t` modulo
-`𝓂[K] ^ (t + 1)`, read on residues. -/
+/-- *The norm at a positive depth with $`G_t = \operatorname{Gal}(L/K)`.* In prime degree
+$`\mathcal{l}`, for a uniformizer {lean}`π` of {lean}`L`, there is a constant $`\beta` with
+$`N(1 + a \pi^t) \equiv 1 + (a^{\mathcal{l}} + \beta a) N(\pi)^t` modulo $`\mathcal{m}[K]^{t + 1}`,
+read on residues. -/
 private theorem exists_algebraMap_residue_eq_of_norm_one_add_mul_pow_eq
     (hℓ : (finrank K L).Prime) {t : ℕ} (ht0 : 0 < t) (hG : lowerRamificationGroup K L t = ⊤)
     {π : 𝒪[L]} (hπ : Irreducible π) :
@@ -463,8 +481,8 @@ private theorem exists_algebraMap_residue_eq_of_norm_one_add_mul_pow_eq
   ring
 
 omit [IsGalois K L] in
-/-- If `σ ∈ G_0` lies outside `G_{t+1}` and `σ π - π = γ π ^ (t + 1)` for a uniformizer `π`, then
-the residue of `γ` is nonzero. -/
+/-- If $`\sigma \in G_0` lies outside $`G_{t+1}` and $`\sigma \pi - \pi = \gamma \pi^{t + 1}` for a
+uniformizer {lean}`π`, then the residue of {lean}`γ` is nonzero. -/
 private theorem residue_ne_zero_of_smul_sub_eq {t : ℕ} {π : 𝒪[L]} (hπ : Irreducible π)
     {σ : L ≃ₐ[K] L} (hσ0 : σ ∈ lowerRamificationGroup K L 0)
     (hσ : σ ∉ lowerRamificationGroup K L (t + 1)) {γ : 𝒪[L]}
@@ -478,10 +496,12 @@ private theorem residue_ne_zero_of_smul_sub_eq {t : ℕ} {π : 𝒪[L]} (hπ : I
       (Ideal.pow_mem_pow ((mem_maximalIdeal π).2 hπ.not_isUnit) _)
   exact_mod_cast this
 
-/-- **The norm at the break.** Let `L/K` be a Galois extension of nonarchimedean local fields of
-prime degree `ℓ`, let `t > 0` satisfy `G_t = Gal(L/K)`, and let `σ ∉ G_{t+1}`, so that
-`σ π - π = γ π ^ (t + 1)` for a uniformizer `π` of `L`. If `N(1 + a π ^ t) = 1 + b N(π) ^ t`, then
-the residue of `b` is `y ^ ℓ - c ^ (ℓ - 1) y`, where `y` and `c` are the residues of `a` and `γ`.
+/-- *The norm at the break.* Let $`L/K` be a Galois extension of nonarchimedean local fields of
+prime degree $`\mathcal{l}`, let $`t > 0` satisfy $`G_t = \operatorname{Gal}(L/K)`, and let
+$`\sigma \notin G_{t+1}`, so that $`\sigma \pi - \pi = \gamma \pi^{t + 1}` for a uniformizer
+{lean}`π` of {lean}`L`. If $`N(1 + a \pi^t) = 1 + b N(\pi)^t`, then the residue of {lean}`b` is
+$`y^{\mathcal{l}} - c^{\mathcal{l} - 1} y`, where $`y` and $`c` are the residues of {lean}`a` and
+{lean}`γ`.
 -/
 theorem algebraMap_residue_eq_of_norm_one_add_mul_pow_eq (hℓ : (finrank K L).Prime) {t : ℕ}
     (ht0 : 0 < t) (hG : lowerRamificationGroup K L t = ⊤) {π : 𝒪[L]} (hπ : Irreducible π)
@@ -519,9 +539,9 @@ theorem algebraMap_residue_eq_of_norm_one_add_mul_pow_eq (hℓ : (finrank K L).P
   rw [hβ a b hab, hβeq]
   ring
 
-/-- For a representative `x = 1 + a π^(t+1)`, there is a coefficient `b` with
-`N(1 + a π^(t+1)) = 1 + b N(π)^(t+1)`. If `N(π)` is a uniformizer, the coordinate of the
-graded norm of `x` is the residue of `b`. -/
+/-- For a representative $`x = 1 + a \pi^{t+1}`, there is a coefficient $`b` with
+$`N(1 + a \pi^{t+1}) = 1 + b N(\pi)^{t+1}`. If $`N(\pi)` is a uniformizer, the coordinate of the
+graded norm of {lean}`x` is the residue of $`b`. -/
 theorem exists_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk_eq_residue
     {t : ℕ}
     {π : 𝒪[L]} (hπK : Irreducible (Algebra.norm 𝒪[K] π))
@@ -562,12 +582,14 @@ theorem exists_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGraded
     exact unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_ofMul_mk_eq_residue
       t _ hπK y b hb.symm
 
-/-- **The graded norm at the break, in coordinates.** Let `L/K` be a Galois extension of
-nonarchimedean local fields of prime degree `ℓ` with `G_{t+1} = Gal(L/K)`, and let
-`σ ∉ G_{t+2}`, so that `σ π - π = γ π ^ (t + 2)` for a uniformizer `π` of `L`. Coordinatize
-`U(L, t + 1) / U(L, t + 2)` by `π` and `U(K, t + 1) / U(K, t + 2)` by the uniformizer `N(π)` of
-`K`. Then `normGradedMap K L (t + 1)` is `y ↦ y ^ ℓ - c ^ (ℓ - 1) y`, where `c` is the residue of
-`γ`, the coordinate of `σ π / π`. -/
+/-- *The graded norm at the break, in coordinates.* Let $`L/K` be a Galois extension of
+nonarchimedean local fields of prime degree $`\mathcal{l}` with
+$`G_{t+1} = \operatorname{Gal}(L/K)`, and let $`\sigma \notin G_{t+2}`, so that
+$`\sigma \pi - \pi = \gamma \pi^{t + 2}` for a uniformizer {lean}`π` of {lean}`L`. Coordinatize
+$`U(L, t + 1) / U(L, t + 2)` by {lean}`π` and $`U(K, t + 1) / U(K, t + 2)` by the uniformizer
+$`N(\pi)` of {lean}`K`. Then {lean}`normGradedMap K L (t + 1)` is
+$`y \mapsto y^{\mathcal{l}} - c^{\mathcal{l} - 1} y`, where $`c` is the residue of {lean}`γ`, the
+coordinate of {lean}`σ π / π`. -/
 theorem algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk
     (hℓ : (finrank K L).Prime) {t : ℕ} (hG : lowerRamificationGroup K L (t + 1) = ⊤)
     {π : 𝒪[L]} (hπK : Irreducible (Algebra.norm 𝒪[K] π))
@@ -587,9 +609,9 @@ theorem algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGr
   exact algebraMap_residue_eq_of_norm_one_add_mul_pow_eq hℓ (by omega : 0 < t + 1) hG hπ
     (by exact_mod_cast hσ) hγ hab
 
-/-- If `G_1 = Gal(L/K)` and `[L : K]` is prime, the residue field of `L` has characteristic
-`[L : K]`: the Galois group is then a `p`-group of prime order, for `p` the residue
-characteristic. -/
+/-- If $`G_1 = \operatorname{Gal}(L/K)` and $`[L : K]` is prime, the residue field of {lean}`L` has
+characteristic $`[L : K]`: the Galois group is then a $`p`-group of prime order, for $`p` the
+residue characteristic. -/
 private theorem charP_residueField_of_lowerRamificationGroup_one_eq_top
     (hℓ : (finrank K L).Prime) (hG1 : lowerRamificationGroup K L 1 = ⊤) :
     CharP 𝓀[L] (finrank K L) := by
@@ -603,9 +625,11 @@ private theorem charP_residueField_of_lowerRamificationGroup_one_eq_top
   rw [← ((Nat.Prime.pow_eq_iff hℓ).1 hk.symm).1]
   infer_instance
 
-/-- Read in the coordinate attached to a uniformizer `π`, the kernel of the graded norm at a depth
-`t + 1` with `G_{t+1} = Gal(L/K)` is the set of roots of `y ^ ℓ - c ^ (ℓ - 1) y`, by
-`TauCeti.algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk`. -/
+/-- Read in the coordinate attached to a uniformizer {lean}`π`, the kernel of the graded norm at a
+depth $`t + 1` with $`G_{t+1} = \operatorname{Gal}(L/K)` is the set of roots of
+$`y^{\mathcal{l}} - c^{\mathcal{l} - 1} y`, by
+{name}`TauCeti.algebraMap_unitFiltrationGradedSuccEquivResidueFieldOfUniformizer_normGradedMap_mk`.
+-/
 private theorem natCard_ker_normGradedMap_succ_eq (hℓ : (finrank K L).Prime) {t : ℕ}
     (hG : lowerRamificationGroup K L (t + 1) = ⊤) (hψ : psiNat K L (t + 1) = t + 1)
     {π : 𝒪[L]} (hπ : Irreducible π)
@@ -643,9 +667,9 @@ private theorem natCard_ker_normGradedMap_succ_eq (hℓ : (finrank K L).Prime) {
       hπK hσ hγ x hxa, map_eq_zero_iff _ (algebraMap 𝓀[K] 𝓀[L]).injective,
     EmbeddingLike.map_eq_zero_iff, ofMul_eq_zero]
 
-/-- If `L/K` is totally ramified, the graded norm at depth `t + 1` with `ψ(t + 1) = t + 1` has a
-kernel of the order of its cokernel, because both graded pieces have `q` elements. So a kernel
-of order `[L : K]` forces its range to have index `[L : K]`. -/
+/-- If $`L/K` is totally ramified, the graded norm at depth $`t + 1` with $`\psi(t + 1) = t + 1` has
+a kernel of the order of its cokernel, because both graded pieces have $`q` elements. So a kernel of
+order $`[L : K]` forces its range to have index $`[L : K]`. -/
 private theorem index_range_normGradedMap_succ_eq_finrank (h : IsTotallyRamified K L) {s : ℕ}
     (hψ : psiNat K L (s + 1) = s + 1)
     (hcard_ker : Nat.card (normGradedMap K L (s + 1)).ker = finrank K L) :
@@ -665,11 +689,12 @@ private theorem index_range_normGradedMap_succ_eq_finrank (h : IsTotallyRamified
   rw [← hcard_ker]
   nlinarith
 
-/-- **The graded norm at a break.** Let `L/K` be a Galois extension of nonarchimedean
-local fields of prime degree `ℓ` whose upper ramification filtration breaks at a natural number
-`t`. Then the kernel of the graded norm `normGradedMap K L t` has order `ℓ`, and its image has
-index `ℓ`. This is the regime `v = t`, in which `L/K` is totally ramified; for `t > 0`, `ℓ` is the
-residue characteristic, and for `t = 0` the extension is tame. -/
+/-- *The graded norm at a break.* Let $`L/K` be a Galois extension of nonarchimedean local fields of
+prime degree $`\mathcal{l}` whose upper ramification filtration breaks at a natural number
+{lean}`t`. Then the kernel of the graded norm {lean}`normGradedMap K L t` has order $`\mathcal{l}`,
+and its image has index $`\mathcal{l}`. This is the regime $`v = t`, in which $`L/K` is totally
+ramified; for $`t > 0`, $`\mathcal{l}` is the residue characteristic, and for $`t = 0` the extension
+is tame. -/
 theorem normGradedMap_at_break (hℓ : (finrank K L).Prime) {t : ℕ}
     (ht : UpperJump K L ⟨t, Nat.cast_mem_ramificationIndexDomain t⟩) :
     Nat.card (normGradedMap K L t).ker = finrank K L ∧

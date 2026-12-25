@@ -9,23 +9,25 @@ public import TauCeti.NumberTheory.LocalField.Eisenstein.Quadratic
 public import TauCeti.NumberTheory.LocalField.Norm.Quadratic
 public import TauCeti.RingTheory.Norm.LocalRing
 
+set_option doc.verso true
+
 /-!
 # Unit norms in an Eisenstein quadratic basis
 
-Let `ω` be an integral root of `X² + t X + c`, with `t` in the maximal ideal and `c` a
-uniformizer. In the maximal-order basis `(1, ω)`, the norm of `x + y ω` is
-`x² - t x y + c y²`. It is a unit exactly when `x` is a unit, because its residue is `x²`.
+Let $`\omega` be an integral root of $`X^2 + t X + c`, with $`t` in the maximal ideal and $`c` a
+uniformizer. In the maximal-order basis $`(1, \omega)`, the norm of $`x + y \omega` is
+$`x^2 - t x y + c y^2`. It is a unit exactly when $`x` is a unit, because its residue is $`x^2`.
 Consequently the field norms of valuation zero have the single-family description
-`u² (1 - t v + c v²)`, with `u ∈ 𝒪[K]ˣ` and `v ∈ 𝒪[K]`.
+$`u^2 (1 - t v + c v^2)`, with $`u \in \mathcal{O}[K]^x` and $`v \in \mathcal{O}[K]`.
 
 The coordinates belong to the full ring of integers. In particular this applies to ramified
 quadratic extensions whose integral Eisenstein generator is a translated and scaled square
-root, where the linear coefficient `t` need not vanish.
+root, where the linear coefficient $`t` need not vanish.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
-* J.-P. Serre, *Local Fields*, Chapter V, §3.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
+* J.-P. Serre, _Local Fields_, Chapter V, §3.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Algebra.IsQuadraticExtension K L]
   {t c : 𝒪[K]} {ω : 𝒪[L]}
 
-/-- The norm in the maximal-order Eisenstein basis is `x² - t x y + c y²`. -/
+/-- The norm in the maximal-order Eisenstein basis is $`x^2 - t x y + c y^2`. -/
 theorem norm_eq_eisensteinQuadraticBasis (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0)
     (w : 𝒪[L]) :
@@ -79,7 +81,7 @@ theorem isUnit_norm_iff_eisensteinQuadraticBasis_repr_zero
     (by rw [hN]; exact (mem_maximalIdeal c).mpr hc.not_isUnit) w
 
 /-- The field norms of valuation zero in an Eisenstein quadratic extension are exactly
-`u² (1 - t v + c v²)` with `u` an integral unit and `v` integral. -/
+$`u^2 (1 - t v + c v^2)` with $`u` an integral unit and $`v` integral. -/
 theorem exists_norm_eq_iff_of_eisensteinQuadraticBasis
     (ht : t ∈ 𝓂[K]) (hc : Irreducible c)
     (hω : ω ^ 2 + algebraMap 𝒪[K] 𝒪[L] t * ω + algebraMap 𝒪[K] 𝒪[L] c = 0)

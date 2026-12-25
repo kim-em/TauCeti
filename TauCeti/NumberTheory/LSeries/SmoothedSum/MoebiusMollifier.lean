@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.LFunction.MoebiusMollifier
 public import TauCeti.NumberTheory.LSeries.SmoothedSum.Basic
 import TauCeti.NumberTheory.LSeries.Twist
 
+set_option doc.verso true
+
 /-!
 # The smoothed Dirichlet series of a Möbius-mollified L-function
 
@@ -18,7 +20,7 @@ representation of this tail is the starting integral for Montgomery's zero detec
 
 ## References
 
-* E. Bombieri, *Le grand crible dans la théorie analytique des nombres*, Astérisque 18 (1987),
+* E. Bombieri, _Le grand crible dans la théorie analytique des nombres_, Astérisque 18 (1987),
   §10, proof of Théorème 20, pp. 77–78.
 -/
 
@@ -29,8 +31,8 @@ open ArithmeticFunction Complex
 namespace DirichletCharacter
 
 /-- Mellin inversion for the Möbius-mollified Dirichlet L-function, evaluated at the
-shift `z`. The vertical integration line is to the right of both the gamma pole and
-`Re (z + s) = 1`. -/
+shift {lean}`z`. The vertical integration line is to the right of both the gamma pole and
+$`\operatorname{Re} (z + s) = 1`. -/
 theorem hasSum_mul_moebiusMollifier_exp {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (X : ℕ) (z : ℂ) {σ x : ℝ} (hσ : 0 < σ) (hline : 1 < σ + z.re) (hx : 0 < x) :
     HasSum (fun n : ℕ ↦ χ (n : ZMod N) * (truncatedMoebiusDivisorSum X n : ℂ) *
@@ -48,8 +50,8 @@ theorem hasSum_mul_moebiusMollifier_exp {N : ℕ} [NeZero N] (χ : DirichletChar
   have hst : 1 < ((σ : ℂ) + t * I + z).re := by simpa using hline
   rw [(χ.LSeriesHasSum_mul_moebiusMollifier X hst).LSeries_eq]
 
-/-- For `X ≥ 1`, the exponentially smoothed tail of the mollified L-series is the
-Mellin inverse with its unit term `exp (-x)` removed. This starts to the right of both
+/-- For $`X \ge 1`, the exponentially smoothed tail of the mollified L-series is the
+Mellin inverse with its unit term {lean}`exp (-x)` removed. This starts to the right of both
 poles; detecting zeros uses a subsequent shift of this line. -/
 theorem hasSum_mul_moebiusMollifier_exp_tail {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     {X : ℕ} (hX : 1 ≤ X) (z : ℂ) {σ x : ℝ} (hσ : 0 < σ) (hline : 1 < σ + z.re)

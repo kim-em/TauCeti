@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.Primitive.LegendreTwist
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.DirichletCharacter.Primitive.Finite
 
+set_option doc.verso true
+
 /-!
 # Zero-density transfer for Legendre twists over prime windows
 
@@ -20,7 +22,7 @@ of primitive characters with a zero in a box bounds the number of bad twist prim
 multiplying the bound by the size of the family of base characters.
 
 This is the conductor-counting step in Levent Alpöge's quadratic twist selection method;
-see <https://github.com/leanprover-community/riemann-hypothesis>.
+see {url}`https://github.com/leanprover-community/riemann-hypothesis`.
 -/
 
 public section
@@ -29,8 +31,9 @@ open Filter
 
 namespace TauCeti
 
-/-- The nontrivial primitive characters of conductor at most `Q` with a zero in the box
-`σ ≤ Re s`, `|Im s| ≤ H`. A character is counted once even if it has several zeros there. -/
+/-- The nontrivial primitive characters of conductor at most {lean}`Q` with a zero in the box
+$`\sigma \le \operatorname{Re} s`, $`|\operatorname{Im} s| \le H`. A character is counted once even
+if it has several zeros there. -/
 def primitiveCharactersWithBoxZero (Q σ H : ℝ) : Set PrimitiveDirichletCharacter :=
   {χ | (χ.level : ℝ) ≤ Q ∧ χ ≠ 1 ∧
     ∃ s : ℂ, σ ≤ s.re ∧ |s.im| ≤ H ∧ χ.character.LFunction s = 0}
@@ -47,8 +50,8 @@ theorem finite_primitiveCharactersWithBoxZero (Q σ H : ℝ) :
   (PrimitiveDirichletCharacter.finite_setOf_level_le ⌊Q⌋₊).subset fun _ hχ ↦
     Nat.le_floor (mem_primitiveCharactersWithBoxZero_iff.mp hχ).1
 
-/-- Odd primes for which a coprime Legendre twist of some base character in `Ξ` has a zero
-in the box `σ < Re s`, `|Im s| ≤ H`. -/
+/-- Odd primes for which a coprime Legendre twist of some base character in {lean}`Ξ` has a zero
+in the box $`\sigma < \operatorname{Re} s`, $`|\operatorname{Im} s| \le H`. -/
 def legendreTwistBadPrimes (Ξ : Set PrimitiveDirichletCharacter) (σ H : ℝ) : Set ℕ :=
   {p | ∃ hp : p.Prime, p ≠ 2 ∧ ∃ ξ ∈ Ξ, (ξ.level : ℕ).Coprime p ∧
     ∃ s : ℂ, σ < s.re ∧ |s.im| ≤ H ∧ (ξ.legendreTwist hp).character.LFunction s = 0}
@@ -60,9 +63,9 @@ def legendreTwistBadPrimes (Ξ : Set PrimitiveDirichletCharacter) (σ H : ℝ) :
         ∃ s : ℂ, σ < s.re ∧ |s.im| ≤ H ∧ (ξ.legendreTwist hp).character.LFunction s = 0 :=
   Iff.rfl
 
-/-- For primes in a window between `F` and `U`, the number of bad primes for a family of
-base conductors at most `F` is at most the number of nontrivial primitive characters of
-conductor at most `F * U` having a zero in the corresponding closed box. -/
+/-- For primes in a window between {lean}`F` and {lean}`U`, the number of bad primes for a family of
+base conductors at most {lean}`F` is at most the number of nontrivial primitive characters of
+conductor at most $`F \cdot U` having a zero in the corresponding closed box. -/
 theorem ncard_legendreTwistBadPrimes_le {Ξ : Set PrimitiveDirichletCharacter}
     {P : Set ℕ} {F U σ H : ℝ} (hΞ : ∀ ξ ∈ Ξ, (ξ.level : ℝ) ≤ F)
     (hP : ∀ p ∈ P, F ≤ (p : ℝ) ∧ (p : ℝ) ≤ U) :
@@ -91,13 +94,14 @@ theorem ncard_legendreTwistBadPrimes_le {Ξ : Set PrimitiveDirichletCharacter}
   have hfin : S.Finite := finite_primitiveCharactersWithBoxZero ..
   exact (Set.ncard_le_ncard hsub (hfin.image _)).trans (Set.ncard_image_le hfin)
 
-/-- Suppose the number of nontrivial primitive characters of conductor at most `Q` with a zero in
-`σ ≤ Re s`, `|Im s| ≤ Q` (conductor bound and height both equal to `Q`) is eventually at most
-`C * Q^a`. Take a window of primes in `[F, U]` with `1 ≤ F ≤ √U` containing at least `U^b`
-primes, and base characters of conductor at most `F`. Call a window prime bad if some coprime
-Legendre twist of a base character by it has a zero in `σ < Re s`, `|Im s| ≤ F * U`. If
-`3a/2 < b`, then for large `U` the bad primes are at most an `η` fraction of the window,
-uniformly in the family, the window and `F`. -/
+/-- Suppose the number of nontrivial primitive characters of conductor at most $`Q` with a zero in
+$`\sigma \le \operatorname{Re} s`, $`|\operatorname{Im} s| \le Q` (conductor bound and height both
+equal to $`Q`) is eventually at most $`C \cdot Q^a`. Take a window of primes in $`[F, U]` with
+$`1 \le F \le \sqrt{U}` containing at least $`U^b` primes, and base characters of conductor at most
+$`F`. Call a window prime bad if some coprime Legendre twist of a base character by it has a zero in
+$`\sigma < \operatorname{Re} s`, $`|\operatorname{Im} s| \le F \cdot U`. If $`3a/2 < b`, then for
+large $`U` the bad primes are at most an {lean}`η` fraction of the window, uniformly in the family,
+the window and $`F`. -/
 theorem eventually_ncard_legendreTwistBadPrimes_le_mul {a b C η σ : ℝ}
     (ha : 0 ≤ a) (hab : 3 / 2 * a < b) (hη : 0 < η)
     (hdensity : ∀ᶠ Q : ℝ in atTop,

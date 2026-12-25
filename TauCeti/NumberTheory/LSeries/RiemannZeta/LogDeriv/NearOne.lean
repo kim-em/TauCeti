@@ -13,36 +13,42 @@ import TauCeti.Algebra.Order.GroupWithZero.Basic
 import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithmic derivative of the Riemann zeta function near `s = 1`
+# The logarithmic derivative of the Riemann zeta function near $`s = 1`
 
-The function `ζ′/ζ(s) + (s - 1)⁻¹` is bounded on every compact subset of the closed half-plane
-`1 ≤ re s`, punctured at `s = 1`. In particular there is one absolute constant `C` with
-`‖-ζ′/ζ(1 + η) - η⁻¹‖ ≤ C` (and hence `-(ζ′/ζ(1 + η)).re ≤ η⁻¹ + C` with `C ≥ 0`) for all
-`0 < η ≤ 1`. The constant term of `ζ′/ζ` at `s = 1`, its finite part in the sense of
-`TauCeti.logDerivFinitePart`, is Euler's constant.
+The function $`\zeta'/\zeta(s) + (s - 1)^{-1}` is bounded on every compact subset of the closed
+half-plane $`1 \le re s`, punctured at $`s = 1`. In particular there is one absolute constant $`C`
+with $`\|-\zeta'/\zeta(1 + \eta) - \eta^{-1}\| \le C` (and hence
+$`-\operatorname{Re}(\zeta'/\zeta(1 + \eta)) \le \eta^{-1} + C` with $`C \ge 0`) for all
+$`0 < \eta \le 1`. The constant term of $`\zeta'/\zeta` at $`s = 1`, its finite part in the sense of
+{name}`TauCeti.logDerivFinitePart`, is Euler's constant.
 
-The proof identifies `ζ′/ζ(s) + (s - 1)⁻¹` with the logarithmic derivative of the regularized
-function `(s - 1) ζ(s)`, which is Mathlib's `DirichletCharacter.LFunctionTrivChar₁` at level one.
-Its negative logarithmic derivative is continuous wherever `ζ` does not vanish, including at `s = 1`
-(`DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁`), and `ζ` has no zero on
-`1 ≤ re s` (`riemannZeta_ne_zero_of_one_le_re`).
+The proof identifies $`\zeta'/\zeta(s) + (s - 1)^{-1}` with the logarithmic derivative of the
+regularized function $`(s - 1) \zeta(s)`, which is Mathlib's
+{name}`DirichletCharacter.LFunctionTrivChar₁` at level one. Its negative logarithmic derivative is
+continuous wherever $`\zeta` does not vanish, including at $`s = 1`
+({name}`DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁`), and $`\zeta` has no zero
+on $`1 \le re s` ({name}`riemannZeta_ne_zero_of_one_le_re`).
 
 ## Main results
 
-* `TauCeti.logDeriv_riemannZeta_add_inv_sub_one`
-* `TauCeti.logDerivFinitePart_riemannZeta_one`
-* `TauCeti.tendsto_logDeriv_riemannZeta_add_inv`: `ζ′/ζ(s) + (s - 1)⁻¹ → γ` as `s → 1`.
-* `DirichletCharacter.LFunctionTrivChar₁_one_eq_riemannZeta₁`: `(s - 1) ζ(s)` is Mathlib's
-  `riemannZeta₁`.
-* `DirichletCharacter.logDeriv_LFunctionTrivChar₁_one_zero` and
-  `DirichletCharacter.logDeriv_LFunctionTrivChar₁_one_one`: the logarithmic derivative of
-  `(s - 1) ζ(s)` at `0` and `1`.
-* `IsCompact.exists_norm_logDeriv_riemannZeta_add_inv_sub_one_le`
-* `TauCeti.exists_norm_neg_logDeriv_riemannZeta_one_add_sub_inv_le`
-* `TauCeti.exists_neg_re_logDeriv_riemannZeta_one_add_le`
-* `TauCeti.exists_neg_re_logDeriv_riemannZeta_one_add_le_inv_add_mul`
+* {forward}`TauCeti.logDeriv_riemannZeta_add_inv_sub_one`
+* {forward}`TauCeti.logDerivFinitePart_riemannZeta_one`
+* {forward}`TauCeti.tendsto_logDeriv_riemannZeta_add_inv`:
+  $`\zeta'/\zeta(s) + (s - 1)^{-1} \to \gamma` as $`s \to 1`.
+* {forward}`DirichletCharacter.LFunctionTrivChar₁_one_eq_riemannZeta₁`: $`(s - 1) \zeta(s)` is
+  Mathlib's {name}`riemannZeta₁`.
+* {forward}`DirichletCharacter.logDeriv_LFunctionTrivChar₁_one_zero` and
+  {forward}`DirichletCharacter.logDeriv_LFunctionTrivChar₁_one_one`: the logarithmic derivative of
+  $`(s - 1) \zeta(s)` at $`0` and $`1`.
+* {forward}`IsCompact.exists_norm_logDeriv_riemannZeta_add_inv_sub_one_le`
+* {forward}`TauCeti.exists_norm_neg_logDeriv_riemannZeta_one_add_sub_inv_le`
+* {forward}`TauCeti.exists_neg_re_logDeriv_riemannZeta_one_add_le`
+* {forward}`TauCeti.exists_neg_re_logDeriv_riemannZeta_one_add_le_inv_add_mul`
 -/
 
 public section
@@ -51,8 +57,8 @@ open Complex DirichletCharacter
 
 namespace TauCeti
 
-/-- Away from `s = 1` and the zeros of `ζ`, `ζ′/ζ(s) + (s - 1)⁻¹` is the logarithmic derivative of
-the regularized function `(s - 1) ζ(s)`. -/
+/-- Away from $`s = 1` and the zeros of $`\zeta`, $`\zeta'/\zeta(s) + (s - 1)^{-1}` is the
+logarithmic derivative of the regularized function $`(s - 1) \zeta(s)`. -/
 theorem logDeriv_riemannZeta_add_inv_sub_one {s : ℂ} (hs : s ≠ 1) (hζ : riemannZeta s ≠ 0) :
     logDeriv riemannZeta s + (s - 1)⁻¹ = logDeriv (LFunctionTrivChar₁ 1) s := by
   have hs' : s - 1 ≠ 0 := sub_ne_zero_of_ne hs
@@ -60,7 +66,7 @@ theorem logDeriv_riemannZeta_add_inv_sub_one {s : ℂ} (hs : s ≠ 1) (hζ : rie
     LFunctionTrivChar₁_one_apply_of_ne_one hs, LFunctionTrivChar, LFunction_modOne_eq]
   field_simp
 
-/-- The finite part of `ζ′ / ζ` at `1` is the Euler–Mascheroni constant. -/
+/-- The finite part of $`\zeta' / \zeta` at $`1` is the Euler–Mascheroni constant. -/
 @[simp] theorem logDerivFinitePart_riemannZeta_one :
     logDerivFinitePart riemannZeta 1 = (Real.eulerMascheroniConstant : ℂ) := by
   have ha := differentiable_riemannZeta₁.analyticAt (z := (1 : ℂ))
@@ -72,7 +78,7 @@ theorem logDeriv_riemannZeta_add_inv_sub_one {s : ℂ} (hs : s ≠ 1) (hζ : rie
     ring
 
 open Filter Topology in
-/-- `ζ′/ζ(s) + (s - 1)⁻¹` tends to Euler's constant as `s → 1`. -/
+/-- $`\zeta'/\zeta(s) + (s - 1)^{-1}` tends to Euler's constant as $`s \to 1`. -/
 theorem tendsto_logDeriv_riemannZeta_add_inv :
     Tendsto (fun s : ℂ ↦ logDeriv riemannZeta s + (s - 1)⁻¹) (𝓝[≠] 1)
       (𝓝 (Real.eulerMascheroniConstant : ℂ)) := by
@@ -93,7 +99,7 @@ theorem LFunctionTrivChar₁_one_eq_riemannZeta₁ : LFunctionTrivChar₁ 1 = ri
   · rw [LFunctionTrivChar₁_one_apply_of_ne_one hs, riemannZeta_eq_inv_sub_mul hs,
       ← mul_assoc, mul_inv_cancel₀ (sub_ne_zero.mpr hs), one_mul]
 
-/-- The logarithmic derivative of `(s - 1) ζ(s)` at `0` is `log (2π) - 1`. -/
+/-- The logarithmic derivative of $`(s - 1) \zeta(s)` at $`0` is $`\log (2\pi) - 1`. -/
 theorem logDeriv_LFunctionTrivChar₁_one_zero :
     logDeriv (LFunctionTrivChar₁ 1) 0 = (Real.log (2 * Real.pi) : ℂ) - 1 := by
   rw [← TauCeti.logDeriv_riemannZeta_add_inv_sub_one zero_ne_one (by simp [riemannZeta_zero])]
@@ -101,7 +107,7 @@ theorem logDeriv_LFunctionTrivChar₁_one_zero :
     ofReal_log (by positivity : 0 ≤ 2 * Real.pi), ofReal_mul, ofReal_ofNat]
   ring
 
-/-- The logarithmic derivative of `(s - 1) ζ(s)` at `1` is Euler's constant. -/
+/-- The logarithmic derivative of $`(s - 1) \zeta(s)` at $`1` is Euler's constant. -/
 theorem logDeriv_LFunctionTrivChar₁_one_one :
     logDeriv (LFunctionTrivChar₁ 1) 1 = (Real.eulerMascheroniConstant : ℂ) := by
   simp only [LFunctionTrivChar₁_one_eq_riemannZeta₁, logDeriv_apply, riemannZeta₁_one,
@@ -109,8 +115,8 @@ theorem logDeriv_LFunctionTrivChar₁_one_one :
 
 end DirichletCharacter
 
-/-- On a compact subset of the closed half-plane `1 ≤ re s`, the function `ζ′/ζ(s) + (s - 1)⁻¹`
-is bounded away from `s = 1`. -/
+/-- On a compact subset of the closed half-plane $`1 \le re s`, the function
+$`\zeta'/\zeta(s) + (s - 1)^{-1}` is bounded away from $`s = 1`. -/
 theorem IsCompact.exists_norm_logDeriv_riemannZeta_add_inv_sub_one_le {K : Set ℂ}
     (hK : IsCompact K) (hK₁ : K ⊆ {s | 1 ≤ s.re}) :
     ∃ C, ∀ s ∈ K, s ≠ 1 → ‖logDeriv riemannZeta s + (s - 1)⁻¹‖ ≤ C := by
@@ -128,8 +134,8 @@ theorem IsCompact.exists_norm_logDeriv_riemannZeta_add_inv_sub_one_le {K : Set �
 
 namespace TauCeti
 
-/-- **The pole of `-ζ′/ζ` at `s = 1`.** One absolute constant `C` satisfies
-`‖-ζ′/ζ(1 + η) - η⁻¹‖ ≤ C` for every `0 < η ≤ 1`. -/
+/-- *The pole of $`-\zeta'/\zeta` at $`s = 1`.* One absolute constant $`C` satisfies
+$`\|-\zeta'/\zeta(1 + \eta) - \eta^{-1}\| \le C` for every $`0 < \eta \le 1`. -/
 theorem exists_norm_neg_logDeriv_riemannZeta_one_add_sub_inv_le :
     ∃ C, ∀ η : ℝ, 0 < η → η ≤ 1 → ‖-logDeriv riemannZeta (1 + η) - (η : ℂ)⁻¹‖ ≤ C := by
   obtain ⟨C, hC⟩ := ((isCompact_Icc (a := (0 : ℝ)) (b := 1)).image
@@ -141,8 +147,9 @@ theorem exists_norm_neg_logDeriv_riemannZeta_one_add_sub_inv_le :
   have := hC _ ⟨η, ⟨hη.le, hη₁⟩, rfl⟩ (by simpa using hη.ne')
   rwa [add_sub_cancel_left, ← norm_neg, neg_add] at this
 
-/-- **Real-part pole bound for `-ζ′/ζ` on `(1, 2]`.** There is a constant `C ≥ 0` such that
-`-(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + C` for every `0 < η ≤ 1`. -/
+/-- *Real-part pole bound for $`-\zeta'/\zeta` on $`(1, 2]`.* There is a constant $`C \ge 0` such
+that {lean}`∀ (η C : ℝ), -(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + C` for every $`0 < \eta \le 1`.
+-/
 theorem exists_neg_re_logDeriv_riemannZeta_one_add_le :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {η : ℝ}, 0 < η → η ≤ 1 → -(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + C := by
@@ -155,9 +162,10 @@ theorem exists_neg_re_logDeriv_riemannZeta_one_add_le :
   rw [sub_re, neg_re, hre] at hle
   linarith
 
-/-- **Scaled real-part pole bound for `-ζ′/ζ` on `(1, 2]`.** For any positive threshold `L₀ > 0`,
-there is a constant `C ≥ 0` such that `-(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + C * L` for
-every `0 < η ≤ 1` and `L₀ ≤ L`. -/
+/-- *Scaled real-part pole bound for $`-\zeta'/\zeta` on $`(1, 2]`.* For any positive threshold
+$`L_0 > 0`, there is a constant $`C \ge 0` such that
+{lean}`∀ (η C L : ℝ), -(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + C * L` for every $`0 < \eta \le 1`
+and $`L_0 \le L`. -/
 theorem exists_neg_re_logDeriv_riemannZeta_one_add_le_inv_add_mul {L₀ : ℝ} (hL₀ : 0 < L₀) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {η L : ℝ}, 0 < η → η ≤ 1 → L₀ ≤ L → -(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + C * L := by

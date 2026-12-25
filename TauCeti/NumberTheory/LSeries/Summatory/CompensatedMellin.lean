@@ -9,22 +9,26 @@ public import TauCeti.NumberTheory.LSeries.Summatory.Mellin
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.LaplaceTransform.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transform after subtraction of a summatory main term
 
-Subtracting `A * x` from a Dirichlet series' summatory function subtracts `A / (s - 1)`
-from its Mellin transform. If the Dirichlet series converges for real `s` sufficiently
-close to `1` from above and the summatory error weighted by `x⁻²` is integrable on `(1, ∞)`,
-this transform has a right-hand limit at `1`. This identifies the constant term in smoothed
-summation formulas with the right-hand limit at `1` of the compensated Dirichlet series.
+Subtracting $`A \cdot x` from a Dirichlet series' summatory function subtracts $`A / (s - 1)` from
+its Mellin transform. If the Dirichlet series converges for real $`s` sufficiently close to $`1`
+from above and the summatory error weighted by $`x^{-2}` is integrable on $`(1, \infty)`, this
+transform has a right-hand limit at $`1`. This identifies the constant term in smoothed summation
+formulas with the right-hand limit at $`1` of the compensated Dirichlet series.
 
-Similarly, subtracting `(log x)^(j + 1) / (j + 1) + L` from the summatory function subtracts
-`j! / u^(j + 2) + L / u` from its Mellin transform at `u > 0`. If the remaining error is integrable
-against `dx / x` on `(1, ∞)`, then `LSeries a u - j! / u^(j + 1)` tends to `L` as `u → 0⁺`
-(`TauCeti.LSeries.tendsto_sub_factorial_div_pow_of_integrable_summatory_error`). This is the
-Abelian direction used to identify the constant term of sums such as
-`∑_{n ≤ x} Λ(n) (log n)^j / n`.
+Similarly, subtracting $`(\log x)^{j + 1} / (j + 1) + L` from the summatory function subtracts
+$`j! / u^{j + 2} + L / u` from its Mellin transform at $`u > 0`. If the remaining error is
+integrable against $`dx / x` on $`(1, \infty)`, then
+$`\operatorname{LSeries}(a, u) - j! / u^{j + 1}` tends to $`L` as $`u \to 0^+`
+({forward}`TauCeti.LSeries.tendsto_sub_factorial_div_pow_of_integrable_summatory_error`). This is
+the Abelian direction used to identify the constant term of sums such as
+$`\sum_{n \le x} \Lambda(n) (\log n)^j / n`.
 -/
 
 public section
@@ -35,7 +39,7 @@ open scoped Topology
 namespace TauCeti.LSeries
 
 /-- The compensated Dirichlet series divided by its parameter is the Mellin transform of
-the summatory error. Here the pole is subtracted as `A / (s - 1)` after division by `s`. -/
+the summatory error. Here the pole is subtracted as $`A / (s - 1)` after division by {lean}`s`. -/
 theorem integral_summatory_sub_linear_mul_cpow {a : ℕ → ℂ} (A : ℂ) {s : ℂ}
     (ha : LSeriesSummable a s) (hs : 1 < s.re) :
     (∫ t in Ioi (1 : ℝ), ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) * (t : ℂ) ^ (-(s + 1))) =
@@ -59,9 +63,10 @@ theorem integral_summatory_sub_linear_mul_cpow {a : ℕ → ℂ} (A : ℂ) {s : 
   have he : -s + 1 = -(s - 1) := by ring
   rw [he, neg_div_neg_eq, mul_one_div]
 
-/-- If the Dirichlet series of `a` is summable for real parameters sufficiently close to `1`
-from above and the summatory error divided by `x²` is integrable on `(1, ∞)`, the compensated
-Dirichlet series has a right-hand limit at `1` given by the integral of that weighted error. -/
+/-- If the Dirichlet series of {lean}`a` is summable for real parameters sufficiently close to $`1`
+from above and the summatory error divided by $`x^2` is integrable on $`(1, \infty)`, the
+compensated Dirichlet series has a right-hand limit at $`1` given by the integral of that weighted
+error. -/
 theorem tendsto_sub_linear_pole_of_integrable_summatory_error {a : ℕ → ℂ} (A : ℂ)
     (ha : ∀ᶠ σ : ℝ in 𝓝[>] 1, LSeriesSummable a (σ : ℂ))
     (hE : IntegrableOn (fun t : ℝ ↦ ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) / (t : ℂ) ^ 2)
@@ -106,10 +111,11 @@ theorem tendsto_sub_linear_pole_of_integrable_summatory_error {a : ℕ → ℂ} 
     ring_nf
   rw [hInt, mul_sub, mul_div_cancel₀ _ hσ₀, ← mul_div_assoc, mul_comm (σ : ℂ) A]
 
-/-- **Abelian limit for a logarithmic-power main term.** Suppose the summatory function of `a`
-is `(log x) ^ (j + 1) / (j + 1) + L` up to an error that is integrable against `dx / x` on
-`(1, ∞)`, and the Dirichlet series of `a` converges absolutely at small positive real
-parameters. Then `LSeries a u - j! / u ^ (j + 1)` tends to `L` as `u → 0⁺`. -/
+/-- *Abelian limit for a logarithmic-power main term.* Suppose the summatory function of {lean}`a`
+is $`(\log x)^{j + 1} / (j + 1) + L` up to an error that is integrable against $`dx / x` on
+$`(1, \infty)`, and the Dirichlet series of {lean}`a` converges absolutely at small positive real
+parameters. Then {lean}`fun u : ℝ ↦ LSeries a (u : ℂ) - j.factorial / (u : ℂ) ^ (j + 1)` tends to
+{lean}`L` as $`u \to 0^+`. -/
 theorem tendsto_sub_factorial_div_pow_of_integrable_summatory_error {a : ℕ → ℂ} (j : ℕ) (L : ℂ)
     (ha : ∀ᶠ u : ℝ in 𝓝[>] 0, LSeriesSummable a (u : ℂ))
     (hE : IntegrableOn (fun t : ℝ ↦ ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) -

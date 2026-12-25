@@ -9,17 +9,19 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Liouville
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 import TauCeti.NumberTheory.LSeries.Convergence
 
+set_option doc.verso true
+
 /-!
 # The Dirichlet series of the Liouville function
 
 The canonical Liouville coefficients have absolute value one at every positive index. Their
-Dirichlet series therefore converges absolutely exactly on `Re s > 1`, and there it has sum
-`ζ(2s) / ζ(s)`.
+Dirichlet series therefore converges absolutely exactly on $`\operatorname{Re} s > 1`, and there it
+has sum $`\zeta(2s) / \zeta(s)`.
 
-The quotient identity follows the Euler-product argument in
-[Arend Mellendijk and the PNT+ contributors, Prime Number Theorem and More][PNT],
-`LSeries_liouville_eq`, using Mathlib's canonical Liouville function and completely
-multiplicative Euler product.
+The quotient identity follows the Euler-product argument in [Arend Mellendijk and the PNT+
+contributors, Prime Number Theorem and More][PNT], the source's lemma on the L-series of the
+Liouville function, using Mathlib's canonical Liouville function and completely multiplicative Euler
+product.
 
 [PNT]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/f2692ef9a88ca93932d61265c73dd3491fbc08d8/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean#L1860-L1897
 -/
@@ -30,13 +32,13 @@ open Nat Complex ArithmeticFunction
 
 namespace TauCeti
 
-/-- The Liouville function is bounded by `1` in absolute value: its values are `0` and `±1`. -/
+/-- The Liouville function is bounded by $`1` in absolute value: its values are $`0` and $`\pm1`. -/
 theorem norm_liouville_le_one (n : ℕ) : ‖(liouville n : ℂ)‖ ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · simp [liouville_apply hn]
 
-/-- The Liouville Dirichlet series converges absolutely exactly on `Re s > 1`. -/
+/-- The Liouville Dirichlet series converges absolutely exactly on $`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_liouville_iff {s : ℂ} :
     LSeriesSummable (fun n ↦ (liouville n : ℂ)) s ↔ 1 < s.re := by
   have hnorm : (fun n ↦ ‖_root_.LSeries.term (fun n ↦ (liouville n : ℂ)) s n‖) =
@@ -60,7 +62,7 @@ theorem abscissaOfAbsConv_liouville :
     LSeriesSummable_liouville_iff).trans EReal.coe_one
 
 
-/-- The Liouville Dirichlet series has sum `ζ(2s) / ζ(s)` on `Re s > 1`. -/
+/-- The Liouville Dirichlet series has sum $`\zeta(2s) / \zeta(s)` on $`\operatorname{Re} s > 1`. -/
 theorem LSeriesHasSum_liouville {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n ↦ (ArithmeticFunction.liouville n : ℂ)) s
       (riemannZeta (2 * s) / riemannZeta s) := by

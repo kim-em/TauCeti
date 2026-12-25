@@ -13,47 +13,52 @@ import TauCeti.NumberTheory.DirichletCharacter.LFunction.PrimeBias
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.InertPrimeSum.Basic
 import TauCeti.NumberTheory.LSeries.Quadratic.RealZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform exclusion of Landau–Siegel zeros
 
-There is one absolute constant `c > 0` such that every real zero `β` of `L(s, χ)`, for every
-primitive nonprincipal quadratic Dirichlet character `χ` of conductor `q`, satisfies
-`(1 - β) log q ≥ c` (`TauCeti.landau_siegel_exclusion`). For an imprimitive nonprincipal
-quadratic character the same holds with the level in place of the conductor
-(`TauCeti.exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero`). In particular no quadratic
-character has a Landau–Siegel zero, so an estimate whose error term allows for such an
-exceptional zero holds without it.
+There is one absolute constant $`c > 0` such that every real zero $`\beta` of $`L(s, \chi)`, for
+every primitive nonprincipal quadratic Dirichlet character $`\chi` of conductor $`q`, satisfies
+$`(1 - \beta) \log q \ge c` ({forward}`TauCeti.landau_siegel_exclusion`). For an imprimitive
+nonprincipal quadratic character the same holds with the level in place of the conductor
+({forward}`TauCeti.exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero`). In particular no quadratic
+character has a Landau–Siegel zero, so an estimate whose error term allows for such an exceptional
+zero holds without it.
 
-Write `δ = (1 - β) log q` and weigh the primes `p ≤ X = q ^ C` by `log p / p`, a total weight of
-`log X + O(1)` (Mertens). Two estimates bound the weight of the primes with `χ(p) = -1`:
+Write $`\delta = (1 - \beta) \log q` and weigh the primes $`p \le X = q^C` by $`\log p / p`, a total
+weight of $`\log X + O(1)` (Mertens). Two estimates bound the weight of the primes with
+$`\chi(p) = -1`:
 
 * Landau's deduction
-  (`exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero`, in namespace
-  `DirichletCharacter`) shows that a zero `β > 0` leaves all of it but
-  `A (log q + (1 - β) (log X) ^ 2)` to these primes, for an absolute `A`;
-* the determinant method (`TauCeti.inert_prime_sum_le`) shows that they carry at most
-  `(3 / 4) log X + K_C`, for every large enough `C` divisible by `3`.
+  ({name (full := DirichletCharacter.exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero)}`exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero`,
+  in namespace {name}`DirichletCharacter`) shows that a zero $`\beta > 0` leaves all of it but
+  $`A (\log q + (1 - \beta) (\log X)^2)` to these primes, for an absolute $`A`;
+* the determinant method ({name}`TauCeti.inert_prime_sum_le`) shows that they carry at most
+  $`(3 / 4) \log X + K_C`, for every large enough $`C` divisible by $`3`.
 
-At `X = q ^ C` with `C ≥ 8 A` this gives `(C / 4 - A - A C ^ 2 δ) log q ≤ K_C`, so
-`δ ≥ 1 / (16 A C)` as soon as `log q > 16 K_C / C`. Below this threshold the conductor is
-bounded, and the inverse-level gap `1 - β ≥ log φ / (512 q)`
-(`DirichletCharacter.div_level_le_one_sub_of_LFunction_eq_zero`) bounds `δ` from below. A zero
-`β ≤ 0` has `δ ≥ log q > 1`. So no conductor is set aside, and the constant is
-`c = min (1 / (16 A C)) (min 1 (log φ / (512 exp (16 K_C / C))))`, an explicit expression in the
-constants of the two estimates. The Lean statements are existential and do not record this.
+At $`X = q^C` with $`C \ge 8 A` this gives $`(C / 4 - A - A C^2 \delta) \log q \le K_C`, so
+$`\delta \ge 1 / (16 A C)` as soon as $`\log q > 16 K_C / C`. Below this threshold the conductor is
+bounded, and the inverse-level gap $`1 - \beta \ge \log \varphi / (512 q)`
+({name}`DirichletCharacter.div_level_le_one_sub_of_LFunction_eq_zero`) bounds $`\delta` from below.
+A zero $`\beta \le 0` has $`\delta \ge \log q > 1`. So no conductor is set aside, and the constant
+is $`c = \min (1 / (16 A C)) (\min 1 (\log \varphi / (512 \exp (16 K_C / C))))`, an explicit
+expression in the constants of the two estimates. The Lean statements are existential and do not
+record this.
 
 ## Main results
 
-* `TauCeti.landau_siegel_exclusion`: `(1 - β) log q ≥ c` for every real zero `β` of every
-  primitive nonprincipal quadratic character of conductor `q`.
-* `TauCeti.exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero`: the same bound for every
+* {forward}`TauCeti.landau_siegel_exclusion`: $`(1 - \beta) \log q \ge c` for every real zero
+  $`\beta` of every primitive nonprincipal quadratic character of conductor $`q`.
+* {forward}`TauCeti.exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero`: the same bound for every
   nonprincipal quadratic character, with its level in place of the conductor.
 
 ## References
 
-* B. Green, *On Landau–Siegel zeros*, 2026, Theorem 1.1 (the inert-prime bound).
-* OpenAI, *Uniform exclusion of Landau–Siegel zeros*, OpenAI mathematics release of
+* B. Green, _On Landau–Siegel zeros_, 2026, Theorem 1.1 (the inert-prime bound).
+* OpenAI, _Uniform exclusion of Landau–Siegel zeros_, OpenAI mathematics release of
   1 October 2026, Theorem 1 and §§2, 6 (the deduction from the prime bias).
 -/
 
@@ -63,9 +68,9 @@ open DirichletCharacter
 
 namespace TauCeti
 
-/-- Above an explicit conductor threshold `exp T`, a real zero `β > 0` of a primitive
-nonprincipal quadratic character of conductor `q` satisfies `(1 - β) log q ≥ c`: the prime bias
-forced by the zero contradicts the inert-prime bound at `X = q ^ C`. -/
+/-- Above an explicit conductor threshold $`\exp T`, a real zero $`\beta > 0` of a primitive
+nonprincipal quadratic character of conductor $`q` satisfies $`(1 - \beta) \log q \ge c`: the prime
+bias forced by the zero contradicts the inert-prime bound at $`X = q^C`. -/
 private theorem exists_pos_le_one_sub_mul_log_of_lt_log :
     ∃ c : ℝ, 0 < c ∧ ∃ T : ℝ, ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
       χ.IsPrimitive → χ.IsQuadratic → χ ≠ 1 → T < Real.log q →
@@ -110,9 +115,9 @@ private theorem exists_pos_le_one_sub_mul_log_of_lt_log :
   rw [div_lt_iff₀ hC0] at hT
   linarith
 
-/-- **Uniform exclusion of Landau–Siegel zeros.** There is an absolute constant `c > 0` such that
-every real zero `β` of `L(s, χ)`, for every primitive nonprincipal quadratic Dirichlet character
-`χ` of conductor `q`, satisfies `c ≤ (1 - β) log q`. -/
+/-- *Uniform exclusion of Landau–Siegel zeros.* There is an absolute constant $`c > 0` such that
+every real zero $`\beta` of $`L(s, \chi)`, for every primitive nonprincipal quadratic Dirichlet
+character $`\chi` of conductor $`q`, satisfies $`c \le (1 - \beta) \log q`. -/
 theorem landau_siegel_exclusion :
     ∃ c : ℝ, 0 < c ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
       χ.IsPrimitive → χ.IsQuadratic → χ ≠ 1 →
@@ -140,9 +145,9 @@ theorem landau_siegel_exclusion :
   exact (min_le_right _ _).trans <| (min_le_right _ _).trans <|
     hgap'.trans (le_mul_of_one_le_right h1β hL.le)
 
-/-- **Uniform exclusion of Landau–Siegel zeros, at any level.** There is an absolute constant
-`c > 0` such that every real zero `β` of `L(s, χ)`, for every nonprincipal quadratic Dirichlet
-character `χ` of nonzero level `N`, primitive or not, satisfies `c ≤ (1 - β) log N`. -/
+/-- *Uniform exclusion of Landau–Siegel zeros, at any level.* There is an absolute constant $`c > 0`
+such that every real zero $`\beta` of $`L(s, \chi)`, for every nonprincipal quadratic Dirichlet
+character $`\chi` of nonzero level $`N`, primitive or not, satisfies $`c \le (1 - \beta) \log N`. -/
 theorem exists_pos_le_one_sub_mul_log_of_LFunction_eq_zero :
     ∃ c : ℝ, 0 < c ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
       χ.IsQuadratic → χ ≠ 1 →

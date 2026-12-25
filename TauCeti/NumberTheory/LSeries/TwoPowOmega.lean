@@ -13,17 +13,20 @@ import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.EulerProduct
 
+set_option doc.verso true
+
 /-!
 # The Dirichlet series of two to the number of distinct prime factors
 
-The raw coefficients `2 ^ cardDistinctFactors n` have value one at zero, which the Dirichlet
-series ignores. The series converges absolutely exactly on `Re s > 1`, has local Euler factor
-`(1 + p ^ (-s)) / (1 - p ^ (-s))`, and equals `ζ(s)² / ζ(2s)` on that half-plane.
+The raw coefficients {lean}`fun n : ℕ => 2 ^ ArithmeticFunction.cardDistinctFactors n` have value
+one at zero, which the Dirichlet series ignores. The series converges absolutely exactly on
+$`\operatorname{Re} s > 1`, has local Euler factor $`(1 + p^{-s}) / (1 - p^{-s})`, and equals
+$`\zeta(s)^2 / \zeta(2s)` on that half-plane.
 
-Off index zero the coefficients count the squarefree divisors, `2 ^ ω = μ² ⍟ 1`, so the series is
-the product of `ζ(s)` with the series `ζ(s) / ζ(2s)` of `μ²`; this gives convergence and the sum.
-Since `2 ^ ω(n) ≥ 1`, the series dominates that of the constant sequence `1`, which fixes its
-abscissa of absolute convergence at `1`.
+Off index zero the coefficients count the squarefree divisors, $`2^{\omega} = \mu^2 \ast 1`, so the
+series is the product of $`\zeta(s)` with the series $`\zeta(s) / \zeta(2s)` of $`\mu^2`; this gives
+convergence and the sum. Since $`2^{\omega}(n) \ge 1`, the series dominates that of the constant
+sequence $`1`, which fixes its abscissa of absolute convergence at $`1`.
 
 The Euler product argument is adapted from the distinct-prime-factor series in
 [Arend Mellendijk and the PNT+ contributors, Prime Number Theorem and More][PNT].
@@ -39,14 +42,15 @@ open scoped LSeries.notation
 
 namespace TauCeti
 
-/-- Off index zero, the coefficients `2 ^ ω(n)` are the Dirichlet convolution of `μ²` with the
-constant sequence `1`. -/
+/-- Off index zero, the coefficients $`2^{\omega}(n)` are the Dirichlet convolution of $`\mu^2` with
+the constant sequence $`1`. -/
 private theorem moebius_sq_convolution_one_apply {n : ℕ} (hn : n ≠ 0) :
     ((fun n ↦ (moebius n : ℂ) ^ 2) ⍟ 1) n = (2 : ℂ) ^ ω n := by
   simp only [_root_.LSeries.convolution_def, Pi.one_apply, mul_one]
   rw [Nat.sum_divisorsAntidiagonal (fun a _ ↦ (moebius a : ℂ) ^ 2), sum_divisors_moebius_sq hn]
 
-/-- The `2^ω` series converges absolutely exactly on the half-plane `Re s > 1`. -/
+/-- The $`2^{\omega}` series converges absolutely exactly on the half-plane
+$`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_two_pow_cardDistinctFactors_iff {s : ℂ} :
     LSeriesSummable (fun n ↦ (2 : ℂ) ^ ω n) s ↔ 1 < s.re := by
   constructor
@@ -58,13 +62,14 @@ theorem LSeriesSummable_two_pow_cardDistinctFactors_iff {s : ℂ} :
     refine (LSeriesSummable_congr s fun hn ↦ moebius_sq_convolution_one_apply hn).mp ?_
     exact (LSeriesSummable_moebius_sq_iff.mpr hs).convolution (LSeriesSummable_one_iff.mpr hs)
 
-/-- The abscissa of absolute convergence of the `2^ω` series is one. -/
+/-- The abscissa of absolute convergence of the $`2^{\omega}` series is one. -/
 theorem abscissaOfAbsConv_two_pow_cardDistinctFactors :
     _root_.LSeries.abscissaOfAbsConv (fun n ↦ (2 : ℂ) ^ ω n) = 1 :=
   (LSeries.abscissaOfAbsConv_eq_of_LSeriesSummable_iff fun _ ↦
     LSeriesSummable_two_pow_cardDistinctFactors_iff).trans EReal.coe_one
 
-/-- The prime-power sum has local factor `(1 + p^(-s))/(1 - p^(-s))` for `Re s > 0`. -/
+/-- The prime-power sum has local factor $`(1 + p^{-s})/(1 - p^{-s})` for
+$`\operatorname{Re} s > 0`. -/
 theorem tsum_term_prime_pow_two_pow_cardDistinctFactors {s : ℂ} {p : Nat.Primes}
     (hs : 0 < s.re) :
     (∑' e : ℕ, _root_.LSeries.term (fun n ↦ (2 : ℂ) ^ ω n) s (p.val ^ e)) =
@@ -92,7 +97,7 @@ theorem tsum_term_prime_pow_two_pow_cardDistinctFactors {s : ℂ} {p : Nat.Prime
   field_simp
   ring
 
-/-- The Euler product for the `2^ω` series on its half-plane of absolute convergence. -/
+/-- The Euler product for the $`2^{\omega}` series on its half-plane of absolute convergence. -/
 theorem LSeries_two_pow_cardDistinctFactors_eulerProduct_hasProd {s : ℂ} (hs : 1 < s.re) :
     HasProd (fun p : Nat.Primes ↦
       (1 + (p : ℂ) ^ (-s)) / (1 - (p : ℂ) ^ (-s)))
@@ -108,7 +113,7 @@ theorem LSeries_two_pow_cardDistinctFactors_eulerProduct_hasProd {s : ℂ} (hs :
   simpa only [_root_.LSeries,
     tsum_term_prime_pow_two_pow_cardDistinctFactors (lt_trans zero_lt_one hs)] using H
 
-/-- The `2^ω` series gives the zeta correction `ζ(s)² = ζ(2s) L(2^ω,s)`. -/
+/-- The $`2^{\omega}` series gives the zeta correction $`\zeta(s)^2 = \zeta(2s) L(2^{\omega},s)`. -/
 theorem riemannZeta_sq_eq_mul_LSeries_two_pow_cardDistinctFactors {s : ℂ} (hs : 1 < s.re) :
     riemannZeta s ^ 2 = riemannZeta (2 * s) *
       _root_.LSeries (fun n ↦ (2 : ℂ) ^ ω n) s := by
@@ -134,8 +139,9 @@ theorem riemannZeta_sq_eq_mul_LSeries_two_pow_cardDistinctFactors {s : ℂ} (hs 
   simpa only [pow_two] using
     ((riemannZeta_eulerProduct_hasProd hs).mul (riemannZeta_eulerProduct_hasProd hs)).unique H'
 
-/-- The `2^ω` Dirichlet terms have sum `ζ(s)² / ζ(2s)` on `Re s > 1`: the series is the
-product of the series `ζ(s) / ζ(2s)` of `μ²` with `ζ(s)`. -/
+/-- The $`2^{\omega}` Dirichlet terms have sum $`\zeta(s)^2 / \zeta(2s)` on
+$`\operatorname{Re} s > 1`: the series is the product of the series $`\zeta(s) / \zeta(2s)` of
+$`\mu^2` with $`\zeta(s)`. -/
 theorem LSeriesHasSum_two_pow_cardDistinctFactors {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n ↦ (2 : ℂ) ^ ω n) s (riemannZeta s ^ 2 / riemannZeta (2 * s)) := by
   have hs2 := one_lt_re_two_mul hs

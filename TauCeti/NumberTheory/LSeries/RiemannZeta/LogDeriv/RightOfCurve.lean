@@ -14,52 +14,64 @@ import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.Window
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogUpperBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounds for `ζ′` and `ζ′/ζ` right of the classical curve
+# Bounds for $`\zeta'` and $`\zeta'/\zeta` right of the classical curve
 
-Write `L = log (|Im s| + 2)`. There are `0 < β < 1` and `C` such that every `s ≠ 1` with
-`1 - β / L ≤ Re s` has `ζ(s) ≠ 0`, `‖ζ′(s) + 1/(s - 1)²‖ ≤ C L²` and
-`‖ζ′/ζ(s) + 1/(s - 1)‖ ≤ C L`. The region is the whole half-plane right of the curve.
+Write $`L = \log (|\operatorname{Im} s| + 2)`. There are $`0 < \beta < 1` and $`C` such that every
+$`s \ne 1` with $`1 - \beta / L \le \operatorname{Re} s` has $`\zeta(s) \ne 0`,
+$`\|\zeta'(s) + 1/(s - 1)^2\| \le C L^2` and $`\|\zeta'/\zeta(s) + 1/(s - 1)\| \le C L`. The region
+is the whole half-plane right of the curve.
 
 ## Main results
 
-* `TauCeti.riemannZeta_deriv_logDeriv_bound`: nonvanishing and the two pole-subtracted bounds on
-  the region `1 - β / L ≤ Re s`.
-* `TauCeti.exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le`: `-ζ′/ζ = G + 1/(s - 1)` with `G`
-  holomorphic on an open set containing `1 - c / log (|Im s| + 3) ≤ Re s` and
-  `‖G(s)‖ ≤ C log (|Im s| + 3)` there.
+* {forward}`TauCeti.riemannZeta_deriv_logDeriv_bound`: nonvanishing and the two pole-subtracted
+  bounds on the region $`1 - \beta / L \le \operatorname{Re} s`.
+* {forward}`TauCeti.exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le`:
+  $`-\zeta'/\zeta = G + 1/(s - 1)` with $`G` holomorphic on an open set containing
+  $`1 - c / \log (|\operatorname{Im} s| + 3) \le \operatorname{Re} s` and
+  $`\|G(s)\| \le C \log (|\operatorname{Im} s| + 3)` there.
 
 ## Implementation notes
 
-The bound for `ζ′` is the Cauchy estimate `TauCeti.exists_norm_deriv_riemannZeta₀_le_mul_log_sq`
-for the entire function `riemannZeta₀ = ζ - 1/(s - 1)`, which holds right of every curve
-`Re s = 1 - A / L`. No zero-free region enters.
+The bound for $`\zeta'` is the Cauchy estimate
+{name}`TauCeti.exists_norm_deriv_riemannZeta₀_le_mul_log_sq` for the entire function
+{forward_lean}`riemannZeta₀ = ζ - 1/(s - 1)`, which holds right of every curve
+$`\operatorname{Re} s = 1 - A / L`. No zero-free region enters.
 
-For `ζ′/ζ` put `η = 1 / (2L)` and `s₁ = 1 + η + i Im s`. Comparing Dirichlet series with the real
-point `1 + η` and the pole bound at `1` bound `ζ′/ζ` by `2L + O(1)` on `Re s ≥ 1 + η`, and
-`1/(s - 1)` by `2L` there. Otherwise subtract the window expansions
-`TauCeti.riemannZeta_logDeriv_window` at `s` and `s₁`, which share their window of zeros. By the
-zero-free region `TauCeti.LFunctions.riemannZeta_zeroFreeRegion` every window zero `ρ` has
-`Re ρ ≤ 1 - 2β / L`, so `‖1/(s - ρ) - 1/(s₁ - ρ)‖ ≤ (2 + 1/(2β)) Re 1/(s₁ - ρ)`, and the sum of
-the `Re 1/(s₁ - ρ) ≥ 0` is at most the window sum at `s₁`, which is `O(L)`. The window sums at
-`s` and `s₁` are `Finset` sums over the zeros of `ζ` in the disc of radius `4` about `2 + i Im s`
-(`TauCeti.finsum_window_eq_sum_riemannZetaZerosClosedBall`). The choice `η = 1/(2L)` keeps
-`Re s₁ ≤ 2` at every height, so no compactness argument is needed at bounded height.
+For $`\zeta'/\zeta` put $`\eta = 1 / (2L)` and $`s_1 = 1 + \eta + i \operatorname{Im} s`. Comparing
+Dirichlet series with the real point $`1 + \eta` and the pole bound at $`1` bound $`\zeta'/\zeta` by
+$`2L + O(1)` on $`\operatorname{Re} s \ge 1 + \eta`, and $`1/(s - 1)` by $`2L` there. Otherwise
+subtract the window expansions {name}`TauCeti.riemannZeta_logDeriv_window` at $`s` and $`s_1`, which
+share their window of zeros. By the zero-free region
+{name}`TauCeti.LFunctions.riemannZeta_zeroFreeRegion` every window zero $`\rho` has
+$`\operatorname{Re} \rho \le 1 - 2\beta / L`, so
+$`\|1/(s - \rho) - 1/(s_1 - \rho)\| \le (2 + 1/(2\beta)) \operatorname{Re} 1/(s_1 - \rho)`, and the
+sum of the $`\operatorname{Re} 1/(s_1 - \rho) \ge 0` is at most the window sum at $`s_1`, which is
+$`O(L)`. The window sums at $`s` and $`s_1` are {name}`Finset` sums over the zeros of $`\zeta` in
+the disc of radius $`4` about $`2 + i \operatorname{Im} s`
+({name}`TauCeti.finsum_window_eq_sum_riemannZetaZerosClosedBall`). The choice $`\eta = 1/(2L)` keeps
+$`\operatorname{Re} s_1 \le 2` at every height, so no compactness argument is needed at bounded
+height.
 
-For `TauCeti.exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le`, the region
-`1 - β / log (|Im s| + 3) ≤ Re s` lies in the open set strictly right of the curve, and on it
-`-ζ′/ζ - 1/(s - 1)` is the negative logarithmic derivative of the entire function `(s - 1) ζ(s)`
-(`DirichletCharacter.LFunctionTrivChar₁` at level one), which is holomorphic across `s = 1`.
+For {forward}`TauCeti.exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le`, the region
+$`1 - \beta / \log (|\operatorname{Im} s| + 3) \le \operatorname{Re} s` lies in the open set
+strictly right of the curve, and on it $`-\zeta'/\zeta - 1/(s - 1)` is the negative logarithmic
+derivative of the entire function $`(s - 1) \zeta(s)` ({name}`DirichletCharacter.LFunctionTrivChar₁`
+at level one), which is holomorphic across $`s = 1`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
   Theorem 6.7.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., §§3.9–3.11.
-* `ZetaDerivUpperBnd`, `LogDerivZetaBnd` and `LogDerivZetaBndUnif99` in A. Kontorovich, T. Tao
-  et al., *PrimeNumberTheoremAnd*, file `PrimeNumberTheoremAnd/ZetaBounds.lean`, for bounded
-  real parts and `|Im s|` large.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, 2nd ed., §§3.9–3.11.
+* the lemma ZetaDerivUpperBnd, LogDerivZetaBnd and LogDerivZetaBndUnif99 in A. Kontorovich, T. Tao
+  et al., _PrimeNumberTheoremAnd_, file
+  [PrimeNumberTheoremAnd/ZetaBounds.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/ZetaBounds.lean),
+  for bounded real parts and $`|\operatorname{Im} s|` large.
 -/
 
 public section
@@ -68,9 +80,10 @@ open Complex
 
 namespace TauCeti
 
-/-- Right of `Re s = 1 + η` with `0 < η ≤ 1`, the Dirichlet-series comparison
-`‖ζ′/ζ(w)‖ ≤ -ζ′/ζ(1 + η)` (`norm_logDeriv_riemannZeta_le_of_le_re`) and a pole bound
-`-ζ′/ζ(1 + η) ≤ 1/η + C` give `‖ζ′/ζ(w) + 1/(w - 1)‖ ≤ 2/η + C`. -/
+/-- Right of $`\operatorname{Re} s = 1 + \eta` with $`0 < \eta \le 1`, the Dirichlet-series
+comparison $`\|\zeta'/\zeta(w)\| \le -\zeta'/\zeta(1 + \eta)`
+({name}`norm_logDeriv_riemannZeta_le_of_le_re`) and a pole bound
+$`-\zeta'/\zeta(1 + \eta) \le 1/\eta + C` give $`\|\zeta'/\zeta(w) + 1/(w - 1)\| \le 2/\eta + C`. -/
 private lemma norm_logDeriv_add_one_div_le_of_le_re {CN : ℝ}
     (hNear : ∀ {η : ℝ}, 0 < η → η ≤ 1 → -(logDeriv riemannZeta (1 + η)).re ≤ η⁻¹ + CN)
     {η : ℝ} (hη : 0 < η) (hη1 : η ≤ 1) {w : ℂ} (hw : 1 + η ≤ w.re) :
@@ -90,9 +103,10 @@ private lemma norm_logDeriv_add_one_div_le_of_le_re {CN : ℝ}
     linarith
   linarith [norm_add_le (deriv riemannZeta w / riemannZeta w) (1 / (w - 1))]
 
-/-- The comparison of one window zero `ρ` at `s` and at `s₁ = 1 + η + i Im s`: if
-`1 - a ≤ Re s < 1 + η` and `Re ρ ≤ 1 - 2a` with `0 < a`, `0 < η`, then
-`‖1/(s - ρ) - 1/(s₁ - ρ)‖ ≤ (2 + η / a) Re 1/(s₁ - ρ)`. -/
+/-- The comparison of one window zero {lean}`ρ` at {lean}`s` and at
+$`s_1 = 1 + \eta + i \operatorname{Im} s`: if $`1 - a \le \operatorname{Re} s < 1 + \eta` and
+$`\operatorname{Re} \rho \le 1 - 2a` with $`0 < a`, $`0 < \eta`, then
+$`\|1/(s - \rho) - 1/(s_1 - \rho)\| \le (2 + \eta / a) \operatorname{Re} 1/(s_1 - \rho)`. -/
 private lemma norm_one_div_sub_sub_one_div_sub_le {s s₁ ρ : ℂ} {a η : ℝ} (ha : 0 < a)
     (hη : 0 < η) (hs₁re : s₁.re = 1 + η) (hs₁im : s₁.im = s.im) (hs : 1 - a ≤ s.re)
     (hs' : s.re < 1 + η) (hρ : ρ.re ≤ 1 - 2 * a) :
@@ -129,8 +143,9 @@ private lemma norm_one_div_sub_sub_one_div_sub_le {s s₁ ρ : ℂ} {a η : ℝ}
     _ ≤ ((2 + η / a) * v.re * ‖u‖) * ‖v‖ := by gcongr
     _ = _ := by ring
 
-/-- The comparison of the window sums at `s` and at `s₁ = 1 + η + i Im s`, with weights in `ℕ`,
-when every point of `W` lies on `Re z ≤ 1 - 2a`. -/
+/-- The comparison of the window sums at {lean}`s` and at $`s_1 = 1 + \eta + i \operatorname{Im} s`,
+with weights in $`\mathbb{N}`, when every point of {lean}`W` lies on
+$`\operatorname{Re} z \le 1 - 2a`. -/
 private lemma norm_sum_div_sub_sub_sum_div_sub_le {s s₁ : ℂ} {a η : ℝ} (ha : 0 < a) (hη : 0 < η)
     (hs₁re : s₁.re = 1 + η) (hs₁im : s₁.im = s.im) (hs : 1 - a ≤ s.re) (hs' : s.re < 1 + η)
     {W : Finset ℂ} (hW : ∀ z ∈ W, z.re ≤ 1 - 2 * a) (m : ℂ → ℕ) :
@@ -149,8 +164,9 @@ private lemma norm_sum_div_sub_sub_sum_div_sub_le {s s₁ : ℂ} {a η : ℝ} (h
     _ = (2 + η / a) * (∑ z ∈ W, (m z : ℂ) / (s₁ - z)).re := by rw [← Finset.mul_sum, re_sum]
     _ ≤ _ := mul_le_mul_of_nonneg_left (re_le_norm _) (by positivity)
 
-/-- With a zero-free width `c` in the normalization `log (|Im s| + 3)` and `β ≤ c / 4`, `ζ` has
-no zero on `1 - β / log (|Im s| + 2) ≤ Re s`. -/
+/-- With a zero-free width {lean}`c` in the normalization $`\log (|\operatorname{Im} s| + 3)` and
+$`\beta \le c / 4`, $`\zeta` has no zero on
+$`1 - \beta / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s`. -/
 private lemma riemannZeta_ne_zero_of_one_sub_div_le {c β : ℝ}
     (hzf : ∀ s : ℂ, s ≠ 1 → 1 - c / Real.log (|s.im| + 3) ≤ s.re → riemannZeta s ≠ 0)
     (hβc : β ≤ c / 4) {s : ℂ} (hs : 1 - β / Real.log (|s.im| + 2) ≤ s.re) :
@@ -171,8 +187,9 @@ private lemma riemannZeta_ne_zero_of_one_sub_div_le {c β : ℝ}
     nlinarith
   exact hzf s hs1 (by linarith)
 
-/-- With a zero-free width `c` in the normalization `log (|Im s| + 3)` and `β ≤ c / 4`, every
-zero `z` of `ζ` with `|Im z - t| ≤ 1` has `Re z ≤ 1 - 2β / log (|t| + 2)`. -/
+/-- With a zero-free width {lean}`c` in the normalization $`\log (|\operatorname{Im} s| + 3)` and
+$`\beta \le c / 4`, every zero {lean}`z` of $`\zeta` with $`|\operatorname{Im} z - t| \le 1` has
+$`\operatorname{Re} z \le 1 - 2\beta / \log (|t| + 2)`. -/
 private lemma re_le_of_riemannZeta_eq_zero {c β : ℝ}
     (hzf : ∀ s : ℂ, s ≠ 1 → 1 - c / Real.log (|s.im| + 3) ≤ s.re → riemannZeta s ≠ 0)
     (hβc : β ≤ c / 4) {t : ℝ} {z : ℂ} (hzim : |z.im - t| ≤ 1) (hzζ : riemannZeta z = 0) :
@@ -199,11 +216,12 @@ private lemma re_le_of_riemannZeta_eq_zero {c β : ℝ}
   have := div_le_div_of_nonneg_left hc.le hlz hLz
   linarith
 
-/-- **The window comparison.** Let `Cw` be a constant of the window form
-`TauCeti.riemannZeta_logDeriv_window`, `CN` one of the pole bound at `1` and `c` a zero-free
-width. Write `L = log (|Im s| + 2)`. For `0 < β ≤ min (c / 4) (1 / 2)`, every `s ≠ 1` with
-`1 - β / L ≤ Re s < 1 + 1/(2L)` has
-`‖ζ′/ζ(s) + 1/(s - 1)‖ ≤ |Cw| L + (3 + 1/(2β)) ((4 + |Cw|) L + CN)`. -/
+/-- *The window comparison.* Let {lean}`Cw` be a constant of the window form
+{name}`TauCeti.riemannZeta_logDeriv_window`, {lean}`CN` one of the pole bound at $`1` and {lean}`c`
+a zero-free width. Write $`L = \log (|\operatorname{Im} s| + 2)`. For
+$`0 < \beta \le \min (c / 4) (1 / 2)`, every $`s \ne 1` with
+$`1 - \beta / L \le \operatorname{Re} s < 1 + 1/(2L)` has
+$`\|\zeta'/\zeta(s) + 1/(s - 1)\| \le |Cw| L + (3 + 1/(2\beta)) ((4 + |Cw|) L + CN)`. -/
 private lemma norm_logDeriv_add_one_div_le_of_re_lt {Cw CN c β : ℝ}
     (hCw : ∀ s : ℂ, -1 ≤ s.re → s.re ≤ 2 → s ≠ 1 → riemannZeta s ≠ 0 →
       ‖deriv riemannZeta s / riemannZeta s + 1 / (s - 1) -
@@ -268,10 +286,11 @@ private lemma norm_logDeriv_add_one_div_le_of_re_lt {Cw CN c β : ℝ}
         · exact hS.trans (mul_le_mul_of_nonneg_left hS₁ (by positivity))
     _ = _ := by ring
 
-/-- **Pole-subtracted bounds for `ζ′` and `ζ′/ζ` right of the classical curve.** There are
-`0 < β < 1` and `C` such that every `s ≠ 1` with `1 - β / log (|Im s| + 2) ≤ Re s` has
-`ζ(s) ≠ 0`, `‖ζ′(s) + 1/(s - 1)²‖ ≤ C log² (|Im s| + 2)` and
-`‖ζ′/ζ(s) + 1/(s - 1)‖ ≤ C log (|Im s| + 2)`. -/
+/-- *Pole-subtracted bounds for $`\zeta'` and $`\zeta'/\zeta` right of the classical curve.* There
+are $`0 < \beta < 1` and $`C` such that every $`s \ne 1` with
+$`1 - \beta / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s` has $`\zeta(s) \ne 0`,
+$`\|\zeta'(s) + 1/(s - 1)^2\| \le C \log^2 (|\operatorname{Im} s| + 2)` and
+$`\|\zeta'/\zeta(s) + 1/(s - 1)\| \le C \log (|\operatorname{Im} s| + 2)`. -/
 theorem riemannZeta_deriv_logDeriv_bound :
     ∃ β C : ℝ, 0 < β ∧ β < 1 ∧ ∀ s : ℂ, s ≠ 1 →
       1 - β / Real.log (|s.im| + 2) ≤ s.re →
@@ -313,11 +332,14 @@ theorem riemannZeta_deriv_logDeriv_bound :
   · exact norm_logDeriv_add_one_div_le_of_re_lt hCw hNear hzf hβ (min_le_left _ _)
       (min_le_right _ _) hs1 hs hsη
 
-/-- **The logarithmic derivative of `ζ` in the classical zero-free region.** There are `c > 0`,
-`C`, an open set `U` containing `R_c = {s : 1 - c / log (|Im s| + 3) ≤ Re s}`, and `G` holomorphic
-on `U`, such that every `s ∈ R_c` other than `1` has `ζ(s) ≠ 0` and `-ζ′/ζ(s) = G(s) + 1/(s - 1)`,
-and `‖G(s)‖ ≤ C log (|Im s| + 3)` on `R_c`. This is the shape of the hypotheses of Ingham's
-transfer theorem `TauCeti.LSeries.norm_sum_sub_mul_le_of_zeroFreeRegion`. -/
+/-- *The logarithmic derivative of $`\zeta` in the classical zero-free region.* There are $`c > 0`,
+$`C`, an open set $`U` containing
+$`R_c = \{s : 1 - c / \log (|\operatorname{Im} s| + 3) \le \operatorname{Re} s\}`, and $`G`
+holomorphic on $`U`, such that every $`s \in R_c` other than $`1` has $`\zeta(s) \ne 0` and
+$`-\zeta'/\zeta(s) = G(s) + 1/(s - 1)`, and $`\|G(s)\| \le C \log (|\operatorname{Im} s| + 3)` on
+$`R_c`. This is the shape of the hypotheses of Ingham's transfer theorem
+{name (scope := "TauCeti.NumberTheory.LSeries.SmoothedSum.ZeroFreeRegion")}`TauCeti.LSeries.norm_sum_sub_mul_le_of_zeroFreeRegion`.
+-/
 theorem exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le :
     ∃ c C : ℝ, 0 < c ∧ ∃ U : Set ℂ, IsOpen U ∧
       {s : ℂ | 1 - c / Real.log (|s.im| + 3) ≤ s.re} ⊆ U ∧

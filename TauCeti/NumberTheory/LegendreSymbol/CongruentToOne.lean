@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squares modulo a prime congruent to one modulo the prime factors
 
-Let `q` be a prime with `q ≡ 1 (mod 8)`. Then `-1` and `2` are squares modulo `q`, and for an
-odd prime `s` quadratic reciprocity gives `(s / q) = (q / s)`, since `q ≡ 1 (mod 4)`; so `s` is a
-square modulo `q` as soon as `q ≡ 1 (mod s)`. By multiplicativity, an integer `d` is a square
-modulo `q` whenever `q ≡ 1` modulo every prime factor of `d` other than `q` itself.
+Let $`q` be a prime with $`q \equiv 1 (\operatorname{mod}(8))`. Then $`-1` and $`2` are squares
+modulo $`q`, and for an odd prime $`s` quadratic reciprocity gives $`(s / q) = (q / s)`, since
+$`q \equiv 1 (\operatorname{mod}(4))`; so $`s` is a square modulo $`q` as soon as
+$`q \equiv 1 (\operatorname{mod}(s))`. By multiplicativity, an integer $`d` is a square modulo $`q`
+whenever $`q \equiv 1` modulo every prime factor of $`d` other than $`q` itself.
 
-In the language of quadratic fields: such a prime `q` splits completely in every quadratic field
-`ℚ(√d)` ramified only at primes `s` with `q ≡ 1 (mod s)`. Khare and Wintenberger impose exactly
-these congruences on a good-dihedral prime `q`, so that `q` splits in every quadratic field cut out
-by a residual representation in which it does not ramify.
+In the language of quadratic fields: such a prime $`q` splits completely in every quadratic field
+$`\mathbb{Q}(\sqrt{d})` ramified only at primes $`s` with $`q \equiv 1 (\operatorname{mod}(s))`.
+Khare and Wintenberger impose exactly these congruences on a good-dihedral prime $`q`, so that $`q`
+splits in every quadratic field cut out by a residual representation in which it does not ramify.
 
 ## Main results
 
-* `TauCeti.isSquare_intCast_zmod_of_forall_mod_eq_one`: for a prime `q ≡ 1 (mod 8)`, an integer
-  `d` is a square modulo `q` if `q ≡ 1 (mod s)` for every prime `s ≠ q` dividing `d`.
+* {forward}`TauCeti.isSquare_intCast_zmod_of_forall_mod_eq_one`: for a prime
+  $`q \equiv 1 (\operatorname{mod}(8))`, an integer $`d` is a square modulo $`q` if
+  $`q \equiv 1 (\operatorname{mod}(s))` for every prime $`s \ne q` dividing $`d`.
 
 ## References
 
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178
   (2009), proof of Lemma 6.3(i).
 -/
 
@@ -35,9 +40,10 @@ public section
 
 namespace TauCeti
 
-/-- **Squares modulo a prime congruent to one modulo the prime factors.** Let `q` be a prime with
-`q ≡ 1 (mod 8)`, and `d` an integer such that `q ≡ 1 (mod s)` for every prime `s ≠ q` dividing
-`d`. Then `d` is a square modulo `q`. -/
+/-- *Squares modulo a prime congruent to one modulo the prime factors.* Let {lean}`q` be a prime
+with $`q \equiv 1 (\operatorname{mod}(8))`, and {lean}`d` an integer such that
+$`q \equiv 1 (\operatorname{mod}(s))` for every prime $`s \ne q` dividing {lean}`d`. Then {lean}`d`
+is a square modulo {lean}`q`. -/
 theorem isSquare_intCast_zmod_of_forall_mod_eq_one {q : ℕ} [Fact q.Prime] (hq : q % 8 = 1)
     {d : ℤ} (hd : ∀ s : ℕ, s.Prime → (s : ℤ) ∣ d → s ≠ q → q % s = 1) :
     IsSquare (d : ZMod q) := by

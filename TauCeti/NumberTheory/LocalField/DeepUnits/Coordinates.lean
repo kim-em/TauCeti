@@ -10,27 +10,31 @@ public import TauCeti.NumberTheory.LocalField.IntegerRing.Padic
 import Mathlib.Algebra.Module.TransferInstance
 import Mathlib.Algebra.Group.Equiv.TypeTags
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deep units are finite free p-adic modules
 
-For a finite compatible extension `K/ℚ_[p]` and a depth `i` satisfying
-`absoluteRamificationIndex K p < (p - 1) * i`, the logarithm transports the natural
-`ℤ_[p]`-module structure of `𝓂[K]^i` to the deep units, written additively. Choosing an integral
-basis of this ideal gives a continuous linear equivalence with `ℤ_[p]^[K : ℚ_[p]]`.
+For a finite compatible extension $`K/\mathbb{Q}_p` and a depth $`i` satisfying
+$`\operatorname{absoluteRamificationIndex}(K, p) < (p - 1) \cdot i`, the logarithm transports the
+natural $`\mathbb{Z}_p`-module structure of $`\mathcal{m}[K]^i` to the deep units, written
+additively. Choosing an integral basis of this ideal gives a continuous linear equivalence with
+$`\mathbb{Z}_p^{[K : \mathbb{Q}_p]}`.
 
 The module structure is a named definition, independent of the choice of basis. The coordinate
 map is characterized by the logarithm and the chosen basis, and its inverse by the exponential.
 
-Since the logarithms of a `ℤ_[p]`-basis of the deep units form a `ℚ_[p]`-basis of `K`, every
-additive map from the deep units to a `ℚ_[p]`-vector space that is `ℤ_[p]`-linear for this module
-structure is a `ℚ_[p]`-linear map applied to the logarithm
-(`TauCeti.exists_linearMap_comp_deepLog`).
-Continuous characters of `Kˣ`, with values in `Eˣ` or in `E`, are linearized this way.
+Since the logarithms of a $`\mathbb{Z}_p`-basis of the deep units form a $`\mathbb{Q}_p`-basis of
+$`K`, every additive map from the deep units to a $`\mathbb{Q}_p`-vector space that is
+$`\mathbb{Z}_p`-linear for this module structure is a $`\mathbb{Q}_p`-linear map applied to the
+logarithm ({forward}`TauCeti.exists_linearMap_comp_deepLog`). Continuous characters of $`K^x`, with
+values in $`E^x` or in $`E`, are linearized this way.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Propositions (5.5) and (5.7).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Propositions (5.5) and (5.7).
 -/
 
 public section
@@ -43,8 +47,8 @@ namespace TauCeti
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p] {i : ℕ}
 
-/-- The p-adic module structure on deep units, written additively, transported through the
-logarithm from the ideal `𝓂[K]^i`. It depends on the depth, but not on a choice of basis. -/
+/-- The p-adic module structure on deep units, written additively, transported through the logarithm
+from the ideal $`\mathcal{m}[K]^i`. It depends on the depth, but not on a choice of basis. -/
 abbrev deepUnitPadicIntModule (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     Module ℤ_[p] (Additive (unitFiltration K i)) :=
   letI := integerIdealPadicIntModule K p (𝓂[K] ^ i)
@@ -53,7 +57,7 @@ abbrev deepUnitPadicIntModule (hi : absoluteRamificationIndex K p < (p - 1) * i)
 variable {K p}
 
 /-- P-adic scalar multiplication on deep units is characterized by multiplication of their
-logarithms in `K`. -/
+logarithms in {lean}`K`. -/
 @[simp]
 theorem log_padicInt_smul_deepUnit (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (c : ℤ_[p]) (u : Additive (unitFiltration K i)) :
@@ -72,8 +76,8 @@ theorem log_padicInt_smul_deepUnit (hi : absoluteRamificationIndex K p < (p - 1)
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The logarithmic p-adic coordinates on deep units attached to a basis of `𝓂[K]^i` over
-`𝒪[ℚ_[p]]`. This is an equivalence of topological `ℤ_[p]`-modules. -/
+/-- The logarithmic p-adic coordinates on deep units attached to a basis of $`\mathcal{m}[K]^i` over
+$`\mathcal{O}[\mathbb{Q}_p]`. This is an equivalence of topological $`\mathbb{Z}_p`-modules. -/
 def deepUnitEquivPiPadicInt (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (b : Basis ι 𝒪[ℚ_[p]] (𝓂[K] ^ i : Ideal 𝒪[K])) :
     letI := deepUnitPadicIntModule K p hi
@@ -126,8 +130,8 @@ theorem coe_deepUnitEquivPiPadicInt_symm_apply
   exact Finset.sum_congr rfl fun j _ => coe_padicInt_smul_integerIdeal _ (c j) (b j)
 
 variable (K p) in
-/-- Deep units in a finite extension `K/ℚ_[p]` are topologically free p-adic modules of rank
-`[K : ℚ_[p]]`, at every depth strictly beyond the exponential convergence threshold. -/
+/-- Deep units in a finite extension $`K/\mathbb{Q}_p` are topologically free p-adic modules of rank
+$`[K : \mathbb{Q}_p]`, at every depth strictly beyond the exponential convergence threshold. -/
 theorem nonempty_deepUnitEquivPiPadicInt
     (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     letI := deepUnitPadicIntModule K p hi
@@ -154,8 +158,8 @@ theorem continuousSMul_deepUnitPadicInt
 
 /-! ### Linear maps through the deep-unit logarithm -/
 
-/-- The logarithm on the deep units `U(K,i)`, written additively, as an additive map to `K`: the
-additive form of `deepUnitExpLogEquiv`, read in `K`. -/
+/-- The logarithm on the deep units $`U(K,i)`, written additively, as an additive map to {lean}`K`:
+the additive form of {name}`deepUnitExpLogEquiv`, read in {lean}`K`. -/
 def deepLog (hi : absoluteRamificationIndex K p < (p - 1) * i) :
     Additive (unitFiltration K i) →+ K :=
   (𝒪[K].subtype.toAddMonoidHom.comp (𝓂[K] ^ i).subtype.toAddMonoidHom).comp
@@ -171,17 +175,18 @@ theorem continuous_deepLog (hi : absoluteRamificationIndex K p < (p - 1) * i) :
   continuous_subtypeVal.comp <| continuous_subtypeVal.comp <| continuous_toAdd.comp <|
     (deepUnitExpLogEquiv K hi).continuous.comp continuous_toMul
 
-/-- The deep-unit logarithm is `ℤ_[p]`-linear for the logarithmic module structure on `U(K,i)`. -/
+/-- The deep-unit logarithm is $`\mathbb{Z}_p`-linear for the logarithmic module structure on
+$`U(K,i)`. -/
 theorem deepLog_padicInt_smul (hi : absoluteRamificationIndex K p < (p - 1) * i)
     (c : ℤ_[p]) (u : Additive (unitFiltration K i)) :
     letI := deepUnitPadicIntModule K p hi
     deepLog hi (c • u) = (c : ℚ_[p]) • deepLog hi u := by
   simp only [deepLog_apply, log_padicInt_smul_deepUnit, Algebra.smul_def]
 
-/-- An additive map on the deep units `U(K,i)` to a `ℚ_[p]`-vector space `V` that is
-`ℤ_[p]`-linear for their logarithmic module structure factors through the logarithm as a
-`ℚ_[p]`-linear map `K → V`: the logarithms of a `ℤ_[p]`-basis of `U(K,i)` span `K`, hence form a
-`ℚ_[p]`-basis of it. -/
+/-- An additive map on the deep units $`U(K,i)` to a $`\mathbb{Q}_p`-vector space {lean}`V` that is
+$`\mathbb{Z}_p`-linear for their logarithmic module structure factors through the logarithm as a
+$`\mathbb{Q}_p`-linear map $`K \to V`: the logarithms of a $`\mathbb{Z}_p`-basis of $`U(K,i)` span
+{lean}`K`, hence form a $`\mathbb{Q}_p`-basis of it. -/
 theorem exists_linearMap_comp_deepLog {V : Type*} [AddCommGroup V] [Module ℚ_[p] V]
     (hi : absoluteRamificationIndex K p < (p - 1) * i) (φ : Additive (unitFiltration K i) →+ V)
     (hφ : ∀ (c : ℤ_[p]) (u : Additive (unitFiltration K i)),

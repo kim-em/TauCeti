@@ -8,29 +8,33 @@ module
 public import TauCeti.NumberTheory.LocalField.AddChar.DualLattice
 public import TauCeti.NumberTheory.LocalField.Lattice
 public import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices are character-reflexive
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial additive character of `K` which is
-trivial on a neighbourhood of `0`, and `B` a nondegenerate bilinear form on a finite-dimensional
-`K`-vector space `V` with its module topology. Every `𝒪[K]`-lattice `L` of `V` is
-character-reflexive for the pairing `(x, y) ↦ ψ (B x y)` (`AddSubgroup.IsCharacterReflexive`):
-`L` and its dual lattice `L^∨ = L.characterAnnihilator ψ B` are compact open subgroups, and `L` is
-the annihilator of `L^∨`. Since lattices exist inside every neighbourhood of `0` and around every
-compact set, and dual lattices of lattices are lattices again, `B` has enough character-reflexive
-subgroups (`LinearMap.HasCharacterReflexiveSubgroups`). This is the duality input of the smooth
-Stone–von Neumann theorem for the Heisenberg group of `V × V`.
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial additive character of $`K` which is
+trivial on a neighbourhood of $`0`, and $`B` a nondegenerate bilinear form on a finite-dimensional
+$`K`-vector space $`V` with its module topology. Every $`\mathcal{O}[K]`-lattice $`L` of $`V` is
+character-reflexive for the pairing $`(x, y) \mapsto \psi(B(x, y))`
+({name}`AddSubgroup.IsCharacterReflexive`): $`L` and its dual lattice $`L^\vee` =
+{name}`AddSubgroup.characterAnnihilator` of $`L`, $`\psi` and $`B` are compact open subgroups, and
+$`L` is the annihilator of $`L^\vee`. Since lattices exist inside every neighbourhood of $`0` and
+around every compact set, and dual lattices of lattices are lattices again, $`B` has enough
+character-reflexive subgroups ({name}`LinearMap.HasCharacterReflexiveSubgroups`). This is the
+duality input of the smooth Stone–von Neumann theorem for the Heisenberg group of $`V \times V`.
 
 ## Main results
 
-* `Submodule.IsFullLattice.isCharacterReflexive`: a lattice is character-reflexive.
-* `LinearMap.BilinForm.Nondegenerate.hasCharacterReflexiveSubgroups`: a nondegenerate form has
-  enough character-reflexive subgroups.
+* {forward}`Submodule.IsFullLattice.isCharacterReflexive`: a lattice is character-reflexive.
+* {forward}`LinearMap.BilinForm.Nondegenerate.hasCharacterReflexiveSubgroups`: a nondegenerate form
+  has enough character-reflexive subgroups.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter II, §5.
+* A. Weil, _Basic Number Theory_, Chapter II, §5.
 -/
 
 public section
@@ -43,9 +47,9 @@ variable {K V M : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace Submodule
 
-/-- **Lattices are character-reflexive.** For a nondegenerate form `B` and a nontrivial character
-`ψ` trivial near `0`, an `𝒪[K]`-lattice `L` and its dual lattice are compact open, and `L` is the
-annihilator of its dual lattice. -/
+/-- *Lattices are character-reflexive.* For a nondegenerate form {lean}`B` and a nontrivial
+character {lean}`ψ` trivial near $`0`, an $`\mathcal{O}[K]`-lattice {lean}`L` and its dual lattice
+are compact open, and {lean}`L` is the annihilator of its dual lattice. -/
 theorem IsFullLattice.isCharacterReflexive (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)) (h1 : ψ ≠ 1)
     (hB : B.Nondegenerate) (L : Submodule 𝒪[K] V) [L.IsFullLattice K] :
     L.toAddSubgroup.IsCharacterReflexive ψ B := by
@@ -62,9 +66,9 @@ end Submodule
 
 namespace LinearMap.BilinForm
 
-/-- **A nondegenerate form has enough character-reflexive subgroups.** Over a nonarchimedean
-local field, for a nontrivial character `ψ` trivial near `0`, lattices and their dual lattices
-are character-reflexive, form neighbourhood bases of `0`, and exhaust the compact sets. -/
+/-- *A nondegenerate form has enough character-reflexive subgroups.* Over a nonarchimedean local
+field, for a nontrivial character {lean}`ψ` trivial near $`0`, lattices and their dual lattices are
+character-reflexive, form neighbourhood bases of $`0`, and exhaust the compact sets. -/
 theorem Nondegenerate.hasCharacterReflexiveSubgroups [FiniteDimensional K V]
     (hB : B.Nondegenerate) (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : K)) (h1 : ψ ≠ 1) :
     B.HasCharacterReflexiveSubgroups ψ := by

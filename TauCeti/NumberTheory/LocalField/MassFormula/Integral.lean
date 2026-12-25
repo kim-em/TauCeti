@@ -14,12 +14,15 @@ import TauCeti.NumberTheory.LocalField.RootCount.Ball
 import TauCeti.RingTheory.DiscreteValuationRing.RootPartition
 import TauCeti.RingTheory.DiscreteValuationRing.Sphere
 import TauCeti.RingTheory.Valuation.ValuativeRel.ResidueCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral of the root count
 
-Fix a totally ramified degree-`n` subextension `L` of a separable closure of `K`. A finite
-disjoint cover of the uniformizers of `L` by balls of order larger than its discriminant
+Fix a totally ramified degree-$`n` subextension $`L` of a separable closure of $`K`. A finite
+disjoint cover of the uniformizers of $`L` by balls of order larger than its discriminant
 exponent counts every root of an Eisenstein polynomial exactly once. Integrating this count
 over the Eisenstein region gives the sum of the measures of its coefficient fibres: the
 polynomials having a root in each fixed ball.
@@ -30,40 +33,41 @@ for every measure on coefficient space, without Haar, normalization, regularity 
 assumptions on the polynomials. This isolates the integration step from the arithmetic
 calculation of the individual fibre volumes.
 
-When the balls are centred at uniformizers and have order at least `2`, the fibre of the
+When the balls are centred at uniformizers and have order at least $`2`, the fibre of the
 Eisenstein region over each ball is the image of the set of all integral coefficient vectors
 whose polynomial has a root in that ball. The integral is therefore also a sum of measures of
 such integral fibres, the sets on which the local root criterion at the centre and the volume
 computation in power-basis coordinates operate.
 
-Once those volumes are known, the integral is determined. Take balls of order `r` with `1 < r`
-and `d < r`, where `d` is the discriminant exponent of `L`. If the coefficient fibre over each
-such ball centred at a uniformizer has measure `q ^ (-(r + d))`, the root-count integral is
-`q ^ (-(d + 1)) (1 - q⁻¹)`, Serre's value. The reason is that a partition of the uniformizers
-into such balls has `q ^ (r - 1) - q ^ (r - 2)` members, and `L / K` has residue degree one, so
-`q` is the residue cardinality of both `K` and `L`.
+Once those volumes are known, the integral is determined. Take balls of order $`r` with $`1 < r`
+and $`d < r`, where $`d` is the discriminant exponent of $`L`. If the coefficient fibre over each
+such ball centred at a uniformizer has measure $`q^{-(r + d)}`, the root-count integral is
+$`q^{-(d + 1)} (1 - q^{-1})`, Serre's value. The reason is that a partition of the uniformizers
+into such balls has $`q^{r - 1} - q^{r - 2}` members, and $`L / K` has residue degree one, so
+$`q` is the residue cardinality of both $`K` and $`L`.
 
-For a left-invariant measure normalized on the integer box, the local fibre criterion computes
-each such fibre volume as `q ^ (-(r + d))`, so the root count of every `L ∈ σ_K(n)` integrates
-over the Eisenstein region to `q ^ (-(d + 1)) (1 - q⁻¹)`. Summed over `σ_K(n)`, this gives
+For a left-invariant measure normalized on the integer box, the local fibre criterion computes each
+such fibre volume as $`q^{-(r + d)}`, so the root count of every $`L \in \sigma_K(n)` integrates
+over the Eisenstein region to $`q^{-(d + 1)} (1 - q^{-1})`. Summed over $`\sigma_K(n)`, this gives
 Serre's mass formula.
 
 ## Main results
 
-* `IntermediateField.lintegral_rootCount_eq_sum_measure`: the root-count integral is the sum of
-  the measures of the coefficient fibres of a disjoint ball cover of the uniformizers.
-* `IntermediateField.lintegral_rootCount_eq_sum_measure_image`: for a partition of the
-  uniformizers into balls of order at least `2`, the root-count integral is the sum of the
+* {forward}`IntermediateField.lintegral_rootCount_eq_sum_measure`: the root-count integral is the
+  sum of the measures of the coefficient fibres of a disjoint ball cover of the uniformizers.
+* {forward}`IntermediateField.lintegral_rootCount_eq_sum_measure_image`: for a partition of the
+  uniformizers into balls of order at least $`2`, the root-count integral is the sum of the
   measures of the integral coefficient fibres.
-* `IntermediateField.lintegral_rootCount_eq_of_measure_eq`: if every such fibre over a ball of
-  order `r` has measure `q ^ (-(r + d))`, the root-count integral is `q ^ (-(d + 1)) (1 - q⁻¹)`.
-* `IntermediateField.lintegral_rootCount`: for a left-invariant measure normalized on the integer
-  box, the root-count integral is `q ^ (-(d + 1)) (1 - q⁻¹)`.
+* {forward}`IntermediateField.lintegral_rootCount_eq_of_measure_eq`: if every such fibre over a ball
+  of order $`r` has measure $`q^{-(r + d)}`, the root-count integral is
+  $`q^{-(d + 1)} (1 - q^{-1})`.
+* {forward}`IntermediateField.lintegral_rootCount`: for a left-invariant measure normalized on the
+  integer box, the root-count integral is $`q^{-(d + 1)} (1 - q^{-1})`.
 
 ## References
 
 * J.-P. Serre, *Une « formule de masse » pour les extensions totalement ramifiées de degré donné
-  d'un corps local*, C. R. Acad. Sci. Paris Sér. A **286** (1978), 1031–1036, §3, Lemmas 2–3.
+  d'un corps local*, C. R. Acad. Sci. Paris Sér. A *286* (1978), 1031–1036, §3, Lemmas 2–3.
 -/
 
 public section
@@ -136,12 +140,13 @@ theorem lintegral_rootCount_eq_sum_measure
       refine Finset.sum_congr rfl fun c _ ↦ ?_
       rw [lintegral_indicator_fun_one (hB c), Measure.restrict_apply (hB c), Set.inter_comm]
 
-/-- **Root-count integrals as sums of integral coefficient fibres.** Let `L ∈ σ_K(n)`, with its
-canonical local-field structure, and let `C` index a partition of the uniformizers of `L` into
-balls `v_L(x - c) ≥ r` whose order `r` exceeds both `1` and the discriminant exponent `d(L)`.
-Then the integral of `L.rootCount` over the Eisenstein region is the sum, over the balls, of the
-measures of the sets of coefficient vectors of monic polynomials over `𝒪[K]` having a root in
-the ball. The bound `1 < r` follows from `d(L) < r` unless `n = 1`, where `d(L) = 0`. -/
+/-- *Root-count integrals as sums of integral coefficient fibres.* Let $`L \in \sigma_K(n)`, with
+its canonical local-field structure, and let {name}`C` index a partition of the uniformizers of
+{lean}`L` into balls $`v_L(x - c) \ge r` whose order {lean}`r` exceeds both $`1` and the
+discriminant exponent $`d(L)`. Then the integral of {lean}`L.rootCount` over the Eisenstein region
+is the sum, over the balls, of the measures of the sets of coefficient vectors of monic polynomials
+over $`\mathcal{O}[K]` having a root in the ball. The bound $`1 < r` follows from $`d(L) < r` unless
+$`n = 1`, where $`d(L) = 0`. -/
 theorem lintegral_rootCount_eq_sum_measure_image
     {n : ℕ} {L : IntermediateField K (SeparableClosure K)}
     (hL : L ∈ totallyRamifiedOfDegree K n) :
@@ -178,11 +183,12 @@ theorem lintegral_rootCount_eq_sum_measure_image
       exact le_top)
   rw [eisensteinSet_inter_setOf_exists_aeval_monicOfCoeff_eq_zero_le_addVal_eq_image hn hr1 hc1]
 
-/-- **The root-count integral from the local fibre volumes.** Let `L ∈ σ_K(n)`, with discriminant
-exponent `d`, and let `1 < r` and `d < r`. Suppose that for every uniformizer `c` of `L`, the
-coefficient vectors in the Eisenstein region whose polynomial has a root in the ball
-`v_L(z - c) ≥ r` have measure `q ^ (-(r + d))`, where `q` is the residue cardinality of `K`. Then
-the root count of `L` integrates over the Eisenstein region to `q ^ (-(d + 1)) (1 - q⁻¹)`. -/
+/-- *The root-count integral from the local fibre volumes.* Let $`L \in \sigma_K(n)`, with
+discriminant exponent $`d`, and let $`1 < r` and $`d < r`. Suppose that for every uniformizer $`c`
+of {lean}`L`, the coefficient vectors in the Eisenstein region whose polynomial has a root in the
+ball $`v_L(z - c) \ge r` have measure $`q^{-(r + d)}`, where $`q` is the residue cardinality of
+{lean}`K`. Then the root count of {lean}`L` integrates over the Eisenstein region to
+$`q^{-(d + 1)} (1 - q^{-1})`. -/
 theorem lintegral_rootCount_eq_of_measure_eq
     {n : ℕ} {L : IntermediateField K (SeparableClosure K)}
     (hL : L ∈ totallyRamifiedOfDegree K n) :
@@ -225,11 +231,11 @@ theorem lintegral_rootCount_eq_of_measure_eq
       (.inl (ENNReal.pow_ne_top hqt))]
   ring
 
-/-- **The integral of the root count** (Serre's Lemmas 2 and 3). Let `L ∈ σ_K(n)` have
-discriminant exponent `d`, and let `μ` be a left-invariant measure on the coefficient space
-`Fin n → K`, normalized so that the integer box has volume `1`. Then the root count of `L`
-integrates over the Eisenstein region to `q ^ (-(d + 1)) (1 - q⁻¹)`, where `q` is the residue
-cardinality of `K`. -/
+/-- *The integral of the root count* (Serre's Lemmas 2 and 3). Let $`L \in \sigma_K(n)` have
+discriminant exponent $`d`, and let {lean}`μ` be a left-invariant measure on the coefficient space
+{lean}`Fin n → K`, normalized so that the integer box has volume $`1`. Then the root count of
+{lean}`L` integrates over the Eisenstein region to $`q^{-(d + 1)} (1 - q^{-1})`, where $`q` is the
+residue cardinality of {lean}`K`. -/
 theorem lintegral_rootCount
     {n : ℕ} {L : IntermediateField K (SeparableClosure K)}
     (hL : L ∈ totallyRamifiedOfDegree K n)

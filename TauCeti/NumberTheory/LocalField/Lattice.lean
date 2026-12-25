@@ -14,60 +14,70 @@ public import TauCeti.Topology.Algebra.Group.LocallyConstant
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
 public import TauCeti.Topology.Algebra.Module.ModuleTopology
 import TauCeti.NumberTheory.LocalField.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices over a nonarchimedean local field
 
-Let `E` be a nonarchimedean local field with valuation ring `𝒪[E]`, and `V` a finite-dimensional
-`E`-vector space with its module topology. A lattice in `V` is an `𝒪[E]`-submodule `L` that is
-finitely generated and spans `V` over `E` (Mathlib's `Submodule.IsFullLattice E L`). This file
-shows that every lattice is a compact open subgroup of `V`, and that its stabilizer `GL(L)` in the
-group `V ≃ₗ[E] V` of linear automorphisms, with the forward-and-inverse topology of
-`TauCeti.Topology.Algebra.Module.GeneralLinearGroup`, is a compact open subgroup. These are the
-topological inputs of the stable-lattice theorem for compact groups acting on `V`. In an
-`𝒪[E]`-basis of `L`, taking matrices identifies this stabilizer with `GL_n(𝒪[E])` as a topological
-group, `n` being the size of the basis.
+Let $`E` be a nonarchimedean local field with valuation ring $`\mathcal{O}[E]`, and $`V` a
+finite-dimensional $`E`-vector space with its module topology. A lattice in $`V` is an
+$`\mathcal{O}[E]`-submodule $`L` that is finitely generated and spans $`V` over $`E` (Mathlib's
+{name}`Submodule.IsFullLattice` for $`E` and $`L`). This file shows that every lattice is a compact
+open subgroup of $`V`, and that its stabilizer $`\operatorname{GL}(L)` in the group
+$`V \simeq_{E} V` of linear automorphisms, with the forward-and-inverse topology of
+{module}`TauCeti.Topology.Algebra.Module.GeneralLinearGroup`, is a compact open subgroup. These are
+the topological inputs of the stable-lattice theorem for compact groups acting on $`V`. In an
+$`\mathcal{O}[E]`-basis of $`L`, taking matrices identifies this stabilizer with
+$`\operatorname{GL}_n(\mathcal{O}[E])` as a topological group, $`n` being the size of the basis.
 
-The stabilizer is Mathlib's `MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V)` for the pointwise
-action on subsets of `V`; it consists of the automorphisms `g` with `g L = L`. It is the group of
-units of the monoid of endomorphisms mapping `L` into itself, which is already compact and open in
-`Module.End E V`: an endomorphism is determined by the images of an `E`-basis of `V` contained
-in `L`, and it maps `L` into itself as soon as it maps a finite generating set of `L` into `L`.
+The stabilizer is Mathlib's {name}`MulAction.stabilizer` in $`V \simeq_{E} V` of $`L`, viewed as a
+subset of $`V`, for the pointwise action on subsets of $`V`; it consists of the automorphisms $`g`
+with $`g(L) = L`. It is the group of units
+of the monoid of endomorphisms mapping $`L` into itself, which is already compact and open in
+{name}`Module.End` of $`V` over $`E`: an endomorphism is determined by the images of an $`E`-basis
+of $`V` contained in $`L`, and it maps $`L` into itself as soon as it maps a finite generating set
+of $`L` into $`L`.
 
-Openness, and the fact that the subspace topology on a lattice is its `𝒪[E]`-module topology,
-only use that `𝒪[E]` is open in `E`, so they are proved for any field with a valuative topology;
-compactness uses that `𝒪[E]` is compact. The identification of the stabilizer with `GL_n` uses
-only the topology of the coefficients, so it is proved for a full lattice over any subring of a
-topological commutative ring.
+Openness, and the fact that the subspace topology on a lattice is its $`\mathcal{O}[E]`-module
+topology, only use that $`\mathcal{O}[E]` is open in $`E`, so they are proved for any field with a
+valuative topology; compactness uses that $`\mathcal{O}[E]` is compact. The identification of the
+stabilizer with $`\operatorname{GL}_n` uses only the topology of the coefficients, so it is proved
+for a full lattice over any subring of a topological commutative ring.
 
 ## Main results
 
-* `Module.Basis.coe_span_range`, `Module.Basis.isOpen_span_range`: the `𝒪[E]`-span of a finite
-  `E`-basis is the preimage of `univ.pi fun _ => 𝒪[E]` under `b.equivFun`, and is open.
-* `Submodule.IsFullLattice.isOpen`, `Submodule.IsFullLattice.isClosed`,
-  `Submodule.IsFullLattice.isCompact`: a lattice is open, closed and compact.
-* `Submodule.exists_isFullLattice_superset_of_isCompact`,
-  `Submodule.exists_isFullLattice_subset_of_mem_nhds`: every compact subset of `V` lies in a
-  lattice, and every neighbourhood of `0` contains one.
-* `Submodule.exists_isFullLattice_forall_periodic`: a locally constant compactly supported
+* {forward}`Module.Basis.coe_span_range`, {forward}`Module.Basis.isOpen_span_range`: the
+  $`\mathcal{O}[E]`-span of a finite $`E`-basis is the preimage of $`\prod_{i} \mathcal{O}[E]` under
+  {name}`Module.Basis.equivFun` of $`b`, and is open.
+* {forward}`Submodule.IsFullLattice.isOpen`, {forward}`Submodule.IsFullLattice.isClosed`,
+  {forward}`Submodule.IsFullLattice.isCompact`: a lattice is open, closed and compact.
+* {forward}`Submodule.exists_isFullLattice_superset_of_isCompact`,
+  {forward}`Submodule.exists_isFullLattice_subset_of_mem_nhds`: every compact subset of $`V` lies in
+  a lattice, and every neighbourhood of $`0` contains one.
+* {forward}`Submodule.exists_isFullLattice_forall_periodic`: a locally constant compactly supported
   function is invariant under translation by some lattice.
-* `Submodule.exists_eq_sum_indicator_sub`: a compactly supported function with a lattice `M` of
-  periods is a finite sum of multiples of indicators of cosets of `M`.
-* `Submodule.IsFullLattice.isModuleTopology`: the subspace topology on a lattice is its
-  `𝒪[E]`-module topology.
-* `Submodule.IsFullLattice.isOpen_setOf_mapsTo`, `Submodule.IsFullLattice.isCompact_setOf_mapsTo`:
-  the endomorphisms mapping a lattice into itself form a compact open subset of `Module.End E V`.
-* `Submodule.IsFullLattice.isOpen_stabilizer`, `Submodule.IsFullLattice.isCompact_stabilizer`: the
-  stabilizer of a lattice in `V ≃ₗ[E] V` is open and compact.
-* `Submodule.IsFullLattice.normalizedAbsoluteValue_det_eq_one_of_mem_stabilizer`: every element of
-  the stabilizer `GL(L)` has determinant of normalized absolute value `1`.
-* `Module.Basis.stabilizerContinuousMulEquivGL`: in an `R`-basis of a full lattice over a subring
-  `R` of a topological ring, such as `𝒪[E]`, the stabilizer of the lattice is `GL_n(R)` as a
-  topological group.
+* {forward}`Submodule.exists_eq_sum_indicator_sub`: a compactly supported function with a lattice
+  $`M` of periods is a finite sum of multiples of indicators of cosets of $`M`.
+* {forward}`Submodule.IsFullLattice.isModuleTopology`: the subspace topology on a lattice is its
+  $`\mathcal{O}[E]`-module topology.
+* {forward}`Submodule.IsFullLattice.isOpen_setOf_mapsTo`,
+  {forward}`Submodule.IsFullLattice.isCompact_setOf_mapsTo`: the endomorphisms mapping a lattice
+  into itself form a compact open subset of {name}`Module.End` of $`V` over $`E`.
+* {forward}`Submodule.IsFullLattice.isOpen_stabilizer`,
+  {forward}`Submodule.IsFullLattice.isCompact_stabilizer`: the stabilizer of a lattice in
+  $`V \simeq_{E} V` is open and compact.
+* {forward}`Submodule.IsFullLattice.normalizedAbsoluteValue_det_eq_one_of_mem_stabilizer`: every
+  element of the stabilizer $`\operatorname{GL}(L)` has determinant of normalized absolute value
+  $`1`.
+* {forward}`Module.Basis.stabilizerContinuousMulEquivGL`: in an $`R`-basis of a full lattice over a
+  subring $`R` of a topological ring, such as $`\mathcal{O}[E]`, the stabilizer of the lattice is
+  $`\operatorname{GL}_n(R)` as a topological group.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1.
 -/
 
 public section
@@ -82,8 +92,8 @@ section Algebraic
 variable {E V : Type*} [Field E] [ValuativeRel E]
   [AddCommGroup V] [Module E V] [Module 𝒪[E] V] [IsScalarTower 𝒪[E] E V]
 
-/-- The `𝒪[E]`-span of a finite `E`-basis `b` of `V` is the set of vectors whose `b`-coordinates
-all lie in the valuation ring `𝒪[E]`. -/
+/-- The $`\mathcal{O}[E]`-span of a finite {lean}`E`-basis {lean}`b` of {lean}`V` is the set of
+vectors whose {lean}`b`-coordinates all lie in the valuation ring $`\mathcal{O}[E]`. -/
 theorem _root_.Module.Basis.coe_span_range {ι : Type*} [Finite ι] (b : Basis ι E V) :
     (span 𝒪[E] (range b) : Set V) = b.equivFun ⁻¹' univ.pi fun _ => (𝒪[E] : Set E) := by
   ext x
@@ -99,8 +109,8 @@ variable {E V : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsValuat
   [AddCommGroup V] [Module E V] [Module 𝒪[E] V] [IsScalarTower 𝒪[E] E V]
   [TopologicalSpace V] [IsModuleTopology E V]
 
-/-- The `𝒪[E]`-span of a finite `E`-basis of `V` is open: it is the set of vectors whose
-coordinates all lie in the open subring `𝒪[E]`. -/
+/-- The $`\mathcal{O}[E]`-span of a finite {lean}`E`-basis of {lean}`V` is open: it is the set of
+vectors whose coordinates all lie in the open subring $`\mathcal{O}[E]`. -/
 theorem _root_.Module.Basis.isOpen_span_range {ι : Type*} [Finite ι] (b : Basis ι E V) :
     IsOpen (span 𝒪[E] (range b) : Set V) := by
   rw [b.coe_span_range]
@@ -109,7 +119,8 @@ theorem _root_.Module.Basis.isOpen_span_range {ι : Type*} [Finite ι] (b : Basi
 
 variable (L : Submodule 𝒪[E] V) [IsFullLattice E L]
 
-/-- **A lattice is open.** It contains the `𝒪[E]`-span of an `E`-basis of `V`, which is open. -/
+/-- *A lattice is open.* It contains the $`\mathcal{O}[E]`-span of an {lean}`E`-basis of {lean}`V`,
+which is open. -/
 theorem IsFullLattice.isOpen : IsOpen (L : Set V) := by
   have : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
   have := Module.Finite.of_isFullLattice (A := E) L
@@ -118,13 +129,13 @@ theorem IsFullLattice.isOpen : IsOpen (L : Set V) := by
   have : Finite _ := Module.Finite.finite_basis b
   exact isOpen_mono (span_le.mpr (Basis.ofSpan_subset hs)) b.isOpen_span_range
 
-/-- **A lattice is closed**, being an open subgroup. -/
+/-- *A lattice is closed*, being an open subgroup. -/
 theorem IsFullLattice.isClosed : IsClosed (L : Set V) := by
   have : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
   exact AddSubgroup.isClosed_of_isOpen L.toAddSubgroup (IsFullLattice.isOpen L)
 
 omit L [IsFullLattice E L] in
-/-- **Every compact set lies in a lattice.** -/
+/-- *Every compact set lies in a lattice.* -/
 theorem exists_isFullLattice_superset_of_isCompact [FiniteDimensional E V] {C : Set V}
     (hC : IsCompact C) : ∃ L : Submodule 𝒪[E] V, L.IsFullLattice E ∧ C ⊆ L := by
   have : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup E V
@@ -140,8 +151,8 @@ theorem exists_isFullLattice_superset_of_isCompact [FiniteDimensional E V] {C : 
   rw [← sub_add_cancel x c]
   exact add_mem (span_mono subset_union_left hxc) (subset_span (subset_union_right hcT))
 
-/-- **A lattice carries the module topology.** The subspace topology on a lattice `L ⊆ V` is its
-`𝒪[E]`-module topology. -/
+/-- *A lattice carries the module topology.* The subspace topology on a lattice $`L \subseteq V` is
+its $`\mathcal{O}[E]`-module topology. -/
 instance IsFullLattice.isModuleTopology : IsModuleTopology 𝒪[E] L := by
   -- For a finite generating set `s`, the map `𝒪[E] ^ s → L` is a quotient map for the subspace
   -- topology: it is the restriction of the open surjection `E ^ s → V` to the open `𝒪[E] ^ s`.
@@ -180,7 +191,7 @@ instance IsFullLattice.isModuleTopology : IsModuleTopology 𝒪[E] L := by
   · rintro ⟨w, hw, rfl⟩
     exact ⟨_, ⟨w, hw, rfl⟩, (hcomm w).symm⟩
 
-/-- **The endomorphisms preserving a lattice form an open set** of `Module.End E V`. -/
+/-- *The endomorphisms preserving a lattice form an open set* of {lean}`Module.End E V`. -/
 theorem IsFullLattice.isOpen_setOf_mapsTo : IsOpen {f : Module.End E V | MapsTo f L L} := by
   have : ContinuousAdd V := IsModuleTopology.toContinuousAdd E V
   obtain ⟨s, hs⟩ := IsLattice.fg (A := E) (M := L)
@@ -193,7 +204,8 @@ theorem IsFullLattice.isOpen_setOf_mapsTo : IsOpen {f : Module.End E V | MapsTo 
   exact isOpen_biInter_finset fun v _ => (IsFullLattice.isOpen L).preimage
     (IsModuleTopology.continuous_of_linearMap (LinearMap.applyₗ v : Module.End E V →ₗ[E] V))
 
-/-- **The stabilizer `GL(L)` of a lattice is open** in the group of linear automorphisms. -/
+/-- *The stabilizer $`\operatorname{GL}(L)` of a lattice is open* in the group of linear
+automorphisms. -/
 theorem IsFullLattice.isOpen_stabilizer :
     IsOpen (MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V) : Set (V ≃ₗ[E] V)) := by
   have hc := TauCeti.continuous_linearEquiv_iff.mp
@@ -209,9 +221,9 @@ theorem IsFullLattice.isOpen_stabilizer :
     ((IsFullLattice.isOpen_setOf_mapsTo L).preimage hc.2)
 
 omit L [IsFullLattice E L] in
-/-- **Coset expansion.** A compactly supported function with a lattice `M` of periods is a finite
-sum of the indicators of cosets `a + M`, each multiplied by the value `f a`; the sum runs over one
-representative `a` of each coset meeting the support. -/
+/-- *Coset expansion.* A compactly supported function with a lattice {lean}`M` of periods is a
+finite sum of the indicators of cosets $`a + M`, each multiplied by the value $`f(a)`; the sum runs
+over one representative $`a` of each coset meeting the support. -/
 theorem exists_eq_sum_indicator_sub (M : Submodule 𝒪[E] V) [M.IsFullLattice E]
     {X : Type*} [AddCommMonoid X] {f : V → X} (hper : ∀ u ∈ M, Function.Periodic f u)
     (hfc : HasCompactSupport f) :
@@ -252,12 +264,13 @@ variable {E V : Type*} [CommRing E] [TopologicalSpace E] [IsTopologicalSemiring 
   [AddCommGroup V] [Module E V] {R : Subring E} [Module R V] [IsScalarTower R E V]
   {L : Submodule R V} [IsFullLattice E L] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The stabilizer of a lattice is `GL_n` of the coefficients as a topological group.** For a
-subring `R` of a topological commutative ring `E` and an `R`-basis `b` of a full lattice `L ⊆ V`,
-the isomorphism `b.stabilizerMulEquivGL E` from the stabilizer of `L` in `V ≃ₗ[E] V` to
-`GL ι R`, sending an automorphism to its matrix in `b`, is a homeomorphism for the subspace
-topology on the stabilizer and the unit topology on matrices over `R`. For `R = 𝒪[E]` this
-identifies the stabilizer of a lattice over a nonarchimedean local field with `GL_n(𝒪[E])`. -/
+/-- *The stabilizer of a lattice is $`\operatorname{GL}_n` of the coefficients as a topological
+group.* For a subring {lean}`R` of a topological commutative ring {lean}`E` and an {lean}`R`-basis
+{lean}`b` of a full lattice $`L \subseteq V`, the isomorphism {lean}`b.stabilizerMulEquivGL E` from
+the stabilizer of {lean}`L` in {lean}`V ≃ₗ[E] V` to {lean}`GL ι R`, sending an automorphism to its
+matrix in {lean}`b`, is a homeomorphism for the subspace topology on the stabilizer and the unit
+topology on matrices over {lean}`R`. For $`R = \mathcal{O}[E]` this identifies the stabilizer of a
+lattice over a nonarchimedean local field with $`\operatorname{GL}_n(\mathcal{O}[E])`. -/
 noncomputable def _root_.Module.Basis.stabilizerContinuousMulEquivGL (b : Basis ι R L) :
     MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V) ≃ₜ* GL ι R where
   __ := b.stabilizerMulEquivGL E
@@ -289,24 +302,24 @@ noncomputable def _root_.Module.Basis.stabilizerContinuousMulEquivGL (b : Basis 
     simpa [b', e, Matrix.toLinAlgEquiv_apply, Matrix.toLin_apply] using
       congr($(b.stabilizerMulEquivGL_symm_apply (K := E) u) v).symm
 
-/-- The topological isomorphism `b.stabilizerContinuousMulEquivGL` has the matrix isomorphism
-`b.stabilizerMulEquivGL E` as its underlying multiplicative equivalence. -/
+/-- The topological isomorphism {lean}`b.stabilizerContinuousMulEquivGL` has the matrix isomorphism
+{lean}`b.stabilizerMulEquivGL E` as its underlying multiplicative equivalence. -/
 @[simp]
 theorem _root_.Module.Basis.coe_stabilizerContinuousMulEquivGL (b : Basis ι R L) :
     (b.stabilizerContinuousMulEquivGL :
       MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V) ≃* GL ι R) = b.stabilizerMulEquivGL E :=
   (rfl)
 
-/-- Applied to an automorphism, `b.stabilizerContinuousMulEquivGL` is the matrix isomorphism
-`b.stabilizerMulEquivGL E`. -/
+/-- Applied to an automorphism, {lean}`b.stabilizerContinuousMulEquivGL` is the matrix isomorphism
+{lean}`b.stabilizerMulEquivGL E`. -/
 @[simp]
 theorem _root_.Module.Basis.stabilizerContinuousMulEquivGL_apply (b : Basis ι R L)
     (g : MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V)) :
     b.stabilizerContinuousMulEquivGL g = b.stabilizerMulEquivGL E g :=
   (rfl)
 
-/-- The inverse of `b.stabilizerContinuousMulEquivGL` is the inverse of the matrix isomorphism
-`b.stabilizerMulEquivGL E`. -/
+/-- The inverse of {lean}`b.stabilizerContinuousMulEquivGL` is the inverse of the matrix isomorphism
+{lean}`b.stabilizerMulEquivGL E`. -/
 @[simp]
 theorem _root_.Module.Basis.stabilizerContinuousMulEquivGL_symm_apply (b : Basis ι R L)
     (u : GL ι R) :
@@ -324,16 +337,16 @@ variable {E V : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [TopologicalSpace V] [IsModuleTopology E V]
   (L : Submodule 𝒪[E] V) [IsFullLattice E L]
 
-/-- **A lattice is compact**: it is finitely generated over the compact ring `𝒪[E]`. -/
+/-- *A lattice is compact*: it is finitely generated over the compact ring $`\mathcal{O}[E]`. -/
 theorem IsFullLattice.isCompact : IsCompact (L : Set V) := by
   have : ContinuousAdd V := IsModuleTopology.toContinuousAdd E V
   have : ContinuousSMul 𝒪[E] V := ⟨((continuous_subtypeVal.comp continuous_fst).smul
     continuous_snd).congr fun p => algebraMap_smul E p.1 p.2⟩
   exact isCompact_of_fg (IsLattice.fg E L)
 
-/-- **The endomorphisms preserving a lattice form a compact set** of `Module.End E V`: such an
-endomorphism is determined by the images in the compact lattice of an `E`-basis of `V` contained
-in the lattice. -/
+/-- *The endomorphisms preserving a lattice form a compact set* of {lean}`Module.End E V`: such an
+endomorphism is determined by the images in the compact lattice of an {lean}`E`-basis of {lean}`V`
+contained in the lattice. -/
 theorem IsFullLattice.isCompact_setOf_mapsTo : IsCompact {f : Module.End E V | MapsTo f L L} := by
   have : ContinuousAdd V := IsModuleTopology.toContinuousAdd E V
   have := Module.Finite.of_isFullLattice (A := E) L
@@ -352,8 +365,8 @@ theorem IsFullLattice.isCompact_setOf_mapsTo : IsCompact {f : Module.End E V | M
     hclosed fun f hf => ⟨fun i => f (b i), fun i _ => hf (Basis.ofSpan_subset hs ⟨i, rfl⟩),
       b.constr_self E f⟩
 
-/-- **The stabilizer `GL(L)` of a lattice is compact**: it is the group of units of the compact
-monoid of endomorphisms preserving `L`. -/
+/-- *The stabilizer $`\operatorname{GL}(L)` of a lattice is compact*: it is the group of units of
+the compact monoid of endomorphisms preserving {lean}`L`. -/
 theorem IsFullLattice.isCompact_stabilizer :
     IsCompact (MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V) : Set (V ≃ₗ[E] V)) := by
   have := Module.Finite.of_isFullLattice (A := E) L
@@ -373,7 +386,8 @@ theorem IsFullLattice.isCompact_stabilizer :
   exact (Submonoid.units_isCompact (IsFullLattice.isCompact_setOf_mapsTo L)).image e.continuous
 
 omit [TopologicalSpace V] [IsModuleTopology E V] in
-/-- **Lattice-stabilizer elements have unit determinant.** Any `T ∈ GL(L)` has `|det T|_E = 1`. -/
+/-- *Lattice-stabilizer elements have unit determinant.* Any $`T \in \operatorname{GL}(L)` has
+$`|\det T|_E = 1`. -/
 theorem IsFullLattice.normalizedAbsoluteValue_det_eq_one_of_mem_stabilizer {T : V ≃ₗ[E] V}
     (hT : T ∈ MulAction.stabilizer (V ≃ₗ[E] V) (L : Set V)) :
     TauCeti.normalizedAbsoluteValue E (LinearMap.det (T : V →ₗ[E] V)) = 1 := by
@@ -393,7 +407,7 @@ theorem IsFullLattice.normalizedAbsoluteValue_det_eq_one_of_mem_stabilizer {T : 
   exact TauCeti.normalizedAbsoluteValue_coe_unit u
 
 omit L [IsFullLattice E L] in
-/-- **Every neighbourhood of `0` contains a lattice.** -/
+/-- *Every neighbourhood of $`0` contains a lattice.* -/
 theorem exists_isFullLattice_subset_of_mem_nhds [FiniteDimensional E V] {N : Set V}
     (hN : N ∈ nhds (0 : V)) : ∃ L : Submodule 𝒪[E] V, L.IsFullLattice E ∧ (L : Set V) ⊆ N := by
   -- Small scalars map the compact lattice `L₀` spanned by a basis into `N` (tube lemma), and
@@ -410,7 +424,7 @@ theorem exists_isFullLattice_subset_of_mem_nhds [FiniteDimensional E V] {N : Set
   obtain ⟨v, hv, rfl⟩ := (mem_smul_pointwise_iff_exists _ _ _).1 hx
   exact ha v hv
 
-/-- **Uniform local constancy.** A locally constant function with compact support on `V` is
+/-- *Uniform local constancy.* A locally constant function with compact support on {lean}`V` is
 invariant under translation by some lattice. -/
 theorem exists_isFullLattice_forall_periodic [FiniteDimensional E V] {X : Type*} [Zero X]
     {f : V → X} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f) :

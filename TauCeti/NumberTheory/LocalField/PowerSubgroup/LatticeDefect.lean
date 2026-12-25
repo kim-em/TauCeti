@@ -17,65 +17,77 @@ public import TauCeti.NumberTheory.LocalField.Units.Decomposition
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Finite
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Trivial
 public import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class of `Lˣ ⧸ (Lˣ)^ℓ` in `G₀(k[Gal(L/K)])`
+# The class of $`L^x / (L^x)^{\mathcal{l}}` in $`G_0(k[\operatorname{Gal}(L/K)])`
 
-Let `L/K` be a finite extension of nonarchimedean local fields with automorphism group
-`G = L ≃ₐ[K] L`, let `ℓ` be a prime which is nonzero in `L`, and let `k` be a field of
-characteristic `ℓ`. The multiplicative group `Lˣ`, written additively, is a `G`-module. This file
-computes the class of its reduction `Lˣ ⧸ (Lˣ)^ℓ` in the Grothendieck group `G₀(k[G])` of finitely
-generated `k[G]`-modules, in terms of the lattice defect `TauCeti.latticeDefect` of the unit
-filtration:
+Let $`L/K` be a finite extension of nonarchimedean local fields with automorphism group
+`G = L ≃ₐ[K] L`, let $`\mathcal{l}` be a prime which is nonzero in $`L`, and let $`k` be a field of
+characteristic $`\mathcal{l}`. The multiplicative group $`L^x`, written additively, is a
+$`G`-module. This file computes the class of its reduction $`L^x / (L^x)^{\mathcal{l}}` in the
+Grothendieck group $`G_0(k[G])` of finitely generated $`k[G]`-modules, in terms of the lattice
+defect {name}`TauCeti.latticeDefect` of the unit filtration:
 
 `[Lˣ ⧸ (Lˣ)^ℓ] = [k] + [μ_ℓ(L)] + latticeDefect (U(L,i))`
 
-for every `i`, where `μ_ℓ(L)` is the `ℓ`-torsion of `Lˣ` (`TauCeti.reductionK0_quotSMulTop_units`).
-Since `[Lˣ ⧸ (Lˣ)^ℓ] - [μ_ℓ(L)]` is by definition the defect of `Lˣ`, this is the statement
-`latticeDefect Lˣ = 1 + latticeDefect (U(L,i))` (`TauCeti.latticeDefect_units_eq_one_add`). It
-follows from the additivity of the defect along the valuation sequence
-`0 → 𝒪[L]ˣ → Lˣ → ℤ → 0`, whose quotient `ℤ` has the trivial action and defect `1`
-(`TauCeti.latticeDefect_int_eq_one`), and from the invariance of the defect under the inclusions
-`U(L,i) ⊆ 𝒪[L]ˣ`, which have finite index (`TauCeti.latticeDefect_unitFiltration_eq`). When `ℓ` is
-a unit of `𝒪[L]`, raising to the `ℓ`-th power is bijective on the principal units, whose defect
-therefore vanishes, and `[Lˣ ⧸ (Lˣ)^ℓ] = [k] + [μ_ℓ(L)]`
-(`TauCeti.reductionK0_quotSMulTop_units_of_isUnit`).
+for every $`i`, where $`\mu_{\mathcal{l}}(L)` is the $`\mathcal{l}`-torsion of $`L^x`
+({forward}`TauCeti.reductionK0_quotSMulTop_units`). Since
+$`[L^x / (L^x)^{\mathcal{l}}] - [\mu_{\mathcal{l}}(L)]` is by definition the defect of $`L^x`, this
+is the statement $`\operatorname{latticeDefect}(L^x) = 1 + \operatorname{latticeDefect}(U(L,i))`
+({forward}`TauCeti.latticeDefect_units_eq_one_add`). It follows from the additivity of the defect
+along the valuation sequence $`0 \to \mathcal{O}[L]^x \to L^x \to \mathbb{Z} \to 0`, whose quotient
+$`\mathbb{Z}` has the trivial action and defect $`1` ({name}`TauCeti.latticeDefect_int_eq_one`), and
+from the invariance of the defect under the inclusions $`U(L,i) \subseteq \mathcal{O}[L]^x`, which
+have finite index ({forward}`TauCeti.latticeDefect_unitFiltration_eq`). When $`\mathcal{l}` is a
+unit of $`\mathcal{O}[L]`, raising to the $`\mathcal{l}`-th power is bijective on the principal
+units, whose defect therefore vanishes, and
+$`[L^x / (L^x)^{\mathcal{l}}] = [k] + [\mu_{\mathcal{l}}(L)]`
+({forward}`TauCeti.reductionK0_quotSMulTop_units_of_isUnit`).
 
-At the residue characteristic `ℓ = p`, when `K` is a finite extension of `ℚ_[p]` and `L/K` is
-Galois, the defect of the principal units is `[K : ℚ_p] · [k[G]]`, so that
-`[Lˣ ⧸ (Lˣ)^p] = [k] + [μ_p(L)] + [K : ℚ_p] · [k[G]]`
-(`TauCeti.reductionK0_quotSMulTop_units_eq_add_finrank_smul`).
-For `(p - 1) n > e`, with `e` the absolute ramification index of `L`, the logarithm identifies the
-deep units `U(L,n)` Galois-equivariantly with `𝓂[L]^n` (`TauCeti.deepUnitExpLogEquiv`), which has
-finite index in `𝒪[L]`; so `U(L,n)` has the defect of `𝒪[L]`
-(`TauCeti.latticeDefect_unitFiltration_eq_integerRing`), computed in
-`TauCeti.latticeDefect_integerRing_eq_finrank_smul`.
+At the residue characteristic $`\mathcal{l} = p`, when $`K` is a finite extension of $`\mathbb{Q}_p`
+and $`L/K` is Galois, the defect of the principal units is $`[K : \mathbb{Q}_p] \cdot [k[G]]`, so
+that $`[L^x / (L^x)^p] = [k] + [\mu_p(L)] + [K : \mathbb{Q}_p] \cdot [k[G]]`
+({forward}`TauCeti.reductionK0_quotSMulTop_units_eq_add_finrank_smul`). For `(p - 1) n > e`, with
+$`e` the absolute ramification index of $`L`, the logarithm identifies the deep units $`U(L,n)`
+Galois-equivariantly with $`\mathcal{m}[L]^n` ({name}`TauCeti.deepUnitExpLogEquiv`), which has
+finite index in $`\mathcal{O}[L]`; so $`U(L,n)` has the defect of $`\mathcal{O}[L]`
+({forward}`TauCeti.latticeDefect_unitFiltration_eq_integerRing`), computed in
+{name}`TauCeti.latticeDefect_integerRing_eq_finrank_smul`.
 
-This is the computation of the units of `L` that enters the proof of the local Euler characteristic
-formula, where Kummer theory identifies `H¹(L, μ_ℓ)` with `Lˣ ⧸ (Lˣ)^ℓ`.
+This is the computation of the units of $`L` that enters the proof of the local Euler characteristic
+formula, where Kummer theory identifies $`H^1(L, \mu_{\mathcal{l}})` with
+$`L^x / (L^x)^{\mathcal{l}}`.
 
-The finiteness of the reductions and torsion subgroups, which the definition of the defect asks
-for, is recorded by instances: `Lˣ ⧸ (Lˣ)^ℓ` is finite since `(Lˣ)^ℓ` has finite index
-(`TauCeti.finiteIndex_range_powMonoidHom`), and the reductions of the `U(L,i)` are then finite by
-the snake lemma (`TauCeti.finite_quotSMulTop_of_exact`).
+The finiteness of the reductions and torsion subgroups, which the definition of the defect asks for,
+is recorded by instances: $`L^x / (L^x)^{\mathcal{l}}` is finite since $`(L^x)^{\mathcal{l}}` has
+finite index ({name}`TauCeti.finiteIndex_range_powMonoidHom`), and the reductions of the $`U(L,i)`
+are then finite by the snake lemma ({name}`TauCeti.finite_quotSMulTop_of_exact`).
 
 ## Main results
 
-* `TauCeti.latticeDefect_unitFiltration_eq`: all steps of the unit filtration have the same defect.
-* `TauCeti.latticeDefect_units_eq_one_add`: the defect of `Lˣ` is `1` plus that of `U(L,i)`.
-* `TauCeti.latticeDefect_unitFiltration_succ_eq_zero_of_isUnit`: away from the residue
+* {forward}`TauCeti.latticeDefect_unitFiltration_eq`: all steps of the unit filtration have the same
+  defect.
+* {forward}`TauCeti.latticeDefect_units_eq_one_add`: the defect of $`L^x` is $`1` plus that of
+  $`U(L,i)`.
+* {forward}`TauCeti.latticeDefect_unitFiltration_succ_eq_zero_of_isUnit`: away from the residue
   characteristic, the positive-depth steps have zero defect.
-* `TauCeti.latticeDefect_unitFiltration_eq_integerRing`: deep units have the defect of `𝒪[L]`.
-* `TauCeti.latticeDefect_unitFiltration_eq_finrank_smul`: at `ℓ = p`, every step of the unit
-  filtration has defect `[K : ℚ_p] · [k[G]]`.
-* `TauCeti.reductionK0_quotSMulTop_units`, `TauCeti.reductionK0_quotSMulTop_units_of_isUnit` and
-  `TauCeti.reductionK0_quotSMulTop_units_eq_add_finrank_smul`: the class of `Lˣ ⧸ (Lˣ)^ℓ`.
+* {forward}`TauCeti.latticeDefect_unitFiltration_eq_integerRing`: deep units have the defect of
+  $`\mathcal{O}[L]`.
+* {forward}`TauCeti.latticeDefect_unitFiltration_eq_finrank_smul`: at $`\mathcal{l} = p`, every step
+  of the unit filtration has defect $`[K : \mathbb{Q}_p] \cdot [k[G]]`.
+* {forward}`TauCeti.reductionK0_quotSMulTop_units`,
+  {forward}`TauCeti.reductionK0_quotSMulTop_units_of_isUnit` and
+  {forward}`TauCeti.reductionK0_quotSMulTop_units_eq_add_finrank_smul`: the class of
+  $`L^x / (L^x)^{\mathcal{l}}`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   §VII.3, (7.3.3) and the proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, proof of Theorem 2.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, proof of Theorem 2.8.
 -/
 
 public section
@@ -85,25 +97,25 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-! ### Finiteness of the torsion and of the reductions modulo `ℓ` -/
+/-! ### Finiteness of the torsion and of the reductions modulo $`\mathcal{l}` -/
 
 section LocalField
 
 variable {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
 
-/-- The inclusion of `U(L,i)` in `Lˣ`, written additively, as a `ℤ`-linear map. -/
+/-- The inclusion of $`U(L,i)` in $`L^x`, written additively, as a $`\mathbb{Z}`-linear map. -/
 private noncomputable abbrev unitFiltrationSubtypeInt (i : ℕ) :
     Additive (unitFiltration L i) →ₗ[ℤ] Additive Lˣ :=
   (unitFiltration L i).subtype.toAdditive.toIntLinearMap
 
-/-- The `n`-torsion of every step of the unit filtration, written additively, is finite. -/
+/-- The {lean}`n`-torsion of every step of the unit filtration, written additively, is finite. -/
 instance finite_torsionBy_additive_unitFiltration (n : ℕ) [NeZero n] (i : ℕ) :
     Finite (Submodule.torsionBy ℤ (Additive (unitFiltration L i)) (n : ℤ)) :=
   Finite.of_injective _ (injective_torsionByMap (r := (n : ℤ)) (f := unitFiltrationSubtypeInt i)
     fun _ _ h ↦ Additive.toMul.injective (Subtype.ext (congrArg Additive.toMul h)))
 
-/-- When `n` is nonzero in `L`, the reduction `Lˣ ⧸ (Lˣ)^n` of the multiplicative group, written
-additively, is finite. -/
+/-- When {lean}`n` is nonzero in {lean}`L`, the reduction $`L^x / (L^x)^n` of the multiplicative
+group, written additively, is finite. -/
 instance finite_quotSMulTop_additive_units (n : ℕ) [NeZero (n : L)] :
     Finite (QuotSMulTop (n : ℤ) (Additive Lˣ)) := by
   have := finiteIndex_range_powMonoidHom (K := L) (NeZero.ne (n : L))
@@ -121,7 +133,8 @@ instance finite_quotSMulTop_additive_units (n : ℕ) [NeZero (n : L)] :
     N.mkQ_surjective hφ)
   exact Finite.of_equiv _ Multiplicative.toAdd
 
-/-- The normalized valuation `Lˣ → ℤ`, written additively, as a `ℤ`-linear map. -/
+/-- The normalized valuation $`L^x \to \mathbb{Z}`, written additively, as a $`\mathbb{Z}`-linear
+map. -/
 private noncomputable abbrev valuationInt : Additive Lˣ →ₗ[ℤ] ℤ :=
   (normalizedValuation L).toAdditiveLeft.toIntLinearMap
 
@@ -136,15 +149,17 @@ private theorem surjective_valuationInt : Surjective (valuationInt (L := L)) := 
   (normalizedValuation_surjective (K := L) (Multiplicative.ofAdd n)).imp fun _ hx ↦
     congrArg Multiplicative.toAdd hx
 
-/-- When `n` is nonzero in `L`, the reduction `𝒪[L]ˣ ⧸ (𝒪[L]ˣ)^n` of the unit group, written
-additively, is finite: along the valuation sequence it injects into `Lˣ ⧸ (Lˣ)^n`. -/
+/-- When {lean}`n` is nonzero in {lean}`L`, the reduction $`\mathcal{O}[L]^x / (\mathcal{O}[L]^x)^n`
+of the unit group, written additively, is finite: along the valuation sequence it injects into
+$`L^x / (L^x)^n`. -/
 private theorem finite_quotSMulTop_additive_unitFiltration_zero (n : ℕ) [NeZero (n : L)] :
     Finite (QuotSMulTop (n : ℤ) (Additive (unitFiltration L 0))) := by
   have : NeZero n := ⟨fun h ↦ NeZero.ne (n : L) (by simp [h])⟩
   exact finite_quotSMulTop_of_exact exact_unitFiltrationSubtypeInt_valuationInt
     (fun _ _ h ↦ Additive.toMul.injective (Subtype.ext (congrArg Additive.toMul h)))
 
-/-- The inclusion of `U(L,j)` in `U(L,i)` for `i ≤ j`, written additively, as a `ℤ`-linear map. -/
+/-- The inclusion of $`U(L,j)` in $`U(L,i)` for $`i \le j`, written additively, as a
+$`\mathbb{Z}`-linear map. -/
 private noncomputable abbrev unitFiltrationInclusionInt {i j : ℕ} (h : i ≤ j) :
     Additive (unitFiltration L j) →ₗ[ℤ] Additive (unitFiltration L i) :=
   (Subgroup.inclusion (unitFiltration_antitone h)).toAdditive.toIntLinearMap
@@ -154,15 +169,15 @@ private theorem injective_unitFiltrationInclusionInt {i j : ℕ} (h : i ≤ j) :
   Additive.toMul.injective <|
     Subgroup.inclusion_injective (unitFiltration_antitone h) (congrArg Additive.toMul hxy)
 
-/-- `U(L,i)`, written additively, has finite index in `U(L,0)`. -/
+/-- $`U(L,i)`, written additively, has finite index in $`U(L,0)`. -/
 private theorem finiteIndex_toAddSubgroup_unitFiltration (i : ℕ) :
     (Subgroup.toAddSubgroup ((unitFiltration L i).subgroupOf (unitFiltration L 0))).FiniteIndex :=
   ⟨by
     rw [Subgroup.index_toAddSubgroup]
     exact (Subgroup.isFiniteRelIndex_iff_finiteIndex.mp inferInstance).index_ne_zero⟩
 
-/-- When `n` is nonzero in `L`, the reduction `U(L,i) ⧸ U(L,i)^n` of every step of the unit
-filtration, written additively, is finite. -/
+/-- When {lean}`n` is nonzero in {lean}`L`, the reduction $`U(L,i) / U(L,i)^n` of every step of the
+unit filtration, written additively, is finite. -/
 instance finite_quotSMulTop_additive_unitFiltration (n : ℕ) [NeZero (n : L)] (i : ℕ) :
     Finite (QuotSMulTop (n : ℤ) (Additive (unitFiltration L i))) := by
   have : NeZero n := ⟨fun h ↦ NeZero.ne (n : L) (by simp [h])⟩
@@ -180,7 +195,7 @@ instance finite_quotSMulTop_additive_unitFiltration (n : ℕ) [NeZero (n : L)] (
 
 end LocalField
 
-/-! ### The Galois module `Lˣ` -/
+/-! ### The Galois module $`L^x` -/
 
 section Galois
 
@@ -188,24 +203,26 @@ variable (K L : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
-/-- The inclusion of `U(L,i)` in `Lˣ`, written additively, is Galois-equivariant. -/
+/-- The inclusion of $`U(L,i)` in $`L^x`, written additively, is Galois-equivariant. -/
 private noncomputable def unitFiltrationSubtypeHom (i : ℕ) :
     Additive (unitFiltration L i) →+[L ≃ₐ[K] L] Additive Lˣ :=
   { (unitFiltrationSubtypeInt i).toAddMonoidHom with map_smul' := fun _ _ ↦ rfl }
 
-/-- The inclusion of `U(L,j)` in `U(L,i)` for `i ≤ j`, written additively, is Galois-equivariant. -/
+/-- The inclusion of $`U(L,j)` in $`U(L,i)` for $`i \le j`, written additively, is
+Galois-equivariant. -/
 private noncomputable def unitFiltrationInclusionHom {i j : ℕ} (h : i ≤ j) :
     Additive (unitFiltration L j) →+[L ≃ₐ[K] L] Additive (unitFiltration L i) :=
   { (unitFiltrationInclusionInt h).toAddMonoidHom with map_smul' := fun _ _ ↦ rfl }
 
-/-- The trivial action of the Galois group on `ℤ`, the value group of `L`. -/
+/-- The trivial action of the Galois group on $`\mathbb{Z}`, the value group of {lean}`L`. -/
 @[instance_reducible]
 private noncomputable def trivialDistribMulActionInt : DistribMulAction (L ≃ₐ[K] L) ℤ :=
   DistribMulAction.compHom ℤ (1 : (L ≃ₐ[K] L) →* ℤ)
 
 attribute [local instance] trivialDistribMulActionInt
 
-/-- The normalized valuation `Lˣ → ℤ`, written additively, is invariant under the Galois group. -/
+/-- The normalized valuation $`L^x \to \mathbb{Z}`, written additively, is invariant under the
+Galois group. -/
 private noncomputable def valuationHom : Additive Lˣ →+[L ≃ₐ[K] L] ℤ :=
   { (valuationInt (L := L)).toAddMonoidHom with
     map_smul' := fun σ x ↦ by
@@ -216,8 +233,8 @@ private noncomputable def valuationHom : Additive Lˣ →+[L ≃ₐ[K] L] ℤ :=
 
 variable (k : Type) (ℓ : ℕ)
 
-/-- **The defect does not depend on the step of the unit filtration**: all the `U(L,i)` have finite
-index in `U(L,0) = 𝒪[L]ˣ`, so they have the same lattice defect. -/
+/-- *The defect does not depend on the step of the unit filtration*: all the $`U(L,i)` have finite
+index in $`U(L,0) = \mathcal{O}[L]^x`, so they have the same lattice defect. -/
 theorem latticeDefect_unitFiltration_eq [CommRing k] [Fact ℓ.Prime] [NeZero (ℓ : L)] (i j : ℕ) :
     latticeDefect k (L ≃ₐ[K] L) ℓ (Additive (unitFiltration L i)) =
       latticeDefect k (L ≃ₐ[K] L) ℓ (Additive (unitFiltration L j)) := by
@@ -233,10 +250,11 @@ theorem latticeDefect_unitFiltration_eq [CommRing k] [Fact ℓ.Prime] [NeZero (�
   exact latticeDefect_eq_of_finiteIndex k _ ℓ (unitFiltrationInclusionHom K L (Nat.zero_le i))
     (injective_unitFiltrationInclusionInt (Nat.zero_le i))
 
-/-- **The lattice defect of `Lˣ`**: along the valuation sequence `0 → 𝒪[L]ˣ → Lˣ → ℤ → 0`, whose
-quotient `ℤ` carries the trivial action, and the inclusions of finite index `U(L,i) ⊆ 𝒪[L]ˣ`,
-the defect of `Lˣ` is that of any step `U(L,i)` of the unit filtration plus the class `1 = [k]` of
-the trivial line. -/
+/-- *The lattice defect of $`L^x`*: along the valuation sequence
+$`0 \to \mathcal{O}[L]^x \to L^x \to \mathbb{Z} \to 0`, whose quotient $`\mathbb{Z}` carries the
+trivial action, and the inclusions of finite index $`U(L,i) \subseteq \mathcal{O}[L]^x`, the defect
+of $`L^x` is that of any step $`U(L,i)` of the unit filtration plus the class $`1 = [k]` of the
+trivial line. -/
 theorem latticeDefect_units_eq_one_add [Field k] [Fact ℓ.Prime] [CharP k ℓ] [NeZero (ℓ : L)]
     (i : ℕ) :
     latticeDefect k (L ≃ₐ[K] L) ℓ (Additive Lˣ) =
@@ -247,9 +265,9 @@ theorem latticeDefect_units_eq_one_add [Field k] [Fact ℓ.Prime] [CharP k ℓ] 
     latticeDefect_int_eq_one k _ ℓ (fun _ _ ↦ one_smul ℤ _), add_comm,
     latticeDefect_unitFiltration_eq K L k ℓ 0 i]
 
-/-- **Away from the residue characteristic the principal units have zero defect**: if `ℓ` is a
-unit of `𝒪[L]`, raising to the `ℓ`-th power is bijective on every positive-depth step
-`U(L,i+1)`, so its reduction modulo `ℓ` and its `ℓ`-torsion both vanish. -/
+/-- *Away from the residue characteristic the principal units have zero defect*: if {lean}`ℓ` is a
+unit of $`\mathcal{O}[L]`, raising to the {lean}`ℓ`-th power is bijective on every positive-depth
+step $`U(L,i+1)`, so its reduction modulo {lean}`ℓ` and its {lean}`ℓ`-torsion both vanish. -/
 theorem latticeDefect_unitFiltration_succ_eq_zero_of_isUnit [CommRing k]
     (hℓ : IsUnit (ℓ : 𝒪[L])) (i : ℕ) :
     haveI : NeZero (ℓ : L) := ⟨natCast_ne_zero_of_isUnit hℓ⟩
@@ -265,9 +283,10 @@ theorem latticeDefect_unitFiltration_succ_eq_zero_of_isUnit [CommRing k]
   exact Additive.ofMul.bijective.comp
     ((powMonoidHom_unitFiltration_succ_bijective_of_isUnit hℓ i).comp Additive.toMul.bijective)
 
-/-- **The class of `Lˣ ⧸ (Lˣ)^ℓ`** in `G₀(k[Gal(L/K)])`, for `k` of characteristic `ℓ`: it is
-`[k] + [μ_ℓ(L)] + latticeDefect (U(L,i))` for every step `U(L,i)` of the unit filtration, where
-`μ_ℓ(L)` is the `ℓ`-torsion of `Lˣ`. -/
+/-- *The class of $`L^x / (L^x)^{\mathcal{l}}`* in $`G_0(k[\operatorname{Gal}(L/K)])`, for {lean}`k`
+of characteristic {lean}`ℓ`: it is
+$`[k] + [\mu_{\mathcal{l}}(L)] + \operatorname{latticeDefect}(U(L,i))` for every step $`U(L,i)` of
+the unit filtration, where $`\mu_{\mathcal{l}}(L)` is the {lean}`ℓ`-torsion of $`L^x`. -/
 theorem reductionK0_quotSMulTop_units [Field k] [Fact ℓ.Prime] [CharP k ℓ] [NeZero (ℓ : L)]
     (i : ℕ) :
     reductionK0 k
@@ -280,8 +299,9 @@ theorem reductionK0_quotSMulTop_units [Field k] [Fact ℓ.Prime] [CharP k ℓ] [
   rw [sub_eq_iff_eq_add.mp h]
   abel
 
-/-- **The class of `Lˣ ⧸ (Lˣ)^ℓ` away from the residue characteristic**: if `ℓ` is a unit of
-`𝒪[L]`, then `[Lˣ ⧸ (Lˣ)^ℓ] = [k] + [μ_ℓ(L)]` in `G₀(k[Gal(L/K)])`. -/
+/-- *The class of $`L^x / (L^x)^{\mathcal{l}}` away from the residue characteristic*: if {lean}`ℓ`
+is a unit of $`\mathcal{O}[L]`, then $`[L^x / (L^x)^{\mathcal{l}}] = [k] + [\mu_{\mathcal{l}}(L)]`
+in $`G_0(k[\operatorname{Gal}(L/K)])`. -/
 theorem reductionK0_quotSMulTop_units_of_isUnit [Field k] [Fact ℓ.Prime] [CharP k ℓ]
     (hℓ : IsUnit (ℓ : 𝒪[L])) :
     haveI : NeZero (ℓ : L) := ⟨natCast_ne_zero_of_isUnit hℓ⟩
@@ -297,7 +317,8 @@ theorem reductionK0_quotSMulTop_units_of_isUnit [Field k] [Fact ℓ.Prime] [Char
 
 variable (p : ℕ) [Fact p.Prime] [FinitePadicExtension L p]
 
-/-- The deep-unit logarithm `U(L,n) → 𝒪[L]`, written additively, is Galois-equivariant. -/
+/-- The deep-unit logarithm $`U(L,n) \to \mathcal{O}[L]`, written additively, is Galois-equivariant.
+-/
 private noncomputable def deepUnitLogHom {n : ℕ}
     (hn : absoluteRamificationIndex L p < (p - 1) * n) :
     Additive (unitFiltration L n) →+[L ≃ₐ[K] L] 𝒪[L] where
@@ -309,9 +330,9 @@ private noncomputable def deepUnitLogHom {n : ℕ}
       coe_deepUnitExpLogEquiv_apply, Additive.toMul_smul, AlgEquiv.val_coe_smul_unitFiltration]
     exact (AlgEquiv.map_log σ (u.toMul : Lˣ)).symm
 
-/-- **The deep units have the defect of the integers**: for `(p - 1) n > e`, the logarithm
-identifies `U(L,n)` Galois-equivariantly with `𝓂[L]^n`, which has finite index in `𝒪[L]`, so
-`U(L,n)` and the lattice `𝒪[L]` have the same `p`-defect. -/
+/-- *The deep units have the defect of the integers*: for `(p - 1) n > e`, the logarithm identifies
+$`U(L,n)` Galois-equivariantly with $`\mathcal{m}[L]^n`, which has finite index in
+$`\mathcal{O}[L]`, so $`U(L,n)` and the lattice $`\mathcal{O}[L]` have the same {lean}`p`-defect. -/
 theorem latticeDefect_unitFiltration_eq_integerRing [CommRing k] {n : ℕ}
     (hn : absoluteRamificationIndex L p < (p - 1) * n) :
     latticeDefect k (L ≃ₐ[K] L) p (Additive (unitFiltration L n)) =
@@ -334,9 +355,9 @@ theorem latticeDefect_unitFiltration_eq_integerRing [CommRing k] {n : ℕ}
 
 variable [FinitePadicExtension K p] [IsGalois K L]
 
-/-- **The `p`-defect of the unit filtration** of a finite Galois extension `L/K` of finite
-extensions of `ℚ_p`: every step `U(L,i)` has defect `[K:ℚ_p] · [k[G]]` in `G₀(k[G])`,
-`G = Gal(L/K)`, for `k` of characteristic `p`. -/
+/-- *The {lean}`p`-defect of the unit filtration* of a finite Galois extension $`L/K` of finite
+extensions of $`\mathbb{Q}_p`: every step $`U(L,i)` has defect $`[K:\mathbb{Q}_p] \cdot [k[G]]` in
+$`G_0(k[G])`, $`G = \operatorname{Gal}(L/K)`, for {lean}`k` of characteristic {lean}`p`. -/
 theorem latticeDefect_unitFiltration_eq_finrank_smul [CommRing k] [CharP k p] (i : ℕ) :
     latticeDefect k (L ≃ₐ[K] L) p (Additive (unitFiltration L i)) =
       Module.finrank ℚ_[p] K • permK0 k (L ≃ₐ[K] L) (L ≃ₐ[K] L) := by
@@ -345,9 +366,9 @@ theorem latticeDefect_unitFiltration_eq_finrank_smul [CommRing k] [CharP k p] (i
   rw [latticeDefect_unitFiltration_eq K L k p i _, latticeDefect_unitFiltration_eq_integerRing K L
     k p hn, latticeDefect_integerRing_eq_finrank_smul]
 
-/-- **The class of `Lˣ ⧸ (Lˣ)^p`** in `G₀(k[Gal(L/K)])`, for `L/K` a finite Galois extension of
-finite extensions of `ℚ_p` and `k` of characteristic `p`:
-`[Lˣ ⧸ (Lˣ)^p] = [k] + [μ_p(L)] + [K:ℚ_p] · [k[G]]`. -/
+/-- *The class of $`L^x / (L^x)^p`* in $`G_0(k[\operatorname{Gal}(L/K)])`, for $`L/K` a finite
+Galois extension of finite extensions of $`\mathbb{Q}_p` and {lean}`k` of characteristic {lean}`p`:
+$`[L^x / (L^x)^p] = [k] + [\mu_p(L)] + [K:\mathbb{Q}_p] \cdot [k[G]]`. -/
 theorem reductionK0_quotSMulTop_units_eq_add_finrank_smul [Field k] [CharP k p] :
     reductionK0 k
         ((Representation.ofDistribMulAction ℤ (L ≃ₐ[K] L) (Additive Lˣ)).quotSMulTop p) =

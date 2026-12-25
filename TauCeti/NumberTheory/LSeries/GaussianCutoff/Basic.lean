@@ -7,13 +7,16 @@ module
 
 public import Mathlib.NumberTheory.LSeries.Basic
 import TauCeti.NumberTheory.LSeries.Term
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian cutoffs for Dirichlet series
 
-On the circle of radius `1 / X`, the real part of the quadratic term in the Gaussian
-weight shifts the logarithmic cutoff `U` by a real number in `[0, X²]`. This gives a
-common majorant at a real reference point `1 + v` for two sums used in the short-window
+On the circle of radius $`1 / X`, the real part of the quadratic term in the Gaussian
+weight shifts the logarithmic cutoff $`U` by a real number in $`[0, X^2]`. This gives a
+common majorant at a real reference point $`1 + v` for two sums used in the short-window
 prime argument: the initial Dirichlet polynomial on the left of that point and
 the tail beyond the window on its right.
 
@@ -22,22 +25,29 @@ application it also supplies absolute convergence of the restricted series.
 
 ## Main definitions and results
 
-* `TauCeti.LSeries.gaussianShift`: the displacement `X ^ 2 / 2 * (1 + X * z.re)` induced by the
-  Gaussian weight on the circle `‖X * z‖ = 1`, with defining equation `gaussianShift_def`.
-* `TauCeti.LSeries.gaussianShift_mem_Icc`: on `‖X * z‖ ≤ 1`, `gaussianShift X z ∈ [0, X²]`.
-* `TauCeti.LSeries.norm_exp_gaussian_eq`: on `‖X * z‖ = 1`, the Gaussian norm is
-  `exp ((U + gaussianShift X z) * z.re - 2)`.
-* `TauCeti.LSeries.exists_hasSum_term_gaussian_bound`: majorizes a Gaussian-weighted restricted
-  Dirichlet series by its absolute sum at `1 + v` times the Gaussian at the shifted cutoff.
-* `TauCeti.LSeries.norm_gaussian_mul_tsum_term_le`: on the scaled unit circle, with `X² ≤ U`
-  and the shifted cutoff condition, the absolutely convergent restricted sum at `1 + 1/U`
-  bounds the Gaussian-weighted sum.
+* {forward}`TauCeti.LSeries.gaussianShift`: the displacement
+  {forward_lean (ns := TauCeti.LSeries)}`X ^ 2 / 2 * (1 + X * (z : ℂ).re)` induced by the Gaussian
+  weight on the circle $`\|X \cdot z\| = 1`, with defining equation
+  {forward (full := TauCeti.LSeries.gaussianShift_def)}`gaussianShift_def`.
+* {forward}`TauCeti.LSeries.gaussianShift_mem_Icc`: on $`\|X \cdot z\| \le 1`,
+  $`\operatorname{gaussianShift}(X, z) \in [0, X^2]`.
+* {forward}`TauCeti.LSeries.norm_exp_gaussian_eq`: on $`\|X \cdot z\| = 1`, the Gaussian norm is
+  {forward_lean (ns := TauCeti.LSeries)}`Real.exp ((U + gaussianShift X z) * (z : ℂ).re - 2)`.
+* {forward}`TauCeti.LSeries.exists_hasSum_term_gaussian_bound`: majorizes a Gaussian-weighted
+  restricted Dirichlet series by its absolute sum at $`1 + v` times the Gaussian at the shifted
+  cutoff.
+* {forward}`TauCeti.LSeries.norm_gaussian_mul_tsum_term_le`: on the scaled unit circle, with
+  $`X^2 \le U` and the shifted cutoff condition, the absolutely convergent restricted sum at
+  $`1 + 1/U` bounds the Gaussian-weighted sum.
 
 ## References
 
-* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  `New.norm_sub_mul_sum_term_le` and the Gaussian cutoff steps in `src/Lib/Analytic/Primes.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
+* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions, the source's
+  lemma bounding the norm of the difference with the multiplied term sum and the Gaussian cutoff
+  steps in [src/Lib/Analytic/Primes.lean][Primes],
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+
+[Primes]: https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf78456fb1df3d46e7c73a1c0d009d6/src/Lib/Analytic/Primes.lean
 -/
 
 public section
@@ -47,16 +57,16 @@ open Complex
 namespace TauCeti.LSeries
 
 /-- The displacement of the logarithmic cutoff induced by the Gaussian on the circle
-`‖X * z‖ = 1`. -/
+$`\|X \cdot z\| = 1`. -/
 noncomputable def gaussianShift (X : ℝ) (z : ℂ) : ℝ :=
   X ^ 2 / 2 * (1 + X * z.re)
 
-/-- Defining formula for `gaussianShift`. -/
+/-- Defining formula for {name}`gaussianShift`. -/
 theorem gaussianShift_def (X : ℝ) (z : ℂ) :
     gaussianShift X z = X ^ 2 / 2 * (1 + X * z.re) :=
   (rfl)
 
-/-- The displacement stays within the window of width `X²` on the scaled unit disc. -/
+/-- The displacement stays within the window of width $`X^2` on the scaled unit disc. -/
 theorem gaussianShift_mem_Icc {X : ℝ} {z : ℂ} (hz : ‖(X : ℂ) * z‖ ≤ 1) :
     gaussianShift X z ∈ Set.Icc 0 (X ^ 2) := by
   have hre : |X * z.re| ≤ 1 := by
@@ -64,7 +74,7 @@ theorem gaussianShift_mem_Icc {X : ℝ} {z : ℂ} (hz : ‖(X : ℂ) * z‖ ≤ 
   obtain ⟨hl, hu⟩ := abs_le.mp hre
   exact ⟨mul_nonneg (by positivity) (by linarith), by rw [gaussianShift_def]; nlinarith⟩
 
-/-- When `X² ≤ U`, the Gaussian factor at the reference point `1 + 1/U` is at most one
+/-- When $`X^2 \le U`, the Gaussian factor at the reference point $`1 + 1/U` is at most one
 on the scaled unit disc. -/
 theorem exp_gaussian_reference_le_one {X U : ℝ} {z : ℂ}
     (hz : ‖(X : ℂ) * z‖ ≤ 1) (hU : X ^ 2 ≤ U) :
@@ -93,8 +103,8 @@ theorem norm_exp_gaussian_eq {X : ℝ} {z : ℂ} (hz : ‖(X : ℂ) * z‖ = 1) 
     re_ofReal_mul, im_ofReal_mul, re_ofNat, gaussianShift_def]
   linear_combination -(X / 4) * hnorm
 
-/-- Compare a Gaussian-weighted term on the scaled unit circle with its absolute value at
-`1 + v`. Its log index must be below the shifted cutoff if `z.re ≤ v` and above if `v ≤ z.re`;
+/-- Compare a Gaussian-weighted term on the scaled unit circle with its absolute value at $`1 + v`.
+Its log index must be below the shifted cutoff if {lean}`z.re ≤ v` and above if {lean}`v ≤ z.re`;
 there is no restriction on the index if the real parts agree. -/
 theorem norm_gaussian_mul_term_le (a : ℕ → ℂ) (n : ℕ) {X U v : ℝ} {z : ℂ}
     (hz : ‖(X : ℂ) * z‖ = 1)
@@ -115,7 +125,7 @@ theorem norm_gaussian_mul_term_le (a : ℕ → ℂ) (n : ℕ) {X U v : ℝ} {z :
   congr 2
   ring
 
-/-- A restricted Dirichlet series with absolute sum `B` at `1 + v` converges at `1 + z` and
+/-- A restricted Dirichlet series with absolute sum {lean}`B` at $`1 + v` converges at $`1 + z` and
 has a Gaussian majorant if the shifted cutoff separates the log indices according to
 which way the real part moves. -/
 theorem exists_hasSum_term_gaussian_bound (a : ℕ → ℂ) (S : Set ℕ) {X U v B : ℝ} {z : ℂ}
@@ -134,8 +144,8 @@ theorem exists_hasSum_term_gaussian_bound (a : ℕ → ℂ) (S : Set ℕ) {X U v
   rw [tsum_mul_left] at h
   exact ⟨_, (hasSum_mul_left_iff hG).mp h, h.norm_le_of_bounded hmajor hb⟩
 
-/-- If the restricted series converges absolutely at `1 + 1/U` with absolute sum `B`, then
-`B` bounds the Gaussian-weighted sum on the scaled unit circle, provided `X² ≤ U` and the
+/-- If the restricted series converges absolutely at $`1 + 1/U` with absolute sum {lean}`B`, then
+{lean}`B` bounds the Gaussian-weighted sum on the scaled unit circle, provided $`X^2 \le U` and the
 shifted cutoff condition holds. -/
 theorem norm_gaussian_mul_tsum_term_le (a : ℕ → ℂ) (S : Set ℕ) {X U B : ℝ} {z : ℂ}
     (hz : ‖(X : ℂ) * z‖ = 1) (hU : X ^ 2 ≤ U)

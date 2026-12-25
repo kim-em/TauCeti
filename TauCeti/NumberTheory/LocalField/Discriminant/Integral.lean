@@ -11,39 +11,45 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.Subextension
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.NumberTheory.LocalField.Different.Hilbert
 import TauCeti.NumberTheory.LocalField.Different.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant exponent as an upper-numbering integral and sum over Artin slopes
 
-For a finite separable extension `L/K` of nonarchimedean local fields in a finite Galois extension
-`M/K` (`G = Gal(M/K)`, `H = embeddingSubgroup K L M`), Hilbert's formula and transitivity of the
-different yield `#G_0 · δ(L/K) = ∑_{i < N} ([L : K] - [G : G_i H]) #G_i`. Herbrand's change of
-variables converts this to `δ(L/K) = ∫_{u > -1} ([L : K] - [G : G^u H]) du`, and summation by parts
-yields the height identity in terms of `artinSlopeList K L M` and the Galois mean slope.
+For a finite separable extension $`L/K` of nonarchimedean local fields in a finite Galois extension
+$`M/K` ($`G = \operatorname{Gal}(M/K)`, $`H = \operatorname{embeddingSubgroup}(K, L, M)`), Hilbert's
+formula and transitivity of the different yield
+$`\#G_0 \cdot \delta(L/K) = \sum_{i < N} ([L : K] - [G : G_i H]) \#G_i`. Herbrand's change of
+variables converts this to $`\delta(L/K) = \int_{u > -1} ([L : K] - [G : G^u H]) du`, and summation
+by parts yields the height identity in terms of $`\operatorname{artinSlopeList}(K, L, M)` and the
+Galois mean slope.
 
 ## Main results
 
-* `TauCeti.natCard_lowerRamificationGroup_zero_mul_discriminantExponent`: discrete lower-index
-  formula.
-* `TauCeti.intervalIntegrable_embeddingOrbitCount`,
-  `TauCeti.intervalIntegrable_const_sub_embeddingOrbitCount`,
-  `TauCeti.intervalIntegrable_finrank_sub_embeddingOrbitCount`,
-  `TauCeti.integrableOn_finrank_sub_embeddingOrbitCount_Ioi`,
-  `TauCeti.discriminantExponent_eq_integral`,
-  `TauCeti.discriminantExponent_eq_intervalIntegral_of_upperRamificationGroup_le`: upper-numbering
-  discriminant integral and finite truncation.
-* `TauCeti.discriminantExponent_eq_sum_artinSlopeList`,
-  `TauCeti.discriminantExponent_div_finrank_eq`: height identity and Galois mean slope.
+* {forward}`TauCeti.natCard_lowerRamificationGroup_zero_mul_discriminantExponent`: discrete
+  lower-index formula.
+* {forward}`TauCeti.intervalIntegrable_embeddingOrbitCount`,
+  {forward}`TauCeti.intervalIntegrable_const_sub_embeddingOrbitCount`,
+  {forward}`TauCeti.intervalIntegrable_finrank_sub_embeddingOrbitCount`,
+  {forward}`TauCeti.integrableOn_finrank_sub_embeddingOrbitCount_Ioi`,
+  {forward}`TauCeti.discriminantExponent_eq_integral`,
+  {forward}`TauCeti.discriminantExponent_eq_intervalIntegral_of_upperRamificationGroup_le`:
+  upper-numbering discriminant integral and finite truncation.
+* {forward}`TauCeti.discriminantExponent_eq_sum_artinSlopeList`,
+  {forward}`TauCeti.discriminantExponent_div_finrank_eq`: height identity and Galois mean slope.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §4 and Chapter IV, §§1–3.
-* P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0*,
-  in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, Appendix, §A.6.
-* J. W. Jones and D. P. Roberts, *A database of local fields*, J. Symbolic Comput. 41 (2006),
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §4 and Chapter IV, §§1–3.
+* P. Deligne, _Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0_,
+  in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, Appendix, §A.6.
+* J. W. Jones and D. P. Roberts, _A database of local fields_, J. Symbolic Comput. 41 (2006),
   80–97 (arXiv:math/0309309), §§3–4.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, local-field knowls
-  `lf.galois_mean_slope` and `lf.herbrand_invariant`.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, local-field knowls
+  [Galois mean slope](https://www.lmfdb.org/knowledge/show/lf.galois_mean_slope) and
+  [Herbrand invariant](https://www.lmfdb.org/knowledge/show/lf.herbrand_invariant).
 -/
 
 public section
@@ -66,7 +72,8 @@ variable (K L M : Type*)
   [ValuativeExtension K M] [Module.Finite K M] [IsGalois K M]
 
 omit [ValuativeExtension K L] in
-/-- In a tower `M/L/K` with `M/K` finite Galois, `[G : G_i H] · #G_i = [L : K] · #G_i(M/L)`. -/
+/-- In a tower $`M/L/K` with $`M/K` finite Galois,
+$`[G : G_i H] \cdot \#G_i = [L : K] \cdot \#G_i(M/L)`. -/
 private theorem index_sup_embeddingSubgroup_mul_natCard_lowerRamificationGroup
     [ValuativeExtension L M] [Module.Finite L M] (i : ℤ) :
     (lowerRamificationGroup K M i ⊔ embeddingSubgroup K L M).index *
@@ -85,9 +92,9 @@ private theorem index_sup_embeddingSubgroup_mul_natCard_lowerRamificationGroup
     Nat.pos_of_ne_zero fun h0 ↦ Module.finrank_pos.ne' (by simpa [h0] using hrel_H.symm)
   refine Nat.eq_of_mul_eq_mul_left hrel_pos ?_; rw [hrel_G, ← hrel_H]; ring
 
-/-- **Discrete lower-index formula for the discriminant exponent.** For any `N : ℕ` with
-`lowerRamificationGroup K M N = ⊥`,
-`#G_0 · δ(L/K) = ∑_{i < N} ([L : K] - [G : G_i H]) · #G_i`. -/
+/-- *Discrete lower-index formula for the discriminant exponent.* For any $`N : \mathbb{N}` with
+{lean}`lowerRamificationGroup K M N = ⊥`,
+$`\#G_0 \cdot \delta(L/K) = \sum_{i < N} ([L : K] - [G : G_i H]) \cdot \#G_i`. -/
 theorem natCard_lowerRamificationGroup_zero_mul_discriminantExponent [Algebra.IsSeparable K L]
     {N : ℕ} (hN : lowerRamificationGroup K M N = ⊥) :
     Nat.card (lowerRamificationGroup K M 0) * discriminantExponent K L =
@@ -203,8 +210,8 @@ private theorem finrank_sub_embeddingOrbitCount_eq_zero_on_Ioi {N : ℕ}
 
 omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L] in
-/-- The extended orbit count `u ↦ [G : G^{max u (-1)} H]` is interval-integrable on every compact
-interval. -/
+/-- The extended orbit count $`u \mapsto [G : G^{\max u (-1)} H]` is interval-integrable on every
+compact interval. -/
 theorem intervalIntegrable_embeddingOrbitCount (a b : ℝ) :
     IntervalIntegrable (fun u : ℝ ↦
         (embeddingOrbitCount K L M ⟨max u (-1), le_max_right u (-1)⟩ : ℝ)) volume a b :=
@@ -213,8 +220,8 @@ theorem intervalIntegrable_embeddingOrbitCount (a b : ℝ) :
 
 omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L] in
-/-- For any `c : ℝ`, `u ↦ c - [G : G^{max u (-1)} H]` is interval-integrable on every compact
-interval. -/
+/-- For any $`c : \mathbb{R}`, $`u \mapsto c - [G : G^{\max u (-1)} H]` is interval-integrable on
+every compact interval. -/
 theorem intervalIntegrable_const_sub_embeddingOrbitCount (c a b : ℝ) :
     IntervalIntegrable (fun u : ℝ ↦
         c - (embeddingOrbitCount K L M ⟨max u (-1), le_max_right u (-1)⟩ : ℝ)) volume a b :=
@@ -222,7 +229,8 @@ theorem intervalIntegrable_const_sub_embeddingOrbitCount (c a b : ℝ) :
 
 omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L] in
-/-- `u ↦ [L : K] - [G : G^{max u (-1)} H]` is interval-integrable on every compact interval. -/
+/-- $`u \mapsto [L : K] - [G : G^{\max u (-1)} H]` is interval-integrable on every compact interval.
+-/
 theorem intervalIntegrable_finrank_sub_embeddingOrbitCount (a b : ℝ) :
     IntervalIntegrable (fun u : ℝ ↦ (Module.finrank K L : ℝ) -
         embeddingOrbitCount K L M ⟨max u (-1), le_max_right u (-1)⟩) volume a b :=
@@ -230,7 +238,7 @@ theorem intervalIntegrable_finrank_sub_embeddingOrbitCount (a b : ℝ) :
 
 omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L] in
-/-- The function `u ↦ [L : K] - [G : G^{max u (-1)} H]` is integrable on `(-1, ∞)`. -/
+/-- The function $`u \mapsto [L : K] - [G : G^{\max u (-1)} H]` is integrable on $`(-1, \infty)`. -/
 theorem integrableOn_finrank_sub_embeddingOrbitCount_Ioi :
     IntegrableOn (fun u : ℝ ↦ (Module.finrank K L : ℝ) -
         embeddingOrbitCount K L M ⟨max u (-1), le_max_right u (-1)⟩) (Set.Ioi (-1 : ℝ)) := by
@@ -243,8 +251,8 @@ theorem integrableOn_finrank_sub_embeddingOrbitCount_Ioi :
       (lowerRamificationGroup_toNat_largestLowerJump_add_one K M)) measurableSet_Ioi).2
       integrableOn_zero)
 
-/-- **The discriminant exponent as an upper-numbering integral.**
-`δ(L/K) = ∫_{u > -1} ([L : K] - [G : G^u H]) du`. -/
+/-- *The discriminant exponent as an upper-numbering integral.*
+$`\delta(L/K) = \int_{u > -1} ([L : K] - [G : G^u H]) du`. -/
 theorem discriminantExponent_eq_integral [Algebra.IsSeparable K L] :
     (discriminantExponent K L : ℝ) =
       ∫ u in Set.Ioi (-1 : ℝ), ((Module.finrank K L : ℝ) -
@@ -283,8 +291,8 @@ theorem discriminantExponent_eq_integral [Algebra.IsSeparable K L] :
   rw [Nat.cast_sub (index_embeddingSubgroup K L M ▸ Subgroup.index_antitone le_sup_right)]
   field_simp [hG0]
 
-/-- If `upperRamificationGroup K M v ≤ embeddingSubgroup K L M`, the upper-numbering discriminant
-integral truncates to the finite interval `(-1)..v`. -/
+/-- If {lean}`upperRamificationGroup K M v ≤ embeddingSubgroup K L M`, the upper-numbering
+discriminant integral truncates to the finite interval $`(-1, v]`. -/
 theorem discriminantExponent_eq_intervalIntegral_of_upperRamificationGroup_le
     [Algebra.IsSeparable K L] {v : RamificationIndexDomain}
     (hv : upperRamificationGroup K M v ≤ embeddingSubgroup K L M) :
@@ -320,8 +328,8 @@ private theorem wildStepCount_largestLowerJump :
     List.toFinset_range] at hlen
   simpa [List.length_replicate, wildStepCount] using hlen
 
-/-- Rewrites `δ(L/K)` as the tame contribution `f (e - 1)` plus the wild lower-step sum weighted
-by `wildIndexRatio K L M j`. -/
+/-- Rewrites $`\delta(L/K)` as the tame contribution $`f(e - 1)` plus the wild lower-step sum
+weighted by {lean}`wildIndexRatio K L M` evaluated at $`j`. -/
 private theorem discriminantExponent_eq_tame_add_wild_sum [Algebra.IsSeparable K L] :
     (discriminantExponent K L : ℝ) = (inertiaDegree K L : ℝ) * ((ramificationIndex K L : ℝ) - 1) +
       (inertiaDegree K L : ℝ) * (ramificationIndex K L : ℝ) *
@@ -362,7 +370,7 @@ private theorem discriminantExponent_eq_tame_add_wild_sum [Algebra.IsSeparable K
   rw [mul_comm, hnat, h0, Finset.sum_congr rfl fun j _ ↦ hj j, add_mul, mul_assoc, Finset.mul_sum,
     Finset.sum_mul]; ring
 
-/-- Evaluates the Artin-slope weighted sum via `List.sum_get_flatMap_replicate_range` and
+/-- Evaluates the Artin-slope weighted sum via {name}`List.sum_get_flatMap_replicate_range` and
 geometric telescoping across each wild step block. -/
 private theorem sum_artinSlopeList_weight_eq :
     (∑ i : Fin (artinSlopeList K L M).length, ((ringChar 𝓀[K] : ℝ) - 1) *
@@ -412,9 +420,9 @@ private theorem sum_artinSlopeList_weight_eq :
     Finset.sum_range_sub (fun r ↦ (p : ℝ) ^ (wildStepCount K L M j + r)) (d j)]
   simp only [add_zero, ← hSsucc, sub_div, wildIndexRatio, p, w]
 
-/-- **The height identity.** For a finite separable extension `L/K` read inside a finite Galois
-extension `M/K`,
-`δ(L/K) = f (e - 1) + f e ∑_{i < w} (p - 1) (a_i - 1) / p^{w - i}`. -/
+/-- *The height identity.* For a finite separable extension $`L/K` read inside a finite Galois
+extension $`M/K`,
+$`\delta(L/K) = f (e - 1) + f e \sum_{i < w} (p - 1) (a_i - 1) / p^{w - i}`. -/
 theorem discriminantExponent_eq_sum_artinSlopeList [Algebra.IsSeparable K L] :
     (discriminantExponent K L : ℝ) =
       (inertiaDegree K L : ℝ) * ((ramificationIndex K L : ℝ) - 1) +
@@ -440,9 +448,9 @@ theorem discriminantExponent_eq_sum_artinSlopeList [Algebra.IsSeparable K L] :
 
 end Integral
 
-/-- **The weighted formula for the Galois mean slope.** Dividing the height identity for a finite
-Galois extension `M/K` by `[M : K] = e(M/K) · f(M/K)` expresses `δ(M/K) / [M : K]` in terms of
-`[G_0 : G_1]` and `artinSlopeList K M M`. -/
+/-- *The weighted formula for the Galois mean slope.* Dividing the height identity for a finite
+Galois extension $`M/K` by $`[M : K] = e(M/K) \cdot f(M/K)` expresses $`\delta(M/K) / [M : K]` in
+terms of $`[G_0 : G_1]` and {lean}`artinSlopeList K M M`. -/
 theorem discriminantExponent_div_finrank_eq (K M : Type*)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]

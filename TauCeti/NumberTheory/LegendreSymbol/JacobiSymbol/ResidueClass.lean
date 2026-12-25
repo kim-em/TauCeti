@@ -9,47 +9,55 @@ public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import TauCeti.Data.Nat.Factorization.OddExponentPart
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Jacobi symbols over a residue class modulo a multiple of `8`
+# Jacobi symbols over a residue class modulo a multiple of $`8`
 
-Let `8 ∣ m₀`. On the natural numbers `q` prime to `n` in one residue class of odd numbers modulo
-`m₀`, the Jacobi symbol `J(n | q)` is `J(q | s)` up to a sign that depends only on the class, where
-`n = s t² A` and every prime factor of `A` divides `m₀`. The canonical choice of `s` is the
-odd-exponent part `Nat.oddExpPart m₀ n`, the product of the primes `p ∤ m₀` that divide `n` to an
-odd power, for which such `t` and `A` exist by `Nat.exists_eq_oddExpPart_mul_sq_mul`.
+Let $`8 \mid m_0`. On the natural numbers $`q` prime to $`n` in one residue class of odd numbers
+modulo $`m_0`, the Jacobi symbol $`J(n \mid q)` is $`J(q \mid s)` up to a sign that depends only on
+the class, where $`n = s t^2 A` and every prime factor of $`A` divides $`m_0`. The canonical choice
+of $`s` is the odd-exponent part {forward_lean}`Nat.oddExpPart m₀ n`, the product of the primes
+$`p \nmid m_0` that divide $`n` to an odd power, for which such $`t` and $`A` exist by
+{name}`Nat.exists_eq_oddExpPart_mul_sq_mul`.
 
-The proof splits `J(n | q)` into three factors. The square `t²` contributes `1`. For a prime
-`p ∣ m₀` the symbol `J(p | q)` depends only on `q` modulo `4p` (Mathlib's `jacobiSym.mod_right`),
-and `4p ∣ m₀`. Finally `J(s | q) J(q | s)` depends only on `q` modulo `8`, for every `s` prime to
-`q`: by quadratic reciprocity for odd prime factors of `s`, and through `J(2 | q) = χ₈ q` and
-`J(q | 2) = 1` for the factor `2`.
+The proof splits $`J(n \mid q)` into three factors. The square $`t^2` contributes $`1`. For a prime
+$`p \mid m_0` the symbol $`J(p \mid q)` depends only on $`q` modulo $`4p` (Mathlib's
+{name}`jacobiSym.mod_right`), and $`4p \mid m_0`. Finally $`J(s \mid q) J(q \mid s)` depends only on
+$`q` modulo $`8`, for every $`s` prime to $`q`: by quadratic reciprocity for odd prime factors of
+$`s`, and through $`J(2 | q) = \chi_8 q` and $`J(q \mid 2) = 1` for the factor $`2`.
 
 ## Main statements
 
-* `TauCeti.jacobiSym_mul_jacobiSym_eq_of_modEq_eight`: for `s` prime to `q`, `J(s | q) J(q | s)`
-  depends only on the odd number `q` modulo `8`.
-* `TauCeti.jacobiSym_eq_of_modEq_of_forall_prime_dvd`: if every prime factor of `A` divides `m₀`
-  and `8 ∣ m₀`, then `J(A | q)` depends only on the odd number `q` modulo `m₀`.
-* `TauCeti.exists_jacobiSym_eq_mul_jacobiSym`: reciprocity on a residue class. For `8 ∣ m₀`, odd
-  `a₀` and `n = s t² A` with every prime factor of `A` dividing `m₀`, there is `ε = ±1` with
-  `J(n | q) = ε J(q | s)` for every `q ≡ a₀ (mod m₀)` prime to `n`.
-* `TauCeti.exists_jacobiSym_eq_mul_jacobiSym_oddExpPart`: the same with `s = Nat.oddExpPart m₀ n`,
-  the product of the primes `p ∤ m₀` dividing `n` to an odd power.
+* {forward}`TauCeti.jacobiSym_mul_jacobiSym_eq_of_modEq_eight`: for $`s` prime to $`q`,
+  $`J(s \mid q) J(q \mid s)` depends only on the odd number $`q` modulo $`8`.
+* {forward}`TauCeti.jacobiSym_eq_of_modEq_of_forall_prime_dvd`: if every prime factor of $`A`
+  divides $`m_0` and $`8 \mid m_0`, then $`J(A \mid q)` depends only on the odd number $`q` modulo
+  $`m_0`.
+* {forward}`TauCeti.exists_jacobiSym_eq_mul_jacobiSym`: reciprocity on a residue class. For
+  $`8 \mid m_0`, odd $`a_0` and $`n = s t^2 A` with every prime factor of $`A` dividing $`m_0`,
+  there is $`\varepsilon = \pm1` with $`J(n | q) = \varepsilon J(q | s)` for every
+  $`q \equiv a_0(\operatorname{mod}(m_0))` prime to $`n`.
+* {forward}`TauCeti.exists_jacobiSym_eq_mul_jacobiSym_oddExpPart`: the same with
+  {forward_lean}`s = Nat.oddExpPart m₀ n`, the product of the primes $`p \nmid m_0` dividing $`n` to
+  an odd power.
 
 ## References
 
-* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>: the source of the statement, for
-  the primes `q > n` of the class.
+* L. Alpöge, Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`: the source of the statement,
+  for the primes $`q > n` of the class.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- For odd `q` and `q ≡ q' (mod 8)`, the product `J(s | q) J(q | s)` takes the same value at `q`
-and at `q'`, for every `s` prime to both. -/
+/-- For odd {lean}`q` and $`q \equiv q'(\operatorname{mod}(8))`, the product
+$`J(s \mid q) J(q \mid s)` takes the same value at {lean}`q` and at {lean}`q'`, for every {lean}`s`
+prime to both. -/
 theorem jacobiSym_mul_jacobiSym_eq_of_modEq_eight {s q q' : ℕ} (hq : Odd q)
     (hqq' : q ≡ q' [MOD 8]) (hs : s.Coprime q) (hs' : s.Coprime q') :
     jacobiSym s q * jacobiSym q s = jacobiSym s q' * jacobiSym q' s := by
@@ -85,8 +93,8 @@ theorem jacobiSym_mul_jacobiSym_eq_of_modEq_eight {s q q' : ℕ} (hq : Odd q)
     linear_combination (jacobiSym b q * jacobiSym q b) * iha ha.1 ha'.1 +
       (jacobiSym a q' * jacobiSym q' a) * ihb ha.2 ha'.2
 
-/-- If `8 ∣ m₀` and every prime factor of `A` divides `m₀`, then the Jacobi symbol `J(A | q)`
-depends only on the odd number `q` modulo `m₀`. -/
+/-- If $`8 \mid m_0` and every prime factor of {lean}`A` divides {lean}`m₀`, then the Jacobi symbol
+$`J(A \mid q)` depends only on the odd number {lean}`q` modulo {lean}`m₀`. -/
 theorem jacobiSym_eq_of_modEq_of_forall_prime_dvd {m₀ A q q' : ℕ} (h8 : 8 ∣ m₀)
     (hA : ∀ p, p.Prime → p ∣ A → p ∣ m₀) (hq : Odd q) (hqq' : q ≡ q' [MOD m₀]) :
     jacobiSym A q = jacobiSym A q' := by
@@ -112,9 +120,9 @@ theorem jacobiSym_eq_of_modEq_of_forall_prime_dvd {m₀ A q q' : ℕ} (h8 : 8 �
     rw [Nat.cast_mul, jacobiSym.mul_left, jacobiSym.mul_left,
       iha fun p hp h => hA p hp (h.mul_right b), ihb fun p hp h => hA p hp (h.mul_left a)]
 
-/-- Let `8 ∣ m₀` and `n = s t² A` with every prime factor of `A` dividing `m₀`. For odd `q` and
-`q' ≡ q (mod m₀)`, both prime to `n`, the product `J(n | q) J(q | s)` takes the same value at `q`
-and at `q'`. -/
+/-- Let $`8 \mid m_0` and $`n = s t^2 A` with every prime factor of {lean}`A` dividing {lean}`m₀`.
+For odd {lean}`q` and $`q' \equiv q(\operatorname{mod}(m_0))`, both prime to {lean}`n`, the product
+$`J(n \mid q) J(q \mid s)` takes the same value at {lean}`q` and at {lean}`q'`. -/
 theorem jacobiSym_mul_jacobiSym_eq_of_modEq {m₀ n s t A q q' : ℕ} (h8 : 8 ∣ m₀)
     (hn : n = s * t ^ 2 * A) (hA : ∀ p, p.Prime → p ∣ A → p ∣ m₀) (hq : Odd q)
     (hqq' : q ≡ q' [MOD m₀]) (hnq : n.Coprime q) (hnq' : n.Coprime q') :
@@ -132,13 +140,15 @@ theorem jacobiSym_mul_jacobiSym_eq_of_modEq {m₀ n s t A q q' : ℕ} (h8 : 8 �
   linear_combination jacobiSym A q' *
     jacobiSym_mul_jacobiSym_eq_of_modEq_eight hq (hqq'.of_dvd h8) h.1 h'.1
 
-/-- **Reciprocity on a residue class.** Let `8 ∣ m₀`, let `a₀` be odd, and let `n = s t² A` where
-every prime factor of `A` divides `m₀`. There is `ε = ±1` such that every `q ≡ a₀ (mod m₀)` prime
-to `n` satisfies `J(n | q) = ε J(q | s)`.
+/-- *Reciprocity on a residue class.* Let $`8 \mid m_0`, let {lean}`a₀` be odd, and let
+$`n = s t^2 A` where every prime factor of {lean}`A` divides {lean}`m₀`. There is
+$`\varepsilon = \pm1` such that every $`q \equiv a_0(\operatorname{mod}(m_0))` prime to {lean}`n`
+satisfies $`J(n | q) = \varepsilon J(q | s)`.
 
-The canonical choice of `s` is `Nat.oddExpPart m₀ n`, the product of the primes `p ∤ m₀` dividing
-`n` to an odd power (`exists_jacobiSym_eq_mul_jacobiSym_oddExpPart`). A prime `q` of the class is
-prime to `n` when `q ∤ n`, and in particular when `n ≥ 1` and `q > n`. -/
+The canonical choice of {lean}`s` is {lean}`Nat.oddExpPart m₀ n`, the product of the primes
+$`p \nmid m_0` dividing {lean}`n` to an odd power
+({forward}`exists_jacobiSym_eq_mul_jacobiSym_oddExpPart`). A prime $`q` of the class is prime to
+{lean}`n` when $`q \nmid n`, and in particular when $`n \ge 1` and $`q > n`. -/
 theorem exists_jacobiSym_eq_mul_jacobiSym {m₀ a₀ n s t A : ℕ} (h8 : 8 ∣ m₀) (ha₀ : Odd a₀)
     (hn : n = s * t ^ 2 * A) (hA : ∀ p, p.Prime → p ∣ A → p ∣ m₀) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
@@ -160,11 +170,13 @@ theorem exists_jacobiSym_eq_mul_jacobiSym {m₀ a₀ n s t A : ℕ} (h8 : 8 ∣ 
     rw [← jacobiSym_mul_jacobiSym_eq_of_modEq h8 hn hA hodd (hq.trans hq₀.symm) hnq hnq₀]
     linear_combination (-jacobiSym n q) * jacobiSym.sq_one (hs q hnq)
 
-/-- **Reciprocity on a residue class**, with the odd-exponent part. Let `8 ∣ m₀` and let `a₀` be
-odd. There is `ε = ±1` such that every `q ≡ a₀ (mod m₀)` prime to `n` satisfies
-`J(n | q) = ε J(q | Nat.oddExpPart m₀ n)`, where `Nat.oddExpPart m₀ n` is the product of the primes
-`p ∤ m₀` that divide `n` to an odd power. A prime `q` of the class is prime to `n` when `q ∤ n`,
-and in particular when `n ≥ 1` and `q > n`. -/
+/-- *Reciprocity on a residue class*, with the odd-exponent part. Let $`8 \mid m_0` and let
+{lean}`a₀` be odd. There is $`\varepsilon = \pm1` such that every
+$`q \equiv a_0(\operatorname{mod}(m_0))` prime to {lean}`n` satisfies
+$`J(n \mid q) = \varepsilon J(q \mid \operatorname{oddExpPart}(m_0, n))`, where
+{lean}`Nat.oddExpPart m₀ n` is the product of the primes $`p \nmid m_0` that divide {lean}`n` to an
+odd power. A prime $`q` of the class is prime to {lean}`n` when $`q \nmid n`, and in particular when
+$`n \ge 1` and $`q > n`. -/
 theorem exists_jacobiSym_eq_mul_jacobiSym_oddExpPart {m₀ a₀ n : ℕ} (h8 : 8 ∣ m₀) (ha₀ : Odd a₀) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ q, q ≡ a₀ [MOD m₀] → n.Coprime q →
       jacobiSym n q = ε * jacobiSym q (Nat.oddExpPart m₀ n) := by

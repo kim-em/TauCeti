@@ -19,55 +19,63 @@ import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic.FundamentalDiscriminant
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.LFunction
 import TauCeti.NumberTheory.Real.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective distance of a quadratic real zero from one
 
-Siegel's bound `1 - β ≥ c(ε) N ^ (-ε)` on real zeros of quadratic Dirichlet `L`-functions has an
-ineffective implied constant, while effective asymptotic zero-repulsion arguments apply only above a
-large explicit conductor threshold. To exclude or separate real zeros across bounded small-conductor
-ranges unconditionally, this file establishes explicit effective `q ^ (-1/2 - ε)`, `N ^ (-1/2 - ε)`,
-and `N⁻¹` zero-distance bounds valid for **every** nonprincipal quadratic character (primitive or
-imprimitive) of nonzero level `N`.
+Siegel's bound $`1 - \beta \ge c(\varepsilon) N^{-\varepsilon}` on real zeros of quadratic Dirichlet
+$`L`-functions has an ineffective implied constant, while effective asymptotic zero-repulsion
+arguments apply only above a large explicit conductor threshold. To exclude or separate real zeros
+across bounded small-conductor ranges unconditionally, this file establishes explicit effective
+$`q^{-1/2 - \varepsilon}`, $`N^{-1/2 - \varepsilon}`, and $`N^{-1}` zero-distance bounds valid for
+*every* nonprincipal quadratic character (primitive or imprimitive) of nonzero level $`N`.
 
-Throughout, `N` is a nonzero level (`[NeZero N]`) and `DirichletCharacter.LFunction` is the analytic
-continuation of `L(s, χ)`. When `χ` is primitive (`χ.IsPrimitive`, so `N = χ.conductor`) and
-quadratic, `χ` coincides with the Kronecker character of a fundamental discriminant `D ≠ 1` with
-`|D| = N`. The quadratic class-number formula and the sharp golden-ratio regulator bound
-`log φ ≤ R_K` supply `2 log φ / √N ≤ Re L(1, χ) ≤ ‖L(1, χ)‖`. Combining this with the general
-nonprincipal real-zero separation `‖L(1, χ)‖ / (64 (log N) ^ 2) ≤ 1 - β` from
-`DirichletCharacter.norm_LFunction_one_div_log_sq_le_one_sub_of_LFunction_eq_zero`
-(`TauCeti.NumberTheory.DirichletCharacter.LFunction.DerivBound`) and descending from an arbitrary
-nonprincipal quadratic character to `χ.primitiveCharacter` on `Re(s) > 0`
-(`DirichletCharacter.LFunction_changeLevel_eq_zero_iff`) yields explicit effective zero-distance
-bounds in terms of the conductor `q = χ.conductor`, the ambient level `N`, a fundamental
-discriminant `D ≠ 1`, or a squarefree radicand `d ≠ 1`.
+Throughout, $`N` is a nonzero level ({name}`NeZero` $`N`) and {name}`DirichletCharacter.LFunction`
+is the analytic continuation of $`L(s, \chi)`. When $`\chi` is primitive
+({name}`DirichletCharacter.IsPrimitive`, so $`N` equal to the
+{name}`DirichletCharacter.conductor` of $`\chi`) and quadratic, $`\chi` coincides with the Kronecker
+character of a fundamental discriminant $`D \ne 1` with $`|D| = N`. The quadratic
+class-number formula and the sharp golden-ratio regulator bound $`\log \varphi \le R_K` supply
+$`2 \log \varphi / \sqrt{N} \le \operatorname{Re} L(1, \chi) \le \|L(1, \chi)\|`. Combining this
+with the general nonprincipal real-zero separation $`\|L(1, \chi)\| / (64 (\log N)^2) \le 1 - \beta`
+from {name}`DirichletCharacter.norm_LFunction_one_div_log_sq_le_one_sub_of_LFunction_eq_zero`
+({module}`TauCeti.NumberTheory.DirichletCharacter.LFunction.DerivBound`) and descending from an
+arbitrary nonprincipal quadratic character to the {name}`DirichletCharacter.primitiveCharacter` of
+$`\chi` on $`\operatorname{Re}(s) > 0`
+({name}`DirichletCharacter.LFunction_changeLevel_eq_zero_iff`) yields explicit effective
+zero-distance bounds in terms of the conductor $`q` of $`\chi`, the ambient level $`N`, a
+fundamental discriminant $`D \ne 1`, or a squarefree radicand $`d \ne 1`.
 
 ## Main results
 
-* `DirichletCharacter.two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re`:
-  `2 log φ / √N ≤ Re L(1, χ)` for primitive nonprincipal quadratic `χ` of level `N`.
-* `DirichletCharacter.div_sqrt_conductor_mul_log_sq_le_one_sub_of_LFunction_eq_zero` and
-  `DirichletCharacter.div_sqrt_mul_log_sq_le_one_sub_of_LFunction_eq_zero`:
-  `log φ / (32 √q (log q) ^ 2) ≤ 1 - β` and `log φ / (32 √N (log N) ^ 2) ≤ 1 - β` for any
-  nonprincipal quadratic `χ`.
-* `DirichletCharacter.mul_rpow_conductor_neg_half_sub_le_one_sub_of_LFunction_eq_zero`,
-  `DirichletCharacter.mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`,
-  `TauCeti.exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`, and
-  `DirichletCharacter.div_level_le_one_sub_of_LFunction_eq_zero`: explicit `q ^ (-1/2 - ε)`,
-  `N ^ (-1/2 - ε)`, and `N⁻¹` zero-distance bounds for any nonprincipal quadratic `χ`.
-* `TauCeti.Multiquadratic.mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`,
-  `TauCeti.Multiquadratic.mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero`,
+* {forward}`DirichletCharacter.two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re`:
+  $`2 \log \varphi / \sqrt{N} \le \operatorname{Re} L(1, \chi)` for primitive nonprincipal quadratic
+  $`\chi` of level $`N`.
+* {forward}`DirichletCharacter.div_sqrt_conductor_mul_log_sq_le_one_sub_of_LFunction_eq_zero` and
+  {forward}`DirichletCharacter.div_sqrt_mul_log_sq_le_one_sub_of_LFunction_eq_zero`:
+  $`\log \varphi / (32 \sqrt{q} (\log q)^2) \le 1 - \beta` and
+  $`\log \varphi / (32 \sqrt{N} (\log N)^2) \le 1 - \beta` for any nonprincipal quadratic $`\chi`.
+* {forward}`DirichletCharacter.mul_rpow_conductor_neg_half_sub_le_one_sub_of_LFunction_eq_zero`,
+  {forward}`DirichletCharacter.mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`,
+  {forward}`TauCeti.exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`, and
+  {forward}`DirichletCharacter.div_level_le_one_sub_of_LFunction_eq_zero`: explicit
+  $`q^{-1/2 - \varepsilon}`, $`N^{-1/2 - \varepsilon}`, and $`N^{-1}` zero-distance bounds for any
+  nonprincipal quadratic $`\chi`.
+* {forward}`TauCeti.Multiquadratic.mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`,
+  {forward}`TauCeti.Multiquadratic.mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero`,
   and its existential form
-  `exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero`:
-  effective real-zero distance bounds in terms of a fundamental discriminant `D ≠ 1` and of a
-  squarefree radicand `d ≠ 1`.
+  {forward (full := TauCeti.Multiquadratic.exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero)}`exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero`:
+  effective real-zero distance bounds in terms of a fundamental discriminant $`D \ne 1` and of a
+  squarefree radicand $`d \ne 1`.
 
 ## References
 
-* P. Koymans and C. Pagano, *On Stevenhagen's conjecture*, arXiv:2201.13424v1 (2022), §7.2,
+* P. Koymans and C. Pagano, _On Stevenhagen's conjecture_, arXiv:2201.13424v1 (2022), §7.2,
   proof of Proposition 7.6, p. 62.
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Graduate Studies in Mathematics 203,
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Graduate Studies in Mathematics 203,
   American Mathematical Society, 2019, (12.12), p. 124.
 * M. A. Bennett, G. Martin, K. O'Bryant, and A. Rechnitzer, *Explicit bounds for primes in
   arithmetic progressions*, Illinois J. Math. 62 (2018), Lemma 6.3, pp. 491–492.
@@ -81,9 +89,9 @@ namespace DirichletCharacter
 
 variable {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
 
-/-- **Effective class-number lower bound on `L(1, χ)` for primitive quadratic characters.** For
-every primitive nonprincipal quadratic character `χ` of nonzero level `N`,
-`2 log φ / √N ≤ Re L(1, χ)`. -/
+/-- *Effective class-number lower bound on $`L(1, \chi)` for primitive quadratic characters.* For
+every primitive nonprincipal quadratic character {lean}`χ` of nonzero level {lean}`N`,
+$`2 \log \varphi / \sqrt{N} \le \operatorname{Re} L(1, \chi)`. -/
 theorem two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re
     (hprim : χ.IsPrimitive) (hq : χ.IsQuadratic) (hχ : χ ≠ 1) :
     2 * Real.log Real.goldenRatio / √(N : ℝ) ≤ (χ.LFunction 1).re := by
@@ -97,10 +105,11 @@ theorem two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re
   rw [hχ_eq, Nat.cast_natAbs, Int.cast_abs]
   exact TauCeti.Multiquadratic.two_mul_log_goldenRatio_div_sqrt_le_LFunction_one_re hD hD1
 
-/-- **Conductor-level logarithmic-square real-zero gap for quadratic characters**
-(Koukoulopoulos, (12.12)). Every real zero `β` of a nonprincipal quadratic character `χ` (primitive
-or imprimitive) of nonzero level `N` satisfies
-`log φ / (32 √q (log q) ^ 2) ≤ 1 - β`, where `q = χ.conductor`. -/
+/-- *Conductor-level logarithmic-square real-zero gap for quadratic characters* (Koukoulopoulos,
+(12.12)). Every real zero {lean}`β` of a nonprincipal quadratic character {lean}`χ` (primitive or
+imprimitive) of nonzero level {lean}`N` satisfies
+$`\log \varphi / (32 \sqrt{q} (\log q)^2) \le 1 - \beta`, where $`q`, the
+{name}`DirichletCharacter.conductor` of $`\chi`. -/
 theorem div_sqrt_conductor_mul_log_sq_le_one_sub_of_LFunction_eq_zero
     (hq : χ.IsQuadratic) (hχ : χ ≠ 1) {β : ℝ} (hβ : χ.LFunction β = 0) :
     Real.log Real.goldenRatio / (32 * √(χ.conductor : ℝ) * Real.log χ.conductor ^ 2) ≤ 1 - β := by
@@ -130,9 +139,9 @@ theorem div_sqrt_conductor_mul_log_sq_le_one_sub_of_LFunction_eq_zero
       _ ≤ ‖χ.primitiveCharacter.LFunction 1‖ / (64 * Real.log χ.conductor ^ 2) := by gcongr
       _ ≤ 1 - β := hgap
 
-/-- **Level-form logarithmic-square real-zero gap for quadratic characters.** Every real zero `β`
-of a nonprincipal quadratic character `χ` of nonzero level `N` satisfies
-`log φ / (32 √N (log N) ^ 2) ≤ 1 - β`. -/
+/-- *Level-form logarithmic-square real-zero gap for quadratic characters.* Every real zero
+{lean}`β` of a nonprincipal quadratic character {lean}`χ` of nonzero level {lean}`N` satisfies
+$`\log \varphi / (32 \sqrt{N} (\log N)^2) \le 1 - \beta`. -/
 theorem div_sqrt_mul_log_sq_le_one_sub_of_LFunction_eq_zero
     (hq : χ.IsQuadratic) (hχ : χ ≠ 1) {β : ℝ} (hβ : χ.LFunction β = 0) :
     Real.log Real.goldenRatio / (32 * √(N : ℝ) * Real.log N ^ 2) ≤ 1 - β := by
@@ -145,9 +154,11 @@ theorem div_sqrt_mul_log_sq_le_one_sub_of_LFunction_eq_zero
   refine le_trans ?_ (χ.div_sqrt_conductor_mul_log_sq_le_one_sub_of_LFunction_eq_zero hq hχ hβ)
   gcongr
 
-/-- **Conductor-form power zero-gap bound for quadratic characters.** For every nonprincipal
-quadratic character `χ` of nonzero level `N`, every `ε > 0`, and every real zero `β` of `L(s, χ)`,
-`(log φ · ε ^ 2 / 128) q ^ (-1/2 - ε) ≤ 1 - β`, where `q = χ.conductor`. -/
+/-- *Conductor-form power zero-gap bound for quadratic characters.* For every nonprincipal quadratic
+character {lean}`χ` of nonzero level {lean}`N`, every $`\varepsilon > 0`, and every real zero
+{lean}`β` of $`L(s, \chi)`,
+$`(\log \varphi \cdot \varepsilon^2 / 128) q^{-1/2 - \varepsilon} \le 1 - \beta`, where
+$`q`, the {name}`DirichletCharacter.conductor` of $`\chi`. -/
 theorem mul_rpow_conductor_neg_half_sub_le_one_sub_of_LFunction_eq_zero
     (hq : χ.IsQuadratic) (hχ : χ ≠ 1) {ε : ℝ} (hε : 0 < ε) {β : ℝ}
     (hβ : χ.LFunction β = 0) :
@@ -175,9 +186,10 @@ theorem mul_rpow_conductor_neg_half_sub_le_one_sub_of_LFunction_eq_zero
         gcongr
     _ ≤ 1 - β := χ.div_sqrt_conductor_mul_log_sq_le_one_sub_of_LFunction_eq_zero hq hχ hβ
 
-/-- **Effective `N ^ (-1/2 - ε)` distance of a quadratic real zero from one.** For every
-nonprincipal quadratic character `χ` of nonzero level `N`, every `ε > 0`, and every real zero `β`
-of `L(s, χ)`, `(log φ · ε ^ 2 / 128) N ^ (-1/2 - ε) ≤ 1 - β`. -/
+/-- *Effective $`N^{-1/2 - \varepsilon}` distance of a quadratic real zero from one.* For every
+nonprincipal quadratic character {lean}`χ` of nonzero level {lean}`N`, every $`\varepsilon > 0`, and
+every real zero {lean}`β` of $`L(s, \chi)`,
+$`(\log \varphi \cdot \varepsilon^2 / 128) N^{-1/2 - \varepsilon} \le 1 - \beta`. -/
 theorem mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero
     (hq : χ.IsQuadratic) (hχ : χ ≠ 1) {ε : ℝ} (hε : 0 < ε) {β : ℝ}
     (hβ : χ.LFunction β = 0) :
@@ -192,8 +204,8 @@ theorem mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero
   exact (mul_le_mul_of_nonneg_left hrpow hphi).trans
     (χ.mul_rpow_conductor_neg_half_sub_le_one_sub_of_LFunction_eq_zero hq hχ hε hβ)
 
-/-- **Uniform existential `N ^ (-1/2 - ε)` zero-gap bound** across all levels and nonprincipal
-quadratic characters. -/
+/-- *Uniform existential $`N^{-1/2 - \varepsilon}` zero-gap bound* across all levels and
+nonprincipal quadratic characters. -/
 theorem _root_.TauCeti.exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero {ε : ℝ}
     (hε : 0 < ε) :
     ∃ c > 0, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
@@ -203,10 +215,10 @@ theorem _root_.TauCeti.exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_LFunction_
     by have := Real.log_pos Real.one_lt_goldenRatio; positivity,
     fun _ _ χ hq hχ _ hβ ↦ χ.mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero hq hχ hε hβ⟩
 
-/-- **Effective inverse-level distance of a quadratic real zero from one.** Every real zero `β` of
-a nonprincipal quadratic character `χ` of nonzero level `N` satisfies
-`log φ / (512 N) ≤ 1 - β` (the `ε = 1 / 2` case of
-`mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`). -/
+/-- *Effective inverse-level distance of a quadratic real zero from one.* Every real zero {lean}`β`
+of a nonprincipal quadratic character {lean}`χ` of nonzero level {lean}`N` satisfies
+$`\log \varphi / (512 N) \le 1 - \beta` (the $`\varepsilon = 1 / 2` case of
+{name}`mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero`). -/
 theorem div_level_le_one_sub_of_LFunction_eq_zero
     (hq : χ.IsQuadratic) (hχ : χ ≠ 1) {β : ℝ}
     (hβ : χ.LFunction β = 0) :
@@ -224,9 +236,10 @@ end DirichletCharacter
 
 namespace TauCeti.Multiquadratic
 
-/-- **Effective distance of a real zero from one for a fundamental discriminant `D ≠ 1`.**
-Every real zero `β` of `L(s, χ_D)` satisfies
-`(log φ · ε ^ 2 / 128) |D| ^ (-1/2 - ε) ≤ 1 - β` for each `ε > 0`. -/
+/-- *Effective distance of a real zero from one for a fundamental discriminant $`D \ne 1`.* Every
+real zero {lean}`β` of $`L(s, \chi_D)` satisfies
+$`(\log \varphi \cdot \varepsilon^2 / 128) |D|^{-1/2 - \varepsilon} \le 1 - \beta` for each
+$`\varepsilon > 0`. -/
 theorem mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero
     {D : ℤ} [NeZero D.natAbs] (hD : Int.IsFundamentalDiscr D) (hD1 : D ≠ 1) {ε : ℝ} (hε : 0 < ε)
     {β : ℝ} (hβ : (fundamentalDiscriminantCharCast ℂ D hD).LFunction β = 0) :
@@ -237,11 +250,12 @@ theorem mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero
     DirichletCharacter.mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero
       (fundamentalDiscriminantCharCast_isQuadratic hD) hχ hε hβ
 
-/-- **Effective distance of a quadratic real zero from one for a squarefree radicand `d ≠ 1`**
-(Koymans–Pagano, §7.2, proof of Proposition 7.6, p. 62). For any squarefree integer `d ≠ 1`, any
-`ε > 0`, and any real zero `β` of the continued `L`-function of
-`fundamentalDiscriminantCharCast ℂ (fundamentalDiscriminant d)`,
-`(log φ · ε ^ 2 / (256 · 4 ^ ε)) |d| ^ (-1/2 - ε) ≤ 1 - β`. -/
+/-- *Effective distance of a quadratic real zero from one for a squarefree radicand $`d \ne 1`*
+(Koymans–Pagano, §7.2, proof of Proposition 7.6, p. 62). For any squarefree integer $`d \ne 1`, any
+$`\varepsilon > 0`, and any real zero {lean}`β` of the continued $`L`-function of
+{lean}`fundamentalDiscriminantCharCast ℂ (fundamentalDiscriminant d)`,
+$`(\log \varphi \cdot \varepsilon^2 / (256 \cdot 4^{\varepsilon})) |d|^{-1/2 - \varepsilon} \le 1 - \beta`.
+-/
 theorem mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero
     {d : ℤ} [NeZero (fundamentalDiscriminant d).natAbs] (hd : Squarefree d) (hd1 : d ≠ 1)
     {ε : ℝ} (hε : 0 < ε) {β : ℝ}
@@ -284,8 +298,8 @@ theorem mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero
       mul_le_mul_of_nonneg_left hrpow_le (by positivity)
     _ ≤ 1 - β := mul_rpow_neg_half_sub_le_one_sub_of_LFunction_eq_zero hD hD1 hε hβ
 
-/-- **Uniform existential `|d| ^ (-1/2 - ε)` zero-gap bound** across all squarefree integers
-`d ≠ 1`. -/
+/-- *Uniform existential $`|d|^{-1/2 - \varepsilon}` zero-gap bound* across all squarefree integers
+$`d \ne 1`. -/
 theorem exists_pos_mul_rpow_neg_half_sub_le_one_sub_of_squarefree_of_LFunction_eq_zero
     {ε : ℝ} (hε : 0 < ε) :
     ∃ c > 0, ∀ (d : ℤ) [NeZero (fundamentalDiscriminant d).natAbs] (hd : Squarefree d),

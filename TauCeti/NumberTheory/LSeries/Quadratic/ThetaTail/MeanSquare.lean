@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import TauCeti.NumberTheory.LSeries.Quadratic.ThetaTail.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.PowerTail
 
+set_option doc.verso true
+
 /-!
 # Mean bounds for quadratic-twist theta tails
 
@@ -18,8 +20,12 @@ first-moment bound used to count twists with large tails.
 
 ## References
 
-* The mean-tail estimate `New.sum_thetaTailIntegral_le` in `Lib/Analytic/QuadraticTwist.lean`
-  under `grh/src` of <https://github.com/lsernau/grh-lean> (revision `72fead1`).
+* The mean-tail estimate the source's mean-tail lemma New.sum\_thetaTailIntegral\_le in
+  [Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] under the directory grh/src of
+  {url}`https://github.com/lsernau/grh-lean` (revision [72fead1][grhlean-72fead1]).
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,10 +64,10 @@ theorem sum_quadraticTwistGaussianThetaTailIntegral_le_of_sum_sq_le
     Real.inv_rpow hT.le, ← Real.rpow_neg hT.le, neg_neg] using
     sum_setIntegral_norm_div_le_of_sum_sq_le (inv_pos.mpr hT) hδ hsq
 
-/-- If the Jacobi-twisted theta second moment is at most `C T² u⁻²ᵟ` uniformly over
-unit-bounded coefficients, the sum of the joint tails over `1 ≤ v ≤ T²` is at most
-`(2 √C / δ) T^(2 + δ)`. Uniformity allows application to the original coefficient sequence
-and also to its Möbius twist, with the same constant. -/
+/-- If the Jacobi-twisted theta second moment is at most $`C T^2 u^{-2\delta}` uniformly over
+unit-bounded coefficients, the sum of the joint tails over $`1 \le v \le T^2` is at most
+$`(2 \sqrt{C} / \delta) T^{2 + \delta}`. Uniformity allows application to the original coefficient
+sequence and also to its Möbius twist, with the same constant. -/
 theorem sum_quadraticTwistGaussianThetaTailIntegral_jacobiSym_le
     {j : Fin 2} {c : ℕ → ℂ} {T δ C : ℝ} (hT : 0 < T) (hδ : 0 < δ)
     (hc : ∀ n : ℕ+, ‖c n‖ ≤ 1)

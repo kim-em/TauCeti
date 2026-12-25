@@ -14,89 +14,106 @@ import TauCeti.Data.Int.Sign
 import TauCeti.Data.Nat.Factorization.GcdSplit
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kronecker symbol
 
-Mathlib's Jacobi symbol `jacobiSym a b` is defined for a natural denominator `b`, and is the
-quadratic symbol only for odd `b`. The **Kronecker symbol** `(a / b)` extends it to every integer
-denominator `b`, multiplicatively in `b`, by fixing the values at the three denominators the Jacobi
-symbol does not cover:
+Mathlib's Jacobi symbol {forward_lean}`jacobiSym a b` is defined for a natural denominator $`b`, and
+is the quadratic symbol only for odd $`b`. The *Kronecker symbol* $`(a / b)` extends it to every
+integer denominator $`b`, multiplicatively in $`b`, by fixing the values at the three denominators
+the Jacobi symbol does not cover:
 
-* `(a / 2)` is `χ₈ a`: `0` for even `a`, `1` for `a ≡ ±1 (mod 8)` and `-1` for `a ≡ ±3 (mod 8)`;
-* `(a / -1)` is `-1` for `a < 0` and `1` otherwise;
-* `(a / 0)` is `1` for `a = ±1` and `0` otherwise.
+* $`(a / 2)` is $`\chi_8 a`: $`0` for even $`a`, $`1` for $`a \equiv \pm1 (\operatorname{mod}(8))`
+  and $`-1` for $`a \equiv \pm3 (\operatorname{mod}(8))`;
+* $`(a / -1)` is $`-1` for $`a < 0` and $`1` otherwise;
+* $`(a / 0)` is $`1` for $`a = \pm1` and $`0` otherwise.
 
-So for `b ≠ 0`, writing `|b| = 2 ^ e * m` with `m` odd,
-`(a / b) = (a / -1)^[b < 0] * χ₈ a ^ e * J(a | m)`. The value at `0` is not the Jacobi symbol's
-`J(a | 0) = 1`: the two symbols agree on odd positive denominators only. That value also makes
-multiplicativity in the denominator fail exactly for the numerator `-1`, where
-`(-1 / 0) = 1` but `(-1 / 0) * (-1 / 3) = -1`.
+So for $`b \ne 0`, writing $`|b| = 2^e \cdot m` with $`m` odd,
+$`(a / b) = (a / -1)^{[b < 0]} \cdot \chi_8(a)^e \cdot J(a \mid m)`. The value at $`0` is not the
+Jacobi symbol's $`J(a \mid 0) = 1`: the two symbols agree on odd positive denominators only. That
+value also makes multiplicativity in the denominator fail exactly for the numerator $`-1`, where
+$`(-1 / 0) = 1` but $`(-1 / 0) \cdot (-1 / 3) = -1`.
 
-The point of the extension is the case of a **discriminant** `D ≡ 0, 1 (mod 4)`. Then `(D / ·)` is
-periodic modulo `|D|` on all of `ℤ`, so for `D ≠ 0` it is a quadratic Dirichlet character
-`kroneckerChar` of modulus `|D|`, whose value at `-1` is the sign of `D`. For `D ≡ 1 (mod 4)` this
-rests on quadratic reciprocity, in the form `(D / n) = J(n | |D|)`; for `D ≡ 0 (mod 4)` it rests on
-the periodicity of `J(D | ·)` modulo `|D|` on odd numbers and on its reflection law under `b ↦ -b`.
-The character need not be primitive: `(-12 / ·)` is induced from `(-3 / ·)`.
+The point of the extension is the case of a *discriminant* $`D \equiv 0, 1 (\operatorname{mod}(4))`.
+Then $`(D / \cdot)` is periodic modulo $`|D|` on all of $`\mathbb{Z}`, so for $`D \ne 0` it is a
+quadratic Dirichlet character {forward (full := TauCeti.kroneckerChar)}`kroneckerChar` of modulus
+$`|D|`, whose value at $`-1` is the sign of $`D`. For $`D \equiv 1 (\operatorname{mod}(4))` this
+rests on quadratic reciprocity, in the form $`(D / n) = J(n \mid |D|)`; for
+$`D \equiv 0 (\operatorname{mod}(4))` it rests on the periodicity of $`J(D | \cdot)` modulo $`|D|`
+on odd numbers and on its reflection law under $`b \mapsto -b`. The character need not be primitive:
+$`(-12 / \cdot)` is induced from $`(-3 / \cdot)`.
 
 ## Main definitions
 
-* `TauCeti.kroneckerSym a b`: the Kronecker symbol `(a / b)`.
-* `TauCeti.kroneckerChar R D hD hD₀`: for `D ≡ 0, 1 (mod 4)`, `D ≠ 0`, the Dirichlet character
-  `(D / ·)` of modulus `|D|` with values in a commutative ring `R`.
+* {forward_lean}`TauCeti.kroneckerSym a b`: the Kronecker symbol $`(a / b)`.
+* {forward}`TauCeti.kroneckerChar` applied to R, D, hD and hD₀: for
+  $`D \equiv 0, 1 (\operatorname{mod}(4))`, $`D \ne 0`, the Dirichlet character $`(D / \cdot)` of
+  modulus $`|D|` with values in a commutative ring $`R`.
 
 ## Main statements
 
-* `TauCeti.kroneckerSym_eq_jacobiSym`, `TauCeti.kroneckerSym_eq_legendreSym`: agreement with the
-  Jacobi symbol at odd positive denominators and with the Legendre symbol at odd primes.
-* `TauCeti.kroneckerSym_two_right`, `TauCeti.kroneckerSym_neg_one_right`,
-  `TauCeti.kroneckerSym_zero_right`: the values at `2`, `-1` and `0`.
-* `TauCeti.kroneckerSym_mul_right`, `TauCeti.kroneckerSym_mul_right_of_ne_neg_one`:
-  multiplicativity in the denominator, over nonzero factors, and without restriction when the
-  numerator is not `-1`.
-* `TauCeti.kroneckerSym_mul_left`, `TauCeti.kroneckerSym_mul_left_of_ne_neg_one`,
-  `TauCeti.kroneckerSym_pow_left`, `TauCeti.kroneckerSym_eq_one_of_isSquare`: multiplicativity in
-  the numerator, over nonzero factors and without restriction when the denominator is not `-1`,
-  unrestricted power law, and value `1` on squares coprime to the denominator.
-* `TauCeti.kroneckerSym_eq_zero_iff`: `(a / b) = 0` exactly when `gcd (a, b) ≠ 1`.
-* `TauCeti.kroneckerSym_eq_jacobiSym_natAbs`: `(D / n) = J(n | |D|)` for `D ≡ 1 (mod 4)`.
-* `TauCeti.kroneckerSym_neg_neg_of_left_neg`: simultaneous negation
-  `(-a / -b) = (-1 / b) (a / b)` for `a < 0`.
-* `TauCeti.kroneckerSym_neg_one_left_of_odd`, `TauCeti.kroneckerSym_two_left`,
-  `TauCeti.kroneckerSym_quadratic_reciprocity`: the first supplementary law `(-1 / b) = χ₄ b` at
-  odd `b`, the second supplementary law `(2 / b) = χ₈ b`, and quadratic reciprocity
-  `(n / b) = (b / n) (-1 / b) ^ ((n - 1) / 2)` at an odd positive numerator `n` and every `b`.
-* `TauCeti.kroneckerSym_quadratic_reciprocity_one_mod_four`,
-  `TauCeti.kroneckerSym_natCast_right_of_odd`: `(D / n) = (n / D)` for `D > 0`, `D ≡ 1 (mod 4)`,
-  and `(b / n) = (n* / b)` for odd `n > 0` and `n* = (-1) ^ ((n - 1) / 2) n`, so that the
-  Kronecker symbol with a fixed denominator is a Kronecker symbol in its numerator.
-* `TauCeti.kroneckerSym_four_mul_left_of_odd`, `TauCeti.kroneckerSym_four_mul_left_eq_zero_of_even`:
-  `(4 a / b) = (a / b)` at odd `b`, and `(4 a / b) = 0` at even `b`.
-* `TauCeti.two_mul_ite_kroneckerSym_eq`: `2 [D ≡ 1 (mod 4)] (D / n) = (4n / D) + (-4n / D)` for
-  natural numbers `D` and `n`, which turns a sum of `(D / n)` over the discriminants
-  `D ≡ 1 (mod 4)` into sums of the Kronecker characters of `4n` and `-4n`.
-* `TauCeti.kroneckerSym_sq_right`, `TauCeti.kroneckerSym_sq_left`: `(a / b²)` and `(a² / b)` are
-  the indicator of `gcd (a, b) = 1`.
-* `TauCeti.kroneckerSym_mod_right'`: for `D ≡ 0, 1 (mod 4)`, `(D / ·)` is periodic modulo `D`.
-* `TauCeti.kroneckerChar_intCast`, `TauCeti.kroneckerChar_isQuadratic`,
-  `TauCeti.kroneckerChar_neg_one`: the character computes the Kronecker symbol, is quadratic, and
-  has value `sign D` at `-1`.
-* `TauCeti.conductor_kroneckerChar_dvd_iff`: the conductor of `kroneckerChar` divides `N`
-  exactly when `(D / a) = 1` for the odd `a ≡ 1 (mod N)` prime to `D`.
-* `TauCeti.kroneckerChar_eq_one_iff_isSquare`: `(D / ·)` is the trivial character exactly when
-  `D` is a square.
-* `TauCeti.changeLevel_kroneckerChar_sq_mul`, `TauCeti.kroneckerChar_eq_one_of_isSquare`,
-  `TauCeti.conductor_kroneckerChar_eq_of_isSquare_mul`,
-  `TauCeti.conductor_kroneckerChar_eq_natAbs_of_prime`: `(m² D / ·)` is induced from
-  `(D / ·)` for `m ≠ 0`, so discriminants in the same square class share their conductor and
-  primitive character, a square discriminant gives the trivial character of conductor `1`, and a
-  prime discriminant (`|D|` prime) gives a primitive character of conductor `|D|`.
+* {forward}`TauCeti.kroneckerSym_eq_jacobiSym`, {forward}`TauCeti.kroneckerSym_eq_legendreSym`:
+  agreement with the Jacobi symbol at odd positive denominators and with the Legendre symbol at odd
+  primes.
+* {forward}`TauCeti.kroneckerSym_two_right`, {forward}`TauCeti.kroneckerSym_neg_one_right`,
+  {forward}`TauCeti.kroneckerSym_zero_right`: the values at $`2`, $`-1` and $`0`.
+* {forward}`TauCeti.kroneckerSym_mul_right`,
+  {forward}`TauCeti.kroneckerSym_mul_right_of_ne_neg_one`: multiplicativity in the denominator, over
+  nonzero factors, and without restriction when the numerator is not $`-1`.
+* {forward}`TauCeti.kroneckerSym_mul_left`, {forward}`TauCeti.kroneckerSym_mul_left_of_ne_neg_one`,
+  {forward}`TauCeti.kroneckerSym_pow_left`, {forward}`TauCeti.kroneckerSym_eq_one_of_isSquare`:
+  multiplicativity in the numerator, over nonzero factors and without restriction when the
+  denominator is not $`-1`, unrestricted power law, and value $`1` on squares coprime to the
+  denominator.
+* {forward}`TauCeti.kroneckerSym_eq_zero_iff`: $`(a / b) = 0` exactly when $`\gcd (a, b) \ne 1`.
+* {forward}`TauCeti.kroneckerSym_eq_jacobiSym_natAbs`: $`(D / n) = J(n \mid |D|)` for
+  $`D \equiv 1 (\operatorname{mod}(4))`.
+* {forward}`TauCeti.kroneckerSym_neg_neg_of_left_neg`: simultaneous negation
+  $`(-a / -b) = (-1 / b) (a / b)` for $`a < 0`.
+* {forward}`TauCeti.kroneckerSym_neg_one_left_of_odd`, {forward}`TauCeti.kroneckerSym_two_left`,
+  {forward}`TauCeti.kroneckerSym_quadratic_reciprocity`: the first supplementary law
+  $`(-1 / b) = \chi_4 b` at odd $`b`, the second supplementary law $`(2 / b) = \chi_8 b`, and
+  quadratic reciprocity $`(n / b) = (b / n) (-1 / b)^{(n - 1) / 2}` at an odd positive numerator
+  $`n` and every $`b`.
+* {forward}`TauCeti.kroneckerSym_quadratic_reciprocity_one_mod_four`,
+  {forward}`TauCeti.kroneckerSym_natCast_right_of_odd`: $`(D / n) = (n / D)` for $`D > 0`,
+  $`D \equiv 1 (\operatorname{mod}(4))`, and $`(b / n) = (n^* / b)` for odd $`n > 0` and
+  $`n^* = (-1)^{(n - 1) / 2} n`, so that the Kronecker symbol with a fixed denominator is a
+  Kronecker symbol in its numerator.
+* {forward}`TauCeti.kroneckerSym_four_mul_left_of_odd`,
+  {forward}`TauCeti.kroneckerSym_four_mul_left_eq_zero_of_even`: $`(4a / b) = (a / b)` at odd $`b`,
+  and $`(4a / b) = 0` at even $`b`.
+* {forward}`TauCeti.two_mul_ite_kroneckerSym_eq`:
+  $`2 [D \equiv 1 (\operatorname{mod}(4))] (D / n) = (4n / D) + (-4n / D)` for natural numbers $`D`
+  and $`n`, which turns a sum of $`(D / n)` over the discriminants
+  $`D \equiv 1 (\operatorname{mod}(4))` into sums of the Kronecker characters of $`4n` and $`-4n`.
+* {forward}`TauCeti.kroneckerSym_sq_right`, {forward}`TauCeti.kroneckerSym_sq_left`: $`(a / b^2)`
+  and $`(a^2 / b)` are the indicator of $`\gcd (a, b) = 1`.
+* {forward}`TauCeti.kroneckerSym_mod_right'`: for $`D \equiv 0, 1 (\operatorname{mod}(4))`,
+  $`(D / \cdot)` is periodic modulo $`D`.
+* {forward}`TauCeti.kroneckerChar_intCast`, {forward}`TauCeti.kroneckerChar_isQuadratic`,
+  {forward}`TauCeti.kroneckerChar_neg_one`: the character computes the Kronecker symbol, is
+  quadratic, and has value $`\operatorname{sign}(D)` at $`-1`.
+* {forward}`TauCeti.conductor_kroneckerChar_dvd_iff`: the conductor of
+  {forward (full := TauCeti.kroneckerChar)}`kroneckerChar` divides $`N` exactly when $`(D / a) = 1`
+  for the odd $`a \equiv 1 (\operatorname{mod}(N))` prime to $`D`.
+* {forward}`TauCeti.kroneckerChar_eq_one_iff_isSquare`: $`(D / \cdot)` is the trivial character
+  exactly when $`D` is a square.
+* {forward}`TauCeti.changeLevel_kroneckerChar_sq_mul`,
+  {forward}`TauCeti.kroneckerChar_eq_one_of_isSquare`,
+  {forward}`TauCeti.conductor_kroneckerChar_eq_of_isSquare_mul`,
+  {forward}`TauCeti.conductor_kroneckerChar_eq_natAbs_of_prime`: $`(m^2 D / \cdot)` is induced from
+  $`(D / \cdot)` for $`m \ne 0`, so discriminants in the same square class share their conductor and
+  primitive character, a square discriminant gives the trivial character of conductor $`1`, and a
+  prime discriminant ($`|D|` prime) gives a primitive character of conductor $`|D|`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, §1.4.2.
-* H. Cohen, *Number Theory, Volume I: Tools and Diophantine Equations*, §2.2.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, §1.4.2.
+* H. Cohen, _Number Theory, Volume I: Tools and Diophantine Equations_, §2.2.
 -/
 
 public section
@@ -105,25 +122,27 @@ open ZMod
 
 namespace TauCeti
 
-/-! ### Definition and the values at `0`, `-1`, `2` and odd denominators -/
+/-! ### Definition and the values at $`0`, $`-1`, $`2` and odd denominators -/
 
-/-- The **Kronecker symbol** `(a / b)`: the extension of the Jacobi symbol `jacobiSym a b` to all
-integer denominators `b`, multiplicative in `b` (over nonzero factors, `kroneckerSym_mul_right`)
-and with the standard values at `2`, `-1` and `0`: `(a / 2) = χ₈ a`, `(a / -1)` is the sign of
-`a` with `(0 / -1) = 1`, and `(a / 0)` is `1` for `a = ±1` and `0` otherwise. For `b ≠ 0` with
-`|b| = 2 ^ e * m`, `m` odd, it is `(a / -1)^[b < 0] * χ₈ a ^ e * J(a | m)`. -/
+/-- The *Kronecker symbol* $`(a / b)`: the extension of the Jacobi symbol
+{forward_lean}`jacobiSym a b` to all integer denominators {lean}`b`, multiplicative in {lean}`b`
+(over nonzero factors, {forward}`kroneckerSym_mul_right`) and with the standard values at $`2`,
+$`-1` and $`0`: {lean}`(a / 2) = χ₈ a`, $`(a / -1)` is the sign of {lean}`a` with $`(0 / -1) = 1`,
+and $`(a / 0)` is $`1` for $`a = \pm1` and $`0` otherwise. For $`b \ne 0` with $`|b| = 2^e \cdot m`,
+$`m` odd, it is $`(a / -1)^{[b < 0]} \cdot \chi_8(a)^e \cdot J(a \mid m)`. -/
 def kroneckerSym (a b : ℤ) : ℤ :=
   if b = 0 then if a = 1 ∨ a = -1 then 1 else 0
   else (if a < 0 ∧ b < 0 then -1 else 1) * χ₈ a ^ padicValNat 2 b.natAbs *
     jacobiSym a (b.natAbs.divMaxPow 2)
 
-/-- `(a / 0)` is `1` for `a = ±1` and `0` otherwise. It is not `jacobiSym a 0 = 1`. -/
+/-- $`(a / 0)` is $`1` for $`a = \pm1` and $`0` otherwise. It is not {lean}`jacobiSym a 0 = 1`. -/
 @[simp]
 theorem kroneckerSym_zero_right (a : ℤ) :
     kroneckerSym a 0 = if a = 1 ∨ a = -1 then 1 else 0 :=
   ite_eq_left rfl
 
-/-- The Kronecker symbol at a nonzero denominator `b`, with `|b| = 2 ^ e * m` and `m` odd. -/
+/-- The Kronecker symbol at a nonzero denominator {lean}`b`, with $`|b| = 2^e \cdot m` and $`m` odd.
+-/
 theorem kroneckerSym_of_ne_zero (a : ℤ) {b : ℤ} (hb : b ≠ 0) :
     kroneckerSym a b = (if a < 0 ∧ b < 0 then -1 else 1) * χ₈ a ^ b.natAbs.factorization 2 *
       jacobiSym a (ordCompl[2] b.natAbs) := by
@@ -132,8 +151,8 @@ theorem kroneckerSym_of_ne_zero (a : ℤ) {b : ℤ} (hb : b ≠ 0) :
       (Nat.divMaxPow_mul_pow_padicValNat 2 b.natAbs)]
   exact ite_eq_right hb
 
-/-- At an odd denominator `b`, of either sign, the Kronecker symbol is the Jacobi symbol at `|b|`,
-times `-1` when both `a < 0` and `b < 0`. -/
+/-- At an odd denominator {lean}`b`, of either sign, the Kronecker symbol is the Jacobi symbol at
+$`|b|`, times $`-1` when both $`a < 0` and $`b < 0`. -/
 theorem kroneckerSym_of_odd (a : ℤ) {b : ℤ} (hb : Odd b) :
     kroneckerSym a b = (if a < 0 ∧ b < 0 then -1 else 1) * jacobiSym a b.natAbs := by
   have h2 : ¬ 2 ∣ b.natAbs := Nat.two_dvd_ne_zero.mpr (Nat.odd_iff.mp (Int.natAbs_odd.mpr hb))
@@ -153,12 +172,12 @@ theorem kroneckerSym_eq_legendreSym (a : ℤ) (p : ℕ) [Fact p.Prime] (hp : p �
   rw [kroneckerSym_eq_jacobiSym a ((Fact.out : p.Prime).odd_of_ne_two hp),
     jacobiSym.legendreSym.to_jacobiSym]
 
-/-- `(a / 1) = 1`. -/
+/-- $`(a / 1) = 1`. -/
 @[simp]
 theorem kroneckerSym_one_right (a : ℤ) : kroneckerSym a 1 = 1 := by
   simpa using kroneckerSym_eq_jacobiSym a odd_one
 
-/-- `(a / -1)` is `-1` for `a < 0` and `1` otherwise. -/
+/-- $`(a / -1)` is $`-1` for $`a < 0` and $`1` otherwise. -/
 @[simp]
 theorem kroneckerSym_neg_one_right (a : ℤ) :
     kroneckerSym a (-1) = if a < 0 then -1 else 1 := by
@@ -166,14 +185,15 @@ theorem kroneckerSym_neg_one_right (a : ℤ) :
     mul_one]
   simp
 
-/-- `(a / 2) = χ₈ a`: it is `0` for even `a`, `1` for `a ≡ ±1 (mod 8)` and `-1` for
-`a ≡ ±3 (mod 8)` (`ZMod.χ₈_int_eq_if_mod_eight`). -/
+/-- {lean}`(a / 2) = χ₈ a`: it is $`0` for even {lean}`a`, $`1` for
+$`a \equiv \pm1 (\operatorname{mod}(8))` and $`-1` for $`a \equiv \pm3 (\operatorname{mod}(8))`
+({name}`ZMod.χ₈_int_eq_if_mod_eight`). -/
 @[simp]
 theorem kroneckerSym_two_right (a : ℤ) : kroneckerSym a 2 = χ₈ a := by
   rw [kroneckerSym_of_ne_zero a two_ne_zero]
   simp [Nat.Prime.factorization_self Nat.prime_two]
 
-/-- `(1 / b) = 1`, including at `b = 0`. -/
+/-- $`(1 / b) = 1`, including at $`b = 0`. -/
 @[simp]
 theorem kroneckerSym_one_left (b : ℤ) : kroneckerSym 1 b = 1 := by
   rcases eq_or_ne b 0 with rfl | hb
@@ -183,8 +203,8 @@ theorem kroneckerSym_one_left (b : ℤ) : kroneckerSym 1 b = 1 := by
 /-! ### Multiplicativity in the denominator -/
 
 /-- Multiplicativity of the Kronecker symbol in the denominator, over nonzero factors, as in
-`jacobiSym.mul_right'`. The hypotheses cannot be dropped: for `a = -1`, `b = 0`, `c = 3` the left
-side is `(-1 / 0) = 1` and the right side is `-1` (`kroneckerSym_zero_right`). -/
+{name}`jacobiSym.mul_right'`. The hypotheses cannot be dropped: for $`a = -1`, $`b = 0`, $`c = 3`
+the left side is $`(-1 / 0) = 1` and the right side is $`-1` ({name}`kroneckerSym_zero_right`). -/
 theorem kroneckerSym_mul_right (a : ℤ) {b c : ℤ} (hb : b ≠ 0) (hc : c ≠ 0) :
     kroneckerSym a (b * c) = kroneckerSym a b * kroneckerSym a c := by
   have hb' : b.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hb
@@ -197,9 +217,10 @@ theorem kroneckerSym_mul_right (a : ℤ) {b c : ℤ} (hb : b ≠ 0) (hc : c ≠ 
   simp only [Nat.factorization_mul hb' hc', add_apply, pow_add]
   ring
 
-/-- For a numerator other than `-1`, the Kronecker symbol is completely multiplicative in the
-denominator: `(a / 0)` is `1` when `a = 1`, where every value is `1`, and `0` otherwise, where it
-absorbs the product. Every discriminant `D ≡ 0, 1 (mod 4)` is such a numerator. -/
+/-- For a numerator other than $`-1`, the Kronecker symbol is completely multiplicative in the
+denominator: $`(a / 0)` is $`1` when $`a = 1`, where every value is $`1`, and $`0` otherwise, where
+it absorbs the product. Every discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))` is such a
+numerator. -/
 theorem kroneckerSym_mul_right_of_ne_neg_one {a : ℤ} (ha : a ≠ -1) (b c : ℤ) :
     kroneckerSym a (b * c) = kroneckerSym a b * kroneckerSym a c := by
   by_cases ha₁ : a = 1
@@ -212,7 +233,7 @@ theorem kroneckerSym_mul_right_of_ne_neg_one {a : ℤ} (ha : a ≠ -1) (b c : �
   exact kroneckerSym_mul_right a hb hc
 
 /-- The Kronecker symbol of a power is the power of the symbol. Unlike multiplicativity, this holds
-without restriction: at `b = 0` the value `(a / 0) ∈ {0, 1}` is idempotent. -/
+without restriction: at $`b = 0` the value $`(a / 0) \in \{0, 1\}` is idempotent. -/
 theorem kroneckerSym_pow_right (a b : ℤ) (k : ℕ) :
     kroneckerSym a (b ^ k) = kroneckerSym a b ^ k := by
   induction k with
@@ -223,10 +244,11 @@ theorem kroneckerSym_pow_right (a b : ℤ) (k : ℕ) :
       split_ifs <;> simp
     · rw [pow_succ, kroneckerSym_mul_right a (pow_ne_zero k hb) hb, ih, pow_succ]
 
-/-! ### Vanishing and the values `0`, `1`, `-1` -/
+/-! ### Vanishing and the values $`0`, $`1`, $`-1` -/
 
-/-- The Kronecker symbol `(a / b)` vanishes exactly when `a` and `b` have a common factor, as for
-`jacobiSym.eq_zero_iff`. At `b = 0` this says that `(a / 0) ≠ 0` exactly for `a = ±1`. -/
+/-- The Kronecker symbol $`(a / b)` vanishes exactly when {lean}`a` and {lean}`b` have a common
+factor, as for {name}`jacobiSym.eq_zero_iff`. At $`b = 0` this says that $`(a / 0) \ne 0` exactly
+for $`a = \pm1`. -/
 theorem kroneckerSym_eq_zero_iff {a b : ℤ} : kroneckerSym a b = 0 ↔ a.gcd b ≠ 1 := by
   rcases eq_or_ne b 0 with rfl | hb
   · rw [kroneckerSym_zero_right, Int.gcd_zero_right, Ne, Int.natAbs_eq_iff, Nat.cast_one]
@@ -242,7 +264,7 @@ theorem kroneckerSym_eq_zero_iff {a b : ℤ} : kroneckerSym a b = 0 ↔ a.gcd b 
     Int.natAbs_natCast, not_and_or, not_imp, Nat.coprime_iff_gcd_eq_one, ← Int.natCast_dvd,
     Nat.cast_ofNat]
 
-/-- `(0 / b)` is `1` for `b = ±1` and `0` otherwise. -/
+/-- $`(0 / b)` is $`1` for $`b = \pm1` and $`0` otherwise. -/
 @[simp]
 theorem kroneckerSym_zero_left (b : ℤ) : kroneckerSym 0 b = if b = 1 ∨ b = -1 then 1 else 0 := by
   by_cases hb : b = 1 ∨ b = -1
@@ -250,7 +272,7 @@ theorem kroneckerSym_zero_left (b : ℤ) : kroneckerSym 0 b = if b = 1 ∨ b = -
   · rw [ite_eq_right hb, kroneckerSym_eq_zero_iff, Int.gcd_zero_left]
     omega
 
-/-- The Kronecker symbol takes only the values `0`, `1` and `-1`. -/
+/-- The Kronecker symbol takes only the values $`0`, $`1` and $`-1`. -/
 theorem kroneckerSym_trichotomy (a b : ℤ) :
     kroneckerSym a b = 0 ∨ kroneckerSym a b = 1 ∨ kroneckerSym a b = -1 := by
   rw [← Int.abs_le_one_iff]
@@ -270,8 +292,9 @@ theorem kroneckerSym_trichotomy (a b : ℤ) :
 /-! ### Multiplicativity in the numerator -/
 
 /-- Multiplicativity of the Kronecker symbol in the numerator, over nonzero factors, as in
-`jacobiSym.mul_left`. The hypotheses cannot be dropped: for `a = 0`, `a' = -1`, `b = -1` the left
-side is `(0 / -1) = 1` and the right side is `-1` (`kroneckerSym_neg_one_right`). -/
+{name}`jacobiSym.mul_left`. The hypotheses cannot be dropped: for $`a = 0`, $`a' = -1`, $`b = -1`
+the left side is $`(0 / -1) = 1` and the right side is $`-1` ({name}`kroneckerSym_neg_one_right`).
+-/
 theorem kroneckerSym_mul_left {a a' : ℤ} (ha : a ≠ 0) (ha' : a' ≠ 0) (b : ℤ) :
     kroneckerSym (a * a') b = kroneckerSym a b * kroneckerSym a' b := by
   rcases eq_or_ne b 0 with rfl | hb
@@ -285,8 +308,8 @@ theorem kroneckerSym_mul_left {a a' : ℤ} (ha : a ≠ 0) (ha' : a' ≠ 0) (b : 
   ring
 
 /-- Multiplicativity of the Kronecker symbol in the numerator without restriction on the
-numerators, when the denominator is not `-1`. For `b = -1` it can fail when one factor is `0` and
-the other is negative (see `kroneckerSym_mul_left`). -/
+numerators, when the denominator is not $`-1`. For $`b = -1` it can fail when one factor is $`0` and
+the other is negative (see {name}`kroneckerSym_mul_left`). -/
 theorem kroneckerSym_mul_left_of_ne_neg_one {b : ℤ} (hb : b ≠ -1) (a a' : ℤ) :
     kroneckerSym (a * a') b = kroneckerSym a b * kroneckerSym a' b := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -302,8 +325,8 @@ theorem kroneckerSym_mul_left_of_ne_neg_one {b : ℤ} (hb : b ≠ -1) (a a' : �
   exact kroneckerSym_mul_left ha ha' b
 
 /-- The Kronecker symbol of a power in the numerator is the power of the symbol. Unlike
-`kroneckerSym_mul_left`, this holds without restriction: at `a = 0` the value `(0 / b) ∈ {0, 1}` is
-idempotent. -/
+{name}`kroneckerSym_mul_left`, this holds without restriction: at $`a = 0` the value
+$`(0 / b) \in \{0, 1\}` is idempotent. -/
 theorem kroneckerSym_pow_left (a b : ℤ) (k : ℕ) :
     kroneckerSym (a ^ k) b = kroneckerSym a b ^ k := by
   induction k with
@@ -314,7 +337,8 @@ theorem kroneckerSym_pow_left (a b : ℤ) (k : ℕ) :
       split_ifs <;> simp
     · rw [pow_succ, kroneckerSym_mul_left (pow_ne_zero k ha) ha, ih, pow_succ]
 
-/-- `(a² / b) = 1` when `a` and `b` are coprime, including at `a = 0` (where `b = ±1`). -/
+/-- $`(a^2 / b) = 1` when {lean}`a` and {lean}`b` are coprime, including at $`a = 0` (where
+$`b = \pm1`). -/
 theorem kroneckerSym_sq_one {a b : ℤ} (h : a.gcd b = 1) : kroneckerSym (a ^ 2) b = 1 := by
   rw [kroneckerSym_pow_left]
   rcases kroneckerSym_trichotomy a b with h0 | h1 | h1
@@ -322,11 +346,11 @@ theorem kroneckerSym_sq_one {a b : ℤ} (h : a.gcd b = 1) : kroneckerSym (a ^ 2)
   · simp [h1]
   · simp [h1]
 
-/-- `(a / b) ^ 2 = 1` when `a` and `b` are coprime: the symbol is then `±1`. -/
+/-- $`(a / b)^2 = 1` when {lean}`a` and {lean}`b` are coprime: the symbol is then $`\pm1`. -/
 theorem sq_kroneckerSym_eq_one {a b : ℤ} (h : a.gcd b = 1) : kroneckerSym a b ^ 2 = 1 := by
   rw [← kroneckerSym_pow_left, kroneckerSym_sq_one h]
 
-/-- `(a / b²)` is `1` when `a` and `b` are coprime and `0` otherwise. -/
+/-- $`(a / b^2)` is $`1` when {lean}`a` and {lean}`b` are coprime and $`0` otherwise. -/
 theorem kroneckerSym_sq_right (a b : ℤ) :
     kroneckerSym a (b ^ 2) = if a.gcd b = 1 then 1 else 0 := by
   rw [kroneckerSym_pow_right]
@@ -334,43 +358,43 @@ theorem kroneckerSym_sq_right (a b : ℤ) :
   · exact sq_kroneckerSym_eq_one h
   · rw [kroneckerSym_eq_zero_iff.mpr h, zero_pow two_ne_zero]
 
-/-- `(a² / b)` is `1` when `a` and `b` are coprime and `0` otherwise. -/
+/-- $`(a^2 / b)` is $`1` when {lean}`a` and {lean}`b` are coprime and $`0` otherwise. -/
 theorem kroneckerSym_sq_left (a b : ℤ) :
     kroneckerSym (a ^ 2) b = if a.gcd b = 1 then 1 else 0 := by
   split_ifs with h
   · exact kroneckerSym_sq_one h
   · rw [kroneckerSym_pow_left, kroneckerSym_eq_zero_iff.mpr h, zero_pow two_ne_zero]
 
-/-- The image of `(a / b)` in any ring squares to `1` when `a` and `b` are coprime. -/
+/-- The image of $`(a / b)` in any ring squares to $`1` when {lean}`a` and {lean}`b` are coprime. -/
 theorem sq_intCast_kroneckerSym_eq_one {R : Type*} [Ring R] {a b : ℤ} (h : a.gcd b = 1) :
     ((kroneckerSym a b : ℤ) : R) ^ 2 = 1 := by
   rw [← Int.cast_pow, sq_kroneckerSym_eq_one h, Int.cast_one]
 
-/-- For a square integer `a` coprime to `b`, `(a / b) = 1`. -/
+/-- For a square integer {lean}`a` coprime to {lean}`b`, $`(a / b) = 1`. -/
 theorem kroneckerSym_eq_one_of_isSquare {a b : ℤ} (ha : IsSquare a) (h : a.gcd b = 1) :
     kroneckerSym a b = 1 := by
   obtain ⟨s, rfl⟩ := ha
   rw [← sq]
   exact kroneckerSym_sq_one (Nat.eq_one_of_dvd_one (h ▸ Int.gcd_dvd_gcd_of_dvd_left b ⟨s, rfl⟩))
 
-/-- Multiplying a numerator `a` by a nonzero square `u²` coprime to `b` leaves `(a / b)` unchanged.
-The hypothesis `u ≠ 0` cannot be dropped: at `a = -1`, `u = 0`, `b = -1` the left side is
-`(0 / -1) = 1` and the right side is `-1`. -/
+/-- Multiplying a numerator {lean}`a` by a nonzero square $`u^2` coprime to {lean}`b` leaves
+$`(a / b)` unchanged. The hypothesis $`u \ne 0` cannot be dropped: at $`a = -1`, $`u = 0`, $`b = -1`
+the left side is $`(0 / -1) = 1` and the right side is $`-1`. -/
 theorem kroneckerSym_mul_sq {a u b : ℤ} (hu : u ≠ 0) (hub : u.gcd b = 1) :
     kroneckerSym (a * u ^ 2) b = kroneckerSym a b := by
   rcases eq_or_ne a 0 with rfl | ha
   · rw [zero_mul]
   · rw [kroneckerSym_mul_left ha (pow_ne_zero 2 hu), kroneckerSym_sq_one hub, mul_one]
 
-/-- Removing a nonzero square `u²` from a numerator `a * u²` coprime to `b` leaves `(a / b)`
-unchanged: `u` is then coprime to `b`. -/
+/-- Removing a nonzero square $`u^2` from a numerator $`a \cdot u^2` coprime to {lean}`b` leaves
+$`(a / b)` unchanged: {lean}`u` is then coprime to {lean}`b`. -/
 theorem kroneckerSym_mul_sq_of_isCoprime {a u b : ℤ} (hu : u ≠ 0) (h : IsCoprime (a * u ^ 2) b) :
     kroneckerSym (a * u ^ 2) b = kroneckerSym a b :=
   kroneckerSym_mul_sq hu (Int.isCoprime_iff_gcd_eq_one.mp
     (h.of_isCoprime_of_dvd_left (dvd_mul_of_dvd_right (dvd_pow_self u two_ne_zero) a)))
 
-/-- Simultaneous negation for a negative numerator: for `a < 0` and every integer `b`,
-`(-a / -b) = (-1 / b) * (a / b)`. -/
+/-- Simultaneous negation for a negative numerator: for $`a < 0` and every integer {lean}`b`,
+$`(-a / -b) = (-1 / b) \cdot (a / b)`. -/
 theorem kroneckerSym_neg_neg_of_left_neg {a : ℤ} (ha : a < 0) (b : ℤ) :
     kroneckerSym (-a) (-b) = kroneckerSym (-1) b * kroneckerSym a b := by
   rcases eq_or_ne b 0 with rfl | hb
@@ -387,8 +411,8 @@ theorem kroneckerSym_neg_neg_of_left_neg {a : ℤ} (ha : a < 0) (b : ℤ) :
 
 /-! ### The Kronecker symbol of a discriminant -/
 
-/-- Multiplying a discriminant `D ≡ 0, 1 (mod 4)` by a square preserves the congruence condition
-`≡ 0, 1 (mod 4)`. -/
+/-- Multiplying a discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))` by a square preserves the
+congruence condition $`\equiv 0, 1 (\operatorname{mod}(4))`. -/
 theorem sq_mul_modEq_four {D : ℤ} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (m : ℤ) :
     m ^ 2 * D ≡ 0 [ZMOD 4] ∨ m ^ 2 * D ≡ 1 [ZMOD 4] := by
   rcases Int.even_or_odd m with ⟨k, rfl⟩ | ⟨k, rfl⟩
@@ -400,17 +424,18 @@ theorem sq_mul_modEq_four {D : ℤ} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4])
     · exact .inl ((hm.mul h).trans (by norm_num))
     · exact .inr ((hm.mul h).trans (by norm_num))
 
-/-- A discriminant `D ≡ 0, 1 (mod 4)` is not `-1`, so `(D / ·)` is completely multiplicative
-(`kroneckerSym_mul_right_of_ne_neg_one`). -/
+/-- A discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))` is not $`-1`, so $`(D / \cdot)` is
+completely multiplicative ({name}`kroneckerSym_mul_right_of_ne_neg_one`). -/
 private theorem ne_neg_one_of_modEq_four {D : ℤ} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) :
     D ≠ -1 := by
   rintro rfl
   rcases hD with h | h <;> revert h <;> decide
 
-/-- For `D ≡ 1 (mod 4)`, the Kronecker symbol `(D / n)` is the Jacobi symbol `J(n | |D|)`, for every
-integer `n`. At odd `n > 0` this is quadratic reciprocity, at `n = 2` the supplementary law
-`χ₈ D = J(2 | |D|)`, and at `n = -1` the supplementary law `sign D = J(-1 | |D|)`. In particular
-`(D / ·)` is periodic modulo `|D|`. -/
+/-- For $`D \equiv 1 (\operatorname{mod}(4))`, the Kronecker symbol $`(D / n)` is the Jacobi symbol
+$`J(n \mid |D|)`, for every integer {lean}`n`. At odd $`n > 0` this is quadratic reciprocity, at
+$`n = 2` the supplementary law $`\chi_8 D = J(2 | |D|)`, and at $`n = -1` the supplementary law
+$`\operatorname{sign}(D) = J(-1 \mid |D|)`. In particular $`(D / \cdot)` is periodic modulo $`|D|`.
+-/
 theorem kroneckerSym_eq_jacobiSym_natAbs {D : ℤ} (hD : D ≡ 1 [ZMOD 4]) (n : ℤ) :
     kroneckerSym D n = jacobiSym n D.natAbs := by
   have hD4 : D % 4 = 1 := hD.eq.trans (by norm_num)
@@ -442,8 +467,8 @@ theorem kroneckerSym_eq_jacobiSym_natAbs {D : ℤ} (hD : D ≡ 1 [ZMOD 4]) (n : 
     · rw [ite_eq_right (by omega), χ₄_nat_one_mod_four (by omega)]
     · rw [ite_eq_left (by omega), χ₄_nat_three_mod_four (by omega)]
 
-/-- The first supplementary law at an odd denominator of either sign: `(-1 / b) = χ₄ b`. For
-`b < 0` the factor `(-1 / -1) = -1` makes up for `χ₄ |b| = -χ₄ b`. -/
+/-- The first supplementary law at an odd denominator of either sign: {lean}`(-1 / b) = χ₄ b`. For
+$`b < 0` the factor $`(-1 / -1) = -1` makes up for $`\chi_4 |b| = -\chi_4 b`. -/
 theorem kroneckerSym_neg_one_left_of_odd {b : ℤ} (hb : Odd b) : kroneckerSym (-1) b = χ₄ b := by
   have h2 : b % 2 = 1 := Int.odd_iff.mp hb
   rw [kroneckerSym_of_odd _ hb, jacobiSym.at_neg_one (Int.natAbs_odd.mpr hb),
@@ -455,8 +480,9 @@ theorem kroneckerSym_neg_one_left_of_odd {b : ℤ} (hb : Odd b) : kroneckerSym (
     simp only [h, neg_lt_zero, zero_lt_one, and_self, ite_true]
     split_ifs <;> omega
 
-/-- The second supplementary law for the Kronecker symbol: `(2 / b) = χ₈ b` for every integer `b`.
-For even `b`, both sides vanish (`kroneckerSym_eq_zero_iff` and `ZMod.χ₈_intCast_eq_zero_iff`). -/
+/-- The second supplementary law for the Kronecker symbol: {lean}`(2 / b) = χ₈ b` for every integer
+{lean}`b`. For even {lean}`b`, both sides vanish ({name}`kroneckerSym_eq_zero_iff` and
+{name}`ZMod.χ₈_intCast_eq_zero_iff`). -/
 @[simp]
 theorem kroneckerSym_two_left (b : ℤ) : kroneckerSym 2 b = χ₈ b := by
   rcases Int.even_or_odd b with hb | hb
@@ -474,17 +500,17 @@ theorem kroneckerSym_two_left (b : ℤ) : kroneckerSym 2 b = χ₈ b := by
     · rw [h, Int.natAbs_natCast, Int.cast_natCast]
     · rw [h, Int.natAbs_neg, Int.natAbs_natCast, Int.cast_neg, Int.cast_natCast, χ₈_neg]
 
-/-- At an odd denominator `b`, the numerators `4 a` and `a` have the same Kronecker symbol, since
-`(4 / b) = (2 / b)² = 1`. -/
+/-- At an odd denominator {lean}`b`, the numerators {lean}`4 * a` and {lean}`a` have the same
+Kronecker symbol, since $`(4 / b) = (2 / b)^2 = 1`. -/
 theorem kroneckerSym_four_mul_left_of_odd (a : ℤ) {b : ℤ} (hb : Odd b) :
     kroneckerSym (4 * a) b = kroneckerSym a b := by
   rw [mul_comm, show (4 : ℤ) = 2 ^ 2 by norm_num]
   exact kroneckerSym_mul_sq two_ne_zero
     (Int.isCoprime_iff_gcd_eq_one.mp (Int.isCoprime_two_left.mpr hb))
 
-/-- **Quadratic reciprocity for the Kronecker symbol** at an odd positive numerator `n`: for every
-integer `b`, `(n / b) = (b / n) · (-1 / b) ^ ((n - 1) / 2)`. For odd `b > 0` this is the
-reciprocity law of the Jacobi symbol; it also covers even and negative `b`. -/
+/-- *Quadratic reciprocity for the Kronecker symbol* at an odd positive numerator {lean}`n`: for
+every integer {lean}`b`, $`(n / b) = (b / n) \cdot (-1 / b)^{(n - 1) / 2}`. For odd $`b > 0` this is
+the reciprocity law of the Jacobi symbol; it also covers even and negative {lean}`b`. -/
 theorem kroneckerSym_quadratic_reciprocity {n : ℕ} (hn : Odd n) (b : ℤ) :
     kroneckerSym n b = kroneckerSym b n * kroneckerSym (-1) b ^ (n / 2) := by
   have hsq : kroneckerSym (-1) b ^ 2 = 1 := sq_kroneckerSym_eq_one (by simp)
@@ -505,8 +531,8 @@ theorem kroneckerSym_quadratic_reciprocity {n : ℕ} (hn : Odd n) (b : ℤ) :
     rw [show (2 * (2 * j + 1) + 1) / 2 = 2 * j + 1 by omega, pow_succ, pow_mul, hsq, one_pow,
       one_mul, ← h, mul_right_comm, ← sq, hsq, one_mul]
 
-/-- **Quadratic reciprocity at a positive numerator `D ≡ 1 (mod 4)`**: `(D / n) = (n / D)` for
-every integer `n`. -/
+/-- *Quadratic reciprocity at a positive numerator $`D \equiv 1 (\operatorname{mod}(4))`*:
+$`(D / n) = (n / D)` for every integer {lean}`n`. -/
 theorem kroneckerSym_quadratic_reciprocity_one_mod_four {D : ℕ} (hD : D % 4 = 1) (n : ℤ) :
     kroneckerSym D n = kroneckerSym n D := by
   have hD' : (D : ℤ) ≡ 1 [ZMOD 4] := by
@@ -515,8 +541,9 @@ theorem kroneckerSym_quadratic_reciprocity_one_mod_four {D : ℕ} (hD : D % 4 = 
   rw [kroneckerSym_eq_jacobiSym_natAbs hD', Int.natAbs_natCast,
     kroneckerSym_eq_jacobiSym n (Nat.odd_iff.mpr (by omega))]
 
-/-- At an odd positive denominator `n`, the Kronecker symbol `(b / n)`, as a function of `b`, is
-the Kronecker symbol `(n* / b)` of the discriminant `n* = (-1) ^ ((n - 1) / 2) n ≡ 1 (mod 4)`. -/
+/-- At an odd positive denominator {lean}`n`, the Kronecker symbol $`(b / n)`, as a function of
+{lean}`b`, is the Kronecker symbol $`(n^* / b)` of the discriminant
+$`n^* = (-1)^{(n - 1) / 2} n \equiv 1 (\operatorname{mod}(4))`. -/
 theorem kroneckerSym_natCast_right_of_odd {n : ℕ} (hn : Odd n) (b : ℤ) :
     kroneckerSym b n = kroneckerSym ((-1) ^ (n / 2) * n) b := by
   have hsq : kroneckerSym (-1) b ^ 2 = 1 := sq_kroneckerSym_eq_one (by simp)
@@ -524,9 +551,9 @@ theorem kroneckerSym_natCast_right_of_odd {n : ℕ} (hn : Odd n) (b : ℤ) :
     kroneckerSym_pow_left, kroneckerSym_quadratic_reciprocity hn b, mul_left_comm, ← mul_pow,
     ← sq, hsq, one_pow, mul_one]
 
-/-- For `D ≡ 0 (mod 4)` and odd `m`, the Kronecker symbol `(D / m)` is the Jacobi symbol at the
-least nonnegative residue of `m` modulo `D`. For `m < 0` this is the reflection law
-`jacobiSym_eq_sign_mul_of_emod_four_eq_zero`. -/
+/-- For $`D \equiv 0 (\operatorname{mod}(4))` and odd {lean}`m`, the Kronecker symbol $`(D / m)` is
+the Jacobi symbol at the least nonnegative residue of {lean}`m` modulo {lean}`D`. For $`m < 0` this
+is the reflection law {name}`jacobiSym_eq_sign_mul_of_emod_four_eq_zero`. -/
 private theorem kroneckerSym_eq_jacobiSym_emod {D : ℤ} (hD : D % 4 = 0) (hD₀ : D ≠ 0) {m : ℤ}
     (hm : Odd m) : kroneckerSym D m = jacobiSym D (m % D).toNat := by
   have hr₀ : 0 ≤ m % D := Int.emod_nonneg m hD₀
@@ -545,7 +572,7 @@ private theorem kroneckerSym_eq_jacobiSym_emod {D : ℤ} (hD : D % 4 = 0) (hD₀
       jacobiSym_eq_sign_mul_of_emod_four_eq_zero hD hk hdvd]
     simp only [hk₀, and_true, Int.ite_lt_zero_eq_sign hD₀]
 
-/-- `(D / m) = 0` when `D` and `m` are both even. -/
+/-- $`(D / m) = 0` when {lean}`D` and {lean}`m` are both even. -/
 theorem kroneckerSym_eq_zero_of_two_dvd {D m : ℤ} (hD : 2 ∣ D) (hm : 2 ∣ m) :
     kroneckerSym D m = 0 :=
   kroneckerSym_eq_zero_iff.mpr fun h ↦ by
@@ -553,14 +580,14 @@ theorem kroneckerSym_eq_zero_of_two_dvd {D m : ℤ} (hD : 2 ∣ D) (hm : 2 ∣ m
     rw [h] at this
     norm_num at this
 
-/-- At an even denominator `b`, the Kronecker symbol `(4 a / b)` vanishes. -/
+/-- At an even denominator {lean}`b`, the Kronecker symbol $`(4a / b)` vanishes. -/
 theorem kroneckerSym_four_mul_left_eq_zero_of_even (a : ℤ) {b : ℤ} (hb : Even b) :
     kroneckerSym (4 * a) b = 0 :=
   kroneckerSym_eq_zero_of_two_dvd (dvd_mul_of_dvd_left (by norm_num) _) (even_iff_two_dvd.mp hb)
 
-/-- `2 [D ≡ 1 (mod 4)] (D / n) = (4n / D) + (-4n / D)`: at odd `D` the two
-symbols are `(n / D)` and `χ₄(D) (n / D)`, and `(D / n) = (n / D)` for `D ≡ 1 (mod 4)`. At even
-`D` both sides vanish. -/
+/-- $`2 [D \equiv 1 (\operatorname{mod}(4))] (D / n) = (4n / D) + (-4n / D)`: at odd {lean}`D` the
+two symbols are $`(n / D)` and $`\chi_4(D) (n / D)`, and $`(D / n) = (n / D)` for
+$`D \equiv 1 (\operatorname{mod}(4))`. At even {lean}`D` both sides vanish. -/
 theorem two_mul_ite_kroneckerSym_eq (D n : ℕ) :
     2 * (if D % 4 = 1 then kroneckerSym D n else 0) =
       kroneckerSym (4 * n) D + kroneckerSym (-4 * n) D := by
@@ -587,7 +614,8 @@ theorem two_mul_ite_kroneckerSym_eq (D n : ℕ) :
         (by norm_num : (3 : ℕ) ≠ 1)]
       ring
 
-/-- For a discriminant `D ≡ 0, 1 (mod 4)`, the Kronecker symbol `(D / ·)` is periodic modulo `D`. -/
+/-- For a discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))`, the Kronecker symbol $`(D / \cdot)`
+is periodic modulo {lean}`D`. -/
 theorem kroneckerSym_mod_right' {D : ℤ} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) {m n : ℤ}
     (h : m % D = n % D) : kroneckerSym D m = kroneckerSym D n := by
   rcases hD with hD | hD
@@ -607,7 +635,7 @@ theorem kroneckerSym_mod_right' {D : ℤ} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZM
   · rw [kroneckerSym_eq_jacobiSym_natAbs hD, kroneckerSym_eq_jacobiSym_natAbs hD]
     exact jacobiSym.mod_left' (by rwa [Int.natCast_natAbs, Int.emod_abs, Int.emod_abs])
 
-/-- For a discriminant `D ≡ 0, 1 (mod 4)`, `(D / n) = (D / (n % D))`. -/
+/-- For a discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))`, {lean}`(D / n) = (D / (n % D))`. -/
 theorem kroneckerSym_mod_right {D : ℤ} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (n : ℤ) :
     kroneckerSym D n = kroneckerSym D (n % D) :=
   kroneckerSym_mod_right' hD (Int.emod_emod n D).symm
@@ -626,11 +654,12 @@ private theorem kroneckerSym_val (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) [N
     (by rw [Int.cast_natCast, ZMod.natCast_zmod_val, hx] : ((x.val : ℤ) : ZMod D.natAbs) = a)
   rwa [Int.ModEq, Int.natCast_natAbs, Int.emod_abs, Int.emod_abs] at h
 
-/-- The **Kronecker character** of a discriminant `D ≡ 0, 1 (mod 4)`, `D ≠ 0`: the Dirichlet
-character `(D / ·)` of modulus `|D|`, with values in a commutative ring `R`. It is well defined
-because `(D / ·)` is periodic modulo `|D|` (`kroneckerSym_mod_right'`) and multiplicative
-(`kroneckerSym_mul_right_of_ne_neg_one`, as `D ≠ -1`), and it vanishes off the units because
-`(D / n) = 0` when `gcd (D, n) ≠ 1` (`kroneckerSym_eq_zero_iff`). It need not be primitive. -/
+/-- The *Kronecker character* of a discriminant $`D \equiv 0, 1 (\operatorname{mod}(4))`,
+$`D \ne 0`: the Dirichlet character $`(D / \cdot)` of modulus $`|D|`, with values in a commutative
+ring {lean}`R`. It is well defined because $`(D / \cdot)` is periodic modulo $`|D|`
+({name}`kroneckerSym_mod_right'`) and multiplicative ({name}`kroneckerSym_mul_right_of_ne_neg_one`,
+as $`D \ne -1`), and it vanishes off the units because $`(D / n) = 0` when $`\gcd (D, n) \ne 1`
+({name}`kroneckerSym_eq_zero_iff`). It need not be primitive. -/
 def kroneckerChar (D : ℤ) (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (hD₀ : D ≠ 0) :
     DirichletCharacter R D.natAbs :=
   haveI : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩
@@ -650,44 +679,46 @@ def kroneckerChar (D : ℤ) (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (hD₀ 
 
 variable {R} (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (hD₀ : D ≠ 0)
 
-/-- The Kronecker character at `x : ZMod |D|` is the Kronecker symbol `(D / x.val)`, by
-definition. -/
+/-- The Kronecker character at {lean}`(x : ZMod D.natAbs)` is the Kronecker symbol
+{lean}`(D / x.val)`, by definition. -/
 theorem kroneckerChar_apply (x : ZMod D.natAbs) :
     kroneckerChar R D hD hD₀ x = kroneckerSym D x.val := by
   rfl
 
-/-- The Kronecker character at the class of an integer `a` is the Kronecker symbol `(D / a)`. -/
+/-- The Kronecker character at the class of an integer {lean}`a` is the Kronecker symbol $`(D / a)`.
+-/
 @[simp]
 theorem kroneckerChar_intCast (a : ℤ) : kroneckerChar R D hD hD₀ a = kroneckerSym D a := by
   have : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩
   rw [kroneckerChar_apply]
   exact congrArg (Int.cast : ℤ → R) (kroneckerSym_val hD rfl)
 
-/-- The Kronecker character at the class of a natural number `n` is the Kronecker symbol
-`(D / n)`. -/
+/-- The Kronecker character at the class of a natural number {lean}`n` is the Kronecker symbol
+$`(D / n)`. -/
 @[simp]
 theorem kroneckerChar_natCast (n : ℕ) : kroneckerChar R D hD hD₀ n = kroneckerSym D n := by
   rw [← kroneckerChar_intCast hD hD₀, Int.cast_natCast]
 
-/-- The Kronecker character is quadratic: it takes only the values `0`, `1` and `-1`. -/
+/-- The Kronecker character is quadratic: it takes only the values $`0`, $`1` and $`-1`. -/
 theorem kroneckerChar_isQuadratic : (kroneckerChar R D hD hD₀).IsQuadratic := by
   intro x
   obtain ⟨a, rfl⟩ := ZMod.intCast_surjective x
   rw [kroneckerChar_intCast]
   rcases kroneckerSym_trichotomy D a with h | h | h <;> simp [h]
 
-/-- The Kronecker character takes the value `sign D` at `-1`: it is even for `D > 0` and odd for
-`D < 0`. -/
+/-- The Kronecker character takes the value $`\operatorname{sign}(D)` at $`-1`: it is even for
+$`D > 0` and odd for $`D < 0`. -/
 @[simp]
 theorem kroneckerChar_neg_one : kroneckerChar R D hD hD₀ (-1) = D.sign := by
   rw [← Int.cast_one (R := ZMod D.natAbs), ← Int.cast_neg, kroneckerChar_intCast,
     kroneckerSym_neg_one_right, Int.ite_lt_zero_eq_sign hD₀]
 
-/-- **The conductor of the Kronecker character.** The conductor of `(D / ·)` divides `N` exactly
-when `(D / a) = 1` for every odd natural number `a` prime to `D` with `a ≡ 1 (mod N)`. The
-modulus `N` need not divide `D`, so this is how `(D / ·)` is shown to be induced from a character
-modulo `N` when only the values at odd `a ≡ 1 (mod N)` are known. The coefficient ring only needs
-`2 ≠ 0`, so that the values `0`, `1` and `-1` stay distinct. -/
+/-- *The conductor of the Kronecker character.* The conductor of $`(D / \cdot)` divides {lean}`N`
+exactly when $`(D / a) = 1` for every odd natural number $`a` prime to {lean}`D` with
+$`a \equiv 1 (\operatorname{mod}(N))`. The modulus {lean}`N` need not divide {lean}`D`, so this is
+how $`(D / \cdot)` is shown to be induced from a character modulo {lean}`N` when only the values at
+odd $`a \equiv 1 (\operatorname{mod}(N))` are known. The coefficient ring only needs $`2 \ne 0`, so
+that the values $`0`, $`1` and $`-1` stay distinct. -/
 theorem conductor_kroneckerChar_dvd_iff [NeZero (2 : R)] {N : ℕ} :
     (kroneckerChar R D hD hD₀).conductor ∣ N ↔
       ∀ a : ℕ, Odd a → a.Coprime D.natAbs → a ≡ 1 [MOD N] → kroneckerSym D a = 1 := by
@@ -699,9 +730,10 @@ theorem conductor_kroneckerChar_dvd_iff [NeZero (2 : R)] {N : ℕ} :
   rcases kroneckerSym_trichotomy D a with h | h | h <;>
     simp [h, neg_eq_iff_add_eq_zero, one_add_one_eq_two, two_ne_zero]
 
-/-- **Multiplying a discriminant by a nonzero square induces its Kronecker character**: for `m ≠ 0`,
-the Kronecker character `(m² D / ·)` of modulus `|m² D|` is `DirichletCharacter.changeLevel` of
-`(D / ·)`. For instance `(-12 / ·)` is induced from `(-3 / ·)`. -/
+/-- *Multiplying a discriminant by a nonzero square induces its Kronecker character*: for
+$`m \ne 0`, the Kronecker character $`(m^2 D / \cdot)` of modulus $`|m^2 D|` is
+{name}`DirichletCharacter.changeLevel` of $`(D / \cdot)`. For instance $`(-12 / \cdot)` is induced
+from $`(-3 / \cdot)`. -/
 theorem changeLevel_kroneckerChar_sq_mul {m : ℤ} (hm : m ≠ 0) :
     DirichletCharacter.changeLevel
         (⟨m.natAbs ^ 2, by rw [Int.natAbs_mul, Int.natAbs_pow, mul_comm]⟩ :
@@ -726,8 +758,8 @@ theorem changeLevel_kroneckerChar_sq_mul {m : ℤ} (hm : m ≠ 0) :
       (Nat.isCoprime_iff_coprime.mpr hcop), kroneckerChar_intCast, kroneckerChar_intCast,
     mul_comm (m ^ 2) D, kroneckerSym_mul_sq hm hcop_m]
 
-/-- Multiplying a discriminant `D` by a nonzero square `m²` leaves the conductor of its Kronecker
-character unchanged. -/
+/-- Multiplying a discriminant {lean}`D` by a nonzero square $`m^2` leaves the conductor of its
+Kronecker character unchanged. -/
 theorem conductor_kroneckerChar_sq_mul {m : ℤ} (hm : m ≠ 0) :
     (kroneckerChar R (m ^ 2 * D) (sq_mul_modEq_four hD m)
       (mul_ne_zero (pow_ne_zero 2 hm) hD₀)).conductor =
@@ -736,8 +768,8 @@ theorem conductor_kroneckerChar_sq_mul {m : ℤ} (hm : m ≠ 0) :
     ⟨Int.natAbs_ne_zero.mpr (mul_ne_zero (pow_ne_zero 2 hm) hD₀)⟩
   rw [← changeLevel_kroneckerChar_sq_mul hD hD₀ hm, DirichletCharacter.conductor_changeLevel]
 
-/-- Multiplying a discriminant `D` by a nonzero square `m²` leaves the values of the associated
-primitive character unchanged. -/
+/-- Multiplying a discriminant {lean}`D` by a nonzero square $`m^2` leaves the values of the
+associated primitive character unchanged. -/
 theorem primitiveCharacter_kroneckerChar_sq_mul_apply {m : ℤ} (hm : m ≠ 0)
     (a : ℤ) :
     (kroneckerChar R (m ^ 2 * D) (sq_mul_modEq_four hD m)
@@ -750,8 +782,8 @@ theorem primitiveCharacter_kroneckerChar_sq_mul_apply {m : ℤ} (hm : m ≠ 0)
   rw [← changeLevel_kroneckerChar_sq_mul hD hD₀ hm,
     DirichletCharacter.primitiveCharacter_changeLevel_apply]
 
-/-- For a nonzero square discriminant `D`, the Kronecker character `(D / ·)` is the trivial
-Dirichlet character modulo `|D|`. -/
+/-- For a nonzero square discriminant {lean}`D`, the Kronecker character $`(D / \cdot)` is the
+trivial Dirichlet character modulo $`|D|`. -/
 theorem kroneckerChar_eq_one_of_isSquare (hsq : IsSquare D) :
     kroneckerChar R D hD hD₀ = 1 := by
   have : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩
@@ -763,9 +795,10 @@ theorem kroneckerChar_eq_one_of_isSquare (hsq : IsSquare D) :
   rw [kroneckerChar_apply, kroneckerSym_eq_one_of_isSquare hsq hcop, Int.cast_one,
     MulChar.one_apply u.isUnit]
 
-/-- **The Kronecker character is trivial exactly on squares**: for a coefficient ring with
-`2 ≠ 0`, the character `(D / ·)` is the trivial Dirichlet character modulo `|D|` if and only if
-the discriminant `D` is a square. For a nonsquare `D` some odd prime `p ∤ D` has `(D / p) = -1`. -/
+/-- *The Kronecker character is trivial exactly on squares*: for a coefficient ring with $`2 \ne 0`,
+the character $`(D / \cdot)` is the trivial Dirichlet character modulo $`|D|` if and only if the
+discriminant {lean}`D` is a square. For a nonsquare {lean}`D` some odd prime $`p \nmid D` has
+$`(D / p) = -1`. -/
 @[simp]
 theorem kroneckerChar_eq_one_iff_isSquare [NeZero (2 : R)] :
     kroneckerChar R D hD hD₀ = 1 ↔ IsSquare D := by
@@ -788,14 +821,15 @@ theorem kroneckerChar_eq_one_iff_isSquare [NeZero (2 : R)] :
   rw [neg_eq_iff_add_eq_zero, one_add_one_eq_two] at hval
   exact two_ne_zero hval
 
-/-- For a nonzero square discriminant `D`, the Kronecker character `(D / ·)` has conductor `1`. -/
+/-- For a nonzero square discriminant {lean}`D`, the Kronecker character $`(D / \cdot)` has
+conductor $`1`. -/
 theorem conductor_kroneckerChar_eq_one_of_isSquare (hsq : IsSquare D) :
     (kroneckerChar R D hD hD₀).conductor = 1 := by
   have : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩
   rw [kroneckerChar_eq_one_of_isSquare hD hD₀ hsq, DirichletCharacter.conductor_one]
 
-/-- For a nonzero square discriminant `D`, the primitive character associated to `(D / ·)` is the
-trivial character modulo `1`. -/
+/-- For a nonzero square discriminant {lean}`D`, the primitive character associated to
+$`(D / \cdot)` is the trivial character modulo $`1`. -/
 theorem primitiveCharacter_kroneckerChar_of_isSquare (hsq : IsSquare D) :
     (kroneckerChar R D hD hD₀).primitiveCharacter = 1 := by
   have : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩
@@ -814,8 +848,9 @@ private theorem primitiveCharacter_kroneckerChar_apply_congr {D₁ D₂ : ℤ}
       (kroneckerChar R D₂ hD₂ hD₂₀).primitiveCharacter a := by
   subst h; rfl
 
-/-- **Square-class invariance of the Kronecker conductor.** Two nonzero discriminants `D` and `D'`
-whose product `D * D'` is a square have Kronecker characters of the same conductor. -/
+/-- *Square-class invariance of the Kronecker conductor.* Two nonzero discriminants {lean}`D` and
+{lean}`D'` whose product $`D \cdot D'` is a square have Kronecker characters of the same conductor.
+-/
 theorem conductor_kroneckerChar_eq_of_isSquare_mul {D' : ℤ}
     (hD' : D' ≡ 0 [ZMOD 4] ∨ D' ≡ 1 [ZMOD 4]) (hD'₀ : D' ≠ 0) (hsq : IsSquare (D * D')) :
     (kroneckerChar R D hD hD₀).conductor = (kroneckerChar R D' hD' hD'₀).conductor := by
@@ -828,9 +863,9 @@ theorem conductor_kroneckerChar_eq_of_isSquare_mul {D' : ℤ}
       (mul_ne_zero (pow_ne_zero 2 hD₀) hD'₀) hmul,
     conductor_kroneckerChar_sq_mul hD' hD'₀ hD₀]
 
-/-- **Square-class invariance of the primitive Kronecker character.** Two nonzero discriminants `D`
-and `D'` whose product `D * D'` is a square have the same primitive character values at every
-integer `a`. -/
+/-- *Square-class invariance of the primitive Kronecker character.* Two nonzero discriminants
+{lean}`D` and {lean}`D'` whose product $`D \cdot D'` is a square have the same primitive character
+values at every integer {lean}`a`. -/
 theorem primitiveCharacter_kroneckerChar_apply_of_isSquare_mul {D' : ℤ}
     (hD' : D' ≡ 0 [ZMOD 4] ∨ D' ≡ 1 [ZMOD 4]) (hD'₀ : D' ≠ 0) (hsq : IsSquare (D * D'))
     (a : ℤ) :
@@ -844,9 +879,9 @@ theorem primitiveCharacter_kroneckerChar_apply_of_isSquare_mul {D' : ℤ}
       (mul_ne_zero (pow_ne_zero 2 hD₀) hD'₀) hmul,
     primitiveCharacter_kroneckerChar_sq_mul_apply hD' hD'₀ hD₀]
 
-/-- For a negative discriminant `D < 0` and a coefficient ring with `2 ≠ 0`, the Kronecker
-character `(D / ·)` is odd (`kroneckerChar_neg_one`) and therefore has conductor different from
-`1`. -/
+/-- For a negative discriminant $`D < 0` and a coefficient ring with $`2 \ne 0`, the Kronecker
+character $`(D / \cdot)` is odd ({name}`kroneckerChar_neg_one`) and therefore has conductor
+different from $`1`. -/
 theorem conductor_kroneckerChar_ne_one_of_neg [NeZero (2 : R)] (hDneg : D < 0) :
     (kroneckerChar R D hD hD₀).conductor ≠ 1 := by
   have : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩
@@ -859,10 +894,10 @@ theorem conductor_kroneckerChar_ne_one_of_neg [NeZero (2 : R)] (hDneg : D < 0) :
     neg_eq_iff_add_eq_zero, one_add_one_eq_two] at hval
   exact two_ne_zero hval
 
-/-- For a prime discriminant, meaning that `|D|` is prime (such as `D = -3`, `-7`, `-11`, `5`,
-`13`), and `2 ≠ 0` in `R`, the Kronecker character `(D / ·)` is primitive, of conductor `|D|`. It
-is nontrivial because `|D|` is odd, `D ≡ 1 (mod 4)`, so `(D / ·)` is the Legendre symbol modulo
-`|D|`, which takes the value `-1` at a nonresidue. -/
+/-- For a prime discriminant, meaning that $`|D|` is prime (such as $`D = -3`, $`-7`, $`-11`, $`5`,
+$`13`), and $`2 \ne 0` in {lean}`R`, the Kronecker character $`(D / \cdot)` is primitive, of
+conductor $`|D|`. It is nontrivial because $`|D|` is odd, $`D \equiv 1 (\operatorname{mod}(4))`, so
+$`(D / \cdot)` is the Legendre symbol modulo $`|D|`, which takes the value $`-1` at a nonresidue. -/
 theorem conductor_kroneckerChar_eq_natAbs_of_prime [NeZero (2 : R)] (hp : D.natAbs.Prime) :
     (kroneckerChar R D hD hD₀).conductor = D.natAbs := by
   have : NeZero D.natAbs := ⟨Int.natAbs_ne_zero.mpr hD₀⟩

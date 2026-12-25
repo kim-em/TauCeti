@@ -18,19 +18,24 @@ set_option doc.verso true
 # Block-constant Dirichlet series and uniform step transforms
 
 For an integer base $`b > 1` and a sequence $`c : \mathbb{N} \to \mathbb{C}`, the $`b`-adic
-block-constant sequence `n ↦ c (Nat.log b n)` satisfies `Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊`
-({name}`Real.natLog_natFloor_exp`), so the exponential step function `t ↦ c (Nat.log b ⌊exp t⌋₊)`
+block-constant sequence
+{forward_lean (ns := TauCeti.LSeries)}`fun n ↦ (c : ℕ → ℂ) (Nat.log b n)` satisfies
+{forward_lean (ns := TauCeti.LSeries)}`Nat.log b ⌊Real.exp t⌋₊ = ⌊t / Real.log b⌋₊`
+({name}`Real.natLog_natFloor_exp`), so the exponential step function
+{forward_lean (ns := TauCeti.LSeries)}`fun t ↦ (c : ℕ → ℂ) (Nat.log b ⌊Real.exp t⌋₊)`
 agrees everywhere with the uniform step function $`t \mapsto c \lfloor t / \log b\rfloor_+`:
 
 * when $`c` is bounded and $`0 < \operatorname{re} z`,
-  `LSeries (fun n ↦ c (Nat.log b n)) (z + 1) + stepCorrection (fun n ↦ c (Nat.log b n)) z` equals
+  {forward_lean (ns := TauCeti.LSeries)}`LSeries (fun n ↦ (c : ℕ → ℂ) (Nat.log b n)) (z + 1) + stepCorrection (fun n ↦ c (Nat.log b n)) z`
+  equals
   $`\left(\int_{0}^{\log b} \exp(-z u)\,du\right) \cdot \sum_{k} c(k) \exp(-\log b \cdot z)^k`
   ({forward (full := TauCeti.LSeries.LSeries_natLog_add_stepCorrection)}`LSeries_natLog_add_stepCorrection`);
 * at cutoffs $`b^K - 1`, the ordered harmonic partial sum plus the step correction at $`z = 0`
   equals $`\log b \cdot \sum_{k \in \operatorname{range} K} c(k)`
   ({forward (full := TauCeti.LSeries.sum_Icc_natLog_div_add_stepCorrectionTerm)}`sum_Icc_natLog_div_add_stepCorrectionTerm`);
 * a disc-algebra power series $`(c, P)` transfers directly to a continuous boundary extension of
-  `LSeries (fun n ↦ c (Nat.log b n))` on $`1 \le re s`
+  {forward_lean (ns := TauCeti.LSeries)}`LSeries (fun n ↦ (c : ℕ → ℂ) (Nat.log b n))` on
+  $`1 \le re s`
   ({forward (full := TauCeti.LSeries.exists_continuousOn_LSeries_natLog)}`exists_continuousOn_LSeries_natLog`),
   while unbounded partial sums $`\sum_{k \in \operatorname{range} K} c(k)` yield unbounded real
   harmonic sums
@@ -65,7 +70,7 @@ private theorem LSeries_natLog_add_stepCorrection_eq_integral (b : ℕ) {c : ℕ
 
 /-- *Laplace–Dirichlet bridge for {lean}`b`-adic block coefficients.* For an integer base $`b > 1`,
 a bounded sequence $`c : \mathbb{N} \to \mathbb{C}`, and {lean}`0 < re z`, the shifted Dirichlet
-series of `n ↦ c (Nat.log b n)` plus its step correction equals
+series of {lean}`fun n ↦ c (Nat.log b n)` plus its step correction equals
 $`\left(\int_{0}^{\log b} \exp(-z u)\,du\right) \cdot \sum_{k} c(k) \exp(-\log b \cdot z)^k`. -/
 theorem LSeries_natLog_add_stepCorrection {b : ℕ} (hb : 1 < b) {c : ℕ → ℂ} {M : ℝ}
     (hbound : ∀ n, ‖c n‖ ≤ M) {z : ℂ} (hz : 0 < z.re) :
@@ -100,7 +105,8 @@ theorem sum_Icc_natLog_div_add_stepCorrectionTerm {b : ℕ} (hb : 1 < b) (c : �
 /-- *Transfer of a disc-algebra power series to a {lean}`b`-adic block Dirichlet series.* Given an
 integer base $`b > 1` and a bounded sequence $`c : \mathbb{N} \to \mathbb{C}` whose power series
 $`\sum_{n} c(n) w^n` has a continuous extension {lean}`P` to the closed unit disc $`\|w\| \le 1`,
-the block Dirichlet series with coefficients `a n = c (Nat.log b n)` admits a function
+the block Dirichlet series with coefficients
+{forward_lean}`(a : ℕ → ℂ) n = (c : ℕ → ℂ) (Nat.log b n)` admits a function
 $`F : \mathbb{C} \to \mathbb{C}` continuous on {lean}`{s : ℂ | 1 ≤ s.re}` and holomorphic on
 {lean}`{s : ℂ | 1 < s.re}` satisfying $`\operatorname{LSeriesHasSum}(a, s, F(s))` for
 $`1 < \operatorname{re} s`. -/
@@ -151,7 +157,8 @@ theorem exists_continuousOn_LSeries_natLog {b : ℕ} (hb : 1 < b) {c : ℕ → �
 /-- *Unboundedness of ordered harmonic partial sums for {lean}`b`-adic block coefficients.* For an
 integer base $`b > 1` and a bounded real sequence $`c : \mathbb{N} \to \mathbb{R}` whose partial
 sums $`\sum_{k \in \operatorname{range} K} c(k)` are unbounded above, the real ordered harmonic
-partial sums `∑ n ∈ Icc 1 N, c (Nat.log b n) / n` are also unbounded above. -/
+partial sums {forward_lean}`∑ n ∈ Finset.Icc 1 N, (c : ℕ → ℝ) (Nat.log b n) / n` are also
+unbounded above. -/
 theorem unbounded_sum_Icc_natLog_div {b : ℕ} (hb : 1 < b) {c : ℕ → ℝ} {M : ℝ}
     (hc_bound : ∀ n, |c n| ≤ M) (hc_unb : ∀ B : ℝ, ∃ K : ℕ, B ≤ ∑ k ∈ Finset.range K, c k) :
     ∀ B : ℝ, ∃ N : ℕ, B ≤ ∑ n ∈ Finset.Icc 1 N, c (Nat.log b n) / (n : ℝ) := by

@@ -10,51 +10,55 @@ public import TauCeti.RingTheory.Polynomial.Monic.Squarefree
 import TauCeti.Algebra.LinearRecurrence.EvenConvolution
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.RingTheory.Polynomial.Monic.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic character sums over squarefree polynomials
 
-Let `K` be a finite field with `q` elements and quadratic character `χ`. This file evaluates the
-sums of `χ(d(x))`, of `χ(d(x)) ^ 2` and of `χ(d(x)) χ(d(y))` over the monic squarefree polynomials
-`d` of a given degree, at points `x ≠ y` of `K`:
+Let $`K` be a finite field with $`q` elements and quadratic character $`\chi`. This file evaluates
+the sums of $`\chi(d(x))`, of $`\chi(d(x))^2` and of $`\chi(d(x)) \chi(d(y))` over the monic
+squarefree polynomials $`d` of a given degree, at points $`x \ne y` of $`K`:
 
-* in odd characteristic, `∑_{deg d = n} χ(d(x))` is `1 - q` for even `n ≥ 2` and `0` for odd `n`;
-* `∑_{deg d = n + 2} χ(d(x)) ^ 2 + ∑_{deg d = n + 1} χ(d(x)) ^ 2 = q ^ (n + 2) - q ^ (n + 1)`,
+* in odd characteristic, $`\sum_{\deg d = n} \chi(d(x))` is $`1 - q` for even $`n \ge 2` and $`0`
+  for odd $`n`;
+* $`\sum_{\deg d = n + 2} \chi(d(x))^2 + \sum_{\deg d = n + 1} \chi(d(x))^2 = q^{n + 2} - q^{n + 1}`,
   in every characteristic;
-* in odd characteristic, `∑_{deg d = 2k} χ(d(x)) χ(d(y)) = k + 1 - qk` and
-  `∑_{deg d = 2k + 1} χ(d(x)) χ(d(y)) = qk - (k + 1)`.
+* in odd characteristic, $`\sum_{\deg d = 2k} \chi(d(x)) \chi(d(y)) = k + 1 - qk` and
+  $`\sum_{\deg d = 2k + 1} \chi(d(x)) \chi(d(y)) = qk - (k + 1)`.
 
-These are the correlations of the values of a squarefree binary form at the points of `ℙ¹(K)`
-which the moments of the Frobenius traces of hyperelliptic curves are made of
-(`TauCeti.sum_hyperellipticTrace_sq`).
+These are the correlations of the values of a squarefree binary form at the points of
+$`\mathbb{P}^1(K)` which the moments of the Frobenius traces of hyperelliptic curves are made of
+({name (scope := "TauCeti.AlgebraicGeometry.HyperellipticCurve.FrobeniusMoments")}`TauCeti.sum_hyperellipticTrace_sq`).
 
-Each weight `w(d)` above is multiplicative in `d`. Sorting the monic polynomials of degree `n` as
-`e ^ 2 * d` with `d` squarefree (`TauCeti.Polynomial.sum_monic_natDegree_eq_sum_mul_sum_squarefree`)
-gives
-`A_n = ∑_{j ≤ n/2} B_j S_{n - 2j}`, where `S`, `A` and `B` sum `w` over the squarefree monic and
-over all monic polynomials, and `w ^ 2` over all monic polynomials. The sums `A_n` and `B_j` are
-explicit, because the values of a monic polynomial of degree `n` at one point (`n ≥ 1`) or at two
-points (`n ≥ 2`) are equidistributed
-(`TauCeti.Polynomial.sum_comp_eval_monic_natDegree_eq_smul_sum`,
-`TauCeti.Polynomial.sum_comp_eval_eval_monic_natDegree_eq_smul_sum`). Since `B` is geometric with
-ratio `q` from a small index on, `A_{n+2} - q A_n` involves only two or three values of `S`, which
-gives a short recursion for `S` (`TauCeti.eq_add_sub_of_eq_sum`, `TauCeti.sub_mul_eq_of_eq_sum`,
-solved by `TauCeti.eq_add_mul_sub_of_add_four_eq` for the third sum). In odd characteristic, in the
-language of generating functions, `∑ S_n u ^ n` is `(1 - q u²) / (1 - u²)` for the first sum and
-`(1 - q u²) / ((1 + u) (1 - u²))` for the third.
+Each weight $`w(d)` above is multiplicative in $`d`. Sorting the monic polynomials of degree $`n` as
+$`e^2 \cdot d` with $`d` squarefree
+({name}`TauCeti.Polynomial.sum_monic_natDegree_eq_sum_mul_sum_squarefree`) gives
+$`A_n = \sum_{j \le n/2} B_j S_{n - 2j}`, where $`S`, $`A` and $`B` sum $`w` over the squarefree
+monic and over all monic polynomials, and $`w^2` over all monic polynomials. The sums $`A_n` and
+$`B_j` are explicit, because the values of a monic polynomial of degree $`n` at one point
+($`n \ge 1`) or at two points ($`n \ge 2`) are equidistributed
+({name}`TauCeti.Polynomial.sum_comp_eval_monic_natDegree_eq_smul_sum`,
+{name}`TauCeti.Polynomial.sum_comp_eval_eval_monic_natDegree_eq_smul_sum`). Since $`B` is geometric
+with ratio $`q` from a small index on, $`A_{n+2} - q A_n` involves only two or three values of $`S`,
+which gives a short recursion for $`S` ({name}`TauCeti.eq_add_sub_of_eq_sum`,
+{name}`TauCeti.sub_mul_eq_of_eq_sum`, solved by {name}`TauCeti.eq_add_mul_sub_of_add_four_eq` for
+the third sum). In odd characteristic, in the language of generating functions, $`\sum_n S_n u^n` is
+$`(1 - q u^2) / (1 - u^2)` for the first sum and $`(1 - q u^2) / ((1 + u) (1 - u^2))` for the third.
 
 ## Main results
 
-* `TauCeti.Polynomial.sum_quadraticChar_eval_sq_monic`: the sums of `χ(g(x)) ^ 2` over all monic
-  polynomials `g` of a positive degree.
-* `TauCeti.Polynomial.sum_quadraticChar_eval_monicSquarefree_of_even`,
-  `TauCeti.Polynomial.sum_quadraticChar_eval_monicSquarefree_of_odd`: the sums of `χ(d(x))`, in
-  odd characteristic.
-* `TauCeti.Polynomial.sum_quadraticChar_eval_sq_monicSquarefree_add`: the sums of `χ(d(x)) ^ 2`,
-  in every characteristic.
-* `TauCeti.Polynomial.sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul`,
-  `TauCeti.Polynomial.sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul_add_one`: the sums of
-  `χ(d(x)) χ(d(y))`, in odd characteristic.
+* {forward}`TauCeti.Polynomial.sum_quadraticChar_eval_sq_monic`: the sums of $`\chi(g(x))^2` over
+  all monic polynomials $`g` of a positive degree.
+* {forward}`TauCeti.Polynomial.sum_quadraticChar_eval_monicSquarefree_of_even`,
+  {forward}`TauCeti.Polynomial.sum_quadraticChar_eval_monicSquarefree_of_odd`: the sums of
+  $`\chi(d(x))`, in odd characteristic.
+* {forward}`TauCeti.Polynomial.sum_quadraticChar_eval_sq_monicSquarefree_add`: the sums of
+  $`\chi(d(x))^2`, in every characteristic.
+* {forward}`TauCeti.Polynomial.sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul`,
+  {forward}`TauCeti.Polynomial.sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul_add_one`: the
+  sums of $`\chi(d(x)) \chi(d(y))`, in odd characteristic.
 
 ## References
 
@@ -70,24 +74,25 @@ namespace TauCeti.Polynomial
 
 variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
 
-/-- **Monic polynomials not vanishing at a point.** Over a finite field `K` with `q` elements, the
-squares `χ(g(x)) ^ 2` sum to `q ^ n (q - 1)` over the monic polynomials `g` of degree `n + 1`, by
-equidistribution of `g(x)`. -/
+/-- *Monic polynomials not vanishing at a point.* Over a finite field {lean}`K` with $`q` elements,
+the squares $`\chi(g(x))^2` sum to $`q^n (q - 1)` over the monic polynomials $`g` of degree
+$`n + 1`, by equidistribution of $`g(x)`. -/
 theorem sum_quadraticChar_eval_sq_monic (x : K) (n : ℕ) :
     ∑ g ∈ (finite_setOf_monic_natDegree_eq K (n + 1)).toFinset, quadraticChar K (g.eval x) ^ 2 =
       (Fintype.card K : ℤ) ^ n * (Fintype.card K - 1) := by
   rw [sum_comp_eval_monic_natDegree_eq_smul_sum (by omega) x (quadraticChar K · ^ 2),
     TauCeti.sum_quadraticChar_sq, Nat.add_sub_cancel, nsmul_eq_mul, Nat.cast_pow]
 
-/-- The multiplicative weight `g ↦ χ(g(x))` on `K[X]`, for `χ` the quadratic character. -/
+/-- The multiplicative weight $`g \mapsto \chi(g(x))` on $`K[X]`, for $`\chi` the quadratic
+character. -/
 private noncomputable def quadraticCharEval (x : K) : K[X] →* ℤ :=
   (quadraticChar K).toMonoidHom.comp (evalRingHom x).toMonoidHom
 
 private theorem quadraticCharEval_apply (x : K) (g : K[X]) :
     quadraticCharEval x g = quadraticChar K (g.eval x) := (rfl)
 
-/-- The sums of `χ(d(x))` over the monic squarefree polynomials of degrees `2k + 1` and
-`2k + 2`. -/
+/-- The sums of $`\chi(d(x))` over the monic squarefree polynomials of degrees $`2k + 1` and
+$`2k + 2`. -/
 private theorem sum_quadraticChar_eval_monicSquarefree_aux (hK : ringChar K ≠ 2) (x : K)
     (k : ℕ) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K (2 * k + 1)).toFinset,
@@ -125,9 +130,9 @@ private theorem sum_quadraticChar_eval_monicSquarefree_aux (hK : ringChar K ≠ 
     rw [h₁, h₂, hrec, hrec, ih.1, ih.2, hA1, hA1, hA1, hA1]
     exact ⟨by ring, by ring⟩
 
-/-- **Sum of `χ(d(x))` over squarefree polynomials of even degree.** Over a finite field `K` of odd
-characteristic with `q` elements, the quadratic character of the value at `x` sums to `1 - q` over
-the monic squarefree polynomials of each even degree `n ≥ 2`. -/
+/-- *Sum of $`\chi(d(x))` over squarefree polynomials of even degree.* Over a finite field {lean}`K`
+of odd characteristic with $`q` elements, the quadratic character of the value at {lean}`x` sums to
+$`1 - q` over the monic squarefree polynomials of each even degree $`n \ge 2`. -/
 theorem sum_quadraticChar_eval_monicSquarefree_of_even (hK : ringChar K ≠ 2) (x : K) {n : ℕ}
     (hn : Even n) (hn0 : n ≠ 0) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K n).toFinset, quadraticChar K (d.eval x) =
@@ -137,19 +142,19 @@ theorem sum_quadraticChar_eval_monicSquarefree_of_even (hK : ringChar K ≠ 2) (
   rw [mul_add, mul_one]
   exact (sum_quadraticChar_eval_monicSquarefree_aux hK x k).2
 
-/-- **Sum of `χ(d(x))` over squarefree polynomials of odd degree.** Over a finite field `K` of odd
-characteristic, the quadratic character of the value at `x` sums to `0` over the monic squarefree
-polynomials of each odd degree. -/
+/-- *Sum of $`\chi(d(x))` over squarefree polynomials of odd degree.* Over a finite field {lean}`K`
+of odd characteristic, the quadratic character of the value at {lean}`x` sums to $`0` over the monic
+squarefree polynomials of each odd degree. -/
 theorem sum_quadraticChar_eval_monicSquarefree_of_odd (hK : ringChar K ≠ 2) (x : K) {n : ℕ}
     (hn : Odd n) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K n).toFinset, quadraticChar K (d.eval x) = 0 := by
   obtain ⟨k, rfl⟩ := hn
   exact (sum_quadraticChar_eval_monicSquarefree_aux hK x k).1
 
-/-- **Squarefree polynomials not vanishing at a point.** Over a finite field `K` with `q`
-elements, for `x : K`, the sums of `χ(d(x)) ^ 2`, which is `1` when `d(x) ≠ 0` and `0` otherwise,
-over the monic squarefree polynomials `d` of degrees `n + 2` and `n + 1` add up to
-`q ^ (n + 2) - q ^ (n + 1)`, the number of monic squarefree polynomials of degree `n + 2`. -/
+/-- *Squarefree polynomials not vanishing at a point.* Over a finite field {lean}`K` with $`q`
+elements, for $`x : K`, the sums of $`\chi(d(x))^2`, which is $`1` when $`d(x) \ne 0` and $`0`
+otherwise, over the monic squarefree polynomials $`d` of degrees $`n + 2` and $`n + 1` add up to
+$`q^{n + 2} - q^{n + 1}`, the number of monic squarefree polynomials of degree $`n + 2`. -/
 theorem sum_quadraticChar_eval_sq_monicSquarefree_add (x : K) (n : ℕ) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K (n + 2)).toFinset,
         quadraticChar K (d.eval x) ^ 2 +
@@ -198,8 +203,8 @@ theorem sum_quadraticChar_eval_sq_monicSquarefree_add (x : K) (n : ℕ) :
     rw [hrec (n + 2), hrec (n + 1), hA1, hA1, hA1, hA1]
     linear_combination ih.1
 
-/-- The closed forms of the sums of `χ(d(x)) χ(d(y))` over the monic squarefree polynomials of
-degrees `2k` and `2k + 1`. -/
+/-- The closed forms of the sums of $`\chi(d(x)) \chi(d(y))` over the monic squarefree polynomials
+of degrees $`2k` and $`2k + 1`. -/
 private theorem sum_quadraticChar_eval_mul_eval_monicSquarefree_aux (hK : ringChar K ≠ 2)
     {x y : K} (hxy : x ≠ y) (k : ℕ) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K (2 * k)).toFinset,
@@ -257,9 +262,9 @@ private theorem sum_quadraticChar_eval_mul_eval_monicSquarefree_aux (hK : ringCh
   rw [hS, hS, h0, h1, hS0, hS1]
   exact ⟨by linear_combination -(k : ℤ) * hS2, by linear_combination -(k : ℤ) * hS3⟩
 
-/-- **Correlation of `χ(d(x))` and `χ(d(y))` in even degree.** Over a finite field `K` of odd
-characteristic with `q` elements, for `x ≠ y`, the products `χ(d(x)) χ(d(y))` sum to `k + 1 - qk`
-over the monic squarefree polynomials `d` of degree `2k`. -/
+/-- *Correlation of $`\chi(d(x))` and $`\chi(d(y))` in even degree.* Over a finite field {lean}`K`
+of odd characteristic with $`q` elements, for $`x \ne y`, the products $`\chi(d(x)) \chi(d(y))` sum
+to $`k + 1 - qk` over the monic squarefree polynomials $`d` of degree $`2k`. -/
 theorem sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul (hK : ringChar K ≠ 2) {x y : K}
     (hxy : x ≠ y) (k : ℕ) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K (2 * k)).toFinset,
@@ -267,9 +272,9 @@ theorem sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul (hK : ringChar K
       k + 1 - Fintype.card K * k :=
   (sum_quadraticChar_eval_mul_eval_monicSquarefree_aux hK hxy k).1
 
-/-- **Correlation of `χ(d(x))` and `χ(d(y))` in odd degree.** Over a finite field `K` of odd
-characteristic with `q` elements, for `x ≠ y`, the products `χ(d(x)) χ(d(y))` sum to `qk - (k + 1)`
-over the monic squarefree polynomials `d` of degree `2k + 1`. -/
+/-- *Correlation of $`\chi(d(x))` and $`\chi(d(y))` in odd degree.* Over a finite field {lean}`K` of
+odd characteristic with $`q` elements, for $`x \ne y`, the products $`\chi(d(x)) \chi(d(y))` sum to
+$`qk - (k + 1)` over the monic squarefree polynomials $`d` of degree $`2k + 1`. -/
 theorem sum_quadraticChar_eval_mul_eval_monicSquarefree_two_mul_add_one (hK : ringChar K ≠ 2)
     {x y : K} (hxy : x ≠ y) (k : ℕ) :
     ∑ d ∈ (finite_monicSquarefreePolysOfDegree K (2 * k + 1)).toFinset,

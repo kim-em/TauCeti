@@ -13,31 +13,38 @@ import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
 import TauCeti.NumberTheory.LSeries.EulerProduct
 import TauCeti.NumberTheory.LSeries.RiemannZeta.EulerProduct
 
+set_option doc.verso true
+
 /-!
-# Dirichlet series of divisor counts with a `ζ(2s)` correction
+# Dirichlet series of divisor counts with a $`\zeta(2s)` correction
 
-On `Re s > 1`, the squared number of divisors has an absolutely convergent Dirichlet series
-with value `ζ(s)^4 / ζ(2s)`. The coefficient is zero at index zero, because `Nat.divisors 0` is
-empty. The quotient-form `LSeriesHasSum` endpoint and the multiplication-form identity are both
-provided. The factor `ζ(2s)` is the Euler correction relating the squared divisor counts to
-the fourth power of the Riemann zeta function: at each prime, the divisor-square series has
-local factor `(1 + X) / (1 - X)³`, rather than the factor `(1 - X)⁻⁴` of `ζ(s)⁴`.
+On $`\operatorname{Re} s > 1`, the squared number of divisors has an absolutely convergent Dirichlet
+series with value $`\zeta(s)^4 / \zeta(2s)`. The coefficient is zero at index zero, because
+{lean}`Nat.divisors 0` is empty. The quotient-form {name}`LSeriesHasSum` endpoint and the
+multiplication-form identity are both provided. The factor $`\zeta(2s)` is the Euler correction
+relating the squared divisor counts to the fourth power of the Riemann zeta function: at each prime,
+the divisor-square series has local factor $`(1 + X) / (1 - X)^3`, rather than the factor
+$`(1 - X)^{-4}` of $`\zeta(s)^4`.
 
-Likewise the divisor count `τ(n²)` of `n²` has an absolutely convergent Dirichlet series
-with value `ζ(s)^3 / ζ(2s)` on `Re s > 1`: since `τ(p^(2k)) = 2k + 1`, its local factor is
-`(1 + X) / (1 - X)² = (1 - X)⁻³ (1 - X²)`.
+Likewise the divisor count $`\tau(n^2)` of $`n^2` has an absolutely convergent Dirichlet series with
+value $`\zeta(s)^3 / \zeta(2s)` on $`\operatorname{Re} s > 1`: since $`\tau(p^{2k}) = 2k + 1`, its
+local factor is $`(1 + X) / (1 - X)^2 = (1 - X)^{-3} (1 - X^2)`.
 
 Both series are instances of the Euler-product comparison
-`TauCeti.LSeriesHasSum_riemannZeta_pow_div_riemannZeta_two_mul`.
+{name}`TauCeti.LSeriesHasSum_riemannZeta_pow_div_riemannZeta_two_mul`.
 
-The statements correspond to `zeta_pow_four_eq` and `zeta_pow_three_eq` in the PNT+ development.
+The statements correspond to the source's lemma expressing $`\zeta^4` and the source's lemma
+expressing $`\zeta^3` in the PNT+ development.
 
 ## References
 
 * Alex Kontorovich, Terence Tao and contributors, [Prime Number Theorem and More][PNTDivisorSquare],
-  `IwaniecKowalskiCh1.lean`, `zeta_pow_four_eq` and `zeta_pow_three_eq`.
+  [IwaniecKowalskiCh1.lean][IwaniecKowalskiCh1], the source's lemma expressing $`\zeta^4` and the
+  source's lemma expressing $`\zeta^3`.
 
 [PNTDivisorSquare]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/a90b1493fe9af9011c800856033c1ba7ac5fcc84/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
+
+[IwaniecKowalskiCh1]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/a90b1493fe9af9011c800856033c1ba7ac5fcc84/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
 -/
 
 public section
@@ -77,8 +84,8 @@ private theorem divisor_sq_local {s : ℂ} (hs : 1 < s.re) (p : Nat.Primes) :
     rfl
   simpa only [hterm] using (hasSum_succ_sq_mul_geometric_of_norm_lt_one hx).tsum_eq
 
-/-- The squared divisor count has Dirichlet series `ζ(s)^4 / ζ(2s)` on `Re s > 1`,
-including absolute convergence. -/
+/-- The squared divisor count has Dirichlet series $`\zeta(s)^4 / \zeta(2s)` on
+$`\operatorname{Re} s > 1`, including absolute convergence. -/
 theorem LSeriesHasSum_card_divisors_sq {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n : ℕ ↦ (n.divisors.card : ℂ) ^ 2) s
       (riemannZeta s ^ 4 / riemannZeta (2 * s)) := by
@@ -86,7 +93,8 @@ theorem LSeriesHasSum_card_divisors_sq {s : ℂ} (hs : 1 < s.re) :
     (fun {m n} _ _ hmn ↦ ?_) (divisor_sq_summable hs) (divisor_sq_local hs)
   simp only [hmn.card_divisors_mul, Nat.cast_mul, mul_pow]
 
-/-- The divisor-square Euler identity `ζ(s)^4 = ζ(2s) L(τ²,s)` on `Re s > 1`. -/
+/-- The divisor-square Euler identity $`\zeta(s)^4 = \zeta(2s) L(\tau^2,s)` on
+$`\operatorname{Re} s > 1`. -/
 theorem riemannZeta_pow_four_eq_mul_LSeries_divisor_sq {s : ℂ} (hs : 1 < s.re) :
     riemannZeta s ^ 4 = riemannZeta (2 * s) *
       _root_.LSeries (fun n : ℕ ↦ (n.divisors.card : ℂ) ^ 2) s :=
@@ -125,8 +133,8 @@ private theorem card_divisors_comp_sq_local {s : ℂ} (hs : 1 < s.re) (p : Nat.P
   simp only [hterm, (hasSum_affine_mul_geometric_of_norm_lt_one hx 2 1).tsum_eq]
   norm_num
 
-/-- The divisor count `τ(n²)` of `n²` has Dirichlet series `ζ(s)^3 / ζ(2s)` on `Re s > 1`,
-including absolute convergence. -/
+/-- The divisor count $`\tau(n^2)` of $`n^2` has Dirichlet series $`\zeta(s)^3 / \zeta(2s)` on
+$`\operatorname{Re} s > 1`, including absolute convergence. -/
 theorem LSeriesHasSum_card_divisors_comp_sq {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n : ℕ ↦ ((n ^ 2).divisors.card : ℂ)) s
       (riemannZeta s ^ 3 / riemannZeta (2 * s)) := by
@@ -134,7 +142,7 @@ theorem LSeriesHasSum_card_divisors_comp_sq {s : ℂ} (hs : 1 < s.re) :
     (fun {m n} _ _ hmn ↦ ?_) (card_divisors_comp_sq_summable hs) (card_divisors_comp_sq_local hs)
   simp only [mul_pow, (hmn.pow 2 2).card_divisors_mul, Nat.cast_mul]
 
-/-- The Euler identity `ζ(s)^3 = ζ(2s) L(τ(n²),s)` on `Re s > 1`. -/
+/-- The Euler identity $`\zeta(s)^3 = \zeta(2s) L(\tau(n^2),s)` on $`\operatorname{Re} s > 1`. -/
 theorem riemannZeta_pow_three_eq_mul_LSeries_card_divisors_comp_sq {s : ℂ} (hs : 1 < s.re) :
     riemannZeta s ^ 3 = riemannZeta (2 * s) *
       _root_.LSeries (fun n : ℕ ↦ ((n ^ 2).divisors.card : ℂ)) s :=

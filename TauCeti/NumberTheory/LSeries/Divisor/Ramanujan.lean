@@ -11,37 +11,47 @@ import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 import TauCeti.Analysis.SpecificLimits.GeomSumProduct
 import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
 import TauCeti.NumberTheory.LSeries.EulerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramanujan's four-shift identity
 
-For `α, β ∈ ℂ` and `Re s > max(1, 1 + Re α, 1 + Re β, 1 + Re(α + β))`, the Dirichlet series of
-`σ_α(n) σ_β(n)` converges absolutely and
+For $`\alpha, \beta \in \mathbb{C}` and
+$`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \alpha, 1 + \operatorname{Re} \beta, 1 + \operatorname{Re}(\alpha + \beta))`,
+the Dirichlet series of $`\sigma_{\alpha}(n) \sigma_{\beta}(n)` converges absolutely and
 
-`∑ σ_α(n) σ_β(n) n^(-s) = ζ(s) ζ(s - α) ζ(s - β) ζ(s - α - β) / ζ(2s - α - β)`.
+$`\sum_n \sigma_\alpha(n) \sigma_\beta(n) n^{-s} = \zeta(s) \zeta(s - \alpha) \zeta(s - \beta) \zeta(s - \alpha - \beta) / \zeta(2s - \alpha - \beta)`.
 
-Absolute convergence follows from `‖σ_ν(n)‖ ≤ τ(n) n ^ max(Re ν, 0)` and the divisor bound
-`τ(n) = O(n ^ ε)`. Both sides are Euler products. With `X = p^(-s)`, `a = p^α` and `b = p^β`, the
-local factor of the left side at `p` is `∑_k S_a(k) S_b(k) Xᵏ`, where `S_a(k) = ∑_{i ≤ k} aⁱ`, and
-`TauCeti.hasSum_geom_sum_mul_geom_sum_mul_geometric` evaluates it as
-`(1 - a b X²) / ((1 - X) (1 - a X) (1 - b X) (1 - a b X))`; here `a X = p^(-(s - α))`,
-`b X = p^(-(s - β))`, `a b X = p^(-(s - α - β))` and `a b X² = p^(-(2s - α - β))`.
+Absolute convergence follows from
+$`\|\sigma_\nu(n)\| \le \tau(n) n^{\max(\operatorname{Re} \nu, 0)}` and the divisor bound
+$`\tau(n) = O(n^{\varepsilon})`. Both sides are Euler products. With $`X = p^{-s}`,
+$`a = p^{\alpha}` and $`b = p^{\beta}`, the local factor of the left side at $`p` is
+$`\sum_k S_a(k) S_b(k) X^k`, where $`S_a(k) = \sum_{i \le k} a^i`, and
+{name}`TauCeti.hasSum_geom_sum_mul_geom_sum_mul_geometric` evaluates it as
+$`(1 - a b X^2) / ((1 - X) (1 - a X) (1 - b X) (1 - a b X))`; here $`a X = p^{-(s - \alpha)}`,
+$`b X = p^{-(s - \beta)}`, $`a b X = p^{-(s - \alpha - \beta)}` and
+$`a b X^2 = p^{-(2s - \alpha - \beta)}`.
 
-At `α = β = 0` this is `∑ τ(n)² n^(-s) = ζ(s)⁴ / ζ(2s)`,
-`TauCeti.LSeriesHasSum_card_divisors_sq`.
+At $`\alpha = \beta = 0` this is $`\sum_n \tau(n)^2 n^{-s} = \zeta(s)^4 / \zeta(2s)`,
+{name (scope := "TauCeti.NumberTheory.LSeries.Divisor.Basic")}`TauCeti.LSeriesHasSum_card_divisors_sq`.
 
 ## Main results
 
-* `TauCeti.LSeries.LSeries_sigmaC_mul_sigmaC`: Ramanujan's identity, with absolute convergence.
+* {forward}`TauCeti.LSeries.LSeries_sigmaC_mul_sigmaC`: Ramanujan's identity, with absolute
+  convergence.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, (1.28).
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, Chapter I.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, (1.28).
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, Chapter I.
 * Alex Kontorovich, Terence Tao and contributors, [Prime Number Theorem and More][PNTRamanujan],
-  `IwaniecKowalskiCh1.lean`, `zeta_mul_zeta_mul_zeta_mul_zeta_eq`.
+  [IwaniecKowalskiCh1.lean][IwaniecKowalskiCh1], the project's four-zeta product lemma.
 
 [PNTRamanujan]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/301f8be/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
+
+[IwaniecKowalskiCh1]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/301f8be6c9860d0bf99f15670986593695abc95f/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
 -/
 
 public section
@@ -50,9 +60,10 @@ open ArithmeticFunction TauCeti.ArithmeticFunction
 
 namespace TauCeti.LSeries
 
-/-- The series of `σ_α(n) σ_β(n)` converges absolutely on the half-plane of Ramanujan's identity:
-there `Re s > 1 + ρ` with `ρ = max(Re α, 0) + max(Re β, 0)`, and the coefficients are
-`O(n ^ (ρ + 2ε))` for every `ε > 0`. -/
+/-- The series of $`\sigma_{\alpha}(n) \sigma_{\beta}(n)` converges absolutely on the half-plane of
+Ramanujan's identity: there $`\operatorname{Re} s > 1 + \rho` with
+$`\rho = \max(\operatorname{Re} \alpha, 0) + \max(\operatorname{Re} \beta, 0)`, and the coefficients
+are $`O(n^{\rho + 2\varepsilon})` for every $`\varepsilon > 0`. -/
 private theorem LSeriesSummable_sigmaC_mul_sigmaC {α β s : ℂ} (hs : 1 < s.re)
     (hα : 1 + α.re < s.re) (hβ : 1 + β.re < s.re) (hαβ : 1 + (α + β).re < s.re) :
     LSeriesSummable (fun n ↦ sigmaC α n * sigmaC β n) s := by
@@ -75,7 +86,7 @@ private theorem LSeriesSummable_sigmaC_mul_sigmaC {α β s : ℂ} (hs : 1 < s.re
     Real.rpow_add hn0, Real.rpow_add hn0, Real.rpow_add hn0]
   ring
 
-/-- The local factor of Ramanujan's identity at a prime `p`. -/
+/-- The local factor of Ramanujan's identity at a prime {lean}`p`. -/
 private theorem tsum_term_sigmaC_mul_sigmaC_prime_pow {α β s : ℂ} (hs : 0 < s.re)
     (hα : 0 < (s - α).re) (hβ : 0 < (s - β).re) (hαβ : 0 < (s - α - β).re) (p : Nat.Primes) :
     ∑' k : ℕ, _root_.LSeries.term (fun n ↦ sigmaC α n * sigmaC β n) s (p.val ^ k) =
@@ -101,9 +112,11 @@ private theorem tsum_term_sigmaC_mul_sigmaC_prime_pow {α β s : ℂ} (hs : 0 < 
   refine Eq.trans (tsum_congr fun k ↦ ?_) h.tsum_eq
   rw [term_pow _ p.prop.ne_zero, sigmaC_apply_prime_pow _ p.prop, sigmaC_apply_prime_pow _ p.prop]
 
-/-- **Ramanujan's four-shift identity.** For `α, β ∈ ℂ` and
-`Re s > max(1, 1 + Re α, 1 + Re β, 1 + Re(α + β))`, the series `∑ σ_α(n) σ_β(n) n^(-s)` converges
-absolutely and equals `ζ(s) ζ(s - α) ζ(s - β) ζ(s - α - β) / ζ(2s - α - β)`. -/
+/-- *Ramanujan's four-shift identity.* For $`\alpha, \beta \in \mathbb{C}` and
+$`\operatorname{Re} s > \max(1, 1 + \operatorname{Re} \alpha, 1 + \operatorname{Re} \beta, 1 + \operatorname{Re}(\alpha + \beta))`,
+the series $`\sum_n \sigma_\alpha(n) \sigma_\beta(n) n^{-s}` converges absolutely and equals
+$`\zeta(s) \zeta(s - \alpha) \zeta(s - \beta) \zeta(s - \alpha - \beta) / \zeta(2s - \alpha - \beta)`.
+-/
 theorem LSeries_sigmaC_mul_sigmaC {α β s : ℂ} (hs : 1 < s.re) (hα : 1 + α.re < s.re)
     (hβ : 1 + β.re < s.re) (hαβ : 1 + (α + β).re < s.re) :
     LSeriesSummable (fun n ↦ sigmaC α n * sigmaC β n) s ∧

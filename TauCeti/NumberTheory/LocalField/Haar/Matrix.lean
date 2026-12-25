@@ -8,19 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.NumberTheory.LocalField.Haar.Module
 import TauCeti.LinearAlgebra.Matrix.Kronecker.MulLeftMulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar change of variables on square matrices over a local field
 
-Let `E` be a nonarchimedean local field with normalized absolute value `|·|_E` and let `μ` be an
-additive Haar measure on the square matrices `Matrix n n E`. This file records the two
-substitutions on matrices that come from the group structure of `GL_n(E)` and from transposition:
-* for `A B : GL n E`, the substitution `x ↦ A x B` has Jacobian `|det A|_E ^ n * |det B|_E ^ n`
-  (`MeasureTheory.Measure.integral_comp_mul_mul_addHaar_of_isNonarchimedeanLocalField`), by the
-  Kronecker-product determinant `Matrix.det_mulLeft_comp_mulRight`;
-* transposition preserves `μ`
-  (`MeasureTheory.Measure.integral_comp_transpose_addHaar_of_isNonarchimedeanLocalField`), since
-  it is an involution, so its determinant squares to one.
+Let $`E` be a nonarchimedean local field with normalized absolute value $`|\cdot|_E` and let $`\mu`
+be an additive Haar measure on the square matrices {forward_lean}`Matrix n n E`. This file records
+the two substitutions on matrices that come from the group structure of $`\operatorname{GL}_n(E)`
+and from transposition:
+* for $`A, B \in \operatorname{GL}_n(E)`, the substitution $`x \mapsto A x B` has Jacobian
+  $`|\det A|_E^n \cdot |\det B|_E^n`
+  ({forward}`MeasureTheory.Measure.integral_comp_mul_mul_addHaar_of_isNonarchimedeanLocalField`), by
+  the Kronecker-product determinant {name}`Matrix.det_mulLeft_comp_mulRight`;
+* transposition preserves $`\mu`
+  ({forward}`MeasureTheory.Measure.integral_comp_transpose_addHaar_of_isNonarchimedeanLocalField`),
+  since it is an involution, so its determinant squares to one.
 -/
 
 public section
@@ -35,8 +40,9 @@ variable {E n F : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [IsNonarchimedeanLocalField E] [MeasurableSpace (Matrix n n E)] [BorelSpace (Matrix n n E)]
   [NormedAddCommGroup F] [NormedSpace ℝ F] (μ : Measure (Matrix n n E)) [μ.IsAddHaarMeasure]
 
-/-- **Two-sided multiplication change of variables** on `n × n` matrices over a local field:
-for `A B : GL n E`, `∫ f (A x B) dμ(x) = (|det A|_E ^ n * |det B|_E ^ n)⁻¹ ∫ f dμ`. -/
+/-- *Two-sided multiplication change of variables* on $`n \times n` matrices over a local field: for
+$`A, B \in \operatorname{GL}_n(E)`,
+$`\int f(A x B)\,d\mu(x) = (|\det A|_E^n \cdot |\det B|_E^n)^{-1} \int f\,d\mu`. -/
 theorem integral_comp_mul_mul_addHaar_of_isNonarchimedeanLocalField [Fintype n] [DecidableEq n]
     (A B : GL n E) (f : Matrix n n E → F) :
     ∫ x, f ((A : Matrix n n E) * x * B) ∂μ =
@@ -55,8 +61,8 @@ theorem integral_comp_mul_mul_addHaar_of_isNonarchimedeanLocalField [Fintype n] 
   rw [integral_comp_linearEquiv_addHaar_of_isNonarchimedeanLocalField μ T f, hdetT]
   simp
 
-/-- **Transposition preserves additive Haar measure** on `n × n` matrices over a local field:
-`∫ f xᵀ dμ(x) = ∫ f dμ`. -/
+/-- *Transposition preserves additive Haar measure* on $`n \times n` matrices over a local field:
+$`\int f(x^{\mathsf{T}})\,d\mu(x) = \int f\,d\mu`. -/
 theorem integral_comp_transpose_addHaar_of_isNonarchimedeanLocalField [Finite n]
     (f : Matrix n n E → F) :
     ∫ x, f xᵀ ∂μ = ∫ x, f x ∂μ := by

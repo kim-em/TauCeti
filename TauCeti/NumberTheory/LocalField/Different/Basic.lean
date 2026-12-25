@@ -8,51 +8,58 @@ module
 public import TauCeti.NumberTheory.LocalField.Unramified.Basic
 public import TauCeti.RingTheory.DedekindDomain.Different
 import TauCeti.FieldTheory.Separable.FractionRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different exponent of an extension of local fields
 
-Let `L/K` be a separable extension of nonarchimedean local fields whose valuations are
-compatible, in the sense of `ValuativeExtension K L`. The different ideal `𝔡(L/K)` of Mathlib's
-`differentIdeal 𝒪[K] 𝒪[L]` is a nonzero ideal of the discrete valuation ring `𝒪[L]`, hence a power
-of its maximal ideal. This file defines the exponent,
+Let $`L/K` be a separable extension of nonarchimedean local fields whose valuations are compatible,
+in the sense of {name}`ValuativeExtension` $`K` $`L`. The different ideal $`\mathfrak{d}(L/K)` of
+Mathlib's {name}`differentIdeal` $`\mathcal{O}[K]` $`\mathcal{O}[L]` is a nonzero ideal of the
+discrete valuation ring $`\mathcal{O}[L]`, hence a power of its maximal ideal. This file defines the
+exponent,
 
-`TauCeti.differentExponent K L : ℕ`,
+{forward}`TauCeti.differentExponent` $`K` $`L`, a natural number,
 
-so that `𝔡(L/K) = 𝓂[L] ^ d(L/K)`, and compares it with the ramification index `e = e(L/K)`:
+so that $`\mathfrak{d}(L/K) = \mathcal{m}[L]^d(L/K)`, and compares it with the ramification index
+$`e = e(L/K)`:
 
-* `e - 1 ≤ d(L/K)` always;
-* `d(L/K) = e - 1` exactly when `L/K` is tamely ramified (`TauCeti.IsTamelyRamified`), that is,
-  when the residue characteristic does not divide `e`;
-* `e ≤ d(L/K)` exactly when `L/K` is wildly ramified (`TauCeti.IsWildlyRamified`);
-* `d(L/K) = 0` exactly when `L/K` is unramified.
+* $`e - 1 \le d(L/K)` always;
+* $`d(L/K) = e - 1` exactly when $`L/K` is tamely ramified ({name}`TauCeti.IsTamelyRamified`), that
+  is, when the residue characteristic does not divide $`e`;
+* $`e \le d(L/K)` exactly when $`L/K` is wildly ramified ({name}`TauCeti.IsWildlyRamified`);
+* $`d(L/K) = 0` exactly when $`L/K` is unramified.
 
 These are the local form of Dedekind's different theorem. The residue fields of local fields are
-finite, so the residue extension is always separable and tameness is a condition on `e` alone.
+finite, so the residue extension is always separable and tameness is a condition on $`e` alone.
 
 ## Main definitions
 
-* `TauCeti.differentExponent`: the exponent `d(L/K)` of the maximal ideal of `𝒪[L]` in the
-  different ideal.
+* {forward}`TauCeti.differentExponent`: the exponent $`d(L/K)` of the maximal ideal of
+  $`\mathcal{O}[L]` in the different ideal.
 
 ## Main results
 
-* `TauCeti.isSeparable_fractionRing_integerRing`: separability of `L/K` in the form taken by
-  Mathlib's different ideal, on the fraction fields of `𝒪[K]` and `𝒪[L]`.
-* `TauCeti.pow_dvd_differentIdeal_iff_le_differentExponent`: the characteristic property,
-  `𝓂[L] ^ n ∣ 𝔡(L/K) ↔ n ≤ d(L/K)`.
-* `TauCeti.differentIdeal_eq_maximalIdeal_pow`: `𝔡(L/K) = 𝓂[L] ^ d(L/K)`.
-* `TauCeti.ramificationIndex_sub_one_le_differentExponent`: `e - 1 ≤ d(L/K)`.
-* `TauCeti.ramificationIndex_le_differentExponent_iff`: `e ≤ d(L/K)` exactly in the wild case.
-* `TauCeti.differentExponent_eq_ramificationIndex_sub_one_iff`: `d(L/K) = e - 1` exactly in the
-  tame case.
-* `TauCeti.differentExponent_eq_zero_iff` and `TauCeti.differentIdeal_eq_top_iff`: the different is
-  trivial exactly when `L/K` is unramified.
+* {forward}`TauCeti.isSeparable_fractionRing_integerRing`: separability of $`L/K` in the form taken
+  by Mathlib's different ideal, on the fraction fields of $`\mathcal{O}[K]` and $`\mathcal{O}[L]`.
+* {forward}`TauCeti.pow_dvd_differentIdeal_iff_le_differentExponent`: the characteristic property,
+  $`\mathcal{m}[L]^n \mid \mathfrak{d}(L/K) \leftrightarrow n \le d(L/K)`.
+* {forward}`TauCeti.differentIdeal_eq_maximalIdeal_pow`:
+  $`\mathfrak{d}(L/K) = \mathcal{m}[L]^d(L/K)`.
+* {forward}`TauCeti.ramificationIndex_sub_one_le_differentExponent`: $`e - 1 \le d(L/K)`.
+* {forward}`TauCeti.ramificationIndex_le_differentExponent_iff`: $`e \le d(L/K)` exactly in the wild
+  case.
+* {forward}`TauCeti.differentExponent_eq_ramificationIndex_sub_one_iff`: $`d(L/K) = e - 1` exactly
+  in the tame case.
+* {forward}`TauCeti.differentExponent_eq_zero_iff` and {forward}`TauCeti.differentIdeal_eq_top_iff`:
+  the different is trivial exactly when $`L/K` is unramified.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §6, Proposition 13.
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, Theorem 2.6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §6, Proposition 13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, Theorem 2.6.
 -/
 
 public section
@@ -70,37 +77,38 @@ section FractionRing
 
 attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_liftAlgebra
 
-/-- Separability of `L / K` transported to the canonical fraction fields of `𝒪[K]` and `𝒪[L]`,
-which is the form of the hypothesis taken by Mathlib's theory of the different ideal. -/
+/-- Separability of $`L / K` transported to the canonical fraction fields of $`\mathcal{O}[K]` and
+$`\mathcal{O}[L]`, which is the form of the hypothesis taken by Mathlib's theory of the different
+ideal. -/
 instance isSeparable_fractionRing_integerRing [Algebra.IsSeparable K L] :
     Algebra.IsSeparable (FractionRing 𝒪[K]) (FractionRing 𝒪[L]) :=
   isSeparable_fractionRing_of_isFractionRing 𝒪[K] 𝒪[L] K L
 
 end FractionRing
 
-/-- The different exponent `d(L/K)` of an extension of nonarchimedean local fields: the
-multiplicity of the maximal ideal of `𝒪[L]` in the different ideal `differentIdeal 𝒪[K] 𝒪[L]`.
-For `L/K` separable the different ideal is `𝓂[L] ^ d(L/K)`, by
-`differentIdeal_eq_maximalIdeal_pow`. -/
+/-- The different exponent $`d(L/K)` of an extension of nonarchimedean local fields: the
+multiplicity of the maximal ideal of $`\mathcal{O}[L]` in the different ideal
+{lean}`differentIdeal 𝒪[K] 𝒪[L]`. For $`L/K` separable the different ideal is
+$`\mathcal{m}[L]^d(L/K)`, by {forward}`differentIdeal_eq_maximalIdeal_pow`. -/
 def differentExponent : ℕ :=
   multiplicity 𝓂[L] (differentIdeal 𝒪[K] 𝒪[L])
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
-/-- The defining formula of `differentExponent`. -/
+/-- The defining formula of {name}`differentExponent`. -/
 theorem differentExponent_def :
     differentExponent K L = multiplicity 𝓂[L] (differentIdeal 𝒪[K] 𝒪[L]) := (rfl)
 
 variable [Algebra.IsSeparable K L]
 
-/-- **The characteristic property of the different exponent**: the `n`-th power of the maximal
-ideal of `𝒪[L]` divides the different ideal exactly when `n ≤ d(L/K)`. -/
+/-- *The characteristic property of the different exponent*: the {lean}`n`-th power of the maximal
+ideal of $`\mathcal{O}[L]` divides the different ideal exactly when $`n \le d(L/K)`. -/
 @[simp]
 theorem pow_dvd_differentIdeal_iff_le_differentExponent {n : ℕ} :
     𝓂[L] ^ n ∣ differentIdeal 𝒪[K] 𝒪[L] ↔ n ≤ differentExponent K L :=
   pow_dvd_differentIdeal_iff_le_multiplicity 𝒪[K] Ideal.IsPrime.ne_top'
 
 /-- The different ideal of a separable extension of nonarchimedean local fields is the
-`d(L/K)`-th power of the maximal ideal of `𝒪[L]`. -/
+$`d(L/K)`-th power of the maximal ideal of $`\mathcal{O}[L]`. -/
 theorem differentIdeal_eq_maximalIdeal_pow :
     differentIdeal 𝒪[K] 𝒪[L] = 𝓂[L] ^ differentExponent K L := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[L]
@@ -110,15 +118,15 @@ theorem differentIdeal_eq_maximalIdeal_pow :
   rw [differentExponent_def, hn, multiplicity_pow_self_of_prime
     (Ideal.prime_of_isPrime (IsDiscreteValuationRing.not_a_field 𝒪[L]) inferInstance)]
 
-/-- **The first half of Dedekind's different theorem**: `e(L/K) - 1 ≤ d(L/K)`. -/
+/-- *The first half of Dedekind's different theorem*: $`e(L/K) - 1 \le d(L/K)`. -/
 theorem ramificationIndex_sub_one_le_differentExponent :
     ramificationIndex K L - 1 ≤ differentExponent K L := by
   rw [ramificationIndex_eq_ramificationIdx]
   exact ramificationIdx_sub_one_le_multiplicity_differentIdeal 𝒪[K] 𝓂[L]
 
 attribute [local instance] Ideal.Quotient.field in
-/-- **The different exponent reaches the ramification index exactly in the wild case**:
-`e(L/K) ≤ d(L/K)` if and only if the residue characteristic divides `e(L/K)`. -/
+/-- *The different exponent reaches the ramification index exactly in the wild case*:
+$`e(L/K) \le d(L/K)` if and only if the residue characteristic divides $`e(L/K)`. -/
 @[simp]
 theorem ramificationIndex_le_differentExponent_iff :
     ramificationIndex K L ≤ differentExponent K L ↔ IsWildlyRamified K L := by
@@ -133,7 +141,7 @@ theorem ramificationIndex_le_differentExponent_iff :
   exact ringChar.spec 𝓀[K] _
 
 attribute [local instance] Ideal.Quotient.field in
-/-- **Dedekind's different theorem, the tame case**: `d(L/K) = e(L/K) - 1` exactly when `L/K` is
+/-- *Dedekind's different theorem, the tame case*: $`d(L/K) = e(L/K) - 1` exactly when $`L/K` is
 tamely ramified. -/
 @[simp]
 theorem differentExponent_eq_ramificationIndex_sub_one_iff :
@@ -146,8 +154,8 @@ theorem differentExponent_eq_ramificationIndex_sub_one_iff :
   simp only [this, true_and]
   exact (ringChar.spec 𝓀[K] _).not
 
-/-- **The different of a local extension is trivial exactly when the extension is
-unramified**: `d(L/K) = 0` if and only if `L/K` is unramified. -/
+/-- *The different of a local extension is trivial exactly when the extension is
+unramified*: $`d(L/K) = 0` if and only if $`L/K` is unramified. -/
 @[simp]
 theorem differentExponent_eq_zero_iff : differentExponent K L = 0 ↔ IsUnramified K L := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ?_⟩

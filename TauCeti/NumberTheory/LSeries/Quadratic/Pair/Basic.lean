@@ -8,30 +8,33 @@ module
 public import TauCeti.Data.Nat.GCD
 public import TauCeti.NumberTheory.LSeries.Zeta.Mul
 public import TauCeti.NumberTheory.DirichletCharacter.ArithmeticFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Four-factor coefficients for a pair of Dirichlet characters
 
-`DirichletCharacter.zetaMulPairCoeffs` is defined for arbitrary characters. Its coefficients
-are multiplicative and its L-series is the four-factor product on `Re s > 1`.
-For quadratic characters `χ` and `ψ`, possibly of different levels, the product
-`ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` has nonnegative real Dirichlet coefficients.
-The fourth factor is the L-function of the product character at the least common multiple
-of the levels, not of its primitive character. Its Euler factors at primes dividing that
-least common multiple are trivial.
-No primitivity, nontriviality, or distinctness assumption is needed.
+{forward}`DirichletCharacter.zetaMulPairCoeffs` is defined for arbitrary characters. Its
+coefficients are multiplicative and its L-series is the four-factor product on
+$`\operatorname{Re} s > 1`. For quadratic characters $`\chi` and $`\psi`, possibly of different
+levels, the product $`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` (with $`\chi\psi` given by
+{name}`DirichletCharacter.mul`) has nonnegative real Dirichlet coefficients. The fourth factor is
+the L-function of the product character at the least common multiple of the levels, not of its
+primitive character. Its Euler factors at primes dividing that least common multiple are trivial. No
+primitivity, nontriviality, or distinctness assumption is needed.
 
-The local argument pairs `ζ * χ` with its twist by `ψ`. If `χ(p) = -1`, the first factor
-vanishes at odd powers of `p`, and twisting its even-power coefficients preserves positivity.
-Interchange the characters when `ψ(p) = -1`. In the remaining cases all four local character
-values are nonnegative. Multiplicativity then gives positivity at every integer.
+The local argument pairs $`\zeta \cdot \chi` with its twist by $`\psi`. If $`\chi(p) = -1`, the
+first factor vanishes at odd powers of $`p`, and twisting its even-power coefficients preserves
+positivity. Interchange the characters when $`\psi(p) = -1`. In the remaining cases all four local
+character values are nonnegative. Multiplicativity then gives positivity at every integer.
 
 This is the coefficient positivity used in the two-character argument for Siegel's theorem;
 no uniform lower bound or zero-free estimate is asserted here.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, chapter on Siegel's theorem.
+* H. Davenport, _Multiplicative Number Theory_, chapter on Siegel's theorem.
 -/
 
 public section
@@ -43,13 +46,13 @@ namespace DirichletCharacter
 
 variable {M N : ℕ}
 
-/-- The Dirichlet coefficients of `ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)`, with the product
+/-- The Dirichlet coefficients of $`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)`, with the product
 character at the least common multiple of the two levels. -/
 noncomputable def zetaMulPairCoeffs (χ : DirichletCharacter ℂ M)
     (ψ : DirichletCharacter ℂ N) : ArithmeticFunction ℂ :=
   (χ.zetaMul * toArithmeticFunction (ψ ·)) * toArithmeticFunction (χ.mul ψ ·)
 
-/-- The four Dirichlet-convolution factors defining `zetaMulPairCoeffs`. -/
+/-- The four Dirichlet-convolution factors defining {name}`zetaMulPairCoeffs`. -/
 theorem zetaMulPairCoeffs_def (χ : DirichletCharacter ℂ M) (ψ : DirichletCharacter ℂ N) :
     χ.zetaMulPairCoeffs ψ =
       (χ.zetaMul * toArithmeticFunction (ψ ·)) * toArithmeticFunction (χ.mul ψ ·) := (rfl)
@@ -62,7 +65,7 @@ theorem zetaMulPairCoeffs_eq_zetaMul_mul_pmul (χ : DirichletCharacter ℂ M)
     ArithmeticFunction.pmul_zeta, toArithmeticFunction_mul,
     ArithmeticFunction.pmul_comm (toArithmeticFunction (ψ ·)), mul_assoc]
 
-/-- The prime-power coefficients are the convolution of `zetaMul` with its character twist. -/
+/-- The prime-power coefficients are the convolution of {name}`zetaMul` with its character twist. -/
 theorem zetaMulPairCoeffs_prime_pow (χ : DirichletCharacter ℂ M)
     (ψ : DirichletCharacter ℂ N) {p : ℕ} (hp : p.Prime) (k : ℕ) :
     χ.zetaMulPairCoeffs ψ (p ^ k) = ∑ i ∈ Finset.range (k + 1),
@@ -88,7 +91,7 @@ theorem zetaMulPairCoeffs_comm (χ : DirichletCharacter ℂ M) (ψ : DirichletCh
   (χ.isMultiplicative_zetaMul.mul ψ.isMultiplicative_toArithmeticFunction).mul
     (χ.mul ψ).isMultiplicative_toArithmeticFunction
 
-/-- The coefficient at `1` of the four-factor product is `1`. -/
+/-- The coefficient at $`1` of the four-factor product is $`1`. -/
 @[simp] theorem zetaMulPairCoeffs_one (χ : DirichletCharacter ℂ M)
     (ψ : DirichletCharacter ℂ N) : χ.zetaMulPairCoeffs ψ 1 = 1 :=
   (χ.isMultiplicative_zetaMulPairCoeffs ψ).map_one
@@ -133,8 +136,9 @@ theorem zetaMulPairCoeffs_prime_pow_nonneg {χ : DirichletCharacter ℂ M}
   exact mul_nonneg (zetaMul_nonneg hχsq _)
     (mul_nonneg (pow_nonneg hψ0 _) (zetaMul_nonneg hχsq _))
 
-/-- All Dirichlet coefficients of `ζ(s) L(s, χ) L(s, ψ) L(s, χ.mul ψ)` are nonnegative
-real numbers for quadratic characters, without any conductor or distinctness restriction. -/
+/-- All Dirichlet coefficients of $`\zeta(s) L(s, \chi) L(s, \psi) L(s, \chi\psi)` (with $`\chi\psi`
+given by {name}`DirichletCharacter.mul`) are nonnegative real numbers for quadratic characters,
+without any conductor or distinctness restriction. -/
 theorem zetaMulPairCoeffs_nonneg {χ : DirichletCharacter ℂ M}
     {ψ : DirichletCharacter ℂ N} (hχ : χ.IsQuadratic) (hψ : ψ.IsQuadratic) (n : ℕ) :
     0 ≤ χ.zetaMulPairCoeffs ψ n := by
@@ -144,9 +148,9 @@ theorem zetaMulPairCoeffs_nonneg {χ : DirichletCharacter ℂ M}
   exact Finset.prod_nonneg fun p hp ↦
     zetaMulPairCoeffs_prime_pow_nonneg hχ hψ (Nat.prime_of_mem_primeFactors hp) _
 
-/-- On `Re s > 1` the four-factor product is the absolutely convergent Dirichlet series
-of `zetaMulPairCoeffs`. The fourth L-function is `(χ.mul ψ).LFunction` at level
-`Nat.lcm M N`, not the L-function of its primitive character. -/
+/-- On $`\operatorname{Re} s > 1` the four-factor product is the absolutely convergent Dirichlet
+series of {name}`zetaMulPairCoeffs`. The fourth L-function is {lean}`(χ.mul ψ).LFunction` at level
+{lean}`Nat.lcm M N`, not the L-function of its primitive character. -/
 theorem LSeriesHasSum_zetaMulPairCoeffs [NeZero M] [NeZero N]
     (χ : DirichletCharacter ℂ M) (ψ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (χ.zetaMulPairCoeffs ψ) s

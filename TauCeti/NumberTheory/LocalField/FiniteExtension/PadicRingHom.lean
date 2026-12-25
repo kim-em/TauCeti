@@ -11,41 +11,46 @@ import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Topology.Algebra.Group.Neighborhood
 import TauCeti.NumberTheory.Padics.FractionField
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ring homomorphisms between finite extensions of `ℚ_[p]`
+# Ring homomorphisms between finite extensions of $`\mathbb{Q}_p`
 
-Let `K` and `K'` be finite extensions of `ℚ_[p]`. This file shows that every ring homomorphism
-`f : K →+* K'` is continuous and `ℚ_[p]`-linear, with no hypothesis on `f`. In particular a ring
-isomorphism between finite extensions of `ℚ_[p]` is the same thing as an isomorphism of
-`ℚ_[p]`-algebras, and as a continuous ring isomorphism, and `ℚ_[p]` has no ring endomorphism
-other than the identity.
+Let $`K` and $`K'` be finite extensions of $`\mathbb{Q}_p`. This file shows that every ring
+homomorphism $`f` from $`K` to $`K'` is continuous and $`\mathbb{Q}_p`-linear, with no hypothesis on
+$`f`. In particular a ring isomorphism between finite extensions of $`\mathbb{Q}_p` is the same
+thing as an isomorphism of $`\mathbb{Q}_p`-algebras, and as a continuous ring isomorphism, and
+$`\mathbb{Q}_p` has no ring endomorphism other than the identity.
 
-The argument is by divisibility of values. A principal unit `1 + p x` of `K`, `x` integral, is an
-`n`-th power for every `n` prime to `p`, so `f (1 + p x)` has `n`-th roots in `K'` for arbitrarily
-large `n`. Its normalized valuation is then divisible by arbitrarily large integers, hence zero,
-so `f (1 + p x)` is a unit of `𝒪[K']` and `p · f x` is integral. Thus `f` maps `p ^ (k + 1) 𝒪[K]`
-into `p ^ k 𝒪[K']`, which is continuity at `0`. The two continuous ring homomorphisms
-`f ∘ algebraMap ℚ_[p] K` and `algebraMap ℚ_[p] K'` agree on the dense subfield `ℚ`, so they are
-equal.
+The argument is by divisibility of values. A principal unit $`1 + p x` of $`K`, $`x` integral, is an
+$`n`-th power for every $`n` prime to $`p`, so $`f(1 + p x)` has $`n`-th roots in $`K'` for
+arbitrarily large $`n`. Its normalized valuation is then divisible by arbitrarily large integers,
+hence zero, so $`f(1 + p x)` is a unit of $`\mathcal{O}[K']` and $`p \cdot f x` is integral. Thus
+$`f` maps $`p^{k + 1} \mathcal{O}[K]` into $`p^k \mathcal{O}[K']`, which is continuity at $`0`. The
+two continuous ring homomorphisms $`f \circ \operatorname{algebraMap}(\mathbb{Q}_p, K)` and
+$`\operatorname{algebraMap}(\mathbb{Q}_p, K')` agree on the dense subfield $`\mathbb{Q}`, so they
+are equal.
 
 ## Main results
 
-* `RingHom.valuation_residuePrime_mul_map_le_one`: a ring homomorphism `f : K →+* K'` sends an
-  integral `x` to an element with `p · f x` integral.
-* `RingHom.continuous_of_finitePadicExtension`: every ring homomorphism between finite extensions
-  of `ℚ_[p]` is continuous.
-* `RingHom.comp_algebraMap_of_finitePadicExtension`: every ring homomorphism between finite
-  extensions of `ℚ_[p]` is `ℚ_[p]`-linear.
-* `RingHom.toPadicAlgHom`: such a ring homomorphism, as a `ℚ_[p]`-algebra homomorphism.
-* `RingEquiv.toPadicAlgEquiv`: a ring isomorphism between finite extensions of `ℚ_[p]`, as a
-  `ℚ_[p]`-algebra isomorphism.
-* `TauCeti.FinitePadicExtension.subsingleton_ringHom`: the structure map is the only ring
-  homomorphism from `ℚ_[p]` to a finite extension of `ℚ_[p]`.
+* {forward}`RingHom.valuation_residuePrime_mul_map_le_one`: a ring homomorphism $`f` from $`K` to
+  $`K'` sends an integral $`x` to an element with $`p \cdot f x` integral.
+* {forward}`RingHom.continuous_of_finitePadicExtension`: every ring homomorphism between finite
+  extensions of $`\mathbb{Q}_p` is continuous.
+* {forward}`RingHom.comp_algebraMap_of_finitePadicExtension`: every ring homomorphism between finite
+  extensions of $`\mathbb{Q}_p` is $`\mathbb{Q}_p`-linear.
+* {forward}`RingHom.toPadicAlgHom`: such a ring homomorphism, as a $`\mathbb{Q}_p`-algebra
+  homomorphism.
+* {forward}`RingEquiv.toPadicAlgEquiv`: a ring isomorphism between finite extensions of
+  $`\mathbb{Q}_p`, as a $`\mathbb{Q}_p`-algebra isomorphism.
+* {forward}`TauCeti.FinitePadicExtension.subsingleton_ringHom`: the structure map is the only ring
+  homomorphism from $`\mathbb{Q}_p` to a finite extension of $`\mathbb{Q}_p`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of number fields*, 2nd ed., footnote to
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of number fields_, 2nd ed., footnote to
   (12.2.7), where the argument is given for automorphisms.
 -/
 
@@ -70,8 +75,8 @@ private theorem one_add_residuePrime_mul_ne_zero {x : K} (hx : valuation K x ≤
     Valuation.map_one_add_of_lt _ (valuation_residuePrime_mul_lt_one hx)]
   exact one_ne_zero
 
-/-- In a finite extension of `ℚ_[p]`, a principal unit `1 + p x` with `x` integral is an `n`-th
-power for every `n` prime to `p`. -/
+/-- In a finite extension of $`\mathbb{Q}_p`, a principal unit $`1 + p x` with {lean}`x` integral is
+an {lean}`n`-th power for every {lean}`n` prime to {lean}`p`. -/
 private theorem exists_pow_eq_one_add_residuePrime_mul {x : K} (hx : valuation K x ≤ 1) {n : ℕ}
     (hn : ¬ p ∣ n) : ∃ b : Kˣ, (b : K) ^ n = 1 + p * x := by
   have hmem : Units.mk0 _ (one_add_residuePrime_mul_ne_zero (p := p) hx) ∈ unitFiltration K 1 := by
@@ -97,9 +102,9 @@ variable {p : ℕ} [Fact p.Prime]
   [FinitePadicExtension K p]
   {K' : Type*} [Field K'] [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K']
 
-/-- **Ring homomorphisms are bounded on integers.** For a ring homomorphism `f : K →+* K'` from a
-finite extension of `ℚ_[p]` to a nonarchimedean local field and an integral `x : K`, the element
-`p · f x` of `K'` is integral. -/
+/-- *Ring homomorphisms are bounded on integers.* For a ring homomorphism {lean}`f : K →+* K'` from
+a finite extension of $`\mathbb{Q}_p` to a nonarchimedean local field and an integral $`x : K`, the
+element $`p \cdot f x` of {lean}`K'` is integral. -/
 theorem valuation_residuePrime_mul_map_le_one (f : K →+* K') {x : K} (hx : valuation K x ≤ 1) :
     valuation K' ((p : K') * f x) ≤ 1 := by
   -- `f (1 + p x)` has `n`-th roots in `K'` for every `n = p N + 1`, so it is a unit.
@@ -119,7 +124,7 @@ variable [FinitePadicExtension K' p]
 
 variable (p) in
 include p in
-/-- **Automatic continuity.** Every ring homomorphism between finite extensions of `ℚ_[p]` is
+/-- *Automatic continuity.* Every ring homomorphism between finite extensions of $`\mathbb{Q}_p` is
 continuous. -/
 theorem continuous_of_finitePadicExtension (f : K →+* K') : Continuous f := by
   refine continuous_of_continuousAt_zero f ?_
@@ -142,8 +147,8 @@ theorem continuous_of_finitePadicExtension (f : K →+* K') : Continuous f := by
   exact (mul_le_of_le_one_right zero_le
     (f.valuation_residuePrime_mul_map_le_one (p := p) hy)).trans_lt hk
 
-/-- **Ring homomorphisms are `ℚ_[p]`-linear.** Every ring homomorphism between finite extensions
-of `ℚ_[p]` commutes with the structure maps from `ℚ_[p]`. -/
+/-- *Ring homomorphisms are $`\mathbb{Q}_p`-linear.* Every ring homomorphism between finite
+extensions of $`\mathbb{Q}_p` commutes with the structure maps from $`\mathbb{Q}_p`. -/
 theorem comp_algebraMap_of_finitePadicExtension (f : K →+* K') :
     f.comp (algebraMap ℚ_[p] K) = algebraMap ℚ_[p] K' :=
   Padic.ringHom_ext_of_continuous
@@ -151,8 +156,8 @@ theorem comp_algebraMap_of_finitePadicExtension (f : K →+* K') :
       (continuous_algebraMap_of_valuativeExtension ℚ_[p] K))
     (continuous_algebraMap_of_valuativeExtension ℚ_[p] K')
 
-/-- A ring homomorphism between finite extensions of `ℚ_[p]`, as a homomorphism of
-`ℚ_[p]`-algebras. -/
+/-- A ring homomorphism between finite extensions of $`\mathbb{Q}_p`, as a homomorphism of
+$`\mathbb{Q}_p`-algebras. -/
 def toPadicAlgHom (f : K →+* K') : K →ₐ[ℚ_[p]] K' where
   __ := f
   commutes' r := RingHom.congr_fun (comp_algebraMap_of_finitePadicExtension f) r
@@ -176,8 +181,8 @@ variable {p : ℕ} [Fact p.Prime]
   {K' : Type*} [Field K'] [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K']
   [FinitePadicExtension K' p]
 
-/-- A ring isomorphism between finite extensions of `ℚ_[p]`, as an isomorphism of
-`ℚ_[p]`-algebras. -/
+/-- A ring isomorphism between finite extensions of $`\mathbb{Q}_p`, as an isomorphism of
+$`\mathbb{Q}_p`-algebras. -/
 noncomputable def toPadicAlgEquiv (f : K ≃+* K') : K ≃ₐ[ℚ_[p]] K' :=
   AlgEquiv.ofCommutes f fun r ↦
     RingHom.congr_fun (RingHom.comp_algebraMap_of_finitePadicExtension (f : K →+* K')) r
@@ -198,8 +203,8 @@ variable {p : ℕ} [Fact p.Prime]
   {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [FinitePadicExtension K p]
 
-/-- The structure map is the only ring homomorphism from `ℚ_[p]` to a finite extension of
-`ℚ_[p]`. In particular `ℚ_[p]` has no ring endomorphism other than the identity. -/
+/-- The structure map is the only ring homomorphism from $`\mathbb{Q}_p` to a finite extension of
+$`\mathbb{Q}_p`. In particular $`\mathbb{Q}_p` has no ring endomorphism other than the identity. -/
 instance subsingleton_ringHom : Subsingleton (ℚ_[p] →+* K) where
   allEq f g := by
     have hf := RingHom.comp_algebraMap_of_finitePadicExtension (p := p) (K := ℚ_[p]) f

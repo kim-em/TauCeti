@@ -10,40 +10,48 @@ public import Mathlib.NumberTheory.LSeries.ZMod
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.UnitCircle
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.Basic
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values of Hurwitz zeta functions at `s = 0`, and periodic L-functions at nonpositive integers
+# Values of Hurwitz zeta functions at $`s = 0`, and periodic L-functions at nonpositive integers
 
-Mathlib's `HurwitzZeta.hurwitzZeta_neg_nat` evaluates `ζ(-k, x)` for `k ≥ 1` and `x ∈ [0, 1]` as
-`-Bₖ₊₁(x) / (k + 1)`. This file supplies the missing value at `s = 0`:
-`ζ(0, x) = 1 / 2 - x` for `x ∈ (0, 1]`. Together they give `ζ(-k, x) = -Bₖ₊₁(x) / (k + 1)` for
-every `k ≥ 0`, with representatives `x ∈ (0, 1]`. The endpoint `x = 0` must be excluded when
-`k = 0`: Mathlib's `hurwitzZeta` is a function on the circle, so `ζ(0, 0) = ζ(0, 1) = -1 / 2`,
-while `-B₁(0) = 1 / 2`.
+Mathlib's {name}`HurwitzZeta.hurwitzZeta_neg_nat` evaluates $`\zeta(-k, x)` for $`k \ge 1` and
+$`x \in [0, 1]` as $`-B_{k+1}(x) / (k + 1)`. This file supplies the missing value at $`s = 0`:
+$`\zeta(0, x) = 1 / 2 - x` for $`x \in (0, 1]`. Together they give
+$`\zeta(-k, x) = -B_{k+1}(x) / (k + 1)` for every $`k \ge 0`, with representatives $`x \in (0, 1]`.
+The endpoint $`x = 0` must be excluded when $`k = 0`: Mathlib's
+{forward_lean (ns := HurwitzZeta)}`hurwitzZeta` is a function on the circle, so
+$`\zeta(0, 0) = \zeta(0, 1) = -1 / 2`, while $`-B_1(0) = 1 / 2`.
 
-The even part of `ζ(0, x)` is known in Mathlib (`HurwitzZeta.hurwitzZetaEven_apply_zero`). The
-odd part is `sinZeta x 1 / π` by the functional equation, and
-`sinZeta x 1 = ∑ sin (2π n x) / n = π (1 / 2 - x)` is the conditionally convergent sawtooth
-series `Real.tendsto_sum_Icc_sin_mul_div`. The ordered limit is identified with the continued
-value by `TauCeti.LSeries.eq_of_tendsto_sum_Icc_div`.
+The even part of $`\zeta(0, x)` is known in Mathlib
+({name}`HurwitzZeta.hurwitzZetaEven_apply_zero`). The odd part is
+{forward_lean (ns := HurwitzZeta)}`sinZeta x 1 / π` by the functional equation, and
+$`\operatorname{sinZeta}(x, 1) = \sum \sin(2\pi n x) / n = \pi (1 / 2 - x)` is the conditionally
+convergent sawtooth series {name}`Real.tendsto_sum_Icc_sin_mul_div`. The ordered limit is identified
+with the continued value by {name}`TauCeti.LSeries.eq_of_tendsto_sum_Icc_div`.
 
-Summing over residue classes, the L-function of any `ZMod N`-periodic function `Φ` at `-k` is
-`-Nᵏ / (k + 1) ∑ⱼ Φ(j) Bₖ₊₁(r(j) / N)` for every `k ≥ 0`, where the representative `r(j)` of `j`
-is taken in `{1, …, N}`, so that `r(0) = N`.
+Summing over residue classes, the L-function of any {forward_lean}`ZMod N`-periodic function $`\Phi`
+at $`-k` is $`-N^k / (k + 1) \sum_j \Phi(j) B_{k+1}(r(j) / N)` for every $`k \ge 0`, where the
+representative $`r(j)` of $`j` is taken in $`\{1, \ldots, N\}`, so that $`r(0) = N`.
 
 ## Main results
 
-* `HurwitzZeta.sinZeta_one_of_mem_Ioo`: `sinZeta x 1 = π (1 / 2 - x)` for `x ∈ (0, 1)`.
-* `HurwitzZeta.hurwitzZetaOdd_apply_zero_of_mem_Ioo`: `hurwitzZetaOdd x 0 = 1 / 2 - x` for
-  `x ∈ (0, 1)`.
-* `HurwitzZeta.hurwitzZeta_apply_zero_of_mem_Ioc`: `hurwitzZeta x 0 = 1 / 2 - x` for
-  `x ∈ (0, 1]`.
-* `HurwitzZeta.hurwitzZeta_neg_nat_of_mem_Ioc`: `ζ(-k, x) = -Bₖ₊₁(x) / (k + 1)` for every
-  natural `k` and `x ∈ (0, 1]`.
-* `ZMod.LFunction_neg_nat`: `L(Φ, -k) = -Nᵏ / (k + 1) ∑ⱼ Φ(j) Bₖ₊₁(r(j) / N)` for every
-  `Φ : ZMod N → ℂ` and natural `k`, with representatives `r(j) ∈ {1, …, N}`.
-* `ZMod.LFunction_single_neg_nat`: `L(δ_j, -k) = -(Nᵏ / (k + 1)) Bₖ₊₁(j / N)` for `k ≠ 0`, with
-  `0 ≤ j < N`.
+* {forward}`HurwitzZeta.sinZeta_one_of_mem_Ioo`: $`\operatorname{sinZeta}(x, 1) = \pi(1 / 2 - x)`
+  for $`x \in (0, 1)`.
+* {forward}`HurwitzZeta.hurwitzZetaOdd_apply_zero_of_mem_Ioo`:
+  $`\operatorname{hurwitzZetaOdd}(x, 0) = 1 / 2 - x` for $`x \in (0, 1)`.
+* {forward}`HurwitzZeta.hurwitzZeta_apply_zero_of_mem_Ioc`:
+  $`\operatorname{hurwitzZeta}(x, 0) = 1 / 2 - x` for $`x \in (0, 1]`.
+* {forward}`HurwitzZeta.hurwitzZeta_neg_nat_of_mem_Ioc`: $`\zeta(-k, x) = -B_{k+1}(x) / (k + 1)` for
+  every natural $`k` and $`x \in (0, 1]`.
+* {forward}`ZMod.LFunction_neg_nat`:
+  $`L(\Phi, -k) = -N^k / (k + 1) \sum_j \Phi(j) B_{k+1}(r(j) / N)` for every
+  {forward_lean (ns := ZMod)}`(Φ : ZMod N → ℂ)` and natural $`k`, with representatives
+  $`r(j) \in \{1, \ldots, N\}`.
+* {forward}`ZMod.LFunction_single_neg_nat`: $`L(\delta_j, -k) = -(N^k / (k + 1)) B_{k+1}(j / N)` for
+  $`k \ne 0`, with $`0 \le j < N`.
 -/
 
 public section
@@ -53,8 +61,8 @@ open scoped Real Topology
 
 namespace HurwitzZeta
 
-/-- **The sine zeta function at `s = 1`.** For `x ∈ (0, 1)`, the continued value of
-`∑ sin (2π n x) / n` is `π (1 / 2 - x)`. -/
+/-- *The sine zeta function at $`s = 1`.* For $`x \in (0, 1)`, the continued value of
+$`\sum \sin(2\pi n x) / n` is $`\pi (1 / 2 - x)`. -/
 theorem sinZeta_one_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo 0 1) :
     sinZeta x 1 = π * (1 / 2 - x) := by
   have hθ : 2 * π * x ∈ Ioo 0 (2 * π) :=
@@ -75,8 +83,8 @@ theorem sinZeta_one_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo 0 1) :
   push_cast
   ring
 
-/-- **The odd Hurwitz zeta function at `s = 0`.** For `x ∈ (0, 1)`,
-`hurwitzZetaOdd x 0 = 1 / 2 - x`. -/
+/-- *The odd Hurwitz zeta function at $`s = 0`.* For $`x \in (0, 1)`,
+{lean}`hurwitzZetaOdd x 0 = 1 / 2 - x`. -/
 theorem hurwitzZetaOdd_apply_zero_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo 0 1) :
     hurwitzZetaOdd x 0 = 1 / 2 - x := by
   have h := hurwitzZetaOdd_one_sub x (s := 1) fun n ↦ by
@@ -88,9 +96,10 @@ theorem hurwitzZetaOdd_apply_zero_of_mem_Ioo {x : ℝ} (hx : x ∈ Ioo 0 1) :
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp
 
-/-- **The Hurwitz zeta function at `s = 0`.** For `x ∈ (0, 1]`, `hurwitzZeta x 0 = 1 / 2 - x`.
-At `x = 1` this is `ζ(0) = -1 / 2`. The interval is the right one: Mathlib's `hurwitzZeta` is a
-function on the circle, so its value at `x = 0` is also `-1 / 2`. -/
+/-- *The Hurwitz zeta function at $`s = 0`.* For $`x \in (0, 1]`,
+{lean}`hurwitzZeta x 0 = 1 / 2 - x`. At $`x = 1` this is $`\zeta(0) = -1 / 2`. The interval is the
+right one: Mathlib's {name}`hurwitzZeta` is a function on the circle, so its value at $`x = 0` is
+also $`-1 / 2`. -/
 theorem hurwitzZeta_apply_zero_of_mem_Ioc {x : ℝ} (hx : x ∈ Ioc 0 1) :
     hurwitzZeta x 0 = 1 / 2 - x := by
   rcases hx.2.lt_or_eq with hx1 | rfl
@@ -104,10 +113,10 @@ theorem hurwitzZeta_apply_zero_of_mem_Ioc {x : ℝ} (hx : x ∈ Ioc 0 1) :
     push_cast
     ring
 
-/-- **Hurwitz zeta values at the nonpositive integers.** For every natural `k` and
-`x ∈ (0, 1]`, `ζ(-k, x) = -Bₖ₊₁(x) / (k + 1)`. Mathlib's `hurwitzZeta_neg_nat` gives this for
-`k ≠ 0` and `x ∈ [0, 1]`; the case `k = 0` is `hurwitzZeta_apply_zero_of_mem_Ioc`, where `x = 0`
-must be excluded. -/
+/-- *Hurwitz zeta values at the nonpositive integers.* For every natural {lean}`k` and
+$`x \in (0, 1]`, $`\zeta(-k, x) = -B_{k+1}(x) / (k + 1)`. Mathlib's {name}`hurwitzZeta_neg_nat`
+gives this for $`k \ne 0` and $`x \in [0, 1]`; the case $`k = 0` is
+{name}`hurwitzZeta_apply_zero_of_mem_Ioc`, where $`x = 0` must be excluded. -/
 theorem hurwitzZeta_neg_nat_of_mem_Ioc (k : ℕ) {x : ℝ} (hx : x ∈ Ioc 0 1) :
     hurwitzZeta x (-k) =
       -1 / (k + 1) * ((Polynomial.bernoulli (k + 1)).map (algebraMap ℚ ℂ)).eval (x : ℂ) := by
@@ -121,10 +130,10 @@ end HurwitzZeta
 
 namespace ZMod
 
-/-- **Periodic L-functions at the nonpositive integers.** For `Φ : ZMod N → ℂ` and every natural
-`k`, `L(Φ, -k) = -Nᵏ / (k + 1) ∑ⱼ Φ(j) Bₖ₊₁(r(j) / N)`, where `r(j) ∈ {1, …, N}` represents `j`.
-The representative `N` of the zero class is forced at `k = 0`, by
-`HurwitzZeta.hurwitzZeta_apply_zero_of_mem_Ioc`. -/
+/-- *Periodic L-functions at the nonpositive integers.* For {lean}`Φ : ZMod N → ℂ` and every natural
+{lean}`k`, $`L(\Phi, -k) = -N^k / (k + 1) \sum_j \Phi(j) B_{k+1}(r(j) / N)`, where
+$`r(j) \in \{1, \ldots, N\}` represents $`j`. The representative {lean}`N` of the zero class is
+forced at $`k = 0`, by {name}`HurwitzZeta.hurwitzZeta_apply_zero_of_mem_Ioc`. -/
 theorem LFunction_neg_nat {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ) (k : ℕ) :
     LFunction Φ (-k) = -(N : ℂ) ^ k / (k + 1) * ∑ j : ZMod N, Φ j *
       ((Polynomial.bernoulli (k + 1)).map (algebraMap ℚ ℂ)).eval
@@ -148,10 +157,10 @@ theorem LFunction_neg_nat {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ) (k : ℕ) :
   push_cast
   ring
 
-/-- **The `L`-function of a single residue class at a negative integer.** For `k ≠ 0`,
-`L(δ_j, -k) = -(Nᵏ / (k + 1)) Bₖ₊₁(j / N)`, where `0 ≤ j < N` represents `j`. The representative
-`N` of the zero class used by `LFunction_neg_nat` may be replaced by `0`, since
-`Bₖ₊₁(1) = Bₖ₊₁(0)` for `k + 1 ≠ 1`. -/
+/-- *The $`L`-function of a single residue class at a negative integer.* For $`k \ne 0`,
+$`L(\delta_j, -k) = -(N^k / (k + 1)) B_{k+1}(j / N)`, where $`0 \le j < N` represents {lean}`j`. The
+representative {lean}`N` of the zero class used by {name}`LFunction_neg_nat` may be replaced by
+$`0`, since $`B_{k+1}(1) = B_{k+1}(0)` for $`k + 1 \ne 1`. -/
 theorem LFunction_single_neg_nat {N : ℕ} [NeZero N] {k : ℕ} (hk : k ≠ 0) (j : ZMod N) :
     LFunction (Pi.single j 1) (-k) =
       -((N : ℂ) ^ k / (k + 1)) * (bernoulliFun (k + 1) (j.val / N) : ℝ) := by

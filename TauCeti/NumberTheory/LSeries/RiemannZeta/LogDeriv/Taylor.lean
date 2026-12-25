@@ -10,23 +10,27 @@ public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import Mathlib.NumberTheory.LSeries.Deriv
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.CoefficientBound
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet series of `Λ(n) (log n)^j`
+# The Dirichlet series of $`\Lambda(n) (\log n)^j`
 
-Right of the line `Re s = 1`, the Dirichlet series of `Λ(n) (log n)^j` is, up to the sign
-`(-1)^j`, the `j`th derivative of `−ζ′/ζ`. Writing `ζ(s) = ζ₁(s) / (s − 1)` with `ζ₁` entire
-splits it into the pole part `j! / (s − 1)^(j + 1)` and `(−1)^j` times the `j`th derivative of
-`−ζ₁′/ζ₁`, which is analytic near `s = 1`. This is the level-one case of the Taylor expansion of
-`−L′/L` for Dirichlet characters,
-`DirichletCharacter.negLogDerivTaylorCoeff_eq_pole_sub_iteratedDeriv_logDeriv_entireLFunction`.
+Right of the line $`\operatorname{Re} s = 1`, the Dirichlet series of $`\Lambda(n) (\log n)^j` is,
+up to the sign $`(-1)^j`, the $`j`th derivative of $`-\zeta'/\zeta`. Writing
+$`\zeta(s) = \zeta_1(s) / (s - 1)` with $`\zeta_1` entire splits it into the pole part
+$`j! / (s - 1)^{j + 1}` and $`(-1)^j` times the $`j`th derivative of $`-\zeta_1'/\zeta_1`, which is
+analytic near $`s = 1`. This is the level-one case of the Taylor expansion of $`-L'/L` for Dirichlet
+characters,
+{name}`DirichletCharacter.negLogDerivTaylorCoeff_eq_pole_sub_iteratedDeriv_logDeriv_entireLFunction`.
 
 ## Main results
 
-* `TauCeti.LSeriesSummable_logPowMul_vonMangoldt`: the Dirichlet series of `Λ(n) (log n)^j`
-  converges absolutely for `Re s > 1`.
-* `TauCeti.LSeries_logPowMul_vonMangoldt_eq`: for `Re s > 1`,
-  `∑ Λ(n) (log n)^j n^(−s) = j! / (s − 1)^(j + 1) − (−1)^j (ζ₁′/ζ₁)^(j)(s)`.
+* {forward}`TauCeti.LSeriesSummable_logPowMul_vonMangoldt`: the Dirichlet series of
+  $`\Lambda(n) (\log n)^j` converges absolutely for $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LSeries_logPowMul_vonMangoldt_eq`: for $`\operatorname{Re} s > 1`,
+  $`\sum \Lambda(n) (\log n)^j n^{-s} = \frac{j!}{(s - 1)^{j + 1}} - (-1)^j (\zeta_1'/\zeta_1)^{(j)}(s)`.
 -/
 
 public section
@@ -36,7 +40,8 @@ open scoped LSeries.notation
 
 namespace TauCeti
 
-/-- The Dirichlet series of `Λ(n) (log n)^j` converges absolutely for `Re s > 1`. -/
+/-- The Dirichlet series of $`\Lambda(n) (\log n)^j` converges absolutely for
+$`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_logPowMul_vonMangoldt (j : ℕ) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable (LSeries.logMul^[j] ↗Λ) s := by
   refine LSeriesSummable_of_abscissaOfAbsConv_lt_re ?_
@@ -46,9 +51,10 @@ theorem LSeriesSummable_logPowMul_vonMangoldt (j : ℕ) {s : ℂ} (hs : 1 < s.re
       LSeriesSummable_vonMangoldt (by rw [Complex.ofReal_re]; exact_mod_cast hy)
   exact hΛ.trans_lt (by exact_mod_cast hs)
 
-/-- For `Re s > 1`, the Dirichlet series of `Λ(n) (log n)^j` is `j! / (s - 1)^(j + 1)` minus
-`(-1)^j` times the `j`th derivative of `ζ₁′/ζ₁` at `s`. This is the level-one case of the
-Taylor expansion of `−L′/L` for Dirichlet characters. -/
+/-- For $`\operatorname{Re} s > 1`, the Dirichlet series of $`\Lambda(n) (\log n)^j` is
+$`j! / (s - 1)^{j + 1}` minus $`(-1)^j` times the {lean}`j`th derivative of $`\zeta_1'/\zeta_1` at
+{lean}`s`. This is the level-one case of the Taylor expansion of $`-L'/L` for Dirichlet characters.
+-/
 theorem LSeries_logPowMul_vonMangoldt_eq (j : ℕ) {s : ℂ} (hs : 1 < s.re) :
     LSeries (LSeries.logMul^[j] ↗Λ) s =
       j.factorial / (s - 1) ^ (j + 1) - (-1) ^ j * iteratedDeriv j (logDeriv riemannZeta₁) s := by

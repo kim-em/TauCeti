@@ -10,18 +10,20 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.ZeroFreeRegion.Modulus.Refin
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.Conductor
 
+set_option doc.verso true
+
 /-!
 # Non-depletion when a Jacobi exceptional term survives
 
-In a reduced class modulo `m`, the exceptional term of the prime count refined to `m * s`
+In a reduced class modulo $`m`, the exceptional term of the prime count refined to $`m \cdot s`
 can survive Jacobi averaging only if its character agrees with the Jacobi character on the
-kernel of reduction. It therefore cannot descend to `m`. By fine-level uniqueness, a coarse
+kernel of reduction. It therefore cannot descend to $`m`. By fine-level uniqueness, a coarse
 exceptional zero then lies below the fine cutoff, giving the full coarse prime-counting scale
 for large enough endpoints.
 
 This is the non-depletion argument in L. Alpöge's formalization of Dirichlet GRH
-(<https://github.com/leanprover-community/riemann-hypothesis>), for prime-counting estimates
-of the form in Gallagher, *A large sieve density estimate near σ = 1* (1970).
+({url}`https://github.com/leanprover-community/riemann-hypothesis`), for prime-counting estimates
+of the form in Gallagher, _A large sieve density estimate near σ = 1_ (1970).
 -/
 
 public section
@@ -30,10 +32,11 @@ namespace TauCeti
 
 open DirichletCharacter
 
-/-- If the exceptional Jacobi correction survives refinement from `m` to `m * s`, the coarse
-window has unit depletion factor at an endpoint `U` with `log(m * s) / c ≤ log U`.
-The fine character is real-valued as in the prime-count formula and the exceptional-pair
-hypothesis uses its complexification. Only uniqueness at the finer modulus is required. -/
+/-- If the exceptional Jacobi correction survives refinement from {lean}`m` to $`m \cdot s`, the
+coarse window has unit depletion factor at an endpoint {lean}`U` with
+$`\log(m \cdot s) / c \le \log U`. The fine character is real-valued as in the prime-count formula
+and the exceptional-pair hypothesis uses its complexification. Only uniqueness at the finer modulus
+is required. -/
 theorem one_le_gap_mul_log_of_jacobi_correction {m s : ℕ} [NeZero m] [NeZero s]
     (hs : Odd s) (hs₁ : s ≠ 1) (hsq : Squarefree s) (hsm : s.Coprime m)
     {χ : DirichletCharacter ℂ m} {ψ : DirichletCharacter ℝ (m * s)} {c γ β U : ℝ}

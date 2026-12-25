@@ -11,19 +11,24 @@ import TauCeti.NumberTheory.Padics.ContinuousMapLattice
 import TauCeti.NumberTheory.Padics.FractionField
 import TauCeti.Topology.Algebra.ContinuousMulEquiv
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the Iwasawa logarithm on local units
 
-Tensoring the principal units, written additively, with `ℚ_[p]` over `ℤ_[p]` gives the field `K`
-via the Iwasawa logarithm. The identification of principal units with the maximal pro-`p`
-quotient of the integral units gives the same linear equivalence for completed integral units.
+Tensoring the principal units, written additively, with $`\mathbb{Q}_p` over $`\mathbb{Z}_p` gives
+the field $`K` via the Iwasawa logarithm. The identification of principal units with the maximal
+pro-$`p` quotient of the integral units gives the same linear equivalence for completed integral
+units.
 
 ## Main results
 
-* `TauCeti.principalUnitIwasawaLogBaseChangeEquiv` is the base-changed principal-unit logarithm.
-* `TauCeti.integralUnitIwasawaLogBaseChangeEquiv` is the corresponding equivalence on completed
-  integral units.
+* {forward}`TauCeti.principalUnitIwasawaLogBaseChangeEquiv` is the base-changed principal-unit
+  logarithm.
+* {forward}`TauCeti.integralUnitIwasawaLogBaseChangeEquiv` is the corresponding equivalence on
+  completed integral units.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 
-/-- The principal-unit logarithm identifies `K` with the base change of the additive principal
-units from `ℤ_[p]` to `ℚ_[p]`. -/
+/-- The principal-unit logarithm identifies {lean}`K` with the base change of the additive principal
+units from $`\mathbb{Z}_p` to $`\mathbb{Q}_p`. -/
 theorem isBaseChange_principalUnitIwasawaLog :
     let _ := charP_residueField K p
     let _ := Module.compHom K (algebraMap ℤ_[p] ℚ_[p])
@@ -124,9 +129,9 @@ private theorem completedUnitsLinearEquiv_apply [CharP 𝓀[K] p]
     ContinuousAddEquiv.coe_toAddEquiv, ContinuousMulEquiv.toAdditive_apply, toMul_ofMul]
 
 variable (K) in
-/-- The pro-`p` completion of the integral units, tensored with `ℚ_[p]`, is identified with the
-field by the Iwasawa logarithm. The inverse of the canonical comparison with principal units
-provides the representative used by the logarithm. -/
+/-- The pro-{lean}`p` completion of the integral units, tensored with $`\mathbb{Q}_p`, is identified
+with the field by the Iwasawa logarithm. The inverse of the canonical comparison with principal
+units provides the representative used by the logarithm. -/
 noncomputable def integralUnitIwasawaLogBaseChangeEquiv :
     letI := IsProP.module (p := p) (A := maximalProPQuotient p (unitFiltration K 0))
       isProP_maximalProPQuotient
@@ -139,7 +144,7 @@ noncomputable def integralUnitIwasawaLogBaseChangeEquiv :
 
 variable (K) in
 /-- The rationalized logarithm of the class of an integral unit is its original logarithm,
-extended `ℚ_[p]`-linearly. -/
+extended $`\mathbb{Q}_p`-linearly. -/
 theorem integralUnitIwasawaLogBaseChangeEquiv_tmul_mk
     (a : ℚ_[p]) (u : unitFiltration K 0) :
     let _ := IsProP.module (p := p) (A := maximalProPQuotient p (unitFiltration K 0))

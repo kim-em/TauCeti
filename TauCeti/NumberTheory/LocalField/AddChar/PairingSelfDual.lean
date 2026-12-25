@@ -14,50 +14,57 @@ import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.NumberTheory.LocalField.Haar.Module
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The self-dual measure of a pairing over a nonarchimedean local field
 
-Let `F` be a nonarchimedean local field with an additive character `ψ`, and let `B` be a bilinear
-form on a finite-dimensional `F`-vector space `W` with its module topology. In the coordinates of a
-basis `b` of `W`, take the product of the scalar self-dual measures `ψ.selfDualMeasure` and scale
-it by `|det G_b|^(1/2)`, where `G_b` is the Gram matrix of `B` in `b` and `|·|` is the normalized
-absolute value of `F`. The result does not depend on `b`
-(`AddChar.pairingSelfDualMeasure_eq_smul_map`): changing the basis by a matrix `P` scales the
-product of copies of a Haar measure on `F` in the coordinates by `|det P|⁻¹`
-(`MeasureTheory.Measure.map_equivFun_symm_eq_smul`) and the Gram determinant by `det P ^ 2`. It is
-the **self-dual measure** `AddChar.pairingSelfDualMeasure ψ B` of `(W, B)`.
+Let $`F` be a nonarchimedean local field with an additive character $`\psi`, and let $`B` be a
+bilinear form on a finite-dimensional $`F`-vector space $`W` with its module topology. In the
+coordinates of a basis $`b` of $`W`, take the product of the scalar self-dual measures
+{forward}`AddChar.selfDualMeasure` of ψ and scale it by $`|\det G_b|^{1/2}`, where $`G_b` is the
+Gram matrix of $`B` in $`b` and $`|\cdot|` is the normalized absolute value of $`F`. The result does
+not depend on $`b` ({forward}`AddChar.pairingSelfDualMeasure_eq_smul_map`): changing the basis by a
+matrix $`P` scales the product of copies of a Haar measure on $`F` in the coordinates by
+$`|\det P|^{-1}` ({name}`MeasureTheory.Measure.map_equivFun_symm_eq_smul`) and the Gram determinant
+by $`\det P^2`. It is the *self-dual measure* $`\operatorname{pairingSelfDualMeasure}(\psi, B)` of
+$`(W, B)`.
 
-For nondegenerate `B` with `B`-dual basis `c` of `b`, `B x y = ∑ᵢ xᵢ yᵢ` with `xᵢ` the coordinates
-of `x` in `c` and `yᵢ` those of `y` in `b` (`LinearMap.BilinForm.apply_eq_sum_equivFun_dualBasis`).
-So the transform `f̂ (y) = ∫ ψ (-B x y) f x dx` for the self-dual measure, read in the coordinates
-of `b`, is `|det G_b|^(-1/2)` times the dot-product transform on `F^ι` of `f` read in the
-coordinates of `c` (`AddChar.fourierIntegral_pairingSelfDualMeasure_equivFun_symm`). With this
-constant, for a continuous nontrivial character `ψ : F → Circle`, the transforms for `B` and for
-`B.flip` are inverse to each other up to `x ↦ -x` on locally constant compactly supported
-functions (`AddChar.fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure`). For the dot
-product on `F^ι` the self-dual measure is the product of the scalar ones
-(`AddChar.pairingSelfDualMeasure_dotProductBilin`).
+For nondegenerate $`B` with $`B`-dual basis $`c` of $`b`, $`B(x, y) = \sum_i x_i y_i` with $`x_i`
+the coordinates of $`x` in $`c` and $`y_i` those of $`y` in $`b`
+({name}`LinearMap.BilinForm.apply_eq_sum_equivFun_dualBasis`). So the transform
+$`\hat{f}(y) = \int \psi(-B(x, y)) f(x) \, dx` for the self-dual measure, read in the coordinates of
+$`b`, is $`|\det G_b|^{-1/2}` times the dot-product transform on $`F^{\iota}` of $`f` read in the
+coordinates of $`c` ({forward}`AddChar.fourierIntegral_pairingSelfDualMeasure_equivFun_symm`). With
+this constant, for a continuous nontrivial character $`\psi : F \to \operatorname{Circle}`, the
+transforms for $`B` and for {name}`LinearMap.flip` of B are inverse to each other up to
+$`x \mapsto -x` on locally constant compactly supported functions
+({forward}`AddChar.fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure`). For the dot
+product on $`F^{\iota}` the self-dual measure is the product of the scalar ones
+({forward}`AddChar.pairingSelfDualMeasure_dotProductBilin`).
 
 ## Main definitions
 
-* `AddChar.pairingSelfDualMeasure`: the self-dual measure of a bilinear form for `ψ`.
+* {forward}`AddChar.pairingSelfDualMeasure`: the self-dual measure of a bilinear form for $`\psi`.
 
 ## Main results
 
-* `AddChar.pairingSelfDualMeasure_eq_smul_map`: in the coordinates of any basis `b`, the self-dual
-  measure is `|det G_b|^(1/2)` times the product of the scalar self-dual measures.
-* `AddChar.isAddHaarMeasure_pairingSelfDualMeasure`: for nondegenerate `B` it is a Haar measure.
-* `AddChar.fourierIntegral_pairingSelfDualMeasure_equivFun_symm`: the transform in the
+* {forward}`AddChar.pairingSelfDualMeasure_eq_smul_map`: in the coordinates of any basis $`b`, the
+  self-dual measure is $`|\det G_b|^{1/2}` times the product of the scalar self-dual measures.
+* {forward}`AddChar.isAddHaarMeasure_pairingSelfDualMeasure`: for nondegenerate $`B` it is a Haar
+  measure.
+* {forward}`AddChar.fourierIntegral_pairingSelfDualMeasure_equivFun_symm`: the transform in the
   coordinates of a basis and its dual basis.
-* `AddChar.fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure`: Fourier inversion for a
-  continuous nontrivial `ψ : F → Circle`.
+* {forward}`AddChar.fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure`: Fourier inversion
+  for a continuous nontrivial $`\psi : F \to \operatorname{Circle}`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §2.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §2.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -76,21 +83,21 @@ variable {F : Type*} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [DecidableEq ι]
 
 variable (ψ : AddChar F M) in
-/-- **The self-dual measure of a bilinear form** `B` on a finite-dimensional vector space `W` over
-a nonarchimedean local field, for the character `ψ`: `|det G|^(1/2)` times the product of the
-scalar self-dual measures `ψ.selfDualMeasure` in the coordinates of a basis, where `G` is the Gram
-matrix of `B` in that basis. It does not depend on the basis
-(`pairingSelfDualMeasure_eq_smul_map`), and for nondegenerate `B` and a continuous nontrivial
-character `ψ : F → Circle` the transforms for `B` and `B.flip` are inverse up to `x ↦ -x` on
-locally constant compactly supported functions
-(`fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure`). -/
+/-- *The self-dual measure of a bilinear form* {lean}`B` on a finite-dimensional vector space
+{lean}`W` over a nonarchimedean local field, for the character {lean}`ψ`: $`|\det G|^{1/2}` times
+the product of the scalar self-dual measures {lean}`ψ.selfDualMeasure` in the coordinates of a
+basis, where $`G` is the Gram matrix of {lean}`B` in that basis. It does not depend on the basis
+({forward}`pairingSelfDualMeasure_eq_smul_map`), and for nondegenerate {lean}`B` and a continuous
+nontrivial character {lean}`ψ : F → Circle` the transforms for {lean}`B` and {lean}`B.flip` are
+inverse up to $`x \mapsto -x` on locally constant compactly supported functions
+({forward}`fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure`). -/
 def pairingSelfDualMeasure [FiniteDimensional F W] (B : LinearMap.BilinForm F W) : Measure W :=
   (NNReal.sqrt (normalizedAbsoluteValue F (B.toMatrix (finBasis F W)).det) : ℝ≥0∞) •
     (Measure.pi fun _ ↦ ψ.selfDualMeasure).map (finBasis F W).equivFun.symm
 
 omit [MeasurableSpace F] [BorelSpace F] [TopologicalSpace W] [IsModuleTopology F W]
   [MeasurableSpace W] [BorelSpace W] in
-/-- **For a nondegenerate form the square root of the absolute Gram determinant is nonzero.** -/
+/-- *For a nondegenerate form the square root of the absolute Gram determinant is nonzero.* -/
 theorem _root_.LinearMap.BilinForm.Nondegenerate.sqrt_normalizedAbsoluteValue_det_toMatrix_ne_zero
     {B : LinearMap.BilinForm F W} (hB : B.Nondegenerate) (b : Basis ι F W) :
     NNReal.sqrt (normalizedAbsoluteValue F (B.toMatrix b).det) ≠ 0 :=
@@ -99,9 +106,9 @@ theorem _root_.LinearMap.BilinForm.Nondegenerate.sqrt_normalizedAbsoluteValue_de
 
 variable [FiniteDimensional F W]
 
-/-- **The self-dual measure in coordinates**: for every basis `b` of `W`, the self-dual measure of
-`B` is `|det G_b|^(1/2)` times the product of the scalar self-dual measures in the coordinates of
-`b`, where `G_b` is the Gram matrix of `B` in `b`. -/
+/-- *The self-dual measure in coordinates*: for every basis {lean}`b` of {lean}`W`, the self-dual
+measure of {lean}`B` is $`|\det G_b|^{1/2}` times the product of the scalar self-dual measures in
+the coordinates of {lean}`b`, where $`G_b` is the Gram matrix of {lean}`B` in {lean}`b`. -/
 theorem pairingSelfDualMeasure_eq_smul_map (ψ : AddChar F M) (B : LinearMap.BilinForm F W)
     (b : Basis ι F W) :
     pairingSelfDualMeasure ψ B =
@@ -128,7 +135,7 @@ theorem pairingSelfDualMeasure_eq_smul_map (ψ : AddChar F M) (B : LinearMap.Bil
   rw [NNReal.sq_sqrt]
   ring
 
-/-- **The self-dual measure of a nondegenerate form is an additive Haar measure.** -/
+/-- *The self-dual measure of a nondegenerate form is an additive Haar measure.* -/
 theorem isAddHaarMeasure_pairingSelfDualMeasure (ψ : AddChar F M) {B : LinearMap.BilinForm F W}
     (hB : B.Nondegenerate) : (pairingSelfDualMeasure ψ B).IsAddHaarMeasure :=
   have := IsModuleTopology.isTopologicalAddGroup F W
@@ -148,8 +155,8 @@ theorem pairingSelfDualMeasure_flip (ψ : AddChar F M) (B : LinearMap.BilinForm 
   rw [pairingSelfDualMeasure, pairingSelfDualMeasure, h, Matrix.det_transpose]
 
 omit [FiniteDimensional F W] [DecidableEq ι] in
-/-- **The self-dual measure of the dot product** on `F^ι` is the product of the scalar self-dual
-measures. -/
+/-- *The self-dual measure of the dot product* on $`F^{\iota}` is the product of the scalar
+self-dual measures. -/
 @[simp]
 theorem pairingSelfDualMeasure_dotProductBilin (ψ : AddChar F M) :
     pairingSelfDualMeasure ψ (dotProductBilin F F : LinearMap.BilinForm F (ι → F)) =
@@ -165,11 +172,12 @@ theorem pairingSelfDualMeasure_dotProductBilin (ψ : AddChar F M) :
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 omit [FiniteDimensional F W] [DecidableEq ι] in
-/-- **A transform in coordinates**: if `B x y = ∑ᵢ xᵢ yᵢ`, where `xᵢ` are the coordinates of `x` in
-a basis `c` and `yᵢ` those of `y` in a basis `b`, then for a measure `μ` on `F` the transform for
-`ψ (B (·, ·))` and `r` times the product of copies of `μ` in the coordinates of `c`, read in the
-coordinates of `b`, is `r` times the dot-product transform on `F^ι` for the product of copies of
-`μ` of `f` read in the coordinates of `c`. -/
+/-- *A transform in coordinates*: if $`B(x, y) = \sum_i x_i y_i`, where $`x_i` are the coordinates
+of $`x` in a basis {lean}`c` and $`y_i` those of $`y` in a basis {lean}`b`, then for a measure
+{lean}`μ` on {lean}`F` the transform for $`\psi (B (\cdot, \cdot))` and {lean}`r` times the product
+of copies of {lean}`μ` in the coordinates of {lean}`c`, read in the coordinates of {lean}`b`, is
+{lean}`r` times the dot-product transform on $`F^{\iota}` for the product of copies of {lean}`μ` of
+{lean}`f` read in the coordinates of {lean}`c`. -/
 theorem fourierIntegral_smul_map_equivFun_symm (ψ : AddChar F Circle) (μ : Measure F)
     (B : LinearMap.BilinForm F W) {b c : Basis ι F W}
     (hB : ∀ x y, B x y = ∑ i, c.equivFun x i * b.equivFun y i) (r : ℝ≥0) (f : W → E)
@@ -185,10 +193,11 @@ theorem fourierIntegral_smul_map_equivFun_symm (ψ : AddChar F Circle) (μ : Mea
     he.integral_map, hB, LinearEquiv.apply_symm_apply, dotProductBilin_apply_apply, dotProduct,
     Function.comp_apply]
 
-/-- **The transform in the coordinates of a basis and its dual basis**: for nondegenerate `B`, a
-basis `b` and its `B`-dual basis `c`, the transform for `ψ (B (·, ·))` and the self-dual measure,
-read in the coordinates of `b`, is `|det G_b|^(-1/2)` times the dot-product transform on `F^ι` of
-`f` read in the coordinates of `c`, where `G_b` is the Gram matrix of `B` in `b`. -/
+/-- *The transform in the coordinates of a basis and its dual basis*: for nondegenerate {lean}`B`, a
+basis {lean}`b` and its {lean}`B`-dual basis $`c`, the transform for $`\psi (B (\cdot, \cdot))` and
+the self-dual measure, read in the coordinates of {lean}`b`, is $`|\det G_b|^{-1/2}` times the
+dot-product transform on $`F^{\iota}` of {lean}`f` read in the coordinates of $`c`, where $`G_b` is
+the Gram matrix of {lean}`B` in {lean}`b`. -/
 theorem fourierIntegral_pairingSelfDualMeasure_equivFun_symm (ψ : AddChar F Circle)
     {B : LinearMap.BilinForm F W} (hB : B.Nondegenerate) (b : Basis ι F W) (f : W → E)
     (t : ι → F) :
@@ -202,10 +211,10 @@ theorem fourierIntegral_pairingSelfDualMeasure_equivFun_symm (ψ : AddChar F Cir
     eq_inv_of_mul_eq_one_left (B.det_toMatrix_dualBasis_mul_det_toMatrix hB b), map_inv₀,
     NNRat.cast_inv, NNReal.sqrt_inv, NNReal.coe_inv]
 
-/-- **Fourier inversion for the self-dual measure of a pairing**: for a nontrivial continuous `ψ`
-and nondegenerate `B`, the transform for `ψ (B.flip (·, ·))` of the transform for `ψ (B (·, ·))`
-of a locally constant compactly supported `f`, both for the self-dual measure of `B`, is
-`x ↦ f (-x)`. -/
+/-- *Fourier inversion for the self-dual measure of a pairing*: for a nontrivial continuous
+{lean}`ψ` and nondegenerate {lean}`B`, the transform for {lean}`fun x y ↦ ψ (B.flip x y)` of the
+transform for $`\psi (B (\cdot, \cdot))` of a locally constant compactly supported {lean}`f`, both
+for the self-dual measure of {lean}`B`, is $`x \mapsto f (-x)`. -/
 theorem fourierIntegral_flip_fourierIntegral_pairingSelfDualMeasure [CompleteSpace E]
     {ψ : AddChar F Circle} (hψ : Continuous ψ) (h1 : ψ ≠ 1) {B : LinearMap.BilinForm F W}
     (hB : B.Nondegenerate) {f : W → E} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f)

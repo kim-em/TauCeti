@@ -7,27 +7,30 @@ module
 
 public import TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic
 public import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness of `H¹` with roots-of-unity coefficients over a local field
+# Finiteness of $`H^1` with roots-of-unity coefficients over a local field
 
-Let `K` be a nonarchimedean local field. For `ℓ` invertible in `K` the group `Kˣ ⧸ (Kˣ)ˡ` of power
-classes is finite (`TauCeti.finiteIndex_range_powMonoidHom`), so by the Kummer isomorphism
-`TauCeti.kummerIso` so is `H¹(G_K, μ_ℓ)`. When `K` contains a primitive `n`th root of unity, every
-cyclic trivial `G_K`-module of order `ℓ ∣ n` is a copy of `μ_ℓ`, and its `H¹` is finite. This is the
-input from Kummer theory to the finiteness of the Galois cohomology of a finite module over a
-local field.
+Let $`K` be a nonarchimedean local field. For $`\mathcal{l}` invertible in $`K` the group
+$`K^x / (K^x)^l` of power classes is finite ({name}`TauCeti.finiteIndex_range_powMonoidHom`), so by
+the Kummer isomorphism {name}`TauCeti.kummerIso` so is $`H^1(G_K, \mu_{\mathcal{l}})`. When $`K`
+contains a primitive $`n`th root of unity, every cyclic trivial $`G_K`-module of order
+$`\mathcal{l} \mid n` is a copy of $`\mu_{\mathcal{l}}`, and its $`H^1` is finite. This is the input
+from Kummer theory to the finiteness of the Galois cohomology of a finite module over a local field.
 
 ## Main results
 
-* `TauCeti.finite_H1_of_isPrimitiveRoot_of_natCard_dvd`: `H¹(G_K, M)` is finite for every cyclic
-  trivial discrete module `M` of order dividing `n`, when `K` contains a primitive `n`th root of
-  unity.
+* {forward}`TauCeti.finite_H1_of_isPrimitiveRoot_of_natCard_dvd`: $`H^1(G_K, M)` is finite for every
+  cyclic trivial discrete module $`M` of order dividing $`n`, when $`K` contains a primitive $`n`th
+  root of unity.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.2, proof of Proposition 14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. VII, §1.
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.2, proof of Proposition 14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. VII, §1.
 -/
 
 public section
@@ -36,12 +39,12 @@ namespace TauCeti
 
 open ContCohomology
 
-/-- **`H¹` of a cyclic trivial module over a local field.** Let `K` be a nonarchimedean local field
-containing a primitive `n`th root of unity, and `H` a topological group isomorphic to `G_K`. Then
-`H¹(H, M)` is finite for every cyclic discrete `H`-module `M` of order dividing `n` on which `H`
-acts trivially. Continuity of the action, needed to state `H¹(H, M)`, holds automatically because
-the action is trivial; the final argument defaults to that proof, so callers never need to supply
-it. -/
+/-- *$`H^1` of a cyclic trivial module over a local field.* Let {lean}`K` be a nonarchimedean local
+field containing a primitive {lean}`n`th root of unity, and {lean}`H` a topological group isomorphic
+to $`G_K`. Then $`H^1(H, M)` is finite for every cyclic discrete {lean}`H`-module {lean}`M` of order
+dividing {lean}`n` on which {lean}`H` acts trivially. Continuity of the action, needed to state
+$`H^1(H, M)`, holds automatically because the action is trivial; the final argument defaults to that
+proof, so callers never need to supply it. -/
 theorem finite_H1_of_isPrimitiveRoot_of_natCard_dvd (K : Type*) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] {n : ℕ} [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) {H : Type*} [Group H] [TopologicalSpace H]

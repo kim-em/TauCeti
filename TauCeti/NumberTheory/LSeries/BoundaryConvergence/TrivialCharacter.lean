@@ -19,9 +19,9 @@ set_option doc.verso true
 For a nontrivial Dirichlet character $`\chi` of positive level, the logarithm of $`L(\chi, s)`
 continues holomorphically to an open neighbourhood of the closed half-plane $`1 \le re s`
 ({name}`DirichletCharacter.exists_differentiableOn_exp_eq_LFunction`), and the ordered Euler
-products `∏ p ≤ B, (1 - χ p / p)⁻¹` converge to $`L(\chi, 1)`
-(`DirichletCharacter.tendsto_prod_primesLE_inv_LFunction_one`). This file shows that the hypothesis
-$`\chi \ne 1` cannot be dropped from either result.
+products $`\prod_{p \le B} (1 - \chi(p) / p)^{-1}` converge to $`L(\chi, 1)`
+({name (scope := "TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerProduct")}`DirichletCharacter.tendsto_prod_primesLE_inv_LFunction_one`).
+This file shows that the hypothesis $`\chi \ne 1` cannot be dropped from either result.
 
 For the trivial character $`1` of positive level $`N`, the Euler factor at a prime $`p` is
 $`(1 - 1 / p)^{-1}` when $`p \nmid N` and $`1` when $`p \mid N`. So its ordered Euler products are
@@ -47,7 +47,8 @@ would make the ordered Euler products converge.
 * {forward}`DirichletCharacter.not_tendsto_prod_primesLE_filter_notMem_inv_one`,
   {forward}`DirichletCharacter.not_tendsto_prod_primesLE_inv_one`: they have no limit.
 * {forward}`DirichletCharacter.not_differentiableOn_of_LSeriesHasSum_eulerLogCoeff_one`: the
-  logarithm of the Euler product of the trivial character does not continue across `re s = 1`.
+  logarithm of the Euler product of the trivial character does not continue across
+  $`\operatorname{re} s = 1`.
 -/
 
 public section
@@ -85,7 +86,7 @@ theorem prod_primesLE_filter_notMem_inv_one_eq_ofReal (S : Finset ℕ) (B : ℕ)
 
 /-- *The ordered Euler products of the trivial character diverge.* For the trivial Dirichlet
 character $`1` of positive level and a finite set {lean}`S`, the norms of the finite Euler products
-`∏ p ≤ B, p ∉ S, (1 - 1 p / p)⁻¹` tend to infinity as $`B \to \infty`. -/
+$`\prod_{p \le B,\, p \notin S} (1 - 1(p) / p)^{-1}` tend to infinity as $`B \to \infty`. -/
 theorem tendsto_norm_prod_primesLE_filter_notMem_inv_one_atTop (S : Finset ℕ) :
     Tendsto (fun B : ℕ ↦
       ‖∏ p ∈ Nat.primesLE B with p ∉ S, (1 - (1 : DirichletCharacter ℂ N) p / (p : ℂ))⁻¹‖)
@@ -97,7 +98,8 @@ theorem tendsto_norm_prod_primesLE_filter_notMem_inv_one_atTop (S : Finset ℕ) 
 /-- For the trivial Dirichlet character $`1` of positive level and a finite set {lean}`S`, the
 finite Euler products over the primes $`p \le B` outside {lean}`S` have no limit in $`\mathbb{C}`.
 Thus the hypothesis $`\chi \ne 1` of
-`DirichletCharacter.tendsto_prod_primesLE_filter_notMem_inv_LFunction_one` cannot be dropped. -/
+{name (scope := "TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerProduct")}`DirichletCharacter.tendsto_prod_primesLE_filter_notMem_inv_LFunction_one`
+cannot be dropped. -/
 theorem not_tendsto_prod_primesLE_filter_notMem_inv_one (S : Finset ℕ) (L : ℂ) :
     ¬ Tendsto (fun B : ℕ ↦
       ∏ p ∈ Nat.primesLE B with p ∉ S, (1 - (1 : DirichletCharacter ℂ N) p / (p : ℂ))⁻¹)
@@ -106,18 +108,21 @@ theorem not_tendsto_prod_primesLE_filter_notMem_inv_one (S : Finset ℕ) (L : �
     _ h.norm
 
 /-- For the trivial Dirichlet character $`1` of positive level, the ordered Euler products
-`∏ p ≤ B, (1 - 1 p / p)⁻¹` have no limit in $`\mathbb{C}`. Thus the hypothesis $`\chi \ne 1` of
-`DirichletCharacter.tendsto_prod_primesLE_inv_LFunction_one` cannot be dropped. -/
+$`\prod_{p \le B} (1 - 1(p) / p)^{-1}` have no limit in $`\mathbb{C}`. Thus the hypothesis
+$`\chi \ne 1` of
+{name (scope := "TauCeti.NumberTheory.LSeries.BoundaryConvergence.DirichletEulerProduct")}`DirichletCharacter.tendsto_prod_primesLE_inv_LFunction_one`
+cannot be dropped. -/
 theorem not_tendsto_prod_primesLE_inv_one (L : ℂ) :
     ¬ Tendsto (fun B : ℕ ↦
       ∏ p ∈ Nat.primesLE B, (1 - (1 : DirichletCharacter ℂ N) p / (p : ℂ))⁻¹) atTop (𝓝 L) := by
   simpa using not_tendsto_prod_primesLE_filter_notMem_inv_one (N := N) ∅ L
 
-/-- *The Euler logarithm of the trivial character does not continue across `re s = 1`.* For the
-trivial Dirichlet character $`1` of positive level, no function summing the $`L`-series of
-{lean}`DirichletCharacter.eulerLogCoeff 1` on `1 < re s` is holomorphic on an open neighbourhood of
-the closed half-plane $`1 \le re s`. Thus the hypothesis $`\chi \ne 1` of
-{name}`DirichletCharacter.exists_differentiableOn_exp_eq_LFunction` cannot be dropped. -/
+/-- *The Euler logarithm of the trivial character does not continue across
+$`\operatorname{re} s = 1`.* For the trivial Dirichlet character $`1` of positive level, no function
+summing the $`L`-series of {lean}`DirichletCharacter.eulerLogCoeff 1` on $`1 < \operatorname{re} s`
+is holomorphic on an open neighbourhood of the closed half-plane $`1 \le re s`. Thus the hypothesis
+$`\chi \ne 1` of {name}`DirichletCharacter.exists_differentiableOn_exp_eq_LFunction` cannot be
+dropped. -/
 theorem not_differentiableOn_of_LSeriesHasSum_eulerLogCoeff_one {Ω : Set ℂ} {F : ℂ → ℂ}
     (hΩ : IsOpen Ω) (hcover : {s : ℂ | 1 ≤ s.re} ⊆ Ω)
     (hseries : ∀ s : ℂ, 1 < s.re →

@@ -11,25 +11,29 @@ public import TauCeti.NumberTheory.LSeries.Lerch.Integral
 import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.DiscSeries
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparisons between the Lerch transcendent and integer-weight polylogarithms
 
-This module connects `TauCeti.lerchSeries` and `TauCeti.lerchIntegral` at `c = 1` with the
-principal integer-weight polylogarithm `TauCeti.Polylog.polylog`.
+This module connects {name}`TauCeti.lerchSeries` and {name}`TauCeti.lerchIntegral` at $`c = 1` with
+the principal integer-weight polylogarithm {name}`TauCeti.Polylog.polylog`.
 
 ## Main declarations
 
-* `TauCeti.polylog_eq_mul_lerchSeries_one_right`: `Li_n(z) = z * Φ(z, n, 1)` on `‖z‖ < 1` for
-  every `n : ℤ`.
-* `TauCeti.mul_lerchIntegral_one_right_eq_polylog`: `z * lerchIntegral (m, z, 1) = Li_m(z)` across
-  the cut plane `1 - z ∈ Complex.slitPlane` for every `m : ℤ` with `0 < m`.
+* {forward}`TauCeti.polylog_eq_mul_lerchSeries_one_right`:
+  $`\operatorname{Li}_n(z) = z \cdot \Phi(z, n, 1)` on $`\|z\| < 1` for every $`n : \mathbb{Z}`.
+* {forward}`TauCeti.mul_lerchIntegral_one_right_eq_polylog`:
+  $`z \cdot \operatorname{lerchIntegral}(m, z, 1) = \operatorname{Li}_m(z)` across the cut plane
+  {forward_lean}`1 - z ∈ Complex.slitPlane` for every $`m : \mathbb{Z}` with $`0 < m`.
 
 ## References
 
-* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, *Higher Transcendental Functions*,
+* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, _Higher Transcendental Functions_,
   Vol. 1, McGraw-Hill, 1953, Chapter 1.11.
-* J. C. Lagarias and W.-C. W. Li, *The Lerch zeta function III. Polylogarithms and special values*,
+* J. C. Lagarias and W.-C. W. Li, _The Lerch zeta function III. Polylogarithms and special values_,
   arXiv:1506.06161, (1.8)–(1.9).
 -/
 
@@ -39,8 +43,8 @@ open Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- On the open unit disc `‖z‖ < 1`, `Li_n(z) = z * Φ(z, n, 1)` for every integer weight
-`n : ℤ`. -/
+/-- On the open unit disc $`\|z\| < 1`, $`\operatorname{Li}_n(z) = z \cdot \Phi(z, n, 1)` for every
+integer weight $`n : \mathbb{Z}`. -/
 theorem polylog_eq_mul_lerchSeries_one_right (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     Polylog.polylog n z = z * lerchSeries z n 1 := by
   refine (Polylog.hasSum_polylog n hz).unique ?_
@@ -49,8 +53,9 @@ theorem polylog_eq_mul_lerchSeries_one_right (n : ℤ) {z : ℂ} (hz : ‖z‖ <
   rw [mul_comm (-(n : ℂ)), ← Complex.cpow_def_of_ne_zero hk, Complex.cpow_neg,
     Complex.cpow_intCast, ← mul_assoc, ← pow_succ', ← div_eq_mul_inv]
 
-/-- Across the cut plane `1 - z ∈ Complex.slitPlane`, `z * lerchIntegral (m, z, 1) = Li_m(z)`
-for every positive integer weight `m : ℤ`. -/
+/-- Across the cut plane {lean}`1 - z ∈ Complex.slitPlane`,
+$`z \cdot \operatorname{lerchIntegral}(m, z, 1) = \operatorname{Li}_m(z)` for every positive integer
+weight $`m : \mathbb{Z}`. -/
 theorem mul_lerchIntegral_one_right_eq_polylog (m : ℤ) (hm : 0 < m)
     {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     z * lerchIntegral (m, z, 1) = Polylog.polylog m z := by

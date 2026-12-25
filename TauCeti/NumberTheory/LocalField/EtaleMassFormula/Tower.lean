@@ -8,28 +8,34 @@ module
 public import TauCeti.FieldTheory.Galois.GaloisSet.Wreath
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.WreathMass
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant weights of towers with a field as base
 
-Let `ρ` be a wreath Galois set with transitive base, and let `L = ρ.baseField i` be the field
-fixed by the stabilizer of any base point. Its full orbits are the orbits of the relative
-Galois set `ρ.fiber i`, with the same fixed fields in the separable closure. Thus its
-discriminant exponent over the ground field is the relative discriminant exponent
-`d_K(ρ.fiber i)` (`TauCeti.WreathGaloisSet.discriminantExponent_eq_fiber`).
+Let $`\rho` be a wreath Galois set with transitive base, and let $`L`, that is
+{forward}`TauCeti.WreathGaloisSet.baseField` of $`\rho` at $`i`, be the field fixed by the
+stabilizer of any base point. Its full orbits are the orbits of the relative Galois set
+$`\operatorname{fiber}(\rho, i)`, with the same fixed fields in the separable closure. Thus its
+discriminant exponent over the ground field is the relative discriminant exponent $`d_K` of
+{forward}`TauCeti.WreathGaloisSet.fiber` of $`\rho` at $`i`
+({forward}`TauCeti.WreathGaloisSet.discriminantExponent_eq_fiber`).
 
-The tower law gives `m * d(L/K) ≤ d(X)`, so the subtraction in Wood's counting function is
-exact. In particular
-`c(ρ) = d(L/K) + (d_K(ρ.fiber i) - m * d(L/K))`
-(`TauCeti.WreathGaloisSet.conductor_eq_baseField_add`). The second summand is the relative
-weight evaluated by Bhargava's formula over `L`; its mass is `TauCeti.tsum_relativeGaloisSet`.
-This separates the base and fibre weights in the mass formula for towers of étale algebras.
+The tower law gives $`m \cdot d(L/K) \le d(X)`, so the subtraction in Wood's counting function is
+exact. In particular $`c(\rho) = d(L/K) + (d_K(\operatorname{fiber}(\rho, i)) - m \cdot d(L/K))`,
+where $`\operatorname{fiber}(\rho, i)` is {forward}`TauCeti.WreathGaloisSet.fiber` of $`\rho` at
+$`i` ({forward}`TauCeti.WreathGaloisSet.conductor_eq_baseField_add`). The second summand is the
+relative weight evaluated by Bhargava's formula over $`L`; its mass is
+{name}`TauCeti.tsum_relativeGaloisSet`. This separates the base and fibre weights in the mass
+formula for towers of étale algebras.
 
 ## References
 
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN 2007, rnm021, §8.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN 2007, rnm021, §8.
 * M. M. Wood, *Mass formulas for local Galois representations to wreath products and cross
-  products*, Algebra & Number Theory **2** (2008), 391–405, §2, equations (4)–(5).
+  products*, Algebra & Number Theory *2* (2008), 391–405, §2, equations (4)–(5).
 -/
 
 public section
@@ -44,7 +50,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {m n : ℕ} [NeZero m]
 
 /-- For a transitive base, the full discriminant exponent is the discriminant exponent over
-`K` of the relative Galois set on any fibre. -/
+{lean}`K` of the relative Galois set on any fibre. -/
 theorem discriminantExponent_eq_fiber (ρ : WreathGaloisSet K m n)
     (hρ : ρ.base.IsTransitive) (i : Fin n) :
     ρ.discriminantExponent = (ρ.fiber i).discriminantExponent := by
@@ -68,7 +74,7 @@ theorem discriminantExponent_eq_fiber (ρ : WreathGaloisSet K m n)
 
 /-- Wood's counting function, when the base is a field, is the discriminant exponent of that
 field plus the relative fibre weight. Thus its mass separates into a base weight and the
-relative weight occurring in `tsum_relativeGaloisSet`. -/
+relative weight occurring in {name}`tsum_relativeGaloisSet`. -/
 theorem conductor_eq_baseField_add (ρ : WreathGaloisSet K m n)
     (hρ : ρ.base.IsTransitive) (i : Fin n) :
     ρ.conductor = (ρ.baseField i).discriminantExponent +

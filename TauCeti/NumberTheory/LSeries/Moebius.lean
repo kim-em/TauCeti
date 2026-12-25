@@ -15,29 +15,34 @@ import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.EulerProduct
 import TauCeti.NumberTheory.LSeries.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet series of the square of the Möbius function
 
-The squarefree-indicator series converges absolutely exactly on `Re s > 1`, so its abscissa of
-absolute convergence is `1`: at `s = 1` its terms at the primes are the divergent `1/p`. On
-`Re s > 1` it satisfies `ζ(s) = ζ(2s) L(μ²,s)`. Its local factor at a prime is `1 + p^(-s)`.
-At index zero the coefficient and the Dirichlet-series term are both zero.
+The squarefree-indicator series converges absolutely exactly on $`\operatorname{Re} s > 1`, so its
+abscissa of absolute convergence is $`1`: at $`s = 1` its terms at the primes are the divergent
+$`1/p`. On $`\operatorname{Re} s > 1` it satisfies $`\zeta(s) = \zeta(2s) L(\mu^2,s)`. Its local
+factor at a prime is $`1 + p^{-s}`. At index zero the coefficient and the Dirichlet-series term are
+both zero.
 
-The argument is adapted from `zeta_alt` and its Möbius-square Euler-product stages in
-[Arend Mellendijk and the PNT+ contributors, Prime Number Theorem and More][PNT].
-Specializing to real `σ > 1`
-gives the real identity `∑ |μ(n)| n^(-σ) = ζ(σ)/ζ(2σ)`.
+The argument is adapted from the source's alternative series lemma for the Riemann zeta function and
+its Möbius-square Euler-product stages in [Arend Mellendijk and the PNT+ contributors, Prime Number
+Theorem and More][PNT]. Specializing to real $`\sigma > 1` gives the real identity
+$`\sum |\mu(n)| n^{-\sigma} = \zeta(\sigma)/\zeta(2\sigma)`.
 
-For a positive integer `N`, `TauCeti.tsum_coprime_nat_rpow_eq` expresses the real zeta series
-restricted to indices coprime to `N` by a finite Möbius sum times the unrestricted series.
+For a positive integer $`N`, {forward}`TauCeti.tsum_coprime_nat_rpow_eq` expresses the real zeta
+series restricted to indices coprime to $`N` by a finite Möbius sum times the unrestricted series.
 
-Comparing it termwise with `1/L(χ,s) = ∑ χ(n) μ(n) n^(-s)` gives, for every Dirichlet character
-`χ`, the lower bound `ζ(2σ)/ζ(σ) ≤ |L(χ,s)|` for `σ = Re s > 1`. For `ζ` itself this is
-`1/|ζ(s)| ≤ ζ(σ)/ζ(2σ)`. The bound for `ζ` is
-`norm_riemannZeta_ratio_le_on_verticalLine` in
-`PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaConvexity.lean` of [PNTConvexity],
-which proves it through the Euler product.
+Comparing it termwise with $`1/L(\chi,s) = \sum \chi(n) \mu(n) n^{-s}` gives, for every Dirichlet
+character $`\chi`, the lower bound $`\zeta(2\sigma)/\zeta(\sigma) \le |L(\chi,s)|` for
+$`\sigma = \operatorname{Re} s > 1`. For $`\zeta` itself this is
+$`1/|\zeta(s)| \le \zeta(\sigma)/\zeta(2\sigma)`. The bound for $`\zeta` is the source's bound on
+the norm of the zeta ratio on a vertical line in the file
+[RiemannZetaConvexity.lean][PNTConvexity] (under PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries)
+of the source, which proves it through the Euler product.
 
 [PNT]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/05076dfe4e396e6dbdea50fde395a5154341f59e/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean#L1530-L1696
 [PNTConvexity]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/f761e9afa785412f0df0a0de48ef807996a9456f/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaConvexity.lean#L35-L54
@@ -57,7 +62,7 @@ private theorem norm_term_moebius_sq (s : ℂ) (n : ℕ) :
   rcases ArithmeticFunction.moebius_eq_or n with h | h | h <;> simp [h]
 
 /-- The Dirichlet series of the square of the Möbius function converges absolutely exactly on
-`Re s > 1`. -/
+$`\operatorname{Re} s > 1`. -/
 theorem LSeriesSummable_moebius_sq_iff {s : ℂ} :
     LSeriesSummable (fun n ↦ (ArithmeticFunction.moebius n : ℂ) ^ 2) s ↔ 1 < s.re := by
   constructor
@@ -90,7 +95,8 @@ private theorem moebius_sq_prime_pow_sum {s : ℂ} {p : Nat.Primes} :
     rw [TauCeti.LSeries.term_pow p p.prop.ne_zero e]
     simp [ArithmeticFunction.moebius_apply_prime_pow p.prop he.1, he.2]
 
-/-- The Möbius-square Dirichlet series has the squarefree Euler product on `Re s > 1`. -/
+/-- The Möbius-square Dirichlet series has the squarefree Euler product on
+$`\operatorname{Re} s > 1`. -/
 theorem LSeries_moebius_sq_eulerProduct_hasProd {s : ℂ} (hs : 1 < s.re) :
     HasProd (fun p : Nat.Primes ↦ 1 + (p : ℂ) ^ (-s))
       (_root_.LSeries (fun n ↦ (ArithmeticFunction.moebius n : ℂ) ^ 2) s) := by
@@ -111,8 +117,8 @@ theorem LSeries_moebius_sq_eulerProduct_hasProd {s : ℂ} (hs : 1 < s.re) :
     (_root_.LSeries.term_zero (fun n ↦ (ArithmeticFunction.moebius n : ℂ) ^ 2) s)
   simpa only [moebius_sq_prime_pow_sum] using hp
 
-/-- The Möbius-square series gives the Euler correction `ζ(s) = ζ(2s) L(μ²,s)`
-throughout the full complex half-plane `Re s > 1`. -/
+/-- The Möbius-square series gives the Euler correction $`\zeta(s) = \zeta(2s) L(\mu^2,s)`
+throughout the full complex half-plane $`\operatorname{Re} s > 1`. -/
 theorem riemannZeta_eq_mul_LSeries_moebius_sq {s : ℂ} (hs : 1 < s.re) :
     riemannZeta s = riemannZeta (2 * s) *
       _root_.LSeries (fun n ↦ (ArithmeticFunction.moebius n : ℂ) ^ 2) s := by
@@ -136,7 +142,7 @@ theorem riemannZeta_eq_mul_LSeries_moebius_sq {s : ℂ} (hs : 1 < s.re) :
     simpa only [hfactor] using hprod
   exact (riemannZeta_eulerProduct_hasProd hs).unique H
 
-/-- Removing multiples of the primes dividing `N` from the real zeta series multiplies
+/-- Removing multiples of the primes dividing {lean}`N` from the real zeta series multiplies
 its sum by the finite Möbius divisor sum. -/
 theorem tsum_coprime_nat_rpow_eq {N : ℕ} (hN : N ≠ 0) {s : ℝ} (hs : 1 < s) :
     (∑' m : {m : ℕ // 0 < m ∧ m.Coprime N}, (m.val : ℝ) ^ (-s)) =
@@ -174,8 +180,8 @@ namespace DirichletCharacter
 
 variable {N : ℕ} (χ : DirichletCharacter ℂ N)
 
-/-- For `1 < re s`, `‖L(χ, s)‖` is bounded below by `ζ(2 re s)/ζ(re s)`, uniformly in the positive
-level `N` and the character `χ`. -/
+/-- For {lean}`1 < re s`, $`\|L(\chi, s)\|` is bounded below by $`\zeta(2 re s)/\zeta(re s)`,
+uniformly in the positive level {lean}`N` and the character {lean}`χ`. -/
 theorem norm_riemannZeta_two_mul_re_div_le_norm_LFunction [NeZero N] {s : ℂ} (hs : 1 < s.re) :
     ‖riemannZeta (2 * s.re) / riemannZeta s.re‖ ≤ ‖LFunction χ s‖ := by
   have hσ : 1 < (s.re : ℂ).re := by simpa using hs
@@ -206,7 +212,7 @@ end DirichletCharacter
 
 namespace TauCeti
 
-/-- For `1 < re s`, `1/‖ζ(s)‖` is at most `ζ(re s)/ζ(2 re s)`. -/
+/-- For {lean}`1 < re s`, $`1/\|\zeta(s)\|` is at most $`\zeta(re s)/\zeta(2 re s)`. -/
 theorem inv_norm_riemannZeta_le_norm_riemannZeta_re_div {s : ℂ} (hs : 1 < s.re) :
     ‖riemannZeta s‖⁻¹ ≤ ‖riemannZeta s.re / riemannZeta (2 * s.re)‖ := by
   have hζ : riemannZeta s.re ≠ 0 := riemannZeta_ne_zero_of_one_lt_re (by simpa using hs)

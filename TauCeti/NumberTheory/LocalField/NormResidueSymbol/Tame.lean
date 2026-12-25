@@ -13,69 +13,77 @@ import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
 import TauCeti.NumberTheory.LocalField.NormResidueSymbol.Steinberg
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
 import TauCeti.NumberTheory.LocalField.RootsOfUnity.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tame formula for the norm-residue symbol
 
-Let `K` be a nonarchimedean local field containing the `n`-th roots of unity, where `n` is prime
-to the residue characteristic `p`, and let `q` be the cardinality of the residue field. Then
-`n ∣ q - 1`. This file computes the norm-residue symbol `(a, b) = Art_K(a)(ⁿ√b) / ⁿ√b` of
-`TauCeti.normResidueSymbol` for all `a, b ∈ Kˣ`. Writing `v` for the normalized valuation, the
-element `c = (-1) ^ (v(a) v(b)) · b ^ v(a) · a ^ (-v(b))` is a unit of `𝒪[K]`, and
+Let $`K` be a nonarchimedean local field containing the $`n`-th roots of unity, where $`n` is prime
+to the residue characteristic $`p`, and let $`q` be the cardinality of the residue field. Then
+$`n \mid q - 1`. This file computes the norm-residue symbol
+$`(a, b) = \operatorname{Art}_K(a)(\sqrt[n]{b}) / \sqrt[n]{b}` of {name}`TauCeti.normResidueSymbol`
+for all $`a, b \in K^x`. Writing $`v` for the normalized valuation, the element
+$`c = (-1)^{v(a) v(b)} \cdot b^v(a) \cdot a^{-v(b)}` is a unit of $`\mathcal{O}[K]`, and
 
-`(a, b) = ω(c) ^ ((q - 1) / n)`,
+$`(a, b) = \omega(c)^{(q - 1) / n}`,
 
-where `ω(c)` is the Teichmüller representative of `c`, the `(q - 1)`-st root of unity with the
-same residue as `c`. Equivalently, `(a, b)` is the unique `n`-th root of unity congruent to
-`c ^ ((q - 1) / n)` modulo the maximal ideal, and `(a, b) = 1` exactly when `c` is an `n`-th power.
-This is the tame formula. For a `ℤᵐ⁰`-valued valuation whose order is `v`, the unit `c` is the tame
-unit `Valuation.tameUnit` of `b` and `a`, so the residue of `c` is the tame symbol `∂{b, a}`.
+where $`\omega(c)` is the Teichmüller representative of $`c`, the $`(q - 1)`-st root of unity with
+the same residue as $`c`. Equivalently, $`(a, b)` is the unique $`n`-th root of unity congruent to
+$`c^{(q - 1) / n}` modulo the maximal ideal, and $`(a, b) = 1` exactly when $`c` is an $`n`-th
+power. This is the tame formula. For a $`\mathbb{Z}^{m0}`-valued valuation whose order is $`v`, the
+unit $`c` is the tame unit
+{name (scope := "TauCeti.RingTheory.Valuation.Discrete.TameSymbol")}`Valuation.tameUnit` of $`b` and
+$`a`, so the residue of $`c` is the tame symbol $`\partial\{b, a\}`.
 
-The file first treats a unit radical `b`, where `c = b ^ v(a)`: then
-`(a, b) = ω(b) ^ (v(a) · (q - 1) / n)`. In particular two units pair trivially, and a uniformizer
-`π` pairs with a unit `b` to the root of unity whose residue is `r ^ ((q - 1) / n)`, the `n`-th
-power residue of the residue `r` of `b`.
+The file first treats a unit radical $`b`, where $`c = b^v(a)`: then
+$`(a, b) = \omega(b)^{v(a) \cdot (q - 1) / n}`. In particular two units pair trivially, and a
+uniformizer $`\pi` pairs with a unit $`b` to the root of unity whose residue is $`r^{(q - 1) / n}`,
+the $`n`-th power residue of the residue $`r` of $`b`.
 
-The reason is that every `n`-th root of a unit lies in the maximal unramified extension. There the
+The reason is that every $`n`-th root of a unit lies in the maximal unramified extension. There the
 Artin symbol of a unit acts trivially, because it lies in inertia, while the Artin symbol of a
-uniformizer acts as arithmetic Frobenius, which raises roots of unity of order prime to `p` to the
-`q`-th power. Writing `b = ω(b) · w ^ n` with `w` a principal unit reduces the computation to an
-`n`-th root `z` of `ω(b)`, a root of unity of order prime to `p`, for which
-`Frob(z) / z = z ^ (q - 1) = ω(b) ^ ((q - 1) / n)`.
+uniformizer acts as arithmetic Frobenius, which raises roots of unity of order prime to $`p` to the
+$`q`-th power. Writing $`b = \omega(b) \cdot w^n` with $`w` a principal unit reduces the computation
+to an $`n`-th root $`z` of $`\omega(b)`, a root of unity of order prime to $`p`, for which
+$`\operatorname{Frob}(z) / z = z^{q - 1} = \omega(b)^{(q - 1) / n}`.
 
-For arbitrary arguments, write `a = π ^ v(a) u` and `b = π ^ v(b) w` with `u, w` units. By
-bimultiplicativity, skew symmetry, `(u, w) = 1` and the diagonal value `(π, π) = (π, -1)` of the
-Steinberg relation, `(a, b) = (π, c)`, whose radical is a unit.
+For arbitrary arguments, write $`a = \pi^v(a) u` and $`b = \pi^v(b) w` with $`u, w` units. By
+bimultiplicativity, skew symmetry, $`(u, w) = 1` and the diagonal value $`(\pi, \pi) = (\pi, -1)` of
+the Steinberg relation, $`(a, b) = (\pi, c)`, whose radical is a unit.
 
 ## Main results
 
-* `TauCeti.normResidueSymbol_eq_one_of_mem_unitFiltration_zero`: `(u, b) = 1` for units `u, b`.
-* `TauCeti.coe_normResidueSymbol_uniformizer`: `(π, b) = ω(b) ^ ((q - 1) / n)` for a
-  uniformizer `π` and a unit `b`.
-* `TauCeti.coe_normResidueSymbol_of_mem_unitFiltration_zero`:
-  `(a, b) = ω(b) ^ (v(a) · (q - 1) / n)` for every `a` and every unit `b`.
-* `TauCeti.normResidueSymbol_mul_inv_zpow_mem_unitFiltration_one`: the tame congruence
-  `(a, b) ≡ b ^ (v(a) · (q - 1) / n)` modulo the maximal ideal, read in `U(K,1)`.
-* `TauCeti.normResidueSymbol_eq_iff_mul_inv_zpow_mem_unitFiltration_one`: this congruence
-  characterizes `(a, b)` among the `n`-th roots of unity.
-* `TauCeti.normResidueSymbol_eq_normResidueSymbol_uniformizer`: `(a, b) = (π, c)` for every
-  uniformizer `π`.
-* `TauCeti.coe_normResidueSymbol_eq_fst_unitFiltrationZeroEquivProd_pow`: the tame formula
-  `(a, b) = ω(c) ^ ((q - 1) / n)` for all `a, b`.
-* `TauCeti.normResidueSymbol_mul_inv_pow_mem_unitFiltration_one`,
-  `TauCeti.normResidueSymbol_eq_iff_mul_inv_pow_mem_unitFiltration_one`: the tame congruence
-  `(a, b) ≡ c ^ ((q - 1) / n)` for all `a, b`, and its characterization of `(a, b)`.
-* `TauCeti.normResidueSymbol_eq_one_iff_mem_range_powMonoidHom`: `(a, b) = 1` exactly when `c` is
-  an `n`-th power in `K`.
+* {forward}`TauCeti.normResidueSymbol_eq_one_of_mem_unitFiltration_zero`: $`(u, b) = 1` for units
+  $`u, b`.
+* {forward}`TauCeti.coe_normResidueSymbol_uniformizer`: $`(\pi, b) = \omega(b)^{(q - 1) / n}` for a
+  uniformizer $`\pi` and a unit $`b`.
+* {forward}`TauCeti.coe_normResidueSymbol_of_mem_unitFiltration_zero`:
+  $`(a, b) = \omega(b)^{v(a) \cdot (q - 1) / n}` for every $`a` and every unit $`b`.
+* {forward}`TauCeti.normResidueSymbol_mul_inv_zpow_mem_unitFiltration_one`: the tame congruence
+  $`(a, b) \equiv b^{v(a) \cdot (q - 1) / n}` modulo the maximal ideal, read in $`U(K,1)`.
+* {forward}`TauCeti.normResidueSymbol_eq_iff_mul_inv_zpow_mem_unitFiltration_one`: this congruence
+  characterizes $`(a, b)` among the $`n`-th roots of unity.
+* {forward}`TauCeti.normResidueSymbol_eq_normResidueSymbol_uniformizer`: $`(a, b) = (\pi, c)` for
+  every uniformizer $`\pi`.
+* {forward}`TauCeti.coe_normResidueSymbol_eq_fst_unitFiltrationZeroEquivProd_pow`: the tame formula
+  $`(a, b) = \omega(c)^{(q - 1) / n}` for all $`a, b`.
+* {forward}`TauCeti.normResidueSymbol_mul_inv_pow_mem_unitFiltration_one`,
+  {forward}`TauCeti.normResidueSymbol_eq_iff_mul_inv_pow_mem_unitFiltration_one`: the tame
+  congruence $`(a, b) \equiv c^{(q - 1) / n}` for all $`a, b`, and its characterization of
+  $`(a, b)`.
+* {forward}`TauCeti.normResidueSymbol_eq_one_iff_mem_range_powMonoidHom`: $`(a, b) = 1` exactly when
+  $`c` is an $`n`-th power in $`K`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIV, §3, Proposition 8.
-* J. S. Milne, *Class Field Theory*, Chapter III, §4, Theorem 4.4 and Remark 4.5.
+* J.-P. Serre, _Local Fields_, Chapter XIV, §3, Proposition 8.
+* J. S. Milne, _Class Field Theory_, Chapter III, §4, Theorem 4.4 and Remark 4.5.
 
 Both sources state the formula for arbitrary arguments, each in its own orientation of the symbol;
-`TauCeti.normResidueSymbol` lets the first argument act through the Artin map, which places
-`b ^ v(a)` rather than `a ^ v(b)` in the numerator of `c`.
+{name}`TauCeti.normResidueSymbol` lets the first argument act through the Artin map, which places
+$`b^v(a)` rather than $`a^v(b)` in the numerator of $`c`.
 -/
 
 public section
@@ -91,8 +99,8 @@ open ClassFieldTheory
 variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
 
-/-- **Units pair trivially at a tame exponent.** If `n` is prime to the residue characteristic and
-`u, b` are units of `𝒪[K]`, then `(u, b) = 1`. -/
+/-- *Units pair trivially at a tame exponent.* If {lean}`n` is prime to the residue characteristic
+and $`u, b` are units of $`\mathcal{O}[K]`, then $`(u, b) = 1`. -/
 theorem normResidueSymbol_eq_one_of_mem_unitFiltration_zero (hp : ¬ ringChar 𝓀[K] ∣ n)
     {u b : Kˣ} (hu : u ∈ unitFiltration K 0) (hb : b ∈ unitFiltration K 0) :
     normResidueSymbol K n u b = 1 := by
@@ -111,9 +119,10 @@ theorem normResidueSymbol_eq_one_of_mem_unitFiltration_zero (hp : ¬ ringChar �
   rw [OneMemClass.coe_one, Units.val_one, map_one]
   exact mul_eq_right₀ (ne_zero_of_pow_eq_algebraMap hβ) |>.1 hfix
 
-/-- **The tame formula at a uniformizer.** If `n` is prime to the residue characteristic, `π` is a
-uniformizer and `b` is a unit of `𝒪[K]`, then `(π, b) = ω(b) ^ ((q - 1) / n)`, where `ω(b)` is the
-Teichmüller representative of `b` and `q` is the cardinality of the residue field. -/
+/-- *The tame formula at a uniformizer.* If {lean}`n` is prime to the residue characteristic,
+{lean}`π` is a uniformizer and {lean}`b` is a unit of $`\mathcal{O}[K]`, then
+$`(\pi, b) = \omega(b)^{(q - 1) / n}`, where $`\omega(b)` is the Teichmüller representative of
+{lean}`b` and $`q` is the cardinality of the residue field. -/
 theorem coe_normResidueSymbol_uniformizer (hp : ¬ ringChar 𝓀[K] ∣ n) {π b : Kˣ}
     (hπ : IsUniformizer K π) (hb : b ∈ unitFiltration K 0) :
     (normResidueSymbol K n π b : Kˣ) =
@@ -155,10 +164,10 @@ theorem coe_normResidueSymbol_uniformizer (hp : ¬ ringChar 𝓀[K] ∣ n) {π b
         rw [hd, Nat.mul_div_cancel_left _ (Nat.pos_of_neZero n), pow_mul, hz,
           Units.val_pow_eq_pow_val, map_pow]
 
-/-- **The tame formula with a unit radical.** If `n` is prime to the residue characteristic and
-`b` is a unit of `𝒪[K]`, then `(a, b) = ω(b) ^ (v(a) · (q - 1) / n)` for every `a ∈ Kˣ`, where
-`v` is the normalized valuation, `ω(b)` is the Teichmüller representative of `b` and `q` is the
-cardinality of the residue field. -/
+/-- *The tame formula with a unit radical.* If {lean}`n` is prime to the residue characteristic and
+{lean}`b` is a unit of $`\mathcal{O}[K]`, then $`(a, b) = \omega(b)^{v(a) \cdot (q - 1) / n}` for
+every $`a \in K^x`, where $`v` is the normalized valuation, $`\omega(b)` is the Teichmüller
+representative of {lean}`b` and $`q` is the cardinality of the residue field. -/
 theorem coe_normResidueSymbol_of_mem_unitFiltration_zero (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a : Kˣ) {b : Kˣ} (hb : b ∈ unitFiltration K 0) :
     (normResidueSymbol K n a b : Kˣ) =
@@ -179,9 +188,9 @@ theorem coe_normResidueSymbol_of_mem_unitFiltration_zero (hp : ¬ ringChar 𝓀[
   rw [hfa, SubgroupClass.coe_zpow, coe_normResidueSymbol_uniformizer hp hπ hb, ← zpow_natCast,
     ← zpow_mul, mul_comm]
 
-/-- **The tame congruence with a unit radical.** If `n` is prime to the residue characteristic and
-`b` is a unit of `𝒪[K]`, then `(a, b) ≡ b ^ (v(a) · (q - 1) / n)` modulo the maximal ideal: their
-quotient is a principal unit. -/
+/-- *The tame congruence with a unit radical.* If {lean}`n` is prime to the residue characteristic
+and {lean}`b` is a unit of $`\mathcal{O}[K]`, then $`(a, b) \equiv b^{v(a) \cdot (q - 1) / n}`
+modulo the maximal ideal: their quotient is a principal unit. -/
 theorem normResidueSymbol_mul_inv_zpow_mem_unitFiltration_one (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a : Kˣ) {b : Kˣ} (hb : b ∈ unitFiltration K 0) :
     (normResidueSymbol K n a b : Kˣ) *
@@ -194,9 +203,9 @@ theorem normResidueSymbol_mul_inv_zpow_mem_unitFiltration_one (hp : ¬ ringChar 
   rw [coe_normResidueSymbol_of_mem_unitFiltration_zero hp a hb, ← inv_zpow, ← mul_zpow, hωb]
   exact zpow_mem (inv_mem y.2.property) _
 
-/-- **The tame congruence characterizes the symbol.** If `n` is prime to the residue
-characteristic and `b` is a unit of `𝒪[K]`, then `(a, b)` is the unique `n`-th root of unity
-congruent to `b ^ (v(a) · (q - 1) / n)` modulo the maximal ideal. -/
+/-- *The tame congruence characterizes the symbol.* If {lean}`n` is prime to the residue
+characteristic and {lean}`b` is a unit of $`\mathcal{O}[K]`, then $`(a, b)` is the unique
+{lean}`n`-th root of unity congruent to $`b^{v(a) \cdot (q - 1) / n}` modulo the maximal ideal. -/
 theorem normResidueSymbol_eq_iff_mul_inv_zpow_mem_unitFiltration_one (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a : Kˣ) {b : Kˣ} (hb : b ∈ unitFiltration K 0) (ζ : rootsOfUnity n K) :
     normResidueSymbol K n a b = ζ ↔
@@ -213,10 +222,10 @@ theorem normResidueSymbol_eq_iff_mul_inv_zpow_mem_unitFiltration_one (hp : ¬ ri
 
 /-! ### The tame formula for arbitrary arguments -/
 
-/-- **Reduction of the tame formula to a uniformizer.** If `n` is prime to the residue
-characteristic and `π` is a uniformizer, then for all `a, b ∈ Kˣ`
-`(a, b) = (π, (-1) ^ (v(a) v(b)) · b ^ v(a) · a ^ (-v(b)))`, whose radical argument is a unit of
-`𝒪[K]` (`TauCeti.neg_one_zpow_mul_zpow_mul_zpow_mem_unitFiltration_zero`). -/
+/-- *Reduction of the tame formula to a uniformizer.* If {lean}`n` is prime to the residue
+characteristic and {lean}`π` is a uniformizer, then for all $`a, b \in K^x`
+$`(a, b) = (\pi, (-1)^{v(a) v(b)} \cdot b^v(a) \cdot a^{-v(b)})`, whose radical argument is a unit
+of $`\mathcal{O}[K]` ({name}`TauCeti.neg_one_zpow_mul_zpow_mul_zpow_mem_unitFiltration_zero`). -/
 theorem normResidueSymbol_eq_normResidueSymbol_uniformizer (hp : ¬ ringChar 𝓀[K] ∣ n) {π : Kˣ}
     (hπ : IsUniformizer K π) (a b : Kˣ) :
     normResidueSymbol K n a b = normResidueSymbol K n π
@@ -254,10 +263,10 @@ theorem normResidueSymbol_eq_normResidueSymbol_uniformizer (hp : ¬ ringChar �
   rw [mul_zpow, ← zpow_mul, mul_neg, zpow_neg _ (α * β), inv_zpow',
     mul_mul_mul_comm, mul_inv_cancel, one_mul]
 
-/-- **The tame formula.** If `n` is prime to the residue characteristic, then for all
-`a, b ∈ Kˣ` the norm-residue symbol is `(a, b) = ω(c) ^ ((q - 1) / n)`, where
-`c = (-1) ^ (v(a) v(b)) · b ^ v(a) · a ^ (-v(b))` is a unit of `𝒪[K]`, `ω(c)` is its Teichmüller
-representative and `q` is the cardinality of the residue field. -/
+/-- *The tame formula.* If {lean}`n` is prime to the residue characteristic, then for all
+$`a, b \in K^x` the norm-residue symbol is $`(a, b) = \omega(c)^{(q - 1) / n}`, where
+$`c = (-1)^{v(a) v(b)} \cdot b^v(a) \cdot a^{-v(b)}` is a unit of $`\mathcal{O}[K]`, $`\omega(c)` is
+its Teichmüller representative and $`q` is the cardinality of the residue field. -/
 theorem coe_normResidueSymbol_eq_fst_unitFiltrationZeroEquivProd_pow (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a b : Kˣ) :
     (normResidueSymbol K n a b : Kˣ) =
@@ -268,10 +277,10 @@ theorem coe_normResidueSymbol_eq_fst_unitFiltrationZeroEquivProd_pow (hp : ¬ ri
   rw [normResidueSymbol_eq_normResidueSymbol_uniformizer hp hπ a b]
   exact coe_normResidueSymbol_uniformizer hp hπ _
 
-/-- **The tame congruence.** If `n` is prime to the residue characteristic, then for all
-`a, b ∈ Kˣ` the norm-residue symbol satisfies
-`(a, b) ≡ ((-1) ^ (v(a) v(b)) · b ^ v(a) · a ^ (-v(b))) ^ ((q - 1) / n)` modulo the maximal ideal:
-their quotient is a principal unit. -/
+/-- *The tame congruence.* If {lean}`n` is prime to the residue characteristic, then for all
+$`a, b \in K^x` the norm-residue symbol satisfies
+$`(a, b) \equiv ((-1)^{v(a) v(b)} \cdot b^v(a) \cdot a^{-v(b)})^{(q - 1) / n}` modulo the maximal
+ideal: their quotient is a principal unit. -/
 theorem normResidueSymbol_mul_inv_pow_mem_unitFiltration_one (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a b : Kˣ) :
     (normResidueSymbol K n a b : Kˣ) *
@@ -285,10 +294,10 @@ theorem normResidueSymbol_mul_inv_pow_mem_unitFiltration_one (hp : ¬ ringChar �
   rwa [(isUniformizer_def π).1 hπ, toAdd_ofAdd, one_mul, zpow_natCast,
     ← normResidueSymbol_eq_normResidueSymbol_uniformizer hp hπ a b] at h
 
-/-- **The tame congruence characterizes the symbol.** If `n` is prime to the residue
-characteristic, then for all `a, b ∈ Kˣ` the norm-residue symbol `(a, b)` is the unique `n`-th root
-of unity congruent to `((-1) ^ (v(a) v(b)) · b ^ v(a) · a ^ (-v(b))) ^ ((q - 1) / n)` modulo the
-maximal ideal. -/
+/-- *The tame congruence characterizes the symbol.* If {lean}`n` is prime to the residue
+characteristic, then for all $`a, b \in K^x` the norm-residue symbol $`(a, b)` is the unique
+{lean}`n`-th root of unity congruent to
+$`((-1)^{v(a) v(b)} \cdot b^v(a) \cdot a^{-v(b)})^{(q - 1) / n}` modulo the maximal ideal. -/
 theorem normResidueSymbol_eq_iff_mul_inv_pow_mem_unitFiltration_one (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a b : Kˣ) (ζ : rootsOfUnity n K) :
     normResidueSymbol K n a b = ζ ↔
@@ -303,9 +312,10 @@ theorem normResidueSymbol_eq_iff_mul_inv_pow_mem_unitFiltration_one (hp : ¬ rin
       (neg_one_zpow_mul_zpow_mul_zpow_mem_unitFiltration_zero a b),
     (isUniformizer_def π).1 hπ, toAdd_ofAdd, one_mul, zpow_natCast]
 
-/-- **The tame criterion for triviality.** If `n` is prime to the residue characteristic, then for
-all `a, b ∈ Kˣ` the norm-residue symbol `(a, b)` is trivial exactly when the unit
-`(-1) ^ (v(a) v(b)) · b ^ v(a) · a ^ (-v(b))` of `𝒪[K]` is an `n`-th power in `K`. -/
+/-- *The tame criterion for triviality.* If {lean}`n` is prime to the residue characteristic, then
+for all $`a, b \in K^x` the norm-residue symbol $`(a, b)` is trivial exactly when the unit
+$`(-1)^{v(a) v(b)} \cdot b^v(a) \cdot a^{-v(b)}` of $`\mathcal{O}[K]` is an {lean}`n`-th power in
+{lean}`K`. -/
 theorem normResidueSymbol_eq_one_iff_mem_range_powMonoidHom (hp : ¬ ringChar 𝓀[K] ∣ n)
     (a b : Kˣ) :
     normResidueSymbol K n a b = 1 ↔

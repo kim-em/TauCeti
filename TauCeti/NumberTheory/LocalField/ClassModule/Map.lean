@@ -10,22 +10,24 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomologi
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.ClassIdentification
 
+set_option doc.verso true
+
 /-!
 # Second cohomology of maps to local Galois class modules
 
-Let `W` be an open normal subgroup of a local absolute Galois group `G_K`. Any continuous
-map `G → G_K` inducing an isomorphism `G/V ≃ G_K/W` is onto on second cohomology of the
-pro-`p` class modules, for a prime `p` invertible in `K`. The arithmetic extension class
+Let $`W` be an open normal subgroup of a local absolute Galois group $`G_K`. Any continuous
+map $`G \to G_K` inducing an isomorphism $`G/V \simeq G_K/W` is onto on second cohomology of the
+pro-$`p` class modules, for a prime $`p` invertible in $`K`. The arithmetic extension class
 generates, and naturality supplies a preimage of that generator.
 
-In particular, lifts of a generating family of `G_K/W` to `G_K` induce a surjection on
-second cohomology from its pro-`p` relation group to the arithmetic class module.
-Surjectivity of the lift to `G_K` is not needed. For a surjective free presentation this
+In particular, lifts of a generating family of $`G_K/W` to $`G_K` induce a surjection on
+second cohomology from its pro-$`p` relation group to the arithmetic class module.
+Surjectivity of the lift to $`G_K` is not needed. For a surjective free presentation this
 is the input for proving projectivity of the kernel of the induced integral relation-module map.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (3.6.4)(iii) and the proof of (7.4.2)(i).
 -/
 
@@ -43,7 +45,7 @@ variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] [ValuativeRel K]
 include hp hW
 
 /-- A map inducing an isomorphism onto a finite local Galois quotient is surjective on
-second cohomology of its pro-`p` class modules. Only the quotient map, not the ambient
+second cohomology of its pro-{lean}`p` class modules. Only the quotient map, not the ambient
 homomorphism or its restriction to the kernels, must be an isomorphism. -/
 theorem explicitCoeff2_abelianizationProPMapEquivariant_absoluteGaloisGroup_surjective
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -67,7 +69,7 @@ theorem explicitCoeff2_abelianizationProPMapEquivariant_absoluteGaloisGroup_surj
   exact (contCohomologyClass_absoluteGaloisGroup_generates hp hW).1
 
 /-- Lifts of quotient generators to a local absolute Galois group induce a surjection
-on second cohomology from the pro-`p` relation group to the arithmetic class module.
+on second cohomology from the pro-{lean}`p` relation group to the arithmetic class module.
 The lift itself need not be surjective onto the absolute Galois group. -/
 theorem freeProfiniteGroup.explicitCoeff2_abelianizationProPMapEquivariant_surjective
     {ι : Type} :

@@ -9,15 +9,18 @@ public import Mathlib.Analysis.Meromorphic.Basic
 public import Mathlib.NumberTheory.LSeries.Deriv
 import Mathlib.Analysis.Complex.HalfPlane
 import TauCeti.NumberTheory.LSeries.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphy of the totalized Dirichlet series
 
-`LSeries a` is zero where its defining series is not summable. Consequently, it cannot be
-meromorphic on its finite abscissa of absolute convergence: a meromorphic germ there would
-propagate the zero values on the left into the convergence half-plane on the right, forcing
-all coefficients away from zero to vanish. In particular, local meromorphy of the totalized
-series implies analyticity.
+{forward_lean}`LSeries a` is zero where its defining series is not summable. Consequently, it cannot
+be meromorphic on its finite abscissa of absolute convergence: a meromorphic germ there would
+propagate the zero values on the left into the convergence half-plane on the right, forcing all
+coefficients away from zero to vanish. In particular, local meromorphy of the totalized series
+implies analyticity.
 
 These statements concern the totalized series, not an arbitrary meromorphic continuation.
 -/

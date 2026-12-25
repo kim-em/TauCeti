@@ -9,20 +9,23 @@ public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.ClippedSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clipped Mangoldt sums twisted by Jacobi symbols
 
-For coefficients `κ`, the Mangoldt sum twisted by the Jacobi symbol `(n/q)` with weight
-`min(1, x/n)` is `TauCeti.clippedSum S (fun n ↦ Λ(n) κ(n) (n/q)) x`. Its slope in `x` is
-`TauCeti.clippedSlope` of the same coefficients. Since `x` times the slope is the clipped sum
-with the coefficients at `n ≤ x` set to zero, a mean-square estimate over moduli `q` that is
-uniform in coefficients of norm at most one also controls the mean square of the slope
-(`TauCeti.sum_norm_clippedSlope_vonMangoldt_jacobiSym_sq_le`).
+For coefficients $`\kappa`, the Mangoldt sum twisted by the Jacobi symbol $`(n/q)` with weight
+$`\min(1, x/n)` is $`\operatorname{clippedSum}(S, n \mapsto \Lambda(n) \kappa(n) (n/q), x)`. Its
+slope in $`x` is {name}`TauCeti.clippedSlope` of the same coefficients. Since $`x` times the slope
+is the clipped sum with the coefficients at $`n \le x` set to zero, a mean-square estimate over
+moduli $`q` that is uniform in coefficients of norm at most one also controls the mean square of the
+slope ({forward}`TauCeti.sum_norm_clippedSlope_vonMangoldt_jacobiSym_sq_le`).
 
 The use of the clipped sum and its slope in quadratic twist selection is from L. Alpöge's Lean
 formalization of the Riemann hypothesis for Dirichlet L-functions
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -31,7 +34,7 @@ open scoped ArithmeticFunction.vonMangoldt
 
 namespace TauCeti
 
-/-- A second-moment bound over moduli `q ∈ P` for clipped Jacobi-twisted Mangoldt sums, uniform
+/-- A second-moment bound over moduli $`q \in P` for clipped Jacobi-twisted Mangoldt sums, uniform
 over coefficients of norm at most one, also bounds the second moment of their slopes at the same
 nonzero scale. -/
 theorem sum_norm_clippedSlope_vonMangoldt_jacobiSym_sq_le {P S : Finset ℕ} {x B : ℝ}

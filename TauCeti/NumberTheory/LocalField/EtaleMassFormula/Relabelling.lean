@@ -10,22 +10,24 @@ public import TauCeti.FieldTheory.Galois.GaloisSet.Relabelling
 import TauCeti.GroupTheory.GroupAction.Orbit.ENNReal
 import Mathlib.Data.Fintype.Perm
 
+set_option doc.verso true
+
 /-!
 # Étale mass as an automorphism-weighted orbit sum
 
 Relabelling a Galois set preserves its discriminant exponent. Consequently the étale mass,
-defined as a sum over labelled Galois sets divided by `n!`, is a sum over relabelling orbits
+defined as a sum over labelled Galois sets divided by $`n!`, is a sum over relabelling orbits
 weighted by the reciprocal order of the group of equivariant permutations. This supplies
 the counting step in identifying the étale mass with a sum over isomorphism classes of
 finite étale algebras; identifying those algebras with Galois sets is a separate statement.
 
-The orbit space can be infinite, and all sums take values in `ℝ≥0∞`.
+The orbit space can be infinite, and all sums take values in $`\mathbb{R}\ge0\infty`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density
   of number field discriminants*, IMRN 2007, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN 2007, rnm021.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN 2007, rnm021.
 -/
 
 public section

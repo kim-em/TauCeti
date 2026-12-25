@@ -14,93 +14,103 @@ import TauCeti.MeasureTheory.Group.LocalFieldScaling
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.RingTheory.Valuation.Integers
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar character of a nonarchimedean local field
 
-Let `K` be a nonarchimedean local field whose residue field has `q` elements. The ring of
-integers `𝒪[K]` is a compact open subgroup of `K`, so there is exactly one additive Haar measure
-on `K` giving it mass one; at a finite place of a number field this is the local measure `dx_v`
+Let $`K` be a nonarchimedean local field whose residue field has $`q` elements. The ring of integers
+$`\mathcal{O}[K]` is a compact open subgroup of $`K`, so there is exactly one additive Haar measure
+on $`K` giving it mass one; at a finite place of a number field this is the local measure $`dx_v`
 from which the Haar measures of the adeles are assembled.
 
-Multiplication by a unit `a` of `K` carries additive Haar measure to a multiple of itself, and
-the factor is Mathlib's distributive Haar character `MeasureTheory.distribHaarChar K a`. This
-file identifies that character with the normalized absolute value:
+Multiplication by a unit $`a` of $`K` carries additive Haar measure to a multiple of itself, and the
+factor is Mathlib's distributive Haar character {name}`MeasureTheory.distribHaarChar` applied to
+$`K` and $`a`. This file identifies that character with the normalized absolute value:
 
-`distribHaarChar K a = |a|_K = q ^ (-v_K(a))`,
+$`\operatorname{distribHaarChar}(K, a) = |a|_K = q^{-v_K(a)}`,
 
-where `v_K` is the normalized valuation, so that a uniformizer scales Haar measure by `q⁻¹`
-and the units of `𝒪[K]` preserve it. Equivalently, `μ (a • s) = |a|_K * μ s` for every additive
-Haar measure `μ` and every set `s`, and `a ≠ 0` pushes `μ` forward to `|a|_K⁻¹ • μ`. The
-statements hold in every characteristic: no argument here uses characteristic zero.
+where $`v_K` is the normalized valuation, so that a uniformizer scales Haar measure by $`q^{-1}` and
+the units of $`\mathcal{O}[K]` preserve it. Equivalently, $`\mu(a \cdot s) = |a|_K \cdot \mu(s)` for
+every additive Haar measure $`\mu` and every set $`s`, and $`a \ne 0` pushes $`\mu` forward to
+$`|a|_K^{-1} \cdot \mu`. The statements hold in every characteristic: no argument here uses
+characteristic zero.
 
-The computation reduces to a uniformizer `ϖ`. The maximal ideal `ϖ • 𝒪[K]` has index `q` in
-`𝒪[K]`, so it has `q⁻¹` times the mass of `𝒪[K]`
-(`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow` in one coordinate); a unit of
-`𝒪[K]` maps `𝒪[K]` onto itself; and every unit of `K` is a unit of `𝒪[K]` times a power of `ϖ`.
+The computation reduces to a uniformizer $`\varpi`. The maximal ideal $`\varpi \cdot \mathcal{O}[K]`
+has index $`q` in $`\mathcal{O}[K]`, so it has $`q^{-1}` times the mass of $`\mathcal{O}[K]`
+({name}`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow` in one coordinate); a unit of
+$`\mathcal{O}[K]` maps $`\mathcal{O}[K]` onto itself; and every unit of $`K` is a unit of
+$`\mathcal{O}[K]` times a power of $`\varpi`.
 
 ## Main definitions
 
-* `TauCeti.integerPositiveCompacts`: the ring of integers as a compact set with nonempty
-  interior, the normalizing set of Mathlib's `MeasureTheory.Measure.addHaarMeasure`.
-  Its indicator `1_𝒪` is continuous, locally constant and of compact support
-  (`TauCeti.continuous_indicator_integer`, `TauCeti.isLocallyConstant_indicator_integer`,
-  `TauCeti.hasCompactSupport_indicator_integer`).
+* {forward}`TauCeti.integerPositiveCompacts`: the ring of integers as a compact set with nonempty
+  interior, the normalizing set of Mathlib's {name}`MeasureTheory.Measure.addHaarMeasure`. Its
+  indicator $`1_{\mathcal{O}}` is continuous, locally constant and of compact support
+  ({forward}`TauCeti.continuous_indicator_integer`,
+  {forward}`TauCeti.isLocallyConstant_indicator_integer`,
+  {forward}`TauCeti.hasCompactSupport_indicator_integer`).
 
 ## Main results
 
-* `TauCeti.existsUnique_isAddHaarMeasure_measure_integer_eq_one`: there is exactly one additive
-  Haar measure on `K` giving `𝒪[K]` mass one.
-* `MeasureTheory.Measure.addHaar_smul_integer_of_irreducible`: the maximal ideal `ϖ • 𝒪[K]`
-  has `q⁻¹` times the mass of `𝒪[K]`.
-* `TauCeti.indicator_integer_mul_of_mem_unitFiltration_zero`: `1_𝒪(u x) = 1_𝒪(x)` for
-  `u ∈ 𝒪[K]ˣ`.
-* `TauCeti.indicator_integer_sub_indicator_integer_inv_mul`: on `Kˣ`, `1_𝒪 - 1_𝒪(ϖ⁻¹ ·)` is the
-  indicator of `𝒪[K]ˣ` for a uniformizer `ϖ`.
-* `MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue`: the Haar character of `a ∈ Kˣ`
-  is `|a|_K`; `MeasureTheory.distribHaarChar_eq_zpow` writes it as `q ^ (-v_K(a))`.
-* `MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det`: an invertible matrix `g` scales
-  additive Haar measure on `ι → K` by `|det g|_K`.
-* `MeasureTheory.distribHaarChar_of_isUniformizer`: a uniformizer has character `q⁻¹`.
-* `MeasureTheory.distribHaarChar_eq_one_iff`: the kernel of the character is the unit group
-  of `𝒪[K]`.
-* `Irreducible.distribHaarChar_unitsMk0`, `Units.distribHaarChar_map_subtype_eq_one`,
-  `TauCeti.distribHaarChar_eq_one_of_mem_unitFiltration_zero`: character specializations on
-  irreducible elements, valuation-ring units, and `unitFiltration K 0`.
-* `MeasureTheory.Measure.addHaar_smul_eq_normalizedAbsoluteValue_mul`: `μ (a • s) = |a|_K μ s`
-  for every `a ∈ K`, including `a = 0`.
-* `MeasureTheory.Measure.map_addHaar_smul_eq_inv_normalizedAbsoluteValue_smul`: for `a ≠ 0`,
-  multiplication by `a` pushes `μ` forward to `|a|_K⁻¹ • μ`.
-* `MeasureTheory.Measure.eq_normalizedAbsoluteValue_of_addHaar_smul_integer`: the only real factor
-  by which `a ≠ 0` can scale the Haar mass of `𝒪[K]` is `|a|_K`.
-* `MeasureTheory.Measure.addHaar_preimage_mul_left`,
-  `MeasureTheory.Measure.map_units_mul_left_addHaar`,
-  `MeasureTheory.Measure.map_mul_left_addHaar_of_isUniformizer`,
-  `MeasureTheory.Measure.map_integerUnits_mul_left_addHaar`,
-  `MeasureTheory.Measure.lintegral_comp_mul_left_addHaar`,
-  `MeasureTheory.Measure.integral_comp_mul_left_addHaar`: preimage, pushforward, and integral
-  change of variables under multiplication on `K`.
-* `MeasureTheory.Measure.addHaar_image_mulVec`: a square matrix over `𝒪[K]` whose determinant is
-  associated to `ϖ ^ k` scales Haar measure on `ι → K` by `q ^ (-k)`.
-* `MeasureTheory.Measure.addHaar_setOf_valuation_le_uniformizer_zpow`: the fractional ideal
-  `𝓂[K] ^ m = {x | valuation K x ≤ uniformizer K ^ m}` has mass `q ^ (-m)` times that of `𝒪[K]`.
-* `MeasureTheory.Measure.addHaar_setOf_normalizedAbsoluteValue_le`,
-  `MeasureTheory.Measure.addHaar_setOf_normalizedAbsoluteValue_lt` and
-  `MeasureTheory.Measure.addHaar_setOf_normalizedAbsoluteValue_eq`: the ball `|x|_K ≤ |a|_K`, the
-  ball `|x|_K < |a|_K` and the sphere `|x|_K = |a|_K` have masses `|a|_K`, `q⁻¹ |a|_K` and
-  `(1 - q⁻¹) |a|_K` times that of `𝒪[K]`.
-* `TauCeti.measurableSet_setOf_normalizedAbsoluteValue_le`,
-  `TauCeti.measurableSet_setOf_normalizedAbsoluteValue_lt` and
-  `TauCeti.measurableSet_setOf_normalizedAbsoluteValue_eq`: these balls and spheres are
+* {forward}`TauCeti.existsUnique_isAddHaarMeasure_measure_integer_eq_one`: there is exactly one
+  additive Haar measure on $`K` giving $`\mathcal{O}[K]` mass one.
+* {forward}`MeasureTheory.Measure.addHaar_smul_integer_of_irreducible`: the maximal ideal
+  $`\varpi \cdot \mathcal{O}[K]` has $`q^{-1}` times the mass of $`\mathcal{O}[K]`.
+* {forward}`TauCeti.indicator_integer_mul_of_mem_unitFiltration_zero`:
+  $`1_{\mathcal{O}}(u x) = 1_{\mathcal{O}}(x)` for $`u \in \mathcal{O}[K]^x`.
+* {forward}`TauCeti.indicator_integer_sub_indicator_integer_inv_mul`: on $`K^x`,
+  $`1_{\mathcal{O}} - 1_{\mathcal{O}}(\varpi^{-1} \cdot)` is the indicator of $`\mathcal{O}[K]^x`
+  for a uniformizer $`\varpi`.
+* {forward}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue`: the Haar character of
+  $`a \in K^x` is $`|a|_K`; {forward}`MeasureTheory.distribHaarChar_eq_zpow` writes it as
+  $`q^{-v_K(a)}`.
+* {forward}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det`: an invertible matrix $`g`
+  scales additive Haar measure on $`\iota \to K` by $`|\det g|_K`.
+* {forward}`MeasureTheory.distribHaarChar_of_isUniformizer`: a uniformizer has character $`q^{-1}`.
+* {forward}`MeasureTheory.distribHaarChar_eq_one_iff`: the kernel of the character is the unit group
+  of $`\mathcal{O}[K]`.
+* {forward}`Irreducible.distribHaarChar_unitsMk0`,
+  {forward}`Units.distribHaarChar_map_subtype_eq_one`,
+  {forward}`TauCeti.distribHaarChar_eq_one_of_mem_unitFiltration_zero`: character specializations on
+  irreducible elements, valuation-ring units, and $`\operatorname{unitFiltration}(K, 0)`.
+* {forward}`MeasureTheory.Measure.addHaar_smul_eq_normalizedAbsoluteValue_mul`:
+  $`\mu (a \cdot s) = |a|_K \mu s` for every $`a \in K`, including $`a = 0`.
+* {forward}`MeasureTheory.Measure.map_addHaar_smul_eq_inv_normalizedAbsoluteValue_smul`: for
+  $`a \ne 0`, multiplication by $`a` pushes $`\mu` forward to $`|a|_K^{-1} \cdot \mu`.
+* {forward}`MeasureTheory.Measure.eq_normalizedAbsoluteValue_of_addHaar_smul_integer`: the only real
+  factor by which $`a \ne 0` can scale the Haar mass of $`\mathcal{O}[K]` is $`|a|_K`.
+* {forward}`MeasureTheory.Measure.addHaar_preimage_mul_left`,
+  {forward}`MeasureTheory.Measure.map_units_mul_left_addHaar`,
+  {forward}`MeasureTheory.Measure.map_mul_left_addHaar_of_isUniformizer`,
+  {forward}`MeasureTheory.Measure.map_integerUnits_mul_left_addHaar`,
+  {forward}`MeasureTheory.Measure.lintegral_comp_mul_left_addHaar`,
+  {forward}`MeasureTheory.Measure.integral_comp_mul_left_addHaar`: preimage, pushforward, and
+  integral change of variables under multiplication on $`K`.
+* {forward}`MeasureTheory.Measure.addHaar_image_mulVec`: a square matrix over $`\mathcal{O}[K]`
+  whose determinant is associated to $`\varpi^k` scales Haar measure on $`\iota \to K` by $`q^{-k}`.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_valuation_le_uniformizer_zpow`: the fractional ideal
+  $`\mathfrak{m}[K]^m = \{x \mid \operatorname{valuation}(K, x) \le \operatorname{uniformizer}(K)^m\}`
+  has mass $`q^{-m}` times that of $`\mathcal{O}[K]`.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_normalizedAbsoluteValue_le`,
+  {forward}`MeasureTheory.Measure.addHaar_setOf_normalizedAbsoluteValue_lt` and
+  {forward}`MeasureTheory.Measure.addHaar_setOf_normalizedAbsoluteValue_eq`: the ball
+  $`|x|_K \le |a|_K`, the ball $`|x|_K < |a|_K` and the sphere $`|x|_K = |a|_K` have masses
+  $`|a|_K`, $`q^{-1} |a|_K` and $`(1 - q^{-1}) |a|_K` times that of $`\mathcal{O}[K]`.
+* {forward}`TauCeti.measurableSet_setOf_normalizedAbsoluteValue_le`,
+  {forward}`TauCeti.measurableSet_setOf_normalizedAbsoluteValue_lt` and
+  {forward}`TauCeti.measurableSet_setOf_normalizedAbsoluteValue_eq`: these balls and spheres are
   measurable.
-* `MeasureTheory.Measure.addHaar_setOf_valuation_eq_one`: the units of `𝒪[K]`, the elements of
-  valuation one, have mass `(1 - q⁻¹) μ 𝒪[K]`.
+* {forward}`MeasureTheory.Measure.addHaar_setOf_valuation_eq_one`: the units of $`\mathcal{O}[K]`,
+  the elements of valuation one, have mass $`(1 - q^{-1}) \mu \mathcal{O}[K]`.
 
 ## References
 
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. I,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. I,
   2nd ed., §3.5, pp. 186–187 (the modulus of an automorphism of a local field).
-* A. V. Sutherland, *Number Theory I*, MIT 18.785 lecture notes, Lecture 23, §23.3, p. 6.
+* A. V. Sutherland, _Number Theory I_, MIT 18.785 lecture notes, Lecture 23, §23.3, p. 6.
 -/
 
 public section
@@ -113,10 +123,10 @@ namespace TauCeti
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The ring of integers `𝒪[K]` of a nonarchimedean local field, as a compact set with nonempty
-interior: it is compact, and open since the topology of `K` is valuative. Mathlib's
-`MeasureTheory.Measure.addHaarMeasure` at this set is the additive Haar measure giving `𝒪[K]`
-mass one. -/
+/-- The ring of integers $`\mathcal{O}[K]` of a nonarchimedean local field, as a compact set with
+nonempty interior: it is compact, and open since the topology of {lean}`K` is valuative. Mathlib's
+{name}`MeasureTheory.Measure.addHaarMeasure` at this set is the additive Haar measure giving
+$`\mathcal{O}[K]` mass one. -/
 noncomputable def integerPositiveCompacts : PositiveCompacts K where
   carrier := 𝒪[K]
   isCompact' := IsNonarchimedeanLocalField.isCompact_closedBall K 1
@@ -128,25 +138,28 @@ noncomputable def integerPositiveCompacts : PositiveCompacts K where
 theorem coe_integerPositiveCompacts : (integerPositiveCompacts K : Set K) = 𝒪[K] :=
   (rfl)
 
-/-- The indicator `1_𝒪` of the ring of integers is continuous: `𝒪[K]` is clopen. -/
+/-- The indicator $`1_{\mathcal{O}}` of the ring of integers is continuous: $`\mathcal{O}[K]` is
+clopen. -/
 theorem continuous_indicator_integer {M : Type*} [TopologicalSpace M] [Zero M] [One M] :
     Continuous ((𝒪[K] : Set K).indicator (1 : K → M)) :=
   (Valuation.isClopen_integer (v := valuation K)).continuous_indicator continuous_const
 
-/-- The indicator `1_𝒪` of the ring of integers is locally constant: `𝒪[K]` is clopen. -/
+/-- The indicator $`1_{\mathcal{O}}` of the ring of integers is locally constant: $`\mathcal{O}[K]`
+is clopen. -/
 theorem isLocallyConstant_indicator_integer {M : Type*} [Zero M] [One M] :
     IsLocallyConstant ((𝒪[K] : Set K).indicator (1 : K → M)) :=
   ((LocallyConstant.const K (1 : M)).indicator
     (Valuation.isClopen_integer (v := valuation K))).isLocallyConstant
 
-/-- The indicator `1_𝒪` of the ring of integers has compact support. -/
+/-- The indicator $`1_{\mathcal{O}}` of the ring of integers has compact support. -/
 theorem hasCompactSupport_indicator_integer {M : Type*} [Zero M] [One M] :
     HasCompactSupport ((𝒪[K] : Set K).indicator (1 : K → M)) :=
   HasCompactSupport.intro (integerPositiveCompacts K).isCompact
     fun _ hx ↦ Set.indicator_of_notMem hx _
 
 variable {K} in
-/-- Multiplying by a unit `u ∈ 𝒪[K]ˣ` leaves `1_𝒪` unchanged: `1_𝒪(u x) = 1_𝒪(x)`. -/
+/-- Multiplying by a unit $`u \in \mathcal{O}[K]^x` leaves $`1_{\mathcal{O}}` unchanged:
+$`1_{\mathcal{O}}(u x) = 1_{\mathcal{O}}(x)`. -/
 theorem indicator_integer_mul_of_mem_unitFiltration_zero {M : Type*} [Zero M] [One M] {u : Kˣ}
     (hu : u ∈ unitFiltration K 0) (x : K) :
     (𝒪[K] : Set K).indicator (1 : K → M) (u * x) = (𝒪[K] : Set K).indicator 1 x := by
@@ -158,8 +171,9 @@ theorem indicator_integer_mul_of_mem_unitFiltration_zero {M : Type*} [Zero M] [O
   · rw [Set.indicator_of_notMem (mt h.1 hx), Set.indicator_of_notMem hx]
 
 variable {K} in
-/-- On units, `1_𝒪 - 1_𝒪(ϖ⁻¹ ·)` is the indicator of `𝒪[K]ˣ`, for a uniformizer `ϖ`: the
-elements of `𝒪[K]` outside `ϖ 𝒪[K]` are the units. -/
+/-- On units, $`1_{\mathcal{O}} - 1_{\mathcal{O}}(\varpi^{-1} \cdot)` is the indicator of
+$`\mathcal{O}[K]^x`, for a uniformizer {lean}`ϖ`: the elements of $`\mathcal{O}[K]` outside
+$`\varpi \mathcal{O}[K]` are the units. -/
 theorem indicator_integer_sub_indicator_integer_inv_mul {M : Type*} [AddGroup M] [One M]
     {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) (x : Kˣ) :
     (𝒪[K] : Set K).indicator (1 : K → M) x -
@@ -185,23 +199,24 @@ theorem indicator_integer_sub_indicator_integer_inv_mul {M : Type*} [AddGroup M]
     · rw [Set.indicator_of_notMem (mt h₁.1 (by omega)), Set.indicator_of_notMem (mt h₀.1 hx')]
 
 /-- In a ring with a valuative topology, the elements of valuation one form a measurable set: they
-are the sphere of radius one, which is closed (`Valuation.isClosed_sphere`). In a local field these
-are the units of the ring of integers. -/
+are the sphere of radius one, which is closed ({name}`Valuation.isClosed_sphere`). In a local field
+these are the units of the ring of integers. -/
 theorem measurableSet_setOf_valuation_eq_one {R : Type*} [Ring R] [ValuativeRel R]
     [TopologicalSpace R] [IsValuativeTopology R] [MeasurableSpace R] [OpensMeasurableSpace R] :
     MeasurableSet {x : R | valuation R x = 1} := by
   simpa only [Valuation.restrict_eq_one_iff] using ((valuation R).isClosed_sphere 1).measurableSet
 
-/-- **The normalized Haar measure of a local field.** There is exactly one additive Haar measure
-on `K` giving the ring of integers `𝒪[K]` mass one, namely
-`MeasureTheory.Measure.addHaarMeasure (integerPositiveCompacts K)`. -/
+/-- *The normalized Haar measure of a local field.* There is exactly one additive Haar measure
+on {lean}`K` giving the ring of integers $`\mathcal{O}[K]` mass one, namely
+{lean}`MeasureTheory.Measure.addHaarMeasure (integerPositiveCompacts K)`. -/
 theorem existsUnique_isAddHaarMeasure_measure_integer_eq_one [MeasurableSpace K]
     [BorelSpace K] : ∃! μ : Measure K, μ.IsAddHaarMeasure ∧ μ 𝒪[K] = 1 :=
   ⟨addHaarMeasure (integerPositiveCompacts K), ⟨inferInstance, addHaarMeasure_self⟩,
     fun μ ⟨_, hμ⟩ ↦ ((addHaarMeasure_eq_iff (integerPositiveCompacts K) μ).2 hμ).symm⟩
 
 variable {K} in
-/-- The dilate `a • 𝒪[K]` is the closed ball `|x|_K ≤ |a|_K`; for `a = 0` both are `{0}`. -/
+/-- The dilate $`a \cdot \mathcal{O}[K]` is the closed ball $`|x|_K \le |a|_K`; for $`a = 0` both
+are {lean}`({0} : Set K)`. -/
 theorem smul_integer_eq_setOf_normalizedAbsoluteValue_le (a : K) :
     a • (𝒪[K] : Set K) = {x | normalizedAbsoluteValue K x ≤ normalizedAbsoluteValue K a} := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -216,21 +231,21 @@ section MeasurableSet
 
 variable {K} [MeasurableSpace K] [OpensMeasurableSpace K]
 
-/-- The closed ball `|x|_K ≤ r` is measurable. -/
+/-- The closed ball $`|x|_K \le r` is measurable. -/
 @[measurability]
 theorem measurableSet_setOf_normalizedAbsoluteValue_le (r : ℚ≥0) :
     MeasurableSet {x : K | normalizedAbsoluteValue K x ≤ r} := by
   simp_rw [← NNRat.cast_le (K := ℝ)]
   exact (isClosed_le continuous_normalizedAbsoluteValue continuous_const).measurableSet
 
-/-- The open ball `|x|_K < r` is measurable. -/
+/-- The open ball $`|x|_K < r` is measurable. -/
 @[measurability]
 theorem measurableSet_setOf_normalizedAbsoluteValue_lt (r : ℚ≥0) :
     MeasurableSet {x : K | normalizedAbsoluteValue K x < r} := by
   simp_rw [← NNRat.cast_lt (K := ℝ)]
   exact (isOpen_lt continuous_normalizedAbsoluteValue continuous_const).measurableSet
 
-/-- The sphere `|x|_K = r` is measurable. -/
+/-- The sphere $`|x|_K = r` is measurable. -/
 @[measurability]
 theorem measurableSet_setOf_normalizedAbsoluteValue_eq (r : ℚ≥0) :
     MeasurableSet {x : K | normalizedAbsoluteValue K x = r} := by
@@ -248,10 +263,10 @@ open TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- For every additive Haar measure on `K` and every uniformizer `ϖ`, the maximal ideal
-`ϖ • 𝒪[K]` has `q⁻¹` times the mass of `𝒪[K]`, where `q` is the cardinality of the residue field:
-the box formula `MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow` in one
-coordinate. -/
+/-- For every additive Haar measure on {lean}`K` and every uniformizer {lean}`ϖ`, the maximal ideal
+$`\varpi \cdot \mathcal{O}[K]` has $`q^{-1}` times the mass of $`\mathcal{O}[K]`, where $`q` is the
+cardinality of the residue field: the box formula
+{name}`MeasureTheory.Measure.measure_univ_pi_image_maximalIdeal_pow` in one coordinate. -/
 theorem Measure.addHaar_smul_integer_of_irreducible [MeasurableSpace K] [BorelSpace K]
     (μ : Measure K) [μ.IsAddHaarMeasure] {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) :
     μ ((ϖ : K) • (𝒪[K] : Set K)) = (Nat.card 𝓀[K] : ℝ≥0∞)⁻¹ * μ 𝒪[K] := by
@@ -260,9 +275,9 @@ theorem Measure.addHaar_smul_integer_of_irreducible [MeasurableSpace K] [BorelSp
   simpa [integerBox_def, pi_pi, hm] using
     measure_univ_pi_image_maximalIdeal_pow (Measure.pi fun _ : Unit ↦ μ) (fun _ ↦ 1)
 
-/-- **The Haar character of a local field.** Multiplication by `x ∈ Kˣ` scales additive Haar
-measure on `K` by `q ^ (-v_K(x))`, where `q` is the cardinality of the residue field and `v_K`
-the normalized valuation. -/
+/-- *The Haar character of a local field.* Multiplication by $`x \in K^x` scales additive Haar
+measure on {lean}`K` by $`q^{-v_K(x)}`, where $`q` is the cardinality of the residue field and
+$`v_K` the normalized valuation. -/
 theorem distribHaarChar_eq_zpow (x : Kˣ) :
     distribHaarChar K x = (Nat.card 𝓀[K] : ℝ≥0) ^ (-(normalizedValuation K x).toAdd) := by
   borelize K
@@ -282,15 +297,16 @@ theorem distribHaarChar_eq_zpow (x : Kˣ) :
     hchar _ _ (by simpa [Units.smul_def] using μ.addHaar_smul_integer_of_irreducible hϖ)
   simp [hu', hϖ', normalizedValuation_irreducible hϖ, (normalizedValuation_eq_one_iff u).2 hu]
 
-/-- **The Haar character of a local field is the normalized absolute value.** Multiplication
-by `x ∈ Kˣ` scales additive Haar measure on `K` by `|x|_K`. -/
+/-- *The Haar character of a local field is the normalized absolute value.* Multiplication
+by $`x \in K^x` scales additive Haar measure on {lean}`K` by $`|x|_K`. -/
 @[simp low]
 theorem distribHaarChar_eq_normalizedAbsoluteValue (x : Kˣ) :
     distribHaarChar K x = normalizedAbsoluteValue K (x : K) := by
   rw [distribHaarChar_eq_zpow, normalizedAbsoluteValue_coe, NNRat.cast_zpow, NNRat.cast_natCast]
 
-/-- **The Haar character of `GL_n` over a local field.** An invertible matrix `g` scales additive
-Haar measure on `ι → K` by the normalized absolute value `|det g|_K` of its determinant. -/
+/-- *The Haar character of $`\operatorname{GL}_n` over a local field.* An invertible matrix
+{lean}`g` scales additive Haar measure on $`\iota \to K` by the normalized absolute value
+$`|\det g|_K` of its determinant. -/
 @[simp]
 theorem distribHaarChar_eq_normalizedAbsoluteValue_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : GL ι K) :
@@ -298,15 +314,15 @@ theorem distribHaarChar_eq_normalizedAbsoluteValue_det {ι : Type*} [Fintype ι]
   rw [distribHaarChar_eq_distribHaarChar_det, distribHaarChar_eq_normalizedAbsoluteValue,
     Matrix.GeneralLinearGroup.val_det_apply]
 
-/-- A uniformizer scales additive Haar measure by `q⁻¹`, where `q` is the cardinality of the
+/-- A uniformizer scales additive Haar measure by $`q^{-1}`, where $`q` is the cardinality of the
 residue field. -/
 theorem distribHaarChar_of_isUniformizer {π : Kˣ} (hπ : IsUniformizer K π) :
     distribHaarChar K π = (Nat.card 𝓀[K] : ℝ≥0)⁻¹ := by
   rw [distribHaarChar_eq_zpow, (isUniformizer_def π).1 hπ]
   simp
 
-/-- The kernel of the Haar character is the unit group of `𝒪[K]`: multiplication by `x ∈ Kˣ`
-preserves additive Haar measure exactly when `x` has valuation one. -/
+/-- The kernel of the Haar character is the unit group of $`\mathcal{O}[K]`: multiplication by
+$`x \in K^x` preserves additive Haar measure exactly when {lean}`x` has valuation one. -/
 theorem distribHaarChar_eq_one_iff (x : Kˣ) :
     distribHaarChar K x = 1 ↔ valuation K (x : K) = 1 := by
   rw [distribHaarChar_eq_normalizedAbsoluteValue, ← normalizedAbsoluteValue_eq_one_iff]
@@ -322,8 +338,8 @@ namespace Irreducible
 
 open TauCeti
 
-/-- An irreducible element `π` of `𝒪[K]` viewed as a unit of `K` has distributive Haar character
-`q⁻¹`. -/
+/-- An irreducible element {lean}`π` of $`\mathcal{O}[K]` viewed as a unit of {lean}`K` has
+distributive Haar character $`q^{-1}`. -/
 @[grind =]
 theorem distribHaarChar_unitsMk0 {π : 𝒪[K]} (hπ : Irreducible π) :
     distribHaarChar K (Units.mk0 (π : K) fun h ↦ hπ.ne_zero (Subtype.ext h)) =
@@ -336,8 +352,8 @@ namespace Units
 
 open TauCeti
 
-/-- **Character of a valuation-ring unit.** Every unit `u ∈ 𝒪[K]ˣ` has distributive Haar character
-`1` on `K`. -/
+/-- *Character of a valuation-ring unit.* Every unit $`u \in \mathcal{O}[K]^x` has distributive Haar
+character $`1` on {lean}`K`. -/
 @[simp, grind =]
 theorem distribHaarChar_map_subtype_eq_one (u : 𝒪[K]ˣ) :
     distribHaarChar K (Units.map (Subring.subtype 𝒪[K] : 𝒪[K] →* K) u) = 1 := by
@@ -349,8 +365,8 @@ end Units
 
 namespace TauCeti
 
-/-- Every element of the depth-zero unit filtration `U(K, 0) = 𝒪[K]ˣ` has distributive Haar
-character `1`. -/
+/-- Every element of the depth-zero unit filtration $`U(K, 0) = \mathcal{O}[K]^x` has distributive
+Haar character $`1`. -/
 @[grind =]
 theorem distribHaarChar_eq_one_of_mem_unitFiltration_zero {u : Kˣ} (hu : u ∈ unitFiltration K 0) :
     distribHaarChar K u = 1 :=
@@ -368,8 +384,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [MeasurableSpace K] [BorelSpace K]
   (μ : Measure K) [μ.IsAddHaarMeasure]
 
-/-- **Scaling of Haar measure on a local field.** For every additive Haar measure `μ` on `K`,
-every `a ∈ K` and every set `s`, `μ (a • s) = |a|_K * μ s`. -/
+/-- *Scaling of Haar measure on a local field.* For every additive Haar measure {lean}`μ` on
+{lean}`K`, every $`a \in K` and every set {lean}`s`, $`\mu(a \cdot s) = |a|_K \cdot \mu(s)`. -/
 @[simp]
 theorem addHaar_smul_eq_normalizedAbsoluteValue_mul (a : K) (s : Set K) :
     μ (a • s) = (normalizedAbsoluteValue K a : ℝ≥0) * μ s := by
@@ -392,8 +408,8 @@ theorem addHaar_smul_eq_normalizedAbsoluteValue_mul (a : K) (s : Set K) :
     (by simpa [integerBox_def, pi_pi] using (integerPositiveCompacts K).isCompact.measure_ne_top) ()
   rwa [h0, pi_pi, Fintype.prod_unique] at h
 
-/-- **Pushforward of Haar measure on a local field.** For `a ≠ 0`, multiplication by `a` pushes
-every additive Haar measure `μ` on `K` forward to `|a|_K⁻¹ • μ`. -/
+/-- *Pushforward of Haar measure on a local field.* For $`a \ne 0`, multiplication by {lean}`a`
+pushes every additive Haar measure {lean}`μ` on {lean}`K` forward to $`|a|_K^{-1} \cdot \mu`. -/
 theorem map_addHaar_smul_eq_inv_normalizedAbsoluteValue_smul {a : K} (ha : a ≠ 0) :
     μ.map (a • ·) = (normalizedAbsoluteValue K a : ℝ≥0)⁻¹ • μ := by
   ext s hs
@@ -401,8 +417,8 @@ theorem map_addHaar_smul_eq_inv_normalizedAbsoluteValue_smul {a : K} (ha : a ≠
     addHaar_smul_eq_normalizedAbsoluteValue_mul, map_inv₀, smul_apply]
   simp
 
-/-- **The modulus is the normalized absolute value.** If multiplication by `a ≠ 0` scales the
-Haar mass of `𝒪[K]` by a real factor `c`, then `c = |a|_K`. -/
+/-- *The modulus is the normalized absolute value.* If multiplication by $`a \ne 0` scales the
+Haar mass of $`\mathcal{O}[K]` by a real factor {lean}`c`, then $`c = |a|_K`. -/
 theorem eq_normalizedAbsoluteValue_of_addHaar_smul_integer {a : K} (ha : a ≠ 0) {c : ℝ}
     (h : μ (a • (𝒪[K] : Set K)) = ENNReal.ofReal c * μ 𝒪[K]) :
     c = normalizedAbsoluteValue K a := by
@@ -420,17 +436,18 @@ theorem eq_normalizedAbsoluteValue_of_addHaar_smul_integer {a : K} (ha : a ≠ 0
   rw [ENNReal.toReal_ofReal hc.le, ENNReal.coe_toReal] at h'
   exact_mod_cast h'.symm
 
-/-- **Haar measure of a closed ball.** For every additive Haar measure `μ` on `K` and every
-`a ∈ K`, the ball `|x|_K ≤ |a|_K` has mass `|a|_K μ(𝒪[K])`. -/
+/-- *Haar measure of a closed ball.* For every additive Haar measure {lean}`μ` on {lean}`K` and
+every $`a \in K`, the ball $`|x|_K \le |a|_K` has mass $`|a|_K \mu(\mathcal{O}[K])`. -/
 theorem addHaar_setOf_normalizedAbsoluteValue_le (a : K) :
     μ {x | normalizedAbsoluteValue K x ≤ normalizedAbsoluteValue K a} =
       (normalizedAbsoluteValue K a : ℝ≥0) * μ 𝒪[K] := by
   rw [← smul_integer_eq_setOf_normalizedAbsoluteValue_le,
     addHaar_smul_eq_normalizedAbsoluteValue_mul]
 
-/-- **Haar measure of a fractional ideal.** For every additive Haar measure `μ` on `K` and every
-`m : ℤ`, the fractional ideal `𝓂[K] ^ m = {x | valuation K x ≤ uniformizer K ^ m}` has mass
-`q ^ (-m) μ(𝒪[K])`, where `q` is the cardinality of the residue field. -/
+/-- *Haar measure of a fractional ideal.* For every additive Haar measure {lean}`μ` on {lean}`K` and
+every $`m : \mathbb{Z}`, the fractional ideal
+$`\mathfrak{m}[K]^m = \{x \mid \operatorname{valuation}(K, x) \le \operatorname{uniformizer}(K)^m\}`
+has mass $`q^{-m} \mu(\mathcal{O}[K])`, where $`q` is the cardinality of the residue field. -/
 theorem addHaar_setOf_valuation_le_uniformizer_zpow (m : ℤ) :
     μ {x | valuation K x ≤ uniformizer K ^ m} = (Nat.card 𝓀[K] : ℝ≥0∞) ^ (-m) * μ 𝒪[K] := by
   -- Pick `a` of valuation `uniformizer K ^ m`, so that `v_K(a) = m` and the ideal is `|x| ≤ |a|`.
@@ -451,9 +468,9 @@ theorem addHaar_setOf_valuation_le_uniformizer_zpow (m : ℤ) :
   -- `push_cast` brings both sides to the same term, and `eq_self_iff_true` closes that goal.
   push_cast [ENNReal.coe_zpow hq, eq_self_iff_true]
 
-/-- **Haar measure of an open ball.** For every additive Haar measure `μ` on `K` and every
-`a ∈ K`, the ball `|x|_K < |a|_K` has mass `q⁻¹ |a|_K μ(𝒪[K])`, where `q` is the cardinality of
-the residue field. -/
+/-- *Haar measure of an open ball.* For every additive Haar measure {lean}`μ` on {lean}`K` and every
+$`a \in K`, the ball $`|x|_K < |a|_K` has mass $`q^{-1} |a|_K \mu(\mathcal{O}[K])`, where $`q` is
+the cardinality of the residue field. -/
 theorem addHaar_setOf_normalizedAbsoluteValue_lt (a : K) :
     μ {x | normalizedAbsoluteValue K x < normalizedAbsoluteValue K a} =
       (Nat.card 𝓀[K] : ℝ≥0∞)⁻¹ * (normalizedAbsoluteValue K a : ℝ≥0) * μ 𝒪[K] := by
@@ -471,9 +488,9 @@ theorem addHaar_setOf_normalizedAbsoluteValue_lt (a : K) :
     normalizedAbsoluteValue_irreducible hϖ]
   simp [ENNReal.coe_inv hq]
 
-/-- **Haar measure of a sphere.** For every additive Haar measure `μ` on `K` and every `a ∈ K`,
-the sphere `|x|_K = |a|_K` has mass `(1 - q⁻¹) |a|_K μ(𝒪[K])`, where `q` is the cardinality of
-the residue field. -/
+/-- *Haar measure of a sphere.* For every additive Haar measure {lean}`μ` on {lean}`K` and every
+$`a \in K`, the sphere $`|x|_K = |a|_K` has mass $`(1 - q^{-1}) |a|_K \mu(\mathcal{O}[K])`, where
+$`q` is the cardinality of the residue field. -/
 theorem addHaar_setOf_normalizedAbsoluteValue_eq (a : K) :
     μ {x | normalizedAbsoluteValue K x = normalizedAbsoluteValue K a} =
       (1 - (Nat.card 𝓀[K] : ℝ≥0∞)⁻¹) * (normalizedAbsoluteValue K a : ℝ≥0) * μ 𝒪[K] := by
@@ -494,18 +511,18 @@ theorem addHaar_setOf_normalizedAbsoluteValue_eq (a : K) :
     addHaar_setOf_normalizedAbsoluteValue_le, addHaar_setOf_normalizedAbsoluteValue_lt,
     mul_assoc, mul_assoc, ENNReal.sub_mul (fun _ _ ↦ by finiteness), one_mul]
 
-/-- **The Haar mass of the units.** The units of the ring of integers of a nonarchimedean local
-field, the elements of valuation one, have Haar mass `(1 - q⁻¹) μ 𝒪[K]`, where `q` is the
-cardinality of the residue field: they are the complement in `𝒪[K]` of the maximal ideal
-`ϖ 𝒪[K]`, of mass `q⁻¹ μ 𝒪[K]`. -/
+/-- *The Haar mass of the units.* The units of the ring of integers of a nonarchimedean local field,
+the elements of valuation one, have Haar mass $`(1 - q^{-1}) \mu \mathcal{O}[K]`, where $`q` is the
+cardinality of the residue field: they are the complement in $`\mathcal{O}[K]` of the maximal ideal
+$`\varpi \mathcal{O}[K]`, of mass $`q^{-1} \mu \mathcal{O}[K]`. -/
 theorem addHaar_setOf_valuation_eq_one :
     μ {x : K | valuation K x = 1} = (1 - (Nat.card 𝓀[K] : ℝ≥0∞)⁻¹) * μ 𝒪[K] := by
   simpa using addHaar_setOf_normalizedAbsoluteValue_eq μ (1 : K)
 
 section Scaling
 
-/-- Preimage under `x ↦ a * x` (`a ≠ 0`) multiplies any additive Haar measure on `K` by
-`|a|_K⁻¹`. -/
+/-- Preimage under $`x \mapsto a \cdot x` ($`a \ne 0`) multiplies any additive Haar measure on
+{lean}`K` by $`|a|_K^{-1}`. -/
 @[simp, grind =]
 theorem addHaar_preimage_mul_left {a : K} (ha : a ≠ 0) (s : Set K) :
     μ ((a * ·) ⁻¹' s) = ((normalizedAbsoluteValue K a : ℝ≥0) : ℝ≥0∞)⁻¹ * μ s := by
@@ -515,9 +532,10 @@ theorem addHaar_preimage_mul_left {a : K} (ha : a ≠ 0) (s : Set K) :
   rw [hpre, addHaar_smul_eq_normalizedAbsoluteValue_mul, map_inv₀, NNRat.cast_inv,
     ENNReal.coe_inv (coe_normalizedAbsoluteValue_ne_zero ha)]
 
-/-- **Pushforward of additive Haar measure by a unit (valuation form).** For `a ∈ Kˣ` and any
-additive Haar measure `μ` on `K`, `Measure.map (a * ·) μ = q ^ (v_K(a)) • μ`, where
-`q = Nat.card 𝓀[K]`. -/
+/-- *Pushforward of additive Haar measure by a unit (valuation form).* For $`a \in K^x` and any
+additive Haar measure {lean}`μ` on {lean}`K`,
+$`\operatorname{map}(a \cdot {-})\,\mu = q^{v_K(a)} \cdot \mu`, where
+$`q` = {lean}`Nat.card 𝓀[K]`. -/
 theorem map_units_mul_left_addHaar (a : Kˣ) :
     map ((a : K) * ·) μ =
       ((Nat.card 𝓀[K] : ℝ≥0) ^ (normalizedValuation K a).toAdd) • μ := by
@@ -528,14 +546,14 @@ theorem map_units_mul_left_addHaar (a : Kˣ) :
   push_cast
   rw [zpow_neg, inv_inv]
 
-/-- Multiplying by a uniformizer `ϖ ∈ Kˣ` pushes any additive Haar measure `μ` on `K` forward to
-`q • μ`. -/
+/-- Multiplying by a uniformizer $`\varpi \in K^x` pushes any additive Haar measure {lean}`μ` on
+{lean}`K` forward to $`q \cdot \mu`. -/
 theorem map_mul_left_addHaar_of_isUniformizer {ϖ : Kˣ} (hϖ : IsUniformizer K ϖ) :
     map ((ϖ : K) * ·) μ = (Nat.card 𝓀[K] : ℝ≥0) • μ := by
   rw [map_units_mul_left_addHaar μ ϖ, (isUniformizer_def ϖ).1 hϖ, toAdd_ofAdd, zpow_one]
 
-/-- **Valuation-ring units preserve additive Haar measure.** Left multiplication by any `u ∈ 𝒪[K]ˣ`
-leaves every additive Haar measure on `K` invariant. -/
+/-- *Valuation-ring units preserve additive Haar measure.* Left multiplication by any
+$`u \in \mathcal{O}[K]^x` leaves every additive Haar measure on {lean}`K` invariant. -/
 @[simp, grind =]
 theorem map_integerUnits_mul_left_addHaar (u : 𝒪[K]ˣ) :
     map (((u : 𝒪[K]) : K) * ·) μ = μ := by
@@ -544,7 +562,7 @@ theorem map_integerUnits_mul_left_addHaar (u : 𝒪[K]ˣ) :
   rw [hfun, map_addHaar_smul_eq_inv_normalizedAbsoluteValue_smul μ (by simp)]
   simp
 
-/-- Lower Lebesgue change of variables on `K` under `x ↦ a * x` (`a ≠ 0`). -/
+/-- Lower Lebesgue change of variables on {lean}`K` under $`x \mapsto a \cdot x` ($`a \ne 0`). -/
 theorem lintegral_comp_mul_left_addHaar {a : K} (ha : a ≠ 0) (f : K → ℝ≥0∞) :
     ∫⁻ x, f (a * x) ∂μ = ((normalizedAbsoluteValue K a : ℝ≥0) : ℝ≥0∞)⁻¹ * ∫⁻ x, f x ∂μ := by
   let e : K ≃ᵐ K := MeasurableEquiv.mulLeft₀ a ha
@@ -556,7 +574,7 @@ theorem lintegral_comp_mul_left_addHaar {a : K} (ha : a ≠ 0) (f : K → ℝ≥
   · exact h.symm
   · exact coe_normalizedAbsoluteValue_ne_zero ha
 
-/-- Bochner integral change of variables on `K` under `x ↦ a * x` (`a ≠ 0`). -/
+/-- Bochner integral change of variables on {lean}`K` under $`x \mapsto a \cdot x` ($`a \ne 0`). -/
 theorem integral_comp_mul_left_addHaar {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a : K} (ha : a ≠ 0) (f : K → F) :
     ∫ x, f (a * x) ∂μ = ((normalizedAbsoluteValue K a : ℝ)⁻¹) • ∫ x, f x ∂μ := by
@@ -572,7 +590,7 @@ end Scaling
 
 end MeasureTheory.Measure
 
-/-! ### The scaling law on `ι → K` -/
+/-! ### The scaling law on $`\iota \to K` -/
 
 namespace MeasureTheory.Measure
 
@@ -582,11 +600,14 @@ variable {K ι : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Fintype ι] [DecidableEq ι]
   [MeasurableSpace (ι → K)] [BorelSpace (ι → K)]
 
-/-- **The scaling law for Haar measure.** If the determinant of a square matrix `A` over `𝒪[K]`
-is associated to `ϖ ^ k` for a uniformizer `ϖ`, then for every additive Haar measure `μ`
-on `ι → K` and every set `s`, `μ (A '' s) = q ^ (-k) * μ s`, where `q = Nat.card 𝓀[K]`. This is
-the nonarchimedean analogue of `MeasureTheory.Measure.addHaar_image_linearMap`, and the case of
-an integral matrix of `MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det`. -/
+/-- *The scaling law for Haar measure.* If the determinant of a square matrix {lean}`A` over
+$`\mathcal{O}[K]` is associated to $`\varpi^k` for a uniformizer {lean}`ϖ`, then for every additive
+Haar measure {lean}`μ` on $`\iota \to K` and every set {lean}`s`,
+$`\mu(A '' s) = q^{-k} \cdot \mu(s)`, where $`q` = {lean}`Nat.card 𝓀[K]`. This is the nonarchimedean
+analogue of
+{name (scope := "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar")}`MeasureTheory.Measure.addHaar_image_linearMap`,
+and the case of an integral matrix of
+{name}`MeasureTheory.distribHaarChar_eq_normalizedAbsoluteValue_det`. -/
 theorem addHaar_image_mulVec (μ : Measure (ι → K)) [μ.IsAddHaarMeasure]
     {A : Matrix ι ι 𝒪[K]} {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ) {k : ℕ}
     (hk : Associated A.det (ϖ ^ k)) (s : Set (ι → K)) :

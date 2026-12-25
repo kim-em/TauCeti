@@ -10,25 +10,29 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 import TauCeti.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.LSeries.EulerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dirichlet series of the form `ζ(s)^(k + 1) / ζ(2s)`
+# Dirichlet series of the form $`\zeta(s)^{k + 1} / \zeta(2s)`
 
-Let `a : ℕ → ℂ` be multiplicative on nonzero coprime arguments with `a 1 = 1`, and let its
-L-series converge absolutely at `s` with `Re s > 1`. If at every prime `p` the sum of the
-prime-power terms is `(1 + X) / (1 - X)^k`, where `X = p^(-s)`, then the L-series of `a` is
-`ζ(s)^(k + 1) / ζ(2s)`. Indeed `(1 + X) / (1 - X)^k = (1 - X)^(-(k + 1)) (1 - X²)`, and the two
-factors are the local factors of `ζ(s)^(k + 1)` and of `ζ(2s)⁻¹`; the Euler products of `a` and of
-`riemannZeta` then match prime by prime.
+Let $`a : \mathbb{N} \to \mathbb{C}` be multiplicative on nonzero coprime arguments with
+$`a(1) = 1`, and let its L-series converge absolutely at $`s` with $`\operatorname{Re} s > 1`.
+If at every prime $`p` the sum of the prime-power terms is $`(1 + X) / (1 - X)^k`, where
+$`X = p^{-s}`, then the L-series of $`a` is $`\zeta(s)^{k + 1} / \zeta(2s)`. Indeed
+$`(1 + X) / (1 - X)^k = (1 - X)^{-(k + 1)} (1 - X^2)`, and the two factors are the local factors of
+$`\zeta(s)^{k + 1}` and of $`\zeta(2s)^{-1}`; the Euler products of $`a` and of {name}`riemannZeta`
+then match prime by prime.
 
-This covers, among others, the squared divisor count (`k = 3`) and the divisor count of `n²`
-(`k = 2`).
+This covers, among others, the squared divisor count ($`k = 3`) and the divisor count of $`n^2`
+($`k = 2`).
 
 ## Main results
 
-* `TauCeti.LSeriesHasSum_riemannZeta_pow_div_riemannZeta_two_mul`: the comparison above.
-* `TauCeti.riemannZeta_pow_eq_mul_of_LSeriesHasSum`: the multiplication form
-  `ζ(s)^k = ζ(2s) L(a, s)` of an L-series with value `ζ(s)^k / ζ(2s)`.
+* {forward}`TauCeti.LSeriesHasSum_riemannZeta_pow_div_riemannZeta_two_mul`: the comparison above.
+* {forward}`TauCeti.riemannZeta_pow_eq_mul_of_LSeriesHasSum`: the multiplication form
+  $`\zeta(s)^k = \zeta(2s) L(a, s)` of an L-series with value $`\zeta(s)^k / \zeta(2s)`.
 -/
 
 public section
@@ -36,8 +40,8 @@ public section
 namespace TauCeti
 
 /-- A coefficient sequence, multiplicative on nonzero coprime arguments, whose L-series converges
-absolutely and has local factor `(1 + X) / (1 - X)^k` at every prime, where `X = p^(-s)`, has
-L-series `ζ(s)^(k + 1) / ζ(2s)`. -/
+absolutely and has local factor $`(1 + X) / (1 - X)^k` at every prime, where $`X = p^{-s}`, has
+L-series $`\zeta(s)^{k + 1} / \zeta(2s)`. -/
 theorem LSeriesHasSum_riemannZeta_pow_div_riemannZeta_two_mul {a : ℕ → ℂ} {s : ℂ}
     (hs : 1 < s.re) (k : ℕ) (h₁ : a 1 = 1)
     (hmul : ∀ {m n : ℕ}, m ≠ 0 → n ≠ 0 → m.Coprime n → a (m * n) = a m * a n)
@@ -73,8 +77,8 @@ theorem LSeriesHasSum_riemannZeta_pow_div_riemannZeta_two_mul {a : ℕ → ℂ} 
       simpa only [mul_comm] using H.unique ((riemannZeta_eulerProduct_hasProd hs).pow (k + 1)))
   exact heq ▸ hsum.LSeriesHasSum
 
-/-- The multiplication form `ζ(s)^k = ζ(2s) L(a,s)` of an L-series with value
-`ζ(s)^k / ζ(2s)`. -/
+/-- The multiplication form $`\zeta(s)^k = \zeta(2s) L(a,s)` of an L-series with value
+$`\zeta(s)^k / \zeta(2s)`. -/
 theorem riemannZeta_pow_eq_mul_of_LSeriesHasSum {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
     {k : ℕ} (h : LSeriesHasSum a s (riemannZeta s ^ k / riemannZeta (2 * s))) :
     riemannZeta s ^ k = riemannZeta (2 * s) * _root_.LSeries a s := by

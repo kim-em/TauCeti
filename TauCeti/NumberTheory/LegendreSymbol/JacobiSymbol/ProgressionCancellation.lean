@@ -12,14 +12,16 @@ import TauCeti.NumberTheory.Chebyshev.PrimeCountAP.Window
 import TauCeti.NumberTheory.Chebyshev.RefinedProgressions
 import TauCeti.NumberTheory.MulChar.Real
 
+set_option doc.verso true
+
 /-!
 # Relative cancellation of Jacobi sums on prime windows
 
 Relative prime-counting estimates in the refined residue classes bound the error in a
-Jacobi-weighted prime count by a multiple of the *observed* coarse window count. An exceptional
+Jacobi-weighted prime count by a multiple of the _observed_ coarse window count. An exceptional
 term survives only when the exceptional character agrees with the Jacobi character on the kernel
 of reduction. When the coarse count is not depleted, the surviving term costs a relative error
-of order `U^(β - 1)`, where `β` is the exponent in the refined main term.
+of order $`U^{\beta - 1}`, where $`\beta` is the exponent in the refined main term.
 
 This is the relative-error argument in Levent Alpöge's
 [formalization of Dirichlet GRH](https://github.com/leanprover-community/riemann-hypothesis),
@@ -34,10 +36,10 @@ open Chebyshev DirichletCharacter Filter Finset Real TauCeti.Real
 namespace TauCeti
 
 open scoped Classical in
-/-- Relative endpoint errors in the refined classes modulo `m * s` give a relative bound for
-the Jacobi sum on the coarse prime window `(L, U]`. If the product of the Jacobi character and
-`χ` descends to `m`, pay at most `|B U - B L| / φ(m)` for the exceptional term, where `B` is its
-coefficient before totient normalization. -/
+/-- Relative endpoint errors in the refined classes modulo $`m \cdot s` give a relative bound for
+the Jacobi sum on the coarse prime window $`(L, U]`. If the product of the Jacobi character and
+{lean}`χ` descends to {lean}`m`, pay at most $`|B U - B L| / \varphi(m)` for the exceptional term,
+where {lean}`B` is its coefficient before totient normalization. -/
 theorem abs_sum_primesLE_sdiff_filter_jacobiSym_le_of_relative_error {m s : ℕ}
     [NeZero m] [NeZero s] (hs : Odd s) (hs₁ : s ≠ 1) (hsq : Squarefree s) (hsm : s.Coprime m)
     (χ : DirichletCharacter ℝ (m * s)) (a : (ZMod m)ˣ) (A B : ℝ → ℝ)
@@ -97,13 +99,13 @@ theorem abs_sum_primesLE_sdiff_filter_jacobiSym_le_of_relative_error {m s : ℕ}
   ring
 
 open scoped Classical in
-/-- On a sufficiently large square-root window, a Jacobi sum is bounded relative to the
-observed number of primes in its coarse class: the relative error is `3ε / (1 - ε)`, plus at
-most `24 * |v| * U^(β - 1)` if the exceptional term survives, where `v` scales the fine
-correction. The coarse endpoint estimates may include a correction with exponent `γ`; only
-when there is a nonzero surviving term and a positive coarse correction is a non-depletion
-margin `1 ≤ (1 - γ) * log U` needed.
-A zero coefficient models the absence of an exceptional term at either level. -/
+/-- On a sufficiently large square-root window, a Jacobi sum is bounded relative to the observed
+number of primes in its coarse class: the relative error is $`3\varepsilon / (1 - \varepsilon)`,
+plus at most $`24 \cdot |v| \cdot U^{\beta - 1}` if the exceptional term survives, where $`v` scales
+the fine correction. The coarse endpoint estimates may include a correction with exponent $`\gamma`;
+only when there is a nonzero surviving term and a positive coarse correction is a non-depletion
+margin $`1 \le (1 - \gamma) \cdot \log U` needed. A zero coefficient models the absence of an
+exceptional term at either level. -/
 theorem eventually_abs_sum_primesLE_sdiff_filter_jacobiSym_le_of_relative_error :
     ∀ᶠ U : ℝ in atTop, ∀ {m s : ℕ} [NeZero m] [NeZero s], Odd s → s ≠ 1 →
       Squarefree s → s.Coprime m → ∀ (χ : DirichletCharacter ℝ (m * s)) (a : (ZMod m)ˣ),

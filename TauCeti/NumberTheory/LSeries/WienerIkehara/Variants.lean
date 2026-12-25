@@ -7,41 +7,46 @@ module
 
 public import TauCeti.NumberTheory.AbelSummation
 public import TauCeti.NumberTheory.LSeries.WienerIkehara.SharpCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variants of the Wiener--Ikehara theorem
 
-`TauCeti.LSeries.wienerIkehara` treats nonnegative coefficients whose Dirichlet series has a
-simple pole at `s = 1`, and reads the partial sums at a real cutoff. This file derives three
+{name}`TauCeti.LSeries.wienerIkehara` treats nonnegative coefficients whose Dirichlet series has a
+simple pole at $`s = 1`, and reads the partial sums at a real cutoff. This file derives three
 variants that arise when the theorem is applied.
 
-* **Finitely many negative coefficients.** Only eventual nonnegativity of the coefficients is
+* *Finitely many negative coefficients.* Only eventual nonnegativity of the coefficients is
   needed: changing finitely many coefficients subtracts a finite Dirichlet polynomial from both the
   series and its boundary remainder, which keeps the remainder continuous, and changes the partial
-  sums by a bounded amount, which is invisible after division by `x`.
-* **Natural cutoffs.** The same limit along the natural numbers `N → ∞`.
-* **A pole at a positive abscissa.** If the series converges on `Re s > σ` for some `σ > 0` and
-  `F s - κ / (s - σ)` extends continuously to `Re s ≥ σ`, then `x ^ (-σ) ∑_{1 ≤ n ≤ x} a n → κ / σ`.
-  The coefficients `a n n ^ (1 - σ)` have the series `F (s + σ - 1)`, which has its pole at `1`, so
-  the theorem at `1` shows that their partial sums grow like `κ x`; Abel summation against
-  `t ^ (σ - 1)`, in the form `TauCeti.tendsto_rpow_inv_mul_sum_Icc_rpow_mul`, then recovers the
-  partial sums of `a` itself.
+  sums by a bounded amount, which is invisible after division by $`x`.
+* *Natural cutoffs.* The same limit along the natural numbers $`N \to \infty`.
+* *A pole at a positive abscissa.* If the series converges on $`\operatorname{Re} s > \sigma` for
+  some $`\sigma > 0` and $`F s - \kappa / (s - \sigma)` extends continuously to
+  $`\operatorname{Re} s \ge \sigma`, then
+  $`x^{-\sigma} \sum_{1 \le n \le x} a n \to \kappa / \sigma`. The coefficients
+  $`a n n^{1 - \sigma}` have the series $`F (s + \sigma - 1)`, which has its pole at $`1`, so the
+  theorem at $`1` shows that their partial sums grow like $`\kappa x`; Abel summation against
+  $`t^{\sigma - 1}`, in the form {name}`TauCeti.tendsto_rpow_inv_mul_sum_Icc_rpow_mul`, then
+  recovers the partial sums of $`a` itself.
 
-As in `TauCeti.LSeries.wienerIkehara`, the series hypothesis is `LSeriesHasSum` on the open
-half-plane and the continuous boundary remainder is a separately named function `G`.
+As in {name}`TauCeti.LSeries.wienerIkehara`, the series hypothesis is {name}`LSeriesHasSum` on the
+open half-plane and the continuous boundary remainder is a separately named function $`G`.
 
 ## Main results
 
-* `TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`: the theorem for eventually nonnegative
-  coefficients.
-* `TauCeti.LSeries.wienerIkehara_nat`: the same conclusion along natural cutoffs.
-* `TauCeti.LSeries.wienerIkehara_rpow`: the theorem for a pole at `σ > 0`,
-  `x ^ (-σ) ∑_{1 ≤ n ≤ x} a n → κ / σ`.
+* {forward}`TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`: the theorem for eventually
+  nonnegative coefficients.
+* {forward}`TauCeti.LSeries.wienerIkehara_nat`: the same conclusion along natural cutoffs.
+* {forward}`TauCeti.LSeries.wienerIkehara_rpow`: the theorem for a pole at $`\sigma > 0`,
+  $`x^{-\sigma} \sum_{1 \le n \le x} a n \to \kappa / \sigma`.
 
 ## References
 
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.7.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.7.
 -/
 
 public section
@@ -53,10 +58,12 @@ namespace TauCeti.LSeries
 
 variable {a : ℕ → ℝ} {F G : ℂ → ℂ} {κ : ℝ}
 
-/-- **The Wiener--Ikehara theorem for eventually nonnegative coefficients.** Let `a n ≥ 0` for all
-large `n`, let the Dirichlet series of `a` have sum `F s` on `Re s > 1`, and let `G` be continuous
-on `Re s ≥ 1` with `G s = F s - κ / (s - 1)` on `Re s > 1`. Then
-`x⁻¹ ∑_{1 ≤ n ≤ x} a n → κ` as `x → ∞`. -/
+/-- *The Wiener--Ikehara theorem for eventually nonnegative coefficients.* Let $`a n \ge 0` for all
+large $`n`, let the Dirichlet series of {lean}`a` have sum $`F(s)` on $`\operatorname{Re} s > 1`,
+and let {lean}`G` be continuous on $`\operatorname{Re} s \ge 1` with $`G s = F s - \kappa / (s - 1)`
+on $`\operatorname{Re} s > 1`. Then $`x^{-1} \sum_{1 \le n \le x} a n \to \kappa` as
+$`x \to \infty`.
+-/
 theorem wienerIkehara_of_eventually_nonneg (ha : ∀ᶠ n in atTop, 0 ≤ a n)
     (hF : ∀ s : ℂ, 1 < s.re → LSeriesHasSum (fun n ↦ (a n : ℂ)) s (F s))
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -114,9 +121,9 @@ theorem wienerIkehara_of_eventually_nonneg (ha : ∀ᶠ n in atTop, 0 ≤ a n)
     simp [this]
   rw [hsplit, hc', mul_add]
 
-/-- **The Wiener--Ikehara theorem at natural cutoffs.** Under the hypotheses of
-`TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`, `N⁻¹ ∑_{1 ≤ n ≤ N} a n → κ` as `N → ∞`
-through the natural numbers. -/
+/-- *The Wiener--Ikehara theorem at natural cutoffs.* Under the hypotheses of
+{name}`TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`,
+$`N^{-1} \sum_{1 \le n \le N} a n \to \kappa` as $`N \to \infty` through the natural numbers. -/
 theorem wienerIkehara_nat (ha : ∀ᶠ n in atTop, 0 ≤ a n)
     (hF : ∀ s : ℂ, 1 < s.re → LSeriesHasSum (fun n ↦ (a n : ℂ)) s (F s))
     (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
@@ -126,12 +133,14 @@ theorem wienerIkehara_nat (ha : ∀ᶠ n in atTop, 0 ≤ a n)
     tendsto_natCast_atTop_atTop).congr fun N ↦ ?_
   simp
 
-/-- **The Wiener--Ikehara theorem for a pole at a positive abscissa.** Let `σ > 0`, let `a n ≥ 0`
-for all large `n`, let the Dirichlet series of `a` have sum `F s` on `Re s > σ`, and let `G` be
-continuous on `Re s ≥ σ` with `G s = F s - κ / (s - σ)` on `Re s > σ`. Then
-`x ^ (-σ) ∑_{1 ≤ n ≤ x} a n → κ / σ` as `x → ∞`.
+/-- *The Wiener--Ikehara theorem for a pole at a positive abscissa.* Let $`\sigma > 0`, let
+$`a n \ge 0` for all large $`n`, let the Dirichlet series of {lean}`a` have sum $`F(s)` on
+$`\operatorname{Re} s > \sigma`, and let {lean}`G` be continuous on
+$`\operatorname{Re} s \ge \sigma` with $`G s = F s - \kappa / (s - \sigma)` on
+$`\operatorname{Re} s > \sigma`. Then $`x^{-\sigma} \sum_{1 \le n \le x} a n \to \kappa / \sigma` as
+$`x \to \infty`.
 
-For `σ = 1` this is `TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`. -/
+For $`\sigma = 1` this is {name}`TauCeti.LSeries.wienerIkehara_of_eventually_nonneg`. -/
 theorem wienerIkehara_rpow {σ : ℝ} (hσ : 0 < σ) (ha : ∀ᶠ n in atTop, 0 ≤ a n)
     (hF : ∀ s : ℂ, σ < s.re → LSeriesHasSum (fun n ↦ (a n : ℂ)) s (F s))
     (hG : ContinuousOn G {s : ℂ | σ ≤ s.re})

@@ -11,22 +11,25 @@ import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 import TauCeti.NumberTheory.LSeries.Positivity
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 
+set_option doc.verso true
+
 /-!
 # A reference bound for restricted von Mangoldt series
 
-The sum of the norms of Dirichlet terms with coefficients dominated by the von Mangoldt
-function is bounded by `-Re (ζ′/ζ)` at the real abscissa, even after restriction to any set
-of indices. At `1 + 1/U` the unrestricted von Mangoldt sum differs from `U` by a quantity
-that tends to Euler's constant, so the same `U` bounds all the restricted series for large `U`.
-In particular this gives a common reference bound for the two outer ranges in Gaussian
-estimates for primes in logarithmic windows. Along the real axis, the von Mangoldt Dirichlet
-series minus its compensating term `σ / (σ - 1)` tends to `-γ - 1`.
+The sum of the norms of Dirichlet terms with coefficients dominated by the von Mangoldt function is
+bounded by $`-\operatorname{Re} (\zeta'/\zeta)` at the real abscissa, even after restriction to any
+set of indices. At $`1 + 1/U` the unrestricted von Mangoldt sum differs from $`U` by a quantity that
+tends to Euler's constant, so the same $`U` bounds all the restricted series for large $`U`. In
+particular this gives a common reference bound for the two outer ranges in Gaussian estimates for
+primes in logarithmic windows. Along the real axis, the von Mangoldt Dirichlet series minus its
+compensating term $`\sigma / (\sigma - 1)` tends to $`-\gamma - 1`.
 
-The reference point and its use in the window argument are from `New.exists_prime_modEq_one_log_mem`
-in [`Lib/Analytic/Primes.lean`][short-proof]. The estimate here uses the sign of the regular part
-of `-ζ′/ζ` at `1`.
+The reference point and its use in the window argument are from
+[New.exists\_prime\_modEq\_one\_log\_mem][Primes-389] in [Lib/Analytic/Primes.lean][short-proof].
+The estimate here uses the sign of the regular part of $`-\zeta'/\zeta` at $`1`.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean
+[Primes-389]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Primes.lean#L389
 -/
 
 public section
@@ -36,7 +39,7 @@ open scoped Topology
 
 namespace TauCeti.LSeries
 
-/-- On a real abscissa to the right of `1`, the von Mangoldt terms are nonnegative real
+/-- On a real abscissa to the right of $`1`, the von Mangoldt terms are nonnegative real
 numbers. Their absolute sum is the negative real part of the logarithmic derivative of ζ. -/
 theorem hasSum_norm_term_vonMangoldt {σ : ℝ} (hσ : 1 < σ) :
     HasSum (fun n : ℕ ↦ ‖_root_.LSeries.term (fun k ↦ (Λ k : ℂ)) σ n‖)
@@ -50,9 +53,10 @@ theorem hasSum_norm_term_vonMangoldt {σ : ℝ} (hσ : 1 < σ) :
     (term_eq_ofReal_norm_of_nonneg (a := fun k ↦ (Λ k : ℂ)) (n := n)
       (Complex.zero_le_real.mpr vonMangoldt_nonneg) σ)).symm
 
-/-- At a complex abscissa `s` with `1 < Re s`, the restricted sum of absolute terms with
-coefficients bounded by `Λ` is at most `-Re (ζ′/ζ)(Re s)`. The coefficient bound only needs to
-hold on the retained positive indices. -/
+/-- At a complex abscissa {lean}`s` with $`1 < \operatorname{Re} s`, the restricted sum of absolute
+terms with coefficients bounded by $`\Lambda` is at most
+$`-\operatorname{Re} (\zeta'/\zeta)(\operatorname{Re} s)`. The coefficient bound only needs to hold
+on the retained positive indices. -/
 theorem exists_hasSum_norm_term_le_neg_re_logDeriv_riemannZeta (a : ℕ → ℂ) (S : Set ℕ)
     {s : ℂ} (hs : 1 < s.re) (ha : ∀ n ∈ S, 0 < n → ‖a n‖ ≤ Λ n) :
     ∃ B, HasSum (fun n : S ↦ ‖_root_.LSeries.term a s n‖) B ∧
@@ -72,8 +76,8 @@ theorem exists_hasSum_norm_term_le_neg_re_logDeriv_riemannZeta (a : ℕ → ℂ)
   refine ⟨_, hf.hasSum, (hf.tsum_le_tsum hle hgS).trans ?_⟩
   exact (hg.summable.tsum_subtype_le g S (fun _ ↦ norm_nonneg _)).trans_eq hg.tsum_eq
 
-/-- At the real point `1 + 1/U`, the excess of `U` over the full von Mangoldt sum tends to
-Euler's constant. In particular, the leading coefficient `1` in the reference bound is sharp. -/
+/-- At the real point $`1 + 1/U`, the excess of {lean}`U` over the full von Mangoldt sum tends to
+Euler's constant. In particular, the leading coefficient $`1` in the reference bound is sharp. -/
 theorem tendsto_sub_tsum_norm_term_vonMangoldt_one_add_inv :
     Tendsto (fun U : ℝ ↦ U - ∑' n : ℕ,
       ‖_root_.LSeries.term (fun k ↦ (Λ k : ℂ)) (1 + (U⁻¹ : ℝ)) n‖)
@@ -94,8 +98,8 @@ theorem tendsto_sub_tsum_norm_term_vonMangoldt_one_add_inv :
   rw [← ofReal_one, ← ofReal_add, (hasSum_norm_term_vonMangoldt hσ).tsum_eq, sub_neg_eq_add,
     add_comm U]
 
-/-- The Dirichlet series of `Λ`, after removing the compensating term `σ / (σ - 1)`, tends to
-`-γ - 1` as the real argument approaches one from above. -/
+/-- The Dirichlet series of $`\Lambda`, after removing the compensating term
+$`\sigma / (\sigma - 1)`, tends to $`-\gamma - 1` as the real argument approaches one from above. -/
 theorem tendsto_LSeries_vonMangoldt_sub_div_sub_one :
     Tendsto (fun σ : ℝ ↦ _root_.LSeries (fun n ↦ (Λ n : ℂ)) (σ : ℂ) - (σ : ℂ) / ((σ : ℂ) - 1))
       (𝓝[>] 1) (𝓝 (-(Real.eulerMascheroniConstant : ℂ) - 1)) := by
@@ -114,8 +118,8 @@ theorem tendsto_LSeries_vonMangoldt_sub_div_sub_one :
   field_simp
   ring
 
-/-- For all sufficiently large `U`, the absolute Dirichlet sum at `1 + 1/U` is at most `U`
-for all sets of indices and all coefficient sequences dominated on those indices by `Λ`.
+/-- For all sufficiently large $`U`, the absolute Dirichlet sum at $`1 + 1/U` is at most $`U`
+for all sets of indices and all coefficient sequences dominated on those indices by $`\Lambda`.
 The threshold is independent of the residue class, modulus, and truncation. -/
 theorem eventually_exists_hasSum_norm_term_one_add_inv_le :
     ∀ᶠ U : ℝ in atTop, ∀ (a : ℕ → ℂ) (S : Set ℕ), (∀ n ∈ S, 0 < n → ‖a n‖ ≤ Λ n) →

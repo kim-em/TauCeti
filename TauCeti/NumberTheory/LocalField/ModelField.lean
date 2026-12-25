@@ -7,18 +7,22 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Henselian
 public import TauCeti.RingTheory.Valuation.ValuativeRel.ModelField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonarchimedean local fields are model fields
 
-A nonarchimedean local field `K` is a `TauCeti.ModelField`: Mathlib supplies the nontrivial
+A nonarchimedean local field $`K` is a {name}`TauCeti.ModelField`: Mathlib supplies the nontrivial
 discrete valuative relation of rank at most one and the finiteness (hence perfectness) of the
-residue field, and `TauCeti.henselianLocalRing_integer` the Henselian property of `𝒪[K]`.
+residue field, and {name}`TauCeti.henselianLocalRing_integer` the Henselian property of
+$`\mathcal{O}[K]`.
 
 ## Main results
 
-* `TauCeti.IsNonarchimedeanLocalField.modelField`: every nonarchimedean local field is a model
-  field.
+* {forward}`TauCeti.IsNonarchimedeanLocalField.modelField`: every nonarchimedean local field is a
+  model field.
 -/
 
 public section

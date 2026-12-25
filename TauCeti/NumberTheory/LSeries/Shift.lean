@@ -10,12 +10,14 @@ import Mathlib.NumberTheory.LSeries.Injectivity
 import Mathlib.NumberTheory.LSeries.Linearity
 import TauCeti.NumberTheory.LSeries.Twist
 
+set_option doc.verso true
+
 /-!
 # The difference of two translates of a Dirichlet series
 
-The first coefficient cancels in the difference `L(s + x) - L(t + x)`. Multiplying by `2^x`
-and letting the real variable `x` tend to infinity recovers the difference of the two terms at
-index `2`, even if the series does not converge at `s` or `t`.
+The first coefficient cancels in the difference $`L(s + x) - L(t + x)`. Multiplying by $`2^x`
+and letting the real variable $`x` tend to infinity recovers the difference of the two terms at
+index $`2`, even if the series does not converge at $`s` or $`t`.
 -/
 
 public section

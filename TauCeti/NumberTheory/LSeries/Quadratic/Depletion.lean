@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LSeries.Quadratic.RealZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective lower bounds for the exceptional-zero depletion factor
 
 The relative prime-counting estimates of Gallagher retain the factor
-`min 1 ((1 - β) * log x)` in a progression depleted by a real zero `β`. This factor has a
-uniform lower bound at scales `x ≥ 2`: apply the effective quadratic zero gap of
-Koukoulopoulos, *The Distribution of Prime Numbers*, (12.12), and retain the primitive
-conductor even when the character is given at a larger level.
+$`\min(1, (1 - \beta) \cdot \log x)` in a progression depleted by a real zero $`\beta`. This factor
+has a uniform lower bound at scales $`x \ge 2`: apply the effective quadratic zero gap of
+Koukoulopoulos, _The Distribution of Prime Numbers_, (12.12), and retain the primitive conductor
+even when the character is given at a larger level.
 
-See also P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11
+See also P. X. Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11
 (1970), 329–339, after (29), for the role of the factor in prime counts in progressions.
 -/
 
@@ -26,8 +29,8 @@ open Real
 
 namespace DirichletCharacter
 
-/-- The clipped depletion factor at `x ≥ 1` is bounded below by the clipped logarithmic
-weight times `conductor ^ (-1/2 - ε)`. The estimate depends on the conductor, not the level
+/-- The clipped depletion factor at $`x \ge 1` is bounded below by the clipped logarithmic weight
+times {lean}`(χ.conductor : ℝ) ^ (-1/2 - ε)`. The estimate depends on the conductor, not the level
 used to present the quadratic character. -/
 theorem min_mul_rpow_conductor_le_min_one_sub_mul_log_of_LFunction_eq_zero {N : ℕ} [NeZero N]
     {χ : DirichletCharacter ℂ N} (hq : χ.IsQuadratic) (hχ : χ ≠ 1)
@@ -63,8 +66,9 @@ end DirichletCharacter
 
 namespace TauCeti
 
-/-- There is an absolute `C > 0` such that for every nonprincipal quadratic character `χ`, every
-real zero `β` of `L(s, χ)` and every `x ≥ 2`, `C / conductor χ ≤ min 1 ((1 - β) * log x)`. -/
+/-- There is an absolute $`C > 0` such that for every nonprincipal quadratic character $`\chi`,
+every real zero $`\beta` of $`L(s, \chi)` and every $`x \ge 2`,
+$`C / \operatorname{conductor}(\chi) \le \min(1, (1 - \beta) \cdot \log x)`. -/
 theorem exists_pos_div_conductor_le_min_one_sub_mul_log_of_LFunction_eq_zero :
     ∃ C > (0 : ℝ), ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
       χ.IsQuadratic → χ ≠ 1 → ∀ {β x : ℝ}, χ.LFunction β = 0 → 2 ≤ x →
@@ -85,9 +89,10 @@ theorem exists_pos_div_conductor_le_min_one_sub_mul_log_of_LFunction_eq_zero :
         (mul_le_mul_of_nonneg_left (log_le_log zero_lt_two hx) (by positivity))) hcond.le
     _ ≤ _ := hgap
 
-/-- There is an absolute `C > 0` such that for every nonprincipal quadratic character `χ` modulo
-`N`, every real zero `β` of `L(s, χ)` and every `x ≥ 2`, `C / N ≤ min 1 ((1 - β) * log x)`. This
-holds even when `χ` is imprimitive modulo `N`. -/
+/-- There is an absolute $`C > 0` such that for every nonprincipal quadratic character $`\chi`
+modulo $`N`, every real zero $`\beta` of $`L(s, \chi)` and every $`x \ge 2`,
+{forward_lean}`C / N ≤ min 1 ((1 - β) * log x)`. This holds even when $`\chi` is imprimitive modulo
+$`N`. -/
 theorem exists_pos_div_level_le_min_one_sub_mul_log_of_LFunction_eq_zero :
     ∃ C > (0 : ℝ), ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
       χ.IsQuadratic → χ ≠ 1 → ∀ {β x : ℝ}, χ.LFunction β = 0 → 2 ≤ x →

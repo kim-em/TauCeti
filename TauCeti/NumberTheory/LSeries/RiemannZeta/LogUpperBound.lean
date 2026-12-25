@@ -13,47 +13,62 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Logarithmic upper bounds for `riemannZeta` near `Re s = 1`
+# Logarithmic upper bounds for {name}`riemannZeta` near $`\operatorname{Re} s = 1`
 
 Cutting the first-order Euler–Maclaurin formula of
-`TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds` at `N = ⌈|t|⌉₊` bounds `ζ(σ + it)`, for
-`σ > 0` and `|t| ≥ 1`, by a harmonic sum weighted by `n^(1-σ) ≤ max 1 ((|t| + 2)^(1-σ))`, plus
-terms of the same size. On the curves `σ = 1 - A / log (|t| + 2)` that weight is at most `exp A`, so
-`ζ(s) ≪_A log (|t| + 2)` there. Together with the bound `‖riemannZeta₀ s - 1/2‖ ≤ ‖s‖/(2 Re s)` far
-to the right and compactness at bounded height, this bounds the entire function
-`riemannZeta₀ s = ζ(s) - 1/(s - 1)` by `C log (|Im s| + 2)` on the whole region
-`1 - A / log (|Im s| + 2) ≤ Re s`, for every real `A`.
+{module}`TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds` at $`N = \lceil|t|\rceil_+` bounds
+$`\zeta(\sigma + it)`, for $`\sigma > 0` and $`|t| \ge 1`, by a harmonic sum weighted by
+$`n^{1-\sigma} \le \max 1 ((|t| + 2)^{1-\sigma})`, plus terms of the same size. On the curves
+$`\sigma = 1 - A / \log (|t| + 2)` that weight is at most $`\exp A`, so
+$`\zeta(s) \ll_A \log (|t| + 2)` there. Together with the bound
+$`\|\operatorname{riemannZeta}_0(s) - 1/2\| \le \|s\| / (2 \operatorname{Re} s)` far to the right
+and compactness at bounded height, this bounds the entire function
+$`\operatorname{riemannZeta}_0(s) = \zeta(s) - 1/(s - 1)` by $`C \log (|\operatorname{Im} s| + 2)`
+on the whole region $`1 - A / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s`, for every
+real $`A`.
 
-With Mathlib's entire `riemannZeta₀` as the analytic extension of `ζ(s) - 1/(s - 1)`, the region
-contains the strip `1 - β / log (|Im s| + 2) ≤ Re s ≤ 10` for every width `β`.
+With Mathlib's entire {name}`riemannZeta₀` as the analytic extension of $`\zeta(s) - 1/(s - 1)`, the
+region contains the strip
+$`1 - \beta / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s \le 10` for every width
+$`\beta`.
 
 ## Main results
 
-* `TauCeti.norm_riemannZeta_le_of_one_le_abs_im`: for `0 < Re s` and `1 ≤ |Im s|`,
-  `‖ζ(s)‖ ≤ max 1 ((|Im s| + 2)^(1 - Re s)) * (log (|Im s| + 2) + 2 + 1/(2 Re s)) + 1`.
-* `TauCeti.exists_norm_riemannZeta₀_le_of_abs_im_le`: `riemannZeta₀` is bounded on every
-  half-strip `σ₁ ≤ Re s`, `|Im s| ≤ T`.
-* `TauCeti.exists_norm_riemannZeta₀_le_mul_log`: for every real `A` there is `C` with
-  `‖riemannZeta₀ s‖ ≤ C log (|Im s| + 2)` whenever `1 - A / log (|Im s| + 2) ≤ Re s`.
-* `TauCeti.exists_norm_riemannZeta_le_mul_log`: the same bound for `ζ(s)` itself when
-  `1 ≤ |Im s|`.
-* `TauCeti.exists_norm_deriv_riemannZeta₀_le_mul_log_sq`: for every real `A`,
-  `‖deriv riemannZeta₀ s‖ ≤ C log² (|Im s| + 2)` on the same region, by Cauchy's estimate on the
-  circle of radius `1 / log (|Im s| + 2)` about `s`.
+* {forward}`TauCeti.norm_riemannZeta_le_of_one_le_abs_im`: for $`0 < \operatorname{Re} s` and
+  $`1 \le |\operatorname{Im} s|`,
+  $`\|\zeta(s)\| \le \max(1, (|\operatorname{Im} s| + 2)^{1 - \operatorname{Re} s}) \cdot (\log (|\operatorname{Im} s| + 2) + 2 + 1/(2 \operatorname{Re} s)) + 1`.
+* {forward}`TauCeti.exists_norm_riemannZeta₀_le_of_abs_im_le`: {name}`riemannZeta₀` is bounded on
+  every half-strip $`\sigma_1 \le \operatorname{Re} s`, $`|\operatorname{Im} s| \le T`.
+* {forward}`TauCeti.exists_norm_riemannZeta₀_le_mul_log`: for every real $`A` there is $`C` with
+  $`\|\operatorname{riemannZeta}_0(s)\| \le C \log (|\operatorname{Im} s| + 2)` whenever
+  $`1 - A / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s`.
+* {forward}`TauCeti.exists_norm_riemannZeta_le_mul_log`: the same bound for $`\zeta(s)` itself when
+  $`1 \le |\operatorname{Im} s|`.
+* {forward}`TauCeti.exists_norm_deriv_riemannZeta₀_le_mul_log_sq`: for every real $`A`,
+  $`\|\operatorname{deriv}(\operatorname{riemannZeta}_0)(s)\| \le C \log^2 (|\operatorname{Im} s| + 2)`
+  on the same region, by Cauchy's estimate on the circle of radius
+  $`1 / \log (|\operatorname{Im} s| + 2)` about $`s`.
 
 ## References
 
-* `ZetaUpperBnd` and `ZetaBnd_aux2` in A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd*,
-  file `PrimeNumberTheoremAnd/ZetaBounds.lean` at revision
-  `df5f7cd6fb8f5e270cacda148c68cb00eb159556` of
-  <https://github.com/TauCetiProject/PrimeNumberTheoremAnd>: the bound `ζ(σ + it) ≪ log |t|`
-  for `1 - A / log |t| ≤ σ ≤ 2`, `|t| > 3`, with the cut at `⌊|t|⌋₊`. Here the cut is restated on
-  the sawtooth truncation bound `TauCeti.norm_riemannZeta_sub_sum_sawtooth_natCast_le`, the
-  normalization is `log (|t| + 2)`, the condition `σ ≤ 2` is removed, every width `A` is allowed,
-  and the pole-subtracted function is bounded down to `Im s = 0`.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, Theorem 3.5.
+* the source's main upper bound lemma and its auxiliary lemma in A. Kontorovich, T. Tao et al.,
+  _PrimeNumberTheoremAnd_, file [PrimeNumberTheoremAnd/ZetaBounds.lean][ZetaBounds] at revision
+  [df5f7cd6fb8f5e270cacda148c68cb00eb159556][PrimeNumberTheoremAnd-df5f7cd] of
+  {url}`https://github.com/TauCetiProject/PrimeNumberTheoremAnd`: the bound
+  $`\zeta(\sigma + it) \ll \log |t|` for $`1 - A / \log |t| \le \sigma \le 2`, $`|t| > 3`, with the
+  cut at $`\lfloor|t|\rfloor_+`. Here the cut is restated on the sawtooth truncation bound
+  {name}`TauCeti.norm_riemannZeta_sub_sum_sawtooth_natCast_le`, the normalization is
+  $`\log (|t| + 2)`, the condition $`\sigma \le 2` is removed, every width $`A` is allowed, and the
+  pole-subtracted function is bounded down to $`\operatorname{Im} s = 0`.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, Theorem 3.5.
+
+[ZetaBounds]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/df5f7cd6fb8f5e270cacda148c68cb00eb159556/PrimeNumberTheoremAnd/ZetaBounds.lean
+[PrimeNumberTheoremAnd-df5f7cd]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/tree/df5f7cd6fb8f5e270cacda148c68cb00eb159556
 -/
 
 public section
@@ -67,8 +82,9 @@ private lemma one_le_log_abs_im_add_two {s : ℂ} (ht : 1 ≤ |s.im|) :
   rw [← Real.log_exp 1]
   exact Real.log_le_log (Real.exp_pos 1) (by linarith [Real.exp_one_lt_d9])
 
-/-- The sawtooth tail at a cut point `N ≥ |Im s|`: `‖s‖ N^(-σ)/(2σ) ≤ N^(-σ)/2 + N^(1-σ)/(2σ)`
-for `σ = Re s > 0`. -/
+/-- The sawtooth tail at a cut point $`N \ge |\operatorname{Im} s|`:
+$`\|s\| N^{-\sigma}/(2\sigma) \le N^{-\sigma}/2 + N^{1-\sigma}/(2\sigma)` for
+$`\sigma = \operatorname{Re} s > 0`. -/
 private lemma norm_mul_rpow_neg_div_le {s : ℂ} (hs : 0 < s.re) {N : ℝ} (htN : |s.im| ≤ N) :
     ‖s‖ * N ^ (-s.re) / (2 * s.re) ≤ N ^ (-s.re) / 2 + N ^ (1 - s.re) / (2 * s.re) := by
   rcases ((abs_nonneg _).trans htN).eq_or_lt with rfl | hN
@@ -84,8 +100,10 @@ private lemma norm_mul_rpow_neg_div_le {s : ℂ} (hs : 0 < s.re) {N : ℝ} (htN 
   calc ‖s‖ * N ^ (-s.re) / (2 * s.re) ≤ (s.re + N) * N ^ (-s.re) / (2 * s.re) := by gcongr
     _ = _ := by rw [hNN]; field_simp
 
-/-- **A weighted harmonic bound for `ζ` off the real axis.** For `0 < Re s` and `1 ≤ |Im s|`,
-`‖ζ(s)‖ ≤ max 1 ((|Im s| + 2)^(1 - Re s)) * (log (|Im s| + 2) + 2 + 1/(2 Re s)) + 1`. -/
+/-- *A weighted harmonic bound for $`\zeta` off the real axis.* For $`0 < \operatorname{Re} s` and
+$`1 \le |\operatorname{Im} s|`,
+$`\|\zeta(s)\| \le \max(1, (|\operatorname{Im} s| + 2)^{1 - \operatorname{Re} s}) \cdot (\log (|\operatorname{Im} s| + 2) + 2 + 1/(2 \operatorname{Re} s)) + 1`.
+-/
 theorem norm_riemannZeta_le_of_one_le_abs_im {s : ℂ} (hs : 0 < s.re) (ht : 1 ≤ |s.im|) :
     ‖riemannZeta s‖ ≤ max 1 ((|s.im| + 2) ^ (1 - s.re)) *
       (Real.log (|s.im| + 2) + 2 + 1 / (2 * s.re)) + 1 := by
@@ -122,8 +140,9 @@ theorem norm_riemannZeta_le_of_one_le_abs_im {s : ℂ} (hs : 0 < s.re) (ht : 1 �
   have hadd := norm_add_le (∑ n ∈ Finset.Icc 1 N, (n : ℂ) ^ (-s)) ((N : ℂ) ^ (1 - s) / (s - 1))
   nlinarith
 
-/-- **`riemannZeta₀` is bounded on half-strips of bounded height.** For real `σ₁` and `T` there is
-`D` with `‖riemannZeta₀ s‖ ≤ D` whenever `σ₁ ≤ Re s` and `|Im s| ≤ T`. -/
+/-- *{name}`riemannZeta₀` is bounded on half-strips of bounded height.* For real {lean}`σ₁` and
+{lean}`T` there is $`D` with {forward_lean}`‖riemannZeta₀ s‖ ≤ D` whenever
+$`\sigma_1 \le \operatorname{Re} s` and $`|\operatorname{Im} s| \le T`. -/
 theorem exists_norm_riemannZeta₀_le_of_abs_im_le (σ₁ T : ℝ) :
     ∃ D : ℝ, ∀ s : ℂ, σ₁ ≤ s.re → |s.im| ≤ T → ‖riemannZeta₀ s‖ ≤ D := by
   obtain ⟨K, hK⟩ := (isCompact_closedBall (0 : ℂ) (|σ₁| + 2 + T)).exists_bound_of_continuousOn
@@ -149,9 +168,10 @@ theorem exists_norm_riemannZeta₀_le_of_abs_im_le (σ₁ T : ℝ) :
       constructor <;> linarith [neg_abs_le σ₁, abs_nonneg σ₁]
     linarith
 
-/-- The high-height case of `TauCeti.exists_norm_riemannZeta₀_le_mul_log`: for `0 ≤ B`,
-`exp (2B) ≤ |Im s|` and `(1 - Re s) log (|Im s| + 2) ≤ B`,
-`‖riemannZeta₀ s‖ ≤ (4 exp B + 2) log (|Im s| + 2)`. -/
+/-- The high-height case of {forward}`TauCeti.exists_norm_riemannZeta₀_le_mul_log`: for $`0 \le B`,
+$`\exp (2B) \le |\operatorname{Im} s|` and
+$`(1 - \operatorname{Re} s) \log (|\operatorname{Im} s| + 2) \le B`,
+$`\|\operatorname{riemannZeta}_0(s)\| \le (4 \exp B + 2) \log (|\operatorname{Im} s| + 2)`. -/
 private lemma norm_riemannZeta₀_le_of_exp_le_abs_im {B : ℝ} (hB : 0 ≤ B) {s : ℂ}
     (hTt : Real.exp (2 * B) ≤ |s.im|) (hAL : (1 - s.re) * Real.log (|s.im| + 2) ≤ B) :
     ‖riemannZeta₀ s‖ ≤ (4 * Real.exp B + 2) * Real.log (|s.im| + 2) := by
@@ -183,10 +203,12 @@ private lemma norm_riemannZeta₀_le_of_exp_le_abs_im {B : ℝ} (hB : 0 ≤ B) {
     _ ≤ Real.exp B * (L + 3) + 2 := by nlinarith [mul_le_mul_of_nonneg_right hM hfac]
     _ ≤ (4 * Real.exp B + 2) * L := by nlinarith
 
-/-- **`ζ(s) - 1/(s - 1)` is `O(log (|Im s| + 2))` right of the curves
-`Re s = 1 - A / log (|Im s| + 2)`.** For every real `A` there is `C` such that the entire
-function `riemannZeta₀ s`, equal to `ζ(s) - 1/(s - 1)` for `s ≠ 1`, satisfies
-`‖riemannZeta₀ s‖ ≤ C log (|Im s| + 2)` whenever `1 - A / log (|Im s| + 2) ≤ Re s`. -/
+/-- *$`\zeta(s) - 1/(s - 1)` is $`O(\log (|\operatorname{Im} s| + 2))` right of the curves
+$`\operatorname{Re} s = 1 - A / \log (|\operatorname{Im} s| + 2)`.* For every real {lean}`A` there
+is $`C` such that the entire function {forward_lean}`riemannZeta₀ s`, equal to
+$`\zeta(s) - 1/(s - 1)` for $`s \ne 1`, satisfies
+$`\|\operatorname{riemannZeta}_0(s)\| \le C \log (|\operatorname{Im} s| + 2)` whenever
+$`1 - A / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s`. -/
 theorem exists_norm_riemannZeta₀_le_mul_log (A : ℝ) :
     ∃ C : ℝ, ∀ s : ℂ, 1 - A / Real.log (|s.im| + 2) ≤ s.re →
       ‖riemannZeta₀ s‖ ≤ C * Real.log (|s.im| + 2) := by
@@ -213,9 +235,11 @@ theorem exists_norm_riemannZeta₀_le_mul_log (A : ℝ) :
       _ ≤ |D| / Real.log 2 * L := le_div_mul_of_le (abs_nonneg D) hlog2 hL2
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) hL.le
 
-/-- **`ζ(s)` is `O(log (|Im s| + 2))` right of the curves `Re s = 1 - A / log (|Im s| + 2)`,
-away from the real axis.** For every real `A` there is `C` such that
-`‖ζ(s)‖ ≤ C log (|Im s| + 2)` whenever `1 ≤ |Im s|` and `1 - A / log (|Im s| + 2) ≤ Re s`. -/
+/-- *$`\zeta(s)` is $`O(\log (|\operatorname{Im} s| + 2))` right of the curves
+$`\operatorname{Re} s = 1 - A / \log (|\operatorname{Im} s| + 2)`, away from the real axis.* For
+every real {lean}`A` there is $`C` such that $`\|\zeta(s)\| \le C \log (|\operatorname{Im} s| + 2)`
+whenever $`1 \le |\operatorname{Im} s|` and
+$`1 - A / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s`. -/
 theorem exists_norm_riemannZeta_le_mul_log (A : ℝ) :
     ∃ C : ℝ, ∀ s : ℂ, 1 ≤ |s.im| → 1 - A / Real.log (|s.im| + 2) ≤ s.re →
       ‖riemannZeta s‖ ≤ C * Real.log (|s.im| + 2) := by
@@ -227,9 +251,11 @@ theorem exists_norm_riemannZeta_le_mul_log (A : ℝ) :
   rw [riemannZeta_eq_inv_sub_add hs₁]
   linarith [norm_add_le (s - 1)⁻¹ (riemannZeta₀ s), hC s hs]
 
-/-- **Cauchy's estimate for `riemannZeta₀` right of the curves.** For every real `A` there is `C`
-such that the derivative of the entire function `riemannZeta₀ s = ζ(s) - 1/(s - 1)` satisfies
-`‖deriv riemannZeta₀ s‖ ≤ C log² (|Im s| + 2)` whenever `1 - A / log (|Im s| + 2) ≤ Re s`. -/
+/-- *Cauchy's estimate for {name}`riemannZeta₀` right of the curves.* For every real {lean}`A` there
+is $`C` such that the derivative of the entire function
+$`\operatorname{riemannZeta}_0(s) = \zeta(s) - 1/(s - 1)` satisfies
+$`\|\operatorname{deriv}(\operatorname{riemannZeta}_0)(s)\| \le C \log^2 (|\operatorname{Im} s| + 2)`
+whenever $`1 - A / \log (|\operatorname{Im} s| + 2) \le \operatorname{Re} s`. -/
 theorem exists_norm_deriv_riemannZeta₀_le_mul_log_sq (A : ℝ) :
     ∃ C : ℝ, ∀ s : ℂ, 1 - A / Real.log (|s.im| + 2) ≤ s.re →
       ‖deriv riemannZeta₀ s‖ ≤ C * Real.log (|s.im| + 2) ^ 2 := by

@@ -7,31 +7,35 @@ module
 
 public import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 public import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete valuation rings of an algebraic extension of a local field
 
-Let `K` be a nonarchimedean local field and `M` an algebraic extension of `K`. A discrete
-valuation
-ring `S` with fraction field `M` which lies over `𝒪[K]` through a local homomorphism defines a
-valuation on `M` whose restriction to `K` has valuation ring `𝒪[K]`
-(`TauCeti.isEquiv_comap_valuation_maximalIdeal_of_isLocalHom`). Since the valuation of `K`
-extends uniquely to `M` (`TauCeti.algebraicExtensionValuation_isEquiv`), the valuation of `S` is the
-extended valuation, and in particular `S` lies inside `𝒪[M]`.
+Let $`K` be a nonarchimedean local field and $`M` an algebraic extension of $`K`. A discrete
+valuation ring $`S` with fraction field $`M` which lies over $`\mathcal{O}[K]` through a local
+homomorphism defines a valuation on $`M` whose restriction to $`K` has valuation ring
+$`\mathcal{O}[K]` ({name}`TauCeti.isEquiv_comap_valuation_maximalIdeal_of_isLocalHom`). Since the
+valuation of $`K` extends uniquely to $`M` ({name}`TauCeti.algebraicExtensionValuation_isEquiv`),
+the valuation of $`S` is the extended valuation, and in particular $`S` lies inside
+$`\mathcal{O}[M]`.
 
-This is what lets a statement phrased with an abstract discrete valuation ring dominating `𝒪[K]`,
-such as potential good reduction, be read over the ring of integers of an algebraic extension.
+This is what lets a statement phrased with an abstract discrete valuation ring dominating
+$`\mathcal{O}[K]`, such as potential good reduction, be read over the ring of integers of an
+algebraic extension.
 
 ## Main results
 
-* `TauCeti.isEquiv_valuation_maximalIdeal_of_isLocalHom`: the valuation of `S` is equivalent to
-  the valuation of `M`.
-* `TauCeti.valuation_algebraMap_le_one_of_isLocalHom`: the elements of `S` have valuation at most
-  `1` in `M`.
+* {forward}`TauCeti.isEquiv_valuation_maximalIdeal_of_isLocalHom`: the valuation of $`S` is
+  equivalent to the valuation of $`M`.
+* {forward}`TauCeti.valuation_algebraMap_le_one_of_isLocalHom`: the elements of $`S` have valuation
+  at most $`1` in $`M`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §4 (Theorem 4.8).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §4 (Theorem 4.8).
 -/
 
 public section
@@ -45,20 +49,20 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   {S : Type*} [CommRing S] [IsDomain S] [IsDiscreteValuationRing S] [Algebra S M]
   [IsFractionRing S M] [Algebra 𝒪[K] S] [IsLocalHom (algebraMap 𝒪[K] S)]
 
-/-- **A discrete valuation ring dominating `𝒪[K]` defines the extended valuation.** Let `S` be a
-discrete valuation ring with fraction field an algebraic extension `M` of `K`, lying over
-`𝒪[K]`
-through a local homomorphism. Its valuation is equivalent to the valuation of any valuative
-relation on `M` extending that of `K`. -/
+/-- *A discrete valuation ring dominating $`\mathcal{O}[K]` defines the extended valuation.* Let
+{lean}`S` be a discrete valuation ring with fraction field an algebraic extension {lean}`M` of
+{lean}`K`, lying over $`\mathcal{O}[K]` through a local homomorphism. Its valuation is equivalent to
+the valuation of any valuative relation on {lean}`M` extending that of {lean}`K`. -/
 theorem isEquiv_valuation_maximalIdeal_of_isLocalHom [ValuativeRel M] [ValuativeExtension K M]
     (h : (algebraMap S M).comp (algebraMap 𝒪[K] S) = (algebraMap K M).comp (algebraMap 𝒪[K] K)) :
     ((IsDiscreteValuationRing.maximalIdeal S).valuation M).IsEquiv (valuation M) :=
   algebraicExtensionValuation_isEquiv (isEquiv_comap_valuation_maximalIdeal_of_isLocalHom h)
     (ValuativeRel.isEquiv ((valuation M).comap (algebraMap K M)) (valuation K))
 
-/-- **A discrete valuation ring dominating `𝒪[K]` lies in `𝒪[M]`.** Every element of a discrete
-valuation ring `S` with fraction field `M`, lying over `𝒪[K]` through a local homomorphism, has
-valuation at most `1` for any valuative relation on `M` extending that of `K`. -/
+/-- *A discrete valuation ring dominating $`\mathcal{O}[K]` lies in $`\mathcal{O}[M]`.* Every
+element of a discrete valuation ring {lean}`S` with fraction field {lean}`M`, lying over
+$`\mathcal{O}[K]` through a local homomorphism, has valuation at most $`1` for any valuative
+relation on {lean}`M` extending that of {lean}`K`. -/
 theorem valuation_algebraMap_le_one_of_isLocalHom [ValuativeRel M] [ValuativeExtension K M]
     (h : (algebraMap S M).comp (algebraMap 𝒪[K] S) = (algebraMap K M).comp (algebraMap 𝒪[K] K))
     (s : S) : valuation M (algebraMap S M s) ≤ 1 :=

@@ -8,31 +8,37 @@ module
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.RingTheory.Frobenius
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius acts on square roots by the Legendre symbol
 
-Let `S` be a commutative ring without zero divisors, `Q` an ideal of `S` lying over the rational
-prime `p ≠ 2`, and `φ` an arithmetic Frobenius at `Q` (`AlgHom.IsArithFrobAt`, so
-`φ y ≡ y ^ p (mod Q)` for all `y`). If `x ∈ S` is a square root of an integer `d` with `p ∤ d`, then
+Let $`S` be a commutative ring without zero divisors, $`Q` an ideal of $`S` lying over the rational
+prime $`p \ne 2`, and $`\varphi` an arithmetic Frobenius at $`Q` ({name}`AlgHom.IsArithFrobAt`, so
+$`\varphi(y) \equiv y^p \pmod{Q}` for all $`y`). If $`x \in S` is a square root of an integer $`d`
+with $`p \nmid d`, then
 
-`φ x = legendreSym p d • x`.
+$`\varphi(x) = \operatorname{legendreSym}(p, d) \cdot x`.
 
-Indeed `φ x ≡ x ^ p = (x²)^((p-1)/2) · x = d^((p-1)/2) · x ≡ (d/p) · x (mod Q)` by Euler's
-criterion, while `(φ x)² = x²` forces `φ x = ± x` on the nose; the two signs are separated
-modulo `Q` because `2x ∈ Q` would force `p ∣ 2d`. This is the local input for the Frobenius
-form of the multiquadratic splitting law: the Frobenius
-of `ℚ(√d₁, …, √dₙ)` at `p` acts on each generator by the sign `(dᵢ/p)`.
-`TauCeti.NumberTheory.NumberField.Frobenius` transports this computation to the Galois group of
-a number field, and `TauCeti.NumberTheory.Multiquadratic.Frobenius` applies it to the
-multiquadratic generators.
+Indeed
+$`\varphi(x) \equiv x^p = (x^2)^{(p-1)/2} \cdot x = d^{(p-1)/2} \cdot x \equiv (d/p) \cdot x \pmod{Q}`
+by Euler's criterion, while $`(\varphi x)^2 = x^2` forces $`\varphi x = \pm x` on the nose; the two
+signs are separated modulo $`Q` because $`2x \in Q` would force $`p \mid 2d`. This is the local
+input for the Frobenius form of the multiquadratic splitting law: the Frobenius of
+$`\mathbb{Q}(\sqrt{d}_1, \ldots, \sqrt{d}_n)` at $`p` acts on each generator by the sign $`(d_i/p)`.
+{module -checked}`TauCeti.NumberTheory.NumberField.Frobenius` transports this computation to the
+Galois group of a number field, and {module -checked}`TauCeti.NumberTheory.Multiquadratic.Frobenius`
+applies it to the multiquadratic generators.
 
 ## Main results
 
-* `AlgHom.IsArithFrobAt.apply_sqrt`: `φ x = legendreSym p d • x` for an arithmetic
-  Frobenius `φ : S →ₐ[ℤ] S` at `Q` and `x² = d`.
-* `IsArithFrobAt.smul_sqrt`: the same for a Frobenius element `σ` of a monoid acting
-  on `S`.
+* {forward}`AlgHom.IsArithFrobAt.apply_sqrt`:
+  $`\varphi(x) = \operatorname{legendreSym}(p, d) \cdot x` for an arithmetic Frobenius
+  $`\varphi`, a $`\mathbb{Z}`-algebra endomorphism of $`S`, at $`Q` and $`x^2 = d`.
+* {forward}`IsArithFrobAt.smul_sqrt`: the same for a Frobenius element $`\sigma` of a monoid acting
+  on $`S`.
 -/
 
 public section
@@ -45,9 +51,11 @@ variable {S : Type*} [CommRing S] {p : ℕ} [Fact p.Prime] {d : ℤ}
 
 variable {Q : Ideal S} {x : S}
 
-/-- The **Frobenius congruence for a square root, refined by Euler's criterion**: for an
-arithmetic Frobenius `φ : S →ₐ[ℤ] S` at `Q` lying over the odd rational prime `p`, if
-`x² = d` then `φ x ≡ legendreSym p d • x (mod Q)`. Internal step of `apply_sqrt`. -/
+/-- The *Frobenius congruence for a square root, refined by Euler's criterion*: for an arithmetic
+Frobenius {lean}`φ : S →ₐ[ℤ] S` at {lean}`Q` lying over the odd rational prime {lean}`p`, if
+$`x^2 = d` then
+$`\varphi(x) \equiv \operatorname{legendreSym}(p, d) \cdot x(\operatorname{mod}(Q))`. Internal step
+of {forward (full := AlgHom.IsArithFrobAt.apply_sqrt)}`apply_sqrt`. -/
 private theorem _root_.AlgHom.IsArithFrobAt.sub_legendreSym_smul_mem {φ : S →ₐ[ℤ] S}
     (H : φ.IsArithFrobAt Q) [Q.LiesOver (span {(p : ℤ)})] (hodd : p ≠ 2)
     (hx : x ^ 2 = algebraMap ℤ S d) : φ x - legendreSym p d • x ∈ Q := by
@@ -76,9 +84,10 @@ private theorem _root_.AlgHom.IsArithFrobAt.sub_legendreSym_smul_mem {φ : S →
   rw [hxp] at hsum
   rwa [sub_add_sub_cancel] at hsum
 
-/-- The two square roots of `d` are **distinct modulo `Q`**: if `x² = d`, the prime `p` is odd
-and `p ∤ d`, and `Q` lies over `(p)`, then `x + x ∉ Q`. (Otherwise `(x + x) * x = 2d ∈ Q` would
-give `p ∣ 2d`, forcing `p = 2` or `p ∣ d`.) Internal step of `apply_sqrt`. -/
+/-- The two square roots of {lean}`d` are *distinct modulo {lean}`Q`*: if $`x^2 = d`, the prime
+{lean}`p` is odd and $`p \nmid d`, and {lean}`Q` lies over $`(p)`, then $`x + x \notin Q`.
+(Otherwise $`(x + x) \cdot x = 2d \in Q` would give $`p \mid 2d`, forcing $`p = 2` or $`p \mid d`.)
+Internal step of {forward (full := AlgHom.IsArithFrobAt.apply_sqrt)}`apply_sqrt`. -/
 private theorem add_self_notMem (hodd : p ≠ 2) (hd : ¬ (p : ℤ) ∣ d)
     [Q.LiesOver (span {(p : ℤ)})] (hx : x ^ 2 = algebraMap ℤ S d) : x + x ∉ Q := by
   intro hmem
@@ -93,11 +102,12 @@ private theorem add_self_notMem (hodd : p ≠ 2) (hd : ¬ (p : ℤ) ∣ d)
       (by exact_mod_cast h2))
   · exact hd hdd
 
-/-- **An arithmetic Frobenius acts on square roots by the Legendre symbol.** Let `S` be a
-commutative ring without zero divisors, `Q` an ideal of `S` over the odd rational prime `p`, and
-`φ : S →ₐ[ℤ] S` an arithmetic Frobenius at `Q`. If `x² = d` for an integer `d` not divisible
-by `p`, then `φ x = legendreSym p d • x`: the Frobenius fixes `√d` when `d` is a quadratic
-residue mod `p` and negates it otherwise. Primality of `Q` is not needed. -/
+/-- *An arithmetic Frobenius acts on square roots by the Legendre symbol.* Let {lean}`S` be a
+commutative ring without zero divisors, {lean}`Q` an ideal of {lean}`S` over the odd rational prime
+{lean}`p`, and {lean}`φ : S →ₐ[ℤ] S` an arithmetic Frobenius at {lean}`Q`. If $`x^2 = d` for an
+integer {lean}`d` not divisible by {lean}`p`, then {lean}`φ x = legendreSym p d • x`: the Frobenius
+fixes $`\sqrt{d}` when {lean}`d` is a quadratic residue mod {lean}`p` and negates it otherwise.
+Primality of {lean}`Q` is not needed. -/
 theorem _root_.AlgHom.IsArithFrobAt.apply_sqrt [NoZeroDivisors S] {φ : S →ₐ[ℤ] S}
     (H : φ.IsArithFrobAt Q)
     [Q.LiesOver (span {(p : ℤ)})] (hodd : p ≠ 2) (hd : ¬ (p : ℤ) ∣ d)
@@ -118,9 +128,9 @@ theorem _root_.AlgHom.IsArithFrobAt.apply_sqrt [NoZeroDivisors S] {φ : S →ₐ
   rcases hpm with hx' | hx' <;> rcases hgoal with hg | hg <;>
     simp_all [sub_eq_add_neg, ← neg_add, -neg_add_rev]
 
-/-- **A Frobenius element acts on square roots by the Legendre symbol**, action form: if `σ : M`
-is an arithmetic Frobenius at an ideal `Q` over the odd prime `p` and `x² = d` with `p ∤ d`,
-then `σ • x = legendreSym p d • x`. Only a monoid action is needed. -/
+/-- *A Frobenius element acts on square roots by the Legendre symbol*, action form: if $`\sigma : M`
+is an arithmetic Frobenius at an ideal {lean}`Q` over the odd prime {lean}`p` and $`x^2 = d` with
+$`p \nmid d`, then {lean}`σ • x = legendreSym p d • x`. Only a monoid action is needed. -/
 theorem _root_.IsArithFrobAt.smul_sqrt [NoZeroDivisors S] {M : Type*} [Monoid M]
     [MulSemiringAction M S] {σ : M} (H : _root_.IsArithFrobAt ℤ σ Q)
     [Q.LiesOver (span {(p : ℤ)})] (hodd : p ≠ 2) (hd : ¬ (p : ℤ) ∣ d)

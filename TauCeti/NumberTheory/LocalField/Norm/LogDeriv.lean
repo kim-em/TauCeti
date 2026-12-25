@@ -13,18 +13,20 @@ import TauCeti.RingTheory.Trace.NormalClosure
 import TauCeti.Topology.Algebra.Nonarchimedean.Basic
 import TauCeti.Topology.Algebra.Nonarchimedean.OpenSubgroupBasis
 
+set_option doc.verso true
+
 /-!
 # The logarithmic derivative of the norm
 
-For a finite extension `K / ℚ_p`, the logarithmic derivative of the norm on `Kˣ` is the
-field trace. A continuous `ℚ_pˣ`-valued character therefore agrees with the `k`-th power
+For a finite extension $`K / \mathbb{Q}_p`, the logarithmic derivative of the norm on $`K^x` is the
+field trace. A continuous $`\mathbb{Q}_p^x`-valued character therefore agrees with the $`k`-th power
 of the norm on an open subgroup of the units precisely when its logarithmic derivative
-is `k` times the trace. This gives a criterion over the ground field without choosing a
-coefficient field containing all embeddings of `K`.
+is $`k` times the trace. This gives a criterion over the ground field without choosing a
+coefficient field containing all embeddings of $`K`.
 
-The proof uses `MonoidHom.hasLogDeriv_algebraicCharacter` in a normal closure, where
-the norm becomes a product of embeddings, and `MonoidHom.logDeriv_eq_logDeriv_iff`
-to compare continuous characters near `1`.
+The proof uses {name}`MonoidHom.hasLogDeriv_algebraicCharacter` in a normal closure, where
+the norm becomes a product of embeddings, and {name}`MonoidHom.logDeriv_eq_logDeriv_iff`
+to compare continuous characters near $`1`.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [ValuativeRel K]
   [TopologicalSpace K] [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
 
 variable (p K) in
-/-- The field trace is the logarithmic derivative of the norm on `Kˣ`. -/
+/-- The field trace is the logarithmic derivative of the norm on $`K^x`. -/
 theorem MonoidHom.hasLogDeriv_normUnits :
     (Algebra.normUnits ℚ_[p] : Kˣ →* ℚ_[p]ˣ).HasLogDeriv (Algebra.trace ℚ_[p] K) := by
   classical
@@ -72,8 +74,8 @@ theorem MonoidHom.logDeriv_normUnits :
     (Algebra.normUnits ℚ_[p] : Kˣ →* ℚ_[p]ˣ).logDeriv p = Algebra.trace ℚ_[p] K :=
   (MonoidHom.hasLogDeriv_normUnits p K).logDeriv_eq
 
-/-- A continuous character on `Kˣ` has logarithmic derivative `k` times the trace exactly when
-it agrees with the `k`-th power of the norm on an open subgroup of the units. -/
+/-- A continuous character on $`K^x` has logarithmic derivative {lean}`k` times the trace exactly
+when it agrees with the {lean}`k`-th power of the norm on an open subgroup of the units. -/
 theorem ContinuousMonoidHom.logDeriv_eq_zsmul_trace_iff (δ : Kˣ →ₜ* ℚ_[p]ˣ) (k : ℤ) :
     δ.toMonoidHom.logDeriv p = k • Algebra.trace ℚ_[p] K ↔
       ∃ U : OpenSubgroup (unitFiltration K 0),

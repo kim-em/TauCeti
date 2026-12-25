@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.Analysis.PSeries.Sparse
 
+set_option doc.verso true
+
 /-!
 # Avoiding sparse exceptional sets in arithmetic progressions
 
@@ -23,7 +25,7 @@ open ArithmeticFunction.vonMangoldt
 namespace Nat
 
 /-- An invertible residue class contains infinitely many primes outside any set whose
-counting function is `O(x ^ B)` for `B < 1`. -/
+counting function is $`O(x^B)` for $`B < 1`. -/
 theorem infinite_setOf_prime_and_eq_mod_and_notMem_of_ncard_isBigO
     {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) {S : Set ℕ} {B : ℝ} (hB : B < 1)
     (hcount : (fun x : ℝ ↦ ({n ∈ S | (n : ℝ) ≤ x}.ncard : ℝ)) =O[atTop] (· ^ B)) :

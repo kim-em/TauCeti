@@ -16,12 +16,14 @@ import TauCeti.NumberTheory.LocalField.FiniteExtension.PadicNorm
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Graded
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Strassmann
 
+set_option doc.verso true
+
 /-!
 # Finiteness of zeros of exponential polynomials over p-adic fields
 
 On the deep-unit filtration, integer powers are values of restricted exponential series.
 Strassmann's theorem gives finitely many zeros unless the interpolating series is identically
-zero. For distinct bases, `TauCeti.eq_zero_of_sum_eval_mul_pow_eq_zero` excludes that case
+zero. For distinct bases, {name}`TauCeti.eq_zero_of_sum_eval_mul_pow_eq_zero` excludes that case
 as soon as one coefficient polynomial is nonzero.
 
 For bases of valuation one, pass to a common positive power in the deep filtration and
@@ -29,7 +31,7 @@ interpolate on each residue class of exponents.
 
 ## References
 
-* C. Lech, *A note on recurring series*, Arkiv för Matematik 2 (1953), 417–421, §§1–2.
+* C. Lech, _A note on recurring series_, Arkiv för Matematik 2 (1953), 417–421, §§1–2.
 -/
 
 public section
@@ -43,8 +45,8 @@ variable {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L]
   {ι : Type*} [Fintype ι] {P : ι → L[X]} {u : ι → Lˣ}
 
 /-- A nontrivial exponential polynomial with distinct bases in the deep-unit filtration of a
-finite extension of `ℚ_[p]` has finitely many integer zeros. The depth condition is
-`e < (p - 1) * d`, where `e` is the absolute ramification index. -/
+finite extension of $`\mathbb{Q}_p` has finitely many integer zeros. The depth condition is
+$`e < (p - 1) \cdot d`, where $`e` is the absolute ramification index. -/
 theorem finite_setOf_sum_eval_mul_zpow_eq_zero_of_mem_unitFiltration {d : ℕ}
     (hd : absoluteRamificationIndex L p < (p - 1) * d)
     (hu : ∀ i, u i ∈ unitFiltration L d) (hinj : Function.Injective u) (hP : P ≠ 0) :
@@ -89,7 +91,7 @@ theorem finite_setOf_sum_eval_mul_zpow_eq_zero_of_mem_unitFiltration {d : ℕ}
 
 variable (p) in
 include hL in
-/-- Over a finite extension of `ℚ_[p]`, a nontrivial exponential polynomial with unit bases
+/-- Over a finite extension of $`\mathbb{Q}_p`, a nontrivial exponential polynomial with unit bases
 has finitely many integer zeros if the bases remain distinct on taking any positive power. -/
 theorem finite_setOf_sum_eval_mul_zpow_eq_zero_of_valuation_eq_one
     (hu : ∀ i, valuation L (u i : L) = 1)

@@ -13,20 +13,24 @@ public import TauCeti.NumberTheory.LSeries.RiemannZeta.Riesz.Mellin
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Growth
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero side of the first Riesz formula for zeta
 
-The sum over the nontrivial zeros, the correction from the strictly negative even integers,
-and the constant `log (2π)` together have Mellin transform `rieszRemainderMellin riemannZeta` on
-`Re s > 1`, the expression expected to be the Mellin transform of the first Riesz remainder;
-matching it with the prime side is not done here.
-The calculation uses Hadamard factorization of the entire completion and the shifted real gamma
-factor; the shift omits zero from the gamma correction. This supplies the zero side of a proof
-of the explicit formula by Mellin uniqueness.
+The sum over the nontrivial zeros, the correction from the strictly negative even integers, and the
+constant $`\log (2\pi)` together have Mellin transform
+{forward_lean (ns := TauCeti)}`rieszRemainderMellin riemannZeta` on $`\operatorname{Re} s > 1`, the
+expression expected to be the Mellin transform of the first Riesz remainder; matching it with the
+prime side is not done here. The calculation uses Hadamard factorization of the entire completion
+and the shifted real gamma factor; the shift omits zero from the gamma correction. This supplies the
+zero side of a proof of the explicit formula by Mellin uniqueness.
 
-The normalization of the remainder is that of Levent Alpöge's `Formalism.Gz`. For the zeta
-completion and its Hadamard product, see H. Davenport, *Multiplicative Number Theory*, §12.
+The normalization of the remainder is that of Levent Alpöge's remainder function in his Lean
+formalization. For the zeta completion and its Hadamard product, see H. Davenport, _Multiplicative
+Number Theory_, §12.
 -/
 
 public section
@@ -37,9 +41,9 @@ namespace TauCeti
 
 open LFunctions
 
-/-- The zero side of the first Riesz formula for zeta, on `y ≥ 1`. The two series are
+/-- The zero side of the first Riesz formula for zeta, on $`y \ge 1`. The two series are
 respectively over the zeros of the entire completion and the strictly negative trivial zeros;
-`log (2π)` is the contribution from the origin. -/
+$`\log (2\pi)` is the contribution from the origin. -/
 noncomputable def riemannZetaRieszZeroSide (y : ℝ) : ℂ :=
   rieszZeroSeries zetaEntireCompletion y + rieszGammaCorrection 2 2 y +
     (Real.log (2 * Real.pi) : ℂ)
@@ -58,7 +62,7 @@ theorem continuousOn_riemannZetaRieszZeroSide : ContinuousOn riemannZetaRieszZer
     (fun _ hρ ↦ (re_mem_Ioo_of_zetaEntireCompletion_eq_zero hρ).2.le)).add
     (continuousOn_rieszGammaCorrection (by norm_num) (by norm_num))).add continuousOn_const
 
-/-- The Mellin integral of the zero side converges absolutely for `Re s > 1`. -/
+/-- The Mellin integral of the zero side converges absolutely for $`\operatorname{Re} s > 1`. -/
 theorem integrableOn_riemannZetaRieszZeroSide_mul_cpow {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ riemannZetaRieszZeroSide y * (y : ℂ) ^ (-s - 1)) (Ioi 1) := by
   simp only [riemannZetaRieszZeroSide_def, add_mul]
@@ -69,7 +73,7 @@ theorem integrableOn_riemannZetaRieszZeroSide_mul_cpow {s : ℂ} (hs : 1 < s.re)
     ((integrableOn_Ioi_cpow_of_lt (by simp; linarith) zero_lt_one).const_mul _)
 
 /-- The Mellin integral of the zero side splits into the zero series, the gamma correction, and
-the Mellin transform `1 / s` of the constant `log (2π)`. -/
+the Mellin transform $`1 / s` of the constant $`\log (2\pi)`. -/
 theorem integral_riemannZetaRieszZeroSide_mul_cpow_eq_add {s : ℂ} (hs : 1 < s.re) :
     (∫ y : ℝ in Ioi 1, riemannZetaRieszZeroSide y * (y : ℂ) ^ (-s - 1)) =
       (∫ y : ℝ in Ioi 1, rieszZeroSeries zetaEntireCompletion y * (y : ℂ) ^ (-s - 1)) +
@@ -88,10 +92,12 @@ theorem integral_riemannZetaRieszZeroSide_mul_cpow_eq_add {s : ℂ} (hs : 1 < s.
     integral_add hZ hG, integral_const_mul, integral_Ioi_cpow_of_lt hExp zero_lt_one]
   simp [div_eq_mul_inv]
 
-/-- For `Re s > 1`, the Hadamard combination `ξ'/ξ(0) + s (ξ'/ξ(1) - ξ'/ξ(0)) - ξ'/ξ(s)` of the
-entire completion `ξ` of zeta equals `s γ + (s - 1) (1 - log (2π)) - (ζ'/ζ(s) + 1 / (s - 1))`
-minus the gamma combination of `TauCeti.mul_integral_rieszGammaCorrection_eq_logDeriv_Gammaℝ`.
-This is the factorization `ξ(s) = 2π (s - 1) ζ(s) Γℝ(s + 2)` read at `0`, `1` and `s`. -/
+/-- For $`\operatorname{Re} s > 1`, the Hadamard combination
+$`\xi'/\xi(0) + s (\xi'/\xi(1) - \xi'/\xi(0)) - \xi'/\xi(s)` of the entire completion $`\xi` of zeta
+equals $`s \gamma + (s - 1) (1 - \log (2\pi)) - (\zeta'/\zeta(s) + 1 / (s - 1))` minus the gamma
+combination of {name}`TauCeti.mul_integral_rieszGammaCorrection_eq_logDeriv_Gammaℝ`. This is the
+factorization $`\xi(s) = 2\pi (s - 1) \zeta(s) \Gamma_{\mathbb{R}}(s + 2)` read at $`0`, $`1` and
+{lean}`s`. -/
 private theorem logDeriv_zetaEntireCompletion_rieszCombination {s : ℂ} (hs : 1 < s.re) :
     logDeriv zetaEntireCompletion 0 +
         s * (logDeriv zetaEntireCompletion 1 - logDeriv zetaEntireCompletion 0) -

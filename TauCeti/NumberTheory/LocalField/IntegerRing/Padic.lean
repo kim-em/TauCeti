@@ -12,20 +12,23 @@ import Mathlib.NumberTheory.Padics.ProperSpace
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
 import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+
 /-!
 # p-adic coordinates on integer-ring ideals
 
-For a finite compatible extension `K/ℚ_[p]`, any nonzero ideal of `𝒪[K]` is a free
-`ℤ_[p]`-module of rank `[K : ℚ_[p]]`. Its basis coordinates are homeomorphisms for the
-subspace topology on the ideal and the product topology on the coordinates. These coordinates
-identify the additive lattices that occur as logarithms of deep units.
+For a finite compatible extension $`K/\mathbb{Q}_p`, any nonzero ideal of $`\mathcal{O}[K]` is a
+free $`\mathbb{Z}_p`-module of rank $`[K : \mathbb{Q}_p]`. Its basis coordinates are homeomorphisms
+for the subspace topology on the ideal and the product topology on the coordinates. These
+coordinates identify the additive lattices that occur as logarithms of deep units.
 
 The scalar structure is a named definition: it transports the existing action of
-`𝒪[ℚ_[p]]` through `Padic.integerRingEquiv`, without adding global module instances.
+$`\mathcal{O}[\mathbb{Q}_p]` through {name}`Padic.integerRingEquiv`, without adding global module
+instances.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§5–6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§5–6.
 -/
 
 public section
@@ -38,8 +41,9 @@ namespace TauCeti
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (p : ℕ) [Fact p.Prime] [FinitePadicExtension K p]
 
-/-- The `ℤ_[p]`-module structure on an ideal of `𝒪[K]`, obtained from its
-`𝒪[ℚ_[p]]`-module structure via the canonical identification of these scalar rings. -/
+/-- The $`\mathbb{Z}_p`-module structure on an ideal of $`\mathcal{O}[K]`, obtained from its
+$`\mathcal{O}[\mathbb{Q}_p]`-module structure via the canonical identification of these scalar
+rings. -/
 abbrev integerIdealPadicIntModule (I : Ideal 𝒪[K]) : Module ℤ_[p] I :=
   Module.compHom I (Padic.integerRingEquiv p).symm.toRingHom
 
@@ -75,7 +79,8 @@ theorem continuousSMul_integerIdealPadicInt (I : Ideal 𝒪[K]) :
 variable {ι : Type*} [Fintype ι]
 
 /-- The p-adic basis coordinates of an ideal of the integer ring. A basis over
-`𝒪[ℚ_[p]]` becomes a basis over `ℤ_[p]` through `Padic.integerRingEquiv`. -/
+$`\mathcal{O}[\mathbb{Q}_p]` becomes a basis over $`\mathbb{Z}_p` through
+{name}`Padic.integerRingEquiv`. -/
 def integerIdealEquivPiPadicInt (I : Ideal 𝒪[K]) (b : Basis ι 𝒪[ℚ_[p]] I) :
     letI := integerIdealPadicIntModule K p I
     I ≃L[ℤ_[p]] (ι → ℤ_[p]) := by
@@ -123,8 +128,8 @@ theorem integerIdealEquivPiPadicInt_apply (I : Ideal 𝒪[K])
   simpa only [RingEquiv.symm_apply_apply, Basis.equivFun_apply] using (b.sum_repr x).symm
 
 variable (K p) in
-/-- Every nonzero integer-ring ideal in a finite extension of `ℚ_[p]` has p-adic coordinates
-with exactly `[K : ℚ_[p]]` entries, continuously and linearly. -/
+/-- Every nonzero integer-ring ideal in a finite extension of $`\mathbb{Q}_p` has p-adic coordinates
+with exactly $`[K : \mathbb{Q}_p]` entries, continuously and linearly. -/
 theorem nonempty_integerIdealEquivPiPadicInt (I : Ideal 𝒪[K]) (hI : I ≠ ⊥) :
     letI := integerIdealPadicIntModule K p I
     Nonempty (I ≃L[ℤ_[p]] (Fin (Module.finrank ℚ_[p] K) → ℤ_[p])) := by

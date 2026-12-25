@@ -12,57 +12,68 @@ public import TauCeti.RingTheory.RootsOfUnity.Basic
 public import TauCeti.RingTheory.RootsOfUnity.Torsion
 import TauCeti.NumberTheory.LocalField.NormResidueSymbol.Functoriality
 import TauCeti.NumberTheory.LocalField.NormResidueSymbol.Nondegeneracy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm-residue map on `K₂` of a local field
+# The norm-residue map on $`K_2` of a local field
 
-Let `K` be a nonarchimedean local field containing the `n`-th roots of unity. The degree-`n`
-norm-residue symbol `(a, b)_{K, n} = normResidueSymbol K n a b` is bimultiplicative and satisfies
-the Steinberg relation, so it descends along the Matsumoto presentation `SymbolGroup K` of `K₂(K)`
-to the **norm-residue map**
+Let $`K` be a nonarchimedean local field containing the $`n`-th roots of unity. The degree-$`n`
+norm-residue symbol $`(a, b)_{K, n}` = {name}`TauCeti.normResidueSymbol` of $`K`, $`n`, $`a` and
+$`b` is bimultiplicative and satisfies the Steinberg relation, so it descends along the Matsumoto
+presentation $`\operatorname{SymbolGroup}(K)` of $`K_2(K)` to the *norm-residue map*
 
-`SymbolGroup.normResidueHom K n : K₂(K) → μ_n(K)`, `{a, b} ↦ (a, b)_{K, n}`,
+$`\operatorname{normResidueHom}(K, n) : K_2(K) \to \mu_n(K)`, $`\{a, b\} \mapsto (a, b)_{K, n}`,
 
-written additively on `K₂(K)` and multiplicatively on roots of unity. No primitive root of unity
-is chosen. For `n ∣ m`, the degree-`n` map is the degree-`m` map followed by `μ_m(K) → μ_n(K)`,
-`η ↦ η ^ (m / n)`.
+written additively on $`K_2(K)` and multiplicatively on roots of unity. No primitive root of unity
+is chosen. For $`n \mid m`, the degree-$`n` map is the degree-$`m` map followed by
+$`\mu_m(K) \to \mu_n(K)`, $`\eta \mapsto \eta^{m / n}`.
 
-Every degree-`n` map is onto, because for a generator `ζ` of the finite group `μ(K)` of all roots
-of unity of `K` the symbol `b ↦ (ζ, b)_{K, n}` already is
-(`IsPrimitiveRoot.normResidueSymbol_surjective`).
+Every degree-$`n` map is onto, because for a generator $`\zeta` of the finite group $`\mu(K)` of all
+roots of unity of $`K` the symbol $`b \mapsto (\zeta, b)_{K, n}` already is
+({name}`IsPrimitiveRoot.normResidueSymbol_surjective`).
 
-For the order `w = #μ(K)` of `μ(K) = μ_w(K)`, the map `h_K = normResidueHom K w` is the full
-norm-residue map `K₂(K) → μ(K)`, through which every degree-`n` map factors. Its kernel is the
-**norm-residue kernel** `U(K)`, which contains `w • K₂(K)`. The exact sequence
-`0 → U(K) → K₂(K) → μ(K) → 0` splits: for a generator `ζ` of `μ(K)` and `x` with
-`(ζ, x)_{K, w} = ζ`, the map `η ↦ {η, x}` is a section of `h_K`.
+For the order $`w = \#\mu(K)` of $`\mu(K) = \mu_w(K)`, the map
+$`h_K = \operatorname{normResidueHom}(K, w)` is the full norm-residue map $`K_2(K) \to \mu(K)`,
+through which every degree-$`n` map factors. Its kernel is the *norm-residue kernel* $`U(K)`, which
+contains $`w \cdot K_2(K)`. The exact sequence $`0 \to U(K) \to K_2(K) \to \mu(K) \to 0` splits: for
+a generator $`\zeta` of $`\mu(K)` and $`x` with $`(\zeta, x)_{K, w} = \zeta`, the map
+$`\eta \mapsto \{\eta, x\}` is a section of $`h_K`.
 
 ## Main definitions
 
-* `TauCeti.SymbolGroup.normResidueHom K n`: the norm-residue map `K₂(K) → μ_n(K)`.
-* `TauCeti.SymbolGroup.normResidueKernel K`: the kernel `U(K)` of the full norm-residue map.
+* {forward}`TauCeti.SymbolGroup.normResidueHom` of $`K` and $`n`: the norm-residue map
+  $`K_2(K) \to \mu_n(K)`.
+* {forward}`TauCeti.SymbolGroup.normResidueKernel` of $`K`: the kernel $`U(K)` of the full
+  norm-residue map.
 
 ## Main results
 
-* `TauCeti.isSteinbergPairing_normResidueSymbol`: the norm-residue symbol is a Steinberg pairing.
-* `TauCeti.SymbolGroup.normResidueHom_symbol`: `normResidueHom K n {a, b} = (a, b)_{K, n}`.
-* `TauCeti.SymbolGroup.rootsOfUnityPowOfDvd_normResidueHom`: the exponent change for `n ∣ m`.
-* `TauCeti.SymbolGroup.normResidueHom_surjective`: the norm-residue map is onto `μ_n(K)`.
-* `TauCeti.SymbolGroup.exact_subtype_normResidueHom`: the sequence
-  `0 → U(K) → K₂(K) → μ(K) → 0` is exact at `K₂(K)`.
-* `TauCeti.SymbolGroup.nsmul_mem_normResidueKernel`,
-  `TauCeti.SymbolGroup.normResidueKernel_le_ker_normResidueHom`,
-  `TauCeti.SymbolGroup.normResidueKernel_eq_top_iff`: `w • K₂(K) ≤ U(K)`, `U(K)` lies in the
-  kernel of the norm-residue map of every degree, and `U(K) = K₂(K)` exactly when `w = 1`.
-* `TauCeti.SymbolGroup.exists_normResidueHom_comp_eq_id`: the section `η ↦ {η, x}` of the full
-  norm-residue map.
+* {forward}`TauCeti.isSteinbergPairing_normResidueSymbol`: the norm-residue symbol is a Steinberg
+  pairing.
+* {forward}`TauCeti.SymbolGroup.normResidueHom_symbol`:
+  $`\operatorname{normResidueHom}(K, n, \{a, b\}) = (a, b)_{K, n}`.
+* {forward}`TauCeti.SymbolGroup.rootsOfUnityPowOfDvd_normResidueHom`: the exponent change for
+  $`n \mid m`.
+* {forward}`TauCeti.SymbolGroup.normResidueHom_surjective`: the norm-residue map is onto
+  $`\mu_n(K)`.
+* {forward}`TauCeti.SymbolGroup.exact_subtype_normResidueHom`: the sequence
+  $`0 \to U(K) \to K_2(K) \to \mu(K) \to 0` is exact at $`K_2(K)`.
+* {forward}`TauCeti.SymbolGroup.nsmul_mem_normResidueKernel`,
+  {forward}`TauCeti.SymbolGroup.normResidueKernel_le_ker_normResidueHom`,
+  {forward}`TauCeti.SymbolGroup.normResidueKernel_eq_top_iff`: $`w \cdot K_2(K) \le U(K)`, $`U(K)`
+  lies in the kernel of the norm-residue map of every degree, and $`U(K) = K_2(K)` exactly when
+  $`w = 1`.
+* {forward}`TauCeti.SymbolGroup.exists_normResidueHom_comp_eq_id`: the section
+  $`\eta \mapsto \{\eta, x\}` of the full norm-residue map.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society (2013), Chapter III, Example 6.2.3 and
   Theorem 6.2.4 with its proof, pp. 233–234.
-* I. B. Fesenko and S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., AMS Translations
+* I. B. Fesenko and S. V. Vostokov, _Local Fields and Their Extensions_, 2nd ed., AMS Translations
   of Mathematical Monographs 121 (2002), Chapter IV, §5.
 -/
 
@@ -75,8 +86,8 @@ namespace TauCeti
 variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
 
-/-- The degree-`n` norm-residue symbol, written additively in `μ_n(K)`, is a Steinberg pairing: it
-is bimultiplicative and `(a, b)_{K, n} = 1` when `a + b = 1`. -/
+/-- The degree-{lean}`n` norm-residue symbol, written additively in $`\mu_n(K)`, is a Steinberg
+pairing: it is bimultiplicative and $`(a, b)_{K, n} = 1` when $`a + b = 1`. -/
 theorem isSteinbergPairing_normResidueSymbol :
     IsSteinbergPairing fun a b : Kˣ ↦ Additive.ofMul (normResidueSymbol K n a b) where
   map_mul_left a₁ a₂ b := by rw [normResidueSymbol_mul_left, ofMul_mul]
@@ -88,20 +99,22 @@ theorem isSteinbergPairing_normResidueSymbol :
 namespace SymbolGroup
 
 variable (K n) in
-/-- The **norm-residue map** `K₂(K) → μ_n(K)` of a nonarchimedean local field `K` containing the
-`n`-th roots of unity: the descent `{a, b} ↦ (a, b)_{K, n}` of the norm-residue symbol along the
-Matsumoto presentation `SymbolGroup K` of `K₂(K)`. -/
+/-- The *norm-residue map* $`K_2(K) \to \mu_n(K)` of a nonarchimedean local field {lean}`K`
+containing the {lean}`n`-th roots of unity: the descent $`\{a, b\} \mapsto (a, b)_{K, n}` of the
+norm-residue symbol along the Matsumoto presentation {lean}`SymbolGroup K` of $`K_2(K)`. -/
 def normResidueHom : SymbolGroup K →+ Additive (rootsOfUnity n K) :=
   (lift _ isSteinbergPairing_normResidueSymbol).toAddMonoidHom
 
-/-- The norm-residue map sends the symbol `{a, b}` to the norm-residue symbol `(a, b)_{K, n}`. -/
+/-- The norm-residue map sends the symbol $`\{a, b\}` to the norm-residue symbol $`(a, b)_{K, n}`.
+-/
 @[simp]
 theorem normResidueHom_symbol (a b : Kˣ) :
     normResidueHom K n (symbol a b) = .ofMul (normResidueSymbol K n a b) := by
   rw [normResidueHom, LinearMap.toAddMonoidHom_coe, lift_symbol]
 
-/-- **Exponent change.** For `n ∣ m`, the degree-`n` norm-residue map is the degree-`m` one
-followed by the power map `μ_m(K) → μ_n(K)`, `η ↦ η ^ (m / n)`. -/
+/-- *Exponent change.* For $`n \mid m`, the degree-{lean}`n` norm-residue map is the
+degree-{lean}`m` one followed by the power map $`\mu_m(K) \to \mu_n(K)`,
+$`\eta \mapsto \eta^{m / n}`. -/
 theorem rootsOfUnityPowOfDvd_normResidueHom {m : ℕ} [NeZero m] [HasEnoughRootsOfUnity K m]
     (h : n ∣ m) (x : SymbolGroup K) :
     rootsOfUnityPowOfDvd h (normResidueHom K m x).toMul = (normResidueHom K n x).toMul := by
@@ -109,7 +122,7 @@ theorem rootsOfUnityPowOfDvd_normResidueHom {m : ℕ} [NeZero m] [HasEnoughRoots
   | symbol a b => simp [rootsOfUnityPowOfDvd_normResidueSymbol]
   | add x y hx hy => simp [hx, hy]
 
-/-- **The norm-residue map is onto** `μ_n(K)`. -/
+/-- *The norm-residue map is onto* $`\mu_n(K)`. -/
 theorem normResidueHom_surjective : Function.Surjective (normResidueHom K n) := by
   obtain ⟨ζ, hζ⟩ :=
     HasEnoughRootsOfUnity.exists_isPrimitiveRoot K (Nat.card (CommGroup.torsion Kˣ))
@@ -118,8 +131,8 @@ theorem normResidueHom_surjective : Function.Surjective (normResidueHom K n) := 
   exact ⟨symbol _ b, by rw [normResidueHom_symbol, hb, ofMul_toMul]⟩
 
 variable (K) in
-/-- The **norm-residue kernel** `U(K)`: the kernel of the full norm-residue map `K₂(K) → μ(K)`,
-whose degree is the number `w = #μ(K)` of roots of unity of `K`. -/
+/-- The *norm-residue kernel* $`U(K)`: the kernel of the full norm-residue map $`K_2(K) \to \mu(K)`,
+whose degree is the number $`w = \#\mu(K)` of roots of unity of {lean}`K`. -/
 def normResidueKernel : AddSubgroup (SymbolGroup K) :=
   (normResidueHom K (Nat.card (CommGroup.torsion Kˣ))).ker
 
@@ -129,26 +142,28 @@ theorem mem_normResidueKernel_iff {x : SymbolGroup K} :
     x ∈ normResidueKernel K ↔ normResidueHom K (Nat.card (CommGroup.torsion Kˣ)) x = 0 :=
   AddMonoidHom.mem_ker
 
-/-- The norm-residue kernel is the kernel of the full norm-residue map `K₂(K) → μ(K)`. -/
+/-- The norm-residue kernel is the kernel of the full norm-residue map $`K_2(K) \to \mu(K)`. -/
 theorem normResidueKernel_def :
     normResidueKernel K = (normResidueHom K (Nat.card (CommGroup.torsion Kˣ))).ker :=
   (rfl)
 
-/-- **The norm-residue sequence** `0 → U(K) → K₂(K) → μ(K) → 0` is exact at `K₂(K)`. It is exact at
-`U(K)` since the inclusion is injective, and at `μ(K)` by `normResidueHom_surjective`. -/
+/-- *The norm-residue sequence* $`0 \to U(K) \to K_2(K) \to \mu(K) \to 0` is exact at $`K_2(K)`. It
+is exact at $`U(K)` since the inclusion is injective, and at $`\mu(K)` by
+{name}`normResidueHom_surjective`. -/
 theorem exact_subtype_normResidueHom :
     Function.Exact (normResidueKernel K).subtype
       (normResidueHom K (Nat.card (CommGroup.torsion Kˣ))) :=
   AddMonoidHom.exact_iff.2 (AddSubgroup.range_subtype _).symm
 
-/-- The norm-residue kernel contains `w • K₂(K)`, for the number `w = #μ(K)` of roots of unity. -/
+/-- The norm-residue kernel contains $`w \cdot K_2(K)`, for the number $`w = \#\mu(K)` of roots of
+unity. -/
 theorem nsmul_mem_normResidueKernel (x : SymbolGroup K) :
     Nat.card (CommGroup.torsion Kˣ) • x ∈ normResidueKernel K := by
   rw [mem_normResidueKernel_iff, map_nsmul, ← toMul_eq_one, toMul_nsmul]
   exact rootsOfUnity.pow_eq_one _
 
-/-- The norm-residue kernel lies in the kernel of the norm-residue map of every degree `n`, since
-that map factors through the full one. -/
+/-- The norm-residue kernel lies in the kernel of the norm-residue map of every degree {lean}`n`,
+since that map factors through the full one. -/
 theorem normResidueKernel_le_ker_normResidueHom :
     normResidueKernel K ≤ (normResidueHom K n).ker := fun x hx ↦ by
   rw [mem_normResidueKernel_iff] at hx
@@ -157,7 +172,8 @@ theorem normResidueKernel_le_ker_normResidueHom :
   rw [hx, toMul_zero, map_one, eq_comm, toMul_eq_one] at h
   exact h
 
-/-- The norm-residue kernel is all of `K₂(K)` exactly when `K` has no roots of unity besides `1`. -/
+/-- The norm-residue kernel is all of $`K_2(K)` exactly when {lean}`K` has no roots of unity besides
+$`1`. -/
 theorem normResidueKernel_eq_top_iff :
     normResidueKernel K = ⊤ ↔ Nat.card (CommGroup.torsion Kˣ) = 1 := by
   rw [← HasEnoughRootsOfUnity.natCard_rootsOfUnity K (Nat.card (CommGroup.torsion Kˣ)),
@@ -172,8 +188,9 @@ theorem normResidueKernel_eq_top_iff :
     exact h (AddSubgroup.mem_top x)
   · exact mem_normResidueKernel_iff.2 (Additive.toMul.injective (h.1.elim _ _))
 
-/-- **The full norm-residue map splits.** There is `x ∈ Kˣ` with `(η, x)_{K, w} = η` for every root
-of unity `η` of `K`, so that `η ↦ {η, x}` is a section of the norm-residue map `K₂(K) → μ(K)`. -/
+/-- *The full norm-residue map splits.* There is $`x \in K^x` with $`(\eta, x)_{K, w} = \eta` for
+every root of unity $`\eta` of {lean}`K`, so that $`\eta \mapsto \{\eta, x\}` is a section of the
+norm-residue map $`K_2(K) \to \mu(K)`. -/
 theorem exists_normResidueHom_comp_eq_id :
     ∃ (x : Kˣ) (s : Additive (rootsOfUnity (Nat.card (CommGroup.torsion Kˣ)) K) →+ SymbolGroup K),
       (normResidueHom K _).comp s = .id _ ∧ ∀ η, s (.ofMul η) = symbol (η : Kˣ) x := by

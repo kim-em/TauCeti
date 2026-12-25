@@ -16,30 +16,38 @@ import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.NumberTheory.DirichletCharacter.Even
 import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 import TauCeti.NumberTheory.LSeries.GaussianTheta.Poisson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of Dirichlet theta sums
 
 Poisson summation exchanges a periodic coefficient function with its inverse finite Fourier
-transform. For a primitive nonprincipal Dirichlet character `χ` modulo `N` that transform is
-`τ(χ) / N` times `χ⁻¹`, which gives the theta transformation
-`θ_χ(1 / (N t)) = ε(χ) θ_{χ⁻¹}(t)` with the root number `ε(χ) = τ(χ) / (i ^ j √N)`
-(`DirichletCharacter.IsPrimitive.gaussianThetaSeries_one_div`). As `|ε(χ)| = 1` and the theta
-series of `χ⁻¹` is the conjugate of that of `χ`, the absolute value of `θ_χ` is invariant under
-`t ↦ 1 / (N t)`. This symmetry permits folding the Mellin integral on the critical line at
-the inverse square root of the conductor.
+transform. For a primitive nonprincipal Dirichlet character $`\chi` modulo $`N` that transform is
+$`\tau(\chi) / N` times $`\chi^{-1}`, which gives the theta transformation
+$`\theta_{\chi}(1 / (N t)) = \varepsilon(\chi) \theta_{\chi^{-1}}(t)` with the root number
+$`\varepsilon(\chi) = \tau(\chi) / (i^j \sqrt{N})`
+({forward}`DirichletCharacter.IsPrimitive.gaussianThetaSeries_one_div`). As
+$`|\varepsilon(\chi)| = 1` and the theta series of $`\chi^{-1}` is the conjugate of that of $`\chi`,
+the absolute value of $`\theta_{\chi}` is invariant under $`t \mapsto 1 / (N t)`. This symmetry
+permits folding the Mellin integral on the critical line at the inverse square root of the
+conductor.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 2nd edition, Graduate Texts in Mathematics 74,
+* H. Davenport, _Multiplicative Number Theory_, 2nd edition, Graduate Texts in Mathematics 74,
   Springer (1980), chapter 9.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_
   (2007), §10.1.
 
-The normalization of the absolute-value formula is that of `New.norm_thetaSeries_inv` in
-`grh/src/Lib/Analytic/DirichletTheta.lean` of `lsernau/grh-lean` (revision `72fead1`). The
-Poisson formula uses `DirichletCharacter.gaussianTheta_eq_invDFT` and
-`DirichletCharacter.IsPrimitive.invDFT_apply`.
+The normalization of the absolute-value formula is that of the source's norm formula for the
+inverted theta series in
+[grh/src/Lib/Analytic/DirichletTheta.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Analytic/DirichletTheta.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). The Poisson formula uses
+{name}`DirichletCharacter.gaussianTheta_eq_invDFT` and
+{name}`DirichletCharacter.IsPrimitive.invDFT_apply`.
 -/
 
 public section
@@ -78,10 +86,10 @@ theorem tsum_gaussian_eq_zero_add_two_mul_tsum_succ {N : ℕ} [NeZero N]
   · simp
   · simp [hj, zero_pow hj]
 
-/-- **The theta transformation.** For a primitive nonprincipal character `χ` modulo `N` whose
-parity is that of the weight, the normalized theta series satisfies
-`θ_χ(1 / (N t)) = ε(χ) θ_{χ⁻¹}(t)`, where `ε(χ)` is the root number `τ(χ) / (i ^ j √N)`.
-Both sides vanish if `t ≤ 0`. -/
+/-- *The theta transformation.* For a primitive nonprincipal character {lean}`χ` modulo {lean}`N`
+whose parity is that of the weight, the normalized theta series satisfies
+$`\theta_{\chi}(1 / (N t)) = \varepsilon(\chi) \theta_{\chi^{-1}}(t)`, where $`\varepsilon(\chi)` is
+the root number $`\tau(\chi) / (i^j \sqrt{N})`. Both sides vanish if $`t \le 0`. -/
 theorem IsPrimitive.gaussianThetaSeries_one_div {N : ℕ} [NeZero N]
     {χ : DirichletCharacter ℂ N} (hχ : χ.IsPrimitive) (hχ₀ : χ ≠ 1)
     (j : Fin 2) (hpar : χ (-1) = (-1) ^ j.val) (t : ℝ) :
@@ -126,8 +134,8 @@ theorem IsPrimitive.gaussianThetaSeries_one_div {N : ℕ} [NeZero N]
       rw [hr']
       ring
 
-/-- The norm of the normalized theta series of a primitive nonprincipal character, with
-matching parity, is invariant under `t ↦ 1 / (N * t)`. Both norms vanish if `t ≤ 0`. -/
+/-- The norm of the normalized theta series of a primitive nonprincipal character, with matching
+parity, is invariant under $`t \mapsto 1 / (N \cdot t)`. Both norms vanish if $`t \le 0`. -/
 theorem IsPrimitive.norm_gaussianThetaSeries_inv {N : ℕ} [NeZero N]
     {χ : DirichletCharacter ℂ N} (hχ : χ.IsPrimitive) (hχ₀ : χ ≠ 1)
     (j : Fin 2) (hpar : χ (-1) = (-1) ^ j.val) (t : ℝ) :

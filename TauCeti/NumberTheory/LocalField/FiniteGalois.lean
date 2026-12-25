@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.Galois.GaloisClosure
 public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 public import TauCeti.NumberTheory.LocalField.RamificationGroup
 
+set_option doc.verso true
+
 /-!
 # Lower ramification groups on finite Galois intermediate fields
 
@@ -16,7 +18,7 @@ Finite Galois subextensions of an algebraic closure are the finite levels used t
 inertia and the tame quotient of the absolute Galois group. This file equips such an intermediate
 field with the local-field structures constructed from the base field, then reads its lower
 ramification groups through the canonical local-field filtration. Each finite-level group
-`G_i(L/K)` is normal in `Gal(L/K)`.
+$`G_i(L/K)` is normal in $`\operatorname{Gal}(L/K)`.
 -/
 
 public section
@@ -29,8 +31,8 @@ namespace TauCeti.LocalFieldsRamification
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The `i`-th lower ramification group of a finite Galois intermediate field of the algebraic
-closure, with the local-field structure induced from `K`. -/
+/-- The {lean}`i`-th lower ramification group of a finite Galois intermediate field of the algebraic
+closure, with the local-field structure induced from {lean}`K`. -/
 def finiteGaloisLowerRamificationGroup
     (L : FiniteGaloisIntermediateField K (AlgebraicClosure K)) (i : ℤ) :
     Subgroup (L ≃ₐ[K] L) := by
@@ -73,7 +75,8 @@ theorem mem_finiteGaloisLowerRamificationGroup_iff
     σ ∈ lowerRamificationGroup K L i := by
   rw [finiteGaloisLowerRamificationGroup_def]
 
-/-- Every finite-level lower ramification group `G_i(L/K)` is normal in `Gal(L/K)`. -/
+/-- Every finite-level lower ramification group $`G_i(L/K)` is normal in $`\operatorname{Gal}(L/K)`.
+-/
 instance instNormalFiniteGaloisLowerRamificationGroup
     (L : FiniteGaloisIntermediateField K (AlgebraicClosure K)) (i : ℤ) :
     (finiteGaloisLowerRamificationGroup K L i).Normal := by

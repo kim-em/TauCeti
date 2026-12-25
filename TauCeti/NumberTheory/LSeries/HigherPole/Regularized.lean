@@ -11,54 +11,67 @@ public import TauCeti.NumberTheory.LSeries.HigherPole.PoleBoundary
 import Mathlib.Analysis.Complex.HalfPlane
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Contour.MeromorphicLaurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact `L¹` boundary convergence of Delange's regularised remainder
+# Compact $`L^1` boundary convergence of Delange's regularised remainder
 
-Given `F : ℂ → ℂ` satisfying `TauCeti.HigherPoleTauberian.PoleBoundary F a k A`, write the
-model-subtracted remainder and its Delange regularisation as
+Given $`F : \mathbb{C} \to \mathbb{C}` satisfying
+{forward_lean}`TauCeti.HigherPoleTauberian.PoleBoundary F a k A`, write the model-subtracted
+remainder and its Delange regularisation as
 
-* `R(s) = F(s) - A / (s - a) ^ (k + 1)`,
-* `H(s) = -∫ u in (0 : ℝ)..1, deriv R (s + u) * (u ^ k / k!)`.
+* $`R(s) = F(s) - A / (s - a)^{k + 1}`,
+* $`H(s) = -\int_0^1 R'(s + u) \, \frac{u^k}{k!} \, du`.
 
-When `s = a + ε + i y` with `ε > 0` and `u ∈ (0, 1]`, the evaluation point `s + u` always lies in
-the open half-plane `Re w > a`, so `deriv R` only sees the holomorphic restriction of `F` to
-`Re w > a`. Removing the leading polar term `(A : ℂ) / (s - a) ^ (k + 1)` lowers the pole order of
-`R` at `a` to at most `k`; integrating `deriv R (s + u)` against `u ^ k / k!` converts a residual
-polar derivative of size `|s + u - a| ^ (-j - 1)` (`1 ≤ j ≤ k`) into at worst a logarithmic
-singularity `O(|log |y||)` as `y → 0`, which is locally integrable on `ℝ`. Away from `y = 0`, the
-holomorphic boundary germs of `PoleBoundary` give continuous boundary extensions.
+When $`s = a + \varepsilon + i y` with $`\varepsilon > 0` and $`u \in (0, 1]`, the evaluation point
+$`s + u` always lies in the open half-plane $`\operatorname{Re} w > a`, so
+$`\operatorname{deriv}(R)` only sees the holomorphic restriction of $`F` to
+$`\operatorname{Re} w > a`. Removing the leading polar term $`(A : \mathbb{C}) / (s - a)^{k + 1}`
+lowers the pole order of $`R` at $`a` to at most $`k`; integrating $`\operatorname{deriv}(R, s + u)`
+against $`u^k / k!` converts a residual polar derivative of size $`|s + u - a|^{-j - 1}`
+($`1 \le j \le k`) into at worst a logarithmic singularity $`O(|\log |y||)` as $`y \to 0`, which is
+locally integrable on $`\mathbb{R}`. Away from $`y = 0`, the holomorphic boundary germs of
+{forward_lean (ns := TauCeti.HigherPoleTauberian)}`PoleBoundary` give continuous boundary
+extensions.
 
-This file proves `regularizedBoundaryL1`: there exists a single boundary function `b : ℝ → ℂ` such
-that on every compact interval `[-L, L]` (`0 < L`), `b` is integrable and
-`∫ y in Icc (-L) L, ‖H (a + ε + y * I) - b y‖ → 0` as `ε → 0⁺`. No Laplace representation or
-positivity hypothesis is used; the result depends purely on `PoleBoundary`. We also record the
-vanishing of the regularised integral whenever `F` agrees on `Re s > a` with the model pole, even
-when `F` is redefined at the pole so that the raw remainder `R` is discontinuous at `a`.
+This file proves
+{forward (full := TauCeti.HigherPoleTauberian.regularizedBoundaryL1)}`regularizedBoundaryL1`: there
+exists a single boundary function $`b : \mathbb{R} \to \mathbb{C}` such that on every compact
+interval $`[-L, L]` ($`0 < L`), $`b` is integrable and
+$`\int_{[-L, L]} \lVert H(a + \varepsilon + y \cdot I) - b(y) \rVert \, dy \to 0` as
+$`\varepsilon \to 0^+`. No Laplace representation or positivity hypothesis is used; the result
+depends purely on {forward_lean (ns := TauCeti.HigherPoleTauberian)}`PoleBoundary`. We also record
+the vanishing of the regularised integral whenever $`F` agrees on $`\operatorname{Re} s > a` with
+the model pole, even when $`F` is redefined at the pole so that the raw remainder $`R` is
+discontinuous at $`a`.
 
 ## Main definitions
 
-* `TauCeti.HigherPoleTauberian.regularizedRemainder`: Delange's regularised remainder `H`.
+* {forward}`TauCeti.HigherPoleTauberian.regularizedRemainder`: Delange's regularised remainder $`H`.
 
 ## Main results
 
-* `TauCeti.HigherPoleTauberian.regularizedBoundaryL1`: compact `L¹` boundary convergence of `H`
-  as `ε → 0⁺` from `PoleBoundary F a k A`.
-* `DifferentiableOn.continuous_regularizedRemainder_of_pos`: continuity of `H` along vertical
-  lines in `Re s > a` when `F` is holomorphic there.
-* `TauCeti.HigherPoleTauberian.regularizedRemainder_congr`: the regularised remainder at `s` with
-  `a ≤ s.re` only depends on the values of `F` on `Re s > a`.
-* `TauCeti.HigherPoleTauberian.regularizedRemainder_div_sub_pow_eq_zero`: the regularised
-  remainder of the exact model pole `s ↦ A / (s - a) ^ (k + 1)` vanishes identically.
-* `TauCeti.HigherPoleTauberian.regularizedRemainder_eq_zero_of_eq_on_re_gt`: if `F` agrees with
-  `A / (s - a) ^ (k + 1)` on `Re s > a`, then the regularised integral vanishes at every `s` with
-  `a ≤ s.re`.
-* `TauCeti.HigherPoleTauberian.not_continuousAt_remainder_update_pole`: updating the model pole at
-  `a` to a nonzero value breaks continuity of the raw remainder at `a`.
+* {forward}`TauCeti.HigherPoleTauberian.regularizedBoundaryL1`: compact $`L^1` boundary convergence
+  of $`H` as $`\varepsilon \to 0^+` from
+  {forward_lean (ns := TauCeti.HigherPoleTauberian)}`PoleBoundary F a k A`.
+* {forward}`DifferentiableOn.continuous_regularizedRemainder_of_pos`: continuity of $`H` along
+  vertical lines in $`\operatorname{Re} s > a` when $`F` is holomorphic there.
+* {forward}`TauCeti.HigherPoleTauberian.regularizedRemainder_congr`: the regularised remainder at
+  $`s` with $`a \le \operatorname{Re} s` only depends on the values of $`F` on
+  $`\operatorname{Re} s > a`.
+* {forward}`TauCeti.HigherPoleTauberian.regularizedRemainder_div_sub_pow_eq_zero`: the regularised
+  remainder of the exact model pole $`s \mapsto A / (s - a)^{k + 1}` vanishes identically.
+* {forward}`TauCeti.HigherPoleTauberian.regularizedRemainder_eq_zero_of_eq_on_re_gt`: if $`F` agrees
+  with $`A / (s - a)^{k + 1}` on $`\operatorname{Re} s > a`, then the regularised integral vanishes
+  at every $`s` with $`a \le \operatorname{Re} s`.
+* {forward}`TauCeti.HigherPoleTauberian.not_continuousAt_remainder_update_pole`: updating the model
+  pole at $`a` to a nonzero value breaks continuity of the raw remainder at $`a`.
 
 ## References
 
-* H. Delange, *Généralisation du théorème de Ikehara*, Ann. Sci. École Norm. Sup. (3) 71 (1954),
+* H. Delange, _Généralisation du théorème de Ikehara_, Ann. Sci. École Norm. Sup. (3) 71 (1954),
   213–242 (§3.3.1–3.3.2, pp. 221–224; §4.1, pp. 228–229; §5.2.1, pp. 235–238).
 -/
 
@@ -71,31 +84,31 @@ namespace TauCeti.HigherPoleTauberian
 
 /-! ### The regularised remainder -/
 
-/-- The raw (unregularised) model-subtracted remainder `R(s) = F(s) - A / (s - a) ^ (k + 1)`. -/
+/-- The raw (unregularised) model-subtracted remainder $`R(s) = F(s) - A / (s - a)^{k + 1}`. -/
 private noncomputable def poleSubtractedRemainder (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : ℝ) (s : ℂ) :
     ℂ :=
   F s - (A : ℂ) / (s - a) ^ (k + 1)
 
-/-- Function-level unfolding of `poleSubtractedRemainder`. -/
+/-- Function-level unfolding of {name}`poleSubtractedRemainder`. -/
 private theorem poleSubtractedRemainder_def (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : ℝ) :
     poleSubtractedRemainder F a k A = fun s : ℂ ↦ F s - (A : ℂ) / (s - a) ^ (k + 1) :=
   (rfl)
 
-/-- Evaluation of `poleSubtractedRemainder`. -/
+/-- Evaluation of {name}`poleSubtractedRemainder`. -/
 private theorem poleSubtractedRemainder_apply (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : ℝ) (s : ℂ) :
     poleSubtractedRemainder F a k A s = F s - (A : ℂ) / (s - a) ^ (k + 1) :=
   (rfl)
 
-/-- **Delange's regularised remainder.** For `F : ℂ → ℂ`, `a A : ℝ` and `k : ℕ`, this is
-`H(s) = -∫ u in (0 : ℝ)..1, R'(s + u) * (u ^ k / k!)`, where
-`R(s) = F(s) - A / (s - a) ^ (k + 1)` is the model-subtracted remainder. Use
-`regularizedRemainder_apply` to unfold it. -/
+/-- *Delange's regularised remainder.* For $`F : \mathbb{C} \to \mathbb{C}`, $`a A : \mathbb{R}` and
+$`k : \mathbb{N}`, this is $`H(s) = -\int_0^1 R'(s + u) \, \frac{u^k}{k!} \, du`, where
+$`R(s) = F(s) - A / (s - a)^{k + 1}` is the model-subtracted remainder. Use
+{forward}`regularizedRemainder_apply` to unfold it. -/
 noncomputable def regularizedRemainder (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : ℝ) (s : ℂ) : ℂ :=
   -∫ u : ℝ in (0 : ℝ)..1,
     deriv (poleSubtractedRemainder F a k A) (s + u) * ((u ^ k / (k.factorial : ℝ) : ℝ) : ℂ)
 
-/-- Evaluation of `regularizedRemainder`:
-`H(s) = -∫ u in (0 : ℝ)..1, R'(s + u) * (u ^ k / k!)` with `R(s) = F(s) - A / (s - a) ^ (k + 1)`.
+/-- Evaluation of {name}`regularizedRemainder`:
+$`H(s) = -\int_0^1 R'(s + u) \, \frac{u^k}{k!} \, du` with $`R(s) = F(s) - A / (s - a)^{k + 1}`.
 -/
 theorem regularizedRemainder_apply (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : ℝ) (s : ℂ) :
     regularizedRemainder F a k A s = -∫ u : ℝ in (0 : ℝ)..1,
@@ -105,8 +118,8 @@ theorem regularizedRemainder_apply (F : ℂ → ℂ) (a : ℝ) (k : ℕ) (A : �
 
 /-! ### Private analytic and integral helpers -/
 
-/-- The derivative of `poleSubtractedRemainder F a k A` is continuous on the open half-plane
-`Re s > a` if `F` is complex differentiable there. -/
+/-- The derivative of {lean}`poleSubtractedRemainder F a k A` is continuous on the open half-plane
+$`\operatorname{Re} s > a` if {lean}`F` is complex differentiable there. -/
 private theorem continuousOn_deriv_remainder {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : DifferentiableOn ℂ F {s : ℂ | a < s.re}) :
     ContinuousOn (deriv (poleSubtractedRemainder F a k A)) {s : ℂ | a < s.re} := by
@@ -114,21 +127,22 @@ private theorem continuousOn_deriv_remainder {F : ℂ → ℂ} {a A : ℝ} {k : 
   have hdiff := h.sub (poleBoundary_const_div_pow a A k).interior.differentiableOn
   exact ((analyticOnNhd_iff_differentiableOn (isOpen_re_gt a)).mpr hdiff).deriv.continuousOn
 
-/-- Real part of `((a : ℂ) + ε + y * I) + u - (a + y₀ * I)`. -/
+/-- Real part of $`((a : \mathbb{C}) + \varepsilon + y \cdot I) + u - (a + y_0 \cdot I)`. -/
 private theorem shift_sub_re (a ε y u y₀ : ℝ) :
     ((((a : ℂ) + ε + y * I) + u) - ((a : ℂ) + y₀ * I)).re = ε + u := by
   simp only [sub_re, add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self,
     add_zero]
   ring
 
-/-- Imaginary part of `((a : ℂ) + ε + y * I) + u - (a + y₀ * I)`. -/
+/-- Imaginary part of $`((a : \mathbb{C}) + \varepsilon + y \cdot I) + u - (a + y_0 \cdot I)`. -/
 private theorem shift_sub_im (a ε y u y₀ : ℝ) :
     ((((a : ℂ) + ε + y * I) + u) - ((a : ℂ) + y₀ * I)).im = y - y₀ := by
   simp only [sub_im, add_im, ofReal_im, mul_im, I_re, mul_zero, ofReal_re, I_im, mul_one, add_zero,
     zero_add]
 
-/-- Whenever `0 < ε + u`, the shifted boundary point `((a : ℂ) + ε + y * I) + u` lies in the open
-right half-plane `{s : ℂ | a < s.re}`. -/
+/-- Whenever $`0 < \varepsilon + u`, the shifted boundary point
+$`((a : \mathbb{C}) + \varepsilon + y \cdot I) + u` lies in the open right half-plane
+{lean}`{s : ℂ | a < s.re}`. -/
 private theorem mem_re_gt_of_add_pos {a ε y u : ℝ} (h : 0 < ε + u) :
     (((a : ℂ) + ε + y * I) + u) ∈ {s : ℂ | a < s.re} := by
   have hre := shift_sub_re a ε y u 0
@@ -136,8 +150,9 @@ private theorem mem_re_gt_of_add_pos {a ε y u : ℝ} (h : 0 < ε + u) :
   rw [mem_ofPred_eq]
   linarith
 
-/-- Whenever `0 ≤ ε + u` and `ε + u + |y - y₀| ≤ r`, the shifted point `((a : ℂ) + ε + y * I) + u`
-lies in `closedBall ((a : ℂ) + y₀ * I) r`. -/
+/-- Whenever $`0 \le \varepsilon + u` and $`\varepsilon + u + |y - y_0| \le r`, the shifted point
+$`((a : \mathbb{C}) + \varepsilon + y \cdot I) + u` lies in {lean}`closedBall ((a : ℂ) + y₀ * I) r`.
+-/
 private theorem mem_closedBall_shift {a ε y u y₀ r : ℝ} (h0 : 0 ≤ ε + u)
     (hr : ε + u + |y - y₀| ≤ r) :
     (((a : ℂ) + ε + y * I) + u) ∈ closedBall ((a : ℂ) + y₀ * I) r := by
@@ -146,7 +161,8 @@ private theorem mem_closedBall_shift {a ε y u y₀ r : ℝ} (h0 : 0 ≤ ε + u)
   rw [shift_sub_re, shift_sub_im, abs_of_nonneg h0]
   exact hr
 
-/-- Pointwise bound on `‖z * (u ^ k / k!)‖` for `u ∈ [0, 1]` when `‖z‖ ≤ B` (`0 ≤ B`). -/
+/-- Pointwise bound on $`\|z \cdot (u^k / k!)\|` for $`u \in [0, 1]` when $`\|z\| \le B`
+($`0 \le B`). -/
 private theorem norm_mul_pow_div_factorial_le {z : ℂ} {B u : ℝ} {k : ℕ} (hz : ‖z‖ ≤ B)
     (hB : 0 ≤ B) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
     ‖z * (((u ^ k / (k.factorial : ℝ) : ℝ) : ℂ))‖ ≤ B := by
@@ -156,7 +172,7 @@ private theorem norm_mul_pow_div_factorial_le {z : ℂ} {B u : ℝ} {k : ℕ} (h
   rw [norm_mul]
   simpa using mul_le_mul hz hwt (norm_nonneg _) hB
 
-/-- Interval integral norm bound on `[c, 1]` (`0 ≤ c ≤ 1`) against the weight `u ^ k / k!`. -/
+/-- Interval integral norm bound on $`[c, 1]` ($`0 \le c \le 1`) against the weight $`u^k / k!`. -/
 private theorem norm_intervalIntegral_mul_weight_le {f : ℝ → ℂ} {c B : ℝ} {k : ℕ}
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (hB : 0 ≤ B) (hf : ∀ u ∈ Ioc c 1, ‖f u‖ ≤ B) :
     ‖∫ u : ℝ in c..1, f u * (((u ^ k / (k.factorial : ℝ) : ℝ) : ℂ))‖ ≤ B :=
@@ -165,8 +181,8 @@ private theorem norm_intervalIntegral_mul_weight_le {f : ℝ → ℂ} {c B : ℝ
     exact norm_mul_pow_div_factorial_le (hf u hu) hB (hc0.trans hu.1.le) hu.2).trans
     (mul_le_of_le_one_right hB (by rw [abs_of_nonneg (by linarith)]; linarith))
 
-/-- If `F` is holomorphic on `Re s > a`, its `regularizedRemainder` is continuous along
-each vertical line strictly to the right of `a`. -/
+/-- If {lean}`F` is holomorphic on $`\operatorname{Re} s > a`, its {name}`regularizedRemainder` is
+continuous along each vertical line strictly to the right of {lean}`a`. -/
 theorem _root_.DifferentiableOn.continuous_regularizedRemainder_of_pos
     {F : ℂ → ℂ} {a : ℝ} (h : DifferentiableOn ℂ F {s : ℂ | a < s.re})
     {A ε : ℝ} {k : ℕ} (hε : 0 < ε) :
@@ -193,8 +209,9 @@ theorem _root_.DifferentiableOn.continuous_regularizedRemainder_of_pos
   rw [uIcc_of_le zero_le_one] at hu
   simp [φ, max_eq_left hu.1]
 
-/-- Compactness bound on `‖deriv R (((a : ℂ) + ε + y * I) + u)‖` when `u ∈ [δ, 1]`, `ε ∈ [0, ε₁]`,
-and `y ∈ [-L, L]` (`0 < δ`). -/
+/-- Compactness bound on $`\lVert R'(a + \varepsilon + y \cdot I + u) \rVert` when
+$`u \in [\delta, 1]`, $`\varepsilon \in [0, \varepsilon_1]`, and $`y \in [-L, L]` ($`0 < \delta`).
+-/
 private theorem exists_tail_bound {R : ℂ → ℂ} {a : ℝ}
     (hR_cont : ContinuousOn (deriv R) {s : ℂ | a < s.re})
     {δ ε₁ L : ℝ} (hδ : 0 < δ) :
@@ -211,10 +228,12 @@ private theorem exists_tail_bound {R : ℂ → ℂ} {a : ℝ}
   exact ⟨max B 0, le_max_right _ _, fun ε hε y hy u hu ↦
     (hB (ψ (ε, y, u)) ⟨(ε, y, u), ⟨hε, hy, hu⟩, rfl⟩).trans (le_max_left _ _)⟩
 
-/-- Local analytic continuation of `poleSubtractedRemainder F a k A` around an off-pole boundary
-point `a + y₀ * I` (`y₀ ≠ 0`) yields a radius `ρ > 0` and a uniform bound `B ≥ 0` on
-`‖deriv (poleSubtractedRemainder F a k A) (((a : ℂ) + ε + y * I) + u)‖` for all `ε ∈ [0, ρ]`,
-`y ∈ ball y₀ ρ`, and `u ∈ (0, 1]`. -/
+/-- Local analytic continuation of {lean}`poleSubtractedRemainder F a k A` around an off-pole
+boundary point $`a + y_0 \cdot I` ($`y_0 \ne 0`) yields a radius $`\rho > 0` and a uniform bound
+$`B \ge 0` on
+$`\lVert \operatorname{deriv}(\operatorname{poleSubtractedRemainder}(F, a, k, A))(a + \varepsilon + y \cdot I + u) \rVert`
+for all $`\varepsilon \in [0, \rho]`, $`y \in \operatorname{ball}(y_0, \rho)`, and $`u \in (0, 1]`.
+-/
 private theorem exists_away_local_bound {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : PoleBoundary F a k A) {y₀ : ℝ} (hy₀ : y₀ ≠ 0) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ B : ℝ, 0 ≤ B ∧
@@ -250,8 +269,8 @@ private theorem exists_away_local_bound {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
       ⟨by linarith [neg_abs_le y₀], by linarith [le_abs_self y₀]⟩
     exact (hB₂ ε hε y hy_Icc u ⟨(lt_of_not_ge huρ).le, hu1⟩).trans (le_max_right _ _)
 
-/-- Right-continuity of `regularizedRemainder F a k A (a + ε + y₀ * I)` as `ε → 0⁺` at any off-pole
-point `y₀ ≠ 0`. -/
+/-- Right-continuity of {forward_lean}`regularizedRemainder F a k A (a + ε + y₀ * I)` as
+$`\varepsilon \to 0^+` at any off-pole point $`y_0 \ne 0`. -/
 private theorem tendsto_regularized_of_ne_zero {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : PoleBoundary F a k A) {y₀ : ℝ} (hy₀ : y₀ ≠ 0) :
     Tendsto (fun ε : ℝ ↦ regularizedRemainder F a k A ((a : ℂ) + ε + y₀ * I))
@@ -291,8 +310,8 @@ private theorem tendsto_regularized_of_ne_zero {F : ℂ → ℂ} {a A : ℝ} {k 
   simpa only [ofReal_zero, add_zero] using
     h_neg.tendsto.mono_left (nhdsWithin_mono 0 Ioi_subset_Ici_self)
 
-/-- Finite-subcover uniform bound on `‖regularizedRemainder F a k A (a + ε + y * I)‖` across the
-compact off-pole set `{y ∈ [-L, L] | δ ≤ |y|}` (`0 < δ`). -/
+/-- Finite-subcover uniform bound on {forward_lean}`‖regularizedRemainder F a k A (a + ε + y * I)‖`
+across the compact off-pole set {lean}`{y ∈ [-L, L] | δ ≤ |y|}` ($`0 < \delta`). -/
 private theorem exists_away_compact_bound {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : PoleBoundary F a k A) {δ L : ℝ} (hδ : 0 < δ) :
     ∃ ε_away : ℝ, 0 < ε_away ∧ ∃ B_away : ℝ, 0 ≤ B_away ∧
@@ -321,9 +340,9 @@ private theorem exists_away_compact_bound {F : ℂ → ℂ} {a A : ℝ} {k : ℕ
   exact (norm_intervalIntegral_mul_weight_le le_rfl zero_le_one (hB0 y₀)
     (hB y₀ ε hε_Icc y hy_ball)).trans (Finset.single_le_sum (f := B) (fun z _ ↦ hB0 z) hy₀t)
 
-/-- Laurent decomposition of `poleSubtractedRemainder F a k A` on a right half-disc near `a`: the
-polar order is at most `k`, and its derivative decomposes into an analytic derivative plus at most
-`k` polar derivative terms. -/
+/-- Laurent decomposition of {lean}`poleSubtractedRemainder F a k A` on a right half-disc near
+{lean}`a`: the polar order is at most {lean}`k`, and its derivative decomposes into an analytic
+derivative plus at most {lean}`k` polar derivative terms. -/
 private theorem exists_near_pole_deriv_laurent {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : PoleBoundary F a k A) :
     ∃ r₁ : ℝ, 0 < r₁ ∧ ∃ m : ℕ, m ≤ k ∧ ∃ (c : Fin m → ℂ) (q : ℂ → ℂ),
@@ -370,7 +389,8 @@ private theorem exists_near_pole_deriv_laurent {F : ℂ → ℂ} {a A : ℝ} {k 
   exact (((hq_ball _ (hsub_q hz)).differentiableAt.hasDerivAt).add
     (TauCeti.Contour.hasDerivAt_meromorphicPolarPartAt hQ hza)).deriv
 
-/-- Pointwise bound on a single weighted polar derivative term for `j + 1 ≤ k` and `u ∈ (0, 1]`. -/
+/-- Pointwise bound on a single weighted polar derivative term for $`j + 1 \le k` and
+$`u \in (0, 1]`. -/
 private theorem norm_laurent_term_mul_weight_le {j k : ℕ} (hj : j + 1 ≤ k) {c w : ℂ} {u y : ℝ}
     (hu0 : 0 < u) (hu1 : u ≤ 1) (hw : (u + |y|) / 2 ≤ ‖w‖) :
     ‖c * (-((j + 1 : ℕ) : ℂ) / w ^ (j + 2))‖ * ‖(((u ^ k / (k.factorial : ℝ) : ℝ) : ℂ))‖ ≤
@@ -397,7 +417,7 @@ private theorem norm_laurent_term_mul_weight_le {j k : ℕ} (hj : j + 1 ≤ k) {
       have ht_ne : u + |y| ≠ 0 := ht_pos.ne'
       field_simp
 
-/-- Pointwise bound on the weighted Laurent derivative near `a` for `u ∈ (0, 1]`. -/
+/-- Pointwise bound on the weighted Laurent derivative near {lean}`a` for $`u \in (0, 1]`. -/
 private theorem norm_laurent_integrand_le {m k : ℕ} (hm_le : m ≤ k) {c : Fin m → ℂ}
     {wq : ℂ} {M₀ a ε u y : ℝ} (hwq : ‖wq‖ ≤ M₀) (hM₀ : 0 ≤ M₀)
     (hε0 : 0 ≤ ε) (hu0 : 0 < u) (hu1 : u ≤ 1) :
@@ -431,8 +451,9 @@ private theorem norm_laurent_integrand_le {m k : ℕ} (hm_le : m ≤ k) {c : Fin
         norm_laurent_term_mul_weight_le (Nat.succ_le_of_lt (i.isLt.trans_le hm_le)) hu0 hu1 hza_ge
 
 /-- Logarithmic upper bound on the near-pole head integral
-`∫ u in 0..δ, deriv R (((a : ℂ) + ε + y * I) + u) * (u ^ k / k!)` from the Laurent decomposition
-of `deriv R` on the half-disc `ball a r₁ ∩ {z | a < z.re}`. -/
+$`\int_0^\delta R'(a + \varepsilon + y \cdot I + u) \, \frac{u^k}{k!} \, du` from the Laurent
+decomposition of {lean}`deriv R` on the half-disc
+{lean}`Metric.ball (a : ℂ) r₁ ∩ {z : ℂ | a < z.re}`. -/
 private theorem norm_integral_near_pole_head_le {R q : ℂ → ℂ} {m k : ℕ} (hm_le : m ≤ k)
     {c : Fin m → ℂ} {a r₁ M_q δ ε y : ℝ} (hr₁ : 0 < r₁)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hδr : δ ≤ r₁ / 6) (hM_q : 0 ≤ M_q)
@@ -487,9 +508,10 @@ private theorem norm_integral_near_pole_head_le {R q : ℂ → ℂ} {m k : ℕ} 
     _ ≤ M_q * 1 + C_pole * (Real.log 2 + |Real.log y|) := by gcongr
     _ = M_q + C_pole * (Real.log 2 + |Real.log y|) := by ring
 
-/-- Logarithmic bound near the pole: there exist `δ > 0` and constants `C₁, C₂ ≥ 0` such that
-for all `ε ∈ (0, δ)` and all `y` with `0 < |y| ≤ δ`,
-`‖regularizedRemainder F a k A (a + ε + y * I)‖ ≤ C₁ + C₂ * |Real.log y|`. -/
+/-- Logarithmic bound near the pole: there exist $`\delta > 0` and constants $`C_1, C_2 \ge 0` such
+that for all $`\varepsilon \in (0, \delta)` and all $`y` with $`0 < |y| \le \delta`,
+$`\lVert \operatorname{regularizedRemainder}(F, a, k, A)(a + \varepsilon + y \cdot I) \rVert \le C_1 + C_2 \lvert \log y \rvert`.
+-/
 private theorem exists_near_pole_log_bound {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : PoleBoundary F a k A) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ C₁ C₂ : ℝ, 0 ≤ C₁ ∧ 0 ≤ C₂ ∧
@@ -529,7 +551,7 @@ private theorem exists_near_pole_log_bound {F : ℂ → ℂ} {a A : ℝ} {k : �
   simp only [C₁, C_pole]
   ring
 
-/-- Uniform integrable majorant on `Icc (-L) L` (`0 < L`) combining the near-pole logarithmic
+/-- Uniform integrable majorant on {lean}`Icc (-L) L` ($`0 < L`) combining the near-pole logarithmic
 bound and the compact off-pole bound. -/
 private theorem exists_compact_majorant {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (h : PoleBoundary F a k A) {L : ℝ} (hL : 0 < L) :
@@ -553,11 +575,12 @@ private theorem exists_compact_majorant {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
 
 /-! ### Main theorems -/
 
-/-- **Locally integrable boundary values of Delange's regularised remainder.**
-With `R(s) = F(s) - A / (s - a) ^ (k + 1)` and `H(s) = -∫₀¹ R'(s + u) u ^ k / k! du`, the function
-`regularizedRemainder F a k A`, there exists a boundary function `b : ℝ → ℂ` such that on every
-compact interval `[-L, L]` (`0 < L`), `b` is integrable and `y ↦ H(a + ε + i y)` converges to `b`
-in `L¹([-L, L])` as `ε → 0⁺`. -/
+/-- *Locally integrable boundary values of Delange's regularised remainder.* With
+$`R(s) = F(s) - A / (s - a)^{k + 1}` and $`H(s) = -\int_0^1 R'(s + u) \, \frac{u^k}{k!} \, du`, the
+function {lean}`regularizedRemainder F a k A`, there exists a boundary function
+$`b : \mathbb{R} \to \mathbb{C}` such that on every compact interval $`[-L, L]` ($`0 < L`), $`b` is
+integrable and $`y \mapsto H(a + \varepsilon + i y)` converges to $`b` in $`L^1([-L, L])` as
+$`\varepsilon \to 0^+`. -/
 theorem regularizedBoundaryL1 {F : ℂ → ℂ} {a A : ℝ} {k : ℕ} (h : PoleBoundary F a k A) :
     ∃ b : ℝ → ℂ, ∀ L : ℝ, 0 < L →
       IntegrableOn b (Icc (-L) L) ∧
@@ -611,9 +634,10 @@ theorem regularizedBoundaryL1 {F : ℂ → ℂ} {a A : ℝ} {k : ℕ} (h : PoleB
       (by filter_upwards [hae_ne] with y hy
           simpa using ((h_ptwise y hy.2).sub_const (b y)).norm)
 
-/-- **Half-plane congruence of the regularised remainder.** If `F` and `G` agree on the open right
-half-plane `Re s > a`, then their regularised remainders agree at every `s` with `a ≤ s.re`
-(including on the boundary line `Re s = a`), whatever their values on `Re s ≤ a`. -/
+/-- *Half-plane congruence of the regularised remainder.* If {lean}`F` and {lean}`G` agree on the
+open right half-plane $`\operatorname{Re} s > a`, then their regularised remainders agree at every
+{lean}`s` with {lean}`a ≤ s.re` (including on the boundary line $`\operatorname{Re} s = a`),
+whatever their values on $`\operatorname{Re} s \le a`. -/
 theorem regularizedRemainder_congr {F G : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (hFG : ∀ s : ℂ, a < s.re → F s = G s) {s : ℂ} (hs : a ≤ s.re) :
     regularizedRemainder F a k A s = regularizedRemainder G a k A s := by
@@ -628,24 +652,24 @@ theorem regularizedRemainder_congr {F G : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     eventuallyEq_of_mem ((isOpen_re_gt a).mem_nhds hre) fun z hz ↦ by rw [hFG z hz]
   rw [hev.deriv_eq]
 
-/-- The regularised remainder of the exact model pole `s ↦ A / (s - a) ^ (k + 1)` vanishes at
-every `s`: its pole-subtracted remainder is identically zero. -/
+/-- The regularised remainder of the exact model pole $`s \mapsto A / (s - a)^{k + 1}` vanishes at
+every {lean}`s`: its pole-subtracted remainder is identically zero. -/
 @[simp]
 theorem regularizedRemainder_div_sub_pow_eq_zero (a : ℝ) (k : ℕ) (A : ℝ) (s : ℂ) :
     regularizedRemainder (fun z : ℂ ↦ (A : ℂ) / (z - a) ^ (k + 1)) a k A s = 0 := by
   simp [regularizedRemainder_apply]
 
-/-- If `F` agrees on the open right half-plane `Re s > a` with the model pole
-`s ↦ A / (s - a) ^ (k + 1)`, then its regularised remainder integral vanishes at every `s` with
-`a ≤ s.re` (including on the boundary line `Re s = a`). -/
+/-- If {lean}`F` agrees on the open right half-plane $`\operatorname{Re} s > a` with the model pole
+$`s \mapsto A / (s - a)^{k + 1}`, then its regularised remainder integral vanishes at every
+{lean}`s` with {lean}`a ≤ s.re` (including on the boundary line $`\operatorname{Re} s = a`). -/
 theorem regularizedRemainder_eq_zero_of_eq_on_re_gt {F : ℂ → ℂ} {a A : ℝ} {k : ℕ}
     (hF : ∀ s : ℂ, a < s.re → F s = (A : ℂ) / (s - a) ^ (k + 1)) {s : ℂ} (hs : a ≤ s.re) :
     regularizedRemainder F a k A s = 0 := by
   rw [regularizedRemainder_congr hF hs, regularizedRemainder_div_sub_pow_eq_zero]
 
-/-- Updating the model pole `s ↦ A / (s - a) ^ (k + 1)` at `a` to any nonzero value `w` makes the
-raw remainder `s ↦ F s - A / (s - a) ^ (k + 1)` discontinuous at `a` (it equals `w` at `a` and
-`0` away from `a`). -/
+/-- Updating the model pole $`s \mapsto A / (s - a)^{k + 1}` at {lean}`a` to any nonzero value
+{lean}`w` makes the raw remainder $`s \mapsto F s - A / (s - a)^{k + 1}` discontinuous at {lean}`a`
+(it equals {lean}`w` at {lean}`a` and $`0` away from {lean}`a`). -/
 theorem not_continuousAt_remainder_update_pole (a A : ℝ) (k : ℕ) {w : ℂ} (hw : w ≠ 0) :
     ¬ ContinuousAt
       (fun s : ℂ ↦ Function.update (fun z : ℂ ↦ (A : ℂ) / (z - a) ^ (k + 1)) (a : ℂ) w s -

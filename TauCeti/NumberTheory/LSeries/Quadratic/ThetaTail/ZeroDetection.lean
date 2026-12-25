@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.DirichletCharacter.ArithmeticFunction
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.GaussianTheta
 import TauCeti.NumberTheory.LSeries.ThetaInversion
 
+set_option doc.verso true
+
 /-!
 # Detecting zeros of Dirichlet L-functions with theta tails
 
@@ -21,9 +23,14 @@ large joint tail of the theta series of the character and its Möbius twist. The
 bound puts the theta inversion point above the cutoff, so folding controls the critical-line
 value of the completed L-function by the same tail that bounds the truncated mollifier.
 
-This uses the argument of `New.three_lines_bound_of_LFunction_eq_zero` and
-`New.eventually_rpow_lt_thetaTailIntegral` in `grh/src/Lib/Analytic/QuadraticTwist.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+This uses the argument of [`New.three_lines_bound_of_LFunction_eq_zero`][QuadraticTwist-206] and
+the source's lemma that a power of the variable is eventually less than the theta tail integral in
+[grh/src/Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[QuadraticTwist-206]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L206
 -/
 
 public section
@@ -102,9 +109,10 @@ private theorem thetaTail_mollifier_hypotheses {N : ℕ} [NeZero N]
   have hu₀ : 0 < u := (inv_pos.mpr hT).trans hu
   gcongr; simp
 
-/-- For primitive nonprincipal characters of conductor at most `T²`, if the joint theta tail is
-at most `T^(2δ)`, the square of the half gamma factor at a zero with `Re s ≥ 1/2 + 9δ` is bounded
-by `C T^(-2δ)`. The constant is independent of `T`, the conductor and the character. -/
+/-- For primitive nonprincipal characters of conductor at most $`T^2`, if the joint theta tail is at
+most $`T^{2\delta}`, the square of the half gamma factor at a zero with
+$`\operatorname{Re} s \ge 1/2 + 9\delta` is bounded by $`C T^{-2\delta}`. The constant is
+independent of $`T`, the conductor and the character. -/
 theorem norm_gammaFactor_div_two_sq_le_of_thetaTail_le (j : Fin 2) :
     ∃ C > 0, ∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}, χ.IsPrimitive → χ ≠ 1 →
       χ (-1) = (-1) ^ j.val → ∀ {T δ : ℝ}, 0 < T → (N : ℝ) ≤ T ^ 2 → 0 ≤ δ →
@@ -123,9 +131,9 @@ theorem norm_gammaFactor_div_two_sq_le_of_thetaTail_le (j : Fin 2) :
     (mul_le_mul_of_nonneg_left hJ zero_le_two)) (fun z hz ↦ (hm z hz).trans hJ)
     (fun _ hz ↦ by simpa only [div_eq_mul_inv] using hD hj (inv_nonneg.mpr hT.le) hz) hs hz
 
-/-- Uniformly for primitive nonprincipal characters of conductor at most `T²` and matching
-parity, a zero with `Re s ≥ 1/2 + 9δ` and `|Im s| ≤ H` forces the joint theta tail above
-`T^(2δ)` for all sufficiently large `T`. -/
+/-- Uniformly for primitive nonprincipal characters of conductor at most $`T^2` and matching parity,
+a zero with $`\operatorname{Re} s \ge 1/2 + 9\delta` and $`|\operatorname{Im} s| \le H` forces the
+joint theta tail above $`T^{2\delta}` for all sufficiently large $`T`. -/
 theorem eventually_rpow_lt_quadraticTwistGaussianThetaTailIntegral (j : Fin 2)
     (H : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ T : ℝ in atTop, ∀ {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N},

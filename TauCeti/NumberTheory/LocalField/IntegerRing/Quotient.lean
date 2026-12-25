@@ -7,20 +7,26 @@ module
 
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Topology.Algebra.Valued.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-ideal power quotients of a discretely valued field
 
-For a discretely valued field `K` and irreducible `c ∈ 𝒪[K]`, membership in `𝓂[K] ^ n` is
-`valuation K x ≤ valuation K c ^ n` (`TauCeti.mem_maximalIdeal_pow_iff_valuation_le`). Left
-multiplication by `r₀ ∈ 𝒪[K]` of valuation `valuation K c ^ d` shifts congruence modulo `𝓂[K] ^ M`
-to `𝓂[K] ^ (d + M)` (`TauCeti.mul_sub_mem_maximalIdeal_pow_iff`) and induces an injective linear map
-`TauCeti.mulLeftMaximalIdealPowQuotient`. The Artin–Schreier map `y ↦ y ^ 2 - y` is a bijection on
-maximal-ideal classes in `𝒪[K] ⧸ 𝓂[K] ^ (m + 1)` (`TauCeti.artinSchreierMaximalIdealQuotientEquiv`).
+For a discretely valued field $`K` and irreducible $`c \in \mathcal{O}[K]`, membership in
+$`\mathcal{m}[K]^n` is $`\operatorname{valuation}(K, x) \le \operatorname{valuation}(K, c)^n`
+({forward}`TauCeti.mem_maximalIdeal_pow_iff_valuation_le`). Left multiplication by
+$`r_0 \in \mathcal{O}[K]` of valuation $`\operatorname{valuation}(K, c)^d` shifts congruence modulo
+$`\mathcal{m}[K]^M` to $`\mathcal{m}[K]^{d + M}`
+({forward}`TauCeti.mul_sub_mem_maximalIdeal_pow_iff`) and induces an injective linear map
+{forward}`TauCeti.mulLeftMaximalIdealPowQuotient`. The Artin–Schreier map $`y \mapsto y^2 - y` is a
+bijection on maximal-ideal classes in $`\mathcal{O}[K] / \mathcal{m}[K]^{m + 1}`
+({forward}`TauCeti.artinSchreierMaximalIdealQuotientEquiv`).
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter I, §4 and Chapter IV, §2.
+* J.-P. Serre, _Local Fields_, Chapter I, §4 and Chapter IV, §2.
 -/
 
 public section
@@ -32,14 +38,15 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [ValuativeRel K] [IsDiscreteValuationRing 𝒪[K]]
 
-/-- For an irreducible `c ∈ 𝒪[K]`, `x ∈ 𝓂[K] ^ n` iff `valuation K x ≤ valuation K c ^ n`. -/
+/-- For an irreducible $`c \in \mathcal{O}[K]`, $`x \in \mathcal{m}[K]^n` iff
+{lean}`valuation K x ≤ valuation K c ^ n`. -/
 theorem mem_maximalIdeal_pow_iff_valuation_le {c x : 𝒪[K]} (hc : Irreducible c) (n : ℕ) :
     x ∈ 𝓂[K] ^ n ↔ valuation K (x : K) ≤ valuation K (c : K) ^ n := by
   rw [← SetLike.mem_coe, hc.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow (valuation K) n,
     Set.mem_ofPred_eq]
 
-/-- Multiplying by `r₀ ∈ 𝒪[K]` (`valuation K r₀ = valuation K c ^ d`) shifts congruence modulo
-`𝓂[K] ^ M` to `𝓂[K] ^ N` (`N = d + M`). -/
+/-- Multiplying by $`r_0 \in \mathcal{O}[K]` ({lean}`valuation K r₀ = valuation K c ^ d`) shifts
+congruence modulo $`\mathcal{m}[K]^M` to $`\mathcal{m}[K]^N` ($`N = d + M`). -/
 theorem mul_sub_mem_maximalIdeal_pow_iff {c r₀ : 𝒪[K]} (hc : Irreducible c) {d M N : ℕ}
     (hvr₀ : valuation K (r₀ : K) = valuation K (c : K) ^ d) (hN : N = d + M) (s₁ s₂ : 𝒪[K]) :
     r₀ * s₁ - r₀ * s₂ ∈ 𝓂[K] ^ N ↔ s₁ - s₂ ∈ 𝓂[K] ^ M := by
@@ -48,8 +55,8 @@ theorem mul_sub_mem_maximalIdeal_pow_iff {c r₀ : 𝒪[K]} (hc : Irreducible c)
   exact ⟨fun h ↦ le_of_mul_le_mul_left h (pow_pos (Valuation.integer.v_irreducible_pos hc) d),
     fun h ↦ mul_le_mul' le_rfl h⟩
 
-/-- Left multiplication by `r₀ ∈ 𝒪[K]` (`valuation K r₀ = valuation K c ^ d`) as an `𝒪[K]`-linear
-map `𝒪[K] ⧸ 𝓂[K] ^ M →ₗ[𝒪[K]] 𝒪[K] ⧸ 𝓂[K] ^ N` (`N = d + M`). -/
+/-- Left multiplication by $`r_0 \in \mathcal{O}[K]` ({lean}`valuation K r₀ = valuation K c ^ d`) as
+an $`\mathcal{O}[K]`-linear map {lean}`𝒪[K] ⧸ 𝓂[K] ^ M →ₗ[𝒪[K]] 𝒪[K] ⧸ 𝓂[K] ^ N` ($`N = d + M`). -/
 def mulLeftMaximalIdealPowQuotient {c r₀ : 𝒪[K]} (hc : Irreducible c) {d M N : ℕ}
     (hvr₀ : valuation K (r₀ : K) = valuation K (c : K) ^ d) (hN : N = d + M) :
     (𝒪[K] ⧸ 𝓂[K] ^ M) →ₗ[𝒪[K]] (𝒪[K] ⧸ 𝓂[K] ^ N) :=
@@ -57,7 +64,7 @@ def mulLeftMaximalIdealPowQuotient {c r₀ : 𝒪[K]} (hc : Irreducible c) {d M 
     simpa only [Submodule.mem_comap, LinearMap.mulLeft_apply, sub_zero, mul_zero] using
       (mul_sub_mem_maximalIdeal_pow_iff hc hvr₀ hN s 0).mpr (by simpa only [sub_zero] using hs)
 
-/-- Evaluating `mulLeftMaximalIdealPowQuotient` on `[s]` gives `[r₀ * s]`. -/
+/-- Evaluating {name}`mulLeftMaximalIdealPowQuotient` on $`[s]` gives $`[r_0 \cdot s]`. -/
 @[simp]
 theorem mulLeftMaximalIdealPowQuotient_mk {c r₀ : 𝒪[K]} (hc : Irreducible c) {d M N : ℕ}
     (hvr₀ : valuation K (r₀ : K) = valuation K (c : K) ^ d) (hN : N = d + M) (s : 𝒪[K]) :
@@ -66,7 +73,8 @@ theorem mulLeftMaximalIdealPowQuotient_mk {c r₀ : 𝒪[K]} (hc : Irreducible c
   rw [mulLeftMaximalIdealPowQuotient, ← Ideal.Quotient.mk_eq_mk, Submodule.mapQ_apply,
     Ideal.Quotient.mk_eq_mk, LinearMap.mulLeft_apply]
 
-/-- `mulLeftMaximalIdealPowQuotient` is injective when `valuation K r₀ = valuation K c ^ d`. -/
+/-- {name}`mulLeftMaximalIdealPowQuotient` is injective when
+{lean}`valuation K r₀ = valuation K c ^ d`. -/
 theorem mulLeftMaximalIdealPowQuotient_injective {c r₀ : 𝒪[K]} (hc : Irreducible c) {d M N : ℕ}
     (hvr₀ : valuation K (r₀ : K) = valuation K (c : K) ^ d) (hN : N = d + M) :
     Function.Injective (mulLeftMaximalIdealPowQuotient hc hvr₀ hN) := fun y₁ y₂ h ↦ by
@@ -93,8 +101,8 @@ private theorem exists_mem_maximalIdeal_sq_sub_sub_mem_pow {b : 𝒪[K]} (hb : b
       hu', sub_self, zero_add, pow_succ]
     exact Ideal.mul_mem_mul hh hhm
 
-/-- On the maximal-ideal classes in `𝒪[K] ⧸ 𝓂[K] ^ (m + 1)`, the Artin–Schreier polynomial
-`y ↦ y ^ 2 - y` is a bijection. -/
+/-- On the maximal-ideal classes in $`\mathcal{O}[K] / \mathcal{m}[K]^{m + 1}`, the Artin–Schreier
+polynomial $`y \mapsto y^2 - y` is a bijection. -/
 def artinSchreierMaximalIdealQuotientEquiv (K : Type*) [Field K] [ValuativeRel K]
     [IsDiscreteValuationRing 𝒪[K]] (m : ℕ) :
     {y : 𝒪[K] ⧸ 𝓂[K] ^ (m + 1) //
@@ -125,7 +133,7 @@ def artinSchreierMaximalIdealQuotientEquiv (K : Type*) [Field K] [ValuativeRel K
       · rw [Ideal.Quotient.factor_mk, Ideal.Quotient.eq_zero_iff_mem]; exact hs
       · simpa only [← map_pow, ← map_sub] using Ideal.Quotient.eq.mpr hmem⟩)
 
-/-- Evaluating `artinSchreierMaximalIdealQuotientEquiv` applies `y ↦ y ^ 2 - y`. -/
+/-- Evaluating {name}`artinSchreierMaximalIdealQuotientEquiv` applies $`y \mapsto y^2 - y`. -/
 @[simp]
 theorem coe_artinSchreierMaximalIdealQuotientEquiv_apply (m : ℕ)
     (x : {y : 𝒪[K] ⧸ 𝓂[K] ^ (m + 1) //

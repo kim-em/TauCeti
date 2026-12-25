@@ -8,32 +8,38 @@ module
 public import TauCeti.FieldTheory.SquareClassGroup.Discriminant
 public import TauCeti.NumberTheory.LocalField.Discriminant.Basic
 public import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of an integral basis of an extension of local fields
 
-Let `L/K` be a finite separable extension of nonarchimedean local fields and `b` an
-`𝒪[K]`-basis of `𝒪[L]`. Its discriminant `Algebra.discr 𝒪[K] b` generates the local discriminant
-ideal `𝔩(L/K) = 𝓂[K] ^ δ(L/K)` (`TauCeti.span_discr_eq_discriminantIdeal`), and its image in `K`
-is the discriminant of the `K`-basis of `L` obtained from `b` by localization, so its square class
-is `TauCeti.discriminantClass K L`.
+Let $`L/K` be a finite separable extension of nonarchimedean local fields and $`b` an
+$`\mathcal{O}[K]`-basis of $`\mathcal{O}[L]`. Its discriminant $`\operatorname{discr}(b)` generates
+the local discriminant ideal $`\mathfrak{l}(L/K) = \mathcal{m}[K]^{\delta}(L/K)`
+({name}`TauCeti.span_discr_eq_discriminantIdeal`), and its image in $`K` is the discriminant of the
+$`K`-basis of $`L` obtained from $`b` by localization, so its square class is
+{name}`TauCeti.discriminantClass` of $`K` and $`L`.
 
 Conversely these two invariants determine the discriminant of an integral basis up to the square of
-a unit of `𝒪[K]`: an element `x` of `𝒪[K]` is `u ^ 2 * Algebra.discr 𝒪[K] b` for a unit `u` exactly
-when it generates `𝔩(L/K)` and has square class `TauCeti.discriminantClass K L`. The ideal alone
-determines the discriminant up to a unit; the square class then fixes that unit up to squares,
-because a unit of `𝒪[K]` that is a square in `K` is the square of a unit of `𝒪[K]`.
+a unit of $`\mathcal{O}[K]`: an element $`x` of $`\mathcal{O}[K]` is
+$`u^2 \cdot \operatorname{discr}(b)` for a unit $`u` exactly when it generates $`\mathfrak{l}(L/K)`
+and has square class {name}`TauCeti.discriminantClass` of $`K` and $`L`. The ideal alone determines
+the discriminant up to a unit; the square class then fixes that unit up to squares, because a unit
+of $`\mathcal{O}[K]` that is a square in $`K` is the square of a unit of $`\mathcal{O}[K]`.
 
 ## Main results
 
-* `TauCeti.exists_eq_sq_mul_discr_iff`: `x = u ^ 2 * discr b` for a unit `u` of `𝒪[K]` exactly
-  when `(x) = 𝔩(L/K)` and `x` has square class `TauCeti.discriminantClass K L`.
+* {forward}`TauCeti.exists_eq_sq_mul_discr_iff`: $`x = u^2 \cdot \operatorname{discr}(b)` for a unit
+  $`u` of $`\mathcal{O}[K]` exactly when $`(x) = \mathfrak{l}(L/K)` and $`x` has square class
+  {name}`TauCeti.discriminantClass` of $`K` and $`L`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §§2–3.
-* J. W. Jones and D. P. Roberts, *A database of local fields*, J. Symbolic Comput. 41 (2006),
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §§2–3.
+* J. W. Jones and D. P. Roberts, _A database of local fields_, J. Symbolic Comput. 41 (2006),
   80–97 (arXiv:math/0309309).
 -/
 
@@ -49,10 +55,11 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Algebra.IsSeparable K L]
   [FiniteDimensional K L] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The discriminant ideal and the discriminant square class determine the discriminant of an
-integral basis up to the square of an integral unit.** For an `𝒪[K]`-basis `b` of `𝒪[L]`, an
-element `x` of `𝒪[K]` is `u ^ 2 * Algebra.discr 𝒪[K] b` for a unit `u` of `𝒪[K]` exactly when `x`
-generates `𝔩(L/K)` and its image in `K` is a unit of square class `TauCeti.discriminantClass K L`.
+/-- *The discriminant ideal and the discriminant square class determine the discriminant of an
+integral basis up to the square of an integral unit.* For an $`\mathcal{O}[K]`-basis {lean}`b` of
+$`\mathcal{O}[L]`, an element {lean}`x` of $`\mathcal{O}[K]` is $`u^2 \cdot \operatorname{discr}(b)`
+for a unit $`u` of $`\mathcal{O}[K]` exactly when {lean}`x` generates $`\mathfrak{l}(L/K)` and its
+image in {lean}`K` is a unit of square class {lean}`TauCeti.discriminantClass K L`.
 -/
 theorem exists_eq_sq_mul_discr_iff (b : Basis ι 𝒪[K] 𝒪[L]) (x : 𝒪[K]) :
     (∃ u : 𝒪[K]ˣ, x = u ^ 2 * Algebra.discr 𝒪[K] b) ↔

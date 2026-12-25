@@ -9,43 +9,48 @@ public import Mathlib.Basic.Real.Basic
 public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
 import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Tactic.NormNum.LegendreSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real discriminant character on the natural numbers
 
-For an integer `D`, the function `χ_D : ℕ → ℝ` is `0` at `0` and, at `n > 0`, the product over the
-primes `p ∣ n` of `c(D, p) ^ v_p(n)`, where `c(D, p)` is the Jacobi symbol `(D / p)` for odd `p`
-and `c(D, 2)` is `1` for `D ≡ 1, 7 mod 8`, `-1` for `D ≡ 3, 5 mod 8` and `0` for even `D`, that
-is, `χ₈ D`. For `n > 0` this is the Kronecker symbol `(D / n)` as a real number, and it is defined
-here through `TauCeti.kroneckerSym`; the product over the prime factors is
-`TauCeti.discriminantValue_eq_prod`.
+For an integer $`D`, the function $`\chi_D : \mathbb{N} \to \mathbb{R}` is $`0` at $`0` and, at
+$`n > 0`, the product over the primes $`p \mid n` of $`c(D, p)^v_p(n)`, where $`c(D, p)` is the
+Jacobi symbol $`(D / p)` for odd $`p` and $`c(D, 2)` is $`1` for $`D \equiv 1, 7 \pmod{8}`, $`-1`
+for $`D \equiv 3, 5 \pmod{8}` and $`0` for even $`D`, that is, $`\chi_8 D`. For $`n > 0` this is the
+Kronecker symbol $`(D / n)` as a real number, and it is defined here through
+{name}`TauCeti.kroneckerSym`; the product over the prime factors is
+{forward}`TauCeti.discriminantValue_eq_prod`.
 
-The value at `0` is `0` for every `D`, whereas `(D / 0) = 1` for `D = ±1`. So for a discriminant
-`D ≡ 0, 1 mod 4` other than `0` and `1` the function is the Kronecker character
-`TauCeti.kroneckerChar` of modulus `|D|`, restricted to the natural numbers; for `D = 1` it differs
-from the trivial character of modulus one at `n = 0`, and it is not periodic modulo one. The
-comparison with the character of a fundamental discriminant is
-`TauCeti.Multiquadratic.discriminantValue_eq_fundamentalDiscriminantChar`, in
-`TauCeti/NumberTheory/Multiquadratic/FundamentalDiscriminant/Values.lean`.
+The value at $`0` is $`0` for every $`D`, whereas $`(D / 0) = 1` for $`D = \pm1`. So for a
+discriminant $`D \equiv 0, 1 \pmod{4}` other than $`0` and $`1` the function is the Kronecker
+character {name}`TauCeti.kroneckerChar` of modulus $`|D|`, restricted to the natural numbers; for
+$`D = 1` it differs from the trivial character of modulus one at $`n = 0`, and it is not periodic
+modulo one. The comparison with the character of a fundamental discriminant is
+{name (scope := "TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values")}`TauCeti.Multiquadratic.discriminantValue_eq_fundamentalDiscriminantChar`,
+in {module -checked}`TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values`.
 
 ## Main definitions
 
-* `TauCeti.discriminantValue D n`: the real number `χ_D(n)`.
+* {forward_lean}`TauCeti.discriminantValue D n`: the real number $`\chi_D(n)`.
 
 ## Main results
 
-* `TauCeti.discriminantValue_of_ne_zero`: `χ_D(n) = (D / n)` for `n ≠ 0`.
-* `TauCeti.discriminantValue_eq_prod`: the product formula over the prime
-  factors of `n ≠ 0`.
-* `TauCeti.discriminantValue_eq_jacobiSym_of_odd`: at odd `n` it is the Jacobi symbol.
-* `TauCeti.discriminantValue_mul`: complete multiplicativity, including at
+* {forward}`TauCeti.discriminantValue_of_ne_zero`: $`\chi_D(n) = (D / n)` for $`n \ne 0`.
+* {forward}`TauCeti.discriminantValue_eq_prod`: the product formula over the prime
+  factors of $`n \ne 0`.
+* {forward}`TauCeti.discriminantValue_eq_jacobiSym_of_odd`: at odd $`n` it is the Jacobi symbol.
+* {forward}`TauCeti.discriminantValue_mul`: complete multiplicativity, including at
   zero arguments.
-* `TauCeti.discriminantValue_eq_kroneckerChar`: for a discriminant `D ≡ 0, 1 mod 4` other than
-  `0` and `1` it is the Kronecker character of modulus `|D|`.
+* {forward}`TauCeti.discriminantValue_eq_kroneckerChar`: for a discriminant
+  $`D \equiv 0, 1 \pmod{4}` other than $`0` and $`1` it is the Kronecker character of modulus
+  $`|D|`.
 
 ## References
 
-* M. Jutila, *On mean values of Dirichlet polynomials with real characters*, Acta Arith. 27
+* M. Jutila, _On mean values of Dirichlet polynomials with real characters_, Acta Arith. 27
   (1975), 191–198: the notation before Theorem 1.
 -/
 
@@ -57,25 +62,25 @@ namespace TauCeti
 
 variable {D : ℤ} {m n : ℕ}
 
-/-- The real discriminant character `χ_D` on the natural numbers: `0` at `0`, and the Kronecker
-symbol `(D / n)` at `n > 0`. -/
+/-- The real discriminant character $`\chi_D` on the natural numbers: $`0` at $`0`, and the
+Kronecker symbol $`(D / n)` at $`n > 0`. -/
 noncomputable def discriminantValue (D : ℤ) (n : ℕ) : ℝ :=
   if n = 0 then 0 else (kroneckerSym D n : ℝ)
 
-/-- `χ_D(0) = 0` for every `D`. -/
+/-- $`\chi_D(0) = 0` for every {lean}`D`. -/
 @[simp]
 theorem discriminantValue_zero (D : ℤ) : discriminantValue D 0 = 0 := by
   rw [discriminantValue]
   exact ite_eq_left rfl
 
-/-- At `n ≠ 0`, `χ_D(n)` is the Kronecker symbol `(D / n)`. -/
+/-- At $`n \ne 0`, $`\chi_D(n)` is the Kronecker symbol $`(D / n)`. -/
 theorem discriminantValue_of_ne_zero (D : ℤ) (hn : n ≠ 0) :
     discriminantValue D n = kroneckerSym D n := by
   rw [discriminantValue]
   exact ite_eq_right hn
 
-/-- When `D ≠ ±1`, `χ_D(n)` is the Kronecker symbol `(D / n)` for every `n`, including `n = 0`,
-where both are `0`. -/
+/-- When $`D \ne \pm1`, $`\chi_D(n)` is the Kronecker symbol $`(D / n)` for every {lean}`n`,
+including $`n = 0`, where both are $`0`. -/
 theorem discriminantValue_eq_kroneckerSym (hD : D.natAbs ≠ 1) (n : ℕ) :
     discriminantValue D n = kroneckerSym D n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -84,25 +89,25 @@ theorem discriminantValue_eq_kroneckerSym (hD : D.natAbs ≠ 1) (n : ℕ) :
       Int.cast_zero]
   · exact discriminantValue_of_ne_zero D hn
 
-/-- `χ_D(1) = 1`. -/
+/-- $`\chi_D(1) = 1`. -/
 @[simp]
 theorem discriminantValue_one (D : ℤ) : discriminantValue D 1 = 1 := by
   rw [discriminantValue_of_ne_zero D one_ne_zero, Nat.cast_one, kroneckerSym_one_right,
     Int.cast_one]
 
-/-- `χ_D(2) = χ₈ D`: it is `1` for `D ≡ 1, 7 mod 8`, `-1` for `D ≡ 3, 5 mod 8` and `0` for even
-`D`. -/
+/-- $`\chi_D(2) = \chi_8 D`: it is $`1` for $`D \equiv 1, 7 \pmod{8}`, $`-1` for
+$`D \equiv 3, 5 \pmod{8}` and $`0` for even {lean}`D`. -/
 @[simp]
 theorem discriminantValue_two (D : ℤ) : discriminantValue D 2 = (χ₈ D : ℤ) := by
   rw [discriminantValue_of_ne_zero D two_ne_zero, Nat.cast_ofNat, kroneckerSym_two_right]
 
-/-- At an odd `n`, `χ_D(n)` is the Jacobi symbol `(D / n)`. -/
+/-- At an odd {lean}`n`, $`\chi_D(n)` is the Jacobi symbol $`(D / n)`. -/
 theorem discriminantValue_eq_jacobiSym_of_odd (D : ℤ) (hn : Odd n) :
     discriminantValue D n = jacobiSym D n := by
   rw [discriminantValue_of_ne_zero D hn.pos.ne',
     kroneckerSym_eq_jacobiSym D hn]
 
-/-- `χ_D` is completely multiplicative on the natural numbers, including at zero arguments. -/
+/-- $`\chi_D` is completely multiplicative on the natural numbers, including at zero arguments. -/
 @[simp]
 theorem discriminantValue_mul (D : ℤ) (m n : ℕ) :
     discriminantValue D (m * n) = discriminantValue D m * discriminantValue D n := by
@@ -114,7 +119,7 @@ theorem discriminantValue_mul (D : ℤ) (m n : ℕ) :
     discriminantValue_of_ne_zero D hn, Nat.cast_mul,
     kroneckerSym_mul_right D (Nat.cast_ne_zero.2 hm) (Nat.cast_ne_zero.2 hn), Int.cast_mul]
 
-/-- `χ_D(n ^ k) = χ_D(n) ^ k`, including at `n = 0` and at `k = 0`. -/
+/-- $`\chi_D(n^k) = \chi_D(n)^k`, including at $`n = 0` and at $`k = 0`. -/
 @[simp]
 theorem discriminantValue_pow (D : ℤ) (n k : ℕ) :
     discriminantValue D (n ^ k) = discriminantValue D n ^ k := by
@@ -125,8 +130,8 @@ theorem discriminantValue_pow (D : ℤ) (n k : ℕ) :
   rw [discriminantValue_of_ne_zero D (pow_ne_zero k hn), discriminantValue_of_ne_zero D hn,
     Nat.cast_pow, kroneckerSym_pow_right, Int.cast_pow]
 
-/-- **The product formula.** For `n ≠ 0`, `χ_D(n) = ∏_{p ∣ n} c(D, p) ^ v_p(n)`, where
-`c(D, 2) = χ₈ D` and `c(D, p)` is the Jacobi symbol `(D / p)` for an odd prime `p`. -/
+/-- *The product formula.* For $`n \ne 0`, $`\chi_D(n) = \prod_{p \mid n} c(D, p)^v_p(n)`, where
+$`c(D, 2) = \chi_8 D` and $`c(D, p)` is the Jacobi symbol $`(D / p)` for an odd prime $`p`. -/
 theorem discriminantValue_eq_prod (D : ℤ) (hn : n ≠ 0) :
     discriminantValue D n = ∏ p ∈ n.primeFactors,
       ((if p = 2 then (χ₈ D : ℤ) else jacobiSym D p : ℤ) : ℝ) ^ n.factorization p := by
@@ -143,9 +148,9 @@ theorem discriminantValue_eq_prod (D : ℤ) (hn : n ≠ 0) :
   · rw [discriminantValue_two, ite_eq_left rfl]
   · rw [discriminantValue_eq_jacobiSym_of_odd D (hpp.odd_of_ne_two hp2), ite_eq_right hp2]
 
-/-- **Comparison with the Kronecker character.** For a discriminant `D ≡ 0, 1 mod 4` other than
-`0` and `1`, `χ_D(n)` is the value of the Kronecker character of modulus `|D|` at the class of `n`,
-for every natural number `n`. For `D = 1` the two differ at `n = 0`. -/
+/-- *Comparison with the Kronecker character.* For a discriminant $`D \equiv 0, 1 \pmod{4}` other
+than $`0` and $`1`, $`\chi_D(n)` is the value of the Kronecker character of modulus $`|D|` at the
+class of {lean}`n`, for every natural number {lean}`n`. For $`D = 1` the two differ at $`n = 0`. -/
 theorem discriminantValue_eq_kroneckerChar (hD : D ≡ 0 [ZMOD 4] ∨ D ≡ 1 [ZMOD 4]) (hD₀ : D ≠ 0)
     (h1 : D ≠ 1) (n : ℕ) :
     discriminantValue D n = kroneckerChar ℝ D hD hD₀ (n : ZMod D.natAbs) := by
